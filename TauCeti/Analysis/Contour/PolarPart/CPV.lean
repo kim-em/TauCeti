@@ -13,35 +13,42 @@ public import TauCeti.Analysis.Contour.RegularityConditions
 public import TauCeti.Analysis.Contour.Winding.Number.Basic
 import TauCeti.Analysis.Contour.HigherOrder.CPV
 import TauCeti.Analysis.Contour.InvSubCPVExistence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The principal value of a polar part is the winding-weighted residue
 
-For a piecewise-`C¹` immersed **closed** curve whose crossings of a pole `s ∈ S` are interior
+For a piecewise-$`C^1` immersed *closed* curve whose crossings of a pole $`s \in S` are interior
 and, at every surviving higher-order coefficient, flat and sector-compatible, the single-point
-Cauchy principal value of the polar part of `f` at `s` along the curve is
-`2πi · n_s(γ) · Res_s f` — the term `s` contributes
-to the Hungerbühler–Wasem sum. The simple-pole coefficient contributes its winding-weighted
-residue by the definitional identity `windingNumber = (2πi)⁻¹ · cauchyPVAt` together with the
-existence theorem (`Contour.IsPwC1ImmersionOn.cauchyPVExistsAt_inv_sub`); every order-`k ≥ 2`
-coefficient contributes zero around a closed curve
-(`Contour.IsPwC1ImmersionOn.hasCauchyPVAt_pow_inv`); the finite Laurent sum assembles by
-`ℂ`-linearity, and the leading coefficient is the residue
-(`Contour.PolarPartDecomposition.residue_eq`).
+Cauchy principal value of the polar part of $`f` at $`s` along the curve is
+$`2\pi i \cdot n_s(\gamma) \cdot \operatorname{Res}_s f` — the term $`s` contributes to the
+Hungerbühler–Wasem sum. The simple-pole coefficient contributes its winding-weighted residue by the
+definitional identity
+$`\operatorname{windingNumber} = (2\pi i)^{-1} \cdot \operatorname{cauchyPVAt}` together with the
+existence theorem
+({name (full := TauCeti.Contour.IsPwC1ImmersionOn.cauchyPVExistsAt_inv_sub)}`Contour.IsPwC1ImmersionOn.cauchyPVExistsAt_inv_sub`);
+every order-$`k \ge 2` coefficient contributes zero around a closed curve
+({name (full := TauCeti.Contour.IsPwC1ImmersionOn.hasCauchyPVAt_pow_inv)}`Contour.IsPwC1ImmersionOn.hasCauchyPVAt_pow_inv`);
+the finite Laurent sum assembles by $`\mathbb{C}`-linearity, and the leading coefficient is the
+residue
+({name (full := TauCeti.Contour.PolarPartDecomposition.residue_eq)}`Contour.PolarPartDecomposition.residue_eq`).
 
 ## Main results
 
-* `Contour.PolarPartDecomposition.hasCauchyPVAt_polarPart` — the single-point principal value
-  of the polar part at `s` along a closed immersion is `2πi · windingNumber · residue`.
+* {forward (full := TauCeti.Contour.PolarPartDecomposition.hasCauchyPVAt_polarPart)}`Contour.PolarPartDecomposition.hasCauchyPVAt_polarPart`
+  — the single-point principal value of the polar part at $`s` along a closed immersion is
+  $`2\pi i \cdot \operatorname{windingNumber} \cdot \operatorname{residue}`.
 
 ## Provenance
 
-Migrated from `cpv_polarPart_at_multiCrossed_pole_under_condB_corner` of
-`MultiCrossingCPV.lean` in the AINTLIB `LeanModularForms` development, restated for a raw
-curve: the simple-pole principal value is derived from the immersion rather than assumed, and
-the sector hypothesis quantifies over the one-sided derivative limits (which are unique)
-instead of chosen tangent functions. See N. Hungerbühler, M. Wasem, *Non-integer valued
-winding numbers and a generalized Residue Theorem*, arXiv:1808.00997, §3.
+Migrated from the source's principal-value lemma for the polar part at a multiply crossed pole under
+the corner sector condition of the file MultiCrossingCPV.lean in the AINTLIB LeanModularForms
+development, restated for a raw curve: the simple-pole principal value is derived from the immersion
+rather than assumed, and the sector hypothesis quantifies over the one-sided derivative limits
+(which are unique) instead of chosen tangent functions. See N. Hungerbühler, M. Wasem, *Non-integer
+valued winding numbers and a generalized Residue Theorem*, arXiv:1808.00997, §3.
 -/
 
 public section
@@ -56,8 +63,8 @@ namespace PolarPartDecomposition
 
 variable {f : ℂ → ℂ} {S : Finset ℂ} {U : Set ℂ}
 
-/-- One Laurent term of the polar part: the simple-pole term carries the value
-`coeff · cauchyPVAt` of the winding kernel, and every higher-order term carries zero around a
+/-- One Laurent term of the polar part: the simple-pole term carries the value {name}`coeff`
+$`\cdot` {name}`cauchyPVAt` of the winding kernel, and every higher-order term carries zero around a
 closed curve. -/
 private theorem hasCauchyPVAt_polarPart_term (decomp : PolarPartDecomposition f S U) (s : S)
     {γ : ℝ → ℂ} {a b : ℝ} (h_imm : IsPwC1ImmersionOn γ a b) (hab : a ≤ b) (hclosed : γ a = γ b)
@@ -86,12 +93,12 @@ private theorem hasCauchyPVAt_polarPart_term (decomp : PolarPartDecomposition f 
         (fun t ht h_eq => h_B k hk_pos hc t ht h_eq) (decomp.coeff s k)
       rwa [hclosed, sub_self] at h_vanish
 
-/-- **The principal value of a polar part is the winding-weighted residue**: along a closed
-piecewise-`C¹` immersion whose crossings of `s` are interior and, at every surviving
-higher-order coefficient, flat and sector-compatible, the single-point Cauchy
-principal value of `decomp.polarPart s` at `s` is `2πi · n_s(γ) · Res_s f`. The higher-order
-coefficients contribute nothing — this is the term the Hungerbühler–Wasem sum attributes to
-`s`. -/
+/-- *The principal value of a polar part is the winding-weighted residue*: along a closed
+piecewise-$`C^1` immersion whose crossings of {lean}`s` are interior and, at every surviving
+higher-order coefficient, flat and sector-compatible, the single-point Cauchy principal value of
+{lean}`decomp.polarPart s` at {lean}`s` is $`2\pi i \cdot n_s(\gamma) \cdot \operatorname{Res}_s f`.
+The higher-order coefficients contribute nothing — this is the term the Hungerbühler–Wasem sum
+attributes to {lean}`s`. -/
 theorem hasCauchyPVAt_polarPart (decomp : PolarPartDecomposition f S U) (s : S)
     {γ : ℝ → ℂ} {a b : ℝ} (h_imm : IsPwC1ImmersionOn γ a b) (hab : a ≤ b) (hclosed : γ a = γ b)
     (h_interior : ∀ t ∈ Icc a b, γ t = (s : ℂ) → t ∈ Ioo a b)

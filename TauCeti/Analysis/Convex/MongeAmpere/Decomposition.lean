@@ -12,82 +12,95 @@ import TauCeti.Analysis.InnerProductSpace.Coercive
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
 import TauCeti.Analysis.Calculus.Gradient
 import Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lebesgue decomposition of the Monge–Ampère measure
 
-Let `E` be a finite-dimensional real inner product space with an additive Haar measure `μ`, and
-let `f : E → EReal` be convex (convex real epigraph, never `⊥`), with `D` the interior of its
-effective domain and `F x = (f x).toReal`. By Alexandrov's theorem, at almost every `x ∈ D` the
-subdifferential of `f` is differentiable, with a positive derivative `H x`, the Alexandrov Hessian
-of `f` at `x`: every subgradient `y'` at a point `x'` near `x` satisfies
-`y' = ∇F x + H x (x' - x) + o(‖x' - x‖)`. This file shows that the Alexandrov Hessian determines
-exactly the absolutely continuous part of the Monge–Ampère measure `MA_{f, g μ}` weighted by a
-measurable density `g`, `MA_{f, g μ}(s) = ∫_{∂f(s ∩ D)} g dμ`:
+Let $`E` be a finite-dimensional real inner product space with an additive Haar measure $`\mu`, and
+let $`f : E \to \operatorname{EReal}` be convex (convex real epigraph, never {lean}`(⊥ : EReal)`),
+with $`D` the interior of its effective domain and $`F(x) = \operatorname{toReal}(f(x))`. By
+Alexandrov's theorem, at almost every $`x \in D` the subdifferential of $`f` is differentiable, with
+a positive derivative $`H(x)`, the Alexandrov Hessian of $`f` at $`x`: every subgradient $`y'` at a
+point $`x'` near $`x` satisfies $`y' = \nabla F x + H x (x' - x) + o(\|x' - x\|)`. This file shows
+that the Alexandrov Hessian determines exactly the absolutely continuous part of the Monge–Ampère
+measure $`\operatorname{MA}_{f, g\mu}` weighted by a measurable density $`g`,
+$`\operatorname{MA}_{f, g\mu}(s) = \int_{\partial f(s \cap D)} g \, d\mu`:
 
-  `MA_{f, g μ} = (MA_{f, g μ})ˢ + g (∇F x) det (H x) dx` on `D`,
+  $`\operatorname{MA}_{f, g\mu} = (\operatorname{MA}_{f, g\mu})^s + g(\nabla F(x)) \det(H(x)) \, dx`
+  on $`D`,
 
-where `(MA_{f, g μ})ˢ` is singular with respect to `μ`. For `g = 1` this is the decomposition
-`MA_f = (MA_f)ˢ + det (H x) dx` of the Aleksandrov measure. So `MA_f = h dx` gives `det (H x) = h x`
-almost everywhere: an Aleksandrov solution of the Monge–Ampère equation `det D²f = h` solves it
-almost everywhere. The converse fails, because the singular part is invisible to the Alexandrov
-Hessian: a cone has Alexandrov Hessian determinant `0` almost everywhere, yet its Monge–Ampère
-measure is a positive multiple of a Dirac mass (`TauCeti.mongeAmpereMeasure_mul_norm_sub`).
+where $`(\operatorname{MA}_{f, g\mu})^s` is singular with respect to $`\mu`. For $`g = 1` this is
+the decomposition $`\operatorname{MA}_f = (\operatorname{MA}_f)^s + \det(H(x)) \, dx` of the
+Aleksandrov measure. So $`\operatorname{MA}_f = h \, dx` gives $`\det(H(x)) = h(x)` almost
+everywhere: an Aleksandrov solution of the Monge–Ampère equation $`\det D^2f = h` solves it almost
+everywhere. The converse fails, because the singular part is invisible to the Alexandrov Hessian: a
+cone has Alexandrov Hessian determinant $`0` almost everywhere, yet its Monge–Ampère measure is a
+positive multiple of a Dirac mass
+({name (scope := "TauCeti.Analysis.Convex.MongeAmpere.Cone")}`TauCeti.mongeAmpereMeasure_mul_norm_sub`).
 
 For weighted measures this is the Jacobian equation of optimal transport. If the Monge–Ampère
-measure of `f` weighted by `ν₁ = g₁ dx` is `ν₀ = g₀ dx`, which is what it means for `f` to be a
-weak (Brenier) solution of the transport problem from `ν₀` to `ν₁`
-(`TauCeti.mongeAmpereMeasure_eq_of_hasLaw`), then `g₀ x = g₁ (∇F x) det (H x)` for almost every
-`x ∈ D`.
+measure of $`f` weighted by $`\nu_1 = g_1 dx` is $`\nu_0 = g_0 dx`, which is what it means for $`f`
+to be a weak (Brenier) solution of the transport problem from $`\nu_0` to $`\nu_1`
+({name (scope := "TauCeti.Analysis.Convex.MongeAmpere.Transport")}`TauCeti.mongeAmpereMeasure_eq_of_hasLaw`),
+then $`g_0(x) = g_1(\nabla F(x)) \det(H(x))` for almost every $`x \in D`.
 
-The decomposition is proved by the change of variables formula. Off a null set of `D`, the
-subdifferential of `f` at `x` is the single gradient `∇F x`, and the gradient map has derivative
-`H x` within that set. If two such points `x₁ ≠ x₂` have the same gradient `y`, then `y` is a
-subgradient along the segment between them, so `H x₁ (x₂ - x₁) = 0`
-(`TauCeti.apply_sub_eq_zero_of_isLittleO_subdifferentialNhds`). So the gradient is
-injective where `det (H x) ≠ 0`, where Mathlib's change of variables formula computes the weighted
-measure of its image, and it maps the set where `det (H x) = 0` to a null set
-(`TauCeti.withDensity_image_gradient_eq_setLIntegral`). The remaining part
-of `MA_{f, g μ}` lives on a `μ`-null subset of `D`, hence is singular.
+The decomposition is proved by the change of variables formula. Off a null set of $`D`, the
+subdifferential of $`f` at $`x` is the single gradient $`\nabla F x`, and the gradient map has
+derivative $`H(x)` within that set. If two such points $`x_1 \ne x_2` have the same gradient $`y`,
+then $`y` is a subgradient along the segment between them, so $`H x_1 (x_2 - x_1) = 0`
+({name}`TauCeti.apply_sub_eq_zero_of_isLittleO_subdifferentialNhds`). So the gradient is injective
+where $`\det(H(x)) \ne 0`, where Mathlib's change of variables formula computes the weighted measure
+of its image, and it maps the set where $`\det(H(x)) = 0` to a null set
+({name}`TauCeti.withDensity_image_gradient_eq_setLIntegral`). The remaining part of
+$`\operatorname{MA}_{f, g\mu}` lives on a $`\mu`-null subset of $`D`, hence is singular.
 
-Separately, the density is identified pointwise: `MA_f(closedBall x r) / μ(closedBall x r) → det A`
-as `r → 0⁺` at every `x ∈ D` where the subdifferential has derivative `A`. Up to `o(r)`, the
-subgradients at points of `closedBall x r` lie in `∇F x + r • A (closedBall 0 1)`, which gives the
-upper bound. For the lower bound, `A` is coercive when `det A ≠ 0`, so for `s < 1` and small `r`
-the second-order expansion of `F` shows that, for each `p ∈ ∇F x + r • A (closedBall 0 s)`, the
-convex function `F - ⟪·, p⟫` is smaller somewhere in the ball than on its sphere; its minimum over
-the ball is then attained inside, where `p` is a subgradient.
+Separately, the density is identified pointwise:
+$`\operatorname{MA}_f(\operatorname{closedBall}(x, r)) / \mu(\operatorname{closedBall}(x, r)) \to \det A`
+as $`r \to 0^+` at every $`x \in D` where the subdifferential has derivative $`A`. Up to $`o(r)`,
+the subgradients at points of $`\operatorname{closedBall}(x, r)` lie in
+$`\nabla F(x) + r \cdot A(\operatorname{closedBall}(0, 1))`, which gives the upper bound. For the
+lower bound, $`A` is coercive when $`\det A \ne 0`, so for $`s < 1` and small $`r` the second-order
+expansion of $`F` shows that, for each
+$`p \in \nabla F(x) + r \cdot A(\operatorname{closedBall}(0, s))`, the convex function
+$`F - \langle \cdot, p \rangle` is smaller somewhere in the ball than on its sphere; its minimum
+over the ball is then attained inside, where $`p` is a subgradient.
 
 ## Main statements
 
-* `TauCeti.tendsto_mongeAmpereMeasure_closedBall_div` — the density of `MA_f` at a point where
-  the subdifferential is differentiable with derivative `A` is `det A`;
-* `TauCeti.rnDeriv_mongeAmpereMeasure_withDensity_ae_eq` and
-  `TauCeti.rnDeriv_mongeAmpereMeasure_ae_eq` — the Radon–Nikodym derivative of `MA_{f, g μ}` is
-  `g (∇F x) det (H x)` on `D`, and `0` off `D`; for `g = 1` it is `det (H x)`;
-* `TauCeti.mongeAmpereMeasure_withDensity_eq_singularPart_add_withDensity`,
-  `TauCeti.mongeAmpereMeasure_eq_singularPart_add_withDensity` and
-  `TauCeti.exists_mongeAmpereMeasure_eq_singularPart_add_withDensity` — **the Lebesgue
-  decomposition** `MA_{f, g μ} = (MA_{f, g μ})ˢ + g (∇F x) det (H x) dx`, and its case
-  `MA_f = (MA_f)ˢ + det (H x) dx`;
-* `TauCeti.ae_eq_indicator_ofReal_det_of_mongeAmpereMeasure_eq_withDensity` — an Aleksandrov
-  solution of `det D²f = g` satisfies `det (H x) = g x` almost everywhere;
-* `TauCeti.rnDeriv_ae_eq_indicator_ofReal_det_mul_rnDeriv_of_mongeAmpereMeasure_eq` — **the
-  Jacobian equation**: a weak solution of the transport problem from `g₀ dx` to `g₁ dx` satisfies
-  `g₀ x = g₁ (∇F x) det (H x)` almost everywhere.
+* {forward}`TauCeti.tendsto_mongeAmpereMeasure_closedBall_div` — the density of
+  $`\operatorname{MA}_f` at a point where the subdifferential is differentiable with derivative $`A`
+  is $`\det A`;
+* {forward}`TauCeti.rnDeriv_mongeAmpereMeasure_withDensity_ae_eq` and
+  {forward}`TauCeti.rnDeriv_mongeAmpereMeasure_ae_eq` — the Radon–Nikodym derivative of
+  $`\operatorname{MA}_{f, g\mu}` is $`g(\nabla F(x)) \det(H(x))` on $`D`, and $`0` off $`D`; for
+  $`g = 1` it is $`\det(H(x))`;
+* {forward}`TauCeti.mongeAmpereMeasure_withDensity_eq_singularPart_add_withDensity`,
+  {forward}`TauCeti.mongeAmpereMeasure_eq_singularPart_add_withDensity` and
+  {forward}`TauCeti.exists_mongeAmpereMeasure_eq_singularPart_add_withDensity` — *the Lebesgue
+  decomposition*
+  $`\operatorname{MA}_{f, g\mu} = (\operatorname{MA}_{f, g\mu})^s + g(\nabla F(x)) \det(H(x)) \, dx`,
+  and its case $`\operatorname{MA}_f = (\operatorname{MA}_f)^s + \det(H(x)) \, dx`;
+* {forward}`TauCeti.ae_eq_indicator_ofReal_det_of_mongeAmpereMeasure_eq_withDensity` — an
+  Aleksandrov solution of $`\det D^2f = g` satisfies $`\det(H(x)) = g(x)` almost everywhere;
+* {forward}`TauCeti.rnDeriv_ae_eq_indicator_ofReal_det_mul_rnDeriv_of_mongeAmpereMeasure_eq` — *the
+  Jacobian equation*: a weak solution of the transport problem from $`g_0 dx` to $`g_1 dx` satisfies
+  $`g_0(x) = g_1(\nabla F(x)) \det(H(x))` almost everywhere.
 
 ## References
 
-* C. E. Gutiérrez, *The Monge–Ampère Equation*, 2nd ed., Progress in Nonlinear Differential
+* C. E. Gutiérrez, _The Monge–Ampère Equation_, 2nd ed., Progress in Nonlinear Differential
   Equations and Their Applications 89, Birkhäuser, 2016, §1.1, for the Monge–Ampère measure.
-* A. Figalli, *The Monge–Ampère Equation and Its Applications*, Zurich Lectures in Advanced
+* A. Figalli, _The Monge–Ampère Equation and Its Applications_, Zurich Lectures in Advanced
   Mathematics, EMS, 2017, §2.1.
-* L. C. Evans and R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, revised ed.,
+* L. C. Evans and R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, revised ed.,
   CRC Press, 2015, §6.4, for Alexandrov's theorem and the splitting of the Hessian measure of a
   convex function into absolutely continuous and singular parts.
-* R. J. McCann, *A convexity principle for interacting gases*, Adv. Math. 128 (1997), 153–179,
+* R. J. McCann, _A convexity principle for interacting gases_, Adv. Math. 128 (1997), 153–179,
   Theorem 4.4, for the Jacobian equation of a transport map given by a convex gradient.
-* C. Villani, *Optimal Transport: Old and New*, Grundlehren 338, Springer, 2009, Chapter 11.
+* C. Villani, _Optimal Transport: Old and New_, Grundlehren 338, Springer, 2009, Chapter 11.
 -/
 
 public section
@@ -101,8 +114,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {f : E → EReal}
 
 omit [FiniteDimensional ℝ E] in
-/-- If the subgradients of `f` at the points of `closedBall x r` follow `y + A (x' - x)` up to
-`ε ‖x' - x‖`, then the subgradient image of the ball lies in `y + r • (A (closedBall 0 1))_ε`. -/
+/-- If the subgradients of {lean}`f` at the points of $`\operatorname{closedBall}(x, r)` follow
+$`y + A(x' - x)` up to $`\varepsilon \|x' - x\|`, then the subgradient image of the ball lies in
+$`y + r \cdot (A(\operatorname{closedBall}(0, 1)))_\varepsilon`. -/
 private theorem subgradientImage_closedBall_subset {x y : E} {A : E →L[ℝ] E} {ε r : ℝ}
     (hε : 0 ≤ ε) (hr : 0 < r)
     (h : ∀ x' ∈ closedBall x r, ∀ y' ∈ subdifferential (innerₗ E) f x',
@@ -124,9 +138,10 @@ private theorem subgradientImage_closedBall_subset {x y : E} {A : E →L[ℝ] E}
           exact (h x' hx' y' hy').trans (by gcongr)
       _ = ε := by field_simp
 
-/-- Let `f` be convex, with real representative `F`, and let `closedBall x r` lie in the interior
-of its effective domain. If `F - ⟪·, p⟫` takes at some point of the ball a value smaller than at
-every point of the sphere, then `p` is a subgradient of `f` at a point of the ball. -/
+/-- Let {lean}`f` be convex, with real representative $`F`, and let
+$`\operatorname{closedBall}(x, r)` lie in the interior of its effective domain. If
+$`F - \langle \cdot, p \rangle` takes at some point of the ball a value smaller than at every point
+of the sphere, then {lean}`p` is a subgradient of {lean}`f` at a point of the ball. -/
 private theorem mem_subgradientImage_closedBall_of_forall_lt
     (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2}) (hbot : ∀ x, f x ≠ ⊥) {x p x₀ : E} {r : ℝ}
     (hKD : closedBall x r ⊆ interior {x | f x ≠ ⊤}) (hx₀ : x₀ ∈ closedBall x r)
@@ -156,10 +171,11 @@ private theorem mem_subgradientImage_closedBall_of_forall_lt
       have := hglob x' hx'
       rwa [LinearMap.flip_apply] at this
 
-/-- Let `f` be convex, finite near `x`, with a second-order expansion
-`F x' = F x + ⟪y, x' - x⟫ + ⟪A (x' - x), x' - x⟫ / 2 + o(‖x' - x‖ ^ 2)` for a positive `A` with
-nonzero determinant. Then for every `s < 1` and every small `r > 0`, the set
-`y + r • A (closedBall 0 s)` consists of subgradients of `f` at points of `closedBall x r`. -/
+/-- Let {lean}`f` be convex, finite near {lean}`x`, with a second-order expansion
+$`F(x') = F(x) + \langle y, x' - x \rangle + \langle A(x' - x), x' - x \rangle / 2 + o(\|x' - x\|^2)`
+for a positive {lean}`A` with nonzero determinant. Then for every $`s < 1` and every small $`r > 0`,
+the set $`y + r \cdot A(\operatorname{closedBall}(0, s))` consists of subgradients of {lean}`f` at
+points of $`\operatorname{closedBall}(x, r)`. -/
 private theorem eventually_image_subset_subgradientImage_closedBall
     (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2}) (hbot : ∀ x, f x ≠ ⊥) {x y : E}
     (hx : x ∈ interior {x | f x ≠ ⊤}) {A : E →L[ℝ] E} (hA : A.IsPositive) (hdet : A.det ≠ 0)
@@ -207,10 +223,12 @@ private theorem eventually_image_subset_subgradientImage_closedBall
 
 variable [MeasurableSpace E] [BorelSpace E] (μ : Measure E) [μ.IsAddHaarMeasure]
 
-/-- **The upper bound for the density of the Monge–Ampère measure.** If the subgradients at points
-near `x` follow `y + A (x' - x)` up to `ε ‖x' - x‖` for every `ε > 0`, then for every `b > det A`,
-the ratio `MA_f(closedBall x r) / μ(closedBall x r)` is eventually below `b` as `r → 0⁺`.
-The subgradient image of the ball lies in `y + r • (A (closedBall 0 1))_ε`. -/
+/-- *The upper bound for the density of the Monge–Ampère measure.* If the subgradients at points
+near {lean}`x` follow $`y + A(x' - x)` up to $`\varepsilon \|x' - x\|` for every $`\varepsilon > 0`,
+then for every $`b > \det A`, the ratio
+$`\operatorname{MA}_f(\operatorname{closedBall}(x, r)) / \mu(\operatorname{closedBall}(x, r))` is
+eventually below {lean}`b` as $`r \to 0^+`. The subgradient image of the ball lies in
+$`y + r \cdot (A(\operatorname{closedBall}(0, 1)))_\varepsilon`. -/
 private theorem eventually_mongeAmpereMeasure_closedBall_div_lt {x y : E} {A : E →L[ℝ] E}
     (hA : (fun p : E × E => p.2 - y - A (p.1 - x))
       =o[subdifferentialNhds (innerₗ E) f x] fun p => p.1 - x)
@@ -245,12 +263,14 @@ private theorem eventually_mongeAmpereMeasure_closedBall_div_lt {x y : E} {A : E
         addHaar_image_add_smul_div_addHaar_closedBall μ x y hr.1 _
     _ < b := hεb
 
-/-- **The density of the Monge–Ampère measure at a point of second-order differentiability.** Let
-`f : E → EReal` be convex (convex real epigraph, never `⊥`) and `x` an interior point of its
-effective domain at which the subdifferential has the first-order expansion
-`y' = y + A (x' - x) + o(‖x' - x‖)`, uniformly over the subgradients `y'` at points `x'` near
-`x`. Then for every additive Haar measure `μ`, the Aleksandrov Monge–Ampère measure of `f` has
-density `det A` at `x`: `MA_f(closedBall x r) / μ(closedBall x r) → det A` as `r → 0⁺`. -/
+/-- *The density of the Monge–Ampère measure at a point of second-order differentiability.* Let
+{lean}`f : E → EReal` be convex (convex real epigraph, never {lean}`(⊥ : EReal)`) and {lean}`x` an
+interior point of its effective domain at which the subdifferential has the first-order expansion
+$`y' = y + A (x' - x) + o(\|x' - x\|)`, uniformly over the subgradients $`y'` at points $`x'` near
+{lean}`x`. Then for every additive Haar measure {lean}`μ`, the Aleksandrov Monge–Ampère measure of
+{lean}`f` has density $`\det A` at {lean}`x`:
+$`\operatorname{MA}_f(\operatorname{closedBall}(x, r)) / \mu(\operatorname{closedBall}(x, r)) \to \det A`
+as $`r \to 0^+`. -/
 theorem tendsto_mongeAmpereMeasure_closedBall_div (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2})
     (hbot : ∀ x, f x ≠ ⊥) {x y : E} (hx : x ∈ interior {x | f x ≠ ⊤}) {A : E →L[ℝ] E}
     (hA : (fun p : E × E => p.2 - y - A (p.1 - x))
@@ -292,10 +312,11 @@ theorem tendsto_mongeAmpereMeasure_closedBall_div (hf : Convex ℝ {p : E × ℝ
         exact ENNReal.div_le_div_right (measure_mono hsub) _
   · exact eventually_mongeAmpereMeasure_closedBall_div_lt μ hA hdet0 hB0 hBtop hMA hb
 
-/-- If almost every point `x` of the interior `D` of the effective domain has a first-order
-expansion of the subdifferential with derivative `H x`, then there is a measurable `S ⊆ D` of full
-measure in `D` on which the subdifferential is the single gradient, with the expansion centred at
-the gradient and `H x` positive, and on which `H` agrees with a measurable map. -/
+/-- If almost every point $`x` of the interior $`D` of the effective domain has a first-order
+expansion of the subdifferential with derivative $`H(x)`, then there is a measurable
+$`S \subseteq D` of full measure in $`D` on which the subdifferential is the single gradient, with
+the expansion centred at the gradient and $`H(x)` positive, and on which {lean}`H` agrees with a
+measurable map. -/
 theorem exists_measurableSet_ae_eq_interior_subdifferential_eq_gradient
     (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2}) (hbot : ∀ x, f x ≠ ⊥) {H : E → E →L[ℝ] E}
     (hH : ∀ᵐ x ∂μ, x ∈ interior {x | f x ≠ ⊤} → ∃ y, (fun p : E × E => p.2 - y - H x (p.1 - x))
@@ -344,10 +365,11 @@ theorem exists_measurableSet_ae_eq_interior_subdifferential_eq_gradient
     fun x hx => hS₀ x hx.1, hHm.mk H, hHm.measurable_mk,
     fun x hx => by_contra fun h => hx.2 (subset_toMeasurable _ _ ⟨hx.1, h⟩)⟩
 
-/-- The weighted Monge–Ampère measure `MA_{f, g μ}` is the sum of a measure singular with respect
-to `μ` and of `μ` with the a.e.-measurable density `det (H x) * g (∇F x)` on the interior `D` of
-the effective domain. Off a measurable set `S` of full measure in `D`, `MA_{f, g μ}` is carried by
-the null set `D \ S`; on `S` it is computed by `withDensity_image_gradient_eq_setLIntegral`. -/
+/-- The weighted Monge–Ampère measure $`\operatorname{MA}_{f, g\mu}` is the sum of a measure
+singular with respect to {lean}`μ` and of {lean}`μ` with the a.e.-measurable density
+$`\det(H(x)) \cdot g(\nabla F(x))` on the interior $`D` of the effective domain. Off a measurable
+set $`S` of full measure in $`D`, $`\operatorname{MA}_{f, g\mu}` is carried by the null set
+$`D \setminus S`; on $`S` it is computed by {name}`withDensity_image_gradient_eq_setLIntegral`. -/
 private theorem exists_mongeAmpereMeasure_withDensity_eq_add_withDensity
     (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2}) (hbot : ∀ x, f x ≠ ⊥) {H : E → E →L[ℝ] E}
     (hH : ∀ᵐ x ∂μ, x ∈ interior {x | f x ≠ ⊤} → ∃ y, (fun p : E × E => p.2 - y - H x (p.1 - x))
@@ -405,14 +427,16 @@ private theorem exists_mongeAmpereMeasure_withDensity_eq_add_withDensity
   · rw [withDensity_indicator measurableSet_interior, restrict_congr_set hDS, ← hmain, add_comm,
       restrict_add_restrict_compl hSm]
 
-/-- **The density of the weighted Monge–Ampère measure.** Let `f : E → EReal` be convex (convex
-real epigraph, never `⊥`) with `D` the interior of its effective domain and real representative
-`F`, and let `H x` be, for almost every `x ∈ D`, a first-order expansion of the subdifferential of
-`f` at `x`: `y' = y + H x (x' - x) + o(‖x' - x‖)` for some `y`, uniformly over the subgradients
-`y'` at points `x'` near `x`. By Alexandrov's theorem such `H` exists, and `H x` is then the
-Alexandrov Hessian of `f` at `x`. For every additive Haar measure `μ` and measurable `g`, the
-Radon–Nikodym derivative of the Monge–Ampère measure `MA_{f, g μ}(s) = ∫_{∂f(s ∩ D)} g dμ` with
-respect to `μ` is `det (H x) * g (∇F x)` on `D` and `0` off `D`, almost everywhere. -/
+/-- *The density of the weighted Monge–Ampère measure.* Let {lean}`f : E → EReal` be convex (convex
+real epigraph, never {lean}`(⊥ : EReal)`) with $`D` the interior of its effective domain and real
+representative $`F`, and let $`H(x)` be, for almost every $`x \in D`, a first-order expansion of the
+subdifferential of {lean}`f` at $`x`: $`y' = y + H x (x' - x) + o(\|x' - x\|)` for some $`y`,
+uniformly over the subgradients $`y'` at points $`x'` near $`x`. By Alexandrov's theorem such
+{lean}`H` exists, and $`H(x)` is then the Alexandrov Hessian of {lean}`f` at $`x`. For every
+additive Haar measure {lean}`μ` and measurable {lean}`g`, the Radon–Nikodym derivative of the
+Monge–Ampère measure $`\operatorname{MA}_{f, g\mu}(s) = \int_{\partial f(s \cap D)} g \, d\mu` with
+respect to {lean}`μ` is $`\det(H(x)) \cdot g(\nabla F(x))` on $`D` and $`0` off $`D`, almost
+everywhere. -/
 theorem rnDeriv_mongeAmpereMeasure_withDensity_ae_eq (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2})
     (hbot : ∀ x, f x ≠ ⊥) {H : E → E →L[ℝ] E}
     (hH : ∀ᵐ x ∂μ, x ∈ interior {x | f x ≠ ⊤} → ∃ y, (fun p : E × E => p.2 - y - H x (p.1 - x))
@@ -425,15 +449,16 @@ theorem rnDeriv_mongeAmpereMeasure_withDensity_ae_eq (hf : Convex ℝ {p : E × 
     exists_mongeAmpereMeasure_withDensity_eq_add_withDensity μ hf hbot hH hg
   exact (eq_rnDeriv₀ hφ hs hadd).symm
 
-/-- **The density of the Monge–Ampère measure is the determinant of the Alexandrov Hessian.** Let
-`f : E → EReal` be convex (convex real epigraph, never `⊥`), and let `H x` be, for almost every
-`x` in the interior `D` of the effective domain, a first-order expansion of the subdifferential of
-`f` at `x`: `y' = y + H x (x' - x) + o(‖x' - x‖)` for some `y`, uniformly over the subgradients
-`y'` at points `x'` near `x`. By Alexandrov's theorem such `H` exists, and `H x` is then the
-Alexandrov Hessian of `f` at `x`. For every additive Haar measure `μ`, the Radon–Nikodym
-derivative of the Aleksandrov Monge–Ampère measure `MA_f` with respect to `μ` is `det (H x)` on
-`D` and `0` off `D`, almost everywhere. This is the case `g = 1` of
-`rnDeriv_mongeAmpereMeasure_withDensity_ae_eq`. -/
+/-- *The density of the Monge–Ampère measure is the determinant of the Alexandrov Hessian.* Let
+{lean}`f : E → EReal` be convex (convex real epigraph, never {lean}`(⊥ : EReal)`), and let $`H(x)`
+be, for almost every $`x` in the interior $`D` of the effective domain, a first-order expansion of
+the subdifferential of {lean}`f` at $`x`: $`y' = y + H x (x' - x) + o(\|x' - x\|)` for some $`y`,
+uniformly over the subgradients $`y'` at points $`x'` near $`x`. By Alexandrov's theorem such
+{lean}`H` exists, and $`H(x)` is then the Alexandrov Hessian of {lean}`f` at $`x`. For every
+additive Haar measure {lean}`μ`, the Radon–Nikodym derivative of the Aleksandrov Monge–Ampère
+measure $`\operatorname{MA}_f` with respect to {lean}`μ` is $`\det(H(x))` on $`D` and $`0` off $`D`,
+almost everywhere. This is the case $`g = 1` of
+{name}`rnDeriv_mongeAmpereMeasure_withDensity_ae_eq`. -/
 theorem rnDeriv_mongeAmpereMeasure_ae_eq (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2})
     (hbot : ∀ x, f x ≠ ⊥) {H : E → E →L[ℝ] E}
     (hH : ∀ᵐ x ∂μ, x ∈ interior {x | f x ≠ ⊤} → ∃ y, (fun p : E × E => p.2 - y - H x (p.1 - x))
@@ -443,14 +468,14 @@ theorem rnDeriv_mongeAmpereMeasure_ae_eq (hf : Convex ℝ {p : E × ℝ | f p.1 
   simpa [withDensity_one] using
     rnDeriv_mongeAmpereMeasure_withDensity_ae_eq μ hf hbot hH (g := 1) measurable_const
 
-/-- **Lebesgue decomposition of the weighted Monge–Ampère measure.** Let `f : E → EReal` be convex
-(convex real epigraph, never `⊥`) with `D` the interior of its effective domain and real
-representative `F`, and let `H x` be, for almost every `x ∈ D`, a first-order expansion of the
-subdifferential of `f` at `x` (the Alexandrov Hessian, see
-`rnDeriv_mongeAmpereMeasure_withDensity_ae_eq`). Then for every additive Haar measure `μ` and
-measurable `g`, the Monge–Ampère measure weighted by `g μ` splits as
-`MA_{f, g μ} = (MA_{f, g μ})ˢ + det (H x) g (∇F x) dx` on `D`, where `(MA_{f, g μ})ˢ` is the part
-singular with respect to `μ`. -/
+/-- *Lebesgue decomposition of the weighted Monge–Ampère measure.* Let {lean}`f : E → EReal` be
+convex (convex real epigraph, never {lean}`(⊥ : EReal)`) with $`D` the interior of its effective
+domain and real representative $`F`, and let $`H(x)` be, for almost every $`x \in D`, a first-order
+expansion of the subdifferential of {lean}`f` at $`x` (the Alexandrov Hessian, see
+{name}`rnDeriv_mongeAmpereMeasure_withDensity_ae_eq`). Then for every additive Haar measure
+{lean}`μ` and measurable {lean}`g`, the Monge–Ampère measure weighted by $`g \mu` splits as
+$`\operatorname{MA}_{f, g\mu} = (\operatorname{MA}_{f, g\mu})^s + \det(H(x)) g(\nabla F(x)) \, dx`
+on $`D`, where $`(\operatorname{MA}_{f, g\mu})^s` is the part singular with respect to {lean}`μ`. -/
 theorem mongeAmpereMeasure_withDensity_eq_singularPart_add_withDensity
     (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2}) (hbot : ∀ x, f x ≠ ⊥) {H : E → E →L[ℝ] E}
     (hH : ∀ᵐ x ∂μ, x ∈ interior {x | f x ≠ ⊤} → ∃ y, (fun p : E × E => p.2 - y - H x (p.1 - x))
@@ -467,14 +492,15 @@ theorem mongeAmpereMeasure_withDensity_eq_singularPart_add_withDensity
     ← eq_singularPart hφ.measurable_mk hs hadd]
   exact hadd
 
-/-- **Lebesgue decomposition of the Monge–Ampère measure.** Let `f : E → EReal` be convex
-(convex real epigraph, never `⊥`) with `D` the interior of its effective domain, and let `H x` be,
-for almost every `x ∈ D`, a first-order expansion of the subdifferential of `f` at `x` (the
-Alexandrov Hessian, see `rnDeriv_mongeAmpereMeasure_ae_eq`). Then for every additive Haar measure
-`μ`, the Aleksandrov Monge–Ampère measure splits as `MA_f = (MA_f)ˢ + det (H x) dx` on `D`, where
-`(MA_f)ˢ` is the part singular with respect to `μ`. So the Alexandrov Hessian determines exactly
-the absolutely continuous part of `MA_f`. This is the case `g = 1` of
-`mongeAmpereMeasure_withDensity_eq_singularPart_add_withDensity`. -/
+/-- *Lebesgue decomposition of the Monge–Ampère measure.* Let {lean}`f : E → EReal` be convex
+(convex real epigraph, never {lean}`(⊥ : EReal)`) with $`D` the interior of its effective domain,
+and let $`H(x)` be, for almost every $`x \in D`, a first-order expansion of the subdifferential of
+{lean}`f` at $`x` (the Alexandrov Hessian, see {name}`rnDeriv_mongeAmpereMeasure_ae_eq`). Then for
+every additive Haar measure {lean}`μ`, the Aleksandrov Monge–Ampère measure splits as
+$`\operatorname{MA}_f = (\operatorname{MA}_f)^s + \det(H(x)) \, dx` on $`D`, where
+$`(\operatorname{MA}_f)^s` is the part singular with respect to {lean}`μ`. So the Alexandrov Hessian
+determines exactly the absolutely continuous part of $`\operatorname{MA}_f`. This is the case
+$`g = 1` of {name}`mongeAmpereMeasure_withDensity_eq_singularPart_add_withDensity`. -/
 theorem mongeAmpereMeasure_eq_singularPart_add_withDensity
     (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2}) (hbot : ∀ x, f x ≠ ⊥) {H : E → E →L[ℝ] E}
     (hH : ∀ᵐ x ∂μ, x ∈ interior {x | f x ≠ ⊤} → ∃ y, (fun p : E × E => p.2 - y - H x (p.1 - x))
@@ -485,12 +511,14 @@ theorem mongeAmpereMeasure_eq_singularPart_add_withDensity
     mongeAmpereMeasure_withDensity_eq_singularPart_add_withDensity μ hf hbot hH (g := 1)
       measurable_const
 
-/-- **Lebesgue decomposition of the Monge–Ampère measure, with the Alexandrov Hessian.** For a
-convex `f : E → EReal` (convex real epigraph, never `⊥`) and an additive Haar measure `μ`, there is
-a map `H` giving, at almost every point `x` of the effective domain, the positive derivative of the
-subdifferential of `f`, `y' = ∇F x + H x (x' - x) + o(‖x' - x‖)` with `F x = (f x).toReal`
-(Alexandrov's theorem), and for any such `H` the Aleksandrov Monge–Ampère measure is
-`MA_f = (MA_f)ˢ + det (H x) dx` on the interior of the effective domain. -/
+/-- *Lebesgue decomposition of the Monge–Ampère measure, with the Alexandrov Hessian.* For a convex
+{lean}`f : E → EReal` (convex real epigraph, never {lean}`(⊥ : EReal)`) and an additive Haar measure
+{lean}`μ`, there is a map $`H` giving, at almost every point $`x` of the effective domain, the
+positive derivative of the subdifferential of {lean}`f`,
+$`y' = \nabla F x + H x (x' - x) + o(\|x' - x\|)` with $`F(x) = \operatorname{toReal}(f(x))`
+(Alexandrov's theorem), and for any such $`H` the Aleksandrov Monge–Ampère measure is
+$`\operatorname{MA}_f = (\operatorname{MA}_f)^s + \det(H(x)) \, dx` on the interior of the effective
+domain. -/
 theorem exists_mongeAmpereMeasure_eq_singularPart_add_withDensity
     (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2}) (hbot : ∀ x, f x ≠ ⊥) :
     ∃ H : E → E →L[ℝ] E, (∀ᵐ x ∂μ, f x ≠ ⊤ → (H x).IsPositive ∧
@@ -512,13 +540,16 @@ theorem exists_mongeAmpereMeasure_eq_singularPart_add_withDensity
   filter_upwards [hH] with x hx hxD
   exact ⟨_, (hx (interior_subset hxD)).2⟩
 
-/-- **An Aleksandrov solution solves the equation almost everywhere.** If the Aleksandrov
-Monge–Ampère measure of a convex `f : E → EReal` (convex real epigraph, never `⊥`) is absolutely
-continuous with an a.e.-measurable density `g`, that is, `f` is an Aleksandrov solution of
-`det D²f = g`, then `det (H x) = g x` for almost every `x` in the interior `D` of the effective
-domain, where `H` is the Alexandrov Hessian as in `rnDeriv_mongeAmpereMeasure_ae_eq`, and `g = 0`
-almost everywhere off `D`. The converse fails: a cone has Alexandrov Hessian determinant `0` almost
-everywhere but singular Monge–Ampère measure (`mongeAmpereMeasure_mul_norm_sub`). -/
+/-- *An Aleksandrov solution solves the equation almost everywhere.* If the Aleksandrov Monge–Ampère
+measure of a convex {lean}`f : E → EReal` (convex real epigraph, never {lean}`(⊥ : EReal)`) is
+absolutely continuous with an a.e.-measurable density {lean}`g`, that is, {lean}`f` is an
+Aleksandrov solution of $`\det D^2f = g`, then $`\det(H(x)) = g(x)` for almost every $`x` in the
+interior $`D` of the effective domain, where {lean}`H` is the Alexandrov Hessian as in
+{name}`rnDeriv_mongeAmpereMeasure_ae_eq`, and $`g = 0` almost everywhere off $`D`. The converse
+fails: a cone has Alexandrov Hessian determinant $`0` almost everywhere but singular Monge–Ampère
+measure
+({name (scope := "TauCeti.Analysis.Convex.MongeAmpere.Cone")}`TauCeti.mongeAmpereMeasure_mul_norm_sub`).
+-/
 theorem ae_eq_indicator_ofReal_det_of_mongeAmpereMeasure_eq_withDensity
     (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2}) (hbot : ∀ x, f x ≠ ⊥) {H : E → E →L[ℝ] E}
     (hH : ∀ᵐ x ∂μ, x ∈ interior {x | f x ≠ ⊤} → ∃ y, (fun p : E × E => p.2 - y - H x (p.1 - x))
@@ -529,16 +560,17 @@ theorem ae_eq_indicator_ofReal_det_of_mongeAmpereMeasure_eq_withDensity
   rw [← hMA] at h
   exact h.symm.trans (rnDeriv_mongeAmpereMeasure_ae_eq μ hf hbot hH)
 
-/-- **The Monge–Ampère equation of a transport potential holds almost everywhere.** Let
-`f : E → EReal` be convex (convex real epigraph, never `⊥`) with `D` the interior of its effective
-domain and real representative `F`, and let `H x` be, for almost every `x ∈ D`, a first-order
-expansion of the subdifferential of `f` at `x` (the Alexandrov Hessian, see
-`rnDeriv_mongeAmpereMeasure_withDensity_ae_eq`). Let `μ` be an additive Haar measure, and let
-`ν₁ ≪ μ` have a Lebesgue decomposition with respect to `μ` (for instance, be σ-finite). If the
-Monge–Ampère measure of `f` weighted by `ν₁` is `ν₀`, that is, `f` is a weak solution of the
-transport equation from `ν₀` to `ν₁`, then the densities `g₀ = dν₀/dμ` and `g₁ = dν₁/dμ`
-satisfy the Jacobian equation `g₀ x = g₁ (∇F x) * det (H x)` for almost every `x ∈ D`, and
-`g₀ = 0` almost everywhere off `D`. -/
+/-- *The Monge–Ampère equation of a transport potential holds almost everywhere.* Let
+{lean}`f : E → EReal` be convex (convex real epigraph, never {lean}`(⊥ : EReal)`) with $`D` the
+interior of its effective domain and real representative $`F`, and let $`H(x)` be, for almost every
+$`x \in D`, a first-order expansion of the subdifferential of {lean}`f` at $`x` (the Alexandrov
+Hessian, see {name}`rnDeriv_mongeAmpereMeasure_withDensity_ae_eq`). Let {lean}`μ` be an additive
+Haar measure, and let $`\nu_1 \ll \mu` have a Lebesgue decomposition with respect to {lean}`μ` (for
+instance, be σ-finite). If the Monge–Ampère measure of {lean}`f` weighted by {lean}`ν₁` is
+{lean}`ν₀`, that is, {lean}`f` is a weak solution of the transport equation from {lean}`ν₀` to
+{lean}`ν₁`, then the densities $`g_0 = d\nu_0/d\mu` and $`g_1 = d\nu_1/d\mu` satisfy the Jacobian
+equation $`g_0(x) = g_1(\nabla F(x)) \cdot \det(H(x))` for almost every $`x \in D`, and $`g_0 = 0`
+almost everywhere off $`D`. -/
 theorem rnDeriv_ae_eq_indicator_ofReal_det_mul_rnDeriv_of_mongeAmpereMeasure_eq
     (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2}) (hbot : ∀ x, f x ≠ ⊥) {H : E → E →L[ℝ] E}
     (hH : ∀ᵐ x ∂μ, x ∈ interior {x | f x ≠ ⊤} → ∃ y, (fun p : E × E => p.2 - y - H x (p.1 - x))

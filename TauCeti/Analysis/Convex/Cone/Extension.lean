@@ -8,53 +8,60 @@ module
 public import Mathlib.Analysis.Convex.Cone.Extension
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
 public import Mathlib.Topology.Instances.Real.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hahn–Banach for sublinear functions and a sandwich theorem for positive relations
 
-For a sublinear function `N : E → ℝ` on a real vector space and a vector `v`, some linear
-functional bounded above by `N` agrees with `N` at `v`. This is Mathlib's
-`exists_extension_of_le_sublinear` applied to the functional `c • v ↦ c * N v` on the span of `v`.
-If `E` is a topological additive group and `N` is bounded above on a neighbourhood of `0`, every
-linear functional bounded above by `N` is continuous, so the functional can be taken continuous.
+For a sublinear function $`N : E \to \mathbb{R}` on a real vector space and a vector $`v`, some
+linear functional bounded above by $`N` agrees with $`N` at $`v`. This is Mathlib's
+{name}`exists_extension_of_le_sublinear` applied to the functional $`c \cdot v \mapsto c \cdot N(v)`
+on the span of $`v`. If $`E` is a topological additive group and $`N` is bounded above on a
+neighbourhood of $`0`, every linear functional bounded above by $`N` is continuous, so the
+functional can be taken continuous.
 
-For sublinear functions `N₁`, `N₂`, a linear functional bounded above by `N₁ + N₂` is the sum of
-linear functionals bounded above by `N₁` and by `N₂`. This is `exists_extension_of_le_sublinear`
-on `E × E`, for the sublinear function `(u, w) ↦ N₁ u + N₂ w` and the functional `(u, u) ↦ g u`
-on the diagonal. In terms of support functions, it says that the set of linear minorants of
-`N₁ + N₂` is the sum of the sets of linear minorants of `N₁` and of `N₂`.
+For sublinear functions $`N_1`, $`N_2`, a linear functional bounded above by $`N_1 + N_2` is the sum
+of linear functionals bounded above by $`N_1` and by $`N_2`. This is
+{name}`exists_extension_of_le_sublinear` on $`E \times E`, for the sublinear function
+$`(u, w) \mapsto N_1 u + N_2 w` and the functional $`(u, u) \mapsto g u` on the diagonal. In terms
+of support functions, it says that the set of linear minorants of $`N_1 + N_2` is the sum of the
+sets of linear minorants of $`N_1` and of $`N_2`.
 
-For a linear map `A : E →ₗ[ℝ] F` and a sublinear function `N : F → ℝ`, a linear functional
-bounded above by `N ∘ A` is `h ∘ A` for a linear functional `h` on `F` bounded above by `N`. This
-is `exists_extension_of_le_sublinear` on `E × F`, for the sublinear function `(u, w) ↦ N w` and
-the functional `(u, A u) ↦ g u` on the graph of `A`. In terms of support functions, the linear
-minorants of `N ∘ A` are the pullbacks along `A` of the linear minorants of `N`.
+For a linear map $`A : E \to F` over $`\mathbb{R}` and a sublinear function $`N : F \to \mathbb{R}`,
+a linear functional bounded above by $`N \circ A` is $`h \circ A` for a linear functional $`h` on
+$`F` bounded above by $`N`. This is {name}`exists_extension_of_le_sublinear` on $`E \times F`, for
+the sublinear function $`(u, w) \mapsto N w` and the functional $`(u, A u) \mapsto g u` on the graph
+of $`A`. In terms of support functions, the linear minorants of $`N \circ A` are the pullbacks along
+$`A` of the linear minorants of $`N`.
 
-For two families `x i` and `y j` whose cones span `E` by differences, a linear functional `T` with
-prescribed lower bounds `f i ≤ T (x i)` and upper bounds `T (y j) ≤ h j` exists exactly when every
-equality `∑ aᵢ xᵢ = ∑ bⱼ yⱼ` with nonnegative coefficients respects the bounds,
-`∑ aᵢ f i ≤ ∑ bⱼ h j`. This is the M. Riesz extension theorem for the cone of pairs
-`(∑ bⱼ yⱼ - ∑ aᵢ xᵢ, t)` with `∑ bⱼ h j - ∑ aᵢ f i ≤ t`, and the functional `(0, t) ↦ t`.
+For two families $`x(i)` and $`y(j)` whose cones span $`E` by differences, a linear functional $`T`
+with prescribed lower bounds $`f(i) \le T(x(i))` and upper bounds $`T(y(j)) \le h(j)` exists exactly
+when every equality $`\sum a_i x_i = \sum b_j y_j` with nonnegative coefficients respects the
+bounds, $`\sum a_i f(i) \le \sum b_j h(j)`. This is the M. Riesz extension theorem for the cone of
+pairs $`(\sum b_j y_j - \sum a_i x_i, t)` with $`\sum b_j h(j) - \sum a_i f(i) \le t`, and the
+functional $`(0, t) \mapsto t`.
 
 ## Main results
 
-* `TauCeti.exists_linearMap_le_sublinear_apply_eq`: a linear functional `g ≤ N` with
-  `g v = N v`.
-* `TauCeti.exists_continuousLinearMap_le_sublinear_apply_eq`: the same with `g` continuous,
-  when `N` is bounded above near `0`.
-* `TauCeti.exists_linearMap_le_sublinear_add_eq`: a linear functional `g ≤ N₁ + N₂` splits as
-  `g₁ + g₂` with `g₁ ≤ N₁` and `g₂ ≤ N₂`.
-* `TauCeti.exists_linearMap_le_sublinear_comp_eq`: a linear functional `g ≤ N ∘ A` factors as
-  `h ∘ A` with `h ≤ N`.
-* `TauCeti.exists_linearMap_sandwich_iff`: a linear functional between prescribed lower values on
-  one family and upper values on another exists iff positive relations respect the values.
-* `TauCeti.exists_finsupp_sub_of_mem_span`: every vector in the span of a family is a difference
-  of two nonnegative combinations of it, which gives the spanning hypothesis of the sandwich
-  theorem.
+* {forward}`TauCeti.exists_linearMap_le_sublinear_apply_eq`: a linear functional $`g \le N` with
+  $`g(v) = N(v)`.
+* {forward}`TauCeti.exists_continuousLinearMap_le_sublinear_apply_eq`: the same with $`g`
+  continuous, when $`N` is bounded above near $`0`.
+* {forward}`TauCeti.exists_linearMap_le_sublinear_add_eq`: a linear functional $`g \le N_1 + N_2`
+  splits as $`g_1 + g_2` with $`g_1 \le N_1` and $`g_2 \le N_2`.
+* {forward}`TauCeti.exists_linearMap_le_sublinear_comp_eq`: a linear functional $`g \le N \circ A`
+  factors as $`h \circ A` with $`h \le N`.
+* {forward}`TauCeti.exists_linearMap_sandwich_iff`: a linear functional between prescribed lower
+  values on one family and upper values on another exists iff positive relations respect the values.
+* {forward}`TauCeti.exists_finsupp_sub_of_mem_span`: every vector in the span of a family is a
+  difference of two nonnegative combinations of it, which gives the spanning hypothesis of the
+  sandwich theorem.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Vol. II,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Vol. II,
   Section 7.3.a, pp. 89–94, where the sandwich theorem yields Hilbert space factorizations.
 -/
 
@@ -67,8 +74,9 @@ namespace TauCeti
 
 variable {E : Type*} [AddCommGroup E] [Module ℝ E]
 
-/-- **Hahn–Banach at one vector.** For a positively homogeneous subadditive `N : E → ℝ` and a
-vector `v`, some linear functional bounded above by `N` takes the value `N v` at `v`. -/
+/-- *Hahn–Banach at one vector.* For a positively homogeneous subadditive $`N : E \to \mathbb{R}`
+and a vector {lean}`v`, some linear functional bounded above by {lean}`N` takes the value
+{lean}`N v` at {lean}`v`. -/
 theorem exists_linearMap_le_sublinear_apply_eq (N : E → ℝ)
     (N_hom : ∀ c : ℝ, 0 < c → ∀ x, N (c • x) = c * N x) (N_add : ∀ x y, N (x + y) ≤ N x + N y)
     (v : E) : ∃ g : E →ₗ[ℝ] ℝ, (∀ x, g x ≤ N x) ∧ g v = N v := by
@@ -96,10 +104,10 @@ theorem exists_linearMap_le_sublinear_apply_eq (N : E → ℝ)
   exact ⟨g, hg_le, (hg_eq ⟨v, Submodule.mem_span_singleton_self v⟩).trans
     (LinearPMap.mkSpanSingleton'_apply_self _ _ _ _)⟩
 
-/-- **Continuous Hahn–Banach at one vector.** On a real vector space with a topology making it a
-topological additive group, for a positively homogeneous subadditive `N : E → ℝ` that is bounded
-above on a neighbourhood of `0` and a vector `v`, some continuous linear functional bounded above
-by `N` takes the value `N v` at `v`. -/
+/-- *Continuous Hahn–Banach at one vector.* On a real vector space with a topology making it a
+topological additive group, for a positively homogeneous subadditive $`N : E \to \mathbb{R}` that is
+bounded above on a neighbourhood of $`0` and a vector {lean}`v`, some continuous linear functional
+bounded above by {lean}`N` takes the value {lean}`N v` at {lean}`v`. -/
 theorem exists_continuousLinearMap_le_sublinear_apply_eq [TopologicalSpace E]
     [IsTopologicalAddGroup E] (N : E → ℝ)
     (N_hom : ∀ c : ℝ, 0 < c → ∀ x, N (c • x) = c * N x) (N_add : ∀ x y, N (x + y) ≤ N x + N y)
@@ -128,9 +136,9 @@ theorem exists_continuousLinearMap_le_sublinear_apply_eq [TopologicalSpace E]
     nlinarith
   exact ⟨⟨g, continuous_of_continuousAt_zero g hcont⟩, hg_le, hg_v⟩
 
-/-- **Splitting below a sum of sublinear functions.** For positively homogeneous subadditive
-`N₁ N₂ : E → ℝ`, every linear functional bounded above by `N₁ + N₂` is the sum of a linear
-functional bounded above by `N₁` and one bounded above by `N₂`. -/
+/-- *Splitting below a sum of sublinear functions.* For positively homogeneous subadditive
+$`N_1 N_2 : E \to \mathbb{R}`, every linear functional bounded above by $`N_1 + N_2` is the sum of a
+linear functional bounded above by {lean}`N₁` and one bounded above by {lean}`N₂`. -/
 theorem exists_linearMap_le_sublinear_add_eq (N₁ N₂ : E → ℝ)
     (N₁_hom : ∀ c : ℝ, 0 < c → ∀ x, N₁ (c • x) = c * N₁ x)
     (N₁_add : ∀ x y, N₁ (x + y) ≤ N₁ x + N₁ y)
@@ -156,9 +164,10 @@ theorem exists_linearMap_le_sublinear_add_eq (N₁ N₂ : E → ℝ)
   · ext u
     simpa [← map_add] using hL_eq ⟨(u, u), (hD _).2 rfl⟩
 
-/-- **Factoring through a linear map below a sublinear function.** For a linear map
-`A : E →ₗ[ℝ] F` and a positively homogeneous subadditive `N : F → ℝ`, every linear functional on
-`E` bounded above by `N ∘ A` is `h ∘ A` for a linear functional `h` on `F` bounded above by `N`.
+/-- *Factoring through a linear map below a sublinear function.* For a linear map
+{lean}`A : E →ₗ[ℝ] F` and a positively homogeneous subadditive $`N : F \to \mathbb{R}`, every linear
+functional on {lean}`E` bounded above by $`N \circ A` is $`h \circ A` for a linear functional $`h`
+on {lean}`F` bounded above by {lean}`N`.
 -/
 theorem exists_linearMap_le_sublinear_comp_eq {F : Type*} [AddCommGroup F] [Module ℝ F]
     (A : E →ₗ[ℝ] F) (N : F → ℝ) (N_hom : ∀ c : ℝ, 0 < c → ∀ x, N (c • x) = c * N x)
@@ -185,8 +194,8 @@ theorem exists_linearMap_le_sublinear_comp_eq {F : Type*} [AddCommGroup F] [Modu
   simp only [LinearPMap.mk_apply, LinearMap.domRestrict_apply, map_add, hL0] at h
   simpa using h
 
-/-- The M. Riesz extension step of `TauCeti.exists_linearMap_sandwich_iff`, for nonnegative
-coefficients from arbitrary `ℝ≥0`-modules `A` and `B`. -/
+/-- The M. Riesz extension step of {forward}`TauCeti.exists_linearMap_sandwich_iff`, for nonnegative
+coefficients from arbitrary $`\mathbb{R}\ge0`-modules {lean}`A` and {lean}`B`. -/
 private lemma exists_linearMap_le_sub {A B : Type*} [AddCommMonoid A] [Module ℝ≥0 A]
     [AddCommMonoid B] [Module ℝ≥0 B] (Lx : A →ₗ[ℝ≥0] E) (Ly : B →ₗ[ℝ≥0] E) (Lf : A →ₗ[ℝ≥0] ℝ)
     (Lh : B →ₗ[ℝ≥0] ℝ) (span : ∀ v, ∃ a b, v = Lx a - Ly b)
@@ -239,11 +248,11 @@ private lemma exists_linearMap_le_sub {A B : Type*} [AddCommMonoid A] [Module �
   simp only [LinearMap.neg_apply, LinearMap.coe_comp, Function.comp_apply, LinearMap.inl_apply]
   linarith
 
-/-- **Sandwich theorem for positive relations.** Let `x : I → E` and `y : J → E` be families such
-that every vector is a nonnegative combination of the `x i` minus a nonnegative combination of the
-`y j`. A linear functional `T` with `f i ≤ T (x i)` for all `i` and `T (y j) ≤ h j` for all `j`
-exists exactly when every equality `∑ aᵢ xᵢ = ∑ bⱼ yⱼ` with nonnegative coefficients satisfies
-`∑ aᵢ f i ≤ ∑ bⱼ h j`. -/
+/-- *Sandwich theorem for positive relations.* Let $`x : I \to E` and $`y : J \to E` be families
+such that every vector is a nonnegative combination of the $`x(i)` minus a nonnegative combination
+of the $`y(j)`. A linear functional $`T` with $`f(i) \le T(x(i))` for all $`i` and
+$`T(y(j)) \le h(j)` for all $`j` exists exactly when every equality $`\sum a_i x_i = \sum b_j y_j`
+with nonnegative coefficients satisfies $`\sum a_i f(i) \le \sum b_j h(j)`. -/
 theorem exists_linearMap_sandwich_iff {I J : Type*} (x : I → E) (y : J → E) (f : I → ℝ)
     (h : J → ℝ)
     (span : ∀ v : E, ∃ (a : I →₀ ℝ≥0) (b : J →₀ ℝ≥0),
@@ -275,7 +284,7 @@ theorem exists_linearMap_sandwich_iff {I J : Type*} (x : I → E) (y : J → E) 
 
 /-- A vector in the real span of a family is a nonnegative combination of the family minus another
 nonnegative combination of it. This supplies the spanning hypothesis of
-`TauCeti.exists_linearMap_sandwich_iff` for a family spanning the space. -/
+{name}`TauCeti.exists_linearMap_sandwich_iff` for a family spanning the space. -/
 theorem exists_finsupp_sub_of_mem_span {I : Type*} {x : I → E} {v : E}
     (hv : v ∈ Submodule.span ℝ (Set.range x)) :
     ∃ a b : I →₀ ℝ≥0,

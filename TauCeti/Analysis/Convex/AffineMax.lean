@@ -13,6 +13,8 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Finset.Lattice.Fold
 
+set_option doc.verso true
+
 /-!
 # Dimension reduction for maxima of affine functions
 
@@ -22,7 +24,7 @@ plus one members. The coefficients depend on the family, and the same identity h
 point. This controls the arity of maxima in representations of piecewise affine functions.
 
 The argument follows Christoph Hertrich, Amitabh Basu, Marco Di Summa and Martin Skutella,
-*Towards lower bounds on the depth of ReLU neural networks*, arXiv:2105.14835v5, Propositions
+_Towards lower bounds on the depth of ReLU neural networks_, arXiv:2105.14835v5, Propositions
 4.5–4.6 and Theorem 4.1. An affine dependence of the linear parts yields a subfamily which can
 never lie strictly above its complement. Pairing subsets that differ by one member then gives
 an alternating identity; induction reduces the cardinality of each maximum.
@@ -213,7 +215,7 @@ nonempty subfamilies with at most dimension plus one members. The coefficients a
 of the evaluation point, and may be negative. This is the dimension-reduction theorem of
 Hertrich, Basu, Di Summa and Skutella, Theorem 4.1.
 
-The coefficients are indexed by the nonempty subsets of `s` satisfying the cardinality bound;
+The coefficients are indexed by the nonempty subsets of {lean}`s` satisfying the cardinality bound;
 thus no coefficient on an empty or oversized subfamily is needed. -/
 theorem _root_.Finset.exists_sup'_affineMap_eq_sum_intCast_mul_sup'
     [FiniteDimensional 𝕜 E] (s : Finset ι) (hs : s.Nonempty) (a : ι → E →ᵃ[𝕜] 𝕜) :

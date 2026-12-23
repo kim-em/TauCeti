@@ -12,38 +12,50 @@ import TauCeti.Analysis.Complex.NormSq
 import TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Orientation
 import TauCeti.Analysis.Complex.UpperHalfPlane.IdealRegion
 import TauCeti.Analysis.SpecialFunctions.Complex.Arg
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hyperbolic triangles and the Gauss–Bonnet formula
 
-A hyperbolic triangle with vertices `A`, `B`, `C` in `ℍ` is the intersection of the three closed
-half-planes bounded by the geodesic through two of the vertices and containing the third
-(`triangle`). Its interior angle at `A` is `interiorAngle A B C`, the angle between the
-geodesics from `A` to `B` and from `A` to `C` (defined in `Geodesic/InteriorAngle.lean`). The
-**Gauss–Bonnet formula** (`volume_triangle`) computes its invariant area as the angular defect
-`π - α - β - γ`.
+A hyperbolic triangle with vertices $`A`, $`B`, $`C` in $`\mathbb{H}` is the intersection of the
+three closed half-planes bounded by the geodesic through two of the vertices and containing the
+third ({forward (full := UpperHalfPlane.triangle)}`triangle`). Its interior angle at $`A` is
+{forward_lean (ns := UpperHalfPlane)}`interiorAngle A B C`, the angle between the geodesics from
+$`A` to $`B` and from $`A` to $`C` (defined in
+{module}`TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.InteriorAngle`). The *Gauss–Bonnet
+formula* ({forward (full := TauCeti.UpperHalfPlane.volume_triangle)}`volume_triangle`) computes its
+invariant area as the angular defect $`\pi - \alpha - \beta - \gamma`.
 
-The point-keyed API lives in the `UpperHalfPlane` namespace: `UpperHalfPlane.closedSide`,
-`UpperHalfPlane.triangle`. Membership is read off with
-`UpperHalfPlane.mem_closedSide_iff` and `UpperHalfPlane.mem_triangle_iff`. A triangle contains its
-vertices (`UpperHalfPlane.left_mem_triangle`), is invariant under cyclic permutation of them
-(`UpperHalfPlane.triangle_rotate`) and under every transposition
-(`UpperHalfPlane.triangle_swap_left`, `UpperHalfPlane.triangle_swap_right`,
-`UpperHalfPlane.triangle_reverse`). An interior angle is the Euclidean angle between any positive
-multiples of the two velocities (`interiorAngle_eq_angle_of_velocity_eq`).
+The point-keyed API lives in the {name}`UpperHalfPlane` namespace:
+{forward}`UpperHalfPlane.closedSide`, {forward}`UpperHalfPlane.triangle`. Membership is read off
+with {forward}`UpperHalfPlane.mem_closedSide_iff` and {forward}`UpperHalfPlane.mem_triangle_iff`. A
+triangle contains its vertices ({forward}`UpperHalfPlane.left_mem_triangle`), is invariant under
+cyclic permutation of them ({forward}`UpperHalfPlane.triangle_rotate`) and under every transposition
+({forward}`UpperHalfPlane.triangle_swap_left`, {forward}`UpperHalfPlane.triangle_swap_right`,
+{forward}`UpperHalfPlane.triangle_reverse`). An interior angle is the Euclidean angle between any
+positive multiples of the two velocities
+({forward (full := TauCeti.UpperHalfPlane.interiorAngle_eq_angle_of_velocity_eq)}`interiorAngle_eq_angle_of_velocity_eq`).
 
 Following Katok, the formula is first proved for triangles with a vertex at infinity
-(`volume_idealRegion`), and a general triangle is the difference of two such, cut along the
-geodesic through one vertex and the point at infinity of the opposite side. We normalise so that
-this point at infinity is `∞` itself: the side `AB` lies on the imaginary axis, and `C` lies to
-its right (`exists_smul_eq_normal_form`). In this normal form the triangle is described by
-three explicit inequalities (`mem_triangle_normal_form_iff`), it differs from `Δ₁ \ Δ₂` by a null
-arc (`triangle_subset_diff_union_of_normal_form`), and its three interior angles are read off the
-radius vectors of the two semicircles (`interiorAngle_I_geodesicLine_one`,
-`interiorAngle_geodesicLine_one_I`, `interiorAngle_of_normal_form`). The comparison of the two
-discs uses the radical-line identity `Complex.normSq_sub_ofReal_sub_normSq_sub_ofReal`.
+({name (full := TauCeti.UpperHalfPlane.volume_idealRegion)}`volume_idealRegion`), and a general
+triangle is the difference of two such, cut along the geodesic through one vertex and the point at
+infinity of the opposite side. We normalise so that this point at infinity is $`\infty` itself: the
+side $`AB` lies on the imaginary axis, and $`C` lies to its right
+({forward (full := TauCeti.UpperHalfPlane.exists_smul_eq_normal_form)}`exists_smul_eq_normal_form`).
+In this normal form the triangle is described by three explicit inequalities
+({forward (full := TauCeti.UpperHalfPlane.mem_triangle_normal_form_iff)}`mem_triangle_normal_form_iff`),
+it differs from $`\Delta_1 \setminus \Delta_2` by a null arc
+({forward}`TauCeti.UpperHalfPlane.triangle_subset_diff_union_of_normal_form`), and its three
+interior angles are read off the radius vectors of the two semicircles
+({forward (full := TauCeti.UpperHalfPlane.interiorAngle_I_geodesicLine_one)}`interiorAngle_I_geodesicLine_one`,
+{forward (full := TauCeti.UpperHalfPlane.interiorAngle_geodesicLine_one_I)}`interiorAngle_geodesicLine_one_I`,
+{forward (full := TauCeti.UpperHalfPlane.interiorAngle_of_normal_form)}`interiorAngle_of_normal_form`).
+The comparison of the two discs uses the radical-line identity
+{name}`Complex.normSq_sub_ofReal_sub_normSq_sub_ofReal`.
 
-Source: Katok, *Fuchsian groups, geodesic flows…*, Clay Math. Proc. 10 (2010), §5 p. 19–20:
+Source: Katok, _Fuchsian groups, geodesic flows…_, Clay Math. Proc. 10 (2010), §5 p. 19–20:
 the definition of a hyperbolic triangle and Theorem 5.4 (Gauss–Bonnet) with its proof.
 -/
 
@@ -58,16 +70,17 @@ namespace UpperHalfPlane
 
 open TauCeti.UpperHalfPlane
 
-/-! ### The closed half-plane bounded by the geodesic through two points -/
+/-! ## The closed half-plane bounded by the geodesic through two points -/
 
 open scoped Classical in
-/-- The closed half-plane bounded by the geodesic from `z` to `w` that contains `u`. -/
+/-- The closed half-plane bounded by the geodesic from {lean}`z` to {lean}`w` that contains
+{lean}`u`. -/
 def closedSide (z w u : ℍ) : Set ℍ :=
   if u ∈ rightHalfPlane (geodesicBetween z w) then closure (rightHalfPlane (geodesicBetween z w))
   else closure (leftHalfPlane (geodesicBetween z w))
 
 open scoped Classical in
-/-- Restatement of the body of `closedSide`, unfolded from the `def`. -/
+/-- Restatement of the body of {name}`closedSide`, unfolded from the definition. -/
 theorem closedSide_def (z w u : ℍ) :
     closedSide z w u =
       if u ∈ rightHalfPlane (geodesicBetween z w) then
@@ -75,8 +88,9 @@ theorem closedSide_def (z w u : ℍ) :
       else closure (leftHalfPlane (geodesicBetween z w)) := by
   rfl
 
-/-- Membership in a closed side: it is the closed right half-plane of the geodesic from `z` to
-`w` when `u` lies in the open right half-plane, and the closed left half-plane otherwise. -/
+/-- Membership in a closed side: it is the closed right half-plane of the geodesic from {lean}`z` to
+{lean}`w` when {lean}`u` lies in the open right half-plane, and the closed left half-plane
+otherwise. -/
 theorem mem_closedSide_iff {z w u x : ℍ} :
     x ∈ closedSide z w u ↔
       u ∈ rightHalfPlane (geodesicBetween z w) ∧
@@ -141,17 +155,17 @@ theorem closedSide_swap {z w u : ℍ}
 
 /-! ### Triangles -/
 
-/-- The hyperbolic triangle with vertices `A`, `B`, `C`: the intersection of the three closed
-half-planes bounded by the geodesic through two vertices and containing the third. -/
+/-- The hyperbolic triangle with vertices {lean}`A`, {lean}`B`, {lean}`C`: the intersection of the
+three closed half-planes bounded by the geodesic through two vertices and containing the third. -/
 def triangle (A B C : ℍ) : Set ℍ :=
   closedSide A B C ∩ closedSide B C A ∩ closedSide C A B
 
-/-- Restatement of the body of `triangle`, unfolded from the `def`. -/
+/-- Restatement of the body of {name}`triangle`, unfolded from the definition. -/
 theorem triangle_def (A B C : ℍ) :
     triangle A B C = closedSide A B C ∩ closedSide B C A ∩ closedSide C A B := by
   rfl
 
-/-- A point lies in the triangle `A B C` when it lies in each of its three closed sides. -/
+/-- A point lies in the triangle $`ABC` when it lies in each of its three closed sides. -/
 @[simp]
 theorem mem_triangle_iff {A B C z : ℍ} :
     z ∈ triangle A B C ↔ z ∈ closedSide A B C ∧ z ∈ closedSide B C A ∧ z ∈ closedSide C A B := by
@@ -169,15 +183,15 @@ theorem measurableSet_triangle (A B C : ℍ) : MeasurableSet (triangle A B C) :=
 theorem triangle_rotate (A B C : ℍ) : triangle B C A = triangle A B C := by
   rw [triangle_def, triangle_def, Set.inter_comm, ← Set.inter_assoc]
 
-/-- A triangle contains its first vertex; by `triangle_rotate`, it contains all three. -/
+/-- A triangle contains its first vertex; by {name}`triangle_rotate`, it contains all three. -/
 theorem left_mem_triangle (A B C : ℍ) : A ∈ triangle A B C :=
   mem_triangle_iff.2 ⟨range_geodesicLine_subset_closedSide _ _ _
     (mem_range_geodesicLine_geodesicBetween_left A B), mem_closedSide_self B C A,
     range_geodesicLine_subset_closedSide _ _ _ (mem_range_geodesicLine_geodesicBetween_right C A)⟩
 
-/-- The closed side of a triangle with two vertices at distinct parameters `s ≠ t` of a geodesic
-line `g`, and the third at any parameter `u`, is the closure of the left half-plane of `g` when
-`s < t` and the closure of the right half-plane otherwise. -/
+/-- The closed side of a triangle with two vertices at distinct parameters $`s \ne t` of a geodesic
+line {lean}`g`, and the third at any parameter {lean}`u`, is the closure of the left half-plane of
+{lean}`g` when $`s < t` and the closure of the right half-plane otherwise. -/
 theorem closedSide_geodesicLine (g : PSL(2, ℝ)) (s t u : ℝ) (hst : s ≠ t) :
     closedSide (geodesicLine g s) (geodesicLine g t) (geodesicLine g u) =
       if s < t then closure (leftHalfPlane g) else closure (rightHalfPlane g) := by
@@ -195,9 +209,9 @@ theorem closedSide_geodesicLine (g : PSL(2, ℝ)) (s t u : ℝ) (hst : s ≠ t) 
       rightHalfPlane_geodesicBetween_geodesicLine_of_lt g h]
     simp only [hnot, h.not_gt, ↓reduceIte]
 
-/-- The triangle on three distinct points of a geodesic line `g` is the intersection of the
-closures of the two half-planes of `g`, whatever their order: cyclically the three sides cannot all
-run the same way. -/
+/-- The triangle on three distinct points of a geodesic line {lean}`g` is the intersection of the
+closures of the two half-planes of {lean}`g`, whatever their order: cyclically the three sides
+cannot all run the same way. -/
 theorem triangle_geodesicLine (g : PSL(2, ℝ)) (a b c : ℝ) (hab : a ≠ b) (hbc : b ≠ c)
     (hca : c ≠ a) :
     triangle (geodesicLine g a) (geodesicLine g b) (geodesicLine g c) =
@@ -283,8 +297,9 @@ theorem smul_triangle (h : PSL(2, ℝ)) {A B C : ℍ} (hAB : A ≠ B) (hBC : B �
 
 /-! ### The Gauss–Bonnet formula -/
 
-/-- The closed side `B C` containing `A` is the closed disc bounded by the semicircle through
-`B` and `C`, when `C` lies to the right of `B` and `A` lies inside it. -/
+/-- The closed side $`BC` containing {lean}`A` is the closed disc bounded by the semicircle through
+{lean}`B` and {lean}`C`, when {lean}`C` lies to the right of {lean}`B` and {lean}`A` lies inside it.
+-/
 private theorem closedSide_eq_normSq_le_of_re_lt {B C A : ℍ} (hBC : B.re < C.re)
     (hA : A ∈ rightHalfPlane (geodesicBetween B C)) :
     closedSide B C A = {z : ℍ |
@@ -301,8 +316,9 @@ private theorem closedSide_eq_normSq_le_of_re_lt {B C A : ℍ} (hBC : B.re < C.r
   have e : (B.re - C.re) * (X - Y) = (C.re - B.re) * (Y - X) := by ring
   rw [e, mul_nonneg_iff_of_pos_left (sub_pos.2 hBC), sub_nonneg]
 
-/-- The closed side `C A` containing `B` is the complement of the open disc bounded by the
-semicircle through `A` and `C`, when `C` lies to the right of `A` and `B` lies outside it. -/
+/-- The closed side $`CA` containing {lean}`B` is the complement of the open disc bounded by the
+semicircle through {lean}`A` and {lean}`C`, when {lean}`C` lies to the right of {lean}`A` and
+{lean}`B` lies outside it. -/
 private theorem closedSide_eq_normSq_ge_of_re_lt {C A B : ℍ} (hAC : A.re < C.re)
     (hB : B ∈ rightHalfPlane (geodesicBetween C A)) :
     closedSide C A B = {z : ℍ |
@@ -316,10 +332,10 @@ private theorem closedSide_eq_normSq_ge_of_re_lt {C A B : ℍ} (hAC : A.re < C.r
   rw [h, circleCenter_comm, mul_nonneg_iff_of_pos_left hκ,
     mul_nonneg_iff_of_pos_left (sub_pos.2 hAC), sub_nonneg]
 
-/-- The triangle in normal form, with `A = I`, `B = i exp d` above it and `C` to the right, as
-a system of inequalities: to the right of the imaginary axis, inside the disc bounded by the
-semicircle through `B` and `C`, and outside the disc bounded by the semicircle through `I` and
-`C`. -/
+/-- The triangle in normal form, with $`A = I`, $`B = i \exp(d)` above it and {lean}`C` to the
+right, as a system of inequalities: to the right of the imaginary axis, inside the disc bounded by
+the semicircle through $`B` and {lean}`C`, and outside the disc bounded by the semicircle through
+$`I` and {lean}`C`. -/
 theorem mem_triangle_normal_form_iff {d : ℝ} (hd : 0 < d) {C : ℍ} (hC : 0 < C.re) (z : ℍ) :
     z ∈ triangle UpperHalfPlane.I (geodesicLine 1 d) C ↔
       0 ≤ z.re ∧
@@ -362,8 +378,8 @@ theorem mem_triangle_normal_form_iff {d : ℝ} (hd : 0 < d) {C : ℍ} (hC : 0 < 
   simp only [Set.mem_inter_iff, Set.mem_ofPred_eq]
   tauto
 
-/-- In normal form, the centre of the semicircle through `i exp d` and `C` lies to the left of
-the centre of the semicircle through `I` and `C`. -/
+/-- In normal form, the centre of the semicircle through $`i \exp(d)` and {lean}`C` lies to the left
+of the centre of the semicircle through $`I` and {lean}`C`. -/
 theorem circleCenter_lt_of_normal_form {d : ℝ} (hd : 0 < d) {C : ℍ} (hC : 0 < C.re) :
     circleCenter (geodesicLine 1 d) C < circleCenter UpperHalfPlane.I C := by
   have hBre : (geodesicLine 1 d).re = 0 := by rw [geodesicLine_one_apply]; rfl
@@ -377,8 +393,8 @@ theorem circleCenter_lt_of_normal_form {d : ℝ} (hd : 0 < d) {C : ℍ} (hC : 0 
     div_lt_div_iff_of_pos_right (by positivity)]
   nlinarith
 
-/-- In normal form, the ideal-vertex region over the semicircle through `i exp d` and `C` is
-contained in the one over the semicircle through `I` and `C`. -/
+/-- In normal form, the ideal-vertex region over the semicircle through $`i \exp(d)` and {lean}`C`
+is contained in the one over the semicircle through $`I` and {lean}`C`. -/
 private theorem idealRegionAbove_subset_of_normal_form {d : ℝ} (hd : 0 < d) {C : ℍ}
     (hC : 0 < C.re) :
     idealRegionAbove (circleCenter (geodesicLine 1 d) C)
@@ -413,7 +429,7 @@ private theorem diff_subset_triangle_of_normal_form {d : ℝ} (hd : 0 < d) {C : 
   exact h2 ⟨h0, hz, by rw [Real.sq_sqrt (Complex.normSq_nonneg _)]; exact le_of_not_ge hlt⟩
 
 /-- In normal form, the triangle lies in the difference of the two ideal-vertex regions, up to
-the arc `B C`. -/
+the arc $`BC`. -/
 private theorem triangle_subset_diff_union_of_normal_form {d : ℝ} (hd : 0 < d) {C : ℍ}
     (hC : 0 < C.re) :
     triangle UpperHalfPlane.I (geodesicLine 1 d) C ⊆
@@ -449,8 +465,9 @@ private theorem triangle_subset_diff_union_of_normal_form {d : ℝ} (hd : 0 < d)
     rw [mem_range_geodesicLine_geodesicBetween_iff_of_re_ne hBC.ne, h2,
       normSq_sub_circleCenter hBC.ne]
 
-/-- If the velocities at `P` of the geodesics to `Q₁` and `Q₂` are positive multiples of `v₁` and
-`v₂`, the interior angle at `P` is the Euclidean angle between `v₁` and `v₂`. -/
+/-- If the velocities at {lean}`P` of the geodesics to {lean}`Q₁` and {lean}`Q₂` are positive
+multiples of {lean}`v₁` and {lean}`v₂`, the interior angle at {lean}`P` is the Euclidean angle
+between {lean}`v₁` and {lean}`v₂`. -/
 theorem interiorAngle_eq_angle_of_velocity_eq {P Q₁ Q₂ : ℍ} {μ₁ μ₂ : ℝ} {v₁ v₂ : ℂ}
     (hμ₁ : 0 < μ₁) (hμ₂ : 0 < μ₂) (h₁ : velocity (geodesicBetween P Q₁) 0 = μ₁ * v₁)
     (h₂ : velocity (geodesicBetween P Q₂) 0 = μ₂ * v₂) :
@@ -459,7 +476,7 @@ theorem interiorAngle_eq_angle_of_velocity_eq {P Q₁ Q₂ : ℍ} {μ₁ μ₂ :
     InnerProductGeometry.angle_smul_left_of_pos _ _ hμ₁,
     InnerProductGeometry.angle_smul_right_of_pos _ _ hμ₂]
 
-/-- The interior angle at `I` of the triangle in normal form. -/
+/-- The interior angle at $`I` of the triangle in normal form. -/
 theorem interiorAngle_I_geodesicLine_one {d : ℝ} (hd : 0 < d) {C : ℍ} (hC : 0 < C.re) :
     interiorAngle UpperHalfPlane.I (geodesicLine 1 d) C =
       Real.arccos (circleCenter UpperHalfPlane.I C /
@@ -485,7 +502,7 @@ theorem interiorAngle_I_geodesicLine_one {d : ℝ} (hd : 0 < d) {C : ℍ} (hC : 
     ← RCLike.normSq_to_complex, RCLike.sqrt_normSq_eq_norm, UpperHalfPlane.coe_I, norm_sub_rev]
   simp
 
-/-- The interior angle at `i exp d` of the triangle in normal form. -/
+/-- The interior angle at $`i \exp(d)` of the triangle in normal form. -/
 theorem interiorAngle_geodesicLine_one_I {d : ℝ} (hd : 0 < d) {C : ℍ} (hC : 0 < C.re) :
     interiorAngle (geodesicLine 1 d) C UpperHalfPlane.I =
       π - Real.arccos (circleCenter (geodesicLine 1 d) C /
@@ -524,8 +541,8 @@ theorem interiorAngle_geodesicLine_one_I {d : ℝ} (hd : 0 < d) {C : ℍ} (hC : 
     ← RCLike.normSq_to_complex, RCLike.sqrt_normSq_eq_norm, ← Real.arccos_neg, ← neg_div]
   simp [hBre]
 
-/-- The interior angle at `C` of the triangle in normal form: the difference of the angles
-between the vertical through `C` and the two semicircles. -/
+/-- The interior angle at {lean}`C` of the triangle in normal form: the difference of the angles
+between the vertical through {lean}`C` and the two semicircles. -/
 theorem interiorAngle_of_normal_form {d : ℝ} (hd : 0 < d) {C : ℍ} (hC : 0 < C.re) :
     interiorAngle C UpperHalfPlane.I (geodesicLine 1 d) =
       Real.arccos ((C.re - circleCenter UpperHalfPlane.I C) /
@@ -562,8 +579,8 @@ theorem interiorAngle_of_normal_form {d : ℝ} (hd : 0 < d) {C : ℍ} (hC : 0 < 
     ← RCLike.normSq_to_complex, RCLike.sqrt_normSq_eq_norm]
   simp
 
-/-- The angle sum of the triangle in normal form, with vertices `I`, `geodesicLine 1 d` and `C`,
-is at most `π`, for `0 < d` and `0 < C.re`. -/
+/-- The angle sum of the triangle in normal form, with vertices $`I`, {lean}`geodesicLine 1 d` and
+{lean}`C`, is at most $`\pi`, for $`0 < d` and {lean}`0 < C.re`. -/
 theorem interiorAngle_add_add_le_pi_of_normal_form {d : ℝ} (hd : 0 < d) {C : ℍ}
     (hC : 0 < C.re) :
     interiorAngle UpperHalfPlane.I (geodesicLine 1 d) C +
@@ -598,7 +615,7 @@ theorem interiorAngle_add_add_le_pi_of_normal_form {d : ℝ} (hd : 0 < d) {C : �
   linarith
 
 /-- In normal form, the triangle has the same area as the difference of the two ideal-vertex
-regions above the semicircles through `I`, `C` and through `i exp d`, `C`. -/
+regions above the semicircles through $`I`, {lean}`C` and through $`i \exp(d)`, {lean}`C`. -/
 private theorem volume_triangle_I_geodesicLine_one_eq_volume_diff {d : ℝ} (hd : 0 < d) {C : ℍ}
     (hC : 0 < C.re) :
     volume (triangle UpperHalfPlane.I (geodesicLine 1 d) C) =
@@ -671,8 +688,8 @@ theorem volume_triangle_I_geodesicLine_one {d : ℝ} (hd : 0 < d) {C : ℍ} (hC 
   rw [zero_sub, zero_sub, neg_div, neg_div, Real.arccos_neg, Real.arccos_neg]
   ring
 
-/-- Every nondegenerate triangle can be moved to normal form, possibly after swapping `A` and
-`B`. -/
+/-- Every nondegenerate triangle can be moved to normal form, possibly after swapping {lean}`A` and
+{lean}`B`. -/
 theorem exists_smul_eq_normal_form {A B C : ℍ} (hAB : A ≠ B)
     (hC : C ∉ Set.range (geodesicLine (geodesicBetween A B))) :
     ∃ h : PSL(2, ℝ), ∃ d : ℝ, 0 < d ∧ 0 < (h • C).re ∧
@@ -707,8 +724,8 @@ theorem exists_smul_eq_normal_form {A B C : ℍ} (hAB : A ≠ B)
         ← geodesicLine_one_eq_dilation_smul_I]
   · exact ⟨(geodesicBetween A B)⁻¹, dist A B, dist_pos.2 hAB, hpos, Or.inl ⟨hA, hB⟩⟩
 
-/-- **The Gauss–Bonnet formula**: the invariant area of a hyperbolic triangle is its angular
-defect `π - α - β - γ`. -/
+/-- *The Gauss–Bonnet formula*: the invariant area of a hyperbolic triangle is its angular
+defect $`\pi - \alpha - \beta - \gamma`. -/
 theorem volume_triangle {A B C : ℍ} (hAB : A ≠ B)
     (hC : C ∉ Set.range (geodesicLine (geodesicBetween A B))) :
     volume (triangle A B C) =
@@ -731,8 +748,8 @@ theorem volume_triangle {A B C : ℍ} (hAB : A ≠ B)
     ring
 
 /-- The angular defect of a nondegenerate triangle is nonnegative: the sum of its angles is at
-most `π`.
-Source: Katok, *Fuchsian groups, geodesic flows…* (Clay Math. Proc. 10), p. 20. -/
+most $`\pi`.
+Source: Katok, _Fuchsian groups, geodesic flows…_ (Clay Math. Proc. 10), p. 20. -/
 theorem interiorAngle_add_add_le_pi {A B C : ℍ} (hAB : A ≠ B)
     (hC : C ∉ Set.range (geodesicLine (geodesicBetween A B))) :
     interiorAngle A B C + interiorAngle B C A + interiorAngle C A B ≤ π := by
@@ -749,8 +766,8 @@ theorem interiorAngle_add_add_le_pi {A B C : ℍ} (hAB : A ≠ B)
       interiorAngle_comm (h • C) UpperHalfPlane.I (geodesicLine 1 d)]
     linarith [interiorAngle_add_add_le_pi_of_normal_form hd hCre]
 
-/-- The vertices `I`, `C`, `i t` of the triangle in normal form run counterclockwise: each lies
-to the left of the oriented side through the other two. -/
+/-- The vertices $`I`, {lean}`C`, $`i t` of the triangle in normal form run counterclockwise: each
+lies to the left of the oriented side through the other two. -/
 theorem leftHalfPlane_normal_form {C : ℍ} {t : ℝ} (ht : 1 < t) (hC : 0 < C.re) :
     geodesicLine 1 (Real.log t) ∈ leftHalfPlane (geodesicBetween UpperHalfPlane.I C) ∧
       UpperHalfPlane.I ∈ leftHalfPlane (geodesicBetween C (geodesicLine 1 (Real.log t))) ∧

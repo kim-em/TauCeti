@@ -13,6 +13,8 @@ import Mathlib.Topology.MetricSpace.Thickening
 import Mathlib.Topology.Order.Compact
 import Mathlib.Basic.Complex.BigOperators
 
+set_option doc.verso true
+
 /-!
 # Proximity and straight-line homotopy invariance for absolutely continuous curves
 
@@ -21,13 +23,14 @@ pointwise separation is smaller than the first curve's distance to that point. T
 quotient lies in the right half-plane, where the principal logarithm is smooth. The fundamental
 theorem for its absolutely continuous logarithm evaluates the difference of their index integrals.
 
-Chaining finitely many proximity steps along the straight-line homotopy `(1 - s) • γ₀ + s • γ₁`
-deduces invariance from the geometric condition `z ∉ segment ℝ (γ₀ t) (γ₁ t)` for all `t`.
+Chaining finitely many proximity steps along the straight-line homotopy
+$`(1 - s) \cdot \gamma_0 + s \cdot \gamma_1` deduces invariance from the geometric condition
+$`z \notin \operatorname{segment}(\mathbb{R}, \gamma_0(t), \gamma_1(t))` for all $`t`.
 
 ## Provenance
 
 The comparison-quotient argument is the standard proof of the dog-on-a-leash lemma (equivalently,
-the homotopy form of Rouché's theorem); see L. Ahlfors, *Complex Analysis*, Ch. 4.
+the homotopy form of Rouché's theorem); see L. Ahlfors, _Complex Analysis_, Ch. 4.
 No formal source is vendored.
 -/
 
@@ -154,7 +157,8 @@ theorem eventually_sum_windingNumber_eq_on_compl_of_tendstoUniformlyOn
   refine ⟨fun i hi ↦ (hn i hi).1, fun z hz ↦ ?_⟩
   exact Finset.sum_congr rfl fun i hi ↦ congrArg ((w i : ℂ) * ·) ((hn i hi).2 z hz)
 
-/-- The stage at time `s` of the straight-line homotopy `(1 - s) • γ₀ + s • γ₁`. -/
+/-- The stage at time {lean}`s` of the straight-line homotopy
+$`(1 - s) \cdot \gamma_0 + s \cdot \gamma_1`. -/
 private noncomputable def lineHomotopy (γ₀ γ₁ : ℝ → ℂ) (s : ℝ) : ℝ → ℂ :=
   fun t ↦ (1 - s) • γ₀ t + s • γ₁ t
 
@@ -224,9 +228,10 @@ private theorem windingNumber_lineHomotopy_div_eq_of_norm_div_lt
     rw [dist_eq_norm, dist_eq_norm, hdisp]
     exact lt_of_lt_of_le (hlt t ht) (hmle _ hmem t ht)
 
-/-- **Invariance of the winding number along a straight-line homotopy** with equal endpoint
-ratios. If for every parameter `t ∈ uIcc a b` the segment `[γ₀ t, γ₁ t]` misses `z`, then the two
-absolutely continuous curves have the same winding number about `z`. -/
+/-- *Invariance of the winding number along a straight-line homotopy* with equal endpoint ratios. If
+for every parameter $`t \in \operatorname{uIcc}(a, b)` the segment $`[\gamma_0 t, \gamma_1 t]`
+misses {lean}`z`, then the two absolutely continuous curves have the same winding number about
+{lean}`z`. -/
 theorem
     _root_.AbsolutelyContinuousOnInterval.windingNumber_eq_of_notMem_segment_of_eq_endpoint_ratios
     {γ₀ γ₁ : ℝ → ℂ} {a b : ℝ} {z : ℂ}
@@ -273,7 +278,7 @@ theorem
     funext t; rw [lineHomotopy_apply]; simp
   rwa [hH0, hH1] at hfinal
 
-/-- **Invariance of the winding number along a straight-line homotopy** of closed absolutely
+/-- *Invariance of the winding number along a straight-line homotopy* of closed absolutely
 continuous curves. -/
 theorem _root_.AbsolutelyContinuousOnInterval.windingNumber_eq_of_notMem_segment
     {γ₀ γ₁ : ℝ → ℂ} {a b : ℝ} {z : ℂ}
@@ -284,7 +289,7 @@ theorem _root_.AbsolutelyContinuousOnInterval.windingNumber_eq_of_notMem_segment
   h₀.windingNumber_eq_of_notMem_segment_of_eq_endpoint_ratios h₁
     (by rw [h₀closed, h₁closed]) hseg
 
-/-- **Invariance of the winding number along a straight-line homotopy** of absolutely continuous
+/-- *Invariance of the winding number along a straight-line homotopy* of absolutely continuous
 paths with common endpoints. -/
 theorem _root_.AbsolutelyContinuousOnInterval.windingNumber_eq_of_notMem_segment_of_eq_endpoints
     {γ₀ γ₁ : ℝ → ℂ} {a b : ℝ} {z : ℂ}

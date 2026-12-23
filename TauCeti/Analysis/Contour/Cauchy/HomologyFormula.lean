@@ -14,63 +14,68 @@ import Mathlib.Analysis.Complex.CauchyIntegral
 import TauCeti.Analysis.Contour.ArcFTC
 import TauCeti.Analysis.Contour.HomologyCauchy
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cauchy's integral formula in homology form, for all derivatives
 
-For `f` holomorphic on an open `U`, a closed absolutely continuous curve `γ` in `U` that is
-**null-homologous** there, and a point `z` off the curve,
+For $`f` holomorphic on an open $`U`, a closed absolutely continuous curve $`\gamma` in $`U` that is
+*null-homologous* there, and a point $`z` off the curve,
 
-`∫ t in a..b, γ' t • (f (γ t) / (γ t − z) ^ (k + 1)) = 2πi · n_z(γ) · f⁽ᵏ⁾(z) / k !`
+$`\int_a^b \gamma'(t) \cdot \frac{f(\gamma(t))}{(\gamma(t) - z)^{k+1}}\,dt = 2\pi i \cdot n_z(\gamma) \cdot f^{(k)}(z) / k!`
 
-for every `k : ℕ`, with `n_z(γ)` the generalized winding number. The case `k = 0` is Cauchy's
-integral formula `TauCeti.Contour.cauchyIntegralFormula_nullHomologous`, which Dixon's argument
-gives together with the homology Cauchy theorem, and the general `k` is its derivative form.
+for every $`k : \mathbb{N}`, with $`n_z(\gamma)` the generalized winding number. The case $`k = 0`
+is Cauchy's integral formula {name}`TauCeti.Contour.cauchyIntegralFormula_nullHomologous`, which
+Dixon's argument gives together with the homology Cauchy theorem, and the general $`k` is its
+derivative form.
 
-The general case follows from `k = 0` by induction on `k`. For `f`, `γ` and `z` as above, the
-kernel quotient `w ↦ f w / (w − z) ^ (k + 1)` is holomorphic on the open set `U ∖ {z}`, which
-contains the closed curve, so the contour integral of its derivative vanishes
-(`AbsolutelyContinuousOnInterval.integral_deriv_smul_deriv_comp_eq_zero_of_closed`):
+The general case follows from $`k = 0` by induction on $`k`. For $`f`, $`\gamma` and $`z` as above,
+the kernel quotient $`w \mapsto f w / (w - z)^{k + 1}` is holomorphic on the open set
+$`U \setminus \{z\}`, which contains the closed curve, so the contour integral of its derivative
+vanishes ({name}`AbsolutelyContinuousOnInterval.integral_deriv_smul_deriv_comp_eq_zero_of_closed`):
 
-`(k + 1) · ∫ t in a..b, γ' t • (f (γ t) / (γ t − z) ^ (k + 2))
-  = ∫ t in a..b, γ' t • (f' (γ t) / (γ t − z) ^ (k + 1))`.
+$`(k + 1) \cdot \int_a^b \gamma'(t) \cdot \frac{f(\gamma(t))}{(\gamma(t) - z)^{k+2}}\,dt = \int_a^b \gamma'(t) \cdot \frac{f'(\gamma(t))}{(\gamma(t) - z)^{k+1}}\,dt`.
 
-This reduces the formula of order `k + 1` for `f` to the formula of order `k` for `f'`, which is
-again holomorphic on `U`.
+This reduces the formula of order $`k + 1` for $`f` to the formula of order $`k` for $`f'`, which is
+again holomorphic on $`U`.
 
-The formulas here use the parametrization directly, so applications can express the contour
-integral as an interval integral over the oriented interval `a..b`. The statement for a contour
-cycle is `TauCeti.Contour.Cycle.cauchyIntegralFormula_iteratedDeriv_nullHomologous`, which is
-proved from the residue theorem.
+The formulas here use the parametrization directly, so applications can express the contour integral
+as an interval integral over the oriented interval from $`a` to $`b`. The statement for a contour
+cycle is
+{name (scope := "TauCeti.Analysis.Contour.Cycle.Residue")}`TauCeti.Contour.Cycle.cauchyIntegralFormula_iteratedDeriv_nullHomologous`,
+which is proved from the residue theorem.
 
 ## Main results
 
-* `TauCeti.Contour.cauchyIntegralFormula_iteratedDeriv_nullHomologous` — the formula above, for
-  every order `k`.
-* `TauCeti.Contour.cauchyIntegralFormula_deriv_nullHomologous` — its `k = 1` case, stated with
-  `deriv f z`.
+* {forward}`TauCeti.Contour.cauchyIntegralFormula_iteratedDeriv_nullHomologous` — the formula above,
+  for every order $`k`.
+* {forward}`TauCeti.Contour.cauchyIntegralFormula_deriv_nullHomologous` — its $`k = 1` case, stated
+  with $`\operatorname{deriv}(f, z)`.
 
 ## Relation to Mathlib
 
 Mathlib's Cauchy integral formulas are all stated for a round circle.
-`Complex.circleIntegral_one_div_sub_pow_smul_of_differentiable_on_off_countable` and its
-`DiffContOnCl` / `DifferentiableOn` variants evaluate the circle integral of
-`(1 / (z − w) ^ (k + 1)) • f z` as `(2πi / k !) • iteratedDeriv k f w` at every point `w` of the
-open disc, for `f` continuous on the closed disc and holomorphic inside it; the case `k = 0` is
-`Complex.circleIntegral_div_sub_of_differentiable_on_off_countable`. Mathlib has no winding number
-for a general curve, hence no formula weighted by one; that is what the statements here supply.
+{name}`Complex.circleIntegral_one_div_sub_pow_smul_of_differentiable_on_off_countable` and its
+{name}`DiffContOnCl` / {name}`DifferentiableOn` variants evaluate the circle integral of
+$`(1 / (z - w)^{k + 1}) \cdot f z` as $`(2\pi i / k!) \cdot \operatorname{iteratedDeriv}(k, f, w)`
+at every point $`w` of the open disc, for $`f` continuous on the closed disc and holomorphic inside
+it; the case $`k = 0` is {name}`Complex.circleIntegral_div_sub_of_differentiable_on_off_countable`.
+Mathlib has no winding number for a general curve, hence no formula weighted by one; that is what
+the statements here supply.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Ch. 4 (the index of a point and the homology form of Cauchy's
+* L. Ahlfors, _Complex Analysis_, Ch. 4 (the index of a point and the homology form of Cauchy's
   theorem and integral formula).
-* S. Lang, *Complex Analysis* (GTM 103), Ch. VI.
+* S. Lang, _Complex Analysis_ (GTM 103), Ch. VI.
 
 ## Provenance
 
 No formal source is vendored: the induction on the order is written here, on top of the case
-`k = 0` from `HomologyCauchy.lean`, which is migrated from the AINTLIB `LeanModularForms`
-development.
+$`k = 0` from {module}`TauCeti.Analysis.Contour.HomologyCauchy`, which is migrated from the AINTLIB
+LeanModularForms development.
 -/
 
 public section
@@ -81,11 +86,11 @@ open scoped Interval Real
 
 namespace TauCeti.Contour
 
-/-- **Lowering the order of the Cauchy kernel.** For `f` holomorphic on an open `U`, a closed
-absolutely continuous curve `γ` in `U`, and `z` off the curve,
+/-- *Lowering the order of the Cauchy kernel.* For {lean}`f` holomorphic on an open {lean}`U`, a
+closed absolutely continuous curve {lean}`γ` in {lean}`U`, and {lean}`z` off the curve,
 
-`(k + 1) · ∫ t in a..b, γ' t • (f (γ t) / (γ t − z) ^ (k + 2))
-  = ∫ t in a..b, γ' t • (f' (γ t) / (γ t − z) ^ (k + 1))`. -/
+$`(k + 1) \cdot \int_a^b \gamma'(t) \cdot \frac{f(\gamma(t))}{(\gamma(t) - z)^{k+2}}\,dt = \int_a^b \gamma'(t) \cdot \frac{f'(\gamma(t))}{(\gamma(t) - z)^{k+1}}\,dt`.
+-/
 private theorem add_one_mul_integral_deriv_smul_div_sub_pow {f : ℂ → ℂ} {U : Set ℂ} {γ : ℝ → ℂ}
     {a b : ℝ} {z : ℂ} (hU : IsOpen U) (hf : DifferentiableOn ℂ f U)
     (hγ : AbsolutelyContinuousOnInterval γ a b) (hγU : ∀ t ∈ uIcc a b, γ t ∈ U)
@@ -122,16 +127,17 @@ private theorem add_one_mul_integral_deriv_smul_div_sub_pow {f : ℂ → ℂ} {U
     intervalIntegral.integral_const_mul] at h
   linear_combination -h
 
-/-- **Cauchy's integral formula for the `k`-th derivative, homology form.** Let `f` be holomorphic
-on an open `U`, let `γ` be a closed absolutely continuous curve in `U` that is null-homologous
-there, and let `z` lie off the curve. Then for every `k`,
+/-- *Cauchy's integral formula for the {lean}`k`-th derivative, homology form.* Let {lean}`f` be
+holomorphic on an open {lean}`U`, let {lean}`γ` be a closed absolutely continuous curve in {lean}`U`
+that is null-homologous there, and let {lean}`z` lie off the curve. Then for every {lean}`k`,
 
-`∫ t in a..b, γ' t • (f (γ t) / (γ t − z) ^ (k + 1)) = 2πi · n_z(γ) · f⁽ᵏ⁾(z) / k !`,
+$`\int_a^b \gamma'(t) \cdot \frac{f(\gamma(t))}{(\gamma(t) - z)^{k+1}}\,dt = 2\pi i \cdot n_z(\gamma) \cdot f^{(k)}(z) / k!`,
 
-with `n_z(γ) = windingNumber γ a b z` the generalized winding number of `γ` about `z`. For `z ∈ U`
-the right side is `2πi · n_z(γ)` times the `k`-th Taylor coefficient of `f` at `z`; for `z ∉ U` the
-winding number vanishes by null-homology, and the formula says that the integral is `0`. The case
-`k = 0` is `TauCeti.Contour.cauchyIntegralFormula_nullHomologous`. -/
+with $`n_z(\gamma) = \operatorname{windingNumber}(\gamma, a, b, z)` the generalized winding number
+of {lean}`γ` about {lean}`z`. For $`z \in U` the right side is $`2\pi i \cdot n_z(\gamma)` times the
+{lean}`k`-th Taylor coefficient of {lean}`f` at {lean}`z`; for $`z \notin U` the winding number
+vanishes by null-homology, and the formula says that the integral is $`0`. The case $`k = 0` is
+{name}`TauCeti.Contour.cauchyIntegralFormula_nullHomologous`. -/
 theorem cauchyIntegralFormula_iteratedDeriv_nullHomologous {f : ℂ → ℂ} {U : Set ℂ} {γ : ℝ → ℂ}
     {a b : ℝ} {z : ℂ} (hU : IsOpen U) (hf : DifferentiableOn ℂ f U)
     (hγ : AbsolutelyContinuousOnInterval γ a b) (hγU : ∀ t ∈ uIcc a b, γ t ∈ U)
@@ -154,10 +160,12 @@ theorem cauchyIntegralFormula_iteratedDeriv_nullHomologous {f : ℂ → ℂ} {U 
     field_simp at h ⊢
     linear_combination h
 
-/-- **Cauchy's integral formula for the first derivative, homology form.** The `k = 1` case of
-`TauCeti.Contour.cauchyIntegralFormula_iteratedDeriv_nullHomologous`, stated with `deriv f z`:
+/-- *Cauchy's integral formula for the first derivative, homology form.* The $`k = 1` case of
+{name}`TauCeti.Contour.cauchyIntegralFormula_iteratedDeriv_nullHomologous`, stated with
+{lean}`deriv f z`:
 
-`∫ t in a..b, γ' t • (f (γ t) / (γ t − z) ^ 2) = 2πi · n_z(γ) · f' z`. -/
+$`\int_a^b \gamma'(t) \cdot \frac{f(\gamma(t))}{(\gamma(t) - z)^{2}}\,dt = 2\pi i \cdot n_z(\gamma) \cdot f'(z)`.
+-/
 theorem cauchyIntegralFormula_deriv_nullHomologous {f : ℂ → ℂ} {U : Set ℂ} {γ : ℝ → ℂ} {a b : ℝ}
     {z : ℂ} (hU : IsOpen U) (hf : DifferentiableOn ℂ f U)
     (hγ : AbsolutelyContinuousOnInterval γ a b) (hγU : ∀ t ∈ uIcc a b, γ t ∈ U)

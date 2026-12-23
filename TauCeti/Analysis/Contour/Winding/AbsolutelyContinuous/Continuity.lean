@@ -8,12 +8,15 @@ module
 public import TauCeti.Analysis.Contour.Winding.Number.AbsolutelyContinuous
 import TauCeti.Analysis.Contour.Winding.Continuity
 
+set_option doc.verso true
+
 /-!
 # Off-trace continuity of winding numbers for absolutely continuous curves
 
-For an absolutely continuous curve, `windingNumber γ a b` is continuous at every point off its
-trace `γ '' uIcc a b`. In particular, along symmetric linear perturbations `z ± h • u` about an
-avoided point `z`, the difference of winding numbers tends to `0` as `h → 0`.
+For an absolutely continuous curve, $`\operatorname{windingNumber}(\gamma, a, b)` is continuous at
+every point off its trace $`\gamma '' \operatorname{uIcc}(a, b)`. In particular, along symmetric
+linear perturbations $`z \pm h \cdot u` about an avoided point $`z`, the difference of winding
+numbers tends to $`0` as $`h \to 0`.
 -/
 
 public section
@@ -31,8 +34,8 @@ theorem continuousAt_windingNumber {γ : ℝ → ℂ} {a b : ℝ} {z : ℂ}
   continuousAt_windingNumber_of_avoidance hγ.continuousOn
     (fun t ht heq ↦ hz ⟨t, ht, heq⟩) (hγ.intervalIntegrable_inv_sub_mul_deriv hz)
 
-/-- At a point `z` off the trace of an absolutely continuous curve, the difference of its winding
-numbers at symmetric perturbations `z ± h • u` tends to `0` as `h → 0`. -/
+/-- At a point {lean}`z` off the trace of an absolutely continuous curve, the difference of its
+winding numbers at symmetric perturbations $`z \pm h \cdot u` tends to $`0` as $`h \to 0`. -/
 theorem tendsto_windingNumber_add_smul_sub {γ : ℝ → ℂ} {a b : ℝ} {z : ℂ}
     (hγ : AbsolutelyContinuousOnInterval γ a b) (hz : z ∉ γ '' uIcc a b) (u : ℂ) :
     Tendsto (fun h : ℝ ↦ windingNumber γ a b (z + h • u) - windingNumber γ a b (z - h • u))

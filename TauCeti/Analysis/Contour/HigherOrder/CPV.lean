@@ -14,37 +14,46 @@ import TauCeti.Analysis.Contour.Crossing.PVAggregation
 import TauCeti.Analysis.Contour.Crossing.Windows
 import TauCeti.Analysis.Contour.HigherOrder.Asymptotics
 import TauCeti.Analysis.Contour.PerWindow.HigherOrder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The principal value of a higher-order polar term along an immersed curve
 
-For a piecewise-`C¹` immersed curve `γ` on `[a, b]` whose value-`s` parameters are interior,
-flat of order `n ≥ k`, and sector-compatible, the single-point Cauchy principal value of the
-order-`k ≥ 2` polar term `t ↦ c / (γ t - s) ^ k * deriv γ t` exists on `[a, b]` and equals the
-boundary difference of the antiderivative `c · (-(k-1)⁻¹ (· - s)^{-(k-1)}) ∘ γ` — in
-particular it vanishes around a closed curve, which is why only the simple-pole part of a
-polar decomposition contributes to the generalized residue theorem. The crossings are finitely
-many (`Contour.IsPwC1ImmersionOn.finite_crossings`), a common window radius separates them
-(`Contour.exists_common_window_radius`), each window integral converges to the boundary
-difference (`Contour.perWindow_higherOrder_truncated_integral_tendsto`), and the pieces
-telescope (`Contour.hasCauchyPVAt_of_perWindow_boundary_tendsto_of_interiorDisjoint`).
+For a piecewise-$`C^1` immersed curve $`\gamma` on $`[a, b]` whose value-$`s` parameters are
+interior, flat of order $`n \ge k`, and sector-compatible, the single-point Cauchy principal value
+of the order-$`k \ge 2` polar term
+$`t \mapsto c / (\gamma(t) - s)^k \cdot \operatorname{deriv}(\gamma, t)` exists on $`[a, b]` and
+equals the boundary difference of the antiderivative
+$`c \cdot (-(k-1)^{-1} (\cdot - s)^{-(k-1)}) \circ \gamma` — in particular it vanishes around a
+closed curve, which is why only the simple-pole part of a polar decomposition contributes to the
+generalized residue theorem. The crossings are finitely many
+({name (full := TauCeti.Contour.IsPwC1ImmersionOn.finite_crossings)}`Contour.IsPwC1ImmersionOn.finite_crossings`),
+a common window radius separates them
+({name (full := TauCeti.Contour.exists_common_window_radius)}`Contour.exists_common_window_radius`),
+each window integral converges to the boundary difference
+({name (full := TauCeti.Contour.perWindow_higherOrder_truncated_integral_tendsto)}`Contour.perWindow_higherOrder_truncated_integral_tendsto`),
+and the pieces telescope
+({name (full := TauCeti.Contour.hasCauchyPVAt_of_perWindow_boundary_tendsto_of_interiorDisjoint)}`Contour.hasCauchyPVAt_of_perWindow_boundary_tendsto_of_interiorDisjoint`).
 
 The flatness and sector hypotheses are the raw per-crossing forms of the Hungerbühler–Wasem
-conditions (A′) and (B) at `s` (`Contour.FlatOfOrder`; the tangent-direction power equation,
-stated for the one-sided derivative limits, which are unique).
+conditions (A′) and (B) at $`s` ({name (full := TauCeti.Contour.FlatOfOrder)}`Contour.FlatOfOrder`;
+the tangent-direction power equation, stated for the one-sided derivative limits, which are unique).
 
 ## Main results
 
-* `Contour.IsPwC1ImmersionOn.hasCauchyPVAt_pow_inv` — the single-point principal value of the
-  order-`k ≥ 2` polar term along a piecewise-`C¹` immersion is the boundary difference of its
-  antiderivative.
+* {forward (full := TauCeti.Contour.IsPwC1ImmersionOn.hasCauchyPVAt_pow_inv)}`Contour.IsPwC1ImmersionOn.hasCauchyPVAt_pow_inv`
+  — the single-point principal value of the order-$`k \ge 2` polar term along a piecewise-$`C^1`
+  immersion is the boundary difference of its antiderivative.
 
 ## Provenance
 
-Migrated from the higher-order content of `hasCauchyPVOn_multiCrossing_higherOrder_corner` of
-`MultiCrossingCPV.lean` in the AINTLIB `LeanModularForms` development (there stated for the
-bundled `ClosedPwC1Immersion`). See N. Hungerbühler, M. Wasem, *Non-integer valued winding
-numbers and a generalized Residue Theorem*, arXiv:1808.00997, §3.
+Migrated from the higher-order content of the source's multi-crossing higher-order corner
+principal-value lemma of the source's multi-crossing principal-value file in the AINTLIB
+LeanModularForms development (there stated for the bundled closed piecewise-$`C^1` immersion
+structure). See N. Hungerbühler, M. Wasem, *Non-integer valued winding numbers and a generalized
+Residue Theorem*, arXiv:1808.00997, §3.
 -/
 
 public section
@@ -55,9 +64,9 @@ namespace TauCeti.Contour
 
 open Filter MeasureTheory Set Topology
 
-/-- At an interior crossing that is flat of order `n ≥ k` and sector-compatible, the truncated
-window integral of the order-`k` polar term converges to the boundary difference of the
-antiderivative, at every window radius whose window lies inside `[a, b]` and contains no other
+/-- At an interior crossing that is flat of order $`n \ge k` and sector-compatible, the truncated
+window integral of the order-{lean}`k` polar term converges to the boundary difference of the
+antiderivative, at every window radius whose window lies inside $`[a, b]` and contains no other
 crossing. -/
 private theorem perWindow_boundary_tendsto_of_interior {γ : ℝ → ℂ} {a b t₀ : ℝ} {s : ℂ}
     {k n : ℕ} (h_imm : IsPwC1ImmersionOn γ a b)
@@ -85,14 +94,14 @@ private theorem perWindow_boundary_tendsto_of_interior {γ : ℝ → ℂ} {a b t
       (mem_uIcc_of_le h_lo.le (by linarith)) (mem_uIcc_of_le (by linarith) h_hi)))
     hL_R hL_L h_tend_R h_tend_L h_unique h_flat hk hkn (h_B L_R L_L h_tend_R h_tend_L) c
 
-/-- **The principal value of a higher-order polar term along a piecewise-`C¹` immersion is the
-boundary difference of its antiderivative**: if every parameter of `[a, b]` where `γ` meets
-`s` is interior, flat of order `n ≥ k`, and sector-compatible in the tangent-direction power
-sense, then for `k ≥ 2` the single-point Cauchy principal value of
-`t ↦ c / (γ t - s) ^ k * deriv γ t` at `s` exists on `[a, b]` with value
-`c · (-(k-1)⁻¹ (· - s)^{-(k-1)}) ∘ γ` differenced at the endpoints — zero around a closed
-curve. Endpoint crossings are excluded by `h_interior`; for a closed curve this is the choice
-of a basepoint off `s`. -/
+/-- *The principal value of a higher-order polar term along a piecewise-$`C^1` immersion is the
+boundary difference of its antiderivative*: if every parameter of $`[a, b]` where {lean}`γ` meets
+{lean}`s` is interior, flat of order $`n \ge k`, and sector-compatible in the tangent-direction
+power sense, then for $`k \ge 2` the single-point Cauchy principal value of
+$`t \mapsto c / (\gamma(t) - s)^k \cdot \operatorname{deriv}(\gamma, t)` at {lean}`s` exists on
+$`[a, b]` with value $`c \cdot (-(k-1)^{-1} (\cdot - s)^{-(k-1)}) \circ \gamma` differenced at the
+endpoints — zero around a closed curve. Endpoint crossings are excluded by {lean}`h_interior`; for a
+closed curve this is the choice of a basepoint off {lean}`s`. -/
 theorem IsPwC1ImmersionOn.hasCauchyPVAt_pow_inv {γ : ℝ → ℂ} {a b : ℝ} {s : ℂ} {k n : ℕ}
     (h_imm : IsPwC1ImmersionOn γ a b) (hab : a ≤ b)
     (h_interior : ∀ t ∈ Icc a b, γ t = s → t ∈ Ioo a b) (hk : 2 ≤ k) (hkn : k ≤ n)

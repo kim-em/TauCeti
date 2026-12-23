@@ -8,25 +8,28 @@ module
 public import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 import Mathlib.Analysis.Convex.Mul
 import TauCeti.Analysis.Convex.StrictConvexSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Four-point inequalities for convex functions
 
-If two points lie between two endpoints and have the same sum as those endpoints, convexity
-bounds the sum of their function values by the sum at the endpoints. For ordered real points
-`x₁ ≤ x₂` and `y₁ ≤ y₂`, the uncrossed displacements `x₁ - y₁` and `x₂ - y₂` lie between the
-crossed displacements `x₁ - y₂` and `x₂ - y₁` and have the same sum. Thus convex displacement
-costs satisfy the Monge four-point inequality. In particular this holds for `|x - y| ^ p` when
-`1 ≤ p`, the inequality used in uncrossing finite transport plans.
+If two points lie between two endpoints and have the same sum as those endpoints, convexity bounds
+the sum of their function values by the sum at the endpoints. For ordered real points $`x_1 \le x_2`
+and $`y_1 \le y_2`, the uncrossed displacements $`x_1 - y_1` and $`x_2 - y_2` lie between the
+crossed displacements $`x_1 - y_2` and $`x_2 - y_1` and have the same sum. Thus convex displacement
+costs satisfy the Monge four-point inequality. In particular this holds for $`|x - y|^p` when
+$`1 \le p`, the inequality used in uncrossing finite transport plans.
 
-`Real.norm_one_div_add_pow_add_one_div_add_sub_pow_le` uses Mathlib's `convexOn_zpow`
-and `TauCeti.add_le_add_of_convexOn_of_add_eq` to bound paired reciprocal powers by their
+{forward}`Real.norm_one_div_add_pow_add_one_div_add_sub_pow_le` uses Mathlib's {name}`convexOn_zpow`
+and {forward}`TauCeti.add_le_add_of_convexOn_of_add_eq` to bound paired reciprocal powers by their
 sum at the endpoints.
 
 ## References
 
-* C. Villani, *Topics in Optimal Transportation*, AMS 2003, §2.2.
-* F. Santambrogio, *Optimal Transport for Applied Mathematicians*, Birkhäuser 2015, §2.2.
+* C. Villani, _Topics in Optimal Transportation_, AMS 2003, §2.2.
+* F. Santambrogio, _Optimal Transport for Applied Mathematicians_, Birkhäuser 2015, §2.2.
 -/
 
 public section
@@ -38,7 +41,7 @@ variable {𝕜 β : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 
 
 /-- Convexity bounds the sum at two intermediate points by the sum at two endpoints whenever
 both pairs have the same sum. The function may take values in any ordered additive monoid that is
-a `𝕜`-module, and only the endpoints need to be assumed in the convex domain. -/
+a {lean}`𝕜`-module, and only the endpoints need to be assumed in the convex domain. -/
 theorem add_le_add_of_convexOn_of_add_eq {s : Set 𝕜} {f : 𝕜 → β} (hf : ConvexOn 𝕜 s f)
     {a b c d : 𝕜} (hc : c ∈ s) (hd : d ∈ s) (hca : c ≤ a) (had : a ≤ d)
     (hsum : a + b = c + d) : f a + f b ≤ f c + f d := by
@@ -72,8 +75,8 @@ theorem add_sub_le_add_sub_of_convexOn {s : Set 𝕜} {f : 𝕜 → β} (hf : Co
     f (x₁ - y₁) + f (x₂ - y₂) ≤ f (x₁ - y₂) + f (x₂ - y₁) := by
   exact add_le_add_of_convexOn_of_add_eq hf h₁ h₂ (by linarith) (by linarith) (by ring)
 
-/-- The power-distance cost `|x - y| ^ p` satisfies the Monge four-point inequality for every
-real exponent `1 ≤ p`. This includes the non-strict endpoint `p = 1` and coincident points. -/
+/-- The power-distance cost $`|x - y|^p` satisfies the Monge four-point inequality for every
+real exponent $`1 \le p`. This includes the non-strict endpoint $`p = 1` and coincident points. -/
 theorem abs_sub_rpow_add_abs_sub_rpow_le {p x₁ x₂ y₁ y₂ : ℝ} (hp : 1 ≤ p)
     (hx : x₁ ≤ x₂) (hy : y₁ ≤ y₂) :
     |x₁ - y₁| ^ p + |x₂ - y₂| ^ p ≤ |x₁ - y₂| ^ p + |x₂ - y₁| ^ p := by

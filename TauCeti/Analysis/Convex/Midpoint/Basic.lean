@@ -12,30 +12,35 @@ public import Mathlib.Topology.Order.Compact
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Topology.Semicontinuity.Basic
 import TauCeti.Analysis.Convex.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convexity from midpoint convexity
 
-A function `f` is *midpoint convex* on a set `s` when `f (midpoint ℝ x y) ≤ (f x + f y) / 2` for
-all `x, y ∈ s`. Jensen's theorem says that on a convex set a continuous midpoint-convex function is
-convex. Upper semicontinuity already suffices, and so does boundedness from above on the segments
-of the set. This is how convexity is usually checked when only a two-point inequality at midpoints
-is available, as in the Bruhat--Tits form of nonpositive curvature in metric geometry.
+A function $`f` is _midpoint convex_ on a set $`s` when
+$`f(\operatorname{midpoint}(\mathbb{R}, x, y)) \le (f(x) + f(y)) / 2` for all $`x, y \in s`.
+Jensen's theorem says that on a convex set a continuous midpoint-convex function is convex. Upper
+semicontinuity already suffices, and so does boundedness from above on the segments of the set. This
+is how convexity is usually checked when only a two-point inequality at midpoints is available, as
+in the Bruhat--Tits form of nonpositive curvature in metric geometry.
 
 ## Main results
 
-* `TauCeti.le_chord_of_midpoint` — on `[0, 1]`, an upper semicontinuous midpoint-convex real
-  function lies below the chord joining its values at `0` and `1`.
-* `TauCeti.convexOn_of_midpoint` — on a convex subset of a real topological vector space, an
-  upper semicontinuous midpoint-convex function is convex.
-* `BddAbove.le_chord_of_midpoint`, `Convex.convexOn_of_bddAbove_of_midpoint` — the same for
-  midpoint-convex functions that are bounded above on segments, with no continuity assumption.
-* `IsClosed.convex_of_midpoint_mem` — the set version: a closed set in a real topological vector
-  space that contains the midpoint of any two of its points is convex.
+* {forward}`TauCeti.le_chord_of_midpoint` — on $`[0, 1]`, an upper semicontinuous midpoint-convex
+  real function lies below the chord joining its values at $`0` and $`1`.
+* {forward}`TauCeti.convexOn_of_midpoint` — on a convex subset of a real topological vector space,
+  an upper semicontinuous midpoint-convex function is convex.
+* {forward}`BddAbove.le_chord_of_midpoint`, {forward}`Convex.convexOn_of_bddAbove_of_midpoint` — the
+  same for midpoint-convex functions that are bounded above on segments, with no continuity
+  assumption.
+* {forward}`IsClosed.convex_of_midpoint_mem` — the set version: a closed set in a real topological
+  vector space that contains the midpoint of any two of its points is convex.
 
 ## References
 
-* J. L. W. V. Jensen, *Sur les fonctions convexes et les inégalités entre les valeurs moyennes*,
+* J. L. W. V. Jensen, _Sur les fonctions convexes et les inégalités entre les valeurs moyennes_,
   Acta Math. 30 (1906), 175--193.
 -/
 
@@ -45,15 +50,15 @@ namespace TauCeti
 
 open Set
 
-/-- In a division ring in which `2` is invertible, such as `ℝ`, the midpoint of `x` and `y` is
-`(x + y) / 2`. -/
+/-- In a division ring in which $`2` is invertible, such as $`\mathbb{R}`, the midpoint of {lean}`x`
+and {lean}`y` is $`(x + y) / 2`. -/
 theorem midpoint_eq_add_div_two {k : Type*} [DivisionRing k] [Invertible (2 : k)] (x y : k) :
     midpoint k x y = (x + y) / 2 := by
   rw [midpoint_eq_smul_add, smul_eq_mul, invOf_eq_inv, div_eq_mul_inv,
     (Commute.ofNat_left 2 (x + y)).inv_left₀.eq]
 
-/-- On `[0, 1]`, a midpoint-convex function that is bounded above lies below its chord: its value
-at `t` is at most `(1 - t) * g 0 + t * g 1`. No continuity is assumed. -/
+/-- On $`[0, 1]`, a midpoint-convex function that is bounded above lies below its chord: its value
+at {lean}`t` is at most {lean}`(1 - t) * g 0 + t * g 1`. No continuity is assumed. -/
 theorem _root_.BddAbove.le_chord_of_midpoint {g : ℝ → ℝ} (hg : BddAbove (g '' Icc 0 1))
     (h : ∀ s ∈ Icc (0 : ℝ) 1, ∀ t ∈ Icc (0 : ℝ) 1, g (midpoint ℝ s t) ≤ (g s + g t) / 2)
     {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) : g t ≤ (1 - t) * g 0 + t * g 1 := by
@@ -95,8 +100,8 @@ theorem _root_.BddAbove.le_chord_of_midpoint {g : ℝ → ℝ} (hg : BddAbove (g
   simp only [hc_def] at this hsup
   linarith
 
-/-- On `[0, 1]`, an upper semicontinuous midpoint-convex function lies below its chord: its value
-at `t` is at most `(1 - t) * g 0 + t * g 1`. -/
+/-- On $`[0, 1]`, an upper semicontinuous midpoint-convex function lies below its chord: its value
+at {lean}`t` is at most {lean}`(1 - t) * g 0 + t * g 1`. -/
 theorem le_chord_of_midpoint {g : ℝ → ℝ} (hg : UpperSemicontinuousOn g (Icc 0 1))
     (h : ∀ s ∈ Icc (0 : ℝ) 1, ∀ t ∈ Icc (0 : ℝ) 1, g (midpoint ℝ s t) ≤ (g s + g t) / 2)
     {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) : g t ≤ (1 - t) * g 0 + t * g 1 :=
@@ -121,7 +126,7 @@ theorem _root_.Convex.convexOn_of_bddAbove_of_midpoint {E : Type*} [AddCommGroup
     ← eq_sub_of_add_eq hab] at key
   simpa only [smul_eq_mul] using key
 
-/-- **Jensen's theorem.** On a convex subset of a real topological vector space, an upper
+/-- *Jensen's theorem.* On a convex subset of a real topological vector space, an upper
 semicontinuous function that is midpoint convex is convex. In particular, so is a continuous one. -/
 theorem convexOn_of_midpoint {E : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E]
     [IsTopologicalAddGroup E] [ContinuousSMul ℝ E] {s : Set E} {f : E → ℝ} (hs : Convex ℝ s)
@@ -131,8 +136,8 @@ theorem convexOn_of_midpoint {E : Type*} [AddCommGroup E] [Module ℝ E] [Topolo
   refine hs.convexOn_of_bddAbove_of_midpoint (fun x hx y hy ↦ ?_) h
   exact (hf.mono (hs.segment_subset hx hy)).bddAbove_of_isCompact (isCompact_segment ℝ x y)
 
-/-- A closed set of reals that contains the midpoint `(x + y) / 2` of any two of its points
-`x < y` contains `[a, b]` whenever it contains `a` and `b`. -/
+/-- A closed set of reals that contains the midpoint $`(x + y) / 2` of any two of its points
+$`x < y` contains $`[a, b]` whenever it contains {lean}`a` and {lean}`b`. -/
 private theorem _root_.IsClosed.Icc_subset_of_midpoint_mem {S : Set ℝ} (hS : IsClosed S)
     (hmid : ∀ x ∈ S, ∀ y ∈ S, x < y → (x + y) / 2 ∈ S) {a b : ℝ} (ha : a ∈ S) (hb : b ∈ S) :
     Icc a b ⊆ S := by
@@ -155,8 +160,8 @@ private theorem _root_.IsClosed.Icc_subset_of_midpoint_mem {S : Set ℝ} (hS : I
   · linarith [le_csSup hbdd₁ ⟨hm, by linarith [hu.2.1], h⟩]
   · linarith [csInf_le hbdd₂ ⟨hm, h, by linarith [hv.2.2]⟩]
 
-/-- **A closed midpoint-convex set is convex.** In a real topological vector space, a closed set
-`S` that contains the midpoint of any two of its points is convex. This is how a property is
+/-- *A closed midpoint-convex set is convex.* In a real topological vector space, a closed set
+{lean}`S` that contains the midpoint of any two of its points is convex. This is how a property is
 propagated along segments when it is preserved under passing to midpoints and under limits, as
 in the bisection form of convexity arguments. -/
 theorem _root_.IsClosed.convex_of_midpoint_mem {E : Type*} [AddCommGroup E] [Module ℝ E]

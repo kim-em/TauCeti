@@ -9,36 +9,43 @@ public import TauCeti.Analysis.Complex.Wirtinger.Weak
 public import TauCeti.Analysis.InnerProductSpace.Harmonic.Weyl
 import TauCeti.Analysis.Distribution.TestFunction.LineDeriv
 import Mathlib.Analysis.Normed.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weyl's lemma for the conjugate Wirtinger derivative
 
-A locally integrable distributional solution of `\bar∂u=0` on an open subset of the plane has an
-almost-everywhere equal holomorphic representative. The proof first applies the conjugate real
-first-order operator on test functions to obtain weak harmonicity. The harmonic Weyl theorem
-supplies smooth representatives of the real and imaginary parts. The weak equation passes to
-the representative and agrees with the classical Cauchy–Riemann equation there.
+A locally integrable distributional solution of $`\bar\partial u = 0` on an open subset of the plane
+has an almost-everywhere equal holomorphic representative. The proof first applies the conjugate
+real first-order operator on test functions to obtain weak harmonicity. The harmonic Weyl theorem
+supplies smooth representatives of the real and imaginary parts. The weak equation passes to the
+representative and agrees with the classical Cauchy–Riemann equation there.
 
 Finite-dimensional complex coefficients follow by coordinates. No real weak first derivatives
 of the original function, or a Sobolev exponent, are assumed.
 
 ## Main results
 
-* `HasWeakConjWirtingerDerivOn.integral_laplacian_smul_eq`: since `Δ = 4 ∂ \bar∂`, a solution of
-  `\bar∂u = g` has distributional Laplacian `4 ∂g`.
-* `HasWeakConjWirtingerDerivOn.integral_laplacian_mul_re_eq`: the real part of a solution of
-  `\bar∂u = k` solves `Δ (Re u) = 2 (∂ₛ (Re k) + ∂ₜ (Im k))` weakly.
-* `HasWeakConjWirtingerDerivOn.weaklyHarmonicOn`: the distributional first-order equation
-  implies weak harmonicity, with arbitrary complex Banach coefficients.
-* `HasWeakConjWirtingerDerivOn.exists_differentiableOn_ae_eq`: Weyl's lemma for finite-dimensional
-  complex coefficients.
-* `HasWeakConjWirtingerDerivOn.differentiableOn`: a continuous solution is itself holomorphic.
-The converse for holomorphic maps and the elementary conjugation counterexample live in
-`Wirtinger.Weak`.
+* {forward (full := TauCeti.HasWeakConjWirtingerDerivOn.integral_laplacian_smul_eq)}`HasWeakConjWirtingerDerivOn.integral_laplacian_smul_eq`:
+  since $`\Delta = 4 \partial \bar\partial`, a solution of $`\bar\partial u = g` has distributional
+  Laplacian $`4 \partial g`.
+* {forward (full := TauCeti.HasWeakConjWirtingerDerivOn.integral_laplacian_mul_re_eq)}`HasWeakConjWirtingerDerivOn.integral_laplacian_mul_re_eq`:
+  the real part of a solution of $`\bar\partial u = k` solves
+  $`\Delta (\operatorname{Re} u) = 2 (\partial_s (\operatorname{Re} k) + \partial_t (\operatorname{Im} k))`
+  weakly.
+* {forward (full := TauCeti.HasWeakConjWirtingerDerivOn.weaklyHarmonicOn)}`HasWeakConjWirtingerDerivOn.weaklyHarmonicOn`:
+  the distributional first-order equation implies weak harmonicity, with arbitrary complex Banach
+  coefficients.
+* {forward (full := TauCeti.HasWeakConjWirtingerDerivOn.exists_differentiableOn_ae_eq)}`HasWeakConjWirtingerDerivOn.exists_differentiableOn_ae_eq`:
+  Weyl's lemma for finite-dimensional complex coefficients.
+* {forward (full := TauCeti.HasWeakConjWirtingerDerivOn.differentiableOn)}`HasWeakConjWirtingerDerivOn.differentiableOn`:
+  a continuous solution is itself holomorphic. The converse for holomorphic maps and the elementary
+  conjugation counterexample live in {module}`TauCeti.Analysis.Complex.Wirtinger.Weak`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.
 -/
 
@@ -52,9 +59,11 @@ namespace TauCeti
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
   {μ : Measure ℂ} {Ω : Opens ℂ} {u g : ℂ → F}
 
-/-- **The distributional Laplacian of a solution of `\bar∂u = g`.** Since `Δ = 4 ∂ \bar∂`, the
-distributional Laplacian of `u` is `4 ∂g`, where `∂ = (∂ₛ - I ∂ₜ)/2`. Against a real test
-function this reads `∫ Δφ • u = -2 • (∫ ∂ₛφ • g - I • ∫ ∂ₜφ • g)`. -/
+/-- *The distributional Laplacian of a solution of $`\bar\partial u = g`.* Since
+$`\Delta = 4 \partial \bar\partial`, the distributional Laplacian of {lean}`u` is $`4 \partial g`,
+where $`\partial = (\partial_s - I \partial_t)/2`. Against a real test function this reads
+$`\int \Delta\varphi \cdot u = -2 \cdot \left(\int \partial_s\varphi \cdot g - I \cdot \int \partial_t\varphi \cdot g\right)`.
+-/
 theorem HasWeakConjWirtingerDerivOn.integral_laplacian_smul_eq
     (h : HasWeakConjWirtingerDerivOn μ Ω u g) (φ : 𝓓(Ω, ℝ)) :
     ∫ z, Δ (φ : ℂ → ℝ) z • u z ∂μ =
@@ -81,10 +90,13 @@ theorem HasWeakConjWirtingerDerivOn.integral_laplacian_smul_eq
       abel
     _ = _ := by rw [hs, ht, smul_sub, smul_comm I]
 
-/-- **The real part of a solution of `\bar∂u = k` solves a divergence-form Laplace equation.**
-Since `Δ = 4 ∂ \bar∂` and `2 Re ∂k = ∂ₛ (Re k) + ∂ₜ (Im k)`, the distributional Laplacian of `Re u`
-is `2 (∂ₛ (Re k) + ∂ₜ (Im k))`:
-`∫ Δφ * Re u = -2 ∫ (∂ₛφ * Re k + ∂ₜφ * Im k)` for every real test function `φ`. -/
+/-- *The real part of a solution of $`\bar\partial u = k` solves a divergence-form Laplace
+equation.* Since $`\Delta = 4 \partial \bar\partial` and
+$`2 \operatorname{Re} \partial k = \partial_s (\operatorname{Re} k) + \partial_t (\operatorname{Im} k)`,
+the distributional Laplacian of $`\operatorname{Re} u` is
+$`2 (\partial_s (\operatorname{Re} k) + \partial_t (\operatorname{Im} k))`:
+$`\int \Delta\varphi \cdot \operatorname{Re} u = -2 \int (\partial_s\varphi \cdot \operatorname{Re} k + \partial_t\varphi \cdot \operatorname{Im} k)`
+for every real test function {lean}`φ`. -/
 theorem HasWeakConjWirtingerDerivOn.integral_laplacian_mul_re_eq {u k : ℂ → ℂ}
     (h : HasWeakConjWirtingerDerivOn μ Ω u k) (φ : 𝓓(Ω, ℝ)) :
     ∫ z, Δ (φ : ℂ → ℝ) z * (u z).re ∂μ =
@@ -115,8 +127,8 @@ theorem HasWeakConjWirtingerDerivOn.integral_laplacian_mul_re_eq {u k : ℂ → 
   rw [e, ← hre, ← him]
   ring
 
-/-- A distributional solution of `\bar∂u=0` is weakly harmonic, with arbitrary complex Banach
-coefficients. -/
+/-- A distributional solution of $`\bar\partial u = 0` is weakly harmonic, with arbitrary complex
+Banach coefficients. -/
 theorem HasWeakConjWirtingerDerivOn.weaklyHarmonicOn
     (h : HasWeakConjWirtingerDerivOn μ Ω u 0) : WeaklyHarmonicOn μ Ω u :=
   weaklyHarmonicOn_iff.2 ⟨h.locallyIntegrableOn, fun φ ↦ by
@@ -143,7 +155,7 @@ private theorem exists_differentiableOn_ae_eq_scalar {u : ℂ → ℂ} [μ.IsAdd
   have hv : ContDiffOn ℝ 1 v Ω := ha'.add (hb'.mul contDiffOn_const)
   exact ⟨v, (hasWeakConjWirtingerDerivOn_zero_iff_of_contDiffOn hv).1 (h.congr_ae hae), hae⟩
 
-/-- **Weyl's lemma for `\bar∂`.** A distributional solution with finite-dimensional complex
+/-- *Weyl's lemma for $`\bar\partial`.* A distributional solution with finite-dimensional complex
 coefficients agrees almost everywhere on its domain with a holomorphic function. -/
 theorem HasWeakConjWirtingerDerivOn.exists_differentiableOn_ae_eq
     [FiniteDimensional ℂ F] [μ.IsAddHaarMeasure]

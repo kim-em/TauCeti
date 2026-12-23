@@ -8,28 +8,32 @@ module
 public import Mathlib.Analysis.Complex.CauchyIntegral
 public import Mathlib.Analysis.Meromorphic.Order
 import Mathlib.Analysis.Meromorphic.NormalForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cauchy–Goursat for a pole-free meromorphic function
 
-If `A : ℂ → E` (with `E` a complex normed space) is meromorphic on the closed disc
-`closedBall c R` (`R ≥ 0`) and has non-negative meromorphic order at every point of the disc, then
-the contour integral of `A` around the boundary circle vanishes: `∮ z in C(c, R), A z = 0`.
+If $`A : \mathbb{C} \to E` (with $`E` a complex normed space) is meromorphic on the closed disc
+$`\operatorname{closedBall}(c, R)` ($`R \ge 0`) and has non-negative meromorphic order at every
+point of the disc, then the contour integral of $`A` around the boundary circle vanishes:
+$`\oint_{C(c, R)} A(z)\, dz = 0`.
 
 This is the pole-free base case shared by the argument principle and the classical residue theorem:
-integrating a meromorphic function with no poles in the closed disc gives `0`. No pointwise
-regularity of `A` itself is required: `A` may take arbitrary values on a discrete subset of the
+integrating a meromorphic function with no poles in the closed disc gives $`0`. No pointwise
+regularity of $`A` itself is required: $`A` may take arbitrary values on a discrete subset of the
 disc, since outside that subset it agrees with its meromorphic normal form, which is analytic
 throughout the disc.
 
 ## Main results
 
-* `TauCeti.Contour.circleIntegral_eq_zero_of_meromorphicOrderAt_nonneg` — the vanishing of the
-  circle integral of a pole-free meromorphic function.
+* {forward}`TauCeti.Contour.circleIntegral_eq_zero_of_meromorphicOrderAt_nonneg` — the vanishing of
+  the circle integral of a pole-free meromorphic function.
 
 ## Provenance
 
-Adapted from the AINTLIB `LeanModularForms` project, specialised to a circle.
+Adapted from the AINTLIB LeanModularForms project, specialised to a circle.
 -/
 
 public section
@@ -40,9 +44,9 @@ namespace TauCeti.Contour
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
-/-- **Cauchy–Goursat for a pole-free meromorphic function.** If `A` is meromorphic on the closed
-disc `closedBall c R` (`R ≥ 0`) and has non-negative meromorphic order at every point of the disc,
-then `∮ z in C(c, R), A z = 0`. -/
+/-- *Cauchy–Goursat for a pole-free meromorphic function.* If {lean}`A` is meromorphic on the closed
+disc {lean}`closedBall c R` ($`R \ge 0`) and has non-negative meromorphic order at every point of
+the disc, then {lean}`∮ z in C(c, R), A z = 0`. -/
 lemma circleIntegral_eq_zero_of_meromorphicOrderAt_nonneg {A : ℂ → E} {c : ℂ} {R : ℝ}
     (hR : 0 ≤ R) (hA : MeromorphicOn A (closedBall c R))
     (hord : ∀ z ∈ closedBall c R, 0 ≤ meromorphicOrderAt A z) :

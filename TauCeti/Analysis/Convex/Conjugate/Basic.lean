@@ -13,115 +13,132 @@ public import Mathlib.Topology.Semicontinuity.Basic
 public import TauCeti.Data.EReal.Operations
 import Mathlib.Algebra.Module.LinearMap.DivisionRing
 import TauCeti.Data.EReal.Quantale
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Legendre–Fenchel conjugate on a real dual pair
 
-Let `E` and `F` be real vector spaces paired by a bilinear form `B : E →ₗ[ℝ] F →ₗ[ℝ] ℝ`, written
-`⟪x, y⟫ = B x y`. The *Legendre–Fenchel conjugate* of an extended-real function `f : E → EReal` is
-the function
+Let $`E` and $`F` be real vector spaces paired by a bilinear form $`B`, an $`\mathbb{R}`-linear map
+from $`E` to the $`\mathbb{R}`-linear maps from $`F` to $`\mathbb{R}`, written
+$`\langle x, y\rangle = B(x, y)`. The _Legendre–Fenchel conjugate_ of an extended-real function
+{forward_lean}`(f : E → EReal)` is the function
 
-`f⋆ y = ⨆ x, (⟪x, y⟫ - f x)`
+$`f^\star(y) = \sup_x (\langle x, y\rangle - f(x))`
 
-on `F`. It is the basic operation of convex analysis: it turns a function into the supremum of
-the affine functions `y ↦ ⟪x, y⟫ - f x` indexed by the points of `E`, so whatever `f` is, it is
-convex, and it is lower semicontinuous for any topology on `F` making every functional `B x`
-continuous. When the pairing is separating and `E` carries a locally convex topology compatible
-with it (for instance the weak topology `σ(E, F)`), the Fenchel–Moreau theorem describes the
-biconjugate `f⋆⋆`. If `f` lies above some affine function `x ↦ ⟪x, y⟫ + c` (so in particular `f`
-never takes the value `⊥`), then `f⋆⋆` is the largest lower-semicontinuous convex minorant of
-`f`; in particular `f⋆⋆ = f` when `f` is proper, convex and lower semicontinuous. If `f` has no
-such affine minorant, for instance when `f x = ⊥` at some point
-(`TauCeti.fenchelConjugate_eq_top_of_eq_bot`), then `f⋆ ≡ ⊤` and `f⋆⋆ ≡ ⊥`, even though the
-lower-semicontinuous convex minorants of `f` need not all be `⊥`. The equality `f⋆⋆ = f` needs a
-separation theorem and is proved in `TauCeti.Analysis.Convex.FenchelMoreau`, for a pairing that
-represents every continuous linear functional. For a bare bilinear pairing only the inequality
-`f⋆⋆ ≤ f` holds (for the zero pairing, `f⋆⋆` is the constant `⨅ x, f x`). This file contains the
-algebraic part of the theory, valid on a bare dual pair: the conjugate itself, the Fenchel–Young
-inequality, the antitone Galois connection between the functions on `E` and on `F` that the
-conjugate and its transpose `B.flip` form, the biconjugate inequality `f⋆⋆ ≤ f` and the bound of
-`f⋆⋆` from below by every affine minorant of `f`, the triple-conjugate identity `f⋆⋆⋆ = f⋆`, the
+on $`F`. It is the basic operation of convex analysis: it turns a function into the supremum of the
+affine functions $`y \mapsto \langle x, y\rangle - f(x)` indexed by the points of $`E`, so whatever
+$`f` is, it is convex, and it is lower semicontinuous for any topology on $`F` making every
+functional $`B(x)` continuous. When the pairing is separating and $`E` carries a locally convex
+topology compatible with it (for instance the weak topology $`\sigma(E, F)`), the Fenchel–Moreau
+theorem describes the biconjugate $`f^{\star\star}`. If $`f` lies above some affine function
+$`x \mapsto \langle x, y\rangle + c` (so in particular $`f` never takes the value
+{lean}`(⊥ : EReal)`), then $`f^{\star\star}` is the largest lower-semicontinuous convex minorant of
+$`f`; in particular $`f^{\star\star} = f` when $`f` is proper, convex and lower semicontinuous. If
+$`f` has no such affine minorant, for instance when $`f x = \bot` at some point
+({forward}`TauCeti.fenchelConjugate_eq_top_of_eq_bot`), then $`f^\star \equiv \top` and
+$`f^{\star\star} \equiv \bot`, even though the lower-semicontinuous convex minorants of $`f` need
+not all be {lean}`(⊥ : EReal)`. The equality $`f^{\star\star} = f` needs a separation theorem and is
+proved in {module -checked}`TauCeti.Analysis.Convex.FenchelMoreau`, for a pairing that represents
+every continuous linear functional. For a bare bilinear pairing only the inequality
+$`f^{\star\star} \le f` holds (for the zero pairing, $`f^{\star\star}` is the constant
+$`\inf_x f(x)`). This file contains the algebraic part of the theory, valid on a bare dual pair: the
+conjugate itself, the Fenchel–Young inequality, the antitone Galois connection between the functions
+on $`E` and on $`F` that the conjugate and its transpose {name}`LinearMap.flip` of $`B` form, the
+biconjugate inequality $`f^{\star\star} \le f` and the bound of $`f^{\star\star}` from below by
+every affine minorant of $`f`, the triple-conjugate identity $`f^{\star\star\star} = f^\star`, the
 normalisation rule for an additive constant, the convexity of every conjugate, and its lower
-semicontinuity for any topology on `F` making every functional `B x` continuous.
+semicontinuity for any topology on $`F` making every functional $`B(x)` continuous.
 
-The extended-real conjugate has codomain `EReal`. Its supremum can be `+∞` even for a finite `f`,
-and it is `-∞` exactly when `f ≡ +∞`. The only subtraction that occurs is `⟪x, y⟫ - f x`, a real
-number minus an extended real, which is always defined and never of the form `∞ - ∞`; the value
-`f x = -∞` gives the term `+∞`, and `f x = +∞` gives the term `-∞`, which contributes nothing to
-the supremum. Consequently every statement that adds `f x` to `f⋆ y` carries the hypotheses that
-keep `⊥ + ⊤` from arising, and those hypotheses are recorded exactly rather than replaced by a
-blanket properness assumption.
+The extended-real conjugate has codomain {name}`EReal`. Its supremum can be $`+\infty` even for a
+finite $`f`, and it is $`-\infty` exactly when $`f \equiv +\infty`. The only subtraction that occurs
+is $`\langle x, y\rangle - f(x)`, a real number minus an extended real, which is always defined and
+never of the form $`\infty - \infty`; the value $`f x = -\infty` gives the term $`+\infty`, and
+$`f x = +\infty` gives the term $`-\infty`, which contributes nothing to the supremum. Consequently
+every statement that adds $`f(x)` to $`f^\star(y)` carries the hypotheses that keep
+{lean}`(⊥ + ⊤ : EReal)` from arising, and those hypotheses are recorded exactly rather than replaced
+by a blanket properness assumption.
 
-For a self-paired real seminormed inner product space, `B` is `innerₗ E`, whose transpose is itself.
-The two Galois-connection maps therefore coincide, and every conjugate is lower semicontinuous for
-the seminorm topology, since the inner product is continuous in each variable.
+For a self-paired real seminormed inner product space, $`B` is {name}`innerₗ` applied to $`E`, whose
+transpose is itself. The two Galois-connection maps therefore coincide, and every conjugate is lower
+semicontinuous for the seminorm topology, since the inner product is continuous in each variable.
 
 ## Main definitions
 
-* `TauCeti.fenchelConjugate B f` — the Legendre–Fenchel conjugate `y ↦ ⨆ x, (B x y - f x)`.
+* {forward}`TauCeti.fenchelConjugate` applied to $`B` and $`f` — the Legendre–Fenchel conjugate
+  $`y \mapsto \sup_x (B(x, y) - f(x))`.
 
-* `TauCeti.legendreTransformToReal H` — the real representative for the inner product pairing.
-  It agrees with the extended-real conjugate at finite values and sends `⊤` to zero.
+* {forward}`TauCeti.legendreTransformToReal` applied to $`H` — the real representative for the inner
+  product pairing. It agrees with the extended-real conjugate at finite values and sends
+  {lean}`(⊤ : EReal)` to zero.
 
 ## Main statements
 
-* `TauCeti.sub_le_fenchelConjugate` and `TauCeti.le_add_fenchelConjugate` — the **Fenchel–Young
-  inequality** `⟪x, y⟫ ≤ f x + f⋆ y`, in the subtraction form that needs no hypothesis and in the
-  additive form that needs neither summand to be `-∞`;
-* `TauCeti.fenchelConjugate_le_iff_fenchelConjugate_flip_le` and
-  `TauCeti.fenchelConjugate_galoisConnection` — `f⋆ ≤ g` and `g⋆ ≤ f` both say that the pair
-  `(f, g)` satisfies the Fenchel–Young inequality; the conjugate for `B` and the conjugate for
-  the transposed pairing `B.flip` form an antitone Galois connection;
-* `TauCeti.fenchelConjugate_flip_fenchelConjugate_le` — the biconjugate inequality `f⋆⋆ ≤ f`,
-  `TauCeti.coe_add_le_fenchelConjugate_flip_fenchelConjugate` — every affine minorant
-  `x ↦ ⟪x, y⟫ + c` of `f` lies below `f⋆⋆`, and
-  `TauCeti.fenchelConjugate_fenchelConjugate_flip_fenchelConjugate` — `f⋆⋆⋆ = f⋆`;
-* `TauCeti.fenchelConjugate_eq_bot_iff` — `f⋆ y = -∞` exactly when `f ≡ +∞`, and
-  `TauCeti.fenchelConjugate_eq_top_of_eq_bot` — `f⋆ ≡ +∞` as soon as `f` takes the value `-∞`;
-* `TauCeti.fenchelConjugate_add_const` — adding a real constant to `f` subtracts it from `f⋆`;
-  `TauCeti.fenchelConjugate_add_linear` — adding `B · q` translates `f⋆` by `q`, and
-  `TauCeti.fenchelConjugate_add_affine` — adding `B · q + c` also subtracts `c`;
-* `TauCeti.fenchelConjugate_const_mul` — positive scaling of `f` scales `f⋆` and inversely
-  rescales its argument; `TauCeti.fenchelConjugate_comp_sub_const` — translating the input by
-  `-a` adds `B a y` to the conjugate at `y`;
-* `TauCeti.convex_epigraph_fenchelConjugate` — the real epigraph of a conjugate is convex, and
-  `TauCeti.lowerSemicontinuous_fenchelConjugate` — a conjugate is lower semicontinuous for any
-  topology on `F` making every functional `B x` continuous, such as the weak topology of the
-  pairing, and `TauCeti.lowerSemicontinuous_fenchelConjugate_innerₗ` — for the inner product
-  pairing of a real seminormed inner product space, every conjugate is lower semicontinuous;
-* `TauCeti.continuous_innerₗ_apply` and `TauCeti.continuous_innerₗ_apply_left` — the inner
-  product pairing is continuous in each argument.
+* {forward}`TauCeti.sub_le_fenchelConjugate` and {forward}`TauCeti.le_add_fenchelConjugate` — the
+  *Fenchel–Young inequality* $`\langle x, y\rangle \le f(x) + f^\star(y)`, in the subtraction form
+  that needs no hypothesis and in the additive form that needs neither summand to be $`-\infty`;
+* {forward}`TauCeti.fenchelConjugate_le_iff_fenchelConjugate_flip_le` and
+  {forward}`TauCeti.fenchelConjugate_galoisConnection` — $`f^\star \le g` and $`g^\star \le f` both
+  say that the pair $`(f, g)` satisfies the Fenchel–Young inequality; the conjugate for $`B` and the
+  conjugate for the transposed pairing {name}`LinearMap.flip` of $`B` form an antitone Galois
+  connection;
+* {forward}`TauCeti.fenchelConjugate_flip_fenchelConjugate_le` — the biconjugate inequality
+  $`f^{\star\star} \le f`, {forward}`TauCeti.coe_add_le_fenchelConjugate_flip_fenchelConjugate` —
+  every affine minorant $`x \mapsto \langle x, y\rangle + c` of $`f` lies below $`f^{\star\star}`,
+  and {forward}`TauCeti.fenchelConjugate_fenchelConjugate_flip_fenchelConjugate` —
+  $`f^{\star\star\star} = f^\star`;
+* {forward}`TauCeti.fenchelConjugate_eq_bot_iff` — $`f^\star(y) = -\infty` exactly when
+  $`f \equiv +\infty`, and {forward}`TauCeti.fenchelConjugate_eq_top_of_eq_bot` —
+  $`f^\star \equiv +\infty` as soon as $`f` takes the value $`-\infty`;
+* {forward}`TauCeti.fenchelConjugate_add_const` — adding a real constant to $`f` subtracts it from
+  $`f^\star`; {forward}`TauCeti.fenchelConjugate_add_linear` — adding $`B \cdot q` translates
+  $`f^\star` by $`q`, and {forward}`TauCeti.fenchelConjugate_add_affine` — adding $`B \cdot q + c`
+  also subtracts $`c`;
+* {forward}`TauCeti.fenchelConjugate_const_mul` — positive scaling of $`f` scales $`f^\star` and
+  inversely rescales its argument; {forward}`TauCeti.fenchelConjugate_comp_sub_const` — translating
+  the input by $`-a` adds $`B(a, y)` to the conjugate at $`y`;
+* {forward}`TauCeti.convex_epigraph_fenchelConjugate` — the real epigraph of a conjugate is convex,
+  and {forward}`TauCeti.lowerSemicontinuous_fenchelConjugate` — a conjugate is lower semicontinuous
+  for any topology on $`F` making every functional $`B(x)` continuous, such as the weak topology of
+  the pairing, and {forward}`TauCeti.lowerSemicontinuous_fenchelConjugate_innerₗ` — for the inner
+  product pairing of a real seminormed inner product space, every conjugate is lower semicontinuous;
+* {forward}`TauCeti.continuous_innerₗ_apply` and {forward}`TauCeti.continuous_innerₗ_apply_left` —
+  the inner product pairing is continuous in each argument.
 
-* `TauCeti.legendreTransformToReal_le_iff` and `TauCeti.inner_le_add_legendreTransformToReal` —
-  the upper-bound characterization and the Fenchel–Young inequality at finite conjugate values;
-* `TauCeti.legendreTransformToReal_anti` — `H ≤ K` implies `K⋆ q ≤ H⋆ q` at a finite
-  conjugate value of `H`;
-* `TauCeti.legendreTransformToReal_const_mul` — `(cH)⋆ q = c * H⋆ (c⁻¹ • q)` for `0 ≤ c`;
-* `TauCeti.legendreTransformToReal_add_const` and `TauCeti.legendreTransformToReal_comp_sub_const` —
-  at a finite conjugate value of `H`, adding `c` to `H` subtracts `c` from the real transform,
-  and translating the input by `-a` adds `⟪a, q⟫` to the real transform at `q`.
+* {forward}`TauCeti.legendreTransformToReal_le_iff` and
+  {forward}`TauCeti.inner_le_add_legendreTransformToReal` — the upper-bound characterization and the
+  Fenchel–Young inequality at finite conjugate values;
+* {forward}`TauCeti.legendreTransformToReal_anti` — $`H \le K` implies $`K^\star(q) \le H^\star(q)`
+  at a finite conjugate value of $`H`;
+* {forward}`TauCeti.legendreTransformToReal_const_mul` —
+  $`(cH)^\star(q) = c \cdot H^\star(c^{-1} \cdot q)` for $`0 \le c`;
+* {forward}`TauCeti.legendreTransformToReal_add_const` and
+  {forward}`TauCeti.legendreTransformToReal_comp_sub_const` — at a finite conjugate value of $`H`,
+  adding $`c` to $`H` subtracts $`c` from the real transform, and translating the input by $`-a`
+  adds $`\langle a, q\rangle` to the real transform at $`q`.
 
 ## Implementation notes
 
-The conjugate is a supremum, so `f x = +∞` is harmless and `f x = -∞` is the degenerate value,
-whereas for the infimal `c`-transform of optimal transport the roles of the two infinities are
-exchanged. Up to the sign change `c (x, y) = -B x y` and the negation of both potentials the two
-transforms agree, but the sup-based normal form is the one used throughout convex analysis and
-by the differentiability theory of convex functions, so it is developed on its own terms here.
-The bridge between the two is a statement about the quadratic transport cost `‖x - y‖ ^ 2 / 2`,
-whose `c`-concave potentials are exactly `‖x‖ ^ 2 / 2 - u x` for `u` a conjugate
-(`TauCeti.MeasureTheory.OptimalTransport.CTransform.Quadratic`).
+The conjugate is a supremum, so $`f x = +\infty` is harmless and $`f x = -\infty` is the degenerate
+value, whereas for the infimal $`c`-transform of optimal transport the roles of the two infinities
+are exchanged. Up to the sign change $`c(x, y) = -B(x, y)` and the negation of both potentials the
+two transforms agree, but the sup-based normal form is the one used throughout convex analysis and
+by the differentiability theory of convex functions, so it is developed on its own terms here. The
+bridge between the two is a statement about the quadratic transport cost $`\|x - y\|^2 / 2`, whose
+$`c`-concave potentials are exactly $`\|x\|^2 / 2 - u x` for $`u` a conjugate
+({module -checked}`TauCeti.MeasureTheory.OptimalTransport.CTransform.Quadratic`).
 
 Convexity of a conjugate is stated as convexity of the real epigraph
-`{p : F × ℝ | f⋆ p.1 ≤ p.2}` rather than through `ConvexOn`, whose scalar action would have to
-be defined on `EReal`.
+$`\{p \in F \times \mathbb{R} \mid f^\star(p_1) \le p_2\}` rather than through {name}`ConvexOn`,
+whose scalar action would have to be defined on {name}`EReal`.
 
 ## References
 
-* R. T. Rockafellar, *Convex Analysis*, Princeton Mathematical Series 28, 1970, §12.
-* I. Ekeland and R. Témam, *Convex Analysis and Variational Problems*, Classics in Applied
+* R. T. Rockafellar, _Convex Analysis_, Princeton Mathematical Series 28, 1970, §12.
+* I. Ekeland and R. Témam, _Convex Analysis and Variational Problems_, Classics in Applied
   Mathematics 28, SIAM 1999, Chapter I, §4.
-* C. Villani, *Topics in Optimal Transportation*, Graduate Studies in Mathematics 58, 2003,
+* C. Villani, _Topics in Optimal Transportation_, Graduate Studies in Mathematics 58, 2003,
   §2.1, for the Legendre transform in the setting of optimal transport.
 -/
 
@@ -133,10 +150,11 @@ namespace TauCeti
 
 variable {E F : Type*} [AddCommMonoid E] [Module ℝ E] [AddCommMonoid F] [Module ℝ F]
 
-/-- The Legendre–Fenchel conjugate of `f : E → EReal` with respect to the pairing `B`, the function
-`y ↦ ⨆ x, (B x y - f x)` on `F`. The subtraction is of an extended real from a real, so it is
-always defined; the supremum is `⊥` exactly when `f ≡ ⊤`, and it is `⊤` as soon as `f` takes the
-value `⊥`. -/
+/-- The Legendre–Fenchel conjugate of {lean}`f : E → EReal` with respect to the pairing {lean}`B`,
+the function $`y \mapsto \sup_x (B(x, y) - f(x))` on {lean}`F`. The subtraction is of an extended
+real from a real, so it is always defined; the supremum is {lean}`(⊥ : EReal)` exactly when
+$`f \equiv \top`, and it is {lean}`(⊤ : EReal)` as soon as {lean}`f` takes the value
+{lean}`(⊥ : EReal)`. -/
 def fenchelConjugate (B : E →ₗ[ℝ] F →ₗ[ℝ] ℝ) (f : E → EReal) (y : F) : EReal :=
   ⨆ x, ((B x y : EReal) - f x)
 
@@ -148,8 +166,8 @@ theorem fenchelConjugate_apply (f : E → EReal) (y : F) :
 
 /-! ### The Fenchel–Young inequality -/
 
-/-- **The Fenchel–Young inequality**, in the form that holds with no hypothesis: every point of `E`
-bounds the conjugate from below. -/
+/-- *The Fenchel–Young inequality*, in the form that holds with no hypothesis: every point of
+{lean}`E` bounds the conjugate from below. -/
 theorem sub_le_fenchelConjugate (f : E → EReal) (x : E) (y : F) :
     (B x y : EReal) - f x ≤ fenchelConjugate B f y :=
   le_iSup (fun x => (B x y : EReal) - f x) x
@@ -164,25 +182,29 @@ theorem fenchelConjugate_le_iff :
 theorem fenchelConjugate_le (h : ∀ x, (B x y : EReal) - f x ≤ a) : fenchelConjugate B f y ≤ a :=
   iSup_le h
 
-/-- The conjugate is `⊤` everywhere as soon as `f` takes the value `⊥` somewhere. -/
+/-- The conjugate is {lean}`(⊤ : EReal)` everywhere as soon as {lean}`f` takes the value
+{lean}`(⊥ : EReal)` somewhere. -/
 theorem fenchelConjugate_eq_top_of_eq_bot (hx : f x = ⊥) (y : F) :
     fenchelConjugate B f y = ⊤ :=
   top_le_iff.1 <| by
     have h := sub_le_fenchelConjugate B f x y
     rwa [hx, EReal.coe_sub_bot] at h
 
-/-- The conjugate takes the value `⊥` exactly when `f` is identically `⊤`. -/
+/-- The conjugate takes the value {lean}`(⊥ : EReal)` exactly when {lean}`f` is identically
+{lean}`(⊤ : EReal)`. -/
 @[simp]
 theorem fenchelConjugate_eq_bot_iff : fenchelConjugate B f y = ⊥ ↔ ∀ x, f x = ⊤ := by
   simp only [fenchelConjugate_apply, iSup_eq_bot, sub_eq_add_neg, EReal.add_eq_bot_iff,
     EReal.coe_ne_bot, false_or, EReal.neg_eq_bot_iff]
 
-/-- The conjugate is not `⊥` as soon as `f` is finite or `⊥` somewhere. -/
+/-- The conjugate is not {lean}`(⊥ : EReal)` as soon as {lean}`f` is finite or {lean}`(⊥ : EReal)`
+somewhere. -/
 theorem fenchelConjugate_ne_bot (hx : f x ≠ ⊤) (y : F) : fenchelConjugate B f y ≠ ⊥ :=
   fun h => hx ((fenchelConjugate_eq_bot_iff B).1 h x)
 
-/-- **The Fenchel–Young inequality** in additive form, `⟪x, y⟫ ≤ f x + f⋆ y`, valid whenever
-neither summand is `⊥`; the second summand is `⊥` only when `f ≡ ⊤`. -/
+/-- *The Fenchel–Young inequality* in additive form, $`\langle x, y\rangle \le f(x) + f^\star(y)`,
+valid whenever neither summand is {lean}`(⊥ : EReal)`; the second summand is {lean}`(⊥ : EReal)`
+only when $`f \equiv \top`. -/
 theorem le_add_fenchelConjugate (hx : f x ≠ ⊥) (hy : fenchelConjugate B f y ≠ ⊥) :
     (B x y : EReal) ≤ f x + fenchelConjugate B f y := by
   rcases eq_or_ne (f x) ⊤ with hx' | hx'
@@ -191,8 +213,9 @@ theorem le_add_fenchelConjugate (hx : f x ≠ ⊥) (hy : fenchelConjugate B f y 
   · rw [add_comm]
     exact (EReal.sub_le_iff_le_add (.inl hx) (.inl hx')).1 (sub_le_fenchelConjugate B f x y)
 
-/-- **The Fenchel–Young inequality** between real representatives, `B x y ≤ (f x).toReal +
-(f⋆ y).toReal`, at points where `f x` and `f⋆ y` are both finite. -/
+/-- *The Fenchel–Young inequality* between real representatives,
+$`B(x, y) \le \operatorname{toReal}(f(x)) + \operatorname{toReal}(f^\star(y))`, at points where
+{lean}`f x` and $`f^\star(y)` are both finite. -/
 theorem le_toReal_add_toReal_fenchelConjugate (hx : f x ≠ ⊤)
     (hy : fenchelConjugate B f y ≠ ⊤) : B x y ≤ (f x).toReal + (fenchelConjugate B f y).toReal := by
   have hbot : f x ≠ ⊥ := fun h => hy (fenchelConjugate_eq_top_of_eq_bot B h y)
@@ -200,20 +223,21 @@ theorem le_toReal_add_toReal_fenchelConjugate (hx : f x ≠ ⊤)
   rwa [← EReal.coe_toReal hx hbot, ← EReal.coe_toReal hy (fenchelConjugate_ne_bot B hx y),
     ← EReal.coe_add, EReal.coe_le_coe_iff] at h
 
-/-- The conjugate of the constant `⊤` is the constant `⊥`. -/
+/-- The conjugate of the constant {lean}`(⊤ : EReal)` is the constant {lean}`(⊥ : EReal)`. -/
 @[simp]
 theorem fenchelConjugate_top (y : F) : fenchelConjugate B (⊤ : E → EReal) y = ⊥ :=
   (fenchelConjugate_eq_bot_iff B).2 fun _ => rfl
 
-/-- The conjugate of the constant `⊥` is the constant `⊤`. -/
+/-- The conjugate of the constant {lean}`(⊥ : EReal)` is the constant {lean}`(⊤ : EReal)`. -/
 @[simp]
 theorem fenchelConjugate_bot (y : F) : fenchelConjugate B (⊥ : E → EReal) y = ⊤ :=
   fenchelConjugate_eq_top_of_eq_bot B (x := 0) rfl y
 
 /-! ### The Galois connection and the biconjugate -/
 
-/-- `f⋆ ≤ g` and `g⋆ ≤ f`, the latter for the transposed pairing, both express the Fenchel–Young
-inequality for the pair `(f, g)`, so they are equivalent, with no finiteness hypothesis. -/
+/-- $`f^\star \le g` and $`g^\star \le f`, the latter for the transposed pairing, both express the
+Fenchel–Young inequality for the pair $`(f, g)`, so they are equivalent, with no finiteness
+hypothesis. -/
 theorem fenchelConjugate_le_iff_fenchelConjugate_flip_le :
     fenchelConjugate B f ≤ g ↔ fenchelConjugate B.flip g ≤ f := by
   constructor
@@ -227,9 +251,10 @@ theorem fenchelConjugate_le_iff_fenchelConjugate_flip_le :
     rw [LinearMap.flip_apply] at hxy
     exact EReal.coe_sub_le_comm.1 hxy
 
-/-- The conjugate for `B` and the conjugate for the transposed pairing `B.flip` form an antitone
-Galois connection between the functions on `E` and the functions on `F`. Order reversal, the
-biconjugate inequality and the triple-conjugate identity are its standard consequences. -/
+/-- The conjugate for {lean}`B` and the conjugate for the transposed pairing {lean}`B.flip` form an
+antitone Galois connection between the functions on {lean}`E` and the functions on {lean}`F`. Order
+reversal, the biconjugate inequality and the triple-conjugate identity are its standard
+consequences. -/
 theorem fenchelConjugate_galoisConnection :
     GaloisConnection (fun g : (F → EReal)ᵒᵈ => fenchelConjugate B.flip (OrderDual.ofDual g))
       (fun f : E → EReal => OrderDual.toDual (fenchelConjugate B f)) := fun _ _ =>
@@ -239,20 +264,20 @@ theorem fenchelConjugate_galoisConnection :
 theorem fenchelConjugate_antitone : Antitone (fenchelConjugate B) := fun _ _ h y =>
   (fenchelConjugate_galoisConnection B).monotone_u h y
 
-/-- **The biconjugate inequality**: `f⋆⋆ ≤ f`, where the second conjugate is taken for the
-transposed pairing. -/
+/-- *The biconjugate inequality*: $`f^{\star\star} \le f`, where the second conjugate is taken for
+the transposed pairing. -/
 theorem fenchelConjugate_flip_fenchelConjugate_le (f : E → EReal) :
     fenchelConjugate B.flip (fenchelConjugate B f) ≤ f :=
   (fenchelConjugate_galoisConnection B).l_u_le f
 
-/-- The triple conjugate is the conjugate: `f⋆⋆⋆ = f⋆`. -/
+/-- The triple conjugate is the conjugate: $`f^{\star\star\star} = f^\star`. -/
 theorem fenchelConjugate_fenchelConjugate_flip_fenchelConjugate (f : E → EReal) :
     fenchelConjugate B (fenchelConjugate B.flip (fenchelConjugate B f)) =
       fenchelConjugate B f :=
   OrderDual.toDual.injective ((fenchelConjugate_galoisConnection B).u_l_u_eq_u f)
 
-/-- Every affine minorant `x ↦ B x y + c` of `f` lies below the biconjugate `f⋆⋆`: the
-minorant bounds `f⋆ y` by `-c`. -/
+/-- Every affine minorant $`x \mapsto B x y + c` of {lean}`f` lies below the biconjugate
+$`f^{\star\star}`: the minorant bounds $`f^\star(y)` by $`-c`. -/
 theorem coe_add_le_fenchelConjugate_flip_fenchelConjugate {c : ℝ}
     (h : ∀ x, ((B x y + c : ℝ) : EReal) ≤ f x) (x : E) :
     ((B x y + c : ℝ) : EReal) ≤ fenchelConjugate B.flip (fenchelConjugate B f) x := by
@@ -273,7 +298,8 @@ theorem fenchelConjugate_add_const (f : E → EReal) (r : ℝ) (y : F) :
   conv_rhs => rw [sub_eq_add_neg, AddQuantale.iSup_add_distrib]
   exact iSup_congr fun x => (EReal.coe_sub_add_coe (f x) (B x y) r).trans (sub_eq_add_neg _ _)
 
-/-- Adding the linear function `x ↦ B x q` to `f` translates the conjugate by `q`. -/
+/-- Adding the linear function $`x \mapsto B x q` to {lean}`f` translates the conjugate by
+{lean}`q`. -/
 @[simp]
 theorem fenchelConjugate_add_linear {F : Type*} [AddCommGroup F] [Module ℝ F]
     (B : E →ₗ[ℝ] F →ₗ[ℝ] ℝ) (f : E → EReal) (q y : F) :
@@ -289,8 +315,8 @@ theorem fenchelConjugate_add_linear {F : Type*} [AddCommGroup F] [Module ℝ F]
     rw [map_sub]
     ring
 
-/-- Adding the affine function `x ↦ B x q + c` to `f` translates the conjugate by `q` and
-subtracts `c` from it. -/
+/-- Adding the affine function $`x \mapsto B x q + c` to {lean}`f` translates the conjugate by
+{lean}`q` and subtracts {lean}`c` from it. -/
 theorem fenchelConjugate_add_affine {F : Type*} [AddCommGroup F] [Module ℝ F]
     (B : E →ₗ[ℝ] F →ₗ[ℝ] ℝ) (f : E → EReal) (q : F) (c : ℝ) (y : F) :
     fenchelConjugate B (fun x => f x + ((B x q + c : ℝ) : EReal)) y =
@@ -298,8 +324,8 @@ theorem fenchelConjugate_add_affine {F : Type*} [AddCommGroup F] [Module ℝ F]
   rw [← fenchelConjugate_add_linear, ← fenchelConjugate_add_const]
   simp only [EReal.coe_add, add_assoc]
 
-/-- Positive real scaling of `f` scales its conjugate by `c` and rescales the dual argument
-by `c⁻¹`. -/
+/-- Positive real scaling of {lean}`f` scales its conjugate by {lean}`c` and rescales the dual
+argument by $`c^{-1}`. -/
 theorem fenchelConjugate_const_mul {c : ℝ} (hc : 0 < c) (f : E → EReal) (y : F) :
     fenchelConjugate B (fun x ↦ (c : EReal) * f x) y =
       (c : EReal) * fenchelConjugate B f (c⁻¹ • y) := by
@@ -310,7 +336,7 @@ theorem fenchelConjugate_const_mul {c : ℝ} (hc : 0 < c) (f : E → EReal) (y :
   rw [EReal.mul_sub_of_nonneg_of_ne_top (EReal.coe_nonneg.mpr hc.le) (EReal.coe_ne_top c),
     ← EReal.coe_mul, hpair]
 
-/-- Translating the input of `f` by `-a` adds the pairing with `a` to its conjugate. -/
+/-- Translating the input of {lean}`f` by $`-a` adds the pairing with {lean}`a` to its conjugate. -/
 theorem fenchelConjugate_comp_sub_const {X : Type*} [AddCommGroup X] [Module ℝ X]
     (B : X →ₗ[ℝ] F →ₗ[ℝ] ℝ) (f : X → EReal) (a : X) (y : F) :
     fenchelConjugate B (fun x ↦ f (x - a)) y = fenchelConjugate B f y + (B a y : EReal) := by
@@ -324,9 +350,9 @@ theorem fenchelConjugate_comp_sub_const {X : Type*} [AddCommGroup X] [Module ℝ
 
 /-! ### Convexity and lower semicontinuity -/
 
-/-- The real epigraph `{(y, r) | f⋆ y ≤ r}` of a conjugate is convex: it is the intersection over
-`x` of the half-spaces `{(y, r) | B x y - r ≤ f x}`, each of which is the whole space when
-`f x = ⊤` and empty when `f x = ⊥`. -/
+/-- The real epigraph $`\{(y, r) \mid f^\star(y) \le r\}` of a conjugate is convex: it is the
+intersection over {lean}`x` of the half-spaces $`\{(y, r) \mid B(x, y) - r \le f(x)\}`, each of
+which is the whole space when $`f x = \top` and empty when $`f x = \bot`. -/
 theorem convex_epigraph_fenchelConjugate (f : E → EReal) :
     Convex ℝ {p : F × ℝ | fenchelConjugate B f p.1 ≤ (p.2 : EReal)} := by
   have hset : {p : F × ℝ | fenchelConjugate B f p.1 ≤ (p.2 : EReal)} =
@@ -348,8 +374,8 @@ theorem convex_epigraph_fenchelConjugate (f : E → EReal) :
     simp only [le_top, Set.ofPred_true]
     exact convex_univ
 
-/-- A conjugate is lower semicontinuous for every topology on `F` in which each functional `B x`
-is continuous, since it is a supremum of continuous or constant extended-real functions. -/
+/-- A conjugate is lower semicontinuous for every topology on {lean}`F` in which each functional
+$`B(x)` is continuous, since it is a supremum of continuous or constant extended-real functions. -/
 theorem lowerSemicontinuous_fenchelConjugate [TopologicalSpace F] (hB : ∀ x, Continuous (B x))
     (f : E → EReal) : LowerSemicontinuous (fenchelConjugate B f) := by
   refine lowerSemicontinuous_iSup fun x => ?_
@@ -365,12 +391,12 @@ open scoped InnerProductSpace
 variable {G : Type*} [SeminormedAddCommGroup G] [InnerProductSpace ℝ G]
 
 /-- The inner product pairing is continuous in its right argument: each functional
-`y ↦ ⟪x, y⟫` is continuous. -/
+{lean}`fun y => ⟪x, y⟫_ℝ` is continuous. -/
 theorem continuous_innerₗ_apply (x : G) : Continuous (innerₗ G x) :=
   (continuous_const.inner continuous_id).congr fun y => (innerₗ_apply_apply x y).symm
 
 /-- The inner product pairing is continuous in its left argument: each functional
-`x ↦ ⟪x, y⟫` is continuous. -/
+{lean}`fun x => ⟪x, y⟫_ℝ` is continuous. -/
 theorem continuous_innerₗ_apply_left (y : G) : Continuous fun x => innerₗ G x y :=
   (continuous_id.inner continuous_const).congr fun x => (innerₗ_apply_apply x y).symm
 
@@ -423,8 +449,8 @@ theorem neg_apply_zero_le_legendreTransformToReal {q : G}
     -H 0 ≤ legendreTransformToReal H q := by
   simpa using sub_le_iff_le_add'.2 (inner_le_add_legendreTransformToReal hq 0)
 
-/-- At a finite conjugate value of `H`, increasing `H` pointwise decreases its real Legendre
-transform at `q`. -/
+/-- At a finite conjugate value of {lean}`H`, increasing {lean}`H` pointwise decreases its real
+Legendre transform at {lean}`q`. -/
 theorem legendreTransformToReal_anti {K : G → ℝ} (hHK : H ≤ K) {q : G}
     (hq : fenchelConjugate (innerₗ G) (fun p ↦ (H p : EReal)) q ≠ ⊤) :
     legendreTransformToReal K q ≤ legendreTransformToReal H q := by
@@ -435,9 +461,9 @@ theorem legendreTransformToReal_anti {K : G → ℝ} (hHK : H ≤ K) {q : G}
     (by rwa [coe_legendreTransformToReal (ne_top_of_le_ne_top hq hle),
       coe_legendreTransformToReal hq])
 
-/-- Multiplying `H` by a nonnegative `c` scales its real Legendre transform by `c` and rescales
-its argument by `c⁻¹`. No finiteness hypothesis is required: the real representative sends
-infinite conjugate values to zero. -/
+/-- Multiplying {lean}`H` by a nonnegative {lean}`c` scales its real Legendre transform by {lean}`c`
+and rescales its argument by $`c^{-1}`. No finiteness hypothesis is required: the real
+representative sends infinite conjugate values to zero. -/
 theorem legendreTransformToReal_const_mul {c : ℝ} (hc : 0 ≤ c) (q : G) :
     legendreTransformToReal (fun p ↦ c * H p) q =
       c * legendreTransformToReal H (c⁻¹ • q) := by
@@ -457,8 +483,8 @@ theorem legendreTransformToReal_const_mul {c : ℝ} (hc : 0 ≤ c) (q : G) :
   simp only [legendreTransformToReal_apply, EReal.coe_mul, fenchelConjugate_const_mul (innerₗ G) hc,
     EReal.toReal_mul, EReal.toReal_coe]
 
-/-- Adding `c` to `H` subtracts `c` from its real Legendre transform at points where the
-original conjugate is finite. -/
+/-- Adding {lean}`c` to {lean}`H` subtracts {lean}`c` from its real Legendre transform at points
+where the original conjugate is finite. -/
 theorem legendreTransformToReal_add_const (c : ℝ) {q : G}
     (hq : fenchelConjugate (innerₗ G) (fun p ↦ (H p : EReal)) q ≠ ⊤) :
     legendreTransformToReal (fun p ↦ H p + c) q = legendreTransformToReal H q - c := by
@@ -467,8 +493,8 @@ theorem legendreTransformToReal_add_const (c : ℝ) {q : G}
   simp only [legendreTransformToReal_apply, EReal.coe_add, fenchelConjugate_add_const,
     EReal.toReal_sub hq hbot (EReal.coe_ne_top c) (EReal.coe_ne_bot c), EReal.toReal_coe]
 
-/-- Translating the input of `H` by `-a` adds `⟪a, q⟫_ℝ` to its real Legendre transform at `q`,
-provided the original conjugate is finite there. -/
+/-- Translating the input of {lean}`H` by $`-a` adds {lean}`⟪a, q⟫_ℝ` to its real Legendre transform
+at {lean}`q`, provided the original conjugate is finite there. -/
 theorem legendreTransformToReal_comp_sub_const (a : G) {q : G}
     (hq : fenchelConjugate (innerₗ G) (fun p ↦ (H p : EReal)) q ≠ ⊤) :
     legendreTransformToReal (fun p ↦ H (p - a)) q =
@@ -479,8 +505,8 @@ theorem legendreTransformToReal_comp_sub_const (a : G) {q : G}
     fenchelConjugate_comp_sub_const (innerₗ G) (fun p ↦ (H p : EReal)) a q, innerₗ_apply_apply,
     EReal.toReal_add hq hbot (EReal.coe_ne_top _) (EReal.coe_ne_bot _), EReal.toReal_coe]
 
-/-- A function bounded below by `θ / 2 ‖·‖ ^ 2` plus a continuous affine function, `θ > 0`, has an
-everywhere finite conjugate. -/
+/-- A function bounded below by $`\theta / 2 \|\cdot\|^2` plus a continuous affine function,
+$`\theta > 0`, has an everywhere finite conjugate. -/
 theorem fenchelConjugate_coe_ne_top_of_quadratic_minorant {θ : ℝ} (hθ : 0 < θ)
     (l : G →L[ℝ] ℝ) (c : ℝ)
     (hl : ∀ p, l p + c ≤ H p - θ / 2 * ‖p‖ ^ 2) (q : G) :

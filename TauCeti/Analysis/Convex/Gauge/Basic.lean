@@ -7,32 +7,36 @@ module
 
 public import Mathlib.Analysis.Convex.Body
 public import Mathlib.Analysis.Convex.Gauge
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sublevel sets of the gauge as dilates
 
-For a convex neighbourhood `s` of `0` in a real topological vector space, Mathlib's
-`gauge_le_one_iff_mem_closure` identifies the sublevel set `{x | gauge s x ≤ 1}` with the closure
-of `s`. This file records the dilated form: for `0 < t`, the sublevel set `{x | gauge s x ≤ t}` is
-`t • closure s`, which is also the closure of the dilate `t • s`
-(`TauCeti.setOfPred_gauge_le_eq_closure_smul_of_pos`); for a bounded `s` the identity extends to
-`t = 0` (`TauCeti.setOfPred_gauge_le_eq_closure_smul`), via the zero-gauge characterization
-`TauCeti.gauge_le_zero_iff_mem_closure_zero`. For a convex body,
-which is closed, this turns bounds on the gauge into membership in a dilate of the body
-(`ConvexBody.gauge_le_iff_mem_smul`), which is how successive minima are stated. For such a
-body, the gauge is also positive away from `0` (`ConvexBody.gauge_pos_iff`). The gauge of the
-preimage of a set under a linear map is the gauge of the set at the image point
-(`LinearMap.gauge_preimage`). The gauge of an absorbent convex set is a convex function on the
-whole space (`Convex.convexOn_gauge`).
+For a convex neighbourhood $`s` of $`0` in a real topological vector space, Mathlib's
+{name}`gauge_le_one_iff_mem_closure` identifies the sublevel set
+$`\{x \mid \operatorname{gauge}(s, x) \le 1\}` with the closure of $`s`. This file records the
+dilated form: for $`0 < t`, the sublevel set $`\{x \mid \operatorname{gauge}(s, x) \le t\}` is
+$`t \cdot \operatorname{closure}(s)`, which is also the closure of the dilate $`t \cdot s`
+({forward}`TauCeti.setOfPred_gauge_le_eq_closure_smul_of_pos`); for a bounded $`s` the identity
+extends to $`t = 0` ({forward}`TauCeti.setOfPred_gauge_le_eq_closure_smul`), via the zero-gauge
+characterization {forward}`TauCeti.gauge_le_zero_iff_mem_closure_zero`. For a convex body, which is
+closed, this turns bounds on the gauge into membership in a dilate of the body
+({forward}`ConvexBody.gauge_le_iff_mem_smul`), which is how successive minima are stated. For such a
+body, the gauge is also positive away from $`0` ({forward}`ConvexBody.gauge_pos_iff`). The gauge of
+the preimage of a set under a linear map is the gauge of the set at the image point
+({forward}`LinearMap.gauge_preimage`). The gauge of an absorbent convex set is a convex function on
+the whole space ({forward}`Convex.convexOn_gauge`).
 
 ## References
 
-The statements of `TauCeti.setOfPred_gauge_le_eq_closure_smul_of_pos` and
-`TauCeti.setOfPred_gauge_le_eq_closure_smul` follow `setOf_gauge_le_eq_closure_smul_of_pos` and
-`setOf_gauge_le_eq_closure_smul` in the successive-minima proposal for Mathlib by Kevin H. Wilson,
-`Mathlib/Analysis/Convex/Gauge.lean` at
-<https://github.com/khwilson/mathlib4/blob/8423d1c878e50d8504a230ffd9b6ec76ce6a08eb/Mathlib/Analysis/Convex/Gauge.lean>
-(Apache 2.0), renamed to Mathlib's current `setOfPred_gauge_*` prefix.
+The statements of {forward}`TauCeti.setOfPred_gauge_le_eq_closure_smul_of_pos` and
+{forward}`TauCeti.setOfPred_gauge_le_eq_closure_smul` follow the lemma for $`0 < t` and the lemma
+for $`0 \le t` in the successive-minima proposal for Mathlib by Kevin H. Wilson,
+{module}`Mathlib.Analysis.Convex.Gauge` at
+{url}`https://github.com/khwilson/mathlib4/blob/8423d1c878e50d8504a230ffd9b6ec76ce6a08eb/Mathlib/Analysis/Convex/Gauge.lean`
+(Apache 2.0), renamed to Mathlib's current {lit}`setOfPred_gauge_*` prefix.
 -/
 
 public section
@@ -44,8 +48,8 @@ section TopologicalVectorSpace
 variable {E : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E] [IsTopologicalAddGroup E]
   [ContinuousSMul ℝ E] {s : Set E} {t : ℝ} {x : E}
 
-/-- For a convex neighbourhood `s` of `0` and `0 < t`, the gauge of `x` is at most `t` exactly when
-`x` lies in the dilate `t • closure s`. -/
+/-- For a convex neighbourhood {lean}`s` of $`0` and $`0 < t`, the gauge of {lean}`x` is at most
+{lean}`t` exactly when {lean}`x` lies in the dilate {lean}`t • closure s`. -/
 theorem gauge_le_iff_mem_smul_closure (hc : Convex ℝ s) (hs₀ : s ∈ 𝓝 0) (ht : 0 < t) :
     gauge s x ≤ t ↔ x ∈ t • closure s := by
   rw [Set.mem_smul_set_iff_inv_smul_mem₀ ht.ne', ← gauge_le_one_iff_mem_closure hc hs₀,
@@ -53,15 +57,15 @@ theorem gauge_le_iff_mem_smul_closure (hc : Convex ℝ s) (hs₀ : s ∈ 𝓝 0)
 
 namespace TauCeti
 
-/-- For a convex neighbourhood `s` of `0` and `0 < t`, the sublevel set `{x | gauge s x ≤ t}` is
-the closure of the dilate `t • s`. -/
+/-- For a convex neighbourhood {lean}`s` of $`0` and $`0 < t`, the sublevel set
+{lean}`{x | gauge s x ≤ t}` is the closure of the dilate $`t \cdot s`. -/
 theorem setOfPred_gauge_le_eq_closure_smul_of_pos (hc : Convex ℝ s) (hs₀ : s ∈ 𝓝 0)
     (ht : 0 < t) : {x | gauge s x ≤ t} = closure (t • s) := by
   ext x
   rw [Set.mem_ofPred_eq, closure_smul₀' ht.ne', gauge_le_iff_mem_smul_closure hc hs₀ ht]
 
-/-- For a bounded neighbourhood `s` of `0`, the gauge of `x` is at most `0` exactly when `x` lies in
-`closure {0}`. No separation axiom or convexity is needed. -/
+/-- For a bounded neighbourhood {lean}`s` of $`0`, the gauge of {lean}`x` is at most $`0` exactly
+when {lean}`x` lies in {lean}`closure {0}`. No separation axiom or convexity is needed. -/
 theorem gauge_le_zero_iff_mem_closure_zero (hb : Bornology.IsVonNBounded ℝ s) (hs₀ : s ∈ 𝓝 0) :
     gauge s x ≤ 0 ↔ x ∈ closure ({0} : Set E) := by
   -- `gauge s x = 0` says `pure x` maps into `𝓝 0`; as `comap (gauge s) (𝓝 0) = 𝓝 0`, this is
@@ -71,10 +75,11 @@ theorem gauge_le_zero_iff_mem_closure_zero (hb : Bornology.IsVonNBounded ℝ s) 
       comap_gauge_nhds_zero hb hs₀, ← specializes_iff_pure]
   rw [(gauge_nonneg x).ge_iff_eq', h, specializes_comm, specializes_iff_mem_closure]
 
-/-- For a bounded convex neighbourhood `s` of `0` and `0 ≤ t`, the sublevel set
-`{x | gauge s x ≤ t}` is the closure of the dilate `t • s`. At `t = 0` both sides are
-`closure {0}`, which is `{0}` in a `T1` space. See
-`TauCeti.setOfPred_gauge_le_eq_closure_smul_of_pos` for `0 < t`, which needs no boundedness. -/
+/-- For a bounded convex neighbourhood {lean}`s` of $`0` and $`0 \le t`, the sublevel set
+{lean}`{x | gauge s x ≤ t}` is the closure of the dilate $`t \cdot s`. At $`t = 0` both sides are
+{lean}`closure {0}`, which is {lean}`({0} : Set E)` in a $`T_1` space. See
+{name}`TauCeti.setOfPred_gauge_le_eq_closure_smul_of_pos` for $`0 < t`, which needs no boundedness.
+-/
 theorem setOfPred_gauge_le_eq_closure_smul (hc : Convex ℝ s)
     (hb : Bornology.IsVonNBounded ℝ s) (hs₀ : s ∈ 𝓝 0) (ht : 0 ≤ t) :
     {x | gauge s x ≤ t} = closure (t • s) := by
@@ -89,7 +94,8 @@ end TauCeti
 
 end TopologicalVectorSpace
 
-/-- The gauge of the preimage of `s` under a linear map `f` is the gauge of `s` at `f x`. -/
+/-- The gauge of the preimage of {lean}`s` under a linear map {lean}`f` is the gauge of {lean}`s` at
+{lean}`f x`. -/
 theorem LinearMap.gauge_preimage {E F : Type*} [AddCommGroup E] [Module ℝ E] [AddCommGroup F]
     [Module ℝ F] (f : E →ₗ[ℝ] F) (s : Set F) (x : E) : gauge (f ⁻¹' s) x = gauge s (f x) := by
   simp only [gauge_def', Set.mem_preimage, map_smul]
@@ -102,16 +108,16 @@ theorem Convex.convexOn_gauge {E : Type*} [AddCommGroup E] [Module ℝ E] {s : S
     _ = a • gauge s x + b • gauge s y := by
       rw [gauge_smul_of_nonneg ha, gauge_smul_of_nonneg hb]
 
-/-- For a convex body `K` with `0` in its interior and `0 < t`, the gauge of `x` is at most `t`
-exactly when `x` lies in the dilate `t • K`. -/
+/-- For a convex body {lean}`K` with $`0` in its interior and $`0 < t`, the gauge of {lean}`x` is at
+most {lean}`t` exactly when {lean}`x` lies in the dilate $`t \cdot K`. -/
 theorem ConvexBody.gauge_le_iff_mem_smul {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {K : ConvexBody E} (hK : 0 ∈ interior (K : Set E)) {t : ℝ} (ht : 0 < t) {x : E} :
     gauge (K : Set E) x ≤ t ↔ x ∈ t • (K : Set E) := by
   rw [gauge_le_iff_mem_smul_closure K.convex (mem_interior_iff_mem_nhds.1 hK) ht,
     K.isClosed.closure_eq]
 
-/-- For a convex body `K` with `0` in its interior, the gauge of `x` is positive exactly when
-`x ≠ 0`. -/
+/-- For a convex body {lean}`K` with $`0` in its interior, the gauge of {lean}`x` is positive
+exactly when $`x \ne 0`. -/
 theorem ConvexBody.gauge_pos_iff {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {K : ConvexBody E} (hK : 0 ∈ interior (K : Set E)) {x : E} :
     0 < gauge (K : Set E) x ↔ x ≠ 0 :=

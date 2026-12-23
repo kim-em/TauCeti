@@ -9,30 +9,37 @@ public import Mathlib.Analysis.ConstantSpeed
 public import TauCeti.Topology.MetricSpace.Arclength.Basic
 public import TauCeti.Geometry.Euclidean.Volume.Measure
 public import TauCeti.MeasureTheory.Measure.Haar.Hausdorff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Constant speed and the length of curves of bounded variation
 
-The natural parameterization of a curve of locally bounded variation is `1`-Lipschitz on the
-image of cumulative variation (`LocallyBoundedVariationOn.lipschitzOnWith_naturalParameterization`),
+The natural parameterization of a curve of locally bounded variation is $`1`-Lipschitz on the image
+of cumulative variation ({name}`LocallyBoundedVariationOn.lipschitzOnWith_naturalParameterization`),
 so the image of any curve of locally bounded variation has Hausdorff dimension at most one. In
 particular this applies to absolutely continuous planar curves.
 
-The same factorization bounds the one-dimensional Hausdorff measure of the trace of a curve by
-its total variation, `H¹(f '' s) ≤ eVariationOn f s`, both for Mathlib's raw Hausdorff measure
-`μH[1]` and for the Euclidean normalization `μHE[1]`. No continuity, injectivity, or finiteness
-hypothesis is needed: the bound is trivial when the variation is infinite.
+The same factorization bounds the one-dimensional Hausdorff measure of the trace of a curve by its
+total variation, $`H^1(f '' s) \le \operatorname{eVariationOn}(f, s)`, both for Mathlib's raw
+Hausdorff measure $`\mu_H[1]` and for the Euclidean normalization $`\mu_{HE}[1]`. No continuity,
+injectivity, or finiteness hypothesis is needed: the bound is trivial when the variation is
+infinite.
 
 ## Main results
 
-* `LocallyBoundedVariationOn.dimH_image_le_one`: a curve of locally bounded variation has a trace
-  of Hausdorff dimension at most one.
-* `eVariationOn.hausdorffMeasure_image_le`: `μH[1] (f '' s) ≤ eVariationOn f s`.
-* `eVariationOn.euclideanHausdorffMeasure_image_le`: `μHE[1] (f '' s) ≤ eVariationOn f s`.
-* `BoundedVariationOn.isFiniteMeasure_euclideanHausdorffMeasure_restrict`: `μHE[1]` restricted to
-  the trace of a bounded-variation curve is a finite measure.
-* `HasConstantSpeedOnWith.isFiniteMeasure_euclideanHausdorffMeasure_restrict`: `μHE[1]` restricted
-  to the trace of a constant-speed curve on a compact interval is a finite measure.
+* {forward}`LocallyBoundedVariationOn.dimH_image_le_one`: a curve of locally bounded variation has a
+  trace of Hausdorff dimension at most one.
+* {forward}`eVariationOn.hausdorffMeasure_image_le`:
+  $`\mu_H[1](f '' s) \le \operatorname{eVariationOn}(f, s)`.
+* {forward}`eVariationOn.euclideanHausdorffMeasure_image_le`:
+  $`\mu_{HE}[1](f '' s) \le \operatorname{eVariationOn}(f, s)`.
+* {forward}`BoundedVariationOn.isFiniteMeasure_euclideanHausdorffMeasure_restrict`: $`\mu_{HE}[1]`
+  restricted to the trace of a bounded-variation curve is a finite measure.
+* {forward}`HasConstantSpeedOnWith.isFiniteMeasure_euclideanHausdorffMeasure_restrict`:
+  $`\mu_{HE}[1]` restricted to the trace of a constant-speed curve on a compact interval is a finite
+  measure.
 -/
 
 public section
@@ -61,9 +68,9 @@ namespace eVariationOn
 
 variable {α E : Type*} [LinearOrder α] [EMetricSpace E] [MeasurableSpace E] [BorelSpace E]
 
-/-- The one-dimensional Hausdorff measure of the image of `s` under `f` is at most the total
-variation of `f` on `s`. In particular, the trace of a rectifiable curve has Hausdorff length at
-most the length of the curve. -/
+/-- The one-dimensional Hausdorff measure of the image of {lean}`s` under {lean}`f` is at most the
+total variation of {lean}`f` on {lean}`s`. In particular, the trace of a rectifiable curve has
+Hausdorff length at most the length of the curve. -/
 theorem hausdorffMeasure_image_le (f : α → E) (s : Set α) :
     μH[1] (f '' s) ≤ eVariationOn f s := by
   by_cases hf : BoundedVariationOn f s
@@ -85,9 +92,9 @@ theorem hausdorffMeasure_image_le (f : α → E) (s : Set α) :
     _ ≤ Metric.ediam (v '' s) := Real.volume_le_diam _
     _ ≤ eVariationOn f s := variationOnFromTo.ediam_image_le f a
 
-/-- The Euclidean one-dimensional Hausdorff measure of the image of `s` under `f` is at most the
-total variation of `f` on `s`. In particular, the trace of a rectifiable curve has
-one-dimensional Euclidean Hausdorff measure at most the length of the curve. -/
+/-- The Euclidean one-dimensional Hausdorff measure of the image of {lean}`s` under {lean}`f` is at
+most the total variation of {lean}`f` on {lean}`s`. In particular, the trace of a rectifiable curve
+has one-dimensional Euclidean Hausdorff measure at most the length of the curve. -/
 theorem euclideanHausdorffMeasure_image_le (f : α → E) (s : Set α) :
     μHE[1] (f '' s) ≤ eVariationOn f s := by
   rw [Measure.euclideanHausdorffMeasure_one]
@@ -95,7 +102,7 @@ theorem euclideanHausdorffMeasure_image_le (f : α → E) (s : Set α) :
 
 end eVariationOn
 
-/-- `μHE[1]` restricted to the trace of a curve of bounded variation is a finite measure. -/
+/-- $`\mu_{HE}[1]` restricted to the trace of a curve of bounded variation is a finite measure. -/
 theorem BoundedVariationOn.isFiniteMeasure_euclideanHausdorffMeasure_restrict
     {α E : Type*} [LinearOrder α] [EMetricSpace E] [MeasurableSpace E] [BorelSpace E]
     {f : α → E} {s : Set α} (hf : BoundedVariationOn f s) :
@@ -103,8 +110,8 @@ theorem BoundedVariationOn.isFiniteMeasure_euclideanHausdorffMeasure_restrict
   isFiniteMeasure_restrict.2
     ((eVariationOn.euclideanHausdorffMeasure_image_le f s).trans_lt hf.lt_top).ne
 
-/-- `μHE[1]` restricted to the trace of a constant-speed curve on a compact interval is a finite
-measure. -/
+/-- $`\mu_{HE}[1]` restricted to the trace of a constant-speed curve on a compact interval is a
+finite measure. -/
 theorem HasConstantSpeedOnWith.isFiniteMeasure_euclideanHausdorffMeasure_restrict
     {E : Type*} [EMetricSpace E] [MeasurableSpace E] [BorelSpace E]
     {f : ℝ → E} {a b : ℝ} {l : ℝ≥0} (hf : HasConstantSpeedOnWith f (Icc a b) l) :

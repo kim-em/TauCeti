@@ -10,6 +10,9 @@ public import Mathlib.Analysis.Calculus.DSlope
 import TauCeti.Analysis.Calculus.DSlope.Basic
 import TauCeti.Analysis.Contour.Winding.Number.Circle.Basic
 import TauCeti.Topology.MetricSpace.EBall
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cauchy integral lemmas on circles and concentric annuli
@@ -17,33 +20,33 @@ import TauCeti.Topology.MetricSpace.EBall
 This file collects general circle-integral Cauchy lemmas that do not depend on Laurent series or
 rectangles:
 
-* the divided-difference identity `TauCeti.circleIntegral_dslope_eq` and the two-circle Cauchy
-  formula on a closed annulus off a countable exceptional set
-  (`two_pi_I_inv_smul_circleIntegral_sub_inv_smul_sub_of_differentiable_on_annulus_off_countable`);
-* the signed-kernel conversion `TauCeti.Contour.circleIntegral_sub_inv_smul_eq_neg`;
-* off-circle complex differentiability of `s ↦ ∮ w in C(c, r), (s - w)⁻¹ • f w`
-  (`TauCeti.Contour.differentiableAt_circleIntegral_sub_inv_smul_left`), and of finite sums of
-  such integrals off the circles `sphere ρ |r|`
-  (`TauCeti.Contour.differentiableAt_sum_exteriorCauchy`);
+* the divided-difference identity {forward}`TauCeti.circleIntegral_dslope_eq` and the two-circle
+  Cauchy formula on a closed annulus off a countable exceptional set
+  ({forward (full := TauCeti.two_pi_I_inv_smul_circleIntegral_sub_inv_smul_sub_of_differentiable_on_annulus_off_countable)}`two_pi_I_inv_smul_circleIntegral_sub_inv_smul_sub_of_differentiable_on_annulus_off_countable`);
+* the signed-kernel conversion {forward}`TauCeti.Contour.circleIntegral_sub_inv_smul_eq_neg`;
+* off-circle complex differentiability of $`s \mapsto \oint_{C(c, r)} (s - w)^{-1} \cdot f(w)\, dw`
+  ({forward}`TauCeti.Contour.differentiableAt_circleIntegral_sub_inv_smul_left`), and of finite sums
+  of such integrals off the circles $`\operatorname{sphere}(\rho, |r|)`
+  ({forward}`TauCeti.Contour.differentiableAt_sum_exteriorCauchy`);
 * the annulus subtraction formula
-  (`TauCeti.Contour.sub_two_pi_I_inv_smul_circleIntegral_sub_inv_smul_eq`) expressing
-  `f w - (2πi)⁻¹ • ∮ z in C(c, r), (w - z)⁻¹ • f z` as the interior Cauchy integral over
-  `C(c, R)`.
+  ({forward}`TauCeti.Contour.sub_two_pi_I_inv_smul_circleIntegral_sub_inv_smul_eq`) expressing
+  $`f(w) - (2\pi i)^{-1} \cdot \oint_{C(c, r)} (w - z)^{-1} \cdot f(z)\, dz` as the interior Cauchy
+  integral over $`C(c, R)`.
 
 ## Main results
 
-* `TauCeti.circleIntegral_dslope_eq`
-* `two_pi_I_inv_smul_circleIntegral_sub_inv_smul_sub_of_differentiable_on_annulus_off_countable`
-* `TauCeti.Contour.circleIntegral_sub_inv_smul_eq_neg`
-* `TauCeti.Contour.differentiableAt_circleIntegral_sub_inv_smul_left`
-* `TauCeti.Contour.differentiableAt_sum_exteriorCauchy`
-* `TauCeti.Contour.sub_two_pi_I_inv_smul_circleIntegral_sub_inv_smul_eq`
+* {forward}`TauCeti.circleIntegral_dslope_eq`
+* {forward (full := TauCeti.two_pi_I_inv_smul_circleIntegral_sub_inv_smul_sub_of_differentiable_on_annulus_off_countable)}`two_pi_I_inv_smul_circleIntegral_sub_inv_smul_sub_of_differentiable_on_annulus_off_countable`
+* {forward}`TauCeti.Contour.circleIntegral_sub_inv_smul_eq_neg`
+* {forward}`TauCeti.Contour.differentiableAt_circleIntegral_sub_inv_smul_left`
+* {forward}`TauCeti.Contour.differentiableAt_sum_exteriorCauchy`
+* {forward}`TauCeti.Contour.sub_two_pi_I_inv_smul_circleIntegral_sub_inv_smul_eq`
 
 ## Provenance
 
 The divided-difference proof of the two-circle annulus Cauchy formula is adapted from Mathlib's
-`Complex.circleIntegral_sub_inv_smul_of_differentiable_on_off_countable_aux`, by Yury Kudryashov,
-from a disc to an annulus.
+{name}`Complex.circleIntegral_sub_inv_smul_of_differentiable_on_off_countable_aux`, by Yury
+Kudryashov, from a disc to an annulus.
 -/
 
 public section
@@ -55,10 +58,10 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E]
 
-/-- For `f` valued in a complete complex normed space, a point `w` off the circle
-`sphere c |ρ|` traced by `C(c, ρ)`, and `f` circle integrable on `C(c, ρ)`, the circle integral of
-the divided difference `dslope f w` is the difference of the Cauchy integral
-`∮ z in C(c, ρ), (z - w)⁻¹ • f z` and `(∮ z in C(c, ρ), (z - w)⁻¹) • f w`. -/
+/-- For {lean}`f` valued in a complete complex normed space, a point {lean}`w` off the circle
+{lean}`sphere c |ρ|` traced by $`C(c, \rho)`, and {lean}`f` circle integrable on $`C(c, \rho)`, the
+circle integral of the divided difference {lean}`dslope f w` is the difference of the Cauchy
+integral {lean}`∮ z in C(c, ρ), (z - w)⁻¹ • f z` and {lean}`(∮ z in C(c, ρ), (z - w)⁻¹) • f w`. -/
 theorem circleIntegral_dslope_eq {f : ℂ → E} {c w : ℂ} {ρ : ℝ}
     (hf : CircleIntegrable f c ρ) (hw : w ∉ sphere c |ρ|) :
     (∮ z in C(c, ρ), dslope f w z) =
@@ -77,8 +80,8 @@ theorem circleIntegral_dslope_eq {f : ℂ → E} {c w : ℂ} {ρ : ℝ}
 
 /-- The two-circle Cauchy formula on an annulus. The function is continuous on the closed
 annulus and complex differentiable outside a countable exceptional set in the open annulus.
-The evaluation point may belong to the exceptional set. For `r = 0` the annulus is the punctured
-disc, the inner integral vanishes, and this is the Cauchy integral formula on `C(c, R)`. -/
+The evaluation point may belong to the exceptional set. For $`r = 0` the annulus is the punctured
+disc, the inner integral vanishes, and this is the Cauchy integral formula on $`C(c, R)`. -/
 theorem
     two_pi_I_inv_smul_circleIntegral_sub_inv_smul_sub_of_differentiable_on_annulus_off_countable
     {f : ℂ → E} {c w : ℂ} {r R : ℝ} (hr : 0 ≤ r)
@@ -133,7 +136,7 @@ namespace Contour
 
 omit [CompleteSpace E] in
 /-- Reversing the sign in the Cauchy kernel negates the circle integral:
-`∮ w in C(c, r), (z - w)⁻¹ • f w = -(∮ w in C(c, r), (w - z)⁻¹ • f w)`. -/
+{lean}`∮ w in C(c, r), (z - w)⁻¹ • f w = -(∮ w in C(c, r), (w - z)⁻¹ • f w)`. -/
 theorem circleIntegral_sub_inv_smul_eq_neg (f : ℂ → E) (c z : ℂ) (r : ℝ) :
     (∮ w in C(c, r), (z - w)⁻¹ • f w) = -(∮ w in C(c, r), (w - z)⁻¹ • f w) := by
   calc ∮ w in C(c, r), (z - w)⁻¹ • f w
@@ -147,9 +150,9 @@ theorem circleIntegral_sub_inv_smul_eq_neg (f : ℂ → E) (c z : ℂ) (r : ℝ)
     _ = -(∮ w in C(c, r), (w - z)⁻¹ • f w) := neg_one_smul _ _
 
 omit [CompleteSpace E] in
-/-- The exterior Cauchy integral `s ↦ ∮ w in C(c, r), (s - w)⁻¹ • f w` is complex
-differentiable at every point off `sphere c |r|`. If `f` is not circle integrable, the integral
-vanishes near such a point. -/
+/-- The exterior Cauchy integral $`s \mapsto \oint_{C(c, r)} (s - w)^{-1} \cdot f(w)\, dw` is
+complex differentiable at every point off {lean}`sphere c |r|`. If {lean}`f` is not circle
+integrable, the integral vanishes near such a point. -/
 theorem differentiableAt_circleIntegral_sub_inv_smul_left {f : ℂ → E} {c z : ℂ} {r : ℝ}
     (hz : z ∉ sphere c |r|) :
     DifferentiableAt ℂ (fun s ↦ ∮ w in C(c, r), (s - w)⁻¹ • f w) z := by
@@ -165,8 +168,9 @@ theorem differentiableAt_circleIntegral_sub_inv_smul_left {f : ℂ → E} {c z :
 
 omit [CompleteSpace E] in
 /-- The sum of the exterior Cauchy integrals
-`s ↦ ∑ ρ ∈ Q, (2πi)⁻¹ • ∮ w in C(ρ, r), (s - w)⁻¹ • f w` is complex differentiable at every
-point off the circles `sphere ρ |r|`, `ρ ∈ Q`. -/
+$`s \mapsto \sum_{\rho \in Q} (2\pi i)^{-1} \cdot \oint_{C(\rho, r)} (s - w)^{-1} \cdot f(w)\, dw`
+is complex differentiable at every point off the circles $`\operatorname{sphere}(\rho, |r|)`,
+$`\rho \in Q`. -/
 theorem differentiableAt_sum_exteriorCauchy {f : ℂ → E} {Q : Finset ℂ} {r : ℝ} {z : ℂ}
     (hz : ∀ ρ ∈ Q, z ∉ sphere ρ |r|) :
     DifferentiableAt ℂ
@@ -174,12 +178,14 @@ theorem differentiableAt_sum_exteriorCauchy {f : ℂ → E} {Q : Finset ℂ} {r 
   DifferentiableAt.fun_sum fun ρ hρ ↦
     (differentiableAt_circleIntegral_sub_inv_smul_left (hz ρ hρ)).const_smul _
 
-/-- **Annulus subtraction formula.** On the open annulus `ball c R \ closedBall c r` (`0 ≤ r`), if
-`f` is continuous on `closedBall c R \ ball c r` and complex differentiable outside a countable
-set `s` in `ball c R \ closedBall c r`, then subtracting from `f w` the exterior Cauchy integral
-over `C(c, r)` normalized by `(2πi)⁻¹`, `(2πi)⁻¹ • ∮ z in C(c, r), (w - z)⁻¹ • f z`, leaves the
-interior Cauchy integral over `C(c, R)` with the same normalization,
-`(2πi)⁻¹ • ∮ z in C(c, R), (z - w)⁻¹ • f z`, even at points `w` of `s`. -/
+/-- *Annulus subtraction formula.* On the open annulus {lean}`ball c R \ closedBall c r`
+($`0 \le r`), if {lean}`f` is continuous on {lean}`closedBall c R \ ball c r` and complex
+differentiable outside a countable set {lean}`s` in {lean}`ball c R \ closedBall c r`, then
+subtracting from {lean}`f w` the exterior Cauchy integral over $`C(c, r)` normalized by
+$`(2\pi i)^{-1}`, $`(2\pi i)^{-1} \cdot \oint_{C(c, r)} (w - z)^{-1} \cdot f(z)\, dz`, leaves the
+interior Cauchy integral over $`C(c, R)` with the same normalization,
+$`(2\pi i)^{-1} \cdot \oint_{C(c, R)} (z - w)^{-1} \cdot f(z)\, dz`, even at points {lean}`w` of
+{lean}`s`. -/
 theorem sub_two_pi_I_inv_smul_circleIntegral_sub_inv_smul_eq
     {f : ℂ → E} {c w : ℂ} {r R : ℝ} (hr : 0 ≤ r)
     {s : Set ℂ} (hs : s.Countable) (hw : w ∈ ball c R \ closedBall c r)

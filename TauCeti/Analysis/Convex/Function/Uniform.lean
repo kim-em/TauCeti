@@ -10,6 +10,8 @@ public import Mathlib.Analysis.Convex.Strong.InnerProductSpace
 import Mathlib.Analysis.Normed.Affine.AddTorsor
 import TauCeti.Algebra.Order.Field.Basic
 
+set_option doc.verso true
+
 /-!
 # Affine-segment bounds for uniformly convex functions
 
@@ -41,8 +43,8 @@ theorem UniformConvexOn.add_le_of_isMinOn (hf : UniformConvexOn s φ f) (hx : x 
   exact ((isMinOn_iff.mp hmin) _ (hf.1.lineMap_mem hx hy (Ioo_subset_Icc_self ht))).trans
     (hf.map_lineMap_le hx hy (Ioo_subset_Icc_self ht))
 
-/-- At a constrained minimizer `x`, the objective gap `f y - f x` for any feasible `y` is at least
-`μ / 2 * ‖x - y‖ ^ 2`. This gives quadratic growth when `0 < μ`. -/
+/-- At a constrained minimizer {lean}`x`, the objective gap {lean}`f y - f x` for any feasible
+{lean}`y` is at least $`\mu / 2 \cdot \|x - y\|^2`. This gives quadratic growth when $`0 < \mu`. -/
 theorem StrongConvexOn.mul_norm_sub_sq_le_sub_of_isMinOn (hf : StrongConvexOn s μ f)
     (hx : x ∈ s) (hmin : IsMinOn f s x) (hy : y ∈ s) :
     μ / 2 * ‖x - y‖ ^ 2 ≤ f y - f x :=
@@ -56,9 +58,9 @@ theorem UniformConvexOn.div_four_le_sub (hf : UniformConvexOn s φ f)
   have ht : (1 / 2 : ℝ) ∈ Icc 0 1 := by norm_num
   linarith [hlower.trans (hf.map_lineMap_le hx hy ht)]
 
-/-- If two feasible points are at distance at least `ε > 0`, their maximum objective gap
-above a common lower bound controls a quarter of the modulus at radius `ε`.
-The argument uses a subsegment of length `ε` and needs no monotonicity of the modulus. -/
+/-- If two feasible points are at distance at least $`\varepsilon > 0`, their maximum objective gap
+above a common lower bound controls a quarter of the modulus at radius {lean}`ε`.
+The argument uses a subsegment of length {lean}`ε` and needs no monotonicity of the modulus. -/
 theorem UniformConvexOn.div_four_le_max_sub (hf : UniformConvexOn s φ f)
     {a ε : ℝ} (hlower : ∀ z ∈ s, a ≤ f z) (hx : x ∈ s) (hy : y ∈ s)
     (hφ : 0 ≤ φ ‖x - y‖) (hε : 0 < ε) (hd : ε ≤ dist x y) :

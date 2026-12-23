@@ -10,63 +10,72 @@ public import Mathlib.MeasureTheory.Function.AbsolutelyContinuous
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import TauCeti.Analysis.Contour.ArcFTC
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The higher-order antiderivative: contour integrals, and asymptotics at an on-curve pole
 
-For the higher-order pole integrand `1/(z-s)^k` (`k ≥ 2`) with single-valued antiderivative
-`F(z) = -1/[(k-1)(z-s)^(k-1)]`, this file proves the asymptotics the sector-cancellation
-argument of the generalized residue theorem consumes: along a branch of a curve leaving `s`
-with one-sided tangent `L` and perpendicular deviation `o(‖γ t - s‖ ^ n)` (`n ≥ k`), the
-difference `F(γ t) - F(tangent target)` tends to `0`, where the tangent target is the point of
-the tangent ray at the same distance from `s`. Combined with the fundamental theorem of calculus
-on each side of the crossing, this replaces the curve by its tangent rays in the excised principal
+For the higher-order pole integrand $`1/(z-s)^k` ($`k \ge 2`) with single-valued antiderivative
+$`F(z) = -1/[(k-1)(z-s)^{k-1}]`, this file proves the asymptotics the sector-cancellation argument
+of the generalized residue theorem consumes: along a branch of a curve leaving $`s` with one-sided
+tangent $`L` and perpendicular deviation $`o(\|\gamma t - s\|^n)` ($`n \ge k`), the difference
+$`F(\gamma(t)) - F(\text{tangent target})` tends to $`0`, where the tangent target is the point of
+the tangent ray at the same distance from $`s`. Combined with the fundamental theorem of calculus on
+each side of the crossing, this replaces the curve by its tangent rays in the excised principal
 value, up to a vanishing error.
 
 The antiderivative also evaluates the contour integral of the polar term along an absolutely
-continuous curve that avoids the pole: for `k ≥ 2`,
-`∫ t in l..u, c / (γ t - s) ^ k * deriv γ t = c · (F (γ u) - F (γ l))`, so the integral vanishes
-around a closed curve. That is why only the simple-pole coefficient of a Laurent tail survives in
-a residue theorem.
+continuous curve that avoids the pole: for $`k \ge 2`,
+$`\int_{l}^{u} \frac{c}{(\gamma(t) - s)^k} \operatorname{deriv}(\gamma)(t)\,dt = c \cdot (F(\gamma(u)) - F(\gamma(l)))`,
+so the integral vanishes around a closed curve. That is why only the simple-pole coefficient of a
+Laurent tail survives in a residue theorem.
 
 ## Main results
 
-* `Contour.hasDerivAt_antiderivative_pow_inv` — the antiderivative of `1/(z-s)^k`.
-* `Contour.integral_pow_inv_mul_deriv_eq_sub` — for `k ≥ 2`, the fundamental theorem of calculus
-  for the order-`k` polar term along an absolutely continuous curve, on an interval where the
-  curve avoids the pole.
-* `Contour.integral_pow_inv_mul_deriv_eq_zero_of_closed` — for `k ≥ 2`, that term integrates to
-  zero around a closed absolutely continuous curve avoiding the pole.
-* `Contour.norm_antiderivative_diff_le_segment_bound` — the mean-value bound for the
-  antiderivative along a segment avoiding
-  the pole.
-* `Contour.chord_to_tangent_isLittleO` — the chord to the tangent target is `o(‖γ t - s‖ ^ n)`
-  given the deviation bound, in the tangent hemisphere.
-* `Contour.antiderivative_diff_at_tangent_target_tendsto_zero` — the parametrised core: the
-  difference of `F` to the tangent target tends to `0` for `k ≤ n`. The formula `F` is an
-  antiderivative of `(z - s)^(-k)` only for `2 ≤ k`; for `k < 2` it is `0` by convention, and the
-  statement is trivial.
-* `Contour.antiderivative_diff_at_tangent_target_tendsto_zero_right` / `_left` — the
-  one-sided forms, from a
-  one-sided derivative and the deviation bound against the tangent (`+L` ray on the right, `-L`
-  ray on the left).
+* {forward (full := TauCeti.Contour.hasDerivAt_antiderivative_pow_inv)}`Contour.hasDerivAt_antiderivative_pow_inv`
+  — the antiderivative of $`1/(z-s)^k`.
+* {forward (full := TauCeti.Contour.integral_pow_inv_mul_deriv_eq_sub)}`Contour.integral_pow_inv_mul_deriv_eq_sub`
+  — for $`k \ge 2`, the fundamental theorem of calculus for the order-$`k` polar term along an
+  absolutely continuous curve, on an interval where the curve avoids the pole.
+* {forward (full := TauCeti.Contour.integral_pow_inv_mul_deriv_eq_zero_of_closed)}`Contour.integral_pow_inv_mul_deriv_eq_zero_of_closed`
+  — for $`k \ge 2`, that term integrates to zero around a closed absolutely continuous curve
+  avoiding the pole.
+* {forward (full := TauCeti.Contour.norm_antiderivative_diff_le_segment_bound)}`Contour.norm_antiderivative_diff_le_segment_bound`
+  — the mean-value bound for the antiderivative along a segment avoiding the pole.
+* {forward (full := TauCeti.Contour.chord_to_tangent_isLittleO)}`Contour.chord_to_tangent_isLittleO`
+  — the chord to the tangent target is $`o(\|\gamma t - s\|^n)` given the deviation bound, in the
+  tangent hemisphere.
+* {forward (full := TauCeti.Contour.antiderivative_diff_at_tangent_target_tendsto_zero)}`Contour.antiderivative_diff_at_tangent_target_tendsto_zero`
+  — the parametrised core: the difference of $`F` to the tangent target tends to $`0` for
+  $`k \le n`. The formula $`F` is an antiderivative of $`(z - s)^{-k}` only for $`2 \le k`; for
+  $`k < 2` it is $`0` by convention, and the statement is trivial.
+* {forward (full := TauCeti.Contour.antiderivative_diff_at_tangent_target_tendsto_zero_right)}`Contour.antiderivative_diff_at_tangent_target_tendsto_zero_right`
+  and
+  {forward (full := TauCeti.Contour.antiderivative_diff_at_tangent_target_tendsto_zero_left)}`Contour.antiderivative_diff_at_tangent_target_tendsto_zero_left`
+  — the one-sided forms, from a one-sided derivative and the deviation bound against the tangent
+  ($`+L` ray on the right, $`-L` ray on the left).
 
-The one-sided forms take the deviation bound `‖tangentDeviation (γ t - s) L‖ = o(‖γ t - s‖ ^ n)`
-as a hypothesis; producing it from `Contour.FlatOfOrder` (whose witness directions are
-existential) is the tangent-forcing bridge, a separate step.
+The one-sided forms take the deviation bound
+$`\|\operatorname{tangentDeviation}(\gamma(t) - s, L)\| = o(\|\gamma(t) - s\|^n)` as a hypothesis;
+producing it from
+{name (scope := "TauCeti.Analysis.Contour.RegularityConditions")}`TauCeti.Contour.FlatOfOrder`
+(whose witness directions are existential) is the tangent-forcing bridge, a separate step.
 
 ## Provenance
 
-Migrated from `HungerbuhlerWasem/HigherOrderAsymptotics.lean` of the AINTLIB `LeanModularForms`
-development, restated for the raw curve: the flatness hypotheses carried there by the
-`IsFlatOfOrder` structure become explicit deviation bounds against the one-sided tangent. The
-integral of the polar term is migrated from `antiderivPow_FTC_on_avoiding` of
-`MultiCrossingCPV.lean` there, which asks for a curve that is continuous and differentiable off a
+Migrated from the file HungerbuhlerWasem/HigherOrderAsymptotics.lean of the AINTLIB LeanModularForms
+development, restated for the raw curve: the flatness hypotheses carried there by the IsFlatOfOrder
+structure become explicit deviation bounds against the one-sided tangent. The integral of the polar
+term is migrated from the FTC lemma for powers of $`z - s` along a curve avoiding the pole in
+MultiCrossingCPV.lean there, which asks for a curve that is continuous and differentiable off a
 countable set with integrable derivative; here it is proved for an absolutely continuous curve,
-which covers that case (`ContinuousOn.absolutelyContinuousOnInterval_of_hasDerivAt_off_countable`),
-through `AbsolutelyContinuousOnInterval.integral_deriv_smul_deriv_comp_eq_sub`. See
-N. Hungerbühler, M. Wasem, *Non-integer valued winding numbers and a generalized Residue
-Theorem*, arXiv:1808.00997, §3 (eq. 3.4).
+which covers that case
+({name (scope := "TauCeti.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun")}`ContinuousOn.absolutelyContinuousOnInterval_of_hasDerivAt_off_countable`),
+through {name}`AbsolutelyContinuousOnInterval.integral_deriv_smul_deriv_comp_eq_sub`. See N.
+Hungerbühler, M. Wasem, *Non-integer valued winding numbers and a generalized Residue Theorem*,
+arXiv:1808.00997, §3 (eq. 3.4).
 -/
 
 public section
@@ -77,8 +86,8 @@ namespace TauCeti.Contour
 
 open Asymptotics Complex Filter Set Topology
 
-/-- **The antiderivative of `1/(z-s)^k`** (`k ≥ 2`): the function
-`F(z) = -1/[(k-1)(z-s)^(k-1)]` has complex derivative `1/(z-s)^k` at any `z ≠ s`. -/
+/-- *The antiderivative of $`1/(z-s)^k`* ($`k \ge 2`): the function
+$`F(z) = -1/[(k-1)(z-s)^{k-1}]` has complex derivative $`1/(z-s)^k` at any $`z \ne s`. -/
 theorem hasDerivAt_antiderivative_pow_inv {s : ℂ} {k : ℕ} (hk : 2 ≤ k) {z : ℂ} (hz : z ≠ s) :
     HasDerivAt (fun w => -(↑(k - 1) : ℂ)⁻¹ * ((w - s) ^ (k - 1))⁻¹)
       (1 / (z - s) ^ k) z := by
@@ -98,11 +107,11 @@ theorem hasDerivAt_antiderivative_pow_inv {s : ℂ} {k : ℕ} (hk : 2 ≤ k) {z 
     field_simp
   exact hval ▸ h_const
 
-/-- **The integral of a higher-order polar term along a curve.** For `k ≥ 2` and an absolutely
-continuous curve `γ` that avoids `s` on `[[l, u]]`, the order-`k` polar term integrates to the
-boundary difference of its antiderivative:
-`∫ t in l..u, c / (γ t - s) ^ k * deriv γ t = c · F (γ u) - c · F (γ l)` with
-`F z = -(k-1)⁻¹ (z - s)^{-(k-1)}`. -/
+/-- *The integral of a higher-order polar term along a curve.* For $`k \ge 2` and an absolutely
+continuous curve {lean}`γ` that avoids {lean}`s` on $`[[l, u]]`, the order-{lean}`k` polar term
+integrates to the boundary difference of its antiderivative:
+$`\int_{l}^{u} \frac{c}{(\gamma(t) - s)^k} \operatorname{deriv}(\gamma)(t)\,dt = c \cdot F(\gamma(u)) - c \cdot F(\gamma(l))`
+with $`F z = -(k-1)^{-1} (z - s)^{-(k-1)}`. -/
 theorem integral_pow_inv_mul_deriv_eq_sub {γ : ℝ → ℂ} {s : ℂ} {k : ℕ} (hk : 2 ≤ k) (c : ℂ)
     {l u : ℝ} (hγ : AbsolutelyContinuousOnInterval γ l u) (h_ne : ∀ t ∈ uIcc l u, γ t ≠ s) :
     ∫ t in l..u, c / (γ t - s) ^ k * deriv γ t =
@@ -119,29 +128,30 @@ theorem integral_pow_inv_mul_deriv_eq_sub {γ : ℝ → ℂ} {s : ℂ} {k : ℕ}
   rw [(hG (γ t) (h_ne t ht)).deriv, smul_eq_mul]
   ring
 
-/-- **A Laurent term of order at least two integrates to zero around a closed curve.** On an
-absolutely continuous curve `γ` with `γ a = γ b` that never meets `s`, the integral of
-`c/(z − s)^k · γ'` with `k ≥ 2` vanishes. This is why only the simple-pole coefficient of a
-Laurent tail survives in the residue theorem. -/
+/-- *A Laurent term of order at least two integrates to zero around a closed curve.* On an
+absolutely continuous curve {lean}`γ` with {lean}`γ a = γ b` that never meets {lean}`s`, the
+integral of $`c/(z - s)^k \cdot \gamma'` with $`k \ge 2` vanishes. This is why only the simple-pole
+coefficient of a Laurent tail survives in the residue theorem. -/
 theorem integral_pow_inv_mul_deriv_eq_zero_of_closed {γ : ℝ → ℂ} {s : ℂ} {k : ℕ}
     (hk : 2 ≤ k) (c : ℂ) {a b : ℝ} (hγ : AbsolutelyContinuousOnInterval γ a b)
     (hclosed : γ a = γ b) (h_ne : ∀ t ∈ uIcc a b, γ t ≠ s) :
     ∫ t in a..b, c / (γ t - s) ^ k * deriv γ t = 0 := by
   rw [integral_pow_inv_mul_deriv_eq_sub hk c hγ h_ne, hclosed, sub_self]
 
-/-- For `k < 2` the higher-order antiderivative formula `-(k - 1)⁻¹ z^(-(k - 1))` evaluates to
-`0`, since `k - 1 = 0` by truncated subtraction in `ℕ` and `(0 : ℂ)⁻¹ = 0`. It is an
-antiderivative of the order-`k` pole integrand only for `2 ≤ k`. -/
+/-- For $`k < 2` the higher-order antiderivative formula $`-(k - 1)^{-1} z^{-(k - 1)}` evaluates to
+$`0`, since $`k - 1 = 0` by truncated subtraction in $`\mathbb{N}` and $`(0 : \mathbb{C})^{-1} = 0`.
+It is an antiderivative of the order-{lean}`k` pole integrand only for $`2 \le k`. -/
 private theorem antiderivative_eq_zero_of_lt_two {k : ℕ} (hk : k < 2) (z : ℂ) :
     -(↑(k - 1) : ℂ)⁻¹ * (z ^ (k - 1))⁻¹ = 0 := by
   have hk1 : k - 1 = 0 := by omega
   simp [hk1]
 
-/-- **Mean-value bound for the antiderivative along a segment.** Write
-`F(z) = -(k - 1)⁻¹ (z - s)^(-(k - 1))`, an antiderivative of `(z - s)^(-k)` for `2 ≤ k`. When the
-segment from `z₁` to `z₂` stays at distance `≥ ε` from `s`, the difference satisfies
-`‖F(z₂) - F(z₁)‖ ≤ ‖z₂ - z₁‖ / ε^k`. For `k < 2` the formula `F` is `0` (by truncated
-subtraction in `ℕ` and `(0 : ℂ)⁻¹ = 0`), so the bound is trivial. -/
+/-- *Mean-value bound for the antiderivative along a segment.* Write
+$`F(z) = -(k - 1)^{-1} (z - s)^{-(k - 1)}`, an antiderivative of $`(z - s)^{-k}` for $`2 \le k`.
+When the segment from {lean}`z₁` to {lean}`z₂` stays at distance $`\ge \varepsilon` from {lean}`s`,
+the difference satisfies $`\|F(z_2) - F(z_1)\| \le \|z_2 - z_1\| / \varepsilon^k`. For $`k < 2` the
+formula $`F` is $`0` (by truncated subtraction in $`\mathbb{N}` and $`(0 : \mathbb{C})^{-1} = 0`),
+so the bound is trivial. -/
 theorem norm_antiderivative_diff_le_segment_bound
     {z₁ z₂ s : ℂ} {k : ℕ} {ε : ℝ} (hε : 0 < ε)
     (h_seg_avoids : ∀ z ∈ segment ℝ z₁ z₂, ε ≤ ‖z - s‖) :
@@ -166,10 +176,11 @@ theorem norm_antiderivative_diff_le_segment_bound
   exact (convex_segment z₁ z₂).norm_image_sub_le_of_norm_hasDerivWithin_le h_deriv h_bound
     (left_mem_segment _ _ _) (right_mem_segment _ _ _)
 
-/-- **Eventual hemisphere condition.** If `T` is the outgoing tangent direction on `u` — i.e.
-`(t - t₀) • L = |t - t₀| • T` for `t ∈ u` and `‖T‖ = ‖L‖` — then for `t` close to `t₀` within
-`u`, the chord `γ t - s` lies in the `+T` hemisphere (`Re((γ t - s) · conj T) ≥ 0`). On
-`Ioi t₀` this holds with `T = L`, on `Iio t₀` with `T = -L`. -/
+/-- *Eventual hemisphere condition.* If {lean}`T` is the outgoing tangent direction on {lean}`u` —
+i.e. $`(t - t_0) \cdot L = |t - t_0| \cdot T` for $`t \in u` and $`\|T\| = \|L\|` — then for $`t`
+close to {lean}`t₀` within {lean}`u`, the chord $`\gamma t - s` lies in the $`+T` hemisphere
+($`\operatorname{Re}((\gamma(t) - s) \cdot \operatorname{conj}(T)) \ge 0`). On {lean}`Ioi t₀` this
+holds with $`T = L`, on {lean}`Iio t₀` with $`T = -L`. -/
 private theorem eventually_re_mul_conj_nonneg
     {γ : ℝ → ℂ} {t₀ : ℝ} {s L : ℂ} {u : Set ℝ} {T : ℂ}
     (h_deriv : HasDerivWithinAt γ L u t₀) (h_s : γ t₀ = s)
@@ -197,10 +208,10 @@ private theorem eventually_re_mul_conj_nonneg
     nlinarith [abs_le.mp (habs.trans (mul_le_mul_of_nonneg_right h_b (norm_nonneg L)))]
   nlinarith [abs_nonneg (t - t₀), sq_nonneg ‖L‖]
 
-/-- **Chord-to-tangent-target `o`-bound (parametrised core).** In the closed `+T` half-plane, the
-chord from `γ t` to the tangent target at the same distance is dominated by the
-perpendicular deviation, hence `o(‖γ t - s‖ ^ n)` whenever the deviation is. The right side
-instantiates `T = L`, `l = 𝓝[>] t₀`; the left side `T = -L`, `l = 𝓝[<] t₀`. -/
+/-- *Chord-to-tangent-target $`o`-bound (parametrised core).* In the closed $`+T` half-plane, the
+chord from $`\gamma t` to the tangent target at the same distance is dominated by the perpendicular
+deviation, hence $`o(\|\gamma t - s\|^n)` whenever the deviation is. The right side instantiates
+$`T = L`, $`l = \mathcal{N}[>] t_0`; the left side $`T = -L`, $`l = \mathcal{N}[<] t_0`. -/
 theorem chord_to_tangent_isLittleO {γ : ℝ → ℂ} {s : ℂ} {l : Filter ℝ} {T : ℂ} {n : ℕ}
     (h_re : ∀ᶠ t in l, 0 ≤ ((γ t - s) * starRingEnd ℂ T).re)
     (h_dev : (fun t => ‖tangentDeviation (γ t - s) T‖) =o[l]
@@ -222,8 +233,8 @@ theorem chord_to_tangent_isLittleO {γ : ℝ → ℂ} {s : ℂ} {l : Filter ℝ}
     abs_of_nonneg (norm_nonneg _)]
   exact ht
 
-/-- On the segment between two points equidistant (distance `d`) from `s`, every point satisfies
-`‖z - s‖² ≥ d² - ‖z₁ - z₂‖²/4`. -/
+/-- On the segment between two points equidistant (distance {lean}`d`) from {lean}`s`, every point
+satisfies $`\|z - s\|^2 \ge d^2 - \|z_1 - z_2\|^2/4`. -/
 private theorem norm_sq_segment_to_pole_lower_bound {z₁ z₂ s : ℂ} {d : ℝ}
     (h₁ : ‖z₁ - s‖ = d) (h₂ : ‖z₂ - s‖ = d) {z : ℂ} (hz : z ∈ segment ℝ z₁ z₂) :
     d ^ 2 - ‖z₁ - z₂‖ ^ 2 / 4 ≤ ‖z - s‖ ^ 2 := by
@@ -256,8 +267,8 @@ private theorem norm_sq_segment_to_pole_lower_bound {z₁ z₂ s : ℂ} {d : ℝ
   have h_quad : α ^ 2 + 2 * α * β + β ^ 2 = 1 := by nlinarith [h_sum]
   nlinarith [h_quad, h_ab_le, sq_nonneg (‖z₁ - z₂‖)]
 
-/-- When the chord between two points at distance `d` from `s` is at most `d`, their segment
-stays at distance `≥ d/2` from `s`. -/
+/-- When the chord between two points at distance {lean}`d` from {lean}`s` is at most {lean}`d`,
+their segment stays at distance $`\ge d/2` from {lean}`s`. -/
 private theorem norm_segment_to_pole_lower_bound_half {z₁ z₂ s : ℂ} {d : ℝ}
     (h₁ : ‖z₁ - s‖ = d) (h₂ : ‖z₂ - s‖ = d) (h_chord : ‖z₁ - z₂‖ ≤ d)
     {z : ℂ} (hz : z ∈ segment ℝ z₁ z₂) :
@@ -267,10 +278,10 @@ private theorem norm_segment_to_pole_lower_bound_half {z₁ z₂ s : ℂ} {d : �
       mul_self_le_mul_self (norm_nonneg _) h_chord]
   exact (abs_le_of_sq_le_sq' h_le_sq (norm_nonneg _)).2
 
-/-- For `w ≠ s` with the chord to the tangent target at most `‖w - s‖`, the difference of
-`F(z) = -(k - 1)⁻¹ (z - s)^(-(k - 1))` (an antiderivative of `(z - s)^(-k)` for `2 ≤ k`, and `0`
-by convention for `k < 2`) between `w` and the tangent target `s + (‖w - s‖/‖L‖) • L` is bounded
-by `(1/(‖w - s‖/2)^k) · chord`. -/
+/-- For $`w \ne s` with the chord to the tangent target at most $`\|w - s\|`, the difference of
+$`F(z) = -(k - 1)^{-1} (z - s)^{-(k - 1)}` (an antiderivative of $`(z - s)^{-k}` for $`2 \le k`, and
+$`0` by convention for $`k < 2`) between {lean}`w` and the tangent target
+$`s + (\|w - s\|/\|L\|) \cdot L` is bounded by $`(1/(\|w - s\|/2)^k) \cdot \mathrm{chord}`. -/
 private theorem norm_antiderivative_diff_at_tangent_target_le {w s L : ℂ} {k : ℕ}
     (hL : L ≠ 0) (hw_ne : w ≠ s) (h_chord_le : ‖w - (s + (‖w - s‖ / ‖L‖ : ℝ) • L)‖ ≤ ‖w - s‖) :
     ‖(-(↑(k - 1) : ℂ)⁻¹ * ((w - s) ^ (k - 1))⁻¹) -
@@ -294,7 +305,9 @@ private theorem norm_antiderivative_diff_at_tangent_target_le {w s L : ℂ} {k :
     norm_neg, show ‖w - tgt‖ = ‖tgt - w‖ from norm_sub_rev _ _]
   exact h_F_diff
 
-/-- If `chord = o(d^n)`, `d → 0` with `d > 0` eventually, and `k ≤ n`, then `chord/d^k → 0`. -/
+/-- If $`\mathrm{chord} = o(d^n)`, $`d \to 0` with $`d > 0` eventually, and $`k \le n`, then
+$`\mathrm{chord}/d^k \to 0`.
+-/
 private theorem tendsto_div_pow_zero_of_isLittleO {chord d : ℝ → ℝ} {l : Filter ℝ} {n k : ℕ}
     (h_chord : chord =o[l] (fun t => d t ^ n)) (h_d : Tendsto d l (𝓝 0))
     (h_d_pos : ∀ᶠ t in l, 0 < d t) (hkn : k ≤ n) :
@@ -319,8 +332,9 @@ private theorem tendsto_div_pow_zero_of_isLittleO {chord d : ℝ → ℝ} {l : F
     _ ≤ ε / 2 * 1 := by gcongr
     _ < ε := by linarith
 
-/-- The nondegenerate case of `antiderivative_diff_at_tangent_target_tendsto_zero`: the chord
-bound and the eventual inequality `γ t ≠ s` give the vanishing of the antiderivative difference. -/
+/-- The nondegenerate case of {forward}`antiderivative_diff_at_tangent_target_tendsto_zero`: the
+chord bound and the eventual inequality $`\gamma t \ne s` give the vanishing of the antiderivative
+difference. -/
 private theorem tendsto_antiderivative_diff_of_eventually_ne
     {γ : ℝ → ℂ} {s : ℂ} {l : Filter ℝ} {T : ℂ} {n k : ℕ} (hk : 2 ≤ k) (hkn : k ≤ n) (hT : T ≠ 0)
     (h_ne : ∀ᶠ t in l, γ t ≠ s)
@@ -370,12 +384,12 @@ private theorem tendsto_antiderivative_diff_of_eventually_ne
   exact tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds h_const_ratio
     (Eventually.of_forall fun _ => norm_nonneg _) h_F_diff_le
 
-/-- **The antiderivative difference to the tangent target vanishes (parametrised core).** If the
-chord to the `+T` tangent target is `o(‖γ t - s‖ ^ n)` along `l`, `γ → s` along `l`, and
-`k ≤ n`, then `F(γ t) - F(target)` tends to `0` along `l`, where
-`F(z) = -(k - 1)⁻¹ (z - s)^(-(k - 1))` is the antiderivative of the order-`k` pole integrand
-`(z - s)^(-k)` for `2 ≤ k`. The degenerate cases are included: for `k < 2` the formula `F` is `0`
-by convention, and `T = 0` is allowed. -/
+/-- *The antiderivative difference to the tangent target vanishes (parametrised core).* If the chord
+to the $`+T` tangent target is $`o(\|\gamma t - s\|^n)` along {lean}`l`, $`\gamma \to s` along
+{lean}`l`, and $`k \le n`, then $`F(\gamma(t)) - F(\mathrm{target})` tends to $`0` along {lean}`l`,
+where $`F(z) = -(k - 1)^{-1} (z - s)^{-(k - 1)}` is the antiderivative of the order-{lean}`k` pole
+integrand $`(z - s)^{-k}` for $`2 \le k`. The degenerate cases are included: for $`k < 2` the
+formula $`F` is $`0` by convention, and $`T = 0` is allowed. -/
 theorem antiderivative_diff_at_tangent_target_tendsto_zero
     {γ : ℝ → ℂ} {s : ℂ} {l : Filter ℝ} {T : ℂ} {n k : ℕ} (hkn : k ≤ n)
     (h_chord : (fun t => ‖γ t - s - (‖γ t - s‖ / ‖T‖ : ℝ) • T‖) =o[l]
@@ -412,12 +426,12 @@ theorem antiderivative_diff_at_tangent_target_tendsto_zero
   · rfl
   · simp [not_not.mp h]
 
-/-- **The right-branch antiderivative asymptotics**: with one-sided derivative `L` from the
-right at `t₀` and perpendicular deviation `o(‖γ t - s‖ ^ n)` against `L`, the difference of
-`F(z) = -(k - 1)⁻¹ (z - s)^(-(k - 1))` between `γ t` and the tangent target on the `+L` ray tends
-to `0` as `t → t₀⁺` (`k ≤ n`). Here `F` is the antiderivative of `(z - s)^(-k)` for `2 ≤ k`, and
-`0` by convention for `k < 2`. The case `L = 0` is included: the tangent target is then `s` by the
-convention `‖γ t - s‖ / 0 = 0`. -/
+/-- *The right-branch antiderivative asymptotics*: with one-sided derivative {lean}`L` from the
+right at {lean}`t₀` and perpendicular deviation $`o(\|\gamma t - s\|^n)` against {lean}`L`, the
+difference of $`F(z) = -(k - 1)^{-1} (z - s)^{-(k - 1)}` between $`\gamma t` and the tangent target
+on the $`+L` ray tends to $`0` as $`t \to t_0^+` ($`k \le n`). Here $`F` is the antiderivative of
+$`(z - s)^{-k}` for $`2 \le k`, and $`0` by convention for $`k < 2`. The case $`L = 0` is included:
+the tangent target is then {lean}`s` by the convention $`\|\gamma t - s\| / 0 = 0`. -/
 theorem antiderivative_diff_at_tangent_target_tendsto_zero_right
     {γ : ℝ → ℂ} {t₀ : ℝ} {s L : ℂ} {n k : ℕ}
     (h_deriv : HasDerivWithinAt γ L (Ioi t₀) t₀) (h_s : γ t₀ = s)
@@ -434,10 +448,10 @@ theorem antiderivative_diff_at_tangent_target_tendsto_zero_right
   exact antiderivative_diff_at_tangent_target_tendsto_zero hkn
     (chord_to_tangent_isLittleO h_re h_dev) (h_s ▸ h_deriv.continuousWithinAt)
 
-/-- **The left-branch antiderivative asymptotics**: the counterpart of
-`antiderivative_diff_at_tangent_target_tendsto_zero_right` from the left, with the tangent
+/-- *The left-branch antiderivative asymptotics*: the counterpart of
+{name}`antiderivative_diff_at_tangent_target_tendsto_zero_right` from the left, with the tangent
 target on the
-`-L` ray. -/
+$`-L` ray. -/
 theorem antiderivative_diff_at_tangent_target_tendsto_zero_left
     {γ : ℝ → ℂ} {t₀ : ℝ} {s L : ℂ} {n k : ℕ}
     (h_deriv : HasDerivWithinAt γ L (Iio t₀) t₀) (h_s : γ t₀ = s)

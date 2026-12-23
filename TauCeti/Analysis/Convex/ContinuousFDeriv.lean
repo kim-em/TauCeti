@@ -8,27 +8,30 @@ module
 public import Mathlib.Analysis.Calculus.FDeriv.Basic
 public import Mathlib.Analysis.Convex.Function
 import TauCeti.Analysis.Convex.Strong
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differentiable convex functions are continuously differentiable
 
-A real convex function on a neighbourhood of a point `x` of a real normed space, differentiable at
-every point near `x`, has a derivative that is continuous at `x`
-(`ConvexOn.continuousAt_fderiv`). So a convex function differentiable on an open set is `C¹`
-there (`ConvexOn.continuousOn_fderiv`). No finite dimensionality is needed.
+A real convex function on a neighbourhood of a point $`x` of a real normed space, differentiable at
+every point near $`x`, has a derivative that is continuous at $`x`
+({forward}`ConvexOn.continuousAt_fderiv`). So a convex function differentiable on an open set is
+$`C^1` there ({forward}`ConvexOn.continuousOn_fderiv`). No finite dimensionality is needed.
 
-The proof is quantitative. The derivative `L'` at a point `x'` is a subgradient of the convex
-function `g`, so `L' (t • h) ≤ g (x' + t • h) - g x'`. If `x'` is within `r / 3` of `x`, and `g`
-is within `η ‖z - x‖` of its first-order expansion `g x + L (z - x)` on the ball of radius `r`
-about `x`, the step `t • h` of length `r / 3` gives `(L' - L) h ≤ 3 η ‖h‖`, and the same for
-`-h`.
+The proof is quantitative. The derivative $`L'` at a point $`x'` is a subgradient of the convex
+function $`g`, so $`L' (t \cdot h) \le g (x' + t \cdot h) - g x'`. If $`x'` is within $`r / 3` of
+$`x`, and $`g` is within $`\eta \|z - x\|` of its first-order expansion $`g(x) + L(z - x)` on the
+ball of radius $`r` about $`x`, the step $`t \cdot h` of length $`r / 3` gives
+$`(L' - L) h \le 3 \eta \|h\|`, and the same for $`-h`.
 
 ## Main results
 
-* `TauCeti.apply_sub_apply_le_of_forall_add_le`: a subgradient at a point near a
+* {forward}`TauCeti.apply_sub_apply_le_of_forall_add_le`: a subgradient at a point near a
   point of differentiability is close to the derivative there.
-* `ConvexOn.continuousAt_fderiv`, `ConvexOn.continuousOn_fderiv`: continuity of the derivative of
-  a differentiable convex function.
+* {forward}`ConvexOn.continuousAt_fderiv`, {forward}`ConvexOn.continuousOn_fderiv`: continuity of
+  the derivative of a differentiable convex function.
 -/
 
 public section
@@ -41,10 +44,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {g : E → ℝ} 
 
 namespace TauCeti
 
-/-- **Subgradients near a point of differentiability.** Suppose `g` is within `η ‖z - x‖` of
-`g x + L (z - x)` for every `z` in the ball of radius `r` about `x`, and `L'` is a subgradient of
-`g` at a point `x'` within `r / 3` of `x`, on that ball. Then `(L' - L) h ≤ 3 η ‖h‖` for every
-`h`. No convexity of `g` is used. -/
+/-- *Subgradients near a point of differentiability.* Suppose {lean}`g` is within $`\eta \|z - x\|`
+of $`g(x) + L(z - x)` for every $`z` in the ball of radius {lean}`r` about {lean}`x`, and {lean}`L'`
+is a subgradient of {lean}`g` at a point {lean}`x'` within $`r / 3` of {lean}`x`, on that ball. Then
+$`(L' - L) h \le 3 \eta \|h\|` for every {lean}`h`. No convexity of {lean}`g` is used. -/
 theorem apply_sub_apply_le_of_forall_add_le (hr : 0 < r)
     (hexp : ∀ z ∈ ball x r, |g z - g x - L (z - x)| ≤ η * ‖z - x‖)
     (hx' : x' ∈ ball x (r / 3)) (hsub : ∀ z ∈ ball x r, g x' + L' (z - x') ≤ g z) (h : E) :
@@ -93,9 +96,9 @@ theorem apply_sub_apply_le_of_forall_add_le (hr : 0 < r)
 
 end TauCeti
 
-/-- **Differentiable convex functions are continuously differentiable at a point.** If `g` is
-convex on a neighbourhood `s` of `x` and differentiable at every point near `x`, then its derivative
-is continuous at `x`. -/
+/-- *Differentiable convex functions are continuously differentiable at a point.* If {lean}`g` is
+convex on a neighbourhood {lean}`s` of {lean}`x` and differentiable at every point near {lean}`x`,
+then its derivative is continuous at {lean}`x`. -/
 theorem ConvexOn.continuousAt_fderiv {s : Set E} (hg : ConvexOn ℝ s g) (hs : s ∈ 𝓝 x)
     (hd : ∀ᶠ y in 𝓝 x, DifferentiableAt ℝ g y) : ContinuousAt (fderiv ℝ g) x := by
   rw [ContinuousAt, Metric.tendsto_nhds]
@@ -123,7 +126,7 @@ theorem ConvexOn.continuousAt_fderiv {s : Set E} (hg : ConvexOn ℝ s g) (hs : s
   have hη : η = ε / 4 := rfl
   linarith
 
-/-- **Differentiable convex functions are `C¹`.** A function convex and differentiable on an open
+/-- *Differentiable convex functions are $`C^1`.* A function convex and differentiable on an open
 set has a derivative continuous on that set. -/
 theorem ConvexOn.continuousOn_fderiv {s : Set E} (hs : IsOpen s) (hg : ConvexOn ℝ s g)
     (hd : DifferentiableOn ℝ g s) : ContinuousOn (fderiv ℝ g) s := fun _ hx ↦

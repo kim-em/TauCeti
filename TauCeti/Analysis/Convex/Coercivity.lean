@@ -11,25 +11,27 @@ public import Mathlib.MeasureTheory.Function.L1Space.Integrable
 import Mathlib.Analysis.Convex.Continuous
 import Mathlib.Topology.Order.Compact
 
+set_option doc.verso true
+
 /-!
 # Compact sublevels from an integrable exponential of a convex potential
 
-If a finite convex potential `φ : E → ℝ` on a finite-dimensional real normed space has
-integrable `exp (-φ)`, its sublevel sets are compact and it attains a global minimum.
+If a finite convex potential $`\varphi : E \to \mathbb{R}` on a finite-dimensional real normed space
+has integrable $`\exp (-\varphi)`, its sublevel sets are compact and it attains a global minimum.
 There is no normalization or previously assumed coercivity, and dimension zero is included.
 
 Integrability bounds the Haar measure of every sublevel. A larger sublevel with nonempty
-interior is bounded by `MeasureTheory.Measure.isBounded_iff_measure_ne_top_of_convex`, so
+interior is bounded by {name}`MeasureTheory.Measure.isBounded_iff_measure_ne_top_of_convex`, so
 all closed sublevels are compact. Minimizing over the nonempty sublevel through the origin
 then gives a global minimum.
 
 ## References
 
-* Brayden Letwin, *The KLS constant is O(log^(1/4) n)*, arXiv:2607.24164v1, opening sentence
+* Brayden Letwin, _The KLS constant is O(log^(1/4) n)_, arXiv:2607.24164v1, opening sentence
   of the proof of Lemma A.4. The normalization there implies the integrability used here.
-* Adapted from `human-ai-mathematics/kls-lean` at commit
-  `33fff6ea218ae07e42115bd1eacfcf7d39c534cb`,
-  `formalization/FunctionalInequalities/Analysis/Convex/Coercivity.lean`.
+* Adapted from [human-ai-mathematics/kls-lean](https://github.com/human-ai-mathematics/kls-lean) at
+  commit 33fff6ea218ae07e42115bd1eacfcf7d39c534cb,
+  [formalization/FunctionalInequalities/Analysis/Convex/Coercivity.lean](https://github.com/human-ai-mathematics/kls-lean/blob/33fff6ea218ae07e42115bd1eacfcf7d39c534cb/formalization/FunctionalInequalities/Analysis/Convex/Coercivity.lean).
 -/
 
 public section

@@ -8,32 +8,37 @@ module
 public import TauCeti.Analysis.Contour.ModelSector.Closed
 public import TauCeti.Analysis.Contour.RegularityConditions
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Angle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The model sector's crossing angle is its opening angle
 
-`TauCeti.Contour.crossingAngle` reads the opening angle at a crossing off the two one-sided
-tangent limits, and `TauCeti.Contour.windingNumber_closedModelSector` gives the model sector of
-opening `α` winding number `α / 2π` about its corner. Nothing connected the two: the winding
-value was stated in terms of the *parameter* `α`, and the crossing angle in terms of *tangents*,
-with no theorem saying they agree.
+{name}`TauCeti.Contour.crossingAngle` reads the opening angle at a crossing off the two one-sided
+tangent limits, and {name}`TauCeti.Contour.windingNumber_closedModelSector` gives the model sector
+of opening $`\alpha` winding number $`\alpha / 2\pi` about its corner. Nothing connected the two:
+the winding value was stated in terms of the _parameter_ $`\alpha`, and the crossing angle in terms
+of _tangents_, with no theorem saying they agree.
 
-This file supplies that bridge. `crossingAngle_modelSector` holds for every real `α`: the
-crossing angle at the corner is the `[0, 2π)` normalisation of `α`, which is `α` itself exactly
-when `0 ≤ α < 2π`. Under those bounds,
-`windingNumber_closedModelSector_eq_crossingAngle_div_two_pi` then restates the winding number
-about the corner as the crossing angle over `2π`, with no reference to the parametrisation.
+This file supplies that bridge.
+{forward (full := TauCeti.Contour.crossingAngle_modelSector)}`crossingAngle_modelSector` holds for
+every real $`\alpha`: the crossing angle at the corner is the $`[0, 2\pi)` normalisation of
+$`\alpha`, which is $`\alpha` itself exactly when $`0 \le \alpha < 2\pi`. Under those bounds,
+{forward (full := TauCeti.Contour.windingNumber_closedModelSector_eq_crossingAngle_div_two_pi)}`windingNumber_closedModelSector_eq_crossingAngle_div_two_pi`
+then restates the winding number about the corner as the crossing angle over $`2\pi`, with no
+reference to the parametrisation.
 
 That is the shape a general curve can be compared against, since a curve is tangent to a model
 sector without being equal to one.
 
 ## Main declarations
 
-* `TauCeti.Contour.crossingAngle_modelSector`: the model sector of opening `α` has crossing
-  angle `α` at its corner — stated for every real `α` as the `[0, 2π)` normalisation of `α`,
-  which is `α` itself exactly when `0 ≤ α < 2π`.
-* `TauCeti.Contour.windingNumber_closedModelSector_eq_crossingAngle_div_two_pi`: hence its
-  winding number about the corner is `crossingAngle / (2π)`.
+* {forward}`TauCeti.Contour.crossingAngle_modelSector`: the model sector of opening $`\alpha` has
+  crossing angle $`\alpha` at its corner — stated for every real $`\alpha` as the $`[0, 2\pi)`
+  normalisation of $`\alpha`, which is $`\alpha` itself exactly when $`0 \le \alpha < 2\pi`.
+* {forward}`TauCeti.Contour.windingNumber_closedModelSector_eq_crossingAngle_div_two_pi`: hence its
+  winding number about the corner is $`\operatorname{crossingAngle} / (2\pi)`.
 
 ## References
 
@@ -66,10 +71,10 @@ private theorem modelSector_deriv_eventuallyEq (hr : 0 < r) (φ α : ℝ) {t : �
   filter_upwards [hmem] with s hs
   exact (modelSector_eqOn_corner z₀ hr.le φ α (by rwa [Set.uIoo_of_le (by linarith)])).symm
 
-/-- **The model sector's crossing angle is its opening angle.** At the corner the incoming
-tangent is `-exp((φ + α)i)` and the outgoing one is `exp(φ i)`, so the normalised angle from the
-exit ray to the reversed entry ray is `α` itself — for `0 ≤ α < 2π`, the range on which the
-opening angle determines the sector. -/
+/-- *The model sector's crossing angle is its opening angle.* At the corner the incoming tangent is
+$`-\exp((\varphi + \alpha)i)` and the outgoing one is $`\exp(\varphi i)`, so the normalised angle
+from the exit ray to the reversed entry ray is {lean}`α` itself — for $`0 \le \alpha < 2\pi`, the
+range on which the opening angle determines the sector. -/
 @[simp]
 theorem crossingAngle_modelSector (hr : 0 < r) (φ : ℝ) (α : ℝ) :
     crossingAngle (modelSector z₀ r φ α) 0 = toIcoMod Real.two_pi_pos 0 α := by
@@ -96,9 +101,9 @@ theorem crossingAngle_modelSector (hr : 0 < r) (φ : ℝ) (α : ℝ) :
     Real.Angle.coe_toIocMod, Real.Angle.coe_toIocMod, ← Real.Angle.coe_sub]
   norm_num
 
-/-- **The model sector's winding number, read off its crossing angle.** Combining
-`windingNumber_closedModelSector` with `crossingAngle_modelSector`: the winding number about the
-corner is the crossing angle over `2π`, with no reference to the parametrisation. -/
+/-- *The model sector's winding number, read off its crossing angle.* Combining
+{name}`windingNumber_closedModelSector` with {name}`crossingAngle_modelSector`: the winding number
+about the corner is the crossing angle over $`2\pi`, with no reference to the parametrisation. -/
 theorem windingNumber_closedModelSector_eq_crossingAngle_div_two_pi (hr : 0 < r) (φ : ℝ)
     (hα : 0 ≤ α) (hα2 : α < 2 * Real.pi) :
     windingNumber (modelSector z₀ r φ α) (-r) (r + α) z₀ =

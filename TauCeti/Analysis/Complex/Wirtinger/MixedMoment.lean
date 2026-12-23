@@ -8,56 +8,63 @@ module
 public import TauCeti.Analysis.Complex.Wirtinger.NewtonIdentities
 public import TauCeti.MeasureTheory.Measure.NewtonMoments
 public import TauCeti.MeasureTheory.Function.LpSeminorm.TriangleInequality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The remainder of the equation of the Newton coefficients in `Lᵖ`
+# The remainder of the equation of the Newton coefficients in $`L^p`
 
-Let `σ_z - τ_z` be a family of signed measures on the fibres of a complex line over a base, with
-moments `M_k(z) = ∫ Wᵏ d(σ_z - τ_z)` and mixed moments `Q_ℓ(z) = ∫ W^ℓ \bar W d(σ_z - τ_z)`, and let
-`b_j` be the Newton coefficients of the moments, the coefficients of the monic polynomial `P_z`
-whose roots `R_z` have power sums `M_1, …, M_m`. For a real Cauchy–Riemann operator
-`\bar∂ + ν W + μ \bar W`, the `b_j` satisfy
+Let $`\sigma_z - \tau_z` be a family of signed measures on the fibres of a complex line over a base,
+with moments $`M_k(z) = \int W^k \, d(\sigma_z - \tau_z)` and mixed moments
+$`Q_\ell(z) = \int W^\ell \bar W \, d(\sigma_z - \tau_z)`, and let $`b_j` be the Newton coefficients
+of the moments, the coefficients of the monic polynomial $`P_z` whose roots $`R_z` have power sums
+$`M_1, \ldots, M_m`. For a real Cauchy–Riemann operator $`\bar\partial + \nu W + \mu \bar W`, the
+$`b_j` satisfy
 
-`\bar∂ b_j + j ν b_j + μ ∑_{V ∈ R} \bar V e_{j-1}(R ∖ V) = A_j - μ r_j`,
+$`\bar\partial b_j + j \nu b_j + \mu \sum_{V \in R} \bar V e_{j-1}(R \setminus V) = A_j - \mu r_j`,
 
-where `A_j = ∑_{k=1}^{j} (-1)^(k-1) b_{j-k} E_k / k` is the Newton combination of the moment
-defects `E_k = \bar∂ M_k + k ν M_k + k μ Q_{k-1}` and
-`r_j = ∑_{k=1}^{j} (-1)^(k-1) b_{j-k} q_{k-1}` that of the mixed-moment errors
-`q_ℓ = Q_ℓ - ∑_{V ∈ R} V^ℓ \bar V` (`TauCeti.conjWirtingerDeriv_add_esymm_erase_eq_of_newton`).
-The left side is the remainder of the equation of the elementary symmetric functions of `m`
-points moving by solutions of the operator, whose `Lᵖ` bounds on compact sets drive the
-compactness of the coefficients (`TauCeti.exists_strictMono_hasWeakConjWirtingerDerivOn_of_esymm`).
+where $`A_j = \sum_{k=1}^j (-1)^{k-1} b_{j-k} E_k / k` is the Newton combination of the moment
+defects $`E_k = \bar\partial M_k + k \nu M_k + k \mu Q_{k-1}` and
+$`r_j = \sum_{k=1}^j (-1)^{k-1} b_{j-k} q_{k-1}` that of the mixed-moment errors
+$`q_\ell = Q_\ell - \sum_{V \in R} V^\ell \bar V`
+({name}`TauCeti.conjWirtingerDeriv_add_esymm_erase_eq_of_newton`). The left side is the remainder of
+the equation of the elementary symmetric functions of $`m` points moving by solutions of the
+operator, whose $`L^p` bounds on compact sets drive the compactness of the coefficients
+({name (scope := "TauCeti.Analysis.Complex.Wirtinger.CoefficientCompactness")}`TauCeti.exists_strictMono_hasWeakConjWirtingerDerivOn_of_esymm`).
 
-This file bounds that remainder in `Lᵖ` by `A_j` and the mixed-moment errors.
+This file bounds that remainder in $`L^p` by $`A_j` and the mixed-moment errors.
 
-* On a measurable set `K` of the base where the `b_{j-k}` are bounded by `B`, `μ` by `Λ` and the
-  mixed-moment errors by `η`, the `Lᵖ(K)` norm of the remainder is at most that of `A_j` plus
-  `j B η Λ |K|^(1/p)` (`TauCeti.eLpNorm_conjWirtingerDeriv_add_esymm_erase_le_of_newton`).
-* When the fibre measures are carried by a fixed disc and have mass `m`, the coefficients are
+* On a measurable set $`K` of the base where the $`b_{j-k}` are bounded by $`B`, $`\mu` by
+  $`\Lambda` and the mixed-moment errors by $`\eta`, the $`L^p(K)` norm of the remainder is at most
+  that of $`A_j` plus $`j B \eta \Lambda |K|^{1/p}`
+  ({forward}`TauCeti.eLpNorm_conjWirtingerDeriv_add_esymm_erase_le_of_newton`).
+* When the fibre measures are carried by a fixed disc and have mass $`m`, the coefficients are
   bounded in terms of the disc alone, and the compact moment lemma
-  (`TauCeti.exists_forall_norm_integral_sub_sum_roots_le`) makes the mixed-moment errors uniformly
-  small once the negative parts `τ_z` and the Newton variances `∫ |P_z|² dσ_z` are. So for every
-  `ε > 0` there is `δ > 0` such that, when they are at most `δ` on `K`, the `Lᵖ(K)` norm of the
-  remainder is at most that of `A_j` plus `ε |K|^(1/p)`
-  (`TauCeti.exists_forall_eLpNorm_conjWirtingerDeriv_add_esymm_erase_le`).
+  ({name}`TauCeti.exists_forall_norm_integral_sub_sum_roots_le`) makes the mixed-moment errors
+  uniformly small once the negative parts $`\tau_z` and the Newton variances
+  $`\int |P_z|^2 \, d\sigma_z` are. So for every $`\varepsilon > 0` there is $`\delta > 0` such
+  that, when they are at most $`\delta` on $`K`, the $`L^p(K)` norm of the remainder is at most that
+  of $`A_j` plus $`\varepsilon |K|^{1/p}`
+  ({forward}`TauCeti.exists_forall_eLpNorm_conjWirtingerDeriv_add_esymm_erase_le`).
 
 In Taubes's analysis of Seiberg–Witten solutions concentrating along a pseudoholomorphic curve,
-`σ_z - τ_z` is the normalized curvature density on the normal discs, its negative part and Newton
-variance tend to zero with the scale, and the coupled estimate bounds `A_j` in `L^{p_m}`; the
-second statement then bounds the remainder in `L^{p_m}`. The recursion of the Newton coefficients
-used here is `TauCeti.mul_newtonCoeff_eq_sum_Icc`, and their roots are those of
-`TauCeti.newtonPolynomial`.
+$`\sigma_z - \tau_z` is the normalized curvature density on the normal discs, its negative part and
+Newton variance tend to zero with the scale, and the coupled estimate bounds $`A_j` in $`L^{p_m}`;
+the second statement then bounds the remainder in $`L^{p_m}`. The recursion of the Newton
+coefficients used here is {name}`TauCeti.mul_newtonCoeff_eq_sum_Icc`, and their roots are those of
+{name}`TauCeti.newtonPolynomial`.
 
 ## Main results
 
-* `TauCeti.eLpNorm_conjWirtingerDeriv_add_esymm_erase_le_of_newton`: the `Lᵖ` bound of the
-  remainder by `A_j` and the mixed-moment errors.
-* `TauCeti.exists_forall_eLpNorm_conjWirtingerDeriv_add_esymm_erase_le`: the `Lᵖ` bound of the
-  remainder by `A_j` for nearly atomic fibre measures.
+* {forward}`TauCeti.eLpNorm_conjWirtingerDeriv_add_esymm_erase_le_of_newton`: the $`L^p` bound of
+  the remainder by $`A_j` and the mixed-moment errors.
+* {forward}`TauCeti.exists_forall_eLpNorm_conjWirtingerDeriv_add_esymm_erase_le`: the $`L^p` bound
+  of the remainder by $`A_j` for nearly atomic fibre measures.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
 -/
 
@@ -70,18 +77,20 @@ namespace TauCeti
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [MeasurableSpace V]
 
-/-- **The remainder of the equation of the Newton coefficients in `Lᵖ`.** Let `K` be a measurable
-set of the base, and suppose that at every point of `K` the hypotheses of
-`TauCeti.conjWirtingerDeriv_add_esymm_erase_eq_of_newton` hold, with `(0,1)`-forms `ν`, `μ` and
-mixed moments `Q`. If on `K` the coefficients `b_i`, `i < j`, are bounded by `B`, the form `μ` by
-`Λ`, and the mixed-moment errors `q_ℓ = Q_ℓ - ∑_{V ∈ R} V^ℓ \bar V`, `ℓ < j`, by `η`, then for
-`p ≥ 1` the remainder `\bar∂ b_j + j ν b_j + μ ∑_{V ∈ R} \bar V e_{j-1}(R ∖ V)`, if it is almost
-everywhere strongly measurable on `K`, satisfies
+/-- *The remainder of the equation of the Newton coefficients in $`L^p`.* Let {lean}`K` be a
+measurable set of the base, and suppose that at every point of {lean}`K` the hypotheses of
+{name}`TauCeti.conjWirtingerDeriv_add_esymm_erase_eq_of_newton` hold, with $`(0,1)`-forms {lean}`ν`,
+{lean}`μ` and mixed moments {lean}`Q`. If on {lean}`K` the coefficients $`b_i`, $`i < j`, are
+bounded by {lean}`B`, the form {lean}`μ` by {lean}`Λ`, and the mixed-moment errors
+$`q_\ell = Q_\ell - \sum_{V \in R} V^\ell \bar V`, $`\mathcal{l} < j`, by {lean}`η`, then for
+$`p \ge 1` the remainder
+$`\bar\partial b_j + j \nu b_j + \mu \sum_{V \in R} \bar V e_{j-1}(R \setminus V)`, if it is almost
+everywhere strongly measurable on {lean}`K`, satisfies
 
-`‖remainder‖_{Lᵖ(K)} ≤ ‖A_j‖_{Lᵖ(K)} + j B η Λ |K|^(1/p)`,
+$`\|\text{remainder}\|_{L^p(K)} \le \|A_j\|_{L^p(K)} + j B \eta \Lambda |K|^{1/p}`,
 
-where `A_j = ∑_{k=1}^{j} (-1)^(k-1) b_{j-k} E_k / k` and
-`E_k = \bar∂ M_k + k ν M_k + k μ Q_{k-1}`. -/
+where $`A_j = \sum_{k=1}^j (-1)^{k-1} b_{j-k} E_k / k` and
+$`E_k = \bar\partial M_k + k \nu M_k + k \mu Q_{k-1}`. -/
 theorem eLpNorm_conjWirtingerDeriv_add_esymm_erase_le_of_newton {b M Q : ℕ → V → ℂ}
     {ν μ : V → V →L⋆[ℂ] ℂ} {R : V → Multiset ℂ} {K : Set V} {j : ℕ} (hK : MeasurableSet K)
     (hb₀ : ∀ x ∈ K, b 0 =ᶠ[𝓝 x] 1)
@@ -129,8 +138,9 @@ theorem eLpNorm_conjWirtingerDeriv_add_esymm_erase_le_of_newton {b M Q : ℕ →
   rw [add_comm, ← ENNReal.coe_toNNReal hA]
   exact eLpNorm_restrict_le_of_norm_sub_le hp hK hr hpt (by rw [ENNReal.coe_toNNReal hA])
 
-/-- The Newton coefficients `b_i`, `i ≤ j`, of a signed measure `σ - τ` of mass `m` carried by the
-closed disc of radius `R ≥ 0`, with negative part `τ(ℂ) ≤ 1`, are bounded by `((m + 3) R + 1)ʲ`. -/
+/-- The Newton coefficients $`b_i`, $`i \le j`, of a signed measure $`\sigma - \tau` of mass
+{lean}`m` carried by the closed disc of radius $`R \ge 0`, with negative part
+$`\tau(\mathbb{C}) \le 1`, are bounded by $`((m + 3) R + 1)^j`. -/
 private theorem norm_newtonCoeff_integral_pow_sub_le_of_le_one {σ τ : Measure ℂ}
     [IsFiniteMeasure σ] [IsFiniteMeasure τ] {R : ℝ} (hR : 0 ≤ R) (hσR : σ (closedBall 0 R)ᶜ = 0)
     (hτR : τ (closedBall 0 R)ᶜ = 0) {m : ℕ} (hmass : σ.real Set.univ - τ.real Set.univ = m)
@@ -143,22 +153,25 @@ private theorem norm_newtonCoeff_integral_pow_sub_le_of_le_one {σ τ : Measure 
     ((pow_le_pow_left₀ (by positivity) hV i).trans (pow_le_pow_right₀ ?_ hij))
   nlinarith
 
-/-- **The remainder of the equation of the Newton coefficients of nearly atomic measures.** Fix a
-degree `m`, a radius `R ≥ 0`, a bound `Λ`, an order `0 < j ≤ m` and `ε > 0`. There is `δ > 0` with
-the following property. Let `K` be a measurable set of the base, and for `x ∈ K` let `σ_x - τ_x` be
-a signed measure on `ℂ` given by finite measures carried by the closed disc of radius `R`, of mass
-`m`, whose negative part `τ_x` and Newton variance `∫ |P_x|² dσ_x` are at most `δ`, where `P_x` is
-the Newton polynomial of degree `m` of its moments. Let `M_k` and `Q_ℓ` be functions equal on `K`
-to the moments `∫ Wᵏ d(σ_x - τ_x)` and the mixed moments `∫ W^ℓ \bar W d(σ_x - τ_x)`, with
-`M_1, …, M_j` real differentiable at the points of `K`, let `b_i` be the Newton coefficients of
-the `M_k` and `Z_x` the roots of `P_x`, and let `ν`, `μ` be `(0,1)`-forms with `‖μ‖ ≤ Λ` on `K`.
-Then for `p ≥ 1` the remainder `\bar∂ b_j + j ν b_j + μ ∑_{V ∈ Z_x} \bar V e_{j-1}(Z_x ∖ V)`, if
-it is almost everywhere strongly measurable on `K`, satisfies
+/-- *The remainder of the equation of the Newton coefficients of nearly atomic measures.* Fix a
+degree {lean}`m`, a radius $`R \ge 0`, a bound {lean}`Λ`, an order $`0 < j \le m` and
+$`\varepsilon > 0`. There is $`\delta > 0` with the following property. Let $`K` be a measurable set
+of the base, and for $`x \in K` let $`\sigma_x - \tau_x` be a signed measure on $`\mathbb{C}` given
+by finite measures carried by the closed disc of radius {lean}`R`, of mass {lean}`m`, whose negative
+part $`\tau_x` and Newton variance $`\int |P_x|^2 \, d\sigma_x` are at most $`\delta`, where $`P_x`
+is the Newton polynomial of degree {lean}`m` of its moments. Let $`M_k` and $`Q_{\mathcal{l}}` be
+functions equal on $`K` to the moments $`\int W^k \, d(\sigma_x - \tau_x)` and the mixed moments
+$`\int W^\ell \bar W \, d(\sigma_x - \tau_x)`, with $`M_1, \ldots, M_j` real differentiable at the
+points of $`K`, let $`b_i` be the Newton coefficients of the $`M_k` and $`Z_x` the roots of $`P_x`,
+and let $`\nu`, $`\mu` be $`(0,1)`-forms with $`\|\mu\| \le \Lambda` on $`K`. Then for $`p \ge 1`
+the remainder
+$`\bar\partial b_j + j \nu b_j + \mu \sum_{V \in Z_x} \bar V e_{j-1}(Z_x \setminus V)`, if it is
+almost everywhere strongly measurable on $`K`, satisfies
 
-`‖remainder‖_{Lᵖ(K)} ≤ ‖A_j‖_{Lᵖ(K)} + ε |K|^(1/p)`,
+$`\|\text{remainder}\|_{L^p(K)} \le \|A_j\|_{L^p(K)} + \varepsilon |K|^{1/p}`,
 
-where `A_j = ∑_{k=1}^{j} (-1)^(k-1) b_{j-k} E_k / k` and
-`E_k = \bar∂ M_k + k ν M_k + k μ Q_{k-1}`. -/
+where $`A_j = \sum_{k=1}^j (-1)^{k-1} b_{j-k} E_k / k` and
+$`E_k = \bar\partial M_k + k \nu M_k + k \mu Q_{k-1}`. -/
 theorem exists_forall_eLpNorm_conjWirtingerDeriv_add_esymm_erase_le (m : ℕ) {R : ℝ} (hR : 0 ≤ R)
     (Λ : ℝ) {ε : ℝ} (hε : 0 < ε) {j : ℕ} (hj : 0 < j) (hjm : j ≤ m) :
     ∃ δ > 0, ∀ {M Q : ℕ → V → ℂ} {ν μ : V → V →L⋆[ℂ] ℂ} {K : Set V} (σ τ : V → Measure ℂ),

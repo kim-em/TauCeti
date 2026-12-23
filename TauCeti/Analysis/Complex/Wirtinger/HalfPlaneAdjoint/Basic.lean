@@ -14,52 +14,64 @@ public import TauCeti.LinearAlgebra.TotallyReal.Euclidean
 import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
 import TauCeti.Analysis.InnerProductSpace.ReInner
 import TauCeti.Analysis.Normed.Group.CompactSupport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The formal adjoint of `∂_s + i ∂_t` on the half-plane
+# The formal adjoint of $`\partial_s + i \partial_t` on the half-plane
 
-Let `ξ η : ℂ → E` be `C¹` maps into a complex inner product space, with `ξ` compactly supported,
-and write `z = s + i t`. Integrating by parts over the half-plane `{0 < t}` gives
+Let $`\xi \eta : \mathbb{C} \to E` be $`C^1` maps into a complex inner product space, with $`\xi`
+compactly supported, and write $`z = s + i t`. Integrating by parts over the half-plane $`\{0 < t\}`
+gives
 
-`∫ Re ⟪η, ∂_s ξ + i ∂_t ξ⟫ = ∫ Re ⟪-∂_s η + i ∂_t η, ξ⟫ - ∫_ℝ Re ⟪i ξ(s), η(s)⟫ ds`.
+$`\int \operatorname{Re} \langle \eta, \partial_s \xi + i \partial_t \xi \rangle = \int \operatorname{Re} \langle -\partial_s \eta + i \partial_t \eta, \xi \rangle - \int_{\mathbb{R}} \operatorname{Re} \langle i \xi(s), \eta(s) \rangle \, ds`.
 
-So the formal adjoint of the real Cauchy–Riemann operator `D = ∂_s + i ∂_t` is the `∂`-type
-operator `D* = -∂_s + i ∂_t`, and integration by parts in `t` leaves the boundary term
-`-∫_ℝ Re ⟪i ξ, η⟫`. In Wirtinger form, `D = 2 \bar∂` and `D* = -2 ∂`. This is the planar model of
+So the formal adjoint of the real Cauchy–Riemann operator $`D = \partial_s + i \partial_t` is the
+$`\partial`-type operator $`D^* = -\partial_s + i \partial_t`, and integration by parts in $`t`
+leaves the boundary term $`-\int_{\mathbb{R}} \operatorname{Re} \langle i \xi, \eta \rangle`. In
+Wirtinger form, $`D = 2 \bar\partial` and $`D^* = -2 \partial`. This is the planar model of
 McDuff–Salamon, Lemma C.1.9.
 
-The boundary term vanishes for every `ξ` taking values on `ℝ` in a real subspace `L` exactly when
-`η` takes values on `ℝ` in the orthogonal complement of `i L` for `Re ⟪·, ·⟫`. For `L = ℝⁿ ⊆ ℂⁿ`
-this complement is `ℝⁿ` itself, so the dual boundary condition is again `η ∈ ℝⁿ`. The plausible
-wrong dual condition `η ∈ i ℝⁿ` does not make the term vanish: for `η = i ξ` on `ℝ` it is
-`-∫_ℝ ‖ξ‖² < 0` as soon as `ξ` is nonzero somewhere on `ℝ`.
+The boundary term vanishes for every $`\xi` taking values on $`\mathbb{R}` in a real subspace $`L`
+exactly when $`\eta` takes values on $`\mathbb{R}` in the orthogonal complement of $`i L` for
+$`\operatorname{Re} \langle \cdot, \cdot \rangle`. For $`L = \mathbb{R}^n \subseteq \mathbb{C}^n`
+this complement is $`\mathbb{R}^n` itself, so the dual boundary condition is again
+$`\eta \in \mathbb{R}^n`. The plausible wrong dual condition $`\eta \in i \mathbb{R}^n` does not
+make the term vanish: for $`\eta = i \xi` on $`\mathbb{R}` it is $`-\int_{\mathbb{R}} \|\xi\|^2 < 0`
+as soon as $`\xi` is nonzero somewhere on $`\mathbb{R}`.
 
-These boundary statements are proved for a general boundary term `∫_ℝ ⟪η(s), J(s) ξ(s)⟫ ds` on a
-real inner product space, with a variable coefficient `J(s)` in place of `i`: it vanishes for
-every `ξ` with values in `Λ` on `ℝ` exactly when `η(s) ⊥ J(s) Λ`.
+These boundary statements are proved for a general boundary term
+$`\int_{\mathbb{R}} \langle \eta(s), J(s) \xi(s) \rangle \, ds` on a real inner product space, with
+a variable coefficient $`J(s)` in place of $`i`: it vanishes for every $`\xi` with values in
+$`\Lambda` on $`\mathbb{R}` exactly when $`\eta(s) \bot J(s) \Lambda`.
 
 ## Main results
 
-* `TauCeti.setIntegral_im_pos_re_inner_cauchyRiemann`: the integration by parts formula above,
-  for `η` only `C¹` on an open set containing the support of `ξ`.
-* `TauCeti.setIntegral_im_pos_re_inner_conjWirtingerDeriv`: the same formula in Wirtinger form.
-* `TauCeti.setIntegral_halfDisc_re_inner_cauchyRiemann`: the formula on the half-disc
-  `D⁺_r = {|z| < r, 0 < t}` for `ξ` supported in the open disc of radius `r`.
-* `Submodule.forall_integral_inner_clm_apply_eq_zero_iff_of_isOpen` and
-  `Submodule.forall_integral_inner_clm_apply_eq_zero_iff`: the general boundary term vanishes for
-  all smooth `ξ` supported in an open `U ⊆ ℂ` (or in `ℂ`) with values in `Λ` on `ℝ` exactly when
-  `⟪η(s), J(s) v⟫ = 0` for all `v ∈ Λ` and real `s ∈ U`.
-* `TauCeti.integral_inner_clm_apply_pos`: for `η = J ξ` on `ℝ` the general boundary integral is
-  positive.
-* `Submodule.forall_integral_re_inner_I_smul_eq_zero_iff`: the boundary term vanishes for all
-  smooth `ξ` with values in `L` on `ℝ` exactly when `Re ⟪i v, η(s)⟫ = 0` for all `v ∈ L`.
-* `TauCeti.forall_integral_re_inner_I_smul_eq_zero_iff_mem_realSubspace`: for `L = ℝⁿ ⊆ ℂⁿ`, this
-  dual condition is `η(s) ∈ ℝⁿ`.
-* `TauCeti.integral_re_inner_I_smul_pos`: for `η = i ξ` on `ℝ` the boundary integral is positive.
+* {forward}`TauCeti.setIntegral_im_pos_re_inner_cauchyRiemann`: the integration by parts formula
+  above, for $`\eta` only $`C^1` on an open set containing the support of $`\xi`.
+* {forward}`TauCeti.setIntegral_im_pos_re_inner_conjWirtingerDeriv`: the same formula in Wirtinger
+  form.
+* {forward}`TauCeti.setIntegral_halfDisc_re_inner_cauchyRiemann`: the formula on the half-disc
+  $`D^+_r = \{|z| < r,\ 0 < t\}` for $`\xi` supported in the open disc of radius $`r`.
+* {forward}`Submodule.forall_integral_inner_clm_apply_eq_zero_iff_of_isOpen` and
+  {forward}`Submodule.forall_integral_inner_clm_apply_eq_zero_iff`: the general boundary term
+  vanishes for all smooth $`\xi` supported in an open $`U \subseteq \mathbb{C}` (or in
+  $`\mathbb{C}`) with values in $`\Lambda` on $`\mathbb{R}` exactly when
+  $`\langle \eta(s), J(s) v \rangle = 0` for all $`v \in \Lambda` and real $`s \in U`.
+* {forward}`TauCeti.integral_inner_clm_apply_pos`: for $`\eta = J \xi` on $`\mathbb{R}` the general
+  boundary integral is positive.
+* {forward}`Submodule.forall_integral_re_inner_I_smul_eq_zero_iff`: the boundary term vanishes for
+  all smooth $`\xi` with values in $`L` on $`\mathbb{R}` exactly when
+  $`\operatorname{Re} \langle i v, \eta(s) \rangle = 0` for all $`v \in L`.
+* {forward}`TauCeti.forall_integral_re_inner_I_smul_eq_zero_iff_mem_realSubspace`: for
+  $`L = \mathbb{R}^n \subseteq \mathbb{C}^n`, this dual condition is $`\eta(s) \in \mathbb{R}^n`.
+* {forward}`TauCeti.integral_re_inner_I_smul_pos`: for $`\eta = i \xi` on $`\mathbb{R}` the boundary
+  integral is positive.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, second edition,
   Lemma C.1.9.
 -/
 
@@ -74,13 +86,15 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
 
 variable {ξ η : ℂ → E} {U : Set ℂ}
 
-/-- **Integration by parts for `∂_s + i ∂_t` on the half-plane.** For a compactly supported `C¹`
-map `ξ` and a map `η` that is `C¹` on an open set containing the support of `ξ`,
+/-- *Integration by parts for $`\partial_s + i \partial_t` on the half-plane.* For a compactly
+supported $`C^1` map {lean}`ξ` and a map {lean}`η` that is $`C^1` on an open set containing the
+support of {lean}`ξ`,
 
-`∫_{0 < t} Re ⟪η, ∂_s ξ + i ∂_t ξ⟫ = ∫_{0 < t} Re ⟪-∂_s η + i ∂_t η, ξ⟫ - ∫_ℝ Re ⟪i ξ, η⟫`.
+$`\int_{0 < t} \operatorname{Re} \langle \eta, \partial_s \xi + i \partial_t \xi \rangle = \int_{0 < t} \operatorname{Re} \langle -\partial_s \eta + i \partial_t \eta, \xi \rangle - \int_{\mathbb{R}} \operatorname{Re} \langle i \xi, \eta \rangle`.
 
-So the formal adjoint of `D = ∂_s + i ∂_t` is `D* = -∂_s + i ∂_t`, and integration by parts in
-`t` leaves the boundary term `-∫_ℝ Re ⟪i ξ, η⟫`. -/
+So the formal adjoint of $`D = \partial_s + i \partial_t` is $`D^* = -\partial_s + i \partial_t`,
+and integration by parts in $`t` leaves the boundary term
+$`-\int_{\mathbb{R}} \operatorname{Re} \langle i \xi, \eta \rangle`. -/
 theorem setIntegral_im_pos_re_inner_cauchyRiemann (hξ : ContDiff ℝ 1 ξ)
     (hξc : HasCompactSupport ξ) (hU : IsOpen U) (hη : ContDiffOn ℝ 1 η U)
     (hξU : tsupport ξ ⊆ U) :
@@ -141,9 +155,10 @@ theorem setIntegral_im_pos_re_inner_cauchyRiemann (hξ : ContDiff ℝ 1 ξ)
   simp only [hsym]
   ring
 
-/-- **Integration by parts for `\bar∂` on the half-plane.** In Wirtinger form the formal
-adjoint of `\bar∂` is `-∂`:
-`∫_{0 < t} Re ⟪η, \bar∂ ξ⟫ = -∫_{0 < t} Re ⟪∂ η, ξ⟫ - ½ ∫_ℝ Re ⟪i ξ, η⟫`. -/
+/-- *Integration by parts for $`\bar\partial` on the half-plane.* In Wirtinger form the formal
+adjoint of $`\bar\partial` is $`-\partial`:
+$`\int_{0 < t} \operatorname{Re} \langle \eta, \bar\partial \xi \rangle = -\int_{0 < t} \operatorname{Re} \langle \partial \eta, \xi \rangle - \frac{1}{2} \int_{\mathbb{R}} \operatorname{Re} \langle i \xi, \eta \rangle`.
+-/
 theorem setIntegral_im_pos_re_inner_conjWirtingerDeriv (hξ : ContDiff ℝ 1 ξ)
     (hξc : HasCompactSupport ξ) (hU : IsOpen U) (hη : ContDiffOn ℝ 1 η U)
     (hξU : tsupport ξ ⊆ U) :
@@ -162,9 +177,10 @@ theorem setIntegral_im_pos_re_inner_conjWirtingerDeriv (hξ : ContDiff ℝ 1 ξ)
     setIntegral_im_pos_re_inner_cauchyRiemann hξ hξc hU hη hξU]
   ring
 
-/-- **Integration by parts on the half-disc.** For `ξ` supported in the open disc of radius
-`r` and `η` only `C¹` there, the formula of `setIntegral_im_pos_re_inner_cauchyRiemann` holds on
-the half-disc `D⁺_r = {|z| < r, 0 < t}`, with boundary term over `(-r, r)`. -/
+/-- *Integration by parts on the half-disc.* For {lean}`ξ` supported in the open disc of radius
+{lean}`r` and {lean}`η` only $`C^1` there, the formula of
+{name}`setIntegral_im_pos_re_inner_cauchyRiemann` holds on the half-disc
+$`D^+_r = \{|z| < r,\ 0 < t\}`, with boundary term over $`(-r, r)`. -/
 theorem setIntegral_halfDisc_re_inner_cauchyRiemann {r : ℝ} (hξ : ContDiff ℝ 1 ξ)
     (hη : ContDiffOn ℝ 1 η (ball 0 r))
     (hξr : tsupport ξ ⊆ ball 0 r) :
@@ -183,11 +199,13 @@ theorem setIntegral_halfDisc_re_inner_cauchyRiemann {r : ℝ} (hξ : ContDiff �
       simp [image_eq_zero_of_notMem_tsupport (hout hs)]]
   exact setIntegral_im_pos_re_inner_cauchyRiemann hξ hξc isOpen_ball hη hξr
 
-/-- **The dual boundary condition on an open set.** For a real inner product space `V`, maps
-`J : ℝ → (V →L[ℝ] V)` and `η : ℝ → V` continuous on `U ∩ ℝ` for an open `U ⊆ ℂ`, and a real
-subspace `Λ`, the boundary term `∫_ℝ ⟪η(s), J(s) ξ(s)⟫ ds` vanishes for every smooth compactly
-supported `ξ` with support in `U` and values in `Λ` on `ℝ` exactly when `⟪η(s), J(s) v⟫ = 0` for
-all `v ∈ Λ` and real `s ∈ U`, that is, when `η(s) ⊥ J(s) Λ` on `U ∩ ℝ`. -/
+/-- *The dual boundary condition on an open set.* For a real inner product space {lean}`V`, maps
+{lean}`J : ℝ → (V →L[ℝ] V)` and $`\eta : \mathbb{R} \to V` continuous on $`U \cap \mathbb{R}` for an
+open $`U \subseteq \mathbb{C}`, and a real subspace {lean}`Λ`, the boundary term
+$`\int_{\mathbb{R}} \langle \eta(s), J(s) \xi(s) \rangle \, ds` vanishes for every smooth compactly
+supported $`\xi` with support in {lean}`U` and values in {lean}`Λ` on $`\mathbb{R}` exactly when
+$`\langle \eta(s), J(s) v \rangle = 0` for all $`v \in \Lambda` and real $`s \in U`, that is, when
+$`\eta(s) \bot J(s) \Lambda` on $`U \cap \mathbb{R}`. -/
 theorem _root_.Submodule.forall_integral_inner_clm_apply_eq_zero_iff_of_isOpen {V : Type*}
     [NormedAddCommGroup V] [InnerProductSpace ℝ V] (Λ : Submodule ℝ V) {J : ℝ → V →L[ℝ] V}
     {η : ℝ → V} (hU : IsOpen U) (hJ : ContinuousOn J (ofReal ⁻¹' U))
@@ -224,9 +242,11 @@ theorem _root_.Submodule.forall_integral_inner_clm_apply_eq_zero_iff_of_isOpen {
       · simp [image_eq_zero_of_notMem_tsupport fun h ↦ hs (hξU h)]
     simp [h']
 
-/-- **The dual boundary condition.** The boundary term `∫_ℝ ⟪η(s), J(s) ξ(s)⟫ ds` vanishes for
-every smooth compactly supported `ξ` taking values in a real subspace `Λ` on `ℝ` exactly when
-`⟪η(s), J(s) v⟫ = 0` for all `v ∈ Λ` and real `s`, that is, when `η(s) ⊥ J(s) Λ`. -/
+/-- *The dual boundary condition.* The boundary term
+$`\int_{\mathbb{R}} \langle \eta(s), J(s) \xi(s) \rangle \, ds` vanishes for every smooth compactly
+supported $`\xi` taking values in a real subspace {lean}`Λ` on $`\mathbb{R}` exactly when
+$`\langle \eta(s), J(s) v \rangle = 0` for all $`v \in \Lambda` and real $`s`, that is, when
+$`\eta(s) \bot J(s) \Lambda`. -/
 theorem _root_.Submodule.forall_integral_inner_clm_apply_eq_zero_iff {V : Type*}
     [NormedAddCommGroup V] [InnerProductSpace ℝ V] (Λ : Submodule ℝ V) {J : ℝ → V →L[ℝ] V}
     {η : ℝ → V} (hJ : Continuous J) (hη : Continuous η) :
@@ -236,10 +256,12 @@ theorem _root_.Submodule.forall_integral_inner_clm_apply_eq_zero_iff {V : Type*}
   simpa using Λ.forall_integral_inner_clm_apply_eq_zero_iff_of_isOpen isOpen_univ
     hJ.continuousOn hη.continuousOn
 
-/-- **The dual boundary condition for `J = i`.** The boundary term `∫_ℝ Re ⟪i ξ, η⟫` vanishes
-for every smooth compactly supported `ξ` taking values in a real subspace `L` on `ℝ` exactly when
-`Re ⟪i v, η(s)⟫ = 0` for all `v ∈ L` and real `s`, that is, when `η` takes values on `ℝ` in the
-orthogonal complement of `i L` for `Re ⟪·, ·⟫`. -/
+/-- *The dual boundary condition for $`J = i`.* The boundary term
+$`\int_{\mathbb{R}} \operatorname{Re} \langle i \xi, \eta \rangle` vanishes for every smooth
+compactly supported $`\xi` taking values in a real subspace {lean}`L` on $`\mathbb{R}` exactly when
+$`\operatorname{Re} \langle i v, \eta(s) \rangle = 0` for all $`v \in L` and real $`s`, that is,
+when {lean}`η` takes values on $`\mathbb{R}` in the orthogonal complement of $`i L` for
+$`\operatorname{Re} \langle \cdot, \cdot \rangle`. -/
 theorem _root_.Submodule.forall_integral_re_inner_I_smul_eq_zero_iff (L : Submodule ℝ E)
     (hη : Continuous fun s : ℝ ↦ η s) :
     (∀ ξ : ℂ → E, ContDiff ℝ ∞ ξ → HasCompactSupport ξ → (∀ s : ℝ, ξ s ∈ L) →
@@ -249,9 +271,10 @@ theorem _root_.Submodule.forall_integral_re_inner_I_smul_eq_zero_iff (L : Submod
   simp_rw [re_inner_smul_eq_real_inner_lsmul]
   exact L.forall_integral_inner_clm_apply_eq_zero_iff continuous_const hη
 
-/-- **The dual boundary condition for `F = ℝⁿ`.** On `ℂⁿ`, the boundary term `∫_ℝ Re ⟪i ξ, η⟫`
-vanishes for every smooth compactly supported `ξ` that is real on `ℝ` exactly when `η` is real
-on `ℝ`. -/
+/-- *The dual boundary condition for $`F = \mathbb{R}^n`.* On $`\mathbb{C}^n`, the boundary term
+$`\int_{\mathbb{R}} \operatorname{Re} \langle i \xi, \eta \rangle` vanishes for every smooth
+compactly supported $`\xi` that is real on $`\mathbb{R}` exactly when {lean}`η` is real on
+$`\mathbb{R}`. -/
 theorem forall_integral_re_inner_I_smul_eq_zero_iff_mem_realSubspace {n : Type*} [Fintype n]
     {η : ℂ → EuclideanSpace ℂ n} (hη : Continuous fun s : ℝ ↦ η s) :
     (∀ ξ : ℂ → EuclideanSpace ℂ n, ContDiff ℝ ∞ ξ → HasCompactSupport ξ →
@@ -260,10 +283,12 @@ theorem forall_integral_re_inner_I_smul_eq_zero_iff_mem_realSubspace {n : Type*}
   simp_rw [Submodule.forall_integral_re_inner_I_smul_eq_zero_iff _ hη,
     forall_re_inner_I_smul_eq_zero_iff_mem_realSubspace]
 
-/-- **The wrong dual boundary condition.** If `η(s) = J(s) ξ(s)` on `ℝ`, which for `ξ` with
-values in `Λ` is the condition `η(s) ∈ J(s) Λ`, the boundary integral
-`∫_ℝ ⟪η(s), J(s) ξ(s)⟫ = ∫_ℝ ‖J(s) ξ(s)‖²` is positive as soon as `J(s) ξ(s)` is nonzero somewhere
-on `ℝ`, so the boundary term does not vanish. -/
+/-- *The wrong dual boundary condition.* If $`\eta(s) = J(s) \xi(s)` on $`\mathbb{R}`, which for
+{lean}`ξ` with values in $`\Lambda` is the condition $`\eta(s) \in J(s) \Lambda`, the boundary
+integral
+$`\int_{\mathbb{R}} \langle \eta(s), J(s) \xi(s) \rangle = \int_{\mathbb{R}} \|J(s) \xi(s)\|^2` is
+positive as soon as $`J(s) \xi(s)` is nonzero somewhere on $`\mathbb{R}`, so the boundary term does
+not vanish. -/
 theorem integral_inner_clm_apply_pos {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     {J : ℝ → V →L[ℝ] V} {η ξ : ℝ → V} (hJ : Continuous J) (hξ : Continuous ξ)
     (hξc : HasCompactSupport ξ) {s₀ : ℝ} (hs₀ : J s₀ (ξ s₀) ≠ 0)
@@ -274,9 +299,11 @@ theorem integral_inner_clm_apply_pos {V : Type*} [NormedAddCommGroup V] [InnerPr
     (hξc.mono fun s hs h0 ↦ hs (by simp [h0])) (fun s ↦ sq_nonneg _)
     (pow_ne_zero 2 (norm_ne_zero_iff.2 hs₀))
 
-/-- **The wrong dual boundary condition for `J = i`.** If `η = i ξ` on `ℝ`, which for `ξ` real on
-`ℝ` is the condition `η ∈ i ℝⁿ`, the boundary integral `∫_ℝ Re ⟪i ξ, η⟫ = ∫_ℝ ‖ξ‖²` is positive
-as soon as `ξ` is nonzero somewhere on `ℝ`, so the boundary term does not vanish. -/
+/-- *The wrong dual boundary condition for $`J = i`.* If $`\eta = i \xi` on $`\mathbb{R}`, which for
+{lean}`ξ` real on $`\mathbb{R}` is the condition $`\eta \in i \mathbb{R}^n`, the boundary integral
+$`\int_{\mathbb{R}} \operatorname{Re} \langle i \xi, \eta \rangle = \int_{\mathbb{R}} \|\xi\|^2` is
+positive as soon as {lean}`ξ` is nonzero somewhere on $`\mathbb{R}`, so the boundary term does not
+vanish. -/
 theorem integral_re_inner_I_smul_pos (hξ : Continuous ξ) (hξc : HasCompactSupport ξ) {s₀ : ℝ}
     (hs₀ : ξ s₀ ≠ 0) (hη : ∀ s : ℝ, η s = I • ξ s) :
     0 < ∫ s : ℝ, re ⟪I • ξ s, η s⟫_ℂ := by

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.Normed.Module.Convex
 
+set_option doc.verso true
+
 /-!
 # Uniform approximation by barycentric interpolation
 
@@ -19,7 +21,7 @@ This is the estimate in values used alongside derivative estimates in secant app
 
 ## References
 
-* J. Munkres, *Elementary Differential Topology*, Annals of Math. Studies 54 (1966),
+* J. Munkres, _Elementary Differential Topology_, Annals of Math. Studies 54 (1966),
   Chapter II, Section 9 (secant approximations).
 -/
 

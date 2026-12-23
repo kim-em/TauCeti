@@ -9,43 +9,46 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import TauCeti.Analysis.Normed.Group.Basic
 
+set_option doc.verso true
+
 /-!
 # The excised parameter set shrinks to nothing
 
-An `ε`-excision deletes from the parameter interval every time at which the curve comes within
-`ε` of one of finitely many centres. This file records that the deleted set carries no length in
-the limit: the interval integral of the excision's indicator from `a` to `b` tends to `b - a` as
-`ε → 0⁺`, for either orientation of the interval.
+An $`\varepsilon`-excision deletes from the parameter interval every time at which the curve comes
+within $`\varepsilon` of one of finitely many centres. This file records that the deleted set
+carries no length in the limit: the interval integral of the excision's indicator from $`a` to
+$`b` tends to $`b - a` as $`\varepsilon \to 0^+`, for either orientation of the interval.
 
-Two properties of the curve are used, for two different parts of the argument. **A.e.
-measurability** makes each excised set null-measurable, so dominated convergence applies.
-**Nullity of the times the curve spends exactly at a centre** gives the almost-everywhere
+Two properties of the curve are used, for two different parts of the argument. *A.e.
+measurability* makes each excised set null-measurable, so dominated convergence applies.
+*Nullity of the times the curve spends exactly at a centre* gives the almost-everywhere
 convergence: away from those times the curve keeps a positive distance from the finite centre
 set, so the excision condition eventually fails outright
-(`TauCeti.eventually_not_exists_norm_sub_le`).
+({name}`TauCeti.eventually_not_exists_norm_sub_le`).
 Injectivity on the interval is one convenient sufficient condition for the second — it makes those
-times finite — and is the general measure-theoretic fact `Set.InjOn.measure_setOf_mem_eq_zero`; a
-curve may revisit centres, so long as it does so on a null set of times.
+times finite — and is the general measure-theoretic fact
+{name (scope := "TauCeti.MeasureTheory.Measure.Typeclasses.NullSingletonClass")}`Set.InjOn.measure_setOf_mem_eq_zero`;
+a curve may revisit centres, so long as it does so on a null set of times.
 
 ## Main results
 
-* `TauCeti.Contour.nullMeasurableSet_excision`: the excised parameter set is null-measurable
-  against any measure for which the curve is a.e. measurable.
-* `TauCeti.Contour.measurableSet_excision`: its measurable specialization.
-* `TauCeti.Contour.aestronglyMeasurable_indicator_excision`: excising from an integrand that
-  vanishes almost everywhere off the continuity points of the curve keeps it a.e. strongly
+* {forward}`TauCeti.Contour.nullMeasurableSet_excision`: the excised parameter set is
+  null-measurable against any measure for which the curve is a.e. measurable.
+* {forward}`TauCeti.Contour.measurableSet_excision`: its measurable specialization.
+* {forward}`TauCeti.Contour.aestronglyMeasurable_indicator_excision`: excising from an integrand
+  that vanishes almost everywhere off the continuity points of the curve keeps it a.e. strongly
   measurable.
-* `TauCeti.Contour.tendsto_intervalIntegral_excisionIndicator`: the excision indicator's interval
-  integral from `a` to `b` tends to `b - a` as `ε → 0⁺`.
+* {forward}`TauCeti.Contour.tendsto_intervalIntegral_excisionIndicator`: the excision indicator's
+  interval integral from $`a` to $`b` tends to $`b - a` as $`\varepsilon \to 0^+`.
 
 ## References
 
-* [AINTLIB `LeanModularForms`](https://github.com/CBirkbeck/AINTLIB) — the valence-formula
-  development. This file adapts the measure-theoretic step of
-  `ForMathlib/ValenceFormula/PVChain/ArcContribution.lean`
-  (`arc_non_excluded_measure_tendsto`, with its `arc_preimage_subsingleton` and
-  `arc_min_dist_pos` helpers) onto the current Mathlib pin, restated for an arbitrary curve
-  rather than the fundamental-domain arc.
+* [AINTLIB, project LeanModularForms](https://github.com/CBirkbeck/AINTLIB) — the valence-formula
+  development. This file adapts the measure-theoretic step of the source's arc-contribution file
+  for its principal-value chain (its lemma that the measure of the non-excluded arc times tends to
+  the full length, with its helpers that the arc's preimages are subsingletons and that the arc's
+  minimal distance to the centres is positive) onto the current Mathlib pin, restated for an
+  arbitrary curve rather than the fundamental-domain arc.
 -/
 
 public section
@@ -56,7 +59,7 @@ namespace TauCeti.Contour
 
 variable {α E : Type*}
 
-/-- **The excised parameter set is null-measurable** whenever the curve is a.e. measurable. Stated
+/-- *The excised parameter set is null-measurable* whenever the curve is a.e. measurable. Stated
 for an arbitrary measure so that it serves both the ambient statement and the restricted-measure
 one that interval integrability needs. -/
 theorem nullMeasurableSet_excision [MeasurableSpace α] [SeminormedAddCommGroup E]
@@ -66,7 +69,7 @@ theorem nullMeasurableSet_excision [MeasurableSpace α] [SeminormedAddCommGroup 
   setOf_exists_norm_sub_le_eq_preimage γ (S : Set E) ε ▸ hγ.nullMeasurableSet_preimage
     (S.finite_toSet.measurableSet_biUnion fun _ _ => measurableSet_closedBall)
 
-/-- **The excised parameter set is measurable** whenever the curve is. -/
+/-- *The excised parameter set is measurable* whenever the curve is. -/
 theorem measurableSet_excision [MeasurableSpace α] [SeminormedAddCommGroup E]
     [MeasurableSpace E] [OpensMeasurableSpace E] {γ : α → E} (hγm : Measurable γ) (S : Finset E)
     (ε : ℝ) :
@@ -74,10 +77,10 @@ theorem measurableSet_excision [MeasurableSpace α] [SeminormedAddCommGroup E]
   setOf_exists_norm_sub_le_eq_preimage γ (S : Set E) ε ▸
     hγm (S.finite_toSet.measurableSet_biUnion fun _ _ => measurableSet_closedBall)
 
-/-- **Excising a curve's `ε`-neighbourhood of finitely many points keeps a.e.-strong
+/-- *Excising a curve's {lean}`ε`-neighbourhood of finitely many points keeps a.e.-strong
 measurability, if the integrand vanishes almost everywhere off the continuity points of the
-curve.** Here `γ` is any curve on a topological measure space, `μ` is any measure, and no
-measurable structure on `E` is assumed. -/
+curve.* Here {lean}`γ` is any curve on a topological measure space, {lean}`μ` is any measure, and no
+measurable structure on {lean}`E` is assumed. -/
 theorem aestronglyMeasurable_indicator_excision [TopologicalSpace α] [MeasurableSpace α]
     [OpensMeasurableSpace α] [SeminormedAddCommGroup E] {F : Type*} [TopologicalSpace F] [Zero F]
     {γ : α → E} {μ : Measure α} {G : α → F} (hG : AEStronglyMeasurable G μ)
@@ -98,13 +101,15 @@ theorem aestronglyMeasurable_indicator_excision [TopologicalSpace α] [Measurabl
   · simp [hc]
   · simp [hc, Set.indicator_apply, ht hc]
 
-/-- **The excised parameter set shrinks to nothing.** Deleting from `uIoc a b` the times at which
-the curve comes within `ε` of one of finitely many centres costs no length as `ε → 0⁺`: the
-excision indicator's interval integral tends to the full oriented length `b - a`.
+/-- *The excised parameter set shrinks to nothing.* Deleting from {lean}`uIoc a b` the times at
+which the curve comes within $`\varepsilon` of one of finitely many centres costs no length as
+$`\varepsilon \to 0^+`: the excision indicator's interval integral tends to the full oriented length
+$`b - a`.
 
-The curve must be a.e. measurable on `uIoc a b`, and must spend only a null set of times there
-exactly at a centre — `Set.InjOn.measure_setOf_mem_eq_zero` supplies the latter from
-injectivity. -/
+The curve must be a.e. measurable on {lean}`uIoc a b`, and must spend only a null set of times there
+exactly at a centre —
+{name (scope := "TauCeti.MeasureTheory.Measure.Typeclasses.NullSingletonClass")}`Set.InjOn.measure_setOf_mem_eq_zero`
+supplies the latter from injectivity. -/
 theorem tendsto_intervalIntegral_excisionIndicator [NormedAddCommGroup E]
     [MeasurableSpace E] [OpensMeasurableSpace E] {γ : ℝ → E} {a b : ℝ}
     (hγ : AEMeasurable γ (volume.restrict (uIoc a b))) (S : Finset E)

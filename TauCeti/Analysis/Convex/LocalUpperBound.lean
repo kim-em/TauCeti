@@ -10,19 +10,23 @@ public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Data.EReal.Basic
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import Mathlib.Analysis.Normed.Affine.Convex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local upper bounds of extended-real convex functions in finite dimension
 
-Let `E` be a finite-dimensional real normed space and `f : E → EReal` a function with convex real
-epigraph and effective domain `D = {x | f x ≠ ⊤}`. Then `f` is bounded above by a real number near
-every interior point of `D`: a small simplex around the point lies in `D`, and by convexity `f` is
-at most the largest of its values at the vertices there. No hypothesis on the value `⊥` is needed.
+Let $`E` be a finite-dimensional real normed space and $`f : E \to \operatorname{EReal}` a function
+with convex real epigraph and effective domain $`D = \{x \mid f(x) \ne \top\}`. Then $`f` is bounded
+above by a real number near every interior point of $`D`: a small simplex around the point lies in
+$`D`, and by convexity $`f` is at most the largest of its values at the vertices there. No
+hypothesis on the value {lean}`(⊥ : EReal)` is needed.
 
 ## Main results
 
-* `Convex.exists_eventually_le_real_of_mem_interior`: in finite dimension a convex function is
-  bounded above by a real number near every interior point of its domain.
+* {forward}`Convex.exists_eventually_le_real_of_mem_interior`: in finite dimension a convex function
+  is bounded above by a real number near every interior point of its domain.
 -/
 
 public section
@@ -32,10 +36,10 @@ open Set Filter Topology
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {f : E → EReal} {x : E}
 
-/-- **Convex functions are locally bounded above in finite dimension.** A function `f : E → EReal`
-with convex real epigraph on a finite-dimensional real normed space is bounded above by a real
-number near every interior point of its effective domain. No hypothesis on the value `⊥` is
-needed. -/
+/-- *Convex functions are locally bounded above in finite dimension.* A function
+{lean}`f : E → EReal` with convex real epigraph on a finite-dimensional real normed space is bounded
+above by a real number near every interior point of its effective domain. No hypothesis on the value
+{lean}`(⊥ : EReal)` is needed. -/
 theorem Convex.exists_eventually_le_real_of_mem_interior
     (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2}) (hx : x ∈ interior {x | f x ≠ ⊤}) :
     ∃ M : ℝ, ∀ᶠ y in 𝓝 x, f y ≤ M := by

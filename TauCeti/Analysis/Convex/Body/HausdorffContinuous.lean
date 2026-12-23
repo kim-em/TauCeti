@@ -6,55 +6,63 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Convex.Body
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functionals on sets that are continuous on convex bodies
 
-A convex body in a real seminormed space `E` is a nonempty compact convex set, and the convex
-bodies form the pseudometric space `ConvexBody E` under the Hausdorff distance. In integral
-geometry a functional is defined on all sets, `φ : Set E → ℝ`, so that it can be evaluated at an
-intersection of convex bodies, which may be empty; the functional is *continuous* when its
-restriction to the convex bodies is continuous for the Hausdorff metric. This is the continuity
-hypothesis of Hadwiger's characterization of the intrinsic volumes and of Groemer's extension of
-a valuation to finite unions of convex bodies.
+A convex body in a real seminormed space $`E` is a nonempty compact convex set, and the convex
+bodies form the pseudometric space {name}`ConvexBody` $`E` under the Hausdorff distance. In integral
+geometry a functional is defined on all sets, $`\varphi : \operatorname{Set}(E) \to \mathbb{R}`, so
+that it can be evaluated at an intersection of convex bodies, which may be empty; the functional is
+_continuous_ when its restriction to the convex bodies is continuous for the Hausdorff metric. This
+is the continuity hypothesis of Hadwiger's characterization of the intrinsic volumes and of
+Groemer's extension of a valuation to finite unions of convex bodies.
 
-This file defines the predicate `TauCeti.IsHausdorffContinuous φ` and gives its basic API. The
-predicate constrains `φ` on nonempty compact convex sets only: its values on the empty set and on
-sets that are not convex bodies are free.
+This file defines the predicate {forward_lean}`TauCeti.IsHausdorffContinuous φ` and gives its
+basic API. The predicate constrains $`\varphi` on nonempty compact convex sets only: its values on
+the empty set and on sets that are not convex bodies are free.
 
 ## Main definitions
 
-* `TauCeti.IsHausdorffContinuous φ`: the functional `φ : Set E → ℝ` is continuous on
-  `ConvexBody E`.
+* {forward_lean}`TauCeti.IsHausdorffContinuous φ`: the functional
+  $`\varphi : \operatorname{Set}(E) \to \mathbb{R}` is continuous on {name}`ConvexBody` $`E`.
 
 ## Main results
 
-* `TauCeti.IsHausdorffContinuous.congr`: the predicate depends only on the values of the
+* {forward}`TauCeti.IsHausdorffContinuous.congr`: the predicate depends only on the values of the
   functional at nonempty compact convex sets.
-* `TauCeti.isHausdorffContinuous_iff_hausdorffDist`: the `ε`–`δ` form, in terms of nonempty
-  compact convex sets and their Hausdorff distance.
-* `TauCeti.IsHausdorffContinuous.tendsto`: if `φ` is continuous on convex bodies, `K i` is a
-  nonempty compact convex set eventually along a filter `l` and converges in the Hausdorff
-  distance to a nonempty compact convex set `K₀`, then `φ (K i)` converges to `φ K₀`.
-* `TauCeti.isHausdorffContinuous_const`, `TauCeti.IsHausdorffContinuous.add`,
-  `TauCeti.IsHausdorffContinuous.neg`, `TauCeti.IsHausdorffContinuous.sub`,
-  `TauCeti.IsHausdorffContinuous.const_mul`, `TauCeti.isHausdorffContinuous_finsetSum`: the
-  continuous functionals are closed under linear combinations.
-* `TauCeti.IsHausdorffContinuous.comp_add_right`: for `φ` continuous on convex bodies and a compact
-  convex set `B`, `K ↦ φ (K + B)` is continuous on convex bodies.
-* `TauCeti.IsHausdorffContinuous.comp_image`: for `φ` continuous on convex bodies and a continuous
-  linear map `f`, `K ↦ φ (f '' K)` is continuous on convex bodies.
+* {forward}`TauCeti.isHausdorffContinuous_iff_hausdorffDist`: the $`\varepsilon`–$`\delta` form, in
+  terms of nonempty compact convex sets and their Hausdorff distance.
+* {forward}`TauCeti.IsHausdorffContinuous.tendsto`: if $`\varphi` is continuous on convex bodies,
+  $`K(i)` is a nonempty compact convex set eventually along a filter $`l` and converges in the
+  Hausdorff distance to a nonempty compact convex set $`K_0`, then $`\varphi(K(i))` converges to
+  $`\varphi K_0`.
+* {forward}`TauCeti.isHausdorffContinuous_const`, {forward}`TauCeti.IsHausdorffContinuous.add`,
+  {forward}`TauCeti.IsHausdorffContinuous.neg`, {forward}`TauCeti.IsHausdorffContinuous.sub`,
+  {forward}`TauCeti.IsHausdorffContinuous.const_mul`,
+  {forward}`TauCeti.isHausdorffContinuous_finsetSum`: the continuous functionals are closed under
+  linear combinations.
+* {forward}`TauCeti.IsHausdorffContinuous.comp_add_right`: for $`\varphi` continuous on convex
+  bodies and a compact convex set $`B`, $`K \mapsto \varphi (K + B)` is continuous on convex bodies.
+* {forward}`TauCeti.IsHausdorffContinuous.comp_image`: for $`\varphi` continuous on convex bodies
+  and a continuous linear map $`f`, $`K \mapsto \varphi (f '' K)` is continuous on convex bodies.
 
 ## References
 
-* R. Schneider and W. Weil, *Stochastic and Integral Geometry*, Springer, 2008: the property
+* R. Schneider and W. Weil, _Stochastic and Integral Geometry_, Springer, 2008: the property
   list of p. 601 (continuity of the intrinsic volumes for the Hausdorff metric), and
   Theorem 14.4.2, p. 620, and Theorem 14.4.6, p. 628 (Groemer's extension theorem and Hadwiger's
   characterization theorem, for continuous valuations).
-* The lean-MSSS project (`https://github.com/bjbraams/lean-MSSS`, file
-  `MSSS/StochasticGeometry/IntegralGeometry.lean`) defines the predicate `IsHausdorffContinuous`
-  on Euclidean spaces by the `ε`–`δ` condition of
-  `TauCeti.isHausdorffContinuous_iff_hausdorffDist`.
+* The lean-MSSS project ([https://github.com/bjbraams/lean-MSSS][leanMSSS], file
+  MSSS/StochasticGeometry/IntegralGeometry.lean) defines the predicate
+  {forward (full := TauCeti.IsHausdorffContinuous)}`IsHausdorffContinuous` on Euclidean spaces by
+  the $`\varepsilon`–$`\delta` condition of
+  {forward}`TauCeti.isHausdorffContinuous_iff_hausdorffDist`.
+
+[leanMSSS]: https://github.com/bjbraams/lean-MSSS
 -/
 
 public section
@@ -69,15 +77,15 @@ section Seminormed
 variable {E F : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E] [SeminormedAddCommGroup F]
   [NormedSpace ℝ F] {φ ψ : Set E → ℝ}
 
-/-- A functional `φ` on the sets of a real seminormed space `E` is *continuous on convex bodies*
-if its restriction to the nonempty compact convex sets is continuous for the Hausdorff distance,
-that is, if `K ↦ φ K` is continuous on `ConvexBody E`. Nothing is asked of `φ` on the empty set
-or on sets that are not convex bodies. -/
+/-- A functional {lean}`φ` on the sets of a real seminormed space {lean}`E` is _continuous on convex
+bodies_ if its restriction to the nonempty compact convex sets is continuous for the Hausdorff
+distance, that is, if $`K \mapsto \varphi K` is continuous on {lean}`ConvexBody E`. Nothing is asked
+of {lean}`φ` on the empty set or on sets that are not convex bodies. -/
 def IsHausdorffContinuous (φ : Set E → ℝ) : Prop :=
   Continuous fun K : ConvexBody E ↦ φ K
 
-/-- A functional is continuous on convex bodies if and only if its restriction to `ConvexBody E`
-is continuous. -/
+/-- A functional is continuous on convex bodies if and only if its restriction to
+{lean}`ConvexBody E` is continuous. -/
 theorem isHausdorffContinuous_def :
     IsHausdorffContinuous φ ↔ Continuous fun K : ConvexBody E ↦ φ K :=
   Iff.rfl
@@ -93,10 +101,11 @@ theorem IsHausdorffContinuous.congr (hφ : IsHausdorffContinuous φ)
   isHausdorffContinuous_def.2 <|
     hφ.continuous.congr fun K ↦ h K K.isCompact K.convex K.nonempty
 
-/-- The `ε`–`δ` form of continuity on convex bodies: `φ` is continuous on convex bodies if and
-only if, for every nonempty compact convex set `K` and every `ε > 0`, there is `δ > 0` such that
-`φ L` is within `ε` of `φ K` for every nonempty compact convex set `L` at Hausdorff distance less
-than `δ` from `K`. -/
+/-- The $`\varepsilon`–$`\delta` form of continuity on convex bodies: {lean}`φ` is continuous on
+convex bodies if and only if, for every nonempty compact convex set $`K` and every
+$`\varepsilon > 0`, there is $`\delta > 0` such that $`\varphi L` is within $`\varepsilon` of
+$`\varphi K` for every nonempty compact convex set $`L` at Hausdorff distance less than $`\delta`
+from $`K`. -/
 theorem isHausdorffContinuous_iff_hausdorffDist :
     IsHausdorffContinuous φ ↔ ∀ K : Set E, IsCompact K → Convex ℝ K → K.Nonempty → ∀ ε > 0,
       ∃ δ > 0, ∀ L : Set E, IsCompact L → Convex ℝ L → L.Nonempty →
@@ -113,10 +122,10 @@ theorem isHausdorffContinuous_iff_hausdorffDist :
     obtain ⟨δ, hδ, H⟩ := h K K.isCompact K.convex K.nonempty ε hε
     exact ⟨δ, hδ, fun L hd ↦ H L L.isCompact L.convex L.nonempty hd⟩
 
-/-- Let `φ` be continuous on convex bodies, `K₀` a nonempty compact convex set, and `K i` a family
-of sets that is, eventually along the filter `l`, a nonempty compact convex set (it need not be one
-for every `i`). If `K i` converges to `K₀` in the Hausdorff distance, then `φ (K i)` converges to
-`φ K₀`. -/
+/-- Let {lean}`φ` be continuous on convex bodies, {lean}`K₀` a nonempty compact convex set, and
+$`K(i)` a family of sets that is, eventually along the filter {lean}`l`, a nonempty compact convex
+set (it need not be one for every $`i`). If $`K(i)` converges to {lean}`K₀` in the Hausdorff
+distance, then $`\varphi(K(i))` converges to {lean}`φ K₀`. -/
 theorem IsHausdorffContinuous.tendsto (hφ : IsHausdorffContinuous φ) {ι : Type*} {l : Filter ι}
     {K : ι → Set E} {K₀ : Set E} (hK₀ : IsCompact K₀) (hK₀c : Convex ℝ K₀) (hK₀n : K₀.Nonempty)
     (hK : ∀ᶠ i in l, IsCompact (K i) ∧ Convex ℝ (K i) ∧ (K i).Nonempty)
@@ -167,8 +176,9 @@ theorem isHausdorffContinuous_finsetSum {ι : Type*} (s : Finset ι) {φ : ι �
 
 /-! ### Minkowski sums and linear images -/
 
-/-- If `φ` is continuous on convex bodies and `B` is a compact convex set, then `K ↦ φ (K + B)`
-is continuous on convex bodies. For empty `B` it is the constant `φ ∅`. -/
+/-- If {lean}`φ` is continuous on convex bodies and {lean}`B` is a compact convex set, then
+$`K \mapsto \varphi (K + B)` is continuous on convex bodies. For empty {lean}`B` it is the constant
+$`\varphi \emptyset`. -/
 theorem IsHausdorffContinuous.comp_add_right (hφ : IsHausdorffContinuous φ) {B : Set E}
     (hB : IsCompact B) (hBc : Convex ℝ B) : IsHausdorffContinuous fun K ↦ φ (K + B) := by
   rcases B.eq_empty_or_nonempty with rfl | hBn
@@ -177,8 +187,9 @@ theorem IsHausdorffContinuous.comp_add_right (hφ : IsHausdorffContinuous φ) {B
     simpa only [Function.comp_def, ConvexBody.coe_add, ConvexBody.coe_mk] using
       hφ.continuous.comp (ConvexBody.lipschitzWith_add_right ⟨B, hBc, hB, hBn⟩).continuous
 
-/-- If `φ` is continuous on the convex bodies of `F` and `f : E →L[ℝ] F` is a continuous linear
-map, then `K ↦ φ (f '' K)` is continuous on the convex bodies of `E`. -/
+/-- If {lean}`φ` is continuous on the convex bodies of {lean}`F` and {lean}`f : E →L[ℝ] F` is a
+continuous linear map, then $`K \mapsto \varphi (f '' K)` is continuous on the convex bodies of
+{lean}`E`. -/
 theorem IsHausdorffContinuous.comp_image {φ : Set F → ℝ} (hφ : IsHausdorffContinuous φ)
     (f : E →L[ℝ] F) : IsHausdorffContinuous fun K : Set E ↦ φ (f '' K) := by
   rw [isHausdorffContinuous_def]

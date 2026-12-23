@@ -9,25 +9,31 @@ public import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
 public import Mathlib.MeasureTheory.Function.LpSpace.Basic
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 public import TauCeti.Analysis.Complex.Wirtinger.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `Lᵖ` maps through their Wirtinger parts
+# $`L^p` maps through their Wirtinger parts
 
-A real-linear map `ℂ → F` with Wirtinger parts `a` and `b` is
-`TauCeti.wirtingerPartsCLM a b = (v ↦ v • a + conj v • b)`. This file combines two maps
-`a b : α → F` on a measure space pointwise through `wirtingerPartsCLM` and records the
-measurability, `Lᵖ` membership, `Lᵖ` norm bounds and `Lᵖ` convergence of the result in terms of
-those of the parts.
+A real-linear map $`\mathbb{C} \to F` with Wirtinger parts $`a` and $`b` is
+{name}`TauCeti.wirtingerPartsCLM` $`a\ b`, the map $`v \mapsto v \cdot a + \bar{v} \cdot b`. This
+file combines two maps
+$`a b : \alpha \to F` on a measure space pointwise through {name}`TauCeti.wirtingerPartsCLM` and
+records the measurability, $`L^p` membership, $`L^p` norm bounds and $`L^p` convergence of the
+result in terms of those of the parts.
 
 ## Main results
 
-* `TauCeti.Wirtinger.jetL`, `TauCeti.Wirtinger.coe_jetL`, `TauCeti.Wirtinger.jetL_smul`:
-  a bounded value operator and the source field determine a global Wirtinger jet.
-* `MeasureTheory.MemLp.wirtingerPartsCLM`: `x ↦ wirtingerPartsCLM (a x) (b x)` is in `Lᵖ` when
-  `a` and `b` are.
-* `TauCeti.eLpNorm_wirtingerPartsCLM_le`: its `Lᵖ` norm is at most the sum of those of `a` and `b`.
-* `TauCeti.tendsto_eLpNorm_wirtingerPartsCLM_sub`: `Lᵖ` convergence of the parts gives `Lᵖ`
-  convergence of the combined maps.
+* {forward}`TauCeti.Wirtinger.jetL`, {forward}`TauCeti.Wirtinger.coe_jetL`,
+  {forward}`TauCeti.Wirtinger.jetL_smul`: a bounded value operator and the source field determine a
+  global Wirtinger jet.
+* {forward}`MeasureTheory.MemLp.wirtingerPartsCLM`: $`x \mapsto` {name}`TauCeti.wirtingerPartsCLM`
+  $`(a(x), b(x))` is in $`L^p` when $`a` and $`b` are.
+* {forward}`TauCeti.eLpNorm_wirtingerPartsCLM_le`: its $`L^p` norm is at most the sum of those of
+  $`a` and $`b`.
+* {forward}`TauCeti.tendsto_eLpNorm_wirtingerPartsCLM_sub`: $`L^p` convergence of the parts gives
+  $`L^p` convergence of the combined maps.
 -/
 
 public noncomputable section
@@ -39,8 +45,8 @@ namespace TauCeti
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
 
-/-- `x ↦ wirtingerPartsCLM (a x) (b x)` is almost everywhere strongly measurable when both parts
-are. -/
+/-- $`x \mapsto` {name}`TauCeti.wirtingerPartsCLM` $`(a(x), b(x))` is almost everywhere strongly
+measurable when both parts are. -/
 theorem _root_.MeasureTheory.AEStronglyMeasurable.wirtingerPartsCLM {α : Type*}
     [MeasurableSpace α] {μ : Measure α} {a b : α → F} (ha : AEStronglyMeasurable a μ)
     (hb : AEStronglyMeasurable b μ) :
@@ -48,7 +54,7 @@ theorem _root_.MeasureTheory.AEStronglyMeasurable.wirtingerPartsCLM {α : Type*}
   simpa only [wirtingerPartsL_apply] using
     wirtingerPartsL.continuous.comp_aestronglyMeasurable (ha.prodMk hb)
 
-/-- Pointwise combination of two `Lᵖ` maps through `wirtingerPartsCLM` stays in `Lᵖ`. -/
+/-- Pointwise combination of two $`L^p` maps through {name}`wirtingerPartsCLM` stays in $`L^p`. -/
 theorem _root_.MeasureTheory.MemLp.wirtingerPartsCLM {α : Type*} [MeasurableSpace α]
     {μ : Measure α} {p : ℝ≥0∞} {a b : α → F} (ha : MemLp a p μ) (hb : MemLp b p μ) :
     MemLp (fun x ↦ TauCeti.wirtingerPartsCLM (a x) (b x)) p μ :=
@@ -56,8 +62,8 @@ theorem _root_.MeasureTheory.MemLp.wirtingerPartsCLM {α : Type*} [MeasurableSpa
     (.of_forall fun x ↦
       (norm_wirtingerPartsCLM_le _ _).trans_eq (Real.norm_of_nonneg (by positivity)).symm)
 
-/-- The `Lᵖ` norm of a map built by `wirtingerPartsCLM` is at most the sum of the `Lᵖ` norms of
-its parts. -/
+/-- The $`L^p` norm of a map built by {name}`wirtingerPartsCLM` is at most the sum of the $`L^p`
+norms of its parts. -/
 theorem eLpNorm_wirtingerPartsCLM_le {α : Type*} [MeasurableSpace α] {μ : Measure α}
     {q : ℝ≥0∞} (hq : 1 ≤ q) {a b : α → F} (ha : AEStronglyMeasurable a μ)
     (hb : AEStronglyMeasurable b μ) :
@@ -68,8 +74,8 @@ theorem eLpNorm_wirtingerPartsCLM_le {α : Type*} [MeasurableSpace α] {μ : Mea
         refine (eLpNorm_add_le (f := fun x ↦ ‖a x‖) (g := fun x ↦ ‖b x‖) hq).trans_eq ?_
         rw [eLpNorm_norm _ ha, eLpNorm_norm _ hb]
 
-/-- The `Lᵖ` distance of two maps built by `wirtingerPartsCLM` is at most the sum of the `Lᵖ`
-distances of their parts. -/
+/-- The $`L^p` distance of two maps built by {name}`wirtingerPartsCLM` is at most the sum of the
+$`L^p` distances of their parts. -/
 theorem eLpNorm_wirtingerPartsCLM_sub_le {α : Type*} [MeasurableSpace α] {μ : Measure α}
     {q : ℝ≥0∞} (hq : 1 ≤ q) {a a' b b' : α → F} (ha : AEStronglyMeasurable (a - a') μ)
     (hb : AEStronglyMeasurable (b - b') μ) :
@@ -78,8 +84,9 @@ theorem eLpNorm_wirtingerPartsCLM_sub_le {α : Type*} [MeasurableSpace α] {μ :
   simp only [← wirtingerPartsCLM_sub]
   exact eLpNorm_wirtingerPartsCLM_le hq ha hb
 
-/-- If the parts `a' i`, `b' i` tend to `a`, `b` in `Lᵖ`, then the maps
-`wirtingerPartsCLM (a' i) (b' i)` tend to `wirtingerPartsCLM a b` in `Lᵖ`. -/
+/-- If the parts $`a'(i)`, $`b'(i)` tend to {lean}`a`, {lean}`b` in $`L^p`, then the maps
+{name}`wirtingerPartsCLM` applied pointwise to $`a'(i)` and $`b'(i)` tend to
+$`\operatorname{wirtingerPartsCLM}(a, b)` in $`L^p`. -/
 theorem tendsto_eLpNorm_wirtingerPartsCLM_sub {α ι : Type*} [MeasurableSpace α] {μ : Measure α}
     {q : ℝ≥0∞} (hq : 1 ≤ q) {l : Filter ι} {a b : α → F} {a' b' : ι → α → F}
     (ha : ∀ i, AEStronglyMeasurable (a' i - a) μ) (hb : ∀ i, AEStronglyMeasurable (b' i - b) μ)

@@ -13,44 +13,48 @@ import TauCeti.Analysis.Convex.EReal
 import TauCeti.Analysis.Convex.Separation
 import TauCeti.Data.EReal.BigOperators
 import TauCeti.Topology.Instances.EReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# A minimax theorem for concave–convex functions with values in `(-∞, ∞]`
+# A minimax theorem for concave–convex functions with values in $`(-\infty, \infty]`
 
-Let `D` be a convex subset of a real vector space and `K` a nonempty compact convex subset of an
-additive commutative monoid `W` with a real scalar action and a topology; no compatibility between
-the topology and the algebraic structure of `W` is needed. Let `f : V → W → EReal` be concave in
-its first variable on `D`,
-and convex and lower semicontinuous in its second variable on `K`, never taking the value `⊥`
-on `D × K`. Then the supremum over `D` and the minimum over `K` may be interchanged, and the
+Let $`D` be a convex subset of a real vector space and $`K` a nonempty compact convex subset of an
+additive commutative monoid $`W` with a real scalar action and a topology; no compatibility between
+the topology and the algebraic structure of $`W` is needed. Let
+$`f : V \to W \to \operatorname{EReal}` be concave in its first variable on $`D`, and convex and
+lower semicontinuous in its second variable on $`K`, never taking the value {lean}`(⊥ : EReal)` on
+$`D \times K`. Then the supremum over $`D` and the minimum over $`K` may be interchanged, and the
 minimum is attained:
-`∃ y ∈ K, ⨆ x ∈ D, f x y = ⨆ x ∈ D, ⨅ z ∈ K, f x z`.
+$`\exists y \in K,\ \sup_{x \in D} f(x, y) = \sup_{x \in D} \inf_{z \in K} f(x, z)`.
 
-No topology on `D` and no semicontinuity in the first variable is required, in contrast with
-Sion's theorem `Sion.exists_isSaddlePointOn`, and `f` may take the value `⊤`. Concavity and
-convexity are only required along segments with positive coefficients. Such minimax theorems
-select weights that work simultaneously for a whole family of operators, as in the factorization
-theorems of Maurey and Rubio de Francia.
+No topology on $`D` and no semicontinuity in the first variable is required, in contrast with Sion's
+theorem {name (scope := "Mathlib.Topology.Sion")}`Sion.exists_isSaddlePointOn`, and $`f` may take
+the value {lean}`(⊤ : EReal)`. Concavity and convexity are only required along segments with
+positive coefficients. Such minimax theorems select weights that work simultaneously for a whole
+family of operators, as in the factorization theorems of Maurey and Rubio de Francia.
 
 ## Main results
 
-* `TauCeti.Kneser.exists_iSup₂_eq_iSup₂_iInf₂`: a point of `K` at which the supremum over `D`
-  equals the supremum over `D` of the infima over `K`.
-* `TauCeti.Kneser.iInf₂_iSup₂_eq_iSup₂_iInf₂`: the minimax equality.
+* {forward}`TauCeti.Kneser.exists_iSup₂_eq_iSup₂_iInf₂`: a point of $`K` at which the supremum over
+  $`D` equals the supremum over $`D` of the infima over $`K`.
+* {forward}`TauCeti.Kneser.iInf₂_iSup₂_eq_iSup₂_iInf₂`: the minimax equality.
 
 ## Proof
 
-By compactness of `K` and lower semicontinuity it suffices to find, for finitely many points
-`x₁, …, xₙ ∈ D`, a common `y ∈ K` with `f xᵢ y ≤ α`, where `α` is the supremum of the infima,
-which we may assume to be finite. The real vectors lying above `(f xᵢ y)ᵢ` for some `y ∈ K` form
-a closed convex upper set `U ⊆ ℝⁿ`; closedness uses compactness of `K`. If the constant vector
-`α` were not in `U`, a separating functional with nonnegative coefficients, perturbed to have
-positive coefficients using lower bounds on `U` (`Convex.exists_pos_weights_of_isUpperSet`), would
-give a convex combination `x'` of the `xᵢ` with `⨅ z ∈ K, f x' z > α` by concavity, a contradiction.
+By compactness of $`K` and lower semicontinuity it suffices to find, for finitely many points
+$`x_1, \ldots, x_n \in D`, a common $`y \in K` with $`f x_i y \le \alpha`, where $`\alpha` is the
+supremum of the infima, which we may assume to be finite. The real vectors lying above
+$`(f x_i y)_i` for some $`y \in K` form a closed convex upper set $`U \subseteq \mathbb{R}^n`;
+closedness uses compactness of $`K`. If the constant vector $`\alpha` were not in $`U`, a separating
+functional with nonnegative coefficients, perturbed to have positive coefficients using lower bounds
+on $`U` ({name}`Convex.exists_pos_weights_of_isUpperSet`), would give a convex combination $`x'` of
+the $`x_i` with $`\inf_{z \in K} f(x', z) > \alpha` by concavity, a contradiction.
 
 ## References
 
-* H. Kneser, *Sur un théorème fondamental de la théorie des jeux*, C. R. Acad. Sci. Paris **234**
+* H. Kneser, _Sur un théorème fondamental de la théorie des jeux_, C. R. Acad. Sci. Paris *234*
   (1952), 2418–2420.
 * T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II.
   Probabilistic Methods and Operator Theory*, Springer, 2017, 8.2.9, pp. 187–188.
@@ -70,8 +74,8 @@ variable [TopologicalSpace W]
 
 variable {D : Set V} {K : Set W} {f : V → W → EReal}
 
-/-- The finite step: finitely many points of `D` have a common point of `K` at which all their
-values are at most any real upper bound `r` of the infima over `K`. -/
+/-- The finite step: finitely many points of {lean}`D` have a common point of {lean}`K` at which all
+their values are at most any real upper bound {lean}`r` of the infima over {lean}`K`. -/
 private theorem exists_forall_le_of_finite {ι : Type*} [Finite ι] (hk : K.Nonempty)
     (hdc : Convex ℝ D) (hkc : Convex ℝ K) (hc : IsCompact K)
     (hb : ∀ x ∈ D, ∀ y ∈ K, f x y ≠ ⊥) (hl : ∀ x ∈ D, LowerSemicontinuousOn (f x) K)
@@ -124,10 +128,11 @@ private theorem exists_forall_le_of_finite {ι : Type*} [Finite ι] (hk : K.None
     exact hcr
   exact absurd (EReal.coe_le_coe_iff.1 h₁) (not_le.2 h₂)
 
-/-- **Kneser's minimax theorem** for functions with values in `(-∞, ∞]`. Let `D` be a convex set,
-`K` a nonempty compact convex set and `f` concave along segments of `D` in its first variable,
-convex along segments of `K` and lower semicontinuous on `K` in its second variable, and never
-`⊥` on `D × K`. Then some `y ∈ K` attains `⨆ x ∈ D, f x y = ⨆ x ∈ D, ⨅ z ∈ K, f x z`. -/
+/-- *Kneser's minimax theorem* for functions with values in $`(-\infty, \infty]`. Let {lean}`D` be a
+convex set, {lean}`K` a nonempty compact convex set and {lean}`f` concave along segments of
+{lean}`D` in its first variable, convex along segments of {lean}`K` and lower semicontinuous on
+{lean}`K` in its second variable, and never {lean}`(⊥ : EReal)` on $`D \times K`. Then some
+$`y \in K` attains $`\sup_{x \in D} f(x, y) = \sup_{x \in D} \inf_{z \in K} f(x, z)`. -/
 theorem exists_iSup₂_eq_iSup₂_iInf₂ (hk : K.Nonempty) (hdc : Convex ℝ D) (hkc : Convex ℝ K)
     (hc : IsCompact K) (hb : ∀ x ∈ D, ∀ y ∈ K, f x y ≠ ⊥)
     (hl : ∀ x ∈ D, LowerSemicontinuousOn (f x) K)
@@ -163,8 +168,8 @@ theorem exists_iSup₂_eq_iSup₂_iInf₂ (hk : K.Nonempty) (hdc : Convex ℝ D)
       exact ⟨⟨y, hyK⟩, mem_univ _, mem_iInter₂.2 fun i hi ↦ hy ⟨i, hi⟩⟩
   exact ⟨y, y.prop, fun x hx ↦ mem_iInter.1 hy ⟨x, hx⟩⟩
 
-/-- **Kneser's minimax equality** for functions with values in `(-∞, ∞]`, under the hypotheses of
-`TauCeti.Kneser.exists_iSup₂_eq_iSup₂_iInf₂`. -/
+/-- *Kneser's minimax equality* for functions with values in $`(-\infty, \infty]`, under the
+hypotheses of {name}`TauCeti.Kneser.exists_iSup₂_eq_iSup₂_iInf₂`. -/
 theorem iInf₂_iSup₂_eq_iSup₂_iInf₂ (hk : K.Nonempty) (hdc : Convex ℝ D) (hkc : Convex ℝ K)
     (hc : IsCompact K) (hb : ∀ x ∈ D, ∀ y ∈ K, f x y ≠ ⊥)
     (hl : ∀ x ∈ D, LowerSemicontinuousOn (f x) K)

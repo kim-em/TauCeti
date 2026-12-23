@@ -14,45 +14,54 @@ import TauCeti.Analysis.Complex.Wirtinger.Regularity
 import TauCeti.Analysis.Distribution.TestFunction.LineDeriv
 import TauCeti.Analysis.Sobolev.Local.Coordinates
 import TauCeti.Analysis.Sobolev.Local.Locality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regularity for the divergence-form Laplace equation in the plane
 
-Write `z = s + i t` on `ℂ`. Let `V` be a finite-dimensional real normed space, `Ω ⊆ ℂ` open and
-`1 < r < ∞`. Suppose that `ξ : ℂ → V` is locally integrable on `Ω`, that `f, g : ℂ → V` are locally
-`Lʳ` on `Ω`, and that `Δξ = ∂ₛf + ∂ₜg` weakly on `Ω`:
+Write $`z = s + i t` on $`\mathbb{C}`. Let $`V` be a finite-dimensional real normed space,
+$`\Omega \subseteq \mathbb{C}` open and $`1 < r < \infty`. Suppose that $`\xi : \mathbb{C} \to V` is
+locally integrable on $`\Omega`, that $`f, g : \mathbb{C} \to V` are locally $`L^r` on $`\Omega`,
+and that $`\Delta \xi = \partial_s f + \partial_t g` weakly on $`\Omega`:
 
-`∫ Δφ • ξ = -∫ (∂ₛφ • f + ∂ₜφ • g)` for every real test function `φ` on `Ω`.
+$`\int \Delta\varphi \cdot \xi = -\int (\partial_s\varphi \cdot f + \partial_t\varphi \cdot g)` for
+every real test function $`\varphi` on $`\Omega`.
 
-Then `ξ` lies in `W^{1,r}_loc(Ω)` (`TauCeti.memWkpLoc_one_of_forall_integral_laplacian_smul_eq`).
-The gain is one full derivative over the data `f, g`, and no integrability of `ξ` beyond
-`L¹_loc` is assumed: the conclusion includes `ξ ∈ Lʳ_loc(Ω)`. This is the regularity statement
-through which a weak solution of a first-order real Cauchy–Riemann equation with rough
+Then $`\xi` lies in $`W^{1,r}_{\mathrm{loc}}(\Omega)`
+({forward}`TauCeti.memWkpLoc_one_of_forall_integral_laplacian_smul_eq`). The gain is one full
+derivative over the data $`f, g`, and no integrability of $`\xi` beyond $`L^1_{\mathrm{loc}}` is
+assumed: the conclusion includes $`\xi \in L^r_{\mathrm{loc}}(\Omega)`. This is the regularity
+statement through which a weak solution of a first-order real Cauchy–Riemann equation with rough
 coefficients is shown to be weakly differentiable.
 
 ## Main results
 
-* `TauCeti.memWkpLoc_one_of_forall_integral_laplacian_smul_eq`: a locally integrable weak solution
-  of `Δξ = ∂ₛf + ∂ₜg` with `f, g ∈ Lʳ_loc` lies in `W^{1,r}_loc`.
+* {forward}`TauCeti.memWkpLoc_one_of_forall_integral_laplacian_smul_eq`: a locally integrable weak
+  solution of $`\Delta \xi = \partial_s f + \partial_t g` with $`f, g \in L^r_{\mathrm{loc}}` lies
+  in $`W^{1,r}_{\mathrm{loc}}`.
 
 ## The argument
 
-The proof uses the Cauchy transform `T` and Weyl's lemma, not a general second-order theory.
-Coordinates in a basis reduce to `V = ℝ`. Near a point of `Ω`, take a cutoff `χ` equal to `1` on a
-disc `W` and supported in `Ω`, and put `ξ₀ = ½ Re T(χ (f + I g))`. Since `bar∂ (T h) = h`
-distributionally for compactly supported `Lʳ` data `h`, and `T h` is locally `Lʳ`, the interior
-regularity of `bar∂` puts `T h`, hence `ξ₀`, in `W^{1,r}_loc`. Since `Δ = 4 ∂ bar∂`, the
-distributional Laplacian of `T h` is `4 ∂ h`
-(`TauCeti.HasWeakConjWirtingerDerivOn.integral_laplacian_smul_eq`), and for real `f, g` one has
-`2 Re ∂(f + I g) = ∂ₛf + ∂ₜg` (`TauCeti.HasWeakConjWirtingerDerivOn.integral_laplacian_mul_re_eq`),
-so `Δξ₀ = ∂ₛf + ∂ₜg` weakly on `W`. Hence `ξ - ξ₀` is weakly harmonic on `W`, so it agrees almost
-everywhere with a harmonic, in particular smooth, function
-(`TauCeti.WeaklyHarmonicOn.exists_harmonicOnNhd_ae_eq`). Thus `ξ ∈ W^{1,r}` near every point of
-`Ω`, and local Sobolev membership glues (`TauCeti.memWkpLoc_iff_locally`).
+The proof uses the Cauchy transform $`T` and Weyl's lemma, not a general second-order theory.
+Coordinates in a basis reduce to $`V = \mathbb{R}`. Near a point of $`\Omega`, take a cutoff $`\chi`
+equal to $`1` on a disc $`W` and supported in $`\Omega`, and put
+$`\xi_0 = \tfrac{1}{2} \operatorname{Re} T(\chi (f + I g))`. Since $`\bar\partial (T h) = h`
+distributionally for compactly supported $`L^r` data $`h`, and $`T h` is locally $`L^r`, the
+interior regularity of $`\bar\partial` puts $`T h`, hence $`\xi_0`, in $`W^{1,r}_{\mathrm{loc}}`.
+Since $`\Delta = 4 \partial \bar\partial`, the distributional Laplacian of $`T h` is $`4 \partial h`
+({name}`TauCeti.HasWeakConjWirtingerDerivOn.integral_laplacian_smul_eq`), and for real $`f, g` one
+has $`2 \operatorname{Re} \partial(f + I g) = \partial_s f + \partial_t g`
+({name}`TauCeti.HasWeakConjWirtingerDerivOn.integral_laplacian_mul_re_eq`), so
+$`\Delta \xi_0 = \partial_s f + \partial_t g` weakly on $`W`. Hence $`\xi - \xi_0` is weakly
+harmonic on $`W`, so it agrees almost everywhere with a harmonic, in particular smooth, function
+({name}`TauCeti.WeaklyHarmonicOn.exists_harmonicOnNhd_ae_eq`). Thus $`\xi \in W^{1,r}` near every
+point of $`\Omega`, and local Sobolev membership glues ({name}`TauCeti.memWkpLoc_iff_locally`).
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.4 (the proof of Lemma B.4.6, which reduces the first-order equation to this
   divergence-form Laplace equation).
 -/
@@ -70,7 +79,8 @@ section Scalar
 
 variable {ξ f g : ℂ → ℝ}
 
-/-- The scalar case near a point: `ξ` is in `W^{1,r}` on a neighbourhood of every point of `Ω`. -/
+/-- The scalar case near a point: {lean}`ξ` is in $`W^{1,r}` on a neighbourhood of every point of
+{lean}`Ω`. -/
 private theorem exists_mem_nhdsWithin_memWkpLoc_one (hr : 1 < r) (hr_top : r ≠ ⊤)
     (hξ : LocallyIntegrableOn ξ Ω volume) (hf : MemLpLoc r Ω f) (hg : MemLpLoc r Ω g)
     (h : ∀ φ : 𝓓(Ω, ℝ), ∫ z, Δ (φ : ℂ → ℝ) z • ξ z =
@@ -156,8 +166,9 @@ private theorem exists_mem_nhdsWithin_memWkpLoc_one (hr : 1 < r) (hr_top : r ≠
 
 end Scalar
 
-/-- A continuous linear map `L` carries the weak identity `∫ Δφ • ξ = -∫ (∂ₛφ • f + ∂ₜφ • g)` for
-one test function `φ` to the same identity for `L ξ`, `L f`, `L g`. -/
+/-- A continuous linear map {lean}`L` carries the weak identity
+$`\int \Delta\varphi \cdot \xi = -\int (\partial_s\varphi \cdot f + \partial_t\varphi \cdot g)` for
+one test function {lean}`φ` to the same identity for $`L \xi`, $`L f`, $`L g`. -/
 theorem _root_.ContinuousLinearMap.integral_laplacian_smul_comp_eq_neg_integral_fderiv_smul_add
     {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [CompleteSpace V]
     [NormedAddCommGroup W] [NormedSpace ℝ W] {μ : Measure ℂ} (L : V →L[ℝ] W) {ξ f g : ℂ → V}
@@ -178,11 +189,12 @@ theorem _root_.ContinuousLinearMap.integral_laplacian_smul_comp_eq_neg_integral_
     simpa only [map_add, map_smul] using e
   · simp only [integral_of_not_completeSpace hW, neg_zero]
 
-/-- **Regularity for the divergence-form Laplace equation.** Let `V` be finite-dimensional and
-`1 < r < ∞`. If `ξ` is locally integrable on the open set `Ω`, `f` and `g` are locally `Lʳ` on
-`Ω`, and `Δξ = ∂ₛf + ∂ₜg` weakly on `Ω`, that is
-`∫ Δφ • ξ = -∫ (∂ₛφ • f + ∂ₜφ • g)` for every real test function `φ` on `Ω`,
-then `ξ ∈ W^{1,r}_loc(Ω)`. -/
+/-- *Regularity for the divergence-form Laplace equation.* Let {lean}`V` be finite-dimensional and
+$`1 < r < \infty`. If {lean}`ξ` is locally integrable on the open set {lean}`Ω`, {lean}`f` and
+{lean}`g` are locally $`L^r` on {lean}`Ω`, and $`\Delta \xi = \partial_s f + \partial_t g` weakly on
+{lean}`Ω`, that is
+$`\int \Delta\varphi \cdot \xi = -\int (\partial_s\varphi \cdot f + \partial_t\varphi \cdot g)` for
+every real test function $`\varphi` on {lean}`Ω`, then $`\xi \in W^{1,r}_{\mathrm{loc}}(\Omega)`. -/
 theorem memWkpLoc_one_of_forall_integral_laplacian_smul_eq {V : Type*} [NormedAddCommGroup V]
     [NormedSpace ℝ V] [FiniteDimensional ℝ V] {ξ f g : ℂ → V} (hr : 1 < r) (hr_top : r ≠ ⊤)
     (hξ : LocallyIntegrableOn ξ Ω volume) (hf : MemLpLoc r Ω f) (hg : MemLpLoc r Ω g)

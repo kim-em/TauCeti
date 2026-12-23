@@ -16,6 +16,8 @@ import Mathlib.Analysis.Convex.PathConnected
 import Mathlib.Analysis.Normed.Affine.Convex
 import Mathlib.Topology.Order.IntermediateValue
 
+set_option doc.verso true
+
 /-!
 # Lipschitz estimates on convex sets
 
@@ -40,7 +42,7 @@ require a Lipschitz estimate between every pair in that neighbourhood.
 
 ## References
 
-* J. Munkres, *Elementary Differential Topology*, Chapter II, Section 9, for the use of
+* J. Munkres, _Elementary Differential Topology_, Chapter II, Section 9, for the use of
   piecewise derivative estimates in secant approximation.
 -/
 
@@ -178,9 +180,9 @@ section DerivativeBound
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {ι : Type*} [Finite ι] {K : ℝ≥0}
 
-/-- If a map is `K`-Lipschitz on each member of a finite closed cover, its Fréchet derivative has
-norm at most `K` at every interior point of their union. At a point where the map is not
-differentiable the derivative is `0`, so no differentiability is assumed. -/
+/-- If a map is {lean}`K`-Lipschitz on each member of a finite closed cover, its Fréchet derivative
+has norm at most {lean}`K` at every interior point of their union. At a point where the map is not
+differentiable the derivative is $`0`, so no differentiability is assumed. -/
 theorem norm_fderiv_le_of_finite_closed_cover {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {f : E → F} (C : ι → Set E) (hC : ∀ i, IsClosed (C i))
     (hf : ∀ i, LipschitzOnWith K f (C i)) {x : E} (hx : x ∈ interior (⋃ i, C i)) :

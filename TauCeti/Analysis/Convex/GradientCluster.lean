@@ -12,58 +12,69 @@ public import TauCeti.Topology.ClusterSet
 import Mathlib.Analysis.LocallyConvex.Separation
 import TauCeti.Analysis.Convex.Caratheodory
 import TauCeti.MeasureTheory.Measure.OpenPos
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subdifferentials as convex hulls of gradient cluster sets
 
-Let `E` be a finite-dimensional real inner product space and let `f : E → EReal` be convex
-(convex real epigraph, never `⊥`), with `D` the interior of its effective domain `{x | f x ≠ ⊤}`
-and real representative `F x = (f x).toReal`. At every `x ∈ D`, the subdifferential of `f` for the
-inner product is recovered from the nearby gradients of `F`: for any set `S` whose closure is a
-neighbourhood of `x` and along which `F` is differentiable near `x`,
+Let $`E` be a finite-dimensional real inner product space and let $`f : E \to {}`{name}`EReal` be
+convex (convex real epigraph, never {lean}`(⊥ : EReal)`), with $`D` the interior of its effective
+domain $`\{x \mid f(x) \ne \top\}` and real representative $`F(x) = \operatorname{toReal}(f(x))`. At
+every $`x \in D`, the subdifferential of $`f` for the inner product is recovered from the nearby
+gradients of $`F`: for any set $`S` whose closure is a neighbourhood of $`x` and along which $`F` is
+differentiable near $`x`,
 
-  `∂f(x) = convexHull ℝ (clusterSetOn (∇ F) S x)`
+  $`\partial f(x) = \operatorname{convexHull}(\mathbb{R}, \operatorname{clusterSetOn}(\nabla F, S, x))`
 
-(`TauCeti.subdifferential_eq_convexHull_clusterSetOn`; Rockafellar, *Convex Analysis*, Theorem
-25.6). Taking `S` to be the set of all differentiability points of `F`, which is dense in `D` by
-Rademacher's theorem, removes `S` from the hypotheses
-(`TauCeti.subdifferential_eq_convexHull_clusterSetOn_differentiableAt`).
+({forward}`TauCeti.subdifferential_eq_convexHull_clusterSetOn`; Rockafellar, _Convex Analysis_,
+Theorem 25.6). Taking $`S` to be the set of all differentiability points of $`F`, which is dense in
+$`D` by Rademacher's theorem, removes $`S` from the hypotheses
+({forward}`TauCeti.subdifferential_eq_convexHull_clusterSetOn_differentiableAt`).
 
-The forward inclusion `convexHull ℝ (clusterSetOn (∇ F) S x) ⊆ ∂f(x)` comes from convexity of
-`∂f(x)` and closedness of the subdifferential graph over a closed ball around `x` in `D`, since
-`∇ F z ∈ ∂f(z)` at points of differentiability. For the reverse inclusion, local boundedness of
-subgradients makes the cluster set `C = clusterSetOn (∇ F) S x` compact, so `convexHull ℝ C` is
-compact by Carathéodory's theorem (`IsCompact.convexHull`) and hence closed, while `∇ F` tends to
-`𝓝ˢ C` along `𝓝[S] x`. A subgradient `y₀ ∈ ∂f(x)` outside `convexHull ℝ C` is strictly separated
-from it by some inner-product functional `⟪v, ·⟫`, so `⟪v, ∇ F z⟫ < α < ⟪v, y₀⟫` for `z ∈ S` near
-`x`; stepping from `x` in the direction `v` and perturbing into the locally dense set `S` violates
-monotonicity `⟪z - x, y₀ - ∇ F z⟫ ≤ 0` of `∂f`.
+The forward inclusion
+$`\operatorname{convexHull}(\mathbb{R}, \operatorname{clusterSetOn}(\nabla F, S, x)) \subseteq \partial f(x)`
+comes from convexity of $`\partial f(x)` and closedness of the subdifferential graph over a closed
+ball around $`x` in $`D`, since $`\nabla F z \in \partial f(z)` at points of differentiability. For
+the reverse inclusion, local boundedness of subgradients makes the cluster set
+$`C = \operatorname{clusterSetOn}(\nabla F, S, x)` compact, so
+$`\operatorname{convexHull}(\mathbb{R}, C)` is compact by Carathéodory's theorem
+({name}`IsCompact.convexHull`) and hence closed, while $`\nabla F` tends to $`\mathcal{N}^s C` along
+$`\mathcal{N}[S] x`. A subgradient $`y_0 \in \partial f(x)` outside
+$`\operatorname{convexHull}(\mathbb{R}, C)` is strictly separated from it by some inner-product
+functional $`\langle v, \cdot \rangle`, so
+$`\langle v, \nabla F(z) \rangle < \alpha < \langle v, y_0 \rangle` for $`z \in S` near $`x`;
+stepping from $`x` in the direction $`v` and perturbing into the locally dense set $`S` violates
+monotonicity $`\langle z - x, y_0 - \nabla F(z) \rangle \le 0` of $`\partial f`.
 
-As a measure-theoretic consequence, if `U` is open, `f` is finite almost everywhere on `U` for an
-additive Haar measure `ρ`, and `∇ F z ∈ Y` for `ρ`-almost every `z ∈ U`, then `U ⊆ D` and every
-subgradient of `f` on `U` lies in `closedConvexHull ℝ Y`
-(`TauCeti.subgradientImage_subset_closedConvexHull_of_ae_mem`), hence in `closure Y` when `Y` is
-convex (`TauCeti.subgradientImage_subset_closure_of_convex_of_ae_mem`).
+As a measure-theoretic consequence, if $`U` is open, $`f` is finite almost everywhere on $`U` for an
+additive Haar measure $`\rho`, and $`\nabla F z \in Y` for $`\rho`-almost every $`z \in U`, then
+$`U \subseteq D` and every subgradient of $`f` on $`U` lies in
+$`\operatorname{closedConvexHull}(\mathbb{R}, Y)`
+({forward}`TauCeti.subgradientImage_subset_closedConvexHull_of_ae_mem`), hence in
+$`\operatorname{closure}(Y)` when $`Y` is convex
+({forward}`TauCeti.subgradientImage_subset_closure_of_convex_of_ae_mem`).
 
 ## Main statements
 
-* `TauCeti.tendsto_gradient_toReal_nhdsSet_clusterSetOn` — along `𝓝[S] x`, the gradient tends to
-  the neighbourhood filter of its cluster set;
-* `TauCeti.isCompact_clusterSetOn_gradient_toReal` and
-  `TauCeti.clusterSetOn_gradient_toReal_nonempty` — the gradient cluster set at `x ∈ D` is compact,
-  and nonempty when `x ∈ closure S`;
-* `TauCeti.clusterSetOn_gradient_toReal_subset_subdifferential` — every gradient cluster value at
-  `x ∈ D` is a subgradient of `f` at `x`;
-* `TauCeti.subdifferential_eq_convexHull_clusterSetOn` and
-  `TauCeti.subdifferential_eq_convexHull_clusterSetOn_differentiableAt` — **Rockafellar's Theorem
-  25.6**: `∂f(x)` is the convex hull of the gradient cluster set at `x`;
-* `TauCeti.subgradientImage_subset_closedConvexHull_of_ae_mem` and
-  `TauCeti.subgradientImage_subset_closure_of_convex_of_ae_mem` — almost-everywhere gradient bounds
-  on an open set control the full subgradient image on that set.
+* {forward}`TauCeti.tendsto_gradient_toReal_nhdsSet_clusterSetOn` — along $`\mathcal{N}[S] x`, the
+  gradient tends to the neighbourhood filter of its cluster set;
+* {forward}`TauCeti.isCompact_clusterSetOn_gradient_toReal` and
+  {forward}`TauCeti.clusterSetOn_gradient_toReal_nonempty` — the gradient cluster set at $`x \in D`
+  is compact, and nonempty when $`x \in \operatorname{closure}(S)`;
+* {forward}`TauCeti.clusterSetOn_gradient_toReal_subset_subdifferential` — every gradient cluster
+  value at $`x \in D` is a subgradient of $`f` at $`x`;
+* {forward}`TauCeti.subdifferential_eq_convexHull_clusterSetOn` and
+  {forward}`TauCeti.subdifferential_eq_convexHull_clusterSetOn_differentiableAt` — *Rockafellar's
+  Theorem 25.6*: $`\partial f(x)` is the convex hull of the gradient cluster set at $`x`;
+* {forward}`TauCeti.subgradientImage_subset_closedConvexHull_of_ae_mem` and
+  {forward}`TauCeti.subgradientImage_subset_closure_of_convex_of_ae_mem` — almost-everywhere
+  gradient bounds on an open set control the full subgradient image on that set.
 
 ## References
 
-* R. T. Rockafellar, *Convex Analysis*, Princeton Mathematical Series 28, 1970, Theorem 25.6.
+* R. T. Rockafellar, _Convex Analysis_, Princeton Mathematical Series 28, 1970, Theorem 25.6.
 * G. De Philippis and A. Figalli, *The Monge–Ampère equation and its link to optimal
   transportation*, Bull. Amer. Math. Soc. (N.S.) 51 (2014), 527–580, Step 2 of the proof of
   Theorem 3.3.
@@ -81,9 +92,9 @@ section ClusterSet
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {f : E → EReal} {S : Set E} {x : E}
 
-/-- Near an interior point `x` of the effective domain of a convex `f : E → EReal`, on an approach
-set `S` where the real representative is eventually differentiable, the gradient is eventually
-subdifferential-valued and uniformly bounded in norm. -/
+/-- Near an interior point {lean}`x` of the effective domain of a convex {lean}`f : E → EReal`, on
+an approach set {lean}`S` where the real representative is eventually differentiable, the gradient
+is eventually subdifferential-valued and uniformly bounded in norm. -/
 private lemma eventually_gradient_mem_subdifferential_and_closedBall
     (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2}) (hbot : ∀ x, f x ≠ ⊥)
     (hx : x ∈ interior {x' | f x' ≠ ⊤})
@@ -100,9 +111,9 @@ private lemma eventually_gradient_mem_subdifferential_and_closedBall
   have hsub := gradient_toReal_mem_subdifferential hf hbot (interior_subset (hrD hzr)) hdz
   exact ⟨hzr, hsub, mem_closedBall_zero_iff.2 ((hR z hzr _ hsub).trans (le_max_left R 0))⟩
 
-/-- Along any set `S` on which the real representative of a convex `f : E → EReal` is eventually
-differentiable near `x ∈ interior {x' | f x' ≠ ⊤}`, the gradient tends to the neighbourhood filter
-of its cluster set at `x`. -/
+/-- Along any set {lean}`S` on which the real representative of a convex {lean}`f : E → EReal` is
+eventually differentiable near {lean}`x ∈ interior {x' | f x' ≠ ⊤}`, the gradient tends to the
+neighbourhood filter of its cluster set at {lean}`x`. -/
 theorem tendsto_gradient_toReal_nhdsSet_clusterSetOn
     (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2}) (hbot : ∀ x, f x ≠ ⊥)
     (hx : x ∈ interior {x' | f x' ≠ ⊤})
@@ -114,8 +125,9 @@ theorem tendsto_gradient_toReal_nhdsSet_clusterSetOn
   exact (isCompact_closedBall (0 : E) R).tendsto_nhdsSet_of_mapClusterPt
     (hev.mono fun _ hz => hz.2.2) fun _ _ hy => mem_clusterSetOn_iff.2 hy
 
-/-- The cluster set of the gradient of a convex `f : E → EReal` at `x ∈ interior {x' | f x' ≠ ⊤}`,
-along a set `S` where the real representative is eventually differentiable near `x`, is compact. -/
+/-- The cluster set of the gradient of a convex {lean}`f : E → EReal` at
+$`x \in \operatorname{interior}\{x' \mid f(x') \ne \top\}`, along a set {lean}`S` where the real
+representative is eventually differentiable near {lean}`x`, is compact. -/
 theorem isCompact_clusterSetOn_gradient_toReal
     (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2}) (hbot : ∀ x, f x ≠ ⊥)
     (hx : x ∈ interior {x' | f x' ≠ ⊤})
@@ -128,9 +140,9 @@ theorem isCompact_clusterSetOn_gradient_toReal
   exact isCompact_clusterSetOn (isCompact_closedBall (0 : E) R) fun z hz =>
     (hSV ⟨hz.2, hz.1⟩).2.2
 
-/-- At an adherent point `x ∈ closure S` inside `interior {x' | f x' ≠ ⊤}`, the gradient cluster
-set of a convex `f : E → EReal` along `S` is nonempty whenever the real representative is
-eventually differentiable along `𝓝[S] x`. -/
+/-- At an adherent point {lean}`x ∈ closure S` inside {lean}`interior {x' | f x' ≠ ⊤}`, the gradient
+cluster set of a convex {lean}`f : E → EReal` along {lean}`S` is nonempty whenever the real
+representative is eventually differentiable along $`\mathcal{N}[S] x`. -/
 theorem clusterSetOn_gradient_toReal_nonempty
     (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2}) (hbot : ∀ x, f x ≠ ⊥)
     (hx : x ∈ interior {x' | f x' ≠ ⊤}) (hxS : x ∈ closure S)
@@ -147,9 +159,9 @@ theorem clusterSetOn_gradient_toReal_nonempty
   exact clusterSetOn_nonempty (isCompact_closedBall (0 : E) R)
     (fun z hz => (hSV ⟨hz.2, hz.1⟩).2.2) hcl
 
-/-- Every cluster value of the gradient of a convex `f : E → EReal` at
-`x ∈ interior {x' | f x' ≠ ⊤}`, along a set `S` where the real representative is eventually
-differentiable near `x`, belongs to the subdifferential `∂f(x)`. -/
+/-- Every cluster value of the gradient of a convex {lean}`f : E → EReal` at
+{lean}`x ∈ interior {x' | f x' ≠ ⊤}`, along a set {lean}`S` where the real representative is
+eventually differentiable near {lean}`x`, belongs to the subdifferential $`\partial f(x)`. -/
 theorem clusterSetOn_gradient_toReal_subset_subdifferential
     (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2}) (hbot : ∀ x, f x ≠ ⊥)
     (hx : x ∈ interior {x' | f x' ≠ ⊤})
@@ -170,9 +182,10 @@ theorem clusterSetOn_gradient_toReal_subset_subdifferential
   exact (hcl.mem_of_mapClusterPt hcp (hev.mono fun z hz => ⟨hz.1, hz.2.1⟩)).2
 
 omit [FiniteDimensional ℝ E] in
-/-- If `y₀ ∈ ∂f(x)` while `⟪v, G z⟫ < α < ⟪v, y₀⟫` and `‖G z‖ ≤ R` on `S ∩ U` for a neighbourhood
-`U` of `x` with `closure S ∈ 𝓝 x`, stepping from `x` along `v` into `S` contradicts monotonicity
-of `∂f`. -/
+/-- If $`y_0 \in \partial f(x)` while $`\langle v, G(z) \rangle < \alpha < \langle v, y_0 \rangle`
+and $`\|G z\| \le R` on $`S \cap U` for a neighbourhood $`U` of {lean}`x` with
+{lean}`closure S ∈ 𝓝 x`, stepping from {lean}`x` along {lean}`v` into {lean}`S` contradicts
+monotonicity of $`\partial f`. -/
 private lemma false_of_mem_subdifferential_of_eventually_inner_lt
     {G : E → E} {y₀ v : E} {α R : ℝ} (hR : 0 ≤ R) (hS : closure S ∈ 𝓝 x)
     (hy₀ : y₀ ∈ subdifferential (innerₗ E) f x) (hα : α < ⟪v, y₀⟫)
@@ -221,11 +234,12 @@ private lemma false_of_mem_subdifferential_of_eventually_inner_lt
     mul_le_mul_of_nonneg_left (by linarith) ht.le
   linarith [(abs_lt.1 herr).1, hdecomp, hgt, hmono]
 
-/-- **Rockafellar's Theorem 25.6.** Let `f : E → EReal` be convex and never `⊥` on a
-finite-dimensional real inner product space, let `x` lie in the interior of its effective domain,
-and let `S` be a set with `closure S ∈ 𝓝 x` along which the real representative of `f` is
-eventually differentiable near `x`. Then the subdifferential of `f` at `x` is the convex hull of
-the cluster set of `∇ (fun x' => (f x').toReal)` along `S` at `x`. -/
+/-- *Rockafellar's Theorem 25.6.* Let {lean}`f : E → EReal` be convex and never {lean}`(⊥ : EReal)`
+on a finite-dimensional real inner product space, let {lean}`x` lie in the interior of its effective
+domain, and let {lean}`S` be a set with {lean}`closure S ∈ 𝓝 x` along which the real representative
+of {lean}`f` is eventually differentiable near {lean}`x`. Then the subdifferential of {lean}`f` at
+{lean}`x` is the convex hull of the cluster set of {lean}`∇ (fun x' => (f x').toReal)` along
+{lean}`S` at {lean}`x`. -/
 theorem subdifferential_eq_convexHull_clusterSetOn
     (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2}) (hbot : ∀ x, f x ≠ ⊥)
     (hx : x ∈ interior {x' | f x' ≠ ⊤}) (hS : closure S ∈ 𝓝 x)
@@ -257,11 +271,11 @@ theorem subdifferential_eq_convexHull_clusterSetOn
   filter_upwards [hev, hGH] with z hz hzα
   exact ⟨hz.2.1, mem_closedBall_zero_iff.1 hz.2.2, hzα⟩
 
-/-- **Rockafellar's Theorem 25.6 (differentiability-locus form).** At every interior point `x` of
-the effective domain of a convex `f : E → EReal`, never `⊥`, on a finite-dimensional real inner
-product space, the subdifferential `∂f(x)` is the convex hull of the cluster set of
-`∇ (fun x' => (f x').toReal)` at `x` along the set of points where the real representative is
-differentiable. -/
+/-- *Rockafellar's Theorem 25.6 (differentiability-locus form).* At every interior point {lean}`x`
+of the effective domain of a convex {lean}`f : E → EReal`, never {lean}`(⊥ : EReal)`, on a
+finite-dimensional real inner product space, the subdifferential $`\partial f(x)` is the convex hull
+of the cluster set of {lean}`∇ (fun x' => (f x').toReal)` at {lean}`x` along the set of points where
+the real representative is differentiable. -/
 theorem subdifferential_eq_convexHull_clusterSetOn_differentiableAt
     (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2}) (hbot : ∀ x, f x ≠ ⊥)
     (hx : x ∈ interior {x' | f x' ≠ ⊤}) :
@@ -285,12 +299,14 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E] {ρ : Measure E} [ρ.IsAddHaarMeasure]
   {f : E → EReal} {U Y : Set E}
 
-/-- **Almost-everywhere gradient bounds on an open set control the subgradient image.** Let
-`f : E → EReal` be convex and never `⊥` on a finite-dimensional real inner product space with an
-additive Haar measure `ρ`, and let `U` be an open set on which `f` is finite `ρ`-almost everywhere
-and `∇ (fun x' => (f x').toReal) z ∈ Y` for `ρ`-almost every `z ∈ U`. Then `U` lies in the
-interior of the effective domain of `f`, and `∂f(U) ⊆ closedConvexHull ℝ Y`. Neither `U` nor `Y`
-need be convex or bounded, and `Y` need not be measurable. -/
+/-- *Almost-everywhere gradient bounds on an open set control the subgradient image.* Let
+{lean}`f : E → EReal` be convex and never {lean}`(⊥ : EReal)` on a finite-dimensional real inner
+product space with an additive Haar measure {lean}`ρ`, and let {lean}`U` be an open set on which
+{lean}`f` is finite {lean}`ρ`-almost everywhere and {lean}`(∇ (fun x' => (f x').toReal) : E → E)`
+lies in $`Y` at $`z` for {lean}`ρ`-almost every $`z \in U`. Then {lean}`U` lies in the interior of
+the effective domain of {lean}`f`, and
+$`\partial f(U) \subseteq \operatorname{closedConvexHull}(\mathbb{R}, Y)`. Neither {lean}`U` nor
+{lean}`Y` need be convex or bounded, and {lean}`Y` need not be measurable. -/
 theorem subgradientImage_subset_closedConvexHull_of_ae_mem
     (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2}) (hbot : ∀ x, f x ≠ ⊥) (hU : IsOpen U)
     (hdom : ∀ᵐ z ∂ρ, z ∈ U → f z ≠ ⊤)
@@ -315,9 +331,10 @@ theorem subgradientImage_subset_closedConvexHull_of_ae_mem
     (closure_mono (image_subset_iff.2 fun z (hz : z ∈ S) => hz.2.2)).trans
       closure_subset_closedConvexHull) convex_closedConvexHull hyx
 
-/-- **Subgradient image in a convex target.** Under the hypotheses of
-`TauCeti.subgradientImage_subset_closedConvexHull_of_ae_mem`, if `Y` is convex then `U` lies in the
-interior of the effective domain of `f` and `∂f(U) ⊆ closure Y`. -/
+/-- *Subgradient image in a convex target.* Under the hypotheses of
+{name}`TauCeti.subgradientImage_subset_closedConvexHull_of_ae_mem`, if {lean}`Y` is convex then
+{lean}`U` lies in the interior of the effective domain of {lean}`f` and
+$`\partial f(U) \subseteq \operatorname{closure}(Y)`. -/
 theorem subgradientImage_subset_closure_of_convex_of_ae_mem
     (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2}) (hbot : ∀ x, f x ≠ ⊥) (hU : IsOpen U)
     (hY : Convex ℝ Y) (hdom : ∀ᵐ z ∂ρ, z ∈ U → f z ≠ ⊤)

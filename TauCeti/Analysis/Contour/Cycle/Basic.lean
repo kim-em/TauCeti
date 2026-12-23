@@ -10,30 +10,34 @@ public import TauCeti.Analysis.Contour.Winding.Number.Basic
 import TauCeti.Analysis.Contour.Curve.Integrability
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cycles of absolutely continuous curves
 
-A contour cycle is a finite formal `ℤ`-linear combination of closed absolutely continuous curves.
-This file packages that definition as the free abelian group on parametrized closed curves and
-extends the contour integral and winding number additively from curves to cycles.
+A contour cycle is a finite formal $`\mathbb{Z}`-linear combination of closed absolutely continuous
+curves. This file packages that definition as the free abelian group on parametrized closed curves
+and extends the contour integral and winding number additively from curves to cycles.
 
-Individual curves remain functions on real intervals, as elsewhere in the contour library. The
-small `AbsolutelyContinuousClosedCurve` bundle exists only because `FreeAddCommGroup` needs a type
-of generators; it records exactly an interval-restricted function, its oriented parameter interval,
-its regularity, and its closedness. Its canonical extension to `ℝ` lets existing raw-function
-contour results apply directly. In particular, it does not introduce a second notion of contour
-integral.
+Individual curves remain functions on real intervals, as elsewhere in the contour library. The small
+{forward (full := TauCeti.Contour.AbsolutelyContinuousClosedCurve)}`AbsolutelyContinuousClosedCurve`
+bundle exists only because {name}`FreeAddCommGroup` needs a type of generators; it records exactly
+an interval-restricted function, its oriented parameter interval, its regularity, and its
+closedness. Its canonical extension to $`\mathbb{R}` lets existing raw-function contour results
+apply directly. In particular, it does not introduce a second notion of contour integral.
 
-Absolute continuity is the regularity under which the contour integrand `t ↦ γ' t • f (γ t)` of a
-continuous `f` is interval-integrable: the derivative exists almost everywhere and is
-interval-integrable. For `f` with values in a complete space, its integral is the contour integral
-`∫ t in a..b, γ' t • f (γ t)`; for an incomplete codomain the Bochner integral is the junk value
-`0`. Every piecewise-`C¹` curve is absolutely continuous
-(`TauCeti.IsPiecewiseC1On.absolutelyContinuousOnInterval`), so the closed piecewise-`C¹` curves —
-circles, polygons, sector boundaries — are generators. Statements that need more of a generator,
-such as the principal-value theorems for immersed curves, ask for it as a hypothesis on the
-support of the cycle.
+Absolute continuity is the regularity under which the contour integrand
+$`t \mapsto \gamma'(t) \cdot f(\gamma(t))` of a continuous $`f` is interval-integrable: the
+derivative exists almost everywhere and is interval-integrable. For $`f` with values in a complete
+space, its integral is the contour integral $`\int_a^b \gamma'(t) \cdot f(\gamma(t))\,dt`; for an
+incomplete codomain the Bochner integral is the junk value $`0`. Every piecewise-$`C^1` curve is
+absolutely continuous
+({name (scope := "TauCeti.Analysis.Calculus.ContDiff.PiecewiseC1On.AbsolutelyContinuous")}`TauCeti.IsPiecewiseC1On.absolutelyContinuousOnInterval`),
+so the closed piecewise-$`C^1` curves — circles, polygons, sector boundaries — are generators.
+Statements that need more of a generator, such as the principal-value theorems for immersed curves,
+ask for it as a hypothesis on the support of the cycle.
 
 The geometric trace of a cycle is the union of the images of the generators with nonzero
 coefficient. Thus cancellation removes a curve from the trace, just as it removes that curve's
@@ -41,32 +45,33 @@ contribution to every additive invariant.
 
 ## Main definitions
 
-* `TauCeti.Contour.AbsolutelyContinuousClosedCurve` — a closed absolutely continuous parametrized
-  curve.
-* `TauCeti.Contour.Cycle` — the free abelian group on such curves.
-* `TauCeti.Contour.Cycle.trace` — the geometric trace of a cycle.
-* `TauCeti.Contour.Cycle.integral` — the additive extension of the contour integral.
-* `TauCeti.Contour.Cycle.integral_of_not_completeSpace`: in an incomplete codomain every integral
-  over a cycle is `0`.
-* `TauCeti.Contour.Cycle.integral_comp_comm`: continuous linear maps commute with the integral
-  of a vector-valued function over a cycle, when its contour integrand is integrable.
-* `TauCeti.Contour.Cycle.integral_congr`, `TauCeti.Contour.Cycle.integral_add`,
-  `TauCeti.Contour.Cycle.integral_sub`, `TauCeti.Contour.Cycle.integral_finsetSum`,
-  `TauCeti.Contour.Cycle.integral_smul`: the integral depends only on the integrand on the trace,
-  and is linear in integrands continuous there.
-* `TauCeti.Contour.Cycle.integral_smul_const`: the integral of a scalar function times a constant
-  vector.
-* `TauCeti.Contour.Cycle.norm_integral_le_of_norm_le_const`: a bound for the integrand on the
-  trace, times the length of the cycle, bounds the integral.
-* `TauCeti.Contour.Cycle.windingNumber` — the additive extension of the winding number.
-* `TauCeti.Contour.Cycle.IsIn` and `TauCeti.Contour.Cycle.IsNullHomologous` — the cycle-level
-  domain and null-homology predicates.
+* {forward}`TauCeti.Contour.AbsolutelyContinuousClosedCurve` — a closed absolutely continuous
+  parametrized curve.
+* {forward}`TauCeti.Contour.Cycle` — the free abelian group on such curves.
+* {forward}`TauCeti.Contour.Cycle.trace` — the geometric trace of a cycle.
+* {forward}`TauCeti.Contour.Cycle.integral` — the additive extension of the contour integral.
+* {forward}`TauCeti.Contour.Cycle.integral_of_not_completeSpace`: in an incomplete codomain every
+  integral over a cycle is $`0`.
+* {forward}`TauCeti.Contour.Cycle.integral_comp_comm`: continuous linear maps commute with the
+  integral of a vector-valued function over a cycle, when its contour integrand is integrable.
+* {forward}`TauCeti.Contour.Cycle.integral_congr`, {forward}`TauCeti.Contour.Cycle.integral_add`,
+  {forward}`TauCeti.Contour.Cycle.integral_sub`,
+  {forward}`TauCeti.Contour.Cycle.integral_finsetSum`,
+  {forward}`TauCeti.Contour.Cycle.integral_smul`: the integral depends only on the integrand on the
+  trace, and is linear in integrands continuous there.
+* {forward}`TauCeti.Contour.Cycle.integral_smul_const`: the integral of a scalar function times a
+  constant vector.
+* {forward}`TauCeti.Contour.Cycle.norm_integral_le_of_norm_le_const`: a bound for the integrand on
+  the trace, times the length of the cycle, bounds the integral.
+* {forward}`TauCeti.Contour.Cycle.windingNumber` — the additive extension of the winding number.
+* {forward}`TauCeti.Contour.Cycle.IsIn` and {forward}`TauCeti.Contour.Cycle.IsNullHomologous` — the
+  cycle-level domain and null-homology predicates.
 
 ## References
 
 * N. Hungerbühler and M. Wasem, *Non-integer valued winding numbers and a generalized Residue
   Theorem*, Definition 2.1 and Theorem 3.3.
-* L. Ahlfors, *Complex Analysis*, Chapter 4.
+* L. Ahlfors, _Complex Analysis_, Chapter 4.
 -/
 
 public section
@@ -98,7 +103,7 @@ structure AbsolutelyContinuousClosedCurve where
 
 namespace AbsolutelyContinuousClosedCurve
 
-/-- A closed curve coerces to the canonical extension of its parametrization to `ℝ`. -/
+/-- A closed curve coerces to the canonical extension of its parametrization to $`\mathbb{R}`. -/
 instance : CoeFun AbsolutelyContinuousClosedCurve fun _ ↦ ℝ → ℂ :=
   ⟨fun γ ↦ Function.extend Subtype.val γ.toFun 0⟩
 
@@ -106,13 +111,13 @@ instance : CoeFun AbsolutelyContinuousClosedCurve fun _ ↦ ℝ → ℂ :=
 theorem coe_apply (γ : AbsolutelyContinuousClosedCurve) (t : uIcc γ.a γ.b) : γ t = γ.toFun t :=
   Subtype.val_injective.extend_apply γ.toFun 0 t
 
-/-- Outside its parameter interval `uIcc γ.a γ.b`, the canonical extension of a bundled closed curve
-to `ℝ` vanishes. -/
+/-- Outside its parameter interval {lean}`uIcc γ.a γ.b`, the canonical extension of a bundled closed
+curve to $`\mathbb{R}` vanishes. -/
 theorem coe_apply_of_notMem (γ : AbsolutelyContinuousClosedCurve) {t : ℝ}
     (ht : t ∉ uIcc γ.a γ.b) : γ t = 0 :=
   Function.extend_apply' _ _ _ fun ⟨s, hs⟩ ↦ ht (hs ▸ s.property)
 
-/-- **Extensionality.** Two bundled curves are equal when they have the same endpoints and agree on
+/-- *Extensionality.* Two bundled curves are equal when they have the same endpoints and agree on
 the parameter interval. -/
 @[ext (iff := false)]
 theorem ext {γ δ : AbsolutelyContinuousClosedCurve} (ha : γ.a = δ.a) (hb : γ.b = δ.b)
@@ -164,7 +169,7 @@ theorem of_apply {a b : ℝ} (γ : ℝ → ℂ) (hγ : AbsolutelyContinuousOnInt
   exact coe_apply (of γ hγ hclosed) ⟨t, ht⟩
 
 /-- Bundling a raw curve agrees with it on the parameter interval, as functions. The congruence
-lemmas for contour integrals, winding numbers and principal values take this on `uIoo a b`. -/
+lemmas for contour integrals, winding numbers and principal values take this on {lean}`uIoo a b`. -/
 theorem eqOn_of {a b : ℝ} (γ : ℝ → ℂ) (hγ : AbsolutelyContinuousOnInterval γ a b)
     (hclosed : γ a = γ b) : EqOn (of γ hγ hclosed) γ (uIcc a b) :=
   fun _ ht ↦ of_apply γ hγ hclosed ht
@@ -227,8 +232,8 @@ theorem intervalIntegrable_deriv (γ : AbsolutelyContinuousClosedCurve) :
 
 end AbsolutelyContinuousClosedCurve
 
-/-- A contour cycle is a finite formal `ℤ`-linear combination of closed absolutely continuous
-curves. -/
+/-- A contour cycle is a finite formal $`\mathbb{Z}`-linear combination of closed absolutely
+continuous curves. -/
 abbrev Cycle : Type := FreeAddCommGroup AbsolutelyContinuousClosedCurve
 
 namespace Cycle
@@ -313,7 +318,7 @@ theorem trace_sum_subset {ι : Type*} (s : Finset ι) (C : ι → Cycle) :
 theorem trace_zsmul (C : Cycle) {n : ℤ} (hn : n ≠ 0) : trace (n • C) = trace C := by
   simp [trace, hn]
 
-/-- A cycle lies in `Ω` when its geometric trace is contained in `Ω`. -/
+/-- A cycle lies in {lean}`Ω` when its geometric trace is contained in {lean}`Ω`. -/
 def IsIn (C : Cycle) (Ω : Set ℂ) : Prop :=
   trace C ⊆ Ω
 
@@ -321,8 +326,8 @@ def IsIn (C : Cycle) (Ω : Set ℂ) : Prop :=
 theorem isIn_iff {C : Cycle} {Ω : Set ℂ} : IsIn C Ω ↔ trace C ⊆ Ω :=
   Iff.rfl
 
-/-- A raw curve bundled as a one-generator cycle lies in `Ω` exactly when it maps its interval
-into `Ω`. -/
+/-- A raw curve bundled as a one-generator cycle lies in {lean}`Ω` exactly when it maps its interval
+into {lean}`Ω`. -/
 theorem isIn_of_raw_iff {a b : ℝ} (γ : ℝ → ℂ) (hγ : AbsolutelyContinuousOnInterval γ a b)
     (hclosed : γ a = γ b) (Ω : Set ℂ) :
     IsIn (FreeAddCommGroup.of (AbsolutelyContinuousClosedCurve.of γ hγ hclosed)) Ω ↔
@@ -331,8 +336,8 @@ theorem isIn_of_raw_iff {a b : ℝ} (γ : ℝ → ℂ) (hγ : AbsolutelyContinuo
   simpa only [AbsolutelyContinuousClosedCurve.of_a, AbsolutelyContinuousClosedCurve.of_b] using
     AbsolutelyContinuousClosedCurve.mapsTo_of_iff γ hγ hclosed Ω
 
-/-- A one-generator cycle lies in `Ω` exactly when its parametrization maps its interval into
-`Ω`. -/
+/-- A one-generator cycle lies in {lean}`Ω` exactly when its parametrization maps its interval into
+{lean}`Ω`. -/
 @[simp]
 theorem isIn_of_iff {γ : AbsolutelyContinuousClosedCurve} {Ω : Set ℂ} :
     IsIn (FreeAddCommGroup.of γ) Ω ↔ MapsTo γ (uIcc γ.a γ.b) Ω := by
@@ -344,18 +349,19 @@ theorem isIn_of_iff {γ : AbsolutelyContinuousClosedCurve} {Ω : Set ℂ} :
 theorem IsIn.zero (Ω : Set ℂ) : IsIn (0 : Cycle) Ω := by
   simp [isIn_iff]
 
-/-- A sum of two cycles in `Ω` is in `Ω`. -/
+/-- A sum of two cycles in {lean}`Ω` is in {lean}`Ω`. -/
 theorem IsIn.add {C D : Cycle} {Ω : Set ℂ} (hC : IsIn C Ω) (hD : IsIn D Ω) :
     IsIn (C + D) Ω := by
   rw [isIn_iff] at hC hD ⊢
   exact (trace_add_subset C D).trans (union_subset hC hD)
 
-/-- Each curve of the canonical support of a cycle in `Ω` maps its parameter interval into `Ω`. -/
+/-- Each curve of the canonical support of a cycle in {lean}`Ω` maps its parameter interval into
+{lean}`Ω`. -/
 theorem IsIn.mapsTo_of_mem_support {C : Cycle} {Ω : Set ℂ} (hC : IsIn C Ω)
     {γ : AbsolutelyContinuousClosedCurve} (hγ : γ ∈ FreeAddCommGroup.support C) :
     MapsTo γ (uIcc γ.a γ.b) Ω := fun t ht ↦ isIn_iff.mp hC (mem_trace_iff.mpr ⟨γ, hγ, t, ht, rfl⟩)
 
-/-- A cycle in `Ω` lies in every larger set. -/
+/-- A cycle in {lean}`Ω` lies in every larger set. -/
 theorem IsIn.mono {C : Cycle} {Ω Ω' : Set ℂ} (hC : IsIn C Ω) (hΩ : Ω ⊆ Ω') : IsIn C Ω' :=
   hC.trans hΩ
 
@@ -364,13 +370,13 @@ theorem IsIn.mono {C : Cycle} {Ω Ω' : Set ℂ} (hC : IsIn C Ω) (hΩ : Ω ⊆ 
 theorem isIn_neg_iff {C : Cycle} {Ω : Set ℂ} : IsIn (-C) Ω ↔ IsIn C Ω := by
   simp [isIn_iff]
 
-/-- A difference of two cycles in `Ω` is in `Ω`. -/
+/-- A difference of two cycles in {lean}`Ω` is in {lean}`Ω`. -/
 theorem IsIn.sub {C D : Cycle} {Ω : Set ℂ} (hC : IsIn C Ω) (hD : IsIn D Ω) :
     IsIn (C - D) Ω := by
   rw [sub_eq_add_neg]
   exact hC.add (isIn_neg_iff.mpr hD)
 
-/-- Every integer multiple of a cycle in `Ω` is in `Ω`. -/
+/-- Every integer multiple of a cycle in {lean}`Ω` is in {lean}`Ω`. -/
 theorem IsIn.zsmul {C : Cycle} {Ω : Set ℂ} (hC : IsIn C Ω) (n : ℤ) : IsIn (n • C) Ω := by
   rw [isIn_iff] at hC
   by_cases hn : n = 0
@@ -379,8 +385,9 @@ theorem IsIn.zsmul {C : Cycle} {Ω : Set ℂ} (hC : IsIn C Ω) (n : ℤ) : IsIn 
   · rw [isIn_iff, trace_zsmul C hn]
     exact hC
 
-/-- The integral of `f` over a cycle, obtained by additively extending the raw contour integral
-`∫ t in γ.a..γ.b, deriv γ t • f (γ t)` from generators. -/
+/-- The integral of {lean}`f` over a cycle, obtained by additively extending the raw contour
+integral {lean}`fun γ : AbsolutelyContinuousClosedCurve ↦ ∫ t in γ.a..γ.b, deriv γ t • f (γ t)` from
+generators. -/
 def integral {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     (f : ℂ → E) : Cycle →+ E :=
   FreeAddCommGroup.lift
@@ -413,7 +420,7 @@ theorem integral_eq_sum_support {E : Type*} [NormedAddCommGroup E] [NormedSpace 
   conv_lhs => rw [FreeAddCommGroup.eq_sum_support_coeff_smul_of C]
   simp only [map_sum, map_zsmul, integral_of]
 
-/-- In an incomplete codomain every integral over a cycle is `0`. -/
+/-- In an incomplete codomain every integral over a cycle is $`0`. -/
 theorem integral_of_not_completeSpace {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     (hE : ¬CompleteSpace E) (f : ℂ → E) (C : Cycle) : integral f C = 0 := by
   simp only [integral_eq_sum_support, _root_.intervalIntegral.integral_of_not_completeSpace hE,
@@ -430,8 +437,8 @@ theorem intervalIntegrable_of_mem_support {E : Type*} [NormedAddCommGroup E] [No
 
 /-- A continuous linear map between complex Banach spaces commutes with the integral over a cycle
 of a function whose contour integrand is interval-integrable along every curve in the support of
-the cycle. For `f` continuous on the trace, this integrability is
-`TauCeti.Contour.Cycle.intervalIntegrable_of_mem_support`. -/
+the cycle. For {lean}`f` continuous on the trace, this integrability is
+{name}`TauCeti.Contour.Cycle.intervalIntegrable_of_mem_support`. -/
 theorem integral_comp_comm {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     [CompleteSpace E] [NormedAddCommGroup F] [NormedSpace ℂ F] [CompleteSpace F] {f : ℂ → E}
     {C : Cycle}
@@ -506,10 +513,10 @@ theorem integral_smul_const {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ 
   rw [← intervalIntegral.integral_smul_const]
   simp only [smul_assoc]
 
-/-- **Norm bound for a cycle integral.** If `‖f‖ ≤ M` on the trace of `C`, then the integral of
-`f` over `C` is at most `M` times the length of `C`: the sum of the lengths
-`∫ t in Ι γ.a γ.b, ‖γ' t‖` of the curves in its support, each weighted by the absolute value of
-its coefficient. -/
+/-- *Norm bound for a cycle integral.* If $`\|f\| \le M` on the trace of {lean}`C`, then the
+integral of {lean}`f` over {lean}`C` is at most {lean}`M` times the length of {lean}`C`: the sum of
+the lengths $`\int_{\operatorname{uIoc}(\gamma.a,\, \gamma.b)} \|\gamma'(t)\|\,dt` of the curves in
+its support, each weighted by the absolute value of its coefficient. -/
 theorem norm_integral_le_of_norm_le_const {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     {f : ℂ → E} {C : Cycle} {M : ℝ} (hM : ∀ z ∈ trace C, ‖f z‖ ≤ M) :
     ‖integral f C‖ ≤ (∑ γ ∈ FreeAddCommGroup.support C,
@@ -545,8 +552,8 @@ theorem windingNumber_of (γ : AbsolutelyContinuousClosedCurve) (z₀ : ℂ) :
       TauCeti.Contour.windingNumber γ γ.a γ.b z₀ := by
   rw [windingNumber, FreeAddCommGroup.lift_apply_of]
 
-/-- A cycle is null-homologous in `Ω` when its winding number vanishes at every point outside
-`Ω`. -/
+/-- A cycle is null-homologous in {lean}`Ω` when its winding number vanishes at every point outside
+{lean}`Ω`. -/
 def IsNullHomologous (C : Cycle) (Ω : Set ℂ) : Prop :=
   ∀ z ∉ Ω, windingNumber z C = 0
 

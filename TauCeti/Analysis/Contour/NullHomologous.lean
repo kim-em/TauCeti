@@ -6,15 +6,19 @@ Authors: Chris Birkbeck
 module
 
 public import TauCeti.Analysis.Contour.Winding.Number.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic API for null-homologous contours
 
-The predicate `Contour.IsNullHomologous γ a b Ω` is the hypothesis that a curve has zero generalized
-winding number about every point outside the domain `Ω`. This file records the elementary
-set-theoretic API for that predicate: monotonicity in the ambient domain, the universal and
-empty-domain boundary cases, intersections, unions, and replacement by another curve with the same
-winding numbers off the domain.
+The predicate
+{forward_lean (ns := TauCeti.Contour.IsNullHomologous)}`Contour.IsNullHomologous γ a b Ω` is the
+hypothesis that a curve has zero generalized winding number about every point outside the domain
+$`\Omega`. This file records the elementary set-theoretic API for that predicate: monotonicity in
+the ambient domain, the universal and empty-domain boundary cases, intersections, unions, and
+replacement by another curve with the same winding numbers off the domain.
 
 These lemmas are prerequisites for the homology Cauchy theorem and for the Hungerbühler--Wasem
 generalized residue theorem, where the same cycle is repeatedly viewed inside larger or smaller
@@ -22,17 +26,23 @@ domains and the proof only needs the vanishing of the winding number on the comp
 
 ## Main results
 
-* `Contour.IsNullHomologous.mono` — enlarge the ambient domain.
-* `Contour.IsNullHomologous.inter`, `Contour.isNullHomologous_iInter` — combine null-homology
-  hypotheses by intersecting domains.
-* `Contour.IsNullHomologous.union_left`, `Contour.IsNullHomologous.union_right` — a null-homologous
-  curve remains null-homologous after adjoining an extra part of the domain.
-* `Contour.isNullHomologous_const`, `Contour.isNullHomologous_empty_iff`,
-  `Contour.isNullHomologous_univ` — constant curves and the two boundary cases.
-* `Contour.IsNullHomologous.refl`, `Contour.IsNullHomologous.of_eq` — a zero-length parameter
-  interval is null-homologous in every ambient set.
-* `Contour.IsNullHomologous.congr_windingNumber` — replace a curve by another with the same winding
-  numbers outside the domain.
+* {forward (full := TauCeti.Contour.IsNullHomologous.mono)}`Contour.IsNullHomologous.mono` — enlarge
+  the ambient domain.
+* {forward (full := TauCeti.Contour.IsNullHomologous.inter)}`Contour.IsNullHomologous.inter`,
+  {forward (full := TauCeti.Contour.isNullHomologous_iInter)}`Contour.isNullHomologous_iInter` —
+  combine null-homology hypotheses by intersecting domains.
+* {forward (full := TauCeti.Contour.IsNullHomologous.union_left)}`Contour.IsNullHomologous.union_left`,
+  {forward (full := TauCeti.Contour.IsNullHomologous.union_right)}`Contour.IsNullHomologous.union_right`
+  — a null-homologous curve remains null-homologous after adjoining an extra part of the domain.
+* {forward (full := TauCeti.Contour.isNullHomologous_const)}`Contour.isNullHomologous_const`,
+  {forward (full := TauCeti.Contour.isNullHomologous_empty_iff)}`Contour.isNullHomologous_empty_iff`,
+  {forward (full := TauCeti.Contour.isNullHomologous_univ)}`Contour.isNullHomologous_univ` —
+  constant curves and the two boundary cases.
+* {forward (full := TauCeti.Contour.IsNullHomologous.refl)}`Contour.IsNullHomologous.refl`,
+  {forward (full := TauCeti.Contour.IsNullHomologous.of_eq)}`Contour.IsNullHomologous.of_eq` — a
+  zero-length parameter interval is null-homologous in every ambient set.
+* {forward (full := TauCeti.Contour.IsNullHomologous.congr_windingNumber)}`Contour.IsNullHomologous.congr_windingNumber`
+  — replace a curve by another with the same winding numbers outside the domain.
 
 ## Provenance
 
@@ -105,12 +115,13 @@ theorem IsNullHomologous.of_empty (h : IsNullHomologous γ a b (∅ : Set ℂ)) 
     IsNullHomologous γ a b Ω :=
   h.mono (empty_subset Ω)
 
-/-- A complement-subset form of `Contour.IsNullHomologous.mono`. -/
+/-- A complement-subset form of {name}`Contour.IsNullHomologous.mono`. -/
 theorem IsNullHomologous.mono_compl (h : IsNullHomologous γ a b Ω) (hΩ : Ω'ᶜ ⊆ Ωᶜ) :
     IsNullHomologous γ a b Ω' :=
   h.mono (Set.compl_subset_compl.mp hΩ)
 
-/-- It suffices to prove winding-number vanishing on any set containing the complement of `Ω`. -/
+/-- It suffices to prove winding-number vanishing on any set containing the complement of {lean}`Ω`.
+-/
 theorem isNullHomologous_of_compl_subset {E : Set ℂ} (hE : Ωᶜ ⊆ E)
     (h : ∀ w ∈ E, windingNumber γ a b w = 0) :
     IsNullHomologous γ a b Ω := by
@@ -118,9 +129,9 @@ theorem isNullHomologous_of_compl_subset {E : Set ℂ} (hE : Ωᶜ ⊆ E)
   intro w hw
   exact h w (hE hw)
 
-/-- If two curves have the same winding numbers outside `Ω`, null-homology transfers from one to
-the other. This is the replacement principle used by homotopy or decomposition arguments before the
-homology Cauchy theorem. -/
+/-- If two curves have the same winding numbers outside {lean}`Ω`, null-homology transfers from one
+to the other. This is the replacement principle used by homotopy or decomposition arguments before
+the homology Cauchy theorem. -/
 theorem IsNullHomologous.congr_windingNumber (h : IsNullHomologous γ a b Ω)
     (hwind : ∀ w ∉ Ω, windingNumber η c d w = windingNumber γ a b w) :
     IsNullHomologous η c d Ω := by
@@ -129,12 +140,14 @@ theorem IsNullHomologous.congr_windingNumber (h : IsNullHomologous γ a b Ω)
   rw [hwind w hw]
   exact h w hw
 
-/-- If a curve is null-homologous in `Ω`, then it is null-homologous in `Ω ∪ Ω'`. -/
+/-- If a curve is null-homologous in {lean}`Ω`, then it is null-homologous in
+$`\Omega \cup \Omega'`. -/
 theorem IsNullHomologous.union_left (h : IsNullHomologous γ a b Ω) :
     IsNullHomologous γ a b (Ω ∪ Ω') :=
   h.mono (subset_union_left)
 
-/-- If a curve is null-homologous in `Ω'`, then it is null-homologous in `Ω ∪ Ω'`. -/
+/-- If a curve is null-homologous in {lean}`Ω'`, then it is null-homologous in
+$`\Omega \cup \Omega'`. -/
 theorem IsNullHomologous.union_right (h : IsNullHomologous γ a b Ω') :
     IsNullHomologous γ a b (Ω ∪ Ω') :=
   h.mono (subset_union_right)

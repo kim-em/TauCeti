@@ -8,19 +8,22 @@ module
 public import Mathlib.Analysis.Convex.Gauge
 public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 import TauCeti.Analysis.Convex.Gauge.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The finite-dimensional ℓ¹ unit ball
 
-The set `l1Ball ι` is the closed ℓ¹ unit ball on `ι → ℝ`, equipped with its usual supremum
-norm and product volume. It is a compact, symmetric, convex neighborhood of zero, its gauge
-is the sum of the absolute coordinates, and its volume is `2 ^ n / n!`, where `n` is the
-cardinality of `ι`. It is the cross-polytope, the convex hull of `0` and the vectors `±e_i`
-(`TauCeti.l1Ball_eq_convexHull`). The statements include the empty index type.
+The set {forward}`TauCeti.l1Ball` ι is the closed ℓ¹ unit ball on $`\iota \to \mathbb{R}`, equipped
+with its usual supremum norm and product volume. It is a compact, symmetric, convex neighborhood of
+zero, its gauge is the sum of the absolute coordinates, and its volume is $`2^n / n!`, where $`n` is
+the cardinality of $`\iota`. It is the cross-polytope, the convex hull of $`0` and the vectors
+$`\pm e_i` ({forward}`TauCeti.l1Ball_eq_convexHull`). The statements include the empty index type.
 
 These facts provide a convex body for lattice estimates in coordinate spaces, including
-the logarithmic space of a number field. The geometry uses Mathlib's `PiLp` closed ball;
-the volume specializes `MeasureTheory.volume_sum_rpow_le` to exponent one.
+the logarithmic space of a number field. The geometry uses Mathlib's {name}`PiLp` closed ball;
+the volume specializes {name}`MeasureTheory.volume_sum_rpow_le` to exponent one.
 -/
 
 public noncomputable section
@@ -92,8 +95,8 @@ theorem gauge_l1Ball (x : ι → ℝ) : gauge (l1Ball ι) x = ∑ i, |x i| := by
   rw [hg, gauge_closedBall zero_le_one, div_one, PiLp.norm_eq_of_L1]
   simp
 
-/-- The ℓ¹ unit ball is the cross-polytope: the convex hull of `0` and of the vectors `±e_i` of
-the standard basis. The origin is needed only when `ι` is empty. -/
+/-- The ℓ¹ unit ball is the cross-polytope: the convex hull of $`0` and of the vectors $`\pm e_i` of
+the standard basis. The origin is needed only when {lean}`ι` is empty. -/
 theorem l1Ball_eq_convexHull [DecidableEq ι] :
     l1Ball ι = convexHull ℝ (insert 0 (Set.range (fun i ↦ Pi.single i 1) ∪
       Set.range (fun i ↦ -Pi.single i 1))) := by
@@ -123,7 +126,7 @@ theorem l1Ball_eq_convexHull [DecidableEq ι] :
         by_cases h : 0 ≤ x i <;> simp [v, h]
   · rintro _ (rfl | ⟨i, rfl⟩ | ⟨i, rfl⟩) <;> simp [Pi.single_apply, apply_ite]
 
-/-- The ℓ¹ unit ball has volume `2 ^ n / n!` in dimension `n`, also when `n = 0`. -/
+/-- The ℓ¹ unit ball has volume $`2^n / n!` in dimension $`n`, also when $`n = 0`. -/
 theorem volume_l1Ball :
     volume (l1Ball ι) = ENNReal.ofReal ((2 : ℝ) ^ Fintype.card ι / (Fintype.card ι).factorial) := by
   cases isEmpty_or_nonempty ι with

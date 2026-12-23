@@ -16,70 +16,78 @@ import Mathlib.Tactic.Module
 import Mathlib.Topology.Instances.Real.Lemmas
 import Mathlib.Topology.Instances.Sign
 import Mathlib.Topology.Order.IntermediateValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convex combinations: weighted-mean bounds, sub-convex combinations, centroids, and simplices
 
 This file collects facts on four topics about finite convex combinations in a vector space over a
-linearly ordered field: weighted-mean bounds for scalars, sub-convex combinations, the centroid,
-and the closed interiors of simplices given in an affine chart. The weighted-mean bounds
-`Finset.exists_le_sum_mul_of_sum_eq_one` and `Finset.exists_sum_mul_le_of_sum_eq_one` select a
-value on either side of a convex combination of scalars.
+linearly ordered field: weighted-mean bounds for scalars, sub-convex combinations, the centroid, and
+the closed interiors of simplices given in an affine chart. The weighted-mean bounds
+{forward}`Finset.exists_le_sum_mul_of_sum_eq_one` and
+{forward}`Finset.exists_sum_mul_le_of_sum_eq_one` select a value on either side of a convex
+combination of scalars.
 
-A convex set containing `0` also contains every combination `∑ i, w i • z i` of its points with
-nonnegative weights of total at most `1`, the missing weight being put on `0`
-(`Convex.sum_mem_of_zero_mem`). If the set is moreover symmetric, the coefficients may have any
-sign as long as their absolute values sum to at most `1` (`Convex.sum_mem_of_sum_abs_le_one`). In
-particular such a set contains the weighted cross-polytope `{x | ∑ i, a i * |b.repr x i| ≤ 1}` as
-soon as it contains each `(a i)⁻¹ • b i` for positive weights `a i`
-(`Convex.weighted_crosspolytope_subset`). This containment is the step in the lower bound of
-Minkowski's second theorem that places a cross-polytope spanned by vectors attaining the
-successive minima inside the body; its volume is `OrthonormalBasis.volume_weighted_crosspolytope`.
+A convex set containing $`0` also contains every combination $`\sum_i w(i) \cdot z(i)` of its points
+with nonnegative weights of total at most $`1`, the missing weight being put on $`0`
+({forward}`Convex.sum_mem_of_zero_mem`). If the set is moreover symmetric, the coefficients may have
+any sign as long as their absolute values sum to at most $`1`
+({forward}`Convex.sum_mem_of_sum_abs_le_one`). In particular such a set contains the weighted
+cross-polytope $`\{x \mid \sum_i a(i) \cdot |\operatorname{repr}_b(x)(i)| \le 1\}` as soon as it
+contains each $`(a i)^{-1} \cdot b i` for positive weights $`a(i)`
+({forward}`Convex.weighted_crosspolytope_subset`). This containment is the step in the lower bound
+of Minkowski's second theorem that places a cross-polytope spanned by vectors attaining the
+successive minima inside the body; its volume is
+{name (scope := "TauCeti.MeasureTheory.Measure.Lebesgue.Weighted.Crosspolytope")}`OrthonormalBasis.volume_weighted_crosspolytope`.
 
-In barycentric coordinates relative to an affine basis `b`, a convex set containing the points
-`b l`, `l ≠ j`, and a point `v` with negative `j`-th coordinate contains every point `y` with
-nonpositive `j`-th coordinate that is a convex combination of `v` and these basis points
-(`AffineBasis.mem_of_coord_nonpos`). This shows that a simplex sharing the facet opposite `b j`
-covers the points near that facet on its far side.
+In barycentric coordinates relative to an affine basis $`b`, a convex set containing the points
+$`b(l)`, $`l \ne j`, and a point $`v` with negative $`j`-th coordinate contains every point $`y`
+with nonpositive $`j`-th coordinate that is a convex combination of $`v` and these basis points
+({forward}`AffineBasis.mem_of_coord_nonpos`). This shows that a simplex sharing the facet opposite
+$`b(j)` covers the points near that facet on its far side.
 
-Over a linearly ordered field there is no topology to speak of relative interiors, but the
-centroid of a nonempty finite set `s` still behaves like a relative interior point of the convex
-hull of `s`: for every point `p` of the affine span of `s`, the point slightly beyond the centroid
-on the ray from `p` remains in the convex hull (`Finset.exists_lineMap_centroid_mem_convexHull`).
+Over a linearly ordered field there is no topology to speak of relative interiors, but the centroid
+of a nonempty finite set $`s` still behaves like a relative interior point of the convex hull of
+$`s`: for every point $`p` of the affine span of $`s`, the point slightly beyond the centroid on the
+ray from $`p` remains in the convex hull ({forward}`Finset.exists_lineMap_centroid_mem_convexHull`).
 
 This is what makes a point outside a "visible" set lie off the affine span of every simplex in it,
 as used for cones of geometric simplicial complexes. It also shows that an affine map injective on
 the convex hull of a set is injective on its affine span
-(`AffineMap.injOn_affineSpan_iff_injOn_convexHull`), so it carries an affinely independent family
-to an affinely independent one as soon as it is injective on the convex hull of the family
-(`AffineIndependent.map_of_injOn_convexHull`). The same holds for the image of an affinely
+({forward}`AffineMap.injOn_affineSpan_iff_injOn_convexHull`), so it carries an affinely independent
+family to an affinely independent one as soon as it is injective on the convex hull of the family
+({forward}`AffineIndependent.map_of_injOn_convexHull`). The same holds for the image of an affinely
 independent set under any map injective on its convex hull and affine there
-(`AffineIndependent.image_of_injOn`). A map which agrees with an affine map on the convex
-hull of a set carries that hull onto the convex hull of the image (`Set.EqOn.image_convexHull`).
-These are what make the image of a simplex under a map affine on it, and injective on it, again a
-simplex. A convex set contains every convex combination whose points of nonzero weight lie in the
-set (`Convex.sum_mem_of_ne_zero`), and the average of finitely many of its points
-(`Convex.inv_card_smul_sum_mem`; `Convex.inv_smul_sum_range_mem` for points indexed by `t < T`).
+({forward}`AffineIndependent.image_of_injOn`). A map which agrees with an affine map on the convex
+hull of a set carries that hull onto the convex hull of the image
+({forward}`Set.EqOn.image_convexHull`). These are what make the image of a simplex under a map
+affine on it, and injective on it, again a simplex. A convex set contains every convex combination
+whose points of nonzero weight lie in the set ({forward}`Convex.sum_mem_of_ne_zero`), and the
+average of finitely many of its points ({forward}`Convex.inv_card_smul_sum_mem`;
+{forward}`Convex.inv_smul_sum_range_mem` for points indexed by $`t < T`).
 
 The closed interior of a simplex is the convex hull of its vertices
-(`Affine.Simplex.convexHull_eq_closedInterior`), so it is convex
-(`Affine.Simplex.convex_closedInterior`). When the vertices are the images of points `x i`
-of a vector space under an injective affine map `f`, the closed interior is the image under `f` of
-the convex hull of the `x i` (`Affine.Simplex.closedInterior_eq_image_convexHull`, and
-`Affine.Triangle.closedInterior_eq_image_convexHull` for triangles), so questions about a simplex
-can be settled in coordinates. For instance, the closed interior of a simplex in an affine
+({name}`Affine.Simplex.convexHull_eq_closedInterior`), so it is convex
+({forward}`Affine.Simplex.convex_closedInterior`). When the vertices are the images of points
+$`x(i)` of a vector space under an injective affine map $`f`, the closed interior is the image under
+$`f` of the convex hull of the $`x(i)`
+({forward}`Affine.Simplex.closedInterior_eq_image_convexHull`, and
+{forward}`Affine.Triangle.closedInterior_eq_image_convexHull` for triangles), so questions about a
+simplex can be settled in coordinates. For instance, the closed interior of a simplex in an affine
 space contains the segment between any two of its points
-(`Affine.Simplex.lineMap_mem_closedInterior`). Over `ℝ` this means that a point moving
-linearly in the closed interior and a point moving linearly along a segment disjoint from it never
-meet, so their difference, when parallel to a fixed vector `d`, keeps its sign
-(`Affine.Simplex.pos_iff_pos_of_disjoint`). In coordinates, a bound `f x ≤ w` by a linear map
-`f` that holds at the vertices holds on the whole convex hull
-(`IsLinearMap.le_of_mem_convexHull`).
+({forward}`Affine.Simplex.lineMap_mem_closedInterior`). Over $`\mathbb{R}` this means that a point
+moving linearly in the closed interior and a point moving linearly along a segment disjoint from it
+never meet, so their difference, when parallel to a fixed vector $`d`, keeps its sign
+({forward}`Affine.Simplex.pos_iff_pos_of_disjoint`). In coordinates, a bound $`f x \le w` by a
+linear map $`f` that holds at the vertices holds on the whole convex hull
+({forward}`IsLinearMap.le_of_mem_convexHull`).
 
 ## References
 
-* J.-H. Evertse, *Geometry of Numbers*, §2.3, Lemma 2.10 and the lower-bound proof of
-  Theorem 2.9, printed pp.26–27: <https://pub.math.leidenuniv.nl/~evertsejh/dio19-2.pdf>.
+* J.-H. Evertse, _Geometry of Numbers_, §2.3, Lemma 2.10 and the lower-bound proof of
+  Theorem 2.9, printed pp.26–27: {url}`https://pub.math.leidenuniv.nl/~evertsejh/dio19-2.pdf`.
 -/
 
 public section
@@ -117,7 +125,8 @@ section LinearBound
 variable {𝕜 E β : Type*} [Semiring 𝕜] [PartialOrder 𝕜] [AddCommMonoid E] [Module 𝕜 E]
   [AddCommMonoid β] [PartialOrder β] [IsOrderedAddMonoid β] [Module 𝕜 β] [PosSMulMono 𝕜 β]
 
-/-- A bound `f q ≤ w` by a linear map `f` that holds on a set `s` holds on its convex hull. -/
+/-- A bound $`f q \le w` by a linear map {lean}`f` that holds on a set {lean}`s` holds on its convex
+hull. -/
 theorem IsLinearMap.le_of_mem_convexHull {f : E → β} (hf : IsLinearMap 𝕜 f) {s : Set E} {w : β}
     (hs : ∀ q ∈ s, f q ≤ w) {p : E} (hp : p ∈ convexHull 𝕜 s) : f p ≤ w :=
   convexHull_min (t := {q | f q ≤ w}) hs (convex_halfSpace_le hf w) hp
@@ -129,8 +138,8 @@ section EqOnAffine
 variable {𝕜 E F : Type*} [Ring 𝕜] [PartialOrder 𝕜] [AddCommGroup E] [Module 𝕜 E] [AddCommGroup F]
   [Module 𝕜 F]
 
-/-- A map which agrees with an affine map on the convex hull of a set `s` carries that convex hull
-onto the convex hull of the image of `s`. -/
+/-- A map which agrees with an affine map on the convex hull of a set {lean}`s` carries that convex
+hull onto the convex hull of the image of {lean}`s`. -/
 theorem Set.EqOn.image_convexHull {f : E → F} {g : E →ᵃ[𝕜] F} {s : Set E}
     (h : Set.EqOn f g (convexHull 𝕜 s)) : f '' convexHull 𝕜 s = convexHull 𝕜 (f '' s) := by
   rw [h.image_eq, g.image_convexHull, (h.mono (subset_convexHull 𝕜 s)).image_eq]
@@ -152,7 +161,7 @@ namespace Convex
 variable {s : Set E}
 
 /-- A convex set contains every convex combination whose points of nonzero weight lie in the set.
-Mathlib's `Convex.sum_mem` asks for all the points to lie in the set. -/
+Mathlib's {name}`Convex.sum_mem` asks for all the points to lie in the set. -/
 theorem sum_mem_of_ne_zero (hs : Convex 𝕜 s) {t : Finset ι} {w : ι → 𝕜} {z : ι → E}
     (hw₀ : ∀ i ∈ t, 0 ≤ w i) (hw₁ : ∑ i ∈ t, w i = 1) (hz : ∀ i ∈ t, w i ≠ 0 → z i ∈ s) :
     ∑ i ∈ t, w i • z i ∈ s := by
@@ -162,22 +171,23 @@ theorem sum_mem_of_ne_zero (hs : Convex 𝕜 s) {t : Finset ι} {w : ι → 𝕜
     (by rw [Finset.sum_filter_ne_zero, hw₁]) fun i hi => ?_
   exact hz i (Finset.mem_filter.1 hi).1 (Finset.mem_filter.1 hi).2
 
-/-- A convex set contains the average `(#t)⁻¹ • ∑ i ∈ t, z i` of finitely many of its points. -/
+/-- A convex set contains the average {lean}`(#t : 𝕜)⁻¹ • ∑ i ∈ t, z i` of finitely many of its
+points. -/
 theorem inv_card_smul_sum_mem (hs : Convex 𝕜 s) {t : Finset ι} {z : ι → E} (ht : t.Nonempty)
     (hz : ∀ i ∈ t, z i ∈ s) : (t.card : 𝕜)⁻¹ • ∑ i ∈ t, z i ∈ s := by
   rw [Finset.smul_sum]
   refine hs.sum_mem (fun _ _ ↦ inv_nonneg.2 (Nat.cast_nonneg _)) ?_ hz
   rw [Finset.sum_const, nsmul_eq_mul, mul_inv_cancel₀ (Nat.cast_ne_zero.2 ht.card_ne_zero)]
 
-/-- A convex set contains the average `(T : 𝕜)⁻¹ • ∑ t ∈ range T, z t` of its points `z t` over
-the times `t < T`, for `T ≠ 0`. -/
+/-- A convex set contains the average {lean}`(T : 𝕜)⁻¹ • ∑ t ∈ range T, z t` of its points $`z(t)`
+over the times $`t < T`, for $`T \ne 0`. -/
 theorem inv_smul_sum_range_mem (hs : Convex 𝕜 s) {z : ℕ → E} {T : ℕ} (hT : T ≠ 0)
     (hz : ∀ t < T, z t ∈ s) : (T : 𝕜)⁻¹ • ∑ t ∈ range T, z t ∈ s := by
   simpa only [card_range] using
     hs.inv_card_smul_sum_mem (nonempty_range_iff.2 hT) fun t ht ↦ hz t (mem_range.1 ht)
 
-/-- A convex set containing `0` contains every combination of its points with nonnegative
-weights of total at most `1`. -/
+/-- A convex set containing $`0` contains every combination of its points with nonnegative
+weights of total at most $`1`. -/
 theorem sum_mem_of_zero_mem (hs : Convex 𝕜 s) (h₀ : (0 : E) ∈ s) {t : Finset ι} {w : ι → 𝕜}
     {z : ι → E} (hw₀ : ∀ i ∈ t, 0 ≤ w i) (hw₁ : ∑ i ∈ t, w i ≤ 1) (hz : ∀ i ∈ t, z i ∈ s) :
     ∑ i ∈ t, w i • z i ∈ s := by
@@ -187,8 +197,8 @@ theorem sum_mem_of_zero_mem (hs : Convex 𝕜 s) (h₀ : (0 : E) ∈ s) {t : Fin
     (by simpa [Option.forall] using ⟨h₀, hz⟩)
   simpa using h
 
-/-- A convex set containing `0` and symmetric about it contains every combination of its points
-whose coefficients have absolute values of total at most `1`. -/
+/-- A convex set containing $`0` and symmetric about it contains every combination of its points
+whose coefficients have absolute values of total at most $`1`. -/
 theorem sum_mem_of_sum_abs_le_one (hs : Convex 𝕜 s) (h₀ : (0 : E) ∈ s)
     (hneg : ∀ x ∈ s, -x ∈ s) {t : Finset ι} {c : ι → 𝕜} {z : ι → E}
     (hc : ∑ i ∈ t, |c i| ≤ 1) (hz : ∀ i ∈ t, z i ∈ s) :
@@ -204,10 +214,10 @@ theorem sum_mem_of_sum_abs_le_one (hs : Convex 𝕜 s) (h₀ : (0 : E) ∈ s)
   split_ifs
   exacts [hz i hi, hneg _ (hz i hi)]
 
-/-- **A weighted cross-polytope inside a symmetric convex set.** Let `s` be a convex set
-containing `0` and symmetric about it, `b` a basis and `a` positive weights with `b i ∈ a i • s`
-for every `i`. Then `s` contains the weighted cross-polytope
-`{x | ∑ i, a i * |b.repr x i| ≤ 1}`. -/
+/-- *A weighted cross-polytope inside a symmetric convex set.* Let {lean}`s` be a convex set
+containing $`0` and symmetric about it, {lean}`b` a basis and {lean}`a` positive weights with
+$`b i \in a i \cdot s` for every $`i`. Then {lean}`s` contains the weighted cross-polytope
+$`\{x \mid \sum_i a(i) \cdot |\operatorname{repr}_b(x)(i)| \le 1\}`. -/
 theorem weighted_crosspolytope_subset [Fintype ι] (hs : Convex 𝕜 s) (h₀ : (0 : E) ∈ s)
     (hneg : ∀ x ∈ s, -x ∈ s) (b : Module.Basis ι 𝕜 E) {a : ι → 𝕜} (ha : ∀ i, 0 < a i)
     (hb : ∀ i, b i ∈ a i • s) :
@@ -226,12 +236,13 @@ end Convex
 
 namespace AffineBasis
 
-/-- Let `b` be an affine basis, `s` a convex set containing a point `v` with negative `j`-th
-coordinate and the basis points other than `b j`, and `y` a point with nonpositive `j`-th
-coordinate. Writing `c` for the ratio of the `j`-th coordinates of `y` and `v`, the point `y` lies
-in `s` as soon as the weights `b.coord l y - c * b.coord l v`, `l ≠ j`, are nonnegative: `y` is
-then the convex combination of `v`, with weight `c`, and of the `b l`, `l ≠ j`, with these
-weights. -/
+/-- Let {lean}`b` be an affine basis, {lean}`s` a convex set containing a point {lean}`v` with
+negative {lean}`j`-th coordinate and the basis points other than {lean}`b j`, and {lean}`y` a point
+with nonpositive {lean}`j`-th coordinate. Writing $`c` for the ratio of the {lean}`j`-th coordinates
+of {lean}`y` and {lean}`v`, the point {lean}`y` lies in {lean}`s` as soon as the weights
+$`\operatorname{coord}_{b,l}(y) - c \cdot \operatorname{coord}_{b,l}(v)`, $`l \ne j`, are
+nonnegative: {lean}`y` is then the convex combination of {lean}`v`, with weight $`c`, and of the
+$`b(l)`, $`l \ne j`, with these weights. -/
 theorem mem_of_coord_nonpos [Finite ι] (b : AffineBasis ι 𝕜 E) {s : Set E} (hs : Convex 𝕜 s)
     {j : ι} {v y : E} (hv : v ∈ s) (hb : ∀ l, l ≠ j → b l ∈ s) (hfv : b.coord j v < 0)
     (hfy : b.coord j y ≤ 0)
@@ -278,8 +289,9 @@ end AffineBasis
 
 namespace Finset
 
-/-- For every point `p` in the affine span of a nonempty finite set `s`, some point strictly beyond
-the centroid of `s` on the ray from `p` still lies in the convex hull of `s`. -/
+/-- For every point {lean}`p` in the affine span of a nonempty finite set {lean}`s`, some point
+strictly beyond the centroid of {lean}`s` on the ray from {lean}`p` still lies in the convex hull of
+{lean}`s`. -/
 theorem exists_lineMap_centroid_mem_convexHull (s : Finset E) {p : E}
     (hp : p ∈ affineSpan 𝕜 (s : Set E)) :
     ∃ ε : 𝕜, 0 < ε ∧ AffineMap.lineMap p (s.centroid 𝕜 id) (1 + ε) ∈ convexHull 𝕜 (s : Set E) := by
@@ -337,8 +349,8 @@ namespace AffineMap
 
 variable {F : Type*} [AddCommGroup F] [Module 𝕜 F]
 
-/-- An affine map whose linear part kills a direction `v` of the affine span of a set `s` is not
-injective on the convex hull of `s`, unless `v = 0`. -/
+/-- An affine map whose linear part kills a direction {lean}`v` of the affine span of a set
+{lean}`s` is not injective on the convex hull of {lean}`s`, unless $`v = 0`. -/
 theorem eq_zero_of_injOn_convexHull (f : E →ᵃ[𝕜] F) {s : Set E}
     (hf : Set.InjOn f (convexHull 𝕜 s)) {v : E} (hv : v ∈ vectorSpan 𝕜 s)
     (hfv : f.linear v = 0) : v = 0 := by
@@ -412,8 +424,9 @@ theorem AffineIndependent.map_of_injOn_convexHull {F : Type*} [AddCommGroup F] [
     zero_smul, sub_zero]
   simpa using hfw
 
-/-- Let `s` be affinely independent, and let `f` be injective on the convex hull of `s` and agree
-with the affine map `A` there. Then the image `A '' s` is affinely independent. -/
+/-- Let {lean}`s` be affinely independent, and let {lean}`f` be injective on the convex hull of
+{lean}`s` and agree with the affine map {lean}`A` there. Then the image $`A '' s` is affinely
+independent. -/
 theorem AffineIndependent.image_of_injOn {F : Type*} [AddCommGroup F] [Module 𝕜 F] {f : E → F}
     {s : Set E} (hs : AffineIndependent 𝕜 ((↑) : s → E)) {A : E →ᵃ[𝕜] F}
     (hA : Set.EqOn f A (convexHull 𝕜 s)) (hf : Set.InjOn f (convexHull 𝕜 s)) :
@@ -426,8 +439,9 @@ theorem AffineIndependent.image_of_injOn {F : Type*} [AddCommGroup F] [Module �
 
 namespace Affine.Simplex
 
-/-- The closed interior of a simplex whose vertices are the images of points `x i` of a vector space
-under an affine map `f` is the image under `f` of the convex hull of the `x i`. -/
+/-- The closed interior of a simplex whose vertices are the images of points $`x(i)` of a vector
+space under an affine map {lean}`f` is the image under {lean}`f` of the convex hull of the $`x(i)`.
+-/
 theorem closedInterior_eq_image_convexHull {V P : Type*} [AddCommGroup V] [Module 𝕜 V]
     [AddTorsor V P] {n : ℕ} (s : Simplex 𝕜 P n) {f : E →ᵃ[𝕜] P}
     {x : Fin (n + 1) → E} (hx : s.points = f ∘ x) :
@@ -459,11 +473,11 @@ theorem lineMap_mem_closedInterior {V P : Type*} [AddCommGroup V] [Module 𝕜 V
   obtain ⟨v, hv, rfl⟩ := hy
   exact ⟨_, (convex_convexHull 𝕜 _).lineMap_mem hu hv ht, e.toAffineMap.apply_lineMap u v t⟩
 
-/-- **Heights over a segment disjoint from a simplex keep their sign.** Let `x`, `y` be points of
-the closed interior of a real simplex and `x'`, `y'` points of a segment disjoint from it, with
-`x - x' = h₀ • d` and `y - y' = h₁ • d`. Then `h₀` and `h₁` have the same sign: moving `x` to `y`
-and `x'` to `y'` linearly, the two moving points never meet, so their height `h₀ + μ (h₁ - h₀)`
-never vanishes. -/
+/-- *Heights over a segment disjoint from a simplex keep their sign.* Let {lean}`x`, {lean}`y` be
+points of the closed interior of a real simplex and {lean}`x'`, {lean}`y'` points of a segment
+disjoint from it, with $`x - x' = h_0 \cdot d` and $`y - y' = h_1 \cdot d`. Then {lean}`h₀` and
+{lean}`h₁` have the same sign: moving {lean}`x` to {lean}`y` and {lean}`x'` to {lean}`y'` linearly,
+the two moving points never meet, so their height $`h_0 + \mu (h_1 - h_0)` never vanishes. -/
 theorem pos_iff_pos_of_disjoint {V P : Type*} [AddCommGroup V] [Module ℝ V] [AddTorsor V P]
     {n : ℕ} (s : Simplex ℝ P n) {p₁ p₂ x y x' y' : P} {d : V}
     (hdisj : ∀ z ∈ s.closedInterior, z ∉ affineSegment ℝ p₁ p₂) (hx : x ∈ s.closedInterior)
@@ -497,8 +511,9 @@ end Affine.Simplex
 
 namespace Affine.Triangle
 
-/-- A triangle whose vertices are the images of `x`, `y`, `z` under an affine map `f`
-from a vector space has closed interior the image under `f` of the convex hull of `x`, `y`, `z`. -/
+/-- A triangle whose vertices are the images of {lean}`x`, {lean}`y`, {lean}`z` under an affine map
+{lean}`f` from a vector space has closed interior the image under {lean}`f` of the convex hull of
+{lean}`x`, {lean}`y`, {lean}`z`. -/
 theorem closedInterior_eq_image_convexHull {V P : Type*} [AddCommGroup V] [Module 𝕜 V]
     [AddTorsor V P] (t : Triangle 𝕜 P) {f : E →ᵃ[𝕜] P} {x y z : E}
     (ht : t.points = ![f x, f y, f z]) :

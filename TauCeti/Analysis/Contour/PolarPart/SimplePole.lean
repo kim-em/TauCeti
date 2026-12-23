@@ -6,36 +6,44 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Contour.PolarPart.Decomposition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Decomposition at finitely many simple poles
 
-A function differentiable on `U \ S` whose meromorphic germs at the points of `S` have poles
-of order at most one splits, away from `S`, as a function differentiable on `U` plus the sum
+A function differentiable on $`U \setminus S` whose meromorphic germs at the points of $`S` have
+poles of order at most one splits, away from $`S`, as a function differentiable on $`U` plus the sum
 of its elementary principal parts
 
-`∑ s ∈ S, residue f s / (z - s)`.
+{forward_lean (ns := TauCeti.Contour.PolarPartDecomposition)}`∑ s ∈ S, residue f s / (z - s)`.
 
 This is the simple-pole case of the polar-part decomposition. The general canonical Laurent
-decomposition is already provided by `PolarPartDecomposition.ofMeromorphic`. Here the order bound
-collapses every finite Laurent tail to its order-`(-1)` coefficient, which is the residue.
+decomposition is already provided by
+{name (full := TauCeti.Contour.PolarPartDecomposition.ofMeromorphic)}`PolarPartDecomposition.ofMeromorphic`.
+Here the order bound collapses every finite Laurent tail to its order-$`(-1)` coefficient, which is
+the residue.
 
 ## Main results
 
-* `meromorphicPolarOrderAt_le_one_iff` identifies “polar order at most one” with the
-  `meromorphicOrderAt` condition `-1 ≤ meromorphicOrderAt f s`.
-* `PolarPartDecomposition.polarPart_eq_residue_div_of_order_le_one` collapses an abstract polar
-  part of order at most one to its residue term.
-* `PolarPartDecomposition.f_eq_analyticRemainder_add_residue_div` specializes a bundled
-  decomposition pointwise.
-* `exists_simplePoleDecomposition` gives the textbook existence statement: a differentiable
-  remainder on `U` and an explicit sum of simple principal parts off `S`.
+* {name (full := TauCeti.Contour.meromorphicPolarOrderAt_le_one_iff)}`meromorphicPolarOrderAt_le_one_iff`
+  identifies “polar order at most one” with the {name}`meromorphicOrderAt` condition
+  $`-1 \le \operatorname{meromorphicOrderAt}(f, s)`.
+* {forward (full := TauCeti.Contour.PolarPartDecomposition.polarPart_eq_residue_div_of_order_le_one)}`PolarPartDecomposition.polarPart_eq_residue_div_of_order_le_one`
+  collapses an abstract polar part of order at most one to its residue term.
+* {forward (full := TauCeti.Contour.PolarPartDecomposition.f_eq_analyticRemainder_add_residue_div)}`PolarPartDecomposition.f_eq_analyticRemainder_add_residue_div`
+  specializes a bundled decomposition pointwise.
+* {forward (full := TauCeti.Contour.exists_simplePoleDecomposition)}`exists_simplePoleDecomposition`
+  gives the textbook existence statement: a differentiable remainder on $`U` and an explicit sum of
+  simple principal parts off $`S`.
 
 ## Provenance
 
-The target corresponds to `simple_poles_decomposition` in the AINTLIB `LeanModularForms`
-development. The proof here is a direct specialization of Tau Ceti's canonical
-`PolarPartDecomposition`; no external code is copied.
+The target corresponds to the source's simple-pole decomposition lemma in the AINTLIB
+LeanModularForms development. The proof here is a direct specialization of Tau Ceti's canonical
+{forward_lean (ns := TauCeti.Contour.PolarPartDecomposition)}`PolarPartDecomposition`; no external
+code is copied.
 -/
 
 public section
@@ -71,7 +79,8 @@ theorem polarPart_eq_residue_div_of_order_le_one
     exact (hpos (Nat.zero_lt_of_lt k.isLt)).elim
 
 /-- Pointwise simple-pole form of a polar-part decomposition. If every bundled polar order is at
-most one, then off `S` the function is its analytic remainder plus the sum of the residue terms. -/
+most one, then off {lean}`S` the function is its analytic remainder plus the sum of the residue
+terms. -/
 theorem f_eq_analyticRemainder_add_residue_div
     (decomp : PolarPartDecomposition f S U) (horder : ∀ s, decomp.order s ≤ 1)
     {z : ℂ} (hz : z ∈ U \ (↑S : Set ℂ)) :
@@ -91,13 +100,14 @@ theorem f_eq_analyticRemainder_add_residue_div
 
 end PolarPartDecomposition
 
-/-- **Simple-pole decomposition.** Let `U` be any set and `S` finite. If `f` is differentiable on
-`U \ S`, meromorphic at every point of `S`, and has at most a simple pole there, then there is a
-function `g` differentiable throughout `U` such that, away from `S`,
+/-- *Simple-pole decomposition.* Let {lean}`U` be any set and {lean}`S` finite. If {lean}`f` is
+differentiable on {lean}`U \ S`, meromorphic at every point of {lean}`S`, and has at most a simple
+pole there, then there is a function $`g` differentiable throughout {lean}`U` such that, away from
+{lean}`S`,
 
-`f z = g z + ∑ s ∈ S, residue f s / (z - s)`.
+{lean}`∃ g : ℂ → ℂ, ∀ z ∈ U \ (↑S : Set ℂ), f z = g z + ∑ s ∈ S, residue f s / (z - s)`.
 
-Points of `S` where `f` is analytic are allowed: their residue terms are zero. -/
+Points of {lean}`S` where {lean}`f` is analytic are allowed: their residue terms are zero. -/
 theorem exists_simplePoleDecomposition {f : ℂ → ℂ} {S : Finset ℂ} {U : Set ℂ}
     (hf : DifferentiableOn ℂ f (U \ (↑S : Set ℂ)))
     (hmero : ∀ s ∈ S, MeromorphicAt f s)

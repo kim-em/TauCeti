@@ -10,32 +10,39 @@ import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Complex.RealDeriv
 import TauCeti.MeasureTheory.Integral.OddSymmetric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The two-ray corner and its vanishing index principal value
 
-The Hungerbühler–Wasem model sector (HW (2.4)) is the closed curve made of a radial segment into
-its centre, a circular arc of opening angle `α`, and a radial segment back out. The arc's
-contribution is `α / 2π` (`indexIntegral_arc`); this file supplies the other half, that the
-two radial segments contribute nothing.
+The Hungerbühler–Wasem model sector (HW (2.4)) is the closed curve made of a radial segment into its
+centre, a circular arc of opening angle $`\alpha`, and a radial segment back out. The arc's
+contribution is $`\alpha / 2\pi`
+({name (scope := "TauCeti.Analysis.Contour.Winding.Number.Circle.Basic")}`indexIntegral_arc`); this
+file supplies the other half, that the two radial segments contribute nothing.
 
-The two segments cannot be treated separately: for nonzero ray directions and `R > 0` each
-excised integral diverges logarithmically as `ε → 0`. Taken together they cancel *exactly*, at
-every `ε`, so the pair is packaged here as a single curve through the centre.
+The two segments cannot be treated separately: for nonzero ray directions and $`R > 0` each excised
+integral diverges logarithmically as $`\varepsilon \to 0`. Taken together they cancel _exactly_, at
+every $`\varepsilon`, so the pair is packaged here as a single curve through the centre.
 
 ## Main definitions
 
-* `TauCeti.Contour.twoRayCorner` — the corner `z₀` approached along direction `u` and left along
-  direction `v`, with the corner at `t = 0`.
+* {forward}`TauCeti.Contour.twoRayCorner` — the corner $`z_0` approached along direction $`u` and
+  left along direction $`v`, with the corner at $`t = 0`.
 
 ## Main results
 
-* `TauCeti.Contour.deriv_twoRayCorner_of_ne` and `TauCeti.Contour.norm_twoRayCorner_sub` — the
-  derivative and the distance from the corner, off the corner itself.
-* `TauCeti.Contour.hasCauchyPVAt_inv_sub_twoRayCorner` — the index principal value along a two-ray
-  corner with `‖u‖ = ‖v‖`, over `[-R, R]`, is `0`; `cauchyPVExistsAt_inv_sub_twoRayCorner` is its
-  existence form.
-* `TauCeti.Contour.windingNumber_eq_zero_twoRayCorner` — its generalized winding number vanishes.
+* {forward}`TauCeti.Contour.deriv_twoRayCorner_of_ne` and
+  {forward}`TauCeti.Contour.norm_twoRayCorner_sub` — the derivative and the distance from the
+  corner, off the corner itself.
+* {forward}`TauCeti.Contour.hasCauchyPVAt_inv_sub_twoRayCorner` — the index principal value along a
+  two-ray corner with $`\|u\| = \|v\|`, over $`[-R, R]`, is $`0`;
+  {forward (full := TauCeti.Contour.cauchyPVExistsAt_inv_sub_twoRayCorner)}`cauchyPVExistsAt_inv_sub_twoRayCorner`
+  is its existence form.
+* {forward}`TauCeti.Contour.windingNumber_eq_zero_twoRayCorner` — its generalized winding number
+  vanishes.
 
 This is an ingredient of the Hungerbühler–Wasem generalized residue theorem (HW Thm 3.3).
 
@@ -53,15 +60,15 @@ namespace TauCeti.Contour
 
 open Filter MeasureTheory Set Topology
 
-/-- **The two-ray corner at `z₀`.** For `t < 0` the curve sits at distance `|t| ‖u‖` from `z₀`
-along `u`, and for `t ≥ 0` at distance `t ‖v‖` along `v`; it meets `z₀` at `t = 0`. If both
-directions are nonzero that is the only such parameter; if one of them vanishes the corresponding
-ray is constant at `z₀`.
+/-- *The two-ray corner at {lean}`z₀`.* For $`t < 0` the curve sits at distance $`|t| \|u\|` from
+{lean}`z₀` along {lean}`u`, and for $`t \ge 0` at distance $`t \|v\|` along {lean}`v`; it meets
+{lean}`z₀` at $`t = 0`. If both directions are nonzero that is the only such parameter; if one of
+them vanishes the corresponding ray is constant at {lean}`z₀`.
 
-On `[-R, R]` with `‖u‖ = ‖v‖` the two endpoints lie on the circle of radius `|R| ‖v‖` about `z₀`,
-so concatenating with the arc between them gives the Hungerbühler–Wasem model sector, parametrised
-from the far end of one radius rather than from the corner. For unequal norms it is simply a
-two-ray curve. -/
+On $`[-R, R]` with $`\|u\| = \|v\|` the two endpoints lie on the circle of radius $`|R| \|v\|` about
+{lean}`z₀`, so concatenating with the arc between them gives the Hungerbühler–Wasem model sector,
+parametrised from the far end of one radius rather than from the corner. For unequal norms it is
+simply a two-ray curve. -/
 def twoRayCorner (z₀ u v : ℂ) : ℝ → ℂ :=
   fun t => if t < 0 then z₀ - (t : ℂ) * u else z₀ + (t : ℂ) * v
 
@@ -89,19 +96,19 @@ theorem continuous_twoRayCorner (z₀ u v : ℂ) : Continuous (twoRayCorner z₀
     subst t
     simp
 
-/-- On the negative ray the corner curve is the affine map `t ↦ z₀ - t u`. -/
+/-- On the negative ray the corner curve is the affine map $`t \mapsto z_0 - t u`. -/
 private theorem twoRayCorner_eventuallyEq_neg {z₀ u v : ℂ} {t : ℝ} (ht : t < 0) :
     twoRayCorner z₀ u v =ᶠ[𝓝 t] fun s : ℝ => z₀ - (s : ℂ) * u := by
   filter_upwards [Iio_mem_nhds ht] with s hs
   simp [twoRayCorner, ite_eq_left (mem_Iio.mp hs)]
 
-/-- On the positive ray the corner curve is the affine map `t ↦ z₀ + t v`. -/
+/-- On the positive ray the corner curve is the affine map $`t \mapsto z_0 + t v`. -/
 private theorem twoRayCorner_eventuallyEq_pos {z₀ u v : ℂ} {t : ℝ} (ht : 0 < t) :
     twoRayCorner z₀ u v =ᶠ[𝓝 t] fun s : ℝ => z₀ + (s : ℂ) * v := by
   filter_upwards [Ioi_mem_nhds ht] with s hs
   simp [twoRayCorner, ite_eq_right (not_lt.mpr (mem_Ioi.mp hs).le)]
 
-/-- The derivative of the corner curve off the corner: `-u` on the negative ray, `v` on the
+/-- The derivative of the corner curve off the corner: $`-u` on the negative ray, {lean}`v` on the
 positive ray. -/
 theorem deriv_twoRayCorner_of_ne {z₀ u v : ℂ} {t : ℝ} (ht : t ≠ 0) :
     deriv (twoRayCorner z₀ u v) t = if t < 0 then -u else v := by
@@ -120,7 +127,7 @@ theorem deriv_twoRayCorner_of_ne {z₀ u v : ℂ} {t : ℝ} (ht : t ≠ 0) :
       simpa using _root_.HasDerivAt.const_add z₀ h1
     exact hd.deriv
 
-/-- **The index integrand along a two-ray corner is `1 / t`,** on both rays: the direction cancels
+/-- *The index integrand along a two-ray corner is $`1 / t`,* on both rays: the direction cancels
 against itself, leaving the same real function on either side of the corner. -/
 private theorem integrand_twoRayCorner {z₀ u v : ℂ} (hu : u ≠ 0) (hv : v ≠ 0) {t : ℝ} (ht : t ≠ 0) :
     (twoRayCorner z₀ u v t - z₀)⁻¹ * deriv (twoRayCorner z₀ u v) t = ((t : ℂ))⁻¹ := by
@@ -134,7 +141,7 @@ private theorem integrand_twoRayCorner {z₀ u v : ℂ} (hu : u ≠ 0) (hv : v �
     simp only [twoRayCorner, ite_eq_right (not_lt.mpr h.le), add_sub_cancel_left]
     field_simp
 
-/-- The distance from the corner is `|t|` times the common ray length. -/
+/-- The distance from the corner is $`|t|` times the common ray length. -/
 theorem norm_twoRayCorner_sub {z₀ u v : ℂ} (huv : ‖u‖ = ‖v‖) (t : ℝ) :
     ‖twoRayCorner z₀ u v t - z₀‖ = |t| * ‖v‖ := by
   rcases lt_or_ge t 0 with h | h
@@ -143,7 +150,7 @@ theorem norm_twoRayCorner_sub {z₀ u v : ℂ} (huv : ‖u‖ = ‖v‖) (t : �
   · simp only [twoRayCorner, ite_eq_right (not_lt.mpr h), add_sub_cancel_left]
     rw [norm_mul, Complex.norm_real, Real.norm_eq_abs]
 
-/-- The `ε`-truncated index integrand of a two-ray corner is odd. -/
+/-- The {lean}`ε`-truncated index integrand of a two-ray corner is odd. -/
 private theorem truncated_inv_twoRayCorner_odd {z₀ u v : ℂ} (hu : u ≠ 0) (hv : v ≠ 0)
     (huv : ‖u‖ = ‖v‖) (ε : ℝ) :
     Function.Odd (fun t : ℝ =>
@@ -156,7 +163,7 @@ private theorem truncated_inv_twoRayCorner_odd {z₀ u v : ℂ} (hu : u ≠ 0) (
   · rw [integrand_twoRayCorner hu hv ht, integrand_twoRayCorner hu hv (neg_ne_zero.mpr ht)]
     split_ifs <;> simp
 
-/-- Every `ε`-truncated index integral along a two-ray corner over `[-R, R]` vanishes. -/
+/-- Every {lean}`ε`-truncated index integral along a two-ray corner over $`[-R, R]` vanishes. -/
 private theorem integral_truncated_inv_twoRayCorner {z₀ u v : ℂ} (hu : u ≠ 0) (hv : v ≠ 0)
     (huv : ‖u‖ = ‖v‖) (R ε : ℝ) :
     ∫ t in (-R)..R, (if ‖twoRayCorner z₀ u v t - z₀‖ > ε then
@@ -169,7 +176,7 @@ private theorem integral_truncated_inv_twoRayCorner {z₀ u v : ℂ} (hu : u ≠
 private theorem measurable_twoRayCorner (z₀ u v : ℂ) : Measurable (twoRayCorner z₀ u v) := by
   refine Measurable.ite (measurableSet_lt measurable_id measurable_const) ?_ ?_ <;> fun_prop
 
-/-- Off the corner the derivative is the step function `-u` / `v`. -/
+/-- Off the corner the derivative is the step function $`-u` / {lean}`v`. -/
 private theorem deriv_twoRayCorner_ae (z₀ u v : ℂ) (R : ℝ) :
     deriv (twoRayCorner z₀ u v) =ᵐ[volume.restrict (uIoc (-R) R)]
       fun t : ℝ => if t < 0 then -u else v := by
@@ -193,11 +200,11 @@ private theorem intervalIntegrable_deriv_twoRayCorner (z₀ u v : ℂ) (R : ℝ)
   · rw [ite_eq_right (not_lt.mpr h)]
     exact le_max_right _ _
 
-/-- **The index principal value along a two-ray corner vanishes.** For nonzero rays of equal
-length the excision `‖γ t - z₀‖ > ε` is the symmetric condition `|t| ‖v‖ > ε`, and the integrand is
-the odd function `1 / t` on both rays, so *every* truncated integral is `0` — not merely its limit.
-Equal norms also permit `u = v = 0`, where the curve is constant at `z₀` and the integrand vanishes
-identically; that case is immediate. -/
+/-- *The index principal value along a two-ray corner vanishes.* For nonzero rays of equal length
+the excision $`\|\gamma t - z_0\| > \varepsilon` is the symmetric condition
+$`|t| \|v\| > \varepsilon`, and the integrand is the odd function $`1 / t` on both rays, so _every_
+truncated integral is $`0` — not merely its limit. Equal norms also permit $`u = v = 0`, where the
+curve is constant at {lean}`z₀` and the integrand vanishes identically; that case is immediate. -/
 theorem hasCauchyPVAt_inv_sub_twoRayCorner {z₀ u v : ℂ} (huv : ‖u‖ = ‖v‖) (R : ℝ) :
     HasCauchyPVAt (twoRayCorner z₀ u v) (-R) R (fun z => (z - z₀)⁻¹) z₀ 0 := by
   rcases eq_or_ne u 0 with rfl | hu
@@ -228,13 +235,13 @@ theorem hasCauchyPVAt_inv_sub_twoRayCorner {z₀ u v : ℂ} (huv : ‖u‖ = ‖
     · simp_rw [integral_truncated_inv_twoRayCorner hu hv huv R]
       exact tendsto_const_nhds
 
-/-- Existence form of `hasCauchyPVAt_inv_sub_twoRayCorner`, matching the existence-form API that
-the winding-number composition lemmas consume. -/
+/-- Existence form of {name}`hasCauchyPVAt_inv_sub_twoRayCorner`, matching the existence-form API
+that the winding-number composition lemmas consume. -/
 theorem cauchyPVExistsAt_inv_sub_twoRayCorner {z₀ u v : ℂ} (huv : ‖u‖ = ‖v‖) (R : ℝ) :
     CauchyPVExistsAt (twoRayCorner z₀ u v) (-R) R (fun z => (z - z₀)⁻¹) z₀ :=
   CauchyPVExistsAt.intro (hasCauchyPVAt_inv_sub_twoRayCorner huv R)
 
-/-- **The generalized winding number of a two-ray corner vanishes.** The radial approach and
+/-- *The generalized winding number of a two-ray corner vanishes.* The radial approach and
 departure contribute nothing to the model sector's index; all of it comes from the arc. -/
 @[simp]
 theorem windingNumber_eq_zero_twoRayCorner {z₀ u v : ℂ} (huv : ‖u‖ = ‖v‖) (R : ℝ) :

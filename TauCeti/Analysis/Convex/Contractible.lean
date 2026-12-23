@@ -7,19 +7,24 @@ module
 
 public import Mathlib.Analysis.Convex.Contractible
 public import Mathlib.Analysis.Normed.Module.Convex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Contractibility of the closed unit ball
 
 The closed unit ball of a real seminormed space is convex and nonempty, hence contractible by
-Mathlib's `Convex.contractibleSpace`. This file records the fact as an instance, so that
+Mathlib's {name}`Convex.contractibleSpace`. This file records the fact as an instance, so that
 contractibility of the closed unit ball, the model cell of a CW complex, is found by instance
-search. Mathlib's `Metric.contractibleSpace_closedBall` covers a general radius, but needs the
-side condition `0 ≤ r`, which instance search cannot discharge.
+search. Mathlib's
+{name (scope := "Mathlib.Analysis.Normed.Module.Connected")}`Metric.contractibleSpace_closedBall`
+covers a general radius, but needs the side condition $`0 \le r`, which instance search cannot
+discharge.
 
 ## Main declarations
 
-* `Metric.contractibleSpace_closedBall_one`: the closed unit ball is contractible.
+* {forward}`Metric.contractibleSpace_closedBall_one`: the closed unit ball is contractible.
 -/
 
 public section

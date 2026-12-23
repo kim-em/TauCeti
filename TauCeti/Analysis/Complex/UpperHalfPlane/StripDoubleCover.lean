@@ -23,15 +23,16 @@ set_option doc.verso true
 Let $`p`, $`q` and $`r` be real numbers with $`q` strictly between $`p` and $`r`, that is
 $`0 < (q - p) \cdot (r - q)`. The rational function $`G(w) = (w - p) \cdot (w - r) / (w - q)` is
 real on the real line, has zeros at $`p` and $`r` and poles at $`q` and $`\infty`, and maps the
-upper half-plane into itself, because `(G w).im = w.im * (1 + (q - p) * (r - q) / normSq (w - q))`
-({forward}`TauCeti.im_sub_mul_sub_div_sub`). So `Λ w = log (G w) / π` maps the upper half-plane
-holomorphically into the strip `0 < z.im < 1`, and:
+upper half-plane into itself, because
+$`\operatorname{Im}(G(w)) = \operatorname{Im}(w) \cdot (1 + (q - p) \cdot (r - q) / \operatorname{normSq}(w - q))`
+({forward}`TauCeti.im_sub_mul_sub_div_sub`). So $`\Lambda(w) = \log(G(w)) / \pi` maps the upper
+half-plane holomorphically into the strip $`0 < \operatorname{Im}(z) < 1`, and:
 
 * $`\Lambda` is continuous on the closed upper half-plane with $`p`, $`q` and $`r` removed, and maps
   the real points other than $`p`, $`q` and $`r` to the two boundary lines of the strip, according
   to the sign of $`G` ({forward}`TauCeti.im_log_sub_mul_sub_div_sub_div_pi_ofReal`);
-* `re (Λ w)` tends to $`-\infty` as $`w` tends to $`p` or to $`r`, and to $`+\infty` as $`w` tends
-  to $`q` or to infinity;
+* $`\operatorname{Re}(\Lambda(w))` tends to $`-\infty` as $`w` tends to $`p` or to $`r`, and to
+  $`+\infty` as $`w` tends to $`q` or to infinity;
 * every point $`\zeta` of the strip has exactly two preimages in the upper half-plane, except the
   image of {forward_lean}`b = q + √((q - p) * (r - q)) * I`, which has exactly one
   ({forward}`TauCeti.ncard_inter_preimage_log_sub_mul_sub_div_sub_div_pi`). The preimages of
@@ -109,7 +110,8 @@ theorem im_sub_mul_sub_div_sub_pos_iff {p q r : ℝ} (hq : 0 < (q - p) * (r - q)
   exact mul_pos_iff_of_pos_right (one_add_div_normSq_pos hq w)
 
 /-- The map $`w \mapsto \log ((w - p) \cdot (w - r) / (w - q)) / \pi` sends the upper half-plane
-into the strip `0 < z.im < 1` when {lean}`q` lies strictly between {lean}`p` and {lean}`r`. -/
+into the strip $`0 < \operatorname{Im}(z) < 1` when {lean}`q` lies strictly between {lean}`p` and
+{lean}`r`. -/
 theorem mapsTo_log_sub_mul_sub_div_sub_div_pi {p q r : ℝ} (hq : 0 < (q - p) * (r - q)) :
     MapsTo (fun w : ℂ => log ((w - p) * (w - r) / (w - q)) / π) upperHalfPlaneSet
       {z : ℂ | z.im ∈ Ioo 0 1} := by
@@ -172,9 +174,10 @@ theorem im_log_sub_mul_sub_div_sub_div_pi_ofReal (p q r t : ℝ) :
   · rw [arg_ofReal_of_nonneg (not_lt.mp hneg), zero_div]
 
 /-- The map $`w \mapsto \log ((w - p) \cdot (w - r) / (w - q)) / \pi` sends the real line to the two
-boundary lines of the strip: away from {lean}`p`, {lean}`q` and {lean}`r`, to the line `z.im = 0`
-where $`(w - p) \cdot (w - r) / (w - q)` is positive, and to the line `z.im = 1` where it is
-negative ({name}`TauCeti.im_log_sub_mul_sub_div_sub_div_pi_ofReal`). -/
+boundary lines of the strip: away from {lean}`p`, {lean}`q` and {lean}`r`, to the line
+$`\operatorname{Im}(z) = 0` where $`(w - p) \cdot (w - r) / (w - q)` is positive, and to the line
+$`\operatorname{Im}(z) = 1` where it is negative
+({name}`TauCeti.im_log_sub_mul_sub_div_sub_div_pi_ofReal`). -/
 theorem mapsTo_log_sub_mul_sub_div_sub_div_pi_boundary (p q r : ℝ) :
     MapsTo (fun w : ℂ => log ((w - p) * (w - r) / (w - q)) / π) {w : ℂ | w.im = 0}
       {z : ℂ | z.im = 0 ∨ z.im = 1} := by
@@ -365,8 +368,9 @@ private theorem eq_sub_iff_eq_log_branch {p q r : ℝ} (hq : 0 < (q - p) * (r - 
 
 /-- *The fibres of the double cover.* Let {lean}`q` lie strictly between {lean}`p` and {lean}`r`,
 and let $`\Lambda(w) = \log((w - p) \cdot (w - r) / (w - q)) / \pi`. Every point {lean}`ζ` of the
-strip `0 < z.im < 1` has exactly two preimages under $`\Lambda` in the upper half-plane, except the
-image of the branch point {lean}`q + √((q - p) * (r - q)) * I`, which has exactly one. -/
+strip $`0 < \operatorname{Im}(z) < 1` has exactly two preimages under $`\Lambda` in the upper
+half-plane, except the image of the branch point {lean}`q + √((q - p) * (r - q)) * I`, which has
+exactly one. -/
 theorem ncard_inter_preimage_log_sub_mul_sub_div_sub_div_pi {p q r : ℝ}
     (hq : 0 < (q - p) * (r - q)) {ζ : ℂ} (hζ : ζ ∈ {z : ℂ | z.im ∈ Ioo 0 1}) :
     (upperHalfPlaneSet ∩ (fun w : ℂ => log ((w - p) * (w - r) / (w - q)) / π) ⁻¹' {ζ}).ncard =
@@ -398,8 +402,9 @@ theorem ncard_inter_preimage_log_sub_mul_sub_div_sub_div_pi {p q r : ℝ}
 /-- Over a point {lean}`ζ` of a boundary line of the strip, the fibre of
 $`w \mapsto \log ((w - p) \cdot (w - r) / (w - q)) / \pi` in the closed upper half-plane with
 {lean}`p`, {lean}`q` and {lean}`r` removed consists of the real roots $`t` of
-$`(t - p) \cdot (t - r) = \eta \cdot (t - q)`, where `η = exp (π Re ζ) cos (π Im ζ)` is the real
-number $`\exp(\pi(\zeta))`: the open upper half-plane is sent into the open strip. -/
+$`(t - p) \cdot (t - r) = \eta \cdot (t - q)`, where
+$`\eta = \exp(\pi \operatorname{Re}(\zeta)) \cos(\pi \operatorname{Im}(\zeta))` is the real number
+$`\exp(\pi(\zeta))`: the open upper half-plane is sent into the open strip. -/
 private theorem inter_preimage_log_sub_mul_sub_div_sub_div_pi_boundary {p q r : ℝ}
     (hq : 0 < (q - p) * (r - q)) {ζ : ℂ} (hζ : ζ.im = 0 ∨ ζ.im = 1) :
     ({w : ℂ | 0 ≤ w.im} \ {(p : ℂ), (q : ℂ), (r : ℂ)}) ∩
@@ -503,11 +508,12 @@ private theorem exists_setOf_sub_mul_sub_eq_mul_sub_eq_pair {p q r η : ℝ} (hp
 
 /-- *The fibres over the boundary lines.* Let {lean}`q` lie strictly between {lean}`p` and
 {lean}`r`, and let $`\Lambda(w) = \log((w - p) \cdot (w - r) / (w - q)) / \pi`. Every point
-{lean}`ζ` of one of the two boundary lines of the strip `0 ≤ z.im ≤ 1` has exactly two preimages
-under $`\Lambda` in the closed upper half-plane with {lean}`p`, {lean}`q` and {lean}`r` removed.
-They are real and distinct; one of them, $`t_1`, lies on the side of {lean}`p`: the interval between
-{lean}`p` and $`t_1` contains neither {lean}`q` nor {lean}`r`; the other, $`t_2`, lies on the side
-of {lean}`r`: the interval between {lean}`r` and $`t_2` contains neither {lean}`p` nor {lean}`q`. -/
+{lean}`ζ` of one of the two boundary lines of the strip $`0 \le \operatorname{Im}(z) \le 1` has
+exactly two preimages under $`\Lambda` in the closed upper half-plane with {lean}`p`, {lean}`q` and
+{lean}`r` removed. They are real and distinct; one of them, $`t_1`, lies on the side of {lean}`p`:
+the interval between {lean}`p` and $`t_1` contains neither {lean}`q` nor {lean}`r`; the other,
+$`t_2`, lies on the side of {lean}`r`: the interval between {lean}`r` and $`t_2` contains neither
+{lean}`p` nor {lean}`q`. -/
 theorem exists_inter_preimage_log_sub_mul_sub_div_sub_div_pi_eq_pair {p q r : ℝ}
     (hq : 0 < (q - p) * (r - q)) {ζ : ℂ} (hζ : ζ.im = 0 ∨ ζ.im = 1) :
     ∃ t₁ t₂ : ℝ, t₁ ≠ t₂ ∧ q ∉ uIcc p t₁ ∧ r ∉ uIcc p t₁ ∧ p ∉ uIcc r t₂ ∧ q ∉ uIcc r t₂ ∧

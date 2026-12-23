@@ -9,47 +9,60 @@ public import Mathlib.Analysis.Normed.Group.Basic
 public import Mathlib.Topology.Order.LeftRightNhds
 import Mathlib.Analysis.Normed.Group.Uniform
 import Mathlib.Topology.Order.IntermediateValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exit times of a curve from small balls around a crossed point
 
-For a continuous curve `γ : ℝ → E` starting at `γ t₀` within distance `ε` of `s` (for instance
-`γ t₀ = s` and `0 ≤ ε`), with distance `ε` reached at the window endpoint, the **first exit
-time at radius `ε`** on the right is the first parameter `t ≥ t₀` in `[t₀, t₀ + δ]` with
-`‖γ t - s‖ = ε`; symmetrically on the left. This
-file constructs the exit times as `sInf`/`sSup` of the closed set of outside-the-ball times
-and establishes the API the principal-value excision consumes: the exit time lies in the window,
-sits at exact distance `ε` (for small `ε`), and tends to `t₀` one-sidedly
-as `ε → 0⁺`, and eventually has exact radius — the `t_eps` hypotheses of
-`Contour.antiderivative_diff_across_crossing_tendsto_zero`.
+For a continuous curve $`\gamma : \mathbb{R} \to E` starting at $`\gamma t_0` within distance
+$`\varepsilon` of $`s` (for instance $`\gamma t_0 = s` and $`0 \le \varepsilon`), with distance
+$`\varepsilon` reached at the window endpoint, the *first exit time at radius $`\varepsilon`* on the
+right is the first parameter $`t \ge t_0` in $`[t_0, t_0 + \delta]` with
+$`\|\gamma t - s\| = \varepsilon`; symmetrically on the left. This file constructs the exit times as
+{name}`sInf`/{name}`sSup` of the closed set of outside-the-ball times and establishes the API the
+principal-value excision consumes: the exit time lies in the window, sits at exact distance
+$`\varepsilon` (for small $`\varepsilon`), and tends to $`t_0` one-sidedly as
+$`\varepsilon \to 0^+`, and eventually has exact radius — the $`t_\varepsilon` hypotheses of
+{name (scope := "TauCeti.Analysis.Contour.SectorCancellation")}`TauCeti.Contour.antiderivative_diff_across_crossing_tendsto_zero`.
 
 ## Main definitions
 
-* `Contour.firstExitTimeRight γ t₀ δ s ε` — `sInf {t ∈ [t₀, t₀+δ] | ε ≤ ‖γ t - s‖}`.
-* `Contour.firstExitTimeLeft γ t₀ δ s ε` — `sSup {t ∈ [t₀-δ, t₀] | ε ≤ ‖γ t - s‖}` (the latest
-  outside-the-ball time before `t₀`, i.e. the first exit when moving left from `t₀`).
+* {forward (full := TauCeti.Contour.firstExitTimeRight)}`Contour.firstExitTimeRight`
+  $`\gamma\ t_0\ \delta\ s\ \varepsilon` —
+  $`\operatorname{sInf} \{t \in [t_0, t_0+\delta] \mid \varepsilon \le \|\gamma(t) - s\|\}`.
+* {forward (full := TauCeti.Contour.firstExitTimeLeft)}`Contour.firstExitTimeLeft`
+  $`\gamma\ t_0\ \delta\ s\ \varepsilon` —
+  $`\operatorname{sSup} \{t \in [t_0-\delta, t_0] \mid \varepsilon \le \|\gamma(t) - s\|\}` (the
+  latest outside-the-ball time before $`t_0`, i.e. the first exit when moving left from $`t_0`).
 
 ## Main results
 
-* `Contour.firstExitTimeRight_mem_Icc` / `Left` — the exit time lies in the window.
-* `Contour.norm_sub_firstExitTimeRight_eq` / `Left` — the exit time is at exact distance `ε`.
-* `Contour.tendsto_firstExitTimeRight` / `Left` — the exit time tends to `t₀` one-sidedly as
-  `ε → 0⁺`, provided `γ` leaves `s` on the window.
-* `Contour.eventually_norm_sub_firstExitTimeRight_eq` / `Left` — eventual exact radius along
-  `𝓝[>] 0`.
+* {forward (full := TauCeti.Contour.firstExitTimeRight_mem_Icc)}`Contour.firstExitTimeRight_mem_Icc`
+  / Left — the exit time lies in the window.
+* {forward (full := TauCeti.Contour.norm_sub_firstExitTimeRight_eq)}`Contour.norm_sub_firstExitTimeRight_eq`
+  / Left — the exit time is at exact distance $`\varepsilon`.
+* {forward (full := TauCeti.Contour.tendsto_firstExitTimeRight)}`Contour.tendsto_firstExitTimeRight`
+  / Left — the exit time tends to $`t_0` one-sidedly as $`\varepsilon \to 0^+`, provided $`\gamma`
+  leaves $`s` on the window.
+* {forward (full := TauCeti.Contour.eventually_norm_sub_firstExitTimeRight_eq)}`Contour.eventually_norm_sub_firstExitTimeRight_eq`
+  / Left — eventual exact radius along $`\mathcal{N}[>] 0`.
 
 The exit-time definitions and window bounds require only subtraction and a norm. The fixed-radius
-estimates hold in a seminormed additive commutative group and assume only that `γ t₀` lies in the
-closed (for the strict bounds, open) ball of radius `ε` about `s`.
-The results as `ε → 0⁺` are stated in a normed additive commutative group: their hypothesis that
-`γ` leaves `s` must give a positive distance from `s`, which a seminorm does not guarantee.
+estimates hold in a seminormed additive commutative group and assume only that $`\gamma t_0` lies in
+the closed (for the strict bounds, open) ball of radius $`\varepsilon` about $`s`. The results as
+$`\varepsilon \to 0^+` are stated in a normed additive commutative group: their hypothesis that
+$`\gamma` leaves $`s` must give a positive distance from $`s`, which a seminorm does not guarantee.
 
 ## Provenance
 
-Migrated from `firstExitTimeRight`/`firstExitTimeLeft` and their API in `ExitTime.lean` of the
-AINTLIB `LeanModularForms` development, restated for a curve into a seminormed group. See
-N. Hungerbühler, M. Wasem, *Non-integer valued winding numbers and a generalized Residue
-Theorem*, arXiv:1808.00997, §3.
+Migrated from
+{forward (full := TauCeti.Contour.firstExitTimeRight)}`firstExitTimeRight` and
+{forward (full := TauCeti.Contour.firstExitTimeLeft)}`firstExitTimeLeft`
+and their API in {module}`TauCeti.Analysis.Contour.ExitTime` of the AINTLIB LeanModularForms
+development, restated for a curve into a seminormed group. See N. Hungerbühler, M. Wasem,
+*Non-integer valued winding numbers and a generalized Residue Theorem*, arXiv:1808.00997, §3.
 -/
 
 public section
@@ -64,65 +77,66 @@ section Norm
 
 variable {E : Type*} [Sub E] [Norm E]
 
-/-- **First exit time at radius `ε` (right side)**: the `sInf` of the times
-`t ∈ [t₀, t₀ + δ]` with `ε ≤ ‖γ t - s‖`; the junk value is `sInf ∅` when the curve never
-reaches distance `ε` in the window. -/
+/-- *First exit time at radius {lean}`ε` (right side)*: the {name}`sInf` of the times
+$`t \in [t_0, t_0 + \delta]` with $`\varepsilon \le \|\gamma t - s\|`; the junk value is
+{lean}`sInf (∅ : Set ℝ)` when the curve never reaches distance {lean}`ε` in the window. -/
 def firstExitTimeRight (γ : ℝ → E) (t₀ δ : ℝ) (s : E) (ε : ℝ) : ℝ :=
   sInf {t ∈ Icc t₀ (t₀ + δ) | ε ≤ ‖γ t - s‖}
 
-/-- The set defining `firstExitTimeRight` contains the window endpoint when the curve is far
+/-- The set defining {name}`firstExitTimeRight` contains the window endpoint when the curve is far
 enough there. -/
 private theorem right_endpoint_mem {γ : ℝ → E} {t₀ δ ε : ℝ} {s : E}
     (hδ : 0 ≤ δ) (h_far : ε ≤ ‖γ (t₀ + δ) - s‖) :
     (t₀ + δ) ∈ {t ∈ Icc t₀ (t₀ + δ) | ε ≤ ‖γ t - s‖} :=
   ⟨⟨by linarith, le_rfl⟩, h_far⟩
 
-/-- The set defining `firstExitTimeRight` is bounded below by `t₀`. -/
+/-- The set defining {name}`firstExitTimeRight` is bounded below by {lean}`t₀`. -/
 private theorem right_set_bddBelow (γ : ℝ → E) (t₀ δ ε : ℝ) (s : E) :
     ∀ t ∈ {t ∈ Icc t₀ (t₀ + δ) | ε ≤ ‖γ t - s‖}, t₀ ≤ t :=
   fun _ ⟨hmem, _⟩ => hmem.1
 
-/-- **The right exit time lies in the window** `[t₀, t₀ + δ]`. -/
+/-- *The right exit time lies in the window* $`[t_0, t_0 + \delta]`. -/
 theorem firstExitTimeRight_mem_Icc {γ : ℝ → E} {t₀ δ ε : ℝ} {s : E} (hδ : 0 ≤ δ)
     (hε_le : ε ≤ ‖γ (t₀ + δ) - s‖) :
     firstExitTimeRight γ t₀ δ s ε ∈ Icc t₀ (t₀ + δ) :=
   ⟨le_csInf ⟨t₀ + δ, right_endpoint_mem hδ hε_le⟩ (right_set_bddBelow γ t₀ δ ε s),
     csInf_le ⟨t₀, right_set_bddBelow γ t₀ δ ε s⟩ (right_endpoint_mem hδ hε_le)⟩
 
-/-- **Upper bound through any witness (right)**: the right exit time is at most any window
-time whose displacement norm is at least `ε`. -/
+/-- *Upper bound through any witness (right)*: the right exit time is at most any window
+time whose displacement norm is at least {lean}`ε`. -/
 theorem firstExitTimeRight_le_of_mem {γ : ℝ → E} {t₀ δ ε : ℝ} {s : E}
     {t₁ : ℝ} (ht₁ : t₁ ∈ Icc t₀ (t₀ + δ)) (h_far : ε ≤ ‖γ t₁ - s‖) :
     firstExitTimeRight γ t₀ δ s ε ≤ t₁ :=
   csInf_le ⟨t₀, right_set_bddBelow γ t₀ δ ε s⟩ ⟨ht₁, h_far⟩
 
-/-- **First exit time at radius `ε` (left side)**: the `sSup` of the times `t ∈ [t₀ - δ, t₀]`
-with `ε ≤ ‖γ t - s‖` — the latest outside-the-ball time before `t₀`, which is the first exit
-when moving left from `t₀`. The junk value is `sSup ∅` when the defining set is empty. -/
+/-- *First exit time at radius {lean}`ε` (left side)*: the {name}`sSup` of the times
+$`t \in [t_0 - \delta, t_0]` with $`\varepsilon \le \|\gamma t - s\|` — the latest outside-the-ball
+time before {lean}`t₀`, which is the first exit when moving left from {lean}`t₀`. The junk value is
+{lean}`sSup (∅ : Set ℝ)` when the defining set is empty. -/
 def firstExitTimeLeft (γ : ℝ → E) (t₀ δ : ℝ) (s : E) (ε : ℝ) : ℝ :=
   sSup {t ∈ Icc (t₀ - δ) t₀ | ε ≤ ‖γ t - s‖}
 
-/-- The set defining `firstExitTimeLeft` contains the window endpoint when the curve is far
+/-- The set defining {name}`firstExitTimeLeft` contains the window endpoint when the curve is far
 enough there. -/
 private theorem left_endpoint_mem {γ : ℝ → E} {t₀ δ ε : ℝ} {s : E}
     (hδ : 0 ≤ δ) (h_far : ε ≤ ‖γ (t₀ - δ) - s‖) :
     (t₀ - δ) ∈ {t ∈ Icc (t₀ - δ) t₀ | ε ≤ ‖γ t - s‖} :=
   ⟨⟨le_rfl, by linarith⟩, h_far⟩
 
-/-- The set defining `firstExitTimeLeft` is bounded above by `t₀`. -/
+/-- The set defining {name}`firstExitTimeLeft` is bounded above by {lean}`t₀`. -/
 private theorem left_set_bddAbove (γ : ℝ → E) (t₀ δ ε : ℝ) (s : E) :
     ∀ t ∈ {t ∈ Icc (t₀ - δ) t₀ | ε ≤ ‖γ t - s‖}, t ≤ t₀ :=
   fun _ ⟨hmem, _⟩ => hmem.2
 
-/-- **The left exit time lies in the window** `[t₀ - δ, t₀]`. -/
+/-- *The left exit time lies in the window* $`[t_0 - \delta, t_0]`. -/
 theorem firstExitTimeLeft_mem_Icc {γ : ℝ → E} {t₀ δ ε : ℝ} {s : E} (hδ : 0 ≤ δ)
     (hε_le : ε ≤ ‖γ (t₀ - δ) - s‖) :
     firstExitTimeLeft γ t₀ δ s ε ∈ Icc (t₀ - δ) t₀ :=
   ⟨le_csSup ⟨t₀, left_set_bddAbove γ t₀ δ ε s⟩ (left_endpoint_mem hδ hε_le),
     csSup_le ⟨t₀ - δ, left_endpoint_mem hδ hε_le⟩ (left_set_bddAbove γ t₀ δ ε s)⟩
 
-/-- **Lower bound through any witness (left)**: the left exit time is at least any window
-time whose displacement norm is at least `ε`. -/
+/-- *Lower bound through any witness (left)*: the left exit time is at least any window
+time whose displacement norm is at least {lean}`ε`. -/
 theorem le_firstExitTimeLeft_of_mem {γ : ℝ → E} {t₀ δ ε : ℝ} {s : E}
     {t₁ : ℝ} (ht₁ : t₁ ∈ Icc (t₀ - δ) t₀) (h_far : ε ≤ ‖γ t₁ - s‖) :
     t₁ ≤ firstExitTimeLeft γ t₀ δ s ε :=
@@ -134,7 +148,7 @@ section Seminormed
 
 variable {E : Type*} [SeminormedAddCommGroup E]
 
-/-- **Radius lower bound at the right exit time**: the `sInf` of the closed set of
+/-- *Radius lower bound at the right exit time*: the {name}`sInf` of the closed set of
 outside-the-ball times is itself outside the open ball. -/
 theorem le_norm_sub_firstExitTimeRight {γ : ℝ → E} {t₀ δ ε : ℝ} {s : E}
     (hδ : 0 ≤ δ) (hγ_cont : ContinuousOn γ (Icc t₀ (t₀ + δ))) (hε_le : ε ≤ ‖γ (t₀ + δ) - s‖) :
@@ -144,8 +158,8 @@ theorem le_norm_sub_firstExitTimeRight {γ : ℝ → E} {t₀ δ ε : ℝ} {s : 
     ⟨t₀ + δ, right_endpoint_mem hδ hε_le⟩
     ⟨t₀, right_set_bddBelow γ t₀ δ ε s⟩).2
 
-/-- **The right exit time is strictly after `t₀`** when the curve starts strictly inside the
-ball of radius `ε` about `s`. -/
+/-- *The right exit time is strictly after {lean}`t₀`* when the curve starts strictly inside the
+ball of radius {lean}`ε` about {lean}`s`. -/
 theorem lt_firstExitTimeRight {γ : ℝ → E} {t₀ δ ε : ℝ} {s : E} (hδ : 0 ≤ δ)
     (hγ_cont : ContinuousOn γ (Icc t₀ (t₀ + δ)))
     (h_inside : ‖γ t₀ - s‖ < ε) (hε_le : ε ≤ ‖γ (t₀ + δ) - s‖) :
@@ -153,8 +167,9 @@ theorem lt_firstExitTimeRight {γ : ℝ → E} {t₀ δ ε : ℝ} {s : E} (hδ :
   (firstExitTimeRight_mem_Icc hδ hε_le).1.lt_of_ne fun h =>
     (le_norm_sub_firstExitTimeRight hδ hγ_cont hε_le).not_gt (by rwa [← h])
 
-/-- **Exact radius at the right exit time**: for `‖γ t₀ - s‖ ≤ ε ≤ ‖γ (t₀ + δ) - s‖`, the curve
-is at distance exactly `ε` at `firstExitTimeRight γ t₀ δ s ε`. -/
+/-- *Exact radius at the right exit time*: for
+$`\|\gamma t_0 - s\| \le \varepsilon \le \|\gamma (t_0 + \delta) - s\|`, the curve is at distance
+exactly {lean}`ε` at {lean}`firstExitTimeRight γ t₀ δ s ε`. -/
 theorem norm_sub_firstExitTimeRight_eq {γ : ℝ → E} {t₀ δ ε : ℝ} {s : E}
     (hδ : 0 ≤ δ) (hγ_cont : ContinuousOn γ (Icc t₀ (t₀ + δ)))
     (h_inside : ‖γ t₀ - s‖ ≤ ε) (hε_le : ε ≤ ‖γ (t₀ + δ) - s‖) :
@@ -169,7 +184,7 @@ theorem norm_sub_firstExitTimeRight_eq {γ : ℝ → E} {t₀ δ ε : ℝ} {s : 
   have hle := firstExitTimeRight_le_of_mem ⟨ht.1, ht.2.le.trans hτ.2⟩ hnorm.ge
   exact hle.not_gt ht.2
 
-/-- **Radius lower bound at the left exit time**: the `sSup` of the closed set of
+/-- *Radius lower bound at the left exit time*: the {name}`sSup` of the closed set of
 outside-the-ball times is itself outside the open ball. -/
 theorem le_norm_sub_firstExitTimeLeft {γ : ℝ → E} {t₀ δ ε : ℝ} {s : E}
     (hδ : 0 ≤ δ) (hγ_cont : ContinuousOn γ (Icc (t₀ - δ) t₀)) (hε_le : ε ≤ ‖γ (t₀ - δ) - s‖) :
@@ -179,8 +194,8 @@ theorem le_norm_sub_firstExitTimeLeft {γ : ℝ → E} {t₀ δ ε : ℝ} {s : E
     ⟨t₀ - δ, left_endpoint_mem hδ hε_le⟩
     ⟨t₀, left_set_bddAbove γ t₀ δ ε s⟩).2
 
-/-- **The left exit time is strictly before `t₀`**: the counterpart of
-`lt_firstExitTimeRight`. -/
+/-- *The left exit time is strictly before {lean}`t₀`*: the counterpart of
+{name}`lt_firstExitTimeRight`. -/
 theorem firstExitTimeLeft_lt {γ : ℝ → E} {t₀ δ ε : ℝ} {s : E} (hδ : 0 ≤ δ)
     (hγ_cont : ContinuousOn γ (Icc (t₀ - δ) t₀))
     (h_inside : ‖γ t₀ - s‖ < ε) (hε_le : ε ≤ ‖γ (t₀ - δ) - s‖) :
@@ -188,8 +203,8 @@ theorem firstExitTimeLeft_lt {γ : ℝ → E} {t₀ δ ε : ℝ} {s : E} (hδ : 
   (firstExitTimeLeft_mem_Icc hδ hε_le).2.lt_of_ne fun h =>
     (le_norm_sub_firstExitTimeLeft hδ hγ_cont hε_le).not_gt (by rwa [h])
 
-/-- **Exact radius at the left exit time**: the counterpart of
-`norm_sub_firstExitTimeRight_eq`. -/
+/-- *Exact radius at the left exit time*: the counterpart of
+{name}`norm_sub_firstExitTimeRight_eq`. -/
 theorem norm_sub_firstExitTimeLeft_eq {γ : ℝ → E} {t₀ δ ε : ℝ} {s : E}
     (hδ : 0 ≤ δ) (hγ_cont : ContinuousOn γ (Icc (t₀ - δ) t₀))
     (h_inside : ‖γ t₀ - s‖ ≤ ε) (hε_le : ε ≤ ‖γ (t₀ - δ) - s‖) :
@@ -210,8 +225,8 @@ section Normed
 
 variable {E : Type*} [NormedAddCommGroup E]
 
-/-- **The right exit time tends to `t₀` from above as `ε → 0⁺`**, provided `γ` leaves `s` on
-`(t₀, t₀ + δ]`. -/
+/-- *The right exit time tends to {lean}`t₀` from above as $`\varepsilon \to 0^+`*, provided
+{lean}`γ` leaves {lean}`s` on $`(t_0, t_0 + \delta]`. -/
 theorem tendsto_firstExitTimeRight {γ : ℝ → E} {t₀ δ : ℝ} {s : E} (hδ : 0 < δ)
     (hγ_cont : ContinuousOn γ (Icc t₀ (t₀ + δ)))
     (h_s : γ t₀ = s) (h_leave : ∀ t ∈ Ioc t₀ (t₀ + δ), γ t ≠ s) :
@@ -225,8 +240,8 @@ theorem tendsto_firstExitTimeRight {γ : ℝ → E} {t₀ δ : ℝ} {s : E} (hδ
     (firstExitTimeRight_le_of_mem (Ioc_subset_Icc_self ht₁) h₁.2.le).trans_lt
       (ht₁b.trans_le (min_le_left _ _))⟩
 
-/-- **The left exit time tends to `t₀` from below as `ε → 0⁺`**: the counterpart of
-`tendsto_firstExitTimeRight`. -/
+/-- *The left exit time tends to {lean}`t₀` from below as $`\varepsilon \to 0^+`*: the counterpart
+of {name}`tendsto_firstExitTimeRight`. -/
 theorem tendsto_firstExitTimeLeft {γ : ℝ → E} {t₀ δ : ℝ} {s : E} (hδ : 0 < δ)
     (hγ_cont : ContinuousOn γ (Icc (t₀ - δ) t₀))
     (h_s : γ t₀ = s) (h_leave : ∀ t ∈ Ico (t₀ - δ) t₀, γ t ≠ s) :
@@ -240,10 +255,11 @@ theorem tendsto_firstExitTimeLeft {γ : ℝ → E} {t₀ δ : ℝ} {s : E} (hδ 
       (le_firstExitTimeLeft_of_mem (Ico_subset_Icc_self ht₁) h₁.2.le),
     firstExitTimeLeft_lt hδ.le hγ_cont (by simpa [h_s] using h₁.1) hδε.2.le⟩
 
-/-- **Eventual exact radius (right)**: for all sufficiently small `ε > 0`, the right exit time
-is at distance exactly `ε`, provided the window endpoint differs from `s`. This is the
-radius hypothesis of
-`Contour.antiderivative_diff_across_crossing_tendsto_zero`. -/
+/-- *Eventual exact radius (right)*: for all sufficiently small $`\varepsilon > 0`, the right exit
+time is at distance exactly $`\varepsilon`, provided the window endpoint differs from {lean}`s`.
+This is the radius hypothesis of
+{name (scope := "TauCeti.Analysis.Contour.SectorCancellation")}`TauCeti.Contour.antiderivative_diff_across_crossing_tendsto_zero`.
+-/
 theorem eventually_norm_sub_firstExitTimeRight_eq {γ : ℝ → E} {t₀ δ : ℝ} {s : E} (hδ : 0 ≤ δ)
     (hγ_cont : ContinuousOn γ (Icc t₀ (t₀ + δ)))
     (h_s : γ t₀ = s) (h_leave : γ (t₀ + δ) ≠ s) :
@@ -251,9 +267,9 @@ theorem eventually_norm_sub_firstExitTimeRight_eq {γ : ℝ → E} {t₀ δ : �
   filter_upwards [Ioo_mem_nhdsGT (norm_sub_pos_iff.2 h_leave)] with ε hε
   exact norm_sub_firstExitTimeRight_eq hδ hγ_cont (by simpa [h_s] using hε.1.le) hε.2.le
 
-/-- **Eventual exact radius (left)**: the counterpart of
-`eventually_norm_sub_firstExitTimeRight_eq`, assuming only that the left endpoint
-differs from `s`. -/
+/-- *Eventual exact radius (left)*: the counterpart of
+{name}`eventually_norm_sub_firstExitTimeRight_eq`, assuming only that the left endpoint
+differs from {lean}`s`. -/
 theorem eventually_norm_sub_firstExitTimeLeft_eq {γ : ℝ → E} {t₀ δ : ℝ} {s : E} (hδ : 0 ≤ δ)
     (hγ_cont : ContinuousOn γ (Icc (t₀ - δ) t₀))
     (h_s : γ t₀ = s) (h_leave : γ (t₀ - δ) ≠ s) :

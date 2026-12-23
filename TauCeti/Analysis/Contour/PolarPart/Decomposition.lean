@@ -9,52 +9,62 @@ public import TauCeti.Analysis.Contour.HomologyCauchy
 public import TauCeti.Analysis.Contour.MeromorphicLaurent
 import TauCeti.Analysis.Contour.Cauchy.PrincipalValue.Basic
 import Mathlib.Analysis.Calculus.FDeriv.Measurable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polar-part decompositions
 
-A **polar-part decomposition** of `f` on `U` at the finite singular set `S`: for each `s ∈ S` an
-explicit finite Laurent tail `polarPart s z = ∑ k, coeff s k / (z - s)^(k+1)`, such that `f`
-minus the total polar part extends to a function differentiable on all of `U`, and the residue at
-each `s` is the first Laurent coefficient. This bundles exactly the data the generalized residue
-theorem manipulates: the analytic remainder integrates to zero around any closed absolutely
-continuous curve in `U` that is null-homologous there — even one passing through the poles — so
-the principal value of `∮ f` reduces to the polar parts.
+A *polar-part decomposition* of $`f` on $`U` at the finite singular set $`S`: for each $`s \in S` an
+explicit finite Laurent tail
+$`\operatorname{polarPart}(s, z) = \sum_k \frac{\operatorname{coeff}(s, k)}{(z - s)^{k+1}}`, such
+that $`f` minus the total polar part extends to a function differentiable on all of $`U`, and the
+residue at each $`s` is the first Laurent coefficient. This bundles exactly the data the generalized
+residue theorem manipulates: the analytic remainder integrates to zero around any closed absolutely
+continuous curve in $`U` that is null-homologous there — even one passing through the poles — so the
+principal value of $`\oint f` reduces to the polar parts.
 
 ## Main definitions
 
-* `Contour.PolarPartDecomposition f S U` — the decomposition data: polar parts, orders, Laurent
-  coefficients, the residue identification, and the analytic remainder.
-* `Contour.meromorphicPolarPartTotal` — the sum of the canonical per-point polar parts over `S`.
-* `Contour.PolarPartDecomposition.ofMeromorphic` — every `f` differentiable on `U \ S` and
-  meromorphic at each `s ∈ S` has a polar-part decomposition, built from the canonical Laurent
-  data of `MeromorphicLaurent.lean`.
+* {forward_lean (ns := TauCeti.Contour.PolarPartDecomposition)}`Contour.PolarPartDecomposition f S U`
+  — the decomposition data: polar parts, orders, Laurent coefficients, the residue identification,
+  and the analytic remainder.
+* {forward (full := TauCeti.Contour.meromorphicPolarPartTotal)}`Contour.meromorphicPolarPartTotal` —
+  the sum of the canonical per-point polar parts over $`S`.
+* {forward (full := TauCeti.Contour.PolarPartDecomposition.ofMeromorphic)}`Contour.PolarPartDecomposition.ofMeromorphic`
+  — every $`f` differentiable on $`U \setminus S` and meromorphic at each $`s \in S` has a
+  polar-part decomposition, built from the canonical Laurent data of
+  {module}`TauCeti.Analysis.Contour.MeromorphicLaurent`.
 
 ## Main results
 
-* `Contour.PolarPartDecomposition.sum_ite_coeff_eq_residue_mul` — a weight carried by the
-  simple-pole coefficient alone sums to `Res_s f` times that weight; the last step of every
-  term-by-term evaluation of a polar part.
-* `Contour.PolarPartDecomposition.intervalIntegral_deriv_smul_analyticRemainder_eq_zero` — the
-  contour integral of the analytic remainder along a closed null-homologous absolutely continuous
-  curve in `U` vanishes, by the homology Cauchy theorem.
-* `Contour.PolarPartDecomposition.intervalIntegrable_polarPart_mul_deriv_truncated` — the
-  `ε`-truncated polar-part integrand along a measurable curve with interval-integrable
-  derivative is interval-integrable, for every `ε > 0` — the integrability clause of
-  `HasCauchyPVAt` for a polar part.
+* {forward (full := TauCeti.Contour.PolarPartDecomposition.sum_ite_coeff_eq_residue_mul)}`Contour.PolarPartDecomposition.sum_ite_coeff_eq_residue_mul`
+  — a weight carried by the simple-pole coefficient alone sums to $`\operatorname{Res}_s f` times
+  that weight; the last step of every term-by-term evaluation of a polar part.
+* {forward (full := TauCeti.Contour.PolarPartDecomposition.intervalIntegral_deriv_smul_analyticRemainder_eq_zero)}`Contour.PolarPartDecomposition.intervalIntegral_deriv_smul_analyticRemainder_eq_zero`
+  — the contour integral of the analytic remainder along a closed null-homologous absolutely
+  continuous curve in $`U` vanishes, by the homology Cauchy theorem.
+* {forward (full := TauCeti.Contour.PolarPartDecomposition.intervalIntegrable_polarPart_mul_deriv_truncated)}`Contour.PolarPartDecomposition.intervalIntegrable_polarPart_mul_deriv_truncated`
+  — the $`\varepsilon`-truncated polar-part integrand along a measurable curve with
+  interval-integrable derivative is interval-integrable, for every $`\varepsilon > 0` — the
+  integrability clause of
+  {forward_lean (ns := TauCeti.Contour.PolarPartDecomposition)}`HasCauchyPVAt` for a polar part.
 
 ## Provenance
 
-The structure is migrated from `PolarPartDecomposition` of `HungerbuhlerWasem.lean` in the
-AINTLIB `LeanModularForms` development; the remainder-integral theorem is its
-`analyticRemainder_contourIntegral_zero`, which there re-runs Dixon's argument inline and here is
-a direct application of `Contour.homologyCauchyTheorem`. The constructor is migrated from
-`polarPartDecomposition_of_meromorphic` of `LaurentExtraction.lean` there, with the ℂ-indexed
-case splits replaced by `S`-indexed data throughout; the truncated-integrand integrability
-lemma is adapted from `cpvIntegrand_polarPart_intervalIntegrable` of `MultiPoleDCT.lean`, with
-the Lipschitz bound on the curve replaced by interval-integrability of the derivative. See
-N. Hungerbühler, M. Wasem, *Non-integer
-valued winding numbers and a generalized Residue Theorem*, arXiv:1808.00997, §3.
+The structure is migrated from
+{forward (full := TauCeti.Contour.PolarPartDecomposition)}`PolarPartDecomposition` of
+{module -checked}`TauCeti.Analysis.Contour.HungerbuhlerWasem` in the AINTLIB LeanModularForms
+development; the remainder-integral theorem is its analytic-remainder contour-integral lemma, which
+there re-runs Dixon's argument inline and here is a direct application of
+{name (full := TauCeti.Contour.homologyCauchyTheorem)}`Contour.homologyCauchyTheorem`. The
+constructor is migrated from meromorphic polar-part decomposition constructor of Laurent-extraction
+file there, with the ℂ-indexed case splits replaced by $`S`-indexed data throughout; the
+truncated-integrand integrability lemma is adapted from interval-integrability lemma for the
+polar-part principal-value integrand of multi-pole dominated-convergence file, with the Lipschitz
+bound on the curve replaced by interval-integrability of the derivative. See N. Hungerbühler, M.
+Wasem, *Non-integer valued winding numbers and a generalized Residue Theorem*, arXiv:1808.00997, §3.
 -/
 
 public section
@@ -67,31 +77,32 @@ open Filter MeasureTheory Set Topology
 
 open scoped Interval
 
-/-- **Polar-part decomposition** of `f` on `U` at the finite singular set `S`: explicit finite
-Laurent tails at the points of `S` whose removal from `f` leaves a function differentiable on all
-of `U`, with the residue at each `s ∈ S` read off as the first Laurent coefficient. The data is
-indexed by `S`, so a decomposition carries nothing beyond what its laws constrain; the polar part
-is pinned for every `z` (at `z = s` the Laurent sum takes the junk value `0`, by division by
-zero in `ℂ`). -/
+/-- *Polar-part decomposition* of {lean}`f` on {lean}`U` at the finite singular set {lean}`S`:
+explicit finite Laurent tails at the points of {lean}`S` whose removal from {lean}`f` leaves a
+function differentiable on all of {lean}`U`, with the residue at each $`s \in S` read off as the
+first Laurent coefficient. The data is indexed by {lean}`S`, so a decomposition carries nothing
+beyond what its laws constrain; the polar part is pinned for every $`z` (at $`z = s` the Laurent sum
+takes the junk value $`0`, by division by zero in $`\mathbb{C}`). -/
 structure PolarPartDecomposition (f : ℂ → ℂ) (S : Finset ℂ) (U : Set ℂ) where
-  /-- The order of the polar part at each pole (`0` for no pole). -/
+  /-- The order of the polar part at each pole ($`0` for no pole). -/
   order : S → ℕ
   /-- The Laurent coefficients of the polar part at each pole. -/
   coeff : (s : S) → Fin (order s) → ℂ
-  /-- The polar part at each pole, as a function of `z`. -/
+  /-- The polar part at each pole, as a function of $`z`. -/
   polarPart : S → ℂ → ℂ
-  /-- The polar part at `s` is the explicit Laurent sum `∑ k, coeff s k / (z - s)^(k+1)`. -/
+  /-- The polar part at {lean}`s` is the explicit Laurent sum
+  $`\sum_k \frac{\operatorname{coeff}(s, k)}{(z - s)^{k+1}}`. -/
   polarPart_eq : ∀ (s : S) (z : ℂ),
     polarPart s z = ∑ k : Fin (order s), coeff s k / (z - (s : ℂ)) ^ (k.val + 1)
-  /-- The residue at `s ∈ S` is the first Laurent coefficient, or zero for an empty polar
+  /-- The residue at $`s \in S` is the first Laurent coefficient, or zero for an empty polar
   part. -/
   residue_eq : ∀ s : S,
     residue f s = if h : 0 < order s then coeff s ⟨0, h⟩ else 0
-  /-- The function `f` minus the total polar part, extended to all of `U`. -/
+  /-- The function {lean}`f` minus the total polar part, extended to all of {lean}`U`. -/
   analyticRemainder : ℂ → ℂ
-  /-- The analytic remainder is differentiable on all of `U`. -/
+  /-- The analytic remainder is differentiable on all of {lean}`U`. -/
   analyticRemainder_differentiableOn : DifferentiableOn ℂ analyticRemainder U
-  /-- Off the singular set, `f` is the analytic remainder plus the total polar part. -/
+  /-- Off the singular set, {lean}`f` is the analytic remainder plus the total polar part. -/
   f_eq : ∀ z ∈ U \ (↑S : Set ℂ),
     f z = analyticRemainder z + ∑ s ∈ S.attach, polarPart s z
 
@@ -99,11 +110,11 @@ namespace PolarPartDecomposition
 
 variable {f : ℂ → ℂ} {S : Finset ℂ} {U : Set ℂ}
 
-/-- **Only the simple-pole coefficient survives.** Summing the Laurent coefficients at `s` against
-a weight `c` carried by the simple-pole term alone leaves `Res_s f · c`, the empty polar part
-included (both sides are then `0`). Every evaluation of a polar part term by term — as a contour
-integral or as a principal value — bottoms out here, the higher-order terms having already been
-shown to contribute nothing. -/
+/-- *Only the simple-pole coefficient survives.* Summing the Laurent coefficients at {lean}`s`
+against a weight {lean}`c` carried by the simple-pole term alone leaves
+$`\operatorname{Res}_s f \cdot c`, the empty polar part included (both sides are then $`0`). Every
+evaluation of a polar part term by term — as a contour integral or as a principal value — bottoms
+out here, the higher-order terms having already been shown to contribute nothing. -/
 theorem sum_ite_coeff_eq_residue_mul (decomp : PolarPartDecomposition f S U) (s : S) (c : ℂ) :
     (∑ k : Fin (decomp.order s), if k.val = 0 then decomp.coeff s k * c else 0)
       = residue f s * c := by
@@ -120,9 +131,9 @@ theorem sum_ite_coeff_eq_residue_mul (decomp : PolarPartDecomposition f S U) (s 
     rw [Finset.sum_congr rfl fun k _ => h_pick k, Finset.sum_ite_eq' Finset.univ,
       ite_eq_left (Finset.mem_univ _), decomp.residue_eq s, dite_eq_left h_pos]
 
-/-- **The analytic remainder integrates to zero** along any closed null-homologous absolutely
-continuous curve in `U` — even one passing through the poles of `f`, since the remainder
-extends differentiably to all of `U`. The homology Cauchy theorem applied to the remainder. -/
+/-- *The analytic remainder integrates to zero* along any closed null-homologous absolutely
+continuous curve in {lean}`U` — even one passing through the poles of {lean}`f`, since the remainder
+extends differentiably to all of {lean}`U`. The homology Cauchy theorem applied to the remainder. -/
 theorem intervalIntegral_deriv_smul_analyticRemainder_eq_zero
     (decomp : PolarPartDecomposition f S U)
     (hU : IsOpen U) {γ : ℝ → ℂ} {a b : ℝ} (hγ_ac : AbsolutelyContinuousOnInterval γ a b)
@@ -132,7 +143,7 @@ theorem intervalIntegral_deriv_smul_analyticRemainder_eq_zero
 
 end PolarPartDecomposition
 
-/-- **The total polar part** over the singular set: the sum of the canonical per-point polar
+/-- *The total polar part* over the singular set: the sum of the canonical per-point polar
 parts. -/
 def meromorphicPolarPartTotal {f : ℂ → ℂ} {S : Finset ℂ}
     (hMero : ∀ s ∈ S, MeromorphicAt f s) (z : ℂ) : ℂ :=
@@ -146,7 +157,7 @@ theorem meromorphicPolarPartTotal_eq_sum {f : ℂ → ℂ} {S : Finset ℂ}
   unfold meromorphicPolarPartTotal
   rfl
 
-/-- The polar parts of the other poles are analytic at `s`. -/
+/-- The polar parts of the other poles are analytic at {lean}`s`. -/
 private theorem otherPolar_analyticAt {f : ℂ → ℂ} {S : Finset ℂ}
     (hMero : ∀ s ∈ S, MeromorphicAt f s) (s : ℂ) :
     AnalyticAt ℂ (fun z => ∑ s' ∈ S.attach.filter (fun s' => s'.val ≠ s),
@@ -155,8 +166,8 @@ private theorem otherPolar_analyticAt {f : ℂ → ℂ} {S : Finset ℂ}
   exact meromorphicPolarPartAt_analyticAt_of_ne (hMero s'.val s'.property)
     ((Finset.mem_filter.mp hs').2).symm
 
-/-- Near each pole, `f` minus the total polar part has an analytic germ: the per-point analytic
-part minus the other poles' (locally analytic) polar parts. -/
+/-- Near each pole, {lean}`f` minus the total polar part has an analytic germ: the per-point
+analytic part minus the other poles' (locally analytic) polar parts. -/
 private theorem exists_analyticAt_sub_polarPartTotal {f : ℂ → ℂ} {S : Finset ℂ}
     (hMero : ∀ s ∈ S, MeromorphicAt f s) {s : ℂ} (hs : s ∈ S) :
     ∃ g : ℂ → ℂ, AnalyticAt ℂ g s ∧
@@ -184,7 +195,7 @@ private theorem exists_analyticAt_sub_polarPartTotal {f : ℂ → ℂ} {S : Fins
     exact ⟨fun h => Subtype.ext h, fun h => by rw [h]⟩]
   rw [Finset.sum_singleton]
 
-/-- Off the singular set, the extended remainder is `f` minus the total polar part. -/
+/-- Off the singular set, the extended remainder is {lean}`f` minus the total polar part. -/
 private theorem remainder_eventuallyEq_off {f : ℂ → ℂ} {S : Finset ℂ}
     (hMero : ∀ s ∈ S, MeromorphicAt f s) {z : ℂ} (hz : z ∉ (↑S : Set ℂ)) :
     (fun w => if w ∈ (↑S : Set ℂ) then
@@ -202,9 +213,10 @@ private theorem eventually_notMem_nhdsNE (S : Finset ℂ) (z : ℂ) :
     (hcl.isOpen_compl.mem_nhds (by simp)), self_mem_nhdsWithin] with w hwc hwne hwS
   exact hwc ⟨hwS, hwne⟩
 
-/-- At a singular point, the limit-patched remainder is differentiable: on a punctured
-neighbourhood it agrees with the analytic germ of `f` minus the total polar part
-(`exists_analyticAt_sub_polarPartTotal`), and at the point itself it takes the germ's value. -/
+/-- At a singular point, the limit-patched remainder is differentiable: on a punctured neighbourhood
+it agrees with the analytic germ of {lean}`f` minus the total polar part
+({name}`exists_analyticAt_sub_polarPartTotal`), and at the point itself it takes the germ's value.
+-/
 private theorem remainder_differentiableAt_mem {f : ℂ → ℂ} {S : Finset ℂ}
     (hMero : ∀ s ∈ S, MeromorphicAt f s) {z : ℂ} (hzS : z ∈ (↑S : Set ℂ)) :
     DifferentiableAt ℂ (fun w => if w ∈ (↑S : Set ℂ) then
@@ -234,8 +246,9 @@ private theorem remainder_differentiableAt_mem {f : ℂ → ℂ} {S : Finset ℂ
 
 namespace PolarPartDecomposition
 
-/-- **A polar decomposition makes `f` meromorphic at each point of the open set `U`.** Near
-`s ∈ U` the function `f` is the analytic remainder plus finitely many Laurent tails. -/
+/-- *A polar decomposition makes {lean}`f` meromorphic at each point of the open set {lean}`U`.*
+Near $`s \in U` the function {lean}`f` is the analytic remainder plus finitely many Laurent tails.
+-/
 theorem meromorphicAt {f : ℂ → ℂ} {S : Finset ℂ} {U : Set ℂ} (decomp : PolarPartDecomposition f S U)
     (hU : IsOpen U) {s : ℂ} (hsU : s ∈ U) : MeromorphicAt f s := by
   have h_rem : MeromorphicAt decomp.analyticRemainder s :=
@@ -253,11 +266,11 @@ theorem meromorphicAt {f : ℂ → ℂ} {S : Finset ℂ} {U : Set ℂ} (decomp :
     eventually_nhdsWithin_of_eventually_nhds (hU.mem_nhds hsU)] with z hz hzU
   exact (decomp.f_eq z ⟨hzU, hz⟩).symm
 
-/-- **The decomposition of a meromorphic integrand.** From `f` differentiable on `U \ S` and
-meromorphic at each `s ∈ S`, the canonical Laurent data assembles into a
-`PolarPartDecomposition f S U`: the orders are the canonical polar orders — so they are
-evaluable by callers, in particular `1` at simple poles — and the analytic remainder is
-`f` minus the total polar part, extended across the poles by its limits. The set `U` is arbitrary:
+/-- *The decomposition of a meromorphic integrand.* From {lean}`f` differentiable on {lean}`U \ S`
+and meromorphic at each $`s \in S`, the canonical Laurent data assembles into a
+{lean}`PolarPartDecomposition f S U`: the orders are the canonical polar orders — so they are
+evaluable by callers, in particular $`1` at simple poles — and the analytic remainder is {lean}`f`
+minus the total polar part, extended across the poles by its limits. The set {lean}`U` is arbitrary:
 meromorphy supplies the local extension at the listed singularities, and away from them only
 within-set differentiability is needed. -/
 noncomputable def ofMeromorphic {f : ℂ → ℂ} {S : Finset ℂ} {U : Set ℂ}
@@ -307,14 +320,14 @@ variable {f : ℂ → ℂ} {S : Finset ℂ} {U : Set ℂ}
   {hf : DifferentiableOn ℂ f (U \ (↑S : Set ℂ))} {hMero : ∀ s ∈ S, MeromorphicAt f s}
 
 /-- The constructed order is the canonical polar order — evaluable by callers, in particular
-`1` at simple poles (`meromorphicPolarOrderAt_eq_one`). -/
+$`1` at simple poles ({name}`meromorphicPolarOrderAt_eq_one`). -/
 @[simp] theorem ofMeromorphic_order (s : S) :
     (ofMeromorphic hf hMero).order s = meromorphicPolarOrderAt f s := by
   unfold ofMeromorphic
   rfl
 
 /-- The constructed coefficients are the canonical Laurent coefficients, along the index
-identification `ofMeromorphic_order`. -/
+identification {name}`ofMeromorphic_order`. -/
 @[simp] theorem ofMeromorphic_coeff (s : S) (k : Fin ((ofMeromorphic hf hMero).order s)) :
     (ofMeromorphic hf hMero).coeff s k =
       meromorphicPolarCoeffAt (hMero s s.property) (Fin.cast (ofMeromorphic_order s) k) := by
@@ -327,7 +340,7 @@ identification `ofMeromorphic_order`. -/
   unfold ofMeromorphic
   rfl
 
-/-- Off the singular set, the constructed analytic remainder is `f` minus the total polar
+/-- Off the singular set, the constructed analytic remainder is {lean}`f` minus the total polar
 part. -/
 theorem ofMeromorphic_analyticRemainder {z : ℂ} (hz : z ∉ (↑S : Set ℂ)) :
     (ofMeromorphic hf hMero).analyticRemainder z =
@@ -335,10 +348,11 @@ theorem ofMeromorphic_analyticRemainder {z : ℂ} (hz : z ∉ (↑S : Set ℂ)) 
   unfold ofMeromorphic
   exact ite_eq_right hz
 
-/-- **The truncated polar-part integrand is interval-integrable** for every `ε > 0`: off the
-`ε`-ball around the pole, the Laurent tail is bounded by `∑ k, ‖coeff s k‖ / ε ^ (k+1)`, so the
-integrand is dominated by a constant multiple of `‖deriv γ‖` — the integrability clause of
-`HasCauchyPVAt` for a polar part along a curve crossing the pole. -/
+/-- *The truncated polar-part integrand is interval-integrable* for every $`\varepsilon > 0`: off
+the {lean}`ε`-ball around the pole, the Laurent tail is bounded by
+{lean}`∑ k, ‖decomp.coeff s k‖ / ε ^ (k.val + 1)`, so the integrand is dominated by a constant
+multiple of $`\|\operatorname{deriv}(\gamma)\|` — the integrability clause of {name}`HasCauchyPVAt`
+for a polar part along a curve crossing the pole. -/
 theorem intervalIntegrable_polarPart_mul_deriv_truncated (decomp : PolarPartDecomposition f S U)
     (s : S) {γ : ℝ → ℂ} {a b : ℝ} (hγ_meas : Measurable γ)
     (hderiv_int : IntervalIntegrable (fun t => deriv γ t) MeasureTheory.volume a b)

@@ -10,6 +10,8 @@ public import TauCeti.Analysis.Convex.Along
 
 import TauCeti.Analysis.Convex.Function.Uniform
 
+set_option doc.verso true
+
 /-!
 # Strong convexity along affine segments
 

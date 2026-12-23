@@ -8,23 +8,30 @@ module
 public import TauCeti.Analysis.Complex.Wirtinger.Basic
 public import Mathlib.Analysis.Normed.Module.Multilinear.Curry
 import TauCeti.Analysis.Normed.Module.RCLike.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Iterated derivatives of a Wirtinger derivative on the plane
 
-For `g : ℂ → F`, the function `w ↦ ∂g(w) 1` is the image of the real derivative `Dg` under the
-fixed real-linear map `φ ↦ (φ 1 - i φ i) / 2` of norm at most one. Consequently its derivative of
-order `i` is the derivative of order `i + 1` of `g`, curried on the right and followed by this
-map. Derivative bounds for `g` therefore pass to `∂g(·) 1` with constant one.
+For $`g : \mathbb{C} \to F`, the function $`w \mapsto \partial g(w) 1` is the image of the real
+derivative $`Dg` under the fixed real-linear map $`\varphi \mapsto (\varphi 1 - i \varphi i) / 2` of
+norm at most one. Consequently its derivative of order $`i` is the derivative of order $`i + 1` of
+$`g`, curried on the right and followed by this map. Derivative bounds for $`g` therefore pass to
+$`\partial g(\cdot) 1` with constant one.
 
 ## Main declarations
 
-* `TauCeti.wirtingerOne`: the map `φ ↦ (φ 1 - i φ i) / 2`, with `‖wirtingerOne‖ ≤ 1`.
-* `TauCeti.wirtingerOneCurryRight i`: the map from `(i + 1)`-multilinear maps to `i`-multilinear
-  maps obtained by currying on the right and applying `wirtingerOne`; it does not increase norms.
-* `TauCeti.wirtingerDeriv_one_eq_comp`: `(fun w ↦ ∂g(w) 1) = wirtingerOne ∘ Dg`.
-* `TauCeti.iteratedFDeriv_wirtingerDeriv_one`: for `g` of class `C^{i+1}`,
-  `D^i (∂g(·) 1) = wirtingerOneCurryRight i (D^{i+1} g)`.
+* {forward}`TauCeti.wirtingerOne`: the map $`\varphi \mapsto (\varphi 1 - i \varphi i) / 2`, with
+  {forward_lean (ns := TauCeti)}`‖wirtingerOne (F := ℂ)‖ ≤ 1`.
+* {forward}`TauCeti.wirtingerOneCurryRight` $`i`: the map from $`(i + 1)`-multilinear maps to
+  $`i`-multilinear maps obtained by currying on the right and applying
+  {forward (full := TauCeti.wirtingerOne)}`wirtingerOne`; it does not increase norms.
+* {forward}`TauCeti.wirtingerDeriv_one_eq_comp`:
+  $`(w \mapsto \partial g(w) 1) = \operatorname{wirtingerOne} \circ Dg`.
+* {forward}`TauCeti.iteratedFDeriv_wirtingerDeriv_one`: for $`g` of class $`C^{i+1}`,
+  $`D^i (\partial g(\cdot) 1) = \operatorname{wirtingerOneCurryRight}(i, D^{i+1} g)`.
 -/
 
 public noncomputable section
@@ -36,8 +43,8 @@ namespace TauCeti
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [NormedSpace ℝ F]
   [IsScalarTower ℝ ℂ F]
 
-/-- The complex-linear part of a real-linear map `φ : ℂ → F`, evaluated at `1`:
-`φ ↦ (φ 1 - i φ i) / 2`. Applied to `D g x` it gives `∂ g x 1`. -/
+/-- The complex-linear part of a real-linear map $`\varphi : \mathbb{C} \to F`, evaluated at $`1`:
+$`\varphi \mapsto (\varphi 1 - i \varphi i) / 2`. Applied to $`D g x` it gives $`\partial g x 1`. -/
 def wirtingerOne : (ℂ →L[ℝ] F) →L[ℝ] F :=
   LinearMap.mkContinuous
     { toFun φ := (2 : ℂ)⁻¹ • (φ 1 - I • φ (I • 1))
@@ -65,8 +72,8 @@ theorem wirtingerOne_apply (φ : ℂ →L[ℝ] F) :
 theorem norm_wirtingerOne_le : ‖(wirtingerOne : (ℂ →L[ℝ] F) →L[ℝ] F)‖ ≤ 1 :=
   LinearMap.mkContinuous_norm_le _ zero_le_one _
 
-/-- The derivative of order `i` of `∂ g (·) 1` in terms of the derivative of order `i + 1` of
-`g`: curry on the right, then apply `wirtingerOne`. -/
+/-- The derivative of order {lean}`i` of $`\partial g (\cdot) 1` in terms of the derivative of order
+$`i + 1` of $`g`: curry on the right, then apply {name}`wirtingerOne`. -/
 def wirtingerOneCurryRight (i : ℕ) : (ℂ [×i + 1]→L[ℝ] F) →L[ℝ] (ℂ [×i]→L[ℝ] F) :=
   (ContinuousLinearMap.compContinuousMultilinearMapL ℝ (fun _ : Fin i ↦ ℂ) (ℂ →L[ℝ] F) F
       wirtingerOne).comp
@@ -85,16 +92,17 @@ theorem norm_wirtingerOneCurryRight_apply_le (i : ℕ) (Φ : ℂ [×i + 1]→L[�
   rw [wirtingerOneCurryRight_apply]
   exact h.trans (mul_le_of_le_one_left (norm_nonneg _) norm_wirtingerOne_le)
 
-/-- The function `w ↦ ∂ g w 1` is `wirtingerOne` applied to the real derivative of `g`. -/
+/-- The function $`w \mapsto \partial g w 1` is {name}`wirtingerOne` applied to the real derivative
+of {lean}`g`. -/
 theorem wirtingerDeriv_one_eq_comp (g : ℂ → F) :
     (fun w ↦ wirtingerDeriv g w 1) = (wirtingerOne : (ℂ →L[ℝ] F) →L[ℝ] F) ∘ fderiv ℝ g := by
   -- The real action is uniquely determined by the compatible complex action.
   cases NormedSpace.restrictScalars_eq (𝕜 := ℝ) (𝕜' := ℂ) (E := F)
   exact funext fun w ↦ by rw [Function.comp_apply, wirtingerOne_apply, wirtingerDeriv_apply]
 
-/-- **The iterated derivatives of `∂ g (·) 1`.** For `g` of class `C^{i+1}`, the derivative of
-order `i` of `w ↦ ∂ g w 1` is the image of the derivative of order `i + 1` of `g` under the fixed
-map `wirtingerOneCurryRight i`. -/
+/-- *The iterated derivatives of $`\partial g (\cdot) 1`.* For {lean}`g` of class $`C^{i+1}`, the
+derivative of order {lean}`i` of $`w \mapsto \partial g w 1` is the image of the derivative of order
+$`i + 1` of {lean}`g` under the fixed map {lean}`wirtingerOneCurryRight (F := F) i`. -/
 theorem iteratedFDeriv_wirtingerDeriv_one {g : ℂ → F} {i : ℕ}
     (hg : ContDiff ℝ (i + 1 : ℕ) g) (x : ℂ) :
     iteratedFDeriv ℝ i (fun w ↦ wirtingerDeriv g w 1) x =

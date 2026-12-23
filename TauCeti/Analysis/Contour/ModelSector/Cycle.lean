@@ -8,28 +8,34 @@ module
 public import TauCeti.Analysis.Contour.Cycle.Basic
 public import TauCeti.Analysis.Contour.ModelSector.Closed
 import TauCeti.Analysis.Calculus.ContDiff.PiecewiseC1On.AbsolutelyContinuous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Model sectors as contour cycles
 
-Hungerbühler--Wasem Proposition 2.2 decomposes a closed immersed curve, as a contour cycle, into
-a cycle avoiding the distinguished point and one model-sector cycle for each crossing.  The raw
-model sector, its piecewise-`C¹` regularity, and its winding number are constructed in
-`ModelSector.Closed`; this file packages it as the closed-curve generator that the cycle
-decomposition uses.
+Hungerbühler--Wasem Proposition 2.2 decomposes a closed immersed curve, as a contour cycle, into a
+cycle avoiding the distinguished point and one model-sector cycle for each crossing. The raw model
+sector, its piecewise-$`C^1` regularity, and its winding number are constructed in
+{module}`TauCeti.Analysis.Contour.ModelSector.Closed`; this file packages it as the closed-curve
+generator that the cycle decomposition uses.
 
 ## Main definitions
 
-* `Contour.modelSectorCurve` -- the model sector as a closed absolutely continuous curve.
-* `Contour.modelSectorCycle` -- the corresponding one-generator contour cycle.
+* {forward (full := TauCeti.Contour.modelSectorCurve)}`Contour.modelSectorCurve` -- the model sector
+  as a closed absolutely continuous curve.
+* {forward (full := TauCeti.Contour.modelSectorCycle)}`Contour.modelSectorCycle` -- the
+  corresponding one-generator contour cycle.
 
 ## Main results
 
-* `Contour.Cycle.integral_modelSectorCycle` -- its cycle integral is the raw contour integral.
-* `Contour.Cycle.windingNumber_modelSectorCycle_eq_raw` -- its cycle winding number is the raw
-  winding number.
-* `Contour.Cycle.windingNumber_modelSectorCycle` -- at the sector center its winding number is
-  `α / 2π`.
+* {forward (full := TauCeti.Contour.Cycle.integral_modelSectorCycle)}`Contour.Cycle.integral_modelSectorCycle`
+  -- its cycle integral is the raw contour integral.
+* {forward (full := TauCeti.Contour.Cycle.windingNumber_modelSectorCycle_eq_raw)}`Contour.Cycle.windingNumber_modelSectorCycle_eq_raw`
+  -- its cycle winding number is the raw winding number.
+* {forward (full := TauCeti.Contour.Cycle.windingNumber_modelSectorCycle)}`Contour.Cycle.windingNumber_modelSectorCycle`
+  -- at the sector center its winding number is $`\alpha / 2\pi`.
 
 ## References
 
@@ -56,13 +62,13 @@ def modelSectorCurve (z₀ : ℂ) (r φ α : ℝ) (hr : 0 ≤ r) (hα : 0 ≤ α
 def modelSectorCycle (z₀ : ℂ) (r φ α : ℝ) (hr : 0 ≤ r) (hα : 0 ≤ α) : Cycle :=
   FreeAddCommGroup.of (modelSectorCurve z₀ r φ α hr hα)
 
-/-- The bundled model sector starts at `-r`. -/
+/-- The bundled model sector starts at $`-r`. -/
 @[simp]
 theorem modelSectorCurve_a (z₀ : ℂ) (r φ α : ℝ) (hr : 0 ≤ r) (hα : 0 ≤ α) :
     (modelSectorCurve z₀ r φ α hr hα).a = -r := by
   rw [modelSectorCurve, AbsolutelyContinuousClosedCurve.of_a]
 
-/-- The bundled model sector ends at `r + α`. -/
+/-- The bundled model sector ends at $`r + \alpha`. -/
 @[simp]
 theorem modelSectorCurve_b (z₀ : ℂ) (r φ α : ℝ) (hr : 0 ≤ r) (hα : 0 ≤ α) :
     (modelSectorCurve z₀ r φ α hr hα).b = r + α := by
@@ -103,8 +109,8 @@ theorem windingNumber_modelSectorCycle_eq_raw (z z₀ : ℂ) (r φ α : ℝ) (hr
       Contour.windingNumber (modelSector z₀ r φ α) (-r) (r + α) z := by
   rw [modelSectorCycle, modelSectorCurve, windingNumber_of_raw]
 
-/-- **The model-sector cycle has winding number `α / 2π` about its corner.** This is the cycle
-form of `Contour.windingNumber_closedModelSector`, ready to be summed in the finite crossing
+/-- *The model-sector cycle has winding number $`\alpha / 2\pi` about its corner.* This is the cycle
+form of {name}`Contour.windingNumber_closedModelSector`, ready to be summed in the finite crossing
 decomposition of Hungerbühler--Wasem Proposition 2.2. -/
 theorem windingNumber_modelSectorCycle {z₀ : ℂ} {r : ℝ} (hr : 0 < r) (φ : ℝ) {α : ℝ}
     (hα : 0 ≤ α) :

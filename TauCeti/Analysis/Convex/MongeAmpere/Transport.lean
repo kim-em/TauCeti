@@ -9,94 +9,103 @@ public import TauCeti.Analysis.Convex.MongeAmpere.Basic
 public import Mathlib.Probability.HasLaw
 import TauCeti.Analysis.Convex.GradientCluster
 import TauCeti.MeasureTheory.Measure.WithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weighted Monge–Ampère measures of transport potentials
 
-Let `E` be a finite-dimensional real inner product space, `f : E → EReal` convex (convex real
-epigraph, never `⊥`) with `D` the interior of its effective domain, and let `μ` and `ν` be
-measures on `E` with `ν` absolutely continuous with respect to an additive Haar measure. The
-weighted Monge–Ampère measure `MA_{f,ν}(s) = ν(∂f(s ∩ D))` (`TauCeti.mongeAmpereMeasure ν f`)
-gives the weak sense in which `f` solves the transport equation `g₁(∇f) det D²f = g₀` for
-densities `μ = g₀ dx` and `ν = g₁ dy`: then `MA_{f,ν}(s) = ∫_{∂f(s ∩ D)} g₁`, and the equation
-`MA_{f,ν} = μ` says `∫_{∂f(s ∩ D)} g₁ = ∫_s g₀` for every measurable `s`, without dividing by
-`g₁(∇f)` or differentiating `∇f`.
+Let $`E` be a finite-dimensional real inner product space, `f : E → EReal` convex (convex real
+epigraph, never `⊥`) with $`D` the interior of its effective domain, and let $`\mu` and $`\nu` be
+measures on $`E` with $`\nu` absolutely continuous with respect to an additive Haar measure. The
+weighted Monge–Ampère measure `MA_{f,ν}(s) = ν(∂f(s ∩ D))` (`TauCeti.mongeAmpereMeasure ν f`) gives
+the weak sense in which $`f` solves the transport equation $`g_1(\nabla f) \det D^2f = g_0` for
+densities $`\mu = g_0 dx` and $`\nu = g_1 dy`: then `MA_{f,ν}(s) = ∫_{∂f(s ∩ D)} g₁`, and the
+equation `MA_{f,ν} = μ` says $`\int_{\partial f(s \cap D)} g_1 = \int_s g_0` for every measurable
+$`s`, without dividing by $`g_1(\nabla f)` or differentiating $`\nabla f`.
 
-This file shows that a transport map selecting subgradients of `f` makes `f` a weak solution:
-if `T x ∈ ∂f(x)` for `μ`-almost every `x`, `μ` is carried by `D`, and `T` pushes `μ` to `ν`,
-then `MA_{f,ν} = μ` (`TauCeti.mongeAmpereMeasure_eq_of_hasLaw`). Absolute continuity of `ν` is
-what makes the subgradient images of disjoint sets `ν`-almost disjoint: almost no point is a
-subgradient at two distinct points (`TauCeti.measure_setOf_exists_ne_mem_subdifferential_eq_zero`),
-so `T⁻¹(∂f(s ∩ D))` agrees with `s` up to a `μ`-null set.
+This file shows that a transport map selecting subgradients of $`f` makes $`f` a weak solution: if
+$`T x \in \partial f(x)` for $`\mu`-almost every $`x`, $`\mu` is carried by $`D`, and $`T` pushes
+$`\mu` to $`\nu`, then `MA_{f,ν} = μ` ({forward}`TauCeti.mongeAmpereMeasure_eq_of_hasLaw`). Absolute
+continuity of $`\nu` is what makes the subgradient images of disjoint sets $`\nu`-almost disjoint:
+almost no point is a subgradient at two distinct points
+({name}`TauCeti.measure_setOf_exists_ne_mem_subdifferential_eq_zero`), so
+$`T^{-1}(\partial f(s \cap D))` agrees with $`s` up to a $`\mu`-null set.
 
-Conversely, if `μ` is absolutely continuous as well and `ν` is carried by the subgradient image
-`∂f(D)`, then `MA_{f,ν} = μ` forces the gradient of `f` to push `μ` to `ν`
-(`TauCeti.hasLaw_gradient_of_mongeAmpereMeasure_eq`). The coverage hypothesis cannot be dropped:
-`MA_{f,ν}` does not see the part of `ν` outside `∂f(D)`. Together, these characterise the
-potentials whose gradient pushes an absolutely continuous `μ` to an absolutely continuous `ν`
-(`TauCeti.hasLaw_gradient_and_ae_ne_top_iff_mongeAmpereMeasure_eq_and_ae_mem_subgradientImage`).
+Conversely, if $`\mu` is absolutely continuous as well and $`\nu` is carried by the subgradient
+image $`\partial f(D)`, then `MA_{f,ν} = μ` forces the gradient of $`f` to push $`\mu` to $`\nu`
+({forward}`TauCeti.hasLaw_gradient_of_mongeAmpereMeasure_eq`). The coverage hypothesis cannot be
+dropped: `MA_{f,ν}` does not see the part of $`\nu` outside $`\partial f(D)`. Together, these
+characterise the potentials whose gradient pushes an absolutely continuous $`\mu` to an absolutely
+continuous $`\nu`
+({forward}`TauCeti.hasLaw_gradient_and_ae_ne_top_iff_mongeAmpereMeasure_eq_and_ae_mem_subgradientImage`).
 Applied to the potential of Brenier's theorem, this says that the Brenier potential is a weak
 solution of its transport equation
 (`TauCeti.exists_isKantorovichOptimalTransportMap_gradient_and_mongeAmpereMeasure_eq`, in
-`TauCeti.MeasureTheory.OptimalTransport.Brenier`).
+{module -checked}`TauCeti.MeasureTheory.OptimalTransport.Brenier`).
 
-A weak solution need not be an *Aleksandrov* solution, one whose unweighted measure
-`MA_f(s) = ρ(∂f(s ∩ D))`, for an additive Haar measure `ρ`, is `g₀ / g₁(∇f) dx`. Because
-`g⁻¹ (g ρ) ≤ ρ`, the lower inequality `(g ∘ T)⁻¹ μ ≤ MA_f` holds unconditionally for any target
-set, with no convexity or finiteness assumption on `g`
-(`TauCeti.withDensity_inv_le_mongeAmpereMeasure`,
-`TauCeti.withDensity_div_le_mongeAmpereMeasure`). For `ν = g ρ` with `g` finite almost everywhere,
-the transport identity holds for every weight `h`, `MA_{f, h ν} = h (T x) μ`, and splitting `ρ`
-into `g⁻¹ ν` and its restriction to `{g = 0}` gives
+A weak solution need not be an _Aleksandrov_ solution, one whose unweighted measure
+`MA_f(s) = ρ(∂f(s ∩ D))`, for an additive Haar measure $`\rho`, is $`g_0 / g_1(\nabla f) dx`.
+Because `g⁻¹ (g ρ) ≤ ρ`, the lower inequality `(g ∘ T)⁻¹ μ ≤ MA_f` holds unconditionally for any
+target set, with no convexity or finiteness assumption on $`g`
+({forward}`TauCeti.withDensity_inv_le_mongeAmpereMeasure`,
+{forward}`TauCeti.withDensity_div_le_mongeAmpereMeasure`). For $`\nu = g \rho` with $`g` finite
+almost everywhere, the transport identity holds for every weight $`h`, `MA_{f, h ν} = h (T x) μ`,
+and splitting $`\rho` into $`g^{-1} \nu` and its restriction to `{g = 0}` gives
 
   `MA_f = (g ∘ T)⁻¹ μ + MA_{f, ρ|{g = 0}}`.
 
-The second term is subgradient mass that the target does not see, and it vanishes (globally or on
-a measurable source set `X`) exactly when `∂f(D) ∩ {g = 0}` or `∂f(X ∩ D) ∩ {g = 0}` is `ρ`-null.
-When `μ = f₀ ρ|_X` has almost-everywhere positive density on an open set `X` and `∇f` pushes `μ`
-to `g ρ|_Y` on a convex set `Y` where `0 < g < ∞` almost everywhere, Rockafellar's gradient-cluster
-theorem forces `X ⊆ D` and `∂f(X) ⊆ closure Y` automatically, so `(MA_f)|_X = (f₀ / g ∘ ∇f) ρ|_X`
-for *every* such transporting convex potential
-(`TauCeti.subgradientImage_subset_and_restrict_mongeAmpereMeasure_eq_withDensity_div`).
+The second term is subgradient mass that the target does not see, and it vanishes (globally or on a
+measurable source set $`X`) exactly when `∂f(D) ∩ {g = 0}` or `∂f(X ∩ D) ∩ {g = 0}` is $`\rho`-null.
+When $`\mu = f_0 \rho|_X` has almost-everywhere positive density on an open set $`X` and $`\nabla f`
+pushes $`\mu` to $`g \rho|_Y` on a convex set $`Y` where $`0 < g < \infty` almost everywhere,
+Rockafellar's gradient-cluster theorem forces $`X \subseteq D` and
+$`\partial f(X) \subseteq \operatorname{closure}(Y)` automatically, so
+`(MA_f)|_X = (f₀ / g ∘ ∇f) ρ|_X` for _every_ such transporting convex potential
+({forward}`TauCeti.subgradientImage_subset_and_restrict_mongeAmpereMeasure_eq_withDensity_div`).
 
 ## Main statements
 
-* `TauCeti.mongeAmpereMeasure_eq_of_hasLaw` — a transport map from `μ` to `ν` selecting
-  subgradients of `f` gives `MA_{f,ν} = μ`;
-* `TauCeti.hasLaw_gradient_of_mongeAmpereMeasure_eq` — for absolutely continuous `μ`, if
-  `MA_{f,ν} = μ` and `ν` is carried by `∂f(D)`, the gradient of `f` pushes `μ` to `ν`;
-* `TauCeti.hasLaw_gradient_and_ae_ne_top_iff_mongeAmpereMeasure_eq_and_ae_mem_subgradientImage` —
-  for absolutely continuous `μ` and `ν`, the gradient of `f` pushes `μ` to `ν` with `f` finite
-  `μ`-almost everywhere exactly when `MA_{f,ν} = μ` and `ν` is carried by `∂f(D)`;
-* `TauCeti.mongeAmpereMeasure_withDensity_eq_of_hasLaw` — the weighted identity
+* {forward}`TauCeti.mongeAmpereMeasure_eq_of_hasLaw` — a transport map from $`\mu` to $`\nu`
+  selecting subgradients of $`f` gives `MA_{f,ν} = μ`;
+* {forward}`TauCeti.hasLaw_gradient_of_mongeAmpereMeasure_eq` — for absolutely continuous $`\mu`, if
+  `MA_{f,ν} = μ` and $`\nu` is carried by $`\partial f(D)`, the gradient of $`f` pushes $`\mu` to
+  $`\nu`;
+* {forward}`TauCeti.hasLaw_gradient_and_ae_ne_top_iff_mongeAmpereMeasure_eq_and_ae_mem_subgradientImage`
+  — for absolutely continuous $`\mu` and $`\nu`, the gradient of $`f` pushes $`\mu` to $`\nu` with
+  $`f` finite $`\mu`-almost everywhere exactly when `MA_{f,ν} = μ` and $`\nu` is carried by
+  $`\partial f(D)`;
+* {forward}`TauCeti.mongeAmpereMeasure_withDensity_eq_of_hasLaw` — the weighted identity
   `MA_{f, h ν} = h (T x) μ`;
-* `TauCeti.withDensity_inv_le_mongeAmpereMeasure`,
-  `TauCeti.withDensity_div_le_mongeAmpereMeasure`, and
-  `TauCeti.smul_restrict_le_mongeAmpereMeasure` — the unconditional lower bound
+* {forward}`TauCeti.withDensity_inv_le_mongeAmpereMeasure`,
+  {forward}`TauCeti.withDensity_div_le_mongeAmpereMeasure`, and
+  {forward}`TauCeti.smul_restrict_le_mongeAmpereMeasure` — the unconditional lower bound
   `(g ∘ T)⁻¹ μ ≤ MA_f`, needing no convexity or measurability of the source or target sets;
-* `TauCeti.mongeAmpereMeasure_eq_withDensity_inv_add` — for `ν = g ρ`, the decomposition
-  `MA_f = (g ∘ T)⁻¹ μ + MA_{f, ρ|{g = 0}}`;
-* `TauCeti.mongeAmpereMeasure_eq_withDensity_inv_iff` and
-  `TauCeti.restrict_mongeAmpereMeasure_eq_withDensity_inv_iff` — `f` is an Aleksandrov solution
-  globally or on a measurable set `X` exactly when the subgradient image meets `{g = 0}` in a null
-  set;
-* `TauCeti.mongeAmpereMeasure_eq_withDensity_inv_of_convex` and
-  `TauCeti.restrict_mongeAmpereMeasure_eq_withDensity_inv_of_convex` — this holds when the slopes
-  lie in the closure of a convex set on which `g` is positive almost everywhere;
-* `TauCeti.subgradientImage_subset_and_restrict_mongeAmpereMeasure_eq_withDensity_div` and
-  `TauCeti.smul_restrict_le_mongeAmpereMeasure_and_le_smul_restrict` — when `∇f` pushes `f₀ ρ|_X`
-  on an open `X` (`f₀ > 0` a.e.) to `g ρ|_Y` on a convex `Y` (`0 < g < ∞` a.e.), `X ⊆ D`,
-  `∂f(X) ⊆ closure Y`, and `(MA_f)|_X = (f₀ / g ∘ ∇f) ρ|_X`, giving the two-sided Aleksandrov
-  pinch `(lam / M) • ρ|_X ≤ (MA_f)|_X ≤ (Lam / m) • ρ|_X` when `lam ≤ f₀ ≤ Lam` and `m ≤ g ≤ M`.
+* {forward}`TauCeti.mongeAmpereMeasure_eq_withDensity_inv_add` — for $`\nu = g \rho`, the
+  decomposition `MA_f = (g ∘ T)⁻¹ μ + MA_{f, ρ|{g = 0}}`;
+* {forward}`TauCeti.mongeAmpereMeasure_eq_withDensity_inv_iff` and
+  {forward}`TauCeti.restrict_mongeAmpereMeasure_eq_withDensity_inv_iff` — $`f` is an Aleksandrov
+  solution globally or on a measurable set $`X` exactly when the subgradient image meets `{g = 0}`
+  in a null set;
+* {forward}`TauCeti.mongeAmpereMeasure_eq_withDensity_inv_of_convex` and
+  {forward}`TauCeti.restrict_mongeAmpereMeasure_eq_withDensity_inv_of_convex` — this holds when the
+  slopes lie in the closure of a convex set on which $`g` is positive almost everywhere;
+* {forward}`TauCeti.subgradientImage_subset_and_restrict_mongeAmpereMeasure_eq_withDensity_div` and
+  {forward}`TauCeti.smul_restrict_le_mongeAmpereMeasure_and_le_smul_restrict` — when $`\nabla f`
+  pushes $`f_0 \rho|_X` on an open $`X` ($`f_0 > 0` a.e.) to $`g \rho|_Y` on a convex $`Y`
+  ($`0 < g < \infty` a.e.), $`X \subseteq D`, $`\partial f(X) \subseteq \operatorname{closure}(Y)`,
+  and `(MA_f)|_X = (f₀ / g ∘ ∇f) ρ|_X`, giving the two-sided Aleksandrov pinch
+  `(lam / M) • ρ|_X ≤ (MA_f)|_X ≤ (Lam / m) • ρ|_X` when `lam ≤ f₀ ≤ Lam` and $`m \le g \le M`.
 
 ## References
 
-* A. Figalli, *The Monge–Ampère Equation and Its Applications*, Zurich Lectures in Advanced
+* A. Figalli, _The Monge–Ampère Equation and Its Applications_, Zurich Lectures in Advanced
   Mathematics, EMS, 2017, §4.6, for Brenier solutions of the second boundary value problem and
   their relation to Aleksandrov solutions.
-* L. A. Caffarelli, *The regularity of mappings with a convex potential*, J. Amer. Math. Soc. 5
+* L. A. Caffarelli, _The regularity of mappings with a convex potential_, J. Amer. Math. Soc. 5
   (1992), 99–104, for Aleksandrov solutions from a convex target.
-* C. Villani, *Topics in Optimal Transportation*, Graduate Studies in Mathematics 58, 2003,
+* C. Villani, _Topics in Optimal Transportation_, Graduate Studies in Mathematics 58, 2003,
   §4.1.
 -/
 
@@ -113,12 +122,13 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E] {ρ : Measure E} [ρ.IsAddHaarMeasure] {μ ν : Measure E}
   {f : E → EReal}
 
-/-- **A transport map selecting subgradients gives a weak solution of the Monge–Ampère
-equation.** Let `f : E → EReal` be convex and never `⊥` on a finite-dimensional real inner
-product space, with `D` the interior of its effective domain, and let `ν` be absolutely continuous
-with respect to an additive Haar measure. If `T` pushes `μ` to `ν`, `μ` is carried by `D`, and
-`T x ∈ ∂f(x)` for `μ`-almost every `x`, then the Monge–Ampère measure of `f` weighted by `ν` is
-`μ`: `ν(∂f(s ∩ D)) = μ(s)` for every measurable `s`. -/
+/-- *A transport map selecting subgradients gives a weak solution of the Monge–Ampère equation.* Let
+{lean}`f : E → EReal` be convex and never `⊥` on a finite-dimensional real inner product space, with
+$`D` the interior of its effective domain, and let {lean}`ν` be absolutely continuous with respect
+to an additive Haar measure. If {lean}`T` pushes {lean}`μ` to {lean}`ν`, {lean}`μ` is carried by
+$`D`, and $`T x \in \partial f(x)` for {lean}`μ`-almost every $`x`, then the Monge–Ampère measure of
+{lean}`f` weighted by {lean}`ν` is {lean}`μ`: $`\nu(\partial f(s \cap D)) = \mu(s)` for every
+measurable $`s`. -/
 theorem mongeAmpereMeasure_eq_of_hasLaw (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2})
     (hbot : ∀ x, f x ≠ ⊥) (hν : ν ≪ ρ) {T : E → E} (hT : HasLaw T ν μ)
     (hD : ∀ᵐ x ∂μ, x ∈ interior {x | f x ≠ ⊤})
@@ -146,12 +156,12 @@ theorem mongeAmpereMeasure_eq_of_hasLaw (hf : Convex ℝ {p : E × ℝ | f p.1 �
   by_contra hxs
   exact hxN ⟨x', x, fun h => hxs (h ▸ hx'.1), hTx, hx⟩
 
-/-- **A weak solution of the Monge–Ampère equation transports by its gradient.** Let
-`f : E → EReal` be convex and never `⊥` on a finite-dimensional real inner product space, with
-`D` the interior of its effective domain, and let `μ` and `ν` be absolutely continuous with
-respect to an additive Haar measure. If the Monge–Ampère measure of `f` weighted by `ν` is `μ`
-and `ν`-almost every point is a subgradient of `f` at a point of `D`, then the gradient of the
-real representative of `f` pushes `μ` to `ν`. -/
+/-- *A weak solution of the Monge–Ampère equation transports by its gradient.* Let
+{lean}`f : E → EReal` be convex and never `⊥` on a finite-dimensional real inner product space, with
+$`D` the interior of its effective domain, and let {lean}`μ` and {lean}`ν` be absolutely continuous
+with respect to an additive Haar measure. If the Monge–Ampère measure of {lean}`f` weighted by
+{lean}`ν` is {lean}`μ` and {lean}`ν`-almost every point is a subgradient of {lean}`f` at a point of
+$`D`, then the gradient of the real representative of {lean}`f` pushes {lean}`μ` to {lean}`ν`. -/
 theorem hasLaw_gradient_of_mongeAmpereMeasure_eq (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2})
     (hbot : ∀ x, f x ≠ ⊥) (hμ : μ ≪ ρ) (hν : ν ≪ ρ) (hMA : mongeAmpereMeasure ν f = μ)
     (hcov : ∀ᵐ y ∂ν, y ∈ subgradientImage (innerₗ E) f (interior {x | f x ≠ ⊤})) :
@@ -203,12 +213,13 @@ theorem hasLaw_gradient_of_mongeAmpereMeasure_eq (hf : Convex ℝ {p : E × ℝ 
       rw [← himage, ← mongeAmpereMeasure_apply ν hf hbot hν ((hGm hB).inter hSm), hMA]
     _ = ν B := measure_inter_conull (mem_ae_iff.1 hcovS)
 
-/-- **Weak solutions of the Monge–Ampère equation are the transporting potentials.** Let
-`f : E → EReal` be convex and never `⊥` on a finite-dimensional real inner product space, with
-`D` the interior of its effective domain, and let `μ` and `ν` be absolutely continuous with
-respect to an additive Haar measure. The gradient of the real representative of `f` pushes `μ`
-to `ν`, with `f` finite `μ`-almost everywhere, exactly when the Monge–Ampère measure of `f`
-weighted by `ν` is `μ` and `ν`-almost every point is a subgradient of `f` at a point of `D`. -/
+/-- *Weak solutions of the Monge–Ampère equation are the transporting potentials.* Let
+{lean}`f : E → EReal` be convex and never `⊥` on a finite-dimensional real inner product space, with
+$`D` the interior of its effective domain, and let {lean}`μ` and {lean}`ν` be absolutely continuous
+with respect to an additive Haar measure. The gradient of the real representative of {lean}`f`
+pushes {lean}`μ` to {lean}`ν`, with {lean}`f` finite {lean}`μ`-almost everywhere, exactly when the
+Monge–Ampère measure of {lean}`f` weighted by {lean}`ν` is {lean}`μ` and {lean}`ν`-almost every
+point is a subgradient of {lean}`f` at a point of $`D`. -/
 theorem hasLaw_gradient_and_ae_ne_top_iff_mongeAmpereMeasure_eq_and_ae_mem_subgradientImage
     (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2}) (hbot : ∀ x, f x ≠ ⊥) (hμ : μ ≪ ρ) (hν : ν ≪ ρ) :
     HasLaw (∇ fun x => (f x).toReal) ν μ ∧ (∀ᵐ x ∂μ, f x ≠ ⊤) ↔
@@ -248,12 +259,13 @@ theorem hasLaw_gradient_and_ae_ne_top_iff_mongeAmpereMeasure_eq_and_ae_mem_subgr
 
 /-! ### Aleksandrov solutions -/
 
-/-- **A transport map selecting subgradients computes the weighted Monge–Ampère measures.** Let
-`f : E → EReal` be convex and never `⊥`, with `D` the interior of its effective domain, and let
-`ν` be absolutely continuous with respect to an additive Haar measure. If `T` pushes `μ` to `ν`,
-`μ` is carried by `D`, and `T x ∈ ∂f(x)` for `μ`-almost every `x`, then for every measurable
-weight `h` the Monge–Ampère measure of `f` weighted by `h ν` is `h (T x) μ`:
-`∫_{∂f(s ∩ D)} h dν = ∫_s h (T x) dμ` for every measurable `s`. -/
+/-- *A transport map selecting subgradients computes the weighted Monge–Ampère measures.* Let
+{lean}`f : E → EReal` be convex and never `⊥`, with $`D` the interior of its effective domain, and
+let {lean}`ν` be absolutely continuous with respect to an additive Haar measure. If {lean}`T` pushes
+{lean}`μ` to {lean}`ν`, {lean}`μ` is carried by $`D`, and $`T x \in \partial f(x)` for
+{lean}`μ`-almost every $`x`, then for every measurable weight {lean}`h` the Monge–Ampère measure of
+{lean}`f` weighted by $`h \nu` is `h (T x) μ`: `∫_{∂f(s ∩ D)} h dν = ∫_s h (T x) dμ` for every
+measurable $`s`. -/
 theorem mongeAmpereMeasure_withDensity_eq_of_hasLaw (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2})
     (hbot : ∀ x, f x ≠ ⊥) (hν : ν ≪ ρ) {T : E → E} (hT : HasLaw T ν μ)
     (hD : ∀ᵐ x ∂μ, x ∈ interior {x | f x ≠ ⊤})
@@ -275,17 +287,17 @@ theorem mongeAmpereMeasure_withDensity_eq_of_hasLaw (hf : Convex ℝ {p : E × �
   filter_upwards [hsub, hTT'] with x hx hx'
   rwa [← hx']
 
-/-- **The Aleksandrov measure of a transporting potential.** Let `f : E → EReal` be convex and
-never `⊥`, with `D` the interior of its effective domain, let `ρ` be an additive Haar measure, and
-let `g` be a measurable density, finite almost everywhere. If `T` pushes `μ` to `g ρ`, `μ` is
-carried by `D`, and `T x ∈ ∂f(x)` for `μ`-almost every `x`, then the Aleksandrov Monge–Ampère
-measure of `f` is
+/-- *The Aleksandrov measure of a transporting potential.* Let {lean}`f : E → EReal` be convex and
+never `⊥`, with $`D` the interior of its effective domain, let {lean}`ρ` be an additive Haar
+measure, and let {lean}`g` be a measurable density, finite almost everywhere. If {lean}`T` pushes
+{lean}`μ` to $`g \rho`, {lean}`μ` is carried by $`D`, and $`T x \in \partial f(x)` for
+{lean}`μ`-almost every $`x`, then the Aleksandrov Monge–Ampère measure of {lean}`f` is
 
   `MA_f = (g ∘ T)⁻¹ μ + MA_{f, ρ|{g = 0}}`,
 
 where the second term `s ↦ ρ(∂f(s ∩ D) ∩ {g = 0})` is the subgradient mass that falls where the
-target density vanishes. For `μ = g₀ ρ` the first term is the right-hand side `g₀ / g(∇f)` of the
-Monge–Ampère equation `det D²f = g₀ / g(∇f)`. -/
+target density vanishes. For $`\mu = g_0 \rho` the first term is the right-hand side
+$`g_0 / g(\nabla f)` of the Monge–Ampère equation $`\det D^2f = g_0 / g(\nabla f)`. -/
 theorem mongeAmpereMeasure_eq_withDensity_inv_add (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2})
     (hbot : ∀ x, f x ≠ ⊥) {g : E → ℝ≥0∞} (hg : Measurable g) (hgtop : ∀ᵐ y ∂ρ, g y ≠ ⊤)
     {T : E → E} (hT : HasLaw T (ρ.withDensity g) μ) (hD : ∀ᵐ x ∂μ, x ∈ interior {x | f x ≠ ⊤})
@@ -310,14 +322,15 @@ theorem mongeAmpereMeasure_eq_withDensity_inv_add (hf : Convex ℝ {p : E × ℝ
     mongeAmpereMeasure_withDensity_eq_of_hasLaw hf hbot hν hT hD hsub hg.inv]
   simp only [Pi.inv_apply]
 
-/-- **When a transporting potential is an Aleksandrov solution.** Let `f : E → EReal` be convex
-and never `⊥`, with `D` the interior of its effective domain, let `ρ` be an additive Haar measure,
-and let `g` be a measurable density, finite almost everywhere. If `T` pushes `μ` to `g ρ`, `μ` is
-carried by `D`, and `T x ∈ ∂f(x)` for `μ`-almost every `x`, then `f` is an Aleksandrov solution
-of the Monge–Ampère equation `MA_f = (g ∘ T)⁻¹ μ` exactly when the subgradient image of `D` meets
-the zero set of the target density in a null set. Subgradient mass where `g` vanishes is the
-zero-density remainder of `mongeAmpereMeasure_eq_withDensity_inv_add`, invisible to the weighted
-transport equation `MA_{f, g ρ} = μ`, and it is exactly the obstruction. -/
+/-- *When a transporting potential is an Aleksandrov solution.* Let {lean}`f : E → EReal` be convex
+and never `⊥`, with $`D` the interior of its effective domain, let {lean}`ρ` be an additive Haar
+measure, and let {lean}`g` be a measurable density, finite almost everywhere. If {lean}`T` pushes
+{lean}`μ` to $`g \rho`, {lean}`μ` is carried by $`D`, and $`T x \in \partial f(x)` for
+{lean}`μ`-almost every $`x`, then {lean}`f` is an Aleksandrov solution of the Monge–Ampère equation
+`MA_f = (g ∘ T)⁻¹ μ` exactly when the subgradient image of $`D` meets the zero set of the target
+density in a null set. Subgradient mass where {lean}`g` vanishes is the zero-density remainder of
+{name}`mongeAmpereMeasure_eq_withDensity_inv_add`, invisible to the weighted transport equation
+`MA_{f, g ρ} = μ`, and it is exactly the obstruction. -/
 theorem mongeAmpereMeasure_eq_withDensity_inv_iff (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2})
     (hbot : ∀ x, f x ≠ ⊥) {g : E → ℝ≥0∞} (hg : Measurable g) (hgtop : ∀ᵐ y ∂ρ, g y ≠ ⊤)
     {T : E → E} (hT : HasLaw T (ρ.withDensity g) μ) (hD : ∀ᵐ x ∂μ, x ∈ interior {x | f x ≠ ⊤})
@@ -337,13 +350,14 @@ theorem mongeAmpereMeasure_eq_withDensity_inv_iff (hf : Convex ℝ {p : E × ℝ
   have : SigmaFinite (μ.withDensity fun x => (g (T x))⁻¹) := by rw [← h]; exact hσ
   exact (Measure.add_right_inj _ _ 0).1 (hsplit.symm.trans (h.trans (add_zero _).symm))
 
-/-- **Transporting potentials with slopes in a convex target are Aleksandrov solutions.** Let
-`f : E → EReal` be convex and never `⊥`, with `D` the interior of its effective domain, let `ρ` be
-an additive Haar measure, and let `g` be a measurable density, finite almost everywhere. Suppose
-`T` pushes `μ` to `g ρ`, `μ` is carried by `D`, and `T x ∈ ∂f(x)` for `μ`-almost every `x`. If every
-subgradient of `f` at a point of `D` lies in the closure of a convex set `Y` on which `g` is
-almost everywhere positive, then `f` is an Aleksandrov solution of `MA_f = (g ∘ T)⁻¹ μ`.
-Convexity enters because the frontier of a convex set is null. -/
+/-- *Transporting potentials with slopes in a convex target are Aleksandrov solutions.* Let
+{lean}`f : E → EReal` be convex and never `⊥`, with $`D` the interior of its effective domain, let
+{lean}`ρ` be an additive Haar measure, and let {lean}`g` be a measurable density, finite almost
+everywhere. Suppose {lean}`T` pushes {lean}`μ` to $`g \rho`, {lean}`μ` is carried by $`D`, and
+$`T x \in \partial f(x)` for {lean}`μ`-almost every $`x`. If every subgradient of {lean}`f` at a
+point of $`D` lies in the closure of a convex set {lean}`Y` on which {lean}`g` is almost everywhere
+positive, then {lean}`f` is an Aleksandrov solution of `MA_f = (g ∘ T)⁻¹ μ`. Convexity enters
+because the frontier of a convex set is null. -/
 theorem mongeAmpereMeasure_eq_withDensity_inv_of_convex
     (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2}) (hbot : ∀ x, f x ≠ ⊥) {g : E → ℝ≥0∞}
     (hg : Measurable g) (hgtop : ∀ᵐ y ∂ρ, g y ≠ ⊤) {T : E → E} (hT : HasLaw T (ρ.withDensity g) μ)
@@ -359,11 +373,12 @@ theorem mongeAmpereMeasure_eq_withDensity_inv_of_convex
   · exact Or.inr fun h => h hyY hy0
   · exact Or.inl ⟨hsubY hy, fun h => hyY (interior_subset h)⟩
 
-/-- **Unconditional lower bound on the Aleksandrov measure of a transporting potential.** Let
-`f : E → EReal` be convex and never `⊥`, with `D` the interior of its effective domain, let `ρ` be
-an additive Haar measure, and let `g` be a measurable density. If `T` pushes `μ` to `g ρ`, `μ` is
-carried by `D`, and `T x ∈ ∂f(x)` for `μ`-almost every `x`, then `(g ∘ T)⁻¹ μ ≤ MA_f` holds with no
-convexity assumption on the support of `g` and no finiteness assumption on `g`. -/
+/-- *Unconditional lower bound on the Aleksandrov measure of a transporting potential.* Let
+{lean}`f : E → EReal` be convex and never `⊥`, with $`D` the interior of its effective domain, let
+{lean}`ρ` be an additive Haar measure, and let {lean}`g` be a measurable density. If {lean}`T`
+pushes {lean}`μ` to $`g \rho`, {lean}`μ` is carried by $`D`, and $`T x \in \partial f(x)` for
+{lean}`μ`-almost every $`x`, then `(g ∘ T)⁻¹ μ ≤ MA_f` holds with no convexity assumption on the
+support of {lean}`g` and no finiteness assumption on {lean}`g`. -/
 theorem withDensity_inv_le_mongeAmpereMeasure (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2})
     (hbot : ∀ x, f x ≠ ⊥) {g : E → ℝ≥0∞} (hg : Measurable g)
     {T : E → E} (hT : HasLaw T (ρ.withDensity g) μ) (hD : ∀ᵐ x ∂μ, x ∈ interior {x | f x ≠ ⊤})
@@ -374,11 +389,12 @@ theorem withDensity_inv_le_mongeAmpereMeasure (hf : Convex ℝ {p : E × ℝ | f
   rwa [mongeAmpereMeasure_withDensity_eq_of_hasLaw hf hbot (withDensity_absolutelyContinuous ρ g)
     hT hD hsub hg.inv] at hle
 
-/-- **Unconditional density lower bound for a transporting gradient.** Let `f : E → EReal` be
-convex and never `⊥`, let `X` and `Y` be arbitrary subsets of `E` (neither need be measurable, open,
-or convex), let `f₀` be almost-everywhere measurable on `ρ.restrict X`, and let `g` be measurable.
-If `f` is finite almost everywhere for `μ = (ρ.restrict X).withDensity f₀` and `∇ (f ·).toReal`
-pushes `μ` to `ν = (ρ.restrict Y).withDensity g`, then `(f₀ / g ∘ ∇f) ρ|_X ≤ MA_f`. -/
+/-- *Unconditional density lower bound for a transporting gradient.* Let {lean}`f : E → EReal` be
+convex and never `⊥`, let {lean}`X` and {lean}`Y` be arbitrary subsets of {lean}`E` (neither need be
+measurable, open, or convex), let {lean}`f₀` be almost-everywhere measurable on
+{lean}`ρ.restrict X`, and let {lean}`g` be measurable. If {lean}`f` is finite almost everywhere for
+`μ = (ρ.restrict X).withDensity f₀` and `∇ (f ·).toReal` pushes $`\mu` to
+`ν = (ρ.restrict Y).withDensity g`, then `(f₀ / g ∘ ∇f) ρ|_X ≤ MA_f`. -/
 theorem withDensity_div_le_mongeAmpereMeasure {X Y : Set E} {f₀ g : E → ℝ≥0∞}
     (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2}) (hbot : ∀ x, f x ≠ ⊥)
     (hf₀ : AEMeasurable f₀ (ρ.restrict X)) (hg : Measurable g)
@@ -412,9 +428,10 @@ theorem withDensity_div_le_mongeAmpereMeasure {X Y : Set E} {f₀ g : E → ℝ�
     exact withDensity_congr_ae (.of_forall fun _ => (div_eq_mul_inv _ _).symm)
   exact hmul ▸ hMA
 
-/-- **Localised Aleksandrov solution criterion on a measurable set.** Under the hypotheses of
-`TauCeti.mongeAmpereMeasure_eq_withDensity_inv_add`, for any measurable `X` the restricted identity
-`(MA_f)|_X = ((g ∘ T)⁻¹ μ)|_X` holds if and only if `∂f(X ∩ D) ∩ {g = 0}` is `ρ`-null. -/
+/-- *Localised Aleksandrov solution criterion on a measurable set.* Under the hypotheses of
+{name}`TauCeti.mongeAmpereMeasure_eq_withDensity_inv_add`, for any measurable {lean}`X` the
+restricted identity `(MA_f)|_X = ((g ∘ T)⁻¹ μ)|_X` holds if and only if `∂f(X ∩ D) ∩ {g = 0}` is
+{lean}`ρ`-null. -/
 theorem restrict_mongeAmpereMeasure_eq_withDensity_inv_iff
     (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2}) (hbot : ∀ x, f x ≠ ⊥) {g : E → ℝ≥0∞}
     (hg : Measurable g) (hgtop : ∀ᵐ y ∂ρ, g y ≠ ⊤) {T : E → E} (hT : HasLaw T (ρ.withDensity g) μ)
@@ -439,9 +456,10 @@ theorem restrict_mongeAmpereMeasure_eq_withDensity_inv_iff
   have : SigmaFinite ((μ.withDensity fun x => (g (T x))⁻¹).restrict X) := h ▸ hσ
   exact (Measure.add_right_inj _ _ 0).1 (hsplit.symm.trans (h.trans (add_zero _).symm))
 
-/-- **Localised Aleksandrov solution for slopes in a convex target.** Under the hypotheses of
-`TauCeti.restrict_mongeAmpereMeasure_eq_withDensity_inv_iff`, if `∂f(X ∩ D)` lies in the closure of
-a convex set `Y` on which `g` is almost everywhere positive, then `(MA_f)|_X = ((g ∘ T)⁻¹ μ)|_X`. -/
+/-- *Localised Aleksandrov solution for slopes in a convex target.* Under the hypotheses of
+{name}`TauCeti.restrict_mongeAmpereMeasure_eq_withDensity_inv_iff`, if $`\partial f(X \cap D)` lies
+in the closure of a convex set {lean}`Y` on which {lean}`g` is almost everywhere positive, then
+`(MA_f)|_X = ((g ∘ T)⁻¹ μ)|_X`. -/
 theorem restrict_mongeAmpereMeasure_eq_withDensity_inv_of_convex
     (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2}) (hbot : ∀ x, f x ≠ ⊥) {g : E → ℝ≥0∞}
     (hg : Measurable g) (hgtop : ∀ᵐ y ∂ρ, g y ≠ ⊤) {T : E → E} (hT : HasLaw T (ρ.withDensity g) μ)
@@ -457,13 +475,14 @@ theorem restrict_mongeAmpereMeasure_eq_withDensity_inv_of_convex
   · exact Or.inr fun h => h hyY hy0
   · exact Or.inl ⟨hsubY hy, fun h => hyY (interior_subset h)⟩
 
-/-- **Every gradient transporting an open domain to a convex target solves the Aleksandrov
-Monge–Ampère equation on the domain.** Let `f : E → EReal` be convex and never `⊥`, let `X` be open
-and `Y` convex (neither need be bounded, `X` need not be convex, and `Y` need not be open, closed,
-or Borel measurable). Let `μ = (ρ.restrict X).withDensity f₀` with `f₀ ≠ 0` almost everywhere on
-`X`, and `ν = (ρ.restrict Y).withDensity g` with `0 < g < ∞` almost everywhere on `Y`. If `f` is
-finite `μ`-almost everywhere and `∇ (f ·).toReal` pushes `μ` to `ν`, then automatically `X` lies in
-the interior of the effective domain of `f`, `∂f(X) ⊆ closure Y`, and
+/-- *Every gradient transporting an open domain to a convex target solves the Aleksandrov
+Monge–Ampère equation on the domain.* Let {lean}`f : E → EReal` be convex and never `⊥`, let
+{lean}`X` be open and {lean}`Y` convex (neither need be bounded, {lean}`X` need not be convex, and
+{lean}`Y` need not be open, closed, or Borel measurable). Let `μ = (ρ.restrict X).withDensity f₀`
+with $`f_0 \ne 0` almost everywhere on {lean}`X`, and `ν = (ρ.restrict Y).withDensity g` with
+$`0 < g < \infty` almost everywhere on {lean}`Y`. If {lean}`f` is finite $`\mu`-almost everywhere
+and `∇ (f ·).toReal` pushes $`\mu` to $`\nu`, then automatically {lean}`X` lies in the interior of
+the effective domain of {lean}`f`, $`\partial f(X) \subseteq \operatorname{closure}(Y)`, and
 `(MA_f)|_X = (f₀ / g ∘ ∇f) ρ|_X`. -/
 theorem subgradientImage_subset_and_restrict_mongeAmpereMeasure_eq_withDensity_div
     {X Y : Set E} {f₀ g : E → ℝ≥0∞} (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2})
@@ -520,11 +539,12 @@ theorem subgradientImage_subset_and_restrict_mongeAmpereMeasure_eq_withDensity_d
   rw [hMA, hcongr, restrict_withDensity hX.measurableSet, restrict_restrict hX.measurableSet,
     inter_self]
 
-/-- **Unconditional constant-density lower bound on the Monge–Ampère measure.** For arbitrary
-source and target sets `X` and `Y` (neither need be open, convex, or measurable), if `lam ≤ f₀`
-almost everywhere on `X` and `g ≤ M` almost everywhere on `Y`, any convex potential `f` (never `⊥`,
-finite `μ`-almost everywhere) whose gradient pushes `μ = (ρ.restrict X).withDensity f₀` to
-`ν = (ρ.restrict Y).withDensity g` satisfies `(lam / M) • ρ.restrict X ≤ MA_f`. -/
+/-- *Unconditional constant-density lower bound on the Monge–Ampère measure.* For arbitrary source
+and target sets {lean}`X` and {lean}`Y` (neither need be open, convex, or measurable), if `lam ≤ f₀`
+almost everywhere on {lean}`X` and $`g \le M` almost everywhere on {lean}`Y`, any convex potential
+{lean}`f` (never `⊥`, finite $`\mu`-almost everywhere) whose gradient pushes
+`μ = (ρ.restrict X).withDensity f₀` to `ν = (ρ.restrict Y).withDensity g` satisfies
+`(lam / M) • ρ.restrict X ≤ MA_f`. -/
 theorem smul_restrict_le_mongeAmpereMeasure {X Y : Set E} {f₀ g : E → ℝ≥0∞} {lam M : ℝ≥0∞}
     (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2}) (hbot : ∀ x, f x ≠ ⊥)
     (hf₀ : AEMeasurable f₀ (ρ.restrict X)) (hg : Measurable g)
@@ -550,13 +570,14 @@ theorem smul_restrict_le_mongeAmpereMeasure {X Y : Set E} {f₀ g : E → ℝ≥
     _ ≤ mongeAmpereMeasure ρ f :=
         withDensity_div_le_mongeAmpereMeasure hf hbot hf₀ hg hdom hT
 
-/-- **Two-sided Aleksandrov Monge–Ampère pinch for a convex target.** Let `X` be open and `Y`
-convex, `0 < lam`, `0 < m`, and `M ≠ ∞`, with `lam ≤ f₀ ≤ Lam` almost everywhere on `X` and
-`m ≤ g ≤ M` almost everywhere on `Y`. Every convex potential `f` (never `⊥`, finite `μ`-almost
-everywhere) whose gradient pushes `μ = (ρ.restrict X).withDensity f₀` to
-`ν = (ρ.restrict Y).withDensity g` satisfies `X ⊆ interior {x | f x ≠ ⊤}`, `∂f(X) ⊆ closure Y`, and
+/-- *Two-sided Aleksandrov Monge–Ampère pinch for a convex target.* Let {lean}`X` be open and
+{lean}`Y` convex, {lean}`0 < lam`, $`0 < m`, and $`M \ne \infty`, with `lam ≤ f₀ ≤ Lam` almost
+everywhere on {lean}`X` and $`m \le g \le M` almost everywhere on {lean}`Y`. Every convex potential
+{lean}`f` (never `⊥`, finite $`\mu`-almost everywhere) whose gradient pushes
+`μ = (ρ.restrict X).withDensity f₀` to `ν = (ρ.restrict Y).withDensity g` satisfies
+{lean}`X ⊆ interior {x | f x ≠ ⊤}`, $`\partial f(X) \subseteq \operatorname{closure}(Y)`, and
 `(lam / M) • ρ.restrict X ≤ (MA_f).restrict X ≤ (Lam / m) • ρ.restrict X`, together with the
-localised pinch on every open convex subdomain `Ω ⊆ X`. -/
+localised pinch on every open convex subdomain $`\Omega \subseteq X`. -/
 theorem smul_restrict_le_mongeAmpereMeasure_and_le_smul_restrict
     {X Y : Set E} {f₀ g : E → ℝ≥0∞} {lam Lam m M : ℝ≥0∞}
     (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2}) (hbot : ∀ x, f x ≠ ⊥)

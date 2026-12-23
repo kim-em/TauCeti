@@ -7,43 +7,56 @@ module
 
 public import TauCeti.Analysis.Contour.Dixon.Def
 import TauCeti.Analysis.Contour.Curve.IntegralBound
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Norm bound and decay at infinity of Dixon's `dixonH2`
+# Norm bound and decay at infinity of Dixon's {forward_lean (ns := TauCeti.Contour)}`dixonH2`
 
-For `w` outside a ball containing the curve, Dixon's Cauchy-type integral
-`dixonH2 f γ a b w = ∫ t in a..b, f (γ t) / (γ t - w) * deriv γ t` is small and tends to `0` as
-`‖w‖ → ∞`. The distance lower bound `‖w‖ - R ≤ ‖γ t - w‖` (for `‖γ‖ ≤ R < ‖w‖`) controls the Cauchy
-kernel; the numerator `f (γ ·) * deriv γ` is then bounded either uniformly or in `L¹`:
+For $`w` outside a ball containing the curve, Dixon's Cauchy-type integral
+{forward_lean (ns := TauCeti.Contour)}`dixonH2 f γ a b w = ∫ t in a..b, f (γ t) / (γ t - w) * deriv γ t`
+is small and tends to $`0` as $`\|w\| \to \infty`. The distance lower bound
+$`\|w\| - R \le \|\gamma t - w\|` (for $`\|\gamma\| \le R < \|w\|`) controls the Cauchy kernel; the
+numerator $`f(\gamma \cdot) \cdot \operatorname{deriv}(\gamma)` is then bounded either uniformly or
+in $`L^1`:
 
-* with a uniform bound `M` on the integrand, `‖dixonH2 f γ a b w‖ ≤ M / (‖w‖ - R) · |b - a|`;
+* with a uniform bound $`M` on the integrand,
+  {forward_lean (ns := TauCeti.Contour)}`‖dixonH2 f γ a b w‖ ≤ M / (‖w‖ - R) * |b - a|`;
 * using only interval-integrability of the weight (rewrite the integrand as
-  `(γ t - w)⁻¹ * (f (γ t) * deriv γ t)`),
-  `‖dixonH2 f γ a b w‖ ≤ (∫ ‖f (γ ·) * deriv γ‖) / (‖w‖ - R)`.
+  $`(\gamma(t) - w)^{-1} \cdot (f(\gamma(t)) \cdot \operatorname{deriv}(\gamma)(t))`),
+  $`\|\operatorname{dixonH2}(f, \gamma, a, b, w)\| \le \left(\int \|f(\gamma(\cdot)) \cdot \operatorname{deriv}(\gamma)\|\right) / (\|w\| - R)`.
 
-The two hypotheses are incomparable — the uniform bound needs no integrability, the `L¹` bound needs
-no uniform bound — so both are kept. The `L¹` form is what applies to raw curves whose derivative is
-only interval-integrable.
+The two hypotheses are incomparable — the uniform bound needs no integrability, the $`L^1` bound
+needs no uniform bound — so both are kept. The $`L^1` form is what applies to raw curves whose
+derivative is only interval-integrable.
 
 ## Main results
 
-* `TauCeti.Contour.dixonH2_norm_le` / `dixonH2_tendsto_zero` — the uniform-bound norm estimate and
-  its decay at infinity.
-* `TauCeti.Contour.dixonH2_norm_le_of_integrable` / `dixonH2_tendsto_zero_of_integrable` — the `L¹`
-  versions, via the shared estimate `norm_integral_inv_sub_smul_le`.
-* `TauCeti.Contour.dixonH2_tendsto_zero_of_continuousOn`: decay at infinity for every `f`, for a
-  curve continuous on `uIcc a b`.
+* {forward}`TauCeti.Contour.dixonH2_norm_le` /
+  {forward (full := TauCeti.Contour.dixonH2_tendsto_zero)}`dixonH2_tendsto_zero` — the uniform-bound
+  norm estimate and its decay at infinity.
+* {forward}`TauCeti.Contour.dixonH2_norm_le_of_integrable` /
+  {forward (full := TauCeti.Contour.dixonH2_tendsto_zero_of_integrable)}`dixonH2_tendsto_zero_of_integrable`
+  — the $`L^1` versions, via the shared estimate
+  {name (full := TauCeti.Contour.norm_integral_inv_sub_smul_le)}`norm_integral_inv_sub_smul_le`.
+* {forward}`TauCeti.Contour.dixonH2_tendsto_zero_of_continuousOn`: decay at infinity for every $`f`,
+  for a curve continuous on $`\operatorname{uIcc}(a, b)`.
 
-The decay of `dixonH2` (hence of Dixon's glued function, which agrees with it far out) is the input
-to the Liouville step of Dixon's proof of the homology form of Cauchy's theorem
-(`homologyCauchyTheorem`).
+The decay of {forward_lean (ns := TauCeti.Contour)}`dixonH2` (hence of Dixon's glued function, which
+agrees with it far out) is the input to the Liouville step of Dixon's proof of the homology form of
+Cauchy's theorem
+({name (scope := "TauCeti.Analysis.Contour.HomologyCauchy") (full := TauCeti.Contour.homologyCauchyTheorem)}`homologyCauchyTheorem`).
 
 ## Provenance
 
-Adapted from `dixonH2_norm_le` and `dixonH2_tendsto_zero` in `DixonTheorem.lean` of the AINTLIB
-`LeanModularForms` development, restated for a raw `γ : ℝ → ℂ` on an oriented interval (the
-`|b - a|` factor is the interval length, invisible in the `[0, 1]`-parametrised original). The `L¹`
-variants additionally shed the boundedness hypothesis, bounding by `∫ ‖f (γ ·) * deriv γ‖` instead.
+Adapted from {forward (full := TauCeti.Contour.dixonH2_norm_le)}`dixonH2_norm_le` and
+{forward (full := TauCeti.Contour.dixonH2_tendsto_zero)}`dixonH2_tendsto_zero` in the Dixon theorem
+file of the AINTLIB LeanModularForms development, restated for a raw
+$`\gamma : \mathbb{R} \to \mathbb{C}` on an oriented interval (the $`|b - a|` factor is the interval
+length, invisible in the $`[0, 1]`-parametrised original). The $`L^1` variants additionally shed the
+boundedness hypothesis, bounding by $`\int \|f(\gamma(\cdot)) \cdot \operatorname{deriv}(\gamma)\|`
+instead.
 -/
 
 public section
@@ -56,9 +69,9 @@ namespace TauCeti.Contour
 
 variable {f : ℂ → ℂ} {γ : ℝ → ℂ} {a b : ℝ}
 
-/-- **Norm bound for `dixonH2`.** When `‖w‖ > R`, `R` bounds `‖γ‖`, and `M` bounds the numerator
-product `‖f (γ ·) * deriv γ‖` on `uIcc a b`, the Cauchy-type integral is bounded by
-`M / (‖w‖ - R) · |b - a|`. -/
+/-- *Norm bound for {name}`dixonH2`.* When $`\|w\| > R`, {lean}`R` bounds $`\|\gamma\|`, and
+{lean}`M` bounds the numerator product $`\|f(\gamma(\cdot)) \cdot \operatorname{deriv}(\gamma)\|` on
+{lean}`uIcc a b`, the Cauchy-type integral is bounded by $`M / (\|w\| - R) \cdot |b - a|`. -/
 theorem dixonH2_norm_le {R M : ℝ}
     (hR : ∀ t ∈ uIcc a b, ‖γ t‖ ≤ R) (hM : ∀ t ∈ uIcc a b, ‖f (γ t) * deriv γ t‖ ≤ M)
     {w : ℂ} (hw : R < ‖w‖) :
@@ -76,9 +89,10 @@ theorem dixonH2_norm_le {R M : ℝ}
     exact hM t ht
   exact intervalIntegral.norm_integral_le_of_norm_le_const h_ptwise
 
-/-- **A `C / (‖w‖ - R)` bound forces decay along `cocompact`.** If `‖F w‖ ≤ C / (‖w‖ - R)` for every
-`w` with `R < ‖w‖`, then `F` tends to `0` along `cocompact ℂ`: outside a large closed ball the bound
-drops below any `ε > 0`. Shared scaffolding for the uniform and `L¹` decay lemmas below. -/
+/-- *A $`C / (\|w\| - R)` bound forces decay along {name}`cocompact`.* If
+$`\|F w\| \le C / (\|w\| - R)` for every $`w` with $`R < \|w\|`, then {lean}`F` tends to $`0` along
+{lean}`cocompact ℂ`: outside a large closed ball the bound drops below any $`\varepsilon > 0`.
+Shared scaffolding for the uniform and $`L^1` decay lemmas below. -/
 private theorem tendsto_zero_cocompact_of_norm_le_div {F : ℂ → ℂ} {R C : ℝ}
     (hbound : ∀ w : ℂ, R < ‖w‖ → ‖F w‖ ≤ C / (‖w‖ - R)) :
     Tendsto F (cocompact ℂ) (nhds 0) := by
@@ -98,8 +112,9 @@ private theorem tendsto_zero_cocompact_of_norm_le_div {F : ℂ → ℂ} {R C : �
         rw [div_lt_iff₀ hε] at h2
         linarith [mul_comm ε (‖w‖ - R)]
 
-/-- **`dixonH2 f γ a b` tends to `0` along `cocompact ℂ`.** The norm bound `dixonH2_norm_le` has the
-form `C / (‖w‖ - R)` with `C = M * |b - a|`, so `tendsto_zero_cocompact_of_norm_le_div` applies. -/
+/-- *{lean}`dixonH2 f γ a b` tends to $`0` along {lean}`cocompact ℂ`.* The norm bound
+{name}`dixonH2_norm_le` has the form $`C / (\|w\| - R)` with $`C = M \cdot |b - a|`, so
+{name}`tendsto_zero_cocompact_of_norm_le_div` applies. -/
 theorem dixonH2_tendsto_zero {R M : ℝ}
     (hR : ∀ t ∈ uIcc a b, ‖γ t‖ ≤ R) (hM : ∀ t ∈ uIcc a b, ‖f (γ t) * deriv γ t‖ ≤ M) :
     Tendsto (dixonH2 f γ a b) (cocompact ℂ) (nhds 0) := by
@@ -107,12 +122,13 @@ theorem dixonH2_tendsto_zero {R M : ℝ}
   rw [← div_mul_eq_mul_div]
   exact dixonH2_norm_le hR hM hw
 
-/-- **`L¹` norm bound for `dixonH2`.** When `‖w‖ > R`, `R` bounds `‖γ‖` on `Ι a b`, and the weight
-`f (γ ·) * deriv γ` is interval-integrable, `dixonH2` is bounded by that weight's `L¹` norm divided
-by `‖w‖ - R`. Unlike `dixonH2_norm_le` this needs no uniform bound on the integrand, so it applies
-to raw curves whose derivative is only interval-integrable: rewrite the integrand as
-`(γ t - w)⁻¹ • (f (γ t) * deriv γ t)` and apply `norm_integral_inv_sub_smul_le`. Only the bound on
-the half-open interval `Ι a b` is needed. -/
+/-- *$`L^1` norm bound for {name}`dixonH2`.* When $`\|w\| > R`, {lean}`R` bounds $`\|\gamma\|` on
+{lean}`Ι a b`, and the weight $`f(\gamma \cdot) \cdot \operatorname{deriv}(\gamma)` is
+interval-integrable, {name}`dixonH2` is bounded by that weight's $`L^1` norm divided by
+$`\|w\| - R`. Unlike {name}`dixonH2_norm_le` this needs no uniform bound on the integrand, so it
+applies to raw curves whose derivative is only interval-integrable: rewrite the integrand as
+{lean}`fun t ↦ (γ t - w)⁻¹ • (f (γ t) * deriv γ t)` and apply {name}`norm_integral_inv_sub_smul_le`.
+Only the bound on the half-open interval {lean}`Ι a b` is needed. -/
 theorem dixonH2_norm_le_of_integrable {R : ℝ} (hR : ∀ t ∈ Ι a b, ‖γ t‖ ≤ R)
     (hg : IntervalIntegrable (fun t ↦ f (γ t) * deriv γ t) volume a b) {w : ℂ} (hw : R < ‖w‖) :
     ‖dixonH2 f γ a b w‖ ≤ (∫ t in Ι a b, ‖f (γ t) * deriv γ t‖) / (‖w‖ - R) := by
@@ -122,17 +138,18 @@ theorem dixonH2_norm_le_of_integrable {R : ℝ} (hR : ∀ t ∈ Ι a b, ‖γ t�
   rw [dixonH2_def, hcongr]
   exact norm_integral_inv_sub_smul_le hg hR hw
 
-/-- **`dixonH2 f γ a b` tends to `0` along `cocompact ℂ` (`L¹` form).** The `L¹` norm bound
-`dixonH2_norm_le_of_integrable` is already of the form `C / (‖w‖ - R)`, so
-`tendsto_zero_cocompact_of_norm_le_div` applies; the interval-integrable weight replaces the uniform
-bound of `dixonH2_tendsto_zero`. -/
+/-- *{lean}`dixonH2 f γ a b` tends to $`0` along {lean}`cocompact ℂ` ($`L^1` form).* The $`L^1` norm
+bound {name}`dixonH2_norm_le_of_integrable` is already of the form $`C / (\|w\| - R)`, so
+{name}`tendsto_zero_cocompact_of_norm_le_div` applies; the interval-integrable weight replaces the
+uniform bound of {name}`dixonH2_tendsto_zero`. -/
 theorem dixonH2_tendsto_zero_of_integrable {R : ℝ} (hR : ∀ t ∈ Ι a b, ‖γ t‖ ≤ R)
     (hg : IntervalIntegrable (fun t ↦ f (γ t) * deriv γ t) volume a b) :
     Tendsto (dixonH2 f γ a b) (cocompact ℂ) (nhds 0) :=
   tendsto_zero_cocompact_of_norm_le_div fun _ hw ↦ dixonH2_norm_le_of_integrable hR hg hw
 
-/-- **`dixonH2 f γ a b` tends to `0` along `cocompact ℂ` for a continuous curve.** For every
-`f : ℂ → ℂ` and every curve `γ` continuous on `uIcc a b`, `dixonH2 f γ a b w → 0` as `w → ∞`. -/
+/-- *{lean}`dixonH2 f γ a b` tends to $`0` along {lean}`cocompact ℂ` for a continuous curve.* For
+every $`f : \mathbb{C} \to \mathbb{C}` and every curve {lean}`γ` continuous on {lean}`uIcc a b`,
+$`\operatorname{dixonH2}(f, \gamma, a, b, w) \to 0` as $`w \to \infty`. -/
 theorem dixonH2_tendsto_zero_of_continuousOn (hγ : ContinuousOn γ (uIcc a b)) :
     Tendsto (dixonH2 f γ a b) (cocompact ℂ) (nhds 0) := by
   -- With an interval-integrable weight `f (γ ·) * deriv γ` this is the `L¹` decay bound. Otherwise

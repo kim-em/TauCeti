@@ -9,21 +9,26 @@ public import Mathlib.Analysis.ConstantSpeed
 public import TauCeti.Analysis.Contour.PwC1ImmersionOn
 import TauCeti.Analysis.Calculus.ContDiff.PiecewiseC1On.Arclength
 import TauCeti.Topology.MetricSpace.Arclength.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The arclength parametrization of a planar curve that stops
 
-Let `γ` be a piecewise `C¹` curve in the plane on `[a, b]` with `deriv γ t = 0` for only finitely
-many `t ∈ [a, b]`. Such `t` include every point where `γ` is not differentiable, such as a corner,
-since there `deriv γ` is `0` by convention; `a` and `b` are among them exactly when `deriv γ`
-vanishes there. If at each such `t` the unit tangent `‖γ'‖⁻¹ • γ'` has a limit from the right if
-`t < b`, and from the left if `a < t`, then the arclength parametrization of `γ` is a piecewise `C¹`
-immersion (`IsPiecewiseC1On.isPwC1ImmersionOn_naturalParameterization`): it is continuous on the
-length interval (`ContinuousOn.continuousOn_naturalParameterization`), and on every nondegenerate
-closed piece off a finite set of breakpoints it is `C¹` with speed one
-(`IsPiecewiseC1On.exists_breakpoints_naturalParameterization`). The arclength is computed on the
-ordered interval `Set.Icc a b`, from `a`: for `b < a` the length interval is the point `0`, not a
-reparametrization of the curve run backwards.
+Let $`\gamma` be a piecewise $`C^1` curve in the plane on $`[a, b]` with
+$`\operatorname{deriv}(\gamma, t) = 0` for only finitely many $`t \in [a, b]`. Such $`t` include
+every point where $`\gamma` is not differentiable, such as a corner, since there
+$`\operatorname{deriv}(\gamma)` is $`0` by convention; $`a` and $`b` are among them exactly when
+$`\operatorname{deriv}(\gamma)` vanishes there. If at each such $`t` the unit tangent
+$`\|\gamma'\|^{-1} \cdot \gamma'` has a limit from the right if $`t < b`, and from the left if
+$`a < t`, then the arclength parametrization of $`\gamma` is a piecewise $`C^1` immersion
+({forward (full := TauCeti.IsPiecewiseC1On.isPwC1ImmersionOn_naturalParameterization)}`IsPiecewiseC1On.isPwC1ImmersionOn_naturalParameterization`):
+it is continuous on the length interval ({name}`ContinuousOn.continuousOn_naturalParameterization`),
+and on every nondegenerate closed piece off a finite set of breakpoints it is $`C^1` with speed one
+({name (full := TauCeti.IsPiecewiseC1On.exists_breakpoints_naturalParameterization)}`IsPiecewiseC1On.exists_breakpoints_naturalParameterization`).
+The arclength is computed on the ordered interval {name}`Set.Icc` of $`a` and $`b`, from $`a`: for
+$`b < a` the length interval is the point $`0`, not a reparametrization of the curve run backwards.
 -/
 
 public section
@@ -32,12 +37,13 @@ open Set Filter Topology
 
 namespace TauCeti.Contour
 
-/-- **The arclength parametrization of a planar curve that stops is an immersion.** Let `γ` be
-piecewise `C¹` on `[a, b]`, with `deriv γ t = 0` for only finitely many `t ∈ [a, b]`, among them
-every point where `γ` is not differentiable. At each such `t` let the unit tangent `‖γ'‖⁻¹ • γ'`
-have a limit from the right if `t < b`, and from the left if `a < t`. Then its natural
-parameterization, the arclength being computed on `Set.Icc a b` from `a`, is a piecewise `C¹`
-immersion on the length interval; for `b < a` that interval is the point `0`. -/
+/-- *The arclength parametrization of a planar curve that stops is an immersion.* Let {lean}`γ` be
+piecewise $`C^1` on $`[a, b]`, with $`\operatorname{deriv}(\gamma, t) = 0` for only finitely many
+$`t \in [a, b]`, among them every point where {lean}`γ` is not differentiable. At each such $`t` let
+the unit tangent $`\|\gamma'\|^{-1} \cdot \gamma'` have a limit from the right if $`t < b`, and from
+the left if $`a < t`. Then its natural parameterization, the arclength being computed on
+{lean}`Set.Icc a b` from {lean}`a`, is a piecewise $`C^1` immersion on the length interval; for
+$`b < a` that interval is the point $`0`. -/
 theorem _root_.TauCeti.IsPiecewiseC1On.isPwC1ImmersionOn_naturalParameterization
     {γ : ℝ → ℂ} {a b : ℝ} (hγ : IsPiecewiseC1On γ a b)
     (hZ : {t ∈ Icc a b | deriv γ t = 0}.Finite)

@@ -10,26 +10,36 @@ public import TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Segment
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Triangle
 import TauCeti.Analysis.Complex.NormSq
 import TauCeti.Analysis.Complex.UpperHalfPlane.PSL.Translation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Triangles are compact and lie in every half-plane containing their vertices
 
 Closed sides and triangles are convex: they contain the geodesic segment between any two of their
-points (`geodesicSegment_subset_closedSide`, `geodesicSegment_subset_triangle`). A nondegenerate
-triangle is compact (`isCompact_triangle`), its trace on the line through two
-vertices is the side between them (`triangle_inter_range_geodesicLine`), and it lies in every
-closed half-plane containing its three vertices (`triangle_subset_closure_leftHalfPlane`,
-`triangle_subset_closure_rightHalfPlane`): the triangle defined as an intersection of three
-closed sides is the convex hull of its vertices.
+points
+({forward (full := TauCeti.UpperHalfPlane.geodesicSegment_subset_closedSide)}`geodesicSegment_subset_closedSide`,
+{forward (full := TauCeti.UpperHalfPlane.geodesicSegment_subset_triangle)}`geodesicSegment_subset_triangle`).
+A nondegenerate triangle is compact
+({forward (full := TauCeti.UpperHalfPlane.isCompact_triangle)}`isCompact_triangle`), its trace on
+the line through two vertices is the side between them
+({forward (full := TauCeti.UpperHalfPlane.triangle_inter_range_geodesicLine)}`triangle_inter_range_geodesicLine`),
+and it lies in every closed half-plane containing its three vertices
+({forward (full := TauCeti.UpperHalfPlane.triangle_subset_closure_leftHalfPlane)}`triangle_subset_closure_leftHalfPlane`,
+{forward (full := TauCeti.UpperHalfPlane.triangle_subset_closure_rightHalfPlane)}`triangle_subset_closure_rightHalfPlane`):
+the triangle defined as an intersection of three closed sides is the convex hull of its vertices.
 
-The file also records basic facts about closed sides and triangles that the above needs: a
-closed side is the closed half-plane of its reference point when that point is off the line
-(`closedSide_eq_closure_leftHalfPlane_of_mem`, `closedSide_eq_closure_rightHalfPlane_of_mem`),
+The file also records basic facts about closed sides and triangles that the above needs: a closed
+side is the closed half-plane of its reference point when that point is off the line
+({forward (full := TauCeti.UpperHalfPlane.closedSide_eq_closure_leftHalfPlane_of_mem)}`closedSide_eq_closure_leftHalfPlane_of_mem`,
+{forward (full := TauCeti.UpperHalfPlane.closedSide_eq_closure_rightHalfPlane_of_mem)}`closedSide_eq_closure_rightHalfPlane_of_mem`),
 and the frontiers of a closed side and of a triangle lie on the bounding lines
-(`UpperHalfPlane.frontier_closedSide_subset`, `UpperHalfPlane.frontier_triangle_subset`).
+({forward}`UpperHalfPlane.frontier_closedSide_subset`,
+{forward}`UpperHalfPlane.frontier_triangle_subset`).
 
-Source: Walkden, *Hyperbolic geometry* (MATH32051), §14.2 (convex polygons as intersections of
-half-planes); Katok, *Fuchsian groups, geodesic flows…*, Clay Math. Proc. 10 (2010), p. 20 (the
+Source: Walkden, _Hyperbolic geometry_ (MATH32051), §14.2 (convex polygons as intersections of
+half-planes); Katok, _Fuchsian groups, geodesic flows…_, Clay Math. Proc. 10 (2010), p. 20 (the
 angular defect). The hull statement is evident in the sources; the proof is ours.
 -/
 
@@ -44,7 +54,7 @@ namespace UpperHalfPlane
 
 open TauCeti.UpperHalfPlane
 
-/-! ### The frontiers of closed sides and triangles -/
+/-! ## The frontiers of closed sides and triangles -/
 
 /-- The frontier of a closed side lies on its bounding line. -/
 theorem frontier_closedSide_subset (z w u : ℍ) :
@@ -106,9 +116,9 @@ theorem geodesicSegment_subset_triangle {A B C z w : ℍ} (hz : z ∈ triangle A
 
 /-! ### The trace of a triangle on a side line -/
 
-/-- If the boundary line of a closed side meets the line `g` only at the parameter `t₀`, then
-two points of `g` in that closed side cannot lie on either side of `t₀`: the open half-plane
-would contain the boundary point at `t₀`, as its parameters form an interval. -/
+/-- If the boundary line of a closed side meets the line {lean}`g` only at the parameter {lean}`t₀`,
+then two points of {lean}`g` in that closed side cannot lie on either side of {lean}`t₀`: the open
+half-plane would contain the boundary point at {lean}`t₀`, as its parameters form an interval. -/
 private theorem eq_of_mem_closedSide {g : PSL(2, ℝ)} {x y u : ℍ} {t₀ t₁ t : ℝ}
     (h₀ : geodesicLine g t₀ ∈ Set.range (geodesicLine (geodesicBetween x y)))
     (hmeet : ∀ s, geodesicLine g s ∈ Set.range (geodesicLine (geodesicBetween x y)) → s = t₀)
@@ -220,10 +230,10 @@ theorem isCompact_triangle {A B C : ℍ} (hAB : A ≠ B)
 
 /-! ### The hull property -/
 
-/-- The hull property for the closed half-plane `{re ≤ 0}`: if the vertices have `re ≤ 0`, so
-does every point of the triangle. The maximiser of `re` on the compact triangle is a frontier
-point, so it lies on a side, whose endpoints have `re ≤ 0`; by convexity of `{re < max}` this is
-absurd unless the maximum is `≤ 0`. -/
+/-- The hull property for the closed half-plane $`\{\operatorname{re} \le 0\}`: if the vertices have
+$`re \le 0`, so does every point of the triangle. The maximiser of {name}`re` on the compact
+triangle is a frontier point, so it lies on a side, whose endpoints have $`re \le 0`; by convexity
+of $`\{\operatorname{re} < \max\}` this is absurd unless the maximum is $`\le 0`. -/
 private theorem re_nonpos_of_mem_triangle {A B C : ℍ} (hAB : A ≠ B)
     (hC : C ∉ Set.range (geodesicLine (geodesicBetween A B))) (hA : A.re ≤ 0) (hB : B.re ≤ 0)
     (hC' : C.re ≤ 0) {z : ℍ} (hz : z ∈ triangle A B C) : z.re ≤ 0 := by
@@ -265,7 +275,7 @@ private theorem re_nonpos_of_mem_triangle {A B C : ℍ} (hAB : A ≠ B)
   · rw [triangle_rotate C A B] at hwT
     exact key hC' hA ((triangle_inter_range_geodesicLine hAC.symm hB').subset ⟨hwT, hl⟩)
 
-/-- **A nondegenerate triangle lies in every closed left half-plane containing its vertices.** -/
+/-- *A nondegenerate triangle lies in every closed left half-plane containing its vertices.* -/
 theorem triangle_subset_closure_leftHalfPlane {A B C : ℍ} (hAB : A ≠ B)
     (hC : C ∉ Set.range (geodesicLine (geodesicBetween A B))) {g : PSL(2, ℝ)}
     (hA : A ∈ closure (leftHalfPlane g)) (hB : B ∈ closure (leftHalfPlane g))
@@ -282,7 +292,7 @@ theorem triangle_subset_closure_leftHalfPlane {A B C : ℍ} (hAB : A ≠ B)
   rw [← smul_triangle g⁻¹ hAB hBC hAC.symm, Set.smul_mem_smul_set_iff]
   exact hz
 
-/-- **A nondegenerate triangle lies in every closed right half-plane containing its vertices.** -/
+/-- *A nondegenerate triangle lies in every closed right half-plane containing its vertices.* -/
 theorem triangle_subset_closure_rightHalfPlane {A B C : ℍ} (hAB : A ≠ B)
     (hC : C ∉ Set.range (geodesicLine (geodesicBetween A B))) {g : PSL(2, ℝ)}
     (hA : A ∈ closure (rightHalfPlane g)) (hB : B ∈ closure (rightHalfPlane g))

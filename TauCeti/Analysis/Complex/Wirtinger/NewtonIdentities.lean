@@ -10,78 +10,87 @@ public import Mathlib.RingTheory.MvPolynomial.Symmetric.Defs
 import Mathlib.Analysis.Calculus.FDeriv.Pow
 import TauCeti.Analysis.Calculus.FDeriv.NewtonIdentities
 import TauCeti.RingTheory.MvPolynomial.Symmetric.Elementary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `\bar∂`-equation of the Newton coefficients of moments
+# The $`\bar\partial`-equation of the Newton coefficients of moments
 
-Let `C` be a pseudoholomorphic curve with complex normal line `N`, and let `μ_z` be a smooth
-family of measures on the normal fibres `N_z`, such as the normalized curvature slices of a
-Seiberg–Witten solution concentrating along `C`. In a local frame its moments and mixed moments
+Let $`C` be a pseudoholomorphic curve with complex normal line $`N`, and let $`\mu_z` be a smooth
+family of measures on the normal fibres $`N_z`, such as the normalized curvature slices of a
+Seiberg–Witten solution concentrating along $`C`. In a local frame its moments and mixed moments
 
-`M_k = ∫ Wᵏ dμ_z`,  `Q_ℓ = ∫ W^ℓ \bar W dμ_z`
+$`M_k = \int W^k \, d\mu_z`,  $`Q_\ell = \int W^\ell \bar W \, d\mu_z`
 
 are smooth functions on the base, and Newton's recursion
-`j b_j = ∑_{k=1}^{j} (-1)^(k-1) b_{j-k} M_k`, `b₀ = 1`, turns them into the coefficients of the
-monic polynomial `P_z(W) = Wᵐ - b₁ W^(m-1) + ⋯ + (-1)ᵐ b_m` whose roots `R_z` are the candidate
-positions of the curve's local branches. A real normal Cauchy–Riemann operator has the form
-`D_C = \bar∂ + ν W + μ \bar W`, with `(0,1)`-forms `ν` and `μ`, and the moments satisfy it up
-to the defects
+$`j b_j = \sum_{k=1}^j (-1)^{k-1} b_{j-k} M_k`, $`b_0 = 1`, turns them into the coefficients of the
+monic polynomial $`P_z(W) = W^m - b_1 W^{m-1} + \cdots + (-1)^m b_m` whose roots $`R_z` are the
+candidate positions of the curve's local branches. A real normal Cauchy–Riemann operator has the
+form $`D_C = \bar\partial + \nu W + \mu \bar W`, with $`(0,1)`-forms $`\nu` and $`\mu`, and the
+moments satisfy it up to the defects
 
-`E_k = \bar∂ M_k + k ν M_k + k μ Q_{k-1}`.
+$`E_k = \bar\partial M_k + k \nu M_k + k \mu Q_{k-1}`.
 
 This file proves the exact equation satisfied by the Newton coefficients at a point:
 
-`\bar∂ b_j + j ν b_j + μ ∑_{k=1}^{j} (-1)^(k-1) b_{j-k} Q_{k-1} = A_j`,
-`A_j = ∑_{k=1}^{j} (-1)^(k-1) b_{j-k} E_k / k`
+$`\bar\partial b_j + j \nu b_j + \mu \sum_{k=1}^j (-1)^{k-1} b_{j-k} Q_{k-1} = A_j`,
+$`A_j = \sum_{k=1}^j (-1)^{k-1} b_{j-k} E_k / k`
 
-(`TauCeti.conjWirtingerDeriv_add_eq_sum_of_newton`). When the `b_i` with `i < j` are the
-elementary symmetric functions of a multiset `R`, the mixed-moment term is rewritten through the
-roots: with `e_{j-1}(R ∖ V)` the elementary symmetric functions of `R` with one copy of `V`
-removed,
+({forward}`TauCeti.conjWirtingerDeriv_add_eq_sum_of_newton`). When the $`b_i` with $`i < j` are the
+elementary symmetric functions of a multiset $`R`, the mixed-moment term is rewritten through the
+roots: with $`e_{j-1}(R \setminus V)` the elementary symmetric functions of $`R` with one copy of
+$`V` removed,
 
-`\bar∂ b_j = -j ν b_j - μ ∑_{V ∈ R} \bar V e_{j-1}(R ∖ V) + R_j`,
+$`\bar\partial b_j = -j \nu b_j - \mu \sum_{V \in R} \bar V e_{j-1}(R \setminus V) + R_j`,
 
-where the remainder `R_j` is `A_j` minus `μ` times the Newton combination of the mixed-moment
-errors `Q_ℓ - ∑_{V ∈ R} V^ℓ \bar V`
-(`TauCeti.conjWirtingerDeriv_add_esymm_erase_eq_of_newton`). Its pointwise norm is bounded by
-those of the `E_k` and of the mixed-moment errors
-(`TauCeti.norm_conjWirtingerDeriv_add_esymm_erase_le_of_newton`). When the `E_k` and the
-mixed-moment errors are small and the `b_{j-k}` are bounded, `b_j` thus nearly solves the
-equation of the elementary symmetric functions of points moving by `D_C`.
+where the remainder $`R_j` is $`A_j` minus $`\mu` times the Newton combination of the mixed-moment
+errors $`Q_\ell - \sum_{V \in R} V^\ell \bar V`
+({forward}`TauCeti.conjWirtingerDeriv_add_esymm_erase_eq_of_newton`). Its pointwise norm is bounded
+by those of the $`E_k` and of the mixed-moment errors
+({forward}`TauCeti.norm_conjWirtingerDeriv_add_esymm_erase_le_of_newton`). When the $`E_k` and the
+mixed-moment errors are small and the $`b_{j-k}` are bounded, $`b_j` thus nearly solves the equation
+of the elementary symmetric functions of points moving by $`D_C`.
 
-Under a change of frame `W ↦ g W` the moments become `gᵏ M_k` and `g^ℓ \bar g Q_ℓ`, the Newton
-coefficients become `gʲ b_j` (`TauCeti.newton_eq_pow_mul`), and the coefficients of `D_C` become
-`ν - g⁻¹ \bar∂g` and `(g / \bar g) μ`. The defect `E_k` is then multiplied by `gᵏ`
-(`TauCeti.conjWirtingerDeriv_pow_mul_add_add_eq_pow_smul`), and the combination `A_j` by `gʲ`
-(`TauCeti.sum_smul_conjWirtingerDeriv_pow_mul_add_add_eq_pow_smul`), so the equation above is
-frame-independent. In the form through the roots, the roots become `g R`, and the left side
-`\bar∂ b_j + j ν b_j + μ ∑_{V ∈ R} \bar V e_{j-1}(R ∖ V)` is multiplied by `gʲ`
-(`TauCeti.conjWirtingerDeriv_pow_mul_add_add_esymm_erase_eq_pow_smul`): the remainder `R_j`
-transforms like `b_j`. For a constant frame this holds without differentiability
-(`TauCeti.conjWirtingerDeriv_const_pow_mul_add_add_esymm_erase_eq_pow_smul`); a nonzero real
-constant `a`, the passage from rescaled to physical coefficients `aʲ b_j`, leaves `ν` and `μ`
-unchanged.
+Under a change of frame $`W \mapsto g W` the moments become $`g^k M_k` and $`g^\ell \bar g Q_\ell`,
+the Newton coefficients become $`g^j b_j`
+({name (scope := "TauCeti.RingTheory.MvPolynomial.Symmetric.NewtonIdentities")}`TauCeti.newton_eq_pow_mul`),
+and the coefficients of $`D_C` become $`\nu - g^{-1} \bar\partial g` and $`(g / \bar g) \mu`. The
+defect $`E_k` is then multiplied by $`g^k`
+({forward}`TauCeti.conjWirtingerDeriv_pow_mul_add_add_eq_pow_smul`), and the combination $`A_j` by
+$`g^j` ({forward}`TauCeti.sum_smul_conjWirtingerDeriv_pow_mul_add_add_eq_pow_smul`), so the equation
+above is frame-independent. In the form through the roots, the roots become $`g R`, and the left
+side $`\bar\partial b_j + j \nu b_j + \mu \sum_{V \in R} \bar V e_{j-1}(R \setminus V)` is
+multiplied by $`g^j`
+({forward}`TauCeti.conjWirtingerDeriv_pow_mul_add_add_esymm_erase_eq_pow_smul`): the remainder
+$`R_j` transforms like $`b_j`. For a constant frame this holds without differentiability
+({forward}`TauCeti.conjWirtingerDeriv_const_pow_mul_add_add_esymm_erase_eq_pow_smul`); a nonzero
+real constant $`a`, the passage from rescaled to physical coefficients $`a^j b_j`, leaves $`\nu` and
+$`\mu` unchanged.
 
-Here `\bar∂` is `TauCeti.conjWirtingerDeriv`, the base is any complex normed space, and the
-`(0,1)`-forms `ν`, `μ` and `E_k` are complex-antilinear functionals.
+Here $`\bar\partial` is {name}`TauCeti.conjWirtingerDeriv`, the base is any complex normed space,
+and the $`(0,1)`-forms $`\nu`, $`\mu` and $`E_k` are complex-antilinear functionals.
 
 ## Main results
 
-* `TauCeti.conjWirtingerDeriv_eq_sum_of_newton`: `\bar∂ b_j = ∑ (-1)^(k-1) (b_{j-k} / k) \bar∂ M_k`.
-* `TauCeti.conjWirtingerDeriv_add_eq_sum_of_newton`: the equation of the Newton coefficients.
-* `TauCeti.conjWirtingerDeriv_add_esymm_erase_eq_of_newton`: its form through the roots.
-* `TauCeti.norm_conjWirtingerDeriv_add_esymm_erase_le_of_newton`: the bound on its remainder.
-* `TauCeti.conjWirtingerDeriv_pow_mul_add_add_eq_pow_smul`: the frame law of the defects.
-* `TauCeti.sum_smul_conjWirtingerDeriv_pow_mul_add_add_eq_pow_smul`: the frame law of their
-  Newton combination `A_j`.
-* `TauCeti.conjWirtingerDeriv_pow_mul_add_add_esymm_erase_eq_pow_smul`: the frame law of the
-  equation through the roots.
-* `TauCeti.conjWirtingerDeriv_const_pow_mul_add_add_esymm_erase_eq_pow_smul`: the same for a
-  constant frame, without differentiability.
+* {forward}`TauCeti.conjWirtingerDeriv_eq_sum_of_newton`:
+  $`\bar\partial b_j = \sum (-1)^{k-1} (b_{j-k} / k) \bar\partial M_k`.
+* {forward}`TauCeti.conjWirtingerDeriv_add_eq_sum_of_newton`: the equation of the Newton
+  coefficients.
+* {forward}`TauCeti.conjWirtingerDeriv_add_esymm_erase_eq_of_newton`: its form through the roots.
+* {forward}`TauCeti.norm_conjWirtingerDeriv_add_esymm_erase_le_of_newton`: the bound on its
+  remainder.
+* {forward}`TauCeti.conjWirtingerDeriv_pow_mul_add_add_eq_pow_smul`: the frame law of the defects.
+* {forward}`TauCeti.sum_smul_conjWirtingerDeriv_pow_mul_add_add_eq_pow_smul`: the frame law of their
+  Newton combination $`A_j`.
+* {forward}`TauCeti.conjWirtingerDeriv_pow_mul_add_add_esymm_erase_eq_pow_smul`: the frame law of
+  the equation through the roots.
+* {forward}`TauCeti.conjWirtingerDeriv_const_pow_mul_add_add_esymm_erase_eq_pow_smul`: the same for
+  a constant frame, without differentiability.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
 -/
 
@@ -94,10 +103,10 @@ namespace TauCeti
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] {b M : ℕ → V → ℂ} {x : V}
   {j : ℕ}
 
-/-- **The `\bar∂`-derivative of the Newton coefficients.** If the `M_k` are real differentiable
-at `x` for `1 ≤ k ≤ j`, and near `x` the `b_i` satisfy `b₀ = 1` and Newton's recursion
-`i b_i = ∑_{k=1}^{i} (-1)^(k-1) b_{i-k} M_k` for `i ≤ j`, then
-`\bar∂ b_j(x) = ∑_{k=1}^{j} (-1)^(k-1) (b_{j-k}(x) / k) \bar∂ M_k(x)`. -/
+/-- *The $`\bar\partial`-derivative of the Newton coefficients.* If the $`M_k` are real
+differentiable at {lean}`x` for $`1 \le k \le j`, and near {lean}`x` the $`b_i` satisfy $`b_0 = 1`
+and Newton's recursion $`i b_i = \sum_{k=1}^i (-1)^{k-1} b_{i-k} M_k` for $`i \le j`, then
+$`\bar\partial b_j(x) = \sum_{k=1}^j (-1)^{k-1} (b_{j-k}(x) / k) \bar\partial M_k(x)`. -/
 theorem conjWirtingerDeriv_eq_sum_of_newton (hb₀ : b 0 =ᶠ[𝓝 x] 1)
     (hb : ∀ i ≤ j, ∀ᶠ y in 𝓝 x,
       (i : ℂ) * b i y = ∑ k ∈ Icc 1 i, (-1) ^ (k - 1) * b (i - k) y * M k y)
@@ -106,14 +115,15 @@ theorem conjWirtingerDeriv_eq_sum_of_newton (hb₀ : b 0 =ᶠ[𝓝 x] 1)
       ∑ k ∈ Icc 1 j, ((-1) ^ (k - 1) * b (j - k) x / k) • conjWirtingerDeriv (M k) x :=
   conjWirtingerDeriv_eq_sum_smul (hasFDerivAt_of_newton hb₀ hb hM).fderiv
 
-/-- **The equation of the Newton coefficients.** Let `ν, μ` be `(0,1)`-forms at `x` and `Q_ℓ`
-numbers, standing for the coefficients of `D_C = \bar∂ + ν W + μ \bar W` and the mixed moments.
-Under the hypotheses of `TauCeti.conjWirtingerDeriv_eq_sum_of_newton`,
+/-- *The equation of the Newton coefficients.* Let $`\nu, \mu` be $`(0,1)`-forms at {lean}`x` and
+$`Q_{\mathcal{l}}` numbers, standing for the coefficients of
+$`D_C = \bar\partial + \nu W + \mu \bar W` and the mixed moments. Under the hypotheses of
+{name}`TauCeti.conjWirtingerDeriv_eq_sum_of_newton`,
 
-`\bar∂ b_j + j ν b_j + μ ∑_{k=1}^{j} (-1)^(k-1) b_{j-k} Q_{k-1} = A_j`,
+$`\bar\partial b_j + j \nu b_j + \mu \sum_{k=1}^j (-1)^{k-1} b_{j-k} Q_{k-1} = A_j`,
 
-where `A_j = ∑_{k=1}^{j} (-1)^(k-1) b_{j-k} E_k / k` and
-`E_k = \bar∂ M_k + k ν M_k + k μ Q_{k-1}`. -/
+where $`A_j = \sum_{k=1}^j (-1)^{k-1} b_{j-k} E_k / k` and
+$`E_k = \bar\partial M_k + k \nu M_k + k \mu Q_{k-1}`. -/
 theorem conjWirtingerDeriv_add_eq_sum_of_newton (hb₀ : b 0 =ᶠ[𝓝 x] 1)
     (hb : ∀ i ≤ j, ∀ᶠ y in 𝓝 x,
       (i : ℂ) * b i y = ∑ k ∈ Icc 1 i, (-1) ^ (k - 1) * b (i - k) y * M k y)
@@ -129,14 +139,15 @@ theorem conjWirtingerDeriv_add_eq_sum_of_newton (hb₀ : b 0 =ᶠ[𝓝 x] 1)
   have hk : (k : ℂ) ≠ 0 := Nat.cast_ne_zero.2 (by simp only [mem_Icc] at hk; omega)
   match_scalars <;> field_simp
 
-/-- **The equation of the Newton coefficients through the roots.** If moreover `b_i(x)` is the
-`i`-th elementary symmetric function of a multiset `R` for `i < j`, with `0 < j`, then
+/-- *The equation of the Newton coefficients through the roots.* If moreover $`b_i(x)` is the
+$`i`-th elementary symmetric function of a multiset {lean}`R` for $`i < j`, with $`0 < j`, then
 
-`\bar∂ b_j + j ν b_j + μ ∑_{V ∈ R} \bar V e_{j-1}(R ∖ V) = A_j - μ r_j`,
-`r_j = ∑_{k=1}^{j} (-1)^(k-1) b_{j-k} q_{k-1}`,
+$`\bar\partial b_j + j \nu b_j + \mu \sum_{V \in R} \bar V e_{j-1}(R \setminus V) = A_j - \mu r_j`,
+$`r_j = \sum_{k=1}^j (-1)^{k-1} b_{j-k} q_{k-1}`,
 
-where `A_j = ∑_{k=1}^{j} (-1)^(k-1) b_{j-k} E_k / k`, `E_k = \bar∂ M_k + k ν M_k + k μ Q_{k-1}`,
-and `q_ℓ = Q_ℓ - ∑_{V ∈ R} V^ℓ \bar V` are the mixed-moment errors. -/
+where $`A_j = \sum_{k=1}^j (-1)^{k-1} b_{j-k} E_k / k`,
+$`E_k = \bar\partial M_k + k \nu M_k + k \mu Q_{k-1}`, and
+$`q_\ell = Q_\ell - \sum_{V \in R} V^\ell \bar V` are the mixed-moment errors. -/
 theorem conjWirtingerDeriv_add_esymm_erase_eq_of_newton (hb₀ : b 0 =ᶠ[𝓝 x] 1)
     (hb : ∀ i ≤ j, ∀ᶠ y in 𝓝 x,
       (i : ℂ) * b i y = ∑ k ∈ Icc 1 i, (-1) ^ (k - 1) * b (i - k) y * M k y)
@@ -161,13 +172,14 @@ theorem conjWirtingerDeriv_add_esymm_erase_eq_of_newton (hb₀ : b 0 =ᶠ[𝓝 x
     ← sum_sub_distrib]
   simp only [mul_sub, sub_sub_cancel]
 
-/-- **The remainder bound.** Under the hypotheses of
-`TauCeti.conjWirtingerDeriv_add_esymm_erase_eq_of_newton`, the remainder
-`R_j = \bar∂ b_j + j ν b_j + μ ∑_{V ∈ R} \bar V e_{j-1}(R ∖ V)` satisfies
+/-- *The remainder bound.* Under the hypotheses of
+{name}`TauCeti.conjWirtingerDeriv_add_esymm_erase_eq_of_newton`, the remainder
+$`R_j = \bar\partial b_j + j \nu b_j + \mu \sum_{V \in R} \bar V e_{j-1}(R \setminus V)` satisfies
 
-`‖R_j‖ ≤ ∑_{k=1}^{j} (|b_{j-k}| / k) ‖E_k‖ + ‖μ‖ ∑_{k=1}^{j} |b_{j-k}| |q_{k-1}|`,
+$`\|R_j\| \le \sum_{k=1}^j (|b_{j-k}| / k) \|E_k\| + \|\mu\| \sum_{k=1}^j |b_{j-k}| |q_{k-1}|`,
 
-with `E_k = \bar∂ M_k + k ν M_k + k μ Q_{k-1}` and `q_ℓ = Q_ℓ - ∑_{V ∈ R} V^ℓ \bar V`. -/
+with $`E_k = \bar\partial M_k + k \nu M_k + k \mu Q_{k-1}` and
+$`q_\ell = Q_\ell - \sum_{V \in R} V^\ell \bar V`. -/
 theorem norm_conjWirtingerDeriv_add_esymm_erase_le_of_newton (hb₀ : b 0 =ᶠ[𝓝 x] 1)
     (hb : ∀ i ≤ j, ∀ᶠ y in 𝓝 x,
       (i : ℂ) * b i y = ∑ k ∈ Icc 1 i, (-1) ^ (k - 1) * b (i - k) y * M k y)
@@ -189,11 +201,12 @@ theorem norm_conjWirtingerDeriv_add_esymm_erase_le_of_newton (hb₀ : b 0 =ᶠ[�
     refine sum_congr rfl fun k _ ↦ ?_
     simp
 
-/-- **The frame law of the moment defects.** Under a change of frame `W ↦ g W` of the normal
-line, with `g(x) ≠ 0`, the moment `M` of order `k` becomes `gᵏ M`, the mixed moment `Q` of order
-`k - 1` becomes `g^(k-1) \bar g Q`, and the coefficients of `D_C = \bar∂ + ν W + μ \bar W` become
-`ν - g⁻¹ \bar∂g` and `(g / \bar g) μ`. The defect `E = \bar∂ M + k ν M + k μ Q` is then
-multiplied by `gᵏ`. -/
+/-- *The frame law of the moment defects.* Under a change of frame $`W \mapsto g W` of the normal
+line, with $`g(x) \ne 0`, the moment {lean}`M` of order {lean}`k` becomes $`g^k M`, the mixed moment
+{lean}`Q` of order $`k - 1` becomes $`g^{k-1} \bar g Q`, and the coefficients of
+$`D_C = \bar\partial + \nu W + \mu \bar W` become $`\nu - g^{-1} \bar\partial g` and
+$`(g / \bar g) \mu`. The defect $`E = \bar\partial M + k \nu M + k \mu Q` is then multiplied by
+$`g^k`. -/
 theorem conjWirtingerDeriv_pow_mul_add_add_eq_pow_smul {g : V → ℂ} {M : V → ℂ}
     (hg : DifferentiableAt ℝ g x) (hgx : g x ≠ 0) (hM : DifferentiableAt ℝ M x) (k : ℕ)
     (ν μ : V →L⋆[ℂ] ℂ) (Q : ℂ) :
@@ -212,11 +225,11 @@ theorem conjWirtingerDeriv_pow_mul_add_add_eq_pow_smul {g : V → ℂ} {M : V �
   field_simp
   module
 
-/-- **The frame law of the Newton combination of the defects.** Under a change of frame
-`W ↦ g W` as in `TauCeti.conjWirtingerDeriv_pow_mul_add_add_eq_pow_smul`, with the coefficients
-`b_i` becoming `gⁱ b_i`, the combination
-`A_j = ∑_{k=1}^{j} (-1)^(k-1) b_{j-k} E_k / k` of the moment defects `E_k` is multiplied by
-`gʲ`. -/
+/-- *The frame law of the Newton combination of the defects.* Under a change of frame
+$`W \mapsto g W` as in {name}`TauCeti.conjWirtingerDeriv_pow_mul_add_add_eq_pow_smul`, with the
+coefficients $`b_i` becoming $`g^i b_i`, the combination
+$`A_j = \sum_{k=1}^j (-1)^{k-1} b_{j-k} E_k / k` of the moment defects $`E_k` is multiplied by
+$`g^j`. -/
 theorem sum_smul_conjWirtingerDeriv_pow_mul_add_add_eq_pow_smul {g : V → ℂ}
     (hg : DifferentiableAt ℝ g x) (hgx : g x ≠ 0) (hM : ∀ k ∈ Icc 1 j, DifferentiableAt ℝ (M k) x)
     (ν μ : V →L⋆[ℂ] ℂ) (Q : ℕ → ℂ) :
@@ -233,16 +246,17 @@ theorem sum_smul_conjWirtingerDeriv_pow_mul_add_add_eq_pow_smul {g : V → ℂ}
   congr 1
   ring
 
-/-- **The frame law of the equation of the Newton coefficients through the roots.** Under a
-change of frame `W ↦ g W` of the normal line, with `g(x) ≠ 0`, a coefficient `b_j` becomes
-`gʲ b_j`, the multiset `R` of roots becomes `g R`, and the coefficients of
-`D_C = \bar∂ + ν W + μ \bar W` become `ν - g⁻¹ \bar∂g` and `(g / \bar g) μ`. Then the left side
+/-- *The frame law of the equation of the Newton coefficients through the roots.* Under a change of
+frame $`W \mapsto g W` of the normal line, with $`g(x) \ne 0`, a coefficient $`b_j` becomes
+$`g^j b_j`, the multiset {lean}`R` of roots becomes $`g R`, and the coefficients of
+$`D_C = \bar\partial + \nu W + \mu \bar W` become $`\nu - g^{-1} \bar\partial g` and
+$`(g / \bar g) \mu`. Then the left side
 
-`\bar∂ b_j + j ν b_j + μ ∑_{V ∈ R} \bar V e_{j-1}(R ∖ V)`
+$`\bar\partial b_j + j \nu b_j + \mu \sum_{V \in R} \bar V e_{j-1}(R \setminus V)`
 
-of the equation of `TauCeti.conjWirtingerDeriv_add_esymm_erase_eq_of_newton` is multiplied by
-`gʲ`, for `0 < j`. So the equation is frame-independent, and its remainder `R_j` transforms like
-the coefficient `b_j`. -/
+of the equation of {name}`TauCeti.conjWirtingerDeriv_add_esymm_erase_eq_of_newton` is multiplied by
+$`g^j`, for $`0 < j`. So the equation is frame-independent, and its remainder $`R_j` transforms like
+the coefficient $`b_j`. -/
 theorem conjWirtingerDeriv_pow_mul_add_add_esymm_erase_eq_pow_smul {g b : V → ℂ}
     (hg : DifferentiableAt ℝ g x) (hgx : g x ≠ 0) (hb : DifferentiableAt ℝ b x) (hj : 0 < j)
     (ν μ : V →L⋆[ℂ] ℂ) (R : Multiset ℂ) :
@@ -261,17 +275,18 @@ theorem conjWirtingerDeriv_pow_mul_add_add_esymm_erase_eq_pow_smul {g b : V → 
   field_simp
   module
 
-/-- **The frame law of the equation through the roots for a constant frame.** For a constant
-frame `W ↦ c W`, a coefficient `b_j` becomes `cʲ b_j`, the roots `R` become `c R`, `ν` is
-unchanged and `μ` becomes `(c / \bar c) μ`; the left side
+/-- *The frame law of the equation through the roots for a constant frame.* For a constant frame
+$`W \mapsto c W`, a coefficient $`b_j` becomes $`c^j b_j`, the roots {lean}`R` become $`c R`,
+{lean}`ν` is unchanged and {lean}`μ` becomes $`(c / \bar c) \mu`; the left side
 
-`\bar∂ b_j + j ν b_j + μ ∑_{V ∈ R} \bar V e_{j-1}(R ∖ V)`
+$`\bar\partial b_j + j \nu b_j + \mu \sum_{V \in R} \bar V e_{j-1}(R \setminus V)`
 
-of the equation of `TauCeti.conjWirtingerDeriv_add_esymm_erase_eq_of_newton` is multiplied by
-`cʲ`, for `0 < j`. Unlike `TauCeti.conjWirtingerDeriv_pow_mul_add_add_esymm_erase_eq_pow_smul`,
-this needs no differentiability of `b` and allows `c = 0`. For a nonzero real `c = a`,
-`c / \bar c = 1` and `μ` is unchanged:
-this is the passage from rescaled coefficients `b_j` to physical coefficients `aʲ b_j`. -/
+of the equation of {name}`TauCeti.conjWirtingerDeriv_add_esymm_erase_eq_of_newton` is multiplied by
+$`c^j`, for $`0 < j`. Unlike
+{name}`TauCeti.conjWirtingerDeriv_pow_mul_add_add_esymm_erase_eq_pow_smul`, this needs no
+differentiability of {lean}`b` and allows $`c = 0`. For a nonzero real $`c = a`, $`c / \bar c = 1`
+and {lean}`μ` is unchanged: this is the passage from rescaled coefficients $`b_j` to physical
+coefficients $`a^j b_j`. -/
 theorem conjWirtingerDeriv_const_pow_mul_add_add_esymm_erase_eq_pow_smul {b : V → ℂ} (c : ℂ)
     (hj : 0 < j) (ν μ : V →L⋆[ℂ] ℂ) (R : Multiset ℂ) :
     conjWirtingerDeriv (fun y ↦ c ^ j * b y) x + (j * (c ^ j * b x)) • ν +

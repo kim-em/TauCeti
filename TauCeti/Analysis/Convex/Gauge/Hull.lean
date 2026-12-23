@@ -8,28 +8,34 @@ module
 public import Mathlib.Analysis.Convex.Gauge
 public import Mathlib.Analysis.LocallyConvex.Basic
 public import Mathlib.Geometry.Convex.Cone.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The gauge of a convex set on its cone hull
 
-Mathlib develops the gauge (Minkowski functional) `gauge s` mainly for absorbent sets `s`, for
-which every point lies in some dilate `r • s` with `r > 0`. A convex set with `0` on its
-boundary, such as a polytope having `0` as a vertex, is not absorbent: the points lying in some
-dilate `r • s` form the cone hull `ConvexCone.hull ℝ s` (`ConvexCone.mem_hull_of_convex`), and
-outside it the infimum defining the gauge is taken over the empty set. This file proves, on the
-cone hull, subadditivity of the gauge and, for closed bounded `s ∋ 0`, that the infimum defining
-the gauge is attained and that its sublevel sets are the dilates `t • s`.
+Mathlib develops the gauge (Minkowski functional) $`\operatorname{gauge}(s)` mainly for absorbent
+sets $`s`, for which every point lies in some dilate $`r \cdot s` with $`r > 0`. A convex set with
+$`0` on its boundary, such as a polytope having $`0` as a vertex, is not absorbent: the points lying
+in some dilate $`r \cdot s` form the cone hull {name}`ConvexCone.hull` over ℝ of $`s`
+({name}`ConvexCone.mem_hull_of_convex`), and outside it the infimum defining the gauge is taken over
+the empty set. This file proves, on the cone hull, subadditivity of the gauge and, for closed
+bounded $`s \ni 0`, that the infimum defining the gauge is attained and that its sublevel sets are
+the dilates $`t \cdot s`.
 
 ## Main results
 
-* `TauCeti.gauge_add_le_of_mem_hull`: the gauge of a convex set is subadditive on its cone hull.
-* `TauCeti.mem_smul_of_gauge_le_of_mem_hull`: for a closed bounded convex set `s` containing
-  `0`, a point `x` of the cone hull with `gauge s x ≤ t` lies in `t • s`. In particular the
-  infimum defining the gauge is attained there (`TauCeti.mem_gauge_smul_of_mem_hull`).
-* `TauCeti.mem_hull_and_gauge_le_iff`: for such `s`, a point lies in the cone hull and has gauge
-  at most `t` exactly when `0 ≤ t` and it lies in `t • s`.
+* {forward}`TauCeti.gauge_add_le_of_mem_hull`: the gauge of a convex set is subadditive on its cone
+  hull.
+* {forward}`TauCeti.mem_smul_of_gauge_le_of_mem_hull`: for a closed bounded convex set $`s`
+  containing $`0`, a point $`x` of the cone hull with $`\operatorname{gauge}(s, x) \le t` lies in
+  $`t \cdot s`. In particular the infimum defining the gauge is attained there
+  ({forward}`TauCeti.mem_gauge_smul_of_mem_hull`).
+* {forward}`TauCeti.mem_hull_and_gauge_le_iff`: for such $`s`, a point lies in the cone hull and has
+  gauge at most $`t` exactly when $`0 \le t` and it lies in $`t \cdot s`.
 
-In a polytope with `0` as a vertex these describe the height function of the cone over the
+In a polytope with $`0` as a vertex these describe the height function of the cone over the
 polytope, which is the gauge restricted to the cone: its sublevel sets are the dilates of the
 polytope.
 -/
@@ -42,10 +48,10 @@ namespace TauCeti
 
 variable {E : Type*} [AddCommGroup E] [Module ℝ E] {s : Set E} {x y : E} {t : ℝ}
 
-/-- If `x` lies in the cone hull of a convex set `s` and `gauge s x < a`, then `x` lies in a
-dilate `b • s` with `0 < b < a`.
+/-- If {lean}`x` lies in the cone hull of a convex set {lean}`s` and {lean}`gauge s x < a`, then
+{lean}`x` lies in a dilate $`b \cdot s` with $`0 < b < a`.
 
-Adapted from Mathlib's `exists_lt_of_gauge_lt`, with absorbency replaced by membership in the
+Adapted from Mathlib's {name}`exists_lt_of_gauge_lt`, with absorbency replaced by membership in the
 cone hull. -/
 theorem exists_lt_of_gauge_lt_of_mem_hull (hs : Convex ℝ s) (hx : x ∈ ConvexCone.hull ℝ s)
     {a : ℝ} (ha : gauge s x < a) : ∃ b, 0 < b ∧ b < a ∧ x ∈ b • s := by
@@ -56,7 +62,8 @@ theorem exists_lt_of_gauge_lt_of_mem_hull (hs : Convex ℝ s) (hx : x ∈ Convex
 
 /-- The gauge of a convex set is subadditive on its cone hull.
 
-Adapted from Mathlib's `gauge_add_le`, with absorbency replaced by membership in the cone hull. -/
+Adapted from Mathlib's {name}`gauge_add_le`, with absorbency replaced by membership in the cone
+hull. -/
 theorem gauge_add_le_of_mem_hull (hs : Convex ℝ s) (hx : x ∈ ConvexCone.hull ℝ s)
     (hy : y ∈ ConvexCone.hull ℝ s) : gauge s (x + y) ≤ gauge s x + gauge s y := by
   refine le_of_forall_pos_lt_add fun ε hε => ?_
@@ -70,8 +77,8 @@ theorem gauge_add_le_of_mem_hull (hs : Convex ℝ s) (hx : x ∈ ConvexCone.hull
       exact Set.add_mem_add (Set.smul_mem_smul_set hx') (Set.smul_mem_smul_set hy')
     _ < gauge s (a • x') + gauge s (b • y') + ε := by linarith
 
-/-- If `x` lies in the cone hull of a convex set `s` containing `0` and `gauge s x < r`, then
-`x` lies in the dilate `r • s`. -/
+/-- If {lean}`x` lies in the cone hull of a convex set {lean}`s` containing $`0` and
+{lean}`gauge s x < r`, then {lean}`x` lies in the dilate $`r \cdot s`. -/
 theorem mem_smul_of_gauge_lt_of_mem_hull (hs : Convex ℝ s) (hs₀ : (0 : E) ∈ s)
     (hx : x ∈ ConvexCone.hull ℝ s) {r : ℝ} (hr : gauge s x < r) : x ∈ r • s := by
   obtain ⟨b, hb, hbr, hxb⟩ := exists_lt_of_gauge_lt_of_mem_hull hs hx hr
@@ -87,8 +94,8 @@ theorem mem_smul_of_gauge_lt_of_mem_hull (hs : Convex ℝ s) (hs₀ : (0 : E) �
 
 variable [TopologicalSpace E] [ContinuousSMul ℝ E] [T1Space E]
 
-/-- For a closed bounded convex set `s` containing `0`, a point `x` of the cone hull of `s` with
-`gauge s x ≤ t` lies in the dilate `t • s`. -/
+/-- For a closed bounded convex set {lean}`s` containing $`0`, a point {lean}`x` of the cone hull of
+{lean}`s` with {lean}`gauge s x ≤ t` lies in the dilate $`t \cdot s`. -/
 theorem mem_smul_of_gauge_le_of_mem_hull (hs : Convex ℝ s) (hs₀ : (0 : E) ∈ s)
     (hsc : IsClosed s) (hsb : Bornology.IsVonNBounded ℝ s) (hx : x ∈ ConvexCone.hull ℝ s)
     (ht : gauge s x ≤ t) : x ∈ t • s := by
@@ -113,14 +120,15 @@ theorem mem_smul_of_gauge_le_of_mem_hull (hs : Convex ℝ s) (hs₀ : (0 : E) �
       have hr : t < r := Set.mem_Ioi.1 hr
       exact (Set.mem_smul_set_iff_inv_smul_mem₀ (htpos.trans hr).ne' _ _).1 (hmem r hr)
 
-/-- For a closed bounded convex set `s` containing `0`, the infimum defining the gauge is
-attained on the cone hull: a point `x` of the cone hull lies in `gauge s x • s`. -/
+/-- For a closed bounded convex set {lean}`s` containing $`0`, the infimum defining the gauge is
+attained on the cone hull: a point {lean}`x` of the cone hull lies in {lean}`gauge s x • s`. -/
 theorem mem_gauge_smul_of_mem_hull (hs : Convex ℝ s) (hs₀ : (0 : E) ∈ s) (hsc : IsClosed s)
     (hsb : Bornology.IsVonNBounded ℝ s) (hx : x ∈ ConvexCone.hull ℝ s) : x ∈ gauge s x • s :=
   mem_smul_of_gauge_le_of_mem_hull hs hs₀ hsc hsb hx le_rfl
 
-/-- For a closed bounded convex set `s` containing `0`, a point lies in the cone hull of `s` and
-has gauge at most `t` exactly when `0 ≤ t` and it lies in the dilate `t • s`. -/
+/-- For a closed bounded convex set {lean}`s` containing $`0`, a point lies in the cone hull of
+{lean}`s` and has gauge at most {lean}`t` exactly when $`0 \le t` and it lies in the dilate
+$`t \cdot s`. -/
 theorem mem_hull_and_gauge_le_iff (hs : Convex ℝ s) (hs₀ : (0 : E) ∈ s) (hsc : IsClosed s)
     (hsb : Bornology.IsVonNBounded ℝ s) :
     x ∈ ConvexCone.hull ℝ s ∧ gauge s x ≤ t ↔ 0 ≤ t ∧ x ∈ t • s := by

@@ -7,50 +7,58 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 public import TauCeti.Analysis.Complex.Wirtinger.Holomorphic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The compact perturbation `\bar∂ + 1` and its kernel
+# The compact perturbation $`\bar\partial + 1` and its kernel
 
 As background, not established here: realized as a Fredholm operator between Sobolev spaces of
-functions over the unit disc with real boundary values, the Cauchy–Riemann operator `\bar∂` has
-index `1` and its kernel consists of the real constants, and the compact zeroth-order perturbation
-`\bar∂ + 1` has the same index. This file records the pointwise kernel computation behind that
-example, which is a check on the compact-perturbation statement for real Cauchy–Riemann
-operators: the perturbation changes the kernel.
+functions over the unit disc with real boundary values, the Cauchy–Riemann operator $`\bar\partial`
+has index $`1` and its kernel consists of the real constants, and the compact zeroth-order
+perturbation $`\bar\partial + 1` has the same index. This file records the pointwise kernel
+computation behind that example, which is a check on the compact-perturbation statement for real
+Cauchy–Riemann operators: the perturbation changes the kernel.
 
-The integrating factor `e^{conj z}` turns `\bar∂ + 1` into `\bar∂`: for `ξ` real differentiable,
-`\bar∂(e^{conj z} ξ) = e^{conj z} (\bar∂ξ + ξ)`, since `\bar∂ e^{conj z} = e^{conj z}`. Hence the
-solutions of `\bar∂ξ + ξ = 0` on an open set are exactly the maps `e^{-conj z} h` with `h`
-holomorphic. A nonzero constant `c` is not a solution, because `(\bar∂ + 1) c = c`. On the other
-hand `e^{-2 s} = e^{-conj z} e^{-z}` (with `z = s + i t`) is a nonzero solution which is real on
-the whole plane, in particular on the unit circle. So the kernel with real boundary values
-contains `e^{-2 s}` and no nonzero constant.
+The integrating factor $`e^{\operatorname{conj}(z)}` turns $`\bar\partial + 1` into $`\bar\partial`:
+for $`\xi` real differentiable,
+$`\bar\partial(e^{\operatorname{conj}(z)} \xi) = e^{\operatorname{conj}(z)} (\bar\partial\xi + \xi)`,
+since $`\bar\partial e^{\operatorname{conj}(z)} = e^{\operatorname{conj}(z)}`. Hence the solutions
+of $`\bar\partial\xi + \xi = 0` on an open set are exactly the maps $`e^{-\operatorname{conj}(z)} h`
+with $`h` holomorphic. A nonzero constant $`c` is not a solution, because
+$`(\bar\partial + 1) c = c`. On the other hand $`e^{-2 s} = e^{-\operatorname{conj}(z)} e^{-z}`
+(with $`z = s + i t`) is a nonzero solution which is real on the whole plane, in particular on the
+unit circle. So the kernel with real boundary values contains $`e^{-2 s}` and no nonzero constant.
 
-The companion check for the deformation statement, that the zeroth-order term `t / (1 - t)` has
-`L^p` norm tending to infinity as `t → 1⁻`, is
-`MeasureTheory.Measure.tendsto_norm_lpConst_div_one_sub` in
-`TauCeti/MeasureTheory/Function/Lp/Const.lean`.
+The companion check for the deformation statement, that the zeroth-order term $`t / (1 - t)` has
+$`L^p` norm tending to infinity as $`t \to 1^-`, is
+{name (scope := "TauCeti.MeasureTheory.Function.Lp.Const")}`MeasureTheory.Measure.tendsto_norm_lpConst_div_one_sub`
+in {module -checked}`TauCeti.MeasureTheory.Function.Lp.Const`.
 
-Here `\bar∂ξ` is `conjWirtingerDeriv ξ z 1 = (∂ₛξ + i ∂ₜξ) / 2`.
+Here $`\bar\partial\xi` is
+$`\operatorname{conjWirtingerDeriv}(\xi, z, 1) = (\partial_s\xi + i \partial_t\xi) / 2`.
 
 ## Main results
 
-* `Complex.conjWirtingerDeriv_cexp_conj_apply_one`: `\bar∂ e^{conj z} = e^{conj z}`.
-* `TauCeti.conjWirtingerDeriv_cexp_conj_smul_apply_one`: the integrating factor identity
-  `\bar∂(e^{conj z} ξ) = e^{conj z} (\bar∂ξ + ξ)`.
-* `TauCeti.differentiableAt_cexp_conj_smul_iff`: `e^{conj z} ξ` is complex differentiable at `z`
-  exactly when `\bar∂ξ + ξ = 0` there.
-* `TauCeti.conjWirtingerDeriv_add_eq_zero_iff_exists_eq_cexp_neg_conj_smul`: on an open set, the
-  solutions of `\bar∂ξ + ξ = 0` are the maps `e^{-conj z} h` with `h` holomorphic.
-* `Complex.conjWirtingerDeriv_ofReal_exp_neg_two_mul_re_apply_one_add`: `e^{-2 s}` solves
-  `\bar∂ξ + ξ = 0`.
-* `TauCeti.compactPerturbation_disc_kernel_check`: on the unit disc with real values on the unit
-  circle, the constants solving `\bar∂ξ = 0` are the real ones, the only constant solving
-  `\bar∂ξ + ξ = 0` is `0`, and `e^{-2 s}` solves `\bar∂ξ + ξ = 0`.
+* {forward}`Complex.conjWirtingerDeriv_cexp_conj_apply_one`:
+  $`\bar\partial e^{\operatorname{conj}(z)} = e^{\operatorname{conj}(z)}`.
+* {forward}`TauCeti.conjWirtingerDeriv_cexp_conj_smul_apply_one`: the integrating factor identity
+  $`\bar\partial(e^{\operatorname{conj}(z)} \xi) = e^{\operatorname{conj}(z)} (\bar\partial\xi + \xi)`.
+* {forward}`TauCeti.differentiableAt_cexp_conj_smul_iff`: $`e^{\operatorname{conj}(z)} \xi` is
+  complex differentiable at $`z` exactly when $`\bar\partial\xi + \xi = 0` there.
+* {forward}`TauCeti.conjWirtingerDeriv_add_eq_zero_iff_exists_eq_cexp_neg_conj_smul`: on an open
+  set, the solutions of $`\bar\partial\xi + \xi = 0` are the maps $`e^{-\operatorname{conj}(z)} h`
+  with $`h` holomorphic.
+* {forward}`Complex.conjWirtingerDeriv_ofReal_exp_neg_two_mul_re_apply_one_add`: $`e^{-2 s}` solves
+  $`\bar\partial\xi + \xi = 0`.
+* {forward}`TauCeti.compactPerturbation_disc_kernel_check`: on the unit disc with real values on the
+  unit circle, the constants solving $`\bar\partial\xi = 0` are the real ones, the only constant
+  solving $`\bar\partial\xi + \xi = 0` is $`0`, and $`e^{-2 s}` solves $`\bar\partial\xi + \xi = 0`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Appendix C.1.
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Appendix C.1.
 -/
 
 public section
@@ -62,23 +70,23 @@ namespace Complex
 
 open TauCeti
 
-/-- The real derivative of `w ↦ e^{conj w}`. -/
+/-- The real derivative of $`w \mapsto e^{\operatorname{conj}(w)}`. -/
 theorem hasFDerivAt_cexp_conj (z : ℂ) :
     HasFDerivAt (fun w : ℂ ↦ cexp (conj w))
       (cexp (conj z) • (conjCLE : ℂ ≃L[ℝ] ℂ).toContinuousLinearMap) z :=
   (conjCLE : ℂ ≃L[ℝ] ℂ).hasFDerivAt.cexp
 
-/-- In the coordinate `z = s + i t`, `e^{-2 s} = e^{-conj z} e^{-z}`. -/
+/-- In the coordinate $`z = s + i t`, $`e^{-2 s} = e^{-\operatorname{conj}(z)} e^{-z}`. -/
 theorem ofReal_exp_neg_two_mul_re (z : ℂ) :
     ((Real.exp (-2 * z.re) : ℝ) : ℂ) = cexp (-conj z) * cexp (-z) := by
   rw [ofReal_exp, ← exp_add]
   congr 1
   apply Complex.ext <;> simp; ring
 
-/-! ### The integrating factor `e^{conj z}` -/
+/-! ### The integrating factor $`e^{\operatorname{conj}(z)}` -/
 
 /-- The antiholomorphic exponential is its own conjugate Wirtinger derivative:
-`\bar∂ e^{conj z} = e^{conj z}`. -/
+$`\bar\partial e^{\operatorname{conj}(z)} = e^{\operatorname{conj}(z)}`. -/
 theorem conjWirtingerDeriv_cexp_conj_apply_one (z : ℂ) :
     conjWirtingerDeriv (fun w : ℂ ↦ cexp (conj w)) z 1 = cexp (conj z) := by
   rw [conjWirtingerDeriv_apply, (hasFDerivAt_cexp_conj z).fderiv]
@@ -92,7 +100,9 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
-/-- **The integrating factor** for `\bar∂ + 1`: `\bar∂(e^{conj z} ξ) = e^{conj z} (\bar∂ξ + ξ)`. -/
+/-- *The integrating factor* for $`\bar\partial + 1`:
+$`\bar\partial(e^{\operatorname{conj}(z)} \xi) = e^{\operatorname{conj}(z)} (\bar\partial\xi + \xi)`.
+-/
 theorem conjWirtingerDeriv_cexp_conj_smul_apply_one {ξ : ℂ → E} {z : ℂ}
     (hξ : DifferentiableAt ℝ ξ z) :
     conjWirtingerDeriv (fun w ↦ cexp (conj w) • ξ w) z 1 =
@@ -100,8 +110,8 @@ theorem conjWirtingerDeriv_cexp_conj_smul_apply_one {ξ : ℂ → E} {z : ℂ}
   rw [conjWirtingerDeriv_smul_apply (hasFDerivAt_cexp_conj z).differentiableAt hξ,
     conjWirtingerDeriv_cexp_conj_apply_one, smul_add]
 
-/-- A real-differentiable `ξ` solves `\bar∂ξ + ξ = 0` at `z` exactly when `e^{conj z} ξ` is complex
-differentiable at `z`. -/
+/-- A real-differentiable {lean}`ξ` solves $`\bar\partial\xi + \xi = 0` at {lean}`z` exactly when
+$`e^{\operatorname{conj}(z)} \xi` is complex differentiable at {lean}`z`. -/
 theorem differentiableAt_cexp_conj_smul_iff {ξ : ℂ → E} {z : ℂ}
     (hξ : DifferentiableAt ℝ ξ z) :
     DifferentiableAt ℂ (fun w ↦ cexp (conj w) • ξ w) z ↔
@@ -111,8 +121,9 @@ theorem differentiableAt_cexp_conj_smul_iff {ξ : ℂ → E} {z : ℂ}
   rw [differentiableAt_iff_conjWirtingerDeriv_apply_one_eq_zero hd,
     conjWirtingerDeriv_cexp_conj_smul_apply_one hξ, smul_eq_zero_iff_right (exp_ne_zero _)]
 
-/-- **The kernel of `\bar∂ + 1`.** On an open set `Ω`, a map `ξ` is real differentiable with
-`\bar∂ξ + ξ = 0` exactly when `ξ = e^{-conj z} h` on `Ω` for a map `h` holomorphic on `Ω`. -/
+/-- *The kernel of $`\bar\partial + 1`.* On an open set {lean}`Ω`, a map {lean}`ξ` is real
+differentiable with $`\bar\partial\xi + \xi = 0` exactly when $`\xi = e^{-\operatorname{conj}(z)} h`
+on {lean}`Ω` for a map $`h` holomorphic on {lean}`Ω`. -/
 theorem conjWirtingerDeriv_add_eq_zero_iff_exists_eq_cexp_neg_conj_smul {ξ : ℂ → E}
     {Ω : Set ℂ} (hΩ : IsOpen Ω) :
     (DifferentiableOn ℝ ξ Ω ∧ ∀ z ∈ Ω, conjWirtingerDeriv ξ z 1 + ξ z = 0) ↔
@@ -140,9 +151,9 @@ namespace Complex
 
 open TauCeti
 
-/-! ### Constants and the solution `e^{-2 s}` -/
+/-! ### Constants and the solution $`e^{-2 s}` -/
 
-/-- The real function `e^{-2 s}` solves `\bar∂ξ + ξ = 0` on the whole plane. -/
+/-- The real function $`e^{-2 s}` solves $`\bar\partial\xi + \xi = 0` on the whole plane. -/
 theorem conjWirtingerDeriv_ofReal_exp_neg_two_mul_re_apply_one_add (z : ℂ) :
     conjWirtingerDeriv (fun w : ℂ ↦ ((Real.exp (-2 * w.re) : ℝ) : ℂ)) z 1 +
       ((Real.exp (-2 * z.re) : ℝ) : ℂ) = 0 :=
@@ -154,13 +165,14 @@ end Complex
 
 namespace TauCeti
 
-/-- **Check: compact perturbation changes the kernel.** On the unit disc with real values on the
+/-- *Check: compact perturbation changes the kernel.* On the unit disc with real values on the
 unit circle:
-* a constant is in the kernel of `\bar∂` exactly when it is real;
-* the only constant in the kernel of `\bar∂ + 1` is `0`;
-* the function `e^{-2 s}`, which is nonzero and real everywhere, is in the kernel of `\bar∂ + 1`.
+* a constant is in the kernel of $`\bar\partial` exactly when it is real;
+* the only constant in the kernel of $`\bar\partial + 1` is $`0`;
+* the function $`e^{-2 s}`, which is nonzero and real everywhere, is in the kernel of
+  $`\bar\partial + 1`.
 
-So the kernel changes under the compact perturbation `\bar∂ ↦ \bar∂ + 1`. -/
+So the kernel changes under the compact perturbation $`\bar\partial \mapsto \bar\partial + 1`. -/
 theorem compactPerturbation_disc_kernel_check :
     (∀ c : ℂ, ((∀ z ∈ ball (0 : ℂ) 1, conjWirtingerDeriv (fun _ : ℂ ↦ c) z 1 = 0) ∧
         ∀ z ∈ sphere (0 : ℂ) 1, c.im = 0) ↔ c.im = 0) ∧

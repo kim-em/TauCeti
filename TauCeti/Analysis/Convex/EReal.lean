@@ -11,17 +11,20 @@ public import Mathlib.Data.EReal.Basic
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Analysis.Convex.Combination
 import Mathlib.Data.EReal.BigOperators
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convexity and Jensen's inequality for extended-real functions
 
-`TauCeti.sum_coe_mul_le_map_sum_smul` bounds a nonnegatively weighted sum of values of an
-`EReal`-valued function concave along segments by its value at the corresponding convex
+{forward}`TauCeti.sum_coe_mul_le_map_sum_smul` bounds a nonnegatively weighted sum of values of an
+{name}`EReal`-valued function concave along segments by its value at the corresponding convex
 combination. This provides the finite-combination step in extended-real minimax arguments;
-Mathlib's module-valued Jensen inequality does not apply to `EReal`.
+Mathlib's module-valued Jensen inequality does not apply to {name}`EReal`.
 
-`Convex.setOf_exists_le` shows that real vectors majorizing a family of convex extended-real
-functions at a common point of a convex set form a convex set.
+{forward}`Convex.setOf_exists_le` shows that real vectors majorizing a family of convex
+extended-real functions at a common point of a convex set form a convex set.
 -/
 
 public section
@@ -46,9 +49,10 @@ namespace TauCeti
 
 variable {V : Type*} [AddCommGroup V] [Module ℝ V]
 
-/-- **Jensen's inequality** for an `EReal`-valued function `g` that is concave along the segments
-of a convex set `D`: for nonnegative weights `p i` summing to one and points `x i ∈ D`, the weighted
-sum of the values is at most the value at the weighted sum of the points. -/
+/-- *Jensen's inequality* for an {name}`EReal`-valued function {lean}`g` that is concave along the
+segments of a convex set {lean}`D`: for nonnegative weights $`p(i)` summing to one and points
+$`x i \in D`, the weighted sum of the values is at most the value at the weighted sum of the points.
+-/
 theorem sum_coe_mul_le_map_sum_smul {D : Set V} (hD : Convex ℝ D) {g : V → EReal}
     (hg : ∀ x ∈ D, ∀ z ∈ D, ∀ a b : ℝ, 0 < a → 0 < b → a + b = 1 →
       a * g x + b * g z ≤ g (a • x + b • z))

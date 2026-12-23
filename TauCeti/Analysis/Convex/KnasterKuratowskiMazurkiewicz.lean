@@ -13,57 +13,64 @@ import TauCeti.Analysis.Convex.SchauderFixedPoint
 import Mathlib.Algebra.Order.Group.Indicator
 import Mathlib.Analysis.Convex.PartitionOfUnity
 import Mathlib.Topology.EMetricSpace.Paracompact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The lemma of Knaster, Kuratowski and Mazurkiewicz and Ky Fan's minimax inequality
 
-This file proves three intersection theorems in a real normed space `E`, and Ky Fan's section
+This file proves three intersection theorems in a real normed space $`E`, and Ky Fan's section
 lemma.
 
-* **The lemma of Knaster, Kuratowski and Mazurkiewicz** (`TauCeti.knaster_kuratowski_mazurkiewicz`):
-  let `a i` be finitely many points of `E` and `F i` closed sets such that, for every set `A` of
-  indices, the convex hull of the points `a i` with `i ∈ A` lies in the union of the sets `F i`
-  with `i ∈ A`. Then some point of the convex hull of all the `a i` lies in every `F i`.
-* **Fan's form of the lemma** (`TauCeti.fan_kkm`): let `F x` be closed sets indexed by the points
-  `x` of a set `X ⊆ E`, at least one of them compact, such that the convex hull of every finite
-  `t ⊆ X` lies in the union of the sets `F x` with `x ∈ t`. Then the sets `F x` have a common
-  point.
-* **Ky Fan's minimax inequality** (`TauCeti.kyFan_minimax_inequality`): let `K` be a nonempty
-  compact subset of `E` and `f : E → E → ℝ` such that `f x` is lower semicontinuous on `K` and
-  `x ↦ f x y` is quasiconcave on `K` for `x, y ∈ K`, and `f x x ≤ 0` on `K`. Then some `y ∈ K`
-  has `f x y ≤ 0` for every `x ∈ K`.
-* **Ky Fan's section lemma** (`TauCeti.kyFan_section_lemma`): let `K` be a nonempty compact convex
-  subset of `E` and `D ⊆ E × E` a set containing the diagonal of `K`, such that for `x, y ∈ K` the
-  section `{y ∈ K | (x, y) ∈ D}` is closed and the set of `x ∈ K` with `(x, y) ∉ D` is convex.
-  Then some `y ∈ K` has `(x, y) ∈ D` for every `x ∈ K`.
+* *The lemma of Knaster, Kuratowski and Mazurkiewicz*
+  ({forward}`TauCeti.knaster_kuratowski_mazurkiewicz`): let $`a(i)` be finitely many points of $`E`
+  and $`F(i)` closed sets such that, for every set $`A` of indices, the convex hull of the points
+  $`a(i)` with $`i \in A` lies in the union of the sets $`F(i)` with $`i \in A`. Then some point of
+  the convex hull of all the $`a(i)` lies in every $`F(i)`.
+* *Fan's form of the lemma* ({forward}`TauCeti.fan_kkm`): let $`F(x)` be closed sets indexed by the
+  points $`x` of a set $`X \subseteq E`, at least one of them compact, such that the convex hull of
+  every finite $`t \subseteq X` lies in the union of the sets $`F(x)` with $`x \in t`. Then the sets
+  $`F(x)` have a common point.
+* *Ky Fan's minimax inequality* ({forward}`TauCeti.kyFan_minimax_inequality`): let $`K` be a
+  nonempty compact subset of $`E` and $`f : E \to E \to \mathbb{R}` such that $`f(x)` is lower
+  semicontinuous on $`K` and $`x \mapsto f x y` is quasiconcave on $`K` for $`x, y \in K`, and
+  $`f x x \le 0` on $`K`. Then some $`y \in K` has $`f x y \le 0` for every $`x \in K`.
+* *Ky Fan's section lemma* ({forward}`TauCeti.kyFan_section_lemma`): let $`K` be a nonempty compact
+  convex subset of $`E` and $`D \subseteq E \times E` a set containing the diagonal of $`K`, such
+  that for $`x, y \in K` the section $`\{y \in K \mid (x, y) \in D\}` is closed and the set of
+  $`x \in K` with $`(x, y) \notin D` is convex. Then some $`y \in K` has $`(x, y) \in D` for every
+  $`x \in K`.
 
-The lemma of Knaster, Kuratowski and Mazurkiewicz is proved as in Border, §6.1: if the sets `F i`
-had no common point on the compact convex set `K = convexHull ℝ (range a)`, a partition of unity
-subordinate to their complements would give a continuous self-map of `K` sending each `x` into
-the convex hull of the points `a i` with `x ∉ F i`. Its fixed point, given by Schauder's theorem
-for compact convex sets (`TauCeti.schauderFixedPoint_compactConvex`), contradicts the covering
-hypothesis. Fan's form follows from the finite intersection property inside the compact set, and
-Ky Fan's inequality is Fan's form applied to the sets `{y ∈ K | f x y ≤ 0}`. The section lemma
-is Ky Fan's inequality for the indicator function of the complement of `D`.
+The lemma of Knaster, Kuratowski and Mazurkiewicz is proved as in Border, §6.1: if the sets $`F(i)`
+had no common point on the compact convex set
+$`K = \operatorname{convexHull}(\mathbb{R}, \operatorname{range}(a))`, a partition of unity
+subordinate to their complements would give a continuous self-map of $`K` sending each $`x` into the
+convex hull of the points $`a(i)` with $`x \notin F i`. Its fixed point, given by Schauder's theorem
+for compact convex sets ({name}`TauCeti.schauderFixedPoint_compactConvex`), contradicts the covering
+hypothesis. Fan's form follows from the finite intersection property inside the compact set, and Ky
+Fan's inequality is Fan's form applied to the sets $`\{y \in K \mid f(x, y) \le 0\}`. The section
+lemma is Ky Fan's inequality for the indicator function of the complement of $`D`.
 
 Counterexamples on the real line showing that several of the hypotheses are needed are in
-`TauCeti.Examples.Analysis.Convex.KnasterKuratowskiMazurkiewicz`.
+{module -checked}`TauCeti.Examples.Analysis.Convex.KnasterKuratowskiMazurkiewicz`.
 
 ## Main results
 
-* `TauCeti.knaster_kuratowski_mazurkiewicz`: the lemma of Knaster, Kuratowski and Mazurkiewicz.
-* `TauCeti.fan_kkm`: Fan's form of the lemma.
-* `TauCeti.kyFan_minimax_inequality`: Ky Fan's minimax inequality.
-* `TauCeti.kyFan_section_lemma`: Ky Fan's section lemma.
+* {forward}`TauCeti.knaster_kuratowski_mazurkiewicz`: the lemma of Knaster, Kuratowski and
+  Mazurkiewicz.
+* {forward}`TauCeti.fan_kkm`: Fan's form of the lemma.
+* {forward}`TauCeti.kyFan_minimax_inequality`: Ky Fan's minimax inequality.
+* {forward}`TauCeti.kyFan_section_lemma`: Ky Fan's section lemma.
 
 ## References
 
 * B. Knaster, C. Kuratowski, S. Mazurkiewicz, *Ein Beweis des Fixpunktsatzes für
   n-dimensionale Simplexe*, Fund. Math. 14 (1929), 132–137.
-* K. Fan, *A generalization of Tychonoff's fixed point theorem*, Math. Ann. 142 (1961), 305–310.
-* K. Fan, *A minimax inequality and applications*, in *Inequalities III*, Academic Press, 1972,
+* K. Fan, _A generalization of Tychonoff's fixed point theorem_, Math. Ann. 142 (1961), 305–310.
+* K. Fan, _A minimax inequality and applications_, in _Inequalities III_, Academic Press, 1972,
   103–113.
-* Kim C. Border, *Fixed point theory*, lecture notes, Caltech: Theorem 2.1 and Corollaries 2.3
+* Kim C. Border, _Fixed point theory_, lecture notes, Caltech: Theorem 2.1 and Corollaries 2.3
   and 2.5 (p. 5), Corollary 4.4 (p. 8), §6.1 (p. 12).
 -/
 
@@ -75,11 +82,12 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- **The lemma of Knaster, Kuratowski and Mazurkiewicz**: let `a i` be finitely many points of
-a real normed space, indexed by a nonempty type, and let `F i` be closed sets such that, for every
-set `A` of indices, the convex hull of the points `a i` with `i ∈ A` lies in the union of the sets
-`F i` with `i ∈ A`. Then the convex hull of all the points `a i` contains a point lying in every
-`F i`. -/
+/-- *The lemma of Knaster, Kuratowski and Mazurkiewicz*: let $`a(i)` be finitely many points of a
+real normed space, indexed by a nonempty type, and let $`F(i)` be closed sets such that, for every
+set $`A` of indices, the convex hull of the points $`a(i)` with $`i \in A` lies in the union of the
+sets $`F(i)` with $`i \in A`. Then the convex hull of all the points $`a(i)` contains a point lying
+in every $`F(i)`.
+-/
 theorem knaster_kuratowski_mazurkiewicz {ι : Type*} [Finite ι] [Nonempty ι] {a : ι → E}
     {F : ι → Set E} (hF : ∀ i, IsClosed (F i))
     (h : ∀ A : Set ι, convexHull ℝ (a '' A) ⊆ ⋃ i ∈ A, F i) :
@@ -107,10 +115,10 @@ theorem knaster_kuratowski_mazurkiewicz {ι : Type*} [Finite ι] [Nonempty ι] {
   obtain ⟨i, hi, hzi⟩ := mem_iUnion₂.1 (h _ (hzg ▸ hg z))
   exact hi hzi
 
-/-- **Fan's form of the lemma of Knaster, Kuratowski and Mazurkiewicz**: let `X` be a subset of a
-real normed space and `F x` a closed set for each `x ∈ X`, at least one of them compact, such
-that for every finite `t ⊆ X` the convex hull of `t` lies in the union of the sets `F x` with
-`x ∈ t`. Then the sets `F x` with `x ∈ X` have a common point. -/
+/-- *Fan's form of the lemma of Knaster, Kuratowski and Mazurkiewicz*: let {lean}`X` be a subset of
+a real normed space and $`F(x)` a closed set for each $`x \in X`, at least one of them compact, such
+that for every finite $`t \subseteq X` the convex hull of $`t` lies in the union of the sets $`F(x)`
+with $`x \in t`. Then the sets $`F(x)` with $`x \in X` have a common point. -/
 theorem fan_kkm {X : Set E} {F : E → Set E} (hF : ∀ x ∈ X, IsClosed (F x))
     (hcpt : ∃ x ∈ X, IsCompact (F x))
     (h : ∀ t ⊆ X, t.Finite → convexHull ℝ t ⊆ ⋃ x ∈ t, F x) : (⋂ x ∈ X, F x).Nonempty := by
@@ -130,11 +138,11 @@ theorem fan_kkm {X : Set E} {F : E → Set E} (hF : ∀ x ∈ X, IsClosed (F x))
   obtain ⟨y, -, hy⟩ := hc.inter_iInter_nonempty (fun x : X ↦ F x) (fun x ↦ hF x x.property) hfin
   exact ⟨y, mem_iInter₂.2 fun x hx ↦ mem_iInter.1 hy ⟨x, hx⟩⟩
 
-/-- **Ky Fan's minimax inequality**: let `K` be a nonempty compact subset of a real normed space
-and `f : E → E → ℝ` such that, for `x, y ∈ K`, the function `f x` is lower semicontinuous on `K`
-and `x ↦ f x y` is quasiconcave on `K`, and such that `f x x ≤ 0` for every `x ∈ K`. Then some
-`y ∈ K` has `f x y ≤ 0` for every `x ∈ K`. The quasiconcavity hypothesis forces `K` to be
-convex. -/
+/-- *Ky Fan's minimax inequality*: let {lean}`K` be a nonempty compact subset of a real normed space
+and $`f : E \to E \to \mathbb{R}` such that, for $`x, y \in K`, the function $`f(x)` is lower
+semicontinuous on {lean}`K` and $`x \mapsto f x y` is quasiconcave on {lean}`K`, and such that
+$`f x x \le 0` for every $`x \in K`. Then some $`y \in K` has $`f x y \le 0` for every $`x \in K`.
+The quasiconcavity hypothesis forces {lean}`K` to be convex. -/
 theorem kyFan_minimax_inequality {K : Set E} (hK : IsCompact K) (hne : K.Nonempty)
     {f : E → E → ℝ} (hf : ∀ x ∈ K, LowerSemicontinuousOn (f x) K)
     (hqc : ∀ y ∈ K, QuasiconcaveOn ℝ K fun x ↦ f x y) (hdiag : ∀ x ∈ K, f x x ≤ 0) :
@@ -164,10 +172,11 @@ theorem kyFan_minimax_inequality {K : Set E} (hK : IsCompact K) (hne : K.Nonempt
   rw [mem_iInter₂] at hy
   exact ⟨y, (hy x₀ hx₀).1, fun x hx ↦ (hy x hx).2⟩
 
-/-- **Ky Fan's section lemma**: let `K` be a nonempty compact convex subset of a real normed space
-and `D ⊆ E × E` a set with `(x, x) ∈ D` for every `x ∈ K`, such that for `x, y ∈ K` the section
-`{y ∈ K | (x, y) ∈ D}` is closed and the set of `x ∈ K` with `(x, y) ∉ D` is convex. Then some
-`y ∈ K` has `(x, y) ∈ D` for every `x ∈ K`. The sections are closed when `D` is. -/
+/-- *Ky Fan's section lemma*: let {lean}`K` be a nonempty compact convex subset of a real normed
+space and $`D \subseteq E \times E` a set with $`(x, x) \in D` for every $`x \in K`, such that for
+$`x, y \in K` the section $`\{y \in K \mid (x, y) \in D\}` is closed and the set of $`x \in K` with
+$`(x, y) \notin D` is convex. Then some $`y \in K` has $`(x, y) \in D` for every $`x \in K`. The
+sections are closed when {lean}`D` is. -/
 theorem kyFan_section_lemma {K : Set E} (hK : IsCompact K) (hconv : Convex ℝ K)
     (hne : K.Nonempty) {D : Set (E × E)} (hD : ∀ x ∈ K, IsClosed {y ∈ K | (x, y) ∈ D})
     (hdiag : ∀ x ∈ K, (x, x) ∈ D) (hsec : ∀ y ∈ K, Convex ℝ {x ∈ K | (x, y) ∉ D}) :

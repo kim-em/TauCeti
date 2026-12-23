@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.Complex.Hadamard
 
+set_option doc.verso true
+
 /-!
 # Three-lines bounds in a scale parameter
 
@@ -20,8 +22,8 @@ open Complex Complex.HadamardThreeLines Set
 
 namespace TauCeti.Complex.HadamardThreeLines
 
-/-- Interpolate bounds `A * T ^ p` and `B * T ^ q` across a vertical strip. The constant
-`max A B` is uniform in the position in the strip. -/
+/-- Interpolate bounds $`A \cdot T^p` and $`B \cdot T^q` across a vertical strip. The constant
+{lean}`max A B` is uniform in the position in the strip. -/
 theorem norm_le_max_mul_rpow_of_mem_verticalClosedStrip {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℂ E] {f : ℂ → E} {a b A B T p q : ℝ} {z : ℂ}
     (hT : 0 < T) (hz : z ∈ verticalClosedStrip a b)

@@ -9,23 +9,26 @@ public import TauCeti.Analysis.Convex.MongeAmpere.Engulfing
 public import TauCeti.Analysis.Convex.TangentGrowth
 import Mathlib.Topology.MetricSpace.Thickening
 
+set_option doc.verso true
+
 /-!
 # Hölder gradients from contained sections and Monge–Ampère bounds
 
-Let `Ω` be an open set and `u : E → ℝ` satisfy two-sided Aleksandrov Monge–Ampère bounds
-`λ μ ≤ MA_u ≤ Λ μ`, `0 < λ` (which forces `Ω` to be convex and `u` to be convex on it), and let
-`H > 0` be a common height of sections, centred at points of an open `U ⊆ Ω` with a supporting
-slope chosen at each centre, that are bounded with closure inside `Ω`. Then `u` is differentiable
-on every compact `K ⊆ U`, and its gradient is Hölder there with exponent `(1 + C Λ / λ)⁻¹`. The
-engulfing constant `C` depends only on the space and the Haar measure. Neither differentiability
-of `u` nor a Lipschitz bound outside `Ω` is assumed: the supporting slopes near `K` are bounded
-because `u` is bounded on a compact neighbourhood of `K`.
-Engulfing gives a comparison of tangent errors using the chosen slopes. The tangent-growth
-estimate yields differentiability and the `HolderOnWith` conclusion.
+Let $`\Omega` be an open set and $`u : E \to \mathbb{R}` satisfy two-sided Aleksandrov Monge–Ampère
+bounds $`\lambda \mu \le \operatorname{MA}_u \le \Lambda \mu`, $`0 < \lambda` (which forces
+$`\Omega` to be convex and $`u` to be convex on it), and let $`H > 0` be a common height of
+sections, centred at points of an open $`U \subseteq \Omega` with a supporting slope chosen at each
+centre, that are bounded with closure inside $`\Omega`. Then $`u` is differentiable on every compact
+$`K \subseteq U`, and its gradient is Hölder there with exponent $`(1 + C \Lambda / \lambda)^{-1}`.
+The engulfing constant $`C` depends only on the space and the Haar measure. Neither
+differentiability of $`u` nor a Lipschitz bound outside $`\Omega` is assumed: the supporting slopes
+near $`K` are bounded because $`u` is bounded on a compact neighbourhood of $`K`. Engulfing gives a
+comparison of tangent errors using the chosen slopes. The tangent-growth estimate yields
+differentiability and the {name}`HolderOnWith` conclusion.
 
-This is a conditional section estimate in Caffarelli's interior regularity argument. The
-engulfing theorem and its sources are in `TauCeti.Analysis.Convex.MongeAmpere.Engulfing`; the
-analytic tangent-growth argument and its sources are in `TauCeti.Analysis.Convex.TangentGrowth`.
+This is a conditional section estimate in Caffarelli's interior regularity argument. The engulfing
+theorem and its sources are in {module}`TauCeti.Analysis.Convex.MongeAmpere.Engulfing`; the analytic
+tangent-growth argument and its sources are in {module}`TauCeti.Analysis.Convex.TangentGrowth`.
 -/
 
 public section
@@ -74,7 +77,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
 
 omit [FiniteDimensional ℝ E] in
-/-- A slope `p` supporting `u` relative to `Ω` at `x` gives a linear functional supporting it. -/
+/-- A slope {lean}`p` supporting {lean}`u` relative to {lean}`Ω` at {lean}`x` gives a linear
+functional supporting it. -/
 private lemma add_innerₗ_sub_le {Ω : Set E} {u : E → ℝ} {x p : E}
     (hp : ∀ y ∈ Ω, u x + ⟪y - x, p⟫ ≤ u y) : ∀ y ∈ Ω, u x + (innerₗ E p y - innerₗ E p x) ≤ u y :=
   fun y hy => by
@@ -90,15 +94,17 @@ open TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
 
-/-- **Hölder gradients from contained sections and Monge–Ampère bounds.** For an additive Haar
-measure `μ` there is a constant `C`, depending only on `E` and `μ`, with the following property.
-Let `0 < λ`, let `Ω` be an open set and let `u : E → ℝ` satisfy `λ μ ≤ MA_u ≤ Λ μ` on `Ω` for
-the Monge–Ampère measure of `u` extended by `⊤` off `Ω` (which forces `Ω` to be convex and `u` to
-be convex on it), and let `U ⊆ Ω` be open. Suppose there is a height `H > 0` such that for every
-centre in `U`, some slope supporting `u` relative to `Ω` gives a section of height `H` that is
-bounded with closure in `Ω`. Then `u` is differentiable at every point of each compact `K ⊆ U`,
-and its gradient is `α`-Hölder on `K` for `α = (1 + C Λ / λ)⁻¹ ∈ (0, 1]`, which depends only on
-`E`, `μ` and `Λ / λ`. -/
+/-- *Hölder gradients from contained sections and Monge–Ampère bounds.* For an additive Haar measure
+{lean}`μ` there is a constant $`C`, depending only on {lean}`E` and {lean}`μ`, with the following
+property. Let $`0 < \lambda`, let $`\Omega` be an open set and let $`u : E \to \mathbb{R}` satisfy
+$`\lambda \mu \le \operatorname{MA}_u \le \Lambda \mu` on $`\Omega` for the Monge–Ampère measure of
+$`u` extended by $`\top` off $`\Omega` (which forces $`\Omega` to be convex and $`u` to be convex on
+it), and let $`U \subseteq \Omega` be open. Suppose there is a height $`H > 0` such that for every
+centre in $`U`, some slope supporting $`u` relative to $`\Omega` gives a section of height $`H` that
+is bounded with closure in $`\Omega`. Then $`u` is differentiable at every point of each compact
+$`K \subseteq U`, and its gradient is $`\alpha`-Hölder on $`K` for
+$`\alpha = (1 + C \Lambda / \lambda)^{-1} \in (0, 1]`, which depends only on {lean}`E`, {lean}`μ`
+and $`\Lambda / \lambda`. -/
 theorem exists_differentiableAt_and_holderOnWith_gradient_of_mongeAmpereMeasure_bounds
     (μ : Measure E) [μ.IsAddHaarMeasure] :
     ∃ C : ℝ≥0, ∀ (lam Lam : ℝ≥0), 0 < lam →

@@ -10,43 +10,50 @@ public import TauCeti.Analysis.Calculus.ContDiff.PiecewiseC1On
 public import TauCeti.Analysis.Contour.Winding.Number.Circle.Basic
 public import TauCeti.Analysis.Contour.Winding.Number.Concat
 public import TauCeti.Analysis.Contour.Winding.Number.Reparam
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hungerbühler–Wasem model sector
 
-The model sector of opening angle `α` at `z₀` is the closed curve made of a radial segment
-inward to `z₀` along direction `φ + α`, a radial segment back out along direction `φ`, and a
-circular arc of radius `r` sweeping `α` from `φ` round to `φ + α`, which closes the curve at the
-point it started from. Both radii are traversed before the arc — the parameterization on
-`[-r, r + α]` puts the corner at `0` and the arc on `(r, r + α]` — so the curve is traversed
-from the far end of the incoming radius, not from the corner.
+The model sector of opening angle $`\alpha` at $`z_0` is the closed curve made of a radial segment
+inward to $`z_0` along direction $`\varphi + \alpha`, a radial segment back out along direction
+$`\varphi`, and a circular arc of radius $`r` sweeping $`\alpha` from $`\varphi` round to
+$`\varphi + \alpha`, which closes the curve at the point it started from. Both radii are traversed
+before the arc — the parameterization on $`[-r, r + \alpha]` puts the corner at $`0` and the arc on
+$`(r, r + \alpha]` — so the curve is traversed from the far end of the incoming radius, not from the
+corner.
 
-The geometry and closure hold for `0 ≤ r` and `0 ≤ α`, with `r = 0` and `α = 0` degenerate rather
-than ill-formed; only the winding number needs `0 < r`, so that the arc avoids its centre. For
-negative `r` or `α` the two parameter intervals reverse and this description does not apply.
+The geometry and closure hold for $`0 \le r` and $`0 \le \alpha`, with $`r = 0` and $`\alpha = 0`
+degenerate rather than ill-formed; only the winding number needs $`0 < r`, so that the arc avoids
+its centre. For negative $`r` or $`\alpha` the two parameter intervals reverse and this description
+does not apply.
 
-Its generalized winding number about its own corner is `α / 2π` — the value HW (2.4) attaches
-to a corner of interior angle `α` **when `0 < α < 2π`**, and the source of the `½` at a smooth
-crossing and the `1/6` at a `π/3` corner. Outside that range the formula still holds but the
-corner reading does not: at `α = 0` the two radii coincide, and for `α ≥ 2π` the arc wraps, so
-the curve is a multi-turn swept arc rather than a sector.
+Its generalized winding number about its own corner is $`\alpha / 2\pi` — the value HW (2.4)
+attaches to a corner of interior angle $`\alpha` *when $`0 < \alpha < 2\pi`*, and the source of the
+$`\frac{1}{2}` at a smooth crossing and the $`1/6` at a $`\pi/3` corner. Outside that range the
+formula still holds but the corner reading does not: at $`\alpha = 0` the two radii coincide, and
+for $`\alpha \ge 2\pi` the arc wraps, so the curve is a multi-turn swept arc rather than a sector.
 
-The two radial segments are packaged as a single `twoRayCorner`, since neither has a principal
-value on its own; the arc is a reparametrised `circleMap`.
+The two radial segments are packaged as a single
+{forward_lean (ns := TauCeti.Contour)}`twoRayCorner`, since neither has a principal value on its
+own; the arc is a reparametrised {name}`circleMap`.
 
 ## Main definitions
 
-* `TauCeti.Contour.modelSector` — the model sector, on `[-r, r + α]` with the corner at parameter
-  `0`; closed when `0 ≤ r` and `0 ≤ α`. The winding number needs `0 < r`, so that the arc
-  avoids its centre.
+* {forward}`TauCeti.Contour.modelSector` — the model sector, on $`[-r, r + \alpha]` with the corner
+  at parameter $`0`; closed when $`0 \le r` and $`0 \le \alpha`. The winding number needs $`0 < r`,
+  so that the arc avoids its centre.
 
 ## Main results
 
-* `TauCeti.Contour.windingNumber_closedModelSector` — its winding number about `z₀`
-  is `α / 2π`, for every `0 ≤ α`.
-* `TauCeti.Contour.windingNumber_closedModelSector_eq_half` and
-  `TauCeti.Contour.windingNumber_closedModelSector_eq_one_div_six` — the `½` at a smooth crossing
-  and the `1/6` at a `π/3` corner, the two values the valence formula consumes.
+* {forward}`TauCeti.Contour.windingNumber_closedModelSector` — its winding number about $`z_0`
+  is $`\alpha / 2\pi`, for every $`0 \le \alpha`.
+* {forward}`TauCeti.Contour.windingNumber_closedModelSector_eq_half` and
+  {forward}`TauCeti.Contour.windingNumber_closedModelSector_eq_one_div_six` — the $`\frac{1}{2}` at
+  a smooth crossing and the $`1/6` at a $`\pi/3` corner, the two values the valence formula
+  consumes.
 
 This is an ingredient of the Hungerbühler–Wasem generalized residue theorem (HW Thm 3.3).
 
@@ -64,14 +71,16 @@ namespace TauCeti.Contour
 
 open Filter MeasureTheory Set Topology
 
-/-- **The Hungerbühler–Wasem model sector** of radius `r` and opening angle `α` at `z₀`, with the
-incoming radius at angle `φ + α` and the outgoing one at angle `φ`.
+/-- *The Hungerbühler–Wasem model sector* of radius {lean}`r` and opening angle {lean}`α` at
+{lean}`z₀`, with the incoming radius at angle $`\varphi + \alpha` and the outgoing one at angle
+{lean}`φ`.
 
-For `0 ≤ r` and `0 ≤ α`: on `[-r, r]` it is the two-ray corner through `z₀`, running from
-`z₀ + r e^{i(φ+α)}` in to `z₀` and back out to `z₀ + r e^{iφ}`; on `[r, r + α]` it is the arc of
-radius `r` from angle `φ` to `φ + α`, returning to the start. At `r = 0` or `α = 0` the
-corresponding piece degenerates to a point. For negative `r` or `α` the two intervals reverse and
-the branches no longer line up that way. -/
+For $`0 \le r` and $`0 \le \alpha`: on $`[-r, r]` it is the two-ray corner through {lean}`z₀`,
+running from $`z_0 + r e^{i(\varphi+\alpha)}` in to {lean}`z₀` and back out to
+$`z_0 + r e^{i\varphi}`; on $`[r, r + \alpha]` it is the arc of radius {lean}`r` from angle
+{lean}`φ` to $`\varphi + \alpha`, returning to the start. At $`r = 0` or $`\alpha = 0` the
+corresponding piece degenerates to a point. For negative {lean}`r` or {lean}`α` the two intervals
+reverse and the branches no longer line up that way. -/
 def modelSector (z₀ : ℂ) (r φ α : ℝ) : ℝ → ℂ :=
   fun t =>
     if t ≤ r then
@@ -111,7 +120,7 @@ theorem modelSector_add (z₀ : ℂ) {r : ℝ} (hr : 0 ≤ r) (φ : ℝ) {α : �
   · rw [modelSector_of_lt (by linarith)]
     ring_nf
 
-/-- **The model sector is a closed curve** for `0 ≤ r` and `0 ≤ α`. -/
+/-- *The model sector is a closed curve* for $`0 \le r` and $`0 \le \alpha`. -/
 theorem modelSector_closed (z₀ : ℂ) {r : ℝ} (hr : 0 ≤ r) (φ : ℝ) {α : ℝ} (hα : 0 ≤ α) :
     modelSector z₀ r φ α (-r) = modelSector z₀ r φ α (r + α) := by
   rw [modelSector_neg z₀ hr φ α, modelSector_add z₀ hr φ hα]
@@ -187,10 +196,10 @@ private theorem modelSector_eqOn_arc_closed {z₀ : ℂ} {r φ α c d : ℝ} (hr
   · rw [modelSector_of_lt hrt]
     rfl
 
-/-- **The model sector is piecewise `C¹`.** For nonnegative radius it is affine on the two rays and
-smoothly parametrized on the circular arc, with corners only at the parameters `0` and `r`. The
-opening angle is unconstrained: for `α < 0` the parameter interval reverses, but the curve is
-still built from the same three pieces. -/
+/-- *The model sector is piecewise $`C^1`.* For nonnegative radius it is affine on the two rays and
+smoothly parametrized on the circular arc, with corners only at the parameters $`0` and {lean}`r`.
+The opening angle is unconstrained: for $`\alpha < 0` the parameter interval reverses, but the curve
+is still built from the same three pieces. -/
 theorem isPiecewiseC1On_modelSector {z₀ : ℂ} {r : ℝ} (hr : 0 ≤ r) (φ α : ℝ) :
     IsPiecewiseC1On (modelSector z₀ r φ α) (-r) (r + α) := by
   let p : Finset ℝ :=
@@ -230,13 +239,13 @@ private theorem norm_modelSector_dirs (φ α : ℝ) :
     ‖Complex.exp ((φ + α : ℝ) * Complex.I)‖ = ‖Complex.exp ((φ : ℝ) * Complex.I)‖ := by
   rw [Complex.norm_exp_ofReal_mul_I, Complex.norm_exp_ofReal_mul_I]
 
-/-- **The swept-arc curve has winding number `α / 2π` about its corner.** The two radial segments
-contribute nothing and the arc contributes its swept angle.
+/-- *The swept-arc curve has winding number $`\alpha / 2\pi` about its corner.* The two radial
+segments contribute nothing and the arc contributes its swept angle.
 
-This holds for every `0 ≤ α`. The curve is the Hungerbühler–Wasem model sector of *interior angle*
-`α` only for `0 < α < 2π`: at `α = 0` the two radii coincide, and at `α ≥ 2π` the arc wraps —
-`α = 4π` traverses the circle twice, giving winding `2`. At both ends the formula stands; it is the
-corner reading that lapses. -/
+This holds for every $`0 \le \alpha`. The curve is the Hungerbühler–Wasem model sector of _interior
+angle_ {lean}`α` only for $`0 < \alpha < 2\pi`: at $`\alpha = 0` the two radii coincide, and at
+$`\alpha \ge 2\pi` the arc wraps — $`\alpha = 4\pi` traverses the circle twice, giving winding $`2`.
+At both ends the formula stands; it is the corner reading that lapses. -/
 @[simp]
 theorem windingNumber_closedModelSector {z₀ : ℂ} {r : ℝ} (hr : 0 < r) (φ : ℝ) {α : ℝ} (hα : 0 ≤ α) :
     windingNumber (modelSector z₀ r φ α) (-r) (r + α) z₀ = (α : ℂ) / (2 * (Real.pi : ℂ)) := by
@@ -255,18 +264,18 @@ theorem windingNumber_closedModelSector {z₀ : ℂ} {r : ℝ} (hr : 0 < r) (φ 
   push_cast
   ring
 
-/-- **A smooth crossing contributes winding `½`** — the `α = π` model sector (HW (2.4)). This is
-the coefficient of `ord_i f` in the valence formula: at the smooth boundary point `i` the contour
-indents by a semicircle. -/
+/-- *A smooth crossing contributes winding $`\frac{1}{2}`* — the $`\alpha = \pi` model sector (HW
+(2.4)). This is the coefficient of $`\operatorname{ord}_i f` in the valence formula: at the smooth
+boundary point $`i` the contour indents by a semicircle. -/
 theorem windingNumber_closedModelSector_eq_half {z₀ : ℂ} {r : ℝ} (hr : 0 < r) (φ : ℝ) :
     windingNumber (modelSector z₀ r φ Real.pi) (-r) (r + Real.pi) z₀ = 1 / 2 := by
   rw [windingNumber_closedModelSector hr φ Real.pi_nonneg]
   have hpi : (Real.pi : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr Real.pi_ne_zero
   field_simp
 
-/-- **A `π/3` corner contributes winding `1/6`** — the `α = π/3` model sector (HW (2.4)). The two
-such corners `ρ` and `ρ + 1` of the fundamental domain sum to the `1/3` coefficient of
-`ord_ρ f`. -/
+/-- *A $`\pi/3` corner contributes winding $`1/6`* — the $`\alpha = \pi/3` model sector (HW (2.4)).
+The two such corners $`\rho` and $`\rho + 1` of the fundamental domain sum to the $`1/3` coefficient
+of $`\operatorname{ord}_{\rho} f`. -/
 theorem windingNumber_closedModelSector_eq_one_div_six {z₀ : ℂ} {r : ℝ} (hr : 0 < r) (φ : ℝ) :
     windingNumber (modelSector z₀ r φ (Real.pi / 3)) (-r) (r + Real.pi / 3) z₀ = 1 / 6 := by
   rw [windingNumber_closedModelSector hr φ (by positivity)]

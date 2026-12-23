@@ -7,35 +7,46 @@ module
 
 public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 public import TauCeti.Analysis.Complex.Wirtinger.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coefficients of a real-linear map of the plane
 
-Every real-linear map of the plane is `z ↦ a z + b conj z`
-(`TauCeti.exists_eq_wirtingerPartsCLM`). This file names the two coefficients of a map
-`L : ℂ →ₗ[ℝ] ℂ` and reads them back from `z ↦ a z + b conj z`.
+Every real-linear map of the plane is $`z \mapsto a z + b \operatorname{conj}(z)`
+({name}`TauCeti.exists_eq_wirtingerPartsCLM`). This file names the two coefficients of a map
+{forward_lean}`(L : ℂ →ₗ[ℝ] ℂ)` and reads them back from
+$`z \mapsto a z + b \operatorname{conj}(z)`.
 
 ## Main definitions
 
-* `LinearMap.complexCoeff L`, `LinearMap.conjCoeff L`: the coefficients
-  `a = (L 1 - i L i) / 2` and `b = (L 1 + i L i) / 2` of `L`.
+* {forward_lean}`LinearMap.complexCoeff L`, {forward_lean}`LinearMap.conjCoeff L`: the coefficients
+  $`a = (L(1) - i L(i)) / 2` and $`b = (L(1) + i L(i)) / 2` of $`L`.
 
 ## Main statements
 
-* `LinearMap.eq_wirtingerPartsCLM`: `L` is `z ↦ a z + b conj z` with `a = L.complexCoeff` and
-  `b = L.conjCoeff`.
-* `LinearMap.complexCoeff_eq_complexLinearPart`, `LinearMap.conjCoeff_eq_complexAntilinearPart`:
-  the coefficients are the values at `1` of the complex-linear and complex-antilinear parts of `L`.
-* `LinearMap.complexCoeff_wirtingerPartsCLM`, `LinearMap.conjCoeff_wirtingerPartsCLM`: the
-  coefficients of `z ↦ a z + b conj z` are `a` and `b`, by `TauCeti.wirtingerPartsCLM_inj`.
-* `LinearMap.complexCoeff_id`, `LinearMap.conjCoeff_id`: the identity has coefficients `1`, `0`.
-* `LinearMap.complexCoeff_comp`, `LinearMap.conjCoeff_comp`: the two coefficients of a
-  composition of arbitrary real-linear maps of the plane.
-* `LinearMap.conjCoeff_mul_comp_comp_mul`: the Beltrami equation under complex multiplication
-  on the source and target, including at the zero derivative.
-* `LinearMap.mul_mul_wirtingerPartsCLM_one`, `LinearMap.complexCoeff_mul_mul_wirtingerPartsCLM_one`,
-  `LinearMap.conjCoeff_mul_mul_wirtingerPartsCLM_one`: `z ↦ a (z + μ conj z)` is
-  `z ↦ a z + a μ conj z`, so its coefficients are `a` and `a μ`.
+* {forward}`LinearMap.eq_wirtingerPartsCLM`: $`L` is $`z \mapsto a z + b \operatorname{conj}(z)`
+  with {forward_lean (ns := LinearMap)}`a = (L : ℂ →ₗ[ℝ] ℂ).complexCoeff` and
+  {forward_lean (ns := LinearMap)}`b = (L : ℂ →ₗ[ℝ] ℂ).conjCoeff`.
+* {forward}`LinearMap.complexCoeff_eq_complexLinearPart`,
+  {forward}`LinearMap.conjCoeff_eq_complexAntilinearPart`: the coefficients are the values at $`1`
+  of the complex-linear and complex-antilinear parts of $`L`.
+* {forward}`LinearMap.complexCoeff_wirtingerPartsCLM`,
+  {forward}`LinearMap.conjCoeff_wirtingerPartsCLM`: the coefficients of
+  $`z \mapsto a z + b \operatorname{conj}(z)` are $`a` and $`b`, by
+  {name}`TauCeti.wirtingerPartsCLM_inj`.
+* {forward}`LinearMap.complexCoeff_id`, {forward}`LinearMap.conjCoeff_id`: the identity has
+  coefficients $`1`, $`0`.
+* {forward}`LinearMap.complexCoeff_comp`, {forward}`LinearMap.conjCoeff_comp`: the two coefficients
+  of a composition of arbitrary real-linear maps of the plane.
+* {forward}`LinearMap.conjCoeff_mul_comp_comp_mul`: the Beltrami equation under complex
+  multiplication on the source and target, including at the zero derivative.
+* {forward}`LinearMap.mul_mul_wirtingerPartsCLM_one`,
+  {forward}`LinearMap.complexCoeff_mul_mul_wirtingerPartsCLM_one`,
+  {forward}`LinearMap.conjCoeff_mul_mul_wirtingerPartsCLM_one`:
+  $`z \mapsto a (z + \mu \operatorname{conj}(z))` is
+  $`z \mapsto a z + a \mu \operatorname{conj}(z)`, so its coefficients are $`a` and $`a \mu`.
 -/
 
 public section
@@ -49,8 +60,8 @@ namespace LinearMap
 
 open TauCeti
 
-/-- The coefficient `a` of `L z = a z + b conj z`: the complex-linear part of `L`, evaluated at
-`1`. -/
+/-- The coefficient $`a` of $`L(z) = a z + b \operatorname{conj}(z)`: the complex-linear part of
+{lean}`L`, evaluated at $`1`. -/
 def complexCoeff (L : ℂ →ₗ[ℝ] ℂ) : ℂ :=
   (L 1 - I * L I) / 2
 
@@ -62,7 +73,7 @@ theorem complexCoeff_def (L : ℂ →ₗ[ℝ] ℂ) : L.complexCoeff = (L 1 - I *
 theorem complexCoeff_id : (LinearMap.id : ℂ →ₗ[ℝ] ℂ).complexCoeff = 1 := by
   norm_num [complexCoeff_def]
 
-/-- `complexCoeff L` is the value at `1` of the complex-linear part of `L`. -/
+/-- {lean}`complexCoeff L` is the value at $`1` of the complex-linear part of {lean}`L`. -/
 theorem complexCoeff_eq_complexLinearPart (L : ℂ →ₗ[ℝ] ℂ) :
     L.complexCoeff = (LinearMap.toContinuousLinearMap L).complexLinearPart 1 := by
   simp only [complexCoeff_def, ContinuousLinearMap.complexLinearPart_apply,
@@ -70,8 +81,8 @@ theorem complexCoeff_eq_complexLinearPart (L : ℂ →ₗ[ℝ] ℂ) :
   push_cast
   ring
 
-/-- The coefficient `b` of `L z = a z + b conj z`: the complex-antilinear part of `L`, evaluated
-at `1`. -/
+/-- The coefficient $`b` of $`L(z) = a z + b \operatorname{conj}(z)`: the complex-antilinear part of
+{lean}`L`, evaluated at $`1`. -/
 def conjCoeff (L : ℂ →ₗ[ℝ] ℂ) : ℂ :=
   (L 1 + I * L I) / 2
 
@@ -83,7 +94,7 @@ theorem conjCoeff_def (L : ℂ →ₗ[ℝ] ℂ) : L.conjCoeff = (L 1 + I * L I) 
 theorem conjCoeff_id : (LinearMap.id : ℂ →ₗ[ℝ] ℂ).conjCoeff = 0 := by
   simp [conjCoeff_def]
 
-/-- `conjCoeff L` is the value at `1` of the complex-antilinear part of `L`. -/
+/-- {lean}`conjCoeff L` is the value at $`1` of the complex-antilinear part of {lean}`L`. -/
 theorem conjCoeff_eq_complexAntilinearPart (L : ℂ →ₗ[ℝ] ℂ) :
     L.conjCoeff = (LinearMap.toContinuousLinearMap L).complexAntilinearPart 1 := by
   simp only [conjCoeff_def, ContinuousLinearMap.complexAntilinearPart_apply,
@@ -91,8 +102,8 @@ theorem conjCoeff_eq_complexAntilinearPart (L : ℂ →ₗ[ℝ] ℂ) :
   push_cast
   ring
 
-/-- Every real-linear map of the plane is `z ↦ a z + b conj z`, with `a = complexCoeff L` and
-`b = conjCoeff L`. -/
+/-- Every real-linear map of the plane is $`z \mapsto a z + b \operatorname{conj}(z)`, with
+{forward_lean}`a = complexCoeff L` and {forward_lean}`b = conjCoeff L`. -/
 theorem eq_wirtingerPartsCLM (L : ℂ →ₗ[ℝ] ℂ) :
     L = wirtingerPartsCLM L.complexCoeff L.conjCoeff := by
   have h := fderiv_eq_wirtingerPartsCLM (LinearMap.toContinuousLinearMap L) 0
@@ -101,7 +112,7 @@ theorem eq_wirtingerPartsCLM (L : ℂ →ₗ[ℝ] ℂ) :
     ← conjCoeff_eq_complexAntilinearPart] at h
   rw [← h, LinearMap.coe_toContinuousLinearMap]
 
-/-- The coefficients of `z ↦ a z + b conj z` are `a` and `b`. -/
+/-- The coefficients of $`z \mapsto a z + b \operatorname{conj}(z)` are {lean}`a` and {lean}`b`. -/
 @[simp]
 theorem complexCoeff_wirtingerPartsCLM (a b : ℂ) :
     (wirtingerPartsCLM a b : ℂ →ₗ[ℝ] ℂ).complexCoeff = a :=
@@ -137,7 +148,8 @@ theorem conjCoeff_comp (L M : ℂ →ₗ[ℝ] ℂ) :
       L.complexCoeff * M.conjCoeff + L.conjCoeff * conj M.complexCoeff := by
   rw [comp_eq_wirtingerPartsCLM, conjCoeff_wirtingerPartsCLM]
 
-/-- `z ↦ c (a z + b conj z)` is `z ↦ c a z + c b conj z`. -/
+/-- $`z \mapsto c (a z + b \operatorname{conj}(z))` is
+$`z \mapsto c a z + c b \operatorname{conj}(z)`. -/
 theorem mul_mul_wirtingerPartsCLM (c a b : ℂ) :
     mul ℝ ℂ c * wirtingerPartsCLM a b = (wirtingerPartsCLM (c * a) (c * b) : ℂ →ₗ[ℝ] ℂ) := by
   rw [← smul_eq_mul c a, ← smul_eq_mul c b, wirtingerPartsCLM_smul,
@@ -145,25 +157,26 @@ theorem mul_mul_wirtingerPartsCLM (c a b : ℂ) :
   exact LinearMap.ext fun z ↦ by
     rw [mul_apply_eq_comp, mul_apply', LinearMap.smul_apply, smul_eq_mul]
 
-/-- `z ↦ a (z + μ conj z)` is `z ↦ a z + a μ conj z`. -/
+/-- $`z \mapsto a (z + \mu \operatorname{conj}(z))` is
+$`z \mapsto a z + a \mu \operatorname{conj}(z)`. -/
 theorem mul_mul_wirtingerPartsCLM_one (a μ : ℂ) :
     mul ℝ ℂ a * wirtingerPartsCLM 1 μ = (wirtingerPartsCLM a (a * μ) : ℂ →ₗ[ℝ] ℂ) := by
   rw [mul_mul_wirtingerPartsCLM, mul_one]
 
-/-- The complex coefficient of `z ↦ a (z + μ conj z)` is `a`. -/
+/-- The complex coefficient of $`z \mapsto a (z + \mu \operatorname{conj}(z))` is {lean}`a`. -/
 @[simp]
 theorem complexCoeff_mul_mul_wirtingerPartsCLM_one (a μ : ℂ) :
     (mul ℝ ℂ a * wirtingerPartsCLM 1 μ).complexCoeff = a := by
   rw [mul_mul_wirtingerPartsCLM_one, complexCoeff_wirtingerPartsCLM]
 
-/-- The conjugate coefficient of `z ↦ a (z + μ conj z)` is `a μ`. -/
+/-- The conjugate coefficient of $`z \mapsto a (z + \mu \operatorname{conj}(z))` is $`a \mu`. -/
 @[simp]
 theorem conjCoeff_mul_mul_wirtingerPartsCLM_one (a μ : ℂ) :
     (mul ℝ ℂ a * wirtingerPartsCLM 1 μ).conjCoeff = a * μ := by
   rw [mul_mul_wirtingerPartsCLM_one, conjCoeff_wirtingerPartsCLM]
 
 /-- A Beltrami equation for a real-linear planar map transforms under complex
-multiplication of its source and target by the source phase `conj a / a`. This
+multiplication of its source and target by the source phase {lean}`conj a / a`. This
 form of the equation also applies to the zero map. -/
 theorem conjCoeff_mul_comp_comp_mul {F : ℂ →ₗ[ℝ] ℂ} {μ : ℂ}
     (hF : F.conjCoeff = μ * F.complexCoeff) (a b : ℂ) :

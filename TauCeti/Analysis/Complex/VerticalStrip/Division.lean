@@ -10,48 +10,55 @@ public import TauCeti.Analysis.Complex.VerticalStrip.Seminorm
 import Mathlib.Analysis.Complex.AbsMax
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import TauCeti.Analysis.Complex.TransverseDivisor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dividing by an affine form without losing strip decay
 
-Let `L` be a continuous linear functional on `ι → ℂ` and `c : ℂ`. If an entire function `μ`
-vanishes on the affine hyperplane `L z = c`, then `μ z = (L z - c) ν z` for an entire `ν`, and `ν`
-is controlled on vertical strips by `μ` on slightly wider strips, with the same exponent:
+Let $`L` be a continuous linear functional on $`\iota \to \mathbb{C}` and $`c : \mathbb{C}`. If an
+entire function $`\mu` vanishes on the affine hyperplane $`L z = c`, then $`\mu z = (L z - c) \nu z`
+for an entire $`\nu`, and $`\nu` is controlled on vertical strips by $`\mu` on slightly wider
+strips, with the same exponent:
 
-  `p_{M,r}(ν) ≤ (1 + 2 ‖v‖) ^ |r| p_{M + 2 ‖v‖, r}(μ)`
+  $`p_{M,r}(\nu) \le (1 + 2 \|v\|)^{|r|} \, p_{M + 2 \|v\|, r}(\mu)`
 
-for every width `M` and every real exponent `r`, where `p_{M,r}` is
-`TauCeti.eVerticalStripSeminorm` and `v` is any **real** vector with `L v = 1`. Dividing by
-`L z - c` therefore costs a bounded widening of the strip and a constant, but no polynomial
-weight. When `L z = ∑ i, ℓ i * z i` has real coefficients the transverse vector can be taken along
-a largest coefficient, and the widening is `2 / ‖ℓ‖`.
+for every width $`M` and every real exponent $`r`, where $`p_{M,r}` is
+{name}`TauCeti.eVerticalStripSeminorm` and $`v` is any *real* vector with $`L v = 1`. Dividing by
+$`L z - c` therefore costs a bounded widening of the strip and a constant, but no polynomial weight.
+When $`L z = \sum_i \ell(i) \, z(i)` has real coefficients the transverse vector can be taken along
+a largest coefficient, and the widening is $`2 / \|\mathcal{l}\|`.
 
-This is the division step in the analysis of difference operators on spectral symbols: for an
-affine reflection `s` with equation `ℓ_s`, the divided difference `(μ - μ ∘ s) / ℓ_s` is entire,
-and it inherits the strip estimates of its numerator `μ - μ ∘ s`, on strips widened by `2 ‖v‖`.
+This is the division step in the analysis of difference operators on spectral symbols: for an affine
+reflection $`s` with equation $`\mathcal{l}_s`, the divided difference
+$`(\mu - \mu \circ s) / \mathcal{l}_s` is entire, and it inherits the strip estimates of its
+numerator $`\mu - \mu \circ s`, on strips widened by $`2 \|v\|`.
 
 ## Main results
 
-* `TauCeti.eVerticalStripSeminorm_le_of_eq_apply_sub_mul`: if `μ = (L - c) ν` with `ν` entire, then
-  `p_{M,r}(ν) ≤ (1 + 2 ‖v‖) ^ |r| p_{M + 2 ‖v‖, r}(μ)`.
-* `Differentiable.exists_eq_apply_sub_mul_eVerticalStripSeminorm_le`: an entire `μ` vanishing on
-  `L z = c` is `(L z - c) ν z` for an entire `ν` satisfying these estimates.
-* `Differentiable.exists_eq_sum_mul_sub_mul_eVerticalStripSeminorm_le`: the same for a hyperplane
-  `∑ i, ℓ i * z i = c` with real coefficients `ℓ ≠ 0`, with widening `2 / ‖ℓ‖`.
+* {forward}`TauCeti.eVerticalStripSeminorm_le_of_eq_apply_sub_mul`: if $`\mu = (L - c) \nu` with
+  $`\nu` entire, then $`p_{M,r}(\nu) \le (1 + 2 \|v\|)^{|r|} \, p_{M + 2 \|v\|, r}(\mu)`.
+* {forward}`Differentiable.exists_eq_apply_sub_mul_eVerticalStripSeminorm_le`: an entire $`\mu`
+  vanishing on $`L z = c` is $`(L z - c) \nu z` for an entire $`\nu` satisfying these estimates.
+* {forward}`Differentiable.exists_eq_sum_mul_sub_mul_eVerticalStripSeminorm_le`: the same for a
+  hyperplane $`\sum_i \ell(i) \, z(i) = c` with real coefficients $`\mathcal{l} \ne 0`, with
+  widening $`2 / \|\mathcal{l}\|`.
 
 ## Implementation notes
 
-The estimate is proved pointwise. Fix `z` in the strip and put `u = L z - c`. If `‖u‖ ≥ 1` then
-`‖ν z‖ ≤ ‖μ z‖`. Otherwise consider the entire function `w ↦ ν (z + w v)` of one variable on the
-disc `‖w + u‖ ≤ 1`, which contains `0`. On its boundary circle `‖L (z + w v) - c‖ = ‖u + w‖ = 1`,
-so `‖ν‖ = ‖μ‖` there, and the circle lies within distance `2 ‖v‖` of `z`, inside the wider strip
-since `v` is real. The maximum modulus principle bounds `ν z` by `μ` on that circle; the whole disc
-is used, not just a single transverse point.
+The estimate is proved pointwise. Fix $`z` in the strip and put $`u = L z - c`. If $`\|u\| \ge 1`
+then $`\|\nu z\| \le \|\mu z\|`. Otherwise consider the entire function $`w \mapsto \nu(z + w v)` of
+one variable on the disc $`\|w + u\| \le 1`, which contains $`0`. On its boundary circle
+$`\|L (z + w v) - c\| = \|u + w\| = 1`, so $`\|\nu\| = \|\mu\|` there, and the circle lies within
+distance $`2 \|v\|` of $`z`, inside the wider strip since $`v` is real. The maximum modulus
+principle bounds $`\nu z` by $`\mu` on that circle; the whole disc is used, not just a single
+transverse point.
 
 ## References
 
 * R. Beuzart-Plessis, Y. Liu, W. Zhang, X. Zhu, *Isolation of cuspidal spectrum, with application
-  to the Gan–Gross–Prasad conjecture*, Ann. of Math. (2) **194** (2021), §2.4, Lemmas 2.20 and
+  to the Gan–Gross–Prasad conjecture*, Ann. of Math. (2) *194* (2021), §2.4, Lemmas 2.20 and
   2.21.
 -/
 
@@ -65,9 +72,9 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι]
 
-/-- The pointwise form of `eVerticalStripSeminorm_le_of_eq_apply_sub_mul`: a bound `C` for
-`‖μ z‖ (1 + ‖z‖) ^ r` on the strip of width `M + 2 ‖v‖` gives the bound `(1 + 2 ‖v‖) ^ |r| C` for
-`‖ν z‖ (1 + ‖z‖) ^ r` on the strip of width `M`. -/
+/-- The pointwise form of {forward}`eVerticalStripSeminorm_le_of_eq_apply_sub_mul`: a bound
+{lean}`C` for $`\|\mu z\| (1 + \|z\|)^r` on the strip of width $`M + 2 \|v\|` gives the bound
+{lean}`(1 + 2 * ‖v‖) ^ |r| * C` for $`\|\nu z\| (1 + \|z\|)^r` on the strip of width {lean}`M`. -/
 private theorem norm_mul_rpow_le_of_eq_apply_sub_mul {L : StrongDual ℂ (ι → ℂ)} {v : ι → ℝ}
     (hv : L (fun i ↦ (v i : ℂ)) = 1) {c : ℂ} {μ ν : (ι → ℂ) → ℂ} (hν : Differentiable ℂ ν)
     (hμν : ∀ z, μ z = (L z - c) * ν z) {M r C : ℝ}
@@ -123,13 +130,14 @@ private theorem norm_mul_rpow_le_of_eq_apply_sub_mul {L : StrongDual ℂ (ι →
     rw [zero_smul, add_zero, le_div_iff₀ hW] at hmax
     exact hmax
 
-/-- **Division by an affine form preserves strip estimates.** Let `L` be a continuous linear
-functional on `ι → ℂ` and `v` a real vector with `L v = 1`. If `μ z = (L z - c) ν z` with `ν`
-entire, then for every width `M` and every real exponent `r`,
+/-- *Division by an affine form preserves strip estimates.* Let {lean}`L` be a continuous linear
+functional on $`\iota \to \mathbb{C}` and {lean}`v` a real vector with $`L v = 1`. If
+$`\mu z = (L z - c) \nu z` with {lean}`ν` entire, then for every width {lean}`M` and every real
+exponent {lean}`r`,
 
-  `p_{M,r}(ν) ≤ (1 + 2 ‖v‖) ^ |r| p_{M + 2 ‖v‖, r}(μ)`.
+  $`p_{M,r}(\nu) \le (1 + 2 \|v\|)^{|r|} \, p_{M + 2 \|v\|, r}(\mu)`.
 
-The strip is widened by `2 ‖v‖` and the exponent is unchanged. -/
+The strip is widened by $`2 \|v\|` and the exponent is unchanged. -/
 theorem eVerticalStripSeminorm_le_of_eq_apply_sub_mul {L : StrongDual ℂ (ι → ℂ)} {v : ι → ℝ}
     (hv : L (fun i ↦ (v i : ℂ)) = 1) {c : ℂ} {μ ν : (ι → ℂ) → ℂ} (hν : Differentiable ℂ ν)
     (hμν : ∀ z, μ z = (L z - c) * ν z) (M r : ℝ) :
@@ -151,13 +159,14 @@ open TauCeti
 
 variable {ι : Type*} [Fintype ι]
 
-/-- **Division by an affine form with strip estimates.** Let `L` be a continuous linear functional
-on `ι → ℂ` and `v` a real vector with `L v = 1`. An entire function `μ` vanishing on the affine
-hyperplane `L z = c` is `(L z - c) ν z` for an entire `ν` with
+/-- *Division by an affine form with strip estimates.* Let {lean}`L` be a continuous linear
+functional on $`\iota \to \mathbb{C}` and {lean}`v` a real vector with $`L v = 1`. An entire
+function {lean}`μ` vanishing on the affine hyperplane $`L z = c` is $`(L z - c) \nu z` for an entire
+$`\nu` with
 
-  `p_{M,r}(ν) ≤ (1 + 2 ‖v‖) ^ |r| p_{M + 2 ‖v‖, r}(μ)`
+  $`p_{M,r}(\nu) \le (1 + 2 \|v\|)^{|r|} \, p_{M + 2 \|v\|, r}(\mu)`
 
-for every width `M` and every real exponent `r`. -/
+for every width $`M` and every real exponent $`r`. -/
 theorem exists_eq_apply_sub_mul_eVerticalStripSeminorm_le {μ : (ι → ℂ) → ℂ}
     (hμ : Differentiable ℂ μ) {L : StrongDual ℂ (ι → ℂ)} {v : ι → ℝ}
     (hv : L (fun i ↦ (v i : ℂ)) = 1) {c : ℂ} (hc : ∀ z, L z = c → μ z = 0) :
@@ -167,13 +176,14 @@ theorem exists_eq_apply_sub_mul_eVerticalStripSeminorm_le {μ : (ι → ℂ) →
   obtain ⟨ν, hν, hμν⟩ := hμ.exists_differentiable_eq_apply_sub_mul L hc
   exact ⟨ν, hν, hμν, eVerticalStripSeminorm_le_of_eq_apply_sub_mul hv hν hμν⟩
 
-/-- **Division by a real affine form with strip estimates.** For real coefficients `ℓ ≠ 0`, an
-entire function `μ` vanishing on the hyperplane `∑ i, ℓ i * z i = c` is
-`(∑ i, ℓ i * z i - c) ν z` for an entire `ν` with
+/-- *Division by a real affine form with strip estimates.* For real coefficients
+$`\mathcal{l} \ne 0`, an entire function {lean}`μ` vanishing on the hyperplane
+$`\sum_i \ell(i) \, z(i) = c` is $`\left(\sum_i \ell(i) \, z(i) - c\right) \nu z` for an entire
+$`\nu` with
 
-  `p_{M,r}(ν) ≤ (1 + 2 / ‖ℓ‖) ^ |r| p_{M + 2 / ‖ℓ‖, r}(μ)`
+  $`p_{M,r}(\nu) \le (1 + 2 / \|\ell\|)^{|r|} \, p_{M + 2 / \|\ell\|, r}(\mu)`
 
-for every width `M` and every real exponent `r`. -/
+for every width $`M` and every real exponent $`r`. -/
 theorem exists_eq_sum_mul_sub_mul_eVerticalStripSeminorm_le {μ : (ι → ℂ) → ℂ}
     (hμ : Differentiable ℂ μ) {ℓ : ι → ℝ} (hℓ : ℓ ≠ 0) {c : ℂ}
     (hc : ∀ z, ∑ i, (ℓ i : ℂ) * z i = c → μ z = 0) :

@@ -8,33 +8,38 @@ module
 public import Mathlib.Analysis.Complex.CauchyIntegral
 import TauCeti.Analysis.Contour.Cauchy.Circle
 import TauCeti.Topology.MetricSpace.SeparatedBalls
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite-disc Cauchy singularity subtraction
 
-Let `f` take values in a complete complex normed space `E`. For finitely many isolated
-singularities `P` inside pairwise disjoint closed discs `Metric.closedBall ρ r` (`r > 0`) in the
-interior of a region `D`, subtracting the corresponding
-exterior Cauchy integrals `z ↦ (2πi)⁻¹ • ∮ w in C(ρ, r), (z - w)⁻¹ • f w` removes every
-singularity without assuming an open neighbourhood of `D` or meromorphy at `P`: if `f` is
-continuous on `D \ P` and complex differentiable on `interior D \ P`, the subtracted function
-extends continuously to `D` and holomorphically to `interior D`
-(`TauCeti.Contour.exists_continuousOn_differentiableOn_sub_sum_circleIntegral`).
+Let $`f` take values in a complete complex normed space $`E`. For finitely many isolated
+singularities $`P` inside pairwise disjoint closed discs $`\operatorname{closedBall}(\rho, r)`
+($`r > 0`) in the interior of a region $`D`, subtracting the corresponding exterior Cauchy integrals
+$`z \mapsto (2\pi i)^{-1} \cdot \oint_{w \in C(\rho, r)} (z - w)^{-1} \cdot f(w)` removes every
+singularity without assuming an open neighbourhood of $`D` or meromorphy at $`P`: if $`f` is
+continuous on $`D \setminus P` and complex differentiable on
+$`\operatorname{interior}(D) \setminus P`, the subtracted function extends continuously to $`D` and
+holomorphically to $`\operatorname{interior}(D)`
+({forward}`TauCeti.Contour.exists_continuousOn_differentiableOn_sub_sum_circleIntegral`).
 
-The construction glues `f - ∑ ρ ∈ P, (2πi)⁻¹ • ∮ w in C(ρ, r), (z - w)⁻¹ • f w` outside the
-closed discs to the interior Cauchy integral over a slightly enlarged circle `C(ρ, r')` minus the
-exterior Cauchy integrals of the remaining singularities inside each disc, using
-`TauCeti.Contour.sub_two_pi_I_inv_smul_circleIntegral_sub_inv_smul_eq` on the overlapping open
-annulus.
+The construction glues
+$`f - \sum_{\rho \in P} (2\pi i)^{-1} \cdot \oint_{w \in C(\rho, r)} (z - w)^{-1} \cdot f(w)`
+outside the closed discs to the interior Cauchy integral over a slightly enlarged circle
+$`C(\rho, r')` minus the exterior Cauchy integrals of the remaining singularities inside each disc,
+using {name}`TauCeti.Contour.sub_two_pi_I_inv_smul_circleIntegral_sub_inv_smul_eq` on the
+overlapping open annulus.
 
 ## Main results
 
-* `TauCeti.Contour.exists_continuousOn_differentiableOn_sub_sum_circleIntegral`: finite-disc
-  singularity removal for functions valued in a complete complex normed space.
+* {forward}`TauCeti.Contour.exists_continuousOn_differentiableOn_sub_sum_circleIntegral`:
+  finite-disc singularity removal for functions valued in a complete complex normed space.
 
 ## References
 
-* John B. Conway, *Functions of One Complex Variable I*, Chapters IV (Complex Integration) and V
+* John B. Conway, _Functions of One Complex Variable I_, Chapters IV (Complex Integration) and V
   (Singularities).
 -/
 
@@ -48,9 +53,10 @@ namespace TauCeti.Contour
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E]
 
 /-- The singularity-removed gluing of
-`f - ∑ ρ ∈ P, (2πi)⁻¹ • ∮ w in C(ρ, r), (z - w)⁻¹ • f w`: inside each closed disc
-`closedBall ρ r` (`ρ ∈ P`) it uses the interior Cauchy integral over `C(ρ, r')` minus the
-exterior Cauchy integrals of the other singularities. -/
+$`f - \sum_{\rho \in P} (2\pi i)^{-1} \cdot \oint_{w \in C(\rho, r)} (z - w)^{-1} \cdot f(w)`:
+inside each closed disc $`\operatorname{closedBall}(\rho, r)` ($`\rho \in P`) it uses the interior
+Cauchy integral over $`C(\rho, r')` minus the exterior Cauchy integrals of the other singularities.
+-/
 private noncomputable def gluedRegular (f : ℂ → E) (P : Finset ℂ) (r r' : ℝ) (z : ℂ) : E := by
   classical
   exact if h : ∃ ρ ∈ P, z ∈ closedBall ρ r then
@@ -60,8 +66,8 @@ private noncomputable def gluedRegular (f : ℂ → E) (P : Finset ℂ) (r r' : 
     f z - ∑ ρ ∈ P, (2 * π * I : ℂ)⁻¹ • ∮ w in C(ρ, r), (z - w)⁻¹ • f w
 
 omit [CompleteSpace E] in
-/-- Outside all closed discs `closedBall ρ r`, `gluedRegular` agrees with
-`f - ∑ ρ ∈ P, (2πi)⁻¹ • ∮ w in C(ρ, r), (z - w)⁻¹ • f w`. -/
+/-- Outside all closed discs $`\operatorname{closedBall}(\rho, r)`, {name}`gluedRegular` agrees with
+$`f - \sum_{\rho \in P} (2\pi i)^{-1} \cdot \oint_{w \in C(\rho, r)} (z - w)^{-1} \cdot f(w)`. -/
 private theorem gluedRegular_eq_out {f : ℂ → E} {P : Finset ℂ} {r r' : ℝ} {z : ℂ}
     (hz : ∀ ρ ∈ P, z ∉ closedBall ρ r) :
     gluedRegular f P r r' z =
@@ -71,8 +77,9 @@ private theorem gluedRegular_eq_out {f : ℂ → E} {P : Finset ℂ} {r r' : ℝ
   simp only [gluedRegular, hneg, ↓reduceDIte]
 
 omit [CompleteSpace E] in
-/-- Near a point outside all closed discs `closedBall ρ r` (`ρ ∈ P`), `gluedRegular` agrees with
-`f - ∑ ρ ∈ P, (2πi)⁻¹ • ∮ w in C(ρ, r), (z - w)⁻¹ • f w`. -/
+/-- Near a point outside all closed discs $`\operatorname{closedBall}(\rho, r)` ($`\rho \in P`),
+{name}`gluedRegular` agrees with
+$`f - \sum_{\rho \in P} (2\pi i)^{-1} \cdot \oint_{w \in C(\rho, r)} (z - w)^{-1} \cdot f(w)`. -/
 private theorem gluedRegular_eventuallyEq_out {f : ℂ → E} {P : Finset ℂ} {r r' : ℝ} {z : ℂ}
     (hz : ∀ ρ ∈ P, z ∉ closedBall ρ r) :
     gluedRegular f P r r' =ᶠ[𝓝 z]
@@ -83,9 +90,10 @@ private theorem gluedRegular_eventuallyEq_out {f : ℂ → E} {P : Finset ℂ} {
   simp only [mem_compl_iff, mem_iUnion, not_exists] at hw
   exact gluedRegular_eq_out hw
 
-/-- On each open ball `ball ρ r'` (`ρ ∈ P`), `gluedRegular` agrees with the holomorphic formula
-`(2πi)⁻¹ • ∮ w in C(ρ, r'), (w - z)⁻¹ • f w -
-  ∑ ρ' ∈ P.erase ρ, (2πi)⁻¹ • ∮ w in C(ρ', r), (z - w)⁻¹ • f w`. -/
+/-- On each open ball {lean}`ball ρ r'` ($`\rho \in P`), {name}`gluedRegular` agrees with the
+holomorphic formula
+$`(2\pi i)^{-1} \cdot \oint_{w \in C(\rho, r')} (w - z)^{-1} \cdot f(w) - \sum_{\rho' \in P \setminus \{\rho\}} (2\pi i)^{-1} \cdot \oint_{w \in C(\rho', r)} (z - w)^{-1} \cdot f(w)`.
+-/
 private theorem gluedRegular_eq_on_ball {f : ℂ → E} {P : Finset ℂ} {U : Set ℂ}
     {r r' : ℝ} (hr : 0 < r) (hrr' : r < r') (hU : IsOpen U)
     (hP' : ∀ ρ ∈ P, closedBall ρ r' ⊆ U)
@@ -122,7 +130,8 @@ private theorem gluedRegular_eq_on_ball {f : ℂ → E} {P : Finset ℂ} {U : Se
           fun heq ↦ hw.1.2 (heq ▸ mem_closedBall_self hr.le)⟩)))
     rw [gluedRegular_eq_out hnone, ← Finset.add_sum_erase _ _ hρ, ← sub_sub, hsub]
 
-/-- `gluedRegular` is complex differentiable at every point of each open ball `ball ρ r'`. -/
+/-- {name}`gluedRegular` is complex differentiable at every point of each open ball
+{lean}`ball ρ r'`. -/
 private theorem differentiableAt_gluedRegular_of_mem_ball {f : ℂ → E}
     {P : Finset ℂ} {U : Set ℂ} {r r' : ℝ} (hr : 0 < r) (hrr' : r < r') (hU : IsOpen U)
     (hP' : ∀ ρ ∈ P, closedBall ρ r' ⊆ U)
@@ -148,7 +157,7 @@ private theorem differentiableAt_gluedRegular_of_mem_ball {f : ℂ → E}
     Filter.eventuallyEq_of_mem (isOpen_ball.mem_nhds hz)
       (gluedRegular_eq_on_ball hr hrr' hU hP' hdisj' hd hρ)
 
-/-- `gluedRegular` is continuous on `D`. -/
+/-- {name}`gluedRegular` is continuous on {lean}`D`. -/
 private theorem continuousOn_gluedRegular {D : Set ℂ} {r r' : ℝ} (hr : 0 < r)
     (hrr' : r < r') {P : Finset ℂ}
     (hP' : ∀ ρ ∈ P, closedBall ρ r' ⊆ interior D)
@@ -174,7 +183,7 @@ private theorem continuousOn_gluedRegular {D : Set ℂ} {r r' : ℝ} (hr : 0 < r
     have heq := gluedRegular_eventuallyEq_out (f := f) (r' := r') hex
     exact hloc.congr_of_eventuallyEq (nhdsWithin_le_nhds heq) heq.eq_of_nhds
 
-/-- `gluedRegular` is complex differentiable on `interior D`. -/
+/-- {name}`gluedRegular` is complex differentiable on {lean}`interior D`. -/
 private theorem differentiableOn_gluedRegular {D : Set ℂ} {r r' : ℝ}
     (hr : 0 < r) (hrr' : r < r') {P : Finset ℂ}
     (hP' : ∀ ρ ∈ P, closedBall ρ r' ⊆ interior D)
@@ -196,15 +205,17 @@ private theorem differentiableOn_gluedRegular {D : Set ℂ} {r r' : ℝ}
     exact (hloc.congr_of_eventuallyEq
       (gluedRegular_eventuallyEq_out (r' := r') hex)).differentiableWithinAt
 
-/-- **Finite-disc singularity removal.** Let `E` be a complete complex normed space, `D : Set ℂ`,
-`r > 0`, and `P` a finite set whose closed discs `closedBall ρ r` are pairwise disjoint and
-contained in `interior D`. If `f : ℂ → E` is continuous on `D \ P` and complex differentiable on
-`interior D \ P`, then there is a function `g` continuous on `D` and complex differentiable on
-`interior D` that agrees with `f z - ∑ ρ ∈ P, (2πi)⁻¹ • ∮ w in C(ρ, r), (z - w)⁻¹ • f w` outside
-`⋃ ρ ∈ P, closedBall ρ r`.
+/-- *Finite-disc singularity removal.* Let {lean}`E` be a complete complex normed space,
+{lean}`D : Set ℂ`, $`r > 0`, and {lean}`P` a finite set whose closed discs
+$`\operatorname{closedBall}(\rho, r)` are pairwise disjoint and contained in {lean}`interior D`. If
+$`f : \mathbb{C} \to E` is continuous on {lean}`D \ P` and complex differentiable on
+{lean}`interior D \ P`, then there is a function $`g` continuous on {lean}`D` and complex
+differentiable on {lean}`interior D` that agrees with
+$`f(z) - \sum_{\rho \in P} (2\pi i)^{-1} \cdot \oint_{w \in C(\rho, r)} (z - w)^{-1} \cdot f(w)`
+outside {lean}`⋃ ρ ∈ P, closedBall ρ r`.
 
-No open neighbourhood of `D` and no meromorphy at `P` are assumed, so points of `P` may be
-essential singularities. -/
+No open neighbourhood of {lean}`D` and no meromorphy at {lean}`P` are assumed, so points of
+{lean}`P` may be essential singularities. -/
 theorem exists_continuousOn_differentiableOn_sub_sum_circleIntegral {D : Set ℂ} {r : ℝ}
     (hr : 0 < r) {P : Finset ℂ} (hP : ∀ ρ ∈ P, closedBall ρ r ⊆ interior D)
     (hdisj : (P : Set ℂ).Pairwise fun ρ ρ' ↦ Disjoint (closedBall ρ r) (closedBall ρ' r))

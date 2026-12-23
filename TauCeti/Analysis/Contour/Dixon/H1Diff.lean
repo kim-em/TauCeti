@@ -9,31 +9,37 @@ public import TauCeti.Analysis.Contour.Dixon.Def
 import TauCeti.Analysis.Calculus.DSlope.Continuous
 import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
 import Mathlib.Analysis.Calculus.FDeriv.Measurable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Holomorphy of Dixon's `h₁` on the region
+# Holomorphy of Dixon's $`h_1` on the region
 
-Dixon's `h₁` integral `dixonH1 f γ a b w = ∫ t in a..b, dslope f w (γ t) * deriv γ t` is
-holomorphic in the point `w`, throughout the open region `U` where `f` is holomorphic and the
-curve `γ` lives. This is the removable-singularity half of the analyticity of Dixon's glued
-function: because `dslope f · (γ t)` extends `f`'s divided difference across the diagonal, the
-integrand stays holomorphic even for `w` on the curve.
+Dixon's $`h_1` integral
+{forward_lean (ns := TauCeti.Contour)}`dixonH1 f γ a b w = ∫ t in a..b, dslope f w (γ t) * deriv γ t`
+is holomorphic in the point $`w`, throughout the open region $`U` where $`f` is holomorphic and the
+curve $`\gamma` lives. This is the removable-singularity half of the analyticity of Dixon's glued
+function: because $`\operatorname{dslope}(f) \cdot (\gamma(t))` extends $`f`'s divided difference
+across the diagonal, the integrand stays holomorphic even for $`w` on the curve.
 
 ## Main results
 
-* `TauCeti.Contour.differentiableOn_dixonH1` — `fun w ↦ dixonH1 f γ a b w` is complex-differentiable
-  on `U`, for `f` differentiable on the open set `U` and `γ` continuous on `uIcc a b` with
-  interval-integrable derivative and image in `U`.
+* {forward}`TauCeti.Contour.differentiableOn_dixonH1` —
+  {forward_lean (ns := TauCeti.Contour)}`fun w ↦ dixonH1 f γ a b w` is complex-differentiable on
+  $`U`, for $`f` differentiable on the open set $`U` and $`\gamma` continuous on
+  $`\operatorname{uIcc}(a, b)` with interval-integrable derivative and image in $`U`.
 
-This feeds Dixon's proof of the homology form of Cauchy's theorem,
-recorded as `TauCeti.Contour.homologyCauchyTheorem`.
+This feeds Dixon's proof of the homology form of Cauchy's theorem, recorded as
+{name (scope := "TauCeti.Analysis.Contour.HomologyCauchy")}`TauCeti.Contour.homologyCauchyTheorem`.
 
 ## Provenance
 
-Adapted from `dixonH1_differentiableOn` / `dixonH1_differentiableOn_of_regular_open_full` in
-`DixonDiff.lean` of the AINTLIB `LeanModularForms` development, restated for a raw `γ : ℝ → ℂ` on an
-oriented interval with the curve's derivative required only to be interval-integrable. See
-J. D. Dixon, *A brief proof of Cauchy's integral theorem* (1971).
+Adapted from the source's differentiability lemma for Dixon's $`H_1` / its variant for regular open
+sets in the file DixonDiff.lean of the AINTLIB LeanModularForms development, restated for a raw
+$`\gamma : \mathbb{R} \to \mathbb{C}` on an oriented interval with the curve's derivative required
+only to be interval-integrable. See J. D. Dixon, _A brief proof of Cauchy's integral theorem_
+(1971).
 -/
 
 public section
@@ -48,8 +54,9 @@ section
 
 variable {f : ℂ → ℂ} {U : Set ℂ} {γ : ℝ → ℂ} {a b : ℝ} {w₀ : ℂ}
 
-/-- The `w`-derivative of `w' ↦ dslope f w' c` at an interior point `w` is `deriv (dslope f c) w`,
-using symmetry of `dslope` to move the varying argument into first position. -/
+/-- The {lean}`w`-derivative of {lean}`fun w' ↦ dslope f w' c` at an interior point {lean}`w` is
+{lean}`deriv (dslope f c) w`, using symmetry of {name}`dslope` to move the varying argument into
+first position. -/
 private theorem dslope_first_arg_hasDerivAt (hU : IsOpen U) (hf : DifferentiableOn ℂ f U) {c w : ℂ}
     (hc : c ∈ U) (hw : w ∈ U) :
     HasDerivAt (fun w' ↦ dslope f w' c) (deriv (dslope f c) w) w :=
@@ -57,21 +64,24 @@ private theorem dslope_first_arg_hasDerivAt (hU : IsOpen U) (hf : Differentiable
     (hU.mem_nhds hw)).hasDerivAt.congr_of_eventuallyEq
     (Filter.Eventually.of_forall fun _ ↦ dslope_comm f _ _)
 
-/-- For `w ∈ U`, the fixed-point section `t ↦ dslope f w (γ t)` is continuous on `uIcc a b`. -/
+/-- For $`w \in U`, the fixed-point section {lean}`fun t ↦ dslope f w (γ t)` is continuous on
+{lean}`uIcc a b`. -/
 private theorem dslope_comp_curve_continuousOn (hU : IsOpen U) (hf : DifferentiableOn ℂ f U)
     (hγ_cont : ContinuousOn γ (uIcc a b)) (hγU : ∀ t ∈ uIcc a b, γ t ∈ U) {w : ℂ} (hw : w ∈ U) :
     ContinuousOn (fun t ↦ dslope f w (γ t)) (uIcc a b) :=
   ((continuousOn_dslope (hU.mem_nhds hw)).mpr
     ⟨hf.continuousOn, hf.differentiableAt (hU.mem_nhds hw)⟩).comp hγ_cont hγU
 
-/-- A factor continuous on `uIcc a b` times `deriv γ` is a.e. strongly measurable on `Ι a b`. -/
+/-- A factor continuous on {lean}`uIcc a b` times {lean}`deriv γ` is a.e. strongly measurable on
+{lean}`Ι a b`. -/
 private theorem factor_mul_deriv_aestronglyMeasurable {g : ℝ → ℂ} (hg : ContinuousOn g (uIcc a b)) :
     AEStronglyMeasurable (fun t ↦ g t * deriv γ t) (volume.restrict (Ι a b)) :=
   ((hg.mono Set.uIoc_subset_uIcc).aestronglyMeasurable measurableSet_uIoc).mul
     (stronglyMeasurable_deriv γ).aestronglyMeasurable
 
-/-- A sequence of nonzero complex shifts of `w₀`, staying in `U` and tending to `0`; used to
-realise `deriv (dslope f c) w₀` as an a.e.-limit of difference quotients. -/
+/-- A sequence of nonzero complex shifts of {lean}`w₀`, staying in {lean}`U` and tending to $`0`;
+used to realise $`\operatorname{deriv}(\operatorname{dslope}(f, c), w_0)` as an a.e.-limit of
+difference quotients. -/
 private theorem exists_seq_ne_add_mem_tendsto (hU : IsOpen U) (hw₀ : w₀ ∈ U) :
     ∃ s : ℕ → ℂ, (∀ n, s n ≠ 0) ∧ (∀ n, w₀ + s n ∈ U) ∧
       Filter.Tendsto s Filter.atTop (𝓝 0) := by
@@ -90,8 +100,9 @@ private theorem exists_seq_ne_add_mem_tendsto (hU : IsOpen U) (hw₀ : w₀ ∈ 
     have h := (Complex.continuous_ofReal.tendsto (0 : ℝ)).comp h_real
     rwa [Complex.ofReal_zero] at h
 
-/-- Each difference quotient `t ↦ (dslope f (γ t) (w₀ + s) − dslope f (γ t) w₀) / s · deriv γ t`
-is a.e. strongly measurable, being a continuous factor times `deriv γ`. -/
+/-- Each difference quotient
+{lean}`fun t ↦ (dslope f (γ t) (w₀ + s) - dslope f (γ t) w₀) / s * deriv γ t` is a.e. strongly
+measurable, being a continuous factor times {lean}`deriv γ`. -/
 private theorem dslope_diffquot_aestronglyMeasurable (hU : IsOpen U) (hf : DifferentiableOn ℂ f U)
     (hγ_cont : ContinuousOn γ (uIcc a b)) (hγU : ∀ t ∈ uIcc a b, γ t ∈ U) (hw₀ : w₀ ∈ U) {s : ℂ}
     (hs : w₀ + s ∈ U) :
@@ -104,9 +115,10 @@ private theorem dslope_diffquot_aestronglyMeasurable (hU : IsOpen U) (hf : Diffe
   · exact (continuousOn_dslope_first_arg hf.continuousOn
       (hf.differentiableAt (hU.mem_nhds hw₀))).comp hγ_cont hγU
 
-/-- The `F'`-integrand `t ↦ deriv (dslope f (γ t)) w₀ · deriv γ t` is a.e. strongly measurable:
-`deriv (dslope f (γ t)) w₀` is the a.e.-limit of the measurable difference quotients above, since
-`dslope f (γ t)` is differentiable at `w₀ ∈ U`. -/
+/-- The $`F'`-integrand {lean}`fun t ↦ deriv (dslope f (γ t)) w₀ * deriv γ t` is a.e. strongly
+measurable: $`\operatorname{deriv}(\operatorname{dslope}(f, \gamma(t)), w_0)` is the a.e.-limit of
+the measurable difference quotients above, since $`\operatorname{dslope}(f, \gamma(t))` is
+differentiable at $`w_0 \in U`. -/
 private theorem dslope_deriv_mul_deriv_aestronglyMeasurable (hU : IsOpen U)
     (hf : DifferentiableOn ℂ f U) (hγ_cont : ContinuousOn γ (uIcc a b))
     (hγU : ∀ t ∈ uIcc a b, γ t ∈ U) (hw₀ : w₀ ∈ U) :
@@ -130,8 +142,9 @@ private theorem dslope_deriv_mul_deriv_aestronglyMeasurable (hU : IsOpen U)
   simp_rw [h_q_eq]
   exact (h_diff.hasDerivAt.tendsto_slope.comp hy).mul_const _
 
-/-- Near `w₀`, the derivative integrand is dominated by `C · ‖deriv γ t‖`, where `C` bounds
-`deriv (dslope f c)` (Cauchy's estimate) uniformly for `c` on the curve. -/
+/-- Near {lean}`w₀`, the derivative integrand is dominated by {lean}`fun t : ℝ ↦ C * ‖deriv γ t‖`,
+where {lean}`C` bounds $`\operatorname{deriv}(\operatorname{dslope}(f, c))` (Cauchy's estimate)
+uniformly for $`c` on the curve. -/
 private theorem dslope_deriv_product_norm_bound {C δ : ℝ}
     (h_dslope_bd : ∀ c ∈ γ '' uIcc a b, ∀ w ∈ Metric.ball w₀ δ, ‖deriv (dslope f c) w‖ ≤ C)
     {ε : ℝ} (hball : Metric.ball w₀ ε ⊆ Metric.ball w₀ δ) :
@@ -142,9 +155,10 @@ private theorem dslope_deriv_product_norm_bound {C δ : ℝ}
   exact mul_le_mul_of_nonneg_right
     (h_dslope_bd (γ t) ⟨t, Set.uIoc_subset_uIcc ht, rfl⟩ w (hball hw)) (norm_nonneg _)
 
-/-- Pointwise differentiability of `dixonH1`'s integral form at `w₀ ∈ U`, via the parametric
-Leibniz rule with `F' w t = deriv (dslope f (γ t)) w · deriv γ t`, dominated near `w₀` by Cauchy's
-estimate on a ball avoiding the boundary of `U`. -/
+/-- Pointwise differentiability of {name}`dixonH1`'s integral form at $`w_0 \in U`, via the
+parametric Leibniz rule with
+$`F'(w, t) = \operatorname{deriv}(\operatorname{dslope}(f, \gamma(t)), w) \cdot \operatorname{deriv}(\gamma, t)`,
+dominated near {lean}`w₀` by Cauchy's estimate on a ball avoiding the boundary of {lean}`U`. -/
 private theorem differentiableAt_dixonH1_integral (hU : IsOpen U) (hf : DifferentiableOn ℂ f U)
     (hγ_cont : ContinuousOn γ (uIcc a b)) (hγU : ∀ t ∈ uIcc a b, γ t ∈ U)
     (hderiv_int : IntervalIntegrable (fun t ↦ deriv γ t) volume a b) (hw₀ : w₀ ∈ U) :
@@ -172,9 +186,10 @@ private theorem differentiableAt_dixonH1_integral (hU : IsOpen U) (hf : Differen
     exact (dslope_first_arg_hasDerivAt hU hf (hγU t (Set.uIoc_subset_uIcc ht))
       (hball_U hw)).mul_const (deriv γ t)
 
-/-- **`dixonH1` is holomorphic on the region.** For `f` differentiable on the open set `U`, and `γ`
-continuous on `uIcc a b` with `deriv γ` interval-integrable and image in `U`, the map
-`fun w ↦ dixonH1 f γ a b w` is complex-differentiable on `U`. -/
+/-- *{name}`dixonH1` is holomorphic on the region.* For {lean}`f` differentiable on the open set
+{lean}`U`, and {lean}`γ` continuous on {lean}`uIcc a b` with {lean}`deriv γ` interval-integrable and
+image in {lean}`U`, the map {lean}`fun w ↦ dixonH1 f γ a b w` is complex-differentiable on
+{lean}`U`. -/
 theorem differentiableOn_dixonH1 (hU : IsOpen U) (hf : DifferentiableOn ℂ f U)
     (hγ_cont : ContinuousOn γ (uIcc a b)) (hγU : ∀ t ∈ uIcc a b, γ t ∈ U)
     (hderiv_int : IntervalIntegrable (fun t ↦ deriv γ t) volume a b) :

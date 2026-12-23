@@ -8,34 +8,38 @@ module
 public import TauCeti.Analysis.Contour.Residue.Basic
 import TauCeti.Analysis.Calculus.FDeriv.FiniteExceptions
 import TauCeti.Analysis.Complex.Laurent.Expansion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Singular parts at finitely many isolated singularities
 
-Let `f` be holomorphic on `U ∖ S`, for `U` open and `S` finite. At each point `s` of a finite set
-`T ⊆ U` the Laurent expansion of `f` splits off a singular part `q s`, analytic off `s` and tending
-to `0` at infinity, and `f - ∑_{s ∈ T} q s` has a removable singularity at each point of `T`, with
-the residues of `f` redistributed accordingly (`DifferentiableOn.exists_sum_singularParts`).
+Let $`f` be holomorphic on $`U \setminus S`, for $`U` open and $`S` finite. At each point $`s` of a
+finite set $`T \subseteq U` the Laurent expansion of $`f` splits off a singular part $`q(s)`,
+analytic off $`s` and tending to $`0` at infinity, and $`f - \sum_{s \in T} q s` has a removable
+singularity at each point of $`T`, with the residues of $`f` redistributed accordingly
+({forward}`DifferentiableOn.exists_sum_singularParts`).
 
-Splitting off the singular parts at the points of `S` in `U` off a set `K`, for a function
-meromorphic at the points of `S` in `U ∩ K`, leaves a function meromorphic at every point of `S` in
-`U`, with the
-singular parts analytic on `K`, and splits every weighted residue sum over `S` whose weights vanish
-off `U` (`DifferentiableOn.exists_sum_singularParts_off`). With `K` the trace of a curve or a cycle,
-this reduces the Hungerbühler–Wasem residue theorem for isolated singularities off the trace to the
-meromorphic case.
+Splitting off the singular parts at the points of $`S` in $`U` off a set $`K`, for a function
+meromorphic at the points of $`S` in $`U \cap K`, leaves a function meromorphic at every point of
+$`S` in $`U`, with the singular parts analytic on $`K`, and splits every weighted residue sum over
+$`S` whose weights vanish off $`U` ({forward}`DifferentiableOn.exists_sum_singularParts_off`). With
+$`K` the trace of a curve or a cycle, this reduces the Hungerbühler–Wasem residue theorem for
+isolated singularities off the trace to the meromorphic case.
 
 ## Main results
 
-* `DifferentiableOn.exists_sum_singularParts` — the singular parts of a function at finitely many
-  isolated singularities split off, leaving a removable singularity at each and the other residues
-  intact.
-* `DifferentiableOn.exists_sum_singularParts_off` — the singular parts at the points of `S` in `U`
-  off a set `K` split off, leaving a function meromorphic at every point of `S` in `U`.
+* {forward}`DifferentiableOn.exists_sum_singularParts` — the singular parts of a function at
+  finitely many isolated singularities split off, leaving a removable singularity at each and the
+  other residues intact.
+* {forward}`DifferentiableOn.exists_sum_singularParts_off` — the singular parts at the points of
+  $`S` in $`U` off a set $`K` split off, leaving a function meromorphic at every point of $`S` in
+  $`U`.
 
 ## References
 
-* J. B. Conway, *Functions of One Complex Variable I*, Ch. V §1 (the Laurent expansion at an
+* J. B. Conway, _Functions of One Complex Variable I_, Ch. V §1 (the Laurent expansion at an
   isolated singularity).
 -/
 
@@ -47,13 +51,13 @@ open Filter Set Topology
 
 namespace TauCeti.Contour
 
-/-- **Splitting off the singular parts at finitely many isolated singularities.** Let `f` be
-differentiable on `U ∖ S`, for `U` open and `S` finite, and let `T` be a finite subset of `U`.
-Then there are functions `q s`, for `s ∈ T`, each analytic off `s` and tending to `0` at infinity
-(the singular part of the Laurent expansion of `f` at `s`), such that `f - ∑_{s ∈ T} q s` is
-differentiable on `U ∖ (S ∪ T)` and has a removable singularity at each point of `T`, and the
-residue of `f` at each point of `U` is that of `f - ∑_{s ∈ T} q s` plus, at a point `s ∈ T`, that
-of `q s`. -/
+/-- *Splitting off the singular parts at finitely many isolated singularities.* Let {lean}`f` be
+differentiable on $`U \setminus S`, for {lean}`U` open and {lean}`S` finite, and let {lean}`T` be a
+finite subset of {lean}`U`. Then there are functions $`q(s)`, for $`s \in T`, each analytic off $`s`
+and tending to $`0` at infinity (the singular part of the Laurent expansion of {lean}`f` at $`s`),
+such that $`f - \sum_{s \in T} q s` is differentiable on $`U \setminus (S \cup T)` and has a
+removable singularity at each point of {lean}`T`, and the residue of {lean}`f` at each point of
+{lean}`U` is that of $`f - \sum_{s \in T} q s` plus, at a point $`s \in T`, that of $`q(s)`. -/
 theorem _root_.DifferentiableOn.exists_sum_singularParts {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℂ E] [CompleteSpace E] {f : ℂ → E} {U : Set ℂ} {S T : Finset ℂ}
     (hf : DifferentiableOn ℂ f (U \ (S : Set ℂ))) (hU : IsOpen U) (hT : ∀ s ∈ T, s ∈ U) :
@@ -102,12 +106,15 @@ theorem _root_.DifferentiableOn.exists_sum_singularParts {E : Type*} [NormedAddC
     rw [ite_eq_right hsT, add_zero]
     exact h3.symm
 
-/-- **Splitting off the singular parts off a set.** Let `f` be differentiable on `U ∖ S`, for `U`
-open and `S` finite, and meromorphic at the points of `S` in `U ∩ K`, and let `T` consist of the
-points of `S` in `U` off `K`. Then there are functions `q s`, for `s ∈ T`, each analytic off `s`,
-such that `F = f - ∑_{s ∈ T} q s` is differentiable on `U ∖ S` and meromorphic at every point of
-`S` in `U`, the sum of the `q s` is analytic at every point of `K`, and, for weights `w` vanishing
-off `U`, `∑_{s ∈ S} w s • Res_s f = ∑_{s ∈ S} w s • Res_s F + ∑_{s ∈ T} w s • Res_s (q s)`. -/
+/-- *Splitting off the singular parts off a set.* Let {lean}`f` be differentiable on
+$`U \setminus S`, for {lean}`U` open and {lean}`S` finite, and meromorphic at the points of
+{lean}`S` in $`U \cap K`, and let {lean}`T` consist of the points of {lean}`S` in {lean}`U` off
+{lean}`K`. Then there are functions $`q(s)`, for $`s \in T`, each analytic off $`s`, such that
+$`F = f - \sum_{s \in T} q s` is differentiable on $`U \setminus S` and meromorphic at every point
+of {lean}`S` in {lean}`U`, the sum of the $`q(s)` is analytic at every point of {lean}`K`, and, for
+weights $`w` vanishing off {lean}`U`,
+$`\sum_{s \in S} w(s) \bullet \operatorname{Res}_s f = \sum_{s \in S} w(s) \bullet \operatorname{Res}_s F + \sum_{s \in T} w(s) \bullet \operatorname{Res}_s (q(s))`.
+-/
 theorem _root_.DifferentiableOn.exists_sum_singularParts_off {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℂ E] [CompleteSpace E] {f : ℂ → E} {U K : Set ℂ} {S T : Finset ℂ}
     (hf : DifferentiableOn ℂ f (U \ (S : Set ℂ))) (hU : IsOpen U)

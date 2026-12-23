@@ -9,52 +9,59 @@ public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import TauCeti.Analysis.Contour.Cauchy.PrincipalValue.Basic
 import Mathlib.Data.Finset.Sort
 import TauCeti.Analysis.Contour.Crossing.Windows
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Aggregating per-window principal values across finitely many crossings
 
-If the `ε`-truncated integral of `g (γ t) * deriv γ t` converges on each crossing window
-`[t_i - r, t_i + r]`, the windows have disjoint interiors and lie in `[a, b]`, and the curve
-keeps a positive distance from `s` off the windows, then the truncated integral over all of
-`[a, b]` converges — the single-point principal value exists
-(`cauchyPVExistsAt_of_perWindow_tendsto_of_interiorDisjoint`). Off the windows the truncation
-is eventually
-inactive and each between-piece integral is constant; the windows contribute their given
-limits; the pieces concatenate (`HasCauchyPVAt.concat`) along the sorted crossing list.
+If the $`\varepsilon`-truncated integral of $`g(\gamma(t)) \cdot \operatorname{deriv}(\gamma, t)`
+converges on each crossing window $`[t_i - r, t_i + r]`, the windows have disjoint interiors and lie
+in $`[a, b]`, and the curve keeps a positive distance from $`s` off the windows, then the truncated
+integral over all of $`[a, b]` converges — the single-point principal value exists
+({forward (full := TauCeti.Contour.cauchyPVExistsAt_of_perWindow_tendsto_of_interiorDisjoint)}`cauchyPVExistsAt_of_perWindow_tendsto_of_interiorDisjoint`).
+Off the windows the truncation is eventually inactive and each between-piece integral is constant;
+the windows contribute their given limits; the pieces concatenate
+({name (full := TauCeti.Contour.HasCauchyPVAt.concat)}`HasCauchyPVAt.concat`) along the sorted
+crossing list.
 
 The per-window limits are hypotheses, so one aggregation serves every integrand: the
 simple-pole and higher-order per-window theorems both discharge them.
 
 ## Main results
 
-* `Contour.cauchyPVExistsAt_of_perWindow_tendsto_of_interiorDisjoint` — the single-point
-  principal value on `[a, b]` from per-window convergence at finitely many crossings. The
-  windows need only have disjoint *interiors* and lie in `[a, b]`, so they may touch each
-  other, or touch `a` or `b`; and no sign condition on the radius is needed (a negative radius
-  leaves every window empty).
-* `Contour.hasCauchyPVAt_of_perWindow_boundary_tendsto_of_interiorDisjoint` — the telescoping
-  form: when the integrand has a curve-antiderivative `Φ` off the pole and each window limit is
-  the boundary difference of `Φ ∘ γ`, the principal value is `Φ (γ b) - Φ (γ a)` — zero around
-  a closed curve.
-* `Contour.exists_hasCauchyPVAt_re_eq_of_perWindow_tendsto_of_interiorDisjoint` — like the first
-  form above, but returns the aggregated value explicitly and pins its **real part** to the
-  difference of a real boundary function `Ψ`, given only the real part of each piece and window
-  value. Weaker than the telescoping form's shared complex antiderivative `Φ`, so it applies even
-  when different windows need different branch choices for their imaginary part.
-All three instantiate `Contour.sorted_crossing_gluing_induction` (`Crossing.Windows`), the
-sorted-crossing-list geometry generalized to an arbitrary invariant `Q : ℝ → ℝ → Prop` closed
-under concatenation, including the value-carrying instantiations here (existential `HasCauchyPVAt`
-witnesses, or a known closed form) — so none needs its own copy of the recursion.
+* {forward (full := TauCeti.Contour.cauchyPVExistsAt_of_perWindow_tendsto_of_interiorDisjoint)}`Contour.cauchyPVExistsAt_of_perWindow_tendsto_of_interiorDisjoint`
+  — the single-point principal value on $`[a, b]` from per-window convergence at finitely many
+  crossings. The windows need only have disjoint _interiors_ and lie in $`[a, b]`, so they may touch
+  each other, or touch $`a` or $`b`; and no sign condition on the radius is needed (a negative
+  radius leaves every window empty).
+* {forward (full := TauCeti.Contour.hasCauchyPVAt_of_perWindow_boundary_tendsto_of_interiorDisjoint)}`Contour.hasCauchyPVAt_of_perWindow_boundary_tendsto_of_interiorDisjoint`
+  — the telescoping form: when the integrand has a curve-antiderivative $`\Phi` off the pole and
+  each window limit is the boundary difference of $`\Phi \circ \gamma`, the principal value is
+  $`\Phi(\gamma(b)) - \Phi(\gamma(a))` — zero around a closed curve.
+* {forward (full := TauCeti.Contour.exists_hasCauchyPVAt_re_eq_of_perWindow_tendsto_of_interiorDisjoint)}`Contour.exists_hasCauchyPVAt_re_eq_of_perWindow_tendsto_of_interiorDisjoint`
+  — like the first form above, but returns the aggregated value explicitly and pins its *real part*
+  to the difference of a real boundary function $`\Psi`, given only the real part of each piece and
+  window value. Weaker than the telescoping form's shared complex antiderivative $`\Phi`, so it
+  applies even when different windows need different branch choices for their imaginary part. All
+  three instantiate
+  {name (full := TauCeti.Contour.sorted_crossing_gluing_induction)}`Contour.sorted_crossing_gluing_induction`
+  ({module}`TauCeti.Analysis.Contour.Crossing.Windows`), the sorted-crossing-list geometry
+  generalized to an arbitrary invariant $`Q : \mathbb{R} \to \mathbb{R} \to \mathrm{Prop}` closed
+  under concatenation, including the value-carrying instantiations here (existential
+  {forward_lean (ns := TauCeti.Contour)}`HasCauchyPVAt` witnesses, or a known closed form) — so none
+  needs its own copy of the recursion.
 
 ## Provenance
 
-Migrated from `cpv_tendsto_along_sorted_corner`, `cpv_higherOrder_tendsto_along_sorted_corner`
-and the aggregation steps of `hasCauchyPV_inv_sub_multiCrossing_corner` and
-`hasCauchyPVOn_multiCrossing_higherOrder_corner` of `MultiCrossingCPV.lean` in the AINTLIB
-`LeanModularForms` development, restated for a raw curve on `[a, b]` with a generic integrand
-and, in the telescoping form, a generic antiderivative (there the inductions are instantiated
-separately for the simple-pole and higher-order integrands). See N. Hungerbühler, M. Wasem,
-*Non-integer valued winding numbers and a generalized Residue Theorem*, arXiv:1808.00997, §3.
+Migrated from the source's sorted-corner convergence lemma for the principal value, its higher-order
+counterpart and the aggregation steps of the source's multi-crossing principal-value theorem for the
+simple pole and its higher-order counterpart of the source file MultiCrossingCPV.lean in the AINTLIB
+LeanModularForms development, restated for a raw curve on $`[a, b]` with a generic integrand and, in
+the telescoping form, a generic antiderivative (there the inductions are instantiated separately for
+the simple-pole and higher-order integrands). See N. Hungerbühler, M. Wasem, _Non-integer valued
+winding numbers and a generalized Residue Theorem_, arXiv:1808.00997, §3.
 -/
 
 public section
@@ -66,7 +73,7 @@ namespace TauCeti.Contour
 open Filter MeasureTheory Set Topology
 
 /-- The truncated integrand is eventually interval-integrable on a crossing window lying in
-`[a, b]`, by restriction. -/
+$`[a, b]`, by restriction. -/
 private theorem eventually_intervalIntegrable_truncated_window {γ : ℝ → ℂ} {s : ℂ}
     {g : ℂ → ℂ} {a b r t : ℝ} (h_lo : a ≤ t - r) (h_hi : t + r ≤ b)
     (hr_nonneg : 0 ≤ r) (h_int_tr : ∀ ε : ℝ, 0 < ε →
@@ -82,9 +89,9 @@ private theorem eventually_intervalIntegrable_truncated_window {γ : ℝ → ℂ
     rw [uIcc_of_le h_window, uIcc_of_le hab]
     exact Icc_subset_Icc (by linarith) h_hi)
 
-/-- The between-piece principal value on a subinterval of `[a, b]` keeping distance `≥ m` from
-`s`: the plain integral, with the truncated integrability restricted from `[a, b]`. Both public
-aggregations discharge their piece hypothesis through this. -/
+/-- The between-piece principal value on a subinterval of $`[a, b]` keeping distance $`\ge m` from
+{lean}`s`: the plain integral, with the truncated integrability restricted from $`[a, b]`. Both
+public aggregations discharge their piece hypothesis through this. -/
 private theorem hasCauchyPVAt_plain_piece {γ : ℝ → ℂ} {s : ℂ} {g : ℂ → ℂ} {a b m : ℝ}
     (hm_pos : 0 < m) (h_int_tr : ∀ ε : ℝ, 0 < ε →
       IntervalIntegrable (fun t ↦ if ‖γ t - s‖ > ε then g (γ t) * deriv γ t else 0)
@@ -98,14 +105,14 @@ private theorem hasCauchyPVAt_plain_piece {γ : ℝ → ℂ} {s : ℂ} {g : ℂ 
       rw [uIcc_of_le hlu, uIcc_of_le (hA.trans (hlu.trans hu))]
       exact Icc_subset_Icc hA hu)
 
-/-- **Real-part boundary aggregation**: like
-`cauchyPVExistsAt_of_perWindow_tendsto_of_interiorDisjoint`, but each plain piece and each window
-additionally has its **real part** pinned to the difference of a real boundary function `Ψ` —
-weaker than sharing one complex antiderivative `Φ` across every window, as
-`hasCauchyPVAt_of_perWindow_boundary_tendsto_of_interiorDisjoint` requires (different windows may
-need different branch choices for their imaginary part, so no single `Φ` need exist). Returns the
-aggregated principal value explicitly, together with the fact that its real part telescopes to
-`Ψ b - Ψ a`. -/
+/-- *Real-part boundary aggregation*: like
+{forward}`cauchyPVExistsAt_of_perWindow_tendsto_of_interiorDisjoint`, but each plain piece and each
+window additionally has its *real part* pinned to the difference of a real boundary function
+{lean}`Ψ` — weaker than sharing one complex antiderivative $`\Phi` across every window, as
+{forward}`hasCauchyPVAt_of_perWindow_boundary_tendsto_of_interiorDisjoint` requires (different
+windows may need different branch choices for their imaginary part, so no single $`\Phi` need
+exist). Returns the aggregated principal value explicitly, together with the fact that its real part
+telescopes to {lean}`Ψ b - Ψ a`. -/
 theorem exists_hasCauchyPVAt_re_eq_of_perWindow_tendsto_of_interiorDisjoint
     {γ : ℝ → ℂ} {s : ℂ} {g : ℂ → ℂ} {Ψ : ℝ → ℝ} {a b r m : ℝ}
     (hab : a ≤ b) (crossings : Finset ℝ)
@@ -143,13 +150,13 @@ theorem exists_hasCauchyPVAt_re_eq_of_perWindow_tendsto_of_interiorDisjoint
         (h_lo t h_mem) (h_hi t h_mem) hr h_int_tr, hv_tendsto⟩, hv_re⟩)
     (fun u hu h_avoid ↦ hm u hu fun t ht ↦ h_avoid t ((Finset.mem_sort _).mpr ht))
 
-/-- **The single-point principal value from per-window convergence**: if the `ε`-truncated
-integral of `g (γ t) * deriv γ t` converges on each crossing window (disjoint interiors,
-lying in `[a, b]` — they may touch each other, or touch `a` or `b`), the truncations are
-integrable on `[a, b]`, and the curve keeps a
-positive distance from `s` off the windows, then the principal value at `s` exists on
-`[a, b]`. The per-window limits are hypotheses, so both the simple-pole and higher-order
-per-window theorems discharge them. -/
+/-- *The single-point principal value from per-window convergence*: if the $`\varepsilon`-truncated
+integral of $`g(\gamma(t)) \cdot \operatorname{deriv}(\gamma, t)` converges on each crossing window
+(disjoint interiors, lying in $`[a, b]` — they may touch each other, or touch {lean}`a` or
+{lean}`b`), the truncations are integrable on $`[a, b]`, and the curve keeps a positive distance
+from {lean}`s` off the windows, then the principal value at {lean}`s` exists on $`[a, b]`. The
+per-window limits are hypotheses, so both the simple-pole and higher-order per-window theorems
+discharge them. -/
 theorem cauchyPVExistsAt_of_perWindow_tendsto_of_interiorDisjoint {γ : ℝ → ℂ} {s : ℂ} {g : ℂ → ℂ}
     {a b r : ℝ} (hab : a ≤ b) (crossings : Finset ℝ)
     (h_lo : ∀ t ∈ crossings, a ≤ t - r) (h_hi : ∀ t ∈ crossings, t + r ≤ b)
@@ -183,10 +190,11 @@ theorem cauchyPVExistsAt_of_perWindow_tendsto_of_interiorDisjoint {γ : ℝ → 
     (fun u hu h_avoid ↦ hm u hu fun t ht ↦ h_avoid t ((Finset.mem_sort _).mpr ht))
   exact CauchyPVExistsAt.intro hv
 
-/-- **Telescoping per-window aggregation**: when the plain integrand has a curve-antiderivative
-`Φ` on pole-free pieces and each window limit is the boundary difference of `Φ ∘ γ`, the
-principal value on `[a, b]` is `Φ (γ b) - Φ (γ a)` — in particular zero around a closed curve.
-The higher-order per-window limits have exactly this boundary-difference shape. -/
+/-- *Telescoping per-window aggregation*: when the plain integrand has a curve-antiderivative
+{lean}`Φ` on pole-free pieces and each window limit is the boundary difference of
+$`\Phi \circ \gamma`, the principal value on $`[a, b]` is {lean}`Φ (γ b) - Φ (γ a)` — in particular
+zero around a closed curve. The higher-order per-window limits have exactly this boundary-difference
+shape. -/
 theorem hasCauchyPVAt_of_perWindow_boundary_tendsto_of_interiorDisjoint {γ : ℝ → ℂ} {s : ℂ}
     {g : ℂ → ℂ} {Φ : ℂ → ℂ} {a b r : ℝ} (hab : a ≤ b) (crossings : Finset ℝ)
     (h_lo : ∀ t ∈ crossings, a ≤ t - r) (h_hi : ∀ t ∈ crossings, t + r ≤ b)

@@ -14,42 +14,54 @@ import TauCeti.Analysis.Contour.Winding.AbsolutelyContinuous.StarConvex
 import TauCeti.Analysis.Normed.Module.Connected
 import TauCeti.MeasureTheory.Function.AbsolutelyContinuous.Circle
 import TauCeti.MeasureTheory.Function.AbsolutelyContinuous.Comp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Change of variables for residues
 
-If `φ` is analytic at `p` with `φ'(p) ≠ 0` (a local biholomorphism at `p`), then for every `f`
-the residue of the pulled-back function `(f ∘ φ) · φ'` at `p` equals the residue of `f` at `φ p`:
-`Res_p ((f ∘ φ) · φ') = Res_{φ p} f`. In the language of differentials, the residue of the
-`1`-form `f(w) dw` at an isolated singularity does not depend on the holomorphic coordinate `w` used
-to compute it, which is what makes the residue of a `1`-form on a Riemann surface well defined.
+If $`\varphi` is analytic at $`p` with $`\varphi'(p) \ne 0` (a local biholomorphism at $`p`), then
+for every $`f` the residue of the pulled-back function $`(f \circ \varphi) \cdot \varphi'` at $`p`
+equals the residue of $`f` at $`\varphi p`:
+$`\operatorname{Res}_p ((f \circ \varphi) \cdot \varphi') = \operatorname{Res}_{\varphi p} f`. In
+the language of differentials, the residue of the $`1`-form $`f(w)\,dw` at an isolated singularity
+does not depend on the holomorphic coordinate $`w` used to compute it, which is what makes the
+residue of a $`1`-form on a Riemann surface well defined.
 
-More generally, if `φ` is merely analytic at `p`, with `φ − φ p` vanishing to some order `m`, then
-`Res_p ((f ∘ φ) · φ') = m · Res_{φ p} f` for every `f`. This is the local form of the statement that
-pullback along a holomorphic map multiplies residues by the local multiplicity. When `f` has an
-isolated singularity at `φ p` (removable, a pole or essential) and `φ` is not constant near `p`,
-`φ` maps a small circle about `p` to a closed curve winding `m` times about `φ p`, its winding
-number being the residue `m` of the logarithmic derivative `φ' / (φ − φ p)`, and the residue
-theorem along that curve gives `m · Res_{φ p} f`.
+More generally, if $`\varphi` is merely analytic at $`p`, with $`\varphi - \varphi p` vanishing to
+some order $`m`, then
+$`\operatorname{Res}_p ((f \circ \varphi) \cdot \varphi') = m \cdot \operatorname{Res}_{\varphi p} f`
+for every $`f`. This is the local form of the statement that pullback along a holomorphic map
+multiplies residues by the local multiplicity. When $`f` has an isolated singularity at $`\varphi p`
+(removable, a pole or essential) and $`\varphi` is not constant near $`p`, $`\varphi` maps a small
+circle about $`p` to a closed curve winding $`m` times about $`\varphi p`, its winding number being
+the residue $`m` of the logarithmic derivative $`\varphi' / (\varphi - \varphi p)`, and the residue
+theorem along that curve gives $`m \cdot \operatorname{Res}_{\varphi p} f`.
 
 ## Main results
 
-* `TauCeti.Contour.residue_deriv_eq_zero`: `Res_p g' = 0` for every `g`: exact differentials have
-  no residue.
-* `TauCeti.Contour.residue_deriv_div_sub_pow_of_analyticOrderAt_eq`: if `φ − φ p` vanishes to
-  order `m` at `p`, then `Res_p (φ' / (φ − φ p) ^ (k + 1))` is `m` for `k = 0` and `0` otherwise.
-* `TauCeti.Contour.residue_deriv_div_sub_pow`: `Res_p (φ' / (φ − φ p) ^ (k + 1))` is `1` for
-  `k = 0` and `0` otherwise, the pull-back of `TauCeti.Contour.residue_const_div_sub_pow`.
-* `TauCeti.Contour.residue_comp_mul_deriv_eq_analyticOrderNatAt_mul`: the branched
-  change-of-variables formula `Res_p ((f ∘ φ) · φ') = m · Res_{φ p} f`.
-* `TauCeti.Contour.residue_comp_mul_deriv`: the change-of-variables formula
-  `Res_p ((f ∘ φ) · φ') = Res_{φ p} f`, the case `m = 1`.
-* `TauCeti.Contour.residue_comp_add_const`, `TauCeti.Contour.residue_comp_const_mul`: the
-  translation and dilation special cases.
+* {forward}`TauCeti.Contour.residue_deriv_eq_zero`: $`\operatorname{Res}_p g' = 0` for every $`g`:
+  exact differentials have no residue.
+* {forward}`TauCeti.Contour.residue_deriv_div_sub_pow_of_analyticOrderAt_eq`: if
+  $`\varphi - \varphi p` vanishes to order $`m` at $`p`, then
+  $`\operatorname{Res}_p (\varphi' / (\varphi - \varphi p)^{k + 1})` is $`m` for $`k = 0` and $`0`
+  otherwise.
+* {forward}`TauCeti.Contour.residue_deriv_div_sub_pow`:
+  $`\operatorname{Res}_p (\varphi' / (\varphi - \varphi p)^{k + 1})` is $`1` for $`k = 0` and $`0`
+  otherwise, the pull-back of {name}`TauCeti.Contour.residue_const_div_sub_pow`.
+* {forward}`TauCeti.Contour.residue_comp_mul_deriv_eq_analyticOrderNatAt_mul`: the branched
+  change-of-variables formula
+  $`\operatorname{Res}_p ((f \circ \varphi) \cdot \varphi') = m \cdot \operatorname{Res}_{\varphi p} f`.
+* {forward}`TauCeti.Contour.residue_comp_mul_deriv`: the change-of-variables formula
+  $`\operatorname{Res}_p ((f \circ \varphi) \cdot \varphi') = \operatorname{Res}_{\varphi p} f`, the
+  case $`m = 1`.
+* {forward}`TauCeti.Contour.residue_comp_add_const`,
+  {forward}`TauCeti.Contour.residue_comp_const_mul`: the translation and dilation special cases.
 
 ## References
 
-* O. Forster, *Lectures on Riemann Surfaces*, GTM 81, Springer, 1981, §9, where the residue of a
+* O. Forster, _Lectures on Riemann Surfaces_, GTM 81, Springer, 1981, §9, where the residue of a
   meromorphic differential is defined chart by chart and shown to be independent of the chart.
 -/
 
@@ -61,8 +73,8 @@ open scoped Real Interval
 
 namespace TauCeti.Contour
 
-/-- **Exact differentials have no residue.** For every `g : ℂ → E`, with no hypothesis on `g`, the
-residue of its derivative `g'` at `z₀` vanishes. -/
+/-- *Exact differentials have no residue.* For every $`g : \mathbb{C} \to E`, with no hypothesis on
+{lean}`g`, the residue of its derivative $`g'` at {lean}`z₀` vanishes. -/
 @[simp]
 theorem residue_deriv_eq_zero {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] (g : ℂ → E)
     (z₀ : ℂ) : residue (deriv g) z₀ = 0 := by
@@ -111,10 +123,12 @@ theorem residue_deriv_eq_zero {E : Type*} [NormedAddCommGroup E] [NormedSpace �
       ⟨(mem_closedBall.1 hz.1).trans_lt (hr₂.trans (half_lt_self hε)), hz.2⟩),
     circleIntegral.integral_eq_zero_of_hasDerivWithinAt hr₀.le hsph, smul_zero]
 
-/-- **Residue of a pulled-back Laurent monomial along a branched map.** If `φ` is analytic at `p`
-and `φ − φ p` vanishes to finite order `m` at `p`, then `φ' / (φ − φ p) ^ (k + 1)`, the pull-back
-along `φ` of the form `dw / (w − φ p) ^ (k + 1)`, has residue `m` at `p` for `k = 0` and `0` for
-`k ≥ 1`. In the local normal form `φ = φ p + z ^ m` the `k = 0` form is `m · dz / z`. -/
+/-- *Residue of a pulled-back Laurent monomial along a branched map.* If {lean}`φ` is analytic at
+{lean}`p` and $`\varphi - \varphi p` vanishes to finite order {lean}`m` at {lean}`p`, then
+$`\varphi' / (\varphi - \varphi p)^{k + 1}`, the pull-back along {lean}`φ` of the form
+$`dw / (w - \varphi p)^{k + 1}`, has residue {lean}`m` at {lean}`p` for $`k = 0` and $`0` for
+$`k \ge 1`. In the local normal form $`\varphi = \varphi p + z^m` the $`k = 0` form is
+$`m \cdot dz / z`. -/
 theorem residue_deriv_div_sub_pow_of_analyticOrderAt_eq {φ : ℂ → ℂ} {p : ℂ} {m : ℕ}
     (hφ : AnalyticAt ℂ φ p) (hm : analyticOrderAt (fun z ↦ φ z - φ p) p = m) (k : ℕ) :
     residue (fun z ↦ deriv φ z / (φ z - φ p) ^ (k + 1)) p = if k = 0 then (m : ℂ) else 0 := by
@@ -148,10 +162,11 @@ theorem residue_deriv_div_sub_pow_of_analyticOrderAt_eq {φ : ℂ → ℂ} {p : 
     rw [residue_congr_nhdsNE heq, residue_deriv_eq_zero]
     simp
 
-/-- **Residue of a pulled-back Laurent monomial.** If `φ` is analytic at `p` with `φ'(p) ≠ 0`,
-then `φ' / (φ − φ p) ^ (k + 1)`, the pull-back along `φ` of the form `dw / (w − φ p) ^ (k + 1)`,
-has residue `1` at `p` for `k = 0` and `0` for `k ≥ 1`. For `φ = id` this is
-`TauCeti.Contour.residue_const_div_sub_pow` with coefficient `1`. -/
+/-- *Residue of a pulled-back Laurent monomial.* If {lean}`φ` is analytic at {lean}`p` with
+$`\varphi'(p) \ne 0`, then $`\varphi' / (\varphi - \varphi p)^{k + 1}`, the pull-back along
+{lean}`φ` of the form $`dw / (w - \varphi p)^{k + 1}`, has residue $`1` at {lean}`p` for $`k = 0`
+and $`0` for $`k \ge 1`. For $`\varphi = id` this is
+{name}`TauCeti.Contour.residue_const_div_sub_pow` with coefficient $`1`. -/
 @[simp]
 theorem residue_deriv_div_sub_pow {φ : ℂ → ℂ} {p : ℂ} (hφ : AnalyticAt ℂ φ p)
     (hφ' : deriv φ p ≠ 0) (k : ℕ) :
@@ -159,12 +174,13 @@ theorem residue_deriv_div_sub_pow {φ : ℂ → ℂ} {p : ℂ} (hφ : AnalyticAt
   simpa using residue_deriv_div_sub_pow_of_analyticOrderAt_eq hφ (m := 1)
     (by simpa using hφ.analyticOrderAt_sub_eq_one_of_deriv_ne_zero hφ') k
 
-/-- The branched change of variables on a disc. Let `f` be differentiable on the punctured disc of
-radius `R` about `φ p`, and let `φ`, with `φ − φ p` vanishing to order `m` at `p`, be analytic at
-every point of a punctured closed disc of radius `r` about `p`, map it into the disc of radius `R`
-and miss `φ p` there. Then `Res_p ((f ∘ φ) · φ') = m · Res_{φ p} f`: the image `Γ = φ ∘ C(p, r)` of
-the circle of radius `r` winds `m` times about `φ p`, and the residue theorem along `Γ` gives the
-formula. -/
+/-- The branched change of variables on a disc. Let {lean}`f` be differentiable on the punctured
+disc of radius {lean}`R` about {lean}`φ p`, and let {lean}`φ`, with $`\varphi - \varphi p` vanishing
+to order {lean}`m` at {lean}`p`, be analytic at every point of a punctured closed disc of radius
+{lean}`r` about {lean}`p`, map it into the disc of radius {lean}`R` and miss {lean}`φ p` there. Then
+$`\operatorname{Res}_p ((f \circ \varphi) \cdot \varphi') = m \cdot \operatorname{Res}_{\varphi p} f`:
+the image $`\Gamma = \varphi \circ C(p, r)` of the circle of radius {lean}`r` winds {lean}`m` times
+about {lean}`φ p`, and the residue theorem along $`\Gamma` gives the formula. -/
 private theorem residue_comp_mul_deriv_eq_mul_of_closedBall {f φ : ℂ → ℂ} {p : ℂ} {m : ℕ} {R r : ℝ}
     (hφ : AnalyticAt ℂ φ p) (hm : analyticOrderAt (fun z ↦ φ z - φ p) p = m)
     (hfR : ∀ ⦃w⦄, dist w (φ p) < R → w ∈ ({φ p}ᶜ : Set ℂ) → DifferentiableAt ℂ f w) (hr : 0 < r)
@@ -219,8 +235,9 @@ private theorem residue_comp_mul_deriv_eq_mul_of_closedBall {f φ : ℂ → ℂ}
     hpull f, hres, Finset.sum_singleton, hwind,
     inv_smul_smul₀ Complex.two_pi_I_ne_zero, smul_eq_mul]
 
-/-- If `φ` is analytic and not constant near `p`, and `f` is not differentiable on any punctured
-neighbourhood of `φ p`, then the residue of `(f ∘ φ) · φ'` at `p` is `0`. -/
+/-- If {lean}`φ` is analytic and not constant near {lean}`p`, and {lean}`f` is not differentiable on
+any punctured neighbourhood of {lean}`φ p`, then the residue of $`(f \circ \varphi) \cdot \varphi'`
+at {lean}`p` is $`0`. -/
 private theorem residue_comp_mul_deriv_eq_zero {f φ : ℂ → ℂ} {p : ℂ} (hφ : AnalyticAt ℂ φ p)
     (hnc : ¬ EventuallyConst φ (𝓝 p)) (hf : ¬ ∀ᶠ w in 𝓝[≠] φ p, DifferentiableAt ℂ f w) :
     residue (fun z ↦ f (φ z) * deriv φ z) p = 0 := by
@@ -253,13 +270,14 @@ private theorem residue_comp_mul_deriv_eq_zero {f φ : ℂ → ℂ} {p : ℂ} (h
   filter_upwards [h₁.deriv.continuousAt.eventually_ne h₂] with w hw
   exact (mul_div_cancel_right₀ _ hw).symm
 
-/-- **Change of variables for residues along a branched map.** If `φ` is analytic at `p`, then for
-every `f : ℂ → ℂ` the residue of `(f ∘ φ) · φ'` at `p` is the residue of `f` at `φ p` multiplied by
-the order `m` of vanishing of `φ − φ p` at `p`:
-`Res_p ((f ∘ φ) · φ') = m · Res_{φ p} f`.
-This includes the degenerate cases: if `φ` is constant near `p`, then `analyticOrderNatAt` takes the
-value `0` and both sides are `0`, and if `f` is not differentiable on any punctured neighbourhood of
-`φ p`, both sides are `0` as well. -/
+/-- *Change of variables for residues along a branched map.* If {lean}`φ` is analytic at {lean}`p`,
+then for every $`f : \mathbb{C} \to \mathbb{C}` the residue of $`(f \circ \varphi) \cdot \varphi'`
+at {lean}`p` is the residue of {lean}`f` at {lean}`φ p` multiplied by the order $`m` of vanishing of
+$`\varphi - \varphi p` at {lean}`p`:
+$`\operatorname{Res}_p ((f \circ \varphi) \cdot \varphi') = m \cdot \operatorname{Res}_{\varphi p} f`.
+This includes the degenerate cases: if {lean}`φ` is constant near {lean}`p`, then
+{name}`analyticOrderNatAt` takes the value $`0` and both sides are $`0`, and if {lean}`f` is not
+differentiable on any punctured neighbourhood of {lean}`φ p`, both sides are $`0` as well. -/
 theorem residue_comp_mul_deriv_eq_analyticOrderNatAt_mul {f φ : ℂ → ℂ} {p : ℂ}
     (hφ : AnalyticAt ℂ φ p) :
     residue (fun z ↦ f (φ z) * deriv φ z) p =
@@ -295,10 +313,12 @@ theorem residue_comp_mul_deriv_eq_analyticOrderNatAt_mul {f φ : ℂ → ℂ} {p
   rw [residue_of_not_eventually_differentiableAt hf, mul_zero]
   exact residue_comp_mul_deriv_eq_zero hφ hnc hf
 
-/-- **Change of variables for residues.** If `φ` is analytic at `p` with `φ'(p) ≠ 0`, then for
-every `f : ℂ → ℂ` the residue of `(f ∘ φ) · φ'` at `p` is the residue of `f` at `φ p`. Equivalently,
-the residue of the `1`-form `f(w) dw` at an isolated singularity is independent of the local
-coordinate. This is the case `m = 1` of `residue_comp_mul_deriv_eq_analyticOrderNatAt_mul`. -/
+/-- *Change of variables for residues.* If {lean}`φ` is analytic at {lean}`p` with
+$`\varphi'(p) \ne 0`, then for every $`f : \mathbb{C} \to \mathbb{C}` the residue of
+$`(f \circ \varphi) \cdot \varphi'` at {lean}`p` is the residue of {lean}`f` at {lean}`φ p`.
+Equivalently, the residue of the $`1`-form $`f(w)\,dw` at an isolated singularity is independent of
+the local coordinate. This is the case $`m = 1` of
+{name}`residue_comp_mul_deriv_eq_analyticOrderNatAt_mul`. -/
 theorem residue_comp_mul_deriv {f φ : ℂ → ℂ} {p : ℂ} (hφ : AnalyticAt ℂ φ p)
     (hφ' : deriv φ p ≠ 0) :
     residue (fun z ↦ f (φ z) * deriv φ z) p = residue f (φ p) := by
@@ -306,17 +326,17 @@ theorem residue_comp_mul_deriv {f φ : ℂ → ℂ} {p : ℂ} (hφ : AnalyticAt 
     hφ.analyticOrderAt_sub_eq_one_of_deriv_ne_zero hφ']
   simp
 
-/-- **Translation invariance of the residue.** The residue of `z ↦ f (z + c)` at `p` is the residue
-of `f` at `p + c`. -/
+/-- *Translation invariance of the residue.* The residue of $`z \mapsto f (z + c)` at {lean}`p` is
+the residue of {lean}`f` at $`p + c`. -/
 @[simp]
 theorem residue_comp_add_const (f : ℂ → ℂ) (c p : ℂ) :
     residue (fun z ↦ f (z + c)) p = residue f (p + c) := by
   simpa using residue_comp_mul_deriv (f := f) (φ := fun z ↦ z + c) (p := p) (by fun_prop)
     (by simp)
 
-/-- **Scaling of the residue under dilation.** The residue of `z ↦ f (c * z)` at `p` is `c⁻¹` times
-the residue of `f` at `c * p`. For `c = 0` both sides vanish: the left side is the residue of a
-constant function, and `0⁻¹ = 0`. -/
+/-- *Scaling of the residue under dilation.* The residue of {lean}`fun z ↦ f (c * z)` at {lean}`p`
+is $`c^{-1}` times the residue of {lean}`f` at $`c \cdot p`. For $`c = 0` both sides vanish: the
+left side is the residue of a constant function, and $`0^{-1} = 0`. -/
 @[simp]
 theorem residue_comp_const_mul (f : ℂ → ℂ) (c p : ℂ) :
     residue (fun z ↦ f (c * z)) p = c⁻¹ * residue f (c * p) := by

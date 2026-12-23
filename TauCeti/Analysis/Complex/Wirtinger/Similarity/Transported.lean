@@ -11,33 +11,40 @@ public import Mathlib.Analysis.Complex.Basic
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.Analysis.Calculus.FDeriv.RestrictScalars
 import Mathlib.Analysis.Complex.Conformal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A non-constant complex structure for the similarity principle
 
-For a family `Φ : ℂ → V ≃L[ℝ] V` of real-linear automorphisms of a complex normed space,
-`J = Φ i Φ⁻¹` is a complex structure with `J Φ = Φ i`, and with `C = -(∂_s Φ + J ∂_t Φ) Φ⁻¹`
-every `ξ = Φ σ` with `σ` holomorphic solves `∂_s ξ + J ∂_t ξ + C ξ = 0`. So the similarity
-principle for `∂_s ξ + J ∂_t ξ + C ξ = 0` must allow a non-constant `J`. For families `C¹` on an
-open set with continuous inverse there, `C` is continuous on that set, hence locally `Lᵖ`. The
-opposite normalization is excluded: if `J' Φ = -Φ i` at `z₀`, then `ξ w = Φ w ((w - z₀) v)`,
-`v ≠ 0`, fails `∂_s ξ + J' ∂_t ξ + C' ξ = 0` at `z₀` for every `C'`.
+For a family $`\Phi`, a map from $`\mathbb{C}` to the continuous real-linear equivalences
+$`V \to V`, of real-linear automorphisms of a complex normed space, $`J = \Phi i \Phi^{-1}` is a
+complex structure with $`J \Phi = \Phi i`, and with
+$`C = -(\partial_s \Phi + J \partial_t \Phi) \Phi^{-1}` every $`\xi = \Phi \sigma` with $`\sigma`
+holomorphic solves $`\partial_s \xi + J \partial_t \xi + C \xi = 0`. So the similarity principle for
+$`\partial_s \xi + J \partial_t \xi + C \xi = 0` must allow a non-constant $`J`. For families $`C^1`
+on an open set with continuous inverse there, $`C` is continuous on that set, hence locally $`L^p`.
+The opposite normalization is excluded: if $`J' \Phi = -\Phi i` at $`z_0`, then
+$`\xi w = \Phi w ((w - z_0) v)`, $`v \ne 0`, fails
+$`\partial_s \xi + J' \partial_t \xi + C' \xi = 0` at $`z_0` for every $`C'`.
 
 ## Main declarations
 
-* `TauCeti.transportedComplexStructure`: the complex structure `J = Φ i Φ⁻¹`.
-* `TauCeti.transportedCoeff`: the coefficient `C = -(∂_s Φ + J ∂_t Φ) Φ⁻¹`, for a field of
-  derivatives of `Φ`.
-* `TauCeti.add_transportedComplexStructure_add_transportedCoeff_eq_zero`: the pointwise identity
-  behind the transport, shared with the Sobolev version.
-* `TauCeti.fderiv_apply_add_transportedComplexStructure_add_eq_zero`: `Φ σ` solves the equation
-  for `J = Φ i Φ⁻¹`.
-* `TauCeti.fderiv_apply_smul_add_ne_zero`: the normalization `J' Φ = -Φ i` fails.
-* `TauCeti.memLpLoc_transportedCoeff`: the coefficient is locally `Lᵖ` for a `C¹` family.
+* {forward}`TauCeti.transportedComplexStructure`: the complex structure $`J = \Phi i \Phi^{-1}`.
+* {forward}`TauCeti.transportedCoeff`: the coefficient
+  $`C = -(\partial_s \Phi + J \partial_t \Phi) \Phi^{-1}`, for a field of derivatives of $`\Phi`.
+* {forward}`TauCeti.add_transportedComplexStructure_add_transportedCoeff_eq_zero`: the pointwise
+  identity behind the transport, shared with the Sobolev version.
+* {forward}`TauCeti.fderiv_apply_add_transportedComplexStructure_add_eq_zero`: $`\Phi \sigma` solves
+  the equation for $`J = \Phi i \Phi^{-1}`.
+* {forward}`TauCeti.fderiv_apply_smul_add_ne_zero`: the normalization $`J' \Phi = -\Phi i` fails.
+* {forward}`TauCeti.memLpLoc_transportedCoeff`: the coefficient is locally $`L^p` for a $`C^1`
+  family.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Section 2.3 (Theorem 2.3.5, the Carleman similarity principle).
 -/
 
@@ -49,36 +56,37 @@ namespace TauCeti
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
 
-/-- The complex structure `J = Φ i Φ⁻¹` transported from multiplication by `i` along
-real-linear automorphisms `Φ z`. -/
+/-- The complex structure $`J = \Phi i \Phi^{-1}` transported from multiplication by $`i` along
+real-linear automorphisms {lean}`Φ z`. -/
 def transportedComplexStructure (Φ : ℂ → V ≃L[ℝ] V) (z : ℂ) : V →L[ℝ] V :=
   (Φ z).conjContinuousAlgEquiv (I • ContinuousLinearMap.id ℝ V)
 
-/-- The coefficient `C = -(∂_s Φ + J ∂_t Φ) Φ⁻¹` that absorbs the derivative of `Φ`, for a field
-`DΦ` of derivatives of `Φ`, with `∂_s Φ = DΦ · 1` and `∂_t Φ = DΦ · I`. For `C¹` families
-`DΦ` is `fderiv`; for Sobolev families it is a weak derivative. -/
+/-- The coefficient $`C = -(\partial_s \Phi + J \partial_t \Phi) \Phi^{-1}` that absorbs the
+derivative of {lean}`Φ`, for a field {lean}`DΦ` of derivatives of {lean}`Φ`, with
+$`\partial_s \Phi = D\Phi \cdot 1` and $`\partial_t \Phi = D\Phi \cdot I`. For $`C^1` families
+{lean}`DΦ` is {name}`fderiv`; for Sobolev families it is a weak derivative. -/
 def transportedCoeff (Φ : ℂ → V ≃L[ℝ] V) (DΦ : ℂ → ℂ →L[ℝ] V →L[ℝ] V) (z : ℂ) : V →L[ℝ] V :=
   -((DΦ z 1 + transportedComplexStructure Φ z ∘L DΦ z I) ∘L ((Φ z).symm : V →L[ℝ] V))
 
 variable {Φ : ℂ → V ≃L[ℝ] V} {DΦ : ℂ → ℂ →L[ℝ] V →L[ℝ] V}
 
-/-- `J v = Φ (i Φ⁻¹ v)`. -/
+/-- $`J v = \Phi(i \Phi^{-1} v)`. -/
 theorem transportedComplexStructure_apply (z : ℂ) (v : V) :
     transportedComplexStructure Φ z v = Φ z (I • (Φ z).symm v) := (rfl)
 
-/-- `C v = -(∂_s Φ (Φ⁻¹ v) + J ∂_t Φ (Φ⁻¹ v))`. -/
+/-- $`C v = -(\partial_s \Phi(\Phi^{-1} v) + J \partial_t \Phi(\Phi^{-1} v))`. -/
 theorem transportedCoeff_apply (z : ℂ) (v : V) :
     transportedCoeff Φ DΦ z v =
       -(DΦ z 1 ((Φ z).symm v) + transportedComplexStructure Φ z (DΦ z I ((Φ z).symm v))) :=
   (rfl)
 
-/-- `J Φ = Φ i`. -/
+/-- $`J \Phi = \Phi i`. -/
 @[simp]
 theorem transportedComplexStructure_apply_apply (z : ℂ) (v : V) :
     transportedComplexStructure Φ z (Φ z v) = Φ z (I • v) := by
   rw [transportedComplexStructure_apply, ContinuousLinearEquiv.symm_apply_apply]
 
-/-- `J² = -1`. -/
+/-- $`J^2 = -1`. -/
 theorem transportedComplexStructure_comp_self (z : ℂ) :
     transportedComplexStructure Φ z ∘L transportedComplexStructure Φ z =
       -ContinuousLinearMap.id ℝ V := by
@@ -87,17 +95,19 @@ theorem transportedComplexStructure_comp_self (z : ℂ) :
   ext v
   simp [smul_smul]
 
-/-- For `Φ` and `Φ⁻¹` continuous on `U`, the structure `J = Φ i Φ⁻¹` is continuous on `U`. -/
+/-- For {lean}`Φ` and $`\Phi^{-1}` continuous on {lean}`U`, the structure $`J = \Phi i \Phi^{-1}` is
+continuous on {lean}`U`. -/
 theorem continuousOn_transportedComplexStructure {U : Set ℂ}
     (hΦ : ContinuousOn (fun w ↦ (Φ w : V →L[ℝ] V)) U)
     (hΨ : ContinuousOn (fun w ↦ ((Φ w).symm : V →L[ℝ] V)) U) :
     ContinuousOn (transportedComplexStructure Φ) U :=
   hΦ.clm_comp (continuousOn_const.clm_comp hΨ)
 
-/-- **The pointwise identity behind the transport.** For a value `σ z = v`, a complex-linear
-derivative `σ'` of `σ` (so `σ' I = I • σ' 1`) and the Leibniz derivative
-`D(Φ σ) = DΦ · σ + Φ σ'`, the expression `∂_s(Φ σ) + J ∂_t(Φ σ) + C (Φ σ)` vanishes, because
-`J Φ = Φ i`. -/
+/-- *The pointwise identity behind the transport.* For a value $`\sigma z = v`, a complex-linear
+derivative {lean}`σ'` of $`\sigma` (so {lean}`σ' I = I • σ' 1`) and the Leibniz derivative
+$`D(\Phi \sigma) = D\Phi \cdot \sigma + \Phi \sigma'`, the expression
+$`\partial_s(\Phi \sigma) + J \partial_t(\Phi \sigma) + C (\Phi \sigma)` vanishes, because
+$`J \Phi = \Phi i`. -/
 theorem add_transportedComplexStructure_add_transportedCoeff_eq_zero (z : ℂ) (v : V)
     {σ' : ℂ →L[ℝ] V} (hσ' : σ' I = I • σ' 1) :
     DΦ z 1 v + Φ z (σ' 1) + transportedComplexStructure Φ z (DΦ z I v + Φ z (σ' I)) +
@@ -106,8 +116,9 @@ theorem add_transportedComplexStructure_add_transportedCoeff_eq_zero (z : ℂ) (
     ContinuousLinearEquiv.symm_apply_apply, smul_smul, I_mul_I, neg_smul, one_smul, map_neg]
   abel
 
-/-- For `J = Φ i Φ⁻¹` and `C = -(∂_s Φ + J ∂_t Φ) Φ⁻¹`, every `ξ = Φ σ` with `σ` holomorphic
-solves `∂_s ξ + J ∂_t ξ + C ξ = 0`. -/
+/-- For $`J = \Phi i \Phi^{-1}` and $`C = -(\partial_s \Phi + J \partial_t \Phi) \Phi^{-1}`, every
+$`\xi = \Phi \sigma` with {lean}`σ` holomorphic solves
+$`\partial_s \xi + J \partial_t \xi + C \xi = 0`. -/
 theorem fderiv_apply_add_transportedComplexStructure_add_eq_zero {σ : ℂ → V} {z : ℂ}
     (hΦ : DifferentiableAt ℝ (fun w ↦ (Φ w : V →L[ℝ] V)) z) (hσ : DifferentiableAt ℂ σ z) :
     fderiv ℝ (fun w ↦ Φ w (σ w)) z 1 +
@@ -121,8 +132,9 @@ theorem fderiv_apply_add_transportedComplexStructure_add_eq_zero {σ : ℂ → V
       (DΦ := fderiv ℝ fun w ↦ (Φ w : V →L[ℝ] V)) z (σ z)
       (differentiableAt_complex_iff_differentiableAt_real.1 hσ).2
 
-/-- The normalization `Φ⁻¹ J' Φ = -i` is wrong: if `J' Φ = -Φ i` at `z₀` and `v ≠ 0`, then
-`ξ w = Φ w ((w - z₀) v)` fails `∂_s ξ + J' ∂_t ξ + C' ξ = 0` at its zero `z₀`, whatever `C'`. -/
+/-- The normalization $`\Phi^{-1} J' \Phi = -i` is wrong: if $`J' \Phi = -\Phi i` at {lean}`z₀` and
+$`v \ne 0`, then $`\xi w = \Phi w ((w - z_0) v)` fails
+$`\partial_s \xi + J' \partial_t \xi + C' \xi = 0` at its zero {lean}`z₀`, whatever {lean}`C'`. -/
 theorem fderiv_apply_smul_add_ne_zero {z₀ : ℂ}
     (hΦ : DifferentiableAt ℝ (fun w ↦ (Φ w : V →L[ℝ] V)) z₀) {J' C' : V →L[ℝ] V}
     (hJ' : ∀ v, J' (Φ z₀ v) = -Φ z₀ (I • v)) {v : V} (hv : v ≠ 0) :
@@ -140,8 +152,8 @@ theorem fderiv_apply_smul_add_ne_zero {z₀ : ℂ}
   rw [← two_smul ℝ]
   exact smul_ne_zero two_ne_zero ((Φ z₀).map_ne_zero_iff.mpr hv)
 
-/-- For a family `Φ` and its inverse continuous on `U` and a derivative field `DΦ` continuous on
-`U`, the coefficient `C` is continuous on `U`. -/
+/-- For a family {lean}`Φ` and its inverse continuous on {lean}`U` and a derivative field {lean}`DΦ`
+continuous on {lean}`U`, the coefficient $`C` is continuous on {lean}`U`. -/
 theorem continuousOn_transportedCoeff {U : Set ℂ}
     (hΦ : ContinuousOn (fun w ↦ (Φ w : V →L[ℝ] V)) U)
     (hΨ : ContinuousOn (fun w ↦ ((Φ w).symm : V →L[ℝ] V)) U) (hD : ContinuousOn DΦ U) :
@@ -149,8 +161,8 @@ theorem continuousOn_transportedCoeff {U : Set ℂ}
   (((hD.clm_apply continuousOn_const).add ((continuousOn_transportedComplexStructure hΦ hΨ).clm_comp
     (hD.clm_apply continuousOn_const))).clm_comp hΨ).neg
 
-/-- For a family `C¹` on an open set `U` with inverse continuous on `U`, the coefficient `C` for
-the derivative `fderiv` is locally `Lᵖ` on `U`. -/
+/-- For a family $`C^1` on an open set {lean}`U` with inverse continuous on {lean}`U`, the
+coefficient $`C` for the derivative {name}`fderiv` is locally $`L^p` on {lean}`U`. -/
 theorem memLpLoc_transportedCoeff {U : Set ℂ} (hU : IsOpen U)
     (hΦ : ContDiffOn ℝ 1 (fun w ↦ (Φ w : V →L[ℝ] V)) U)
     (hΨ : ContinuousOn (fun w ↦ ((Φ w).symm : V →L[ℝ] V)) U) (p : ENNReal) :

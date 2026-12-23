@@ -12,6 +12,8 @@ public import TauCeti.Analysis.Contour.WorkedExamples.HalfDisc.HalfResidue
 public import TauCeti.Analysis.Contour.WorkedExamples.HalfDisc.Dirichlet
 public import TauCeti.Analysis.Contour.WorkedExamples.HalfDisc.SineIntegral
 
+set_option doc.verso true
+
 /-!
 # The half-disc worked example
 

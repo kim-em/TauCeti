@@ -8,13 +8,18 @@ module
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import Mathlib.Analysis.SpecialFunctions.Complex.CircleMap
 import TauCeti.Analysis.Complex.BranchLogRoot
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Angle lifts of curves on a circle
 
-A `Cⁿ` curve `ℓ : ℝ → ℂ` with values in the circle of radius `r > 0` about `c` lifts to a `Cⁿ`
-angle, `ℓ t = circleMap c r (φ t)` (`TauCeti.Contour.exists_contDiff_eq_circleMap`): `φ` is a
-smooth phase of the unimodular map `(ℓ - c) / r`.
+A $`C^n` curve $`\mathcal{l} : \mathbb{R} \to \mathbb{C}` with values in the circle of radius
+$`r > 0` about $`c` lifts to a $`C^n` angle,
+$`\mathcal{l}(t) = \operatorname{circleMap}(c, r, \varphi(t))`
+({forward}`TauCeti.Contour.exists_contDiff_eq_circleMap`): $`\varphi` is a smooth phase of the
+unimodular map $`(\mathcal{l} - c) / r`.
 -/
 
 public section
@@ -27,8 +32,9 @@ namespace TauCeti.Contour
 
 variable {ℓ : ℝ → ℂ} {c : ℂ} {r : ℝ}
 
-/-- **An angle lift of a curve on a circle.** A `Cⁿ` curve with values in the circle of radius
-`r > 0` about `c` is `circleMap c r ∘ φ` for a `Cⁿ` angle `φ : ℝ → ℝ`. -/
+/-- *An angle lift of a curve on a circle.* A $`C^n` curve with values in the circle of radius
+$`r > 0` about {lean}`c` is {forward_lean}`circleMap c r ∘ φ` for a $`C^n` angle
+$`\varphi : \mathbb{R} \to \mathbb{R}`. -/
 theorem exists_contDiff_eq_circleMap {n : WithTop ℕ∞} (hℓ : ContDiff ℝ n ℓ) (hr : 0 < r)
     (hs : ∀ t, ℓ t ∈ Metric.sphere c r) :
     ∃ φ : ℝ → ℝ, ContDiff ℝ n φ ∧ ∀ t, ℓ t = circleMap c r (φ t) := by

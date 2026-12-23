@@ -10,48 +10,55 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 public import TauCeti.Analysis.Contour.Winding.Integrand
 import TauCeti.MeasureTheory.Function.AbsolutelyContinuous.Log
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Angular integrals in a branch of the argument
 
-For an absolutely continuous curve `γ : ℝ → ℂ` the real winding integrand
-`realWindingIntegrand (γ t) (deriv γ t)` is the angular speed of `γ` about the origin. When `γ`
-stays in the slit plane, the principal branch of the argument is continuous along `γ`, so the
-angular integral is the exact difference of the endpoint arguments, with no reduction modulo
-`2π`:
+For an absolutely continuous curve $`\gamma : \mathbb{R} \to \mathbb{C}` the real winding integrand
+$`\operatorname{realWindingIntegrand}(\gamma(t), \operatorname{deriv}(\gamma, t))` is the angular
+speed of $`\gamma` about the origin. When $`\gamma` stays in the slit plane, the principal branch of
+the argument is continuous along $`\gamma`, so the angular integral is the exact difference of the
+endpoint arguments, with no reduction modulo $`2\pi`:
 
-`∫ t in a..b, realWindingIntegrand (γ t) (deriv γ t) = arg (γ b) - arg (γ a)`.
+$`\int_a^b \operatorname{realWindingIntegrand}(\gamma(t), \operatorname{deriv}(\gamma, t))\,dt = \arg(\gamma(b)) - \arg(\gamma(a))`.
 
-Corners of `γ` are allowed. Rotating `γ` by a fixed complex number selects another branch, and
-applying the formula to the ratio of two curves compares their angular integrals.
+Corners of $`\gamma` are allowed. Rotating $`\gamma` by a fixed complex number selects another
+branch, and applying the formula to the ratio of two curves compares their angular integrals.
 
 ## Main results
 
-The general argument identities are in `AbsolutelyContinuousOnInterval`. The positive-real
-and upper-half-plane identities for continuously differentiable curves are in `Complex`.
+The general argument identities are in {name}`AbsolutelyContinuousOnInterval`. The positive-real
+and upper-half-plane identities for continuously differentiable curves are in {name}`Complex`.
 
-* `ContinuousOn.intervalIntegrable_realWindingIntegrand`: a continuous nonvanishing position
-  and an interval-integrable velocity have interval-integrable real winding integrand.
-* `integral_realWindingIntegrand_eq_arg_sub_arg`: the angular integral
-  of an absolutely continuous curve in the slit plane is the difference of the endpoint arguments.
-* `integral_realWindingIntegrand_eq_arg_mul_sub_arg_mul`: the same after a
-  rotation `c * γ` into the slit plane.
-* `integral_realWindingIntegrand_sub_integral_realWindingIntegrand_eq_arg_div_sub_arg_div`:
-  for two absolutely continuous curves whose
-  ratio stays in the slit plane, the difference of their angular integrals is the change of the
-  argument of the ratio.
+* {forward}`ContinuousOn.intervalIntegrable_realWindingIntegrand`: a continuous nonvanishing
+  position and an interval-integrable velocity have interval-integrable real winding integrand.
+* {forward (full := AbsolutelyContinuousOnInterval.integral_realWindingIntegrand_eq_arg_sub_arg)}`integral_realWindingIntegrand_eq_arg_sub_arg`:
+  the angular integral of an absolutely continuous curve in the slit plane is the difference of the
+  endpoint arguments.
+* {forward (full := AbsolutelyContinuousOnInterval.integral_realWindingIntegrand_eq_arg_mul_sub_arg_mul)}`integral_realWindingIntegrand_eq_arg_mul_sub_arg_mul`:
+  the same after a rotation $`c \cdot \gamma` into the slit plane.
+* {forward (full := AbsolutelyContinuousOnInterval.integral_realWindingIntegrand_sub_integral_realWindingIntegrand_eq_arg_div_sub_arg_div)}`integral_realWindingIntegrand_sub_integral_realWindingIntegrand_eq_arg_div_sub_arg_div`:
+  for two absolutely continuous curves whose ratio stays in the slit plane, the difference of their
+  angular integrals is the change of the argument of the ratio.
 
-* `Complex.integral_im_div_eq_zero_of_pos_real`: the integral of
-  `im (deriv γ t / γ t)` vanishes for a `C¹` curve on the positive real axis.
-* `Complex.integral_im_div_eq_arg_sub_arg_of_im_pos`: the same integral is the difference of
-  the endpoint arguments for a `C¹` curve in the open upper half-plane.
+* {forward}`Complex.integral_im_div_eq_zero_of_pos_real`: the integral of
+  $`im(\operatorname{deriv}(\gamma, t) / \gamma(t))` vanishes for a $`C^1` curve on the positive
+  real axis.
+* {forward}`Complex.integral_im_div_eq_arg_sub_arg_of_im_pos`: the same integral is the difference
+  of the endpoint arguments for a $`C^1` curve in the open upper half-plane.
 
-The general identities and integrability result apply to piecewise `C¹` curves via
-`TauCeti.IsPiecewiseC1On.absolutelyContinuousOnInterval` and its continuity and derivative
-integrability consequences. The identities `integral_realWindingIntegrand_eq_arg_sub_arg` and
-`integral_realWindingIntegrand_eq_arg_mul_sub_arg_mul` are exact, real-valued counterparts at
-basepoint `w = 0` of `AbsolutelyContinuousOnInterval.coe_two_pi_mul_re_windingNumber`, which
-identifies that quantity only as a `Real.Angle`.
+The general identities and integrability result apply to piecewise $`C^1` curves via
+{name (scope := "TauCeti.Analysis.Calculus.ContDiff.PiecewiseC1On.AbsolutelyContinuous")}`TauCeti.IsPiecewiseC1On.absolutelyContinuousOnInterval`
+and its continuity and derivative integrability consequences. The identities
+{forward (full := AbsolutelyContinuousOnInterval.integral_realWindingIntegrand_eq_arg_sub_arg)}`integral_realWindingIntegrand_eq_arg_sub_arg`
+and
+{forward (full := AbsolutelyContinuousOnInterval.integral_realWindingIntegrand_eq_arg_mul_sub_arg_mul)}`integral_realWindingIntegrand_eq_arg_mul_sub_arg_mul`
+are exact, real-valued counterparts at basepoint $`w = 0` of
+{name (scope := "TauCeti.Analysis.Contour.Winding.AbsolutelyContinuous.EndpointRatio")}`AbsolutelyContinuousOnInterval.coe_two_pi_mul_re_windingNumber`,
+which identifies that quantity only as a {name}`Real.Angle`.
 
 On a slit-plane arc of a unit tangent, these identities identify the increment of its real
 argument lift with its angular integral; the ratio formula compares such increments in two frames.
@@ -76,9 +83,9 @@ namespace AbsolutelyContinuousOnInterval
 
 variable {γ η : ℝ → ℂ} {a b : ℝ}
 
-/-- **Angular integrals of two curves with a slit-plane ratio.** For two absolutely continuous
-curves `γ` and `η` whose ratio `γ / η` stays in `Complex.slitPlane`, the difference of their angular
-integrals is the change of the principal argument of the ratio. -/
+/-- *Angular integrals of two curves with a slit-plane ratio.* For two absolutely continuous curves
+{lean}`γ` and {lean}`η` whose ratio $`\gamma / \eta` stays in {name}`Complex.slitPlane`, the
+difference of their angular integrals is the change of the principal argument of the ratio. -/
 theorem integral_realWindingIntegrand_sub_integral_realWindingIntegrand_eq_arg_div_sub_arg_div
     (hγ : AbsolutelyContinuousOnInterval γ a b) (hη : AbsolutelyContinuousOnInterval η a b)
     (hslit : ∀ t ∈ uIcc a b, γ t / η t ∈ slitPlane) :
@@ -96,8 +103,9 @@ theorem integral_realWindingIntegrand_sub_integral_realWindingIntegrand_eq_arg_d
   rw [← intervalIntegral_im hγint, ← intervalIntegral_im hηint] at him
   simpa only [RCLike.im_to_complex, realWindingIntegrand_def, div_eq_inv_mul, log_im] using him
 
-/-- **Angular integral in the slit plane.** The angular integral of an absolutely continuous curve
-staying in `Complex.slitPlane` is the difference of the principal arguments of its endpoints. -/
+/-- *Angular integral in the slit plane.* The angular integral of an absolutely continuous curve
+staying in {name}`Complex.slitPlane` is the difference of the principal arguments of its endpoints.
+-/
 theorem integral_realWindingIntegrand_eq_arg_sub_arg
     (hγ : AbsolutelyContinuousOnInterval γ a b) (hslit : ∀ t ∈ uIcc a b, γ t ∈ slitPlane) :
     ∫ t in a..b, realWindingIntegrand (γ t) (deriv γ t) = (γ b).arg - (γ a).arg := by
@@ -109,9 +117,9 @@ theorem integral_realWindingIntegrand_eq_arg_sub_arg
   rw [← intervalIntegral_im hint'] at him
   simpa only [RCLike.im_to_complex, realWindingIntegrand_def, div_eq_inv_mul] using him
 
-/-- **Angular integral after a rotation.** If a fixed multiple `c * γ` of an absolutely continuous
-curve stays in `Complex.slitPlane`, the angular integral of `γ` is the change of the principal
-argument of `c * γ`. -/
+/-- *Angular integral after a rotation.* If a fixed multiple $`c \cdot \gamma` of an absolutely
+continuous curve stays in {name}`Complex.slitPlane`, the angular integral of {lean}`γ` is the change
+of the principal argument of $`c \cdot \gamma`. -/
 theorem integral_realWindingIntegrand_eq_arg_mul_sub_arg_mul
     (hγ : AbsolutelyContinuousOnInterval γ a b) {c : ℂ}
     (hslit : ∀ t ∈ uIcc a b, c * γ t ∈ slitPlane) :

@@ -7,46 +7,54 @@ module
 
 public import TauCeti.Analysis.Convex.FenchelMoreau
 public import TauCeti.Analysis.Convex.InfimalConvolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Legendre transform in the Newton polygon convention
 
-The Legendre transform used for Newton polygons is `infLegendre P r = inf_x (P x + r x)` for
-`P : ℝ → EReal`, that is `-P⋆(-r)` for the Legendre–Fenchel conjugate `P⋆` of the multiplication
-pairing on `ℝ`. A source slope `r` is minus the geometric derivative, so the transform of a
-decreasing function is read at `r ≥ 0`. For a lower-semicontinuous `P` with convex epigraph that
-never takes the value `⊥`, the Fenchel–Moreau theorem recovers `P` as
-`P x = ⨆ r, (infLegendre P r - r x)`.
+The Legendre transform used for Newton polygons is
+$`\operatorname{infLegendre}(P, r) = \inf_x (P(x) + r x)` for
+{forward_lean (ns := TauCeti)}`(P : ℝ → EReal)`, that is $`-P^\star(-r)` for the Legendre–Fenchel
+conjugate $`P^\star` of the multiplication pairing on $`\mathbb{R}`. A source slope $`r` is minus
+the geometric derivative, so the transform of a decreasing function is read at $`r \ge 0`. For a
+lower-semicontinuous $`P` with convex epigraph that never takes the value {lean}`(⊥ : EReal)`, the
+Fenchel–Moreau theorem recovers $`P` as
+{forward_lean (ns := TauCeti)}`P x = ⨆ r : ℝ, (infLegendre P r - ((r * x : ℝ) : EReal))`.
 
-When neither `P` nor `Q` is identically `⊤`, the transform turns the infimal convolution
-`TauCeti.infConv P Q` into the sum of the transforms. This is how Newton polygons behave under
-multiplication: the Legendre transforms of the factors add, and the slopes of the product are
-those of the factors put together. The infimal convolution of two polygons need not be lower
-semicontinuous, and the function recovered from the summed transform is its closure, the greatest
-lower-semicontinuous convex minorant.
+When neither $`P` nor $`Q` is identically {lean}`(⊤ : EReal)`, the transform turns the infimal
+convolution {name}`TauCeti.infConv` of $`P` and $`Q` into the sum of the transforms. This is how
+Newton polygons behave under multiplication: the Legendre transforms of the factors add, and the
+slopes of the product are those of the factors put together. The infimal convolution of two polygons
+need not be lower semicontinuous, and the function recovered from the summed transform is its
+closure, the greatest lower-semicontinuous convex minorant.
 
 ## Main definitions
 
-* `TauCeti.infLegendre P r`: the transform `inf_x (P x + r x)` of `P : ℝ → EReal`.
+* {forward_lean}`TauCeti.infLegendre P r`: the transform $`\inf_x(P(x) + r(x))` of
+  {forward_lean (ns := TauCeti)}`(P : ℝ → EReal)`.
 
 ## Main results
 
-* `TauCeti.infLegendre_eq_neg_fenchelConjugate`: `infLegendre P r = -P⋆(-r)`.
-* `TauCeti.iSup_infLegendre_sub`: Legendre biduality for lower-semicontinuous `P` with convex
-  epigraph that never takes the value `⊥`.
-* `TauCeti.infLegendre_eq_bot_of_neg`: the transform of a decreasing function that is not
-  identically `⊤` is `⊥` at negative source slopes.
-* `TauCeti.isGreatest_of_infLegendre_eq`: a lower-semicontinuous convex function that never takes
-  the value `⊥` and has the same transform as `P` is the greatest such function below `P`.
-* `TauCeti.infLegendre_infConv`: the transform of an infimal convolution is the sum of the
-  transforms, when neither function is identically `⊤`.
-* `TauCeti.isGreatest_of_infLegendre_eq_add`: a lower-semicontinuous convex function that never
-  takes the value `⊥` and whose transform is the sum of the transforms of `P` and `Q` is the
-  closure of `infConv P Q`.
+* {forward}`TauCeti.infLegendre_eq_neg_fenchelConjugate`:
+  $`\operatorname{infLegendre}(P, r) = -P^\star(-r)`.
+* {forward}`TauCeti.iSup_infLegendre_sub`: Legendre biduality for lower-semicontinuous $`P` with
+  convex epigraph that never takes the value {lean}`(⊥ : EReal)`.
+* {forward}`TauCeti.infLegendre_eq_bot_of_neg`: the transform of a decreasing function that is not
+  identically {lean}`(⊤ : EReal)` is {lean}`(⊥ : EReal)` at negative source slopes.
+* {forward}`TauCeti.isGreatest_of_infLegendre_eq`: a lower-semicontinuous convex function that never
+  takes the value {lean}`(⊥ : EReal)` and has the same transform as $`P` is the greatest such
+  function below $`P`.
+* {forward}`TauCeti.infLegendre_infConv`: the transform of an infimal convolution is the sum of the
+  transforms, when neither function is identically {lean}`(⊤ : EReal)`.
+* {forward}`TauCeti.isGreatest_of_infLegendre_eq_add`: a lower-semicontinuous convex function that
+  never takes the value {lean}`(⊥ : EReal)` and whose transform is the sum of the transforms of $`P`
+  and $`Q` is the closure of $`\operatorname{infConv}(P, Q)`.
 
 ## References
 
-* L. Fargues and J.-M. Fontaine, *Courbes et fibrés vectoriels en théorie de Hodge `p`-adique*,
+* L. Fargues and J.-M. Fontaine, _Courbes et fibrés vectoriels en théorie de Hodge $`p`-adique_,
   Astérisque 406 (2018), Chapter 1, for the Legendre transform of Newton polygons
   (§§1.5.1–1.5.2 of the authors' copy of 16 April 2017).
 -/
@@ -57,26 +65,26 @@ namespace TauCeti
 
 variable {P : ℝ → EReal}
 
-/-- The Legendre transform `inf_x (P x + r x)` of `P : ℝ → EReal`, in the sign convention of
-Newton polygons: a source slope `r` is minus the geometric derivative. -/
+/-- The Legendre transform $`\inf_x(P(x) + r(x))` of {lean}`P : ℝ → EReal`, in the sign convention
+of Newton polygons: a source slope {lean}`r` is minus the geometric derivative. -/
 noncomputable def infLegendre (P : ℝ → EReal) (r : ℝ) : EReal :=
   ⨅ x : ℝ, P x + ((r * x : ℝ) : EReal)
 
 theorem infLegendre_def (P : ℝ → EReal) (r : ℝ) :
     infLegendre P r = ⨅ x : ℝ, P x + ((r * x : ℝ) : EReal) := (rfl)
 
-/-- The transform at `r` lies below `P x + r x` at every `x`. -/
+/-- The transform at {lean}`r` lies below {lean}`P x + ((r * x : ℝ) : EReal)` at every {lean}`x`. -/
 theorem infLegendre_le (P : ℝ → EReal) (r x : ℝ) :
     infLegendre P r ≤ P x + ((r * x : ℝ) : EReal) :=
   iInf_le _ x
 
-/-- A lower bound of the transform at `r` is a lower bound of `P x + r x` at every `x`. -/
+/-- A lower bound of the transform at {lean}`r` is a lower bound of $`P(x) + r x` at every $`x`. -/
 theorem le_infLegendre_iff {r : ℝ} {t : EReal} :
     t ≤ infLegendre P r ↔ ∀ x, t ≤ P x + ((r * x : ℝ) : EReal) :=
   le_iInf_iff
 
 /-- The transform is the negated Legendre–Fenchel conjugate for the multiplication pairing,
-read at `-r`. -/
+read at $`-r`. -/
 theorem infLegendre_eq_neg_fenchelConjugate (P : ℝ → EReal) (r : ℝ) :
     infLegendre P r = -fenchelConjugate (LinearMap.mul ℝ ℝ) P (-r) := by
   have key (x : ℝ) : -(((LinearMap.mul ℝ ℝ x (-r) : ℝ) : EReal) - P x) =
@@ -90,9 +98,11 @@ theorem infLegendre_eq_neg_fenchelConjugate (P : ℝ → EReal) (r : ℝ) :
   · rw [← key, EReal.neg_le_neg_iff]
     exact le_iSup (fun x => ((LinearMap.mul ℝ ℝ x (-r) : ℝ) : EReal) - P x) x
 
-/-- **Legendre biduality.** A lower-semicontinuous function `P : ℝ → EReal` with convex epigraph
-that never takes the value `⊥` is recovered from its transform. This is the Fenchel–Moreau
-theorem `fenchelConjugate_flip_fenchelConjugate_eq` for the multiplication pairing on `ℝ`. -/
+/-- *Legendre biduality.* A lower-semicontinuous function {lean}`P : ℝ → EReal` with convex epigraph
+that never takes the value {lean}`(⊥ : EReal)` is recovered from its transform. This is the
+Fenchel–Moreau theorem {name}`fenchelConjugate_flip_fenchelConjugate_eq` for the multiplication
+pairing on $`\mathbb{R}`.
+-/
 theorem iSup_infLegendre_sub (hP : Convex ℝ {p : ℝ × ℝ | P p.1 ≤ p.2})
     (hlsc : LowerSemicontinuous P) (hbot : ∀ x, P x ≠ ⊥) (x : ℝ) :
     ⨆ r : ℝ, (infLegendre P r - ((r * x : ℝ) : EReal)) = P x := by
@@ -103,8 +113,8 @@ theorem iSup_infLegendre_sub (hP : Convex ℝ {p : ℝ × ℝ | P p.1 ≤ p.2})
   refine iSup_congr fun r => ?_
   simp [infLegendre_eq_neg_fenchelConjugate, sub_eq_add_neg, add_comm, mul_comm]
 
-/-- The transform of a decreasing function that is not identically `⊤` is `⊥` at every negative
-source slope. -/
+/-- The transform of a decreasing function that is not identically {lean}`(⊤ : EReal)` is
+{lean}`(⊥ : EReal)` at every negative source slope. -/
 theorem infLegendre_eq_bot_of_neg (hP : Antitone P) {x₀ : ℝ} (hx₀ : P x₀ ≠ ⊤) {r : ℝ}
     (hr : r < 0) : infLegendre P r = ⊥ := by
   refine (EReal.eq_bot_iff_forall_lt _).2 fun t => ?_
@@ -126,12 +136,14 @@ theorem infLegendre_eq_bot_of_neg (hP : Antitone P) {x₀ : ℝ} (hx₀ : P x₀
 theorem monotone_infLegendre : Monotone infLegendre :=
   fun _ _ h _ => iInf_mono fun x => add_le_add (h x) le_rfl
 
-/-- The transform of a function that takes the value `⊥` somewhere is identically `⊥`. -/
+/-- The transform of a function that takes the value {lean}`(⊥ : EReal)` somewhere is identically
+{lean}`(⊥ : EReal)`. -/
 theorem infLegendre_eq_bot_of_eq_bot {x : ℝ} (hx : P x = ⊥) (r : ℝ) : infLegendre P r = ⊥ :=
   le_bot_iff.1 <| (infLegendre_le P r x).trans_eq (by rw [hx, EReal.bot_add])
 
-/-- **The closure from the transform.** A lower-semicontinuous function `R` with convex epigraph,
-never `⊥`, with the same transform as `P`, is the greatest such function lying below `P`. -/
+/-- *The closure from the transform.* A lower-semicontinuous function {lean}`R` with convex
+epigraph, never {lean}`(⊥ : EReal)`, with the same transform as {lean}`P`, is the greatest such
+function lying below {lean}`P`. -/
 theorem isGreatest_of_infLegendre_eq {R : ℝ → EReal} (hR : Convex ℝ {p : ℝ × ℝ | R p.1 ≤ p.2})
     (hlsc : LowerSemicontinuous R) (hbot : ∀ x, R x ≠ ⊥) (h : infLegendre R = infLegendre P) :
     IsGreatest {S : ℝ → EReal | Convex ℝ {p : ℝ × ℝ | S p.1 ≤ p.2} ∧ LowerSemicontinuous S ∧
@@ -142,9 +154,10 @@ theorem isGreatest_of_infLegendre_eq {R : ℝ → EReal} (hR : Convex ℝ {p : �
   · rw [← iSup_infLegendre_sub hS hSlsc hSbot x, ← iSup_infLegendre_sub hR hlsc hbot x, h]
     exact iSup_mono fun r => EReal.sub_le_sub (monotone_infLegendre hSP r) le_rfl
 
-/-- **The transform of an infimal convolution** is the sum of the transforms, provided neither
-function is identically `⊤`. Without this proviso it fails: for `P = ⊤` and `Q x = -x` the left
-side is `⊤` and the right side is `⊥` at `r = 0`. -/
+/-- *The transform of an infimal convolution* is the sum of the transforms, provided neither
+function is identically {lean}`(⊤ : EReal)`. Without this proviso it fails: for $`P = \top` and
+{lean}`∀ x : ℝ, Q x = ((-x : ℝ) : EReal)` the left side is {lean}`(⊤ : EReal)` and the right side is
+{lean}`(⊥ : EReal)` at $`r = 0`. -/
 theorem infLegendre_infConv {Q : ℝ → EReal} (hP : ∃ x, P x ≠ ⊤) (hQ : ∃ x, Q x ≠ ⊤) (r : ℝ) :
     infLegendre (infConv P Q) r = infLegendre P r + infLegendre Q r := by
   obtain ⟨x, hx⟩ := hP
@@ -163,9 +176,10 @@ theorem infLegendre_infConv {Q : ℝ → EReal} (hP : ∃ x, P x ≠ ⊤) (hQ : 
     EReal.neg_add (.inl (fenchelConjugate_ne_bot _ hx _)) (.inr (fenchelConjugate_ne_bot _ hy _)),
     sub_eq_add_neg, ← infLegendre_eq_neg_fenchelConjugate, ← infLegendre_eq_neg_fenchelConjugate]
 
-/-- **The closed infimal convolution.** If `P` and `Q` are not identically `⊤`, a
-lower-semicontinuous function `R` with convex epigraph, never `⊥`, whose transform is the sum of
-the transforms of `P` and `Q`, is the greatest such function below `infConv P Q`. -/
+/-- *The closed infimal convolution.* If {lean}`P` and {lean}`Q` are not identically
+{lean}`(⊤ : EReal)`, a lower-semicontinuous function {lean}`R` with convex epigraph, never
+{lean}`(⊥ : EReal)`, whose transform is the sum of the transforms of {lean}`P` and {lean}`Q`, is the
+greatest such function below {lean}`infConv P Q`. -/
 theorem isGreatest_of_infLegendre_eq_add {Q R : ℝ → EReal}
     (hR : Convex ℝ {p : ℝ × ℝ | R p.1 ≤ p.2}) (hlsc : LowerSemicontinuous R) (hbot : ∀ x, R x ≠ ⊥)
     (hP : ∃ x, P x ≠ ⊤) (hQ : ∃ x, Q x ≠ ⊤)

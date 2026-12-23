@@ -9,18 +9,21 @@ public import Mathlib.Analysis.Convex.Basic
 public import Mathlib.Topology.Algebra.ConstMulAction
 public import Mathlib.Topology.Algebra.Monoid.Defs
 public import TauCeti.Topology.Sets.OuterInnerLimit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convexity of inner and Kuratowski limits
 
-`TauCeti.convex_innerLimit` and `TauCeti.IsKuratowskiLimit.convex` show that eventual convexity
-passes to the inner and Kuratowski limits from `TauCeti.Topology.Sets.OuterInnerLimit` when
-addition and multiplication by fixed scalars are continuous. The Kuratowski result assumes
-a nontrivial index filter.
+{forward}`TauCeti.convex_innerLimit` and {forward}`TauCeti.IsKuratowskiLimit.convex` show that
+eventual convexity passes to the inner and Kuratowski limits from
+{module}`TauCeti.Topology.Sets.OuterInnerLimit` when addition and multiplication by fixed scalars
+are continuous. The Kuratowski result assumes a nontrivial index filter.
 
 ## References
 
-* R. T. Rockafellar and R. J.-B. Wets, *Variational Analysis*, Grundlehren 317, Springer, 1998,
+* R. T. Rockafellar and R. J.-B. Wets, _Variational Analysis_, Grundlehren 317, Springer, 1998,
   Proposition 4.15 (p. 119).
 -/
 

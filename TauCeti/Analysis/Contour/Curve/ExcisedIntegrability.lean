@@ -7,23 +7,27 @@ module
 
 public import TauCeti.Analysis.Contour.Curve.ExcisionMeasure
 public import Mathlib.Analysis.Calculus.FDeriv.Measurable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The excised integrand is integrable
 
-An `ε`-excision replaces the integrand by `0` wherever the curve comes within `ε` of one of
-finitely many centres. That is what makes the integrand integrable when the unexcised one is
-not: the singularities all sit at the centres, and the excision deletes a neighbourhood of each.
-This file records the resulting integrability, at a fixed `ε`.
+An $`\varepsilon`-excision replaces the integrand by $`0` wherever the curve comes within
+$`\varepsilon` of one of finitely many centres. That is what makes the integrand integrable when the
+unexcised one is not: the singularities all sit at the centres, and the excision deletes a
+neighbourhood of each. This file records the resulting integrability, at a fixed $`\varepsilon`.
 
-What survives the excision is `φ ∘ γ` times `deriv γ` on parameters at distance `≥ ε` from every
-centre. Over a bounded interval the curve's image there is compact, so a `φ` continuous on it is
-bounded; with `deriv γ` bounded the excised integrand is bounded, and it is measurable because
-`deriv` always is. Bounded and measurable on a bounded interval is integrable.
+What survives the excision is $`\varphi \circ \gamma` times $`\operatorname{deriv}(\gamma)` on
+parameters at distance $`\ge \varepsilon` from every centre. Over a bounded interval the curve's
+image there is compact, so a $`\varphi` continuous on it is bounded; with
+$`\operatorname{deriv}(\gamma)` bounded the excised integrand is bounded, and it is measurable
+because {name}`deriv` always is. Bounded and measurable on a bounded interval is integrable.
 
 ## Main results
 
-* `TauCeti.Contour.intervalIntegrable_excised_of_continuousOn`: the excised integrand is
+* {forward}`TauCeti.Contour.intervalIntegrable_excised_of_continuousOn`: the excised integrand is
   interval-integrable.
 -/
 
@@ -35,17 +39,18 @@ namespace TauCeti.Contour
 
 variable {γ : ℝ → ℂ} {φ : ℂ → ℂ} {S : Finset ℂ} {a b ε C : ℝ}
 
-/-- The parameters surviving the `ε`-excision. -/
+/-- The parameters surviving the {lean}`ε`-excision. -/
 private def survivingParams (γ : ℝ → ℂ) (S : Finset ℂ) (ε : ℝ) : Set ℝ :=
   {t | ∀ s ∈ S, ε < ‖γ t - s‖}
 
-/-- **The excised integrand is integrable.** Off the excision the curve stays at distance `> ε`
-from every centre, so over `[a, b]` its values lie in a compact set on which `φ` is continuous,
-hence bounded. The excised integrand is that bounded factor times `deriv γ`, so it is integrable
-whenever `deriv γ` is.
+/-- *The excised integrand is integrable.* Off the excision the curve stays at distance
+$`> \varepsilon` from every centre, so over $`[a, b]` its values lie in a compact set on which
+{lean}`φ` is continuous, hence bounded. The excised integrand is that bounded factor times
+{lean}`deriv γ`, so it is integrable whenever {lean}`deriv γ` is.
 
-`hφ` asks for continuity only on the *closed* condition `ε ≤ ‖z - s‖`, which is what makes the
-relevant set compact; the excision itself keeps the strict `ε < ‖γ t - s‖`. -/
+{lean}`hφ` asks for continuity only on the _closed_ condition $`\varepsilon \le \|z - s\|`, which is
+what makes the relevant set compact; the excision itself keeps the strict
+$`\varepsilon < \|\gamma t - s\|`. -/
 theorem intervalIntegrable_excised_of_continuousOn (hγc : ContinuousOn γ (uIcc a b))
     (hd : IntervalIntegrable (deriv γ) MeasureTheory.volume a b)
     (hφ : ContinuousOn φ (γ '' uIcc a b ∩ {z | ∀ s ∈ S, ε ≤ ‖z - s‖})) :

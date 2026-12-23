@@ -11,13 +11,16 @@ public import TauCeti.Topology.FilledHull
 import TauCeti.Analysis.Contour.Winding.UnboundedComponent
 import TauCeti.Analysis.Normed.Module.Ball
 import TauCeti.MeasureTheory.Function.MetricDerivative.ConstantSpeed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Winding numbers of absolutely continuous curves on unbounded components
 
 A closed absolutely continuous curve has winding number zero sufficiently far from its trace
-(`AbsolutelyContinuousOnInterval.windingNumber_eventually_zero_cocompact`, in
-`TauCeti/Analysis/Contour/Winding/Vanishing.lean`).
+({name}`AbsolutelyContinuousOnInterval.windingNumber_eventually_zero_cocompact`, in
+{module}`TauCeti.Analysis.Contour.Winding.Vanishing`).
 Local constancy then gives vanishing on every unbounded connected component of the complement, and
 hence outside the filled hull of the trace (both directly for closed AC curves and for the
 arclength parametrization of rectifiable closed curves). A ray from a point to infinity that misses
@@ -27,12 +30,12 @@ null-homologous there.
 
 ## Main results
 
-* `AbsolutelyContinuousOnInterval.windingNumber_eq_zero_of_unbounded_component` — the winding
-  number vanishes on every unbounded component of the complement of the trace.
-* `AbsolutelyContinuousOnInterval.windingNumber_eq_zero_of_ray` — it vanishes at a point joined to
-  infinity by a ray off the curve.
-* `AbsolutelyContinuousOnInterval.isNullHomologous_of_filledHull_subset` — a closed curve whose
-  filled hull lies in a set is null-homologous there.
+* {forward}`AbsolutelyContinuousOnInterval.windingNumber_eq_zero_of_unbounded_component` — the
+  winding number vanishes on every unbounded component of the complement of the trace.
+* {forward}`AbsolutelyContinuousOnInterval.windingNumber_eq_zero_of_ray` — it vanishes at a point
+  joined to infinity by a ray off the curve.
+* {forward}`AbsolutelyContinuousOnInterval.isNullHomologous_of_filledHull_subset` — a closed curve
+  whose filled hull lies in a set is null-homologous there.
 -/
 
 public section
@@ -52,19 +55,19 @@ theorem _root_.AbsolutelyContinuousOnInterval.windingNumber_eq_zero_of_unbounded
     hγ.intervalIntegrable_deriv_of_finiteDimensional
     (fun _ hw ↦ hγ.exists_int_windingNumber hclosed hw) hz
 
-/-- **The winding number of a closed absolutely continuous curve vanishes outside its filled
-hull.** -/
+/-- *The winding number of a closed absolutely continuous curve vanishes outside its filled
+hull.* -/
 theorem _root_.AbsolutelyContinuousOnInterval.windingNumber_eq_zero_of_notMem_filledHull
     {γ : ℝ → ℂ} {a b : ℝ} {z : ℂ} (hγ : AbsolutelyContinuousOnInterval γ a b)
     (hclosed : γ a = γ b) (hz : z ∉ filledHull (γ '' uIcc a b)) :
     windingNumber γ a b z = 0 :=
   hγ.windingNumber_eq_zero_of_unbounded_component hclosed (mt mem_filledHull_iff.mpr hz)
 
-/-- **Outside the filled hull of a continuous closed curve, the winding number of its natural
-parametrization vanishes.** Here `naturalParameterization γ (Icc a b) a` runs over
-`[0, (eVariationOn γ (Icc a b)).toReal]`. If `γ` has bounded variation and `a ≤ b`, this is the
-arclength parametrization; otherwise the parameter interval is `[0, 0]` and the winding number is
-`0`. -/
+/-- *Outside the filled hull of a continuous closed curve, the winding number of its natural
+parametrization vanishes.* Here {lean}`naturalParameterization γ (Icc a b) a` runs over
+{lean}`[0, (eVariationOn γ (Icc a b)).toReal]`. If {lean}`γ` has bounded variation and $`a \le b`,
+this is the arclength parametrization; otherwise the parameter interval is $`[0, 0]` and the winding
+number is $`0`. -/
 theorem _root_.ContinuousOn.windingNumber_naturalParameterization_eq_zero_of_notMem_filledHull
     {γ : ℝ → ℂ} {a b : ℝ} {z : ℂ}
     (hcont : ContinuousOn γ (Icc a b)) (hclosed : γ a = γ b)
@@ -89,12 +92,13 @@ theorem _root_.ContinuousOn.windingNumber_naturalParameterization_eq_zero_of_not
       hab).windingNumber_eq_zero_of_notMem_filledHull
     (hγ.naturalParameterization_zero_eq_naturalParameterization_toReal_eVariationOn hab hclosed) hz'
 
-/-- **The winding number vanishes at a point joined to infinity by a ray off the curve.** If the
-ray `c ↦ w + c · v` (`0 ≤ c`, `v ≠ 0`) misses the closed absolutely continuous curve, then `w`
-lies in an unbounded component of the complement and the winding number about `w` is zero.
+/-- *The winding number vanishes at a point joined to infinity by a ray off the curve.* If the ray
+$`c \mapsto w + c \cdot v` ($`0 \le c`, $`v \ne 0`) misses the closed absolutely continuous curve,
+then {lean}`w` lies in an unbounded component of the complement and the winding number about
+{lean}`w` is zero.
 
 This is a form callers can often discharge: exhibiting one escape ray is elementary, whereas
-`AbsolutelyContinuousOnInterval.windingNumber_eq_zero_of_unbounded_component` asks for the
+{name}`AbsolutelyContinuousOnInterval.windingNumber_eq_zero_of_unbounded_component` asks for the
 component itself. A point outside a disc containing the curve, or on the far side of a line the
 curve does not cross, has such a ray. Lying in the unbounded component is weaker: a point of it may
 be joined to infinity only by a bent path off the curve. -/
@@ -112,12 +116,13 @@ theorem _root_.AbsolutelyContinuousOnInterval.windingNumber_eq_zero_of_ray
   obtain ⟨c, hc, hcw⟩ := hbdd.exists_pos_add_smul_notMem w (norm_ne_zero_iff.2 hv)
   exact hcw (hsub ⟨c, hc.le, by rw [Complex.real_smul]⟩)
 
-/-- **A closed curve whose filled hull lies in a set is null-homologous there.** If the filled hull
-of the trace of a closed absolutely continuous curve lies in `U`, the curve has winding number zero
-about every point outside `U`. This holds for every closed absolutely continuous curve in a set `U`
-without holes, `filledHull U ⊆ U`, that is, every connected component of `ℂ \ U` is unbounded: by
-monotonicity the filled hull of the trace lies in `filledHull U`. For open `U`, that hypothesis is
-the plane form of the connectedness of the complement of `U` in the Riemann sphere. -/
+/-- *A closed curve whose filled hull lies in a set is null-homologous there.* If the filled hull of
+the trace of a closed absolutely continuous curve lies in {lean}`U`, the curve has winding number
+zero about every point outside {lean}`U`. This holds for every closed absolutely continuous curve in
+a set {lean}`U` without holes, {lean}`filledHull U ⊆ U`, that is, every connected component of
+{lean}`(Set.univ \ U : Set ℂ)` is unbounded: by monotonicity the filled hull of the trace lies in
+{lean}`filledHull U`. For open {lean}`U`, that hypothesis is the plane form of the connectedness of
+the complement of {lean}`U` in the Riemann sphere. -/
 theorem _root_.AbsolutelyContinuousOnInterval.isNullHomologous_of_filledHull_subset
     {γ : ℝ → ℂ} {a b : ℝ} {U : Set ℂ} (hγ : AbsolutelyContinuousOnInterval γ a b)
     (hclosed : γ a = γ b) (hU : filledHull (γ '' uIcc a b) ⊆ U) : IsNullHomologous γ a b U :=

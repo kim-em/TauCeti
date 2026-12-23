@@ -10,65 +10,82 @@ public import Mathlib.Analysis.Meromorphic.NormalForm
 public import TauCeti.Analysis.Meromorphic.Divisor
 import Mathlib.Algebra.FiniteSupport.Basic
 import TauCeti.Analysis.Complex.ValueDistribution.LogCounting.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The disc-local Nevanlinna pole-counting function
 
-Mathlib's `ValueDistribution.logCounting f ⊤` defines the logarithmic pole-counting function via
-`(MeromorphicOn.divisor f Set.univ)⁻.logCounting`, which evaluates to zero unless `f` is globally
-meromorphic on the entire field (`Meromorphic f`). Functions meromorphic only on an open disc such
-as `ball (0 : ℂ) 1`—for instance universal covering maps or functions with accumulating poles or
-natural boundaries on `sphere 0 1`—are meromorphic on every compact subdisc `closedBall 0 r`
-(`r < 1`) without admitting a global meromorphic extension.
+Mathlib's {name}`ValueDistribution.logCounting` applied to $`f` and $`\top` defines the logarithmic
+pole-counting function via {name}`Function.locallyFinsuppWithin.logCounting` of the negative part of
+{name}`MeromorphicOn.divisor` of $`f` on {name}`Set.univ`, which evaluates to zero unless $`f` is
+globally meromorphic on the entire field ({name}`Meromorphic` $`f`). Functions meromorphic only on
+an open disc such as $`\operatorname{ball}(0 : \mathbb{C}, 1)`—for instance universal covering maps
+or functions with accumulating poles or natural boundaries on $`\operatorname{sphere}(0, 1)`—are
+meromorphic on every compact subdisc $`\operatorname{closedBall}(0, r)` ($`r < 1`) without admitting
+a global meromorphic extension.
 
-This file defines `TauCeti.discCounting f r` directly from the compact-subdisc pole divisor
-`(MeromorphicOn.divisor f (closedBall 0 r))⁻`:
-`discCounting f r = (∑ᶠ z, D_r(z) * log (r * ‖z‖⁻¹)) + D_r(0) * log r`,
-where `D_r = (MeromorphicOn.divisor f (closedBall 0 r))⁻`. Because `Real.log 0 = 0`, the `finsum`
-summand at `z = 0` vanishes and the separate `D_r(0) * log r` term restores the pole weight at the
-origin, while poles on the boundary circle `sphere 0 r` (`r > 0`) contribute `log (r * r⁻¹) = 0`.
+This file defines {forward}`TauCeti.discCounting` $`f` $`r` directly from the compact-subdisc pole
+divisor {forward_lean}`(MeromorphicOn.divisor (f : ℂ → ℂ) (Metric.closedBall 0 r))⁻`:
+$`\operatorname{discCounting}(f, r) = \left(\sum^{\mathrm{f}}_{z} D_r(z) \cdot \log(r \cdot \|z\|^{-1})\right) + D_r(0) \cdot \log r`,
+where $`D_r` is
+{forward_lean}`(MeromorphicOn.divisor (f : ℂ → ℂ) (Metric.closedBall 0 r))⁻`. Because
+{lean}`Real.log 0 = 0`, the {name}`finsum` summand at $`z = 0` vanishes and the separate
+$`D_r(0) \cdot \log r` term restores the pole weight at the origin, while poles on the boundary
+circle $`\operatorname{sphere}(0, r)` ($`r > 0`) contribute $`\log (r \cdot r^{-1}) = 0`.
 
 ## Main definitions and results
 
-* `TauCeti.discCounting`: the disc-local Nevanlinna pole-counting function.
-* `MeromorphicOn.discCounting_eq_finsum_divisor_ball_add`: `discCounting f r` depends only on the
-  open-ball pole divisor `(MeromorphicOn.divisor f (ball 0 r))⁻`; boundary poles on `sphere 0 r`
-  have weight zero.
-* `Meromorphic.discCounting_eq_logCounting_top`: for globally meromorphic `f` and `0 ≤ r`,
-  `discCounting f r = ValueDistribution.logCounting f ⊤ r`.
-* `TauCeti.discCounting_congr_negPart_divisor`,
-  `MeromorphicOn.discCounting_congr_negPart_divisor_ball`, `Filter.EventuallyEq.discCounting_eq`,
-  and `MeromorphicOn.discCounting_congr_codiscreteWithin`: local congruence from pole-divisor,
+* {forward}`TauCeti.discCounting`: the disc-local Nevanlinna pole-counting function.
+* {forward}`MeromorphicOn.discCounting_eq_finsum_divisor_ball_add`:
+  $`\operatorname{discCounting}(f, r)` depends only on the open-ball pole divisor
+  {forward_lean}`(MeromorphicOn.divisor (f : ℂ → ℂ) (Metric.ball 0 r))⁻`; boundary poles on
+  $`\operatorname{sphere}(0, r)` have weight zero.
+* {forward}`Meromorphic.discCounting_eq_logCounting_top`: for globally meromorphic $`f` and
+  $`0 \le r`,
+  {forward_lean (ns := TauCeti)}`discCounting (f : ℂ → ℂ) r = ValueDistribution.logCounting f ⊤ r`.
+* {forward}`TauCeti.discCounting_congr_negPart_divisor`,
+  {forward}`MeromorphicOn.discCounting_congr_negPart_divisor_ball`,
+  {forward}`Filter.EventuallyEq.discCounting_eq`, and
+  {forward}`MeromorphicOn.discCounting_congr_codiscreteWithin`: local congruence from pole-divisor,
   germ, or codiscrete agreement.
-* `MeromorphicOn.discCounting_pow`, `AnalyticOnNhd.discCounting_add_right`, and
-  `AnalyticOnNhd.discCounting_add_left`: power scaling
-  `discCounting (f ^ n) r = n * discCounting f r` and invariance under adding an analytic function.
-* `MeromorphicOn.discCounting_mono`, `MeromorphicOn.discCounting_monotoneOn_Ioc`, and
-  `MeromorphicOn.discCounting_monotoneOn_Ioo`: radial monotonicity of `discCounting f`.
-* `TauCeti.discCounting_nonneg_of_meromorphicOrderAt_nonneg`: nonnegativity `0 ≤ discCounting f r`
-  whenever `0 ≤ meromorphicOrderAt f 0` (including infinite order `⊤`).
-* `TauCeti.discCounting_eq_zero_of_meromorphicOrderAt_nonneg`, `AnalyticOnNhd.discCounting_eq_zero`,
-  `DifferentiableOn.discCounting_eq_zero`,
-  `MeromorphicOn.discCounting_eq_zero_iff_meromorphicOrderAt_nonneg`,
-  `MeromorphicOn.discCounting_eq_zero_iff_exists_analyticAt`,
-  `MeromorphicOn.discCounting_eq_zero_iff_analyticOnNhd_of_continuousAt`, and
-  `MeromorphicNFOn.discCounting_eq_zero_iff_analyticOnNhd`: vanishing criteria for `discCounting`.
-* `MeromorphicOn.circleAverage_log_norm_eq_discCounting_inv_sub_add`: the disc-local Jensen
-  identity `circleAverage (log ‖f ·‖) 0 r = discCounting f⁻¹ r - discCounting f r + log ‖c(f, 0)‖`.
+* {forward}`MeromorphicOn.discCounting_pow`, {forward}`AnalyticOnNhd.discCounting_add_right`, and
+  {forward}`AnalyticOnNhd.discCounting_add_left`: power scaling
+  $`\operatorname{discCounting}(f^n, r) = n \cdot \operatorname{discCounting}(f, r)` and invariance
+  under adding an analytic function.
+* {forward}`MeromorphicOn.discCounting_mono`, {forward}`MeromorphicOn.discCounting_monotoneOn_Ioc`,
+  and {forward}`MeromorphicOn.discCounting_monotoneOn_Ioo`: radial monotonicity of
+  $`\operatorname{discCounting}(f)`.
+* {forward}`TauCeti.discCounting_nonneg_of_meromorphicOrderAt_nonneg`: nonnegativity
+  $`0 \le \operatorname{discCounting}(f, r)` whenever
+  $`0 \le \operatorname{meromorphicOrderAt}(f, 0)` (including infinite order
+  {lean}`(⊤ : WithTop ℤ)`).
+* {forward}`TauCeti.discCounting_eq_zero_of_meromorphicOrderAt_nonneg`,
+  {forward}`AnalyticOnNhd.discCounting_eq_zero`, {forward}`DifferentiableOn.discCounting_eq_zero`,
+  {forward}`MeromorphicOn.discCounting_eq_zero_iff_meromorphicOrderAt_nonneg`,
+  {forward}`MeromorphicOn.discCounting_eq_zero_iff_exists_analyticAt`,
+  {forward}`MeromorphicOn.discCounting_eq_zero_iff_analyticOnNhd_of_continuousAt`, and
+  {forward}`MeromorphicNFOn.discCounting_eq_zero_iff_analyticOnNhd`: vanishing criteria for
+  {forward (full := TauCeti.discCounting)}`discCounting`.
+* {forward}`MeromorphicOn.circleAverage_log_norm_eq_discCounting_inv_sub_add`: the disc-local Jensen
+  identity
+  $`\operatorname{circleAverage}(\log\|f(\cdot)\|, 0, r) = \operatorname{discCounting}(f^{-1}, r) - \operatorname{discCounting}(f, r) + \log\|c(f, 0)\|`.
 
 ## Implementation notes
 
-The definition of `TauCeti.discCounting` and its comparison and monotonicity properties mirror
-`Function.locallyFinsuppWithin.logCounting` and `ValueDistribution.logCounting` in
-`Mathlib.Analysis.Complex.ValueDistribution.LogCounting.Basic` by Stefan Kebekus, replacing the
-whole-space divisor `MeromorphicOn.divisor f Set.univ` with the compact-subdisc divisor
-`MeromorphicOn.divisor f (closedBall 0 r)`.
+The definition of {forward}`TauCeti.discCounting` and its comparison and monotonicity properties
+mirror {name}`Function.locallyFinsuppWithin.logCounting` and {name}`ValueDistribution.logCounting`
+in {module}`Mathlib.Analysis.Complex.ValueDistribution.LogCounting.Basic` by Stefan Kebekus,
+replacing the whole-space divisor {forward_lean}`MeromorphicOn.divisor (f : ℂ → ℂ) Set.univ` with
+the compact-subdisc divisor
+{forward_lean}`MeromorphicOn.divisor (f : ℂ → ℂ) (Metric.closedBall 0 r)`.
 
 ## References
 
-* F. Calegari, V. Dimitrov, Y. Tang, *The unbounded denominators conjecture*, J. Amer. Math. Soc.
-  **38** (2025), 627–702, §6.1.1 and Lemma 6.1.2.
-* S. Lang, *Introduction to Complex Hyperbolic Spaces*, Springer, 1987, §VI.1.
+* F. Calegari, V. Dimitrov, Y. Tang, _The unbounded denominators conjecture_, J. Amer. Math. Soc.
+  *38* (2025), 627–702, §6.1.1 and Lemma 6.1.2.
+* S. Lang, _Introduction to Complex Hyperbolic Spaces_, Springer, 1987, §VI.1.
 -/
 
 public section
@@ -82,11 +99,12 @@ variable {𝕜 E : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] 
 
 namespace TauCeti
 
-/-- The disc-local Nevanlinna pole-counting function on `closedBall 0 r`:
-`(∑ᶠ z, D_r(z) * log (r * ‖z‖⁻¹)) + D_r(0) * log r`, where
-`D_r = (MeromorphicOn.divisor f (closedBall 0 r))⁻` is the pole divisor of `f` on `closedBall 0 r`.
-Totalization of `Real.log` at `0` makes the `z = 0` summand in `∑ᶠ` vanish, and the explicit centre
-term restores the pole multiplicity at `0` weighted by `log r`. -/
+/-- The disc-local Nevanlinna pole-counting function on {lean}`closedBall 0 r`:
+$`\left(\sum^{\mathrm{f}}_{z} D_r(z) \cdot \log(r \cdot \|z\|^{-1})\right) + D_r(0) \cdot \log r`,
+where $`D_r` = {lean}`(MeromorphicOn.divisor f (closedBall 0 r))⁻` is the pole divisor of
+{lean}`f` on {lean}`closedBall 0 r`. Totalization of {name}`Real.log` at $`0` makes the $`z = 0`
+summand in $`\sum^{\mathrm{f}}` vanish, and the explicit centre term restores the pole multiplicity
+at $`0` weighted by {lean}`log r`. -/
 noncomputable def discCounting (f : 𝕜 → E) (r : ℝ) : ℝ :=
   (∑ᶠ z, (((MeromorphicOn.divisor f (closedBall 0 r))⁻ z : ℤ) : ℝ) * Real.log (r * ‖z‖⁻¹)) +
     (((MeromorphicOn.divisor f (closedBall 0 r))⁻ 0 : ℤ) : ℝ) * Real.log r
@@ -97,8 +115,8 @@ theorem discCounting_def (f : 𝕜 → E) (r : ℝ) :
         (((MeromorphicOn.divisor f (closedBall 0 r))⁻ 0 : ℤ) : ℝ) * Real.log r := by
   rfl
 
-/-- Unfolding `discCounting` in terms of `max 0 (-MeromorphicOn.divisor f (closedBall 0 r) z)` plus
-the origin pole term. -/
+/-- Unfolding {name}`discCounting` in terms of
+{lean}`fun z ↦ max 0 (-MeromorphicOn.divisor f (closedBall 0 r) z)` plus the origin pole term. -/
 theorem discCounting_eq_finsum_max_add (f : 𝕜 → E) (r : ℝ) :
     discCounting f r =
       (∑ᶠ z, ((max 0 (-MeromorphicOn.divisor f (closedBall 0 r) z) : ℤ) : ℝ) *
@@ -107,8 +125,8 @@ theorem discCounting_eq_finsum_max_add (f : 𝕜 → E) (r : ℝ) :
   rw [discCounting_def]
   simp_rw [Function.locallyFinsuppWithin.negPart_apply, negPart_def, sup_comm]
 
-/-- If `f` is not meromorphic on `closedBall 0 r`, its local divisor and `discCounting f r` vanish
-by totalization. -/
+/-- If {lean}`f` is not meromorphic on {lean}`closedBall 0 r`, its local divisor and
+{lean}`discCounting f r` vanish by totalization. -/
 theorem discCounting_of_not_meromorphicOn {f : 𝕜 → E} {r : ℝ}
     (hf : ¬MeromorphicOn f (closedBall 0 r)) :
     discCounting f r = 0 := by
@@ -121,8 +139,8 @@ theorem discCounting_of_not_meromorphicOn {f : 𝕜 → E} {r : ℝ}
 theorem discCounting_eval_zero (f : 𝕜 → E) : discCounting f 0 = 0 := by
   simp [discCounting_def]
 
-/-- For nonpositive radii `r ≤ 0`, `discCounting f r = 0` (`closedBall 0 r` is empty for `r < 0`,
-and `Real.log 0 = 0` at `r = 0`). -/
+/-- For nonpositive radii $`r \le 0`, {lean}`discCounting f r = 0` ({lean}`closedBall 0 r` is empty
+for $`r < 0`, and {lean}`Real.log 0 = 0` at $`r = 0`). -/
 theorem discCounting_of_nonpos (f : 𝕜 → E) {r : ℝ} (hr : r ≤ 0) : discCounting f r = 0 := by
   rcases hr.lt_or_eq with hlt | rfl
   · have hd : MeromorphicOn.divisor f (closedBall 0 r) = 0 := by
@@ -140,7 +158,7 @@ theorem discCounting_const (c : E) : discCounting (fun _ : 𝕜 ↦ c) = 0 := by
 theorem discCounting_const_zero : discCounting (0 : 𝕜 → E) = 0 :=
   discCounting_const 0
 
-/-- Negating a function leaves `discCounting` unchanged. -/
+/-- Negating a function leaves {name}`discCounting` unchanged. -/
 @[to_fun (attr := simp) discCounting_fun_neg]
 theorem discCounting_neg (f : 𝕜 → E) :
     discCounting (-f) = discCounting f := by
@@ -159,22 +177,23 @@ theorem discCounting_fun_const_mul {f : 𝕜 → 𝕜} {s : 𝕜} (hs : s ≠ 0)
   simp_rw [← smul_eq_mul]
   exact discCounting_fun_const_smul hs
 
-/-- Functions with equal pole divisors on `closedBall 0 r` have equal `discCounting` at radius
-`r`. -/
+/-- Functions with equal pole divisors on {lean}`closedBall 0 r` have equal {name}`discCounting` at
+radius {lean}`r`. -/
 theorem discCounting_congr_negPart_divisor {f g : 𝕜 → E} {r : ℝ}
     (h : (MeromorphicOn.divisor f (closedBall 0 r))⁻ =
       (MeromorphicOn.divisor g (closedBall 0 r))⁻) :
     discCounting f r = discCounting g r := by
   simp only [discCounting_def, h]
 
-/-- Functions with identical punctured germs at every point of `closedBall 0 r` have equal
-`discCounting` at radius `r`. No meromorphicity or global extension hypothesis is required. -/
+/-- Functions with identical punctured germs at every point of {lean}`closedBall 0 r` have equal
+{name}`discCounting` at radius {lean}`r`. No meromorphicity or global extension hypothesis is
+required. -/
 theorem discCounting_congr_nhdsNE {f g : 𝕜 → E} {r : ℝ}
     (hfg : ∀ z ∈ closedBall 0 r, f =ᶠ[𝓝[≠] z] g) :
     discCounting f r = discCounting g r :=
   discCounting_congr_negPart_divisor (by rw [MeromorphicOn.divisor_congr_nhdsNE hfg])
 
-/-- For `1 ≤ r`, `discCounting f r` is nonnegative without any centre or meromorphicity
+/-- For $`1 \le r`, {lean}`discCounting f r` is nonnegative without any centre or meromorphicity
 hypothesis. -/
 theorem discCounting_nonneg_of_one_le {r : ℝ} (hr : 1 ≤ r) (f : 𝕜 → E) :
     0 ≤ discCounting f r := by
@@ -185,8 +204,9 @@ theorem discCounting_nonneg_of_one_le {r : ℝ} (hr : 1 ≤ r) (f : 𝕜 → E) 
     (mul_nonneg (Int.cast_nonneg (negPart_nonneg _)) (Real.log_nonneg hr))
 
 /-- Pole-counting positivity at a regular centre (Calegari–Dimitrov–Tang, Lemma 6.1.2): if the
-meromorphic germ of `f` at `0` has no pole (`0 ≤ meromorphicOrderAt f 0`, including infinite order
-`⊤`), then `0 ≤ discCounting f r` for every `r : ℝ`. The centre value `f 0` itself is immaterial. -/
+meromorphic germ of {lean}`f` at $`0` has no pole ({lean}`0 ≤ meromorphicOrderAt f 0`, including
+infinite order {lean}`(⊤ : WithTop ℤ)`), then {lean}`0 ≤ discCounting f r` for every
+$`r : \mathbb{R}`. The centre value {lean}`f 0` itself is immaterial. -/
 theorem discCounting_nonneg_of_meromorphicOrderAt_nonneg {f : 𝕜 → E}
     (h0 : 0 ≤ meromorphicOrderAt f 0) (r : ℝ) :
     0 ≤ discCounting f r := by
@@ -203,8 +223,8 @@ theorem discCounting_nonneg_of_meromorphicOrderAt_nonneg {f : 𝕜 → E}
     (Function.locallyFinsuppWithin.mul_log_nonneg_of_subset_closedBall Subset.rfl
       (negPart_nonneg _))
 
-/-- At `f = (·⁻¹)`, the single simple pole at the origin gives `discCounting (·⁻¹) r = log r` for
-all `0 < r`. -/
+/-- At $`f = (\cdot)^{-1}`, the single simple pole at the origin gives
+{lean}`discCounting (·⁻¹ : 𝕜 → 𝕜) r = log r` for all $`0 < r`. -/
 @[to_fun (attr := simp) discCounting_fun_inv_id]
 theorem discCounting_inv_id {r : ℝ} (hr : 0 < r) :
     discCounting ((fun z : 𝕜 ↦ z)⁻¹) r = Real.log r := by
@@ -234,23 +254,23 @@ end TauCeti
 
 open TauCeti
 
-/-- Functions equal on a neighbourhood of `closedBall 0 r` have equal `discCounting` at radius `r`.
-No global extension or meromorphicity hypothesis is required. -/
+/-- Functions equal on a neighbourhood of {lean}`closedBall 0 r` have equal {name}`discCounting` at
+radius {lean}`r`. No global extension or meromorphicity hypothesis is required. -/
 theorem Filter.EventuallyEq.discCounting_eq {f g : 𝕜 → E} {r : ℝ}
     (hfg : f =ᶠ[𝓝ˢ (closedBall 0 r)] g) :
     discCounting f r = discCounting g r := by
   simp only [discCounting_def, hfg.divisor_eq]
 
-/-- Adding a function analytic on `closedBall 0 r` on the right leaves `discCounting` unchanged
-(with no meromorphicity hypothesis on `f`). -/
+/-- Adding a function analytic on {lean}`closedBall 0 r` on the right leaves {name}`discCounting`
+unchanged (with no meromorphicity hypothesis on {lean}`f`). -/
 @[to_fun AnalyticOnNhd.discCounting_fun_add_right]
 theorem AnalyticOnNhd.discCounting_add_right {f g : 𝕜 → E} {r : ℝ}
     (hg : AnalyticOnNhd 𝕜 g (closedBall 0 r)) :
     discCounting (f + g) r = discCounting f r :=
   discCounting_congr_negPart_divisor (hg.negPart_divisor_add_right f)
 
-/-- Adding a function analytic on `closedBall 0 r` on the left leaves `discCounting` unchanged
-(with no meromorphicity hypothesis on `g`). -/
+/-- Adding a function analytic on {lean}`closedBall 0 r` on the left leaves {name}`discCounting`
+unchanged (with no meromorphicity hypothesis on {lean}`g`). -/
 @[to_fun AnalyticOnNhd.discCounting_fun_add_left]
 theorem AnalyticOnNhd.discCounting_add_left {f g : 𝕜 → E} {r : ℝ}
     (hf : AnalyticOnNhd 𝕜 f (closedBall 0 r)) :
@@ -288,10 +308,10 @@ namespace MeromorphicOn
 
 variable {f g : 𝕜 → E} {r R : ℝ}
 
-/-- Open-ball support formula for `discCounting`: when `f` is meromorphic on `closedBall 0 r`,
-poles on the boundary circle `sphere 0 r` (`r > 0`) satisfy `log (r * ‖z‖⁻¹) = log 1 = 0` (and for
-`r ≤ 0` both sides vanish), so `discCounting f r` depends only on
-`(MeromorphicOn.divisor f (ball 0 r))⁻`. -/
+/-- Open-ball support formula for {name}`discCounting`: when {lean}`f` is meromorphic on
+{lean}`closedBall 0 r`, poles on the boundary circle {lean}`sphere 0 r` ($`r > 0`) satisfy
+$`\log(r \cdot \|z\|^{-1}) = \log 1 = 0` (and for $`r \le 0` both sides vanish), so
+{lean}`discCounting f r` depends only on {lean}`(MeromorphicOn.divisor f (ball 0 r))⁻`. -/
 theorem discCounting_eq_finsum_divisor_ball_add (hf : MeromorphicOn f (closedBall 0 r)) :
     discCounting f r =
       (∑ᶠ z, (((divisor f (ball 0 r))⁻ z : ℤ) : ℝ) * Real.log (r * ‖z‖⁻¹)) +
@@ -320,25 +340,27 @@ theorem discCounting_eq_finsum_divisor_ball_add (hf : MeromorphicOn f (closedBal
   · rw [Function.locallyFinsuppWithin.negPart_apply, Function.locallyFinsuppWithin.negPart_apply,
       hf.divisor_apply (mem_closedBall_self hr.le), hball.divisor_apply (mem_ball_self hr)]
 
-/-- Functions meromorphic on `closedBall 0 r` with equal open-ball pole divisors
-`(divisor · (ball 0 r))⁻` have equal `discCounting` at radius `r`. -/
+/-- Functions meromorphic on {lean}`closedBall 0 r` with equal open-ball pole divisors
+$`(\operatorname{divisor}(\cdot, \operatorname{ball}(0, r)))^{-}` have equal {name}`discCounting` at
+radius {lean}`r`. -/
 theorem discCounting_congr_negPart_divisor_ball (hf : MeromorphicOn f (closedBall 0 r))
     (hg : MeromorphicOn g (closedBall 0 r))
     (h : (divisor f (ball 0 r))⁻ = (divisor g (ball 0 r))⁻) :
     discCounting f r = discCounting g r := by
   rw [hf.discCounting_eq_finsum_divisor_ball_add, hg.discCounting_eq_finsum_divisor_ball_add, h]
 
-/-- If `f` and `g` are meromorphic on `closedBall 0 r` and agree away from a discrete subset of
-`ball 0 r`, then `discCounting f r = discCounting g r`. -/
+/-- If {lean}`f` and {lean}`g` are meromorphic on {lean}`closedBall 0 r` and agree away from a
+discrete subset of {lean}`ball 0 r`, then {lean}`discCounting f r = discCounting g r`. -/
 theorem discCounting_congr_codiscreteWithin (hf : MeromorphicOn f (closedBall 0 r))
     (hg : MeromorphicOn g (closedBall 0 r)) (hfg : f =ᶠ[codiscreteWithin (ball 0 r)] g) :
     discCounting f r = discCounting g r :=
   hf.discCounting_congr_negPart_divisor_ball hg
     (by rw [divisor_congr_codiscreteWithin hfg isOpen_ball])
 
-/-- Explicit open-punctured-disc order sum for `discCounting`: for `0 < r` and `f` meromorphic on
-`closedBall 0 r`,
-`discCounting f r = ∑ᶠ_{0 < ‖z‖ < r} ord⁻_z(f) * log (r / ‖z‖) + ord⁻_0(f) * log r`. -/
+/-- Explicit open-punctured-disc order sum for {name}`discCounting`: for $`0 < r` and {lean}`f`
+meromorphic on {lean}`closedBall 0 r`,
+$`\operatorname{discCounting}(f, r) = \sum^{\mathrm{f}}_{0 < \|z\| < r} \operatorname{ord}^{-}_z(f) \cdot \log(r / \|z\|) + \operatorname{ord}^{-}_0(f) \cdot \log r`.
+-/
 theorem discCounting_eq_finsum_ball_sdiff_singleton_add (hf : MeromorphicOn f (closedBall 0 r))
     (hr : 0 < r) :
     discCounting f r =
@@ -360,11 +382,12 @@ theorem discCounting_eq_finsum_ball_sdiff_singleton_add (hf : MeromorphicOn f (c
 
 end MeromorphicOn
 
-/-- If every point of the open disc `ball 0 r` has nonnegative meromorphic order (including infinite
-order `⊤`), then `discCounting f r = 0`. No closed-ball meromorphicity or `0 < r` hypothesis is
-required: if `f` fails to be meromorphic on `closedBall 0 r`, `discCounting f r` vanishes by
-totalization, while if `f` is meromorphic on `closedBall 0 r`, boundary poles on `sphere 0 r` have
-zero logarithmic weight. -/
+/-- If every point of the open disc {lean}`ball 0 r` has nonnegative meromorphic order (including
+infinite order {lean}`(⊤ : WithTop ℤ)`), then {lean}`discCounting f r = 0`. No closed-ball
+meromorphicity or $`0 < r` hypothesis is required: if {lean}`f` fails to be meromorphic on
+{lean}`closedBall 0 r`, {lean}`discCounting f r` vanishes by totalization, while if {lean}`f` is
+meromorphic on {lean}`closedBall 0 r`, boundary poles on {lean}`sphere 0 r` have zero logarithmic
+weight. -/
 theorem TauCeti.discCounting_eq_zero_of_meromorphicOrderAt_nonneg {f : 𝕜 → E} {r : ℝ}
     (h : ∀ z ∈ ball 0 r, 0 ≤ meromorphicOrderAt f z) :
     discCounting f r = 0 := by
@@ -380,8 +403,8 @@ theorem TauCeti.discCounting_eq_zero_of_meromorphicOrderAt_nonneg {f : 𝕜 → 
   rw [hf.discCounting_eq_finsum_divisor_ball_add, hneg]
   simp
 
-/-- If `f` is analytic on the open disc `ball 0 r`, then `discCounting f r = 0` (even if `f` has
-singularities on `sphere 0 r`). -/
+/-- If {lean}`f` is analytic on the open disc {lean}`ball 0 r`, then {lean}`discCounting f r = 0`
+(even if {lean}`f` has singularities on {lean}`sphere 0 r`). -/
 theorem AnalyticOnNhd.discCounting_eq_zero {f : 𝕜 → E} {r : ℝ}
     (hf : AnalyticOnNhd 𝕜 f (ball 0 r)) :
     discCounting f r = 0 :=
@@ -404,8 +427,9 @@ namespace MeromorphicOn
 
 variable {f g : 𝕜 → E} {r R : ℝ}
 
-/-- Power scaling of the local pole count: for `f : 𝕜 → 𝕜` meromorphic on `closedBall 0 r` and
-`n : ℕ`, `discCounting (f ^ n) r = n * discCounting f r`. -/
+/-- Power scaling of the local pole count: for $`f : \mathbb{k} \to \mathbb{k}` meromorphic on
+{lean}`closedBall 0 r` and $`n : \mathbb{N}`, {lean}`discCounting (f ^ n) r = n * discCounting f r`.
+-/
 @[to_fun discCounting_fun_pow]
 theorem discCounting_pow {f : 𝕜 → 𝕜} (hf : MeromorphicOn f (closedBall 0 r)) (n : ℕ) :
     discCounting (f ^ n) r = n * discCounting f r := by
@@ -413,8 +437,9 @@ theorem discCounting_pow {f : 𝕜 → 𝕜} (hf : MeromorphicOn f (closedBall 0
     Function.locallyFinsuppWithin.nsmul_negPart, mul_add, mul_finsum]
   simp [mul_assoc]
 
-/-- Radial monotonicity of `discCounting`: for `0 < r₁ ≤ r₂` and `f` meromorphic on
-`closedBall 0 r₂` over a proper normed field, `discCounting f r₁ ≤ discCounting f r₂`. -/
+/-- Radial monotonicity of {name}`discCounting`: for $`0 < r_1 \le r_2` and {lean}`f` meromorphic on
+{lean}`closedBall 0 r₂` over a proper normed field, {lean}`discCounting f r₁ ≤ discCounting f r₂`.
+-/
 theorem discCounting_mono [ProperSpace 𝕜] {r₁ r₂ : ℝ} (hf : MeromorphicOn f (closedBall 0 r₂))
     (hr₁ : 0 < r₁) (hr₁₂ : r₁ ≤ r₂) :
     discCounting f r₁ ≤ discCounting f r₂ := by
@@ -441,22 +466,24 @@ theorem discCounting_mono [ProperSpace 𝕜] {r₁ r₂ : ℝ} (hf : Meromorphic
     exact mul_le_mul_of_nonneg_left (Real.log_le_log hr₁ hr₁₂)
       (Int.cast_nonneg (negPart_nonneg _))
 
-/-- If `f` is meromorphic on `closedBall 0 R`, then `discCounting f` is monotone on `Ioc 0 R`. -/
+/-- If {lean}`f` is meromorphic on {lean}`closedBall 0 R`, then {lean}`discCounting f` is monotone
+on {lean}`Ioc 0 R`. -/
 theorem discCounting_monotoneOn_Ioc [ProperSpace 𝕜] (hf : MeromorphicOn f (closedBall 0 R)) :
     MonotoneOn (discCounting f) (Ioc 0 R) :=
   fun _ hr₁ _ hr₂ hr₁₂ ↦
     (hf.mono_set (closedBall_subset_closedBall hr₂.2)).discCounting_mono hr₁.1 hr₁₂
 
-/-- If `f` is meromorphic on `ball 0 R`, then `discCounting f` is monotone on `Ioo 0 R`. -/
+/-- If {lean}`f` is meromorphic on {lean}`ball 0 R`, then {lean}`discCounting f` is monotone on
+{lean}`Ioo 0 R`. -/
 theorem discCounting_monotoneOn_Ioo [ProperSpace 𝕜] (hf : MeromorphicOn f (ball 0 R)) :
     MonotoneOn (discCounting f) (Ioo 0 R) :=
   fun _ hr₁ _ hr₂ hr₁₂ ↦
     (hf.mono_set (closedBall_subset_ball hr₂.2)).discCounting_mono hr₁.1 hr₁₂
 
-/-- Vanishing of the local pole count (Calegari–Dimitrov–Tang, Lemma 6.1.2): for `f` meromorphic on
-`closedBall 0 r` with `0 ≤ meromorphicOrderAt f 0`, `discCounting f r = 0` iff every point of the
-open disc `ball 0 r` has nonnegative meromorphic order. Poles on `sphere 0 r` are permitted and
-carry zero weight. -/
+/-- Vanishing of the local pole count (Calegari–Dimitrov–Tang, Lemma 6.1.2): for {lean}`f`
+meromorphic on {lean}`closedBall 0 r` with {lean}`0 ≤ meromorphicOrderAt f 0`,
+{lean}`discCounting f r = 0` iff every point of the open disc {lean}`ball 0 r` has nonnegative
+meromorphic order. Poles on {lean}`sphere 0 r` are permitted and carry zero weight. -/
 theorem discCounting_eq_zero_iff_meromorphicOrderAt_nonneg [ProperSpace 𝕜]
     (hf : MeromorphicOn f (closedBall 0 r)) (h0 : 0 ≤ meromorphicOrderAt f 0) :
     discCounting f r = 0 ↔ ∀ z ∈ ball 0 r, 0 ≤ meromorphicOrderAt f z := by
@@ -484,9 +511,9 @@ theorem discCounting_eq_zero_iff_meromorphicOrderAt_nonneg [ProperSpace 𝕜]
       ((hD_fin.fun_comp Int.cast_zero).fun_mul_left _)).ne' hcnt
   exact (hf.negPart_divisor_apply_eq_zero_iff (ball_subset_closedBall hz)).1 hDz
 
-/-- Removable-germ vanishing criterion: under `MeromorphicOn f (closedBall 0 r)` and
-`0 ≤ meromorphicOrderAt f 0`, `discCounting f r = 0` iff every punctured germ of `f` on `ball 0 r`
-admits an analytic extension across the puncture. -/
+/-- Removable-germ vanishing criterion: under {lean}`MeromorphicOn f (closedBall 0 r)` and
+{lean}`0 ≤ meromorphicOrderAt f 0`, {lean}`discCounting f r = 0` iff every punctured germ of
+{lean}`f` on {lean}`ball 0 r` admits an analytic extension across the puncture. -/
 theorem discCounting_eq_zero_iff_exists_analyticAt [ProperSpace 𝕜]
     (hf : MeromorphicOn f (closedBall 0 r)) (h0 : 0 ≤ meromorphicOrderAt f 0) :
     discCounting f r = 0 ↔
@@ -494,11 +521,13 @@ theorem discCounting_eq_zero_iff_exists_analyticAt [ProperSpace 𝕜]
   rw [hf.discCounting_eq_zero_iff_meromorphicOrderAt_nonneg h0]
   exact forall₂_congr fun z hz ↦ (hf z (ball_subset_closedBall hz)).meromorphicOrderAt_nonneg_iff
 
-/-- Pointwise analyticity criterion on `ball 0 r` when removable singularities have been filled in:
-under `MeromorphicOn f (closedBall 0 r)` and `0 ≤ meromorphicOrderAt f 0`, if `f` is continuous at
-every point of `ball 0 r` where `0 ≤ meromorphicOrderAt f z` (note that assuming
-`ContinuousOn f (ball 0 r)` into the normed space `E` outright would already exclude poles by
-`MeromorphicAt.analyticAt`), then `discCounting f r = 0 ↔ AnalyticOnNhd 𝕜 f (ball 0 r)`. -/
+/-- Pointwise analyticity criterion on {lean}`ball 0 r` when removable singularities have been
+filled in: under {lean}`MeromorphicOn f (closedBall 0 r)` and {lean}`0 ≤ meromorphicOrderAt f 0`, if
+{lean}`f` is continuous at every point of {lean}`ball 0 r` where
+$`0 \le \operatorname{meromorphicOrderAt}(f, z)` (note that assuming
+{lean}`ContinuousOn f (ball 0 r)` into the normed space {lean}`E` outright would already exclude
+poles by {name}`MeromorphicAt.analyticAt`), then
+{lean}`discCounting f r = 0 ↔ AnalyticOnNhd 𝕜 f (ball 0 r)`. -/
 theorem discCounting_eq_zero_iff_analyticOnNhd_of_continuousAt [ProperSpace 𝕜]
     (hf : MeromorphicOn f (closedBall 0 r)) (h0 : 0 ≤ meromorphicOrderAt f 0)
     (hrem : ∀ z ∈ ball 0 r, 0 ≤ meromorphicOrderAt f z → ContinuousAt f z) :
@@ -509,9 +538,10 @@ theorem discCounting_eq_zero_iff_analyticOnNhd_of_continuousAt [ProperSpace 𝕜
 
 end MeromorphicOn
 
-/-- For a function in meromorphic normal form on `ball 0 r` (so poles take value `0` and removable
-singularities match their analytic extensions) that is meromorphic on `closedBall 0 r` with
-`0 ≤ meromorphicOrderAt f 0`, `discCounting f r = 0 ↔ AnalyticOnNhd 𝕜 f (ball 0 r)`. -/
+/-- For a function in meromorphic normal form on {lean}`ball 0 r` (so poles take value $`0` and
+removable singularities match their analytic extensions) that is meromorphic on
+{lean}`closedBall 0 r` with {lean}`0 ≤ meromorphicOrderAt f 0`,
+{lean}`discCounting f r = 0 ↔ AnalyticOnNhd 𝕜 f (ball 0 r)`. -/
 theorem MeromorphicNFOn.discCounting_eq_zero_iff_analyticOnNhd [ProperSpace 𝕜] {f : 𝕜 → E} {r : ℝ}
     (hnf : MeromorphicNFOn f (ball 0 r)) (hf : MeromorphicOn f (closedBall 0 r))
     (h0 : 0 ≤ meromorphicOrderAt f 0) :
@@ -519,8 +549,8 @@ theorem MeromorphicNFOn.discCounting_eq_zero_iff_analyticOnNhd [ProperSpace 𝕜
   rw [hf.discCounting_eq_zero_iff_meromorphicOrderAt_nonneg h0]
   exact forall₂_congr fun z hz ↦ (hnf hz).meromorphicOrderAt_nonneg_iff_analyticAt
 
-/-- For globally meromorphic `f` over a proper normed field and `0 ≤ r`, `discCounting f r` agrees
-with `ValueDistribution.logCounting f ⊤ r`. -/
+/-- For globally meromorphic {lean}`f` over a proper normed field and $`0 \le r`,
+{lean}`discCounting f r` agrees with {lean}`ValueDistribution.logCounting f ⊤ r`. -/
 theorem Meromorphic.discCounting_eq_logCounting_top [ProperSpace 𝕜] {f : 𝕜 → E} (hf : Meromorphic f)
     {r : ℝ} (hr : 0 ≤ r) :
     discCounting f r = ValueDistribution.logCounting f ⊤ r := by
@@ -548,17 +578,18 @@ section Complex
 
 open TauCeti
 
-/-- Over `ℂ` (`[CompleteSpace E]`), if `f` is holomorphic on `ball 0 r`, then
-`discCounting f r = 0`. -/
+/-- Over $`\mathbb{C}` ({lean}`[CompleteSpace E]`), if {lean}`f` is holomorphic on {lean}`ball 0 r`,
+then {lean}`discCounting f r = 0`. -/
 theorem DifferentiableOn.discCounting_eq_zero {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E] {f : ℂ → E} {r : ℝ}
     (hf : DifferentiableOn ℂ f (ball 0 r)) :
     discCounting f r = 0 :=
   ((Complex.analyticOnNhd_iff_differentiableOn isOpen_ball).2 hf).discCounting_eq_zero
 
-/-- Over `ℂ`, for a function in meromorphic normal form on `ball 0 r` (`[CompleteSpace E]`) that is
-meromorphic on `closedBall 0 r` with `0 ≤ meromorphicOrderAt f 0`,
-`discCounting f r = 0 ↔ DifferentiableOn ℂ f (ball 0 r)`. -/
+/-- Over $`\mathbb{C}`, for a function in meromorphic normal form on {lean}`ball 0 r`
+({lean}`[CompleteSpace E]`) that is meromorphic on {lean}`closedBall 0 r` with
+{lean}`0 ≤ meromorphicOrderAt f 0`, {lean}`discCounting f r = 0 ↔ DifferentiableOn ℂ f (ball 0 r)`.
+-/
 theorem MeromorphicNFOn.discCounting_eq_zero_iff_differentiableOn {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E] {f : ℂ → E} {r : ℝ}
     (hnf : MeromorphicNFOn f (ball 0 r)) (hf : MeromorphicOn f (closedBall 0 r))
@@ -567,12 +598,12 @@ theorem MeromorphicNFOn.discCounting_eq_zero_iff_differentiableOn {E : Type*}
   rw [hnf.discCounting_eq_zero_iff_analyticOnNhd hf h0,
     Complex.analyticOnNhd_iff_differentiableOn isOpen_ball]
 
-/-- **Disc-local Jensen identity** (Calegari–Dimitrov–Tang, §6.1, eq. (6.1.4)): for `f : ℂ → ℂ`
-meromorphic on `closedBall 0 r` and `0 < r`,
-`circleAverage (log ‖f ·‖) 0 r = discCounting f⁻¹ r - discCounting f r + log ‖c(f, 0)‖`,
-where `c(f, 0) = meromorphicTrailingCoeffAt f 0` is the leading Laurent coefficient at `0`. Note
-that when `meromorphicOrderAt f 0 = ⊤` (`f = 0` away from a discrete set), all four terms vanish by
-totalization (`Real.log 0 = 0`). -/
+/-- *Disc-local Jensen identity* (Calegari–Dimitrov–Tang, §6.1, eq. (6.1.4)): for
+$`f : \mathbb{C} \to \mathbb{C}` meromorphic on {lean}`closedBall 0 r` and $`0 < r`,
+$`\operatorname{circleAverage}(\log\|f(\cdot)\|, 0, r) = \operatorname{discCounting}(f^{-1}, r) - \operatorname{discCounting}(f, r) + \log\|c(f, 0)\|`,
+where $`c(f, 0) = \operatorname{meromorphicTrailingCoeffAt}(f, 0)` is the leading Laurent
+coefficient at $`0`. Note that when {lean}`meromorphicOrderAt f 0 = ⊤` ($`f = 0` away from a
+discrete set), all four terms vanish by totalization ({lean}`Real.log 0 = 0`). -/
 @[to_fun MeromorphicOn.circleAverage_log_norm_eq_discCounting_fun_inv_sub_add]
 theorem MeromorphicOn.circleAverage_log_norm_eq_discCounting_inv_sub_add
     {f : ℂ → ℂ} {r : ℝ} (hf : MeromorphicOn f (closedBall 0 r)) (hr : 0 < r) :

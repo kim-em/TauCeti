@@ -8,64 +8,74 @@ module
 public import TauCeti.Analysis.Convex.MongeAmpere.Section
 import TauCeti.Analysis.Convex.Segment
 import TauCeti.MeasureTheory.Measure.Smul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The engulfing property of sections of Monge–Ampère solutions
 
-Let `E` be a real inner product space of finite dimension `n` with an additive Haar measure
-`μ`, and let `u` be convex on an open set `Ω` with `λ μ ≤ MA_u ≤ Λ μ` on `Ω`, where `MA_u` is the
-Aleksandrov Monge–Ampère measure of `u` and `0 < λ`. Write
-`S(x, h) = {y ∈ Ω | u y < u x + ℓ (y - x) + h}` for the section of `u` at `x` with a supporting
-slope `ℓ` and height `h`. This file proves Caffarelli's **engulfing property**: there is a
-constant `C`, depending only on `E` and `μ`, such that whenever `S(x, 2h)` is bounded with closure
-inside `Ω`, every `y ∈ S(x, h)` and every supporting slope `m` of `u` at `y` satisfy
+Let $`E` be a real inner product space of finite dimension $`n` with an additive Haar measure
+$`\mu`, and let $`u` be convex on an open set $`\Omega` with
+$`\lambda \mu \le \operatorname{MA}_u \le \Lambda \mu` on $`\Omega`, where $`\operatorname{MA}_u` is
+the Aleksandrov Monge–Ampère measure of $`u` and $`0 < \lambda`. Write
+$`S(x, h) = \{y \in \Omega \mid u(y) < u(x) + \ell(y - x) + h\}` for the section of $`u` at $`x`
+with a supporting slope $`\mathcal{l}` and height $`h`. This file proves Caffarelli's *engulfing
+property*: there is a constant $`C`, depending only on $`E` and $`\mu`, such that whenever
+$`S(x, 2h)` is bounded with closure inside $`\Omega`, every $`y \in S(x, h)` and every supporting
+slope $`m` of $`u` at $`y` satisfy
 
-  `S(x, h) ⊆ S(y, θ h)` with `θ = 1 + C Λ / λ`,
+  $`S(x, h) \subseteq S(y, \theta h)` with $`\theta = 1 + C \Lambda / \lambda`,
 
-where `S(y, θ h)` is taken with the slope `m`. So every section centred at a point of `S(x, h)`,
-of height `θ h`, swallows `S(x, h)`. Together with the volume estimates for
-sections (`TauCeti.exists_mul_measure_convexSection_sq_le_mul_ofReal_pow`), this is the property
-that lets sections play the role of balls in Caffarelli's interior regularity theory.
+where $`S(y, \theta h)` is taken with the slope $`m`. So every section centred at a point of
+$`S(x, h)`, of height $`\theta h`, swallows $`S(x, h)`. Together with the volume estimates for
+sections ({name}`TauCeti.exists_mul_measure_convexSection_sq_le_mul_ofReal_pow`), this is the
+property that lets sections play the role of balls in Caffarelli's interior regularity theory.
 
 The engulfing property rests on an affine invariant interior estimate
-(`TauCeti.exists_add_smul_sub_mem_of_mongeAmpereMeasure_le`). Let `v` be convex on a bounded open
-set `G`, continuous on its closure, vanishing on its frontier and bounded below by `-k`, with
-`λ μ ≤ MA_v` on `G` and `MA_v(G) ≤ Λ μ(G)`. If `v y ≤ -h` and `z ∈ G`, then `G` contains the
-points `y + t (y - z)` for every `t ≥ 0` with `C Λ kⁿ t < λ hⁿ`: a point where `v` is deep is
-uniformly far from the boundary of `G`, measured along chords. The lower bound is only needed on a
-homothetic copy `w + τ (G - w)`, `0 < τ ≤ 1`, at the cost of replacing `λ` by `λ τ ^ (2 n)`
-(`TauCeti.exists_mul_pow_mul_measure_sq_le_mul_ofReal_pow`). In a position normalized by an
-affine equivalence (`TauCeti.exists_affineEquiv_ball_subset_image_subset_ball`), the point
-`y` is within `2 t` of the boundary if `y + t (y - z)` leaves `G`
-(`TauCeti.infDist_image_compl_le_of_add_smul_sub_notMem`). The depth bound
-(`TauCeti.exists_ofReal_neg_pow_le_mul_ofReal_mul_measure_mul_mongeAmpereMeasure`) then bounds
-`hⁿ` by `t` times the volume and the Monge–Ampère mass, and the volume estimate bounds their
-product in terms of `kⁿ`.
+({forward}`TauCeti.exists_add_smul_sub_mem_of_mongeAmpereMeasure_le`). Let $`v` be convex on a
+bounded open set $`G`, continuous on its closure, vanishing on its frontier and bounded below by
+$`-k`, with $`\lambda \mu \le \operatorname{MA}_v` on $`G` and
+$`\operatorname{MA}_v(G) \le \Lambda \mu(G)`. If $`v y \le -h` and $`z \in G`, then $`G` contains
+the points $`y + t(y - z)` for every $`t \ge 0` with $`C \Lambda k^n t < \lambda h^n`: a point where
+$`v` is deep is uniformly far from the boundary of $`G`, measured along chords. The lower bound is
+only needed on a homothetic copy $`w + \tau (G - w)`, $`0 < \tau \le 1`, at the cost of replacing
+$`\lambda` by $`\lambda \tau^{2 n}`
+({name}`TauCeti.exists_mul_pow_mul_measure_sq_le_mul_ofReal_pow`). In a position normalized by an
+affine equivalence
+({name (scope := "TauCeti.Analysis.Convex.AffineNormalization")}`TauCeti.exists_affineEquiv_ball_subset_image_subset_ball`),
+the point $`y` is within $`2 t` of the boundary if $`y + t(y - z)` leaves $`G`
+({forward}`TauCeti.infDist_image_compl_le_of_add_smul_sub_notMem`). The depth bound
+({name}`TauCeti.exists_ofReal_neg_pow_le_mul_ofReal_mul_measure_mul_mongeAmpereMeasure`) then bounds
+$`h^n` by $`t` times the volume and the Monge–Ampère mass, and the volume estimate bounds their
+product in terms of $`k^n`.
 
-For the engulfing property apply this to `v = u - u x - ℓ (· - x) - 2h` on `G = S(x, 2h)`, with
-`k = 2h`, at `y ∈ S(x, h)`, where `v y < -h`. For `z ∈ S(x, h)` the point
-`w = y + t (y - z)` lies in `G` for a fixed `t` comparable to `λ / Λ`, and the supporting plane at
-`y` with slope `m` lies below `u w < u x + ℓ (w - x) + 2h`. Along the line through `z`, `y` and
-`w` this bounds `m (y - z)` from above, which is the inequality `u z < u y + m (z - y) + θ h`.
+For the engulfing property apply this to $`v = u - u x - \mathcal{l} (\cdot - x) - 2h` on
+$`G = S(x, 2h)`, with $`k = 2h`, at $`y \in S(x, h)`, where $`v(y) < -h`. For $`z \in S(x, h)` the
+point $`w = y + t(y - z)` lies in $`G` for a fixed $`t` comparable to $`\lambda / \Lambda`, and the
+supporting plane at $`y` with slope $`m` lies below $`u w < u x + \mathcal{l} (w - x) + 2h`. Along
+the line through $`z`, $`y` and $`w` this bounds $`m(y - z)` from above, which is the inequality
+$`u z < u y + m (z - y) + \theta h`.
 
 ## Main statements
 
-* `TauCeti.infDist_image_compl_le_of_add_smul_sub_notMem` — distance to the boundary along a
-  chord, in normalized position;
-* `TauCeti.exists_add_smul_sub_mem_of_mongeAmpereMeasure_le` — the interior estimate along chords,
-  with the lower bound `λ μ ≤ MA_v` only on a homothetic copy `w + τ (G - w)` of `G`, at the cost
-  of a factor `τ ^ (2 n)`;
-* `TauCeti.exists_add_smul_sub_mem_convexSection` — the same estimate on a section of `u`, with a
-  slope that need not be supporting;
-* `TauCeti.exists_convexSection_subset_convexSection` — **the engulfing property** of sections.
+* {forward}`TauCeti.infDist_image_compl_le_of_add_smul_sub_notMem` — distance to the boundary along
+  a chord, in normalized position;
+* {forward}`TauCeti.exists_add_smul_sub_mem_of_mongeAmpereMeasure_le` — the interior estimate along
+  chords, with the lower bound $`\lambda \mu \le \operatorname{MA}_v` only on a homothetic copy
+  $`w + \tau (G - w)` of $`G`, at the cost of a factor $`\tau^{2 n}`;
+* {forward}`TauCeti.exists_add_smul_sub_mem_convexSection` — the same estimate on a section of $`u`,
+  with a slope that need not be supporting;
+* {forward}`TauCeti.exists_convexSection_subset_convexSection` — *the engulfing property* of
+  sections.
 
 ## References
 
-* L. A. Caffarelli, *Some regularity properties of solutions of Monge Ampère equation*, Comm.
+* L. A. Caffarelli, _Some regularity properties of solutions of Monge Ampère equation_, Comm.
   Pure Appl. Math. 44 (1991), 965–969.
-* C. E. Gutiérrez, *The Monge–Ampère Equation*, 2nd ed., Progress in Nonlinear Differential
+* C. E. Gutiérrez, _The Monge–Ampère Equation_, 2nd ed., Progress in Nonlinear Differential
   Equations and Their Applications 89, Birkhäuser, 2016, §3.3 (the engulfing property).
-* A. Figalli, *The Monge–Ampère Equation and Its Applications*, Zurich Lectures in Advanced
+* A. Figalli, _The Monge–Ampère Equation and Its Applications_, Zurich Lectures in Advanced
   Mathematics, EMS, 2017, Chapter 4.
 -/
 
@@ -82,9 +92,11 @@ section Chord
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- **Distance to the boundary along a chord, in normalized position.** Let `T` be an affine
-equivalence mapping `G` into the unit ball. If `z ∈ G` and the point `y + t (y - z)`, with
-`t ≥ 0`, lies outside `G`, then `T y` is within `2 t` of the complement of `T '' G`. -/
+/-- *Distance to the boundary along a chord, in normalized position.* Let {lean}`T` be an affine
+equivalence mapping {lean}`G` into the unit ball. If $`z \in G` and the point $`y + t(y - z)`, with
+$`t \ge 0`, lies outside {lean}`G`, then {lean}`T y` is within $`2 t` of the complement of
+$`T '' G`.
+-/
 theorem infDist_image_compl_le_of_add_smul_sub_notMem {G : Set E} (T : E ≃ᵃ[ℝ] E)
     (hT : T '' G ⊆ ball 0 1) {y z : E} (hz : z ∈ G) {t : ℝ} (ht : 0 ≤ t)
     (hw : y + t • (y - z) ∉ G) : infDist (T y) (T '' G)ᶜ ≤ 2 * t := by
@@ -111,14 +123,15 @@ end Chord
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] (μ : Measure E) [μ.IsAddHaarMeasure]
 
-/-- **Deep points are far from the boundary along chords.** There is a constant `C`, depending
-only on `E` and `μ`, with the following property. Let `G` be a bounded open set and `v` convex on
-`G`, continuous on its closure, vanishing on its frontier and bounded below by `-k` on `G`, such
-that the Monge–Ampère measure of `v` (extended by `⊤` off `G`) has mass `MA_v(G) ≤ Λ μ(G)` and is
-at least `λ μ` on the homothetic copy `w + τ (G - w)` of `G` about some `w ∈ G`, `0 < τ ≤ 1`. If
-`y, z ∈ G` and `v y ≤ -h` with `0 ≤ h`, then `y + t (y - z) ∈ G` for every `t ≥ 0` with
-`C Λ kⁿ t < λ τ ^ (2 n) hⁿ`, where `n = finrank ℝ E`. With `τ = 1` the lower bound is required on
-all of `G`. -/
+/-- *Deep points are far from the boundary along chords.* There is a constant $`C`, depending only
+on {lean}`E` and {lean}`μ`, with the following property. Let $`G` be a bounded open set and $`v`
+convex on $`G`, continuous on its closure, vanishing on its frontier and bounded below by $`-k` on
+$`G`, such that the Monge–Ampère measure of $`v` (extended by $`\top` off $`G`) has mass
+$`\operatorname{MA}_v(G) \le \Lambda \mu(G)` and is at least $`\lambda \mu` on the homothetic copy
+$`w + \tau (G - w)` of $`G` about some $`w \in G`, $`0 < \tau \le 1`. If $`y, z \in G` and
+$`v y \le -h` with $`0 \le h`, then $`y + t (y - z) \in G` for every $`t \ge 0` with
+$`C \Lambda k^n t < \lambda \tau^{2 n} h^n`, where $`n = \operatorname{finrank}(\mathbb{R}, E)`.
+With $`\tau = 1` the lower bound is required on all of $`G`. -/
 theorem exists_add_smul_sub_mem_of_mongeAmpereMeasure_le :
     ∃ C : ℝ≥0, ∀ (G : Set E) [DecidablePred (· ∈ G)] (v : E → ℝ) (lam Lam τ : ℝ≥0) (h k : ℝ)
       (w : E), IsOpen G → Bornology.IsBounded G → ConvexOn ℝ G v → ContinuousOn v (closure G) →
@@ -179,15 +192,18 @@ theorem exists_add_smul_sub_mem_of_mongeAmpereMeasure_le :
   rw [hl, hr] at hlt'
   exact (not_le.2 hlt') hle
 
-/-- **Deep points of a section are far from its boundary along chords.** There is a constant `C`,
-depending only on `E` and `μ`, with the following property. Let `u` be convex on an open set `Ω`,
-with `MA_u ≤ Λ μ` on `Ω` for the Monge–Ampère measure of `u` extended by `⊤` off `Ω`, and let the
-section `S = S(x, H)` with slope `ℓ` be bounded with closure inside `Ω`. Let `MA_u ≥ λ μ` on the
-homothetic copy `w + τ (S - w)` of `S` about some `w ∈ S`, `0 < τ ≤ 1`. If
-`u ≥ u x + ℓ (· - x) + H - k` on `S`, `y, z ∈ S` and `u y ≤ u x + ℓ (y - x) + H - h` with
-`0 ≤ h`, then `y + t (y - z) ∈ S` for every `t ≥ 0` with `C Λ kⁿ t < λ τ ^ (2 n) hⁿ`, where
-`n = finrank ℝ E`. The slope `ℓ` need not be supporting at `x`. With `τ = 1` the lower bound is
-required on all of `S`, as when `λ μ ≤ MA_u` on `Ω`. -/
+/-- *Deep points of a section are far from its boundary along chords.* There is a constant $`C`,
+depending only on {lean}`E` and {lean}`μ`, with the following property. Let $`u` be convex on an
+open set $`\Omega`, with $`\operatorname{MA}_u \le \Lambda \mu` on $`\Omega` for the Monge–Ampère
+measure of $`u` extended by $`\top` off $`\Omega`, and let the section $`S = S(x, H)` with slope
+$`\mathcal{l}` be bounded with closure inside $`\Omega`. Let $`\operatorname{MA}_u \ge \lambda \mu`
+on the homothetic copy $`w + \tau (S - w)` of $`S` about some $`w \in S`, $`0 < \tau \le 1`. If
+$`u \ge u x + \mathcal{l} (\cdot - x) + H - k` on $`S`, $`y, z \in S` and
+$`u y \le u x + \mathcal{l} (y - x) + H - h` with $`0 \le h`, then $`y + t (y - z) \in S` for every
+$`t \ge 0` with $`C \Lambda k^n t < \lambda \tau^{2 n} h^n`, where
+$`n = \operatorname{finrank}(\mathbb{R}, E)`. The slope $`\mathcal{l}` need not be supporting at
+$`x`. With $`\tau = 1` the lower bound is required on all of $`S`, as when
+$`\lambda \mu \le \operatorname{MA}_u` on $`\Omega`. -/
 theorem exists_add_smul_sub_mem_convexSection :
     ∃ C : ℝ≥0, ∀ (Ω : Set E) [DecidablePred (· ∈ Ω)] (u : E → ℝ) (x : E) (ℓ : E →ₗ[ℝ] ℝ)
       (H h k : ℝ) (lam Lam τ : ℝ≥0) (w : E), IsOpen Ω → ConvexOn ℝ Ω u →
@@ -238,16 +254,18 @@ theorem exists_add_smul_sub_mem_convexSection :
     (by rw [hv]; linarith) z hz t ht hlt
 
 omit [FiniteDimensional ℝ E] [BorelSpace E] [μ.IsAddHaarMeasure] in
-/-- A lower bound `λ μ ≤ MA_u` on `Ω` holds on the image of any subset `S ⊆ Ω` under the homothety
-of ratio `1`, the form taken by `TauCeti.exists_add_smul_sub_mem_convexSection` with `τ = 1`. -/
+/-- A lower bound $`\lambda \mu \le \operatorname{MA}_u` on {lean}`Ω` holds on the image of any
+subset $`S \subseteq \Omega` under the homothety of ratio $`1`, the form taken by
+{name}`TauCeti.exists_add_smul_sub_mem_convexSection` with $`\tau = 1`. -/
 private lemma smul_restrict_image_homothety_one_le {Ω S : Set E} {ν : Measure E} {a : ℝ≥0∞} (w : E)
     (hSΩ : S ⊆ Ω) (hMA : a • μ.restrict Ω ≤ ν) :
     a • μ.restrict (AffineMap.homothety w ((1 : ℝ≥0) : ℝ) '' S) ≤ ν := by
   simpa only [NNReal.coe_one, AffineMap.homothety_one, AffineMap.coe_id, image_id] using
     Measure.smul_restrict_le_of_subset hSΩ hMA
 
-/-- The arithmetic of the chord step in the engulfing property: with `C = 2 ^ (n + 2) * C₁ + 1`,
-the step `2 λ / (C Λ)` makes `C₁ Λ (2 h) ^ n` times the step smaller than `λ h ^ n`. -/
+/-- The arithmetic of the chord step in the engulfing property: with $`C = 2^{n + 2} \cdot C_1 + 1`,
+the step $`2 \lambda / (C \Lambda)` makes $`C_1 \Lambda (2 h)^n` times the step smaller than
+$`\lambda h^n`. -/
 private lemma step_mul_pow_lt (n : ℕ) {C₁ lam Lam h : ℝ} (hC₁ : 0 ≤ C₁) (hlam : 0 < lam)
     (hLam : 0 < Lam) (hh : 0 < h) :
     C₁ * Lam * (2 * h) ^ n * (2 * lam / ((2 ^ (n + 2) * C₁ + 1) * Lam)) < lam * h ^ n := by
@@ -264,13 +282,14 @@ private lemma step_mul_pow_lt (n : ℕ) {C₁ lam Lam h : ℝ} (hC₁ : 0 ≤ C�
   rw [heq]
   exact mul_lt_of_lt_one_left (by positivity) hlt1
 
-/-- **The engulfing property of sections.** There is a constant `C`, depending only on `E` and
-`μ`, with the following property. Let `u` be convex on an open set `Ω`, with
-`λ μ ≤ MA_u ≤ Λ μ` on `Ω` for the Monge–Ampère measure of `u` extended by `⊤` off `Ω` and
-`0 < λ`, let `ℓ` be a supporting slope of `u` at `x`, and let the section `S(x, 2h)` be bounded
-with closure inside `Ω`. Then for every `y ∈ S(x, h)` and every supporting slope `m` of `u` at `y`,
-the section `S(x, h)` is contained in the section of `u` at `y` with slope `m` and height
-`(1 + C Λ / λ) h`. -/
+/-- *The engulfing property of sections.* There is a constant $`C`, depending only on {lean}`E` and
+{lean}`μ`, with the following property. Let $`u` be convex on an open set $`\Omega`, with
+$`\lambda \mu \le \operatorname{MA}_u \le \Lambda \mu` on $`\Omega` for the Monge–Ampère measure of
+$`u` extended by $`\top` off $`\Omega` and $`0 < \lambda`, let $`\mathcal{l}` be a supporting slope
+of $`u` at $`x`, and let the section $`S(x, 2h)` be bounded with closure inside $`\Omega`. Then for
+every $`y \in S(x, h)` and every supporting slope $`m` of $`u` at $`y`, the section $`S(x, h)` is
+contained in the section of $`u` at $`y` with slope $`m` and height $`(1 + C \Lambda / \lambda) h`.
+-/
 theorem exists_convexSection_subset_convexSection :
     ∃ C : ℝ≥0, ∀ (Ω : Set E) [DecidablePred (· ∈ Ω)] (u : E → ℝ) (x : E) (ℓ : E →ₗ[ℝ] ℝ)
       (h : ℝ) (lam Lam : ℝ≥0), IsOpen Ω → ConvexOn ℝ Ω u → (∀ y ∈ Ω, u x + (ℓ y - ℓ x) ≤ u y) →

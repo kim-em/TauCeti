@@ -8,16 +8,20 @@ module
 public import Mathlib.Analysis.Convex.Caratheodory
 public import Mathlib.Analysis.Convex.Topology
 public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactness of convex hulls in finite dimension
 
 In a finite-dimensional topological vector space over an ordered field with compact closed
-intervals, such as `ℝ`, the convex hull of a compact set is compact. By Carathéodory's theorem
-(`eq_pos_convex_span_of_mem_convexHull`) every point of the convex hull of `s` is a convex
-combination of at most `d + 1` points of `s`, where `d` is the dimension, so the convex hull is
-the image of the compact set of pairs of weights in the standard simplex and `(d + 1)`-tuples of
-points of `s` under the continuous map `(w, z) ↦ ∑ i, w i • z i`.
+intervals, such as $`\mathbb{R}`, the convex hull of a compact set is compact. By Carathéodory's
+theorem ({name}`eq_pos_convex_span_of_mem_convexHull`) every point of the convex hull of $`s` is a
+convex combination of at most $`d + 1` points of $`s`, where $`d` is the dimension, so the convex
+hull is the image of the compact set of pairs of weights in the standard simplex and
+$`(d + 1)`-tuples of points of $`s` under the continuous map
+$`(w, z) \mapsto \sum_i w(i) \cdot z(i)`.
 
 This is what makes convex separation arguments in finite dimension produce exact convex
 combinations: a point outside the convex hull of a compact set is outside a closed convex set,
@@ -27,7 +31,7 @@ In infinite dimension the convex hull of a compact set need not even be closed.
 
 ## Main results
 
-* `IsCompact.convexHull`: in finite dimension, the convex hull of a compact set is compact.
+* {forward}`IsCompact.convexHull`: in finite dimension, the convex hull of a compact set is compact.
 -/
 
 public section

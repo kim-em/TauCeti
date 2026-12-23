@@ -11,11 +11,15 @@ public import TauCeti.Analysis.Contour.MeromorphicLaurent
 public import TauCeti.Analysis.Contour.PolarPart.Decomposition
 public import TauCeti.Analysis.Contour.PwC1ImmersionOn
 public import TauCeti.Analysis.Contour.RegularityConditions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Discharging the HW conditions into the per-pole hypotheses
 
-The polar-part principal-value theorem (`Contour.PolarPartDecomposition.hasCauchyPVAt_polarPart`)
+The polar-part principal-value theorem
+({name (scope := "TauCeti.Analysis.Contour.PolarPart.CPV")}`Contour.PolarPartDecomposition.hasCauchyPVAt_polarPart`)
 takes raw per-crossing hypotheses: interiority of the crossings, flatness at each surviving
 coefficient's order, and the tangent-power sector equation. This file discharges them from the
 hypotheses of the generalized residue theorem: closedness with the basepoint off the pole gives
@@ -26,19 +30,20 @@ Laurent witness constrains them.
 
 ## Main results
 
-* `Contour.PolarPartDecomposition.coeff_eq_meromorphicPolarCoeffAt` — a decomposition of
-  canonical order has the canonical coefficients.
-* `Contour.ConditionAprime.flatOfOrder_of_crossing` — condition (A′) discharges the gated
-  flatness hypothesis (for every index below the order; no surviving coefficient needed).
-* `Contour.ConditionB.pow_unit_tangent_eq_of_coeff_ne_zero` — condition (B) discharges the gated
-  sector hypothesis.
-* `Contour.mem_Ioo_of_closed_of_ne` — on a closed curve with basepoint off `z`, every
-  crossing of `z` is interior.
+* {forward (full := TauCeti.Contour.PolarPartDecomposition.coeff_eq_meromorphicPolarCoeffAt)}`Contour.PolarPartDecomposition.coeff_eq_meromorphicPolarCoeffAt`
+  — a decomposition of canonical order has the canonical coefficients.
+* {forward (full := TauCeti.Contour.ConditionAprime.flatOfOrder_of_crossing)}`Contour.ConditionAprime.flatOfOrder_of_crossing`
+  — condition (A′) discharges the gated flatness hypothesis (for every index below the order; no
+  surviving coefficient needed).
+* {forward (full := TauCeti.Contour.ConditionB.pow_unit_tangent_eq_of_coeff_ne_zero)}`Contour.ConditionB.pow_unit_tangent_eq_of_coeff_ne_zero`
+  — condition (B) discharges the gated sector hypothesis.
+* {forward (full := TauCeti.Contour.mem_Ioo_of_closed_of_ne)}`Contour.mem_Ioo_of_closed_of_ne` — on
+  a closed curve with basepoint off $`z`, every crossing of $`z` is interior.
 
 ## Provenance
 
-The condition-(B) discharge corresponds to `condB_to_h_B_at_crossings_corner` of
-`Crossing.lean` in the AINTLIB `LeanModularForms` development (there through a decomposition
+The condition-(B) discharge corresponds to the source's condition-(B) crossing lemma of
+the file Crossing.lean in the AINTLIB LeanModularForms development (there through a decomposition
 constructed from the condition's own witness; here through coefficient uniqueness against the
 canonical data). See N. Hungerbühler, M. Wasem, *Non-integer valued winding numbers and a
 generalized Residue Theorem*, arXiv:1808.00997, §3.
@@ -52,8 +57,8 @@ namespace TauCeti.Contour
 
 open Filter Set Topology
 
-/-- **Interior crossings from a closed curve rooted off the point**: if `γ a = γ b ≠ z`, every
-parameter of `[a, b]` where `γ` takes the value `z` is interior. -/
+/-- *Interior crossings from a closed curve rooted off the point*: if $`\gamma a = \gamma b \ne z`,
+every parameter of $`[a, b]` where {lean}`γ` takes the value {lean}`z` is interior. -/
 theorem mem_Ioo_of_closed_of_ne {γ : ℝ → ℂ} {a b : ℝ} {z : ℂ}
     (hclosed : γ a = γ b) (hγa : γ a ≠ z) :
     ∀ t ∈ Icc a b, γ t = z → t ∈ Ioo a b := by
@@ -62,7 +67,7 @@ theorem mem_Ioo_of_closed_of_ne {γ : ℝ → ℂ} {a b : ℝ} {z : ℂ}
   · rw [h]; exact h_eq
   · rw [hclosed, ← h]; exact h_eq
 
-/-- At an interior parameter, a limit of `deriv γ` from the right is the immersion's one-sided
+/-- At an interior parameter, a limit of {lean}`deriv γ` from the right is the immersion's one-sided
 tangent, hence non-zero. -/
 private theorem tendsto_deriv_ne_zero_right {γ : ℝ → ℂ} {a b t : ℝ} {L : ℂ}
     (h_imm : IsPwC1ImmersionOn γ a b) (ht : t ∈ Ioo a b)
@@ -72,7 +77,7 @@ private theorem tendsto_deriv_ne_zero_right {γ : ℝ → ℂ} {a b t : ℝ} {L 
     exact ⟨ht.1.le, ht.2⟩)
   rwa [tendsto_nhds_unique hL hW]
 
-/-- At an interior parameter, a limit of `deriv γ` from the left is the immersion's one-sided
+/-- At an interior parameter, a limit of {lean}`deriv γ` from the left is the immersion's one-sided
 tangent, hence non-zero. -/
 private theorem tendsto_deriv_ne_zero_left {γ : ℝ → ℂ} {a b t : ℝ} {L : ℂ}
     (h_imm : IsPwC1ImmersionOn γ a b) (ht : t ∈ Ioo a b)
@@ -86,10 +91,10 @@ namespace PolarPartDecomposition
 
 variable {f : ℂ → ℂ} {S : Finset ℂ} {U : Set ℂ}
 
-/-- **A decomposition of canonical order has the canonical coefficients**: near `s ∈ S` the
-decomposition exhibits `f` as its polar part at `s` plus a function analytic there, so by
-uniqueness of finite principal-part expansions its coefficients are
-`meromorphicPolarCoeffAt`. -/
+/-- *A decomposition of canonical order has the canonical coefficients*: near $`s \in S` the
+decomposition exhibits {lean}`f` as its polar part at {lean}`s` plus a function analytic there, so
+by uniqueness of finite principal-part expansions its coefficients are
+{name}`meromorphicPolarCoeffAt`. -/
 theorem coeff_eq_meromorphicPolarCoeffAt (decomp : PolarPartDecomposition f S U)
     (hU : IsOpen U) (hSU : (S : Set ℂ) ⊆ U) (s : S) (hMero : MeromorphicAt f ↑s)
     (h_ord : decomp.order s = meromorphicPolarOrderAt f ↑s) (k : Fin (decomp.order s)) :
@@ -129,10 +134,10 @@ theorem coeff_eq_meromorphicPolarCoeffAt (decomp : PolarPartDecomposition f S U)
 
 end PolarPartDecomposition
 
-/-- **Condition (A′) discharges the flatness hypothesis** of the polar-part principal-value
-theorem: at each crossing of `s`, the pole's canonical order pins `meromorphicOrderAt`, the
-condition gives flatness of the full order, and the downward restriction gives it at each
-surviving coefficient's order. -/
+/-- *Condition (A′) discharges the flatness hypothesis* of the polar-part principal-value theorem:
+at each crossing of {lean}`s`, the pole's canonical order pins {name}`meromorphicOrderAt`, the
+condition gives flatness of the full order, and the downward restriction gives it at each surviving
+coefficient's order. -/
 theorem ConditionAprime.flatOfOrder_of_crossing {γ : ℝ → ℂ} {a b : ℝ} {f : ℂ → ℂ}
     {S' : Finset ℂ} (hA : ConditionAprime γ a b f S') {S : Finset ℂ} {U : Set ℂ}
     (decomp : PolarPartDecomposition f S U) (s : S) (hsS' : (s : ℂ) ∈ S')
@@ -153,8 +158,8 @@ theorem ConditionAprime.flatOfOrder_of_crossing {γ : ℝ → ℂ} {a b : ℝ} {
   rw [uIcc_of_le hab]
   exact Icc_mem_nhds ht_Ioo.1 ht_Ioo.2
 
-/-- **Condition (B) discharges the sector hypothesis** of the polar-part principal-value
-theorem: a surviving coefficient of index `≥ 1` makes `s` a pole of order `> 1`, the
+/-- *Condition (B) discharges the sector hypothesis* of the polar-part principal-value
+theorem: a surviving coefficient of index $`\ge 1` makes {lean}`s` a pole of order $`> 1`, the
 condition's sector compatibility at the crossing angle carries a Laurent witness whose
 coefficients are the decomposition's by uniqueness, and its resonance transfers to the unit
 tangent powers through the crossing-angle bridge. -/

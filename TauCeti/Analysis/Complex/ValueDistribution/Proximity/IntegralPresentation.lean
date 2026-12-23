@@ -9,47 +9,63 @@ public import Mathlib.Analysis.Complex.ValueDistribution.Proximity.Basic
 import Mathlib.Analysis.SpecialFunctions.Integrals.PosLog
 import TauCeti.Analysis.Meromorphic.Basic
 import TauCeti.MeasureTheory.Integral.Circle.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cartan's single-circle integral presentation of the proximity function
 
-Mathlib proves Cartan's iterated circle-average formula for `ValueDistribution.proximity f ⊤ R`
-under a global `Meromorphic f` hypothesis on `ℂ`. However, for a fixed radius `R`, `proximity f ⊤ R`
-depends only on the values of `f` along `sphere 0 |R|`. Functions meromorphic only on a disc (such
-as the unit disc `ball 0 1`, where unit-circle singularities may prevent any global meromorphic
-extension) still satisfy `MeromorphicOn f (sphere 0 |R|)` on every interior circle.
+Mathlib proves Cartan's iterated circle-average formula for
+{forward_lean (ns := MeromorphicOn)}`ValueDistribution.proximity (f : ℂ → ℂ) ⊤ R` under a global
+{forward_lean (ns := MeromorphicOn)}`Meromorphic (f : ℂ → ℂ)` hypothesis on $`\mathbb{C}`. However,
+for a fixed radius $`R`, $`\operatorname{proximity}(f) \top R` depends only on the values of $`f`
+along {forward_lean (ns := MeromorphicOn)}`Metric.sphere (0 : ℂ) |R|`. Functions meromorphic only on
+a disc (such as the unit disc $`\operatorname{ball}(0, 1)`, where unit-circle singularities may
+prevent any global meromorphic extension) still satisfy
+{forward_lean (ns := MeromorphicOn)}`MeromorphicOn (f : ℂ → ℂ) (Metric.sphere (0 : ℂ) |R|)` on every
+interior circle.
 
 This file localizes Cartan's product-integrability and iterated circle-average theorems to a single
-circle `sphere 0 |R|` (for single-circle arithmetic, translation, and reciprocal properties of
-`ValueDistribution.proximity`, see `TauCeti.Analysis.Complex.ValueDistribution.Proximity.Basic`):
+circle {forward_lean (ns := MeromorphicOn)}`Metric.sphere (0 : ℂ) |R|` (for single-circle
+arithmetic, translation, and reciprocal properties of {name}`ValueDistribution.proximity`, see
+{module -checked}`TauCeti.Analysis.Complex.ValueDistribution.Proximity.Basic`):
 
-* `MeromorphicOn.integrableOn_log_norm_circleMap_sub`: product integrability of the Cartan kernel
-  `(α, β) ↦ Real.log ‖f (circleMap 0 R β) - circleMap 0 1 α‖` on `(0, 2π] × (0, 2π]`.
-* `MeromorphicOn.circleIntegrable_circleAverage_log_norm_sub`: circle integrability of
-  `a ↦ circleAverage (Real.log ‖f · - a‖) 0 R` on the unit circle.
-* `MeromorphicOn.circleAverage_circleAverage_eq_proximity_top`: for `f : ℂ → ℂ` meromorphic on
-  `sphere 0 |R|`,
-  `circleAverage (fun a ↦ circleAverage (Real.log ‖f · - a‖) 0 R) 0 1 = proximity f ⊤ R`.
+* {forward}`MeromorphicOn.integrableOn_log_norm_circleMap_sub`: product integrability of the Cartan
+  kernel
+  {forward_lean (ns := MeromorphicOn)}`fun ((α, β) : ℝ × ℝ) ↦ Real.log ‖(f : ℂ → ℂ) (circleMap 0 R β) - circleMap 0 1 α‖`
+  on $`(0, 2\pi] \times (0, 2\pi]`.
+* {forward}`MeromorphicOn.circleIntegrable_circleAverage_log_norm_sub`: circle integrability of
+  {forward_lean (ns := MeromorphicOn)}`fun a ↦ Real.circleAverage (Real.log ‖(f : ℂ → ℂ) · - a‖) 0 R`
+  on the unit circle.
+* {forward}`MeromorphicOn.circleAverage_circleAverage_eq_proximity_top`: for
+  $`f : \mathbb{C} \to \mathbb{C}` meromorphic on
+  {forward_lean (ns := MeromorphicOn)}`Metric.sphere (0 : ℂ) |R|`,
+  {forward_lean (ns := MeromorphicOn)}`Real.circleAverage (fun a ↦ Real.circleAverage (Real.log ‖(f : ℂ → ℂ) · - a‖) 0 R) 0 1 = ValueDistribution.proximity f ⊤ R`.
 
 ## Implementation notes
 
 The product-integrability and Fubini arguments localize
-`ValueDistribution.Cartan.integrableOn_cartanKernel`,
-`ValueDistribution.circleIntegrable_circleAverage_log_norm_sub`, and
-`ValueDistribution.circleAverage_circleAverage_eq_proximity_top` in
-`Mathlib.Analysis.Complex.ValueDistribution.Proximity.IntegralPresentation` (by Matteo Cipollina and
-Stefan Kebekus) from global `Meromorphic f` to `MeromorphicOn f (sphere 0 |R|)`. Because
-`ValueDistribution.Cartan.cartanKernel` in Mathlib is unexposed in a `public section` without an
-unfolding lemma, we state the public integrability theorem directly for the uncurried kernel.
-Given that product integrability, the two iterated circle-average results are instances of the
-circle-average Fubini lemmas `MeasureTheory.IntegrableOn.circleIntegrable_circleAverage` and
-`TauCeti.circleAverage_circleAverage_swap`.
+{name (scope := "Mathlib.Analysis.Complex.ValueDistribution.Proximity.IntegralPresentation")}`ValueDistribution.Cartan.integrableOn_cartanKernel`,
+{name (scope := "Mathlib.Analysis.Complex.ValueDistribution.Proximity.IntegralPresentation")}`ValueDistribution.circleIntegrable_circleAverage_log_norm_sub`,
+and
+{name (scope := "Mathlib.Analysis.Complex.ValueDistribution.Proximity.IntegralPresentation")}`ValueDistribution.circleAverage_circleAverage_eq_proximity_top`
+in {module -checked}`Mathlib.Analysis.Complex.ValueDistribution.Proximity.IntegralPresentation` (by
+Matteo Cipollina and Stefan Kebekus) from global
+{forward_lean (ns := MeromorphicOn)}`Meromorphic (f : ℂ → ℂ)` to
+{forward_lean (ns := MeromorphicOn)}`MeromorphicOn (f : ℂ → ℂ) (Metric.sphere (0 : ℂ) |R|)`. Because
+{name (scope := "Mathlib.Analysis.Complex.ValueDistribution.Proximity.IntegralPresentation")}`ValueDistribution.Cartan.cartanKernel`
+in Mathlib is unexposed in a {syntax command}`public section` without an unfolding lemma, we state
+the public integrability theorem directly for the uncurried kernel. Given that product
+integrability, the two iterated circle-average results are instances of the circle-average Fubini
+lemmas {name}`MeasureTheory.IntegrableOn.circleIntegrable_circleAverage` and
+{name}`TauCeti.circleAverage_circleAverage_swap`.
 
 ## References
 
-* F. Calegari, V. Dimitrov, Y. Tang, *The unbounded denominators conjecture*, J. Amer. Math. Soc.
-  **38** (2025), 627–702, §6.1.
-* S. Lang, *Introduction to Complex Hyperbolic Spaces*, Springer, 1987, §VI.2.
+* F. Calegari, V. Dimitrov, Y. Tang, _The unbounded denominators conjecture_, J. Amer. Math. Soc.
+  *38* (2025), 627–702, §6.1.
+* S. Lang, _Introduction to Complex Hyperbolic Spaces_, Springer, 1987, §VI.2.
 -/
 
 public section
@@ -60,8 +76,9 @@ namespace MeromorphicOn
 
 variable {f : ℂ → ℂ} {R : ℝ}
 
-/-- Private local alias for the Cartan kernel `log ‖f (circleMap 0 R β) - circleMap 0 1 α‖`
-(`ValueDistribution.Cartan.cartanKernel` in Mathlib is unexposed in a `public section`). -/
+/-- Private local alias for the Cartan kernel {lean}`log ‖f (circleMap 0 R β) - circleMap 0 1 α‖`
+({name (scope := "Mathlib.Analysis.Complex.ValueDistribution.Proximity.IntegralPresentation")}`ValueDistribution.Cartan.cartanKernel`
+in Mathlib is unexposed in a {syntax command}`public section`). -/
 private noncomputable def localCartanKernel (f : ℂ → ℂ) (R α β : ℝ) : ℝ :=
   Real.log ‖f (circleMap 0 R β) - circleMap 0 1 α‖
 
@@ -79,9 +96,9 @@ private lemma measurable_localCartanKernel (hf : MeromorphicOn f (sphere 0 |R|))
     (((hf_circle.comp measurable_snd).sub
       ((continuous_circleMap 0 1).measurable.comp measurable_fst)).norm)
 
-/-- Formula for the angular `L¹` norm of a slice of the Cartan kernel. Adapted from
-`Mathlib.Analysis.Complex.ValueDistribution.Proximity.IntegralPresentation` (Matteo Cipollina and
-Stefan Kebekus). -/
+/-- Formula for the angular $`L^1` norm of a slice of the Cartan kernel. Adapted from
+{module -checked}`Mathlib.Analysis.Complex.ValueDistribution.Proximity.IntegralPresentation` (Matteo
+Cipollina and Stefan Kebekus). -/
 private lemma integral_norm_localCartanKernel_eq (f : ℂ → ℂ) (R β : ℝ) :
     ∫ α in Ioc 0 (2 * π), ‖localCartanKernel f R α β‖ =
       2 * (∫ α, (localCartanKernel f R α β)⁺
@@ -103,10 +120,12 @@ private lemma integral_norm_localCartanKernel_eq (f : ℂ → ℂ) (R β : ℝ) 
           intervalIntegral.integral_of_le two_pi_pos.le]
       simp [norm_sub_rev]
 
-/-- If `f` is meromorphic on `sphere 0 |R|`, then the Cartan kernel
-`(α, β) ↦ log ‖f (circleMap 0 R β) - circleMap 0 1 α‖` is integrable on `(0, 2π] × (0, 2π]`.
-Localizes `ValueDistribution.Cartan.integrableOn_cartanKernel` (Matteo Cipollina and Stefan Kebekus)
-from global `Meromorphic f` to `MeromorphicOn f (sphere 0 |R|)`. -/
+/-- If {lean}`f` is meromorphic on {lean}`sphere 0 |R|`, then the Cartan kernel
+{lean}`fun ((α, β) : ℝ × ℝ) ↦ log ‖f (circleMap 0 R β) - circleMap 0 1 α‖` is integrable on
+$`(0, 2\pi] \times (0, 2\pi]`. Localizes
+{name (scope := "Mathlib.Analysis.Complex.ValueDistribution.Proximity.IntegralPresentation")}`ValueDistribution.Cartan.integrableOn_cartanKernel`
+(Matteo Cipollina and Stefan Kebekus) from global {lean}`Meromorphic f` to
+{lean}`MeromorphicOn f (sphere 0 |R|)`. -/
 theorem integrableOn_log_norm_circleMap_sub (hf : MeromorphicOn f (sphere 0 |R|)) :
     IntegrableOn
       (Function.uncurry fun α β ↦ Real.log ‖f (circleMap 0 R β) - circleMap 0 1 α‖)
@@ -152,17 +171,21 @@ theorem integrableOn_log_norm_circleMap_sub (hf : MeromorphicOn f (sphere 0 |R|)
   simpa only [localCartanKernel] using (integrable_prod_iff' hK_meas.aestronglyMeasurable).2
     ⟨Eventually.of_forall (integrableOn_localCartanKernel_left f R), h_slice⟩
 
-/-- Local version of `ValueDistribution.circleIntegrable_circleAverage_log_norm_sub`: if `f` is
-meromorphic on `sphere 0 |R|`, then `a ↦ circleAverage (Real.log ‖f · - a‖) 0 R` is circle
-integrable on the unit circle. -/
+/-- Local version of
+{name (scope := "Mathlib.Analysis.Complex.ValueDistribution.Proximity.IntegralPresentation")}`ValueDistribution.circleIntegrable_circleAverage_log_norm_sub`:
+if {lean}`f` is meromorphic on {lean}`sphere 0 |R|`, then
+{forward_lean (ns := MeromorphicOn)}`fun a ↦ Real.circleAverage (Real.log ‖(f : ℂ → ℂ) · - a‖) 0 R`
+is circle integrable on the unit circle. -/
 theorem circleIntegrable_circleAverage_log_norm_sub (hf : MeromorphicOn f (sphere 0 |R|)) :
     CircleIntegrable (fun a ↦ circleAverage (fun z ↦ Real.log ‖f z - a‖) 0 R) 0 1 :=
   hf.integrableOn_log_norm_circleMap_sub.circleIntegrable_circleAverage
     (F := fun a z ↦ Real.log ‖f z - a‖)
 
-/-- Local version of `ValueDistribution.circleAverage_circleAverage_eq_proximity_top`: if `f` is
-meromorphic on `sphere 0 |R|`, then the unit-circle average over `a` of
-`circleAverage (Real.log ‖f · - a‖) 0 R` equals `ValueDistribution.proximity f ⊤ R`. -/
+/-- Local version of
+{name (scope := "Mathlib.Analysis.Complex.ValueDistribution.Proximity.IntegralPresentation")}`ValueDistribution.circleAverage_circleAverage_eq_proximity_top`:
+if {lean}`f` is meromorphic on {lean}`sphere 0 |R|`, then the unit-circle average over $`a` of
+$`\operatorname{circleAverage}(\log \lVert f(\cdot) - a \rVert, 0, R)` equals
+{lean}`ValueDistribution.proximity f ⊤ R`. -/
 theorem circleAverage_circleAverage_eq_proximity_top (hf : MeromorphicOn f (sphere 0 |R|)) :
     circleAverage (fun a ↦ circleAverage (fun z ↦ Real.log ‖f z - a‖) 0 R) 0 1 =
       ValueDistribution.proximity f ⊤ R := by

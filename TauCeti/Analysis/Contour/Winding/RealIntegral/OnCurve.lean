@@ -17,6 +17,9 @@ public import TauCeti.Analysis.Contour.Winding.LipschitzBoundedIntegrand
 import TauCeti.Analysis.Contour.Winding.SegmentSum
 import TauCeti.Analysis.Contour.Winding.PrincipalValueRealIntegral
 import TauCeti.Analysis.Calculus.ContDiff.PiecewiseC1On.AbsolutelyContinuous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The real bounded-integrand formula for the winding number, allowing crossings
@@ -24,70 +27,82 @@ import TauCeti.Analysis.Calculus.ContDiff.PiecewiseC1On.AbsolutelyContinuous
 Hungerbühler–Wasem Proposition 2.3 evaluates the generalized winding number by the real,
 non-principal-value integral
 
-`n_s(γ) = (1 / 2π) ∫_a^b (x ẏ - y ẋ) / (x² + y²) dt`, `x + i y = γ - s`,
+$`n_s(\gamma) = \frac{1}{2\pi} \int_a^b \frac{x \dot{y} - y \dot{x}}{x^2 + y^2} \, dt`,
+$`x + i y = \gamma - s`,
 
-for a closed piecewise-`C¹` immersion `γ`. `Winding.RealIntegral.Basic` proves this for an
-absolutely continuous `γ` that avoids `s` throughout, where the winding number of a closed curve is
-already a genuine integer. This file drops
-that avoidance hypothesis: `s` may be a value of `γ`, so long as every parameter where `γ` meets
-`s` is interior to `[a, b]` **and** `derivWithin γ` is Lipschitz on a one-sided closed piece
-ending or starting there (`C^{1,1}`, possibly a different piece on each side, so a crossing may
-coincide with a breakpoint of the immersion). The generalized winding number is then a genuine
-Cauchy principal value rather than an ordinary index integral, and this theorem shows it is still
-real and equal
-to the same bounded real integral. As in the avoiding case, interval-integrability of that
-integral is not assumed: here it follows from a.e. strong measurability together with the
-boundedness above -- measurability from `γ`'s continuity plus Mathlib's unconditional
-measurability of `deriv` (`aestronglyMeasurable_deriv`), boundedness from the `C^{1,1}` crossing
-regularity this file's boundedness result needs. (That regularity hypothesis is satisfied
-vacuously when `γ` never meets `s`, so this also recovers the avoiding case *for closed
-piecewise-`C¹` immersions*. `Winding.RealIntegral.Basic`'s theorem remains needed for avoiding
-curves that are not immersions: it asks only for absolute continuity, avoidance and endpoints
-equidistant from `s`, and absolute continuity gives the integrability of the index integrand. The
-two are kept as separate theorems, with incomparable hypotheses: the avoiding one needs no
-immersion and no crossing regularity, and the crossing one lets `γ` meet `s`.)
+for a closed piecewise-$`C^1` immersion $`\gamma`.
+{module}`TauCeti.Analysis.Contour.Winding.RealIntegral.Basic` proves this for an absolutely
+continuous $`\gamma` that avoids $`s` throughout, where the winding number of a closed curve is
+already a genuine integer. This file drops that avoidance hypothesis: $`s` may be a value of
+$`\gamma`, so long as every parameter where $`\gamma` meets $`s` is interior to $`[a, b]` *and*
+$`\operatorname{derivWithin}(\gamma)` is Lipschitz on a one-sided closed piece ending or starting
+there ($`C^{1,1}`, possibly a different piece on each side, so a crossing may coincide with a
+breakpoint of the immersion). The generalized winding number is then a genuine Cauchy principal
+value rather than an ordinary index integral, and this theorem shows it is still real and equal to
+the same bounded real integral. As in the avoiding case, interval-integrability of that integral is
+not assumed: here it follows from a.e. strong measurability together with the boundedness above --
+measurability from $`\gamma`'s continuity plus Mathlib's unconditional measurability of
+{name}`deriv` ({name}`aestronglyMeasurable_deriv`), boundedness from the $`C^{1,1}` crossing
+regularity this file's boundedness result needs. (That regularity hypothesis is satisfied vacuously
+when $`\gamma` never meets $`s`, so this also recovers the avoiding case *for closed
+piecewise-$`C^1` immersions*. {module}`TauCeti.Analysis.Contour.Winding.RealIntegral.Basic`'s
+theorem remains needed for avoiding curves that are not immersions: it asks only for absolute
+continuity, avoidance and endpoints equidistant from $`s`, and absolute continuity gives the
+integrability of the index integrand. The two are kept as separate theorems, with incomparable
+hypotheses: the avoiding one needs no immersion and no crossing regularity, and the crossing one
+lets $`\gamma` meet $`s`.)
 
 This bundles two independent facts about the single-point Cauchy principal value
-`L := 2πi · n_s(γ)` of the Cauchy kernel `(z - s)⁻¹` along `γ`:
+$`L := 2\pi i \cdot n_s(\gamma)` of the Cauchy kernel $`(z - s)^{-1}` along $`\gamma`:
 
-* **Reality** (`Re L = 0`): the real part of the truncated index integral telescopes to
-  `Real.log ‖γ b - s‖ - Real.log ‖γ a - s‖` regardless of any branch-cut/slit-plane data — the
-  real part of `Complex.log` never depends on a branch — and this vanishes by closedness.
-* **The integral identity** (`Im L = ∫ h`, `h` the real winding integrand): supplied directly by
-  `HasCauchyPVAt.im_eq_integral_realWindingIntegrand`, since `h` is interval-integrable.
+* *Reality* ($`\operatorname{Re} L = 0`): the real part of the truncated index integral telescopes
+  to $`\log \|\gamma(b) - s\| - \log \|\gamma(a) - s\|` regardless of any branch-cut/slit-plane data
+  — the real part of {name}`Complex.log` never depends on a branch — and this vanishes by
+  closedness.
+* *The integral identity* ($`\operatorname{Im} L = \int h`, $`h` the real winding integrand):
+  supplied directly by
+  {name (full := TauCeti.Contour.HasCauchyPVAt.im_eq_integral_realWindingIntegrand)}`HasCauchyPVAt.im_eq_integral_realWindingIntegrand`,
+  since $`h` is interval-integrable.
 
-Both facts are read off the *same* explicit principal-value witness, built by
-`Crossing.PVAggregation`'s per-window aggregation from the plain (avoiding) pieces and the
-per-crossing windows along the sorted crossing list.
+Both facts are read off the _same_ explicit principal-value witness, built by
+{module}`TauCeti.Analysis.Contour.Crossing.PVAggregation`'s per-window aggregation from the plain
+(avoiding) pieces and the per-crossing windows along the sorted crossing list.
 
 ## Main results
 
-* `TauCeti.Contour.windingNumber_eq_real_integral_of_closed_interior_crossings` — the real
-  bounded-integrand formula for a closed immersion that avoids `s` at its basepoint (so every
-  crossing of `s`, if any, is automatically interior).
-* `TauCeti.Contour.isBounded_image_realWindingIntegrand_of_interior_crossings` and
-  `TauCeti.Contour.intervalIntegrable_realWindingIntegrand_of_interior_crossings` — the
+* {forward}`TauCeti.Contour.windingNumber_eq_real_integral_of_closed_interior_crossings` — the real
+  bounded-integrand formula for a closed immersion that avoids $`s` at its basepoint (so every
+  crossing of $`s`, if any, is automatically interior).
+* {forward}`TauCeti.Contour.isBounded_image_realWindingIntegrand_of_interior_crossings` and
+  {forward}`TauCeti.Contour.intervalIntegrable_realWindingIntegrand_of_interior_crossings` — the
   boundedness and interval-integrability facts the formula above is built from, for callers that
   need those facts rather than just the equality.
 
 ## Provenance
 
-New assembly of HW Prop 2.3, built from existing Tau Ceti
-contour-integration infrastructure: the per-crossing window value
-(`exists_radius_perWindow_tendsto_log_norm_add_arg`), the existence-and-real-part aggregation
-(`exists_hasCauchyPVAt_re_eq_of_perWindow_tendsto_of_interiorDisjoint`), the integral-identity
-bridge (`HasCauchyPVAt.im_eq_integral_realWindingIntegrand`), and the plain-piece log-norm
-telescoping (`AbsolutelyContinuousOnInterval.re_integral_inv_sub_mul_deriv_eq_log_norm`), which
-feeds the real-part telescoping hypothesis of the aggregation theorem. This file's own content is
-deriving the real winding integrand's boundedness and interval-integrability from the crossing
-regularity rather than assuming them, via `Winding.LipschitzBoundedIntegrand`'s one-sided bounds
-instantiating `Crossing.Windows`'s generic sorted-crossing-list gluing induction
-(`sorted_crossing_gluing_induction`) with that integrability invariant directly, the same way
-`Crossing.PVAggregation`'s own per-window aggregation theorems instantiate it for their
-value-carrying invariants, rather than re-deriving the induction shape by hand -- and the
-assembly of all of the above into the final formula. The per-crossing window value this file
-reads off (`exists_radius_perWindow_tendsto_log_norm_add_arg`), with both its real and imaginary
-parts, is proved once, generically, in `InvSubCPVExistence`.
+New assembly of HW Prop 2.3, built from existing Tau Ceti contour-integration infrastructure: the
+per-crossing window value
+({name (full := TauCeti.Contour.exists_radius_perWindow_tendsto_log_norm_add_arg)}`exists_radius_perWindow_tendsto_log_norm_add_arg`),
+the existence-and-real-part aggregation
+({name (full := TauCeti.Contour.exists_hasCauchyPVAt_re_eq_of_perWindow_tendsto_of_interiorDisjoint)}`exists_hasCauchyPVAt_re_eq_of_perWindow_tendsto_of_interiorDisjoint`),
+the integral-identity bridge
+({name (full := TauCeti.Contour.HasCauchyPVAt.im_eq_integral_realWindingIntegrand)}`HasCauchyPVAt.im_eq_integral_realWindingIntegrand`),
+and the plain-piece log-norm telescoping
+({name}`AbsolutelyContinuousOnInterval.re_integral_inv_sub_mul_deriv_eq_log_norm`), which feeds the
+real-part telescoping hypothesis of the aggregation theorem. This file's own content is deriving the
+real winding integrand's boundedness and interval-integrability from the crossing regularity rather
+than assuming them, via {module}`TauCeti.Analysis.Contour.Winding.LipschitzBoundedIntegrand`'s
+one-sided bounds instantiating {module}`TauCeti.Analysis.Contour.Crossing.Windows`'s generic
+sorted-crossing-list gluing induction
+({name (full := TauCeti.Contour.sorted_crossing_gluing_induction)}`sorted_crossing_gluing_induction`)
+with that integrability invariant directly, the same way
+{module}`TauCeti.Analysis.Contour.Crossing.PVAggregation`'s own per-window aggregation theorems
+instantiate it for their value-carrying invariants, rather than re-deriving the induction shape by
+hand -- and the assembly of all of the above into the final formula. The per-crossing window value
+this file reads off
+({name (full := TauCeti.Contour.exists_radius_perWindow_tendsto_log_norm_add_arg)}`exists_radius_perWindow_tendsto_log_norm_add_arg`),
+with both its real and imaginary parts, is proved once, generically, in
+{module}`TauCeti.Analysis.Contour.InvSubCPVExistence`.
 
 ## References
 
@@ -107,14 +122,16 @@ namespace TauCeti.Contour
 
 /-! ### Interval-integrability of the real winding integrand, allowing crossings -/
 
-/-- **The real winding integrand is interval-integrable on a window where `γ` is continuous and
-the integrand is bounded.** Measurability of `deriv γ` is unconditional in Mathlib
-(`aestronglyMeasurable_deriv`), so no `derivWithin`-congruence argument off a null set is needed
-here, unlike `intervalIntegrable_inv_sub_truncated`, which must bridge to `derivWithin` on an
-avoidance-free piece. Used at a `C^{1,1}` crossing with `hbdd` supplied by
-`exists_isBounded_image_realWindingIntegrand_of_lipschitzOnWith_derivWithin_right`/`_left`'s
-window, shrunk to any sub-window the caller needs; needs no avoidance hypothesis or the two
-sides of a crossing to agree. -/
+/-- *The real winding integrand is interval-integrable on a window where {lean}`γ` is continuous and
+the integrand is bounded.* Measurability of {lean}`deriv γ` is unconditional in Mathlib
+({name}`aestronglyMeasurable_deriv`), so no {name}`derivWithin`-congruence argument off a null set
+is needed here, unlike {name}`intervalIntegrable_inv_sub_truncated`, which must bridge to
+{name}`derivWithin` on an avoidance-free piece. Used at a $`C^{1,1}` crossing with {lean}`hbdd`
+supplied by the window of
+{name}`exists_isBounded_image_realWindingIntegrand_of_lipschitzOnWith_derivWithin_right` or
+{name}`exists_isBounded_image_realWindingIntegrand_of_lipschitzOnWith_derivWithin_left`, shrunk
+to any sub-window the caller needs; needs no avoidance hypothesis or the two sides of a crossing to
+agree. -/
 private theorem intervalIntegrable_realWindingIntegrand_window {γ : ℝ → ℂ} {s : ℂ} {p q : ℝ}
     (hpq : p ≤ q) (hγc : ContinuousOn γ (Icc p q))
     (hbdd : Bornology.IsBounded
@@ -143,13 +160,15 @@ private theorem intervalIntegrable_realWindingIntegrand_window {γ : ℝ → ℂ
 
 /-! ### Assembly -/
 
-/-- **The real winding integrand is bounded on `[a, b]`, from a common crossing-window radius
-and a per-window bound.** Self-contained from the principal-value machinery: bounded on each of
-the finitely many crossing windows `[t₀ - ρ_lip t₀, t₀ + ρ_lip t₀]` (themselves bounded by
-`hρ_lip_bdd`, typically from the crossing's `C^{1,1}` regularity), and bounded away from every
-smaller window `[t₀ - ρ, t₀ + ρ]` (`ρ ≤ ρ_lip t₀` throughout) by the crude `‖v‖ / m` estimate,
-`m` the lower bound `hm` on `‖γ - s‖` there and `Cd` a bound on `‖deriv γ‖` over all of `[a, b]`
-(piecewise-`C¹`, hence bounded on finitely many pieces). -/
+/-- *The real winding integrand is bounded on $`[a, b]`, from a common crossing-window radius and a
+per-window bound.* Self-contained from the principal-value machinery: bounded on each of the
+finitely many crossing windows $`[t_0 - \rho_{\mathrm{lip}}(t_0), t_0 + \rho_{\mathrm{lip}}(t_0)]`
+(themselves bounded by {lean}`hρ_lip_bdd`, typically from the crossing's $`C^{1,1}` regularity), and
+bounded away from every smaller window $`[t_0 - \rho, t_0 + \rho]`
+($`\rho \le \rho_{\mathrm{lip}}(t_0)` throughout) by the crude $`\|v\| / m` estimate, {lean}`m` the
+lower bound {lean}`hm` on $`\|\gamma - s\|` there and $`Cd` a bound on
+$`\|\operatorname{deriv}(\gamma)\|` over all of $`[a, b]` (piecewise-$`C^1`, hence bounded on
+finitely many pieces). -/
 private theorem isBounded_realWindingIntegrand_of_crossing_windows {γ : ℝ → ℂ} {a b : ℝ} {s : ℂ}
     (h_imm : IsPwC1ImmersionOn γ a b) (hab : a ≤ b) (T : Finset ℝ) {ρ : ℝ}
     (ρ_lip : ℝ → ℝ) (hρ_le_ρlip : ∀ t ∈ T, ρ ≤ ρ_lip t)
@@ -182,10 +201,10 @@ private theorem isBounded_realWindingIntegrand_of_crossing_windows {γ : ℝ →
     obtain ⟨t₀, ht₀, htwin⟩ := hcase
     exact Or.inl (Set.mem_biUnion ht₀ ⟨t, Ioo_subset_Icc_self htwin, rfl⟩)
 
-/-- On a sub-interval where `γ` stays at distance at least `m > 0` from `s`, the curve avoids `s`
-there and the complex index integrand is interval-integrable.
+/-- On a sub-interval where {lean}`γ` stays at distance at least $`m > 0` from {lean}`s`, the curve
+avoids {lean}`s` there and the complex index integrand is interval-integrable.
 
-Only continuity of `γ` and integrability of its derivative are needed; no regularity at a
+Only continuity of {lean}`γ` and integrability of its derivative are needed; no regularity at a
 crossing, since the interval carries none. -/
 private theorem ne_and_intervalIntegrable_inv_sub_mul_deriv_of_le_norm_sub
     {γ : ℝ → ℂ} {s : ℂ} {a b m : ℝ} (hγ_cont : ContinuousOn γ (Icc a b))
@@ -218,9 +237,9 @@ private theorem intervalIntegrable_realWindingIntegrand_of_inv_sub_mul_deriv
   rw [hfun_eq]
   exact ⟨hcplx.1.im, hcplx.2.im⟩
 
-/-- **A bounded window at each interior crossing.** From one-sided `C^{1,1}` regularity at an
-interior crossing `t₀` of `s`, the real winding integrand is bounded on some window
-`[t₀ - ρ, t₀ + ρ]`, and interval-integrable on every smaller symmetric window. -/
+/-- *A bounded window at each interior crossing.* From one-sided $`C^{1,1}` regularity at an
+interior crossing {lean}`t₀` of {lean}`s`, the real winding integrand is bounded on some window
+$`[t_0 - \rho, t_0 + \rho]`, and interval-integrable on every smaller symmetric window. -/
 private theorem exists_window_isBounded_intervalIntegrable_realWindingIntegrand
     {γ : ℝ → ℂ} {a b : ℝ} {s : ℂ} (h_imm : IsPwC1ImmersionOn γ a b) {t₀ : ℝ}
     (ht₀ : t₀ ∈ Ioo a b) (hγt₀ : γ t₀ = s) (hlip : HasLipschitzDerivOnEachSideAt γ t₀) :
@@ -255,11 +274,11 @@ private theorem exists_window_isBounded_intervalIntegrable_realWindingIntegrand
       (hdiffR.continuousOn.mono (Icc_subset_Icc le_rfl (by linarith)))
       (hbdd.subset (Set.image_mono (Icc_subset_Icc (by linarith) (by linarith)))))
 
-/-- **A window radius at an interior crossing.** From one-sided `C^{1,1}` regularity at an interior
-crossing `t₀` of `s`, there is a radius `R > 0` such that the real winding integrand is bounded on
-`[t₀ - R, t₀ + R]` and interval-integrable on every smaller symmetric window, and on every
-smaller window inside `(a, b]` the truncated integrals of the index integrand converge, as the
-truncation tends to `0`, to a value whose real part is the log-norm difference at the window's
+/-- *A window radius at an interior crossing.* From one-sided $`C^{1,1}` regularity at an interior
+crossing {lean}`t₀` of {lean}`s`, there is a radius $`R > 0` such that the real winding integrand is
+bounded on $`[t_0 - R, t_0 + R]` and interval-integrable on every smaller symmetric window, and on
+every smaller window inside $`(a, b]` the truncated integrals of the index integrand converge, as
+the truncation tends to $`0`, to a value whose real part is the log-norm difference at the window's
 endpoints. -/
 private theorem exists_crossing_window_isBounded_intervalIntegrable_tendsto
     {γ : ℝ → ℂ} {a b : ℝ} {s : ℂ} (h_imm : IsPwC1ImmersionOn γ a b) {t₀ : ℝ}
@@ -285,9 +304,10 @@ private theorem exists_crossing_window_isBounded_intervalIntegrable_tendsto
     by simp, h_spec (t₀ - r) (t₀ + r) (by linarith) (by linarith) (by linarith) (by linarith)
       hl hu⟩
 
-/-- **The real part of a plain piece's index integral is the log-norm difference.** On a piece
-`[l, u] ⊆ [a, b]` of a piecewise `C¹` immersion where `γ` stays at distance at least `m > 0` from
-`s`, the real part of `∫ (γ t - s)⁻¹ γ'(t) dt` is `log ‖γ u - s‖ - log ‖γ l - s‖`. -/
+/-- *The real part of a plain piece's index integral is the log-norm difference.* On a piece
+$`[l, u] \subseteq [a, b]` of a piecewise $`C^1` immersion where {lean}`γ` stays at distance at
+least $`m > 0` from {lean}`s`, the real part of $`\int (\gamma(t) - s)^{-1} \gamma'(t) \, dt` is
+{lean}`log ‖γ u - s‖ - log ‖γ l - s‖`. -/
 private theorem re_integral_inv_sub_mul_deriv_eq_log_norm_of_le_norm_sub {γ : ℝ → ℂ}
     {a b : ℝ} {s : ℂ} (h_imm : IsPwC1ImmersionOn γ a b) (hab : a ≤ b) {m : ℝ} (hm_pos : 0 < m)
     {l u : ℝ} (hA : a ≤ l) (hlu : l ≤ u) (hu : u ≤ b) (h_far : ∀ t ∈ Icc l u, m ≤ ‖γ t - s‖) :
@@ -299,11 +319,12 @@ private theorem re_integral_inv_sub_mul_deriv_eq_log_norm_of_le_norm_sub {γ : �
     (mem_uIcc_of_le hA (hlu.trans hu)) (mem_uIcc_of_le (hA.trans hlu) hu))
   exact hac.re_integral_inv_sub_mul_deriv_eq_log_norm (uIcc_of_le hlu ▸ h_ne)
 
-/-- **Interval-integrability of the real winding integrand from crossing windows.** If every
-crossing `t₀ ∈ T` of `s` has a symmetric window of radius `ρ ≤ ρ_lip t₀` on which the integrand is
-interval-integrable, the windows are separated and interior, and `γ` stays at distance `m > 0`
-from `s` off the windows, then the integrand is interval-integrable on `[a, b]`: away from the
-windows it is the imaginary part of the integrable index integrand, and the pieces are glued. -/
+/-- *Interval-integrability of the real winding integrand from crossing windows.* If every crossing
+$`t_0 \in T` of {lean}`s` has a symmetric window of radius $`\rho \le \rho_{\mathrm{lip}}(t_0)` on
+which the integrand is interval-integrable, the windows are separated and interior, and {lean}`γ`
+stays at distance $`m > 0` from {lean}`s` off the windows, then the integrand is interval-integrable
+on $`[a, b]`: away from the windows it is the imaginary part of the integrable index integrand, and
+the pieces are glued. -/
 private theorem intervalIntegrable_realWindingIntegrand_of_crossing_windows {γ : ℝ → ℂ}
     {a b : ℝ} {s : ℂ} (h_imm : IsPwC1ImmersionOn γ a b) (hab : a ≤ b) (T : Finset ℝ) {ρ : ℝ}
     (ρ_lip : ℝ → ℝ) (hρ_pos : 0 < ρ) (h_endpts : ∀ t ∈ T, a + ρ < t ∧ t < b - ρ)
@@ -330,21 +351,23 @@ private theorem intervalIntegrable_realWindingIntegrand_of_crossing_windows {γ 
       (hρ_le_ρlip t ((Finset.mem_sort _).mp ht)))
     (fun u hu h_avoid ↦ hm u hu fun t ht ↦ h_avoid t ((Finset.mem_sort _).mpr ht))
 
-/-- **The real bounded-integrand formula's boundedness, integrability, and Cauchy-PV facts, from
-interior crossings alone** (Hungerbühler–Wasem Prop 2.3's analytic content). Unlike
-`windingNumber_eq_real_integral_of_closed_interior_crossings` below, this needs no closedness
-assumption -- the caller must instead directly supply that every crossing of `s` is interior,
-which closedness would otherwise buy for free (an endpoint avoiding `s` forces the other endpoint
-to as well, so no crossing can sit exactly at either). Closedness's other role is to show the
-principal value's real part vanishes, which is a one-line addition on top of what this theorem
-already supplies (`L.re = Real.log ‖γ b - s‖ - Real.log ‖γ a - s‖`, zero exactly when `γ a = γ b`).
+/-- *The real bounded-integrand formula's boundedness, integrability, and Cauchy-PV facts, from
+interior crossings alone* (Hungerbühler–Wasem Prop 2.3's analytic content). Unlike
+{forward}`windingNumber_eq_real_integral_of_closed_interior_crossings` below, this needs no
+closedness assumption -- the caller must instead directly supply that every crossing of {lean}`s` is
+interior, which closedness would otherwise buy for free (an endpoint avoiding {lean}`s` forces the
+other endpoint to as well, so no crossing can sit exactly at either). Closedness's other role is to
+show the principal value's real part vanishes, which is a one-line addition on top of what this
+theorem already supplies ($`\operatorname{Re} L = \log \|\gamma(b) - s\| - \log \|\gamma(a) - s\|`,
+zero exactly when {lean}`γ a = γ b`).
 
-Unlike the off-curve case, the real winding integrand `h t := realWindingIntegrand (γ t - s)
-(deriv γ t)`'s boundedness and interval-integrability are not assumed here: both are derived from
-the crossing regularity, via
-`exists_isBounded_image_realWindingIntegrand_of_lipschitzOnWith_derivWithin_corner`'s boundedness
-at each `C^{1,1}` crossing, its continuity off the crossing itself giving the measurability half,
-and the ordinary avoidance argument between crossings — the actual content of HW Prop 2.3. -/
+Unlike the off-curve case, the real winding integrand $`h` :=
+{lean}`fun t ↦ realWindingIntegrand (γ t - s) (deriv γ t)`'s boundedness and interval-integrability
+are not assumed here: both are derived from the crossing regularity, via
+{name}`exists_isBounded_image_realWindingIntegrand_of_lipschitzOnWith_derivWithin_corner`'s
+boundedness at each $`C^{1,1}` crossing, its continuity off the crossing itself giving the
+measurability half, and the ordinary avoidance argument between crossings — the actual content of HW
+Prop 2.3. -/
 private theorem isBounded_intervalIntegrable_cauchyPV_of_interior_crossings
     {γ : ℝ → ℂ} {a b : ℝ} {s : ℂ} (h_imm : IsPwC1ImmersionOn γ a b) (hab : a ≤ b)
     (h_interior : ∀ t ∈ Icc a b, γ t = s → t ∈ Ioo a b)
@@ -404,14 +427,14 @@ private theorem isBounded_intervalIntegrable_cauchyPV_of_interior_crossings
       hR_bdd hm_pos hm
   exact ⟨h_bdd, h_int, L, hHCPV, hRe0, hIm⟩
 
-/-- **The `uIcc`-generic (orientation-generic) form of
-`isBounded_intervalIntegrable_cauchyPV_of_interior_crossings`.** Supplies the same triple —
-boundedness, interval-integrability, and the Cauchy-PV witness with its real and imaginary
-parts — without an `a ≤ b` hypothesis, by reducing to that `a ≤ b`-ordered theorem and, in the
-reversed case, negating the principal value and flipping the integral (`HasCauchyPVAt.symm`,
-`intervalIntegral.integral_symm`) to convert the result back to the caller's own order. The
-two public projections below (and `windingNumber_eq_real_integral_of_closed_interior_crossings`)
-all read off this one. -/
+/-- *The {name}`uIcc`-generic (orientation-generic) form of
+{name}`isBounded_intervalIntegrable_cauchyPV_of_interior_crossings`.* Supplies the same triple —
+boundedness, interval-integrability, and the Cauchy-PV witness with its real and imaginary parts —
+without an $`a \le b` hypothesis, by reducing to that $`a \le b`-ordered theorem and, in the
+reversed case, negating the principal value and flipping the integral ({name}`HasCauchyPVAt.symm`,
+{name}`intervalIntegral.integral_symm`) to convert the result back to the caller's own order. The
+two public projections below (and
+{forward}`windingNumber_eq_real_integral_of_closed_interior_crossings`) all read off this one. -/
 private theorem isBounded_intervalIntegrable_cauchyPV_of_interior_crossings_uIcc
     {γ : ℝ → ℂ} {a b : ℝ} {s : ℂ} (h_imm : IsPwC1ImmersionOn γ a b)
     (h_interior : ∀ t ∈ uIcc a b, γ t = s → t ∈ Ioo (min a b) (max a b))
@@ -436,11 +459,12 @@ private theorem isBounded_intervalIntegrable_cauchyPV_of_interior_crossings_uIcc
       ring
     · rw [Complex.neg_im, hIm, intervalIntegral.integral_symm, neg_neg]
 
-/-- **The real winding integrand is bounded on all of `[[a, b]]` for an immersion with interior
-crossings** (Hungerbühler–Wasem Prop 2.3, boundedness half). Needs no closedness, only that every
-crossing of `s` is interior to `[[a, b]]`. Orientation-generic, like `IsPwC1ImmersionOn` itself:
-no `a ≤ b` is needed. See `windingNumber_eq_real_integral_of_closed_interior_crossings` below for
-the closed-curve equality and the full documentation of `hγ_lip`. -/
+/-- *The real winding integrand is bounded on all of $`[[a, b]]` for an immersion with interior
+crossings* (Hungerbühler–Wasem Prop 2.3, boundedness half). Needs no closedness, only that every
+crossing of {lean}`s` is interior to $`[[a, b]]`. Orientation-generic, like
+{name}`IsPwC1ImmersionOn` itself: no $`a \le b` is needed. See
+{forward}`windingNumber_eq_real_integral_of_closed_interior_crossings` below for the closed-curve
+equality and the full documentation of {lean}`hγ_lip`. -/
 theorem isBounded_image_realWindingIntegrand_of_interior_crossings
     {γ : ℝ → ℂ} {a b : ℝ} {s : ℂ} (h_imm : IsPwC1ImmersionOn γ a b)
     (h_interior : ∀ t ∈ uIcc a b, γ t = s → t ∈ Ioo (min a b) (max a b))
@@ -448,11 +472,11 @@ theorem isBounded_image_realWindingIntegrand_of_interior_crossings
     Bornology.IsBounded ((fun t ↦ realWindingIntegrand (γ t - s) (deriv γ t)) '' uIcc a b) :=
   (isBounded_intervalIntegrable_cauchyPV_of_interior_crossings_uIcc h_imm h_interior hγ_lip).1
 
-/-- **The real winding integrand is interval-integrable along an immersion with interior
-crossings** (Hungerbühler–Wasem Prop 2.3, integrability half). Needs no closedness, only that
-every crossing of `s` is interior to `[[a, b]]`. Orientation-generic, like `IsPwC1ImmersionOn`
-itself: no `a ≤ b` is needed. See `windingNumber_eq_real_integral_of_closed_interior_crossings`
-below for the closed-curve equality and the full documentation of `hγ_lip`. -/
+/-- *The real winding integrand is interval-integrable along an immersion with interior crossings*
+(Hungerbühler–Wasem Prop 2.3, integrability half). Needs no closedness, only that every crossing of
+{lean}`s` is interior to $`[[a, b]]`. Orientation-generic, like {name}`IsPwC1ImmersionOn` itself: no
+$`a \le b` is needed. See {forward}`windingNumber_eq_real_integral_of_closed_interior_crossings`
+below for the closed-curve equality and the full documentation of {lean}`hγ_lip`. -/
 theorem intervalIntegrable_realWindingIntegrand_of_interior_crossings
     {γ : ℝ → ℂ} {a b : ℝ} {s : ℂ} (h_imm : IsPwC1ImmersionOn γ a b)
     (h_interior : ∀ t ∈ uIcc a b, γ t = s → t ∈ Ioo (min a b) (max a b))
@@ -460,22 +484,23 @@ theorem intervalIntegrable_realWindingIntegrand_of_interior_crossings
     IntervalIntegrable (fun t ↦ realWindingIntegrand (γ t - s) (deriv γ t)) volume a b :=
   (isBounded_intervalIntegrable_cauchyPV_of_interior_crossings_uIcc h_imm h_interior hγ_lip).2.1
 
-/-- **The real bounded-integrand formula, allowing crossings** (Hungerbühler–Wasem Prop 2.3).
-For a closed piecewise-`C¹` immersion `γ` on `[[a, b]]` that avoids `s` at the basepoint `a`
-(`hsa`, so also at `b` by closedness — every other crossing of `s`, if any, is automatically
-interior to `[[a, b]]`) and is `C^{1,1}` on each side of any such crossing (`derivWithin γ`
-Lipschitz on a one-sided closed piece ending or starting there, `hγ_lip` — the two sides need not
-agree, so a crossing may coincide with a breakpoint of the immersion) — in particular satisfied
-vacuously if `γ` never meets `s` — the generalized winding number `n_s(γ)` is a real number equal
-to its ordinary (non-principal-value) integral:
+/-- *The real bounded-integrand formula, allowing crossings* (Hungerbühler–Wasem Prop 2.3). For a
+closed piecewise-$`C^1` immersion {lean}`γ` on $`[[a, b]]` that avoids {lean}`s` at the basepoint
+{lean}`a` ({lean}`hsa`, so also at {lean}`b` by closedness — every other crossing of {lean}`s`, if
+any, is automatically interior to $`[[a, b]]`) and is $`C^{1,1}` on each side of any such crossing
+({lean}`derivWithin γ` Lipschitz on a one-sided closed piece ending or starting there,
+{lean}`hγ_lip` — the two sides need not agree, so a crossing may coincide with a breakpoint of the
+immersion) — in particular satisfied vacuously if {lean}`γ` never meets {lean}`s` — the generalized
+winding number $`n_s(\gamma)` is a real number equal to its ordinary (non-principal-value) integral:
 
-`n_s(γ) = (1 / 2π) ∫_a^b (x ẏ - y ẋ) / (x² + y²) dt`, `x + i y = γ - s`.
+$`n_s(\gamma) = \frac{1}{2\pi} \int_a^b \frac{x \dot{y} - y \dot{x}}{x^2 + y^2} \, dt`,
+$`x + i y = \gamma - s`.
 
-The two sides of a crossing need not agree: `hγ_lip` allows the crossing to coincide with a
-breakpoint of the piecewise-`C¹` immersion (a corner), matching Hungerbühler–Wasem's own proof of
+The two sides of a crossing need not agree: {lean}`hγ_lip` allows the crossing to coincide with a
+breakpoint of the piecewise-$`C^1` immersion (a corner), matching Hungerbühler–Wasem's own proof of
 Prop 2.3, which handles that case via the same one-sided splitting (arXiv:1808.00997, p. 9).
-Orientation-generic, like `windingNumber` and `intervalIntegral` themselves: no `a ≤ b` is
-needed. -/
+Orientation-generic, like {name}`windingNumber` and {name}`intervalIntegral` themselves: no
+$`a \le b` is needed. -/
 theorem windingNumber_eq_real_integral_of_closed_interior_crossings
     {γ : ℝ → ℂ} {a b : ℝ} {s : ℂ} (h_imm : IsPwC1ImmersionOn γ a b)
     (hclosed : γ a = γ b) (hsa : γ a ≠ s)

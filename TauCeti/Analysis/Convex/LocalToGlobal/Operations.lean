@@ -10,52 +10,56 @@ public import TauCeti.Analysis.Convex.LocalToGlobal
 public import TauCeti.Topology.Maps.Proper.Basic
 public import Mathlib.Topology.Algebra.Group.Pointwise
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Operations on convexity charts
 
-A convexity chart of a map `f : X → E` (`TauCeti.IsConvexChart`) is an open set `U` on which `f`
-is open onto its image, the image `f '' U` being convex, with preconnected fibres. These are the
-local data of the local-to-global principle for convexity. This file records how convexity charts
-behave under the operations that move them between spaces, as in the proof of Kirwan's convexity
-theorem, where charts of the torus moment map of a symplectic cross-section become charts of the
-moment map of the whole group.
+A convexity chart of a map $`f : X \to E` ({name}`TauCeti.IsConvexChart`) is an open set $`U` on
+which $`f` is open onto its image, the image $`f '' U` being convex, with preconnected fibres. These
+are the local data of the local-to-global principle for convexity. This file records how convexity
+charts behave under the operations that move them between spaces, as in the proof of Kirwan's
+convexity theorem, where charts of the torus moment map of a symplectic cross-section become charts
+of the moment map of the whole group.
 
-* **Local model of the image.** On a convexity chart `U` where `f` is continuous, `f` maps the
-  neighbourhood filter of each point `x` onto the neighbourhood filter of `f x` within `f '' U`
-  (`TauCeti.IsConvexChart.map_nhds_eq_nhdsWithin_image`), so the local shape of the image near
-  `f x` is that of the image of the chart.
-* **Congruence and shrinking.** A convexity chart of `f` is one of every map agreeing with `f` on
-  it (`TauCeti.IsConvexChart.congr`), and when `f` is continuous on it, its trace `U ∩ f ⁻¹' O` on
-  the preimage of an open convex set `O` is again a convexity chart
-  (`TauCeti.IsConvexChart.inter_preimage`).
-* **Injective linear maps.** Composing with an injective continuous linear map out of a
+* *Local model of the image.* On a convexity chart $`U` where $`f` is continuous, $`f` maps the
+  neighbourhood filter of each point $`x` onto the neighbourhood filter of $`f(x)` within $`f '' U`
+  ({forward}`TauCeti.IsConvexChart.map_nhds_eq_nhdsWithin_image`), so the local shape of the image
+  near $`f(x)` is that of the image of the chart.
+* *Congruence and shrinking.* A convexity chart of $`f` is one of every map agreeing with $`f` on it
+  ({forward}`TauCeti.IsConvexChart.congr`), and when $`f` is continuous on it, its trace
+  {forward_lean}`U ∩ f ⁻¹' O` on the preimage of an open convex set $`O` is again a convexity chart
+  ({forward}`TauCeti.IsConvexChart.inter_preimage`).
+* *Injective linear maps.* Composing with an injective continuous linear map out of a
   finite-dimensional space preserves convexity charts
-  (`TauCeti.IsConvexChart.continuousLinearMap_comp`).
-* **Preconnectedness.** A convexity chart is preconnected
-  (`TauCeti.IsConvexChart.isPreconnected`), being the preimage of its convex image.
-* **Embeddings.** A convexity chart contained in the image of an embedding `e` pulls back to a
-  convexity chart of `f ∘ e` (`TauCeti.IsConvexChart.comp_isEmbedding`).
-* **Open maps.** A convexity chart `U` of `f ∘ π` pushes forward to the convexity chart `π '' U`
-  of `f` along a continuous open map `π` (`TauCeti.IsConvexChart.image_of_isOpenMap`).
-* **Saturation.** Let a preconnected group `G` act continuously on `X`, let `f` be invariant, and
-  let `ι : S → X` be continuous. If `V` is a convexity chart of `f ∘ ι` whose saturation
-  `G • ι(V)` is open, then that saturation is a convexity chart of `f`
-  (`TauCeti.IsConvexChart.univ_smul_image`): its image is `f(ι(V))`, its fibres are the
-  saturations of those of `f ∘ ι` in `V`, and `f` maps an open subset `W` of it onto the image of
-  the open set `V ∩ ι⁻¹(G • W)`.
-* **Components of a preimage.** If `φ` is proper and every point of the preimage `φ⁻¹(W)` of a
-  convex open set lies in a convexity chart inside `φ⁻¹(W)`, then `φ` maps every connected
-  component of `φ⁻¹(W)` onto a convex set, with preconnected fibres
-  (`IsProperMap.convex_image_connectedComponentIn_of_isConvexChart`,
-  `IsProperMap.isPreconnected_connectedComponentIn_inter_preimage_singleton_of_isConvexChart`).
-  The component is a connected space, its convexity charts are those of `φ⁻¹(W)` meeting it, and
-  `φ` is proper from it into `W` (`IsProperMap.codRestrict_connectedComponentIn`), so the
-  local-to-global principle applies.
+  ({forward}`TauCeti.IsConvexChart.continuousLinearMap_comp`).
+* *Preconnectedness.* A convexity chart is preconnected
+  ({forward}`TauCeti.IsConvexChart.isPreconnected`), being the preimage of its convex image.
+* *Embeddings.* A convexity chart contained in the image of an embedding $`e` pulls back to a
+  convexity chart of $`f \circ e` ({forward}`TauCeti.IsConvexChart.comp_isEmbedding`).
+* *Open maps.* A convexity chart $`U` of $`f \circ \pi` pushes forward to the convexity chart
+  $`\pi '' U` of $`f` along a continuous open map $`\pi`
+  ({forward}`TauCeti.IsConvexChart.image_of_isOpenMap`).
+* *Saturation.* Let a preconnected group $`G` act continuously on $`X`, let $`f` be invariant, and
+  let $`\iota : S \to X` be continuous. If $`V` is a convexity chart of $`f \circ \iota` whose
+  saturation $`G \cdot \iota(V)` is open, then that saturation is a convexity chart of $`f`
+  ({forward}`TauCeti.IsConvexChart.univ_smul_image`): its image is $`f(\iota(V))`, its fibres are
+  the saturations of those of $`f \circ \iota` in $`V`, and $`f` maps an open subset $`W` of it onto
+  the image of the open set $`V \cap \iota^{-1}(G \cdot W)`.
+* *Components of a preimage.* If $`\varphi` is proper and every point of the preimage
+  $`\varphi^{-1}(W)` of a convex open set lies in a convexity chart inside $`\varphi^{-1}(W)`, then
+  $`\varphi` maps every connected component of $`\varphi^{-1}(W)` onto a convex set, with
+  preconnected fibres ({forward}`IsProperMap.convex_image_connectedComponentIn_of_isConvexChart`,
+  {forward}`IsProperMap.isPreconnected_connectedComponentIn_inter_preimage_singleton_of_isConvexChart`).
+  The component is a connected space, its convexity charts are those of $`\varphi^{-1}(W)` meeting
+  it, and $`\varphi` is proper from it into $`W`
+  ({name}`IsProperMap.codRestrict_connectedComponentIn`), so the local-to-global principle applies.
 
 ## References
 
-* J. Hilgert, K.-H. Neeb, W. Plank, *Symplectic convexity theorems and coadjoint orbits*,
+* J. Hilgert, K.-H. Neeb, W. Plank, _Symplectic convexity theorems and coadjoint orbits_,
   Compositio Mathematica 94 (1994), 129–180, Sections 3 and 4.
 -/
 
@@ -69,7 +73,8 @@ namespace TauCeti.IsConvexChart
 variable {X E : Type*} [TopologicalSpace X] [NormedAddCommGroup E] [NormedSpace ℝ E]
   {f g : X → E} {U : Set X}
 
-/-- A convexity chart of `f` is a convexity chart of every map agreeing with `f` on it. -/
+/-- A convexity chart of {lean}`f` is a convexity chart of every map agreeing with {lean}`f` on it.
+-/
 theorem congr (hU : IsConvexChart f U) (hfg : EqOn f g U) : IsConvexChart g U where
   isOpen := hU.isOpen
   convex_image := hfg.image_eq ▸ hU.convex_image
@@ -82,9 +87,9 @@ theorem congr (hU : IsConvexChart f U) (hfg : EqOn f g U) : IsConvexChart g U wh
     simp only [mem_inter_iff, mem_preimage, mem_singleton_iff]
     exact ⟨fun ⟨hx, h⟩ ↦ ⟨hx, (hfg hx).trans h⟩, fun ⟨hx, h⟩ ↦ ⟨hx, (hfg hx).symm.trans h⟩⟩
 
-/-- **A convexity chart is a local model of the image.** If `f` is continuous on a convexity chart
-`U`, then at every point `x ∈ U` it maps the neighbourhood filter of `x` onto the neighbourhood
-filter of `f x` within the image `f '' U`. -/
+/-- *A convexity chart is a local model of the image.* If {lean}`f` is continuous on a convexity
+chart {lean}`U`, then at every point $`x \in U` it maps the neighbourhood filter of {lean}`x` onto
+the neighbourhood filter of {lean}`f x` within the image $`f '' U`. -/
 theorem map_nhds_eq_nhdsWithin_image (hU : IsConvexChart f U) (hf : ContinuousOn f U) {x : X}
     (hx : x ∈ U) :
     map f (𝓝 x) = 𝓝[f '' U] (f x) := by
@@ -97,8 +102,9 @@ theorem map_nhds_eq_nhdsWithin_image (hU : IsConvexChart f U) (hf : ContinuousOn
     (hU.image_mem_nhdsWithin W (hWS.trans inter_subset_left) hWo x hxW)
     ((image_mono (hWS.trans inter_subset_right)).trans (image_preimage_subset f S))
 
-/-- **Shrinking a convexity chart.** If `f` is continuous on a convexity chart `U`, the trace
-`U ∩ f ⁻¹' O` of `U` on the preimage of an open convex set `O` is a convexity chart. -/
+/-- *Shrinking a convexity chart.* If {lean}`f` is continuous on a convexity chart {lean}`U`, the
+trace {lean}`U ∩ f ⁻¹' O` of {lean}`U` on the preimage of an open convex set {lean}`O` is a
+convexity chart. -/
 theorem inter_preimage (hU : IsConvexChart f U) (hf : ContinuousOn f U) {O : Set E}
     (hO : IsOpen O) (hOc : Convex ℝ O) : IsConvexChart f (U ∩ f ⁻¹' O) where
   isOpen := hf.isOpen_inter_preimage hU.isOpen hO
@@ -118,8 +124,8 @@ theorem inter_preimage (hU : IsConvexChart f U) (hf : ContinuousOn f U) {O : Set
       refine eq_empty_of_forall_notMem fun x ⟨⟨_, hxO⟩, hx⟩ ↦ hv ?_
       rwa [mem_preimage, mem_singleton_iff.mp hx] at hxO
 
-/-- **Composing with an injective linear map.** If `L` is an injective continuous linear map out
-of a finite-dimensional space, a convexity chart of `f` is one of `L ∘ f`. -/
+/-- *Composing with an injective linear map.* If {lean}`L` is an injective continuous linear map out
+of a finite-dimensional space, a convexity chart of {lean}`f` is one of $`L \circ f`. -/
 theorem continuousLinearMap_comp [FiniteDimensional ℝ E] {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] (hU : IsConvexChart f U) (L : E →L[ℝ] F) (hL : Injective L) :
     IsConvexChart (L ∘ f) U where
@@ -143,14 +149,14 @@ theorem continuousLinearMap_comp [FiniteDimensional ℝ E] {F : Type*} [NormedAd
     · convert isPreconnected_empty
       exact eq_empty_of_forall_notMem fun x ⟨_, hx⟩ ↦ hv ⟨f x, hx⟩
 
-/-- **A convexity chart is preconnected**: it is the preimage of its image, which is convex. -/
+/-- *A convexity chart is preconnected*: it is the preimage of its image, which is convex. -/
 theorem isPreconnected (hU : IsConvexChart f U) : IsPreconnected U := by
   simpa [inter_eq_left.mpr (subset_preimage_image f U)] using
     hU.isPreconnected_inter_preimage hU.convex_image.isPreconnected subset_rfl
 
-/-- **Pulling back along an embedding.** If `e : Y → X` is an embedding and the convexity chart
-`U` of `f` lies in the image of `e`, then `e ⁻¹' U` is a convexity chart of `f ∘ e`. The image of
-`e` need not be open. -/
+/-- *Pulling back along an embedding.* If $`e : Y \to X` is an embedding and the convexity chart
+{lean}`U` of {lean}`f` lies in the image of {lean}`e`, then {lean}`e ⁻¹' U` is a convexity chart of
+$`f \circ e`. The image of {lean}`e` need not be open. -/
 theorem comp_isEmbedding {Y : Type*} [TopologicalSpace Y] {e : Y → X} (he : IsEmbedding e)
     (hU : IsConvexChart f U) (hUe : U ⊆ range e) : IsConvexChart (f ∘ e) (e ⁻¹' U) where
   isOpen := hU.isOpen.preimage he.continuous
@@ -172,10 +178,10 @@ theorem comp_isEmbedding {Y : Type*} [TopologicalSpace Y] {e : Y → X} (he : Is
       image_preimage_eq_of_subset (inter_subset_left.trans hUe)]
     exact hU.isPreconnected_inter_preimage_singleton v
 
-/-- **Pushing forward along an open map.** If `π : Y → X` is continuous and open and `U` is a
-convexity chart of `f ∘ π`, then `π '' U` is a convexity chart of `f`: it has the same image, and
-its fibres are the images of those of `f ∘ π` in `U`. This carries convexity charts from a space of
-representatives to a quotient, such as a balanced product. -/
+/-- *Pushing forward along an open map.* If $`\pi : Y \to X` is continuous and open and {lean}`U` is
+a convexity chart of $`f \circ \pi`, then $`\pi '' U` is a convexity chart of {lean}`f`: it has the
+same image, and its fibres are the images of those of $`f \circ \pi` in {lean}`U`. This carries
+convexity charts from a space of representatives to a quotient, such as a balanced product. -/
 theorem image_of_isOpenMap {Y : Type*} [TopologicalSpace Y] {π : Y → X} (hπc : Continuous π)
     (hπ : IsOpenMap π) {U : Set Y} (hU : IsConvexChart (f ∘ π) U) : IsConvexChart f (π '' U) where
   isOpen := hπ U hU.isOpen
@@ -205,9 +211,10 @@ variable {G : Type*} [Group G] [TopologicalSpace G] [MulAction G X]
 
 variable [PreconnectedSpace G] [ContinuousSMul G X]
 
-/-- **Saturating a convexity chart.** Let a preconnected group `G` act continuously on `X`, let
-`f` be `G`-invariant, and let `ι : S → X` be continuous. If `V` is a convexity chart of `f ∘ ι`
-whose saturation `G • ι(V)` is open, then this saturation is a convexity chart of `f`. -/
+/-- *Saturating a convexity chart.* Let a preconnected group {lean}`G` act continuously on
+{lean}`X`, let {lean}`f` be {lean}`G`-invariant, and let $`\iota : S \to X` be continuous. If
+{lean}`V` is a convexity chart of $`f \circ \iota` whose saturation $`G \cdot \iota(V)` is open,
+then this saturation is a convexity chart of {lean}`f`. -/
 theorem univ_smul_image {S : Type*} [TopologicalSpace S] {ι : S → X} (hι : Continuous ι)
     (hf : ∀ (g : G) x, f (g • x) = f x) {V : Set S} (hV : IsConvexChart (f ∘ ι) V)
     (hVo : IsOpen ((univ : Set G) • (ι '' V))) :
@@ -254,9 +261,10 @@ namespace TauCeti
 variable {X E : Type*} [TopologicalSpace X] [T2Space X] [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {φ : X → E} {W : Set E}
 
-/-- On a connected component `K` of the preimage `φ⁻¹(W)` of a convex open set under a proper map
-with convexity charts inside `φ⁻¹(W)`, the local-to-global principle applies to `φ` restricted to
-`K`, as a map proper into `W`: its image is convex and its fibres are preconnected. -/
+/-- On a connected component $`K` of the preimage $`\varphi^{-1}(W)` of a convex open set under a
+proper map with convexity charts inside $`\varphi^{-1}(W)`, the local-to-global principle applies to
+{lean}`φ` restricted to $`K`, as a map proper into {lean}`W`: its image is convex and its fibres are
+preconnected. -/
 private theorem convex_image_and_isPreconnected_connectedComponentIn (hφ : IsProperMap φ)
     (hW : IsOpen W) (hWc : Convex ℝ W)
     (hloc : ∀ x ∈ φ ⁻¹' W, ∃ U ⊆ φ ⁻¹' W, x ∈ U ∧ IsConvexChart φ U) (x₀ : X) :
@@ -295,19 +303,21 @@ open TauCeti
 variable {X E : Type*} [TopologicalSpace X] [T2Space X] [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {φ : X → E} {W : Set E}
 
-/-- **The local-to-global principle on the components of a preimage.** Let `φ` be a proper map from
-a Hausdorff space to a finite-dimensional real normed space and `W` a convex open set, and suppose
-every point of `φ⁻¹(W)` lies in a convexity chart of `φ` contained in `φ⁻¹(W)`. Then `φ` maps
-every connected component of `φ⁻¹(W)` onto a convex set. -/
+/-- *The local-to-global principle on the components of a preimage.* Let {lean}`φ` be a proper map
+from a Hausdorff space to a finite-dimensional real normed space and {lean}`W` a convex open set,
+and suppose every point of $`\varphi^{-1}(W)` lies in a convexity chart of {lean}`φ` contained in
+$`\varphi^{-1}(W)`. Then {lean}`φ` maps every connected component of $`\varphi^{-1}(W)` onto a
+convex set. -/
 theorem convex_image_connectedComponentIn_of_isConvexChart (hφ : IsProperMap φ) (hW : IsOpen W)
     (hWc : Convex ℝ W) (hloc : ∀ x ∈ φ ⁻¹' W, ∃ U ⊆ φ ⁻¹' W, x ∈ U ∧ IsConvexChart φ U)
     (x₀ : X) : Convex ℝ (φ '' connectedComponentIn (φ ⁻¹' W) x₀) :=
   (convex_image_and_isPreconnected_connectedComponentIn hφ hW hWc hloc x₀).1
 
-/-- **The local-to-global principle for fibres on the components of a preimage.** Let `φ` be a
-proper map from a Hausdorff space to a finite-dimensional real normed space and `W` a convex open
-set, and suppose every point of `φ⁻¹(W)` lies in a convexity chart of `φ` contained in `φ⁻¹(W)`.
-Then the fibres of `φ` in every connected component of `φ⁻¹(W)` are preconnected. -/
+/-- *The local-to-global principle for fibres on the components of a preimage.* Let {lean}`φ` be a
+proper map from a Hausdorff space to a finite-dimensional real normed space and {lean}`W` a convex
+open set, and suppose every point of $`\varphi^{-1}(W)` lies in a convexity chart of {lean}`φ`
+contained in $`\varphi^{-1}(W)`. Then the fibres of {lean}`φ` in every connected component of
+$`\varphi^{-1}(W)` are preconnected. -/
 theorem isPreconnected_connectedComponentIn_inter_preimage_singleton_of_isConvexChart
     (hφ : IsProperMap φ) (hW : IsOpen W) (hWc : Convex ℝ W)
     (hloc : ∀ x ∈ φ ⁻¹' W, ∃ U ⊆ φ ⁻¹' W, x ∈ U ∧ IsConvexChart φ U) (x₀ : X) (v : E) :

@@ -11,42 +11,47 @@ import TauCeti.Analysis.Calculus.ContDiff.Bounds
 import TauCeti.Analysis.Sobolev.Local.Multiplication.Bound.ContDiff
 import TauCeti.Analysis.Sobolev.Local.SmoothCoefficients
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Interior estimates and regularity for `∂bar` plus a zeroth-order term
+# Interior estimates and regularity for $`\partial\operatorname{bar}` plus a zeroth-order term
 
-Let `U` be an open planar set whose closure is compact and contained in an open set `O`, and let
-`F` be a finite-dimensional complex normed space. For `1 < p < ∞` and every `k`, a map `u` that is
-`C^{k+1}` on `U` is bounded in `W^{k+1,p}` near any compact `K ⊆ U` by the `W^{k,p}(U)` norm of
-`g = ∂bar u + Z u` and the `W^{k,p}(U)` norm of `u`, for any field `Z` of real-linear maps that is
-`Cᵏ` on `O` (`TauCeti.exists_eLpNormWkp_le_of_eqOn_complexAntilinearPartL_add`).
+Let $`U` be an open planar set whose closure is compact and contained in an open set $`O`, and let
+$`F` be a finite-dimensional complex normed space. For $`1 < p < \infty` and every $`k`, a map $`u`
+that is $`C^{k+1}` on $`U` is bounded in $`W^{k+1,p}` near any compact $`K \subseteq U` by the
+$`W^{k,p}(U)` norm of $`g = \partial\operatorname{bar}(u) + Z(u)` and the $`W^{k,p}(U)` norm of
+$`u`, for any field $`Z` of real-linear maps that is $`C^k` on $`O`
+({forward}`TauCeti.exists_eLpNormWkp_le_of_eqOn_complexAntilinearPartL_add`).
 
-The case `Z = 0` (`TauCeti.exists_eLpNormWkp_succ_le_of_contDiffOn`) is the interior estimate
-`TauCeti.exists_eLpNormWkp_le_of_hasWeakConjWirtingerDerivOn`, for `C^{k+1}` maps and transported
-from a Euclidean space to `F` along a complex linear isomorphism. The zeroth-order term is then
-handled by the Leibniz bound `TauCeti.eLpNormWkp_clm_apply_le`.
+The case $`Z = 0` ({forward}`TauCeti.exists_eLpNormWkp_succ_le_of_contDiffOn`) is the interior
+estimate {name}`TauCeti.exists_eLpNormWkp_le_of_hasWeakConjWirtingerDerivOn`, for $`C^{k+1}` maps
+and transported from a Euclidean space to $`F` along a complex linear isomorphism. The zeroth-order
+term is then handled by the Leibniz bound {name}`TauCeti.eLpNormWkp_clm_apply_le`.
 
-The matching regularity statement needs no smoothness of `u`: a locally `Lᵖ` map `u` with a weak
-derivative, whose `∂bar u + Z u` agrees almost everywhere with a map in `W^{k,p}_loc`, lies in
-`W^{k+1,p}_loc` (`TauCeti.memWkpLoc_succ_of_complexAntilinearPartL_add_ae_eq`), for `Z` of class
-`Cᵏ`. It follows from the regularity of `∂bar`,
-`TauCeti.HasWeakConjWirtingerDerivOn.memWkpLoc_succ`, by raising the order one step at a time.
+The matching regularity statement needs no smoothness of $`u`: a locally $`L^p` map $`u` with a weak
+derivative, whose $`\partial\operatorname{bar}(u) + Z(u)` agrees almost everywhere with a map in
+$`W^{k,p}_{\mathrm{loc}}`, lies in $`W^{k+1,p}_{\mathrm{loc}}`
+({forward}`TauCeti.memWkpLoc_succ_of_complexAntilinearPartL_add_ae_eq`), for $`Z` of class $`C^k`.
+It follows from the regularity of $`\partial\operatorname{bar}`,
+{name}`TauCeti.HasWeakConjWirtingerDerivOn.memWkpLoc_succ`, by raising the order one step at a time.
 
 ## Main results
 
-* `TauCeti.exists_eLpNormWkp_succ_le_of_contDiffOn`: the interior estimate for `∂bar` of `C^{k+1}`
-  maps with values in `F`.
-* `TauCeti.exists_eLpNormWkp_le_of_eqOn_complexAntilinearPartL_add`: the interior estimate for
-  `∂bar` plus a zeroth-order term.
-* `TauCeti.memWkpLoc_succ_of_hasWeakFDerivOn_of_memWkpLoc_complexAntilinearPartL`: interior
-  regularity for `∂bar` of a weakly differentiable map with values in `F`.
-* `TauCeti.memWkpLoc_succ_of_complexAntilinearPartL_add_ae_eq`: interior regularity for `∂bar` plus
-  a zeroth-order term.
+* {forward}`TauCeti.exists_eLpNormWkp_succ_le_of_contDiffOn`: the interior estimate for
+  $`\partial\operatorname{bar}` of $`C^{k+1}` maps with values in $`F`.
+* {forward}`TauCeti.exists_eLpNormWkp_le_of_eqOn_complexAntilinearPartL_add`: the interior estimate
+  for $`\partial\operatorname{bar}` plus a zeroth-order term.
+* {forward}`TauCeti.memWkpLoc_succ_of_hasWeakFDerivOn_of_memWkpLoc_complexAntilinearPartL`: interior
+  regularity for $`\partial\operatorname{bar}` of a weakly differentiable map with values in $`F`.
+* {forward}`TauCeti.memWkpLoc_succ_of_complexAntilinearPartL_add_ae_eq`: interior regularity for
+  $`\partial\operatorname{bar}` plus a zeroth-order term.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Appendix B.4.
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Appendix B.4.
 -/
 
 public section
@@ -62,10 +67,10 @@ namespace TauCeti
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedSpace ℂ F]
   [IsScalarTower ℝ ℂ F] [FiniteDimensional ℝ F] {p : ℝ≥0∞}
 
-/-- **Interior `W^{k+1,p}` estimate for `∂bar` of `Cᵏ⁺¹` maps.** The interior estimate
-`TauCeti.exists_eLpNormWkp_le_of_hasWeakConjWirtingerDerivOn` for maps that are `C^{k+1}` on the
-open set `U`, with values in a finite-dimensional complex normed space `F` whose real structure is
-any one compatible with the complex one. -/
+/-- *Interior $`W^{k+1,p}` estimate for $`\partial\operatorname{bar}` of $`C^{k+1}` maps.* The
+interior estimate {name}`TauCeti.exists_eLpNormWkp_le_of_hasWeakConjWirtingerDerivOn` for maps that
+are $`C^{k+1}` on the open set {lean}`U`, with values in a finite-dimensional complex normed space
+{lean}`F` whose real structure is any one compatible with the complex one. -/
 theorem exists_eLpNormWkp_succ_le_of_contDiffOn (hp : 1 < p) (hp_top : p ≠ ⊤) (k : ℕ)
     {U K : Set ℂ} (hU : IsOpen U) (hK : IsCompact K) (hKU : K ⊆ U) :
     ∃ W Ω' : Opens ℂ, K ⊆ W ∧ (W : Set ℂ) ⊆ Ω' ∧ (Ω' : Set ℂ) ⊆ U ∧ ∃ C : ℝ≥0, ∀ u : ℂ → F,
@@ -111,12 +116,13 @@ theorem exists_eLpNormWkp_succ_le_of_contDiffOn (hp : 1 < p) (hp_top : p ≠ ⊤
         push_cast
         ring
 
-/-- **Interior `W^{k+1,p}` estimate for `∂bar` plus a zeroth-order term.** Let `U` be open with
-compact closure inside an open set `O`, let `K ⊆ U` be compact and let `Z` be a field of real-linear
-maps that is `Cᵏ` on `O`. For `1 < p < ∞` there are an open neighbourhood `W ⊆ U` of `K` and a
-constant `C` such that every `u` that is `C^{k+1}` on `U`, with `g = ∂bar u + Z u` on `U`, satisfies
-`‖u‖_{W^{k+1,p}(W)} ≤ C (‖g‖_{W^{k,p}(U)} + ‖u‖_{W^{k,p}(U)})`. The real structure of the values is
-any one compatible with the complex structure. -/
+/-- *Interior $`W^{k+1,p}` estimate for $`\partial\operatorname{bar}` plus a zeroth-order term.* Let
+{lean}`U` be open with compact closure inside an open set {lean}`O`, let $`K \subseteq U` be compact
+and let {lean}`Z` be a field of real-linear maps that is $`C^k` on {lean}`O`. For $`1 < p < \infty`
+there are an open neighbourhood $`W \subseteq U` of {lean}`K` and a constant $`C` such that every
+$`u` that is $`C^{k+1}` on {lean}`U`, with $`g = \partial\operatorname{bar}(u) + Z(u)` on {lean}`U`,
+satisfies $`\|u\|_{W^{k+1,p}(W)} \le C (\|g\|_{W^{k,p}(U)} + \|u\|_{W^{k,p}(U)})`. The real
+structure of the values is any one compatible with the complex structure. -/
 theorem exists_eLpNormWkp_le_of_eqOn_complexAntilinearPartL_add (hp : 1 < p) (hp_top : p ≠ ⊤)
     (k : ℕ) {U O K : Set ℂ} (hU : IsOpen U) (hO : IsOpen O) (hUc : IsCompact (closure U))
     (hUO : closure U ⊆ O) (hK : IsCompact K) (hKU : K ⊆ U) {Z : ℂ → F →L[ℝ] ℂ →L[ℝ] F}
@@ -165,10 +171,12 @@ theorem exists_eLpNormWkp_le_of_eqOn_complexAntilinearPartL_add (hp : 1 < p) (hp
         push_cast
         ring
 
-/-- **Interior regularity for `∂bar` of a weakly differentiable map.** Let `1 < p < ∞` and let `u`
-be locally `Lᵖ` on an open set `Ω`, with weak derivative `Du`. If `∂bar u`, the value on `1` of the
-complex antilinear part of `Du`, lies in `W^{k,p}_loc(Ω)`, then `u` lies in `W^{k+1,p}_loc(Ω)`.
-The real structure of the values is any one compatible with the complex structure. -/
+/-- *Interior regularity for $`\partial\operatorname{bar}` of a weakly differentiable map.* Let
+$`1 < p < \infty` and let {lean}`u` be locally $`L^p` on an open set {lean}`Ω`, with weak derivative
+{lean}`Du`. If $`\partial\operatorname{bar}(u)`, the value on $`1` of the complex antilinear part of
+{lean}`Du`, lies in $`W^{k,p}_{\mathrm{loc}}(\Omega)`, then {lean}`u` lies in
+$`W^{k+1,p}_{\mathrm{loc}}(\Omega)`. The real structure of the values is any one compatible with the
+complex structure. -/
 theorem memWkpLoc_succ_of_hasWeakFDerivOn_of_memWkpLoc_complexAntilinearPartL (hp : 1 < p)
     (hp_top : p ≠ ⊤) {Ω : Opens ℂ} {k : ℕ} {u : ℂ → F} {Du : ℂ → ℂ →L[ℝ] F}
     (hu : MemLpLoc p Ω u) (hDu : HasWeakFDerivOn volume Ω u Du)
@@ -191,8 +199,10 @@ theorem memWkpLoc_succ_of_hasWeakFDerivOn_of_memWkpLoc_complexAntilinearPartL (h
   have hue := h.memWkpLoc_succ hp hp_top (hu.clm_comp eℝ) (hf.clm_comp eℝ)
   simpa [eℝ, sℝ] using hue.clm_comp sℝ
 
-/-- One step of the regularity for `∂bar` plus a zeroth-order term: if `u` is already in
-`W^{k,p}_loc(Ω)`, then so is `∂bar u = g - Z u`, and `u` is in `W^{k+1,p}_loc(Ω)`. -/
+/-- One step of the regularity for $`\partial\operatorname{bar}` plus a zeroth-order term: if
+{lean}`u` is already in $`W^{k,p}_{\mathrm{loc}}(\Omega)`, then so is
+$`\partial\operatorname{bar}(u) = g - Z(u)`, and {lean}`u` is in
+$`W^{k+1,p}_{\mathrm{loc}}(\Omega)`. -/
 private theorem memWkpLoc_succ_of_memWkpLoc_of_complexAntilinearPartL_add_ae_eq (hp : 1 < p)
     (hp_top : p ≠ ⊤) {Ω : Opens ℂ} {k : ℕ} {Z : ℂ → F →L[ℝ] ℂ →L[ℝ] F}
     (hZ : ContDiffOn ℝ k Z Ω) {u : ℂ → F} {Du g : ℂ → ℂ →L[ℝ] F} (hu : MemWkpLoc p Ω k u)
@@ -205,10 +215,12 @@ private theorem memWkpLoc_succ_of_memWkpLoc_of_complexAntilinearPartL_add_ae_eq 
   filter_upwards [heq] with z hz
   simp [← hz]
 
-/-- **Interior regularity for `∂bar` plus a zeroth-order term.** Let `1 < p < ∞`, let `Z` be a
-field of real-linear maps that is `Cᵏ` on an open set `Ω`, and let `u` be locally `Lᵖ` on `Ω` with
-weak derivative `Du`. If `∂bar u + Z u`, with `∂bar u` the complex antilinear part of `Du`, agrees
-almost everywhere with a map `g` in `W^{k,p}_loc(Ω)`, then `u` lies in `W^{k+1,p}_loc(Ω)`. -/
+/-- *Interior regularity for $`\partial\operatorname{bar}` plus a zeroth-order term.* Let
+$`1 < p < \infty`, let {lean}`Z` be a field of real-linear maps that is $`C^k` on an open set
+{lean}`Ω`, and let {lean}`u` be locally $`L^p` on {lean}`Ω` with weak derivative {lean}`Du`. If
+$`\partial\operatorname{bar}(u) + Z(u)`, with $`\partial\operatorname{bar}(u)` the complex
+antilinear part of {lean}`Du`, agrees almost everywhere with a map {lean}`g` in
+$`W^{k,p}_{\mathrm{loc}}(\Omega)`, then {lean}`u` lies in $`W^{k+1,p}_{\mathrm{loc}}(\Omega)`. -/
 theorem memWkpLoc_succ_of_complexAntilinearPartL_add_ae_eq (hp : 1 < p) (hp_top : p ≠ ⊤)
     {Ω : Opens ℂ} {k : ℕ} {Z : ℂ → F →L[ℝ] ℂ →L[ℝ] F} (hZ : ContDiffOn ℝ k Z Ω) {u : ℂ → F}
     {Du g : ℂ → ℂ →L[ℝ] F} (hu : MemLpLoc p Ω u) (hDu : HasWeakFDerivOn volume Ω u Du)

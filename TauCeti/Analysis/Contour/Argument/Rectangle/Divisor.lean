@@ -10,20 +10,23 @@ public import TauCeti.Analysis.Meromorphic.Counting.Basic
 import TauCeti.Analysis.Calculus.ContDiff.PiecewiseC1On.AbsolutelyContinuous
 import TauCeti.Analysis.Contour.Argument.Divisor
 import TauCeti.Analysis.Contour.Winding.Number.Rectangle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The divisor form of the argument principle on a rectangle
 
-`TauCeti.Contour.argumentPrinciple_rectBoundary_divisor` evaluates the integral of `f'/f`
-around a closed rectangle as `2πi` times its signed divisor count. Meromorphy on any
+{forward}`TauCeti.Contour.argumentPrinciple_rectBoundary_divisor` evaluates the integral of $`f'/f`
+around a closed rectangle as $`2\pi i` times its signed divisor count. Meromorphy on any
 set containing the rectangle and order zero on its frontier suffice; neither openness
 of that set nor analyticity of the chosen representative on the frontier is required.
 
-The proof delegates to `TauCeti.Contour.argumentPrinciple_nullHomologous_divisor`, which fills
+The proof delegates to {name}`TauCeti.Contour.argumentPrinciple_nullHomologous_divisor`, which fills
 isolated representative defects on a compact neighbourhood of the rectangle and compares divisors
 only on the rectangle, keeping the original ambient domain in the count.
 
-`TauCeti.Contour.argumentPrinciple_rectBoundary_zeroCount` gives the corresponding natural
+{forward}`TauCeti.Contour.argumentPrinciple_rectBoundary_zeroCount` gives the corresponding natural
 zero count when the rectangle contains no negative divisor values.
 -/
 
@@ -36,7 +39,7 @@ namespace TauCeti.Contour
 
 variable {f : ℂ → ℂ} {U : Set ℂ} {z w : ℂ}
 
-/-- The integral of the logarithmic derivative around a rectangle is `2πi` times its signed
+/-- The integral of the logarithmic derivative around a rectangle is $`2\pi i` times its signed
 divisor count. The ambient meromorphic set need not be open or connected; isolated changes
 of representative values on the frontier are allowed. The rectangle may be degenerate. -/
 theorem argumentPrinciple_rectBoundary_divisor (hre : z.re ≤ w.re) (him : z.im ≤ w.im)

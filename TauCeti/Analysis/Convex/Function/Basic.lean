@@ -12,37 +12,43 @@ import Mathlib.Analysis.Convex.Slope
 import Mathlib.LinearAlgebra.AffineSpace.Slope
 import Mathlib.Tactic.Linarith
 import TauCeti.Algebra.Order.Interval.Set.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convex functions: affine maps, affine pullback, level sets and increments
 
-An affine map between modules is both convex and concave on any convex set (`AffineMap.convexOn`,
-`AffineMap.concaveOn`), complementing `LinearMap.convexOn` and `LinearMap.concaveOn`. Moreover, an
-injective affine pullback preserves strict convexity (`StrictConvexOn.comp_affineMap_of_injective`);
-this is used to restrict a strictly convex function to a line before applying the strict tangent
-inequality.
+An affine map between modules is both convex and concave on any convex set
+({forward}`AffineMap.convexOn`, {forward}`AffineMap.concaveOn`), complementing
+{name}`LinearMap.convexOn` and {name}`LinearMap.concaveOn`. Moreover, an injective affine pullback
+preserves strict convexity ({forward}`StrictConvexOn.comp_affineMap_of_injective`); this is used to
+restrict a strictly convex function to a line before applying the strict tangent inequality.
 
 The contact set of an affine minorant of a convex function is convex
-(`ConvexOn.convex_contact`).
+({forward}`ConvexOn.convex_contact`).
 
 A strictly convex function of one variable takes each value at most twice
-(`StrictConvexOn.eq_or_eq_of_apply_eq`), since its slopes on adjacent intervals strictly increase.
-The increments of a convex function of one variable over a fixed width `c ≥ 0` increase
-(`ConvexOn.sub_le_sub_of_le`). A convex function of one variable below a value `m` at `x` and
-above it at `x ± ε` stays above `m` at distance at least `ε` from `x`
-(`ConvexOn.lt_of_le_abs_sub`). If a step of size `τ` in a direction does not increase a convex
-function, neither does any shorter step in that direction (`ConvexOn.map_add_smul_le_of_le`).
+({forward}`StrictConvexOn.eq_or_eq_of_apply_eq`), since its slopes on adjacent intervals strictly
+increase. The increments of a convex function of one variable over a fixed width $`c \ge 0` increase
+({forward}`ConvexOn.sub_le_sub_of_le`). A convex function of one variable below a value $`m` at $`x`
+and above it at $`x \pm \varepsilon` stays above $`m` at distance at least $`\varepsilon` from $`x`
+({forward}`ConvexOn.lt_of_le_abs_sub`). If a step of size $`\tau` in a direction does not increase a
+convex function, neither does any shorter step in that direction
+({forward}`ConvexOn.map_add_smul_le_of_le`).
 
-A convex function lies below its chords at the midpoint (`ConvexOn.map_midpoint_le`), and its
-values at two complementary points `lineMap p q t` and `lineMap q p t` of a segment add up to at
-most `f p + f q` (`ConvexOn.map_lineMap_add_map_lineMap_le`). On an interval `[a, b]` of an
-ordered field these give `2 φ ((a + b) / 2) ≤ φ x + φ (a + b - x) ≤ φ a + φ b`
-(`ConvexOn.two_mul_map_add_div_two_le`, `ConvexOn.map_add_map_add_sub_le`).
+A convex function lies below its chords at the midpoint ({forward}`ConvexOn.map_midpoint_le`), and
+its values at two complementary points $`\operatorname{lineMap}(p, q, t)` and
+$`\operatorname{lineMap}(q, p, t)` of a segment add up to at most $`f(p) + f(q)`
+({forward}`ConvexOn.map_lineMap_add_map_lineMap_le`). On an interval $`[a, b]` of an ordered field
+these give $`2 \varphi ((a + b) / 2) \le \varphi x + \varphi (a + b - x) \le \varphi a + \varphi b`
+({forward}`ConvexOn.two_mul_map_add_div_two_le`, {forward}`ConvexOn.map_add_map_add_sub_le`).
 
-A finite sum of convex functions is convex on a convex set (`TauCeti.convexOn_sum`).
+A finite sum of convex functions is convex on a convex set ({forward}`TauCeti.convexOn_sum`).
 
-`StrictConvexOn.comp_affineMap_of_injective` is extracted from the tangent argument adapted
-from the [KLS formalization](https://github.com/human-ai-mathematics/kls-lean/blob/e60bc39b18ef691263c66e2dba8d64726f18060d/formalization/FunctionalInequalities/Analysis/Convex/ContactMeasure.lean#L993).
+{forward}`StrictConvexOn.comp_affineMap_of_injective` is extracted from the tangent argument adapted
+from the [KLS
+formalization](https://github.com/human-ai-mathematics/kls-lean/blob/e60bc39b18ef691263c66e2dba8d64726f18060d/formalization/FunctionalInequalities/Analysis/Convex/ContactMeasure.lean#L993).
 -/
 
 public section
@@ -84,8 +90,9 @@ theorem StrictConvexOn.comp_affineMap_of_injective
   simp only [Function.comp_apply, Convex.combo_affine_apply hpq]
   exact hv.2 ha hb (fun h => hab (hA h)) hp hq hpq
 
-/-- A strictly convex function takes each value at most twice: if `f x = f y = c` with `x < y`,
-then every `z` with `f z = c` is `x` or `y`. -/
+/-- A strictly convex function takes each value at most twice: if {lean}`f x = c` and
+{lean}`f y = c` with $`x < y`, then every {lean}`z` with {lean}`f z = c` is {lean}`x` or {lean}`y`.
+-/
 theorem StrictConvexOn.eq_or_eq_of_apply_eq {𝕜 : Type*} [Field 𝕜] [LinearOrder 𝕜]
     [IsStrictOrderedRing 𝕜] {S : Set 𝕜} {f : 𝕜 → 𝕜} {x y z c : 𝕜}
     (hf : StrictConvexOn 𝕜 S f) (hx : x ∈ S) (hy : y ∈ S) (hz : z ∈ S) (hxy : x < y)
@@ -105,8 +112,9 @@ theorem StrictConvexOn.eq_or_eq_of_apply_eq {𝕜 : Type*} [Field 𝕜] [LinearO
   · exact h.2 hzy
   · exact key hx hz hxy hyz hfx hfy hfz
 
-/-- For a convex function on `D ⊆ 𝕜`, increments over a fixed width `c ≥ 0` increase: if `s ≤ t`
-with `s ∈ D` and `t + c ∈ D`, then `f (s + c) - f s ≤ f (t + c) - f t`. -/
+/-- For a convex function on $`D \subseteq \mathbb{k}`, increments over a fixed width $`c \ge 0`
+increase: if $`s \le t` with $`s \in D` and $`t + c \in D`, then
+{lean}`f (s + c) - f s ≤ f (t + c) - f t`. -/
 theorem ConvexOn.sub_le_sub_of_le {𝕜 : Type*} [Field 𝕜] [LinearOrder 𝕜]
     [IsStrictOrderedRing 𝕜] {D : Set 𝕜} {f : 𝕜 → 𝕜} (hf : ConvexOn 𝕜 D f) {s t c : 𝕜}
     (hs : s ∈ D) (htc : t + c ∈ D) (hc : 0 ≤ c) (hst : s ≤ t) :
@@ -128,8 +136,9 @@ theorem ConvexOn.sub_le_sub_of_le {𝕜 : Type*} [Field 𝕜] [LinearOrder 𝕜]
   simp only [slope_def_field, add_sub_cancel_left] at key
   exact (div_le_div_iff_of_pos_right hc).1 key
 
-/-- A convex function on `I` which is below `m` at `x ∈ I`, and above `m` at `x - ε` and at
-`x + ε` for some `ε > 0`, is above `m` at every point of `I` at distance at least `ε` from `x`. -/
+/-- A convex function on {lean}`I` which is below {lean}`m` at $`x \in I`, and above {lean}`m` at
+$`x - \varepsilon` and at $`x + \varepsilon` for some $`\varepsilon > 0`, is above {lean}`m` at
+every point of {lean}`I` at distance at least {lean}`ε` from {lean}`x`. -/
 theorem ConvexOn.lt_of_le_abs_sub {𝕜 : Type*} [Field 𝕜] [LinearOrder 𝕜]
     [IsStrictOrderedRing 𝕜] {φ : 𝕜 → 𝕜} {I : Set 𝕜} {x ε m a : 𝕜} (hφ : ConvexOn 𝕜 I φ)
     (hx : x ∈ I) (ha : a ∈ I) (hε : 0 < ε) (hφx : φ x < m) (hl : m < φ (x - ε))
@@ -148,9 +157,10 @@ theorem ConvexOn.lt_of_le_abs_sub {𝕜 : Type*} [Field 𝕜] [LinearOrder 𝕜]
       exact hu.trans (hφ.lt_right_of_left_lt hx ha hz (hφx.trans hu))
     · exact hu
 
-/-- If a step of size `τ` in the direction `y` from `x` does not increase a convex function `f`,
-then neither does a step of any size `0 ≤ σ ≤ τ`: the point `x + σ • y` lies on the segment from `x`
-to `x + τ • y`, so it lies in the sublevel set `{z ∈ s | f z ≤ f x}`. -/
+/-- If a step of size {lean}`τ` in the direction {lean}`y` from {lean}`x` does not increase a convex
+function {lean}`f`, then neither does a step of any size $`0 \le \sigma \le \tau`: the point
+$`x + \sigma \cdot y` lies on the segment from {lean}`x` to $`x + \tau \cdot y`, so it lies in the
+sublevel set {lean}`{z ∈ s | f z ≤ f x}`. -/
 theorem ConvexOn.map_add_smul_le_of_le {𝕜 E β : Type*} [Field 𝕜] [LinearOrder 𝕜]
     [IsStrictOrderedRing 𝕜] [AddCommGroup E] [Module 𝕜 E] [AddCommMonoid β] [PartialOrder β]
     [IsOrderedAddMonoid β] [Module 𝕜 β] [PosSMulMono 𝕜 β] {s : Set E} {f : E → β}
@@ -173,9 +183,9 @@ theorem ConvexOn.map_midpoint_le {𝕜 E β : Type*} [Ring 𝕜] [LinearOrder �
   have h2 : (0 : 𝕜) ≤ ⅟2 := invOf_nonneg.2 zero_le_two
   simpa only [midpoint_eq_smul_add, smul_add] using hf.2 hp hq h2 h2 invOf_two_add_invOf_two
 
-/-- The values of a convex function at the two complementary points `lineMap p q t` and
-`lineMap q p t` of a segment of its domain add up to at most the sum of its values at the
-endpoints. -/
+/-- The values of a convex function at the two complementary points
+$`\operatorname{lineMap}(p, q, t)` and $`\operatorname{lineMap}(q, p, t)` of a segment of its domain
+add up to at most the sum of its values at the endpoints. -/
 theorem ConvexOn.map_lineMap_add_map_lineMap_le {𝕜 E β : Type*} [CommRing 𝕜]
     [PartialOrder 𝕜] [IsOrderedRing 𝕜] [AddCommGroup E] [Module 𝕜 E] [AddCommGroup β]
     [PartialOrder β] [IsOrderedAddMonoid β] [Module 𝕜 β] {s : Set E} {f : E → β}
@@ -188,7 +198,8 @@ theorem ConvexOn.map_lineMap_add_map_lineMap_le {𝕜 E β : Type*} [CommRing �
         add_le_add (hf.2 hp hq h1 ht.1 (by ring)) (hf.2 hq hp h1 ht.1 (by ring))
     _ = f p + f q := by module
 
-/-- For `φ` convex on `[a, b]` and `x ∈ [a, b]`: `2 φ ((a + b) / 2) ≤ φ x + φ (a + b - x)`. -/
+/-- For {lean}`φ` convex on $`[a, b]` and $`x \in [a, b]`:
+$`2 \varphi ((a + b) / 2) \le \varphi x + \varphi (a + b - x)`. -/
 theorem ConvexOn.two_mul_map_add_div_two_le {𝕜 : Type*} [Field 𝕜] [LinearOrder 𝕜]
     [IsStrictOrderedRing 𝕜] {a b x : 𝕜} {φ : 𝕜 → 𝕜} (hφ : ConvexOn 𝕜 (Icc a b) φ)
     (hx : x ∈ Icc a b) : 2 * φ ((a + b) / 2) ≤ φ x + φ (a + b - x) := by
@@ -196,7 +207,8 @@ theorem ConvexOn.two_mul_map_add_div_two_le {𝕜 : Type*} [Field 𝕜] [LinearO
   simp only [midpoint_eq_smul_add, add_sub_cancel, smul_eq_mul, invOf_eq_inv, inv_mul_eq_div] at h
   linarith
 
-/-- For `φ` convex on `[a, b]` and `x ∈ [a, b]`: `φ x + φ (a + b - x) ≤ φ a + φ b`. -/
+/-- For {lean}`φ` convex on $`[a, b]` and $`x \in [a, b]`: {lean}`φ x + φ (a + b - x) ≤ φ a + φ b`.
+-/
 theorem ConvexOn.map_add_map_add_sub_le {𝕜 : Type*} [Field 𝕜] [LinearOrder 𝕜]
     [IsStrictOrderedRing 𝕜] {a b x : 𝕜} {φ : 𝕜 → 𝕜} (hφ : ConvexOn 𝕜 (Icc a b) φ)
     (hx : x ∈ Icc a b) : φ x + φ (a + b - x) ≤ φ a + φ b := by
@@ -211,8 +223,8 @@ theorem ConvexOn.map_add_map_add_sub_le {𝕜 : Type*} [Field 𝕜] [LinearOrder
 
 namespace TauCeti
 
-/-- **A finite sum of convex functions is convex.** If the functions `F i` for `i ∈ t` are convex
-on a convex set `s`, then `x ↦ ∑ i ∈ t, F i x` is convex on `s`. -/
+/-- *A finite sum of convex functions is convex.* If the functions $`F(i)` for $`i \in t` are convex
+on a convex set {lean}`s`, then {lean}`fun x => ∑ i ∈ t, F i x` is convex on {lean}`s`. -/
 theorem convexOn_sum {𝕜 E β ι : Type*} [Semiring 𝕜] [PartialOrder 𝕜] [AddCommMonoid E]
     [SMul 𝕜 E] [AddCommMonoid β] [PartialOrder β] [IsOrderedAddMonoid β] [Module 𝕜 β]
     {F : ι → E → β} {s : Set E} {t : Finset ι} (hs : Convex 𝕜 s)

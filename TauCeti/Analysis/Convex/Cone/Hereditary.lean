@@ -8,12 +8,14 @@ module
 public import Mathlib.Analysis.Convex.Cone.Basic
 public import TauCeti.Order.Hereditary
 
+set_option doc.verso true
+
 /-!
 # Order-hereditary proper cones
 
-This file records basic order-heredity (`TauCeti.IsHereditary`) facts for `ProperCone`: the
-bottom cone `⊥` (in a `T₁` partially ordered space) and the nonnegative cone `ProperCone.nonneg R E`
-are hereditary.
+This file records basic order-heredity ({name}`TauCeti.IsHereditary`) facts for {name}`ProperCone`:
+the bottom cone $`\bot` (in a $`T_1` partially ordered space) and the nonnegative cone
+{name}`ProperCone.nonneg` of $`R` and $`E` are hereditary.
 -/
 
 public section
@@ -25,7 +27,7 @@ open TauCeti
 variable {R E : Type*} [Semiring R] [PartialOrder R] [IsOrderedRing R]
   [AddCommMonoid E] [TopologicalSpace E] [Module R E] [PartialOrder E]
 
-/-- The bottom proper cone is hereditary in any `T₁` partially ordered space. -/
+/-- The bottom proper cone is hereditary in any $`T_1` partially ordered space. -/
 @[simp]
 theorem isHereditary_bot [T1Space E] : IsHereditary (⊥ : ProperCone R E) := by
   rw [isHereditary_def]
@@ -33,7 +35,7 @@ theorem isHereditary_bot [T1Space E] : IsHereditary (⊥ : ProperCone R E) := by
   rw [ProperCone.mem_bot] at hb ⊢
   exact le_antisymm (hab.trans_eq hb) ha
 
-/-- The nonnegative cone `ProperCone.nonneg R E` is hereditary. -/
+/-- The nonnegative cone {lean}`ProperCone.nonneg R E` is hereditary. -/
 @[simp]
 theorem isHereditary_nonneg [IsOrderedAddMonoid E] [PosSMulMono R E] [OrderClosedTopology E] :
     IsHereditary (ProperCone.nonneg R E) :=

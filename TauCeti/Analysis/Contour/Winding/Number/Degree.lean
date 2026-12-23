@@ -16,34 +16,38 @@ import TauCeti.Analysis.Contour.Winding.Number.Reparam
 import TauCeti.Topology.Circle.Normalize
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Winding numbers as degrees of direction loops
 
-Let `γ` be a closed absolutely continuous path in `ℂ` avoiding a point `w`. Its direction loop
-`t ↦ (γ t - w) / ‖γ t - w‖` is a loop in the unit circle, and the winding number of `γ` about `w`
-is the degree `Circle.degree` of this loop
-(`TauCeti.Contour.windingNumber_eq_degree_of_eq_div_norm`). Both are read off from one continuous
-argument of `γ t - w`: its total change is the imaginary part of the logarithmic contour integral,
-and it is also `2π` times the degree. The argument need not be differentiable.
+Let $`\gamma` be a closed absolutely continuous path in $`\mathbb{C}` avoiding a point $`w`. Its
+direction loop $`t \mapsto (\gamma t - w) / \|\gamma t - w\|` is a loop in the unit circle, and the
+winding number of $`\gamma` about $`w` is the degree {name}`Circle.degree` of this loop
+({forward}`TauCeti.Contour.windingNumber_eq_degree_of_eq_div_norm`). Both are read off from one
+continuous argument of $`\gamma t - w`: its total change is the imaginary part of the logarithmic
+contour integral, and it is also $`2\pi` times the degree. The argument need not be differentiable.
 
-Combined with the real integral formula for the winding number, this identifies the turning
-integral `∫ (x y' - y x') / (x² + y²)` of `γ - w = x + i y` with `2π` times the degree of the
-direction loop
-(`AbsolutelyContinuousOnInterval.integral_realWindingIntegrand_eq_two_pi_mul_degree`). The curve
-need not be closed, only its direction loop: a positive real factor closes it up and changes
-neither side (`TauCeti.Contour.realWindingIntegrand_smul_smul_add_smul`). Applied to the velocity
-of a regular closed curve, it identifies the total signed curvature with `2π` times the degree of
-the tangent loop.
+Combined with the real integral formula for the winding number, this identifies the turning integral
+$`\int \frac{x y' - y x'}{x^2 + y^2}` of $`\gamma - w = x + i y` with $`2\pi` times the degree of
+the direction loop
+({forward}`AbsolutelyContinuousOnInterval.integral_realWindingIntegrand_eq_two_pi_mul_degree`). The
+curve need not be closed, only its direction loop: a positive real factor closes it up and changes
+neither side ({name}`TauCeti.Contour.realWindingIntegrand_smul_smul_add_smul`). Applied to the
+velocity of a regular closed curve, it identifies the total signed curvature with $`2\pi` times the
+degree of the tangent loop.
 
-For a curve that runs once around a circle, `f ∘ circleMap c r` with `f` nonzero on the circle,
-the direction loop is read through the boundary direction map `u : S¹ → S¹`,
-`u ζ = f (c + r ζ) / ‖f (c + r ζ)‖`, and the winding number of `f` around `0` along the circle is
-the degree of `u` (`TauCeti.Contour.windingNumber_comp_circleMap_eq_degree_toBasedLoop`).
+For a curve that runs once around a circle, {forward_lean}`f ∘ circleMap c r` with $`f` nonzero on
+the circle, the direction loop is read through the boundary direction map $`u : S^1 \to S^1`,
+$`u \zeta = f (c + r \zeta) / \|f (c + r \zeta)\|`, and the winding number of $`f` around $`0` along
+the circle is the degree of $`u`
+({forward}`TauCeti.Contour.windingNumber_comp_circleMap_eq_degree_toBasedLoop`).
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Chapter 4.
+* L. Ahlfors, _Complex Analysis_, Chapter 4.
 -/
 
 public section
@@ -55,10 +59,11 @@ noncomputable section
 
 namespace TauCeti.Contour
 
-/-- **The winding number is the degree of the direction loop.** For a closed absolutely continuous
-path `γ`, the winding number of `γ` about `w` is the degree of the loop
-`p t = (γ t - w) / ‖γ t - w‖` in the unit circle; such a loop exists only if `γ` avoids `w`. Only
-`γ` is assumed absolutely continuous; the loop `p` is specified pointwise. -/
+/-- *The winding number is the degree of the direction loop.* For a closed absolutely continuous
+path {lean}`γ`, the winding number of {lean}`γ` about {lean}`w` is the degree of the loop
+$`p t = (\gamma t - w) / \|\gamma t - w\|` in the unit circle; such a loop exists only if {lean}`γ`
+avoids {lean}`w`. Only {lean}`γ` is assumed absolutely continuous; the loop {lean}`p` is specified
+pointwise. -/
 theorem windingNumber_eq_degree_of_eq_div_norm {x w : ℂ} {u : Circle}
     (γ : Path x x) (p : Path u u) (hγ : AbsolutelyContinuousOnInterval γ.extend 0 1)
     (hp : ∀ t : I, (p t : ℂ) = (γ t - w) / (‖γ t - w‖ : ℂ)) :
@@ -106,7 +111,7 @@ theorem windingNumber_eq_degree_of_eq_div_norm {x w : ℂ} {u : Circle}
   field_simp
 
 /-- The closed case of
-`AbsolutelyContinuousOnInterval.integral_realWindingIntegrand_eq_two_pi_mul_degree`. -/
+{forward}`AbsolutelyContinuousOnInterval.integral_realWindingIntegrand_eq_two_pi_mul_degree`. -/
 private theorem integral_realWindingIntegrand_eq_two_pi_mul_degree_of_closed {γ : ℝ → ℂ} {w : ℂ}
     {u : Circle} (hγ : AbsolutelyContinuousOnInterval γ 0 1) (hclosed : γ 0 = γ 1) (p : Path u u)
     (hp : ∀ t : I, (p t : ℂ) = (γ t - w) / (‖γ t - w‖ : ℂ)) :
@@ -133,11 +138,12 @@ private theorem integral_realWindingIntegrand_eq_two_pi_mul_degree_of_closed {γ
   field_simp at hdeg'
   linarith
 
-/-- **The turning integral is `2π` times the degree of the direction loop.** For an absolutely
-continuous curve `γ` on `[0, 1]`, the real winding integral of `γ - w`, that is
-`∫ (x y' - y x') / (x² + y²)` where `γ - w = x + i y`, is `2π` times the degree of the loop
-`p t = (γ t - w) / ‖γ t - w‖` in the unit circle. Such a loop exists only if `γ` avoids `w` on
-`[0, 1]`, and `γ` itself need not be closed: only its direction returns to where it started. -/
+/-- *The turning integral is $`2\pi` times the degree of the direction loop.* For an absolutely
+continuous curve {lean}`γ` on $`[0, 1]`, the real winding integral of $`\gamma - w`, that is
+$`\int \frac{x y' - y x'}{x^2 + y^2}` where $`\gamma - w = x + i y`, is $`2\pi` times the degree of
+the loop $`p t = (\gamma t - w) / \|\gamma t - w\|` in the unit circle. Such a loop exists only if
+{lean}`γ` avoids {lean}`w` on $`[0, 1]`, and {lean}`γ` itself need not be closed: only its direction
+returns to where it started. -/
 theorem _root_.AbsolutelyContinuousOnInterval.integral_realWindingIntegrand_eq_two_pi_mul_degree
     {γ : ℝ → ℂ} {w : ℂ} {u : Circle} (hγ : AbsolutelyContinuousOnInterval γ 0 1) (p : Path u u)
     (hp : ∀ t : I, (p t : ℂ) = (γ t - w) / (‖γ t - w‖ : ℂ)) :
@@ -185,11 +191,12 @@ theorem _root_.AbsolutelyContinuousOnInterval.integral_realWindingIntegrand_eq_t
     hρd.smul ((hdiff (Icc_subset_uIcc htI)).hasDerivAt.sub_const w)
   rw [hΓd.deriv, sub_zero, realWindingIntegrand_smul_smul_add_smul (hρ t htI).ne']
 
-/-- **The winding number along a circle is the degree of the boundary direction map.** Let
-`f ∘ circleMap c r` be `C¹`, and let `u : S¹ → S¹` be the boundary direction map
-`u ζ = f (c + r ζ) / ‖f (c + r ζ)‖` of `f` on the circle of radius `r` about `c`. Then the
-winding number of `f` around `0` along that circle, traversed once from `-π` to `π`, is the degree
-of `u`. The equation for `u` forces `f` to have no zero on the circle. -/
+/-- *The winding number along a circle is the degree of the boundary direction map.* Let
+{lean}`f ∘ circleMap c r` be $`C^1`, and let $`u : S^1 \to S^1` be the boundary direction map
+$`u \zeta = f (c + r \zeta) / \|f (c + r \zeta)\|` of {lean}`f` on the circle of radius {lean}`r`
+about {lean}`c`. Then the winding number of {lean}`f` around $`0` along that circle, traversed once
+from $`-\pi` to $`\pi`, is the degree of {lean}`u`. The equation for {lean}`u` forces {lean}`f` to
+have no zero on the circle. -/
 theorem windingNumber_comp_circleMap_eq_degree_toBasedLoop {f : ℂ → ℂ} {c : ℂ} {r : ℝ}
     (hf : ContDiff ℝ 1 (f ∘ circleMap c r)) (u : C(Circle, Circle))
     (hu : ∀ ζ : Circle, (u ζ : ℂ) = f (c + r * ζ) / ‖f (c + r * ζ)‖) :

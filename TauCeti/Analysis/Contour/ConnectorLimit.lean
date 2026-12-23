@@ -7,20 +7,25 @@ module
 
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vanishing of horizontal and vertical connector integrals
 
-Contour shifts in the complex plane close a contour with horizontal segments `[d, c] + iT` or
-vertical segments `σ + i[a, b]`, and then send the connector to infinity. When the integrand tends
-to `0` uniformly along the connector, its integral tends to `0`.
+Contour shifts in the complex plane close a contour with horizontal segments $`[d, c] + iT` or
+vertical segments $`\sigma + i[a, b]`, and then send the connector to infinity. When the integrand
+tends to $`0` uniformly along the connector, its integral tends to $`0`.
 
 ## Main results
 
-* `TauCeti.Contour.tendsto_intervalIntegral_horizontal`: if `H (σ + iT) → 0` as `T` tends along a
-  filter, uniformly for `σ` between `d` and `c`, then `∫ σ in d..c, H (σ + T * I)` tends to `0`.
-* `TauCeti.Contour.tendsto_intervalIntegral_vertical_atBot`: if `f s → 0` as `Re s → -∞`,
-  uniformly for `Im s ∈ [a, b]`, then `∫ y in a..b, f (σ + y * I)` tends to `0` as `σ → -∞`.
+* {forward}`TauCeti.Contour.tendsto_intervalIntegral_horizontal`: if $`H(\sigma + iT) \to 0` as $`T`
+  tends along a filter, uniformly for $`\sigma` between $`d` and $`c`, then
+  $`\int_d^c H(\sigma + T I)\, d\sigma` tends to $`0`.
+* {forward}`TauCeti.Contour.tendsto_intervalIntegral_vertical_atBot`: if $`f s \to 0` as
+  $`\operatorname{Re} s \to -\infty`, uniformly for $`\operatorname{Im} s \in [a, b]`, then
+  $`\int_a^b f(\sigma + y I)\, dy` tends to $`0` as $`\sigma \to -\infty`.
 -/
 
 public section
@@ -32,15 +37,17 @@ namespace TauCeti.Contour
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- If `H(σ + iT) → 0` as `T` tends along `l`, uniformly for `σ` between `d` and `c`, then the
-horizontal connector `∫_d^c H(σ + iT) dσ` tends to `0` along `l`. -/
+/-- If $`H(\sigma + iT) \to 0` as $`T` tends along {lean}`l`, uniformly for $`\sigma` between
+{lean}`d` and {lean}`c`, then the horizontal connector $`\int_d^c H(\sigma + iT)\, d\sigma` tends to
+$`0` along {lean}`l`. -/
 theorem tendsto_intervalIntegral_horizontal {H : ℂ → E} {c d : ℝ} {l : Filter ℝ}
     (h : Tendsto (fun q : ℝ × ℝ => H (q.2 + q.1 * I)) (l ×ˢ 𝓟 (uIcc d c)) (𝓝 0)) :
     Tendsto (fun T : ℝ => ∫ σ in d..c, H (σ + T * I)) l (𝓝 0) :=
   TendstoUniformlyOn.tendsto_intervalIntegral_nhds_zero (tendsto_prod_principal_iff.mp h)
 
-/-- If `f s → 0` as `Re s → -∞` uniformly for `Im s ∈ [a, b]` (`a ≤ b`), then the vertical
-connector integral `∫ y in a..b, f (σ + y * I)` tends to `0` as `σ → -∞`. -/
+/-- If $`f s \to 0` as $`\operatorname{Re} s \to -\infty` uniformly for
+$`\operatorname{Im} s \in [a, b]` ($`a \le b`), then the vertical connector integral
+$`\int_a^b f(\sigma + y I)\, dy` tends to $`0` as $`\sigma \to -\infty`. -/
 theorem tendsto_intervalIntegral_vertical_atBot {f : ℂ → E} {a b : ℝ} (hab : a ≤ b)
     (hdecay : Tendsto f (comap Complex.re atBot ⊓ 𝓟 {s : ℂ | a ≤ s.im ∧ s.im ≤ b}) (𝓝 0)) :
     Tendsto (fun σ : ℝ ↦ ∫ y : ℝ in a..b, f ((σ : ℂ) + y * I)) atBot (𝓝 0) := by

@@ -12,79 +12,86 @@ public import TauCeti.RingTheory.Polynomial.Resultant.Subdiscriminant
 import TauCeti.Analysis.Complex.Wirtinger.Root.Multiple
 import TauCeti.Analysis.Polynomial.Discriminant
 import TauCeti.RingTheory.Polynomial.Resultant.Discriminant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Collisions of the roots of the Newton coefficient equation are isolated
 
-Let `b₁, …, b_m` be complex functions on an open set `U`, and let `R(y)` be the multiset of the `m`
-roots of `P_y(W) = Wᵐ - b₁(y) W^(m-1) + ⋯ + (-1)ᵐ b_m(y)`, so that `b_j(y) = e_j(R(y))`. Suppose
-the `b_j` solve the equation of the elementary symmetric functions of `m` solutions of a real
-Cauchy–Riemann operator `D_C = \bar∂ + ν W + μ \bar W`,
+Let $`b_1, \ldots, b_m` be complex functions on an open set $`U`, and let $`R(y)` be the multiset of
+the $`m` roots of $`P_y(W) = W^m - b_1(y) W^{m-1} + \cdots + (-1)^m b_m(y)`, so that
+$`b_j(y) = e_j(R(y))`. Suppose the $`b_j` solve the equation of the elementary symmetric functions
+of $`m` solutions of a real Cauchy–Riemann operator $`D_C = \bar\partial + \nu W + \mu \bar W`,
 
-`\bar∂ b_j + j ν b_j + (∑_{w ∈ R} \bar w e_{j-1}(R ∖ w)) μ = 0`,  `1 ≤ j ≤ m`,
+$`\bar\partial b_j + j \nu b_j + \left(\sum_{w \in R} \bar w \, e_{j-1}(R \setminus w)\right) \mu = 0`,
+$`1 \le j \le m`,
 
-the equation that `TauCeti.conjWirtingerDeriv_add_esymm_erase_eq_of_newton` derives, up to a
-remainder, for the Newton coefficients of the normal moments of a current concentrating along a
-pseudoholomorphic curve. Where the roots are simple, they are the values of root branches solving
-`D_C v = 0` (`TauCeti.exists_root_branch_conjWirtingerDeriv_add_add_eq_zero`). This file controls
-the *collisions*, the points where two roots coincide.
+the equation that
+{name (scope := "TauCeti.Analysis.Complex.Wirtinger.NewtonIdentities")}`TauCeti.conjWirtingerDeriv_add_esymm_erase_eq_of_newton`
+derives, up to a remainder, for the Newton coefficients of the normal moments of a current
+concentrating along a pseudoholomorphic curve. Where the roots are simple, they are the values of
+root branches solving $`D_C v = 0`
+({name}`TauCeti.exists_root_branch_conjWirtingerDeriv_add_add_eq_zero`). This file controls the
+_collisions_, the points where two roots coincide.
 
-The collisions are the points where `R(y)` has fewer distinct points than nearby. When the
-roots are simple somewhere, these are the zeros of the discriminant `Δ(y)` of `P_y`
-(`Multiset.discr_prod_X_sub_C_ne_zero_iff`). Along a multiply covered component two roots coincide
-on a whole open set, and the discriminant vanishes identically. The file therefore works with the
-subdiscriminants `Δ_d(y) = subdiscr d (R(y))` (`Multiset.subdiscr`), the sums of the discriminants
-of the `d`-element sub-multisets of `R(y)`. If no `R(y)` has more than `d` distinct points, then
-`Δ_d(y) ≠ 0` exactly where `R(y)` has `d` distinct points (`Multiset.subdiscr_ne_zero_iff`); for
-`d = m` this is the discriminant (`Multiset.subdiscr_card`).
+The collisions are the points where $`R(y)` has fewer distinct points than nearby. When the roots
+are simple somewhere, these are the zeros of the discriminant $`\Delta(y)` of $`P_y`
+({name}`Multiset.discr_prod_X_sub_C_ne_zero_iff`). Along a multiply covered component two roots
+coincide on a whole open set, and the discriminant vanishes identically. The file therefore works
+with the subdiscriminants $`\Delta_d(y) = \operatorname{subdiscr}(d, R(y))`
+({name}`Multiset.subdiscr`), the sums of the discriminants of the $`d`-element sub-multisets of
+$`R(y)`. If no $`R(y)` has more than $`d` distinct points, then $`\Delta_d(y) \ne 0` exactly where
+$`R(y)` has $`d` distinct points ({name}`Multiset.subdiscr_ne_zero_iff`); for $`d = m` this is the
+discriminant ({name}`Multiset.subdiscr_card`).
 
-Near a point `x` where `R(x)` has the locally maximal number `d` of distinct points, the roots are
-the values of `d` root branches `v` solving `D_C v = 0`, with constant multiplicities
-(`TauCeti.exists_root_branches_conjWirtingerDeriv_add_add_eq_zero_of_card_toFinset_le`), and `Δ_d`
-is the product of these multiplicities times the discriminant of the branches
-(`Multiset.subdiscr_map_card_toFinset`). Up to sign, that discriminant is the product of the
-differences `v - v'` of distinct branches
-(`Multiset.prod_map_prod_map_sub_erase_eq_neg_one_pow_mul_discr`). The equation `D_C` is real
+Near a point $`x` where $`R(x)` has the locally maximal number $`d` of distinct points, the roots
+are the values of $`d` root branches $`v` solving $`D_C v = 0`, with constant multiplicities
+({name}`TauCeti.exists_root_branches_conjWirtingerDeriv_add_add_eq_zero_of_card_toFinset_le`), and
+$`\Delta_d` is the product of these multiplicities times the discriminant of the branches
+({name}`Multiset.subdiscr_map_card_toFinset`). Up to sign, that discriminant is the product of the
+differences $`v - v'` of distinct branches
+({name}`Multiset.prod_map_prod_map_sub_erase_eq_neg_one_pow_mul_discr`). The equation $`D_C` is real
 linear, so these differences solve it as well, and each satisfies
-`|\bar∂ (v - v')| ≤ (‖ν‖ + ‖μ‖) |v - v'|`
-(`TauCeti.norm_conjWirtingerDeriv_discr_prod_le`). Hence
+$`|\bar\partial (v - v')| \le (\|\nu\| + \|\mu\|) |v - v'|`
+({forward}`TauCeti.norm_conjWirtingerDeriv_discr_prod_le`). Hence
 
-`‖\bar∂ Δ_d‖ ≤ d (d - 1) (‖ν‖ + ‖μ‖) |Δ_d|`
+$`\|\bar\partial \Delta_d\| \le d (d - 1) (\|\nu\| + \|\mu\|) |\Delta_d|`
 
-at such a point (`TauCeti.norm_conjWirtingerDeriv_subdiscr_le_of_card_toFinset_le`). The
-subdiscriminant is a polynomial in the `b_j`, so it is `C¹` when they are
-(`TauCeti.contDiffOn_subdiscr`), and the inequality extends by continuity to the collisions, where
-both sides vanish (`TauCeti.norm_conjWirtingerDeriv_subdiscr_le`).
+at such a point ({forward}`TauCeti.norm_conjWirtingerDeriv_subdiscr_le_of_card_toFinset_le`). The
+subdiscriminant is a polynomial in the $`b_j`, so it is $`C^1` when they are
+({name}`TauCeti.contDiffOn_subdiscr`), and the inequality extends by continuity to the collisions,
+where both sides vanish ({forward}`TauCeti.norm_conjWirtingerDeriv_subdiscr_le`).
 
-On a domain of the plane, a `C¹` function with `|\bar∂ Δ_d| ≤ C |Δ_d|` solves a linear
-Cauchy–Riemann equation with a bounded coefficient, so by the similarity principle its zeros are
-isolated unless it vanishes identically
-(`TauCeti.setOf_ne_zero_mem_codiscreteWithin_of_norm_conjWirtingerDeriv_le`). Therefore, **if `d`
-is the largest number of distinct roots over a connected open set `U ⊆ ℂ`, then the roots have `d`
-distinct values off a discrete subset of `U`**
-(`TauCeti.setOf_card_toFinset_eq_mem_codiscreteWithin`), repeated roots included. In particular,
-if the roots are simple at one point of `U`, they are simple off a discrete subset of `U`
-(`TauCeti.setOf_nodup_mem_codiscreteWithin`). Away from that discrete set the root multigraph of
-`P` is a union of graphs of solutions of `D_C`, with constant multiplicities, and the remaining
-collisions are isolated points across which the branches are to be normalized.
+On a domain of the plane, a $`C^1` function with $`|\bar\partial \Delta_d| \le C |\Delta_d|` solves
+a linear Cauchy–Riemann equation with a bounded coefficient, so by the similarity principle its
+zeros are isolated unless it vanishes identically
+({name}`TauCeti.setOf_ne_zero_mem_codiscreteWithin_of_norm_conjWirtingerDeriv_le`). Therefore, *if
+$`d` is the largest number of distinct roots over a connected open set $`U \subseteq \mathbb{C}`,
+then the roots have $`d` distinct values off a discrete subset of $`U`*
+({forward}`TauCeti.setOf_card_toFinset_eq_mem_codiscreteWithin`), repeated roots included. In
+particular, if the roots are simple at one point of $`U`, they are simple off a discrete subset of
+$`U` ({forward}`TauCeti.setOf_nodup_mem_codiscreteWithin`). Away from that discrete set the root
+multigraph of $`P` is a union of graphs of solutions of $`D_C`, with constant multiplicities, and
+the remaining collisions are isolated points across which the branches are to be normalized.
 
 ## Main results
 
-* `TauCeti.norm_conjWirtingerDeriv_discr_prod_le`: the differential inequality for the
-  discriminant of finitely many solutions of `D_C`.
-* `TauCeti.norm_conjWirtingerDeriv_subdiscr_le_of_card_toFinset_le`,
-  `TauCeti.norm_conjWirtingerDeriv_subdiscr_le`: the differential inequality for the
+* {forward}`TauCeti.norm_conjWirtingerDeriv_discr_prod_le`: the differential inequality for the
+  discriminant of finitely many solutions of $`D_C`.
+* {forward}`TauCeti.norm_conjWirtingerDeriv_subdiscr_le_of_card_toFinset_le`,
+  {forward}`TauCeti.norm_conjWirtingerDeriv_subdiscr_le`: the differential inequality for the
   subdiscriminant.
-* `TauCeti.setOf_card_toFinset_eq_mem_codiscreteWithin`: the collisions are isolated, repeated
-  roots included.
-* `TauCeti.setOf_nodup_mem_codiscreteWithin`: the collisions are isolated when the roots are simple
-  somewhere.
+* {forward}`TauCeti.setOf_card_toFinset_eq_mem_codiscreteWithin`: the collisions are isolated,
+  repeated roots included.
+* {forward}`TauCeti.setOf_nodup_mem_codiscreteWithin`: the collisions are isolated when the roots
+  are simple somewhere.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Theorem 2.3.5 (the Carleman similarity principle).
 -/
 
@@ -98,8 +105,8 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
 
 /-! ### The differential inequality for the discriminant -/
 
-/-- A difference of two solutions of `\bar∂ v + v ν + \bar v μ = 0` at `x` satisfies
-`‖\bar∂ (v - v')(x)‖ ≤ (‖ν‖ + ‖μ‖) |v(x) - v'(x)|`. -/
+/-- A difference of two solutions of $`\bar\partial v + v \nu + \bar v \mu = 0` at {lean}`x`
+satisfies $`\|\bar\partial (v - v')(x)\| \le (\|\nu\| + \|\mu\|) |v(x) - v'(x)|`. -/
 private theorem norm_conjWirtingerDeriv_sub_le {v v' : V → ℂ} {x : V}
     (hv : DifferentiableAt ℝ v x) (hv' : DifferentiableAt ℝ v' x) (ν μ : V →L⋆[ℂ] ℂ)
     (hD : conjWirtingerDeriv v x + v x • ν + conj (v x) • μ = 0)
@@ -116,14 +123,14 @@ private theorem norm_conjWirtingerDeriv_sub_le {v v' : V → ℂ} {x : V}
         rw [norm_smul, norm_smul, Complex.norm_conj]
     _ = (‖ν‖ + ‖μ‖) * ‖v x - v' x‖ := by ring
 
-/-- **The discriminant of solutions of `D_C`.** Let `v_i`, `i ∈ s`, be differentiable at `x` and
-solve `\bar∂ v_i + v_i ν + \bar v_i μ = 0` there. Then the discriminant
-`Δ(y) = discr ∏_{i ∈ s} (X - v_i(y))` satisfies
+/-- *The discriminant of solutions of $`D_C`.* Let $`v_i`, $`i \in s`, be differentiable at
+{lean}`x` and solve $`\bar\partial v_i + v_i \nu + \bar v_i \mu = 0` there. Then the discriminant
+$`\Delta(y) = \operatorname{discr} \prod_{i \in s} (X - v_i(y))` satisfies
 
-`‖\bar∂ Δ(x)‖ ≤ #s (#s - 1) (‖ν‖ + ‖μ‖) |Δ(x)|`.
+$`\|\bar\partial \Delta(x)\| \le \#s (\#s - 1) (\|\nu\| + \|\mu\|) |\Delta(x)|`.
 
-Up to sign, `Δ` is the product of the differences `v_i - v_j`, `i ≠ j`, each of which solves the
-real linear equation `D_C` as well. -/
+Up to sign, $`\Delta` is the product of the differences $`v_i - v_j`, $`i \ne j`, each of which
+solves the real linear equation $`D_C` as well. -/
 theorem norm_conjWirtingerDeriv_discr_prod_le {ι : Type*} {s : Finset ι} {v : ι → V → ℂ} {x : V}
     (hv : ∀ i ∈ s, DifferentiableAt ℝ (v i) x) (ν μ : V →L⋆[ℂ] ℂ)
     (hD : ∀ i ∈ s, conjWirtingerDeriv (v i) x + v i x • ν + conj (v i x) • μ = 0) :
@@ -160,17 +167,18 @@ theorem norm_conjWirtingerDeriv_discr_prod_le {ι : Type*} {s : Finset ι} {v : 
   calc ‖conjWirtingerDeriv F x‖ ≤ (#s * ((#s - 1 : ℕ) * K)) * ‖F x‖ := hFb
     _ = ((#s * (#s - 1) : ℕ) * K) * ‖F x‖ := by push_cast; ring
 
-/-- **The differential inequality for the subdiscriminant where the number of distinct roots is
-locally maximal.** Let `b₁, …, b_m` be `C¹` at `x`, with `b_j(y) = e_j(R(y))` for multisets `R(y)`
-of `m` points near `x`, and suppose that near `x` the `b_j` solve the equation of the elementary
-symmetric functions of `m` solutions of `D_C = \bar∂ + ν W + μ \bar W`. If no `R(y)`, `y` near
-`x`, has more than the `d` distinct points of `R(x)`, then the `d`-th subdiscriminant
-`Δ_d(y) = subdiscr d (R(y))` satisfies
+/-- *The differential inequality for the subdiscriminant where the number of distinct roots is
+locally maximal.* Let $`b_1, \ldots, b_m` be $`C^1` at {lean}`x`, with $`b_j(y) = e_j(R(y))` for
+multisets $`R(y)` of {lean}`m` points near {lean}`x`, and suppose that near {lean}`x` the $`b_j`
+solve the equation of the elementary symmetric functions of {lean}`m` solutions of
+$`D_C = \bar\partial + \nu W + \mu \bar W`. If no $`R(y)`, $`y` near {lean}`x`, has more than the
+$`d` distinct points of $`R(x)`, then the $`d`-th subdiscriminant
+$`\Delta_d(y) = \operatorname{subdiscr}(d, R(y))` satisfies
 
-`‖\bar∂ Δ_d(x)‖ ≤ d (d - 1) (‖ν(x)‖ + ‖μ(x)‖) |Δ_d(x)|`.
+$`\|\bar\partial \Delta_d(x)\| \le d (d - 1) (\|\nu(x)\| + \|\mu(x)\|) |\Delta_d(x)|`.
 
-Near `x` the roots are the values of `d` branches solving `D_C`, with constant multiplicities, and
-`Δ_d` is a fixed multiple of the discriminant of the branches. -/
+Near {lean}`x` the roots are the values of $`d` branches solving $`D_C`, with constant
+multiplicities, and $`\Delta_d` is a fixed multiple of the discriminant of the branches. -/
 theorem norm_conjWirtingerDeriv_subdiscr_le_of_card_toFinset_le [CompleteSpace V] {m : ℕ}
     {b : ℕ → V → ℂ} {R : V → Multiset ℂ} {x : V} (hb : ∀ j ∈ Icc 1 m, ContDiffAt ℝ 1 (b j) x)
     (hR : ∀ᶠ y in 𝓝 x, Multiset.card (R y) = m ∧ ∀ j ∈ Icc 1 m, b j y = (R y).esymm j)
@@ -198,17 +206,19 @@ theorem norm_conjWirtingerDeriv_subdiscr_le_of_card_toFinset_le [CompleteSpace V
     mul_left_comm]
   exact mul_le_mul_of_nonneg_left hG (norm_nonneg N)
 
-/-- **The differential inequality for the subdiscriminant.** Let `U` be open, let `b₁, …, b_m` be
-`C¹` on `U` with `b_j(y) = e_j(R(y))` for multisets `R(y)` of `m` points, and suppose that on `U`
-the `b_j` solve the equation of the elementary symmetric functions of `m` solutions of
-`D_C = \bar∂ + ν W + μ \bar W`, with `ν` and `μ` locally bounded. If no `R(y)`, `y ∈ U`, has more
-than `d` distinct points, then at every point `x` of `U` the `d`-th subdiscriminant
-`Δ_d(y) = subdiscr d (R(y))` satisfies
+/-- *The differential inequality for the subdiscriminant.* Let {lean}`U` be open, let
+$`b_1, \ldots, b_m` be $`C^1` on {lean}`U` with $`b_j(y) = e_j(R(y))` for multisets $`R(y)` of
+{lean}`m` points, and suppose that on {lean}`U` the $`b_j` solve the equation of the elementary
+symmetric functions of {lean}`m` solutions of $`D_C = \bar\partial + \nu W + \mu \bar W`, with
+{lean}`ν` and {lean}`μ` locally bounded. If no $`R(y)`, $`y \in U`, has more than {lean}`d` distinct
+points, then at every point {lean}`x` of {lean}`U` the {lean}`d`-th subdiscriminant
+$`\Delta_d(y) = \operatorname{subdiscr}(d, R(y))` satisfies
 
-`‖\bar∂ Δ_d(x)‖ ≤ d (d - 1) (‖ν(x)‖ + ‖μ(x)‖) |Δ_d(x)|`.
+$`\|\bar\partial \Delta_d(x)\| \le d (d - 1) (\|\nu(x)\| + \|\mu(x)\|) |\Delta_d(x)|`.
 
-Where `R(x)` has fewer than `d` distinct points both sides vanish: `\bar∂ Δ_d` is continuous and
-is bounded by a multiple of `|Δ_d|` at the nearby points with `d` distinct roots. -/
+Where $`R(x)` has fewer than {lean}`d` distinct points both sides vanish: $`\bar\partial \Delta_d`
+is continuous and is bounded by a multiple of $`|\Delta_d|` at the nearby points with {lean}`d`
+distinct roots. -/
 theorem norm_conjWirtingerDeriv_subdiscr_le [CompleteSpace V] {U : Set V} (hU : IsOpen U) {m d : ℕ}
     {b : ℕ → V → ℂ} {R : V → Multiset ℂ} (hb : ∀ j ∈ Icc 1 m, ContDiffOn ℝ 1 (b j) U)
     (hR : ∀ y ∈ U, Multiset.card (R y) = m ∧ ∀ j ∈ Icc 1 m, b j y = (R y).esymm j)
@@ -273,16 +283,18 @@ theorem norm_conjWirtingerDeriv_subdiscr_le [CompleteSpace V] {U : Set V} (hU : 
           exact mul_le_mul_of_nonneg_left (add_le_add hy₁ hy₂) (Nat.cast_nonneg _)
   exact (hylt.trans_le hle).false
 
-/-- **Collisions of roots are isolated, with repeated roots allowed.** Let `U ⊆ ℂ` be a connected
-open set, let `b₁, …, b_m` be `C¹` on `U` with `b_j(y) = e_j(R(y))` for multisets `R(y)` of `m`
-points, and suppose that on `U` the `b_j` solve the equation of the elementary symmetric functions
-of `m` solutions of `D_C = \bar∂ + ν W + μ \bar W`,
+/-- *Collisions of roots are isolated, with repeated roots allowed.* Let $`U \subseteq \mathbb{C}`
+be a connected open set, let $`b_1, \ldots, b_m` be $`C^1` on {lean}`U` with $`b_j(y) = e_j(R(y))`
+for multisets $`R(y)` of {lean}`m` points, and suppose that on {lean}`U` the $`b_j` solve the
+equation of the elementary symmetric functions of {lean}`m` solutions of
+$`D_C = \bar\partial + \nu W + \mu \bar W`,
 
-`\bar∂ b_j + j ν b_j + (∑_{w ∈ R} \bar w e_{j-1}(R ∖ w)) μ = 0`,  `1 ≤ j ≤ m`,
+$`\bar\partial b_j + j \nu b_j + \left(\sum_{w \in R} \bar w \, e_{j-1}(R \setminus w)\right) \mu = 0`,
+$`1 \le j \le m`,
 
-with `ν` and `μ` locally bounded. If no `R(y)`, `y ∈ U`, has more than `d` distinct points, and
-some `R(y₀)` has exactly `d`, then `R(y)` has exactly `d` distinct points at every point of `U`
-outside a discrete subset. -/
+with {lean}`ν` and {lean}`μ` locally bounded. If no $`R(y)`, $`y \in U`, has more than {lean}`d`
+distinct points, and some $`R(y_0)` has exactly {lean}`d`, then $`R(y)` has exactly {lean}`d`
+distinct points at every point of {lean}`U` outside a discrete subset. -/
 theorem setOf_card_toFinset_eq_mem_codiscreteWithin {U : Set ℂ} (hU : IsOpen U)
     (hUc : IsPreconnected U) {m d : ℕ} {b : ℕ → ℂ → ℂ} {R : ℂ → Multiset ℂ}
     (hb : ∀ j ∈ Icc 1 m, ContDiffOn ℝ 1 (b j) U)
@@ -307,16 +319,17 @@ theorem setOf_card_toFinset_eq_mem_codiscreteWithin {U : Set ℂ} (hU : IsOpen U
   exact ⟨(d * (d - 1) : ℕ) * (M₁ + M₂), (hM₁.and hM₂).mono fun w hw ↦
     mul_le_mul_of_nonneg_left (add_le_add hw.1 hw.2) (Nat.cast_nonneg _)⟩
 
-/-- **Collisions of roots are isolated.** Let `U ⊆ ℂ` be a connected open set, let
-`b₁, …, b_m` be `C¹` on `U` with `b_j(y) = e_j(R(y))` for multisets `R(y)` of `m` points, and
-suppose that on `U` the `b_j` solve the equation of the elementary symmetric functions of `m`
-solutions of `D_C = \bar∂ + ν W + μ \bar W`,
+/-- *Collisions of roots are isolated.* Let $`U \subseteq \mathbb{C}` be a connected open set, let
+$`b_1, \ldots, b_m` be $`C^1` on {lean}`U` with $`b_j(y) = e_j(R(y))` for multisets $`R(y)` of
+{lean}`m` points, and suppose that on {lean}`U` the $`b_j` solve the equation of the elementary
+symmetric functions of {lean}`m` solutions of $`D_C = \bar\partial + \nu W + \mu \bar W`,
 
-`\bar∂ b_j + j ν b_j + (∑_{w ∈ R} \bar w e_{j-1}(R ∖ w)) μ = 0`,  `1 ≤ j ≤ m`,
+$`\bar\partial b_j + j \nu b_j + \left(\sum_{w \in R} \bar w \, e_{j-1}(R \setminus w)\right) \mu = 0`,
+$`1 \le j \le m`,
 
-with `ν` and `μ` locally bounded. If the roots `R(y₀)` are simple at one point `y₀ ∈ U`, then
-they are simple at every point of `U` outside a discrete subset. This is the case `d = m` of
-`TauCeti.setOf_card_toFinset_eq_mem_codiscreteWithin`. -/
+with {lean}`ν` and {lean}`μ` locally bounded. If the roots $`R(y_0)` are simple at one point
+$`y_0 \in U`, then they are simple at every point of {lean}`U` outside a discrete subset. This is
+the case $`d = m` of {name}`TauCeti.setOf_card_toFinset_eq_mem_codiscreteWithin`. -/
 theorem setOf_nodup_mem_codiscreteWithin {U : Set ℂ} (hU : IsOpen U) (hUc : IsPreconnected U)
     {m : ℕ} {b : ℕ → ℂ → ℂ} {R : ℂ → Multiset ℂ} (hb : ∀ j ∈ Icc 1 m, ContDiffOn ℝ 1 (b j) U)
     (hR : ∀ y ∈ U, Multiset.card (R y) = m ∧ ∀ j ∈ Icc 1 m, b j y = (R y).esymm j)

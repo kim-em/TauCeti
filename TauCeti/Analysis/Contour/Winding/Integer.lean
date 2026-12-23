@@ -8,40 +8,46 @@ module
 public import TauCeti.Analysis.Contour.Winding.Number.Basic
 import TauCeti.Analysis.Contour.Winding.AbsolutelyContinuous.Basic
 import TauCeti.Analysis.Contour.AbsolutelyContinuous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The winding number of a closed curve is an integer
 
-For a curve `γ` on an interval that returns to its start (`γ a = γ b`), avoids a point `w`, and is
-regular enough — continuous and differentiable off a countable set — its generalized winding
-number about `w` is an integer (see `exists_int_windingNumber_of_closed` for the exact
-hypotheses). This is the integrality step on the
-Hungerbühler–Wasem path (HW Thm 3.3): combined with continuity of the winding number in the point,
-it makes the winding number locally constant on the complement of the curve — the input to the
-homology form of Cauchy's theorem.
+For a curve $`\gamma` on an interval that returns to its start ($`\gamma a = \gamma b`), avoids a
+point $`w`, and is regular enough — continuous and differentiable off a countable set — its
+generalized winding number about $`w` is an integer (see
+{forward (full := TauCeti.Contour.exists_int_windingNumber_of_closed)}`exists_int_windingNumber_of_closed`
+for the exact hypotheses). This is the integrality step on the Hungerbühler–Wasem path (HW Thm 3.3):
+combined with continuity of the winding number in the point, it makes the winding number locally
+constant on the complement of the curve — the input to the homology form of Cauchy's theorem.
 
 The proof splits on whether the index integrand is interval integrable. In the integrable case it
 recovers absolute continuity from the countable-exception hypotheses and then uses
-`AbsolutelyContinuousOnInterval.exists_int_windingNumber`: there, the endpoint ratio of a closed
-curve is `1`, so its winding number is an integer. Otherwise the winding number is the junk value
-`0` (via `cauchyPVAt_eq_integral_of_avoidance` and `intervalIntegral.integral_undef`).
+{name}`AbsolutelyContinuousOnInterval.exists_int_windingNumber`: there, the endpoint ratio of a
+closed curve is $`1`, so its winding number is an integer. Otherwise the winding number is the junk
+value $`0` (via
+{name (full := TauCeti.Contour.cauchyPVAt_eq_integral_of_avoidance)}`cauchyPVAt_eq_integral_of_avoidance`
+and {name}`intervalIntegral.integral_undef`).
 
 ## Main results
 
-* `TauCeti.Contour.exists_int_windingNumber_of_closed` — the generalized winding number of a closed
-  curve is an integer.
+* {forward}`TauCeti.Contour.exists_int_windingNumber_of_closed` — the generalized winding number of
+  a closed curve is an integer.
 
-The absolutely continuous form is `AbsolutelyContinuousOnInterval.exists_int_windingNumber`, which
-covers piecewise-`C¹` curves. Neither form contains the other: the one here asks for no
-integrability of the derivative, and so also covers a curve whose index integrand is not
-integrable, where the winding number is the junk value `0`.
+The absolutely continuous form is {name}`AbsolutelyContinuousOnInterval.exists_int_windingNumber`,
+which covers piecewise-$`C^1` curves. Neither form contains the other: the one here asks for no
+integrability of the derivative, and so also covers a curve whose index integrand is not integrable,
+where the winding number is the junk value $`0`.
 
 ## Provenance
 
-Adapted from `hasGeneralizedWindingNumber_integer_of_closed` in `WindingInteger.lean` of the AINTLIB
-`LeanModularForms` development, restated for a raw `γ : ℝ → ℂ` on an oriented interval. The
-integrality statement is now derived from its absolutely continuous form through the
-countable-exception fundamental theorem of calculus.
+Adapted from the source's lemma that the generalized winding number of a closed curve is an integer
+in the source file on integer winding numbers of the AINTLIB modular forms development, restated for
+a raw $`\gamma : \mathbb{R} \to \mathbb{C}` on an oriented interval. The integrality statement is
+now derived from its absolutely continuous form through the countable-exception fundamental theorem
+of calculus.
 -/
 
 public section
@@ -52,10 +58,11 @@ open scoped Interval
 
 namespace TauCeti.Contour
 
-/-- **The winding number of a closed curve is an integer.** For a curve `γ` on the oriented interval
-with endpoints `a`, `b` that returns to its start (`γ a = γ b`), is continuous on `Set.uIcc a b`,
-differentiable off a countable set `P`, and avoids `w` throughout `Set.uIcc a b`, the generalized
-winding number `windingNumber γ a b w` is an integer. -/
+/-- *The winding number of a closed curve is an integer.* For a curve {lean}`γ` on the oriented
+interval with endpoints {lean}`a`, {lean}`b` that returns to its start ({lean}`γ a = γ b`), is
+continuous on {lean}`Set.uIcc a b`, differentiable off a countable set {lean}`P`, and avoids
+{lean}`w` throughout {lean}`Set.uIcc a b`, the generalized winding number
+{lean}`windingNumber γ a b w` is an integer. -/
 theorem exists_int_windingNumber_of_closed {γ : ℝ → ℂ} {w : ℂ} {a b : ℝ} {P : Set ℝ}
     (hclosed : γ a = γ b) (hP : P.Countable) (hγ_cont : ContinuousOn γ (uIcc a b))
     (hγ_diff : ∀ t ∈ Ioo (min a b) (max a b) \ P, DifferentiableAt ℝ γ t)

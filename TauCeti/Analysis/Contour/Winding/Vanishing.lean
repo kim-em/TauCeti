@@ -9,32 +9,40 @@ public import TauCeti.Analysis.Contour.Winding.Number.Basic
 public import Mathlib.MeasureTheory.Function.AbsolutelyContinuous
 import TauCeti.Analysis.Contour.Winding.AbsolutelyContinuous.Basic
 import TauCeti.Analysis.Contour.Curve.IntegralBound
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The winding number vanishes far from a bounded closed curve
 
-For a closed absolutely continuous curve `γ` on the compact interval `Set.uIcc a b` (so its image
-is bounded), the generalized winding number `fun w ↦ windingNumber γ a b w` vanishes for every `w`
+For a closed absolutely continuous curve $`\gamma` on the compact interval
+$`\operatorname{uIcc}(a, b)` (so its image is bounded), the generalized winding number
+{forward_lean (ns := TauCeti.Contour)}`fun w ↦ windingNumber γ a b w` vanishes for every $`w`
 sufficiently far from the origin:
-`AbsolutelyContinuousOnInterval.windingNumber_eventually_zero_cocompact` states this as an eventual
-property along the cocompact filter, together with the fact that such `w` lie off the curve. It
-covers piecewise-`C¹` curves and curves differentiable off a countable set with integrable
-derivative, and it is the input to the Liouville step of Dixon's proof of the homology form of
-Cauchy's theorem: the Dixon function agrees with `dixonH2` wherever the winding number is zero.
+{forward}`AbsolutelyContinuousOnInterval.windingNumber_eventually_zero_cocompact` states this as an
+eventual property along the cocompact filter, together with the fact that such $`w` lie off the
+curve. It covers piecewise-$`C^1` curves and curves differentiable off a countable set with
+integrable derivative, and it is the input to the Liouville step of Dixon's proof of the homology
+form of Cauchy's theorem: the Dixon function agrees with Dixon's auxiliary function $`H_2` wherever
+the winding number is zero.
 
 ## Main results
 
-* `ContinuousOn.windingNumber_eventually_zero_cocompact_of_integer` — far-field vanishing for
-  a continuous curve with interval-integrable derivative and integer winding numbers off its trace.
-* `AbsolutelyContinuousOnInterval.windingNumber_eventually_zero_cocompact` — far-field vanishing
-  for a closed absolutely continuous curve.
+* {forward}`ContinuousOn.windingNumber_eventually_zero_cocompact_of_integer` — far-field vanishing
+  for a continuous curve with interval-integrable derivative and integer winding numbers off its
+  trace.
+* {forward}`AbsolutelyContinuousOnInterval.windingNumber_eventually_zero_cocompact` — far-field
+  vanishing for a closed absolutely continuous curve.
 
 ## Provenance
 
-Adapted from `winding_eventually_zero_cocompact_of_lipschitz` in `NullHomologous.lean` of the
-AINTLIB `LeanModularForms` development. The raw-function port replaces the Lipschitz derivative
-bound with the `L¹` norm `∫ ‖deriv γ‖`, so continuity on the compact interval (which bounds the
-image) and interval-integrability of the derivative suffice — no Lipschitz hypothesis.
+Adapted from the source's lemma on the eventual vanishing of the winding number of Lipschitz curves
+along the cocompact filter in {module -checked}`TauCeti.Analysis.Contour.NullHomologous` of the
+AINTLIB LeanModularForms development. The raw-function port replaces the Lipschitz derivative bound
+with the $`L^1` norm $`\int \|\operatorname{deriv} \gamma\|`, so continuity on the compact interval
+(which bounds the image) and interval-integrability of the derivative suffice — no Lipschitz
+hypothesis.
 -/
 
 public section
@@ -45,15 +53,17 @@ open scoped Real Topology Interval
 
 namespace TauCeti.Contour
 
-/-- The value `‖(2πi)⁻¹‖ = (2π)⁻¹` normalizing the index integral to the winding number. -/
+/-- The value $`\|(2\pi i)^{-1}\| = (2\pi)^{-1}` normalizing the index integral to the winding
+number. -/
 private theorem norm_inv_two_pi_I : ‖(2 * (Real.pi : ℂ) * Complex.I)⁻¹‖ = (2 * Real.pi)⁻¹ := by
   rw [norm_inv, show (2 : ℂ) * (Real.pi : ℂ) * Complex.I = ((2 * Real.pi : ℝ) : ℂ) * Complex.I from
       by push_cast; ring, norm_mul, Complex.norm_I, mul_one, Complex.norm_real, Real.norm_eq_abs,
     abs_of_pos (by positivity)]
 
-/-- **An integer winding number vanishes far from a bounded curve.** If the curve `γ` lies in the
-closed ball of radius `R` and `‖w‖` exceeds `R + (∫ ‖deriv γ‖) / (2π)`, then the
-integer-valued winding number about `w` has absolute value below `1`, hence is `0`. -/
+/-- *An integer winding number vanishes far from a bounded curve.* If the curve {lean}`γ` lies in
+the closed ball of radius {lean}`R` and $`\|w\|` exceeds
+$`R + \left(\int \|\operatorname{deriv} \gamma\|\right) / (2\pi)`, then the integer-valued winding
+number about {lean}`w` has absolute value below $`1`, hence is $`0`. -/
 private theorem windingNumber_eq_zero_of_far {γ : ℝ → ℂ} {a b R : ℝ} {w : ℂ}
     (hγ_cont : ContinuousOn γ (uIcc a b))
     (hderiv_int : IntervalIntegrable (fun t ↦ deriv γ t) volume a b)

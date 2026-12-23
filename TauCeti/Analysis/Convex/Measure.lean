@@ -14,56 +14,64 @@ import TauCeti.Analysis.Convex.Topology
 import TauCeti.Analysis.Normed.Module.Ball
 import TauCeti.Analysis.Normed.Module.Convex
 import TauCeti.MeasureTheory.Measure.OpenPos
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Measure of convex sets
 
 In a Hausdorff finite-dimensional real topological vector space carrying a measure positive on
 nonempty open sets, an open set contained almost everywhere in a convex set lies in its interior
-(`IsOpen.subset_interior_of_ae_le`): positivity on open sets puts the open set in the closure of
-the convex set, and in finite dimension `interior (closure s) = interior s`.
+({forward}`IsOpen.subset_interior_of_ae_le`): positivity on open sets puts the open set in the
+closure of the convex set, and in finite dimension
+$`\operatorname{interior}(\operatorname{closure}(s)) = \operatorname{interior}(s)`.
 
-The frontier of a convex set in a finite-dimensional real normed space is null for any additive
-Haar measure (`Convex.addHaar_frontier`). Consequently, almost every point of the set is in its
-interior (`Convex.ae_mem_interior`), so a subset of the convex set agrees almost everywhere with
-its intersection with the interior (`Convex.inter_interior_ae_eq`), and the interior meets every
-set that the convex set meets in positive measure
-(`Convex.interior_inter_nonempty_of_addHaar_inter_ne_zero`). Restricting Haar measure to a convex
-set agrees with restricting to its interior (`Convex.restrict_eq_restrict_interior`), so weighting
-`μ.restrict s` by `g` agrees with weighting `μ` by `(interior s).indicator g`
-(`Convex.withDensity_restrict_eq_withDensity_indicator_interior`), is carried by `interior s`
-(`Convex.ae_withDensity_restrict_mem_interior`), and has `(interior s).indicator g` nonzero almost
-everywhere on `closure s` exactly when `g` is nonzero almost everywhere for `μ.restrict s`
-(`Convex.ae_mem_closure_imp_indicator_interior_ne_zero_iff`). A convex set has positive Haar
-measure exactly when its interior is nonempty, equivalently when its affine span is the whole space
-(`Convex.addHaar_pos_iff_interior_nonempty`, `Convex.addHaar_pos_iff_affineSpan_eq_top`).
+The frontier of a convex set in a finite-dimensional real normed space is null for any additive Haar
+measure ({name}`Convex.addHaar_frontier`). Consequently, almost every point of the set is in its
+interior ({forward}`Convex.ae_mem_interior`), so a subset of the convex set agrees almost everywhere
+with its intersection with the interior ({forward}`Convex.inter_interior_ae_eq`), and the interior
+meets every set that the convex set meets in positive measure
+({forward}`Convex.interior_inter_nonempty_of_addHaar_inter_ne_zero`). Restricting Haar measure to a
+convex set agrees with restricting to its interior
+({forward}`Convex.restrict_eq_restrict_interior`), so weighting $`\mu|_s` by $`g` agrees with
+weighting $`\mu` by {name}`Set.indicator` of $`\operatorname{interior}(s)` applied to $`g`
+({forward}`Convex.withDensity_restrict_eq_withDensity_indicator_interior`), is carried by
+$`\operatorname{interior}(s)` ({forward}`Convex.ae_withDensity_restrict_mem_interior`), and has
+{name}`Set.indicator` of $`\operatorname{interior}(s)` applied to $`g` nonzero almost everywhere on
+$`\operatorname{closure}(s)` exactly when $`g` is nonzero almost everywhere for $`\mu|_s`
+({forward}`Convex.ae_mem_closure_imp_indicator_interior_ne_zero_iff`). A convex set has positive
+Haar measure exactly when its interior is nonempty, equivalently when its affine span is the whole
+space ({forward}`Convex.addHaar_pos_iff_interior_nonempty`,
+{forward}`Convex.addHaar_pos_iff_affineSpan_eq_top`).
 
 For the same reason, convex sets with disjoint interiors are almost everywhere disjoint
-(`Convex.aedisjoint_of_disjoint_interior`), and so are unions of countably many of them
-(`TauCeti.aedisjoint_iUnion_of_convex`). Hence Haar measure is additive over countable families of
-convex sets with pairwise disjoint interiors (`TauCeti.addHaar_iUnion_of_convex`), and finitely
-many interior-disjoint translates of a convex set `K` have total measure `card ι * μ K`
-(`Convex.addHaar_iUnion_vadd`). These are the volume computations for packings of lattice
-translates of a convex body in the proof of the upper half of Minkowski's second theorem by
-M. Henk, *Successive minima and lattice points*, Rend. Circ. Mat. Palermo (2) Suppl. 70 (2002),
-377–384, §3, arXiv:math/0204158.
+({forward}`Convex.aedisjoint_of_disjoint_interior`), and so are unions of countably many of them
+({forward}`TauCeti.aedisjoint_iUnion_of_convex`). Hence Haar measure is additive over countable
+families of convex sets with pairwise disjoint interiors
+({forward}`TauCeti.addHaar_iUnion_of_convex`), and finitely many interior-disjoint translates of a
+convex set $`K` have total measure $`\operatorname{card} \iota \cdot \mu(K)`
+({forward}`Convex.addHaar_iUnion_vadd`). These are the volume computations for packings of lattice
+translates of a convex body in the proof of the upper half of Minkowski's second theorem by M. Henk,
+_Successive minima and lattice points_, Rend. Circ. Mat. Palermo (2) Suppl. 70 (2002), 377–384, §3,
+arXiv:math/0204158.
 
 For a simplex of positive dimension, the closed simplex minus the open simplex is the union of the
 closed facets, each contained in a proper affine subspace, so it is null for every additive Haar
-measure (`Affine.Simplex.addHaar_closedInterior_sdiff_interior`). Hence the open and closed
-simplices agree almost everywhere (`Affine.Simplex.interior_ae_eq_closedInterior`).
+measure ({forward}`Affine.Simplex.addHaar_closedInterior_sdiff_interior`). Hence the open and closed
+simplices agree almost everywhere ({forward}`Affine.Simplex.interior_ae_eq_closedInterior`).
 
-A convex set containing a ball of radius `r > 0` and a point at distance `L` from its centre has
-measure at least `2 ^ (-(n + 1)) * μ (ball 0 1) * L * r ^ (n - 1)`, which is the order of the
-volume of the cone spanned by the ball and the point
-(`Convex.ofReal_dist_mul_pow_mul_addHaar_ball_le`). This is the volume estimate behind the
+A convex set containing a ball of radius $`r > 0` and a point at distance $`L` from its centre has
+measure at least $`2^{-(n + 1)} \cdot \mu(\operatorname{ball}(0, 1)) \cdot L \cdot r^{n - 1}`, which
+is the order of the volume of the cone spanned by the ball and the point
+({forward}`Convex.ofReal_dist_mul_pow_mul_addHaar_ball_le`). This is the volume estimate behind the
 Aleksandrov maximum principle for the Monge–Ampère equation.
 
-A convex set containing a ball of radius `ρ > 0` has the **measure density property**: it fills at
-least the fraction `(ρ / R) ^ n` of every closed ball centred in its closure of radius at most `R`,
-for `R` at least the distance from the centre to the far side of the ball
-(`Convex.ofReal_div_pow_mul_addHaar_closedBall_le_addHaar_closedBall_inter`). This is the geometric
-input of estimates up to the boundary of a convex domain, such as Morrey's inequality.
+A convex set containing a ball of radius $`\rho > 0` has the *measure density property*: it fills at
+least the fraction $`(\rho / R)^n` of every closed ball centred in its closure of radius at most
+$`R`, for $`R` at least the distance from the centre to the far side of the ball
+({forward}`Convex.ofReal_div_pow_mul_addHaar_closedBall_le_addHaar_closedBall_inter`). This is the
+geometric input of estimates up to the boundary of a convex domain, such as Morrey's inequality.
 
 A convex set with nonempty interior in a finite-dimensional real normed space has finite
 Haar measure exactly when it is bounded. Consequently, a set of positive finite measure
@@ -71,9 +79,9 @@ which agrees almost everywhere with a convex set has a compact convex representa
 with nonempty interior. No Borel measurability or closedness of the original set is needed.
 This permits geometric arguments on compact convex sets to apply to essentially convex sets.
 
-The boundedness argument uses `Convex.ofReal_dist_mul_pow_mul_addHaar_ball_le`, the
+The boundedness argument uses {forward}`Convex.ofReal_dist_mul_pow_mul_addHaar_ball_le`, the
 ball-and-point volume estimate. The representative is the closure of the convex set;
-Mathlib's `Convex.addHaar_frontier` ensures that taking this closure changes only a null set.
+Mathlib's {name}`Convex.addHaar_frontier` ensures that taking this closure changes only a null set.
 -/
 
 public section
@@ -95,22 +103,23 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [MeasurableSpace E] [BorelSpace E] {s : Set E}
 
 /-- Restricting an additive Haar measure on a finite-dimensional real normed space to a convex set
-`s` agrees with restricting it to `interior s`. The set `s` need not be Borel measurable. -/
+{lean}`s` agrees with restricting it to {lean}`interior s`. The set {lean}`s` need not be Borel
+measurable. -/
 theorem Convex.restrict_eq_restrict_interior (hs : Convex ℝ s) (μ : Measure E)
     [IsAddHaarMeasure μ] : μ.restrict s = μ.restrict (interior s) :=
   Measure.restrict_congr_set (interior_ae_eq_of_null_frontier (hs.addHaar_frontier μ)).symm
 
 /-- Weighting the restriction of an additive Haar measure on a finite-dimensional real normed space
-to a convex set `s` by `g` agrees with weighting the ambient measure by `(interior s).indicator g`.
-Neither `s` nor `g` need be measurable. -/
+to a convex set {lean}`s` by {lean}`g` agrees with weighting the ambient measure by
+{lean}`(interior s).indicator g`. Neither {lean}`s` nor {lean}`g` need be measurable. -/
 theorem Convex.withDensity_restrict_eq_withDensity_indicator_interior (hs : Convex ℝ s)
     (μ : Measure E) [IsAddHaarMeasure μ] (g : E → ℝ≥0∞) :
     (μ.restrict s).withDensity g = μ.withDensity ((interior s).indicator g) := by
   rw [hs.restrict_eq_restrict_interior μ, ← withDensity_indicator isOpen_interior.measurableSet]
 
 /-- Weighting the restriction of an additive Haar measure on a finite-dimensional real normed space
-to a convex set `s` by `g` gives a measure carried by `interior s`. Neither `s` nor `g` need be
-measurable. -/
+to a convex set {lean}`s` by {lean}`g` gives a measure carried by {lean}`interior s`. Neither
+{lean}`s` nor {lean}`g` need be measurable. -/
 theorem Convex.ae_withDensity_restrict_mem_interior (hs : Convex ℝ s) (μ : Measure E)
     [IsAddHaarMeasure μ] (g : E → ℝ≥0∞) :
     ∀ᵐ x ∂(μ.restrict s).withDensity g, x ∈ interior s := by
@@ -124,17 +133,18 @@ point, since the frontier of the set is null for every additive Haar measure. -/
 theorem Convex.ae_mem_interior (hs : Convex ℝ s) : ∀ᵐ x ∂μ, x ∈ s → x ∈ interior s :=
   (interior_ae_eq_of_null_frontier (hs.addHaar_frontier μ)).symm.subset
 
-/-- A subset of a convex set `s` in a finite-dimensional real normed space differs from its
-intersection with `interior s` by a null set, since the frontier of `s` is null for every additive
-Haar measure. -/
+/-- A subset of a convex set {lean}`s` in a finite-dimensional real normed space differs from its
+intersection with {lean}`interior s` by a null set, since the frontier of {lean}`s` is null for
+every additive Haar measure. -/
 theorem Convex.inter_interior_ae_eq (hs : Convex ℝ s) {t : Set E} (ht : t ⊆ s) :
     t ∩ interior s =ᵐ[μ] t := by
   simpa [inter_eq_left.2 ht] using ae_eq_set_inter (EventuallyEqSet.rfl : t =ᵐ[μ] t)
     (interior_ae_eq_of_null_frontier (hs.addHaar_frontier μ))
 
-/-- For a convex set `s` and an additive Haar measure `μ` on a finite-dimensional real normed space,
-`(interior s).indicator g` is nonzero `μ`-almost everywhere on `closure s` if and only if `g` is
-nonzero almost everywhere for `μ.restrict s`. Neither `s` nor `g` need be measurable. -/
+/-- For a convex set {lean}`s` and an additive Haar measure {lean}`μ` on a finite-dimensional real
+normed space, {lean}`(interior s).indicator g` is nonzero {lean}`μ`-almost everywhere on
+{lean}`closure s` if and only if {lean}`g` is nonzero almost everywhere for {lean}`μ.restrict s`.
+Neither {lean}`s` nor {lean}`g` need be measurable. -/
 theorem Convex.ae_mem_closure_imp_indicator_interior_ne_zero_iff {α : Type*} [Zero α]
     (hs : Convex ℝ s) {g : E → α} :
     (∀ᵐ x ∂μ, x ∈ closure s → (interior s).indicator g x ≠ 0) ↔
@@ -147,9 +157,9 @@ theorem Convex.ae_mem_closure_imp_indicator_interior_ne_zero_iff {α : Type*} [Z
   · simp [hx, hxc.mpr hx, hxi.mpr hx]
   · simp [hx, mt hxc.mp hx]
 
-/-- If a convex set in a finite-dimensional real normed space meets a set `t` in positive additive
-Haar measure, then its interior meets `t`, since almost every point of the convex set is
-interior. -/
+/-- If a convex set in a finite-dimensional real normed space meets a set {lean}`t` in positive
+additive Haar measure, then its interior meets {lean}`t`, since almost every point of the convex set
+is interior. -/
 theorem Convex.interior_inter_nonempty_of_addHaar_inter_ne_zero (hs : Convex ℝ s) {t : Set E}
     (h : μ (s ∩ t) ≠ 0) : (interior s ∩ t).Nonempty := by
   by_contra hne
@@ -178,10 +188,11 @@ theorem Convex.addHaar_pos_iff_affineSpan_eq_top (hs : Convex ℝ s) :
     0 < μ s ↔ affineSpan ℝ s = ⊤ := by
   rw [hs.addHaar_pos_iff_interior_nonempty, hs.interior_nonempty_iff_affineSpan_eq_top]
 
-/-- **A convex set containing a ball and a point is large.** In a finite-dimensional real normed
-space `E` of dimension `n`, if a convex set `s` contains the ball of radius `r > 0` about `x` and
-the point `y`, then `dist y x * r ^ (n - 1) * μ (ball 0 1) ≤ 2 ^ (n + 1) * μ s` for every
-additive Haar measure `μ`. -/
+/-- *A convex set containing a ball and a point is large.* In a finite-dimensional real normed space
+{lean}`E` of dimension $`n`, if a convex set {lean}`s` contains the ball of radius $`r > 0` about
+{lean}`x` and the point {lean}`y`, then
+$`\operatorname{dist}(y, x) \cdot r^{n - 1} \cdot \mu(\operatorname{ball}(0, 1)) \le 2^{n + 1} \cdot \mu(s)`
+for every additive Haar measure {lean}`μ`. -/
 theorem Convex.ofReal_dist_mul_pow_mul_addHaar_ball_le [Nontrivial E] (hs : Convex ℝ s) {x y : E}
     {r : ℝ} (hr : 0 < r) (hball : ball x r ⊆ s) (hy : y ∈ s) :
     ENNReal.ofReal (dist y x * r ^ (finrank ℝ E - 1)) * μ (ball 0 1) ≤
@@ -238,11 +249,12 @@ theorem Convex.ofReal_dist_mul_pow_mul_addHaar_ball_le [Nontrivial E] (hs : Conv
         gcongr
         exact iUnion₂_subset hsub
 
-/-- **The measure density property of a convex set.** In a finite-dimensional real normed space
-`E` of dimension `n`, let the convex set `s` contain the ball of radius `ρ > 0` about `z`, and let
-`x` lie in the closure of `s`. If `0 < r ≤ R` and `dist x z + ρ ≤ R`, then `s` fills at least the
-fraction `(ρ / R) ^ n` of `closedBall x r`, for every additive Haar measure `μ`: the closed ball
-contains the ball of radius `(r / R) ρ` about `x + (r / R) • (z - x)`, which lies in `s`. -/
+/-- *The measure density property of a convex set.* In a finite-dimensional real normed space
+{lean}`E` of dimension $`n`, let the convex set {lean}`s` contain the ball of radius $`\rho > 0`
+about {lean}`z`, and let {lean}`x` lie in the closure of {lean}`s`. If $`0 < r \le R` and
+{lean}`dist x z + ρ ≤ R`, then {lean}`s` fills at least the fraction $`(\rho / R)^n` of
+{lean}`closedBall x r`, for every additive Haar measure {lean}`μ`: the closed ball contains the ball
+of radius $`(r / R) \rho` about $`x + (r / R) \cdot (z - x)`, which lies in {lean}`s`. -/
 theorem Convex.ofReal_div_pow_mul_addHaar_closedBall_le_addHaar_closedBall_inter
     (hs : Convex ℝ s) {x z : E} {ρ r R : ℝ} (hρ : 0 < ρ) (hball : ball z ρ ⊆ s)
     (hx : x ∈ closure s) (hr : 0 < r) (hrR : r ≤ R) (hR : dist x z + ρ ≤ R) :
@@ -275,10 +287,10 @@ theorem Convex.aedisjoint_of_disjoint_interior (hs : Convex ℝ s) {t : Set E} (
 
 namespace TauCeti
 
-/-- **Unions of convex sets with disjoint interiors.** If every interior of a member of the
-countable family `A` is disjoint from every interior of a member of the countable family `B`, and
-all members are convex, then the unions `⋃ i, A i` and `⋃ j, B j` meet in a null set for every
-additive Haar measure. The unions need not be convex, and the members need not be closed or
+/-- *Unions of convex sets with disjoint interiors.* If every interior of a member of the countable
+family {lean}`A` is disjoint from every interior of a member of the countable family {lean}`B`, and
+all members are convex, then the unions {lean}`⋃ i, A i` and {lean}`⋃ j, B j` meet in a null set for
+every additive Haar measure. The unions need not be convex, and the members need not be closed or
 bounded. -/
 theorem aedisjoint_iUnion_of_convex {ι κ : Sort*} [Countable ι] [Countable κ] {A : ι → Set E}
     {B : κ → Set E} (hA : ∀ i, Convex ℝ (A i)) (hB : ∀ j, Convex ℝ (B j))
@@ -287,7 +299,7 @@ theorem aedisjoint_iUnion_of_convex {ι κ : Sort*} [Countable ι] [Countable κ
   AEDisjoint.iUnion_left_iff.2 fun i ↦ AEDisjoint.iUnion_right_iff.2 fun j ↦
     (hA i).aedisjoint_of_disjoint_interior (hB j) (h i j)
 
-/-- **Additivity over convex sets with disjoint interiors.** For a countable family of convex
+/-- *Additivity over convex sets with disjoint interiors.* For a countable family of convex
 sets whose interiors are pairwise disjoint, the additive Haar measure of the union is the sum of
 the measures of the members, although the members may share boundary points. -/
 theorem addHaar_iUnion_of_convex {ι : Type*} [Countable ι] {A : ι → Set E}
@@ -324,10 +336,12 @@ theorem interior_ae_eq_closedInterior [NeZero n] (s : Simplex ℝ E n) :
 
 end Affine.Simplex
 
-/-- **Volume of interior-disjoint translates.** If the translates `v i +ᵥ interior K` of the
-interior of a convex set `K` are pairwise disjoint, then the union of the finitely many translates
-`v i +ᵥ K` has `card ι` times the additive Haar measure of `K`. The translates may share boundary
-points, and `K` need not be closed, bounded or full-dimensional. -/
+/-- *Volume of interior-disjoint translates.* If the translates $`v(i) + \operatorname{interior}(K)`
+of the interior of a convex set {lean}`K` are pairwise disjoint, then the union of the finitely many
+translates $`v(i) + K` has $`\operatorname{card} \iota` times the additive Haar measure of
+{lean}`K`. The translates may share boundary points, and {lean}`K` need not be closed, bounded or
+full-dimensional.
+-/
 theorem Convex.addHaar_iUnion_vadd {K : Set E} (hK : Convex ℝ K) {ι : Type*} [Fintype ι]
     {v : ι → E} (h : Pairwise (Disjoint on fun i ↦ v i +ᵥ interior K)) :
     μ (⋃ i, v i +ᵥ K) = Fintype.card ι * μ K := by

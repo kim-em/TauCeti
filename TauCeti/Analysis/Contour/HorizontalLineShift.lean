@@ -12,12 +12,14 @@ import TauCeti.Analysis.Contour.Residue.VerticalLineShift
 import Mathlib.MeasureTheory.Measure.Haar.Unique
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 
+set_option doc.verso true
+
 /-!
 # Horizontal contour shifts without poles
 
 The integrals on the two edges of a horizontal strip agree when the integrand is holomorphic
 inside, continuous on the closed strip, and decays uniformly along the vertical connectors.
-Rotation by `i` reduces this to the vertical line shift with an empty pole set.
+Rotation by $`i` reduces this to the vertical line shift with an empty pole set.
 -/
 
 public section

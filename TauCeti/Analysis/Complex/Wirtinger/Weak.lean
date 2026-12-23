@@ -14,13 +14,18 @@ import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
 import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.Analysis.Calculus.ContDiff.RestrictScalars
 import TauCeti.MeasureTheory.Integral.Bochner.Convergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak conjugate Wirtinger derivatives
 
-`HasWeakConjWirtingerDerivOn μ Ω u g` expresses `\bar∂u = g` by integration by parts against real
-smooth compactly supported test functions. The normalization is `\bar∂ = (∂₁ + I ∂ᵢ)/2`.
-This does not require either real first derivative of `u` to be represented by a function.
+{forward_lean (ns := TauCeti)}`HasWeakConjWirtingerDerivOn μ Ω u g` expresses
+$`\bar\partial u = g` by integration by parts against real smooth compactly supported test
+functions. The normalization is
+$`\bar\partial = (\partial_1 + I\, \partial_i)/2`. This does not require either real first
+derivative of $`u` to be represented by a function.
 
 The codomain is complete and both functions are locally integrable, preventing the totalized
 Bochner integral from making the defining identity vacuous. With a Haar measure the identity
@@ -28,26 +33,31 @@ is the distributional equation; for a general measure it is the corresponding ad
 
 ## Main results
 
-The relation is local, complex-linear, invariant under almost-everywhere replacement and
-compatible with continuous complex-linear maps. Its value is unique almost everywhere.
-`hasWeakConjWirtingerDerivOn_of_hasWeakLineDerivOn` and
-`HasWeakFDerivOn.hasWeakConjWirtingerDerivOn` compare it with the native real weak derivatives,
-and `HasWeakConjWirtingerDerivOn.weakLineDeriv` differentiates the equation in a real direction.
-`hasWeakConjWirtingerDerivOn_of_contDiffOn` compares it with the classical normalized operator;
-for real `C¹` maps, its vanishing is equivalent to holomorphy.
-Every holomorphic map solves the distributional equation.
-`hasWeakConjWirtingerDerivOn_conj` computes the weak derivative of conjugation as `1`,
-which rules out an almost-everywhere equal holomorphic representative on nonempty open sets.
-The equation passes to limits in `L¹` on the compact subsets of the domain
-(`hasWeakConjWirtingerDerivOn_of_tendsto_setLIntegral_enorm_sub`): this is how a solution
-obtained as a locally uniform limit of classical solutions inherits the equation weakly. In
-particular a locally uniform limit of `C¹` maps whose `\bar∂` is `L¹`-close on compact sets to
-locally uniformly convergent continuous maps solves the limiting equation weakly
-(`hasWeakConjWirtingerDerivOn_of_tendstoLocallyUniformlyOn`).
+The relation is local, complex-linear, invariant under almost-everywhere replacement and compatible
+with continuous complex-linear maps. Its value is unique almost everywhere.
+{forward (full := TauCeti.hasWeakConjWirtingerDerivOn_of_hasWeakLineDerivOn)}`hasWeakConjWirtingerDerivOn_of_hasWeakLineDerivOn`
+and
+{forward (full := TauCeti.HasWeakFDerivOn.hasWeakConjWirtingerDerivOn)}`HasWeakFDerivOn.hasWeakConjWirtingerDerivOn`
+compare it with the native real weak derivatives, and
+{forward (full := TauCeti.HasWeakConjWirtingerDerivOn.weakLineDeriv)}`HasWeakConjWirtingerDerivOn.weakLineDeriv`
+differentiates the equation in a real direction.
+{forward (full := TauCeti.hasWeakConjWirtingerDerivOn_of_contDiffOn)}`hasWeakConjWirtingerDerivOn_of_contDiffOn`
+compares it with the classical normalized operator; for real $`C^1` maps, its vanishing is
+equivalent to holomorphy. Every holomorphic map solves the distributional equation.
+{forward (full := TauCeti.hasWeakConjWirtingerDerivOn_conj)}`hasWeakConjWirtingerDerivOn_conj`
+computes the weak derivative of conjugation as $`1`, which rules out an almost-everywhere equal
+holomorphic representative on nonempty open sets. The equation passes to limits in $`L^1` on the
+compact subsets of the domain
+({forward (full := TauCeti.hasWeakConjWirtingerDerivOn_of_tendsto_setLIntegral_enorm_sub)}`hasWeakConjWirtingerDerivOn_of_tendsto_setLIntegral_enorm_sub`):
+this is how a solution obtained as a locally uniform limit of classical solutions inherits the
+equation weakly. In particular a locally uniform limit of $`C^1` maps whose $`\bar\partial` is
+$`L^1`-close on compact sets to locally uniformly convergent continuous maps solves the limiting
+equation weakly
+({forward (full := TauCeti.hasWeakConjWirtingerDerivOn_of_tendstoLocallyUniformlyOn)}`hasWeakConjWirtingerDerivOn_of_tendstoLocallyUniformlyOn`).
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.
 -/
 
@@ -61,8 +71,9 @@ namespace TauCeti
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
   {μ : Measure ℂ} {Ω : Opens ℂ} {u g : ℂ → F}
 
-/-- The normalized distributional equation `\bar∂u = g`, relative to `μ`, with locally integrable
-source and derivative and a complete codomain. Real tests suffice for a complex-linear equation. -/
+/-- The normalized distributional equation $`\bar\partial u = g`, relative to {lean}`μ`, with
+locally integrable source and derivative and a complete codomain. Real tests suffice for a
+complex-linear equation. -/
 def HasWeakConjWirtingerDerivOn (μ : Measure ℂ) (Ω : Opens ℂ) (u g : ℂ → F) : Prop :=
   CompleteSpace F ∧ LocallyIntegrableOn u Ω μ ∧ LocallyIntegrableOn g Ω μ ∧
     ∀ φ : 𝓓(Ω, ℝ),
@@ -242,7 +253,8 @@ theorem HasWeakConjWirtingerDerivOn.ae_eq {k : ℂ → F}
   filter_upwards [hz] with z hz hzΩ
   simpa [sub_eq_zero] using hz hzΩ
 
-/-- The two weak real partial derivatives combine to the normalized weak `\bar∂` derivative. -/
+/-- The two weak real partial derivatives combine to the normalized weak $`\bar\partial` derivative.
+-/
 theorem hasWeakConjWirtingerDerivOn_of_hasWeakLineDerivOn {us ut : ℂ → F}
     (hs : HasWeakLineDerivOn μ Ω u us 1) (ht : HasWeakLineDerivOn μ Ω u ut I) :
     HasWeakConjWirtingerDerivOn μ Ω u
@@ -270,7 +282,7 @@ theorem HasWeakFDerivOn.hasWeakConjWirtingerDerivOn {D : ℂ → ℂ →L[ℝ] F
   hasWeakConjWirtingerDerivOn_of_hasWeakLineDerivOn
     (h.hasWeakLineDerivOn 1) (h.hasWeakLineDerivOn I)
 
-/-- The classical conjugate Wirtinger derivative of a `C¹` function is its weak derivative. -/
+/-- The classical conjugate Wirtinger derivative of a $`C^1` function is its weak derivative. -/
 theorem hasWeakConjWirtingerDerivOn_of_contDiffOn [CompleteSpace F] [μ.IsAddHaarMeasure]
     (hu : ContDiffOn ℝ 1 u Ω) :
     HasWeakConjWirtingerDerivOn μ Ω u (fun z ↦ conjWirtingerDeriv u z 1) := by
@@ -281,7 +293,8 @@ theorem hasWeakConjWirtingerDerivOn_of_contDiffOn [CompleteSpace F] [μ.IsAddHaa
   simpa only [conjWirtingerDeriv_apply, smul_eq_mul, mul_one] using
     h.hasWeakConjWirtingerDerivOn
 
-/-- Conjugation has normalized weak `\bar∂` derivative `1`, fixing both its sign and factor. -/
+/-- Conjugation has normalized weak $`\bar\partial` derivative $`1`, fixing both its sign and
+factor. -/
 theorem hasWeakConjWirtingerDerivOn_conj [μ.IsAddHaarMeasure] :
     HasWeakConjWirtingerDerivOn μ Ω conj (fun _ ↦ (1 : ℂ)) := by
   have hcoe : (Complex.conjCLE : ℂ → ℂ) = conj := funext Complex.conjCLE_apply
@@ -295,7 +308,8 @@ theorem hasWeakConjWirtingerDerivOn_conj [μ.IsAddHaarMeasure] :
     norm_num [smul_eq_mul, Complex.conjCLE_apply]
   simpa only [hd] using hasWeakConjWirtingerDerivOn_of_contDiffOn (μ := μ) hc
 
-/-- For a function of class `C¹` over `ℝ`, the weak equation `\bar∂u=0` is precisely holomorphy. -/
+/-- For a function of class $`C^1` over $`\mathbb{R}`, the weak equation $`\bar\partial u = 0` is
+precisely holomorphy. -/
 theorem hasWeakConjWirtingerDerivOn_zero_iff_of_contDiffOn
     [CompleteSpace F] [μ.IsAddHaarMeasure] (hu : ContDiffOn ℝ 1 u Ω) :
     HasWeakConjWirtingerDerivOn μ Ω u 0 ↔ DifferentiableOn ℂ u Ω := by
@@ -327,8 +341,8 @@ theorem _root_.DifferentiableOn.hasWeakConjWirtingerDerivOn_zero
     ((h.contDiffOn Ω.isOpen).restrict_scalars ℝ)).2 h
 
 /-- Conjugation cannot agree almost everywhere with a holomorphic function on a nonempty
-open set: its weak `\bar∂` derivative is `1`, while a holomorphic representative has
-derivative `0`. -/
+open set: its weak $`\bar\partial` derivative is $`1`, while a holomorphic representative has
+derivative $`0`. -/
 theorem not_exists_differentiableOn_ae_eq_conj [μ.IsAddHaarMeasure]
     (hΩ : (Ω : Set ℂ).Nonempty) :
     ¬ ∃ v : ℂ → ℂ, DifferentiableOn ℂ v Ω ∧ (conj : ℂ → ℂ) =ᵐ[μ.restrict Ω] v := by
@@ -340,8 +354,9 @@ theorem not_exists_differentiableOn_ae_eq_conj [μ.IsAddHaarMeasure]
   exact (Ω.isOpen.measure_pos (μ := μ) hΩ).ne' hμ
 
 open LineDeriv in
-/-- A weak directional derivative of a solution of `\bar∂u = f` solves the differentiated
-equation `\bar∂(∂ᵥu) = ∂ᵥf`. No other derivative of `u` or `f` is assumed. -/
+/-- A weak directional derivative of a solution of $`\bar\partial u = f` solves the differentiated
+equation $`\bar\partial(\partial_v u) = \partial_v f`. No other derivative of {lean}`u` or {lean}`f`
+is assumed. -/
 theorem HasWeakConjWirtingerDerivOn.weakLineDeriv {f u' f' : ℂ → F} {v : ℂ}
     (h : HasWeakConjWirtingerDerivOn μ Ω u f)
     (hu : HasWeakLineDerivOn μ Ω u u' v) (hf : HasWeakLineDerivOn μ Ω f f' v) :
@@ -363,11 +378,12 @@ theorem HasWeakConjWirtingerDerivOn.weakLineDeriv {f u' f' : ℂ → F} {v : ℂ
   rw [hw 1, hw I, smul_neg, ← neg_add, hφ, hfv]
   module
 
-/-- **The weak `\bar∂`-equation passes to local `L¹` limits.** If each `uᵢ` has weak conjugate
-Wirtinger derivative `uᵢ'` on `Ω`, and `uᵢ → w`, `uᵢ' → w'` in `L¹(K)` for every compact `K ⊆ Ω`,
-then `w'` is a weak conjugate Wirtinger derivative of `w`. Local integrability of the two limits
-does not follow from the convergence and is a hypothesis. The `L¹` distances are lower Lebesgue
-integrals, so no integrability of the differences is needed. -/
+/-- *The weak $`\bar\partial`-equation passes to local $`L^1` limits.* If each $`u_i` has weak
+conjugate Wirtinger derivative $`u_i'` on {lean}`Ω`, and $`u_i \to w`, $`u_i' \to w'` in $`L^1(K)`
+for every compact $`K \subseteq \Omega`, then {lean}`w'` is a weak conjugate Wirtinger derivative of
+{lean}`w`. Local integrability of the two limits does not follow from the convergence and is a
+hypothesis. The $`L^1` distances are lower Lebesgue integrals, so no integrability of the
+differences is needed. -/
 theorem hasWeakConjWirtingerDerivOn_of_tendsto_setLIntegral_enorm_sub {ι : Type*}
     {l : Filter ι} [l.NeBot] {u u' : ι → ℂ → F} {w w' : ℂ → F}
     (hw : LocallyIntegrableOn w Ω μ) (hw' : LocallyIntegrableOn w' Ω μ)
@@ -405,11 +421,13 @@ theorem hasWeakConjWirtingerDerivOn_of_tendsto_setLIntegral_enorm_sub {ι : Type
   simpa only [(h _).integral_lineDeriv_smul_add_I_smul_eq_neg_two_smul_integral_smul φ] using
     hval.const_smul (-(2 : ℂ))
 
-/-- **Weak `\bar∂` equations of locally uniform limits.** Let `uᵢ` be `C¹` maps on `Ω` converging
-locally uniformly on `Ω` to `w`, and let `gᵢ`, continuous on `Ω`, converge locally uniformly on
-`Ω` to `g₀`. If the defects `\bar∂ uᵢ - gᵢ` tend to `0` in `L¹` on each compact subset of `Ω`, then
-`\bar∂ w = g₀` weakly on `Ω`. This is how an equation `\bar∂ u = g(u)` with a zeroth-order term
-depending continuously on `u`, satisfied up to vanishing remainders, passes to the limit. -/
+/-- *Weak $`\bar\partial` equations of locally uniform limits.* Let $`u_i` be $`C^1` maps on
+{lean}`Ω` converging locally uniformly on {lean}`Ω` to {lean}`w`, and let $`g_i`, continuous on
+{lean}`Ω`, converge locally uniformly on {lean}`Ω` to {lean}`g₀`. If the defects
+$`\bar\partial u_i - g_i` tend to $`0` in $`L^1` on each compact subset of {lean}`Ω`, then
+$`\bar\partial w = g_0` weakly on {lean}`Ω`. This is how an equation $`\bar\partial u = g(u)` with a
+zeroth-order term depending continuously on {lean}`u`, satisfied up to vanishing remainders, passes
+to the limit. -/
 theorem hasWeakConjWirtingerDerivOn_of_tendstoLocallyUniformlyOn [CompleteSpace F]
     [μ.IsAddHaarMeasure] {ι : Type*} {l : Filter ι} [l.NeBot] {u g : ι → ℂ → F} {w : ℂ → F}
     (hu : ∀ i, ContDiffOn ℝ 1 (u i) Ω) (huw : TendstoLocallyUniformlyOn u w l Ω)

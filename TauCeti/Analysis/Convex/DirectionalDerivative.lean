@@ -8,49 +8,52 @@ module
 public import TauCeti.Analysis.Convex.Subdifferential.Basic
 
 import TauCeti.Analysis.Convex.EffectiveDomain.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # One-sided directional derivatives of extended-real functions
 
-For `f : E → EReal` on a real vector space, the *directional derivative* of `f` at `x` in the
-direction `d` is
+For {forward_lean (ns := TauCeti)}`f : E → EReal` on a real vector space, the _directional
+derivative_ of $`f` at $`x` in the direction $`d` is
 
-`dirDeriv f x d = ⨅ t > 0, t⁻¹ * (f (x + t • d) - f x)`.
+$`\operatorname{dirDeriv}(f, x, d) = \inf_{t > 0} t^{-1} \cdot (f(x + t \cdot d) - f(x))`.
 
-For a convex `f`, the difference quotient is nondecreasing in `t > 0`, so the infimum is the limit
-of the difference quotients as `t ↓ 0` (`Convex.tendsto_dirDeriv`); it is the one-sided
-derivative when `f x` is finite. For a nonconvex `f` the infimum is a junk value, not the
-one-sided derivative.
+For a convex $`f`, the difference quotient is nondecreasing in $`t > 0`, so the infimum is the limit
+of the difference quotients as $`t \downarrow 0` ({forward}`Convex.tendsto_dirDeriv`); it is the
+one-sided derivative when $`f(x)` is finite. For a nonconvex $`f` the infimum is a junk value, not
+the one-sided derivative.
 
-The directional derivative determines the subdifferential of every `f`, without convexity:
-`y ∈ ∂f(x)` exactly when `B d y ≤ dirDeriv f x d` for every direction `d`
-(`TauCeti.mem_subdifferential_iff_forall_le_dirDeriv`), since the difference quotient at `t = 1`
-is already the subgradient inequality.
+The directional derivative determines the subdifferential of every $`f`, without convexity:
+$`y \in \partial f(x)` exactly when $`B(d, y) \le \operatorname{dirDeriv}(f, x, d)` for every
+direction $`d` ({forward}`TauCeti.mem_subdifferential_iff_forall_le_dirDeriv`), since the difference
+quotient at $`t = 1` is already the subgradient inequality.
 
 ## Main declarations
 
-* `TauCeti.dirDeriv`: the directional derivative, the infimum of the difference quotients.
-* `TauCeti.dirDeriv_le` and `TauCeti.le_dirDeriv_iff`: it is a lower bound of every difference
-  quotient, and the greatest one.
-* `TauCeti.dirDeriv_zero_eq_sub`, `TauCeti.dirDeriv_smul_of_pos`,
-  `TauCeti.dirDeriv_eq_bot_of_eq_top`, `TauCeti.dirDeriv_add_const`,
-  `TauCeti.dirDeriv_const_mul_of_nonneg`: the zero direction, positive homogeneity in the
-  direction, the value `⊥` where `f x = ⊤`, invariance under adding a real constant, and scaling
-  of `f` by a nonnegative real.
-* `Convex.monotoneOn_ray_slope`: for a convex `f`, the difference quotient is monotone in
-  `t > 0`.
-* `Convex.tendsto_dirDeriv`: for a convex `f`, the difference quotients tend to
-  `dirDeriv f x d` as `t ↓ 0`.
-* `ConvexOn.tendsto_slope_dirDeriv`: the same limit for a convex real function, with the
-  difference quotients `(f (x + t • d) - f x) / t` taken in `ℝ`.
-* `TauCeti.mem_subdifferential_iff_forall_le_dirDeriv`: subgradients are the `y` with
-  `B d y ≤ dirDeriv f x d` for every `d`.
+* {forward}`TauCeti.dirDeriv`: the directional derivative, the infimum of the difference quotients.
+* {forward}`TauCeti.dirDeriv_le` and {forward}`TauCeti.le_dirDeriv_iff`: it is a lower bound of
+  every difference quotient, and the greatest one.
+* {forward}`TauCeti.dirDeriv_zero_eq_sub`, {forward}`TauCeti.dirDeriv_smul_of_pos`,
+  {forward}`TauCeti.dirDeriv_eq_bot_of_eq_top`, {forward}`TauCeti.dirDeriv_add_const`,
+  {forward}`TauCeti.dirDeriv_const_mul_of_nonneg`: the zero direction, positive homogeneity in the
+  direction, the value $`\bot` where $`f x = \top`, invariance under adding a real constant, and
+  scaling of $`f` by a nonnegative real.
+* {forward}`Convex.monotoneOn_ray_slope`: for a convex $`f`, the difference quotient is monotone in
+  $`t > 0`.
+* {forward}`Convex.tendsto_dirDeriv`: for a convex $`f`, the difference quotients tend to
+  $`\operatorname{dirDeriv}(f, x, d)` as $`t \downarrow 0`.
+* {forward}`ConvexOn.tendsto_slope_dirDeriv`: the same limit for a convex real function, with the
+  difference quotients $`(f (x + t \cdot d) - f x) / t` taken in $`\mathbb{R}`.
+* {forward}`TauCeti.mem_subdifferential_iff_forall_le_dirDeriv`: subgradients are the $`y` with
+  $`B(d, y) \le \operatorname{dirDeriv}(f, x, d)` for every $`d`.
 
 ## References
 
 * H. H. Bauschke and P. L. Combettes, *Convex Analysis and Monotone Operator Theory in Hilbert
   Spaces*, 2nd ed., Springer, 2017, Prop. 17.2.
-* J. M. Borwein and A. S. Lewis, *Convex Analysis and Nonlinear Optimization*, 2nd ed.,
+* J. M. Borwein and A. S. Lewis, _Convex Analysis and Nonlinear Optimization_, 2nd ed.,
   Springer, 2006, Prop. 3.1.6.
 -/
 
@@ -69,9 +72,10 @@ section Add
 variable [Add E] [SMul ℝ E]
 
 variable (f x d) in
-/-- The one-sided directional derivative `f'(x; d)` of `f : E → EReal`, the infimum over `t > 0`
-of the difference quotients `t⁻¹ * (f (x + t • d) - f x)`. For a convex `f` it is their limit as
-`t ↓ 0` (`Convex.tendsto_dirDeriv`); for other `f` it is a junk value. -/
+/-- The one-sided directional derivative $`f'(x; d)` of {lean}`f : E → EReal`, the infimum over
+$`t > 0` of the difference quotients $`t^{-1} \cdot (f(x + t \cdot d) - f(x))`. For a convex
+{lean}`f` it is their limit as $`t \downarrow 0` ({forward}`Convex.tendsto_dirDeriv`); for other
+{lean}`f` it is a junk value. -/
 def dirDeriv : EReal :=
   ⨅ t : Ioi (0 : ℝ), (((t : ℝ)⁻¹ : ℝ) : EReal) * (f (x + (t : ℝ) • d) - f x)
 
@@ -91,7 +95,7 @@ theorem le_dirDeriv_iff {c : EReal} :
     c ≤ dirDeriv f x d ↔ ∀ t : ℝ, 0 < t → c ≤ ((t⁻¹ : ℝ) : EReal) * (f (x + t • d) - f x) := by
   simp only [dirDeriv_def, le_iInf_iff, Subtype.forall, Set.mem_Ioi]
 
-/-- At a point where `f x = ⊤` every difference quotient is `⊥`, and so is the directional
+/-- At a point where {lean}`f x = ⊤` every difference quotient is $`\bot`, and so is the directional
 derivative. -/
 theorem dirDeriv_eq_bot_of_eq_top (hx : f x = ⊤) : dirDeriv f x d = ⊥ :=
   le_bot_iff.1 ((dirDeriv_le one_pos).trans (by simp [hx]))
@@ -104,7 +108,7 @@ theorem dirDeriv_top : dirDeriv (fun _ ↦ (⊤ : EReal)) x d = ⊥ :=
 theorem dirDeriv_bot : dirDeriv (fun _ ↦ (⊥ : EReal)) x d = ⊥ :=
   le_bot_iff.1 ((dirDeriv_le one_pos).trans (by simp))
 
-/-- A real constant has directional derivative `0`. -/
+/-- A real constant has directional derivative $`0`. -/
 @[simp]
 theorem dirDeriv_const (c : ℝ) : dirDeriv (fun _ ↦ (c : EReal)) x d = 0 := by
   have hq (t : ℝ) : ((t⁻¹ : ℝ) : EReal) * ((c : EReal) - c) = 0 := by
@@ -112,18 +116,19 @@ theorem dirDeriv_const (c : ℝ) : dirDeriv (fun _ ↦ (c : EReal)) x d = 0 := b
   exact le_antisymm ((dirDeriv_le one_pos).trans_eq (hq 1))
     (le_dirDeriv_iff.2 fun t _ ↦ (hq t).ge)
 
-/-- Adding a real constant to `f` does not change its directional derivatives. -/
+/-- Adding a real constant to {lean}`f` does not change its directional derivatives. -/
 @[simp]
 theorem dirDeriv_add_const (c : ℝ) : dirDeriv (fun y ↦ f y + c) x d = dirDeriv f x d := by
   simp only [dirDeriv_def, EReal.add_sub_add_comm (.inr (EReal.coe_ne_top c))
     (.inr (EReal.coe_ne_bot c)), ← EReal.coe_sub, sub_self, EReal.coe_zero, add_zero]
 
-/-- Adding a real constant to `f` does not change its directional derivatives. -/
+/-- Adding a real constant to {lean}`f` does not change its directional derivatives. -/
 @[simp]
 theorem dirDeriv_const_add (c : ℝ) : dirDeriv (fun y ↦ c + f y) x d = dirDeriv f x d := by
   simp only [add_comm (c : EReal), dirDeriv_add_const]
 
-/-- Scaling `f` by a nonnegative real `c` scales its directional derivatives by `c`. -/
+/-- Scaling {lean}`f` by a nonnegative real {lean}`c` scales its directional derivatives by
+{lean}`c`. -/
 theorem dirDeriv_const_mul_of_nonneg {c : ℝ} (hc : 0 ≤ c) :
     dirDeriv (fun y ↦ (c : EReal) * f y) x d = c * dirDeriv f x d := by
   rcases hc.eq_or_lt with rfl | hc
@@ -147,8 +152,8 @@ section Zero
 
 variable [AddZeroClass E] [SMulZeroClass ℝ E]
 
-/-- In the zero direction the directional derivative is `f x - f x`: `0` where `f x` is finite
-and `⊥` where it is infinite. -/
+/-- In the zero direction the directional derivative is {lean}`f x - f x`: $`0` where {lean}`f x` is
+finite and $`\bot` where it is infinite. -/
 theorem dirDeriv_zero_eq_sub : dirDeriv f x 0 = f x - f x := by
   rcases eq_or_ne (f x) ⊤ with h | h
   · rw [dirDeriv_eq_bot_of_eq_top h, h, EReal.sub_top]
@@ -159,7 +164,7 @@ theorem dirDeriv_zero_eq_sub : dirDeriv f x 0 = f x - f x := by
   exact le_antisymm ((dirDeriv_le one_pos).trans (by simp [EReal.sub_self h h']))
     (le_dirDeriv_iff.2 fun t _ ↦ by simp [EReal.sub_self h h'])
 
-/-- Where `f x` is finite, the directional derivative in the zero direction is `0`. -/
+/-- Where {lean}`f x` is finite, the directional derivative in the zero direction is $`0`. -/
 @[simp]
 theorem dirDeriv_zero (hb : f x ≠ ⊥) (ht : f x ≠ ⊤) : dirDeriv f x 0 = 0 := by
   rw [dirDeriv_zero_eq_sub, EReal.sub_self ht hb]
@@ -170,7 +175,7 @@ section MulAction
 
 variable [Add E] [MulAction ℝ E]
 
-/-- The directional derivative is at most the increment `f (x + d) - f x`. -/
+/-- The directional derivative is at most the increment {lean}`f (x + d) - f x`. -/
 theorem dirDeriv_le_sub : dirDeriv f x d ≤ f (x + d) - f x := by
   simpa using dirDeriv_le (f := f) (x := x) (d := d) one_pos
 
@@ -195,8 +200,8 @@ section Module
 
 variable [AddCommMonoid E] [Module ℝ E]
 
-/-- For a convex `f`, the difference quotient `t ↦ t⁻¹ * (f (x + t • d) - f x)` is monotone on
-`t > 0`. -/
+/-- For a convex {lean}`f`, the difference quotient
+{lean}`fun t : ℝ ↦ ((t⁻¹ : ℝ) : EReal) * (f (x + t • d) - f x)` is monotone on $`t > 0`. -/
 theorem _root_.Convex.monotoneOn_ray_slope (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2}) (x d : E) :
     MonotoneOn (fun t : ℝ ↦ ((t⁻¹ : ℝ) : EReal) * (f (x + t • d) - f x)) (Ioi 0) := by
   intro s hs t ht hst
@@ -227,17 +232,18 @@ theorem _root_.Convex.monotoneOn_ray_slope (hf : Convex ℝ {p : E × ℝ | f p.
   field_simp
   ring
 
-/-- **The directional derivative as a one-sided limit**: for a convex `f`, the difference
-quotients `t⁻¹ * (f (x + t • d) - f x)` converge to `dirDeriv f x d` as `t ↓ 0`. (Where `f x`
-is infinite both sides are junk values.) -/
+/-- *The directional derivative as a one-sided limit*: for a convex {lean}`f`, the difference
+quotients $`t^{-1} \cdot (f(x + t \cdot d) - f(x))` converge to {lean}`dirDeriv f x d` as
+$`t \downarrow 0`. (Where {lean}`f x` is infinite both sides are junk values.) -/
 theorem _root_.Convex.tendsto_dirDeriv (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2}) (x d : E) :
     Tendsto (fun t : ℝ ↦ ((t⁻¹ : ℝ) : EReal) * (f (x + t • d) - f x)) (𝓝[>] 0)
       (𝓝 (dirDeriv f x d)) := by
   have h := (hf.monotoneOn_ray_slope x d).tendsto_nhdsGT (OrderBot.bddBelow _)
   rwa [sInf_image', ← dirDeriv_def] at h
 
-/-- For a real convex function, the difference quotients `(f (x + t • d) - f x) / t` converge, as
-`t ↓ 0`, to the directional derivative of `f` viewed as an extended-real function. -/
+/-- For a real convex function, the difference quotients $`(f (x + t \cdot d) - f x) / t` converge,
+as $`t \downarrow 0`, to the directional derivative of {lean}`f` viewed as an extended-real
+function. -/
 theorem _root_.ConvexOn.tendsto_slope_dirDeriv {f : E → ℝ} (hf : ConvexOn ℝ univ f) (x d : E) :
     Tendsto (fun t : ℝ ↦ (((f (x + t • d) - f x) / t : ℝ) : EReal)) (𝓝[>] 0)
       (𝓝 (dirDeriv (fun y ↦ (f y : EReal)) x d)) := by
@@ -251,10 +257,11 @@ end Module
 
 variable [AddCommGroup E] [Module ℝ E] [AddCommMonoid F] [Module ℝ F]
 
-/-- **Subgradients and directional derivatives**: for any pairing `B` and any `f`, `y` is a
-subgradient of `f` at `x` exactly when `B d y ≤ dirDeriv f x d` for every direction `d`. No
-convexity is needed. (Where `f x` is infinite both sides fail: the subdifferential is empty, and
-`dirDeriv f x 0 = ⊥`.) -/
+/-- *Subgradients and directional derivatives*: for any pairing {lean}`B` and any {lean}`f`,
+{lean}`y` is a subgradient of {lean}`f` at {lean}`x` exactly when
+$`B(d, y) \le \operatorname{dirDeriv}(f, x, d)` for every direction $`d`. No convexity is needed.
+(Where {lean}`f x` is infinite both sides fail: the subdifferential is empty, and
+{lean}`dirDeriv f x 0 = ⊥`.) -/
 theorem mem_subdifferential_iff_forall_le_dirDeriv (B : E →ₗ[ℝ] F →ₗ[ℝ] ℝ) {y : F} :
     y ∈ subdifferential B f x ↔ ∀ d, (B d y : EReal) ≤ dirDeriv f x d := by
   rw [mem_subdifferential_iff]

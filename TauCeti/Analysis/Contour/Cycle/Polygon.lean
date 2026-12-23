@@ -14,16 +14,20 @@ import TauCeti.Analysis.Contour.Cycle.Winding
 import TauCeti.Analysis.Contour.Winding.Number.Segment.Bounds
 import TauCeti.Analysis.Green.Polygonal.Fan
 import TauCeti.GroupTheory.Perm.Cycle.Enumeration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polygons and balanced families of segments as contour cycles
 
-A polygon `poly : Polygon ℂ n` with `n ≠ 0` vertices is a cyclic list of points of the plane. Its
-edges, traversed in order, form a closed polygonal curve: on `[k, k + 1]` it runs along the edge
-from vertex `k` to vertex `k + 1`, the last edge returning to vertex `0`. This file packages that
-curve as a one-generator contour cycle and computes its invariants edge by edge: its trace is the
-boundary of the polygon, and its cycle integral and its winding numbers are the sums over the
-edges of the corresponding segment quantities.
+A polygon $`\mathrm{poly}` of type {forward_lean (ns := TauCeti.Contour)}`Polygon ℂ n` with
+$`n \ne 0` vertices is a cyclic list of points of the plane. Its edges, traversed in order, form a
+closed polygonal curve: on $`[k, k + 1]` it runs along the edge from vertex $`k` to vertex $`k + 1`,
+the last edge returning to vertex $`0`. This file packages that curve as a one-generator contour
+cycle and computes its invariants edge by edge: its trace is the boundary of the polygon, and its
+cycle integral and its winding numbers are the sums over the edges of the corresponding segment
+quantities.
 
 More generally, a finite family of oriented segments in which every point ends as many segments
 as it starts assembles into a contour cycle. Choosing at each point a matching of the segments
@@ -35,38 +39,42 @@ become a contour cycle.
 
 ## Main definitions
 
-* `Polygon.contourCurve poly`: the closed polygonal curve of `poly` on `[0, n]`, given by the
-  boundary parametrization `Polygon.boundaryParam`.
-* `Polygon.contourCycle poly`: the corresponding one-generator contour cycle.
+* {forward}`Polygon.contourCurve` of $`\mathrm{poly}`: the closed polygonal curve of
+  $`\mathrm{poly}` on $`[0, n]`, given by the boundary parametrization
+  {name}`Polygon.boundaryParam`.
+* {forward}`Polygon.contourCycle` of $`\mathrm{poly}`: the corresponding one-generator contour
+  cycle.
 
 ## Main results
 
-* `Polygon.trace_contourCycle`: the trace is the boundary of the polygon.
-* `Polygon.integral_contourCycle_eq_integral_boundaryParam`: the cycle integral of any function
-  equals the raw contour integral along `Polygon.boundaryParam` over `[0, n]`.
-* `Polygon.integral_contourCycle`: the integral of a function continuous on the boundary is the
-  sum of its integrals along the edges.
-* `Polygon.windingNumber_contourCycle`: off the boundary, the winding number is the sum of the
-  winding numbers of the edges.
-* `Polygon.windingNumber_contourCycle_eq_one_of_forall_triangleDet_pos`,
-  `Polygon.windingNumber_contourCycle_eq_neg_one_of_forall_triangleDet_neg`: a quadrilateral winds
-  once, positively or negatively, around a point strictly on the same side of each of its edges.
-* `TauCeti.Contour.Cycle.exists_windingNumber_integral_eq_sum_segments`: a balanced finite family
-  of oriented segments is a contour cycle, with the sums of the segment winding numbers and
+* {forward}`Polygon.trace_contourCycle`: the trace is the boundary of the polygon.
+* {forward}`Polygon.integral_contourCycle_eq_integral_boundaryParam`: the cycle integral of any
+  function equals the raw contour integral along {name}`Polygon.boundaryParam` over $`[0, n]`.
+* {forward}`Polygon.integral_contourCycle`: the integral of a function continuous on the boundary is
+  the sum of its integrals along the edges.
+* {forward}`Polygon.windingNumber_contourCycle`: off the boundary, the winding number is the sum of
+  the winding numbers of the edges.
+* {forward}`Polygon.windingNumber_contourCycle_eq_one_of_forall_triangleDet_pos`,
+  {forward}`Polygon.windingNumber_contourCycle_eq_neg_one_of_forall_triangleDet_neg`: a
+  quadrilateral winds once, positively or negatively, around a point strictly on the same side of
+  each of its edges.
+* {forward}`TauCeti.Contour.Cycle.exists_windingNumber_integral_eq_sum_segments`: a balanced finite
+  family of oriented segments is a contour cycle, with the sums of the segment winding numbers and
   segment integrals as its winding numbers and integrals.
-* `TauCeti.Contour.Cycle.integral_eq_sum_segments_complex`: lowers the universe level of a
-  segment-sum integration formula from `Type u`-valued continuous functions to `ℂ`-valued ones.
+* {forward}`TauCeti.Contour.Cycle.integral_eq_sum_segments_complex`: lowers the universe level of a
+  segment-sum integration formula from {forward_lean}`Type u`-valued continuous functions to
+  $`\mathbb{C}`-valued ones.
 
 The quadrilateral winding numbers are computed edge by edge: a point strictly on one side of a
-directed segment sees it with winding number of real part in `(0, 1/2)` (or `(-1/2, 0)`), and the
-only integer in `(0, 2)` is `1`. This adapts the argument of
-`TauCeti.Green.windingNumber_triangleCurve_eq_one`, which evaluates the winding number of a
+directed segment sees it with winding number of real part in $`(0, 1/2)` (or $`(-1/2, 0)`), and the
+only integer in $`(0, 2)` is $`1`. This adapts the argument of
+{name}`TauCeti.Green.windingNumber_triangleCurve_eq_one`, which evaluates the winding number of a
 counterclockwise triangle in the same way.
 
 ## References
 
-* W. Rudin, *Real and Complex Analysis*, third edition, Theorem 13.5.
-* J. B. Conway, *Functions of One Complex Variable I*, second edition, Proposition VIII.1.1.
+* W. Rudin, _Real and Complex Analysis_, third edition, Theorem 13.5.
+* J. B. Conway, _Functions of One Complex Variable I_, second edition, Proposition VIII.1.1.
 -/
 
 public section
@@ -83,12 +91,12 @@ namespace TauCeti.Contour
 
 variable {n : ℕ} [NeZero n] (poly : Polygon ℂ n)
 
-/-- The boundary parametrization reaches the end point of edge `i` at time `i + 1`. -/
+/-- The boundary parametrization reaches the end point of edge {lean}`i` at time $`i + 1`. -/
 private theorem boundaryParam_natCast_add_one (i : Fin n) :
     poly.boundaryParam ((i : ℕ) + 1) = poly (finRotate n i) := by
   simpa [Polygon.edgePath] using poly.boundaryParam_natCast_add i (s := 1) ⟨zero_le_one, le_rfl⟩
 
-/-- On each cell `[i, i + 1]` the boundary parametrization is the affine interpolation of its
+/-- On each cell $`[i, i + 1]` the boundary parametrization is the affine interpolation of its
 values at the end points, in the form used by polygonal curves. -/
 private theorem boundaryParam_eq_of_mem_cell (i : Fin n) (t : ℝ)
     (ht : t ∈ Icc (((i.castSucc : Fin (n + 1)) : ℕ) : ℝ) ((i.succ : Fin (n + 1)) : ℕ)) :
@@ -103,15 +111,15 @@ private theorem boundaryParam_eq_of_mem_cell (i : Fin n) (t : ℝ)
     poly.boundaryParam_natCast, boundaryParam_natCast_add_one]
   simp [Polygon.edgePath_apply]
 
-/-- On the cell `[i, i + 1]` the boundary parametrization runs along edge `i`. -/
+/-- On the cell $`[i, i + 1]` the boundary parametrization runs along edge {lean}`i`. -/
 private theorem boundaryParam_eq_edgePath_sub (i : Fin n) {t : ℝ}
     (ht : t ∈ Icc ((i : ℕ) : ℝ) ((i : ℕ) + 1)) :
     poly.boundaryParam t = poly.edgePath ℝ i (t - (i : ℕ)) := by
   rw [← poly.boundaryParam_natCast_add i ⟨by linarith [ht.1], by linarith [ht.2]⟩,
     add_sub_cancel]
 
-/-- On the open cell `(i, i + 1)` the boundary parametrization has the edge vector of edge `i`
-as its derivative. -/
+/-- On the open cell $`(i, i + 1)` the boundary parametrization has the edge vector of edge
+{lean}`i` as its derivative. -/
 private theorem hasDerivAt_boundaryParam (i : Fin n) {t : ℝ}
     (ht : t ∈ Ioo ((i : ℕ) : ℝ) ((i : ℕ) + 1)) :
     HasDerivAt poly.boundaryParam (poly (finRotate n i) - poly i) t := by
@@ -123,7 +131,7 @@ private theorem hasDerivAt_boundaryParam (i : Fin n) {t : ℝ}
   filter_upwards [Icc_mem_nhds ht.1 ht.2] with u hu
   rw [boundaryParam_eq_edgePath_sub poly i hu, Polygon.edgePath_apply, add_comm]
 
-/-- The boundary parametrization is polygonal on `[0, n]`, with the integers as vertices. -/
+/-- The boundary parametrization is polygonal on $`[0, n]`, with the integers as vertices. -/
 theorem _root_.Polygon.isPolygonalOnInterval_boundaryParam :
     IsPolygonalOnInterval poly.boundaryParam 0 n :=
   ⟨n, Nat.pos_of_ne_zero (NeZero.ne n), fun j ↦ ((j : ℕ) : ℝ), fun _ _ hjk ↦ Nat.cast_lt.2 hjk,
@@ -138,39 +146,39 @@ theorem _root_.Polygon.image_boundaryParam :
   rw [uIcc_of_le (Nat.cast_nonneg n)]
   exact mem_image_of_mem _ (Ico_subset_Icc_self ht)
 
-/-- The closed polygonal curve of a polygon `poly` with `n ≠ 0` vertices, on the parameter
-interval `[0, n]`: on `[k, k + 1]` it runs along the edge from vertex `k` to vertex `k + 1`, and
-the last edge returns to vertex `0`. It is the boundary parametrization `poly.boundaryParam`
-restricted to `[0, n]`. -/
+/-- The closed polygonal curve of a polygon {lean}`poly` with $`n \ne 0` vertices, on the parameter
+interval $`[0, n]`: on $`[k, k + 1]` it runs along the edge from vertex $`k` to vertex $`k + 1`, and
+the last edge returns to vertex $`0`. It is the boundary parametrization {lean}`poly.boundaryParam`
+restricted to $`[0, n]`. -/
 def _root_.Polygon.contourCurve : AbsolutelyContinuousClosedCurve :=
   AbsolutelyContinuousClosedCurve.of poly.boundaryParam
     poly.isPolygonalOnInterval_boundaryParam.absolutelyContinuousOnInterval
     (by simpa using (poly.periodic_boundaryParam 0).symm)
 
-/-- The polygonal curve of a polygon is its boundary parametrization, bundled on `[0, n]`. -/
+/-- The polygonal curve of a polygon is its boundary parametrization, bundled on $`[0, n]`. -/
 theorem _root_.Polygon.contourCurve_def :
     poly.contourCurve = AbsolutelyContinuousClosedCurve.of poly.boundaryParam
       poly.isPolygonalOnInterval_boundaryParam.absolutelyContinuousOnInterval
       (by simpa using (poly.periodic_boundaryParam 0).symm) := (rfl)
 
-/-- The polygonal curve starts at the parameter `0`. -/
+/-- The polygonal curve starts at the parameter $`0`. -/
 @[simp]
 theorem _root_.Polygon.contourCurve_a : poly.contourCurve.a = 0 := by
   rw [Polygon.contourCurve, AbsolutelyContinuousClosedCurve.of_a]
 
-/-- The polygonal curve ends at the parameter `n`. -/
+/-- The polygonal curve ends at the parameter {lean}`n`. -/
 @[simp]
 theorem _root_.Polygon.contourCurve_b : poly.contourCurve.b = n := by
   rw [Polygon.contourCurve, AbsolutelyContinuousClosedCurve.of_b]
 
-/-- On `[0, n]` the polygonal curve is the boundary parametrization of the polygon. -/
+/-- On $`[0, n]` the polygonal curve is the boundary parametrization of the polygon. -/
 theorem _root_.Polygon.contourCurve_apply {t : ℝ} (ht : t ∈ Icc (0 : ℝ) n) :
     poly.contourCurve t = poly.boundaryParam t := by
   rw [Polygon.contourCurve, AbsolutelyContinuousClosedCurve.of_apply _ _ _
     (by rwa [uIcc_of_le (Nat.cast_nonneg n)])]
 
-/-- The closed polygonal curve of a polygon `poly` with `n ≠ 0` vertices, as a one-generator
-contour cycle. -/
+/-- The closed polygonal curve of a polygon {lean}`poly` with $`n \ne 0` vertices, as a
+one-generator contour cycle. -/
 def _root_.Polygon.contourCycle : Cycle :=
   FreeAddCommGroup.of poly.contourCurve
 
@@ -184,15 +192,15 @@ theorem _root_.Polygon.trace_contourCycle : Cycle.trace poly.contourCycle = poly
   rw [Polygon.contourCycle, Polygon.contourCurve, Cycle.trace_of_raw, Polygon.image_boundaryParam]
 
 /-- Integrating over the contour cycle of a polygon equals the raw contour integral along its
-boundary parametrization on `[0, n]`. -/
+boundary parametrization on $`[0, n]`. -/
 theorem _root_.Polygon.integral_contourCycle_eq_integral_boundaryParam {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℂ E] (f : ℂ → E) :
     Cycle.integral f poly.contourCycle =
       ∫ t in (0 : ℝ)..n, deriv poly.boundaryParam t • f (poly.boundaryParam t) := by
   rw [Polygon.contourCycle, Polygon.contourCurve, Cycle.integral_of_raw]
 
-/-- **The integral over a polygon** of a function continuous on its boundary is the sum over the
-edges `[v, w]` of `(w - v) • ∫ t in 0..1, f (v + t (w - v))`. -/
+/-- *The integral over a polygon* of a function continuous on its boundary is the sum over the
+edges $`[v, w]` of $`(w - v) \cdot \int_0^1 f(v + t(w - v))\,dt`. -/
 theorem _root_.Polygon.integral_contourCycle {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     {f : ℂ → E} (hf : ContinuousOn f (poly.boundary ℝ)) :
     Cycle.integral f poly.contourCycle =
@@ -222,7 +230,7 @@ theorem _root_.Polygon.integral_contourCycle {E : Type*} [NormedAddCommGroup E] 
   rw [(hasDerivAt_boundaryParam poly i ht).deriv,
     boundaryParam_eq_edgePath_sub poly i (Ioo_subset_Icc_self ht)]
 
-/-- **The winding number of a polygon** about a point off its boundary is the sum of the winding
+/-- *The winding number of a polygon* about a point off its boundary is the sum of the winding
 numbers of its edges. -/
 theorem _root_.Polygon.windingNumber_contourCycle {z : ℂ} (hz : z ∉ poly.boundary ℝ) :
     Cycle.windingNumber z poly.contourCycle = ∑ i, windingNumber (poly.edgePath ℝ i) 0 1 z := by
@@ -259,7 +267,7 @@ private theorem exists_int_windingNumber_contourCycle {z : ℂ} (hz : z ∉ poly
   refine ⟨m, hm, ?_⟩
   rw [← Complex.intCast_re, ← hm, poly.windingNumber_contourCycle hz, Complex.re_sum]
 
-/-- **A quadrilateral winds once around a point strictly to the left of each of its edges.** -/
+/-- *A quadrilateral winds once around a point strictly to the left of each of its edges.* -/
 theorem _root_.Polygon.windingNumber_contourCycle_eq_one_of_forall_triangleDet_pos
     (quad : Polygon ℂ 4) {z : ℂ}
     (h : ∀ i, 0 < Green.triangleDet (quad i) (quad (finRotate 4 i)) z) :
@@ -280,8 +288,8 @@ theorem _root_.Polygon.windingNumber_contourCycle_eq_one_of_forall_triangleDet_p
     exact_mod_cast this
   rw [hm, show m = 1 by omega, Int.cast_one]
 
-/-- **A quadrilateral winds once negatively around a point strictly to the right of each of its
-edges.** -/
+/-- *A quadrilateral winds once negatively around a point strictly to the right of each of its
+edges.* -/
 theorem _root_.Polygon.windingNumber_contourCycle_eq_neg_one_of_forall_triangleDet_neg
     (quad : Polygon ℂ 4) {z : ℂ}
     (h : ∀ i, Green.triangleDet (quad i) (quad (finRotate 4 i)) z < 0) :
@@ -305,12 +313,13 @@ theorem _root_.Polygon.windingNumber_contourCycle_eq_neg_one_of_forall_triangleD
 
 namespace Cycle
 
-/-- **The cycle of a balanced family of segments.** Let `E` be a finite set of oriented segments,
-the pair `e` standing for the segment from `e.1` to `e.2`, such that every point ends as many
-segments of `E` as it starts. Then the segments of `E` assemble into a contour cycle: its trace
-lies in the union of the segments, its winding number about every point off that union is the sum
-of the winding numbers of the segments, and its integral of every function continuous on that
-union is the sum of the integrals along the segments. -/
+/-- *The cycle of a balanced family of segments.* Let {lean}`E` be a finite set of oriented
+segments, the pair $`e` standing for the segment from the first component $`e_1` of $`e` to its
+second component $`e_2`, such that every point ends as many segments of {lean}`E` as it starts. Then
+the segments of {lean}`E` assemble into a contour cycle: its trace lies in the union of the
+segments, its winding number about every point off that union is the sum of the winding numbers of
+the segments, and its integral of every function continuous on that union is the sum of the
+integrals along the segments. -/
 theorem exists_windingNumber_integral_eq_sum_segments {E : Finset (ℂ × ℂ)}
     (hE : ∀ x, #{e ∈ E | e.2 = x} = #{e ∈ E | e.1 = x}) :
     ∃ Γ : Cycle, trace Γ ⊆ ⋃ e ∈ E, segment ℝ e.1 e.2 ∧
@@ -365,9 +374,9 @@ theorem exists_windingNumber_integral_eq_sum_segments {E : Finset (ℂ × ℂ)}
     exact Finset.sum_congr rfl fun i _ ↦ by rw [hedge, hPsucc, hP]
 
 /-- Lowering the universe level of the segment-sum integration formula of a cycle to scalar
-`ℂ`-valued integrands: if `Γ` integrates every continuous function into a `Type u` complex normed
-space as the sum of its segment integrals over `E`, the same formula holds for `ℂ`-valued
-functions. -/
+$`\mathbb{C}`-valued integrands: if {lean}`Γ` integrates every continuous function into a
+{lean}`Type u` complex normed space as the sum of its segment integrals over {lean}`E`, the same
+formula holds for $`\mathbb{C}`-valued functions. -/
 theorem integral_eq_sum_segments_complex {E : Finset (ℂ × ℂ)} {Γ : Cycle}
     (hint : ∀ {F : Type u} [NormedAddCommGroup F] [NormedSpace ℂ F] {f : ℂ → F},
       ContinuousOn f (⋃ e ∈ E, segment ℝ e.1 e.2) → integral f Γ =

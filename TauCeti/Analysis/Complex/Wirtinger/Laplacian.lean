@@ -11,23 +11,29 @@ import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
 import TauCeti.Analysis.Calculus.FDeriv.RestrictScalars
 import TauCeti.Analysis.InnerProductSpace.Laplacian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The conjugate Wirtinger derivative and the Laplacian
 
-For a real `C²` function `φ` on the plane, the complex function `ψ = ∂ₛφ - i ∂ₜφ`, which is
-`2 ∂φ`, satisfies `bar∂ ψ = Δφ / 2`. This is the identity `Δ = 4 ∂ bar∂` for real functions,
-in the form used to pass from the weak equation `bar∂ u = h` to a weak Laplace equation for
-`Re u`.
+For a real $`C^2` function $`\varphi` on the plane, the complex function
+$`\psi = \partial_s\varphi - i\,\partial_t\varphi`, which is $`2 \partial\varphi`, satisfies
+$`\bar\partial \psi = \Delta\varphi / 2`. This is the identity $`\Delta = 4 \partial \bar\partial`
+for real functions, in the form used to pass from the weak equation $`\bar\partial u = h` to a weak
+Laplace equation for $`\operatorname{Re} u`.
 
-For a holomorphic factor `J` the product rule takes the form `Δ (J H) = J ΔH + 4 J' bar∂H`, since
-`J` is harmonic and its partial derivatives are `J'` and `i J'`.
+For a holomorphic factor $`J` the product rule takes the form
+$`\Delta(J H) = J \Delta H + 4 J' \bar\partial H`, since $`J` is harmonic and its partial
+derivatives are $`J'` and $`i J'`.
 
 ## Main results
 
-* `TauCeti.conjWirtingerDeriv_fderiv_sub_I_mul_fderiv_apply_one`: `bar∂ (∂ₛφ - i ∂ₜφ) = Δφ / 2`.
-* `TauCeti.laplacian_fun_mul_eq_mul_laplacian_add_deriv_mul_conjWirtingerDeriv`: the product rule
-  `Δ (J H) = J ΔH + 4 J' bar∂H` for a holomorphic factor `J`.
+* {forward}`TauCeti.conjWirtingerDeriv_fderiv_sub_I_mul_fderiv_apply_one`:
+  $`\bar\partial(\partial_s\varphi - i\,\partial_t\varphi) = \Delta\varphi / 2`.
+* {forward}`TauCeti.laplacian_fun_mul_eq_mul_laplacian_add_deriv_mul_conjWirtingerDeriv`: the
+  product rule $`\Delta(J H) = J \Delta H + 4 J' \bar\partial H` for a holomorphic factor $`J`.
 -/
 
 public section
@@ -37,8 +43,9 @@ open scoped Laplacian
 
 namespace TauCeti
 
-/-- `ψ = ∂ₛφ - i ∂ₜφ`, which is `2 ∂φ`, has `bar∂ ψ = Δφ / 2` at `w` for a real function `φ`
-that is `C²` at `w`. -/
+/-- $`\psi = \partial_s\varphi - i\,\partial_t\varphi`, which is $`2 \partial\varphi`, has
+$`\bar\partial \psi = \Delta\varphi / 2` at {lean}`w` for a real function {lean}`φ` that is $`C^2`
+at {lean}`w`. -/
 theorem conjWirtingerDeriv_fderiv_sub_I_mul_fderiv_apply_one {φ : ℂ → ℝ} {w : ℂ}
     (hφ : ContDiffAt ℝ 2 φ w) :
     conjWirtingerDeriv (fun z ↦ (fderiv ℝ φ z 1 : ℂ) - I * (fderiv ℝ φ z I : ℂ)) w 1 =
@@ -59,9 +66,11 @@ theorem conjWirtingerDeriv_fderiv_sub_I_mul_fderiv_apply_one {φ : ℂ → ℝ} 
   rw [hsymm]
   linear_combination (-(2 : ℂ)⁻¹ * (fderiv ℝ (fderiv ℝ φ) w I I : ℂ)) * I_sq
 
-/-- **The Laplacian of a product with a holomorphic factor.** If `J` is holomorphic (complex `C²`)
-at `z` and `H` is real `C²` at `z`, then `Δ (J H) z = J z ΔH z + 4 J' z bar∂H z`, where
-`bar∂H z = (∂ₓH z + i ∂ᵧH z) / 2` is the conjugate Wirtinger derivative. -/
+/-- *The Laplacian of a product with a holomorphic factor.* If {lean}`J` is holomorphic (complex
+$`C^2`) at {lean}`z` and {lean}`H` is real $`C^2` at {lean}`z`, then
+$`\Delta(J H)(z) = J(z)\,\Delta H(z) + 4 J'(z)\,\bar\partial H(z)`, where
+$`\bar\partial H(z) = (\partial_x H(z) + i\,\partial_y H(z)) / 2` is the conjugate Wirtinger
+derivative. -/
 theorem laplacian_fun_mul_eq_mul_laplacian_add_deriv_mul_conjWirtingerDeriv {J H : ℂ → ℂ} {z : ℂ}
     (hJ : ContDiffAt ℂ 2 J z) (hH : ContDiffAt ℝ 2 H z) :
     Δ (fun w ↦ J w * H w) z = J z * Δ H z + 4 * deriv J z * conjWirtingerDeriv H z 1 := by

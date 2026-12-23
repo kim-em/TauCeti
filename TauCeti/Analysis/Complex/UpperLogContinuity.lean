@@ -7,28 +7,31 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 
+set_option doc.verso true
+
 /-!
-# Continuity of `arg` and `log` on the closed upper half-plane
+# Continuity of {name}`Complex.arg` and {name}`Complex.log` on the closed upper half-plane
 
 The principal argument and logarithm are continuous on the punctured closed upper
-half-plane `{z | 0 ≤ im z ∧ z ≠ 0}`. This strengthens Mathlib's continuity on the open
-slit plane: the negative real axis is allowed because the approach is confined to
-nonnegative imaginary parts, where `arg` agrees with the continuous `arccos` formula.
+half-plane $`\{z \mid 0 \le \operatorname{im} z \wedge z \neq 0\}`. This strengthens
+Mathlib's continuity on the open slit plane: the negative real axis is allowed because the
+approach is confined to nonnegative imaginary parts, where {name (full := Complex.arg)}`arg`
+agrees with the continuous {name (full := Real.arccos)}`arccos` formula.
 It is the boundary-tolerant ingredient for logarithmic primitives along contours that
 touch the slit-plane boundary.
 
 ## Main declarations
 
-* `TauCeti.continuousOn_arg_im_nonneg_ne_zero`.
-* `TauCeti.continuousOn_log_im_nonneg_ne_zero`.
-* `Filter.Tendsto.clog_of_im_nonneg`.
-* `TauCeti.continuousWithinAt_log_one_sub_ofReal_mul_im_nonpos`.
-* `TauCeti.continuousOn_cpow_const_im_nonneg`.
+* {forward}`TauCeti.continuousOn_arg_im_nonneg_ne_zero`.
+* {forward}`TauCeti.continuousOn_log_im_nonneg_ne_zero`.
+* {forward}`Filter.Tendsto.clog_of_im_nonneg`.
+* {forward}`TauCeti.continuousWithinAt_log_one_sub_ofReal_mul_im_nonpos`.
+* {forward}`TauCeti.continuousOn_cpow_const_im_nonneg`.
 
 ## References
 
-* [AINTLIB `LeanModularForms`](https://github.com/CBirkbeck/AINTLIB) — the valence-formula
-  development (`ForMathlib/ValenceFormula/WindingWeights/Common.lean`) this file ports
+* [AINTLIB LeanModularForms](https://github.com/CBirkbeck/AINTLIB) — the valence-formula
+  development (its file ForMathlib/ValenceFormula/WindingWeights/Common.lean) this file ports
   onto the current Mathlib pin.
 -/
 
@@ -56,8 +59,8 @@ theorem continuousOn_log_im_nonneg_ne_zero :
   unfold log
   fun_prop (disch := exact fun _ hz ↦ norm_ne_zero_iff.2 hz.2)
 
-/-- Limit rule for `Complex.log` along a filter eventually mapped into the closed upper half-plane,
-when the limiting value is nonzero. -/
+/-- Limit rule for {name}`Complex.log` along a filter eventually mapped into the closed upper
+half-plane, when the limiting value is nonzero. -/
 theorem _root_.Filter.Tendsto.clog_of_im_nonneg {α : Type*} {l : Filter α} {f : α → ℂ} {z : ℂ}
     (hf : Tendsto f l (𝓝 z)) (him : ∀ᶠ y in l, 0 ≤ (f y).im) (hne : z ≠ 0) :
     Tendsto (fun y ↦ log (f y)) l (𝓝 (log z)) := by
@@ -68,8 +71,8 @@ theorem _root_.Filter.Tendsto.clog_of_im_nonneg {α : Type*} {l : Filter α} {f 
     ⟨hf, ?_⟩)
   filter_upwards [him, hf.eventually_ne hne] with y hy hy0 using ⟨hy, hy0⟩
 
-/-- Continuity of `w ↦ Complex.log (1 - t * w)` within the closed lower half-plane when `t ≥ 0`
-and `1 - t * z ≠ 0`. -/
+/-- Continuity of {lean}`fun w : ℂ ↦ Complex.log (1 - t * w)` within the closed lower half-plane
+when $`t \ge 0` and $`1 - t \cdot z \ne 0`. -/
 theorem continuousWithinAt_log_one_sub_ofReal_mul_im_nonpos {t : ℝ} (ht : 0 ≤ t) {z : ℂ}
     (htz : 1 - (t : ℂ) * z ≠ 0) :
     ContinuousWithinAt (fun w : ℂ ↦ log (1 - (t : ℂ) * w)) {w : ℂ | w.im ≤ 0} z := by

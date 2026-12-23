@@ -16,45 +16,48 @@ import TauCeti.MeasureTheory.Integral.Circle.Integral
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
 import TauCeti.MeasureTheory.Measure.InterBall
 import Mathlib.Analysis.Complex.CauchyIntegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Green's formula for `\bar∂` on a disc
+# Green's formula for $`\bar{\partial}` on a disc
 
-For a function `h` with values in a complex Banach space `E` that is real `C¹` near a closed disc
-`|z - c| ≤ r`, Stokes' formula for the one-form `h dz`, whose exterior derivative is
-`d(h dz) = 2 i \bar∂h dA`, gives
+For a function $`h` with values in a complex Banach space $`E` that is real $`C^1` near a closed
+disc $`|z - c| \le r`, Stokes' formula for the one-form $`h\,dz`, whose exterior derivative is
+$`d(h\,dz) = 2i\,\bar{\partial}h\,dA`, gives
 
-`∫_{|z - c| < r} \bar∂h dA = (2 i)⁻¹ ∮_{|z - c| = r} h dz`.
+$`\int_{|z - c| < r} \bar{\partial}h\,dA = (2i)^{-1} \oint_{|z - c| = r} h\,dz`.
 
-Applied to `h = g ξ`, with `g` complex-valued, it gives **Green's formula for `\bar∂` with
-boundary term**
+Applied to $`h = g \xi`, with $`g` complex-valued, it gives *Green's formula for $`\bar{\partial}`
+with boundary term*
 
-`∫_{|z - c| < r} (g \bar∂ξ + (\bar∂g) ξ) dA = (2 i)⁻¹ ∮_{|z - c| = r} g ξ dz`.
+$`\int_{|z - c| < r} (g\,\bar{\partial}\xi + (\bar{\partial}g)\,\xi)\,dA = (2i)^{-1} \oint_{|z - c| = r} g\,\xi\,dz`.
 
-For complex-valued `ξ` its real part is the integration by parts behind McDuff–Salamon
+For complex-valued $`\xi` its real part is the integration by parts behind McDuff–Salamon
 Lemma C.1.9 on the disc:
 
-`∫ Re (g \bar∂ξ) = -∫ Re (ξ \bar∂g) + ½ ∫_{-π}^{π} Re (r e^{iθ} g ξ)(c + r e^{iθ}) dθ`.
+$`\int \operatorname{Re}(g\,\bar{\partial}\xi) = -\int \operatorname{Re}(\xi\,\bar{\partial}g) + \frac{1}{2} \int_{-\pi}^{\pi} \operatorname{Re}(r e^{i\theta} g\,\xi)(c + r e^{i\theta})\,d\theta`.
 
-For `g` holomorphic on the open disc and continuous up to the boundary the area term in `g`
-vanishes, and a limit `r → R` removes the need for regularity of `g` on the boundary circle.
+For $`g` holomorphic on the open disc and continuous up to the boundary the area term in $`g`
+vanishes, and a limit $`r \to R` removes the need for regularity of $`g` on the boundary circle.
 
 ## Main results
 
-* `TauCeti.integral_ball_conjWirtingerDeriv_eq_circleIntegral`:
-  `∫_{|z - c| < r} \bar∂h dA = (2 i)⁻¹ ∮_{|z - c| = r} h dz` for `h` real `C¹` near the closed
-  disc.
-* `TauCeti.integral_ball_smul_conjWirtingerDeriv_add_eq_circleIntegral`: Green's formula for the
-  product `g ξ`.
-* `TauCeti.integral_ball_re_mul_conjWirtingerDeriv_eq`: its real form for complex-valued `ξ`,
-  with the boundary term written in the angle.
-* `TauCeti.integral_ball_smul_conjWirtingerDeriv_eq_circleIntegral_of_diffContOnCl`: Green's
-  formula for `g` holomorphic on the open disc and continuous on its closure.
+* {forward}`TauCeti.integral_ball_conjWirtingerDeriv_eq_circleIntegral`:
+  $`\int_{|z - c| < r} \bar{\partial}h\,dA = (2i)^{-1} \oint_{|z - c| = r} h\,dz` for $`h` real
+  $`C^1` near the closed disc.
+* {forward}`TauCeti.integral_ball_smul_conjWirtingerDeriv_add_eq_circleIntegral`: Green's formula
+  for the product $`g \xi`.
+* {forward}`TauCeti.integral_ball_re_mul_conjWirtingerDeriv_eq`: its real form for complex-valued
+  $`\xi`, with the boundary term written in the angle.
+* {forward}`TauCeti.integral_ball_smul_conjWirtingerDeriv_eq_circleIntegral_of_diffContOnCl`:
+  Green's formula for $`g` holomorphic on the open disc and continuous on its closure.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Appendix C (Lemma C.1.9).
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Appendix C (Lemma C.1.9).
 -/
 
 public section
@@ -66,7 +69,7 @@ open scoped Real
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
-/-- The one-form `h dz` on the plane, `v ↦ v • h z`. -/
+/-- The one-form $`h\,dz` on the plane, $`v \mapsto v \cdot h z`. -/
 private noncomputable def dzForm (h : ℂ → E) : ℂ → ℂ [⋀^Fin 1]→L[ℝ] E :=
   fun z ↦ ((ContinuousAlternatingMap.ofSubsingletonLIE (0 : Fin 1)).toContinuousLinearEquiv
     |>.toContinuousLinearMap.comp (ContinuousLinearMap.lsmul ℝ ℂ).flip) (h z)
@@ -79,7 +82,7 @@ private theorem contDiffAt_dzForm {h : ℂ → E} {z : ℂ} (hh : ContDiffAt ℝ
     ContDiffAt ℝ 1 (dzForm h) z :=
   (ContinuousLinearMap.contDiff _).contDiffAt.comp z hh
 
-/-- The exterior derivative of `h dz` on the frame `(1, I)` is `2 i \bar∂h`. -/
+/-- The exterior derivative of $`h\,dz` on the frame $`(1, I)` is $`2i\,\bar{\partial}h`. -/
 private theorem extDeriv_dzForm {h : ℂ → E} {z : ℂ} (hh : ContDiffAt ℝ 1 h z) :
     extDeriv (dzForm h) z ![1, I] = (2 * I) • conjWirtingerDeriv h z 1 := by
   rw [extDeriv_apply ((contDiffAt_dzForm hh).differentiableAt one_ne_zero)]
@@ -88,8 +91,9 @@ private theorem extDeriv_dzForm {h : ℂ → E} {z : ℂ} (hh : ContDiffAt ℝ 1
     I_mul_I, neg_one_smul]
   simp [dzForm_apply, Fin.sum_univ_succ, Fin.removeNth, fderiv_fun_const_smul hh']
 
-/-- **Stokes' formula for `\bar∂` on a disc.** For `h` real `C¹` near the closed disc
-`|z - c| ≤ r`, `∫_{|z - c| < r} \bar∂h dA = (2 i)⁻¹ ∮_{|z - c| = r} h dz`. -/
+/-- *Stokes' formula for $`\bar{\partial}` on a disc.* For {lean}`h` real $`C^1` near the closed
+disc $`|z - c| \le r`,
+$`\int_{|z - c| < r} \bar{\partial}h\,dA = (2i)^{-1} \oint_{|z - c| = r} h\,dz`. -/
 theorem integral_ball_conjWirtingerDeriv_eq_circleIntegral {h : ℂ → E} {c : ℂ} {r : ℝ}
     (hr : 0 ≤ r) (hh : ∀ z ∈ closedBall c r, ContDiffAt ℝ 1 h z) :
     ∫ z in ball c r, conjWirtingerDeriv h z 1 = (2 * I)⁻¹ • ∮ z in C(c, r), h z := by
@@ -104,9 +108,10 @@ section Product
 
 variable {g : ℂ → ℂ} {ξ : ℂ → E} {c : ℂ} {r : ℝ}
 
-/-- **Green's formula for `\bar∂` with boundary term.** For `g` and `ξ` real `C¹` near the
-closed disc `|z - c| ≤ r`, with `g` complex-valued,
-`∫_{|z - c| < r} (g \bar∂ξ + (\bar∂g) ξ) dA = (2 i)⁻¹ ∮_{|z - c| = r} g ξ dz`. -/
+/-- *Green's formula for $`\bar{\partial}` with boundary term.* For {lean}`g` and {lean}`ξ` real
+$`C^1` near the closed disc $`|z - c| \le r`, with {lean}`g` complex-valued,
+$`\int_{|z - c| < r} (g\,\bar{\partial}\xi + (\bar{\partial}g)\,\xi)\,dA = (2i)^{-1} \oint_{|z - c| = r} g\,\xi\,dz`.
+-/
 theorem integral_ball_smul_conjWirtingerDeriv_add_eq_circleIntegral (hr : 0 ≤ r)
     (hg : ∀ z ∈ closedBall c r, ContDiffAt ℝ 1 g z)
     (hξ : ∀ z ∈ closedBall c r, ContDiffAt ℝ 1 ξ z) :
@@ -119,8 +124,8 @@ theorem integral_ball_smul_conjWirtingerDeriv_add_eq_circleIntegral (hr : 0 ≤ 
   exact (conjWirtingerDeriv_smul_apply ((hg z hz').differentiableAt one_ne_zero)
     ((hξ z hz').differentiableAt one_ne_zero) 1).symm
 
-/-- For `g` continuous on the closed disc `|z - c| ≤ r` and `ξ` real `C¹` near it, the product
-`g \bar∂ξ` is integrable on the open disc. -/
+/-- For {lean}`g` continuous on the closed disc $`|z - c| \le r` and {lean}`ξ` real $`C^1` near it,
+the product $`g\,\bar{\partial}\xi` is integrable on the open disc. -/
 theorem integrableOn_ball_smul_conjWirtingerDeriv (hg : ContinuousOn g (closedBall c r))
     (hξ : ∀ z ∈ closedBall c r, ContDiffAt ℝ 1 ξ z) :
     IntegrableOn (fun z ↦ g z • conjWirtingerDeriv ξ z 1) (ball c r) :=
@@ -128,11 +133,12 @@ theorem integrableOn_ball_smul_conjWirtingerDeriv (hg : ContinuousOn g (closedBa
     ((hξ z hz).conjWirtingerDeriv_apply (m := 0) (by simp) 1).continuousAt)).integrableOn_compact
       (isCompact_closedBall c r)).mono_set ball_subset_closedBall
 
-/-- **Green's formula for a holomorphic factor.** If `g` is holomorphic on the open disc
-`|z - c| < R` and continuous on its closure, and `ξ` is real `C¹` near the closed disc, then
-`∫_{|z - c| < R} g \bar∂ξ dA = (2 i)⁻¹ ∮_{|z - c| = R} g ξ dz`. The area term `(\bar∂g) ξ` of
-Green's formula is absent, and `g` need not be differentiable on the boundary circle: the formula
-is the limit of Green's formula on the discs of radius `r < R`. -/
+/-- *Green's formula for a holomorphic factor.* If {lean}`g` is holomorphic on the open disc
+$`|z - c| < R` and continuous on its closure, and {lean}`ξ` is real $`C^1` near the closed disc,
+then $`\int_{|z - c| < R} g\,\bar{\partial}\xi\,dA = (2i)^{-1} \oint_{|z - c| = R} g\,\xi\,dz`. The
+area term $`(\bar{\partial}g)\,\xi` of Green's formula is absent, and {lean}`g` need not be
+differentiable on the boundary circle: the formula is the limit of Green's formula on the discs of
+radius $`r < R`. -/
 theorem integral_ball_smul_conjWirtingerDeriv_eq_circleIntegral_of_diffContOnCl {R : ℝ}
     (hR : 0 < R) (hg : DiffContOnCl ℂ g (ball c R))
     (hξ : ∀ z ∈ closedBall c R, ContDiffAt ℝ 1 ξ z) :
@@ -173,10 +179,11 @@ section Scalar
 
 variable {g ξ : ℂ → ℂ} {c : ℂ} {r : ℝ}
 
-/-- **Green's formula, real form.** For complex-valued `g` and `ξ` real `C¹` near the closed disc
-`|z - c| ≤ r`, `∫ Re (g \bar∂ξ) = -∫ Re (ξ \bar∂g) + ½ ∫_{-π}^{π} Re (r e^{iθ} g ξ) dθ`, where
-`g` and `ξ` are evaluated at `c + r e^{iθ}` in the boundary term. This is the integration by
-parts of McDuff–Salamon Lemma C.1.9 on the disc. -/
+/-- *Green's formula, real form.* For complex-valued {lean}`g` and {lean}`ξ` real $`C^1` near the
+closed disc $`|z - c| \le r`,
+$`\int \operatorname{Re}(g\,\bar{\partial}\xi) = -\int \operatorname{Re}(\xi\,\bar{\partial}g) + \frac{1}{2} \int_{-\pi}^{\pi} \operatorname{Re}(r e^{i\theta} g\,\xi)\,d\theta`,
+where {lean}`g` and {lean}`ξ` are evaluated at $`c + r e^{i\theta}` in the boundary term. This is
+the integration by parts of McDuff–Salamon Lemma C.1.9 on the disc. -/
 theorem integral_ball_re_mul_conjWirtingerDeriv_eq (hr : 0 ≤ r)
     (hg : ∀ z ∈ closedBall c r, ContDiffAt ℝ 1 g z)
     (hξ : ∀ z ∈ closedBall c r, ContDiffAt ℝ 1 ξ z) :

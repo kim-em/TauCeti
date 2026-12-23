@@ -8,28 +8,33 @@ module
 public import Mathlib.Analysis.Convex.Cone.InnerDual
 import Mathlib.Analysis.InnerProductSpace.Projection.Minimal
 import TauCeti.Analysis.InnerProductSpace.Projection.Minimal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moreau's decomposition for closed convex cones
 
-Let `K` be a closed convex cone (a `ProperCone ℝ H`) in a real Hilbert space `H`, and let
-`K° = {c | -c ∈ K*}` be its polar cone, the negative of the dual cone `K* = ProperCone.innerDual K`.
-Every `x : H` is uniquely the sum `x = a + b` of an element `a ∈ K` and an element `b ∈ K°` that
-are orthogonal, `⟪a, b⟫ = 0`; moreover `a` is the nearest point of `K` to `x` and `b` is the
-nearest point of `K°` to `x` (Moreau's decomposition).
+Let $`K` be a closed convex cone (a $`\operatorname{ProperCone}(\mathbb{R}, H)`) in a real Hilbert
+space $`H`, and let $`K^\circ = \{c \mid -c \in K^*\}` be its polar cone, the negative of the dual
+cone $`K^*`, which is {name}`ProperCone.innerDual` of $`K`. Every $`x : H` is uniquely the sum
+$`x = a + b` of an element $`a \in K` and an element $`b \in K^\circ` that are orthogonal,
+$`\langle a, b\rangle = 0`; moreover $`a` is the nearest point of $`K` to $`x` and $`b` is the
+nearest point of $`K^\circ` to $`x` (Moreau's decomposition).
 
-The point `a` is the nearest point of `K` to `x`, which exists in a complete space
-(`exists_norm_eq_iInf_of_complete_convex`). The variational inequality
-`⟪x - a, c - a⟫ ≤ 0` for `c ∈ K` (`norm_eq_iInf_iff_real_inner_le_zero`), tested at `c = 0`,
-`c = 2 • a` and `c = a + k` for `k ∈ K`, shows that `b = x - a` is orthogonal to `a` and lies in
-`K°`. Then `b` satisfies the variational inequality of `K°`, since `⟪x - b, c - b⟫ = ⟪a, c⟫ ≤ 0`
-for `c ∈ K°`. For uniqueness, two decompositions give
-`‖a - a'‖ ^ 2 = ⟪a - a', b' - b⟫ = ⟪a, b'⟫ + ⟪a', b⟫ ≤ 0`.
+The point $`a` is the nearest point of $`K` to $`x`, which exists in a complete space
+({name}`exists_norm_eq_iInf_of_complete_convex`). The variational inequality
+$`\langle x - a, c - a\rangle \le 0` for $`c \in K` ({name}`norm_eq_iInf_iff_real_inner_le_zero`),
+tested at $`c = 0`, $`c = 2 \cdot a` and $`c = a + k` for $`k \in K`, shows that $`b = x - a` is
+orthogonal to $`a` and lies in $`K^\circ`. Then $`b` satisfies the variational inequality of
+$`K^\circ`, since $`\langle x - b, c - b\rangle = \langle a, c\rangle \le 0` for $`c \in K^\circ`.
+For uniqueness, two decompositions give
+$`\|a - a'\|^2 = \langle a - a', b' - b\rangle = \langle a, b'\rangle + \langle a', b\rangle \le 0`.
 
 ## Main results
 
-* `TauCeti.exists_unique_moreau_decomposition`: Moreau's decomposition for a closed convex cone in
-  a real Hilbert space.
+* {forward}`TauCeti.exists_unique_moreau_decomposition`: Moreau's decomposition for a closed convex
+  cone in a real Hilbert space.
 
 ## References
 
@@ -47,10 +52,11 @@ namespace TauCeti
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
 
-/-- **Moreau's decomposition.** Let `K` be a closed convex cone in a real Hilbert space. Every `x`
-is the sum `a + b` of an element `a ∈ K` and an element `b` of the polar cone (`-b` in the dual
-cone `ProperCone.innerDual K`) with `⟪a, b⟫ = 0`; the summands are the nearest points of `K` and of
-the polar cone to `x`, and they are the only such orthogonal pair summing to `x`. -/
+/-- *Moreau's decomposition.* Let {lean}`K` be a closed convex cone in a real Hilbert space. Every
+{lean}`x` is the sum $`a + b` of an element $`a \in K` and an element $`b` of the polar cone ($`-b`
+in the dual cone {lean}`ProperCone.innerDual (K : Set H)`) with $`\langle a, b\rangle = 0`; the
+summands are the nearest points of {lean}`K` and of the polar cone to {lean}`x`, and they are the
+only such orthogonal pair summing to {lean}`x`. -/
 theorem exists_unique_moreau_decomposition (K : ProperCone ℝ H) (x : H) :
     ∃ a b : H, a ∈ K ∧ -b ∈ ProperCone.innerDual (K : Set H) ∧ a + b = x ∧ ⟪a, b⟫ = 0 ∧
       IsMinOn (fun c => ‖x - c‖) (K : Set H) a ∧

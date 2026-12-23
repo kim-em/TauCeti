@@ -9,17 +9,20 @@ public import TauCeti.Analysis.Complex.Wirtinger.Basic
 public import TauCeti.Analysis.Distribution.SchwartzSpace.Fourier
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
+set_option doc.verso true
+
 /-!
 # Planar Wirtinger derivatives on Schwartz space
 
-The planar operators `∂ = (∂ₛ - i ∂ₜ) / 2` and `bar∂ = (∂ₛ + i ∂ₜ) / 2` preserve Schwartz
-space and are continuous and complex linear. On the Fourier side they are multiplication by
-`πi conj ξ` and `πi ξ`, respectively. Evaluation agrees with the existing Wirtinger derivatives
-applied to the direction `1`.
+The planar operators $`\partial = (\partial_s - i \partial_t) / 2` and
+$`\bar\partial = (\partial_s + i \partial_t) / 2` preserve Schwartz space and are continuous and
+complex linear. On the Fourier side they are multiplication by $`\pi i \operatorname{conj}(\xi)` and
+$`\pi i \xi`, respectively. Evaluation agrees with the existing Wirtinger derivatives applied to the
+direction $`1`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.2 (planar Cauchy–Riemann operators).
 -/
 
@@ -33,7 +36,8 @@ namespace SchwartzMap
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
 
 variable (F) in
-/-- The planar conjugate Wirtinger derivative `(∂ₛ + i ∂ₜ) / 2` on Schwartz space. -/
+/-- The planar conjugate Wirtinger derivative $`(\partial_s + i \partial_t) / 2` on Schwartz space.
+-/
 def conjWirtingerDerivCLM : 𝓢(ℂ, F) →L[ℂ] 𝓢(ℂ, F) :=
   (2 : ℂ)⁻¹ • (LineDeriv.lineDerivOpCLM ℂ 𝓢(ℂ, F) (1 : ℂ) +
     I • LineDeriv.lineDerivOpCLM ℂ 𝓢(ℂ, F) I)
@@ -44,7 +48,7 @@ theorem conjWirtingerDerivCLM_eq (u : 𝓢(ℂ, F)) :
   simp only [conjWirtingerDerivCLM, smul_apply, add_apply,
     LineDeriv.lineDerivOpCLM_apply]
 
-/-- Evaluation agrees with `TauCeti.conjWirtingerDeriv` in direction `1`. -/
+/-- Evaluation agrees with {name}`TauCeti.conjWirtingerDeriv` in direction $`1`. -/
 @[simp]
 theorem conjWirtingerDerivCLM_apply (u : 𝓢(ℂ, F)) (z : ℂ) :
     conjWirtingerDerivCLM F u z = TauCeti.conjWirtingerDeriv (u : ℂ → F) z 1 := by
@@ -52,7 +56,7 @@ theorem conjWirtingerDerivCLM_apply (u : 𝓢(ℂ, F)) (z : ℂ) :
     SchwartzMap.lineDerivOp_apply_eq_fderiv]
 
 variable (F) in
-/-- The planar Wirtinger derivative `(∂ₛ - i ∂ₜ) / 2` on Schwartz space. -/
+/-- The planar Wirtinger derivative $`(\partial_s - i \partial_t) / 2` on Schwartz space. -/
 def wirtingerDerivCLM : 𝓢(ℂ, F) →L[ℂ] 𝓢(ℂ, F) :=
   (2 : ℂ)⁻¹ • (LineDeriv.lineDerivOpCLM ℂ 𝓢(ℂ, F) (1 : ℂ) +
     (-I) • LineDeriv.lineDerivOpCLM ℂ 𝓢(ℂ, F) I)
@@ -63,14 +67,14 @@ theorem wirtingerDerivCLM_eq (u : 𝓢(ℂ, F)) :
   simp only [wirtingerDerivCLM, smul_apply, add_apply,
     LineDeriv.lineDerivOpCLM_apply]
 
-/-- Evaluation agrees with `TauCeti.wirtingerDeriv` in direction `1`. -/
+/-- Evaluation agrees with {name}`TauCeti.wirtingerDeriv` in direction $`1`. -/
 @[simp]
 theorem wirtingerDerivCLM_apply (u : 𝓢(ℂ, F)) (z : ℂ) :
     wirtingerDerivCLM F u z = TauCeti.wirtingerDeriv (u : ℂ → F) z 1 := by
   simp [wirtingerDerivCLM_eq, TauCeti.wirtingerDeriv_apply,
     SchwartzMap.lineDerivOp_apply_eq_fderiv, sub_eq_add_neg]
 
-/-- On the Fourier side `bar∂` is multiplication by `πi ξ`. -/
+/-- On the Fourier side $`\bar\partial` is multiplication by $`\pi i \xi`. -/
 theorem fourier_conjWirtingerDerivCLM_apply (u : 𝓢(ℂ, F)) (ξ : ℂ) :
     𝓕 (conjWirtingerDerivCLM F u) ξ = (π * I * ξ) • 𝓕 u ξ := by
   simp only [conjWirtingerDerivCLM_eq, FourierTransform.fourier_smul,
@@ -82,7 +86,7 @@ theorem fourier_conjWirtingerDerivCLM_apply (u : 𝓢(ℂ, F)) (ξ : ℂ) :
   push_cast
   ring
 
-/-- On the Fourier side `∂` is multiplication by `πi conj ξ`. -/
+/-- On the Fourier side $`\partial` is multiplication by $`\pi i \operatorname{conj}(\xi)`. -/
 theorem fourier_wirtingerDerivCLM_apply (u : 𝓢(ℂ, F)) (ξ : ℂ) :
     𝓕 (wirtingerDerivCLM F u) ξ = (π * I * conj ξ) • 𝓕 u ξ := by
   simp only [wirtingerDerivCLM_eq, FourierTransform.fourier_smul,

@@ -8,41 +8,49 @@ module
 public import TauCeti.Analysis.Contour.Argument.Principle
 public import TauCeti.Analysis.Contour.Residue.SimplePole
 import TauCeti.Analysis.Meromorphic.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The residue of the logarithmic derivative is the meromorphic order
 
-For `f : ℂ → ℂ` meromorphic at `z₀` of order `n = meromorphicOrderAt f z₀`, the residue of the
-logarithmic derivative there is exactly that order: `TauCeti.Contour.residue (logDeriv f) z₀ = n`.
-This is the residue-form of the argument principle, the identity `Res_{z₀}(f'/f) = ord_{z₀} f`, the
-local statement that its contour form (`TauCeti.Contour.argumentPrinciple`) integrates: a zero of
-order `k` contributes `+k` and a pole of order `k` contributes `−k`.
+For $`f : \mathbb{C} \to \mathbb{C}` meromorphic at $`z_0` of order
+$`n = \operatorname{meromorphicOrderAt}(f, z_0)`, the residue of the logarithmic derivative there is
+exactly that order: {forward_lean}`TauCeti.Contour.residue (logDeriv f) z₀ = n`. This is the
+residue-form of the argument principle, the identity
+$`\operatorname{Res}_{z_0}(f'/f) = \operatorname{ord}_{z_0} f`, the local statement that its
+contour form ({name}`TauCeti.Contour.argumentPrinciple`) integrates: a zero of order $`k`
+contributes $`+k` and a pole of order $`k` contributes $`-k`.
 
 The mechanism is the simple-pole splitting of the logarithmic derivative
-(`TauCeti.Contour.logDeriv_eventuallyEq_principalPart`): near `z₀` there is `g` analytic and
-non-vanishing with `logDeriv f = n · (· − z₀)⁻¹ + logDeriv g` on a punctured neighbourhood. The
-analytic tail `logDeriv g` contributes no residue, so only the simple-pole principal part
-`n · (· − z₀)⁻¹` survives, whose residue is `n` by
-`TauCeti.Contour.residue_const_mul_sub_inv` (the elementary simple-pole residues live in
-`TauCeti.Analysis.Contour.Residue.SimplePole`).
+({name}`TauCeti.Contour.logDeriv_eventuallyEq_principalPart`): near $`z_0` there is $`g` analytic
+and non-vanishing with {forward_lean}`logDeriv f = (fun z => (n : ℂ) * (z - z₀)⁻¹) + logDeriv g` on
+a punctured neighbourhood. The analytic tail $`\operatorname{logDeriv}(g)` contributes no residue,
+so only the simple-pole principal part $`n \cdot (\cdot - z_0)^{-1}` survives, whose residue is $`n`
+by {name}`TauCeti.Contour.residue_const_mul_sub_inv` (the elementary simple-pole residues live in
+{module}`TauCeti.Analysis.Contour.Residue.SimplePole`).
 
 ## Main results
 
-* `TauCeti.Contour.residue_logDeriv_eq_meromorphicOrderAt` — `residue (logDeriv f) z₀ = n` when
-  `meromorphicOrderAt f z₀ = n`: the residue of `f'/f` is the order of `f` at `z₀`.
-* `TauCeti.Contour.sum_mul_residue_logDeriv` — summed over a finite `S` with weights vanishing at
-  the points of `S` outside `U`, the residues of `f'/f` give the order count: the step from a
-  residue theorem for `logDeriv f` to an argument principle.
-* `MeromorphicAt.isBigO_logDeriv_sub_order_div` — subtracting `n / (z - z₀)` leaves a bounded
-  remainder near `z₀`, for every finite integer order `n`.
+* {forward}`TauCeti.Contour.residue_logDeriv_eq_meromorphicOrderAt` —
+  $`\operatorname{residue}(\operatorname{logDeriv}(f), z_0) = n` when
+  $`\operatorname{meromorphicOrderAt}(f, z_0) = n`: the residue of $`f'/f` is the order of $`f` at
+  $`z_0`.
+* {forward}`TauCeti.Contour.sum_mul_residue_logDeriv` — summed over a finite $`S` with weights
+  vanishing at the points of $`S` outside $`U`, the residues of $`f'/f` give the order count: the
+  step from a residue theorem for $`\operatorname{logDeriv}(f)` to an argument principle.
+* {forward}`MeromorphicAt.isBigO_logDeriv_sub_order_div` — subtracting $`n / (z - z_0)` leaves a
+  bounded remainder near $`z_0`, for every finite integer order $`n`.
 
 ## Provenance
 
-The simple-pole splitting `logDeriv_eventuallyEq_principalPart` and the residue API are adapted from
-the AINTLIB `LeanModularForms` project (the argument-principle and residue material of
-`ForMathlib/GeneralizedResidueTheory/Residue.lean` and
-`.../Residue/GeneralizedTheoremBase.lean`, where the residue theorem is applied to `logDeriv f`),
-here specialised to Mathlib's `meromorphicOrderAt` API.
+The simple-pole splitting
+{name (full := TauCeti.Contour.logDeriv_eventuallyEq_principalPart)}`logDeriv_eventuallyEq_principalPart`
+and the residue API are adapted from the AINTLIB LeanModularForms project (the argument-principle
+and residue material of ForMathlib/GeneralizedResidueTheory/Residue.lean and
+.../Residue/GeneralizedTheoremBase.lean, where the residue theorem is applied to
+$`\operatorname{logDeriv}(f)`), here specialised to Mathlib's {name}`meromorphicOrderAt` API.
 
 ## References
 
@@ -56,11 +64,12 @@ open Asymptotics Filter Topology Complex
 
 namespace TauCeti.Contour
 
-/-- **The residue of the logarithmic derivative is the meromorphic order.** If `f` is meromorphic at
-`z₀` of order `n` (`meromorphicOrderAt f z₀ = n`), then `residue (logDeriv f) z₀ = n`: the residue
-of `f'/f` counts the order of `f` at `z₀` — positive at a zero, negative at a pole. This is the
-local, residue-form of the argument principle `TauCeti.Contour.argumentPrinciple`, the identity
-`Res_{z₀}(f'/f) = ord_{z₀} f`. -/
+/-- *The residue of the logarithmic derivative is the meromorphic order.* If {lean}`f` is
+meromorphic at {lean}`z₀` of order {lean}`n` ({lean}`meromorphicOrderAt f z₀ = n`), then
+{lean}`residue (logDeriv f) z₀ = n`: the residue of $`f'/f` counts the order of {lean}`f` at
+{lean}`z₀` — positive at a zero, negative at a pole. This is the local, residue-form of the argument
+principle {name}`TauCeti.Contour.argumentPrinciple`, the identity
+$`\operatorname{Res}_{z_0}(f'/f) = \operatorname{ord}_{z_0} f`. -/
 theorem residue_logDeriv_eq_meromorphicOrderAt {f : ℂ → ℂ} {z₀ : ℂ} {n : ℤ}
     (hf : MeromorphicAt f z₀) (hn : meromorphicOrderAt f z₀ = (n : WithTop ℤ)) :
     residue (logDeriv f) z₀ = (n : ℂ) := by
@@ -81,15 +90,15 @@ theorem residue_logDeriv_eq_meromorphicOrderAt {f : ℂ → ℂ} {z₀ : ℂ} {n
     residue_const_mul_sub_inv,
     residue_eq_zero_of_analyticAt hlogg_an, add_zero]
 
-/-- **The residues of the logarithmic derivative count the orders.** Let `f` be meromorphic of
-order `ord s` at each point `s` of a finite `S` lying in `U`, and let the weights `w` vanish at the
-points of `S` outside `U`. Then
+/-- *The residues of the logarithmic derivative count the orders.* Let {lean}`f` be meromorphic of
+order $`\operatorname{ord} s` at each point $`s` of a finite {lean}`S` lying in {lean}`U`, and let
+the weights {lean}`w` vanish at the points of {lean}`S` outside {lean}`U`. Then
 
-`∑_{s ∈ S} w s · Res_s (f'/f) = ∑_{s ∈ S} w s · ord s`.
+$`\sum_{s \in S} w s \cdot \operatorname{Res}_s (f'/f) = \sum_{s \in S} w s \cdot \operatorname{ord} s`.
 
-With the winding numbers of a curve or a cycle null-homologous in `U` as the weights, this turns
-the residue sum of a residue theorem for `logDeriv f` into the order count of the argument
-principle. -/
+With the winding numbers of a curve or a cycle null-homologous in {lean}`U` as the weights, this
+turns the residue sum of a residue theorem for {lean}`logDeriv f` into the order count of the
+argument principle. -/
 theorem sum_mul_residue_logDeriv {f : ℂ → ℂ} {S : Finset ℂ} {U : Set ℂ} {ord : ℂ → ℤ}
     {w : ℂ → ℂ} (hmero : ∀ s ∈ S, s ∈ U → MeromorphicAt f s)
     (hord : ∀ s ∈ S, s ∈ U → meromorphicOrderAt f s = (ord s : WithTop ℤ))

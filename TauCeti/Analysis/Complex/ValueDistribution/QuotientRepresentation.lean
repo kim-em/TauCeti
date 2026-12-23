@@ -18,75 +18,88 @@ import TauCeti.Analysis.Complex.ValueDistribution.Proximity.Basic
 import TauCeti.Analysis.SpecialFunctions.Integrability.PosLog
 import TauCeti.Analysis.SpecialFunctions.Log.Basic
 import TauCeti.MeasureTheory.Integral.Circle.Average
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nevanlinna's quotient representation and its optimality
 
-Given a function `g : ℂ → ℂ` analytic on a neighbourhood of a closed disc `closedBall 0 R`,
-Nevanlinna's quotient representation expresses `g` as a quotient `f₁ / h` of bounded analytic
-functions near `closedBall 0 R` normalized by `h 0 = 1`, controlling both `Real.log ‖h z‖` and
-`Real.log ‖h z * g z‖` on the disc in terms of the Nevanlinna proximity function
-`m(R, g) = ValueDistribution.proximity g ⊤ R = circleAverage (Real.posLog ‖g ·‖) 0 R`.
+Given a function $`g : \mathbb{C} \to \mathbb{C}` analytic on a neighbourhood of a closed disc
+$`\operatorname{closedBall}(0, R)`, Nevanlinna's quotient representation expresses $`g` as a
+quotient $`f_1 / h` of bounded analytic functions near $`\operatorname{closedBall}(0, R)` normalized
+by $`h(0) = 1`, controlling both $`\log \|h(z)\|` and $`\log \|h(z) g(z)\|` on the disc in terms of
+the Nevanlinna proximity function
+$`m(R, g) = \operatorname{proximity}(g, \top, R) = \operatorname{circleAverage}(\log^+ \|g(\cdot)\|, 0, R)`.
 
 The construction proceeds in three steps:
 
-1. **Blaschke factorization on a zero-free circle**
-   (`AnalyticOnNhd.exists_blaschkeProduct_div_mul_eq` in
-   `TauCeti.Analysis.Complex.Conformal.BlaschkeProduct`).
-   When `g` is analytic near `closedBall 0 r` and has no zeros on `sphere 0 r`, `g` factors
-   throughout `closedBall 0 r` as `g z = blaschkeProduct a n (z / r) * G z` with interior parameters
-   `‖a i‖ < 1` and `G` analytic and zero-free on `closedBall 0 r`.
-2. **The radius-`r` quotient multiplier (`TauCeti.quotientMultiplier`).**
-   Setting
-   `quotientMultiplier g r z = exp (m(r, g) - circleAverage (w ↦ H(z, w) • log⁺ ‖g w‖) 0 r)`,
-   where `H(z, w) = herglotzRieszKernel 0 z w`, gives a zero-free function analytic off
-   `sphere 0 |r|` with `quotientMultiplier g r 0 = 1` (`r ≠ 0`). Combining the exponentiated
-   Herglotz formula for `G` with `log ‖g‖ = log⁺ ‖g‖ - log⁺ ‖g‖⁻¹` yields the complex product
-   identity `AnalyticOnNhd.quotientMultiplier_mul_of_norm_eq` (exhibiting the unimodular centre
-   phase `G 0 / ‖G 0‖`) and the interior bounds
-   `Real.log ‖quotientMultiplier g r z‖ ≤ m(r, g)` (`z ∈ ball 0 |r|`) and
-   `Real.log ‖quotientMultiplier g r z * g z‖ ≤ m(r, g)` (`z ∈ ball 0 r`).
-3. **Radial smoothing across boundary zeros (`AnalyticOnNhd.exists_log_norm_le_proximity_add`).**
-   When `g` has zeros on `sphere 0 R` (for instance `g z = z - 1` at `R = 1`), the zero-free
-   Herglotz formula does not apply on `closedBall 0 R` directly. Extending `g` to a slightly larger
-   open disc, choosing `r > R` avoiding the finitely many zeros of `g` there, and using local radial
-   continuity of `r ↦ m(r, g)` (`ContinuousOn.continuousAt_proximity_top`) yields `h` analytic near
-   `closedBall 0 R` with `h 0 = 1` and both `Real.log ‖h z‖` and `Real.log ‖h z * g z‖` bounded by
-   `m(R, g) + ε` on `closedBall 0 R`.
+1. *Blaschke factorization on a zero-free circle*
+   ({name}`AnalyticOnNhd.exists_blaschkeProduct_div_mul_eq` in
+   {module}`TauCeti.Analysis.Complex.Conformal.BlaschkeProduct`). When $`g` is analytic near
+   $`\operatorname{closedBall}(0, r)` and has no zeros on $`\operatorname{sphere}(0, r)`, $`g`
+   factors throughout $`\operatorname{closedBall}(0, r)` as
+   $`g(z) = \operatorname{blaschkeProduct}(a, n, z / r) \cdot G(z)` with interior parameters
+   $`\|a i\| < 1` and $`G` analytic and zero-free on $`\operatorname{closedBall}(0, r)`.
+2. *The radius-$`r` quotient multiplier ({forward}`TauCeti.quotientMultiplier`).* Setting
+   $`\operatorname{quotientMultiplier}(g, r, z) = \exp(m(r, g) - \operatorname{circleAverage}(w \mapsto H(z, w) \cdot \log^+ \|g(w)\|, 0, r))`,
+   where $`H(z, w) = \operatorname{herglotzRieszKernel}(0, z, w)`, gives a zero-free function
+   analytic off $`\operatorname{sphere}(0, |r|)` with
+   {forward_lean (ns := TauCeti)}`quotientMultiplier g r 0 = 1` ($`r \ne 0`). Combining the
+   exponentiated Herglotz formula for $`G` with $`\log \|g\| = \log^+ \|g\| - \log^+ \|g\|^{-1}`
+   yields the complex product identity {forward}`AnalyticOnNhd.quotientMultiplier_mul_of_norm_eq`
+   (exhibiting the unimodular centre phase $`G 0 / \|G 0\|`) and the interior bounds
+   $`\log \|\operatorname{quotientMultiplier}(g, r, z)\| \le m(r, g)`
+   ($`z \in \operatorname{ball}(0, |r|)`) and
+   $`\log \|\operatorname{quotientMultiplier}(g, r, z) g(z)\| \le m(r, g)`
+   ($`z \in \operatorname{ball}(0, r)`).
+3. *Radial smoothing across boundary zeros
+   ({forward}`AnalyticOnNhd.exists_log_norm_le_proximity_add`).* When $`g` has zeros on
+   $`\operatorname{sphere}(0, R)` (for instance $`g(z) = z - 1` at $`R = 1`), the zero-free Herglotz
+   formula does not apply on $`\operatorname{closedBall}(0, R)` directly. Extending $`g` to a
+   slightly larger open disc, choosing $`r > R` avoiding the finitely many zeros of $`g` there, and
+   using local radial continuity of $`r \mapsto m(r, g)`
+   ({name}`ContinuousOn.continuousAt_proximity_top`) yields $`h` analytic near
+   $`\operatorname{closedBall}(0, R)` with $`h(0) = 1` and both $`\log \|h(z)\|` and
+   $`\log \|h(z) g(z)\|` bounded by $`m(R, g) + \varepsilon` on $`\operatorname{closedBall}(0, R)`.
 
-Conversely, Jensen's inequality at `h 0 = 1` (`AnalyticOnNhd.log_norm_le_circleAverage_log_norm`)
-together with the pointwise bound `log ‖h z‖ + log⁺ ‖g z‖ ≤ max (log ‖h z‖) (log ‖h z * g z‖)` off
-the isolated zeros of `h` on `sphere 0 R` shows that no multiplier `h` with `1 ≤ ‖h 0‖` can improve
-upon `m(R, g)` (`AnalyticOnNhd.proximity_top_le_of_forall_mem_sphere_log_norm_le` and
-`AnalyticOnNhd.proximity_top_le_max_sSup_log_norm`), identifying `m(R, g)` as the infimum over all
-normalized multipliers (`AnalyticOnNhd.sInf_max_sSup_log_norm_eq_proximity_top`).
+Conversely, Jensen's inequality at $`h(0) = 1`
+({name}`AnalyticOnNhd.log_norm_le_circleAverage_log_norm`) together with the pointwise bound
+$`\log \|h(z)\| + \log^+ \|g(z)\| \le \max(\log \|h(z)\|, \log \|h(z) g(z)\|)` off the isolated
+zeros of $`h` on $`\operatorname{sphere}(0, R)` shows that no multiplier $`h` with $`1 \le \|h 0\|`
+can improve upon $`m(R, g)`
+({forward}`AnalyticOnNhd.proximity_top_le_of_forall_mem_sphere_log_norm_le` and
+{forward}`AnalyticOnNhd.proximity_top_le_max_sSup_log_norm`), identifying $`m(R, g)` as the infimum
+over all normalized multipliers ({forward}`AnalyticOnNhd.sInf_max_sSup_log_norm_eq_proximity_top`).
 
 ## Main definitions
 
-* `TauCeti.quotientMultiplier g r`: Nevanlinna's radius-`r` quotient multiplier
-  `z ↦ exp (m(r, g) - circleAverage (w ↦ herglotzRieszKernel 0 z w • log⁺ ‖g w‖) 0 r)`.
+* {forward_lean}`TauCeti.quotientMultiplier g r`: Nevanlinna's radius-$`r` quotient multiplier
+  $`z \mapsto \exp(m(r, g) - \operatorname{circleAverage}(w \mapsto \operatorname{herglotzRieszKernel}(0, z, w) \cdot \log^+ \|g(w)\|, 0, r))`.
 
 ## Main results
 
-* `CircleIntegrable.log_norm_quotientMultiplier_le_proximity`,
-  `AnalyticOnNhd.quotientMultiplier_mul_of_norm_eq`, and
-  `AnalyticOnNhd.log_norm_quotientMultiplier_mul_le_proximity`: the complex product identity (with
-  centre phase `G 0 / ‖G 0‖`) and interior logarithmic bounds for `quotientMultiplier g r` and
-  `quotientMultiplier g r * g`.
-* `AnalyticOnNhd.exists_gt_log_norm_quotientMultiplier_le_proximity_add`,
-  `AnalyticOnNhd.exists_log_norm_le_proximity_add`, and
-  `AnalyticOnNhd.exists_max_sSup_log_norm_le_proximity_add`: radial smoothing of
-  `quotientMultiplier` across boundary zeros and Nevanlinna's quotient representation.
-* `AnalyticOnNhd.proximity_top_le_of_forall_mem_sphere_log_norm_le`,
-  `AnalyticOnNhd.proximity_top_le_max_sSup_log_norm`, and
-  `AnalyticOnNhd.sInf_max_sSup_log_norm_eq_proximity_top`: optimality of the quotient bound and
-  variational characterization of `m(R, g)`.
+* {forward}`CircleIntegrable.log_norm_quotientMultiplier_le_proximity`,
+  {forward}`AnalyticOnNhd.quotientMultiplier_mul_of_norm_eq`, and
+  {forward}`AnalyticOnNhd.log_norm_quotientMultiplier_mul_le_proximity`: the complex product
+  identity (with centre phase $`G 0 / \|G 0\|`) and interior logarithmic bounds for
+  {forward_lean (ns := TauCeti)}`quotientMultiplier g r` and
+  {forward_lean (ns := TauCeti)}`quotientMultiplier g r * g`.
+* {forward}`AnalyticOnNhd.exists_gt_log_norm_quotientMultiplier_le_proximity_add`,
+  {forward}`AnalyticOnNhd.exists_log_norm_le_proximity_add`, and
+  {forward}`AnalyticOnNhd.exists_max_sSup_log_norm_le_proximity_add`: radial smoothing of
+  {forward (full := TauCeti.quotientMultiplier)}`quotientMultiplier` across boundary zeros and
+  Nevanlinna's quotient representation.
+* {forward}`AnalyticOnNhd.proximity_top_le_of_forall_mem_sphere_log_norm_le`,
+  {forward}`AnalyticOnNhd.proximity_top_le_max_sSup_log_norm`, and
+  {forward}`AnalyticOnNhd.sInf_max_sSup_log_norm_eq_proximity_top`: optimality of the quotient bound
+  and variational characterization of $`m(R, g)`.
 
 ## References
 
-* F. Calegari, V. Dimitrov and Y. Tang, *The unbounded denominators conjecture*,
-  J. Amer. Math. Soc. **38** (2025), Lemma 2.3.1 and Remark 2.3.3 (pp. 639–641).
-* R. Nevanlinna, *Analytic Functions*, Grundlehren der mathematischen Wissenschaften **162**,
+* F. Calegari, V. Dimitrov and Y. Tang, _The unbounded denominators conjecture_,
+  J. Amer. Math. Soc. *38* (2025), Lemma 2.3.1 and Remark 2.3.3 (pp. 639–641).
+* R. Nevanlinna, _Analytic Functions_, Grundlehren der mathematischen Wissenschaften *162*,
   Springer (1970), Chapter VI.
 -/
 
@@ -98,15 +111,15 @@ namespace TauCeti
 
 /-! ### Nevanlinna's quotient multiplier -/
 
-/-- **Nevanlinna's quotient multiplier** on the disc of radius `r`:
-`quotientMultiplier g r z =`
-`exp (m(r, g) - circleAverage (w ↦ herglotzRieszKernel 0 z w • log⁺ ‖g w‖) 0 r)`,
-where `m(r, g) = ValueDistribution.proximity g ⊤ r`. -/
+/-- *Nevanlinna's quotient multiplier* on the disc of radius {lean}`r`:
+{forward_lean}`TauCeti.quotientMultiplier g r z` =
+$`\exp(m(r, g) - \operatorname{circleAverage}(w \mapsto \operatorname{herglotzRieszKernel}(0, z, w) \cdot \log^+ \|g(w)\|, 0, r))`,
+where $`m(r, g) =` {lean}`ValueDistribution.proximity g ⊤ r`. -/
 noncomputable def quotientMultiplier (g : ℂ → ℂ) (r : ℝ) (z : ℂ) : ℂ :=
   Complex.exp ((ValueDistribution.proximity g ⊤ r : ℂ) -
     circleAverage (fun w ↦ herglotzRieszKernel 0 z w • (Real.posLog ‖g w‖ : ℂ)) 0 r)
 
-/-- Defining formula for `TauCeti.quotientMultiplier`. -/
+/-- Defining formula for {name}`TauCeti.quotientMultiplier`. -/
 lemma quotientMultiplier_apply (g : ℂ → ℂ) (r : ℝ) (z : ℂ) :
     quotientMultiplier g r z =
       Complex.exp ((ValueDistribution.proximity g ⊤ r : ℂ) -
@@ -119,7 +132,7 @@ lemma quotientMultiplier_ne_zero (g : ℂ → ℂ) (r : ℝ) (z : ℂ) :
     quotientMultiplier g r z ≠ 0 :=
   Complex.exp_ne_zero _
 
-/-- Boundary data with equal norms on `sphere 0 |r|` have the same quotient multiplier. -/
+/-- Boundary data with equal norms on {lean}`sphere 0 |r|` have the same quotient multiplier. -/
 lemma quotientMultiplier_congr_sphere {g₁ g₂ : ℂ → ℂ} {r : ℝ}
     (h : EqOn (fun w ↦ ‖g₁ w‖) (fun w ↦ ‖g₂ w‖) (sphere 0 |r|)) :
     quotientMultiplier g₁ r = quotientMultiplier g₂ r := by
@@ -137,7 +150,7 @@ lemma quotientMultiplier_congr_sphere {g₁ g₂ : ℂ → ℂ} {r : ℝ}
       simp [hgw]
   rw [h₁, h₂]
 
-/-- Functions agreeing outside a discrete subset of `sphere 0 |r|` (`r ≠ 0`) have the same
+/-- Functions agreeing outside a discrete subset of {lean}`sphere 0 |r|` ($`r \ne 0`) have the same
 quotient multiplier. -/
 lemma quotientMultiplier_congr_codiscreteWithin {g₁ g₂ : ℂ → ℂ} {r : ℝ}
     (h : g₁ =ᶠ[codiscreteWithin (sphere 0 |r|)] g₂) (hr : r ≠ 0) :
@@ -150,54 +163,55 @@ lemma quotientMultiplier_congr_codiscreteWithin {g₁ g₂ : ℂ → ℂ} {r : �
     circleAverage_congr_codiscreteWithin (h.mono fun w hw ↦ by dsimp; rw [hw]) hr
   rw [h₂]
 
-/-- Replacing the radius by its negation leaves `quotientMultiplier` unchanged. -/
+/-- Replacing the radius by its negation leaves {name}`quotientMultiplier` unchanged. -/
 @[simp]
 lemma quotientMultiplier_neg_radius (g : ℂ → ℂ) (r : ℝ) :
     quotientMultiplier g (-r) = quotientMultiplier g r := by
   ext z
   simp [quotientMultiplier_apply, ValueDistribution.proximity_top]
 
-/-- Replacing the radius by its absolute value leaves `quotientMultiplier` unchanged. -/
+/-- Replacing the radius by its absolute value leaves {name}`quotientMultiplier` unchanged. -/
 @[simp]
 lemma quotientMultiplier_abs_radius (g : ℂ → ℂ) (r : ℝ) :
     quotientMultiplier g |r| = quotientMultiplier g r := by
   ext z
   simp [quotientMultiplier_apply, ValueDistribution.proximity_top]
 
-/-- For a constant `c` of norm at most `1`, `log⁺ ‖c‖ = 0` and the quotient multiplier is `1`. -/
+/-- For a constant {lean}`c` of norm at most $`1`, $`\log^+ \|c\| = 0` and the quotient multiplier
+is $`1`. -/
 lemma quotientMultiplier_const_of_norm_le_one {c : ℂ} (hc : ‖c‖ ≤ 1) (r : ℝ) :
     quotientMultiplier (fun _ ↦ c) r = 1 := by
   ext z
   have hlog : Real.posLog ‖c‖ = 0 := (Real.posLog_eq_zero_iff ‖c‖).mpr (by simpa using hc)
   simp [quotientMultiplier_apply, hlog, circleAverage_const]
 
-/-- The quotient multiplier of `0` is `1`. -/
+/-- The quotient multiplier of $`0` is $`1`. -/
 @[simp]
 lemma quotientMultiplier_zero_left (r : ℝ) :
     quotientMultiplier 0 r = 1 := by
   rw [Pi.zero_def]
   exact quotientMultiplier_const_of_norm_le_one (by norm_num) r
 
-/-- The quotient multiplier of the constant zero function is `1`. -/
+/-- The quotient multiplier of the constant zero function is $`1`. -/
 @[simp]
 lemma quotientMultiplier_fun_zero (r : ℝ) :
     quotientMultiplier (fun _ ↦ 0) r = 1 :=
   quotientMultiplier_const_of_norm_le_one (by norm_num) r
 
-/-- The quotient multiplier of `1` is `1`. -/
+/-- The quotient multiplier of $`1` is $`1`. -/
 @[simp]
 lemma quotientMultiplier_one_left (r : ℝ) :
     quotientMultiplier 1 r = 1 := by
   rw [Pi.one_def]
   exact quotientMultiplier_const_of_norm_le_one (by norm_num) r
 
-/-- The quotient multiplier of the constant function `1` is `1`. -/
+/-- The quotient multiplier of the constant function $`1` is $`1`. -/
 @[simp]
 lemma quotientMultiplier_fun_one (r : ℝ) :
     quotientMultiplier (fun _ ↦ 1) r = 1 :=
   quotientMultiplier_const_of_norm_le_one (by norm_num) r
 
-/-- For any nonzero radius `r`, the quotient multiplier is normalized by `h_r(0) = 1`. -/
+/-- For any nonzero radius {lean}`r`, the quotient multiplier is normalized by $`h_r(0) = 1`. -/
 @[simp]
 lemma quotientMultiplier_apply_zero (g : ℂ → ℂ) {r : ℝ} (hr : r ≠ 0) :
     quotientMultiplier g r 0 = 1 := by
@@ -219,8 +233,9 @@ end TauCeti
 
 namespace CircleIntegrable
 
-/-- When `log⁺ ‖g‖` is circle-integrable on `sphere 0 |r|`, `quotientMultiplier g r` is analytic on
-the complement of `sphere 0 |r|` (in particular on `ball 0 |r|`). -/
+/-- When $`\log^+ \|g\|` is circle-integrable on {lean}`sphere 0 |r|`,
+{forward_lean (ns := TauCeti)}`quotientMultiplier g r` is analytic on the complement of
+{lean}`sphere 0 |r|` (in particular on {lean}`ball 0 |r|`). -/
 lemma analyticOnNhd_quotientMultiplier {g : ℂ → ℂ} {r : ℝ}
     (hg : CircleIntegrable (fun w ↦ Real.posLog ‖g w‖) 0 r) :
     AnalyticOnNhd ℂ (TauCeti.quotientMultiplier g r) (sphere 0 |r|)ᶜ := by
@@ -229,9 +244,10 @@ lemma analyticOnNhd_quotientMultiplier {g : ℂ → ℂ} {r : ℝ}
   exact (analyticAt_const.sub
     (analyticOnNhd_circleAverage_herglotzRieszKernel_smul hg' z hz)).cexp'
 
-/-- When `log⁺ ‖g‖` is circle-integrable on `sphere 0 |r|`, nonnegativity of the Herglotz–Riesz
-real part of `log⁺ ‖g‖` bounds `Real.log ‖quotientMultiplier g r z‖` by
-`ValueDistribution.proximity g ⊤ r` for every `z ∈ ball 0 |r|`. -/
+/-- When $`\log^+ \|g\|` is circle-integrable on {lean}`sphere 0 |r|`, nonnegativity of the
+Herglotz–Riesz real part of $`\log^+ \|g\|` bounds
+{forward_lean (ns := TauCeti)}`Real.log ‖quotientMultiplier g r z‖` by
+{lean}`ValueDistribution.proximity g ⊤ r` for every {lean}`z ∈ ball 0 |r|`. -/
 lemma log_norm_quotientMultiplier_le_proximity {g : ℂ → ℂ} {r : ℝ} {z : ℂ}
     (hg : CircleIntegrable (fun w ↦ Real.posLog ‖g w‖) 0 r) (hz : z ∈ ball 0 |r|) :
     Real.log ‖TauCeti.quotientMultiplier g r z‖ ≤ ValueDistribution.proximity g ⊤ r := by
@@ -245,10 +261,12 @@ namespace AnalyticOnNhd
 
 /-! ### Complex product identity and Nevanlinna's quotient representation -/
 
-/-- **Complex product identity for the quotient multiplier.** If `G` is analytic and zero-free near
-`closedBall 0 r` and `‖g‖ = ‖G‖` on `sphere 0 r`, then for every `z ∈ ball 0 r`
-`quotientMultiplier g r z * G z` equals `(G 0 / ‖G 0‖)` times
-`exp (m(r, g) - circleAverage (w ↦ herglotzRieszKernel 0 z w • log⁺ ‖g w‖⁻¹) 0 r)`. -/
+/-- *Complex product identity for the quotient multiplier.* If {lean}`G` is analytic and zero-free
+near {lean}`closedBall 0 r` and $`\|g\| = \|G\|` on {lean}`sphere 0 r`, then for every
+{lean}`z ∈ ball 0 r` {lean}`TauCeti.quotientMultiplier g r z * G z` equals {lean}`(G 0 / ‖G 0‖)`
+times
+$`\exp(m(r, g) - \operatorname{circleAverage}(w \mapsto \operatorname{herglotzRieszKernel}(0, z, w) \cdot \log^+ \|g(w)\|^{-1}, 0, r))`.
+-/
 theorem quotientMultiplier_mul_of_norm_eq {g G : ℂ → ℂ} {r : ℝ} {z : ℂ}
     (hG : AnalyticOnNhd ℂ G (closedBall 0 r)) (hG0 : ∀ w ∈ closedBall 0 r, G w ≠ 0)
     (hgnorm : EqOn (fun w ↦ ‖g w‖) (fun w ↦ ‖G w‖) (sphere 0 r)) (hz : z ∈ ball 0 r) :
@@ -298,9 +316,11 @@ theorem quotientMultiplier_mul_of_norm_eq {g G : ℂ → ℂ} {r : ℝ} {z : ℂ
   congr 2
   ring
 
-/-- **Interior product bound for the quotient multiplier.** If `g` is analytic on a neighbourhood of
-`closedBall 0 r` and has no zeros on `sphere 0 r`, then for every `z ∈ ball 0 r`
-`Real.log ‖quotientMultiplier g r z * g z‖ ≤ ValueDistribution.proximity g ⊤ r`. -/
+/-- *Interior product bound for the quotient multiplier.* If {lean}`g` is analytic on a
+neighbourhood of {lean}`closedBall 0 r` and has no zeros on {lean}`sphere 0 r`, then for every
+{lean}`z ∈ ball 0 r`
+{forward_lean (ns := TauCeti)}`Real.log ‖quotientMultiplier g r z * g z‖ ≤ ValueDistribution.proximity g ⊤ r`.
+-/
 theorem log_norm_quotientMultiplier_mul_le_proximity {g : ℂ → ℂ} {r : ℝ} {z : ℂ}
     (hg : AnalyticOnNhd ℂ g (closedBall 0 r)) (hs : ∀ w ∈ sphere 0 r, g w ≠ 0)
     (hz : z ∈ ball 0 r) :
@@ -346,12 +366,14 @@ theorem log_norm_quotientMultiplier_mul_le_proximity {g : ℂ → ℂ} {r : ℝ}
 
 /-! ### Radial smoothing across boundary zeros -/
 
-/-- **Radial smoothing of the quotient multiplier across boundary zeros.** If `g` is analytic on a
-neighbourhood of `closedBall 0 R`, does not vanish identically on `closedBall 0 R`, and `0 < ε`,
-there exists `r > R` such that `g` is analytic near `closedBall 0 r`, has no zeros on `sphere 0 r`,
-`quotientMultiplier g r` is analytic near `closedBall 0 R`, and both
-`Real.log ‖quotientMultiplier g r z‖` and `Real.log ‖quotientMultiplier g r z * g z‖` are at most
-`ValueDistribution.proximity g ⊤ R + ε` on `closedBall 0 R`. -/
+/-- *Radial smoothing of the quotient multiplier across boundary zeros.* If {lean}`g` is analytic on
+a neighbourhood of {lean}`closedBall 0 R`, does not vanish identically on {lean}`closedBall 0 R`,
+and $`0 < \varepsilon`, there exists $`r > R` such that {lean}`g` is analytic near
+{forward_lean}`closedBall 0 r`, has no zeros on {forward_lean}`sphere 0 r`,
+{forward_lean (ns := TauCeti)}`quotientMultiplier g r` is analytic near {lean}`closedBall 0 R`, and
+both {forward_lean (ns := TauCeti)}`Real.log ‖quotientMultiplier g r z‖` and
+{forward_lean (ns := TauCeti)}`Real.log ‖quotientMultiplier g r z * g z‖` are at most
+{lean}`ValueDistribution.proximity g ⊤ R + ε` on {lean}`closedBall 0 R`. -/
 theorem exists_gt_log_norm_quotientMultiplier_le_proximity_add {g : ℂ → ℂ} {R : ℝ}
     (hg : AnalyticOnNhd ℂ g (closedBall 0 R))
     (hne : ∃ z₀ ∈ closedBall (0 : ℂ) R, g z₀ ≠ 0) {ε : ℝ} (hε : 0 < ε) :
@@ -406,11 +428,12 @@ theorem exists_gt_log_norm_quotientMultiplier_le_proximity_add {g : ℂ → ℂ}
     exact ⟨(hint_r.log_norm_quotientMultiplier_le_proximity hzr_abs).trans hprox_le,
       (hg_r.log_norm_quotientMultiplier_mul_le_proximity hs_r hzr).trans hprox_le⟩
 
-/-- **Nevanlinna's quotient representation** (Calegari–Dimitrov–Tang, Lemma 2.3.1).
-If `g` is analytic on a neighbourhood of `closedBall 0 R` and `0 < ε`, there exists `h` analytic on
-a neighbourhood of `closedBall 0 R` with `h 0 = 1` such that both `Real.log ‖h z‖` and
-`Real.log ‖h z * g z‖` are at most `ValueDistribution.proximity g ⊤ R + ε` for every
-`z ∈ closedBall 0 R` (and in particular for every `z ∈ sphere 0 R`). -/
+/-- *Nevanlinna's quotient representation* (Calegari–Dimitrov–Tang, Lemma 2.3.1). If {lean}`g` is
+analytic on a neighbourhood of {lean}`closedBall 0 R` and $`0 < \varepsilon`, there exists $`h`
+analytic on a neighbourhood of {lean}`closedBall 0 R` with $`h(0) = 1` such that both
+$`\log \|h(z)\|` and $`\log \|h(z) g(z)\|` are at most {lean}`ValueDistribution.proximity g ⊤ R + ε`
+for every {forward_lean}`z ∈ closedBall 0 R` (and in particular for every
+{forward_lean}`z ∈ sphere 0 R`). -/
 theorem exists_log_norm_le_proximity_add {g : ℂ → ℂ} {R : ℝ}
     (hg : AnalyticOnNhd ℂ g (closedBall 0 R)) {ε : ℝ} (hε : 0 < ε) :
     ∃ h : ℂ → ℂ, AnalyticOnNhd ℂ h (closedBall 0 R) ∧ h 0 = 1 ∧
@@ -429,10 +452,10 @@ theorem exists_log_norm_le_proximity_add {g : ℂ → ℂ} {R : ℝ}
       exact ⟨TauCeti.quotientMultiplier g r, hh,
         TauCeti.quotientMultiplier_apply_zero g (hR.trans_lt hr).ne', hbound⟩
 
-/-- Supremum form of **Nevanlinna's quotient representation** on `sphere 0 R`: if `g` is analytic on
-a neighbourhood of `closedBall 0 R` (`0 ≤ R`) and `0 < ε`, some normalized analytic multiplier `h`
-near `closedBall 0 R` bounds both boundary logarithmic suprema by
-`ValueDistribution.proximity g ⊤ R + ε`. -/
+/-- Supremum form of *Nevanlinna's quotient representation* on {lean}`sphere 0 R`: if {lean}`g` is
+analytic on a neighbourhood of {lean}`closedBall 0 R` ($`0 \le R`) and $`0 < \varepsilon`, some
+normalized analytic multiplier $`h` near {lean}`closedBall 0 R` bounds both boundary logarithmic
+suprema by {lean}`ValueDistribution.proximity g ⊤ R + ε`. -/
 theorem exists_max_sSup_log_norm_le_proximity_add {g : ℂ → ℂ} {R : ℝ}
     (hg : AnalyticOnNhd ℂ g (closedBall 0 R)) (hR : 0 ≤ R) {ε : ℝ} (hε : 0 < ε) :
     ∃ h : ℂ → ℂ, AnalyticOnNhd ℂ h (closedBall 0 R) ∧ h 0 = 1 ∧
@@ -449,10 +472,11 @@ theorem exists_max_sSup_log_norm_le_proximity_add {g : ℂ → ℂ} {R : ℝ}
 
 /-! ### Optimality of the quotient bound -/
 
-/-- **Optimality of Nevanlinna's quotient bound, bound form** (Calegari–Dimitrov–Tang,
-Remark 2.3.3). For any `g : ℂ → ℂ` and any `h` analytic on a neighbourhood of `closedBall 0 R`
-(`0 ≤ R`) with `1 ≤ ‖h 0‖` (in particular when `h 0 = 1`), if both `Real.log ‖h z‖ ≤ M` and
-`Real.log ‖h z * g z‖ ≤ M` hold on `sphere 0 R`, then `ValueDistribution.proximity g ⊤ R ≤ M`. -/
+/-- *Optimality of Nevanlinna's quotient bound, bound form* (Calegari–Dimitrov–Tang, Remark 2.3.3).
+For any $`g : \mathbb{C} \to \mathbb{C}` and any {lean}`h` analytic on a neighbourhood of
+{lean}`closedBall 0 R` ($`0 \le R`) with {lean}`1 ≤ ‖h 0‖` (in particular when {lean}`h 0 = 1`), if
+both $`\log \|h(z)\| \le M` and $`\log \|h(z) g(z)\| \le M` hold on {lean}`sphere 0 R`, then
+{lean}`ValueDistribution.proximity g ⊤ R ≤ M`. -/
 theorem proximity_top_le_of_forall_mem_sphere_log_norm_le {g h : ℂ → ℂ} {R M : ℝ}
     (hh : AnalyticOnNhd ℂ h (closedBall 0 R)) (hR : 0 ≤ R) (hh0 : 1 ≤ ‖h 0‖)
     (hM : ∀ z ∈ sphere (0 : ℂ) R, Real.log ‖h z‖ ≤ M ∧ Real.log ‖h z * g z‖ ≤ M) :
@@ -506,14 +530,14 @@ theorem proximity_top_le_of_forall_mem_sphere_log_norm_le {g h : ℂ → ℂ} {R
       rw [ValueDistribution.proximity_top, circleAverage.integral_undef hint_g]
       exact hM0
 
-/-- **Optimality of Nevanlinna's quotient bound** (Calegari–Dimitrov–Tang, Remark 2.3.3).
-For `h` analytic near `closedBall 0 R` (`0 ≤ R`) with `1 ≤ ‖h 0‖` (in particular when `h 0 = 1`)
-and `g` continuous on `sphere 0 R`,
-`m(R, g) ≤ max (sup_{|z|=R} log ‖h z‖) (sup_{|z|=R} log ‖h z * g z‖)`.
+/-- *Optimality of Nevanlinna's quotient bound* (Calegari–Dimitrov–Tang, Remark 2.3.3). For
+{lean}`h` analytic near {lean}`closedBall 0 R` ($`0 \le R`) with {lean}`1 ≤ ‖h 0‖` (in particular
+when {lean}`h 0 = 1`) and {lean}`g` continuous on {lean}`sphere 0 R`,
+$`m(R, g) \le \max(\sup_{|z|=R} \log \|h(z)\|, \sup_{|z|=R} \log \|h(z) g(z)\|)`.
 
-Because `1 ≤ ‖h 0‖` forces `sup_{|z|=R} log ‖h z‖ ≥ 0` by the maximum modulus principle, Lean's
-totalized value `Real.log 0 = 0` at any boundary zero of `h` or `h * g` never alters the maximum
-of the two suprema. -/
+Because {lean}`1 ≤ ‖h 0‖` forces $`\sup_{|z|=R} \log \|h z\| \ge 0` by the maximum modulus
+principle, Lean's totalized value {lean}`Real.log 0 = 0` at any boundary zero of {lean}`h` or
+$`h \cdot g` never alters the maximum of the two suprema. -/
 theorem proximity_top_le_max_sSup_log_norm {g h : ℂ → ℂ} {R : ℝ}
     (hh : AnalyticOnNhd ℂ h (closedBall 0 R)) (hg : ContinuousOn g (sphere 0 R))
     (hR : 0 ≤ R) (hh0 : 1 ≤ ‖h 0‖) :
@@ -529,10 +553,10 @@ theorem proximity_top_le_max_sSup_log_norm {g h : ℂ → ℂ} {R : ℝ}
   · exact (le_csSup hbdd_h ⟨z, hz, rfl⟩).trans (le_max_left _ _)
   · exact (le_csSup hbdd_hg ⟨z, hz, rfl⟩).trans (le_max_right _ _)
 
-/-- **Variational characterization of the Nevanlinna proximity function.** For `g` analytic near
-`closedBall 0 R` (`0 ≤ R`), `ValueDistribution.proximity g ⊤ R` is the infimum of
-`max (sup_{|z|=R} log ‖h z‖) (sup_{|z|=R} log ‖h z * g z‖)` over all `h` analytic near
-`closedBall 0 R` with `h 0 = 1`. -/
+/-- *Variational characterization of the Nevanlinna proximity function.* For {lean}`g` analytic near
+{lean}`closedBall 0 R` ($`0 \le R`), {lean}`ValueDistribution.proximity g ⊤ R` is the infimum of
+$`\max(\sup_{|z|=R} \log \|h(z)\|, \sup_{|z|=R} \log \|h(z) g(z)\|)` over all $`h` analytic near
+{lean}`closedBall 0 R` with $`h(0) = 1`. -/
 theorem sInf_max_sSup_log_norm_eq_proximity_top {g : ℂ → ℂ} {R : ℝ}
     (hg : AnalyticOnNhd ℂ g (closedBall 0 R)) (hR : 0 ≤ R) :
     sInf ((fun h : ℂ → ℂ ↦ max (sSup ((fun z ↦ Real.log ‖h z‖) '' sphere (0 : ℂ) R))
@@ -559,11 +583,11 @@ end AnalyticOnNhd
 
 /-! ### Non-vacuity checks
 
-1. Specialization of `AnalyticOnNhd.exists_log_norm_le_proximity_add` to the closed unit disc and
-   unit circle.
-2. For `g = 1` and `h = 1` on the unit circle, both logarithmic suprema and `m(1, 1)` equal `0`.
-3. For `g z = z - 1` (which vanishes on the boundary at `z = 1`), radial smoothing still produces a
-   normalized analytic multiplier near `closedBall 0 1` for every `ε > 0`. -/
+1. Specialization of {forward}`AnalyticOnNhd.exists_log_norm_le_proximity_add` to the closed unit
+   disc and unit circle.
+2. For $`g = 1` and $`h = 1` on the unit circle, both logarithmic suprema and $`m(1, 1)` equal $`0`.
+3. For $`g(z) = z - 1` (which vanishes on the boundary at $`z = 1`), radial smoothing still produces
+   a normalized analytic multiplier near {lean}`closedBall 0 1` for every $`\varepsilon > 0`. -/
 
 example {g : ℂ → ℂ} (hg : AnalyticOnNhd ℂ g (closedBall 0 1)) {ε : ℝ} (hε : 0 < ε) :
     ∃ h : ℂ → ℂ, AnalyticOnNhd ℂ h (closedBall 0 1) ∧ h 0 = 1 ∧

@@ -12,38 +12,47 @@ import TauCeti.Analysis.Contour.Curve.Distance
 import TauCeti.Analysis.Contour.Dixon.FunctionDiff
 import TauCeti.Analysis.Contour.Dixon.Liouville
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The homology Cauchy theorem and integral formula, via Dixon's argument
 
-Let `f` be holomorphic on an open set `U` and let `γ` be a closed absolutely continuous curve in `U`
-that is null-homologous there. Dixon's argument in `Dixon.Liouville` (`dixonFunction_eq_zero`)
-proves that the glued Dixon function of `f` along `γ` vanishes identically, and
-`Cauchy.IntegralFormula` extracts two algebraic consequences from its vanishing at a single point
-(`dixonH2_eq_windingNumber_mul_f_of_dixonFunction_eq_zero` and
-`intervalIntegral_deriv_smul_eq_zero_of_dixonFunction_eq_zero`). This file discharges the vanishing
-hypothesis and records the two resulting statements:
+Let $`f` be holomorphic on an open set $`U` and let $`\gamma` be a closed absolutely continuous
+curve in $`U` that is null-homologous there. Dixon's argument in
+{module}`TauCeti.Analysis.Contour.Dixon.Liouville`
+({name (full := TauCeti.Contour.dixonFunction_eq_zero)}`dixonFunction_eq_zero`) proves that the
+glued Dixon function of $`f` along $`\gamma` vanishes identically, and
+{module}`TauCeti.Analysis.Contour.Cauchy.IntegralFormula` extracts two algebraic consequences from
+its vanishing at a single point
+({name (full := TauCeti.Contour.dixonH2_eq_windingNumber_mul_f_of_dixonFunction_eq_zero)}`dixonH2_eq_windingNumber_mul_f_of_dixonFunction_eq_zero`
+and
+{name (full := TauCeti.Contour.intervalIntegral_deriv_smul_eq_zero_of_dixonFunction_eq_zero)}`intervalIntegral_deriv_smul_eq_zero_of_dixonFunction_eq_zero`).
+This file discharges the vanishing hypothesis and records the two resulting statements:
 
-* `cauchyIntegralFormula_nullHomologous` — **Cauchy's integral formula in homology form**: for a
-  point `z` off the curve,
-  `∫ t in a..b, deriv γ t • (f (γ t) / (γ t - z)) = 2πi · windingNumber γ a b z · f z`.
-* `homologyCauchyTheorem` — **the homology form of Cauchy's theorem**:
-  `∫ t in a..b, deriv γ t • f (γ t) = 0`. The base point off the curve that Dixon's argument needs
-  comes from `exists_mem_off_curve`.
+* {forward (full := TauCeti.Contour.cauchyIntegralFormula_nullHomologous)}`cauchyIntegralFormula_nullHomologous`
+  — *Cauchy's integral formula in homology form*: for a point $`z` off the curve,
+  $`\int_a^b \operatorname{deriv}(\gamma)(t) \cdot \frac{f(\gamma(t))}{\gamma(t) - z}\,dt = 2\pi i \cdot \operatorname{windingNumber}(\gamma, a, b, z) \cdot f(z)`.
+* {forward (full := TauCeti.Contour.homologyCauchyTheorem)}`homologyCauchyTheorem` — *the homology
+  form of Cauchy's theorem*: $`\int_a^b \operatorname{deriv}(\gamma)(t) \cdot f(\gamma(t))\,dt = 0`.
+  The base point off the curve that Dixon's argument needs comes from
+  {name (full := TauCeti.Contour.exists_mem_off_curve)}`exists_mem_off_curve`.
 
 Absolute continuity is the natural regularity for the contour integral
-`∫ t in a..b, deriv γ t • f (γ t)`: it makes `deriv γ` interval-integrable and the winding number
-of a closed curve an integer off its trace, which is all Dixon's argument uses. It covers every
-piecewise-`C¹` curve (`TauCeti.IsPiecewiseC1On.absolutelyContinuousOnInterval`) and every continuous
-curve that is differentiable off a countable set with interval-integrable derivative
-(`ContinuousOn.absolutelyContinuousOnInterval_of_hasDerivAt_off_countable`).
+$`\int_a^b \operatorname{deriv}(\gamma)(t) \cdot f(\gamma(t))\,dt`: it makes
+$`\operatorname{deriv}(\gamma)` interval-integrable and the winding number of a closed curve an
+integer off its trace, which is all Dixon's argument uses. It covers every piecewise-$`C^1` curve
+({name (scope := "TauCeti.Analysis.Calculus.ContDiff.PiecewiseC1On.AbsolutelyContinuous")}`TauCeti.IsPiecewiseC1On.absolutelyContinuousOnInterval`)
+and every continuous curve that is differentiable off a countable set with interval-integrable
+derivative ({name}`ContinuousOn.absolutelyContinuousOnInterval_of_hasDerivAt_off_countable`).
 
 ## Provenance
 
-These are the final assembly steps of Dixon's proof, migrated from the AINTLIB
-`LeanModularForms` development (`DixonTheorem.lean`) and restated for the raw curve
-`γ : ℝ → ℂ`. See J. D. Dixon, *A brief proof of Cauchy's integral theorem*, Proc. Amer. Math. Soc.
-29 (1971).
+These are the final assembly steps of Dixon's proof, migrated from the AINTLIB LeanModularForms
+development (the file DixonTheorem.lean) and restated for the raw curve
+$`\gamma : \mathbb{R} \to \mathbb{C}`. See J. D. Dixon, _A brief proof of Cauchy's integral
+theorem_, Proc. Amer. Math. Soc. 29 (1971).
 -/
 
 public section
@@ -54,20 +63,23 @@ open scoped Real Interval
 
 namespace TauCeti.Contour
 
-/-- **Cauchy's integral formula, homology form.** Let `f` be holomorphic on an open set `U`, let
-`γ` be a closed absolutely continuous curve in `U` that is null-homologous there, and let `z` be a
-point off the curve. Then
+/-- *Cauchy's integral formula, homology form.* Let {lean}`f` be holomorphic on an open set
+{lean}`U`, let {lean}`γ` be a closed absolutely continuous curve in {lean}`U` that is
+null-homologous there, and let {lean}`z` be a point off the curve. Then
 
-`∫ t in a..b, γ' t • (f (γ t) / (γ t − z)) = 2πi · n_z(γ) · f z`,
+$`\int_a^b \gamma'(t) \cdot \frac{f(\gamma(t))}{\gamma(t) - z}\,dt = 2\pi i \cdot n_z(\gamma) \cdot f(z)`,
 
-where `n_z(γ) = windingNumber γ a b z` is the generalized winding number. The Cauchy-type integral
-thus determines the winding-weighted value `n_z(γ) · f z`; it determines `f z` itself only when
-`n_z(γ) ≠ 0`. The point `z` need not lie in `U`: for `z ∉ U` the winding number vanishes by
-null-homology and the formula says that the integral is `0`.
+where $`n_z(\gamma) = \operatorname{windingNumber}(\gamma, a, b, z)` is the generalized winding
+number. The Cauchy-type integral thus determines the winding-weighted value
+$`n_z(\gamma) \cdot f z`; it determines {lean}`f z` itself only when $`n_z(\gamma) \ne 0`. The point
+{lean}`z` need not lie in {lean}`U`: for $`z \notin U` the winding number vanishes by null-homology
+and the formula says that the integral is $`0`.
 
-The companion statement without the Cauchy kernel is `TauCeti.Contour.homologyCauchyTheorem`, and
-the formulas for the derivatives of `f` are
-`TauCeti.Contour.cauchyIntegralFormula_iteratedDeriv_nullHomologous`. -/
+The companion statement without the Cauchy kernel is
+{forward}`TauCeti.Contour.homologyCauchyTheorem`, and the formulas for the derivatives of {lean}`f`
+are
+{name (scope := "TauCeti.Analysis.Contour.Cauchy.HomologyFormula")}`TauCeti.Contour.cauchyIntegralFormula_iteratedDeriv_nullHomologous`.
+-/
 theorem cauchyIntegralFormula_nullHomologous {f : ℂ → ℂ} {U : Set ℂ} {γ : ℝ → ℂ} {a b : ℝ} {z : ℂ}
     (hU : IsOpen U) (hf : DifferentiableOn ℂ f U) (hγ : AbsolutelyContinuousOnInterval γ a b)
     (hγU : ∀ t ∈ uIcc a b, γ t ∈ U) (hclosed : γ a = γ b) (hnull : IsNullHomologous γ a b U)
@@ -89,9 +101,10 @@ theorem cauchyIntegralFormula_nullHomologous {f : ℂ → ℂ} {U : Set ℂ} {γ
   rw [← hH2, dixonH2_def]
   exact intervalIntegral.integral_congr fun t _ ↦ by rw [smul_eq_mul, mul_comm]
 
-/-- **The homology Cauchy theorem.** Let `γ` be a closed absolutely continuous curve on
-`[[a, b]]`, null-homologous in an open set `Ω` containing it, and let `f` be holomorphic on `Ω`.
-Then the contour integral of `f` along `γ` vanishes: `∫ t in a..b, deriv γ t • f (γ t) = 0`. -/
+/-- *The homology Cauchy theorem.* Let {lean}`γ` be a closed absolutely continuous curve on
+$`[[a, b]]`, null-homologous in an open set {lean}`Ω` containing it, and let {lean}`f` be
+holomorphic on {lean}`Ω`. Then the contour integral of {lean}`f` along {lean}`γ` vanishes:
+{lean}`∫ t in a..b, deriv γ t • f (γ t) = 0`. -/
 theorem homologyCauchyTheorem {f : ℂ → ℂ} {Ω : Set ℂ} (hΩ : IsOpen Ω) (γ : ℝ → ℂ) (a b : ℝ)
     (hγ_ac : AbsolutelyContinuousOnInterval γ a b) (hγ : ∀ t ∈ uIcc a b, γ t ∈ Ω)
     (hclosed : γ a = γ b) (hf : DifferentiableOn ℂ f Ω) (hnull : IsNullHomologous γ a b Ω) :

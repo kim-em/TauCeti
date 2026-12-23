@@ -18,35 +18,42 @@ import Mathlib.Tactic.Linarith
 import TauCeti.Analysis.Convex.Function.Topology
 import TauCeti.Analysis.InnerProductSpace.Spectrum
 import TauCeti.Analysis.Matrix.MinkowskiDeterminant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Consequences of McCann's condition
 
-A function `U : ℝ → ℝ` satisfies *McCann's condition* in dimension `n` when
-`φ(s) = sⁿ U(s⁻ⁿ)` is convex and nonincreasing on `(0, ∞)`. This is the hypothesis of McCann's
-displacement convexity of the internal energy `∫ U(dμ/dρ) dρ`. This file records the scalar facts
-about `U` and `φ` that it is used through, independently of any transport, and McCann's pointwise
-inequality at a positive operator, where the dimension `n` is that of the underlying space.
+A function $`U : \mathbb{R} \to \mathbb{R}` satisfies _McCann's condition_ in dimension $`n` when
+$`\varphi(s) = s^n U(s^{-n})` is convex and nonincreasing on $`(0, \infty)`. This is the hypothesis
+of McCann's displacement convexity of the internal energy
+$`\int U\left(\frac{d\mu}{d\rho}\right) \, d\rho`. This file records the scalar facts about $`U` and
+$`\varphi` that it is used through, independently of any transport, and McCann's pointwise
+inequality at a positive operator, where the dimension $`n` is that of the underlying space.
 
 ## Main results
 
-* `TauCeti.pow_mul_apply_div_pow_eq`: for `r > 0`, `aⁿ U(r / aⁿ) = r φ(r^{-1/n} a)`.
-* `TauCeti.pow_mul_apply_div_pow_le`: McCann's pointwise inequality, comparing `aⁿ U(r / aⁿ)` with
-  the convex combination of its values at `1` and `a₁` when `(1 - t) + t a₁ ≤ a`.
-* `ContinuousLinearMap.IsPositive.det_mul_apply_div_det_le`: McCann's pointwise inequality at a
-  positive operator `A`, comparing `Jₜ U(r / Jₜ)` with the convex combination of its values at
-  `t = 0` and `t = 1`, where `Jₜ = det ((1 - t) • 1 + t • A)`.
-* `TauCeti.pow_mul_apply_inv_pow_le_recessionConstant`: if `φ` is nonincreasing on `(0, ∞)`, then
-  the recession constant of `U` bounds `φ` above there.
-* `TauCeti.measurable_apply_max_of_convexOn`: if `φ` is convex on `(0, ∞)`, then `U` is measurable
-  on `[0, ∞)`.
-* `TauCeti.convexOn_pow_mul_neg_mul_rpow_neg`, `TauCeti.antitoneOn_pow_mul_neg_mul_rpow_neg`: the
-  integrand `U(r) = -r · r^{-1/N}` of the Rényi entropy satisfies McCann's condition in every
-  dimension `n ≤ N`, with `φ(s) = -s^{n/N}` on `(0, ∞)`.
+* {forward}`TauCeti.pow_mul_apply_div_pow_eq`: for $`r > 0`,
+  $`a^n U(r / a^n) = r \varphi(r^{-1/n} a)`.
+* {forward}`TauCeti.pow_mul_apply_div_pow_le`: McCann's pointwise inequality, comparing
+  $`a^n U(r / a^n)` with the convex combination of its values at $`1` and $`a_1` when
+  $`(1 - t) + t a_1 \le a`.
+* {forward}`ContinuousLinearMap.IsPositive.det_mul_apply_div_det_le`: McCann's pointwise inequality
+  at a positive operator $`A`, comparing $`J_t U(r / J_t)` with the convex combination of its values
+  at $`t = 0` and $`t = 1`, where $`J_t = \det ((1 - t) \cdot 1 + t \cdot A)`.
+* {forward}`TauCeti.pow_mul_apply_inv_pow_le_recessionConstant`: if $`\varphi` is nonincreasing on
+  $`(0, \infty)`, then the recession constant of $`U` bounds $`\varphi` above there.
+* {forward}`TauCeti.measurable_apply_max_of_convexOn`: if $`\varphi` is convex on $`(0, \infty)`,
+  then $`U` is measurable on $`[0, \infty)`.
+* {forward}`TauCeti.convexOn_pow_mul_neg_mul_rpow_neg`,
+  {forward}`TauCeti.antitoneOn_pow_mul_neg_mul_rpow_neg`: the integrand $`U(r) = -r \cdot r^{-1/N}`
+  of the Rényi entropy satisfies McCann's condition in every dimension $`n \le N`, with
+  $`\varphi(s) = -s^{n/N}` on $`(0, \infty)`.
 
 ## References
 
-* R. J. McCann, *A convexity principle for interacting gases*, Adv. Math. 128 (1997), 153–179.
+* R. J. McCann, _A convexity principle for interacting gases_, Adv. Math. 128 (1997), 153–179.
 -/
 
 public section
@@ -57,8 +64,8 @@ namespace TauCeti
 
 variable {U : ℝ → ℝ} {n : ℕ}
 
-/-- For `r > 0`, the function `a ↦ aⁿ U(r / aⁿ)` is `r φ(c a)` with
-`φ(s) = sⁿ U(s⁻ⁿ)` and `c = r^{-1/n}`. -/
+/-- For $`r > 0`, the function $`a \mapsto a^n U(r / a^n)` is $`r \varphi(c a)` with
+$`\varphi(s) = s^n U(s^{-n})` and $`c = r^{-1/n}`. -/
 theorem pow_mul_apply_div_pow_eq (hn : n ≠ 0) {r : ℝ} (hr : 0 < r) {a : ℝ} :
     a ^ n * U (r / a ^ n) =
       r * ((r⁻¹ ^ (n⁻¹ : ℝ) * a) ^ n * U ((r⁻¹ ^ (n⁻¹ : ℝ) * a) ^ n)⁻¹) := by
@@ -66,8 +73,9 @@ theorem pow_mul_apply_div_pow_eq (hn : n ≠ 0) {r : ℝ} (hr : 0 < r) {a : ℝ}
     show (r⁻¹ * a ^ n)⁻¹ = r / a ^ n by rw [mul_inv, inv_inv, div_eq_mul_inv, mul_comm]]
   rw [← mul_assoc, ← mul_assoc, mul_inv_cancel₀ hr.ne', one_mul]
 
-/-- If `φ(s) = sⁿ U(s⁻ⁿ)` is nonincreasing on `(0, ∞)`, with `n ≠ 0`, then the recession constant
-`U'(∞) = lim U(r) / r` bounds `φ` above on `(0, ∞)`, because `U(r) / r = φ(r^{-1/n})`. -/
+/-- If $`\varphi(s) = s^n U(s^{-n})` is nonincreasing on $`(0, \infty)`, with $`n \ne 0`, then the
+recession constant $`U'(\infty) = \lim U(r) / r` bounds $`\varphi` above on $`(0, \infty)`, because
+$`U(r) / r = \varphi(r^{-1/n})`. -/
 theorem pow_mul_apply_inv_pow_le_recessionConstant (hn : n ≠ 0)
     (ha : AntitoneOn (fun s : ℝ => s ^ n * U (s ^ n)⁻¹) (Ioi 0)) {s : ℝ} (hs : 0 < s) :
     ((s ^ n * U (s ^ n)⁻¹ : ℝ) : EReal) ≤ recessionConstant U := by
@@ -87,11 +95,12 @@ theorem pow_mul_apply_inv_pow_le_recessionConstant (hn : n ≠ 0)
   simp only [hcn, inv_inv]
   ring
 
-/-- **McCann's pointwise inequality.** Let `U 0 = 0` and let `φ(s) = sⁿ U(s⁻ⁿ)` be convex and
-nonincreasing on `(0, ∞)`, with `n ≠ 0`. If `a > 0` and `a₁ ≥ 0` satisfy the concavity bound
-`(1 - t) + t a₁ ≤ a` for some `t ∈ [0, 1]`, then for every `r ≥ 0`,
-`aⁿ U(r / aⁿ) ≤ (1 - t) U(r) + t a₁ⁿ U(r / a₁ⁿ)` when `a₁ > 0`, and
-`aⁿ U(r / aⁿ) ≤ (1 - t) U(r) + t r L` when `a₁ = 0`, where `L` bounds `φ` above. -/
+/-- *McCann's pointwise inequality.* Let {lean}`U 0 = 0` and let $`\varphi(s) = s^n U(s^{-n})` be
+convex and nonincreasing on $`(0, \infty)`, with $`n \ne 0`. If $`a > 0` and $`a_1 \ge 0` satisfy
+the concavity bound $`(1 - t) + t a_1 \le a` for some $`t \in [0, 1]`, then for every $`r \ge 0`,
+$`a^n U(r / a^n) \le (1 - t) U(r) + t a_1^n U(r / a_1^n)` when $`a_1 > 0`, and
+$`a^n U(r / a^n) \le (1 - t) U(r) + t r L` when $`a_1 = 0`, where {lean}`L` bounds $`\varphi` above.
+-/
 theorem pow_mul_apply_div_pow_le (hn : n ≠ 0) (hU0 : U 0 = 0)
     (hc : ConvexOn ℝ (Ioi 0) fun s : ℝ => s ^ n * U (s ^ n)⁻¹)
     (ha : AntitoneOn (fun s : ℝ => s ^ n * U (s ^ n)⁻¹) (Ioi 0)) {r t a a₁ L : ℝ} (hr : 0 ≤ r)
@@ -138,14 +147,15 @@ theorem pow_mul_apply_div_pow_le (hn : n ≠ 0) (hU0 : U 0 = 0)
     have := mul_le_mul_of_nonneg_left (h₁.trans h₂) hr.le
     linarith
 
-/-- **McCann's inequality at a positive operator.** Let `U 0 = 0` and let `φ(s) = sⁿ U(s⁻ⁿ)` be
-convex and nonincreasing on `(0, ∞)`, where `n = finrank ℝ E`. (If `finrank ℝ E = 0`, so `E` is
-zero- or infinite-dimensional, `LinearMap.det` is `1` by convention, every determinant is `1` and
-the inequality is an equality.) For a positive operator `A` on `E`, write
-`Jₛ = det ((1 - s) • 1 + s • A)`. For `0 ≤ t < 1` and `r ≥ 0`,
-`Jₜ U(r / Jₜ) ≤ (1 - t) U(r) + t J₁ U(r / J₁)` when `J₁ ≠ 0`, and
-`Jₜ U(r / Jₜ) ≤ (1 - t) U(r) + t L r` when `J₁ = 0`, provided `L` then bounds `φ` above. The
-concavity of `s ↦ Jₛ^{1/n}` is Minkowski's determinant inequality. -/
+/-- *McCann's inequality at a positive operator.* Let {lean}`U 0 = 0` and let
+$`\varphi(s) = s^n U(s^{-n})` be convex and nonincreasing on $`(0, \infty)`, where
+$`n = \operatorname{finrank}(\mathbb{R}, E)`. (If {lean}`finrank ℝ E = 0`, so {lean}`E` is zero- or
+infinite-dimensional, {name}`LinearMap.det` is $`1` by convention, every determinant is $`1` and the
+inequality is an equality.) For a positive operator {lean}`A` on {lean}`E`, write
+$`J_s = \det ((1 - s) \cdot 1 + s \cdot A)`. For $`0 \le t < 1` and $`r \ge 0`,
+$`J_t U(r / J_t) \le (1 - t) U(r) + t J_1 U(r / J_1)` when $`J_1 \ne 0`, and
+$`J_t U(r / J_t) \le (1 - t) U(r) + t L r` when $`J_1 = 0`, provided {lean}`L` then bounds
+$`\varphi` above. The concavity of $`s \mapsto J_s^{1/n}` is Minkowski's determinant inequality. -/
 theorem _root_.ContinuousLinearMap.IsPositive.det_mul_apply_div_det_le {E : Type*}
     [NormedAddCommGroup E] [InnerProductSpace ℝ E] {A : E →L[ℝ] E} (hA : A.IsPositive)
     (hU0 : U 0 = 0)
@@ -184,8 +194,9 @@ theorem _root_.ContinuousLinearMap.IsPositive.det_mul_apply_div_det_le {E : Type
   refine key.trans_eq ?_
   split_ifs <;> ring
 
-/-- If `φ(s) = sⁿ U(s⁻ⁿ)` is convex on `(0, ∞)`, with `n ≠ 0`, then `U` is measurable on
-`[0, ∞)`: it is continuous on `(0, ∞)`, where `U(r) = r φ(r^{-1/n})` with `φ` convex. -/
+/-- If $`\varphi(s) = s^n U(s^{-n})` is convex on $`(0, \infty)`, with $`n \ne 0`, then {lean}`U` is
+measurable on $`[0, \infty)`: it is continuous on $`(0, \infty)`, where
+$`U(r) = r \varphi(r^{-1/n})` with $`\varphi` convex. -/
 theorem measurable_apply_max_of_convexOn (hn : n ≠ 0)
     (hc : ConvexOn ℝ (Ioi 0) fun s : ℝ => s ^ n * U (s ^ n)⁻¹) :
     Measurable fun r : ℝ => U (max r 0) := by
@@ -214,8 +225,8 @@ section Renyi
 
 variable {N : ℝ}
 
-/-- On `(0, ∞)`, the function `φ(s) = sⁿ U(s⁻ⁿ)` of the Rényi integrand `U(r) = -r · r^{-1/N}` is
-`-s^{n/N}`. -/
+/-- On $`(0, \infty)`, the function $`\varphi(s) = s^n U(s^{-n})` of the Rényi integrand
+$`U(r) = -r \cdot r^{-1/N}` is $`-s^{n/N}`. -/
 theorem pow_mul_neg_mul_rpow_neg_eq {s : ℝ} (hs : 0 < s) :
     s ^ n * -((s ^ n)⁻¹ * ((s ^ n)⁻¹) ^ (-N⁻¹)) = -s ^ ((n : ℝ) / N) := by
   have hsn : 0 < s ^ n := pow_pos hs n
@@ -228,18 +239,18 @@ theorem pow_mul_neg_mul_rpow_neg_eq {s : ℝ} (hs : 0 < s) :
   rw [h₁, h₂]
   field_simp
 
-/-- **The Rényi integrand satisfies the convexity half of McCann's condition.** For `n ≤ N`, the
-function `φ(s) = sⁿ U(s⁻ⁿ) = -s^{n/N}` of `U(r) = -r · r^{-1/N}` is convex on
-`(0, ∞)`. -/
+/-- *The Rényi integrand satisfies the convexity half of McCann's condition.* For $`n \le N`, the
+function $`\varphi(s) = s^n U(s^{-n}) = -s^{n/N}` of $`U(r) = -r \cdot r^{-1/N}` is convex on
+$`(0, \infty)`. -/
 theorem convexOn_pow_mul_neg_mul_rpow_neg (hn : (n : ℝ) ≤ N) :
     ConvexOn ℝ (Ioi 0) fun s : ℝ => s ^ n * -((s ^ n)⁻¹ * ((s ^ n)⁻¹) ^ (-N⁻¹)) :=
   (((Real.concaveOn_rpow (div_nonneg n.cast_nonneg (n.cast_nonneg.trans hn))
     (div_le_one_of_le₀ hn (n.cast_nonneg.trans hn))).subset
     Ioi_subset_Ici_self (convex_Ioi 0)).neg).congr fun _ hs => (pow_mul_neg_mul_rpow_neg_eq hs).symm
 
-/-- **The Rényi integrand satisfies the monotonicity half of McCann's condition.** For `0 ≤ N`,
-the function `φ(s) = sⁿ U(s⁻ⁿ) = -s^{n/N}` of `U(r) = -r · r^{-1/N}` is nonincreasing on
-`(0, ∞)`. -/
+/-- *The Rényi integrand satisfies the monotonicity half of McCann's condition.* For $`0 \le N`, the
+function $`\varphi(s) = s^n U(s^{-n}) = -s^{n/N}` of $`U(r) = -r \cdot r^{-1/N}` is nonincreasing on
+$`(0, \infty)`. -/
 theorem antitoneOn_pow_mul_neg_mul_rpow_neg (hN : 0 ≤ N) :
     AntitoneOn (fun s : ℝ => s ^ n * -((s ^ n)⁻¹ * ((s ^ n)⁻¹) ^ (-N⁻¹))) (Ioi 0) := by
   intro x hx y hy hxy

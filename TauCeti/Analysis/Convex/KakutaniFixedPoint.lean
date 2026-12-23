@@ -9,50 +9,56 @@ public import TauCeti.Analysis.Convex.SchauderFixedPoint
 import TauCeti.Topology.Semicontinuity.ClosedGraph
 import Mathlib.Analysis.Convex.PartitionOfUnity
 import Mathlib.Topology.EMetricSpace.Paracompact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kakutani's fixed-point theorem
 
-A correspondence `φ : E → Set E` on a set `K` has the graph over `K`
-`{p : E × E | p.1 ∈ K ∧ p.2 ∈ φ p.1}`. **Kakutani's fixed-point theorem**
-(`TauCeti.kakutani_fixedPoint`): if `K` is a nonempty compact convex subset of a real normed space
-and `φ` assigns to each point of `K` a nonempty convex subset of `K`, with closed graph over `K`,
-then `x ∈ φ x` for some `x ∈ K`. Kakutani stated it for compact convex subsets of `ℝⁿ`; the proof
-below needs no finite dimension, because its fixed-point input is Schauder's theorem for compact
-convex sets (`TauCeti.schauderFixedPoint_compactConvex`), itself derived from Brouwer's.
+A correspondence $`\varphi : E \to \operatorname{Set}(E)` on a set $`K` has the graph over $`K`
+$`\{p \in E \times E \mid p_1 \in K \land p_2 \in \varphi(p_1)\}`. *Kakutani's fixed-point theorem*
+({forward}`TauCeti.kakutani_fixedPoint`): if $`K` is a nonempty compact convex subset of a real
+normed space and $`\varphi` assigns to each point of $`K` a nonempty convex subset of $`K`, with
+closed graph over $`K`, then $`x \in \varphi x` for some $`x \in K`. Kakutani stated it for compact
+convex subsets of $`\mathbb{R}^n`; the proof below needs no finite dimension, because its
+fixed-point input is Schauder's theorem for compact convex sets
+({name}`TauCeti.schauderFixedPoint_compactConvex`), itself derived from Brouwer's.
 
-The proof is by approximate selections. For `ε > 0`, a partition of unity on `K` glues local
-constant choices into a continuous map `g` of `K` into `K` such that `g x` is a convex combination
-of points of values `φ x'` at points `x' ∈ K` within `ε` of `x`
-(`exists_continuous_forall_mem_convex_of_local_const`). A fixed point of `g` is then an
-approximate fixed point of `φ` (`TauCeti.exists_mem_convexHull_biUnion_ball_inter`). Along
-`ε = 1 / (n + 1)` the approximate fixed points have a limit point `z ∈ K`. A closed graph into
-the compact set `K` makes `φ` upper hemicontinuous at `z`
-(`TauCeti.upperHemicontinuousAt_of_isClosed_graph`), so for `x'` near `z` the value `φ x'` lies
-in the convex open `δ`-thickening of `φ z`. The
-approximate fixed points near `z` lie in convex hulls of such values, hence in that thickening,
-and so `z` lies in the closure of `φ z`, which is `φ z` since the graph is closed.
+The proof is by approximate selections. For $`\varepsilon > 0`, a partition of unity on $`K` glues
+local constant choices into a continuous map $`g` of $`K` into $`K` such that $`g(x)` is a convex
+combination of points of values $`\varphi x'` at points $`x' \in K` within $`\varepsilon` of $`x`
+({name}`exists_continuous_forall_mem_convex_of_local_const`). A fixed point of $`g` is then an
+approximate fixed point of $`\varphi` ({forward}`TauCeti.exists_mem_convexHull_biUnion_ball_inter`).
+Along $`\varepsilon = 1 / (n + 1)` the approximate fixed points have a limit point $`z \in K`. A
+closed graph into the compact set $`K` makes $`\varphi` upper hemicontinuous at $`z`
+({name}`TauCeti.upperHemicontinuousAt_of_isClosed_graph`), so for $`x'` near $`z` the value
+$`\varphi x'` lies in the convex open $`\delta`-thickening of $`\varphi z`. The approximate fixed
+points near $`z` lie in convex hulls of such values, hence in that thickening, and so $`z` lies in
+the closure of $`\varphi z`, which is $`\varphi z` since the graph is closed.
 
-Each hypothesis is needed. On `[0, 1]`, `φ x = {1}` for `x < 1 / 2`, `φ (1 / 2) = {0, 1}`,
-`φ x = {0}` for `x > 1 / 2` has a closed graph and no fixed point, so convex values are needed;
-replacing `φ (1 / 2)` by `{1}` gives convex values and no fixed point, so the closed graph is
-needed. On the unit circle of `ℝ²`, `x ↦ {-x}` shows that convexity of `K` is needed.
+Each hypothesis is needed. On $`[0, 1]`, $`\varphi(x) = \{1\}` for $`x < 1 / 2`,
+$`\varphi(1 / 2) = \{0, 1\}`, $`\varphi(x) = \{0\}` for $`x > 1 / 2` has a closed graph and no fixed
+point, so convex values are needed; replacing $`\varphi (1 / 2)` by $`\{1\}` gives convex values and
+no fixed point, so the closed graph is needed. On the unit circle of $`\mathbb{R}^2`,
+$`x \mapsto \{-x\}` shows that convexity of $`K` is needed.
 
 ## Main results
 
-* `TauCeti.exists_mem_convexHull_biUnion_ball_inter`: approximate fixed points of a
+* {forward}`TauCeti.exists_mem_convexHull_biUnion_ball_inter`: approximate fixed points of a
   correspondence with nonempty values in a compact convex set.
-* `TauCeti.kakutani_fixedPoint`: Kakutani's fixed-point theorem.
-* `IsCompact.exists_mem_apply_self_eq`: let `K` be a nonempty compact convex subset of a real
-  normed space, let `L x` be linear maps into a module over `ℝ` with a Hausdorff topology, such
-  that `(x, y) ↦ L x y` is continuous on `K × K`, and let `b` be continuous on `K`. If
-  `L x y = b x` has a solution `y ∈ K` for every `x ∈ K`, then `L x x = b x` for some `x ∈ K`.
+* {forward}`TauCeti.kakutani_fixedPoint`: Kakutani's fixed-point theorem.
+* {forward}`IsCompact.exists_mem_apply_self_eq`: let $`K` be a nonempty compact convex subset of a
+  real normed space, let $`L(x)` be linear maps into a module over $`\mathbb{R}` with a Hausdorff
+  topology, such that $`(x, y) \mapsto L x y` is continuous on $`K \times K`, and let $`b` be
+  continuous on $`K`. If $`L(x)(y) = b(x)` has a solution $`y \in K` for every $`x \in K`, then
+  $`L(x)(x) = b(x)` for some $`x \in K`.
 
 ## References
 
-* S. Kakutani, *A generalization of Brouwer's fixed point theorem*, Duke Math. J. 8 (1941),
+* S. Kakutani, _A generalization of Brouwer's fixed point theorem_, Duke Math. J. 8 (1941),
   457–459.
-* Asu Ozdaglar, *6.254 Game Theory with Engineering Applications*, MIT OpenCourseWare, Spring
+* Asu Ozdaglar, _6.254 Game Theory with Engineering Applications_, MIT OpenCourseWare, Spring
   2010, Lecture 5, slide 14.
 -/
 
@@ -64,10 +70,10 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {K : Set E} {φ : E → Set E}
 
-/-- **Approximate fixed points of a correspondence**: if `φ` assigns to each point of a nonempty
-compact convex set `K` in a real normed space a nonempty subset of `K`, then for every `ε > 0`
-some `x ∈ K` lies in the convex hull of the values `φ x'` at the points `x' ∈ K` within `ε`
-of `x`. -/
+/-- *Approximate fixed points of a correspondence*: if {lean}`φ` assigns to each point of a nonempty
+compact convex set {lean}`K` in a real normed space a nonempty subset of {lean}`K`, then for every
+$`\varepsilon > 0` some $`x \in K` lies in the convex hull of the values $`\varphi x'` at the points
+$`x' \in K` within {lean}`ε` of $`x`. -/
 theorem exists_mem_convexHull_biUnion_ball_inter (hK : IsCompact K) (hconv : Convex ℝ K)
     (hne : K.Nonempty) (hφ : ∀ x ∈ K, (φ x).Nonempty) (hφK : ∀ x ∈ K, φ x ⊆ K) {ε : ℝ}
     (hε : 0 < ε) : ∃ x ∈ K, x ∈ convexHull ℝ (⋃ x' ∈ ball x ε ∩ K, φ x') := by
@@ -86,11 +92,12 @@ theorem exists_mem_convexHull_biUnion_ball_inter (hK : IsCompact K) (hconv : Con
     ⟨fun x ↦ ⟨g x, (hg x).1⟩, by fun_prop⟩
   exact ⟨x, x.property, congrArg Subtype.val hx ▸ (hg x).2⟩
 
-/-- **Kakutani's fixed-point theorem**: let `K` be a nonempty compact convex subset of a real
-normed space, and let `φ` assign to each point of `K` a nonempty convex subset of `K`, in such a
-way that the graph `{p | p.1 ∈ K ∧ p.2 ∈ φ p.1}` of `φ` over `K` is closed. Then `x ∈ φ x` for some
-`x ∈ K`. The space may be infinite-dimensional; in particular the theorem holds in every
-finite-dimensional real normed space. -/
+/-- *Kakutani's fixed-point theorem*: let {lean}`K` be a nonempty compact convex subset of a real
+normed space, and let {lean}`φ` assign to each point of {lean}`K` a nonempty convex subset of
+{lean}`K`, in such a way that the graph {lean}`{p : E × E | p.1 ∈ K ∧ p.2 ∈ φ p.1}` of {lean}`φ`
+over {lean}`K` is closed. Then $`x \in \varphi x` for some $`x \in K`. The space may be
+infinite-dimensional; in particular the theorem holds in every finite-dimensional real normed space.
+-/
 theorem kakutani_fixedPoint (hK : IsCompact K) (hconv : Convex ℝ K) (hne : K.Nonempty)
     (hφ : ∀ x ∈ K, (φ x).Nonempty) (hφK : ∀ x ∈ K, φ x ⊆ K)
     (hφconv : ∀ x ∈ K, Convex ℝ (φ x)) (hgraph : IsClosed {p : E × E | p.1 ∈ K ∧ p.2 ∈ φ p.1}) :
@@ -130,11 +137,12 @@ theorem kakutani_fixedPoint (hK : IsCompact K) (hconv : Convex ℝ K) (hne : K.N
     _ < δ / 2 + δ / 2 := add_lt_add (dist_comm z _ ▸ hnδ) hdist
     _ = δ := add_halves δ
 
-/-- **Kakutani's fixed-point theorem for linear equations**: let `K` be a nonempty compact convex
-subset of a real normed space `E`, let `F` be a module over `ℝ` with a Hausdorff topology, let
-`L x : E → F` be a linear map for every `x : E`, with `(x, y) ↦ L x y` continuous on `K × K`, and
-let `b : E → F` be continuous on `K`. If for every `x ∈ K` the equation `L x y = b x` has a solution
-`y ∈ K`, then `L x x = b x` for some `x ∈ K`. -/
+/-- *Kakutani's fixed-point theorem for linear equations*: let {lean}`K` be a nonempty compact
+convex subset of a real normed space {lean}`E`, let {lean}`F` be a module over $`\mathbb{R}` with a
+Hausdorff topology, let $`L x : E \to F` be a linear map for every $`x : E`, with
+$`(x, y) \mapsto L x y` continuous on $`K \times K`, and let $`b : E \to F` be continuous on
+{lean}`K`. If for every $`x \in K` the equation $`L(x)(y) = b(x)` has a solution $`y \in K`, then
+$`L(x)(x) = b(x)` for some $`x \in K`. -/
 theorem _root_.IsCompact.exists_mem_apply_self_eq {F : Type*} [AddCommMonoid F] [Module ℝ F]
     [TopologicalSpace F] [T2Space F] (hK : IsCompact K) (hconv : Convex ℝ K) (hne : K.Nonempty)
     {L : E → E →ₗ[ℝ] F} {b : E → F} (hL : ContinuousOn (fun p : E × E ↦ L p.1 p.2) (K ×ˢ K))

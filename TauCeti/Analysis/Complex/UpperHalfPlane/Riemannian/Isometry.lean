@@ -112,7 +112,8 @@ def glToIsom : GL (Fin 2) ℝ →* Isom 𝓘(ℝ, ℂ) ℍ where
     ext z
     simp [← RiemannianIsometry.coe_toDiffeomorph, mul_smul]
 
-/-- The underlying diffeomorphism of {lean}`glToIsom g` is {lean}`Diffeomorph.constSmul 𝓘(ℝ, ℂ) ∞ g`. -/
+/-- The underlying diffeomorphism of {lean}`glToIsom g`
+  is {lean}`Diffeomorph.constSmul (M := ℍ) 𝓘(ℝ, ℂ) ∞ g`. -/
 @[simp]
 theorem toDiffeomorph_glToIsom (g : GL (Fin 2) ℝ) :
     (glToIsom g).toDiffeomorph = Diffeomorph.constSmul 𝓘(ℝ, ℂ) ∞ g := (rfl)
@@ -156,7 +157,8 @@ theorem pglToIsom_apply (q : PGL(2, ℝ)) (z : ℍ) : pglToIsom q z = q • z :=
 theorem pglToIsom_symm_apply (q : PGL(2, ℝ)) (z : ℍ) : (pglToIsom q).symm z = q⁻¹ • z := by
   rw [← RiemannianIsometry.inv_apply, ← map_inv, pglToIsom_apply]
 
-/-- The underlying diffeomorphism of {lean}`pglToIsom q` is {lean}`Diffeomorph.constSmul 𝓘(ℝ, ℂ) ∞ q`. -/
+/-- The underlying diffeomorphism of {lean}`pglToIsom q`
+  is {lean}`Diffeomorph.constSmul (M := ℍ) 𝓘(ℝ, ℂ) ∞ q`. -/
 @[simp]
 theorem toDiffeomorph_pglToIsom (q : PGL(2, ℝ)) :
     (pglToIsom q).toDiffeomorph = Diffeomorph.constSmul 𝓘(ℝ, ℂ) ∞ q := by
@@ -186,7 +188,8 @@ theorem slToIsom_symm_apply {R : Type*} [CommRing R] [Algebra R ℝ] (g : SL(2, 
     (slToIsom g).symm z = g⁻¹ • z := by
   rw [← RiemannianIsometry.inv_apply, ← map_inv, slToIsom_apply]
 
-/-- The underlying diffeomorphism of {lean}`slToIsom g` is {lean}`Diffeomorph.constSmul 𝓘(ℝ, ℂ) ∞ g`. -/
+/-- The underlying diffeomorphism of {lean}`slToIsom g`
+  is {lean}`Diffeomorph.constSmul (M := ℍ) 𝓘(ℝ, ℂ) ∞ g`. -/
 @[simp]
 theorem toDiffeomorph_slToIsom {R : Type*} [CommRing R] [Algebra R ℝ] (g : SL(2, R)) :
     (slToIsom g).toDiffeomorph = Diffeomorph.constSmul 𝓘(ℝ, ℂ) ∞ g := by
@@ -224,7 +227,8 @@ theorem pslToIsom_symm_apply {R : Type*} [CommRing R] [Algebra R ℝ] (q : PSL(2
     (pslToIsom q).symm z = q⁻¹ • z := by
   rw [← RiemannianIsometry.inv_apply, ← map_inv, pslToIsom_apply]
 
-/-- The underlying diffeomorphism of {lean}`pslToIsom q` is {lean}`Diffeomorph.constSmul 𝓘(ℝ, ℂ) ∞ q`. -/
+/-- The underlying diffeomorphism of {lean}`pslToIsom q`
+  is {lean}`Diffeomorph.constSmul (M := ℍ) 𝓘(ℝ, ℂ) ∞ q`. -/
 @[simp]
 theorem toDiffeomorph_pslToIsom {R : Type*} [CommRing R] [Algebra R ℝ] (q : PSL(2, R)) :
     (pslToIsom q).toDiffeomorph = Diffeomorph.constSmul 𝓘(ℝ, ℂ) ∞ q := by

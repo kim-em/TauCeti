@@ -13,67 +13,73 @@ import Mathlib.Analysis.SpecialFunctions.Log.Base
 import Mathlib.Analysis.SpecificLimits.Basic
 import TauCeti.Algebra.Order.Archimedean.Basic
 import TauCeti.Analysis.Convex.Monotone
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Dilation gaps of functions on `(0, ∞)`
+# Dilation gaps of functions on $`(0, \infty)`
 
-For `ψ : ℝ → ℝ` and a dilation factor `s > 1`, the ratio `ψ (s * t) / ψ t` measures how much `ψ`
-grows when its argument is multiplied by `s`. If `ψ` is positive and concave on `(0, ∞)`, as the
-gauges defining Marcinkiewicz spaces are, this ratio lies in `[1, s]`. The function `ψ` has a
-*lower dilation gap* along a filter `l` (`TauCeti.HasLowerDilationGap ψ l`) when some dilation
-`s > 1` raises `ψ` by a fixed factor `c > 1` at `l`-eventually all arguments:
-`c * ψ t ≤ ψ (s * t)`. The three filters of interest are
+For $`\psi : \mathbb{R} \to \mathbb{R}` and a dilation factor $`s > 1`, the ratio
+$`\psi(s \cdot t) / \psi(t)` measures how much $`\psi` grows when its argument is multiplied by
+$`s`. If $`\psi` is positive and concave on $`(0, \infty)`, as the gauges defining Marcinkiewicz
+spaces are, this ratio lies in $`[1, s]`. The function $`\psi` has a _lower dilation gap_ along a
+filter $`l` ({forward_lean}`TauCeti.HasLowerDilationGap ψ l`) when some dilation $`s > 1` raises
+$`\psi` by a fixed factor $`c > 1` at $`l`-eventually all arguments:
+$`c \cdot \psi(t) \le \psi(s \cdot t)`. The three filters of interest are
 
-* `𝓟 (Ioi 0)`: a *uniform lower gap*, `c * ψ t ≤ ψ (s * t)` for every `t > 0`;
-* `𝓝[>] 0`: a *gap at zero*;
-* `atTop`: a *gap at infinity*.
+* $`\mathcal{P}(\operatorname{Ioi}(0))`: a _uniform lower gap_,
+  $`c \cdot \psi(t) \le \psi(s \cdot t)` for every $`t > 0`;
+* $`\mathcal{N}[>] 0`: a _gap at zero_;
+* {name}`Filter.atTop`: a _gap at infinity_.
 
-For `ψ` positive and concave on `(0, ∞)` and a nontrivial filter `l` of positive arguments, a lower
-dilation gap along `l` is the condition
-`1 < liminf_{t → l} ψ (s * t) / ψ t` for some `s > 1`
-(`TauCeti.hasLowerDilationGap_iff_exists_one_lt_liminf`); along `𝓟 (Ioi 0)` the lower limit is
-the infimum over `t > 0`.
+For $`\psi` positive and concave on $`(0, \infty)` and a nontrivial filter $`l` of positive
+arguments, a lower dilation gap along $`l` is the condition
+$`1 < \liminf_{t \to l}(\psi, s \cdot t) / \psi(t)` for some $`s > 1`
+({forward}`TauCeti.hasLowerDilationGap_iff_exists_one_lt_liminf`); along
+$`\mathcal{P}(\operatorname{Ioi}(0))` the lower limit is the infimum over $`t > 0`.
 
-For `ψ` concave and nonnegative on `(0, ∞)`, a gap for one dilation factor gives a gap for every
-dilation factor `s' > 1`: for `s' < s`, concavity between `t` and `s * t` gives
-`ψ (s' * t) - ψ t ≥ (s' - 1) / (s - 1) * (ψ (s * t) - ψ t)`, and for `s' ≥ s` monotonicity
-suffices. A uniform lower gap holds exactly when both endpoint gaps hold: on a compact range of
-arguments, concavity compares the increment `ψ (2 * t) - ψ t` with the increment at the far end of
-the range, where the gap at infinity applies.
+For $`\psi` concave and nonnegative on $`(0, \infty)`, a gap for one dilation factor gives a gap for
+every dilation factor $`s' > 1`: for $`s' < s`, concavity between $`t` and $`s \cdot t` gives
+$`\psi(s' \cdot t) - \psi(t) \ge (s' - 1) / (s - 1) \cdot (\psi(s \cdot t) - \psi(t))`, and for
+$`s' \ge s` monotonicity suffices. A uniform lower gap holds exactly when both endpoint gaps hold:
+on a compact range of arguments, concavity compares the increment $`\psi(2 \cdot t) - \psi(t)` with
+the increment at the far end of the range, where the gap at infinity applies.
 
-For `ψ` nondecreasing and nonnegative on `(0, ∞)`, a uniform lower gap is equivalent to a
-power-type bound `ψ (r * t) ≤ C * r ^ α * ψ t` for `0 < r ≤ 1` and `t > 0`, with some `C > 0`
-and `0 < α < 1`, and to a bound of the integral `∫_{(0, t]} ψ u / u du` by a multiple of `ψ t`.
-Explicitly, if `c * ψ t ≤ ψ (s * t)` for all `t > 0` then
-`∫_{(0, t]} ψ u / u du ≤ (s - 1) * c / (c - 1) * ψ t`, by comparing the integral with a geometric
-series over the intervals `(t / s ^ (k + 1), t / s ^ k]`. The integral is the lower Lebesgue
-integral of `ENNReal.ofReal (ψ u / u)`. Integrating an estimate `f*(u) ≤ C * ψ u / u`
-on a decreasing rearrangement `f*` against this bound gives
-`∫₀ᵗ f* ≤ C * (s - 1) * c / (c - 1) * ψ t`; this is how the Marcinkiewicz norm is bounded by a
-multiple of `sup_{t > 0} t * f*(t) / ψ t`.
+For $`\psi` nondecreasing and nonnegative on $`(0, \infty)`, a uniform lower gap is equivalent to a
+power-type bound $`\psi(r \cdot t) \le C \cdot r^{\alpha} \cdot \psi(t)` for $`0 < r \le 1` and
+$`t > 0`, with some $`C > 0` and $`0 < \alpha < 1`, and to a bound of the integral
+$`\int_{(0, t]} \psi u / u du` by a multiple of $`\psi t`. Explicitly, if
+$`c \cdot \psi(t) \le \psi(s \cdot t)` for all $`t > 0` then
+$`\int_{(0, t]} \psi(u) / u \, du \le (s - 1) \cdot c / (c - 1) \cdot \psi(t)`, by comparing the
+integral with a geometric series over the intervals $`(t / s^{k + 1}, t / s^k]`. The integral is the
+lower Lebesgue integral of {lean}`fun (ψ : ℝ → ℝ) (u : ℝ) => ENNReal.ofReal (ψ u / u)`. Integrating
+an estimate $`f\cdot(u) \le C \cdot \psi(u) / u` on a decreasing rearrangement $`f^*` against this
+bound gives $`\int_0^t f^* \le C \cdot (s - 1) \cdot c / (c - 1) \cdot \psi(t)`; this is how the
+Marcinkiewicz norm is bounded by a multiple of $`\sup_{t > 0} t \cdot f\cdot(t) / \psi(t)`.
 
 ## Main results
 
-* `TauCeti.HasLowerDilationGap`: a lower dilation gap along a filter, unfolded by
-  `TauCeti.hasLowerDilationGap_iff`.
-* `TauCeti.hasLowerDilationGap_iff_forall`: a gap for one dilation factor gives a gap for every
-  dilation factor.
-* `TauCeti.hasLowerDilationGap_iff_exists_one_lt_liminf`: the gap as a lower limit.
-* `TauCeti.hasLowerDilationGap_principal_Ioi_iff`: a uniform lower gap is a gap at zero together
-  with a gap at infinity.
-* `TauCeti.hasLowerDilationGap_principal_Ioi_iff_exists_rpow`: the power-type bound, with its two
-  directions `TauCeti.HasLowerDilationGap.exists_apply_mul_le_mul_rpow` and
-  `TauCeti.hasLowerDilationGap_of_apply_mul_le_mul_rpow`.
-* `TauCeti.setLIntegral_Ioc_ofReal_div_le`: the integral bound under a uniform lower gap, and
-  `TauCeti.hasLowerDilationGap_principal_Ioi_iff_exists_setLIntegral_le`, its converse.
-* `TauCeti.hasLowerDilationGap_rpow`, `TauCeti.not_hasLowerDilationGap_const`: power functions
-  have a uniform lower gap and positive constants have no gap.
+* {forward}`TauCeti.HasLowerDilationGap`: a lower dilation gap along a filter, unfolded by
+  {forward}`TauCeti.hasLowerDilationGap_iff`.
+* {forward}`TauCeti.hasLowerDilationGap_iff_forall`: a gap for one dilation factor gives a gap for
+  every dilation factor.
+* {forward}`TauCeti.hasLowerDilationGap_iff_exists_one_lt_liminf`: the gap as a lower limit.
+* {forward}`TauCeti.hasLowerDilationGap_principal_Ioi_iff`: a uniform lower gap is a gap at zero
+  together with a gap at infinity.
+* {forward}`TauCeti.hasLowerDilationGap_principal_Ioi_iff_exists_rpow`: the power-type bound, with
+  its two directions {forward}`TauCeti.HasLowerDilationGap.exists_apply_mul_le_mul_rpow` and
+  {forward}`TauCeti.hasLowerDilationGap_of_apply_mul_le_mul_rpow`.
+* {forward}`TauCeti.setLIntegral_Ioc_ofReal_div_le`: the integral bound under a uniform lower gap,
+  and {forward}`TauCeti.hasLowerDilationGap_principal_Ioi_iff_exists_setLIntegral_le`, its converse.
+* {forward}`TauCeti.hasLowerDilationGap_rpow`, {forward}`TauCeti.not_hasLowerDilationGap_const`:
+  power functions have a uniform lower gap and positive constants have no gap.
 
 ## References
 
-* P. van den Bosch, *The Grothendieck property of Weak Lp spaces and Marcinkiewicz spaces*,
+* P. van den Bosch, _The Grothendieck property of Weak Lp spaces and Marcinkiewicz spaces_,
   master's thesis, TU Delft, 2019, Lemmas 3.29, 3.30 and 3.32.
-* B. de Pagter and F. A. Sukochev, *The Grothendieck property in Marcinkiewicz spaces*,
+* B. de Pagter and F. A. Sukochev, _The Grothendieck property in Marcinkiewicz spaces_,
   arXiv:1912.01162, §5.
 -/
 
@@ -86,31 +92,33 @@ namespace TauCeti
 
 variable {ψ : ℝ → ℝ} {l l' : Filter ℝ}
 
-/-- `ψ` has a *lower dilation gap* along the filter `l` when some dilation factor `s > 1` raises
-`ψ` by a factor `c > 1`: `c * ψ t ≤ ψ (s * t)` for `l`-eventually all `t`. Along `𝓟 (Ioi 0)` this
-is a uniform lower gap, along `𝓝[>] 0` a gap at zero and along `atTop` a gap at infinity. -/
+/-- {lean}`ψ` has a _lower dilation gap_ along the filter {lean}`l` when some dilation factor
+$`s > 1` raises {lean}`ψ` by a factor $`c > 1`: $`c \cdot \psi(t) \le \psi(s \cdot t)` for
+{lean}`l`-eventually all $`t`. Along {lean}`𝓟 (Ioi 0)` this is a uniform lower gap, along
+$`\mathcal{N}[>] 0` a gap at zero and along {name}`atTop` a gap at infinity. -/
 def HasLowerDilationGap (ψ : ℝ → ℝ) (l : Filter ℝ) : Prop :=
   ∃ s > 1, ∃ c > 1, ∀ᶠ t in l, c * ψ t ≤ ψ (s * t)
 
-/-- Unfolding a lower dilation gap along any filter `l`. -/
+/-- Unfolding a lower dilation gap along any filter {lean}`l`. -/
 theorem hasLowerDilationGap_iff :
     HasLowerDilationGap ψ l ↔ ∃ s > 1, ∃ c > 1, ∀ᶠ t in l, c * ψ t ≤ ψ (s * t) :=
   Iff.rfl
 
-/-- Along a principal filter `𝓟 S`, a lower dilation gap is a single inequality
-`c * ψ t ≤ ψ (s * t)` holding at every `t ∈ S`. -/
+/-- Along a principal filter {lean}`𝓟 S`, a lower dilation gap is a single inequality
+$`c \cdot \psi(t) \le \psi(s \cdot t)` holding at every $`t \in S`. -/
 theorem hasLowerDilationGap_principal_iff {S : Set ℝ} :
     HasLowerDilationGap ψ (𝓟 S) ↔ ∃ s > 1, ∃ c > 1, ∀ t ∈ S, c * ψ t ≤ ψ (s * t) := by
   simp only [hasLowerDilationGap_iff, eventually_principal]
 
-/-- A lower dilation gap along `l` is also one along every finer filter `l' ≤ l`. -/
+/-- A lower dilation gap along {lean}`l` is also one along every finer filter $`l' \le l`. -/
 theorem HasLowerDilationGap.mono (h : HasLowerDilationGap ψ l) (hl : l' ≤ l) :
     HasLowerDilationGap ψ l' := by
   obtain ⟨s, hs, c, hc, h⟩ := hasLowerDilationGap_iff.1 h
   exact hasLowerDilationGap_iff.2 ⟨s, hs, c, hc, h.filter_mono hl⟩
 
-/-- For `ψ` concave and nonnegative on `(0, ∞)`, a lower dilation gap along a filter of positive
-arguments holds for every dilation factor `s' > 1`, with a constant depending on `s'`. -/
+/-- For {lean}`ψ` concave and nonnegative on $`(0, \infty)`, a lower dilation gap along a filter of
+positive arguments holds for every dilation factor $`s' > 1`, with a constant depending on
+{lean}`s'`. -/
 theorem HasLowerDilationGap.exists_mul_le (hψ : ConcaveOn ℝ (Ioi 0) ψ)
     (hψ₀ : ∀ t, 0 < t → 0 ≤ ψ t) (h : HasLowerDilationGap ψ l) (hl : ∀ᶠ t in l, 0 < t)
     {s' : ℝ} (hs' : 1 < s') : ∃ c > 1, ∀ᶠ t in l, c * ψ t ≤ ψ (s' * t) := by
@@ -136,17 +144,18 @@ theorem HasLowerDilationGap.exists_mul_le (hψ : ConcaveOn ℝ (Ioi 0) ψ)
       mul_le_mul_of_nonneg_left (by linarith only [ht]) ha.le
     linarith
 
-/-- For `ψ` concave and nonnegative on `(0, ∞)`, a lower dilation gap along a filter of positive
-arguments for one dilation factor is the same as a gap for every dilation factor `s > 1`. -/
+/-- For {lean}`ψ` concave and nonnegative on $`(0, \infty)`, a lower dilation gap along a filter of
+positive arguments for one dilation factor is the same as a gap for every dilation factor $`s > 1`.
+-/
 theorem hasLowerDilationGap_iff_forall (hψ : ConcaveOn ℝ (Ioi 0) ψ)
     (hψ₀ : ∀ t, 0 < t → 0 ≤ ψ t) (hl : ∀ᶠ t in l, 0 < t) :
     HasLowerDilationGap ψ l ↔ ∀ s > 1, ∃ c > 1, ∀ᶠ t in l, c * ψ t ≤ ψ (s * t) :=
   ⟨fun h _ hs ↦ h.exists_mul_le hψ hψ₀ hl hs,
     fun h ↦ hasLowerDilationGap_iff.2 ⟨2, one_lt_two, h 2 one_lt_two⟩⟩
 
-/-- For `ψ` positive and concave on `(0, ∞)` and a nontrivial filter `l` of positive arguments,
-`ψ` has a lower dilation gap along `l` exactly when `liminf_{t → l} ψ (s * t) / ψ t > 1` for some
-`s > 1`. -/
+/-- For {lean}`ψ` positive and concave on $`(0, \infty)` and a nontrivial filter {lean}`l` of
+positive arguments, {lean}`ψ` has a lower dilation gap along {lean}`l` exactly when
+$`\liminf_{t \to l}(\psi, s \cdot t) / \psi(t) > 1` for some $`s > 1`. -/
 theorem hasLowerDilationGap_iff_exists_one_lt_liminf (hψ : ConcaveOn ℝ (Ioi 0) ψ)
     (hψ₀ : ∀ t, 0 < t → 0 < ψ t) (hl : ∀ᶠ t in l, 0 < t) [l.NeBot] :
     HasLowerDilationGap ψ l ↔ ∃ s > 1, 1 < liminf (fun t ↦ ψ (s * t) / ψ t) l := by
@@ -167,8 +176,8 @@ theorem hasLowerDilationGap_iff_exists_one_lt_liminf (hψ : ConcaveOn ℝ (Ioi 0
       ⟨s, hs, c, hc, ((eventually_lt_of_lt_liminf hcl hbdd).and hl).mono fun t ⟨ht, ht₀⟩ ↦ ?_⟩
     exact ((lt_div_iff₀ (hψ₀ t ht₀)).1 ht).le
 
-/-- For `ψ` concave and nonnegative on `(0, ∞)`, a uniform lower gap is a gap at zero together
-with a gap at infinity. -/
+/-- For {lean}`ψ` concave and nonnegative on $`(0, \infty)`, a uniform lower gap is a gap at zero
+together with a gap at infinity. -/
 theorem hasLowerDilationGap_principal_Ioi_iff (hψ : ConcaveOn ℝ (Ioi 0) ψ)
     (hψ₀ : ∀ t, 0 < t → 0 ≤ ψ t) :
     HasLowerDilationGap ψ (𝓟 (Ioi 0)) ↔
@@ -211,8 +220,8 @@ theorem hasLowerDilationGap_principal_Ioi_iff (hψ : ConcaveOn ℝ (Ioi 0) ψ)
     linarith
   linarith
 
-/-- Iterating a dilation gap: if `c * ψ u ≤ ψ (s * u)` for all `u > 0`, then
-`ψ (t / s ^ k) ≤ c⁻¹ ^ k * ψ t`. -/
+/-- Iterating a dilation gap: if $`c \cdot \psi(u) \le \psi(s \cdot u)` for all $`u > 0`, then
+{lean}`ψ (t / s ^ k) ≤ c⁻¹ ^ k * ψ t`. -/
 private theorem apply_div_pow_le {s c t : ℝ} (hs : 0 < s) (hc : 0 < c)
     (h : ∀ u, 0 < u → c * ψ u ≤ ψ (s * u)) (ht : 0 < t) (k : ℕ) :
     ψ (t / s ^ k) ≤ c⁻¹ ^ k * ψ t := by
@@ -224,9 +233,9 @@ private theorem apply_div_pow_le {s c t : ℝ} (hs : 0 < s) (hc : 0 < c)
     rw [pow_succ c⁻¹ k, mul_comm (c⁻¹ ^ k), mul_assoc, le_inv_mul_iff₀ hc]
     exact hk.trans ih
 
-/-- **The gauge integral under a uniform lower gap.** If `ψ` is nondecreasing and nonnegative on
-`(0, ∞)` and `c * ψ t ≤ ψ (s * t)` for all `t > 0`, with `s > 1` and `c > 1`, then
-`∫_{(0, t]} ψ u / u du ≤ (s - 1) * c / (c - 1) * ψ t`. -/
+/-- *The gauge integral under a uniform lower gap.* If {lean}`ψ` is nondecreasing and nonnegative on
+$`(0, \infty)` and {lean}`c * ψ t ≤ ψ (s * t)` for all $`t > 0`, with $`s > 1` and $`c > 1`, then
+$`\int_{(0, t]} \psi(u) / u \, du \le (s - 1) \cdot c / (c - 1) \cdot \psi(t)`. -/
 theorem setLIntegral_Ioc_ofReal_div_le (hmono : MonotoneOn ψ (Ioi 0))
     (hψ₀ : ∀ t, 0 < t → 0 ≤ ψ t) {s c : ℝ} (hs : 1 < s) (hc : 1 < c)
     (h : ∀ t, 0 < t → c * ψ t ≤ ψ (s * t)) (t : ℝ) :
@@ -279,8 +288,8 @@ theorem setLIntegral_Ioc_ofReal_div_le (hmono : MonotoneOn ψ (Ioi 0))
         have : c - 1 ≠ 0 := by linarith
         field_simp
 
-/-- Lower bound for the gauge integral over `(t / 2 ^ n, t]`: it is at least `n / 2` times
-`ψ (t / 2 ^ n)`. -/
+/-- Lower bound for the gauge integral over $`(t / 2^n, t]`: it is at least $`n / 2` times
+{lean}`ψ (t / 2 ^ n)`. -/
 private theorem ofReal_mul_apply_div_two_pow_le (hmono : MonotoneOn ψ (Ioi 0))
     (hψ₀ : ∀ t, 0 < t → 0 ≤ ψ t) {t : ℝ} (ht : 0 < t) (n : ℕ) :
     ENNReal.ofReal (n / 2 * ψ (t / 2 ^ n)) ≤
@@ -323,8 +332,9 @@ private theorem ofReal_mul_apply_div_two_pow_le (hmono : MonotoneOn ψ (Ioi 0))
           ring
       _ ≤ _ := add_le_add hfirst hsecond
 
-/-- **Converse of the gauge-integral bound.** If `ψ` is nondecreasing and nonnegative on `(0, ∞)`
-and `∫_{(0, t]} ψ u / u du ≤ C * ψ t` for all `t > 0`, then `ψ` has a uniform lower gap. -/
+/-- *Converse of the gauge-integral bound.* If {lean}`ψ` is nondecreasing and nonnegative on
+$`(0, \infty)` and $`\int_{(0, t]} \psi(u) / u \, du \le C \cdot \psi(t)` for all $`t > 0`, then
+{lean}`ψ` has a uniform lower gap. -/
 theorem hasLowerDilationGap_of_setLIntegral_le (hmono : MonotoneOn ψ (Ioi 0))
     (hψ₀ : ∀ t, 0 < t → 0 ≤ ψ t) {C : ℝ}
     (h : ∀ t, 0 < t → ∫⁻ u in Ioc 0 t, ENNReal.ofReal (ψ u / u) ≤ ENNReal.ofReal (C * ψ t)) :
@@ -357,8 +367,8 @@ theorem hasLowerDilationGap_of_setLIntegral_le (hmono : MonotoneOn ψ (Ioi 0))
   have : C' * (2 * ψ u) ≤ C' * ψ t := by nlinarith
   exact le_of_mul_le_mul_left this hC'
 
-/-- For `ψ` nondecreasing and nonnegative on `(0, ∞)`, a uniform lower gap holds exactly when
-`∫_{(0, t]} ψ u / u du` is bounded by a fixed multiple of `ψ t` for all `t > 0`. -/
+/-- For {lean}`ψ` nondecreasing and nonnegative on $`(0, \infty)`, a uniform lower gap holds exactly
+when $`\int_{(0, t]} \psi u / u du` is bounded by a fixed multiple of $`\psi t` for all $`t > 0`. -/
 theorem hasLowerDilationGap_principal_Ioi_iff_exists_setLIntegral_le
     (hmono : MonotoneOn ψ (Ioi 0)) (hψ₀ : ∀ t, 0 < t → 0 ≤ ψ t) :
     HasLowerDilationGap ψ (𝓟 (Ioi 0)) ↔ ∃ C : ℝ, ∀ t, 0 < t →
@@ -367,9 +377,9 @@ theorem hasLowerDilationGap_principal_Ioi_iff_exists_setLIntegral_le
   obtain ⟨s, hs, c, hc, h⟩ := hasLowerDilationGap_principal_iff.1 h
   exact ⟨(s - 1) * c / (c - 1), fun t _ ↦ setLIntegral_Ioc_ofReal_div_le hmono hψ₀ hs hc h t⟩
 
-/-- Under a uniform lower gap, a nondecreasing nonnegative `ψ` satisfies the power-type bound
-`ψ (r * t) ≤ C * r ^ α * ψ t` for all `0 < r ≤ 1` and `t > 0`, for some `C > 0` and
-`0 < α < 1`. -/
+/-- Under a uniform lower gap, a nondecreasing nonnegative {lean}`ψ` satisfies the power-type bound
+$`\psi(r \cdot t) \le C \cdot r^{\alpha} \cdot \psi(t)` for all $`0 < r \le 1` and $`t > 0`, for
+some $`C > 0` and $`0 < \alpha < 1`. -/
 theorem HasLowerDilationGap.exists_apply_mul_le_mul_rpow (h : HasLowerDilationGap ψ (𝓟 (Ioi 0)))
     (hmono : MonotoneOn ψ (Ioi 0)) (hψ₀ : ∀ t, 0 < t → 0 ≤ ψ t) :
     ∃ C > 0, ∃ α ∈ Ioo (0 : ℝ) 1,
@@ -415,8 +425,9 @@ theorem HasLowerDilationGap.exists_apply_mul_le_mul_rpow (h : HasLowerDilationGa
         gcongr
         exact hψ₀ t ht
 
-/-- A nonnegative `ψ` with a power-type bound `ψ (r * t) ≤ C * r ^ α * ψ t` for all `0 < r ≤ 1`
-and `t > 0`, with `α > 0`, has a uniform lower gap. -/
+/-- A nonnegative {lean}`ψ` with a power-type bound
+$`\psi(r \cdot t) \le C \cdot r^{\alpha} \cdot \psi(t)` for all $`0 < r \le 1` and $`t > 0`, with
+$`\alpha > 0`, has a uniform lower gap. -/
 theorem hasLowerDilationGap_of_apply_mul_le_mul_rpow (hψ₀ : ∀ t, 0 < t → 0 ≤ ψ t) {C α : ℝ}
     (hα : 0 < α) (h : ∀ r ∈ Ioc (0 : ℝ) 1, ∀ t, 0 < t → ψ (r * t) ≤ C * r ^ α * ψ t) :
     HasLowerDilationGap ψ (𝓟 (Ioi 0)) := by
@@ -447,9 +458,9 @@ theorem hasLowerDilationGap_of_apply_mul_le_mul_rpow (hψ₀ : ∀ t, 0 < t → 
   rw [← mul_assoc, mul_inv_cancel₀ hr.ne', one_mul] at hle
   nlinarith
 
-/-- For `ψ` nondecreasing and nonnegative on `(0, ∞)`, a uniform lower gap holds exactly when
-`ψ (r * t) ≤ C * r ^ α * ψ t` for all `0 < r ≤ 1` and `t > 0`, for some `C > 0` and
-`0 < α < 1`. -/
+/-- For {lean}`ψ` nondecreasing and nonnegative on $`(0, \infty)`, a uniform lower gap holds exactly
+when $`\psi(r \cdot t) \le C \cdot r^{\alpha} \cdot \psi(t)` for all $`0 < r \le 1` and $`t > 0`,
+for some $`C > 0` and $`0 < \alpha < 1`. -/
 theorem hasLowerDilationGap_principal_Ioi_iff_exists_rpow (hmono : MonotoneOn ψ (Ioi 0))
     (hψ₀ : ∀ t, 0 < t → 0 ≤ ψ t) :
     HasLowerDilationGap ψ (𝓟 (Ioi 0)) ↔ ∃ C > 0, ∃ α ∈ Ioo (0 : ℝ) 1,
@@ -457,7 +468,7 @@ theorem hasLowerDilationGap_principal_Ioi_iff_exists_rpow (hmono : MonotoneOn ψ
   ⟨fun h ↦ h.exists_apply_mul_le_mul_rpow hmono hψ₀,
     fun ⟨_, _, _, ⟨hα, _⟩, h⟩ ↦ hasLowerDilationGap_of_apply_mul_le_mul_rpow hψ₀ hα h⟩
 
-/-- A power function `t ↦ t ^ α` with `α > 0` has a uniform lower gap. -/
+/-- A power function $`t \mapsto t^{\alpha}` with $`\alpha > 0` has a uniform lower gap. -/
 theorem hasLowerDilationGap_rpow {α : ℝ} (hα : 0 < α) :
     HasLowerDilationGap (fun t ↦ t ^ α) (𝓟 (Ioi 0)) :=
   hasLowerDilationGap_principal_iff.2 ⟨2, one_lt_two, 2 ^ α, Real.one_lt_rpow one_lt_two hα,

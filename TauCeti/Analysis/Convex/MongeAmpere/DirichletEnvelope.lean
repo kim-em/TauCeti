@@ -9,21 +9,23 @@ public import TauCeti.Analysis.Convex.MongeAmpere.Basic
 import TauCeti.Analysis.Convex.MongeAmpere.Section
 import TauCeti.Analysis.Convex.StrictConvexSpace
 
+set_option doc.verso true
+
 /-!
 # The zero-boundary Monge–Ampère subsolution envelope
 
-For a reference Haar measure `μ` and arbitrary data measure `ν`, the supremum of convex
-subsolutions with nonpositive boundary values is the Perron candidate for the Monge–Ampère
-Dirichlet problem with datum `ν` and zero boundary values. On a bounded open convex domain,
-a shifted unit quadratic makes the class nonempty whenever `ν ≤ μ.restrict Ω`, in any dimension.
-In positive dimension, comparison bounds every subsolution by zero; when the class is
-nonempty, its pointwise supremum on the closure is finite and convex, and is continuous
-in the open domain.
-If the class is empty, the real supremum convention gives the zero function, so the same
-nonpositivity, convexity and continuity conclusions still hold. The unit-density case is
-`ν = μ.restrict Ω`. Boundary attainment and the measure identity are not asserted here.
+For a reference Haar measure $`\mu` and arbitrary data measure $`\nu`, the supremum of convex
+subsolutions with nonpositive boundary values is the Perron candidate for the Monge–Ampère Dirichlet
+problem with datum $`\nu` and zero boundary values. On a bounded open convex domain, a shifted unit
+quadratic makes the class nonempty whenever $`\nu \le \mu|_{\Omega}`, in any dimension. In positive
+dimension, comparison bounds every subsolution by zero; when the class is nonempty, its pointwise
+supremum on the closure is finite and convex, and is continuous in the open domain. If the class is
+empty, the real supremum convention gives the zero function, so the same nonpositivity, convexity
+and continuity conclusions still hold. The unit-density case is $`\nu = \mu|_{\Omega}`. Boundary
+attainment and the measure identity are not asserted here.
 
-The construction is adapted from the [KLS formalization](https://github.com/human-ai-mathematics/kls-lean/blob/e60bc39b18ef691263c66e2dba8d64726f18060d/formalization/FunctionalInequalities/Analysis/Convex/Dirichlet/Envelope.lean).
+The construction is adapted from the [KLS
+formalization](https://github.com/human-ai-mathematics/kls-lean/blob/e60bc39b18ef691263c66e2dba8d64726f18060d/formalization/FunctionalInequalities/Analysis/Convex/Dirichlet/Envelope.lean).
 -/
 
 public section
@@ -39,13 +41,13 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E] (μ ν : Measure E)
 
 /-- Convex potentials continuous on the closed domain, with nonpositive boundary values and
-Aleksandrov measure at least the data measure `ν`. -/
+Aleksandrov measure at least the data measure {lean}`ν`. -/
 def dirichletSubsolutions (Ω : Set E) [DecidablePred (· ∈ Ω)] : Set (E → ℝ) :=
   {w | ConvexOn ℝ (closure Ω) w ∧ ContinuousOn w (closure Ω) ∧
     (∀ z ∈ frontier Ω, w z ≤ 0) ∧
     ν ≤ mongeAmpereMeasure μ (fun x => if x ∈ Ω then (w x : EReal) else ⊤)}
 
-/-- The pointwise supremum of the subsolution class for datum `ν` and zero boundary values.
+/-- The pointwise supremum of the subsolution class for datum {lean}`ν` and zero boundary values.
 It is the zero function if the class is empty, by the real supremum convention. -/
 def dirichletSubsolutionEnvelope (Ω : Set E) [DecidablePred (· ∈ Ω)] : E → ℝ :=
   fun x => sSup ((fun w => w x) '' dirichletSubsolutions μ ν Ω)
@@ -102,7 +104,7 @@ theorem exists_quadratic_mem_dirichletSubsolutions (hΩ : IsOpen Ω) (hΩc : Con
       one_pow, ENNReal.ofReal_one, one_smul]
     exact hν
 
-/-- The shifted unit quadratic supplies a subsolution for any datum at most `μ.restrict Ω`,
+/-- The shifted unit quadratic supplies a subsolution for any datum at most {lean}`μ.restrict Ω`,
 on a bounded open convex set, in every dimension. -/
 theorem dirichletSubsolutions_nonempty_of_le_restrict (hΩ : IsOpen Ω) (hΩc : Convex ℝ Ω)
     (hb : Bornology.IsBounded Ω) (hν : ν ≤ μ.restrict Ω) :
@@ -138,8 +140,8 @@ theorem le_dirichletSubsolutionEnvelope (hΩ : IsOpen Ω) (hΩc : Convex ℝ Ω)
   rw [dirichletSubsolutionEnvelope_apply]
   exact le_csSup (bddAbove_image_dirichletSubsolutions μ ν hΩ hΩc hb hx) ⟨w, hw, rfl⟩
 
-/-- At a point of the closure, the envelope of a nonempty class is at most `c` exactly when
-every subsolution's value is at most `c`. -/
+/-- At a point of the closure, the envelope of a nonempty class is at most {lean}`c` exactly when
+every subsolution's value is at most {lean}`c`. -/
 theorem dirichletSubsolutionEnvelope_le_iff (hΩ : IsOpen Ω) (hΩc : Convex ℝ Ω)
     (hb : Bornology.IsBounded Ω) (hne : (dirichletSubsolutions μ ν Ω).Nonempty)
     {x : E} (hx : x ∈ closure Ω) {c : ℝ} :

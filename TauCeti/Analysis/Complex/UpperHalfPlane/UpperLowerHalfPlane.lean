@@ -11,41 +11,54 @@ public import TauCeti.Analysis.Complex.UpperHalfPlane.MoebiusAction
 public import TauCeti.Analysis.SpecialFunctions.Trigonometric.MatrixFinTwo.Basic
 import Mathlib.Analysis.Complex.UpperHalfPlane.ProperAction
 import Mathlib.Analysis.SpecialFunctions.Complex.Arg
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Möbius action of `GL(2, ℝ)` on `ℍ^± = ℂ ∖ ℝ`
+# The Möbius action of $`\operatorname{GL}(2, \mathbb{R})` on
+$`\mathbb{H}^{\pm} = \mathbb{C} \setminus \mathbb{R}`
 
-Mathlib's action `UpperHalfPlane.glAction` of `GL(2, ℝ)` on the upper half-plane `ℍ` lets a
-matrix of negative determinant act by a Möbius transformation followed by complex conjugation.
-This file sets up the raw Möbius action `z ↦ (a z + b) / (c z + d)` on the union of the upper
-and lower half-planes, `ℍ^± = ℂ ∖ ℝ`, and relates the two: folding the lower half-plane onto
-the upper one by conjugation is equivariant from the raw action to `glAction`, and for positive
-determinant the raw and folded formulas agree on `ℍ`.
+Mathlib's action {name}`UpperHalfPlane.glAction` of $`\operatorname{GL}(2, \mathbb{R})` on the upper
+half-plane $`\mathbb{H}` lets a matrix of negative determinant act by a Möbius transformation
+followed by complex conjugation. This file sets up the raw Möbius action
+$`z \mapsto (a z + b) / (c z + d)` on the union of the upper and lower half-planes,
+$`\mathbb{H}^{\pm} = \mathbb{C} \setminus \mathbb{R}`, and relates the two: folding the lower
+half-plane onto the upper one by conjugation is equivariant from the raw action to
+{name (full := UpperHalfPlane.glAction)}`glAction`, and for positive determinant the raw and folded
+formulas agree on $`\mathbb{H}`.
 
-The raw action is transitive. The stabilizer of `i` consists of the matrices `!![a, b; -b, a]`,
-equivalently of the nonzero real multiples of the rotations `!![cos θ, sin θ; -sin θ, cos θ]`,
-that is the group `ℝ^× SO(2)`. The map `x + i y ↦ !![y, x; 0, 1]` is a continuous section of
-`g ↦ g • i`, so the orbit map at `i` induces a `GL(2, ℝ)`-equivariant homeomorphism
-`GL(2, ℝ) ⧸ ℝ^× SO(2) ≃ₜ ℍ^±`. On the upper half-plane the section has positive determinant,
-so `GL(2, ℝ)^+` acts transitively on `ℍ` with stabilizer `ℝ^× SO(2) ∩ GL(2, ℝ)^+` at `i`.
+The raw action is transitive. The stabilizer of $`i` consists of the matrices
+{forward_lean}`!![a, b; -b, a]`, equivalently of the nonzero real multiples of the rotations
+$`\begin{pmatrix} \cos\theta & \sin\theta \\ -\sin\theta & \cos\theta \end{pmatrix}`, that is the
+group $`\mathbb{R}^{\times} \operatorname{SO}(2)`. The map
+$`x + i y \mapsto \begin{pmatrix} y & x \\ 0 & 1 \end{pmatrix}` is a continuous section of
+$`g \mapsto g \cdot i`, so the orbit map at $`i` induces a
+$`\operatorname{GL}(2, \mathbb{R})`-equivariant homeomorphism
+$`\operatorname{GL}(2, \mathbb{R}) / \mathbb{R}^{\times} \operatorname{SO}(2) \simeq_{t} \mathbb{H}^{\pm}`.
+On the upper half-plane the section has positive determinant, so
+$`\operatorname{GL}(2, \mathbb{R})^{+}` acts transitively on $`\mathbb{H}` with stabilizer
+$`\mathbb{R}^{\times} \operatorname{SO}(2) \cap \operatorname{GL}(2, \mathbb{R})^{+}` at $`i`.
 
 ## Main declarations
 
-* `TauCeti.UpperLowerHalfPlane`: the space `ℍ^± = ℂ ∖ ℝ`, with the raw Möbius action
-  `TauCeti.UpperLowerHalfPlane.instMulAction`.
-* `TauCeti.UpperLowerHalfPlane.fold` and `TauCeti.UpperLowerHalfPlane.fold_smul`: folding onto
-  `ℍ` intertwines the raw action with `UpperHalfPlane.glAction`.
-* `TauCeti.UpperLowerHalfPlane.ofUpperHalfPlane_smul_of_det_pos`: for positive determinant the
-  raw action restricts to `glAction` on `ℍ`.
-* `TauCeti.UpperLowerHalfPlane.smul_I_eq_I_iff` and
-  `TauCeti.UpperLowerHalfPlane.smul_I_eq_I_iff_exists_rotation`: the stabilizer of `i` is
-  `ℝ^× SO(2)`.
-* `TauCeti.UpperLowerHalfPlane.sectionGL`: the continuous section `x + i y ↦ !![y, x; 0, 1]`.
-* `TauCeti.UpperLowerHalfPlane.quotientStabilizerHomeomorph`: the equivariant homeomorphism
-  `GL(2, ℝ) ⧸ stabilizer i ≃ₜ ℍ^±`.
-* `TauCeti.UpperLowerHalfPlane.exists_det_pos_smul_I_eq` and
-  `TauCeti.UpperLowerHalfPlane.gl_smul_I_eq_I_iff_smul_I_eq_I_of_det_pos`: transitivity of
-  `GL(2, ℝ)^+` on `ℍ` and its stabilizer of `i`.
+* {forward}`TauCeti.UpperLowerHalfPlane`: the space
+  $`\mathbb{H}^{\pm} = \mathbb{C} \setminus \mathbb{R}`, with the raw Möbius action
+  {forward}`TauCeti.UpperLowerHalfPlane.instMulAction`.
+* {forward}`TauCeti.UpperLowerHalfPlane.fold` and {forward}`TauCeti.UpperLowerHalfPlane.fold_smul`:
+  folding onto $`\mathbb{H}` intertwines the raw action with {name}`UpperHalfPlane.glAction`.
+* {forward}`TauCeti.UpperLowerHalfPlane.ofUpperHalfPlane_smul_of_det_pos`: for positive determinant
+  the raw action restricts to {name (full := UpperHalfPlane.glAction)}`glAction` on $`\mathbb{H}`.
+* {forward}`TauCeti.UpperLowerHalfPlane.smul_I_eq_I_iff` and
+  {forward}`TauCeti.UpperLowerHalfPlane.smul_I_eq_I_iff_exists_rotation`: the stabilizer of $`i` is
+  $`\mathbb{R}^{\times} \operatorname{SO}(2)`.
+* {forward}`TauCeti.UpperLowerHalfPlane.sectionGL`: the continuous section
+  $`x + i y \mapsto \begin{pmatrix} y & x \\ 0 & 1 \end{pmatrix}`.
+* {forward}`TauCeti.UpperLowerHalfPlane.quotientStabilizerHomeomorph`: the equivariant homeomorphism
+  $`\operatorname{GL}(2, \mathbb{R}) / \operatorname{stabilizer}(i) \simeq_{t} \mathbb{H}^{\pm}`.
+* {forward}`TauCeti.UpperLowerHalfPlane.exists_det_pos_smul_I_eq` and
+  {forward}`TauCeti.UpperLowerHalfPlane.gl_smul_I_eq_I_iff_smul_I_eq_I_of_det_pos`: transitivity of
+  $`\operatorname{GL}(2, \mathbb{R})^{+}` on $`\mathbb{H}` and its stabilizer of $`i`.
 -/
 
 public section
@@ -56,18 +69,19 @@ open UpperHalfPlane Matrix ComplexConjugate
 
 namespace TauCeti
 
-/-- The union `ℍ^± = ℂ ∖ ℝ` of the upper and lower half-planes, with the subspace topology. -/
+/-- The union $`\mathbb{H}^{\pm} = \mathbb{C} \setminus \mathbb{R}` of the upper and lower
+half-planes, with the subspace topology. -/
 @[expose] def UpperLowerHalfPlane : Type := {z : ℂ // z.im ≠ 0}
 deriving TopologicalSpace
 
 namespace UpperLowerHalfPlane
 
-/-- The complex number underlying a point of `ℍ^±`. -/
+/-- The complex number underlying a point of $`\mathbb{H}^{\pm}`. -/
 @[coe, expose] def coe (z : UpperLowerHalfPlane) : ℂ := z.val
 
 instance instCoeOut : CoeOut UpperLowerHalfPlane ℂ := ⟨coe⟩
 
-/-- The point of `ℍ^±` given by a complex number with nonzero imaginary part. -/
+/-- The point of $`\mathbb{H}^{\pm}` given by a complex number with nonzero imaginary part. -/
 @[expose] def mk (z : ℂ) (hz : z.im ≠ 0) : UpperLowerHalfPlane := ⟨z, hz⟩
 
 @[simp]
@@ -84,16 +98,17 @@ theorem isEmbedding_coe : Topology.IsEmbedding ((↑) : UpperLowerHalfPlane → 
 @[fun_prop]
 theorem continuous_coe : Continuous ((↑) : UpperLowerHalfPlane → ℂ) := continuous_subtypeVal
 
-/-- The raw Möbius transformation `z ↦ (a z + b) / (c z + d)` of `ℍ^±` by `g ∈ GL(2, ℝ)`.
-Unlike `UpperHalfPlane.glAction`, a matrix of negative determinant exchanges the two
-half-planes. -/
+/-- The raw Möbius transformation $`z \mapsto (a z + b) / (c z + d)` of $`\mathbb{H}^{\pm}` by
+$`g \in \operatorname{GL}(2, \mathbb{R})`. Unlike {name}`UpperHalfPlane.glAction`, a matrix of
+negative determinant exchanges the two half-planes. -/
 instance instSMul : SMul (GL (Fin 2) ℝ) UpperLowerHalfPlane where
   smul g z := mk (num g z / denom g z) (moebius_im_ne_zero g z.im_ne_zero)
 
 theorem coe_smul (g : GL (Fin 2) ℝ) (z : UpperLowerHalfPlane) :
     ((g • z : UpperLowerHalfPlane) : ℂ) = num g z / denom g z := rfl
 
-/-- The raw Möbius action `z ↦ (a z + b) / (c z + d)` of `GL(2, ℝ)` on `ℍ^±`. -/
+/-- The raw Möbius action $`z \mapsto (a z + b) / (c z + d)` of $`\operatorname{GL}(2, \mathbb{R})`
+on $`\mathbb{H}^{\pm}`. -/
 instance instMulAction : MulAction (GL (Fin 2) ℝ) UpperLowerHalfPlane where
   one_smul z := ext (by simp [coe_smul, num, denom])
   mul_smul g h z := ext (by rw [coe_smul, coe_smul, coe_smul, moebius_mul g h z.im_ne_zero])
@@ -103,17 +118,20 @@ theorem im_smul (g : GL (Fin 2) ℝ) (z : UpperLowerHalfPlane) :
       g.det.val * (z : ℂ).im / Complex.normSq (denom g z) :=
   moebius_im g z
 
-/-- A raw Möbius image lies in the upper half-plane exactly when `det g * Im z > 0`. -/
+/-- A raw Möbius image lies in the upper half-plane exactly when
+$`\det g \cdot \operatorname{Im} z > 0`. -/
 theorem im_smul_pos_iff (g : GL (Fin 2) ℝ) (z : UpperLowerHalfPlane) :
     0 < ((g • z : UpperLowerHalfPlane) : ℂ).im ↔ 0 < g.det.val * (z : ℂ).im := by
   rw [im_smul, div_pos_iff_of_pos_right (normSq_denom_pos g z.im_ne_zero)]
 
-/-- A raw Möbius image lies in the lower half-plane exactly when `det g * Im z < 0`. -/
+/-- A raw Möbius image lies in the lower half-plane exactly when
+$`\det g \cdot \operatorname{Im} z < 0`. -/
 theorem im_smul_neg_iff (g : GL (Fin 2) ℝ) (z : UpperLowerHalfPlane) :
     ((g • z : UpperLowerHalfPlane) : ℂ).im < 0 ↔ g.det.val * (z : ℂ).im < 0 := by
   rw [im_smul, div_lt_iff₀ (normSq_denom_pos g z.im_ne_zero), zero_mul]
 
-/-- The raw action of `GL(2, ℝ)` on `ℍ^±` is jointly continuous. -/
+/-- The raw action of $`\operatorname{GL}(2, \mathbb{R})` on $`\mathbb{H}^{\pm}` is jointly
+continuous. -/
 instance instContinuousSMul : ContinuousSMul (GL (Fin 2) ℝ) UpperLowerHalfPlane where
   continuous_smul := by
     refine isEmbedding_coe.continuous_iff.2 ?_
@@ -122,12 +140,12 @@ instance instContinuousSMul : ContinuousSMul (GL (Fin 2) ℝ) UpperLowerHalfPlan
       (denom_continuous.comp (continuous_fst.prodMk (continuous_coe.comp continuous_snd)))
       fun p ↦ denom_ne_zero_of_im p.1 p.2.im_ne_zero)
 
-/-- The orbit map `g ↦ g • z` of the raw action is continuous. -/
+/-- The orbit map $`g \mapsto g \cdot z` of the raw action is continuous. -/
 theorem continuous_smul_left (z : UpperLowerHalfPlane) :
     Continuous fun g : GL (Fin 2) ℝ ↦ g • z :=
   continuous_id.smul continuous_const
 
-/-- The point of `ℍ^±` given by a point of the upper half-plane. -/
+/-- The point of $`\mathbb{H}^{\pm}` given by a point of the upper half-plane. -/
 def ofUpperHalfPlane (τ : ℍ) : UpperLowerHalfPlane := mk τ τ.im_ne_zero
 
 @[simp]
@@ -137,13 +155,14 @@ theorem coe_ofUpperHalfPlane (τ : ℍ) : ((ofUpperHalfPlane τ : UpperLowerHalf
 theorem ofUpperHalfPlane_injective : Function.Injective ofUpperHalfPlane :=
   fun _ _ h ↦ UpperHalfPlane.ext (congrArg coe h)
 
-/-- For positive determinant the raw action agrees with `UpperHalfPlane.glAction` on `ℍ`. -/
+/-- For positive determinant the raw action agrees with {name}`UpperHalfPlane.glAction` on
+$`\mathbb{H}`. -/
 theorem ofUpperHalfPlane_smul_of_det_pos {g : GL (Fin 2) ℝ} (hg : 0 < g.det.val) (τ : ℍ) :
     ofUpperHalfPlane (g • τ) = g • ofUpperHalfPlane τ :=
   ext (coe_smul_of_det_pos hg τ)
 
-/-- Folding `ℍ^±` onto the upper half-plane: the identity on `ℍ`, complex conjugation on the
-lower half-plane. -/
+/-- Folding $`\mathbb{H}^{\pm}` onto the upper half-plane: the identity on $`\mathbb{H}`, complex
+conjugation on the lower half-plane. -/
 def fold (z : UpperLowerHalfPlane) : ℍ :=
   if h : 0 < (z : ℂ).im then ⟨z, h⟩
   else ⟨conj (z : ℂ), by simpa using lt_of_le_of_ne (not_lt.1 h) z.im_ne_zero⟩
@@ -160,8 +179,8 @@ theorem coe_fold_of_im_neg {z : UpperLowerHalfPlane} (hz : (z : ℂ).im < 0) :
 theorem fold_ofUpperHalfPlane (τ : ℍ) : fold (ofUpperHalfPlane τ) = τ :=
   UpperHalfPlane.ext (coe_fold_of_im_pos τ.im_pos)
 
-/-- Folding is equivariant from the raw Möbius action on `ℍ^±` to Mathlib's
-`UpperHalfPlane.glAction` on `ℍ`. -/
+/-- Folding is equivariant from the raw Möbius action on $`\mathbb{H}^{\pm}` to Mathlib's
+{name}`UpperHalfPlane.glAction` on $`\mathbb{H}`. -/
 theorem fold_smul (g : GL (Fin 2) ℝ) (z : UpperLowerHalfPlane) : fold (g • z) = g • fold z := by
   apply UpperHalfPlane.ext
   rw [UpperHalfPlane.coe_smul]
@@ -179,7 +198,7 @@ theorem fold_smul (g : GL (Fin 2) ℝ) (z : UpperLowerHalfPlane) : fold (g • z
   · rw [coe_fold_of_im_pos ((im_smul_pos_iff g z).2 (mul_pos hdet hz)), coe_fold_of_im_pos hz,
       σ_apply_of_det_pos hdet, coe_smul]
 
-/-- The point `i` of `ℍ^±`. -/
+/-- The point $`i` of $`\mathbb{H}^{\pm}`. -/
 def I : UpperLowerHalfPlane := ofUpperHalfPlane UpperHalfPlane.I
 
 @[simp]
@@ -188,15 +207,16 @@ theorem coe_I : ((I : UpperLowerHalfPlane) : ℂ) = Complex.I := (rfl)
 @[simp]
 theorem fold_I : fold I = UpperHalfPlane.I := fold_ofUpperHalfPlane _
 
-/-- An element of `GL(2, ℝ)` fixes `i` in the raw action exactly when it has the form
-`!![a, b; -b, a]`. -/
+/-- An element of $`\operatorname{GL}(2, \mathbb{R})` fixes $`i` in the raw action exactly when it
+has the form {forward_lean}`!![a, b; -b, a]`. -/
 theorem smul_I_eq_I_iff (g : GL (Fin 2) ℝ) : g • I = I ↔ g 0 0 = g 1 1 ∧ g 0 1 = -g 1 0 := by
   have hd := denom_ne_zero_of_im g (z := Complex.I) (by simp)
   rw [UpperLowerHalfPlane.ext_iff, coe_smul, coe_I, div_eq_iff hd]
   simp [num, denom, Complex.ext_iff, and_comm]
 
-/-- The stabilizer of `i` in the raw action is `ℝ^× SO(2)`: its elements are the nonzero real
-multiples of the rotations `!![cos θ, sin θ; -sin θ, cos θ]`. -/
+/-- The stabilizer of $`i` in the raw action is $`\mathbb{R}^{\times} \operatorname{SO}(2)`: its
+elements are the nonzero real multiples of the rotations
+$`\begin{pmatrix} \cos\theta & \sin\theta \\ -\sin\theta & \cos\theta \end{pmatrix}`. -/
 theorem smul_I_eq_I_iff_exists_rotation (g : GL (Fin 2) ℝ) :
     g • I = I ↔ ∃ r : ℝ, r ≠ 0 ∧ ∃ θ : ℝ,
       (g : Matrix (Fin 2) (Fin 2) ℝ) = r • (SpecialLinearGroup.rotation θ : Matrix _ _ ℝ) := by
@@ -220,7 +240,7 @@ theorem smul_I_eq_I_iff_exists_rotation (g : GL (Fin 2) ℝ) :
   · rintro ⟨r, -, θ, h⟩
     simp [h, SpecialLinearGroup.coe_rotation]
 
-/-- The matrix `!![y, x; 0, 1]` attached to `z = x + i y` in `ℍ^±`. -/
+/-- The matrix {forward_lean}`!![y, x; 0, 1]` attached to $`z = x + i y` in $`\mathbb{H}^{\pm}`. -/
 def sectionGL (z : UpperLowerHalfPlane) : GL (Fin 2) ℝ where
   val := !![(z : ℂ).im, (z : ℂ).re; 0, 1]
   inv := !![((z : ℂ).im)⁻¹, -(z : ℂ).re * ((z : ℂ).im)⁻¹; 0, 1]
@@ -269,13 +289,15 @@ theorem continuous_sectionGL : Continuous sectionGL := by
     fin_cases i <;> fin_cases j
     exacts [hinv, hre.neg.mul hinv, continuous_const, continuous_const]
 
-/-- The raw action of `GL(2, ℝ)` on `ℍ^±` is transitive. -/
+/-- The raw action of $`\operatorname{GL}(2, \mathbb{R})` on $`\mathbb{H}^{\pm}` is transitive. -/
 instance instIsPretransitive : MulAction.IsPretransitive (GL (Fin 2) ℝ) UpperLowerHalfPlane :=
   .of_orbit fun z ↦ ⟨sectionGL z, sectionGL_smul_I z⟩
 
-/-- `GL(2, ℝ) ⧸ ℝ^× SO(2)` is homeomorphic to `ℍ^±` through `g ↦ g • i`. Here `ℝ^× SO(2)` is
-the stabilizer of `i` (`smul_I_eq_I_iff_exists_rotation`); the inverse is induced by the
-continuous section `sectionGL`. -/
+/-- $`\operatorname{GL}(2, \mathbb{R}) / \mathbb{R}^{\times} \operatorname{SO}(2)` is homeomorphic
+to $`\mathbb{H}^{\pm}` through $`g \mapsto g \cdot i`. Here
+$`\mathbb{R}^{\times} \operatorname{SO}(2)` is the stabilizer of $`i`
+({name}`smul_I_eq_I_iff_exists_rotation`); the inverse is induced by the continuous section
+{name}`sectionGL`. -/
 def quotientStabilizerHomeomorph :
     GL (Fin 2) ℝ ⧸ MulAction.stabilizer (GL (Fin 2) ℝ) I ≃ₜ UpperLowerHalfPlane where
   toFun := MulAction.ofQuotientStabilizer (GL (Fin 2) ℝ) I
@@ -294,7 +316,9 @@ theorem quotientStabilizerHomeomorph_mk (g : GL (Fin 2) ℝ) :
       g • I :=
   (rfl)
 
-/-- The homeomorphism `GL(2, ℝ) ⧸ ℝ^× SO(2) ≃ₜ ℍ^±` is `GL(2, ℝ)`-equivariant. -/
+/-- The homeomorphism
+$`\operatorname{GL}(2, \mathbb{R}) / \mathbb{R}^{\times} \operatorname{SO}(2) \simeq_{t} \mathbb{H}^{\pm}`
+is $`\operatorname{GL}(2, \mathbb{R})`-equivariant. -/
 theorem quotientStabilizerHomeomorph_smul (g : GL (Fin 2) ℝ)
     (q : GL (Fin 2) ℝ ⧸ MulAction.stabilizer (GL (Fin 2) ℝ) I) :
     quotientStabilizerHomeomorph (g • q) = g • quotientStabilizerHomeomorph q :=
@@ -306,8 +330,9 @@ theorem quotientStabilizerHomeomorph_symm_apply (z : UpperLowerHalfPlane) :
       (sectionGL z : GL (Fin 2) ℝ ⧸ MulAction.stabilizer (GL (Fin 2) ℝ) I) :=
   (rfl)
 
-/-- `GL(2, ℝ)^+` acts transitively on the upper half-plane: the section `x + i y ↦
-!![y, x; 0, 1]` has positive determinant on `ℍ`. -/
+/-- $`\operatorname{GL}(2, \mathbb{R})^{+}` acts transitively on the upper half-plane: the section
+$`x + i y \mapsto \begin{pmatrix} y & x \\ 0 & 1 \end{pmatrix}` has positive determinant on
+$`\mathbb{H}`. -/
 theorem exists_det_pos_smul_I_eq (τ : ℍ) :
     ∃ g : GL (Fin 2) ℝ, 0 < g.det.val ∧ g • UpperHalfPlane.I = τ := by
   have hpos : 0 < (sectionGL (ofUpperHalfPlane τ)).det.val := by
@@ -316,8 +341,9 @@ theorem exists_det_pos_smul_I_eq (τ : ℍ) :
   rw [ofUpperHalfPlane_smul_of_det_pos hpos]
   exact sectionGL_smul_I _
 
-/-- The stabilizer of `i` in `GL(2, ℝ)^+` for `UpperHalfPlane.glAction` is the positive
-determinant part of the raw stabilizer `ℝ^× SO(2)`. -/
+/-- The stabilizer of $`i` in $`\operatorname{GL}(2, \mathbb{R})^{+}` for
+{name}`UpperHalfPlane.glAction` is the positive determinant part of the raw stabilizer
+$`\mathbb{R}^{\times} \operatorname{SO}(2)`. -/
 theorem gl_smul_I_eq_I_iff_smul_I_eq_I_of_det_pos {g : GL (Fin 2) ℝ} (hg : 0 < g.det.val) :
     g • UpperHalfPlane.I = UpperHalfPlane.I ↔ g • I = I := by
   rw [I, ← ofUpperHalfPlane_smul_of_det_pos hg]

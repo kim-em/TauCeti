@@ -9,43 +9,47 @@ public import Mathlib.Analysis.Complex.ValueDistribution.Proximity.Basic
 import TauCeti.Analysis.Complex.JensenFormula
 import TauCeti.Analysis.Complex.Poisson.Logarithm
 import TauCeti.MeasureTheory.Integral.PosLog
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The proximity function of a logarithmic derivative
 
-Let `g` be holomorphic and zero-free on a neighbourhood of the closed disc `closedBall 0 R`. This
-file bounds the Nevanlinna proximity function `m(r, g'/g) = proximity (logDeriv g) ⊤ r` on a
-smaller circle `0 < r < R` in terms of `m(R, g)`, uniformly in `g`:
+Let $`g` be holomorphic and zero-free on a neighbourhood of the closed disc
+$`\operatorname{closedBall}(0, R)`. This file bounds the Nevanlinna proximity function
+$`m(r, g'/g) = \operatorname{proximity}(\operatorname{logDeriv}(g)) \top r` on a smaller circle
+$`0 < r < R` in terms of $`m(R, g)`, uniformly in $`g`:
 
-`m(r, g'/g) ≤ log⁺ ((m(R, g) / r) * R / (R - r)) + log 2 + exp (-1)` when `‖g 0‖ = 1`.
+$`m(r, g'/g) \le \log^+ ((m(R, g) / r) \cdot R / (R - r)) + \log 2 + \exp (-1)` when $`\|g 0\| = 1`.
 
-Estimates of this kind (lemmas on the logarithmic derivative) control `m(r, g'/g)` by the
-characteristic of `g` with only a logarithmic loss, and are the analytic input to bounds on the
+Estimates of this kind (lemmas on the logarithmic derivative) control $`m(r, g'/g)` by the
+characteristic of $`g` with only a logarithmic loss, and are the analytic input to bounds on the
 mean growth of covering maps of punctured planes.
 
-The proof starts from the circle-mean bound `AnalyticOnNhd.circleAverage_norm_logDeriv_le`
-(in `TauCeti.Analysis.Complex.Poisson.Logarithm`), obtained by differentiating the Herglotz
-representation of `log g`:
+The proof starts from the circle-mean bound {name}`AnalyticOnNhd.circleAverage_norm_logDeriv_le`
+(in {module}`TauCeti.Analysis.Complex.Poisson.Logarithm`), obtained by differentiating the Herglotz
+representation of $`\log g`:
 
-`circleAverage ‖g'/g‖ c r ≤ 2 R / (R ^ 2 - r ^ 2) * circleAverage |log ‖g‖| c R`.
+$`\operatorname{circleAverage}(\|g'/g\|, c, r) \le \frac{2 R}{R^2 - r^2} \cdot \operatorname{circleAverage}(|\log \|g\||, c, R)`.
 
-When `‖g 0‖ = 1`, the mean of `|log ‖g‖|` over `sphere 0 R` is `2 m(R, g)`
-(`AnalyticOnNhd.circleAverage_abs_log_norm_of_ne_zero`), and the entropy estimate
-`CircleIntegrable.circleAverage_posLog_le_posLog_circleAverage_add` converts the mean of `‖g'/g‖`
-into a bound for the mean of `log⁺ ‖g'/g‖`.
+When $`\|g 0\| = 1`, the mean of $`|\log \|g\||` over $`\operatorname{sphere}(0, R)` is $`2 m(R, g)`
+({name}`AnalyticOnNhd.circleAverage_abs_log_norm_of_ne_zero`), and the entropy estimate
+{name}`CircleIntegrable.circleAverage_posLog_le_posLog_circleAverage_add` converts the mean of
+$`\|g'/g\|` into a bound for the mean of $`\log^+ \|g'/g\|`.
 
 ## Main results
 
-* `AnalyticOnNhd.proximity_logDeriv_top_le`: the zero-free logarithmic derivative estimate
-  `m(r, g'/g) ≤ log⁺ ((m(R, g) / r) * R / (R - r)) + log 2 + exp (-1)` for `‖g 0‖ = 1` and
-  `0 < r < R`.
+* {forward}`AnalyticOnNhd.proximity_logDeriv_top_le`: the zero-free logarithmic derivative estimate
+  $`m(r, g'/g) \le \log^+ ((m(R, g) / r) \cdot R / (R - r)) + \log 2 + \exp (-1)` for $`\|g 0\| = 1`
+  and $`0 < r < R`.
 
 ## References
 
-* F. Calegari, V. Dimitrov and Y. Tang, *The unbounded denominators conjecture*,
-  J. Amer. Math. Soc. **38** (2025), 627–702, Lemma 6.1.7 and its proof (pp. 680–681), where the
+* F. Calegari, V. Dimitrov and Y. Tang, _The unbounded denominators conjecture_,
+  J. Amer. Math. Soc. *38* (2025), 627–702, Lemma 6.1.7 and its proof (pp. 680–681), where the
   bound is stated with a strict inequality.
-* W. K. Hayman, *Meromorphic Functions*, Oxford University Press (1964), §2.3.
+* W. K. Hayman, _Meromorphic Functions_, Oxford University Press (1964), §2.3.
 -/
 
 public section
@@ -56,10 +60,10 @@ namespace AnalyticOnNhd
 
 variable {g : ℂ → ℂ} {r R : ℝ}
 
-/-- **The zero-free logarithmic derivative estimate.** If `g` is analytic and zero-free on a
-neighbourhood of `closedBall 0 R` with `‖g 0‖ = 1` (for instance `g 0 = 1`), then for `0 < r < R`
-the proximity function of `logDeriv g = deriv g / g` satisfies
-`m(r, g'/g) ≤ log⁺ ((m(R, g) / r) * R / (R - r)) + log 2 + exp (-1)`. -/
+/-- *The zero-free logarithmic derivative estimate.* If {lean}`g` is analytic and zero-free on a
+neighbourhood of {lean}`closedBall 0 R` with {lean}`‖g 0‖ = 1` (for instance {lean}`g 0 = 1`), then
+for $`0 < r < R` the proximity function of {lean}`logDeriv g = deriv g / g` satisfies
+$`m(r, g'/g) \le \log^+ ((m(R, g) / r) \cdot R / (R - r)) + \log 2 + \exp (-1)`. -/
 theorem proximity_logDeriv_top_le (hg : AnalyticOnNhd ℂ g (closedBall 0 R))
     (hn : ∀ w ∈ closedBall 0 R, g w ≠ 0) (h0 : ‖g 0‖ = 1) (hr : 0 < r) (hrR : r < R) :
     proximity (logDeriv g) ⊤ r ≤

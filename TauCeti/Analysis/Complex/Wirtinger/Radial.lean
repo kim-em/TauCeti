@@ -8,23 +8,30 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import TauCeti.Analysis.Complex.Wirtinger.Basic
 import TauCeti.Analysis.Calculus.FDeriv.Pow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monomials times radial profiles
 
-For a real profile `C : ℝ → ℝ` with derivative `c` at `‖z‖²`, this file computes the real
-derivative and the conjugate Wirtinger derivative of the radial function `z ↦ C(‖z‖²)` and of the
-product `z ↦ zⁿ C(‖z‖²)`, together with the corresponding operator-norm bounds:
+For a real profile $`C : \mathbb{R} \to \mathbb{R}` with derivative $`c` at $`\|z\|^2`, this file
+computes the real derivative and the conjugate Wirtinger derivative of the radial function
+$`z \mapsto C(\|z\|^2)` and of the product $`z \mapsto z^n C(\|z\|^2)`, together with the
+corresponding operator-norm bounds:
 
-* `TauCeti.hasFDerivAt_ofReal_comp_norm_sq`: the derivative of `z ↦ C(‖z‖²)` is
-  `v ↦ 2 C'(‖z‖²) Re (v conj z)` (`TauCeti.fderiv_ofReal_comp_norm_sq_apply`), of norm at most
-  `2 |C'(‖z‖²)| ‖z‖` (`TauCeti.norm_fderiv_ofReal_comp_norm_sq_le`);
-* `TauCeti.conjWirtingerDeriv_ofReal_comp_norm_sq_apply_one`: `\bar∂ C(‖z‖²) = C'(‖z‖²) z`;
-* `TauCeti.contDiffAt_pow_mul_ofReal_comp_norm_sq`: `z ↦ zⁿ C(‖z‖²)` is as regular as `C`;
-* `TauCeti.norm_fderiv_pow_mul_ofReal_comp_norm_sq_le`: the product rule bound for its
+* {forward}`TauCeti.hasFDerivAt_ofReal_comp_norm_sq`: the derivative of $`z \mapsto C(\|z\|^2)` is
+  $`v \mapsto 2 C'(\|z\|^2) \operatorname{Re}(v \operatorname{conj}(z))`
+  ({forward}`TauCeti.fderiv_ofReal_comp_norm_sq_apply`), of norm at most $`2 |C'(\|z\|^2)| \|z\|`
+  ({forward}`TauCeti.norm_fderiv_ofReal_comp_norm_sq_le`);
+* {forward}`TauCeti.conjWirtingerDeriv_ofReal_comp_norm_sq_apply_one`:
+  $`\bar\partial C(\|z\|^2) = C'(\|z\|^2) z`;
+* {forward}`TauCeti.contDiffAt_pow_mul_ofReal_comp_norm_sq`: $`z \mapsto z^n C(\|z\|^2)` is as
+  regular as $`C`;
+* {forward}`TauCeti.norm_fderiv_pow_mul_ofReal_comp_norm_sq_le`: the product rule bound for its
   derivative;
-* `TauCeti.conjWirtingerDeriv_pow_mul_ofReal_comp_norm_sq_apply_one`:
-  `\bar∂ (zⁿ C(‖z‖²)) = zⁿ C'(‖z‖²) z`, since `zⁿ` is holomorphic.
+* {forward}`TauCeti.conjWirtingerDeriv_pow_mul_ofReal_comp_norm_sq_apply_one`:
+  $`\bar\partial (z^n C(\|z\|^2)) = z^n C'(\|z\|^2) z`, since $`z^n` is holomorphic.
 -/
 
 public section
@@ -35,20 +42,21 @@ namespace TauCeti
 
 variable {C : ℝ → ℝ} {c : ℝ} {z : ℂ}
 
-/-- The derivative of a radial function `z ↦ C(‖z‖²)`. -/
+/-- The derivative of a radial function $`z \mapsto C(\|z\|^2)`. -/
 theorem hasFDerivAt_ofReal_comp_norm_sq (h : HasDerivAt C c (‖z‖ ^ 2)) :
     HasFDerivAt (fun w : ℂ ↦ (C (‖w‖ ^ 2) : ℂ))
       (ofRealCLM ∘L (c • (2 • innerSL ℝ z))) z :=
   ofRealCLM.hasFDerivAt.comp z (h.comp_hasFDerivAt z (hasStrictFDerivAt_norm_sq z).hasFDerivAt)
 
-/-- The derivative of `z ↦ C(‖z‖²)` in direction `v` is `2 C'(‖z‖²) Re (v conj z)`. -/
+/-- The derivative of $`z \mapsto C(\|z\|^2)` in direction {lean}`v` is
+$`2 C'(\|z\|^2) \operatorname{Re}(v \operatorname{conj}(z))`. -/
 theorem fderiv_ofReal_comp_norm_sq_apply (h : HasDerivAt C c (‖z‖ ^ 2)) (v : ℂ) :
     fderiv ℝ (fun w : ℂ ↦ (C (‖w‖ ^ 2) : ℂ)) z v = (2 * c * (v * conj z).re : ℝ) := by
   rw [(hasFDerivAt_ofReal_comp_norm_sq h).fderiv]
   simp [Complex.inner]
   ring
 
-/-- The derivative of `z ↦ C(‖z‖²)` has norm at most `2 |C'(‖z‖²)| ‖z‖`. -/
+/-- The derivative of $`z \mapsto C(\|z\|^2)` has norm at most $`2 |C'(\|z\|^2)| \|z\|`. -/
 theorem norm_fderiv_ofReal_comp_norm_sq_le (h : HasDerivAt C c (‖z‖ ^ 2)) :
     ‖fderiv ℝ (fun w : ℂ ↦ (C (‖w‖ ^ 2) : ℂ)) z‖ ≤ 2 * |c| * ‖z‖ := by
   refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun v ↦ ?_
@@ -57,7 +65,7 @@ theorem norm_fderiv_ofReal_comp_norm_sq_le (h : HasDerivAt C c (‖z‖ ^ 2)) :
         rw [abs_two]; gcongr; exact abs_re_le_norm _
     _ = 2 * |c| * ‖z‖ * ‖v‖ := by rw [norm_mul, Complex.norm_conj]; ring
 
-/-- `\bar∂ C(‖z‖²) = C'(‖z‖²) z`. -/
+/-- $`\bar\partial C(\|z\|^2) = C'(\|z\|^2) z`. -/
 theorem conjWirtingerDeriv_ofReal_comp_norm_sq_apply_one (h : HasDerivAt C c (‖z‖ ^ 2)) :
     conjWirtingerDeriv (fun w : ℂ ↦ (C (‖w‖ ^ 2) : ℂ)) z 1 = c * z := by
   rw [conjWirtingerDeriv_apply, fderiv_ofReal_comp_norm_sq_apply h,
@@ -66,14 +74,14 @@ theorem conjWirtingerDeriv_ofReal_comp_norm_sq_apply_one (h : HasDerivAt C c (�
 
 variable (n : ℕ)
 
-/-- `z ↦ zⁿ C(‖z‖²)` is as regular as `C` at `‖z‖²`. -/
+/-- $`z \mapsto z^n C(\|z\|^2)` is as regular as {lean}`C` at $`\|z\|^2`. -/
 theorem contDiffAt_pow_mul_ofReal_comp_norm_sq {m : WithTop ℕ∞}
     (hC : ContDiffAt ℝ m C (‖z‖ ^ 2)) :
     ContDiffAt ℝ m (fun w : ℂ ↦ w ^ n * (C (‖w‖ ^ 2) : ℂ)) z :=
   (contDiffAt_id.pow n).mul
     (ofRealCLM.contDiff.contDiffAt.comp z (hC.comp z (contDiffAt_id.norm_sq ℝ)))
 
-/-- The product rule bound for the derivative of `z ↦ zⁿ C(‖z‖²)`. -/
+/-- The product rule bound for the derivative of $`z \mapsto z^n C(\|z\|^2)`. -/
 theorem norm_fderiv_pow_mul_ofReal_comp_norm_sq_le (h : HasDerivAt C c (‖z‖ ^ 2)) :
     ‖fderiv ℝ (fun w : ℂ ↦ w ^ n * (C (‖w‖ ^ 2) : ℂ)) z‖ ≤
       ‖z‖ ^ n * (2 * |c| * ‖z‖) + |C (‖z‖ ^ 2)| * (n * ‖z‖ ^ (n - 1)) := by
@@ -85,7 +93,7 @@ theorem norm_fderiv_pow_mul_ofReal_comp_norm_sq_le (h : HasDerivAt C c (‖z‖ 
   · exact norm_fderiv_ofReal_comp_norm_sq_le h
   · exact norm_fderiv_pow_le n z
 
-/-- `\bar∂ (zⁿ C(‖z‖²)) = zⁿ C'(‖z‖²) z`, since `zⁿ` is holomorphic. -/
+/-- $`\bar\partial (z^n C(\|z\|^2)) = z^n C'(\|z\|^2) z`, since $`z^n` is holomorphic. -/
 theorem conjWirtingerDeriv_pow_mul_ofReal_comp_norm_sq_apply_one
     (h : HasDerivAt C c (‖z‖ ^ 2)) :
     conjWirtingerDeriv (fun w : ℂ ↦ w ^ n * (C (‖w‖ ^ 2) : ℂ)) z 1 = z ^ n * (c * z) := by

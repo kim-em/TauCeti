@@ -14,51 +14,55 @@ import Mathlib.Analysis.LocallyConvex.Separation
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.LinearAlgebra.Isomorphisms
 import TauCeti.Analysis.Convex.Caratheodory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convex hulls of compact families of linear functionals
 
-Let `V` be a finite-dimensional real vector space and let `ν : X → V*` be a family of linear
-functionals on `V`, indexed by a topological space `X`, whose evaluations `x ↦ ν x v` are
-continuous on a compact set `s ⊆ X`. This file describes the convex hull of `ν '' s` by its
-support function: a functional `p` lies in `convexHull ℝ (ν '' s)` exactly when in every
-direction `v ∈ V` it is dominated by some member of the family,
+Let $`V` be a finite-dimensional real vector space and let $`\nu : X \to V^*` be a family of linear
+functionals on $`V`, indexed by a topological space $`X`, whose evaluations $`x \mapsto \nu x v` are
+continuous on a compact set $`s \subseteq X`. This file describes the convex hull of $`\nu '' s` by
+its support function: a functional $`p` lies in $`\operatorname{convexHull}(\mathbb{R}, \nu '' s)`
+exactly when in every direction $`v \in V` it is dominated by some member of the family,
 
-`p ∈ convexHull ℝ (ν '' s) ↔ ∀ v, ∃ x ∈ s, p v ≤ ν x v`
+$`p \in \operatorname{convexHull}_{\mathbb{R}}(\nu(s)) \iff \forall v, \exists x \in s, p(v) \le \nu(x)(v)`
 
-(`IsCompact.mem_convexHull_image_iff_forall_exists_apply_le`). No topology on `V` is needed:
-compactness enters through the finitely many coordinate evaluations `x ↦ ν x (b i)` for a basis
-`b` of `V`, which make the convex hull compact, hence closed, so that a point outside it is
-strictly separated from it by a linear functional on `V*`, that is, by evaluation at a vector of
-`V`.
+({forward}`IsCompact.mem_convexHull_image_iff_forall_exists_apply_le`). No topology on $`V` is
+needed: compactness enters through the finitely many coordinate evaluations $`x \mapsto \nu(x)(b_i)`
+for a basis $`b` of $`V`, which make the convex hull compact, hence closed, so that a point outside
+it is strictly separated from it by a linear functional on $`V^*`, that is, by evaluation at a
+vector of $`V`.
 
-When `V` carries a Hausdorff vector space topology, it suffices to test the directions of a dense
-set `D ⊆ V` (`IsCompact.mem_convexHull_image_of_dense`): the directions in which `p` is dominated
-form a closed set, because `s` is compact. This is the form in which the statement is used for
-moment maps of torus actions, where only a dense set of generic directions is directly accessible.
+When $`V` carries a Hausdorff vector space topology, it suffices to test the directions of a dense
+set $`D \subseteq V` ({forward}`IsCompact.mem_convexHull_image_of_dense`): the directions in which
+$`p` is dominated form a closed set, because $`s` is compact. This is the form in which the
+statement is used for moment maps of torus actions, where only a dense set of generic directions is
+directly accessible.
 
 For a finite family the same description holds on every real vector space, of any dimension
-(`Set.Finite.mem_convexHull_image_iff_forall_exists_apply_le`): the functionals of the family and
-every functional they dominate vanish on the common kernel of the family, so the question passes
-to the quotient by that kernel, which is finite-dimensional. This is the form in which Clarke's
-generalized gradient of a finite maximum of smooth functions is identified with a convex hull of
-derivatives.
+({forward}`Set.Finite.mem_convexHull_image_iff_forall_exists_apply_le`): the functionals of the
+family and every functional they dominate vanish on the common kernel of the family, so the question
+passes to the quotient by that kernel, which is finite-dimensional. This is the form in which
+Clarke's generalized gradient of a finite maximum of smooth functions is identified with a convex
+hull of derivatives.
 
 ## Main results
 
-* `IsCompact.mem_convexHull_image_iff_forall_exists_apply_le`: a functional lies in the convex hull
-  of a compact family of functionals exactly when it is dominated by the family in every
+* {forward}`IsCompact.mem_convexHull_image_iff_forall_exists_apply_le`: a functional lies in the
+  convex hull of a compact family of functionals exactly when it is dominated by the family in every
   direction.
-* `IsCompact.mem_convexHull_image_of_dense`: for a topological `V`, domination in a dense set of
-  directions suffices.
-* `Set.Finite.mem_convexHull_image_iff_forall_exists_apply_le`: the same characterization for a
-  finite family of functionals on a real vector space of any dimension.
-* `Set.Finite.mem_convexHull_image_iff_forall_exists_apply_le'`: the same for a finite family of
-  continuous functionals.
+* {forward}`IsCompact.mem_convexHull_image_of_dense`: for a topological $`V`, domination in a dense
+  set of directions suffices.
+* {forward}`Set.Finite.mem_convexHull_image_iff_forall_exists_apply_le`: the same characterization
+  for a finite family of functionals on a real vector space of any dimension.
+* {forward}`Set.Finite.mem_convexHull_image_iff_forall_exists_apply_le'`: the same for a finite
+  family of continuous functionals.
 
 ## References
 
-* R. T. Rockafellar, *Convex Analysis*, Princeton Mathematical Series 28, 1970, Theorem 11.5 and
+* R. T. Rockafellar, _Convex Analysis_, Princeton Mathematical Series 28, 1970, Theorem 11.5 and
   Corollary 13.1.1 (a closed convex set is determined by its support function).
 -/
 
@@ -69,10 +73,10 @@ open Set Module
 variable {V X : Type*} [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V]
   [TopologicalSpace X] {s : Set X} {ν : X → Dual ℝ V} {p : Dual ℝ V}
 
-/-- **Convex hulls of compact families of functionals by support functions.** For a family `ν` of
-linear functionals on a finite-dimensional real vector space whose evaluations are continuous on
-a compact set `s`, a functional `p` lies in the convex hull of `ν '' s` exactly when for every
-vector `v` some `x ∈ s` has `p v ≤ ν x v`. -/
+/-- *Convex hulls of compact families of functionals by support functions.* For a family {lean}`ν`
+of linear functionals on a finite-dimensional real vector space whose evaluations are continuous on
+a compact set {lean}`s`, a functional {lean}`p` lies in the convex hull of $`\nu '' s` exactly when
+for every vector $`v` some $`x \in s` has $`p v \le \nu x v`. -/
 theorem IsCompact.mem_convexHull_image_iff_forall_exists_apply_le (hs : IsCompact s)
     (hν : ∀ v, ContinuousOn (fun x ↦ ν x v) s) :
     p ∈ convexHull ℝ (ν '' s) ↔ ∀ v, ∃ x ∈ s, p v ≤ ν x v := by
@@ -100,10 +104,11 @@ theorem IsCompact.mem_convexHull_image_iff_forall_exists_apply_le (hs : IsCompac
   simpa only [apply_evalEquiv_symm_apply, LinearMap.coe_comp, Function.comp_apply,
     ContinuousLinearMap.coe_coe, LinearEquiv.coe_toLinearMap] using hle
 
-/-- **Domination in a dense set of directions.** If `V` is a finite-dimensional Hausdorff real
-topological vector space, `ν` a family of linear functionals on `V` with evaluations continuous
-on a compact set `s`, and `p` a functional such that for every `v` in a dense set `D ⊆ V` some
-`x ∈ s` has `p v ≤ ν x v`, then `p` lies in the convex hull of `ν '' s`. -/
+/-- *Domination in a dense set of directions.* If {lean}`V` is a finite-dimensional Hausdorff real
+topological vector space, {lean}`ν` a family of linear functionals on {lean}`V` with evaluations
+continuous on a compact set {lean}`s`, and {lean}`p` a functional such that for every $`v` in a
+dense set $`D \subseteq V` some $`x \in s` has $`p v \le \nu x v`, then {lean}`p` lies in the convex
+hull of $`\nu '' s`. -/
 theorem IsCompact.mem_convexHull_image_of_dense [TopologicalSpace V] [IsTopologicalAddGroup V]
     [ContinuousSMul ℝ V] [T2Space V] (hs : IsCompact s)
     (hν : ∀ v, ContinuousOn (fun x ↦ ν x v) s) {D : Set V} (hD : Dense D)
@@ -131,9 +136,10 @@ theorem IsCompact.mem_convexHull_image_of_dense [TopologicalSpace V] [IsTopologi
     simp
   exact closure_minimal (fun w hw ↦ hp w hw) hcl (hD.closure_eq ▸ mem_univ v)
 
-/-- **Convex hulls of finitely many functionals by support functions.** For a finite family `ν` of
-linear functionals on a real vector space of any dimension, a functional `p` lies in the convex
-hull of `ν '' s` exactly when for every vector `v` some `x ∈ s` has `p v ≤ ν x v`. -/
+/-- *Convex hulls of finitely many functionals by support functions.* For a finite family {lean}`ν`
+of linear functionals on a real vector space of any dimension, a functional {lean}`p` lies in the
+convex hull of $`\nu '' s` exactly when for every vector $`v` some $`x \in s` has
+$`p v \le \nu x v`. -/
 theorem Set.Finite.mem_convexHull_image_iff_forall_exists_apply_le {W X : Type*}
     [AddCommGroup W] [Module ℝ W] {s : Set X} (hs : s.Finite) {ν : X → Dual ℝ W}
     {p : Dual ℝ W} : p ∈ convexHull ℝ (ν '' s) ↔ ∀ v, ∃ x ∈ s, p v ≤ ν x v := by
@@ -176,10 +182,10 @@ theorem Set.Finite.mem_convexHull_image_iff_forall_exists_apply_le {W X : Type*}
   have hmem' := mem_image_of_mem K.mkQ.dualMap hmem
   rwa [LinearMap.image_convexHull, himage, hp'] at hmem'
 
-/-- **Convex hulls of finitely many continuous functionals by support functions.** For a finite
-family `ν` of continuous linear functionals on a real topological vector space of any dimension,
-a functional `p` lies in the convex hull of `ν '' s` exactly when for every vector `v` some
-`x ∈ s` has `p v ≤ ν x v`. -/
+/-- *Convex hulls of finitely many continuous functionals by support functions.* For a finite family
+{lean}`ν` of continuous linear functionals on a real topological vector space of any dimension, a
+functional {lean}`p` lies in the convex hull of $`\nu '' s` exactly when for every vector $`v` some
+$`x \in s` has $`p v \le \nu x v`. -/
 theorem Set.Finite.mem_convexHull_image_iff_forall_exists_apply_le' {W X : Type*}
     [AddCommGroup W] [Module ℝ W] [TopologicalSpace W] {s : Set X} (hs : s.Finite)
     {ν : X → StrongDual ℝ W} {p : StrongDual ℝ W} :

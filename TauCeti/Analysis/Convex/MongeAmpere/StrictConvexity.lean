@@ -19,63 +19,70 @@ import TauCeti.Analysis.Convex.Straszewicz
 import TauCeti.Analysis.Normed.Module.Convex
 import TauCeti.MeasureTheory.Measure.Smul
 import TauCeti.Topology.Frontier
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Caffarelli's strict convexity theorem
 
-Let `E` be a real inner product space of finite dimension `n` with an additive Haar measure `μ`, and
-let `u` be a real function on an open set `Ω` with `λ μ ≤ MA_u ≤ Λ μ` on `Ω` and `0 < λ`, where
-`MA_u` is the Aleksandrov Monge–Ampère measure of `u` extended by `⊤` off `Ω`. The lower bound
-forces `Ω` to be convex and `u` to be convex on it. Let `ℓ + c` be an affine function below `u` on
-`Ω`, with contact set `Γ = {y ∈ Ω | u y = ℓ y + c}`, a convex set. **Caffarelli's theorem** says
-that `Γ` has no extreme point unless it is a single point: a nontrivial contact set crosses the
-domain. In particular a contact set compactly contained in `Ω` has at most one point, which is the
-strict convexity of Aleksandrov solutions of `λ ≤ det D²u ≤ Λ` whose contact sets cannot reach the
+Let $`E` be a real inner product space of finite dimension $`n` with an additive Haar measure
+$`\mu`, and let $`u` be a real function on an open set $`\Omega` with `λ μ ≤ MA_u ≤ Λ μ` on
+$`\Omega` and `0 < λ`, where `MA_u` is the Aleksandrov Monge–Ampère measure of $`u` extended by `⊤`
+off $`\Omega`. The lower bound forces $`\Omega` to be convex and $`u` to be convex on it. Let
+$`\mathcal{l} + c` be an affine function below $`u` on $`\Omega`, with contact set
+`Γ = {y ∈ Ω | u y = ℓ y + c}`, a convex set. *Caffarelli's theorem* says that $`\Gamma` has no
+extreme point unless it is a single point: a nontrivial contact set crosses the domain. In
+particular a contact set compactly contained in $`\Omega` has at most one point, which is the strict
+convexity of Aleksandrov solutions of `λ ≤ det D²u ≤ Λ` whose contact sets cannot reach the
 boundary.
 
-The proof is Caffarelli's. Let `ξ` be a point of `Γ` exposed near `ξ` by a functional `e`, and
-suppose that `Γ` contains a second point. Then `Γ` contains a point `x₂` with
-`e x₂ = e ξ - a` for a small depth `a > 0`. Tilting the plane by `ε e` gives the sections
+The proof is Caffarelli's. Let $`\xi` be a point of $`\Gamma` exposed near $`\xi` by a functional
+$`e`, and suppose that $`\Gamma` contains a second point. Then $`\Gamma` contains a point $`x_2`
+with $`e x_2 = e \xi - a` for a small depth $`a > 0`. Tilting the plane by $`\varepsilon e` gives
+the sections
 
   `S = {y ∈ Ω | u y < u ξ + (ℓ + ε e) (y - ξ) + ε a}`,
 
-whose plane lies above `Γ` exactly where `e > e ξ - a`. Since the points of `Γ` near the sphere of
-radius `ρ` about `ξ` lie below depth `a`, for each `η > 0` and `ε` small enough the section `S`
-lies in the ball of radius `ρ` about `ξ` and below the hyperplane `e = e ξ + η`. The point `ξ` is
-at depth `ε a` in `S`, the function `u` is at most `ε (a + η)` below the plane on `S`, and the
-midpoint `m` of `[x₂, ξ]` lies in `S`, while the point `ξ + (2 η / a) (ξ - m)` lies on the
-hyperplane `e = e ξ + η`, outside `S`. The estimate along chords of sections
-(`TauCeti.exists_add_smul_sub_mem_convexSection`, from the Aleksandrov maximum principle and the
-volume estimate for sections) then gives `λ (ε a)ⁿ ≤ C Λ (ε (a + η))ⁿ (2 η / a)`, which fails for
-small `η`.
+whose plane lies above $`\Gamma` exactly where $`e > e \xi - a`. Since the points of $`\Gamma` near
+the sphere of radius $`\rho` about $`\xi` lie below depth $`a`, for each $`\eta > 0` and
+$`\varepsilon` small enough the section $`S` lies in the ball of radius $`\rho` about $`\xi` and
+below the hyperplane $`e = e \xi + \eta`. The point $`\xi` is at depth $`\varepsilon a` in $`S`, the
+function $`u` is at most $`\varepsilon (a + \eta)` below the plane on $`S`, and the midpoint $`m` of
+$`[x_2, \xi]` lies in $`S`, while the point $`\xi + (2 \eta / a) (\xi - m)` lies on the hyperplane
+$`e = e \xi + \eta`, outside $`S`. The estimate along chords of sections
+({name}`TauCeti.exists_add_smul_sub_mem_convexSection`, from the Aleksandrov maximum principle and
+the volume estimate for sections) then gives `λ (ε a)ⁿ ≤ C Λ (ε (a + η))ⁿ (2 η / a)`, which fails
+for small $`\eta`.
 
-This argument applies to points of `Γ` exposed near themselves. An extreme point `ξ` of `Γ` is a
-limit of exposed points of `Γ ∩ closedBall ξ r` by Straszewicz's theorem
-(`TauCeti.extremePoints_subset_closure_exposedPoints`), and those inside `ball ξ r` are exposed in
-`Γ` near themselves.
+This argument applies to points of $`\Gamma` exposed near themselves. An extreme point $`\xi` of
+$`\Gamma` is a limit of exposed points of $`\Gamma \cap \operatorname{closedBall}(\xi, r)` by
+Straszewicz's theorem ({name}`TauCeti.extremePoints_subset_closure_exposedPoints`), and those inside
+$`\operatorname{ball}(\xi, r)` are exposed in $`\Gamma` near themselves.
 
 ## Main statements
 
-* `TauCeti.eq_singleton_of_mem_extremePoints_of_smul_le_mongeAmpereMeasure` — **Caffarelli's
-  theorem**: a contact set with an extreme point is that point;
-* `TauCeti.subsingleton_of_isBounded_of_smul_le_mongeAmpereMeasure` — **strict convexity**: a
-  contact set compactly contained in `Ω` has at most one point;
-* `TauCeti.eq_of_add_inner_le_of_smul_restrict_le_mongeAmpereMeasure` — **strict convexity of
-  global solutions**: if `MA_u ≤ Λ μ` on `E` and `λ μ ≤ MA_u` on an open set `X`, a plane
-  supporting `u` at a point of `X` touches it only there; `u` is convex on `E`
-  (`MeasureTheory.Measure.convexOn_of_mongeAmpereMeasure_ne_zero`).
+* {forward}`TauCeti.eq_singleton_of_mem_extremePoints_of_smul_le_mongeAmpereMeasure` — *Caffarelli's
+  theorem*: a contact set with an extreme point is that point;
+* {forward}`TauCeti.subsingleton_of_isBounded_of_smul_le_mongeAmpereMeasure` — *strict convexity*: a
+  contact set compactly contained in $`\Omega` has at most one point;
+* {forward}`TauCeti.eq_of_add_inner_le_of_smul_restrict_le_mongeAmpereMeasure` — *strict convexity
+  of global solutions*: if `MA_u ≤ Λ μ` on $`E` and `λ μ ≤ MA_u` on an open set $`X`, a plane
+  supporting $`u` at a point of $`X` touches it only there; $`u` is convex on $`E`
+  ({name}`MeasureTheory.Measure.convexOn_of_mongeAmpereMeasure_ne_zero`).
 
 ## Global solutions
 
-For a convex `u` on `E` with `MA_u ≤ Λ μ` everywhere and `λ μ ≤ MA_u` only on an open set `X`, the
-contact set `Γ` of a plane supporting `u` at `x ∈ X` may leave `X`, and its extreme points may lie
-outside `X`, where nothing bounds `MA_u` from below. Caffarelli's argument still applies at an
-exposed point `ξ` of `Γ`, wherever it lies. The subgradients at the points of a ball about `x` fill
-a set of positive measure, whose convex hull contains a ball; this bounds a cap of `Γ`, so `Γ` has
-an exposed point (`TauCeti.exposedPoints_nonempty_of_isBounded_inter`). The sections tilted at `ξ`
-at the depth of a contact point `x₁` reach a contact point `z ∈ X` near `x`, and the estimate along
-chords only needs the lower bound on the homothetic copy of the section about `z` of a fixed ratio,
-which lies in a ball about `z` inside `X`. This is the strict convexity of Brenier potentials with
+For a convex $`u` on $`E` with `MA_u ≤ Λ μ` everywhere and `λ μ ≤ MA_u` only on an open set $`X`,
+the contact set $`\Gamma` of a plane supporting $`u` at $`x \in X` may leave $`X`, and its extreme
+points may lie outside $`X`, where nothing bounds `MA_u` from below. Caffarelli's argument still
+applies at an exposed point $`\xi` of $`\Gamma`, wherever it lies. The subgradients at the points of
+a ball about $`x` fill a set of positive measure, whose convex hull contains a ball; this bounds a
+cap of $`\Gamma`, so $`\Gamma` has an exposed point
+({name}`TauCeti.exposedPoints_nonempty_of_isBounded_inter`). The sections tilted at $`\xi` at the
+depth of a contact point $`x_1` reach a contact point $`z \in X` near $`x`, and the estimate along
+chords only needs the lower bound on the homothetic copy of the section about $`z` of a fixed ratio,
+which lies in a ball about $`z` inside $`X`. This is the strict convexity of Brenier potentials with
 a convex target (Caffarelli 1992), whose Monge–Ampère measure lives on the source.
 
 ## Formalization provenance
@@ -88,12 +95,12 @@ The local argument adapts G. Chazareix's SexionDasso/VarOpt formalization in
 
 * L. A. Caffarelli, *A localization property of viscosity solutions to the Monge–Ampère equation
   and their strict convexity*, Ann. of Math. 131 (1990), 129–134.
-* L. A. Caffarelli, *The regularity of mappings with a convex potential*, J. Amer. Math. Soc. 5
+* L. A. Caffarelli, _The regularity of mappings with a convex potential_, J. Amer. Math. Soc. 5
   (1992), 99–104.
 * G. De Philippis and A. Figalli, *The Monge–Ampère equation and its link to optimal
   transportation*, Bull. Amer. Math. Soc. 51 (2014), 527–580 (arXiv:1310.6167v1),
   Proposition 2.17 (arXiv p. 16).
-* A. Figalli, *The Monge–Ampère Equation and Its Applications*, Zurich Lectures in Advanced
+* A. Figalli, _The Monge–Ampère Equation and Its Applications_, Zurich Lectures in Advanced
   Mathematics, EMS, 2017, §4.2.
 -/
 
@@ -106,8 +113,8 @@ namespace TauCeti
 open MeasureTheory Measure Set Metric Module Filter
 open scoped ENNReal NNReal Topology RealInnerProductSpace
 
-/-- The arithmetic of Caffarelli's argument: for `a, λ > 0` and `C ≥ 0` there is `η > 0` with
-`C (ε (a + η))ⁿ (2 η / a) < λ (ε a)ⁿ` for every `ε > 0`. -/
+/-- The arithmetic of Caffarelli's argument: for `a, λ > 0` and $`C \ge 0` there is $`\eta > 0` with
+`C (ε (a + η))ⁿ (2 η / a) < λ (ε a)ⁿ` for every $`\varepsilon > 0`. -/
 private lemma exists_pos_forall_mul_pow_mul_lt (n : ℕ) {C lam a : ℝ} (hC : 0 ≤ C)
     (hlam : 0 < lam) (ha : 0 < a) :
     ∃ η, 0 < η ∧ ∀ ε, 0 < ε → C * (ε * (a + η)) ^ n * (2 * η / a) < lam * (ε * a) ^ n := by
@@ -133,8 +140,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {Ω : Set E} {u : E → ℝ} {ℓ : E →ₗ[ℝ] ℝ} {c : ℝ}
 
 omit [FiniteDimensional ℝ E] in
-/-- Membership in the section of `u` at `ξ` with the tilted slope `ℓ + ε e` and height `ε a`, when
-`u ξ = ℓ ξ + c`. -/
+/-- Membership in the section of {lean}`u` at {lean}`ξ` with the tilted slope
+$`\mathcal{l} + \varepsilon e` and height $`\varepsilon a`, when {lean}`u ξ = ℓ ξ + c`. -/
 private lemma mem_convexSection_add_smul_iff (e : StrongDual ℝ E) {ξ y : E} {ε a : ℝ}
     (hξ : u ξ = ℓ ξ + c) :
     y ∈ convexSection Ω u ξ (ℓ + ε • (e : E →ₗ[ℝ] ℝ)) (ε * a) ↔
@@ -143,8 +150,8 @@ private lemma mem_convexSection_add_smul_iff (e : StrongDual ℝ E) {ξ y : E} {
     ContinuousLinearMap.coe_coe, map_sub, smul_eq_mul, hξ]
   constructor <;> rintro ⟨h1, h2⟩ <;> exact ⟨h1, by linarith⟩
 
-/-- The points of the contact set on the sphere of radius `ρ` about a point `ξ` exposed by `e`
-near `ξ` lie uniformly below `ξ` in the direction `e`. -/
+/-- The points of the contact set on the sphere of radius {lean}`ρ` about a point {lean}`ξ` exposed
+by {lean}`e` near {lean}`ξ` lie uniformly below {lean}`ξ` in the direction {lean}`e`. -/
 private lemma exists_pos_forall_mem_sphere (huc : ContinuousOn u Ω) {ξ : E} {ρ : ℝ}
     (hρ : 0 < ρ) (hρΩ : closedBall ξ ρ ⊆ Ω) (e : StrongDual ℝ E)
     (he : ∀ y ∈ closedBall ξ ρ, u y = ℓ y + c → y ≠ ξ → e y < e ξ) :
@@ -158,10 +165,11 @@ private lemma exists_pos_forall_mem_sphere (huc : ContinuousOn u Ω) {ξ : E} {�
   exact ⟨b, hb, fun y hy hyc => by
     linarith [hbK y ⟨hy, hρΩ (sphere_subset_closedBall hy), hyc⟩]⟩
 
-/-- **Sections localized near an exposed contact point.** Let `ξ` be a contact point exposed by `e`
-in `Γ ∩ closedBall ξ ρ`, and let the contact points on the sphere of radius `ρ` about `ξ` lie below
-depth `a`. Then for every `η > 0` and small `ε > 0` the section at `ξ` with slope `ℓ + ε e` and
-height `ε a` lies in `ball ξ ρ` and below the hyperplane `e = e ξ + η`. -/
+/-- *Sections localized near an exposed contact point.* Let {lean}`ξ` be a contact point exposed by
+{lean}`e` in $`\Gamma \cap \operatorname{closedBall}(\xi, \rho)`, and let the contact points on the
+sphere of radius {lean}`ρ` about {lean}`ξ` lie below depth {lean}`a`. Then for every $`\eta > 0` and
+small $`\varepsilon > 0` the section at {lean}`ξ` with slope $`\mathcal{l} + \varepsilon e` and
+height $`\varepsilon a` lies in {lean}`ball ξ ρ` and below the hyperplane $`e = e \xi + \eta`. -/
 private lemma exists_convexSection_subset (hu : ConvexOn ℝ Ω u) (huc : ContinuousOn u Ω)
     (hℓ : ∀ y ∈ Ω, ℓ y + c ≤ u y) {ξ : E} (hξ : u ξ = ℓ ξ + c) {ρ a η : ℝ} (hρ : 0 < ρ)
     (hρΩ : closedBall ξ ρ ⊆ Ω) (e : StrongDual ℝ E)
@@ -218,14 +226,16 @@ private lemma exists_convexSection_subset (hu : ConvexOn ℝ Ω u) (huc : Contin
 variable [MeasurableSpace E] [BorelSpace E] (μ : Measure E) [μ.IsAddHaarMeasure]
   [DecidablePred (· ∈ Ω)]
 
-/-- **Caffarelli's contradiction.** Let `ξ` and `x₂` be contact points with `e x₂ = e ξ - a` for
-some `a > 0`, and suppose that for every `η > 0` the sections at `ξ` with the tilted slopes
-`ℓ + ε e`, `ε` small, and heights `ε a` lie in a closed ball `closedBall ξ ρ ⊆ Ω` and below the
-hyperplane `e = e ξ + η`. Let `z` be a contact point above the depth `a`, with a ball
-`ball z δ ⊆ X`. Then the Monge–Ampère measure cannot be bounded above by `Λ μ` on `Ω` and below by
-`λ μ` on `X`: the estimate along chords of sections, with the lower bound on the homothetic copy of
-the section about `z` of ratio `τ ≤ δ / (4 ρ)`, fails at `ξ` along the chord through the midpoint of
-`[x₂, ξ]`. With `X = Ω` and `z = ξ` this is the local form of the argument. -/
+/-- *Caffarelli's contradiction.* Let {lean}`ξ` and {lean}`x₂` be contact points with
+{lean}`e x₂ = e ξ - a` for some $`a > 0`, and suppose that for every $`\eta > 0` the sections at
+{lean}`ξ` with the tilted slopes $`\mathcal{l} + \varepsilon e`, $`\varepsilon` small, and heights
+$`\varepsilon a` lie in a closed ball {lean}`closedBall ξ ρ ⊆ Ω` and below the hyperplane
+$`e = e \xi + \eta`. Let {lean}`z` be a contact point above the depth {lean}`a`, with a ball
+{lean}`ball z δ ⊆ X`. Then the Monge–Ampère measure cannot be bounded above by $`\Lambda \mu` on
+{lean}`Ω` and below by `λ μ` on {lean}`X`: the estimate along chords of sections, with the lower
+bound on the homothetic copy of the section about {lean}`z` of ratio $`\tau \le \delta / (4 \rho)`,
+fails at {lean}`ξ` along the chord through the midpoint of $`[x_2, \xi]`. With $`X = \Omega` and
+$`z = \xi` this is the local form of the argument. -/
 private lemma false_of_forall_convexSection_subset {X : Set E} (hΩ : IsOpen Ω) (hu : ConvexOn ℝ Ω u)
     {lam Lam : ℝ≥0} (hlam : 0 < lam) (hlo : (lam : ℝ≥0∞) • μ.restrict X ≤
       mongeAmpereMeasure μ (fun y => if y ∈ Ω then (u y : EReal) else ⊤))
@@ -289,12 +299,13 @@ private lemma false_of_forall_convexSection_subset {X : Set E} (hΩ : IsOpen Ω)
 
 variable {lam Lam : ℝ≥0}
 
-/-- **Caffarelli's theorem at a locally exposed point.** Let `λ μ ≤ MA_u ≤ Λ μ` on an open set `Ω`
-with `0 < λ`, for the Monge–Ampère measure of `u` extended by `⊤` off `Ω`, and let `ℓ + c` lie below
-`u` on `Ω`. If a point `ξ` of the contact set `Γ = {y ∈ Ω | u y = ℓ y + c}` is exposed near `ξ` by
-a functional `e`, that is, `e y < e ξ` for every `y ∈ Γ \ {ξ}` near `ξ`, then `Γ = {ξ}`. Such a
-point is an extreme point of `Γ`; the public form is
-`TauCeti.eq_singleton_of_mem_extremePoints_of_smul_le_mongeAmpereMeasure`. -/
+/-- *Caffarelli's theorem at a locally exposed point.* Let `λ μ ≤ MA_u ≤ Λ μ` on an open set
+{lean}`Ω` with `0 < λ`, for the Monge–Ampère measure of {lean}`u` extended by `⊤` off {lean}`Ω`, and
+let $`\mathcal{l} + c` lie below {lean}`u` on {lean}`Ω`. If a point {lean}`ξ` of the contact set
+`Γ = {y ∈ Ω | u y = ℓ y + c}` is exposed near {lean}`ξ` by a functional {lean}`e`, that is,
+$`e y < e \xi` for every `y ∈ Γ \ {ξ}` near {lean}`ξ`, then `Γ = {ξ}`. Such a point is an extreme
+point of $`\Gamma`; the public form is
+{forward}`TauCeti.eq_singleton_of_mem_extremePoints_of_smul_le_mongeAmpereMeasure`. -/
 private theorem eq_singleton_of_eventually_lt (hΩ : IsOpen Ω)
     (hlam : 0 < lam) (hlo : (lam : ℝ≥0∞) • μ.restrict Ω ≤
       mongeAmpereMeasure μ (fun y => if y ∈ Ω then (u y : EReal) else ⊤))
@@ -331,11 +342,12 @@ private theorem eq_singleton_of_eventually_lt (hΩ : IsOpen Ω)
   field_simp
   ring
 
-/-- **Caffarelli's theorem.** Let `λ μ ≤ MA_u ≤ Λ μ` on an open set `Ω` with `0 < λ`, for the
-Monge–Ampère measure of `u` extended by `⊤` off `Ω` (so `Ω` and `u` are convex), and let `ℓ + c` lie
-below `u` on `Ω`. If the contact set `Γ = {y ∈ Ω | u y = ℓ y + c}` has an extreme point `ξ`, then
-`Γ = {ξ}`: a contact set with more than one point has no extreme point, so it crosses `Ω`. This is
-Proposition 2.17 of De Philippis–Figalli. -/
+/-- *Caffarelli's theorem.* Let `λ μ ≤ MA_u ≤ Λ μ` on an open set {lean}`Ω` with `0 < λ`, for the
+Monge–Ampère measure of {lean}`u` extended by `⊤` off {lean}`Ω` (so {lean}`Ω` and {lean}`u` are
+convex), and let $`\mathcal{l} + c` lie below {lean}`u` on {lean}`Ω`. If the contact set
+`Γ = {y ∈ Ω | u y = ℓ y + c}` has an extreme point {lean}`ξ`, then `Γ = {ξ}`: a contact set with
+more than one point has no extreme point, so it crosses {lean}`Ω`. This is Proposition 2.17 of De
+Philippis–Figalli. -/
 theorem eq_singleton_of_mem_extremePoints_of_smul_le_mongeAmpereMeasure (hΩ : IsOpen Ω)
     (hlam : 0 < lam) (hlo : (lam : ℝ≥0∞) • μ.restrict Ω ≤
       mongeAmpereMeasure μ (fun y => if y ∈ Ω then (u y : EReal) else ⊤))
@@ -362,10 +374,11 @@ theorem eq_singleton_of_mem_extremePoints_of_smul_le_mongeAmpereMeasure (hΩ : I
       (he y hyK).1.lt_of_ne fun h => hyξ' ((he y hyK).2 h.ge))
   rwa [← eq_of_mem_singleton (hΓ ▸ hξ.1 : ξ ∈ ({ξ'} : Set E))] at hΓ
 
-/-- **Caffarelli's strict convexity theorem.** Let `λ μ ≤ MA_u ≤ Λ μ` on an open set `Ω` with
-`0 < λ`, for the Monge–Ampère measure of `u` extended by `⊤` off `Ω` (so `Ω` and `u` are convex),
-and let `ℓ + c` lie below `u` on `Ω`. If the contact set `Γ = {y ∈ Ω | u y = ℓ y + c}` is bounded
-with closure inside `Ω`, then it has at most one point. -/
+/-- *Caffarelli's strict convexity theorem.* Let `λ μ ≤ MA_u ≤ Λ μ` on an open set {lean}`Ω` with
+`0 < λ`, for the Monge–Ampère measure of {lean}`u` extended by `⊤` off {lean}`Ω` (so {lean}`Ω` and
+{lean}`u` are convex), and let $`\mathcal{l} + c` lie below {lean}`u` on {lean}`Ω`. If the contact
+set `Γ = {y ∈ Ω | u y = ℓ y + c}` is bounded with closure inside {lean}`Ω`, then it has at most one
+point. -/
 theorem subsingleton_of_isBounded_of_smul_le_mongeAmpereMeasure (hΩ : IsOpen Ω)
     (hlam : 0 < lam) (hlo : (lam : ℝ≥0∞) • μ.restrict Ω ≤
       mongeAmpereMeasure μ (fun y => if y ∈ Ω then (u y : EReal) else ⊤))
@@ -387,11 +400,12 @@ theorem subsingleton_of_isBounded_of_smul_le_mongeAmpereMeasure (hΩ : IsOpen Ω
 /-! ### Global solutions -/
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- **Contact points far from an exposed point are deep.** Let `u` be convex on `E` and let `ξ` be
-a point of the contact set `Γ` of `ℓ + c ≤ u`, exposed in all of `Γ` by `e`. For every `a > 0` there
-is `ρ ≥ 1` such that the contact points on the sphere of radius `ρ` about `ξ` lie below
-`e ξ - a`: on the unit sphere they lie below `e ξ - b` for some `b > 0`, and rescaling a contact
-point on the sphere of radius `ρ` towards `ξ` divides its drop by `ρ`. -/
+/-- *Contact points far from an exposed point are deep.* Let {lean}`u` be convex on {lean}`E` and
+let {lean}`ξ` be a point of the contact set $`\Gamma` of $`\mathcal{l} + c \le u`, exposed in all of
+$`\Gamma` by {lean}`e`. For every $`a > 0` there is $`\rho \ge 1` such that the contact points on
+the sphere of radius $`\rho` about {lean}`ξ` lie below {lean}`e ξ - a`: on the unit sphere they lie
+below $`e \xi - b` for some $`b > 0`, and rescaling a contact point on the sphere of radius $`\rho`
+towards {lean}`ξ` divides its drop by $`\rho`. -/
 private lemma exists_one_le_forall_mem_sphere (hu : ConvexOn ℝ univ u)
     (hℓ : ∀ y ∈ univ, ℓ y + c ≤ u y) {ξ : E} (hξ : u ξ = ℓ ξ + c) (e : StrongDual ℝ E)
     (he : ∀ y, u y = ℓ y + c → y ≠ ξ → e y < e ξ) {a : ℝ} (ha : 0 < a) :
@@ -412,11 +426,11 @@ private lemma exists_one_le_forall_mem_sphere (hu : ConvexOn ℝ univ u)
   rw [← mul_assoc, mul_inv_cancel₀ hρ0.ne', one_mul] at h2
   linarith [(div_le_iff₀ hb).1 (le_max_right 1 (2 * a / b))]
 
-/-- **Subgradients near a point of `X` fill a ball.** If `u` is convex on `E` and `λ μ ≤ MA_u` on
-an open set `X ∋ x`, `0 < λ`, the convex hull of the subgradients of `u` at the points of a closed
-ball about `x` in `X` contains a ball `B(q₀, r₀)`, since they fill a set of positive measure; and
-for `y` in the contact set of a supporting plane of slope `p` at `x`, the functional `⟪y - x, ·⟫`
-is bounded on that ball by `M + ⟪y - x, p⟫`. -/
+/-- *Subgradients near a point of {lean}`X` fill a ball.* If {lean}`u` is convex on {lean}`E` and
+`λ μ ≤ MA_u` on an open set $`X \ni x`, `0 < λ`, the convex hull of the subgradients of {lean}`u` at
+the points of a closed ball about {lean}`x` in {lean}`X` contains a ball $`B(q_0, r_0)`, since they
+fill a set of positive measure; and for $`y` in the contact set of a supporting plane of slope
+{lean}`p` at {lean}`x`, the functional `⟪y - x, ·⟫` is bounded on that ball by `M + ⟪y - x, p⟫`. -/
 private lemma exists_ball_forall_inner_le {X : Set E} (hX : IsOpen X) (hu : ConvexOn ℝ univ u)
     (hlam : 0 < lam) (hlo : (lam : ℝ≥0∞) • μ.restrict X ≤
       mongeAmpereMeasure μ (fun y => if y ∈ (univ : Set E) then (u y : EReal) else ⊤))
@@ -462,10 +476,10 @@ private lemma exists_ball_forall_inner_le {X : Set E} (hX : IsOpen X) (hu : Conv
   rw [mem_ofPred_eq, innerₗ_apply_apply]
   linarith
 
-/-- **Bounded caps of contact sets.** If `u` is convex on `E` with `λ μ ≤ MA_u` on an open set
-`X ∋ x`, `0 < λ`, the contact set of a plane of slope `p` supporting `u` at `x` has a bounded cap
-`{y | -1 ≤ ⟪e₀, y - x⟫}`, with `e₀ = q₀ - p` for the centre `q₀` of a ball of subgradient
-directions (`exists_ball_forall_inner_le`). -/
+/-- *Bounded caps of contact sets.* If {lean}`u` is convex on {lean}`E` with `λ μ ≤ MA_u` on an open
+set $`X \ni x`, `0 < λ`, the contact set of a plane of slope {lean}`p` supporting {lean}`u` at
+{lean}`x` has a bounded cap `{y | -1 ≤ ⟪e₀, y - x⟫}`, with $`e_0 = q_0 - p` for the centre $`q_0` of
+a ball of subgradient directions ({name}`exists_ball_forall_inner_le`). -/
 private lemma exists_isBounded_contact_inter {X : Set E} (hX : IsOpen X) (hu : ConvexOn ℝ univ u)
     (hlam : 0 < lam) (hlo : (lam : ℝ≥0∞) • μ.restrict X ≤
       mongeAmpereMeasure μ (fun y => if y ∈ (univ : Set E) then (u y : EReal) else ⊤))
@@ -494,9 +508,9 @@ private lemma exists_isBounded_contact_inter {X : Set E} (hX : IsOpen X) (hu : C
   linarith
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- Points of the segment from `x ∈ X` towards `ξ` close to `x` lie in the open set `X` with a
-ball, and a functional `e` with `e x ≤ e ξ` exceeds `e x₁` there, provided `e x₁ ≤ e x` with one
-of the two inequalities strict. -/
+/-- Points of the segment from $`x \in X` towards {lean}`ξ` close to {lean}`x` lie in the open set
+{lean}`X` with a ball, and a functional {lean}`e` with {lean}`e x ≤ e ξ` exceeds {lean}`e x₁` there,
+provided {lean}`e x₁ ≤ e x` with one of the two inequalities strict. -/
 private lemma exists_add_smul_sub_mem_ball {X : Set E} (hX : IsOpen X) {x ξ x₁ : E} (hx : x ∈ X)
     (e : StrongDual ℝ E) (hxξ : e x ≤ e ξ) (h : e x₁ < e x ∨ e x < e ξ) (hx₁ : e x₁ ≤ e x) :
     ∃ t ∈ Icc (0 : ℝ) 1, ∃ δ > 0, ball (x + t • (ξ - x)) δ ⊆ X ∧ e x₁ < e (x + t • (ξ - x)) := by
@@ -518,9 +532,9 @@ private lemma exists_add_smul_sub_mem_ball {X : Set E} (hX : IsOpen X) {x ξ x�
   · simp only [map_add, map_smul, map_sub, smul_eq_mul]
     rcases h with h | h <;> nlinarith
 
-/-- **Caffarelli's strict convexity theorem for global solutions.** Let `u : E → ℝ` satisfy
-`MA_u ≤ Λ μ` on `E` and `λ μ ≤ MA_u` on an open set `X`, with `0 < λ`.
-Then a plane supporting `u` at a point `x ∈ X` has contact set `{x}` in `E`. -/
+/-- *Caffarelli's strict convexity theorem for global solutions.* Let $`u : E \to \mathbb{R}`
+satisfy `MA_u ≤ Λ μ` on {lean}`E` and `λ μ ≤ MA_u` on an open set {lean}`X`, with `0 < λ`. Then a
+plane supporting {lean}`u` at a point $`x \in X` has contact set `{x}` in {lean}`E`. -/
 theorem eq_of_add_inner_le_of_smul_restrict_le_mongeAmpereMeasure {X : Set E} (hX : IsOpen X)
     (hlam : 0 < lam)
     (hlo : (lam : ℝ≥0∞) • μ.restrict X ≤ mongeAmpereMeasure μ (fun y => (u y : EReal)))

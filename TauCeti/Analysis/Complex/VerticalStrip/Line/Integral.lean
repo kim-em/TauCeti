@@ -11,28 +11,34 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrals of powers of the norm along vertical lines
 
-For `a > 1` and `σ ≠ 0` the function `y ↦ ‖σ + iy‖^{-a}` is integrable on `ℝ`, and its integral
-is `|σ|^{1-a}` times its value on the line `σ = 1` (for every `σ` and `a`, by the convention for
-non-integrable functions). These bounds control integrals
-along vertical lines `Re z = σ` of functions with power decay at infinity.
+For $`a > 1` and $`\sigma \ne 0` the function $`y \mapsto \|\sigma + iy\|^{-a}` is integrable on
+$`\mathbb{R}`, and its integral is $`|\sigma|^{1-a}` times its value on the line $`\sigma = 1` (for
+every $`\sigma` and $`a`, by the convention for non-integrable functions). These bounds control
+integrals along vertical lines $`\operatorname{Re} z = \sigma` of functions with power decay at
+infinity.
 
 ## Main results
 
-* `Complex.norm_add_mul_I_rpow_eq`, `Complex.norm_add_mul_I_abs`,
-  `Complex.norm_one_add_mul_I_rpow`: the scaling of `‖σ + iy‖^{-a}` in `σ > 0`, its dependence on
-  `σ` through `|σ|` only, and its value `(1 + y²)^{-a/2}` on the line `σ = 1`.
-* `Complex.integrable_norm_add_mul_I_rpow_neg`: integrability of `y ↦ ‖σ + iy‖^{-a}`, and
-  `Complex.integrable_norm_add_mul_I_rpow_neg_iff`: it holds exactly when `a > 1` and `σ ≠ 0`.
-* `Complex.integral_norm_add_mul_I_rpow_neg`: the scaling of its integral in `σ`.
+* {forward}`Complex.norm_add_mul_I_rpow_eq`, {forward}`Complex.norm_add_mul_I_abs`,
+  {forward}`Complex.norm_one_add_mul_I_rpow`: the scaling of $`\|\sigma + iy\|^{-a}` in
+  $`\sigma > 0`, its dependence on $`\sigma` through $`|\sigma|` only, and its value
+  $`(1 + y^2)^{-a/2}` on the line $`\sigma = 1`.
+* {forward}`Complex.integrable_norm_add_mul_I_rpow_neg`: integrability of
+  $`y \mapsto \|\sigma + iy\|^{-a}`, and {forward}`Complex.integrable_norm_add_mul_I_rpow_neg_iff`:
+  it holds exactly when $`a > 1` and $`\sigma \ne 0`.
+* {forward}`Complex.integral_norm_add_mul_I_rpow_neg`: the scaling of its integral in $`\sigma`.
 
 ## References
 
-Adapted from B. Braams, `lean-DLMF`, `DLMFMathlib/Analysis/Complex/LaplaceInversion.lean`
-(<https://github.com/bjbraams/lean-DLMF>).
+Adapted from B. Braams, [lean-DLMF](https://github.com/bjbraams/lean-DLMF), the file
+DLMFMathlib/Analysis/Complex/LaplaceInversion.lean ({url}`https://github.com/bjbraams/lean-DLMF`).
 -/
 
 public section
@@ -41,7 +47,8 @@ open MeasureTheory Set
 
 namespace Complex
 
-/-- The norm of `σ + iy` for `σ > 0` is `σ` times the norm of `1 + i (y / σ)`. -/
+/-- The norm of $`\sigma + iy` for $`\sigma > 0` is {lean}`σ` times the norm of
+$`1 + i (y / \sigma)`. -/
 theorem norm_add_mul_I_rpow_eq {σ : ℝ} (hσ : 0 < σ) (a y : ℝ) :
     ‖(σ : ℂ) + y * I‖ ^ (-a) = σ ^ (-a) * ‖(1 : ℂ) + (y / σ : ℝ) * I‖ ^ (-a) := by
   have hz : (σ : ℂ) + y * I = (σ : ℂ) * (1 + (y / σ : ℝ) * I) := by
@@ -49,19 +56,20 @@ theorem norm_add_mul_I_rpow_eq {σ : ℝ} (hσ : 0 < σ) (a y : ℝ) :
     field_simp
   rw [hz, norm_mul, norm_real, Real.norm_of_nonneg hσ.le, Real.mul_rpow hσ.le (norm_nonneg _)]
 
-/-- The norm of `σ + iy` depends on `σ` only through `|σ|`. -/
+/-- The norm of $`\sigma + iy` depends on {lean}`σ` only through $`|\sigma|`. -/
 theorem norm_add_mul_I_abs (σ y : ℝ) : ‖(σ : ℂ) + y * I‖ = ‖((|σ| : ℝ) : ℂ) + y * I‖ := by
   rw [norm_add_mul_I, norm_add_mul_I, sq_abs]
 
-/-- On the line `Re z = 1`, the power `‖1 + iy‖^{-a}` is the Japanese bracket
-`(1 + ‖y‖²)^{-a/2}`. -/
+/-- On the line $`\operatorname{Re} z = 1`, the power $`\|1 + iy\|^{-a}` is the Japanese bracket
+$`(1 + \|y\|^2)^{-a/2}`. -/
 theorem norm_one_add_mul_I_rpow (a y : ℝ) :
     ‖(1 : ℂ) + y * I‖ ^ (-a) = (1 + ‖y‖ ^ 2) ^ (-a / 2) := by
   rw [← ofReal_one, norm_add_mul_I, Real.sqrt_eq_rpow, ← Real.rpow_mul (by positivity),
     Real.norm_eq_abs, sq_abs, one_pow]
   ring_nf
 
-/-- The function `y ↦ ‖σ + iy‖^{-a}` is integrable on `ℝ` if and only if `a > 1` and `σ ≠ 0`. -/
+/-- The function $`y \mapsto \|\sigma + iy\|^{-a}` is integrable on $`\mathbb{R}` if and only if
+$`a > 1` and $`\sigma \ne 0`. -/
 theorem integrable_norm_add_mul_I_rpow_neg_iff {a σ : ℝ} :
     (Integrable fun y : ℝ => ‖(σ : ℂ) + y * I‖ ^ (-a)) ↔ 1 < a ∧ σ ≠ 0 := by
   rcases eq_or_ne σ 0 with rfl | hσ
@@ -77,12 +85,13 @@ theorem integrable_norm_add_mul_I_rpow_neg_iff {a σ : ℝ} :
   rw [TauCeti.integrable_rpow_neg_one_add_norm_sq_iff]
   simp [hσ]
 
-/-- For `a > 1` and `σ ≠ 0`, the function `y ↦ ‖σ + iy‖^{-a}` is integrable on `ℝ`. -/
+/-- For $`a > 1` and $`\sigma \ne 0`, the function $`y \mapsto \|\sigma + iy\|^{-a}` is integrable
+on $`\mathbb{R}`. -/
 theorem integrable_norm_add_mul_I_rpow_neg {a σ : ℝ} (ha : 1 < a) (hσ : σ ≠ 0) :
     Integrable fun y : ℝ => ‖(σ : ℂ) + y * I‖ ^ (-a) :=
   integrable_norm_add_mul_I_rpow_neg_iff.mpr ⟨ha, hσ⟩
 
-/-- The scaling of `∫ ‖σ + iy‖^{-a} dy` for `σ > 0`. -/
+/-- The scaling of $`\int \|\sigma + iy\|^{-a} \, dy` for $`\sigma > 0`. -/
 private theorem integral_norm_add_mul_I_rpow_neg_of_pos {a σ : ℝ} (hσ : 0 < σ) :
     ∫ y : ℝ, ‖(σ : ℂ) + y * I‖ ^ (-a) = σ ^ (1 - a) * ∫ y : ℝ, ‖(1 : ℂ) + y * I‖ ^ (-a) := by
   have hs := Measure.integral_comp_div (fun y : ℝ => ‖(1 : ℂ) + y * I‖ ^ (-a)) σ
@@ -91,9 +100,9 @@ private theorem integral_norm_add_mul_I_rpow_neg_of_pos {a σ : ℝ} (hσ : 0 < 
   rw [Real.rpow_sub hσ, Real.rpow_one, Real.rpow_neg hσ.le]
   ring
 
-/-- The integral of `‖σ + iy‖^{-a}` over the line `Re z = σ` is `|σ|^{1-a}` times its integral
-over the line `Re z = 1`. For `σ = 0`, and for `a ≤ 1`, both sides are `0`, by the convention for
-non-integrable functions. -/
+/-- The integral of $`\|\sigma + iy\|^{-a}` over the line $`\operatorname{Re} z = \sigma` is
+$`|\sigma|^{1-a}` times its integral over the line $`\operatorname{Re} z = 1`. For $`\sigma = 0`,
+and for $`a \le 1`, both sides are $`0`, by the convention for non-integrable functions. -/
 theorem integral_norm_add_mul_I_rpow_neg (a σ : ℝ) :
     ∫ y : ℝ, ‖(σ : ℂ) + y * I‖ ^ (-a) = |σ| ^ (1 - a) * ∫ y : ℝ, ‖(1 : ℂ) + y * I‖ ^ (-a) := by
   rcases eq_or_ne σ 0 with rfl | hσ

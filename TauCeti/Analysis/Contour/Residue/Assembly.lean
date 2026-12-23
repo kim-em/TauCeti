@@ -14,18 +14,21 @@ public import TauCeti.Analysis.Contour.RegularityConditions
 public import TauCeti.Analysis.Contour.Winding.Number.Basic
 import TauCeti.Analysis.Calculus.ContDiff.PiecewiseC1On.AbsolutelyContinuous
 import TauCeti.Analysis.Contour.PolarPart.CPV
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Assembling the generalized residue sum
 
 The engine of the Hungerbühler–Wasem generalized residue theorem, over an explicit polar
-decomposition: along a **closed** piecewise-`C¹` immersion in `U` whose crossings of each pole
-are interior and (at every surviving higher-order coefficient) flat and sector-compatible, the
-set-level Cauchy principal value of `f` exists and equals the ordinary contour integral of the
-analytic remainder plus `2πi · Σ_{s ∈ S} n_s(γ) · Res_s f`. Each polar part contributes its
-winding-weighted residue, the contributions add across the singular set, and `f` is identified
-with the assembled sum along the curve away from the poles — which is all the excised principal
-value sees.
+decomposition: along a *closed* piecewise-$`C^1` immersion in $`U` whose crossings of each pole are
+interior and (at every surviving higher-order coefficient) flat and sector-compatible, the set-level
+Cauchy principal value of $`f` exists and equals the ordinary contour integral of the analytic
+remainder plus $`2\pi i \cdot \sum_{s \in S} n_s(\gamma) \cdot \operatorname{Res}_s f`. Each polar
+part contributes its winding-weighted residue, the contributions add across the singular set, and
+$`f` is identified with the assembled sum along the curve away from the poles — which is all the
+excised principal value sees.
 
 Null-homology enters only at the last step, where it makes the analytic remainder integrate to
 zero (the homology Cauchy theorem through the decomposition). Keeping that step separate is
@@ -34,18 +37,19 @@ generalized residue theorem must.
 
 ## Main results
 
-* `Contour.PolarPartDecomposition.hasCauchyPV_analyticRemainder_add_residue_sum` — the
-  null-homology-free splitting: the principal value is the contour integral of the analytic
-  remainder plus `2πi · Σ_{s ∈ S} n_s(γ) · Res_s f`.
-* `Contour.PolarPartDecomposition.hasCauchyPV_residue_sum` — the set-level principal value of
-  `f` along the cycle is `2πi · Σ_{s ∈ S} n_s(γ) · Res_s f`.
+* {forward (full := TauCeti.Contour.PolarPartDecomposition.hasCauchyPV_analyticRemainder_add_residue_sum)}`Contour.PolarPartDecomposition.hasCauchyPV_analyticRemainder_add_residue_sum`
+  — the null-homology-free splitting: the principal value is the contour integral of the analytic
+  remainder plus $`2\pi i \cdot \sum_{s \in S} n_s(\gamma) \cdot \operatorname{Res}_s f`.
+* {forward (full := TauCeti.Contour.PolarPartDecomposition.hasCauchyPV_residue_sum)}`Contour.PolarPartDecomposition.hasCauchyPV_residue_sum`
+  — the set-level principal value of $`f` along the cycle is
+  $`2\pi i \cdot \sum_{s \in S} n_s(\gamma) \cdot \operatorname{Res}_s f`.
 
 ## Provenance
 
-Migrated from `residueTheorem_crossing_compositional` of `Crossing.lean` in the AINTLIB
-`LeanModularForms` development (there taking the per-pole principal values as data; here they
-are produced by the polar-part theorem). See N. Hungerbühler, M. Wasem, *Non-integer valued
-winding numbers and a generalized Residue Theorem*, arXiv:1808.00997, §3.
+Migrated from the source's compositional crossing residue theorem of the source's Crossing.lean file
+in the AINTLIB LeanModularForms development (there taking the per-pole principal values as data;
+here they are produced by the polar-part theorem). See N. Hungerbühler, M. Wasem, *Non-integer
+valued winding numbers and a generalized Residue Theorem*, arXiv:1808.00997, §3.
 -/
 
 public section
@@ -58,16 +62,18 @@ namespace PolarPartDecomposition
 
 open Filter Set Topology
 
-/-- **The residue sum splits off the principal value over a polar decomposition**: along a
-closed piecewise-`C¹` immersion in `U` whose crossings of each pole are interior and gated-flat
-and gated-sector-compatible, the set-level principal value of `f` is the ordinary contour
-integral of the analytic remainder plus `2πi · Σ_{s ∈ S} n_s(γ) · Res_s f`.
+/-- *The residue sum splits off the principal value over a polar decomposition*: along a closed
+piecewise-$`C^1` immersion in {lean}`U` whose crossings of each pole are interior and gated-flat and
+gated-sector-compatible, the set-level principal value of {lean}`f` is the ordinary contour integral
+of the analytic remainder plus
+$`2\pi i \cdot \sum_{s \in S} n_s(\gamma) \cdot \operatorname{Res}_s f`.
 
 Nothing is assumed about null-homology, so the identity holds for a single immersion however it
-winds around the holes of `U`. That is what makes it usable one rung lower down, where the
-remainder is discharged only after the contributions of several curves have been added up: over
-a formal cycle whose generators need not individually bound
-(`TauCeti.Contour.Cycle.hungerbuhlerWasem_residueTheorem`). -/
+winds around the holes of {lean}`U`. That is what makes it usable one rung lower down, where the
+remainder is discharged only after the contributions of several curves have been added up: over a
+formal cycle whose generators need not individually bound
+({name (scope := "TauCeti.Analysis.Contour.Cycle.HungerbuhlerWasem")}`TauCeti.Contour.Cycle.hungerbuhlerWasem_residueTheorem`).
+-/
 theorem hasCauchyPV_analyticRemainder_add_residue_sum {f : ℂ → ℂ} {S : Finset ℂ} {U : Set ℂ}
     (decomp : PolarPartDecomposition f S U)
     {γ : ℝ → ℂ} {a b : ℝ} (h_imm : IsPwC1ImmersionOn γ a b) (hab : a ≤ b)
@@ -109,13 +115,13 @@ theorem hasCauchyPV_analyticRemainder_add_residue_sum {f : ℂ → ℂ} {S : Fin
   rw [← h_val]
   exact h_total
 
-/-- **The generalized residue sum over a polar decomposition**: along a closed,
-null-homologous piecewise-`C¹` immersion in `U` whose crossings of each pole are interior and
-gated-flat and gated-sector-compatible, the set-level principal value of `f` is
-`2πi · Σ_{s ∈ S} n_s(γ) · Res_s f`.
+/-- *The generalized residue sum over a polar decomposition*: along a closed, null-homologous
+piecewise-$`C^1` immersion in {lean}`U` whose crossings of each pole are interior and gated-flat and
+gated-sector-compatible, the set-level principal value of {lean}`f` is
+$`2\pi i \cdot \sum_{s \in S} n_s(\gamma) \cdot \operatorname{Res}_s f`.
 
 The null-homology-free splitting
-(`Contour.PolarPartDecomposition.hasCauchyPV_analyticRemainder_add_residue_sum`) with the
+({name}`Contour.PolarPartDecomposition.hasCauchyPV_analyticRemainder_add_residue_sum`) with the
 analytic remainder discharged by the homology Cauchy theorem. -/
 theorem hasCauchyPV_residue_sum {f : ℂ → ℂ} {S : Finset ℂ} {U : Set ℂ}
     (decomp : PolarPartDecomposition f S U) (hU : IsOpen U)

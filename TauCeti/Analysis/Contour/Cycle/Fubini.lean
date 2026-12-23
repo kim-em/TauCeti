@@ -7,22 +7,25 @@ module
 
 public import Mathlib.MeasureTheory.Integral.Prod
 public import TauCeti.Analysis.Contour.Cycle.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fubini's theorem for integrals over cycles
 
-For cycles `C` and `D` and a function `F z w` jointly continuous on the product of their traces,
-the two iterated integrals agree:
+For cycles $`C` and $`D` and a function $`F(z, w)` jointly continuous on the product of their
+traces, the two iterated integrals agree:
 
-`∫_C (∫_D F z w dw) dz = ∫_D (∫_C F z w dz) dw`.
+$`\int_C \left(\int_D F(z, w)\, dw\right) dz = \int_D \left(\int_C F(z, w)\, dz\right) dw`.
 
 Iterated cycle integrals arise in the holomorphic functional calculus, where the product of two
 resolvent integrals over nested cycles is a double integral over both cycles.
 
 ## Main results
 
-* `TauCeti.Contour.Cycle.integral_integral_swap`: the order of integration over two cycles can be
-  exchanged for integrands continuous on the product of the traces.
+* {forward}`TauCeti.Contour.Cycle.integral_integral_swap`: the order of integration over two cycles
+  can be exchanged for integrands continuous on the product of the traces.
 -/
 
 public section
@@ -38,9 +41,9 @@ namespace TauCeti.Contour.Cycle
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] {F : ℂ → ℂ → E} {C D : Cycle}
   {γ η : AbsolutelyContinuousClosedCurve}
 
-/-- For curves `γ` and `η` in the supports of `C` and `D`, the double contour integrand of a
-function continuous on the product of the traces is integrable on the product of the parameter
-intervals. -/
+/-- For curves {lean}`γ` and {lean}`η` in the supports of {lean}`C` and {lean}`D`, the double
+contour integrand of a function continuous on the product of the traces is integrable on the product
+of the parameter intervals. -/
 private theorem integrableOn_deriv_smul_deriv_smul
     (hF : ContinuousOn (uncurry F) (trace C ×ˢ trace D)) (hγ : γ ∈ FreeAddCommGroup.support C)
     (hη : η ∈ FreeAddCommGroup.support D) :
@@ -60,8 +63,8 @@ private theorem integrableOn_deriv_smul_deriv_smul
     (measurableSet_uIoc.prod measurableSet_uIoc) (isCompact_uIcc.prod isCompact_uIcc)
     (prod_mono uIoc_subset_uIcc uIoc_subset_uIcc)
 
-/-- For curves `γ` and `η` in the supports of `C` and `D`, the order of the two contour integrals
-along `γ` and `η` can be exchanged. -/
+/-- For curves {lean}`γ` and {lean}`η` in the supports of {lean}`C` and {lean}`D`, the order of the
+two contour integrals along {lean}`γ` and {lean}`η` can be exchanged. -/
 private theorem integral_deriv_smul_integral_deriv_smul_comm
     (hF : ContinuousOn (uncurry F) (trace C ×ˢ trace D)) (hγ : γ ∈ FreeAddCommGroup.support C)
     (hη : η ∈ FreeAddCommGroup.support D) :
@@ -72,8 +75,9 @@ private theorem integral_deriv_smul_integral_deriv_smul_comm
     (integrableOn_deriv_smul_deriv_smul hF hγ hη)]
   simp_rw [smul_comm (deriv γ _) (deriv η _)]
 
-/-- For a curve `γ` in the support of `C`, the inner contour integral along a curve `η` in the
-support of `D`, weighted by `γ'`, is interval-integrable along `γ`. -/
+/-- For a curve {lean}`γ` in the support of {lean}`C`, the inner contour integral along a curve
+{lean}`η` in the support of {lean}`D`, weighted by $`\gamma'`, is interval-integrable along
+{lean}`γ`. -/
 private theorem intervalIntegrable_deriv_smul_integral_deriv_smul
     (hF : ContinuousOn (uncurry F) (trace C ×ˢ trace D)) (hγ : γ ∈ FreeAddCommGroup.support C)
     (hη : η ∈ FreeAddCommGroup.support D) :
@@ -88,8 +92,9 @@ private theorem intervalIntegrable_deriv_smul_integral_deriv_smul
   rw [intervalIntegral.intervalIntegral_eq_integral_uIoc, MeasureTheory.integral_smul]
   exact smul_comm _ _ _
 
-/-- Integrating the inner cycle integral `∫_D F (γ s) w dw` along a curve `γ` in the support of `C`
-gives the sum of the double integrals along `γ` and the curves in the support of `D`. -/
+/-- Integrating the inner cycle integral $`\int_D F(\gamma(s), w)\, dw` along a curve {lean}`γ` in
+the support of {lean}`C` gives the sum of the double integrals along {lean}`γ` and the curves in the
+support of {lean}`D`. -/
 private theorem integral_deriv_smul_integral_eq_sum
     (hF : ContinuousOn (uncurry F) (trace C ×ˢ trace D)) (hγ : γ ∈ FreeAddCommGroup.support C) :
     ∫ s in γ.a..γ.b, deriv γ s • integral (F (γ s)) D =
@@ -108,10 +113,10 @@ private theorem integral_deriv_smul_integral_eq_sum
         simp only [intervalIntegral.integral_smul]
         simp only [Int.cast_smul_eq_zsmul]
 
-/-- **Fubini's theorem for cycles.** For a function `F` continuous on the product of the traces of
-two cycles `C` and `D`,
+/-- *Fubini's theorem for cycles.* For a function {lean}`F` continuous on the product of the traces
+of two cycles {lean}`C` and {lean}`D`,
 
-`∫_C (∫_D F z w dw) dz = ∫_D (∫_C F z w dz) dw`. -/
+$`\int_C \left(\int_D F(z, w)\, dw\right) dz = \int_D \left(\int_C F(z, w)\, dz\right) dw`. -/
 theorem integral_integral_swap (hF : ContinuousOn (uncurry F) (trace C ×ˢ trace D)) :
     integral (fun z ↦ integral (F z) D) C = integral (fun w ↦ integral (fun z ↦ F z w) C) D := by
   have hF' : ContinuousOn (uncurry fun w z ↦ F z w) (trace D ×ˢ trace C) :=

@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Analysis.Contour.Cauchy.PrincipalValue.On
 public import TauCeti.Analysis.Contour.Cycle.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Cauchy principal value along a contour cycle
@@ -14,40 +17,47 @@ public import TauCeti.Analysis.Contour.Cycle.Basic
 A contour cycle is a formal integer combination of closed absolutely continuous curves, and every
 additive invariant of curves extends to it by linearity. This file carries out that extension
 for the set-level Cauchy principal value, the invariant the Hungerbühler–Wasem generalized
-residue theorem evaluates when singularities of the integrand lie **on** the contour.
+residue theorem evaluates when singularities of the integrand lie *on* the contour.
 
-The direction of the definitions is opposite to the single-curve case, and deliberately so.
-For one curve the predicate `TauCeti.Contour.HasCauchyPV` comes first — it is a genuine
-analytic statement about symmetric excision — and the value `TauCeti.Contour.cauchyPV` is read
-off it. For a cycle the **value** comes first: `Cycle.cauchyPV f` is the additive extension of
-`TauCeti.Contour.cauchyPV`, hence an `AddMonoidHom` by construction, exactly like
-`Cycle.integral` and `Cycle.windingNumber`. The predicate `Cycle.HasCauchyPV` is then existence
-along each curve of the canonical support together with that value. Defining the predicate
-first, by simultaneously truncating all the generators, would not have produced an additive
-value: a cancelling pair of generators would have to be seen to cancel truncation by
-truncation, which no argument supplies before the limit is taken.
+The direction of the definitions is opposite to the single-curve case, and deliberately so. For one
+curve the predicate {name}`TauCeti.Contour.HasCauchyPV` comes first — it is a genuine analytic
+statement about symmetric excision — and the value {name}`TauCeti.Contour.cauchyPV` is read off it.
+For a cycle the *value* comes first:
+{forward_lean (ns := TauCeti.Contour.Cycle.CauchyPVExists)}`Cycle.cauchyPV f` is the additive
+extension of {name}`TauCeti.Contour.cauchyPV`, hence an {name}`AddMonoidHom` by construction,
+exactly like {name (full := TauCeti.Contour.Cycle.integral)}`Cycle.integral` and
+{name (full := TauCeti.Contour.Cycle.windingNumber)}`Cycle.windingNumber`. The predicate
+{forward (full := TauCeti.Contour.Cycle.HasCauchyPV)}`Cycle.HasCauchyPV` is then existence along
+each curve of the canonical support together with that value. Defining the predicate first, by
+simultaneously truncating all the generators, would not have produced an additive value: a
+cancelling pair of generators would have to be seen to cancel truncation by truncation, which no
+argument supplies before the limit is taken.
 
 Nothing here identifies a principal value with an ordinary integral. Where the ordinary contour
-integrand *is* interval-integrable along each generator, the two agree
-(`Cycle.hasCauchyPV_integral`), which is the only bridge between them.
+integrand _is_ interval-integrable along each generator, the two agree
+({forward (full := TauCeti.Contour.Cycle.hasCauchyPV_integral)}`Cycle.hasCauchyPV_integral`), which
+is the only bridge between them.
 
 ## Main definitions
 
-* `TauCeti.Contour.Cycle.cauchyPV` — the additive extension of the single-curve principal value.
-* `TauCeti.Contour.Cycle.CauchyPVExists` — the principal value exists along every curve of the
-  canonical support.
-* `TauCeti.Contour.Cycle.HasCauchyPV` — existence, together with the value.
+* {forward}`TauCeti.Contour.Cycle.cauchyPV` — the additive extension of the single-curve principal
+  value.
+* {forward}`TauCeti.Contour.Cycle.CauchyPVExists` — the principal value exists along every curve of
+  the canonical support.
+* {forward}`TauCeti.Contour.Cycle.HasCauchyPV` — existence, together with the value.
 
 ## Main results
 
-* `TauCeti.Contour.Cycle.cauchyPV_eq_sum_support` — the value as a coefficient-weighted sum.
-* `TauCeti.Contour.Cycle.cauchyPVExists_iff` — existence along the canonical support.
-* `TauCeti.Contour.Cycle.hasCauchyPV_iff` — the predicate as its two clauses.
-* `TauCeti.Contour.Cycle.HasCauchyPV.of_generators` — a per-generator family of principal values
-  assembles into the cycle's.
-* `TauCeti.Contour.Cycle.HasCauchyPV.unique` — the value in the predicate is determined.
-* `TauCeti.Contour.Cycle.HasCauchyPV.add_integrand` — principal values add in the integrand.
-* `TauCeti.Contour.Cycle.hasCauchyPV_integral` — where the contour integrand is
+* {forward}`TauCeti.Contour.Cycle.cauchyPV_eq_sum_support` — the value as a coefficient-weighted
+  sum.
+* {forward}`TauCeti.Contour.Cycle.cauchyPVExists_iff` — existence along the canonical support.
+* {forward}`TauCeti.Contour.Cycle.hasCauchyPV_iff` — the predicate as its two clauses.
+* {forward}`TauCeti.Contour.Cycle.HasCauchyPV.of_generators` — a per-generator family of principal
+  values assembles into the cycle's.
+* {forward}`TauCeti.Contour.Cycle.HasCauchyPV.unique` — the value in the predicate is determined.
+* {forward}`TauCeti.Contour.Cycle.HasCauchyPV.add_integrand` — principal values add in the
+  integrand.
+* {forward}`TauCeti.Contour.Cycle.hasCauchyPV_integral` — where the contour integrand is
   interval-integrable along each generator, the principal value is the ordinary cycle integral.
 
 ## References
@@ -97,9 +107,9 @@ namespace Cycle
 
 variable {f : ℂ → ℂ} {C D : Cycle}
 
-/-- The Cauchy principal value of `f` along a cycle, obtained by additively extending the
-single-curve principal value `TauCeti.Contour.cauchyPV` from generators. Like every value read
-off a junk-valued function, it is meaningful exactly where `Cycle.CauchyPVExists` holds. -/
+/-- The Cauchy principal value of {lean}`f` along a cycle, obtained by additively extending the
+single-curve principal value {name}`TauCeti.Contour.cauchyPV` from generators. Like every value read
+off a junk-valued function, it is meaningful exactly where {forward}`Cycle.CauchyPVExists` holds. -/
 def cauchyPV (f : ℂ → ℂ) : Cycle →+ ℂ :=
   FreeAddCommGroup.lift fun γ : AbsolutelyContinuousClosedCurve ↦
     TauCeti.Contour.cauchyPV γ γ.a γ.b f
@@ -127,12 +137,12 @@ theorem cauchyPV_eq_sum_support (f : ℂ → ℂ) (C : Cycle) :
   conv_lhs => rw [FreeAddCommGroup.eq_sum_support_coeff_smul_of C]
   simp only [map_sum, map_zsmul, cauchyPV_of]
 
-/-- The Cauchy principal value of `f` along a cycle **exists** when it exists along every curve
+/-- The Cauchy principal value of {lean}`f` along a cycle *exists* when it exists along every curve
 of the canonical support. Curves that cancel out of the cycle impose no condition. -/
 def CauchyPVExists (C : Cycle) (f : ℂ → ℂ) : Prop :=
   ∀ γ ∈ FreeAddCommGroup.support C, TauCeti.Contour.CauchyPVExists γ γ.a γ.b f
 
-/-- Characterization of `Cycle.CauchyPVExists` as existence along every curve of the canonical
+/-- Characterization of {name}`Cycle.CauchyPVExists` as existence along every curve of the canonical
 support — the eliminator/constructor interface, so downstream users need not unfold the
 definition. -/
 theorem cauchyPVExists_iff :
@@ -140,17 +150,18 @@ theorem cauchyPVExists_iff :
       ∀ γ ∈ FreeAddCommGroup.support C, TauCeti.Contour.CauchyPVExists γ γ.a γ.b f :=
   Iff.rfl
 
-/-- The Cauchy principal value of `f` along the cycle `C` exists and equals `v`. -/
+/-- The Cauchy principal value of {lean}`f` along the cycle {lean}`C` exists and equals {lean}`v`.
+-/
 def HasCauchyPV (C : Cycle) (f : ℂ → ℂ) (v : ℂ) : Prop :=
   CauchyPVExists C f ∧ cauchyPV f C = v
 
-/-- `Cycle.HasCauchyPV` unfolded into its two clauses — existence along every curve of the
+/-- {name}`Cycle.HasCauchyPV` unfolded into its two clauses — existence along every curve of the
 canonical support, and the value — so consumers need not unfold the definition.
 
-Deliberately not `@[simp]`: it unfolds the predicate, so it would take the left-hand sides of
-`hasCauchyPV_of_iff`, `hasCauchyPV_zero` and `hasCauchyPV_neg_iff` out of simp-normal form.
-Those three are the normal forms `simp` should reach for — on a generator, on `0`, and under
-negation — and they carry the `@[simp]` annotation instead. -/
+Deliberately not {attr}`@[simp]`: it unfolds the predicate, so it would take the left-hand sides of
+{forward}`hasCauchyPV_of_iff`, {forward}`hasCauchyPV_zero` and {forward}`hasCauchyPV_neg_iff` out of
+simp-normal form. Those three are the normal forms {tactic}`simp` should reach for — on a generator,
+on $`0`, and under negation — and they carry the {attr}`@[simp]` annotation instead. -/
 theorem hasCauchyPV_iff {v : ℂ} :
     HasCauchyPV C f v ↔ CauchyPVExists C f ∧ cauchyPV f C = v := Iff.rfl
 
@@ -162,7 +173,7 @@ theorem cauchyPVExists_of_iff (γ : AbsolutelyContinuousClosedCurve) :
       TauCeti.Contour.CauchyPVExists γ γ.a γ.b f := by
   simp [CauchyPVExists, FreeAddCommGroup.support_of]
 
-/-- A one-generator cycle has principal value `v` exactly when its generating curve does. -/
+/-- A one-generator cycle has principal value {lean}`v` exactly when its generating curve does. -/
 @[simp]
 theorem hasCauchyPV_of_iff (γ : AbsolutelyContinuousClosedCurve) {v : ℂ} :
     HasCauchyPV (FreeAddCommGroup.of γ) f v ↔ TauCeti.Contour.HasCauchyPV γ γ.a γ.b f v := by
@@ -184,8 +195,8 @@ theorem cauchyPVExists_of_raw_iff {a b : ℝ} (γ : ℝ → ℂ) (hγ : Absolute
   simp only [cauchyPVExists_of_iff, AbsolutelyContinuousClosedCurve.of_a,
     AbsolutelyContinuousClosedCurve.of_b, AbsolutelyContinuousClosedCurve.cauchyPVExists_of_iff]
 
-/-- A raw closed curve bundled as a one-generator cycle has principal value `v` exactly when the raw
-curve does. -/
+/-- A raw closed curve bundled as a one-generator cycle has principal value {lean}`v` exactly when
+the raw curve does. -/
 theorem hasCauchyPV_of_raw_iff {a b : ℝ} (γ : ℝ → ℂ) (hγ : AbsolutelyContinuousOnInterval γ a b)
     (hclosed : γ a = γ b) {v : ℂ} :
     HasCauchyPV (FreeAddCommGroup.of (AbsolutelyContinuousClosedCurve.of γ hγ hclosed)) f v ↔
@@ -207,9 +218,10 @@ theorem HasCauchyPV.unique {v₁ v₂ : ℂ} (h₁ : HasCauchyPV C f v₁) (h₂
 theorem CauchyPVExists.hasCauchyPV_cauchyPV (h : CauchyPVExists C f) :
     HasCauchyPV C f (cauchyPV f C) := ⟨h, rfl⟩
 
-/-- **Assembling a cycle's principal value from its generators.** If the principal value of `f`
-along each curve `γ` of the canonical support of `C` exists and equals `w γ`, then the principal
-value along `C` exists and is the coefficient-weighted sum of the `w γ`. -/
+/-- *Assembling a cycle's principal value from its generators.* If the principal value of {lean}`f`
+along each curve $`\gamma` of the canonical support of {lean}`C` exists and equals $`w \gamma`, then
+the principal value along {lean}`C` exists and is the coefficient-weighted sum of the $`w \gamma`.
+-/
 theorem HasCauchyPV.of_generators {w : AbsolutelyContinuousClosedCurve → ℂ}
     (h : ∀ γ ∈ FreeAddCommGroup.support C, TauCeti.Contour.HasCauchyPV γ γ.a γ.b f (w γ)) :
     HasCauchyPV C f (∑ γ ∈ FreeAddCommGroup.support C, FreeAddCommGroup.coeff γ C • w γ) := by
@@ -217,7 +229,7 @@ theorem HasCauchyPV.of_generators {w : AbsolutelyContinuousClosedCurve → ℂ}
   rw [cauchyPV_eq_sum_support]
   exact Finset.sum_congr rfl fun γ hγ ↦ by rw [(h γ hγ).cauchyPV_eq]
 
-/-- The zero cycle has principal value `0`, for every integrand. -/
+/-- The zero cycle has principal value $`0`, for every integrand. -/
 @[simp]
 theorem hasCauchyPV_zero (f : ℂ → ℂ) : HasCauchyPV (0 : Cycle) f 0 :=
   ⟨fun _ hγ ↦ absurd hγ (by simp), map_zero _⟩
@@ -245,9 +257,9 @@ theorem HasCauchyPV.zsmul {v : ℂ} (h : HasCauchyPV C f v) (n : ℤ) :
   · exact absurd hγ (by simp)
   · exact h.1 γ (by rwa [FreeAddCommGroup.support_zsmul n hn] at hγ)
 
-/-- **Additivity in the integrand.** If `f` and `g` have principal values along `C`, so does
-`f + g`, with the sum as value. Contrast `TauCeti.Contour.Cycle.HasCauchyPV.add`, which adds two
-cycles with the same integrand. -/
+/-- *Additivity in the integrand.* If {lean}`f` and {lean}`g` have principal values along {lean}`C`,
+so does $`f + g`, with the sum as value. Contrast {name}`TauCeti.Contour.Cycle.HasCauchyPV.add`,
+which adds two cycles with the same integrand. -/
 theorem HasCauchyPV.add_integrand {g : ℂ → ℂ} {v w : ℂ} (hf : HasCauchyPV C f v)
     (hg : HasCauchyPV C g w) : HasCauchyPV C (fun z ↦ f z + g z) (v + w) := by
   have h := HasCauchyPV.of_generators (C := C) (f := fun z ↦ f z + g z)
@@ -257,7 +269,7 @@ theorem HasCauchyPV.add_integrand {g : ℂ → ℂ} {v w : ℂ} (hf : HasCauchyP
   rw [← hf.2, ← hg.2]
   simp only [cauchyPV_eq_sum_support, smul_add, Finset.sum_add_distrib]
 
-/-- **The principal value extends the ordinary cycle integral.** If the contour integrand of `f`
+/-- *The principal value extends the ordinary cycle integral.* If the contour integrand of {lean}`f`
 is interval-integrable along every curve of the canonical support — as it is when no on-contour
 singularity obstructs it — then the principal value along the cycle exists and is the ordinary
 cycle integral. -/

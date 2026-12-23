@@ -13,46 +13,50 @@ import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import TauCeti.Analysis.Holder.Jet.Bounds
 import TauCeti.Analysis.Normed.Operator.Holder
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous weak solutions of linear Cauchy–Riemann equations are classical
 
-Let `Ω ⊆ ℂ` be open. This file upgrades *continuous* distributional solutions of `\bar∂` equations
-on `Ω` to classical ones, in two steps.
+Let $`\Omega \subseteq \mathbb{C}` be open. This file upgrades _continuous_ distributional solutions
+of $`\bar\partial` equations on $`\Omega` to classical ones, in two steps.
 
-* **Hölder continuity.** If `u` is continuous on `Ω` and solves `\bar∂u = g` in the sense of
-  distributions, with `g` locally `Lᵖ` on `Ω` for some `2 < p < ∞`, then `u` is Hölder continuous
-  with exponent `1 - 2 / p` on every compact subset of `Ω`
-  (`TauCeti.HasWeakConjWirtingerDerivOn.exists_holderOnWith_of_memLpLoc`). Indeed `u` lies in
-  `W^{1,p}_loc(Ω)` (`TauCeti.HasWeakConjWirtingerDerivOn.memWkpLoc_one`), so its precise
-  representative is Hölder on compact sets by Morrey's embedding
-  (`TauCeti.MemWkpLoc.exists_holderOnWith_preciseRepresentative_of_isCompact`), and a continuous
-  function is its own precise representative.
-* **Linear equations with Hölder coefficients.** If `u : ℂ → ℂ` is continuous on `Ω` and solves
-  the real-linear equation
+* *Hölder continuity.* If $`u` is continuous on $`\Omega` and solves $`\bar\partial u = g` in the
+  sense of distributions, with $`g` locally $`L^p` on $`\Omega` for some $`2 < p < \infty`, then
+  $`u` is Hölder continuous with exponent $`1 - 2 / p` on every compact subset of $`\Omega`
+  ({forward}`TauCeti.HasWeakConjWirtingerDerivOn.exists_holderOnWith_of_memLpLoc`). Indeed $`u` lies
+  in $`W^{1,p}_{\mathrm{loc}}(\Omega)` ({name}`TauCeti.HasWeakConjWirtingerDerivOn.memWkpLoc_one`),
+  so its precise representative is Hölder on compact sets by Morrey's embedding
+  ({name}`TauCeti.MemWkpLoc.exists_holderOnWith_preciseRepresentative_of_isCompact`), and a
+  continuous function is its own precise representative.
+* *Linear equations with Hölder coefficients.* If $`u : \mathbb{C} \to \mathbb{C}` is continuous on
+  $`\Omega` and solves the real-linear equation
 
-  `\bar∂u + a u + b \bar u = 0`
+  $`\bar\partial u + a u + b \bar u = 0`
 
-  in the sense of distributions, with coefficients `a`, `b` that are `α`-Hölder on every compact
-  subset of `Ω`, then `u` is `C¹` on `Ω`, solves the equation at every point of `Ω`, and its
-  derivative is Hölder with exponent `min α (1 / 2)` on compact subsets of `Ω`
-  (`TauCeti.HasWeakConjWirtingerDerivOn.contDiffOn_one_of_linear_of_holderOnWith`). The right
-  side `-(a u + b \bar u)` is continuous, hence locally `L⁴`, so `u` is `1 / 2`-Hölder on compact
-  sets by the first step; then the right side is Hölder of exponent `min α (1 / 2)` on compact sets,
-  and the interior Schauder estimate for `\bar∂`
-  (`TauCeti.HasWeakConjWirtingerDerivOn.contDiffOn_one_of_holderOnWith`) applies.
+  in the sense of distributions, with coefficients $`a`, $`b` that are $`\alpha`-Hölder on every
+  compact subset of $`\Omega`, then $`u` is $`C^1` on $`\Omega`, solves the equation at every point
+  of $`\Omega`, and its derivative is Hölder with exponent $`\min \alpha (1 / 2)` on compact subsets
+  of $`\Omega`
+  ({forward}`TauCeti.HasWeakConjWirtingerDerivOn.contDiffOn_one_of_linear_of_holderOnWith`). The
+  right side $`-(a u + b \bar u)` is continuous, hence locally $`L^4`, so $`u` is $`1 / 2`-Hölder on
+  compact sets by the first step; then the right side is Hölder of exponent $`\min \alpha (1 / 2)`
+  on compact sets, and the interior Schauder estimate for $`\bar\partial`
+  ({name}`TauCeti.HasWeakConjWirtingerDerivOn.contDiffOn_one_of_holderOnWith`) applies.
 
 The second statement is how continuous solutions obtained by gluing or by limits, which a priori
 solve a linear Cauchy–Riemann equation only distributionally, for instance across an isolated point
-(`TauCeti.HasWeakConjWirtingerDerivOn.of_diff_singleton`), are shown to be classical.
+({name}`TauCeti.HasWeakConjWirtingerDerivOn.of_diff_singleton`), are shown to be classical.
 
-Pulling such an equation back along a holomorphic map `f` multiplies its coefficients by
-`\overline{f'}`; the pulled-back coefficients `\overline{f'} c(f)` of a Hölder coefficient `c` are
-again Hölder on compact sets (`TauCeti.exists_holderOnWith_conj_deriv_mul_comp`).
+Pulling such an equation back along a holomorphic map $`f` multiplies its coefficients by
+$`\overline{f'}`; the pulled-back coefficients $`\overline{f'} c(f)` of a Hölder coefficient $`c`
+are again Hölder on compact sets ({forward}`TauCeti.exists_holderOnWith_conj_deriv_mul_comp`).
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B (elliptic regularity for the Cauchy–Riemann operator).
 -/
 
@@ -68,9 +72,10 @@ namespace TauCeti
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
   {Ω : Opens ℂ} {u g : ℂ → F} {p : ℝ≥0∞}
 
-/-- **Continuous weak solutions are Hölder.** For `2 < p < ∞`, a map `u` continuous on `Ω` that
-solves `\bar∂u = g` in the sense of distributions on `Ω`, with `g` locally `Lᵖ` on `Ω`, is Hölder
-continuous with exponent `1 - 2 / p` on every compact subset of `Ω`. -/
+/-- *Continuous weak solutions are Hölder.* For $`2 < p < \infty`, a map {lean}`u` continuous on
+{lean}`Ω` that solves $`\bar\partial u = g` in the sense of distributions on {lean}`Ω`, with
+{lean}`g` locally $`L^p` on {lean}`Ω`, is Hölder continuous with exponent $`1 - 2 / p` on every
+compact subset of {lean}`Ω`. -/
 theorem HasWeakConjWirtingerDerivOn.exists_holderOnWith_of_memLpLoc (hp : 2 < p)
     (hp_top : p ≠ ∞) (h : HasWeakConjWirtingerDerivOn volume Ω u g) (hu : ContinuousOn u Ω)
     (hg : MemLpLoc p Ω g) {K : Set ℂ} (hK : IsCompact K) (hKΩ : K ⊆ Ω) :
@@ -84,11 +89,12 @@ theorem HasWeakConjWirtingerDerivOn.exists_holderOnWith_of_memLpLoc (hp : 2 < p)
       (hu.locallyIntegrableOn Ω.isOpen.measurableSet) Filter.EventuallyEq.rfl hu
   exact ⟨C, hC.congr (heq.mono hKΩ)⟩
 
-/-- **Continuous weak solutions of linear Cauchy–Riemann equations are classical.** Let `u` be
-continuous on `Ω` and solve `\bar∂u + a u + b \bar u = 0` in the sense of distributions on `Ω`,
-where the coefficients `a` and `b` are `α`-Hölder on every compact subset of `Ω` for some `α > 0`.
-Then `u` is `C¹` on `Ω`, solves the equation at every point of `Ω`, and its derivative is Hölder
-with exponent `min α (1 / 2)` on every compact subset of `Ω`. -/
+/-- *Continuous weak solutions of linear Cauchy–Riemann equations are classical.* Let {lean}`u` be
+continuous on {lean}`Ω` and solve $`\bar\partial u + a u + b \bar u = 0` in the sense of
+distributions on {lean}`Ω`, where the coefficients {lean}`a` and {lean}`b` are {lean}`α`-Hölder on
+every compact subset of {lean}`Ω` for some $`\alpha > 0`. Then {lean}`u` is $`C^1` on {lean}`Ω`,
+solves the equation at every point of {lean}`Ω`, and its derivative is Hölder with exponent
+{lean}`min α (1 / 2)` on every compact subset of {lean}`Ω`. -/
 theorem HasWeakConjWirtingerDerivOn.contDiffOn_one_of_linear_of_holderOnWith {u a b : ℂ → ℂ}
     {α : ℝ≥0} (hα : 0 < α)
     (h : HasWeakConjWirtingerDerivOn volume Ω u fun z ↦ -(a z * u z + b z * conj (u z)))
@@ -134,10 +140,10 @@ theorem HasWeakConjWirtingerDerivOn.contDiffOn_one_of_linear_of_holderOnWith {u 
   obtain ⟨h1, h2, h3⟩ := h.contDiffOn_one_of_holderOnWith hγ hγ1 hu hgH
   exact ⟨h1, fun z hz ↦ by rw [h2 z hz]; ring, h3⟩
 
-/-- **Pulled-back coefficients are Hölder.** Let `f` be holomorphic on an open set `Ω` and `c` be
-`α`-Hölder on the compact subsets of a set `U`, for some `α > 0`. On every compact `K ⊆ Ω` that
-`f` maps into `U`, the coefficient `\overline{f'} c(f)` of the equation pulled back along `f` is
-`min α 1`-Hölder. -/
+/-- *Pulled-back coefficients are Hölder.* Let {lean}`f` be holomorphic on an open set {lean}`Ω` and
+{lean}`c` be {lean}`α`-Hölder on the compact subsets of a set {lean}`U`, for some $`\alpha > 0`. On
+every compact $`K \subseteq \Omega` that {lean}`f` maps into {lean}`U`, the coefficient
+$`\overline{f'} c(f)` of the equation pulled back along {lean}`f` is {lean}`min α 1`-Hölder. -/
 theorem exists_holderOnWith_conj_deriv_mul_comp {f c : ℂ → ℂ} {Ω U K : Set ℂ} (hΩ : IsOpen Ω)
     (hf : DifferentiableOn ℂ f Ω) {α : ℝ≥0} (hα : 0 < α)
     (hc : ∀ K ⊆ U, IsCompact K → ∃ C, HolderOnWith C α c K) (hKΩ : K ⊆ Ω) (hK : IsCompact K)

@@ -10,38 +10,47 @@ import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.Normed.Module.HahnBanach
 import TauCeti.Topology.Order.Interval.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Crossing finiteness for piecewise-`C¹` immersions (HW Proposition 2.2)
+# Crossing finiteness for piecewise-$`C^1` immersions (HW Proposition 2.2)
 
-A piecewise-`C¹` immersion meets any given point `z₀ ∈ ℂ` at only finitely many parameters —
-Proposition 2.2 of Hungerbühler–Wasem (there stated with endpoint avoidance; the one-sided
-isolation lemmas here cover the endpoints, so no avoidance is needed), the geometric input
-that makes the on-cycle singularity set of the generalized residue theorem a finite crossing
-family. It discharges the `finite_crossings` field of `Contour.ConditionAprime` for immersed
-cycles.
+A piecewise-$`C^1` immersion meets any given point $`z_0 \in \mathbb{C}` at only finitely many
+parameters — Proposition 2.2 of Hungerbühler–Wasem (there stated with endpoint avoidance; the
+one-sided isolation lemmas here cover the endpoints, so no avoidance is needed), the geometric input
+that makes the on-cycle singularity set of the generalized residue theorem a finite crossing family.
+It discharges the
+{forward (full := TauCeti.Contour.IsPwC1ImmersionOn.finite_crossings)}`finite_crossings` field of
+{name (scope := "TauCeti.Analysis.Contour.RegularityConditions")}`TauCeti.Contour.ConditionAprime`
+for immersed cycles.
 
 The mechanism: at a crossing the one-sided tangent is non-zero, so a dual functional of it makes
-`t ↦ γ t - z₀` strictly monotone in that functional on a one-sided neighbourhood, forbidding
-nearby crossings; crossings are therefore isolated, and an infinite crossing set inside the
-compact `[[a, b]]` would have an accumulation point.
+$`t \mapsto \gamma t - z_0` strictly monotone in that functional on a one-sided neighbourhood,
+forbidding nearby crossings; crossings are therefore isolated, and an infinite crossing set inside
+the compact $`[[a, b]]` would have an accumulation point.
 
 ## Main results
 
-* `Contour.IsPwC1ImmersionOn.eventually_ne_nhdsNE` — crossings of an immersion are isolated.
-* `Contour.IsPwC1ImmersionOn.finite_crossings` — **HW Proposition 2.2**: the crossing set
-  `[[a, b]] ∩ γ ⁻¹' {z₀}` of an immersion is finite.
-* `Contour.IsPwC1ImmersionOn.mem_toFinset_finite_crossings` — membership in the resulting
-  crossing finset.
+* {forward (full := TauCeti.Contour.IsPwC1ImmersionOn.eventually_ne_nhdsNE)}`Contour.IsPwC1ImmersionOn.eventually_ne_nhdsNE`
+  — crossings of an immersion are isolated.
+* {forward (full := TauCeti.Contour.IsPwC1ImmersionOn.finite_crossings)}`Contour.IsPwC1ImmersionOn.finite_crossings`
+  — *HW Proposition 2.2*: the crossing set $`[[a, b]] \cap \gamma^{-1}(\{z_0\})` of an immersion is
+  finite.
+* {forward (full := TauCeti.Contour.IsPwC1ImmersionOn.mem_toFinset_finite_crossings)}`Contour.IsPwC1ImmersionOn.mem_toFinset_finite_crossings`
+  — membership in the resulting crossing finset.
 
 ## Provenance
 
-Migrated from `CrossingAnalysis.lean` (`PwC1Immersion.crossingSet_finite` and the isolation
-lemmas) of the AINTLIB `LeanModularForms` development, restated for the raw curve `γ : ℝ → ℂ` on
-`[[a, b]]`: the one-sided tangent data carried there by the `left_deriv_limit` /
-`right_deriv_limit` fields of the bundled `PwC1Immersion` comes from the `IsPwC1ImmersionOn`
-tangent-limit API (`PwC1ImmersionOn.lean`), which uniformises the smooth-point and breakpoint
-cases of the isolation argument. See N. Hungerbühler, M. Wasem, *Non-integer valued
+Migrated from the source file CrossingAnalysis.lean (the source's crossing-set finiteness lemma for
+PwC1Immersion and the isolation lemmas) of the AINTLIB LeanModularForms development, restated for
+the raw curve $`\gamma : \mathbb{R} \to \mathbb{C}` on $`[[a, b]]`: the one-sided tangent data
+carried there by the left-derivative-limit / right-derivative-limit fields of the bundled
+PwC1Immersion structure comes from the
+{forward_lean (ns := TauCeti.Contour.IsPwC1ImmersionOn)}`IsPwC1ImmersionOn` tangent-limit API
+({module}`TauCeti.Analysis.Contour.PwC1ImmersionOn`), which uniformises the smooth-point and
+breakpoint cases of the isolation argument. See N. Hungerbühler, M. Wasem, *Non-integer valued
 winding numbers and a generalized Residue Theorem*, arXiv:1808.00997, Proposition 2.2.
 -/
 
@@ -71,9 +80,10 @@ private theorem deriv_ne_zero_off_breakpoints {p : Finset ℝ}
   have hrw : derivWithin γ (Icc c d) t = deriv γ t := derivWithin_of_mem_nhds hmem
   exact ⟨hdiff, hrw ▸ hne t (Ioo_subset_Icc_self htcd)⟩
 
-/-- **At-most-one-crossing core.** If a continuous linear functional is positive on `deriv γ`
-throughout an open interval on which `γ` is differentiable, then that functional of `γ - z₀` is
-strictly monotone on the closed interval, so `γ` meets `z₀` at most once there. -/
+/-- *At-most-one-crossing core.* If a continuous linear functional is positive on {lean}`deriv γ`
+throughout an open interval on which {lean}`γ` is differentiable, then that functional of
+$`\gamma - z_0` is strictly monotone on the closed interval, so {lean}`γ` meets {lean}`z₀` at most
+once there. -/
 private theorem crossing_atMostOne_of_dual_deriv_pos {f : StrongDual ℝ ℂ} {c d : ℝ}
     (hγ_cont : ContinuousOn γ (Icc c d))
     (h_cond : ∀ t ∈ Ioo c d, DifferentiableAt ℝ γ t ∧ 0 < f (deriv γ t)) :
@@ -92,7 +102,8 @@ private theorem crossing_atMostOne_of_dual_deriv_pos {f : StrongDual ℝ ℂ} {c
   refine (strictMonoOn_of_deriv_pos (convex_Icc c d) hg_cont hg_deriv_pos).injOn ht₁ ht₂ ?_
   simp only [hg_def, hc₁, hc₂]
 
-/-- A nonempty open interval inside `(min a b, max a b)` has its closure inside `[[a, b]]`. -/
+/-- A nonempty open interval inside {lean}`(min a b, max a b)` has its closure inside $`[[a, b]]`.
+-/
 private theorem Icc_subset_uIcc_of_Ioo_subset {c d : ℝ} (hcd : c < d)
     (h : Ioo c d ⊆ Ioo (min a b) (max a b)) : Icc c d ⊆ uIcc a b := by
   obtain ⟨t, ht⟩ := nonempty_Ioo.mpr hcd
@@ -101,8 +112,8 @@ private theorem Icc_subset_uIcc_of_Ioo_subset {c d : ℝ} (hcd : c < d)
   rw [closure_Ioo hcd.ne, closure_Ioo hab.ne] at h2
   exact h2.trans Icc_min_max.subset
 
-/-- The parameters near `t₀` (from the given side) that lie in the interior, avoid the
-breakpoints, and see a positive dual value of `deriv γ`. -/
+/-- The parameters near {lean}`t₀` (from the given side) that lie in the interior, avoid the
+breakpoints, and see a positive dual value of {lean}`deriv γ`. -/
 private theorem eventually_interior_off_pos {p : Finset ℝ} {t₀ : ℝ} {L : ℂ}
     {f : StrongDual ℝ ℂ} {l : Filter ℝ} (hl : l ≤ 𝓝 t₀) (hne : ∀ᶠ t in l, t ≠ t₀)
     (h_Ioo : ∀ᶠ t in l, t ∈ Ioo (min a b) (max a b))
@@ -118,8 +129,9 @@ private theorem eventually_interior_off_pos {p : Finset ℝ} {t₀ : ℝ} {L : �
     (f.continuous.continuousAt.tendsto.comp hL_tendsto).eventually (Ioi_mem_nhds hfL_pos)
   exact (h_Ioo.and h_off).and h_pos
 
-/-- Crossings of an immersion are isolated from the right: if `γ t₀ = z₀` with
-`t₀ ∈ [min, max)`, then `γ t ≠ z₀` for `t` in a punctured right neighbourhood of `t₀`. -/
+/-- Crossings of an immersion are isolated from the right: if {lean}`γ t₀ = z₀` with
+$`t_0 \in [\min, \max)`, then $`\gamma t \ne z_0` for $`t` in a punctured right neighbourhood of
+{lean}`t₀`. -/
 private theorem crossing_isolated_right (h : IsPwC1ImmersionOn γ a b) {t₀ : ℝ}
     (ht₀ : t₀ ∈ Ico (min a b) (max a b)) (hcross : γ t₀ = z₀) :
     ∀ᶠ t in 𝓝[>] t₀, γ t ≠ z₀ := by
@@ -144,8 +156,9 @@ private theorem crossing_isolated_right (h : IsPwC1ImmersionOn γ a b) {t₀ : �
   exact fun t ht hγt => (ne_of_gt ht.1)
     (h_once t (Ioo_subset_Icc_self ht) t₀ (left_mem_Icc.mpr (le_of_lt hd_gt)) hγt hcross)
 
-/-- Crossings of an immersion are isolated from the left: if `γ t₀ = z₀` with
-`t₀ ∈ (min, max]`, then `γ t ≠ z₀` for `t` in a punctured left neighbourhood of `t₀`. -/
+/-- Crossings of an immersion are isolated from the left: if {lean}`γ t₀ = z₀` with
+$`t_0 \in (\min, \max]`, then $`\gamma t \ne z_0` for $`t` in a punctured left neighbourhood of
+{lean}`t₀`. -/
 private theorem crossing_isolated_left (h : IsPwC1ImmersionOn γ a b) {t₀ : ℝ}
     (ht₀ : t₀ ∈ Ioc (min a b) (max a b)) (hcross : γ t₀ = z₀) :
     ∀ᶠ t in 𝓝[<] t₀, γ t ≠ z₀ := by
@@ -170,8 +183,8 @@ private theorem crossing_isolated_left (h : IsPwC1ImmersionOn γ a b) {t₀ : �
   exact fun t ht hγt => (ne_of_lt ht.2)
     (h_once t (Ioo_subset_Icc_self ht) t₀ (right_mem_Icc.mpr (le_of_lt hc_lt)) hγt hcross)
 
-/-- **Crossings of an immersion are isolated**: at every interior parameter there is a punctured
-neighbourhood on which the immersion avoids `z₀`. At a crossing this is the isolation of the
+/-- *Crossings of an immersion are isolated*: at every interior parameter there is a punctured
+neighbourhood on which the immersion avoids {lean}`z₀`. At a crossing this is the isolation of the
 crossing; off a crossing it is continuity of the curve. -/
 theorem IsPwC1ImmersionOn.eventually_ne_nhdsNE (h : IsPwC1ImmersionOn γ a b) {t₀ : ℝ}
     (ht₀ : t₀ ∈ Ioo (min a b) (max a b)) :
@@ -186,7 +199,7 @@ theorem IsPwC1ImmersionOn.eventually_ne_nhdsNE (h : IsPwC1ImmersionOn γ a b) {t
     exact ((h.continuousOn.continuousAt hnhds).eventually_ne hcross).filter_mono
       nhdsWithin_le_nhds
 
-/-- **HW Proposition 2.2: the crossing set of a piecewise-`C¹` immersion is finite** — the
+/-- *HW Proposition 2.2: the crossing set of a piecewise-$`C^1` immersion is finite* — the
 geometric input that makes the on-cycle singularities of the generalized residue theorem a
 finite crossing family. -/
 theorem IsPwC1ImmersionOn.finite_crossings (h : IsPwC1ImmersionOn γ a b) :
@@ -218,19 +231,19 @@ theorem IsPwC1ImmersionOn.finite_crossings (h : IsPwC1ImmersionOn γ a b) :
     · have hev := crossing_isolated_right h ⟨ht₀_Icc.1, hlt⟩ ht₀_mem.2
       exact (hfreq.and_eventually hev).exists.elim fun t ht => ht.2 ht.1.2
 
-/-- **Membership in the crossing finset.** The finset supplied by
-`IsPwC1ImmersionOn.finite_crossings` consists of exactly the parameters of `[[a, b]]` at which
-`γ` takes the value `z₀`. Multi-crossing principal-value arguments index their windows by this
-finset, so they need the characterisation and not just the finiteness; for ordered endpoints
-follow with `uIcc_of_le`. -/
+/-- *Membership in the crossing finset.* The finset supplied by
+{name}`IsPwC1ImmersionOn.finite_crossings` consists of exactly the parameters of $`[[a, b]]` at
+which {lean}`γ` takes the value {lean}`z₀`. Multi-crossing principal-value arguments index their
+windows by this finset, so they need the characterisation and not just the finiteness; for ordered
+endpoints follow with {name}`uIcc_of_le`. -/
 theorem IsPwC1ImmersionOn.mem_toFinset_finite_crossings (h : IsPwC1ImmersionOn γ a b) {t : ℝ} :
     t ∈ (h.finite_crossings (z₀ := z₀)).toFinset ↔ t ∈ uIcc a b ∧ γ t = z₀ := by
   rw [Set.Finite.mem_toFinset, Set.mem_inter_iff, Set.mem_preimage, Set.mem_singleton_iff]
 
-/-- **Crossings at ordered endpoints.** The form of
-`IsPwC1ImmersionOn.mem_toFinset_finite_crossings` for `a ≤ b`, where the crossing parameters
-range over `Icc a b` rather than `uIcc a b`. Every multi-crossing principal-value argument
-indexes its windows this way. -/
+/-- *Crossings at ordered endpoints.* The form of
+{name}`IsPwC1ImmersionOn.mem_toFinset_finite_crossings` for $`a \le b`, where the crossing
+parameters range over {lean}`Icc a b` rather than {lean}`uIcc a b`. Every multi-crossing
+principal-value argument indexes its windows this way. -/
 -- Not `@[simp]`: the `simpNF` linter rejects it, because `Set.Finite.mem_toFinset` is itself
 -- `@[simp]`, so the left-hand side is simplified away before this rewrite could fire.
 theorem IsPwC1ImmersionOn.mem_toFinset_finite_crossings_of_le (h : IsPwC1ImmersionOn γ a b)

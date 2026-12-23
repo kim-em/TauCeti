@@ -9,16 +9,19 @@ public import Mathlib.MeasureTheory.Function.AbsolutelyContinuous
 import TauCeti.Analysis.Contour.Argument.Lift
 import TauCeti.Analysis.Contour.LogDerivFTC
 import TauCeti.Analysis.Contour.Winding.Number.AbsolutelyContinuous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index integral as a sum of segment logarithm increments
 
-Given an absolutely continuous curve `γ` on `[a, b]` and a monotone partition
-`a = s 0 ≤ ⋯ ≤ s N = b` fine enough that on each segment the normalized ratio
-`(γ t - w) / (γ (s j) - w)` stays in `Complex.slitPlane`, the winding integral splits into a sum of
-per-segment logarithm increments:
+Given an absolutely continuous curve $`\gamma` on $`[a, b]` and a monotone partition
+$`a = s 0 \le \cdots \le s N = b` fine enough that on each segment the normalized ratio
+$`(\gamma(t) - w) / (\gamma(s(j)) - w)` stays in {name}`Complex.slitPlane`, the winding integral
+splits into a sum of per-segment logarithm increments:
 
-`∫ t in a..b, (γ t - w)⁻¹ * deriv γ t = ∑ j < N, Complex.log ((γ (s (j+1)) - w) / (γ (s j) - w))`.
+$`\int_a^b (\gamma(t) - w)^{-1} \operatorname{deriv}\gamma(t)\,dt = \sum_{j < N} \log\left(\frac{\gamma(s(j+1)) - w}{\gamma(s(j)) - w}\right)`.
 
 The per-segment slit-plane hypothesis is exactly the data the continuous argument-lift partition
 supplies, so this evaluation bridges that partition to the winding-number computation: for a
@@ -27,18 +30,20 @@ total argument change.
 
 ## Main results
 
-* `AbsolutelyContinuousOnInterval.integral_inv_sub_mul_deriv_eq_sum_log` — the partition sum.
-* `AbsolutelyContinuousOnInterval.integral_inv_sub_mul_deriv_eq_log_norm_add_I_mul_sum_log_im` —
-  its real/imaginary refinement: a real logarithm-of-modulus increment plus `I` times the
+* {forward}`AbsolutelyContinuousOnInterval.integral_inv_sub_mul_deriv_eq_sum_log` — the partition
+  sum.
+* {forward}`AbsolutelyContinuousOnInterval.integral_inv_sub_mul_deriv_eq_log_norm_add_I_mul_sum_log_im`
+  — its real/imaginary refinement: a real logarithm-of-modulus increment plus $`I` times the
   imaginary part of the segment logarithm sum.
-* `AbsolutelyContinuousOnInterval.re_integral_inv_sub_mul_deriv_eq_log_norm` — the real part of the
-  index integral of an arc avoiding the point is the log-norm difference of its endpoints, with no
-  slit-plane hypothesis.
+* {forward}`AbsolutelyContinuousOnInterval.re_integral_inv_sub_mul_deriv_eq_log_norm` — the real
+  part of the index integral of an arc avoiding the point is the log-norm difference of its
+  endpoints, with no slit-plane hypothesis.
 
 ## Provenance
 
-Adapted from `contourIntegral_inv_eq_sum_log_segRatio` in `WindingArgDiff.lean` of the AINTLIB
-`LeanModularForms` development, restated for a raw `γ : ℝ → ℂ` on `[a, b]`.
+Adapted from the source's lemma writing the contour integral of the inverse as a sum of logarithms
+of segment ratios in the file WindingArgDiff.lean of the AINTLIB LeanModularForms development,
+restated for a raw $`\gamma : \mathbb{R} \to \mathbb{C}` on $`[a, b]`.
 -/
 
 public section
@@ -49,10 +54,11 @@ open scoped Interval
 
 namespace AbsolutelyContinuousOnInterval
 
-/-- **Index integral as a sum of segment logarithm increments.** For an absolutely continuous
-curve `γ` on `[a, b]` and a monotone partition `a = s 0 ≤ ⋯ ≤ s N = b` with the normalized segment
-ratio `(γ t - w) / (γ (s j) - w)` in `Complex.slitPlane` on each `[s j, s (j+1)]`, the winding
-integrand integrates to the sum of the per-segment `Complex.log` increments. -/
+/-- *Index integral as a sum of segment logarithm increments.* For an absolutely continuous curve
+{lean}`γ` on $`[a, b]` and a monotone partition $`a = s 0 \le \cdots \le s N = b` with the
+normalized segment ratio $`(\gamma(t) - w) / (\gamma(s(j)) - w)` in {name}`Complex.slitPlane` on
+each $`[s(j), s(j+1)]`, the winding integrand integrates to the sum of the per-segment
+{name}`Complex.log` increments. -/
 theorem integral_inv_sub_mul_deriv_eq_sum_log {γ : ℝ → ℂ} {w : ℂ} {a b : ℝ} {N : ℕ}
     {s : ℕ → ℝ} (hγ : AbsolutelyContinuousOnInterval γ a b)
     (hs_zero : s 0 = a) (hs_N : s N = b) (hs_mono : Monotone s)
@@ -79,12 +85,12 @@ theorem integral_inv_sub_mul_deriv_eq_sum_log {γ : ℝ → ℂ} {w : ℂ} {a b 
     (hseg j (Finset.mem_range.mp hj)).integral_inv_sub_mul_deriv_eq_log
       (hslit_seg j (Finset.mem_range.mp hj))
 
-/-- **Real/imaginary decomposition of the index integral.** Refining
-`AbsolutelyContinuousOnInterval.integral_inv_sub_mul_deriv_eq_sum_log`, over the same
-slit-compatible monotone partition the winding integral splits into a real
-logarithm-of-modulus increment `Real.log ‖γ b - w‖ - Real.log ‖γ a - w‖` plus `I` times the
-imaginary part of the segment logarithm sum. For a closed curve the real increment vanishes,
-isolating the total argument change. -/
+/-- *Real/imaginary decomposition of the index integral.* Refining
+{name}`AbsolutelyContinuousOnInterval.integral_inv_sub_mul_deriv_eq_sum_log`, over the same
+slit-compatible monotone partition the winding integral splits into a real logarithm-of-modulus
+increment {lean}`Real.log ‖γ b - w‖ - Real.log ‖γ a - w‖` plus {name}`I` times the imaginary part of
+the segment logarithm sum. For a closed curve the real increment vanishes, isolating the total
+argument change. -/
 theorem integral_inv_sub_mul_deriv_eq_log_norm_add_I_mul_sum_log_im {γ : ℝ → ℂ} {w : ℂ}
     {a b : ℝ} {N : ℕ} {s : ℕ → ℝ} (hγ : AbsolutelyContinuousOnInterval γ a b)
     (hs_zero : s 0 = a) (hs_N : s N = b) (hs_mono : Monotone s)
@@ -117,10 +123,10 @@ theorem integral_inv_sub_mul_deriv_eq_log_norm_add_I_mul_sum_log_im {γ : ℝ �
       Complex.ofReal_re, zero_mul, zero_add, one_mul]
     exact Complex.im_sum _ _
 
-/-- **The real part of the index integral of an arc is the log-norm difference of its
-endpoints.** For an absolutely continuous curve `γ` on `[[l, u]]` avoiding `s`, the real part of
-`∫ t in l..u, (γ t - s)⁻¹ * deriv γ t` is `Real.log ‖γ u - s‖ - Real.log ‖γ l - s‖`, with no
-slit-plane hypothesis and for either order of `l` and `u`. -/
+/-- *The real part of the index integral of an arc is the log-norm difference of its endpoints.* For
+an absolutely continuous curve {lean}`γ` on $`[[l, u]]` avoiding {lean}`s`, the real part of
+{lean}`∫ t in l..u, (γ t - s)⁻¹ * deriv γ t` is {lean}`Real.log ‖γ u - s‖ - Real.log ‖γ l - s‖`,
+with no slit-plane hypothesis and for either order of {lean}`l` and {lean}`u`. -/
 theorem re_integral_inv_sub_mul_deriv_eq_log_norm {γ : ℝ → ℂ} {s : ℂ} {l u : ℝ}
     (hγ : AbsolutelyContinuousOnInterval γ l u) (h_ne : ∀ t ∈ uIcc l u, γ t ≠ s) :
     (∫ t in l..u, (γ t - s)⁻¹ * deriv γ t).re = Real.log ‖γ u - s‖ - Real.log ‖γ l - s‖ := by

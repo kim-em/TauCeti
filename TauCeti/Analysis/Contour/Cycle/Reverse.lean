@@ -8,28 +8,43 @@ module
 public import TauCeti.Analysis.Contour.Cycle.Basic
 import TauCeti.Analysis.Contour.Cycle.Winding
 import TauCeti.Analysis.Contour.Winding.Number.Reverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orientation reversal of closed absolutely continuous curves and cycle generators
 
-Swapping the endpoints `(a, b)` of a `TauCeti.Contour.AbsolutelyContinuousClosedCurve` reverses its
-orientation without changing its canonical extension to `ℝ`
-(`AbsolutelyContinuousClosedCurve.coe_symm`) or its geometric trace
-(`AbsolutelyContinuousClosedCurve.image_symm`). Hence reversing a cycle generator negates its
-contour integral (`Cycle.integral_of_symm`), negates its winding number off its trace
-(`Cycle.windingNumber_of_symm`), and preserves domain containment and null-homology.
+Swapping the endpoints $`(a, b)` of a {name}`TauCeti.Contour.AbsolutelyContinuousClosedCurve`
+reverses its orientation without changing its canonical extension to $`\mathbb{R}`
+({forward (full := TauCeti.Contour.AbsolutelyContinuousClosedCurve.coe_symm)}`AbsolutelyContinuousClosedCurve.coe_symm`)
+or its geometric trace
+({forward (full := TauCeti.Contour.AbsolutelyContinuousClosedCurve.image_symm)}`AbsolutelyContinuousClosedCurve.image_symm`).
+Hence reversing a cycle generator negates its contour integral
+({forward (full := TauCeti.Contour.Cycle.integral_of_symm)}`Cycle.integral_of_symm`), negates its
+winding number off its trace
+({forward (full := TauCeti.Contour.Cycle.windingNumber_of_symm)}`Cycle.windingNumber_of_symm`), and
+preserves domain containment and null-homology.
 
 ## Main definitions
 
-* `TauCeti.Contour.AbsolutelyContinuousClosedCurve.symm`: reverse a bundled closed absolutely
-  continuous curve.
+* {forward}`TauCeti.Contour.AbsolutelyContinuousClosedCurve.symm`: reverse a bundled closed
+  absolutely continuous curve.
 
 ## Main results
 
-* `TauCeti.Contour.AbsolutelyContinuousClosedCurve.coe_symm`, `symm_symm`, `of_symm`, `image_symm`,
-  `lt_and_injOn_or_symm_lt_and_injOn_of_ne`, `induction_on_lt`
-* `TauCeti.Contour.Cycle.trace_of_symm`, `isIn_of_symm_iff`, `integral_of_symm`,
-  `windingNumber_of_symm`, `windingNumber_of_symm_eq_zero_iff`, `isNullHomologous_of_symm_iff`
+* {forward}`TauCeti.Contour.AbsolutelyContinuousClosedCurve.coe_symm`,
+  {forward (full := TauCeti.Contour.AbsolutelyContinuousClosedCurve.symm_symm)}`symm_symm`,
+  {forward (full := TauCeti.Contour.AbsolutelyContinuousClosedCurve.of_symm)}`of_symm`,
+  {forward (full := TauCeti.Contour.AbsolutelyContinuousClosedCurve.image_symm)}`image_symm`,
+  {forward (full := TauCeti.Contour.AbsolutelyContinuousClosedCurve.lt_and_injOn_or_symm_lt_and_injOn_of_ne)}`lt_and_injOn_or_symm_lt_and_injOn_of_ne`,
+  {forward (full := TauCeti.Contour.AbsolutelyContinuousClosedCurve.induction_on_lt)}`induction_on_lt`
+* {forward}`TauCeti.Contour.Cycle.trace_of_symm`,
+  {forward (full := TauCeti.Contour.Cycle.isIn_of_symm_iff)}`isIn_of_symm_iff`,
+  {forward (full := TauCeti.Contour.Cycle.integral_of_symm)}`integral_of_symm`,
+  {forward (full := TauCeti.Contour.Cycle.windingNumber_of_symm)}`windingNumber_of_symm`,
+  {forward (full := TauCeti.Contour.Cycle.windingNumber_of_symm_eq_zero_iff)}`windingNumber_of_symm_eq_zero_iff`,
+  {forward (full := TauCeti.Contour.Cycle.isNullHomologous_of_symm_iff)}`isNullHomologous_of_symm_iff`
 -/
 
 public section
@@ -48,7 +63,7 @@ and terminal parameters. -/
 def symm (γ : AbsolutelyContinuousClosedCurve) : AbsolutelyContinuousClosedCurve :=
   of γ γ.absolutelyContinuousOnInterval.symm γ.source_eq_target.symm
 
-/-- Defining formula for `AbsolutelyContinuousClosedCurve.symm`. -/
+/-- Defining formula for {name}`AbsolutelyContinuousClosedCurve.symm`. -/
 theorem symm_def (γ : AbsolutelyContinuousClosedCurve) :
     γ.symm = of γ γ.absolutelyContinuousOnInterval.symm γ.source_eq_target.symm :=
   (rfl)
@@ -61,7 +76,7 @@ theorem symm_a (γ : AbsolutelyContinuousClosedCurve) : γ.symm.a = γ.b := of_a
 @[simp]
 theorem symm_b (γ : AbsolutelyContinuousClosedCurve) : γ.symm.b = γ.a := of_b _ _ _
 
-/-- Reversing a bundled closed curve leaves its canonical extension to `ℝ` unchanged. -/
+/-- Reversing a bundled closed curve leaves its canonical extension to $`\mathbb{R}` unchanged. -/
 @[simp]
 theorem coe_symm (γ : AbsolutelyContinuousClosedCurve) : (γ.symm : ℝ → ℂ) = γ := by
   ext t
@@ -75,8 +90,8 @@ theorem coe_symm (γ : AbsolutelyContinuousClosedCurve) : (γ.symm : ℝ → ℂ
 theorem symm_symm (γ : AbsolutelyContinuousClosedCurve) : γ.symm.symm = γ :=
   ext (by simp) (by simp) fun _ _ ↦ by simp
 
-/-- Reversing a curve bundled via `AbsolutelyContinuousClosedCurve.of` swaps the endpoints of
-`of`. -/
+/-- Reversing a curve bundled via {name}`AbsolutelyContinuousClosedCurve.of` swaps the endpoints of
+{name}`of`. -/
 @[simp]
 theorem of_symm {a b : ℝ} (γ : ℝ → ℂ) (hγ : AbsolutelyContinuousOnInterval γ a b)
     (hclosed : γ a = γ b) :
@@ -90,9 +105,9 @@ theorem image_symm (γ : AbsolutelyContinuousClosedCurve) :
     γ.symm '' uIcc γ.symm.a γ.symm.b = γ '' uIcc γ.a γ.b := by
   simp [uIcc_comm]
 
-/-- Every simple closed absolutely continuous curve (`γ.a ≠ γ.b`,
-`InjOn γ (Ico (min γ.a γ.b) (max γ.a γ.b))`) has either `γ` or `γ.symm` with increasing
-endpoints `a < b` and `InjOn` on `Ico a b`. -/
+/-- Every simple closed absolutely continuous curve ({lean}`γ.a ≠ γ.b`,
+{lean}`InjOn γ (Ico (min γ.a γ.b) (max γ.a γ.b))`) has either {lean}`γ` or {lean}`γ.symm` with
+increasing endpoints $`a < b` and {name}`InjOn` on {lean}`Ico a b`. -/
 theorem lt_and_injOn_or_symm_lt_and_injOn_of_ne {γ : AbsolutelyContinuousClosedCurve}
     (hab : γ.a ≠ γ.b) (hinj : InjOn γ (Ico (min γ.a γ.b) (max γ.a γ.b))) :
     (γ.a < γ.b ∧ InjOn γ (Ico γ.a γ.b)) ∨
@@ -103,9 +118,11 @@ theorem lt_and_injOn_or_symm_lt_and_injOn_of_ne {γ : AbsolutelyContinuousClosed
   · rw [min_eq_right hlt.le, max_eq_left hlt.le] at hinj
     exact Or.inr ⟨by simpa using hlt, by simpa using hinj⟩
 
-/-- Reduce a property of a simple closed absolutely continuous curve (`γ.a ≠ γ.b`,
-`InjOn γ (Ico (min γ.a γ.b) (max γ.a γ.b))`) to the increasing-endpoint case `η.a < η.b` with
-`InjOn η (Ico η.a η.b)`, provided the property passes from `γ.symm` to `γ`. -/
+/-- Reduce a property of a simple closed absolutely continuous curve ({lean}`γ.a ≠ γ.b`,
+{lean}`InjOn γ (Ico (min γ.a γ.b) (max γ.a γ.b))`) to the increasing-endpoint case
+{lean}`fun η : AbsolutelyContinuousClosedCurve => η.a < η.b` with
+{lean}`fun η : AbsolutelyContinuousClosedCurve => InjOn η (Ico η.a η.b)`, provided the property
+passes from {lean}`γ.symm` to {lean}`γ`. -/
 theorem induction_on_lt {P : AbsolutelyContinuousClosedCurve → Prop}
     {γ : AbsolutelyContinuousClosedCurve} (hab : γ.a ≠ γ.b)
     (hinj : InjOn γ (Ico (min γ.a γ.b) (max γ.a γ.b)))
@@ -137,7 +154,8 @@ theorem integral_of_symm {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     AbsolutelyContinuousClosedCurve.symm_a, AbsolutelyContinuousClosedCurve.symm_b]
   rw [intervalIntegral.integral_symm]
 
-/-- At any point outside the image of `γ`, reversing `γ` negates its cycle winding number. -/
+/-- At any point outside the image of {lean}`γ`, reversing {lean}`γ` negates its cycle winding
+number. -/
 theorem windingNumber_of_symm (γ : AbsolutelyContinuousClosedCurve) {z : ℂ}
     (hz : z ∉ γ '' uIcc γ.a γ.b) :
     windingNumber z (FreeAddCommGroup.of γ.symm) =

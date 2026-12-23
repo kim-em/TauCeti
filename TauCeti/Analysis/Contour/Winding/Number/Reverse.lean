@@ -6,14 +6,18 @@ Authors: Chris Birkbeck
 module
 
 public import TauCeti.Analysis.Contour.NullHomologous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orientation reversal for contour winding numbers
 
-This file records the basic orientation-reversal API for the generalized winding number.
-Reversing the interval orientation negates the single-point Cauchy principal value defining
-`Contour.windingNumber` whenever that principal value exists, so under that hypothesis the winding
-number itself changes sign. Vanishing of the winding number is preserved unconditionally.
+This file records the basic orientation-reversal API for the generalized winding number. Reversing
+the interval orientation negates the single-point Cauchy principal value defining
+{name (full := TauCeti.Contour.windingNumber)}`Contour.windingNumber` whenever that principal value
+exists, so under that hypothesis the winding number itself changes sign. Vanishing of the winding
+number is preserved unconditionally.
 
 These lemmas are bookkeeping for curves and cycles. Cycles are oriented formal combinations of
 curves, and finite decompositions of curves into avoiding pieces and model sectors need both
@@ -21,10 +25,12 @@ concatenation and orientation reversal.
 
 ## Main results
 
-* `Contour.windingNumber_symm` — the generalized winding number changes sign when the interval is
-  reversed, provided the principal value defining it exists.
-* `Contour.windingNumber_eq_zero_symm`, `Contour.IsNullHomologous.symm` — vanishing of the winding
-  number, and hence null-homology, is preserved by reversing orientation.
+* {forward (full := TauCeti.Contour.windingNumber_symm)}`Contour.windingNumber_symm` — the
+  generalized winding number changes sign when the interval is reversed, provided the principal
+  value defining it exists.
+* {forward (full := TauCeti.Contour.windingNumber_eq_zero_symm)}`Contour.windingNumber_eq_zero_symm`,
+  {forward (full := TauCeti.Contour.IsNullHomologous.symm)}`Contour.IsNullHomologous.symm` —
+  vanishing of the winding number, and hence null-homology, is preserved by reversing orientation.
 
 ## Provenance
 
@@ -56,7 +62,7 @@ theorem windingNumber_symm (h : CauchyPVExistsAt γ a b κ[z₀] z₀) :
 
 /-- Pointwise vanishing of a winding number is preserved by reversing the interval orientation.
 No existence hypothesis is needed: if the limit of the truncated integrals fails to exist, both
-orientations use the same normalized junk value of `limUnder`, so vanishing is preserved. -/
+orientations use the same normalized junk value of {name}`limUnder`, so vanishing is preserved. -/
 theorem windingNumber_eq_zero_symm (hzero : windingNumber γ a b z₀ = 0) :
     windingNumber γ b a z₀ = 0 := by
   rw [windingNumber_eq_cauchyPVAt, mul_eq_zero] at hzero ⊢

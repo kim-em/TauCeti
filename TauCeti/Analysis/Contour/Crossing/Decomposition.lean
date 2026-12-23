@@ -9,21 +9,26 @@ public import TauCeti.Analysis.Contour.Crossing.FiniteExcision
 public import TauCeti.Analysis.Contour.Winding.Number.Concat
 import TauCeti.Analysis.Calculus.ContDiff.PiecewiseC1On.AbsolutelyContinuous
 import TauCeti.Analysis.Contour.Winding.AbsolutelyContinuous.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Winding-number accounting for finitely many crossing excisions
 
 Hungerbühler--Wasem Proposition 2.2 replaces finitely many crossing windows of a closed
-piecewise-`C¹` immersion by circular caps. `Crossing.FiniteExcision` constructs a simultaneously
-excised curve from a supplied list of windows. This file proves the finite accounting identity
+piecewise-$`C^1` immersion by circular caps.
+{module}`TauCeti.Analysis.Contour.Crossing.FiniteExcision` constructs a simultaneously excised curve
+from a supplied list of windows. This file proves the finite accounting identity
 
-`n_s(γ) = n_s(exciseCrossings γ s windows) + ∑ localContribution`.
+$`n_s(\gamma) = n_s(\operatorname{exciseCrossings}(\gamma, s, \mathrm{windows})) + \sum \operatorname{localContribution}`.
 
-The proof partitions the curve at the window endpoints and compares the original and excised
-curves piece by piece. The windows must be listed in strictly increasing order: every earlier
-window satisfies `W.upper < V.lower` for every later window. Pairwise disjointness alone does not
-suffice for the recursive left-to-right accounting. The ordering ensures that an earlier
-replacement does not change a later window, so every local term is computed on the original curve.
+The proof partitions the curve at the window endpoints and compares the original and excised curves
+piece by piece. The windows must be listed in strictly increasing order: every earlier window
+satisfies upper endpoint of $`W` < lower endpoint of $`V` for every later window. Pairwise
+disjointness alone does not suffice for the recursive left-to-right accounting. The ordering ensures
+that an earlier replacement does not change a later window, so every local term is computed on the
+original curve.
 
 This file does not construct windows from the actual crossings or identify their local
 contributions with crossing angles; those geometric steps remain downstream inputs to the full
@@ -31,9 +36,9 @@ proposition.
 
 ## Main results
 
-* `TauCeti.Contour.windingNumber_eq_exciseCrossings_add_sum`: exact winding accounting for a
-  finite list of cap replacements.
-* `TauCeti.Contour.windingNumber_eq_exciseCrossing_add`: the one-window specialization.
+* {forward}`TauCeti.Contour.windingNumber_eq_exciseCrossings_add_sum`: exact winding accounting for
+  a finite list of cap replacements.
+* {forward}`TauCeti.Contour.windingNumber_eq_exciseCrossing_add`: the one-window specialization.
 
 ## References
 
@@ -42,13 +47,18 @@ proposition.
 
 ## Provenance
 
-Independently reconstructed; no formalization is vendored. The AINTLIB `LeanModularForms`
+Independently reconstructed; no formalization is vendored. The AINTLIB LeanModularForms
 development ([github.com/CBirkbeck/AINTLIB](https://github.com/CBirkbeck/AINTLIB), Apache-2.0) is
-the existing source for this area. Its `ForMathlib/HungerbuhlerWasem/Crossing.lean` and
-`ForMathlib/HungerbuhlerWasem/MultiCrossingCPV.lean` were consulted at revision `340875a`.
-The former supplies sector geometry and the latter a multi-crossing principal-value engine; neither
-contains this excise-and-cap winding-number accounting identity. The proof below instead composes
-Tau Ceti's finite-excision, concatenation, cap, and winding-number APIs.
+the existing source for this area. Its [ForMathlib/HungerbuhlerWasem/Crossing.lean][Crossing] and
+[ForMathlib/HungerbuhlerWasem/MultiCrossingCPV.lean][MultiCrossingCPV] were consulted at revision
+[340875a][AINTLIB-340875a]. The former supplies sector geometry and the latter a multi-crossing
+principal-value engine; neither contains this excise-and-cap winding-number accounting identity. The
+proof below instead composes Tau Ceti's finite-excision, concatenation, cap, and winding-number
+APIs.
+
+[Crossing]: https://github.com/CBirkbeck/AINTLIB/blob/340875adfb298c189bc2c86e514981c264d7bbbd/projects/LeanModularForms/LeanModularForms/ForMathlib/HungerbuhlerWasem/Crossing.lean
+[MultiCrossingCPV]: https://github.com/CBirkbeck/AINTLIB/blob/340875adfb298c189bc2c86e514981c264d7bbbd/projects/LeanModularForms/LeanModularForms/ForMathlib/HungerbuhlerWasem/MultiCrossingCPV.lean
+[AINTLIB-340875a]: https://github.com/CBirkbeck/AINTLIB/tree/340875adfb298c189bc2c86e514981c264d7bbbd
 -/
 
 public section
@@ -61,7 +71,7 @@ open Set
 
 variable {γ : ℝ → ℂ} {s : ℂ} {a b : ℝ}
 
-/-- A piecewise-`C¹` curve avoiding the centre has the Cauchy-kernel principal value. -/
+/-- A piecewise-$`C^1` curve avoiding the centre has the Cauchy-kernel principal value. -/
 private theorem _root_.TauCeti.IsPiecewiseC1On.cauchyPVExistsAt_inv_sub_of_avoidance
     (hγ : IsPiecewiseC1On γ a b) (havoid : ∀ t ∈ uIcc a b, γ t ≠ s) :
     CauchyPVExistsAt γ a b (fun z => (z - s)⁻¹) s :=
@@ -267,16 +277,15 @@ private theorem cauchyPVExistsAt_exciseCrossings_of_ordered_windows
         ((W.cauchyPVExistsAt_cap s W.lower W.upper).congr_curve heqWindow).concat <|
           hpvTail.congr_curve heqTail
 
-/-- **Finite crossing excision decomposes the winding number.** Replacing disjoint windows,
-listed from left to right, of a piecewise-`C¹` curve by nonzero-radius circular caps
+/-- *Finite crossing excision decomposes the winding number.* Replacing disjoint windows,
+listed from left to right, of a piecewise-$`C^1` curve by nonzero-radius circular caps
 changes its winding number by the sum of the local window-minus-cap contributions.
 
 The original curve need not be closed and the windows need not contain crossings. The hypotheses
-state exactly what makes the surgery and the principal values well-defined: the windows lie
-strictly inside `[a, b]`, the curve avoids `s` off their open interiors, and the Cauchy-kernel
-principal value exists on each window. Endpoint values do not affect this winding identity;
-matching endpoints are instead needed when applying the regularity results for the excised
-curve. -/
+state exactly what makes the surgery and the principal values well-defined: the windows lie strictly
+inside $`[a, b]`, the curve avoids {lean}`s` off their open interiors, and the Cauchy-kernel
+principal value exists on each window. Endpoint values do not affect this winding identity; matching
+endpoints are instead needed when applying the regularity results for the excised curve. -/
 theorem windingNumber_eq_exciseCrossings_add_sum {windows : List CircularCapWindow}
     (hγ : IsPiecewiseC1On γ a b)
     (hordered : windows.Pairwise fun W V => W.upper < V.lower)
@@ -337,9 +346,9 @@ theorem windingNumber_eq_exciseCrossings_add_sum {windows : List CircularCapWind
         W.localContribution_eq_sub_windingNumber_cap γ s hrW hW.2.1.ne]
       ring
 
-/-- **Excising one crossing decomposes the winding number.** This is the singleton-window
-specialization of `windingNumber_eq_exciseCrossings_add_sum`. The curve need not be closed and no
-endpoint conditions relating it to the cap are needed, because winding numbers are insensitive to
+/-- *Excising one crossing decomposes the winding number.* This is the singleton-window
+specialization of {name}`windingNumber_eq_exciseCrossings_add_sum`. The curve need not be closed and
+no endpoint conditions relating it to the cap are needed, because winding numbers are insensitive to
 endpoint values. -/
 theorem windingNumber_eq_exciseCrossing_add {l u r θ θ' : ℝ}
     (hγ : IsPiecewiseC1On γ a b) (hal : a < l) (hlu : l < u) (hub : u < b) (hr : r ≠ 0)
@@ -375,11 +384,11 @@ theorem windingNumber_eq_exciseCrossing_add {l u r θ θ' : ℝ}
     List.sum_cons, List.sum_nil, add_zero, W, CircularCapWindow.excise_def,
     CircularCapWindow.localContribution_def] using hmain
 
-/-- **One-window integrality consequence of crossing excision.** Under the hypotheses of
-`windingNumber_eq_exciseCrossing_add` on a closed curve, its winding number is an integer plus the
-window's local contribution. This is not yet Hungerbühler--Wasem Proposition 2.2: that proposition
-also requires identifying the local contribution with the crossing angle. The witness here is the
-winding number of the closed, point-avoiding excised curve. -/
+/-- *One-window integrality consequence of crossing excision.* Under the hypotheses of
+{name}`windingNumber_eq_exciseCrossing_add` on a closed curve, its winding number is an integer plus
+the window's local contribution. This is not yet Hungerbühler--Wasem Proposition 2.2: that
+proposition also requires identifying the local contribution with the crossing angle. The witness
+here is the winding number of the closed, point-avoiding excised curve. -/
 theorem exists_int_windingNumber_eq_add_windingNumber_sub_angle_div_two_pi
     {l u r θ θ' : ℝ} (hγ : IsPiecewiseC1On γ a b) (hal : a < l)
     (hlu : l < u) (hub : u < b) (hclosed : γ a = γ b)

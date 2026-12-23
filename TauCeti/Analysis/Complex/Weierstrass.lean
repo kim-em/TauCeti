@@ -22,60 +22,72 @@ import TauCeti.Analysis.Complex.CauchyIntegralPolydisc
 import TauCeti.Analysis.Contour.Argument.PowerSum
 import TauCeti.Analysis.Polynomial.Order
 import TauCeti.Analysis.Polynomial.SimpleRoots.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The complex analytic Weierstrass preparation and division theorems
 
-Let `f : E × ℂ → ℂ` be jointly holomorphic at `(x₀, w₀)` on the product of a finite-dimensional
-complex normed space `E` with `ℂ`, and assume that the slice `w ↦ f (x₀, w)` has finite order of
-vanishing `d` at `w₀`. This file proves the local analytic **Weierstrass preparation theorem** and
-**Weierstrass division theorem** by Cauchy's contour-integral method and Newton's identities.
+Let $`f : E \times \mathbb{C} \to \mathbb{C}` be jointly holomorphic at $`(x_0, w_0)` on the product
+of a finite-dimensional complex normed space $`E` with $`\mathbb{C}`, and assume that the slice
+$`w \mapsto f (x_0, w)` has finite order of vanishing $`d` at $`w_0`. This file proves the local
+analytic *Weierstrass preparation theorem* and *Weierstrass division theorem* by Cauchy's
+contour-integral method and Newton's identities.
 
 ## Main results
 
-* `AnalyticAt.exists_weierstrassPreparation`: **Weierstrass preparation.** If `f` is analytic at
-  `(x₀, w₀)` and `analyticOrderAt (fun w ↦ f (x₀, w)) w₀ = d`, there exist analytic coefficient
-  functions `c : Fin d → E → ℂ` vanishing at `x₀` and a nonvanishing analytic function `u` at
-  `(x₀, w₀)` such that near `(x₀, w₀)`,
-  `f (x, w) = (TauCeti.Polynomial.monicOfCoeff (fun i ↦ c i x)).eval (w - w₀) * u (x, w)`.
-* `AnalyticAt.exists_weierstrassDivision_monicOfCoeff`: **Weierstrass division by a Weierstrass
-  polynomial.** Given analytic functions `c : Fin d → E → ℂ` vanishing at `x₀` and any `g`
-  analytic at `(x₀, w₀)`, there exist `q` analytic at `(x₀, w₀)` and `r : Fin d → E → ℂ` analytic
-  at `x₀` such that near `(x₀, w₀)`,
-  `g (x, w) = (TauCeti.Polynomial.monicOfCoeff (fun i ↦ c i x)).eval (w - w₀) * q (x, w) +
-    ∑ i : Fin d, r i x * (w - w₀) ^ (i : ℕ)`.
-* `AnalyticAt.exists_weierstrassDivision`: **Weierstrass division.** Combining preparation and
-  division by a Weierstrass polynomial divides any analytic `g` by any `f` whose slice has order
-  `d` at `w₀`.
+* {forward}`AnalyticAt.exists_weierstrassPreparation`: *Weierstrass preparation.* If $`f` is
+  analytic at $`(x_0, w_0)` and $`\operatorname{analyticOrderAt}(w \mapsto f(x_0, w), w_0) = d`,
+  there exist analytic coefficient functions $`c : \operatorname{Fin}(d) \to E \to \mathbb{C}`
+  vanishing at $`x_0` and a nonvanishing analytic function $`u` at $`(x_0, w_0)` such that near
+  $`(x_0, w_0)`, $`f(x, w) = P_x(w - w_0) \cdot u(x, w)`, where $`P_x` is
+  {name}`TauCeti.Polynomial.monicOfCoeff` of $`i \mapsto c_i(x)`.
+* {forward}`AnalyticAt.exists_weierstrassDivision_monicOfCoeff`: *Weierstrass division by a
+  Weierstrass polynomial.* Given analytic functions
+  $`c : \operatorname{Fin}(d) \to E \to \mathbb{C}` vanishing at $`x_0` and any $`g` analytic at
+  $`(x_0, w_0)`, there exist $`q` analytic at $`(x_0, w_0)` and
+  $`r : \operatorname{Fin}(d) \to E \to \mathbb{C}` analytic at $`x_0` such that near $`(x_0, w_0)`,
+  $`g(x, w) = P_x(w - w_0) \cdot q(x, w) + \sum_{i : \operatorname{Fin}(d)} r_i(x) (w - w_0)^i`,
+  where $`P_x` is {name}`TauCeti.Polynomial.monicOfCoeff` of $`i \mapsto c_i(x)`.
+* {forward}`AnalyticAt.exists_weierstrassDivision`: *Weierstrass division.* Combining preparation
+  and division by a Weierstrass polynomial divides any analytic $`g` by any $`f` whose slice has
+  order $`d` at $`w_0`.
 
 ## Proof outline
 
-After translating `(x₀, w₀)` to `(0, 0)`, choose `R > 0` so that `w ↦ f (0, w)` has `0` as its
-unique zero on `closedBall 0 R`, and then `δ > 0` so that `f (x, ·)` is analytic on
-`closedBall 0 R` and nonvanishing on `sphere 0 R` for `x ∈ ball 0 δ`. For each such `x`, the
-residue theorem applied to `ζ ↦ ζ ^ k * logDeriv (f (x, ·)) ζ` expresses the `k`-th power sum of
-the zero multiset of `f (x, ·)` in `ball 0 R` (counted with multiplicity) as a contour integral
-whose integrand is jointly analytic along `ball 0 δ ×ˢ sphere 0 R`. Differentiating under the
-integral sign (`TauCeti.Contour.differentiableOn_sum_map_pow_zeroMultiset`) makes every
-power sum — and for `k = 0` the total multiplicity, which is therefore locally constant and
-equal to `d` — holomorphic, hence analytic, on `ball 0 δ`. Newton's identities
-(`TauCeti.analyticAt_esymm_of_forall_analyticAt_sum_map_pow`) and
-Vieta's formula (`Multiset.prod_X_sub_C_coeff`) turn this into analyticity of the coefficients of
-the monic polynomial `P_x` whose roots are those zeros. For each `x`, dividing `f (x, ·)` by `P_x`
-cancels all zeros in `closedBall 0 R`, so its meromorphic normal form `u₀_x` is analytic and
-nonvanishing on `closedBall 0 R` and represented on `ball 0 R` by Cauchy's integral formula, which
-makes `(x, w) ↦ u₀_x w` jointly analytic at `(0, 0)`.
+After translating $`(x_0, w_0)` to $`(0, 0)`, choose $`R > 0` so that $`w \mapsto f (0, w)` has $`0`
+as its unique zero on $`\operatorname{closedBall}(0, R)`, and then $`\delta > 0` so that
+$`f (x, \cdot)` is analytic on $`\operatorname{closedBall}(0, R)` and nonvanishing on
+$`\operatorname{sphere}(0, R)` for $`x \in \operatorname{ball}(0, \delta)`. For each such $`x`, the
+residue theorem applied to
+$`\zeta \mapsto \zeta^k \cdot \operatorname{logDeriv}(f(x, \cdot))(\zeta)` expresses the $`k`-th
+power sum of the zero multiset of $`f (x, \cdot)` in $`\operatorname{ball}(0, R)` (counted with
+multiplicity) as a contour integral whose integrand is jointly analytic along
+$`\operatorname{ball}(0, \delta) \times \operatorname{sphere}(0, R)`. Differentiating under the
+integral sign ({name}`TauCeti.Contour.differentiableOn_sum_map_pow_zeroMultiset`) makes every power
+sum — and for $`k = 0` the total multiplicity, which is therefore locally constant and equal to $`d`
+— holomorphic, hence analytic, on $`\operatorname{ball}(0, \delta)`. Newton's identities
+({name}`TauCeti.analyticAt_esymm_of_forall_analyticAt_sum_map_pow`) and Vieta's formula
+({name}`Multiset.prod_X_sub_C_coeff`) turn this into analyticity of the coefficients of the monic
+polynomial $`P_x` whose roots are those zeros. For each $`x`, dividing $`f (x, \cdot)` by $`P_x`
+cancels all zeros in $`\operatorname{closedBall}(0, R)`, so its meromorphic normal form $`{u_0}_x`
+is analytic and nonvanishing on $`\operatorname{closedBall}(0, R)` and represented on
+$`\operatorname{ball}(0, R)` by Cauchy's integral formula, which makes $`(x, w) \mapsto {u_0}_x w`
+jointly analytic at $`(0, 0)`.
 
-For division by `P_x(w) = w ^ d + ∑ i, c_i(x) w ^ i`, choose `R > 0` and `δ > 0` so that `P_x` is
-nonvanishing on `sphere 0 R` for `x ∈ ball 0 δ`. Expanding `(P_x(ζ) - P_x(w)) / (ζ - w)` as a
-polynomial in `w` of degree `< d` via `geom_sum₂_mul` rewrites the Cauchy kernel `(ζ - w)⁻¹` as
-`P_x(w) / ((ζ - w) P_x(ζ))` plus a degree-`< d` polynomial in `w`; integrating against
-`(2πi)⁻¹ g (x, ζ)` over `C(0, R)` produces the analytic quotient and remainder coefficients.
+For division by $`P_x(w) = w^d + \sum_i c_i(x) w^i`, choose $`R > 0` and $`\delta > 0` so that
+$`P_x` is nonvanishing on $`\operatorname{sphere}(0, R)` for
+$`x \in \operatorname{ball}(0, \delta)`. Expanding $`(P_x(\zeta) - P_x(w)) / (\zeta - w)` as a
+polynomial in $`w` of degree $`< d` via {name}`geom_sum₂_mul` rewrites the Cauchy kernel
+$`(\zeta - w)^{-1}` as $`P_x(w) / ((\zeta - w) P_x(\zeta))` plus a degree-$`< d` polynomial in $`w`;
+integrating against $`(2\pi i)^{-1} g(x, \zeta)` over $`C(0, R)` produces the analytic quotient and
+remainder coefficients.
 
 ## References
 
-* L. Hörmander, *An Introduction to Complex Analysis in Several Variables*, §6.1.
-* H. Grauert, R. Remmert, *Coherent Analytic Sheaves*, Ch. 2, §1.
+* L. Hörmander, _An Introduction to Complex Analysis in Several Variables_, §6.1.
+* H. Grauert, R. Remmert, _Coherent Analytic Sheaves_, Ch. 2, §1.
 -/
 
 public section
@@ -88,9 +100,9 @@ open Contour
 
 section Aux
 
-/-- On a closed disc where `g` is analytic and boundary-nonvanishing, dividing `g` by the monic
-polynomial of its interior zeros produces a nonvanishing analytic factor represented in the open
-disc by Cauchy's integral formula. -/
+/-- On a closed disc where {lean}`g` is analytic and boundary-nonvanishing, dividing {lean}`g` by
+the monic polynomial of its interior zeros produces a nonvanishing analytic factor represented in
+the open disc by Cauchy's integral formula. -/
 private theorem exists_slice_weierstrassFactor {g : ℂ → ℂ} {R : ℝ} (hR : 0 < R)
     (hg : AnalyticOnNhd ℂ g (closedBall 0 R)) (hsphere : ∀ ζ ∈ sphere 0 R, g ζ ≠ 0) :
     let P : ℂ[X] := ((AnalyticOnNhd.zeroMultiset g (ball 0 R)).map (fun α ↦ X - C α)).prod
@@ -146,10 +158,11 @@ private theorem exists_slice_weierstrassFactor {g : ℂ → ℂ} {R : ℝ} (hR :
     rw [circleIntegral.integral_congr hR.le fun ζ hζ ↦ by rw [← hu₀_sphere hζ], hcauchy,
       inv_mul_cancel_left₀ two_pi_I_ne_zero]
 
-/-- On an open preconnected base `U` where `F` is jointly analytic on `U ×ˢ closedBall 0 R`,
-boundary-nonvanishing on `U ×ˢ sphere 0 R`, and has `0` as its unique zero of multiplicity `d` on
-`closedBall 0 R` over `x₀ ∈ U`, the symmetric zero-polynomial coefficients of `F (x, ·)` in
-`ball 0 R` depend analytically on `x ∈ U` and vanish at `x₀`. -/
+/-- On an open preconnected base {lean}`U` where {lean}`F` is jointly analytic on
+{lean}`U ×ˢ closedBall 0 R`, boundary-nonvanishing on {lean}`U ×ˢ sphere 0 R`, and has $`0` as its
+unique zero of multiplicity {lean}`d` on {lean}`closedBall 0 R` over $`x_0 \in U`, the symmetric
+zero-polynomial coefficients of $`F (x, \cdot)` in {lean}`ball 0 R` depend analytically on
+$`x \in U` and vanish at {lean}`x₀`. -/
 private theorem exists_analyticOnNhd_zeroPolynomial
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
     {U : Set E} (hU : IsOpen U) (hU_conn : IsPreconnected U) {x₀ : E} (hx₀ : x₀ ∈ U)
@@ -199,8 +212,9 @@ private theorem exists_analyticOnNhd_zeroPolynomial
     exact congrArg _ (funext fun i ↦ by
       rw [Multiset.prod_X_sub_C_coeff (Z x) (by rw [hcard hx]; exact i.isLt.le), hcard hx])
 
-/-- Joint analyticity at `(x₀, 0)` of the Cauchy integral against `(monicOfCoeff (c · x))⁻¹` when
-all lower coefficients `c i` vanish at `x₀`. -/
+/-- Joint analyticity at $`(x_0, 0)` of the Cauchy integral against the reciprocal of
+{name}`TauCeti.Polynomial.monicOfCoeff` of $`i \mapsto c_i(x)` when all lower coefficients $`c(i)`
+vanish at {lean}`x₀`. -/
 private theorem analyticAt_circleIntegral_div_eval_monicOfCoeff
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
     {d : ℕ} {c : Fin d → E → ℂ} {H : E × ℂ → ℂ} {x₀ : E} {R : ℝ} (hR : 0 < R)
@@ -222,8 +236,9 @@ private theorem analyticAt_circleIntegral_div_eval_monicOfCoeff
         (analyticAt_fst.comp_of_eq analyticAt_fst rfl) rfl).prod analyticAt_snd)) ?_)
   simp [Polynomial.eval_monicOfCoeff, hc0, pow_ne_zero d hζ0]
 
-/-- Given the analytic zero-polynomial coefficients `c` of `F` on `U ×ˢ closedBall 0 R`, Cauchy's
-integral formula constructs the jointly analytic nonvanishing Weierstrass unit at `(x₀, 0)`. -/
+/-- Given the analytic zero-polynomial coefficients {lean}`c` of {lean}`F` on
+{lean}`U ×ˢ closedBall 0 R`, Cauchy's integral formula constructs the jointly analytic nonvanishing
+Weierstrass unit at $`(x_0, 0)`. -/
 private theorem exists_analyticAt_weierstrassUnit
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
     {U : Set E} {x₀ : E} (hx₀ : x₀ ∈ U) {R : ℝ} (hR : 0 < R) {d : ℕ}
@@ -253,7 +268,8 @@ private theorem exists_analyticAt_weierstrassUnit
     (fun ζ hζ ↦ hF_an x₀ hx₀ ζ (sphere_subset_closedBall hζ)),
     (hslice hx₀).2, fun _ hx ↦ (hslice hx).1⟩
 
-/-- The polynomial difference kernel coefficients for dividing by `monicOfCoeff c` of degree `d`. -/
+/-- The polynomial difference kernel coefficients for dividing by $`\operatorname{monicOfCoeff}(c)`
+of degree {lean}`d`. -/
 private def divKernelCoeff {d : ℕ} (c : Fin d → ℂ) (k : Fin d) (ζ : ℂ) : ℂ :=
   ζ ^ (d - 1 - (k : ℕ)) +
     ∑ i : Fin d, if (k : ℕ) < (i : ℕ) then c i * ζ ^ ((i : ℕ) - 1 - (k : ℕ)) else 0
@@ -291,9 +307,10 @@ private theorem sub_mul_sum_divKernelCoeff {d : ℕ} (c : Fin d → ℂ) (ζ w :
     Polynomial.eval_monicOfCoeff, mul_sub, Finset.sum_sub_distrib]
   ring
 
-/-- On an open disc `ball 0 R` where `g` is analytic up to the boundary and `monicOfCoeff c` has no
-zeros on `sphere 0 R`, Cauchy's integral formula decomposes `g w` into `(monicOfCoeff c).eval w`
-times a contour-integral quotient plus a degree-`< d` polynomial remainder. -/
+/-- On an open disc {lean}`ball 0 R` where {lean}`g` is analytic up to the boundary and
+$`\operatorname{monicOfCoeff}(c)` has no zeros on {lean}`sphere 0 R`, Cauchy's integral formula
+decomposes {lean}`g w` into {lean}`(Polynomial.monicOfCoeff c).eval w` times a contour-integral
+quotient plus a degree-$`< d` polynomial remainder. -/
 private theorem eq_eval_monicOfCoeff_mul_circleIntegral_add_sum {d : ℕ} (c : Fin d → ℂ)
     {g : ℂ → ℂ} {R : ℝ} (hg : AnalyticOnNhd ℂ g (closedBall 0 R))
     (hP : ∀ ζ ∈ sphere 0 R, (Polynomial.monicOfCoeff c).eval ζ ≠ 0)
@@ -358,12 +375,14 @@ open TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
 
-/-- **Complex analytic Weierstrass preparation theorem.** Let `f : E × ℂ → ℂ` be analytic at
-`(x₀, w₀)` on the product of a finite-dimensional complex normed space `E` with `ℂ`, and suppose
-the vertical slice `w ↦ f (x₀, w)` has finite order of vanishing `d` at `w₀`. Then there exist
-analytic coefficient functions `c : Fin d → E → ℂ` vanishing at `x₀` and an analytic function `u`
-nonvanishing at `(x₀, w₀)` such that near `(x₀, w₀)`,
-`f (x, w) = (TauCeti.Polynomial.monicOfCoeff (fun i ↦ c i x)).eval (w - w₀) * u (x, w)`. -/
+/-- *Complex analytic Weierstrass preparation theorem.* Let
+$`f : E \times \mathbb{C} \to \mathbb{C}` be analytic at $`(x_0, w_0)` on the product of a
+finite-dimensional complex normed space {lean}`E` with $`\mathbb{C}`, and suppose the vertical slice
+$`w \mapsto f (x_0, w)` has finite order of vanishing {lean}`d` at {lean}`w₀`. Then there exist
+analytic coefficient functions $`c : \operatorname{Fin}(d) \to E \to \mathbb{C}` vanishing at
+{lean}`x₀` and an analytic function $`u` nonvanishing at $`(x_0, w_0)` such that near $`(x_0, w_0)`,
+$`f(x, w) = P_x(w - w_0) \cdot u(x, w)`, where $`P_x` is {name}`TauCeti.Polynomial.monicOfCoeff` of
+$`i \mapsto c_i(x)`. -/
 theorem exists_weierstrassPreparation {f : E × ℂ → ℂ} {x₀ : E} {w₀ : ℂ} {d : ℕ}
     (hf : AnalyticAt ℂ f (x₀, w₀)) (hd : analyticOrderAt (fun w ↦ f (x₀, w)) w₀ = d) :
     ∃ (c : Fin d → E → ℂ) (u : E × ℂ → ℂ),
@@ -415,12 +434,15 @@ theorem exists_weierstrassPreparation {f : E × ℂ → ℂ} {x₀ : E} {w₀ : 
   have hw_ball : w - w₀ ∈ ball (0 : ℂ) R := by simpa [dist_eq_norm] using mem_ball.1 hw
   simpa [F, add_sub_cancel] using hFU x hx (w - w₀) hw_ball
 
-/-- **Complex analytic Weierstrass division by a Weierstrass polynomial.** Let `c : Fin d → E → ℂ`
-be analytic at `x₀` with `c i x₀ = 0`, and let `g : E × ℂ → ℂ` be analytic at `(x₀, w₀)`. Then
-there exist `q : E × ℂ → ℂ` analytic at `(x₀, w₀)` and `r : Fin d → E → ℂ` analytic at `x₀` such
-that near `(x₀, w₀)`,
-`g (x, w) = (TauCeti.Polynomial.monicOfCoeff (fun i ↦ c i x)).eval (w - w₀) * q (x, w) +
-  ∑ i : Fin d, r i x * (w - w₀) ^ (i : ℕ)`. -/
+/-- *Complex analytic Weierstrass division by a Weierstrass polynomial.* Let
+{lean}`c : Fin d → E → ℂ` be analytic at {lean}`x₀` with $`c i x_0 = 0`, and let
+$`g : E \times \mathbb{C} \to \mathbb{C}` be analytic at $`(x_0, w_0)`. Then there exist
+$`q : E \times \mathbb{C} \to \mathbb{C}` analytic at $`(x_0, w_0)` and
+$`r : \operatorname{Fin}(d) \to E \to \mathbb{C}` analytic at {lean}`x₀` such that near
+$`(x_0, w_0)`,
+$`g(x, w) = P_x(w - w_0) \cdot q(x, w) + \sum_{i : \operatorname{Fin}(d)} r_i(x) (w - w_0)^i`, where
+$`P_x` is {name}`TauCeti.Polynomial.monicOfCoeff` of $`i \mapsto c_i(x)`.
+-/
 theorem exists_weierstrassDivision_monicOfCoeff {d : ℕ} {c : Fin d → E → ℂ} {g : E × ℂ → ℂ}
     {x₀ : E} {w₀ : ℂ} (hg : AnalyticAt ℂ g (x₀, w₀)) (hc : ∀ i, AnalyticAt ℂ (c i) x₀)
     (hc0 : ∀ i, c i x₀ = 0) :
@@ -475,11 +497,13 @@ theorem exists_weierstrassDivision_monicOfCoeff {d : ℕ} {c : Fin d → E → �
     eq_eval_monicOfCoeff_mul_circleIntegral_add_sum (g := fun ζ ↦ G (x, ζ)) (fun i ↦ c i x)
       (fun ζ hζ ↦ ((hδ_prop hx).1 ζ hζ).curry_right) (hδ_prop hx).2 hw_ball
 
-/-- **Complex analytic Weierstrass division theorem.** Let `f, g : E × ℂ → ℂ` be analytic at
-`(x₀, w₀)` on the product of a finite-dimensional complex normed space `E` with `ℂ`, and suppose
-the vertical slice `w ↦ f (x₀, w)` has finite order of vanishing `d` at `w₀`. Then there exist `q`
-analytic at `(x₀, w₀)` and `r : Fin d → E → ℂ` analytic at `x₀` such that near `(x₀, w₀)`,
-`g (x, w) = f (x, w) * q (x, w) + ∑ i : Fin d, r i x * (w - w₀) ^ (i : ℕ)`. -/
+/-- *Complex analytic Weierstrass division theorem.* Let
+$`f, g : E \times \mathbb{C} \to \mathbb{C}` be analytic at $`(x_0, w_0)` on the product of a
+finite-dimensional complex normed space {lean}`E` with $`\mathbb{C}`, and suppose the vertical slice
+$`w \mapsto f (x_0, w)` has finite order of vanishing {lean}`d` at {lean}`w₀`. Then there exist $`q`
+analytic at $`(x_0, w_0)` and $`r : \operatorname{Fin}(d) \to E \to \mathbb{C}` analytic at
+{lean}`x₀` such that near $`(x_0, w_0)`,
+$`g(x, w) = f(x, w) \cdot q(x, w) + \sum_{i : \operatorname{Fin}(d)} r_i(x) (w - w_0)^i`. -/
 theorem exists_weierstrassDivision {f g : E × ℂ → ℂ} {x₀ : E} {w₀ : ℂ} {d : ℕ}
     (hg : AnalyticAt ℂ g (x₀, w₀)) (hf : AnalyticAt ℂ f (x₀, w₀))
     (hd : analyticOrderAt (fun w ↦ f (x₀, w)) w₀ = d) :

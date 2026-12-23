@@ -11,28 +11,35 @@ public import TauCeti.Analysis.Sobolev.W1p.Zero
 import TauCeti.Analysis.Complex.Wirtinger.CompactPerturbationExamples
 import TauCeti.Analysis.Complex.Wirtinger.Weyl
 import TauCeti.Analysis.Sobolev.W1p.Multiplication
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The real-trace Sobolev gauge for the disc
 
-This file studies complex functions on the unit disc `D = unitBallOpens ℂ` built from a pair of
-real `W^{1,p}` components (`RealTracePair p`), the imaginary one in the zero-boundary submodule
-`W^{1,p}_0(D)`, the Sobolev closure of compactly supported smooth functions. At finite exponents
-this submodule is the kernel of the unit-circle trace
-(`TauCeti.W1p.mem_w1p0Submodule_iff_complexUnitDiscFrontierTraceL_eq_zero`). At exponent infinity
-it is strictly smaller than the class of Sobolev functions whose continuous representatives vanish
-on the circle.
+This file studies complex functions on the unit disc
+{forward_lean (ns := TauCeti.DiscRealTraceGauge.Solves)}`D = unitBallOpens ℂ` built from a pair of
+real $`W^{1,p}` components ({forward}`TauCeti.DiscRealTraceGauge.RealTracePair` at exponent $`p`),
+the imaginary one in the zero-boundary submodule $`W^{1,p}_0(D)`, the Sobolev
+closure of compactly supported smooth functions. At finite exponents this submodule is the
+kernel of the unit-circle trace
+({name (scope := "TauCeti.Analysis.Sobolev.LipschitzDomain.Examples.Disc")}`TauCeti.W1p.mem_w1p0Submodule_iff_complexUnitDiscFrontierTraceL_eq_zero`).
+At exponent infinity it is strictly smaller than the class of Sobolev functions whose continuous
+representatives vanish on the circle.
 
-Multiplication of both components by the positive real weight `exp (2 * t * z.re)` is a bounded
-real-linear automorphism of `RealTracePair p` (`TauCeti.DiscRealTraceGauge.gaugeEquiv`). It
-conjugates the weak equation `\bar∂u + t * u = 0` (`TauCeti.DiscRealTraceGauge.Solves t`) to the
-unperturbed equation `\bar∂u = 0`. Weyl's lemma then writes every solution as the antiholomorphic
-exponential `exp (-t * conj z)` times a holomorphic function, and the inverse gauge of the
-constant section one, `exp (-2 * t * z.re)`, is a nonzero solution for every `t`.
+Multiplication of both components by the positive real weight
+$`\exp(2 \cdot t \cdot \operatorname{re}(z))` is a bounded real-linear automorphism of the real
+trace pairs with exponent $`p` ({forward}`TauCeti.DiscRealTraceGauge.gaugeEquiv`). It conjugates the
+weak equation $`\bar\partial u + t \cdot u = 0` ({forward}`TauCeti.DiscRealTraceGauge.Solves` at
+$`t`) to the unperturbed equation $`\bar\partial u = 0`. Weyl's lemma then writes every solution as
+the antiholomorphic exponential $`\exp(-t \cdot \operatorname{conj}(z))` times a holomorphic
+function, and the inverse gauge of the constant section one,
+$`\exp(-2 \cdot t \cdot \operatorname{re}(z))`, is a nonzero solution for every $`t`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Appendix C.1.
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Appendix C.1.
 -/
 
 public section
@@ -58,8 +65,8 @@ private theorem fderiv_weight (t : ℝ) (z : ℂ) :
   unfold weight
   rw [hd.exp.fderiv, smul_smul, mul_comm]
 
-/-- The conjugate Wirtinger derivative of the weight `exp (2 * t * z.re)` is `t` times the
-weight. -/
+/-- The conjugate Wirtinger derivative of the weight {lean}`exp (2 * t * z.re)` is {lean}`t` times
+the weight. -/
 private theorem conjWirtinger_weight (t : ℝ) (z : ℂ) :
     (2⁻¹ : ℂ) * ((fderiv ℝ (weight t) z 1 : ℂ) + I * (fderiv ℝ (weight t) z I : ℂ)) =
       t * weight t z := by
@@ -100,13 +107,13 @@ private theorem weight_mul_neg (t : ℝ) (z : ℂ) : weight (-t) z * weight t z 
   convert Real.exp_zero using 1
   ring_nf
 
-/-- Multiplying by the weights for `t` and `-t` cancels. -/
+/-- Multiplying by the weights for {lean}`t` and $`-t` cancels. -/
 private theorem weight_neg_smul_weight_smul {M : Type*} [AddCommGroup M] [Module ℝ M]
     (t : ℝ) (z : ℂ) (a : M) : weight (-t) z • weight t z • a = a := by
   rw [smul_smul, weight_mul_neg, one_smul]
 
-/-- A pair of real Sobolev components on the disc whose imaginary component is in `W^{1,p}_0`.
-For finite `p` this is the zero imaginary frontier trace condition. At infinity the
+/-- A pair of real Sobolev components on the disc whose imaginary component is in $`W^{1,p}_0`.
+For finite {lean}`p` this is the zero imaginary frontier trace condition. At infinity the
 closure of the compactly supported smooth functions gives a stricter condition. -/
 abbrev RealTracePair (p : ℝ≥0∞) [Fact (1 ≤ p)] :=
   W1p volume D p × w1p0Submodule volume D p
@@ -181,7 +188,8 @@ theorem pairDerivative_apply (u : RealTracePair p) (z w : ℂ) :
       (inner ℝ (W1p.gradient u.1 z) w : ℂ) + (inner ℝ (W1p.gradient u.2.val z) w : ℂ) * I := by
   simp [pairDerivative, mul_comm]
 
-/-- `pairDerivative u` is the weak derivative of the complex value of `u` on the disc. -/
+/-- {lean}`pairDerivative u` is the weak derivative of the complex value of {lean}`u` on the disc.
+-/
 theorem hasWeakFDerivOn_pairValue (u : RealTracePair p) :
     HasWeakFDerivOn volume D (pairValue u) (pairDerivative u) := by
   have hR := (W1p.hasWeakFDerivOn u.1).clm_comp Complex.ofRealCLM
@@ -234,8 +242,8 @@ private theorem gaugeL_neg_apply (t : ℝ) (u : RealTracePair p) :
   Prod.ext (gaugeComponentL_neg_apply t u.1)
     (Subtype.ext (gaugeComponentL_neg_apply t u.2.val))
 
-/-- Multiplication by the real weight `exp (2 * t * z.re)` preserves the condition
-that the imaginary component belongs to `W^{1,p}_0`. The bounded inverse uses `-t`. -/
+/-- Multiplication by the real weight $`\exp(2 \cdot t \cdot \operatorname{re}(z))` preserves the
+condition that the imaginary component belongs to $`W^{1,p}_0`. The bounded inverse uses $`-t`. -/
 def gaugeEquiv (t : ℝ) : RealTracePair p ≃L[ℝ] RealTracePair p :=
   ContinuousLinearEquiv.ofContinuousLinearMap (gaugeL t) (gaugeL (-t))
     (ContinuousLinearMap.ext fun u ↦ by
@@ -277,7 +285,7 @@ theorem pairValue_gaugeEquiv_symm_ae (t : ℝ) (u : RealTracePair p) :
   rw [gaugeEquiv_symm_apply]
   simpa only [weight, mul_neg, neg_mul] using pairValue_gaugeL (-t) u
 
-/-- The weak equation `\bar∂u + t * u = 0` on the disc. -/
+/-- The weak equation $`\bar\partial u + t \cdot u = 0` on the disc. -/
 def Solves (t : ℝ) (u : RealTracePair p) : Prop :=
   HasWeakConjWirtingerDerivOn volume D (pairValue u) (fun z ↦ -(t : ℂ) * pairValue u z)
 
@@ -338,8 +346,8 @@ private theorem ofReal_weight_neg (t : ℝ) (z : ℂ) :
   rw [weight, h, Complex.ofReal_exp_neg_two_mul_re]
   simp only [map_mul, conj_ofReal, ← neg_mul]
 
-/-- A solution agrees almost everywhere with `exp (-t * conj z) * h z` for a function `h`
-differentiable on the disc. -/
+/-- A solution agrees almost everywhere with $`\exp(-t \cdot \operatorname{conj}(z)) \cdot h(z)` for
+a function $`h` differentiable on the disc. -/
 theorem Solves.exists_differentiableOn_ae_eq_cexp_mul {t : ℝ} {u : RealTracePair p}
     (hu : Solves t u) :
     ∃ h : ℂ → ℂ, DifferentiableOn ℂ h D ∧
@@ -365,7 +373,7 @@ theorem constantOne_fst : (constantOne (p := p)).1 = W1p.const 1 :=
 theorem coe_constantOne_snd : ((constantOne (p := p)).2 : W1p volume D p) = 0 :=
   (rfl)
 
-/-- The section `constantOne` has complex value one almost everywhere. -/
+/-- The section {name}`constantOne` has complex value one almost everywhere. -/
 theorem pairValue_constantOne_ae :
     pairValue (constantOne (p := p)) =ᵐ[volume.restrict D] fun _ ↦ (1 : ℂ) := by
   filter_upwards [W1p.value_const_ae (mu := volume) (Omega := D) (p := p) 1,
@@ -380,8 +388,9 @@ theorem solves_zero_constantOne : Solves 0 (constantOne (p := p)) := by
       (μ := volume) (Ω := D) (u := fun _ ↦ (1 : ℂ)) contDiffOn_const).2 (differentiableOn_const 1)
   exact (solves_zero_iff _).2 (hc.congr_ae (pairValue_constantOne_ae (p := p)).symm)
 
-/-- For every `t`, the weak equation `\bar∂u + t * u = 0` has the nonzero real Sobolev solution
-`exp (-2 * t * z.re)`, the inverse gauge of the constant section one. -/
+/-- For every {lean}`t`, the weak equation $`\bar\partial u + t \cdot u = 0` has the nonzero real
+Sobolev solution $`\exp(-2 \cdot t \cdot \operatorname{re}(z))`, the inverse gauge of the constant
+section one. -/
 theorem exists_nonzero_solves (t : ℝ) : ∃ u : RealTracePair p, u ≠ 0 ∧ Solves t u ∧
     pairValue u =ᵐ[volume.restrict D] fun z : ℂ ↦ ((Real.exp (-2 * t * z.re) : ℝ) : ℂ) := by
   let u := (gaugeEquiv (p := p) t).symm constantOne

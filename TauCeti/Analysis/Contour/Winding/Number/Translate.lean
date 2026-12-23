@@ -6,6 +6,9 @@ Authors: Chris Birkbeck
 module
 
 public import TauCeti.Analysis.Contour.NullHomologous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Translation invariance for contour winding numbers
@@ -20,10 +23,10 @@ crossing point to the origin before applying the model computation.
 
 ## Main results
 
-* `Contour.windingNumber_translate` — translating the curve and base point together preserves
-  the generalized winding number.
-* `Contour.IsNullHomologous.translate` — null-homology is preserved by translating both the
-  curve and the ambient set.
+* {forward (full := TauCeti.Contour.windingNumber_translate)}`Contour.windingNumber_translate` —
+  translating the curve and base point together preserves the generalized winding number.
+* {forward (full := TauCeti.Contour.IsNullHomologous.translate)}`Contour.IsNullHomologous.translate`
+  — null-homology is preserved by translating both the curve and the ambient set.
 
 ## Provenance
 

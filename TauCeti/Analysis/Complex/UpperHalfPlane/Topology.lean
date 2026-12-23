@@ -42,24 +42,28 @@ upper half-plane and tending to infinity there, the map $`w \mapsto b / (f (-w^{
 by $`0` at the origin is continuous, and, for $`b \ne 0`, injective when $`f` is, on a half-ball
 where $`f (-w^{-1}) \ne c` at nonzero $`w`.
 
-A function on the upper half-plane, extended to $`\mathbb{C}` by `ofComplex`, is periodic with a
-real period exactly when the original function is invariant under the corresponding translation.
+A function on the upper half-plane, extended to $`\mathbb{C}` by {name}`UpperHalfPlane.ofComplex`,
+is periodic with a real period exactly when the original function is invariant under the
+corresponding translation.
 
 A closed rectangle $`[a, b] \times [c, d]` with $`0 < c` lies in $`\mathbb{H}` and is compact there.
 
 The real-part map $`re : \mathbb{H} \to \mathbb{R}` is continuous and open, so taking closures
 commutes with taking preimages under it. In particular the closure of the open half-plane
-`{z | a < z.re}` is the closed half-plane `{z | a ≤ z.re}`, and likewise for `{z | z.re < a}`.
+{forward_lean (ns := TauCeti.UpperHalfPlane)}`{z : UpperHalfPlane | a < z.re}` is the closed
+half-plane {forward_lean (ns := TauCeti.UpperHalfPlane)}`{z : UpperHalfPlane | a ≤ z.re}`, and
+likewise for {forward_lean (ns := TauCeti.UpperHalfPlane)}`{z : UpperHalfPlane | z.re < a}`.
 
-Since `w ↦ re w + exp (im w) i` is a continuous bijection from $`\mathbb{C}` onto $`\mathbb{H}`, the
-complement of a countable subset of $`\mathbb{H}` is path connected and dense, as it is in the
-plane. Removing countably many points, such as the vertices of a tessellation, therefore keeps
-$`\mathbb{H}` connected.
+Since $`w \mapsto \operatorname{re} w + \exp(\operatorname{im} w)\, i` is a continuous bijection
+from $`\mathbb{C}` onto $`\mathbb{H}`, the complement of a countable subset of $`\mathbb{H}` is path
+connected and dense, as it is in the plane. Removing countably many points, such as the vertices of
+a tessellation, therefore keeps $`\mathbb{H}` connected.
 
 ## Main declarations
 
 * {forward}`TauCeti.add_mul_I_mem_upperHalfPlaneSet`: $`x + y i \in \mathbb{C}_+` for $`y > 0`.
-* {forward}`TauCeti.reProdIm_univ_Ioi_zero`: `ℂ₊ = univ ×ℂ Ioi 0`.
+* {forward}`TauCeti.reProdIm_univ_Ioi_zero`:
+  $`\mathbb{C}_+ = \operatorname{univ} \times_{\mathbb{C}} \operatorname{Ioi}(0)`.
 * {forward}`Real.nhdsWithin_upperHalfPlaneSet_neBot`.
 * {forward}`Real.tendsto_im_nhdsWithin_upperHalfPlaneSet`,
   {forward}`Real.tendsto_re_nhdsWithin_upperHalfPlaneSet`: the coordinates along the half-plane at a
@@ -77,7 +81,8 @@ $`\mathbb{H}` connected.
   the map $`w \mapsto -w^{-1}` preserves the closed upper half-plane and sends punctured half-discs
   about $`0` to the half-plane outside discs.
 * {forward}`TauCeti.im_neg_inv`, {forward}`TauCeti.im_mul_im_neg_inv_le_one`:
-  `Im(-1 / w) = Im w / |w|²`, so $`\operatorname{Im} w \cdot \operatorname{Im}(-1 / w) \le 1`.
+  $`\operatorname{Im}(-1 / w) = \operatorname{Im} w / |w|^2`, so
+  $`\operatorname{Im} w \cdot \operatorname{Im}(-1 / w) \le 1`.
 * {forward}`TauCeti.bijOn_const_sub_inv_upperHalfPlaneSet`.
 * {forward}`TauCeti.tendsto_neg_inv_cobounded`,
   {forward}`TauCeti.tendsto_comp_neg_inv_nhdsWithin_zero`,
@@ -112,7 +117,7 @@ public section
 
 open Bornology Complex Filter Metric Set Topology UpperHalfPlane
 
-/-- A point `x + y i` with $`y > 0` lies in the upper half-plane. -/
+/-- A point $`x + y i` with $`y > 0` lies in the upper half-plane. -/
 theorem TauCeti.add_mul_I_mem_upperHalfPlaneSet (x : ℝ) {y : ℝ} (hy : 0 < y) :
     (x : ℂ) + y * Complex.I ∈ upperHalfPlaneSet := by
   simpa using hy
@@ -260,7 +265,7 @@ theorem notMem_image_upperHalfPlaneSet_of_im_eq_zero {f : ℂ → ℂ}
   have hyz : y = z := hfi hypos.le hz.symm.le heq
   simp [upperHalfPlaneSet, hyz, hz] at hy
 
-/-- The imaginary part of $`-w^{-1}` is `Im w / |w|²`. -/
+/-- The imaginary part of $`-w^{-1}` is $`\operatorname{Im} w / |w|^2`. -/
 theorem im_neg_inv (w : ℂ) : (-w⁻¹).im = w.im / normSq w := by
   simp [neg_div]
 
@@ -277,16 +282,18 @@ theorem im_neg_inv_pos {w : ℂ} : 0 < (-w⁻¹).im ↔ 0 < w.im := by
   · simp
   · rw [im_neg_inv, lt_div_iff₀ (normSq_pos.mpr hw), zero_mul]
 
-/-- `Im w · Im(-1 / w) = (Im w)² / |w|² ≤ 1` for every complex {lean}`w`. -/
+/-- $`\operatorname{Im} w \cdot \operatorname{Im}(-1 / w) = (\operatorname{Im} w)^2 / |w|^2 \le 1`
+for every complex {lean}`w`. -/
 theorem im_mul_im_neg_inv_le_one (w : ℂ) : w.im * (-w⁻¹).im ≤ 1 := by
   rcases eq_or_ne w 0 with rfl | hw
   · simp
   rw [im_neg_inv, ← mul_div_assoc, div_le_one (normSq_pos.2 hw), normSq_apply]
   nlinarith [mul_self_nonneg w.re]
 
-/-- The map $`w \mapsto -w^{-1}` sends the punctured half-disc `{0 ≤ im w} ∩ B(0, R⁻¹) \ {0}` into
-the part `{0 ≤ im z} ∩ {‖z‖ > R}` of the closed upper half-plane outside the disc of radius
-{lean}`R`. -/
+/-- The map $`w \mapsto -w^{-1}` sends the punctured half-disc
+$`\{0 \le \operatorname{im} w\} \cap B(0, R^{-1}) \setminus \{0\}` into the part
+$`\{0 \le \operatorname{im} z\} \cap \{\|z\| > R\}` of the closed upper half-plane outside the disc
+of radius {lean}`R`. -/
 theorem mapsTo_neg_inv_inter_ball_diff_singleton (R : ℝ) :
     MapsTo (fun w : ℂ ↦ -w⁻¹) ({z | 0 ≤ z.im} ∩ (ball 0 R⁻¹ \ {0}))
       ({z | 0 ≤ z.im} ∩ (closedBall 0 R)ᶜ) := fun w hw ↦
@@ -469,7 +476,7 @@ theorem injOn_update_div_sub_neg_inv {f : ℂ → ℂ} {r : ℝ} {c b : ℂ} (hb
   simp only [inv_div, div_left_inj₀ hb, sub_left_inj] at h'
   simpa using hfi (im_neg_inv_nonneg.mpr hw₁.1.2) (im_neg_inv_nonneg.mpr hw₂.1.2) h'
 
-/-- The upper half-plane `{z | 0 < z.im}` as an open subset of $`\mathbb{C}`. -/
+/-- The upper half-plane {lean}`{z : ℂ | 0 < z.im}` as an open subset of $`\mathbb{C}`. -/
 def upperHalfPlaneOpens : TopologicalSpace.Opens ℂ :=
   ⟨upperHalfPlaneSet, isOpen_upperHalfPlaneSet⟩
 
@@ -573,7 +580,7 @@ theorem isCompact_setOf_re_mem_Icc_im_mem_Icc {a b c d : ℝ} (hc : 0 < c) :
     (isCompact_Icc.reProdIm isCompact_Icc)
 
 /-- There is a continuous bijection from $`\mathbb{C}` onto $`\mathbb{H}`, namely
-`w ↦ re w + exp (im w) i`. -/
+$`w \mapsto \operatorname{re} w + \exp(\operatorname{im} w)\, i`. -/
 theorem exists_continuous_bijective_complex :
     ∃ f : ℂ → ℍ, Continuous f ∧ Function.Bijective f := by
   refine ⟨fun w ↦ ⟨w.re + Real.exp w.im * Complex.I,

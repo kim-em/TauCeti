@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Convex.Exposed
 import TauCeti.Analysis.Convex.Separation
 
+set_option doc.verso true
+
 /-!
 # Opposite exposing functionals at a common facet
 
@@ -25,10 +27,14 @@ open Module in
 /-- Two convex sets with the same affine span admit opposite exposing functionals for a
 common facet when the second set misses the relative interior of the first.
 
-Adapted from `Mei/Analysis/Convex/Exposed/Separation.lean` in
+Adapted from [Mei/Analysis/Convex/Exposed/Separation.lean][Separation] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
-Original copyright (c) 2026 Mei contributors. Original author: Codex. -/
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0).
+Original copyright (c) 2026 Mei contributors. Original author: Codex.
+
+[Separation]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Analysis/Convex/Exposed/Separation.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
+-/
 theorem exists_opposite_exposing {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     [FiniteDimensional ℝ V] {P Q F : Set V} (hF : IsExposed ℝ P F) (hG : IsExposed ℝ Q F)
     (hP : Convex ℝ P) (hQ : Convex ℝ Q) (hne : F.Nonempty)

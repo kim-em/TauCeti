@@ -7,18 +7,21 @@ module
 
 public import TauCeti.Analysis.Complex.Wirtinger.Basic
 public import TauCeti.Analysis.Green.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Planar curls of the Wirtinger coordinate pairs
 
-For a real-differentiable scalar map `F = u + i v : ℂ → ℂ`, the planar curls of the real
-coordinate pairs `(u, -v)` and `(v, u)` entering Green's theorem for `F dz` are `-2 Im (\bar∂ F)`
-and `2 Re (\bar∂ F)`.
+For a real-differentiable scalar map $`F = u + i v : \mathbb{C} \to \mathbb{C}`, the planar curls of
+the real coordinate pairs $`(u, -v)` and $`(v, u)` entering Green's theorem for $`F\,dz` are
+$`-2 \operatorname{Im}(\bar\partial F)` and $`2 \operatorname{Re}(\bar\partial F)`.
 
 ## Main results
 
-* `TauCeti.curl_re_neg_im_eq_neg_two_mul_im_conjWirtingerDeriv`
-* `TauCeti.curl_im_re_eq_two_mul_re_conjWirtingerDeriv`
+* {forward}`TauCeti.curl_re_neg_im_eq_neg_two_mul_im_conjWirtingerDeriv`
+* {forward}`TauCeti.curl_im_re_eq_two_mul_re_conjWirtingerDeriv`
 -/
 
 public section
@@ -29,7 +32,8 @@ open Complex
 
 namespace TauCeti
 
-/-- For real-differentiable `F = u + i v`, the curl of `(u, -v)` is `-2 Im (\bar∂ F)`. -/
+/-- For real-differentiable $`F = u + i v`, the curl of $`(u, -v)` is
+$`-2 \operatorname{Im}(\bar\partial F)`. -/
 theorem curl_re_neg_im_eq_neg_two_mul_im_conjWirtingerDeriv {F : ℂ → ℂ} {z : ℂ}
     (hF : DifferentiableAt ℝ F z) :
     Green.curl (fun w ↦ (F w).re) (fun w ↦ -(F w).im) z =
@@ -45,7 +49,8 @@ theorem curl_re_neg_im_eq_neg_two_mul_im_conjWirtingerDeriv {F : ℂ → ℂ} {z
     mul_one]
   ring
 
-/-- For real-differentiable `F = u + i v`, the curl of `(v, u)` is `2 Re (\bar∂ F)`. -/
+/-- For real-differentiable $`F = u + i v`, the curl of $`(v, u)` is
+$`2 \operatorname{Re}(\bar\partial F)`. -/
 theorem curl_im_re_eq_two_mul_re_conjWirtingerDeriv {F : ℂ → ℂ} {z : ℂ}
     (hF : DifferentiableAt ℝ F z) :
     Green.curl (fun w ↦ (F w).im) (fun w ↦ (F w).re) z =

@@ -14,58 +14,66 @@ import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 import TauCeti.Analysis.Analytic.Order
 import Mathlib.Data.Finsupp.Multiset
 import Mathlib.Topology.Algebra.Polynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Zero multiplicities of functions with local power factorizations
 
-A function `n : ℂ → ℕ` is a **zero multiplicity function** of `f : ℂ → ℂ`
-(`TauCeti.IsZeroMultiplicity f n`) if near every point `z` the function factors as
+A function $`n : \mathbb{C} \to \mathbb{N}` is a *zero multiplicity function* of
+$`f : \mathbb{C} \to \mathbb{C}` ({forward_lean}`TauCeti.IsZeroMultiplicity f n`) if near every
+point $`z` the function factors as
 
-`f w = (w - z) ^ n z * v w`,  with `v` continuous at `z` and `v z ≠ 0`.
+$`f(w) = (w - z)^{n(z)} v(w)`,  with $`v` continuous at $`z` and $`v z \ne 0`.
 
 No holomorphy is assumed. This is the local form that the similarity principle
-(`TauCeti.exists_contDiffAt_pow_mul_of_conjWirtingerDeriv_apply_one_eq_mul`) gives for solutions
-of `∂bar f = a f`, for instance for the section of a plane vortex, and it is the hypothesis of the
-topological argument principle `TauCeti.finsum_eq_of_tendsto_mul_inv_pow`. The exponent of such a
-factorization is unique (`ContinuousAt.eq_of_eventually_sub_pow_smul_eq`), so `f` has at most one
-zero multiplicity function (`TauCeti.IsZeroMultiplicity.unique`); it is positive exactly at the
-zeros of `f`. Likewise, a multiset of points of a set `s` whose counts are the exponents of local
-factorizations of `f` at the points of `s` is unique
-(`TauCeti.multiset_eq_of_eventually_eq_pow_mul`).
+({name (scope := "TauCeti.Analysis.Complex.Wirtinger.Similarity.Basic")}`TauCeti.exists_contDiffAt_pow_mul_of_conjWirtingerDeriv_apply_one_eq_mul`)
+gives for solutions of $`\partial\operatorname{bar}(f) = a(f)`, for instance for the section of a
+plane vortex, and it is the hypothesis of the topological argument principle
+{name}`TauCeti.finsum_eq_of_tendsto_mul_inv_pow`. The exponent of such a factorization is unique
+({name}`ContinuousAt.eq_of_eventually_sub_pow_smul_eq`), so $`f` has at most one zero multiplicity
+function ({forward}`TauCeti.IsZeroMultiplicity.unique`); it is positive exactly at the zeros of
+$`f`. Likewise, a multiset of points of a set $`s` whose counts are the exponents of local
+factorizations of $`f` at the points of $`s` is unique
+({forward}`TauCeti.multiset_eq_of_eventually_eq_pow_mul`).
 
-Near `z`, `f` vanishes to every order `k ≤ n z`: `‖f w‖ ≤ C ‖w - z‖ ^ k`
-(`TauCeti.IsZeroMultiplicity.exists_eventually_norm_le_mul_pow`).
+Near $`z`, $`f` vanishes to every order $`k \le n z`: $`\|f w\| \le C \|w - z\|^k`
+({forward}`TauCeti.IsZeroMultiplicity.exists_eventually_norm_le_mul_pow`).
 
 This file proves how zero multiplicities transform:
 
-* under an affine change of variable `w ↦ c w + a` with `c ≠ 0`, the multiplicity is pulled back
-  (`TauCeti.IsZeroMultiplicity.comp_mul_add`), and under `w ↦ c w` the divisor `D` becomes
-  `c⁻¹ D` (`TauCeti.IsZeroMultiplicity.comp_const_mul`);
-* under products, multiplicities add (`TauCeti.IsZeroMultiplicity.mul`); the functions with
+* under an affine change of variable $`w \mapsto c w + a` with $`c \ne 0`, the multiplicity is
+  pulled back ({forward}`TauCeti.IsZeroMultiplicity.comp_mul_add`), and under $`w \mapsto c w` the
+  divisor $`D` becomes $`c^{-1} D` ({forward}`TauCeti.IsZeroMultiplicity.comp_const_mul`);
+* under products, multiplicities add ({forward}`TauCeti.IsZeroMultiplicity.mul`); the functions with
   multiplicity zero are the continuous functions without zeros
-  (`TauCeti.isZeroMultiplicity_zero_iff`), so multiplying by such a function does not change the
-  multiplicity;
+  ({forward}`TauCeti.isZeroMultiplicity_zero_iff`), so multiplying by such a function does not
+  change the multiplicity;
 * a nonzero polynomial has its root multiplicities as zero multiplicity function
-  (`TauCeti.isZeroMultiplicity_eval_rootMultiplicity`), in particular `∏ (w - a)` over a multiset
-  `D` has multiplicity `count · D` (`TauCeti.isZeroMultiplicity_prod_sub`).
+  ({forward}`TauCeti.isZeroMultiplicity_eval_rootMultiplicity`), in particular $`\prod (w - a)` over
+  a multiset $`D` has multiplicity $`\operatorname{count}(\cdot, D)`
+  ({forward}`TauCeti.isZeroMultiplicity_prod_sub`).
 
-If `f` has no zeros near infinity, its multiplicities are the counts of a multiset of points,
-which they determine: the divisor of zeros of `f` (`TauCeti.IsZeroMultiplicity.exists_eq_count`).
-Then `f` is `exp L` times the product of the linear factors of its divisor, for a continuous `L`
-(`TauCeti.IsZeroMultiplicity.exists_continuous_eq_exp_mul_prod_pow`).
-When moreover `f(z) (z / |z|)⁻ᵐ → 1` at infinity, that divisor has `m` points
-(`TauCeti.IsZeroMultiplicity.card_eq_of_tendsto_mul_inv_pow`), so at most `m` distinct ones
-(`TauCeti.IsZeroMultiplicity.card_toFinset_le_of_tendsto_mul_inv_pow`).
+If $`f` has no zeros near infinity, its multiplicities are the counts of a multiset of points, which
+they determine: the divisor of zeros of $`f`
+({forward}`TauCeti.IsZeroMultiplicity.exists_eq_count`). Then $`f` is $`\exp L` times the product of
+the linear factors of its divisor, for a continuous $`L`
+({forward}`TauCeti.IsZeroMultiplicity.exists_continuous_eq_exp_mul_prod_pow`). When moreover
+$`f(z) (z / |z|)^{-m} \to 1` at infinity, that divisor has $`m` points
+({forward}`TauCeti.IsZeroMultiplicity.card_eq_of_tendsto_mul_inv_pow`), so at most $`m` distinct
+ones ({forward}`TauCeti.IsZeroMultiplicity.card_toFinset_le_of_tendsto_mul_inv_pow`).
 
-Divisibility of a holomorphic function `H` by `f` near `z` is measured by the analytic order of
-`H`: if `H = f u` near `z` with `u` continuous at `z`, then `H` vanishes to order at least `n z`
-(`TauCeti.IsZeroMultiplicity.natCast_le_analyticOrderAt_of_eventually_eq_mul`); conversely, if `H`
-vanishes to order at least `n` and `f = (w - z) ^ n v` with `v` of class `Cᵏ` at `z` and nonzero
-there, then `H = f K` near `z` with `K` of class `Cᵏ` at `z`
-(`TauCeti.exists_contDiffAt_eventually_eq_mul_of_natCast_le_analyticOrderAt`).
-Consequently, if `f G₁ + E H₁ = f G₂ + E H₂` near `z` with `G₁`, `G₂`, `E` continuous at `z`,
-`E z ≠ 0` and `H₁`, `H₂` holomorphic at `z`, then `H₁` and `H₂` have the same derivatives at `z` of
-order below `n z` (`TauCeti.IsZeroMultiplicity.iteratedDeriv_eq_of_eventually_mul_add_mul_eq`).
+Divisibility of a holomorphic function $`H` by $`f` near $`z` is measured by the analytic order of
+$`H`: if $`H = f u` near $`z` with $`u` continuous at $`z`, then $`H` vanishes to order at least
+$`n(z)` ({forward}`TauCeti.IsZeroMultiplicity.natCast_le_analyticOrderAt_of_eventually_eq_mul`);
+conversely, if $`H` vanishes to order at least $`n` and $`f = (w - z)^n v` with $`v` of class $`C^k`
+at $`z` and nonzero there, then $`H = f K` near $`z` with $`K` of class $`C^k` at $`z`
+({forward}`TauCeti.exists_contDiffAt_eventually_eq_mul_of_natCast_le_analyticOrderAt`).
+Consequently, if $`f G_1 + E H_1 = f G_2 + E H_2` near $`z` with $`G_1`, $`G_2`, $`E` continuous at
+$`z`, $`E z \ne 0` and $`H_1`, $`H_2` holomorphic at $`z`, then $`H_1` and $`H_2` have the same
+derivatives at $`z` of order below $`n(z)`
+({forward}`TauCeti.IsZeroMultiplicity.iteratedDeriv_eq_of_eventually_mul_add_mul_eq`).
 -/
 
 public section
@@ -74,8 +82,8 @@ namespace TauCeti
 
 open Filter Polynomial Topology
 
-/-- `n` is a **zero multiplicity function** of `f`: near every point `z`, `f` factors as
-`f w = (w - z) ^ n z * v w` with `v` continuous at `z` and `v z ≠ 0`. -/
+/-- {lean}`n` is a *zero multiplicity function* of {lean}`f`: near every point $`z`, {lean}`f`
+factors as $`f(w) = (w - z)^{n(z)} v(w)` with $`v` continuous at $`z` and $`v z \ne 0`. -/
 def IsZeroMultiplicity (f : ℂ → ℂ) (n : ℂ → ℕ) : Prop :=
   ∀ z, ∃ v : ℂ → ℂ, ContinuousAt v z ∧ v z ≠ 0 ∧ ∀ᶠ w in 𝓝 z, f w = (w - z) ^ n z * v w
 
@@ -87,10 +95,10 @@ theorem isZeroMultiplicity_iff :
       ∀ z, ∃ v : ℂ → ℂ, ContinuousAt v z ∧ v z ≠ 0 ∧ ∀ᶠ w in 𝓝 z, f w = (w - z) ^ n z * v w :=
   Iff.rfl
 
-/-- **Uniqueness of a zero multiset on a set.** Two multisets of points of a set `s` whose counts
-are the exponents of local factorizations `f w = (w - z) ^ D.count z * v w` at every `z ∈ s`, with
-`v` continuous and nonzero at `z`, are equal: the exponent of such a factorization is unique
-(`ContinuousAt.eq_of_eventually_sub_pow_smul_eq`). -/
+/-- *Uniqueness of a zero multiset on a set.* Two multisets of points of a set {lean}`s` whose
+counts are the exponents of local factorizations $`f(w) = (w - z)^{\operatorname{count}(z, D)} v(w)`
+at every $`z \in s`, with $`v` continuous and nonzero at $`z`, are equal: the exponent of such a
+factorization is unique ({name}`ContinuousAt.eq_of_eventually_sub_pow_smul_eq`). -/
 theorem multiset_eq_of_eventually_eq_pow_mul {s : Set ℂ} {D D' : Multiset ℂ}
     (hD : ∀ z ∈ D, z ∈ s) (hD' : ∀ z ∈ D', z ∈ s)
     (hDf : ∀ z ∈ s, ∃ v : ℂ → ℂ, ContinuousAt v z ∧ v z ≠ 0 ∧
@@ -109,7 +117,7 @@ theorem multiset_eq_of_eventually_eq_pow_mul {s : Set ℂ} {D D' : Multiset ℂ}
 
 namespace IsZeroMultiplicity
 
-/-- **Uniqueness of zero multiplicities.** A function has at most one zero multiplicity
+/-- *Uniqueness of zero multiplicities.* A function has at most one zero multiplicity
 function. -/
 theorem unique (h : IsZeroMultiplicity f n) (h' : IsZeroMultiplicity f n') : n = n' :=
   funext fun z ↦ by
@@ -131,18 +139,18 @@ theorem exists_ne_zero (h : IsZeroMultiplicity f n) : ∃ w, f w ≠ 0 := by
     nhdsWithin_le_nhds).and (self_mem_nhdsWithin (s := {0}ᶜ))).exists
   exact ⟨w, by rw [hw]; exact mul_ne_zero (pow_ne_zero _ (sub_ne_zero.2 hw₀)) hvw⟩
 
-/-- The multiplicity vanishes exactly off the zeros of `f`. -/
+/-- The multiplicity vanishes exactly off the zeros of {lean}`f`. -/
 theorem eq_zero_iff (h : IsZeroMultiplicity f n) {z : ℂ} : n z = 0 ↔ f z ≠ 0 := by
   obtain ⟨v, -, hv₀, hf⟩ := isZeroMultiplicity_iff.1 h z
   rw [hf.self_of_nhds, sub_self]
   rcases eq_or_ne (n z) 0 with hz | hz <;> simp [hz, hv₀]
 
-/-- The multiplicity is positive exactly at the zeros of `f`. -/
+/-- The multiplicity is positive exactly at the zeros of {lean}`f`. -/
 theorem pos_iff (h : IsZeroMultiplicity f n) {z : ℂ} : 0 < n z ↔ f z = 0 := by
   rw [Nat.pos_iff_ne_zero, Ne, h.eq_zero_iff, not_not]
 
-/-- A function vanishes at `z` at least to every order `k` up to its multiplicity there:
-`‖f w‖ ≤ C ‖w - z‖ ^ k` near `z`. -/
+/-- A function vanishes at {lean}`z` at least to every order {lean}`k` up to its multiplicity there:
+$`\|f w\| \le C \|w - z\|^k` near {lean}`z`. -/
 theorem exists_eventually_norm_le_mul_pow (h : IsZeroMultiplicity f n) {z : ℂ} {k : ℕ}
     (hk : k ≤ n z) : ∃ C, ∀ᶠ w in 𝓝 z, ‖f w‖ ≤ C * ‖w - z‖ ^ k := by
   obtain ⟨v, hv, -, hf⟩ := isZeroMultiplicity_iff.1 h z
@@ -154,8 +162,8 @@ theorem exists_eventually_norm_le_mul_pow (h : IsZeroMultiplicity f n) {z : ℂ}
   exact mul_le_mul hvw (pow_le_pow_of_le_one (norm_nonneg _) hd hk) (by positivity)
     (by positivity)
 
-/-- **Affine change of variable.** If `c ≠ 0`, the zero multiplicity of `w ↦ f (c w + a)` at `z`
-is that of `f` at `c z + a`. -/
+/-- *Affine change of variable.* If $`c \ne 0`, the zero multiplicity of
+{lean}`fun w ↦ f (c * w + a)` at {lean}`z` is that of {lean}`f` at {lean}`c * z + a`. -/
 theorem comp_mul_add (h : IsZeroMultiplicity f n) {c : ℂ} (hc : c ≠ 0) (a : ℂ) :
     IsZeroMultiplicity (fun w ↦ f (c * w + a)) fun z ↦ n (c * z + a) := by
   refine isZeroMultiplicity_iff.2 fun z ↦ ?_
@@ -168,8 +176,8 @@ theorem comp_mul_add (h : IsZeroMultiplicity f n) {c : ℂ} (hc : c ≠ 0) (a : 
   rw [hw, show c * w + a - (c * z + a) = c * (w - z) by ring, mul_pow]
   ring
 
-/-- **Linear change of variable on a divisor.** If `f` has the zero multiplicities of the
-multiset `D` and `c ≠ 0`, then `w ↦ f (c w)` has those of `c⁻¹ D`. -/
+/-- *Linear change of variable on a divisor.* If {lean}`f` has the zero multiplicities of the
+multiset {lean}`D` and $`c \ne 0`, then {lean}`fun w ↦ f (c * w)` has those of $`c^{-1} D`. -/
 theorem comp_const_mul {D : Multiset ℂ} (h : IsZeroMultiplicity f fun z ↦ D.count z) {c : ℂ}
     (hc : c ≠ 0) : IsZeroMultiplicity (fun w ↦ f (c * w)) fun z ↦ (D.map (c⁻¹ * ·)).count z := by
   convert h.comp_mul_add hc 0 using 1
@@ -178,7 +186,7 @@ theorem comp_const_mul {D : Multiset ℂ} (h : IsZeroMultiplicity f fun z ↦ D.
     rw [add_zero, ← Multiset.count_map_eq_count' (c⁻¹ * ·) D
       (mul_right_injective₀ (inv_ne_zero hc)) (c * z), inv_mul_cancel_left₀ hc]
 
-/-- **Multiplicities add under products.** -/
+/-- *Multiplicities add under products.* -/
 theorem mul (h : IsZeroMultiplicity f n) (h' : IsZeroMultiplicity g n') :
     IsZeroMultiplicity (fun w ↦ f w * g w) (n + n') := by
   refine isZeroMultiplicity_iff.2 fun z ↦ ?_
@@ -189,8 +197,8 @@ theorem mul (h : IsZeroMultiplicity f n) (h' : IsZeroMultiplicity g n') :
   rw [hw, hw', Pi.add_apply, pow_add]
   ring
 
-/-- If `f` has no zeros near infinity, its zero multiplicities are the counts of a multiset of
-points, the divisor of zeros of `f`. -/
+/-- If {lean}`f` has no zeros near infinity, its zero multiplicities are the counts of a multiset of
+points, the divisor of zeros of {lean}`f`. -/
 theorem exists_eq_count (h : IsZeroMultiplicity f n) (htail : ∀ᶠ w in cocompact ℂ, f w ≠ 0) :
     ∃ D : Multiset ℂ, n = fun z ↦ D.count z := by
   classical
@@ -198,9 +206,10 @@ theorem exists_eq_count (h : IsZeroMultiplicity f n) (htail : ∀ᶠ w in cocomp
   refine ⟨(Finsupp.ofSupportFinite n hfin).toMultiset, funext fun z ↦ ?_⟩
   simp [Finsupp.ofSupportFinite_coe]
 
-/-- **Global factorization through the divisor of zeros.** If the zero multiplicities of `f` are
-the counts of a multiset `D`, then `f w = exp (L w) * ∏ z ∈ D.toFinset, (w - z) ^ count z D` for a
-continuous `L`. -/
+/-- *Global factorization through the divisor of zeros.* If the zero multiplicities of {lean}`f` are
+the counts of a multiset {lean}`D`, then
+$`f(w) = \exp(L(w)) \prod_{z \in \operatorname{toFinset}(D)} (w - z)^{\operatorname{count}(z, D)}`
+for a continuous $`L`. -/
 theorem exists_continuous_eq_exp_mul_prod_pow {D : Multiset ℂ}
     (h : IsZeroMultiplicity f fun z ↦ D.count z) :
     ∃ L : ℂ → ℂ, Continuous L ∧
@@ -209,8 +218,8 @@ theorem exists_continuous_eq_exp_mul_prod_pow {D : Multiset ℂ}
     (fun z _ ↦ isZeroMultiplicity_iff.1 h z)
     fun _ hw ↦ Multiset.mem_toFinset.2 (Multiset.count_pos.1 (h.pos_iff.2 hw))
 
-/-- **The degree of the divisor of zeros.** If `f(z) (z / |z|)⁻ᵐ → 1` at infinity and the zero
-multiplicities of `f` are the counts of `D`, then `D` has `m` points. -/
+/-- *The degree of the divisor of zeros.* If $`f(z) (z / |z|)^{-m} \to 1` at infinity and the zero
+multiplicities of {lean}`f` are the counts of {lean}`D`, then {lean}`D` has {lean}`m` points. -/
 theorem card_eq_of_tendsto_mul_inv_pow {D : Multiset ℂ}
     (h : IsZeroMultiplicity f fun z ↦ D.count z) {m : ℕ}
     (hm : Tendsto (fun z ↦ f z * ((z / (‖z‖ : ℂ)) ^ m)⁻¹) (cocompact ℂ) (𝓝 1)) :
@@ -221,16 +230,16 @@ theorem card_eq_of_tendsto_mul_inv_pow {D : Multiset ℂ}
     Multiset.toFinset_sum_count_eq]
   simpa [Multiset.count_eq_zero] using hz
 
-/-- If `f(z) (z / |z|)⁻ᵐ → 1` at infinity and the zero multiplicities of `f` are the counts of `D`,
-then `D` has at most `m` distinct points. -/
+/-- If $`f(z) (z / |z|)^{-m} \to 1` at infinity and the zero multiplicities of {lean}`f` are the
+counts of {lean}`D`, then {lean}`D` has at most {lean}`m` distinct points. -/
 theorem card_toFinset_le_of_tendsto_mul_inv_pow {D : Multiset ℂ}
     (h : IsZeroMultiplicity f fun z ↦ D.count z) {m : ℕ}
     (hm : Tendsto (fun z ↦ f z * ((z / (‖z‖ : ℂ)) ^ m)⁻¹) (cocompact ℂ) (𝓝 1)) :
     D.toFinset.card ≤ m :=
   (Multiset.toFinset_card_le D).trans (h.card_eq_of_tendsto_mul_inv_pow hm).le
 
-/-- A holomorphic function divisible near `z` by `f`, with a quotient continuous at `z`, vanishes
-at `z` to order at least the zero multiplicity of `f` there. -/
+/-- A holomorphic function divisible near {lean}`z` by {lean}`f`, with a quotient continuous at
+{lean}`z`, vanishes at {lean}`z` to order at least the zero multiplicity of {lean}`f` there. -/
 theorem natCast_le_analyticOrderAt_of_eventually_eq_mul (h : IsZeroMultiplicity f n)
     {H u : ℂ → ℂ} {z : ℂ} (hH : AnalyticAt ℂ H z) (hu : ContinuousAt u z)
     (heq : ∀ᶠ w in 𝓝 z, H w = f w * u w) : (n z : ℕ∞) ≤ analyticOrderAt H z := by
@@ -240,9 +249,10 @@ theorem natCast_le_analyticOrderAt_of_eventually_eq_mul (h : IsZeroMultiplicity 
   filter_upwards [heq, hfv] with w hw hwv
   rw [hw, hwv, smul_eq_mul, mul_assoc]
 
-/-- **Uniqueness of the holomorphic part modulo `f`.** If `f G₁ + E H₁ = f G₂ + E H₂` near `z`, with
-`G₁`, `G₂`, `E` continuous at `z`, `E z ≠ 0` and `H₁`, `H₂` holomorphic at `z`, then the
-derivatives of `H₁` and `H₂` at `z` of order below the zero multiplicity `n z` of `f` agree. -/
+/-- *Uniqueness of the holomorphic part modulo {lean}`f`.* If $`f G_1 + E H_1 = f G_2 + E H_2` near
+{lean}`z`, with {lean}`G₁`, {lean}`G₂`, {lean}`E` continuous at {lean}`z`, {lean}`E z ≠ 0` and
+{lean}`H₁`, {lean}`H₂` holomorphic at {lean}`z`, then the derivatives of {lean}`H₁` and {lean}`H₂`
+at {lean}`z` of order below the zero multiplicity {lean}`n z` of {lean}`f` agree. -/
 theorem iteratedDeriv_eq_of_eventually_mul_add_mul_eq (h : IsZeroMultiplicity f n)
     {E G₁ G₂ H₁ H₂ : ℂ → ℂ} {z : ℂ} (hE : ContinuousAt E z) (hE₀ : E z ≠ 0)
     (hG₁ : ContinuousAt G₁ z) (hG₂ : ContinuousAt G₂ z) (hH₁ : AnalyticAt ℂ H₁ z)
@@ -261,7 +271,7 @@ theorem iteratedDeriv_eq_of_eventually_mul_add_mul_eq (h : IsZeroMultiplicity f 
 
 end IsZeroMultiplicity
 
-/-- **Zero multiplicity zero.** The functions with zero multiplicity function `0` are the
+/-- *Zero multiplicity zero.* The functions with zero multiplicity function $`0` are the
 continuous functions without zeros. -/
 theorem isZeroMultiplicity_zero_iff :
     IsZeroMultiplicity g 0 ↔ Continuous g ∧ ∀ z, g z ≠ 0 := by
@@ -285,7 +295,8 @@ theorem isZeroMultiplicity_eval_rootMultiplicity {p : ℂ[X]} (hp : p ≠ 0) :
   conv_lhs => rw [← pow_mul_divByMonic_rootMultiplicity_eq p z]
   simp
 
-/-- The zero multiplicities of `w ↦ ∏_{a ∈ D} (w - a)` are the counts of the multiset `D`. -/
+/-- The zero multiplicities of $`w \mapsto \prod_{a \in D} (w - a)` are the counts of the multiset
+{lean}`D`. -/
 theorem isZeroMultiplicity_prod_sub (D : Multiset ℂ) :
     IsZeroMultiplicity (fun w ↦ (D.map fun a ↦ w - a).prod) fun z ↦ D.count z := by
   classical
@@ -297,9 +308,10 @@ theorem isZeroMultiplicity_prod_sub (D : Multiset ℂ) :
   · funext z
     rw [← count_roots, roots_multiset_prod_X_sub_C]
 
-/-- **Dividing by a local power factorization.** If `H` is holomorphic at `z` and vanishes there
-to order at least `n`, and `f = (w - z) ^ n v` near `z` with `v` of class `Cᵏ` at `z` and nonzero
-there, then `H = f K` near `z` for a function `K` of class `Cᵏ` at `z`. -/
+/-- *Dividing by a local power factorization.* If {lean}`H` is holomorphic at {lean}`z` and vanishes
+there to order at least {lean}`n`, and $`f = (w - z)^n v` near {lean}`z` with {lean}`v` of class
+$`C^k` at {lean}`z` and nonzero there, then $`H = f K` near {lean}`z` for a function $`K` of class
+$`C^k` at {lean}`z`. -/
 theorem exists_contDiffAt_eventually_eq_mul_of_natCast_le_analyticOrderAt {k : WithTop ℕ∞}
     {v H : ℂ → ℂ} {z : ℂ} {n : ℕ} (hH : AnalyticAt ℂ H z) (hn : (n : ℕ∞) ≤ analyticOrderAt H z)
     (hv : ContDiffAt ℝ k v z) (hv₀ : v z ≠ 0) (hf : ∀ᶠ w in 𝓝 z, f w = (w - z) ^ n * v w) :

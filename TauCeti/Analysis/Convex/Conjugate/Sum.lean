@@ -9,33 +9,39 @@ public import TauCeti.Analysis.Convex.FenchelRockafellar
 public import TauCeti.Analysis.Convex.InfimalConvolution
 
 import TauCeti.Analysis.Convex.Subdifferential.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The conjugate of a sum
 
-For extended-real functions `f` and `g`, the Fenchel conjugate of `f + g` lies below the infimal
-convolution `f⋆ □ g⋆` of the conjugates as soon as neither `f` nor `g` is identically `⊤`; this
-needs no convexity and holds for every pairing. If `f` and `g` are convex and `g` is finite and
-continuous at a point where `f` is not `⊤`, the two are equal, and at every `u` the infimum
-`⨅ v, f⋆ v + g⋆ (u - v)` is attained, trivially so where its value is `⊤`. More generally, for a
-continuous linear map `A`, the conjugate of `f + g ∘ A` at every `u` equals
-`f⋆ (u - v ∘ A) + g⋆ v` for some `v`.
+For extended-real functions $`f` and $`g`, the Fenchel conjugate of $`f + g` lies below the infimal
+convolution $`f^\star \mathbin{\square} g^\star` of the conjugates as soon as neither $`f` nor $`g`
+is identically {lean}`(⊤ : EReal)`; this needs no convexity and holds for every pairing. If $`f` and
+$`g` are convex and $`g` is finite and continuous at a point where $`f` is not {lean}`(⊤ : EReal)`,
+the two are equal, and at every $`u` the infimum $`\inf_v f^\star(v) + g^\star(u - v)` is attained,
+trivially so where its value is {lean}`(⊤ : EReal)`. More generally, for a continuous linear map
+$`A`, the conjugate of $`f + g \circ A` at every $`u` equals $`f^\star(u - v \circ A) + g^\star(v)`
+for some $`v`.
 
-The equality is Fenchel–Rockafellar duality for `f - u` and `g`: the primal value is
-`-(f + g ∘ A)⋆ u`, and the dual objective at `v` is `-(f⋆ (u - v ∘ A) + g⋆ v)`.
+The equality is Fenchel–Rockafellar duality for $`f - u` and $`g`: the primal value is
+$`-(f + g \circ A)^\star(u)`, and the dual objective at $`v` is
+$`-(f^\star(u - v \circ A) + g^\star(v))`.
 
 ## Main results
 
-* `TauCeti.fenchelConjugate_add_le_add`, `TauCeti.fenchelConjugate_add_le_infConv`: the conjugate
-  of a sum is at most the infimal convolution of the conjugates, for every pairing.
-* `TauCeti.exists_fenchelConjugate_add_comp_eq_of_continuousAt`: the conjugate of `f + g ∘ A`
-  under a continuity qualification.
-* `TauCeti.fenchelConjugate_add_of_continuousAt`: **the conjugate of a sum** under a continuity
-  qualification is the infimal convolution of the conjugates, with attainment.
+* {forward}`TauCeti.fenchelConjugate_add_le_add`,
+  {forward}`TauCeti.fenchelConjugate_add_le_infConv`: the conjugate of a sum is at most the infimal
+  convolution of the conjugates, for every pairing.
+* {forward}`TauCeti.exists_fenchelConjugate_add_comp_eq_of_continuousAt`: the conjugate of
+  $`f + g \circ A` under a continuity qualification.
+* {forward}`TauCeti.fenchelConjugate_add_of_continuousAt`: *the conjugate of a sum* under a
+  continuity qualification is the infimal convolution of the conjugates, with attainment.
 
 ## References
 
-* J.-B. Hiriart-Urruty and C. Lemaréchal, *Convex Analysis and Minimization Algorithms II*,
+* J.-B. Hiriart-Urruty and C. Lemaréchal, _Convex Analysis and Minimization Algorithms II_,
   Springer, 1993, Chapter X, Theorem 2.3.2, p. 62.
 * H. H. Bauschke and P. L. Combettes, *Convex Analysis and Monotone Operator Theory in Hilbert
   Spaces*, 2nd ed., Springer, 2017, Proposition 15.2, p. 247.
@@ -53,8 +59,8 @@ section Pairing
 
 variable {E F : Type*} [AddCommMonoid E] [Module ℝ E]
 
-/-- The conjugate of `f + g` at `y + z` is at most `f⋆ y + g⋆ z`, provided neither `f` nor `g` is
-identically `⊤`. -/
+/-- The conjugate of $`f + g` at $`y + z` is at most $`f^\star(y) + g^\star(z)`, provided neither
+{lean}`f` nor {lean}`g` is identically {lean}`(⊤ : EReal)`. -/
 theorem fenchelConjugate_add_le_add [AddCommMonoid F] [Module ℝ F] (B : E →ₗ[ℝ] F →ₗ[ℝ] ℝ)
     {f g : E → EReal} (hf : ∃ x, f x ≠ ⊤) (hg : ∃ x, g x ≠ ⊤) (y z : F) :
     fenchelConjugate B (f + g) (y + z) ≤ fenchelConjugate B f y + fenchelConjugate B g z := by
@@ -76,7 +82,7 @@ theorem fenchelConjugate_add_le_add [AddCommMonoid F] [Module ℝ F] (B : E →�
   exact add_le_add (sub_le_fenchelConjugate B f x y) (sub_le_fenchelConjugate B g x z)
 
 /-- The conjugate of a sum is at most the infimal convolution of the conjugates, provided neither
-function is identically `⊤`. -/
+function is identically {lean}`(⊤ : EReal)`. -/
 theorem fenchelConjugate_add_le_infConv [AddCommGroup F] [Module ℝ F] (B : E →ₗ[ℝ] F →ₗ[ℝ] ℝ)
     {f g : E → EReal} (hf : ∃ x, f x ≠ ⊤) (hg : ∃ x, g x ≠ ⊤) :
     fenchelConjugate B (f + g) ≤ infConv (fenchelConjugate B f) (fenchelConjugate B g) :=
@@ -92,10 +98,10 @@ section ContinuityQualification
 variable {E F : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E]
   [AddCommGroup F] [Module ℝ F] [TopologicalSpace F]
 
-/-- **The conjugate of `f + g ∘ A` under a continuity qualification.** Let `f : E → EReal` and
-`g : F → EReal` have convex real epigraphs, and `A : E →L[ℝ] F`. If `f x₀ ≠ ⊤`, `g (A x₀) ≠ ⊤`
-and `g` is continuous at `A x₀`, then for every `u` some `v` satisfies
-`(f + g ∘ A)⋆ u = f⋆ (u - v ∘ A) + g⋆ v`. -/
+/-- *The conjugate of $`f + g \circ A` under a continuity qualification.* Let {lean}`f : E → EReal`
+and {lean}`g : F → EReal` have convex real epigraphs, and {lean}`A : E →L[ℝ] F`. If
+{lean}`f x₀ ≠ ⊤`, {lean}`g (A x₀) ≠ ⊤` and {lean}`g` is continuous at {lean}`A x₀`, then for every
+{lean}`u` some $`v` satisfies $`(f + g \circ A)^\star(u) = f^\star(u - v \circ A) + g^\star(v)`. -/
 theorem exists_fenchelConjugate_add_comp_eq_of_continuousAt [IsTopologicalAddGroup F]
     [ContinuousSMul ℝ F] {f : E → EReal} {g : F → EReal}
     (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2}) (hg : Convex ℝ {p : F × ℝ | g p.1 ≤ p.2})
@@ -123,10 +129,11 @@ theorem exists_fenchelConjugate_add_comp_eq_of_continuousAt [IsTopologicalAddGro
   simp only [sub_neg_eq_add, neg_add_eq_sub]
   rw [← EReal.neg_add (.inl hf') (.inr hg'), neg_neg]
 
-/-- **The conjugate of a sum under a continuity qualification.** Let `f g : E → EReal` have convex
-real epigraphs on a real topological vector space. If `f x₀ ≠ ⊤`, `g x₀ ≠ ⊤` and `g` is continuous
-at `x₀`, then the conjugate of `f + g` is the infimal convolution of the conjugates of `f` and
-`g`, and the infimum defining the latter is attained at every `u`. -/
+/-- *The conjugate of a sum under a continuity qualification.* Let {lean}`f : E → EReal` and
+{lean}`g : E → EReal` have convex real epigraphs on a real topological vector space. If
+{lean}`f x₀ ≠ ⊤`, {lean}`g x₀ ≠ ⊤` and {lean}`g` is continuous at {lean}`x₀`, then the conjugate of
+$`f + g` is the infimal convolution of the conjugates of {lean}`f` and {lean}`g`, and the infimum
+defining the latter is attained at every $`u`. -/
 theorem fenchelConjugate_add_of_continuousAt [IsTopologicalAddGroup E] [ContinuousSMul ℝ E]
     {f g : E → EReal} (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2})
     (hg : Convex ℝ {p : E × ℝ | g p.1 ≤ p.2}) {x₀ : E} (hfx₀ : f x₀ ≠ ⊤) (hgx₀ : g x₀ ≠ ⊤)

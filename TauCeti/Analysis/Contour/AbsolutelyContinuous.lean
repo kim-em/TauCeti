@@ -9,12 +9,15 @@ public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.MeasureTheory.Function.AbsolutelyContinuous
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 
+set_option doc.verso true
+
 /-!
 # Absolute continuity of curves from an integrable logarithmic derivative
 
-For a continuous complex curve differentiable outside a countable set, integrability of an
-off-curve logarithmic derivative suffices for absolute continuity. Piecewise `C¹` curves are
-absolutely continuous by `TauCeti.IsPiecewiseC1On.absolutelyContinuousOnInterval`.
+For a continuous complex curve differentiable outside a countable set, integrability of an off-curve
+logarithmic derivative suffices for absolute continuity. Piecewise $`C^1` curves are absolutely
+continuous by
+{name (scope := "TauCeti.Analysis.Calculus.ContDiff.PiecewiseC1On.AbsolutelyContinuous")}`TauCeti.IsPiecewiseC1On.absolutelyContinuousOnInterval`.
 -/
 
 public section

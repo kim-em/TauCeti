@@ -20,38 +20,51 @@ import TauCeti.MeasureTheory.Function.AbsolutelyContinuous.Circle
 import TauCeti.MeasureTheory.Function.AbsolutelyContinuous.JordanCurve
 import TauCeti.MeasureTheory.Function.AbsolutelyContinuous.NonzeroDeriv
 import TauCeti.MeasureTheory.Function.MetricDerivative.ConstantSpeed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Jordan index theorem and orientation sign for absolutely continuous and rectifiable curves
 
-For a simple closed absolutely continuous curve `γ` on `[a, b]` (`a < b`, `γ a = γ b`,
-`InjOn γ (Ico a b)`), the trace `C = γ '' uIcc a b` is a planar Jordan curve. Its complement splits
-into two connected components: the bounded inside `Ω = filledHull C \ C` and the unbounded outside
-`(filledHull C)ᶜ` (where `windingNumber γ a b` vanishes for any closed AC curve by
-`AbsolutelyContinuousOnInterval.windingNumber_eq_zero_of_notMem_filledHull`).
+For a simple closed absolutely continuous curve $`\gamma` on $`[a, b]` ($`a < b`,
+$`\gamma a = \gamma b`, $`\operatorname{InjOn}(\gamma, \operatorname{Ico}(a, b))`), the trace
+$`C = \gamma '' \operatorname{uIcc}(a, b)` is a planar Jordan curve. Its complement splits into two
+connected components: the bounded inside $`\Omega = \operatorname{filledHull}(C) \setminus C` and
+the unbounded outside $`(\operatorname{filledHull}(C))^c` (where
+{forward_lean (ns := TauCeti.Contour)}`windingNumber γ a b` vanishes for any closed AC curve by
+{name}`AbsolutelyContinuousOnInterval.windingNumber_eq_zero_of_notMem_filledHull`).
 
-This file defines the canonical orientation sign `TauCeti.Contour.jordanSign γ a b : ℤ` and proves
-the **Jordan index theorem**:
+This file defines the canonical orientation sign
+{forward_lean}`(TauCeti.Contour.jordanSign γ a b : ℤ)` and proves the *Jordan index theorem*:
 
-1. `jordanSign γ a b ∈ {1, -1}` (`AbsolutelyContinuousOnInterval.jordanSign_eq_one_or_neg_one`), and
-2. `windingNumber γ a b z = jordanSign γ a b` for every `z ∈ filledHull C \ C`
-   (`AbsolutelyContinuousOnInterval.windingNumber_eq_jordanSign_of_mem_filledHull_sdiff`).
+1. {forward_lean (ns := TauCeti.Contour)}`jordanSign γ a b ∈ ({1, -1} : Set ℤ)`
+   ({forward}`AbsolutelyContinuousOnInterval.jordanSign_eq_one_or_neg_one`), and
+2. {forward_lean (ns := TauCeti.Contour)}`windingNumber γ a b z = jordanSign γ a b` for every
+   $`z \in \operatorname{filledHull}(C) \setminus C`
+   ({forward}`AbsolutelyContinuousOnInterval.windingNumber_eq_jordanSign_of_mem_filledHull_sdiff`).
 
-At every interior parameter `t₀ ∈ (a, b)` where `γ` is differentiable with nonzero velocity `v ≠ 0`,
-`jordanSign γ a b` identifies the geometric normal orientation: the rotated vector
-`(jordanSign γ a b : ℝ) • (I * v)` points strictly into `Ω`, while its negation
-`-(jordanSign γ a b : ℝ) • (I * v)` points strictly into `(filledHull C)ᶜ`
-(`AbsolutelyContinuousOnInterval.eventually_mem_filledHull_sdiff_and_notMem_of_hasDerivAt`).
+At every interior parameter $`t_0 \in (a, b)` where $`\gamma` is differentiable with nonzero
+velocity $`v \ne 0`, {forward_lean (ns := TauCeti.Contour)}`jordanSign γ a b` identifies the
+geometric normal orientation: the rotated vector
+$`(\operatorname{jordanSign}(\gamma, a, b) : \mathbb{R}) \cdot (I \cdot v)` points strictly into
+$`\Omega`, while its negation
+$`-(\operatorname{jordanSign}(\gamma, a, b) : \mathbb{R}) \cdot (I \cdot v)` points strictly into
+$`(\operatorname{filledHull}(C))^c`
+({forward}`AbsolutelyContinuousOnInterval.eventually_mem_filledHull_sdiff_and_notMem_of_hasDerivAt`).
 
-We also record the reversal and monotone/antitone reparametrization laws of `jordanSign`, evaluate
-`jordanSign (circleMap c R) 0 (2 * π) = 1` for every `R ≠ 0`, and specialize the Jordan index
-theorem and continuous reparametrization laws to the arclength parametrization
-`naturalParameterization γ (Icc a b) a` of any rectifiable simple closed curve.
+We also record the reversal and monotone/antitone reparametrization laws of
+{forward (full := TauCeti.Contour.jordanSign)}`jordanSign`, evaluate
+{forward_lean (ns := TauCeti.Contour)}`jordanSign (circleMap c R) 0 (2 * π) = 1` for every
+$`R \ne 0`, and specialize the Jordan index theorem and continuous reparametrization laws to the
+arclength parametrization
+$`\operatorname{naturalParameterization}(\gamma, \operatorname{Icc}(a, b), a)` of any rectifiable
+simple closed curve.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Chapter 4, §2.
-* R. B. Burckel, *An Introduction to Classical Complex Analysis*, Vol. 1, Chapter IV & Chapter IX.
+* L. Ahlfors, _Complex Analysis_, Chapter 4, §2.
+* R. B. Burckel, _An Introduction to Classical Complex Analysis_, Vol. 1, Chapter IV & Chapter IX.
 -/
 
 public section
@@ -61,15 +74,16 @@ open scoped Topology
 
 namespace TauCeti.Contour
 
-/-! ### Definition and elementary properties of `jordanSign` -/
+/-! ### Definition and elementary properties of {forward}`jordanSign` -/
 
 open scoped Classical in
-/-- The **orientation sign** of a planar curve `γ` on `[a, b]`: equal to `1` (resp. `-1`) when the
-bounded inside `filledHull (γ '' uIcc a b) \ (γ '' uIcc a b)` is nonempty and `windingNumber γ a b`
-is constantly `1` (resp. `-1`) there, and `0` otherwise.
+/-- The *orientation sign* of a planar curve {lean}`γ` on $`[a, b]`: equal to $`1` (resp. $`-1`)
+when the bounded inside {lean}`filledHull (γ '' uIcc a b) \ (γ '' uIcc a b)` is nonempty and
+{lean}`windingNumber γ a b` is constantly $`1` (resp. $`-1`) there, and $`0` otherwise.
 
-For a simple closed absolutely continuous curve with `a < b`, the Jordan index theorem proves that
-`jordanSign γ a b` is always `1` or `-1` and equals the winding number throughout the inside. -/
+For a simple closed absolutely continuous curve with $`a < b`, the Jordan index theorem proves that
+{lean}`jordanSign γ a b` is always $`1` or $`-1` and equals the winding number throughout the
+inside. -/
 noncomputable def jordanSign (γ : ℝ → ℂ) (a b : ℝ) : ℤ :=
   if (filledHull (γ '' uIcc a b) \ (γ '' uIcc a b)).Nonempty ∧
       ∀ z ∈ filledHull (γ '' uIcc a b) \ (γ '' uIcc a b), windingNumber γ a b z = 1 then 1
@@ -78,7 +92,7 @@ noncomputable def jordanSign (γ : ℝ → ℂ) (a b : ℝ) : ℤ :=
   else 0
 
 open scoped Classical in
-/-- Defining formula for `TauCeti.Contour.jordanSign`. -/
+/-- Defining formula for {name}`TauCeti.Contour.jordanSign`. -/
 theorem jordanSign_def (γ : ℝ → ℂ) (a b : ℝ) :
     jordanSign γ a b =
       if (filledHull (γ '' uIcc a b) \ (γ '' uIcc a b)).Nonempty ∧
@@ -88,8 +102,8 @@ theorem jordanSign_def (γ : ℝ → ℂ) (a b : ℝ) :
       else 0 :=
   (rfl)
 
-/-- `jordanSign γ a b = 1` if and only if the bounded inside is nonempty and `windingNumber γ a b`
-is constantly `1` on it. -/
+/-- {lean}`jordanSign γ a b = 1` if and only if the bounded inside is nonempty and
+{lean}`windingNumber γ a b` is constantly $`1` on it. -/
 @[simp]
 theorem jordanSign_eq_one_iff {γ : ℝ → ℂ} {a b : ℝ} :
     jordanSign γ a b = 1 ↔
@@ -102,8 +116,8 @@ theorem jordanSign_eq_one_iff {γ : ℝ → ℂ} {a b : ℝ} :
   · exact iff_of_false (by decide) h₁
   · exact iff_of_false (by decide) h₁
 
-/-- `jordanSign γ a b = -1` if and only if the bounded inside is nonempty and `windingNumber γ a b`
-is constantly `-1` on it. -/
+/-- {lean}`jordanSign γ a b = -1` if and only if the bounded inside is nonempty and
+{lean}`windingNumber γ a b` is constantly $`-1` on it. -/
 @[simp]
 theorem jordanSign_eq_neg_one_iff {γ : ℝ → ℂ} {a b : ℝ} :
     jordanSign γ a b = -1 ↔
@@ -118,30 +132,30 @@ theorem jordanSign_eq_neg_one_iff {γ : ℝ → ℂ} {a b : ℝ} :
   · exact iff_of_true rfl h₂
   · exact iff_of_false (by decide) h₂
 
-/-- If the bounded inside is nonempty and `windingNumber γ a b` is `1` throughout it, then
-`jordanSign γ a b = 1`. -/
+/-- If the bounded inside is nonempty and {lean}`windingNumber γ a b` is $`1` throughout it, then
+{lean}`jordanSign γ a b = 1`. -/
 theorem jordanSign_of_windingNumber_eq_one {γ : ℝ → ℂ} {a b : ℝ}
     (hne : (filledHull (γ '' uIcc a b) \ (γ '' uIcc a b)).Nonempty)
     (h : ∀ z ∈ filledHull (γ '' uIcc a b) \ (γ '' uIcc a b), windingNumber γ a b z = 1) :
     jordanSign γ a b = 1 :=
   jordanSign_eq_one_iff.mpr ⟨hne, h⟩
 
-/-- If the bounded inside is nonempty and `windingNumber γ a b` is `-1` throughout it, then
-`jordanSign γ a b = -1`. -/
+/-- If the bounded inside is nonempty and {lean}`windingNumber γ a b` is $`-1` throughout it, then
+{lean}`jordanSign γ a b = -1`. -/
 theorem jordanSign_of_windingNumber_eq_neg_one {γ : ℝ → ℂ} {a b : ℝ}
     (hne : (filledHull (γ '' uIcc a b) \ (γ '' uIcc a b)).Nonempty)
     (h : ∀ z ∈ filledHull (γ '' uIcc a b) \ (γ '' uIcc a b), windingNumber γ a b z = -1) :
     jordanSign γ a b = -1 :=
   jordanSign_eq_neg_one_iff.mpr ⟨hne, h⟩
 
-/-- Every value of `jordanSign` belongs to `{1, -1, 0}`. -/
+/-- Every value of {name}`jordanSign` belongs to $`\{1, -1, 0\}`. -/
 theorem jordanSign_eq_one_or_neg_one_or_zero (γ : ℝ → ℂ) (a b : ℝ) :
     jordanSign γ a b = 1 ∨ jordanSign γ a b = -1 ∨ jordanSign γ a b = 0 := by
   classical
   rw [jordanSign_def]
   split_ifs <;> simp
 
-/-- The absolute value of `jordanSign` never exceeds `1`. -/
+/-- The absolute value of {name}`jordanSign` never exceeds $`1`. -/
 theorem abs_jordanSign_le_one (γ : ℝ → ℂ) (a b : ℝ) : |jordanSign γ a b| ≤ 1 := by
   rcases jordanSign_eq_one_or_neg_one_or_zero γ a b with h | h | h <;> simp [h]
 
@@ -196,7 +210,7 @@ private theorem jordanSign_eq_neg_of_image_eq_and_windingNumber_neg
       omega
     · exact h₁
 
-/-- `jordanSign` depends only on the values of the curve on `uIcc a b`. -/
+/-- {name}`jordanSign` depends only on the values of the curve on {lean}`uIcc a b`. -/
 theorem jordanSign_congr {γ₁ γ₂ : ℝ → ℂ} {a b : ℝ} (h : EqOn γ₁ γ₂ (uIcc a b)) :
     jordanSign γ₁ a b = jordanSign γ₂ a b :=
   jordanSign_eq_of_image_eq_and_windingNumber_eq (image_congr h) fun _ _ ↦
@@ -209,19 +223,20 @@ private theorem jordanSign_eq_zero_of_windingNumber_eq_zero {γ : ℝ → ℂ} {
   · obtain ⟨⟨z, hz⟩, hall⟩ := jordanSign_eq_neg_one_iff.mp h; simpa [hw z] using hall z hz
   · exact h
 
-/-- On a degenerate interval `[a, a]`, `jordanSign` vanishes. -/
+/-- On a degenerate interval $`[a, a]`, {name}`jordanSign` vanishes. -/
 @[simp]
 theorem jordanSign_same (γ : ℝ → ℂ) (a : ℝ) : jordanSign γ a a = 0 :=
   jordanSign_eq_zero_of_windingNumber_eq_zero (windingNumber_same γ a)
 
-/-- A constant curve has `jordanSign` equal to `0`. -/
+/-- A constant curve has {name}`jordanSign` equal to $`0`. -/
 @[simp]
 theorem jordanSign_const (c : ℂ) (a b : ℝ) : jordanSign (fun _ ↦ c) a b = 0 :=
   jordanSign_eq_zero_of_windingNumber_eq_zero (windingNumber_const c a b)
 
-/-- Pointwise form of the dichotomy: if two points `p`, `q` off the trace of a simple closed AC
-curve have winding numbers differing by `1`, then the winding number is `1` on all of
-`filledHull C \ C` with `p` inside and `q` outside, or the reverse with winding number `-1`. -/
+/-- Pointwise form of the dichotomy: if two points {lean}`p`, {lean}`q` off the trace of a simple
+closed AC curve have winding numbers differing by $`1`, then the winding number is $`1` on all of
+$`\operatorname{filledHull}(C) \setminus C` with {lean}`p` inside and {lean}`q` outside, or the
+reverse with winding number $`-1`. -/
 private theorem winding_dichotomy_of_points
     {γ : ℝ → ℂ} {a b : ℝ} {p q : ℂ} (hab : a < b)
     (hγ : AbsolutelyContinuousOnInterval γ a b) (hclosed : γ a = γ b)
@@ -262,9 +277,10 @@ private theorem winding_dichotomy_of_points
       rw [hzero_out hposF, hzero_out hnegF, zero_add] at hdiff
       exact zero_ne_one hdiff
 
-/-- Core dichotomy at any regular interior point of a simple closed AC curve: either the left
-normal ray enters `filledHull C \ C` with winding number `1` on all of `filledHull C \ C` and the
-right normal ray enters `(filledHull C)ᶜ`, or the reverse holds with winding number `-1`. -/
+/-- Core dichotomy at any regular interior point of a simple closed AC curve: either the left normal
+ray enters $`\operatorname{filledHull}(C) \setminus C` with winding number $`1` on all of
+$`\operatorname{filledHull}(C) \setminus C` and the right normal ray enters
+$`(\operatorname{filledHull}(C))^c`, or the reverse holds with winding number $`-1`. -/
 private theorem simple_closed_normal_dichotomy
     {γ : ℝ → ℂ} {a b t₀ : ℝ} {v : ℂ} (hab : a < b)
     (hγ : AbsolutelyContinuousOnInterval γ a b) (hclosed : γ a = γ b)
@@ -302,8 +318,8 @@ private theorem simple_closed_normal_dichotomy
       norm_num at heq
     · exact hmem
 
-/-- **Affine normalization to `[0, 1]` preserves `jordanSign`**, carrying the orientation of the
-original ordered pair `(a, b)`. -/
+/-- *Affine normalization to $`[0, 1]` preserves {name}`jordanSign`*, carrying the orientation of
+the original ordered pair $`(a, b)`. -/
 @[simp]
 theorem jordanSign_comp_lineMap (γ : ℝ → ℂ) (a b : ℝ) :
     jordanSign (γ ∘ AffineMap.lineMap a b) 0 1 = jordanSign γ a b := by
@@ -322,15 +338,15 @@ open TauCeti TauCeti.Contour
 
 namespace AbsolutelyContinuousOnInterval
 
-/-- **Reversing the interval orientation negates `jordanSign`.** -/
+/-- *Reversing the interval orientation negates {name}`jordanSign`.* -/
 theorem jordanSign_symm {γ : ℝ → ℂ} {a b : ℝ} (hγ : AbsolutelyContinuousOnInterval γ a b) :
     jordanSign γ b a = -jordanSign γ a b :=
   jordanSign_eq_neg_of_image_eq_and_windingNumber_neg (by rw [uIcc_comm]) fun z hz ↦
     windingNumber_symm (cauchyPVExistsAt_of_avoidance hγ.continuousOn
       (fun t ht heq ↦ hz.2 ⟨t, ht, heq⟩) (hγ.intervalIntegrable_inv_sub_mul_deriv hz.2))
 
-/-- **An increasing absolutely continuous reparametrization onto `[c, d]` preserves
-`jordanSign`.** -/
+/-- *An increasing absolutely continuous reparametrization onto $`[c, d]` preserves
+{name}`jordanSign`.* -/
 theorem jordanSign_comp_of_monotoneOn
     {γ : ℝ → ℂ} {θ : ℝ → ℝ} {a b c d : ℝ}
     (hγ : AbsolutelyContinuousOnInterval γ c d)
@@ -344,8 +360,8 @@ theorem jordanSign_comp_of_monotoneOn
   exact jordanSign_eq_of_image_eq_and_windingNumber_eq himg fun _ _ ↦
     hγ.windingNumber_comp_of_monotoneOn hθ hab hmono ha hb
 
-/-- **A decreasing absolutely continuous reparametrization onto `[c, d]` negates
-`jordanSign`.** -/
+/-- *A decreasing absolutely continuous reparametrization onto $`[c, d]` negates
+{name}`jordanSign`.* -/
 theorem jordanSign_comp_of_antitoneOn
     {γ : ℝ → ℂ} {θ : ℝ → ℝ} {a b c d : ℝ}
     (hγ : AbsolutelyContinuousOnInterval γ c d)
@@ -360,7 +376,8 @@ theorem jordanSign_comp_of_antitoneOn
     hγ.windingNumber_comp_of_antitoneOn hθ hab hanti ha hb
       (hγ.cauchyPVExistsAt_inv_sub_of_mem_uIcc left_mem_uIcc right_mem_uIcc hz.2)
 
-/-- **Parameter reflection `t ↦ γ (a + b - t)` on `[a, b]` negates `jordanSign`.** -/
+/-- *Parameter reflection $`t \mapsto \gamma (a + b - t)` on $`[a, b]` negates {name}`jordanSign`.*
+-/
 theorem jordanSign_comp_sub
     {γ : ℝ → ℂ} {a b : ℝ} (hγ : AbsolutelyContinuousOnInterval γ a b) :
     jordanSign (fun t ↦ γ (a + b - t)) a b = -jordanSign γ a b := by
@@ -383,9 +400,9 @@ theorem jordanSign_comp_sub
     dsimp only [Function.comp_def] at hanti
     rw [hcomp.jordanSign_symm, hanti, hγ.symm.jordanSign_symm, neg_neg]
 
-/-- **Jordan index theorem (orientation sign dichotomy):** for a simple closed absolutely
-continuous curve on `[a, b]` (`a < b`), `jordanSign γ a b` is either `1` or `-1`, and equals the
-winding number at every point of `filledHull (γ '' uIcc a b) \ (γ '' uIcc a b)`. -/
+/-- *Jordan index theorem (orientation sign dichotomy):* for a simple closed absolutely continuous
+curve on $`[a, b]` ($`a < b`), {lean}`jordanSign γ a b` is either $`1` or $`-1`, and equals the
+winding number at every point of {lean}`filledHull (γ '' uIcc a b) \ (γ '' uIcc a b)`. -/
 theorem jordanSign_eq_one_or_neg_one
     {γ : ℝ → ℂ} {a b : ℝ} (hab : a < b) (hγ : AbsolutelyContinuousOnInterval γ a b)
     (hclosed : γ a = γ b) (hinj : InjOn γ (Ico a b)) :
@@ -401,7 +418,7 @@ theorem jordanSign_eq_one_or_neg_one
   · exact Or.inl (jordanSign_of_windingNumber_eq_one hC.nonempty_filledHull_sdiff hall1)
   · exact Or.inr (jordanSign_of_windingNumber_eq_neg_one hC.nonempty_filledHull_sdiff halln1)
 
-/-- The orientation sign of a simple closed absolutely continuous curve (`a < b`) has unit absolute
+/-- The orientation sign of a simple closed absolutely continuous curve ($`a < b`) has unit absolute
 value. -/
 @[simp]
 theorem abs_jordanSign_eq_one
@@ -410,16 +427,16 @@ theorem abs_jordanSign_eq_one
     |jordanSign γ a b| = 1 := by
   rcases hγ.jordanSign_eq_one_or_neg_one hab hclosed hinj with h | h <;> simp [h]
 
-/-- The orientation sign of a simple closed absolutely continuous curve (`a < b`) is nonzero. -/
+/-- The orientation sign of a simple closed absolutely continuous curve ($`a < b`) is nonzero. -/
 theorem jordanSign_ne_zero
     {γ : ℝ → ℂ} {a b : ℝ} (hab : a < b) (hγ : AbsolutelyContinuousOnInterval γ a b)
     (hclosed : γ a = γ b) (hinj : InjOn γ (Ico a b)) :
     jordanSign γ a b ≠ 0 := by
   rcases hγ.jordanSign_eq_one_or_neg_one hab hclosed hinj with h | h <;> omega
 
-/-- **The Jordan index theorem for simple closed absolutely continuous curves:** on the bounded
-inside `filledHull (γ '' uIcc a b) \ (γ '' uIcc a b)`, `windingNumber γ a b` is constantly equal to
-`jordanSign γ a b ∈ {1, -1}`. -/
+/-- *The Jordan index theorem for simple closed absolutely continuous curves:* on the bounded inside
+{lean}`filledHull (γ '' uIcc a b) \ (γ '' uIcc a b)`, {lean}`windingNumber γ a b` is constantly
+equal to {forward_lean (ns := TauCeti.Contour)}`jordanSign γ a b ∈ ({1, -1} : Set ℤ)`. -/
 theorem windingNumber_eq_jordanSign_of_mem_filledHull_sdiff
     {γ : ℝ → ℂ} {a b : ℝ} {z : ℂ} (hab : a < b) (hγ : AbsolutelyContinuousOnInterval γ a b)
     (hclosed : γ a = γ b) (hinj : InjOn γ (Ico a b))
@@ -431,11 +448,12 @@ theorem windingNumber_eq_jordanSign_of_mem_filledHull_sdiff
   · rw [h, Int.cast_neg, Int.cast_one]
     exact (jordanSign_eq_neg_one_iff.mp h).2 z hz
 
-/-- **Geometric normal identification of `jordanSign`:** at any interior parameter `t₀ ∈ (a, b)`
-where a simple closed absolutely continuous curve has nonzero derivative `v ≠ 0`, the vector
-`(jordanSign γ a b : ℝ) • (I * v)` points into the bounded inside
-`filledHull (γ '' uIcc a b) \ (γ '' uIcc a b)`, while `-(jordanSign γ a b : ℝ) • (I * v)` points
-into the unbounded outside `(filledHull (γ '' uIcc a b))ᶜ`. -/
+/-- *Geometric normal identification of {name}`jordanSign`:* at any interior parameter
+$`t_0 \in (a, b)` where a simple closed absolutely continuous curve has nonzero derivative
+$`v \ne 0`, the vector {lean}`(jordanSign γ a b : ℝ) • (I * v)` points into the bounded inside
+{lean}`filledHull (γ '' uIcc a b) \ (γ '' uIcc a b)`, while
+{lean}`-(jordanSign γ a b : ℝ) • (I * v)` points into the unbounded outside
+{lean}`(filledHull (γ '' uIcc a b))ᶜ`. -/
 theorem eventually_mem_filledHull_sdiff_and_notMem_of_hasDerivAt
     {γ : ℝ → ℂ} {a b t₀ : ℝ} {v : ℂ}
     (hγ : AbsolutelyContinuousOnInterval γ a b) (hclosed : γ a = γ b)
@@ -453,9 +471,10 @@ theorem eventually_mem_filledHull_sdiff_and_notMem_of_hasDerivAt
   · rw [jordanSign_of_windingNumber_eq_neg_one hC.nonempty_filledHull_sdiff halln1]
     simpa [smul_neg, sub_eq_add_neg] using hev
 
-/-- At any regular interior point `t₀ ∈ (a, b)` (`HasDerivAt γ v t₀`, `v ≠ 0`), a simple closed AC
-curve is positively oriented (`jordanSign γ a b = 1`) if and only if the leftward normal `I * v`
-points into the bounded inside `filledHull (γ '' uIcc a b) \ (γ '' uIcc a b)`. -/
+/-- At any regular interior point $`t_0 \in (a, b)` ({lean}`HasDerivAt γ v t₀`, $`v \ne 0`), a
+simple closed AC curve is positively oriented ({lean}`jordanSign γ a b = 1`) if and only if the
+leftward normal $`I \cdot v` points into the bounded inside
+{lean}`filledHull (γ '' uIcc a b) \ (γ '' uIcc a b)`. -/
 theorem jordanSign_eq_one_iff_eventually_mem_filledHull_sdiff
     {γ : ℝ → ℂ} {a b t₀ : ℝ} {v : ℂ}
     (hγ : AbsolutelyContinuousOnInterval γ a b) (hclosed : γ a = γ b)
@@ -481,8 +500,8 @@ theorem jordanSign_eq_one_iff_eventually_mem_filledHull_sdiff
         simpa [smul_neg, sub_eq_add_neg] using hnot.2
       exact hnot' hmem.1
 
-/-- Counterpart of `jordanSign_eq_one_iff_eventually_mem_filledHull_sdiff` for negative orientation
-(`jordanSign γ a b = -1`): `-(I * v)` points into the bounded inside. -/
+/-- Counterpart of {name}`jordanSign_eq_one_iff_eventually_mem_filledHull_sdiff` for negative
+orientation ({lean}`jordanSign γ a b = -1`): $`-(I \cdot v)` points into the bounded inside. -/
 theorem jordanSign_eq_neg_one_iff_eventually_mem_filledHull_sdiff
     {γ : ℝ → ℂ} {a b t₀ : ℝ} {v : ℂ}
     (hγ : AbsolutelyContinuousOnInterval γ a b) (hclosed : γ a = γ b)
@@ -506,9 +525,9 @@ theorem jordanSign_eq_neg_one_iff_eventually_mem_filledHull_sdiff
       exact (by simpa using hnot.2 : γ t₀ - h • (I * v) ∉ filledHull (γ '' uIcc a b)) hmem.1
     · exact hn1
 
-/-- **Arclength invariance of `jordanSign` for absolutely continuous curves:** for `a ≤ b`,
-passing to `naturalParameterization γ (Icc a b) a` on `[0, (eVariationOn γ (Icc a b)).toReal]`
-preserves `jordanSign`. -/
+/-- *Arclength invariance of {name}`jordanSign` for absolutely continuous curves:* for $`a \le b`,
+passing to {lean}`naturalParameterization γ (Icc a b) a` on
+{lean}`[0, (eVariationOn γ (Icc a b)).toReal]` preserves {name}`jordanSign`. -/
 theorem jordanSign_naturalParameterization
     {γ : ℝ → ℂ} {a b : ℝ} (hγ : AbsolutelyContinuousOnInterval γ a b) (hab : a ≤ b) :
     jordanSign (naturalParameterization γ (Icc a b) a) 0
@@ -528,7 +547,8 @@ end AbsolutelyContinuousOnInterval
 
 namespace TauCeti.Contour
 
-/-- **The standard circle `circleMap c R` (`R ≠ 0`) on `[0, 2π]` has orientation sign `1`.** -/
+/-- *The standard circle {lean}`circleMap c R` ($`R \ne 0`) on $`[0, 2\pi]` has orientation sign
+$`1`.* -/
 @[simp]
 theorem jordanSign_circleMap (c : ℂ) {R : ℝ} (hR : R ≠ 0) :
     jordanSign (circleMap c R) 0 (2 * Real.pi) = 1 := by
@@ -554,7 +574,8 @@ theorem jordanSign_circleMap (c : ℂ) {R : ℝ} (hR : R ≠ 0) :
   rw [hc_wind, ← Int.cast_one] at heq
   exact Int.cast_inj.mp heq.symm
 
-/-- **The reversed circle `circleMap c R` (`R ≠ 0`) on `[2π, 0]` has orientation sign `-1`.** -/
+/-- *The reversed circle {lean}`circleMap c R` ($`R \ne 0`) on $`[2\pi, 0]` has orientation sign
+$`-1`.* -/
 @[simp]
 theorem jordanSign_circleMap_symm (c : ℂ) {R : ℝ} (hR : R ≠ 0) :
     jordanSign (circleMap c R) (2 * Real.pi) 0 = -1 := by
@@ -567,10 +588,10 @@ end TauCeti.Contour
 
 namespace BoundedVariationOn
 
-/-- **Jordan index theorem for rectifiable simple closed curves (orientation sign dichotomy):**
-the arclength parametrization `naturalParameterization γ (Icc a b) a` on
-`[0, (eVariationOn γ (Icc a b)).toReal]` of a continuous simple closed curve of bounded variation
-(`a < b`) has orientation sign `1` or `-1`. -/
+/-- *Jordan index theorem for rectifiable simple closed curves (orientation sign dichotomy):* the
+arclength parametrization {lean}`naturalParameterization γ (Icc a b) a` on
+{lean}`[0, (eVariationOn γ (Icc a b)).toReal]` of a continuous simple closed curve of bounded
+variation ($`a < b`) has orientation sign $`1` or $`-1`. -/
 theorem jordanSign_naturalParameterization_eq_one_or_neg_one
     {γ : ℝ → ℂ} {a b : ℝ} (hab : a < b) (hγ : BoundedVariationOn γ (Icc a b))
     (hcont : ContinuousOn γ (Icc a b)) (hclosed : γ a = γ b) (hinj : InjOn γ (Ico a b)) :
@@ -587,12 +608,13 @@ end BoundedVariationOn
 
 namespace ContinuousOn
 
-/-- **The Jordan index theorem for the natural parametrization of a continuous simple closed
-curve:** on `filledHull (γ '' Icc a b) \ (γ '' Icc a b)`, the winding number of
-`naturalParameterization γ (Icc a b) a` on `[0, (eVariationOn γ (Icc a b)).toReal]` equals its
-orientation sign. If `γ` has bounded variation this is the arclength parametrization and the sign
-lies in `{1, -1}` (`BoundedVariationOn.jordanSign_naturalParameterization_eq_one_or_neg_one`); if
-the variation is infinite, the parameter interval is `[0, 0]` and both sides are `0`. -/
+/-- *The Jordan index theorem for the natural parametrization of a continuous simple closed curve:*
+on {lean}`filledHull (γ '' Icc a b) \ (γ '' Icc a b)`, the winding number of
+{lean}`naturalParameterization γ (Icc a b) a` on {lean}`[0, (eVariationOn γ (Icc a b)).toReal]`
+equals its orientation sign. If {lean}`γ` has bounded variation this is the arclength
+parametrization and the sign lies in $`\{1, -1\}`
+({name}`BoundedVariationOn.jordanSign_naturalParameterization_eq_one_or_neg_one`); if the variation
+is infinite, the parameter interval is $`[0, 0]` and both sides are $`0`. -/
 theorem windingNumber_naturalParameterization_eq_jordanSign
     {γ : ℝ → ℂ} {a b : ℝ} {z : ℂ}
     (hcont : ContinuousOn γ (Icc a b)) (hclosed : γ a = γ b) (hinj : InjOn γ (Ico a b))
@@ -626,11 +648,11 @@ theorem windingNumber_naturalParameterization_eq_jordanSign
     (hγ.naturalParameterization_zero_eq_naturalParameterization_toReal_eVariationOn hab.le hclosed)
     (hγ.injOn_naturalParameterization_Ico hcont hinj hab.le) hz'
 
-/-- **Increasing continuous reparametrizations preserve the orientation sign of the natural
-parametrization** `naturalParameterization γ (Icc a b) a` of a continuous curve `γ` on
-`[0, (eVariationOn γ (Icc a b)).toReal]`. If `γ` has bounded variation this is its arclength
-orientation sign; if the variation is infinite, both sides are `0`. The reparametrization `φ` need
-not be absolutely continuous. -/
+/-- *Increasing continuous reparametrizations preserve the orientation sign of the natural
+parametrization* {lean}`naturalParameterization γ (Icc a b) a` of a continuous curve {lean}`γ` on
+{lean}`[0, (eVariationOn γ (Icc a b)).toReal]`. If {lean}`γ` has bounded variation this is its
+arclength orientation sign; if the variation is infinite, both sides are $`0`. The reparametrization
+{lean}`φ` need not be absolutely continuous. -/
 theorem jordanSign_naturalParameterization_comp_of_monotoneOn
     {γ : ℝ → ℂ} {φ : ℝ → ℝ} {a b c d : ℝ}
     (hcont : ContinuousOn γ (Icc a b)) (hcd : c ≤ d) (hφ : ContinuousOn φ (Icc c d))
@@ -651,11 +673,11 @@ theorem jordanSign_naturalParameterization_comp_of_monotoneOn
       exact hγ h
     rw [htop, ENNReal.toReal_top, jordanSign_same, jordanSign_same]
 
-/-- **Decreasing continuous reparametrizations negate the orientation sign of the natural
-parametrization** `naturalParameterization γ (Icc a b) a` of a continuous curve `γ` on
-`[0, (eVariationOn γ (Icc a b)).toReal]`. If `γ` has bounded variation this is its arclength
-orientation sign; if the variation is infinite, both sides are `0`. The reparametrization `φ` need
-not be absolutely continuous. -/
+/-- *Decreasing continuous reparametrizations negate the orientation sign of the natural
+parametrization* {lean}`naturalParameterization γ (Icc a b) a` of a continuous curve {lean}`γ` on
+{lean}`[0, (eVariationOn γ (Icc a b)).toReal]`. If {lean}`γ` has bounded variation this is its
+arclength orientation sign; if the variation is infinite, both sides are $`0`. The reparametrization
+{lean}`φ` need not be absolutely continuous. -/
 theorem jordanSign_naturalParameterization_comp_of_antitoneOn
     {γ : ℝ → ℂ} {φ : ℝ → ℝ} {a b c d : ℝ}
     (hcont : ContinuousOn γ (Icc a b)) (hcd : c ≤ d) (hφ : ContinuousOn φ (Icc c d))

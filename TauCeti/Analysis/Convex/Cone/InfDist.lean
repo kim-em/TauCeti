@@ -9,23 +9,28 @@ public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Analysis.Normed.Module.Ball.Pointwise
 public import Mathlib.Geometry.Convex.Cone.Pointed
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The distance to a pointed cone
 
-Let `C` be a pointed convex cone in a real normed space. Since `C` is closed under addition and
-under multiplication by nonnegative scalars, the distance to `C` is subadditive and positively
+Let $`C` be a pointed convex cone in a real normed space. Since $`C` is closed under addition and
+under multiplication by nonnegative scalars, the distance to $`C` is subadditive and positively
 homogeneous:
 
-* `AddSubmonoidClass.infDist_add_le`: `dist(x + y, C) ≤ dist(x, C) + dist(y, C)`, for every
-  additive submonoid `C`;
-* `Metric.infDist_smul_of_smul_mem`: `dist(c x, C) = c dist(x, C)` for `c > 0` and any set `C`
-  closed under multiplication by positive scalars, such as a closed cone of frequencies;
-* `PointedCone.infDist_smul`: the same for `c ≥ 0` and a pointed cone `C`.
+* {forward}`AddSubmonoidClass.infDist_add_le`:
+  $`\operatorname{dist}(x + y, C) \le \operatorname{dist}(x, C) + \operatorname{dist}(y, C)`, for
+  every additive submonoid $`C`;
+* {forward}`Metric.infDist_smul_of_smul_mem`:
+  $`\operatorname{dist}(c x, C) = c \operatorname{dist}(x, C)` for $`c > 0` and any set $`C` closed
+  under multiplication by positive scalars, such as a closed cone of frequencies;
+* {forward}`PointedCone.infDist_smul`: the same for $`c \ge 0` and a pointed cone $`C`.
 
-Consequently the distance from a nonnegative combination `∑ cᵢ xᵢ` to `C` is at most
-`∑ cᵢ dist(xᵢ, C)`. This is how an estimate on the distance of a sum of two-forms to a cone of
-positive forms is split into estimates on the summands.
+Consequently the distance from a nonnegative combination $`\sum c_i x_i` to $`C` is at most
+$`\sum c_i \operatorname{dist}(x_i, C)`. This is how an estimate on the distance of a sum of
+two-forms to a cone of positive forms is split into estimates on the summands.
 -/
 
 public section
@@ -35,9 +40,9 @@ open scoped Pointwise
 
 variable {E : Type*} [SeminormedAddCommGroup E]
 
-/-- **The distance to an additive submonoid is subadditive**:
-`dist(x + y, C) ≤ dist(x, C) + dist(y, C)`, since `C` is closed under addition. This applies to
-pointed cones. -/
+/-- *The distance to an additive submonoid is subadditive*:
+$`\operatorname{dist}(x + y, C) \le \operatorname{dist}(x, C) + \operatorname{dist}(y, C)`, since
+{lean}`C` is closed under addition. This applies to pointed cones. -/
 theorem AddSubmonoidClass.infDist_add_le {T : Type*} [SetLike T E] [AddSubmonoidClass T E]
     (C : T) (x y : E) :
     infDist (x + y) (C : Set E) ≤ infDist x (C : Set E) + infDist y (C : Set E) := by
@@ -56,8 +61,9 @@ namespace Metric
 
 variable [Module ℝ E] [NormSMulClass ℝ E]
 
-/-- **The distance to a cone is positively homogeneous**: for a set `V` closed under
-multiplication by positive scalars and `t > 0`, `dist(t x, V) = t dist(x, V)`. -/
+/-- *The distance to a cone is positively homogeneous*: for a set {lean}`V` closed under
+multiplication by positive scalars and $`t > 0`,
+$`\operatorname{dist}(t x, V) = t \operatorname{dist}(x, V)`. -/
 theorem infDist_smul_of_smul_mem {V : Set E}
     (hVcone : ∀ t : ℝ, 0 < t → ∀ ξ ∈ V, t • ξ ∈ V) {t : ℝ} (ht : 0 < t) (x : E) :
     infDist (t • x) V = t * infDist x V := by
@@ -81,8 +87,9 @@ namespace PointedCone
 
 variable [Module ℝ E] [NormSMulClass ℝ E] (C : PointedCone ℝ E)
 
-/-- **The distance to a pointed cone is positively homogeneous**: `dist(c x, C) = c dist(x, C)`
-for `c ≥ 0`, since `C` is invariant under multiplication by positive scalars. -/
+/-- *The distance to a pointed cone is positively homogeneous*:
+$`\operatorname{dist}(c x, C) = c \operatorname{dist}(x, C)` for $`c \ge 0`, since {lean}`C` is
+invariant under multiplication by positive scalars. -/
 theorem infDist_smul {c : ℝ} (hc : 0 ≤ c) (x : E) :
     infDist (c • x) (C : Set E) = c * infDist x (C : Set E) := by
   rcases hc.eq_or_lt with rfl | hc

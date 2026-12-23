@@ -13,55 +13,60 @@ public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 -- Proof-only: convexity of powers of a nonnegative convex function.
 import Mathlib.Analysis.Convex.Mul
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Log-concave functions
 
-A function `f : E → ℝ≥0∞` on a real vector space is *log-concave* if
-`f x ^ a * f y ^ b ≤ f (a • x + b • y)` whenever `0 ≤ a`, `0 ≤ b` and `a + b = 1`. For a
-positive real-valued function this says exactly that its logarithm is concave
-(`TauCeti.logConcave_ofReal_exp_iff`), while the value `0` allowed by `ℝ≥0∞` makes the indicator
-of a convex set log-concave.
+A function $`f : E \to \mathbb{R}\ge0\infty` on a real vector space is _log-concave_ if
+$`f(x)^a \cdot f(y)^b \le f(a \cdot x + b \cdot y)` whenever $`0 \le a`, $`0 \le b` and
+$`a + b = 1`. For a positive real-valued function this says exactly that its logarithm is concave
+({forward}`TauCeti.logConcave_ofReal_exp_iff`), while the value $`0` allowed by
+$`\mathbb{R}\ge0\infty` makes the indicator of a convex set log-concave.
 
-Taking values in `ℝ≥0∞` is what makes the notion stable under integration: the marginal
-`x ↦ ∫⁻ y, f (x, y) ∂ν` of a log-concave function is log-concave whenever `ν` satisfies the
-Prékopa–Leindler inequality, with no finiteness hypothesis on the integrals
-(`TauCeti.LogConcave.lintegral_prod_right`, in
-`TauCeti.MeasureTheory.Integral.PrekopaLeindler.Basic`). Marginals of this kind are the measures of
-the slices of a convex body, and are the objects of Vaaler's cube-slicing theorem.
+Taking values in $`\mathbb{R}\ge0\infty` is what makes the notion stable under integration: the
+marginal $`x \mapsto \int f(x, y) \, d\nu(y)` of a log-concave function is log-concave whenever
+$`\nu` satisfies the Prékopa–Leindler inequality, with no finiteness hypothesis on the integrals
+({name (scope := "TauCeti.MeasureTheory.Integral.PrekopaLeindler.Basic")}`TauCeti.LogConcave.lintegral_prod_right`,
+in {module -checked}`TauCeti.MeasureTheory.Integral.PrekopaLeindler.Basic`). Marginals of this kind
+are the measures of the slices of a convex body, and are the objects of Vaaler's cube-slicing
+theorem.
 
 ## Main definitions
 
-* `TauCeti.LogConcave f`: the function `f : E → ℝ≥0∞` is log-concave.
+* {forward}`TauCeti.LogConcave` $`f`: the function $`f : E \to \mathbb{R}\ge0\infty` is log-concave.
 
 ## Main results
 
-* `TauCeti.logConcave_ofReal_exp_iff`: `x ↦ exp (g x)` is log-concave if and only if `g` is
-  concave.
-* `TauCeti.logConcave_ofReal_exp_neg_mul_sq_norm`: the Gaussian `x ↦ exp (-c ‖x‖ ^ 2)` is
-  log-concave.
-* `TauCeti.logConcave_indicator_iff`: the indicator of a set at a nonzero value is log-concave if
-  and only if the set is convex.
-* `TauCeti.LogConcave.convex_support`, `TauCeti.LogConcave.convex_ge`,
-  `TauCeti.LogConcave.convex_gt`: the support and the superlevel sets of a log-concave function
-  are convex.
-* `TauCeti.LogConcave.mul`, `TauCeti.LogConcave.comp_affineMap`: products and affine
-  substitutions (in particular linear maps and translations) preserve log-concavity.
-* `TauCeti.LogConcave.apply_le_apply_zero`: an even log-concave function is largest at the
+* {forward}`TauCeti.logConcave_ofReal_exp_iff`: $`x \mapsto \exp(g(x))` is log-concave if and only
+  if $`g` is concave.
+* {forward}`TauCeti.logConcave_ofReal_exp_neg_mul_sq_norm`: the Gaussian
+  $`x \mapsto \exp (-c \|x\|^2)` is log-concave.
+* {forward}`TauCeti.logConcave_indicator_iff`: the indicator of a set at a nonzero value is
+  log-concave if and only if the set is convex.
+* {forward}`TauCeti.LogConcave.convex_support`, {forward}`TauCeti.LogConcave.convex_ge`,
+  {forward}`TauCeti.LogConcave.convex_gt`: the support and the superlevel sets of a log-concave
+  function are convex.
+* {forward}`TauCeti.LogConcave.mul`, {forward}`TauCeti.LogConcave.comp_affineMap`: products and
+  affine substitutions (in particular linear maps and translations) preserve log-concavity.
+* {forward}`TauCeti.LogConcave.apply_le_apply_zero`: an even log-concave function is largest at the
   origin.
-* `TauCeti.LogConcave.mul_le_mul_add_sub`: on `ℝ`, `f s * f t ≤ f u * f (s + t - u)` for
-  `s ≤ u ≤ t`; equivalently, `(x, y) ↦ f (x - y)` is totally positive of order two.
-* `TauCeti.LogConcave.measurable`: a log-concave function on `ℝ` is measurable, since its strict
-  superlevel sets are intervals.
+* {forward}`TauCeti.LogConcave.mul_le_mul_add_sub`: on $`\mathbb{R}`,
+  $`f(s) \cdot f(t) \le f(u) \cdot f(s + t - u)` for $`s \le u \le t`; equivalently,
+  $`(x, y) \mapsto f (x - y)` is totally positive of order two.
+* {forward}`TauCeti.LogConcave.measurable`: a log-concave function on $`\mathbb{R}` is measurable,
+  since its strict superlevel sets are intervals.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press, 2006,
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press, 2006,
   Definition C.3.1 and Remark C.3.2.
 
 The definition and the convexity statements are adapted from the Apache-2.0 formalization of
-Vaaler's theorem in `rwst/Subspace-Theorems` (file `ArithmeticHeights/LogConcave.lean`), by
-Ralf Stephan.
+Vaaler's theorem in [rwst/Subspace-Theorems](https://github.com/rwst/Subspace-Theorems) (file
+ArithmeticHeights/LogConcave.lean), by Ralf Stephan.
 -/
 
 public section
@@ -73,9 +78,10 @@ namespace TauCeti
 
 variable {E : Type*} [AddCommMonoid E] [Module ℝ E]
 
-/-- A function `f : E → ℝ≥0∞` on a real vector space is **log-concave** if
-`f x ^ a * f y ^ b ≤ f (a • x + b • y)` for all `x`, `y` and all weights `0 ≤ a`, `0 ≤ b` with
-`a + b = 1`. For positive real-valued `f` this says that `Real.log ∘ f` is concave. -/
+/-- A function $`f : E \to \mathbb{R}\ge0\infty` on a real vector space is *log-concave* if
+$`f(x)^a \cdot f(y)^b \le f(a \cdot x + b \cdot y)` for all $`x`, $`y` and all weights $`0 \le a`,
+$`0 \le b` with $`a + b = 1`. For positive real-valued {lean}`f` this says that
+{forward_lean}`Real.log ∘ f` is concave. -/
 def LogConcave (f : E → ℝ≥0∞) : Prop :=
   ∀ ⦃x y : E⦄ ⦃a b : ℝ⦄, 0 ≤ a → 0 ≤ b → a + b = 1 → f x ^ a * f y ^ b ≤ f (a • x + b • y)
 
@@ -102,15 +108,15 @@ theorem ge_on_segment' (hf : LogConcave f) {x y : E} {a b : ℝ} (ha : 0 ≤ a) 
     _ ≤ f x ^ a * f y ^ b := by gcongr <;> simp
     _ ≤ f (a • x + b • y) := hf ha hb hab
 
-/-- **Every superlevel set of a log-concave function is convex.** -/
+/-- *Every superlevel set of a log-concave function is convex.* -/
 theorem convex_ge (hf : LogConcave f) (r : ℝ≥0∞) : Convex ℝ {x | r ≤ f x} :=
   fun _ hx _ hy _ _ ha hb hab ↦ (le_min hx hy).trans (hf.ge_on_segment' ha hb hab)
 
-/-- **Every strict superlevel set of a log-concave function is convex.** -/
+/-- *Every strict superlevel set of a log-concave function is convex.* -/
 theorem convex_gt (hf : LogConcave f) (r : ℝ≥0∞) : Convex ℝ {x | r < f x} :=
   fun _ hx _ hy _ _ ha hb hab ↦ (lt_min hx hy).trans_le (hf.ge_on_segment' ha hb hab)
 
-/-- **The support of a log-concave function is convex** (Bombieri–Gubler, Remark C.3.2). -/
+/-- *The support of a log-concave function is convex* (Bombieri–Gubler, Remark C.3.2). -/
 theorem convex_support (hf : LogConcave f) : Convex ℝ (Function.support f) := by
   simpa only [Function.support, pos_iff_ne_zero] using hf.convex_gt 0
 
@@ -122,14 +128,14 @@ protected theorem mul (hf : LogConcave f) (hg : LogConcave g) : LogConcave (f * 
   exact mul_le_mul' (hf ha hb hab) (hg ha hb hab)
 
 /-- Composing a log-concave function with an affine map gives a log-concave function. This
-covers linear substitutions (`LinearMap.toAffineMap`) and translations. -/
+covers linear substitutions ({name}`LinearMap.toAffineMap`) and translations. -/
 theorem comp_affineMap {G H : Type*} [AddCommGroup G] [Module ℝ G] [AddCommGroup H] [Module ℝ H]
     {f : G → ℝ≥0∞} (hf : LogConcave f) (L : H →ᵃ[ℝ] G) : LogConcave (f ∘ L) := by
   intro x y a b ha hb hab
   simpa only [Function.comp_apply, Convex.combo_affine_apply hab] using
     hf (x := L x) (y := L y) ha hb hab
 
-/-- **An even log-concave function is largest at the origin.** Applied to the measures of the
+/-- *An even log-concave function is largest at the origin.* Applied to the measures of the
 parallel slices of a symmetric convex body, this says that the central slice is the largest. -/
 theorem apply_le_apply_zero {G : Type*} [AddCommGroup G] [Module ℝ G] {f : G → ℝ≥0∞}
     (hf : LogConcave f) (hfe : f.Even) (x : G) : f x ≤ f 0 := by
@@ -164,7 +170,7 @@ theorem logConcave_indicator_iff {s : Set E} {c : ℝ≥0∞} (hc : c ≠ 0) :
   ⟨fun h ↦ by simpa [Function.support_const hc] using h.convex_support,
     fun hs ↦ hs.logConcave_indicator c⟩
 
-/-- A function `x ↦ exp (g x)` is log-concave if and only if `g` is concave. -/
+/-- A function $`x \mapsto \exp(g(x))` is log-concave if and only if {lean}`g` is concave. -/
 theorem logConcave_ofReal_exp_iff {g : E → ℝ} :
     LogConcave (fun x ↦ ENNReal.ofReal (Real.exp (g x))) ↔ ConcaveOn ℝ univ g := by
   -- Turns each weighted product of exponentials into a single exponential.
@@ -174,7 +180,8 @@ theorem logConcave_ofReal_exp_iff {g : E → ℝ} :
     ← Real.exp_add, ENNReal.ofReal_le_ofReal_iff (Real.exp_pos _).le, Real.exp_le_exp,
     smul_eq_mul, convex_univ, mem_univ, true_and, forall_const]
 
-/-- The Gaussian `x ↦ exp (-c ‖x‖ ^ 2)` on a real normed space is log-concave for `0 ≤ c`. -/
+/-- The Gaussian $`x \mapsto \exp (-c \|x\|^2)` on a real normed space is log-concave for
+$`0 \le c`. -/
 theorem logConcave_ofReal_exp_neg_mul_sq_norm {G : Type*} [SeminormedAddCommGroup G]
     [NormedSpace ℝ G] {c : ℝ} (hc : 0 ≤ c) :
     LogConcave fun x : G ↦ ENNReal.ofReal (Real.exp (-c * ‖x‖ ^ 2)) := by
@@ -188,10 +195,10 @@ namespace LogConcave
 
 variable {f : ℝ → ℝ≥0∞}
 
-/-- **Total positivity of order two.** For a log-concave `f` on `ℝ` and `s ≤ u ≤ t`, the pair
-`(u, s + t - u)`, which has the same sum as `(s, t)` and lies between its entries, has the larger
-product: `f s * f t ≤ f u * f (s + t - u)`. Equivalently, `(x, y) ↦ f (x - y)` is totally
-positive of order two. -/
+/-- *Total positivity of order two.* For a log-concave {lean}`f` on $`\mathbb{R}` and
+$`s \le u \le t`, the pair $`(u, s + t - u)`, which has the same sum as $`(s, t)` and lies between
+its entries, has the larger product: {lean}`f s * f t ≤ f u * f (s + t - u)`. Equivalently,
+$`(x, y) \mapsto f (x - y)` is totally positive of order two. -/
 theorem mul_le_mul_add_sub (hf : LogConcave f) {s u t : ℝ} (hsu : s ≤ u) (hut : u ≤ t) :
     f s * f t ≤ f u * f (s + t - u) := by
   rcases (hsu.trans hut).eq_or_lt with rfl | hst
@@ -223,8 +230,8 @@ theorem mul_le_mul_add_sub (hf : LogConcave f) {s u t : ℝ} (hsu : s ≤ u) (hu
         · exact h₁ ▸ hf ha hb hab
         · exact h₂ ▸ hf hb ha (by rw [add_comm, hab])
 
-/-- A log-concave function on `ℝ` is measurable: its strict superlevel sets are convex, hence
-intervals. -/
+/-- A log-concave function on $`\mathbb{R}` is measurable: its strict superlevel sets are convex,
+hence intervals. -/
 theorem measurable (hf : LogConcave f) : Measurable f :=
   measurable_of_Ioi fun r ↦ (convex_iff_ordConnected.1 (hf.convex_gt r)).measurableSet
 

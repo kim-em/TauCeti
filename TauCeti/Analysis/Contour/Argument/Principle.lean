@@ -11,45 +11,52 @@ public import TauCeti.Analysis.Contour.LogDerivFTC
 import Mathlib.Analysis.Meromorphic.NormalForm
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 import TauCeti.Analysis.Contour.Cauchy.Goursat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The argument principle
 
-For `f : ℂ → ℂ` meromorphic on a closed disc `C(c, R)` whose nonzero-order points are contained in a
-finite set `S` inside the open disc, on which `ord z = meromorphicOrderAt f z`, the contour integral
-of the logarithmic derivative counts the zeros and poles with multiplicity:
-`∮_{C(c,R)} f'/f = 2πi · ∑_{z ∈ S} ord z`.
+For $`f : \mathbb{C} \to \mathbb{C}` meromorphic on a closed disc $`C(c, R)` whose nonzero-order
+points are contained in a finite set $`S` inside the open disc, on which
+$`\operatorname{ord} z = \operatorname{meromorphicOrderAt}(f, z)`, the contour integral of the
+logarithmic derivative counts the zeros and poles with multiplicity:
+$`\oint_{C(c,R)} f'/f = 2\pi i \cdot \sum_{z \in S} \operatorname{ord} z`.
 
-The order `ord z = meromorphicOrderAt f z` is positive at a zero and negative at a pole, so the
-integral is `2πi` times the number of zeros minus poles inside the circle. The one-point special
-case — the centre `c` is the only point that may have nonzero order — is `argumentPrinciple_local`.
+The order $`\operatorname{ord} z = \operatorname{meromorphicOrderAt}(f, z)` is positive at a zero
+and negative at a pole, so the integral is $`2\pi i` times the number of zeros minus poles inside
+the circle. The one-point special case — the centre $`c` is the only point that may have nonzero
+order — is {forward (full := TauCeti.Contour.argumentPrinciple_local)}`argumentPrinciple_local`.
 
 This is the argument-principle contour identity the valence formula evaluates over the interior
-orbits: the residue of `f'/f` at a point is its meromorphic order there. Mathlib has `logDeriv` and
-`meromorphicOrderAt` but not this identity.
+orbits: the residue of $`f'/f` at a point is its meromorphic order there. Mathlib has
+{name}`logDeriv` and {name}`meromorphicOrderAt` but not this identity.
 
-Only the finite set `S` is required to lie in the *open* disc; away from `S` every point of the
-closed disc has order `0`, hence is at worst a removable singularity of `f`. No pointwise regularity
-of the raw function `f` is hypothesised — `f` may take isolated "wrong values" where `logDeriv f` is
-meaningless — since the results are stated up to the meromorphic normal form of `f`.
+Only the finite set $`S` is required to lie in the _open_ disc; away from $`S` every point of the
+closed disc has order $`0`, hence is at worst a removable singularity of $`f`. No pointwise
+regularity of the raw function $`f` is hypothesised — $`f` may take isolated "wrong values" where
+$`\operatorname{logDeriv}(f)` is meaningless — since the results are stated up to the meromorphic
+normal form of $`f`.
 
 ## Main results
 
-* `TauCeti.Contour.argumentPrinciple` — `∮_{C(c,R)} logDeriv f = 2πi · ∑_{z ∈ S} ord z` when all
-  nonzero-order points are contained in a finite set `S` inside the open disc, with `ord` agreeing
-  with `meromorphicOrderAt f` on `S`.
-* `TauCeti.Contour.neg_one_le_meromorphicOrderAt_logDeriv` — a logarithmic derivative has at
-  worst a simple pole, whatever the order of `f`.
-* `TauCeti.Contour.argumentPrinciple_local` — the special case `S = {c}`:
-  `∮_{C(c,R)} logDeriv f = 2πi · n` when the centre `c`, of order `n`, is the only point of the
-  closed disc that may have nonzero meromorphic order.
+* {forward}`TauCeti.Contour.argumentPrinciple` —
+  $`\oint_{C(c,R)} \operatorname{logDeriv}(f) = 2\pi i \cdot \sum_{z \in S} \operatorname{ord} z`
+  when all nonzero-order points are contained in a finite set $`S` inside the open disc, with
+  $`\operatorname{ord}` agreeing with $`\operatorname{meromorphicOrderAt}(f)` on $`S`.
+* {forward}`TauCeti.Contour.neg_one_le_meromorphicOrderAt_logDeriv` — a logarithmic derivative has
+  at worst a simple pole, whatever the order of $`f`.
+* {forward}`TauCeti.Contour.argumentPrinciple_local` — the special case $`S = \{c\}`:
+  $`\oint_{C(c,R)} \operatorname{logDeriv}(f) = 2\pi i \cdot n` when the centre $`c`, of order $`n`,
+  is the only point of the closed disc that may have nonzero meromorphic order.
 
 ## Provenance
 
-Adapted from the AINTLIB `LeanModularForms` project (the argument-principle specialisation of
-`ForMathlib/GeneralizedResidueTheory/Residue.lean` and
-`.../Residue/GeneralizedTheoremBase.lean`, where the residue theorem is applied to `logDeriv f`),
-specialised to a circle (Mathlib's `circleIntegral`).
+Adapted from the AINTLIB LeanModularForms project (the argument-principle specialisation of
+ForMathlib/GeneralizedResidueTheory/Residue.lean and .../Residue/GeneralizedTheoremBase.lean,
+where the residue theorem is applied to $`\operatorname{logDeriv}(f)`), specialised to a circle
+(Mathlib's {name}`circleIntegral`).
 
 ## References
 
@@ -69,9 +76,10 @@ private lemma logDeriv_eq_of_eventuallyEq {f g : ℂ → ℂ} {z : ℂ} (h : f =
     logDeriv f z = logDeriv g z := by
   rw [logDeriv_apply, logDeriv_apply, h.deriv_eq, h.eq_of_nhds]
 
-/-- Logarithmic derivative of a local factorisation `(· - c) ^ n · g`, away from the base point `c`.
-Since `logDeriv` turns products into sums and `logDeriv ((· - c) ^ n) = n · (· - c)⁻¹`, we get
-`logDeriv ((· - c) ^ n · g) = n · (· - c)⁻¹ + logDeriv g`. -/
+/-- Logarithmic derivative of a local factorisation $`(\cdot - c)^n \cdot g`, away from the base
+point {lean}`c`. Since {name}`logDeriv` turns products into sums and
+{lean}`logDeriv ((· - c) ^ n) = fun w => (n : ℂ) * (w - c)⁻¹`, we get
+{lean}`logDeriv ((· - c) ^ n * g) = fun w => (n : ℂ) * (w - c)⁻¹ + logDeriv g w`. -/
 private lemma logDeriv_zpow_sub_mul {g : ℂ → ℂ} {c z : ℂ} {n : ℤ} (hz : z ≠ c) (hg_ne : g z ≠ 0)
     (hg_diff : DifferentiableAt ℂ g z) :
     logDeriv (fun w => (w - c) ^ n * g w) z = (n : ℂ) * (z - c)⁻¹ + logDeriv g z := by
@@ -85,12 +93,14 @@ private lemma logDeriv_zpow_sub_mul {g : ℂ → ℂ} {c z : ℂ} {n : ℤ} (hz 
   rw [logDeriv_fun_mul z hzpow hg_ne hdz hg_diff,
     logDeriv_fun_zpow (f := fun w => w - c) (differentiableAt_id.sub_const c) n, hld_sub]
 
-/-- **Simple-pole splitting of the logarithmic derivative.** Near a point `s` where `F` is
-meromorphic of order `n`, the logarithmic derivative equals its simple-pole principal part
-`n · (· - s)⁻¹` plus an analytic term: there is `g` analytic and non-vanishing at `s` (the local
-factor of `F = (· - s) ^ n • g`) with `logDeriv F = n · (· - s)⁻¹ + logDeriv g` on a punctured
-neighbourhood of `s`. Exposed for the residue-form of the argument principle
-(`TauCeti.Contour.residue_logDeriv_eq_meromorphicOrderAt`). -/
+/-- *Simple-pole splitting of the logarithmic derivative.* Near a point {lean}`s` where {lean}`F` is
+meromorphic of order {lean}`n`, the logarithmic derivative equals its simple-pole principal part
+$`n \cdot (\cdot - s)^{-1}` plus an analytic term: there is $`g` analytic and non-vanishing at
+{lean}`s` (the local factor of $`F = (\cdot - s)^n \cdot g`) with
+$`\operatorname{logDeriv}(F) = n \cdot (\cdot - s)^{-1} + \operatorname{logDeriv}(g)` on a punctured
+neighbourhood of {lean}`s`. Exposed for the residue-form of the argument principle
+({name (scope := "TauCeti.Analysis.Contour.Residue.LogDeriv")}`TauCeti.Contour.residue_logDeriv_eq_meromorphicOrderAt`).
+-/
 theorem logDeriv_eventuallyEq_principalPart {F : ℂ → ℂ} {s : ℂ} {n : ℤ}
     (hF : MeromorphicAt F s) (hn : meromorphicOrderAt F s = (n : WithTop ℤ)) :
     ∃ g : ℂ → ℂ, AnalyticAt ℂ g s ∧ g s ≠ 0 ∧
@@ -112,20 +122,23 @@ theorem logDeriv_eventuallyEq_principalPart {F : ℂ → ℂ} {s : ℂ} {n : ℤ
   rw [logDeriv_eq_of_eventuallyEq hz_FH, hmul]
   exact logDeriv_zpow_sub_mul hz_ne hz_gne hz_gan.differentiableAt
 
-/-- **A logarithmic derivative has at worst a simple pole.** If `f` is meromorphic at `z₀`, of
-whatever order, then `meromorphicOrderAt (logDeriv f) z₀ ≥ -1`.
+/-- *A logarithmic derivative has at worst a simple pole.* If {lean}`f` is meromorphic at
+{lean}`z₀`, of whatever order, then {lean}`meromorphicOrderAt (logDeriv f) z₀ ≥ -1`.
 
-Differentiating cannot make the pole worse than simple however deep the zero or pole of `f` is: a
-zero of order `n` contributes `n/(z - z₀)`, whose order is `-1` irrespective of `n`. Sharply, the
-order is `-1` exactly when `ord_{z₀} f ≠ 0`, is `≥ 0` when `ord_{z₀} f = 0`, and is `⊤` when `f`
-vanishes identically near `z₀`.
+Differentiating cannot make the pole worse than simple however deep the zero or pole of {lean}`f`
+is: a zero of order $`n` contributes $`n/(z - z_0)`, whose order is $`-1` irrespective of $`n`.
+Sharply, the order is $`-1` exactly when $`\operatorname{ord}_{z_0} f \ne 0`, is $`\ge 0` when
+$`\operatorname{ord}_{z_0} f = 0`, and is $`\top` when {lean}`f` vanishes identically near
+{lean}`z₀`.
 
 Meromorphy is essential rather than bookkeeping: at an essential singularity the bound fails, the
-logarithmic derivative of `z ↦ exp (-z⁻¹)` being `z ↦ (z ^ 2)⁻¹`, of order `-2` at `0`.
+logarithmic derivative of $`z \mapsto \exp (-z^{-1})` being $`z \mapsto (z^2)^{-1}`, of order $`-2`
+at $`0`.
 
 This is what puts the argument principle into the unconditional simple-pole regime of the
 Hungerbühler–Wasem residue theorem, where a contour may run through the zeros
-(`TauCeti.Contour.hasCauchyPV_logDeriv_nullHomologous`). -/
+({name (scope := "TauCeti.Analysis.Contour.Argument.CyclePV")}`TauCeti.Contour.hasCauchyPV_logDeriv_nullHomologous`).
+-/
 theorem neg_one_le_meromorphicOrderAt_logDeriv {f : ℂ → ℂ} {z₀ : ℂ} (hf : MeromorphicAt f z₀) :
     ((-1 : ℤ) : WithTop ℤ) ≤ meromorphicOrderAt (logDeriv f) z₀ := by
   rcases eq_or_ne (meromorphicOrderAt f z₀) ⊤ with htop | hne
@@ -181,8 +194,10 @@ private theorem circleIntegral_logDeriv_toMeromorphicNFOn {f : ℂ → ℂ} {c :
   have hne : f =ᶠ[𝓝[≠] z] F := (hf.toMeromorphicNFOn_eq_self_on_nhdsNE (hspU hz_mem)).symm
   exact logDeriv_eq_of_eventuallyEq (eventuallyEq_nhds_of_eventuallyEq_nhdsNE hne hz_eq)
 
-/-- The circle integral of the principal part `∑_{s∈S} ord s · (z − s)⁻¹`, with all poles `s`
-strictly inside the disc, is `2πi · ∑_{s∈S} ord s` (each simple pole contributes `2πi · ord s`). -/
+/-- The circle integral of the principal part
+$`\sum_{s\in S} \operatorname{ord} s \cdot (z - s)^{-1}`, with all poles $`s` strictly inside the
+disc, is $`2\pi i \cdot \sum_{s\in S} \operatorname{ord} s` (each simple pole contributes
+$`2\pi i \cdot \operatorname{ord} s`). -/
 private theorem circleIntegral_principalPart {c : ℂ} {R : ℝ} (hR : 0 ≤ R) (S : Finset ℂ)
     (ord : ℂ → ℤ) (hS : (S : Set ℂ) ⊆ Metric.ball c R) :
     circleIntegral (fun z => ∑ s ∈ S, (ord s : ℂ) * (z - s)⁻¹) c R
@@ -202,10 +217,11 @@ private theorem circleIntegral_principalPart {c : ℂ} {R : ℝ} (hR : 0 ≤ R) 
   rw [circleIntegral.integral_fun_sum hP_intble, Finset.sum_congr rfl hterm, ← Finset.sum_mul]
   ring
 
-/-- Subtracting the principal part cancels every simple pole of `logDeriv F`: if `F` is meromorphic
-at the points of `S` in the closed disc, with order `ord z` there, and analytic and non-vanishing
-off `S` in the disc, then
-`logDeriv F − ∑_{s∈S} ord s · (· − s)⁻¹` is pole-free, so its circle integral vanishes. -/
+/-- Subtracting the principal part cancels every simple pole of {lean}`logDeriv F`: if {lean}`F` is
+meromorphic at the points of {lean}`S` in the closed disc, with order $`\operatorname{ord} z` there,
+and analytic and non-vanishing off {lean}`S` in the disc, then
+$`\operatorname{logDeriv}(F) - \sum_{s\in S} \operatorname{ord} s \cdot (\cdot - s)^{-1}` is
+pole-free, so its circle integral vanishes. -/
 private theorem circleIntegral_logDeriv_sub_principalPart_eq_zero {F : ℂ → ℂ} {c : ℂ} {R : ℝ}
     (hR : 0 ≤ R) (S : Finset ℂ) (ord : ℂ → ℤ)
     (hF_mero : ∀ z ∈ S, z ∈ Metric.closedBall c R → MeromorphicAt F z)
@@ -247,11 +263,11 @@ private theorem circleIntegral_logDeriv_sub_principalPart_eq_zero {F : ℂ → �
     exact ((hz_off.1.logDeriv hz_off.2).sub
       hP_an).meromorphicOrderAt_nonneg
 
-/-- **The argument principle.** If `f` is meromorphic on the closed disc `C(c, R)` (`R ≥ 0`) with
-all its nonzero-order points contained in a finite set `S` inside the open disc, with orders `ord`,
-then the contour integral of the logarithmic derivative counts the zeros minus the poles with
-multiplicity:
-`∮_{C(c,R)} f'/f = 2πi · ∑_{z ∈ S} ord z`. -/
+/-- *The argument principle.* If {lean}`f` is meromorphic on the closed disc $`C(c, R)` ($`R \ge 0`)
+with all its nonzero-order points contained in a finite set {lean}`S` inside the open disc, with
+orders {lean}`ord`, then the contour integral of the logarithmic derivative counts the zeros minus
+the poles with multiplicity:
+$`\oint_{C(c,R)} f'/f = 2\pi i \cdot \sum_{z \in S} \operatorname{ord} z`. -/
 theorem argumentPrinciple {f : ℂ → ℂ} {c : ℂ} {R : ℝ} (hR : 0 ≤ R) (S : Finset ℂ) (ord : ℂ → ℤ)
     (hf : MeromorphicOn f (Metric.closedBall c R)) (hS : (S : Set ℂ) ⊆ Metric.ball c R)
     (hsupp : ∀ z ∈ Metric.closedBall c R, meromorphicOrderAt f z ≠ 0 → z ∈ S)
@@ -293,13 +309,13 @@ theorem argumentPrinciple {f : ℂ → ℂ} {c : ℂ} {R : ℝ} (hR : 0 ≤ R) (
       sub_eq_zero] at hsub
     rw [hsub, circleIntegral_principalPart hR.le S ord hS]
 
-/-- **Local argument principle.** If `f` is meromorphic on the closed disc `C(c, R)` (`R > 0`) and
-the centre `c` is the only point of the disc that may have nonzero meromorphic order — every other
-point is at worst a removable singularity — then the contour integral of the logarithmic derivative
-recovers the order `n = meromorphicOrderAt f c` at the centre:
-`∮_{C(c,R)} f'/f = 2πi · n`. Thus the integral counts the zero (`n > 0`) or pole (`n < 0`) at the
-centre with multiplicity, and vanishes when `c` too has order `0`. This is the `S = {c}` case of
-`argumentPrinciple`. -/
+/-- *Local argument principle.* If {lean}`f` is meromorphic on the closed disc $`C(c, R)` ($`R > 0`)
+and the centre {lean}`c` is the only point of the disc that may have nonzero meromorphic order —
+every other point is at worst a removable singularity — then the contour integral of the logarithmic
+derivative recovers the order {lean}`n = meromorphicOrderAt f c` at the centre:
+$`\oint_{C(c,R)} f'/f = 2\pi i \cdot n`. Thus the integral counts the zero ($`n > 0`) or pole
+($`n < 0`) at the centre with multiplicity, and vanishes when {lean}`c` too has order $`0`. This is
+the $`S = \{c\}` case of {name}`argumentPrinciple`. -/
 theorem argumentPrinciple_local {f : ℂ → ℂ} {c : ℂ} {R : ℝ} {n : ℤ} (hR : 0 < R)
     (hf : MeromorphicOn f (Metric.closedBall c R))
     (honly : ∀ z ∈ Metric.closedBall c R, meromorphicOrderAt f z ≠ 0 → z = c)

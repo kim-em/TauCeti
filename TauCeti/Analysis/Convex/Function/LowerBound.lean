@@ -14,6 +14,9 @@ import Mathlib.Analysis.Normed.Affine.AddTorsor
 import TauCeti.Analysis.Convex.Continuous
 import TauCeti.Analysis.Convex.Function.Along
 import TauCeti.Topology.MetricSpace.Pseudo.LowerBound
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lower bounds for strongly convex functions
@@ -21,14 +24,15 @@ import TauCeti.Topology.MetricSpace.Pseudo.LowerBound
 Positive strong convexity and a local lower bound within the domain at a single
 point give a global lower bound on the domain.
 
-On a finite-dimensional real inner product space, a function that is `m`-strongly convex on the
-whole space grows at least like `c ‖x‖ ^ 2` for every `c < m / 2`
-(`StrongConvexOn.exists_add_mul_sq_norm_le`). Subtracting `m / 2 * ‖x‖ ^ 2` leaves a finite
-convex function, which is continuous and so lies above a continuous affine function; the linear
-part of that affine function is absorbed by the margin `m / 2 - c`. For `m > 0` this quadratic
-growth makes `exp (-g)` integrable (`StrongConvexOn.integrable_exp_neg`, in
-`TauCeti.MeasureTheory.Integral.Exp.StrongConvex`), so that `exp (-g)` normalises to a probability
-density.
+On a finite-dimensional real inner product space, a function that is $`m`-strongly convex on the
+whole space grows at least like $`c \|x\|^2` for every $`c < m / 2`
+({forward}`StrongConvexOn.exists_add_mul_sq_norm_le`). Subtracting $`m / 2 \cdot \|x\|^2` leaves a
+finite convex function, which is continuous and so lies above a continuous affine function; the
+linear part of that affine function is absorbed by the margin $`m / 2 - c`. For $`m > 0` this
+quadratic growth makes $`\exp (-g)` integrable
+({name (scope := "TauCeti.MeasureTheory.Integral.Exp.StrongConvex")}`StrongConvexOn.integrable_exp_neg`,
+in {module -checked}`TauCeti.MeasureTheory.Integral.Exp.StrongConvex`), so that $`\exp (-g)`
+normalises to a probability density.
 -/
 
 public section
@@ -69,9 +73,9 @@ section InnerProductSpace
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
   {g : F → ℝ} {m : ℝ}
 
-/-- A function that is `m`-strongly convex on a finite-dimensional real inner product space grows
-at least like `c ‖x‖ ^ 2` for every `c < m / 2`: some constant `a` has `a + c ‖x‖ ^ 2 ≤ g x` for
-every `x`. The modulus `m` may have either sign. -/
+/-- A function that is {lean}`m`-strongly convex on a finite-dimensional real inner product space
+grows at least like $`c \|x\|^2` for every $`c < m / 2`: some constant $`a` has
+$`a + c \|x\|^2 \le g x` for every $`x`. The modulus {lean}`m` may have either sign. -/
 theorem StrongConvexOn.exists_add_mul_sq_norm_le (hg : StrongConvexOn univ m g) {c : ℝ}
     (hc : c < m / 2) : ∃ a, ∀ x, a + c * ‖x‖ ^ 2 ≤ g x := by
   have hconv := strongConvexOn_iff_convex.1 hg

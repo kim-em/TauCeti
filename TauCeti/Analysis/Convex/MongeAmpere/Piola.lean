@@ -7,16 +7,18 @@ module
 
 public import TauCeti.Analysis.Calculus.FDeriv.Hessian.Piola
 
+set_option doc.verso true
+
 /-!
 # Divergence-form linearization of the Monge–Ampère determinant
 
 The determinant first variation in the Hessian direction of a scalar perturbation is the
 scalar divergence of the cofactor flux. This identifies the divergence and determinant forms of
-the linearized Monge–Ampère operator, including at singular Hessians. Only `C³` regularity of the
-potential and `C²` regularity of the perturbation near the point are required.
+the linearized Monge–Ampère operator, including at singular Hessians. Only $`C^3` regularity of the
+potential and $`C^2` regularity of the perturbation near the point are required.
 
 The Hessian Piola identity and its trace contraction are in
-`TauCeti.Analysis.Calculus.FDeriv.Hessian.Piola`.
+{module}`TauCeti.Analysis.Calculus.FDeriv.Hessian.Piola`.
 -/
 
 public section

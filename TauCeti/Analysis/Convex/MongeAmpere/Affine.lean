@@ -7,47 +7,52 @@ module
 
 public import TauCeti.Analysis.Convex.MongeAmpere.Basic
 import TauCeti.Analysis.InnerProductSpace.Adjoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Affine renormalization of the Monge–Ampère measure
 
-Adding the affine function `x ↦ ⟪x, q⟫ + c` to a function `f : E → EReal` translates every
-subdifferential, and hence every subgradient image, by `q`
-(`TauCeti.subgradientImage_add_affine`). It also preserves convexity of the real epigraph and
+Adding the affine function $`x \mapsto \langle x, q \rangle + c` to a function $`f : E \to`
+{name}`EReal` translates every subdifferential, and hence every subgradient image, by $`q`
+({name}`TauCeti.subgradientImage_add_affine`). It also preserves convexity of the real epigraph and
 the effective domain, so the Aleksandrov Monge–Ampère measure with respect to an additive Haar
 measure is unchanged.
 
 This invariance permits the standard normalization of a convex function by subtracting a
 supporting plane before studying its sections.
 
-Precomposing with an affine equivalence `A` of linear part `L` changes coordinates in the domain:
-the subgradients of `f ∘ A` at `x` are the images under the adjoint `L*` of the subgradients of
-`f` at `A x` (`TauCeti.subdifferential_comp_affineEquiv`). Since `L*` multiplies Haar measure by
-`|det L|`, the Monge–Ampère measure transforms by `MA_{f ∘ A}(s) = |det L| MA_f(A '' s)`. So a
-lower bound `MA_f ≥ λ μ` on a set `s` becomes `MA_{f ∘ A} ≥ λ |det L|² μ` on `A⁻¹(s)`, since
-`μ(A '' t) = |det L| μ(t)`: this is how an estimate proved for a normalized convex domain
+Precomposing with an affine equivalence $`A` of linear part $`L` changes coordinates in the domain:
+the subgradients of $`f \circ A` at $`x` are the images under the adjoint $`L^*` of the subgradients
+of $`f` at $`A(x)` ({forward}`TauCeti.subdifferential_comp_affineEquiv`). Since $`L^*` multiplies
+Haar measure by $`|\det L|`, the Monge–Ampère measure transforms by
+$`\operatorname{MA}_{f \circ A}(s) = |\det L| \operatorname{MA}_f(A(s))`. So a lower bound
+$`\operatorname{MA}_f \ge \lambda \mu` on a set $`s` becomes
+$`\operatorname{MA}_{f \circ A} \ge \lambda |\det L|^2 \mu` on $`A^{-1}(s)`, since
+$`\mu(A '' t) = |\det L| \mu(t)`: this is how an estimate proved for a normalized convex domain
 transfers to an arbitrary one.
 
 ## Main statements
 
-* `TauCeti.mongeAmpereMeasure_mul_of_pos` gives the homogeneity of the Monge–Ampère measure
+* {forward}`TauCeti.mongeAmpereMeasure_mul_of_pos` gives the homogeneity of the Monge–Ampère measure
   under positive scaling of an extended-real potential,
-  `TauCeti.mongeAmpereMeasure_ite_mul_of_pos` is its form for a real function on a set, and
-  `MeasureTheory.Measure.mongeAmpereMeasure_ite_mul_add_of_pos` is its form for scaling followed
-  by a constant shift.
-* `TauCeti.mongeAmpereMeasure_add_affine` proves invariance of the Aleksandrov Monge–Ampère
-  measure under addition of an affine function, and `TauCeti.mongeAmpereMeasure_ite_add_linearMap`
-  is its form for a finite convex function on a set and an affine function given by a linear
-  functional.
-* `TauCeti.mongeAmpereMeasure_comp_affineEquiv_apply` and
-  `TauCeti.mongeAmpereMeasure_comp_affineEquiv` give the change of variables formula for the
-  Monge–Ampère measure under an affine equivalence of the domain, and
-  `TauCeti.mongeAmpereMeasure_ite_comp_symm_apply` is its form for a finite function on a set
-  transported to the image of the set.
+  {forward}`TauCeti.mongeAmpereMeasure_ite_mul_of_pos` is its form for a real function on a set, and
+  {forward}`MeasureTheory.Measure.mongeAmpereMeasure_ite_mul_add_of_pos` is its form for scaling
+  followed by a constant shift.
+* {forward}`TauCeti.mongeAmpereMeasure_add_affine` proves invariance of the Aleksandrov Monge–Ampère
+  measure under addition of an affine function, and
+  {forward}`TauCeti.mongeAmpereMeasure_ite_add_linearMap` is its form for a finite convex function
+  on a set and an affine function given by a linear functional.
+* {forward}`TauCeti.mongeAmpereMeasure_comp_affineEquiv_apply` and
+  {forward}`TauCeti.mongeAmpereMeasure_comp_affineEquiv` give the change of variables formula for
+  the Monge–Ampère measure under an affine equivalence of the domain, and
+  {forward}`TauCeti.mongeAmpereMeasure_ite_comp_symm_apply` is its form for a finite function on a
+  set transported to the image of the set.
 
 ## References
 
-* C. E. Gutiérrez, *The Monge–Ampère Equation*, 2nd ed., Progress in Nonlinear Differential
+* C. E. Gutiérrez, _The Monge–Ampère Equation_, 2nd ed., Progress in Nonlinear Differential
   Equations and Their Applications 89, Birkhäuser, 2016, §1.1.
 -/
 
@@ -63,8 +68,8 @@ open scoped ENNReal Pointwise
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- Precomposing with an affine equivalence `A` maps the subdifferential at `A x` onto the
-subdifferential at `x` by the adjoint of the linear part of `A`. -/
+/-- Precomposing with an affine equivalence {lean}`A` maps the subdifferential at {lean}`A x` onto
+the subdifferential at {lean}`x` by the adjoint of the linear part of {lean}`A`. -/
 theorem subdifferential_comp_affineEquiv (f : E → EReal) (A : E ≃ᵃ[ℝ] E) (x : E) :
     subdifferential (innerₗ E) (f ∘ A) x =
       LinearMap.adjoint (A.linear : E →ₗ[ℝ] E) '' subdifferential (innerₗ E) f (A x) := by
@@ -91,9 +96,9 @@ theorem subdifferential_comp_affineEquiv (f : E → EReal) (A : E ≃ᵃ[ℝ] E)
 
 variable [MeasurableSpace E] [BorelSpace E] (μ : Measure E) [μ.IsAddHaarMeasure]
 
-/-- **Affine invariance of the Aleksandrov Monge–Ampère measure.** Adding an affine function
-`x ↦ ⟪x, q⟫ + c` to `f : E → EReal` does not change its Monge–Ampère measure with respect to an
-additive Haar measure. -/
+/-- *Affine invariance of the Aleksandrov Monge–Ampère measure.* Adding an affine function
+$`x \mapsto \langle x, q \rangle + c` to {lean}`f : E → EReal` does not change its Monge–Ampère
+measure with respect to an additive Haar measure. -/
 theorem mongeAmpereMeasure_add_affine (f : E → EReal) (q : E) (c : ℝ) :
     mongeAmpereMeasure μ (fun x ↦ f x + ((inner ℝ x q + c : ℝ) : EReal)) =
       mongeAmpereMeasure μ f := by
@@ -123,10 +128,11 @@ theorem mongeAmpereMeasure_add_affine (f : E → EReal) (q : E) (c : ℝ) :
   simpa only [sub_eq_add_neg, add_comm] using
     measure_preimage_add μ (-q) (subgradientImage (innerₗ E) f (s ∩ interior {x | f x ≠ ⊤}))
 
-/-- **Affine invariance for a finite convex function on a set.** Adding a linear functional `ℓ`
-and a constant to a real function `u`, extended by `⊤` off `U`, does not change its Monge–Ampère
-measure with respect to an additive Haar measure. This is the form in which a supporting plane
-`y ↦ u x + ℓ (y - x)` is subtracted from `u` to normalize a section. -/
+/-- *Affine invariance for a finite convex function on a set.* Adding a linear functional {lean}`ℓ`
+and a constant to a real function {lean}`u`, extended by {lean}`(⊤ : EReal)` off {lean}`U`, does not
+change its Monge–Ampère measure with respect to an additive Haar measure. This is the form in which
+a supporting plane $`y \mapsto u x + \mathcal{l} (y - x)` is subtracted from {lean}`u` to normalize
+a section. -/
 theorem mongeAmpereMeasure_ite_add_linearMap {U : Set E} [DecidablePred (· ∈ U)] (u : E → ℝ)
     (ℓ : E →ₗ[ℝ] ℝ) (c : ℝ) :
     mongeAmpereMeasure μ (fun y => if y ∈ U then ((u y + ℓ y + c : ℝ) : EReal) else ⊤) =
@@ -140,8 +146,9 @@ theorem mongeAmpereMeasure_ite_add_linearMap {U : Set E} [DecidablePred (· ∈ 
   funext y
   split_ifs <;> simp [hq, add_assoc]
 
-/-- Multiplying an extended-real potential by a positive scalar `c` multiplies its Aleksandrov
-Monge–Ampère measure with respect to additive Haar measure by `c ^ finrank ℝ E`. -/
+/-- Multiplying an extended-real potential by a positive scalar {lean}`c` multiplies its Aleksandrov
+Monge–Ampère measure with respect to additive Haar measure by
+$`c^{\operatorname{finrank}_{\mathbb{R}} E}`. -/
 theorem mongeAmpereMeasure_mul_of_pos (f : E → EReal) {c : ℝ} (hc : 0 < c) :
     mongeAmpereMeasure μ (fun x ↦ (c : EReal) * f x) =
       ENNReal.ofReal (c ^ finrank ℝ E) • mongeAmpereMeasure μ f := by
@@ -187,7 +194,7 @@ theorem mongeAmpereMeasure_mul_of_pos (f : E → EReal) {c : ℝ} (hc : 0 < c) :
     mongeAmpereMeasure_apply μ hf hfbot AbsolutelyContinuous.rfl hs, hdom, himage,
     addHaar_smul, abs_of_pos (pow_pos hc _)]
 
-/-- Positive scaling of a real potential on a set, extended by `⊤` off that set. -/
+/-- Positive scaling of a real potential on a set, extended by {lean}`(⊤ : EReal)` off that set. -/
 theorem mongeAmpereMeasure_ite_mul_of_pos {Ω : Set E} [DecidablePred (· ∈ Ω)] {u : E → ℝ}
     {c : ℝ} (hc : 0 < c) :
     mongeAmpereMeasure μ (fun x => if x ∈ Ω then ((c * u x : ℝ) : EReal) else ⊤) =
@@ -199,8 +206,9 @@ theorem mongeAmpereMeasure_ite_mul_of_pos {Ω : Set E} [DecidablePred (· ∈ Ω
     split_ifs <;> simp only [EReal.coe_mul, EReal.coe_mul_top_of_pos hc]
   rw [← hscale, mongeAmpereMeasure_mul_of_pos μ _ hc]
 
-/-- Positive scaling and a constant shift of a real potential on a set, extended by `⊤` off that
-set: the Monge–Ampère measure is multiplied by `c ^ finrank ℝ E`. -/
+/-- Positive scaling and a constant shift of a real potential on a set, extended by
+{lean}`(⊤ : EReal)` off that set: the Monge–Ampère measure is multiplied by
+$`c^{\operatorname{finrank}_{\mathbb{R}} E}`. -/
 theorem _root_.MeasureTheory.Measure.mongeAmpereMeasure_ite_mul_add_of_pos {Ω : Set E}
     [DecidablePred (· ∈ Ω)] {u : E → ℝ} {c : ℝ} (hc : 0 < c) (b : ℝ) :
     mongeAmpereMeasure μ (fun x => if x ∈ Ω then ((c * u x + b : ℝ) : EReal) else ⊤) =
@@ -210,10 +218,10 @@ theorem _root_.MeasureTheory.Measure.mongeAmpereMeasure_ite_mul_add_of_pos {Ω :
   rw [mongeAmpereMeasure_ite_mul_of_pos μ hc] at hshift
   simpa only [LinearMap.zero_apply, add_zero] using hshift
 
-/-- **Change of variables for the Aleksandrov Monge–Ampère measure.** For an affine equivalence
-`A` of `E` with linear part `L` and a measurable set `s`,
-`MA_{f ∘ A}(s) = |det L| MA_f(A '' s)` for the Monge–Ampère measures with respect to an additive
-Haar measure. -/
+/-- *Change of variables for the Aleksandrov Monge–Ampère measure.* For an affine equivalence
+{lean}`A` of {lean}`E` with linear part $`L` and a measurable set {lean}`s`,
+$`\operatorname{MA}_{f \circ A}(s) = |\det L| \operatorname{MA}_f(A(s))` for the Monge–Ampère
+measures with respect to an additive Haar measure. -/
 theorem mongeAmpereMeasure_comp_affineEquiv_apply (f : E → EReal) (A : E ≃ᵃ[ℝ] E) {s : Set E}
     (hs : MeasurableSet s) :
     mongeAmpereMeasure μ (f ∘ A) s =
@@ -264,9 +272,10 @@ theorem mongeAmpereMeasure_comp_affineEquiv_apply (f : E → EReal) (A : E ≃�
       exact ⟨x, hx, q, hq, rfl⟩
   rw [himage, addHaar_image_linearMap, LinearMap.det_adjoint, star_trivial]
 
-/-- Transport of the Monge–Ampère measure of a function on `G` to the function `v ∘ T⁻¹` on
-`T '' G = T⁻¹ ⁻¹' G`: the measure of `s` is `|det L|` times the Monge–Ampère measure of `v` on
-`G` of `T⁻¹ '' s`, where `L` is the linear part of `T⁻¹`. -/
+/-- Transport of the Monge–Ampère measure of a function on {lean}`G` to the function
+$`v \circ T^{-1}` on $`T(G) = (T^{-1})^{-1}(G)`: the measure of {lean}`s` is $`|\det L|` times the
+Monge–Ampère measure of {lean}`v` on {lean}`G` of $`T^{-1}(s)`, where $`L` is the linear part of
+$`T^{-1}`. -/
 theorem mongeAmpereMeasure_ite_comp_symm_apply (T : E ≃ᵃ[ℝ] E) (G : Set E)
     [DecidablePred (· ∈ G)] [DecidablePred (· ∈ T.symm ⁻¹' G)] (v : E → ℝ) {s : Set E}
     (hs : MeasurableSet s) :
@@ -279,9 +288,9 @@ theorem mongeAmpereMeasure_ite_comp_symm_apply (T : E ≃ᵃ[ℝ] E) (G : Set E)
     by_cases hy : T.symm y ∈ G <;> simp only [Function.comp_apply, mem_preimage, hy, ↓reduceIte]
   rw [hfun, mongeAmpereMeasure_comp_affineEquiv_apply μ _ T.symm hs]
 
-/-- **Change of variables for the Aleksandrov Monge–Ampère measure**, as an identity of measures:
-for an affine equivalence `A` of `E` with linear part `L`, the Monge–Ampère measure of `f ∘ A`
-is `|det L|` times the pullback of that of `f` along `A`. -/
+/-- *Change of variables for the Aleksandrov Monge–Ampère measure*, as an identity of measures: for
+an affine equivalence {lean}`A` of {lean}`E` with linear part $`L`, the Monge–Ampère measure of
+$`f \circ A` is $`|\det L|` times the pullback of that of {lean}`f` along {lean}`A`. -/
 theorem mongeAmpereMeasure_comp_affineEquiv (f : E → EReal) (A : E ≃ᵃ[ℝ] E) :
     mongeAmpereMeasure μ (f ∘ A) =
       ENNReal.ofReal |LinearMap.det (A.linear : E →ₗ[ℝ] E)| •

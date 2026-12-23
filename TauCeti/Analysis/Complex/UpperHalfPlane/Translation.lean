@@ -15,13 +15,15 @@ set_option doc.verso true
 /-!
 # Real translations of the upper half-plane
 
-A real number $`r` translates a point $`z` of $`\mathbb{H}` to `r +ᵥ z`. The translation is an
+A real number $`r` translates a point $`z` of $`\mathbb{H}` to
+{forward_lean (ns := UpperHalfPlane)}`(r : ℝ) +ᵥ (z : UpperHalfPlane)`. The translation is an
 isometry of the hyperbolic metric but not of the modulus: for $`r \ne 0` it preserves $`\|z\|`
 exactly when $`z` lies on the perpendicular bisector
-{forward_lean (ns := UpperHalfPlane)}`re = -r / 2` of $`0` and $`-r`, since then $`z` and `r +ᵥ z`
-are mirror images in the imaginary axis. The lemmas here prove that this condition is sufficient,
-for every $`r`. For $`r = \pm1` that line contains a vertical edge of the standard fundamental
-domain, which is how the fundamental-domain API uses these lemmas.
+{forward_lean (ns := UpperHalfPlane)}`re = -r / 2` of $`0` and $`-r`, since then $`z` and
+{forward_lean (ns := UpperHalfPlane)}`(r : ℝ) +ᵥ (z : UpperHalfPlane)` are mirror images in the
+imaginary axis. The lemmas here prove that this condition is sufficient, for every $`r`. For
+$`r = \pm1` that line contains a vertical edge of the standard fundamental domain, which is how the
+fundamental-domain API uses these lemmas.
 
 The distance inequalities for opposite translations cut out a vertical strip. Rounding the
 horizontal displacement gives a nearest translate in that strip. These metric facts reduce
@@ -60,7 +62,7 @@ lemma norm_coe_vadd_of_re_eq {r : ℝ} {p : ℍ} (hre : p.re = -r / 2) :
   rw [Complex.norm_def, Complex.norm_def, normSq_coe_vadd_of_re_eq hre]
 
 /-- A real translation by {lean}`r` moves {lean}`z` a hyperbolic distance $`d` with
-`sinh (d / 2) = |r| / (2 * z.im)`. -/
+$`\sinh(d / 2) = |r| / (2 \operatorname{Im}(z))`. -/
 theorem sinh_half_dist_vadd (r : ℝ) (z : ℍ) :
     Real.sinh (dist (r +ᵥ z) z / 2) = |r| / (2 * z.im) := by
   rw [sinh_half_dist, vadd_im, Real.sqrt_mul_self z.im_pos.le, coe_vadd, Complex.dist_eq,

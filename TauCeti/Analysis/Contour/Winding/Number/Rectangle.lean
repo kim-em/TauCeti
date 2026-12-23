@@ -11,27 +11,32 @@ import TauCeti.Analysis.Calculus.ContDiff.PiecewiseC1On.AbsolutelyContinuous
 import TauCeti.Analysis.Contour.Winding.AbsolutelyContinuous.Basic
 import TauCeti.Analysis.Contour.Winding.Number.Segment.Bounds
 import TauCeti.Analysis.Contour.Winding.AbsolutelyContinuous.StarConvex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Winding numbers of the boundary of a rectangle
 
-This file evaluates the generalized winding number `TauCeti.Contour.windingNumber` of the closed
-rectangle boundary `Complex.rectBoundary z w` on `[0, 4]`:
+This file evaluates the generalized winding number {name}`TauCeti.Contour.windingNumber` of the
+closed rectangle boundary {forward_lean}`Complex.rectBoundary z w` on $`[0, 4]`:
 
-* about a point of the open rectangle `Ioo z.re w.re ×ℂ Ioo z.im w.im` it is `1`
-  (`TauCeti.Contour.windingNumber_rectBoundary_eq_one`). The hypothesis forces `z` to be the lower
-  left corner, so the boundary is traversed counterclockwise;
-* about a point outside the closed rectangle `Complex.Rectangle z w` it is `0`
-  (`TauCeti.Contour.windingNumber_rectBoundary_eq_zero`), whatever the position of the corners.
+* about a point of the open rectangle
+  {forward_lean}`Set.Ioo (z : ℂ).re (w : ℂ).re ×ℂ Set.Ioo (z : ℂ).im (w : ℂ).im` it is $`1`
+  ({forward}`TauCeti.Contour.windingNumber_rectBoundary_eq_one`). The hypothesis forces $`z` to be
+  the lower left corner, so the boundary is traversed counterclockwise;
+* about a point outside the closed rectangle {forward_lean}`Complex.Rectangle z w` it is $`0`
+  ({forward}`TauCeti.Contour.windingNumber_rectBoundary_eq_zero`), whatever the position of the
+  corners.
 
 Consequently the boundary is null-homologous in every set containing the closed rectangle
-(`TauCeti.Contour.isNullHomologous_rectBoundary`). These are the inputs that let the argument
-principle and the residue theorem for null-homologous curves count the zeros and poles of a
+({forward}`TauCeti.Contour.isNullHomologous_rectBoundary`). These are the inputs that let the
+argument principle and the residue theorem for null-homologous curves count the zeros and poles of a
 function inside a rectangle, as in the Riemann–von Mangoldt formula.
 
 The interior value holds because an interior point lies strictly to the left of each of the four
 edges, so the quadrilateral winds once around it
-(`Polygon.windingNumber_contourCycle_eq_one_of_forall_triangleDet_pos`).
+({name}`Polygon.windingNumber_contourCycle_eq_one_of_forall_triangleDet_pos`).
 The exterior value holds because the rectangle is convex, so the curve contracts inside it.
 -/
 
@@ -43,7 +48,7 @@ namespace TauCeti.Contour
 
 variable {z w p : ℂ}
 
-/-- **The winding number of a rectangle boundary vanishes outside the closed rectangle.** -/
+/-- *The winding number of a rectangle boundary vanishes outside the closed rectangle.* -/
 theorem windingNumber_rectBoundary_eq_zero (hp : p ∉ Rectangle z w) :
     windingNumber (rectBoundary z w) 0 4 p = 0 :=
   AbsolutelyContinuousOnInterval.windingNumber_eq_zero_of_starConvex
@@ -51,15 +56,15 @@ theorem windingNumber_rectBoundary_eq_zero (hp : p ∉ Rectangle z w) :
     ((convex_rectangle z w).starConvex (rectBoundary_mem_rectangle 0)) (by simp)
     (fun t _ ↦ rectBoundary_mem_rectangle t) hp
 
-/-- **The boundary of a rectangle is null-homologous in every set containing the rectangle.** -/
+/-- *The boundary of a rectangle is null-homologous in every set containing the rectangle.* -/
 theorem isNullHomologous_rectBoundary {U : Set ℂ} (hU : Rectangle z w ⊆ U) :
     IsNullHomologous (rectBoundary z w) 0 4 U :=
   ((isPiecewiseC1On_rectBoundary z w).absolutelyContinuousOnInterval.isNullHomologous_of_starConvex
     ((convex_rectangle z w).starConvex (rectBoundary_mem_rectangle 0)) (by simp)
     (fun t _ ↦ rectBoundary_mem_rectangle t)).mono hU
 
-/-- **The boundary of a rectangle winds once around every point of the open rectangle.** The
-hypothesis forces `z` to be the lower left corner, so that the boundary is traversed
+/-- *The boundary of a rectangle winds once around every point of the open rectangle.* The
+hypothesis forces {lean}`z` to be the lower left corner, so that the boundary is traversed
 counterclockwise. -/
 theorem windingNumber_rectBoundary_eq_one (hp : p ∈ Ioo z.re w.re ×ℂ Ioo z.im w.im) :
     windingNumber (rectBoundary z w) 0 4 p = 1 := by

@@ -11,21 +11,24 @@ import Mathlib.Analysis.Convex.Continuous
 import Mathlib.Analysis.Normed.Module.RCLike.Basic
 import TauCeti.Analysis.Convex.EffectiveDomain.Basic
 
+set_option doc.verso true
+
 /-!
 # Convexity, continuity and growth of the real Legendre transform
 
 When the extended-real conjugate is finite everywhere, its real representative is convex.
 It is continuous on a Baire real inner product space. On a proper real inner product space,
 upper semicontinuity of the original function implies superlinear growth of its finite conjugate.
-A bound on the original function over the closed ball of radius `K` bounds its transform below
-by `K ‖q‖` up to a constant; this is the growth that keeps the Hopf–Lax formula finite for
-`K`-Lipschitz initial data. The half squared norm is its own Legendre transform.
+A bound on the original function over the closed ball of radius $`K` bounds its transform below
+by $`K \|q\|` up to a constant; this is the growth that keeps the Hopf–Lax formula finite for
+$`K`-Lipschitz initial data. The half squared norm is its own Legendre transform.
 
 Attainment for lower semicontinuous superlinear functions on proper spaces is in
-`TauCeti.Analysis.Convex.Superlinear`. Involution for lower semicontinuous convex functions
-with everywhere finite conjugate on complete spaces is in `TauCeti.Analysis.Convex.FenchelMoreau`.
+{module -checked}`TauCeti.Analysis.Convex.Superlinear`. Involution for lower semicontinuous convex
+functions with everywhere finite conjugate on complete spaces is in
+{module -checked}`TauCeti.Analysis.Convex.FenchelMoreau`.
 
-See L. C. Evans, *Partial Differential Equations*, 2nd ed., §3.3.1–§3.3.2.
+See L. C. Evans, _Partial Differential Equations_, 2nd ed., §3.3.1–§3.3.2.
 -/
 
 public section
@@ -72,8 +75,8 @@ theorem continuous_legendreTransformToReal [BaireSpace E]
   exact continuousOn_univ.1 (hcont.mp
     ⟨q, mem_univ _, (n : ℝ), mem_interior_iff_mem_nhds.1 hq⟩)
 
-/-- If `H ≤ M` on the closed ball of radius `K ≥ 0`, the real Legendre transform grows at least
-with slope `K` wherever the conjugate is finite: `K ‖q‖ - M ≤ L q`. -/
+/-- If $`H \le M` on the closed ball of radius $`K \ge 0`, the real Legendre transform grows at
+least with slope {lean}`K` wherever the conjugate is finite: $`K \|q\| - M \le L q`. -/
 theorem mul_norm_sub_le_legendreTransformToReal {K M : ℝ} (hK : 0 ≤ K)
     (hH : ∀ p, ‖p‖ ≤ K → H p ≤ M) {q : E}
     (hq : fenchelConjugate (innerₗ E) (fun p ↦ (H p : EReal)) q ≠ ⊤) :

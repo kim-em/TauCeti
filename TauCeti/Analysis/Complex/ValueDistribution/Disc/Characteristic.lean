@@ -10,65 +10,81 @@ public import TauCeti.Analysis.Complex.ValueDistribution.Disc.Counting
 public import TauCeti.Analysis.Complex.ValueDistribution.Proximity.Basic
 public import TauCeti.Analysis.Complex.ValueDistribution.Proximity.IntegralPresentation
 import TauCeti.Analysis.Meromorphic.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The disc-local Nevanlinna characteristic, First Main Theorem, and Cartan's formula
 
-Mathlib's `ValueDistribution.characteristic f ⊤ = proximity f ⊤ + logCounting f ⊤` requires global
-meromorphicity on `ℂ` for its counting term, First Main Theorem, and Cartan monotonicity theorem.
-For functions meromorphic only on an open disc `ball 0 R` (such as universal covering maps on the
-unit disc `ball 0 1`), `ValueDistribution.proximity f ⊤ r` already depends only on `sphere 0 |r|`,
-while `TauCeti.discCounting f r` localizes the pole count to `closedBall 0 r`.
+Mathlib's
+{forward_lean (ns := ValueDistribution)}`ValueDistribution.characteristic (f : ℂ → ℂ) ⊤ = proximity f ⊤ + logCounting f ⊤`
+requires global meromorphicity on $`\mathbb{C}` for its counting term, First Main Theorem, and
+Cartan monotonicity theorem. For functions meromorphic only on an open disc
+$`\operatorname{ball}(0, R)` (such as universal covering maps on the unit disc
+$`\operatorname{ball}(0, 1)`), {forward_lean}`ValueDistribution.proximity (f : ℂ → ℂ) ⊤ r` already
+depends only on {forward_lean}`Metric.sphere (0 : ℂ) |r|`, while
+{forward_lean}`TauCeti.discCounting (f : ℂ → ℂ) r` localizes the pole count to
+$`\operatorname{closedBall}(0, r)`.
 
-This file defines `TauCeti.discCharacteristic f r = ValueDistribution.proximity f ⊤ r +
-discCounting f r` and establishes the disc-local counterparts of Nevanlinna's First Main Theorem and
-Cartan's formula without manufacturing any global extension:
+This file defines
+{forward_lean (ns := TauCeti)}`TauCeti.discCharacteristic (f : ℂ → ℂ) r = ValueDistribution.proximity f ⊤ r + discCounting f r`
+and establishes the disc-local counterparts of Nevanlinna's First Main Theorem and Cartan's formula
+without manufacturing any global extension:
 
-* **Comparison and holomorphic reduction**: `Meromorphic.discCharacteristic_eq_characteristic_top`
-  shows agreement with `ValueDistribution.characteristic f ⊤ r` for `0 ≤ r` when `f` is globally
-  meromorphic, while `AnalyticOnNhd.discCharacteristic_eq_proximity_top` and
-  `DifferentiableOn.discCharacteristic_eq_proximity_top` reduce `discCharacteristic` to
-  `ValueDistribution.proximity · ⊤` on `ball 0 r`.
-* **Scaling and shift bounds** (`MeromorphicOn.discCharacteristic_pow`,
-  `MeromorphicOn.abs_discCharacteristic_sub_discCharacteristic_shift_le`, and
-  `MeromorphicOn.abs_discCharacteristic_sub_discCharacteristic_const_smul_le`): power law
-  `discCharacteristic (f ^ n) r = n * discCharacteristic f r` and single-circle bounds under
-  additive shifts and nonzero scalar multiples.
-* **Local First Main Theorem** (`MeromorphicOn.discCharacteristic_sub_discCharacteristic_inv`,
-  `MeromorphicOn.log_norm_meromorphicTrailingCoeffAt_le_discCharacteristic`,
-  `MeromorphicOn.abs_discCharacteristic_sub_discCharacteristic_inv_sub_sub_log_le`, and
-  `MeromorphicOn.abs_discCharacteristic_sub_discCharacteristic_one_div_sub_sub_log_le`):
-  `discCharacteristic f r - discCharacteristic f⁻¹ r = log ‖meromorphicTrailingCoeffAt f 0‖` for
-  `0 < r`, giving the centre lower bound
-  `log ‖meromorphicTrailingCoeffAt f 0‖ ≤ discCharacteristic f r` when
-  `0 ≤ meromorphicOrderAt f⁻¹ 0`, and shifting by `a : ℂ` gives
-  `|discCharacteristic f r - discCharacteristic (fun z ↦ 1 / (f z - a)) r - log ‖c(f - a, 0)‖| ≤
-    log⁺ ‖a‖ + log 2`.
-* **Disc-local Cartan formula and radial monotonicity**
-  (`MeromorphicOn.discCharacteristic_eq_circleAverage_add_circleAverage`,
-  `MeromorphicOn.discCharacteristic_mono`, `MeromorphicOn.discCharacteristic_monotoneOn_Ioc`,
-  `MeromorphicOn.discCharacteristic_monotoneOn_Ioo`,
-  `AnalyticOnNhd.posLog_norm_apply_zero_le_proximity_top`,
-  `AnalyticOnNhd.proximity_top_monotoneOn_Icc`, `AnalyticOnNhd.proximity_top_monotoneOn_Ico`, and
-  `DifferentiableOn.proximity_top_monotoneOn_Ico`): for `f, g : ℂ → ℂ`,
-  `discCharacteristic f` is monotone on `(0, R]` when `f` is meromorphic on `closedBall 0 R`
-  and on `(0, R)` when `f` is meromorphic on `ball 0 R`, and `ValueDistribution.proximity g ⊤`
-  is monotone on `[0, R)` for `g` holomorphic on `ball 0 R` (and on `[0, R]` when analytic on a
-  neighbourhood of `closedBall 0 R`).
+* *Comparison and holomorphic reduction*:
+  {forward}`Meromorphic.discCharacteristic_eq_characteristic_top` shows agreement with
+  {forward_lean}`ValueDistribution.characteristic (f : ℂ → ℂ) ⊤ r` for $`0 \le r` when $`f` is
+  globally meromorphic, while {forward}`AnalyticOnNhd.discCharacteristic_eq_proximity_top` and
+  {forward}`DifferentiableOn.discCharacteristic_eq_proximity_top` reduce
+  {forward (full := TauCeti.discCharacteristic)}`discCharacteristic` to
+  {name}`ValueDistribution.proximity` with second argument $`\top` on $`\operatorname{ball}(0, r)`.
+* *Scaling and shift bounds* ({forward}`MeromorphicOn.discCharacteristic_pow`,
+  {forward}`MeromorphicOn.abs_discCharacteristic_sub_discCharacteristic_shift_le`, and
+  {forward}`MeromorphicOn.abs_discCharacteristic_sub_discCharacteristic_const_smul_le`): power law
+  {forward_lean (ns := TauCeti)}`discCharacteristic ((f : ℂ → ℂ) ^ (n : ℕ)) r = n * discCharacteristic f r`
+  and single-circle bounds under additive shifts and nonzero scalar multiples.
+* *Local First Main Theorem*
+  ({forward}`MeromorphicOn.discCharacteristic_sub_discCharacteristic_inv`,
+  {forward}`MeromorphicOn.log_norm_meromorphicTrailingCoeffAt_le_discCharacteristic`,
+  {forward}`MeromorphicOn.abs_discCharacteristic_sub_discCharacteristic_inv_sub_sub_log_le`, and
+  {forward}`MeromorphicOn.abs_discCharacteristic_sub_discCharacteristic_one_div_sub_sub_log_le`):
+  {forward_lean (ns := TauCeti)}`discCharacteristic (f : ℂ → ℂ) r - discCharacteristic f⁻¹ r = Real.log ‖meromorphicTrailingCoeffAt f 0‖`
+  for $`0 < r`, giving the centre lower bound
+  {forward_lean (ns := TauCeti)}`Real.log ‖meromorphicTrailingCoeffAt (f : ℂ → ℂ) 0‖ ≤ discCharacteristic f r`
+  when $`0 \le \operatorname{meromorphicOrderAt}(f^{-1}, 0)`, and shifting by $`a : \mathbb{C}`
+  gives
+  $`\left|\operatorname{discCharacteristic}(f, r) - \operatorname{discCharacteristic}(z \mapsto 1 / (f(z) - a), r) - \log \|c(f - a, 0)\|\right| \le \log^+ \|a\| + \log 2`.
+* *Disc-local Cartan formula and radial monotonicity*
+  ({forward}`MeromorphicOn.discCharacteristic_eq_circleAverage_add_circleAverage`,
+  {forward}`MeromorphicOn.discCharacteristic_mono`,
+  {forward}`MeromorphicOn.discCharacteristic_monotoneOn_Ioc`,
+  {forward}`MeromorphicOn.discCharacteristic_monotoneOn_Ioo`,
+  {forward}`AnalyticOnNhd.posLog_norm_apply_zero_le_proximity_top`,
+  {forward}`AnalyticOnNhd.proximity_top_monotoneOn_Icc`,
+  {forward}`AnalyticOnNhd.proximity_top_monotoneOn_Ico`, and
+  {forward}`DifferentiableOn.proximity_top_monotoneOn_Ico`): for
+  $`f, g : \mathbb{C} \to \mathbb{C}`,
+  {forward_lean (ns := TauCeti)}`discCharacteristic (f : ℂ → ℂ)` is monotone on $`(0, R]` when $`f`
+  is meromorphic on $`\operatorname{closedBall}(0, R)` and on $`(0, R)` when $`f` is meromorphic on
+  $`\operatorname{ball}(0, R)`, and {forward_lean}`ValueDistribution.proximity (g : ℂ → ℂ) ⊤` is
+  monotone on $`[0, R)` for $`g` holomorphic on $`\operatorname{ball}(0, R)` (and on $`[0, R]` when
+  analytic on a neighbourhood of $`\operatorname{closedBall}(0, R)`).
 
 ## Implementation notes
 
 The inversion and translation identities adapt
-`Mathlib.Analysis.Complex.ValueDistribution.FirstMainTheorem` (by Stefan Kebekus) to compact
-subdiscs, and the Cartan formula and radial monotonicity adapt
-`Mathlib.Analysis.Complex.ValueDistribution.Cartan` (by Matteo Cipollina and Stefan Kebekus) using
-`TauCeti.discCounting` in place of the whole-plane `ValueDistribution.logCounting`.
+{module -checked}`Mathlib.Analysis.Complex.ValueDistribution.FirstMainTheorem` (by Stefan Kebekus)
+to compact subdiscs, and the Cartan formula and radial monotonicity adapt
+{module}`Mathlib.Analysis.Complex.ValueDistribution.Cartan` (by Matteo Cipollina and Stefan Kebekus)
+using {name}`TauCeti.discCounting` in place of the whole-plane
+{name}`ValueDistribution.logCounting`.
 
 ## References
 
-* F. Calegari, V. Dimitrov, Y. Tang, *The unbounded denominators conjecture*, J. Amer. Math. Soc.
-  **38** (2025), 627–702, §6.1 and Corollary 6.2.9.
-* S. Lang, *Introduction to Complex Hyperbolic Spaces*, Springer, 1987, §VI.2.
+* F. Calegari, V. Dimitrov, Y. Tang, _The unbounded denominators conjecture_, J. Amer. Math. Soc.
+  *38* (2025), 627–702, §6.1 and Corollary 6.2.9.
+* S. Lang, _Introduction to Complex Hyperbolic Spaces_, Springer, 1987, §VI.2.
 -/
 
 public section
@@ -82,10 +98,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 namespace TauCeti
 
-/-- The disc-local Nevanlinna characteristic function on `closedBall 0 r`:
-`discCharacteristic f r = ValueDistribution.proximity f ⊤ r + discCounting f r`.
-When `f` has a pole at `0` and `0 < r < 1`, `discCounting f r` carries a negative `log r` term, so
-`discCharacteristic f r` need not be nonnegative without `0 ≤ meromorphicOrderAt f 0` or `1 ≤ r`. -/
+/-- The disc-local Nevanlinna characteristic function on {lean}`closedBall 0 r`:
+{lean}`discCharacteristic f r = ValueDistribution.proximity f ⊤ r + discCounting f r`. When
+{lean}`f` has a pole at $`0` and $`0 < r < 1`, {lean}`discCounting f r` carries a negative
+{lean}`log r` term, so {lean}`discCharacteristic f r` need not be nonnegative without
+{lean}`0 ≤ meromorphicOrderAt f 0` or $`1 \le r`. -/
 noncomputable def discCharacteristic (f : ℂ → E) (r : ℝ) : ℝ :=
   ValueDistribution.proximity f ⊤ r + discCounting f r
 
@@ -111,53 +128,57 @@ theorem discCharacteristic_const_zero :
   ext _
   simp
 
-/-- Negating a function leaves `discCharacteristic` unchanged. -/
+/-- Negating a function leaves {name}`discCharacteristic` unchanged. -/
 @[to_fun (attr := simp) discCharacteristic_fun_neg]
 theorem discCharacteristic_neg (f : ℂ → E) :
     discCharacteristic (-f) = discCharacteristic f := by
   ext r
   simp [discCharacteristic_def]
 
-/-- For `1 ≤ r`, `discCharacteristic f r` is nonnegative without any centre or meromorphicity
-hypothesis. -/
+/-- For $`1 \le r`, {lean}`discCharacteristic f r` is nonnegative without any centre or
+meromorphicity hypothesis. -/
 theorem discCharacteristic_nonneg_of_one_le {r : ℝ} (hr : 1 ≤ r) (f : ℂ → E) :
     0 ≤ discCharacteristic f r :=
   add_nonneg (ValueDistribution.proximity_nonneg r) (discCounting_nonneg_of_one_le hr f)
 
-/-- If `0 ≤ meromorphicOrderAt f 0` (including infinite order `⊤`), then
-`0 ≤ discCharacteristic f r` for every `r : ℝ`. -/
+/-- If {lean}`0 ≤ meromorphicOrderAt f 0` (including infinite order {lean}`(⊤ : WithTop ℤ)`), then
+{lean}`0 ≤ discCharacteristic f r` for every $`r : \mathbb{R}`. -/
 theorem discCharacteristic_nonneg_of_meromorphicOrderAt_nonneg {f : ℂ → E}
     (h0 : 0 ≤ meromorphicOrderAt f 0) (r : ℝ) :
     0 ≤ discCharacteristic f r :=
   add_nonneg (ValueDistribution.proximity_nonneg r)
     (discCounting_nonneg_of_meromorphicOrderAt_nonneg h0 r)
 
-/-- Subtracting a constant `a₀` leaves `discCounting` unchanged, so the difference of
-`discCharacteristic` reduces to the difference of `ValueDistribution.proximity · ⊤`. -/
+/-- Subtracting a constant {lean}`a₀` leaves {name}`discCounting` unchanged, so the difference of
+{name}`discCharacteristic` reduces to the difference of {name}`ValueDistribution.proximity` with
+second argument $`\top`. -/
 @[to_fun (attr := simp) discCharacteristic_sub_discCharacteristic_shift]
 theorem discCharacteristic_sub_discCharacteristic_sub_const (f : ℂ → E) (a₀ : E) (r : ℝ) :
     discCharacteristic f r - discCharacteristic (f - fun _ ↦ a₀) r =
       ValueDistribution.proximity f ⊤ r - ValueDistribution.proximity (f - fun _ ↦ a₀) ⊤ r := by
   simp [discCharacteristic_def]
 
-/-- Adding a constant `a₀` on the right leaves `discCounting` unchanged, so the difference of
-`discCharacteristic` reduces to the difference of `ValueDistribution.proximity · ⊤`. -/
+/-- Adding a constant {lean}`a₀` on the right leaves {name}`discCounting` unchanged, so the
+difference of {name}`discCharacteristic` reduces to the difference of
+{name}`ValueDistribution.proximity` with second argument $`\top`. -/
 @[to_fun (attr := simp) discCharacteristic_sub_discCharacteristic_fun_add_const]
 theorem discCharacteristic_sub_discCharacteristic_add_const (f : ℂ → E) (a₀ : E) (r : ℝ) :
     discCharacteristic f r - discCharacteristic (f + fun _ ↦ a₀) r =
       ValueDistribution.proximity f ⊤ r - ValueDistribution.proximity (f + fun _ ↦ a₀) ⊤ r := by
   simp [discCharacteristic_def]
 
-/-- Adding a constant `a₀` on the left leaves `discCounting` unchanged, so the difference of
-`discCharacteristic` reduces to the difference of `ValueDistribution.proximity · ⊤`. -/
+/-- Adding a constant {lean}`a₀` on the left leaves {name}`discCounting` unchanged, so the
+difference of {name}`discCharacteristic` reduces to the difference of
+{name}`ValueDistribution.proximity` with second argument $`\top`. -/
 @[to_fun (attr := simp) discCharacteristic_sub_discCharacteristic_fun_const_add]
 theorem discCharacteristic_sub_discCharacteristic_const_add (a₀ : E) (f : ℂ → E) (r : ℝ) :
     discCharacteristic f r - discCharacteristic ((fun _ ↦ a₀) + f) r =
       ValueDistribution.proximity f ⊤ r - ValueDistribution.proximity ((fun _ ↦ a₀) + f) ⊤ r := by
   simp [discCharacteristic_def]
 
-/-- Subtracting `f` from a constant `a₀` leaves `discCounting` unchanged, so the difference of
-`discCharacteristic` reduces to the difference of `ValueDistribution.proximity · ⊤`. -/
+/-- Subtracting {lean}`f` from a constant {lean}`a₀` leaves {name}`discCounting` unchanged, so the
+difference of {name}`discCharacteristic` reduces to the difference of
+{name}`ValueDistribution.proximity` with second argument $`\top`. -/
 @[to_fun (attr := simp) discCharacteristic_sub_discCharacteristic_fun_const_sub]
 theorem discCharacteristic_sub_discCharacteristic_const_sub (a₀ : E) (f : ℂ → E) (r : ℝ) :
     discCharacteristic f r - discCharacteristic ((fun _ ↦ a₀) - f) r =
@@ -168,16 +189,16 @@ end TauCeti
 
 open TauCeti
 
-/-- For globally meromorphic `f : ℂ → E` and `0 ≤ r`, `discCharacteristic f r` agrees with
-`ValueDistribution.characteristic f ⊤ r`. -/
+/-- For globally meromorphic $`f : \mathbb{C} \to E` and $`0 \le r`, {lean}`discCharacteristic f r`
+agrees with {lean}`ValueDistribution.characteristic f ⊤ r`. -/
 theorem Meromorphic.discCharacteristic_eq_characteristic_top {f : ℂ → E} (hf : Meromorphic f)
     {r : ℝ} (hr : 0 ≤ r) :
     discCharacteristic f r = ValueDistribution.characteristic f ⊤ r := by
   rw [discCharacteristic_def, ValueDistribution.characteristic, Pi.add_apply,
     hf.discCounting_eq_logCounting_top hr]
 
-/-- Functions equal on a neighbourhood of `closedBall 0 r` (`0 ≤ r`) have equal
-`discCharacteristic` at radius `r`. -/
+/-- Functions equal on a neighbourhood of {lean}`closedBall 0 r` ($`0 \le r`) have equal
+{name}`discCharacteristic` at radius {lean}`r`. -/
 theorem Filter.EventuallyEq.discCharacteristic_eq {f g : ℂ → E} {r : ℝ} (hr : 0 ≤ r)
     (hfg : f =ᶠ[𝓝ˢ (closedBall 0 r)] g) :
     discCharacteristic f r = discCharacteristic g r := by
@@ -189,22 +210,23 @@ theorem Filter.EventuallyEq.discCharacteristic_eq {f g : ℂ → E} {r : ℝ} (h
     simp [heq_on hzc]
   rw [discCharacteristic_def, discCharacteristic_def, hprox, hfg.discCounting_eq]
 
-/-- For `f` analytic on the open disc `ball 0 r`, `discCharacteristic f r` reduces to
-`ValueDistribution.proximity f ⊤ r`. -/
+/-- For {lean}`f` analytic on the open disc {lean}`ball 0 r`, {lean}`discCharacteristic f r` reduces
+to {lean}`ValueDistribution.proximity f ⊤ r`. -/
 theorem AnalyticOnNhd.discCharacteristic_eq_proximity_top {f : ℂ → E} {r : ℝ}
     (hf : AnalyticOnNhd ℂ f (ball 0 r)) :
     discCharacteristic f r = ValueDistribution.proximity f ⊤ r := by
   rw [discCharacteristic_def, hf.discCounting_eq_zero, add_zero]
 
-/-- For `f` holomorphic on `ball 0 r` (`[CompleteSpace E]`), `discCharacteristic f r` reduces to
-`ValueDistribution.proximity f ⊤ r`. -/
+/-- For {lean}`f` holomorphic on {lean}`ball 0 r` ({lean}`[CompleteSpace E]`),
+{lean}`discCharacteristic f r` reduces to {lean}`ValueDistribution.proximity f ⊤ r`. -/
 theorem DifferentiableOn.discCharacteristic_eq_proximity_top [CompleteSpace E] {f : ℂ → E}
     {r : ℝ} (hf : DifferentiableOn ℂ f (ball 0 r)) :
     discCharacteristic f r = ValueDistribution.proximity f ⊤ r := by
   rw [discCharacteristic_def, hf.discCounting_eq_zero, add_zero]
 
-/-- If `f` and `g` are meromorphic on `closedBall 0 r` (`0 < r`) and agree away from a discrete
-subset of `closedBall 0 r`, then `discCharacteristic f r = discCharacteristic g r`. -/
+/-- If {lean}`f` and {lean}`g` are meromorphic on {lean}`closedBall 0 r` ($`0 < r`) and agree away
+from a discrete subset of {lean}`closedBall 0 r`, then
+{lean}`discCharacteristic f r = discCharacteristic g r`. -/
 theorem MeromorphicOn.discCharacteristic_congr_codiscreteWithin {f g : ℂ → E} {r : ℝ}
     (hr : 0 < r) (hf : MeromorphicOn f (closedBall 0 r)) (hg : MeromorphicOn g (closedBall 0 r))
     (hfg : f =ᶠ[codiscreteWithin (closedBall 0 r)] g) :
@@ -218,8 +240,9 @@ theorem MeromorphicOn.discCharacteristic_congr_codiscreteWithin {f g : ℂ → E
     ValueDistribution.proximity_congr_codiscreteWithin hsphere hr.ne',
     hf.discCounting_congr_codiscreteWithin hg hball]
 
-/-- Second part of the local First Main Theorem under circle integrability: shifting `f` by `a₀`
-changes `discCharacteristic · r` by at most `log⁺ ‖a₀‖ + log 2`. -/
+/-- Second part of the local First Main Theorem under circle integrability: shifting {lean}`f` by
+{lean}`a₀` changes {lean}`(discCharacteristic · r : (ℂ → E) → ℝ)` by at most
+{lean}`log⁺ ‖a₀‖ + log 2`. -/
 theorem CircleIntegrable.abs_discCharacteristic_sub_discCharacteristic_shift_le
     {f : ℂ → E} {a₀ : E} {r : ℝ}
     (hf : CircleIntegrable (fun z ↦ log⁺ ‖f z‖) 0 r)
@@ -229,8 +252,9 @@ theorem CircleIntegrable.abs_discCharacteristic_sub_discCharacteristic_shift_le
   rw [discCharacteristic_sub_discCharacteristic_shift, abs_sub_comm]
   exact hf.abs_proximity_sub_const_sub_proximity_top_le hfa
 
-/-- Second part of the local First Main Theorem: if `f : ℂ → E` is meromorphic on `sphere 0 |r|`,
-then shifting by `a₀` changes `discCharacteristic · r` by at most `log⁺ ‖a₀‖ + log 2`. -/
+/-- Second part of the local First Main Theorem: if $`f : \mathbb{C} \to E` is meromorphic on
+{lean}`sphere 0 |r|`, then shifting by {lean}`a₀` changes
+{lean}`(discCharacteristic · r : (ℂ → E) → ℝ)` by at most {lean}`log⁺ ‖a₀‖ + log 2`. -/
 theorem MeromorphicOn.abs_discCharacteristic_sub_discCharacteristic_shift_le
     {f : ℂ → E} {r : ℝ} (hf : MeromorphicOn f (sphere 0 |r|)) (a₀ : E) :
     |discCharacteristic f r - discCharacteristic (fun z ↦ f z - a₀) r| ≤
@@ -238,8 +262,9 @@ theorem MeromorphicOn.abs_discCharacteristic_sub_discCharacteristic_shift_le
   hf.circleIntegrable_posLog_norm.abs_discCharacteristic_sub_discCharacteristic_shift_le
     (hf.sub (MeromorphicOn.const a₀)).circleIntegrable_posLog_norm
 
-/-- Scaling `f` by a nonzero constant `s : ℂ` changes `discCharacteristic · r` by at most
-`log⁺ ‖s‖ + log⁺ ‖s⁻¹‖` under circle integrability of `log⁺ ‖f‖` and `log⁺ ‖s • f‖`. -/
+/-- Scaling {lean}`f` by a nonzero constant $`s : \mathbb{C}` changes
+{lean}`(discCharacteristic · r : (ℂ → E) → ℝ)` by at most $`\log^+ \|s\| + \log^+ \|s^{-1}\|` under
+circle integrability of $`\log^+ \|f\|` and $`\log^+ \|s \cdot f\|`. -/
 @[to_fun abs_discCharacteristic_sub_discCharacteristic_fun_const_smul_le]
 theorem CircleIntegrable.abs_discCharacteristic_sub_discCharacteristic_const_smul_le
     {f : ℂ → E} {s : ℂ} {r : ℝ}
@@ -253,8 +278,8 @@ theorem CircleIntegrable.abs_discCharacteristic_sub_discCharacteristic_const_smu
   rw [hsub]
   exact hf.abs_proximity_top_sub_proximity_const_smul_top_le hsf hs
 
-/-- Scaling `f` meromorphic on `sphere 0 |r|` by `s ≠ 0` changes `discCharacteristic · r` by at
-most `log⁺ ‖s‖ + log⁺ ‖s⁻¹‖`. -/
+/-- Scaling {lean}`f` meromorphic on {lean}`sphere 0 |r|` by $`s \ne 0` changes
+{lean}`(discCharacteristic · r : (ℂ → E) → ℝ)` by at most $`\log^+ \|s\| + \log^+ \|s^{-1}\|`. -/
 @[to_fun abs_discCharacteristic_sub_discCharacteristic_fun_const_smul_le]
 theorem MeromorphicOn.abs_discCharacteristic_sub_discCharacteristic_const_smul_le
     {f : ℂ → E} {s : ℂ} {r : ℝ} (hf : MeromorphicOn f (sphere 0 |r|)) (hs : s ≠ 0) :
@@ -273,22 +298,22 @@ namespace MeromorphicOn
 
 variable {f : ℂ → ℂ} {r R : ℝ}
 
-/-- Power scaling of the disc-local characteristic (Calegari–Dimitrov–Tang, §6.1.1 and
-eq. (6.2.3)): for `f : ℂ → ℂ` meromorphic on `closedBall 0 r` and `n : ℕ`,
-`discCharacteristic (f ^ n) r = n * discCharacteristic f r`. -/
+/-- Power scaling of the disc-local characteristic (Calegari–Dimitrov–Tang, §6.1.1 and eq. (6.2.3)):
+for $`f : \mathbb{C} \to \mathbb{C}` meromorphic on {lean}`closedBall 0 r` and $`n : \mathbb{N}`,
+{lean}`discCharacteristic (f ^ n) r = n * discCharacteristic f r`. -/
 @[to_fun discCharacteristic_fun_pow]
 theorem discCharacteristic_pow (hf : MeromorphicOn f (closedBall 0 r)) (n : ℕ) :
     discCharacteristic (f ^ n) r = n * discCharacteristic f r := by
   rw [discCharacteristic_def, discCharacteristic_def, ValueDistribution.proximity_pow_top,
     Pi.smul_apply, nsmul_eq_mul, hf.discCounting_pow n, mul_add]
 
-/-- **Local First Main Inversion Identity** (Calegari–Dimitrov–Tang, §6.1, eq. (6.1.4)): for
-`f : ℂ → ℂ` meromorphic on `closedBall 0 r` and `0 < r`,
-`discCharacteristic f r - discCharacteristic f⁻¹ r = log ‖meromorphicTrailingCoeffAt f 0‖`.
-No global meromorphicity or centre regularity hypothesis is required; when
-`meromorphicOrderAt f 0 ≠ ⊤`, `meromorphicTrailingCoeffAt f 0` is the nonzero leading Laurent
-coefficient at `0`, while if `meromorphicOrderAt f 0 = ⊤` (`f = 0` away from a discrete set) both
-sides vanish by totalization. -/
+/-- *Local First Main Inversion Identity* (Calegari–Dimitrov–Tang, §6.1, eq. (6.1.4)): for
+$`f : \mathbb{C} \to \mathbb{C}` meromorphic on {lean}`closedBall 0 r` and $`0 < r`,
+{lean}`discCharacteristic f r - discCharacteristic f⁻¹ r = log ‖meromorphicTrailingCoeffAt f 0‖`. No
+global meromorphicity or centre regularity hypothesis is required; when
+{lean}`meromorphicOrderAt f 0 ≠ ⊤`, {lean}`meromorphicTrailingCoeffAt f 0` is the nonzero leading
+Laurent coefficient at $`0`, while if {lean}`meromorphicOrderAt f 0 = ⊤` ($`f = 0` away from a
+discrete set) both sides vanish by totalization. -/
 @[to_fun discCharacteristic_sub_discCharacteristic_fun_inv]
 theorem discCharacteristic_sub_discCharacteristic_inv
     (hf : MeromorphicOn f (closedBall 0 r)) (hr : 0 < r) :
@@ -299,10 +324,10 @@ theorem discCharacteristic_sub_discCharacteristic_inv
   linarith [hsphere.proximity_top_sub_proximity_inv_top_eq_circleAverage,
     hf.circleAverage_log_norm_eq_discCounting_inv_sub_add hr]
 
-/-- First-main-theorem lower bound at the centre: if `f : ℂ → ℂ` is meromorphic on
-`closedBall 0 r` (`0 < r`) and `f⁻¹` has no pole at `0` (`0 ≤ meromorphicOrderAt f⁻¹ 0`, i.e., `f`
-does not have a zero of finite positive order at `0`), then
-`log ‖meromorphicTrailingCoeffAt f 0‖ ≤ discCharacteristic f r`. -/
+/-- First-main-theorem lower bound at the centre: if $`f : \mathbb{C} \to \mathbb{C}` is meromorphic
+on {lean}`closedBall 0 r` ($`0 < r`) and $`f^{-1}` has no pole at $`0`
+({lean}`0 ≤ meromorphicOrderAt f⁻¹ 0`, i.e., {lean}`f` does not have a zero of finite positive order
+at $`0`), then {lean}`log ‖meromorphicTrailingCoeffAt f 0‖ ≤ discCharacteristic f r`. -/
 theorem log_norm_meromorphicTrailingCoeffAt_le_discCharacteristic
     (hf : MeromorphicOn f (closedBall 0 r)) (hr : 0 < r)
     (h0 : 0 ≤ meromorphicOrderAt f⁻¹ 0) :
@@ -310,10 +335,11 @@ theorem log_norm_meromorphicTrailingCoeffAt_le_discCharacteristic
   linarith [hf.discCharacteristic_sub_discCharacteristic_inv hr,
     discCharacteristic_nonneg_of_meromorphicOrderAt_nonneg h0 r]
 
-/-- Closed-subdisc form of the translated local First Main Theorem: for `f : ℂ → ℂ` meromorphic on
-`closedBall 0 r`, `a : ℂ`, and `0 < r`,
-`|discCharacteristic f r - discCharacteristic (fun z ↦ (f z - a)⁻¹) r - log ‖c(f - a, 0)‖| ≤
-  log⁺ ‖a‖ + log 2`. -/
+/-- Closed-subdisc form of the translated local First Main Theorem: for
+$`f : \mathbb{C} \to \mathbb{C}` meromorphic on {lean}`closedBall 0 r`, $`a : \mathbb{C}`, and
+$`0 < r`,
+$`\left|\operatorname{discCharacteristic}(f, r) - \operatorname{discCharacteristic}(z \mapsto (f(z) - a)^{-1}, r) - \log \|c(f - a, 0)\|\right| \le \log^+ \|a\| + \log 2`.
+-/
 theorem abs_discCharacteristic_sub_discCharacteristic_inv_sub_sub_log_le
     (hf : MeromorphicOn f (closedBall 0 r)) (a : ℂ) (hr : 0 < r) :
     |discCharacteristic f r - discCharacteristic (fun z ↦ (f z - a)⁻¹) r -
@@ -329,10 +355,10 @@ theorem abs_discCharacteristic_sub_discCharacteristic_inv_sub_sub_log_le
   rw [hdiff]
   exact (hf.sphere_abs_of_closedBall hr.le).abs_discCharacteristic_sub_discCharacteristic_shift_le a
 
-/-- Shifted disc-local Jensen identity: for `f : ℂ → ℂ` meromorphic on `closedBall 0 r`, `a : ℂ`,
-and `0 < r`,
-`circleAverage (log ‖f · - a‖) 0 r + discCounting f r =
-  discCounting (fun z ↦ (f z - a)⁻¹) r + log ‖meromorphicTrailingCoeffAt (f · - a) 0‖`. -/
+/-- Shifted disc-local Jensen identity: for $`f : \mathbb{C} \to \mathbb{C}` meromorphic on
+{lean}`closedBall 0 r`, $`a : \mathbb{C}`, and $`0 < r`,
+{lean}`circleAverage (log ‖f · - a‖) 0 r + discCounting f r = discCounting (fun z ↦ (f z - a)⁻¹) r + log ‖meromorphicTrailingCoeffAt (f · - a) 0‖`.
+-/
 theorem circleAverage_log_norm_sub_add_discCounting_eq
     (hf : MeromorphicOn f (closedBall 0 r)) (a : ℂ) (hr : 0 < r) :
     circleAverage (fun z ↦ Real.log ‖f z - a‖) 0 r + discCounting f r =
@@ -345,9 +371,9 @@ theorem circleAverage_log_norm_sub_add_discCounting_eq
 
 end MeromorphicOn
 
-/-- Circle integrability of `a ↦ discCounting (fun z ↦ (f z - a)⁻¹) r` on the unit circle for any
-`f : ℂ → ℂ` and `r : ℝ` (if `r ≤ 0` or `f` is not meromorphic on `closedBall 0 r`, the integrand
-vanishes identically by totalization). -/
+/-- Circle integrability of {lean}`fun a ↦ discCounting (fun z ↦ (f z - a)⁻¹) r` on the unit circle
+for any $`f : \mathbb{C} \to \mathbb{C}` and $`r : \mathbb{R}` (if $`r \le 0` or {lean}`f` is not
+meromorphic on {lean}`closedBall 0 r`, the integrand vanishes identically by totalization). -/
 theorem TauCeti.circleIntegrable_discCounting_inv_sub (f : ℂ → ℂ) (r : ℝ) :
     CircleIntegrable (fun a ↦ discCounting (fun z ↦ (f z - a)⁻¹) r) 0 1 := by
   by_cases hr : r ≤ 0
@@ -375,10 +401,11 @@ namespace MeromorphicOn
 
 variable {f : ℂ → ℂ} {r R : ℝ}
 
-/-- **Disc-local Cartan's formula**: for `f : ℂ → ℂ` meromorphic on `closedBall 0 r` and `0 < r`,
-`discCharacteristic f r` is the sum of the unit-circle average of the `a`-point counting function
-`discCounting (fun z ↦ (f z - a)⁻¹) r` and the radius-independent unit-circle average of
-`log ‖meromorphicTrailingCoeffAt (f · - a) 0‖`. -/
+/-- *Disc-local Cartan's formula*: for $`f : \mathbb{C} \to \mathbb{C}` meromorphic on
+{lean}`closedBall 0 r` and $`0 < r`, {lean}`discCharacteristic f r` is the sum of the unit-circle
+average of the $`a`-point counting function {lean}`fun a ↦ discCounting (fun z ↦ (f z - a)⁻¹) r` and
+the radius-independent unit-circle average of
+{lean}`fun a ↦ log ‖meromorphicTrailingCoeffAt (f · - a) 0‖`. -/
 theorem discCharacteristic_eq_circleAverage_add_circleAverage
     (hf : MeromorphicOn f (closedBall 0 r)) (hr : 0 < r) :
     discCharacteristic f r =
@@ -406,8 +433,9 @@ theorem discCharacteristic_eq_circleAverage_add_circleAverage
       circleAverage_add (circleIntegrable_discCounting_inv_sub f r)
         ValueDistribution.circleIntegrable_log_meromorphicTrailingCoeffAt
 
-/-- Radial monotonicity of `discCharacteristic`: if `f : ℂ → ℂ` is meromorphic on
-`closedBall 0 r₂` and `0 < r₁ ≤ r₂`, then `discCharacteristic f r₁ ≤ discCharacteristic f r₂`. -/
+/-- Radial monotonicity of {name}`discCharacteristic`: if $`f : \mathbb{C} \to \mathbb{C}` is
+meromorphic on {lean}`closedBall 0 r₂` and $`0 < r_1 \le r_2`, then
+{lean}`discCharacteristic f r₁ ≤ discCharacteristic f r₂`. -/
 theorem discCharacteristic_mono {r₁ r₂ : ℝ} (hf : MeromorphicOn f (closedBall 0 r₂))
     (hr₁ : 0 < r₁) (hr₁₂ : r₁ ≤ r₂) :
     discCharacteristic f r₁ ≤ discCharacteristic f r₂ := by
@@ -424,28 +452,29 @@ theorem discCharacteristic_mono {r₁ r₂ : ℝ} (hf : MeromorphicOn f (closedB
     exact ((hf.sub (MeromorphicOn.const a)).inv).discCounting_mono hr₁ hr₁₂
   linarith
 
-/-- If `f : ℂ → ℂ` is meromorphic on `closedBall 0 R`, then `discCharacteristic f` is monotone on
-`Ioc 0 R`. -/
+/-- If $`f : \mathbb{C} \to \mathbb{C}` is meromorphic on {lean}`closedBall 0 R`, then
+{lean}`discCharacteristic f` is monotone on {lean}`Ioc 0 R`. -/
 theorem discCharacteristic_monotoneOn_Ioc (hf : MeromorphicOn f (closedBall 0 R)) :
     MonotoneOn (discCharacteristic f) (Ioc 0 R) :=
   fun _ hr₁ _ hr₂ hr₁₂ ↦
     (hf.mono_set (closedBall_subset_closedBall hr₂.2)).discCharacteristic_mono hr₁.1 hr₁₂
 
-/-- If `f : ℂ → ℂ` is meromorphic on `ball 0 R`, then `discCharacteristic f` is monotone on
-`Ioo 0 R`. -/
+/-- If $`f : \mathbb{C} \to \mathbb{C}` is meromorphic on {lean}`ball 0 R`, then
+{lean}`discCharacteristic f` is monotone on {lean}`Ioo 0 R`. -/
 theorem discCharacteristic_monotoneOn_Ioo (hf : MeromorphicOn f (ball 0 R)) :
     MonotoneOn (discCharacteristic f) (Ioo 0 R) :=
   fun _ hr₁ _ hr₂ hr₁₂ ↦
     (hf.mono_set (closedBall_subset_ball hr₂.2)).discCharacteristic_mono hr₁.1 hr₁₂
 
-/-- **Translated local First Main Theorem** (Calegari–Dimitrov–Tang, §6.1, eq. (6.1.3)): for
-`f : ℂ → ℂ` meromorphic on `ball 0 R`, `a : ℂ`, and `0 < r < R` (in particular `R = 1` on the unit
-disc `ball 0 1`),
-`|discCharacteristic f r - discCharacteristic (fun z ↦ 1 / (f z - a)) r - log ‖c(f - a, 0)‖| ≤
-  log⁺ ‖a‖ + log 2`,
-where `c(f - a, 0) = meromorphicTrailingCoeffAt (fun z ↦ f z - a) 0` is the leading Laurent
-coefficient of `f - a` at `0` (nonzero whenever `meromorphicOrderAt (fun z ↦ f z - a) 0 ≠ ⊤`, while
-when `meromorphicOrderAt (fun z ↦ f z - a) 0 = ⊤` the bound also holds via `Real.log 0 = 0`). -/
+/-- *Translated local First Main Theorem* (Calegari–Dimitrov–Tang, §6.1, eq. (6.1.3)): for
+$`f : \mathbb{C} \to \mathbb{C}` meromorphic on {lean}`ball 0 R`, $`a : \mathbb{C}`, and
+$`0 < r < R` (in particular $`R = 1` on the unit disc {lean}`ball 0 1`),
+$`\left|\operatorname{discCharacteristic}(f, r) - \operatorname{discCharacteristic}(z \mapsto 1 / (f(z) - a), r) - \log \|c(f - a, 0)\|\right| \le \log^+ \|a\| + \log 2`,
+where $`c(f - a, 0)`, i.e. {lean}`meromorphicTrailingCoeffAt (fun z ↦ f z - a) 0`, is the leading
+Laurent coefficient of $`f - a` at $`0` (nonzero whenever
+{lean}`meromorphicOrderAt (fun z ↦ f z - a) 0 ≠ ⊤`, while when
+{lean}`meromorphicOrderAt (fun z ↦ f z - a) 0 = ⊤` the bound also holds via {lean}`Real.log 0 = 0`).
+-/
 theorem abs_discCharacteristic_sub_discCharacteristic_one_div_sub_sub_log_le
     (hf : MeromorphicOn f (ball 0 R)) (a : ℂ) (hr : 0 < r) (hrR : r < R) :
     |discCharacteristic f r - discCharacteristic (fun z ↦ 1 / (f z - a)) r -
@@ -457,9 +486,9 @@ theorem abs_discCharacteristic_sub_discCharacteristic_one_div_sub_sub_log_le
 
 end MeromorphicOn
 
-/-- Lower bound at the origin for holomorphic proximity: if `g : ℂ → ℂ` is analytic on a
-neighbourhood of `closedBall 0 r` (`0 ≤ r`), then
-`log⁺ ‖g 0‖ ≤ ValueDistribution.proximity g ⊤ r`. -/
+/-- Lower bound at the origin for holomorphic proximity: if $`g : \mathbb{C} \to \mathbb{C}` is
+analytic on a neighbourhood of {lean}`closedBall 0 r` ($`0 \le r`), then
+{lean}`log⁺ ‖g 0‖ ≤ ValueDistribution.proximity g ⊤ r`. -/
 theorem AnalyticOnNhd.posLog_norm_apply_zero_le_proximity_top {g : ℂ → ℂ} {r : ℝ}
     (hg : AnalyticOnNhd ℂ g (closedBall 0 r)) (hr : 0 ≤ r) :
     log⁺ ‖g 0‖ ≤ ValueDistribution.proximity g ⊤ r := by
@@ -477,9 +506,10 @@ theorem AnalyticOnNhd.posLog_norm_apply_zero_le_proximity_top {g : ℂ → ℂ} 
       hg0'.meromorphicTrailingCoeffAt_of_ne_zero hg0] at hle
   · rw [ValueDistribution.proximity_top, circleAverage_zero]
 
-/-- Radial monotonicity of holomorphic proximity on a closed disc (Calegari–Dimitrov–Tang,
-Corollary 6.2.9): if `g : ℂ → ℂ` is analytic on a neighbourhood of `closedBall 0 r₂` and
-`0 ≤ r₁ ≤ r₂`, then `ValueDistribution.proximity g ⊤ r₁ ≤ ValueDistribution.proximity g ⊤ r₂`. -/
+/-- Radial monotonicity of holomorphic proximity on a closed disc (Calegari–Dimitrov–Tang, Corollary
+6.2.9): if $`g : \mathbb{C} \to \mathbb{C}` is analytic on a neighbourhood of
+{lean}`closedBall 0 r₂` and $`0 \le r_1 \le r_2`, then
+{lean}`ValueDistribution.proximity g ⊤ r₁ ≤ ValueDistribution.proximity g ⊤ r₂`. -/
 theorem AnalyticOnNhd.proximity_top_mono {g : ℂ → ℂ} {r₁ r₂ : ℝ}
     (hg : AnalyticOnNhd ℂ g (closedBall 0 r₂)) (hr₁ : 0 ≤ r₁) (hr₁₂ : r₁ ≤ r₂) :
     ValueDistribution.proximity g ⊤ r₁ ≤ ValueDistribution.proximity g ⊤ r₂ := by
@@ -493,25 +523,26 @@ theorem AnalyticOnNhd.proximity_top_mono {g : ℂ → ℂ} {r₁ r₂ : ℝ}
     rw [ValueDistribution.proximity_top, circleAverage_zero]
     exact hg.posLog_norm_apply_zero_le_proximity_top hr₁₂
 
-/-- If `g : ℂ → ℂ` is analytic on `closedBall 0 R`, then `ValueDistribution.proximity g ⊤` is
-monotone on `Icc 0 R`. -/
+/-- If $`g : \mathbb{C} \to \mathbb{C}` is analytic on {lean}`closedBall 0 R`, then
+{lean}`ValueDistribution.proximity g ⊤` is monotone on {lean}`Icc 0 R`. -/
 theorem AnalyticOnNhd.proximity_top_monotoneOn_Icc {g : ℂ → ℂ} {R : ℝ}
     (hg : AnalyticOnNhd ℂ g (closedBall 0 R)) :
     MonotoneOn (ValueDistribution.proximity g ⊤) (Icc 0 R) :=
   fun _ hr₁ _ hr₂ hr₁₂ ↦
     (hg.mono (closedBall_subset_closedBall hr₂.2)).proximity_top_mono hr₁.1 hr₁₂
 
-/-- If `g : ℂ → ℂ` is analytic on `ball 0 R`, then `ValueDistribution.proximity g ⊤` is monotone on
-`Ico 0 R`. -/
+/-- If $`g : \mathbb{C} \to \mathbb{C}` is analytic on {lean}`ball 0 R`, then
+{lean}`ValueDistribution.proximity g ⊤` is monotone on {lean}`Ico 0 R`. -/
 theorem AnalyticOnNhd.proximity_top_monotoneOn_Ico {g : ℂ → ℂ} {R : ℝ}
     (hg : AnalyticOnNhd ℂ g (ball 0 R)) :
     MonotoneOn (ValueDistribution.proximity g ⊤) (Ico 0 R) :=
   fun _ hr₁ _ hr₂ hr₁₂ ↦
     (hg.mono (closedBall_subset_ball hr₂.2)).proximity_top_mono hr₁.1 hr₁₂
 
-/-- Radial monotonicity of holomorphic proximity on an open disc (Calegari–Dimitrov–Tang,
-Corollary 6.2.9): if `g : ℂ → ℂ` is holomorphic on `ball 0 R` and `0 ≤ r₁ ≤ r₂ < R`, then
-`ValueDistribution.proximity g ⊤ r₁ ≤ ValueDistribution.proximity g ⊤ r₂`. -/
+/-- Radial monotonicity of holomorphic proximity on an open disc (Calegari–Dimitrov–Tang, Corollary
+6.2.9): if $`g : \mathbb{C} \to \mathbb{C}` is holomorphic on {lean}`ball 0 R` and
+$`0 \le r_1 \le r_2 < R`, then
+{lean}`ValueDistribution.proximity g ⊤ r₁ ≤ ValueDistribution.proximity g ⊤ r₂`. -/
 theorem DifferentiableOn.proximity_top_mono {g : ℂ → ℂ} {R r₁ r₂ : ℝ}
     (hg : DifferentiableOn ℂ g (ball 0 R)) (hr₁ : 0 ≤ r₁) (hr₁₂ : r₁ ≤ r₂) (hr₂ : r₂ < R) :
     ValueDistribution.proximity g ⊤ r₁ ≤ ValueDistribution.proximity g ⊤ r₂ := by
@@ -519,8 +550,8 @@ theorem DifferentiableOn.proximity_top_mono {g : ℂ → ℂ} {R r₁ r₂ : ℝ
     (Complex.analyticOnNhd_iff_differentiableOn isOpen_ball).2 hg
   exact (hana.mono (closedBall_subset_ball hr₂)).proximity_top_mono hr₁ hr₁₂
 
-/-- If `g : ℂ → ℂ` is holomorphic on `ball 0 R`, then `ValueDistribution.proximity g ⊤` is monotone
-on `Ico 0 R`. -/
+/-- If $`g : \mathbb{C} \to \mathbb{C}` is holomorphic on {lean}`ball 0 R`, then
+{lean}`ValueDistribution.proximity g ⊤` is monotone on {lean}`Ico 0 R`. -/
 theorem DifferentiableOn.proximity_top_monotoneOn_Ico {g : ℂ → ℂ} {R : ℝ}
     (hg : DifferentiableOn ℂ g (ball 0 R)) :
     MonotoneOn (ValueDistribution.proximity g ⊤) (Ico 0 R) :=

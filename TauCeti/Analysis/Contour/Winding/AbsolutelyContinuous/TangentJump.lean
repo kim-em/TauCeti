@@ -13,38 +13,45 @@ import TauCeti.Analysis.Contour.Winding.AbsolutelyContinuous.StarConvex
 import TauCeti.Analysis.Contour.Winding.Number.Segment.Jump
 import TauCeti.MeasureTheory.Function.AbsolutelyContinuous.Gluing
 import TauCeti.Order.Interval.Set.Injective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Winding-number jump across a regular point of an absolutely continuous curve
 
-If an absolutely continuous curve `γ` on `[a, b]` (`a < b`) is differentiable at an interior
-parameter `t₀ ∈ (a, b)` with nonzero derivative `v ≠ 0` and visits `γ t₀` nowhere else on `[a, b]`,
-then the difference of winding numbers across the normal line at `γ t₀`,
-`windingNumber γ a b (γ t₀ + h • (I * v)) - windingNumber γ a b (γ t₀ - h • (I * v))`,
-tends to `1` as `h → 0⁺`. When `γ` is closed (`γ a = γ b`), integer-valuedness of the off-trace
-winding number upgrades this limit to exact equality `= + 1` for all sufficiently small `h > 0`.
+If an absolutely continuous curve $`\gamma` on $`[a, b]` ($`a < b`) is differentiable at an interior
+parameter $`t_0 \in (a, b)` with nonzero derivative $`v \ne 0` and visits $`\gamma t_0` nowhere else
+on $`[a, b]`, then the difference of winding numbers across the normal line at $`\gamma t_0`,
+$`\operatorname{windingNumber}(\gamma, a, b, \gamma(t_0) + h \cdot (I \cdot v)) - \operatorname{windingNumber}(\gamma, a, b, \gamma(t_0) - h \cdot (I \cdot v))`,
+tends to $`1` as $`h \to 0^+`. When $`\gamma` is closed ($`\gamma a = \gamma b`), integer-valuedness
+of the off-trace winding number upgrades this limit to exact equality $`= + 1` for all sufficiently
+small $`h > 0`.
 
-Unlike `AbsolutelyContinuousOnInterval.exists_forall_windingNumber_eq_add_one_of_eqOn_segment`,
-the curve need not contain a straight segment: near `t₀` the Fréchet derivative confines both `γ`
-and a three-piece polygonal tangent replacement to the complement of each normal ray
-`γ t₀ ± (0, ∞) • (I * v)`, which is star-shaped about `γ t₀`. Star-convex homotopy invariance
-replaces the local arc of `γ` by that polygonal replacement, reducing the jump to
-`tendsto_windingNumber_segment_sub`.
+Unlike
+{name}`AbsolutelyContinuousOnInterval.exists_forall_windingNumber_eq_add_one_of_eqOn_segment`, the
+curve need not contain a straight segment: near $`t_0` the Fréchet derivative confines both
+$`\gamma` and a three-piece polygonal tangent replacement to the complement of each normal ray
+$`\gamma(t_0) \pm (0, \infty) \cdot (I \cdot v)`, which is star-shaped about $`\gamma t_0`.
+Star-convex homotopy invariance replaces the local arc of $`\gamma` by that polygonal replacement,
+reducing the jump to
+{name (full := TauCeti.Contour.tendsto_windingNumber_segment_sub)}`tendsto_windingNumber_segment_sub`.
 
 ## Main results
 
-* `AbsolutelyContinuousOnInterval.tendsto_windingNumber_add_I_mul_sub`: the normal-crossing
-  difference of winding numbers tends to `1` as `h → 0⁺`.
-* `AbsolutelyContinuousOnInterval.eventually_windingNumber_add_I_mul_eq_add_one_of_forall_eq`:
-  for a closed absolutely continuous curve visiting `γ t₀` only at `t₀`, the winding number on the
-  left normal ray eventually exceeds that on the right normal ray by `1`.
-* `AbsolutelyContinuousOnInterval.eventually_windingNumber_add_I_mul_eq_add_one`: specialization to
-  simple closed absolutely continuous curves (`InjOn γ (Ico a b)`).
+* {forward}`AbsolutelyContinuousOnInterval.tendsto_windingNumber_add_I_mul_sub`: the normal-crossing
+  difference of winding numbers tends to $`1` as $`h \to 0^+`.
+* {forward}`AbsolutelyContinuousOnInterval.eventually_windingNumber_add_I_mul_eq_add_one_of_forall_eq`:
+  for a closed absolutely continuous curve visiting $`\gamma t_0` only at $`t_0`, the winding number
+  on the left normal ray eventually exceeds that on the right normal ray by $`1`.
+* {forward}`AbsolutelyContinuousOnInterval.eventually_windingNumber_add_I_mul_eq_add_one`:
+  specialization to simple closed absolutely continuous curves
+  ({forward_lean (ns := TauCeti.Contour)}`Set.InjOn (γ : ℝ → ℂ) (Set.Ico (a : ℝ) b)`).
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Chapter 4, §2.
-* R. B. Burckel, *An Introduction to Classical Complex Analysis*, Vol. 1, Chapter IV.
+* L. Ahlfors, _Complex Analysis_, Chapter 4, §2.
+* R. B. Burckel, _An Introduction to Classical Complex Analysis_, Vol. 1, Chapter IV.
 -/
 
 public section
@@ -56,8 +63,9 @@ namespace TauCeti.Contour
 
 section Helpers
 
-/-- The plane slit along an open normal ray `{w | ((w - p) / v).re = 0 ∧ 0 < σ * ((w - p) / v).im}`.
-It contains the basepoint `p` and is star-shaped about `p`. -/
+/-- The plane slit along an open normal ray
+{lean}`{w | ((w - p) / v).re = 0 ∧ 0 < σ * ((w - p) / v).im}`. It contains the basepoint {lean}`p`
+and is star-shaped about {lean}`p`. -/
 private def slitCompl (p v : ℂ) (σ : ℝ) : Set ℂ :=
   {w : ℂ | ((w - p) / v).re ≠ 0 ∨ σ * ((w - p) / v).im ≤ 0}
 
@@ -101,8 +109,9 @@ private theorem notMem_slitCompl_sub_smul {p v : ℂ} {h : ℝ} (hv : v ≠ 0) (
   simpa [sub_eq_add_neg, neg_smul] using
     notMem_slitCompl_smul (p := p) hv (by norm_num : (0 : ℝ) < (-1 : ℝ) ^ 2) hh
 
-/-- Three-segment polygonal curve on `[t₀ - δ, t₀ + δ]` matching `γ` at `t₀ ± δ` and following the
-exact tangent line `t ↦ γ t₀ + (t - t₀) • v` on `[t₀ - δ / 2, t₀ + δ / 2]`. -/
+/-- Three-segment polygonal curve on $`[t_0 - \delta, t_0 + \delta]` matching {lean}`γ` at
+$`t_0 \pm \delta` and following the exact tangent line $`t \mapsto \gamma t_0 + (t - t_0) \cdot v`
+on $`[t_0 - \delta / 2, t_0 + \delta / 2]`. -/
 private noncomputable def localTangentCurve (γ : ℝ → ℂ) (t₀ δ : ℝ) (v : ℂ) (t : ℝ) : ℂ :=
   if t ≤ t₀ - δ / 2 then
     γ (t₀ - δ) + ((t - (t₀ - δ)) / (δ / 2)) • ((γ t₀ - (δ / 2) • v) - γ (t₀ - δ))
@@ -169,8 +178,9 @@ private theorem absolutelyContinuousOnInterval_localTangentCurve (γ : ℝ → �
   · rw [eqOn_localTangentCurve_right hδ (uIcc_of_le h₃ ▸ ht)]
     dsimp only [c₃, d₃]; rw [← mul_smul, ← div_eq_mul_inv, sub_div t, sub_smul]; abel
 
-/-- On `[t₀ - δ, t₀ - δ / 2]` and `[t₀ + δ / 2, t₀ + δ]`, `localTangentCurve` has nonzero
-tangential real coordinate, so it avoids `γ t₀` and stays in `slitCompl (γ t₀) v σ`. -/
+/-- On $`[t_0 - \delta, t_0 - \delta / 2]` and $`[t_0 + \delta / 2, t_0 + \delta]`,
+{name}`localTangentCurve` has nonzero tangential real coordinate, so it avoids {lean}`γ t₀` and
+stays in $`\operatorname{slitCompl}(\gamma(t_0), v, \sigma)`. -/
 private theorem re_localTangentCurve_ne_zero_left {γ : ℝ → ℂ} {t₀ δ : ℝ} {v : ℂ}
     (hv : v ≠ 0) (hδ : 0 < δ) (hleft : ((γ (t₀ - δ) - γ t₀) / v).re < 0)
     {t : ℝ} (ht : t ∈ Icc (t₀ - δ) (t₀ - δ / 2)) :
@@ -220,8 +230,9 @@ private theorem localTangentCurve_mem_slitCompl {γ : ℝ → ℂ} {t₀ δ : �
         simpa [hdiv] using sub_ne_zero.mpr htt₀
     · exact Or.inl (re_localTangentCurve_ne_zero_right hv hδ hright ⟨h₂, ht.2⟩).ne'
 
-/-- Decompose a winding-number difference across `[a, d]` (`a ≤ b ≤ c ≤ d`) into the sum of
-winding-number differences across the three adjacent subintervals `[a, b]`, `[b, c]`, `[c, d]`. -/
+/-- Decompose a winding-number difference across $`[a, d]` ($`a \le b \le c \le d`) into the sum of
+winding-number differences across the three adjacent subintervals $`[a, b]`, $`[b, c]`, $`[c, d]`.
+-/
 private theorem windingNumber_sub_eq_add_three_of_notMem {γ : ℝ → ℂ} {a b c d : ℝ} {w₁ w₂ : ℂ}
     (hab : a ≤ b) (hbc : b ≤ c) (hcd : c ≤ d)
     (h₁ : AbsolutelyContinuousOnInterval γ a b)
@@ -246,9 +257,10 @@ private theorem windingNumber_sub_eq_add_three_of_notMem {γ : ℝ → ℂ} {a b
     h₂.windingNumber_concat h₃ (mt (image_mono h₂d ·) hw₂) (mt (image_mono h₃d ·) hw₂)]
   ring
 
-/-- The winding-number normal jump of the local tangent curve `L` splits into the jumps on the two
-outer pieces and the jump of the middle straight segment, once the test points `z₀ ± h • (I * v)`
-miss the trace of `L` and `L` agrees with the segment on the middle piece. -/
+/-- The winding-number normal jump of the local tangent curve {lean}`L` splits into the jumps on the
+two outer pieces and the jump of the middle straight segment, once the test points
+$`z_0 \pm h \cdot (I \cdot v)` miss the trace of {lean}`L` and {lean}`L` agrees with the segment on
+the middle piece. -/
 private theorem eventuallyEq_windingNumber_sub_add_three {L : ℝ → ℂ} {t₀ δ : ℝ} {v z₀ : ℂ}
     (hδ : 0 < δ)
     (hac₁ : AbsolutelyContinuousOnInterval L (t₀ - δ) (t₀ - δ / 2))
@@ -283,7 +295,7 @@ private theorem eventuallyEq_windingNumber_sub_add_three {L : ℝ → ℂ} {t₀
       (hoff_pos hh) (hoff_neg hh),
     hmid_seg, hmid_seg, hp_pos, hp_neg]
 
-/-- Near `t₀`, `localTangentCurve` has winding-number normal jump tending to `1`. -/
+/-- Near {lean}`t₀`, {name}`localTangentCurve` has winding-number normal jump tending to $`1`. -/
 private theorem tendsto_windingNumber_localTangentCurve_sub {γ : ℝ → ℂ} {t₀ δ : ℝ} {v : ℂ}
     (hv : v ≠ 0) (hδ : 0 < δ) (hleft : ((γ (t₀ - δ) - γ t₀) / v).re < 0)
     (hright : 0 < ((γ (t₀ + δ) - γ t₀) / v).re) :
@@ -330,8 +342,9 @@ private theorem tendsto_windingNumber_localTangentCurve_sub {γ : ℝ → ℂ} {
     (tendsto_windingNumber_segment_sub (z₀ := γ t₀ - v * (t₀ : ℂ)) hv hs)).add
     ((hac₃.tendsto_windingNumber_add_smul_sub hp₃ (I * v)).mono_left nhdsWithin_le_nhds)
 
-/-- When `γ` lies in `slitCompl (γ t₀) v σ` (`0 < σ ^ 2`) on `[t₀ - δ, t₀ + δ]` and avoids `γ t₀`
-on the outer intervals, `γ t₀ + (σ * h) • (I * v)` eventually misses `γ '' uIcc a b`. -/
+/-- When {lean}`γ` lies in {lean}`slitCompl (γ t₀) v σ` ($`0 < \sigma^2`) on
+$`[t_0 - \delta, t_0 + \delta]` and avoids {lean}`γ t₀` on the outer intervals,
+$`\gamma(t_0) + (\sigma \cdot h) \cdot (I \cdot v)` eventually misses {lean}`γ '' uIcc a b`. -/
 private theorem eventually_notMem_trace_smul {γ : ℝ → ℂ} {a b t₀ δ σ : ℝ} {v : ℂ}
     (hab : a < b) (hγ : ContinuousOn γ (uIcc a b)) (hv : v ≠ 0) (hσ : 0 < σ ^ 2)
     (haδ : a < t₀ - δ) (hbδ : t₀ + δ < b) (hle_mid : t₀ - δ ≤ t₀ + δ)
@@ -371,9 +384,9 @@ private theorem eventually_notMem_trace_add_sub_I_mul {γ : ℝ → ℂ} {a b t�
       haδ hbδ hle_mid hp₁ hp₃ (hγ_slit (-1))] with h hpos hneg
   exact ⟨by simpa using hpos, by simpa [sub_eq_add_neg, neg_smul] using hneg⟩
 
-/-- A curve agreeing with `localTangentCurve` at both endpoints, and lying in the slit plane
-`slitCompl (γ t₀) v σ`, has the same winding number as `localTangentCurve` about every point
-outside that slit plane. -/
+/-- A curve agreeing with {name}`localTangentCurve` at both endpoints, and lying in the slit plane
+{lean}`slitCompl (γ t₀) v σ`, has the same winding number as {name}`localTangentCurve` about every
+point outside that slit plane. -/
 private theorem windingNumber_eq_localTangentCurve {γ : ℝ → ℂ} {t₀ δ : ℝ} {v : ℂ} {σ : ℝ} {w : ℂ}
     (hv : v ≠ 0) (hδ : 0 < δ) (hleft : ((γ (t₀ - δ) - γ t₀) / v).re < 0)
     (hright : 0 < ((γ (t₀ + δ) - γ t₀) / v).re)
@@ -390,9 +403,10 @@ private theorem windingNumber_eq_localTangentCurve {γ : ℝ → ℂ} {t₀ δ :
     (fun t ht ↦ localTangentCurve_mem_slitCompl hv hδ hleft hright σ
       (uIcc_of_le (by linarith : t₀ - δ ≤ t₀ + δ) ▸ ht)) hw
 
-/-- Choose a symmetric parameter window `[t₀ - δ, t₀ + δ] ⊂ (a, b)` on which `γ` lies in every
-normalized slit plane `slitCompl (γ t₀) v σ`, crosses from negative to positive normalized real
-part, and misses `γ t₀` on both complementary arcs. -/
+/-- Choose a symmetric parameter window $`[t_0 - \delta, t_0 + \delta] \subset (a, b)` on which
+{lean}`γ` lies in every normalized slit plane $`\operatorname{slitCompl}(\gamma(t_0), v, \sigma)`,
+crosses from negative to positive normalized real part, and misses {lean}`γ t₀` on both
+complementary arcs. -/
 private theorem exists_window_slitCompl {γ : ℝ → ℂ} {a b t₀ : ℝ} {v : ℂ}
     (ht₀ : t₀ ∈ Ioo a b) (hd : HasDerivAt γ v t₀) (hv : v ≠ 0)
     (huniq : ∀ t ∈ Icc a b, γ t = γ t₀ → t = t₀) :
@@ -450,11 +464,12 @@ open TauCeti.Contour
 
 namespace AbsolutelyContinuousOnInterval
 
-/-- **Normal-crossing jump of the winding number at a regular interior point.** Let `γ` be an
-absolutely continuous curve on `[a, b]` (`a < b`) that is differentiable at `t₀ ∈ (a, b)` with
-nonzero derivative `v ≠ 0` and visits `γ t₀` nowhere else on `[a, b]`. Then the winding-number
-difference between `γ t₀ + h • (I * v)` (to the left of `v`) and `γ t₀ - h • (I * v)` (to the right
-of `v`) tends to `1` as `h → 0⁺`, and both normal test points eventually lie off the trace. -/
+/-- *Normal-crossing jump of the winding number at a regular interior point.* Let {lean}`γ` be an
+absolutely continuous curve on $`[a, b]` ($`a < b`) that is differentiable at $`t_0 \in (a, b)` with
+nonzero derivative $`v \ne 0` and visits {lean}`γ t₀` nowhere else on $`[a, b]`. Then the
+winding-number difference between $`\gamma(t_0) + h \cdot (I \cdot v)` (to the left of {lean}`v`)
+and $`\gamma(t_0) - h \cdot (I \cdot v)` (to the right of {lean}`v`) tends to $`1` as $`h \to 0^+`,
+and both normal test points eventually lie off the trace. -/
 theorem tendsto_windingNumber_add_I_mul_sub
     {γ : ℝ → ℂ} {a b t₀ : ℝ} {v : ℂ} (hab : a < b)
     (hγ : AbsolutelyContinuousOnInterval γ a b) (ht₀ : t₀ ∈ Ioo a b)
@@ -508,10 +523,12 @@ theorem tendsto_windingNumber_add_I_mul_sub
     (tendsto_windingNumber_localTangentCurve_sub hv hδ hleft hright)).add
     ((hγ₃.tendsto_windingNumber_add_smul_sub hp₃ (I * v)).mono_left nhdsWithin_le_nhds)
 
-/-- **Exact `+1` winding-number jump across a regular interior point of a closed AC curve.** If `γ`
-is closed on `[a, b]` (`a < b`), differentiable at `t₀ ∈ (a, b)` with `v ≠ 0`, and visits `γ t₀`
-only at `t₀`, then for all sufficiently small `h > 0`, both `γ t₀ ± h • (I * v)` miss the trace and
-`windingNumber γ a b (γ t₀ + h • (I * v)) = windingNumber γ a b (γ t₀ - h • (I * v)) + 1`. -/
+/-- *Exact $`+1` winding-number jump across a regular interior point of a closed AC curve.* If
+{lean}`γ` is closed on $`[a, b]` ($`a < b`), differentiable at $`t_0 \in (a, b)` with $`v \ne 0`,
+and visits {lean}`γ t₀` only at {lean}`t₀`, then for all sufficiently small $`h > 0`, both
+$`\gamma(t_0) \pm h \cdot (I \cdot v)` miss the trace and
+$`\operatorname{windingNumber}(\gamma, a, b, \gamma(t_0) + h \cdot (I \cdot v)) = \operatorname{windingNumber}(\gamma, a, b, \gamma(t_0) - h \cdot (I \cdot v)) + 1`.
+-/
 theorem eventually_windingNumber_add_I_mul_eq_add_one_of_forall_eq
     {γ : ℝ → ℂ} {a b t₀ : ℝ} {v : ℂ} (hab : a < b)
     (hγ : AbsolutelyContinuousOnInterval γ a b) (hclosed : γ a = γ b)
@@ -529,10 +546,11 @@ theorem eventually_windingNumber_add_I_mul_eq_add_one_of_forall_eq
     simpa using hγ.windingNumber_eq_add_intCast_of_dist_lt (k := 1) hclosed hpos hneg
       (by simpa using hball)⟩
 
-/-- **Exact `+1` winding-number jump across a regular interior point of a simple closed AC curve.**
-For a simple closed absolutely continuous curve (`InjOn γ (Ico a b)` and `γ a = γ b`), at any
-interior point `t₀ ∈ (a, b)` where `HasDerivAt γ v t₀` with `v ≠ 0`, the winding number at
-`γ t₀ + h • (I * v)` eventually equals that at `γ t₀ - h • (I * v)` plus `1`. -/
+/-- *Exact $`+1` winding-number jump across a regular interior point of a simple closed AC curve.*
+For a simple closed absolutely continuous curve ({lean}`InjOn γ (Ico a b)` and {lean}`γ a = γ b`),
+at any interior point $`t_0 \in (a, b)` where {lean}`HasDerivAt γ v t₀` with $`v \ne 0`, the winding
+number at $`\gamma(t_0) + h \cdot (I \cdot v)` eventually equals that at
+$`\gamma(t_0) - h \cdot (I \cdot v)` plus $`1`. -/
 theorem eventually_windingNumber_add_I_mul_eq_add_one
     {γ : ℝ → ℂ} {a b t₀ : ℝ} {v : ℂ} (hab : a < b)
     (hγ : AbsolutelyContinuousOnInterval γ a b) (hclosed : γ a = γ b)

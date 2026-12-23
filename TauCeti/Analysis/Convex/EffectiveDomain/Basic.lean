@@ -11,43 +11,50 @@ public import Mathlib.Topology.Semicontinuity.Defs
 import TauCeti.Analysis.Convex.Prod
 import TauCeti.Data.EReal.Operations
 import TauCeti.Topology.Algebra.Module.AddSMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The effective domain of an extended-real convex function
 
-For a function `f : E → EReal` with convex real epigraph, the effective domain
-`{x | f x ≠ ⊤}` is convex. If `f` never takes the value `⊥`, its real representative
-`x ↦ (f x).toReal` is convex on that domain and agrees there with `f` by
-`EReal.coe_toReal`.
+For a function $`f : E \to \operatorname{EReal}` with convex real epigraph, the effective domain
+$`\{x \mid f(x) \ne \top\}` is convex. If $`f` never takes the value {lean}`(⊥ : EReal)`, its real
+representative $`x \mapsto \operatorname{toReal}(f(x))` is convex on that domain and agrees there
+with $`f` by {name}`EReal.coe_toReal`.
 
 ## Main statements
 
-* `TauCeti.convex_epigraph_iff` — convexity of the real epigraph, unfolded into a bound at convex
-  combinations;
-* `TauCeti.le_coe_of_convex_epigraph` — the epigraph gives a convex-combination bound;
-* `Convex.apply_add_smul_le_of_convex_epigraph` and
-  `Convex.apply_add_smul_eq_bot_of_convex_epigraph` — along a ray the function lies below its
-  chords, and a value `⊥` propagates towards a point where the function is below a real;
-* `Convex.apply_smul_add_smul_eq_bot_of_convex_epigraph` — a value `⊥` propagates along
-  segments towards points of the effective domain;
-* `TauCeti.bot_lt_of_convex_epigraph` — a function with convex real epigraph that is not `⊥` at
-  an interior point of its effective domain is nowhere `⊥`;
-* `Convex.apply_ne_bot_of_lowerSemicontinuousAt` — a function with convex real epigraph that is
-  finite and lower semicontinuous at one point is nowhere `⊥`;
-* `TauCeti.convex_setOf_ne_top` — the effective domain is convex;
-* `TauCeti.convexOn_toReal` and `TauCeti.convexOn_univ_toReal` — the real representative is
-  convex on the effective domain, hence on all of `E` when `f` is finite;
-* `TauCeti.convex_epigraph_coe_mul_iff` — scaling by a positive real preserves convexity of the
+* {forward}`TauCeti.convex_epigraph_iff` — convexity of the real epigraph, unfolded into a bound at
+  convex combinations;
+* {forward}`TauCeti.le_coe_of_convex_epigraph` — the epigraph gives a convex-combination bound;
+* {forward}`Convex.apply_add_smul_le_of_convex_epigraph` and
+  {forward}`Convex.apply_add_smul_eq_bot_of_convex_epigraph` — along a ray the function lies below
+  its chords, and a value {lean}`(⊥ : EReal)` propagates towards a point where the function is below
+  a real;
+* {forward}`Convex.apply_smul_add_smul_eq_bot_of_convex_epigraph` — a value {lean}`(⊥ : EReal)`
+  propagates along segments towards points of the effective domain;
+* {forward}`TauCeti.bot_lt_of_convex_epigraph` — a function with convex real epigraph that is not
+  {lean}`(⊥ : EReal)` at an interior point of its effective domain is nowhere {lean}`(⊥ : EReal)`;
+* {forward}`Convex.apply_ne_bot_of_lowerSemicontinuousAt` — a function with convex real epigraph
+  that is finite and lower semicontinuous at one point is nowhere {lean}`(⊥ : EReal)`;
+* {forward}`TauCeti.convex_setOf_ne_top` — the effective domain is convex;
+* {forward}`TauCeti.convexOn_toReal` and {forward}`TauCeti.convexOn_univ_toReal` — the real
+  representative is convex on the effective domain, hence on all of $`E` when $`f` is finite;
+* {forward}`TauCeti.convex_epigraph_coe_mul_iff` — scaling by a positive real preserves convexity of
+  the epigraph;
+* {forward}`TauCeti.setOf_ite_ne_top`, {forward}`TauCeti.ite_ne_bot` and
+  {forward}`TauCeti.convexOn_iff_convex_epigraph_ite` — a real function extended by
+  {lean}`(⊤ : EReal)` off $`\Omega` has effective domain $`\Omega`, never takes the value
+  {lean}`(⊥ : EReal)`, and has convex real epigraph exactly when it is convex on $`\Omega`;
+* {forward}`ConvexOn.convex_epigraph_coe` — a real function convex on all of $`E` has convex real
   epigraph;
-* `TauCeti.setOf_ite_ne_top`, `TauCeti.ite_ne_bot` and `TauCeti.convexOn_iff_convex_epigraph_ite`
-  — a real function extended by `⊤` off `Ω` has effective domain `Ω`, never takes the value `⊥`,
-  and has convex real epigraph exactly when it is convex on `Ω`;
-* `ConvexOn.convex_epigraph_coe` — a real function convex on all of `E` has convex real epigraph;
-* `TauCeti.convex_epigraph_zero` — in particular the zero function has convex real epigraph.
+* {forward}`TauCeti.convex_epigraph_zero` — in particular the zero function has convex real
+  epigraph.
 
 ## References
 
-* R. T. Rockafellar, *Convex Analysis*, Princeton Mathematical Series 28, 1970, §4.
+* R. T. Rockafellar, _Convex Analysis_, Princeton Mathematical Series 28, 1970, §4.
 -/
 
 public section
@@ -58,8 +65,9 @@ open Filter Set Topology
 
 variable {E : Type*} [AddCommMonoid E] [SMul ℝ E] {f : E → EReal}
 
-/-- The real epigraph of `f : E → EReal` is convex exactly when `f (a • x + b • y) ≤ a * r + b * s`
-whenever `f x ≤ r`, `f y ≤ s`, `0 ≤ a`, `0 ≤ b` and `a + b = 1`. -/
+/-- The real epigraph of {lean}`f : E → EReal` is convex exactly when
+$`f(a \cdot x + b \cdot y) \le a \cdot r + b \cdot s` whenever $`f x \le r`, $`f y \le s`,
+$`0 \le a`, $`0 \le b` and $`a + b = 1`. -/
 theorem convex_epigraph_iff :
     Convex ℝ {p : E × ℝ | f p.1 ≤ p.2} ↔ ∀ ⦃x y : E⦄ ⦃r s : ℝ⦄, f x ≤ r → f y ≤ s →
       ∀ ⦃a b : ℝ⦄, 0 ≤ a → 0 ≤ b → a + b = 1 →
@@ -76,8 +84,9 @@ theorem le_coe_of_convex_epigraph (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2
     f (a • x + b • y) ≤ ((a * (f x).toReal + b * (f y).toReal : ℝ) : EReal) :=
   convex_epigraph_iff.1 hf (EReal.le_coe_toReal hx) (EReal.le_coe_toReal hy) ha hb hab
 
-/-- Along a ray from `x`, a function with convex epigraph lies below the chord: if `f x ≤ r` and
-`f (x + t • d) ≤ c` with `0 ≤ s ≤ t`, then `f (x + s • d) ≤ (1 - s / t) * r + s / t * c`. -/
+/-- Along a ray from {lean}`x`, a function with convex epigraph lies below the chord: if
+{lean}`f x ≤ r` and {lean}`f (x + t • d) ≤ c` with $`0 \le s \le t`, then
+{lean}`f (x + s • d) ≤ (1 - s / t) * r + s / t * c`. -/
 theorem _root_.Convex.apply_add_smul_le_of_convex_epigraph {V : Type*} [AddCommMonoid V]
     [Module ℝ V] {f : V → EReal} {x d : V} (hf : Convex ℝ {p : V × ℝ | f p.1 ≤ p.2})
     {r c s t : ℝ} (hr : f x ≤ r) (hc : f (x + t • d) ≤ c) (hs : 0 ≤ s) (hst : s ≤ t) :
@@ -93,7 +102,8 @@ theorem _root_.Convex.apply_add_smul_le_of_convex_epigraph {V : Type*} [AddCommM
   rwa [hpt] at h
 
 /-- Along a ray from a point where a function with convex epigraph is below some real number, a
-value `⊥` at `x + t • d` propagates to every `x + s • d` with `0 < s ≤ t`. -/
+value {lean}`(⊥ : EReal)` at $`x + t \cdot d` propagates to every $`x + s \cdot d` with
+$`0 < s \le t`. -/
 theorem _root_.Convex.apply_add_smul_eq_bot_of_convex_epigraph {V : Type*} [AddCommMonoid V]
     [Module ℝ V] {f : V → EReal} {x d : V} (hf : Convex ℝ {p : V × ℝ | f p.1 ≤ p.2})
     {r s t : ℝ} (hr : f x ≤ r) (hbot : f (x + t • d) = ⊥) (hs : 0 < s) (hst : s ≤ t) :
@@ -105,8 +115,9 @@ theorem _root_.Convex.apply_add_smul_eq_bot_of_convex_epigraph {V : Type*} [AddC
   rw [mul_div_cancel₀ _ ht.ne']
   linarith
 
-/-- A function with convex real epigraph that is `⊥` at `x₁` and not `⊤` at `x₂` is `⊥` at every
-convex combination `a • x₁ + b • x₂` with `0 < a`. -/
+/-- A function with convex real epigraph that is {lean}`(⊥ : EReal)` at {lean}`x₁` and not
+{lean}`(⊤ : EReal)` at {lean}`x₂` is {lean}`(⊥ : EReal)` at every convex combination
+$`a \cdot x_1 + b \cdot x_2` with $`0 < a`. -/
 theorem _root_.Convex.apply_smul_add_smul_eq_bot_of_convex_epigraph {V : Type*}
     [AddCommGroup V] [Module ℝ V] {f : V → EReal}
     (hf : Convex ℝ {p : V × ℝ | f p.1 ≤ p.2}) {x₁ x₂ : V} (h₁ : f x₁ = ⊥) (h₂ : f x₂ ≠ ⊤)
@@ -115,8 +126,8 @@ theorem _root_.Convex.apply_smul_add_smul_eq_bot_of_convex_epigraph {V : Type*}
     (EReal.le_coe_toReal h₂) (by simpa using h₁) ha (by linarith)
   rwa [show x₂ + a • (x₁ - x₂) = a • x₁ + b • x₂ by rw [← sub_eq_of_eq_add' hab.symm]; module] at h
 
-/-- If a function with convex real epigraph is not `⊥` at an interior point of its effective
-domain, it is nowhere `⊥`. -/
+/-- If a function with convex real epigraph is not {lean}`(⊥ : EReal)` at an interior point of its
+effective domain, it is nowhere {lean}`(⊥ : EReal)`. -/
 theorem bot_lt_of_convex_epigraph {V : Type*} [AddCommGroup V] [Module ℝ V] [TopologicalSpace V]
     [ContinuousAdd V] [ContinuousSMul ℝ V] {f : V → EReal} (hf : Convex ℝ {p : V × ℝ | f p.1 ≤ p.2})
     {x : V} (hx : x ∈ interior {z | f z < ⊤}) (hfx : f x ≠ ⊥) (y : V) : ⊥ < f y := by
@@ -137,8 +148,8 @@ theorem bot_lt_of_convex_epigraph {V : Type*} [AddCommGroup V] [Module ℝ V] [T
     module
   rwa [hpt] at h
 
-/-- If a function with convex real epigraph is finite and lower semicontinuous at some point `x`,
-it is nowhere `⊥`. -/
+/-- If a function with convex real epigraph is finite and lower semicontinuous at some point
+{lean}`x`, it is nowhere {lean}`(⊥ : EReal)`. -/
 theorem _root_.Convex.apply_ne_bot_of_lowerSemicontinuousAt {V : Type*} [AddCommGroup V]
     [Module ℝ V] [TopologicalSpace V] [SeparatelyContinuousAdd V] [ContinuousSMul ℝ V]
     {f : V → EReal} (hf : Convex ℝ {p : V × ℝ | f p.1 ≤ p.2}) {x : V}
@@ -151,15 +162,16 @@ theorem _root_.Convex.apply_ne_bot_of_lowerSemicontinuousAt {V : Type*} [AddComm
   exact ht.ne' (hf.apply_add_smul_eq_bot_of_convex_epigraph (EReal.le_coe_toReal htop)
     (by simpa using hy) ht0 (t := 1) ht1.le)
 
-/-- The effective domain `{x | f x ≠ ⊤}` of a function with convex real epigraph is convex: it is
-closed under convex combinations. -/
+/-- The effective domain {lean}`{x | f x ≠ ⊤}` of a function with convex real epigraph is convex: it
+is closed under convex combinations. -/
 theorem convex_setOf_ne_top (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2}) :
     Convex ℝ {x | f x ≠ ⊤} := fun _ hx _ hy _ _ ha hb hab =>
   ne_top_of_le_ne_top (EReal.coe_ne_top _) (le_coe_of_convex_epigraph hf hx hy ha hb hab)
 
-/-- **The real representative of a convex function.** If `f : E → EReal` has convex real epigraph
-and never takes the value `⊥`, then `x ↦ (f x).toReal` is convex on the effective domain
-`{x | f x ≠ ⊤}`, where it agrees with `f` by `EReal.coe_toReal`. -/
+/-- *The real representative of a convex function.* If {lean}`f : E → EReal` has convex real
+epigraph and never takes the value {lean}`(⊥ : EReal)`, then
+$`x \mapsto \operatorname{toReal}(f(x))` is convex on the effective domain {lean}`{x | f x ≠ ⊤}`,
+where it agrees with {lean}`f` by {name}`EReal.coe_toReal`. -/
 theorem convexOn_toReal (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2}) (hbot : ∀ x, f x ≠ ⊥) :
     ConvexOn ℝ {x | f x ≠ ⊤} fun x => (f x).toReal := by
   refine ⟨convex_setOf_ne_top hf, fun x hx y hy a b ha hb hab => ?_⟩
@@ -167,8 +179,8 @@ theorem convexOn_toReal (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2}) (hbot :
     EReal.toReal_le_toReal (le_coe_of_convex_epigraph hf hx hy ha hb hab) (hbot _)
       (EReal.coe_ne_top _)
 
-/-- The real representative of a convex function `f : E → EReal` that takes neither the value `⊥`
-nor the value `⊤` is convex on all of `E`. -/
+/-- The real representative of a convex function {lean}`f : E → EReal` that takes neither the value
+{lean}`(⊥ : EReal)` nor the value {lean}`(⊤ : EReal)` is convex on all of {lean}`E`. -/
 theorem convexOn_univ_toReal (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2}) (hbot : ∀ x, f x ≠ ⊥)
     (htop : ∀ x, f x ≠ ⊤) : ConvexOn ℝ univ fun x => (f x).toReal := by
   rw [← eq_univ_of_forall (s := {x | f x ≠ ⊤}) htop]
@@ -179,20 +191,20 @@ section Ite
 variable {Ω : Set E} [DecidablePred (· ∈ Ω)] {u : E → ℝ}
 
 omit [AddCommMonoid E] [SMul ℝ E] in
-/-- The effective domain of `u` extended by `⊤` off `Ω` is `Ω`. -/
+/-- The effective domain of {lean}`u` extended by {lean}`(⊤ : EReal)` off {lean}`Ω` is {lean}`Ω`. -/
 theorem setOf_ite_ne_top :
     {x | (if x ∈ Ω then (u x : EReal) else ⊤) ≠ ⊤} = Ω := by
   ext
   simp
 
 omit [AddCommMonoid E] [SMul ℝ E] in
-/-- A real function extended by `⊤` never takes the value `⊥`. -/
+/-- A real function extended by {lean}`(⊤ : EReal)` never takes the value {lean}`(⊥ : EReal)`. -/
 @[simp]
 theorem ite_ne_bot (x : E) : (if x ∈ Ω then (u x : EReal) else ⊤) ≠ ⊥ := by
   split_ifs <;> simp
 
-/-- A real function `u` is convex on `Ω` if and only if its extension by `⊤` off `Ω` has convex
-real epigraph. -/
+/-- A real function {lean}`u` is convex on {lean}`Ω` if and only if its extension by
+{lean}`(⊤ : EReal)` off {lean}`Ω` has convex real epigraph. -/
 theorem convexOn_iff_convex_epigraph_ite :
     ConvexOn ℝ Ω u ↔ Convex ℝ {p : E × ℝ | (if p.1 ∈ Ω then (u p.1 : EReal) else ⊤) ≤ p.2} := by
   rw [convexOn_iff_convex_epigraph]
@@ -201,18 +213,18 @@ theorem convexOn_iff_convex_epigraph_ite :
 
 end Ite
 
-/-- A real function convex on all of `E` has convex real epigraph when viewed as an extended-real
-function. This is the converse of `TauCeti.convexOn_univ_toReal`. -/
+/-- A real function convex on all of {lean}`E` has convex real epigraph when viewed as an
+extended-real function. This is the converse of {name}`TauCeti.convexOn_univ_toReal`. -/
 theorem _root_.ConvexOn.convex_epigraph_coe {u : E → ℝ} (hu : ConvexOn ℝ univ u) :
     Convex ℝ {p : E × ℝ | (u p.1 : EReal) ≤ p.2} := by
   simpa only [mem_univ, ite_true] using convexOn_iff_convex_epigraph_ite.1 hu
 
-/-- The zero function `E → EReal` has convex real epigraph. -/
+/-- The zero function {lean}`E → EReal` has convex real epigraph. -/
 theorem convex_epigraph_zero : Convex ℝ {p : E × ℝ | (0 : E → EReal) p.1 ≤ p.2} := by
   simpa using (convexOn_const (0 : ℝ) convex_univ).convex_epigraph_coe
 
-/-- Scaling an extended-real potential by a positive real number `c` does not change convexity of
-its real epigraph: the two epigraphs differ by scaling the height coordinate. -/
+/-- Scaling an extended-real potential by a positive real number {lean}`c` does not change convexity
+of its real epigraph: the two epigraphs differ by scaling the height coordinate. -/
 theorem convex_epigraph_coe_mul_iff {V : Type*} [AddCommMonoid V] [SMul ℝ V] {c : ℝ}
     (hc : 0 < c) (f : V → EReal) :
     Convex ℝ {p : V × ℝ | (c : EReal) * f p.1 ≤ p.2} ↔ Convex ℝ {p : V × ℝ | f p.1 ≤ p.2} := by

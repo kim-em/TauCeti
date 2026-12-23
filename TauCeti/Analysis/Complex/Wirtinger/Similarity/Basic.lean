@@ -12,34 +12,37 @@ import TauCeti.Analysis.Complex.ContinuousLog.ArgumentPrinciple
 import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import TauCeti.Topology.Algebra.Module.LocalFactorization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The scalar similarity principle
 
-A real-differentiable solution of `bar∂ f = a f`, for `Cᵏ` coefficient `a` on an open
-domain (`k ≥ 1`), becomes holomorphic near each point after multiplication by a
-nowhere-zero `Cᵏ` integrating factor depending on the point. On a preconnected domain,
-a nonzero solution has isolated zeros and factors near each point as a nonnegative
-integral power of the complex coordinate times a factor `Cᵏ` at the point and nonzero
-there. The exponent of such a factorization is unique, already among factors that are only
-continuous at the point (`ContinuousAt.eq_of_eventually_sub_pow_smul_eq` in
-`TauCeti.Topology.Algebra.Module.LocalFactorization`), so a factorization whose factor is only
-continuous at the point has a `Cᵏ` factor with the same exponent
-(`TauCeti.exists_contDiffAt_pow_mul_of_conjWirtingerDeriv_apply_one_eq_mul_of_continuousAt`).
+A real-differentiable solution of $`\bar\partial f = a f`, for $`C^k` coefficient $`a` on an open
+domain ($`k \ge 1`), becomes holomorphic near each point after multiplication by a nowhere-zero
+$`C^k` integrating factor depending on the point. On a preconnected domain, a nonzero solution has
+isolated zeros and factors near each point as a nonnegative integral power of the complex coordinate
+times a factor $`C^k` at the point and nonzero there. The exponent of such a factorization is
+unique, already among factors that are only continuous at the point
+({name}`ContinuousAt.eq_of_eventually_sub_pow_smul_eq` in
+{module}`TauCeti.Topology.Algebra.Module.LocalFactorization`), so a factorization whose factor is
+only continuous at the point has a $`C^k` factor with the same exponent
+({forward}`TauCeti.exists_contDiffAt_pow_mul_of_conjWirtingerDeriv_apply_one_eq_mul_of_continuousAt`).
 For a solution on the plane that is nonzero outside a compact set, the zero set is finite, by the
 general finiteness criterion for local power factorizations
-`TauCeti.finite_setOfPred_eq_zero_of_eventually_eq_pow_mul`. No curvature equation or analyticity
-of the coefficient is needed.
+{name}`TauCeti.finite_setOfPred_eq_zero_of_eventually_eq_pow_mul`. No curvature equation or
+analyticity of the coefficient is needed.
 
-Every solution `g` of `bar∂ g = a` is an integrating factor: `exp (-g) f` is holomorphic
-(`TauCeti.differentiableAt_exp_neg_mul_of_conjWirtingerDeriv_apply_one_eq_mul`). Locally such a
-`g` comes from the Cauchy transform; the holomorphic zero factorization is Mathlib's
-`AnalyticAt.exists_eventuallyEq_pow_smul_ne_zero_iff`.
+Every solution $`g` of $`\bar\partial g = a` is an integrating factor: $`\exp(-g, f)` is holomorphic
+({forward}`TauCeti.differentiableAt_exp_neg_mul_of_conjWirtingerDeriv_apply_one_eq_mul`). Locally
+such a $`g` comes from the Cauchy transform; the holomorphic zero factorization is Mathlib's
+{name}`AnalyticAt.exists_eventuallyEq_pow_smul_ne_zero_iff`.
 
 ## References
 
-* I. N. Vekua, *Generalized Analytic Functions*, Chapter I.
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Chapter III.
+* I. N. Vekua, _Generalized Analytic Functions_, Chapter I.
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Chapter III.
 -/
 
 public noncomputable section
@@ -51,8 +54,8 @@ namespace TauCeti
 
 variable {k : ℕ∞} {U : Set ℂ}
 
-/-- The conjugate Wirtinger derivative of `exp (-g) f` is
-`exp (-g) (bar∂ f - (bar∂ g) f)`. -/
+/-- The conjugate Wirtinger derivative of $`\exp(-g, f)` is
+$`\exp(-g)\,(\bar\partial f - (\bar\partial g) f)`. -/
 theorem conjWirtingerDeriv_exp_neg_mul_apply_one {f g : ℂ → ℂ} {z : ℂ}
     (hg : DifferentiableAt ℝ g z) (hf : DifferentiableAt ℝ f z) :
     conjWirtingerDeriv (fun w ↦ exp (-g w) * f w) z 1 =
@@ -65,8 +68,9 @@ theorem conjWirtingerDeriv_exp_neg_mul_apply_one {f g : ℂ → ℂ} {z : ℂ}
   simp only [add_apply, smul_apply, smul_eq_mul, neg_apply]
   ring
 
-/-- **The integrating factor of a scalar Cauchy–Riemann equation.** If `bar∂ f = a f` and
-`bar∂ g = a` at a point `w`, then `exp (-g) f` is complex differentiable at `w`. -/
+/-- *The integrating factor of a scalar Cauchy–Riemann equation.* If $`\bar\partial f = a f` and
+$`\bar\partial g = a` at a point {lean}`w`, then $`\exp(-g, f)` is complex differentiable at
+{lean}`w`. -/
 theorem differentiableAt_exp_neg_mul_of_conjWirtingerDeriv_apply_one_eq_mul {a f g : ℂ → ℂ}
     {w : ℂ} (hg : DifferentiableAt ℝ g w) (hf : DifferentiableAt ℝ f w)
     (hgeq : conjWirtingerDeriv g w 1 = a w) (heq : conjWirtingerDeriv f w 1 = a w * f w) :
@@ -75,7 +79,7 @@ theorem differentiableAt_exp_neg_mul_of_conjWirtingerDeriv_apply_one_eq_mul {a f
     (f := fun w ↦ exp (-g w) * f w) ((hg.neg.cexp).mul hf)).mpr ?_
   rw [conjWirtingerDeriv_exp_neg_mul_apply_one hg hf, hgeq, heq, sub_self, mul_zero]
 
-/-- A `Cᵏ` integrating factor makes a solution of `bar∂ f = a f` holomorphic locally. -/
+/-- A $`C^k` integrating factor makes a solution of $`\bar\partial f = a f` holomorphic locally. -/
 theorem exists_contDiff_analyticAt_exp_neg_mul_of_conjWirtingerDeriv_apply_one_eq_mul {a f : ℂ → ℂ}
     (hn : 1 ≤ k) (hU : IsOpen U) (ha : ContDiffOn ℝ k a U)
     (hf : DifferentiableOn ℝ f U)
@@ -102,7 +106,7 @@ private theorem exists_contDiff_analyticAt_exp_neg_mul_not_eventually_eq_zero
   exact ⟨g, hg, hA, by simpa only [mul_eq_zero, exp_ne_zero, false_or] using hne⟩
 
 /-- On a preconnected open domain, a nontrivial solution of a scalar Cauchy–Riemann
-equation with `Cᵏ` coefficient, `k ≥ 1`, cannot vanish on any neighborhood. -/
+equation with $`C^k` coefficient, $`k \ge 1`, cannot vanish on any neighborhood. -/
 theorem not_eventually_eq_zero_of_conjWirtingerDeriv_apply_one_eq_mul {a f : ℂ → ℂ}
     (hn : 1 ≤ k) (hU : IsOpen U) (hconn : IsPreconnected U) (ha : ContDiffOn ℝ k a U)
     (hf : DifferentiableOn ℝ f U)
@@ -129,7 +133,7 @@ theorem not_eventually_eq_zero_of_conjWirtingerDeriv_apply_one_eq_mul {a f : ℂ
   obtain ⟨w, hwU, hw⟩ := hne
   exact hw (hsub hwU).self_of_nhds
 
-/-- A solution of `bar∂ f = a f` with `Cᵏ` coefficient, `k ≥ 1`, that does not vanish
+/-- A solution of $`\bar\partial f = a f` with $`C^k` coefficient, $`k \ge 1`, that does not vanish
 on any neighborhood of a point is nonzero in a punctured neighborhood of that point. -/
 theorem eventually_ne_zero_of_conjWirtingerDeriv_apply_one_eq_mul {a f : ℂ → ℂ}
     (hn : 1 ≤ k) (hU : IsOpen U) (ha : ContDiffOn ℝ k a U)
@@ -142,9 +146,9 @@ theorem eventually_ne_zero_of_conjWirtingerDeriv_apply_one_eq_mul {a f : ℂ →
   filter_upwards [hg.eventually_eq_zero_or_eventually_ne_zero.resolve_left hgn] with w hw
   exact fun h ↦ hw (by simp [h])
 
-/-- A solution of `bar∂ f = a f` with `Cᵏ` coefficient, `k ≥ 1`, whose germ is nonzero
-factors as a nonnegative integral power of the coordinate times a `Cᵏ` factor nonzero
-at the point. The exponent `n` may be zero. -/
+/-- A solution of $`\bar\partial f = a f` with $`C^k` coefficient, $`k \ge 1`, whose germ is nonzero
+factors as a nonnegative integral power of the coordinate times a $`C^k` factor nonzero
+at the point. The exponent $`n` may be zero. -/
 theorem exists_contDiffAt_pow_mul_of_conjWirtingerDeriv_apply_one_eq_mul {a f : ℂ → ℂ}
     (hn : 1 ≤ k) (hU : IsOpen U) (ha : ContDiffOn ℝ k a U)
     (hf : DifferentiableOn ℝ f U)
@@ -163,11 +167,11 @@ theorem exists_contDiffAt_pow_mul_of_conjWirtingerDeriv_apply_one_eq_mul {a f : 
   rw [← mul_assoc, ← exp_add, add_neg_cancel, exp_zero, one_mul] at this
   simpa only [smul_eq_mul, mul_assoc, mul_comm, mul_left_comm] using this
 
-/-- **`Cᵏ` factors with a prescribed exponent.** For a solution of `bar∂ f = a f` with `Cᵏ`
-coefficient, `k ≥ 1`, a local factorization `f w = (w - z) ^ n * v w` whose factor is only
-continuous at `z` and nonzero there can be replaced by one with the same exponent and a factor
-`Cᵏ` at `z`: the exponent of such a factorization is unique
-(`ContinuousAt.eq_of_eventually_sub_pow_smul_eq`). -/
+/-- *$`C^k` factors with a prescribed exponent.* For a solution of $`\bar\partial f = a f` with
+$`C^k` coefficient, $`k \ge 1`, a local factorization $`f(w) = (w - z)^n v(w)` whose factor is only
+continuous at {lean}`z` and nonzero there can be replaced by one with the same exponent and a factor
+$`C^k` at {lean}`z`: the exponent of such a factorization is unique
+({name}`ContinuousAt.eq_of_eventually_sub_pow_smul_eq`). -/
 theorem exists_contDiffAt_pow_mul_of_conjWirtingerDeriv_apply_one_eq_mul_of_continuousAt
     {a f : ℂ → ℂ} (hn : 1 ≤ k) (hU : IsOpen U) (ha : ContDiffOn ℝ k a U)
     (hf : DifferentiableOn ℝ f U)
@@ -188,8 +192,8 @@ theorem exists_contDiffAt_pow_mul_of_conjWirtingerDeriv_apply_one_eq_mul_of_cont
       rw [smul_eq_mul, smul_eq_mul, ← hwV, ← hw]
   exact ⟨V, hV, hV₀, hfV⟩
 
-/-- A solution of `bar∂ f = a f` with `Cᵏ` coefficient, `k ≥ 1`, that is nonzero outside a compact
-set has finitely many zeros. -/
+/-- A solution of $`\bar\partial f = a f` with $`C^k` coefficient, $`k \ge 1`, that is nonzero
+outside a compact set has finitely many zeros. -/
 theorem finite_setOfPred_eq_zero_of_conjWirtingerDeriv_apply_one_eq_mul {a f : ℂ → ℂ}
     (hn : 1 ≤ k) (ha : ContDiff ℝ k a) (hf : Differentiable ℝ f)
     (heq : ∀ w, conjWirtingerDeriv f w 1 = a w * f w)

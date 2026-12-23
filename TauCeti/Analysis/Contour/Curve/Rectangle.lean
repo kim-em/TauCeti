@@ -8,43 +8,53 @@ module
 public import TauCeti.Analysis.Calculus.ContDiff.PiecewiseC1On.Polygonal
 public import TauCeti.Analysis.Complex.Rectangle
 public import TauCeti.Analysis.Contour.Cycle.Polygon
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The boundary of a rectangle as a closed polygonal curve
 
-For two complex numbers `z` and `w`, Mathlib's `Complex.Rectangle z w` is the closed axis-parallel
-rectangle `[[z.re, w.re]] ×ℂ [[z.im, w.im]]` with opposite corners `z` and `w`. This file
-parametrizes its boundary as a closed piecewise-`C¹` curve `Complex.rectBoundary z w` on the
-parameter interval `[0, 4]`: it starts at `z` and runs, one unit of time per edge, through the
-corners `w.re + z.im * I`, `w` and `z.re + w.im * I` back to `z`. When `z` is the lower left corner
-this is the counterclockwise orientation, and the four edges are the bottom, right, top and left
-edges in that order.
+For two complex numbers $`z` and $`w`, Mathlib's {forward_lean}`Complex.Rectangle z w` is the closed
+axis-parallel rectangle
+$`[\![\operatorname{re}(z), \operatorname{re}(w)]\!] \times_{\mathbb{C}} [\![\operatorname{im}(z), \operatorname{im}(w)]\!]`
+with opposite corners $`z` and $`w`. This file parametrizes its boundary as a closed
+piecewise-$`C^1` curve {forward_lean}`Complex.rectBoundary z w` on the parameter interval $`[0, 4]`:
+it starts at $`z` and runs, one unit of time per edge, through the corners
+{forward_lean (ns := Complex)}`(w : ℂ).re + (z : ℂ).im * I`, $`w` and
+{forward_lean (ns := Complex)}`(z : ℂ).re + (w : ℂ).im * I` back to $`z`. When $`z` is the lower
+left corner this is the counterclockwise orientation, and the four edges are the bottom, right, top
+and left edges in that order.
 
-The curve is the boundary parametrization of the four-vertex polygon `Complex.rectPolygon z w`,
-so it inherits the polygonal contour API. Its trace is exactly the topological frontier of the
-rectangle, including in the degenerate cases, where the rectangle is a segment or a point and the
-curve traverses it back and forth. Its contour integral splits into the four edge integrals in
-the form used by Mathlib's Cauchy theorem for rectangles,
-`Complex.integral_boundary_rect_eq_zero_of_differentiableOn`.
+The curve is the boundary parametrization of the four-vertex polygon
+{forward_lean}`Complex.rectPolygon z w`, so it inherits the polygonal contour API. Its trace is
+exactly the topological frontier of the rectangle, including in the degenerate cases, where the
+rectangle is a segment or a point and the curve traverses it back and forth. Its contour integral
+splits into the four edge integrals in the form used by Mathlib's Cauchy theorem for rectangles,
+{name (scope := "Mathlib.Analysis.Complex.CauchyIntegral")}`Complex.integral_boundary_rect_eq_zero_of_differentiableOn`.
 
 ## Main definitions
 
-* `Complex.rectPolygon z w`: the polygon with vertices `z`, `w.re + z.im * I`, `w`,
-  `z.re + w.im * I`.
-* `Complex.rectBoundary z w`: its boundary parametrization, a closed curve on `[0, 4]`.
+* {forward_lean}`Complex.rectPolygon z w`: the polygon with vertices $`z`,
+  {forward_lean (ns := Complex)}`(w : ℂ).re + (z : ℂ).im * I`, $`w`,
+  {forward_lean (ns := Complex)}`(z : ℂ).re + (w : ℂ).im * I`.
+* {forward_lean}`Complex.rectBoundary z w`: its boundary parametrization, a closed curve on
+  $`[0, 4]`.
 
 ## Main results
 
-* `Complex.rectBoundary_of_mem_Icc_zero_one` and its three companions: the explicit edges.
-* `Complex.isPiecewiseC1On_rectBoundary`: the curve is piecewise `C¹` on `[0, 4]`.
-* `Complex.rectBoundary_four`: it is closed.
-* `Complex.image_rectBoundary`: the trace of the curve is `frontier (Rectangle z w)`.
-* `Complex.integral_rectBoundary`: its contour integral is the signed sum of the four edge
+* {forward}`Complex.rectBoundary_of_mem_Icc_zero_one` and its three companions: the explicit edges.
+* {forward}`Complex.isPiecewiseC1On_rectBoundary`: the curve is piecewise $`C^1` on $`[0, 4]`.
+* {forward}`Complex.rectBoundary_four`: it is closed.
+* {forward}`Complex.image_rectBoundary`: the trace of the curve is
+  {forward_lean (ns := Complex)}`frontier (Rectangle z w)`.
+* {forward}`Complex.integral_rectBoundary`: its contour integral is the signed sum of the four edge
   integrals.
-* `Complex.integral_contourCycle_rectPolygon`: the same signed sum for
-  `TauCeti.Contour.Cycle.integral` over `(Complex.rectPolygon z w).contourCycle`.
-* `Complex.integral_rectBoundary_congr_codiscreteWithin`: codiscrete changes on the frontier
-  do not affect the derivative-weighted integral, including for collapsed edges.
+* {forward}`Complex.integral_contourCycle_rectPolygon`: the same signed sum for
+  {name}`TauCeti.Contour.Cycle.integral` over
+  {forward_lean}`(Complex.rectPolygon z w).contourCycle`.
+* {forward}`Complex.integral_rectBoundary_congr_codiscreteWithin`: codiscrete changes on the
+  frontier do not affect the derivative-weighted integral, including for collapsed edges.
 -/
 
 public section
@@ -56,9 +66,9 @@ open scoped Interval
 
 namespace Complex
 
-/-- The rectangle with opposite corners `z` and `w` as a polygon with four vertices: `z`,
-`w.re + z.im * I`, `w` and `z.re + w.im * I`, in that order. When `z` is the lower left corner the
-vertices are listed counterclockwise. -/
+/-- The rectangle with opposite corners {lean}`z` and {lean}`w` as a polygon with four vertices:
+{lean}`z`, {lean}`w.re + z.im * I`, {lean}`w` and {lean}`z.re + w.im * I`, in that order. When
+{lean}`z` is the lower left corner the vertices are listed counterclockwise. -/
 def rectPolygon (z w : ℂ) : Polygon ℂ 4 :=
   ⟨![z, w.re + z.im * I, w, z.re + w.im * I]⟩
 
@@ -67,10 +77,11 @@ def rectPolygon (z w : ℂ) : Polygon ℂ 4 :=
 theorem rectPolygon_apply (z w : ℂ) (i : Fin 4) :
     rectPolygon z w i = ![z, w.re + z.im * I, w, z.re + w.im * I] i := (rfl)
 
-/-- The boundary of the rectangle `Rectangle z w` as a closed polygonal curve on `[0, 4]`. It runs
-along the edge from `z` to `w.re + z.im * I` on `[0, 1]`, to `w` on `[1, 2]`, to
-`z.re + w.im * I` on `[2, 3]`, and back to `z` on `[3, 4]`; outside `[0, 4]` it continues
-periodically. When `z` is the lower left corner the orientation is counterclockwise. -/
+/-- The boundary of the rectangle {lean}`Rectangle z w` as a closed polygonal curve on $`[0, 4]`. It
+runs along the edge from {lean}`z` to {lean}`w.re + z.im * I` on $`[0, 1]`, to {lean}`w` on
+$`[1, 2]`, to {lean}`z.re + w.im * I` on $`[2, 3]`, and back to {lean}`z` on $`[3, 4]`; outside
+$`[0, 4]` it continues periodically. When {lean}`z` is the lower left corner the orientation is
+counterclockwise. -/
 def rectBoundary (z w : ℂ) : ℝ → ℂ :=
   (rectPolygon z w).boundaryParam
 
@@ -80,37 +91,37 @@ theorem rectBoundary_def (z w : ℂ) :
 
 variable {z w : ℂ}
 
-/-- The rectangle boundary starts at the corner `z`. -/
+/-- The rectangle boundary starts at the corner {lean}`z`. -/
 @[simp]
 theorem rectBoundary_zero (z w : ℂ) : rectBoundary z w 0 = z := by
   simpa [rectBoundary_def] using (rectPolygon z w).boundaryParam_natCast 0
 
-/-- After one unit of time the rectangle boundary reaches the corner `w.re + z.im * I`. -/
+/-- After one unit of time the rectangle boundary reaches the corner {lean}`w.re + z.im * I`. -/
 @[simp]
 theorem rectBoundary_one (z w : ℂ) : rectBoundary z w 1 = w.re + z.im * I := by
   simpa [rectBoundary_def] using (rectPolygon z w).boundaryParam_natCast 1
 
-/-- After two units of time the rectangle boundary reaches the opposite corner `w`. -/
+/-- After two units of time the rectangle boundary reaches the opposite corner {lean}`w`. -/
 @[simp]
 theorem rectBoundary_two (z w : ℂ) : rectBoundary z w 2 = w := by
   simpa [rectBoundary_def] using (rectPolygon z w).boundaryParam_natCast 2
 
-/-- After three units of time the rectangle boundary reaches the corner `z.re + w.im * I`. -/
+/-- After three units of time the rectangle boundary reaches the corner {lean}`z.re + w.im * I`. -/
 @[simp]
 theorem rectBoundary_three (z w : ℂ) : rectBoundary z w 3 = z.re + w.im * I := by
   simpa [rectBoundary_def] using (rectPolygon z w).boundaryParam_natCast 3
 
-/-- The rectangle boundary has period `4`. -/
+/-- The rectangle boundary has period $`4`. -/
 theorem periodic_rectBoundary (z w : ℂ) : Function.Periodic (rectBoundary z w) 4 := by
   simpa [rectBoundary_def] using (rectPolygon z w).periodic_boundaryParam
 
-/-- The rectangle boundary is closed: after four units of time it is back at `z`. -/
+/-- The rectangle boundary is closed: after four units of time it is back at {lean}`z`. -/
 @[simp]
 theorem rectBoundary_four (z w : ℂ) : rectBoundary z w 4 = z := by
   simpa using periodic_rectBoundary z w 0
 
-/-- On the cell `[i, i + 1]` the rectangle boundary runs along the edge from vertex `i` to the
-next vertex. -/
+/-- On the cell $`[i, i + 1]` the rectangle boundary runs along the edge from vertex {lean}`i` to
+the next vertex. -/
 private theorem rectBoundary_eq_lineMap (i : Fin 4) {t : ℝ}
     (ht : t ∈ Icc ((i : ℕ) : ℝ) ((i : ℕ) + 1)) :
     rectBoundary z w t = AffineMap.lineMap (rectPolygon z w i)
@@ -119,44 +130,46 @@ private theorem rectBoundary_eq_lineMap (i : Fin 4) {t : ℝ}
     ⟨by linarith [ht.1], by linarith [ht.2]⟩
   rwa [add_sub_cancel] at h
 
-/-- On `[0, 1]` the rectangle boundary runs along the bottom edge, from `z` to
-`w.re + z.im * I`. -/
+/-- On $`[0, 1]` the rectangle boundary runs along the bottom edge, from {lean}`z` to
+{lean}`w.re + z.im * I`. -/
 theorem rectBoundary_of_mem_Icc_zero_one {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
     rectBoundary z w t = (z.re + t * (w.re - z.re) : ℝ) + z.im * I := by
   rw [rectBoundary_eq_lineMap 0 (by simpa using ht), AffineMap.lineMap_apply_module']
   apply Complex.ext <;> simp [finRotate_apply]
   ring
 
-/-- On `[1, 2]` the rectangle boundary runs along the right edge, from `w.re + z.im * I` to `w`. -/
+/-- On $`[1, 2]` the rectangle boundary runs along the right edge, from {lean}`w.re + z.im * I` to
+{lean}`w`. -/
 theorem rectBoundary_of_mem_Icc_one_two {t : ℝ} (ht : t ∈ Icc (1 : ℝ) 2) :
     rectBoundary z w t = w.re + (z.im + (t - 1) * (w.im - z.im) : ℝ) * I := by
   rw [rectBoundary_eq_lineMap 1 (by norm_num; exact ht), AffineMap.lineMap_apply_module']
   apply Complex.ext <;> simp [finRotate_apply]
   ring
 
-/-- On `[2, 3]` the rectangle boundary runs along the top edge, from `w` to `z.re + w.im * I`. -/
+/-- On $`[2, 3]` the rectangle boundary runs along the top edge, from {lean}`w` to
+{lean}`z.re + w.im * I`. -/
 theorem rectBoundary_of_mem_Icc_two_three {t : ℝ} (ht : t ∈ Icc (2 : ℝ) 3) :
     rectBoundary z w t = (w.re + (t - 2) * (z.re - w.re) : ℝ) + w.im * I := by
   rw [rectBoundary_eq_lineMap 2 (by norm_num; exact ht), AffineMap.lineMap_apply_module']
   apply Complex.ext <;> simp [finRotate_apply]
   ring
 
-/-- On `[3, 4]` the rectangle boundary runs along the left edge, from `z.re + w.im * I` back
-to `z`. -/
+/-- On $`[3, 4]` the rectangle boundary runs along the left edge, from {lean}`z.re + w.im * I` back
+to {lean}`z`. -/
 theorem rectBoundary_of_mem_Icc_three_four {t : ℝ} (ht : t ∈ Icc (3 : ℝ) 4) :
     rectBoundary z w t = z.re + (w.im + (t - 3) * (z.im - w.im) : ℝ) * I := by
   rw [rectBoundary_eq_lineMap 3 (by norm_num; exact ht), AffineMap.lineMap_apply_module']
   apply Complex.ext <;> simp [finRotate_apply]
   ring
 
-/-- The rectangle boundary is piecewise `C¹` on `[0, 4]`. -/
+/-- The rectangle boundary is piecewise $`C^1` on $`[0, 4]`. -/
 theorem isPiecewiseC1On_rectBoundary (z w : ℂ) :
     TauCeti.IsPiecewiseC1On (rectBoundary z w) 0 4 := by
   simpa [rectBoundary_def] using
     (rectPolygon z w).isPolygonalOnInterval_boundaryParam.isPiecewiseC1On
 
-/-- Two rectangles with the same real-part bounds have `rectBoundary` curves with identical real
-parts at every time `t`. -/
+/-- Two rectangles with the same real-part bounds have {name}`rectBoundary` curves with identical
+real parts at every time {lean}`t`. -/
 theorem re_rectBoundary_eq_of_re_eq {z₁ w₁ z₂ w₂ : ℂ} (hz : z₁.re = z₂.re) (hw : w₁.re = w₂.re)
     (t : ℝ) : (rectBoundary z₁ w₁ t).re = (rectBoundary z₂ w₂ t).re := by
   simp only [rectBoundary_def, Polygon.boundaryParam_eq_edgePath_edgeIndexAt,
@@ -164,8 +177,8 @@ theorem re_rectBoundary_eq_of_re_eq {z₁ w₁ z₂ w₂ : ℂ} (hz : z₁.re = 
   generalize Polygon.edgeIndexAt 4 t = i
   fin_cases i <;> simp [finRotate_apply, hz, hw]
 
-/-- Two rectangles with the same imaginary-part bounds have `rectBoundary` curves with identical
-imaginary parts at every time `t`. -/
+/-- Two rectangles with the same imaginary-part bounds have {name}`rectBoundary` curves with
+identical imaginary parts at every time {lean}`t`. -/
 theorem im_rectBoundary_eq_of_im_eq {z₁ w₁ z₂ w₂ : ℂ} (hz : z₁.im = z₂.im) (hw : w₁.im = w₂.im)
     (t : ℝ) : (rectBoundary z₁ w₁ t).im = (rectBoundary z₂ w₂ t).im := by
   simp only [rectBoundary_def, Polygon.boundaryParam_eq_edgePath_edgeIndexAt,
@@ -182,11 +195,12 @@ private theorem rectBoundary_eq_linear_comb (z w : ℂ) (t : ℝ) :
   generalize Polygon.edgeIndexAt 4 t = i
   fin_cases i <;> (apply Complex.ext <;> simp [finRotate_apply] <;> ring)
 
-/-- The rectangle boundary `rectBoundary z w` is continuous on `ℝ`. -/
+/-- The rectangle boundary {lean}`rectBoundary z w` is continuous on $`\mathbb{R}`. -/
 theorem continuous_rectBoundary (z w : ℂ) : Continuous (rectBoundary z w) :=
   (rectPolygon z w).continuous_boundaryParam
 
-/-- The rectangle boundary `rectBoundary z w t` is jointly continuous in `(z, w)` and `t : ℝ`. -/
+/-- The rectangle boundary {forward_lean}`rectBoundary z w t` is jointly continuous in $`(z, w)` and
+$`t : \mathbb{R}`. -/
 theorem continuous_uncurry_rectBoundary :
     Continuous (fun p : (ℂ × ℂ) × ℝ ↦ rectBoundary p.1.1 p.1.2 p.2) := by
   have hbase (a b : ℂ) : Continuous (rectBoundary a b) := continuous_rectBoundary a b
@@ -198,7 +212,7 @@ theorem continuous_uncurry_rectBoundary :
   rw [heq]
   fun_prop
 
-/-- The trace of the rectangle boundary over `[0, 4]` is the frontier of the rectangle. -/
+/-- The trace of the rectangle boundary over $`[0, 4]` is the frontier of the rectangle. -/
 theorem image_rectBoundary (z w : ℂ) :
     rectBoundary z w '' Icc 0 4 = frontier (Rectangle z w) := by
   have h := (rectPolygon z w).image_boundaryParam
@@ -223,7 +237,7 @@ theorem boundary_rectPolygon (z w : ℂ) :
     ← rectBoundary_def, image_rectBoundary]
 
 /-- The rectangle boundary lies on the frontier of the rectangle: it is periodic, so each value is
-one over `[0, 4)`. -/
+one over $`[0, 4)`. -/
 theorem rectBoundary_mem_frontier (t : ℝ) : rectBoundary z w t ∈ frontier (Rectangle z w) := by
   obtain ⟨s, hs, hts⟩ := (periodic_rectBoundary z w).exists_mem_Ico₀ (by norm_num) t
   rw [hts]
@@ -237,11 +251,12 @@ section Integral
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
-/-- **The contour integral along the rectangle boundary** of a function continuous on the frontier
-of the rectangle is the signed sum of its four edge integrals: the bottom and right edges with a
-plus sign, the top and left edges with a minus sign. This is the expression that Mathlib's Cauchy
-theorem for rectangles, `Complex.integral_boundary_rect_eq_zero_of_differentiableOn`, shows to
-vanish for a function holomorphic on the rectangle. -/
+/-- *The contour integral along the rectangle boundary* of a function continuous on the frontier of
+the rectangle is the signed sum of its four edge integrals: the bottom and right edges with a plus
+sign, the top and left edges with a minus sign. This is the expression that Mathlib's Cauchy theorem
+for rectangles,
+{name (scope := "Mathlib.Analysis.Complex.CauchyIntegral")}`Complex.integral_boundary_rect_eq_zero_of_differentiableOn`,
+shows to vanish for a function holomorphic on the rectangle. -/
 theorem integral_rectBoundary {f : ℂ → E} (hf : ContinuousOn f (frontier (Rectangle z w))) :
     ∫ t in (0 : ℝ)..4, deriv (rectBoundary z w) t • f (rectBoundary z w t) =
       (∫ x : ℝ in z.re..w.re, f (x + z.im * I)) - (∫ x : ℝ in z.re..w.re, f (x + w.im * I)) +
@@ -260,9 +275,9 @@ theorem integral_rectBoundary {f : ℂ → E} (hf : ContinuousOn f (frontier (Re
     abel
   all_goals simp [finRotate_apply]
 
-/-- **The cycle integral along the rectangle polygon** of a function continuous on the frontier of
+/-- *The cycle integral along the rectangle polygon* of a function continuous on the frontier of
 the rectangle is the signed sum of its four edge integrals, matching
-`Complex.integral_rectBoundary`. -/
+{name}`Complex.integral_rectBoundary`. -/
 theorem integral_contourCycle_rectPolygon {f : ℂ → E}
     (hf : ContinuousOn f (frontier (Rectangle z w))) :
     TauCeti.Contour.Cycle.integral f (rectPolygon z w).contourCycle =

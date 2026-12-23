@@ -8,14 +8,17 @@ module
 public import Mathlib.Topology.UniformSpace.UniformApproximation
 public import TauCeti.Analysis.Contour.Curve.Integrability
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Approximation of contour integrals
 
-The estimate `AbsolutelyContinuousOnInterval.norm_intervalIntegral_deriv_smul_sub_le`
-uses `IntervalIntegrable.norm_intervalIntegral_deriv_smul_le` to bound the difference of two
+The estimate {forward}`AbsolutelyContinuousOnInterval.norm_intervalIntegral_deriv_smul_sub_le`
+uses {name}`IntervalIntegrable.norm_intervalIntegral_deriv_smul_le` to bound the difference of two
 contour integrals. It yields
-`AbsolutelyContinuousOnInterval.tendsto_intervalIntegral_deriv_smul_of_tendstoUniformlyOn`
+{forward}`AbsolutelyContinuousOnInterval.tendsto_intervalIntegral_deriv_smul_of_tendstoUniformlyOn`
 for uniform convergence on the curve trace.
 -/
 
@@ -29,9 +32,9 @@ open scoped Interval Topology
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {γ : ℝ → ℂ} {a b M : ℝ} {f g : ℂ → E}
 
-/-- Along an absolutely continuous curve `γ`, the difference of the contour integrals of
-trace-continuous `f` and `g` is bounded in norm by the integral of the speed times any
-uniform bound `M` on their difference on the trace. -/
+/-- Along an absolutely continuous curve {lean}`γ`, the difference of the contour integrals of
+trace-continuous {lean}`f` and {lean}`g` is bounded in norm by the integral of the speed times any
+uniform bound {lean}`M` on their difference on the trace. -/
 theorem norm_intervalIntegral_deriv_smul_sub_le
     (hγ : AbsolutelyContinuousOnInterval γ a b)
     (hf : ContinuousOn f (γ '' uIcc a b)) (hg : ContinuousOn g (γ '' uIcc a b))
@@ -48,8 +51,8 @@ theorem norm_intervalIntegral_deriv_smul_sub_le
   exact hγ.intervalIntegrable_deriv_of_finiteDimensional.norm_intervalIntegral_deriv_smul_le
     (f := f - g) hM
 
-/-- Uniform convergence on the trace of an absolutely continuous curve `γ` implies
-convergence of contour integrals, provided the approximants `F i` are eventually continuous
+/-- Uniform convergence on the trace of an absolutely continuous curve {lean}`γ` implies
+convergence of contour integrals, provided the approximants $`F(i)` are eventually continuous
 on the trace. -/
 theorem tendsto_intervalIntegral_deriv_smul_of_tendstoUniformlyOn
     {ι : Type*} {l : Filter ι} {F : ι → ℂ → E}

@@ -9,44 +9,53 @@ public import TauCeti.Analysis.Convex.Lifting.FiniteModel.Basic
 public import Mathlib.Order.Filter.Extr
 import TauCeti.Order.Filter.Extr
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Affine-argument normalization of finite mixed-integer models
 
-When the nonlinear residuals of a `FiniteModel` decompose as weighted sums of univariate functions
-evaluated at affine expressions,
+When the nonlinear residuals of a {name (full := TauCeti.ConvexLifting.FiniteModel)}`FiniteModel`
+decompose as weighted sums of univariate functions evaluated at affine expressions,
 
-    d.g i x = ∑ j, weight i j * phi j (affineArgument (a j) (b j) (offset j) x),
+```
+d.g i x = ∑ j, weight i j * phi j (affineArgument (a j) (b j) (offset j) x),
+```
 
-appending one continuous argument variable `u_j` per affine expression together with the pair of
-opposite affine inequalities imposing `u_j = affineArgument (a j) (b j) (offset j) x` yields the
-normalized model `FiniteModel.normalizedLift`. The original affine rows, integer-block bounds, and
-linear objective are preserved with zero objective coefficients on the added continuous block.
+appending one continuous argument variable $`u_j` per affine expression together with the pair of
+opposite affine inequalities imposing
+$`u_j = \operatorname{affineArgument}(a_j, b_j, \mathrm{offset}_j, x)` yields the normalized model
+{forward (full := TauCeti.ConvexLifting.FiniteModel.normalizedLift)}`FiniteModel.normalizedLift`.
+The original affine rows, integer-block bounds, and linear objective are preserved with zero
+objective coefficients on the added continuous block.
 
 Because normalization performs exact equality substitution, it requires no sign assumption on
-`weight`, no convexity, and no smoothness. It preserves mixed-integer feasibility
-(`FiniteModel.normalization_projection`), the continuous relaxation
-(`FiniteModel.normalization_relaxation_projection`), feasible minimizers
-(`FiniteModel.normalization_minimum_iff`, `FiniteModel.normalization_relaxation_minimum_iff`), and
-existence of attained minima (`FiniteModel.normalization_attainment_iff`,
-`FiniteModel.normalization_relaxation_attainment_iff`).
+$`\mathrm{weight}`, no convexity, and no smoothness. It preserves mixed-integer feasibility
+({forward}`TauCeti.ConvexLifting.FiniteModel.normalization_projection`), the continuous relaxation
+({forward}`TauCeti.ConvexLifting.FiniteModel.normalization_relaxation_projection`), feasible
+minimizers ({forward}`TauCeti.ConvexLifting.FiniteModel.normalization_minimum_iff`,
+{forward}`TauCeti.ConvexLifting.FiniteModel.normalization_relaxation_minimum_iff`), and existence of
+attained minima ({forward}`TauCeti.ConvexLifting.FiniteModel.normalization_attainment_iff`,
+{forward}`TauCeti.ConvexLifting.FiniteModel.normalization_relaxation_attainment_iff`).
 
 ## Main definitions
 
-* `TauCeti.ConvexLifting.FiniteModel.normalizedLift` — the normalized finite model with `q`
-  appended continuous argument coordinates and `q + q` affine inequality rows (one opposite pair per
-  coordinate) imposing the argument equalities.
+* {forward}`TauCeti.ConvexLifting.FiniteModel.normalizedLift` — the normalized finite model with
+  $`q` appended continuous argument coordinates and $`q + q` affine inequality rows (one opposite
+  pair per coordinate) imposing the argument equalities.
 
 ## Main statements
 
-* `TauCeti.ConvexLifting.FiniteModel.normalizedLift_affine_rows_iff` — equivalence of the lifted
-  affine rows with the original affine rows plus `height z j = affineArgument ... (project z)`.
-* `TauCeti.ConvexLifting.FiniteModel.normalization_projection` and
-  `TauCeti.ConvexLifting.FiniteModel.normalization_relaxation_projection` — exact projection for
-  mixed-integer feasibility and the continuous relaxation.
-* `TauCeti.ConvexLifting.FiniteModel.normalization_minimum_iff` and
-  `TauCeti.ConvexLifting.FiniteModel.normalization_attainment_iff` — transfer of feasible minima
-  and attainment for the mixed-integer problem, together with their continuous-relaxation
+* {forward}`TauCeti.ConvexLifting.FiniteModel.normalizedLift_affine_rows_iff` — equivalence of the
+  lifted affine rows with the original affine rows plus
+  $`\operatorname{height}(z)_j = \operatorname{affineArgument}(\ldots)(\operatorname{project}(z))`.
+* {forward}`TauCeti.ConvexLifting.FiniteModel.normalization_projection` and
+  {forward}`TauCeti.ConvexLifting.FiniteModel.normalization_relaxation_projection` — exact
+  projection for mixed-integer feasibility and the continuous relaxation.
+* {forward}`TauCeti.ConvexLifting.FiniteModel.normalization_minimum_iff` and
+  {forward}`TauCeti.ConvexLifting.FiniteModel.normalization_attainment_iff` — transfer of feasible
+  minima and attainment for the mixed-integer problem, together with their continuous-relaxation
   counterparts.
 
 ## References
@@ -64,13 +73,15 @@ namespace TauCeti.ConvexLifting.FiniteModel
 
 variable {n m l r q : ℕ}
 
-/-- Normalize affine arguments of a `FiniteModel` by appending `q` continuous coordinates `u_j`
-and imposing `u_j = affineArgument (a j) (b j) (offset j) (project z)` via two opposite affine
-inequalities per coordinate. The original nonlinear residuals `d.g` are not carried over; they are
-discarded and replaced by `fun i z => ∑ j, weight i j * phi j (height z j)`, so the lifted model
-matches `d` only when `d.g` satisfies the assumed decomposition hypothesis `hg`. The original
-affine rows, integer-block bounds, and objective are retained, with zero objective coefficients on
-the added coordinates. -/
+/-- Normalize affine arguments of a {name}`FiniteModel` by appending {lean}`q` continuous
+coordinates $`u_j` and imposing
+$`u_j = \operatorname{affineArgument}(a(j), b(j), \operatorname{offset}(j), \operatorname{project}(z))`
+via two opposite affine inequalities per coordinate. The original nonlinear residuals {lean}`d.g`
+are not carried over; they are discarded and replaced by
+{lean}`fun i z => ∑ j, weight i j * phi j (height z j)`, so the lifted model matches {lean}`d` only
+when {lean}`d.g` satisfies the assumed decomposition hypothesis hg. The original affine rows,
+integer-block bounds, and objective are retained, with zero objective coefficients on the added
+coordinates. -/
 def normalizedLift (d : FiniteModel n m l r)
     (a : Fin q → Fin n → ℝ) (b : Fin q → Fin m → ℝ) (offset : Fin q → ℝ)
     (phi : Fin q → ℝ → ℝ) (weight : Fin l → Fin q → ℝ) :
@@ -86,21 +97,22 @@ def normalizedLift (d : FiniteModel n m l r)
   lo := d.lo
   hi := d.hi
 
-/-- Continuous-block objective coefficients of `normalizedLift`. -/
+/-- Continuous-block objective coefficients of {name}`normalizedLift`. -/
 @[simp]
 theorem normalizedLift_c1 (d : FiniteModel n m l r)
     (a : Fin q → Fin n → ℝ) (b : Fin q → Fin m → ℝ) (offset : Fin q → ℝ)
     (phi : Fin q → ℝ → ℝ) (weight : Fin l → Fin q → ℝ) :
     (d.normalizedLift a b offset phi weight).c1 = Fin.append d.c1 0 := (rfl)
 
-/-- Integer-block objective coefficients of `normalizedLift`. -/
+/-- Integer-block objective coefficients of {name}`normalizedLift`. -/
 @[simp]
 theorem normalizedLift_c2 (d : FiniteModel n m l r)
     (a : Fin q → Fin n → ℝ) (b : Fin q → Fin m → ℝ) (offset : Fin q → ℝ)
     (phi : Fin q → ℝ → ℝ) (weight : Fin l → Fin q → ℝ) :
     (d.normalizedLift a b offset phi weight).c2 = d.c2 := (rfl)
 
-/-- The objective of `normalizedLift` is the pullback of `d.objective` along `project`. -/
+/-- The objective of {name}`normalizedLift` is the pullback of {lean}`d.objective` along
+{name}`project`. -/
 @[simp]
 theorem normalizedLift_objective (d : FiniteModel n m l r)
     (a : Fin q → Fin n → ℝ) (b : Fin q → Fin m → ℝ) (offset : Fin q → ℝ)
@@ -109,7 +121,7 @@ theorem normalizedLift_objective (d : FiniteModel n m l r)
   objective_eq_comp_project (normalizedLift_c1 d a b offset phi weight)
     (normalizedLift_c2 d a b offset phi weight)
 
-/-- Nonlinear residual evaluation of `normalizedLift`. -/
+/-- Nonlinear residual evaluation of {name}`normalizedLift`. -/
 @[simp]
 theorem normalizedLift_g (d : FiniteModel n m l r)
     (a : Fin q → Fin n → ℝ) (b : Fin q → Fin m → ℝ) (offset : Fin q → ℝ)
@@ -117,21 +129,21 @@ theorem normalizedLift_g (d : FiniteModel n m l r)
     (d.normalizedLift a b offset phi weight).g i z = ∑ j, weight i j * phi j (height z j) :=
   (rfl)
 
-/-- Lower bounds on the integer block are unchanged by `normalizedLift`. -/
+/-- Lower bounds on the integer block are unchanged by {name}`normalizedLift`. -/
 @[simp]
 theorem normalizedLift_lo (d : FiniteModel n m l r)
     (a : Fin q → Fin n → ℝ) (b : Fin q → Fin m → ℝ) (offset : Fin q → ℝ)
     (phi : Fin q → ℝ → ℝ) (weight : Fin l → Fin q → ℝ) :
     (d.normalizedLift a b offset phi weight).lo = d.lo := (rfl)
 
-/-- Upper bounds on the integer block are unchanged by `normalizedLift`. -/
+/-- Upper bounds on the integer block are unchanged by {name}`normalizedLift`. -/
 @[simp]
 theorem normalizedLift_hi (d : FiniteModel n m l r)
     (a : Fin q → Fin n → ℝ) (b : Fin q → Fin m → ℝ) (offset : Fin q → ℝ)
     (phi : Fin q → ℝ → ℝ) (weight : Fin l → Fin q → ℝ) :
     (d.normalizedLift a b offset phi weight).hi = d.hi := (rfl)
 
-/-- Right-hand side of a retained original affine row in `normalizedLift`. -/
+/-- Right-hand side of a retained original affine row in {name}`normalizedLift`. -/
 @[simp]
 theorem normalizedLift_rhs_orig (d : FiniteModel n m l r)
     (a : Fin q → Fin n → ℝ) (b : Fin q → Fin m → ℝ) (offset : Fin q → ℝ)
@@ -140,7 +152,7 @@ theorem normalizedLift_rhs_orig (d : FiniteModel n m l r)
   simp [normalizedLift]
 
 /-- Right-hand side of an upper affine inequality row imposing the argument equality in
-`normalizedLift`. -/
+{name}`normalizedLift`. -/
 @[simp]
 theorem normalizedLift_rhs_upper (d : FiniteModel n m l r)
     (a : Fin q → Fin n → ℝ) (b : Fin q → Fin m → ℝ) (offset : Fin q → ℝ)
@@ -149,7 +161,7 @@ theorem normalizedLift_rhs_upper (d : FiniteModel n m l r)
   simp [normalizedLift]
 
 /-- Right-hand side of a lower affine inequality row imposing the argument equality in
-`normalizedLift`. -/
+{name}`normalizedLift`. -/
 @[simp]
 theorem normalizedLift_rhs_lower (d : FiniteModel n m l r)
     (a : Fin q → Fin n → ℝ) (b : Fin q → Fin m → ℝ) (offset : Fin q → ℝ)
@@ -158,7 +170,7 @@ theorem normalizedLift_rhs_lower (d : FiniteModel n m l r)
   rw [← Fin.natAdd_eq_addNat]
   simp only [normalizedLift, Fin.append_right, Pi.neg_apply]
 
-/-- Evaluation of a retained original affine row in `normalizedLift`. -/
+/-- Evaluation of a retained original affine row in {name}`normalizedLift`. -/
 theorem normalizedLift_row_orig (d : FiniteModel n m l r)
     (a : Fin q → Fin n → ℝ) (b : Fin q → Fin m → ℝ) (offset : Fin q → ℝ)
     (phi : Fin q → ℝ → ℝ) (weight : Fin l → Fin q → ℝ) (k : Fin r) (z : Point (n + q) m) :
@@ -168,7 +180,7 @@ theorem normalizedLift_row_orig (d : FiniteModel n m l r)
   simp [normalizedLift, sum_append_zero_right_mul_fst]
 
 /-- Evaluation of an added upper affine inequality row imposing the argument equality in
-`normalizedLift`. -/
+{name}`normalizedLift`. -/
 theorem normalizedLift_row_upper (d : FiniteModel n m l r)
     (a : Fin q → Fin n → ℝ) (b : Fin q → Fin m → ℝ) (offset : Fin q → ℝ)
     (phi : Fin q → ℝ → ℝ) (weight : Fin l → Fin q → ℝ) (j : Fin q) (z : Point (n + q) m) :
@@ -181,7 +193,7 @@ theorem normalizedLift_row_upper (d : FiniteModel n m l r)
   ring
 
 /-- Evaluation of an added lower affine inequality row imposing the argument equality in
-`normalizedLift`. -/
+{name}`normalizedLift`. -/
 theorem normalizedLift_row_lower (d : FiniteModel n m l r)
     (a : Fin q → Fin n → ℝ) (b : Fin q → Fin m → ℝ) (offset : Fin q → ℝ)
     (phi : Fin q → ℝ → ℝ) (weight : Fin l → Fin q → ℝ) (j : Fin q) (z : Point (n + q) m) :
@@ -193,9 +205,10 @@ theorem normalizedLift_row_lower (d : FiniteModel n m l r)
     neg_mul, one_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte, project_snd]
   ring
 
-/-- The affine rows of `normalizedLift` consist precisely of the original affine rows on
-`project z` together with the argument equalities
-`height z j = affineArgument (a j) (b j) (offset j) (project z)`. -/
+/-- The affine rows of {name}`normalizedLift` consist precisely of the original affine rows on
+{lean}`project z` together with the argument equalities
+$`\operatorname{height}(z, j) = \operatorname{affineArgument}(a(j), b(j), \operatorname{offset}(j), \operatorname{project}(z))`.
+-/
 theorem normalizedLift_affine_rows_iff (d : FiniteModel n m l r)
     (a : Fin q → Fin n → ℝ) (b : Fin q → Fin m → ℝ) (offset : Fin q → ℝ)
     (phi : Fin q → ℝ → ℝ) (weight : Fin l → Fin q → ℝ) (z : Point (n + q) m) :
@@ -212,8 +225,9 @@ theorem normalizedLift_affine_rows_iff (d : FiniteModel n m l r)
   rw [affineArgument_apply, le_antisymm_iff]
   constructor <;> rintro ⟨h₁, h₂⟩ <;> exact ⟨by linarith, by linarith⟩
 
-/-- Feasibility in `normalizedLift` under any integer-block predicate `P` is equivalent to
-feasibility of `project z` in `d` under `P` together with the argument equalities. -/
+/-- Feasibility in {name}`normalizedLift` under any integer-block predicate {lean}`P` is equivalent
+to feasibility of {lean}`project z` in {lean}`d` under {lean}`P` together with the argument
+equalities. -/
 theorem mem_normalizedLift_feasibleWith_iff (d : FiniteModel n m l r) (D : Set (Point n m))
     (P : (Fin m → ℝ) → Prop) (a : Fin q → Fin n → ℝ) (b : Fin q → Fin m → ℝ)
     (offset : Fin q → ℝ) (phi : Fin q → ℝ → ℝ) (weight : Fin l → Fin q → ℝ)
@@ -232,8 +246,8 @@ theorem mem_normalizedLift_feasibleWith_iff (d : FiniteModel n m l r) (D : Set (
     refine ⟨hzD, fun i => ?_, ⟨hA, heq⟩, hP⟩
     simpa only [heq, ← hg i (project z)] using hgd i
 
-/-- Mixed-integer feasibility in `normalizedLift` is equivalent to mixed-integer feasibility of
-`project z` in `d` together with the argument equalities. -/
+/-- Mixed-integer feasibility in {name}`normalizedLift` is equivalent to mixed-integer feasibility
+of {lean}`project z` in {lean}`d` together with the argument equalities. -/
 theorem mem_normalizedLift_feasibleOn_iff (d : FiniteModel n m l r) (D : Set (Point n m))
     (a : Fin q → Fin n → ℝ) (b : Fin q → Fin m → ℝ) (offset : Fin q → ℝ)
     (phi : Fin q → ℝ → ℝ) (weight : Fin l → Fin q → ℝ)
@@ -245,8 +259,8 @@ theorem mem_normalizedLift_feasibleOn_iff (d : FiniteModel n m l r) (D : Set (Po
   simp only [feasibleOn_eq_feasibleWith, normalizedLift_lo, normalizedLift_hi]
   exact mem_normalizedLift_feasibleWith_iff d D _ a b offset phi weight hg z
 
-/-- Inserting the evaluated affine arguments lifts any `feasibleWith D P` point of `d` into
-`normalizedLift`. -/
+/-- Inserting the evaluated affine arguments lifts any {forward_lean}`feasibleWith D P` point of
+{lean}`d` into {name}`normalizedLift`. -/
 theorem insertHeight_affineArgument_mem_normalizedLift_feasibleWith (d : FiniteModel n m l r)
     (D : Set (Point n m)) {P : (Fin m → ℝ) → Prop}
     (a : Fin q → Fin n → ℝ) (b : Fin q → Fin m → ℝ) (offset : Fin q → ℝ)
@@ -258,7 +272,8 @@ theorem insertHeight_affineArgument_mem_normalizedLift_feasibleWith (d : FiniteM
   rw [mem_normalizedLift_feasibleWith_iff d D P a b offset phi weight hg]
   simp [hx]
 
-/-- Exact projection for affine-argument normalization under any integer-block predicate `P`. -/
+/-- Exact projection for affine-argument normalization under any integer-block predicate {lean}`P`.
+-/
 theorem normalization_feasibleWith_projection (d : FiniteModel n m l r) (D : Set (Point n m))
     (P : (Fin m → ℝ) → Prop) (a : Fin q → Fin n → ℝ) (b : Fin q → Fin m → ℝ)
     (offset : Fin q → ℝ) (phi : Fin q → ℝ → ℝ) (weight : Fin l → Fin q → ℝ)
@@ -274,8 +289,8 @@ theorem normalization_feasibleWith_projection (d : FiniteModel n m l r) (D : Set
       insertHeight_affineArgument_mem_normalizedLift_feasibleWith d D a b offset phi weight hg hx,
       project_insertHeight _ _⟩
 
-/-- **Exact mixed-integer projection for affine-argument normalization.** Normalization is exact
-substitution and requires no sign assumption on `weight`. -/
+/-- *Exact mixed-integer projection for affine-argument normalization.* Normalization is exact
+substitution and requires no sign assumption on {lean}`weight`. -/
 theorem normalization_projection (d : FiniteModel n m l r) (D : Set (Point n m))
     (a : Fin q → Fin n → ℝ) (b : Fin q → Fin m → ℝ) (offset : Fin q → ℝ)
     (phi : Fin q → ℝ → ℝ) (weight : Fin l → Fin q → ℝ)
@@ -285,7 +300,7 @@ theorem normalization_projection (d : FiniteModel n m l r) (D : Set (Point n m))
   simp only [feasibleOn_eq_feasibleWith, normalizedLift_lo, normalizedLift_hi]
   exact normalization_feasibleWith_projection d D _ a b offset phi weight hg
 
-/-- **Exact continuous-relaxation projection for affine-argument normalization.** -/
+/-- *Exact continuous-relaxation projection for affine-argument normalization.* -/
 theorem normalization_relaxation_projection (d : FiniteModel n m l r) (D : Set (Point n m))
     (a : Fin q → Fin n → ℝ) (b : Fin q → Fin m → ℝ) (offset : Fin q → ℝ)
     (phi : Fin q → ℝ → ℝ) (weight : Fin l → Fin q → ℝ)
@@ -295,7 +310,7 @@ theorem normalization_relaxation_projection (d : FiniteModel n m l r) (D : Set (
   simp only [relaxationOn_eq_feasibleWith, normalizedLift_lo, normalizedLift_hi]
   exact normalization_feasibleWith_projection d D _ a b offset phi weight hg
 
-/-- **Feasible minimum equivalence for affine-argument normalization (mixed-integer problem).** -/
+/-- *Feasible minimum equivalence for affine-argument normalization (mixed-integer problem).* -/
 theorem normalization_minimum_iff (d : FiniteModel n m l r) (D : Set (Point n m))
     (a : Fin q → Fin n → ℝ) (b : Fin q → Fin m → ℝ) (offset : Fin q → ℝ)
     (phi : Fin q → ℝ → ℝ) (weight : Fin l → Fin q → ℝ)
@@ -309,7 +324,7 @@ theorem normalization_minimum_iff (d : FiniteModel n m l r) (D : Set (Point n m)
   rw [normalizedLift_objective, ← normalization_projection d D a b offset phi weight hg,
     mem_and_isMinOn_comp_iff]
 
-/-- **Attainment equivalence for affine-argument normalization (mixed-integer problem).** -/
+/-- *Attainment equivalence for affine-argument normalization (mixed-integer problem).* -/
 theorem normalization_attainment_iff (d : FiniteModel n m l r) (D : Set (Point n m))
     (a : Fin q → Fin n → ℝ) (b : Fin q → Fin m → ℝ) (offset : Fin q → ℝ)
     (phi : Fin q → ℝ → ℝ) (weight : Fin l → Fin q → ℝ)
@@ -321,7 +336,7 @@ theorem normalization_attainment_iff (d : FiniteModel n m l r) (D : Set (Point n
   rw [normalizedLift_objective, ← normalization_projection d D a b offset phi weight hg,
     exists_mem_image_isMinOn_iff]
 
-/-- **Feasible minimum equivalence for affine-argument normalization (continuous relaxation).** -/
+/-- *Feasible minimum equivalence for affine-argument normalization (continuous relaxation).* -/
 theorem normalization_relaxation_minimum_iff (d : FiniteModel n m l r) (D : Set (Point n m))
     (a : Fin q → Fin n → ℝ) (b : Fin q → Fin m → ℝ) (offset : Fin q → ℝ)
     (phi : Fin q → ℝ → ℝ) (weight : Fin l → Fin q → ℝ)
@@ -335,7 +350,7 @@ theorem normalization_relaxation_minimum_iff (d : FiniteModel n m l r) (D : Set 
   rw [normalizedLift_objective,
     ← normalization_relaxation_projection d D a b offset phi weight hg, mem_and_isMinOn_comp_iff]
 
-/-- **Attainment equivalence for affine-argument normalization (continuous relaxation).** -/
+/-- *Attainment equivalence for affine-argument normalization (continuous relaxation).* -/
 theorem normalization_relaxation_attainment_iff (d : FiniteModel n m l r) (D : Set (Point n m))
     (a : Fin q → Fin n → ℝ) (b : Fin q → Fin m → ℝ) (offset : Fin q → ℝ)
     (phi : Fin q → ℝ → ℝ) (weight : Fin l → Fin q → ℝ)

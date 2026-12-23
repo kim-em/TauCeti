@@ -12,47 +12,57 @@ public import TauCeti.Analysis.Meromorphic.Counting.Basic
 import Mathlib.Analysis.Meromorphic.NormalForm
 import TauCeti.Analysis.Calculus.Deriv.CountableLevels
 import TauCeti.Analysis.Normed.Module.Connected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The argument principle against the divisor
 
-`TauCeti.Contour.argumentPrinciple` and `TauCeti.Contour.argumentPrinciple_nullHomologous` ask the
-caller for the data of the counting problem: a finite set `S` collecting the nonzero-order points,
-an order function `ord`, and proofs that the two agree and that `S` is exhaustive. Mathlib's
-`MeromorphicOn.divisor` already packages that data — `MeromorphicOn.divisor_apply` evaluates it to
-`(meromorphicOrderAt f z).untop₀`, and local compactness supplies finiteness of the divisor support.
-This file restates both the circle and null-homologous argument principles against the divisor API,
-so callers that already speak `divisor` or `TauCeti.divisorCount` need not rebuild the finset and
-the order function by hand.
+{name}`TauCeti.Contour.argumentPrinciple` and
+{name}`TauCeti.Contour.argumentPrinciple_nullHomologous` ask the caller for the data of the counting
+problem: a finite set $`S` collecting the nonzero-order points, an order function
+$`\operatorname{ord}`, and proofs that the two agree and that $`S` is exhaustive. Mathlib's
+{name}`MeromorphicOn.divisor` already packages that data — {name}`MeromorphicOn.divisor_apply`
+evaluates it to $`\operatorname{untop}_0(\operatorname{meromorphicOrderAt}(f, z))`, and local
+compactness supplies finiteness of the divisor support. This file restates both the circle and
+null-homologous argument principles against the divisor API, so callers that already speak
+{name}`MeromorphicOn.divisor` or {name}`TauCeti.divisorCount` need not rebuild the finset and the
+order function by hand.
 
-Requiring `meromorphicOrderAt f z = 0` on the boundary does double duty:
+Requiring $`\operatorname{meromorphicOrderAt}(f, z) = 0` on the boundary does double duty:
 
 * It confines the nonzero-order points to the interior, so a divisor taken over the open disc (or
-  counted on the compact region `K`) accounts for every such point.
-* It rules out order `⊤`. This matters because `(⊤ : WithTop ℤ).untop₀ = 0`, so at a point where `f`
-  vanishes identically the divisor reads `0` while the order does not, and the exhaustiveness
-  obligation would fail. Because `closedBall c R` is convex (hence preconnected, with nonempty
-  sphere for `0 ≤ R`) and a thickening of a preconnected compact set `K` is preconnected (with
-  nonempty frontier visited by `γ`), `MeromorphicOn.meromorphicOrderAt_ne_top_of_isPreconnected`
-  propagates the finite order at a boundary point to the whole region.
+  counted on the compact region $`K`) accounts for every such point.
+* It rules out order $`\top`. This matters because {lean}`(⊤ : WithTop ℤ).untop₀ = 0`, so at a point
+  where $`f` vanishes identically the divisor reads $`0` while the order does not, and the
+  exhaustiveness obligation would fail. Because $`\operatorname{closedBall}(c, R)` is convex (hence
+  preconnected, with nonempty sphere for $`0 \le R`) and a thickening of a preconnected compact set
+  $`K` is preconnected (with nonempty frontier visited by $`\gamma`),
+  {name}`MeromorphicOn.meromorphicOrderAt_ne_top_of_isPreconnected` propagates the finite order at a
+  boundary point to the whole region.
 
-For `argumentPrinciple_nullHomologous_divisor`, neither openness of the ambient set `U` nor
-analyticity of the chosen representative on `frontier K` is required: passing to `toMeromorphicNFOn`
-on a compact thickening of `K` fills isolated representative defects, and the original logarithmic
-derivative agrees with the normal form's logarithmic derivative codiscretely on `frontier K`. On
-the finite set of discrepancies, `Set.Countable.ae_deriv_eq_zero_on_preimage` ensures that
-`deriv γ` vanishes almost everywhere, so the derivative-weighted boundary integrals agree without
-any regularity or non-degeneracy assumptions on `γ` beyond absolute continuity.
+For
+{forward (full := TauCeti.Contour.argumentPrinciple_nullHomologous_divisor)}`argumentPrinciple_nullHomologous_divisor`,
+neither openness of the ambient set $`U` nor analyticity of the chosen representative on
+$`\operatorname{frontier}(K)` is required: passing to {name}`toMeromorphicNFOn` on a compact
+thickening of $`K` fills isolated representative defects, and the original logarithmic derivative
+agrees with the normal form's logarithmic derivative codiscretely on $`\operatorname{frontier}(K)`.
+On the finite set of discrepancies, {name}`Set.Countable.ae_deriv_eq_zero_on_preimage` ensures that
+$`\operatorname{deriv}(\gamma)` vanishes almost everywhere, so the derivative-weighted boundary
+integrals agree without any regularity or non-degeneracy assumptions on $`\gamma` beyond absolute
+continuity.
 
 ## Main results
 
-* `TauCeti.Contour.argumentPrinciple_divisor` —
-  `∮_{C(c,R)} logDeriv f = 2πi · ∑ᶠ z, divisor f (ball c R) z`, the circle argument principle with
-  the counting data taken from `MeromorphicOn.divisor`.
-* `TauCeti.Contour.argumentPrinciple_nullHomologous_divisor` —
-  `∫ t in a..b, γ' t • logDeriv f (γ t) = 2πi · divisorCount f U K` for a closed absolutely
-  continuous curve `γ` on `frontier K` that is null-homologous in a compact preconnected set
-  `K ⊆ U` and winds once around every point of `interior K`.
+* {forward}`TauCeti.Contour.argumentPrinciple_divisor` —
+  $`\oint_{C(c,R)} \operatorname{logDeriv} f = 2\pi i \cdot \sum_z \operatorname{divisor}(f, \operatorname{ball}(c, R))(z)`,
+  the circle argument principle with the counting data taken from {name}`MeromorphicOn.divisor`.
+* {forward}`TauCeti.Contour.argumentPrinciple_nullHomologous_divisor` —
+  $`\int_a^b \gamma'(t) \cdot \operatorname{logDeriv} f(\gamma(t))\,dt = 2\pi i \cdot \operatorname{divisorCount}(f, U, K)`
+  for a closed absolutely continuous curve $`\gamma` on $`\operatorname{frontier}(K)` that is
+  null-homologous in a compact preconnected set $`K \subseteq U` and winds once around every point
+  of $`\operatorname{interior}(K)`.
 
 ## References
 
@@ -67,12 +77,12 @@ open scoped Interval
 
 namespace TauCeti.Contour
 
-/-- **The argument principle, against the divisor.** For `f` meromorphic on the closed disc
-`C(c, R)` with no zero or pole on the bounding circle, the contour integral of the logarithmic
-derivative is `2πi` times the sum of `MeromorphicOn.divisor` over the open disc.
+/-- *The argument principle, against the divisor.* For {lean}`f` meromorphic on the closed disc
+$`C(c, R)` with no zero or pole on the bounding circle, the contour integral of the logarithmic
+derivative is $`2\pi i` times the sum of {name}`MeromorphicOn.divisor` over the open disc.
 
-This is `TauCeti.Contour.argumentPrinciple` with the finite set and the order function supplied by
-Mathlib's divisor API rather than by the caller. -/
+This is {name}`TauCeti.Contour.argumentPrinciple` with the finite set and the order function
+supplied by Mathlib's divisor API rather than by the caller. -/
 theorem argumentPrinciple_divisor {f : ℂ → ℂ} {c : ℂ} {R : ℝ} (hR : 0 ≤ R)
     (hf : MeromorphicOn f (closedBall c R))
     (hsphere : ∀ z ∈ sphere c R, meromorphicOrderAt f z = 0) :
@@ -97,7 +107,7 @@ theorem argumentPrinciple_divisor {f : ℂ → ℂ} {c : ℂ} {R : ℝ} (hR : 0 
 
 open scoped Classical in
 /-- Finite exceptional data for a meromorphic normal form on a preconnected neighbourhood of a
-closed set `K`, together with the finite-sum expression for its divisor count on `K`. -/
+closed set {lean}`K`, together with the finite-sum expression for its divisor count on {lean}`K`. -/
 private theorem normalForm_exceptional_data {F : ℂ → ℂ} {K V : Set ℂ} {p : ℂ}
     (hK : IsClosed K) (hKV : K ⊆ V) (hV : IsPreconnected V) (hNF : MeromorphicNFOn F V)
     (hfinite : (Function.support (MeromorphicOn.divisor F V)).Finite)
@@ -137,15 +147,15 @@ private theorem normalForm_exceptional_data {F : ℂ → ℂ} {K V : Set ℂ} {p
     · intro x hx
       exact (Finset.mem_filter.mp hx).2
 
-/-- **The argument principle against the divisor on a compact preconnected region.** Let `K` be a
-compact preconnected set contained in a set `U`, let `f` be meromorphic on `U` with meromorphic
-order `0` on `frontier K`, and let `γ` be a closed absolutely continuous curve on `[[a, b]]`
-tracing points of `frontier K`, null-homologous in `K`, and winding once around every point of
-`interior K`. Then the contour integral of `logDeriv f` along `γ` is `2πi` times
-`divisorCount f U K`.
+/-- *The argument principle against the divisor on a compact preconnected region.* Let {lean}`K` be
+a compact preconnected set contained in a set {lean}`U`, let {lean}`f` be meromorphic on {lean}`U`
+with meromorphic order $`0` on {lean}`frontier K`, and let {lean}`γ` be a closed absolutely
+continuous curve on $`[[a, b]]` tracing points of {lean}`frontier K`, null-homologous in {lean}`K`,
+and winding once around every point of {lean}`interior K`. Then the contour integral of
+{lean}`logDeriv f` along {lean}`γ` is $`2\pi i` times {lean}`divisorCount f U K`.
 
-The ambient meromorphic set `U` need not be open, connected, or bounded, and isolated changes of
-representative values on or off `frontier K` are allowed. -/
+The ambient meromorphic set {lean}`U` need not be open, connected, or bounded, and isolated changes
+of representative values on or off {lean}`frontier K` are allowed. -/
 theorem argumentPrinciple_nullHomologous_divisor {f : ℂ → ℂ} {U K : Set ℂ}
     (hK : IsCompact K) (hK_conn : IsPreconnected K)
     (hKU : K ⊆ U) (hf : MeromorphicOn f U)

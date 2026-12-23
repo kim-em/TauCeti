@@ -12,17 +12,19 @@ import TauCeti.Analysis.Contour.Winding.Number.Reparam
 import TauCeti.MeasureTheory.Function.AbsolutelyContinuous.Path
 import TauCeti.MeasureTheory.Function.AbsolutelyContinuous.Reparam
 
+set_option doc.verso true
+
 /-!
 # Winding numbers of absolutely continuous curves in star-shaped sets
 
-A closed absolutely continuous curve contained in a set `Ω` that is star-shaped about `x` has
-winding number `0` about every point outside `Ω`, by straight-line contraction to the constant
-curve at `x`. Consequently, two absolutely continuous paths in `Ω` sharing both endpoints have
-the same winding number about every point outside `Ω`.
+A closed absolutely continuous curve contained in a set $`\Omega` that is star-shaped about $`x` has
+winding number $`0` about every point outside $`\Omega`, by straight-line contraction to the
+constant curve at $`x`. Consequently, two absolutely continuous paths in $`\Omega` sharing both
+endpoints have the same winding number about every point outside $`\Omega`.
 
 ## References
 
-* S. Lang, *Complex Analysis*, Ch. IV.
+* S. Lang, _Complex Analysis_, Ch. IV.
 -/
 
 public section
@@ -33,8 +35,8 @@ namespace TauCeti.Contour
 
 variable {γ γ₀ γ₁ : ℝ → ℂ} {a b : ℝ} {w : ℂ}
 
-/-- **The winding number of a closed absolutely continuous curve vanishes outside any star-shaped
-set containing its trace.** -/
+/-- *The winding number of a closed absolutely continuous curve vanishes outside any star-shaped
+set containing its trace.* -/
 theorem _root_.AbsolutelyContinuousOnInterval.windingNumber_eq_zero_of_starConvex
     {Ω : Set ℂ} {x : ℂ} (hγ : AbsolutelyContinuousOnInterval γ a b)
     (hstar : StarConvex ℝ x Ω) (hclosed : γ a = γ b)
@@ -50,7 +52,7 @@ theorem _root_.AbsolutelyContinuousOnInterval.windingNumber_eq_zero_of_starConve
   rw [← hγ.windingNumber_eq_of_notMem_segment hc hclosed rfl hseg]
   exact windingNumber_const x a b w
 
-/-- **A closed absolutely continuous curve in a star-shaped set is null-homologous there.** -/
+/-- *A closed absolutely continuous curve in a star-shaped set is null-homologous there.* -/
 theorem _root_.AbsolutelyContinuousOnInterval.isNullHomologous_of_starConvex
     {Ω : Set ℂ} {x : ℂ} (hγ : AbsolutelyContinuousOnInterval γ a b)
     (hstar : StarConvex ℝ x Ω) (hclosed : γ a = γ b)
@@ -59,7 +61,8 @@ theorem _root_.AbsolutelyContinuousOnInterval.isNullHomologous_of_starConvex
   isNullHomologous_iff.mpr fun _ hw ↦
     hγ.windingNumber_eq_zero_of_starConvex hstar hclosed hγΩ hw
 
-/-- Affine normalization of an absolutely continuous curve on `[a, b]` to a `Path` on `[0, 1]`. -/
+/-- Affine normalization of an absolutely continuous curve on $`[a, b]` to a {name}`Path` on
+$`[0, 1]`. -/
 private noncomputable def lineMapPath (hγ : AbsolutelyContinuousOnInterval γ a b) :
     Path (γ a) (γ b) where
   toFun t := γ (AffineMap.lineMap a b (t : ℝ))
@@ -69,8 +72,8 @@ private noncomputable def lineMapPath (hγ : AbsolutelyContinuousOnInterval γ a
   source' := by simp
   target' := by simp
 
-/-- **Two absolutely continuous paths in a star-shaped set with common endpoints have equal
-winding numbers outside that set.** -/
+/-- *Two absolutely continuous paths in a star-shaped set with common endpoints have equal
+winding numbers outside that set.* -/
 theorem _root_.AbsolutelyContinuousOnInterval.windingNumber_eq_of_starConvex_of_eq_endpoints
     {Ω : Set ℂ} {x : ℂ} (h₀ : AbsolutelyContinuousOnInterval γ₀ a b)
     (h₁ : AbsolutelyContinuousOnInterval γ₁ a b)

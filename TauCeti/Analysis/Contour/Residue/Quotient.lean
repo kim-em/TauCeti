@@ -8,67 +8,78 @@ module
 public import TauCeti.Analysis.Contour.Residue.SimplePole
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Calculus.Deriv.Slope
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The residue of a quotient at a simple zero of the denominator
 
-For `g, h` analytic at `z₀` with `h z₀ = 0` and `h' z₀ ≠ 0`, the quotient `g / h` has at worst a
-simple pole at `z₀` and
+For $`g, h` analytic at $`z_0` with $`h z_0 = 0` and $`h' z_0 \ne 0`, the quotient $`g / h` has at
+worst a simple pole at $`z_0` and
 
-`Res_{z₀} (g / h) = g z₀ / h' z₀`.
+$`\operatorname{Res}_{z_0} (g / h) = g z_0 / h' z_0`.
 
-This is the textbook recipe for the residue at a *simple* pole of a quotient: it applies exactly
-when the denominator's zero at `z₀` is simple, and says nothing about higher-order zeros of `h` or
-about more general meromorphic singularities. Within that range it is the computational input to
+This is the textbook recipe for the residue at a _simple_ pole of a quotient: it applies exactly
+when the denominator's zero at $`z_0` is simple, and says nothing about higher-order zeros of $`h`
+or about more general meromorphic singularities. Within that range it is the computational input to
 the applications of the residue theorems: the classical residue theorem
-(`TauCeti.Contour.classicalResidueTheorem_circle`) and the improper integrals reached by the
-Hungerbühler–Wasem generalized residue theorem
-(`TauCeti.Contour.hungerbuhlerWasem_residueTheorem`) both reduce an integral to a sum of residues,
-which then have to be *computed*.
+({name (scope := "TauCeti.Analysis.Contour.Residue.Theorem")}`TauCeti.Contour.classicalResidueTheorem_circle`)
+and the improper integrals reached by the Hungerbühler–Wasem generalized residue theorem
+({name (scope := "TauCeti.Analysis.Contour.HungerbuhlerWasem")}`TauCeti.Contour.hungerbuhlerWasem_residueTheorem`)
+both reduce an integral to a sum of residues, which then have to be _computed_.
 
-The mechanism is the simple-pole limit rule
-`TauCeti.Contour.residue_eq_of_tendsto_sub_mul`: since `h z₀ = 0`, the difference quotient
-`slope h z₀ z` *is* `h z / (z − z₀)`, so its reciprocal `(z − z₀) / h z` tends to `(h' z₀)⁻¹` by
-the very definition of the derivative (`hasDerivAt_iff_tendsto_slope`). Multiplying by the
-continuous factor `g` gives `(z − z₀) · (g z / h z) → g z₀ / h' z₀`, and that limit is the residue.
-No Laurent expansion of `h` is needed: only the first-order information `h z₀ = 0`, `h' z₀ ≠ 0`.
+The mechanism is the simple-pole limit rule {name}`TauCeti.Contour.residue_eq_of_tendsto_sub_mul`:
+since $`h z_0 = 0`, the difference quotient $`\operatorname{slope}(h, z_0, z)` _is_
+$`h z / (z - z_0)`, so its reciprocal $`(z - z_0) / h z` tends to $`(h' z_0)^{-1}` by the very
+definition of the derivative ({name}`hasDerivAt_iff_tendsto_slope`). Multiplying by the continuous
+factor $`g` gives $`(z - z_0) \cdot (g z / h z) \to g z_0 / h' z_0`, and that limit is the residue.
+No Laurent expansion of $`h` is needed: only the first-order information $`h z_0 = 0`,
+$`h' z_0 \ne 0`.
 
-The companion order computation is recorded alongside, because the Hungerbühler–Wasem hypotheses
-are stated in terms of pole orders: a simple zero of the denominator drops the order by exactly
-one (`meromorphicOrderAt_div_of_zero_deriv_ne_zero`), so `g / h` has an *exactly* simple pole as
-soon as `g z₀ ≠ 0` (`meromorphicOrderAt_div_eq_neg_one`). That is precisely the shape of hypothesis
-that `TauCeti.Contour.hasCauchyPV_half_residue_of_simple_pole` and
-`TauCeti.Contour.hungerbuhlerWasem_residueTheorem_of_simple_poles` consume.
+The companion order computation is recorded alongside, because the Hungerbühler–Wasem hypotheses are
+stated in terms of pole orders: a simple zero of the denominator drops the order by exactly one
+({forward (full := TauCeti.Contour.meromorphicOrderAt_div_of_zero_deriv_ne_zero)}`meromorphicOrderAt_div_of_zero_deriv_ne_zero`),
+so $`g / h` has an _exactly_ simple pole as soon as $`g z_0 \ne 0`
+({forward (full := TauCeti.Contour.meromorphicOrderAt_div_eq_neg_one)}`meromorphicOrderAt_div_eq_neg_one`).
+That is precisely the shape of hypothesis that
+{name (scope := "TauCeti.Analysis.Contour.HungerbuhlerWasem")}`TauCeti.Contour.hasCauchyPV_half_residue_of_simple_pole`
+and
+{name (scope := "TauCeti.Analysis.Contour.HungerbuhlerWasem")}`TauCeti.Contour.hungerbuhlerWasem_residueTheorem_of_simple_poles`
+consume.
 
 ## Main results
 
-* `TauCeti.Contour.residue_div_of_zero_deriv_ne_zero` — `residue (g / h) z₀ = g z₀ / deriv h z₀`
-  at a simple zero `z₀` of `h`.
-* `TauCeti.Contour.residue_inv_of_zero_deriv_ne_zero` — the numerator-free case
-  `residue (fun z => (h z)⁻¹) z₀ = (deriv h z₀)⁻¹`.
-* `TauCeti.Contour.meromorphicOrderAt_div_of_zero_deriv_ne_zero` — a simple zero of the denominator
-  lowers the meromorphic order by one.
-* `TauCeti.Contour.meromorphicOrderAt_div_eq_neg_one` — the pole is *exactly* simple when the
-  numerator does not vanish, the `meromorphicOrderAt … = −1` hypothesis of the simple-pole
-  residue theorems.
-* `TauCeti.Contour.residue_inv_pow_sub_one` — the worked example
-  `residue (fun z => (z ^ n − 1)⁻¹) ζ = ζ / n` at an `n`-th root of unity `ζ`, and
-  `TauCeti.Contour.residue_inv_sq_add_one_I` — `residue (fun z => (z ^ 2 + 1)⁻¹) I = −(I / 2)`, the
-  residue behind the improper integral `∫ dx / (1 + x²)`.
+* {forward}`TauCeti.Contour.residue_div_of_zero_deriv_ne_zero` —
+  $`\operatorname{residue}(g / h, z_0) = g(z_0) / \operatorname{deriv}(h, z_0)` at a simple zero
+  $`z_0` of $`h`.
+* {forward}`TauCeti.Contour.residue_inv_of_zero_deriv_ne_zero` — the numerator-free case
+  $`\operatorname{residue}(z \mapsto h(z)^{-1}, z_0) = \operatorname{deriv}(h, z_0)^{-1}`.
+* {forward}`TauCeti.Contour.meromorphicOrderAt_div_of_zero_deriv_ne_zero` — a simple zero of the
+  denominator lowers the meromorphic order by one.
+* {forward}`TauCeti.Contour.meromorphicOrderAt_div_eq_neg_one` — the pole is _exactly_ simple when
+  the numerator does not vanish, the {name}`meromorphicOrderAt` $`\ldots = -1` hypothesis of the
+  simple-pole residue theorems.
+* {forward}`TauCeti.Contour.residue_inv_pow_sub_one` — the worked example
+  $`\operatorname{residue}(z \mapsto (z^n - 1)^{-1}, \zeta) = \zeta / n` at an $`n`-th root of unity
+  $`\zeta`, and {forward}`TauCeti.Contour.residue_inv_sq_add_one_I` —
+  $`\operatorname{residue}(z \mapsto (z^2 + 1)^{-1}, I) = -(I / 2)`, the residue behind the improper
+  integral $`\int dx / (1 + x^2)`.
 
-These compute the residue against Mathlib's `meromorphicOrderAt` API, in the form the residue
+These compute the residue against Mathlib's {name}`meromorphicOrderAt` API, in the form the residue
 theorems' right-hand sides are evaluated with.
 
 ## Implementation notes
 
-The derivative hypothesis is phrased with Mathlib's `deriv` rather than a bundled `HasDerivAt`
-witness, so that the statement reads as the textbook formula `g z₀ / h'(z₀)`; `AnalyticAt`
-supplies differentiability, so a `HasDerivAt` witness converts with `HasDerivAt.deriv`.
+The derivative hypothesis is phrased with Mathlib's {name}`deriv` rather than a bundled
+{name}`HasDerivAt` witness, so that the statement reads as the textbook formula $`g z_0 / h'(z_0)`;
+{name}`AnalyticAt` supplies differentiability, so a {name}`HasDerivAt` witness converts with
+{name}`HasDerivAt.deriv`.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Ch. 4 (the residue at a simple pole of a quotient).
-* S. Lang, *Complex Analysis* (GTM 103), Ch. VI.
+* L. Ahlfors, _Complex Analysis_, Ch. 4 (the residue at a simple pole of a quotient).
+* S. Lang, _Complex Analysis_ (GTM 103), Ch. VI.
 * N. Hungerbühler, M. Wasem, *Non-integer valued winding numbers and a generalized Residue
   Theorem*, arXiv:1808.00997.
 -/
@@ -81,22 +92,23 @@ namespace TauCeti.Contour
 
 variable {g h : ℂ → ℂ} {z₀ : ℂ}
 
-/-- At a zero of `h` with derivative `c ≠ 0`, the reciprocal difference quotient `(z − z₀) / h z`
-tends to `c⁻¹`. Since `h z₀ = 0`, the quotient `h z / (z − z₀)` is literally `slope h z₀ z`, so
-this is the definition of the derivative (`hasDerivAt_iff_tendsto_slope`) followed by inversion. -/
+/-- At a zero of {lean}`h` with derivative $`c \ne 0`, the reciprocal difference quotient
+$`(z - z_0) / h z` tends to $`c^{-1}`. Since {lean}`h z₀ = 0`, the quotient $`h z / (z - z_0)` is
+literally $`\operatorname{slope}(h, z_0, z)`, so this is the definition of the derivative
+({name}`hasDerivAt_iff_tendsto_slope`) followed by inversion. -/
 private theorem tendsto_sub_div_of_hasDerivAt {c : ℂ} (hd : HasDerivAt h c z₀)
     (hh0 : h z₀ = 0) (hc : c ≠ 0) :
     Tendsto (fun z => (z - z₀) / h z) (𝓝[≠] z₀) (𝓝 c⁻¹) := by
   refine Tendsto.congr' (Eventually.of_forall fun z => ?_) (hd.tendsto_slope.inv₀ hc)
   rw [slope_def_field, hh0, sub_zero, inv_div]
 
-/-- **The residue of a quotient at a simple zero of the denominator.** If `g` and `h` are analytic
-at `z₀` with `h z₀ = 0` and `deriv h z₀ ≠ 0`, then
+/-- *The residue of a quotient at a simple zero of the denominator.* If {lean}`g` and {lean}`h` are
+analytic at {lean}`z₀` with {lean}`h z₀ = 0` and {lean}`deriv h z₀ ≠ 0`, then
 
-`residue (fun z => g z / h z) z₀ = g z₀ / deriv h z₀`.
+{lean}`residue (fun z => g z / h z) z₀ = g z₀ / deriv h z₀`.
 
 This is the textbook computation rule for residues of quotients; it needs only the first-order
-data `h z₀ = 0` and `deriv h z₀ ≠ 0` at the denominator's zero, no Laurent expansion. -/
+data {lean}`h z₀ = 0` and {lean}`deriv h z₀ ≠ 0` at the denominator's zero, no Laurent expansion. -/
 @[simp]
 theorem residue_div_of_zero_deriv_ne_zero (hg : AnalyticAt ℂ g z₀) (hh : AnalyticAt ℂ h z₀)
     (hh0 : h z₀ = 0) (hh' : deriv h z₀ ≠ 0) :
@@ -113,9 +125,9 @@ theorem residue_div_of_zero_deriv_ne_zero (hg : AnalyticAt ℂ g z₀) (hh : Ana
   exact residue_eq_of_tendsto_sub_mul hmero
     (Tendsto.congr' (Eventually.of_forall fun z => by ring) hkey)
 
-/-- **The residue of a reciprocal at a simple zero.** The numerator-free case of
-`TauCeti.Contour.residue_div_of_zero_deriv_ne_zero`: at a zero of `h` with non-vanishing
-derivative, `residue (fun z => (h z)⁻¹) z₀ = (deriv h z₀)⁻¹`. -/
+/-- *The residue of a reciprocal at a simple zero.* The numerator-free case of
+{name}`TauCeti.Contour.residue_div_of_zero_deriv_ne_zero`: at a zero of {lean}`h` with non-vanishing
+derivative, {lean}`residue (fun z => (h z)⁻¹) z₀ = (deriv h z₀)⁻¹`. -/
 @[simp]
 theorem residue_inv_of_zero_deriv_ne_zero (hh : AnalyticAt ℂ h z₀) (hh0 : h z₀ = 0)
     (hh' : deriv h z₀ ≠ 0) :
@@ -123,14 +135,15 @@ theorem residue_inv_of_zero_deriv_ne_zero (hh : AnalyticAt ℂ h z₀) (hh0 : h 
   simpa only [one_div] using
     residue_div_of_zero_deriv_ne_zero (g := fun _ => 1) analyticAt_const hh hh0 hh'
 
-/-- A simple zero of the denominator lowers the meromorphic order by one: if `g` is meromorphic at
-`z₀` and `h` is analytic at `z₀` with `h z₀ = 0` and `deriv h z₀ ≠ 0`, then
+/-- A simple zero of the denominator lowers the meromorphic order by one: if {lean}`g` is
+meromorphic at {lean}`z₀` and {lean}`h` is analytic at {lean}`z₀` with {lean}`h z₀ = 0` and
+{lean}`deriv h z₀ ≠ 0`, then
 
-`meromorphicOrderAt (fun z => g z / h z) z₀ = meromorphicOrderAt g z₀ − 1`.
+{lean}`meromorphicOrderAt (fun z => g z / h z) z₀ = meromorphicOrderAt g z₀ - 1`.
 
-The denominator's analytic order at a zero with non-vanishing derivative is `1`
-(`AnalyticAt.analyticOrderAt_eq_one_of_zero_deriv_ne_zero`), and orders subtract across a quotient
-(`fun_meromorphicOrderAt_div`). -/
+The denominator's analytic order at a zero with non-vanishing derivative is $`1`
+({name}`AnalyticAt.analyticOrderAt_eq_one_of_zero_deriv_ne_zero`), and orders subtract across a
+quotient ({name}`fun_meromorphicOrderAt_div`). -/
 theorem meromorphicOrderAt_div_of_zero_deriv_ne_zero (hg : MeromorphicAt g z₀)
     (hh : AnalyticAt ℂ h z₀) (hh0 : h z₀ = 0) (hh' : deriv h z₀ ≠ 0) :
     meromorphicOrderAt (fun z => g z / h z) z₀ = meromorphicOrderAt g z₀ - 1 := by
@@ -139,13 +152,14 @@ theorem meromorphicOrderAt_div_of_zero_deriv_ne_zero (hg : MeromorphicAt g z₀)
     simp
   rw [fun_meromorphicOrderAt_div hg hh.meromorphicAt, hord]
 
-/-- **A non-vanishing numerator over a simple zero is an exactly simple pole.** If `g` and `h` are
-analytic at `z₀` with `g z₀ ≠ 0`, `h z₀ = 0` and `deriv h z₀ ≠ 0`, then
-`meromorphicOrderAt (fun z => g z / h z) z₀ = −1`. This is the `order = −1` hypothesis consumed by
-the simple-pole residue theorems
-(`TauCeti.Contour.hungerbuhlerWasem_residueTheorem_of_simple_poles`,
-`TauCeti.Contour.hasCauchyPV_half_residue_of_simple_pole`), whose residue is then
-`g z₀ / deriv h z₀` by `TauCeti.Contour.residue_div_of_zero_deriv_ne_zero`. -/
+/-- *A non-vanishing numerator over a simple zero is an exactly simple pole.* If {lean}`g` and
+{lean}`h` are analytic at {lean}`z₀` with {lean}`g z₀ ≠ 0`, {lean}`h z₀ = 0` and
+{lean}`deriv h z₀ ≠ 0`, then {lean}`meromorphicOrderAt (fun z => g z / h z) z₀ = -1`. This is the
+$`\operatorname{order} = -1` hypothesis consumed by the simple-pole residue theorems
+({name (scope := "TauCeti.Analysis.Contour.HungerbuhlerWasem")}`TauCeti.Contour.hungerbuhlerWasem_residueTheorem_of_simple_poles`,
+{name (scope := "TauCeti.Analysis.Contour.HungerbuhlerWasem")}`TauCeti.Contour.hasCauchyPV_half_residue_of_simple_pole`),
+whose residue is then {lean}`g z₀ / deriv h z₀` by
+{name}`TauCeti.Contour.residue_div_of_zero_deriv_ne_zero`. -/
 theorem meromorphicOrderAt_div_eq_neg_one (hg : AnalyticAt ℂ g z₀) (hgne : g z₀ ≠ 0)
     (hh : AnalyticAt ℂ h z₀) (hh0 : h z₀ = 0) (hh' : deriv h z₀ ≠ 0) :
     meromorphicOrderAt (fun z => g z / h z) z₀ = -1 := by
@@ -158,10 +172,11 @@ theorem meromorphicOrderAt_div_eq_neg_one (hg : AnalyticAt ℂ g z₀) (hgne : g
 Two concrete residues that the quotient rule reads off in a few lines, and that the classical
 residue theorem's right-hand side needs in order to produce a number. -/
 
-/-- **The residue of `(z ^ n − 1)⁻¹` at an `n`-th root of unity** is `ζ / n`. The denominator has a
-simple zero at `ζ` with derivative `n · ζ ^ (n − 1) = n · ζ⁻¹`, so the residue is `ζ / n`; summing
-over the `n`-th roots of unity recovers the familiar partial-fraction coefficients of
-`(z ^ n − 1)⁻¹`. For `n = 0` the statement degenerates: both sides are `0`. -/
+/-- *The residue of $`(z^n - 1)^{-1}` at an {lean}`n`-th root of unity* is $`\zeta / n`. The
+denominator has a simple zero at {lean}`ζ` with derivative
+$`n \cdot \zeta^{n - 1} = n \cdot \zeta^{-1}`, so the residue is $`\zeta / n`; summing over the
+{lean}`n`-th roots of unity recovers the familiar partial-fraction coefficients of
+$`(z^n - 1)^{-1}`. For $`n = 0` the statement degenerates: both sides are $`0`. -/
 @[simp]
 theorem residue_inv_pow_sub_one {n : ℕ} {ζ : ℂ} (hζ : ζ ^ n = 1) :
     residue (fun z => (z ^ n - 1)⁻¹) ζ = ζ / n := by
@@ -192,9 +207,9 @@ theorem residue_inv_pow_sub_one {n : ℕ} {ζ : ℂ} (hζ : ζ ^ n = 1) :
     (by rw [hζ, sub_self]) hd0, hda.deriv, mul_inv, inv_inv]
   ring
 
-/-- **The residue of `(z ^ 2 + 1)⁻¹` at `I`** is `−(I / 2)`: the denominator has a simple zero at
-`I` with derivative `2 I`, so the residue is `(2 I)⁻¹ = −(I / 2)`. This is the residue behind the
-classical evaluation of the improper integral `∫ dx / (1 + x ^ 2) = π`. -/
+/-- *The residue of $`(z^2 + 1)^{-1}` at {name}`I`* is $`-(I / 2)`: the denominator has a simple
+zero at {name}`I` with derivative $`2 I`, so the residue is $`(2 I)^{-1} = -(I / 2)`. This is the
+residue behind the classical evaluation of the improper integral $`\int dx / (1 + x^2) = \pi`. -/
 @[simp]
 theorem residue_inv_sq_add_one_I : residue (fun z => (z ^ 2 + 1)⁻¹) I = -(I / 2) := by
   have hda : HasDerivAt (fun z : ℂ => z ^ 2 + 1) (2 * I) I := by

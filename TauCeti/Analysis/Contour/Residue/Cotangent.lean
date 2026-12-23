@@ -10,19 +10,23 @@ public import TauCeti.Analysis.Contour.Residue.Basic
 import TauCeti.Analysis.Contour.Residue.Quotient
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Deriv
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.TwoMulIntMulPi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The residues of `cot (π z)`
+# The residues of $`\operatorname{cot}(\pi(z))`
 
-At every integer `n` the function `z ↦ cot (π z) = cos (π z) / sin (π z)` has a simple pole: the
-sine has a simple zero there, with derivative `π (−1)ⁿ` (`Complex.deriv_sin_pi_mul_intCast`), and
-the cosine is `(−1)ⁿ`. By the residue formula at a simple zero of the denominator
-(`TauCeti.Contour.residue_div_of_zero_deriv_ne_zero`), the residue is `(−1)ⁿ / (π (−1)ⁿ) = 1 / π`.
+At every integer $`n` the function $`z \mapsto \cot(\pi z) = \cos(\pi z) / \sin(\pi z)` has a simple
+pole: the sine has a simple zero there, with derivative $`\pi (-1)^n`
+({name}`Complex.deriv_sin_pi_mul_intCast`), and the cosine is $`(-1)^n`. By the residue formula at a
+simple zero of the denominator ({name}`TauCeti.Contour.residue_div_of_zero_deriv_ne_zero`), the
+residue is $`(-1)^n / (\pi (-1)^n) = 1 / \pi`.
 
 ## Main results
 
-* `TauCeti.Contour.residue_cot_pi_mul_intCast`: the residue of `z ↦ cot (π z)` at an integer is
-  `1 / π`.
+* {forward}`TauCeti.Contour.residue_cot_pi_mul_intCast`: the residue of $`z \mapsto \cot(\pi z)` at
+  an integer is $`1 / \pi`.
 -/
 
 public section
@@ -31,8 +35,8 @@ open scoped Real
 
 namespace TauCeti.Contour
 
-/-- **The residue of `cot (π z)` at an integer** `n` is `1 / π`: the sine has a simple zero at `n`,
-with derivative `π (−1)ⁿ`, and the cosine there is `(−1)ⁿ`. -/
+/-- *The residue of $`\operatorname{cot}(\pi(z))` at an integer* {lean}`n` is $`1 / \pi`: the sine
+has a simple zero at {lean}`n`, with derivative $`\pi (-1)^n`, and the cosine there is $`(-1)^n`. -/
 theorem residue_cot_pi_mul_intCast (n : ℤ) :
     residue (fun z : ℂ ↦ Complex.cot (π * z)) n = 1 / π := by
   have hπ : (π : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 Real.pi_ne_zero

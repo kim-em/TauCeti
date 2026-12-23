@@ -10,42 +10,50 @@ public import Mathlib.Analysis.Convex.Basic
 public import Mathlib.Data.Int.Interval
 public import Mathlib.Topology.MetricSpace.Thickening
 public import TauCeti.Topology.Algebra.Order.Floor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Grid squares around a compact set
 
-For `δ > 0` the plane is tiled by the closed squares of side `δ` whose corners lie on the lattice
-`δ (ℤ + ℤ i)`. Given a set `K ⊆ ℂ`, this file studies the union of the grid squares that meet `K`.
-This is the first step of the classical construction of a cycle around a compact set `K` inside an
-open set `G`: the positively oriented boundaries of these squares, after the cancellation of shared
-edges, form a cycle in `G \ K` winding once around each point of `K`.
+For $`\delta > 0` the plane is tiled by the closed squares of side $`\delta` whose corners lie on
+the lattice $`\delta(\mathbb{Z} + \mathbb{Z} i)`. Given a set $`K \subseteq \mathbb{C}`, this file
+studies the union of the grid squares that meet $`K`. This is the first step of the classical
+construction of a cycle around a compact set $`K` inside an open set $`G`: the positively oriented
+boundaries of these squares, after the cancellation of shared edges, form a cycle in
+$`G \setminus K` winding once around each point of $`K`.
 
 The squares meeting a bounded set are finitely many, and the squares through a point cover a
-neighbourhood of it, so their union is a compact set containing `K` in its interior. Each square
-has diameter `√2 δ`, so the union lies in the closed `√2 δ`-thickening of `K`. In particular, if
-`K` is compact and contained in the open set `G`, the union lies in `G` for all sufficiently small
-`δ > 0`.
+neighbourhood of it, so their union is a compact set containing $`K` in its interior. Each square
+has diameter $`\sqrt{2} \delta`, so the union lies in the closed $`\sqrt{2} \delta`-thickening of
+$`K`. In particular, if $`K` is compact and contained in the open set $`G`, the union lies in $`G`
+for all sufficiently small $`\delta > 0`.
 
 ## Main definitions
 
-* `TauCeti.Contour.gridSquare δ p`: the closed square of side `δ` with lower left corner
-  `δ (p.1 + p.2 i)`.
-* `TauCeti.Contour.gridIndices δ K`: the indices of the grid squares that meet `K`.
-* `TauCeti.Contour.gridCover δ K`: the union of the grid squares that meet `K`.
+* {forward_lean}`TauCeti.Contour.gridSquare δ p`: the closed square of side $`\delta` with lower
+  left corner $`\delta(p_1 + p_2 i)`.
+* {forward_lean}`TauCeti.Contour.gridIndices δ K`: the indices of the grid squares that meet $`K`.
+* {forward_lean}`TauCeti.Contour.gridCover δ K`: the union of the grid squares that meet $`K`.
 
 ## Main results
 
-* `TauCeti.Contour.finite_gridIndices`: a bounded set meets only finitely many grid squares.
-* `TauCeti.Contour.subset_interior_gridCover`: `K` lies in the interior of `gridCover δ K`.
-* `TauCeti.Contour.gridCover_subset_cthickening`: `gridCover δ K` lies in the closed
-  `√2 δ`-thickening of `K`.
-* `IsCompact.eventually_gridCover_subset`: for a compact subset `K` of an open set `G`,
-  `gridCover δ K ⊆ G` for all sufficiently small `δ > 0`.
+* {forward}`TauCeti.Contour.finite_gridIndices`: a bounded set meets only finitely many grid
+  squares.
+* {forward}`TauCeti.Contour.subset_interior_gridCover`: $`K` lies in the interior of
+  {forward_lean (ns := TauCeti.Contour)}`gridCover δ K`.
+* {forward}`TauCeti.Contour.gridCover_subset_cthickening`:
+  {forward_lean (ns := TauCeti.Contour)}`gridCover δ K` lies in the closed
+  $`\sqrt{2} \delta`-thickening of $`K`.
+* {forward}`IsCompact.eventually_gridCover_subset`: for a compact subset $`K` of an open set $`G`,
+  {forward_lean (ns := TauCeti.Contour)}`gridCover δ K ⊆ G` for all sufficiently small
+  $`\delta > 0`.
 
 ## References
 
-* W. Rudin, *Real and Complex Analysis*, third edition, Theorem 13.5.
-* J. B. Conway, *Functions of One Complex Variable I*, second edition, Proposition VIII.1.1.
+* W. Rudin, _Real and Complex Analysis_, third edition, Theorem 13.5.
+* J. B. Conway, _Functions of One Complex Variable I_, second edition, Proposition VIII.1.1.
 -/
 
 public section
@@ -58,8 +66,8 @@ namespace TauCeti.Contour
 
 variable {δ : ℝ} {p : ℤ × ℤ} {z w : ℂ} {K : Set ℂ}
 
-/-- The closed square of side `δ` in the grid with vertices `δ (ℤ + ℤ i)`, whose lower left
-corner is `δ (p.1 + p.2 i)`. -/
+/-- The closed square of side {lean}`δ` in the grid with vertices
+$`\delta(\mathbb{Z} + \mathbb{Z} i)`, whose lower left corner is $`\delta(p_1 + p_2 i)`. -/
 def gridSquare (δ : ℝ) (p : ℤ × ℤ) : Set ℂ :=
   Icc (δ * p.1) (δ * (p.1 + 1)) ×ℂ Icc (δ * p.2) (δ * (p.2 + 1))
 
@@ -79,7 +87,8 @@ theorem convex_gridSquare (δ : ℝ) (p : ℤ × ℤ) : Convex ℝ (gridSquare �
   ((convex_Icc _ _).linear_preimage Complex.reLm).inter
     ((convex_Icc _ _).linear_preimage Complex.imLm)
 
-/-- Two points of the same grid square of side `δ` are at distance at most `√2 δ`. -/
+/-- Two points of the same grid square of side {lean}`δ` are at distance at most $`\sqrt{2} \delta`.
+-/
 theorem dist_le_of_mem_gridSquare (hz : z ∈ gridSquare δ p) (hw : w ∈ gridSquare δ p) :
     dist z w ≤ √2 * δ := by
   rw [mem_gridSquare] at hz hw
@@ -91,13 +100,13 @@ theorem dist_le_of_mem_gridSquare (hz : z ∈ gridSquare δ p) (hw : w ∈ gridS
   rw [Complex.dist_eq_re_im, ← Real.sqrt_sq hδ, ← Real.sqrt_mul zero_le_two]
   exact Real.sqrt_le_sqrt (by linarith)
 
-/-- For `δ > 0`, the grid squares of side `δ` cover the plane. -/
+/-- For $`\delta > 0`, the grid squares of side {lean}`δ` cover the plane. -/
 theorem exists_mem_gridSquare (hδ : 0 < δ) (z : ℂ) : ∃ p, z ∈ gridSquare δ p :=
   ⟨(⌊z.re / δ⌋, ⌊z.im / δ⌋), mem_gridSquare.2 ⟨mem_Icc_mul_floor_div hδ z.re,
     mem_Icc_mul_floor_div hδ z.im⟩⟩
 
-/-- For `δ > 0`, every point near `z` lies in a grid square of side `δ` that contains `z`: the
-grid squares through `z` cover a neighbourhood of `z`. -/
+/-- For $`\delta > 0`, every point near {lean}`z` lies in a grid square of side {lean}`δ` that
+contains {lean}`z`: the grid squares through {lean}`z` cover a neighbourhood of {lean}`z`. -/
 theorem eventually_exists_mem_gridSquare_and_mem (hδ : 0 < δ) (z : ℂ) :
     ∀ᶠ w in 𝓝 z, ∃ p, z ∈ gridSquare δ p ∧ w ∈ gridSquare δ p := by
   filter_upwards [(Complex.continuous_re.tendsto z).eventually
@@ -106,16 +115,16 @@ theorem eventually_exists_mem_gridSquare_and_mem (hδ : 0 < δ) (z : ℂ) :
       (eventually_exists_int_mem_Icc_and_mem hδ z.im)] with w ⟨m, hzm, hwm⟩ ⟨n, hzn, hwn⟩
   exact ⟨(m, n), mem_gridSquare.2 ⟨hzm, hzn⟩, mem_gridSquare.2 ⟨hwm, hwn⟩⟩
 
-/-- The indices of the closed grid squares of side `δ` that meet `K`. -/
+/-- The indices of the closed grid squares of side {lean}`δ` that meet {lean}`K`. -/
 def gridIndices (δ : ℝ) (K : Set ℂ) : Set (ℤ × ℤ) :=
   {p | (gridSquare δ p ∩ K).Nonempty}
 
-/-- An index belongs to `gridIndices δ K` exactly when its grid square meets `K`. -/
+/-- An index belongs to {lean}`gridIndices δ K` exactly when its grid square meets {lean}`K`. -/
 @[simp]
 theorem mem_gridIndices : p ∈ gridIndices δ K ↔ (gridSquare δ p ∩ K).Nonempty :=
   Iff.rfl
 
-/-- For `δ > 0`, a bounded set meets only finitely many grid squares of side `δ`. -/
+/-- For $`\delta > 0`, a bounded set meets only finitely many grid squares of side {lean}`δ`. -/
 theorem finite_gridIndices (hδ : 0 < δ) (hK : Bornology.IsBounded K) :
     (gridIndices δ K).Finite := by
   obtain ⟨R, hR⟩ := hK.subset_closedBall 0
@@ -127,30 +136,32 @@ theorem finite_gridIndices (hδ : 0 < δ) (hK : Bornology.IsBounded K) :
   exact ⟨mem_Icc_ceil_floor_of_mem_Icc hδ hz.1 ((Complex.abs_re_le_norm z).trans hzR),
     mem_Icc_ceil_floor_of_mem_Icc hδ hz.2 ((Complex.abs_im_le_norm z).trans hzR)⟩
 
-/-- The union of the closed grid squares of side `δ` that meet `K`. -/
+/-- The union of the closed grid squares of side {lean}`δ` that meet {lean}`K`. -/
 def gridCover (δ : ℝ) (K : Set ℂ) : Set ℂ :=
   ⋃ p ∈ gridIndices δ K, gridSquare δ p
 
-/-- A point belongs to `gridCover δ K` exactly when it lies in a grid square meeting `K`. -/
+/-- A point belongs to {lean}`gridCover δ K` exactly when it lies in a grid square meeting
+{lean}`K`. -/
 @[simp]
 theorem mem_gridCover : z ∈ gridCover δ K ↔ ∃ p ∈ gridIndices δ K, z ∈ gridSquare δ p := by
   simp only [gridCover, mem_iUnion, exists_prop]
 
-/-- For `δ > 0`, the union of the grid squares of side `δ` meeting a bounded set is compact. -/
+/-- For $`\delta > 0`, the union of the grid squares of side {lean}`δ` meeting a bounded set is
+compact. -/
 theorem isCompact_gridCover (hδ : 0 < δ) (hK : Bornology.IsBounded K) :
     IsCompact (gridCover δ K) :=
   (finite_gridIndices hδ hK).isCompact_biUnion fun p _ ↦ isCompact_gridSquare δ p
 
-/-- For `δ > 0`, the set `K` lies in the interior of the union of the grid squares of side `δ`
-that meet it. -/
+/-- For $`\delta > 0`, the set {lean}`K` lies in the interior of the union of the grid squares of
+side {lean}`δ` that meet it. -/
 theorem subset_interior_gridCover (hδ : 0 < δ) : K ⊆ interior (gridCover δ K) := by
   intro z hz
   rw [mem_interior_iff_mem_nhds]
   filter_upwards [eventually_exists_mem_gridSquare_and_mem hδ z] with w ⟨p, hzp, hwp⟩
   exact mem_gridCover.2 ⟨p, ⟨z, hzp, hz⟩, hwp⟩
 
-/-- The union of the grid squares of side `δ` that meet `K` lies in the closed
-`√2 δ`-thickening of `K`. -/
+/-- The union of the grid squares of side {lean}`δ` that meet {lean}`K` lies in the closed
+$`\sqrt{2} \delta`-thickening of {lean}`K`. -/
 theorem gridCover_subset_cthickening : gridCover δ K ⊆ cthickening (√2 * δ) K := by
   intro w hw
   obtain ⟨p, ⟨z, hzp, hzK⟩, hwp⟩ := mem_gridCover.1 hw
@@ -159,8 +170,9 @@ theorem gridCover_subset_cthickening : gridCover δ K ⊆ cthickening (√2 * δ
 end TauCeti.Contour
 
 open TauCeti.Contour in
-/-- If `K` is a compact subset of an open set `G`, then for all sufficiently small `δ > 0` the
-union of the grid squares of side `δ` that meet `K` lies in `G`. -/
+/-- If {lean}`K` is a compact subset of an open set {lean}`G`, then for all sufficiently small
+$`\delta > 0` the union of the grid squares of side $`\delta` that meet {lean}`K` lies in {lean}`G`.
+-/
 theorem IsCompact.eventually_gridCover_subset {K G : Set ℂ} (hK : IsCompact K) (hG : IsOpen G)
     (hKG : K ⊆ G) : ∀ᶠ δ in 𝓝[>] 0, gridCover δ K ⊆ G := by
   obtain ⟨ε, hε, hεG⟩ := hK.exists_cthickening_subset_open hG hKG

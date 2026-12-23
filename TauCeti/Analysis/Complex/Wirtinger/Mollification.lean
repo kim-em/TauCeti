@@ -10,17 +10,19 @@ public import TauCeti.Analysis.Distribution.TestFunction.LineDeriv
 public import Mathlib.Analysis.Calculus.ContDiff.Convolution
 import TauCeti.Analysis.Distribution.TestFunction.Translation
 
+set_option doc.verso true
+
 /-!
 # Mollifying a distributional Cauchy–Riemann equation
 
-If the normalized equation `barpartial u = f` holds against real compactly supported test
-functions, convolution with a smooth real kernel satisfies the classical equation wherever
-the translated kernel support remains in the domain. The assumption is the raw integral
-identity; no complete weak derivative of `u` is required.
+If the normalized equation $`\operatorname{barpartial}(u) = f` holds against real compactly
+supported test functions, convolution with a smooth real kernel satisfies the classical equation
+wherever the translated kernel support remains in the domain. The assumption is the raw integral
+identity; no complete weak derivative of $`u` is required.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, second edition, §5.3.1.
+* L. C. Evans, _Partial Differential Equations_, second edition, §5.3.1.
 -/
 
 public section
@@ -33,8 +35,8 @@ open scoped ContDiff Convolution Distributions
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
   {Ω : Opens ℂ} {u f : ℂ → F}
 
-/-- Mollification turns the distributional equation `barpartial u = f` into its classical
-counterpart at every point whose translated kernel support lies in the domain. -/
+/-- Mollification turns the distributional equation $`\operatorname{barpartial}(u) = f` into its
+classical counterpart at every point whose translated kernel support lies in the domain. -/
 theorem conjWirtingerDeriv_convolution_right_of_integral_eq
     (hu : LocallyIntegrable u)
     (h : ∀ φ : 𝓓(Ω, ℝ),

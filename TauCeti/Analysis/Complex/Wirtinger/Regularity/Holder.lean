@@ -15,49 +15,55 @@ import TauCeti.Analysis.Holder.Jet.Bounds
 import TauCeti.Analysis.Holder.Localization
 import TauCeti.MeasureTheory.Function.Gluing
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Interior Hölder regularity for the distributional `\bar∂` equation
+# Interior Hölder regularity for the distributional $`\bar\partial` equation
 
-Let `F` be a finite-dimensional complex normed space, `Ω ⊆ ℂ` open, `k : ℕ` and `0 < α < 1`.
-If `u : ℂ → F` solves `\bar∂u = g` in the sense of distributions on `Ω`
-(`TauCeti.HasWeakConjWirtingerDerivOn`), and `g` is `Cᵏ` on `Ω` with `k`-th derivative
-`α`-Hölder on every compact subset of `Ω`, then `u` agrees almost everywhere on `Ω` with a map
-`v` that is `C^{k+1}` on `Ω`, solves `\bar∂v = g` pointwise on `Ω`, and whose `(k + 1)`-th
-derivative is `α`-Hölder on every compact subset of `Ω`
-(`TauCeti.HasWeakConjWirtingerDerivOn.exists_contDiffOn_ae_eq_of_holderOnWith`). A continuous
-solution is itself such a map (`TauCeti.HasWeakConjWirtingerDerivOn.contDiffOn_of_holderOnWith`).
-This is the interior Schauder estimate for `\bar∂` in qualitative form: the equation gains one
-Hölder derivative, `g ∈ C^{k,α}_loc` gives `u ∈ C^{k+1,α}_loc`. The case `k = 0`, with the
-hypothesis and conclusion stated for `g` and `Du` directly, is
-`TauCeti.HasWeakConjWirtingerDerivOn.contDiffOn_one_of_holderOnWith`: a continuous weak solution
-with locally Hölder right-hand side is a classical `C¹` solution with locally Hölder derivative.
-This is the regularity that upgrades distributional solutions with Hölder coefficients, such as
-limits of solutions obtained by compactness, to classical ones.
+Let $`F` be a finite-dimensional complex normed space, $`\Omega \subseteq \mathbb{C}` open,
+$`k : \mathbb{N}` and $`0 < \alpha < 1`. If $`u : \mathbb{C} \to F` solves $`\bar\partial u = g` in
+the sense of distributions on $`\Omega` ({name}`TauCeti.HasWeakConjWirtingerDerivOn`), and $`g` is
+$`C^k` on $`\Omega` with $`k`-th derivative $`\alpha`-Hölder on every compact subset of $`\Omega`,
+then $`u` agrees almost everywhere on $`\Omega` with a map $`v` that is $`C^{k+1}` on $`\Omega`,
+solves $`\bar\partial v = g` pointwise on $`\Omega`, and whose $`(k + 1)`-th derivative is
+$`\alpha`-Hölder on every compact subset of $`\Omega`
+({forward}`TauCeti.HasWeakConjWirtingerDerivOn.exists_contDiffOn_ae_eq_of_holderOnWith`). A
+continuous solution is itself such a map
+({forward}`TauCeti.HasWeakConjWirtingerDerivOn.contDiffOn_of_holderOnWith`). This is the interior
+Schauder estimate for $`\bar\partial` in qualitative form: the equation gains one Hölder derivative,
+$`g \in C^{k,\alpha}_{\mathrm{loc}}` gives $`u \in C^{k+1,\alpha}_{\mathrm{loc}}`. The case
+$`k = 0`, with the hypothesis and conclusion stated for $`g` and $`Du` directly, is
+{forward}`TauCeti.HasWeakConjWirtingerDerivOn.contDiffOn_one_of_holderOnWith`: a continuous weak
+solution with locally Hölder right-hand side is a classical $`C^1` solution with locally Hölder
+derivative. This is the regularity that upgrades distributional solutions with Hölder coefficients,
+such as limits of solutions obtained by compactness, to classical ones.
 
-Near each point the data are cut off to compactly supported `C^{k,α}` data `f` with `f = g` on a
-smaller disc. The Cauchy transform of `f` is `C^{k+1,α}` near the point
-(`TauCeti.exists_contDiffOn_holderOnWith_iteratedFDeriv_cauchyTransform`) and solves
-`\bar∂ (T f) = f` distributionally (`TauCeti.hasWeakConjWirtingerDerivOn_cauchyTransform`), so
-`u - T f` is a distributional solution of `\bar∂ = 0` on the smaller disc, holomorphic up to a
-null set by Weyl's lemma (`TauCeti.HasWeakConjWirtingerDerivOn.exists_differentiableOn_ae_eq`).
-The local representatives are continuous and agree almost everywhere on overlaps, hence agree, and
-glue to one representative on `Ω`.
+Near each point the data are cut off to compactly supported $`C^{k,\alpha}` data $`f` with $`f = g`
+on a smaller disc. The Cauchy transform of $`f` is $`C^{k+1,\alpha}` near the point
+({name}`TauCeti.exists_contDiffOn_holderOnWith_iteratedFDeriv_cauchyTransform`) and solves
+$`\bar\partial (T f) = f` distributionally
+({name}`TauCeti.hasWeakConjWirtingerDerivOn_cauchyTransform`), so $`u - T f` is a distributional
+solution of $`\bar\partial = 0` on the smaller disc, holomorphic up to a null set by Weyl's lemma
+({name}`TauCeti.HasWeakConjWirtingerDerivOn.exists_differentiableOn_ae_eq`). The local
+representatives are continuous and agree almost everywhere on overlaps, hence agree, and glue to one
+representative on $`\Omega`.
 
 ## Main results
 
-* `TauCeti.HasWeakConjWirtingerDerivOn.exists_contDiffOn_ae_eq_of_holderOnWith`: a distributional
-  solution with `C^{k,α}_loc` right-hand side has a `C^{k+1,α}_loc` representative solving the
-  equation classically.
-* `TauCeti.HasWeakConjWirtingerDerivOn.contDiffOn_of_holderOnWith`: the same for a continuous
-  solution itself.
-* `TauCeti.HasWeakConjWirtingerDerivOn.contDiffOn_one_of_holderOnWith`: the case `k = 0`.
+* {forward}`TauCeti.HasWeakConjWirtingerDerivOn.exists_contDiffOn_ae_eq_of_holderOnWith`: a
+  distributional solution with $`C^{k,\alpha}_{\mathrm{loc}}` right-hand side has a
+  $`C^{k+1,\alpha}_{\mathrm{loc}}` representative solving the equation classically.
+* {forward}`TauCeti.HasWeakConjWirtingerDerivOn.contDiffOn_of_holderOnWith`: the same for a
+  continuous solution itself.
+* {forward}`TauCeti.HasWeakConjWirtingerDerivOn.contDiffOn_one_of_holderOnWith`: the case $`k = 0`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Appendix B.
-* D. Gilbarg and N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Appendix B.
+* D. Gilbarg and N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Lemma 4.4 and Theorem 4.6 (interior Hölder estimates for the Newtonian potential and for
   Poisson's equation).
 -/
@@ -72,10 +78,10 @@ namespace TauCeti
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
   {Ω : Opens ℂ} {u g : ℂ → F} {k : ℕ} {α : ℝ≥0}
 
-/-- **Local regularity.** Near each point of `Ω`, a distributional solution of `\bar∂u = g` with
-`g ∈ C^{k,α}_loc(Ω)` agrees almost everywhere with a map that is `C^{k+1}` with `α`-Hölder
-`(k + 1)`-th derivative on a ball about the point: the Cauchy transform of a cutoff of `g` plus a
-holomorphic map. -/
+/-- *Local regularity.* Near each point of {lean}`Ω`, a distributional solution of
+$`\bar\partial u = g` with $`g \in C^{k,\alpha}_{\mathrm{loc}}(\Omega)` agrees almost everywhere
+with a map that is $`C^{k+1}` with {lean}`α`-Hölder $`(k + 1)`-th derivative on a ball about the
+point: the Cauchy transform of a cutoff of {lean}`g` plus a holomorphic map. -/
 private theorem exists_ball_contDiffOn_ae_eq (hα : 0 < α) (hα1 : α < 1)
     (h : HasWeakConjWirtingerDerivOn volume Ω u g) (hg : ContDiffOn ℝ k g Ω)
     (hgH : ∀ K ⊆ (Ω : Set ℂ), IsCompact K → ∃ C, HolderOnWith C α (iteratedFDeriv ℝ k g) K)
@@ -133,11 +139,12 @@ private theorem exists_ball_contDiffOn_ae_eq (hα : 0 < α) (hα1 : α < 1)
       ((hw'.of_le (by exact_mod_cast Nat.le_succ _)).contDiffAt
         (isOpen_ball.mem_nhds (hsub hx)))).symm
 
-/-- **Interior Hölder regularity for `\bar∂`.** For `0 < α < 1`, a distributional solution of
-`\bar∂u = g` on `Ω`, with `g` of class `Cᵏ` on `Ω` and `k`-th derivative `α`-Hölder on every
-compact subset of `Ω`, agrees almost everywhere on `Ω` with a map `v` of class `C^{k+1}` on `Ω`
-that solves `\bar∂v = g` at every point of `Ω` and whose `(k + 1)`-th derivative is `α`-Hölder on
-every compact subset of `Ω`. -/
+/-- *Interior Hölder regularity for $`\bar\partial`.* For $`0 < \alpha < 1`, a distributional
+solution of $`\bar\partial u = g` on {lean}`Ω`, with {lean}`g` of class $`C^k` on {lean}`Ω` and
+{lean}`k`-th derivative {lean}`α`-Hölder on every compact subset of {lean}`Ω`, agrees almost
+everywhere on {lean}`Ω` with a map $`v` of class $`C^{k+1}` on {lean}`Ω` that solves
+$`\bar\partial v = g` at every point of {lean}`Ω` and whose $`(k + 1)`-th derivative is
+{lean}`α`-Hölder on every compact subset of {lean}`Ω`. -/
 theorem HasWeakConjWirtingerDerivOn.exists_contDiffOn_ae_eq_of_holderOnWith (hα : 0 < α)
     (hα1 : α < 1) (h : HasWeakConjWirtingerDerivOn volume Ω u g) (hg : ContDiffOn ℝ k g Ω)
     (hgH : ∀ K ⊆ (Ω : Set ℂ), IsCompact K → ∃ C, HolderOnWith C α (iteratedFDeriv ℝ k g) K) :
@@ -172,11 +179,12 @@ theorem HasWeakConjWirtingerDerivOn.exists_contDiffOn_ae_eq_of_holderOnWith (hα
           (k + 1)).eq_of_nhds.symm
     exact ⟨L, hL.mono (self_subset_thickening hδ K)⟩
 
-/-- **Interior Hölder regularity for continuous solutions of `\bar∂`.** For `0 < α < 1`, a
-continuous distributional solution of `\bar∂u = g` on `Ω`, with `g` of class `Cᵏ` on `Ω` and
-`k`-th derivative `α`-Hölder on every compact subset of `Ω`, is of class `C^{k+1}` on `Ω`, solves
-`\bar∂u = g` at every point of `Ω`, and its `(k + 1)`-th derivative is `α`-Hölder on every compact
-subset of `Ω`. -/
+/-- *Interior Hölder regularity for continuous solutions of $`\bar\partial`.* For $`0 < \alpha < 1`,
+a continuous distributional solution of $`\bar\partial u = g` on {lean}`Ω`, with {lean}`g` of class
+$`C^k` on {lean}`Ω` and {lean}`k`-th derivative {lean}`α`-Hölder on every compact subset of
+{lean}`Ω`, is of class $`C^{k+1}` on {lean}`Ω`, solves $`\bar\partial u = g` at every point of
+{lean}`Ω`, and its $`(k + 1)`-th derivative is {lean}`α`-Hölder on every compact subset of
+{lean}`Ω`. -/
 theorem HasWeakConjWirtingerDerivOn.contDiffOn_of_holderOnWith (hα : 0 < α) (hα1 : α < 1)
     (h : HasWeakConjWirtingerDerivOn volume Ω u g) (hu : ContinuousOn u Ω)
     (hg : ContDiffOn ℝ k g Ω)
@@ -193,10 +201,11 @@ theorem HasWeakConjWirtingerDerivOn.contDiffOn_of_holderOnWith (hα : 0 < α) (h
   · obtain ⟨C, hC⟩ := hH K hKΩ hK
     exact ⟨C, hC.congr fun x hx ↦ ((hn x (hKΩ hx)).iteratedFDeriv ℝ (k + 1)).eq_of_nhds.symm⟩
 
-/-- **Hölder data give classical solutions of `\bar∂`.** For `0 < α < 1`, a continuous
-distributional solution of `\bar∂u = g` on `Ω`, with `g` `α`-Hölder on every compact subset of
-`Ω`, is of class `C¹` on `Ω`, solves `\bar∂u = g` at every point of `Ω`, and its derivative is
-`α`-Hölder on every compact subset of `Ω`. -/
+/-- *Hölder data give classical solutions of $`\bar\partial`.* For $`0 < \alpha < 1`, a continuous
+distributional solution of $`\bar\partial u = g` on {lean}`Ω`, with {lean}`g` {lean}`α`-Hölder on
+every compact subset of {lean}`Ω`, is of class $`C^1` on {lean}`Ω`, solves $`\bar\partial u = g` at
+every point of {lean}`Ω`, and its derivative is {lean}`α`-Hölder on every compact subset of
+{lean}`Ω`. -/
 theorem HasWeakConjWirtingerDerivOn.contDiffOn_one_of_holderOnWith (hα : 0 < α) (hα1 : α < 1)
     (h : HasWeakConjWirtingerDerivOn volume Ω u g) (hu : ContinuousOn u Ω)
     (hgH : ∀ K ⊆ (Ω : Set ℂ), IsCompact K → ∃ C, HolderOnWith C α g K) :

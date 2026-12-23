@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.Normed.Module.Convex
 public import TauCeti.Analysis.Convex.HarnackChain
 
+set_option doc.verso true
+
 /-!
 # Harnack chains inside a ball
 
@@ -23,7 +25,7 @@ open Metric Set
 namespace Metric
 
 /-- Local comparisons on balls with a fixed safety margin give one comparison on the
-concentric ball of radius `θ * R`. The chain length is independent of the function, the
+concentric ball of radius $`\theta \cdot R`. The chain length is independent of the function, the
 radius, the error term and the normed space. -/
 theorem exists_le_pow_mul_add_mul_of_mem_ball (L : ℝ) {θ : ℝ} (hθ : θ < 1) :
     ∃ N : ℕ, ∀ {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E],

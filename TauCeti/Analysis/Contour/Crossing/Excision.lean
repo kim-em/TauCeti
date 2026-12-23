@@ -10,76 +10,96 @@ public import TauCeti.Analysis.Calculus.ContDiff.PiecewiseC1On
 public import TauCeti.Analysis.Contour.Winding.Number.Basic
 import TauCeti.Analysis.Contour.Winding.Number.Circle.Basic
 import TauCeti.Analysis.Contour.Winding.Number.Reparam
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Excising a crossing window and capping it with a circular arc
 
-Hungerbühler–Wasem Proposition 2.2 decomposes a closed piecewise-`C¹` immersion `Λ` that meets a
-point `s` finitely often as `Λ = \tilde{\Lambda} + Γ₁ + ⋯ + Γₙ`, where `\tilde{\Lambda}` avoids `s`
-and each `Γ_ℓ` is a local loop at a crossing, and concludes
-`n_s(Λ) = n_s(\tilde{\Lambda}) + ∑_ℓ α_ℓ / 2π`. The identity *modulo an integer* is
-`TauCeti.Contour.IsPwC1ImmersionOn.exists_int_windingNumber_eq_add_sum_crossingAngle`, whose
-integer is produced abstractly because the surgered curve `\tilde{\Lambda}` is never built. This
-file builds it.
+Hungerbühler–Wasem Proposition 2.2 decomposes a closed piecewise-$`C^1` immersion $`\Lambda` that
+meets a point $`s` finitely often as $`\Lambda = \tilde{\Lambda} + \Gamma_1 + \cdots + \Gamma_n`,
+where $`\tilde{\Lambda}` avoids $`s` and each $`\Gamma_{\mathcal{l}}` is a local loop at a crossing,
+and concludes $`n_s(\Lambda) = n_s(\tilde{\Lambda}) + \sum_\ell \alpha_\ell / 2\pi`. The identity
+_modulo an integer_ is
+{name (scope := "TauCeti.Analysis.Contour.Winding.CrossingAngleSum")}`TauCeti.Contour.IsPwC1ImmersionOn.exists_int_windingNumber_eq_add_sum_crossingAngle`,
+whose integer is produced abstractly because the surgered curve $`\tilde{\Lambda}` is never built.
+This file builds it.
 
-The surgery is the obvious one. A parameter window `[l, u]` containing the crossing is chosen so
-that the curve sits on the circle `|z - s| = |r|` at both ends, `γ l = circleMap s r θ` and
-`γ u = circleMap s r θ'`. The window is then deleted and replaced by the arc of that circle running
-from angle `θ` to angle `θ'` (`TauCeti.Contour.circleCap`), giving `exciseCrossing γ s r l u θ θ'`,
-a curve that agrees with `γ` outside the window. Each further property it has comes with its own
-hypotheses:
+The surgery is the obvious one. A parameter window $`[l, u]` containing the crossing is chosen so
+that the curve sits on the circle $`|z - s| = |r|` at both ends,
+$`\gamma(l) = \operatorname{circleMap}(s, r, \theta)` and
+$`\gamma(u) = \operatorname{circleMap}(s, r, \theta')`. The window is then deleted and replaced by
+the arc of that circle running from angle $`\theta` to angle $`\theta'`
+({forward}`TauCeti.Contour.circleCap`), giving
+{forward_lean (ns := TauCeti.Contour)}`exciseCrossing γ s r l u θ θ'`, a curve that agrees with
+$`\gamma` outside the window. Each further property it has comes with its own hypotheses:
 
-* it is again piecewise `C¹` on `[a, b]` (`IsPiecewiseC1On.exciseCrossing`) provided `γ` is and the
-  window is nondegenerate, `l < u`, wherever it sits relative to `[a, b]`, the two endpoint
-  conditions being what glues the cap to `γ`;
-* it is again closed (`exciseCrossing_closed`) provided `γ a = γ b` and the window misses the two
-  endpoints, `a < l` and `u < b`;
-* and — this is the point — it **avoids `s`** (`exciseCrossing_ne_center`) provided the signed
-  radial scale is nonzero, `r ≠ 0`, and `γ` itself meets `s` only strictly inside the window.
+* it is again piecewise $`C^1` on $`[a, b]`
+  ({forward (full := TauCeti.IsPiecewiseC1On.exciseCrossing)}`IsPiecewiseC1On.exciseCrossing`)
+  provided $`\gamma` is and the window is nondegenerate, $`l < u`, wherever it sits relative to
+  $`[a, b]`, the two endpoint conditions being what glues the cap to $`\gamma`;
+* it is again closed
+  ({forward (full := TauCeti.Contour.exciseCrossing_closed)}`exciseCrossing_closed`) provided
+  $`\gamma a = \gamma b` and the window misses the two endpoints, $`a < l` and $`u < b`;
+* and — this is the point — it *avoids $`s`*
+  ({forward (full := TauCeti.Contour.exciseCrossing_ne_center)}`exciseCrossing_ne_center`) provided
+  the signed radial scale is nonzero, $`r \ne 0`, and $`\gamma` itself meets $`s` only strictly
+  inside the window.
 
-Under all of these together its winding number about `s` is an integer.
+Under all of these together its winding number about $`s` is an integer.
 
-`Crossing.Decomposition` builds on this surgery to prove the exact finite-window winding-number
-accounting identity and its one-window specialization.
+The module TauCeti.Analysis.Contour.Crossing.Decomposition builds on this surgery to prove the exact
+finite-window winding-number accounting identity and its one-window specialization.
 
 What remains of HW Proposition 2.2 is the identification of the local contribution with the crossing
-angle `α_ℓ / 2π` for a general immersion. It is congruent to `α_ℓ / 2π` modulo `1` — that is exactly
-the content of the modulo-an-integer theorem cited above — and the outstanding step is the estimate
-that pins the representative, namely that the local loop over a small enough window winds less than
-once.
+angle $`\alpha_{\mathcal{l}} / 2\pi` for a general immersion. It is congruent to
+$`\alpha_{\mathcal{l}} / 2\pi` modulo $`1` — that is exactly the content of the modulo-an-integer
+theorem cited above — and the outstanding step is the estimate that pins the representative, namely
+that the local loop over a small enough window winds less than once.
 
 ## Main definitions
 
-* `TauCeti.Contour.circleCap` — for a nondegenerate window `l ≠ u`, the arc with signed radial scale
-  `r` about `s` sweeping from angle `θ` to angle `θ'`, parametrised affinely over `[l, u]`; when
-  `l = u` the affine change of parameter degenerates and the arc is constantly `circleMap s r θ`.
-* `TauCeti.Contour.exciseCrossing` — the curve `γ` with the window `[l, u]` replaced by that cap.
+* {forward}`TauCeti.Contour.circleCap` — for a nondegenerate window $`l \ne u`, the arc with signed
+  radial scale $`r` about $`s` sweeping from angle $`\theta` to angle $`\theta'`, parametrised
+  affinely over $`[l, u]`; when $`l = u` the affine change of parameter degenerates and the arc is
+  constantly {forward_lean}`circleMap s r θ`.
+* {forward}`TauCeti.Contour.exciseCrossing` — the curve $`\gamma` with the window $`[l, u]` replaced
+  by that cap.
 
 ## Main results
 
-* `TauCeti.Contour.windingNumber_circleCap` — the cap has winding number `(θ' - θ) / 2π` about `s`.
-* `TauCeti.IsPiecewiseC1On.exciseCrossing` — the excised curve is piecewise `C¹`,
-  `TauCeti.Contour.exciseCrossing_closed` — it is closed if `γ` is, and
-  `TauCeti.Contour.exciseCrossing_ne_center` — it avoids `s`.
+* {forward}`TauCeti.Contour.windingNumber_circleCap` — the cap has winding number
+  $`(\theta' - \theta) / 2\pi` about $`s`.
+* {forward}`TauCeti.IsPiecewiseC1On.exciseCrossing` — the excised curve is piecewise $`C^1`,
+  {forward}`TauCeti.Contour.exciseCrossing_closed` — it is closed if $`\gamma` is, and
+  {forward}`TauCeti.Contour.exciseCrossing_ne_center` — it avoids $`s`.
 
 ## Provenance
 
-Independently reconstructed; no formalization is vendored. The AINTLIB `LeanModularForms`
-development ([github.com/CBirkbeck/AINTLIB](https://github.com/CBirkbeck/AINTLIB), Apache-2.0) is
-the existing source for this area. Its file covering crossings,
-`LeanModularForms/ForMathlib/HungerbuhlerWasem/Crossing.lean`, was consulted and carries no
-excise-and-cap construction: at revision `340875a` it is the per-pole principal-value composition
-(`HasCauchyPV.add`, `HasCauchyPV.finset_sum`, `cpv_polarPart_at_pole_under_conditions`) together
-with the crossing angle-compatibility lemmas, and the surgered curve `\tilde{Λ}` is never built
-there either. The one place AINTLIB names this excision, `ForMathlib/ExitTime.lean`, constructs only
-the exit-time parameters bounding the window (`firstExitTimeLeft`, `firstExitTimeRight`), not the
-spliced curve. So the definitions and proofs below are new, assembled from Tau Ceti's existing
-winding-number API for reparametrisation and circles.
+Independently reconstructed; no formalization is vendored. The AINTLIB LeanModularForms development
+([github.com/CBirkbeck/AINTLIB](https://github.com/CBirkbeck/AINTLIB), Apache-2.0) is the existing
+source for this area. Its file covering crossings,
+[LeanModularForms/ForMathlib/HungerbuhlerWasem/Crossing.lean][Crossing], was consulted and carries
+no excise-and-cap construction: at revision [340875a][AINTLIB-340875a] it is the per-pole
+principal-value composition
+({name (scope := "TauCeti.Analysis.Contour.Cauchy.PrincipalValue.On")}`TauCeti.Contour.HasCauchyPV.add`,
+{name (scope := "TauCeti.Analysis.Contour.Cauchy.PrincipalValue.On")}`TauCeti.Contour.HasCauchyPV.finset_sum`,
+the source's lemma on the principal value of the polar part at a pole) together with the crossing
+angle-compatibility lemmas, and the surgered curve $`\tilde{\Lambda}` is never built there either.
+The one place AINTLIB names this excision, [ForMathlib/ExitTime.lean][ExitTime], constructs only the
+exit-time parameters bounding the window (the source's left first-exit time, the source's right
+first-exit time), not the spliced curve. So the definitions and proofs below are new, assembled from
+Tau Ceti's existing winding-number API for reparametrisation and circles.
 
 ## References
 
 * N. Hungerbühler, M. Wasem, *Non-integer valued winding numbers and a generalized Residue
   Theorem*, arXiv:1808.00997 — Proposition 2.2.
+
+[Crossing]: https://github.com/CBirkbeck/AINTLIB/blob/340875adfb298c189bc2c86e514981c264d7bbbd/projects/LeanModularForms/LeanModularForms/ForMathlib/HungerbuhlerWasem/Crossing.lean
+[AINTLIB-340875a]: https://github.com/CBirkbeck/AINTLIB/tree/340875adfb298c189bc2c86e514981c264d7bbbd
+[ExitTime]: https://github.com/CBirkbeck/AINTLIB/blob/340875adfb298c189bc2c86e514981c264d7bbbd/projects/LeanModularForms/LeanModularForms/ForMathlib/ExitTime.lean
 -/
 
 public section
@@ -94,30 +114,32 @@ variable {γ : ℝ → ℂ} {s : ℂ} {a b l u r θ θ' t : ℝ}
 
 /-! ### The circular cap -/
 
-/-- **The circular cap** with signed radial scale `r` about `s`: the arc of the circle
-`|z - s| = |r|` parametrised affinely over the window `[l, u]`, running from angle `θ` at `l`
-(`circleCap_left`) to angle `θ'` at `u` (`circleCap_right`) whenever the window is nondegenerate,
-`l ≠ u`. For `l = u` the affine
-change of parameter divides by zero, so the cap is constantly `circleMap s r θ` and does not reach
-angle `θ'`; every result below that needs the far endpoint assumes `l < u` or `l ≠ u`.
+/-- *The circular cap* with signed radial scale {lean}`r` about {lean}`s`: the arc of the circle
+$`|z - s| = |r|` parametrised affinely over the window $`[l, u]`, running from angle {lean}`θ` at
+{lean}`l` ({forward}`circleCap_left`) to angle {lean}`θ'` at {lean}`u` ({forward}`circleCap_right`)
+whenever the window is nondegenerate, $`l \ne u`. For $`l = u` the affine change of parameter
+divides by zero, so the cap is constantly {lean}`circleMap s r θ` and does not reach angle
+{lean}`θ'`; every result below that needs the far endpoint assumes $`l < u` or $`l \ne u`.
 
-It is written as `circleMap s r` precomposed with an affine change of parameter, which is the shape
-the reparametrisation and principal-value lemmas for circular arcs consume. -/
+It is written as {lean}`circleMap s r` precomposed with an affine change of parameter, which is the
+shape the reparametrisation and principal-value lemmas for circular arcs consume. -/
 def circleCap (s : ℂ) (r l u θ θ' : ℝ) : ℝ → ℂ :=
   circleMap s r ∘ fun t => (θ' - θ) / (u - l) * t + (θ - (θ' - θ) / (u - l) * l)
 
-/-- **Characteristic value lemma** for the circular cap: at parameter `t` it is the point of the
-circle at angle `θ` advanced by the fraction `(t - l) / (u - l)` of the sweep `θ' - θ`.
+/-- *Characteristic value lemma* for the circular cap: at parameter {lean}`t` it is the point of the
+circle at angle {lean}`θ` advanced by the fraction $`(t - l) / (u - l)` of the sweep
+$`\theta' - \theta`.
 
-Deliberately not `@[simp]`: it rewrites the left-hand sides of the endpoint lemmas `circleCap_left`
-and `circleCap_right`, which are the simp-normal forms this file's consumers actually meet. -/
+Deliberately not {attr}`@[simp]`: it rewrites the left-hand sides of the endpoint lemmas
+{forward}`circleCap_left` and {forward}`circleCap_right`, which are the simp-normal forms this
+file's consumers actually meet. -/
 theorem circleCap_apply (s : ℂ) (r l u θ θ' t : ℝ) :
     circleCap s r l u θ θ' t = circleMap s r (θ + (θ' - θ) / (u - l) * (t - l)) := by
   simp only [circleCap, Function.comp_apply]
   congr 1
   ring
 
-/-- The cap starts at the point of angle `θ`. -/
+/-- The cap starts at the point of angle {lean}`θ`. -/
 @[simp]
 theorem circleCap_left (s : ℂ) (r l u θ θ' : ℝ) :
     circleCap s r l u θ θ' l = circleMap s r θ := by
@@ -125,7 +147,7 @@ theorem circleCap_left (s : ℂ) (r l u θ θ' : ℝ) :
   congr 1
   ring
 
-/-- The cap ends at the point of angle `θ'`, the window being nondegenerate. -/
+/-- The cap ends at the point of angle {lean}`θ'`, the window being nondegenerate. -/
 @[simp]
 theorem circleCap_right (s : ℂ) (r : ℝ) (hlu : l ≠ u) (θ θ' : ℝ) :
     circleCap s r l u θ θ' u = circleMap s r θ' := by
@@ -135,7 +157,7 @@ theorem circleCap_right (s : ℂ) (r : ℝ) (hlu : l ≠ u) (θ θ' : ℝ) :
   field_simp
   ring
 
-/-- The cap is `C¹` (indeed smooth): the circle map is, and the change of parameter is affine. -/
+/-- The cap is $`C^1` (indeed smooth): the circle map is, and the change of parameter is affine. -/
 theorem contDiff_circleCap (s : ℂ) (r l u θ θ' : ℝ) : ContDiff ℝ 1 (circleCap s r l u θ θ') :=
   (contDiff_circleMap s r).comp ((contDiff_const.mul contDiff_id).add contDiff_const)
 
@@ -149,9 +171,9 @@ theorem cauchyPVExistsAt_circleCap (s : ℂ) (r l u θ θ' a b : ℝ) :
     CauchyPVExistsAt (circleCap s r l u θ θ') a b (fun z => (z - s)⁻¹) s :=
   cauchyPVExistsAt_circleMap_comp_affine _ _ a b
 
-/-- **The winding number of the cap is its angular extent over `2π`.** The arc misses `s`, so the
-principal value collapses to the ordinary index integral, and the affine change of parameter carries
-`[l, u]` onto `[θ, θ']`. -/
+/-- *The winding number of the cap is its angular extent over $`2\pi`.* The arc misses {lean}`s`, so
+the principal value collapses to the ordinary index integral, and the affine change of parameter
+carries $`[l, u]` onto $`[\theta, \theta']`. -/
 theorem windingNumber_circleCap (hr : r ≠ 0) (hlu : l ≠ u) (θ θ' : ℝ) :
     windingNumber (circleCap s r l u θ θ') l u s
       = ((θ' - θ : ℝ) : ℂ) / (2 * (Real.pi : ℂ)) := by
@@ -165,36 +187,36 @@ theorem windingNumber_circleCap (hr : r ≠ 0) (hlu : l ≠ u) (θ θ' : ℝ) :
 
 /-! ### The excised curve -/
 
-/-- **The excised curve**: `γ` with the parameter window `[l, u]` deleted and replaced by the
-circular cap with signed radial scale `r` about `s` running from angle `θ` to angle `θ'`. This is
-the curve HW Proposition 2.2 calls `\tilde{\Lambda}`.
+/-- *The excised curve*: {lean}`γ` with the parameter window $`[l, u]` deleted and replaced by the
+circular cap with signed radial scale {lean}`r` about {lean}`s` running from angle {lean}`θ` to
+angle {lean}`θ'`. This is the curve HW Proposition 2.2 calls $`\tilde{\Lambda}`.
 
 The definition itself assumes nothing; the properties that make it a surgery each need hypotheses.
-If `γ` is continuous (indeed piecewise `C¹`) on `[a, b]`, the window is nondegenerate, `l < u`, and
-the two endpoint conditions `γ l = circleMap s r θ` and `γ u = circleMap s r θ'` hold, then the
-replacement glues continuously and the result is again piecewise `C¹`
-(`IsPiecewiseC1On.exciseCrossing`). If moreover `γ a = γ b` and the window lies strictly inside
-the parameter interval, `a < l` and `u < b`, it is again closed
-(`exciseCrossing_closed`). And if the signed radial scale is nonzero, `r ≠ 0`, and `γ` meets `s`
-only inside the open window, then the excised curve misses `s` altogether
-(`exciseCrossing_ne_center`). -/
+If {lean}`γ` is continuous (indeed piecewise $`C^1`) on $`[a, b]`, the window is nondegenerate,
+$`l < u`, and the two endpoint conditions {lean}`γ l = circleMap s r θ` and
+{lean}`γ u = circleMap s r θ'` hold, then the replacement glues continuously and the result is again
+piecewise $`C^1` ({forward}`IsPiecewiseC1On.exciseCrossing`). If moreover $`\gamma a = \gamma b` and
+the window lies strictly inside the parameter interval, $`a < l` and $`u < b`, it is again closed
+({forward}`exciseCrossing_closed`). And if the signed radial scale is nonzero, $`r \ne 0`, and
+{lean}`γ` meets {lean}`s` only inside the open window, then the excised curve misses {lean}`s`
+altogether ({forward}`exciseCrossing_ne_center`). -/
 def exciseCrossing (γ : ℝ → ℂ) (s : ℂ) (r l u θ θ' : ℝ) : ℝ → ℂ :=
   fun t => if l ≤ t ∧ t ≤ u then circleCap s r l u θ θ' t else γ t
 
-/-- **Characteristic value lemma** inside the window: there the excised curve is the cap. -/
+/-- *Characteristic value lemma* inside the window: there the excised curve is the cap. -/
 @[simp]
 theorem exciseCrossing_of_mem (ht : t ∈ Icc l u) :
     exciseCrossing γ s r l u θ θ' t = circleCap s r l u θ θ' t :=
   ite_eq_left (mem_Icc.mp ht)
 
-/-- **Characteristic value lemma** outside the window: there the excised curve is `γ`. -/
+/-- *Characteristic value lemma* outside the window: there the excised curve is {lean}`γ`. -/
 @[simp]
 theorem exciseCrossing_of_notMem (ht : t ∉ Icc l u) :
     exciseCrossing γ s r l u θ θ' t = γ t :=
   ite_eq_right fun h => ht (mem_Icc.mpr h)
 
-/-- Left of the window the excised curve is `γ`, including at the left endpoint, where the cap
-starts at `γ l`. -/
+/-- Left of the window the excised curve is {lean}`γ`, including at the left endpoint, where the cap
+starts at {lean}`γ l`. -/
 theorem exciseCrossing_eqOn_Iic (hθ : γ l = circleMap s r θ) (θ' : ℝ) :
     EqOn (exciseCrossing γ s r l u θ θ') γ (Iic l) := by
   by_cases hlu : l ≤ u
@@ -205,8 +227,8 @@ theorem exciseCrossing_eqOn_Iic (hθ : γ l = circleMap s r θ) (θ' : ℝ) :
   · rw [exciseCrossing_of_mem ⟨le_refl _, hlu⟩, circleCap_left, hθ]
   · exact exciseCrossing_of_notMem fun h => absurd h.1 (not_le.mpr hlt)
 
-/-- Right of the window the excised curve is `γ`, including at the right endpoint, where the cap
-ends at `γ u`. -/
+/-- Right of the window the excised curve is {lean}`γ`, including at the right endpoint, where the
+cap ends at {lean}`γ u`. -/
 theorem exciseCrossing_eqOn_Ici (hlu : l < u) (θ : ℝ) (hθ' : γ u = circleMap s r θ') :
     EqOn (exciseCrossing γ s r l u θ θ') γ (Ici u) := by
   intro t ht
@@ -219,17 +241,17 @@ theorem exciseCrossing_eqOn_Icc (γ : ℝ → ℂ) (s : ℂ) (r l u θ θ' : ℝ
     EqOn (exciseCrossing γ s r l u θ θ') (circleCap s r l u θ θ') (Icc l u) :=
   fun _ ht => exciseCrossing_of_mem ht
 
-/-- **The excised curve is closed** whenever `γ` is: the window `[l, u]` lies strictly inside
-`[a, b]`, so both endpoints of `[a, b]` fall outside it and the excised curve takes the values of
-`γ` there. -/
+/-- *The excised curve is closed* whenever {lean}`γ` is: the window $`[l, u]` lies strictly inside
+$`[a, b]`, so both endpoints of $`[a, b]` fall outside it and the excised curve takes the values of
+{lean}`γ` there. -/
 theorem exciseCrossing_closed (hal : a < l) (hub : u < b) (hclosed : γ a = γ b) (θ θ' : ℝ) :
     exciseCrossing γ s r l u θ θ' a = exciseCrossing γ s r l u θ θ' b := by
   rw [exciseCrossing_of_notMem fun h => absurd h.1 (not_le.mpr hal),
     exciseCrossing_of_notMem fun h => absurd h.2 (not_le.mpr hub), hclosed]
 
-/-- **The excised curve avoids `s`.** Inside the window it runs along a circle with nonzero signed
-radial scale about `s`, and outside it agrees with `γ`, which by hypothesis meets `s` only strictly
-inside the window. -/
+/-- *The excised curve avoids {lean}`s`.* Inside the window it runs along a circle with nonzero
+signed radial scale about {lean}`s`, and outside it agrees with {lean}`γ`, which by hypothesis meets
+{lean}`s` only strictly inside the window. -/
 theorem exciseCrossing_ne_center (hr : r ≠ 0) (θ θ' : ℝ)
     (havoid : ∀ t ∈ Icc a b, t ∉ Ioo l u → γ t ≠ s) :
     ∀ t ∈ Icc a b, exciseCrossing γ s r l u θ θ' t ≠ s := by
@@ -240,9 +262,10 @@ theorem exciseCrossing_ne_center (hr : r ≠ 0) (θ θ' : ℝ)
   · rw [exciseCrossing_of_notMem hw]
     exact havoid t ht fun h => hw (Ioo_subset_Icc_self h)
 
-/-- **The excised curve is piecewise `C¹`.** Left of the window it is `γ`, inside it the smooth
-cap, and right of it `γ` again; the window endpoints that fall inside `[a, b]` are where these
-pieces are glued (`IsPiecewiseC1On.trans`), the endpoint conditions making the gluing continuous. -/
+/-- *The excised curve is piecewise $`C^1`.* Left of the window it is {lean}`γ`, inside it the
+smooth cap, and right of it {lean}`γ` again; the window endpoints that fall inside $`[a, b]` are
+where these pieces are glued ({name}`IsPiecewiseC1On.trans`), the endpoint conditions making the
+gluing continuous. -/
 theorem _root_.TauCeti.IsPiecewiseC1On.exciseCrossing (hγ : IsPiecewiseC1On γ a b)
     (hlu : l < u) (hθ : γ l = circleMap s r θ) (hθ' : γ u = circleMap s r θ') :
     IsPiecewiseC1On (TauCeti.Contour.exciseCrossing γ s r l u θ θ') a b := by

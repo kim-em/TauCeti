@@ -8,13 +8,15 @@ module
 public import TauCeti.Analysis.Contour.Winding.Number.Basic
 public import TauCeti.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 
+set_option doc.verso true
+
 /-!
 # The winding integral for absolutely continuous curves
 
 Off the compact trace of an absolutely continuous curve, the existing generalized winding
 number is its ordinary winding integral, and the winding integrand is interval integrable.
 
-These results extend the contour index API beyond piecewise `C¹` curves.
+These results extend the contour index API beyond piecewise $`C^1` curves.
 -/
 
 public section
@@ -31,8 +33,8 @@ theorem _root_.AbsolutelyContinuousOnInterval.intervalIntegrable_inv_sub_mul_der
   exact TauCeti.Contour.intervalIntegrable_inv_sub_mul_deriv hγ.continuousOn
     (fun t ht htz ↦ hz ⟨t, ht, htz⟩) hγ.intervalIntegrable_deriv_of_finiteDimensional
 
-/-- The Cauchy principal value of `(w - z)⁻¹` along an absolutely continuous curve exists on any
-sub-interval of `[a, b]` when `z` avoids the trace of the whole curve. -/
+/-- The Cauchy principal value of $`(w - z)^{-1}` along an absolutely continuous curve exists on any
+sub-interval of $`[a, b]` when {lean}`z` avoids the trace of the whole curve. -/
 theorem _root_.AbsolutelyContinuousOnInterval.cauchyPVExistsAt_inv_sub_of_mem_uIcc
     {γ : ℝ → ℂ} {a b p q : ℝ} {z : ℂ} (hγ : AbsolutelyContinuousOnInterval γ a b)
     (hp : p ∈ uIcc a b) (hq : q ∈ uIcc a b) (hz : z ∉ γ '' uIcc a b) :

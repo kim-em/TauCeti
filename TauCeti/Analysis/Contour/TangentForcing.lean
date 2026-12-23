@@ -8,31 +8,39 @@ module
 public import TauCeti.Analysis.Contour.Chord.TangentBound
 public import TauCeti.Analysis.Contour.RegularityConditions
 public import Mathlib.Analysis.Calculus.Deriv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tangent forcing: flatness bounds the deviation against the tangent
 
-`Contour.FlatOfOrder γ t₀ n` bounds the perpendicular deviation of the curve against **some**
-non-zero one-sided witness directions. This file shows the witnesses are forced onto the actual
-one-sided tangents: if `γ` has one-sided derivative `L ≠ 0` and is flat of order `n ≥ 1`, the
-flatness direction is a real multiple of `L`, so the deviation bound transfers to `L` itself —
-the exact hypothesis the higher-order antiderivative asymptotics
-(`Contour.antiderivative_diff_at_tangent_target_tendsto_zero_right` / `_left`) consume.
+{forward_lean (ns := TauCeti.Contour.FlatOfOrder)}`Contour.FlatOfOrder γ t₀ n` bounds the
+perpendicular deviation of the curve against *some* non-zero one-sided witness directions. This file
+shows the witnesses are forced onto the actual one-sided tangents: if $`\gamma` has one-sided
+derivative $`L \ne 0` and is flat of order $`n \ge 1`, the flatness direction is a real multiple of
+$`L`, so the deviation bound transfers to $`L` itself — the exact hypothesis the higher-order
+antiderivative asymptotics
+({name (scope := "TauCeti.Analysis.Contour.HigherOrder.Asymptotics")}`TauCeti.Contour.antiderivative_diff_at_tangent_target_tendsto_zero_right`
+/ its left-sided analogue) consume.
 
 ## Main results
 
-* `Contour.FlatOfOrder.tangentDeviation_isLittleO_right` — from flatness of order `n ≥ 1` and a
-  right derivative `L ≠ 0`, the deviation against `L` is `o(‖γ t - γ t₀‖ ^ n)` from the right.
-* `Contour.FlatOfOrder.tangentDeviation_isLittleO_left` — the left counterpart.
+* {forward (full := TauCeti.Contour.FlatOfOrder.tangentDeviation_isLittleO_right)}`Contour.FlatOfOrder.tangentDeviation_isLittleO_right`
+  — from flatness of order $`n \ge 1` and a right derivative $`L \ne 0`, the deviation against $`L`
+  is $`o(\|\gamma t - \gamma t_0\|^n)` from the right.
+* {forward (full := TauCeti.Contour.FlatOfOrder.tangentDeviation_isLittleO_left)}`Contour.FlatOfOrder.tangentDeviation_isLittleO_left`
+  — the left counterpart.
 
 ## Provenance
 
-New to the raw-curve development: the AINTLIB `LeanModularForms` flatness structure
-(`IsFlatOfOrder`) is indexed by the tangent, so no forcing step was needed there; Tau Ceti's
-`Contour.FlatOfOrder` quantifies its witness directions existentially, and this file supplies
-the bridge. The forcing argument is the standard one: the curve leaves `t₀` tangent to `L`, so a
-line it hugs to first order can only be `ℝ • L`. See N. Hungerbühler, M. Wasem, *Non-integer
-valued winding numbers and a generalized Residue Theorem*, arXiv:1808.00997, §3.
+New to the raw-curve development: the AINTLIB LeanModularForms flatness structure
+(IsFlatOfOrder) is indexed by the tangent, so no forcing step was needed there; Tau Ceti's
+{name (full := TauCeti.Contour.FlatOfOrder)}`Contour.FlatOfOrder` quantifies its witness directions
+existentially, and this file supplies the bridge. The forcing argument is the standard one: the
+curve leaves $`t_0` tangent to $`L`, so a line it hugs to first order can only be
+$`\mathbb{R} \cdot L`. See N. Hungerbühler, M. Wasem, *Non-integer valued winding numbers and a
+generalized Residue Theorem*, arXiv:1808.00997, §3.
 -/
 
 public section
@@ -43,9 +51,10 @@ namespace TauCeti.Contour
 
 open Asymptotics Filter Set Topology
 
-/-- Near `t₀`, the curve's displacement grows at most linearly along the right derivative:
-for `n ≥ 1`, if `γ` has right derivative `L` at `t₀`, then there is a constant `C > 0` such that
-eventually as `t → t₀⁺` one has `‖γ t - γ t₀‖ ^ n ≤ C * (t - t₀)`. -/
+/-- Near {lean}`t₀`, the curve's displacement grows at most linearly along the right derivative: for
+$`n \ge 1`, if {lean}`γ` has right derivative {lean}`L` at {lean}`t₀`, then there is a constant
+$`C > 0` such that eventually as $`t \to t_0^+` one has
+$`\|\gamma(t) - \gamma(t_0)\|^n \le C (t - t_0)`. -/
 private theorem eventually_norm_sub_pow_le_of_hasDerivWithinAt {γ : ℝ → ℂ} {t₀ : ℝ} {L : ℂ} {n : ℕ}
     (hn : 1 ≤ n) (h_deriv : HasDerivWithinAt γ L (Ioi t₀) t₀) :
     ∃ C : ℝ, 0 < C ∧ ∀ᶠ t in 𝓝[>] t₀, ‖γ t - γ t₀‖ ^ n ≤ C * (t - t₀) := by
@@ -65,8 +74,9 @@ private theorem eventually_norm_sub_pow_le_of_hasDerivWithinAt {γ : ℝ → ℂ
         exact pow_le_of_le_one ht'.le hs (by omega : n ≠ 0)
 
 /-- The seminorm-triangle estimate behind the forcing bound: writing the tangent step
-`(t - t₀) • L` as the chord `γ t - γ t₀` minus the first-order error, the tangent's
-`|Im(· * conj v)| / ‖v‖` value is bounded by the chord's plus the error norm. -/
+$`(t - t_0) \cdot L` as the chord {lean}`γ t - γ t₀` minus the first-order error, the tangent's
+$`|\operatorname{Im}(\cdot \, \operatorname{conj}(v))| / \|v\|` value is bounded by the chord's plus
+the error norm. -/
 private theorem abs_im_mul_conj_div_mul_le_of_sub_smul {γ : ℝ → ℂ} {t₀ : ℝ} {v L : ℂ} {t : ℝ}
     (hv : v ≠ 0) (ht' : 0 < t - t₀) :
     |(L * starRingEnd ℂ v).im| / ‖v‖ * (t - t₀) ≤
@@ -85,9 +95,10 @@ private theorem abs_im_mul_conj_div_mul_le_of_sub_smul {γ : ℝ → ℂ} {t₀ 
   exact norm_tangentDeviation_le _ _
 
 /-- The ε-bound at the heart of the forcing argument: under the little-o flatness deviation
-`o(‖γ t - γ t₀‖ ^ n)` and a right derivative `L`, the normalized tangent value
-`|Im(L * conj v)| / ‖v‖` is bounded by the given positive `ε`. (The zero-forcing conclusion
-`Im(L · conj v) = 0` is drawn by the caller `im_mul_conj_eq_zero_of_flat_right`.) -/
+$`o(\|\gamma t - \gamma t_0\|^n)` and a right derivative {lean}`L`, the normalized tangent value
+$`|\operatorname{Im}(L \cdot \operatorname{conj}(v))| / \|v\|` is bounded by the given positive
+{lean}`ε`. (The zero-forcing conclusion $`\operatorname{Im}(L \cdot \operatorname{conj}(v)) = 0` is
+drawn by the caller {forward}`TauCeti.Contour.im_mul_conj_eq_zero_of_flat_right`.) -/
 private theorem abs_im_mul_conj_div_le_of_isLittleO {γ : ℝ → ℂ} {t₀ : ℝ} {v L : ℂ} {n : ℕ}
     (hv : v ≠ 0) (hn : 1 ≤ n) (h_dev : (fun t => |((γ t - γ t₀) * star v).im| / ‖v‖) =o[𝓝[>] t₀]
       fun t => ‖γ t - γ t₀‖ ^ n)
@@ -122,9 +133,10 @@ private theorem abs_im_mul_conj_div_le_of_isLittleO {γ : ℝ → ℂ} {t₀ : �
   obtain ⟨t, hct, ht⟩ := (h_all.and self_mem_nhdsWithin).exists
   exact le_of_mul_le_mul_right hct (sub_pos.mpr ht)
 
-/-- The forcing core (right side): a flatness deviation bound of order `n ≥ 1` against `v ≠ 0`,
-together with a right derivative `L`, forces `Im(L · conj v) = 0` — the flatness direction and
-the tangent are colinear. -/
+/-- The forcing core (right side): a flatness deviation bound of order $`n \ge 1` against
+$`v \ne 0`, together with a right derivative {lean}`L`, forces
+$`\operatorname{Im}(L \cdot \operatorname{conj}(v)) = 0` — the flatness direction and the tangent
+are colinear. -/
 private theorem im_mul_conj_eq_zero_of_flat_right {γ : ℝ → ℂ} {t₀ : ℝ} {v L : ℂ} {n : ℕ}
     (hv : v ≠ 0) (hn : 1 ≤ n) (h_dev : (fun t => |((γ t - γ t₀) * star v).im| / ‖v‖) =o[𝓝[>] t₀]
       fun t => ‖γ t - γ t₀‖ ^ n)
@@ -140,9 +152,10 @@ private theorem im_mul_conj_eq_zero_of_flat_right {γ : ℝ → ℂ} {t₀ : ℝ
     exact abs_eq_zero.mp ((div_eq_zero_iff.mp h').resolve_right hv_pos.ne')
   · exact absurd (hc_le (c / 2) (by linarith)) (by linarith)
 
-/-- The forcing core (left side): derived from `im_mul_conj_eq_zero_of_flat_right` by the
-reflection `t ↦ 2t₀ - t`, which carries the left data of `γ` to right data of the reflected
-curve with tangent `-L` — and `Im((-L) · conj v) = 0` iff `Im(L · conj v) = 0`. -/
+/-- The forcing core (left side): derived from {name}`im_mul_conj_eq_zero_of_flat_right` by the
+reflection $`t \mapsto 2t_0 - t`, which carries the left data of {lean}`γ` to right data of the
+reflected curve with tangent $`-L` — and $`\operatorname{Im}((-L) \cdot \operatorname{conj}(v)) = 0`
+iff $`\operatorname{Im}(L \cdot \operatorname{conj}(v)) = 0`. -/
 private theorem im_mul_conj_eq_zero_of_flat_left {γ : ℝ → ℂ} {t₀ : ℝ} {v L : ℂ} {n : ℕ}
     (hv : v ≠ 0) (hn : 1 ≤ n) (h_dev : (fun t => |((γ t - γ t₀) * star v).im| / ‖v‖) =o[𝓝[<] t₀]
       fun t => ‖γ t - γ t₀‖ ^ n)
@@ -177,9 +190,10 @@ private theorem im_mul_conj_eq_zero_of_flat_left {γ : ℝ → ℂ} {t₀ : ℝ}
   rw [neg_mul, Complex.neg_im, neg_eq_zero] at h_im
   exact h_im
 
-/-- Shared transfer step: once the flatness direction `v` is forced onto the tangent
-(`Im(L · conj v) = 0`, so `L ∈ ℝ • v`), the deviation bound against `v` becomes a deviation
-bound against `L` by line-invariance of the deviation norm. -/
+/-- Shared transfer step: once the flatness direction {lean}`v` is forced onto the tangent
+($`\operatorname{Im}(L \cdot \operatorname{conj}(v)) = 0`, so $`L \in \mathbb{R} \cdot v`), the
+deviation bound against {lean}`v` becomes a deviation bound against {lean}`L` by line-invariance of
+the deviation norm. -/
 private theorem tangentDeviation_isLittleO_of_im_mul_conj_eq_zero {γ : ℝ → ℂ} {t₀ : ℝ}
     {v L : ℂ} {n : ℕ} {l : Filter ℝ} (hv : v ≠ 0) (hL : L ≠ 0) (h_im : (L * starRingEnd ℂ v).im = 0)
     (h_dev : (fun t => |((γ t - γ t₀) * star v).im| / ‖v‖) =o[l]
@@ -194,9 +208,9 @@ private theorem tangentDeviation_isLittleO_of_im_mul_conj_eq_zero {γ : ℝ → 
       Complex.star_def]
   exact h_dev.congr' (Filter.Eventually.of_forall fun t => (hkey t).symm) Filter.EventuallyEq.rfl
 
-/-- **Flatness bounds the deviation against the right tangent**: from `FlatOfOrder γ t₀ n`
-(`n ≥ 1`) and a right derivative `L ≠ 0`, the perpendicular deviation against `L` itself is
-`o(‖γ t - γ t₀‖ ^ n)` from the right — the hypothesis the higher-order antiderivative
+/-- *Flatness bounds the deviation against the right tangent*: from {lean}`FlatOfOrder γ t₀ n`
+($`n \ge 1`) and a right derivative $`L \ne 0`, the perpendicular deviation against {lean}`L` itself
+is $`o(\|\gamma t - \gamma t_0\|^n)` from the right — the hypothesis the higher-order antiderivative
 asymptotics consume. -/
 theorem FlatOfOrder.tangentDeviation_isLittleO_right {γ : ℝ → ℂ} {t₀ : ℝ} {L : ℂ} {n : ℕ}
     (hflat : FlatOfOrder γ t₀ n) (hn : 1 ≤ n) (hL : L ≠ 0)
@@ -207,8 +221,8 @@ theorem FlatOfOrder.tangentDeviation_isLittleO_right {γ : ℝ → ℂ} {t₀ : 
   exact tangentDeviation_isLittleO_of_im_mul_conj_eq_zero hvp hL
     (im_mul_conj_eq_zero_of_flat_right hvp hn hr h_deriv) hr
 
-/-- **Flatness bounds the deviation against the left tangent**: the counterpart of
-`FlatOfOrder.tangentDeviation_isLittleO_right` from the left. -/
+/-- *Flatness bounds the deviation against the left tangent*: the counterpart of
+{name}`FlatOfOrder.tangentDeviation_isLittleO_right` from the left. -/
 theorem FlatOfOrder.tangentDeviation_isLittleO_left {γ : ℝ → ℂ} {t₀ : ℝ} {L : ℂ} {n : ℕ}
     (hflat : FlatOfOrder γ t₀ n) (hn : 1 ≤ n) (hL : L ≠ 0)
     (h_deriv : HasDerivWithinAt γ L (Iio t₀) t₀) :

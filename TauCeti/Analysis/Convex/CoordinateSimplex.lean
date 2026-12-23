@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.Convex.GaugeRescale
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.Normed.Operator.Banach
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coordinate simplex as a convex body
@@ -20,9 +23,9 @@ boundary, and allows Mathlib's convex-body rescaling theorem to identify that bo
 a round sphere. Affine vertex swaps transport the neighbourhood of the origin to the
 neighbourhoods of the other vertices.
 
-Reference: C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*,
+Reference: C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_,
 Chapter 2. The sphere identification uses Mathlib's
-`exists_homeomorph_image_interior_closure_frontier_eq_unitBall` by Yury Kudryashov.
+{name}`exists_homeomorph_image_interior_closure_frontier_eq_unitBall` by Yury Kudryashov.
 -/
 
 public section
@@ -42,7 +45,7 @@ theorem mem_coordinateSimplex (x : ι → ℝ) :
     x ∈ coordinateSimplex ι ↔ (∀ i, 0 ≤ x i) ∧ ∑ i, x i ≤ 1 := (Iff.rfl)
 
 variable {ι} in
-/-- Every point has positive missing mass `1 - ∑ i, x i` or a positive coordinate: its
+/-- Every point has positive missing mass {lean}`1 - ∑ i, x i` or a positive coordinate: its
 barycentric coordinates, including the missing mass, sum to one. -/
 theorem sum_lt_one_or_exists_pos (x : ι → ℝ) : ∑ i, x i < 1 ∨ ∃ j, 0 < x j := by
   by_contra! h
@@ -52,8 +55,8 @@ section VertexSwap
 
 variable {ι}
 
-/-- The affine involution exchanging the origin vertex with the `j`th coordinate vertex
-of the coordinate simplex. It replaces coordinate `j` by the missing barycentric mass. -/
+/-- The affine involution exchanging the origin vertex with the {lean}`j`th coordinate vertex
+of the coordinate simplex. It replaces coordinate {lean}`j` by the missing barycentric mass. -/
 noncomputable def coordinateSimplexVertexSwap (j : ι) : (ι → ℝ) →ᴬ[ℝ] (ι → ℝ) := by
   classical
   exact ContinuousAffineMap.const ℝ (ι → ℝ) (Pi.single j (1 : ℝ) : ι → ℝ) +
@@ -137,8 +140,8 @@ theorem coordinateSimplexVertexSwap_mem_frontier_iff (j : ι) (x : ι → ℝ) :
   rw [hs] at hf
   exact Set.ext_iff.mp hf x
 
-/-- Move a chart's vertex to the origin: `none` denotes the origin and `some j`
-denotes the `j`th coordinate vertex. -/
+/-- Move a chart's vertex to the origin: {name}`none` denotes the origin and {forward_lean}`some j`
+denotes the $`j`th coordinate vertex. -/
 noncomputable def coordinateSimplexChartSwap (v : Option ι) : (ι → ℝ) →ᴬ[ℝ] (ι → ℝ) :=
   v.elim (ContinuousAffineMap.id ℝ _) coordinateSimplexVertexSwap
 

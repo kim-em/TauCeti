@@ -11,30 +11,35 @@ import Mathlib.Algebra.BigOperators.Pi
 import Mathlib.Analysis.Convex.Combination
 import Mathlib.Analysis.Convex.Slope
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps preserving convex combinations
 
-On a convex set `s`, a function is both convex and concave exactly when it preserves the convex
-combinations of points of `s`: `f (a • x + b • y) = a • f x + b • f y` for `x, y ∈ s` and
-`a, b ≥ 0` with `a + b = 1`. This recognizes the two properties from the affine combination
-identity, for instance for a Lagrangian that is affine in each variable separately, whose
-convexity and concavity feed Sion's minimax theorem.
+On a convex set $`s`, a function is both convex and concave exactly when it preserves the convex
+combinations of points of $`s`: $`f (a \cdot x + b \cdot y) = a \cdot f x + b \cdot f y` for
+$`x, y \in s` and $`a, b \ge 0` with $`a + b = 1`. This recognizes the two properties from the
+affine combination identity, for instance for a Lagrangian that is affine in each variable
+separately, whose convexity and concavity feed Sion's minimax theorem.
 
 A function of one variable that is both convex and concave on a set agrees there with an affine
-function `x ↦ a * x + b` (`ConvexOn.exists_forall_eq_mul_add_of_concaveOn`), since its adjacent
-slopes agree.
+function $`x \mapsto a \cdot x + b` ({forward}`ConvexOn.exists_forall_eq_mul_add_of_concaveOn`),
+since its adjacent slopes agree.
 
-For a function defined only on the points of a convex set `K`, that is on the subtype `K`,
-`TauCeti.IsAffineOn` is the corresponding condition: it preserves the convex combinations of two
-points of `K`. A linear functional restricted to `K` satisfies it (`LinearMap.isAffineOn`).
+For a function defined only on the points of a convex set $`K`, that is on the subtype $`K`,
+{forward}`TauCeti.IsAffineOn` is the corresponding condition: it preserves the convex combinations
+of two points of $`K`. A linear functional restricted to $`K` satisfies it
+({forward}`LinearMap.isAffineOn`).
 
-A self-map `T : K → K` of a convex set `K` that satisfies `T (a • x + b • y) = a • T x + b • T y`
-in `E`, for `x, y ∈ K` and `a, b ≥ 0` with `a + b = 1`, is an *affine self-map* of `K`; it is not
-assumed to be the restriction of an affine map of `E`. It preserves every finite convex
-combination of points of `K` (`TauCeti.apply_eq_sum_smul_of_affine`), and the common fixed points
-of a family of affine self-maps of `K` form a convex subset of `E`
-(`TauCeti.convex_image_biInter_fixedPoints`).
+A self-map $`T : K \to K` of a convex set $`K` that satisfies
+$`T (a \cdot x + b \cdot y) = a \cdot T x + b \cdot T y` in $`E`, for $`x, y \in K` and
+$`a, b \ge 0` with $`a + b = 1`, is an _affine self-map_ of $`K`; it is not assumed to be the
+restriction of an affine map of $`E`. It preserves every finite convex combination of points of $`K`
+({forward}`TauCeti.apply_eq_sum_smul_of_affine`), and the common fixed points of a family of affine
+self-maps of $`K` form a convex subset of $`E`
+({forward}`TauCeti.convex_image_biInter_fixedPoints`).
 -/
 
 public section
@@ -42,10 +47,10 @@ public section
 variable {𝕜 E β : Type*} [Semiring 𝕜] [PartialOrder 𝕜] [AddCommMonoid E] [SMul 𝕜 E]
   [AddCommMonoid β] [PartialOrder β] [SMul 𝕜 β] {s : Set E} {f : E → β}
 
-/-- On a convex set, a function is both convex and concave if and only if it preserves the
-convex combinations of points of the set. The identity is only required for the combinations
-used by `ConvexOn` and `ConcaveOn`, so it may fail off `s` and for coefficients outside
-`[0, 1]`. -/
+/-- On a convex set, a function is both convex and concave if and only if it preserves the convex
+combinations of points of the set. The identity is only required for the combinations used by
+{name}`ConvexOn` and {name}`ConcaveOn`, so it may fail off {lean}`s` and for coefficients outside
+$`[0, 1]`. -/
 theorem Convex.convexOn_and_concaveOn_iff (hs : Convex 𝕜 s) :
     ConvexOn 𝕜 s f ∧ ConcaveOn 𝕜 s f ↔
       ∀ x ∈ s, ∀ y ∈ s, ∀ a b : 𝕜, 0 ≤ a → 0 ≤ b → a + b = 1 →
@@ -54,8 +59,8 @@ theorem Convex.convexOn_and_concaveOn_iff (hs : Convex 𝕜 s) :
     fun h ↦ ⟨⟨hs, fun x hx y hy a b ha hb hab ↦ (h x hx y hy a b ha hb hab).le⟩,
       ⟨hs, fun x hx y hy a b ha hb hab ↦ (h x hx y hy a b ha hb hab).ge⟩⟩⟩
 
-/-- A function of one variable that is both convex and concave on a set `s` agrees on `s` with an
-affine function `x ↦ a * x + b`. -/
+/-- A function of one variable that is both convex and concave on a set {lean}`s` agrees on
+{lean}`s` with an affine function $`x \mapsto a \cdot x + b`. -/
 theorem ConvexOn.exists_forall_eq_mul_add_of_concaveOn {𝕜 : Type*} [Field 𝕜] [LinearOrder 𝕜]
     [IsStrictOrderedRing 𝕜] {s : Set 𝕜} {f : 𝕜 → 𝕜} (hf : ConvexOn 𝕜 s f)
     (hf' : ConcaveOn 𝕜 s f) : ∃ a b : 𝕜, ∀ x ∈ s, f x = a * x + b := by
@@ -95,14 +100,14 @@ namespace TauCeti
 
 variable {𝕜 E : Type*} [Semiring 𝕜] [PartialOrder 𝕜] [AddCommMonoid E] [SMul 𝕜 E] {K : Set E}
 
-/-- A function `a` on a convex set `K` is *affine* if it preserves convex combinations of two
-points: `a (s • y + t • z) = s * a y + t * a z` for all `y, z ∈ K` and `s, t ≥ 0` with
-`s + t = 1`. -/
+/-- A function {lean}`a` on a convex set {lean}`K` is _affine_ if it preserves convex combinations
+of two points: $`a(s \cdot y + t \cdot z) = s \cdot a(y) + t \cdot a(z)` for all $`y, z \in K` and
+$`s, t \ge 0` with $`s + t = 1`. -/
 def IsAffineOn (hKc : Convex 𝕜 K) (a : K → 𝕜) : Prop :=
   ∀ (y z : K) (s t : 𝕜) (hs : 0 ≤ s) (ht : 0 ≤ t) (hst : s + t = 1),
     a ⟨s • (y : E) + t • (z : E), hKc y.property z.property hs ht hst⟩ = s * a y + t * a z
 
-/-- Unfolds `TauCeti.IsAffineOn`, for proving or using it outside this module. -/
+/-- Unfolds {name}`TauCeti.IsAffineOn`, for proving or using it outside this module. -/
 theorem isAffineOn_iff {hKc : Convex 𝕜 K} {a : K → 𝕜} :
     IsAffineOn hKc a ↔ ∀ (y z : K) (s t : 𝕜) (hs : 0 ≤ s) (ht : 0 ≤ t) (hst : s + t = 1),
       a ⟨s • (y : E) + t • (z : E), hKc y.property z.property hs ht hst⟩ = s * a y + t * a z :=
@@ -125,8 +130,8 @@ section FixedPoints
 variable {𝕜 E : Type*} [Semiring 𝕜] [PartialOrder 𝕜] [AddCommMonoid E] [SMul 𝕜 E] {K : Set E}
   {hKc : Convex 𝕜 K}
 
-/-- The common fixed points of a family of affine self-maps of a convex set `K`, indexed by any
-`u : Set ι`, form a convex subset of `E`. -/
+/-- The common fixed points of a family of affine self-maps of a convex set {lean}`K`, indexed by
+any {lean}`u : Set ι`, form a convex subset of {lean}`E`. -/
 theorem convex_image_biInter_fixedPoints {ι : Type*} {T : ι → K → K}
     (haff : ∀ i (x y : K) (a b : 𝕜) (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a + b = 1),
       (T i ⟨a • (x : E) + b • (y : E), hKc x.property y.property ha hb hab⟩ : E) =
@@ -145,9 +150,9 @@ section LinearOrderedField
 variable {𝕜 E : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] [AddCommGroup E]
   [Module 𝕜 E] {K : Set E} {hKc : Convex 𝕜 K}
 
-/-- An affine self-map of a convex set `K` preserves every finite convex combination of points
-of `K`: if `x = ∑ i ∈ s, w i • p i` with nonnegative weights of sum `1`, then
-`T x = ∑ i ∈ s, w i • T (p i)`. -/
+/-- An affine self-map of a convex set {lean}`K` preserves every finite convex combination of points
+of {lean}`K`: if {lean}`(x : E) = ∑ i ∈ s, w i • (p i : E)` with nonnegative weights of sum $`1`,
+then {lean}`(T x : E) = ∑ i ∈ s, w i • (T (p i) : E)`. -/
 theorem apply_eq_sum_smul_of_affine {T : K → K}
     (haff : ∀ (x y : K) (a b : 𝕜) (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a + b = 1),
       (T ⟨a • (x : E) + b • (y : E), hKc x.property y.property ha hb hab⟩ : E) =

@@ -7,18 +7,22 @@ module
 
 public import TauCeti.Analysis.Contour.Winding.Integrand
 public import Mathlib.Analysis.Calculus.Deriv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The real winding integrand at a crossing
 
-This file proves the local crossing-value calculation in Hungerbühler–Wasem Proposition 2.3.
-For a plane curve `γ` passing through `s` at `t₀` whose chord and velocity have the stated filter
+This file proves the local crossing-value calculation in Hungerbühler–Wasem Proposition 2.3. For a
+plane curve $`\gamma` passing through $`s` at $`t_0` whose chord and velocity have the stated filter
 expansions, the apparently singular real winding integrand
 
-`(x ẏ - y ẋ) / (x² + y²)`, where `x + iy = γ - s`,
+$`(x \dot{y} - y \dot{x}) / (x^2 + y^2)`, where $`x + iy = \gamma - s`,
 
-tends to `(L.re * A.im - L.im * A.re) / (2 * ‖L‖²)`, where `L` and `A` are the coefficients
-in those expansions.
+tends to
+$`(\operatorname{Re} L \cdot \operatorname{Im} A - \operatorname{Im} L \cdot \operatorname{Re} A) / (2 \|L\|^2)`,
+where $`L` and $`A` are the coefficients in those expansions.
 
 The theorem is stated using two Peano expansions, independently of any particular
 second-derivative API.
@@ -27,7 +31,8 @@ The answer is given by an explicit coordinate formula.
 
 ## Main results
 
-* `Contour.tendsto_realWindingIntegrand_at_crossing` gives the crossing value for a curve.
+* {forward (full := TauCeti.Contour.tendsto_realWindingIntegrand_at_crossing)}`Contour.tendsto_realWindingIntegrand_at_crossing`
+  gives the crossing value for a curve.
 
 ## References
 
@@ -43,11 +48,11 @@ namespace TauCeti.Contour
 
 open Complex Filter Topology
 
-/-- **The winding integrand of a normalized chord expansion.** For `τ ≠ 0` and `q - L = τ r`, the
-real winding integrand at position `τ q` and velocity `L + τ d` is
-`(r.re * L.im - r.im * L.re + (q.re * d.im - q.im * d.re)) / ‖q‖²`.
+/-- *The winding integrand of a normalized chord expansion.* For $`\tau \ne 0` and
+$`q - L = \tau r`, the real winding integrand at position $`\tau q` and velocity $`L + \tau d` is
+$`(\operatorname{Re} r \cdot \operatorname{Im} L - \operatorname{Im} r \cdot \operatorname{Re} L + (\operatorname{Re} q \cdot \operatorname{Im} d - \operatorname{Im} q \cdot \operatorname{Re} d)) / \|q\|^2`.
 
-At `q = 0` both sides are `0`, by the junk value of division. -/
+At $`q = 0` both sides are $`0`, by the junk value of division. -/
 private theorem realWindingIntegrand_mul_add_eq_div_of_sub_eq_mul {τ : ℝ} {q r d L : ℂ}
     (hτ : τ ≠ 0) (hqr : q - L = (τ : ℂ) * r) :
     realWindingIntegrand ((τ : ℂ) * q) (L + (τ : ℂ) * d)
@@ -62,9 +67,9 @@ private theorem realWindingIntegrand_mul_add_eq_div_of_sub_eq_mul {τ : ℝ} {q 
   field_simp [hτ, Complex.normSq_eq_zero.not.mpr hq]
   ring
 
-/-- Algebraic form of the crossing limit. If `q → L`, `(q - L) / τ → A/2`, and
-`d → A`, then the real winding integrand of position `τq` and velocity `L + τd` tends to
-`(L.re * A.im - L.im * A.re) / (2‖L‖²)`.
+/-- Algebraic form of the crossing limit. If $`q \to L`, $`(q - L) / \tau \to A/2`, and $`d \to A`,
+then the real winding integrand of position $`\tau q` and velocity $`L + \tau d` tends to
+$`(\operatorname{Re} L \cdot \operatorname{Im} A - \operatorname{Im} L \cdot \operatorname{Re} A) / (2\|L\|^2)`.
 
 The hypotheses are precisely the normalized second-order position expansion and first-order
 velocity expansion. -/
@@ -98,11 +103,11 @@ private theorem tendsto_realWindingIntegrand_mul_add {α : Type*} {l : Filter α
   simp only [Pi.div_apply]
   exact (realWindingIntegrand_mul_add_eq_div_of_sub_eq_mul hτi hqi).symm
 
-/-- **Hungerbühler–Wasem Proposition 2.3, crossing value.** At a crossing `γ t₀ = s`,
-a normalized second-order chord expansion with coefficients `L` and `A`, together with the
+/-- *Hungerbühler–Wasem Proposition 2.3, crossing value.* At a crossing {lean}`γ t₀ = s`, a
+normalized second-order chord expansion with coefficients {lean}`L` and {lean}`A`, together with the
 matching first-order velocity expansion, implies
 
-`(x ẏ - y ẋ) / (x² + y²) → (L.re * A.im - L.im * A.re) / (2 * ‖L‖²)`.
+$`(x \dot{y} - y \dot{x}) / (x^2 + y^2) \to (\operatorname{Re} L \cdot \operatorname{Im} A - \operatorname{Im} L \cdot \operatorname{Re} A) / (2 \|L\|^2)`.
 
 The conclusion refers only to the coefficients in the assumed filter expansions. -/
 theorem tendsto_realWindingIntegrand_at_crossing {α : Type*} {l : Filter α}

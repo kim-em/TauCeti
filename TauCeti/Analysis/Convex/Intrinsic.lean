@@ -10,84 +10,92 @@ public import Mathlib.Analysis.Convex.Intrinsic
 public import Mathlib.Analysis.Normed.Module.Convex
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 import TauCeti.Analysis.Convex.Gauge.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Intrinsic interior points of compact and convex sets
 
-Follow the ray from a point `p` of a compact set `C` through another point `x` of `C`. The last
-point of `C` on this ray lies in the intrinsic frontier of `C`
-(`IsCompact.exists_lineMap_mem_intrinsicFrontier`): beyond it the ray leaves `C`, so it cannot be
-an intrinsic interior point. No convexity is needed.
+Follow the ray from a point $`p` of a compact set $`C` through another point $`x` of $`C`. The last
+point of $`C` on this ray lies in the intrinsic frontier of $`C`
+({forward}`IsCompact.exists_lineMap_mem_intrinsicFrontier`): beyond it the ray leaves $`C`, so it
+cannot be an intrinsic interior point. No convexity is needed.
 
-A nonempty convex subset of `t` whose intrinsic interior misses that of `t`, such as a convex piece
-of the intrinsic frontier of `t`, has strictly smaller dimension
-(`TauCeti.finrank_vectorSpan_lt_of_disjoint_intrinsicInterior`): equal dimensions would force
-equal affine spans, and the intrinsic interior is monotone on sets with a common affine span
-(`TauCeti.intrinsicInterior_mono_of_affineSpan_eq`). Consequently, in a family of convex
-cells with pairwise disjoint intrinsic interiors whose intrinsic frontiers are covered by a set
-`S` and the smaller cells, every point of a cell lies in `S` or in the intrinsic interior of a
-cell contained in it (`TauCeti.mem_intrinsicInterior_or_of_mem`), and the intrinsic interior of a
-cell avoiding `S` meets no other cell of smaller or equal dimension
-(`TauCeti.eq_or_finrank_lt_of_mem_intrinsicInterior`).
+A nonempty convex subset of $`t` whose intrinsic interior misses that of $`t`, such as a convex
+piece of the intrinsic frontier of $`t`, has strictly smaller dimension
+({forward}`TauCeti.finrank_vectorSpan_lt_of_disjoint_intrinsicInterior`): equal dimensions would
+force equal affine spans, and the intrinsic interior is monotone on sets with a common affine span
+({forward}`TauCeti.intrinsicInterior_mono_of_affineSpan_eq`). Consequently, in a family of convex
+cells with pairwise disjoint intrinsic interiors whose intrinsic frontiers are covered by a set $`S`
+and the smaller cells, every point of a cell lies in $`S` or in the intrinsic interior of a cell
+contained in it ({forward}`TauCeti.mem_intrinsicInterior_or_of_mem`), and the intrinsic interior of
+a cell avoiding $`S` meets no other cell of smaller or equal dimension
+({forward}`TauCeti.eq_or_finrank_lt_of_mem_intrinsicInterior`).
 
-If `s` has the same affine span as `t` and contains the part of `t` in an open set `U`, then the
-intrinsic interior points of `t` in `U` are intrinsic interior points of `s`
-(`TauCeti.intrinsicInterior_inter_subset_of_affineSpan_eq`). From an intrinsic interior point,
-every small move along the affine span stays in the set
-(`TauCeti.eventually_add_smul_mem_of_mem_intrinsicInterior`). Consequently an affine function
-which is nonnegative on a set and vanishes at one of its intrinsic interior points vanishes on the
-whole set (`TauCeti.eq_zero_of_nonneg_of_mem_intrinsicInterior`). In particular, an inequality
-`a ≤ b` between affine functions on `s`, which persists on the convex hull of `s`
-(`TauCeti.le_of_forall_le_of_mem_convexHull`), is strict on the intrinsic interior of that hull
-unless `a = b` on all of it (`TauCeti.eq_of_le_of_mem_intrinsicInterior`). The intrinsic
-frontier of a closed set consists of its points outside its intrinsic interior
-(`IsClosed.sdiff_intrinsicInterior`). These are the tools for computing intrinsic interiors and
-frontiers of concrete cells, such as the bands of `TauCeti/Analysis/Convex/RegionBetween.lean`,
-and the cells of a hyperplane arrangement.
+If $`s` has the same affine span as $`t` and contains the part of $`t` in an open set $`U`, then the
+intrinsic interior points of $`t` in $`U` are intrinsic interior points of $`s`
+({forward}`TauCeti.intrinsicInterior_inter_subset_of_affineSpan_eq`). From an intrinsic interior
+point, every small move along the affine span stays in the set
+({forward}`TauCeti.eventually_add_smul_mem_of_mem_intrinsicInterior`). Consequently an affine
+function which is nonnegative on a set and vanishes at one of its intrinsic interior points vanishes
+on the whole set ({forward}`TauCeti.eq_zero_of_nonneg_of_mem_intrinsicInterior`). In particular, an
+inequality $`a \le b` between affine functions on $`s`, which persists on the convex hull of $`s`
+({forward}`TauCeti.le_of_forall_le_of_mem_convexHull`), is strict on the intrinsic interior of that
+hull unless $`a = b` on all of it ({forward}`TauCeti.eq_of_le_of_mem_intrinsicInterior`). The
+intrinsic frontier of a closed set consists of its points outside its intrinsic interior
+({forward}`IsClosed.sdiff_intrinsicInterior`). These are the tools for computing intrinsic interiors
+and frontiers of concrete cells, such as the bands of
+{module -checked}`TauCeti.Analysis.Convex.RegionBetween`, and the cells of a hyperplane arrangement.
 
-Read in the ambient space, `x` is an intrinsic interior point of `s` when it lies in the affine
-span of `s` and the points of that span near `x` lie in `s`
-(`TauCeti.mem_intrinsicInterior_iff_eventually`). The intrinsic interior of a convex set is
-convex (`Convex.intrinsicInterior`). A subset `u` of a convex set `s` which meets the
-intrinsic interior of `s` has its intrinsic interior inside that of `s`
-(`TauCeti.intrinsicInterior_mono_of_inter_intrinsicInterior_nonempty`). Consequently, if the
-intrinsic interiors of two convex sets meet, the intrinsic interior of their intersection is the
-intersection of their intrinsic interiors (`TauCeti.intrinsicInterior_inter`; Rockafellar,
-*Convex Analysis*, Theorem 6.5). This computes the intrinsic interiors of the cells `σ ∩ τ` cut
-out by two triangulations.
+Read in the ambient space, $`x` is an intrinsic interior point of $`s` when it lies in the affine
+span of $`s` and the points of that span near $`x` lie in $`s`
+({forward}`TauCeti.mem_intrinsicInterior_iff_eventually`). The intrinsic interior of a convex set is
+convex ({forward}`Convex.intrinsicInterior`). A subset $`u` of a convex set $`s` which meets the
+intrinsic interior of $`s` has its intrinsic interior inside that of $`s`
+({forward}`TauCeti.intrinsicInterior_mono_of_inter_intrinsicInterior_nonempty`). Consequently, if
+the intrinsic interiors of two convex sets meet, the intrinsic interior of their intersection is the
+intersection of their intrinsic interiors ({forward}`TauCeti.intrinsicInterior_inter`; Rockafellar,
+_Convex Analysis_, Theorem 6.5). This computes the intrinsic interiors of the cells
+$`\sigma \cap \tau` cut out by two triangulations.
 
-An affine map on a finite-dimensional space sends intrinsic interior points of any set to
-intrinsic interior points of its image (`AffineMap.image_intrinsicInterior_subset`), because its
-linear part maps the direction of the affine span of the set onto that of the image and a
-surjective linear map onto a finite-dimensional space is open. For a convex set in a
-finite-dimensional real normed space this is an equality: the intrinsic interior of an affine or
-linear image is the image of the intrinsic interior (`AffineMap.intrinsicInterior_image`,
-`LinearMap.intrinsicInterior_image`; Rockafellar, *Convex Analysis*, Theorem 6.6). Applied to
-`(a, b) ↦ a + b` and `(a, b) ↦ a - b` on a product, it gives the intrinsic interior of a sum and
-of a difference of two convex sets (`Convex.intrinsicInterior_add`, `Convex.intrinsicInterior_sub`;
-Rockafellar, Corollary 6.6.2). These describe the relative interior of the domain of an infimal
-convolution, `dom f + dom g`, or of the value function `y ↦ ⨅ x, f x + g (A x + y)`, whose domain
-`dom g - A '' dom f` is handled by combining `Convex.intrinsicInterior_sub` with
-`LinearMap.intrinsicInterior_image`.
+An affine map on a finite-dimensional space sends intrinsic interior points of any set to intrinsic
+interior points of its image ({forward}`AffineMap.image_intrinsicInterior_subset`), because its
+linear part maps the direction of the affine span of the set onto that of the image and a surjective
+linear map onto a finite-dimensional space is open. For a convex set in a finite-dimensional real
+normed space this is an equality: the intrinsic interior of an affine or linear image is the image
+of the intrinsic interior ({forward}`AffineMap.intrinsicInterior_image`,
+{forward}`LinearMap.intrinsicInterior_image`; Rockafellar, _Convex Analysis_, Theorem 6.6). Applied
+to $`(a, b) \mapsto a + b` and $`(a, b) \mapsto a - b` on a product, it gives the intrinsic interior
+of a sum and of a difference of two convex sets ({forward}`Convex.intrinsicInterior_add`,
+{forward}`Convex.intrinsicInterior_sub`; Rockafellar, Corollary 6.6.2). These describe the relative
+interior of the domain of an infimal convolution, $`\operatorname{dom}(f) + \operatorname{dom}(g)`,
+or of the value function $`y \mapsto \inf_x f(x) + g(A(x) + y)`, whose domain
+$`\operatorname{dom}(g) - A '' \operatorname{dom}(f)` is handled by combining
+{forward}`Convex.intrinsicInterior_sub` with {forward}`LinearMap.intrinsicInterior_image`.
 
-A closed bounded convex set `C` of a real normed space, with a point `c` of its intrinsic
-interior, is homeomorphic to the closed unit ball of the direction `V` of its affine span
-(`TauCeti.convexClosedBallHomeomorph`). Translating by `-c` turns `C` into a closed bounded convex
-neighbourhood `S` of `0` in `V`, and Mathlib's `gaugeRescaleHomeomorph` rescales each ray of `V`
-through the origin to carry the closed unit ball onto `S`. Explicitly, the homeomorphism sends `v`
-to `c + (‖v‖ / gauge (-c +ᵥ C) v) • v` (`TauCeti.coe_convexClosedBallHomeomorph_apply`); for a
-unit vector `u` of `V` the number `(gauge (-c +ᵥ C) u)⁻¹` is the length of the segment from `c` in
-direction `u` inside `C`. No finite-dimensionality is needed. This identifies every nonempty
-compact convex set of a finite-dimensional space with a disk, which is how Brouwer's fixed-point
-theorem passes from the disk to compact convex sets.
+A closed bounded convex set $`C` of a real normed space, with a point $`c` of its intrinsic
+interior, is homeomorphic to the closed unit ball of the direction $`V` of its affine span
+({forward}`TauCeti.convexClosedBallHomeomorph`). Translating by $`-c` turns $`C` into a closed
+bounded convex neighbourhood $`S` of $`0` in $`V`, and Mathlib's {name}`gaugeRescaleHomeomorph`
+rescales each ray of $`V` through the origin to carry the closed unit ball onto $`S`. Explicitly,
+the homeomorphism sends $`v` to $`c + (\|v\| / \operatorname{gauge}(-c + C, v)) \cdot v`
+({forward}`TauCeti.coe_convexClosedBallHomeomorph_apply`); for a unit vector $`u` of $`V` the number
+$`(\operatorname{gauge}(-c + C, u))^{-1}` is the length of the segment from $`c` in direction $`u`
+inside $`C`. No finite-dimensionality is needed. This identifies every nonempty compact convex set
+of a finite-dimensional space with a disk, which is how Brouwer's fixed-point theorem passes from
+the disk to compact convex sets.
 
-`Convex.inter_affineSpan_subset` says that a convex set meeting a set and avoiding its
+{forward}`Convex.inter_affineSpan_subset` says that a convex set meeting a set and avoiding its
 intrinsic frontier meets its affine span only inside the set. Its statement and line-segment
 argument, and the relative-frontier nowhere-density and local-membership lemmas, are adapted from
-`Mei/Analysis/Convex/Intrinsic.lean` in
+[Mei/Analysis/Convex/Intrinsic.lean][Intrinsic] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`a79c57178cc83666fc244ca6e6eeaa722e9b8bc7` (Apache 2.0).
+[a79c57178cc83666fc244ca6e6eeaa722e9b8bc7][Mei-a79c571] (Apache 2.0).
 Original copyright (c) 2026 Mei contributors; original author: Codex.
+
+[Intrinsic]: https://github.com/yuma-mizuno-lean/Mei/blob/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7/Mei/Analysis/Convex/Intrinsic.lean
+[Mei-a79c571]: https://github.com/yuma-mizuno-lean/Mei/tree/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7
 -/
 
 public section
@@ -99,8 +107,8 @@ section Ray
 variable {E : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E] [IsTopologicalAddGroup E]
   [ContinuousSMul ℝ E] [T2Space E] {C : Set E} {p x : E}
 
-/-- On the ray from a point `p` of a compact set `C` through another point `x` of `C`, some point
-at parameter `T ≥ 1` lies in the intrinsic frontier of `C`. -/
+/-- On the ray from a point {lean}`p` of a compact set {lean}`C` through another point {lean}`x` of
+{lean}`C`, some point at parameter $`T \ge 1` lies in the intrinsic frontier of {lean}`C`. -/
 theorem IsCompact.exists_lineMap_mem_intrinsicFrontier (hC : IsCompact C) (hp : p ∈ C)
     (hx : x ∈ C) (hxp : x ≠ p) :
     ∃ T : ℝ, 1 ≤ T ∧ AffineMap.lineMap p x T ∈ intrinsicFrontier ℝ C := by
@@ -175,8 +183,9 @@ theorem intrinsicInterior_mono_of_affineSpan_eq (hst : s ⊆ t)
   rw [intrinsicInterior, intrinsicInterior, h]
   exact image_mono (interior_mono (preimage_mono hst))
 
-/-- If `s` has the same affine span as `t` and contains the part `t ∩ U` of `t` in an open set
-`U`, then the intrinsic interior points of `t` in `U` are intrinsic interior points of `s`. -/
+/-- If {lean}`s` has the same affine span as {lean}`t` and contains the part $`t \cap U` of
+{lean}`t` in an open set {lean}`U`, then the intrinsic interior points of {lean}`t` in {lean}`U` are
+intrinsic interior points of {lean}`s`. -/
 theorem intrinsicInterior_inter_subset_of_affineSpan_eq {U : Set P} (hU : IsOpen U)
     (htU : t ∩ U ⊆ s) (h : affineSpan 𝕜 s = affineSpan 𝕜 t) :
     intrinsicInterior 𝕜 t ∩ U ⊆ intrinsicInterior 𝕜 s := by
@@ -194,9 +203,9 @@ theorem _root_.IsClosed.sdiff_intrinsicInterior (hs : IsClosed s) :
   rw [← intrinsicClosure_sdiff_intrinsicInterior,
     (hs.preimage continuous_subtypeVal).intrinsicClosure]
 
-/-- Membership in the intrinsic interior, read in the ambient space: `x` is an intrinsic interior
-point of `s` when it lies in the affine span of `s` and every point of that span close to `x` lies
-in `s`. -/
+/-- Membership in the intrinsic interior, read in the ambient space: {lean}`x` is an intrinsic
+interior point of {lean}`s` when it lies in the affine span of {lean}`s` and every point of that
+span close to {lean}`x` lies in {lean}`s`. -/
 theorem mem_intrinsicInterior_iff_eventually {x : P} :
     x ∈ intrinsicInterior 𝕜 s ↔
       x ∈ affineSpan 𝕜 s ∧ ∀ᶠ y in nhds x, y ∈ affineSpan 𝕜 s → y ∈ s := by
@@ -267,8 +276,8 @@ section Frontier
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {C S : Set E}
 
-/-- A point of `C` lying in a set `S` which the intrinsic interior of `C` avoids lies in the
-intrinsic frontier of `C`. -/
+/-- A point of {lean}`C` lying in a set {lean}`S` which the intrinsic interior of {lean}`C` avoids
+lies in the intrinsic frontier of {lean}`C`. -/
 theorem inter_subset_intrinsicFrontier_of_disjoint
     (hint : Disjoint (intrinsicInterior ℝ C) S) : C ∩ S ⊆ intrinsicFrontier ℝ C :=
   fun x ⟨hxC, hxS⟩ => by
@@ -286,9 +295,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 @[simp] theorem affineSpan_closure (s : Set E) : affineSpan ℝ (closure s) = affineSpan ℝ s := by
   rw [← intrinsicClosure_eq_closure ℝ s, affineSpan_intrinsicClosure]
 
-/-- A nonempty convex subset `s` of `t` whose intrinsic interior is disjoint from that of `t`
-(for instance a nonempty convex subset of the intrinsic frontier of `t`) has strictly smaller
-dimension than `t`. -/
+/-- A nonempty convex subset {lean}`s` of {lean}`t` whose intrinsic interior is disjoint from that
+of {lean}`t` (for instance a nonempty convex subset of the intrinsic frontier of {lean}`t`) has
+strictly smaller dimension than {lean}`t`. -/
 theorem finrank_vectorSpan_lt_of_disjoint_intrinsicInterior (hs : Convex ℝ s) (hsne : s.Nonempty)
     (hst : s ⊆ t) (hd : Disjoint (intrinsicInterior ℝ s) (intrinsicInterior ℝ t)) :
     Module.finrank ℝ (vectorSpan ℝ s) < Module.finrank ℝ (vectorSpan ℝ t) := by
@@ -307,9 +316,9 @@ section Cells
 
 variable {ι : Type*} {P : ι → Set E} {S : Set E}
 
-/-- A point of a cell lies in its intrinsic interior, in `S`, or in the intrinsic interior of a
-smaller-dimensional cell contained in it, when the frontier of every cell is covered by `S` and
-the other cells contained in it. -/
+/-- A point of a cell lies in its intrinsic interior, in {lean}`S`, or in the intrinsic interior of
+a smaller-dimensional cell contained in it, when the frontier of every cell is covered by {lean}`S`
+and the other cells contained in it. -/
 theorem mem_intrinsicInterior_or_of_mem (hPv : ∀ i, Convex ℝ (P i))
     (hri : Pairwise fun i j => Disjoint (intrinsicInterior ℝ (P i)) (intrinsicInterior ℝ (P j)))
     (hfr : ∀ i, intrinsicFrontier ℝ (P i) ⊆ S ∪ ⋃ (j) (_ : j ≠ i ∧ P j ⊆ P i), P j)
@@ -336,9 +345,9 @@ theorem mem_intrinsicInterior_or_of_mem (hPv : ∀ i, Convex ℝ (P i))
   · exact .inr (.inl h)
   · exact .inr (.inr ⟨k, hk.trans hj, hkj.trans hjP, hxk⟩)
 
-/-- Under the hypotheses of `TauCeti.mem_intrinsicInterior_or_of_mem`, if the intrinsic
-interiors of the cells avoid `S`, the intrinsic interior of a cell meets no other cell of smaller
-or equal dimension. -/
+/-- Under the hypotheses of {name}`TauCeti.mem_intrinsicInterior_or_of_mem`, if the intrinsic
+interiors of the cells avoid {lean}`S`, the intrinsic interior of a cell meets no other cell of
+smaller or equal dimension. -/
 theorem eq_or_finrank_lt_of_mem_intrinsicInterior (hPv : ∀ i, Convex ℝ (P i))
     (hri : Pairwise fun i j => Disjoint (intrinsicInterior ℝ (P i)) (intrinsicInterior ℝ (P j)))
     (hfr : ∀ i, intrinsicFrontier ℝ (P i) ⊆ S ∪ ⋃ (j) (_ : j ≠ i ∧ P j ⊆ P i), P j)
@@ -381,8 +390,8 @@ variable {𝕜 E : Type*} [Ring 𝕜] [AddCommGroup E] [Module 𝕜 E] [Topologi
   [ContinuousAdd E]
   {C : Set E} {c : E}
 
-/-- For a point `c` of the intrinsic interior of `C`, the displacements `v` in the direction of
-the affine span of `C` with `c + v ∈ C` form a neighbourhood of `0`. -/
+/-- For a point {lean}`c` of the intrinsic interior of {lean}`C`, the displacements $`v` in the
+direction of the affine span of {lean}`C` with $`c + v \in C` form a neighbourhood of $`0`. -/
 theorem setOf_add_mem_mem_nhds_of_mem_intrinsicInterior (hc : c ∈ intrinsicInterior 𝕜 C) :
     {v : (affineSpan 𝕜 C).direction | c + (v : E) ∈ C} ∈ 𝓝 0 := by
   obtain ⟨y, hy, rfl⟩ := mem_intrinsicInterior.mp hc
@@ -399,8 +408,9 @@ theorem setOf_add_mem_mem_nhds_of_mem_intrinsicInterior (hc : c ∈ intrinsicInt
 
 variable [TopologicalSpace 𝕜] [ContinuousSMul 𝕜 E]
 
-/-- From a point `c` of the intrinsic interior of `C`, every sufficiently small move `ε • v` along
-a direction `v` of the affine span of `C` stays in `C`. -/
+/-- From a point {lean}`c` of the intrinsic interior of {lean}`C`, every sufficiently small move
+$`\varepsilon \cdot v` along a direction {lean}`v` of the affine span of {lean}`C` stays in
+{lean}`C`. -/
 theorem eventually_add_smul_mem_of_mem_intrinsicInterior (hc : c ∈ intrinsicInterior 𝕜 C)
     {v : E} (hv : v ∈ (affineSpan 𝕜 C).direction) : ∀ᶠ ε in 𝓝 (0 : 𝕜), c + ε • v ∈ C := by
   have hcont : Continuous fun ε : 𝕜 ↦ (ε • ⟨v, hv⟩ : (affineSpan 𝕜 C).direction) := by fun_prop
@@ -428,8 +438,8 @@ theorem exists_mem_and_mem_openSegment_of_mem_intrinsicInterior (hc : c ∈ intr
   refine ⟨_, hε, mem_openSegment_iff_div.mpr ⟨ε, 1, hεpos, zero_lt_one, ?_⟩⟩
   match_scalars <;> field_simp <;> ring
 
-/-- An affine function which is nonnegative on a set `C` and vanishes at an intrinsic interior
-point `c` of `C` vanishes on all of `C`. -/
+/-- An affine function which is nonnegative on a set {lean}`C` and vanishes at an intrinsic interior
+point {lean}`c` of {lean}`C` vanishes on all of {lean}`C`. -/
 theorem eq_zero_of_nonneg_of_mem_intrinsicInterior {g : E →ᵃ[ℝ] ℝ} (hg : ∀ y ∈ C, 0 ≤ g y)
     (hc : c ∈ intrinsicInterior ℝ C) (hgc : g c = 0) {y : E} (hy : y ∈ C) : g y = 0 := by
   obtain ⟨z, hz, a, b, ha, hb, hab, he⟩ :=
@@ -443,11 +453,11 @@ end TopologicalRealModule
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {C : Set E} {c : E}
 
-/-! ### A closed bounded convex set as a ball around an intrinsic interior point -/
+/-! ## A closed bounded convex set as a ball around an intrinsic interior point -/
 
 variable (C c) in
-/-- The displacements from `c` inside `C`, read in the direction of the affine span of `C`, are
-the preimage of the translate `-c +ᵥ C`. -/
+/-- The displacements from {lean}`c` inside {lean}`C`, read in the direction of the affine span of
+{lean}`C`, are the preimage of the translate {lean}`-c +ᵥ C`. -/
 lemma setOf_add_mem_eq_preimage :
     {v : (affineSpan ℝ C).direction | c + (v : E) ∈ C} =
       (affineSpan ℝ C).direction.subtype ⁻¹' ((-c) +ᵥ C) := by
@@ -462,8 +472,8 @@ lemma gauge_setOf_add_mem (v : (affineSpan ℝ C).direction) :
   rw [setOf_add_mem_eq_preimage]
   exact LinearMap.gauge_preimage _ _ _
 
-/-- For convex `C` and any `c`, the displacements `v` in the direction of `affineSpan ℝ C`
-with `c + v ∈ C` form a convex set. -/
+/-- For convex {lean}`C` and any {lean}`c`, the displacements $`v` in the direction of
+{lean}`affineSpan ℝ C` with $`c + v \in C` form a convex set. -/
 lemma convex_setOf_add_mem (hconv : Convex ℝ C) :
     Convex ℝ {v : (affineSpan ℝ C).direction | c + (v : E) ∈ C} := by
   rw [setOf_add_mem_eq_preimage]
@@ -485,8 +495,8 @@ lemma isVonNBounded_setOf_add_mem (hb : IsBounded C) :
   rw [mem_closedBall, dist_self_add_left] at hv'
   rwa [mem_closedBall_zero_iff, ← Submodule.norm_coe]
 
-/-- `c + v` lies in the intrinsic frontier of `C` iff `v` lies in the frontier, within the
-direction of the affine span of `C`, of the displacement set `{w | c + w ∈ C}`. -/
+/-- $`c + v` lies in the intrinsic frontier of {lean}`C` iff {lean}`v` lies in the frontier, within
+the direction of the affine span of {lean}`C`, of the displacement set {lean}`{w | c + w ∈ C}`. -/
 lemma add_mem_intrinsicFrontier_iff (v : (affineSpan ℝ C).direction) :
     c + (v : E) ∈ intrinsicFrontier ℝ C ↔
       v ∈ frontier {w : (affineSpan ℝ C).direction | c + (w : E) ∈ C} := by
@@ -524,8 +534,8 @@ lemma gauge_setOf_add_mem_pos_iff (hb : IsBounded C) (hc : c ∈ intrinsicInteri
   gauge_pos (absorbent_nhds_zero (setOf_add_mem_mem_nhds_of_mem_intrinsicInterior hc))
     (isVonNBounded_setOf_add_mem hb)
 
-/-- If `a ≤ b` on `s` for two affine functions, with equality at an intrinsic interior point of
-the convex hull of `s`, then `a = b` on the whole convex hull. -/
+/-- If $`a \le b` on {lean}`s` for two affine functions, with equality at an intrinsic interior
+point of the convex hull of {lean}`s`, then $`a = b` on the whole convex hull. -/
 theorem eq_of_le_of_mem_intrinsicInterior {a b : E →ᵃ[ℝ] ℝ} {s : Set E}
     (h : ∀ x ∈ s, a x ≤ b x) {x y : E} (hx : x ∈ intrinsicInterior ℝ (convexHull ℝ s))
     (hxe : a x = b x) (hy : y ∈ convexHull ℝ s) : a y = b y := by
@@ -535,8 +545,8 @@ theorem eq_of_le_of_mem_intrinsicInterior {a b : E →ᵃ[ℝ] ℝ} {s : Set E}
   rw [FunLike.coe_sub, Pi.sub_apply, sub_eq_zero] at this
   exact this.symm
 
-/-- A subset `u` of a convex set `s` meeting the intrinsic interior of `s` has its intrinsic
-interior inside that of `s`. -/
+/-- A subset {lean}`u` of a convex set {lean}`s` meeting the intrinsic interior of {lean}`s` has its
+intrinsic interior inside that of {lean}`s`. -/
 theorem intrinsicInterior_mono_of_inter_intrinsicInterior_nonempty {s u : Set E}
     (hs : Convex ℝ s) (hus : u ⊆ s) (h : (u ∩ intrinsicInterior ℝ s).Nonempty) :
     intrinsicInterior ℝ u ⊆ intrinsicInterior ℝ s := by
@@ -546,7 +556,7 @@ theorem intrinsicInterior_mono_of_inter_intrinsicInterior_nonempty {s u : Set E}
   exact hs.openSegment_intrinsicInterior_intrinsicClosure_subset_intrinsicInterior hzs
     (subset_intrinsicClosure (hus hw)) hseg
 
-/-- **The intrinsic interior of an intersection** (Rockafellar, Theorem 6.5). If the intrinsic
+/-- *The intrinsic interior of an intersection* (Rockafellar, Theorem 6.5). If the intrinsic
 interiors of two convex sets meet, the intrinsic interior of their intersection is the
 intersection of their intrinsic interiors. -/
 theorem intrinsicInterior_inter {s t : Set E} (hs : Convex ℝ s) (ht : Convex ℝ t)
@@ -559,12 +569,13 @@ theorem intrinsicInterior_inter {s t : Set E} (hs : Convex ℝ s) (ht : Convex �
     (intrinsicInterior_mono_of_inter_intrinsicInterior_nonempty ht inter_subset_right
       ⟨z, hz, hzt⟩)).antisymm intrinsicInterior_inter_intrinsicInterior_subset
 
-/-- **A closed bounded convex set is a ball around each intrinsic interior point.** For a closed
-bounded convex set `C` of a real normed space and a point `c` of its intrinsic interior, the closed
-unit ball of the direction of the affine span of `C` is homeomorphic to `C`. The homeomorphism
-sends `0` to `c` and `v` to `c + (‖v‖ / gauge (-c +ᵥ C) v) • v`
-(`TauCeti.coe_convexClosedBallHomeomorph_apply`): it rescales the ray through `v` by Mathlib's
-`gaugeRescaleHomeomorph`, then translates by `c`. -/
+/-- *A closed bounded convex set is a ball around each intrinsic interior point.* For a closed
+bounded convex set {lean}`C` of a real normed space and a point {lean}`c` of its intrinsic interior,
+the closed unit ball of the direction of the affine span of {lean}`C` is homeomorphic to {lean}`C`.
+The homeomorphism sends $`0` to {lean}`c` and $`v` to
+$`c + (\|v\| / \operatorname{gauge}(-c + C, v)) \cdot v`
+({forward}`TauCeti.coe_convexClosedBallHomeomorph_apply`): it rescales the ray through $`v` by
+Mathlib's {name}`gaugeRescaleHomeomorph`, then translates by {lean}`c`. -/
 noncomputable def convexClosedBallHomeomorph (hconv : Convex ℝ C) (hcl : IsClosed C)
     (hb : IsBounded C) (hc : c ∈ intrinsicInterior ℝ C) :
     closedBall (0 : (affineSpan ℝ C).direction) 1 ≃ₜ C :=
@@ -588,7 +599,7 @@ noncomputable def convexClosedBallHomeomorph (hconv : Convex ℝ C) (hcl : IsClo
       continuous_toFun := by fun_prop
       continuous_invFun := by fun_prop }
 
-/-- The convex-ball homeomorphism is gauge rescaling followed by translation by `c`. -/
+/-- The convex-ball homeomorphism is gauge rescaling followed by translation by {lean}`c`. -/
 theorem coe_convexClosedBallHomeomorph_apply_eq_gaugeRescale (hconv : Convex ℝ C)
     (hcl : IsClosed C) (hb : IsBounded C) (hc : c ∈ intrinsicInterior ℝ C)
     (v : closedBall (0 : (affineSpan ℝ C).direction) 1) :
@@ -597,8 +608,8 @@ theorem coe_convexClosedBallHomeomorph_apply_eq_gaugeRescale (hconv : Convex ℝ
         {w : (affineSpan ℝ C).direction | c + (w : E) ∈ C} v :
           (affineSpan ℝ C).direction) : E) := (rfl)
 
-/-- `TauCeti.convexClosedBallHomeomorph` in explicit coordinates: `v` is sent to
-`c + (‖v‖ / gauge (-c +ᵥ C) v) • v`. -/
+/-- {name}`TauCeti.convexClosedBallHomeomorph` in explicit coordinates: {lean}`v` is sent to
+$`c + (\|v\| / \operatorname{gauge}(-c + C, v)) \cdot v`. -/
 theorem coe_convexClosedBallHomeomorph_apply (hconv : Convex ℝ C) (hcl : IsClosed C)
     (hb : IsBounded C) (hc : c ∈ intrinsicInterior ℝ C)
     (v : closedBall (0 : (affineSpan ℝ C).direction) 1) :
@@ -608,14 +619,14 @@ theorem coe_convexClosedBallHomeomorph_apply (hconv : Convex ℝ C) (hcl : IsClo
     gaugeRescale_def, gauge_closedBall zero_le_one, gauge_setOf_add_mem, div_one,
     Submodule.coe_smul, ← Submodule.norm_coe]
 
-/-- `TauCeti.convexClosedBallHomeomorph` sends the centre of the ball to `c`. -/
+/-- {name}`TauCeti.convexClosedBallHomeomorph` sends the centre of the ball to {lean}`c`. -/
 @[simp]
 theorem coe_convexClosedBallHomeomorph_zero (hconv : Convex ℝ C) (hcl : IsClosed C)
     (hb : IsBounded C) (hc : c ∈ intrinsicInterior ℝ C) :
     (convexClosedBallHomeomorph hconv hcl hb hc ⟨0, mem_closedBall_self zero_le_one⟩ : E) = c := by
   simp [coe_convexClosedBallHomeomorph_apply]
 
-/-- The inverse convex-ball homeomorphism translates by `-c`, then rescales by the gauge. -/
+/-- The inverse convex-ball homeomorphism translates by $`-c`, then rescales by the gauge. -/
 theorem coe_convexClosedBallHomeomorph_symm_apply_eq_gaugeRescale (hconv : Convex ℝ C)
     (hcl : IsClosed C) (hb : IsBounded C) (hc : c ∈ intrinsicInterior ℝ C) (x : C) :
     (((convexClosedBallHomeomorph hconv hcl hb hc).symm x : (affineSpan ℝ C).direction) : E) =
@@ -625,8 +636,8 @@ theorem coe_convexClosedBallHomeomorph_symm_apply_eq_gaugeRescale (hconv : Conve
             (subset_affineSpan ℝ C (intrinsicInterior_subset hc))⟩ :
               (affineSpan ℝ C).direction) : E) := (rfl)
 
-/-- The inverse of `TauCeti.convexClosedBallHomeomorph` in explicit coordinates: `x` is sent to
-`(gauge (-c +ᵥ C) (x - c) / ‖x - c‖) • (x - c)`. -/
+/-- The inverse of {name}`TauCeti.convexClosedBallHomeomorph` in explicit coordinates: {lean}`x` is
+sent to {lean}`(gauge (-c +ᵥ C) (x - c) / ‖x - c‖) • (x - c)`. -/
 theorem coe_convexClosedBallHomeomorph_symm_apply (hconv : Convex ℝ C) (hcl : IsClosed C)
     (hb : IsBounded C) (hc : c ∈ intrinsicInterior ℝ C) (x : C) :
     (((convexClosedBallHomeomorph hconv hcl hb hc).symm x : (affineSpan ℝ C).direction) : E) =
@@ -740,10 +751,10 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [AddCommGroup F] [Module ℝ F] [TopologicalSpace F] [IsTopologicalAddGroup F]
   [ContinuousSMul ℝ F] [T2Space F] {C : Set E}
 
-/-- **The intrinsic interior of an affine image** (Rockafellar, *Convex Analysis*, Theorem 6.6).
-For an affine map `f` on a finite-dimensional real normed space and a convex set `C`, the
-intrinsic interior of `f '' C` is the image of the intrinsic interior of `C`. Convexity is
-needed: the unit circle in `ℝ²` has empty intrinsic interior, while its projection to a
+/-- *The intrinsic interior of an affine image* (Rockafellar, _Convex Analysis_, Theorem 6.6). For
+an affine map {lean}`f` on a finite-dimensional real normed space and a convex set {lean}`C`, the
+intrinsic interior of $`f '' C` is the image of the intrinsic interior of {lean}`C`. Convexity is
+needed: the unit circle in $`\mathbb{R}^2` has empty intrinsic interior, while its projection to a
 coordinate axis is a segment. -/
 theorem intrinsicInterior_image (f : E →ᵃ[ℝ] F) (hC : Convex ℝ C) :
     intrinsicInterior ℝ (f '' C) = f '' intrinsicInterior ℝ C := by
@@ -768,9 +779,9 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [AddCommGroup F] [Module ℝ F] [TopologicalSpace F] [IsTopologicalAddGroup F]
   [ContinuousSMul ℝ F] [T2Space F] {C : Set E}
 
-/-- **The intrinsic interior of a linear image** (Rockafellar, *Convex Analysis*, Theorem 6.6).
-For a linear map `f` on a finite-dimensional real normed space and a convex set `C`, the
-intrinsic interior of `f '' C` is the image of the intrinsic interior of `C`. -/
+/-- *The intrinsic interior of a linear image* (Rockafellar, _Convex Analysis_, Theorem 6.6).
+For a linear map {lean}`f` on a finite-dimensional real normed space and a convex set {lean}`C`, the
+intrinsic interior of $`f '' C` is the image of the intrinsic interior of {lean}`C`. -/
 theorem intrinsicInterior_image (f : E →ₗ[ℝ] F) (hC : Convex ℝ C) :
     intrinsicInterior ℝ (f '' C) = f '' intrinsicInterior ℝ C :=
   f.toAffineMap.intrinsicInterior_image hC
@@ -784,10 +795,11 @@ open scoped Pointwise
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {s t : Set E}
 
-/-- **The intrinsic interior of a sum** (Rockafellar, *Convex Analysis*, Corollary 6.6.2). In a
+/-- *The intrinsic interior of a sum* (Rockafellar, _Convex Analysis_, Corollary 6.6.2). In a
 finite-dimensional real normed space, the intrinsic interior of the sum of two convex sets is the
-sum of their intrinsic interiors. Unlike `Convex.interior_add`, no nonempty-interior assumption
-is needed. -/
+sum of their intrinsic interiors. Unlike
+{name (scope := "TauCeti.Analysis.Convex.Topology")}`Convex.interior_add`, no nonempty-interior
+assumption is needed. -/
 theorem intrinsicInterior_add (hs : Convex ℝ s) (ht : Convex ℝ t) :
     intrinsicInterior ℝ (s + t) = intrinsicInterior ℝ s + intrinsicInterior ℝ t := by
   have hf : ⇑(LinearMap.fst ℝ E E + LinearMap.snd ℝ E E) = fun p ↦ p.1 + p.2 := by
@@ -795,7 +807,7 @@ theorem intrinsicInterior_add (hs : Convex ℝ s) (ht : Convex ℝ t) :
   rw [← add_image_prod, ← add_image_prod, ← intrinsicInterior_prod_eq, ← hf]
   exact (LinearMap.fst ℝ E E + LinearMap.snd ℝ E E).intrinsicInterior_image (hs.prod ht)
 
-/-- **The intrinsic interior of a difference.** In a finite-dimensional real normed space, the
+/-- *The intrinsic interior of a difference.* In a finite-dimensional real normed space, the
 intrinsic interior of the set of differences of two convex sets is the set of differences of their
 intrinsic interiors. -/
 theorem intrinsicInterior_sub (hs : Convex ℝ s) (ht : Convex ℝ t) :

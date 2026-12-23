@@ -9,30 +9,34 @@ public import TauCeti.Analysis.Contour.Winding.Number.Affine
 import TauCeti.Analysis.Contour.LogDerivFTC
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The winding number of a straight segment
 
-The winding number of the straight segment `t ↦ v · t + z₀` about a point not on it is the
-logarithmic increment `(2πi)⁻¹ (log (b - q) - log (a - q))`, valid whenever
-`(t : ℂ) ≠ q` for `t ∈ [a, b]`.
+The winding number of the straight segment $`t \mapsto v \cdot t + z_0` about a point not on it is
+the logarithmic increment $`(2\pi i)^{-1} (\log(b - q) - \log(a - q))`, valid whenever
+$`(t : \mathbb{C}) \ne q` for $`t \in [a, b]`.
 
-This extends the segment winding API (`Segment/Basic.lean`) with the explicit formula for a
-single straight piece. The formula is a building block for the winding decomposition of
-HW Proposition 2.2.
+This extends the segment winding API
+({module -checked}`TauCeti.Analysis.Contour.Winding.Number.Segment.Basic`) with the explicit formula
+for a single straight piece. The formula is a building block for the winding decomposition of HW
+Proposition 2.2.
 
 ## Main results
 
-* `TauCeti.Contour.windingNumber_segment` — **the winding number formula for a straight
-  segment, under a slit-plane hypothesis.**
-* `TauCeti.Contour.windingNumber_segment_of_im_ne_zero` — **specialization when the
-  reference point has nonzero imaginary part.**
-* `TauCeti.Contour.windingNumber_segment_of_ne` — **the formula under the natural
-  avoidance hypothesis `(t : ℂ) ≠ q`**, covering real reference points on both sides.
+* {forward}`TauCeti.Contour.windingNumber_segment` — *the winding number formula for a straight
+  segment, under a slit-plane hypothesis.*
+* {forward}`TauCeti.Contour.windingNumber_segment_of_im_ne_zero` — *specialization when the
+  reference point has nonzero imaginary part.*
+* {forward}`TauCeti.Contour.windingNumber_segment_of_ne` — *the formula under the natural
+  avoidance hypothesis $`(t : \mathbb{C}) \ne q`*, covering real reference points on both sides.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Chapter 4, §2.1.
+* L. Ahlfors, _Complex Analysis_, Chapter 4, §2.1.
 -/
 
 public section
@@ -70,10 +74,10 @@ private theorem windingNumber_eq_integral_inv_sub (hv : v ≠ 0)
   congr 1
   exact intervalIntegral.integral_congr (fun t _ ↦ h_integrand t)
 
-/-- **The winding number of a straight segment about a point beside it** is the increment of the
-principal logarithm, valid whenever `(t : ℂ) - q` lies in the slit plane throughout `[a, b]`.
-This covers both the nonreal case (`q.im ≠ 0`) and real points below the segment
-(`q.re < min a b`). -/
+/-- *The winding number of a straight segment about a point beside it* is the increment of the
+principal logarithm, valid whenever $`(t : \mathbb{C}) - q` lies in the slit plane throughout
+$`[a, b]`. This covers both the nonreal case ({lean}`q.im ≠ 0`) and real points below the segment
+({lean}`q.re < min a b`). -/
 theorem windingNumber_segment (hv : v ≠ 0)
     (hslit : ∀ t ∈ uIcc a b, (t : ℂ) - q ∈ slitPlane) :
     windingNumber (fun t : ℝ ↦ v * (t : ℂ) + z₀) a b (v * q + z₀)
@@ -92,15 +96,15 @@ theorem windingNumber_segment (hv : v ≠ 0)
     (by fun_prop) (fun t _ ↦ (ofRealCLM.hasDerivAt.sub_const q))
     (fun t ht ↦ hslit t ht) (h_intble.congr fun t _ ↦ by rw [one_div])
 
-/-- **The winding number of a straight segment about a nonreal point.** Specialization of
-`windingNumber_segment` when `q.im ≠ 0`, which guarantees the slit-plane condition. -/
+/-- *The winding number of a straight segment about a nonreal point.* Specialization of
+{name}`windingNumber_segment` when {lean}`q.im ≠ 0`, which guarantees the slit-plane condition. -/
 theorem windingNumber_segment_of_im_ne_zero (hv : v ≠ 0) (hq : q.im ≠ 0) :
     windingNumber (fun t : ℝ ↦ v * (t : ℂ) + z₀) a b (v * q + z₀)
       = (2 * (Real.pi : ℂ) * Complex.I)⁻¹ * (log ((b : ℂ) - q) - log ((a : ℂ) - q)) :=
   windingNumber_segment hv (fun t _ ↦ mem_slitPlane_iff.mpr (Or.inr (by simpa using hq)))
 
-/-- For negative reals, the `Complex.log` difference reduces to the `Real.log` difference:
-the shared `πi` branch offset cancels. -/
+/-- For negative reals, the {name}`Complex.log` difference reduces to the {name}`Real.log`
+difference: the shared $`\pi i` branch offset cancels. -/
 private theorem log_sub_log_ofReal_of_neg {c d : ℝ} (hc : c < 0) (hd : d < 0) :
     log (c : ℂ) - log (d : ℂ) = ((Real.log c - Real.log d : ℝ) : ℂ) := by
   have hmc : (0 : ℝ) < -c := neg_pos.mpr hc
@@ -117,8 +121,8 @@ private theorem log_sub_log_ofReal_of_neg {c d : ℝ} (hc : c < 0) (hd : d < 0) 
   simp only [Real.log_neg_eq_log, ofReal_sub]
   ring
 
-/-- **The winding number formula for a real reference point beyond the far endpoint.** Both
-`Complex.log` terms share the branch offset `πi`, which cancels in the difference, and the
+/-- *The winding number formula for a real reference point beyond the far endpoint.* Both
+{name}`Complex.log` terms share the branch offset $`\pi i`, which cancels in the difference, and the
 integral is a real logarithmic integral. -/
 private theorem windingNumber_segment_of_max_lt (hv : v ≠ 0) {r : ℝ} (hgt : max a b < r) :
     windingNumber (fun t : ℝ ↦ v * (t : ℂ) + z₀) a b (v * (r : ℂ) + z₀)
@@ -164,11 +168,11 @@ private theorem windingNumber_segment_of_max_lt (hv : v ≠ 0) {r : ℝ} (hgt : 
     exact ContinuousOn.inv₀ (continuousOn_id.sub continuousOn_const) hne_real'
   exact intervalIntegral.integral_eq_sub_of_hasDerivAt h_deriv h_intble_real
 
-/-- **The winding number formula under the natural avoidance hypothesis.** The formula
-`(2πi)⁻¹ (log (b - q) - log (a - q))` holds whenever the affine-parametrised reference point
-avoids the segment, with no restriction to the slit plane. For nonreal `q` the slit-plane
-condition is automatic; for real `q` beyond the far endpoint, both `Complex.log` terms share
-the branch offset `πi`, which cancels in the difference. -/
+/-- *The winding number formula under the natural avoidance hypothesis.* The formula
+$`(2\pi i)^{-1} (\log(b - q) - \log(a - q))` holds whenever the affine-parametrised reference point
+avoids the segment, with no restriction to the slit plane. For nonreal {lean}`q` the slit-plane
+condition is automatic; for real {lean}`q` beyond the far endpoint, both {name}`Complex.log` terms
+share the branch offset $`\pi i`, which cancels in the difference. -/
 theorem windingNumber_segment_of_ne (hv : v ≠ 0)
     (hne : ∀ t ∈ uIcc a b, (t : ℂ) ≠ q) :
     windingNumber (fun t : ℝ ↦ v * (t : ℂ) + z₀) a b (v * q + z₀)

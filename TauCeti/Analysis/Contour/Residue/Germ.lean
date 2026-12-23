@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Meromorphic.OrderFiltration
 public import TauCeti.Analysis.Contour.Residue.SimplePole
 import TauCeti.Analysis.Meromorphic.Basic
 
+set_option doc.verso true
+
 /-!
 # Residues on meromorphic germs
 
@@ -18,7 +20,7 @@ This identifies the one-dimensional obstruction to removing a simple pole.
 
 ## References
 
-* Lars V. Ahlfors, *Complex Analysis*, Chapter 4, §3.
+* Lars V. Ahlfors, _Complex Analysis_, Chapter 4, §3.
 -/
 
 public noncomputable section
@@ -91,8 +93,8 @@ theorem residue_coordinate_inv (a : ℂ) : residue a (coordinate a)⁻¹ = 1 := 
     exact (Germ.coe_inv (fun z : ℂ ↦ z - a)).symm
   rw [heq, residue_mk, Contour.residue_sub_inv]
 
-/-- For an analytic germ `g`, the residue of `g/(z-a)` at `a` is `g a`; that is, the coefficient
-of `(z-a)^0` of an analytic germ is its value at `a`. -/
+/-- For an analytic germ {lean}`g`, the residue of $`g/(z-a)` at {lean}`a` is {lean}`g a`; that is,
+the coefficient of $`(z-a)^0` of an analytic germ is its value at {lean}`a`. -/
 theorem residue_coordinate_inv_mul_mk_of_analyticAt {g : ℂ → ℂ} (hg : AnalyticAt ℂ g a) :
     residue a ((coordinate a)⁻¹ * mk g hg.meromorphicAt) = g a := by
   have hc : coordinate a = mk (fun z ↦ z - a) ((MeromorphicAt.id a).sub (.const a a)) :=

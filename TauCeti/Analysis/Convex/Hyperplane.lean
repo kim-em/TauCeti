@@ -7,32 +7,39 @@ module
 
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import TauCeti.Analysis.Convex.Width
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hyperplanes and the sets they hit
 
-A hyperplane of a real inner product space `E` is described by parameters `p = (u, τ) ∈ E × ℝ`,
-as `hyperplane p = {x | ⟪x, u⟫ = τ}`; for `u = 0` this is the whole space or empty. This file
-describes the parameters of the hyperplanes that hit a given set `K`.
+A hyperplane of a real inner product space $`E` is described by parameters
+$`p = (u, \tau) \in E \times \mathbb{R}`, as
+$`\operatorname{hyperplane}(p) = \{x \mid \langle x, u \rangle = \tau\}`; for $`u = 0` this is the
+whole space or empty. This file describes the parameters of the hyperplanes that hit a given set
+$`K`.
 
-For a compact `K` these parameters form a closed set. For a bounded convex `K` and fixed `u`, the
-offsets `τ` of the hyperplanes hitting `K` form an interval with endpoints `-h_K(-u)` and `h_K(u)`
-(`h_K` the support function `Set.realSupportFunction`), whose length is the width `w_K(u)`
-(`Set.widthFunction`).
+For a compact $`K` these parameters form a closed set. For a bounded convex $`K` and fixed $`u`, the
+offsets $`\tau` of the hyperplanes hitting $`K` form an interval with endpoints $`-h_K(-u)` and
+$`h_K(u)` ($`h_K` the support function {name}`Set.realSupportFunction`), whose length is the width
+$`w_K(u)` ({name}`Set.widthFunction`).
 
 ## Main definitions
 
-* `TauCeti.hyperplane`: the hyperplane `{x | ⟪x, u⟫ = τ}` with parameters `(u, τ)`.
+* {forward}`TauCeti.hyperplane`: the hyperplane $`\{x \mid \langle x, u \rangle = \tau\}` with
+  parameters $`(u, \tau)`.
 
 ## Main results
 
-* `TauCeti.isClosed_setOf_hyperplane_inter_nonempty`: the parameters of the hyperplanes hitting a
-  compact set form a closed set.
-* `TauCeti.setOf_hyperplane_inter_nonempty_subset_Icc`,
-  `TauCeti.Ioo_subset_setOf_hyperplane_inter_nonempty`: the offsets of the hyperplanes with normal
-  vector `u` hitting a bounded convex `K` lie between the open and the closed interval with
-  endpoints `-h_K(-u)` and `h_K(u)`.
-* `TauCeti.volume_setOf_hyperplane_inter_nonempty`: the set of these offsets has length `w_K(u)`.
+* {forward}`TauCeti.isClosed_setOf_hyperplane_inter_nonempty`: the parameters of the hyperplanes
+  hitting a compact set form a closed set.
+* {forward}`TauCeti.setOf_hyperplane_inter_nonempty_subset_Icc`,
+  {forward}`TauCeti.Ioo_subset_setOf_hyperplane_inter_nonempty`: the offsets of the hyperplanes with
+  normal vector $`u` hitting a bounded convex $`K` lie between the open and the closed interval with
+  endpoints $`-h_K(-u)` and $`h_K(u)`.
+* {forward}`TauCeti.volume_setOf_hyperplane_inter_nonempty`: the set of these offsets has length
+  $`w_K(u)`.
 -/
 
 public section
@@ -46,7 +53,7 @@ namespace TauCeti
 
 variable {E : Type*} [SeminormedAddCommGroup E] [InnerProductSpace ℝ E] {K : Set E}
 
-/-- The hyperplane `{x | ⟪x, u⟫ = τ}` with parameters `p = (u, τ)`. -/
+/-- The hyperplane $`\{x \mid \langle x, u \rangle = \tau\}` with parameters $`p = (u, \tau)`. -/
 def hyperplane (p : E × ℝ) : Set E :=
   {x | ⟪x, p.1⟫ = p.2}
 
@@ -67,8 +74,8 @@ theorem isClosed_setOf_hyperplane_inter_nonempty (hK : IsCompact K) :
   rw [hS]
   exact isClosedMap_fst_of_compactSpace _ (isClosed_eq (by fun_prop) (by fun_prop))
 
-/-- The offsets `τ` of the hyperplanes with normal vector `u` hitting a bounded set `K` lie in
-`[-h_K(-u), h_K(u)]`. -/
+/-- The offsets $`\tau` of the hyperplanes with normal vector {lean}`u` hitting a bounded set
+{lean}`K` lie in $`[-h_K(-u), h_K(u)]`. -/
 theorem setOf_hyperplane_inter_nonempty_subset_Icc (hK : IsBounded K) (u : E) :
     {τ : ℝ | (hyperplane (u, τ) ∩ K).Nonempty} ⊆
       Icc (-realSupportFunction K (-u)) (realSupportFunction K u) := by
@@ -78,8 +85,8 @@ theorem setOf_hyperplane_inter_nonempty_subset_Icc (hK : IsBounded K) (u : E) :
   rw [inner_neg_right] at h
   exact ⟨neg_le.mp h, le_realSupportFunction hxK (hK.image_inner u).bddAbove⟩
 
-/-- Every offset `τ` in `(-h_K(-u), h_K(u))` is that of a hyperplane with normal vector `u` hitting
-the bounded convex set `K`. -/
+/-- Every offset $`\tau` in $`(-h_K(-u), h_K(u))` is that of a hyperplane with normal vector
+{lean}`u` hitting the bounded convex set {lean}`K`. -/
 theorem Ioo_subset_setOf_hyperplane_inter_nonempty (hK : IsBounded K) (hKc : Convex ℝ K) (u : E) :
     Ioo (-realSupportFunction K (-u)) (realSupportFunction K u) ⊆
       {τ : ℝ | (hyperplane (u, τ) ∩ K).Nonempty} := by
@@ -101,8 +108,8 @@ theorem Ioo_subset_setOf_hyperplane_inter_nonempty (hK : IsBounded K) (hKc : Con
     (by simpa using ⟨hy.le, hx.le⟩ : τ ∈ Icc _ _)
   exact ⟨z, by simpa using hz, hzK⟩
 
-/-- For a fixed normal vector `u`, the offsets `τ` of the hyperplanes hitting a bounded convex
-set `K` form a set of length the width `w_K(u)`. -/
+/-- For a fixed normal vector {lean}`u`, the offsets $`\tau` of the hyperplanes hitting a bounded
+convex set {lean}`K` form a set of length the width $`w_K(u)`. -/
 theorem volume_setOf_hyperplane_inter_nonempty (hK : IsBounded K) (hKc : Convex ℝ K) (u : E) :
     volume {τ : ℝ | (hyperplane (u, τ) ∩ K).Nonempty} = ENNReal.ofReal (widthFunction K u) := by
   rw [widthFunction_def, ← sub_neg_eq_add]

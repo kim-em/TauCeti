@@ -19,46 +19,56 @@ import Mathlib.Analysis.Normed.Module.Convex
 import Mathlib.Topology.Algebra.Group.Pointwise
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 import TauCeti.Topology.MetricSpace.HausdorffDistance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Constructions on convex bodies
 
-A continuous linear map `f : V →L[ℝ] W` sends convex, compact, nonempty sets to convex, compact,
-nonempty sets, so it pushes a convex body `K` of `V` forward to the convex body `K.map f` of `W`
-with carrier `f '' K`. This is how a convex body is carried along a change of coordinates, for
-instance to transport the successive minima of a lattice with respect to a body along a linear
-equivalence. A convex body with `0` in its interior is a compact neighbourhood of `0`, so it forces
-the ambient normed space to be finite-dimensional
-(`ConvexBody.finiteDimensional_of_zero_mem_interior`).
+A continuous linear map $`f` from $`V` to $`W` sends convex, compact, nonempty sets to convex,
+compact, nonempty sets, so it pushes a convex body $`K` of $`V` forward to the convex body $`f(K)`
+of $`W` with carrier $`f '' K`. This is how a convex body is carried along a change of coordinates,
+for instance to transport the successive minima of a lattice with respect to a body along a linear
+equivalence. A convex body with $`0` in its interior is a compact neighbourhood of $`0`, so it
+forces the ambient normed space to be finite-dimensional
+({forward}`ConvexBody.finiteDimensional_of_zero_mem_interior`).
 
-In a proper real seminormed space `V`, every closed metric ball `Metric.closedBall x r` of
-nonnegative radius `r` is likewise convex, compact, and nonempty, giving `ConvexBody.closedBall`.
+In a proper real seminormed space $`V`, every closed metric ball {name}`Metric.closedBall` with
+center $`x` and radius $`r` of nonnegative radius $`r` is likewise convex, compact, and nonempty,
+giving {forward}`ConvexBody.closedBall`.
 
-The closed unit ball `ConvexBody.closedUnitBall E` has dilates given by closed balls of radius
-`t ≥ 0` and contains the origin in its interior. These facts identify successive minima for the
-closed unit ball with lengths of lattice vectors.
+The closed unit ball {forward}`ConvexBody.closedUnitBall` of $`E` has dilates given by closed balls
+of radius $`t \ge 0` and contains the origin in its interior. These facts identify successive minima
+for the closed unit ball with lengths of lattice vectors.
 
-For the Hausdorff metric on convex bodies, the Minkowski sum with a fixed body is `1`-Lipschitz
-(`ConvexBody.lipschitzWith_add_right`, `ConvexBody.lipschitzWith_add_left`), and the image under
-a continuous linear map `f` is `‖f‖₊`-Lipschitz (`ConvexBody.lipschitzWith_map`). In a real normed
-space, a point outside a convex body `K` lies outside every body close to `K`
-(`ConvexBody.eventually_notMem_of_notMem`), and an interior point of `K` lies in every body close
-to `K` (`ConvexBody.eventually_mem_of_mem_interior`, by separating the point from a body that
+For the Hausdorff metric on convex bodies, the Minkowski sum with a fixed body is $`1`-Lipschitz
+({forward}`ConvexBody.lipschitzWith_add_right`, {forward}`ConvexBody.lipschitzWith_add_left`), and
+the image under a continuous linear map $`f` is $`\lVert f \rVert_+`-Lipschitz
+({forward}`ConvexBody.lipschitzWith_map`). In a real normed space, a point outside a convex body
+$`K` lies outside every body close to $`K` ({forward}`ConvexBody.eventually_notMem_of_notMem`), and
+an interior point of $`K` lies in every body close to $`K`
+({forward}`ConvexBody.eventually_mem_of_mem_interior`, by separating the point from a body that
 misses it).
 
 ## Main definitions
 
-* `ConvexBody.map f K`: the image of the convex body `K` under the continuous linear map `f`.
-* `ConvexBody.closedBall x r hr`: `Metric.closedBall x r` (`0 ≤ r`) as a convex body in a proper
-  real seminormed space.
-* `ConvexBody.closedUnitBall E`: the closed unit ball of a proper real normed space.
+* {forward}`ConvexBody.map` $`f` $`K`: the image of the convex body $`K` under the continuous linear
+  map $`f`.
+* {forward}`ConvexBody.closedBall` $`x` $`r` hr: {name}`Metric.closedBall` with center $`x` and
+  radius $`r` ($`0 \le r`) as a convex body in a proper real seminormed space.
+* {forward}`ConvexBody.closedUnitBall` of $`E`: the closed unit ball of a proper real normed space.
 
 ## References
 
 The Hausdorff-metric results are adapted from the lean-MSSS project
-(`https://github.com/bjbraams/lean-MSSS`, file `MSSS/StochasticGeometry/IntegralGeometry.lean`):
-`lipschitzWith_add_right_convexBody`, `eventually_notMem_convexBody_of_notMem` and
-`eventually_mem_convexBody_of_mem_interior`. The proofs were rewritten in the general setting.
+([https://github.com/bjbraams/lean-MSSS][leanMSSS], file
+MSSS/StochasticGeometry/IntegralGeometry.lean): the source's Lipschitz lemma for the Minkowski sum
+with a convex body, its lemma that a point outside a convex body stays outside nearby bodies and its
+lemma that an interior point of a convex body lies in nearby bodies. The proofs were rewritten in
+the general setting.
+
+[leanMSSS]: https://github.com/bjbraams/lean-MSSS
 -/
 
 public section
@@ -97,8 +107,8 @@ theorem map_comp (g : W →L[ℝ] X) (f : V →L[ℝ] W) (K : ConvexBody V) :
 
 end Map
 
-/-- A convex body with `0` in its interior lives in a finite-dimensional space: it contains a
-compact neighbourhood of `0`, so `E` is locally compact (Riesz's theorem). -/
+/-- A convex body with $`0` in its interior lives in a finite-dimensional space: it contains a
+compact neighbourhood of $`0`, so {lean}`E` is locally compact (Riesz's theorem). -/
 theorem finiteDimensional_of_zero_mem_interior {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {K : ConvexBody E} (hK : 0 ∈ interior (K : Set E)) : FiniteDimensional ℝ E :=
   haveI := K.isCompact.locallyCompactSpace_of_mem_nhds_of_addGroup
@@ -109,27 +119,28 @@ section ClosedBall
 
 variable {V : Type*} [SeminormedAddCommGroup V] [NormedSpace ℝ V] [ProperSpace V]
 
-/-- The closed ball `Metric.closedBall x r` of nonnegative radius in a proper real seminormed
-space, packaged as a `ConvexBody`. -/
+/-- The closed ball {lean}`Metric.closedBall x r` of nonnegative radius in a proper real seminormed
+space, packaged as a {name}`ConvexBody`. -/
 def closedBall (x : V) (r : ℝ) (hr : 0 ≤ r) : ConvexBody V where
   carrier := Metric.closedBall x r
   convex' := convex_closedBall x r
   isCompact' := isCompact_closedBall x r
   nonempty' := Metric.nonempty_closedBall.2 hr
 
-/-- The carrier of `ConvexBody.closedBall x r hr` is `Metric.closedBall x r`. -/
+/-- The carrier of {lean}`ConvexBody.closedBall x r hr` is {lean}`Metric.closedBall x r`. -/
 @[simp, norm_cast]
 theorem coe_closedBall (x : V) (r : ℝ) (hr : 0 ≤ r) :
     (closedBall x r hr : Set V) = Metric.closedBall x r :=
   (rfl)
 
-/-- Membership in `ConvexBody.closedBall x r hr` reduces to `dist y x ≤ r`. -/
+/-- Membership in {lean}`ConvexBody.closedBall x r hr` reduces to {lean}`dist y x ≤ r`. -/
 @[simp]
 theorem mem_closedBall {x y : V} {r : ℝ} {hr : 0 ≤ r} :
     y ∈ closedBall x r hr ↔ dist y x ≤ r :=
   Metric.mem_closedBall
 
-/-- For `0 < r`, the center `x` belongs to the interior of `ConvexBody.closedBall x r hr.le`. -/
+/-- For $`0 < r`, the center {lean}`x` belongs to the interior of
+{lean}`ConvexBody.closedBall x r hr.le`. -/
 theorem mem_interior_closedBall_self (x : V) {r : ℝ} (hr : 0 < r) :
     x ∈ interior (closedBall x r hr.le : Set V) :=
   Metric.ball_subset_interior_closedBall (Metric.mem_ball_self hr)
@@ -156,8 +167,8 @@ theorem coe_closedUnitBall [ProperSpace E] :
 
 variable {K : ConvexBody E}
 
-/-- For a convex body `K` that is the closed unit ball and `t ≥ 0`, the dilate `t • K` is the
-closed ball of radius `t`. -/
+/-- For a convex body {lean}`K` that is the closed unit ball and $`t \ge 0`, the dilate $`t \cdot K`
+is the closed ball of radius {lean}`t`. -/
 theorem mem_smul_iff_norm_le_of_coe_eq_closedBall (hK : (K : Set E) = Metric.closedBall 0 1) {t : ℝ}
     (ht : 0 ≤ t) {x : E} : x ∈ t • (K : Set E) ↔ ‖x‖ ≤ t := by
   rw [hK, smul_closedBall t 0 zero_le_one, smul_zero, Real.norm_eq_abs, abs_of_nonneg ht,
@@ -180,8 +191,8 @@ open scoped Topology
 
 variable {V : Type*}
 
-/-- Taking the Minkowski sum with a fixed convex body `B` is `1`-Lipschitz for the Hausdorff
-metric: `edist (K + B) (L + B) ≤ edist K L`. -/
+/-- Taking the Minkowski sum with a fixed convex body {lean}`B` is $`1`-Lipschitz for the Hausdorff
+metric: $`\operatorname{edist}(K + B, L + B) \le \operatorname{edist}(K, L)`. -/
 theorem lipschitzWith_add_right [SeminormedAddCommGroup V] [NormedSpace ℝ V] (B : ConvexBody V) :
     LipschitzWith 1 fun K : ConvexBody V ↦ K + B := by
   /- A point `x + b` of `K + B` is as close to the translate `L + b ⊆ L + B` as `x` is to `L`. -/
@@ -198,14 +209,14 @@ theorem lipschitzWith_add_right [SeminormedAddCommGroup V] [NormedSpace ℝ V] (
   exact hausdorffEDist_le_of_infEDist (fun z hz ↦ key hz)
     (fun z hz ↦ edist_comm K L ▸ key hz)
 
-/-- Taking the Minkowski sum with a fixed convex body `B` on the left is `1`-Lipschitz for the
-Hausdorff metric. -/
+/-- Taking the Minkowski sum with a fixed convex body {lean}`B` on the left is $`1`-Lipschitz for
+the Hausdorff metric. -/
 theorem lipschitzWith_add_left [SeminormedAddCommGroup V] [NormedSpace ℝ V] (B : ConvexBody V) :
     LipschitzWith 1 fun K : ConvexBody V ↦ B + K := by
   simpa only [add_comm B] using lipschitzWith_add_right B
 
-/-- The image under a continuous linear map `f` is `‖f‖₊`-Lipschitz for the Hausdorff metric:
-`edist (K.map f) (L.map f) ≤ ‖f‖₊ * edist K L`. -/
+/-- The image under a continuous linear map {lean}`f` is {lean}`‖f‖₊`-Lipschitz for the Hausdorff
+metric: {lean}`∀ K L : ConvexBody V, edist (K.map f) (L.map f) ≤ ‖f‖₊ * edist K L`. -/
 theorem lipschitzWith_map {W : Type*} [SeminormedAddCommGroup V] [NormedSpace ℝ V]
     [SeminormedAddCommGroup W] [NormedSpace ℝ W] (f : V →L[ℝ] W) :
     LipschitzWith ‖f‖₊ (map f) := by
@@ -215,8 +226,8 @@ theorem lipschitzWith_map {W : Type*} [SeminormedAddCommGroup V] [NormedSpace �
 
 variable [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- A point outside a convex body `K` lies outside every convex body close enough to `K` in the
-Hausdorff metric. -/
+/-- A point outside a convex body {lean}`K` lies outside every convex body close enough to {lean}`K`
+in the Hausdorff metric. -/
 theorem eventually_notMem_of_notMem {K : ConvexBody V} {x : V} (hx : x ∉ K) :
     ∀ᶠ L in 𝓝 K, x ∉ L := by
   have hpos := (K.isClosed.notMem_iff_infDist_pos K.nonempty).1 hx
@@ -224,8 +235,8 @@ theorem eventually_notMem_of_notMem {K : ConvexBody V} {x : V} (hx : x ∉ K) :
   rw [mem_ball, ← hausdorffDist_coe] at hL
   exact (infDist_le_hausdorffDist_of_mem hxL hausdorffEDist_ne_top).not_gt hL
 
-/-- An interior point of a convex body `K` lies in every convex body close enough to `K` in the
-Hausdorff metric. -/
+/-- An interior point of a convex body {lean}`K` lies in every convex body close enough to {lean}`K`
+in the Hausdorff metric. -/
 theorem eventually_mem_of_mem_interior {K : ConvexBody V} {x : V}
     (hx : x ∈ interior (K : Set V)) : ∀ᶠ L in 𝓝 K, x ∈ L := by
   obtain ⟨ε, hε, hball⟩ := isOpen_iff.1 isOpen_interior x hx

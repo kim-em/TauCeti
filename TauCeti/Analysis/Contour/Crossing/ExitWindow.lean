@@ -11,6 +11,9 @@ public import TauCeti.Analysis.Contour.ExitTime
 public import TauCeti.Analysis.Contour.PwC1ImmersionOn
 import TauCeti.Analysis.Contour.InvSubCPVExistence
 import TauCeti.Analysis.Contour.Cauchy.PrincipalValue.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equal-radius cap windows at crossings
@@ -20,36 +23,39 @@ joins its endpoints by a circular cap.  The two endpoints must lie on the same c
 crossed point: otherwise the cap does not join both of them.  This file obtains those endpoints
 from the left and right first-exit times at a common spatial radius.
 
-`exitCapWindow` packages the resulting interval and the branch-sensitive cap sweep from
-`Crossing.CapAngle` as a `CircularCapWindow`.  Its characteristic API proves that both endpoint
-chords have the prescribed nonnegative norm and the cap joins the original curve, including at
-radius zero.  A positive radius places the crossing strictly inside the window.
-`exitCapWindows` applies the construction to the sorted members of a finite crossing set;
-crossings separated by more than twice the ambient half-width (`2 * δ < |t - t'|`) produce
-nonoverlapping, hence pairwise disjoint, cap windows.
+{forward (full := TauCeti.Contour.exitCapWindow)}`exitCapWindow` packages the resulting interval and
+the branch-sensitive cap sweep from {module}`TauCeti.Analysis.Contour.Crossing.CapAngle` as a
+{forward_lean (ns := TauCeti.Contour)}`CircularCapWindow`. Its characteristic API proves that both
+endpoint chords have the prescribed nonnegative norm and the cap joins the original curve, including
+at radius zero. A positive radius places the crossing strictly inside the window.
+{forward (full := TauCeti.Contour.exitCapWindows)}`exitCapWindows` applies the construction to the
+sorted members of a finite crossing set; crossings separated by more than twice the ambient
+half-width ($`2 \cdot \delta < |t - t'|`) produce nonoverlapping, hence pairwise disjoint, cap
+windows.
 
 This is the window construction and local analytic calculation in Proposition 2.2.
-`exists_radius_hasCauchyPVAt_exitCapWindow` evaluates the principal value on each generally
-asymmetric exit-time interval, and
-`windingNumber_sub_cap_exitCapWindow_eq_crossingAngle_div_two_pi` then identifies the local loop
-with its crossing angle.
+{forward (full := TauCeti.Contour.exists_radius_hasCauchyPVAt_exitCapWindow)}`exists_radius_hasCauchyPVAt_exitCapWindow`
+evaluates the principal value on each generally asymmetric exit-time interval, and
+{forward (full := TauCeti.Contour.windingNumber_sub_cap_exitCapWindow_eq_crossingAngle_div_two_pi)}`windingNumber_sub_cap_exitCapWindow_eq_crossingAngle_div_two_pi`
+then identifies the local loop with its crossing angle.
 
 ## Main definitions
 
-* `TauCeti.Contour.exitCapWindow` -- the cap window determined by two first-exit times.
-* `TauCeti.Contour.exitCapWindows` -- the corresponding list for a finite crossing set.
+* {forward}`TauCeti.Contour.exitCapWindow` -- the cap window determined by two first-exit times.
+* {forward}`TauCeti.Contour.exitCapWindows` -- the corresponding list for a finite crossing set.
 
 ## Main results
 
-* `TauCeti.Contour.cap_exitCapWindow_lower_eq` and
-  `TauCeti.Contour.cap_exitCapWindow_upper_eq` -- the cap joins the original curve at both
+* {forward}`TauCeti.Contour.cap_exitCapWindow_lower_eq` and
+  {forward}`TauCeti.Contour.cap_exitCapWindow_upper_eq` -- the cap joins the original curve at both
   endpoints.
-* `TauCeti.Contour.pairwise_disjoint_interval_exitCapWindows` -- the finite windows are pairwise
-  disjoint, in the shape `Crossing.FiniteExcision` consumes.
-* `TauCeti.Contour.exists_radius_hasCauchyPVAt_exitCapWindow` -- sufficiently small exit-time
-  windows have the boundary-argument principal value.
-* `TauCeti.Contour.windingNumber_sub_cap_exitCapWindow_eq_crossingAngle_div_two_pi` -- the exact
-  local angle contribution, once the principal value on the asymmetric exit-time window is
+* {forward}`TauCeti.Contour.pairwise_disjoint_interval_exitCapWindows` -- the finite windows are
+  pairwise disjoint, in the shape {module}`TauCeti.Analysis.Contour.Crossing.FiniteExcision`
+  consumes.
+* {forward}`TauCeti.Contour.exists_radius_hasCauchyPVAt_exitCapWindow` -- sufficiently small
+  exit-time windows have the boundary-argument principal value.
+* {forward}`TauCeti.Contour.windingNumber_sub_cap_exitCapWindow_eq_crossingAngle_div_two_pi` -- the
+  exact local angle contribution, once the principal value on the asymmetric exit-time window is
   supplied alongside the standing continuity, tangent, and radius hypotheses.
 
 ## References
@@ -69,16 +75,17 @@ namespace TauCeti.Contour
 
 open Filter Set Topology
 
-/-- The circular-cap window whose endpoints are the first exits from the radius-`ε` circle on
-the two sides of a crossing `t₀`.  Those exits are searched in the ambient window
-`[t₀ - δ, t₀ + δ]`, so `δ` is the ambient half-width.  The endpoint bounds
-`ε ≤ ‖γ (t₀ - δ) - s‖` and `ε ≤ ‖γ (t₀ + δ) - s‖` certify that the defining sets are nonempty;
-without such witnesses, an empty defining set gives the corresponding junk value `0`.  The
-parameters `L_R`, `L_L` are the right- and left-hand tangent limits of `γ` at `t₀`, passed right
-before left as in `crossingCapSweep`; exchanging them selects a different cap.  The cap starts in
-the direction of the left endpoint chord and sweeps by `crossingCapSweep`, the tangent-selected
-representative of the endpoint angle, which tends to `-crossingAngle γ t₀` as the endpoints
-approach `t₀` (`tendsto_crossingCapSweep`). -/
+/-- The circular-cap window whose endpoints are the first exits from the radius-{lean}`ε` circle on
+the two sides of a crossing {lean}`t₀`. Those exits are searched in the ambient window
+$`[t_0 - \delta, t_0 + \delta]`, so {lean}`δ` is the ambient half-width. The endpoint bounds
+{lean}`ε ≤ ‖γ (t₀ - δ) - s‖` and {lean}`ε ≤ ‖γ (t₀ + δ) - s‖` certify that the defining sets are
+nonempty; without such witnesses, an empty defining set gives the corresponding junk value $`0`. The
+parameters {lean}`L_R`, {lean}`L_L` are the right- and left-hand tangent limits of {lean}`γ` at
+{lean}`t₀`, passed right before left as in {name}`crossingCapSweep`; exchanging them selects a
+different cap. The cap starts in the direction of the left endpoint chord and sweeps by
+{name}`crossingCapSweep`, the tangent-selected representative of the endpoint angle, which tends to
+{lean}`-crossingAngle γ t₀` as the endpoints approach {lean}`t₀` ({name}`tendsto_crossingCapSweep`).
+-/
 def exitCapWindow (γ : ℝ → ℂ) (s : ℂ) (t₀ δ ε : ℝ) (L_R L_L : ℂ) : CircularCapWindow where
   radius := ε
   lower := firstExitTimeLeft γ t₀ δ s ε
@@ -111,9 +118,10 @@ def exitCapWindow (γ : ℝ → ℂ) (s : ℂ) (t₀ δ ε : ℝ) (L_R L_L : ℂ
         crossingCapSweep γ t₀ L_R L_L (γ (firstExitTimeLeft γ t₀ δ s ε) - s)
           (γ (firstExitTimeRight γ t₀ δ s ε) - s) := (rfl)
 
-/-- **The left exit time is strictly left of the crossing.**  If `γ` is continuous on the left
-half of the ambient window, passes through `s` at `t₀`, and the ambient left endpoint lies at
-distance at least `ε > 0` from `s`, the window's lower endpoint is strictly below `t₀`. -/
+/-- *The left exit time is strictly left of the crossing.* If {lean}`γ` is continuous on the left
+half of the ambient window, passes through {lean}`s` at {lean}`t₀`, and the ambient left endpoint
+lies at distance at least $`\varepsilon > 0` from {lean}`s`, the window's lower endpoint is strictly
+below {lean}`t₀`. -/
 theorem exitCapWindow_lower_lt {γ : ℝ → ℂ} {s : ℂ} {t₀ δ ε : ℝ} {L_R L_L : ℂ}
     (hδ : 0 ≤ δ) (hε : 0 < ε) (h_at : γ t₀ = s)
     (hγ : ContinuousOn γ (Icc (t₀ - δ) t₀)) (hεL : ε ≤ ‖γ (t₀ - δ) - s‖) :
@@ -121,8 +129,8 @@ theorem exitCapWindow_lower_lt {γ : ℝ → ℂ} {s : ℂ} {t₀ δ ε : ℝ} {
   rw [exitCapWindow_lower]
   exact firstExitTimeLeft_lt hδ hγ (by simpa [h_at] using hε) hεL
 
-/-- **The right exit time is strictly right of the crossing.**  The mirror image of
-`exitCapWindow_lower_lt` on the right half of the ambient window. -/
+/-- *The right exit time is strictly right of the crossing.*  The mirror image of
+{name}`exitCapWindow_lower_lt` on the right half of the ambient window. -/
 theorem lt_exitCapWindow_upper {γ : ℝ → ℂ} {s : ℂ} {t₀ δ ε : ℝ} {L_R L_L : ℂ}
     (hδ : 0 ≤ δ) (hε : 0 < ε) (h_at : γ t₀ = s)
     (hγ : ContinuousOn γ (Icc t₀ (t₀ + δ))) (hεR : ε ≤ ‖γ (t₀ + δ) - s‖) :
@@ -130,8 +138,8 @@ theorem lt_exitCapWindow_upper {γ : ℝ → ℂ} {s : ℂ} {t₀ δ ε : ℝ} {
   rw [exitCapWindow_upper]
   exact lt_firstExitTimeRight hδ hγ (by simpa [h_at] using hε) hεR
 
-/-- **The left endpoint chord has the prescribed norm.**  At the left first-exit time the curve
-sits exactly on the circle of radius `ε ≥ 0` about `s`. -/
+/-- *The left endpoint chord has the prescribed norm.*  At the left first-exit time the curve
+sits exactly on the circle of radius $`\varepsilon \ge 0` about {lean}`s`. -/
 theorem norm_sub_exitCapWindow_lower_eq {γ : ℝ → ℂ} {s : ℂ} {t₀ δ ε : ℝ} {L_R L_L : ℂ}
     (hδ : 0 ≤ δ) (hε : 0 ≤ ε) (h_at : γ t₀ = s)
     (hγ : ContinuousOn γ (Icc (t₀ - δ) t₀)) (hεL : ε ≤ ‖γ (t₀ - δ) - s‖) :
@@ -139,8 +147,9 @@ theorem norm_sub_exitCapWindow_lower_eq {γ : ℝ → ℂ} {s : ℂ} {t₀ δ ε
   rw [exitCapWindow_lower]
   exact norm_sub_firstExitTimeLeft_eq hδ hγ (by simpa [h_at] using hε) hεL
 
-/-- **The right endpoint chord has the prescribed norm.**  The mirror image of
-`norm_sub_exitCapWindow_lower_eq`; together they put both endpoints on one circle about `s`. -/
+/-- *The right endpoint chord has the prescribed norm.* The mirror image of
+{name}`norm_sub_exitCapWindow_lower_eq`; together they put both endpoints on one circle about
+{lean}`s`. -/
 theorem norm_sub_exitCapWindow_upper_eq {γ : ℝ → ℂ} {s : ℂ} {t₀ δ ε : ℝ} {L_R L_L : ℂ}
     (hδ : 0 ≤ δ) (hε : 0 ≤ ε) (h_at : γ t₀ = s)
     (hγ : ContinuousOn γ (Icc t₀ (t₀ + δ))) (hεR : ε ≤ ‖γ (t₀ + δ) - s‖) :
@@ -149,8 +158,8 @@ theorem norm_sub_exitCapWindow_upper_eq {γ : ℝ → ℂ} {s : ℂ} {t₀ δ ε
   exact norm_sub_firstExitTimeRight_eq hδ hγ (by simpa [h_at] using hε) hεR
 
 /-- The bundled cap of an exit-time window, spelled through the window's own endpoints: once the
-left endpoint chord has norm `ε`, it is the circular cap of that chord's radius sweeping from the
-chord's argument by `crossingCapSweep`. -/
+left endpoint chord has norm {lean}`ε`, it is the circular cap of that chord's radius sweeping from
+the chord's argument by {name}`crossingCapSweep`. -/
 theorem cap_exitCapWindow_eq_circleCap {γ : ℝ → ℂ} {s : ℂ} {t₀ δ ε : ℝ} {L_R L_L : ℂ}
     (hnorm : ‖γ (exitCapWindow γ s t₀ δ ε L_R L_L).lower - s‖ = ε) :
     (exitCapWindow γ s t₀ δ ε L_R L_L).cap s =
@@ -164,8 +173,8 @@ theorem cap_exitCapWindow_eq_circleCap {γ : ℝ → ℂ} {s : ℂ} {t₀ δ ε 
   rw [CircularCapWindow.cap_apply, circleCap_apply, exitCapWindow_radius, hnorm,
     exitCapWindow_startAngle, exitCapWindow_endAngle, exitCapWindow_lower, exitCapWindow_upper]
 
-/-- **The cap meets the curve at the left endpoint.**  The cap starts in the direction of the
-left first-exit chord, so its initial value is `γ` at that exit time. -/
+/-- *The cap meets the curve at the left endpoint.*  The cap starts in the direction of the
+left first-exit chord, so its initial value is {lean}`γ` at that exit time. -/
 theorem cap_exitCapWindow_lower_eq {γ : ℝ → ℂ} {s : ℂ} {t₀ δ ε : ℝ} {L_R L_L : ℂ}
     (hδ : 0 ≤ δ) (hε : 0 ≤ ε) (h_at : γ t₀ = s)
     (hγ : ContinuousOn γ (Icc (t₀ - δ) t₀)) (hεL : ε ≤ ‖γ (t₀ - δ) - s‖) :
@@ -177,9 +186,9 @@ theorem cap_exitCapWindow_lower_eq {γ : ℝ → ℂ} {s : ℂ} {t₀ δ ε : �
     Complex.norm_mul_exp_arg_mul_I]
   ring
 
-/-- **The cap meets the curve at the right endpoint.**  The companion of
-`cap_exitCapWindow_lower_eq`: the same cap ends at `γ` of the right first-exit time, so the
-excised curve is continuous at both ends of the window, including when the exits coincide. -/
+/-- *The cap meets the curve at the right endpoint.* The companion of
+{name}`cap_exitCapWindow_lower_eq`: the same cap ends at {lean}`γ` of the right first-exit time, so
+the excised curve is continuous at both ends of the window, including when the exits coincide. -/
 theorem cap_exitCapWindow_upper_eq {γ : ℝ → ℂ} {s : ℂ} {t₀ δ ε : ℝ} {L_R L_L : ℂ}
     (hδ : 0 ≤ δ) (hε : 0 ≤ ε) (h_at : γ t₀ = s)
     (hγ : ContinuousOn γ (Icc (t₀ - δ) (t₀ + δ)))
@@ -218,7 +227,7 @@ theorem sum_exitCapWindows {M : Type*} [AddCommMonoid M] (f : CircularCapWindow 
   rw [exitCapWindows, List.map_map, ← List.sum_toFinset _ (T.sort_nodup (· ≤ ·))]
   simp
 
-/-- Membership in `exitCapWindows` means being the exit-time window of a listed crossing. -/
+/-- Membership in {name}`exitCapWindows` means being the exit-time window of a listed crossing. -/
 @[simp] theorem mem_exitCapWindows_iff {γ : ℝ → ℂ} {s : ℂ} {T : Finset ℝ} {δ ε : ℝ}
     {L_R L_L : ℝ → ℂ} {W : CircularCapWindow} :
     W ∈ exitCapWindows γ s T δ ε L_R L_L ↔
@@ -230,8 +239,8 @@ theorem sum_exitCapWindows {M : Type*} [AddCommMonoid M] (f : CircularCapWindow 
   · rintro ⟨t, ht, rfl⟩
     exact ⟨t, ht, rfl⟩
 
-/-- Every listed window carries the common spatial radius.  Thus one result depending on `ε` can
-be applied uniformly across the family; simultaneous excision itself only requires each radius
+/-- Every listed window carries the common spatial radius. Thus one result depending on {lean}`ε`
+can be applied uniformly across the family; simultaneous excision itself only requires each radius
 to be nonzero. -/
 theorem radius_eq_of_mem_exitCapWindows {γ : ℝ → ℂ} {s : ℂ} {T : Finset ℝ} {δ ε : ℝ}
     {L_R L_L : ℝ → ℂ} {W : CircularCapWindow} (hW : W ∈ exitCapWindows γ s T δ ε L_R L_L) :
@@ -239,7 +248,7 @@ theorem radius_eq_of_mem_exitCapWindows {γ : ℝ → ℂ} {s : ℂ} {T : Finset
   obtain ⟨t, -, rfl⟩ := mem_exitCapWindows_iff.mp hW
   exact exitCapWindow_radius
 
-/-- A listed window starts strictly after `a` when every ambient window does. -/
+/-- A listed window starts strictly after {lean}`a` when every ambient window does. -/
 theorem lt_lower_of_mem_exitCapWindows {γ : ℝ → ℂ} {s : ℂ} {T : Finset ℝ} {a δ ε : ℝ}
     {L_R L_L : ℝ → ℂ} {W : CircularCapWindow} (hδ : 0 ≤ δ) (ha : ∀ t ∈ T, a < t - δ)
     (hεL : ∀ t ∈ T, ε ≤ ‖γ (t - δ) - s‖) (hW : W ∈ exitCapWindows γ s T δ ε L_R L_L) :
@@ -248,7 +257,7 @@ theorem lt_lower_of_mem_exitCapWindows {γ : ℝ → ℂ} {s : ℂ} {T : Finset 
   rw [exitCapWindow_lower]
   exact (ha t ht).trans_le (firstExitTimeLeft_mem_Icc hδ (hεL t ht)).1
 
-/-- A listed window ends strictly before `b` when every ambient window does. -/
+/-- A listed window ends strictly before {lean}`b` when every ambient window does. -/
 theorem upper_lt_of_mem_exitCapWindows {γ : ℝ → ℂ} {s : ℂ} {T : Finset ℝ} {b δ ε : ℝ}
     {L_R L_L : ℝ → ℂ} {W : CircularCapWindow} (hδ : 0 ≤ δ) (hb : ∀ t ∈ T, t + δ < b)
     (hεR : ∀ t ∈ T, ε ≤ ‖γ (t + δ) - s‖) (hW : W ∈ exitCapWindows γ s T δ ε L_R L_L) :
@@ -270,7 +279,7 @@ theorem lower_lt_upper_of_mem_exitCapWindows {γ : ℝ → ℂ} {s : ℂ} {T : F
     (lt_exitCapWindow_upper hδ.le hε (h_at t ht)
       ((hγ t ht).mono (Icc_subset_Icc (by linarith) le_rfl)) (hεR t ht))
 
-/-- Every listed window's left endpoint chord has the common radius `ε ≥ 0`. -/
+/-- Every listed window's left endpoint chord has the common radius $`\varepsilon \ge 0`. -/
 theorem norm_sub_lower_eq_of_mem_exitCapWindows {γ : ℝ → ℂ} {s : ℂ} {T : Finset ℝ} {δ ε : ℝ}
     {L_R L_L : ℝ → ℂ} {W : CircularCapWindow} (hδ : 0 ≤ δ) (hε : 0 ≤ ε)
     (hγ : ∀ t ∈ T, ContinuousOn γ (Icc (t - δ) t))
@@ -280,7 +289,7 @@ theorem norm_sub_lower_eq_of_mem_exitCapWindows {γ : ℝ → ℂ} {s : ℂ} {T 
   obtain ⟨t, ht, rfl⟩ := mem_exitCapWindows_iff.mp hW
   exact norm_sub_exitCapWindow_lower_eq hδ hε (h_at t ht) (hγ t ht) (hεL t ht)
 
-/-- Every listed window's right endpoint chord has the common radius `ε ≥ 0`. -/
+/-- Every listed window's right endpoint chord has the common radius $`\varepsilon \ge 0`. -/
 theorem norm_sub_upper_eq_of_mem_exitCapWindows {γ : ℝ → ℂ} {s : ℂ} {T : Finset ℝ} {δ ε : ℝ}
     {L_R L_L : ℝ → ℂ} {W : CircularCapWindow} (hδ : 0 ≤ δ) (hε : 0 ≤ ε)
     (hγ : ∀ t ∈ T, ContinuousOn γ (Icc t (t + δ)))
@@ -291,7 +300,7 @@ theorem norm_sub_upper_eq_of_mem_exitCapWindows {γ : ℝ → ℂ} {s : ℂ} {T 
   exact norm_sub_exitCapWindow_upper_eq hδ hε (h_at t ht) (hγ t ht) (hεR t ht)
 
 /-- The curve meets the cap's initial point at a listed window's lower endpoint, in the shape
-`IsPiecewiseC1On.exciseCrossings` consumes. -/
+{name}`IsPiecewiseC1On.exciseCrossings` consumes. -/
 theorem eq_circleMap_startAngle_of_mem_exitCapWindows {γ : ℝ → ℂ} {s : ℂ} {T : Finset ℝ}
     {δ ε : ℝ} {L_R L_L : ℝ → ℂ} {W : CircularCapWindow} (hδ : 0 ≤ δ) (hε : 0 ≤ ε)
     (hγ : ∀ t ∈ T, ContinuousOn γ (Icc (t - δ) t))
@@ -303,7 +312,7 @@ theorem eq_circleMap_startAngle_of_mem_exitCapWindows {γ : ℝ → ℂ} {s : �
   exact (cap_exitCapWindow_lower_eq hδ hε (h_at t ht) (hγ t ht) (hεL t ht)).symm
 
 /-- The curve meets the cap's terminal point at a listed window's upper endpoint, in the shape
-`IsPiecewiseC1On.exciseCrossings` consumes. -/
+{name}`IsPiecewiseC1On.exciseCrossings` consumes. -/
 theorem eq_circleMap_endAngle_of_mem_exitCapWindows {γ : ℝ → ℂ} {s : ℂ} {T : Finset ℝ}
     {δ ε : ℝ} {L_R L_L : ℝ → ℂ} {W : CircularCapWindow} (hδ : 0 ≤ δ) (hε : 0 ≤ ε)
     (hγ : ∀ t ∈ T, ContinuousOn γ (Icc (t - δ) (t + δ))) (h_at : ∀ t ∈ T, γ t = s)
@@ -344,7 +353,7 @@ theorem pairwise_upper_lt_lower_exitCapWindows {γ : ℝ → ℂ} {s : ℂ} {T :
 
 
 /-- Strictly ordered exit-time cap windows are pairwise disjoint, the hypothesis shape of the
-simultaneous excision in `Crossing.FiniteExcision`. -/
+simultaneous excision in {module}`TauCeti.Analysis.Contour.Crossing.FiniteExcision`. -/
 theorem pairwise_disjoint_interval_exitCapWindows {γ : ℝ → ℂ} {s : ℂ} {T : Finset ℝ} {δ ε : ℝ}
     {L_R L_L : ℝ → ℂ} (hδ : 0 ≤ δ)
     (hεL : ∀ t ∈ T, ε ≤ ‖γ (t - δ) - s‖) (hεR : ∀ t ∈ T, ε ≤ ‖γ (t + δ) - s‖)
@@ -353,7 +362,7 @@ theorem pairwise_disjoint_interval_exitCapWindows {γ : ℝ → ℂ} {s : ℂ} {
   exact pairwise_disjoint_interval_of_pairwise_upper_lt_lower
     (pairwise_upper_lt_lower_exitCapWindows hδ hεL hεR hsep)
 
-/-- **A common spatial exit radius for a finite crossing family.**  If both ambient endpoints
+/-- *A common spatial exit radius for a finite crossing family.*  If both ambient endpoints
 stay away from the crossed point, one positive radius works on both sides of every crossing.
 For this radius, continuity places every crossing strictly inside its generated exit-time window.
 The empty family is included. -/
@@ -392,17 +401,17 @@ theorem exists_common_exitCapWindows_radius {γ : ℝ → ℂ} {s : ℂ} {T : Fi
     · intro t ht
       exact (hT ⟨t, ht⟩).elim
 
-/-- **The Cauchy principal value on an exit-time window.**  Around an interior crossing of a
-piecewise-`C¹` immersion, there is an ambient radius `R` and nonzero one-sided tangent limits such
-that every smaller ambient window inside `(a, b]` has the following property; no crossing-uniqueness
-hypothesis on the window is required.  For each positive spatial exit radius reached on both sides,
-the Cauchy-kernel principal value on the generally asymmetric interval between the two first exits
-is
+/-- *The Cauchy principal value on an exit-time window.* Around an interior crossing of a
+piecewise-$`C^1` immersion, there is an ambient radius $`R` and nonzero one-sided tangent limits
+such that every smaller ambient window inside $`(a, b]` has the following property; no
+crossing-uniqueness hypothesis on the window is required. For each positive spatial exit radius
+reached on both sides, the Cauchy-kernel principal value on the generally asymmetric interval
+between the two first exits is
 
-`i * (arg (-L_L / (γ(lower) - s)) + arg ((γ(upper) - s) / L_R))`.
+$`i \cdot \left(\arg\left(\frac{-L_L}{\gamma(\mathrm{lower}) - s}\right) + \arg\left(\frac{\gamma(\mathrm{upper}) - s}{L_R}\right)\right)`.
 
-The real logarithmic term vanishes because both exit chords have the same norm.  This is the
-analytic input that `windingNumber_sub_cap_exitCapWindow_eq_crossingAngle_div_two_pi` consumes in
+The real logarithmic term vanishes because both exit chords have the same norm. This is the analytic
+input that {forward}`windingNumber_sub_cap_exitCapWindow_eq_crossingAngle_div_two_pi` consumes in
 Hungerbühler--Wasem Proposition 2.2. -/
 theorem exists_radius_hasCauchyPVAt_exitCapWindow {γ : ℝ → ℂ} {s : ℂ} {a b t₀ : ℝ}
     (h_imm : IsPwC1ImmersionOn γ a b) (ht₀ : t₀ ∈ Ioo a b)
@@ -457,11 +466,11 @@ theorem exists_radius_hasCauchyPVAt_exitCapWindow {γ : ℝ → ℂ} {s : ℂ} {
   · rw [hnormR, hnormL] at htend
     simpa only [W, sub_self, Complex.ofReal_zero, zero_add] using htend
 
-/-- **The exact local angle contribution of one exit-time cap window.**  The winding number of
-the curve over the window minus that of its cap is `crossingAngle γ t₀ / 2π`.  Beyond the
-standing continuity, tangent, and radius hypotheses -- which already give equal endpoint radii
-and endpoint matching -- the only extra input is the principal value of `(z - s)⁻¹` along the
-generally asymmetric exit-time interval. -/
+/-- *The exact local angle contribution of one exit-time cap window.* The winding number of the
+curve over the window minus that of its cap is $`\operatorname{crossingAngle}(\gamma, t_0) / 2\pi`.
+Beyond the standing continuity, tangent, and radius hypotheses -- which already give equal endpoint
+radii and endpoint matching -- the only extra input is the principal value of $`(z - s)^{-1}` along
+the generally asymmetric exit-time interval. -/
 theorem windingNumber_sub_cap_exitCapWindow_eq_crossingAngle_div_two_pi {γ : ℝ → ℂ} {s : ℂ}
     {t₀ δ ε : ℝ} {L_R L_L : ℂ} (hδ : 0 < δ) (hε : 0 < ε) (h_at : γ t₀ = s)
     (hγ : ContinuousOn γ (Icc (t₀ - δ) (t₀ + δ)))

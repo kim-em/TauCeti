@@ -10,37 +10,40 @@ public import Mathlib.LinearAlgebra.Dual.Lemmas
 public import Mathlib.Topology.Instances.Real.Lemmas
 import Mathlib.LinearAlgebra.Dimension.FreeAndStrongRankCondition
 import Mathlib.Topology.Order.IntermediateValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convex images from connected fibres over hyperplanes
 
-Let `f : X → V*` be a map from a topological space to the dual of a real vector space whose
-components `x ↦ f x v` are continuous. This file gives Atiyah's criterion for the image of `f` to
-be convex: it suffices that for every hyperplane `W = ker φ ⊆ V` (`φ ≠ 0`) and every `ν ∈ V*`, the
-set of points `x` where `f x` agrees with `ν` on `W` is preconnected
-(`TauCeti.convex_range_of_isPreconnected_setOf_forall_mem_ker`).
+Let $`f : X \to V^*` be a map from a topological space to the dual of a real vector space whose
+components $`x \mapsto f x v` are continuous. This file gives Atiyah's criterion for the image of
+$`f` to be convex: it suffices that for every hyperplane $`W = \ker \varphi \subseteq V`
+($`\varphi \ne 0`) and every $`\nu \in V^*`, the set of points $`x` where $`f(x)` agrees with $`\nu`
+on $`W` is preconnected ({forward}`TauCeti.convex_range_of_isPreconnected_setOf_forall_mem_ker`).
 
-Indeed, for two values `a = f x` and `b = f y`, the points of the image agreeing with `a` on the
-hyperplane `W = ker (b - a)` form the affine line through `a` and `b`. The set of `z` with `f z`
-agreeing with `a` on `W` contains `x` and `y` and is preconnected, so by the intermediate value
-theorem, applied to `z ↦ f z η` for some `η` with `(b - a) η ≠ 0`, the image contains every point
-of the segment from `a` to `b`.
+Indeed, for two values $`a = f(x)` and $`b = f(y)`, the points of the image agreeing with $`a` on
+the hyperplane $`W = \ker (b - a)` form the affine line through $`a` and $`b`. The set of $`z` with
+$`f(z)` agreeing with $`a` on $`W` contains $`x` and $`y` and is preconnected, so by the
+intermediate value theorem, applied to $`z \mapsto f z \eta` for some $`\eta` with
+$`(b - a) \eta \ne 0`, the image contains every point of the segment from $`a` to $`b`.
 
-When `V` has dimension at most two, every hyperplane of `V` is spanned by one vector `ξ`, and the
-condition reads: every level set `{x | f x ξ = c}` of a component of `f` is preconnected
-(`TauCeti.convex_range_of_isPreconnected_setOf_apply_eq`). For moment maps of Hamiltonian torus
-actions this is how Atiyah deduces convexity of the image from the connectedness of the fibres of
-the moment maps of subtori of codimension one.
+When $`V` has dimension at most two, every hyperplane of $`V` is spanned by one vector $`\xi`, and
+the condition reads: every level set $`\{x \mid f(x)(\xi) = c\}` of a component of $`f` is
+preconnected ({forward}`TauCeti.convex_range_of_isPreconnected_setOf_apply_eq`). For moment maps of
+Hamiltonian torus actions this is how Atiyah deduces convexity of the image from the connectedness
+of the fibres of the moment maps of subtori of codimension one.
 
 ## Main results
 
-* `TauCeti.convex_range_of_isPreconnected_setOf_forall_mem_ker`: Atiyah's criterion.
-* `TauCeti.convex_range_of_isPreconnected_setOf_apply_eq`: in dimension at most two, connected
-  levels of the components give a convex image.
+* {forward}`TauCeti.convex_range_of_isPreconnected_setOf_forall_mem_ker`: Atiyah's criterion.
+* {forward}`TauCeti.convex_range_of_isPreconnected_setOf_apply_eq`: in dimension at most two,
+  connected levels of the components give a convex image.
 
 ## References
 
-* M. F. Atiyah, *Convexity and commuting Hamiltonians*, Bull. London Math. Soc. 14 (1982), 1–15,
+* M. F. Atiyah, _Convexity and commuting Hamiltonians_, Bull. London Math. Soc. 14 (1982), 1–15,
   § 2 (the deduction of convexity from connected fibres of the moment maps of subtori).
 -/
 
@@ -53,10 +56,10 @@ namespace TauCeti
 variable {X V : Type*} [TopologicalSpace X] [AddCommGroup V] [Module ℝ V]
   {f : X → Module.Dual ℝ V}
 
-/-- **Atiyah's convexity criterion.** Let `f : X → V*` have continuous components
-`x ↦ f x v`. If, for every nonzero `φ ∈ V*` and every `ν ∈ V*`, the set of points `x` at which
-`f x` agrees with `ν` on the hyperplane `ker φ` is preconnected, then the image of `f` is
-convex. -/
+/-- *Atiyah's convexity criterion.* Let $`f : X \to V^*` have continuous components
+$`x \mapsto f x v`. If, for every nonzero $`\varphi \in V^*` and every $`\nu \in V^*`, the set of
+points {lean}`x` at which $`f(x)` agrees with $`\nu` on the hyperplane $`\ker \varphi` is
+preconnected, then the image of {lean}`f` is convex. -/
 theorem convex_range_of_isPreconnected_setOf_forall_mem_ker (hf : ∀ v, Continuous fun x ↦ f x v)
     (h : ∀ φ : Module.Dual ℝ V, φ ≠ 0 → ∀ ν : Module.Dual ℝ V,
       IsPreconnected {x | ∀ v ∈ LinearMap.ker φ, f x v = ν v}) :
@@ -92,10 +95,10 @@ theorem convex_range_of_isPreconnected_setOf_forall_mem_ker (hf : ∀ v, Continu
   simp only [LinearMap.add_apply, LinearMap.smul_apply, smul_eq_mul]
   linear_combination h₁ + c * hzη - t * h₂ - (f x v - c * f x η) * hst
 
-/-- **Convexity from connected component levels, in dimension at most two.** Let `V` be a real
-vector space of dimension at most two and let `f : X → V*` have continuous components. If every
-level set `{x | f x ξ = c}` of every component of `f` is preconnected, then the image of `f` is
-convex. -/
+/-- *Convexity from connected component levels, in dimension at most two.* Let {lean}`V` be a real
+vector space of dimension at most two and let $`f : X \to V^*` have continuous components. If every
+level set $`\{x \mid f(x)(\xi) = c\}` of every component of {lean}`f` is preconnected, then the
+image of {lean}`f` is convex. -/
 theorem convex_range_of_isPreconnected_setOf_apply_eq [FiniteDimensional ℝ V]
     (hV : Module.finrank ℝ V ≤ 2) (hf : ∀ v, Continuous fun x ↦ f x v)
     (h : ∀ ξ c, IsPreconnected {x | f x ξ = c}) :

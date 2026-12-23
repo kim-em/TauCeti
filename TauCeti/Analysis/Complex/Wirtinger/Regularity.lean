@@ -12,46 +12,55 @@ public import TauCeti.Analysis.Sobolev.TestFunctionLp.Representation
 public import TauCeti.Analysis.Sobolev.WeakDeriv.Local
 import TauCeti.Analysis.Complex.OperatorNorm
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Interior regularity for the distributional Cauchy–Riemann equation
 
-Let `F` be a finite-dimensional complex inner product space and `1 < p < ∞`. If `u : ℂ → F` is
-locally `Lᵖ` on an open set `Ω` and its distributional derivative `\bar∂u` is locally `Lᵖ`, then
-`u` lies in `W^{1,p}_loc(Ω)`. If `\bar∂u` lies in `W^{k,p}_loc(Ω)`, then `u` lies in
-`W^{k+1,p}_loc(Ω)`. For every compact `K ⊆ Ω` the interior estimate
-`‖u‖_{W^{k+1,p}(V)} ≤ C (‖\bar∂u‖_{W^{k,p}(Ω')} + ‖u‖_{Lᵖ(Ω')})` holds on an open
-neighbourhood `V` of `K`, for an open `Ω'` containing `V` with compact closure in `Ω`. In the
-first-order estimate for the derivative, the solution may instead be measured in any larger
-exponent `r ≥ p`, including infinity. The `Lᵖ` norm of `u` cannot be dropped from the estimate:
-the identity map solves `\bar∂u = 0` and has nonzero derivative.
+Let $`F` be a finite-dimensional complex inner product space and $`1 < p < \infty`. If
+$`u : \mathbb{C} \to F` is locally $`L^p` on an open set $`\Omega` and its distributional derivative
+$`\bar\partial u` is locally $`L^p`, then $`u` lies in $`W^{1,p}_{\mathrm{loc}}(\Omega)`. If
+$`\bar\partial u` lies in $`W^{k,p}_{\mathrm{loc}}(\Omega)`, then $`u` lies in
+$`W^{k+1,p}_{\mathrm{loc}}(\Omega)`. For every compact $`K \subseteq \Omega` the interior estimate
+$`\|u\|_{W^{k+1,p}(V)} \le C (\|\bar\partial u\|_{W^{k,p}(\Omega')} + \|u\|_{L^p(\Omega')})` holds
+on an open neighbourhood $`V` of $`K`, for an open $`\Omega'` containing $`V` with compact closure
+in $`\Omega`. In the first-order estimate for the derivative, the solution may instead be measured
+in any larger exponent $`r \ge p`, including infinity. The $`L^p` norm of $`u` cannot be dropped
+from the estimate: the identity map solves $`\bar\partial u = 0` and has nonzero derivative.
 
 The first-order statement combines two existing results. The interior test bound for the
 distributional equation controls each directional distributional derivative by the conjugate
-`Lᵠ` norm of the test function. The `Lᵖ` dual representation then turns each such bound into an
-`Lᵖ` weak derivative, coordinatewise in a real basis of `F`. Local weak derivatives glue to a
-weak derivative on `Ω`. The induction on the order, for both regularity and the estimate, uses
+$`L^q` norm of the test function. The $`L^p` dual representation then turns each such bound into an
+$`L^p` weak derivative, coordinatewise in a real basis of $`F`. Local weak derivatives glue to a
+weak derivative on $`\Omega`. The induction on the order, for both regularity and the estimate, uses
 that a weak directional derivative of a solution solves the differentiated equation.
 
 ## Main results
 
-* `HasWeakConjWirtingerDerivOn.weakLineDeriv`: a weak directional derivative of a solution solves
-  the differentiated equation.
-* `exists_hasWeakFDerivOn_eLpNorm_le_of_hasWeakConjWirtingerDerivOn_of_le`: the weak derivative
-  exists near a compact set, with an `Lᵖ` bound, for an `Lʳ` solution on a fixed open set.
-* `HasWeakConjWirtingerDerivOn.memWkpLoc_one`: local `W^{1,p}` regularity.
-* `HasWeakConjWirtingerDerivOn.memWkpLoc_succ`: local `W^{k+1,p}` regularity for every `k`.
-  Both regularity statements hold for any finite-dimensional complex normed space `F`, by
-  transport to a Euclidean space.
-* `exists_eLpNorm_le_of_hasWeakConjWirtingerDerivOn_of_le` and
-  `exists_eLpNorm_le_of_hasWeakConjWirtingerDerivOn`: the first-order interior estimate.
-* `exists_eLpNormWkp_le_of_hasWeakConjWirtingerDerivOn`: the interior `W^{k+1,p}` estimate.
-* `not_exists_eLpNorm_le_eLpNorm_conjWirtingerDeriv`: the estimate fails without the `Lᵖ` norm of
-  the solution.
+* {name (full := TauCeti.HasWeakConjWirtingerDerivOn.weakLineDeriv)}`HasWeakConjWirtingerDerivOn.weakLineDeriv`:
+  a weak directional derivative of a solution solves the differentiated equation.
+* {forward (full := TauCeti.exists_hasWeakFDerivOn_eLpNorm_le_of_hasWeakConjWirtingerDerivOn_of_le)}`exists_hasWeakFDerivOn_eLpNorm_le_of_hasWeakConjWirtingerDerivOn_of_le`:
+  the weak derivative exists near a compact set, with an $`L^p` bound, for an $`L^r` solution on a
+  fixed open set.
+* {forward (full := TauCeti.HasWeakConjWirtingerDerivOn.memWkpLoc_one)}`HasWeakConjWirtingerDerivOn.memWkpLoc_one`:
+  local $`W^{1,p}` regularity.
+* {forward (full := TauCeti.HasWeakConjWirtingerDerivOn.memWkpLoc_succ)}`HasWeakConjWirtingerDerivOn.memWkpLoc_succ`:
+  local $`W^{k+1,p}` regularity for every $`k`. Both regularity statements hold for any
+  finite-dimensional complex normed space $`F`, by transport to a Euclidean space.
+* {forward (full := TauCeti.exists_eLpNorm_le_of_hasWeakConjWirtingerDerivOn_of_le)}`exists_eLpNorm_le_of_hasWeakConjWirtingerDerivOn_of_le`
+  and
+  {forward (full := TauCeti.exists_eLpNorm_le_of_hasWeakConjWirtingerDerivOn)}`exists_eLpNorm_le_of_hasWeakConjWirtingerDerivOn`:
+  the first-order interior estimate.
+* {forward (full := TauCeti.exists_eLpNormWkp_le_of_hasWeakConjWirtingerDerivOn)}`exists_eLpNormWkp_le_of_hasWeakConjWirtingerDerivOn`:
+  the interior $`W^{k+1,p}` estimate.
+* {forward (full := TauCeti.not_exists_eLpNorm_le_eLpNorm_conjWirtingerDeriv)}`not_exists_eLpNorm_le_eLpNorm_conjWirtingerDeriv`:
+  the estimate fails without the $`L^p` norm of the solution.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.
 -/
 
@@ -70,10 +79,11 @@ section InnerProductSpace
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F]
 
-/-- **Interior `W^{1,p}` estimate with a fixed outer domain.** For `1 < p < ∞`, an `Lʳ` solution
-of `\bar∂u = f` on `U` with `f ∈ Lᵖ(U)` and `p ≤ r ≤ ∞` has a weak derivative on an open
-neighbourhood `V` of a compact `K ⊆ U`, bounded in `Lᵖ(V)` by `‖f‖_{Lᵖ(U)} + ‖u‖_{Lʳ(U)}`.
-The neighbourhood and the constant do not depend on `u` and `f`. -/
+/-- *Interior $`W^{1,p}` estimate with a fixed outer domain.* For $`1 < p < \infty`, an $`L^r`
+solution of $`\bar\partial u = f` on {lean}`U` with $`f \in L^p(U)` and $`p \le r \le \infty` has a
+weak derivative on an open neighbourhood $`V` of a compact $`K \subseteq U`, bounded in $`L^p(V)` by
+$`\|f\|_{L^p(U)} + \|u\|_{L^r(U)}`. The neighbourhood and the constant do not depend on $`u` and
+$`f`. -/
 theorem exists_hasWeakFDerivOn_eLpNorm_le_of_hasWeakConjWirtingerDerivOn_of_le
     (hp : 1 < p) (hp_top : p ≠ ⊤) {r : ℝ≥0∞} (hpr : p ≤ r) {U : Opens ℂ} {K : Set ℂ}
     (hK : IsCompact K) (hKU : K ⊆ U) :
@@ -137,8 +147,9 @@ theorem exists_hasWeakFDerivOn_eLpNorm_le_of_hasWeakConjWirtingerDerivOn_of_le
           add_le_add ((eLpNorm_norm _ hm₁).trans_le hg₁n) ((eLpNorm_norm _ hmI).trans_le hgIn)
       _ = ↑(2 * (C₀ * C)) * A := by push_cast; ring
 
-/-- Local `W^{1,p}` regularity for `\bar∂` with values in an inner product space; the general
-finite-dimensional statement `HasWeakConjWirtingerDerivOn.memWkpLoc_one` reduces to it. -/
+/-- Local $`W^{1,p}` regularity for $`\bar\partial` with values in an inner product space; the
+general finite-dimensional statement {forward}`HasWeakConjWirtingerDerivOn.memWkpLoc_one` reduces to
+it. -/
 private theorem memWkpLoc_one_of_innerProductSpace (hp : 1 < p) (hp_top : p ≠ ⊤) {Ω : Opens ℂ}
     {u f : ℂ → F} (hu : MemLpLoc p Ω u) (hf : MemLpLoc p Ω f)
     (h : HasWeakConjWirtingerDerivOn volume Ω u f) : MemWkpLoc p Ω 1 u := by
@@ -173,10 +184,10 @@ section NormedSpace
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
 
-/-- **Local `W^{1,p}` regularity for `\bar∂`.** For `1 < p < ∞`, a locally `Lᵖ` function whose
-distributional `\bar∂` derivative is locally `Lᵖ` on an open set lies in `W^{1,p}_loc` there.
-No weak derivative of the solution is assumed. The values lie in any finite-dimensional complex
-normed space, which is transported to a Euclidean space. -/
+/-- *Local $`W^{1,p}` regularity for $`\bar\partial`.* For $`1 < p < \infty`, a locally $`L^p`
+function whose distributional $`\bar\partial` derivative is locally $`L^p` on an open set lies in
+$`W^{1,p}_{\mathrm{loc}}` there. No weak derivative of the solution is assumed. The values lie in
+any finite-dimensional complex normed space, which is transported to a Euclidean space. -/
 theorem HasWeakConjWirtingerDerivOn.memWkpLoc_one (hp : 1 < p) (hp_top : p ≠ ⊤) {Ω : Opens ℂ}
     {u f : ℂ → F} (hu : MemLpLoc p Ω u) (hf : MemLpLoc p Ω f)
     (h : HasWeakConjWirtingerDerivOn volume Ω u f) : MemWkpLoc p Ω 1 u := by
@@ -192,9 +203,9 @@ theorem HasWeakConjWirtingerDerivOn.memWkpLoc_one (hp : 1 < p) (hp_top : p ≠ �
       (by simpa using h.clm_comp e.toContinuousLinearMap)
   simpa using he.clm_comp (e.symm.toContinuousLinearMap.restrictScalars ℝ)
 
-/-- **Local `W^{k+1,p}` regularity for `\bar∂`.** For `1 < p < ∞` and every `k`, a locally `Lᵖ`
-function whose distributional `\bar∂` derivative lies in `W^{k,p}_loc` on an open set lies in
-`W^{k+1,p}_loc` there. -/
+/-- *Local $`W^{k+1,p}` regularity for $`\bar\partial`.* For $`1 < p < \infty` and every {lean}`k`,
+a locally $`L^p` function whose distributional $`\bar\partial` derivative lies in
+$`W^{k,p}_{\mathrm{loc}}` on an open set lies in $`W^{k+1,p}_{\mathrm{loc}}` there. -/
 theorem HasWeakConjWirtingerDerivOn.memWkpLoc_succ (hp : 1 < p) (hp_top : p ≠ ⊤) {Ω : Opens ℂ}
     {k : ℕ} {u f : ℂ → F} (hu : MemLpLoc p Ω u) (hf : MemWkpLoc p Ω k f)
     (h : HasWeakConjWirtingerDerivOn volume Ω u f) : MemWkpLoc p Ω (k + 1) u := by
@@ -218,11 +229,12 @@ section InnerProductSpace
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F]
 
-/-- **Interior `W^{1,p}` estimate for `\bar∂`.** For `1 < p < ∞`, `p ≤ r ≤ ∞` and a compact
-`K ⊆ Ω`, there are an open `Ω'` with `K ⊆ Ω'` and compact closure in `Ω`, and a constant `C`,
-such that every weak derivative `D` of a locally `Lʳ` solution of `\bar∂u = f` with locally `Lᵖ`
-source satisfies `‖D‖_{Lᵖ(K)} ≤ C (‖f‖_{Lᵖ(Ω')} + ‖u‖_{Lʳ(Ω')})`. Such a `D` exists by
-`HasWeakConjWirtingerDerivOn.memWkpLoc_one`. -/
+/-- *Interior $`W^{1,p}` estimate for $`\bar\partial`.* For $`1 < p < \infty`, $`p \le r \le \infty`
+and a compact $`K \subseteq \Omega`, there are an open $`\Omega'` with $`K \subseteq \Omega'` and
+compact closure in {lean}`Ω`, and a constant $`C`, such that every weak derivative $`D` of a locally
+$`L^r` solution of $`\bar\partial u = f` with locally $`L^p` source satisfies
+$`\|D\|_{L^p(K)} \le C (\|f\|_{L^p(\Omega')} + \|u\|_{L^r(\Omega')})`. Such a $`D` exists by
+{name}`HasWeakConjWirtingerDerivOn.memWkpLoc_one`. -/
 theorem exists_eLpNorm_le_of_hasWeakConjWirtingerDerivOn_of_le (hp : 1 < p) (hp_top : p ≠ ⊤)
     {r : ℝ≥0∞} (hpr : p ≤ r) {Ω : Opens ℂ} {K : Set ℂ} (hK : IsCompact K) (hKΩ : K ⊆ Ω) :
     ∃ Ω' : Opens ℂ, K ⊆ Ω' ∧ IsCompact (closure (Ω' : Set ℂ)) ∧ closure (Ω' : Set ℂ) ⊆ Ω ∧
@@ -245,8 +257,9 @@ theorem exists_eLpNorm_le_of_hasWeakConjWirtingerDerivOn_of_le (hp : 1 < p) (hp_
     _ = eLpNorm D' p (volume.restrict V) := eLpNorm_congr_ae ((hD.mono hVΩ).ae_eq hD')
     _ ≤ _ := hD'n
 
-/-- **Interior `W^{1,p}` estimate for `\bar∂`**, with the solution measured in `Lᵖ`:
-`‖D‖_{Lᵖ(K)} ≤ C (‖f‖_{Lᵖ(Ω')} + ‖u‖_{Lᵖ(Ω')})` for an open `Ω'` between `K` and `Ω`. -/
+/-- *Interior $`W^{1,p}` estimate for $`\bar\partial`*, with the solution measured in $`L^p`:
+$`\|D\|_{L^p(K)} \le C (\|f\|_{L^p(\Omega')} + \|u\|_{L^p(\Omega')})` for an open $`\Omega'` between
+{lean}`K` and {lean}`Ω`. -/
 theorem exists_eLpNorm_le_of_hasWeakConjWirtingerDerivOn (hp : 1 < p) (hp_top : p ≠ ⊤)
     {Ω : Opens ℂ} {K : Set ℂ} (hK : IsCompact K) (hKΩ : K ⊆ Ω) :
     ∃ Ω' : Opens ℂ, K ⊆ Ω' ∧ IsCompact (closure (Ω' : Set ℂ)) ∧ closure (Ω' : Set ℂ) ⊆ Ω ∧
@@ -256,9 +269,9 @@ theorem exists_eLpNorm_le_of_hasWeakConjWirtingerDerivOn (hp : 1 < p) (hp_top : 
           C * (eLpNorm f p (volume.restrict Ω') + eLpNorm u p (volume.restrict Ω')) :=
   exists_eLpNorm_le_of_hasWeakConjWirtingerDerivOn_of_le hp hp_top le_rfl hK hKΩ
 
-/-- The `Lᵖ` norm of the solution cannot be dropped from the interior estimate. On a set `K` of
-positive measure, no constant bounds the weak derivative of every solution by its
-`\bar∂` derivative alone: the identity map has `\bar∂ z = 0` and derivative the identity. -/
+/-- The $`L^p` norm of the solution cannot be dropped from the interior estimate. On a set {lean}`K`
+of positive measure, no constant bounds the weak derivative of every solution by its $`\bar\partial`
+derivative alone: the identity map has $`\bar\partial z = 0` and derivative the identity. -/
 theorem not_exists_eLpNorm_le_eLpNorm_conjWirtingerDeriv (hp : p ≠ 0) {Ω Ω' : Opens ℂ}
     {K : Set ℂ} (hK : volume K ≠ 0) :
     ¬ ∃ C : ℝ≥0, ∀ (u f : ℂ → ℂ) (D : ℂ → ℂ →L[ℝ] ℂ),
@@ -282,7 +295,7 @@ theorem not_exists_eLpNorm_le_eLpNorm_conjWirtingerDeriv (hp : p ≠ 0) {Ω Ω' 
   have h1 := ContinuousLinearMap.ext_iff.1 hz 1
   simp at h1
 
-/-- The interior `W^{k+1,p}` estimate with the norm taken on the compact set itself, whose
+/-- The interior $`W^{k+1,p}` estimate with the norm taken on the compact set itself, whose
 derivatives are only seen on its interior. -/
 private theorem exists_eLpNormWkp_compact_le_of_hasWeakConjWirtingerDerivOn (hp : 1 < p)
     (hp_top : p ≠ ⊤) (k : ℕ) {Ω : Opens ℂ} {K : Set ℂ} (hK : IsCompact K) (hKΩ : K ⊆ Ω) :
@@ -384,11 +397,12 @@ private theorem exists_eLpNormWkp_compact_le_of_hasWeakConjWirtingerDerivOn (hp 
           rw [hB]
           exact (add_le_add (le_add_self : Y ≤ X + Y) le_rfl).trans_eq (by push_cast; ring)
 
-/-- **Interior `W^{k+1,p}` estimate for `\bar∂`.** For `1 < p < ∞`, every `k` and a compact
-`K ⊆ Ω`, there are opens `V ⊆ Ω'` with `K ⊆ V`, `Ω'` of compact closure in `Ω`, and a constant
-`C`, such that every locally `Lᵖ` solution of `\bar∂u = f` with `f ∈ W^{k,p}_loc(Ω)` satisfies
-`‖u‖_{W^{k+1,p}(V)} ≤ C (‖f‖_{W^{k,p}(Ω')} + ‖u‖_{Lᵖ(Ω')})`. Since `V` is an open neighbourhood
-of `K`, the weak derivatives are controlled on all of `K`. -/
+/-- *Interior $`W^{k+1,p}` estimate for $`\bar\partial`.* For $`1 < p < \infty`, every {lean}`k` and
+a compact $`K \subseteq \Omega`, there are opens $`V \subseteq \Omega'` with $`K \subseteq V`,
+$`\Omega'` of compact closure in {lean}`Ω`, and a constant $`C`, such that every locally $`L^p`
+solution of $`\bar\partial u = f` with $`f \in W^{k,p}_{\mathrm{loc}}(\Omega)` satisfies
+$`\|u\|_{W^{k+1,p}(V)} \le C (\|f\|_{W^{k,p}(\Omega')} + \|u\|_{L^p(\Omega')})`. Since $`V` is an
+open neighbourhood of {lean}`K`, the weak derivatives are controlled on all of {lean}`K`. -/
 theorem exists_eLpNormWkp_le_of_hasWeakConjWirtingerDerivOn (hp : 1 < p) (hp_top : p ≠ ⊤)
     (k : ℕ) {Ω : Opens ℂ} {K : Set ℂ} (hK : IsCompact K) (hKΩ : K ⊆ Ω) :
     ∃ V Ω' : Opens ℂ, K ⊆ V ∧ (V : Set ℂ) ⊆ Ω' ∧ IsCompact (closure (Ω' : Set ℂ)) ∧

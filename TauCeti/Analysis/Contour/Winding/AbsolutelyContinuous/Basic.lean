@@ -11,6 +11,8 @@ import TauCeti.MeasureTheory.Function.AbsolutelyContinuous.Comp
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.LebesgueDifferentiationThm
 
+set_option doc.verso true
+
 /-!
 # Winding numbers of absolutely continuous curves
 
@@ -83,7 +85,7 @@ theorem _root_.AbsolutelyContinuousOnInterval.exists_int_windingNumber
   rw [hn, mul_comm]
 
 /-- A closed absolutely continuous curve whose winding numbers about two points off the curve differ
-by less than `1` from an integer `k` has winding numbers differing by exactly `k`. -/
+by less than $`1` from an integer {lean}`k` has winding numbers differing by exactly {lean}`k`. -/
 theorem _root_.AbsolutelyContinuousOnInterval.windingNumber_eq_add_intCast_of_dist_lt
     {Γ : ℝ → ℂ} {w₁ w₂ : ℂ} (hΓ : AbsolutelyContinuousOnInterval Γ a c) (hclosed : Γ a = Γ c)
     (h₁ : w₁ ∉ Γ '' uIcc a c) (h₂ : w₂ ∉ Γ '' uIcc a c) {k : ℤ}

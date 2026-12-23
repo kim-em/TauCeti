@@ -7,11 +7,14 @@ module
 
 public import TauCeti.Analysis.Contour.Winding.LocallyConstant
 public import TauCeti.Analysis.Contour.Winding.Vanishing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The winding number on the unbounded component
 
-For a closed curve `γ`, the winding number is constant on every connected component of the
+For a closed curve $`\gamma`, the winding number is constant on every connected component of the
 complement of the curve. If such a component is unbounded, it contains a point outside the compact
 set on which the far-field vanishing theorem gives no information. At that point the winding
 number is zero, and componentwise constancy transports the value back to every point of the
@@ -22,11 +25,12 @@ the unbounded component.
 
 ## Main results
 
-* `ContinuousOn.windingNumber_eq_zero_of_unbounded_component_of_integer` — the winding number of a
-  curve with integer indices vanishes on every unbounded component of the curve complement.
+* {forward}`ContinuousOn.windingNumber_eq_zero_of_unbounded_component_of_integer` — the winding
+  number of a curve with integer indices vanishes on every unbounded component of the curve
+  complement.
 
-The forms for a closed absolutely continuous curve, which cover piecewise-`C¹` curves, are in
-`TauCeti.Analysis.Contour.Winding.AbsolutelyContinuous.UnboundedComponent`.
+The forms for a closed absolutely continuous curve, which cover piecewise-$`C^1` curves, are in
+{module -checked}`TauCeti.Analysis.Contour.Winding.AbsolutelyContinuous.UnboundedComponent`.
 
 ## References
 

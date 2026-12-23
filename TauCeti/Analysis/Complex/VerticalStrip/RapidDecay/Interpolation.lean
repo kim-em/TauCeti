@@ -13,36 +13,39 @@ import Mathlib.Analysis.Analytic.Polynomial
 import TauCeti.Analysis.Complex.CanonicalProduct.AffineLattice
 import TauCeti.Analysis.Complex.CanonicalProduct.FiniteRank
 import TauCeti.Analysis.MvPolynomial.L1Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Interpolation of polynomial zero fibres with rapid vertical decay
 
-Composing an entire function `ψ` of finite order with a polynomial `q` gives a bound
-`exp (C * (1 + ‖z‖) ^ D)`, so multiplying by the damping factor `exp (∑ i, z i ^ (2 * m))` of
-`TauCeti.hasRapidVerticalDecay_mul_cexp_sum_pow`, with `m` odd and `D < 2 * m`, makes
-`ψ (q z) * exp (∑ i, z i ^ (2 * m))` an entire, rapidly vertically decreasing function whose
-zero set is exactly `q⁻¹ (ψ⁻¹ 0)`. Applied to a canonical product, this realizes `q⁻¹ Λ` as
-such a zero set for every set `Λ ⊆ ℂ` of finite rank. The same damping applied to the order-`2`
-lattice interpolants of `LinearIndependent.exists_affine_lattice_interpolation` gives rapidly
-vertically decreasing entire functions vanishing on an affine lattice
-`TauCeti.affineSpectralLattice a b`, with complex-linearly independent generators, outside a finite
-set `A` and nowhere on `A`.
+Composing an entire function $`\psi` of finite order with a polynomial $`q` gives a bound
+$`\exp (C \cdot (1 + \|z\|)^D)`, so multiplying by the damping factor $`\exp(\sum_i z_i^{2 m})` of
+{name}`TauCeti.hasRapidVerticalDecay_mul_cexp_sum_pow`, with $`m` odd and $`D < 2 \cdot m`, makes
+$`\psi(q(z)) \cdot \exp(\sum_i z_i^{2 m})` an entire, rapidly vertically decreasing function whose
+zero set is exactly $`q^{-1} (\psi^{-1} 0)`. Applied to a canonical product, this realizes
+$`q^{-1} \Lambda` as such a zero set for every set $`\Lambda \subseteq \mathbb{C}` of finite rank.
+The same damping applied to the order-$`2` lattice interpolants of
+{name}`LinearIndependent.exists_affine_lattice_interpolation` gives rapidly vertically decreasing
+entire functions vanishing on an affine lattice {name}`TauCeti.affineSpectralLattice` of $`a` and
+$`b`, with complex-linearly independent generators, outside a finite set $`A` and nowhere on $`A`.
 
 ## Main results
 
-* `TauCeti.exists_differentiable_hasRapidVerticalDecay_eq_zero_iff`: for `ψ` entire of finite
-  order and a polynomial `q`, some entire rapidly vertically decreasing `ν` vanishes exactly
-  where `ψ (q z) = 0`.
-* `Set.HasRankBound.exists_differentiable_hasRapidVerticalDecay_eq_zero_iff`: the same for
-  the zero set `q⁻¹ Λ` with `Λ` of finite rank.
-* `LinearIndependent.exists_hasRapidVerticalDecay_affine_lattice_interpolation`: for a finite
-  set `A`, some entire rapidly vertically decreasing `ν` vanishes on an affine lattice outside `A`
-  and nowhere on `A`.
+* {forward}`TauCeti.exists_differentiable_hasRapidVerticalDecay_eq_zero_iff`: for $`\psi` entire of
+  finite order and a polynomial $`q`, some entire rapidly vertically decreasing $`\nu` vanishes
+  exactly where $`\psi(q(z)) = 0`.
+* {forward}`Set.HasRankBound.exists_differentiable_hasRapidVerticalDecay_eq_zero_iff`: the same for
+  the zero set $`q^{-1} \Lambda` with $`\Lambda` of finite rank.
+* {forward}`LinearIndependent.exists_hasRapidVerticalDecay_affine_lattice_interpolation`: for a
+  finite set $`A`, some entire rapidly vertically decreasing $`\nu` vanishes on an affine lattice
+  outside $`A` and nowhere on $`A`.
 
 ## References
 
 * R. Beuzart-Plessis, Y. Liu, W. Zhang, X. Zhu, *Isolation of cuspidal spectrum, with application
-  to the Gan–Gross–Prasad conjecture*, Ann. of Math. (2) **194** (2021), §2.1, Proposition 2.4,
+  to the Gan–Gross–Prasad conjecture*, Ann. of Math. (2) *194* (2021), §2.1, Proposition 2.4,
   Corollaries 2.5 and 2.6, and Remark 2.7.
 -/
 
@@ -54,9 +57,10 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι]
 
-/-- **Interpolation of a polynomial zero fibre**, for `ψ` with an explicit growth bound: if `ψ` is
-entire with `‖ψ w‖ ≤ exp (C * (1 + ‖w‖) ^ d)` and `q` is a polynomial, some entire function
-decaying rapidly on vertical strips vanishes exactly where `ψ (q z) = 0`. -/
+/-- *Interpolation of a polynomial zero fibre*, for {lean}`ψ` with an explicit growth bound: if
+{lean}`ψ` is entire with {lean}`∀ w : ℂ, ‖ψ w‖ ≤ Real.exp (C * (1 + ‖w‖) ^ d)` and {lean}`q` is a
+polynomial, some entire function decaying rapidly on vertical strips vanishes exactly where
+$`\psi(q(z)) = 0`. -/
 theorem exists_differentiable_hasRapidVerticalDecay_eq_zero_iff_of_norm_le {ψ : ℂ → ℂ}
     (hψ : Differentiable ℂ ψ) {C : ℝ} {d : ℕ}
     (hbound : ∀ w, ‖ψ w‖ ≤ Real.exp (C * (1 + ‖w‖) ^ d)) (q : MvPolynomial ι ℂ) :
@@ -87,9 +91,9 @@ theorem exists_differentiable_hasRapidVerticalDecay_eq_zero_iff_of_norm_le {ψ :
     differentiableOn_univ.mp (AnalyticOnNhd.eval_mvPolynomial q).differentiableOn
   exact (hψ.comp hq').mul (by fun_prop)
 
-/-- **Interpolation of a polynomial zero fibre.** If `ψ` is entire of finite order and `q` is a
-polynomial on `ι → ℂ`, some entire function decaying rapidly on vertical strips vanishes exactly
-on `q⁻¹ (ψ⁻¹ 0)`. -/
+/-- *Interpolation of a polynomial zero fibre.* If {lean}`ψ` is entire of finite order and {lean}`q`
+is a polynomial on $`\iota \to \mathbb{C}`, some entire function decaying rapidly on vertical strips
+vanishes exactly on $`q^{-1} (\psi^{-1} 0)`. -/
 theorem exists_differentiable_hasRapidVerticalDecay_eq_zero_iff {ψ : ℂ → ℂ}
     (hψ : Differentiable ℂ ψ) (horder : IsFiniteOrder ψ) (q : MvPolynomial ι ℂ) :
     ∃ ν : (ι → ℂ) → ℂ, Differentiable ℂ ν ∧ HasRapidVerticalDecay ν ∧
@@ -97,9 +101,10 @@ theorem exists_differentiable_hasRapidVerticalDecay_eq_zero_iff {ψ : ℂ → �
   let ⟨_, _, _, hbound⟩ := horder.exists_norm_le_exp_mul_one_add_norm_pow hψ.continuous
   exists_differentiable_hasRapidVerticalDecay_eq_zero_iff_of_norm_le hψ hbound q
 
-/-- **Interpolation of the pullback of a set of finite rank.** If `Λ ⊆ ℂ` has a rank bound and `q`
-is a polynomial on `ι → ℂ`, some entire function decaying rapidly on vertical strips vanishes
-exactly on `q⁻¹ Λ`. It is obtained from the canonical product of `Λ`. -/
+/-- *Interpolation of the pullback of a set of finite rank.* If $`\Lambda \subseteq \mathbb{C}` has
+a rank bound and {lean}`q` is a polynomial on $`\iota \to \mathbb{C}`, some entire function decaying
+rapidly on vertical strips vanishes exactly on $`q^{-1} \Lambda`. It is obtained from the canonical
+product of {lean}`Λ`. -/
 theorem _root_.Set.HasRankBound.exists_differentiable_hasRapidVerticalDecay_eq_zero_iff
     {Λ : Set ℂ} {p : ℕ} (h : Λ.HasRankBound p) (q : MvPolynomial ι ℂ) :
     ∃ ν : (ι → ℂ) → ℂ, Differentiable ℂ ν ∧ HasRapidVerticalDecay ν ∧
@@ -113,11 +118,11 @@ end TauCeti
 
 open TauCeti
 
-/-- **Interpolation on an affine lattice with rapid vertical decay.** For a finite
-complex-linearly independent family `b` in `ι → ℂ`, a base point `a` and a finite set `A`, some
-entire function decaying rapidly on vertical strips vanishes at every point of the affine lattice
-`affineSpectralLattice a b` outside `A` and at no point of `A`. The points of `A` need not lie on
-the lattice. -/
+/-- *Interpolation on an affine lattice with rapid vertical decay.* For a finite complex-linearly
+independent family {lean}`b` in $`\iota \to \mathbb{C}`, a base point {lean}`a` and a finite set
+{lean}`A`, some entire function decaying rapidly on vertical strips vanishes at every point of the
+affine lattice {lean}`affineSpectralLattice a b` outside {lean}`A` and at no point of {lean}`A`. The
+points of {lean}`A` need not lie on the lattice. -/
 theorem LinearIndependent.exists_hasRapidVerticalDecay_affine_lattice_interpolation
     {ι κ : Type*} [Fintype ι] [Fintype κ] {b : κ → ι → ℂ} (hb : LinearIndependent ℂ b)
     (a : ι → ℂ) (A : Finset (ι → ℂ)) :

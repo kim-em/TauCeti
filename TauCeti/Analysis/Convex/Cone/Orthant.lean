@@ -7,16 +7,20 @@ module
 
 public import Mathlib.Analysis.Convex.Cone.Basic
 public import Mathlib.Analysis.Convex.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Open convex cones containing the positive orthant
 
-An open nonempty convex cone `K` in `ι → ℝ`, with `ι` finite, contains the positive orthant
-`{x | ∀ i, 0 < x i}` exactly when every coordinate vector `eᵢ` lies in the closure of `K`
-(`ConvexCone.setOf_forall_pos_subset_iff`). If the `eᵢ` lie in the closed convex cone
-`closure K`, which contains `0` since `K` is nonempty, so does the open orthant, which then lies
-in the interior of `closure K`; that interior is `K`, as `K` is open and convex. Conversely each
-`eᵢ` is the limit of `eᵢ + ε • 1` as `ε → 0⁺`, and these points lie in the orthant.
+An open nonempty convex cone $`K` in $`\iota \to \mathbb{R}`, with $`\iota` finite, contains the
+positive orthant $`\{x \mid \forall i,\ 0 < x(i)\}` exactly when every coordinate vector $`e_i` lies
+in the closure of $`K` ({forward}`ConvexCone.setOf_forall_pos_subset_iff`). If the $`e_i` lie in the
+closed convex cone $`\operatorname{closure}(K)`, which contains $`0` since $`K` is nonempty, so does
+the open orthant, which then lies in the interior of $`\operatorname{closure}(K)`; that interior is
+$`K`, as $`K` is open and convex. Conversely each $`e_i` is the limit of
+$`e_i + \varepsilon \cdot 1` as $`\varepsilon \to 0^+`, and these points lie in the orthant.
 -/
 
 public section
@@ -27,9 +31,9 @@ namespace ConvexCone
 
 variable {ι : Type*} [Finite ι] [DecidableEq ι]
 
-/-- **Open convex cones containing the positive orthant.** An open nonempty convex cone `K` in
-`ι → ℝ` contains the positive orthant if and only if every coordinate vector `eᵢ` lies in the
-closure of `K`. -/
+/-- *Open convex cones containing the positive orthant.* An open nonempty convex cone {lean}`K` in
+$`\iota \to \mathbb{R}` contains the positive orthant if and only if every coordinate vector $`e_i`
+lies in the closure of {lean}`K`. -/
 theorem setOf_forall_pos_subset_iff {K : ConvexCone ℝ (ι → ℝ)} (hKo : IsOpen (K : Set (ι → ℝ)))
     (hKn : (K : Set (ι → ℝ)).Nonempty) :
     {x : ι → ℝ | ∀ i, 0 < x i} ⊆ K ↔ ∀ i, (Pi.single i 1 : ι → ℝ) ∈ closure (K : Set (ι → ℝ)) := by

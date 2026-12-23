@@ -13,14 +13,16 @@ import Mathlib.Analysis.MeanInequalities
 import TauCeti.Analysis.InnerProductSpace.NormPow
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Invertible
 
+set_option doc.verso true
+
 /-!
 # Power Hamiltonians and loss of second derivatives under Legendre duality
 
-The Legendre transform exchanges the normalized powers of the norm with conjugate exponents.
-In particular the smooth strictly convex Hamiltonian `p ↦ p ^ 4 / 4` on the line has transform
-`q ↦ 3 / 4 * |q| ^ (4 / 3 : ℝ)`. This function is continuously differentiable everywhere,
-but the Hessian criterion
-`StrictConvexOn.contDiffAt_legendreTransformToReal_iff_of_superlinear` detects the loss of
+The Legendre transform exchanges the normalized powers of the norm with conjugate exponents. In
+particular the smooth strictly convex Hamiltonian $`p \mapsto p^4 / 4` on the line has transform
+$`q \mapsto 3 / 4 \cdot |q|^{4 / 3 : \mathbb{R}}`. This function is continuously differentiable
+everywhere, but the Hessian criterion
+{name}`StrictConvexOn.contDiffAt_legendreTransformToReal_iff_of_superlinear` detects the loss of
 twice continuous differentiability precisely at zero.
 -/
 
@@ -77,7 +79,7 @@ theorem contDiff_legendreTransformToReal_pow_four_div_four :
     contDiff_norm_rpow_of_lt (E := ℝ) (k := 1) (p := 4 / 3) (by norm_num)
 
 /-- The transform of the normalized quartic is twice continuously differentiable exactly
-away from zero. Strict convexity alone does not ensure a `C²` transform. -/
+away from zero. Strict convexity alone does not ensure a $`C^2` transform. -/
 theorem contDiffAt_legendreTransformToReal_pow_four_div_four_iff (q : ℝ) :
     ContDiffAt ℝ 2 (legendreTransformToReal (fun p : ℝ ↦ p ^ 4 / 4)) q ↔ q ≠ 0 := by
   let H : ℝ → ℝ := fun p ↦ p ^ 4 / 4

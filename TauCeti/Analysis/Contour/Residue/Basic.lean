@@ -10,74 +10,84 @@ public import TauCeti.Analysis.Complex.Laurent.Basic
 import TauCeti.Analysis.Calculus.FDeriv.FiniteExceptions
 import TauCeti.MeasureTheory.Integral.Circle.Integral
 import TauCeti.Topology.MetricSpace.Pseudo.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The residue at an isolated singularity
 
-For `f : ℂ → E` valued in a complex Banach space and `z₀ : ℂ`, the **residue**
-`TauCeti.Contour.residue f z₀` is the order-`(−1)` Laurent coefficient of `f` at `z₀` — the
-quantity summed in Cauchy's residue theorem. It is defined at every isolated singularity of `f`,
-that is wherever `f` is complex differentiable on a punctured neighbourhood of `z₀`, whether the
+For $`f : \mathbb{C} \to E` valued in a complex Banach space and $`z_0 : \mathbb{C}`, the *residue*
+$`\operatorname{residue}(f, z_0)` is the order-$`(-1)` Laurent coefficient of $`f` at $`z_0` — the
+quantity summed in Cauchy's residue theorem. It is defined at every isolated singularity of $`f`,
+that is wherever $`f` is complex differentiable on a punctured neighbourhood of $`z_0`, whether the
 singularity is removable, a pole or essential: it is the circle Laurent coefficient
-`TauCeti.circleLaurentCoeff f z₀ r (-1) = (2πi)⁻¹ ∮_{|z − z₀| = r} f z dz` of any circle in that
-neighbourhood, a value that does not depend on `r` by Cauchy's theorem on annuli.
+$`\operatorname{circleLaurentCoeff}(f, z_0, r, -1) = (2\pi i)^{-1} \oint_{|z - z_0| = r} f(z)\,dz`
+of any circle in that neighbourhood, a value that does not depend on $`r` by Cauchy's theorem on
+annuli.
 
-At a pole it is computed from any presentation `f z = (z − z₀) ^ n • g z` near `z₀` with `g`
-analytic and `n ≤ −1`: it is the Taylor coefficient `((−1 − n)!)⁻¹ • iteratedDeriv (−1 − n) g z₀`
-of `g`. It is `0` where `f` is analytic, and at a **simple pole** it is the leading Laurent
-coefficient `meromorphicTrailingCoeffAt f z₀ = lim_{z→z₀} (z − z₀) • f z`.
+At a pole it is computed from any presentation $`f z = (z - z_0)^n \cdot g z` near $`z_0` with $`g`
+analytic and $`n \le -1`: it is the Taylor coefficient
+$`((-1 - n)!)^{-1} \cdot \operatorname{iteratedDeriv}(-1 - n, g, z_0)` of $`g`. It is $`0` where
+$`f` is analytic, and at a *simple pole* it is the leading Laurent coefficient
+$`\operatorname{meromorphicTrailingCoeffAt}(f, z_0) = \lim_{z\to z_0}(z - z_0) \cdot f(z)`.
 
-As an unconditional value it is junk (`0`) when `f` is not differentiable on any punctured
-neighbourhood of `z₀`, and also when `E` is not complete, where every circle integral is `0`. This
-follows `MeasureTheory.integral`, which is likewise `0` for an incomplete codomain.
+As an unconditional value it is junk ($`0`) when $`f` is not differentiable on any punctured
+neighbourhood of $`z_0`, and also when $`E` is not complete, where every circle integral is $`0`.
+This follows {name}`MeasureTheory.integral`, which is likewise $`0` for an incomplete codomain.
 
 ## Main definitions
 
-* `TauCeti.Contour.residue` — the residue of `f` at `z₀`.
+* {forward}`TauCeti.Contour.residue` — the residue of $`f` at $`z_0`.
 
 ## Main results
 
-* `TauCeti.Contour.residue_eq_circleLaurentCoeff`, `TauCeti.Contour.residue_eq_circleIntegral` —
-  the residue is `(2πi)⁻¹ ∮_{|z − z₀| = r} f z dz` for every `r > 0` such that `f` is
-  differentiable on the punctured closed disc of radius `r` about `z₀`;
-  `TauCeti.Contour.eventually_residue_eq_circleLaurentCoeff` — hence, where `f` is differentiable on
-  a punctured neighbourhood of `z₀`, it is the Laurent coefficient of every small enough circle.
-* `TauCeti.Contour.residue_eq_of_eventuallyEq_zpow_smul` — the value at a pole, from any
-  presentation `f =ᶠ[𝓝[≠] z₀] (· − z₀) ^ n • g` with `g` analytic and `n ≤ −1`; the exponent `n`
-  need not be the meromorphic order of `f`.
-* `TauCeti.Contour.residue_add`, `TauCeti.Contour.residue_sub`, `TauCeti.Contour.residue_sum` —
-  additivity of the residue over functions differentiable on a punctured neighbourhood of `z₀`,
-  including finite sums. The hypotheses are essential: two functions without an isolated
-  singularity at `z₀` can sum to one with a pole there.
-* `TauCeti.Contour.residue_const_smul` and `TauCeti.Contour.residue_const_mul` — homogeneity, in
-  the unapplied and (scalar) applied forms. These are unconditional, the junk value scaling
-  correctly.
-* `TauCeti.Contour.residue_congr_nhdsNE` — the residue depends only on the germ of `f` on a
-  punctured neighborhood of `z₀`.
-* `TauCeti.Contour.residue_eq_zero_of_analyticAt` and
-  `TauCeti.Contour.residue_eq_zero_of_meromorphicOrderAt_nonneg` — the residue vanishes where `f`
-  is analytic, or meromorphic of nonnegative order.
-* `TauCeti.Contour.residue_eq_meromorphicTrailingCoeffAt_of_order_eq_neg_one` — at a simple pole the
-  residue is the leading Laurent (trailing) coefficient.
-* `TauCeti.Contour.residue_div_sub_pow_of_analyticAt` — the Cauchy-kernel computation
-  `Res_{z₀} (g / (· − z₀) ^ (k + 1)) = g^{(k)}(z₀) / k !` for `g : ℂ → ℂ` analytic at `z₀`.
-* `TauCeti.Contour.residue_zero_cpow_smul_of_eventually_ne_zero`,
-  `TauCeti.Contour.residue_zero_cpow_smul`, `TauCeti.Contour.residue_zero_cpow_neg_smul`,
-  `TauCeti.Contour.residue_zero_cpow_mul`, `TauCeti.Contour.residue_zero_cpow_neg_mul` —
-  vanishing of the residue when multiplying by `(0 : ℂ) ^ g z` for an exponent nonzero on a
-  punctured neighborhood (in particular `(0 : ℂ) ^ z` and `(0 : ℂ) ^ (-z)`).
+* {forward}`TauCeti.Contour.residue_eq_circleLaurentCoeff`,
+  {forward}`TauCeti.Contour.residue_eq_circleIntegral` — the residue is
+  $`(2\pi i)^{-1} \oint_{|z - z_0| = r} f(z)\,dz` for every $`r > 0` such that $`f` is
+  differentiable on the punctured closed disc of radius $`r` about $`z_0`;
+  {forward}`TauCeti.Contour.eventually_residue_eq_circleLaurentCoeff` — hence, where $`f` is
+  differentiable on a punctured neighbourhood of $`z_0`, it is the Laurent coefficient of every
+  small enough circle.
+* {forward}`TauCeti.Contour.residue_eq_of_eventuallyEq_zpow_smul` — the value at a pole, from any
+  presentation $`f = (\cdot - z_0)^n \cdot g` on a punctured neighbourhood of $`z_0` with $`g`
+  analytic and $`n \le -1`; the exponent $`n` need not be the meromorphic order of $`f`.
+* {forward}`TauCeti.Contour.residue_add`, {forward}`TauCeti.Contour.residue_sub`,
+  {forward}`TauCeti.Contour.residue_sum` — additivity of the residue over functions differentiable
+  on a punctured neighbourhood of $`z_0`, including finite sums. The hypotheses are essential: two
+  functions without an isolated singularity at $`z_0` can sum to one with a pole there.
+* {forward}`TauCeti.Contour.residue_const_smul` and {forward}`TauCeti.Contour.residue_const_mul` —
+  homogeneity, in the unapplied and (scalar) applied forms. These are unconditional, the junk value
+  scaling correctly.
+* {forward}`TauCeti.Contour.residue_congr_nhdsNE` — the residue depends only on the germ of $`f` on
+  a punctured neighborhood of $`z_0`.
+* {forward}`TauCeti.Contour.residue_eq_zero_of_analyticAt` and
+  {forward}`TauCeti.Contour.residue_eq_zero_of_meromorphicOrderAt_nonneg` — the residue vanishes
+  where $`f` is analytic, or meromorphic of nonnegative order.
+* {forward}`TauCeti.Contour.residue_eq_meromorphicTrailingCoeffAt_of_order_eq_neg_one` — at a simple
+  pole the residue is the leading Laurent (trailing) coefficient.
+* {forward}`TauCeti.Contour.residue_div_sub_pow_of_analyticAt` — the Cauchy-kernel computation
+  $`\operatorname{Res}_{z_0}\left(g / (\cdot - z_0)^{k + 1}\right) = g^{(k)}(z_0) / k!` for
+  $`g : \mathbb{C} \to \mathbb{C}` analytic at $`z_0`.
+* {forward}`TauCeti.Contour.residue_zero_cpow_smul_of_eventually_ne_zero`,
+  {forward}`TauCeti.Contour.residue_zero_cpow_smul`,
+  {forward}`TauCeti.Contour.residue_zero_cpow_neg_smul`,
+  {forward}`TauCeti.Contour.residue_zero_cpow_mul`,
+  {forward}`TauCeti.Contour.residue_zero_cpow_neg_mul` — vanishing of the residue when multiplying
+  by $`(0 : \mathbb{C})^g z` for an exponent nonzero on a punctured neighborhood (in particular
+  $`(0 : \mathbb{C})^z` and $`(0 : \mathbb{C})^{-z}`).
 
 ## Provenance
 
-Adapted from the AINTLIB `LeanModularForms` project (the residue material of
-`ForMathlib/GeneralizedResidueTheory/Residue.lean` and
-`ForMathlib/GeneralizedResidueTheory/Residue/GeneralizedTheoremBase.lean`), reformulated for raw
-functions `ℂ → E`, and defined through the circle Laurent coefficients of
-`TauCeti.Analysis.Complex.Laurent.Basic` so that it covers every isolated singularity.
+Adapted from the AINTLIB LeanModularForms project (the residue material of
+ForMathlib/GeneralizedResidueTheory/Residue.lean and
+ForMathlib/GeneralizedResidueTheory/Residue/GeneralizedTheoremBase.lean), reformulated for raw
+functions $`\mathbb{C} \to E`, and defined through the circle Laurent coefficients of
+{module}`TauCeti.Analysis.Complex.Laurent.Basic` so that it covers every isolated singularity.
 
 ## References
 
-* J. B. Conway, *Functions of One Complex Variable I*, Chapter V, §1 and §2.
+* J. B. Conway, _Functions of One Complex Variable I_, Chapter V, §1 and §2.
 * N. Hungerbühler, M. Wasem, *Non-integer valued winding numbers and a generalized Residue
   Theorem*, arXiv:1808.00997.
 -/
@@ -94,19 +104,21 @@ namespace TauCeti.Contour
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
-/-- The **residue** of `f` at `z₀`. If `f` is complex differentiable on a punctured neighbourhood
-of `z₀`, it is the value, for small `r > 0`, of the order-`(−1)` circle Laurent coefficient
-`circleLaurentCoeff f z₀ r (-1) = (2πi)⁻¹ ∮_{|z − z₀| = r} f z dz`, which does not depend on such
-`r` (`residue_eq_circleLaurentCoeff`); otherwise it is `0`. -/
+/-- The *residue* of {lean}`f` at {lean}`z₀`. If {lean}`f` is complex differentiable on a punctured
+neighbourhood of {lean}`z₀`, it is the value, for small $`r > 0`, of the order-$`(-1)` circle
+Laurent coefficient
+$`\operatorname{circleLaurentCoeff}(f, z_0, r, -1) = (2\pi i)^{-1} \oint_{|z - z_0| = r} f(z)\,dz`,
+which does not depend on such $`r` ({forward}`residue_eq_circleLaurentCoeff`); otherwise it is $`0`.
+-/
 noncomputable def residue (f : ℂ → E) (z₀ : ℂ) : E :=
   haveI := Classical.propDecidable (∀ᶠ z in 𝓝[≠] z₀, DifferentiableAt ℂ f z)
   if ∀ᶠ z in 𝓝[≠] z₀, DifferentiableAt ℂ f z then
     limUnder (𝓝[>] (0 : ℝ)) fun r ↦ circleLaurentCoeff f z₀ r (-1)
   else 0
 
-/-- **The residue is the order-`(−1)` Laurent coefficient of any small circle.** If `f` is
-differentiable on the punctured closed disc of radius `r > 0` about `z₀`, its residue at `z₀` is
-`circleLaurentCoeff f z₀ r (-1)`. -/
+/-- *The residue is the order-$`(-1)` Laurent coefficient of any small circle.* If {lean}`f` is
+differentiable on the punctured closed disc of radius $`r > 0` about {lean}`z₀`, its residue at
+{lean}`z₀` is {lean}`circleLaurentCoeff f z₀ r (-1)`. -/
 theorem residue_eq_circleLaurentCoeff {f : ℂ → E} {z₀ : ℂ} {r : ℝ} (hr : 0 < r)
     (hf : DifferentiableOn ℂ f (closedBall z₀ r \ {z₀})) :
     residue f z₀ = circleLaurentCoeff f z₀ r (-1) := by
@@ -123,17 +135,20 @@ theorem residue_eq_circleLaurentCoeff {f : ℂ → E} {z₀ : ℂ} {r : ℝ} (hr
     rw [mem_singleton_iff.1 h]
     exact mem_closedBall_self hρ.1.le
 
-/-- **The residue as a circle integral.** If `f` is differentiable on the punctured closed disc of
-radius `r > 0` about `z₀`, its residue at `z₀` is `(2πi)⁻¹ ∮_{|z − z₀| = r} f z dz`. -/
+/-- *The residue as a circle integral.* If {lean}`f` is differentiable on the punctured closed disc
+of radius $`r > 0` about {lean}`z₀`, its residue at {lean}`z₀` is
+$`(2\pi i)^{-1} \oint_{|z - z_0| = r} f(z)\,dz`.
+-/
 theorem residue_eq_circleIntegral {f : ℂ → E} {z₀ : ℂ} {r : ℝ} (hr : 0 < r)
     (hf : DifferentiableOn ℂ f (closedBall z₀ r \ {z₀})) :
     residue f z₀ = (2 * π * I : ℂ)⁻¹ • ∮ z in C(z₀, r), f z := by
   rw [residue_eq_circleLaurentCoeff hr hf, circleLaurentCoeff_def]
   simp
 
-/-- **The residue is the Laurent coefficient of every small circle.** If `f` is differentiable on a
-punctured neighbourhood of `z₀`, then `residue f z₀ = circleLaurentCoeff f z₀ r (-1)` for every
-small enough `r > 0`. -/
+/-- *The residue is the Laurent coefficient of every small circle.* If {lean}`f` is differentiable
+on a punctured neighbourhood of {lean}`z₀`, then
+$`\operatorname{residue}(f, z_0) = \operatorname{circleLaurentCoeff}(f, z_0, r, -1)` for every small
+enough $`r > 0`. -/
 theorem eventually_residue_eq_circleLaurentCoeff {f : ℂ → E} {z₀ : ℂ}
     (hf : ∀ᶠ z in 𝓝[≠] z₀, DifferentiableAt ℂ f z) :
     ∀ᶠ r in 𝓝[>] (0 : ℝ), residue f z₀ = circleLaurentCoeff f z₀ r (-1) := by
@@ -142,14 +157,15 @@ theorem eventually_residue_eq_circleLaurentCoeff {f : ℂ → E} {z₀ : ℂ}
   exact residue_eq_circleLaurentCoeff hr.1 fun z hz ↦
     (hfR ⟨closedBall_subset_closedBall hr.2 hz.1, hz.2⟩).differentiableWithinAt
 
-/-- Where `f` is not differentiable on any punctured neighbourhood of `z₀`, its residue is `0` by
-definition. -/
+/-- Where {lean}`f` is not differentiable on any punctured neighbourhood of {lean}`z₀`, its residue
+is $`0` by definition. -/
 @[simp]
 theorem residue_of_not_eventually_differentiableAt {f : ℂ → E} {z₀ : ℂ}
     (h : ¬ ∀ᶠ z in 𝓝[≠] z₀, DifferentiableAt ℂ f z) : residue f z₀ = 0 := by
   rw [residue, ite_eq_right h]
 
-/-- If `E` is not complete, the residue of any `f : ℂ → E` is `0`: every circle integral vanishes.
+/-- If {lean}`E` is not complete, the residue of any $`f : \mathbb{C} \to E` is $`0`: every circle
+integral vanishes.
 -/
 @[simp]
 theorem residue_of_not_completeSpace (hE : ¬ CompleteSpace E) (f : ℂ → E) (z₀ : ℂ) :
@@ -163,11 +179,12 @@ theorem residue_of_not_completeSpace (hE : ¬ CompleteSpace E) (f : ℂ → E) (
     exact tendsto_const_nhds.limUnder_eq
   · rfl
 
-/-- **Characteristic value of the residue at a pole.** If `f z = (z − z₀) ^ n • g z` on a punctured
-neighbourhood of `z₀` with `g` analytic at `z₀` and `n ≤ −1`, then the residue is the Taylor
-coefficient `((−1 − n)!)⁻¹ • iteratedDeriv (−1 − n) g z₀`. The exponent need not be the
-meromorphic order of `f`: `g` may vanish at `z₀`, and only when its vanishing order is at least
-`-n` is `f` analytic (residue `0`). -/
+/-- *Characteristic value of the residue at a pole.* If $`f z = (z - z_0)^n \cdot g z` on a
+punctured neighbourhood of {lean}`z₀` with {lean}`g` analytic at {lean}`z₀` and $`n \le -1`, then
+the residue is the Taylor coefficient
+$`((-1 - n)!)^{-1} \cdot \operatorname{iteratedDeriv}(-1 - n, g, z_0)`. The exponent need not be the
+meromorphic order of {lean}`f`: {lean}`g` may vanish at {lean}`z₀`, and only when its vanishing
+order is at least $`-n` is {lean}`f` analytic (residue $`0`). -/
 theorem residue_eq_of_eventuallyEq_zpow_smul [CompleteSpace E] {f g : ℂ → E} {z₀ : ℂ} {n : ℤ}
     (hn : n ≤ -1) (hg : AnalyticAt ℂ g z₀) (hfg : f =ᶠ[𝓝[≠] z₀] fun z ↦ (z - z₀) ^ n • g z) :
     residue f z₀ = ((-1 - n).toNat.factorial : ℂ)⁻¹ • iteratedDeriv (-1 - n).toNat g z₀ := by
@@ -187,7 +204,7 @@ theorem residue_eq_of_eventuallyEq_zpow_smul [CompleteSpace E] {f g : ℂ → E}
     Int.toNat_natCast, DifferentiableOn.circleLaurentCoeff_natCast_eq_iteratedDeriv
       (fun z hz ↦ (AnalyticAt.differentiableAt (hgr hz)).differentiableWithinAt) hr]
 
-/-- The residue vanishes where `f` is analytic. -/
+/-- The residue vanishes where {lean}`f` is analytic. -/
 @[simp]
 theorem residue_eq_zero_of_analyticAt {f : ℂ → E} {z₀ : ℂ} (hf : AnalyticAt ℂ f z₀) :
     residue f z₀ = 0 := by
@@ -201,8 +218,8 @@ theorem residue_eq_zero_of_analyticAt {f : ℂ → E} {z₀ : ℂ} (hf : Analyti
   rw [residue_eq_of_eventuallyEq_zpow_smul le_rfl (by fun_prop) hfg]
   simp
 
-/-- The residue depends only on the germ of `f` on a punctured neighborhood of `z₀`: functions
-agreeing near (but not necessarily at) `z₀` have the same residue. -/
+/-- The residue depends only on the germ of {lean}`f` on a punctured neighborhood of {lean}`z₀`:
+functions agreeing near (but not necessarily at) {lean}`z₀` have the same residue. -/
 theorem residue_congr_nhdsNE {f g : ℂ → E} {z₀ : ℂ} (h : f =ᶠ[𝓝[≠] z₀] g) :
     residue f z₀ = residue g z₀ := by
   -- Near each point of a punctured neighbourhood the two functions agree on a whole neighbourhood.
@@ -220,11 +237,12 @@ theorem residue_congr_nhdsNE {f g : ℂ → E} {z₀ : ℂ} (h : f =ᶠ[𝓝[≠
   · rw [residue_of_not_eventually_differentiableAt hf,
       residue_of_not_eventually_differentiableAt (hdiff.not.1 hf)]
 
-/-- Any meromorphic `f` admits an analytic presentation `f z = (z − z₀) ^ m • φ z` near `z₀` at any
-exponent `m` at or below its meromorphic order (padding the reduced presentation with a nonnegative
-power of `z − z₀`). The factor `φ` is analytic but may vanish at `z₀` when `m` is strictly below the
-order. This is the factorisation entry point for the canonical Laurent data
-(`MeromorphicLaurent.lean`). -/
+/-- Any meromorphic {lean}`f` admits an analytic presentation $`f z = (z - z_0)^m \cdot \varphi z`
+near {lean}`z₀` at any exponent {lean}`m` at or below its meromorphic order (padding the reduced
+presentation with a nonnegative power of $`z - z_0`). The factor $`\varphi` is analytic but may
+vanish at {lean}`z₀` when {lean}`m` is strictly below the order. This is the factorisation entry
+point for the canonical Laurent data
+({module -checked}`TauCeti.Analysis.Contour.MeromorphicLaurent`). -/
 lemma exists_analyticAt_eventuallyEq_zpow_smul {f : ℂ → E} {z₀ : ℂ} {m : ℤ}
     (hf : MeromorphicAt f z₀) (hm : (m : WithTop ℤ) ≤ meromorphicOrderAt f z₀) :
     ∃ φ : ℂ → E, AnalyticAt ℂ φ z₀ ∧ f =ᶠ[𝓝[≠] z₀] fun z ↦ (z - z₀) ^ m • φ z := by
@@ -240,8 +258,8 @@ lemma exists_analyticAt_eventuallyEq_zpow_smul {f : ℂ → E} {z₀ : ℂ} {m :
     rw [hz1, smul_smul, ← zpow_natCast, ← zpow_add₀ (sub_ne_zero.mpr hz2),
       Int.toNat_of_nonneg (by omega), add_sub_cancel]
 
-/-- The residue vanishes where `f` is meromorphic of nonnegative order (in particular where `f` is
-analytic): there is no order-`(−1)` Laurent coefficient. -/
+/-- The residue vanishes where {lean}`f` is meromorphic of nonnegative order (in particular where
+{lean}`f` is analytic): there is no order-$`(-1)` Laurent coefficient. -/
 @[simp]
 theorem residue_eq_zero_of_meromorphicOrderAt_nonneg {f : ℂ → E} {z₀ : ℂ}
     (hf : MeromorphicAt f z₀) (h : 0 ≤ meromorphicOrderAt f z₀) : residue f z₀ = 0 := by
@@ -249,10 +267,10 @@ theorem residue_eq_zero_of_meromorphicOrderAt_nonneg {f : ℂ → E} {z₀ : ℂ
   have hfφ' : f =ᶠ[𝓝[≠] z₀] φ := hfφ.mono fun z hz ↦ by simpa using hz
   rw [residue_congr_nhdsNE hfφ', residue_eq_zero_of_analyticAt hφ]
 
-/-- At a **simple pole** (`meromorphicOrderAt f z₀ = −1`), the residue is the leading Laurent
-coefficient `meromorphicTrailingCoeffAt f z₀`, i.e. `lim_{z→z₀} (z − z₀) • f z`: the Taylor
-coefficient at index `−1 − (−1) = 0` of the analytic part `g` is just `g z₀`, which is the trailing
-coefficient. -/
+/-- At a *simple pole* ($`\operatorname{meromorphicOrderAt}(f, z_0) = -1`), the residue is the
+leading Laurent coefficient {lean}`meromorphicTrailingCoeffAt f z₀`, i.e.
+$`\lim_{z\to z_0} (z - z_0) \cdot f z`: the Taylor coefficient at index $`-1 - (-1) = 0` of the
+analytic part $`g` is just $`g z_0`, which is the trailing coefficient. -/
 @[simp]
 theorem residue_eq_meromorphicTrailingCoeffAt_of_order_eq_neg_one [CompleteSpace E] {f : ℂ → E}
     {z₀ : ℂ} (hord : meromorphicOrderAt f z₀ = -1) :
@@ -266,10 +284,11 @@ theorem residue_eq_meromorphicTrailingCoeffAt_of_order_eq_neg_one [CompleteSpace
   rw [residue_eq_of_eventuallyEq_zpow_smul le_rfl hg hfg]
   simp
 
-/-- **Additivity of the residue.** The residue is additive on functions differentiable on a
-punctured neighbourhood of `z₀`, such as functions meromorphic at `z₀`.
+/-- *Additivity of the residue.* The residue is additive on functions differentiable on a
+punctured neighbourhood of {lean}`z₀`, such as functions meromorphic at {lean}`z₀`.
 
-No completeness hypothesis is needed: for an incomplete `E` every residue is the junk value `0`. -/
+No completeness hypothesis is needed: for an incomplete {lean}`E` every residue is the junk value
+$`0`. -/
 @[simp]
 theorem residue_add {f g : ℂ → E} {z₀ : ℂ} (hf : ∀ᶠ z in 𝓝[≠] z₀, DifferentiableAt ℂ f z)
     (hg : ∀ᶠ z in 𝓝[≠] z₀, DifferentiableAt ℂ g z) :
@@ -284,11 +303,11 @@ theorem residue_add {f g : ℂ → E} {z₀ : ℂ} (hf : ∀ᶠ z in 𝓝[≠] z
     (ContinuousOn.circleIntegrable hr.le fun z hz ↦ (hsph hz).1.continuousAt.continuousWithinAt)
     (ContinuousOn.circleIntegrable hr.le fun z hz ↦ (hsph hz).2.continuousAt.continuousWithinAt) _
 
-/-- **Scaling of the residue.** The residue commutes with scalar multiplication.
+/-- *Scaling of the residue.* The residue commutes with scalar multiplication.
 
-No hypothesis is needed: the identity holds for every `f`, through the junk value where `f` is not
-differentiable on a punctured neighbourhood of `z₀` or `E` is not complete. Contrast
-`residue_add`, whose hypotheses are essential. -/
+No hypothesis is needed: the identity holds for every {lean}`f`, through the junk value where
+{lean}`f` is not differentiable on a punctured neighbourhood of {lean}`z₀` or {lean}`E` is not
+complete. Contrast {name}`residue_add`, whose hypotheses are essential. -/
 @[simp]
 theorem residue_const_smul {f : ℂ → E} {z₀ : ℂ} (c : ℂ) :
     residue (c • f) z₀ = c • residue f z₀ := by
@@ -305,17 +324,17 @@ theorem residue_const_smul {f : ℂ → E} {z₀ : ℂ} (c : ℂ) :
     rw [residue_of_not_eventually_differentiableAt hcf,
       residue_of_not_eventually_differentiableAt hf, smul_zero]
 
-/-- **Scaling of the residue (applied `*`).** Scaling a scalar function `f` by a constant scales its
-residue by that constant; the applied companion to `residue_const_smul`. -/
+/-- *Scaling of the residue (applied $`*`).* Scaling a scalar function {lean}`f` by a constant
+scales its residue by that constant; the applied companion to {name}`residue_const_smul`. -/
 @[simp]
 theorem residue_const_mul {f : ℂ → ℂ} {z₀ : ℂ} (c : ℂ) :
     residue (fun z ↦ c * f z) z₀ = c * residue f z₀ :=
   -- `fun z ↦ c * f z` is `c • f` by `Pi.smul_apply` and `smul_eq_mul`, both definitional.
   residue_const_smul c
 
-/-- **Subtractivity of the residue.** The residue distributes over subtraction of functions
-differentiable on a punctured neighbourhood of `z₀`; the `−1` scaling case of `residue_add` and
-`residue_const_smul`. -/
+/-- *Subtractivity of the residue.* The residue distributes over subtraction of functions
+differentiable on a punctured neighbourhood of {lean}`z₀`; the $`-1` scaling case of
+{name}`residue_add` and {name}`residue_const_smul`. -/
 @[simp]
 theorem residue_sub {f g : ℂ → E} {z₀ : ℂ} (hf : ∀ᶠ z in 𝓝[≠] z₀, DifferentiableAt ℂ f z)
     (hg : ∀ᶠ z in 𝓝[≠] z₀, DifferentiableAt ℂ g z) :
@@ -323,8 +342,8 @@ theorem residue_sub {f g : ℂ → E} {z₀ : ℂ} (hf : ∀ᶠ z in 𝓝[≠] z
   rw [sub_eq_add_neg, residue_add hf (hg.mono fun _ h ↦ h.neg), ← neg_one_smul ℂ g,
     residue_const_smul, neg_one_smul, sub_eq_add_neg]
 
-/-- **The residue of a finite sum.** For a finite family of functions differentiable on a
-punctured neighbourhood of `z₀`, the residue of the sum is the sum of the residues — the form
+/-- *The residue of a finite sum.* For a finite family of functions differentiable on a
+punctured neighbourhood of {lean}`z₀`, the residue of the sum is the sum of the residues — the form
 consumed by the residue theorem. -/
 @[simp]
 theorem residue_sum {ι : Type*} (s : Finset ι) {f : ι → ℂ → E} {z₀ : ℂ}
@@ -342,11 +361,12 @@ theorem residue_sum {ι : Type*} (s : Finset ι) {f : ι → ℂ → E} {z₀ : 
       residue_add (hf a (Finset.mem_insert_self a s))
         ((s.eventually_all.2 hs).mono fun _ hz ↦ DifferentiableAt.sum hz), ih hs]
 
-/-- **The residue of the Cauchy kernel.** If `g` is analytic at `z₀`, then the function
-`g z / (z - z₀) ^ (k + 1)` has residue the Taylor coefficient `iteratedDeriv k g z₀ / k !` at `z₀`:
-the whole Laurent principal part comes from the first `k + 1` Taylor terms of `g`, and only the one
-of index `k` sits at order `−1`. This is the residue behind Cauchy's integral formula for the
-`k`-th derivative; the constant case is `TauCeti.Contour.residue_const_div_sub_pow`. -/
+/-- *The residue of the Cauchy kernel.* If {lean}`g` is analytic at {lean}`z₀`, then the function
+$`g z / (z - z_0)^{k + 1}` has residue the Taylor coefficient
+{lean}`iteratedDeriv k g z₀ / (k.factorial : ℂ)` at {lean}`z₀`: the whole Laurent principal part
+comes from the first $`k + 1` Taylor terms of {lean}`g`, and only the one of index {lean}`k` sits at
+order $`-1`. This is the residue behind Cauchy's integral formula for the {lean}`k`-th derivative;
+the constant case is {forward}`TauCeti.Contour.residue_const_div_sub_pow`. -/
 @[simp]
 theorem residue_div_sub_pow_of_analyticAt {g : ℂ → ℂ} {z₀ : ℂ} (hg : AnalyticAt ℂ g z₀) (k : ℕ) :
     residue (fun z ↦ g z / (z - z₀) ^ (k + 1)) z₀
@@ -358,8 +378,8 @@ theorem residue_div_sub_pow_of_analyticAt {g : ℂ → ℂ} {z₀ : ℂ} (hg : A
   have hidx : (-1 - (-(k + 1 : ℕ) : ℤ)).toNat = k := by omega
   rw [residue_eq_of_eventuallyEq_zpow_smul (by omega) hg hfg, hidx, smul_eq_mul, inv_mul_eq_div]
 
-/-- **The residue of a Laurent monomial**: `residue (a / (z - z₀)^(k+1)) z₀` is `a` for `k = 0`
-and `0` for higher-order terms. -/
+/-- *The residue of a Laurent monomial*: {lean}`residue (fun z ↦ a / (z - z₀) ^ (k + 1)) z₀` is
+{lean}`a` for $`k = 0` and $`0` for higher-order terms. -/
 @[simp]
 theorem residue_const_div_sub_pow (a z₀ : ℂ) (k : ℕ) :
     residue (fun z ↦ a / (z - z₀) ^ (k + 1)) z₀ = if k = 0 then a else 0 := by
@@ -368,9 +388,10 @@ theorem residue_const_div_sub_pow (a z₀ : ℂ) (k : ℕ) :
   · simp
   · simp [hk.ne']
 
-/-- **The residue from a Laurent expansion.** If `f z = g z + ∑ k, a k / (z - z₀)^(k+1)` near
-`z₀` with `g` analytic at `z₀`, then `residue f z₀` is the first Laurent coefficient `a 0` (or
-`0` for an empty expansion): the analytic part and the higher-order terms contribute nothing. -/
+/-- *The residue from a Laurent expansion.* If
+{lean}`∀ z, f z = g z + ∑ k : Fin N, a k / (z - z₀) ^ (k.val + 1)` near {lean}`z₀` with {lean}`g`
+analytic at {lean}`z₀`, then {lean}`residue f z₀` is the first Laurent coefficient $`a(0)` (or $`0`
+for an empty expansion): the analytic part and the higher-order terms contribute nothing. -/
 theorem residue_of_laurent_expansion {f g : ℂ → ℂ} {z₀ : ℂ} {N : ℕ} {a : Fin N → ℂ}
     (hg : AnalyticAt ℂ g z₀)
     (hf_eq : ∀ᶠ z in 𝓝[≠] z₀, f z = g z + ∑ k : Fin N, a k / (z - z₀) ^ (k.val + 1)) :
@@ -394,25 +415,25 @@ theorem residue_of_laurent_expansion {f g : ℂ → ℂ} {z₀ : ℂ} {N : ℕ} 
   · rw [dite_eq_left hpos, Finset.sum_eq_single ⟨0, hpos⟩ (fun k _ hk ↦ ite_eq_right fun h0 ↦
       hk (Fin.ext h0)) (by simp), ite_eq_left rfl]
 
-/-- If `g : ℂ → ℂ` does not vanish on a punctured neighborhood of `z₀`, then
-`z ↦ (0 : ℂ) ^ g z • f z` vanishes on a punctured neighborhood of `z₀` and has residue `0`,
-without requiring meromorphy of `f` or completeness of `E`. -/
+/-- If $`g : \mathbb{C} \to \mathbb{C}` does not vanish on a punctured neighborhood of {lean}`z₀`,
+then $`z \mapsto (0 : \mathbb{C})^g z \cdot f z` vanishes on a punctured neighborhood of {lean}`z₀`
+and has residue $`0`, without requiring meromorphy of {lean}`f` or completeness of {lean}`E`. -/
 theorem residue_zero_cpow_smul_of_eventually_ne_zero {g : ℂ → ℂ} (f : ℂ → E) {z₀ : ℂ}
     (hg : ∀ᶠ z in 𝓝[≠] z₀, g z ≠ 0) :
     residue (fun z ↦ (0 : ℂ) ^ g z • f z) z₀ = 0 :=
   (residue_congr_nhdsNE (hg.mono fun z hz ↦ by rw [Complex.zero_cpow hz, zero_smul])).trans
     (residue_eq_zero_of_analyticAt analyticAt_const)
 
-/-- Since `z ↦ (0 : ℂ) ^ z` vanishes on a punctured neighborhood of every point `z₀`, multiplying
-any function by `(0 : ℂ) ^ z` has residue `0` at `z₀`. -/
+/-- Since $`z \mapsto (0 : \mathbb{C})^z` vanishes on a punctured neighborhood of every point
+{lean}`z₀`, multiplying any function by $`(0 : \mathbb{C})^z` has residue $`0` at {lean}`z₀`. -/
 @[simp]
 theorem residue_zero_cpow_smul (f : ℂ → E) (z₀ : ℂ) :
     residue (fun z ↦ (0 : ℂ) ^ z • f z) z₀ = 0 :=
   residue_zero_cpow_smul_of_eventually_ne_zero f
     ((eventually_cofinite_ne (0 : ℂ)).filter_mono (nhdsNE_le_cofinite z₀))
 
-/-- Since `z ↦ (0 : ℂ) ^ (-z)` vanishes on a punctured neighborhood of every point `z₀`,
-multiplying any function by `(0 : ℂ) ^ (-z)` has residue `0` at `z₀`. -/
+/-- Since $`z \mapsto (0 : \mathbb{C})^{-z}` vanishes on a punctured neighborhood of every point
+{lean}`z₀`, multiplying any function by $`(0 : \mathbb{C})^{-z}` has residue $`0` at {lean}`z₀`. -/
 @[simp]
 theorem residue_zero_cpow_neg_smul (f : ℂ → E) (z₀ : ℂ) :
     residue (fun z ↦ (0 : ℂ) ^ (-z) • f z) z₀ = 0 :=
@@ -420,15 +441,15 @@ theorem residue_zero_cpow_neg_smul (f : ℂ → E) (z₀ : ℂ) :
     (((eventually_cofinite_ne (0 : ℂ)).filter_mono (nhdsNE_le_cofinite z₀)).mono fun _ hz ↦
       neg_ne_zero.mpr hz)
 
-/-- The applied `*` companion to `residue_zero_cpow_smul`: `z ↦ (0 : ℂ) ^ z * f z` has residue `0`
-at every point `z₀`. -/
+/-- The applied $`*` companion to {name}`residue_zero_cpow_smul`: {lean}`fun z ↦ (0 : ℂ) ^ z * f z`
+has residue $`0` at every point {lean}`z₀`. -/
 @[simp]
 theorem residue_zero_cpow_mul (f : ℂ → ℂ) (z₀ : ℂ) :
     residue (fun z ↦ (0 : ℂ) ^ z * f z) z₀ = 0 := by
   simpa only [smul_eq_mul] using residue_zero_cpow_smul f z₀
 
-/-- The applied `*` companion to `residue_zero_cpow_neg_smul`: `z ↦ (0 : ℂ) ^ (-z) * f z` has
-residue `0` at every point `z₀`. -/
+/-- The applied $`*` companion to {name}`residue_zero_cpow_neg_smul`:
+{lean}`fun z ↦ (0 : ℂ) ^ (-z) * f z` has residue $`0` at every point {lean}`z₀`. -/
 @[simp]
 theorem residue_zero_cpow_neg_mul (f : ℂ → ℂ) (z₀ : ℂ) :
     residue (fun z ↦ (0 : ℂ) ^ (-z) * f z) z₀ = 0 := by

@@ -10,45 +10,50 @@ public import TauCeti.Analysis.Convex.Majorization
 
 import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 import TauCeti.Order.Fin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak log-majorization
 
-For antitone nonnegative real tuples `x y : Fin n → ℝ`, `x` is *weakly log-majorized* by `y`
-when every product of the first `k` coordinates of `x` is at most the corresponding product for
-`y`. This is the multiplicative counterpart of weak majorization `TauCeti.IsWeaklyMajorizedBy`,
-and the form in which products of eigenvalue moduli and of singular values are compared (Weyl's
-majorant theorem, Horn's product inequality).
+For antitone nonnegative real tuples $`x, y : \operatorname{Fin}(n) \to \mathbb{R}`, $`x` is _weakly
+log-majorized_ by $`y` when every product of the first $`k` coordinates of $`x` is at most the
+corresponding product for $`y`. This is the multiplicative counterpart of weak majorization
+{name}`TauCeti.IsWeaklyMajorizedBy`, and the form in which products of eigenvalue moduli and of
+singular values are compared (Weyl's majorant theorem, Horn's product inequality).
 
 On positive tuples, weak log-majorization is weak majorization of the logarithms, which may be
-negative. The transfer to sums of `φ`-values for `φ` monotone on `[0, ∞)` with `φ ∘ exp` convex
-therefore goes through `TauCeti.prefixSum_comp_le_of_prefixSum_le`, the monotone convex transfer
-for real tuples of any sign. Zero coordinates are allowed: the positive coordinates of `x` are
-its first `m` coordinates, those of `y` are positive too, and from `m` on `φ (x i) = φ 0` is at
-most `φ (y i)`; no continuity of `φ` at `0` is needed.
+negative. The transfer to sums of $`\varphi`-values for $`\varphi` monotone on $`[0, \infty)` with
+$`\varphi \circ \exp` convex therefore goes through
+{name}`TauCeti.prefixSum_comp_le_of_prefixSum_le`, the monotone convex transfer for real tuples of
+any sign. Zero coordinates are allowed: the positive coordinates of $`x` are its first $`m`
+coordinates, those of $`y` are positive too, and from $`m` on $`\varphi(x(i)) = \varphi(0)` is at
+most $`\varphi(y(i))`; no continuity of $`\varphi` at $`0` is needed.
 
 ## Main definitions
 
-* `TauCeti.IsWeaklyLogMajorizedBy x y`: weak log-majorization of antitone nonnegative tuples.
+* {forward_lean}`TauCeti.IsWeaklyLogMajorizedBy x y`: weak log-majorization of antitone nonnegative
+  tuples.
 
 ## Main results
 
-* `TauCeti.IsWeaklyLogMajorizedBy.prefixSum_comp_le`: if `x` is weakly log-majorized by `y`,
-  the prefix sums of `φ ∘ x` are bounded by those of `φ ∘ y` for `φ` monotone on `[0, ∞)`
-  with `φ ∘ exp` convex.
-* `TauCeti.IsWeaklyLogMajorizedBy.isWeaklyMajorizedBy`: weak log-majorization implies weak
+* {forward}`TauCeti.IsWeaklyLogMajorizedBy.prefixSum_comp_le`: if $`x` is weakly log-majorized by
+  $`y`, the prefix sums of $`\varphi \circ x` are bounded by those of $`\varphi \circ y` for
+  $`\varphi` monotone on $`[0, \infty)` with $`\varphi \circ \exp` convex.
+* {forward}`TauCeti.IsWeaklyLogMajorizedBy.isWeaklyMajorizedBy`: weak log-majorization implies weak
   majorization.
-* `TauCeti.IsWeaklyLogMajorizedBy.mul`: weak log-majorization is preserved by coordinatewise
-  products.
-* `TauCeti.IsWeaklyLogMajorizedBy.pos_right`, `TauCeti.IsWeaklyLogMajorizedBy.prefixSum_log_le`:
-  where `x` is positive, so is `y`, and on such an initial segment the logarithms of `x` are
-  weakly majorized by those of `y`.
+* {forward}`TauCeti.IsWeaklyLogMajorizedBy.mul`: weak log-majorization is preserved by
+  coordinatewise products.
+* {forward}`TauCeti.IsWeaklyLogMajorizedBy.pos_right`,
+  {forward}`TauCeti.IsWeaklyLogMajorizedBy.prefixSum_log_le`: where $`x` is positive, so is $`y`,
+  and on such an initial segment the logarithms of $`x` are weakly majorized by those of $`y`.
 
 ## References
 
-* R. Bhatia, *Matrix Analysis*, Graduate Texts in Mathematics 169, Springer (1997), (II.3.5)
+* R. Bhatia, _Matrix Analysis_, Graduate Texts in Mathematics 169, Springer (1997), (II.3.5)
   and (III.14)–(III.16).
-* R. A. Horn, C. R. Johnson, *Topics in Matrix Analysis*, Cambridge University Press (1991),
+* R. A. Horn, C. R. Johnson, _Topics in Matrix Analysis_, Cambridge University Press (1991),
   Corollary 3.3.10.
 * A. W. Marshall, I. Olkin, B. C. Arnold, *Inequalities: Theory of Majorization and Its
   Applications*, 2nd ed., Springer (2011), Definition 1.A.7 and 5.A.2.
@@ -62,9 +67,9 @@ namespace TauCeti
 
 variable {n : ℕ}
 
-/-- **Weak log-majorization** of antitone nonnegative tuples: every product of the first `k`
-coordinates of `x` is at most the corresponding product for `y`. The multiplicative counterpart
-of `TauCeti.IsWeaklyMajorizedBy`, with the same sortedness and sign fields. -/
+/-- *Weak log-majorization* of antitone nonnegative tuples: every product of the first $`k`
+coordinates of {lean}`x` is at most the corresponding product for {lean}`y`. The multiplicative
+counterpart of {name}`TauCeti.IsWeaklyMajorizedBy`, with the same sortedness and sign fields. -/
 structure IsWeaklyLogMajorizedBy (x y : Fin n → ℝ) : Prop where
   /-- The left tuple is antitone. -/
   antitone_left : Antitone x
@@ -74,7 +79,7 @@ structure IsWeaklyLogMajorizedBy (x y : Fin n → ℝ) : Prop where
   nonneg_left : 0 ≤ x
   /-- The right tuple is nonnegative. -/
   nonneg_right : 0 ≤ y
-  /-- Every prefix product of `x` is at most the corresponding prefix product of `y`. -/
+  /-- Every prefix product of {lean}`x` is at most the corresponding prefix product of {lean}`y`. -/
   prod_le : ∀ k : ℕ, ∏ i : Fin n with i.val < k, x i ≤ ∏ i : Fin n with i.val < k, y i
 
 namespace IsWeaklyLogMajorizedBy
@@ -106,7 +111,8 @@ theorem mul (h₁ : IsWeaklyLogMajorizedBy x y) (h₂ : IsWeaklyLogMajorizedBy u
       simpa only [Pi.mul_apply, prod_mul_distrib] using mul_le_mul (h₁.prod_le k) (h₂.prod_le k)
         (prod_nonneg fun i _ ↦ h₂.nonneg_left i) (prod_nonneg fun i _ ↦ h₁.nonneg_right i)⟩
 
-/-- If `x` is weakly log-majorized by `y`, then `y` is positive wherever `x` is. -/
+/-- If {lean}`x` is weakly log-majorized by {lean}`y`, then {lean}`y` is positive wherever {lean}`x`
+is. -/
 theorem pos_right (h : IsWeaklyLogMajorizedBy x y) {i : Fin n} (hi : 0 < x i) : 0 < y i := by
   -- The prefix product of `x` up to `i` is positive, hence so is that of `y`.
   have hprod : 0 < ∏ j : Fin n with j.val < i.val + 1, x j :=
@@ -115,8 +121,8 @@ theorem pos_right (h : IsWeaklyLogMajorizedBy x y) {i : Fin n} (hi : 0 < x i) : 
   exact (h.nonneg_right i).lt_of_ne'
     (prod_ne_zero_iff.1 (hprod.trans_le (h.prod_le _)).ne' i (by simp))
 
-/-- If the first `k` coordinates of `x` are positive, then the prefix sum of length `k` of the
-logarithms of `x` is at most that of the logarithms of `y`. -/
+/-- If the first {lean}`k` coordinates of {lean}`x` are positive, then the prefix sum of length
+{lean}`k` of the logarithms of {lean}`x` is at most that of the logarithms of {lean}`y`. -/
 theorem prefixSum_log_le (h : IsWeaklyLogMajorizedBy x y) {k : ℕ}
     (hk : ∀ i : Fin n, (i : ℕ) < k → 0 < x i) :
     prefixSum k (Real.log ∘ x) ≤ prefixSum k (Real.log ∘ y) := by
@@ -127,9 +133,10 @@ theorem prefixSum_log_le (h : IsWeaklyLogMajorizedBy x y) {k : ℕ}
     ← Real.log_prod fun i hi ↦ (h.pos_right (hpos i hi)).ne']
   exact Real.log_le_log (prod_pos hpos) (h.prod_le k)
 
-/-- **Transfer to `φ`-sums.** If `x` is weakly log-majorized by `y`, then every prefix sum of
-`φ ∘ x` is at most the corresponding prefix sum of `φ ∘ y`, provided `φ` is monotone on
-`[0, ∞)` and `φ ∘ exp` is convex. Zero coordinates are allowed. -/
+/-- *Transfer to {lean}`φ`-sums.* If {lean}`x` is weakly log-majorized by {lean}`y`, then every
+prefix sum of $`\varphi \circ x` is at most the corresponding prefix sum of $`\varphi \circ y`,
+provided {lean}`φ` is monotone on $`[0, \infty)` and $`\varphi \circ \exp` is convex. Zero
+coordinates are allowed. -/
 theorem prefixSum_comp_le (h : IsWeaklyLogMajorizedBy x y) {φ : ℝ → ℝ}
     (hφ : MonotoneOn φ (Set.Ici 0)) (hφe : ConvexOn ℝ Set.univ (φ ∘ Real.exp)) (k : ℕ) :
     prefixSum k (φ ∘ x) ≤ prefixSum k (φ ∘ y) := by

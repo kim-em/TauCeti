@@ -27,92 +27,106 @@ import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import TauCeti.Analysis.Green.HalfPlane
 import TauCeti.Analysis.Calculus.TangentCone.Basic
 import TauCeti.Analysis.Complex.Wirtinger.Similarity.Examples
+import scripts.DocRoles
+
+set_option doc.verso true
 
 
 /-!
-# Weak `\bar∂` equations with a real boundary condition, and weak Schwarz reflection
+# Weak $`\bar\partial` equations with a real boundary condition, and weak Schwarz reflection
 
-`HasWeakConjWirtingerDerivRealBoundaryOn Ω ξ η` is the weak form of `\bar∂ξ = η` on the closed
-upper part `Ω ∩ {0 ≤ im}` of an open set `Ω ⊆ ℂ`, with the boundary condition that `ξ` is real
-on the real axis imposed weakly. The coefficients lie in a complex Banach space `F` whose real
-structure is its `star` operation, so that `x` is real when `star x = x`; for `F = ℂⁿ`, as
-`Fin n → ℂ`, this is coordinatewise conjugation and the real vectors are `ℝⁿ`. A locally
-integrable `ξ` has no values on the null real axis, so the boundary condition is not a pointwise
-statement about `ξ`: it is encoded by the choice of test functions, which are smooth, complex
-valued, compactly supported in `Ω`, real on the real axis, and need not vanish there. The
-identity tested is the real part of the normalized equation of
-`TauCeti.HasWeakConjWirtingerDerivOn`, integrated over the closed upper half-plane: this is
-McDuff–Salamon (B.4.3) with `J = i` and the real pairing. The real part, and real-valuedness of
-the tests on the axis, are both essential: for smooth data the identity has the boundary term
-`-∫_ℝ ⟨φ, iξ⟩ ds`, which vanishes exactly because `φ` and `ξ` are real there.
+{forward (full := TauCeti.HasWeakConjWirtingerDerivRealBoundaryOn)}`HasWeakConjWirtingerDerivRealBoundaryOn`
+applied to $`\Omega`, $`\xi` and $`\eta` is the weak form of $`\bar\partial \xi = \eta` on
+the closed upper part $`\Omega \cap \{0 \le \operatorname{im}\}` of an open set
+$`\Omega \subseteq \mathbb{C}`, with the boundary condition that $`\xi` is real on the real axis
+imposed weakly. The coefficients lie in a complex Banach space $`F` whose real structure is its
+{name}`star` operation, so that $`x` is real when $`\operatorname{star}(x) = x`; for
+$`F = \mathbb{C}^n`, as {forward_lean}`Fin n → ℂ`, this is coordinatewise conjugation and the real
+vectors are $`\mathbb{R}^n`. A locally integrable $`\xi` has no values on the null real axis, so the
+boundary condition is not a pointwise statement about $`\xi`: it is encoded by the choice of test
+functions, which are smooth, complex valued, compactly supported in $`\Omega`, real on the real
+axis, and need not vanish there. The identity tested is the real part of the normalized equation of
+{name}`TauCeti.HasWeakConjWirtingerDerivOn`, integrated over the closed upper half-plane: this is
+McDuff–Salamon (B.4.3) with $`J = i` and the real pairing. The real part, and real-valuedness of the
+tests on the axis, are both essential: for smooth data the identity has the boundary term
+$`-\int_{\mathbb{R}} \langle \varphi, i\xi \rangle \, ds`, which vanishes exactly because $`\varphi`
+and $`\xi` are real there.
 
-The reflection used throughout is `TauCeti.starSchwarzReflection ξ` from
-`Analysis/Complex/Conformal/Reflection/Basic.lean`: `ξ` on `0 ≤ im`, and `star (ξ (conj z))`
-below the axis; for `F = ℂ` it is `TauCeti.schwarzReflection`.
+The reflection used throughout is {name}`TauCeti.starSchwarzReflection`, applied to $`\xi`, from
+{module}`TauCeti.Analysis.Complex.Conformal.Reflection.Basic`: $`\xi` on $`0 \le im`, and
+$`\operatorname{star}(\xi(\operatorname{conj}(z)))` below the axis; for $`F = \mathbb{C}` it is
+{name}`TauCeti.schwarzReflection`.
 
-A map `C¹` up to the axis that solves the equation off the axis and is pointwise real on it
+A map $`C^1` up to the axis that solves the equation off the axis and is pointwise real on it
 satisfies the weak real-boundary equation
-(`hasWeakConjWirtingerDerivRealBoundaryOn_of_contDiffOn`). The half-plane integration-by-parts
-identity retains the boundary integral; its real part vanishes on admissible tests. This also
-provides the nontrivial examples `z²` and `z e^{-conj z}`.
+({forward (full := TauCeti.hasWeakConjWirtingerDerivRealBoundaryOn_of_contDiffOn)}`hasWeakConjWirtingerDerivRealBoundaryOn_of_contDiffOn`).
+The half-plane integration-by-parts identity retains the boundary integral; its real part vanishes
+on admissible tests. This also provides the nontrivial examples $`z^2` and
+$`z e^{-\operatorname{conj}(z)}`.
 
 ## Main results
 
-* `TauCeti.HasWeakConjWirtingerDerivRealBoundaryOn.hasWeakConjWirtingerDerivOn_interior`: away
-  from the real axis it is the distributional equation of `TauCeti.HasWeakConjWirtingerDerivOn`.
-* `TauCeti.MemLpLoc.starSchwarzReflection` and `TauCeti.locallyIntegrableOn_starSchwarzReflection`:
-  local `Lᵖ` bounds and local integrability up to the boundary pass to the reflection on the
-  doubled domain.
-* `TauCeti.MemLpLoc.ite_conj` and `TauCeti.MemWkpLoc.ite_conj`: local `Lᵖ` and `W^{1,p}` bounds up
-  to the boundary pass to the reflection twisted by a continuous linear map, the latter for maps
-  continuous up to the axis whose values there the map fixes; `TauCeti.MemLpLoc.twistedReflection`
-  is the local `Lᵖ` bound for the twisted reflection `TauCeti.twistedReflection`, which vanishes on
-  the axis.
-* `HasWeakConjWirtingerDerivRealBoundaryOn.hasWeakConjWirtingerDerivOn_starSchwarzReflection`:
-  on a conjugation-invariant open set, the reflections of a weak solution with real boundary
-  values solve the distributional equation `\bar∂ (Rξ) = Rη` on the doubled domain.
-* `TauCeti.HasWeakConjWirtingerDerivRealBoundaryOn.exists_differentiableOn_ae_eq`: **weak
-  Schwarz reflection**. With finite-dimensional coefficients and `η = 0`, `ξ` agrees almost
-  everywhere on `Ω ∩ {0 ≤ im}` with a map holomorphic on all of `Ω`, real on `Ω ∩ ℝ` and
-  satisfying `v (conj z) = star (v z)`. It is a weak analogue of
-  `TauCeti.differentiableOn_schwarzReflection_of_symmetric`. The boundary-term computation
-  below supplies the classical-to-weak step for maps `C¹` up to the axis. Recovering the full
-  continuity-only statement would still require the boundary-term computation for data merely
-  continuous up to the axis.
-* `HasWeakConjWirtingerDerivRealBoundaryOn.mono`: restriction to a smaller open domain.
-* `HasWeakConjWirtingerDerivRealBoundaryOn.star_eq_of_continuousOn`: continuous weak solutions
-  with finite-dimensional coefficients and locally `Lᵖ` data for `p > 2` are pointwise real on
-  the real axis.
-* `HasWeakConjWirtingerDerivRealBoundaryOn.star_eq_of_continuousOn_clm`: the pointwise boundary
-  conclusion for the coefficient-field equation `∂ₛξ + i ∂ₜξ + C ξ = 0`.
-* `TauCeti.setIntegral_im_nonneg_lineDeriv_add_I_mul_smul_eq`: integration by parts for data
-  `C¹` on `Ω ∩ {0 ≤ im}` solving the equation on `Ω ∩ {0 < im}`, retaining the boundary integral.
-* `TauCeti.hasWeakConjWirtingerDerivRealBoundaryOn_of_contDiffOn`: a solution `C¹` up to the
-  axis with complete coefficient space and pointwise real boundary values satisfies the weak
+* {forward}`TauCeti.HasWeakConjWirtingerDerivRealBoundaryOn.hasWeakConjWirtingerDerivOn_interior`:
+  away from the real axis it is the distributional equation of
+  {name}`TauCeti.HasWeakConjWirtingerDerivOn`.
+* {forward}`TauCeti.MemLpLoc.starSchwarzReflection` and
+  {forward}`TauCeti.locallyIntegrableOn_starSchwarzReflection`: local $`L^p` bounds and local
+  integrability up to the boundary pass to the reflection on the doubled domain.
+* {forward}`TauCeti.MemLpLoc.ite_conj` and {forward}`TauCeti.MemWkpLoc.ite_conj`: local $`L^p` and
+  $`W^{1,p}` bounds up to the boundary pass to the reflection twisted by a continuous linear map,
+  the latter for maps continuous up to the axis whose values there the map fixes;
+  {forward}`TauCeti.MemLpLoc.twistedReflection` is the local $`L^p` bound for the twisted reflection
+  {name}`TauCeti.twistedReflection`, which vanishes on the axis.
+* {forward (full := TauCeti.HasWeakConjWirtingerDerivRealBoundaryOn.hasWeakConjWirtingerDerivOn_starSchwarzReflection)}`HasWeakConjWirtingerDerivRealBoundaryOn.hasWeakConjWirtingerDerivOn_starSchwarzReflection`:
+  on a conjugation-invariant open set, the reflections of a weak solution with real boundary values
+  solve the distributional equation $`\bar\partial (R\xi) = R\eta` on the doubled domain.
+* {forward}`TauCeti.HasWeakConjWirtingerDerivRealBoundaryOn.exists_differentiableOn_ae_eq`: *weak
+  Schwarz reflection*. With finite-dimensional coefficients and $`\eta = 0`, $`\xi` agrees almost
+  everywhere on $`\Omega \cap \{0 \le \operatorname{im}\}` with a map holomorphic on all of
+  $`\Omega`, real on $`\Omega \cap \mathbb{R}` and satisfying
+  $`v(\operatorname{conj}(z)) = \operatorname{star}(v(z))`. It is a weak analogue of
+  {name (scope := "TauCeti.Analysis.Complex.Conformal.Reflection.Principle")}`TauCeti.differentiableOn_schwarzReflection_of_symmetric`.
+  The boundary-term computation below supplies the classical-to-weak step for maps $`C^1` up to the
+  axis. Recovering the full continuity-only statement would still require the boundary-term
+  computation for data merely continuous up to the axis.
+* {forward (full := TauCeti.HasWeakConjWirtingerDerivRealBoundaryOn.mono)}`HasWeakConjWirtingerDerivRealBoundaryOn.mono`:
+  restriction to a smaller open domain.
+* {forward (full := TauCeti.HasWeakConjWirtingerDerivRealBoundaryOn.star_eq_of_continuousOn)}`HasWeakConjWirtingerDerivRealBoundaryOn.star_eq_of_continuousOn`:
+  continuous weak solutions with finite-dimensional coefficients and locally $`L^p` data for
+  $`p > 2` are pointwise real on the real axis.
+* {forward (full := TauCeti.HasWeakConjWirtingerDerivRealBoundaryOn.star_eq_of_continuousOn_clm)}`HasWeakConjWirtingerDerivRealBoundaryOn.star_eq_of_continuousOn_clm`:
+  the pointwise boundary conclusion for the coefficient-field equation
+  $`\partial_s \xi + i \partial_t \xi + C \xi = 0`.
+* {forward}`TauCeti.setIntegral_im_nonneg_lineDeriv_add_I_mul_smul_eq`: integration by parts for
+  data $`C^1` on $`\Omega \cap \{0 \le \operatorname{im}\}` solving the equation on
+  $`\Omega \cap \{0 < \operatorname{im}\}`, retaining the boundary integral.
+* {forward}`TauCeti.hasWeakConjWirtingerDerivRealBoundaryOn_of_contDiffOn`: a solution $`C^1` up to
+  the axis with complete coefficient space and pointwise real boundary values satisfies the weak
   real-boundary equation.
-* Check: the even reflection `s + i|t|`, which omits the conjugation, is not a weak solution
-  below the axis. The companion check that the reflection of `z` is `z` is
-  `TauCeti.starSchwarzReflection_id`.
-* Check: `TauCeti.not_hasWeakConjWirtingerDerivRealBoundaryOn_const_I_of_memLpLoc` excludes the
-  constant `i` for every locally `Lᵖ` right-hand side with `p > 2`, on any domain containing a
-  real point.
+* Check: the even reflection $`s + i|t|`, which omits the conjugation, is not a weak solution
+  below the axis. The companion check that the reflection of $`z` is $`z` is
+  {name}`TauCeti.starSchwarzReflection_id`.
+* Check: {forward}`TauCeti.not_hasWeakConjWirtingerDerivRealBoundaryOn_const_I_of_memLpLoc` excludes
+  the constant $`i` for every locally $`L^p` right-hand side with $`p > 2`, on any domain containing
+  a real point.
 
-For finite-dimensional coefficients and data locally `Lᵖ` up to the axis with `p > 2`, a weak
+For finite-dimensional coefficients and data locally $`L^p` up to the axis with $`p > 2`, a weak
 real-boundary solution continuous on the closed half-domain is pointwise real along the axis.
 Neither pointwise theorem requires a conjugation-invariant domain. The coefficient-field form
-`star_eq_of_continuousOn_clm` is the case `η = -½ C ξ` for
-`∂ₛξ + i ∂ₜξ + C ξ = 0`. Reflection, interior weak regularity and Morrey continuity identify
-the limits from the two sides.
+{forward (full := TauCeti.HasWeakConjWirtingerDerivRealBoundaryOn.star_eq_of_continuousOn_clm)}`star_eq_of_continuousOn_clm`
+is the case $`\eta = -\tfrac{1}{2} C \xi` for $`\partial_s \xi + i \partial_t \xi + C \xi = 0`.
+Reflection, interior weak regularity and Morrey continuity identify the limits from the two sides.
 
-The proof of the reflection theorem splits a real test function `φ` on the doubled domain into
-`φ + φ ∘ conj`, which is an admissible test, and `φ - φ ∘ conj`, which vanishes on the axis, so
-that both it and its multiple by `i` are admissible; the lower half-plane contributions are
-moved to the upper one by the measure-preserving substitution `z ↦ conj z`.
+The proof of the reflection theorem splits a real test function $`\varphi` on the doubled domain
+into $`\varphi + \varphi \circ \operatorname{conj}`, which is an admissible test, and
+$`\varphi - \varphi \circ \operatorname{conj}`, which vanishes on the axis, so that both it and its
+multiple by $`i` are admissible; the lower half-plane contributions are moved to the upper one by
+the measure-preserving substitution $`z \mapsto \operatorname{conj}(z)`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
-  AMS Colloquium Publications **52**, 2012, Appendix B.4, equation (B.4.3).
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
+  AMS Colloquium Publications *52*, 2012, Appendix B.4, equation (B.4.3).
 -/
 
 public noncomputable section
@@ -133,9 +147,10 @@ section LocallyIntegrable
 
 variable [NormedSpace ℝ F] {p : ENNReal}
 
-/-- Reflecting by a continuous linear map `L` below the real axis preserves local `Lᵖ` bounds up
-to the boundary: if `f` is locally `Lᵖ` on `Ω ∩ {0 ≤ im}`, then the map equal to `f` on
-`0 ≤ im` and to `L (f (conj z))` below is locally `Lᵖ` on `Ω`. -/
+/-- Reflecting by a continuous linear map {lean}`L` below the real axis preserves local $`L^p`
+bounds up to the boundary: if {lean}`f` is locally $`L^p` on
+$`\Omega \cap \{0 \le \operatorname{im}\}`, then the map equal to {lean}`f` on $`0 \le im` and to
+$`L(f(\operatorname{conj}(z)))` below is locally $`L^p` on {lean}`Ω`. -/
 theorem MemLpLoc.ite_conj {Ω : Set ℂ} (hΩ : MapsTo (starRingEnd ℂ) Ω Ω) (L : F →L[ℝ] F)
     {f : ℂ → F} (hf : MemLpLoc p (Ω ∩ {z | 0 ≤ z.im}) f) :
     MemLpLoc p Ω (fun z ↦ if 0 ≤ z.im then f z else L (f (conj z))) := by
@@ -166,17 +181,17 @@ theorem MemLpLoc.ite_conj {Ω : Set ℂ} (hΩ : MapsTo (starRingEnd ℂ) Ω Ω) 
     refine L.comp_memLp' (h2.mono_measure (Measure.restrict_mono ?_ le_rfl))
     exact fun z hz ↦ ⟨by simpa using hz.2, by simpa using hz.1.out.le⟩
 
-/-- The twisted reflection of a map locally `Lᵖ` up to the real axis is locally `Lᵖ` on the
-conjugation-invariant set `U`. -/
+/-- The twisted reflection of a map locally $`L^p` up to the real axis is locally $`L^p` on the
+conjugation-invariant set {lean}`U`. -/
 theorem MemLpLoc.twistedReflection {U : Set ℂ} (hU : MapsTo (starRingEnd ℂ) U U)
     (L : F →L[ℝ] F) {f : ℂ → F} (hf : MemLpLoc p (U ∩ {z | 0 ≤ z.im}) f) :
     MemLpLoc p U (TauCeti.twistedReflection L f) :=
   (hf.ite_conj hU L).congr_ae (ae_restrict_of_ae (ite_conj_ae_eq_twistedReflection L f))
 
-/-- **Sobolev regularity of the reflection.** For `1 ≤ p`, a map continuous and `W^{1,p}` up to
-the real axis on `Ω ∩ {0 ≤ im}`, whose values on the axis are fixed by a continuous linear map `L`,
-has a reflection twisted by `L`, equal to `f` on `0 ≤ im` and to `L (f (conj z))` below, in
-`W^{1,p}_loc(Ω)`. -/
+/-- *Sobolev regularity of the reflection.* For $`1 \le p`, a map continuous and $`W^{1,p}` up to
+the real axis on $`\Omega \cap \{0 \le \operatorname{im}\}`, whose values on the axis are fixed by a
+continuous linear map {lean}`L`, has a reflection twisted by {lean}`L`, equal to {lean}`f` on
+$`0 \le im` and to $`L(f(\operatorname{conj}(z)))` below, in $`W^{1,p}_{\mathrm{loc}}(\Omega)`. -/
 theorem MemWkpLoc.ite_conj (hp : 1 ≤ p) {Ω : Opens ℂ} (hΩ : MapsTo (starRingEnd ℂ) Ω Ω)
     (L : F →L[ℝ] F) {f : ℂ → F} (hf : MemWkpLoc p ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) 1 f)
     (hfc : ContinuousOn f ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}))
@@ -192,7 +207,7 @@ theorem MemWkpLoc.ite_conj (hp : 1 ≤ p) {Ω : Opens ℂ} (hΩ : MapsTo (starRi
 
 variable [StarAddMonoid F] [StarModule ℝ F] [ContinuousStar F]
 
-/-- The reflection of a function locally `Lᵖ` up to the boundary is locally `Lᵖ` on the doubled
+/-- The reflection of a function locally $`L^p` up to the boundary is locally $`L^p` on the doubled
 domain. -/
 theorem MemLpLoc.starSchwarzReflection {Ω : Set ℂ} (hΩ : MapsTo (starRingEnd ℂ) Ω Ω)
     {f : ℂ → F} (hf : MemLpLoc p (Ω ∩ {z | 0 ≤ z.im}) f) :
@@ -222,14 +237,14 @@ variable [NormedSpace ℂ F] [StarAddMonoid F] [StarModule ℂ F] {ξ η : ℂ �
 
 /-! ### The weak formulation up to a real boundary -/
 
-/-- The weak equation `\bar∂ξ = η` on the closed upper part `Ω ∩ {0 ≤ im}` of `Ω`, with the
-boundary condition that `ξ` is real on the real axis imposed weakly, where `x : F` is real when
-`star x = x`. The source and the derivative are locally integrable up to the boundary, and the
-real part of the normalized identity of `HasWeakConjWirtingerDerivOn`, integrated over `0 ≤ im`,
-holds for every smooth complex test function compactly supported in `Ω` and real on the real
-axis. No pointwise condition on `ξ` along the axis is stated: the restriction of the tests to
-functions real on the axis, together with taking real parts, is what encodes the boundary
-condition. -/
+/-- The weak equation $`\bar\partial \xi = \eta` on the closed upper part
+$`\Omega \cap \{0 \le \operatorname{im}\}` of {lean}`Ω`, with the boundary condition that {lean}`ξ`
+is real on the real axis imposed weakly, where $`x : F` is real when $`\operatorname{star}(x) = x`.
+The source and the derivative are locally integrable up to the boundary, and the real part of the
+normalized identity of {name}`HasWeakConjWirtingerDerivOn`, integrated over $`0 \le im`, holds for
+every smooth complex test function compactly supported in {lean}`Ω` and real on the real axis. No
+pointwise condition on {lean}`ξ` along the axis is stated: the restriction of the tests to functions
+real on the axis, together with taking real parts, is what encodes the boundary condition. -/
 def HasWeakConjWirtingerDerivRealBoundaryOn (Ω : Opens ℂ) (ξ η : ℂ → F) : Prop :=
   CompleteSpace F ∧ LocallyIntegrableOn ξ ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) ∧
     LocallyIntegrableOn η ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) ∧
@@ -248,8 +263,8 @@ theorem hasWeakConjWirtingerDerivRealBoundaryOn_iff :
               (lineDeriv ℝ (χ : ℂ → ℂ) z 1 + I * lineDeriv ℝ (χ : ℂ → ℂ) z I) • ξ z) =
             -(2 : ℝ) • ℜ (∫ z in {z : ℂ | 0 ≤ z.im}, χ z • η z) := Iff.rfl
 
-/-- Almost-everywhere replacement on `Ω ∩ {0 ≤ im}` preserves the source of the weak
-real-boundary equation. -/
+/-- Almost-everywhere replacement on $`\Omega \cap \{0 \le \operatorname{im}\}` preserves the source
+of the weak real-boundary equation. -/
 theorem HasWeakConjWirtingerDerivRealBoundaryOn.congr_ae {ξ' : ℂ → F}
     (h : HasWeakConjWirtingerDerivRealBoundaryOn Ω ξ η)
     (hξ : ξ =ᵐ[volume.restrict ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im})] ξ') :
@@ -265,8 +280,8 @@ theorem HasWeakConjWirtingerDerivRealBoundaryOn.congr_ae {ξ' : ℂ → F}
   · have ht : z ∉ tsupport (χ : ℂ → ℂ) := fun h' ↦ hzΩ (χ.tsupport_subset h')
     simp [lineDeriv_of_notMem_tsupport ht]
 
-/-- Almost-everywhere replacement on `Ω ∩ {0 ≤ im}` preserves the right-hand side of the weak
-real-boundary equation. -/
+/-- Almost-everywhere replacement on $`\Omega \cap \{0 \le \operatorname{im}\}` preserves the
+right-hand side of the weak real-boundary equation. -/
 theorem HasWeakConjWirtingerDerivRealBoundaryOn.congr_ae_deriv {η' : ℂ → F}
     (h : HasWeakConjWirtingerDerivRealBoundaryOn Ω ξ η)
     (hη : η =ᵐ[volume.restrict ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im})] η') :
@@ -294,7 +309,8 @@ theorem HasWeakConjWirtingerDerivRealBoundaryOn.mono {Ω' : Opens ℂ}
 
 /-! ### Test functions -/
 
-/-- The complex test function `ψ • c`, for a real test function `ψ` and `c : ℂ`. -/
+/-- The complex test function $`\psi \cdot c`, for a real test function {lean}`ψ` and
+$`c : \mathbb{C}`. -/
 private def smulTest (ψ : 𝓓(Ω, ℝ)) (c : ℂ) : 𝓓(Ω, ℂ) :=
   TestFunction.postcompCLM ((ContinuousLinearMap.id ℝ ℝ).smulRight c) ψ
 
@@ -344,8 +360,8 @@ private theorem halfPairing_neg (h : HasWeakConjWirtingerDerivRealBoundaryOn Ω 
   rw [hz] at h0
   exact (neg_eq_of_add_eq_zero_right h0.symm).symm
 
-/-- Testing the weak formulation against `ψ • c` constrains the real part of `c` times the
-half-plane pairing of `ψ`. -/
+/-- Testing the weak formulation against $`\psi \cdot c` constrains the real part of {lean}`c` times
+the half-plane pairing of {lean}`ψ`. -/
 private theorem realPart_smul_halfPairing (h : HasWeakConjWirtingerDerivRealBoundaryOn Ω ξ η)
     (ψ : 𝓓(Ω, ℝ)) (c : ℂ) (hc : ∀ x : ℝ, ψ (x : ℂ) * c.im = 0) :
     ℜ (c • halfPairing ξ η ψ) = 0 := by
@@ -399,10 +415,11 @@ private theorem halfPairing_eq_zero (h : HasWeakConjWirtingerDerivRealBoundaryOn
   rw [← realPart_add_I_smul_imaginaryPart (halfPairing ξ η ψ), hr, hi]
   simp
 
-/-- **The equation away from the axis.** A solution of `\bar∂ξ = η` on `Ω ∩ {0 ≤ im}` with real
-boundary values solves the distributional equation on the open upper part `Ω ∩ {0 < im}`, the
-interior of `Ω ∩ {0 ≤ im}`: its test functions vanish near the real axis, where the boundary
-condition is not seen. -/
+/-- *The equation away from the axis.* A solution of $`\bar\partial \xi = \eta` on
+$`\Omega \cap \{0 \le \operatorname{im}\}` with real boundary values solves the distributional
+equation on the open upper part $`\Omega \cap \{0 < \operatorname{im}\}`, the interior of
+$`\Omega \cap \{0 \le \operatorname{im}\}`: its test functions vanish near the real axis, where the
+boundary condition is not seen. -/
 theorem HasWeakConjWirtingerDerivRealBoundaryOn.hasWeakConjWirtingerDerivOn_interior
     (h : HasWeakConjWirtingerDerivRealBoundaryOn Ω ξ η) :
     HasWeakConjWirtingerDerivOn volume (Opens.interior ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im})) ξ η := by
@@ -457,9 +474,9 @@ private theorem integral_smul_starSchwarzReflection {f : ℂ → F} (a : ℂ →
 
 /-! ### Weak Schwarz reflection -/
 
-/-- **Reflection to the doubled domain.** On a conjugation-invariant open set, the reflections of
-a weak solution of `\bar∂ξ = η` with real boundary values solve the distributional equation
-`\bar∂ (Rξ) = Rη` on the whole set. -/
+/-- *Reflection to the doubled domain.* On a conjugation-invariant open set, the reflections of a
+weak solution of $`\bar\partial \xi = \eta` with real boundary values solve the distributional
+equation $`\bar\partial (R\xi) = R\eta` on the whole set. -/
 theorem HasWeakConjWirtingerDerivRealBoundaryOn.hasWeakConjWirtingerDerivOn_starSchwarzReflection
     (hΩ : MapsTo (starRingEnd ℂ) Ω Ω) (h : HasWeakConjWirtingerDerivRealBoundaryOn Ω ξ η) :
     HasWeakConjWirtingerDerivOn volume Ω (starSchwarzReflection ξ) (starSchwarzReflection η) := by
@@ -497,10 +514,11 @@ theorem HasWeakConjWirtingerDerivRealBoundaryOn.hasWeakConjWirtingerDerivOn_star
   rw [← sub_eq_zero, ← hsym]
   module
 
-/-- **Weak Schwarz reflection.** A locally integrable weak solution of `\bar∂ξ = 0` on
-`Ω ∩ {0 ≤ im}` with real boundary values, for a conjugation-invariant open set `Ω` and
-finite-dimensional coefficients, agrees almost everywhere on `Ω ∩ {0 ≤ im}` with a map
-holomorphic on all of `Ω` that is conjugation-symmetric, hence real on the real axis. -/
+/-- *Weak Schwarz reflection.* A locally integrable weak solution of $`\bar\partial \xi = 0` on
+$`\Omega \cap \{0 \le \operatorname{im}\}` with real boundary values, for a conjugation-invariant
+open set {lean}`Ω` and finite-dimensional coefficients, agrees almost everywhere on
+$`\Omega \cap \{0 \le \operatorname{im}\}` with a map holomorphic on all of {lean}`Ω` that is
+conjugation-symmetric, hence real on the real axis. -/
 theorem HasWeakConjWirtingerDerivRealBoundaryOn.exists_differentiableOn_ae_eq
     [FiniteDimensional ℂ F] (hΩ : MapsTo (starRingEnd ℂ) Ω Ω)
     (h : HasWeakConjWirtingerDerivRealBoundaryOn Ω ξ 0) :
@@ -610,10 +628,11 @@ private theorem star_eq_of_continuousOn_of_mapsTo [ContinuousStar F]
   exact (hg.tendsto.mono_left nhdsWithin_le_nhds).congr'
     (eventually_nhdsWithin_of_forall fun z hz ↦ (hdown hz).symm)
 
-/-- **Weak real boundary values are pointwise real.** Let `p > 2` and let `ξ` be continuous on
-`Ω ∩ {0 ≤ im}`, solving `\bar∂ξ = η` weakly on `Ω ∩ {0 ≤ im}` with the real boundary condition,
-for `η` locally `Lᵖ` up to the axis and finite-dimensional coefficients. Then `ξ` is real on
-`Ω ∩ ℝ`. -/
+/-- *Weak real boundary values are pointwise real.* Let $`p > 2` and let {lean}`ξ` be continuous on
+$`\Omega \cap \{0 \le \operatorname{im}\}`, solving $`\bar\partial \xi = \eta` weakly on
+$`\Omega \cap \{0 \le \operatorname{im}\}` with the real boundary condition, for {lean}`η` locally
+$`L^p` up to the axis and finite-dimensional coefficients. Then {lean}`ξ` is real on
+$`\Omega \cap \mathbb{R}`. -/
 theorem HasWeakConjWirtingerDerivRealBoundaryOn.star_eq_of_continuousOn (hp : 2 < p)
     (hη : MemLpLoc p ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) η)
     (hξc : ContinuousOn ξ ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}))
@@ -631,10 +650,12 @@ theorem HasWeakConjWirtingerDerivRealBoundaryOn.star_eq_of_continuousOn (hp : 2 
     ((hη.mono_set hs).mono_exponent (min_le_left p 3)) (hξc.mono hs) (h.mono hΩ')
     ⟨hx, by simpa using hx⟩
 
-/-- **Weak real boundary values are pointwise real, linear form.** Let `p > 2` and let `ξ` be
-continuous on `Ω ∩ {0 ≤ im}`, solving `∂ₛξ + i ∂ₜξ + C ξ = 0` weakly on `Ω ∩ {0 ≤ im}` with the
-real boundary condition, for a coefficient field `C` locally `Lᵖ` up to the axis and
-finite-dimensional coefficients. Then `ξ` is real on `Ω ∩ ℝ`. -/
+/-- *Weak real boundary values are pointwise real, linear form.* Let $`p > 2` and let {lean}`ξ` be
+continuous on $`\Omega \cap \{0 \le \operatorname{im}\}`, solving
+$`\partial_s \xi + i \partial_t \xi + C \xi = 0` weakly on
+$`\Omega \cap \{0 \le \operatorname{im}\}` with the real boundary condition, for a coefficient field
+{lean}`C` locally $`L^p` up to the axis and finite-dimensional coefficients. Then {lean}`ξ` is real
+on $`\Omega \cap \mathbb{R}`. -/
 theorem HasWeakConjWirtingerDerivRealBoundaryOn.star_eq_of_continuousOn_clm {C : ℂ → F →L[ℝ] F}
     (hp : 2 < p) (hC : MemLpLoc p ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) C)
     (hξc : ContinuousOn ξ ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}))
@@ -645,9 +666,9 @@ theorem HasWeakConjWirtingerDerivRealBoundaryOn.star_eq_of_continuousOn_clm {C :
   ext z
   simp [← Complex.coe_smul]
 
-/-- **Check.** The constant `i`, which is not real on the axis, is not a weak real-boundary
-solution of `\bar∂ξ = η` for any `η` locally `Lᵖ` up to the axis with `p > 2`, on an open set
-meeting the real axis. -/
+/-- *Check.* The constant $`i`, which is not real on the axis, is not a weak real-boundary solution
+of $`\bar\partial \xi = \eta` for any {lean}`η` locally $`L^p` up to the axis with $`p > 2`, on an
+open set meeting the real axis. -/
 theorem not_hasWeakConjWirtingerDerivRealBoundaryOn_const_I_of_memLpLoc (hp : 2 < p) {x₀ : ℝ}
     (hx₀ : (x₀ : ℂ) ∈ Ω) {η : ℂ → ℂ} (hη : MemLpLoc p ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) η) :
     ¬ HasWeakConjWirtingerDerivRealBoundaryOn Ω (fun _ ↦ I) η := fun h ↦ by
@@ -660,9 +681,9 @@ namespace TauCeti
 
 variable {Ω : Opens ℂ}
 
-/-- **Check.** The even reflection `s + i|t|` of the identity, which reflects without
-conjugating, is not a distributional solution of `\bar∂u = 0` on any open set meeting the lower
-half-plane: there it is `conj`. -/
+/-- *Check.* The even reflection $`s + i|t|` of the identity, which reflects without conjugating, is
+not a distributional solution of $`\bar\partial u = 0` on any open set meeting the lower half-plane:
+there it is {name (full := Filter.Tendsto.conj)}`conj`. -/
 theorem not_hasWeakConjWirtingerDerivOn_re_add_I_mul_abs_im
     (hΩ : ((Ω : Set ℂ) ∩ {z | z.im < 0}).Nonempty) :
     ¬ HasWeakConjWirtingerDerivOn volume Ω (fun z ↦ (z.re : ℂ) + I * |z.im|) 0 := by
@@ -692,8 +713,8 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] {Ω : Opens ℂ}
 private theorem measurableSet_im_pos : MeasurableSet {z : ℂ | 0 < z.im} :=
   measurableSet_lt measurable_const Complex.measurable_im
 
-/-- `Ω ∩ {0 ≤ im}` is a neighbourhood of every point of `Ω` off the real axis in the upper
-half-plane. -/
+/-- $`\Omega \cap \{0 \le \operatorname{im}\}` is a neighbourhood of every point of {lean}`Ω` off
+the real axis in the upper half-plane. -/
 private theorem inter_im_nonneg_mem_nhds {z : ℂ} (hz : z ∈ (Ω : Set ℂ)) (hz' : 0 < z.im) :
     (Ω : Set ℂ) ∩ {z | 0 ≤ z.im} ∈ 𝓝 z :=
   inter_mem (Ω.isOpen.mem_nhds hz)
@@ -701,8 +722,8 @@ private theorem inter_im_nonneg_mem_nhds {z : ℂ} (hz : z ∈ (Ω : Set ℂ)) (
       fun _ hw ↦ le_of_lt hw)
 
 omit [NormedSpace ℂ F] in
-/-- A map continuous on `Ω ∩ {0 ≤ im}` and vanishing outside the support of a test function is
-integrable on the closed upper half-plane. -/
+/-- A map continuous on $`\Omega \cap \{0 \le \operatorname{im}\}` and vanishing outside the support
+of a test function is integrable on the closed upper half-plane. -/
 private theorem integrableOn_im_nonneg_of_continuousOn (χ : 𝓓(Ω, ℂ)) {h : ℂ → F}
     (hh : ContinuousOn h ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}))
     (h0 : ∀ z, z ∉ tsupport (χ : ℂ → ℂ) → h z = 0) :
@@ -720,7 +741,8 @@ variable (hξ : ContDiffOn ℝ 1 ξ ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}))
   (hη : ∀ z ∈ (Ω : Set ℂ), 0 < z.im → conjWirtingerDeriv ξ z 1 = η z)
 
 include hξ in
-/-- The product of a test function with `ξ` is `C¹` up to the real axis on the closed half-plane. -/
+/-- The product of a test function with {lean}`ξ` is $`C^1` up to the real axis on the closed
+half-plane. -/
 private theorem contDiffOn_smul (χ : 𝓓(Ω, ℂ)) :
     ContDiffOn ℝ 1 (fun z ↦ χ z • ξ z) {z : ℂ | 0 ≤ z.im} := by
   intro z hz
@@ -735,7 +757,7 @@ private theorem contDiffOn_smul (χ : 𝓓(Ω, ℂ)) :
 
 include hξ hη in
 /-- Off the real axis, the integrand of the weak equation is the Cauchy–Riemann operator of the
-product `χ ξ` minus `2 χ η`. -/
+product $`\chi \xi` minus $`2 \chi \eta`. -/
 private theorem lineDeriv_add_I_mul_smul_eq (χ : 𝓓(Ω, ℂ)) {z : ℂ} (hz : 0 < z.im) :
     (lineDeriv ℝ (χ : ℂ → ℂ) z 1 + I * lineDeriv ℝ (χ : ℂ → ℂ) z I) • ξ z =
       (fderiv ℝ (fun z ↦ χ z • ξ z) z 1 + I • fderiv ℝ (fun z ↦ χ z • ξ z) z I) -
@@ -760,10 +782,12 @@ private theorem lineDeriv_add_I_mul_smul_eq (χ : 𝓓(Ω, ℂ)) {z : ℂ} (hz :
       image_eq_zero_of_notMem_tsupport ht]
 
 include hξ hη in
-/-- **Integration by parts on the closed upper half-plane, with its boundary term.** For `ξ` that
-is `C¹` up to the real axis on `Ω ∩ {0 ≤ im}` with `\bar∂ξ = η` off the axis, and a smooth complex
-test function `χ` compactly supported in `Ω`,
-`∫_{0 ≤ t} (∂_s χ + i ∂_t χ) ξ = -2 ∫_{0 ≤ t} χ η - i ∫_ℝ χ(s) ξ(s) ds`. -/
+/-- *Integration by parts on the closed upper half-plane, with its boundary term.* For {lean}`ξ`
+that is $`C^1` up to the real axis on $`\Omega \cap \{0 \le \operatorname{im}\}` with
+$`\bar\partial \xi = \eta` off the axis, and a smooth complex test function {lean}`χ` compactly
+supported in {lean}`Ω`,
+$`\int_{0 \le t} (\partial_s \chi + i \partial_t \chi) \xi = -2 \int_{0 \le t} \chi \eta - i \int_{\mathbb{R}} \chi(s) \xi(s) \, ds`.
+-/
 theorem setIntegral_im_nonneg_lineDeriv_add_I_mul_smul_eq (χ : 𝓓(Ω, ℂ)) :
     ∫ z in {z : ℂ | 0 ≤ z.im},
         (lineDeriv ℝ (χ : ℂ → ℂ) z 1 + I * lineDeriv ℝ (χ : ℂ → ℂ) z I) • ξ z =
@@ -806,10 +830,12 @@ theorem setIntegral_im_nonneg_lineDeriv_add_I_mul_smul_eq (χ : 𝓓(Ω, ℂ)) :
 variable [CompleteSpace F] [StarAddMonoid F] [StarModule ℂ F] [ContinuousStar F]
 
 include hξ hη in
-/-- **Classical solutions with real boundary values are weak solutions.** A map `ξ` that is `C¹`
-up to the real axis on `Ω ∩ {0 ≤ im}`, solves `\bar∂ξ = η` at the points of `Ω` off the axis, and
-takes real values on `Ω ∩ ℝ` (`star (ξ x) = ξ x`), is a weak solution of `\bar∂ξ = η` with real
-boundary values. The values of `η` on the axis are irrelevant. -/
+/-- *Classical solutions with real boundary values are weak solutions.* A map {lean}`ξ` that is
+$`C^1` up to the real axis on $`\Omega \cap \{0 \le \operatorname{im}\}`, solves
+$`\bar\partial \xi = \eta` at the points of {lean}`Ω` off the axis, and takes real values on
+$`\Omega \cap \mathbb{R}` ($`\operatorname{star}(\xi(x)) = \xi(x)`), is a weak solution of
+$`\bar\partial \xi = \eta` with real boundary values. The values of {lean}`η` on the axis are
+irrelevant. -/
 theorem hasWeakConjWirtingerDerivRealBoundaryOn_of_contDiffOn
     (hreal : ∀ x : ℝ, (x : ℂ) ∈ (Ω : Set ℂ) → star (ξ x) = ξ x) :
     HasWeakConjWirtingerDerivRealBoundaryOn Ω ξ η := by
@@ -849,8 +875,8 @@ end ClassicalSolution
 
 /-! ### Checks -/
 
-/-- **Check.** `z²` is holomorphic and real on the real axis, so it solves `\bar∂ξ = 0` weakly
-with real boundary values on every open set. -/
+/-- *Check.* $`z^2` is holomorphic and real on the real axis, so it solves $`\bar\partial \xi = 0`
+weakly with real boundary values on every open set. -/
 theorem hasWeakConjWirtingerDerivRealBoundaryOn_sq :
     HasWeakConjWirtingerDerivRealBoundaryOn Ω (fun z : ℂ ↦ z ^ 2) 0 := by
   refine hasWeakConjWirtingerDerivRealBoundaryOn_of_contDiffOn
@@ -858,8 +884,9 @@ theorem hasWeakConjWirtingerDerivRealBoundaryOn_sq :
   · simp
   · simp [conj_ofReal]
 
-/-- **Check.** `z e^{-conj z}` solves `\bar∂ξ = -ξ`, that is `∂_s ξ + i ∂_t ξ + 2ξ = 0`, and is
-real on the real axis, so it is a weak solution with real boundary values on every open set. -/
+/-- *Check.* $`z e^{-\operatorname{conj}(z)}` solves $`\bar\partial \xi = -\xi`, that is
+$`\partial_s \xi + i \partial_t \xi + 2\xi = 0`, and is real on the real axis, so it is a weak
+solution with real boundary values on every open set. -/
 theorem hasWeakConjWirtingerDerivRealBoundaryOn_mul_cexp_neg_conj :
     HasWeakConjWirtingerDerivRealBoundaryOn Ω (fun z : ℂ ↦ z * cexp (-conj z))
       fun z ↦ -(z * cexp (-conj z)) := by

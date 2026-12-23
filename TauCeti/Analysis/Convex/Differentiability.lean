@@ -13,67 +13,73 @@ import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Analysis.Convex.Deriv
 import TauCeti.Analysis.Convex.ContinuousFDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differentiability of extended-real convex functions
 
-A convex function `f : E → EReal` is one whose real epigraph `{(x, r) | f x ≤ r}` is convex, the
-convention of `TauCeti.convex_epigraph_fenchelConjugate`; Legendre–Fenchel conjugates are the
-basic examples. This file connects such functions to Mathlib's real-valued convexity and
-differentiability theory.
+A convex function $`f : E \to \operatorname{EReal}` is one whose real epigraph
+$`\{(x, r) \mid f(x) \le r\}` is convex, the convention of
+{name}`TauCeti.convex_epigraph_fenchelConjugate`; Legendre–Fenchel conjugates are the basic
+examples. This file connects such functions to Mathlib's real-valued convexity and differentiability
+theory.
 
 The effective-domain and real-representative convexity bridges are in
-`TauCeti.Analysis.Convex.EffectiveDomain.Basic`. In finite dimension, Rademacher's theorem for
-convex functions applies: at almost every point of the effective domain, `f` is finite on a
-neighbourhood and the real representative
-is differentiable (`TauCeti.ae_eventually_ne_top_and_differentiableAt_toReal`). This is the
-almost-everywhere differentiability of convex potentials used to turn optimal plans into
-transport maps, as in Brenier's theorem.
+{module}`TauCeti.Analysis.Convex.EffectiveDomain.Basic`. In finite dimension, Rademacher's theorem
+for convex functions applies: at almost every point of the effective domain, $`f` is finite on a
+neighbourhood and the real representative is differentiable
+({forward}`TauCeti.ae_eventually_ne_top_and_differentiableAt_toReal`). This is the almost-everywhere
+differentiability of convex potentials used to turn optimal plans into transport maps, as in
+Brenier's theorem.
 
-At such a point the subdifferential of `f` for a pairing `B` reduces to the derivative:
-every subgradient `y` satisfies `D f (x) v = B v y` for all `v`
-(`TauCeti.hasFDerivAt_apply_eq_of_mem_subdifferential`). This needs neither convexity nor finite
-dimension. On a real inner product space, with the inner product as pairing, the subgradient is
-then the gradient (`TauCeti.hasGradientAt_toReal_of_mem_subdifferential`): this is how the
-gradient of a convex potential becomes a transport map. Conversely, for a convex `f` the
-derivative at any point of the effective domain where the real representative is differentiable
-is a subgradient (`TauCeti.mem_subdifferential_of_hasFDerivAt`), since a convex function of one
-variable lies above its tangent lines; this is how the gradient of a convex potential is shown to
-be an optimal transport map. Near such a point every subgradient is close to the gradient
-(`TauCeti.tendsto_snd_subdifferentialNhds`, along the filter `TauCeti.subdifferentialNhds` of
-`TauCeti.Analysis.Convex.Subdifferential.Basic`): the subdifferential is outer
-semicontinuous at points of differentiability, again with no convexity assumption.
+At such a point the subdifferential of $`f` for a pairing $`B` reduces to the derivative: every
+subgradient $`y` satisfies $`D f(x)(v) = B(v, y)` for all $`v`
+({forward}`TauCeti.hasFDerivAt_apply_eq_of_mem_subdifferential`). This needs neither convexity nor
+finite dimension. On a real inner product space, with the inner product as pairing, the subgradient
+is then the gradient ({forward}`TauCeti.hasGradientAt_toReal_of_mem_subdifferential`): this is how
+the gradient of a convex potential becomes a transport map. Conversely, for a convex $`f` the
+derivative at any point of the effective domain where the real representative is differentiable is a
+subgradient ({forward}`TauCeti.mem_subdifferential_of_hasFDerivAt`), since a convex function of one
+variable lies above its tangent lines; this is how the gradient of a convex potential is shown to be
+an optimal transport map. Near such a point every subgradient is close to the gradient
+({forward}`TauCeti.tendsto_snd_subdifferentialNhds`, along the filter
+{name}`TauCeti.subdifferentialNhds` of {module}`TauCeti.Analysis.Convex.Subdifferential.Basic`): the
+subdifferential is outer semicontinuous at points of differentiability, again with no convexity
+assumption.
 
 ## Main statements
 
-* `TauCeti.ae_eventually_ne_top_and_differentiableAt_toReal` — **Rademacher's theorem for
-  extended-real convex functions**: at almost every point of the effective domain, `f` is finite
+* {forward}`TauCeti.ae_eventually_ne_top_and_differentiableAt_toReal` — *Rademacher's theorem for
+  extended-real convex functions*: at almost every point of the effective domain, $`f` is finite
   nearby and differentiable;
-* `TauCeti.hasFDerivAt_apply_eq_of_mem_subdifferential` and
-  `TauCeti.fderiv_apply_eq_of_mem_subdifferential` — at an interior point of the effective
-  domain where `f` is differentiable, every subgradient is the derivative;
-* `TauCeti.hasGradientAt_toReal_of_mem_subdifferential` and
-  `TauCeti.gradient_toReal_eq_of_mem_subdifferential` — the same statement for the inner product,
-  where every subgradient is the gradient;
-* `TauCeti.subsingleton_subdifferential_of_differentiableAt` and
-  `TauCeti.eq_of_forall_add_inner_le_of_differentiableAt` — at a point of differentiability
+* {forward}`TauCeti.hasFDerivAt_apply_eq_of_mem_subdifferential` and
+  {forward}`TauCeti.fderiv_apply_eq_of_mem_subdifferential` — at an interior point of the effective
+  domain where $`f` is differentiable, every subgradient is the derivative;
+* {forward}`TauCeti.hasGradientAt_toReal_of_mem_subdifferential` and
+  {forward}`TauCeti.gradient_toReal_eq_of_mem_subdifferential` — the same statement for the inner
+  product, where every subgradient is the gradient;
+* {forward}`TauCeti.subsingleton_subdifferential_of_differentiableAt` and
+  {forward}`TauCeti.eq_of_forall_add_inner_le_of_differentiableAt` — at a point of differentiability
   there is at most one subgradient;
-* `TauCeti.mem_subdifferential_of_hasFDerivAt` and `TauCeti.gradient_toReal_mem_subdifferential`
-  — for a convex function, the derivative, respectively the gradient, at a point of
-  differentiability in the effective domain is a subgradient.
-* `TauCeti.tendsto_snd_subdifferentialNhds` — near a point where `f` is finite nearby and
+* {forward}`TauCeti.mem_subdifferential_of_hasFDerivAt` and
+  {forward}`TauCeti.gradient_toReal_mem_subdifferential` — for a convex function, the derivative,
+  respectively the gradient, at a point of differentiability in the effective domain is a
+  subgradient.
+* {forward}`TauCeti.tendsto_snd_subdifferentialNhds` — near a point where $`f` is finite nearby and
   differentiable, the subgradients tend to the gradient.
-* `ConvexOn.inner_gradient_sub_le` — a real convex function lies above its tangent plane at
+* {forward}`ConvexOn.inner_gradient_sub_le` — a real convex function lies above its tangent plane at
   any point of differentiability.
-* `TauCeti.hasGradientAt_toReal_of_continuousAt_subgradient` — a continuous local selection
+* {forward}`TauCeti.hasGradientAt_toReal_of_continuousAt_subgradient` — a continuous local selection
   of subgradients is the gradient, without a convexity assumption.
 
 ## References
 
-* R. T. Rockafellar, *Convex Analysis*, Princeton Mathematical Series 28, 1970, §4 (effective
+* R. T. Rockafellar, _Convex Analysis_, Princeton Mathematical Series 28, 1970, §4 (effective
   domains), Theorem 25.1 (subgradients at points of differentiability) and Theorem 25.5
   (almost-everywhere differentiability).
-* C. Villani, *Topics in Optimal Transportation*, Graduate Studies in Mathematics 58, 2003,
+* C. Villani, _Topics in Optimal Transportation_, Graduate Studies in Mathematics 58, 2003,
   §2.1, for the use of these facts in the proof of Brenier's theorem.
 -/
 
@@ -88,11 +94,11 @@ section Normed
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {f : E → EReal}
 
-/-- **Rademacher's theorem for extended-real convex functions.** Let `f : E → EReal` have convex
-real epigraph and never take the value `⊥`, on a finite-dimensional real normed space `E` with an
-additive Haar measure `μ`. Then at `μ`-almost every point `x` of the effective domain, `f` is
-finite on a neighbourhood of `x` and its real representative `x ↦ (f x).toReal` is
-differentiable at `x`. -/
+/-- *Rademacher's theorem for extended-real convex functions.* Let {lean}`f : E → EReal` have convex
+real epigraph and never take the value {lean}`(⊥ : EReal)`, on a finite-dimensional real normed
+space {lean}`E` with an additive Haar measure {lean}`μ`. Then at {lean}`μ`-almost every point $`x`
+of the effective domain, {lean}`f` is finite on a neighbourhood of $`x` and its real representative
+{lean}`fun x ↦ (f x).toReal` is differentiable at $`x`. -/
 theorem ae_eventually_ne_top_and_differentiableAt_toReal [FiniteDimensional ℝ E]
     [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [IsAddHaarMeasure μ]
     (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2}) (hbot : ∀ x, f x ≠ ⊥) :
@@ -104,10 +110,10 @@ theorem ae_eventually_ne_top_and_differentiableAt_toReal [FiniteDimensional ℝ 
 
 variable {F : Type*} [AddCommMonoid F] [Module ℝ F] (B : E →ₗ[ℝ] F →ₗ[ℝ] ℝ) {x : E} {y : F}
 
-/-- **Subgradients at a point of differentiability.** If `f : E → EReal` is finite near `x`, its
-real representative has derivative `f'` at `x`, and `y` is a subgradient of `f` at `x` for the
-pairing `B`, then `f' v = B v y` for every `v`: the subdifferential at `x` consists of
-representatives of the derivative. -/
+/-- *Subgradients at a point of differentiability.* If {lean}`f : E → EReal` is finite near
+{lean}`x`, its real representative has derivative {lean}`f'` at {lean}`x`, and {lean}`y` is a
+subgradient of {lean}`f` at {lean}`x` for the pairing {lean}`B`, then {lean}`f' v = B v y` for every
+{lean}`v`: the subdifferential at {lean}`x` consists of representatives of the derivative. -/
 theorem hasFDerivAt_apply_eq_of_mem_subdifferential {f' : E →L[ℝ] ℝ}
     (hy : y ∈ subdifferential B f x) (hdom : ∀ᶠ x' in 𝓝 x, f x' ≠ ⊤)
     (hf : HasFDerivAt (fun x' => (f x').toReal) f' x) (v : E) : f' v = B v y := by
@@ -136,18 +142,19 @@ theorem hasFDerivAt_apply_eq_of_mem_subdifferential {f' : E →L[ℝ] ℝ}
     linarith
   exact sub_eq_zero.1 (hmin.hasDerivAt_eq_zero hderiv)
 
-/-- The `fderiv` form of `TauCeti.hasFDerivAt_apply_eq_of_mem_subdifferential`: at a point where
-`f` is finite nearby and differentiable, every subgradient `y` satisfies
-`fderiv ℝ (fun x' => (f x').toReal) x v = B v y` for every `v`. -/
+/-- The {name}`fderiv` form of {name}`TauCeti.hasFDerivAt_apply_eq_of_mem_subdifferential`: at a
+point where {lean}`f` is finite nearby and differentiable, every subgradient {lean}`y` satisfies
+{lean}`fderiv ℝ (fun x' => (f x').toReal) x v = B v y` for every {lean}`v`. -/
 theorem fderiv_apply_eq_of_mem_subdifferential (hy : y ∈ subdifferential B f x)
     (hdom : ∀ᶠ x' in 𝓝 x, f x' ≠ ⊤) (hf : DifferentiableAt ℝ (fun x' => (f x').toReal) x)
     (v : E) : fderiv ℝ (fun x' => (f x').toReal) x v = B v y :=
   hasFDerivAt_apply_eq_of_mem_subdifferential B hy hdom hf.hasFDerivAt v
 
-/-- **Derivatives of convex functions are subgradients.** Let `f : E → EReal` have convex real
-epigraph and never take the value `⊥`, and let `x` be a point of the effective domain at which the
-real representative `x' ↦ (f x').toReal` has derivative `f'`. If `y` represents `f'` for the
-pairing `B`, that is `f' v = B v y` for every `v`, then `y` is a subgradient of `f` at `x`. -/
+/-- *Derivatives of convex functions are subgradients.* Let {lean}`f : E → EReal` have convex real
+epigraph and never take the value {lean}`(⊥ : EReal)`, and let {lean}`x` be a point of the effective
+domain at which the real representative {lean}`fun x' ↦ (f x').toReal` has derivative {lean}`f'`. If
+{lean}`y` represents {lean}`f'` for the pairing {lean}`B`, that is $`f'(v) = B(v, y)` for every
+$`v`, then {lean}`y` is a subgradient of {lean}`f` at {lean}`x`. -/
 theorem mem_subdifferential_of_hasFDerivAt (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2})
     (hbot : ∀ x, f x ≠ ⊥) (hx : f x ≠ ⊤) {f' : E →L[ℝ] ℝ}
     (hd : HasFDerivAt (fun x' => (f x').toReal) f' x) (hy : ∀ v, f' v = B v y) :
@@ -178,9 +185,10 @@ open InnerProductSpace
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
   {f : E → EReal} {x y : E}
 
-/-- **Subgradients at a point of differentiability are gradients.** If `f : E → EReal` is finite
-near `x`, its real representative is differentiable at `x`, and `y` is a subgradient of `f` at `x`
-for the inner product, then `y` is the gradient of the real representative at `x`. -/
+/-- *Subgradients at a point of differentiability are gradients.* If {lean}`f : E → EReal` is finite
+near {lean}`x`, its real representative is differentiable at {lean}`x`, and {lean}`y` is a
+subgradient of {lean}`f` at {lean}`x` for the inner product, then {lean}`y` is the gradient of the
+real representative at {lean}`x`. -/
 theorem hasGradientAt_toReal_of_mem_subdifferential (hy : y ∈ subdifferential (innerₗ E) f x)
     (hdom : ∀ᶠ x' in 𝓝 x, f x' ≠ ⊤) (hf : DifferentiableAt ℝ (fun x' => (f x').toReal) x) :
     HasGradientAt (fun x' => (f x').toReal) y x := by
@@ -191,15 +199,15 @@ theorem hasGradientAt_toReal_of_mem_subdifferential (hy : y ∈ subdifferential 
   rw [hasGradientAt_iff_hasFDerivAt, hderiv]
   exact hf.hasFDerivAt
 
-/-- The `gradient` form of `TauCeti.hasGradientAt_toReal_of_mem_subdifferential`: at a point where
-`f` is finite nearby and differentiable, every subgradient for the inner product is the gradient of
-the real representative. -/
+/-- The {name}`gradient` form of {name}`TauCeti.hasGradientAt_toReal_of_mem_subdifferential`: at a
+point where {lean}`f` is finite nearby and differentiable, every subgradient for the inner product
+is the gradient of the real representative. -/
 theorem gradient_toReal_eq_of_mem_subdifferential (hy : y ∈ subdifferential (innerₗ E) f x)
     (hdom : ∀ᶠ x' in 𝓝 x, f x' ≠ ⊤) (hf : DifferentiableAt ℝ (fun x' => (f x').toReal) x) :
     gradient (fun x' => (f x').toReal) x = y :=
   (hasGradientAt_toReal_of_mem_subdifferential hy hdom hf).gradient
 
-/-- At a point where `f : E → EReal` is finite nearby and its real representative is
+/-- At a point where {lean}`f : E → EReal` is finite nearby and its real representative is
 differentiable, the subdifferential for the inner product has at most one element. -/
 theorem subsingleton_subdifferential_of_differentiableAt (hdom : ∀ᶠ x' in 𝓝 x, f x' ≠ ⊤)
     (hf : DifferentiableAt ℝ (fun x' => (f x').toReal) x) :
@@ -217,10 +225,10 @@ theorem eq_of_forall_add_inner_le_of_differentiableAt {u : E → ℝ} {p q : E}
     ((mem_subdifferential_coe_iff (innerₗ E) u).2 hp)
     ((mem_subdifferential_coe_iff (innerₗ E) u).2 hq)
 
-/-- **Gradients of convex functions are subgradients.** If `f : E → EReal` has convex real
-epigraph, never takes the value `⊥`, and is finite at `x`, where its real representative is
-differentiable, then the gradient of the real representative at `x` is a subgradient of `f` at
-`x` for the inner product. -/
+/-- *Gradients of convex functions are subgradients.* If {lean}`f : E → EReal` has convex real
+epigraph, never takes the value {lean}`(⊥ : EReal)`, and is finite at {lean}`x`, where its real
+representative is differentiable, then the gradient of the real representative at {lean}`x` is a
+subgradient of {lean}`f` at {lean}`x` for the inner product. -/
 theorem gradient_toReal_mem_subdifferential (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2})
     (hbot : ∀ x, f x ≠ ⊥) (hx : f x ≠ ⊤)
     (hd : DifferentiableAt ℝ (fun x' => (f x').toReal) x) :
@@ -228,9 +236,10 @@ theorem gradient_toReal_mem_subdifferential (hf : Convex ℝ {p : E × ℝ | f p
   mem_subdifferential_of_hasFDerivAt (innerₗ E) hf hbot hx hd.hasFDerivAt fun v => by
     rw [← toDual_gradient, toDual_apply_apply, innerₗ_apply_apply, real_inner_comm]
 
-/-- **Subgradients near a point of differentiability are close to the gradient.** If `f : E → EReal`
-is finite near `x` and its real representative has gradient `y` at `x`, then the subgradients of
-`f` at points near `x` tend to `y`. No convexity is needed. -/
+/-- *Subgradients near a point of differentiability are close to the gradient.* If
+{lean}`f : E → EReal` is finite near {lean}`x` and its real representative has gradient {lean}`y` at
+{lean}`x`, then the subgradients of {lean}`f` at points near {lean}`x` tend to {lean}`y`. No
+convexity is needed. -/
 theorem tendsto_snd_subdifferentialNhds
     (hdom : ∀ᶠ x' in 𝓝 x, f x' ≠ ⊤) (hd : HasGradientAt (fun x' => (f x').toReal) y x) :
     Tendsto Prod.snd (subdifferentialNhds (innerₗ E) f x) (𝓝 y) := by
@@ -256,8 +265,8 @@ theorem tendsto_snd_subdifferentialNhds
     real_inner_self_eq_norm_sq] at h
   nlinarith [norm_nonneg (y' - y)]
 
-/-- A subgradient selection continuous at `x` is the gradient at `x`. Only local existence
-of the selection is needed; the function need not be convex. -/
+/-- A subgradient selection continuous at {lean}`x` is the gradient at {lean}`x`. Only local
+existence of the selection is needed; the function need not be convex. -/
 theorem hasGradientAt_toReal_of_continuousAt_subgradient
     {T : E → E} (hT : ContinuousAt T x)
     (hmem : ∀ᶠ z in 𝓝 x, T z ∈ subdifferential (innerₗ E) f z) :

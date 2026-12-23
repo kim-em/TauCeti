@@ -9,29 +9,37 @@ public import Mathlib.Topology.Instances.EReal.Lemmas
 import TauCeti.Algebra.Order.Field.Basic
 import TauCeti.Data.EReal.Operations
 import TauCeti.Topology.Instances.EReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convexity along curves
 
-The predicate `TauCeti.ConvexAlong` expresses the quadratic convexity inequality for
-extended-real energies along arbitrary curves in pseudometric spaces. It is stable under
-sums, nonnegative multiples, suprema and pointwise limits whose endpoint values are below `⊤`.
+The predicate {forward}`TauCeti.ConvexAlong` expresses the quadratic convexity inequality for
+extended-real energies along arbitrary curves in pseudometric spaces. It is stable under sums,
+nonnegative multiples, suprema and pointwise limits whose endpoint values are below
+{lean}`(⊤ : EReal)`.
 
 ## Main results
 
-* `TauCeti.convexAlong_def`: the characteristic inequality for introduction and elimination.
-* `TauCeti.convexAlong_zero`: the zero energy is convex with modulus zero along every curve.
-* `TauCeti.ConvexAlong.mono`: convexity persists when its modulus decreases.
-* `TauCeti.ConvexAlong.apply_ne_top`: the effective domain is convex along a curve of convexity.
-* `TauCeti.ConvexAlong.reverse`: convexity is preserved when the curve is reversed.
-* `TauCeti.ConvexAlong.add`, `TauCeti.ConvexAlong.const_mul`, `TauCeti.ConvexAlong.iSup` and
-  `TauCeti.ConvexAlong.of_tendsto`: stability under operations on energies.
-* `TauCeti.ConvexAlong.apply_add_le_of_forall_le`: a quadratic lower bound at the endpoint
+* {forward}`TauCeti.convexAlong_def`: the characteristic inequality for introduction and
+  elimination.
+* {forward}`TauCeti.convexAlong_zero`: the zero energy is convex with modulus zero along every
+  curve.
+* {forward}`TauCeti.ConvexAlong.mono`: convexity persists when its modulus decreases.
+* {forward}`TauCeti.ConvexAlong.apply_ne_top`: the effective domain is convex along a curve of
+  convexity.
+* {forward}`TauCeti.ConvexAlong.reverse`: convexity is preserved when the curve is reversed.
+* {forward}`TauCeti.ConvexAlong.add`, {forward}`TauCeti.ConvexAlong.const_mul`,
+  {forward}`TauCeti.ConvexAlong.iSup` and {forward}`TauCeti.ConvexAlong.of_tendsto`: stability under
+  operations on energies.
+* {forward}`TauCeti.ConvexAlong.apply_add_le_of_forall_le`: a quadratic lower bound at the endpoint
   from a minimum on a curve.
-* `TauCeti.ConvexAlong.mul_dist_sq_div_four_le_sub`: the midpoint penalty bound.
+* {forward}`TauCeti.ConvexAlong.mul_dist_sq_div_four_le_sub`: the midpoint penalty bound.
 
 The endpoint and midpoint estimates are used for minimizing sequences, as in Ambrosio, Gigli
-and Savaré, *Gradient Flows in Metric Spaces and in the Space of Probability Measures*,
+and Savaré, _Gradient Flows in Metric Spaces and in the Space of Probability Measures_,
 2nd ed., Section 2.4, Lemma 4.1.1 and Theorem 4.1.2.
 -/
 
@@ -43,8 +51,10 @@ namespace TauCeti
 
 variable {X : Type*} [PseudoMetricSpace X] {m m' : ℝ} {φ ψ : X → EReal} {γ : ℝ → X}
 
-/-- The energy `φ` is *`m`-convex along* the curve `γ`, read on `[0, 1]`: for every `t ∈ [0, 1]`,
-`φ (γ t) ≤ (1 - t) φ (γ 0) + t φ (γ 1) - (m / 2) t (1 - t) d(γ 0, γ 1)²`. -/
+/-- The energy {lean}`φ` is _{lean}`m`-convex along_ the curve {lean}`γ`, read on $`[0, 1]`: for
+every $`t \in [0, 1]`,
+$`\varphi (\gamma t) \le (1 - t) \varphi (\gamma 0) + t \varphi (\gamma 1) - (m / 2) t (1 - t) d(\gamma 0, \gamma 1)^2`.
+-/
 def ConvexAlong (m : ℝ) (φ : X → EReal) (γ : ℝ → X) : Prop :=
   ∀ t ∈ Icc (0 : ℝ) 1, φ (γ t) ≤ ((1 - t : ℝ) : EReal) * φ (γ 0) + (t : EReal) * φ (γ 1) -
     ((m / 2 * t * (1 - t) * dist (γ 0) (γ 1) ^ 2 : ℝ) : EReal)
@@ -62,15 +72,16 @@ theorem convexAlong_zero : ConvexAlong 0 (fun _ ↦ (0 : EReal)) γ := by
   intro t _
   simp
 
-/-- Convexity along a curve with a parameter `m` implies it for every smaller parameter. -/
+/-- Convexity along a curve with a parameter {lean}`m` implies it for every smaller parameter. -/
 theorem ConvexAlong.mono (h : ConvexAlong m φ γ) (hm : m' ≤ m) : ConvexAlong m' φ γ :=
   fun t ht ↦ (h t ht).trans <| EReal.sub_le_sub le_rfl <| EReal.coe_le_coe_iff.2 <| by
     have : 0 ≤ t * (1 - t) * dist (γ 0) (γ 1) ^ 2 :=
       mul_nonneg (mul_nonneg ht.1 (sub_nonneg.2 ht.2)) (sq_nonneg _)
     nlinarith
 
-/-- **The effective domain is convex along a curve of convexity.** If `φ` is `m`-convex along `γ`
-and both endpoint values are `≠ ⊤`, then so is `φ (γ t)` for every `t ∈ [0, 1]`. -/
+/-- *The effective domain is convex along a curve of convexity.* If {lean}`φ` is {lean}`m`-convex
+along {lean}`γ` and both endpoint values are $`\ne \top`, then so is {lean}`φ (γ t)` for every
+$`t \in [0, 1]`. -/
 theorem ConvexAlong.apply_ne_top (h : ConvexAlong m φ γ) (h₀ : φ (γ 0) ≠ ⊤) (h₁ : φ (γ 1) ≠ ⊤)
     {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) : φ (γ t) ≠ ⊤ :=
   ne_top_of_le_ne_top
@@ -85,8 +96,8 @@ theorem ConvexAlong.reverse (h : ConvexAlong m φ γ) : ConvexAlong m φ fun t �
   rw [add_comm, dist_comm, mul_right_comm (m / 2) t]
   exact h'
 
-/-- **Sum of convex energies.** If `φ` is `m`-convex and `ψ` is `m'`-convex along the same curve,
-then `φ + ψ` is `(m + m')`-convex along it. -/
+/-- *Sum of convex energies.* If {lean}`φ` is {lean}`m`-convex and {lean}`ψ` is {lean}`m'`-convex
+along the same curve, then $`\varphi + \psi` is $`(m + m')`-convex along it. -/
 theorem ConvexAlong.add (hφ : ConvexAlong m φ γ) (hψ : ConvexAlong m' ψ γ) :
     ConvexAlong (m + m') (φ + ψ) γ := by
   intro t ht
@@ -97,8 +108,8 @@ theorem ConvexAlong.add (hφ : ConvexAlong m φ γ) (hψ : ConvexAlong m' ψ γ)
       congr 2
       ring
 
-/-- **Nonnegative multiple of a convex energy.** If `φ` is `m`-convex along a curve and `c ≥ 0`,
-then `c φ` is `(c m)`-convex along it. -/
+/-- *Nonnegative multiple of a convex energy.* If {lean}`φ` is {lean}`m`-convex along a curve and
+$`c \ge 0`, then $`c \varphi` is $`(c m)`-convex along it. -/
 theorem ConvexAlong.const_mul (h : ConvexAlong m φ γ) {c : ℝ} (hc : 0 ≤ c) :
     ConvexAlong (c * m) (fun x ↦ (c : EReal) * φ x) γ := by
   intro t ht
@@ -111,8 +122,8 @@ theorem ConvexAlong.const_mul (h : ConvexAlong m φ γ) {c : ℝ} (hc : 0 ≤ c)
       congr 2
       ring
 
-/-- **Supremum of convex energies.** The pointwise supremum of a family of energies, each
-`m`-convex along a curve, is `m`-convex along it. -/
+/-- *Supremum of convex energies.* The pointwise supremum of a family of energies, each
+{lean}`m`-convex along a curve, is {lean}`m`-convex along it. -/
 theorem ConvexAlong.iSup {ι : Sort*} {φs : ι → X → EReal} (h : ∀ i, ConvexAlong m (φs i) γ) :
     ConvexAlong m (⨆ i, φs i) γ := by
   intro t ht
@@ -121,9 +132,10 @@ theorem ConvexAlong.iSup {ι : Sort*} {φs : ι → X → EReal} (h : ∀ i, Con
   exact EReal.coe_mul_add_coe_mul_sub_le_of_le (le_iSup (fun i ↦ φs i (γ 0)) i)
     (le_iSup (fun i ↦ φs i (γ 1)) i) (sub_nonneg.2 ht.2) ht.1 _
 
-/-- **Convexity along a curve passes to pointwise limits.** If the energies `φs i` are eventually
-`m`-convex along `γ` and converge to `φ` at every point `γ t`, `t ∈ [0, 1]`, and the endpoint
-values of `φ` are `≠ ⊤`, then `φ` is `m`-convex along `γ`. -/
+/-- *Convexity along a curve passes to pointwise limits.* If the energies $`\varphi s_i` are
+eventually {lean}`m`-convex along {lean}`γ` and converge to {lean}`φ` at every point {lean}`γ t`,
+$`t \in [0, 1]`, and the endpoint values of {lean}`φ` are $`\ne \top`, then {lean}`φ` is
+{lean}`m`-convex along {lean}`γ`. -/
 theorem ConvexAlong.of_tendsto {ι : Type*} {l : Filter ι} [l.NeBot] {φs : ι → X → EReal}
     (h : ∀ᶠ i in l, ConvexAlong m (φs i) γ)
     (hφ : ∀ t ∈ Icc (0 : ℝ) 1, Tendsto (fun i ↦ φs i (γ t)) l (𝓝 (φ (γ t))))
@@ -134,9 +146,10 @@ theorem ConvexAlong.of_tendsto {ι : Type*} {l : Filter ι} [l.NeBot] {φs : ι 
       (hφ 1 (right_mem_Icc.2 zero_le_one)) h₀ h₁ (sub_nonneg.2 ht.2) ht.1 _)
     (h.mono fun i hi ↦ hi t ht)
 
-/-- **Quadratic lower bound at the endpoint of a curve of convexity.** If `φ` is `m`-convex
-along `γ` and its smallest value along `γ` on `[0, 1]` is attained at `γ 0`, then
-`φ (γ 0) + (m / 2) d(γ 0, γ 1)² ≤ φ (γ 1)`. The modulus `m` may be negative. -/
+/-- *Quadratic lower bound at the endpoint of a curve of convexity.* If {lean}`φ` is
+{lean}`m`-convex along {lean}`γ` and its smallest value along {lean}`γ` on $`[0, 1]` is attained at
+{lean}`γ 0`, then $`\varphi (\gamma 0) + (m / 2) d(\gamma 0, \gamma 1)^2 \le \varphi (\gamma 1)`.
+The modulus {lean}`m` may be negative. -/
 theorem ConvexAlong.apply_add_le_of_forall_le (h : ConvexAlong m φ γ)
     (hmin : ∀ t ∈ Icc (0 : ℝ) 1, φ (γ 0) ≤ φ (γ t)) :
     φ (γ 0) + ((m / 2 * dist (γ 0) (γ 1) ^ 2 : ℝ) : EReal) ≤ φ (γ 1) := by

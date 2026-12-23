@@ -13,68 +13,79 @@ import TauCeti.Analysis.Complex.PowerSeries.Polydisc
 import TauCeti.Analysis.Complex.UniformLimit
 import TauCeti.Analysis.Complex.Wirtinger.Holomorphic
 import TauCeti.Topology.MetricSpace.Pseudo.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `bar∂`-Poincaré lemma on polydiscs
+# The $`\bar\partial`-Poincaré lemma on polydiscs
 
-On the coordinate space `ι → ℂ` of a finite index type `ι`, write
-`∂f/∂(conj z_j) = conjWirtingerDeriv f z (Pi.single j 1)` for the conjugate Wirtinger derivative
-in the `j`-th coordinate. For a linear order on `ι`, a `(0,q)`-form `∑_J f_J d(conj z)_J` with
-coefficients in a complex Banach space `F` is recorded by its coefficients
-`f : Finset ι → (ι → ℂ) → F`, and `TauCeti.delBarCoeff f` is the family of coefficients of its
-`bar∂` (see `TauCeti.Analysis.Complex.Wirtinger.Forms`).
+On the coordinate space $`\iota \to \mathbb{C}` of a finite index type $`\iota`, write
+$`\partial f/\partial(\operatorname{conj} z_j)` =
+{forward_lean (ns := TauCeti)}`conjWirtingerDeriv f z (Pi.single j 1)` for the conjugate Wirtinger
+derivative in the $`j`-th coordinate. For a linear order on $`\iota`, a $`(0,q)`-form
+$`\sum_J f_J \, d(\operatorname{conj}(z))_J` with coefficients in a complex Banach space $`F` is
+recorded by its coefficients $`f : \operatorname{Finset}(\iota) \to (\iota \to \mathbb{C}) \to F`,
+and {name}`TauCeti.delBarCoeff` $`f` is the family of coefficients of its $`\bar\partial` (see
+{module}`TauCeti.Analysis.Complex.Wirtinger.Forms`).
 
-This file proves the Dolbeault–Grothendieck lemma for such forms in coordinates: for `q ≥ 1`, a
-smooth `bar∂`-closed `(0,q)`-form on a product domain `∏ U_i` of open sets `U_i ⊆ ℂ` is
-`bar∂`-exact near every compact product `∏ K_i` with `K_i ⊆ U_i`, and on a polydisc it is
-`bar∂`-exact on the whole polydisc. That is, some `(0,q-1)`-form `u`, smooth there, satisfies
-`bar∂ u = f` there. Taking coefficients
-in `Finset ι → F` gives the same statement for `(p,q)`-forms, whose `bar∂` is `(-1)^p` times the
-`bar∂` of the corresponding `(0,q)`-form with these vector coefficients. For `q = 1` the lemma
-reads: a `(0,1)`-form `∑ j, f_j d(conj z_j)` with `∂f_j/∂(conj z_i) = ∂f_i/∂(conj z_j)` for all
-`i, j` has a smooth `u` with `∂u/∂(conj z_j) = f_j`; this form of it needs no order on `ι`.
+This file proves the Dolbeault–Grothendieck lemma for such forms in coordinates: for $`q \ge 1`, a
+smooth $`\bar\partial`-closed $`(0,q)`-form on a product domain $`\prod U_i` of open sets
+$`U_i \subseteq \mathbb{C}` is $`\bar\partial`-exact near every compact product $`\prod K_i` with
+$`K_i \subseteq U_i`, and on a polydisc it is $`\bar\partial`-exact on the whole polydisc. That is,
+some $`(0,q-1)`-form $`u`, smooth there, satisfies $`\bar\partial u = f` there. Taking coefficients
+in {forward_lean}`Finset ι → F` gives the same statement for $`(p,q)`-forms, whose $`\bar\partial`
+is $`(-1)^p` times the $`\bar\partial` of the corresponding $`(0,q)`-form with these vector
+coefficients. For $`q = 1` the lemma reads: a $`(0,1)`-form
+$`\sum_j f_j \, d(\operatorname{conj}(z_j))` with
+$`\partial f_j/\partial(\operatorname{conj}(z_i)) = \partial f_i/\partial(\operatorname{conj}(z_j))`
+for all $`i, j` has a smooth $`u` with $`\partial u/\partial(\operatorname{conj}(z_j)) = f_j`; this
+form of it needs no order on $`\iota`.
 
 The proof eliminates one conjugate variable at a time, as in Hörmander and Griffiths–Harris. The
 elimination step
-`TauCeti.exists_contDiffOn_conjWirtingerDeriv_apply_single_eventually_eq_of_pi` solves
-`∂v/∂(conj z_k) = g` in one coordinate `z_k`. If `g` is holomorphic in a set `T` of other
-coordinates, the solution `v` can be chosen holomorphic in those coordinates as well; it is
-`Cⁿ`, like `g`. This is the one-variable solver
-`TauCeti.exists_contDiffOn_conjWirtingerDeriv_apply_one_eventually_eq_with_holomorphic_param`
-with the coordinates outside `{k} ∪ T` as smooth parameters and those in `T` as holomorphic
-parameters. If `f` only involves `d(conj z_j)` for `j` in `insert k S`, write
-`f = d(conj z_k) ∧ g + h` with `g` and `h` only involving the `d(conj z_j)`, `j ∈ S`. Closedness
-of `f` makes the coefficients of `g` holomorphic in the coordinates outside `insert k S`, so the
-elimination step gives a `(0,q-1)`-form `γ` with `∂γ_J/∂(conj z_k) = g_J`, holomorphic in those
-coordinates; then `f - bar∂ γ` is closed and only involves the `d(conj z_j)`, `j ∈ S`.
+{forward}`TauCeti.exists_contDiffOn_conjWirtingerDeriv_apply_single_eventually_eq_of_pi` solves
+$`\partial v/\partial(\operatorname{conj}(z_k)) = g` in one coordinate $`z_k`. If $`g` is
+holomorphic in a set $`T` of other coordinates, the solution $`v` can be chosen holomorphic in those
+coordinates as well; it is $`C^n`, like $`g`. This is the one-variable solver
+{name}`TauCeti.exists_contDiffOn_conjWirtingerDeriv_apply_one_eventually_eq_with_holomorphic_param`
+with the coordinates outside $`\{k\} \cup T` as smooth parameters and those in $`T` as holomorphic
+parameters. If $`f` only involves $`d(\operatorname{conj}(z_j))` for $`j` in
+$`\operatorname{insert}(k, S)`, write $`f = d(\operatorname{conj}(z_k)) \land g + h` with $`g` and
+$`h` only involving the $`d(\operatorname{conj}(z_j))`, $`j \in S`. Closedness of $`f` makes the
+coefficients of $`g` holomorphic in the coordinates outside $`\operatorname{insert}(k, S)`, so the
+elimination step gives a $`(0,q-1)`-form $`\gamma` with
+$`\partial\gamma_J/\partial(\operatorname{conj}(z_k)) = g_J`, holomorphic in those coordinates; then
+$`f - \bar\partial \gamma` is closed and only involves the $`d(\operatorname{conj}(z_j))`,
+$`j \in S`.
 
 On a polydisc, local solutions on an exhaustion by smaller concentric polydiscs are corrected so
-that they converge on the whole polydisc, as in Hörmander's Theorem 2.3.3. For `(0,1)`-forms the
+that they converge on the whole polydisc, as in Hörmander's Theorem 2.3.3. For $`(0,1)`-forms the
 corrections are partial sums of multivariate Cauchy expansions of the holomorphic differences of
-consecutive solutions (`DifferentiableOn.exists_differentiable_norm_sub_lt_of_pi`); in higher
-degree they are `bar∂` of local primitives of the `bar∂`-closed differences, and the corrected
-solutions stabilize.
+consecutive solutions ({name}`DifferentiableOn.exists_differentiable_norm_sub_lt_of_pi`); in higher
+degree they are $`\bar\partial` of local primitives of the $`\bar\partial`-closed differences, and
+the corrected solutions stabilize.
 
 ## Main results
 
-* `TauCeti.exists_contDiffOn_conjWirtingerDeriv_apply_single_eventually_eq_of_pi`: the
-  elimination step, solving `∂v/∂(conj z_k) = g` and keeping holomorphy in the coordinates where
-  `g` is holomorphic.
-* `TauCeti.exists_contDiffAt_delBarCoeff_eventually_eq_of_pi`: a smooth `bar∂`-closed
-  `(0,q+1)`-form on a product of open subsets of `ℂ` is `bar∂`-exact near every compact product
-  inside it.
-* `TauCeti.exists_contDiffOn_delBarCoeff_eq_of_polydisc`: a smooth `bar∂`-closed `(0,q+1)`-form
-  on a polydisc is `bar∂`-exact on the whole polydisc.
-* `TauCeti.exists_contDiffAt_conjWirtingerDeriv_apply_single_eventually_eq_of_pi`,
-  `TauCeti.exists_contDiffOn_conjWirtingerDeriv_apply_single_eq_of_polydisc`: the case of
-  `(0,1)`-forms `∑ j, f_j d(conj z_j)`, for any finite index type.
+* {forward}`TauCeti.exists_contDiffOn_conjWirtingerDeriv_apply_single_eventually_eq_of_pi`: the
+  elimination step, solving $`\partial v/\partial(\operatorname{conj}(z_k)) = g` and keeping
+  holomorphy in the coordinates where $`g` is holomorphic.
+* {forward}`TauCeti.exists_contDiffAt_delBarCoeff_eventually_eq_of_pi`: a smooth
+  $`\bar\partial`-closed $`(0,q+1)`-form on a product of open subsets of $`\mathbb{C}` is
+  $`\bar\partial`-exact near every compact product inside it.
+* {forward}`TauCeti.exists_contDiffOn_delBarCoeff_eq_of_polydisc`: a smooth $`\bar\partial`-closed
+  $`(0,q+1)`-form on a polydisc is $`\bar\partial`-exact on the whole polydisc.
+* {forward}`TauCeti.exists_contDiffAt_conjWirtingerDeriv_apply_single_eventually_eq_of_pi`,
+  {forward}`TauCeti.exists_contDiffOn_conjWirtingerDeriv_apply_single_eq_of_polydisc`: the case of
+  $`(0,1)`-forms $`\sum_j f_j \, d(\operatorname{conj}(z_j))`, for any finite index type.
 
 ## References
 
-* L. Hörmander, *An Introduction to Complex Analysis in Several Variables*, 3rd ed.,
+* L. Hörmander, _An Introduction to Complex Analysis in Several Variables_, 3rd ed.,
   North-Holland, 1990, Theorem 2.3.3.
-* P. Griffiths and J. Harris, *Principles of Algebraic Geometry*, Wiley, 1978, Chapter 0, §2
-  (the `bar∂`-Poincaré lemma in several variables).
+* P. Griffiths and J. Harris, _Principles of Algebraic Geometry_, Wiley, 1978, Chapter 0, §2
+  (the $`\bar\partial`-Poincaré lemma in several variables).
 -/
 
 public section
@@ -96,12 +107,13 @@ section Blocks
 
 variable (k : ι) (T : Finset ι)
 
-/-- The point whose `k`-th coordinate is `w`, whose coordinates in `T` are those of `x.2` and
-whose remaining coordinates are those of `x.1`. -/
+/-- The point whose {lean}`k`-th coordinate is {lean}`w`, whose coordinates in {lean}`T` are those
+of {lean}`x.2` and whose remaining coordinates are those of {lean}`x.1`. -/
 private def glue (x : (ι → ℂ) × (ι → ℂ)) (w : ℂ) : ι → ℂ :=
   Function.update (T.piecewise x.2 x.1) k w
 
-/-- The parameters of a point: its coordinates outside `{k} ∪ T`, and its coordinates in `T`. -/
+/-- The parameters of a point: its coordinates outside {lean}`{k} ∪ T`, and its coordinates in
+{lean}`T`. -/
 private def split (z : ι → ℂ) : (ι → ℂ) × (ι → ℂ) :=
   (T.piecewise 0 (Function.update z k 0), T.piecewise z 0)
 
@@ -114,7 +126,7 @@ private theorem glue_split (z : ι → ℂ) : glue k T (split k T z) (z k) = z :
 
 variable {k T}
 
-/-- Moving along the `k`-th coordinate does not change the parameters. -/
+/-- Moving along the {lean}`k`-th coordinate does not change the parameters. -/
 private theorem split_add_smul_single_self (hk : k ∉ T) (z : ι → ℂ) (t : ℂ) :
     split k T (z + t • Pi.single k 1) = split k T z := by
   ext i
@@ -128,7 +140,7 @@ private theorem split_add_smul_single_self (hk : k ∉ T) (z : ι → ℂ) (t : 
     · simp [split, hiT, show i ≠ k from fun h ↦ hk (h ▸ hiT)]
     · simp [split, hiT]
 
-/-- Moving along a coordinate in `T` moves the holomorphic parameter only. -/
+/-- Moving along a coordinate in {lean}`T` moves the holomorphic parameter only. -/
 private theorem split_add_smul_single_of_mem (hk : k ∉ T) {j : ι} (hj : j ∈ T) (z : ι → ℂ)
     (t : ℂ) :
     split k T (z + t • Pi.single j 1) =
@@ -144,7 +156,7 @@ private theorem split_add_smul_single_of_mem (hk : k ∉ T) {j : ι} (hj : j ∈
     · simp [split, hiT]
     · simp [split, hiT, show i ≠ j from fun h ↦ hiT (h ▸ hj)]
 
-/-- Moving the holomorphic parameter moves the glued point along the coordinates in `T`. -/
+/-- Moving the holomorphic parameter moves the glued point along the coordinates in {lean}`T`. -/
 private theorem glue_add_smul (hk : k ∉ T) (x : (ι → ℂ) × (ι → ℂ)) (w t : ℂ)
     (v : ι → ℂ) :
     glue k T (x.1, x.2 + t • v) w = glue k T x w + t • T.piecewise v 0 := by
@@ -180,8 +192,8 @@ private theorem contDiff_split (k : ι) (T : Finset ι) :
       fun_prop
     · simpa [split, hiT] using contDiff_const
 
-/-- An antilinear map vanishing on the coordinate vectors indexed by `T` vanishes on every vector
-supported in `T`. -/
+/-- An antilinear map vanishing on the coordinate vectors indexed by {lean}`T` vanishes on every
+vector supported in {lean}`T`. -/
 private theorem conjWirtingerDeriv_piecewise_eq_zero {g : (ι → ℂ) → F} {z : ι → ℂ}
     (h : ∀ j ∈ T, conjWirtingerDeriv g z (Pi.single j 1) = 0) (v : ι → ℂ) :
     conjWirtingerDeriv g z (T.piecewise v 0) = 0 := by
@@ -191,7 +203,7 @@ private theorem conjWirtingerDeriv_piecewise_eq_zero {g : (ι → ℂ) → F} {z
   rw [hv, map_sum]
   exact Finset.sum_eq_zero fun j hj ↦ by simp [h j hj]
 
-/-- A map holomorphic in each coordinate of `T` at a glued point is holomorphic there in the
+/-- A map holomorphic in each coordinate of {lean}`T` at a glued point is holomorphic there in the
 holomorphic parameter. -/
 private theorem differentiableAt_glue (hk : k ∉ T) {g : (ι → ℂ) → F}
     {x : (ι → ℂ) × (ι → ℂ)} {w : ℂ} (hg : DifferentiableAt ℝ g (glue k T x w))
@@ -208,7 +220,8 @@ private theorem differentiableAt_glue (hk : k ∉ T) {g : (ι → ℂ) → F}
   rw [← conjWirtingerDeriv_apply_eq_conjWirtingerDeriv_line hg,
     conjWirtingerDeriv_piecewise_eq_zero hgT, zero_apply]
 
-/-- A map holomorphic in the holomorphic parameter is holomorphic in each coordinate of `T`. -/
+/-- A map holomorphic in the holomorphic parameter is holomorphic in each coordinate of {lean}`T`.
+-/
 private theorem conjWirtingerDeriv_comp_split_single_of_mem (hk : k ∉ T)
     {u : (ι → ℂ) × (ι → ℂ) → ℂ → F} {z : ι → ℂ}
     (hu : DifferentiableAt ℝ (fun y : ((ι → ℂ) × (ι → ℂ)) × ℂ ↦ u y.1 y.2) (split k T z, z k))
@@ -230,8 +243,8 @@ private theorem conjWirtingerDeriv_comp_split_single_of_mem (hk : k ∉ T)
     hq'.fun_comp' (0 : ℂ) hline
   simp [hcomp.conjWirtingerDeriv_eq_zero]
 
-/-- Along the `k`-th coordinate, the conjugate Wirtinger derivative is the one-variable conjugate
-Wirtinger derivative in the last argument. -/
+/-- Along the {lean}`k`-th coordinate, the conjugate Wirtinger derivative is the one-variable
+conjugate Wirtinger derivative in the last argument. -/
 private theorem conjWirtingerDeriv_comp_split_single_self (hk : k ∉ T)
     {u : (ι → ℂ) × (ι → ℂ) → ℂ → F} {z : ι → ℂ}
     (hu : DifferentiableAt ℝ (fun y : ((ι → ℂ) × (ι → ℂ)) × ℂ ↦ u y.1 y.2) (split k T z, z k)) :
@@ -250,10 +263,11 @@ end Blocks
 
 variable [Fintype ι] [CompleteSpace F]
 
-/-- **Elimination of one conjugate variable.** Let `g` be `Cⁿ`, `1 ≤ n`, on a product `∏ U_i` of
-open subsets of `ℂ`, and holomorphic there in each coordinate of a set `T` not containing `k`.
-For every compact `L ⊆ U_k` there is a `Cⁿ` map `v` on `∏ U_i`, holomorphic there in each
-coordinate of `T`, with `∂v/∂(conj z_k) = g` wherever `z_k` lies near `L`. -/
+/-- *Elimination of one conjugate variable.* Let {lean}`g` be $`C^n`, $`1 \le n`, on a product
+$`\prod U_i` of open subsets of $`\mathbb{C}`, and holomorphic there in each coordinate of a set
+{lean}`T` not containing {lean}`k`. For every compact $`L \subseteq U_k` there is a $`C^n` map $`v`
+on $`\prod U_i`, holomorphic there in each coordinate of {lean}`T`, with
+$`\partial v/\partial(\operatorname{conj}(z_k)) = g` wherever $`z_k` lies near {lean}`L`. -/
 theorem exists_contDiffOn_conjWirtingerDeriv_apply_single_eventually_eq_of_pi {n : ℕ∞}
     (hn : 1 ≤ n) {U : ι → Set ℂ} (hU : ∀ i, IsOpen (U i)) {k : ι} {T : Finset ι} (hk : k ∉ T)
     {L : Set ℂ} (hL : IsCompact L) (hLU : L ⊆ U k) {g : (ι → ℂ) → F}
@@ -316,15 +330,16 @@ theorem exists_contDiffOn_conjWirtingerDeriv_apply_single_eventually_eq_of_pi {n
 
 end Elimination
 
-/-! ### The `bar∂`-Poincaré lemma for `(0,q)`-forms -/
+/-! ### The $`\bar\partial`-Poincaré lemma for $`(0,q)`-forms -/
 
 section Forms
 
 variable {ι : Type*} [LinearOrder ι] [Fintype ι]
 
-/-- For `k ∉ S`, let `f` be a `bar∂`-closed `(0,q+1)`-form on an open set whose coefficients vanish
-unless their index set lies in `insert k S`. For `J ⊆ S` the coefficient of `d(conj z)_{insert k J}`
-is holomorphic in the coordinates outside `insert k S`. -/
+/-- For $`k \notin S`, let {lean}`f` be a $`\bar\partial`-closed $`(0,q+1)`-form on an open set
+whose coefficients vanish unless their index set lies in {lean}`insert k S`. For $`J \subseteq S`
+the coefficient of $`d(\operatorname{conj}(z))_{\operatorname{insert}(k, J)}` is holomorphic in the
+coordinates outside {lean}`insert k S`. -/
 private theorem conjWirtingerDeriv_insert_eq_zero_of_delBarCoeff_eq_zero {q : ℕ}
     {U : Set (ι → ℂ)} (hU : IsOpen U) {f : Finset ι → (ι → ℂ) → F}
     (hclosed : ∀ z ∈ U, ∀ I, #I = q + 2 → delBarCoeff f I z = 0) {k : ι} {S : Finset ι}
@@ -350,11 +365,13 @@ private theorem conjWirtingerDeriv_insert_eq_zero_of_delBarCoeff_eq_zero {q : �
       · exact hj (hsub (Finset.mem_erase.2 ⟨Ne.symm hij, Finset.mem_insert_self j _⟩))
     simp [hvan.conjWirtingerDeriv_eq]
 
-/-- Let `k ∉ S`, and let `f` be a `(0,q+1)`-form whose coefficients at `z` vanish unless their index
-set lies in `insert k S`. Let `v` be a `(0,q)`-form holomorphic at `z` in the coordinates outside
-`insert k S` with `∂v_J/∂(conj z_k) = (-1)^#{i ∈ J | i < k} f_{insert k J}` at `z` for `J ⊆ S`.
-Then the form `γ` obtained by keeping the coefficients of `v` indexed by subsets of `S` has
-`(bar∂ γ)_I = f_I` at `z` for every `I` not contained in `S`. -/
+/-- Let $`k \notin S`, and let {lean}`f` be a $`(0,q+1)`-form whose coefficients at {lean}`z` vanish
+unless their index set lies in {lean}`insert k S`. Let {lean}`v` be a $`(0,q)`-form holomorphic at
+{lean}`z` in the coordinates outside {lean}`insert k S` with
+$`\partial v_J/\partial(\operatorname{conj}(z_k)) = (-1)^{\#\{i \in J \mid i < k\}} f_{\operatorname{insert}(k, J)}`
+at {lean}`z` for $`J \subseteq S`. Then the form $`\gamma` obtained by keeping the coefficients of
+{lean}`v` indexed by subsets of {lean}`S` has $`(\bar\partial \gamma)_I = f_I` at {lean}`z` for
+every {name}`I` not contained in {lean}`S`. -/
 private theorem delBarCoeff_ite_subset_eq {q : ℕ} {k : ι} {S : Finset ι}
     (hkS : k ∉ S) {f v : Finset ι → (ι → ℂ) → F} {z : ι → ℂ}
     (hv : ∀ J, ∀ j ∉ insert k S, conjWirtingerDeriv (v J) z (Pi.single j 1) = 0)
@@ -392,8 +409,9 @@ private theorem delBarCoeff_ite_subset_eq {q : ℕ} {k : ι} {S : Finset ι}
 
 variable [CompleteSpace F]
 
-/-- Solve the conjugate `k`-derivative equation for a coefficient indexed by a `q`-element subset
-of `S` of a closed form, preserving holomorphy outside `insert k S`. -/
+/-- Solve the conjugate {lean}`k`-derivative equation for a coefficient indexed by a
+{lean}`q`-element subset of {lean}`S` of a closed form, preserving holomorphy outside
+{lean}`insert k S`. -/
 private theorem exists_contDiffOn_delBarCoeff_insert_step {q : ℕ} {U : ι → Set ℂ}
     (hU : ∀ i, IsOpen (U i)) {f : Finset ι → (ι → ℂ) → F}
     (hf : ∀ I, #I = q + 1 → ContDiffOn ℝ ∞ (f I) (univ.pi U))
@@ -425,8 +443,9 @@ private theorem exists_contDiffOn_delBarCoeff_insert_step {q : ℕ} {U : ι → 
     exact hvk.self_of_nhdsSet (z k) (subset_closure (hz k (mem_univ k))) z (hWsub hz) rfl
   · exact ⟨0, contDiffOn_const, fun z _ j _ ↦ by simp, fun h₁ h₂ ↦ absurd ⟨h₁, h₂⟩ hJ⟩
 
-/-- The induction behind `TauCeti.exists_contDiffAt_delBarCoeff_eventually_eq_of_pi`, on the
-finite set `S` of coordinates `j` such that `d(conj z_j)` may occur in the form. -/
+/-- The induction behind {forward}`TauCeti.exists_contDiffAt_delBarCoeff_eventually_eq_of_pi`, on
+the finite set {lean}`S` of coordinates $`j` such that $`d(\operatorname{conj}(z_j))` may occur in
+the form. -/
 private theorem exists_contDiffAt_delBarCoeff_eventually_eq_of_pi_of_eq_zero (q : ℕ)
     (S : Finset ι) :
     ∀ {U : ι → Set ℂ}, (∀ i, IsOpen (U i)) → ∀ {f : Finset ι → (ι → ℂ) → F},
@@ -494,11 +513,12 @@ private theorem exists_contDiffAt_delBarCoeff_eventually_eq_of_pi_of_eq_zero (q 
       (fun _ _ ↦ (hwz.1 _).differentiableAt (by simp)), hwz.2 I hI, hf', Pi.sub_apply,
       Pi.sub_apply, add_sub_cancel]
 
-/-- **The Dolbeault–Grothendieck lemma for `(0,q)`-forms on product domains.** Let
-`f = ∑_I f_I d(conj z)_I` be a smooth `(0,q+1)`-form on a product `∏ U_i` of open subsets of `ℂ`,
-with coefficients in a complex Banach space, which is `bar∂`-closed. Then near every compact
-product `∏ K_i` with `K_i ⊆ U_i` it is `bar∂`-exact: some `(0,q)`-form `u`, smooth there,
-satisfies `bar∂ u = f` there. -/
+/-- *The Dolbeault–Grothendieck lemma for $`(0,q)`-forms on product domains.* Let
+$`f = \sum_I f_I \, d(\operatorname{conj}(z))_I` be a smooth $`(0,q+1)`-form on a product
+$`\prod U_i` of open subsets of $`\mathbb{C}`, with coefficients in a complex Banach space, which is
+$`\bar\partial`-closed. Then near every compact product $`\prod K_i` with $`K_i \subseteq U_i` it is
+$`\bar\partial`-exact: some $`(0,q)`-form $`u`, smooth there, satisfies $`\bar\partial u = f` there.
+-/
 theorem exists_contDiffAt_delBarCoeff_eventually_eq_of_pi {q : ℕ} {U : ι → Set ℂ}
     (hU : ∀ i, IsOpen (U i)) {f : Finset ι → (ι → ℂ) → F}
     (hf : ∀ I, #I = q + 1 → ContDiffOn ℝ ∞ (f I) (univ.pi U))
@@ -511,18 +531,20 @@ theorem exists_contDiffAt_delBarCoeff_eventually_eq_of_pi {q : ℕ} {U : ι → 
 
 end Forms
 
-/-! ### The `bar∂`-Poincaré lemma for `(0,1)`-forms -/
+/-! ### The $`\bar\partial`-Poincaré lemma for $`(0,1)`-forms -/
 
 section OneForms
 
 variable {ι : Type*} [DecidableEq ι] [Fintype ι] [CompleteSpace F]
 
-/-- **The `bar∂`-Poincaré lemma for `(0,1)`-forms on product domains.** Let
-`f = ∑ j, f_j d(conj z_j)` be a smooth `(0,1)`-form on a product `∏ U_i` of open subsets of `ℂ`,
-with coefficients in a complex Banach space, which is `bar∂`-closed:
-`∂f_j/∂(conj z_i) = ∂f_i/∂(conj z_j)`. Then near every compact product `∏ K_i` with
-`K_i ⊆ U_i` it is `bar∂`-exact: some `u`, smooth there, satisfies `∂u/∂(conj z_j) = f_j` for
-every `j`. -/
+/-- *The $`\bar\partial`-Poincaré lemma for $`(0,1)`-forms on product domains.* Let
+$`f = \sum_j f_j \, d(\operatorname{conj}(z_j))` be a smooth $`(0,1)`-form on a product $`\prod U_i`
+of open subsets of $`\mathbb{C}`, with coefficients in a complex Banach space, which is
+$`\bar\partial`-closed:
+$`\partial f_j/\partial(\operatorname{conj}(z_i)) = \partial f_i/\partial(\operatorname{conj}(z_j))`.
+Then near every compact product $`\prod K_i` with $`K_i \subseteq U_i` it is $`\bar\partial`-exact:
+some $`u`, smooth there, satisfies $`\partial u/\partial(\operatorname{conj}(z_j)) = f_j` for every
+$`j`. -/
 theorem exists_contDiffAt_conjWirtingerDeriv_apply_single_eventually_eq_of_pi {U : ι → Set ℂ}
     (hU : ∀ i, IsOpen (U i)) {f : ι → (ι → ℂ) → F} (hf : ∀ j, ContDiffOn ℝ ∞ (f j) (univ.pi U))
     (hclosed : ∀ z ∈ univ.pi U, ∀ i j,
@@ -550,16 +572,17 @@ end OneForms
 
 /-! ### Whole polydiscs
 
-The polydisc `∏ B(c_i, r_i)` is the increasing union of the concentric polydiscs `D_k` of
-polyradius `r_i - 1 / (k + 1)`, each with closure inside the next. The local lemmas solve
-`bar∂ u_k = f` on `D_k`, and the local solutions are corrected so that they converge on the whole
-polydisc. For `(0,1)`-forms consecutive solutions differ by a holomorphic function on `D_k`,
-which is approximated within `2⁻ᵏ` on `D_(k-1)` by an entire function, a partial sum of its
-multivariate Cauchy expansion; subtracting these makes the solutions converge, and on each `D_m`
-the limit is `u_m` plus a uniform limit of holomorphic functions. For `(0,q+2)`-forms the
-difference of consecutive solutions is a `bar∂`-closed `(0,q+1)`-form on `D_k`, hence `bar∂` of a
-`(0,q)`-form `g_k` near `D_(k-1)`; subtracting `bar∂ g_k`, which does not change `bar∂`, makes
-consecutive solutions agree on `D_(k-1)`, so the solutions stabilize. -/
+The polydisc $`\prod B(c_i, r_i)` is the increasing union of the concentric polydiscs $`D_k` of
+polyradius $`r_i - 1 / (k + 1)`, each with closure inside the next. The local lemmas solve
+$`\bar\partial u_k = f` on $`D_k`, and the local solutions are corrected so that they converge on
+the whole polydisc. For $`(0,1)`-forms consecutive solutions differ by a holomorphic function on
+$`D_k`, which is approximated within $`2^{-k}` on $`D_{k-1}` by an entire function, a partial sum of
+its multivariate Cauchy expansion; subtracting these makes the solutions converge, and on each
+$`D_m` the limit is $`u_m` plus a uniform limit of holomorphic functions. For $`(0,q+2)`-forms the
+difference of consecutive solutions is a $`\bar\partial`-closed $`(0,q+1)`-form on $`D_k`, hence
+$`\bar\partial` of a $`(0,q)`-form $`g_k` near $`D_{k-1}`; subtracting $`\bar\partial g_k`, which
+does not change $`\bar\partial`, makes consecutive solutions agree on $`D_{k-1}`, so the solutions
+stabilize. -/
 
 section WholePolydisc
 
@@ -571,10 +594,11 @@ section OneForms
 
 variable [Fintype ι] [DecidableEq ι] [CompleteSpace F]
 
-/-- **The `bar∂`-Poincaré lemma for `(0,1)`-forms on polydiscs.** A smooth `bar∂`-closed
-`(0,1)`-form `∑ j, f_j d(conj z_j)` on the polydisc `∏ B(c_i, r_i)`, with coefficients in a
-complex Banach space, is `bar∂`-exact on the whole polydisc: some `u`, smooth there, satisfies
-`∂u/∂(conj z_j) = f_j` for every `j`. -/
+/-- *The $`\bar\partial`-Poincaré lemma for $`(0,1)`-forms on polydiscs.* A smooth
+$`\bar\partial`-closed $`(0,1)`-form $`\sum_j f_j \, d(\operatorname{conj}(z_j))` on the polydisc
+$`\prod B(c_i, r_i)`, with coefficients in a complex Banach space, is $`\bar\partial`-exact on the
+whole polydisc: some $`u`, smooth there, satisfies
+$`\partial u/\partial(\operatorname{conj}(z_j)) = f_j` for every $`j`. -/
 theorem exists_contDiffOn_conjWirtingerDeriv_apply_single_eq_of_polydisc {c : ι → ℂ}
     {r : ι → ℝ} {f : ι → (ι → ℂ) → F}
     (hf : ∀ j, ContDiffOn ℝ ∞ (f j) (univ.pi fun i ↦ ball (c i) (r i)))
@@ -636,9 +660,9 @@ section Forms
 
 variable [LinearOrder ι] [Fintype ι] [CompleteSpace F]
 
-/-- A smooth `bar∂`-closed `(0,q+1)`-form on the polydisc `∏ B(c_i, r_i)` is, on the concentric
-polydisc of every smaller polyradius, `bar∂` of a `(0,q)`-form whose coefficients are smooth on all
-of `ι → ℂ`. -/
+/-- A smooth $`\bar\partial`-closed $`(0,q+1)`-form on the polydisc $`\prod B(c_i, r_i)` is, on the
+concentric polydisc of every smaller polyradius, $`\bar\partial` of a $`(0,q)`-form whose
+coefficients are smooth on all of $`\iota \to \mathbb{C}`. -/
 private theorem exists_contDiff_delBarCoeff_eq_of_lt {q : ℕ} {c : ι → ℂ} {r ρ : ι → ℝ}
     (hρ : ∀ i, ρ i < r i) {f : Finset ι → (ι → ℂ) → F}
     (hf : ∀ I, #I = q + 1 → ContDiffOn ℝ ∞ (f I) (univ.pi fun i ↦ ball (c i) (r i)))
@@ -663,10 +687,11 @@ private theorem exists_contDiff_delBarCoeff_eq_of_lt {q : ℕ} {c : ι → ℂ} 
     pi_mono (fun i _ ↦ ball_subset_closedBall) hz
   rw [delBarCoeff_congr fun j _ ↦ hgu _ z hz', (hVu z (hKV hz')).2 I hI]
 
-/-- **The correction step.** Let `u` and `v` be `(0,q+1)`-forms with smooth coefficients whose
-`bar∂` agree on the polydisc `∏ B(c_i, σ_i)`. Subtracting from `u` the `bar∂` of a `(0,q)`-form
-gives a form `v'` with smooth coefficients and the same `bar∂` as `u` everywhere, whose coefficients
-agree with those of `v` on the concentric polydisc of every smaller polyradius `ρ`. -/
+/-- *The correction step.* Let {lean}`u` and {lean}`v` be $`(0,q+1)`-forms with smooth coefficients
+whose $`\bar\partial` agree on the polydisc $`\prod B(c_i, \sigma_i)`. Subtracting from {lean}`u`
+the $`\bar\partial` of a $`(0,q)`-form gives a form $`v'` with smooth coefficients and the same
+$`\bar\partial` as {lean}`u` everywhere, whose coefficients agree with those of {lean}`v` on the
+concentric polydisc of every smaller polyradius {lean}`ρ`. -/
 private theorem exists_delBarCoeff_eq_and_eq_of_delBarCoeff_eq {q : ℕ} {c : ι → ℂ}
     {ρ σ : ι → ℝ} (hρσ : ∀ i, ρ i < σ i) {u v : Finset ι → (ι → ℂ) → F}
     (hu : ∀ J, ContDiff ℝ ∞ (u J)) (hv : ∀ J, ContDiff ℝ ∞ (v J))
@@ -690,7 +715,8 @@ private theorem exists_delBarCoeff_eq_and_eq_of_delBarCoeff_eq {q : ℕ} {c : ι
       delBarCoeff_delBarCoeff fun j _ i _ ↦ ((hg _).of_le (by simp)).contDiffAt, sub_zero]
   · rw [Pi.sub_apply, Pi.sub_apply, hgf z hz J hJ, Pi.sub_apply, Pi.sub_apply, sub_sub_cancel]
 
-/-- The case of `(0,q+2)`-forms of `TauCeti.exists_contDiffOn_delBarCoeff_eq_of_polydisc`. -/
+/-- The case of $`(0,q+2)`-forms of {forward}`TauCeti.exists_contDiffOn_delBarCoeff_eq_of_polydisc`.
+-/
 private theorem exists_contDiffOn_delBarCoeff_eq_of_polydisc_succ {q : ℕ} {c : ι → ℂ}
     {r : ι → ℝ} {f : Finset ι → (ι → ℂ) → F}
     (hf : ∀ I, #I = q + 2 → ContDiffOn ℝ ∞ (f I) (univ.pi fun i ↦ ball (c i) (r i)))
@@ -749,10 +775,10 @@ private theorem exists_contDiffOn_delBarCoeff_eq_of_polydisc_succ {q : ℕ} {c :
     filter_upwards [(hDo _).mem_nhds hm] with y hy
     exact hu hy (by rw [Finset.card_erase_of_mem hj, hI]; rfl)
 
-/-- **The Dolbeault–Grothendieck lemma for `(0,q)`-forms on polydiscs.** A smooth `bar∂`-closed
-`(0,q+1)`-form on the polydisc `∏ B(c_i, r_i)`, with coefficients in a complex Banach space, is
-`bar∂`-exact on the whole polydisc: some `(0,q)`-form `u`, smooth there, satisfies `bar∂ u = f`
-there. -/
+/-- *The Dolbeault–Grothendieck lemma for $`(0,q)`-forms on polydiscs.* A smooth
+$`\bar\partial`-closed $`(0,q+1)`-form on the polydisc $`\prod B(c_i, r_i)`, with coefficients in a
+complex Banach space, is $`\bar\partial`-exact on the whole polydisc: some $`(0,q)`-form $`u`,
+smooth there, satisfies $`\bar\partial u = f` there. -/
 theorem exists_contDiffOn_delBarCoeff_eq_of_polydisc {q : ℕ} {c : ι → ℂ} {r : ι → ℝ}
     {f : Finset ι → (ι → ℂ) → F}
     (hf : ∀ I, #I = q + 1 → ContDiffOn ℝ ∞ (f I) (univ.pi fun i ↦ ball (c i) (r i)))

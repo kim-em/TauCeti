@@ -17,27 +17,31 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Topology.Algebra.Order.Field
 import TauCeti.Analysis.Convex.Function.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Limits and continuous extensions of convex functions
 
-A pointwise limit, on a set `s`, of functions that are eventually convex on `s` is convex on `s`.
-This is the closedness of the set of convex functions (`isClosed_setOfPred_convexOn`) applied to
-functions that are only known to converge on `s`. In particular, a pointwise summable series of
-convex functions is convex (`TauCeti.convexOn_tsum`).
+A pointwise limit, on a set $`s`, of functions that are eventually convex on $`s` is convex on $`s`.
+This is the closedness of the set of convex functions ({name}`isClosed_setOfPred_convexOn`) applied
+to functions that are only known to converge on $`s`. In particular, a pointwise summable series of
+convex functions is convex ({forward}`TauCeti.convexOn_tsum`).
 
 The contact set of an affine function with a continuous function, restricted to a compact
-subset of their domain, is compact (`IsCompact.inter_affineContact`).
+subset of their domain, is compact ({forward}`IsCompact.inter_affineContact`).
 
-A function convex on `s` and continuous on `closure s` remains convex on that closure
-(`ConvexOn.closure_of_continuousOn`).
+A function convex on $`s` and continuous on $`\operatorname{closure}(s)` remains convex on that
+closure ({forward}`ConvexOn.closure_of_continuousOn`).
 
-A convex function on `(0, ∞)` bounded above by `L` stays convex when extended by the value `L` at
-`0` (`ConvexOn.apply_mul_le_of_forall_le`), as the limit of convex combinations approaching `0`.
+A convex function on $`(0, \infty)` bounded above by $`L` stays convex when extended by the value
+$`L` at $`0` ({forward}`ConvexOn.apply_mul_le_of_forall_le`), as the limit of convex combinations
+approaching $`0`.
 
-On a set with compact closure, a convex function `v` continuous on the closure can be rescaled and
-shifted to `(1 + ε) v + b` so that it passes from above to below an arbitrary function `u`
-(`TauCeti.exists_convexOn_lt_frontier_of_lt`).
+On a set with compact closure, a convex function $`v` continuous on the closure can be rescaled and
+shifted to $`(1 + \varepsilon) v + b` so that it passes from above to below an arbitrary function
+$`u` ({forward}`TauCeti.exists_convexOn_lt_frontier_of_lt`).
 -/
 
 public section
@@ -66,8 +70,9 @@ variable {𝕜 α β ι : Type*} [Semiring 𝕜] [PartialOrder 𝕜] [PartialOrd
   [TopologicalSpace β] [OrderClosedTopology β] [AddCommMonoid α] [AddCommMonoid β]
   [SMul 𝕜 α] [SMul 𝕜 β] [ContinuousConstSMul 𝕜 β] [ContinuousAdd β]
 
-/-- **A pointwise limit of convex functions is convex.** If the functions `F i` are eventually
-convex on `s` and converge to `f` at every point of `s`, then `f` is convex on `s`. -/
+/-- *A pointwise limit of convex functions is convex.* If the functions $`F(i)` are eventually
+convex on {lean}`s` and converge to {lean}`f` at every point of {lean}`s`, then {lean}`f` is convex
+on {lean}`s`. -/
 theorem convexOn_of_tendsto {l : Filter ι} [l.NeBot] {F : ι → α → β} {f : α → β} {s : Set α}
     (hF : ∀ᶠ i in l, ConvexOn 𝕜 s (F i))
     (hf : ∀ x ∈ s, Tendsto (fun i => F i x) l (𝓝 (f x))) : ConvexOn 𝕜 s f := by
@@ -86,9 +91,9 @@ variable {𝕜 E β ι : Type*} [Semiring 𝕜] [PartialOrder 𝕜] [AddCommMono
   [AddCommMonoid β] [PartialOrder β] [IsOrderedAddMonoid β] [Module 𝕜 β] [TopologicalSpace β]
   [OrderClosedTopology β] [ContinuousConstSMul 𝕜 β] [ContinuousAdd β]
 
-/-- **A pointwise summable series of convex functions is convex.** If the functions `F i` are
-convex on a convex set `s` and the series `∑' i, F i x` is summable at every point of `s`, then its
-sum is convex on `s`. -/
+/-- *A pointwise summable series of convex functions is convex.* If the functions $`F(i)` are convex
+on a convex set {lean}`s` and the series $`\sum_i F(i)(x)` is summable at every point of {lean}`s`,
+then its sum is convex on {lean}`s`. -/
 theorem convexOn_tsum {F : ι → E → β} {s : Set E} (hs : Convex 𝕜 s)
     (hF : ∀ i, ConvexOn 𝕜 s (F i)) (hsum : ∀ x ∈ s, Summable fun i => F i x) :
     ConvexOn 𝕜 s fun x => ∑' i, F i x :=
@@ -102,10 +107,11 @@ section FrontierShift
 variable {E : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E] {Ω : Set E}
   {u v : E → ℝ}
 
-/-- If `v ≤ u` on the frontier of a set `Ω` with compact closure and `u x₀ < v x₀` at some
-`x₀ ∈ Ω`, with `v` convex on `Ω` and continuous on its closure (nothing is assumed of `u`), then
-for a small `ε > 0` and a constant `b` the function `(1 + ε) v + b` is convex on `Ω` and continuous
-on its closure, lies below `u` on the frontier, and lies above `u` at `x₀`. -/
+/-- If $`v \le u` on the frontier of a set {lean}`Ω` with compact closure and {lean}`u x₀ < v x₀` at
+some $`x_0 \in \Omega`, with {lean}`v` convex on {lean}`Ω` and continuous on its closure (nothing is
+assumed of {lean}`u`), then for a small $`\varepsilon > 0` and a constant $`b` the function
+$`(1 + \varepsilon) v + b` is convex on {lean}`Ω` and continuous on its closure, lies below
+{lean}`u` on the frontier, and lies above {lean}`u` at {lean}`x₀`. -/
 theorem exists_convexOn_lt_frontier_of_lt (hΩ : IsCompact (closure Ω))
     (hv : ConvexOn ℝ Ω v) (hvc : ContinuousOn v (closure Ω))
     (hfr : ∀ x ∈ frontier Ω, v x ≤ u x) {x₀ : E} (hx₀ : x₀ ∈ Ω)
@@ -142,10 +148,11 @@ end FrontierShift
 
 end TauCeti
 
-/-- A convex function `φ` on `(0, ∞)` bounded above by `L` satisfies `φ (b x) ≤ b φ x + (1 - b) L`
-for `x > 0` and `0 < b ≤ 1`: extending `φ` by the value `L` at `0` keeps it convex on `[0, ∞)`.
-For `φ(s) = sⁿ U(s⁻ⁿ)` nonincreasing, the best such bound is the recession constant of `U`, since
-`U(r) / r = φ(r^{-1/n})`. -/
+/-- A convex function {lean}`φ` on $`(0, \infty)` bounded above by {lean}`L` satisfies
+{lean}`φ (b * x) ≤ b * φ x + (1 - b) * L` for $`x > 0` and $`0 < b \le 1`: extending {lean}`φ` by
+the value {lean}`L` at $`0` keeps it convex on $`[0, \infty)`. For $`\varphi(s) = s^n U(s^{-n})`
+nonincreasing, the best such bound is the recession constant of $`U`, since
+$`U(r) / r = \varphi(r^{-1/n})`. -/
 theorem ConvexOn.apply_mul_le_of_forall_le {φ : ℝ → ℝ} (hφ : ConvexOn ℝ (Ioi 0) φ)
     {L : ℝ} (hL : ∀ s ∈ Ioi (0 : ℝ), φ s ≤ L) {x b : ℝ} (hx : 0 < x) (hb₀ : 0 < b)
     (hb₁ : b ≤ 1) : φ (b * x) ≤ b * φ x + (1 - b) * L := by

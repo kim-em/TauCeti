@@ -8,52 +8,64 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import TauCeti.Analysis.Green.HalfPlane
 import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Green's formula on the half-plane for `∂_s + J ∂_t + S` with variable coefficients
+# Green's formula on the half-plane for $`\partial_s + J \partial_t + S` with variable coefficients
 
-Let `V` be a real inner product space, write `z = s + i t`, and let `J, S : ℂ → (V →L[ℝ] V)` be
-coefficient fields, with `J` of class `C¹` and `S` continuous. For the real Cauchy–Riemann
-operator `D ξ = ∂_s ξ + J ∂_t ξ + S ξ`, integrating by parts over the half-plane `{0 < t}`
-against a compactly supported `C¹` map `φ : ℂ → V`, which need not vanish on `ℝ`, gives
+Let $`V` be a real inner product space, write $`z = s + i t`, and let $`J, S`, maps from
+$`\mathbb{C}` to the continuous $`\mathbb{R}`-linear maps from $`V` to $`V`, be coefficient fields,
+with $`J` of class $`C^1` and $`S` continuous. For the real Cauchy–Riemann operator
+$`D \xi = \partial_s \xi + J \partial_t \xi + S \xi`, integrating by parts over the half-plane
+$`\{0 < t\}` against a compactly supported $`C^1` map $`\varphi : \mathbb{C} \to V`, which need not
+vanish on $`\mathbb{R}`, gives
 
-`∫ ⟪∂_s φ + Jᵀ ∂_t φ - Sᵀ φ, ξ⟫ = -∫ ⟪φ, D ξ + (∂_t J) ξ⟫ - ∫_ℝ ⟪φ(s), J(s) ξ(s)⟫ ds`,
+$`\int \langle \partial_s \varphi + J^{T} \partial_t \varphi - S^{T} \varphi, \xi \rangle = -\int \langle \varphi, D \xi + (\partial_t J) \xi \rangle - \int_{\mathbb{R}} \langle \varphi(s), J(s) \xi(s) \rangle \, ds`,
 
-where `ᵀ` is the Hilbert adjoint `ContinuousLinearMap.adjoint`. The term `(∂_t J) ξ` comes from
-moving `∂_t` across the coefficient `J`, and the boundary term from the `t`-integration. This is
-McDuff–Salamon's weak equation (B.4.3), with the zeroth-order term added, for a classical
-solution `D ξ = η`.
+where $`{}^{T}` is the Hilbert adjoint {name}`ContinuousLinearMap.adjoint`. The term
+$`(\partial_t J) \xi` comes from moving $`\partial_t` across the coefficient $`J`, and the boundary
+term from the $`t`-integration. This is McDuff–Salamon's weak equation (B.4.3), with the
+zeroth-order term added, for a classical solution $`D \xi = \eta`.
 
-The boundary integrand `⟪φ(s), J(s) ξ(s)⟫` vanishes when `φ(s)` and `ξ(s)` lie in a set `F`
-that is orthogonal to `J(s) F`, that is, `⟪v, J(s) w⟫ = 0` for all `v, w ∈ F`. For `J(s) = i` and
-`F = ℝⁿ ⊆ ℂⁿ` this is the boundary condition `φ(s), ξ(s) ∈ ℝⁿ`, the local model of a totally real
-boundary condition after trivialization (McDuff–Salamon, Appendix B.4). In that case the left side
-is the weak formulation tested against test functions that are real on `ℝ` but need not vanish
-there, so a classical solution with real boundary values is a weak solution in the sense of
-(B.4.3). For `V = ℂ` the orthogonality of `F = ℝ` and `i F` is `Real.inner_ofReal_I_mul_ofReal`.
+The boundary integrand $`\langle \varphi(s), J(s) \xi(s) \rangle` vanishes when $`\varphi(s)` and
+$`\xi(s)` lie in a set $`F` that is orthogonal to $`J(s) F`, that is,
+$`\langle v, J(s) w \rangle = 0` for all $`v, w \in F`. For $`J(s) = i` and
+$`F = \mathbb{R}^n \subseteq \mathbb{C}^n` this is the boundary condition
+$`\varphi(s), \xi(s) \in \mathbb{R}^n`, the local model of a totally real boundary condition after
+trivialization (McDuff–Salamon, Appendix B.4). In that case the left side is the weak formulation
+tested against test functions that are real on $`\mathbb{R}` but need not vanish there, so a
+classical solution with real boundary values is a weak solution in the sense of (B.4.3). For
+$`V = \mathbb{C}` the orthogonality of $`F = \mathbb{R}` and $`i F` is
+{name (scope := "TauCeti.Analysis.Complex.Inner")}`Real.inner_ofReal_I_mul_ofReal`.
 
-The constant-coefficient formula `TauCeti.setIntegral_im_pos_re_inner_cauchyRiemann`, with its
-analysis of the dual boundary condition, covers `J = i`, `S = 0` on a complex inner product
-space. It places the compact support on the other factor, the map `ξ` to which `∂_s + i ∂_t` is
-applied, and needs no completeness since no Hilbert adjoint appears.
+The constant-coefficient formula
+{name (scope := "TauCeti.Analysis.Complex.Wirtinger.HalfPlaneAdjoint.Basic")}`TauCeti.setIntegral_im_pos_re_inner_cauchyRiemann`,
+with its analysis of the dual boundary condition, covers $`J = i`, $`S = 0` on a complex inner
+product space. It places the compact support on the other factor, the map $`\xi` to which
+$`\partial_s + i \partial_t` is applied, and needs no completeness since no Hilbert adjoint appears.
 
 ## Main results
 
-* `TauCeti.setIntegral_im_pos_inner_cauchyRiemann_adjoint`: the formula above on the half-plane,
-  for `ξ`, `J` only `C¹` and `S` only continuous on an open set containing the support of `φ`.
-* `TauCeti.setIntegral_halfDisc_inner_cauchyRiemann_adjoint`: the same formula on the half-disc
-  `D⁺_r = {|z| < r, 0 < t}` for `φ` supported in the open disc of radius `r`, with boundary term
-  over `(-r, r)`.
-* `TauCeti.setIntegral_im_pos_inner_cauchyRiemann_adjoint_of_inner_eq_zero` and
-  `TauCeti.setIntegral_halfDisc_inner_cauchyRiemann_adjoint_of_inner_eq_zero`: if the boundary
-  integrand `⟪φ(s), J(s) ξ(s)⟫` vanishes, the weak equation (B.4.3) holds.
-* `TauCeti.setIntegral_im_pos_inner_cauchyRiemann_adjoint_of_mem` and
-  `TauCeti.setIntegral_halfDisc_inner_cauchyRiemann_adjoint_of_mem`: the same when `φ` and `ξ`
-  take values on `ℝ` in a set `F` with `⟪F, J(s) F⟫ = 0`.
+* {forward}`TauCeti.setIntegral_im_pos_inner_cauchyRiemann_adjoint`: the formula above on the
+  half-plane, for $`\xi`, $`J` only $`C^1` and $`S` only continuous on an open set containing the
+  support of $`\varphi`.
+* {forward}`TauCeti.setIntegral_halfDisc_inner_cauchyRiemann_adjoint`: the same formula on the
+  half-disc $`D^+_r = \{|z| < r, 0 < t\}` for $`\varphi` supported in the open disc of radius $`r`,
+  with boundary term over $`(-r, r)`.
+* {forward}`TauCeti.setIntegral_im_pos_inner_cauchyRiemann_adjoint_of_inner_eq_zero` and
+  {forward}`TauCeti.setIntegral_halfDisc_inner_cauchyRiemann_adjoint_of_inner_eq_zero`: if the
+  boundary integrand $`\langle \varphi(s), J(s) \xi(s) \rangle` vanishes, the weak equation (B.4.3)
+  holds.
+* {forward}`TauCeti.setIntegral_im_pos_inner_cauchyRiemann_adjoint_of_mem` and
+  {forward}`TauCeti.setIntegral_halfDisc_inner_cauchyRiemann_adjoint_of_mem`: the same when
+  $`\varphi` and $`\xi` take values on $`\mathbb{R}` in a set $`F` with
+  $`\langle F, J(s) F \rangle = 0`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, second edition,
   Appendix B.4, equation (B.4.3).
 -/
 
@@ -67,12 +79,11 @@ namespace TauCeti
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [CompleteSpace V]
   {φ ξ : ℂ → V} {J S : ℂ → V →L[ℝ] V} {U : Set ℂ}
 
-/-- **Green's formula for `∂_s + J ∂_t + S` on the half-plane.** For a compactly supported `C¹`
-map `φ`, and `ξ`, `J` of class `C¹` and `S` continuous on an open set containing the support of
-`φ`,
+/-- *Green's formula for $`\partial_s + J \partial_t + S` on the half-plane.* For a compactly
+supported $`C^1` map {lean}`φ`, and {lean}`ξ`, {lean}`J` of class $`C^1` and {lean}`S` continuous on
+an open set containing the support of {lean}`φ`,
 
-`∫_{0 < t} ⟪∂_s φ + Jᵀ ∂_t φ - Sᵀ φ, ξ⟫ =
-  -∫_{0 < t} ⟪φ, ∂_s ξ + J ∂_t ξ + S ξ + (∂_t J) ξ⟫ - ∫_ℝ ⟪φ(s), J(s) ξ(s)⟫ ds`.
+$`\int_{0 < t} \langle \partial_s \varphi + J^{T} \partial_t \varphi - S^{T} \varphi, \xi \rangle = -\int_{0 < t} \langle \varphi, \partial_s \xi + J \partial_t \xi + S \xi + (\partial_t J) \xi \rangle - \int_{\mathbb{R}} \langle \varphi(s), J(s) \xi(s) \rangle \, ds`.
 
 This is McDuff–Salamon (B.4.3) for a classical solution, before imposing a boundary
 condition. -/
@@ -149,10 +160,10 @@ theorem setIntegral_im_pos_inner_cauchyRiemann_adjoint (hφ : ContDiff ℝ 1 φ)
   simp only [g, innerSL_apply_apply, real_inner_comm (φ _)]
   ring
 
-/-- **Green's formula for `∂_s + J ∂_t + S` on the half-disc.** For `φ` supported in the open
-disc of radius `r`, and `ξ`, `J` of class `C¹` and `S` continuous there, the formula of
-`setIntegral_im_pos_inner_cauchyRiemann_adjoint` holds on the half-disc
-`D⁺_r = {|z| < r, 0 < t}`, with boundary term over `(-r, r)`. -/
+/-- *Green's formula for $`\partial_s + J \partial_t + S` on the half-disc.* For {lean}`φ` supported
+in the open disc of radius {lean}`r`, and {lean}`ξ`, {lean}`J` of class $`C^1` and {lean}`S`
+continuous there, the formula of {name}`setIntegral_im_pos_inner_cauchyRiemann_adjoint` holds on the
+half-disc $`D^+_r = \{|z| < r, 0 < t\}`, with boundary term over $`(-r, r)`. -/
 theorem setIntegral_halfDisc_inner_cauchyRiemann_adjoint {r : ℝ} (hφ : ContDiff ℝ 1 φ)
     (hξ : ContDiffOn ℝ 1 ξ (ball 0 r))
     (hJ : ContDiffOn ℝ 1 J (ball 0 r)) (hS : ContinuousOn S (ball 0 r))
@@ -172,10 +183,11 @@ theorem setIntegral_halfDisc_inner_cauchyRiemann_adjoint {r : ℝ} (hφ : ContDi
       simp [image_eq_zero_of_notMem_tsupport (hout hs)]]
   exact setIntegral_im_pos_inner_cauchyRiemann_adjoint hφ hφc isOpen_ball hξ hJ hS hφr
 
-/-- **The weak equation (B.4.3) on the half-plane.** If the boundary integrand
-`⟪φ(s), J(s) ξ(s)⟫` vanishes at every real `s` in `U`, the boundary term of
-`setIntegral_im_pos_inner_cauchyRiemann_adjoint` vanishes:
-`∫_{0 < t} ⟪∂_s φ + Jᵀ ∂_t φ - Sᵀ φ, ξ⟫ = -∫_{0 < t} ⟪φ, D ξ + (∂_t J) ξ⟫`. -/
+/-- *The weak equation (B.4.3) on the half-plane.* If the boundary integrand
+$`\langle \varphi(s), J(s) \xi(s) \rangle` vanishes at every real $`s` in {lean}`U`, the boundary
+term of {name}`setIntegral_im_pos_inner_cauchyRiemann_adjoint` vanishes:
+$`\int_{0 < t} \langle \partial_s \varphi + J^{T} \partial_t \varphi - S^{T} \varphi, \xi \rangle = -\int_{0 < t} \langle \varphi, D \xi + (\partial_t J) \xi \rangle`.
+-/
 theorem setIntegral_im_pos_inner_cauchyRiemann_adjoint_of_inner_eq_zero (hφ : ContDiff ℝ 1 φ)
     (hφc : HasCompactSupport φ) (hU : IsOpen U) (hξ : ContDiffOn ℝ 1 ξ U)
     (hJ : ContDiffOn ℝ 1 J U) (hS : ContinuousOn S U) (hφU : tsupport φ ⊆ U)
@@ -191,9 +203,9 @@ theorem setIntegral_im_pos_inner_cauchyRiemann_adjoint_of_inner_eq_zero (hφ : C
   rw [setIntegral_im_pos_inner_cauchyRiemann_adjoint hφ hφc hU hξ hJ hS hφU]
   simp [h']
 
-/-- **The weak equation (B.4.3) on the half-disc.** If the boundary integrand
-`⟪φ(s), J(s) ξ(s)⟫` vanishes on `(-r, r)`, the boundary term of
-`setIntegral_halfDisc_inner_cauchyRiemann_adjoint` vanishes. -/
+/-- *The weak equation (B.4.3) on the half-disc.* If the boundary integrand
+$`\langle \varphi(s), J(s) \xi(s) \rangle` vanishes on $`(-r, r)`, the boundary term of
+{name}`setIntegral_halfDisc_inner_cauchyRiemann_adjoint` vanishes. -/
 theorem setIntegral_halfDisc_inner_cauchyRiemann_adjoint_of_inner_eq_zero {r : ℝ}
     (hφ : ContDiff ℝ 1 φ) (hξ : ContDiffOn ℝ 1 ξ (ball 0 r))
     (hJ : ContDiffOn ℝ 1 J (ball 0 r)) (hS : ContinuousOn S (ball 0 r))
@@ -205,9 +217,11 @@ theorem setIntegral_halfDisc_inner_cauchyRiemann_adjoint_of_inner_eq_zero {r : �
   rw [setIntegral_halfDisc_inner_cauchyRiemann_adjoint hφ hξ hJ hS hφr,
     setIntegral_eq_zero_of_forall_eq_zero h, sub_zero]
 
-/-- **The weak equation (B.4.3) on the half-plane, for a boundary set.** If on `ℝ ∩ U` the maps
-`φ` and `ξ` take values in a set `F` with `⟪F, J(s) F⟫ = 0`, for instance `F = ℝⁿ ⊆ ℂⁿ` and
-`J(s) = i`, the boundary term of `setIntegral_im_pos_inner_cauchyRiemann_adjoint` vanishes. -/
+/-- *The weak equation (B.4.3) on the half-plane, for a boundary set.* If on $`\mathbb{R} \cap U`
+the maps {lean}`φ` and {lean}`ξ` take values in a set {lean}`F` with
+$`\langle F, J(s) F \rangle = 0`, for instance $`F = \mathbb{R}^n \subseteq \mathbb{C}^n` and
+$`J(s) = i`, the boundary term of {name}`setIntegral_im_pos_inner_cauchyRiemann_adjoint` vanishes.
+-/
 theorem setIntegral_im_pos_inner_cauchyRiemann_adjoint_of_mem {F : Set V}
     (hφ : ContDiff ℝ 1 φ) (hφc : HasCompactSupport φ) (hU : IsOpen U) (hξ : ContDiffOn ℝ 1 ξ U)
     (hJ : ContDiffOn ℝ 1 J U) (hS : ContinuousOn S U) (hφU : tsupport φ ⊆ U)
@@ -220,9 +234,9 @@ theorem setIntegral_im_pos_inner_cauchyRiemann_adjoint_of_mem {F : Set V}
   setIntegral_im_pos_inner_cauchyRiemann_adjoint_of_inner_eq_zero hφ hφc hU hξ hJ hS hφU
     fun s hs ↦ hJF s hs _ (hφF s hs) _ (hξF s hs)
 
-/-- **The weak equation (B.4.3) on the half-disc, for a boundary set.** If on `(-r, r)` the maps
-`φ` and `ξ` take values in a set `F` with `⟪F, J(s) F⟫ = 0`, the boundary term of
-`setIntegral_halfDisc_inner_cauchyRiemann_adjoint` vanishes. -/
+/-- *The weak equation (B.4.3) on the half-disc, for a boundary set.* If on $`(-r, r)` the maps
+{lean}`φ` and {lean}`ξ` take values in a set {lean}`F` with $`\langle F, J(s) F \rangle = 0`, the
+boundary term of {name}`setIntegral_halfDisc_inner_cauchyRiemann_adjoint` vanishes. -/
 theorem setIntegral_halfDisc_inner_cauchyRiemann_adjoint_of_mem {F : Set V} {r : ℝ}
     (hφ : ContDiff ℝ 1 φ) (hξ : ContDiffOn ℝ 1 ξ (ball 0 r))
     (hJ : ContDiffOn ℝ 1 J (ball 0 r)) (hS : ContinuousOn S (ball 0 r))

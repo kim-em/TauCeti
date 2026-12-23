@@ -19,99 +19,110 @@ import TauCeti.MeasureTheory.Integral.Lebesgue.UniformConvergence
 import TauCeti.MeasureTheory.Function.LpSeminorm.ContinuousOn
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import TauCeti.MeasureTheory.Integral.Bochner.Convergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactness of coefficients solving the equation of elementary symmetric functions, and limits
 
-Let `D = \bar∂ + ν W + μ \bar W` be a real Cauchy–Riemann operator on a complex line over a domain
-`U ⊆ ℂ`, with `(0,1)`-forms `ν` and `μ`. If `m` points `R(z)` of the fibre over `z` move by
-solutions of `D`, their elementary symmetric functions `b_j(z) = e_j(R(z))` satisfy
+Let $`D = \bar\partial + \nu W + \mu \bar W` be a real Cauchy–Riemann operator on a complex line
+over a domain $`U \subseteq \mathbb{C}`, with $`(0,1)`-forms $`\nu` and $`\mu`. If $`m` points
+$`R(z)` of the fibre over $`z` move by solutions of $`D`, their elementary symmetric functions
+$`b_j(z) = e_j(R(z))` satisfy
 
-`\bar∂ b_j + j ν b_j + μ ∑_{V ∈ R} \bar V e_{j-1}(R ∖ V) = 0`,  `1 ≤ j ≤ m`.
+$`\bar\partial b_j + j \nu b_j + \mu \sum_{V \in R} \bar V e_{j-1}(R \setminus V) = 0`,
+$`1 \le j \le m`.
 
-In Taubes's analysis of Seiberg–Witten solutions concentrating along a pseudoholomorphic curve,
-the `b_j` are the Newton coefficients of the normal moments of the curvature current, and they
-satisfy this equation only up to remainders `r_j`
-(`TauCeti.conjWirtingerDeriv_add_esymm_erase_eq_of_newton` gives the equation with its explicit
-remainder). Bounds on the `r_j` in `L^{p_m}`, `p_m = 2 + 2 / m`, come from Taubes's estimates for
-the Seiberg–Witten equations; here they are a hypothesis. The roots `R(z)` of the polynomial
-`Wᵐ - b₁ Wᵐ⁻¹ + ⋯ + (-1)ᵐ bₘ` stay in a fixed disc, by the bounds of
-`TauCeti.norm_le_of_mem_roots_newtonPolynomial_integral_pow_sub`.
+In Taubes's analysis of Seiberg–Witten solutions concentrating along a pseudoholomorphic curve, the
+$`b_j` are the Newton coefficients of the normal moments of the curvature current, and they satisfy
+this equation only up to remainders $`r_j`
+({name}`TauCeti.conjWirtingerDeriv_add_esymm_erase_eq_of_newton` gives the equation with its
+explicit remainder). Bounds on the $`r_j` in $`L^{p_m}`, $`p_m = 2 + 2 / m`, come from Taubes's
+estimates for the Seiberg–Witten equations; here they are a hypothesis. The roots $`R(z)` of the
+polynomial $`W^m - b_1 W^{m-1} + \cdots + (-1)^m b_m` stay in a fixed disc, by the bounds of
+{name (scope := "TauCeti.MeasureTheory.Measure.NewtonMoments")}`TauCeti.norm_le_of_mem_roots_newtonPolynomial_integral_pow_sub`.
 
 This file proves that such coefficient families are precompact. For a sequence of families with
-roots in a fixed disc, bounded `ν` and `μ`, and remainders bounded in `Lᵖ` on each compact subset
-of `U` for some `p > 2`, a subsequence of every coefficient `b_j` converges locally uniformly on
-`U`, and the limits are Hölder continuous with exponent `1 - 2 / p` on compact subsets of `U`
-(`TauCeti.exists_strictMono_tendstoLocallyUniformlyOn_of_esymm`). For `p = p_m` the exponent is
-`1 / (m + 1)` (`TauCeti.exists_strictMono_tendstoLocallyUniformlyOn_of_esymm_of_eq`), the Morrey
-exponent of `W^{1, p_m}` in the plane.
+roots in a fixed disc, bounded $`\nu` and $`\mu`, and remainders bounded in $`L^p` on each compact
+subset of $`U` for some $`p > 2`, a subsequence of every coefficient $`b_j` converges locally
+uniformly on $`U`, and the limits are Hölder continuous with exponent $`1 - 2 / p` on compact
+subsets of $`U` ({forward}`TauCeti.exists_strictMono_tendstoLocallyUniformlyOn_of_esymm`). For
+$`p = p_m` the exponent is $`1 / (m + 1)`
+({forward}`TauCeti.exists_strictMono_tendstoLocallyUniformlyOn_of_esymm_of_eq`), the Morrey exponent
+of $`W^{1, p_m}` in the plane.
 
 The roots bound the coefficients and the zeroth-order terms of the equation
-(`Multiset.norm_esymm_le`), so `\bar∂ b_j` differs from the remainder by a uniformly bounded
-term. It is therefore bounded in `Lᵖ` on each compact subset of `U`
-(`TauCeti.eLpNorm_conjWirtingerDeriv_restrict_le_of_norm_sub_le`), and each coefficient sequence is
-precompact by `TauCeti.exists_subseq_tendstoLocallyUniformlyOn_of_eLpNorm_conjWirtingerDeriv_le`.
-A common subsequence for the finitely many coefficients is extracted one coefficient at a time
-(`TauCeti.extraction_forall_mem_finset`).
+({name}`Multiset.norm_esymm_le`), so $`\bar\partial b_j` differs from the remainder by a uniformly
+bounded term. It is therefore bounded in $`L^p` on each compact subset of $`U`
+({name}`TauCeti.eLpNorm_conjWirtingerDeriv_restrict_le_of_norm_sub_le`), and each coefficient
+sequence is precompact by
+{name}`TauCeti.exists_subseq_tendstoLocallyUniformlyOn_of_eLpNorm_conjWirtingerDeriv_le`. A common
+subsequence for the finitely many coefficients is extracted one coefficient at a time
+({name}`TauCeti.extraction_forall_mem_finset`).
 
-**The limiting equation.** If the remainders `r_j` moreover tend to zero in `L¹` on compact
-subsets of `U`, and `ν`, `μ` converge locally uniformly to continuous limits `ν₀`, `μ₀`, then the
-limits `c_j` of the coefficients solve the equation exactly, in the distributional sense:
+*The limiting equation.* If the remainders $`r_j` moreover tend to zero in $`L^1` on compact subsets
+of $`U`, and $`\nu`, $`\mu` converge locally uniformly to continuous limits $`\nu_0`, $`\mu_0`, then
+the limits $`c_j` of the coefficients solve the equation exactly, in the distributional sense:
 
-`\bar∂ c_j + j ν₀ c_j + μ₀ ∑_{V ∈ R₀} \bar V e_{j-1}(R₀ ∖ V) = 0`,
+$`\bar\partial c_j + j \nu_0 c_j + \mu_0 \sum_{V \in R_0} \bar V e_{j-1}(R_0 \setminus V) = 0`,
 
-where `R₀(z)` is the multiset of the `m` roots of `Wᵐ - c₁ Wᵐ⁻¹ + ⋯ + (-1)ᵐ cₘ`
-(`TauCeti.exists_hasWeakConjWirtingerDerivOn_of_tendstoLocallyUniformlyOn_esymm`). This is the
-equation of the elementary symmetric functions of `m` solutions of `D`, which the root branches of
-`TauCeti.Analysis.Complex.Wirtinger.Root.Branch` and their normalization across collisions take
-as input, there for `C¹` coefficients solving it classically; when the limit forms `ν₀` and `μ₀`
-are Hölder of exponent `(1 - 2 / p) / m` on compact sets, that the limits have this regularity is
-`TauCeti.exists_strictMono_contDiffOn_of_esymm`, in
-`TauCeti.Analysis.Complex.Wirtinger.Regularity.CoefficientEquation`. The zeroth-order term
-`∑_{V ∈ R} \bar V e_{j-1}(R ∖ V)` is a continuous function of the unordered tuple `R ∈ Sym ℂ m`
-(`TauCeti.continuous_sum_map_conj_mul_esymm_erase`). Every such function is a continuous function
-of the coefficients, since the roots depend continuously on them (`Sym.continuous_ofEsymm`), and so
-it converges locally uniformly with them (`Sym.tendstoLocallyUniformlyOn_comp_of_esymm`).
-The classical derivatives `\bar∂ b_j` then converge in `L¹` on compact sets to the zeroth-order
-term of the limit, and the weak equation passes to the limit
-(`TauCeti.hasWeakConjWirtingerDerivOn_of_tendsto_setLIntegral_enorm_sub`). Together with the
-compactness above, a subsequence of the coefficients converges to Hölder continuous solutions of
-the limiting equation (`TauCeti.exists_strictMono_hasWeakConjWirtingerDerivOn_of_esymm`).
+where $`R_0(z)` is the multiset of the $`m` roots of $`W^m - c_1 W^{m-1} + \cdots + (-1)^m c_m`
+({forward}`TauCeti.exists_hasWeakConjWirtingerDerivOn_of_tendstoLocallyUniformlyOn_esymm`). This is
+the equation of the elementary symmetric functions of $`m` solutions of $`D`, which the root
+branches of {module -checked}`TauCeti.Analysis.Complex.Wirtinger.Root.Branch` and their
+normalization across collisions take as input, there for $`C^1` coefficients solving it classically;
+when the limit forms $`\nu_0` and $`\mu_0` are Hölder of exponent $`(1 - 2 / p) / m` on compact
+sets, that the limits have this regularity is
+{name (scope := "TauCeti.Analysis.Complex.Wirtinger.Regularity.CoefficientEquation")}`TauCeti.exists_strictMono_contDiffOn_of_esymm`,
+in {module -checked}`TauCeti.Analysis.Complex.Wirtinger.Regularity.CoefficientEquation`. The
+zeroth-order term $`\sum_{V \in R} \bar V e_{j-1}(R \setminus V)` is a continuous function of the
+unordered tuple $`R \in \operatorname{Sym} \mathbb{C} m`
+({forward}`TauCeti.continuous_sum_map_conj_mul_esymm_erase`). Every such function is a continuous
+function of the coefficients, since the roots depend continuously on them
+({name}`Sym.continuous_ofEsymm`), and so it converges locally uniformly with them
+({name}`Sym.tendstoLocallyUniformlyOn_comp_of_esymm`). The classical derivatives $`\bar\partial b_j`
+then converge in $`L^1` on compact sets to the zeroth-order term of the limit, and the weak equation
+passes to the limit ({name}`TauCeti.hasWeakConjWirtingerDerivOn_of_tendsto_setLIntegral_enorm_sub`).
+Together with the compactness above, a subsequence of the coefficients converges to Hölder
+continuous solutions of the limiting equation
+({forward}`TauCeti.exists_strictMono_hasWeakConjWirtingerDerivOn_of_esymm`).
 
-**Change of frame.** The `Lᵖ(K)` norms of the remainders in two frames of the normal line are
-comparable. Under a change of frame `W ↦ g W` with `c ≤ |g| ≤ G` on a measurable set `K`, the
-remainders in the two frames, related by the factor `gʲ`
-(`TauCeti.conjWirtingerDeriv_pow_mul_add_add_esymm_erase_eq_pow_smul`), have `Lᵖ(K)` norms within
-the factors `Gʲ` and `c⁻ʲ` of each other
-(`TauCeti.eLpNorm_conjWirtingerDeriv_pow_mul_add_add_esymm_erase_le`,
-`TauCeti.eLpNorm_conjWirtingerDeriv_add_add_esymm_erase_le`). For a frame continuous and
+*Change of frame.* The $`L^p(K)` norms of the remainders in two frames of the normal line are
+comparable. Under a change of frame $`W \mapsto g W` with $`c \le |g| \le G` on a measurable set
+$`K`, the remainders in the two frames, related by the factor $`g^j`
+({name}`TauCeti.conjWirtingerDeriv_pow_mul_add_add_esymm_erase_eq_pow_smul`), have $`L^p(K)` norms
+within the factors $`G^j` and $`c^{-j}` of each other
+({forward}`TauCeti.eLpNorm_conjWirtingerDeriv_pow_mul_add_add_esymm_erase_le`,
+{forward}`TauCeti.eLpNorm_conjWirtingerDeriv_add_add_esymm_erase_le`). For a frame continuous and
 nonvanishing on a neighbourhood of a compact set such bounds hold on it.
 
 ## Main results
 
-* `TauCeti.exists_strictMono_tendstoLocallyUniformlyOn_of_esymm`: locally uniform convergence of
-  a subsequence of the coefficients, with Hölder continuous limits of exponent `1 - 2 / p`.
-* `TauCeti.exists_strictMono_tendstoLocallyUniformlyOn_of_esymm_of_eq`: the same for
-  `p = 2 + 2 / m`, with Hölder exponent `1 / (m + 1)`.
-* `TauCeti.norm_sum_map_conj_mul_esymm_erase_le`: the zeroth-order term of the equation is
+* {forward}`TauCeti.exists_strictMono_tendstoLocallyUniformlyOn_of_esymm`: locally uniform
+  convergence of a subsequence of the coefficients, with Hölder continuous limits of exponent
+  $`1 - 2 / p`.
+* {forward}`TauCeti.exists_strictMono_tendstoLocallyUniformlyOn_of_esymm_of_eq`: the same for
+  $`p = 2 + 2 / m`, with Hölder exponent $`1 / (m + 1)`.
+* {forward}`TauCeti.norm_sum_map_conj_mul_esymm_erase_le`: the zeroth-order term of the equation is
   bounded by the roots.
-* `TauCeti.continuous_sum_map_conj_mul_esymm_erase`: the zeroth-order term of the equation is
-  continuous on `Sym ℂ m`.
-* `TauCeti.continuousOn_sum_map_conj_mul_esymm_erase`,
-  `TauCeti.tendstoLocallyUniformlyOn_sum_map_conj_mul_esymm_erase`: it is continuous in, and
-  converges locally uniformly with, the elementary symmetric functions
-  (`Sym.continuousOn_comp_of_esymm`, `Sym.tendstoLocallyUniformlyOn_comp_of_esymm`).
-* `TauCeti.exists_hasWeakConjWirtingerDerivOn_of_tendstoLocallyUniformlyOn_esymm`: locally
+* {forward}`TauCeti.continuous_sum_map_conj_mul_esymm_erase`: the zeroth-order term of the equation
+  is continuous on $`\operatorname{Sym} \mathbb{C} m`.
+* {forward}`TauCeti.continuousOn_sum_map_conj_mul_esymm_erase`,
+  {forward}`TauCeti.tendstoLocallyUniformlyOn_sum_map_conj_mul_esymm_erase`: it is continuous in,
+  and converges locally uniformly with, the elementary symmetric functions
+  ({name}`Sym.continuousOn_comp_of_esymm`, {name}`Sym.tendstoLocallyUniformlyOn_comp_of_esymm`).
+* {forward}`TauCeti.exists_hasWeakConjWirtingerDerivOn_of_tendstoLocallyUniformlyOn_esymm`: locally
   uniform limits of the coefficients solve the limiting equation weakly.
-* `TauCeti.exists_strictMono_hasWeakConjWirtingerDerivOn_of_esymm`: a subsequence converges to
-  Hölder continuous weak solutions of the limiting equation.
-* `TauCeti.eLpNorm_conjWirtingerDeriv_pow_mul_add_add_esymm_erase_le`,
-  `TauCeti.eLpNorm_conjWirtingerDeriv_add_add_esymm_erase_le`: the `Lᵖ` norms of the remainders
-  in two frames are comparable.
+* {forward}`TauCeti.exists_strictMono_hasWeakConjWirtingerDerivOn_of_esymm`: a subsequence converges
+  to Hölder continuous weak solutions of the limiting equation.
+* {forward}`TauCeti.eLpNorm_conjWirtingerDeriv_pow_mul_add_add_esymm_erase_le`,
+  {forward}`TauCeti.eLpNorm_conjWirtingerDeriv_add_add_esymm_erase_le`: the $`L^p` norms of the
+  remainders in two frames are comparable.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
 -/
 
@@ -122,8 +133,9 @@ open MeasureTheory Set Filter
 
 namespace TauCeti
 
-/-- **The zeroth-order term is bounded by the roots.** If a multiset `s` has at most `m` elements,
-all of norm at most `ρ`, then `‖∑_{w ∈ s} \bar w e_k(s ∖ w)‖ ≤ m ρ C(m, k) ρᵏ`. -/
+/-- *The zeroth-order term is bounded by the roots.* If a multiset {lean}`s` has at most {lean}`m`
+elements, all of norm at most {lean}`ρ`, then
+$`\left\|\sum_{w \in s} \bar w e_k(s \setminus w)\right\| \le m \rho C(m, k) \rho^k`. -/
 theorem norm_sum_map_conj_mul_esymm_erase_le {m k : ℕ} {ρ : ℝ} (hρ0 : 0 ≤ ρ) {s : Multiset ℂ}
     (hcard : Multiset.card s ≤ m) (hρ : ∀ w ∈ s, ‖w‖ ≤ ρ) :
     ‖(s.map fun w ↦ conj w * (s.erase w).esymm k).sum‖ ≤ m * ρ * (m.choose k * ρ ^ k) := by
@@ -140,11 +152,11 @@ theorem norm_sum_map_conj_mul_esymm_erase_le {m k : ℕ} {ρ : ℝ} (hρ0 : 0 �
   · rw [Multiset.card_map, nsmul_eq_mul, mul_assoc]
     gcongr
 
-/-- The zeroth-order terms of the equation of the elementary symmetric functions are bounded by
-the roots: if `R` has at most `m` elements, all of norm at most `ρ`, `b z = e_j(R)` with
-`1 ≤ j ≤ m`, and `‖ν‖, ‖μ‖ ≤ Λ`, then `\bar∂b` differs from
-`(\bar∂b + j ν b + μ ∑_{V ∈ R} \bar V e_{j-1}(R ∖ V))(1)` by at most
-`j C(m, j) ρʲ Λ + m ρ C(m, j - 1) ρ^(j-1) Λ`. -/
+/-- The zeroth-order terms of the equation of the elementary symmetric functions are bounded by the
+roots: if {lean}`R` has at most {lean}`m` elements, all of norm at most {lean}`ρ`, $`b z = e_j(R)`
+with $`1 \le j \le m`, and $`\|\nu\|, \|\mu\| \le \Lambda`, then $`\bar\partial b` differs from
+$`(\bar\partial b + j \nu b + \mu \sum_{V \in R} \bar V e_{j-1}(R \setminus V))(1)` by at most
+$`j C(m, j) \rho^j \Lambda + m \rho C(m, j - 1) \rho^{j-1} \Lambda`. -/
 private theorem norm_conjWirtingerDeriv_sub_le_of_esymm {m j : ℕ} {ρ Λ : ℝ≥0} {b : ℂ → ℂ}
     {R : Multiset ℂ} {z : ℂ} {ν μ : ℂ →L⋆[ℂ] ℂ} (hcard : Multiset.card R ≤ m)
     (hbR : b z = R.esymm j) (hρ : ∀ w ∈ R, ‖w‖ ≤ ρ) (hν : ‖ν‖ ≤ Λ) (hμ : ‖μ‖ ≤ Λ) :
@@ -168,17 +180,18 @@ private theorem norm_conjWirtingerDeriv_sub_le_of_esymm {m j : ℕ} {ρ Λ : ℝ
         · rw [norm_mul]
           gcongr
 
-/-- **Precompactness of coefficients solving the equation of elementary symmetric functions.**
-Let `2 < p < ∞` and let `U ⊆ ℂ` be open. For each `n` let `R n z` be a multiset of at most `m`
-complex numbers of norm at most `ρ`, for `z ∈ U`, let `b n j` be smooth on `U` and equal to the
-`j`-th elementary symmetric function of `R n z` there, for `1 ≤ j ≤ m`, and let `ν n`, `μ n` be
-`(0,1)`-forms of norm at most `Λ` on `U`. Suppose the remainders
+/-- *Precompactness of coefficients solving the equation of elementary symmetric functions.* Let
+$`2 < p < \infty` and let $`U \subseteq \mathbb{C}` be open. For each $`n` let $`R(n, z)` be a
+multiset of at most {lean}`m` complex numbers of norm at most {lean}`ρ`, for $`z \in U`, let
+$`b(n, j)` be smooth on {lean}`U` and equal to the $`j`-th elementary symmetric function of
+$`R(n, z)` there, for $`1 \le j \le m`, and let $`\nu n`, $`\mu n` be $`(0,1)`-forms of norm at most
+{lean}`Λ` on {lean}`U`. Suppose the remainders
 
-`r_j = \bar∂ b_j + j ν b_j + μ ∑_{V ∈ R} \bar V e_{j-1}(R ∖ V)`
+$`r_j = \bar\partial b_j + j \nu b_j + \mu \sum_{V \in R} \bar V e_{j-1}(R \setminus V)`
 
-are bounded in `Lᵖ` on each compact subset of `U`, uniformly in `n`. Then along a subsequence
-every `b n j`, `1 ≤ j ≤ m`, converges locally uniformly on `U`, to a limit that is Hölder
-continuous with exponent `1 - 2 / p` on each compact subset of `U`. -/
+are bounded in $`L^p` on each compact subset of {lean}`U`, uniformly in $`n`. Then along a
+subsequence every $`b(n, j)`, $`1 \le j \le m`, converges locally uniformly on {lean}`U`, to a limit
+that is Hölder continuous with exponent $`1 - 2 / p` on each compact subset of {lean}`U`. -/
 theorem exists_strictMono_tendstoLocallyUniformlyOn_of_esymm {m : ℕ} {p : ℝ≥0} (hp : 2 < p)
     {U : Set ℂ} (hU : IsOpen U) {ρ Λ : ℝ≥0} {b : ℕ → ℕ → ℂ → ℂ} {R : ℕ → ℂ → Multiset ℂ}
     {ν μ : ℕ → ℂ → ℂ →L⋆[ℂ] ℂ} (hb : ∀ n, ∀ j ∈ Finset.Icc 1 m, ContDiffOn ℝ ∞ (b n j) U)
@@ -226,10 +239,10 @@ theorem exists_strictMono_tendstoLocallyUniformlyOn_of_esymm {m : ℕ} {p : ℝ�
   choose! c hc using hc
   exact ⟨φ, hφ, c, hc⟩
 
-/-- **The Morrey exponent `1 / (m + 1)`.** For `p = 2 + 2 / m`, the exponent of
-`TauCeti.exists_strictMono_tendstoLocallyUniformlyOn_of_esymm`, the coefficients `b_j`,
-`1 ≤ j ≤ m`, have a subsequence converging locally uniformly on `U` to limits that are Hölder
-continuous with exponent `1 / (m + 1)` on each compact subset of `U`. -/
+/-- *The Morrey exponent $`1 / (m + 1)`.* For $`p = 2 + 2 / m`, the exponent of
+{name}`TauCeti.exists_strictMono_tendstoLocallyUniformlyOn_of_esymm`, the coefficients $`b_j`,
+$`1 \le j \le m`, have a subsequence converging locally uniformly on {lean}`U` to limits that are
+Hölder continuous with exponent $`1 / (m + 1)` on each compact subset of {lean}`U`. -/
 theorem exists_strictMono_tendstoLocallyUniformlyOn_of_esymm_of_eq {m : ℕ} {p : ℝ≥0}
     (hpm : p = 2 + 2 / m) {U : Set ℂ} (hU : IsOpen U) {ρ Λ : ℝ≥0}
     {b : ℕ → ℕ → ℂ → ℂ} {R : ℕ → ℂ → Multiset ℂ} {ν μ : ℕ → ℂ → ℂ →L⋆[ℂ] ℂ}
@@ -262,18 +275,20 @@ theorem exists_strictMono_tendstoLocallyUniformlyOn_of_esymm_of_eq {m : ℕ} {p 
 
 /-! ### The limiting equation -/
 
-/-- **The zeroth-order term of the equation is continuous in the roots.** For every `k`, the
-function `R ↦ ∑_{w ∈ R} \bar w e_k(R ∖ w)` on unordered `m`-tuples of complex numbers is continuous
-for the quotient topology of `Sym ℂ m`. Through the elementary symmetric chart
-`Sym.coeffHomeomorph`, it is therefore a continuous function of the coefficients `e_j(R)`. -/
+/-- *The zeroth-order term of the equation is continuous in the roots.* For every {lean}`k`, the
+function $`R \mapsto \sum_{w \in R} \bar w e_k(R \setminus w)` on unordered {lean}`m`-tuples of
+complex numbers is continuous for the quotient topology of {lean}`Sym ℂ m`. Through the elementary
+symmetric chart {name}`Sym.coeffHomeomorph`, it is therefore a continuous function of the
+coefficients $`e_j(R)`. -/
 theorem continuous_sum_map_conj_mul_esymm_erase (m k : ℕ) :
     Continuous fun s : Sym ℂ m ↦
       ((s : Multiset ℂ).map fun w ↦ conj w * ((s : Multiset ℂ).erase w).esymm k).sum :=
   Sym.continuous_sum_map_mul_esymm_erase Complex.continuous_conj k
 
-/-- **The zeroth-order term depends continuously on the coefficients.** If `R₀ z` has `m` elements
-for `z ∈ U` and its elementary symmetric functions `e_j(R₀ z)`, `1 ≤ j ≤ m`, are continuous on
-`U`, then so is `z ↦ ∑_{w ∈ R₀ z} \bar w e_k(R₀ z ∖ w)`. -/
+/-- *The zeroth-order term depends continuously on the coefficients.* If $`R_0 z` has {lean}`m`
+elements for $`z \in U` and its elementary symmetric functions $`e_j(R_0 z)`, $`1 \le j \le m`, are
+continuous on {lean}`U`, then so is $`z \mapsto \sum_{w \in R_0(z)} \bar w e_k(R_0(z) \setminus w)`.
+-/
 theorem continuousOn_sum_map_conj_mul_esymm_erase {m k : ℕ} {U : Set ℂ} {R₀ : ℂ → Multiset ℂ}
     (hcard : ∀ z ∈ U, Multiset.card (R₀ z) = m)
     (hR₀ : ∀ j ∈ Finset.Icc 1 m, ContinuousOn (fun z ↦ (R₀ z).esymm j) U) :
@@ -281,11 +296,11 @@ theorem continuousOn_sum_map_conj_mul_esymm_erase {m k : ℕ} {U : Set ℂ} {R�
   Sym.continuousOn_comp_of_esymm (Φ := fun s ↦ (s.map fun w ↦ conj w * (s.erase w).esymm k).sum)
     (continuous_sum_map_conj_mul_esymm_erase m k) hcard hR₀
 
-/-- **The zeroth-order term converges with the coefficients.** Let `R n z` and `R₀ z` have `m`
-elements for `z ∈ U`, an open set. If the elementary symmetric functions `e_j(R n z)` converge
-locally uniformly on `U` to `e_j(R₀ z)`, `1 ≤ j ≤ m`, and these limits are continuous on `U`, then
-`∑_{w ∈ R n z} \bar w e_k(R n z ∖ w)` converges locally uniformly on `U` to
-`∑_{w ∈ R₀ z} \bar w e_k(R₀ z ∖ w)`. -/
+/-- *The zeroth-order term converges with the coefficients.* Let $`R(n, z)` and $`R_0 z` have
+{lean}`m` elements for $`z \in U`, an open set. If the elementary symmetric functions $`e_j(R n z)`
+converge locally uniformly on {lean}`U` to $`e_j(R_0 z)`, $`1 \le j \le m`, and these limits are
+continuous on {lean}`U`, then $`\sum_{w \in R(n, z)} \bar w e_k(R(n, z) \setminus w)` converges
+locally uniformly on {lean}`U` to $`\sum_{w \in R_0(z)} \bar w e_k(R_0(z) \setminus w)`. -/
 theorem tendstoLocallyUniformlyOn_sum_map_conj_mul_esymm_erase {ι : Type*} {l : Filter ι}
     {m k : ℕ} {U : Set ℂ} (hU : IsOpen U) {R : ι → ℂ → Multiset ℂ} {R₀ : ℂ → Multiset ℂ}
     (hcard : ∀ n, ∀ z ∈ U, Multiset.card (R n z) = m)
@@ -300,21 +315,24 @@ theorem tendstoLocallyUniformlyOn_sum_map_conj_mul_esymm_erase {ι : Type*} {l :
     (Φ := fun s ↦ (s.map fun w ↦ conj w * (s.erase w).esymm k).sum)
     (continuous_sum_map_conj_mul_esymm_erase m k) hU hcard hcard₀ hR hR₀
 
-/-- **The equation of elementary symmetric functions passes to locally uniform limits.** Let
-`U ⊆ ℂ` be open. Along a filter `l`, let `R n z` be a multiset of exactly `m` complex numbers, for
-`z ∈ U`, let `b n j` be `C¹` on `U` and equal to the `j`-th elementary symmetric function of
-`R n z` there, for `1 ≤ j ≤ m`, and let `ν n`, `μ n` be `(0,1)`-forms converging locally uniformly
-on `U` to continuous `ν₀`, `μ₀`. Suppose every `b n j` converges locally uniformly on `U` to a
-function `c j`, and the remainders
+/-- *The equation of elementary symmetric functions passes to locally uniform limits.* Let
+$`U \subseteq \mathbb{C}` be open. Along a filter {lean}`l`, let $`R(n, z)` be a multiset of exactly
+{lean}`m` complex numbers, for $`z \in U`, let $`b(n, j)` be $`C^1` on {lean}`U` and equal to the
+$`j`-th elementary symmetric function of $`R(n, z)` there, for $`1 \le j \le m`, and let $`\nu n`,
+$`\mu n` be $`(0,1)`-forms converging locally uniformly on {lean}`U` to continuous {lean}`ν₀`,
+{lean}`μ₀`. Suppose every $`b(n, j)` converges locally uniformly on {lean}`U` to a function $`c(j)`,
+and the remainders
 
-`r_j = \bar∂ b_j + j ν b_j + μ ∑_{V ∈ R} \bar V e_{j-1}(R ∖ V)`
+$`r_j = \bar\partial b_j + j \nu b_j + \mu \sum_{V \in R} \bar V e_{j-1}(R \setminus V)`
 
-tend to zero in `L¹` on each compact subset of `U`. Then the `c j` are the elementary symmetric
-functions of multisets `R₀ z` of `m` complex numbers, and they solve the limiting equation
+tend to zero in $`L^1` on each compact subset of {lean}`U`. Then the $`c(j)` are the elementary
+symmetric functions of multisets $`R_0 z` of {lean}`m` complex numbers, and they solve the limiting
+equation
 
-`\bar∂ c_j + j ν₀ c_j + μ₀ ∑_{V ∈ R₀} \bar V e_{j-1}(R₀ ∖ V) = 0`,  `1 ≤ j ≤ m`,
+$`\bar\partial c_j + j \nu_0 c_j + \mu_0 \sum_{V \in R_0} \bar V e_{j-1}(R_0 \setminus V) = 0`,
+$`1 \le j \le m`,
 
-in the distributional sense on `U`. -/
+in the distributional sense on {lean}`U`. -/
 theorem exists_hasWeakConjWirtingerDerivOn_of_tendstoLocallyUniformlyOn_esymm {ι : Type*}
     {l : Filter ι} [l.NeBot] {m : ℕ} {U : Set ℂ} (hU : IsOpen U) {b : ι → ℕ → ℂ → ℂ}
     {R : ι → ℂ → Multiset ℂ} {ν μ : ι → ℂ → ℂ →L⋆[ℂ] ℂ} {ν₀ μ₀ : ℂ → ℂ →L⋆[ℂ] ℂ}
@@ -376,21 +394,21 @@ theorem exists_hasWeakConjWirtingerDerivOn_of_tendstoLocallyUniformlyOn_esymm {�
   simp only [Function.comp_apply, add_apply, FunLike.coe_smul, Pi.smul_apply, smul_eq_mul]
   ring
 
-/-- **Subsequential limits of the coefficients solve the limiting equation.** Under the
-hypotheses of `TauCeti.exists_strictMono_tendstoLocallyUniformlyOn_of_esymm`, with `R n z` of
-exactly `m` elements, suppose moreover that `ν n → ν₀` and `μ n → μ₀` locally uniformly on `U`, with
-continuous limits, and that the remainders
+/-- *Subsequential limits of the coefficients solve the limiting equation.* Under the hypotheses of
+{name}`TauCeti.exists_strictMono_tendstoLocallyUniformlyOn_of_esymm`, with $`R(n, z)` of exactly
+{lean}`m` elements, suppose moreover that $`\nu n \to \nu_0` and $`\mu n \to \mu_0` locally
+uniformly on {lean}`U`, with continuous limits, and that the remainders
 
-`r_j = \bar∂ b_j + j ν b_j + μ ∑_{V ∈ R} \bar V e_{j-1}(R ∖ V)`
+$`r_j = \bar\partial b_j + j \nu b_j + \mu \sum_{V \in R} \bar V e_{j-1}(R \setminus V)`
 
-tend to zero in `L¹` on each compact subset of `U`. Then along a subsequence every `b n j`,
-`1 ≤ j ≤ m`, converges locally uniformly on `U` to a limit `c j`, Hölder continuous with exponent
-`1 - 2 / p` on each compact subset of `U`; the `c j` are the elementary symmetric functions of
-multisets `R₀ z` of `m` complex numbers, and they solve
+tend to zero in $`L^1` on each compact subset of {lean}`U`. Then along a subsequence every
+$`b(n, j)`, $`1 \le j \le m`, converges locally uniformly on {lean}`U` to a limit $`c(j)`, Hölder
+continuous with exponent $`1 - 2 / p` on each compact subset of {lean}`U`; the $`c(j)` are the
+elementary symmetric functions of multisets $`R_0 z` of {lean}`m` complex numbers, and they solve
 
-`\bar∂ c_j + j ν₀ c_j + μ₀ ∑_{V ∈ R₀} \bar V e_{j-1}(R₀ ∖ V) = 0`
+$`\bar\partial c_j + j \nu_0 c_j + \mu_0 \sum_{V \in R_0} \bar V e_{j-1}(R_0 \setminus V) = 0`
 
-in the distributional sense on `U`. -/
+in the distributional sense on {lean}`U`. -/
 theorem exists_strictMono_hasWeakConjWirtingerDerivOn_of_esymm {m : ℕ} {p : ℝ≥0} (hp : 2 < p)
     {U : Set ℂ} (hU : IsOpen U) {ρ Λ : ℝ≥0} {b : ℕ → ℕ → ℂ → ℂ} {R : ℕ → ℂ → Multiset ℂ}
     {ν μ : ℕ → ℂ → ℂ →L⋆[ℂ] ℂ} {ν₀ μ₀ : ℂ → ℂ →L⋆[ℂ] ℂ}
@@ -435,14 +453,14 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [MeasurableSpace
   [OpensMeasurableSpace V] {j : ℕ} {g b : V → ℂ} {ν μ : V → V →L⋆[ℂ] ℂ} {R : V → Multiset ℂ}
   {K : Set V}
 
-/-- **Comparison of the remainders in two frames, from above.** Under a change of frame
-`W ↦ g W` of the normal line over a measurable set `K` of the base, as in
-`TauCeti.conjWirtingerDeriv_pow_mul_add_add_esymm_erase_eq_pow_smul`, the remainder
+/-- *Comparison of the remainders in two frames, from above.* Under a change of frame
+$`W \mapsto g W` of the normal line over a measurable set {lean}`K` of the base, as in
+{name}`TauCeti.conjWirtingerDeriv_pow_mul_add_add_esymm_erase_eq_pow_smul`, the remainder
 
-`r_j = \bar∂ b_j + j ν b_j + μ ∑_{V ∈ R} \bar V e_{j-1}(R ∖ V)`
+$`r_j = \bar\partial b_j + j \nu b_j + \mu \sum_{V \in R} \bar V e_{j-1}(R \setminus V)`
 
-of the equation of the elementary symmetric functions in the new frame has `Lᵖ(K)` norm at most
-`Gʲ` times that of `r_j` in the old frame, where `|g| ≤ G` on `K`. -/
+of the equation of the elementary symmetric functions in the new frame has $`L^p(K)` norm at most
+$`G^j` times that of $`r_j` in the old frame, where $`|g| \le G` on {lean}`K`. -/
 theorem eLpNorm_conjWirtingerDeriv_pow_mul_add_add_esymm_erase_le (hK : MeasurableSet K)
     (hg : ∀ x ∈ K, DifferentiableAt ℝ g x) (hgK : ∀ x ∈ K, g x ≠ 0)
     (hb : ∀ x ∈ K, DifferentiableAt ℝ b x) (hj : 0 < j) {G : ℝ} (hG : ∀ x ∈ K, ‖g x‖ ≤ G)
@@ -461,16 +479,17 @@ theorem eLpNorm_conjWirtingerDeriv_pow_mul_add_add_esymm_erase_le (hK : Measurab
     (fun x hx ↦ ((hg x hx).continuousAt.pow j).continuousWithinAt) hK
     (fun x hx ↦ (norm_pow (g x) j).trans_le (pow_le_pow_left₀ (norm_nonneg _) (hG x hx) j)) _ p ρ
 
-/-- **Comparison of the remainders in two frames, from below.** Under a change of frame
-`W ↦ g W` over a measurable set `K` of the base with `c ≤ |g|` on `K`, `0 < c`, the remainder
+/-- *Comparison of the remainders in two frames, from below.* Under a change of frame
+$`W \mapsto g W` over a measurable set {lean}`K` of the base with $`c \le |g|` on {lean}`K`,
+$`0 < c`, the remainder
 
-`r_j = \bar∂ b_j + j ν b_j + μ ∑_{V ∈ R} \bar V e_{j-1}(R ∖ V)`
+$`r_j = \bar\partial b_j + j \nu b_j + \mu \sum_{V \in R} \bar V e_{j-1}(R \setminus V)`
 
-of the equation of the elementary symmetric functions in the old frame has `Lᵖ(K)` norm at most
-`c⁻ʲ` times that of the remainder in the new frame. Together with
-`TauCeti.eLpNorm_conjWirtingerDeriv_pow_mul_add_add_esymm_erase_le`, the `Lᵖ` norms of the
-remainders in two frames are equivalent on every compact set of the base on which `g` and `b`
-are real-differentiable and `g` does not vanish. -/
+of the equation of the elementary symmetric functions in the old frame has $`L^p(K)` norm at most
+$`c^{-j}` times that of the remainder in the new frame. Together with
+{name}`TauCeti.eLpNorm_conjWirtingerDeriv_pow_mul_add_add_esymm_erase_le`, the $`L^p` norms of the
+remainders in two frames are equivalent on every compact set of the base on which {lean}`g` and
+{lean}`b` are real-differentiable and {lean}`g` does not vanish. -/
 theorem eLpNorm_conjWirtingerDeriv_add_add_esymm_erase_le (hK : MeasurableSet K)
     (hg : ∀ x ∈ K, DifferentiableAt ℝ g x) (hb : ∀ x ∈ K, DifferentiableAt ℝ b x) (hj : 0 < j)
     {c : ℝ} (hc : 0 < c) (hcK : ∀ x ∈ K, c ≤ ‖g x‖) (p : ℝ≥0∞) (ρ : Measure V) :

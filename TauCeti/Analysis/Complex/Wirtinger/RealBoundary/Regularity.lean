@@ -13,54 +13,61 @@ import TauCeti.Analysis.Sobolev.Local.Locality
 import TauCeti.Analysis.Sobolev.Local.Reflection
 import TauCeti.MeasureTheory.Measure.Lebesgue.Complex
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Regularity up to a real boundary for `\bar∂`
+# Regularity up to a real boundary for $`\bar\partial`
 
-Let `Ω ⊆ ℂ` be an open set and `F` a finite-dimensional complex space whose real structure is its
-`star` operation, for instance `ℂⁿ` with coordinatewise conjugation. This file proves that a weak
-solution of `\bar∂ξ = η` on the closed upper part `Ω ∩ {0 ≤ im}`, real on the real axis in the weak
-sense of `TauCeti.HasWeakConjWirtingerDerivRealBoundaryOn`, is as regular up to the real axis as
-the interior theory predicts: for `1 < p < ∞` and every `k`, if `ξ` is locally `Lᵖ` and `η` lies
-in `W^{k,p}_loc` up to the axis, then `ξ` lies in `W^{k+1,p}_loc` up to the axis
-(`TauCeti.HasWeakConjWirtingerDerivRealBoundaryOn.memWkpLoc_succ`).
+Let $`\Omega \subseteq \mathbb{C}` be an open set and $`F` a finite-dimensional complex space whose
+real structure is its {name}`star` operation, for instance $`\mathbb{C}^n` with coordinatewise
+conjugation. This file proves that a weak solution of $`\bar\partial \xi = \eta` on the closed upper
+part $`\Omega \cap \{0 \le \operatorname{im}\}`, real on the real axis in the weak sense of
+{name}`TauCeti.HasWeakConjWirtingerDerivRealBoundaryOn`, is as regular up to the real axis as the
+interior theory predicts: for $`1 < p < \infty` and every $`k`, if $`\xi` is locally $`L^p` and
+$`\eta` lies in $`W^{k,p}_{\mathrm{loc}}` up to the axis, then $`\xi` lies in
+$`W^{k+1,p}_{\mathrm{loc}}` up to the axis
+({forward}`TauCeti.HasWeakConjWirtingerDerivRealBoundaryOn.memWkpLoc_succ`).
 
 This is the totally real boundary regularity of McDuff–Salamon (Lemma B.4.6 and Proposition B.4.9)
-for the standard structure `J = i` with no zeroth-order term, and the induction follows their
+for the standard structure $`J = i` with no zeroth-order term, and the induction follows their
 route.
 
-* **Order one.** Away from the axis this is interior regularity. Near a point of the axis, on the
-  conjugation-invariant open set `Ω ∩ conj Ω`, the Schwarz reflection
-  `TauCeti.starSchwarzReflection ξ`, equal to `ξ` above the axis and to `star (ξ (conj z))` below
-  it, solves `\bar∂ (Rξ) = Rη`
-  (`HasWeakConjWirtingerDerivRealBoundaryOn.hasWeakConjWirtingerDerivOn_starSchwarzReflection`).
-  Since `Rη` is locally `Lᵖ`, interior regularity puts `Rξ` in `W^{1,p}_loc`, and `Rξ` agrees with
-  `ξ` above the axis.
-* **Tangential derivatives.** Differentiating along the real axis preserves the boundary
-  condition: the derivative `∂ₛξ` of a solution solves `\bar∂ (∂ₛξ) = ∂ₛη` with real boundary
-  values (`TauCeti.HasWeakConjWirtingerDerivRealBoundaryOn.weakLineDeriv_one`). Indeed `∂ₛ` maps
-  test functions real on the axis to test functions real on the axis, and integration by parts in
-  the tangential direction produces no boundary term
-  (`TauCeti.HasWeakLineDerivOn.setIntegral_fderiv_smul_eq_neg`). Reflection cannot replace this
-  step above order one, since the reflection of `η` is in general not in `W^{1,p}` across the
-  axis.
-* **Normal derivatives.** The equation `∂ₛξ + i ∂ₜξ = 2η` gives the normal derivative
-  `∂ₜξ = i (∂ₛξ - 2η)`, which is as regular as `∂ₛξ` and `η`
-  (`TauCeti.memWkpLoc_succ_of_ae_cauchyRiemann`).
+* *Order one.* Away from the axis this is interior regularity. Near a point of the axis, on the
+  conjugation-invariant open set $`\Omega \cap \operatorname{conj}(\Omega)`, the Schwarz reflection
+  $`\operatorname{starSchwarzReflection}(\xi)`, equal to $`\xi` above the axis and to
+  $`\operatorname{star}(\xi(\operatorname{conj}(z)))` below it, solves
+  $`\bar\partial (R\xi) = R\eta`
+  ({name (full := TauCeti.HasWeakConjWirtingerDerivRealBoundaryOn.hasWeakConjWirtingerDerivOn_starSchwarzReflection)}`HasWeakConjWirtingerDerivRealBoundaryOn.hasWeakConjWirtingerDerivOn_starSchwarzReflection`).
+  Since $`R\eta` is locally $`L^p`, interior regularity puts $`R\xi` in $`W^{1,p}_{\mathrm{loc}}`,
+  and $`R\xi` agrees with $`\xi` above the axis.
+* *Tangential derivatives.* Differentiating along the real axis preserves the boundary condition:
+  the derivative $`\partial_s \xi` of a solution solves
+  $`\bar\partial (\partial_s \xi) = \partial_s \eta` with real boundary values
+  ({forward}`TauCeti.HasWeakConjWirtingerDerivRealBoundaryOn.weakLineDeriv_one`). Indeed
+  $`\partial_s` maps test functions real on the axis to test functions real on the axis, and
+  integration by parts in the tangential direction produces no boundary term
+  ({name}`TauCeti.HasWeakLineDerivOn.setIntegral_fderiv_smul_eq_neg`). Reflection cannot replace
+  this step above order one, since the reflection of $`\eta` is in general not in $`W^{1,p}` across
+  the axis.
+* *Normal derivatives.* The equation $`\partial_s \xi + i \partial_t \xi = 2\eta` gives the normal
+  derivative $`\partial_t \xi = i (\partial_s \xi - 2\eta)`, which is as regular as
+  $`\partial_s \xi` and $`\eta` ({name}`TauCeti.memWkpLoc_succ_of_ae_cauchyRiemann`).
 
 ## Main results
 
-* `TauCeti.HasWeakConjWirtingerDerivRealBoundaryOn.weakLineDeriv_one`: a weak tangential
+* {forward}`TauCeti.HasWeakConjWirtingerDerivRealBoundaryOn.weakLineDeriv_one`: a weak tangential
   derivative of a solution solves the differentiated equation, with real boundary values.
-* `TauCeti.HasWeakConjWirtingerDerivRealBoundaryOn.memWkpLoc_one`: `W^{1,p}` regularity up to the
-  real axis.
-* `TauCeti.HasWeakConjWirtingerDerivRealBoundaryOn.memWkpLoc_succ`: `W^{k+1,p}` regularity up to
-  the real axis, for every `k`.
+* {forward}`TauCeti.HasWeakConjWirtingerDerivRealBoundaryOn.memWkpLoc_one`: $`W^{1,p}` regularity up
+  to the real axis.
+* {forward}`TauCeti.HasWeakConjWirtingerDerivRealBoundaryOn.memWkpLoc_succ`: $`W^{k+1,p}` regularity
+  up to the real axis, for every $`k`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
-  AMS Colloquium Publications **52**, 2012, Appendix B.4, Lemma B.4.6 and Proposition B.4.9.
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
+  AMS Colloquium Publications *52*, 2012, Appendix B.4, Lemma B.4.6 and Proposition B.4.9.
 -/
 
 public section
@@ -95,10 +102,11 @@ variable [StarAddMonoid F] [StarModule ℂ F] {ξ η : ℂ → F}
 
 /-! ### Tangential derivatives -/
 
-/-- **Tangential derivatives of solutions with real boundary values.** If `ξ` solves
-`\bar∂ξ = η` on `Ω ∩ {0 ≤ im}` with real boundary values, and `ξ'` and `η'` are weak derivatives
-of `ξ` and `η` along the real axis on `Ω ∩ {0 < im}`, locally integrable up to the axis, then
-`ξ'` solves `\bar∂ξ' = η'` with real boundary values. -/
+/-- *Tangential derivatives of solutions with real boundary values.* If {lean}`ξ` solves
+$`\bar\partial \xi = \eta` on $`\Omega \cap \{0 \le \operatorname{im}\}` with real boundary values,
+and {lean}`ξ'` and {lean}`η'` are weak derivatives of {lean}`ξ` and {lean}`η` along the real axis on
+$`\Omega \cap \{0 < \operatorname{im}\}`, locally integrable up to the axis, then {lean}`ξ'` solves
+$`\bar\partial \xi' = \eta'` with real boundary values. -/
 theorem HasWeakConjWirtingerDerivRealBoundaryOn.weakLineDeriv_one {ξ' η' : ℂ → F}
     (h : HasWeakConjWirtingerDerivRealBoundaryOn Ω ξ η)
     (hξ : HasWeakLineDerivOn volume (Opens.interior ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im})) ξ ξ' 1)
@@ -144,7 +152,7 @@ theorem HasWeakConjWirtingerDerivRealBoundaryOn.weakLineDeriv_one {ξ' η' : ℂ
 
 variable [FiniteDimensional ℂ F] {p : ENNReal}
 
-/-- `W^{1,p}` regularity up to the real axis on a conjugation-invariant open set, by reflection. -/
+/-- $`W^{1,p}` regularity up to the real axis on a conjugation-invariant open set, by reflection. -/
 private theorem memWkpLoc_one_of_mapsTo (hp : 1 < p) (hp_top : p ≠ ⊤)
     (hΩ : MapsTo (starRingEnd ℂ) Ω Ω) (hξ : MemLpLoc p ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) ξ)
     (hη : MemLpLoc p ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) η)
@@ -156,9 +164,9 @@ private theorem memWkpLoc_one_of_mapsTo (hp : 1 < p) (hp_top : p ≠ ⊤)
     (hξ.starSchwarzReflection hΩ) (hη.starSchwarzReflection hΩ)).congr_mono
     (fun _ hz ↦ (starSchwarzReflection_of_im_nonneg hz.2).symm) inter_subset_left
 
-/-- **`W^{1,p}` regularity up to a real boundary.** For `1 < p < ∞`, a locally `Lᵖ` solution of
-`\bar∂ξ = η` on `Ω ∩ {0 ≤ im}` with real boundary values and locally `Lᵖ` right-hand side lies in
-`W^{1,p}_loc` up to the real axis. -/
+/-- *$`W^{1,p}` regularity up to a real boundary.* For $`1 < p < \infty`, a locally $`L^p` solution
+of $`\bar\partial \xi = \eta` on $`\Omega \cap \{0 \le \operatorname{im}\}` with real boundary
+values and locally $`L^p` right-hand side lies in $`W^{1,p}_{\mathrm{loc}}` up to the real axis. -/
 theorem HasWeakConjWirtingerDerivRealBoundaryOn.memWkpLoc_one (hp : 1 < p) (hp_top : p ≠ ⊤)
     (hξ : MemLpLoc p ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) ξ)
     (hη : MemLpLoc p ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) η)
@@ -192,9 +200,10 @@ theorem HasWeakConjWirtingerDerivRealBoundaryOn.memWkpLoc_one (hp : 1 < p) (hp_t
       memWkpLoc_one_of_mapsTo hp hp_top hW (hξ.mono_set hsub) (hη.mono_set hsub)
         (h.mono inf_le_left)⟩
 
-/-- **`W^{k+1,p}` regularity up to a real boundary.** For `1 < p < ∞` and every `k`, a locally
-`Lᵖ` solution of `\bar∂ξ = η` on `Ω ∩ {0 ≤ im}` with real boundary values and right-hand side in
-`W^{k,p}_loc` up to the real axis lies in `W^{k+1,p}_loc` up to the real axis. -/
+/-- *$`W^{k+1,p}` regularity up to a real boundary.* For $`1 < p < \infty` and every {lean}`k`, a
+locally $`L^p` solution of $`\bar\partial \xi = \eta` on $`\Omega \cap \{0 \le \operatorname{im}\}`
+with real boundary values and right-hand side in $`W^{k,p}_{\mathrm{loc}}` up to the real axis lies
+in $`W^{k+1,p}_{\mathrm{loc}}` up to the real axis. -/
 theorem HasWeakConjWirtingerDerivRealBoundaryOn.memWkpLoc_succ (hp : 1 < p) (hp_top : p ≠ ⊤)
     {k : ℕ} (hξ : MemLpLoc p ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) ξ)
     (hη : MemWkpLoc p ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) k η)

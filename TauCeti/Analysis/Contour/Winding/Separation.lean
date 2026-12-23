@@ -13,25 +13,28 @@ import TauCeti.Analysis.Calculus.ContDiff.PiecewiseC1On.Closing
 import TauCeti.Analysis.Calculus.ContDiff.PiecewiseC1On.AbsolutelyContinuous
 import TauCeti.Analysis.Contour.Winding.AbsolutelyContinuous.LocallyConstant
 import TauCeti.Topology.ConnectedComponents
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A segment crossing a set once has its ends on different sides
 
-A closed set `K ⊆ ℂ` with `K \ {p}` preconnected, crossed once by a straight segment at `p` with
-`K` adherent from both sides, separates the two ends into different connected components of `Kᶜ`.
-The proof uses winding numbers and needs no Jordan curve theorem.
+A closed set $`K \subseteq \mathbb{C}` with $`K \setminus \{p\}` preconnected, crossed once by a
+straight segment at $`p` with $`K` adherent from both sides, separates the two ends into different
+connected components of $`K^c`. The proof uses winding numbers and needs no Jordan curve theorem.
 
 ## Main results
 
-* `TauCeti.Contour.notMem_connectedComponentIn_compl_of_isPreconnected_sdiff_singleton` — **the
-  two ends of the segment lie in different components of `Kᶜ`.**
-* `TauCeti.Contour.mem_filledHull_or_mem_filledHull_of_isPreconnected_sdiff_singleton` — **for
-  bounded `K`, one end lies in the filled hull.**
+* {forward}`TauCeti.Contour.notMem_connectedComponentIn_compl_of_isPreconnected_sdiff_singleton` —
+  *the two ends of the segment lie in different components of $`K^c`.*
+* {forward}`TauCeti.Contour.mem_filledHull_or_mem_filledHull_of_isPreconnected_sdiff_singleton` —
+  *for bounded $`K`, one end lies in the filled hull.*
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Chapter 4, §2.1.
-* Ch. Pommerenke, *Boundary Behaviour of Conformal Maps*, Section 2.2.
+* L. Ahlfors, _Complex Analysis_, Chapter 4, §2.1.
+* Ch. Pommerenke, _Boundary Behaviour of Conformal Maps_, Section 2.2.
 -/
 
 public section
@@ -44,10 +47,12 @@ namespace TauCeti.Contour
 
 variable {K : Set ℂ} {v z₀ : ℂ} {a b s : ℝ}
 
-/-- **A segment crossing a set once has its ends in different components of the complement.**
-Let `K` be closed with `K \ {p}` preconnected, crossed by a straight segment at an interior point
-`p = v · s + z₀` with `K` adherent from both sides of the segment. Then the two endpoints
-`v · a + z₀` and `v · b + z₀` lie in different connected components of `Kᶜ`. -/
+/-- *A segment crossing a set once has its ends in different components of the complement.* Let
+{lean}`K` be closed with $`K \setminus \{p\}` preconnected, crossed by a straight segment at an
+interior point $`p = v \cdot s + z_0` with {lean}`K` adherent from both sides of the segment. Then
+the two endpoints $`v \cdot a + z_0` and $`v \cdot b + z_0` lie in different connected components of
+$`K^c`.
+-/
 theorem notMem_connectedComponentIn_compl_of_isPreconnected_sdiff_singleton (hK : IsClosed K)
     (hs : s ∈ Ioo a b)
     (hseg : ∀ t ∈ Icc a b, v * t + z₀ ∈ K → t = s)
@@ -92,10 +97,10 @@ theorem notMem_connectedComponentIn_compl_of_isPreconnected_sdiff_singleton (hK 
   rw [hW] at hJ
   simp at hJ
 
-/-- **One end of a segment crossing a bounded set once lies in its filled hull.**
-Under the same hypotheses as
-`notMem_connectedComponentIn_compl_of_isPreconnected_sdiff_singleton`, plus boundedness of `K`,
-at least one of `v · a + z₀` and `v · b + z₀` lies in `filledHull K`. -/
+/-- *One end of a segment crossing a bounded set once lies in its filled hull.* Under the same
+hypotheses as {name}`notMem_connectedComponentIn_compl_of_isPreconnected_sdiff_singleton`, plus
+boundedness of {lean}`K`, at least one of $`v \cdot a + z_0` and $`v \cdot b + z_0` lies in
+{lean}`filledHull K`. -/
 theorem mem_filledHull_or_mem_filledHull_of_isPreconnected_sdiff_singleton (hK : IsClosed K)
     (hKb : IsBounded K) (hs : s ∈ Ioo a b)
     (hseg : ∀ t ∈ Icc a b, v * t + z₀ ∈ K → t = s)

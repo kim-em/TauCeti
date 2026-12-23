@@ -7,31 +7,36 @@ module
 
 public import TauCeti.Analysis.Complex.Wirtinger.Regularity
 import TauCeti.Analysis.Sobolev.WeakDeriv.Bilinear.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Leibniz rule for the weak conjugate Wirtinger derivative
 
-Let `A` be a continuous family of complex-linear maps and `ξ` a continuous map on an open set
-`Ω ⊆ ℂ`, with finite-dimensional values, whose distributional derivatives `\bar∂A = G` and
-`\bar∂ξ = h` are locally `Lᵖ` for some `p > 1`. Then `\bar∂ (A ξ) = G ξ + A h`
-distributionally (`TauCeti.HasWeakConjWirtingerDerivOn.clm_apply`).
+Let $`A` be a continuous family of complex-linear maps and $`\xi` a continuous map on an open set
+$`\Omega \subseteq \mathbb{C}`, with finite-dimensional values, whose distributional derivatives
+$`\bar\partial A = G` and $`\bar\partial \xi = h` are locally $`L^p` for some $`p > 1`. Then
+$`\bar\partial (A \xi) = G \xi + A h` distributionally
+({forward}`TauCeti.HasWeakConjWirtingerDerivOn.clm_apply`).
 
 Only the conjugate Wirtinger derivatives are assumed, not the full weak derivatives. Interior
-regularity for `\bar∂` (`TauCeti.HasWeakConjWirtingerDerivOn.memWkpLoc_one`) supplies those:
-both factors lie in `W^{1,p}_loc`, after lowering an infinite `p` to a finite one. Being
-continuous, they are locally in every finite `Lᵃ`, so the bilinear weak Leibniz rule
-`TauCeti.HasWeakFDerivOn.bilin_of_memLp` applies, with an exponent `a ≥ 2` for the factors with
-`1/a + 1/p ≤ 1`. The weak derivative of the product along `1` and `I` assembles into its
-conjugate Wirtinger derivative, in which the complex linearity of `A` turns
-`A (∂ₛξ) + i A (∂ₜξ)` into `2 A (\bar∂ξ)`.
+regularity for $`\bar\partial` ({name}`TauCeti.HasWeakConjWirtingerDerivOn.memWkpLoc_one`) supplies
+those: both factors lie in $`W^{1,p}_{\mathrm{loc}}`, after lowering an infinite $`p` to a finite
+one. Being continuous, they are locally in every finite $`L^a`, so the bilinear weak Leibniz rule
+{name}`TauCeti.HasWeakFDerivOn.bilin_of_memLp` applies, with an exponent $`a \ge 2` for the factors
+with $`1/a + 1/p \le 1`. The weak derivative of the product along $`1` and $`I` assembles into its
+conjugate Wirtinger derivative, in which the complex linearity of $`A` turns
+$`A(\partial_s \xi) + i A(\partial_t \xi)` into $`2 A(\bar\partial \xi)`.
 
 This is the product rule through which a solution of a linear Cauchy–Riemann equation is
 multiplied by an integrating factor, as in the similarity principle.
 
 ## Main results
 
-* `TauCeti.HasWeakConjWirtingerDerivOn.clm_apply`: `\bar∂ (A ξ) = (\bar∂A) ξ + A (\bar∂ξ)` for
-  continuous factors with locally `Lᵖ` conjugate Wirtinger derivatives, `p > 1`.
+* {forward}`TauCeti.HasWeakConjWirtingerDerivOn.clm_apply`:
+  $`\bar\partial (A \xi) = (\bar\partial A) \xi + A (\bar\partial \xi)` for continuous factors with
+  locally $`L^p` conjugate Wirtinger derivatives, $`p > 1`.
 -/
 
 public section
@@ -45,9 +50,10 @@ variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [FiniteDimensi
   [NormedAddCommGroup W] [NormedSpace ℂ W] [FiniteDimensional ℂ W]
   {p : ℝ≥0∞} {Ω : Opens ℂ}
 
-/-- **The Leibniz rule for `\bar∂`.** Let `1 < p ≤ ∞`. On an open set `Ω`, if a continuous
-family `A` of complex-linear maps has distributional `\bar∂A = G` and a continuous map `ξ` has
-`\bar∂ξ = h`, with `G` and `h` locally `Lᵖ`, then `\bar∂ (A ξ) = G ξ + A h` distributionally. -/
+/-- *The Leibniz rule for $`\bar\partial`.* Let $`1 < p \le \infty`. On an open set {lean}`Ω`, if a
+continuous family {lean}`A` of complex-linear maps has distributional $`\bar\partial A = G` and a
+continuous map {lean}`ξ` has $`\bar\partial \xi = h`, with {lean}`G` and {lean}`h` locally $`L^p`,
+then $`\bar\partial (A \xi) = G \xi + A h` distributionally. -/
 theorem HasWeakConjWirtingerDerivOn.clm_apply (hp : 1 < p)
     {A G : ℂ → V →L[ℂ] W} {ξ h : ℂ → V} (hA : HasWeakConjWirtingerDerivOn volume Ω A G)
     (hξ : HasWeakConjWirtingerDerivOn volume Ω ξ h) (hAc : ContinuousOn A Ω)

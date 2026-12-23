@@ -11,55 +11,64 @@ public import TauCeti.Analysis.Complex.Wirtinger.Holomorphic
 import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
 import Mathlib.Analysis.Normed.Module.HahnBanach
 import TauCeti.Analysis.InnerProductSpace.Laplacian.WeakMaximumPrinciple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps with constant conjugate Wirtinger derivative
 
-Let `u : ℂ → E` take values in a complex Banach space and satisfy the inhomogeneous
-Cauchy–Riemann equation with constant right-hand side, `\bar∂u = b`, that is,
-`∂ₛu + i ∂ₜu = 2 b` in the coordinate `z = s + i t`. Then `u w - conj (w - c) • b` is holomorphic,
-since `\bar∂ (conj (w - c) • b) = b`. This file draws two consequences.
+Let $`u : \mathbb{C} \to E` take values in a complex Banach space and satisfy the inhomogeneous
+Cauchy–Riemann equation with constant right-hand side, $`\bar\partial u = b`, that is,
+$`\partial_s u + i \partial_t u = 2 b` in the coordinate $`z = s + i t`. Then
+$`u(w) - \operatorname{conj}(w - c) \cdot b` is holomorphic, since
+$`\bar\partial (\operatorname{conj}(w - c) \cdot b) = b`. This file draws two consequences.
 
-* **The mean identity.** If `\bar∂u = b` on a disc `|z - c| < R` and `u` is continuous on its
-  closure, then Cauchy's theorem for the holomorphic part, together with
-  `∮ conj (z - c) dz = 2 π i R²`, gives `∮_{|z - c| = R} u(z) dz = 2 π i R² b`. Written out in the
-  angle, this is `π R² (2 b) = R ∫₀^{2π} e^{iθ} u(c + R e^{iθ}) dθ`. Bounding the integral gives
-  `R ‖b‖ ≤ M` whenever `‖u‖ ≤ M` on the circle. In particular, for `R ‖b‖ > M` there is no
-  solution of `\bar∂u = b` on the disc whose boundary values stay in the ball of radius `M`.
-* **The image bound.** A solution of `\bar∂u = b` is harmonic. Hence if `u` is continuous on a
-  compact set `K`, satisfies `\bar∂u = b` at the interior points where `‖u‖ > C`, and satisfies
-  `‖u‖ ≤ C` on the frontier of `K`, then `‖u‖ ≤ C` on all of `K`. This is the weak maximum
-  principle applied to the harmonic functions `ℓ ∘ u` for the continuous real functionals `ℓ` of
-  norm at most one, followed by Hahn–Banach. On a closed disc it applies to solutions of
-  `u_s + i u_t = G(z, u)` whose forcing `G(z, w)` is a constant `a` wherever `‖w‖ > C`, since
-  `u_s + i u_t = a` says `\bar∂u = a / 2`.
+* *The mean identity.* If $`\bar\partial u = b` on a disc $`|z - c| < R` and $`u` is continuous on
+  its closure, then Cauchy's theorem for the holomorphic part, together with
+  $`\oint \operatorname{conj}(z - c)\, dz = 2 \pi i R^2`, gives
+  $`\oint_{|z - c| = R} u(z)\, dz = 2 \pi i R^2 b`. Written out in the angle, this is
+  $`\pi R^2 (2 b) = R \int_0^{2\pi} e^{i\theta} u(c + R e^{i\theta})\, d\theta`. Bounding the
+  integral gives $`R \|b\| \le M` whenever $`\|u\| \le M` on the circle. In particular, for
+  $`R \|b\| > M` there is no solution of $`\bar\partial u = b` on the disc whose boundary values
+  stay in the ball of radius $`M`.
+* *The image bound.* A solution of $`\bar\partial u = b` is harmonic. Hence if $`u` is continuous on
+  a compact set $`K`, satisfies $`\bar\partial u = b` at the interior points where $`\|u\| > C`, and
+  satisfies $`\|u\| \le C` on the frontier of $`K`, then $`\|u\| \le C` on all of $`K`. This is the
+  weak maximum principle applied to the harmonic functions $`\mathcal{l} \circ u` for the continuous
+  real functionals $`\mathcal{l}` of norm at most one, followed by Hahn–Banach. On a closed disc it
+  applies to solutions of $`u_s + i u_t = G(z, u)` whose forcing $`G(z, w)` is a constant $`a`
+  wherever $`\|w\| > C`, since $`u_s + i u_t = a` says $`\bar\partial u = a / 2`.
 
-Both are the a priori estimates for holomorphic discs with a Hamiltonian perturbation that is
-linear far out. In Gromov's proof that a compact Lagrangian submanifold `L` of `ℂⁿ` bounds a
+Both are the a priori estimates for holomorphic discs with a Hamiltonian perturbation that is linear
+far out. In Gromov's proof that a compact Lagrangian submanifold $`L` of $`\mathbb{C}^n` bounds a
 nonconstant holomorphic disc, one deforms the Cauchy–Riemann equation by a forcing term that equals
-a constant vector `a` wherever `|u|` is large. The mean identity on the unit disc shows that for
-`|a| > 2 max_L |z|` no disc with boundary on `L` solves the fully forced equation, and the image
+a constant vector $`a` wherever $`|u|` is large. The mean identity on the unit disc shows that for
+$`|a| > 2 \max_L |z|` no disc with boundary on $`L` solves the fully forced equation, and the image
 bound confines all solutions of the intermediate equations to a fixed ball.
 
 ## Main results
 
-* `TauCeti.conjWirtingerDeriv_conj_sub_smul_apply_one`: `\bar∂ (conj (w - c) • b) = b`.
-* `DifferentiableAt.sub_conj_sub_smul`: if `\bar∂u = b` at `z`, then
-  `u w - conj (w - c) • b` is complex differentiable at `z`.
-* `TauCeti.harmonicOnNhd_of_conjWirtingerDeriv_apply_one_eq`: a solution of `\bar∂u = b` on an
-  open set is harmonic there.
-* `TauCeti.circleIntegral_eq_of_conjWirtingerDeriv_apply_one_eq`: the mean identity
-  `∮_{|z - c| = R} u(z) dz = 2 π i R² b`.
-* `TauCeti.mul_norm_le_of_conjWirtingerDeriv_apply_one_eq`: the exclusion estimate `R ‖b‖ ≤ M`.
-* `TauCeti.norm_le_of_conjWirtingerDeriv_apply_one_eq_of_norm_le_frontier`: the image bound.
-* `TauCeti.norm_le_of_fderiv_one_add_I_smul_fderiv_I_eq_of_norm_le_sphere`: the image bound on a
-  closed disc for `u_s + i u_t = G(z, u)` with a forcing `G` that is a constant `a` wherever
-  `‖w‖ > C`.
+* {forward}`TauCeti.conjWirtingerDeriv_conj_sub_smul_apply_one`:
+  $`\bar\partial (\operatorname{conj}(w - c) \cdot b) = b`.
+* {forward}`DifferentiableAt.sub_conj_sub_smul`: if $`\bar\partial u = b` at $`z`, then
+  $`u(w) - \operatorname{conj}(w - c) \cdot b` is complex differentiable at $`z`.
+* {forward}`TauCeti.harmonicOnNhd_of_conjWirtingerDeriv_apply_one_eq`: a solution of
+  $`\bar\partial u = b` on an open set is harmonic there.
+* {forward}`TauCeti.circleIntegral_eq_of_conjWirtingerDeriv_apply_one_eq`: the mean identity
+  $`\oint_{|z - c| = R} u(z)\, dz = 2 \pi i R^2 b`.
+* {forward}`TauCeti.mul_norm_le_of_conjWirtingerDeriv_apply_one_eq`: the exclusion estimate
+  $`R \|b\| \le M`.
+* {forward}`TauCeti.norm_le_of_conjWirtingerDeriv_apply_one_eq_of_norm_le_frontier`: the image
+  bound.
+* {forward}`TauCeti.norm_le_of_fderiv_one_add_I_smul_fderiv_I_eq_of_norm_le_sphere`: the image bound
+  on a closed disc for $`u_s + i u_t = G(z, u)` with a forcing $`G` that is a constant $`a` wherever
+  $`\|w\| > C`.
 
 ## References
 
-* M. Gromov, *Pseudo holomorphic curves in symplectic manifolds*, Invent. Math. **82** (1985),
-  307–347 (the theorem that a compact Lagrangian submanifold of `ℂⁿ` bounds a nonconstant
+* M. Gromov, _Pseudo holomorphic curves in symplectic manifolds_, Invent. Math. *82* (1985),
+  307–347 (the theorem that a compact Lagrangian submanifold of $`\mathbb{C}^n` bounds a nonconstant
   holomorphic disc).
 -/
 
@@ -72,7 +81,7 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
-/-- The real derivative of the antiholomorphic affine map `w ↦ conj (w - c) • b`. -/
+/-- The real derivative of the antiholomorphic affine map {lean}`fun w : ℂ ↦ conj (w - c) • b`. -/
 theorem hasFDerivAt_conj_sub_smul (c : ℂ) (b : E) (z : ℂ) :
     HasFDerivAt (fun w : ℂ ↦ conj (w - c) • b)
       ((conjCLE : ℂ ≃L[ℝ] ℂ).toContinuousLinearMap.smulRight b) z := by
@@ -82,8 +91,8 @@ theorem hasFDerivAt_conj_sub_smul (c : ℂ) (b : E) (z : ℂ) :
       (conjCLE : ℂ ≃L[ℝ] ℂ).hasFDerivAt.comp z ((hasFDerivAt_id z).sub_const c)
   exact h.smul_const b
 
-/-- The map `w ↦ conj (w - c) • b` has conjugate Wirtinger derivative `b`: it solves
-`\bar∂u = b`. -/
+/-- The map {lean}`fun w : ℂ ↦ conj (w - c) • b` has conjugate Wirtinger derivative {lean}`b`: it
+solves $`\bar\partial u = b`. -/
 theorem conjWirtingerDeriv_conj_sub_smul_apply_one (c : ℂ) (b : E) (z : ℂ) :
     conjWirtingerDeriv (fun w : ℂ ↦ conj (w - c) • b) z 1 = b := by
   rw [conjWirtingerDeriv_apply, (hasFDerivAt_conj_sub_smul c b z).fderiv]
@@ -91,8 +100,9 @@ theorem conjWirtingerDeriv_conj_sub_smul_apply_one (c : ℂ) (b : E) (z : ℂ) :
     map_one, smul_eq_mul, mul_one, conj_I, smul_smul, mul_neg, I_mul_I, neg_neg, one_smul]
   module
 
-/-- If `u` is real differentiable at `z` with `\bar∂u(z) = b`, then removing the antiholomorphic
-affine part, `w ↦ u w - conj (w - c) • b` is complex differentiable at `z`. -/
+/-- If {lean}`u` is real differentiable at {lean}`z` with $`\bar\partial u(z) = b`, then removing
+the antiholomorphic affine part, {lean}`fun w ↦ u w - conj (w - c) • b` is complex differentiable at
+{lean}`z`. -/
 theorem _root_.DifferentiableAt.sub_conj_sub_smul {u : ℂ → E} {c z : ℂ} {b : E}
     (hu : DifferentiableAt ℝ u z) (hb : conjWirtingerDeriv u z 1 = b) :
     DifferentiableAt ℂ (fun w ↦ u w - conj (w - c) • b) z := by
@@ -101,8 +111,8 @@ theorem _root_.DifferentiableAt.sub_conj_sub_smul {u : ℂ → E} {c z : ℂ} {b
   rw [conjWirtingerDeriv_sub hu hl, sub_apply, hb,
     conjWirtingerDeriv_conj_sub_smul_apply_one, sub_self]
 
-/-- A solution of `\bar∂u = b` with constant `b` on an open set is harmonic there: it is the sum
-of a holomorphic map and the real-affine map `w ↦ conj w • b`. -/
+/-- A solution of $`\bar\partial u = b` with constant {lean}`b` on an open set is harmonic there: it
+is the sum of a holomorphic map and the real-affine map {lean}`fun w : ℂ ↦ conj w • b`. -/
 theorem harmonicOnNhd_of_conjWirtingerDeriv_apply_one_eq [CompleteSpace E] {u : ℂ → E}
     {U : Set ℂ} {b : E} (hU : IsOpen U) (hd : ∀ z ∈ U, DifferentiableAt ℝ u z)
     (hb : ∀ z ∈ U, conjWirtingerDeriv u z 1 = b) :
@@ -123,10 +133,11 @@ theorem harmonicOnNhd_of_conjWirtingerDeriv_apply_one_eq [CompleteSpace E] {u : 
 
 variable [CompleteSpace E]
 
-/-- **The mean identity for `\bar∂u = b`.** If `u` is continuous on the closed disc
-`|z - c| ≤ R` and real differentiable with `\bar∂u = b` on the open disc, then
-`∮_{|z - c| = R} u(z) dz = 2 π i R² b`. In the angle `θ`, with `a = 2 b = ∂ₛu + i ∂ₜu`, this
-reads `π R² a = R ∫₀^{2π} e^{iθ} u(c + R e^{iθ}) dθ`. -/
+/-- *The mean identity for $`\bar\partial u = b`.* If {lean}`u` is continuous on the closed disc
+$`|z - c| \le R` and real differentiable with $`\bar\partial u = b` on the open disc, then
+$`\oint_{|z - c| = R} u(z)\, dz = 2 \pi i R^2 b`. In the angle $`\theta`, with
+$`a = 2 b = \partial_s u + i \partial_t u`, this reads
+$`\pi R^2 a = R \int_0^{2\pi} e^{i\theta} u(c + R e^{i\theta})\, d\theta`. -/
 theorem circleIntegral_eq_of_conjWirtingerDeriv_apply_one_eq {u : ℂ → E} {c : ℂ} {R : ℝ}
     {b : E} (hR : 0 ≤ R) (hc : ContinuousOn u (closedBall c R))
     (hd : ∀ z ∈ ball c R, DifferentiableAt ℝ u z)
@@ -158,10 +169,11 @@ theorem circleIntegral_eq_of_conjWirtingerDeriv_apply_one_eq {u : ℂ → E} {c 
     sub_eq_zero] at hg
   exact hg
 
-/-- **The exclusion estimate for `\bar∂u = b`.** If `u` is continuous on the closed disc
-`|z - c| ≤ R`, real differentiable with `\bar∂u = b` on the open disc, and `‖u‖ ≤ M` on the
-boundary circle, then `R ‖b‖ ≤ M`. So for `R ‖b‖ > M` the equation `\bar∂u = b` has no solution
-on the disc with boundary values in the closed ball of radius `M`. -/
+/-- *The exclusion estimate for $`\bar\partial u = b`.* If {lean}`u` is continuous on the closed
+disc $`|z - c| \le R`, real differentiable with $`\bar\partial u = b` on the open disc, and
+$`\|u\| \le M` on the boundary circle, then $`R \|b\| \le M`. So for $`R \|b\| > M` the equation
+$`\bar\partial u = b` has no solution on the disc with boundary values in the closed ball of radius
+{lean}`M`. -/
 theorem mul_norm_le_of_conjWirtingerDeriv_apply_one_eq {u : ℂ → E} {c : ℂ} {R M : ℝ} {b : E}
     (hR : 0 ≤ R) (hc : ContinuousOn u (closedBall c R))
     (hd : ∀ z ∈ ball c R, DifferentiableAt ℝ u z)
@@ -180,10 +192,11 @@ theorem mul_norm_le_of_conjWirtingerDeriv_apply_one_eq {u : ℂ → E} {c : ℂ}
   have h2πR : 0 < 2 * π * R := by positivity
   nlinarith
 
-/-- **The image bound for `\bar∂u = b`.** Let `K ⊆ ℂ` be compact and `u` continuous on `K`.
-Suppose that at every interior point of `K` where `‖u‖ > C`, `u` is real differentiable with
-`\bar∂u = b`, for one constant `b`, and that `‖u‖ ≤ C` on the frontier of `K`. Then `‖u‖ ≤ C` on
-all of `K`. Nothing is assumed at interior points where `‖u‖ ≤ C`. -/
+/-- *The image bound for $`\bar\partial u = b`.* Let $`K \subseteq \mathbb{C}` be compact and
+{lean}`u` continuous on {lean}`K`. Suppose that at every interior point of {lean}`K` where
+$`\|u\| > C`, {lean}`u` is real differentiable with $`\bar\partial u = b`, for one constant
+{lean}`b`, and that $`\|u\| \le C` on the frontier of {lean}`K`. Then $`\|u\| \le C` on all of
+{lean}`K`. Nothing is assumed at interior points where $`\|u\| \le C`. -/
 theorem norm_le_of_conjWirtingerDeriv_apply_one_eq_of_norm_le_frontier {u : ℂ → E} {K : Set ℂ}
     {b : E} {C : ℝ} (hK : IsCompact K) (hu : ContinuousOn u K)
     (hd : ∀ z ∈ interior K, C < ‖u z‖ → DifferentiableAt ℝ u z)
@@ -212,10 +225,11 @@ theorem norm_le_of_conjWirtingerDeriv_apply_one_eq_of_norm_le_frontier {u : ℂ 
   obtain ⟨g, hg, hgu⟩ := exists_dual_vector'' ℝ (u z)
   simpa [hgu] using hℓ g hg z hz
 
-/-- **The image bound for forced discs.** Let `u` be continuous on the closed disc
-`‖z - c‖ ≤ r`, `r > 0`, and solve `u_s + i u_t = G(z, u)` at the points of the open disc where
-`‖u‖ > C`, for a forcing `G` which is a constant `a` wherever `‖w‖ > C`. If `‖u‖ ≤ C` on the
-boundary circle, then `‖u‖ ≤ C` on the whole closed disc. Nothing is assumed where `‖u‖ ≤ C`. -/
+/-- *The image bound for forced discs.* Let {lean}`u` be continuous on the closed disc
+$`\|z - c\| \le r`, $`r > 0`, and solve $`u_s + i u_t = G(z, u)` at the points of the open disc
+where $`\|u\| > C`, for a forcing {lean}`G` which is a constant {lean}`a` wherever $`\|w\| > C`. If
+$`\|u\| \le C` on the boundary circle, then $`\|u\| \le C` on the whole closed disc. Nothing is
+assumed where $`\|u\| \le C`. -/
 theorem norm_le_of_fderiv_one_add_I_smul_fderiv_I_eq_of_norm_le_sphere {u : ℂ → E} {c : ℂ}
     {r : ℝ} {G : ℂ → E → E} {a : E} {C : ℝ} (hr : 0 < r) (hc : ContinuousOn u (closedBall c r))
     (hd : ∀ z ∈ ball c r, C < ‖u z‖ → DifferentiableAt ℝ u z)

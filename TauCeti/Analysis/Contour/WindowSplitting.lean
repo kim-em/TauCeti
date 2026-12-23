@@ -11,39 +11,45 @@ import TauCeti.Analysis.Contour.Cauchy.PrincipalValue.Basic
 import TauCeti.Analysis.Contour.Crossing.Monotonicity
 import TauCeti.Analysis.Contour.Crossing.Windows
 import TauCeti.Analysis.Contour.ExitTime
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Window splitting of the truncated integral at a crossing
 
-At a transverse crossing `γ t₀ = s` — non-zero one-sided derivative limits, unique crossing on
-the window `[l, u]` with `l < t₀ < u` — there are exit-time functions `τL`, `τR` converging to
-`t₀` from each side with exit radius exactly `ε`, such that for every integrand `g` with integrable
-`ε`-truncation the truncated integral over the window eventually splits into the two *plain*
-side integrals:
+At a transverse crossing $`\gamma t_0 = s` — non-zero one-sided derivative limits, unique crossing
+on the window $`[l, u]` with $`l < t_0 < u` — there are exit-time functions $`\tau_L`, $`\tau_R`
+converging to $`t_0` from each side with exit radius exactly $`\varepsilon`, such that for every
+integrand $`g` with integrable $`\varepsilon`-truncation the truncated integral over the window
+eventually splits into the two _plain_ side integrals:
 
-  `∫ l..u, truncated = ∫ l..(τL ε), g (γ v) γ'(v) + ∫ (τR ε)..u, g (γ v) γ'(v)`.
+  $`\int_l^u \text{truncated} = \int_l^{\tau_L(\varepsilon)} g(\gamma(v))\,\gamma'(v)\,dv + \int_{\tau_R(\varepsilon)}^u g(\gamma(v))\,\gamma'(v)\,dv`.
 
-The middle piece `[τL ε, τR ε]` is annihilated — there the curve is inside the `ε`-ball, by
-strict monotonicity of the distance profile up to the exit times — and on the side pieces the
-truncation is inactive, by monotonicity inside the monotone radius and the positive window
-distance bound beyond it.
+The middle piece $`[\tau_L(\varepsilon), \tau_R(\varepsilon)]` is annihilated — there the curve is
+inside the $`\varepsilon`-ball, by strict monotonicity of the distance profile up to the exit times
+— and on the side pieces the truncation is inactive, by monotonicity inside the monotone radius and
+the positive window distance bound beyond it.
 
-The truncated integrand `if ‖γ t - s‖ > ε then g (γ t) * deriv γ t else 0` is the integrand of
-`Contour.HasCauchyPVAt`, so this is the per-window skeleton of the principal-value evaluation:
-consumers add the per-side fundamental-theorem evaluation and the limit of the exit-time terms.
+The truncated integrand
+{forward_lean (ns := TauCeti.Contour)}`fun (γ : ℝ → ℂ) (s : ℂ) (ε t : ℝ) (g : ℂ → ℂ) => if ‖γ t - s‖ > ε then g (γ t) * deriv γ t else 0`
+is the integrand of {name (full := TauCeti.Contour.HasCauchyPVAt)}`Contour.HasCauchyPVAt`, so this
+is the per-window skeleton of the principal-value evaluation: consumers add the per-side
+fundamental-theorem evaluation and the limit of the exit-time terms.
 
 ## Main results
 
-* `Contour.exists_exit_times_truncated_integral_split` — the shared window-splitting core.
+* {forward (full := TauCeti.Contour.exists_exit_times_truncated_integral_split)}`Contour.exists_exit_times_truncated_integral_split`
+  — the shared window-splitting core.
 
 ## Provenance
 
-Migrated from `perCrossing_window_splitting` of `LocalCutoffs.lean` in the AINTLIB
-`LeanModularForms` development, restated for a raw curve with the analytic inputs (non-zero
-one-sided derivative limits, continuity on the window) as hypotheses in place
-of the bundled `ClosedPwC1Immersion`, and the integrability hypothesis quantified over the
-window rather than `[0, 1]`. See N. Hungerbühler, M. Wasem, *Non-integer valued winding numbers
-and a generalized Residue Theorem*, arXiv:1808.00997, §3.
+Migrated from the source's per-crossing window-splitting lemma of the source's local-cutoffs file in
+the AINTLIB LeanModularForms development, restated for a raw curve with the analytic inputs
+(non-zero one-sided derivative limits, continuity on the window) as hypotheses in place of the
+bundled closed piecewise $`C^1` immersion structure, and the integrability hypothesis quantified
+over the window rather than $`[0, 1]`. See N. Hungerbühler, M. Wasem, *Non-integer valued winding
+numbers and a generalized Residue Theorem*, arXiv:1808.00997, §3.
 -/
 
 public section
@@ -55,7 +61,7 @@ namespace TauCeti.Contour
 open Filter MeasureTheory Set Topology
 
 /-- The truncated integral is the plain integral on an interval where the curve stays at
-distance `> ε` almost everywhere. -/
+distance $`> \varepsilon` almost everywhere. -/
 private theorem integral_truncated_eq_of_ae_gt {γ : ℝ → ℂ} {g : ℂ → ℂ} {s : ℂ} {l u ε : ℝ}
     (hlu : l ≤ u) (h_gt : ∀ᵐ t ∂MeasureTheory.volume, t ∈ Ioc l u → ε < ‖γ t - s‖) :
     ∫ t in l..u, (if ‖γ t - s‖ > ε then g (γ t) * deriv γ t else 0) =
@@ -65,7 +71,7 @@ private theorem integral_truncated_eq_of_ae_gt {γ : ℝ → ℂ} {g : ℂ → �
   filter_upwards [h_gt] with t ht htm
   rw [ite_eq_left (ht htm)]
 
-/-- **The monotone exit substrate at a transverse crossing**: a radius `ρ ≤ r` on whose
+/-- *The monotone exit substrate at a transverse crossing*: a radius $`\rho \le r` on whose
 one-sided windows the distance profile is strictly monotone and the curve leaves the crossed
 point. -/
 private theorem exists_monotone_leave_radius {γ : ℝ → ℂ} {s : ℂ} {t₀ r : ℝ}
@@ -104,9 +110,9 @@ private theorem exists_monotone_leave_radius {γ : ℝ → ℂ} {s : ℂ} {t₀ 
     rw [h_at, heq, sub_self, norm_zero] at h_strict
     exact absurd h_strict (lt_irrefl 0)
 
-/-- **The truncated integral vanishes between the two exit points.** With `cₗ < t₀ < cᵣ` inside the
-monotone half-windows and both exit radii equal to `ε`, the curve stays within the closed `ε`-ball
-on `[cₗ, cᵣ]`, so the `ε`-truncation annihilates the integrand there. -/
+/-- *The truncated integral vanishes between the two exit points.* With $`c_l < t_0 < c_r` inside
+the monotone half-windows and both exit radii equal to {lean}`ε`, the curve stays within the closed
+{lean}`ε`-ball on $`[c_l, c_r]`, so the {lean}`ε`-truncation annihilates the integrand there. -/
 private theorem integral_truncated_eq_zero_between_exits {γ : ℝ → ℂ} {g : ℂ → ℂ} {s : ℂ}
     {t₀ ρ ε cₗ cᵣ : ℝ} (hmono : MonotoneOn (fun t => ‖γ t - s‖) (Icc t₀ (t₀ + ρ)))
     (hanti : AntitoneOn (fun t => ‖γ t - s‖) (Icc (t₀ - ρ) t₀))
@@ -128,10 +134,10 @@ private theorem integral_truncated_eq_zero_between_exits {γ : ℝ → ℂ} {g :
       hmono ⟨h_ge.le, le_trans ht.2 hcᵣ.2.le⟩ ⟨hcᵣ.1.le, hcᵣ.2.le⟩ ht.2
     rwa [hεᵣ] at h_bd
 
-/-- **The left window truncation is inert.** On `[t₀ - r, cₗ]`, where `cₗ < t₀` is the left exit
-point with radius `ε`, the curve stays at distance `> ε` almost everywhere — strictly before `cₗ`
-inside the antitone window, and at least `m > ε` beyond it — so the `ε`-truncated integral equals
-the plain one. -/
+/-- *The left window truncation is inert.* On $`[t_0 - r, c_l]`, where $`c_l < t_0` is the left exit
+point with radius {lean}`ε`, the curve stays at distance $`> \varepsilon` almost everywhere —
+strictly before {lean}`cₗ` inside the antitone window, and at least $`m > \varepsilon` beyond it —
+so the {lean}`ε`-truncated integral equals the plain one. -/
 private theorem integral_truncated_eq_of_left_exit {γ : ℝ → ℂ} {g : ℂ → ℂ} {s : ℂ}
     {t₀ ρ l m ε cₗ : ℝ} (h_lb : l ≤ cₗ) (hcₗ : cₗ ∈ Ioo (t₀ - ρ) t₀)
     (hεₗ : ‖γ cₗ - s‖ = ε) (hεm : ε < m)
@@ -149,10 +155,10 @@ private theorem integral_truncated_eq_of_left_exit {γ : ℝ → ℂ} {g : ℂ �
       hanti ⟨h_ge, by linarith [hcₗ.2, h_t_lt]⟩ ⟨hcₗ.1.le, hcₗ.2.le⟩ h_t_lt
     rwa [hεₗ] at h_bd
 
-/-- **The right window truncation is inert.** On `[cᵣ, t₀ + r]`, where `cᵣ > t₀` is the right exit
-point with radius `ε`, the curve stays at distance `> ε` almost everywhere — strictly after `cᵣ`
-inside the monotone window, and at least `m > ε` beyond it — so the `ε`-truncated integral equals
-the plain one. -/
+/-- *The right window truncation is inert.* On $`[c_r, t_0 + r]`, where $`c_r > t_0` is the right
+exit point with radius {lean}`ε`, the curve stays at distance $`> \varepsilon` almost everywhere —
+strictly after {lean}`cᵣ` inside the monotone window, and at least $`m > \varepsilon` beyond it — so
+the {lean}`ε`-truncated integral equals the plain one. -/
 private theorem integral_truncated_eq_of_right_exit {γ : ℝ → ℂ} {g : ℂ → ℂ} {s : ℂ}
     {t₀ ρ u m ε cᵣ : ℝ} (h_ub : cᵣ ≤ u) (hcᵣ : cᵣ ∈ Ioo t₀ (t₀ + ρ))
     (hεᵣ : ‖γ cᵣ - s‖ = ε) (hεm : ε < m)
@@ -167,10 +173,11 @@ private theorem integral_truncated_eq_of_right_exit {γ : ℝ → ℂ} {g : ℂ 
     rwa [hεᵣ] at h_bd
   · exact lt_of_lt_of_le hεm (h_far t ⟨h_gt.le, ht.2⟩)
 
-/-- **The window integral splits at a pair of exit points.** With the norm strictly monotone off
-`t₀` on the window of radius `ρ`, exit points `cₗ`, `cᵣ` on either side at radius exactly `ε`, and
-the norm bounded below by `m > ε` outside that window, the `ε`-truncated integral over
-`[l, u]` is the sum of the two plain side integrals up to the exit points. -/
+/-- *The window integral splits at a pair of exit points.* With the norm strictly monotone off
+{lean}`t₀` on the window of radius {lean}`ρ`, exit points {lean}`cₗ`, {lean}`cᵣ` on either side at
+radius exactly {lean}`ε`, and the norm bounded below by $`m > \varepsilon` outside that window, the
+{lean}`ε`-truncated integral over $`[l, u]` is the sum of the two plain side integrals up to the
+exit points. -/
 private theorem integral_truncated_eq_add_of_exit_points {γ : ℝ → ℂ} {g : ℂ → ℂ} {s : ℂ}
     {t₀ ρ l u m ε cₗ cᵣ : ℝ} (h_lb : l ≤ cₗ) (h_ub : cᵣ ≤ u)
     (hmono : StrictMonoOn (fun t => ‖γ t - s‖) (Icc t₀ (t₀ + ρ)))
@@ -198,12 +205,12 @@ private theorem integral_truncated_eq_add_of_exit_points {γ : ℝ → ℂ} {g :
     integral_truncated_eq_of_left_exit h_lb hcₗ hεₗ hεm hanti h_far_L,
     integral_truncated_eq_of_right_exit h_ub hcᵣ hεᵣ hεm hmono h_far_R]
 
-/-- **Shared window-splitting core.** At a transverse crossing `γ t₀ = s` (non-zero one-sided
-derivative limits `L_R`, `L_L`, unique crossing on the window `[l, u]`), there are
-exit-time functions `τL, τR` tending to `t₀` one-sidedly with exit radius exactly `ε`, such
-that for every integrand `g` with interval-integrable `ε`-truncations on the window, the
-truncated integral over the window eventually equals the sum of the two plain side integrals
-up to the exit times. -/
+/-- *Shared window-splitting core.* At a transverse crossing {lean}`γ t₀ = s` (non-zero one-sided
+derivative limits {lean}`L_R`, {lean}`L_L`, unique crossing on the window $`[l, u]`), there are
+exit-time functions $`\tau_L, \tau_R` tending to {lean}`t₀` one-sidedly with exit radius exactly
+$`\varepsilon`, such that for every integrand {lean}`g` with interval-integrable
+$`\varepsilon`-truncations on the window, the truncated integral over the window eventually equals
+the sum of the two plain side integrals up to the exit times. -/
 theorem exists_exit_times_truncated_integral_split {γ : ℝ → ℂ} {s : ℂ} {l t₀ u : ℝ}
     {L_R L_L : ℂ} (hlt : l < t₀) (htu : t₀ < u) (h_at : γ t₀ = s)
     (hγ_cont : ContinuousOn γ (Icc l u)) (hL_R : L_R ≠ 0) (hL_L : L_L ≠ 0)

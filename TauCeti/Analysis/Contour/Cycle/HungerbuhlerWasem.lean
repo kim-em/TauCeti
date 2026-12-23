@@ -15,68 +15,72 @@ import TauCeti.Analysis.Contour.Residue.SingularPart
 import TauCeti.Data.Finset.Basic
 import TauCeti.MeasureTheory.Function.MetricDerivative.ConstantSpeed
 import TauCeti.Topology.Order.IntermediateValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hungerbühler–Wasem generalized residue theorem for contour cycles
 
-This file lifts HW Thm 3.3 from one parametrized closed curve to a finite formal integer cycle
-`C` of them. For `f` holomorphic on `U ∖ S`, for a finite `S`, and meromorphic at each point of
-`S` on the trace of `C`, a cycle in `U` that is **null-homologous** there, whose curves are
-piecewise-`C¹` immersions rooted off `S` and satisfy the regularity conditions (A′) and (B),
+This file lifts HW Thm 3.3 from one parametrized closed curve to a finite formal integer cycle $`C`
+of them. For $`f` holomorphic on $`U \setminus S`, for a finite $`S`, and meromorphic at each point
+of $`S` on the trace of $`C`, a cycle in $`U` that is *null-homologous* there, whose curves are
+piecewise-$`C^1` immersions rooted off $`S` and satisfy the regularity conditions (A′) and (B),
 
-`PV ∮_C f = 2πi · ∑_{s ∈ S} n_s(C) · Res_s f`,
+$`\operatorname{PV}\oint_C f = 2\pi i \cdot \sum_{s \in S} n_s(C) \cdot \operatorname{Res}_s f`,
 
-each singularity weighted by the **generalized, non-integer** winding number of the cycle about
-it — so the singularities may lie **on** `C`. This extends the single-curve form
-(`TauCeti.Contour.hungerbuhlerWasem_residueTheorem`) to a cycle, the setting in which the paper
-states it. More generally each curve may agree with a monotone or antitone absolutely continuous
-reparametrization of such an immersion, so its speed may vanish, also on `S`: this covers piecewise
-`C¹` curves that stop finitely often, with limiting directions, the regularity conditions then
-being asked of their arclength parametrizations.
+each singularity weighted by the *generalized, non-integer* winding number of the cycle about it —
+so the singularities may lie *on* $`C`. This extends the single-curve form
+({name}`TauCeti.Contour.hungerbuhlerWasem_residueTheorem`) to a cycle, the setting in which the
+paper states it. More generally each curve may agree with a monotone or antitone absolutely
+continuous reparametrization of such an immersion, so its speed may vanish, also on $`S`: this
+covers piecewise $`C^1` curves that stop finitely often, with limiting directions, the regularity
+conditions then being asked of their arclength parametrizations.
 
 Just as for the classical residue theorem for cycles
-(`TauCeti.Contour.Cycle.classicalResidueTheorem_nullHomologous`), this is not the single-curve
-theorem applied generator by generator. Null homology is asked of `C` alone: its generators may
-each wind around the holes of `U`, and the point of allowing formal integer combinations is
-precisely that a cycle can bound while its pieces do not. So the proof runs one rung lower down.
-The singular parts of `f` at the points of `S` in `U` off the trace are split off first
-(`DifferentiableOn.exists_sum_singularParts_off`); holomorphic on the trace, they integrate by the
-classical residue theorem for cycles. What remains is meromorphic at every point of `S` in `U`,
-so a polar-part decomposition `f = g + ∑_{s ∈ S} P_s` of it on `U` is fixed once, and the
-null-homology-free splitting
+({name}`TauCeti.Contour.Cycle.classicalResidueTheorem_nullHomologous`), this is not the single-curve
+theorem applied generator by generator. Null homology is asked of $`C` alone: its generators may
+each wind around the holes of $`U`, and the point of allowing formal integer combinations is
+precisely that a cycle can bound while its pieces do not. So the proof runs one rung lower down. The
+singular parts of $`f` at the points of $`S` in $`U` off the trace are split off first
+({name}`DifferentiableOn.exists_sum_singularParts_off`); holomorphic on the trace, they integrate by
+the classical residue theorem for cycles. What remains is meromorphic at every point of $`S` in
+$`U`, so a polar-part decomposition $`f = g + \sum_{s \in S} P_s` of it on $`U` is fixed once, and
+the null-homology-free splitting
 
-`PV ∮_γ f = ∮_γ g + 2πi · ∑_{s ∈ S} n_s(γ) · Res_s f`
+$`\operatorname{PV}\oint_\gamma f = \oint_\gamma g + 2\pi i \cdot \sum_{s \in S} n_s(\gamma) \cdot \operatorname{Res}_s f`
 
-(`PolarPartDecomposition.hasCauchyPV_analyticRemainder_add_residue_sum_of_eqOn_comp`)
-is summed over the generators with their coefficients — the principal value being additive over
-a cycle by construction (`TauCeti.Contour.Cycle.cauchyPV`). Only then is the analytic remainder
-`g` discharged, by the homology Cauchy theorem for cycles
-(`TauCeti.Contour.Cycle.homologyCauchyTheorem`), which does see the cancellations between
+({name (full := TauCeti.Contour.PolarPartDecomposition.hasCauchyPV_analyticRemainder_add_residue_sum_of_eqOn_comp)}`PolarPartDecomposition.hasCauchyPV_analyticRemainder_add_residue_sum_of_eqOn_comp`)
+is summed over the generators with their coefficients — the principal value being additive over a
+cycle by construction ({name}`TauCeti.Contour.Cycle.cauchyPV`). Only then is the analytic remainder
+$`g` discharged, by the homology Cauchy theorem for cycles
+({name}`TauCeti.Contour.Cycle.homologyCauchyTheorem`), which does see the cancellations between
 generators.
 
-The remaining narrowings of the single-curve form are inherited unchanged: `S` is finite, `f` is
-`MeromorphicAt` at each of its points on the trace of `C`, and each generator is rooted off `S`.
+The remaining narrowings of the single-curve form are inherited unchanged: $`S` is finite, $`f` is
+{name}`MeromorphicAt` at each of its points on the trace of $`C`, and each generator is rooted off
+$`S`.
 
 ## Main results
 
-* `TauCeti.Contour.Cycle.hasCauchyPV_analyticRemainder_add_residue_sum` — the residue sum splits
-  off the cycle's principal value, before any null-homology hypothesis is used.
-* `TauCeti.Contour.Cycle.hungerbuhlerWasem_residueTheorem_comp` — HW Thm 3.3 for a null-homologous
-  cycle of reparametrized immersions, whose speed may vanish.
-* `TauCeti.Contour.Cycle.hungerbuhlerWasem_residueTheorem` — HW Thm 3.3 for a null-homologous
-  cycle of immersions.
-* `TauCeti.Contour.Cycle.hungerbuhlerWasem_residueTheorem_of_simple_poles` — the unconditional
-  regime, conditions (A′) and (B) being automatic at worst-simple poles on the trace.
-* `TauCeti.Contour.Cycle.hungerbuhlerWasem_residueTheorem_of_isPiecewiseC1On` — HW Thm 3.3 for
-  a cycle of piecewise `C¹` curves that stop finitely often, with limiting directions; its
+* {forward}`TauCeti.Contour.Cycle.hasCauchyPV_analyticRemainder_add_residue_sum` — the residue sum
+  splits off the cycle's principal value, before any null-homology hypothesis is used.
+* {forward}`TauCeti.Contour.Cycle.hungerbuhlerWasem_residueTheorem_comp` — HW Thm 3.3 for a
+  null-homologous cycle of reparametrized immersions, whose speed may vanish.
+* {forward}`TauCeti.Contour.Cycle.hungerbuhlerWasem_residueTheorem` — HW Thm 3.3 for a
+  null-homologous cycle of immersions.
+* {forward}`TauCeti.Contour.Cycle.hungerbuhlerWasem_residueTheorem_of_simple_poles` — the
+  unconditional regime, conditions (A′) and (B) being automatic at worst-simple poles on the trace.
+* {forward}`TauCeti.Contour.Cycle.hungerbuhlerWasem_residueTheorem_of_isPiecewiseC1On` — HW Thm 3.3
+  for a cycle of piecewise $`C^1` curves that stop finitely often, with limiting directions; its
   simple-pole form is
-  `TauCeti.Contour.Cycle.hungerbuhlerWasem_residueTheorem_of_isPiecewiseC1On_of_simple_poles`.
+  {forward}`TauCeti.Contour.Cycle.hungerbuhlerWasem_residueTheorem_of_isPiecewiseC1On_of_simple_poles`.
 
 ## Provenance
 
 No formal source is vendored: the statements are assembled here from this repository's
 single-curve Hungerbühler–Wasem theory and its homology Cauchy theorem for cycles, which are
-themselves migrated from the AINTLIB `LeanModularForms` development.
+themselves migrated from the AINTLIB LeanModularForms development.
 
 ## References
 
@@ -92,18 +96,20 @@ namespace TauCeti.Contour.Cycle
 
 variable {f : ℂ → ℂ} {S : Finset ℂ} {U : Set ℂ} {C : Cycle}
 
-/-- **The residue sum splits off a cycle's principal value.** For a fixed polar-part
-decomposition of `f` on `U` at `S`, and a cycle in `U` whose curves are rooted off `S`, each curve
-`γ` agreeing on `[[γ.a, γ.b]]` with `Γ γ ∘ θ γ` for a piecewise-`C¹` immersion `Γ γ` satisfying
-conditions (A′) and (B) and an absolutely continuous, monotone or antitone `θ γ`, the Cauchy
-principal value of `f` along the cycle exists and is the ordinary cycle integral of the analytic
-remainder plus `2πi` times the winding-weighted residue sum. For `Γ γ = γ` and `θ γ = id` the
-curves are themselves immersions; in general their speed may vanish, also on `S`.
+/-- *The residue sum splits off a cycle's principal value.* For a fixed polar-part decomposition of
+{lean}`f` on {lean}`U` at {lean}`S`, and a cycle in {lean}`U` whose curves are rooted off {lean}`S`,
+each curve $`\gamma` agreeing on the unordered parameter interval $`[\![\gamma_a, \gamma_b]\!]` with
+$`\Gamma \gamma \circ \theta \gamma` for a piecewise-$`C^1` immersion $`\Gamma \gamma` satisfying
+conditions (A′) and (B) and an absolutely continuous, monotone or antitone $`\theta \gamma`, the
+Cauchy principal value of {lean}`f` along the cycle exists and is the ordinary cycle integral of the
+analytic remainder plus $`2\pi i` times the winding-weighted residue sum. For
+$`\Gamma \gamma = \gamma` and $`\theta \gamma = id` the curves are themselves immersions; in general
+their speed may vanish, also on {lean}`S`.
 
-Nothing is assumed about null-homology, of the cycle or of its generators: the identity is
-summed from its single-curve form
-(`PolarPartDecomposition.hasCauchyPV_analyticRemainder_add_residue_sum_of_eqOn_comp`)
-over the generators of the cycle, each of which may wind arbitrarily around the holes of `U`. -/
+Nothing is assumed about null-homology, of the cycle or of its generators: the identity is summed
+from its single-curve form
+({name}`PolarPartDecomposition.hasCauchyPV_analyticRemainder_add_residue_sum_of_eqOn_comp`) over the
+generators of the cycle, each of which may wind arbitrarily around the holes of {lean}`U`. -/
 theorem hasCauchyPV_analyticRemainder_add_residue_sum (decomp : PolarPartDecomposition f S U)
     (hU : IsOpen U) (h_ord : ∀ s : S, decomp.order s = meromorphicPolarOrderAt f ↑s)
     (hSU : (S : Set ℂ) ⊆ U) (hCU : IsIn C U)
@@ -137,8 +143,9 @@ theorem hasCauchyPV_analyticRemainder_add_residue_sum (decomp : PolarPartDecompo
   rw [← hval]
   exact HasCauchyPV.of_generators hgen
 
-/-- A function holomorphic off a point `s` off the trace of `C`, such as the singular part of a
-Laurent expansion at `s`, integrates along `C` to `2πi · n_s(C) · Res_s q`. -/
+/-- A function holomorphic off a point {lean}`s` off the trace of {lean}`C`, such as the singular
+part of a Laurent expansion at {lean}`s`, integrates along {lean}`C` to
+$`2\pi i \cdot n_s(C) \cdot \operatorname{Res}_s q`. -/
 private theorem integral_eq_of_analyticOnNhd_compl_singleton {q : ℂ → ℂ} {s : ℂ}
     (hs : s ∉ trace C) (hq : AnalyticOnNhd ℂ q {s}ᶜ) :
     integral q C = 2 * (Real.pi : ℂ) * Complex.I * (windingNumber s C * residue q s) := by
@@ -149,7 +156,8 @@ private theorem integral_eq_of_analyticOnNhd_compl_singleton {q : ℂ → ℂ} {
     (isNullHomologous_univ C)
   rwa [Finset.sum_singleton, smul_eq_mul, smul_eq_mul] at h
 
-/-- The Hungerbühler–Wasem theorem for a cycle, for `f` meromorphic at every point of `S` in `U`. -/
+/-- The Hungerbühler–Wasem theorem for a cycle, for {lean}`f` meromorphic at every point of
+{lean}`S` in {lean}`U`. -/
 private theorem hungerbuhlerWasem_residueTheorem_of_meromorphicAt (hU : IsOpen U) (S : Finset ℂ)
     (hf : DifferentiableOn ℂ f (U \ (S : Set ℂ)))
     (hmero : ∀ s ∈ S, s ∈ U → MeromorphicAt f s) (hCU : IsIn C U)
@@ -186,13 +194,16 @@ private theorem hungerbuhlerWasem_residueTheorem_of_meromorphicAt (hU : IsOpen U
     (PolarPartDecomposition.ofMeromorphic hf' hmero').analyticRemainder_differentiableOn hnull,
     zero_add, hsum] at h
 
-/-- **The Hungerbühler–Wasem theorem for a cycle of reparametrized immersions.** Let `U` be open,
-`S` finite, `f` holomorphic on `U ∖ S` and meromorphic at each point of `S` on the trace of `C`,
-a contour cycle in `U`, **null-homologous** in `U`, whose curves are rooted off `S`, each curve `γ`
-agreeing on `[[γ.a, γ.b]]` with `Γ γ ∘ θ γ` for a piecewise-`C¹` immersion `Γ γ` satisfying
-conditions (A′) and (B) and an absolutely continuous, monotone or antitone `θ γ`. Then
-`PV ∮_C f = 2πi · ∑_{s ∈ S} n_s(C) · Res_s f`. The speed of the curves may vanish, also where
-they meet `S`; for `Γ γ = γ` and `θ γ = id` this is `hungerbuhlerWasem_residueTheorem`. -/
+/-- *The Hungerbühler–Wasem theorem for a cycle of reparametrized immersions.* Let {lean}`U` be
+open, {lean}`S` finite, {lean}`f` holomorphic on $`U \setminus S` and meromorphic at each point of
+{lean}`S` on the trace of {lean}`C`, a contour cycle in {lean}`U`, *null-homologous* in {lean}`U`,
+whose curves are rooted off {lean}`S`, each curve $`\gamma` agreeing on the unordered parameter
+interval $`[\![\gamma_a, \gamma_b]\!]` with $`\Gamma \gamma \circ \theta \gamma` for a
+piecewise-$`C^1` immersion $`\Gamma \gamma` satisfying conditions (A′) and (B) and an absolutely
+continuous, monotone or antitone $`\theta \gamma`. Then
+$`\operatorname{PV}\oint_C f = 2\pi i \cdot \sum_{s \in S} n_s(C) \cdot \operatorname{Res}_s f`. The
+speed of the curves may vanish, also where they meet {lean}`S`; for $`\Gamma \gamma = \gamma` and
+$`\theta \gamma = id` this is {forward}`hungerbuhlerWasem_residueTheorem`. -/
 theorem hungerbuhlerWasem_residueTheorem_comp (hU : IsOpen U) (S : Finset ℂ)
     (hf : DifferentiableOn ℂ f (U \ (S : Set ℂ)))
     (hmero : ∀ s ∈ S, s ∈ trace C → MeromorphicAt f s) (hCU : IsIn C U)
@@ -243,29 +254,30 @@ theorem hungerbuhlerWasem_residueTheorem_comp (hU : IsOpen U) (S : Finset ℂ)
       hres (fun s ↦ windingNumber s C) fun s hs ↦ isNullHomologous_iff.mp hnull s hs, mul_add,
       Finset.mul_sum, Finset.mul_sum]
 
-/-- **The Hungerbühler–Wasem generalized residue theorem for a contour cycle** (HW Thm 3.3).
-Let `U` be open, `S` finite, `f` holomorphic on `U ∖ S` and meromorphic at each point of
-`S` on the trace of `C`, a contour cycle in `U`, **null-homologous** in `U`, whose curves are
-piecewise-`C¹` immersions rooted off `S` and satisfy conditions (A′) and (B). The points of `S` in
-`U` off the trace may be isolated singularities of any kind. Then the Cauchy
-principal value of `f` along `C` exists and
+/-- *The Hungerbühler–Wasem generalized residue theorem for a contour cycle* (HW Thm 3.3). Let
+{lean}`U` be open, {lean}`S` finite, {lean}`f` holomorphic on $`U \setminus S` and meromorphic at
+each point of {lean}`S` on the trace of {lean}`C`, a contour cycle in {lean}`U`, *null-homologous*
+in {lean}`U`, whose curves are piecewise-$`C^1` immersions rooted off {lean}`S` and satisfy
+conditions (A′) and (B). The points of {lean}`S` in {lean}`U` off the trace may be isolated
+singularities of any kind. Then the Cauchy principal value of {lean}`f` along {lean}`C` exists and
 
-`PV ∮_C f = 2πi · ∑_{s ∈ S} n_s(C) · Res_s f`,
+$`\operatorname{PV}\oint_C f = 2\pi i \cdot \sum_{s \in S} n_s(C) \cdot \operatorname{Res}_s f`,
 
-each singularity weighted by the **generalized** winding number of `C` about it. The
-singularities are allowed to lie **on** `C`, where those weights are in general not integers and
+each singularity weighted by the *generalized* winding number of {lean}`C` about it. The
+singularities are allowed to lie *on* {lean}`C`, where those weights are in general not integers and
 the contour integral only exists as a principal value.
 
 Null-homology is asked of the cycle only, never of its generators, so the theorem covers the
 combinations that make cycles worth having: a difference of two homologous loops around a hole of
-`U`, neither of them null-homologous, is null-homologous. Its `S = ∅` case is the homology Cauchy
-theorem for cycles
-(`TauCeti.Contour.Cycle.homologyCauchyTheorem`), and its one-generator case is the single-curve
-theorem `TauCeti.Contour.hungerbuhlerWasem_residueTheorem`. Where the trace of `C` avoids `S`
-the principal value is an ordinary integral and the statement is the classical residue theorem
-for cycles (`TauCeti.Contour.Cycle.classicalResidueTheorem_nullHomologous`), which needs neither
-immersions nor the conditions. Curves whose speed vanishes are covered by
-`hungerbuhlerWasem_residueTheorem_comp` and `hungerbuhlerWasem_residueTheorem_of_isPiecewiseC1On`.
+{lean}`U`, neither of them null-homologous, is null-homologous. Its $`S = \emptyset` case is the
+homology Cauchy theorem for cycles ({name}`TauCeti.Contour.Cycle.homologyCauchyTheorem`), and its
+one-generator case is the single-curve theorem
+{name}`TauCeti.Contour.hungerbuhlerWasem_residueTheorem`. Where the trace of {lean}`C` avoids
+{lean}`S` the principal value is an ordinary integral and the statement is the classical residue
+theorem for cycles ({name}`TauCeti.Contour.Cycle.classicalResidueTheorem_nullHomologous`), which
+needs neither immersions nor the conditions. Curves whose speed vanishes are covered by
+{name}`hungerbuhlerWasem_residueTheorem_comp` and
+{forward}`hungerbuhlerWasem_residueTheorem_of_isPiecewiseC1On`.
 -/
 theorem hungerbuhlerWasem_residueTheorem (hU : IsOpen U) (S : Finset ℂ)
     (hf : DifferentiableOn ℂ f (U \ (S : Set ℂ)))
@@ -281,15 +293,15 @@ theorem hungerbuhlerWasem_residueTheorem (hU : IsOpen U) (S : Finset ℂ)
     (fun _ _ ↦ LipschitzWith.id.lipschitzOnWith.absolutelyContinuousOnInterval)
     (fun _ _ ↦ .inl monotoneOn_id) (fun _ _ _ _ ↦ rfl) hbase hnull hA hB
 
-/-- **The generalized residue theorem for a contour cycle with simple poles** — HW Thm 3.3's
-unconditional regime for cycles. When every prescribed singularity on the trace of `C` is at worst
-a simple pole, conditions (A′) and (B) hold automatically along each curve of the cycle
-(`TauCeti.Contour.conditionAprime_of_simple_poles`,
-`TauCeti.Contour.conditionB_of_simple_poles`), leaving no regularity hypotheses beyond the
-immersions. This is the form the argument principle consumes, a logarithmic derivative having
-only simple poles. Off the trace the singularities may be isolated singularities of any kind; none
-is required to lie in `U`, and no hypothesis is imposed on `f` at those outside `U`: they carry
-winding number zero by null-homology and drop out of the sum. -/
+/-- *The generalized residue theorem for a contour cycle with simple poles* — HW Thm 3.3's
+unconditional regime for cycles. When every prescribed singularity on the trace of {lean}`C` is at
+worst a simple pole, conditions (A′) and (B) hold automatically along each curve of the cycle
+({name}`TauCeti.Contour.conditionAprime_of_simple_poles`,
+{name}`TauCeti.Contour.conditionB_of_simple_poles`), leaving no regularity hypotheses beyond the
+immersions. This is the form the argument principle consumes, a logarithmic derivative having only
+simple poles. Off the trace the singularities may be isolated singularities of any kind; none is
+required to lie in {lean}`U`, and no hypothesis is imposed on {lean}`f` at those outside {lean}`U`:
+they carry winding number zero by null-homology and drop out of the sum. -/
 theorem hungerbuhlerWasem_residueTheorem_of_simple_poles (hU : IsOpen U) (S : Finset ℂ)
     (hf : DifferentiableOn ℂ f (U \ (S : Set ℂ)))
     (hmero : ∀ s ∈ S, s ∈ trace C → MeromorphicAt f s) (hCU : IsIn C U)
@@ -310,14 +322,18 @@ theorem hungerbuhlerWasem_residueTheorem_of_simple_poles (hU : IsOpen U) (S : Fi
     (fun γ hγ ↦ conditionB_of_simple_poles hU (hγU γ hγ) hf
       (fun s hs htrace ↦ h_simple s hs (mem_trace_iff.mpr ⟨γ, hγ, htrace⟩)))
 
-/-- **The Hungerbühler–Wasem theorem for a cycle whose curves stop.** Let each curve `γ` of the
-cycle, parametrized with `γ.a ≤ γ.b`, be piecewise `C¹` with `deriv γ t = 0` for only finitely
-many `t ∈ [γ.a, γ.b]`, among them every point where `γ` is not differentiable, at each of which
-the unit tangent `‖γ'‖⁻¹ • γ'` has a limit from the right if `t < γ.b`, and from the left if
-`γ.a < t`, and let its arclength parametrization `naturalParameterization γ (Icc γ.a γ.b) γ.a`
+/-- *The Hungerbühler–Wasem theorem for a cycle whose curves stop.* Let each curve $`\gamma` of the
+cycle, parametrized with $`\gamma_a \le \gamma_b`, be piecewise $`C^1` with
+$`\operatorname{deriv}(\gamma, t) = 0` for only finitely many $`t \in [\gamma_a, \gamma_b]`, among
+them every point where $`\gamma` is not differentiable, at each of which the unit tangent
+$`\lVert\gamma'\rVert^{-1} \cdot \gamma'` has a limit from the right if $`t < \gamma_b`, and from
+the left if $`\gamma_a < t`, and let its arclength parametrization
+{lean}`fun γ : AbsolutelyContinuousClosedCurve => naturalParameterization γ (Icc γ.a γ.b) γ.a`
 satisfy conditions (A′) and (B) on the length interval. Under the other hypotheses of
-`hungerbuhlerWasem_residueTheorem`, `PV ∮_C f = 2πi · ∑_{s ∈ S} n_s(C) · Res_s f`. Its
-one-generator case is `TauCeti.Contour.hungerbuhlerWasem_residueTheorem_of_isPiecewiseC1On`. -/
+{name}`hungerbuhlerWasem_residueTheorem`,
+$`\operatorname{PV}\oint_C f = 2\pi i \cdot \sum_{s \in S} n_s(C) \cdot \operatorname{Res}_s f`. Its
+one-generator case is {name}`TauCeti.Contour.hungerbuhlerWasem_residueTheorem_of_isPiecewiseC1On`.
+-/
 theorem hungerbuhlerWasem_residueTheorem_of_isPiecewiseC1On (hU : IsOpen U) (S : Finset ℂ)
     (hf : DifferentiableOn ℂ f (U \ (S : Set ℂ)))
     (hmero : ∀ s ∈ S, s ∈ trace C → MeromorphicAt f s) (hCU : IsIn C U)
@@ -357,11 +373,11 @@ theorem hungerbuhlerWasem_residueTheorem_of_isPiecewiseC1On (hU : IsOpen U) (S :
   · rw [hθa, hθb]
     exact hB γ hγC
 
-/-- **The generalized residue theorem for a cycle with simple poles whose curves stop**: for `C`
-as in `hungerbuhlerWasem_residueTheorem_of_isPiecewiseC1On`, when every prescribed singularity on
-the trace of `C` is at worst a simple pole of `f`, conditions (A′) and (B) hold automatically along
-the arclength parametrizations of its curves, leaving no regularity hypotheses beyond the
-one-sided limits of the unit tangents where the curves stop. -/
+/-- *The generalized residue theorem for a cycle with simple poles whose curves stop*: for {lean}`C`
+as in {name}`hungerbuhlerWasem_residueTheorem_of_isPiecewiseC1On`, when every prescribed singularity
+on the trace of {lean}`C` is at worst a simple pole of {lean}`f`, conditions (A′) and (B) hold
+automatically along the arclength parametrizations of its curves, leaving no regularity hypotheses
+beyond the one-sided limits of the unit tangents where the curves stop. -/
 theorem hungerbuhlerWasem_residueTheorem_of_isPiecewiseC1On_of_simple_poles (hU : IsOpen U)
     (S : Finset ℂ) (hf : DifferentiableOn ℂ f (U \ (S : Set ℂ)))
     (hmero : ∀ s ∈ S, s ∈ trace C → MeromorphicAt f s) (hCU : IsIn C U)

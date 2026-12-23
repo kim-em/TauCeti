@@ -9,32 +9,35 @@ public import Mathlib.Analysis.Convex.Deriv
 public import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convex functions bounded above on a whole space are constant
 
-A convex function `f : E → 𝕜` on a vector space over an ordered field `𝕜` which is bounded above
-on one ray `x + σ • d`, `σ ≥ 0`, does not increase along the direction `d` from any point
-(`ConvexOn.map_add_smul_le_of_forall_le`): it is then bounded
-above, by `B` say, on the parallel ray from `y`, and `y + σ • d` lies on the segment from `y` to
-`y + (m σ) • d` at the fraction `1 / m`, so `f (y + σ • d) - f y ≤ (B - f y) / m` for every
-`m ≥ 1`. In particular a convex function which is bounded above on the whole space is constant
-(`ConvexOn.eq_of_bddAbove`).
+A convex function $`f : E \to \mathbb{k}` on a vector space over an ordered field $`\mathbb{k}`
+which is bounded above on one ray $`x + \sigma \cdot d`, $`\sigma \ge 0`, does not increase along
+the direction $`d` from any point ({forward}`ConvexOn.map_add_smul_le_of_forall_le`): it is then
+bounded above, by $`B` say, on the parallel ray from $`y`, and $`y + \sigma \cdot d` lies on the
+segment from $`y` to $`y + (m \sigma) \cdot d` at the fraction $`1 / m`, so
+$`f (y + \sigma \cdot d) - f y \le (B - f y) / m` for every $`m \ge 1`. In particular a convex
+function which is bounded above on the whole space is constant ({forward}`ConvexOn.eq_of_bddAbove`).
 
-This is the elementary form of the maximum principle used for convexity arguments on a whole
-line. A nonnegative function with `f'' ≥ κ f` for some `κ > 0` is convex, so if it is bounded it
-is constant; then `f'' = 0`, and `κ f ≤ 0` forces `f = 0`
-(`TauCeti.eq_zero_of_hasDerivAt_of_mul_le_of_bddAbove`).
+This is the elementary form of the maximum principle used for convexity arguments on a whole line. A
+nonnegative function with $`f'' \ge \kappa f` for some $`\kappa > 0` is convex, so if it is bounded
+it is constant; then $`f'' = 0`, and $`\kappa f \le 0` forces $`f = 0`
+({forward}`TauCeti.eq_zero_of_hasDerivAt_of_mul_le_of_bddAbove`).
 -/
 
 public section
 
 open Set
 
-/-- **Directions of non-increase.** Let `f : E → 𝕜` be convex on a whole vector space over an
-ordered field `𝕜`. If `f` is bounded above on the ray `x + σ • d`, `σ ≥ 0`, from one point `x`,
-then `f` does not increase along `d` from any point: `f (y + σ • d) ≤ f y` for every `y` and
-`σ ≥ 0`. -/
+/-- *Directions of non-increase.* Let $`f : E \to \mathbb{k}` be convex on a whole vector space over
+an ordered field {lean}`𝕜`. If {lean}`f` is bounded above on the ray $`x + \sigma \cdot d`,
+$`\sigma \ge 0`, from one point {lean}`x`, then {lean}`f` does not increase along {lean}`d` from any
+point: {lean}`f (y + σ • d) ≤ f y` for every {lean}`y` and $`\sigma \ge 0`. -/
 theorem ConvexOn.map_add_smul_le_of_forall_le {𝕜 E : Type*} [Field 𝕜] [LinearOrder 𝕜]
     [IsStrictOrderedRing 𝕜] [AddCommGroup E] [Module 𝕜 E]
     {f : E → 𝕜} (hf : ConvexOn 𝕜 univ f) {x d : E} {C : 𝕜}
@@ -75,7 +78,7 @@ theorem ConvexOn.map_add_smul_le_of_forall_le {𝕜 E : Type*} [Field 𝕜] [Lin
   rw [mul_inv_cancel_left₀ hm.ne'] at hmul
   exact hmΔ.not_ge hmul
 
-/-- **A convex function bounded above is constant.** A convex function on a whole vector space
+/-- *A convex function bounded above is constant.* A convex function on a whole vector space
 over an ordered field whose values are bounded above takes the same value at any two points. -/
 theorem ConvexOn.eq_of_bddAbove {𝕜 E : Type*} [Field 𝕜] [LinearOrder 𝕜]
     [IsStrictOrderedRing 𝕜] [AddCommGroup E] [Module 𝕜 E] {f : E → 𝕜}
@@ -90,8 +93,9 @@ theorem ConvexOn.eq_of_bddAbove {𝕜 E : Type*} [Field 𝕜] [LinearOrder 𝕜]
 
 namespace TauCeti
 
-/-- **A bounded nonnegative function with `f'' ≥ κ f` vanishes.** Let `f : ℝ → ℝ` be twice
-differentiable, nonnegative and bounded above, with `κ f ≤ f''` for some `κ > 0`. Then `f = 0`. -/
+/-- *A bounded nonnegative function with $`f'' \ge \kappa f` vanishes.* Let
+$`f : \mathbb{R} \to \mathbb{R}` be twice differentiable, nonnegative and bounded above, with
+$`\kappa f \le f''` for some $`\kappa > 0`. Then $`f = 0`. -/
 theorem eq_zero_of_hasDerivAt_of_mul_le_of_bddAbove {f f' f'' : ℝ → ℝ} {κ : ℝ} (hκ : 0 < κ)
     (hf : ∀ x, HasDerivAt f (f' x) x) (hf' : ∀ x, HasDerivAt f' (f'' x) x)
     (hle : ∀ x, κ * f x ≤ f'' x) (h0 : ∀ x, 0 ≤ f x) (hb : BddAbove (range f)) (x : ℝ) :

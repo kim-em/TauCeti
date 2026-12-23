@@ -7,37 +7,40 @@ module
 
 public import Mathlib.Analysis.Convex.KreinMilman
 import TauCeti.Analysis.Convex.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extreme points maximizing a continuous linear functional, and Milman's converse
 
-In a Hausdorff locally convex real space, a continuous linear functional `l` attains its maximum
-on a nonempty compact set `s` at an extreme point of `s`
-(`IsCompact.exists_mem_extremePoints_isMaxOn`), and likewise its minimum
-(`IsCompact.exists_mem_extremePoints_isMinOn`). The maximizers of `l` form a compact exposed
-subset of `s`, which has an extreme point by the Krein–Milman lemma
-(`IsCompact.extremePoints_nonempty`), and extreme points of an extreme subset are extreme points
-of `s`.
+In a Hausdorff locally convex real space, a continuous linear functional $`l` attains its maximum on
+a nonempty compact set $`s` at an extreme point of $`s`
+({forward}`IsCompact.exists_mem_extremePoints_isMaxOn`), and likewise its minimum
+({forward}`IsCompact.exists_mem_extremePoints_isMinOn`). The maximizers of $`l` form a compact
+exposed subset of $`s`, which has an extreme point by the Krein–Milman lemma
+({name}`IsCompact.extremePoints_nonempty`), and extreme points of an extreme subset are extreme
+points of $`s`.
 
 For a polytope this says that a linear functional is minimized at a vertex. This is what makes the
 normal cones at the vertices of a polytope cover the whole space.
 
 Milman's converse to the Krein–Milman theorem
-(`TauCeti.extremePoints_closure_convexHull_subset_closure`): if the closed convex hull of a set `F`
-is compact, every extreme point of it lies in the closure of `F`. Mathlib's
-`closure_convexHull_extremePoints` says that a compact convex set is the closed convex hull of its
-extreme points; the converse says that the closure of the extreme points is the smallest closed set
-whose closed convex hull is the given set. In representation theory it shows that an extreme point
-of a compact convex set of positive-definite functions, approximated by convex combinations of a
-family of such functions, is approximated by single members of the family.
+({forward}`TauCeti.extremePoints_closure_convexHull_subset_closure`): if the closed convex hull of a
+set $`F` is compact, every extreme point of it lies in the closure of $`F`. Mathlib's
+{name}`closure_convexHull_extremePoints` says that a compact convex set is the closed convex hull of
+its extreme points; the converse says that the closure of the extreme points is the smallest closed
+set whose closed convex hull is the given set. In representation theory it shows that an extreme
+point of a compact convex set of positive-definite functions, approximated by convex combinations of
+a family of such functions, is approximated by single members of the family.
 
 ## References
 
-* R. T. Rockafellar, *Convex Analysis*, Princeton University Press, 1970, Section 32 (maxima of
+* R. T. Rockafellar, _Convex Analysis_, Princeton University Press, 1970, Section 32 (maxima of
   convex functions at extreme points, in finite dimension).
-* R. R. Phelps, *Lectures on Choquet's Theorem*, second edition, Lecture Notes in Mathematics 1757,
+* R. R. Phelps, _Lectures on Choquet's Theorem_, second edition, Lecture Notes in Mathematics 1757,
   Springer, 2001, Proposition 1.5 (Milman's converse).
-* B. Bekka, P. de la Harpe and A. Valette, *Kazhdan's Property (T)*, Cambridge University Press,
+* B. Bekka, P. de la Harpe and A. Valette, _Kazhdan's Property (T)_, Cambridge University Press,
   2008, proof of Proposition F.1.4.
 -/
 
@@ -69,12 +72,12 @@ theorem IsCompact.exists_mem_extremePoints_isMinOn (hs : IsCompact s) (hne : s.N
 
 namespace TauCeti
 
-/-- **Milman's converse to the Krein–Milman theorem**: in a Hausdorff locally convex real space, if
-the closed convex hull of a set `F` is compact, then every extreme point of that closed convex hull
-lies in the closure of `F`.
+/-- *Milman's converse to the Krein–Milman theorem*: in a Hausdorff locally convex real space, if
+the closed convex hull of a set {lean}`F` is compact, then every extreme point of that closed convex
+hull lies in the closure of {lean}`F`.
 
-Compactness cannot be dropped: in `ℓ²` the closed convex hull of the standard basis vectors
-contains `0` as an extreme point, but `0` is not in the closure of the basis vectors. -/
+Compactness cannot be dropped: in $`\mathcal{l}^2` the closed convex hull of the standard basis
+vectors contains $`0` as an extreme point, but $`0` is not in the closure of the basis vectors. -/
 theorem extremePoints_closure_convexHull_subset_closure {F : Set E}
     (hF : IsCompact (closure (convexHull ℝ F))) :
     (closure (convexHull ℝ F)).extremePoints ℝ ⊆ closure F := by

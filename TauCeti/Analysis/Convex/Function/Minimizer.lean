@@ -14,18 +14,20 @@ import TauCeti.Topology.MetricSpace.Pseudo.Cauchy
 import TauCeti.Topology.Order.IsLUB
 import TauCeti.Topology.Semicontinuity.Sequences
 
+set_option doc.verso true
+
 /-!
 # Minimizers of uniformly and strongly convex functions
 
 A lower semicontinuous strongly convex function with positive modulus attains its
 minimum uniquely on a nonempty complete set.
 
-The Cauchy and attainment arguments also apply to bounded-below uniformly convex
-functions whose modulus is positive at every positive radius.
-They use the same midpoint estimate as the resolvent proof
-`TauCeti.moreauYosidaResolvent_nonempty_of_convexAlong`. See Ambrosio, Gigli and
-Savaré, *Gradient Flows in Metric Spaces and in the Space of Probability Measures*,
-2nd ed., Section 2.4, Lemma 4.1.1 and Theorem 4.1.2.
+The Cauchy and attainment arguments also apply to bounded-below uniformly convex functions whose
+modulus is positive at every positive radius. They use the same midpoint estimate as the resolvent
+proof
+{name (scope := "TauCeti.Analysis.GradientFlow.MoreauYosida.Convex")}`TauCeti.moreauYosidaResolvent_nonempty_of_convexAlong`.
+See Ambrosio, Gigli and Savaré, _Gradient Flows in Metric Spaces and in the Space of Probability
+Measures_, 2nd ed., Section 2.4, Lemma 4.1.1 and Theorem 4.1.2.
 -/
 
 public section

@@ -17,107 +17,116 @@ public import TauCeti.Topology.Frontier
 import TauCeti.Topology.Maps.Proper.Basic
 import TauCeti.Topology.Maps.Proper.Metric
 import TauCeti.Topology.Semicontinuity.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The local-to-global principle for convexity
 
-Let `f : X → E` be a continuous proper map from a connected Hausdorff space to a
-finite-dimensional real normed space. Suppose that `f` is *locally convex*: every point of `X`
-lies in an open set `U` (a *convexity chart*, `TauCeti.IsConvexChart f U`) such that
+Let $`f : X \to E` be a continuous proper map from a connected Hausdorff space to a
+finite-dimensional real normed space. Suppose that $`f` is _locally convex_: every point of $`X`
+lies in an open set $`U` (a _convexity chart_, {forward}`TauCeti.IsConvexChart` of $`f` and $`U`)
+such that
 
-* the image `f '' U` is convex,
-* `f` maps every open subset of `U` onto a relatively open subset of `f '' U`, and
-* every fibre `U ∩ f ⁻¹' {v}` of `f` in `U` is preconnected.
+* the image $`f '' U` is convex,
+* $`f` maps every open subset of $`U` onto a relatively open subset of $`f '' U`, and
+* every fibre {forward_lean}`U ∩ f ⁻¹' {v}` of $`f` in $`U` is preconnected.
 
-Then `f` is globally convex: its image is convex
-(`IsProperMap.convex_range_of_isConvexChart`) and all of its fibres are preconnected, so connected
-over points of the image (`IsProperMap.isPreconnected_preimage_singleton_of_isConvexChart`).
-This is the local-to-global principle of Condevaux, Dazord and Molino and of Hilgert, Neeb and
-Plank, the global step of their proofs of the convexity theorems of Atiyah, Guillemin–Sternberg and
-Kirwan for moment maps: there, near each point, the moment map is open onto a convex cone with
-connected fibres, and then a neighbourhood of the point is a convexity chart
-(`TauCeti.exists_isConvexChart_inter_preimage_ball`). For a closed embedding `f` it is the theorem
-of Tietze and Nakajima that a closed connected locally convex subset of `ℝⁿ` is convex.
+Then $`f` is globally convex: its image is convex
+({forward}`IsProperMap.convex_range_of_isConvexChart`) and all of its fibres are preconnected, so
+connected over points of the image
+({forward}`IsProperMap.isPreconnected_preimage_singleton_of_isConvexChart`). This is the
+local-to-global principle of Condevaux, Dazord and Molino and of Hilgert, Neeb and Plank, the global
+step of their proofs of the convexity theorems of Atiyah, Guillemin–Sternberg and Kirwan for moment
+maps: there, near each point, the moment map is open onto a convex cone with connected fibres, and
+then a neighbourhood of the point is a convexity chart
+({forward}`TauCeti.exists_isConvexChart_inter_preimage_ball`). For a closed embedding $`f` it is the
+theorem of Tietze and Nakajima that a closed connected locally convex subset of $`\mathbb{R}^n` is
+convex.
 
-More generally, `f` may take its values in a convex open set `W ⊆ E` and be proper only as a map to
-`W` (`IsProperMap.convex_range_of_codRestrict_of_isConvexChart`,
-`IsProperMap.isPreconnected_preimage_singleton_of_codRestrict_of_isConvexChart`); the statements
-above are the case `W = E`. A proper map restricted to the preimage of a convex open set `W` is of
-this kind. This is the form in which the principle enters the proof of Kirwan's convexity theorem,
-where it is applied to the torus moment map of a symplectic cross-section, which is proper only as
-a map to an open subset of the Weyl chamber.
+More generally, $`f` may take its values in a convex open set $`W \subseteq E` and be proper only as
+a map to $`W` ({forward}`IsProperMap.convex_range_of_codRestrict_of_isConvexChart`,
+{forward}`IsProperMap.isPreconnected_preimage_singleton_of_codRestrict_of_isConvexChart`); the
+statements above are the case $`W = E`. A proper map restricted to the preimage of a convex open set
+$`W` is of this kind. This is the form in which the principle enters the proof of Kirwan's convexity
+theorem, where it is applied to the torus moment map of a symplectic cross-section, which is proper
+only as a map to an open subset of the Weyl chamber.
 
 ## Proof
 
-The proof is a metric argument in the spirit of Hilgert, Neeb and Plank. Two points are *linked*
-when they lie in a common convexity chart, and the *chain distance* `ρ x y` is the infimum of the
-lengths `∑ ‖f xᵢ - f xᵢ₊₁‖` of chains of linked points from `x` to `y`. Connectedness of `X` makes
-it finite, and it is at least `‖f x - f y‖`. Its key properties are:
+The proof is a metric argument in the spirit of Hilgert, Neeb and Plank. Two points are _linked_
+when they lie in a common convexity chart, and the _chain distance_ $`\rho x y` is the infimum of
+the lengths $`\sum \|f(x_i) - f(x_{i+1})\|` of chains of linked points from $`x` to $`y`.
+Connectedness of $`X` makes it finite, and it is at least $`\|f x - f y\|`. Its key properties are:
 
-* `ρ` is continuous, and it equals `‖f a - f b‖` for points `a, b` of a common chart.
-* (Midpoints.) For `t ∈ [0, 1]` there is a point `m` with `ρ x m = t ρ x y` and
-  `ρ m y = (1 - t) ρ x y`: split almost minimal chains at the fraction `t` of their length, and take
-  a cluster point of the splitting points. Their images lie in the ellipse
-  `{v | ‖f x - v‖ + ‖v - f y‖ ≤ ρ x y + δ}` for small errors `δ`, so they lie in a compact set as
-  soon as one such ellipse lies in `W`, `f` being proper into `W`.
-* (Local rigidity.) Fibre components of `f` are compact. The convexity charts meeting the fibre
-  component `C` of a point `p` glue, after shrinking to the preimage of a small ball, to one
-  convexity chart `N` containing `C`, whose fibre through `p` is exactly `C`. Separating `C` from
-  the rest of its fibre, a chain from `p` that leaves `N` crosses a frontier through a segment of
-  some chart, so points `a` with `ρ p a` small lie in `N`. Then `ρ a b = ‖f a - f b‖` whenever
-  `ρ p a` and `ρ p b` are small, uniformly for `p` in a compact set.
-* (Straightening.) Repeated midpoints cut `x, y` into `n` steps `zᵢ` of chain length `ρ x y / n`.
-  When the steps are shorter than the rigidity radius, the images of three consecutive points are
-  spaced by `ρ x y / n` and their outer distance is `2 ρ x y / n`, so in a strictly convex norm the
-  steps `f zᵢ₊₁ - f zᵢ` are all equal and `‖f y - f x‖ = ρ x y`.
+* $`\rho` is continuous, and it equals $`\|f a - f b\|` for points $`a, b` of a common chart.
+* (Midpoints.) For $`t \in [0, 1]` there is a point $`m` with $`\rho x m = t \rho x y` and
+  $`\rho m y = (1 - t) \rho x y`: split almost minimal chains at the fraction $`t` of their length,
+  and take a cluster point of the splitting points. Their images lie in the ellipse
+  $`\{v \mid \|f(x) - v\| + \|v - f(y)\| \le \rho(x, y) + \delta\}` for small errors $`\delta`, so
+  they lie in a compact set as soon as one such ellipse lies in $`W`, $`f` being proper into $`W`.
+* (Local rigidity.) Fibre components of $`f` are compact. The convexity charts meeting the fibre
+  component $`C` of a point $`p` glue, after shrinking to the preimage of a small ball, to one
+  convexity chart $`N` containing $`C`, whose fibre through $`p` is exactly $`C`. Separating $`C`
+  from the rest of its fibre, a chain from $`p` that leaves $`N` crosses a frontier through a
+  segment of some chart, so points $`a` with $`\rho p a` small lie in $`N`. Then
+  $`\rho a b = \|f a - f b\|` whenever $`\rho p a` and $`\rho p b` are small, uniformly for $`p` in
+  a compact set.
+* (Straightening.) Repeated midpoints cut $`x, y` into $`n` steps $`z_i` of chain length
+  $`\rho x y / n`. When the steps are shorter than the rigidity radius, the images of three
+  consecutive points are spaced by $`\rho x y / n` and their outer distance is $`2 \rho x y / n`, so
+  in a strictly convex norm the steps $`f z_{i+1} - f z_i` are all equal and
+  $`\|f y - f x\| = \rho x y`.
 
-This applies to every pair `x, y` some ellipse of which, with parameter larger than `ρ x y`, lies in
-`W`. The pairs with `ρ x y = ‖f x - f y‖` form a clopen set: it is closed by continuity, and open
-because for such a pair the degenerate ellipse with parameter `ρ x y` is the segment `[f x, f y]`,
-a compact subset of the convex open set `W`, so the slightly larger ellipses of all nearby pairs
-lie in `W` as well. Hence `ρ x y = ‖f x - f y‖` everywhere.
+This applies to every pair $`x, y` some ellipse of which, with parameter larger than $`\rho x y`,
+lies in $`W`. The pairs with $`\rho x y = \|f x - f y\|` form a clopen set: it is closed by
+continuity, and open because for such a pair the degenerate ellipse with parameter $`\rho x y` is
+the segment $`[f(x), f(y)]`, a compact subset of the convex open set $`W`, so the slightly larger
+ellipses of all nearby pairs lie in $`W` as well. Hence $`\rho x y = \|f x - f y\|` everywhere.
 
-So the image of the midpoint at fraction `t` is the point of `[f x, f y]` at fraction `t`, which
-proves convexity, and two points of a fibre have chain distance `0`, so by local rigidity they lie
-in the same fibre component. The general finite-dimensional statement follows by transporting the
-norm to a Euclidean one.
+So the image of the midpoint at fraction $`t` is the point of $`[f(x), f(y)]` at fraction $`t`,
+which proves convexity, and two points of a fibre have chain distance $`0`, so by local rigidity
+they lie in the same fibre component. The general finite-dimensional statement follows by
+transporting the norm to a Euclidean one.
 
 ## Main definitions
 
-* `TauCeti.IsConvexChart f U`: `U` is a convexity chart of `f`.
+* {forward}`TauCeti.IsConvexChart` of $`f` and $`U`: $`U` is a convexity chart of $`f`.
 
 ## Main results
 
-* `TauCeti.IsConvexChart.isPreconnected_inter_preimage`: in a convexity chart, the preimage of a
-  preconnected subset of the image is preconnected.
-* `TauCeti.exists_isConvexChart_inter_preimage_ball`: a map that is open onto a convex set near a
-  point, with preconnected fibres there, has a convexity chart around that point.
-* `Convex.linear_image_ball_inter_mem_nhdsWithin`: a real linear functional maps the trace on a
-  convex set of a ball around one of its points onto a relative neighbourhood of the image point.
-* `TauCeti.IsConvexChart.linearMap_comp`: a convexity chart of a map is one of its composite with
-  any real linear functional.
-* `TauCeti.IsConvexChart.source_inter_preimage`: convexity charts of a map read in a chart give
-  convexity charts of the map.
-* `TauCeti.isConvexChart_source_inter_preimage`: a map reading as an open linear map in a chart
-  has the preimages of open convex sets as convexity charts.
-* `IsProperMap.convex_range_of_codRestrict_of_isConvexChart`: a locally convex map from a
+* {forward}`TauCeti.IsConvexChart.isPreconnected_inter_preimage`: in a convexity chart, the preimage
+  of a preconnected subset of the image is preconnected.
+* {forward}`TauCeti.exists_isConvexChart_inter_preimage_ball`: a map that is open onto a convex set
+  near a point, with preconnected fibres there, has a convexity chart around that point.
+* {forward}`Convex.linear_image_ball_inter_mem_nhdsWithin`: a real linear functional maps the trace
+  on a convex set of a ball around one of its points onto a relative neighbourhood of the image
+  point.
+* {forward}`TauCeti.IsConvexChart.linearMap_comp`: a convexity chart of a map is one of its
+  composite with any real linear functional.
+* {forward}`TauCeti.IsConvexChart.source_inter_preimage`: convexity charts of a map read in a chart
+  give convexity charts of the map.
+* {forward}`TauCeti.isConvexChart_source_inter_preimage`: a map reading as an open linear map in a
+  chart has the preimages of open convex sets as convexity charts.
+* {forward}`IsProperMap.convex_range_of_codRestrict_of_isConvexChart`: a locally convex map from a
   connected Hausdorff space, proper into a convex open set, has convex image.
-* `IsProperMap.isPreconnected_preimage_singleton_of_codRestrict_of_isConvexChart`: its fibres are
-  preconnected, so connected over points of the image.
-* `IsProperMap.convex_range_of_isConvexChart`: a proper locally convex map from a connected
+* {forward}`IsProperMap.isPreconnected_preimage_singleton_of_codRestrict_of_isConvexChart`: its
+  fibres are preconnected, so connected over points of the image.
+* {forward}`IsProperMap.convex_range_of_isConvexChart`: a proper locally convex map from a connected
   Hausdorff space has convex image.
-* `IsProperMap.isPreconnected_preimage_singleton_of_isConvexChart`: its fibres are preconnected,
-  so connected over points of the image.
-* `IsProperMap.isMinOn_of_isLocalMin_of_isConvexChart`: a proper locally convex function to `ℝ`
-  on a connected Hausdorff space attains its minimum at each of its local minima.
+* {forward}`IsProperMap.isPreconnected_preimage_singleton_of_isConvexChart`: its fibres are
+  preconnected, so connected over points of the image.
+* {forward}`IsProperMap.isMinOn_of_isLocalMin_of_isConvexChart`: a proper locally convex function to
+  $`\mathbb{R}` on a connected Hausdorff space attains its minimum at each of its local minima.
 
 ## References
 
-* J. Hilgert, K.-H. Neeb, W. Plank, *Symplectic convexity theorems and coadjoint orbits*,
+* J. Hilgert, K.-H. Neeb, W. Plank, _Symplectic convexity theorems and coadjoint orbits_,
   Compositio Mathematica 94 (1994), 129–180, Section 3 (Theorem 3.10).
-* M. Condevaux, P. Dazord, P. Molino, *Géométrie du moment*, Travaux du Séminaire Sud-Rhodanien
+* M. Condevaux, P. Dazord, P. Molino, _Géométrie du moment_, Travaux du Séminaire Sud-Rhodanien
   de Géométrie I, Publications du Département de Mathématiques de Lyon (1988), 131–160.
-* T. Bjorndahl, Y. Karshon, *Revisiting Tietze–Nakajima: local and global convexity for maps*,
+* T. Bjorndahl, Y. Karshon, _Revisiting Tietze–Nakajima: local and global convexity for maps_,
   Canadian Journal of Mathematics 62 (2010), 975–993 (maps proper into a convex target set).
 -/
 
@@ -129,8 +138,8 @@ namespace TauCeti
 
 variable {X E : Type*} [TopologicalSpace X] [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- Going from `p` towards any point `k` for a short time `t ∈ (0, 1]` stays in a given ball around
-`p`. -/
+/-- Going from {lean}`p` towards any point {lean}`k` for a short time $`t \in (0, 1]` stays in a
+given ball around {lean}`p`. -/
 theorem exists_pos_le_one_add_smul_sub_mem_ball (p k : E) {ε : ℝ} (hε : 0 < ε) :
     ∃ t : ℝ, 0 < t ∧ t ≤ 1 ∧ p + t • (k - p) ∈ ball p ε := by
   set t := min 1 (ε / (2 * (‖k - p‖ + 1)))
@@ -144,9 +153,10 @@ theorem exists_pos_le_one_add_smul_sub_mem_ball (p k : E) {ε : ℝ} (hε : 0 < 
     _ = ε / 2 := by field_simp
     _ < ε := half_lt_self hε
 
-/-- A linear functional `ℓ` maps the trace on a convex set `K` of a ball around `p ∈ K` onto a
-relative neighbourhood of `ℓ p` in `ℓ '' K`: going a short way from `p` towards a point of `K`
-reaches every value between `ℓ p` and a value close to it. -/
+/-- A linear functional {lean}`ℓ` maps the trace on a convex set {lean}`K` of a ball around
+$`p \in K` onto a relative neighbourhood of {lean}`ℓ p` in $`\mathcal{l} '' K`: going a short way
+from {lean}`p` towards a point of {lean}`K` reaches every value between {lean}`ℓ p` and a value
+close to it. -/
 theorem _root_.Convex.linear_image_ball_inter_mem_nhdsWithin {K : Set E} (hK : Convex ℝ K) {p : E}
     (hp : p ∈ K) {ε : ℝ} (hε : 0 < ε) (ℓ : E →ₗ[ℝ] ℝ) : ℓ '' (ball p ε ∩ K) ∈ 𝓝[ℓ '' K] (ℓ p) := by
   set S := ℓ '' (ball p ε ∩ K)
@@ -190,12 +200,12 @@ theorem _root_.Convex.linear_image_ball_inter_mem_nhdsWithin {K : Set E} (hK : C
   · exact hSUp c hcK hc hcUp
   · exact hSDown c hcK hc hcDown
 
-/-- A *convexity chart* of a map `f : X → E` is an open set `U` on which `f` is a convex map onto
-its image: the image `f '' U` is convex, `f` sends open subsets of `U` onto relatively open
-subsets of `f '' U`, and every fibre of `f` in `U` is preconnected. A map all of whose points lie in
-convexity charts is called locally convex; `TauCeti.exists_isConvexChart_inter_preimage_ball`
-produces convexity charts from local convexity data, such as a map that is open onto a convex cone
-near a point. -/
+/-- A _convexity chart_ of a map $`f : X \to E` is an open set {lean}`U` on which {lean}`f` is a
+convex map onto its image: the image $`f '' U` is convex, {lean}`f` sends open subsets of {lean}`U`
+onto relatively open subsets of $`f '' U`, and every fibre of {lean}`f` in {lean}`U` is
+preconnected. A map all of whose points lie in convexity charts is called locally convex;
+{forward}`TauCeti.exists_isConvexChart_inter_preimage_ball` produces convexity charts from local
+convexity data, such as a map that is open onto a convex cone near a point. -/
 structure IsConvexChart (f : X → E) (U : Set X) : Prop where
   /-- A convexity chart is open. -/
   isOpen : IsOpen U
@@ -210,9 +220,9 @@ namespace IsConvexChart
 
 variable {f : X → E} {U : Set X}
 
-/-- In a convexity chart `U` of `f`, the preimage `U ∩ f ⁻¹' S` of a preconnected subset `S` of the
-image is preconnected: a map that is open onto its image with preconnected fibres has preconnected
-preimages of preconnected sets. -/
+/-- In a convexity chart {lean}`U` of {lean}`f`, the preimage {lean}`U ∩ f ⁻¹' S` of a preconnected
+subset {lean}`S` of the image is preconnected: a map that is open onto its image with preconnected
+fibres has preconnected preimages of preconnected sets. -/
 theorem isPreconnected_inter_preimage (hU : IsConvexChart f U) {S : Set E} (hS : IsPreconnected S)
     (hSU : S ⊆ f '' U) : IsPreconnected (U ∩ f ⁻¹' S) := by
   intro u v hu hv hcover ⟨a, ha, hau⟩ ⟨b, hb, hbv⟩
@@ -250,15 +260,15 @@ theorem isPreconnected_inter_preimage (hU : IsConvexChart f U) {S : Set E} (hS :
     ⟨f b, hb.2, hopen v hv _ hb.2 ⟨b, ⟨hb.1, hbv⟩, rfl⟩⟩
   exact hdisj s hs (htrace u s hs hsu) (htrace v s hs hsv)
 
-/-- In a convexity chart `U` of `f`, the points of `U` lying over a segment between two points of
-`f '' U` form a preconnected set. -/
+/-- In a convexity chart {lean}`U` of {lean}`f`, the points of {lean}`U` lying over a segment
+between two points of $`f '' U` form a preconnected set. -/
 theorem isPreconnected_inter_preimage_segment (hU : IsConvexChart f U) {x y : X} (hx : x ∈ U)
     (hy : y ∈ U) : IsPreconnected (U ∩ f ⁻¹' segment ℝ (f x) (f y)) :=
   hU.isPreconnected_inter_preimage (convex_segment _ _).isPreconnected
     (hU.convex_image.segment_subset (mem_image_of_mem f hx) (mem_image_of_mem f hy))
 
-/-- Composing with a continuous linear equivalence `e` preserves convexity charts: a convexity chart
-of `f` is one of `e ∘ f`. -/
+/-- Composing with a continuous linear equivalence {lean}`e` preserves convexity charts: a convexity
+chart of {lean}`f` is one of $`e \circ f`. -/
 theorem continuousLinearEquiv_comp {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (hU : IsConvexChart f U) (e : E ≃L[ℝ] F) : IsConvexChart (e ∘ f) U where
   isOpen := hU.isOpen
@@ -275,9 +285,9 @@ theorem continuousLinearEquiv_comp {F : Type*} [NormedAddCommGroup F] [NormedSpa
     ext x
     simp [e.eq_symm_apply]
 
-/-- Composing with a real linear functional `ℓ` preserves convexity charts: a convexity chart of `f`
-is one of `ℓ ∘ f`. The image of `ℓ ∘ f` is an interval, onto which `ℓ ∘ f` is open since `f` is
-open onto the convex set `f '' U`. -/
+/-- Composing with a real linear functional {lean}`ℓ` preserves convexity charts: a convexity chart
+of {lean}`f` is one of $`\mathcal{l} \circ f`. The image of $`\mathcal{l} \circ f` is an interval,
+onto which $`\mathcal{l} \circ f` is open since {lean}`f` is open onto the convex set $`f '' U`. -/
 theorem linearMap_comp (hU : IsConvexChart f U) (ℓ : E →ₗ[ℝ] ℝ) : IsConvexChart (ℓ ∘ f) U where
   isOpen := hU.isOpen
   convex_image := by
@@ -299,7 +309,8 @@ theorem linearMap_comp (hU : IsConvexChart f U) (ℓ : E →ₗ[ℝ] ℝ) : IsCo
 
 end IsConvexChart
 
-/-- A cover of `X` by convexity charts of `f` is one by convexity charts of `e ∘ f`. -/
+/-- A cover of {lean}`X` by convexity charts of {lean}`f` is one by convexity charts of
+$`e \circ f`. -/
 private theorem exists_isConvexChart_continuousLinearEquiv_comp {F : Type*}
     [NormedAddCommGroup F] [NormedSpace ℝ F] {f : X → E}
     (hloc : ∀ x, ∃ U, x ∈ U ∧ IsConvexChart f U) (e : E ≃L[ℝ] F) (x : X) :
@@ -307,11 +318,12 @@ private theorem exists_isConvexChart_continuousLinearEquiv_comp {F : Type*}
   let ⟨U, hx, hU⟩ := hloc x
   ⟨U, hx, hU.continuousLinearEquiv_comp e⟩
 
-/-- **Convexity charts from local convexity data.** Suppose that `f` maps an open set `U` into a
-convex set `C`, sending open subsets of `U` onto relative neighbourhoods in `C`, with preconnected
-fibres in `U`; for instance `C` may be a convex cone with vertex `f x`, as in a local normal form of
-a moment map near `x`. Then `U ∩ f ⁻¹' ball (f x) ε` is a convexity chart of `f` for some
-`ε > 0`. -/
+/-- *Convexity charts from local convexity data.* Suppose that {lean}`f` maps an open set {lean}`U`
+into a convex set {lean}`C`, sending open subsets of {lean}`U` onto relative neighbourhoods in
+{lean}`C`, with preconnected fibres in {lean}`U`; for instance {lean}`C` may be a convex cone with
+vertex {lean}`f x`, as in a local normal form of a moment map near {lean}`x`. Then
+$`U \cap f^{-1}(\operatorname{ball}(f(x), \varepsilon))` is a convexity chart of {lean}`f` for some
+$`\varepsilon > 0`. -/
 theorem exists_isConvexChart_inter_preimage_ball {f : X → E} (hf : Continuous f) {U : Set X}
     (hU : IsOpen U) {C : Set E} (hC : Convex ℝ C) (hUC : f '' U ⊆ C)
     (hopen : ∀ W ⊆ U, IsOpen W → ∀ x ∈ W, f '' W ∈ 𝓝[C] (f x))
@@ -337,11 +349,12 @@ theorem exists_isConvexChart_inter_preimage_ball {f : X → E} (hf : Continuous 
     simp only [mem_inter_iff, mem_preimage, mem_singleton_iff]
     exact ⟨fun ⟨⟨hyU, _⟩, hyv⟩ ↦ ⟨hyU, hyv⟩, fun ⟨hyU, hyv⟩ ↦ ⟨⟨hyU, hyv ▸ hv.1⟩, hyv⟩⟩
 
-/-- **Convexity charts read in a chart.** Let `e` be a partial homeomorphism from `X` to a
-topological space `F`, and let `f` read in `e` as a map `g : F → E`, that is, `f = g ∘ e` on the
-source of `e`. Then the preimage under `e` of a convexity chart `B ⊆ e.target` of `g` is a convexity
-chart of `f`. This transports local models of `f`, such as the normal forms of the Morse–Bott lemma
-or of a moment map, from coordinates to `X`. -/
+/-- *Convexity charts read in a chart.* Let {lean}`e` be a partial homeomorphism from {lean}`X` to a
+topological space {lean}`F`, and let {lean}`f` read in {lean}`e` as a map $`g : F \to E`, that is,
+$`f = g \circ e` on the source of {lean}`e`. Then the preimage under {lean}`e` of a convexity chart
+{lean}`B ⊆ e.target` of {lean}`g` is a convexity chart of {lean}`f`. This transports local models of
+{lean}`f`, such as the normal forms of the Morse–Bott lemma or of a moment map, from coordinates to
+{lean}`X`. -/
 theorem IsConvexChart.source_inter_preimage {F : Type*} [TopologicalSpace F]
     {e : OpenPartialHomeomorph X F} {g : F → E} {B : Set F} (hB : IsConvexChart g B)
     (hBt : B ⊆ e.target) {f : X → E} (hf : EqOn f (g ∘ e) e.source) :
@@ -366,13 +379,14 @@ theorem IsConvexChart.source_inter_preimage {F : Type*} [TopologicalSpace F]
     exact (hB.isPreconnected_inter_preimage_singleton v).image _
       (e.continuousOn_symm.mono (inter_subset_left.trans hBt))
 
-/-- **Convexity charts of a linear map read in a chart.** Let `e` be a partial homeomorphism from
-`X` to a real normed space `F`, and let `f` read in `e` as an open linear map `g : F → E`, that is,
-`f = g ∘ e` on the source of `e`. Then the preimage under `e` of every open convex subset `B` of the
-target of `e` is a convexity chart of `f`: its image is `g '' B`, and its fibres are the images
-under `e⁻¹` of the convex slices of `B` by the fibres of `g`. Open linear maps between
-finite-dimensional spaces are the surjective ones (`LinearMap.isOpenMap_of_finiteDimensional`),
-and a map in submersion normal form reads in this way. -/
+/-- *Convexity charts of a linear map read in a chart.* Let {lean}`e` be a partial homeomorphism
+from {lean}`X` to a real normed space {lean}`F`, and let {lean}`f` read in {lean}`e` as an open
+linear map $`g : F \to E`, that is, $`f = g \circ e` on the source of {lean}`e`. Then the preimage
+under {lean}`e` of every open convex subset {lean}`B` of the target of {lean}`e` is a convexity
+chart of {lean}`f`: its image is $`g '' B`, and its fibres are the images under $`e^{-1}` of the
+convex slices of {lean}`B` by the fibres of {lean}`g`. Open linear maps between finite-dimensional
+spaces are the surjective ones ({name}`LinearMap.isOpenMap_of_finiteDimensional`), and a map in
+submersion normal form reads in this way. -/
 theorem isConvexChart_source_inter_preimage {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {e : OpenPartialHomeomorph X F} {g : F →ₗ[ℝ] E} (hg : IsOpenMap g) {f : X → E}
     (hf : EqOn f (g ∘ e) e.source) {B : Set F} (hBo : IsOpen B) (hBc : Convex ℝ B)
@@ -391,8 +405,8 @@ variable {f : X → E}
 private def Linked (f : X → E) (x y : X) : Prop :=
   ∃ U, IsConvexChart f U ∧ x ∈ U ∧ y ∈ U
 
-/-- `Reach f x y ℓ`: there is a chain of linked points from `x` to `y` whose images have total
-length `ℓ`. -/
+/-- $`\operatorname{Reach}(f, x, y, \ell)`: there is a chain of linked points from {lean}`x` to $`y`
+whose images have total length $`\mathcal{l}`. -/
 private inductive Reach (f : X → E) (x : X) : X → ℝ → Prop
   | refl : Reach f x x 0
   | tail {y z : X} {ℓ : ℝ} : Reach f x y ℓ → Linked f y z → Reach f x z (ℓ + dist (f y) (f z))
@@ -432,9 +446,9 @@ private theorem Reach.symm {x y : X} {ℓ : ℝ} (h : Reach f x y ℓ) : Reach f
   | tail _ hl ih =>
     exact (hl.symm.reach.trans ih).of_eq (by rw [dist_comm, add_comm])
 
-/-- **Splitting a chain.** A chain from `x` to `y` of length `ℓ` passes, at each length
-`t ∈ [0, ℓ]`, through a point `m` reached from `x` by a chain of length `t` and from which `y` is
-reached by a chain of length `ℓ - t`. -/
+/-- *Splitting a chain.* A chain from {lean}`x` to {lean}`y` of length {lean}`ℓ` passes, at each
+length $`t \in [0, \mathcal{l}]`, through a point $`m` reached from {lean}`x` by a chain of length
+{lean}`t` and from which {lean}`y` is reached by a chain of length $`\mathcal{l} - t`. -/
 private theorem Reach.exists_split {x y : X} {ℓ : ℝ} (h : Reach f x y ℓ) {t : ℝ} (ht₀ : 0 ≤ t)
     (htℓ : t ≤ ℓ) : ∃ m, Reach f x m t ∧ Reach f m y (ℓ - t) := by
   induction h generalizing t with
@@ -465,8 +479,9 @@ private theorem Reach.exists_split {x y : X} {ℓ : ℝ} (h : Reach f x y ℓ) {
       exact ⟨m, (h.tail ⟨U, hU, hyU, hmU⟩).of_eq (by rw [hym]; ring),
         (Linked.reach ⟨U, hU, hmU, hzU⟩).of_eq (by rw [hmz])⟩
 
-/-- **Exit through a frontier.** A chain of length `ℓ` from a point of `O` to a point outside `O`
-crosses the frontier of `O` at a point whose image lies within `ℓ` of the image of the start. -/
+/-- *Exit through a frontier.* A chain of length {lean}`ℓ` from a point of {lean}`O` to a point
+outside {lean}`O` crosses the frontier of {lean}`O` at a point whose image lies within {lean}`ℓ` of
+the image of the start. -/
 private theorem Reach.exists_mem_frontier {x y : X} {ℓ : ℝ} (h : Reach f x y ℓ) {O : Set X}
     (hx : x ∈ O) (hy : y ∉ O) : ∃ s ∈ frontier O, dist (f x) (f s) ≤ ℓ := by
   induction h with
@@ -507,7 +522,8 @@ section ChainDist
 
 variable {f : X → E}
 
-/-- The chain distance from `x` to `y`: the infimum of the lengths of chains of linked points. -/
+/-- The chain distance from {lean}`x` to {lean}`y`: the infimum of the lengths of chains of linked
+points. -/
 private noncomputable def chainDist (f : X → E) (x y : X) : ℝ :=
   sInf {ℓ | Reach f x y ℓ}
 
@@ -548,7 +564,7 @@ private theorem Linked.chainDist_eq (hR : ChainConnected f) {x y : X} (h : Linke
     chainDist f x y = dist (f x) (f y) :=
   le_antisymm (chainDist_le h.reach) (dist_le_chainDist hR x y)
 
-/-- The chain distance from a fixed point is continuous: near `y`, inside a chart, it moves by at
+/-- The chain distance from a fixed point is continuous: near $`y`, inside a chart, it moves by at
 most the distance of the images. -/
 private theorem continuous_chainDist (hR : ChainConnected f)
     (hloc : ∀ x, ∃ U, x ∈ U ∧ IsConvexChart f U) (hf : Continuous f) (x : X) :
@@ -569,9 +585,9 @@ end ChainDist
 
 section Ellipse
 
-/-- The closed ellipse `{v | ‖a - v‖ + ‖v - b‖ ≤ r}` with foci `a` and `b`. The images of the points
-of almost minimal chains from `x` to `y` lie in a slightly larger ellipse than the one with foci
-`f x`, `f y` and parameter `ρ x y`. -/
+/-- The closed ellipse {lean}`{v | ‖a - v‖ + ‖v - b‖ ≤ r}` with foci {lean}`a` and {lean}`b`. The
+images of the points of almost minimal chains from $`x` to $`y` lie in a slightly larger ellipse
+than the one with foci $`f(x)`, $`f(y)` and parameter $`\rho x y`. -/
 private def ellipse (a b : E) (r : ℝ) : Set E :=
   {v | dist a v + dist v b ≤ r}
 
@@ -613,8 +629,8 @@ private theorem ellipse_dist_subset_segment [StrictConvexSpace ℝ E] (a b : E) 
     ellipse a b (dist a b) ⊆ segment ℝ a b := fun _ hv ↦
   (dist_add_dist_eq_iff.1 (le_antisymm (mem_ellipse.1 hv) (dist_triangle _ _ _))).mem_segment
 
-/-- A point whose chain distances to `x` and `y` add up to at most `r` lies over the ellipse with
-foci `f x`, `f y` and parameter `r`. -/
+/-- A point whose chain distances to {lean}`x` and {lean}`y` add up to at most {lean}`r` lies over
+the ellipse with foci {lean}`f x`, {lean}`f y` and parameter {lean}`r`. -/
 private theorem mem_preimage_ellipse_of_chainDist_add_le {f : X → E} (hR : ChainConnected f)
     {x y m : X} {r : ℝ} (h : chainDist f x m + chainDist f m y ≤ r) :
     m ∈ f ⁻¹' ellipse (f x) (f y) r :=
@@ -628,11 +644,12 @@ section Proper
 
 variable [ProperSpace E] {f : X → E} {W : Set E} {hfW : ∀ x, f x ∈ W}
 
-/-- **Midpoints.** Let `w` lie on a minimal chain from `x` to `y`, in the sense that
-`ρ x w + ρ w y ≤ ρ x y`, and let the images of the points of almost minimal chains from `x` to `y`
-stay in a compact part of `W`: some ellipse around `f x`, `f y` with parameter larger than `ρ x y`
-lies in `W`. Then for every `t ∈ [0, 1]` there is a point at chain distance `t ρ w y` from `w` and
-`(1 - t) ρ w y` from `y`. -/
+/-- *Midpoints.* Let {lean}`w` lie on a minimal chain from {lean}`x` to {lean}`y`, in the sense that
+$`\rho x w + \rho w y \le \rho x y`, and let the images of the points of almost minimal chains from
+{lean}`x` to {lean}`y` stay in a compact part of {lean}`W`: some ellipse around {lean}`f x`,
+{lean}`f y` with parameter larger than $`\rho x y` lies in {lean}`W`. Then for every $`t \in [0, 1]`
+there is a point at chain distance $`t \rho w y` from {lean}`w` and $`(1 - t) \rho w y` from
+{lean}`y`. -/
 private theorem exists_chainDist_eq_mul (hf : IsProperMap (W.codRestrict f hfW))
     (hloc : ∀ x, ∃ U, x ∈ U ∧ IsConvexChart f U) (hR : ChainConnected f) {x w y : X}
     (hw : chainDist f x w + chainDist f w y ≤ chainDist f x y) {δ : ℝ} (hδ : 0 < δ)
@@ -681,9 +698,9 @@ end Proper
 
 /-! ### Gluing charts along a fibre component -/
 
-/-- Convexity charts `U i`, `i ∈ T`, cut down to the preimage of an open convex set `B`, glue to a
-convexity chart, provided that any two of them are joined by a chain of charts each of which,
-over `B`, maps onto its part of the image of its overlap with the next one. -/
+/-- Convexity charts $`U(i)`, $`i \in T`, cut down to the preimage of an open convex set {lean}`B`,
+glue to a convexity chart, provided that any two of them are joined by a chain of charts each of
+which, over {lean}`B`, maps onto its part of the image of its overlap with the next one. -/
 private theorem isConvexChart_biUnion {f : X → E} (hf : Continuous f) {T : Set X} {U : X → Set X}
     (hU : ∀ i ∈ T, IsConvexChart f (U i)) {B : Set E} (hBo : IsOpen B) (hBc : Convex ℝ B)
     {i₀ : X} (hi₀ : i₀ ∈ T)
@@ -738,9 +755,9 @@ section Rigidity
 variable [ProperSpace E] {f : X → E} {W : Set E} {hfW : ∀ x, f x ∈ W}
 
 omit [ProperSpace E] in
-/-- **The chart of a fibre component.** The convexity charts meeting the connected component `C` of
-`p` in its fibre glue, over a small ball around `f p`, to a single convexity chart containing `C`,
-whose fibre through `p` is exactly `C`. -/
+/-- *The chart of a fibre component.* The convexity charts meeting the connected component $`C` of
+{lean}`p` in its fibre glue, over a small ball around {lean}`f p`, to a single convexity chart
+containing $`C`, whose fibre through {lean}`p` is exactly $`C`. -/
 private theorem exists_isConvexChart_connectedComponentIn (hf : IsProperMap (W.codRestrict f hfW))
     (hloc : ∀ x, ∃ U, x ∈ U ∧ IsConvexChart f U) (p : X) :
     ∃ N, IsConvexChart f N ∧ connectedComponentIn (f ⁻¹' {f p}) p ⊆ N ∧
@@ -788,9 +805,9 @@ private theorem exists_isConvexChart_connectedComponentIn (hf : IsProperMap (W.c
 
 variable [T2Space X]
 
-/-- **Leaving a neighbourhood of a fibre component costs chain length.** If an open set `N`
-contains the component `C` of `p` in its fibre, and meets that fibre only in `C`, then points at
-small chain distance from `p` lie in `N`. -/
+/-- *Leaving a neighbourhood of a fibre component costs chain length.* If an open set {lean}`N`
+contains the component $`C` of {lean}`p` in its fibre, and meets that fibre only in $`C`, then
+points at small chain distance from {lean}`p` lie in {lean}`N`. -/
 private theorem exists_pos_forall_chainDist_lt_mem (hW : IsOpen W)
     (hf : IsProperMap (W.codRestrict f hfW)) (hR : ChainConnected f) {N : Set X} (hN : IsOpen N)
     (p : X) (hCN : connectedComponentIn (f ⁻¹' {f p}) p ⊆ N)
@@ -842,8 +859,8 @@ private theorem exists_pos_forall_chainDist_lt_mem (hW : IsOpen W)
     exact disjoint_left.1 (hO₁₂.closure_left hO₂)
       (closure_mono inter_subset_left (frontier_subset_closure hs₀O)) (hEO₂ ⟨hfs₀, hs₀N⟩)
 
-/-- **Local rigidity.** Near each point `p`, for the chain distance: any two points at small chain
-distance from `p` have chain distance equal to the distance of their images. -/
+/-- *Local rigidity.* Near each point {lean}`p`, for the chain distance: any two points at small
+chain distance from {lean}`p` have chain distance equal to the distance of their images. -/
 private theorem exists_pos_chainDist_eq_dist (hW : IsOpen W)
     (hf : IsProperMap (W.codRestrict f hfW)) (hloc : ∀ x, ∃ U, x ∈ U ∧ IsConvexChart f U)
     (hR : ChainConnected f) (p : X) : ∃ r > 0, ∀ a b, chainDist f p a < r →
@@ -852,7 +869,7 @@ private theorem exists_pos_chainDist_eq_dist (hW : IsOpen W)
   obtain ⟨r, hr, hrN⟩ := exists_pos_forall_chainDist_lt_mem hW hf hR hN.isOpen p hCN hNC
   exact ⟨r, hr, fun a b ha hb ↦ Linked.chainDist_eq hR ⟨N, hN, hrN a ha, hrN b hb⟩⟩
 
-/-- **Uniform local rigidity** on a compact set. -/
+/-- *Uniform local rigidity* on a compact set. -/
 private theorem exists_pos_chainDist_eq_dist_of_isCompact (hW : IsOpen W)
     (hf : IsProperMap (W.codRestrict f hfW)) (hloc : ∀ x, ∃ U, x ∈ U ∧ IsConvexChart f U)
     (hR : ChainConnected f) {K : Set X} (hK : IsCompact K) : ∃ r > 0, ∀ w ∈ K, ∀ a b,
@@ -874,9 +891,10 @@ private theorem exists_pos_chainDist_eq_dist_of_isCompact (hW : IsOpen W)
     (by linarith [chainDist_triangle hR p w b, hpw.out])
 
 omit [T2Space X] in
-/-- **Subdivision.** If some ellipse around `f x`, `f y` with parameter larger than `ρ x y` lies in
-`W`, repeated midpoints cut `x, y` into `n` steps `zᵢ` of chain length `ρ x y / n`, with
-`ρ x zᵢ = i ρ x y / n` and `ρ zᵢ y = ρ x y - i ρ x y / n`. -/
+/-- *Subdivision.* If some ellipse around {lean}`f x`, {lean}`f y` with parameter larger than
+$`\rho x y` lies in {lean}`W`, repeated midpoints cut $`x, y` into {lean}`n` steps $`z_i` of chain
+length $`\rho x y / n`, with $`\rho x z_i = i \rho x y / n` and
+$`\rho z_i y = \rho x y - i \rho x y / n`. -/
 private theorem exists_subdivision (hf : IsProperMap (W.codRestrict f hfW))
     (hloc : ∀ x, ∃ U, x ∈ U ∧ IsConvexChart f U) (hR : ChainConnected f) {x y : X} {δ : ℝ}
     (hδ : 0 < δ) (hW : ellipse (f x) (f y) (chainDist f x y + δ) ⊆ W) {n : ℕ} (hn : 0 < n) :
@@ -931,10 +949,10 @@ private theorem exists_subdivision (hf : IsProperMap (W.codRestrict f hfW))
   refine ⟨z, rfl, fun i hi ↦ ⟨le_antisymm (hind i hi).2 ?_, (hind i hi).1⟩, hstep⟩
   linarith [chainDist_triangle hR x (z i) y, (hind i hi).1]
 
-/-- **Rigid subdivision.** If some ellipse around `f x`, `f y` with parameter larger than `ρ x y`
-lies in `W`, the points `x, y` are cut into `n` steps `zᵢ` of chain length `q = ρ x y / n`, short
-enough for local rigidity: consecutive images are `q` apart and images two steps apart are `2 q`
-apart. -/
+/-- *Rigid subdivision.* If some ellipse around {lean}`f x`, {lean}`f y` with parameter larger than
+$`\rho x y` lies in {lean}`W`, the points $`x, y` are cut into $`n` steps $`z_i` of chain length
+$`q = \rho x y / n`, short enough for local rigidity: consecutive images are $`q` apart and images
+two steps apart are $`2q` apart. -/
 private theorem exists_rigid_subdivision (hW : IsOpen W) (hf : IsProperMap (W.codRestrict f hfW))
     (hloc : ∀ x, ∃ U, x ∈ U ∧ IsConvexChart f U) (hR : ChainConnected f) {x y : X} {δ : ℝ}
     (hδ : 0 < δ) (hWE : ellipse (f x) (f y) (chainDist f x y + δ) ⊆ W) :
@@ -979,9 +997,9 @@ private theorem exists_rigid_subdivision (hW : IsOpen W) (hf : IsProperMap (W.co
   exact ⟨n, q, z, hn0, hLq, hz0, dist_le_zero.1 ((dist_le_chainDist hR _ _).trans hzn.le), hd,
     hd₂⟩
 
-/-- **The chain distance is the distance of the images**, for a pair of points `x, y` such that
-some ellipse around `f x`, `f y` with parameter larger than `ρ x y` lies in `W`, in a strictly
-convex space. -/
+/-- *The chain distance is the distance of the images*, for a pair of points $`x, y` such that some
+ellipse around {lean}`f x`, {lean}`f y` with parameter larger than $`\rho x y` lies in {lean}`W`, in
+a strictly convex space. -/
 private theorem chainDist_eq_dist_of_ellipse_subset [StrictConvexSpace ℝ E] (hW : IsOpen W)
     (hf : IsProperMap (W.codRestrict f hfW)) (hloc : ∀ x, ∃ U, x ∈ U ∧ IsConvexChart f U)
     (hR : ChainConnected f) {x y : X} {δ : ℝ} (hδ : 0 < δ)
@@ -1009,9 +1027,9 @@ private theorem chainDist_eq_dist_of_ellipse_subset [StrictConvexSpace ℝ E] (h
   simp [← Nat.cast_smul_eq_nsmul ℝ, norm_smul, v]
 
 omit [T2Space X] in
-/-- When the chain distance of `x, y` is the distance of their images, the ellipses around
-`f x`, `f y` with parameter slightly larger than it lie in the convex open set `W`: the degenerate
-ellipse is the segment `[f x, f y] ⊆ W`. -/
+/-- When the chain distance of $`x, y` is the distance of their images, the ellipses around
+{lean}`f x`, {lean}`f y` with parameter slightly larger than it lie in the convex open set
+{lean}`W`: the degenerate ellipse is the segment $`[f x, f y] \subseteq W`. -/
 private theorem exists_pos_ellipse_add_subset_of_chainDist_eq [StrictConvexSpace ℝ E]
     (hW : IsOpen W) (hWc : Convex ℝ W) {x y : X} (hxW : f x ∈ W) (hyW : f y ∈ W)
     (h : chainDist f x y = dist (f x) (f y)) :
@@ -1020,10 +1038,10 @@ private theorem exists_pos_ellipse_add_subset_of_chainDist_eq [StrictConvexSpace
     rw [h]
     exact (ellipse_dist_subset_segment _ _).trans (hWc.segment_subset hxW hyW)
 
-/-- **The chain distance is the distance of the images**, for a map proper into a convex open set
-of a strictly convex space. The pairs `x, y` for which this holds form a clopen set: it is closed by
-continuity, and open because the segment `[f x, f y]` has a compact neighbourhood in `W`, so the
-ellipses of nearby pairs lie in `W`. -/
+/-- *The chain distance is the distance of the images*, for a map proper into a convex open set of a
+strictly convex space. The pairs $`x, y` for which this holds form a clopen set: it is closed by
+continuity, and open because the segment {lean}`[f x, f y]` has a compact neighbourhood in
+{lean}`W`, so the ellipses of nearby pairs lie in {lean}`W`. -/
 private theorem chainDist_eq_dist [StrictConvexSpace ℝ E] [PreconnectedSpace X] (hW : IsOpen W)
     (hWc : Convex ℝ W) (hf : IsProperMap (W.codRestrict f hfW))
     (hloc : ∀ x, ∃ U, x ∈ U ∧ IsConvexChart f U) (x y : X) :
@@ -1099,11 +1117,11 @@ open TauCeti
 variable {X E : Type*} [TopologicalSpace X] [T2Space X] [PreconnectedSpace X]
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] {f : X → E}
 
-/-- **The local-to-global principle for convexity, for a map proper into a convex open set**
-(Condevaux–Dazord–Molino, Hilgert–Neeb–Plank). Let `W` be a convex open subset of a
-finite-dimensional real normed space and let `f` be a map from a connected Hausdorff space into
-`W` that is proper as a map to `W`. If every point lies in a convexity chart of `f`, then the image
-of `f` is convex. -/
+/-- *The local-to-global principle for convexity, for a map proper into a convex open set*
+(Condevaux–Dazord–Molino, Hilgert–Neeb–Plank). Let {lean}`W` be a convex open subset of a
+finite-dimensional real normed space and let {lean}`f` be a map from a connected Hausdorff space
+into {lean}`W` that is proper as a map to {lean}`W`. If every point lies in a convexity chart of
+{lean}`f`, then the image of {lean}`f` is convex. -/
 theorem convex_range_of_codRestrict_of_isConvexChart {W : Set E} (hW : IsOpen W)
     (hWc : Convex ℝ W) {hfW : ∀ x, f x ∈ W} (hf : IsProperMap (W.codRestrict f hfW))
     (hloc : ∀ x, ∃ U, x ∈ U ∧ IsConvexChart f U) : Convex ℝ (range f) := by
@@ -1116,11 +1134,11 @@ theorem convex_range_of_codRestrict_of_isConvexChart {W : Set E} (hW : IsOpen W)
   rw [range_comp] at h
   simpa [image_image] using h.linear_image (e.symm : _ →ₗ[ℝ] E)
 
-/-- **The local-to-global principle for fibres, for a map proper into a convex open set.** Let `W`
-be a convex open subset of a finite-dimensional real normed space and let `f` be a map from a
-connected Hausdorff space into `W` that is proper as a map to `W`. If every point lies in a
-convexity chart of `f`, then the fibres of `f` are preconnected, so connected over points of the
-image. -/
+/-- *The local-to-global principle for fibres, for a map proper into a convex open set.* Let
+{lean}`W` be a convex open subset of a finite-dimensional real normed space and let {lean}`f` be a
+map from a connected Hausdorff space into {lean}`W` that is proper as a map to {lean}`W`. If every
+point lies in a convexity chart of {lean}`f`, then the fibres of {lean}`f` are preconnected, so
+connected over points of the image. -/
 theorem isPreconnected_preimage_singleton_of_codRestrict_of_isConvexChart {W : Set E}
     (hW : IsOpen W) (hWc : Convex ℝ W) {hfW : ∀ x, f x ∈ W}
     (hf : IsProperMap (W.codRestrict f hfW)) (hloc : ∀ x, ∃ U, x ∈ U ∧ IsConvexChart f U)
@@ -1135,7 +1153,7 @@ theorem isPreconnected_preimage_singleton_of_codRestrict_of_isConvexChart {W : S
   ext x
   simp
 
-/-- **The local-to-global principle for convexity** (Condevaux–Dazord–Molino, Hilgert–Neeb–Plank).
+/-- *The local-to-global principle for convexity* (Condevaux–Dazord–Molino, Hilgert–Neeb–Plank).
 A proper map from a connected Hausdorff space to a finite-dimensional real normed space, every point
 of which lies in a convexity chart, has convex image. -/
 theorem convex_range_of_isConvexChart (hf : IsProperMap f)
@@ -1143,7 +1161,7 @@ theorem convex_range_of_isConvexChart (hf : IsProperMap f)
   convex_range_of_codRestrict_of_isConvexChart isOpen_univ convex_univ
     ((Homeomorph.Set.univ E).symm.isProperMap.comp hf) hloc
 
-/-- **The local-to-global principle for fibres.** A proper map from a connected Hausdorff space to
+/-- *The local-to-global principle for fibres.* A proper map from a connected Hausdorff space to
 a finite-dimensional real normed space, every point of which lies in a convexity chart, has
 preconnected fibres, so connected fibres over points of the image. -/
 theorem isPreconnected_preimage_singleton_of_isConvexChart (hf : IsProperMap f)
@@ -1151,9 +1169,9 @@ theorem isPreconnected_preimage_singleton_of_isConvexChart (hf : IsProperMap f)
   isPreconnected_preimage_singleton_of_codRestrict_of_isConvexChart isOpen_univ convex_univ
     ((Homeomorph.Set.univ E).symm.isProperMap.comp hf) hloc v
 
-/-- **Local minima of locally convex functions are global.** A proper function `g` from a connected
-Hausdorff space to `ℝ`, every point of which lies in a convexity chart, attains its minimum at each
-of its local minima. -/
+/-- *Local minima of locally convex functions are global.* A proper function {lean}`g` from a
+connected Hausdorff space to $`\mathbb{R}`, every point of which lies in a convexity chart, attains
+its minimum at each of its local minima. -/
 theorem isMinOn_of_isLocalMin_of_isConvexChart {g : X → ℝ} (hg : IsProperMap g)
     (hloc : ∀ x, ∃ U, x ∈ U ∧ IsConvexChart g U) {x : X} (hx : IsLocalMin g x) :
     IsMinOn g univ x := by

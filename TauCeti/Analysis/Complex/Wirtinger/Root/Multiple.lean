@@ -15,52 +15,56 @@ import TauCeti.Analysis.Polynomial.MultipleRoots.ContDiff
 import TauCeti.RingTheory.MvPolynomial.Symmetric.Elementary
 import TauCeti.RingTheory.Polynomial.Vieta.Indexed
 import TauCeti.Topology.Separation.Hausdorff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Root branches of constant multiplicity of the Newton coefficient equation
 
-Let `b₁, …, b_m` be complex functions on a complex normed space `V`, and let `R(y)` be the multiset
-of the `m` roots of `P_y(W) = Wᵐ - b₁(y) W^(m-1) + ⋯ + (-1)ᵐ b_m(y)`, so that `b_j(y) = e_j(R(y))`.
-Suppose the `b_j` solve the equation of the elementary symmetric functions of `m` solutions of a
-real Cauchy–Riemann operator `D_C = \bar∂ + ν W + μ \bar W`,
+Let $`b_1, \ldots, b_m` be complex functions on a complex normed space $`V`, and let $`R(y)` be the
+multiset of the $`m` roots of $`P_y(W) = W^m - b_1(y) W^{m-1} + \cdots + (-1)^m b_m(y)`, so that
+$`b_j(y) = e_j(R(y))`. Suppose the $`b_j` solve the equation of the elementary symmetric functions
+of $`m` solutions of a real Cauchy–Riemann operator $`D_C = \bar\partial + \nu W + \mu \bar W`,
 
-`\bar∂ b_j + j ν b_j + (∑_{w ∈ R} \bar w e_{j-1}(R ∖ w)) μ = 0`,  `1 ≤ j ≤ m`.
+$`\bar\partial b_j + j \nu b_j + \left(\sum_{w \in R} \bar w \, e_{j-1}(R \setminus w)\right) \mu = 0`,
+$`1 \le j \le m`.
 
-Through a simple root passes a `Cⁿ` branch solving `D_C v = 0`
-(`TauCeti.exists_root_branch_conjWirtingerDeriv_add_add_eq_zero`). This file treats all the roots
-at once, including repeated roots whose multiplicities do not change, as along a multiply covered
-component of the limiting curve, where two roots coincide on a whole open set and the discriminant
-vanishes identically.
+Through a simple root passes a $`C^n` branch solving $`D_C v = 0`
+({name (scope := "TauCeti.Analysis.Complex.Wirtinger.Root.Branch")}`TauCeti.exists_root_branch_conjWirtingerDeriv_add_add_eq_zero`).
+This file treats all the roots at once, including repeated roots whose multiplicities do not change,
+as along a multiply covered component of the limiting curve, where two roots coincide on a whole
+open set and the discriminant vanishes identically.
 
-* `Multiset.conjWirtingerDeriv_esymm_map`: for differentiable functions `v_i`, indexed by a
-  multiset `s` with repetitions,
-  `\bar∂ e_{k+1}(v(s)) = ∑_{i ∈ s} e_k(v(s ∖ i)) \bar∂ v_i`.
-* `TauCeti.conjWirtingerDeriv_add_add_eq_zero_of_eventually_eq_map`: if near `y` the roots are
-  `R = v(s)` for differentiable `v_i` with distinct values `v_i(y)`, `i ∈ s`, then every `v_i`
-  solves `D_C v_i = 0` at `y`. By the formula above, Euler's identity
-  `∑_{i ∈ s} v_i e_k(v(s ∖ i)) = (k + 1) e_{k+1}(v(s))` (`Multiset.sum_map_mul_esymm_map_erase`) and
-  the reindexing of `R ∖ v_i` as `v(s ∖ i)`, the equation reads
-  `∑_{i ∈ s} e_{j-1}(v(s ∖ i)) D_C v_i = 0` for `1 ≤ j ≤ m`. This triangular system has only the
-  zero solution, repetitions in `s` included
-  (`Multiset.eq_zero_of_forall_sum_map_esymm_map_erase_smul_eq_zero`).
-* `TauCeti.contDiffAt_and_eventually_conjWirtingerDeriv_add_add_eq_zero_of_eventually_eq_map`:
-  if the `b_j` are `Cⁿ` at `x`, `n ≠ 0`, and near `x` the roots are `R(y) = {v_w(y) | w ∈ R(x)}`
-  for branches `v_w` continuous at `x` with `v_w(x) = w`, then each branch is `Cⁿ` at `x` and solves
-  `D_C v_w = 0` near `x`. A branch through a root `w` of multiplicity `k` is a root of
-  multiplicity `k` of `P_y` for every `y` near `x`, since nearby the branches through distinct roots
-  stay distinct; so it is `Cⁿ` by
-  `TauCeti.Polynomial.contDiffAt_of_eventually_rootMultiplicity_eq`.
-* `TauCeti.exists_root_branches_conjWirtingerDeriv_add_add_eq_zero_of_card_toFinset_le`: such
-  branches exist as soon as no `P_y`, `y` near `x`, has more distinct roots than `P_x`, by the
-  continuity of the roots with their multiplicities
-  (`Polynomial.eventually_exists_bijOn_roots_toFinset`). When the roots of `P_x` are simple this
-  holds automatically. In general it says that `x` is not a limit of points where a repeated root
-  splits, and it holds at every point of a connected open set on which two roots coincide
+* {forward}`Multiset.conjWirtingerDeriv_esymm_map`: for differentiable functions $`v_i`, indexed by
+  a multiset $`s` with repetitions,
+  $`\bar\partial e_{k+1}(v(s)) = \sum_{i \in s} e_k(v(s \setminus i)) \, \bar\partial v_i`.
+* {forward}`TauCeti.conjWirtingerDeriv_add_add_eq_zero_of_eventually_eq_map`: if near $`y` the roots
+  are $`R = v(s)` for differentiable $`v_i` with distinct values $`v_i(y)`, $`i \in s`, then every
+  $`v_i` solves $`D_C v_i = 0` at $`y`. By the formula above, Euler's identity
+  $`\sum_{i \in s} v_i e_k(v(s \setminus i)) = (k + 1) e_{k+1}(v(s))`
+  ({name}`Multiset.sum_map_mul_esymm_map_erase`) and the reindexing of $`R \setminus v_i` as
+  $`v(s \setminus i)`, the equation reads $`\sum_{i \in s} e_{j-1}(v(s \setminus i)) D_C v_i = 0`
+  for $`1 \le j \le m`. This triangular system has only the zero solution, repetitions in $`s`
+  included ({name}`Multiset.eq_zero_of_forall_sum_map_esymm_map_erase_smul_eq_zero`).
+* {forward}`TauCeti.contDiffAt_and_eventually_conjWirtingerDeriv_add_add_eq_zero_of_eventually_eq_map`:
+  if the $`b_j` are $`C^n` at $`x`, $`n \ne 0`, and near $`x` the roots are
+  $`R(y) = \{v_w(y) \mid w \in R(x)\}` for branches $`v_w` continuous at $`x` with $`v_w(x) = w`,
+  then each branch is $`C^n` at $`x` and solves $`D_C v_w = 0` near $`x`. A branch through a root
+  $`w` of multiplicity $`k` is a root of multiplicity $`k` of $`P_y` for every $`y` near $`x`, since
+  nearby the branches through distinct roots stay distinct; so it is $`C^n` by
+  {name}`TauCeti.Polynomial.contDiffAt_of_eventually_rootMultiplicity_eq`.
+* {forward}`TauCeti.exists_root_branches_conjWirtingerDeriv_add_add_eq_zero_of_card_toFinset_le`:
+  such branches exist as soon as no $`P_y`, $`y` near $`x`, has more distinct roots than $`P_x`, by
+  the continuity of the roots with their multiplicities
+  ({name}`Polynomial.eventually_exists_bijOn_roots_toFinset`). When the roots of $`P_x` are simple
+  this holds automatically. In general it says that $`x` is not a limit of points where a repeated
+  root splits, and it holds at every point of a connected open set on which two roots coincide
   throughout and the others stay simple.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
 -/
 
@@ -78,12 +82,14 @@ section Esymm
 
 variable {ι : Type*}
 
-/-- **The derivative of the elementary symmetric functions of a family.** For functions `v_i`
-real differentiable at `x`, indexed by the elements of a multiset `s` counted with multiplicity,
+/-- *The derivative of the elementary symmetric functions of a family.* For functions $`v_i` real
+differentiable at {lean}`x`, indexed by the elements of a multiset {lean}`s` counted with
+multiplicity,
 
-`\bar∂ e_{k+1}(v(s)) = ∑_{i ∈ s} e_k(v(s ∖ i)) \bar∂ v_i`,
+$`\bar\partial e_{k+1}(v(s)) = \sum_{i \in s} e_k(v(s \setminus i)) \, \bar\partial v_i`,
 
-where `v(s)` is the multiset of the values `v_i(y)`, `i ∈ s`. The values need not be distinct. -/
+where $`v(s)` is the multiset of the values $`v_i(y)`, $`i \in s`. The values need not be distinct.
+-/
 theorem _root_.Multiset.conjWirtingerDeriv_esymm_map [DecidableEq ι] (s : Multiset ι)
     {v : ι → V → ℂ} {x : V} (hv : ∀ i ∈ s, DifferentiableAt ℝ (v i) x) (k : ℕ) :
     conjWirtingerDeriv (fun y ↦ (s.map fun i ↦ v i y).esymm (k + 1)) x =
@@ -127,17 +133,19 @@ theorem _root_.Multiset.conjWirtingerDeriv_esymm_map [DecidableEq ι] (s : Multi
 
 end Esymm
 
-/-! ### Branches of constant multiplicity solve `D_C` -/
+/-! ### Branches of constant multiplicity solve $`D_C` -/
 
-/-- **Root branches of constant multiplicity solve `D_C`, pointwise.** Let `b₁, …, b_m : V → ℂ`,
-and near `y` let `b_j = e_j(R)` and `R(z) = v(s)` for a multiset `s` of `m` indices, counted with
-multiplicity, and functions `v_i` real differentiable at `y` whose values `v_i(y)`, `i ∈ s`, are
-distinct for distinct indices. If at `y` the `b_j` satisfy the equation of the elementary
-symmetric functions of `m` solutions of `D_C = \bar∂ + ν W + μ \bar W`,
+/-- *Root branches of constant multiplicity solve $`D_C`, pointwise.* Let
+$`b_1, \ldots, b_m : V \to \mathbb{C}`, and near {lean}`y` let $`b_j = e_j(R)` and $`R(z) = v(s)`
+for a multiset {lean}`s` of {lean}`m` indices, counted with multiplicity, and functions $`v_i` real
+differentiable at {lean}`y` whose values $`v_i(y)`, $`i \in s`, are distinct for distinct indices.
+If at {lean}`y` the $`b_j` satisfy the equation of the elementary symmetric functions of {lean}`m`
+solutions of $`D_C = \bar\partial + \nu W + \mu \bar W`,
 
-`\bar∂ b_j + j ν b_j + (∑_{w ∈ R} \bar w e_{j-1}(R ∖ w)) μ = 0`,  `1 ≤ j ≤ m`,
+$`\bar\partial b_j + j \nu b_j + \left(\sum_{w \in R} \bar w \, e_{j-1}(R \setminus w)\right) \mu = 0`,
+$`1 \le j \le m`,
 
-then `\bar∂ v_i(y) + v_i(y) ν + \bar v_i(y) μ = 0` for every `i ∈ s`. -/
+then $`\bar\partial v_i(y) + v_i(y) \nu + \bar v_i(y) \mu = 0` for every $`i \in s`. -/
 theorem conjWirtingerDeriv_add_add_eq_zero_of_eventually_eq_map {ι : Type*}
     {m : ℕ} {b : ℕ → V → ℂ} {R : V → Multiset ℂ} {s : Multiset ι} {v : ι → V → ℂ} {y : V}
     (hs : Multiset.card s = m) (hbR : ∀ᶠ z in 𝓝 y, ∀ j ∈ Icc 1 m, b j z = (R z).esymm j)
@@ -178,8 +186,8 @@ theorem conjWirtingerDeriv_add_add_eq_zero_of_eventually_eq_map {ι : Type*}
   simp only [smul_add, Multiset.sum_map_add, smul_smul, hsmul]
   linear_combination (norm := module) h
 
-/-- Near a point where `b_j = e_j(R)` for multisets `R` of `m` points, the coefficients of
-`∏_{w ∈ R} (X - w)` are `± b_j` and `1`, hence `Cⁿ` when the `b_j` are. -/
+/-- Near a point where $`b_j = e_j(R)` for multisets {lean}`R` of {lean}`m` points, the coefficients
+of $`\prod_{w \in R} (X - w)` are $`\pm b_j` and $`1`, hence $`C^n` when the $`b_j` are. -/
 private theorem contDiffAt_coeff_prod_X_sub_C {n : WithTop ℕ∞} {m : ℕ} {b : ℕ → V → ℂ}
     {R : V → Multiset ℂ} {x : V} (hb : ∀ j ∈ Icc 1 m, ContDiffAt ℝ n (b j) x)
     (hR : ∀ᶠ y in 𝓝 x, Multiset.card (R y) = m ∧ ∀ j ∈ Icc 1 m, b j y = (R y).esymm j) {i : ℕ}
@@ -194,13 +202,14 @@ private theorem contDiffAt_coeff_prod_X_sub_C {n : WithTop ℕ∞} {m : ℕ} {b 
     filter_upwards [hR] with y hy
     rw [Multiset.prod_X_sub_C_coeff _ (hy.1 ▸ hi), hy.1, hy.2 _ hj]
 
-/-- **Root branches of constant multiplicity are `Cⁿ` and solve `D_C`.** Let `V` be complete, let
-`b₁, …, b_m : V → ℂ` be `Cⁿ` at `x`, `n ≠ 0`, with `b_j(y) = e_j(R(y))` for multisets `R(y)` of `m`
-points near `x`, solving near `x` the equation of the elementary symmetric functions of `m`
-solutions of `D_C = \bar∂ + ν W + μ \bar W`. Suppose that near `x` the roots are listed by branches
-through the roots of `P_x`, `R(y) = {v_w(y) | w ∈ R(x)}` with the multiplicities of `R(x)`, each
-`v_w` continuous at `x` with `v_w(x) = w`. Then every branch is `Cⁿ` at `x` and solves
-`\bar∂ v_w + v_w ν + \bar v_w μ = 0` near `x`. -/
+/-- *Root branches of constant multiplicity are $`C^n` and solve $`D_C`.* Let {lean}`V` be complete,
+let $`b_1, \ldots, b_m : V \to \mathbb{C}` be $`C^n` at {lean}`x`, $`n \ne 0`, with
+$`b_j(y) = e_j(R(y))` for multisets $`R(y)` of {lean}`m` points near {lean}`x`, solving near
+{lean}`x` the equation of the elementary symmetric functions of {lean}`m` solutions of
+$`D_C = \bar\partial + \nu W + \mu \bar W`. Suppose that near {lean}`x` the roots are listed by
+branches through the roots of $`P_x`, $`R(y) = \{v_w(y) \mid w \in R(x)\}` with the multiplicities
+of $`R(x)`, each $`v_w` continuous at {lean}`x` with $`v_w(x) = w`. Then every branch is $`C^n` at
+{lean}`x` and solves $`\bar\partial v_w + v_w \nu + \bar v_w \mu = 0` near {lean}`x`. -/
 theorem contDiffAt_and_eventually_conjWirtingerDeriv_add_add_eq_zero_of_eventually_eq_map
     [CompleteSpace V] {n : WithTop ℕ∞} (hn : n ≠ 0) {m : ℕ} {b : ℕ → V → ℂ}
     {R : V → Multiset ℂ} {x : V} (hb : ∀ j ∈ Icc 1 m, ContDiffAt ℝ n (b j) x)
@@ -246,14 +255,16 @@ theorem contDiffAt_and_eventually_conjWirtingerDeriv_add_add_eq_zero_of_eventual
     (hyR.mono fun _ h ↦ h.2) hyRv (fun u hu ↦ hyd u (Multiset.mem_toFinset.2 hu)) hyinj (ν y)
     (μ y) hy hw
 
-/-- **Root branches where the number of distinct roots is locally maximal.** Let `V` be complete,
-let `b₁, …, b_m : V → ℂ` be `Cⁿ` at `x`, `n ≠ 0`, with `b_j(y) = e_j(R(y))` for multisets `R(y)` of
-`m` points near `x`, solving near `x` the equation of the elementary symmetric functions of `m`
-solutions of `D_C = \bar∂ + ν W + μ \bar W`. Suppose that no `R(y)`, `y` near `x`, has more distinct
-points than `R(x)`. Then there are functions `v w`, one through each root `w ∈ R(x)`, which are `Cⁿ`
-at `x`, solve `D_C (v w) = 0` near `x`, and list the roots near `x` with their multiplicities:
-`R(y) = {v w (y) | w ∈ R(x)}`. Repeated roots of `P_x` stay repeated with the same multiplicity, as
-along a multiply covered component, and their branches solve `D_C` like the simple ones. -/
+/-- *Root branches where the number of distinct roots is locally maximal.* Let {lean}`V` be
+complete, let $`b_1, \ldots, b_m : V \to \mathbb{C}` be $`C^n` at {lean}`x`, $`n \ne 0`, with
+$`b_j(y) = e_j(R(y))` for multisets $`R(y)` of {lean}`m` points near {lean}`x`, solving near
+{lean}`x` the equation of the elementary symmetric functions of {lean}`m` solutions of
+$`D_C = \bar\partial + \nu W + \mu \bar W`. Suppose that no $`R(y)`, $`y` near {lean}`x`, has more
+distinct points than $`R(x)`. Then there are functions $`v(w)`, one through each root $`w \in R(x)`,
+which are $`C^n` at {lean}`x`, solve $`D_C(v(w)) = 0` near {lean}`x`, and list the roots near
+{lean}`x` with their multiplicities: $`R(y) = \{v(w)(y) \mid w \in R(x)\}`. Repeated roots of $`P_x`
+stay repeated with the same multiplicity, as along a multiply covered component, and their branches
+solve $`D_C` like the simple ones. -/
 theorem exists_root_branches_conjWirtingerDeriv_add_add_eq_zero_of_card_toFinset_le
     [CompleteSpace V] {n : WithTop ℕ∞} (hn : n ≠ 0) {m : ℕ} {b : ℕ → V → ℂ}
     {R : V → Multiset ℂ} {x : V} (hb : ∀ j ∈ Icc 1 m, ContDiffAt ℝ n (b j) x)

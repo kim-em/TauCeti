@@ -10,43 +10,47 @@ public import Mathlib.MeasureTheory.Integral.CircleIntegral
 public import Mathlib.Analysis.Analytic.IsolatedZeros
 public import Mathlib.Analysis.SpecialFunctions.NonIntegrable
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Jordan's lemma
 
 A large semicircular arc contributes little to a contour integral whose integrand carries an
-oscillatory factor `e^{iaz}` with `a > 0`:
+oscillatory factor $`e^{iaz}` with $`a > 0`:
 
-$$\left\|\int_{C_R} f(z)\,e^{iaz}\,dz\right\| \;\le\; \frac{\pi}{a}\,M_R,
-\qquad M_R = \sup_{C_R} \|f\|,$$
+$$`\left\|\int_{C_R} f(z)\,e^{iaz}\,dz\right\| \;\le\; \frac{\pi}{a}\,M_R, \qquad M_R = \sup_{C_R} \|f\|,`
 
-where `C_R` is the upper semicircle of radius `R` traversed counterclockwise.
+where $`C_R` is the upper semicircle of radius $`R` traversed counterclockwise.
 
-The point is that the **estimate** needs no decay of `f` beyond boundedness, whereas the naive
-`ML` estimate `‖∫‖ ≤ (πR) · M_R` would need `M_R = o(1/R)` even to stay bounded. Concluding that
-the arc contribution actually **vanishes** is a further step, and does require `M_R → 0` — that
-is the hypothesis of `tendsto_integral_semicircle_exp_mul_nhds_zero`. The gain comes from
-`|e^{iaz}| = e^{-aR\sin θ}` on the arc together with `TauCeti.integral_exp_neg_mul_sin_lt`,
-whose `1/(aR)` cancels the arc length `πR`.
+The point is that the *estimate* needs no decay of $`f` beyond boundedness, whereas the naive $`ML`
+estimate $`\left\|\int\right\| \le (\pi R) \cdot M_R` would need $`M_R = o(1/R)` even to stay
+bounded. Concluding that the arc contribution actually *vanishes* is a further step, and does
+require $`M_R \to 0` — that is the hypothesis of
+{forward (full := TauCeti.Contour.tendsto_integral_semicircle_exp_mul_nhds_zero)}`tendsto_integral_semicircle_exp_mul_nhds_zero`.
+The gain comes from $`|e^{iaz}| = e^{-aR\sin \theta}` on the arc together with
+{name}`TauCeti.integral_exp_neg_mul_sin_lt`, whose $`1/(aR)` cancels the arc length $`\pi R`.
 
-The estimate is sharp enough for the standard application: `f z = z⁻¹` has `M_R = 1/R → 0`, so
-the arc term dies and the half-disc identity of `WorkedExamples/HalfDisc/HalfResidue.lean`
-survives the limit `R → ∞`. Note that *without* the oscillatory factor the arc term does not
-vanish at all — `∫ dz/z` over the arc is `iπ` for every `R` — so the factor is essential, not a
-convenience.
+The estimate is sharp enough for the standard application: $`f z = z^{-1}` has $`M_R = 1/R \to 0`,
+so the arc term dies and the half-disc identity of
+{module -checked}`TauCeti.Analysis.Contour.WorkedExamples.HalfDisc.HalfResidue` survives the limit
+$`R \to \infty`. Note that _without_ the oscillatory factor the arc term does not vanish at all —
+$`\int dz/z` over the arc is $`i\pi` for every $`R` — so the factor is essential, not a convenience.
 
 ## Main results
 
-* `TauCeti.Contour.norm_integral_semicircle_exp_mul_le` — Jordan's lemma as an explicit bound.
-* `TauCeti.Contour.tendsto_integral_semicircle_exp_mul_nhds_zero` — the arc contribution tends
-  to `0` along any radius filter on which the sup bound tends to `0`.
-* `TauCeti.Contour.tendsto_integral_semicircle_exp_div_atTop_nhds_zero` — the canonical
-  instance `f z = z⁻¹`, where `M_R = 1/R`.
+* {forward}`TauCeti.Contour.norm_integral_semicircle_exp_mul_le` — Jordan's lemma as an explicit
+  bound.
+* {forward}`TauCeti.Contour.tendsto_integral_semicircle_exp_mul_nhds_zero` — the arc contribution
+  tends to $`0` along any radius filter on which the sup bound tends to $`0`.
+* {forward}`TauCeti.Contour.tendsto_integral_semicircle_exp_div_atTop_nhds_zero` — the canonical
+  instance $`f z = z^{-1}`, where $`M_R = 1/R`.
 
 ## References
 
-* C. Jordan, *Cours d'analyse de l'École Polytechnique*, vol. 2 (1894), §270.
-* P. Henrici, *Applied and Computational Complex Analysis*, vol. 1, §4.8.
+* C. Jordan, _Cours d'analyse de l'École Polytechnique_, vol. 2 (1894), §270.
+* P. Henrici, _Applied and Computational Complex Analysis_, vol. 1, §4.8.
 -/
 
 public section
@@ -57,7 +61,7 @@ open Real Complex MeasureTheory Set Filter Topology
 
 namespace TauCeti.Contour
 
-/-- On the circle of radius `R`, the oscillatory factor has norm `e^{-aR sin θ}`. -/
+/-- On the circle of radius {lean}`R`, the oscillatory factor has norm $`e^{-aR \sin \theta}`. -/
 private theorem norm_exp_mul_circleMap (a R θ : ℝ) :
     ‖Complex.exp (Complex.I * (a : ℂ) * circleMap 0 R θ)‖ = Real.exp (-(a * R) * Real.sin θ) := by
   have hre : (Complex.I * (a : ℂ) * circleMap 0 R θ).re = -(a * (circleMap 0 R θ).im) := by
@@ -66,15 +70,15 @@ private theorem norm_exp_mul_circleMap (a R θ : ℝ) :
   congr 1
   ring
 
-/-- **Jordan's lemma.** If `‖f‖ ≤ M` on the upper semicircle of radius `R`, then for `a > 0`
-the arc contribution of `f z · e^{iaz}` is at most `π M / a` in norm — a bound independent of
-`R`, obtained without assuming any decay of `f`.
+/-- *Jordan's lemma.* If $`\|f\| \le M` on the upper semicircle of radius {lean}`R`, then for
+$`a > 0` the arc contribution of $`f(z) \cdot e^{iaz}` is at most $`\pi M / a` in norm — a bound
+independent of {lean}`R`, obtained without assuming any decay of {lean}`f`.
 
-No integrability hypothesis is imposed on the integrand, matching the Mathlib norm-of-integral
-idiom (`intervalIntegral.norm_integral_le_of_norm_le` constrains only the dominating function).
-When the parameterized integrand fails to be integrable the interval integral totalizes to `0`
-and the bound reads `0 ≤ π M / a`, which holds since `0 ≤ M`; the content of the lemma is
-therefore unchanged, and callers are not obliged to discharge integrability. -/
+No integrability hypothesis is imposed on the integrand, matching the Mathlib norm-of-integral idiom
+({name}`intervalIntegral.norm_integral_le_of_norm_le` constrains only the dominating function). When
+the parameterized integrand fails to be integrable the interval integral totalizes to $`0` and the
+bound reads $`0 \le \pi M / a`, which holds since $`0 \le M`; the content of the lemma is therefore
+unchanged, and callers are not obliged to discharge integrability. -/
 theorem norm_integral_semicircle_exp_mul_le {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     {f : ℂ → E} {a R M : ℝ} (ha : 0 < a) (hR : 0 ≤ R)
     (hM : ∀ θ ∈ Icc (0 : ℝ) π, ‖f (circleMap 0 R θ)‖ ≤ M) :
@@ -111,12 +115,12 @@ theorem norm_integral_semicircle_exp_mul_le {E : Type*} [NormedAddCommGroup E] [
           (mul_nonneg hM0 hR.le)
     _ = π * M / a := by field_simp
 
-/-- **The arc contribution vanishes.** Along any filter of radii on which `f` admits a sup bound
-tending to `0` — the typical case `M R = 1/R` for `f z = z⁻¹` — the semicircular arc integral of
-`f z · e^{iaz}` tends to `0`. This is the form the improper-integral limit consumes.
+/-- *The arc contribution vanishes.* Along any filter of radii on which {lean}`f` admits a sup bound
+tending to $`0` — the typical case $`M(R) = 1/R` for $`f z = z^{-1}` — the semicircular arc integral
+of $`f(z) \cdot e^{iaz}` tends to $`0`. This is the form the improper-integral limit consumes.
 
 As with the estimate it specialises, no integrability hypothesis is imposed; see
-`norm_integral_semicircle_exp_mul_le` for why the degenerate case is harmless. -/
+{name}`norm_integral_semicircle_exp_mul_le` for why the degenerate case is harmless. -/
 theorem tendsto_integral_semicircle_exp_mul_nhds_zero {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℂ E] {f : ℂ → E} {a : ℝ} {l : Filter ℝ}
     {M : ℝ → ℝ} (ha : 0 < a) (hpos : ∀ᶠ R in l, 0 ≤ R)
@@ -129,9 +133,9 @@ theorem tendsto_integral_semicircle_exp_mul_nhds_zero {E : Type*} [NormedAddComm
     exact norm_integral_semicircle_exp_mul_le ha hR hMR
   exact squeeze_zero_norm' hb (by simpa using (hM0.const_mul π).div_const a)
 
-/-- **The canonical instance of Jordan's lemma**: the arc contribution of `e^{iaz} / z` vanishes
-as `R → ∞`. Here `M_R = 1/R → 0`, which is precisely the regime the naive `ML` bound cannot
-reach — it would give `πR · (1/R) = π`, a constant. -/
+/-- *The canonical instance of Jordan's lemma*: the arc contribution of $`e^{iaz} / z` vanishes as
+$`R \to \infty`. Here $`M_R = 1/R \to 0`, which is precisely the regime the naive $`ML` bound cannot
+reach — it would give $`\pi R \cdot (1/R) = \pi`, a constant. -/
 theorem tendsto_integral_semicircle_exp_div_atTop_nhds_zero {a : ℝ} (ha : 0 < a) :
     Tendsto (fun R => ∫ θ in (0 : ℝ)..π, (Complex.exp (Complex.I * (a : ℂ) * circleMap 0 R θ) *
         deriv (circleMap 0 R) θ) • (circleMap 0 R θ)⁻¹) atTop (𝓝 0) := by

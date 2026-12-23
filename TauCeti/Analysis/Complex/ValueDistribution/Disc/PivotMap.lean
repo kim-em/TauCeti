@@ -13,46 +13,50 @@ import Mathlib.RingTheory.RootsOfUnity.Complex
 import TauCeti.Analysis.Contour.Residue.Quotient
 import TauCeti.Analysis.Meromorphic.Basic
 import TauCeti.Analysis.Meromorphic.TrailingCoefficient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The pivot rational function `x ^ N / (x ^ N - 1)`
+# The pivot rational function $`x^N / (x^N - 1)`
 
-For `N : ℕ` the pivot is `p_N(x) = x ^ N / (x ^ N - 1)`. For `N ≠ 0` it is the rational function
-whose poles are the `N`-th roots of unity; for `N = 0` every `x` satisfies `x ^ 0 = 1`, so the
-totalized `pivotMap 0` is identically zero, and in particular analytic. The pivot is the auxiliary
-function in the proof of uniform mean-growth bounds for the universal covering `F` of the plane
-minus the `N`-th roots of unity, where it compares the characteristic of `F` with `N` times itself
-in two ways. On the one hand, on a disc, the disc-local characteristics of `f ^ N`, of
-`1 / (f ^ N - 1)` and of `p_N ∘ f` differ by absolute constants whenever `f` vanishes at the
-centre, so `T(r, p_N ∘ f)` is at least `N T(r, f) - log 4`. On the other hand, the chain identity
-writes `p_N ∘ f` as `f / (N f')` times the logarithmic derivative of `1 - f ^ N`, which the lemma
-on the logarithmic derivative bounds from above.
+For $`N : \mathbb{N}` the pivot is $`p_N(x) = x^N / (x^N - 1)`. For $`N \ne 0` it is the rational
+function whose poles are the $`N`-th roots of unity; for $`N = 0` every $`x` satisfies $`x^0 = 1`,
+so the totalized {forward_lean (ns := TauCeti)}`pivotMap 0` is identically zero, and in particular
+analytic. The pivot is the auxiliary function in the proof of uniform mean-growth bounds for the
+universal covering $`F` of the plane minus the $`N`-th roots of unity, where it compares the
+characteristic of $`F` with $`N` times itself in two ways. On the one hand, on a disc, the
+disc-local characteristics of $`f^N`, of $`1 / (f^N - 1)` and of $`p_N \circ f` differ by absolute
+constants whenever $`f` vanishes at the centre, so $`T(r, p_N \circ f)` is at least
+$`N\, T(r, f) - \log 4`. On the other hand, the chain identity writes $`p_N \circ f` as
+$`f / (N f')` times the logarithmic derivative of $`1 - f^N`, which the lemma on the logarithmic
+derivative bounds from above.
 
-The pivot is totalized by Lean's division, so `pivotMap N x = 0` when `x ^ N = 1`; for `N ≠ 0` this
-value is not the analytic continuation, the roots of unity being simple poles. Every analytic
-statement keeps the guard `x ^ N ≠ 1`.
+The pivot is totalized by Lean's division, so {forward_lean (ns := TauCeti)}`pivotMap N x = 0` when
+$`x^N = 1`; for $`N \ne 0` this value is not the analytic continuation, the roots of unity being
+simple poles. Every analytic statement keeps the guard $`x^N \ne 1`.
 
 ## Main definitions and results
 
-* `TauCeti.pivotMap N x`: the pivot `x ^ N / (x ^ N - 1)`.
-* `TauCeti.pivotMap_eq_one_add`: `p_N = 1 + 1 / (x ^ N - 1)` off the roots of unity.
-* `TauCeti.pivotMap_eq_div_mul_sum`: the partial-fraction expansion
-  `p_N(x) = (x / N) ∑_{ζ ^ N = 1} 1 / (x - ζ)`.
-* `TauCeti.pivotMap_eq_div_mul_logDeriv`: the chain identity
-  `p_N(f z) = f z / (N f'(z)) · (1 - f ^ N)'(z) / (1 - f ^ N)(z)` whenever `f'(z) ≠ 0`.
-* `TauCeti.analyticAt_pivotMap`, `TauCeti.meromorphicOrderAt_pivotMap_eq_neg_one` and
-  `TauCeti.meromorphicOrderAt_pivotMap_lt_zero_iff`: for `N ≠ 0` the poles of `p_N` are exactly
-  the `N`-th roots of unity, and they are simple.
-* `MeromorphicOn.abs_discCharacteristic_pow_sub_discCharacteristic_pivotMap_le`: for `f`
-  meromorphic on `closedBall 0 r` with a zero (of positive meromorphic order) at the centre,
-  `|T(r, f ^ N) - T(r, p_N ∘ f)| ≤ log 4`, and hence
-  `MeromorphicOn.mul_discCharacteristic_sub_log_four_le_discCharacteristic_pivotMap`:
-  `N T(r, f) - log 4 ≤ T(r, p_N ∘ f)`.
+* {forward_lean}`TauCeti.pivotMap N x`: the pivot $`x^N / (x^N - 1)`.
+* {forward}`TauCeti.pivotMap_eq_one_add`: $`p_N = 1 + 1 / (x^N - 1)` off the roots of unity.
+* {forward}`TauCeti.pivotMap_eq_div_mul_sum`: the partial-fraction expansion
+  $`p_N(x) = (x / N) \sum_{\zeta^N = 1} 1 / (x - \zeta)`.
+* {forward}`TauCeti.pivotMap_eq_div_mul_logDeriv`: the chain identity
+  $`p_N(f z) = f z / (N f'(z)) \cdot (1 - f^N)'(z) / (1 - f^N)(z)` whenever $`f'(z) \ne 0`.
+* {forward}`TauCeti.analyticAt_pivotMap`, {forward}`TauCeti.meromorphicOrderAt_pivotMap_eq_neg_one`
+  and {forward}`TauCeti.meromorphicOrderAt_pivotMap_lt_zero_iff`: for $`N \ne 0` the poles of $`p_N`
+  are exactly the $`N`-th roots of unity, and they are simple.
+* {forward}`MeromorphicOn.abs_discCharacteristic_pow_sub_discCharacteristic_pivotMap_le`: for $`f`
+  meromorphic on $`\operatorname{closedBall}(0, r)` with a zero (of positive meromorphic order) at
+  the centre, $`|T(r, f^N) - T(r, p_N \circ f)| \le \log 4`, and hence
+  {forward}`MeromorphicOn.mul_discCharacteristic_sub_log_four_le_discCharacteristic_pivotMap`:
+  $`N T(r, f) - \log 4 \le T(r, p_N \circ f)`.
 
 ## References
 
-* F. Calegari, V. Dimitrov, Y. Tang, *The unbounded denominators conjecture*, J. Amer. Math. Soc.
-  **38** (2025), 627–702, §6.2.2, equations (6.2.3), (6.2.4) and (6.2.7).
+* F. Calegari, V. Dimitrov, Y. Tang, _The unbounded denominators conjecture_, J. Amer. Math. Soc.
+  *38* (2025), 627–702, §6.2.2, equations (6.2.3), (6.2.4) and (6.2.7).
 -/
 
 public section
@@ -61,45 +65,48 @@ open Filter Metric Polynomial Set
 
 namespace TauCeti
 
-/-- The pivot rational function `p_N(x) = x ^ N / (x ^ N - 1)`. It is totalized by Lean's division:
-`pivotMap N x = 0` when `x ^ N = 1`. For `N ≠ 0` this is not the value of an analytic extension,
-since the `N`-th roots of unity are simple poles
-(`TauCeti.meromorphicOrderAt_pivotMap_eq_neg_one`). For `N = 0` every `x` satisfies
-`x ^ 0 = 1`, so `pivotMap 0` is identically zero. -/
+/-- The pivot rational function $`p_N(x) = x^N / (x^N - 1)`. It is totalized by Lean's division:
+{lean}`pivotMap N x = 0` when $`x^N = 1`. For $`N \ne 0` this is not the value of an analytic
+extension, since the {lean}`N`-th roots of unity are simple poles
+({forward}`TauCeti.meromorphicOrderAt_pivotMap_eq_neg_one`). For $`N = 0` every {lean}`x` satisfies
+$`x^0 = 1`, so {lean}`pivotMap 0` is identically zero. -/
 noncomputable def pivotMap (N : ℕ) (x : ℂ) : ℂ :=
   x ^ N / (x ^ N - 1)
 
 theorem pivotMap_def (N : ℕ) (x : ℂ) : pivotMap N x = x ^ N / (x ^ N - 1) := by
   rfl
 
-/-- The pivot as a function, `p_N = fun x ↦ x ^ N / (x ^ N - 1)`. -/
+/-- The pivot as a function, $`p_N = x \mapsto x^N / (x^N - 1)`. -/
 theorem pivotMap_eq (N : ℕ) : pivotMap N = fun x ↦ x ^ N / (x ^ N - 1) := by
   rfl
 
 variable {N : ℕ} {x : ℂ}
 
-/-- The pivot vanishes at the origin, for every `N` (for `N = 0` through the totalized `1 / 0`). -/
+/-- The pivot vanishes at the origin, for every {lean}`N` (for $`N = 0` through the totalized
+$`1 / 0`). -/
 @[simp]
 theorem pivotMap_apply_zero (N : ℕ) : pivotMap N 0 = 0 := by
   rcases eq_or_ne N 0 with rfl | hN <;> simp [pivotMap_def, *]
 
-/-- At an `N`-th root of unity the totalized pivot takes the value `0`. For `N ≠ 0` this is a junk
-value: the root is a simple pole of the analytic pivot
-(`TauCeti.meromorphicOrderAt_pivotMap_eq_neg_one`). For `N = 0` it says that `pivotMap 0` is
-identically zero. -/
+/-- At an {lean}`N`-th root of unity the totalized pivot takes the value $`0`. For $`N \ne 0` this
+is a junk value: the root is a simple pole of the analytic pivot
+({forward}`TauCeti.meromorphicOrderAt_pivotMap_eq_neg_one`). For $`N = 0` it says that
+{lean}`pivotMap 0` is identically zero. -/
 @[simp]
 theorem pivotMap_eq_zero_of_pow_eq_one (hx : x ^ N = 1) : pivotMap N x = 0 := by
   simp [pivotMap_def, hx]
 
-/-- Off the `N`-th roots of unity the pivot is `1 + u_N(x)`, where `u_N(x) = 1 / (x ^ N - 1)`. -/
+/-- Off the {lean}`N`-th roots of unity the pivot is $`1 + u_N(x)`, where $`u_N(x) = 1 / (x^N - 1)`.
+-/
 theorem pivotMap_eq_one_add (hx : x ^ N ≠ 1) : pivotMap N x = 1 + 1 / (x ^ N - 1) := by
   have hx' : x ^ N - 1 ≠ 0 := sub_ne_zero.2 hx
   rw [pivotMap_def]
   field_simp
   ring
 
-/-- **Partial fractions of the pivot.** Off the `N`-th roots of unity,
-`p_N(x) = (x / N) ∑_{ζ ^ N = 1} 1 / (x - ζ)`, the sum running over the `N` distinct roots. -/
+/-- *Partial fractions of the pivot.* Off the {lean}`N`-th roots of unity,
+$`p_N(x) = (x / N) \sum_{\zeta^N = 1} 1 / (x - \zeta)`, the sum running over the {lean}`N` distinct
+roots. -/
 theorem pivotMap_eq_div_mul_sum (hx : x ^ N ≠ 1) :
     pivotMap N x = x / N * ∑ ζ ∈ nthRootsFinset N (1 : ℂ), 1 / (x - ζ) := by
   rcases eq_or_ne N 0 with rfl | hN
@@ -122,8 +129,10 @@ theorem pivotMap_eq_div_mul_sum (hx : x ^ N ≠ 1) :
   field_simp
   ring
 
-/-- **The pivot chain identity.** If `deriv f z ≠ 0`, then
-`p_N(f z) = f z / (N f'(z)) · logDeriv (1 - f ^ N) z`. Both sides vanish when `f z ^ N = 1`. -/
+/-- *The pivot chain identity.* If {lean}`deriv f z ≠ 0`, then
+$`p_N(f(z)) = \frac{f(z)}{N f'(z)} \cdot \operatorname{logDeriv}(1 - f^N)(z)`. Both sides vanish
+when {lean}`f z ^ N = 1`.
+-/
 theorem pivotMap_eq_div_mul_logDeriv {f : ℂ → ℂ} {z : ℂ} (hf : deriv f z ≠ 0) :
     pivotMap N (f z) = f z / (N * deriv f z) * logDeriv (fun w ↦ 1 - f w ^ N) z := by
   have hd : DifferentiableAt ℂ f z := differentiableAt_of_deriv_ne_zero hf
@@ -139,12 +148,12 @@ theorem pivotMap_eq_div_mul_logDeriv {f : ℂ → ℂ} {z : ℂ} (hf : deriv f z
   field_simp
   ring
 
-/-- The pivot is analytic off the `N`-th roots of unity. -/
+/-- The pivot is analytic off the {lean}`N`-th roots of unity. -/
 theorem analyticAt_pivotMap (hx : x ^ N ≠ 1) : AnalyticAt ℂ (pivotMap N) x := by
   rw [pivotMap_eq]
   exact (analyticAt_id.pow N).div ((analyticAt_id.pow N).sub analyticAt_const) (sub_ne_zero.2 hx)
 
-/-- Every `N`-th root of unity is a simple pole of the pivot (`N ≠ 0`). -/
+/-- Every {lean}`N`-th root of unity is a simple pole of the pivot ($`N \ne 0`). -/
 theorem meromorphicOrderAt_pivotMap_eq_neg_one (hN : N ≠ 0) (hx : x ^ N = 1) :
     meromorphicOrderAt (pivotMap N) x = -1 := by
   have hx0 : x ≠ 0 := by
@@ -155,7 +164,7 @@ theorem meromorphicOrderAt_pivotMap_eq_neg_one (hN : N ≠ 0) (hx : x ^ N = 1) :
   exact Contour.meromorphicOrderAt_div_eq_neg_one hnum (by simp [hx]) (hnum.sub analyticAt_const)
     (by simp [hx]) (by simp [hN, hx0])
 
-/-- For `N ≠ 0` the poles of the pivot are exactly the `N`-th roots of unity. -/
+/-- For $`N \ne 0` the poles of the pivot are exactly the {lean}`N`-th roots of unity. -/
 theorem meromorphicOrderAt_pivotMap_lt_zero_iff (hN : N ≠ 0) :
     meromorphicOrderAt (pivotMap N) x < 0 ↔ x ^ N = 1 := by
   refine ⟨fun h ↦ ?_, fun hx ↦ by
@@ -164,7 +173,7 @@ theorem meromorphicOrderAt_pivotMap_lt_zero_iff (hN : N ≠ 0) :
   by_contra hx
   exact (analyticAt_pivotMap hx).meromorphicOrderAt_nonneg.not_gt h
 
-/-- The pivot is meromorphic on `ℂ`. -/
+/-- The pivot is meromorphic on $`\mathbb{C}`. -/
 theorem meromorphic_pivotMap (N : ℕ) : Meromorphic (pivotMap N) := by
   rw [pivotMap_eq]
   intro x
@@ -176,12 +185,14 @@ open TauCeti
 
 variable {N : ℕ} {f : ℂ → ℂ}
 
-/-- The pivot composed with an analytic function omitting the `N`-th roots of unity is analytic. -/
+/-- The pivot composed with an analytic function omitting the {lean}`N`-th roots of unity is
+analytic. -/
 theorem AnalyticAt.pivotMap {z : ℂ} (hf : AnalyticAt ℂ f z) (hz : f z ^ N ≠ 1) :
     AnalyticAt ℂ (fun w ↦ TauCeti.pivotMap N (f w)) z :=
   (analyticAt_pivotMap hz).comp hf
 
-/-- The pivot composed with an analytic function omitting the `N`-th roots of unity is analytic. -/
+/-- The pivot composed with an analytic function omitting the {lean}`N`-th roots of unity is
+analytic. -/
 theorem AnalyticOnNhd.pivotMap {s : Set ℂ} (hf : AnalyticOnNhd ℂ f s)
     (hs : ∀ z ∈ s, f z ^ N ≠ 1) : AnalyticOnNhd ℂ (fun w ↦ TauCeti.pivotMap N (f w)) s :=
   fun z hz ↦ (hf z hz).pivotMap (hs z hz)
@@ -201,9 +212,9 @@ namespace MeromorphicOn
 
 variable {r : ℝ}
 
-/-- **First-main-theorem comparison at the value one.** If `f` is meromorphic on
-`closedBall 0 r` (`0 < r`) with a zero at the centre, then
-`|T(r, f ^ N) - T(r, 1 / (f ^ N - 1))| ≤ log 2`. -/
+/-- *First-main-theorem comparison at the value one.* If {lean}`f` is meromorphic on
+{lean}`closedBall 0 r` ($`0 < r`) with a zero at the centre, then
+$`|T(r, f^N) - T(r, 1 / (f^N - 1))| \le \log 2`. -/
 theorem abs_discCharacteristic_pow_sub_discCharacteristic_one_div_pow_sub_one_le
     (hf : MeromorphicOn f (closedBall 0 r)) (h0 : 0 < meromorphicOrderAt f 0) (hr : 0 < r)
     (N : ℕ) :
@@ -220,9 +231,10 @@ theorem abs_discCharacteristic_pow_sub_discCharacteristic_one_div_pow_sub_one_le
     simp [meromorphicTrailingCoeffAt_fun_sub_const_of_meromorphicOrderAt_pos hpow one_ne_zero]
   simpa [hc, one_div] using h
 
-/-- **Shifting the pivot by one.** If `f` is meromorphic on `closedBall 0 r` (`0 < r`), then
-`|T(r, 1 / (f ^ N - 1)) - T(r, p_N ∘ f)| ≤ log 2`. The two functions differ by the constant `1`
-away from the discrete set where `f ^ N = 1`, unless `f ^ N = 1` identically, when both vanish. -/
+/-- *Shifting the pivot by one.* If {lean}`f` is meromorphic on {lean}`closedBall 0 r` ($`0 < r`),
+then $`|T(r, 1 / (f^N - 1)) - T(r, p_N \circ f)| \le \log 2`. The two functions differ by the
+constant $`1` away from the discrete set where $`f^N = 1`, unless $`f^N = 1` identically, when both
+vanish. -/
 theorem abs_discCharacteristic_one_div_pow_sub_one_sub_discCharacteristic_pivotMap_le
     (hf : MeromorphicOn f (closedBall 0 r)) (hr : 0 < r) (N : ℕ) :
     |discCharacteristic (fun z ↦ 1 / (f z ^ N - 1)) r -
@@ -257,8 +269,9 @@ theorem abs_discCharacteristic_one_div_pow_sub_one_sub_discCharacteristic_pivotM
   simpa using
     (hu.sphere_abs_of_closedBall hr.le).abs_discCharacteristic_sub_discCharacteristic_shift_le (-1)
 
-/-- **The pivot and the `N`-th power have comparable characteristics.** If `f` is meromorphic on
-`closedBall 0 r` (`0 < r`) with a zero at the centre, then `|T(r, f ^ N) - T(r, p_N ∘ f)| ≤ log 4`.
+/-- *The pivot and the {lean}`N`-th power have comparable characteristics.* If {lean}`f` is
+meromorphic on {lean}`closedBall 0 r` ($`0 < r`) with a zero at the centre, then
+$`|T(r, f^N) - T(r, p_N \circ f)| \le \log 4`.
 -/
 theorem abs_discCharacteristic_pow_sub_discCharacteristic_pivotMap_le
     (hf : MeromorphicOn f (closedBall 0 r)) (h0 : 0 < meromorphicOrderAt f 0) (hr : 0 < r)
@@ -273,8 +286,8 @@ theorem abs_discCharacteristic_pow_sub_discCharacteristic_pivotMap_le
   rw [h4]
   exact (abs_sub_le _ _ _).trans (add_le_add h₁ h₂)
 
-/-- **The pivot characteristic lower bound.** If `f` is meromorphic on `closedBall 0 r` (`0 < r`)
-with a zero at the centre, then `N T(r, f) - log 4 ≤ T(r, p_N ∘ f)`. -/
+/-- *The pivot characteristic lower bound.* If {lean}`f` is meromorphic on {lean}`closedBall 0 r`
+($`0 < r`) with a zero at the centre, then $`N T(r, f) - \log 4 \le T(r, p_N \circ f)`. -/
 theorem mul_discCharacteristic_sub_log_four_le_discCharacteristic_pivotMap
     (hf : MeromorphicOn f (closedBall 0 r)) (h0 : 0 < meromorphicOrderAt f 0) (hr : 0 < r)
     (N : ℕ) :

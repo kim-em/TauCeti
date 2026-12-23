@@ -14,71 +14,75 @@ import TauCeti.Analysis.Convex.Segment
 import TauCeti.Analysis.Convex.StrictConvexSpace
 import TauCeti.MeasureTheory.Measure.Lebesgue.EqHaar
 import TauCeti.MeasureTheory.Measure.Smul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Volume of sections of solutions of the Monge–Ampère equation
 
-Let `E` be a real inner product space of finite dimension `n` with an additive Haar measure
-`μ`, and let `v` be convex on a bounded open set `G`, continuous on its closure. The Monge–Ampère
-mass of `v` on `G`, the volume of `G` and the depth of `v` below its boundary values control
-each other, with constants depending only on `E` and `μ`:
+Let $`E` be a real inner product space of finite dimension $`n` with an additive Haar measure
+$`\mu`, and let $`v` be convex on a bounded open set $`G`, continuous on its closure. The
+Monge–Ampère mass of $`v` on $`G`, the volume of $`G` and the depth of $`v` below its boundary
+values control each other, with constants depending only on $`E` and $`\mu`:
 
-* if `v ≥ 0` on the frontier of `G`, then `(max 0 (-v x₀)) ^ n ≤ C μ(G) MA_v(G)` for every
-  `x₀ ∈ G`;
-* if `v ≤ 0` on the frontier of `G`, `v ≥ -h` on `G` and `MA_v ≥ λ μ` on `G`, then
-  `λ μ(G)² ≤ C hⁿ`.
+* if $`v \ge 0` on the frontier of $`G`, then $`(\max(0, -v(x_0)))^n \le C \mu(G) \operatorname{MA}_v(G)` for every
+  $`x_0 \in G`;
+* if $`v \le 0` on the frontier of $`G`, $`v \ge -h` on $`G` and $`\operatorname{MA}_v \ge \lambda \mu` on $`G`, then
+  $`\lambda \mu(G)^2 \le C h^n`.
 
-So a convex function with `λ ≤ MA_v ≤ Λ` vanishing on the boundary of `G` has depth comparable
-to `μ(G) ^ (2 / n)` when `n ≥ 1`. Both bounds, and the upper volume estimate for sections below,
-also hold in dimension zero, where `G` is the whole space and `MA_v(G) = μ(G)`
-(`TauCeti.mongeAmpereMeasure_ite_of_subsingleton`); the quantitative comparison on a section,
+So a convex function with $`\lambda \le \operatorname{MA}_v \le \Lambda` vanishing on the boundary of $`G` has depth comparable to
+$`\mu(G)^{2 / n}` when $`n \ge 1`. Both bounds, and the upper volume estimate for sections below,
+also hold in dimension zero, where $`G` is the whole space and $`\operatorname{MA}_v(G) = \mu(G)`
+({name}`TauCeti.mongeAmpereMeasure_ite_of_subsingleton`); the quantitative comparison on a section,
 the depth bound involving the distance to the boundary and the lower volume estimate for sections
-assume `n ≥ 1`. Both bounds are affine invariant. They are proved for a domain
-normalized by an affine equivalence `T` between the balls of radii `r` and `1` about `0`
-(`TauCeti.exists_affineEquiv_ball_subset_image_subset_ball`), and transferred back by the change
-of variables `MA_{v ∘ T⁻¹}(s) = |det L| MA_v(T⁻¹ '' s)`, where `L` is the linear part of `T⁻¹`
-(`TauCeti.mongeAmpereMeasure_comp_affineEquiv_apply`), together with
-`μ(T⁻¹ '' s) = |det L| μ(s)`. In the normalized position the first bound is the Aleksandrov
-maximum principle (`TauCeti.ofReal_neg_pow_mul_addHaar_ball_le_mul_mongeAmpereMeasure`), and the
-second is the comparison principle (`TauCeti.le_of_mongeAmpereMeasure_le_of_le_frontier`) against
-the quadratic `y ↦ (a / 2) (‖y‖² - r²)` whose Monge–Ampère measure is `aⁿ μ`
-(`TauCeti.mongeAmpereMeasure_ite_mul_norm_sq_add`).
+assume $`n \ge 1`. Both bounds are affine invariant. They are proved for a domain normalized by an
+affine equivalence $`T` between the balls of radii $`r` and $`1` about $`0`
+({name}`TauCeti.exists_affineEquiv_ball_subset_image_subset_ball`), and transferred back by the
+change of variables $`\operatorname{MA}_{v \circ T^{-1}}(s) = |\det L| \operatorname{MA}_v(T^{-1}(s))`, where $`L` is the linear part of
+$`T^{-1}` ({name}`TauCeti.mongeAmpereMeasure_comp_affineEquiv_apply`), together with
+$`\mu(T^{-1}(s)) = |\det L| \mu(s)`. In the normalized position the first bound is the Aleksandrov maximum
+principle ({name}`TauCeti.ofReal_neg_pow_mul_addHaar_ball_le_mul_mongeAmpereMeasure`), and the
+second is the comparison principle ({name}`TauCeti.le_of_mongeAmpereMeasure_le_of_le_frontier`)
+against the quadratic $`y \mapsto (a / 2) (\|y\|^2 - r^2)` whose Monge–Ampère measure is $`a^n \mu`
+({forward}`TauCeti.mongeAmpereMeasure_ite_mul_norm_sq_add`).
 
-Applied to `v = u - u x - ℓ (· - x) - h` on a section `S = {y ∈ Ω | u y < u x + ℓ (y - x) + h}`
-whose closure lies in the domain `Ω` of `u`, these give the volume estimates for sections: if
-`λ ≤ MA_u ≤ Λ` on `Ω` and `ℓ` is a supporting slope at `x`, then `λ μ(S)² ≤ C hⁿ` and
-`hⁿ ≤ C Λ μ(S)²`, i.e. `μ(S)` is comparable to `h ^ (n / 2)`. These estimates are the starting
-point for the geometry of sections used in the regularity theory of the Monge–Ampère equation.
+Applied to $`v = u - u x - \mathcal{l} (\cdot - x) - h` on a section
+$`S = \{y \in \Omega \mid u(y) < u(x) + \ell(y - x) + h\}` whose closure lies in the domain $`\Omega` of $`u`, these
+give the volume estimates for sections: if $`\lambda \le \operatorname{MA}_u \le \Lambda` on $`\Omega` and $`\mathcal{l}` is a
+supporting slope at $`x`, then $`\lambda \mu(S)^2 \le C h^n` and $`h^n \le C \Lambda \mu(S)^2`, i.e. $`\mu(S)` is
+comparable to $`h^{n / 2}`. These estimates are the starting point for the geometry of sections used
+in the regularity theory of the Monge–Ampère equation.
 
 ## Main statements
 
-* `TauCeti.mongeAmpereMeasure_ite_mul_norm_sq_add` — the Monge–Ampère measure of
-  `y ↦ (a / 2) ‖y‖² + c` on an open convex set is `aⁿ μ`;
-* `TauCeti.mongeAmpereMeasure_ite_convexSection_add_linearMap` — subtracting a plane from `u`
-  on a section `S` restricts the Monge–Ampère measure of `u` to `S`;
-* `TauCeti.exists_ofReal_neg_pow_le_mul_ofReal_mul_measure_mul_mongeAmpereMeasure` — the depth
-  bound `(max 0 (-v x₀)) ^ n ≤ C d μ(G) MA_v(G)` when `d` bounds the distance to the boundary in
-  every normalized position;
-* `TauCeti.exists_ofReal_neg_pow_le_mul_measure_mul_mongeAmpereMeasure` — the depth bound
-  `(max 0 (-v x₀)) ^ n ≤ C μ(G) MA_v(G)`;
-* `TauCeti.exists_mul_measure_sq_le_mul_ofReal_pow` — the volume bound `λ μ(G)² ≤ C hⁿ`, and
-  `TauCeti.exists_mul_pow_mul_measure_sq_le_mul_ofReal_pow` — the bound `λ τ^{2n} μ(G)² ≤ C hⁿ`
-  from `MA_v ≥ λ μ` on a homothetic copy `w + τ (G - w) ⊆ G` only
-  (`Convex.image_homothety_subset`);
-* `TauCeti.exists_ofReal_pow_le_mul_measure_convexSection_mul_mongeAmpereMeasure` and
-  `TauCeti.exists_mul_measure_convexSection_sq_le_mul_ofReal_pow` — the corresponding lower and
-  upper volume estimates `hⁿ ≤ C μ(S) MA_u(S)` and `λ μ(S)² ≤ C hⁿ` for sections.
+* {forward}`TauCeti.mongeAmpereMeasure_ite_mul_norm_sq_add` — the Monge–Ampère measure of
+  $`y \mapsto (a / 2) \|y\|^2 + c` on an open convex set is $`a^n \mu`;
+* {forward}`TauCeti.mongeAmpereMeasure_ite_convexSection_add_linearMap` — subtracting a plane from
+  $`u` on a section $`S` restricts the Monge–Ampère measure of $`u` to $`S`;
+* {forward}`TauCeti.exists_ofReal_neg_pow_le_mul_ofReal_mul_measure_mul_mongeAmpereMeasure` — the
+  depth bound $`(\max(0, -v(x_0)))^n \le C d \mu(G) \operatorname{MA}_v(G)` when $`d` bounds the distance to the boundary
+  in every normalized position;
+* {forward}`TauCeti.exists_ofReal_neg_pow_le_mul_measure_mul_mongeAmpereMeasure` — the depth bound
+  $`(\max(0, -v(x_0)))^n \le C \mu(G) \operatorname{MA}_v(G)`;
+* {forward}`TauCeti.exists_mul_measure_sq_le_mul_ofReal_pow` — the volume bound $`\lambda \mu(G)^2 \le C h^n`,
+  and {forward}`TauCeti.exists_mul_pow_mul_measure_sq_le_mul_ofReal_pow` — the bound
+  $`\lambda \tau^{2n} \mu(G)^2 \le C h^n` from $`\operatorname{MA}_v \ge \lambda \mu` on a homothetic copy $`w + \tau (G - w) \subseteq G`
+  only ({name}`Convex.image_homothety_subset`);
+* {forward}`TauCeti.exists_ofReal_pow_le_mul_measure_convexSection_mul_mongeAmpereMeasure` and
+  {forward}`TauCeti.exists_mul_measure_convexSection_sq_le_mul_ofReal_pow` — the corresponding lower
+  and upper volume estimates $`h^n \le C \mu(S) \operatorname{MA}_u(S)` and $`\lambda \mu(S)^2 \le C h^n` for sections.
 
-* `TauCeti.abs_sub_le_on_convexSection_of_smul_le_mongeAmpereMeasure_le_smul` — a quantitative
-  comparison on a section with a given zero-boundary reference.
+* {forward}`TauCeti.abs_sub_le_on_convexSection_of_smul_le_mongeAmpereMeasure_le_smul` — a
+  quantitative comparison on a section with a given zero-boundary reference.
 
 ## References
 
 * L. A. Caffarelli, *A localization property of viscosity solutions to the Monge–Ampère equation
   and their strict convexity*, Ann. of Math. 131 (1990), 129–134.
-* C. E. Gutiérrez, *The Monge–Ampère Equation*, 2nd ed., Progress in Nonlinear Differential
+* C. E. Gutiérrez, _The Monge–Ampère Equation_, 2nd ed., Progress in Nonlinear Differential
   Equations and Their Applications 89, Birkhäuser, 2016, §3.2.
-* A. Figalli, *The Monge–Ampère Equation and Its Applications*, Zurich Lectures in Advanced
+* A. Figalli, _The Monge–Ampère Equation and Its Applications_, Zurich Lectures in Advanced
   Mathematics, EMS, 2017, Chapter 4.
 -/
 
@@ -95,10 +99,10 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 variable [MeasurableSpace E] [BorelSpace E] (μ : Measure E) [μ.IsAddHaarMeasure]
 
-/-- **The Monge–Ampère measure of a quadratic.** For `a ≥ 0`, the function
-`y ↦ (a / 2) ‖y‖² + c` on an open convex set `U`, extended by `⊤` off `U`, has Monge–Ampère
-measure `aⁿ μ` on `U` with respect to an additive Haar measure `μ`, where `n = finrank ℝ E`: its
-gradient is `y ↦ a • y`. -/
+/-- *The Monge–Ampère measure of a quadratic.* For $`a \ge 0`, the function $`y \mapsto (a / 2) \|y\|^2 + c`
+on an open convex set {lean}`U`, extended by {lean}`(⊤ : EReal)` off {lean}`U`, has Monge–Ampère measure $`a^n \mu`
+on {lean}`U` with respect to an additive Haar measure {lean}`μ`, where
+$`n = \operatorname{finrank}(\mathbb{R}, E)`: its gradient is $`y \mapsto a \cdot y`. -/
 theorem mongeAmpereMeasure_ite_mul_norm_sq_add {U : Set E} [DecidablePred (· ∈ U)]
     (hU : IsOpen U) (hUc : Convex ℝ U) {a : ℝ} (ha : 0 ≤ a) (c : ℝ) :
     mongeAmpereMeasure μ (fun y => if y ∈ U then ((a / 2 * ‖y‖ ^ 2 + c : ℝ) : EReal) else ⊤) =
@@ -116,11 +120,11 @@ theorem mongeAmpereMeasure_ite_mul_norm_sq_add {U : Set E} [DecidablePred (· �
     ContinuousLinearMap.coe_id, LinearMap.det_smul, LinearMap.det_id, mul_one]
   exact withDensity_const _
 
-/-- **Subtracting a plane on a section.** Let `u` be convex on an open set `Ω`, and let
-`S = {y ∈ Ω | u y < u x + ℓ (y - x) + h}`. The Monge–Ampère measure of `u + L + c`, extended by
-`⊤` off `S`, is the restriction to `S` of the Monge–Ampère measure of `u` extended by `⊤` off
-`Ω`. With `L = -ℓ` and `c = ℓ x - u x - h` this is the potential `u - u x - ℓ (· - x) - h`, which
-vanishes on the frontier of `S`. -/
+/-- *Subtracting a plane on a section.* Let {lean}`u` be convex on an open set {lean}`Ω`, and let
+$`S = \{y \in \Omega \mid u(y) < u(x) + \ell(y - x) + h\}`. The Monge–Ampère measure of $`u + L + c`, extended by {lean}`(⊤ : EReal)`
+off $`S`, is the restriction to $`S` of the Monge–Ampère measure of {lean}`u` extended by {lean}`(⊤ : EReal)` off
+{lean}`Ω`. With $`L = -\mathcal{l}` and {lean}`c = ℓ x - u x - h` this is the potential
+$`u - u x - \mathcal{l} (\cdot - x) - h`, which vanishes on the frontier of $`S`. -/
 theorem mongeAmpereMeasure_ite_convexSection_add_linearMap {Ω : Set E} [DecidablePred (· ∈ Ω)]
     {u : E → ℝ} {x : E} {ℓ : E →ₗ[ℝ] ℝ} {h : ℝ} [DecidablePred (· ∈ convexSection Ω u x ℓ h)]
     (hΩ : IsOpen Ω) (hu : ConvexOn ℝ Ω u) (L : E →ₗ[ℝ] ℝ) (c : ℝ) :
@@ -133,9 +137,9 @@ theorem mongeAmpereMeasure_ite_convexSection_add_linearMap {Ω : Set E} [Decidab
       (isOpen_convexSection hΩ (hu.continuousOn hΩ) ℓ.continuous_of_finiteDimensional)
       (convex_convexSection hu) convexSection_subset hu]
 
-/-- A lower bound `a μ ≤ MA_u` on `Ω` gives the lower bound `a μ ≤ MA_{u + L + c}` on a section
-`S` of `u`, for the Monge–Ampère measures of `u` extended by `⊤` off `Ω` and of `u + L + c`
-extended by `⊤` off `S`. -/
+/-- A lower bound $`a \mu \le \operatorname{MA}_u` on {lean}`Ω` gives the lower bound $`a \mu \le \operatorname{MA}_{u + L + c}` on a
+section $`S` of {lean}`u`, for the Monge–Ampère measures of {lean}`u` extended by {lean}`(⊤ : EReal)` off {lean}`Ω`
+and of $`u + L + c` extended by {lean}`(⊤ : EReal)` off $`S`. -/
 theorem smul_restrict_le_mongeAmpereMeasure_ite_convexSection_add_linearMap {Ω : Set E}
     [DecidablePred (· ∈ Ω)] {u : E → ℝ} {x : E} {ℓ : E →ₗ[ℝ] ℝ} {h : ℝ}
     [DecidablePred (· ∈ convexSection Ω u x ℓ h)] (hΩ : IsOpen Ω) (hu : ConvexOn ℝ Ω u)
@@ -153,11 +157,11 @@ theorem smul_restrict_le_mongeAmpereMeasure_ite_convexSection_add_linearMap {Ω 
 
 variable [Nontrivial E]
 
-/-- **Quantitative comparison on a section.** Subtract the defining plane and height of a
-bounded section whose closure is in the original open domain. If the Monge–Ampère measure
-restricted to that section lies between `(1 - ε)^n • ν` and `(1 + ε)^n • ν`, the resulting
-zero-boundary potential differs from a zero-boundary reference `v` with measure `ν` by at
-most `ε |v|` on the section. -/
+/-- *Quantitative comparison on a section.* Subtract the defining plane and height of a bounded
+section whose closure is in the original open domain. If the Monge–Ampère measure restricted to that
+section lies between $`(1 - \varepsilon)^n \cdot \nu` and $`(1 + \varepsilon)^n \cdot \nu`, the
+resulting zero-boundary potential differs from a zero-boundary reference {lean}`v` with measure
+{lean}`ν` by at most $`\varepsilon |v|` on the section. -/
 theorem abs_sub_le_on_convexSection_of_smul_le_mongeAmpereMeasure_le_smul {Ω : Set E}
     [DecidablePred (· ∈ Ω)] {u v : E → ℝ} {x : E} {ℓ : E →ₗ[ℝ] ℝ} {h : ℝ}
     [DecidablePred (· ∈ convexSection Ω u x ℓ h)] (hΩ : IsOpen Ω) (hu : ConvexOn ℝ Ω u)
@@ -202,8 +206,8 @@ theorem abs_sub_le_on_convexSection_of_smul_le_mongeAmpereMeasure_le_smul {Ω : 
   exact hcomparison y hy
 
 omit [MeasurableSpace E] [BorelSpace E] [Nontrivial E] in
-/-- Pulling a convex function back along an affine equivalence `T.symm` preserves openness of the
-domain, the frontier, convexity and continuity on the closure. -/
+/-- Pulling a convex function back along an affine equivalence {lean}`T.symm` preserves openness of
+the domain, the frontier, convexity and continuity on the closure. -/
 private lemma isOpen_frontier_convexOn_continuousOn_preimage_symm (T : E ≃ᵃ[ℝ] E) {G : Set E}
     {v : E → ℝ} (hGo : IsOpen G) (hv : ConvexOn ℝ G v) (hvc : ContinuousOn v (closure G)) :
     IsOpen (T.symm ⁻¹' G) ∧ frontier (T.symm ⁻¹' G) = T.symm ⁻¹' frontier G ∧
@@ -218,8 +222,8 @@ private lemma isOpen_frontier_convexOn_continuousOn_preimage_symm (T : E ≃ᵃ[
 
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
   [Nontrivial E] in
-/-- In a set of diameter at most `2`, the product of a power of the diameter and a distance to
-the complement is controlled by the corresponding powers of `2` and the distance bound. -/
+/-- In a set of diameter at most $`2`, the product of a power of the diameter and a distance to
+the complement is controlled by the corresponding powers of $`2` and the distance bound. -/
 private lemma ofReal_diam_pow_mul_infDist_le {s : Set E} {x : E} {d : ℝ} (n : ℕ)
     (hdiam : diam s ≤ 2) (hdist : infDist x sᶜ ≤ d) :
     ENNReal.ofReal (diam s ^ n * infDist x sᶜ) ≤ ENNReal.ofReal (2 ^ n) * ENNReal.ofReal d := by
@@ -228,9 +232,10 @@ private lemma ofReal_diam_pow_mul_infDist_le {s : Set E} {x : E} {d : ℝ} (n : 
     infDist_nonneg (by positivity))
 
 include μ in
-/-- **Comparison with a quadratic.** In a bounded open set `G` containing `ball 0 r`, if a convex
-function `f` that is nonpositive on the frontier and at least `-h` on `G` has Monge–Ampère
-measure at least that of the quadratic `y ↦ (a / 2) (‖y‖² - r²)`, then `a r² / 2 ≤ h`. -/
+/-- *Comparison with a quadratic.* In a bounded open set {lean}`G` containing {lean}`ball 0 r`, if a
+convex function {lean}`f` that is nonpositive on the frontier and at least $`-h` on {lean}`G` has
+Monge–Ampère measure at least that of the quadratic $`y \mapsto (a / 2) (\|y\|^2 - r^2)`, then
+$`a r^2 / 2 \le h`. -/
 private lemma mul_sq_div_two_le_of_mongeAmpereMeasure_le {G : Set E} [DecidablePred (· ∈ G)]
     {f : E → ℝ} {a r h : ℝ} (hr : 0 < r) (ha : 0 ≤ a) (hGo : IsOpen G)
     (hGb : Bornology.IsBounded G) (hconv : ConvexOn ℝ G f) (hcont : ContinuousOn f (closure G))
@@ -253,8 +258,8 @@ private lemma mul_sq_div_two_le_of_mongeAmpereMeasure_le {G : Set E} [DecidableP
   simp only [norm_zero] at hcomp
   linarith [hlow _ h0]
 
-/-- The final estimate for the volume bound: from `λ d² ≤ (2 / r²)ⁿ hⁿ` and `μ(G) ≤ d B` one gets
-`λ μ(G)² ≤ (2 / r²)ⁿ B² hⁿ`. -/
+/-- The final estimate for the volume bound: from $`\lambda d^2 \le (2 / r^2)^n h^n` and $`\mu(G) \le d B` one
+gets $`\lambda \mu(G)^2 \le (2 / r^2)^n B^2 h^n`. -/
 private lemma mul_sq_le_ofReal_mul_ofReal_pow {lam : ℝ≥0} {d h r : ℝ} {n : ℕ} {B S : ℝ≥0∞}
     (hd : 0 ≤ d) (hh : 0 ≤ h) (hpow : (lam : ℝ) * d ^ 2 ≤ (2 / r ^ 2) ^ n * h ^ n)
     (hS : S ≤ ENNReal.ofReal d * B) :
@@ -268,14 +273,14 @@ private lemma mul_sq_le_ofReal_mul_ofReal_pow {lam : ℝ≥0} {d h r : ℝ} {n :
       rw [ENNReal.ofReal_mul (by positivity), ENNReal.ofReal_pow hh]
       ring
 
-/-- **The depth of a convex function is controlled by its distance to the boundary, volume and
-Monge–Ampère mass.** There is a constant `C`, depending only on `E` and `μ`, with the following
-property. Let `G` be a bounded open set, `v` convex on `G`, continuous on its closure and
-nonnegative on its frontier, and `x₀ ∈ G`. If `d` bounds the distance from `T x₀` to the
-complement of `T '' G` for every affine equivalence `T` mapping `G` into the unit ball, then
-`(max 0 (-v x₀)) ^ n ≤ C d μ(G) MA_v(G)` for the Monge–Ampère measure of `v` extended by `⊤` off
-`G`, where `n = finrank ℝ E`. Both the hypothesis and the conclusion are invariant under affine
-changes of coordinates. -/
+/-- *The depth of a convex function is controlled by its distance to the boundary, volume and
+Monge–Ampère mass.* There is a constant $`C`, depending only on {lean}`E` and {lean}`μ`, with the
+following property. Let $`G` be a bounded open set, $`v` convex on $`G`, continuous on its closure
+and nonnegative on its frontier, and $`x_0 \in G`. If $`d` bounds the distance from $`T x_0` to the
+complement of $`T '' G` for every affine equivalence $`T` mapping $`G` into the unit ball, then
+$`(\max(0, -v(x_0)))^n \le C d \mu(G) \operatorname{MA}_v(G)` for the Monge–Ampère measure of $`v` extended by {lean}`(⊤ : EReal)` off
+$`G`, where $`n = \operatorname{finrank}(\mathbb{R}, E)`. Both the hypothesis and the conclusion are
+invariant under affine changes of coordinates. -/
 theorem exists_ofReal_neg_pow_le_mul_ofReal_mul_measure_mul_mongeAmpereMeasure :
     ∃ C : ℝ≥0, ∀ (G : Set E) [DecidablePred (· ∈ G)] (v : E → ℝ) (d : ℝ), IsOpen G →
       Bornology.IsBounded G → ConvexOn ℝ G v → ContinuousOn v (closure G) →
@@ -339,12 +344,13 @@ theorem exists_ofReal_neg_pow_le_mul_ofReal_mul_measure_mul_mongeAmpereMeasure :
     _ = c₁ * (R * B)⁻¹ * ENNReal.ofReal d * μ G * M := by ring
 
 omit [Nontrivial E] in
-/-- **The depth of a convex function is controlled by its volume and Monge–Ampère mass.** There
-is a constant `C`, depending only on `E` and `μ`, such that for every bounded open set `G`, every
-`v` convex on `G`, continuous on its closure and nonnegative on its frontier, and every `x₀ ∈ G`,
-`(max 0 (-v x₀)) ^ n ≤ C μ(G) MA_v(G)` for the Monge–Ampère measure of `v` extended by `⊤` off
-`G`, where `n = finrank ℝ E`. Unlike the Aleksandrov maximum principle it involves no diameter
-or distance, so it is invariant under affine changes of coordinates. -/
+/-- *The depth of a convex function is controlled by its volume and Monge–Ampère mass.* There is a
+constant $`C`, depending only on {lean}`E` and {lean}`μ`, such that for every bounded open set $`G`,
+every $`v` convex on $`G`, continuous on its closure and nonnegative on its frontier, and every
+$`x_0 \in G`, $`(\max(0, -v(x_0)))^n \le C \mu(G) \operatorname{MA}_v(G)` for the Monge–Ampère measure of $`v` extended
+by {lean}`(⊤ : EReal)` off $`G`, where $`n = \operatorname{finrank}(\mathbb{R}, E)`. Unlike the Aleksandrov maximum
+principle it involves no diameter or distance, so it is invariant under affine changes of
+coordinates. -/
 theorem exists_ofReal_neg_pow_le_mul_measure_mul_mongeAmpereMeasure :
     ∃ C : ℝ≥0, ∀ (G : Set E) [DecidablePred (· ∈ G)] (v : E → ℝ), IsOpen G →
       Bornology.IsBounded G → ConvexOn ℝ G v → ContinuousOn v (closure G) →
@@ -374,11 +380,12 @@ theorem exists_ofReal_neg_pow_le_mul_measure_mul_mongeAmpereMeasure :
   simpa using hC G v 2 hGo hGb hv hvc hfr x₀ hx₀ hd
 
 omit [Nontrivial E] in
-/-- **The volume of a domain is controlled by the depth of a convex function on it.** There is a
-constant `C`, depending only on `E` and `μ`, with the following property. Let `G` be a bounded
-open set and `v` convex on `G`, continuous on its closure, with `v ≤ 0` on the frontier of `G` and
-`v ≥ -h` on `G`. If the Monge–Ampère measure of `v` (extended by `⊤` off `G`) is at least `λ μ`
-on `G`, then `λ μ(G)² ≤ C hⁿ`, where `n = finrank ℝ E`. -/
+/-- *The volume of a domain is controlled by the depth of a convex function on it.* There is a
+constant $`C`, depending only on {lean}`E` and {lean}`μ`, with the following property. Let $`G` be a
+bounded open set and $`v` convex on $`G`, continuous on its closure, with $`v \le 0` on the frontier
+of $`G` and $`v \ge -h` on $`G`. If the Monge–Ampère measure of $`v` (extended by {lean}`(⊤ : EReal)` off $`G`) is
+at least $`\lambda \mu` on $`G`, then $`\lambda \mu(G)^2 \le C h^n`, where $`n = \operatorname{finrank}(\mathbb{R}, E)`.
+-/
 theorem exists_mul_measure_sq_le_mul_ofReal_pow :
     ∃ C : ℝ≥0, ∀ (G : Set E) [DecidablePred (· ∈ G)] (v : E → ℝ) (lam : ℝ≥0) (h : ℝ),
       IsOpen G → Bornology.IsBounded G → ConvexOn ℝ G v → ContinuousOn v (closure G) →
@@ -448,14 +455,14 @@ theorem exists_mul_measure_sq_le_mul_ofReal_pow :
     (hμG ▸ mul_le_mul' le_rfl (measure_mono hT1))
 
 omit [Nontrivial E] in
-/-- **The volume of a domain is controlled by the depth of a convex function on a homothetic
-copy.** There is a constant `C`, depending only on `E` and `μ`, with the following property. Let
-`G` be a bounded open set and `v` convex on `G`, continuous on its closure, with `v ≤ 0` on the
-frontier of `G` and `v ≥ -h` on `G`. If, for some `w ∈ G` and `0 < τ ≤ 1`, the Monge–Ampère
-measure of `v` (extended by `⊤` off `G`) is at least `λ μ` on the homothetic copy
-`w + τ (G - w)`, then `λ τ ^ (2 n) μ(G)² ≤ C hⁿ`, where `n = finrank ℝ E`. So a lower bound on a
-fixed fraction of `G` controls its volume; for `τ = 1` this is
-`TauCeti.exists_mul_measure_sq_le_mul_ofReal_pow`. -/
+/-- *The volume of a domain is controlled by the depth of a convex function on a homothetic copy.*
+There is a constant $`C`, depending only on {lean}`E` and {lean}`μ`, with the following property.
+Let $`G` be a bounded open set and $`v` convex on $`G`, continuous on its closure, with $`v \le 0`
+on the frontier of $`G` and $`v \ge -h` on $`G`. If, for some $`w \in G` and $`0 < \tau \le 1`, the
+Monge–Ampère measure of $`v` (extended by {lean}`(⊤ : EReal)` off $`G`) is at least $`\lambda \mu` on the homothetic copy
+$`w + \tau (G - w)`, then $`\lambda \tau^{2 n} \mu(G)^2 \le C h^n`, where
+$`n = \operatorname{finrank}(\mathbb{R}, E)`. So a lower bound on a fixed fraction of $`G` controls
+its volume; for $`\tau = 1` this is {name}`TauCeti.exists_mul_measure_sq_le_mul_ofReal_pow`. -/
 theorem exists_mul_pow_mul_measure_sq_le_mul_ofReal_pow :
     ∃ C : ℝ≥0, ∀ (G : Set E) [DecidablePred (· ∈ G)] (v : E → ℝ) (lam τ : ℝ≥0) (h : ℝ) (w : E),
       IsOpen G → Bornology.IsBounded G → ConvexOn ℝ G v → ContinuousOn v (closure G) →
@@ -502,11 +509,12 @@ theorem exists_mul_pow_mul_measure_sq_le_mul_ofReal_pow :
 
 /-! ### Sections -/
 
-/-- **Lower volume estimate for sections.** There is a constant `C`, depending only on `E` and
-`μ`, with the following property. Let `u` be convex on an open set `Ω`, let `x ∈ Ω`, and let
-`S = {y ∈ Ω | u y < u x + ℓ (y - x) + h}` be a bounded section whose closure lies in `Ω`. Then
-`hⁿ ≤ C μ(S) MA_u(S)` for the Monge–Ampère measure of `u` extended by `⊤` off `Ω`, where
-`n = finrank ℝ E`. In particular, if `MA_u ≤ Λ μ` on `Ω`, then `hⁿ ≤ C Λ μ(S)²`. -/
+/-- *Lower volume estimate for sections.* There is a constant $`C`, depending only on {lean}`E` and
+{lean}`μ`, with the following property. Let $`u` be convex on an open set $`\Omega`, let
+$`x \in \Omega`, and let $`S = \{y \in \Omega \mid u(y) < u(x) + \ell(y - x) + h\}` be a bounded section whose
+closure lies in $`\Omega`. Then $`h^n \le C \mu(S) \operatorname{MA}_u(S)` for the Monge–Ampère measure of $`u` extended
+by {lean}`(⊤ : EReal)` off $`\Omega`, where $`n = \operatorname{finrank}(\mathbb{R}, E)`. In particular, if
+$`\operatorname{MA}_u \le \Lambda \mu` on $`\Omega`, then $`h^n \le C \Lambda \mu(S)^2`. -/
 theorem exists_ofReal_pow_le_mul_measure_convexSection_mul_mongeAmpereMeasure :
     ∃ C : ℝ≥0, ∀ (Ω : Set E) [DecidablePred (· ∈ Ω)] (u : E → ℝ) (x : E) (ℓ : E →ₗ[ℝ] ℝ)
       (h : ℝ), IsOpen Ω → ConvexOn ℝ Ω u → x ∈ Ω →
@@ -540,11 +548,12 @@ theorem exists_ofReal_pow_le_mul_measure_convexSection_mul_mongeAmpereMeasure :
   exact key
 
 omit [Nontrivial E] in
-/-- **Upper volume estimate for sections.** There is a constant `C`, depending only on `E` and
-`μ`, with the following property. Let `u` be convex on an open set `Ω`, let `ℓ` be a supporting
-slope of `u` at `x`, and let `S = {y ∈ Ω | u y < u x + ℓ (y - x) + h}` be a bounded section whose
-closure lies in `Ω`. If the Monge–Ampère measure of `u` (extended by `⊤` off `Ω`) is at least
-`λ μ` on `Ω`, then `λ μ(S)² ≤ C hⁿ`, where `n = finrank ℝ E`. -/
+/-- *Upper volume estimate for sections.* There is a constant $`C`, depending only on {lean}`E` and
+{lean}`μ`, with the following property. Let $`u` be convex on an open set $`\Omega`, let
+$`\mathcal{l}` be a supporting slope of $`u` at $`x`, and let
+$`S = \{y \in \Omega \mid u(y) < u(x) + \ell(y - x) + h\}` be a bounded section whose closure lies in $`\Omega`. If
+the Monge–Ampère measure of $`u` (extended by {lean}`(⊤ : EReal)` off $`\Omega`) is at least $`\lambda \mu` on $`\Omega`,
+then $`\lambda \mu(S)^2 \le C h^n`, where $`n = \operatorname{finrank}(\mathbb{R}, E)`. -/
 theorem exists_mul_measure_convexSection_sq_le_mul_ofReal_pow :
     ∃ C : ℝ≥0, ∀ (Ω : Set E) [DecidablePred (· ∈ Ω)] (u : E → ℝ) (x : E) (ℓ : E →ₗ[ℝ] ℝ)
       (h : ℝ) (lam : ℝ≥0), IsOpen Ω → ConvexOn ℝ Ω u → (∀ y ∈ Ω, u x + (ℓ y - ℓ x) ≤ u y) →

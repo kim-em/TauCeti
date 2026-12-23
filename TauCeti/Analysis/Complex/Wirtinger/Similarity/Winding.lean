@@ -15,61 +15,69 @@ import TauCeti.Analysis.Complex.Wirtinger.Potential
 import TauCeti.Analysis.Complex.Wirtinger.Similarity.Basic
 import TauCeti.Analysis.Contour.Winding.Number.Homotopy
 import TauCeti.Analysis.SpecialFunctions.Complex.CircleMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Winding numbers of nearly holomorphic sections around their zeros
 
-Let `f` be a `C¹` function on a disc `|z - c| < R` which nearly solves a scalar Cauchy–Riemann
-equation `bar∂f = a f`:
+Let $`f` be a $`C^1` function on a disc $`|z - c| < R` which nearly solves a scalar Cauchy–Riemann
+equation $`\bar\partial f = a f`:
 
-`‖bar∂f - a f‖ ≤ ε`,  `‖a‖ ≤ B`,
+$`\|\bar\partial f - a f\| \le \varepsilon`,  $`\|a\| \le B`,
 
-and which is bounded below by `m > 0` on a circle `|z - c| = ρ`, `ρ < R`. Such an `f` need not be
-holomorphic, and a general `C¹` function can wind negatively around a zero (`z ↦ conj z`). For the
-exact equation `bar∂f = a f` every zero of `f` has positive local index, by the similarity
-principle (`ContinuousMap.zeroCharge_pos_of_norm_le`); with a defect `ε > 0` this fails, since
-`f` may have small spurious zeros of negative index. This file shows that the total winding along
-the circle still cannot be negative once the defect is small compared with `m`:
+and which is bounded below by $`m > 0` on a circle $`|z - c| = \rho`, $`\rho < R`. Such an $`f` need
+not be holomorphic, and a general $`C^1` function can wind negatively around a zero
+($`z \mapsto \operatorname{conj}(z)`). For the exact equation $`\bar\partial f = a f` every zero of
+$`f` has positive local index, by the similarity principle
+({name (scope := "TauCeti.Geometry.Symplectic.Manifold.ZeroCharge")}`TauCeti.ContinuousMap.zeroCharge_pos_of_norm_le`);
+with a defect $`\varepsilon > 0` this fails, since $`f` may have small spurious zeros of negative
+index. This file shows that the total winding along the circle still cannot be negative once the
+defect is small compared with $`m`:
 
-* if `4 R exp (8 R B) ε < m`, the winding number of `f` along the circle is a natural number
-  (`TauCeti.exists_nat_windingNumber_comp_circleMap_eq_of_norm_conjWirtingerDeriv_sub_mul_le`);
-* if `8 R exp (8 R B) ε < m` and `f` vanishes somewhere inside the circle, it is a positive
-  natural number
-  (`TauCeti.exists_nat_pos_windingNumber_comp_circleMap_eq_of_norm_conjWirtingerDeriv_sub_mul_le`).
+* if $`4 R \exp (8 R B) \varepsilon < m`, the winding number of $`f` along the circle is a natural
+  number
+  ({forward}`TauCeti.exists_nat_windingNumber_comp_circleMap_eq_of_norm_conjWirtingerDeriv_sub_mul_le`);
+* if $`8 R \exp (8 R B) \varepsilon < m` and $`f` vanishes somewhere inside the circle, it is a
+  positive natural number
+  ({forward}`TauCeti.exists_nat_pos_windingNumber_comp_circleMap_eq_of_norm_conjWirtingerDeriv_sub_mul_le`).
 
-The motivating case is a section `α` of a Hermitian line with a unitary connection `d + A` on a
-disc: `bar∂_A α = bar∂α + A^{0,1} α`, so a bound `‖bar∂_A α‖ ≤ ε` is the hypothesis above with
-`a = -A^{0,1}`. The connection enters only through `B`, so the statement applies at a scale where
-the connection is of size one, while the defect `ε` times the radius is small. In Taubes's analysis
-of the large-parameter Seiberg–Witten equations near a pseudoholomorphic curve, where `bar∂_A α` is
-bounded at the scale of the zeros of `α`, this is the positivity of the winding number of `α` along
-a normal disc around circles enclosing its zeros, which makes the charge of such a circle
-positive.
+The motivating case is a section $`\alpha` of a Hermitian line with a unitary connection $`d + A` on
+a disc: $`\bar\partial_A \alpha = \bar\partial \alpha + A^{0,1} \alpha`, so a bound
+$`\|\bar\partial_A \alpha\| \le \varepsilon` is the hypothesis above with $`a = -A^{0,1}`. The
+connection enters only through $`B`, so the statement applies at a scale where the connection is of
+size one, while the defect $`\varepsilon` times the radius is small. In Taubes's analysis of the
+large-parameter Seiberg–Witten equations near a pseudoholomorphic curve, where
+$`\bar\partial_A \alpha` is bounded at the scale of the zeros of $`\alpha`, this is the positivity
+of the winding number of $`\alpha` along a normal disc around circles enclosing its zeros, which
+makes the charge of such a circle positive.
 
 The proof has three steps, each a statement of its own. The bounded integrating factor and the
-holomorphic approximation are proved in `TauCeti.Analysis.Complex.Wirtinger.Potential`, and the
-counting step in `TauCeti.Analysis.Complex.Conformal.ArgumentPrinciple`.
+holomorphic approximation are proved in {module}`TauCeti.Analysis.Complex.Wirtinger.Potential`, and
+the counting step in {module}`TauCeti.Analysis.Complex.Conformal.ArgumentPrinciple`.
 
-* **A bounded integrating factor.** The Cauchy transform `g = T(ψ a)` of `a` cut off to the disc
-  solves `bar∂g = a` on a smaller disc and is bounded by `4 R B`
-  (`TauCeti.exists_contDiff_conjWirtingerDeriv_apply_one_eq_and_norm_le`). Then `F = exp (-g) f`
-  has `‖bar∂F‖ ≤ exp (4 R B) ε`, and along the circle `F` and `f` wind equally often
-  (`TauCeti.Contour.windingNumber_exp_mul`).
-* **Holomorphic approximation.** A function with `‖bar∂F‖ ≤ ε` on a disc of radius `R` is within
-  `4 R ε` of a holomorphic function `k` on every smaller closed disc
-  (`TauCeti.exists_analyticOnNhd_norm_sub_le_of_norm_conjWirtingerDeriv_apply_one_le`). With a
-  cutoff `ψ`, `ψ F` is the Cauchy transform of `bar∂(ψ F) = ψ bar∂F + (bar∂ψ) F`; the transform
-  of the first term is small, and that of the second is holomorphic where `ψ = 1`.
-* **Counting.** On the circle `‖F - k‖ < ‖F‖`, so `F` winds as often as the holomorphic `k`
-  has zeros in the disc
-  (`TauCeti.Contour.windingNumber_comp_circleMap_eq_card_zeroMultiset_of_norm_sub_lt`). For the
-  positive count `k` is replaced by `k - k(z₀)`, which vanishes at the zero `z₀` of `f`.
+* *A bounded integrating factor.* The Cauchy transform $`g = T(\psi a)` of $`a` cut off to the disc
+  solves $`\bar\partial g = a` on a smaller disc and is bounded by $`4 R B`
+  ({name}`TauCeti.exists_contDiff_conjWirtingerDeriv_apply_one_eq_and_norm_le`). Then
+  $`F = \exp(-g, f)` has $`\|\bar\partial F\| \le \exp(4 R B) \varepsilon`, and along the circle
+  $`F` and $`f` wind equally often ({name}`TauCeti.Contour.windingNumber_exp_mul`).
+* *Holomorphic approximation.* A function with $`\|\bar\partial F\| \le \varepsilon` on a disc of
+  radius $`R` is within $`4 R \varepsilon` of a holomorphic function $`k` on every smaller closed
+  disc ({name}`TauCeti.exists_analyticOnNhd_norm_sub_le_of_norm_conjWirtingerDeriv_apply_one_le`).
+  With a cutoff $`\psi`, $`\psi F` is the Cauchy transform of
+  $`\bar\partial(\psi F) = \psi \bar\partial F + (\bar\partial \psi) F`; the transform of the first
+  term is small, and that of the second is holomorphic where $`\psi = 1`.
+* *Counting.* On the circle $`\|F - k\| < \|F\|`, so $`F` winds as often as the holomorphic $`k` has
+  zeros in the disc
+  ({name}`TauCeti.Contour.windingNumber_comp_circleMap_eq_card_zeroMultiset_of_norm_sub_lt`). For
+  the positive count $`k` is replaced by $`k - k(z_0)`, which vanishes at the zero $`z_0` of $`f`.
 
 ## References
 
-* I. N. Vekua, *Generalized Analytic Functions*, Pergamon, 1962, Chapter III (the similarity
-  principle and the Cauchy transform as a right inverse of `bar∂`).
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* I. N. Vekua, _Generalized Analytic Functions_, Pergamon, 1962, Chapter III (the similarity
+  principle and the Cauchy transform as a right inverse of $`\bar\partial`).
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
 -/
 
@@ -84,7 +92,7 @@ namespace TauCeti
 
 /-! ### Winding around the zeros of a nearly holomorphic function -/
 
-/-- `K exp (4 R B) ε < exp (-4 R B) m` as soon as `K exp (8 R B) ε < m`. -/
+/-- $`K \exp(4 R B) \varepsilon < \exp(-4 R B) m` as soon as $`K \exp(8 R B) \varepsilon < m`. -/
 private lemma mul_exp_mul_lt_exp_neg_mul {K R B ε m : ℝ}
     (h : K * Real.exp (8 * R * B) * ε < m) :
     K * (Real.exp (4 * R * B) * ε) < Real.exp (-(4 * R * B)) * m := by
@@ -94,10 +102,10 @@ private lemma mul_exp_mul_lt_exp_neg_mul {K R B ε m : ℝ}
         = Real.exp (-(4 * R * B)) * (K * Real.exp (8 * R * B) * ε) := by rw [he]; ring
     _ < Real.exp (-(4 * R * B)) * m := mul_lt_mul_of_pos_left h (Real.exp_pos _)
 
-/-- **The integrating factor.** Under the hypotheses of the main theorems, `F = exp (-g) f`, for a
-solution `g` of `bar∂g = a` bounded by `4 R B`, winds along the circle as often as `f`, vanishes
-where `f` does, is at least `exp (-4 R B) m` on the circle, and is within
-`4 R exp (4 R B) ε` of a function `k` analytic on the closed disc. -/
+/-- *The integrating factor.* Under the hypotheses of the main theorems, $`F = \exp(-g, f)`, for a
+solution $`g` of $`\bar\partial g = a` bounded by $`4 R B`, winds along the circle as often as
+{lean}`f`, vanishes where {lean}`f` does, is at least $`\exp(-4 R B) m` on the circle, and is within
+$`4 R \exp (4 R B) \varepsilon` of a function $`k` analytic on the closed disc. -/
 private lemma exists_exp_neg_mul {f a : ℂ → ℂ} {c : ℂ} {ρ R B ε m : ℝ} (hρ : 0 ≤ ρ)
     (hρR : ρ < R) (hf : ContDiffOn ℝ 1 f (ball c R)) (ha : ContDiffOn ℝ 1 a (ball c R))
     (hB : ∀ z ∈ ball c R, ‖a z‖ ≤ B)
@@ -150,11 +158,11 @@ private lemma exists_exp_neg_mul {f a : ℂ → ℂ} {c : ℂ} {ρ R B ε m : �
     exact mul_le_mul (hexp (hsphB hz)).1 (hm z hz) hm₀.le (norm_nonneg _)
   · exact (hFk z hz).trans (by gcongr)
 
-/-- **A nearly holomorphic function winds nonnegatively.** Let `f` be `C¹` on the disc
-`|z - c| < R` with `‖bar∂f - a f‖ ≤ ε` there, for a `C¹` coefficient `a` with `‖a‖ ≤ B`, and let
-`‖f‖ ≥ m` on the circle `|z - c| = ρ`, `0 ≤ ρ < R`. If `4 R exp (8 R B) ε < m`, the image of the
-circle under `f`, traversed once from the angle `-π`, winds around the origin a nonnegative number
-of times. -/
+/-- *A nearly holomorphic function winds nonnegatively.* Let {lean}`f` be $`C^1` on the disc
+$`|z - c| < R` with $`\|\bar\partial f - a f\| \le \varepsilon` there, for a $`C^1` coefficient
+{lean}`a` with $`\|a\| \le B`, and let $`\|f\| \ge m` on the circle $`|z - c| = \rho`,
+$`0 \le \rho < R`. If $`4 R \exp (8 R B) \varepsilon < m`, the image of the circle under {lean}`f`,
+traversed once from the angle $`-\pi`, winds around the origin a nonnegative number of times. -/
 theorem exists_nat_windingNumber_comp_circleMap_eq_of_norm_conjWirtingerDeriv_sub_mul_le
     {f a : ℂ → ℂ} {c : ℂ} {ρ R B ε m : ℝ} (hρ : 0 ≤ ρ) (hρR : ρ < R)
     (hf : ContDiffOn ℝ 1 f (ball c R)) (ha : ContDiffOn ℝ 1 a (ball c R))
@@ -172,11 +180,12 @@ theorem exists_nat_windingNumber_comp_circleMap_eq_of_norm_conjWirtingerDeriv_su
   exact ((hFk z (sphere_subset_closedBall hz)).trans_lt
     (mul_exp_mul_lt_exp_neg_mul hsmall)).trans_le (hFm z hz)
 
-/-- **A nearly holomorphic function winds positively around its zeros.** Let `f` be `C¹` on the
-disc `|z - c| < R` with `‖bar∂f - a f‖ ≤ ε` there, for a `C¹` coefficient `a` with `‖a‖ ≤ B`, let
-`‖f‖ ≥ m` on the circle `|z - c| = ρ`, `ρ < R`, and let `f` vanish at a point inside the circle.
-If `8 R exp (8 R B) ε < m`, the image of the circle under `f`, traversed once from the angle
-`-π`, winds around the origin a positive number of times. -/
+/-- *A nearly holomorphic function winds positively around its zeros.* Let {lean}`f` be $`C^1` on
+the disc $`|z - c| < R` with $`\|\bar\partial f - a f\| \le \varepsilon` there, for a $`C^1`
+coefficient {lean}`a` with $`\|a\| \le B`, let $`\|f\| \ge m` on the circle $`|z - c| = \rho`,
+$`\rho < R`, and let {lean}`f` vanish at a point inside the circle. If
+$`8 R \exp (8 R B) \varepsilon < m`, the image of the circle under {lean}`f`, traversed once from
+the angle $`-\pi`, winds around the origin a positive number of times. -/
 theorem exists_nat_pos_windingNumber_comp_circleMap_eq_of_norm_conjWirtingerDeriv_sub_mul_le
     {f a : ℂ → ℂ} {c z₀ : ℂ} {ρ R B ε m : ℝ} (hρR : ρ < R)
     (hf : ContDiffOn ℝ 1 f (ball c R)) (ha : ContDiffOn ℝ 1 a (ball c R))

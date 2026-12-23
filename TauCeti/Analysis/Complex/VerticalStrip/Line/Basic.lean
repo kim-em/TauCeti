@@ -8,28 +8,33 @@ module
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Analysis.Complex.Trigonometric
 public import Mathlib.Analysis.Normed.Group.Bounded
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vertical lines and closed vertical strips
 
-Facts about the points `σ + iy` of a vertical line `Re z = σ`, and about the closed vertical strip
-`d ≤ Re z ≤ e` (in either order of `d` and `e`), used for contour integrals along vertical lines.
+Facts about the points $`\sigma + iy` of a vertical line $`\operatorname{Re} z = \sigma`, and about
+the closed vertical strip $`d \le \operatorname{Re} z \le e` (in either order of $`d` and $`e`),
+used for contour integrals along vertical lines.
 
 ## Main results
 
-* `Complex.continuous_comp_ofReal_add_mul_I`: a function continuous at every point of the line
-  `Re z = σ` is continuous along it.
-* `Complex.tendsto_add_mul_I_cocompact_prod`: the points `x + iT` with `x` between `d` and `e`
-  tend to infinity in the closed strip as `|T| → ∞`, uniformly in `x`.
-* `Complex.tendsto_ofReal_add_mul_I_cocompact`: along the line `Re z = σ` with `c ≤ σ`, `σ + iy`
-  tends to infinity in the half-plane `c ≤ Re z` as `|y| → ∞`.
-* `Complex.norm_exp_ofReal_mul_le_of_re_mem_uIcc`: on the closed strip, `‖e^{tz}‖` is at most
-  `e^{|t| (|d| + |e|)}`.
+* {forward}`Complex.continuous_comp_ofReal_add_mul_I`: a function continuous at every point of the
+  line $`\operatorname{Re} z = \sigma` is continuous along it.
+* {forward}`Complex.tendsto_add_mul_I_cocompact_prod`: the points $`x + iT` with $`x` between $`d`
+  and $`e` tend to infinity in the closed strip as $`|T| \to \infty`, uniformly in $`x`.
+* {forward}`Complex.tendsto_ofReal_add_mul_I_cocompact`: along the line
+  $`\operatorname{Re} z = \sigma` with $`c \le \sigma`, $`\sigma + iy` tends to infinity in the
+  half-plane $`c \le \operatorname{Re} z` as $`|y| \to \infty`.
+* {forward}`Complex.norm_exp_ofReal_mul_le_of_re_mem_uIcc`: on the closed strip, $`\|e^{tz}\|` is at
+  most $`e^{|t| (|d| + |e|)}`.
 
 ## References
 
-Adapted from B. Braams, `lean-DLMF`, `DLMFMathlib/Analysis/Complex/LaplaceInversion.lean`
-(<https://github.com/bjbraams/lean-DLMF>).
+Adapted from B. Braams, [lean-DLMF](https://github.com/bjbraams/lean-DLMF), the file
+DLMFMathlib/Analysis/Complex/LaplaceInversion.lean ({url}`https://github.com/bjbraams/lean-DLMF`).
 -/
 
 public section
@@ -39,15 +44,16 @@ open scoped Interval Topology
 
 namespace Complex
 
-/-- A function continuous at every point `σ + iy` of the vertical line `Re z = σ` is continuous
-along that line. -/
+/-- A function continuous at every point $`\sigma + iy` of the vertical line
+$`\operatorname{Re} z = \sigma` is continuous along that line. -/
 theorem continuous_comp_ofReal_add_mul_I {E : Type*} [TopologicalSpace E] {F : ℂ → E} {σ : ℝ}
     (hF : ∀ y : ℝ, ContinuousAt F (σ + y * I)) : Continuous fun y : ℝ => F (σ + y * I) :=
   continuous_iff_continuousAt.mpr fun y => ContinuousAt.comp (g := F)
     (f := fun y : ℝ => (σ : ℂ) + y * I) (hF y) (by fun_prop)
 
-/-- The points `x + iT` with `x` between `d` and `e` tend to infinity in the closed strip between
-`Re z = d` and `Re z = e` as `|T| → ∞`, uniformly in `x`. -/
+/-- The points $`x + iT` with $`x` between {lean}`d` and {lean}`e` tend to infinity in the closed
+strip between $`\operatorname{Re} z = d` and $`\operatorname{Re} z = e` as $`|T| \to \infty`,
+uniformly in $`x`. -/
 theorem tendsto_add_mul_I_cocompact_prod (d e : ℝ) :
     Tendsto (fun q : ℝ × ℝ => (q.2 : ℂ) + q.1 * I) (cocompact ℝ ×ˢ 𝓟 [[d, e]])
       (Bornology.cobounded ℂ ⊓ 𝓟 (re ⁻¹' [[d, e]])) := by
@@ -60,8 +66,9 @@ theorem tendsto_add_mul_I_cocompact_prod (d e : ℝ) :
     filter_upwards [h] with q hq
     simpa using hq
 
-/-- Along a vertical line `Re z = σ` with `c ≤ σ`, the point `σ + iy` tends to infinity in the
-half-plane `c ≤ Re z` as `|y| → ∞`. -/
+/-- Along a vertical line $`\operatorname{Re} z = \sigma` with $`c \le \sigma`, the point
+$`\sigma + iy` tends to infinity in the half-plane $`c \le \operatorname{Re} z` as
+$`|y| \to \infty`. -/
 theorem tendsto_ofReal_add_mul_I_cocompact {c σ : ℝ} (hσ : c ≤ σ) :
     Tendsto (fun y : ℝ => (σ : ℂ) + y * I) (cocompact ℝ)
       (Bornology.cobounded ℂ ⊓ 𝓟 {z | c ≤ z.re}) := by
@@ -72,8 +79,8 @@ theorem tendsto_ofReal_add_mul_I_cocompact {c σ : ℝ} (hσ : c ≤ σ) :
   rw [mem_preimage, uIcc_self, mem_singleton_iff] at hz
   simpa [hz] using hσ
 
-/-- On the closed vertical strip between `Re z = d` and `Re z = e`, the kernel `e^{tz}` is bounded
-by `e^{|t| (|d| + |e|)}`. -/
+/-- On the closed vertical strip between $`\operatorname{Re} z = d` and $`\operatorname{Re} z = e`,
+the kernel $`e^{tz}` is bounded by $`e^{|t| (|d| + |e|)}`. -/
 theorem norm_exp_ofReal_mul_le_of_re_mem_uIcc {d e t : ℝ} {z : ℂ} (hz : z.re ∈ [[d, e]]) :
     ‖exp (t * z)‖ ≤ Real.exp (|t| * (|d| + |e|)) := by
   rw [norm_exp, re_ofReal_mul, Real.exp_le_exp]

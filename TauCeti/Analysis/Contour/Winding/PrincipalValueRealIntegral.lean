@@ -9,20 +9,23 @@ public import TauCeti.Analysis.Contour.Winding.Number.Basic
 public import TauCeti.Analysis.Contour.Winding.Integrand
 import Mathlib.MeasureTheory.Function.StronglyMeasurable.Inner
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The real part of a principal-value winding number
 
 Hungerbühler--Wasem Proposition 2.3 replaces the singular complex index integrand along a curve
-through `w` by the real integrand
+through $`w` by the real integrand
 
-`((γ - w)⁻¹ * γ').im = (x y' - y x') / (x² + y²)`.
+$`\operatorname{Im}\left((\gamma - w)^{-1} \gamma'\right) = \frac{x y' - y x'}{x^2 + y^2}`.
 
-The complex integral generally exists only as a Cauchy principal value.  By contrast, once the
-real integrand is interval-integrable, deleting the part of the curve inside an `ε`-ball about
-`w` does not change its limiting integral.  This file identifies the imaginary part of the
-complex principal value with that ordinary real integral.  After the normalization by
-`(2πi)⁻¹`, this is exactly the real part of the generalized winding number.
+The complex integral generally exists only as a Cauchy principal value. By contrast, once the real
+integrand is interval-integrable, deleting the part of the curve inside an $`\varepsilon`-ball about
+$`w` does not change its limiting integral. This file identifies the imaginary part of the complex
+principal value with that ordinary real integral. After the normalization by $`(2\pi i)^{-1}`, this
+is exactly the real part of the generalized winding number.
 
 The result is the analytic bridge needed by the on-curve form of HW Proposition 2.3: the geometric
 part of that proposition supplies integrability (from boundedness at the finitely many crossings),
@@ -31,10 +34,11 @@ identity here to the full real winding formula.
 
 ## Main results
 
-* `HasCauchyPVAt.im_eq_integral_realWindingIntegrand` identifies the imaginary part of the
-  Cauchy-kernel principal value with the ordinary integral of `realWindingIntegrand`.
-* `windingNumber_re_eq_real_integral` gives the corresponding formula for the real part of the
-  generalized winding number.
+* {forward (full := TauCeti.Contour.HasCauchyPVAt.im_eq_integral_realWindingIntegrand)}`HasCauchyPVAt.im_eq_integral_realWindingIntegrand`
+  identifies the imaginary part of the Cauchy-kernel principal value with the ordinary integral of
+  {forward_lean (ns := TauCeti.Contour.HasCauchyPVAt)}`realWindingIntegrand`.
+* {forward (full := TauCeti.Contour.windingNumber_re_eq_real_integral)}`windingNumber_re_eq_real_integral`
+  gives the corresponding formula for the real part of the generalized winding number.
 
 ## References
 
@@ -79,10 +83,11 @@ private theorem tendsto_integral_truncated_realWindingIntegrand
         filter_upwards [Ioo_mem_nhdsGT hpos] with ε hε
         simp [hε.2]
 
-/-- The imaginary part of a Cauchy principal value of the index integral is the ordinary integral
-of the real winding integrand, provided that real integrand is interval-integrable.  This remains
-valid when the curve passes through `w`: both truncations delete the same `ε`-ball, and dominated
-convergence restores the point values at crossings, where `realWindingIntegrand 0 v = 0`. -/
+/-- The imaginary part of a Cauchy principal value of the index integral is the ordinary integral of
+the real winding integrand, provided that real integrand is interval-integrable. This remains valid
+when the curve passes through {lean}`w`: both truncations delete the same $`\varepsilon`-ball, and
+dominated convergence restores the point values at crossings, where
+{forward_lean}`realWindingIntegrand 0 v = 0`. -/
 theorem HasCauchyPVAt.im_eq_integral_realWindingIntegrand
     (h : HasCauchyPVAt γ a b (fun z => (z - w)⁻¹) w L)
     (h_int : IntervalIntegrable
@@ -125,13 +130,13 @@ theorem HasCauchyPVAt.im_eq_integral_realWindingIntegrand
         intervalIntegral_im hε
   exact tendsto_nhds_unique h_im' h_real
 
-/-- **The on-curve real-integral identity for the real part of the winding number.**  If the
-Cauchy principal value defining `windingNumber γ a b w` exists and its real winding integrand is
+/-- *The on-curve real-integral identity for the real part of the winding number.* If the Cauchy
+principal value defining {lean}`windingNumber γ a b w` exists and its real winding integrand is
 interval-integrable, then
 
-`(windingNumber γ a b w).re = (1 / 2π) ∫ realWindingIntegrand (γ - w) γ'`.
+$`\operatorname{Re}(\operatorname{windingNumber}(\gamma, a, b, w)) = \frac{1}{2\pi} \int \operatorname{realWindingIntegrand}(\gamma - w, \gamma')`.
 
-No avoidance hypothesis is imposed, so the curve may pass through `w`. -/
+No avoidance hypothesis is imposed, so the curve may pass through {lean}`w`. -/
 theorem windingNumber_re_eq_real_integral
     (h : CauchyPVExistsAt γ a b (fun z => (z - w)⁻¹) w)
     (h_int : IntervalIntegrable

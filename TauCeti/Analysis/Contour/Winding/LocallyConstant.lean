@@ -8,35 +8,42 @@ module
 public import TauCeti.Analysis.Contour.Winding.Number.Basic
 public import Mathlib.Topology.LocallyConstant.Basic
 import TauCeti.Analysis.Contour.Winding.Continuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The winding number is locally constant off a curve with integer indices
 
-For a curve `γ`, continuous on `Set.uIcc a b` with interval-integrable derivative, whose winding
-numbers about the points off its trace are integers, the generalized winding number
-`fun w ↦ windingNumber γ a b w`, as a function on the points off the curve, is locally constant
-(`ContinuousOn.isLocallyConstant_windingNumber_of_integer`), so it is constant on every connected
-component of the curve complement
-(`ContinuousOn.windingNumber_eq_of_mem_connectedComponentIn_of_integer`): the winding number is
-continuous in the point there, and an integer-valued continuous function is locally constant.
+For a curve $`\gamma`, continuous on $`\operatorname{uIcc}(a, b)` with interval-integrable
+derivative, whose winding numbers about the points off its trace are integers, the generalized
+winding number $`w \mapsto \operatorname{windingNumber}(\gamma, a, b, w)`, as a function on the
+points off the curve, is locally constant
+({forward}`ContinuousOn.isLocallyConstant_windingNumber_of_integer`), so it is constant on every
+connected component of the curve complement
+({forward}`ContinuousOn.windingNumber_eq_of_mem_connectedComponentIn_of_integer`): the winding
+number is continuous in the point there, and an integer-valued continuous function is locally
+constant.
 
 A closed absolutely continuous curve has integer winding numbers off its trace, and the forms for
-it, which also cover a piecewise-`C¹` curve and a curve differentiable off a countable set with
-integrable derivative, are `AbsolutelyContinuousOnInterval.isLocallyConstant_windingNumber` and
-`AbsolutelyContinuousOnInterval.windingNumber_eq_of_mem_connectedComponentIn`.
+it, which also cover a piecewise-$`C^1` curve and a curve differentiable off a countable set with
+integrable derivative, are
+{name (scope := "TauCeti.Analysis.Contour.Winding.AbsolutelyContinuous.LocallyConstant")}`AbsolutelyContinuousOnInterval.isLocallyConstant_windingNumber`
+and
+{name (scope := "TauCeti.Analysis.Contour.Winding.AbsolutelyContinuous.LocallyConstant")}`AbsolutelyContinuousOnInterval.windingNumber_eq_of_mem_connectedComponentIn`.
 
 ## Main results
 
-* `ContinuousOn.isLocallyConstant_windingNumber_of_integer` — the winding number is locally
+* {forward}`ContinuousOn.isLocallyConstant_windingNumber_of_integer` — the winding number is locally
   constant on the complement of a curve with integer indices.
-* `ContinuousOn.windingNumber_eq_of_mem_connectedComponentIn_of_integer` — it is constant on each
-  connected component of the curve complement.
+* {forward}`ContinuousOn.windingNumber_eq_of_mem_connectedComponentIn_of_integer` — it is constant
+  on each connected component of the curve complement.
 
 ## Provenance
 
-Adapted from `generalizedWindingNumber_locally_const_of_closed` in `WindingArgDiff.lean` of the
-AINTLIB `LeanModularForms` development, restated for a raw `γ : ℝ → ℂ` on an oriented interval with
-endpoints `a` and `b`.
+Adapted from the source's lemma on the local constancy of the generalized winding number of a closed
+curve in the file WindingArgDiff.lean of the AINTLIB LeanModularForms development, restated for a
+raw $`\gamma : \mathbb{R} \to \mathbb{C}` on an oriented interval with endpoints $`a` and $`b`.
 -/
 
 public section

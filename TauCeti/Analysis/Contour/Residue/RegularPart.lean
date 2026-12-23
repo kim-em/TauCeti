@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Contour.Residue.Basic
 import Mathlib.Analysis.Calculus.DSlope
 
+set_option doc.verso true
+
 /-!
 # The regular part at an at-most-simple pole
 

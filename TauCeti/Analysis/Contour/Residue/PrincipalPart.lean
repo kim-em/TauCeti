@@ -8,22 +8,28 @@ module
 public import TauCeti.Analysis.Contour.Residue.Basic
 public import TauCeti.Analysis.Meromorphic.PrincipalPart
 import TauCeti.Analysis.Contour.Residue.Theorem
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Principal parts of meromorphic germs through residues and contour integrals
 
-Let `a : ℂ` and let `φ` be a meromorphic germ at `a`, with principal part
-`TauCeti.meromorphicGerms.principalPart φ : ℂ[X]`, so that the coefficient of `X ^ (k + 1)` is the
-Laurent coefficient of `φ` of order `-(k + 1)`. This file computes these coefficients from any
-representative `f` of `φ`: the coefficient of `X ^ (k + 1)` is the residue at `a` of
-`(z - a)^k f(z)` (`coeff_principalPart_succ_eq_residue`), so the coefficient of `X` is the residue
-of `f` (`coeff_principalPart_one_eq_residue`), and by the residue theorem it is
-`(2πi)⁻¹ ∮_{|z - a| = ρ} (z - a)^k f(z) dz` for every sufficiently small `ρ > 0`
-(`coeff_principalPart_succ_eq_circleIntegral`).
+Let $`a : \mathbb{C}` and let $`\varphi` be a meromorphic germ at $`a`, with principal part
+$`\operatorname{principalPart}(\varphi) \in \mathbb{C}[X]`, so that the coefficient of $`X^{k + 1}`
+is the Laurent coefficient of $`\varphi` of order $`-(k + 1)`. This file computes these coefficients
+from any representative $`f` of $`\varphi`: the coefficient of $`X^{k + 1}` is the residue at $`a`
+of $`(z - a)^k f(z)`
+({forward (full := TauCeti.meromorphicGerms.coeff_principalPart_succ_eq_residue)}`coeff_principalPart_succ_eq_residue`),
+so the coefficient of $`X` is the residue of $`f`
+({forward (full := TauCeti.meromorphicGerms.coeff_principalPart_one_eq_residue)}`coeff_principalPart_one_eq_residue`),
+and by the residue theorem it is $`(2\pi i)^{-1} \oint_{|z - a| = \rho} (z - a)^k f(z)\, dz` for
+every sufficiently small $`\rho > 0`
+({forward (full := TauCeti.meromorphicGerms.coeff_principalPart_succ_eq_circleIntegral)}`coeff_principalPart_succ_eq_circleIntegral`).
 
 ## References
 
-* Lars V. Ahlfors, *Complex Analysis*, 3rd edition, McGraw-Hill, 1979, Chapter 4, §§3.2–3.3 and
+* Lars V. Ahlfors, _Complex Analysis_, 3rd edition, McGraw-Hill, 1979, Chapter 4, §§3.2–3.3 and
   Chapter 5, §1.3.
 -/
 
@@ -35,9 +41,9 @@ namespace TauCeti.meromorphicGerms
 
 variable {a : ℂ}
 
-/-- **Laurent coefficients as residues.** The coefficient of `X ^ (k + 1)` in the principal part
-of a meromorphic germ, its Laurent coefficient of order `-(k + 1)`, is the residue at `a` of
-`(z - a)^k f(z)` for any representative `f`. -/
+/-- *Laurent coefficients as residues.* The coefficient of $`X^{k + 1}` in the principal part
+of a meromorphic germ, its Laurent coefficient of order $`-(k + 1)`, is the residue at {lean}`a` of
+$`(z - a)^k f(z)` for any representative {lean}`f`. -/
 theorem coeff_principalPart_succ_eq_residue {φ : meromorphicGerms ℂ a} {f : ℂ → ℂ}
     (hφ : (φ : Germ (𝓝[≠] a) ℂ) = f) (k : ℕ) :
     (principalPart φ).coeff (k + 1) = Contour.residue (fun z ↦ (z - a) ^ k * f z) a := by
@@ -73,16 +79,16 @@ theorem coeff_principalPart_succ_eq_residue {φ : meromorphicGerms ℂ a} {f : �
   · intro hN
     exact absurd (Finset.mem_range.2 (by omega)) hN
 
-/-- The coefficient of `X` in the principal part of a meromorphic germ is the residue at `a` of
-any of its representatives. -/
+/-- The coefficient of {name}`X` in the principal part of a meromorphic germ is the residue at
+{lean}`a` of any of its representatives. -/
 theorem coeff_principalPart_one_eq_residue {φ : meromorphicGerms ℂ a} {f : ℂ → ℂ}
     (hφ : (φ : Germ (𝓝[≠] a) ℂ) = f) : (principalPart φ).coeff 1 = Contour.residue f a := by
   simpa using coeff_principalPart_succ_eq_residue hφ 0
 
-/-- **Laurent coefficients as contour integrals.** For every sufficiently small radius `ρ > 0`,
-the coefficient of `X ^ (k + 1)` in the principal part of a meromorphic germ, its Laurent
-coefficient of order `-(k + 1)`, is `(2πi)⁻¹ ∮_{|z - a| = ρ} (z - a)^k f(z) dz` for any
-representative `f`. -/
+/-- *Laurent coefficients as contour integrals.* For every sufficiently small radius $`\rho > 0`,
+the coefficient of $`X^{k + 1}` in the principal part of a meromorphic germ, its Laurent coefficient
+of order $`-(k + 1)`, is $`(2\pi i)^{-1} \oint_{|z - a| = \rho} (z - a)^k f(z)\, dz` for any
+representative {lean}`f`. -/
 theorem coeff_principalPart_succ_eq_circleIntegral {φ : meromorphicGerms ℂ a} {f : ℂ → ℂ}
     (hφ : (φ : Germ (𝓝[≠] a) ℂ) = f) (k : ℕ) :
     ∀ᶠ ρ in 𝓝[>] (0 : ℝ), (principalPart φ).coeff (k + 1) =

@@ -12,18 +12,24 @@ import TauCeti.Analysis.Contour.Winding.AbsolutelyContinuous.Concat
 import TauCeti.Analysis.Contour.Winding.Number.Circle.Basic
 import TauCeti.Analysis.Contour.Winding.Number.Reparam
 import TauCeti.MeasureTheory.Function.AbsolutelyContinuous.Circle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Winding numbers and orientations of closed-up disk crosscuts
 
-Let `c` be an injective absolutely continuous arc on `[a, b]` whose interior lies in the open disk
-of center `z₀` and radius `r`, and whose endpoints `c b = circleMap z₀ r α` and
-`c a = circleMap z₀ r β` lie on the boundary circle. The loop `TauCeti.Contour.arcLoop` follows `c`
-and then returns from `c b` to `c a` along the arc of the circle from the angle `α` to the angle
-`β`. When `α < β < α + 2π`, there are two such loops: the one closed by the counterclockwise arc
-from `α` to `β`, and the one closed by the clockwise arc from `α` to `β - 2π`.
+Let $`c` be an injective absolutely continuous arc on $`[a, b]` whose interior lies in the open disk
+of center $`z_0` and radius $`r`, and whose endpoints
+$`c(b) = \operatorname{circleMap}(z_0, r, \alpha)` and
+$`c(a) = \operatorname{circleMap}(z_0, r, \beta)` lie on the boundary circle. The loop
+{name}`TauCeti.Contour.arcLoop` follows $`c` and then returns from $`c(b)` to $`c(a)` along the arc
+of the circle from the angle $`\alpha` to the angle $`\beta`. When
+$`\alpha < \beta < \alpha + 2\pi`, there are two such loops: the one closed by the counterclockwise
+arc from $`\alpha` to $`\beta`, and the one closed by the clockwise arc from $`\alpha` to
+$`\beta - 2\pi`.
 
-Both loops are simple closed absolutely continuous curves. If `c` is piecewise `C¹`, so are the
+Both loops are simple closed absolutely continuous curves. If $`c` is piecewise $`C^1`, so are the
 loops. At every point of the open disk off the arc, their winding numbers differ by that of the
 full circle, which is one. Together with the Jordan
 index theorem this shows that the loop closed by the counterclockwise arc is positively oriented,
@@ -31,23 +37,23 @@ the loop closed by the clockwise arc is negatively oriented, and every point of 
 the arc lies in exactly one of the two filled hulls.
 
 The construction and its regularity, integral and topological API are in
-`TauCeti/Analysis/Contour/Curve/DiskCrosscut.lean`.
+{module}`TauCeti.Analysis.Contour.Curve.DiskCrosscut`.
 
 ## Main results
 
-* `TauCeti.Contour.windingNumber_arcLoop`: decomposition into the original and circle arcs.
-* `TauCeti.Contour.windingNumber_arcLoop_eq_add_one`: the winding numbers of the two loops differ
-  by one on the open disk off the arc.
-* `TauCeti.Contour.jordanSign_arcLoop_eq_one`: the loop closed by the counterclockwise arc is
-  positively oriented.
-* `TauCeti.Contour.jordanSign_arcLoop_eq_neg_one`: the loop closed by the clockwise arc
+* {forward}`TauCeti.Contour.windingNumber_arcLoop`: decomposition into the original and circle arcs.
+* {forward}`TauCeti.Contour.windingNumber_arcLoop_eq_add_one`: the winding numbers of the two loops
+  differ by one on the open disk off the arc.
+* {forward}`TauCeti.Contour.jordanSign_arcLoop_eq_one`: the loop closed by the counterclockwise arc
+  is positively oriented.
+* {forward}`TauCeti.Contour.jordanSign_arcLoop_eq_neg_one`: the loop closed by the clockwise arc
   is negatively oriented.
-* `TauCeti.Contour.mem_filledHull_arcLoop_iff_notMem`: each point of the open disk off the arc lies
-  in exactly one of the two filled hulls.
+* {forward}`TauCeti.Contour.mem_filledHull_arcLoop_iff_notMem`: each point of the open disk off the
+  arc lies in exactly one of the two filled hulls.
 
 ## References
 
-* C. Pommerenke, *Boundary Behaviour of Conformal Maps*, Springer, 1992, Section 2.1.
+* C. Pommerenke, _Boundary Behaviour of Conformal Maps_, Springer, 1992, Section 2.1.
 -/
 
 public section
@@ -94,8 +100,8 @@ theorem windingNumber_arcLoop (hab : a ≤ b) (hc : AbsolutelyContinuousOnInterv
   have hend : (β - α) * (b + 1) + (α - (β - α) * b) = β := by ring
   rw [windingNumber_comp_mul_add, hstart, hend]
 
-/-- The winding numbers of the loops closed by the circle arcs from `α` to `β` and from `α` to
-`β - 2π` differ by one at every point of the open disk off the arc `c`. -/
+/-- The winding numbers of the loops closed by the circle arcs from {lean}`α` to {lean}`β` and from
+{lean}`α` to $`\beta - 2\pi` differ by one at every point of the open disk off the arc {lean}`c`. -/
 theorem windingNumber_arcLoop_eq_add_one (hab : a ≤ b) (hc : AbsolutelyContinuousOnInterval c a b)
     (hb : c b = circleMap z₀ r α) {z : ℂ} (hz : z ∈ ball z₀ r) (hzc : z ∉ c '' Icc a b) :
     windingNumber (arcLoop c b z₀ r α β) a (b + 1) z =
@@ -211,7 +217,8 @@ private theorem jordanSign_arcLoop_and_mem_filledHull_iff (hab : a < b)
   · exact iff_of_false hA (not_not_intro hB)
   · omega
 
-/-- The loop closed by the counterclockwise circle arc from `α` to `β` is positively oriented. -/
+/-- The loop closed by the counterclockwise circle arc from {lean}`α` to {lean}`β` is positively
+oriented. -/
 theorem jordanSign_arcLoop_eq_one (hab : a < b) (hc : AbsolutelyContinuousOnInterval c a b)
     (hinj : InjOn c (Icc a b)) (hin : ∀ s ∈ Ioo a b, c s ∈ ball z₀ r)
     (ha : c a = circleMap z₀ r β) (hb : c b = circleMap z₀ r α) (hαβ : α < β)
@@ -231,8 +238,8 @@ theorem jordanSign_arcLoop_eq_neg_one (hab : a < b) (hc : AbsolutelyContinuousOn
   simpa only [add_sub_cancel_right] using
     (jordanSign_arcLoop_and_mem_filledHull_iff hab hc hinj hin ha' hb hαβ (by linarith)).2.1
 
-/-- Every point of the open disk off the arc `c` lies in exactly one of the filled hulls of the
-loops closed by the counterclockwise and the clockwise circle arcs. -/
+/-- Every point of the open disk off the arc {lean}`c` lies in exactly one of the filled hulls of
+the loops closed by the counterclockwise and the clockwise circle arcs. -/
 theorem mem_filledHull_arcLoop_iff_notMem (hab : a < b) (hc : AbsolutelyContinuousOnInterval c a b)
     (hinj : InjOn c (Icc a b)) (hin : ∀ s ∈ Ioo a b, c s ∈ ball z₀ r)
     (ha : c a = circleMap z₀ r β) (hb : c b = circleMap z₀ r α) (hαβ : α < β)

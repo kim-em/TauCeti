@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Contour.Cycle.Basic
 import TauCeti.MeasureTheory.Function.AbsolutelyContinuous.Trace
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
+set_option doc.verso true
+
 /-!
 # Null traces of contour cycles
 

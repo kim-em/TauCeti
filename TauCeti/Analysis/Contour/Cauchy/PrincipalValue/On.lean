@@ -10,73 +10,108 @@ import TauCeti.Analysis.Contour.Curve.ExcisionMeasure
 import TauCeti.Analysis.Normed.Group.Basic
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import TauCeti.Analysis.Calculus.Deriv.CountableLevels
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Cauchy principal value of a contour integral on a set (Hungerbühler–Wasem)
 
-For a curve `γ : ℝ → ℂ` on `[a, b]` and an integrand `f : ℂ → ℂ`, this file defines the **Cauchy
-principal value** of the contour integral `∮_γ f` *excising a symmetric `ε`-ball about each point of
-a finite singular set simultaneously*: `HasCauchyPV γ a b f v` says there is a finite set `S ⊆ ℂ`
-for which the truncated integrand along `γ` over `[a, b]`, zeroed within `ε` of any point of `S`, is
-eventually `IntervalIntegrable` and its integral tends to `v` as `ε → 0⁺`.
+For a curve $`\gamma : \mathbb{R} \to \mathbb{C}` on $`[a, b]` and an integrand
+$`f : \mathbb{C} \to \mathbb{C}`, this file defines the *Cauchy principal value* of the contour
+integral $`\oint_\gamma f` *excising a symmetric $`\varepsilon`-ball about each point of a finite
+singular set simultaneously*:
+{forward_lean (ns := TauCeti.Contour.CauchyPVExistsAt)}`HasCauchyPV γ a b f v` says there is a
+finite set $`S \subseteq \mathbb{C}` for which the truncated integrand along $`\gamma` over
+$`[a, b]`, zeroed within $`\varepsilon` of any point of $`S`, is eventually
+{name}`IntervalIntegrable` and its integral tends to $`v` as $`\varepsilon \to 0^+`.
 
-This is the set-level (`…On`) companion of `HasCauchyPVAt` (`CauchyPrincipalValue.lean`), which
-excises a single prescribed point `z₀`; the naming mirrors Mathlib's `MeromorphicAt` (at a point)
-versus `MeromorphicOn` (on a set). The **finite excision set** `S` is bound **existentially**, so
-the predicate is intrinsic to `(γ, f)` and its signature is `S`-free: it
-holds when *some* finite set satisfies the two clauses. A prescribed set — for instance the pole set
-of the generalized residue theorem, with intended value `2πi · ∑_{s ∈ S} n_γ(s) · res f s` — can be
-used as the witness once its integrability and `Tendsto` clauses have been proved. Enlarging a
-witness leaves the limit unchanged, so the value is well-defined (`HasCauchyPV.unique`), named by
-`cauchyPV`; this file does not prove that any particular set satisfies the clauses.
+This is the set-level ({lit}`…On`) companion of
+{forward_lean (ns := TauCeti.Contour.CauchyPVExistsAt)}`HasCauchyPVAt` (CauchyPrincipalValue.lean),
+which excises a single prescribed point $`z_0`; the naming mirrors Mathlib's
+{name (scope := "Mathlib.Analysis.Meromorphic.Basic")}`MeromorphicAt` (at a point) versus
+{name (scope := "Mathlib.Analysis.Meromorphic.Basic")}`MeromorphicOn` (on a set). The
+*finite excision set* $`S` is bound *existentially*,
+so the predicate is intrinsic to $`(\gamma, f)` and its signature is $`S`-free: it holds when _some_
+finite set satisfies the two clauses. A prescribed set — for instance the pole set of the
+generalized residue theorem, with intended value
+$`2\pi i \cdot \sum_{s \in S} n_\gamma(s) \cdot \operatorname{res}(f, s)` — can be used as the
+witness once its integrability and {name (full := Filter.Tendsto)}`Tendsto` clauses have been
+proved. Enlarging a witness leaves the limit unchanged, so the value is well-defined
+({forward (full := TauCeti.Contour.HasCauchyPV.unique)}`HasCauchyPV.unique`), named by
+{forward (full := TauCeti.Contour.cauchyPV)}`cauchyPV`; this file does not prove that any particular
+set satisfies the clauses.
 
-As with `HasCauchyPVAt`, the predicate carries a truncated-**integrability** clause alongside the
-`Tendsto` clause. Without it the `Tendsto` clause alone would be met vacuously by integrands whose
-truncations are non-integrable, since a Bochner interval integral of a non-integrable function is
-`0` by convention. This keeps the principal value honest and separate from ordinary integrability
-of `f` (which fails at an on-curve singularity), never silently identifying the two.
+As with {forward_lean (ns := TauCeti.Contour.CauchyPVExistsAt)}`HasCauchyPVAt`, the predicate
+carries a truncated-*integrability* clause alongside the {name (full := Filter.Tendsto)}`Tendsto`
+clause. Without it the {name (full := Filter.Tendsto)}`Tendsto` clause alone would be met vacuously
+by integrands whose truncations are non-integrable, since a Bochner interval integral of a
+non-integrable function is $`0` by convention. This keeps the principal value honest and separate
+from ordinary integrability of $`f` (which fails at an on-curve singularity), never silently
+identifying the two.
 
 ## Main definitions
 
-* `HasCauchyPVWith γ a b f S v` — the same with the excision set `S` **prescribed**; the form
-  that concatenates, since adjacent subcurves must share it (`PrincipalValue/Concat.lean`)
-* `HasCauchyPV γ a b f v` — some finite excision set makes the truncated integrals converge to `v`
-  (the primary predicate).
-* `CauchyPVExists γ a b f` — the principal value exists (`∃ v, HasCauchyPV γ a b f v`).
+* {forward_lean (ns := TauCeti.Contour.CauchyPVExistsAt)}`HasCauchyPVWith γ a b f S v` — the same
+  with the excision set $`S` *prescribed*; the form that concatenates, since adjacent subcurves must
+  share it ({module -checked}`TauCeti.Analysis.Contour.Cauchy.PrincipalValue.Concat`)
+* {forward_lean (ns := TauCeti.Contour.CauchyPVExistsAt)}`HasCauchyPV γ a b f v` — some finite
+  excision set makes the truncated integrals converge to $`v` (the primary predicate).
+* {forward_lean (ns := TauCeti.Contour.CauchyPVExistsAt)}`CauchyPVExists γ a b f` — the principal
+  value exists
+  ({forward_lean (ns := TauCeti.Contour.CauchyPVExistsAt)}`∃ v, HasCauchyPV γ a b f v`).
 
 ## Main results
 
-* `hasCauchyPV_iff`, `cauchyPVExists_iff` — restate the predicates as their defining existentials,
-  so consumers can characterize them without unfolding the definitions.
-* `HasCauchyPV.intro` builds the predicate from a witnessing set `S` and its two clauses, while
-  `CauchyPVExists.intro` builds existence from a `HasCauchyPV` witness.
-* `HasCauchyPVAt.hasCauchyPV`, `CauchyPVExistsAt.cauchyPVExists` — the single-point principal value
-  at `z₀` is the set-level principal value with `S = {z₀}`: the excision `‖γ t − z₀‖ > ε` is exactly
-  the `S = {z₀}` case of the set excision.
-* `HasCauchyPVWith.of_integrable` — where the integrand is interval-integrable, the principal value
-  is the ordinary integral **for any prescribed excision set**, with no hypothesis on how often the
-  curve meets the excised points
-* `HasCauchyPV.of_integrable` — if the ordinary contour integrand is interval-integrable, the empty
-  excision witnesses that the principal value is the ordinary integral (as when no on-curve
-  singularity of `f` obstructs integrability).
-* `HasCauchyPV.zero`, `HasCauchyPV.const_mul`, `HasCauchyPV.congr_along_curve` (and their
-  `CauchyPVExists` forms) — the excision-set-preserving operations: the zero integrand, scaling by a
-  constant, and replacing `f` by a function agreeing with it along `γ`; these need no change of the
-  witnessing set.
-* `HasCauchyPV.unique`, `cauchyPV`, `HasCauchyPV.cauchyPV_eq`, `cauchyPV_zero`,
-  `CauchyPVExists.hasCauchyPV_cauchyPV` — the value is well-defined (independent of the witnessing
-  set), so `cauchyPV γ a b f` names it (junk value `0` when none exists).
-* `HasCauchyPV.symm`, `CauchyPVExists.symm`, `cauchyPV_symm` — reversing the interval orientation
-  negates the set-level principal value.
-* `HasCauchyPV.add`, `HasCauchyPV.sum` (and their `CauchyPVExists` forms) — additivity in `f`;
-  the summands' *different* excision sets are reconciled on their union, with no regularity of the
+* {forward (full := TauCeti.Contour.hasCauchyPV_iff)}`hasCauchyPV_iff`,
+  {forward (full := TauCeti.Contour.cauchyPVExists_iff)}`cauchyPVExists_iff` — restate the
+  predicates as their defining existentials, so consumers can characterize them without unfolding
+  the definitions.
+* {forward (full := TauCeti.Contour.HasCauchyPV.intro)}`HasCauchyPV.intro` builds the predicate from
+  a witnessing set $`S` and its two clauses, while
+  {forward (full := TauCeti.Contour.CauchyPVExists.intro)}`CauchyPVExists.intro` builds existence
+  from a {forward (full := TauCeti.Contour.HasCauchyPV)}`HasCauchyPV` witness.
+* {forward (full := TauCeti.Contour.HasCauchyPVAt.hasCauchyPV)}`HasCauchyPVAt.hasCauchyPV`,
+  {forward (full := TauCeti.Contour.CauchyPVExistsAt.cauchyPVExists)}`CauchyPVExistsAt.cauchyPVExists`
+  — the single-point principal value at $`z_0` is the set-level principal value with $`S = \{z_0\}`:
+  the excision $`\|\gamma t - z_0\| > \varepsilon` is exactly the $`S = \{z_0\}` case of the set
+  excision.
+* {forward (full := TauCeti.Contour.HasCauchyPVWith.of_integrable)}`HasCauchyPVWith.of_integrable` —
+  where the integrand is interval-integrable, the principal value is the ordinary integral *for any
+  prescribed excision set*, with no hypothesis on how often the curve meets the excised points
+* {forward (full := TauCeti.Contour.HasCauchyPV.of_integrable)}`HasCauchyPV.of_integrable` — if the
+  ordinary contour integrand is interval-integrable, the empty excision witnesses that the principal
+  value is the ordinary integral (as when no on-curve singularity of $`f` obstructs integrability).
+* {forward (full := TauCeti.Contour.HasCauchyPV.zero)}`HasCauchyPV.zero`,
+  {forward (full := TauCeti.Contour.HasCauchyPV.const_mul)}`HasCauchyPV.const_mul`,
+  {forward (full := TauCeti.Contour.HasCauchyPV.congr_along_curve)}`HasCauchyPV.congr_along_curve`
+  (and their {forward (full := TauCeti.Contour.CauchyPVExists)}`CauchyPVExists` forms) — the
+  excision-set-preserving operations: the zero integrand, scaling by a constant, and replacing $`f`
+  by a function agreeing with it along $`\gamma`; these need no change of the witnessing set.
+* {forward (full := TauCeti.Contour.HasCauchyPV.unique)}`HasCauchyPV.unique`,
+  {forward (full := TauCeti.Contour.cauchyPV)}`cauchyPV`,
+  {forward (full := TauCeti.Contour.HasCauchyPV.cauchyPV_eq)}`HasCauchyPV.cauchyPV_eq`,
+  {forward (full := TauCeti.Contour.cauchyPV_zero)}`cauchyPV_zero`,
+  {forward (full := TauCeti.Contour.CauchyPVExists.hasCauchyPV_cauchyPV)}`CauchyPVExists.hasCauchyPV_cauchyPV`
+  — the value is well-defined (independent of the witnessing set), so
+  {forward_lean (ns := TauCeti.Contour.CauchyPVExistsAt)}`cauchyPV γ a b f` names it (junk value
+  $`0` when none exists).
+* {forward (full := TauCeti.Contour.HasCauchyPV.symm)}`HasCauchyPV.symm`,
+  {forward (full := TauCeti.Contour.CauchyPVExists.symm)}`CauchyPVExists.symm`,
+  {forward (full := TauCeti.Contour.cauchyPV_symm)}`cauchyPV_symm` — reversing the interval
+  orientation negates the set-level principal value.
+* {forward (full := TauCeti.Contour.HasCauchyPV.add)}`HasCauchyPV.add`,
+  {forward (full := TauCeti.Contour.HasCauchyPV.sum)}`HasCauchyPV.sum` (and their
+  {forward (full := TauCeti.Contour.CauchyPVExists)}`CauchyPVExists` forms) — additivity in $`f`;
+  the summands' _different_ excision sets are reconciled on their union, with no regularity of the
   curve needed.
 
 ## Provenance
 
-Migrated and adapted from the AINTLIB `LeanModularForms` project (the multi-point principal value
-`CauchyPrincipalValueExistsOn`), specialised to curves given as raw functions `γ : ℝ → ℂ` on
-`[a, b]`, with the singular set bound existentially and the truncated-integrability clause added.
+Migrated and adapted from the AINTLIB LeanModularForms project (the multi-point principal value
+the source's predicate CauchyPrincipalValueExistsOn), specialised to curves given as raw functions
+$`\gamma : \mathbb{R} \to \mathbb{C}` on $`[a, b]`, with the singular set bound existentially and
+the truncated-integrability clause added.
 
 ## References
 
@@ -92,8 +127,8 @@ open Filter Topology
 
 namespace TauCeti.Contour
 
-/-- **The Cauchy principal value with a prescribed excision set.** Identical to `HasCauchyPV`
-except that the finite set `S` of excised points is an explicit parameter rather than
+/-- *The Cauchy principal value with a prescribed excision set.* Identical to {forward}`HasCauchyPV`
+except that the finite set {lean}`S` of excised points is an explicit parameter rather than
 existentially bound, which is what makes the principal values along adjacent subcurves
 concatenable. -/
 def HasCauchyPVWith (γ : ℝ → ℂ) (a b : ℝ) (f : ℂ → ℂ) (S : Finset ℂ) (v : ℂ) : Prop :=
@@ -103,7 +138,7 @@ def HasCauchyPVWith (γ : ℝ → ℂ) (a b : ℝ) (f : ℂ → ℂ) (S : Finset
     Tendsto (fun ε ↦ ∫ t in a..b, if ∃ s ∈ S, ‖γ t - s‖ ≤ ε then 0 else f (γ t) * deriv γ t)
       (𝓝[>] 0) (𝓝 v)
 
-/-- `HasCauchyPVWith` unfolded into its two clauses — eventual integrability of the excised
+/-- {name}`HasCauchyPVWith` unfolded into its two clauses — eventual integrability of the excised
 integrand and convergence of the excised integrals — so consumers need not unfold the
 definition. -/
 theorem hasCauchyPVWith_iff {γ : ℝ → ℂ} {a b : ℝ} {f : ℂ → ℂ} {S : Finset ℂ} {v : ℂ} :
@@ -115,17 +150,19 @@ theorem hasCauchyPVWith_iff {γ : ℝ → ℂ} {a b : ℝ} {f : ℂ → ℂ} {S 
           (𝓝[>] 0) (𝓝 v) :=
   Iff.rfl
 
-/-- The **Cauchy principal value on a set** of the contour integral `∮_γ f` exists with value `v`:
-there is a finite set `S ⊆ ℂ` such that the truncated integrand along `γ` over `[a, b]`, zeroed
-within a symmetric `ε`-ball of any point of `S`, is eventually `IntervalIntegrable` and its integral
-tends to `v` as `ε → 0⁺`. The set is existential so the predicate stays `S`-free, intrinsic to
-`(γ, f)`; the integrability clause prevents the `Tendsto` clause from being met vacuously through
-the convention that a Bochner integral of a non-integrable function is `0`. Set-level companion of
-`HasCauchyPVAt` (raw `γ : ℝ → ℂ`, `[a, b]`). -/
+/-- The *Cauchy principal value on a set* of the contour integral $`\oint_\gamma f` exists with
+value {lean}`v`: there is a finite set $`S \subseteq \mathbb{C}` such that the truncated integrand
+along {lean}`γ` over $`[a, b]`, zeroed within a symmetric $`\varepsilon`-ball of any point of $`S`,
+is eventually {name}`IntervalIntegrable` and its integral tends to {lean}`v` as
+$`\varepsilon \to 0^+`. The set is existential so the predicate stays $`S`-free, intrinsic to
+$`(\gamma, f)`; the integrability clause prevents the {name}`Tendsto` clause from being met
+vacuously through the convention that a Bochner integral of a non-integrable function is $`0`.
+Set-level companion of {name}`HasCauchyPVAt` (raw $`\gamma : \mathbb{R} \to \mathbb{C}`, $`[a, b]`).
+-/
 def HasCauchyPV (γ : ℝ → ℂ) (a b : ℝ) (f : ℂ → ℂ) (v : ℂ) : Prop :=
   ∃ S : Finset ℂ, HasCauchyPVWith γ a b f S v
 
-/-- Restatement of `HasCauchyPV` as the existence of a finite excision set making the excised
+/-- Restatement of {name}`HasCauchyPV` as the existence of a finite excision set making the excised
 integrand eventually integrable and its integrals convergent, so consumers can characterize the
 predicate without unfolding its definition. -/
 theorem hasCauchyPV_iff {γ : ℝ → ℂ} {a b : ℝ} {f : ℂ → ℂ} {v : ℂ} :
@@ -138,9 +175,9 @@ theorem hasCauchyPV_iff {γ : ℝ → ℂ} {a b : ℝ} {f : ℂ → ℂ} {v : �
             (𝓝[>] 0) (𝓝 v) :=
   Iff.rfl
 
-/-- Constructor for `HasCauchyPV` from a witnessing finite set `S` and its two clauses — eventual
-integrability of the `S`-excised integrand and convergence of the excised integrals — without
-unfolding the definition. -/
+/-- Constructor for {name}`HasCauchyPV` from a witnessing finite set {lean}`S` and its two clauses —
+eventual integrability of the {lean}`S`-excised integrand and convergence of the excised integrals —
+without unfolding the definition. -/
 theorem HasCauchyPV.intro {γ : ℝ → ℂ} {a b : ℝ} {f : ℂ → ℂ} {v : ℂ} (S : Finset ℂ)
     (h_int : ∀ᶠ ε in 𝓝[>] (0 : ℝ), IntervalIntegrable
         (fun t => if ∃ s ∈ S, ‖γ t - s‖ ≤ ε then 0 else f (γ t) * deriv γ t)
@@ -156,34 +193,36 @@ theorem HasCauchyPVWith.hasCauchyPV {γ : ℝ → ℂ} {a b : ℝ} {f : ℂ → 
     (h : HasCauchyPVWith γ a b f S v) : HasCauchyPV γ a b f v :=
   HasCauchyPV.intro S h.1 h.2
 
-/-- `HasCauchyPV` is exactly `HasCauchyPVWith` with the excision set existentially quantified.
+/-- {name}`HasCauchyPV` is exactly {name}`HasCauchyPVWith` with the excision set existentially
+quantified.
 
-This is the abstraction-preserving bridge between the two forms, and is **not** redundant with
-the definition: under the module system `HasCauchyPV`'s body is not exposed outside this file,
-so `Iff.rfl` proves this only here and consumers elsewhere cannot unfold their way across. The
-sibling `hasCauchyPV_iff` expands the truncation body instead, which loses the abstraction. -/
+This is the abstraction-preserving bridge between the two forms, and is *not* redundant with
+the definition: under the module system {name}`HasCauchyPV`'s body is not exposed outside this file,
+so {name}`Iff.rfl` proves this only here and consumers elsewhere cannot unfold their way across. The
+sibling {name}`hasCauchyPV_iff` expands the truncation body instead, which loses the abstraction. -/
 theorem hasCauchyPV_iff_exists_hasCauchyPVWith {γ : ℝ → ℂ} {a b : ℝ} {f : ℂ → ℂ} {v : ℂ} :
     HasCauchyPV γ a b f v ↔ ∃ S : Finset ℂ, HasCauchyPVWith γ a b f S v :=
   Iff.rfl
 
-/-- The Cauchy principal value on a set exists: shorthand for `∃ v, HasCauchyPV γ a b f v`. -/
+/-- The Cauchy principal value on a set exists: shorthand for {lean}`∃ v, HasCauchyPV γ a b f v`. -/
 def CauchyPVExists (γ : ℝ → ℂ) (a b : ℝ) (f : ℂ → ℂ) : Prop :=
   ∃ v : ℂ, HasCauchyPV γ a b f v
 
-/-- Characterization of `CauchyPVExists` as the existence of a principal value — the
+/-- Characterization of {name}`CauchyPVExists` as the existence of a principal value — the
 eliminator/constructor interface, so downstream users need not unfold the definition. -/
 theorem cauchyPVExists_iff {γ : ℝ → ℂ} {a b : ℝ} {f : ℂ → ℂ} :
     CauchyPVExists γ a b f ↔ ∃ v, HasCauchyPV γ a b f v :=
   Iff.rfl
 
-/-- Constructor for `CauchyPVExists` from a `HasCauchyPV` witness. -/
+/-- Constructor for {name}`CauchyPVExists` from a {name}`HasCauchyPV` witness. -/
 theorem CauchyPVExists.intro {γ : ℝ → ℂ} {a b : ℝ} {f : ℂ → ℂ} {v : ℂ}
     (h : HasCauchyPV γ a b f v) : CauchyPVExists γ a b f :=
   ⟨v, h⟩
 
-/-- **From a point to a set.** The single-point principal value at `z₀` is the set-level principal
-value with `S = {z₀}`: the single-point excision `‖γ t − z₀‖ > ε` (keep) is exactly the negation of
-the set excision `∃ s ∈ {z₀}, ‖γ t − s‖ ≤ ε` (zero). -/
+/-- *From a point to a set.* The single-point principal value at {lean}`z₀` is the set-level
+principal value with $`S = \{z_0\}`: the single-point excision $`\|\gamma t - z_0\| > \varepsilon`
+(keep) is exactly the negation of the set excision
+$`\exists s \in \{z_0\}, \|\gamma t - s\| \le \varepsilon` (zero). -/
 theorem HasCauchyPVAt.hasCauchyPV {γ : ℝ → ℂ} {a b : ℝ} {f : ℂ → ℂ} {z₀ : ℂ} {L : ℂ}
     (h : HasCauchyPVAt γ a b f z₀ L) : HasCauchyPV γ a b f L := by
   have hbody : ∀ (ε : ℝ) (t : ℝ),
@@ -200,16 +239,17 @@ theorem HasCauchyPVAt.hasCauchyPV {γ : ℝ → ℂ} {a b : ℝ} {f : ℂ → �
   · refine h.tendsto.congr fun ε => ?_
     exact (intervalIntegral.integral_congr fun t _ => hbody ε t).symm
 
-/-- Existence form of `HasCauchyPVAt.hasCauchyPV`: if the single-point principal value at `z₀`
-exists, so does the set-level principal value. -/
+/-- Existence form of {name}`HasCauchyPVAt.hasCauchyPV`: if the single-point principal value at
+{lean}`z₀` exists, so does the set-level principal value. -/
 theorem CauchyPVExistsAt.cauchyPVExists {γ : ℝ → ℂ} {a b : ℝ} {f : ℂ → ℂ} {z₀ : ℂ}
     (h : CauchyPVExistsAt γ a b f z₀) : CauchyPVExists γ a b f :=
   let ⟨_, hL⟩ := cauchyPVExistsAt_iff.mp h
   ⟨_, hL.hasCauchyPV⟩
 
-/-- **Integrable integrand.** If the ordinary contour integrand `t ↦ f (γ t) · γ'(t)` is
-`IntervalIntegrable` on `[a, b]`, then the empty excision (`S = ∅`) is inert, so the principal value
-exists and equals the ordinary contour integral `∫_a^b f (γ t) · γ'(t) dt`. -/
+/-- *Integrable integrand.* If the ordinary contour integrand
+$`t \mapsto f(\gamma(t)) \cdot \gamma'(t)` is {name}`IntervalIntegrable` on $`[a, b]`, then the
+empty excision ($`S = \emptyset`) is inert, so the principal value exists and equals the ordinary
+contour integral $`\int_a^b f(\gamma(t)) \cdot \gamma'(t)\, dt`. -/
 theorem HasCauchyPV.of_integrable {γ : ℝ → ℂ} {a b : ℝ} {f : ℂ → ℂ}
     (hf_int : IntervalIntegrable (fun t => f (γ t) * deriv γ t) MeasureTheory.volume a b) :
     HasCauchyPV γ a b f (∫ t in a..b, f (γ t) * deriv γ t) := by
@@ -219,20 +259,22 @@ theorem HasCauchyPV.of_integrable {γ : ℝ → ℂ} {a b : ℝ} {f : ℂ → �
   · refine tendsto_const_nhds.congr fun ε => ?_
     exact intervalIntegral.integral_congr fun t _ => by simp
 
-/-- **An integrable integrand has principal value the ordinary integral, for *any* prescribed
-excision set.** Where the contour integrand is interval-integrable and the curve meets the excised
+/-- *An integrable integrand has principal value the ordinary integral, for _any_ prescribed
+excision set.* Where the contour integrand is interval-integrable and the curve meets the excised
 points only on a null set of parameters, shrinking the excised neighbourhoods recovers the ordinary
-integral: for each fixed `ε` the excision may perturb the integrand on a set of positive measure,
-but as `ε → 0⁺` the excised integrands converge almost everywhere to the original one. No
-hypothesis on the crossings is needed: on the (possibly non-null) set of parameters at which the
-curve sits at an excised point, the derivative vanishes almost everywhere
-(`Set.Countable.ae_deriv_eq_zero_on_preimage`), so the integrand vanishes there and the excision
-does not change it.
+integral: for each fixed $`\varepsilon` the excision may perturb the integrand on a set of positive
+measure, but as $`\varepsilon \to 0^+` the excised integrands converge almost everywhere to the
+original one. No hypothesis on the crossings is needed: on the (possibly non-null) set of parameters
+at which the curve sits at an excised point, the derivative vanishes almost everywhere
+({name}`Set.Countable.ae_deriv_eq_zero_on_preimage`), so the integrand vanishes there and the
+excision does not change it.
 
-The strength here is that `S` is arbitrary: the conclusion holds for whatever excision set another
-principal value happens to be witnessed by, which is what lets an arc carrying no singularity be
-subtracted off via `HasCauchyPVWith.sub_right` without knowing that witness. Compare
-`HasCauchyPV.of_integrable`, which proves the weaker existential form by exhibiting `S = ∅`. -/
+The strength here is that {lean}`S` is arbitrary: the conclusion holds for whatever excision set
+another principal value happens to be witnessed by, which is what lets an arc carrying no
+singularity be subtracted off via
+{name (scope := "TauCeti.Analysis.Contour.Cauchy.PrincipalValue.Concat")}`TauCeti.Contour.HasCauchyPVWith.sub_right`
+without knowing that witness. Compare {name}`HasCauchyPV.of_integrable`, which proves the weaker
+existential form by exhibiting $`S = \emptyset`. -/
 theorem HasCauchyPVWith.of_integrable {γ : ℝ → ℂ} {a b : ℝ} {f : ℂ → ℂ}
     (S : Finset ℂ)
     (h_int : IntervalIntegrable (fun t => f (γ t) * deriv γ t) MeasureTheory.volume a b) :
@@ -273,17 +315,17 @@ theorem HasCauchyPVWith.of_integrable {γ : ℝ → ℂ} {a b : ℝ} {f : ℂ �
     (Filter.Eventually.of_forall fun ε => Filter.Eventually.of_forall fun t _ => hle ε t)
     h_int.norm hae
 
-/-- **Zero integrand.** The principal value of the zero integrand is `0`, witnessed by the empty
-excision: the truncated integrand is identically `0`, hence integrable with vanishing integral. -/
+/-- *Zero integrand.* The principal value of the zero integrand is $`0`, witnessed by the empty
+excision: the truncated integrand is identically $`0`, hence integrable with vanishing integral. -/
 theorem HasCauchyPV.zero {γ : ℝ → ℂ} {a b : ℝ} : HasCauchyPV γ a b (fun _ => 0) 0 := by
   refine ⟨∅, ?_, ?_⟩
   · filter_upwards with ε
     simp
   · simp
 
-/-- **Scaling by a constant.** Scaling the integrand by `c : ℂ` scales the principal value by `c`,
-reusing the same excision set: the truncation and the integral both commute with multiplication by
-the constant `c`. -/
+/-- *Scaling by a constant.* Scaling the integrand by $`c : \mathbb{C}` scales the principal value
+by {lean}`c`, reusing the same excision set: the truncation and the integral both commute with
+multiplication by the constant {lean}`c`. -/
 theorem HasCauchyPV.const_mul {γ : ℝ → ℂ} {a b : ℝ} {f : ℂ → ℂ} {v : ℂ}
     (h : HasCauchyPV γ a b f v) (c : ℂ) : HasCauchyPV γ a b (fun z => c * f z) (c * v) := by
   obtain ⟨S, hint, htend⟩ := h
@@ -301,10 +343,11 @@ theorem HasCauchyPV.const_mul {γ : ℝ → ℂ} {a b : ℝ} {f : ℂ → ℂ} {
     rw [← intervalIntegral.integral_const_mul]
     exact intervalIntegral.integral_congr fun t _ => (hbody ε t).symm
 
-/-- **Changing the curve.** Two curves that agree on the open parameter interval
-have the same principal value: both the excision test `‖γ t - s‖ ≤ ε` and the integrand
-`f (γ t) * deriv γ t` are computed pointwise from the curve, the derivatives agree automatically
-because the interval is open, and the endpoints do not affect an interval integral.
+/-- *Changing the curve.* Two curves that agree on the open parameter interval have the same
+principal value: both the excision test $`\|\gamma t - s\| \le \varepsilon` and the integrand
+$`f(\gamma(t)) \cdot \operatorname{deriv}(\gamma, t)` are computed pointwise from the curve, the
+derivatives agree automatically because the interval is open, and the endpoints do not affect an
+interval integral.
 
 This is what lets a contour identity be restated along a more convenient parametrization — for
 instance replacing a piece of a closed contour by the straight line it traces. -/
@@ -323,24 +366,25 @@ theorem HasCauchyPVWith.congr_curve {γ₁ γ₂ : ℝ → ℂ} {a b : ℝ} {f :
     exact (intervalIntegrable_congr_uIoo fun t ht => hbody ε t ht).mp hε
   · exact h.2.congr fun ε => intervalIntegral.integral_congr_uIoo fun t ht => hbody ε t ht
 
-/-- Curve congruence for the primary predicate: `HasCauchyPVWith.congr_curve` with the excision
-set re-hidden, so consumers need not name it. -/
+/-- Curve congruence for the primary predicate: {name}`HasCauchyPVWith.congr_curve` with the
+excision set re-hidden, so consumers need not name it. -/
 theorem HasCauchyPV.congr_curve {γ₁ γ₂ : ℝ → ℂ} {a b : ℝ} {f : ℂ → ℂ} {v : ℂ}
     (h : HasCauchyPV γ₁ a b f v) (h_eq : Set.EqOn γ₁ γ₂ (Set.uIoo a b)) :
     HasCauchyPV γ₂ a b f v :=
   let ⟨_, hS⟩ := hasCauchyPV_iff_exists_hasCauchyPVWith.mp h
   (hS.congr_curve h_eq).hasCauchyPV
 
-/-- Existence form of `HasCauchyPV.congr_curve`. -/
+/-- Existence form of {name}`HasCauchyPV.congr_curve`. -/
 theorem CauchyPVExists.congr_curve {γ₁ γ₂ : ℝ → ℂ} {a b : ℝ} {f : ℂ → ℂ}
     (h : CauchyPVExists γ₁ a b f) (h_eq : Set.EqOn γ₁ γ₂ (Set.uIoo a b)) :
     CauchyPVExists γ₂ a b f :=
   let ⟨_, hv⟩ := h
   ⟨_, hv.congr_curve h_eq⟩
 
-/-- **Congruence along the curve.** If `f` and `g` agree along `γ` on the open interval `Set.uIoo a
-b`, they share the same principal value there, with the same excision set (the endpoints are
-invisible to the interval integral; the excised integrand reads `f` only through `f (γ t)`). -/
+/-- *Congruence along the curve.* If {lean}`f` and {lean}`g` agree along {lean}`γ` on the open
+interval {lean}`Set.uIoo a b`, they share the same principal value there, with the same excision set
+(the endpoints are invisible to the interval integral; the excised integrand reads {lean}`f` only
+through $`f(\gamma(t))`). -/
 theorem HasCauchyPV.congr_along_curve {γ : ℝ → ℂ} {a b : ℝ} {f g : ℂ → ℂ} {v : ℂ}
     (h : HasCauchyPV γ a b f v) (hfg : ∀ t ∈ Set.uIoo a b, f (γ t) = g (γ t)) :
     HasCauchyPV γ a b g v := by
@@ -358,35 +402,37 @@ theorem HasCauchyPV.congr_along_curve {γ : ℝ → ℂ} {a b : ℝ} {f g : ℂ 
   · refine htend.congr fun ε => ?_
     exact intervalIntegral.integral_congr_uIoo fun t ht => hbody ε t ht
 
-/-- Existence form of `HasCauchyPV.zero`: the principal value of the zero integrand exists. -/
+/-- Existence form of {name}`HasCauchyPV.zero`: the principal value of the zero integrand exists. -/
 theorem CauchyPVExists.zero {γ : ℝ → ℂ} {a b : ℝ} : CauchyPVExists γ a b (fun _ => 0) :=
   .intro HasCauchyPV.zero
 
-/-- Existence form of `HasCauchyPV.const_mul`: if the principal value of `f` exists, so does that of
-`fun z => c * f z`. -/
+/-- Existence form of {name}`HasCauchyPV.const_mul`: if the principal value of {lean}`f` exists, so
+does that of {lean}`fun z => c * f z`. -/
 theorem CauchyPVExists.const_mul {γ : ℝ → ℂ} {a b : ℝ} {f : ℂ → ℂ}
     (h : CauchyPVExists γ a b f) (c : ℂ) : CauchyPVExists γ a b (fun z => c * f z) :=
   let ⟨_, hv⟩ := cauchyPVExists_iff.mp h
   ⟨_, hv.const_mul c⟩
 
-/-- Existence form of `HasCauchyPV.congr_along_curve`: agreement along `γ` on `Set.uIoo a b`
-transports existence of the principal value from `f` to `g`. -/
+/-- Existence form of {name}`HasCauchyPV.congr_along_curve`: agreement along {lean}`γ` on
+{lean}`Set.uIoo a b` transports existence of the principal value from {lean}`f` to {lean}`g`. -/
 theorem CauchyPVExists.congr_along_curve {γ : ℝ → ℂ} {a b : ℝ} {f g : ℂ → ℂ}
     (h : CauchyPVExists γ a b f) (hfg : ∀ t ∈ Set.uIoo a b, f (γ t) = g (γ t)) :
     CauchyPVExists γ a b g :=
   let ⟨_, hv⟩ := cauchyPVExists_iff.mp h
   ⟨_, hv.congr_along_curve hfg⟩
 
-/-- The `S`-excised contour integrand `t ↦ f (γ t) · γ'(t)`, set to `0` within a symmetric
-`ε`-ball of any point of the finite set `S`. This names the integrand whose truncated integral
-defines the set-level principal value, keeping the enlargement-inertness proof readable. -/
+/-- The {lean}`S`-excised contour integrand $`t \mapsto f(\gamma(t)) \cdot \gamma'(t)`, set to $`0`
+within a symmetric {lean}`ε`-ball of any point of the finite set {lean}`S`. This names the integrand
+whose truncated integral defines the set-level principal value, keeping the enlargement-inertness
+proof readable. -/
 private noncomputable def truncatedIntegrand (γ : ℝ → ℂ) (f : ℂ → ℂ) (S : Finset ℂ) (ε t : ℝ) :
     ℂ :=
   if ∃ s ∈ S, ‖γ t - s‖ ≤ ε then 0 else f (γ t) * deriv γ t
 
-/-- **A separating, integrable excision radius.** If the truncated integrands for `S₁` and `S₂` are
-eventually integrable as `ε → 0⁺`, there is a single `ε₀ > 0` at which both are integrable and at
-which distinct points of `S₁` and `S₂` are more than `2 * ε₀` apart. -/
+/-- *A separating, integrable excision radius.* If the truncated integrands for {lean}`S₁` and
+{lean}`S₂` are eventually integrable as $`\varepsilon \to 0^+`, there is a single
+$`\varepsilon_0 > 0` at which both are integrable and at which distinct points of {lean}`S₁` and
+{lean}`S₂` are more than $`2 \cdot \varepsilon_0` apart. -/
 private theorem exists_pos_separating_intervalIntegrable_truncatedIntegrand {γ : ℝ → ℂ} {a b : ℝ}
     {f : ℂ → ℂ} (S₁ S₂ : Finset ℂ) (hint₁ : ∀ᶠ ε in 𝓝[>] (0 : ℝ),
       IntervalIntegrable (truncatedIntegrand γ f S₁ ε) MeasureTheory.volume a b)
@@ -416,11 +462,13 @@ private theorem exists_pos_separating_intervalIntegrable_truncatedIntegrand {γ 
     exact ⟨hpos, hd, h1, h2⟩
   exact hev.exists
 
-/-- **Pointwise domination of the truncated difference.** When distinct points of `S₁` and `S₂` are
-more than `2 * ε₀` apart and `ε < ε₀`, the truncated-integrand difference at `ε` is bounded
-pointwise by the sum of the `ε₀`-truncation norms: a point excised at `ε` by one set but not the
-other is, by the `2·ε₀`-separation, more than `ε₀` from that other set — so the other set's
-`ε₀`-truncation retains the full integrand value there, and that value dominates the difference. -/
+/-- *Pointwise domination of the truncated difference.* When distinct points of {lean}`S₁` and
+{lean}`S₂` are more than $`2 \cdot \varepsilon_0` apart and $`\varepsilon < \varepsilon_0`, the
+truncated-integrand difference at {lean}`ε` is bounded pointwise by the sum of the
+{lean}`ε₀`-truncation norms: a point excised at {lean}`ε` by one set but not the other is, by the
+$`2\cdot\varepsilon_0`-separation, more than {lean}`ε₀` from that other set — so the other set's
+{lean}`ε₀`-truncation retains the full integrand value there, and that value dominates the
+difference. -/
 private theorem norm_truncatedIntegrand_sub_le {γ : ℝ → ℂ} {f : ℂ → ℂ} {S₁ S₂ : Finset ℂ}
     {ε ε₀ : ℝ} (t : ℝ) (hεlt : ε < ε₀) (hP1 : ∀ s₁ ∈ S₁, ∀ s₂ ∈ S₂, s₁ ≠ s₂ → 2 * ε₀ < ‖s₁ - s₂‖) :
     ‖truncatedIntegrand γ f S₁ ε t - truncatedIntegrand γ f S₂ ε t‖ ≤
@@ -455,10 +503,11 @@ private theorem norm_truncatedIntegrand_sub_le {γ : ℝ → ℂ} {f : ℂ → �
   · rw [ite_eq_right h1, ite_eq_right h2, sub_self, norm_zero]
     positivity
 
-/-- **Pointwise a.e. vanishing of the truncated difference.** For almost every `t`, the
-truncated-integrand difference tends to `0` as `ε → 0⁺`: off the null set where `γ` meets `S₁ ∪ S₂`
-with nonzero derivative, either the excess `f (γ t) · γ' t` already vanishes, or `γ t` avoids both
-excision sets and both truncations eventually keep it. -/
+/-- *Pointwise a.e. vanishing of the truncated difference.* For almost every $`t`, the
+truncated-integrand difference tends to $`0` as $`\varepsilon \to 0^+`: off the null set where
+{lean}`γ` meets $`S_1 \cup S_2` with nonzero derivative, either the excess
+$`f(\gamma(t)) \cdot \gamma'(t)` already vanishes, or $`\gamma t` avoids both excision sets and both
+truncations eventually keep it. -/
 private theorem tendsto_truncatedIntegrand_sub_ae {γ : ℝ → ℂ} {a b : ℝ} {f : ℂ → ℂ}
     (S₁ S₂ : Finset ℂ) :
     ∀ᵐ t ∂MeasureTheory.volume, t ∈ Set.uIoc a b →
@@ -488,13 +537,14 @@ private theorem tendsto_truncatedIntegrand_sub_ae {γ : ℝ → ℂ} {a b : ℝ}
       eventually_not_exists_norm_sub_le hc2] with ε h1 h2
     simp only [truncatedIntegrand, ite_eq_right h1, ite_eq_right h2, sub_self]
 
-/-- **Enlargement inertness of the excision set (difference form).** For finite excision sets `S₁`
-and `S₂` whose truncated integrands are eventually integrable, the difference of the two truncated
-contour integrals tends to `0` as `ε → 0⁺`. On the overlap the truncations agree; the mass on the
-symmetric difference sits within `ε` of finitely many points and, being dominated by a fixed-`ε₀`
-truncation (using that the excision sets are finite and disjoint from each other's excess points),
-is killed in the limit by dominated convergence, the excess `f (γ ·) · γ'` vanishing a.e. on each
-singleton fibre of `γ`. -/
+/-- *Enlargement inertness of the excision set (difference form).* For finite excision sets
+{lean}`S₁` and {lean}`S₂` whose truncated integrands are eventually integrable, the difference of
+the two truncated contour integrals tends to $`0` as $`\varepsilon \to 0^+`. On the overlap the
+truncations agree; the mass on the symmetric difference sits within $`\varepsilon` of finitely many
+points and, being dominated by a fixed-$`\varepsilon_0` truncation (using that the excision sets are
+finite and disjoint from each other's excess points), is killed in the limit by dominated
+convergence, the excess $`f (\gamma \cdot) \cdot \gamma'` vanishing a.e. on each singleton fibre of
+{lean}`γ`. -/
 private theorem tendsto_integral_truncatedIntegrand_sub {γ : ℝ → ℂ} {a b : ℝ} {f : ℂ → ℂ}
     (S₁ S₂ : Finset ℂ) (hint₁ : ∀ᶠ ε in 𝓝[>] (0 : ℝ),
       IntervalIntegrable (truncatedIntegrand γ f S₁ ε) MeasureTheory.volume a b)
@@ -543,10 +593,10 @@ private theorem tendsto_integral_truncatedIntegrand_sub {γ : ℝ → ℂ} {a b 
     exact intervalIntegral.integral_sub h1 h2
   exact hDCT'.congr' hCsplit
 
-/-- **Uniqueness of the set-level principal value.** Any two values of the Cauchy principal value on
-a set coincide. Unlike the single-point case, the two witnesses may use *different* finite excision
-sets; enlargement inertness (`tendsto_integral_truncatedIntegrand_sub`) shows the difference of
-their truncated integrals vanishes in the limit, so the two limits agree. -/
+/-- *Uniqueness of the set-level principal value.* Any two values of the Cauchy principal value on a
+set coincide. Unlike the single-point case, the two witnesses may use _different_ finite excision
+sets; enlargement inertness ({name}`tendsto_integral_truncatedIntegrand_sub`) shows the difference
+of their truncated integrals vanishes in the limit, so the two limits agree. -/
 theorem HasCauchyPV.unique {γ : ℝ → ℂ} {a b : ℝ} {f : ℂ → ℂ} {v₁ v₂ : ℂ}
     (h₁ : HasCauchyPV γ a b f v₁) (h₂ : HasCauchyPV γ a b f v₂) : v₁ = v₂ := by
   obtain ⟨S₁, hint₁, htend₁⟩ := h₁
@@ -563,22 +613,23 @@ theorem HasCauchyPV.unique {γ : ℝ → ℂ} {a b : ℝ} {f : ℂ → ℂ} {v�
   have hsub := htend₁'.sub htend₂'
   exact sub_eq_zero.mp (tendsto_nhds_unique hsub hdiff)
 
-/-- The **value** of the set-level Cauchy principal value: the common limit when it exists, and the
-junk value `0` otherwise. Read it off a `HasCauchyPV` witness via `HasCauchyPV.cauchyPV_eq`. -/
+/-- The *value* of the set-level Cauchy principal value: the common limit when it exists, and the
+junk value $`0` otherwise. Read it off a {name}`HasCauchyPV` witness via
+{forward}`HasCauchyPV.cauchyPV_eq`. -/
 noncomputable def cauchyPV (γ : ℝ → ℂ) (a b : ℝ) (f : ℂ → ℂ) : ℂ :=
   open Classical in
   if h : ∃ v, HasCauchyPV γ a b f v then h.choose else 0
 
-/-- If `HasCauchyPV γ a b f v`, then `cauchyPV γ a b f = v`: the value function reads off the
-principal value whenever it exists, by uniqueness. -/
+/-- If {lean}`HasCauchyPV γ a b f v`, then {lean}`cauchyPV γ a b f = v`: the value function reads
+off the principal value whenever it exists, by uniqueness. -/
 theorem HasCauchyPV.cauchyPV_eq {γ : ℝ → ℂ} {a b : ℝ} {f : ℂ → ℂ} {v : ℂ}
     (h : HasCauchyPV γ a b f v) : cauchyPV γ a b f = v := by
   have hex : ∃ v, HasCauchyPV γ a b f v := ⟨v, h⟩
   rw [cauchyPV, dite_eq_left hex]
   exact hex.choose_spec.unique h
 
-/-- Value form of `HasCauchyPV.congr_curve`: curves agreeing on the open parameter interval have
-the same principal value, whether or not it exists (both sides are `0` when it does not). -/
+/-- Value form of {name}`HasCauchyPV.congr_curve`: curves agreeing on the open parameter interval
+have the same principal value, whether or not it exists (both sides are $`0` when it does not). -/
 theorem cauchyPV_congr_curve {γ₁ γ₂ : ℝ → ℂ} {a b : ℝ} {f : ℂ → ℂ}
     (h_eq : Set.EqOn γ₁ γ₂ (Set.uIoo a b)) : cauchyPV γ₁ a b f = cauchyPV γ₂ a b f := by
   by_cases h : ∃ v, HasCauchyPV γ₁ a b f v
@@ -588,48 +639,50 @@ theorem cauchyPV_congr_curve {γ₁ γ₂ : ℝ → ℂ} {a b : ℝ} {f : ℂ �
       h ⟨v, hv.congr_curve h_eq.symm⟩
     rw [cauchyPV, dite_eq_right h, cauchyPV, dite_eq_right h2]
 
-/-- The value form of `HasCauchyPV.zero`: the principal value of the zero integrand is `0`. -/
+/-- The value form of {name}`HasCauchyPV.zero`: the principal value of the zero integrand is $`0`.
+-/
 @[simp]
 theorem cauchyPV_zero {γ : ℝ → ℂ} {a b : ℝ} :
     cauchyPV γ a b (fun _ => 0) = 0 :=
   HasCauchyPV.zero.cauchyPV_eq
 
-/-- The set-level Cauchy principal value over a zero-length interval is `0`. -/
+/-- The set-level Cauchy principal value over a zero-length interval is $`0`. -/
 theorem HasCauchyPV.refl (γ : ℝ → ℂ) (a : ℝ) (f : ℂ → ℂ) :
     HasCauchyPV γ a a f 0 := by
   simpa only [intervalIntegral.integral_same] using
     HasCauchyPV.of_integrable (γ := γ) (a := a) (b := a) (f := f) IntervalIntegrable.refl
 
-/-- If the two endpoints are equal, the set-level Cauchy principal value is `0`. -/
+/-- If the two endpoints are equal, the set-level Cauchy principal value is $`0`. -/
 theorem HasCauchyPV.of_eq (γ : ℝ → ℂ) {a b : ℝ} (hab : a = b) (f : ℂ → ℂ) :
     HasCauchyPV γ a b f 0 := by
   subst b
   exact HasCauchyPV.refl γ a f
 
-/-- Existence form of `HasCauchyPV.refl`: a zero-length interval always has a set-level Cauchy
+/-- Existence form of {name}`HasCauchyPV.refl`: a zero-length interval always has a set-level Cauchy
 principal value. -/
 theorem CauchyPVExists.refl (γ : ℝ → ℂ) (a : ℝ) (f : ℂ → ℂ) :
     CauchyPVExists γ a a f :=
   CauchyPVExists.intro (HasCauchyPV.refl γ a f)
 
-/-- Existence form of `HasCauchyPV.of_eq`. -/
+/-- Existence form of {name}`HasCauchyPV.of_eq`. -/
 theorem CauchyPVExists.of_eq (γ : ℝ → ℂ) {a b : ℝ} (hab : a = b) (f : ℂ → ℂ) :
     CauchyPVExists γ a b f :=
   CauchyPVExists.intro (HasCauchyPV.of_eq γ hab f)
 
-/-- Value form of `HasCauchyPV.refl`: the set-level Cauchy principal value on `[a, a]` is `0`. -/
+/-- Value form of {name}`HasCauchyPV.refl`: the set-level Cauchy principal value on $`[a, a]` is
+$`0`. -/
 @[simp]
 theorem cauchyPV_same (γ : ℝ → ℂ) (a : ℝ) (f : ℂ → ℂ) :
     cauchyPV γ a a f = 0 :=
   (HasCauchyPV.refl γ a f).cauchyPV_eq
 
-/-- Value form of `HasCauchyPV.of_eq`. -/
+/-- Value form of {name}`HasCauchyPV.of_eq`. -/
 theorem cauchyPV_eq_zero_of_eq (γ : ℝ → ℂ) {a b : ℝ} (hab : a = b) (f : ℂ → ℂ) :
     cauchyPV γ a b f = 0 :=
   (HasCauchyPV.of_eq γ hab f).cauchyPV_eq
 
-/-- If the set-level principal value exists, it holds at the canonical value `cauchyPV`. This
-recovers a `HasCauchyPV` statement from mere existence. -/
+/-- If the set-level principal value exists, it holds at the canonical value {name}`cauchyPV`. This
+recovers a {name}`HasCauchyPV` statement from mere existence. -/
 theorem CauchyPVExists.hasCauchyPV_cauchyPV {γ : ℝ → ℂ} {a b : ℝ} {f : ℂ → ℂ}
     (h : CauchyPVExists γ a b f) : HasCauchyPV γ a b f (cauchyPV γ a b f) := by
   obtain ⟨v, hv⟩ := h
@@ -654,9 +707,9 @@ theorem CauchyPVExists.symm {γ : ℝ → ℂ} {a b : ℝ} {f : ℂ → ℂ} (h 
   let ⟨_, hv⟩ := cauchyPVExists_iff.mp h
   cauchyPVExists_iff.mpr ⟨_, hv.symm⟩
 
-/-- Value form of `HasCauchyPV.symm`: the value on `[b, a]` is the negative of the value on
-`[a, b]`. When the principal value does not exist (on either orientation, by
-`CauchyPVExists.symm`), both values are the junk value `0`. -/
+/-- Value form of {name}`HasCauchyPV.symm`: the value on $`[b, a]` is the negative of the value on
+$`[a, b]`. When the principal value does not exist (on either orientation, by
+{name}`CauchyPVExists.symm`), both values are the junk value $`0`. -/
 theorem cauchyPV_symm {γ : ℝ → ℂ} {a b : ℝ} {f : ℂ → ℂ} :
     cauchyPV γ b a f = -cauchyPV γ a b f := by
   by_cases h : CauchyPVExists γ a b f
@@ -665,8 +718,9 @@ theorem cauchyPV_symm {γ : ℝ → ℂ} {a b : ℝ} {f : ℂ → ℂ} :
     simp only [cauchyPV, CauchyPVExists, not_exists] at h h' ⊢
     simp [h, h']
 
-/-- Adjoining the excision points `S'` multiplies the truncated integrand by the indicator of the
-set of parameters at which the curve stays further than `ε` from every point of `S'`. -/
+/-- Adjoining the excision points {lean}`S'` multiplies the truncated integrand by the indicator of
+the set of parameters at which the curve stays further than {lean}`ε` from every point of
+{lean}`S'`. -/
 private theorem truncatedIntegrand_union_eq_indicator {γ : ℝ → ℂ} {f : ℂ → ℂ} (S S' : Finset ℂ)
     (ε : ℝ) :
     truncatedIntegrand γ f (S ∪ S') ε
@@ -678,8 +732,9 @@ private theorem truncatedIntegrand_union_eq_indicator {γ : ℝ → ℂ} {f : �
     simp [h1, h2]
 
 /-- Enlarging the excision set preserves interval-integrability of the truncated integrand:
-integrability transfers from `S` to `S ∪ S'`. No regularity of the curve is needed: the truncated
-integrand vanishes where `γ` is not differentiable, and `γ` is continuous where it is. -/
+integrability transfers from {lean}`S` to $`S \cup S'`. No regularity of the curve is needed: the
+truncated integrand vanishes where {lean}`γ` is not differentiable, and {lean}`γ` is continuous
+where it is. -/
 private theorem truncatedIntegrand_union_integrable {γ : ℝ → ℂ} {a b : ℝ} {f : ℂ → ℂ}
     {S : Finset ℂ} {ε : ℝ} (S' : Finset ℂ)
     (h : IntervalIntegrable (truncatedIntegrand γ f S ε) MeasureTheory.volume a b) :
@@ -692,10 +747,11 @@ private theorem truncatedIntegrand_union_integrable {γ : ℝ → ℂ} {a b : �
     S' ε)
     (Filter.Eventually.of_forall fun t => norm_indicator_le_norm_self _ _)
 
-/-- **Additivity.** The set-level principal value is additive: if `f₁` and `f₂` each have a
-principal value along `γ`, so does `f₁ + f₂`, with the sum as value. The summands may excise
-different finite sets, reconciled on the union `S₁ ∪ S₂`, unlike `const_mul`, which reuses a
-single excision set. -/
+/-- *Additivity.* The set-level principal value is additive: if {lean}`f₁` and {lean}`f₂` each have
+a principal value along {lean}`γ`, so does $`f_1 + f_2`, with the sum as value. The summands may
+excise different finite sets, reconciled on the union $`S_1 \cup S_2`, unlike
+{forward_lean (ns := TauCeti.Contour.CauchyPVExistsAt)}`const_mul`, which reuses a single excision
+set. -/
 theorem HasCauchyPV.add {γ : ℝ → ℂ} {a b : ℝ} {f₁ f₂ : ℂ → ℂ} {v₁ v₂ : ℂ}
     (h₁ : HasCauchyPV γ a b f₁ v₁) (h₂ : HasCauchyPV γ a b f₂ v₂) :
     HasCauchyPV γ a b (fun z => f₁ z + f₂ z) (v₁ + v₂) := by
@@ -733,9 +789,10 @@ theorem HasCauchyPV.add {γ : ℝ → ℂ} {a b : ℝ} {f₁ f₂ : ℂ → ℂ}
     exact intervalIntegral.integral_congr fun t _ => by
       simp only [truncatedIntegrand]; split_ifs <;> ring
 
-/-- **Finite additivity.** A finite sum of set-level principal values is the principal value of the
-summed integrand — the additive companion to `HasCauchyPV.const_mul`, built from `zero` and
-`add`. -/
+/-- *Finite additivity.* A finite sum of set-level principal values is the principal value of the
+summed integrand — the additive companion to {name}`HasCauchyPV.const_mul`, built from
+{forward_lean (ns := TauCeti.Contour.CauchyPVExistsAt)}`zero` and
+{forward_lean (ns := TauCeti.Contour.CauchyPVExistsAt)}`add`. -/
 theorem HasCauchyPV.sum {ι : Type*} {γ : ℝ → ℂ} {a b : ℝ} {f : ι → ℂ → ℂ} {v : ι → ℂ}
     {s : Finset ι}
     (h : ∀ i ∈ s, HasCauchyPV γ a b (f i) (v i)) :
@@ -748,10 +805,10 @@ theorem HasCauchyPV.sum {ι : Type*} {γ : ℝ → ℂ} {a b : ℝ} {f : ι → 
     exact (h j (Finset.mem_insert_self j s)).add
       (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
 
-/-- **Congruence along the curve off excised points**: if `f` and `g` agree along `γ` at every
-parameter where `γ` avoids the finite set `P`, a principal value of `f` is one of `g` — the
-witnessing excision enlarges to include `P`, and off the enlarged excision the curve avoids
-`P`. -/
+/-- *Congruence along the curve off excised points*: if {lean}`f` and {lean}`g` agree along
+{lean}`γ` at every parameter where {lean}`γ` avoids the finite set {lean}`P`, a principal value of
+{lean}`f` is one of {lean}`g` — the witnessing excision enlarges to include {lean}`P`, and off the
+enlarged excision the curve avoids {lean}`P`. -/
 theorem HasCauchyPV.congr_along_curve_off {γ : ℝ → ℂ} {a b : ℝ} {f g : ℂ → ℂ} {v : ℂ}
     (P : Finset ℂ) (h : HasCauchyPV γ a b f v)
     (h_eq : ∀ t ∈ Set.uIoo a b, γ t ∉ (P : Set ℂ) → f (γ t) = g (γ t)) :
@@ -782,7 +839,7 @@ theorem HasCauchyPV.congr_along_curve_off {γ : ℝ → ℂ} {a b : ℝ} {f g : 
     filter_upwards [self_mem_nhdsWithin] with ε hε_pos
     exact intervalIntegral.integral_congr_uIoo fun t ht => h_body ε hε_pos t ht
 
-/-- Existence form of `HasCauchyPV.add`. -/
+/-- Existence form of {name}`HasCauchyPV.add`. -/
 theorem CauchyPVExists.add {γ : ℝ → ℂ} {a b : ℝ} {f g : ℂ → ℂ}
     (hf : CauchyPVExists γ a b f) (hg : CauchyPVExists γ a b g) :
     CauchyPVExists γ a b (fun z => f z + g z) :=
@@ -790,7 +847,7 @@ theorem CauchyPVExists.add {γ : ℝ → ℂ} {a b : ℝ} {f g : ℂ → ℂ}
   let ⟨_, hvg⟩ := cauchyPVExists_iff.mp hg
   ⟨_, hvf.add hvg⟩
 
-/-- Existence form of `HasCauchyPV.sum`. -/
+/-- Existence form of {name}`HasCauchyPV.sum`. -/
 theorem CauchyPVExists.sum {ι : Type*} {γ : ℝ → ℂ} {a b : ℝ} {f : ι → ℂ → ℂ} {s : Finset ι}
     (h : ∀ i ∈ s, CauchyPVExists γ a b (f i)) :
     CauchyPVExists γ a b (fun z => ∑ i ∈ s, f i z) := by

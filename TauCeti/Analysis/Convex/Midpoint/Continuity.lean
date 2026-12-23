@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Convex.Midpoint.Basic
 import Mathlib.Algebra.Order.Archimedean.Basic
 import Mathlib.Topology.Algebra.Group.ZPow
 
+set_option doc.verso true
+
 /-!
 # Locally bounded midpoint-convex functions
 
@@ -23,9 +25,9 @@ finite-dimensionality, completeness, or norm on the domain is needed.
 
 ## References
 
-* Hytönen, van Neerven, Veraar and Weis, *Analysis in Banach Spaces I*, §4.5,
+* Hytönen, van Neerven, Veraar and Weis, _Analysis in Banach Spaces I_, §4.5,
   pp. 329–332.
-* F. Bernstein and G. Doetsch, *Zur Theorie der konvexen Funktionen*, Math. Ann.
+* F. Bernstein and G. Doetsch, _Zur Theorie der konvexen Funktionen_, Math. Ann.
   76 (1915), 514–526.
 -/
 

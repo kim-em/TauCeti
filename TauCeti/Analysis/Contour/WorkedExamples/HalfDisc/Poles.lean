@@ -13,44 +13,51 @@ import TauCeti.Analysis.Contour.Crossing.Finiteness
 import TauCeti.Analysis.Contour.HungerbuhlerWasem
 import TauCeti.Analysis.Contour.NullHomologous
 import TauCeti.Analysis.Contour.WorkedExamples.HalfDisc.Winding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The half-disc residue theorem
 
 The Hungerbühler–Wasem generalized residue theorem, run on the boundary of the upper half-disc of
-radius `R` about the origin -- the contour of `WorkedExamples/HalfDisc/Basic.lean`, which passes
-*through* the origin instead of detouring around it. With the winding numbers of
-`WorkedExamples/HalfDisc/Winding.lean` -- `1` in the open upper half-disc, `½` at the origin, `0`
-outside -- the principal value of `∮ f` along that contour is
+radius $`R` about the origin -- the contour of
+{module}`TauCeti.Analysis.Contour.WorkedExamples.HalfDisc.Basic`, which passes _through_ the origin
+instead of detouring around it. With the winding numbers of
+{module}`TauCeti.Analysis.Contour.WorkedExamples.HalfDisc.Winding` -- $`1` in the open upper
+half-disc, $`\tfrac{1}{2}` at the origin, $`0` outside -- the principal value of $`\oint f` along
+that contour is
 
-`2π i · Σ_{s ∈ S} Res_s f + π i · Res₀ f`
+$`2\pi i \cdot \Sigma_{s \in S} \operatorname{Res}_s f + \pi i \cdot \operatorname{Res}_0 f`
 
-for `f` holomorphic off `insert 0 S`, with at worst a simple pole at the origin, and `S` inside the
-half-disc: each enclosed possible singularity, of any kind, contributes its full residue, while the
-possible singularity *on* the contour contributes only half of its own. In the nonremovable
-simple-pole case at the origin, the classical residue theorem cannot reach the second term at all,
-because the pole lies on the path of integration and only a principal-value integral exists.
+for $`f` holomorphic off {forward_lean (ns := TauCeti.Contour)}`insert (0 : ℂ) (S : Finset ℂ)`, with
+at worst a simple pole at the origin, and $`S` inside the half-disc: each enclosed possible
+singularity, of any kind, contributes its full residue, while the possible singularity _on_ the
+contour contributes only half of its own. In the nonremovable simple-pole case at the origin, the
+classical residue theorem cannot reach the second term at all, because the pole lies on the path of
+integration and only a principal-value integral exists.
 
-The `S = ∅` case, where the origin is the only prescribed point, is
-`WorkedExamples/HalfDisc/HalfResidue.lean`; when `f` is regular at the origin, the result reduces to
-the classical residue theorem for this contour.
+The $`S = \emptyset` case, where the origin is the only prescribed point, is
+{module -checked}`TauCeti.Analysis.Contour.WorkedExamples.HalfDisc.HalfResidue`; when $`f` is
+regular at the origin, the result reduces to the classical residue theorem for this contour.
 
 The possible singularity on the real axis is pinned at the origin, as throughout the half-disc
-development: the contour `halfDiscBoundary` is centred there, and a possible real singularity
-elsewhere is reached by centring the contour on it instead. That singularity, the only one on the
-contour, is required to be at worst a simple pole, which is what makes the Hungerbühler–Wasem
-conditions (A′) and (B) automatic; the enclosed ones may be isolated singularities of any kind.
+development: the contour {forward_lean (ns := TauCeti.Contour)}`halfDiscBoundary` is centred there,
+and a possible real singularity elsewhere is reached by centring the contour on it instead. That
+singularity, the only one on the contour, is required to be at worst a simple pole, which is what
+makes the Hungerbühler–Wasem conditions (A′) and (B) automatic; the enclosed ones may be isolated
+singularities of any kind.
 
 ## Main results
 
-* `TauCeti.Contour.hasCauchyPV_halfDiscBoundary_of_simple_pole_at_zero` — the principal value along
-  the half-disc boundary, with possible enclosed singularities and a possible singularity at the
-  origin on the contour.
-* `TauCeti.Contour.hasCauchyPV_halfDiscBoundary_diameter_of_simple_pole_at_zero` — the same with
-  the arc contribution subtracted off, leaving the principal value along the diameter and an
-  explicit `circleMap` integral for the arc, the form Jordan's lemma bounds.
-* `TauCeti.Contour.hasCauchyPV_realSegment_of_simple_pole_at_zero` — the same restated along the
-  straight line `t ↦ t`, the form a real-axis improper integral consumes.
+* {forward}`TauCeti.Contour.hasCauchyPV_halfDiscBoundary_of_simple_pole_at_zero` — the principal
+  value along the half-disc boundary, with possible enclosed singularities and a possible
+  singularity at the origin on the contour.
+* {forward}`TauCeti.Contour.hasCauchyPV_halfDiscBoundary_diameter_of_simple_pole_at_zero` — the same
+  with the arc contribution subtracted off, leaving the principal value along the diameter and an
+  explicit {name}`circleMap` integral for the arc, the form Jordan's lemma bounds.
+* {forward}`TauCeti.Contour.hasCauchyPV_realSegment_of_simple_pole_at_zero` — the same restated
+  along the straight line $`t \mapsto t`, the form a real-axis improper integral consumes.
 
 ## References
 
@@ -75,17 +82,18 @@ axis. -/
 private theorem zero_notMem_of_im_pos (hS : ∀ s ∈ S, 0 < s.im ∧ ‖s‖ < R) : (0 : ℂ) ∉ S :=
   fun h => absurd (hS 0 h).1 (by simp)
 
-/-- **The half-disc residue theorem with enclosed possible singularities.** Let `f` be holomorphic
-off the finite set `insert 0 S`, with at worst a simple pole at the origin, and let every point of
-`S` lie in the open upper half-disc of radius `R`, where `f` may have isolated singularities of any
-kind. Then the Cauchy principal value of `∮ f` along the half-disc boundary is
+/-- *The half-disc residue theorem with enclosed possible singularities.* Let {lean}`f` be
+holomorphic off the finite set {lean}`insert 0 S`, with at worst a simple pole at the origin, and
+let every point of {lean}`S` lie in the open upper half-disc of radius {lean}`R`, where {lean}`f`
+may have isolated singularities of any kind. Then the Cauchy principal value of $`\oint f` along the
+half-disc boundary is
 
-`2π i · Σ_{s ∈ S} Res_s f + π i · Res₀ f`:
+$`2\pi i \cdot \Sigma_{s \in S} \operatorname{Res}_s f + \pi i \cdot \operatorname{Res}_0 f`:
 
 each enclosed possible singularity contributes its full residue, because the generalized winding
-number there is `1`, while the possible singularity *on* the contour contributes only half of its
+number there is $`1`, while the possible singularity _on_ the contour contributes only half of its
 own. In the genuine simple-pole case, this is the half-residue contribution from the winding number
-`½` at a smooth crossing. -/
+$`\tfrac{1}{2}` at a smooth crossing. -/
 theorem hasCauchyPV_halfDiscBoundary_of_simple_pole_at_zero {f : ℂ → ℂ} (hR : 0 < R)
     (hS : ∀ s ∈ S, 0 < s.im ∧ ‖s‖ < R)
     (hf : DifferentiableOn ℂ f (univ \ (insert (0 : ℂ) S : Finset ℂ)))
@@ -120,9 +128,9 @@ theorem hasCauchyPV_halfDiscBoundary_of_simple_pole_at_zero {f : ℂ → ℂ} (h
   rw [hvalue]
   exact key
 
-/-- **Splitting off the arc.** Subtracting the arc contribution from the principal value along the
+/-- *Splitting off the arc.* Subtracting the arc contribution from the principal value along the
 whole half-disc boundary leaves the principal value along the diameter alone, with the arc
-expressed as a `circleMap` integral — the form Jordan's lemma bounds when the radius grows. -/
+expressed as a {name}`circleMap` integral — the form Jordan's lemma bounds when the radius grows. -/
 theorem hasCauchyPV_halfDiscBoundary_diameter_of_simple_pole_at_zero {f : ℂ → ℂ} (hR : 0 < R)
     (hS : ∀ s ∈ S, 0 < s.im ∧ ‖s‖ < R)
     (hf : DifferentiableOn ℂ f (univ \ (insert (0 : ℂ) S : Finset ℂ)))
@@ -164,11 +172,12 @@ theorem hasCauchyPV_halfDiscBoundary_diameter_of_simple_pole_at_zero {f : ℂ �
     .of_integrable T h_arc
   simpa [integral_halfDiscBoundary_arc] using (hT.sub_right harc).hasCauchyPV
 
-/-- **The identity along the real segment.** The diameter of the half-disc traces the straight line
-`t ↦ t`, so the principal value can be stated along that curve directly — the form a real-axis
-improper integral consumes, with no reference to the auxiliary contour. Letting `R → ∞` with an
-arc bound (Jordan's lemma, say) turns this into an improper-integral evaluation that the classical
-residue theorem cannot reach when the origin is a genuine pole on the line of integration. -/
+/-- *The identity along the real segment.* The diameter of the half-disc traces the straight line
+$`t \mapsto t`, so the principal value can be stated along that curve directly — the form a
+real-axis improper integral consumes, with no reference to the auxiliary contour. Letting
+$`R \to \infty` with an arc bound (Jordan's lemma, say) turns this into an improper-integral
+evaluation that the classical residue theorem cannot reach when the origin is a genuine pole on the
+line of integration. -/
 theorem hasCauchyPV_realSegment_of_simple_pole_at_zero {f : ℂ → ℂ} (hR : 0 < R)
     (hS : ∀ s ∈ S, 0 < s.im ∧ ‖s‖ < R)
     (hf : DifferentiableOn ℂ f (univ \ (insert (0 : ℂ) S : Finset ℂ)))

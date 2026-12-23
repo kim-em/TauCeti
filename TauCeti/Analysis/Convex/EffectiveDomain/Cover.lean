@@ -7,12 +7,15 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 import TauCeti.Analysis.InnerProductSpace.Orthonormal.Sum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Half-space covers from the effective domain
 
-* `TauCeti.exists_closedBall_compl_subset_iUnion_inner` uses directions in the effective domain
-  near zero to cover the exterior of a ball by finitely many half-spaces.
+* {forward}`TauCeti.exists_closedBall_compl_subset_iUnion_inner` uses directions in the effective
+  domain near zero to cover the exterior of a ball by finitely many half-spaces.
 -/
 
 public section
@@ -22,8 +25,10 @@ namespace TauCeti
 open Set
 open scoped RealInnerProductSpace
 
-/-- If `Λ t < ⊤` for all `t` near zero, then for every `L` the exterior of
-some closed ball is covered by finitely many half-spaces `⟪wⱼ, x⟫ ≥ rⱼ + L` with `Λ wⱼ ≤ rⱼ`. -/
+/-- If $`\Lambda t < \top` for all $`t` near zero, then for every {lean}`L` the exterior of some
+closed ball is covered by finitely many half-spaces $`\langle w_j, x\rangle \ge r_j + L` with
+$`\Lambda w_j \le r_j`.
+-/
 theorem exists_closedBall_compl_subset_iUnion_inner {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] {Λ : E → EReal}
     (h0 : (0 : E) ∈ interior {t | Λ t < ⊤}) (L : ℝ) :

@@ -10,44 +10,50 @@ public import TauCeti.Analysis.Contour.RegularityConditions
 import TauCeti.Analysis.Contour.Argument.Lift
 import TauCeti.Analysis.Contour.Chord.QuotientAsymptotics
 import TauCeti.Analysis.SpecialFunctions.Complex.CircleMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The capping angle at a crossing
 
 Hungerbühler–Wasem Proposition 2.2 replaces a small window around a crossing of a curve through
-`s` by a circular cap.  The local loop is the original crossing window followed by the reverse of
-that cap.  Its winding number is the crossing angle divided by `2π`.
+$`s` by a circular cap.  The local loop is the original crossing window followed by the reverse of
+that cap.  Its winding number is the crossing angle divided by $`2\pi`.
 
-This file identifies the angle through which the cap must run.  If `L_L`, `L_R` are the incoming
-and outgoing tangent limits and `w_L`, `w_R` are the two endpoint chords, put
+This file identifies the angle through which the cap must run.  If $`L_L`, $`L_R` are the incoming
+and outgoing tangent limits and $`w_L`, $`w_R` are the two endpoint chords, put
 
-`δ = arg (-L_L / w_L) + arg (w_R / L_R) - crossingAngle γ t₀`.
+$`\delta = \arg(-L_L / w_L) + \arg(w_R / L_R) - \operatorname{crossingAngle}(\gamma, t_0)`.
 
-The angle identity behind the per-window principal-value calculation says that `δ` is the angle
-from `w_L` to `w_R`, modulo `2π`.  Thus, when the endpoint chords have equal norm, the circular arc
-starting at `w_L` and sweeping through `δ` ends at `w_R`.  Moreover `δ` tends to
-`-crossingAngle γ t₀` as the endpoints tend to the crossing from their respective sides.  This is
-the branch control needed to ensure that a sufficiently local cap is the reverse of the model
-sector arc, rather than that arc with an unnoticed extra turn.
+The angle identity behind the per-window principal-value calculation says that $`\delta` is the
+angle from $`w_L` to $`w_R`, modulo $`2\pi`. Thus, when the endpoint chords have equal norm, the
+circular arc starting at $`w_L` and sweeping through $`\delta` ends at $`w_R`. Moreover $`\delta`
+tends to {forward_lean (ns := TauCeti.Contour)}`-crossingAngle γ t₀` as the endpoints tend to the
+crossing from their respective sides. This is the branch control needed to ensure that a
+sufficiently local cap is the reverse of the model sector arc, rather than that arc with an
+unnoticed extra turn.
 
-The final theorem records the exact local accounting.  Its chord identities, equal-radius
-condition, and tangent-limit hypotheses prove that the cap has the same endpoints as the crossing
-window.  Whenever the principal value on that window has the standard boundary-argument value
-supplied by the per-window calculation, subtracting the winding number of the cap leaves exactly
-`crossingAngle γ t₀ / 2π`.  This is the geometric bridge from that analytic calculation to the
-excision identity in `TauCeti.Analysis.Contour.Crossing.Excision`.
+The final theorem records the exact local accounting. Its chord identities, equal-radius condition,
+and tangent-limit hypotheses prove that the cap has the same endpoints as the crossing window.
+Whenever the principal value on that window has the standard boundary-argument value supplied by the
+per-window calculation, subtracting the winding number of the cap leaves exactly
+$`\operatorname{crossingAngle}(\gamma, t_0) / 2\pi`. This is the geometric bridge from that analytic
+calculation to the excision identity in {module}`TauCeti.Analysis.Contour.Crossing.Excision`.
 
 ## Main definitions and results
 
-* `TauCeti.Contour.crossingCapSweep` — the signed angular sweep of the cap from the incoming chord
-  to the outgoing chord.
-* `TauCeti.Contour.coe_crossingCapSweep_eq_arg_div` — this sweep is the endpoint-chord angle modulo
-  `2π`.
-* `TauCeti.Contour.circleMap_crossingCapSweep_endpoints` — at equal endpoint radii it gives a
-  circular cap with the required endpoints.
-* `TauCeti.Contour.tendsto_crossingCapSweep` — the sweep converges to the negative crossing angle.
-* `TauCeti.Contour.windingNumber_sub_circleCap_eq_crossingAngle_div_two_pi` — the local loop has
-  winding number `crossingAngle / 2π` once the standard per-window principal value is known.
+* {forward}`TauCeti.Contour.crossingCapSweep` — the signed angular sweep of the cap from the
+  incoming chord to the outgoing chord.
+* {forward}`TauCeti.Contour.coe_crossingCapSweep_eq_arg_div` — this sweep is the endpoint-chord
+  angle modulo $`2\pi`.
+* {forward}`TauCeti.Contour.circleMap_crossingCapSweep_endpoints` — at equal endpoint radii it gives
+  a circular cap with the required endpoints.
+* {forward}`TauCeti.Contour.tendsto_crossingCapSweep` — the sweep converges to the negative crossing
+  angle.
+* {forward}`TauCeti.Contour.windingNumber_sub_circleCap_eq_crossingAngle_div_two_pi` — the local
+  loop has winding number $`\operatorname{crossingAngle} / 2\pi` once the standard per-window
+  principal value is known.
 
 ## References
 
@@ -65,17 +71,19 @@ namespace TauCeti.Contour
 
 variable {γ : ℝ → ℂ} {s L_R L_L w_L w_R : ℂ} {t₀ l u : ℝ}
 
-/-- **The signed sweep of the circular cap at a crossing.**  The two argument terms are exactly
-the boundary arguments in the principal value over the crossing window.  Subtracting the crossing
-angle leaves the angle swept from the left endpoint chord `w_L` to the right endpoint chord `w_R`.
+/-- *The signed sweep of the circular cap at a crossing.* The two argument terms are exactly the
+boundary arguments in the principal value over the crossing window. Subtracting the crossing angle
+leaves the angle swept from the left endpoint chord {lean}`w_L` to the right endpoint chord
+{lean}`w_R`.
 
-For endpoints sufficiently close to the crossing this tends to `-crossingAngle γ t₀`, because the
-cap runs from the reversed incoming ray to the outgoing ray, opposite to the model-sector arc. -/
+For endpoints sufficiently close to the crossing this tends to {lean}`-crossingAngle γ t₀`, because
+the cap runs from the reversed incoming ray to the outgoing ray, opposite to the model-sector arc.
+-/
 def crossingCapSweep (γ : ℝ → ℂ) (t₀ : ℝ) (L_R L_L w_L w_R : ℂ) : ℝ :=
   ((-L_L) / w_L).arg + (w_R / L_R).arg - crossingAngle γ t₀
 
-/-- **The cap sweep joins the two endpoint directions.**  Modulo `2π`, `crossingCapSweep` is the
-argument of `w_R / w_L`.  This is the exact angle identity: no small-window assumption is needed
+/-- *The cap sweep joins the two endpoint directions.* Modulo $`2\pi`, {name}`crossingCapSweep` is
+the argument of $`w_R / w_L`. This is the exact angle identity: no small-window assumption is needed
 until one wants to select the representative with no extra full turn. -/
 theorem coe_crossingCapSweep_eq_arg_div (hL_L : L_L ≠ 0) (hL_R : L_R ≠ 0)
     (hw_L : w_L ≠ 0) (hw_R : w_R ≠ 0)
@@ -110,9 +118,9 @@ theorem exp_crossingCapSweep_mul_I (hL_L : L_L ≠ 0) (hL_R : L_R ≠ 0)
           simp
     _ = w_R / w_L := Complex.norm_mul_exp_arg_mul_I _
 
-/-- **The cap has the prescribed endpoints.**  If the endpoint chords have equal norm, the circle
-of that radius about `s`, starting at the principal argument of `w_L` and sweeping through
-`crossingCapSweep`, starts at `s + w_L` and ends at `s + w_R`. -/
+/-- *The cap has the prescribed endpoints.* If the endpoint chords have equal norm, the circle of
+that radius about {lean}`s`, starting at the principal argument of {lean}`w_L` and sweeping through
+{name}`crossingCapSweep`, starts at $`s + w_L` and ends at $`s + w_R`. -/
 theorem circleMap_crossingCapSweep_endpoints (hL_L : L_L ≠ 0) (hL_R : L_R ≠ 0)
     (hnorm : ‖w_L‖ = ‖w_R‖)
     (h_R : Tendsto (deriv γ) (𝓝[>] t₀) (𝓝 L_R))
@@ -138,10 +146,10 @@ theorem circleMap_crossingCapSweep_endpoints (hL_L : L_L ≠ 0) (hL_R : L_R ≠ 
             (w_R / w_L) := by ring
       _ = s + w_R := by rw [hwL_norm]; field_simp
 
-/-- **A local cap approaches the reverse model-sector arc.**  As its left and right endpoint
-parameters tend independently to `t₀`, `crossingCapSweep` tends to the negative crossing angle.
-Thus for a small window it chooses the local representative of the endpoint angle, not a cap with
-an additional full turn. -/
+/-- *A local cap approaches the reverse model-sector arc.* As its left and right endpoint parameters
+tend independently to {lean}`t₀`, {name}`crossingCapSweep` tends to the negative crossing angle.
+Thus for a small window it chooses the local representative of the endpoint angle, not a cap with an
+additional full turn. -/
 theorem tendsto_crossingCapSweep (h_at : γ t₀ = s)
     (h_deriv_L : HasDerivWithinAt γ L_L (Iio t₀) t₀)
     (h_deriv_R : HasDerivWithinAt γ L_R (Ioi t₀) t₀) :
@@ -157,14 +165,14 @@ theorem tendsto_crossingCapSweep (h_at : γ t₀ = s)
   simpa only [crossingCapSweep, Function.comp_apply, zero_add, zero_sub] using
     (hleft.add hright).sub tendsto_const_nhds
 
-/-- **The local crossing loop contributes exactly the crossing angle.**  Suppose `w_L` and `w_R`
-are the endpoint chords of `[l, u]`, have equal norm, and the one-sided tangent limits are nonzero.
-Then the circular cap with sweep `crossingCapSweep` joins `γ l` to `γ u`.  If the principal value
-on the window is the standard pure-imaginary boundary-argument value
-`i · (arg (-L_L / w_L) + arg (w_R / L_R))`, as supplied by the separate per-window calculation,
-the winding number of the crossing window minus that of the cap is exactly
-`crossingAngle γ t₀ / 2π`.  Thus the window followed by the reversed cap is the one-window local
-loop contribution in Hungerbühler–Wasem Proposition 2.2. -/
+/-- *The local crossing loop contributes exactly the crossing angle.* Suppose {lean}`w_L` and
+{lean}`w_R` are the endpoint chords of $`[l, u]`, have equal norm, and the one-sided tangent limits
+are nonzero. Then the circular cap with sweep {name}`crossingCapSweep` joins {lean}`γ l` to
+{lean}`γ u`. If the principal value on the window is the standard pure-imaginary boundary-argument
+value $`i \cdot (\arg (-L_L / w_L) + \arg (w_R / L_R))`, as supplied by the separate per-window
+calculation, the winding number of the crossing window minus that of the cap is exactly
+$`\operatorname{crossingAngle}(\gamma, t_0) / 2\pi`. Thus the window followed by the reversed cap is
+the one-window local loop contribution in Hungerbühler–Wasem Proposition 2.2. -/
 theorem windingNumber_sub_circleCap_eq_crossingAngle_div_two_pi
     (hL_L : L_L ≠ 0) (hL_R : L_R ≠ 0) (hw_L : w_L ≠ 0) (hlu : l ≠ u)
     (hw_l : w_L = γ l - s) (hw_u : w_R = γ u - s) (hnorm : ‖w_L‖ = ‖w_R‖)

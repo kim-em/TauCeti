@@ -8,45 +8,51 @@ module
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import TauCeti.LinearAlgebra.LinearIndependent.Basic
 import TauCeti.Analysis.Normed.Module.LinearIndependent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Carathéodory's theorem for cones, bounded coefficients and relative openness
 
-Let `g k`, for `k` in a finite type `κ`, be finitely many vectors. A nonnegative combination
-`w = ∑ k, c k • g k` can be rewritten with nonnegative coefficients `c'`, vanishing wherever `c`
-does, such that the vectors `g k` carrying nonzero coefficients are linearly independent
-(`TauCeti.exists_nonneg_sum_smul_eq_and_linearIndepOn`). This is Carathéodory's theorem for
-cones: if the vectors with nonzero coefficients satisfy a linear relation, subtracting a suitable
-multiple of it kills one more coefficient while keeping all of them nonnegative.
+Let $`g(k)`, for $`k` in a finite type $`\kappa`, be finitely many vectors. A nonnegative
+combination $`w = \sum_k c(k) \cdot g(k)` can be rewritten with nonnegative coefficients $`c'`,
+vanishing wherever $`c` does, such that the vectors $`g(k)` carrying nonzero coefficients are
+linearly independent ({forward}`TauCeti.exists_nonneg_sum_smul_eq_and_linearIndepOn`). This is
+Carathéodory's theorem for cones: if the vectors with nonzero coefficients satisfy a linear
+relation, subtracting a suitable multiple of it kills one more coefficient while keeping all of them
+nonnegative.
 
-Over `ℝ`, with the `g k` in a normed space, coordinates with respect to a linearly independent
-family are bounded by a multiple of the norm (`LinearIndepOn.exists_norm_le_mul_norm_sum_smul`),
-and there are finitely many subfamilies. Hence there is one constant `M` such that every
-nonnegative combination `w` of the `g k` is a nonnegative combination with coefficients at most
-`M ‖w‖` (`TauCeti.exists_forall_exists_nonneg_sum_smul_eq_and_le`).
+Over $`\mathbb{R}`, with the $`g(k)` in a normed space, coordinates with respect to a linearly
+independent family are bounded by a multiple of the norm
+({name}`LinearIndepOn.exists_norm_le_mul_norm_sum_smul`), and there are finitely many subfamilies.
+Hence there is one constant $`M` such that every nonnegative combination $`w` of the $`g(k)` is a
+nonnegative combination with coefficients at most $`M \|w\|`
+({forward}`TauCeti.exists_forall_exists_nonneg_sum_smul_eq_and_le`).
 
-This bound makes a linear map `L` on `ℝ^κ` relatively open on the closed nonnegative orthant
-`O = Ici 0`: for `s ∈ O`, the image of every neighbourhood of `s` in `O` is a neighbourhood of
-`L s` in the cone `L '' O` (`LinearMap.image_inter_Ici_mem_nhdsWithin`). Indeed, every `t ∈ L '' O`
-differs from `L s` by the image of a vector `u - s` that is nonnegative in the coordinates where
-`s` vanishes, and by the bound it is the image of such a vector of size `O(‖t - L s‖)`; adding it
-to `s` stays in `O` once `t` is close to `L s`. The argument uses that the directions from `s`
+This bound makes a linear map $`L` on $`\mathbb{R}^{\kappa}` relatively open on the closed
+nonnegative orthant $`O = \operatorname{Ici}(0)`: for $`s \in O`, the image of every neighbourhood
+of $`s` in $`O` is a neighbourhood of $`L(s)` in the cone $`L '' O`
+({forward}`LinearMap.image_inter_Ici_mem_nhdsWithin`). Indeed, every $`t \in L '' O` differs from
+$`L(s)` by the image of a vector $`u - s` that is nonnegative in the coordinates where $`s`
+vanishes, and by the bound it is the image of such a vector of size $`O(\|t - L s\|)`; adding it to
+$`s` stays in $`O` once $`t` is close to $`L(s)`. The argument uses that the directions from $`s`
 into the orthant form a finitely generated cone.
 
 ## Main results
 
-* `TauCeti.exists_nonneg_sum_smul_eq_and_linearIndepOn`: Carathéodory's theorem for cones.
-* `TauCeti.exists_forall_exists_nonneg_sum_smul_eq_and_le`: nonnegative combinations with
+* {forward}`TauCeti.exists_nonneg_sum_smul_eq_and_linearIndepOn`: Carathéodory's theorem for cones.
+* {forward}`TauCeti.exists_forall_exists_nonneg_sum_smul_eq_and_le`: nonnegative combinations with
   coefficients bounded by a multiple of the norm.
-* `LinearMap.exists_forall_exists_map_eq_sub_and_norm_le`: from a point `s` of the orthant, every
-  difference `L u - L s` with `u` in the orthant is the image of a vector of size `O(‖L u - L s‖)`
-  pointing into the orthant at `s`.
-* `LinearMap.image_inter_Ici_mem_nhdsWithin`: a linear map on `ℝ^κ` is relatively open from the
-  nonnegative orthant onto its image.
+* {forward}`LinearMap.exists_forall_exists_map_eq_sub_and_norm_le`: from a point $`s` of the
+  orthant, every difference $`L(u) - L(s)` with $`u` in the orthant is the image of a vector of size
+  $`O(\|L u - L s\|)` pointing into the orthant at $`s`.
+* {forward}`LinearMap.image_inter_Ici_mem_nhdsWithin`: a linear map on $`\mathbb{R}^{\kappa}` is
+  relatively open from the nonnegative orthant onto its image.
 
 ## References
 
-* A. Schrijver, *Theory of Linear and Integer Programming*, Wiley (1986), Section 7.7
+* A. Schrijver, _Theory of Linear and Integer Programming_, Wiley (1986), Section 7.7
   (Carathéodory's theorem for cones).
 -/
 
@@ -103,9 +109,9 @@ private theorem exists_nonneg_sum_smul_eq_card_lt (g : κ → E) {c : κ → �
     · simpa using hck₁
     · simp [hτ_def, div_mul_cancel₀ _ hk₁P.ne']
 
-/-- **Carathéodory's theorem for cones.** A nonnegative combination `∑ k, c k • g k` of finitely
-many vectors is also a nonnegative combination `∑ k, c' k • g k` in which the vectors carrying
-nonzero coefficients are linearly independent, with `c' k = 0` wherever `c k = 0`. -/
+/-- *Carathéodory's theorem for cones.* A nonnegative combination {lean}`∑ k, c k • g k` of finitely
+many vectors is also a nonnegative combination $`\sum_k c'(k) \cdot g(k)` in which the vectors
+carrying nonzero coefficients are linearly independent, with $`c'(k) = 0` wherever $`c(k) = 0`. -/
 theorem exists_nonneg_sum_smul_eq_and_linearIndepOn (g : κ → E) {c : κ → 𝕜} (hc : 0 ≤ c) :
     ∃ c' : κ → 𝕜, 0 ≤ c' ∧ (∀ k, c k = 0 → c' k = 0) ∧
       ∑ k, c' k • g k = ∑ k, c k • g k ∧ LinearIndepOn 𝕜 g (support c') := by
@@ -125,9 +131,10 @@ section Normed
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- **Bounded coefficients in a finitely generated cone.** For finitely many vectors `g k` in a
-normed space there is a constant `M ≥ 0` such that every nonnegative combination
-`w = ∑ k, c k • g k` is also a nonnegative combination `∑ k, c' k • g k` with every `c' k ≤ M ‖w‖`.
+/-- *Bounded coefficients in a finitely generated cone.* For finitely many vectors $`g(k)` in a
+normed space there is a constant $`M \ge 0` such that every nonnegative combination
+$`w = \sum_k c(k) \cdot g(k)` is also a nonnegative combination $`\sum_k c'(k) \cdot g(k)` with
+every $`c' k \le M \|w\|`.
 -/
 theorem exists_forall_exists_nonneg_sum_smul_eq_and_le (g : κ → E) :
     ∃ M : ℝ, 0 ≤ M ∧ ∀ c : κ → ℝ, 0 ≤ c → ∃ c' : κ → ℝ, 0 ≤ c' ∧
@@ -160,10 +167,10 @@ namespace LinearMap
 
 variable {κ E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- **Bounded directions into the orthant.** For a linear map `L` on `ℝ^κ` and a point `s` of the
-closed orthant, there is a constant `M ≥ 0` such that for every `u` in the orthant, `L u - L s` is
-the image of a vector `d` with `‖d‖ ≤ M ‖L u - L s‖` that is nonnegative in every coordinate where
-`s` vanishes. -/
+/-- *Bounded directions into the orthant.* For a linear map {lean}`L` on $`\mathbb{R}^{\kappa}` and
+a point {lean}`s` of the closed orthant, there is a constant $`M \ge 0` such that for every $`u` in
+the orthant, $`L(u) - L(s)` is the image of a vector $`d` with $`\|d\| \le M \|L u - L s\|` that is
+nonnegative in every coordinate where {lean}`s` vanishes. -/
 theorem exists_forall_exists_map_eq_sub_and_norm_le [Fintype κ] (L : (κ → ℝ) →ₗ[ℝ] E)
     (s : κ → ℝ) :
     ∃ M : ℝ, 0 ≤ M ∧ ∀ u : κ → ℝ, 0 ≤ u → ∃ d : κ → ℝ, L d = L u - L s ∧
@@ -208,9 +215,10 @@ theorem exists_forall_exists_map_eq_sub_and_norm_le [Fintype κ] (L : (κ → �
     by_cases hk : s k = 0 <;> simp only [hk, ite_true, ite_false] <;> constructor <;> linarith
   · simpa [hk] using hc' (Sum.inl k)
 
-/-- **A linear map is relatively open on the nonnegative orthant.** For a linear map `L` on `ℝ^κ`
-and a point `s` of the closed orthant `Ici 0`, the image of every neighbourhood of `s` in the
-orthant is a neighbourhood of `L s` in the image cone `L '' Ici 0`. -/
+/-- *A linear map is relatively open on the nonnegative orthant.* For a linear map {lean}`L` on
+$`\mathbb{R}^{\kappa}` and a point {lean}`s` of the closed orthant {lean}`Ici 0`, the image of every
+neighbourhood of {lean}`s` in the orthant is a neighbourhood of {lean}`L s` in the image cone
+{lean}`L '' Ici 0`. -/
 theorem image_inter_Ici_mem_nhdsWithin [Finite κ] (L : (κ → ℝ) →ₗ[ℝ] E) {s : κ → ℝ}
     (hs : 0 ≤ s) {N : Set (κ → ℝ)} (hN : N ∈ 𝓝 s) : L '' (N ∩ Ici 0) ∈ 𝓝[L '' Ici 0] (L s) := by
   have := Fintype.ofFinite κ

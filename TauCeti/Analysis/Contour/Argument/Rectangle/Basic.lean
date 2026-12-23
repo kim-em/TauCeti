@@ -9,34 +9,37 @@ public import TauCeti.Analysis.Contour.Argument.Cycle
 public import TauCeti.Analysis.Contour.Curve.Rectangle
 import TauCeti.Analysis.Calculus.ContDiff.PiecewiseC1On.AbsolutelyContinuous
 import TauCeti.Analysis.Contour.Winding.Number.Rectangle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The argument principle on a rectangle
 
-For a closed rectangle `R = Complex.Rectangle z w` with `z` its lower left corner, contained in an
-open set `U`, and a function `f` analytic and nonvanishing on `U` off a finite set `S` that avoids
-the frontier of `R`, the contour integral of the logarithmic derivative of `f` along the
-counterclockwise boundary `Complex.rectBoundary z w` is
+For a closed rectangle {forward_lean}`R = Complex.Rectangle z w` with $`z` its lower left corner,
+contained in an open set $`U`, and a function $`f` analytic and nonvanishing on $`U` off a finite
+set $`S` that avoids the frontier of $`R`, the contour integral of the logarithmic derivative of
+$`f` along the counterclockwise boundary {forward_lean}`Complex.rectBoundary z w` is
 
-`∫ t in 0..4, γ' t • logDeriv f (γ t) = 2πi · ∑_{s ∈ S ∩ R} ord_s f`:
+$`\int_0^4 \gamma'(t) \bullet \operatorname{logDeriv} f(\gamma(t))\,dt = 2\pi i \cdot \sum_{s \in S \cap R} \operatorname{ord}_s f`:
 
-each zero or pole of `f` inside the rectangle is counted once with its order, and those outside
+each zero or pole of $`f` inside the rectangle is counted once with its order, and those outside
 are not counted at all. This is the argument principle for null-homologous curves,
-`TauCeti.Contour.argumentPrinciple_nullHomologous`, with the winding numbers of the rectangle
-boundary evaluated: `1` at the points of `S` inside the rectangle, which lie in its interior since
-`S` avoids the frontier, and `0` at those outside. It is the form in which the argument principle
+{name}`TauCeti.Contour.argumentPrinciple_nullHomologous`, with the winding numbers of the rectangle
+boundary evaluated: $`1` at the points of $`S` inside the rectangle, which lie in its interior since
+$`S` avoids the frontier, and $`0` at those outside. It is the form in which the argument principle
 counts the zeros of an L-function in a rectangle of the critical strip.
 
-The sum over all of `S` would be false: for `U = ℂ`, the square with corners `-1 - I` and `1 + I`,
-`f z = z - 2` and `S = {2}`, every other hypothesis holds, the integral is `0`, and the order of
-`f` at `2` is `1`.
+The sum over all of $`S` would be false: for $`U = \mathbb{C}`, the square with corners $`-1 - I`
+and $`1 + I`, $`f(z) = z - 2` and $`S = \{2\}`, every other hypothesis holds, the integral is $`0`,
+and the order of $`f` at $`2` is $`1`.
 
 ## Main results
 
-* `TauCeti.Contour.argumentPrinciple_rectBoundary`: the argument principle on a rectangle, with
-  caller-supplied orders at the points of `S`.
-* `TauCeti.Contour.argumentPrinciple_rectBoundary_of_analyticOnNhd`: the zero-counting form, for
-  `f` analytic on `U` and nonvanishing on the frontier of the rectangle.
+* {forward}`TauCeti.Contour.argumentPrinciple_rectBoundary`: the argument principle on a rectangle,
+  with caller-supplied orders at the points of $`S`.
+* {forward}`TauCeti.Contour.argumentPrinciple_rectBoundary_of_analyticOnNhd`: the zero-counting
+  form, for $`f` analytic on $`U` and nonvanishing on the frontier of the rectangle.
 -/
 
 public section
@@ -58,15 +61,15 @@ private theorem windingNumber_rectBoundary_eq_ite (hre : z.re ≤ w.re) (him : z
   · exact windingNumber_rectBoundary_eq_zero hs
 
 open scoped Classical in
-/-- **The argument principle on a rectangle.** Let `z` be the lower left corner of a closed
-rectangle `Rectangle z w` contained in an open set `U`, and let `f` be analytic and nonvanishing at
-every point of `U` outside a finite set `S` that avoids the frontier of the rectangle, meromorphic
-at the points of `S` in `U`, with integer orders `ord` there. Then the contour integral of
-`logDeriv f` along the counterclockwise boundary is `2πi` times the sum of the orders at the points
-of `S` in the rectangle.
+/-- *The argument principle on a rectangle.* Let {lean}`z` be the lower left corner of a closed
+rectangle {lean}`Rectangle z w` contained in an open set {lean}`U`, and let {lean}`f` be analytic
+and nonvanishing at every point of {lean}`U` outside a finite set {lean}`S` that avoids the frontier
+of the rectangle, meromorphic at the points of {lean}`S` in {lean}`U`, with integer orders
+{lean}`ord` there. Then the contour integral of {lean}`logDeriv f` along the counterclockwise
+boundary is $`2\pi i` times the sum of the orders at the points of {lean}`S` in the rectangle.
 
-Nothing is asked of `f` or `ord` at points of `S` outside `U`, which lie outside the rectangle and
-do not contribute. -/
+Nothing is asked of {lean}`f` or {lean}`ord` at points of {lean}`S` outside {lean}`U`, which lie
+outside the rectangle and do not contribute. -/
 theorem argumentPrinciple_rectBoundary {ord : ℂ → ℤ} (hre : z.re ≤ w.re) (him : z.im ≤ w.im)
     (hU : IsOpen U) (hRU : Rectangle z w ⊆ U)
     (hoff : ∀ x ∈ U, x ∉ S → AnalyticAt ℂ f x ∧ f x ≠ 0)
@@ -85,11 +88,12 @@ theorem argumentPrinciple_rectBoundary {ord : ℂ → ℤ} (hre : z.re ≤ w.re)
   split_ifs <;> simp
 
 open scoped Classical in
-/-- **Counting zeros in a rectangle.** Let `z` be the lower left corner of a closed rectangle
-`Rectangle z w` contained in an open set `U`, and let `f` be analytic on `U`, with its zeros in `U`
-contained in a finite set `S`, and nonvanishing on the frontier of the rectangle. Then the contour
-integral of `logDeriv f` along the counterclockwise boundary is `2πi` times the number of zeros of
-`f` in the rectangle, counted with multiplicity. -/
+/-- *Counting zeros in a rectangle.* Let {lean}`z` be the lower left corner of a closed rectangle
+{lean}`Rectangle z w` contained in an open set {lean}`U`, and let {lean}`f` be analytic on
+{lean}`U`, with its zeros in {lean}`U` contained in a finite set {lean}`S`, and nonvanishing on the
+frontier of the rectangle. Then the contour integral of {lean}`logDeriv f` along the
+counterclockwise boundary is $`2\pi i` times the number of zeros of {lean}`f` in the rectangle,
+counted with multiplicity. -/
 theorem argumentPrinciple_rectBoundary_of_analyticOnNhd (hre : z.re ≤ w.re) (him : z.im ≤ w.im)
     (hU : IsOpen U) (hRU : Rectangle z w ⊆ U) (hf : AnalyticOnNhd ℂ f U)
     (hzeros : ∀ x ∈ U, f x = 0 → x ∈ S) (hfr : ∀ x ∈ frontier (Rectangle z w), f x ≠ 0) :

@@ -12,17 +12,19 @@ import TauCeti.Analysis.Contour.Cauchy.PrincipalValue.Reparam
 import TauCeti.Analysis.Contour.Winding.Number.Reverse
 import TauCeti.MeasureTheory.Function.MetricDerivative.ConstantSpeed
 
+set_option doc.verso true
+
 /-!
 # Winding numbers under absolutely continuous reparametrizations
 
 Monotone or antitone absolutely continuous changes of parameter preserve the winding number of an
 absolutely continuous curve with its oriented image interval, about every point, on the trace or off
 it: the winding number is a principal value, which such changes of parameter preserve
-(`AbsolutelyContinuousOnInterval.cauchyPVAt_comp`). Increasing parameters onto a given interval
-preserve the winding number; decreasing parameters onto that interval negate it, where the principal
-value exists. Constant pieces and unbounded speeds are allowed. In particular, passing from an
-absolutely continuous curve to its arclength parametrization `naturalParameterization γ (Icc a b) a`
-preserves its winding number.
+({name}`AbsolutelyContinuousOnInterval.cauchyPVAt_comp`). Increasing parameters onto a given
+interval preserve the winding number; decreasing parameters onto that interval negate it, where the
+principal value exists. Constant pieces and unbounded speeds are allowed. In particular, passing
+from an absolutely continuous curve $`\gamma` on $`[a, b]` to its arclength parametrization
+based at $`a` ({name}`naturalParameterization`) preserves its winding number.
 -/
 
 public section
@@ -59,7 +61,7 @@ theorem _root_.AbsolutelyContinuousOnInterval.windingNumber_comp_of_monotoneOn
 /-- A decreasing absolutely continuous parameter onto the original interval negates the winding
 number of an absolutely continuous curve about every point where its principal value exists, in
 particular about every point off its trace
-(`AbsolutelyContinuousOnInterval.cauchyPVExistsAt_inv_sub_of_mem_uIcc`). -/
+({name}`AbsolutelyContinuousOnInterval.cauchyPVExistsAt_inv_sub_of_mem_uIcc`). -/
 theorem _root_.AbsolutelyContinuousOnInterval.windingNumber_comp_of_antitoneOn
     {γ : ℝ → ℂ} {θ : ℝ → ℝ} {a b c d : ℝ} {z : ℂ}
     (hγ : AbsolutelyContinuousOnInterval γ c d)
@@ -70,9 +72,9 @@ theorem _root_.AbsolutelyContinuousOnInterval.windingNumber_comp_of_antitoneOn
   subst ha hb
   exact (hγ.symm.windingNumber_comp hθ hab (Or.inr hanti)).trans (windingNumber_symm hpv)
 
-/-- For an absolutely continuous curve on `[a, b]` (`a ≤ b`), the winding number about every point
-of its arclength parametrization `naturalParameterization γ (Icc a b) a` on
-`[0, (eVariationOn γ (Icc a b)).toReal]` agrees with `windingNumber γ a b`. -/
+/-- For an absolutely continuous curve on $`[a, b]` ($`a \le b`), the winding number about every
+point of its arclength parametrization {lean}`naturalParameterization γ (Icc a b) a` on
+{lean}`[0, (eVariationOn γ (Icc a b)).toReal]` agrees with {lean}`windingNumber γ a b`. -/
 theorem _root_.AbsolutelyContinuousOnInterval.windingNumber_naturalParameterization
     {γ : ℝ → ℂ} {a b : ℝ} {z : ℂ} (hγ : AbsolutelyContinuousOnInterval γ a b)
     (hab : a ≤ b) :

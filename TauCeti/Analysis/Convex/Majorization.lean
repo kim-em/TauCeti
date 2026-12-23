@@ -11,31 +11,35 @@ public import TauCeti.Algebra.Order.BigOperators.Majorization
 
 import Mathlib.Algebra.Order.Pi
 import Mathlib.GroupTheory.Perm.Sign
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak majorization and transfer descent
 
-For real tuples `x y : Fin n → ℝ`, the prefix sum `prefixSum k x` is the sum of the first `k`
-coordinates of `x`. For antitone nonnegative tuples, `x` is *weakly majorized* by `y`
-(often written `x ≺w y`) when every prefix sum of `x` is at most the corresponding prefix sum
-of `y`. The bound `prefixSum_le_of_sum_max_sub_le` compares prefixes using sums above
-nonnegative thresholds.
+For real tuples $`x, y : \operatorname{Fin}(n) \to \mathbb{R}`, the prefix sum
+$`\operatorname{prefixSum}(k, x)` is the sum of the first $`k` coordinates of $`x`. For antitone
+nonnegative tuples, $`x` is _weakly majorized_ by $`y` (often written $`x \prec_w y`) when every
+prefix sum of $`x` is at most the corresponding prefix sum of $`y`. The bound
+{forward (full := TauCeti.prefixSum_le_of_sum_max_sub_le)}`prefixSum_le_of_sum_max_sub_le` compares
+prefixes using sums above nonnegative thresholds.
 
-A set of real tuples is *symmetric convex* when it is convex, invariant under permutations of
+A set of real tuples is _symmetric convex_ when it is convex, invariant under permutations of
 the coordinates, and invariant under changing the sign of one coordinate. Such a set is solid
 (it contains every tuple dominated coordinatewise in absolute value by one of its members) and
 closed under Robin Hood transfers, which move mass from a larger coordinate to a smaller one.
-The main theorem is the *transfer descent*: a symmetric convex set containing `y` contains every
-antitone nonnegative `z` whose prefix sums are bounded by those of `y`. No ordering or sign
-condition is needed on `y`; in particular, it applies to every pair `z ≺w y`.
+The main theorem is the _transfer descent_: a symmetric convex set containing $`y` contains every
+antitone nonnegative $`z` whose prefix sums are bounded by those of $`y`. No ordering or sign
+condition is needed on $`y`; in particular, it applies to every pair $`z \prec_w y`.
 
-Without sign invariance, transfers alone reach every antitone tuple `d` with the total sum of `y`
-and prefix sums bounded by those of `y` (the *transfer closure*): for antitone `y` this is the
-statement that every tuple majorized by `y` arises from `y` by finitely many Robin Hood transfers.
-It applies to sets that are not known to be convex, such as the diagonals of a symmetric operator
-in all orthonormal bases. Applied to the sublevel sets of `d ↦ ∑ ψ (d i)` for a convex `ψ`, it
-gives the *convex transfer* (Karamata's inequality), and, after appending one coordinate to
-equalize the totals, its form for monotone convex `ψ` under prefix-sum bounds alone; here the
+Without sign invariance, transfers alone reach every antitone tuple $`d` with the total sum of $`y`
+and prefix sums bounded by those of $`y` (the _transfer closure_): for antitone $`y` this is the
+statement that every tuple majorized by $`y` arises from $`y` by finitely many Robin Hood transfers.
+It applies to sets that are not known to be convex, such as the diagonals of a symmetric operator in
+all orthonormal bases. Applied to the sublevel sets of $`d \mapsto \sum_i \psi(d_i)` for a convex
+$`\psi`, it gives the _convex transfer_ (Karamata's inequality), and, after appending one coordinate
+to equalize the totals, its form for monotone convex $`\psi` under prefix-sum bounds alone; here the
 tuples may take negative values.
 
 Applied to the sublevel sets of a symmetric gauge (a seminorm invariant under permutations and
@@ -45,48 +49,53 @@ compared by their Ky Fan sums, every symmetric gauge of them is compared at once
 
 ## Main definitions
 
-* `TauCeti.IsWeaklyMajorizedBy x y`: weak majorization of antitone nonnegative tuples.
-* `TauCeti.robinHood x i j δ`: the transfer of `δ` from coordinate `i` to coordinate `j`.
-* `TauCeti.IsTTransform x y`: `y` is a Robin Hood transfer of `x` followed by a permutation of
-  the coordinates.
-* `TauCeti.IsSymmetricConvex K`: `K` is convex, permutation invariant, and sign invariant.
-* `Seminorm.IsSymmetricGauge p`: the seminorm `p` is a symmetric gauge; the sup norm is one,
-  `Seminorm.isSymmetricGauge_normSeminorm`, and so is every `ℓᵖ` norm with `1 ≤ p`,
-  `Seminorm.isSymmetricGauge_piLp`.
+* {forward_lean}`TauCeti.IsWeaklyMajorizedBy x y`: weak majorization of antitone nonnegative tuples.
+* {forward_lean}`TauCeti.robinHood x i j δ`: the transfer of $`\delta` from coordinate $`i`
+  to coordinate $`j`.
+* {forward}`TauCeti.IsTTransform` of $`x` and $`y`: $`y` is a Robin Hood transfer of $`x` followed
+  by a permutation of the coordinates.
+* {forward}`TauCeti.IsSymmetricConvex` of $`K`: $`K` is convex, permutation invariant, and sign
+  invariant.
+* {forward}`Seminorm.IsSymmetricGauge` of $`p`: the seminorm $`p` is a symmetric gauge; the sup norm
+  is one, {forward}`Seminorm.isSymmetricGauge_normSeminorm`, and so is every $`\mathcal{l}^p` norm
+  with $`1 \le p`, {forward}`Seminorm.isSymmetricGauge_piLp`.
 
 ## Main results
 
-* `TauCeti.mem_of_prefixSum_le_of_sum_eq`: transfer closure.
-* `TauCeti.sum_comp_le_of_prefixSum_le_of_sum_eq`: convex transfer (Karamata's inequality for an
-  antitone tuple whose prefix sums are bounded by those of a tuple with the same total).
-* `TauCeti.sum_comp_le_of_prefixSum_le`, `TauCeti.prefixSum_comp_le_of_prefixSum_le`: monotone
-  convex transfer, the same with bounded total and a monotone convex function, for sums and for
-  prefix sums. The tuples may have negative coordinates.
-* `Convex.robinHood_mem`: a convex set containing a tuple and its swap contains the Robin Hood
-  transfers between the swapped coordinates.
-* `TauCeti.IsSymmetricConvex.isSolid`: symmetric convex sets are solid.
-* `TauCeti.IsSymmetricConvex.robinHood_mem`: symmetric convex sets are closed under Robin Hood
-  transfers.
-* `TauCeti.IsSymmetricConvex.mem_of_prefixSum_le`: transfer descent.
-* `Seminorm.IsSymmetricGauge.apply_le_of_prefixSum_le`, `TauCeti.IsWeaklyMajorizedBy.apply_le`:
-  symmetric gauges are monotone for weak majorization.
-* `Seminorm.IsSymmetricGauge.apply_le_of_abs_le`: symmetric gauges are monotone in the absolute
-  values of the coordinates.
-* `Seminorm.IsSymmetricGauge.ext_of_antitone`: symmetric gauges are determined by their values
-  on nonincreasing nonnegative tuples.
-* `TauCeti.IsWeaklyMajorizedBy.weaklyMajorizes`: `IsWeaklyMajorizedBy` implies the weak
-  majorization `TauCeti.WeaklyMajorizes` by largest subset sums;
-  `TauCeti.weaklyMajorizes_iff_isWeaklyMajorizedBy`: on antitone nonnegative tuples, the two
-  agree.
+* {forward}`TauCeti.mem_of_prefixSum_le_of_sum_eq`: transfer closure.
+* {forward}`TauCeti.sum_comp_le_of_prefixSum_le_of_sum_eq`: convex transfer (Karamata's inequality
+  for an antitone tuple whose prefix sums are bounded by those of a tuple with the same total).
+* {forward}`TauCeti.sum_comp_le_of_prefixSum_le`,
+  {forward}`TauCeti.prefixSum_comp_le_of_prefixSum_le`: monotone convex transfer, the same with
+  bounded total and a monotone convex function, for sums and for prefix sums. The tuples may have
+  negative coordinates.
+* {forward}`Convex.robinHood_mem`: a convex set containing a tuple and its swap contains the Robin
+  Hood transfers between the swapped coordinates.
+* {forward}`TauCeti.IsSymmetricConvex.isSolid`: symmetric convex sets are solid.
+* {forward}`TauCeti.IsSymmetricConvex.robinHood_mem`: symmetric convex sets are closed under Robin
+  Hood transfers.
+* {forward}`TauCeti.IsSymmetricConvex.mem_of_prefixSum_le`: transfer descent.
+* {forward}`Seminorm.IsSymmetricGauge.apply_le_of_prefixSum_le`,
+  {forward}`TauCeti.IsWeaklyMajorizedBy.apply_le`: symmetric gauges are monotone for weak
+  majorization.
+* {forward}`Seminorm.IsSymmetricGauge.apply_le_of_abs_le`: symmetric gauges are monotone in the
+  absolute values of the coordinates.
+* {forward}`Seminorm.IsSymmetricGauge.ext_of_antitone`: symmetric gauges are determined by their
+  values on nonincreasing nonnegative tuples.
+* {forward}`TauCeti.IsWeaklyMajorizedBy.weaklyMajorizes`:
+  {forward (full := TauCeti.IsWeaklyMajorizedBy)}`IsWeaklyMajorizedBy` implies the weak majorization
+  {name}`TauCeti.WeaklyMajorizes` by largest subset sums;
+  {forward}`TauCeti.weaklyMajorizes_iff_isWeaklyMajorizedBy`: on antitone nonnegative tuples, the
+  two agree.
 
 ## References
 
-* R. Bhatia, *Matrix Analysis*, Graduate Texts in Mathematics 169, Springer (1997), §II.1
+* R. Bhatia, _Matrix Analysis_, Graduate Texts in Mathematics 169, Springer (1997), §II.1
   and §IV.1.
 * A. W. Marshall, I. Olkin, B. C. Arnold, *Inequalities: Theory of Majorization and Its
   Applications*, 2nd ed., Springer (2011), §1.A and §2.B.
 * G. H. Hardy, J. E. Littlewood, G. Pólya, *Some simple inequalities satisfied by convex
-  functions*, Messenger Math. **58** (1929), 145–152, for the reduction of majorization to
+  functions*, Messenger Math. *58* (1929), 145–152, for the reduction of majorization to
   transfers.
 -/
 
@@ -125,8 +134,9 @@ theorem prefixSum_le_of_sum_max_sub_le {A : Type*} [AddCommGroup A] [LinearOrder
 
 /-! ### Weak majorization -/
 
-/-- The antitone nonnegative tuple `x` is *weakly majorized* by the antitone nonnegative tuple
-`y` (often written `x ≺w y`) when `prefixSum k x ≤ prefixSum k y` for every `k`. -/
+/-- The antitone nonnegative tuple {lean}`x` is _weakly majorized_ by the antitone nonnegative tuple
+{lean}`y` (often written $`x \prec_w y`) when
+$`\operatorname{prefixSum}(k, x) \le \operatorname{prefixSum}(k, y)` for every $`k`. -/
 structure IsWeaklyMajorizedBy (x y : Fin n → ℝ) : Prop where
   antitone_left : Antitone x
   antitone_right : Antitone y
@@ -200,11 +210,11 @@ section RobinHood
 
 variable {ι : Type*} [DecidableEq ι]
 
-/-- The *Robin Hood transfer* of `δ` from coordinate `i` to coordinate `j` of `x`: the tuple
-obtained by subtracting `δ` from `x i` and adding it to `x j`. It is an elementary step of
-majorization when `0 ≤ δ ≤ x i - x j`, that is, when mass moves from a larger coordinate to a
-smaller one so that both new values lie between `x j` and `x i`; the two coordinates may swap
-order. -/
+/-- The _Robin Hood transfer_ of {lean}`δ` from coordinate {lean}`i` to coordinate {lean}`j` of
+{lean}`x`: the tuple obtained by subtracting {lean}`δ` from {lean}`x i` and adding it to
+{lean}`x j`. It is an elementary step of majorization when $`0 \le \delta \le x i - x j`, that is,
+when mass moves from a larger coordinate to a smaller one so that both new values lie between
+{lean}`x j` and {lean}`x i`; the two coordinates may swap order. -/
 def robinHood (x : ι → ℝ) (i j : ι) (δ : ℝ) : ι → ℝ :=
   x - Pi.single (M := fun _ ↦ ℝ) i δ + Pi.single (M := fun _ ↦ ℝ) j δ
 
@@ -241,9 +251,10 @@ theorem prefixSum_robinHood (k : ℕ) (x : Fin n → ℝ) (i j : Fin n) (δ : �
       prefixSum k x - (if (i : ℕ) < k then δ else 0) + (if (j : ℕ) < k then δ else 0) := by
   simp [robinHood, prefixSum_def, sum_add_distrib, sum_sub_distrib, sum_pi_single']
 
-/-- **Convex sets are closed under Robin Hood transfers.** If a convex set contains `x` and the
-tuple obtained from `x` by swapping the coordinates `i` and `j`, then it contains every Robin Hood
-transfer of `δ` from `i` to `j` with `0 ≤ δ ≤ x i - x j`. -/
+/-- *Convex sets are closed under Robin Hood transfers.* If a convex set contains {lean}`x` and the
+tuple obtained from {lean}`x` by swapping the coordinates {lean}`i` and {lean}`j`, then it contains
+every Robin Hood transfer of {lean}`δ` from {lean}`i` to {lean}`j` with
+$`0 \le \delta \le x i - x j`. -/
 theorem _root_.Convex.robinHood_mem {K : Set (ι → ℝ)} (hK : Convex ℝ K) {x : ι → ℝ} {i j : ι}
     {δ : ℝ} (hx : x ∈ K) (hswap : x ∘ Equiv.swap i j ∈ K) (hδ : 0 ≤ δ)
     (hδ' : δ ≤ x i - x j) : robinHood x i j δ ∈ K := by
@@ -272,8 +283,8 @@ theorem _root_.Convex.robinHood_mem {K : Set (ι → ℝ)} (hK : Convex ℝ K) {
   · rw [robinHood_apply_of_ne x hki hkj, Equiv.swap_apply_of_ne_of_ne hki hkj]
     ring
 
-/-- `y` is a *T-transform* of `x`: it is obtained from `x` by one Robin Hood transfer from a
-coordinate to a coordinate with no larger value, followed by a permutation of the
+/-- {lean}`y` is a _T-transform_ of {lean}`x`: it is obtained from {lean}`x` by one Robin Hood
+transfer from a coordinate to a coordinate with no larger value, followed by a permutation of the
 coordinates. -/
 def IsTTransform (x y : ι → ℝ) : Prop :=
   ∃ (i j : ι) (δ : ℝ) (σ : Equiv.Perm ι),
@@ -290,10 +301,10 @@ end RobinHood
 
 /-! ### Transfer closure -/
 
-/-- The prefix-sum bookkeeping for a Robin Hood transfer of at most `y j - d j` from the first
-coordinate `j` where `y` exceeds `d` to a later coordinate `k`: given that `y` agrees with `d` below
-`j` and is at least `d` strictly between `j` and `k`, the prefix sums of `d` stay below those of the
-transferred tuple. -/
+/-- The prefix-sum bookkeeping for a Robin Hood transfer of at most {lean}`y j - d j` from the first
+coordinate {lean}`j` where {lean}`y` exceeds {lean}`d` to a later coordinate {lean}`k`: given that
+{lean}`y` agrees with {lean}`d` below {lean}`j` and is at least {lean}`d` strictly between {lean}`j`
+and {lean}`k`, the prefix sums of {lean}`d` stay below those of the transferred tuple. -/
 private theorem prefixSum_le_prefixSum_robinHood {y d : Fin n → ℝ} {j k : Fin n} {δ : ℝ}
     (hle : ∀ k, prefixSum k d ≤ prefixSum k y) (hj : d j < y j)
     (hbelow : ∀ i, i < j → y i = d i) (hmid : ∀ i, j < i → i < k → d i ≤ y i) (hjk : j < k)
@@ -314,9 +325,9 @@ private theorem prefixSum_le_prefixSum_robinHood {y d : Fin n → ℝ} {j k : Fi
     linarith
   · simpa [hjl, hkl] using hle l
 
-/-- The inductive step of transfer closure: if `y ≠ d`, one Robin Hood transfer from a coordinate
-of `y` to one with no larger value makes it agree with `d` at more coordinates, while keeping the
-prefix bounds. -/
+/-- The inductive step of transfer closure: if $`y \ne d`, one Robin Hood transfer from a coordinate
+of {lean}`y` to one with no larger value makes it agree with {lean}`d` at more coordinates, while
+keeping the prefix bounds. -/
 private theorem exists_robinHood_card_lt {y d : Fin n → ℝ} (hd : Antitone d)
     (hle : ∀ k, prefixSum k d ≤ prefixSum k y) (hsum : ∑ i, d i = ∑ i, y i) (hne : y ≠ d) :
     ∃ (j k : Fin n) (δ : ℝ), 0 ≤ δ ∧ δ ≤ y j - y k ∧
@@ -374,12 +385,13 @@ private theorem exists_robinHood_card_lt {y d : Fin n → ℝ} (hd : Antitone d)
       simp only [mem_filter, mem_univ, true_and, not_not, robinHood_apply_right y hjk, δ, h]
       ring
 
-/-- **Transfer closure.** Let `K` be a set of real tuples that is closed under every Robin Hood
-transfer from a coordinate to one with no larger value. If `K` contains `y`, then it contains
-every antitone tuple `d` with the same total sum as `y` whose prefix sums are bounded by those
-of `y`. No order condition on `y` is needed.
+/-- *Transfer closure.* Let {lean}`K` be a set of real tuples that is closed under every Robin Hood
+transfer from a coordinate to one with no larger value. If {lean}`K` contains {lean}`y`, then it
+contains every antitone tuple {lean}`d` with the same total sum as {lean}`y` whose prefix sums are
+bounded by those of {lean}`y`. No order condition on {lean}`y` is needed.
 
-When `y` is antitone too, the hypotheses on `d` say that `d` is majorized by `y`. -/
+When {lean}`y` is antitone too, the hypotheses on {lean}`d` say that {lean}`d` is majorized by
+{lean}`y`. -/
 theorem mem_of_prefixSum_le_of_sum_eq {K : Set (Fin n → ℝ)}
     (hK : ∀ x ∈ K, ∀ (i j : Fin n) (δ : ℝ), 0 ≤ δ → δ ≤ x i - x j → robinHood x i j δ ∈ K)
     {y d : Fin n → ℝ} (hy : y ∈ K) (hd : Antitone d) (hle : ∀ k, prefixSum k d ≤ prefixSum k y)
@@ -394,10 +406,11 @@ theorem mem_of_prefixSum_le_of_sum_eq {K : Set (Fin n → ℝ)}
 
 /-! ### Convex transfer -/
 
-/-- **Convex transfer** for majorization (Karamata's inequality in prefix-sum form). Let `a` be
-an antitone real tuple with the same total sum as `b` whose prefix sums are bounded by those of
-`b`, and let `ψ` be convex on a set `s` containing the coordinates of `b`. Then the sum of the
-`ψ`-values of `a` is at most that of `b`. No order condition on `b` is needed. -/
+/-- *Convex transfer* for majorization (Karamata's inequality in prefix-sum form). Let {lean}`a` be
+an antitone real tuple with the same total sum as {lean}`b` whose prefix sums are bounded by those
+of {lean}`b`, and let {lean}`ψ` be convex on a set {lean}`s` containing the coordinates of
+{lean}`b`. Then the sum of the {lean}`ψ`-values of {lean}`a` is at most that of {lean}`b`. No order
+condition on {lean}`b` is needed. -/
 theorem sum_comp_le_of_prefixSum_le_of_sum_eq {a b : Fin n → ℝ} (ha : Antitone a)
     (hab : ∀ k, prefixSum k a ≤ prefixSum k b) (hsum : ∑ i, a i = ∑ i, b i) {ψ : ℝ → ℝ}
     {s : Set ℝ} (hψ : ConvexOn ℝ s ψ) (hb : ∀ i, b i ∈ s) : ∑ i, ψ (a i) ≤ ∑ i, ψ (b i) := by
@@ -420,10 +433,10 @@ theorem sum_comp_le_of_prefixSum_le_of_sum_eq {a b : Fin n → ℝ} (ha : Antito
       (Equiv.sum_comp (Equiv.swap i j) (fun k ↦ ψ (d k))).trans_le hd.2⟩ hδ hδ'
   exact (mem_of_prefixSum_le_of_sum_eq hK ⟨hb, le_rfl⟩ ha hab hsum).2
 
-/-- **Monotone convex transfer** for weak majorization. Let `a` be an antitone real tuple whose
-prefix sums are bounded by those of `b`, and let `ψ` be monotone and convex. Then the sum of the
-`ψ`-values of `a` is at most that of `b`. No sign condition, and no order condition on `b`, is
-needed. -/
+/-- *Monotone convex transfer* for weak majorization. Let {lean}`a` be an antitone real tuple whose
+prefix sums are bounded by those of {lean}`b`, and let {lean}`ψ` be monotone and convex. Then the
+sum of the {lean}`ψ`-values of {lean}`a` is at most that of {lean}`b`. No sign condition, and no
+order condition on {lean}`b`, is needed. -/
 theorem sum_comp_le_of_prefixSum_le {a b : Fin n → ℝ} (ha : Antitone a)
     (hab : ∀ k, prefixSum k a ≤ prefixSum k b) {ψ : ℝ → ℝ} (hψ : Monotone ψ)
     (hψc : ConvexOn ℝ Set.univ ψ) : ∑ i, ψ (a i) ≤ ∑ i, ψ (b i) := by
@@ -465,9 +478,9 @@ theorem sum_comp_le_of_prefixSum_le {a b : Fin n → ℝ} (ha : Antitone a)
   simp only [a', b', Fin.sum_univ_castSucc, Fin.snoc_castSucc, Fin.snoc_last] at hmem
   linarith [hψ (le_add_of_nonneg_right hs : t ≤ t + s)]
 
-/-- **Monotone convex transfer**, prefix form. Let `a` be an antitone real tuple whose prefix sums
-are bounded by those of `b`, and let `ψ` be monotone and convex. Then every prefix sum of `ψ ∘ a`
-is at most the corresponding prefix sum of `ψ ∘ b`. -/
+/-- *Monotone convex transfer*, prefix form. Let {lean}`a` be an antitone real tuple whose prefix
+sums are bounded by those of {lean}`b`, and let {lean}`ψ` be monotone and convex. Then every prefix
+sum of $`\psi \circ a` is at most the corresponding prefix sum of $`\psi \circ b`. -/
 theorem prefixSum_comp_le_of_prefixSum_le {a b : Fin n → ℝ} (ha : Antitone a)
     (hab : ∀ k, prefixSum k a ≤ prefixSum k b) {ψ : ℝ → ℝ} (hψ : Monotone ψ)
     (hψc : ConvexOn ℝ Set.univ ψ) (k : ℕ) : prefixSum k (ψ ∘ a) ≤ prefixSum k (ψ ∘ b) := by
@@ -485,7 +498,7 @@ section SymmetricConvex
 
 variable {ι : Type*} [DecidableEq ι]
 
-/-- A set of real tuples is *symmetric convex* when it is convex, invariant under permutations
+/-- A set of real tuples is _symmetric convex_ when it is convex, invariant under permutations
 of the coordinates, and invariant under changing the sign of one coordinate. Sublevel sets of
 symmetric gauges are the motivating examples. -/
 structure IsSymmetricConvex (K : Set (ι → ℝ)) : Prop where
@@ -520,8 +533,8 @@ theorem update_mem (hK : IsSymmetricConvex K) (hx : x ∈ K) (i : ι) {t : ℝ}
   · simp only [update_of_ne hk, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
     ring
 
-/-- **Symmetric convex sets are solid.** A symmetric convex set containing `x` contains every
-tuple whose coordinates are bounded in absolute value by those of `x`. -/
+/-- *Symmetric convex sets are solid.* A symmetric convex set containing {lean}`x` contains every
+tuple whose coordinates are bounded in absolute value by those of {lean}`x`. -/
 theorem isSolid [Finite ι] (hK : IsSymmetricConvex K) :
     LatticeOrderedAddCommGroup.IsSolid K := by
   cases nonempty_fintype ι
@@ -535,7 +548,7 @@ theorem isSolid [Finite ι] (hK : IsSymmetricConvex K) :
     rw [piecewise_insert]
     exact hK.update_mem ih a (by rw [piecewise_eq_of_notMem _ _ _ ha]; exact h a)
 
-/-- **Symmetric convex sets are closed under Robin Hood transfers.** -/
+/-- *Symmetric convex sets are closed under Robin Hood transfers.* -/
 theorem robinHood_mem (hK : IsSymmetricConvex K) (hx : x ∈ K) {i j : ι} {δ : ℝ} (hδ : 0 ≤ δ)
     (hδ' : δ ≤ x i - x j) : robinHood x i j δ ∈ K :=
   hK.convex.robinHood_mem hx (hK.comp_perm_mem _ x hx) hδ hδ'
@@ -546,8 +559,8 @@ theorem mem_of_isTTransform (hK : IsSymmetricConvex K) (hx : x ∈ K) {y : ι �
   obtain ⟨i, j, δ, σ, hδ, hδ', rfl⟩ := h
   exact hK.comp_perm_mem σ _ (hK.robinHood_mem hx hδ hδ')
 
-/-- The section of a symmetric convex set of `(n + 1)`-tuples at a fixed value of the last
-coordinate is a symmetric convex set of `n`-tuples. -/
+/-- The section of a symmetric convex set of $`(n + 1)`-tuples at a fixed value of the last
+coordinate is a symmetric convex set of {lean}`n`-tuples. -/
 theorem preimage_snoc {K : Set (Fin (n + 1) → ℝ)} (hK : IsSymmetricConvex K) (c : ℝ) :
     IsSymmetricConvex ((fun x : Fin n → ℝ ↦ (Fin.snoc x c : Fin (n + 1) → ℝ)) ⁻¹' K) where
   convex := by
@@ -583,8 +596,8 @@ theorem preimage_snoc {K : Set (Fin (n + 1) → ℝ)} (hK : IsSymmetricConvex K)
     rwa [Set.mem_preimage, Fin.snoc_update]
 
 /-- The inductive step of transfer descent: a single coordinate shrink or a single Robin Hood
-transfer turns a member `y` of `K` into a member whose last coordinate is that of `z`, while
-keeping the prefix bounds of length at most `n`. -/
+transfer turns a member {lean}`y` of {lean}`K` into a member whose last coordinate is that of
+{lean}`z`, while keeping the prefix bounds of length at most {lean}`n`. -/
 private theorem exists_mem_apply_last_eq {K : Set (Fin (n + 1) → ℝ)} (hK : IsSymmetricConvex K)
     {y z : Fin (n + 1) → ℝ} (hy : y ∈ K) (hz : Antitone z) (hz0 : 0 ≤ z)
     (h : ∀ k, prefixSum k z ≤ prefixSum k y) :
@@ -635,9 +648,9 @@ private theorem exists_mem_apply_last_eq {K : Set (Fin (n + 1) → ℝ)} (hK : I
         (Fin.castSucc_ne_last i)]
       exact (hjmax i hji).le.trans (hc _)
 
-/-- **Transfer descent.** A symmetric convex set containing a tuple `y` contains every antitone
-nonnegative tuple `z` whose prefix sums are bounded by those of `y`. No order or sign condition
-on `y` is needed. -/
+/-- *Transfer descent.* A symmetric convex set containing a tuple {lean}`y` contains every antitone
+nonnegative tuple {lean}`z` whose prefix sums are bounded by those of {lean}`y`. No order or sign
+condition on {lean}`y` is needed. -/
 theorem mem_of_prefixSum_le {K : Set (Fin n → ℝ)} (hK : IsSymmetricConvex K) {y z : Fin n → ℝ}
     (hy : y ∈ K) (hz : Antitone z) (hz0 : 0 ≤ z) (h : ∀ k, prefixSum k z ≤ prefixSum k y) :
     z ∈ K := by
@@ -674,8 +687,8 @@ open TauCeti
 
 variable {ι : Type*} [DecidableEq ι]
 
-/-- A seminorm `p` on real tuples is a *symmetric gauge* when it is invariant under permutations
-of the coordinates and under changing the sign of one coordinate. -/
+/-- A seminorm {lean}`p` on real tuples is a _symmetric gauge_ when it is invariant under
+permutations of the coordinates and under changing the sign of one coordinate. -/
 structure IsSymmetricGauge (p : Seminorm ℝ (ι → ℝ)) : Prop where
   map_comp_perm : ∀ (σ : Equiv.Perm ι) (x : ι → ℝ), p (x ∘ σ) = p x
   map_update_neg : ∀ (x : ι → ℝ) (i : ι), p (update x i (-x i)) = p x
@@ -691,8 +704,8 @@ theorem isSymmetricConvex_setOf_le (hp : p.IsSymmetricGauge) (c : ℝ) :
   comp_perm_mem σ x hx := by simpa [Set.mem_ofPred_eq, hp.map_comp_perm] using hx
   update_neg_mem x hx i := by simpa [Set.mem_ofPred_eq, hp.map_update_neg] using hx
 
-/-- A symmetric gauge is bounded on the convex hull of the permutations of `y` by its value at
-`y`. -/
+/-- A symmetric gauge is bounded on the convex hull of the permutations of {lean}`y` by its value at
+{lean}`y`. -/
 theorem apply_le_of_mem_convexHull
     (hp : p.IsSymmetricGauge) {x y : ι → ℝ}
     (h : x ∈ convexHull ℝ (Set.range fun σ : Equiv.Perm ι ↦ y ∘ σ)) : p x ≤ p y :=
@@ -714,8 +727,9 @@ theorem isSymmetricGauge_normSeminorm [Fintype ι] :
     · simp [update_of_ne hj]
 
 open scoped ENNReal in
-/-- For `1 ≤ p ≤ ∞`, the `ℓᵖ` norm `x ↦ (∑ᵢ |xᵢ|ᵖ)^(1/p)` on real tuples (the sup norm for
-`p = ∞`), read through `WithLp.toLp`, is a symmetric gauge. -/
+/-- For $`1 \le p \le \infty`, the $`\mathcal{l}^p` norm
+$`x \mapsto \left(\sum_i |x_i|^p\right)^{1/p}` on real tuples (the sup norm for $`p = \infty`), read
+through {name}`WithLp.toLp`, is a symmetric gauge. -/
 theorem isSymmetricGauge_piLp [Fintype ι] (p : ℝ≥0∞) [Fact (1 ≤ p)] :
     ((normSeminorm ℝ (PiLp p fun _ : ι ↦ ℝ)).comp
       (WithLp.linearEquiv p ℝ (ι → ℝ)).symm.toLinearMap).IsSymmetricGauge where
@@ -738,8 +752,8 @@ theorem isSymmetricGauge_piLp [Fintype ι] (p : ℝ≥0∞) [Fact (1 ≤ p)] :
     · simp
     · simp [Function.update_of_ne hj]
 
-/-- A symmetric gauge is monotone in the absolute values of the coordinates: if `|x i| ≤ |y i|`
-for every `i`, then `p x ≤ p y`. -/
+/-- A symmetric gauge is monotone in the absolute values of the coordinates: if $`|x i| \le |y i|`
+for every $`i`, then {lean}`p x ≤ p y`. -/
 theorem IsSymmetricGauge.apply_le_of_abs_le [Finite ι] {p : Seminorm ℝ (ι → ℝ)}
     (hp : p.IsSymmetricGauge) {x y : ι → ℝ} (h : |x| ≤ |y|) : p x ≤ p y := by
   simpa using (hp.isSymmetricConvex_setOf_le (p y)).isSolid (x := y) (by simp) h
@@ -766,7 +780,7 @@ theorem IsSymmetricGauge.comp_funLeft {κ : Type*} [DecidableEq κ]
     have h : -x k = -(x ∘ e) (e.symm k) := by simp
     rw [h, hp.map_update_neg]
 
-/-- Two symmetric gauges on `n`-tuples agree as soon as they agree on the nonincreasing
+/-- Two symmetric gauges on {lean}`n`-tuples agree as soon as they agree on the nonincreasing
 nonnegative tuples: every tuple is carried to one of these by changing signs and permuting its
 coordinates. -/
 theorem IsSymmetricGauge.ext_of_antitone {n : ℕ} {p q : Seminorm ℝ (Fin n → ℝ)}
@@ -780,8 +794,8 @@ theorem IsSymmetricGauge.ext_of_antitone {n : ℕ} {p q : Seminorm ℝ (Fin n �
   rw [← hp.map_abs, ← hq.map_abs, ← hp.map_comp_perm σ, ← hq.map_comp_perm σ]
   exact h _ hanti fun i ↦ by simp
 
-/-- **Symmetric gauges are monotone for prefix-sum domination.** If `z` is antitone and
-nonnegative and its prefix sums are bounded by those of `y`, then `p z ≤ p y`. -/
+/-- *Symmetric gauges are monotone for prefix-sum domination.* If {lean}`z` is antitone and
+nonnegative and its prefix sums are bounded by those of {lean}`y`, then {lean}`p z ≤ p y`. -/
 theorem IsSymmetricGauge.apply_le_of_prefixSum_le {n : ℕ} {p : Seminorm ℝ (Fin n → ℝ)}
     (hp : p.IsSymmetricGauge) {y z : Fin n → ℝ} (hz : Antitone z) (hz0 : 0 ≤ z)
     (h : ∀ k, prefixSum k z ≤ prefixSum k y) : p z ≤ p y :=
@@ -791,19 +805,19 @@ end Seminorm
 
 namespace TauCeti
 
-/-- **Symmetric gauges are monotone for weak majorization.** -/
+/-- *Symmetric gauges are monotone for weak majorization.* -/
 theorem IsWeaklyMajorizedBy.apply_le {n : ℕ} {x y : Fin n → ℝ} (h : IsWeaklyMajorizedBy x y)
     {p : Seminorm ℝ (Fin n → ℝ)} (hp : p.IsSymmetricGauge) : p x ≤ p y :=
   hp.apply_le_of_prefixSum_le h.antitone_left h.nonneg_left h.prefixSum_le
 
-/-- `IsWeaklyMajorizedBy` implies weak majorization by largest subset sums
-(`TauCeti.WeaklyMajorizes`). -/
+/-- {name}`IsWeaklyMajorizedBy` implies weak majorization by largest subset sums
+({name}`TauCeti.WeaklyMajorizes`). -/
 theorem IsWeaklyMajorizedBy.weaklyMajorizes {n : ℕ} {x y : Fin n → ℝ}
     (h : IsWeaklyMajorizedBy x y) : WeaklyMajorizes x y :=
   (weaklyMajorizes_iff_prefixSum_of_antitone h.antitone_left h.antitone_right).mpr h.prefixSum_le
 
 /-- On antitone nonnegative tuples, weak majorization by largest subset sums
-(`TauCeti.WeaklyMajorizes`) is `IsWeaklyMajorizedBy`. -/
+({name}`TauCeti.WeaklyMajorizes`) is {name}`IsWeaklyMajorizedBy`. -/
 theorem weaklyMajorizes_iff_isWeaklyMajorizedBy {n : ℕ} {x y : Fin n → ℝ} (hx : Antitone x)
     (hy : Antitone y) (hx0 : 0 ≤ x) (hy0 : 0 ≤ y) :
     WeaklyMajorizes x y ↔ IsWeaklyMajorizedBy x y :=

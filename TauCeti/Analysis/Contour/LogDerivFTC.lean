@@ -16,90 +16,107 @@ import TauCeti.Analysis.Contour.Winding.Integer
 import TauCeti.MeasureTheory.Function.AbsolutelyContinuous.Basic
 import TauCeti.MeasureTheory.Function.AbsolutelyContinuous.Log
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fundamental theorem of calculus for a logarithmic-derivative integrand
 
-For a function `f : ℝ → ℂ` continuous on `[a, b]`, differentiable off a countable set `P`, and
-staying in `Complex.slitPlane` on `[a, b]`, the principal `Complex.log ∘ f` is a single-valued
-antiderivative of the logarithmic-derivative integrand `f' t / f t`, so
+For a function $`f : \mathbb{R} \to \mathbb{C}` continuous on $`[a, b]`, differentiable off a
+countable set $`P`, and staying in {name}`Complex.slitPlane` on $`[a, b]`, the principal
+{forward_lean}`Complex.log ∘ f` is a single-valued antiderivative of the logarithmic-derivative
+integrand $`f'(t) / f(t)`, so
 
-`∫ t in a..b, f' t / f t = Complex.log (f b) - Complex.log (f a)`.
+$`\int_a^b \frac{f'(t)}{f(t)}\,dt = \log(f(b)) - \log(f(a))`.
 
-Specializing to `f t = (γ t - w) / (γ a - w)` for a curve `γ` avoiding `w` gives the contour form
-used downstream, `∫ t in a..b, γ' t / (γ t - w) = Complex.log ((γ b - w) / (γ a - w))`, where the
-normalization by `γ a - w` is what keeps the ratio in the slit plane and makes the value at the
-basepoint `a` equal to `Complex.log 1 = 0`. The exceptional set `P` accommodates the finitely many
-breakpoints of a piecewise-`C¹` contour, and the oriented interval `[a, b]` needs no `a ≤ b`
-assumption.
+Specializing to $`f t = (\gamma t - w) / (\gamma a - w)` for a curve $`\gamma` avoiding $`w` gives
+the contour form used downstream,
+$`\int_a^b \frac{\gamma'(t)}{\gamma(t) - w}\,dt = \log\left(\frac{\gamma(b) - w}{\gamma(a) - w}\right)`,
+where the normalization by $`\gamma a - w` is what keeps the ratio in the slit plane and makes the
+value at the basepoint $`a` equal to {lean}`Complex.log 1 = 0`. The exceptional set $`P`
+accommodates the finitely many breakpoints of a piecewise-$`C^1` contour, and the oriented interval
+$`[a, b]` needs no $`a \le b` assumption.
 
-The same principle holds along a curve. For an absolutely continuous curve `γ` and a function `h`
-that is analytic along it with values in `Complex.slitPlane`, `Complex.log ∘ h` is a single-valued
-primitive of `logDeriv h` near the curve, so the argument-principle integral
-`∫ t in a..b, deriv γ t • logDeriv h (γ t)` vanishes when `γ` is closed. This is the counterpart
-along a curve of `circleIntegral.integral_eq_zero_of_hasDerivWithinAt`, which is stated for
-circles. It rests on the fundamental theorem of calculus along an absolutely continuous contour
-(`AbsolutelyContinuousOnInterval.integral_deriv_smul_deriv_comp_eq_zero_of_closed`), not on the
-countable exceptional set above.
+The same principle holds along a curve. For an absolutely continuous curve $`\gamma` and a function
+$`h` that is analytic along it with values in {name}`Complex.slitPlane`,
+{forward_lean}`Complex.log ∘ h` is a single-valued primitive of $`\operatorname{logDeriv}(h)` near
+the curve, so the argument-principle integral
+$`\int_a^b \operatorname{deriv}(\gamma)(t) \cdot \operatorname{logDeriv}(h)(\gamma(t))\,dt` vanishes
+when $`\gamma` is closed. This is the counterpart along a curve of
+{name (scope := "Mathlib.MeasureTheory.Integral.CircleIntegral")}`circleIntegral.integral_eq_zero_of_hasDerivWithinAt`,
+which is stated for circles. It rests on the fundamental theorem of calculus along an absolutely
+continuous contour
+({name}`AbsolutelyContinuousOnInterval.integral_deriv_smul_deriv_comp_eq_zero_of_closed`), not on
+the countable exceptional set above.
 
-That same integrand is what the winding number of the *image* curve computes: if `h` is analytic
-and zero-free along `γ`, then `h ∘ γ` misses the origin and its index integral
-`(2πi)⁻¹ ∮_{h ∘ γ} dw / w` is, after the substitution `w = h z`, exactly
-`(2πi)⁻¹ ∫_a^b γ' • (logDeriv h ∘ γ)`. Formally the substitution is the chain rule
-`(h ∘ γ)' = γ' · h'(γ)`, available wherever `γ` is differentiable and so almost everywhere, which
-is all an integral sees. This bridge is what turns every logarithmic-derivative integral identity —
-the argument principle above all — into a statement about how often an image curve winds.
+That same integrand is what the winding number of the _image_ curve computes: if $`h` is analytic
+and zero-free along $`\gamma`, then $`h \circ \gamma` misses the origin and its index integral
+$`(2\pi i)^{-1} \oint_{h \circ \gamma} \frac{dw}{w}` is, after the substitution $`w = h(z)`, exactly
+$`(2\pi i)^{-1} \int_a^b \gamma' \cdot (\operatorname{logDeriv}(h) \circ \gamma)`. Formally the
+substitution is the chain rule $`(h \circ \gamma)' = \gamma' \cdot h'(\gamma)`, available wherever
+$`\gamma` is differentiable and so almost everywhere, which is all an integral sees. This bridge is
+what turns every logarithmic-derivative integral identity — the argument principle above all — into
+a statement about how often an image curve winds.
 
 ## Main results
 
-* `TauCeti.Contour.intervalIntegrable_deriv_div_and_integral_deriv_div_eq_log_sub_log_of_im_nonneg`
-  and `intervalIntegrable_deriv_div_and_integral_deriv_div_eq_log_neg_sub_log_neg_of_im_nonpos` —
-  the boundary-tolerant comparison FTCs: the logarithmic integral of `g` is integrable and
-  evaluates to an endpoint-log difference through a comparison `h` that is continuous on the
-  closed interval, differentiable on the open one off a countable set, has integrable logarithmic
+* {forward}`TauCeti.Contour.intervalIntegrable_deriv_div_and_integral_deriv_div_eq_log_sub_log_of_im_nonneg`
+  and
+  {forward (full := TauCeti.Contour.intervalIntegrable_deriv_div_and_integral_deriv_div_eq_log_neg_sub_log_neg_of_im_nonpos)}`intervalIntegrable_deriv_div_and_integral_deriv_div_eq_log_neg_sub_log_neg_of_im_nonpos`
+  — the boundary-tolerant comparison FTCs: the logarithmic integral of $`g` is integrable and
+  evaluates to an endpoint-log difference through a comparison $`h` that is continuous on the closed
+  interval, differentiable on the open one off a countable set, has integrable logarithmic
   integrand, is confined to a closed half-plane, is nonvanishing at the two endpoints and
-  slit-plane-valued strictly between them, and agrees with `g` both on the open interval and at
+  slit-plane-valued strictly between them, and agrees with $`g` both on the open interval and at
   each endpoint — so endpoint values may sit on the negative-real boundary.
-* `intervalIntegrable_deriv_div_and_integral_deriv_div_eq_log_sub_log_of_mem_slitPlane` (in
-  `TauCeti.Contour`, unqualified here only to stay inside the line limit)
-  — the third member of that family, for a comparison confined to the slit plane on the whole
-  closed interval rather than held off the cut by a half-plane condition. Its conclusion could be
-  reached inline from `integral_deriv_div_eq_log_sub_log` plus `IntervalIntegrable.congr_uIoo` and
-  `intervalIntegral.integral_congr_uIoo`, but that transport is performed at nine call sites
-  across the winding developments, so it is factored here.
-* the `_of_le` forms of the slit-plane and upper comparisons — the ordered-interval versions
-  callers usually have: `a ≤ b`, hypotheses read on `Set.Icc a b` and `Set.Ioo a b` rather than
-  through `min` and `max`, and integrability derived from a continuous derivative.
-* `TauCeti.Contour.integral_index_eq_log_sub_log` — the winding-integral integrand
-  `(γ t - s)⁻¹ * deriv γ t` of a curve agreeing with a slit-plane comparison curve integrates to a
-  difference of principal logarithms.
-* `TauCeti.Contour.integral_deriv_div_eq_log_sub_log` — the slit-plane logarithmic-derivative FTC in
-  general `f' / f` form.
-* `AbsolutelyContinuousOnInterval.integral_inv_sub_mul_deriv_eq_log` — the contour form along an
-  absolutely continuous slit-plane arc, with the winding integrand `(γ t - w)⁻¹ * deriv γ t`: the
-  per-segment step for evaluating the winding-number integral as a sum of `Complex.log` argument
-  increments.
-* `AbsolutelyContinuousOnInterval.intervalIntegrable_deriv_smul_logDeriv` — interval-integrability
-  of the argument-principle integrand `deriv γ • (logDeriv h ∘ γ)` along an absolutely continuous
-  curve on which `h` is analytic and zero-free.
-* `AbsolutelyContinuousOnInterval.integral_deriv_smul_logDeriv_eq_zero_of_mem_slitPlane` — that
-  integral vanishes along a closed absolutely continuous curve on which `h` is analytic and
+* {forward (full := TauCeti.Contour.intervalIntegrable_deriv_div_and_integral_deriv_div_eq_log_sub_log_of_mem_slitPlane)}`intervalIntegrable_deriv_div_and_integral_deriv_div_eq_log_sub_log_of_mem_slitPlane`
+  (in the namespace TauCeti.Contour, unqualified here only to stay inside the line limit) — the
+  third member of that family, for a comparison confined to the slit plane on the whole closed
+  interval rather than held off the cut by a half-plane condition. Its conclusion could be reached
+  inline from
+  {forward (full := TauCeti.Contour.integral_deriv_div_eq_log_sub_log)}`integral_deriv_div_eq_log_sub_log`
+  plus {name}`IntervalIntegrable.congr_uIoo` and {name}`intervalIntegral.integral_congr_uIoo`, but
+  that transport is performed at nine call sites across the winding developments, so it is factored
+  here.
+* {forward (full := TauCeti.Contour.intervalIntegrable_deriv_div_and_integral_deriv_div_eq_log_sub_log_of_mem_slitPlane_of_le)}`intervalIntegrable_deriv_div_and_integral_deriv_div_eq_log_sub_log_of_mem_slitPlane_of_le`
+  and
+  {forward (full := TauCeti.Contour.intervalIntegrable_deriv_div_and_integral_deriv_div_eq_log_sub_log_of_im_nonneg_of_le)}`intervalIntegrable_deriv_div_and_integral_deriv_div_eq_log_sub_log_of_im_nonneg_of_le`
+  — the forms of the slit-plane and upper comparisons for an ordered interval, the versions
+  callers usually have: $`a \le b`, hypotheses read on $`[a, b]` and $`(a, b)` rather than
+  through {name}`min` and {name}`max`, and integrability derived from a continuous derivative.
+* {forward}`TauCeti.Contour.integral_index_eq_log_sub_log` — the winding-integral integrand
+  $`(\gamma(t) - s)^{-1} \cdot \operatorname{deriv}(\gamma)(t)` of a curve agreeing with a
+  slit-plane comparison curve integrates to a difference of principal logarithms.
+* {forward}`TauCeti.Contour.integral_deriv_div_eq_log_sub_log` — the slit-plane
+  logarithmic-derivative FTC in general $`f' / f` form.
+* {forward}`AbsolutelyContinuousOnInterval.integral_inv_sub_mul_deriv_eq_log` — the contour form
+  along an absolutely continuous slit-plane arc, with the winding integrand
+  $`(\gamma(t) - w)^{-1} \cdot \operatorname{deriv}(\gamma)(t)`: the per-segment step for evaluating
+  the winding-number integral as a sum of {name}`Complex.log` argument increments.
+* {forward}`AbsolutelyContinuousOnInterval.intervalIntegrable_deriv_smul_logDeriv` —
+  interval-integrability of the argument-principle integrand
+  $`\operatorname{deriv}(\gamma) \cdot (\operatorname{logDeriv}(h) \circ \gamma)` along an
+  absolutely continuous curve on which $`h` is analytic and zero-free.
+* {forward}`AbsolutelyContinuousOnInterval.integral_deriv_smul_logDeriv_eq_zero_of_mem_slitPlane` —
+  that integral vanishes along a closed absolutely continuous curve on which $`h` is analytic and
   slit-plane-valued.
-* `AbsolutelyContinuousOnInterval.windingNumber_comp_eq_integral_logDeriv` — the bridge to the
-  image curve: for `h` analytic and zero-free along an absolutely continuous curve `γ`, the winding
-  number of `h ∘ γ` about the origin is `(2πi)⁻¹ ∫_a^b γ' • (logDeriv h ∘ γ)`.
-* `TauCeti.Contour.exists_int_mul_integral_logDeriv_segment` — its specialization to a segment:
-  if `f` is analytic and nonzero along the segment from `b` to `b + ω` and takes the same value at
-  its ends, then `ω ∫₀¹ (f′ / f)(b + t ω) dt` is `2πi` times an integer.
+* {forward}`AbsolutelyContinuousOnInterval.windingNumber_comp_eq_integral_logDeriv` — the bridge to
+  the image curve: for $`h` analytic and zero-free along an absolutely continuous curve $`\gamma`,
+  the winding number of $`h \circ \gamma` about the origin is
+  $`(2\pi i)^{-1} \int_a^b \gamma' \cdot (\operatorname{logDeriv}(h) \circ \gamma)`.
+* {forward}`TauCeti.Contour.exists_int_mul_integral_logDeriv_segment` — its specialization to a
+  segment: if $`f` is analytic and nonzero along the segment from $`b` to $`b + \omega` and takes
+  the same value at its ends, then $`\omega \int_0^1 (f' / f)(b + t \omega)\,dt` is $`2\pi i` times
+  an integer.
 
 ## Provenance
 
-Adapted from `segment_log_FTC` in `WindingInteger.lean` of the AINTLIB `LeanModularForms`
-development, split from the argument-lift PR (#759) as an independent contour prerequisite.
-The boundary-tolerant comparison forms port the corner FTC pieces of AINTLIB's
-valence-formula winding-weight development
-(`ForMathlib/ValenceFormula/WindingWeights/I.lean`, `Rho.lean`, `RhoPlusOne.lean`)
-onto the current Mathlib pin.
+Adapted from the source's segment logarithm FTC lemma in the file WindingInteger.lean of the AINTLIB
+LeanModularForms development, split from the argument-lift PR (#759) as an independent contour
+prerequisite. The boundary-tolerant comparison forms port the corner FTC pieces of AINTLIB's
+valence-formula winding-weight development (ForMathlib/ValenceFormula/WindingWeights/I.lean,
+Rho.lean, RhoPlusOne.lean) onto the current Mathlib pin.
 -/
 
 public section
@@ -110,11 +127,11 @@ open scoped Interval
 
 namespace TauCeti.Contour
 
-/-- **Logarithmic-derivative FTC on the slit plane.** For `f` continuous on `[a, b]`, differentiable
-off a countable set `P`, taking values in `Complex.slitPlane` throughout `[a, b]`, and with `f' / f`
-interval-integrable, the integral of `f' t / f t` over `a..b` telescopes through the single-valued
-branch `Complex.log ∘ f`:
-`∫ t in a..b, f' t / f t = Complex.log (f b) - Complex.log (f a)`. -/
+/-- *Logarithmic-derivative FTC on the slit plane.* For {lean}`f` continuous on $`[a, b]`,
+differentiable off a countable set {lean}`P`, taking values in {name}`Complex.slitPlane` throughout
+$`[a, b]`, and with $`f' / f` interval-integrable, the integral of $`f'(t) / f(t)` over the oriented
+interval from $`a` to $`b` telescopes through the single-valued branch {lean}`Complex.log ∘ f`:
+{lean}`∫ t in a..b, f' t / f t = Complex.log (f b) - Complex.log (f a)`. -/
 theorem integral_deriv_div_eq_log_sub_log {f f' : ℝ → ℂ} {a b : ℝ} {P : Set ℝ}
     (hP : P.Countable) (hf_cont : ContinuousOn f (uIcc a b))
     (hf_diff : ∀ t ∈ Ioo (min a b) (max a b) \ P, HasDerivAt f (f' t) t)
@@ -125,12 +142,13 @@ theorem integral_deriv_div_eq_log_sub_log {f f' : ℝ → ℂ} {a b : ℝ} {P : 
     (hf_cont.clog h_slit)
     (fun t ht ↦ (hf_diff t ht).clog_real (h_slit t (Ioo_subset_Icc_self ht.1))) h_int
 
-/-- **FTC for the winding integrand on a slit-plane arc.** For an absolutely continuous curve `γ`
-on the oriented interval with endpoints `a`, `b` whose normalized ratio `(γ t - w) / (γ a - w)`
-stays in `Complex.slitPlane` throughout `[[a, b]]`, the winding integrand
-`(γ t - w)⁻¹ * deriv γ t` integrates to the principal logarithm of the endpoint ratio,
-`Complex.log ((γ b - w) / (γ a - w))`. This is the per-segment step for evaluating the winding
-number integral as a sum of `Complex.log` argument increments. -/
+/-- *FTC for the winding integrand on a slit-plane arc.* For an absolutely continuous curve
+{lean}`γ` on the oriented interval with endpoints {lean}`a`, {lean}`b` whose normalized ratio
+$`(\gamma t - w) / (\gamma a - w)` stays in {name}`Complex.slitPlane` throughout $`[[a, b]]`, the
+winding integrand $`(\gamma(t) - w)^{-1} \cdot \operatorname{deriv}(\gamma)(t)` integrates to the
+principal logarithm of the endpoint ratio, {lean}`Complex.log ((γ b - w) / (γ a - w))`. This is the
+per-segment step for evaluating the winding number integral as a sum of {name}`Complex.log` argument
+increments. -/
 theorem _root_.AbsolutelyContinuousOnInterval.integral_inv_sub_mul_deriv_eq_log
     {γ : ℝ → ℂ} {w : ℂ} {a b : ℝ} (hγ : AbsolutelyContinuousOnInterval γ a b)
     (h_slit : ∀ t ∈ uIcc a b, (γ t - w) / (γ a - w) ∈ slitPlane) :
@@ -146,9 +164,9 @@ theorem _root_.AbsolutelyContinuousOnInterval.integral_inv_sub_mul_deriv_eq_log
   simpa only [deriv_sub_const, deriv_const, zero_div, intervalIntegral.integral_zero, sub_zero,
     div_eq_inv_mul, mul_zero] using h
 
-/-- The argument-principle integrand `deriv γ • (logDeriv h ∘ γ)` is interval-integrable along an
-absolutely continuous curve `γ` on which `h` is analytic and zero-free. This supplies the
-integrability hypothesis of the logarithmic-derivative contour results. -/
+/-- The argument-principle integrand {lean}`deriv γ • (logDeriv h ∘ γ)` is interval-integrable along
+an absolutely continuous curve {lean}`γ` on which {lean}`h` is analytic and zero-free. This supplies
+the integrability hypothesis of the logarithmic-derivative contour results. -/
 theorem _root_.AbsolutelyContinuousOnInterval.intervalIntegrable_deriv_smul_logDeriv
     {γ : ℝ → ℂ} {h : ℂ → ℂ} {a b : ℝ} (hγ : AbsolutelyContinuousOnInterval γ a b)
     (hh : ∀ t ∈ uIcc a b, AnalyticAt ℂ h (γ t)) (hne : ∀ t ∈ uIcc a b, h (γ t) ≠ 0) :
@@ -156,13 +174,14 @@ theorem _root_.AbsolutelyContinuousOnInterval.intervalIntegrable_deriv_smul_logD
   hγ.intervalIntegrable_deriv_of_finiteDimensional.smul_continuousOn fun t ht ↦
     ((hh t ht).logDeriv (hne t ht)).continuousAt.comp_continuousWithinAt (hγ.continuousOn t ht)
 
-/-- **A slit-plane-valued function has a single-valued logarithm along a closed curve.** If `h` is
-analytic along a closed absolutely continuous curve `γ` and takes its values there in
-`Complex.slitPlane`, then the contour integral of `logDeriv h` along `γ` vanishes.
+/-- *A slit-plane-valued function has a single-valued logarithm along a closed curve.* If {lean}`h`
+is analytic along a closed absolutely continuous curve {lean}`γ` and takes its values there in
+{name}`Complex.slitPlane`, then the contour integral of {lean}`logDeriv h` along {lean}`γ` vanishes.
 
-This is the counterpart along a curve of `circleIntegral.integral_eq_zero_of_hasDerivWithinAt`,
-which is stated for circles. Nothing is required of `h` off the curve — in the Rouché application
-`h = g / f` has both zeros and poles inside. -/
+This is the counterpart along a curve of
+{name (scope := "Mathlib.MeasureTheory.Integral.CircleIntegral")}`circleIntegral.integral_eq_zero_of_hasDerivWithinAt`,
+which is stated for circles. Nothing is required of {lean}`h` off the curve — in the Rouché
+application $`h = g / f` has both zeros and poles inside. -/
 theorem _root_.AbsolutelyContinuousOnInterval.integral_deriv_smul_logDeriv_eq_zero_of_mem_slitPlane
     {γ : ℝ → ℂ} {h : ℂ → ℂ} {a b : ℝ} (hγ : AbsolutelyContinuousOnInterval γ a b)
     (hclosed : γ a = γ b) (hh : ∀ t ∈ uIcc a b, AnalyticAt ℂ h (γ t))
@@ -181,19 +200,20 @@ theorem _root_.AbsolutelyContinuousOnInterval.integral_deriv_smul_logDeriv_eq_ze
     (fun t ht ↦ ⟨hh t ht, hslit t ht⟩) hclosed]
   exact integral_congr fun t ht ↦ by rw [(hG (γ t) ⟨hh t ht, hslit t ht⟩).deriv]
 
-/-- **The winding number of the image curve is the logarithmic-derivative integral.** If `h` is
-analytic and zero-free along an absolutely continuous curve `γ`, the composite `h ∘ γ` avoids the
-origin and
+/-- *The winding number of the image curve is the logarithmic-derivative integral.* If {lean}`h` is
+analytic and zero-free along an absolutely continuous curve {lean}`γ`, the composite
+$`h \circ \gamma` avoids the origin and
 
-`n_0(h ∘ γ) = (2πi)⁻¹ ∫_a^b γ' t · (logDeriv h) (γ t)`.
+$`n_0(h \circ \gamma) = (2\pi i)^{-1} \int_a^b \gamma'(t) \cdot \operatorname{logDeriv}(h)(\gamma(t))`.
 
-This is the substitution `w = h z` in the index integral `(2πi)⁻¹ ∮_{h ∘ γ} dw / w`.
+This is the substitution $`w = h(z)` in the index integral
+$`(2\pi i)^{-1} \oint_{h \circ \gamma} \frac{dw}{w}`.
 
-The analyticity hypothesis is local: `AnalyticAt ℂ h (γ t)` asks only for *some* neighbourhood of
-each point of the curve on which `h` is analytic, never for one ambient open set carrying the whole
-curve, and imposes no condition beyond those neighbourhoods. So the lemma applies verbatim to a
-function with zeros and poles inside the region the curve encloses; that is what the argument
-principle then counts. -/
+The analyticity hypothesis is local: {lean}`∀ t ∈ uIcc a b, AnalyticAt ℂ h (γ t)` asks only for
+_some_ neighbourhood of each point of the curve on which {lean}`h` is analytic, never for one
+ambient open set carrying the whole curve, and imposes no condition beyond those neighbourhoods. So
+the lemma applies verbatim to a function with zeros and poles inside the region the curve encloses;
+that is what the argument principle then counts. -/
 theorem _root_.AbsolutelyContinuousOnInterval.windingNumber_comp_eq_integral_logDeriv
     {γ : ℝ → ℂ} {h : ℂ → ℂ} {a b : ℝ} (hγ : AbsolutelyContinuousOnInterval γ a b)
     (hh : ∀ t ∈ uIcc a b, AnalyticAt ℂ h (γ t)) (hne : ∀ t ∈ uIcc a b, h (γ t) ≠ 0) :
@@ -216,10 +236,12 @@ theorem _root_.AbsolutelyContinuousOnInterval.windingNumber_comp_eq_integral_log
   exact congrArg _ (intervalIntegral.integral_congr_ae hae).symm
 
 open scoped Real in
-/-- **The logarithmic derivative along a segment with equal end values.** If `f` takes the same
-value at `b` and `b + ω` and is analytic and nonzero along the segment `t ↦ b + t ω`,
-`t ∈ [0, 1]`, then `ω ∫₀¹ (f′ / f)(b + t ω) dt` is `2πi` times an integer: the winding number about
-`0` of the closed curve that `f` traces along the segment. -/
+/-- *The logarithmic derivative along a segment with equal end values.* If {lean}`f` takes the same
+value at {lean}`b` and $`b + \omega` and is analytic and nonzero along the segment
+$`t \mapsto b + t \omega`, $`t \in [0, 1]`, then $`\omega \int_0^1 (f' / f)(b + t \omega)\,dt` is
+$`2\pi i` times an integer: the winding number about $`0` of the closed curve that {lean}`f` traces
+along the segment.
+-/
 theorem exists_int_mul_integral_logDeriv_segment {f : ℂ → ℂ} {b ω : ℂ} (hper : f (b + ω) = f b)
     (hfe : ∀ t ∈ Icc (0 : ℝ) 1, AnalyticAt ℂ f (b + t * ω))
     (hne : ∀ t ∈ Icc (0 : ℝ) 1, f (b + t * ω) ≠ 0) :
@@ -258,9 +280,9 @@ private lemma eqOn_uIoo_deriv_div (heq : Set.EqOn g h (Set.Ioo (min a b) (max a 
   rw [← Set.Ioo_min_max] at ht
   simp only [heq ht, heq.deriv isOpen_Ioo ht]
 
-/-- The shared comparison core: once the branch `Complex.log ∘ h` of the comparison function
+/-- The shared comparison core: once the branch {lean}`Complex.log ∘ h` of the comparison function
 is continuous up to the endpoints and differentiates to the logarithmic integrand off a
-countable set, the logarithmic FTC transports to `g` across the interior agreement. -/
+countable set, the logarithmic FTC transports to {lean}`g` across the interior agreement. -/
 private lemma comparison_core {P : Set ℝ} (hP : P.Countable)
     (hlog_cont : ContinuousOn (fun t ↦ Complex.log (h t)) (Set.uIcc a b))
     (hlog_diff : ∀ t ∈ Set.Ioo (min a b) (max a b) \ P,
@@ -293,15 +315,16 @@ private lemma ne_zero_on_uIcc (ha_ne : h a ≠ 0) (hb_ne : h b ≠ 0)
     exacts [ha_ne, hb_ne]
   exact Complex.slitPlane_ne_zero (hh_slit t ⟨hlt1, hlt2⟩)
 
-/-- **The boundary-tolerant logarithmic FTC, upper form**: for a comparison function `h`
+/-- *The boundary-tolerant logarithmic FTC, upper form*: for a comparison function {lean}`h`
 continuous on the closed interval, confined to the closed upper half-plane, nonvanishing at the
 endpoints, slit-plane-valued strictly between them, differentiable there off a countable set, and
-with integrable logarithmic integrand, and for a `g` agreeing with `h` on the open interval and
-at both endpoints, the logarithmic integral of `g` is integrable and evaluates to the difference
-of its endpoint logarithms — even when the endpoint values sit on the slit-plane boundary.
+with integrable logarithmic integrand, and for a {lean}`g` agreeing with {lean}`h` on the open
+interval and at both endpoints, the logarithmic integral of {lean}`g` is integrable and evaluates to
+the difference of its endpoint logarithms — even when the endpoint values sit on the slit-plane
+boundary.
 
-The conclusion is about `g`, which is otherwise unconstrained: it is the agreement with `h`, at
-the endpoints as well as inside, that carries the regularity across. -/
+The conclusion is about {lean}`g`, which is otherwise unconstrained: it is the agreement with
+{lean}`h`, at the endpoints as well as inside, that carries the regularity across. -/
 theorem intervalIntegrable_deriv_div_and_integral_deriv_div_eq_log_sub_log_of_im_nonneg {P : Set ℝ}
     (hP : P.Countable) (hh_cont : ContinuousOn h (Set.uIcc a b))
     (hh_diff : ∀ t ∈ Set.Ioo (min a b) (max a b) \ P, DifferentiableAt ℝ h t)
@@ -319,12 +342,13 @@ theorem intervalIntegrable_deriv_div_and_integral_deriv_div_eq_log_sub_log_of_im
     (fun t ht ↦ (hh_diff t ht).hasDerivAt.clog_real (hh_slit t ht.1))
     hh_int heq heq_a heq_b
 
-/-- **The boundary-tolerant logarithmic FTC, lower form**: for a comparison function `h`
+/-- *The boundary-tolerant logarithmic FTC, lower form*: for a comparison function {lean}`h`
 continuous on the closed interval, differentiable on the open one off a countable set, with
 integrable logarithmic integrand, confined to the closed lower half-plane, nonvanishing at the
-endpoints and whose negation is slit-plane-valued strictly between them, and for a `g` agreeing
-with `h` on the open interval and at both endpoints, the logarithmic integral of `g` is
-integrable and evaluates to the difference of the endpoint logarithms of the negations. -/
+endpoints and whose negation is slit-plane-valued strictly between them, and for a {lean}`g`
+agreeing with {lean}`h` on the open interval and at both endpoints, the logarithmic integral of
+{lean}`g` is integrable and evaluates to the difference of the endpoint logarithms of the negations.
+-/
 theorem intervalIntegrable_deriv_div_and_integral_deriv_div_eq_log_neg_sub_log_neg_of_im_nonpos
     {P : Set ℝ} (hP : P.Countable) (hh_cont : ContinuousOn h (Set.uIcc a b))
     (hh_diff : ∀ t ∈ Set.Ioo (min a b) (max a b) \ P, DifferentiableAt ℝ h t)
@@ -348,16 +372,16 @@ theorem intervalIntegrable_deriv_div_and_integral_deriv_div_eq_log_neg_sub_log_n
     (by simp only [Pi.neg_apply, heq_a]) (by simp only [Pi.neg_apply, heq_b])
   rwa [hderiv_neg g] at hkey
 
-/-- **The comparison logarithmic FTC on the slit plane**: for a comparison function `h` that
-stays in the slit plane on the whole oriented closed interval — endpoints included — is
-continuous there, is differentiable strictly inside off a countable exceptional set `P`, and
-has interval-integrable logarithmic derivative, and for a `g` agreeing with `h` on the open
-interval and at both endpoints, the logarithmic integral of `g` is integrable and evaluates
-to the difference of its endpoint logarithms.
+/-- *The comparison logarithmic FTC on the slit plane*: for a comparison function {lean}`h` that
+stays in the slit plane on the whole oriented closed interval — endpoints included — is continuous
+there, is differentiable strictly inside off a countable exceptional set {lean}`P`, and has
+interval-integrable logarithmic derivative, and for a {lean}`g` agreeing with {lean}`h` on the open
+interval and at both endpoints, the logarithmic integral of {lean}`g` is integrable and evaluates to
+the difference of its endpoint logarithms.
 
-Integrability of `deriv h / h` is assumed rather than derived: callers that have a continuous
-derivative and nonvanishing `h` get it from `ContinuousOn.div` plus
-`ContinuousOn.intervalIntegrable`.
+Integrability of {lean}`deriv h / h` is assumed rather than derived: callers that have a continuous
+derivative and nonvanishing {lean}`h` get it from {name}`ContinuousOn.div` plus
+{name}`ContinuousOn.intervalIntegrable`.
 
 This is the sibling of the two half-plane forms above: there the comparison may touch the
 branch cut at an endpoint and is held off it by a half-plane condition, whereas here it is
@@ -376,19 +400,17 @@ theorem intervalIntegrable_deriv_div_and_integral_deriv_div_eq_log_sub_log_of_me
       (hh_slit t (Set.Ioo_subset_Icc_self ht.1)))
     hh_int heq heq_a heq_b
 
-/-- **The comparison logarithmic FTC on the slit plane, ordered-interval form.** The form
-callers actually have to hand: an oriented interval `a ≤ b`, a comparison function `h`
-continuous with continuous derivative on `Icc a b`, slit-plane-valued there and
-differentiable strictly inside, and a `g` agreeing with `h` on `Ioo a b` and at both
-endpoints.
+/-- *The comparison logarithmic FTC on the slit plane, ordered-interval form.* The form callers
+actually have to hand: an oriented interval $`a \le b`, a comparison function {lean}`h` continuous
+with continuous derivative on {lean}`Icc a b`, slit-plane-valued there and differentiable strictly
+inside, and a {lean}`g` agreeing with {lean}`h` on {lean}`Ioo a b` and at both endpoints.
 
-Integrability of `deriv h / h` is derived rather than assumed — slit-plane confinement
-already forces `h` to be nonvanishing — and the interval hypotheses read on `Set.Icc a b`
-and `Set.Ioo a b` instead of through `min` and `max`. Everything else is
-`intervalIntegrable_deriv_div_and_integral_deriv_div_eq_log_sub_log_of_mem_slitPlane`, which
-remains the general statement to reach for when the interval is unoriented, the
-exceptional set is nonempty, or integrability comes from somewhere other than a continuous
-derivative. -/
+Integrability of {lean}`deriv h / h` is derived rather than assumed — slit-plane confinement already
+forces {lean}`h` to be nonvanishing — and the interval hypotheses read on {lean}`Set.Icc a b` and
+{lean}`Set.Ioo a b` instead of through {name}`min` and {name}`max`. Everything else is
+{name}`intervalIntegrable_deriv_div_and_integral_deriv_div_eq_log_sub_log_of_mem_slitPlane`, which
+remains the general statement to reach for when the interval is unoriented, the exceptional set is
+nonempty, or integrability comes from somewhere other than a continuous derivative. -/
 theorem intervalIntegrable_deriv_div_and_integral_deriv_div_eq_log_sub_log_of_mem_slitPlane_of_le
     (hab : a ≤ b) (hh_cont : ContinuousOn h (Set.Icc a b))
     (hh_diff : ∀ t ∈ Set.Ioo a b, DifferentiableAt ℝ h t)
@@ -406,16 +428,16 @@ theorem intervalIntegrable_deriv_div_and_integral_deriv_div_eq_log_sub_log_of_me
     ((hh_deriv_cont.div hh_cont hne).mono (hu ▸ Set.Subset.rfl)).intervalIntegrable
     (fun t ht ↦ hh_slit t (hu ▸ ht)) (fun t ht ↦ heq (ho ▸ ht)) heq_a heq_b
 
-/-- **The boundary-tolerant logarithmic FTC on an ordered interval, upper form.** The form
-callers usually have: an oriented interval `a ≤ b`, a comparison function `h` continuous with
-continuous derivative and nonvanishing on `Icc a b`, confined to the closed upper half-plane
-there and slit-plane-valued strictly inside, and a `g` agreeing with `h` on `Ioo a b` and at
-both endpoints.
+/-- *The boundary-tolerant logarithmic FTC on an ordered interval, upper form.* The form callers
+usually have: an oriented interval $`a \le b`, a comparison function {lean}`h` continuous with
+continuous derivative and nonvanishing on {lean}`Icc a b`, confined to the closed upper half-plane
+there and slit-plane-valued strictly inside, and a {lean}`g` agreeing with {lean}`h` on
+{lean}`Ioo a b` and at both endpoints.
 
-Integrability of `deriv h / h` is derived from the continuous derivative and the
-nonvanishing rather than assumed, and the interval hypotheses read on `Set.Icc a b` and
-`Set.Ioo a b` instead of through `min` and `max`. Everything else is
-`intervalIntegrable_deriv_div_and_integral_deriv_div_eq_log_sub_log_of_im_nonneg`, which
+Integrability of {lean}`deriv h / h` is derived from the continuous derivative and the
+nonvanishing rather than assumed, and the interval hypotheses read on {lean}`Set.Icc a b` and
+{lean}`Set.Ioo a b` instead of through {name}`min` and {name}`max`. Everything else is
+{name}`intervalIntegrable_deriv_div_and_integral_deriv_div_eq_log_sub_log_of_im_nonneg`, which
 stays the statement to reach for on an unoriented interval or a nonempty exceptional set. -/
 theorem intervalIntegrable_deriv_div_and_integral_deriv_div_eq_log_sub_log_of_im_nonneg_of_le
     (hab : a ≤ b) (hh_cont : ContinuousOn h (Set.Icc a b))
@@ -439,9 +461,10 @@ theorem intervalIntegrable_deriv_div_and_integral_deriv_div_eq_log_sub_log_of_im
 
 end BoundaryTolerant
 
-/-- **Slit-plane evaluation of an index integral.** If `γ` agrees on the open interval and at both
-endpoints with a comparison curve `h` whose difference `h · - s` stays in `Complex.slitPlane`, the
-index integral of `γ` about `s` telescopes through the principal branch of the logarithm.
+/-- *Slit-plane evaluation of an index integral.* If {lean}`γ` agrees on the open interval and at
+both endpoints with a comparison curve {lean}`h` whose difference $`h \cdot - s` stays in
+{name}`Complex.slitPlane`, the index integral of {lean}`γ` about {lean}`s` telescopes through the
+principal branch of the logarithm.
 
 The comparison shape is what makes this usable at a corner: a piecewise curve need not be
 differentiable at a junction, but it may agree with a smooth piece on each side of it. -/

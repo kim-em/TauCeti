@@ -9,29 +9,33 @@ public import TauCeti.Analysis.Contour.Crossing.Decomposition
 public import TauCeti.Analysis.Contour.Crossing.ExitWindow
 public import TauCeti.Analysis.Contour.Crossing.Finiteness
 import TauCeti.Analysis.Contour.Crossing.Windows
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The winding decomposition of an immersed contour
 
-This file completes Hungerbühler--Wasem Proposition 2.2.  A closed piecewise-`C¹` immersion
-meets a point `s` at finitely many parameter values.  Provided the basepoint avoids `s`, we choose
+This file completes Hungerbühler--Wasem Proposition 2.2.  A closed piecewise-$`C^1` immersion
+meets a point $`s` at finitely many parameter values.  Provided the basepoint avoids $`s`, we choose
 one common parameter radius around those crossings and then one common spatial exit radius.  The
 corresponding first-exit windows are pairwise disjoint.  Replacing each window by its circular cap
-produces a closed piecewise-`C¹` curve avoiding `s`, and
+produces a closed piecewise-$`C^1` curve avoiding $`s`, and
 
-`n_s(γ) = n_s(excised γ) + ∑ₜ crossingAngle γ t / (2π)`.
+$`n_s(\gamma) = n_s(\operatorname{excised}(\gamma)) + \sum_t \operatorname{crossingAngle}(\gamma, t) / (2\pi)`.
 
-The construction combines the finite-window accounting theorem in `Crossing.Decomposition` with
-the canonical equal-radius windows and their local principal-value calculation from
-`Crossing.ExitWindow`.  The point-avoiding curve in the conclusion is the curve denoted
-`\tilde{Λ}` by Hungerbühler and Wasem.
+The construction combines the finite-window accounting theorem in
+{module}`TauCeti.Analysis.Contour.Crossing.Decomposition` with the canonical equal-radius windows
+and their local principal-value calculation from
+{module}`TauCeti.Analysis.Contour.Crossing.ExitWindow`. The point-avoiding curve in the conclusion
+is the curve denoted $`\tilde{\Lambda}` by Hungerbühler and Wasem.
 
 ## Main results
 
-* `TauCeti.Contour.IsPwC1ImmersionOn.exists_crossingDecomposition` -- HW Proposition 2.2,
-  including an explicit closed, piecewise-`C¹`, point-avoiding excised curve.
-* `TauCeti.Contour.IsPwC1ImmersionOn.exists_avoiding_curve_windingNumber_eq` -- curve existence form
-  of Hungerbühler--Wasem Proposition 2.2.
+* {forward}`TauCeti.Contour.IsPwC1ImmersionOn.exists_crossingDecomposition` -- HW Proposition 2.2,
+  including an explicit closed, piecewise-$`C^1`, point-avoiding excised curve.
+* {forward}`TauCeti.Contour.IsPwC1ImmersionOn.exists_avoiding_curve_windingNumber_eq` -- curve
+  existence form of Hungerbühler--Wasem Proposition 2.2.
 
 ## References
 
@@ -41,9 +45,9 @@ the canonical equal-radius windows and their local principal-value calculation f
 ## Provenance
 
 Independently reconstructed from Tau Ceti's exit-window and finite-excision APIs.  No external
-formalization is vendored.  The AINTLIB `LeanModularForms` development (Apache-2.0) is the existing
-source for this area; its `ForMathlib/HungerbuhlerWasem/Crossing.lean` was consulted at revision
-`340875a` for the mathematical decomposition statement.
+formalization is vendored.  The AINTLIB LeanModularForms development (Apache-2.0) is the existing
+source for this area; its file ForMathlib/HungerbuhlerWasem/Crossing.lean was consulted at revision
+340875a for the mathematical decomposition statement.
 -/
 
 public section
@@ -54,11 +58,12 @@ namespace TauCeti.Contour
 
 open Filter Set Topology
 
-/-- **Choosing the crossing windows.** For a finite set `T` of the crossings of an immersion `γ`
-with `s`, there are a common parameter radius `δ`, a common spatial exit radius `ε` and one-sided
-derivative limits `L_R t`, `L_L t` at each crossing `t ∈ T`, such that the windows of
-`TauCeti.Contour.exitCapWindows` lie inside `(a, b)`, are separated, contain their crossings and
-have the Cauchy principal value of `(z - s)⁻¹` computed by `TauCeti.Contour.exitCapWindow`. -/
+/-- *Choosing the crossing windows.* For a finite set {lean}`T` of the crossings of an immersion
+{lean}`γ` with {lean}`s`, there are a common parameter radius $`\delta`, a common spatial exit
+radius $`\varepsilon` and one-sided derivative limits $`L_R t`, $`L_L t` at each crossing
+$`t \in T`, such that the windows of {name}`TauCeti.Contour.exitCapWindows` lie inside $`(a, b)`,
+are separated, contain their crossings and have the Cauchy principal value of $`(z - s)^{-1}`
+computed by {name}`TauCeti.Contour.exitCapWindow`. -/
 private theorem exists_exitCapWindows_data {γ : ℝ → ℂ} {a b : ℝ} {s : ℂ}
     (h_imm : IsPwC1ImmersionOn γ a b) (hab : a < b) (hclosed : γ a = γ b) (hbase : γ a ≠ s)
     {T : Finset ℝ} (hT_mem : ∀ {t : ℝ}, t ∈ T ↔ t ∈ Icc a b ∧ γ t = s) :
@@ -115,9 +120,10 @@ private theorem exists_exitCapWindows_data {γ : ℝ → ℂ} {a b : ℝ} {s : �
         (by linarith [(hendpoints t ht).2]) ε hε (hεends t ht).1
         (hεends t ht).2⟩
 
-/-- **Geometry of the exit windows.** The windows of `TauCeti.Contour.exitCapWindows` built from
-radii `δ`, `ε` as in `exists_exitCapWindows_data` are ordered, lie inside `(a, b)` with
-nonempty interior, have nonzero radius, and cover every parameter at which `γ` meets `s`. -/
+/-- *Geometry of the exit windows.* The windows of {name}`TauCeti.Contour.exitCapWindows` built from
+radii {lean}`δ`, {lean}`ε` as in {name}`exists_exitCapWindows_data` are ordered, lie inside
+$`(a, b)` with nonempty interior, have nonzero radius, and cover every parameter at which {lean}`γ`
+meets {lean}`s`. -/
 private theorem exitCapWindows_geometry {γ : ℝ → ℂ} {a b : ℝ} {s : ℂ} {T : Finset ℝ} {δ ε : ℝ}
     {L_R L_L : ℝ → ℂ} (hδ : 0 < δ) (hε : 0 < ε) (hat : ∀ t ∈ T, γ t = s)
     (hcomplete : ∀ t ∈ Icc a b, γ t = s → t ∈ T) (hend : ∀ t ∈ T, a + δ < t ∧ t < b - δ)
@@ -146,9 +152,9 @@ private theorem exitCapWindows_geometry {γ : ℝ → ℂ} {a b : ℝ} {s : ℂ}
   · have htT := hcomplete t ht heq
     exact houtside _ (mem_exitCapWindows_iff.mpr ⟨t, htT, rfl⟩) (hcrossing_inside t htT)
 
-/-- **Local contributions of the exit windows.** The Cauchy principal values over the windows of
-`TauCeti.Contour.exitCapWindows` exist, and their local contributions sum to the crossing angles
-divided by `2π`. -/
+/-- *Local contributions of the exit windows.* The Cauchy principal values over the windows of
+{name}`TauCeti.Contour.exitCapWindows` exist, and their local contributions sum to the crossing
+angles divided by $`2\pi`. -/
 private theorem exitCapWindows_localContribution_sum {γ : ℝ → ℂ} {s : ℂ}
     {T : Finset ℝ} {δ ε : ℝ} {L_R L_L : ℝ → ℂ} (hδ : 0 < δ) (hε : 0 < ε)
     (hat : ∀ t ∈ T, γ t = s) (hγ_window : ∀ t ∈ T, ContinuousOn γ (Icc (t - δ) (t + δ)))
@@ -183,14 +189,14 @@ private theorem exitCapWindows_localContribution_sum {γ : ℝ → ℂ} {s : ℂ
     push_cast
     rfl
 
-/-- **Hungerbühler--Wasem Proposition 2.2 (winding decomposition).**  Let `γ` be a closed
-piecewise-`C¹` immersion on `[a, b]`, with a basepoint away from `s`.  There is a finite ordered
-family of disjoint crossing windows whose circular-cap excision is again piecewise `C¹`, is
-closed, and avoids `s`.  Its winding number accounts for the integer part of the original winding
-number; each crossing contributes its geometric angle divided by `2π`.
+/-- *Hungerbühler--Wasem Proposition 2.2 (winding decomposition).* Let {lean}`γ` be a closed
+piecewise-$`C^1` immersion on $`[a, b]`, with a basepoint away from {lean}`s`. There is a finite
+ordered family of disjoint crossing windows whose circular-cap excision is again piecewise $`C^1`,
+is closed, and avoids {lean}`s`. Its winding number accounts for the integer part of the original
+winding number; each crossing contributes its geometric angle divided by $`2\pi`.
 
 The sum is indexed by the canonical finite crossing set supplied by
-`IsPwC1ImmersionOn.finite_crossings`. -/
+{name}`IsPwC1ImmersionOn.finite_crossings`. -/
 theorem IsPwC1ImmersionOn.exists_crossingDecomposition
     {γ : ℝ → ℂ} {a b : ℝ} {s : ℂ} (h_imm : IsPwC1ImmersionOn γ a b) (hab : a < b)
     (hclosed : γ a = γ b) (hbase : γ a ≠ s) :
@@ -248,10 +254,10 @@ theorem IsPwC1ImmersionOn.exists_crossingDecomposition
     hradius havoid hpv_exists).trans
       (congrArg (windingNumber (exciseCrossings γ s windows) a b s + ·) hlocal_sum)
 
-/-- **Hungerbühler--Wasem Proposition 2.2 (winding decomposition, curve existence form).**
-For a closed piecewise-`C¹` immersion `γ` based away from `s`, there exists an avoiding closed
-piecewise-`C¹` curve `γ₀` whose winding number differs from `γ`'s by the canonical finite sum of
-crossing angles divided by `2π`. -/
+/-- *Hungerbühler--Wasem Proposition 2.2 (winding decomposition, curve existence form).* For a
+closed piecewise-$`C^1` immersion {lean}`γ` based away from {lean}`s`, there exists an avoiding
+closed piecewise-$`C^1` curve $`\gamma_0` whose winding number differs from {lean}`γ`'s by the
+canonical finite sum of crossing angles divided by $`2\pi`. -/
 theorem IsPwC1ImmersionOn.exists_avoiding_curve_windingNumber_eq
     {γ : ℝ → ℂ} {a b : ℝ} {s : ℂ} (h_imm : IsPwC1ImmersionOn γ a b) (hab : a < b)
     (hclosed : γ a = γ b) (hbase : γ a ≠ s) :

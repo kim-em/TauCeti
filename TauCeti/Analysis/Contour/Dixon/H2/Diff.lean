@@ -10,29 +10,35 @@ import TauCeti.Analysis.Contour.Curve.Distance
 import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.FDeriv.Measurable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Holomorphy of Dixon's `h₂` off the curve
+# Holomorphy of Dixon's $`h_2` off the curve
 
-Dixon's `h₂` integral `dixonH2 f γ a b w = ∫ t in a..b, f (γ t) / (γ t - w) * deriv γ t` is
-holomorphic in the point `w`, at every `w` off the curve. This is the Cauchy-type half of the
+Dixon's $`h_2` integral
+{forward_lean (ns := TauCeti.Contour)}`dixonH2 f γ a b w = ∫ t in a..b, f (γ t) / (γ t - w) * deriv γ t`
+is holomorphic in the point $`w`, at every $`w` off the curve. This is the Cauchy-type half of the
 analyticity of Dixon's glued function.
 
 ## Main results
 
-* `TauCeti.Contour.hasDerivAt_dixonH2` — at every point `w` off the curve,
-  `fun w ↦ dixonH2 f γ a b w` has complex derivative
-  `∫ t in a..b, f (γ t) / (γ t - w) ^ 2 * deriv γ t`, given continuity of `γ` on the interval,
-  with no integrability hypothesis (when the numerator `f (γ ·) * deriv γ` is not integrable,
-  every integral involved is `0`).
+* {forward}`TauCeti.Contour.hasDerivAt_dixonH2` — at every point $`w` off the curve,
+  {forward_lean (ns := TauCeti.Contour)}`fun w ↦ dixonH2 f γ a b w` has complex derivative
+  $`\int_{a}^{b} \frac{f(\gamma(t))}{(\gamma(t) - w)^2} \cdot \operatorname{deriv}(\gamma)(t) \, dt`,
+  given continuity of $`\gamma` on the interval, with no integrability hypothesis (when the
+  numerator $`f(\gamma \cdot) \cdot \operatorname{deriv}(\gamma)` is not integrable, every integral
+  involved is $`0`).
 
 ## Provenance
 
-Adapted from `dixonH2_differentiableAt` / `dixonH2_differentiableAt_of_regular` in `DixonDiff.lean`
-of the AINTLIB `LeanModularForms` development, restated for a raw `γ : ℝ → ℂ` on an oriented
-interval and phrased without any integrability hypothesis: the source assumes a continuous `f` and
-an integrable `deriv γ`, and neither is needed here. See J. D. Dixon, *A brief proof of Cauchy's
-integral theorem* (1971).
+Adapted from the source's differentiability lemma for the Dixon function $`H_2` / its variant for
+regular curves in the source file on Dixon differentiability of the AINTLIB LeanModularForms
+development, restated for a raw $`\gamma : \mathbb{R} \to \mathbb{C}` on an oriented interval and
+phrased without any integrability hypothesis: the source assumes a continuous $`f` and an integrable
+$`\operatorname{deriv}(\gamma)`, and neither is needed here. See J. D. Dixon, *A brief proof of
+Cauchy's integral theorem* (1971).
 -/
 
 public section
@@ -47,13 +53,14 @@ section
 
 variable {f : ℂ → ℂ} {γ : ℝ → ℂ} {a b : ℝ} {w : ℂ}
 
-/-- The `w`-derivative of a single pole factor: `w' ↦ (z - w')⁻¹ · c` has derivative
-`(z - w)⁻¹ ^ 2 · c` at `w` whenever `z ≠ w`. -/
+/-- The {lean}`w`-derivative of a single pole factor: $`w' \mapsto (z - w')^{-1} \cdot c` has
+derivative $`(z - w{)^{-1}}^2 \cdot c` at {lean}`w` whenever $`z \ne w`. -/
 private theorem h2_pole_hasDerivAt (c z w : ℂ) (hne : z - w ≠ 0) :
     HasDerivAt (fun w' ↦ (z - w')⁻¹ * c) ((z - w)⁻¹ ^ 2 * c) w :=
   ((((hasDerivAt_id' w).const_sub z).inv hne).congr_deriv (by rw [inv_pow]; ring)).mul_const c
 
-/-- The pole factor `(γ · - w')⁻¹` is continuous on `uIcc a b` when `w'` is off the curve. -/
+/-- The pole factor $`(\gamma \cdot - w')^{-1}` is continuous on {lean}`uIcc a b` when {lean}`w'` is
+off the curve. -/
 private theorem h2_kernel_continuousOn (hγ_cont : ContinuousOn γ (uIcc a b)) {w' : ℂ}
     (hoff : ∀ t ∈ uIcc a b, γ t ≠ w') : ContinuousOn (fun t ↦ (γ t - w')⁻¹) (uIcc a b) :=
   (hγ_cont.sub continuousOn_const).inv₀ fun t ht ↦ sub_ne_zero.mpr (hoff t ht)
@@ -64,11 +71,11 @@ private theorem h2_factor_mul_num_aestronglyMeasurable {g : ℝ → ℂ} (hg : C
     AEStronglyMeasurable (fun t ↦ g t * (f (γ t) * deriv γ t)) (volume.restrict (Ι a b)) :=
   ((hg.mono Set.uIoc_subset_uIcc).aestronglyMeasurable measurableSet_uIoc).mul hnum
 
-/-- **The derivative of `dixonH2` in the point, off the curve.** If `γ` is continuous on
-`uIcc a b` and avoids `w` there, then `fun w ↦ dixonH2 f γ a b w` has complex derivative
-`∫ t in a..b, f (γ t) / (γ t - w) ^ 2 * deriv γ t` at `w`. Integrability is not needed: the
-numerator `f (γ ·) * deriv γ` is integrable exactly when the Cauchy integrand is, and otherwise
-every integral involved vanishes. -/
+/-- *The derivative of {name}`dixonH2` in the point, off the curve.* If {lean}`γ` is continuous on
+{lean}`uIcc a b` and avoids {lean}`w` there, then {lean}`fun w ↦ dixonH2 f γ a b w` has complex
+derivative {lean}`∫ t in a..b, f (γ t) / (γ t - w) ^ 2 * deriv γ t` at {lean}`w`. Integrability is
+not needed: the numerator $`f(\gamma \cdot) \cdot \operatorname{deriv}(\gamma)` is integrable
+exactly when the Cauchy integrand is, and otherwise every integral involved vanishes. -/
 theorem hasDerivAt_dixonH2 (hγ_cont : ContinuousOn γ (uIcc a b))
     (hoff : ∀ t ∈ uIcc a b, γ t ≠ w) :
     HasDerivAt (dixonH2 f γ a b) (∫ t in a..b, f (γ t) / (γ t - w) ^ 2 * deriv γ t) w := by

@@ -13,23 +13,25 @@ import TauCeti.MeasureTheory.Function.Lp.ApproximateIdentity.Basic
 import TauCeti.Analysis.Calculus.BumpFunction.Convolution
 import Mathlib.Topology.MetricSpace.Thickening
 
+set_option doc.verso true
+
 /-!
 # Interior test bounds for a distributional Cauchy–Riemann equation
 
-For `1 < p < ∞`, an `Lᵖ` solution of the normalized distributional equation
-`barpartial u = f`, with `f ∈ Lᵖ`, has directional distributional derivatives bounded on
-smaller domains by the conjugate `Lᵠ` test norm. The equation is imposed as an integral
-identity, and no weak derivative of the solution is assumed. Coefficients may lie in any
-complex Hilbert space. The solution remainder may instead be measured in any larger exponent,
-including infinity, even on an unbounded outer domain.
+For $`1 < p < \infty`, an $`L^p` solution of the normalized distributional equation
+$`\operatorname{barpartial}(u) = f`, with $`f \in L^p`, has directional distributional derivatives
+bounded on smaller domains by the conjugate $`L^q` test norm. The equation is imposed as an integral
+identity, and no weak derivative of the solution is assumed. Coefficients may lie in any complex
+Hilbert space. The solution remainder may instead be measured in any larger exponent, including
+infinity, even on an unbounded outer domain.
 
 The proof mollifies zero extensions inside the original domain, uses the classical interior
 Cauchy–Riemann estimate and the normalized-bump contraction, and passes to the limit in the
-test pairings. The resulting test bound is the input to `Lᵖ` weak-derivative representation.
+test pairings. The resulting test bound is the input to $`L^p` weak-derivative representation.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.
 -/
 
@@ -111,7 +113,7 @@ private theorem eLpNorm_fderiv_indicator_convolution_le [Fact (1 ≤ p)]
       rw [eLpNorm_indicator_eq_eLpNorm_restrict U.isOpen.measurableSet.nullMeasurableSet,
         eLpNorm_indicator_eq_eLpNorm_restrict U.isOpen.measurableSet.nullMeasurableSet]
 
-/-- An `Lᵖ` distributional Cauchy–Riemann solution with nonzero `Lᵖ` source has directional
+/-- An $`L^p` distributional Cauchy–Riemann solution with nonzero $`L^p` source has directional
 weak-derivative test bounds on a smaller neighborhood of every compact subset. The bound uses
 the conjugate test exponent and assumes no classical or weak differentiability of the solution. -/
 theorem exists_enorm_integral_lineDeriv_smul_le_of_integral_conjWirtingerDeriv_eq
@@ -179,9 +181,9 @@ theorem exists_enorm_integral_lineDeriv_smul_le_of_integral_conjWirtingerDeriv_e
         (φ.tsupport_subset hm)))) v, zero_smul]
   rwa [heq] at hfinal
 
-/-- On any outer domain, the solution remainder may be measured in any larger `Lʳ` exponent.
+/-- On any outer domain, the solution remainder may be measured in any larger $`L^r` exponent.
 Exponent embedding is used only on a relatively compact neighborhood of the compact set;
-the source still needs only `Lᵖ` integrability. -/
+the source still needs only $`L^p` integrability. -/
 theorem exists_enorm_integral_lineDeriv_smul_le_of_integral_conjWirtingerDeriv_eq_of_le
     (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞)) {r : ℝ≥0∞} (hpr : p ≤ r)
     {U : Opens ℂ} {K : Set ℂ}

@@ -19,61 +19,72 @@ import TauCeti.Analysis.Contour.Cycle.Fubini
 import TauCeti.Analysis.Contour.Winding.Number.Rectangle
 import TauCeti.MeasureTheory.Integral.Circle.Integral
 import TauCeti.Topology.MetricSpace.SeparatedBalls
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cauchy boundary integral identities on rectangles and L-shaped half-strips
 
 This file establishes Cauchy-type integral identities on axis-parallel rectangles and left-infinite
 L-shaped half-strips in the presence of finitely many isolated singularities. Unlike the residue
-theorem, no meromorphy and no open neighbourhood of the closed region are assumed: the function
-need only be continuous on the closed region off the finite singular set `P` and complex
-differentiable on its interior off `P`, so points of `P` may be essential singularities. The
-circle-sum and L-shaped theorems are stated for functions valued in an arbitrary complex normed
-space `E`, matching Mathlib's
-`Complex.integral_boundary_rect_eq_zero_of_continuousOn_of_differentiableOn`; the kernel identities
-concern the `ℂ`-valued Cauchy kernel `z ↦ (z - w)⁻¹`.
+theorem, no meromorphy and no open neighbourhood of the closed region are assumed: the function need
+only be continuous on the closed region off the finite singular set $`P` and complex differentiable
+on its interior off $`P`, so points of $`P` may be essential singularities. The circle-sum and
+L-shaped theorems are stated for functions valued in an arbitrary complex normed space $`E`,
+matching Mathlib's
+{name}`Complex.integral_boundary_rect_eq_zero_of_continuousOn_of_differentiableOn`; the kernel
+identities concern the $`\mathbb{C}`-valued Cauchy kernel $`z \mapsto (z - w)^{-1}`.
 
-For a closed rectangle `[σ₁, σ₂] ×ℂ [t₁, t₂]` containing pairwise disjoint closed discs
-`Metric.closedBall ρ r` (`r > 0`) in its interior, subtracting the exterior Cauchy integrals
-`z ↦ (2πi)⁻¹ • ∮ w in C(ρ, r), (z - w)⁻¹ • f w` removes every singularity by the two-circle
-annulus Cauchy formula, reducing the rectangle boundary integral to `∑ ρ ∈ P, ∮ z in C(ρ, r), f z`
-via Fubini's theorem for contour cycles (`TauCeti.Contour.Cycle.integral_integral_swap`). Combining
-this on `[-X, σ₂] ×ℂ [Im w, t₂]` with Cauchy's theorem on `[Re w, σ₂] ×ℂ [t₁, Im w]` and letting
-`X → ∞` shifts a finite vertical segment on `Re s = σ₂` to an L-shaped contour running to
-`Re s = -∞`, without requiring holomorphy or decay in the removed lower-left block.
+For a closed rectangle $`[\sigma_1, \sigma_2] \times\mathbb{C} [t_1, t_2]` containing pairwise
+disjoint closed discs $`\operatorname{closedBall}(\rho, r)` ($`r > 0`) in its interior, subtracting
+the exterior Cauchy integrals $`z \mapsto (2\pi i)^{-1} \oint_{C(\rho, r)} (z - w)^{-1} f(w) \, dw`
+removes every singularity by the two-circle annulus Cauchy formula, reducing the rectangle boundary
+integral to $`\sum_{\rho \in P} \oint_{C(\rho, r)} f(z) \, dz` via Fubini's theorem for contour
+cycles ({name}`TauCeti.Contour.Cycle.integral_integral_swap`). Combining this on
+$`[-X, \sigma_2] \times\mathbb{C} [\operatorname{Im} w, t_2]` with Cauchy's theorem on
+$`[\operatorname{Re} w, \sigma_2] \times\mathbb{C} [t_1, \operatorname{Im} w]` and letting
+$`X \to \infty` shifts a finite vertical segment on $`\operatorname{Re} s = \sigma_2` to an L-shaped
+contour running to $`\operatorname{Re} s = -\infty`, without requiring holomorphy or decay in the
+removed lower-left block.
 
 ## Main results
 
-* `TauCeti.Contour.integral_rectPolygon_sub_inv`: the cycle integral of the Cauchy kernel
-  `z ↦ (z - w)⁻¹` around `(rectPolygon z₀ w₀).contourCycle` about an interior point `w` equals
-  `2πi`, with four-edge corollary `TauCeti.Contour.integral_boundary_rect_sub_inv`.
-* `TauCeti.Contour.integral_rectPolygon_eq_sum_circleIntegral`: the cycle integral of `f` around
-  `(rectPolygon z₀ w₀).contourCycle` equals the sum of circle integrals around pairwise disjoint
-  discs enclosing the isolated singularities `P`, with four-edge corollary
-  `TauCeti.Contour.rectangle_boundary_integral_eq_sum_circleIntegral`.
-* `TauCeti.Contour.intervalIntegral_vertical_eq_truncated_lShaped_add_sum_circleIntegral`:
-  finite-cutoff L-shaped contour shift from `Re s = σ₂` to a left vertical edge at `Re s = σ₁`.
-* `TauCeti.Contour.vertical_integral_eq_lShaped_add_sum_circleIntegral`: shifting a vertical
-  segment integral to an L-shaped contour running to `Re s = -∞` plus circle integrals around
-  isolated singularities in the upper half-strip.
+* {forward}`TauCeti.Contour.integral_rectPolygon_sub_inv`: the cycle integral of the Cauchy kernel
+  $`z \mapsto (z - w)^{-1}` around the contour cycle of the rectangle polygon with corners $`z_0`
+  and $`w_0` about an interior point $`w` equals $`2\pi i`, with four-edge corollary
+  {forward}`TauCeti.Contour.integral_boundary_rect_sub_inv`.
+* {forward}`TauCeti.Contour.integral_rectPolygon_eq_sum_circleIntegral`: the cycle integral of $`f`
+  around the contour cycle of the rectangle polygon with corners $`z_0` and $`w_0` equals the sum of
+  circle integrals around pairwise disjoint discs enclosing the isolated singularities $`P`, with
+  four-edge corollary {forward}`TauCeti.Contour.rectangle_boundary_integral_eq_sum_circleIntegral`.
+* {forward}`TauCeti.Contour.intervalIntegral_vertical_eq_truncated_lShaped_add_sum_circleIntegral`:
+  finite-cutoff L-shaped contour shift from $`\operatorname{Re} s = \sigma_2` to a left vertical
+  edge at $`\operatorname{Re} s = \sigma_1`.
+* {forward}`TauCeti.Contour.vertical_integral_eq_lShaped_add_sum_circleIntegral`: shifting a
+  vertical segment integral to an L-shaped contour running to $`\operatorname{Re} s = -\infty` plus
+  circle integrals around isolated singularities in the upper half-strip.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Ch. 4.
-* S. Lang, *Complex Analysis* (GTM 103), Ch. IV–V.
+* L. Ahlfors, _Complex Analysis_, Ch. 4.
+* S. Lang, _Complex Analysis_ (GTM 103), Ch. IV–V.
 
 ## Provenance
 
-The statements of `rectangle_boundary_integral_eq_sum_circleIntegral` and
-`vertical_integral_eq_lShaped_add_sum_circleIntegral` follow the contour-integration and L-shaped
-contour shift formulations in T. Tao and contributors, *IEANTN: Integrated Explicit Analytic Number
-Theory Network* (<https://github.com/teorth/IEANTN>, Apache-2.0), nodes ContourIntegration v1 and
-CH2 v4 at commit 466b41b28ecc224398cf53a99c5fe9618131398b:
-<https://github.com/teorth/IEANTN/blob/466b41b28ecc224398cf53a99c5fe9618131398b/IEANTN/Nodes/ContourIntegration/v1/Conclusions.lean>
+The statements of
+{forward (full := TauCeti.Contour.rectangle_boundary_integral_eq_sum_circleIntegral)}`rectangle_boundary_integral_eq_sum_circleIntegral`
 and
-<https://github.com/teorth/IEANTN/blob/466b41b28ecc224398cf53a99c5fe9618131398b/IEANTN/Nodes/CH2/v4/Conclusions.lean>,
-here generalized to arbitrary complex normed-space-valued functions and to continuity on the
-closed region with complex differentiability on its interior off the singular set.
+{forward (full := TauCeti.Contour.vertical_integral_eq_lShaped_add_sum_circleIntegral)}`vertical_integral_eq_lShaped_add_sum_circleIntegral`
+follow the contour-integration and L-shaped contour shift formulations in T. Tao and contributors,
+*IEANTN: Integrated Explicit Analytic Number Theory Network*
+({url}`https://github.com/teorth/IEANTN`, Apache-2.0), nodes ContourIntegration v1 and CH2 v4 at
+commit 466b41b28ecc224398cf53a99c5fe9618131398b:
+{url}`https://github.com/teorth/IEANTN/blob/466b41b28ecc224398cf53a99c5fe9618131398b/IEANTN/Nodes/ContourIntegration/v1/Conclusions.lean`
+and
+{url}`https://github.com/teorth/IEANTN/blob/466b41b28ecc224398cf53a99c5fe9618131398b/IEANTN/Nodes/CH2/v4/Conclusions.lean`,
+here generalized to arbitrary complex normed-space-valued functions and to continuity on the closed
+region with complex differentiability on its interior off the singular set.
 -/
 
 public section
@@ -87,9 +98,10 @@ namespace TauCeti.Contour
 
 section Kernel
 
-/-- **Cauchy kernel cycle integral on a rectangle.** For a point `w` in the open rectangle
-`(z₀.re, w₀.re) ×ℂ (z₀.im, w₀.im)`, the cycle integral of `z ↦ (z - w)⁻¹` around
-`(rectPolygon z₀ w₀).contourCycle` equals `2πi`. -/
+/-- *Cauchy kernel cycle integral on a rectangle.* For a point {lean}`w` in the open rectangle
+$`(\operatorname{Re} z_0, \operatorname{Re} w_0) \times\mathbb{C} (\operatorname{Im} z_0, \operatorname{Im} w_0)`,
+the cycle integral of $`z \mapsto (z - w)^{-1}` around {lean}`(rectPolygon z₀ w₀).contourCycle`
+equals $`2\pi i`. -/
 theorem integral_rectPolygon_sub_inv {z₀ w₀ w : ℂ}
     (hw : w ∈ Ioo z₀.re w₀.re ×ℂ Ioo z₀.im w₀.im) :
     Cycle.integral (fun z ↦ (z - w)⁻¹) (rectPolygon z₀ w₀).contourCycle = 2 * π * I := by
@@ -111,9 +123,10 @@ theorem integral_rectPolygon_sub_inv {z₀ w₀ w : ℂ}
   rw [(rectPolygon z₀ w₀).integral_contourCycle_eq_integral_boundaryParam, Nat.cast_ofNat,
     ← rectBoundary_def, hint]
 
-/-- **Cauchy kernel integral on a rectangle boundary.** Four-edge corollary of
-`integral_rectPolygon_sub_inv`: for a point `w` in the open rectangle `(σ₁, σ₂) ×ℂ (t₁, t₂)`,
-Mathlib's four-edge boundary expression for `z ↦ (z - w)⁻¹` equals `2πi`. -/
+/-- *Cauchy kernel integral on a rectangle boundary.* Four-edge corollary of
+{name}`integral_rectPolygon_sub_inv`: for a point {lean}`w` in the open rectangle
+$`(\sigma_1, \sigma_2) \times\mathbb{C} (t_1, t_2)`, Mathlib's four-edge boundary expression for
+$`z \mapsto (z - w)^{-1}` equals $`2\pi i`. -/
 theorem integral_boundary_rect_sub_inv {σ₁ σ₂ t₁ t₂ : ℝ} {w : ℂ}
     (hw : w ∈ Ioo σ₁ σ₂ ×ℂ Ioo t₁ t₂) :
     (∫ x : ℝ in σ₁..σ₂, ((x : ℂ) + t₁ * I - w)⁻¹) -
@@ -136,10 +149,13 @@ section CircleSum
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
-/-- If the closed disc `closedBall ρ r` (`r > 0`) lies in the open rectangle
-`(z₀.re, w₀.re) ×ℂ (z₀.im, w₀.im)` and `f` is continuous on `sphere ρ r`, then the cycle integral
-around `(rectPolygon z₀ w₀).contourCycle` of the exterior Cauchy integral normalized by `(2πi)⁻¹`,
-`z ↦ (2πi)⁻¹ • ∮ w in C(ρ, r), (z - w)⁻¹ • f w`, equals `∮ w in C(ρ, r), f w`. -/
+/-- If the closed disc {lean}`closedBall ρ r` ($`r > 0`) lies in the open rectangle
+$`(\operatorname{Re} z_0, \operatorname{Re} w_0) \times\mathbb{C} (\operatorname{Im} z_0, \operatorname{Im} w_0)`
+and {lean}`f` is continuous on {lean}`sphere ρ r`, then the cycle integral around
+{lean}`(rectPolygon z₀ w₀).contourCycle` of the exterior Cauchy integral normalized by
+$`(2\pi i)^{-1}`, $`z \mapsto (2\pi i)^{-1} \oint_{C(\rho, r)} (z - w)^{-1} f(w) \, dw`, equals
+{lean}`∮ w in C(ρ, r), f w`.
+-/
 private theorem integral_rectPolygon_exteriorCauchy [CompleteSpace E]
     {z₀ w₀ : ℂ} {r : ℝ} (hr : 0 < r) {ρ : ℂ}
     (hρ : closedBall ρ r ⊆ Ioo z₀.re w₀.re ×ℂ Ioo z₀.im w₀.im) {f : ℂ → E}
@@ -179,14 +195,17 @@ private theorem integral_rectPolygon_exteriorCauchy [CompleteSpace E]
   rw [circleIntegral.integral_congr hr.le hinner, circleIntegral.integral_smul,
     inv_smul_smul₀ hne]
 
-/-- **Rectangle cycle integral as a sum of circle integrals.** Let `z₀.re ≤ w₀.re`, `z₀.im ≤ w₀.im`,
-`r > 0`, and let `P` be a finite set whose closed discs `closedBall ρ r` are pairwise disjoint and
-contained in the open rectangle `(z₀.re, w₀.re) ×ℂ (z₀.im, w₀.im)`. If `f : ℂ → E` is continuous
-on the closed rectangle minus `P` and complex differentiable on the open rectangle minus `P`, then
-`Cycle.integral f (rectPolygon z₀ w₀).contourCycle` equals `∑ ρ ∈ P, ∮ z in C(ρ, r), f z`.
+/-- *Rectangle cycle integral as a sum of circle integrals.* Let {lean}`z₀.re ≤ w₀.re`,
+{lean}`z₀.im ≤ w₀.im`, $`r > 0`, and let {lean}`P` be a finite set whose closed discs
+$`\operatorname{closedBall}(\rho, r)` are pairwise disjoint and contained in the open rectangle
+$`(\operatorname{Re} z_0, \operatorname{Re} w_0) \times\mathbb{C} (\operatorname{Im} z_0, \operatorname{Im} w_0)`.
+If $`f : \mathbb{C} \to E` is continuous on the closed rectangle minus {lean}`P` and complex
+differentiable on the open rectangle minus {lean}`P`, then
+{lean}`Cycle.integral f (rectPolygon z₀ w₀).contourCycle` equals
+{lean}`∑ ρ ∈ P, ∮ z in C(ρ, r), f z`.
 
-No open neighbourhood of the closed rectangle and no meromorphy at `P` are assumed, so the points
-of `P` may be essential singularities. -/
+No open neighbourhood of the closed rectangle and no meromorphy at {lean}`P` are assumed, so the
+points of {lean}`P` may be essential singularities. -/
 theorem integral_rectPolygon_eq_sum_circleIntegral
     {z₀ w₀ : ℂ} {r : ℝ} (hre : z₀.re ≤ w₀.re) (him : z₀.im ≤ w₀.im) (hr : 0 < r)
     {P : Finset ℂ} (hP : ∀ ρ ∈ P, closedBall ρ r ⊆ Ioo z₀.re w₀.re ×ℂ Ioo z₀.im w₀.im)
@@ -246,12 +265,14 @@ theorem integral_rectPolygon_eq_sum_circleIntegral
   exact Finset.sum_congr rfl fun ρ hρ ↦
     integral_rectPolygon_exteriorCauchy hr (hP ρ hρ) (hfc_r ρ hρ)
 
-/-- **Rectangle boundary integral as a sum of circle integrals.** Four-edge corollary of
-`integral_rectPolygon_eq_sum_circleIntegral`: for `σ₁ ≤ σ₂`, `t₁ ≤ t₂`, `r > 0`, and a finite set
-`P` whose closed discs `closedBall ρ r` are pairwise disjoint and contained in
-`(σ₁, σ₂) ×ℂ (t₁, t₂)`, if `f : ℂ → E` is continuous on `[σ₁, σ₂] ×ℂ [t₁, t₂] \ P` and complex
-differentiable on `(σ₁, σ₂) ×ℂ (t₁, t₂) \ P`, then Mathlib's four-edge boundary expression equals
-`∑ ρ ∈ P, ∮ z in C(ρ, r), f z`. -/
+/-- *Rectangle boundary integral as a sum of circle integrals.* Four-edge corollary of
+{name}`integral_rectPolygon_eq_sum_circleIntegral`: for $`\sigma_1 \le \sigma_2`, $`t_1 \le t_2`,
+$`r > 0`, and a finite set {lean}`P` whose closed discs $`\operatorname{closedBall}(\rho, r)` are
+pairwise disjoint and contained in $`(\sigma_1, \sigma_2) \times\mathbb{C} (t_1, t_2)`, if
+$`f : \mathbb{C} \to E` is continuous on
+$`[\sigma_1, \sigma_2] \times\mathbb{C} [t_1, t_2] \setminus P` and complex differentiable on
+$`(\sigma_1, \sigma_2) \times\mathbb{C} (t_1, t_2) \setminus P`, then Mathlib's four-edge boundary
+expression equals {lean}`∑ ρ ∈ P, ∮ z in C(ρ, r), f z`. -/
 theorem rectangle_boundary_integral_eq_sum_circleIntegral
     {σ₁ σ₂ t₁ t₂ r : ℝ} (hσ : σ₁ ≤ σ₂) (ht : t₁ ≤ t₂) (hr : 0 < r) {P : Finset ℂ}
     (hP : ∀ ρ ∈ P, closedBall ρ r ⊆ Ioo σ₁ σ₂ ×ℂ Ioo t₁ t₂)
@@ -286,17 +307,22 @@ section LShaped
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
-/-- **Finite-cutoff L-shaped contour shift.** Let `σ₁ ≤ w.re ≤ σ₂`, `t₁ ≤ w.im ≤ t₂`, `r > 0`, and
-let `D` be the truncated strip `{σ₁ ≤ Re s ≤ σ₂, t₁ ≤ Im s ≤ t₂}` with the lower-left block
-`{Re s < Re w, Im s < Im w}` removed. Let `P` be a finite set whose closed discs `closedBall ρ r`
-are pairwise disjoint and lie in `(σ₁, σ₂) ×ℂ (Im w, t₂)`. If `f : ℂ → E` is continuous on `D \ P`
-and complex differentiable on `interior D \ P`, then `i ∫_{t₁}^{t₂} f(σ₂ + iy) dy` equals the
-integral along the truncated L-shaped path `σ₂ + it₁ → Re w + it₁ → w → σ₁ + i Im w`, plus the
-integral along the left vertical edge `σ₁ + i Im w → σ₁ + it₂`, plus
-`∫_{σ₁}^{σ₂} f(x + it₂) dx`, plus `∑ ρ ∈ P, ∮ z in C(ρ, r), f z`.
+/-- *Finite-cutoff L-shaped contour shift.* Let {lean}`σ₁ ≤ w.re ∧ w.re ≤ σ₂`,
+{lean}`t₁ ≤ w.im ∧ w.im ≤ t₂`, $`r > 0`, and let $`D` be the truncated strip
+$`\{\sigma_1 \le \operatorname{Re} s \le \sigma_2,\ t_1 \le \operatorname{Im} s \le t_2\}` with the
+lower-left block
+$`\{\operatorname{Re} s < \operatorname{Re} w,\ \operatorname{Im} s < \operatorname{Im} w\}`
+removed. Let {lean}`P` be a finite set whose closed discs $`\operatorname{closedBall}(\rho, r)` are
+pairwise disjoint and lie in $`(\sigma_1, \sigma_2) \times\mathbb{C}(\operatorname{Im} w, t_2)`. If
+$`f : \mathbb{C} \to E` is continuous on $`D \setminus P` and complex differentiable on
+$`\operatorname{interior} D \setminus P`, then $`i \int_{t_1}^{t_2} f(\sigma_2 + iy) dy` equals the
+integral along the truncated L-shaped path
+$`\sigma_2 + it_1 \to \operatorname{Re} w + it_1 \to w \to \sigma_1 + i \operatorname{Im} w`, plus
+the integral along the left vertical edge $`\sigma_1 + i \operatorname{Im} w \to \sigma_1 + it_2`,
+plus $`\int_{\sigma_1}^{\sigma_2} f(x + it_2) dx`, plus {lean}`∑ ρ ∈ P, ∮ z in C(ρ, r), f z`.
 
-No holomorphy in the removed lower-left block and no decay at `-∞` are assumed, and the points
-of `P` may be essential singularities. -/
+No holomorphy in the removed lower-left block and no decay at $`-\infty` are assumed, and the points
+of {lean}`P` may be essential singularities. -/
 theorem intervalIntegral_vertical_eq_truncated_lShaped_add_sum_circleIntegral
     {σ₁ σ₂ t₁ t₂ r : ℝ} {w : ℂ} {P : Finset ℂ}
     (hr : 0 < r) (hσ₁ : σ₁ ≤ w.re) (hw : w.re ≤ σ₂)
@@ -368,18 +394,23 @@ theorem intervalIntegral_vertical_eq_truncated_lShaped_add_sum_circleIntegral
   rw [← hcomb]
   abel
 
-/-- **The L-shaped contour shift to `Re s = -∞`.** Let `w.re ≤ σ₂`, `t₁ ≤ w.im ≤ t₂`, `r > 0`,
-and let `D` be the half-infinite strip `{Re s ≤ σ₂, t₁ ≤ Im s ≤ t₂}` with the lower-left block
-`{Re s < Re w, Im s < Im w}` removed. Let `P` be a finite set whose closed discs `closedBall ρ r`
-are pairwise disjoint and lie in `{Re s < σ₂, Im w < Im s < t₂}`. If `f : ℂ → E` is continuous on
-`D \ P`, complex differentiable on `interior D \ P`, tends to `0` as `Re s → -∞` uniformly for
-`Im w ≤ Im s ≤ t₂`, and is integrable along the left horizontal rays at heights `Im w` and `t₂`,
-then `i ∫_{t₁}^{t₂} f(σ₂ + iy) dy` equals the integral along the L-shaped path
-`σ₂ + it₁ → Re w + it₁ → w → -∞ + i Im w`, plus `∫_{-∞}^{σ₂} f(x + it₂) dx`, plus
-`∑ ρ ∈ P, ∮ z in C(ρ, r), f z`.
+/-- *The L-shaped contour shift to $`\operatorname{Re} s = -\infty`.* Let {lean}`w.re ≤ σ₂`,
+{lean}`t₁ ≤ w.im ∧ w.im ≤ t₂`, $`r > 0`, and let $`D` be the half-infinite strip
+$`\{\operatorname{Re} s \le \sigma_2,\ t_1 \le \operatorname{Im} s \le t_2\}` with the lower-left
+block $`\{\operatorname{Re} s < \operatorname{Re} w,\ \operatorname{Im} s < \operatorname{Im} w\}`
+removed. Let {lean}`P` be a finite set whose closed discs $`\operatorname{closedBall}(\rho, r)` are
+pairwise disjoint and lie in
+$`\{\operatorname{Re} s < \sigma_2,\ \operatorname{Im} w < \operatorname{Im} s < t_2\}`. If
+$`f : \mathbb{C} \to E` is continuous on $`D \setminus P`, complex differentiable on
+$`\operatorname{interior} D \setminus P`, tends to $`0` as $`\operatorname{Re} s \to -\infty`
+uniformly for $`\operatorname{Im} w \le \operatorname{Im} s \le t_2`, and is integrable along the
+left horizontal rays at heights $`\operatorname{Im} w` and {lean}`t₂`, then
+$`i \int_{t_1}^{t_2} f(\sigma_2 + iy) dy` equals the integral along the L-shaped path
+$`\sigma_2 + it_1 \to \operatorname{Re} w + it_1 \to w \to -\infty + i \operatorname{Im} w`, plus
+$`\int_{-\infty}^{\sigma_2} f(x + it_2) dx`, plus {lean}`∑ ρ ∈ P, ∮ z in C(ρ, r), f z`.
 
-No holomorphy or decay is assumed in the removed lower-left block, and the points of `P` may be
-essential singularities. -/
+No holomorphy or decay is assumed in the removed lower-left block, and the points of {lean}`P` may
+be essential singularities. -/
 theorem vertical_integral_eq_lShaped_add_sum_circleIntegral
     {σ₂ t₁ t₂ r : ℝ} {w : ℂ} {P : Finset ℂ}
     (hr : 0 < r) (hw : w.re ≤ σ₂) (ht₁ : t₁ ≤ w.im) (ht₂ : w.im ≤ t₂)

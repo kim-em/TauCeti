@@ -13,25 +13,29 @@ import TauCeti.Analysis.Calculus.Morse.Linearization
 import TauCeti.LinearAlgebra.Matrix.Trace.NonsingularInverse
 import TauCeti.LinearAlgebra.Trace.Basic
 import TauCeti.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # First variation of the classical Monge–Ampère equation
 
-For a `C³` potential `u`, differentiating `det D²u = f` in direction `v` gives
-`tr((D²u)⁻¹ D²(∂ᵥu)) = ∂ᵥf / f` (with both sides zero when `D²u` is singular or `E` is
-infinite-dimensional). The determinant equation uses the same Hessian `fderiv ℝ (∇ u)` as the
-classical density formula for the Aleksandrov measure. In an orthonormal basis, the trace is the
-contraction with the inverse Hessian in the nondivergence-form operator.
+For a $`C^3` potential $`u`, differentiating $`\det D^2u = f` in direction $`v` gives
+$`\operatorname{tr}((D^2u)^{-1} D^2(\partial_v u)) = \partial_v f / f` (with both sides zero when
+$`D^2u` is singular or $`E` is infinite-dimensional). The determinant equation uses the same Hessian
+$`\operatorname{fderiv}(\mathbb{R}, \nabla u)` as the classical density formula for the Aleksandrov
+measure. In an orthonormal basis, the trace is the contraction with the inverse Hessian in the
+nondivergence-form operator.
 
 ## Main statements
 
-* `TauCeti.trace_ringInverse_hessian_directional_eq` gives the basis-free trace form of the
+* {forward}`TauCeti.trace_ringInverse_hessian_directional_eq` gives the basis-free trace form of the
   differentiated equation, assuming the determinant equation holds near the point.
-* `OrthonormalBasis.sum_inv_hessian_directional_eq` gives its coordinate form for the
+* {forward}`OrthonormalBasis.sum_inv_hessian_directional_eq` gives its coordinate form for the
   nondivergence operator.
 
-The use of Jacobi's formula and symmetry of third derivatives follows the
-[KLS formalization](https://github.com/human-ai-mathematics/kls-lean/blob/9cde7938fc09cd017519c7c8a498bee99c12f717/formalization/FunctionalInequalities/Analysis/BakryEmery/LinearizedEquation.lean).
+The use of Jacobi's formula and symmetry of third derivatives follows the [KLS
+formalization](https://github.com/human-ai-mathematics/kls-lean/blob/9cde7938fc09cd017519c7c8a498bee99c12f717/formalization/FunctionalInequalities/Analysis/BakryEmery/LinearizedEquation.lean).
 -/
 
 public section
@@ -43,9 +47,10 @@ open scoped Gradient Matrix.Norms.Operator Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
 
-/-- If `u` is `C³` at `x` and `det D²u = f` near `x`, the trace of `(D²u)⁻¹` composed with the
-Hessian of `∂ᵥu` equals `∂ᵥf / f` at `x` (with both sides `0` when `D²u` is singular at `x` or
-`E` is infinite-dimensional). -/
+/-- If {lean}`u` is $`C^3` at {lean}`x` and $`\det D^2u = f` near {lean}`x`, the trace of
+$`(D^2u)^{-1}` composed with the Hessian of $`\partial_v u` equals $`\partial_v f / f` at {lean}`x`
+(with both sides $`0` when $`D^2u` is singular at {lean}`x` or {lean}`E` is infinite-dimensional).
+-/
 theorem trace_ringInverse_hessian_directional_eq {u f : E → ℝ} {x : E}
     (hu : ContDiffAt ℝ 3 u x) (heq : (fun y ↦ (fderiv ℝ (∇ u) y).det) =ᶠ[𝓝 x] f) (v : E) :
     LinearMap.trace ℝ E (Ring.inverse (fderiv ℝ (∇ u) x).toLinearMap *

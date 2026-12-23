@@ -12,57 +12,68 @@ public import TauCeti.Analysis.Contour.Winding.Number.Circle.Basic
 public import TauCeti.Analysis.Contour.Winding.Number.Concat
 public import TauCeti.Analysis.Contour.Winding.Number.Reparam
 public import TauCeti.Analysis.Contour.Winding.Number.Segment.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The half-disc boundary contour
 
-For `0 < R`, the boundary of the upper half-disc of radius `R` about the origin, traversed
-counterclockwise on `[-R, R + π]`: the diameter along the real axis from `-R` to `R`, followed by
-the semicircular arc from `R` back to `-R`, the arc carrying its angle in `t - R`.
+For $`0 < R`, the boundary of the upper half-disc of radius $`R` about the origin, traversed
+counterclockwise on $`[-R, R + \pi]`: the diameter along the real axis from $`-R` to $`R`, followed
+by the semicircular arc from $`R` back to $`-R`, the arc carrying its angle in $`t - R`.
 
-Its distinguishing feature is that it passes **through** the origin rather than detouring around
-it, so the origin is an on-curve point and the generalized winding number there is `½` — the value
-strictly between the exterior `0` and the interior `1`:
+Its distinguishing feature is that it passes *through* the origin rather than detouring around it,
+so the origin is an on-curve point and the generalized winding number there is $`\frac{1}{2}` — the
+value strictly between the exterior $`0` and the interior $`1`:
 
-* the diameter contributes `0`: the index integrand `1 / t` is odd, so its principal value over
-  the symmetric interval vanishes (`windingNumber_eq_zero_segment`);
-* the arc contributes `½`: it is a half-circle about its own centre, so its winding is its angular
-  extent `π / 2π` (`windingNumber_circleMap_center_eq_half`).
+* the diameter contributes $`0`: the index integrand $`1 / t` is odd, so its principal value over
+  the symmetric interval vanishes
+  ({name (full := TauCeti.Contour.windingNumber_eq_zero_segment)}`windingNumber_eq_zero_segment`);
+* the arc contributes $`\frac{1}{2}`: it is a half-circle about its own centre, so its winding is
+  its angular extent $`\pi / 2\pi`
+  ({name (full := TauCeti.Contour.windingNumber_circleMap_center_eq_half)}`windingNumber_circleMap_center_eq_half`).
 
-That `½` is exactly the hypothesis of the Hungerbühler–Wasem half-residue theorem
-`hasCauchyPV_half_residue`, which is why this contour is the one HW's motivating example uses: a
-Cauchy principal value along the real axis with a simple pole at the origin, where the classical
-residue theorem does not apply because the pole lies *on* the contour.
+That $`\frac{1}{2}` is exactly the hypothesis of the Hungerbühler–Wasem half-residue theorem
+{name (scope := "TauCeti.Analysis.Contour.HungerbuhlerWasem")}`TauCeti.Contour.hasCauchyPV_half_residue`,
+which is why this contour is the one HW's motivating example uses: a Cauchy principal value along
+the real axis with a simple pole at the origin, where the classical residue theorem does not apply
+because the pole lies _on_ the contour.
 
 ## Main results
 
-* `TauCeti.Contour.halfDiscBoundary` — the contour, with `halfDiscBoundary_of_le` and
-  `halfDiscBoundary_of_lt` evaluating its two branches and `halfDiscBoundary_left`,
-  `halfDiscBoundary_right` its endpoints (equal, so the contour is closed).
-* `TauCeti.Contour.continuous_halfDiscBoundary` — the two branches agree at the junction, so the
-  contour is continuous.
-* `TauCeti.Contour.isPwC1ImmersionOn_halfDiscBoundary` — it is a piecewise-`C¹` immersion, with
-  the single breakpoint `R`; this is the regularity hypothesis of the Hungerbühler–Wasem theorems.
-* `TauCeti.Contour.windingNumber_halfDiscBoundary` — its generalized winding number about the
-  origin is `½`.
-* `TauCeti.Contour.halfDiscBoundary_eq_zero_iff` — the contour meets the origin exactly once,
-  at `t = 0`.
-* `TauCeti.Contour.halfDiscBoundary_im_eq_zero_or_norm_eq`,
-  `TauCeti.Contour.im_halfDiscBoundary_nonneg`, and `TauCeti.Contour.norm_halfDiscBoundary_le` —
-  the contour lies in the closed upper half-disc on its parameter interval, with
-  `TauCeti.Contour.norm_halfDiscBoundary_eq` pinning the arc to the circle itself.
-* `TauCeti.Contour.halfDiscBoundary_ne_of_im_pos_of_norm_lt` — the contour avoids the open upper
-  half-disc.
-* `TauCeti.Contour.deriv_halfDiscBoundary_of_lt_radius` and
-  `TauCeti.Contour.deriv_halfDiscBoundary_of_lt` — before the junction the derivative is the real
-  inclusion's, beyond it the circle map's at the shifted parameter.
-* `TauCeti.Contour.integral_halfDiscBoundary_arc` — the `[R, R + π]` piece of the contour integral
-  is the `circleMap 0 R` integral over `[0, π]`; for `0 < R` that is the upper semicircle, the
-  form Jordan's lemma bounds.
-* `TauCeti.Contour.flatOfOrder_halfDiscBoundary` — both one-sided branches at the origin lie on
-  the real line, so the contour is flat there to every order.
-* `TauCeti.Contour.conditionAprime_halfDiscBoundary` — Hungerbühler–Wasem condition (A′) at the
-  origin, for any integrand.
+* {forward}`TauCeti.Contour.halfDiscBoundary` — the contour, with
+  {forward (full := TauCeti.Contour.halfDiscBoundary_of_le)}`halfDiscBoundary_of_le` and
+  {forward (full := TauCeti.Contour.halfDiscBoundary_of_lt)}`halfDiscBoundary_of_lt` evaluating its
+  two branches and {forward (full := TauCeti.Contour.halfDiscBoundary_left)}`halfDiscBoundary_left`,
+  {forward (full := TauCeti.Contour.halfDiscBoundary_right)}`halfDiscBoundary_right` its endpoints
+  (equal, so the contour is closed).
+* {forward}`TauCeti.Contour.continuous_halfDiscBoundary` — the two branches agree at the junction,
+  so the contour is continuous.
+* {forward}`TauCeti.Contour.isPwC1ImmersionOn_halfDiscBoundary` — it is a piecewise-$`C^1`
+  immersion, with the single breakpoint $`R`; this is the regularity hypothesis of the
+  Hungerbühler–Wasem theorems.
+* {forward}`TauCeti.Contour.windingNumber_halfDiscBoundary` — its generalized winding number about
+  the origin is $`\frac{1}{2}`.
+* {forward}`TauCeti.Contour.halfDiscBoundary_eq_zero_iff` — the contour meets the origin exactly
+  once, at $`t = 0`.
+* {forward}`TauCeti.Contour.halfDiscBoundary_im_eq_zero_or_norm_eq`,
+  {forward}`TauCeti.Contour.im_halfDiscBoundary_nonneg`, and
+  {forward}`TauCeti.Contour.norm_halfDiscBoundary_le` — the contour lies in the closed upper
+  half-disc on its parameter interval, with {forward}`TauCeti.Contour.norm_halfDiscBoundary_eq`
+  pinning the arc to the circle itself.
+* {forward}`TauCeti.Contour.halfDiscBoundary_ne_of_im_pos_of_norm_lt` — the contour avoids the open
+  upper half-disc.
+* {forward}`TauCeti.Contour.deriv_halfDiscBoundary_of_lt_radius` and
+  {forward}`TauCeti.Contour.deriv_halfDiscBoundary_of_lt` — before the junction the derivative is
+  the real inclusion's, beyond it the circle map's at the shifted parameter.
+* {forward}`TauCeti.Contour.integral_halfDiscBoundary_arc` — the $`[R, R + \pi]` piece of the
+  contour integral is the {forward_lean}`circleMap 0 R` integral over $`[0, \pi]`; for $`0 < R` that
+  is the upper semicircle, the form Jordan's lemma bounds.
+* {forward}`TauCeti.Contour.flatOfOrder_halfDiscBoundary` — both one-sided branches at the origin
+  lie on the real line, so the contour is flat there to every order.
+* {forward}`TauCeti.Contour.conditionAprime_halfDiscBoundary` — Hungerbühler–Wasem condition (A′) at
+  the origin, for any integrand.
 
 ## References
 
@@ -80,8 +91,8 @@ namespace TauCeti.Contour
 
 variable {R : ℝ}
 
-/-- **The half-disc boundary contour.** On `[-R, R + π]`: the diameter `t ↦ t` for `t ≤ R`, then
-the semicircular arc `t ↦ R e^{i(t-R)}` from `R` back to `-R`. -/
+/-- *The half-disc boundary contour.* On $`[-R, R + \pi]`: the diameter $`t \mapsto t` for
+$`t \le R`, then the semicircular arc $`t \mapsto R e^{i(t-R)}` from {lean}`R` back to $`-R`. -/
 def halfDiscBoundary (R : ℝ) : ℝ → ℂ := fun t =>
   if t ≤ R then (t : ℂ) else circleMap 0 R (t - R)
 
@@ -96,17 +107,17 @@ theorem halfDiscBoundary_of_lt {t : ℝ} (h : R < t) :
 
 /-! ### Where the contour lives -/
 
-/-- **Each point of the half-disc contour is either real or on the circle.** Up to the junction the
-contour runs along the real diameter, beyond it along the circle of radius `R`; there is no third
-possibility. This dichotomy is what keeps the contour out of the open upper half-disc. -/
+/-- *Each point of the half-disc contour is either real or on the circle.* Up to the junction the
+contour runs along the real diameter, beyond it along the circle of radius {lean}`R`; there is no
+third possibility. This dichotomy is what keeps the contour out of the open upper half-disc. -/
 theorem halfDiscBoundary_im_eq_zero_or_norm_eq (hR : 0 ≤ R) (t : ℝ) :
     (halfDiscBoundary R t).im = 0 ∨ ‖halfDiscBoundary R t‖ = R := by
   rcases le_or_gt t R with ht | ht
   · exact Or.inl (by rw [halfDiscBoundary_of_le ht]; simp)
   · exact Or.inr (by rw [halfDiscBoundary_of_lt ht, norm_circleMap_zero, abs_of_nonneg hR])
 
-/-- **The half-disc contour stays in the closed upper half-plane** on its parameter interval: the
-diameter is real and the arc is the *upper* semicircle. -/
+/-- *The half-disc contour stays in the closed upper half-plane* on its parameter interval: the
+diameter is real and the arc is the _upper_ semicircle. -/
 theorem im_halfDiscBoundary_nonneg (hR : 0 ≤ R) {t : ℝ} (ht : t ≤ R + Real.pi) :
     0 ≤ (halfDiscBoundary R t).im := by
   rcases le_or_gt t R with h | h
@@ -115,8 +126,8 @@ theorem im_halfDiscBoundary_nonneg (hR : 0 ≤ R) {t : ℝ} (ht : t ≤ R + Real
     exact mul_nonneg hR
       (Real.sin_nonneg_of_nonneg_of_le_pi (by linarith) (by linarith))
 
-/-- **The half-disc contour stays in the closed disc of radius `R`** on its parameter interval: the
-diameter has `|t| ≤ R` and the arc has norm exactly `R`. -/
+/-- *The half-disc contour stays in the closed disc of radius {lean}`R`* on its parameter interval:
+the diameter has $`|t| \le R` and the arc has norm exactly {lean}`R`. -/
 theorem norm_halfDiscBoundary_le (hR : 0 ≤ R) {t : ℝ} (ht : -R ≤ t) :
     ‖halfDiscBoundary R t‖ ≤ R := by
   rcases le_or_gt t R with h | h
@@ -124,8 +135,8 @@ theorem norm_halfDiscBoundary_le (hR : 0 ≤ R) {t : ℝ} (ht : -R ≤ t) :
     exact abs_le.mpr ⟨ht, h⟩
   · rw [halfDiscBoundary_of_lt h, norm_circleMap_zero, abs_of_nonneg hR]
 
-/-- **Beyond the junction the half-disc contour has norm exactly `R`.** At the junction itself the
-contour is the real point `R`; past it, it is the circle of radius `R`. -/
+/-- *Beyond the junction the half-disc contour has norm exactly {lean}`R`.* At the junction itself
+the contour is the real point {lean}`R`; past it, it is the circle of radius {lean}`R`. -/
 theorem norm_halfDiscBoundary_eq (hR : 0 ≤ R) {t : ℝ} (ht : R ≤ t) :
     ‖halfDiscBoundary R t‖ = R := by
   rcases eq_or_lt_of_le ht with h | h
@@ -133,8 +144,8 @@ theorem norm_halfDiscBoundary_eq (hR : 0 ≤ R) {t : ℝ} (ht : R ≤ t) :
       abs_of_nonneg hR]
   · rw [halfDiscBoundary_of_lt h, norm_circleMap_zero, abs_of_nonneg hR]
 
-/-- **The half-disc contour avoids the open upper half-disc.** A point strictly above the real axis
-and strictly inside the disc is neither real nor at distance `R` from the origin. -/
+/-- *The half-disc contour avoids the open upper half-disc.* A point strictly above the real axis
+and strictly inside the disc is neither real nor at distance {lean}`R` from the origin. -/
 theorem halfDiscBoundary_ne_of_im_pos_of_norm_lt {s : ℂ} (him : 0 < s.im) (hs : ‖s‖ < R)
     (t : ℝ) : halfDiscBoundary R t ≠ s := by
   have hR : 0 ≤ R := (norm_nonneg s).trans hs.le
@@ -143,13 +154,13 @@ theorem halfDiscBoundary_ne_of_im_pos_of_norm_lt {s : ℂ} (him : 0 < s.im) (hs 
   · exact him.ne' (h ▸ hz)
   · exact hs.ne (h ▸ hn)
 
-/-- The contour starts at `-R`. -/
+/-- The contour starts at $`-R`. -/
 -- Not `@[simp]`: with `halfDiscBoundary_of_le` in the simp set, `simp` already proves this
 -- (`neg_le_self_iff` discharges `-R ≤ R`), and `simpNF` rejects the redundant annotation.
 theorem halfDiscBoundary_left (hR : 0 ≤ R) : halfDiscBoundary R (-R) = (-R : ℝ) :=
   halfDiscBoundary_of_le (by linarith)
 
-/-- The contour ends at `-R`, so it is closed. -/
+/-- The contour ends at $`-R`, so it is closed. -/
 @[simp]
 theorem halfDiscBoundary_right (R : ℝ) :
     halfDiscBoundary R (R + Real.pi) = (-R : ℝ) := by
@@ -164,7 +175,7 @@ theorem eqOn_halfDiscBoundary_segment (hR : 0 ≤ R) :
   rw [max_eq_right (by linarith : (-R : ℝ) ≤ R)] at h2
   simp [halfDiscBoundary_of_le h2.le]
 
-/-- **The derivative on the open diameter.** Strictly before the junction the half-disc boundary
+/-- *The derivative on the open diameter.* Strictly before the junction the half-disc boundary
 is the real inclusion on a whole neighbourhood, so the two derivatives agree. -/
 @[simp]
 theorem deriv_halfDiscBoundary_of_lt_radius {R t : ℝ} (h : t < R) :
@@ -174,9 +185,9 @@ theorem deriv_halfDiscBoundary_of_lt_radius {R t : ℝ} (h : t < R) :
     exact halfDiscBoundary_of_le hs.le
   exact hev.deriv_eq
 
-/-- **The derivative on the open arc.** Strictly beyond the junction the half-disc boundary
+/-- *The derivative on the open arc.* Strictly beyond the junction the half-disc boundary
 coincides with the shifted circle map on a whole neighbourhood, so its derivative is the circle
-map's, evaluated at the shifted parameter. (At the junction `t = R` itself the contour has a
+map's, evaluated at the shifted parameter. (At the junction $`t = R` itself the contour has a
 corner, and no such identity is claimed.) -/
 @[simp]
 theorem deriv_halfDiscBoundary_of_lt {R t : ℝ} (h : R < t) :
@@ -192,15 +203,16 @@ theorem deriv_halfDiscBoundary_of_lt {R t : ℝ} (h : R < t) :
     simpa [deriv_circleMap] using (hasDerivAt_circleMap 0 R (t - R)).scomp t hsub
   exact hd.deriv
 
-/-- **The arc piece of the contour integral is the circle-map integral.** Beyond the junction the
-half-disc boundary is the circle map shifted by `R`, so translating the parameter identifies the
-`[R, R + π]` piece of `∮_γ f` with the integral of `circleMap 0 R` over `[0, π]`. The junction
-`t = R` itself, where the contour has a corner, is a single point and does not affect the integral.
+/-- *The arc piece of the contour integral is the circle-map integral.* Beyond the junction the
+half-disc boundary is the circle map shifted by {lean}`R`, so translating the parameter identifies
+the $`[R, R + \pi]` piece of $`\oint_\gamma f` with the integral of {lean}`circleMap 0 R` over
+$`[0, \pi]`. The junction $`t = R` itself, where the contour has a corner, is a single point and
+does not affect the integral.
 
-The identity holds for every `R`. For `0 < R` the right-hand side is the *upper* semicircle
-traversed counterclockwise — the form Jordan's lemma bounds; for `R < 0` the same parametrization
-traces the lower semicircle instead, and `R = 0` is degenerate, `circleMap 0 0` being the constant
-path at the origin. -/
+The identity holds for every {lean}`R`. For $`0 < R` the right-hand side is the _upper_ semicircle
+traversed counterclockwise — the form Jordan's lemma bounds; for $`R < 0` the same parametrization
+traces the lower semicircle instead, and $`R = 0` is degenerate, {lean}`circleMap 0 0` being the
+constant path at the origin. -/
 theorem integral_halfDiscBoundary_arc (f : ℂ → ℂ) (R : ℝ) :
     (∫ t in R..(R + Real.pi), f (halfDiscBoundary R t) * deriv (halfDiscBoundary R) t)
       = ∫ θ in (0 : ℝ)..Real.pi, f (circleMap 0 R θ) * deriv (circleMap 0 R) θ := by
@@ -217,7 +229,7 @@ theorem integral_halfDiscBoundary_arc (f : ℂ → ℂ) (R : ℝ) :
   · exact absurd (ht.1.trans_le ht.2) (by simp [Real.pi_pos.le])
 
 /-- On the arc's parameter interval — including both endpoints, where the two agree — the contour
-is the circle reparametrized by `t ↦ t - R`. -/
+is the circle reparametrized by $`t \mapsto t - R`. -/
 theorem eqOn_halfDiscBoundary_arc (R : ℝ) :
     EqOn (circleMap 0 R ∘ fun s : ℝ => s - R) (halfDiscBoundary R) (uIcc R (R + Real.pi)) := by
   intro t ht
@@ -228,8 +240,8 @@ theorem eqOn_halfDiscBoundary_arc (R : ℝ) :
   · rw [halfDiscBoundary_of_lt h]
     rfl
 
-/-- **The half-disc boundary is continuous**, the two branches agreeing at the junction `t = R`
-(where `circleMap 0 R 0 = R`). -/
+/-- *The half-disc boundary is continuous*, the two branches agreeing at the junction $`t = R`
+(where {lean}`circleMap 0 R 0 = R`). -/
 theorem continuous_halfDiscBoundary (R : ℝ) : Continuous (halfDiscBoundary R) := by
   refine Continuous.if_le (by fun_prop)
     ((continuous_circleMap 0 R).comp (continuous_id.sub continuous_const))
@@ -251,10 +263,10 @@ private theorem eqOn_right_piece {c d : ℝ} (hc : R ≤ c) :
   · rw [halfDiscBoundary_of_lt h]
     rfl
 
-/-- **The half-disc boundary is a piecewise-`C¹` immersion**, with the single breakpoint `R` where
-the diameter meets the arc. Off that breakpoint each piece is one of the two smooth branches: the
-real inclusion, of derivative `1`, or the shifted circle, of derivative `R e^{i(t-R)} · i`; both
-are nonzero for `0 < R`, so the tangent never vanishes. -/
+/-- *The half-disc boundary is a piecewise-$`C^1` immersion*, with the single breakpoint {lean}`R`
+where the diameter meets the arc. Off that breakpoint each piece is one of the two smooth branches:
+the real inclusion, of derivative $`1`, or the shifted circle, of derivative
+$`R e^{i(t-R)} \cdot i`; both are nonzero for $`0 < R`, so the tangent never vanishes. -/
 theorem isPwC1ImmersionOn_halfDiscBoundary (hR : 0 < R) :
     IsPwC1ImmersionOn (halfDiscBoundary R) (-R) (R + Real.pi) := by
   have hpi := Real.pi_pos
@@ -290,9 +302,9 @@ theorem isPwC1ImmersionOn_halfDiscBoundary (hR : 0 < R) :
         hd2.hasDerivWithinAt.derivWithin (huniq t ht)]
       exact mul_ne_zero (circleMap_ne_center (c := 0) (θ := t - R) hR.ne') Complex.I_ne_zero
 
-/-- The index principal value of the reparametrized arc about the origin exists: for `R ≠ 0` the
+/-- The index principal value of the reparametrized arc about the origin exists: for $`R \ne 0` the
 arc misses the origin, so the truncation is vacuous and the ordinary index integral converges;
-at `R = 0` the arc is constant at the origin and every truncated integrand vanishes. Either way no
+at $`R = 0` the arc is constant at the origin and every truncated integrand vanishes. Either way no
 positivity hypothesis is needed. -/
 private theorem cauchyPVExistsAt_arc :
     CauchyPVExistsAt (circleMap 0 R ∘ fun s : ℝ => s - R) R (R + Real.pi)
@@ -301,21 +313,22 @@ private theorem cauchyPVExistsAt_arc :
   rw [h]
   exact cauchyPVExistsAt_circleMap_comp_affine 1 (-R) R (R + Real.pi)
 
-/-- The reparametrized arc in the `r · t + s` shape `windingNumber_comp_mul_add` expects. -/
+/-- The reparametrized arc in the $`r \cdot t + s` shape {name}`windingNumber_comp_mul_add` expects.
+-/
 private theorem arc_eq_comp_mul_add (R : ℝ) :
     (circleMap 0 R ∘ fun s : ℝ => s - R) = circleMap 0 R ∘ fun s : ℝ => 1 * s + (-R) := by
   congr 1
   funext s
   ring
 
-/-- The arc contributes `½`: it is a half-circle about its own centre. -/
+/-- The arc contributes $`\frac{1}{2}`: it is a half-circle about its own centre. -/
 private theorem windingNumber_arc (hR : 0 < R) :
     windingNumber (circleMap 0 R ∘ fun s : ℝ => s - R) R (R + Real.pi) 0 = 1 / 2 := by
   rw [arc_eq_comp_mul_add, windingNumber_comp_mul_add]
   simpa using windingNumber_circleMap_center_eq_half (c := 0) hR.ne'
 
-/-- **The half-disc boundary has winding number `½` about the origin.** The diameter through the
-origin contributes `0` and the semicircular arc about it contributes `½`. -/
+/-- *The half-disc boundary has winding number $`\frac{1}{2}` about the origin.* The diameter
+through the origin contributes $`0` and the semicircular arc about it contributes $`\frac{1}{2}`. -/
 theorem windingNumber_halfDiscBoundary (hR : 0 < R) :
     windingNumber (halfDiscBoundary R) (-R) (R + Real.pi) 0 = 1 / 2 := by
   have hpv_seg : CauchyPVExistsAt (halfDiscBoundary R) (-R) R (fun z => (z - 0)⁻¹) 0 :=
@@ -332,8 +345,8 @@ theorem windingNumber_halfDiscBoundary (hR : 0 < R) :
     exact windingNumber_arc hR
   rw [windingNumber_concat hpv_seg hpv_arc, hseg, harc, zero_add]
 
-/-- **The half-disc boundary meets the origin exactly once**, at `t = 0`: on the diameter
-`γ t = t` vanishes only there, and the arc stays at distance `|R|` from the origin. -/
+/-- *The half-disc boundary meets the origin exactly once*, at $`t = 0`: on the diameter
+$`\gamma t = t` vanishes only there, and the arc stays at distance $`|R|` from the origin. -/
 @[simp]
 theorem halfDiscBoundary_eq_zero_iff (hR : 0 < R) {t : ℝ} :
     halfDiscBoundary R t = 0 ↔ t = 0 := by
@@ -347,11 +360,11 @@ theorem halfDiscBoundary_eq_zero_iff (hR : 0 < R) {t : ℝ} :
   · rintro rfl
     simpa using halfDiscBoundary_of_le hR.le
 
-/-- **The half-disc boundary is flat to every order at the origin.** With tangent direction
-`v = 1` the perpendicular deviation `|Im (γ t - γ 0)|` vanishes *identically* near `t = 0`, which
-is `o` of anything. For `R > 0` that is because the contour is locally the real diameter; for the
-degenerate radius `R = 0` the arc collapses to the origin, so both one-sided branches still lie on
-the real line. -/
+/-- *The half-disc boundary is flat to every order at the origin.* With tangent direction $`v = 1`
+the perpendicular deviation $`|\operatorname{Im} (\gamma t - \gamma 0)|` vanishes _identically_ near
+$`t = 0`, which is $`o` of anything. For $`R > 0` that is because the contour is locally the real
+diameter; for the degenerate radius $`R = 0` the arc collapses to the origin, so both one-sided
+branches still lie on the real line. -/
 theorem flatOfOrder_halfDiscBoundary (hR : 0 ≤ R) (n : ℕ) :
     FlatOfOrder (halfDiscBoundary R) 0 n := by
   have hzero : ∀ t : ℝ, t ≤ R →
@@ -375,9 +388,9 @@ theorem flatOfOrder_halfDiscBoundary (hR : 0 ≤ R) (n : ℕ) :
     · filter_upwards [self_mem_nhdsWithin] with t ht
       exact hzero t (le_trans (le_of_lt ht) hR)
 
-/-- **Condition (A′) holds for the half-disc boundary at the origin**, for any integrand. The
+/-- *Condition (A′) holds for the half-disc boundary at the origin*, for any integrand. The
 origin is met exactly once, the contour is flat there to every order (it is locally the real
-diameter), and the basepoint `γ(-R) = -R` is not the origin, so that clause is vacuous. -/
+diameter), and the basepoint $`\gamma(-R) = -R` is not the origin, so that clause is vacuous. -/
 theorem conditionAprime_halfDiscBoundary (hR : 0 < R) (f : ℂ → ℂ) :
     ConditionAprime (halfDiscBoundary R) (-R) (R + Real.pi) f {0} := by
   have hpi := Real.pi_pos

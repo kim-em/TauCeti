@@ -15,43 +15,46 @@ import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
 import TauCeti.Analysis.Convex.Exposed
 import TauCeti.Analysis.Convex.Intrinsic
 import TauCeti.Analysis.Convex.Separation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Minkowski–Carathéodory theorem
 
-A compact convex set `K` in a finite-dimensional real normed space is the convex hull of its
-extreme points (`IsCompact.convexHull_extremePoints`), and every point of `K` is a convex
-combination of at most `dim K + 1` extreme points, where `dim K` is the dimension of the vector
-span of `K` (`IsCompact.exists_finset_subset_extremePoints_card_le_mem_convexHull`). In finite
-dimension this removes the closure from the Krein–Milman theorem
-(`closure_convexHull_extremePoints`).
+A compact convex set $`K` in a finite-dimensional real normed space is the convex hull of its
+extreme points ({forward}`IsCompact.convexHull_extremePoints`), and every point of $`K` is a convex
+combination of at most $`\dim K + 1` extreme points, where $`\dim K` is the dimension of the vector
+span of $`K` ({forward}`IsCompact.exists_finset_subset_extremePoints_card_le_mem_convexHull`). In
+finite dimension this removes the closure from the Krein–Milman theorem
+({name (scope := "Mathlib.Analysis.Convex.KreinMilman")}`closure_convexHull_extremePoints`).
 
-The proof is an induction on `dim K`. A point `x ∈ K` outside the intrinsic interior of `K` has a
-nontrivial supporting functional
-(`Convex.exists_strongDual_forall_le_and_exists_lt_of_notMem_intrinsicInterior`), which exposes a
-face of `K` through `x` that is a proper subset, hence of smaller dimension
-(`Convex.exists_isExposed_mem_finrank_vectorSpan_lt`); the extreme points of an exposed face are
-extreme points of `K`. A point of the intrinsic interior lies on a segment between two points of
-the intrinsic frontier, found by following a line through it to the frontier in both directions.
-The count then follows from Carathéodory's theorem (`convexHull_eq_union`) and the bound on
-affinely independent families inside the vector span of `K`.
+The proof is an induction on $`\dim K`. A point $`x \in K` outside the intrinsic interior of $`K`
+has a nontrivial supporting functional
+({name}`Convex.exists_strongDual_forall_le_and_exists_lt_of_notMem_intrinsicInterior`), which
+exposes a face of $`K` through $`x` that is a proper subset, hence of smaller dimension
+({forward}`Convex.exists_isExposed_mem_finrank_vectorSpan_lt`); the extreme points of an exposed
+face are extreme points of $`K`. A point of the intrinsic interior lies on a segment between two
+points of the intrinsic frontier, found by following a line through it to the frontier in both
+directions. The count then follows from Carathéodory's theorem ({name}`convexHull_eq_union`) and the
+bound on affinely independent families inside the vector span of $`K`.
 
 ## Main results
 
-* `Convex.exists_isExposed_mem_finrank_vectorSpan_lt`: a point of a convex set outside its
+* {forward}`Convex.exists_isExposed_mem_finrank_vectorSpan_lt`: a point of a convex set outside its
   intrinsic interior lies in an exposed face of strictly smaller dimension.
-* `IsCompact.convexHull_extremePoints`: a compact convex set in finite dimension is the convex hull
-  of its extreme points.
-* `IsCompact.exists_finset_subset_extremePoints_card_le_mem_convexHull`: each of its points is in
-  the convex hull of at most `dim K + 1` extreme points.
+* {forward}`IsCompact.convexHull_extremePoints`: a compact convex set in finite dimension is the
+  convex hull of its extreme points.
+* {forward}`IsCompact.exists_finset_subset_extremePoints_card_le_mem_convexHull`: each of its points
+  is in the convex hull of at most $`\dim K + 1` extreme points.
 
 ## References
 
-* B. Simon, *Convexity: An Analytic Viewpoint*, Cambridge Tracts in Mathematics 187, 2011,
+* B. Simon, _Convexity: An Analytic Viewpoint_, Cambridge Tracts in Mathematics 187, 2011,
   Theorem 8.11.
-* J.-B. Hiriart-Urruty and C. Lemaréchal, *Convex Analysis and Minimization Algorithms I*,
+* J.-B. Hiriart-Urruty and C. Lemaréchal, _Convex Analysis and Minimization Algorithms I_,
   Springer, 1993, Chapter III, Theorem 2.3.4.
-* J. M. Borwein and A. S. Lewis, *Convex Analysis and Nonlinear Optimization*, second edition,
+* J. M. Borwein and A. S. Lewis, _Convex Analysis and Nonlinear Optimization_, second edition,
   Springer, 2006, Theorem 4.1.8.
 -/
 
@@ -61,9 +64,9 @@ open Set Module
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- A point `x` of a convex set `C` in a finite-dimensional real normed space which is not in the
-intrinsic interior of `C` lies in an exposed face `F` of `C` whose vector span has strictly
-smaller dimension than that of `C`. -/
+/-- A point {lean}`x` of a convex set {lean}`C` in a finite-dimensional real normed space which is
+not in the intrinsic interior of {lean}`C` lies in an exposed face $`F` of {lean}`C` whose vector
+span has strictly smaller dimension than that of {lean}`C`. -/
 theorem Convex.exists_isExposed_mem_finrank_vectorSpan_lt {C : Set V} (hC : Convex ℝ C) {x : V}
     (hx : x ∈ C) (hxi : x ∉ intrinsicInterior ℝ C) :
     ∃ F, IsExposed ℝ C F ∧ x ∈ F ∧ finrank ℝ (vectorSpan ℝ F) < finrank ℝ (vectorSpan ℝ C) := by
@@ -78,10 +81,10 @@ theorem Convex.exists_isExposed_mem_finrank_vectorSpan_lt {C : Set V} (hC : Conv
   exact Disjoint.mono_left (intrinsicInterior_subset.trans (hF.subset_intrinsicFrontier hne))
     (by rw [← intrinsicClosure_sdiff_intrinsicInterior]; exact disjoint_sdiff_left)
 
-/-- **Minkowski's theorem** (Simon, Theorem 8.11; Hiriart-Urruty–Lemaréchal I, Chapter III,
-Theorem 2.3.4; Borwein–Lewis, Theorem 4.1.8). A compact convex set in a finite-dimensional real
-normed space is the convex hull of its extreme points; no closure is needed, unlike in the
-Krein–Milman theorem `closure_convexHull_extremePoints`. -/
+/-- *Minkowski's theorem* (Simon, Theorem 8.11; Hiriart-Urruty–Lemaréchal I, Chapter III, Theorem
+2.3.4; Borwein–Lewis, Theorem 4.1.8). A compact convex set in a finite-dimensional real normed space
+is the convex hull of its extreme points; no closure is needed, unlike in the Krein–Milman theorem
+{name (scope := "Mathlib.Analysis.Convex.KreinMilman")}`closure_convexHull_extremePoints`. -/
 theorem IsCompact.convexHull_extremePoints {K : Set V} (hK : IsCompact K) (hKc : Convex ℝ K) :
     convexHull ℝ (K.extremePoints ℝ) = K := by
   refine (convexHull_min extremePoints_subset hKc).antisymm ?_
@@ -117,10 +120,10 @@ theorem IsCompact.convexHull_extremePoints {K : Set V} (hK : IsCompact K) (hKc :
     rw [AffineMap.lineMap_lineMap_right, inv_mul_cancel₀ (by linarith),
       AffineMap.lineMap_apply_one]
 
-/-- **The Minkowski–Carathéodory theorem** (Simon, Theorem 8.11; Hiriart-Urruty–Lemaréchal I,
-Chapter III, Theorem 2.3.4). Every point of a compact convex set `K` in a finite-dimensional real
-normed space is in the convex hull of at most `dim K + 1` extreme points of `K`, where `dim K` is
-the dimension of the vector span of `K`. -/
+/-- *The Minkowski–Carathéodory theorem* (Simon, Theorem 8.11; Hiriart-Urruty–Lemaréchal I, Chapter
+III, Theorem 2.3.4). Every point of a compact convex set {lean}`K` in a finite-dimensional real
+normed space is in the convex hull of at most $`\dim K + 1` extreme points of {lean}`K`, where
+$`\dim K` is the dimension of the vector span of {lean}`K`. -/
 theorem IsCompact.exists_finset_subset_extremePoints_card_le_mem_convexHull {K : Set V}
     (hK : IsCompact K) (hKc : Convex ℝ K) {x : V} (hx : x ∈ K) :
     ∃ t : Finset V, (t : Set V) ⊆ K.extremePoints ℝ ∧

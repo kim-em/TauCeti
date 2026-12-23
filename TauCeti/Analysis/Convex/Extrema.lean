@@ -7,22 +7,26 @@ module
 
 public import Mathlib.Analysis.Calculus.FDeriv.Basic
 public import Mathlib.Analysis.Convex.Extrema
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local supporting hyperplanes of convex functions are global
 
 A local minimum of a convex function on a convex set is a global minimum
-(`IsMinOn.of_isLocalMinOn_of_convexOn`). Applied to `u - ℓ` for a linear map `ℓ`, this
-says that an affine function `x' ↦ u x + ℓ (x' - x)` lying below a convex function `u` near `x`
-lies below it on the whole domain. In particular a subgradient of `u` relative to an open
-neighbourhood of `x` in the domain is a subgradient relative to the whole domain.
+({name}`IsMinOn.of_isLocalMinOn_of_convexOn`). Applied to $`u - \mathcal{l}` for a linear map
+$`\mathcal{l}`, this says that an affine function $`x' \mapsto u x + \mathcal{l} (x' - x)` lying
+below a convex function $`u` near $`x` lies below it on the whole domain. In particular a
+subgradient of $`u` relative to an open neighbourhood of $`x` in the domain is a subgradient
+relative to the whole domain.
 
-The same holds when the function touching `u` from below at `x` is only differentiable there
-rather than affine: if `u - g` has a local minimum at `x` relative to `s` and `g` has derivative
-`ℓ` at `x` within `s`, then `x' ↦ u x + ℓ (x' - x)` lies below `u` on all of `s`
-(`ConvexOn.add_le_of_isLocalMinOn_sub`). No differentiability of `u` is needed. This is the
-first-order condition used for transport costs `h (x - y)` with `h` convex but not
-differentiable, as in Gangbo and McCann.
+The same holds when the function touching $`u` from below at $`x` is only differentiable there
+rather than affine: if $`u - g` has a local minimum at $`x` relative to $`s` and $`g` has derivative
+$`\mathcal{l}` at $`x` within $`s`, then $`x' \mapsto u x + \mathcal{l} (x' - x)` lies below $`u` on
+all of $`s` ({forward}`ConvexOn.add_le_of_isLocalMinOn_sub`). No differentiability of $`u` is
+needed. This is the first-order condition used for transport costs $`h(x - y)` with $`h` convex but
+not differentiable, as in Gangbo and McCann.
 
 Both results hold for functions on a real topological vector space with values in an ordered real
 vector space (carrying an order-closed vector space topology for the second); the case of
@@ -30,7 +34,7 @@ real-valued functions is the one of interest.
 
 ## References
 
-* W. Gangbo and R. J. McCann, *The geometry of optimal transportation*, Acta Math. 177 (1996),
+* W. Gangbo and R. J. McCann, _The geometry of optimal transportation_, Acta Math. 177 (1996),
   113--161.
 -/
 
@@ -44,9 +48,10 @@ variable {E β : Type*} [AddCommGroup E] [TopologicalSpace E] [Module ℝ E] [Is
   [ContinuousSMul ℝ E] [AddCommGroup β] [PartialOrder β] [IsOrderedAddMonoid β]
   [Module ℝ β] [IsOrderedModule ℝ β] [PosSMulReflectLE ℝ β] {s : Set E} {u g : E → β} {x : E}
 
-/-- **Local supporting hyperplanes of a convex function are global.** If `u` is convex on `s`,
-`x ∈ s`, and the affine function `x' ↦ u x + ℓ (x' - x)` lies below `u` at the points of `s`
-near `x`, then it lies below `u` on all of `s`. -/
+/-- *Local supporting hyperplanes of a convex function are global.* If {lean}`u` is convex on
+{lean}`s`, $`x \in s`, and the affine function $`x' \mapsto u x + \mathcal{l} (x' - x)` lies below
+{lean}`u` at the points of {lean}`s` near {lean}`x`, then it lies below {lean}`u` on all of
+{lean}`s`. -/
 theorem ConvexOn.add_le_of_eventually_add_le (hu : ConvexOn ℝ s u) (hx : x ∈ s)
     (ℓ : E →ₗ[ℝ] β) (h : ∀ᶠ x' in 𝓝[s] x, u x + ℓ (x' - x) ≤ u x') :
     ∀ x' ∈ s, u x + ℓ (x' - x) ≤ u x' := by
@@ -57,10 +62,11 @@ theorem ConvexOn.add_le_of_eventually_add_le (hu : ConvexOn ℝ s u) (hx : x ∈
 
 variable [TopologicalSpace β] [ContinuousAdd β] [ContinuousSMul ℝ β] [OrderClosedTopology β]
 
-/-- **A differentiable function touching a convex function from below supports it.** If `u` is
-convex on `s`, `x ∈ s`, `u - g` has a local minimum at `x` relative to `s`, and `g` has
-derivative `ℓ` at `x` within `s`, then the affine function `x' ↦ u x + ℓ (x' - x)` lies below `u`
-on all of `s`. No differentiability of `u` is assumed. -/
+/-- *A differentiable function touching a convex function from below supports it.* If {lean}`u` is
+convex on {lean}`s`, $`x \in s`, $`u - g` has a local minimum at {lean}`x` relative to {lean}`s`,
+and {lean}`g` has derivative {lean}`ℓ` at {lean}`x` within {lean}`s`, then the affine function
+$`x' \mapsto u x + \mathcal{l} (x' - x)` lies below {lean}`u` on all of {lean}`s`. No
+differentiability of {lean}`u` is assumed. -/
 theorem ConvexOn.add_le_of_isLocalMinOn_sub (hu : ConvexOn ℝ s u) (hx : x ∈ s)
     {ℓ : E →L[ℝ] β} (hg : HasFDerivWithinAt g ℓ s x)
     (hmin : IsLocalMinOn (fun y => u y - g y) s x) :

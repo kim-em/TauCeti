@@ -12,39 +12,45 @@ import TauCeti.Analysis.Contour.Dixon.H2.Diff
 import TauCeti.Analysis.Contour.Dixon.FunctionDiff
 import Mathlib.Analysis.Complex.Liouville
 import Mathlib.Analysis.LocallyConvex.SeparatingDual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The homology Cauchy theorem for contour cycles
 
 This file extends the homology form of Cauchy's theorem from one parametrized closed curve to a
-finite formal integer cycle. If a cycle `C` lies in an open set `U`, is null-homologous there, and
-`f` is holomorphic on `U`, then `Cycle.integral f C = 0`. Here `f` may take values in any complex
+finite formal integer cycle. If a cycle $`C` lies in an open set $`U`, is null-homologous there, and
+$`f` is holomorphic on $`U`, then the cycle integral of $`f` over $`C`
+({name}`TauCeti.Contour.Cycle.integral`) is zero. Here $`f` may take values in any complex
 normed space, as needed for Banach-valued contour integrals such as resolvent integrals.
 
 The point is that null-homology belongs to the whole cycle: cancellation between different
-generators may make `C` null-homologous even when no individual generator is. Thus the result does
+generators may make $`C` null-homologous even when no individual generator is. Thus the result does
 not follow by applying the single-curve theorem termwise. Instead, Dixon's two auxiliary integrals
-are summed over the finite support of `C`. Their jump across the boundary of `U` is the winding
+are summed over the finite support of $`C`. Their jump across the boundary of $`U` is the winding
 number of the whole cycle, so cycle-level null-homology makes the sum entire; decay at infinity and
-Liouville then make it zero. For a complete space `E`, the vector-valued case follows from the
+Liouville then make it zero. For a complete space $`E`, the vector-valued case follows from the
 scalar one: every continuous linear functional commutes with the cycle integral
-(`TauCeti.Contour.Cycle.integral_comp_comm`), and these functionals separate the points of `E` by
-the Hahn–Banach theorem. For an incomplete `E`, every Bochner integral valued in `E` is zero, and
-hence so is the cycle integral.
+({name}`TauCeti.Contour.Cycle.integral_comp_comm`), and these functionals separate the points of
+$`E` by the Hahn–Banach theorem. For an incomplete $`E`, every Bochner integral valued in $`E` is
+zero, and hence so is the cycle integral.
 
 ## Main results
 
-* `TauCeti.Contour.Cycle.homologyCauchyTheorem` — Cauchy's theorem for a null-homologous cycle.
-* `TauCeti.Contour.Cycle.integral_eq_of_windingNumber_eq` — cycles with the same winding numbers
-  about the singular set have the same integral.
-* `TauCeti.Contour.Cycle.differentiableOn_integral_div_sub` and
-  `TauCeti.Contour.Cycle.tendsto_integral_div_sub_cocompact`: for every `f`, the Cauchy integral
-  `w ↦ ∮_C f(z)/(z - w) dz` is holomorphic off the trace of `C` and tends to `0` at infinity. These
-  are the two properties of Dixon's second auxiliary function that the proof uses.
+* {forward}`TauCeti.Contour.Cycle.homologyCauchyTheorem` — Cauchy's theorem for a null-homologous
+  cycle.
+* {forward}`TauCeti.Contour.Cycle.integral_eq_of_windingNumber_eq` — cycles with the same winding
+  numbers about the singular set have the same integral.
+* {forward}`TauCeti.Contour.Cycle.differentiableOn_integral_div_sub` and
+  {forward}`TauCeti.Contour.Cycle.tendsto_integral_div_sub_cocompact`: for every $`f`, the Cauchy
+  integral $`w \mapsto \oint_C f(z)/(z - w)\, dz` is holomorphic off the trace of $`C` and tends to
+  $`0` at infinity. These are the two properties of Dixon's second auxiliary function that the proof
+  uses.
 
 ## References
 
-* J. D. Dixon, *A brief proof of Cauchy's integral theorem*, Proc. Amer. Math. Soc. 29 (1971).
+* J. D. Dixon, _A brief proof of Cauchy's integral theorem_, Proc. Amer. Math. Soc. 29 (1971).
 * N. Hungerbühler and M. Wasem, *Non-integer valued winding numbers and a generalized Residue
   Theorem*, arXiv:1808.00997 (2018), Section 2.
 
@@ -94,14 +100,14 @@ private def cycleDixonH2 (f : ℂ → ℂ) (C : Cycle) (w : ℂ) : ℂ :=
   ∑ γ ∈ FreeAddCommGroup.support C,
     (FreeAddCommGroup.coeff γ C : ℂ) * TauCeti.Contour.dixonH2 f γ γ.a γ.b w
 
-/-- Dixon's glued function for a cycle: the finite sum of `h₁` terms on `U` and of `h₂` terms
-off `U`. -/
+/-- Dixon's glued function for a cycle: the finite sum of $`h_1` terms on {lean}`U` and of $`h_2`
+terms off {lean}`U`. -/
 private def cycleDixonFunction (f : ℂ → ℂ) (U : Set ℂ) (C : Cycle) (w : ℂ) : ℂ :=
   by
     classical
     exact if w ∈ U then cycleDixonH1 f C w else cycleDixonH2 f C w
 
-/-- The cycle `h₁`/`h₂` identity. Away from the trace, their difference is the winding number
+/-- The cycle $`h_1`/$`h_2` identity. Away from the trace, their difference is the winding number
 of the whole cycle, not a separate hypothesis on each generator. -/
 private theorem cycleDixonH1_eq_cycleDixonH2_sub {f : ℂ → ℂ} {C : Cycle} {U : Set ℂ}
     (hf : ContinuousOn f U) (hCU : IsIn C U) {w : ℂ} (hw : w ∉ trace C) :
@@ -136,7 +142,7 @@ private theorem cycleDixonH1_eq_cycleDixonH2_sub {f : ℂ → ℂ} {C : Cycle} {
       simp only [Finset.mul_sum, Finset.sum_mul, ← Finset.sum_sub_distrib]
       exact Finset.sum_congr rfl fun _ _ ↦ by ring
 
-/-- The cycle Dixon function agrees with `h₂` at an off-trace point where the cycle winding
+/-- The cycle Dixon function agrees with $`h_2` at an off-trace point where the cycle winding
 number vanishes. -/
 private theorem cycleDixonFunction_eq_cycleDixonH2 {f : ℂ → ℂ} {C : Cycle} {U : Set ℂ}
     (hf : ContinuousOn f U) (hCU : IsIn C U) {w : ℂ} (hw : w ∉ trace C)
@@ -148,7 +154,7 @@ private theorem cycleDixonFunction_eq_cycleDixonH2 {f : ℂ → ℂ} {C : Cycle}
     ring
   · rw [cycleDixonFunction, ite_eq_right hwU]
 
-/-- The cycle `h₂` function is holomorphic off the trace of the cycle, termwise over the finite
+/-- The cycle $`h_2` function is holomorphic off the trace of the cycle, termwise over the finite
 support. -/
 private theorem differentiableAt_cycleDixonH2 (f : ℂ → ℂ) {C : Cycle} {w : ℂ}
     (hw : w ∉ trace C) : DifferentiableAt ℂ (cycleDixonH2 f C) w := by
@@ -188,7 +194,7 @@ private theorem differentiable_cycleDixonFunction {f : ℂ → ℂ} {C : Cycle} 
       exact isNullHomologous_iff.mp hnull w hwU
     exact cycleDixonFunction_eq_cycleDixonH2 hf.continuousOn hCU hw'trace hw'wind
 
-/-- The cycle `h₂` function tends to zero at infinity, termwise over the finite support. -/
+/-- The cycle $`h_2` function tends to zero at infinity, termwise over the finite support. -/
 private theorem cycleDixonH2_tendsto_zero (f : ℂ → ℂ) (C : Cycle) :
     Tendsto (cycleDixonH2 f C) (cocompact ℂ) (nhds 0) := by
   unfold cycleDixonH2
@@ -207,7 +213,7 @@ private theorem cycleDixonFunction_eq_zero {f : ℂ → ℂ} {C : Cycle} {U : Se
     (differentiable_cycleDixonFunction hU hf hCU hnull) w
     ((cycleDixonH2_tendsto_zero f C).congr' (Filter.EventuallyEq.symm hfar))
 
-/-- Dixon's `h₂` for a cycle is the Cauchy integral `∮_C f(z)/(z - w) dz`. -/
+/-- Dixon's $`h_2` for a cycle is the Cauchy integral $`\oint_C f(z)/(z - w)\, dz`. -/
 private theorem cycleDixonH2_eq_integral (f : ℂ → ℂ) (C : Cycle) (w : ℂ) :
     cycleDixonH2 f C w = integral (fun z ↦ f z / (z - w)) C := by
   rw [cycleDixonH2, integral_eq_sum_support]
@@ -215,29 +221,30 @@ private theorem cycleDixonH2_eq_integral (f : ℂ → ℂ) (C : Cycle) (w : ℂ)
   rw [← Int.cast_smul_eq_zsmul ℂ, smul_eq_mul, TauCeti.Contour.dixonH2_def]
   exact congrArg _ (intervalIntegral.integral_congr fun t _ ↦ by rw [smul_eq_mul, mul_comm])
 
-/-- Dixon's `h₂` for the twist `(z - w) * f z` is the cycle integral of `f`, provided `w` is
-outside the trace. -/
+/-- Dixon's $`h_2` for the twist $`(z - w) \cdot f(z)` is the cycle integral of {lean}`f`, provided
+{lean}`w` is outside the trace. -/
 private theorem cycleDixonH2_twist_eq_integral {f : ℂ → ℂ} {C : Cycle} {w : ℂ}
     (hw : w ∉ trace C) :
     cycleDixonH2 (fun z ↦ (z - w) * f z) C w = integral f C :=
   (cycleDixonH2_eq_integral _ C w).trans (integral_congr fun _ hz ↦
     mul_div_cancel_left₀ _ (sub_ne_zero.mpr fun h ↦ hw (h ▸ hz)))
 
-/-- **The Cauchy integral over a cycle is holomorphic off its trace.** For every `f : ℂ → ℂ`, the
-function `w ↦ ∮_C f(z)/(z - w) dz` is complex differentiable on the complement of the trace of
-`C`. -/
+/-- *The Cauchy integral over a cycle is holomorphic off its trace.* For every
+$`f : \mathbb{C} \to \mathbb{C}`, the function $`w \mapsto \oint_C f(z)/(z - w)\, dz` is complex
+differentiable on the complement of the trace of {lean}`C`. -/
 theorem differentiableOn_integral_div_sub (f : ℂ → ℂ) (C : Cycle) :
     DifferentiableOn ℂ (fun w ↦ integral (fun z ↦ f z / (z - w)) C) (trace C)ᶜ := fun _ hw ↦
   ((differentiableAt_cycleDixonH2 f hw).congr_of_eventuallyEq
     (Eventually.of_forall fun w ↦ (cycleDixonH2_eq_integral f C w).symm)).differentiableWithinAt
 
-/-- **The Cauchy integral over a cycle vanishes at infinity.** For every `f : ℂ → ℂ`, the function
-`w ↦ ∮_C f(z)/(z - w) dz` tends to `0` along `cocompact ℂ`. -/
+/-- *The Cauchy integral over a cycle vanishes at infinity.* For every
+$`f : \mathbb{C} \to \mathbb{C}`, the function $`w \mapsto \oint_C f(z)/(z - w)\, dz` tends to $`0`
+along {lean}`cocompact ℂ`. -/
 theorem tendsto_integral_div_sub_cocompact (f : ℂ → ℂ) (C : Cycle) :
     Tendsto (fun w ↦ integral (fun z ↦ f z / (z - w)) C) (cocompact ℂ) (𝓝 0) :=
   (cycleDixonH2_tendsto_zero f C).congr fun w ↦ cycleDixonH2_eq_integral f C w
 
-/-- The scalar case of `homologyCauchyTheorem`, by Dixon's argument. -/
+/-- The scalar case of {forward}`homologyCauchyTheorem`, by Dixon's argument. -/
 private theorem homologyCauchyTheorem_complex {f : ℂ → ℂ} {C : Cycle} {U : Set ℂ} (hU : IsOpen U)
     (hCU : IsIn C U) (hf : DifferentiableOn ℂ f U) (hnull : IsNullHomologous C U) :
     integral f C = 0 := by
@@ -255,13 +262,13 @@ private theorem homologyCauchyTheorem_complex {f : ℂ → ℂ} {C : Cycle} {U :
       cycleDixonH2_twist_eq_integral hwtrace] at hzero
     simpa using hzero
 
-/-- **The homology Cauchy theorem for contour cycles.** Let `C` be a finite formal integer
-combination of closed absolutely continuous curves whose trace lies in an open set `U`. If `C` is
-null-homologous in `U` and `f` is holomorphic on `U`, with values in any complex normed space,
-then the contour integral of `f` over the whole cycle vanishes.
+/-- *The homology Cauchy theorem for contour cycles.* Let {lean}`C` be a finite formal integer
+combination of closed absolutely continuous curves whose trace lies in an open set {lean}`U`. If
+{lean}`C` is null-homologous in {lean}`U` and {lean}`f` is holomorphic on {lean}`U`, with values in
+any complex normed space, then the contour integral of {lean}`f` over the whole cycle vanishes.
 
-The null-homology assumption is imposed only on `C`, not on each supported curve, so the theorem
-includes cancellations between different generators. -/
+The null-homology assumption is imposed only on {lean}`C`, not on each supported curve, so the
+theorem includes cancellations between different generators. -/
 theorem homologyCauchyTheorem {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] {f : ℂ → E}
     {C : Cycle} {U : Set ℂ} (hU : IsOpen U) (hCU : IsIn C U) (hf : DifferentiableOn ℂ f U)
     (hnull : IsNullHomologous C U) : integral f C = 0 := by
@@ -274,8 +281,8 @@ theorem homologyCauchyTheorem {E : Type*} [NormedAddCommGroup E] [NormedSpace �
   · -- Without completeness every Bochner integral valued in `E` vanishes.
     exact integral_of_not_completeSpace hE f C
 
-/-- Two cycles null-homologous in `U` with the same winding number about every point of `K`
-differ by a cycle null-homologous in `U \ K`. -/
+/-- Two cycles null-homologous in {lean}`U` with the same winding number about every point of
+{lean}`K` differ by a cycle null-homologous in {lean}`U \ K`. -/
 theorem isNullHomologous_sub_of_windingNumber_eq {U K : Set ℂ} {C D : Cycle}
     (hCU : IsNullHomologous C U) (hDU : IsNullHomologous D U)
     (hCD : ∀ z ∈ K, windingNumber z C = windingNumber z D) : IsNullHomologous (C - D) (U \ K) :=
@@ -285,10 +292,10 @@ theorem isNullHomologous_sub_of_windingNumber_eq {U K : Set ℂ} {C D : Cycle}
     · exact hCD z (by simpa [hzU] using hz)
     · rw [isNullHomologous_iff.mp hCU z hzU, isNullHomologous_iff.mp hDU z hzU]
 
-/-- **Homologous cycles have equal integrals.** Let `f` be holomorphic on `U \ K`, with `U` open
-and `K` closed, and let `C` and `D` be cycles in `U \ K` that are null-homologous in `U`. If `C`
-and `D` have the same winding number about every point of `K`, then `f` has the same integral over
-`C` and over `D`. -/
+/-- *Homologous cycles have equal integrals.* Let {lean}`f` be holomorphic on {lean}`U \ K`, with
+{lean}`U` open and {lean}`K` closed, and let {lean}`C` and {lean}`D` be cycles in {lean}`U \ K` that
+are null-homologous in {lean}`U`. If {lean}`C` and {lean}`D` have the same winding number about
+every point of {lean}`K`, then {lean}`f` has the same integral over {lean}`C` and over {lean}`D`. -/
 theorem integral_eq_of_windingNumber_eq {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     {f : ℂ → E} {U K : Set ℂ} (hU : IsOpen U) (hK : IsClosed K)
     (hf : DifferentiableOn ℂ f (U \ K)) {C D : Cycle} (hC : IsIn C (U \ K))

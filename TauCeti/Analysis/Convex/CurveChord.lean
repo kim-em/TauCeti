@@ -8,29 +8,37 @@ module
 public import Mathlib.Analysis.Convex.Hull
 public import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chords of a curve monotone along a linear functional
 
-Let `γ : ℝ → E` be a curve in a real vector space and `φ` a linear functional such that `φ ∘ γ` is
-monotone on a set of parameters. Then `φ` bounds the chords and inscribed triangles of `γ` by its
-values at their extreme vertices, and when `φ ∘ γ` is strictly increasing a chord reaches the
-value of `φ` at an earlier (or later) point of the curve only at its first (or last) vertex.
+Let $`\gamma : \mathbb{R} \to E` be a curve in a real vector space and $`\varphi` a linear
+functional such that $`\varphi \circ \gamma` is monotone on a set of parameters. Then $`\varphi`
+bounds the chords and inscribed triangles of $`\gamma` by its values at their extreme vertices, and
+when $`\varphi \circ \gamma` is strictly increasing a chord reaches the value of $`\varphi` at an
+earlier (or later) point of the curve only at its first (or last) vertex.
 
-These are the facts that separate nearby edges of a polygon inscribed in a regular `C¹` curve,
+These are the facts that separate nearby edges of a polygon inscribed in a regular $`C^1` curve,
 which is strictly increasing along a suitable continuous linear functional on short parameter
-windows (`ContDiff.exists_strictMonoOn_dual_comp`).
+windows
+({name (scope := "TauCeti.Analysis.Calculus.Deriv.ChordGraph")}`ContDiff.exists_strictMonoOn_dual_comp`).
 
 ## Main results
 
-* `StrictMonoOn.eq_of_mem_segment_of_le`, `StrictMonoOn.eq_of_mem_segment_of_ge`: a point of the
-  chord from `γ b` to `γ b'` on which `φ` is at most `φ (γ a)` for some `a ≤ b`, or at least
-  `φ (γ a)` for some `a ≥ b'`, is the corresponding end of the chord.
-* `MonotoneOn.le_of_mem_convexHull`, `MonotoneOn.ge_of_mem_convexHull`: `φ` is bounded on the
-  triangle `γ c, γ u, γ c'`, `c ≤ u ≤ c'`, by its values at `γ c` and `γ c'`.
-* `MonotoneOn.notMem_between_of_le_or_le`: a piece of the curve over `[c, d]`, or its chord,
-  lying on one side of two parameters `a`, `b` on which `φ ∘ γ` is monotone does not
-  meet the region where `φ` is strictly between its values at `γ a` and `γ b`.
+* {forward}`StrictMonoOn.eq_of_mem_segment_of_le`, {forward}`StrictMonoOn.eq_of_mem_segment_of_ge`:
+  a point of the chord from $`\gamma b` to $`\gamma b'` on which $`\varphi` is at most
+  $`\varphi(\gamma(a))` for some $`a \le b`, or at least $`\varphi(\gamma(a))` for some $`a \ge b'`,
+  is the corresponding end of the chord.
+* {forward}`MonotoneOn.le_of_mem_convexHull`, {forward}`MonotoneOn.ge_of_mem_convexHull`: $`\varphi`
+  is bounded on the triangle $`\gamma c, \gamma u, \gamma c'`, $`c \le u \le c'`, by its values at
+  $`\gamma c` and $`\gamma c'`.
+* {forward}`MonotoneOn.notMem_between_of_le_or_le`: a piece of the curve over $`[c, d]`, or its
+  chord, lying on one side of two parameters $`a`, $`b` on which $`\varphi \circ \gamma` is monotone
+  does not meet the region where $`\varphi` is strictly between its values at $`\gamma a` and
+  $`\gamma b`.
 -/
 
 public section
@@ -40,8 +48,9 @@ open Set
 variable {E F : Type*} [AddCommGroup E] [Module ℝ E] [FunLike F E ℝ] [LinearMapClass F ℝ E ℝ]
   {φ : F} {γ : ℝ → E}
 
-/-- Let `φ ∘ γ` be strictly increasing on `I`, and `a ≤ b < b'` in `I`. A point `x` of the chord
-from `γ b` to `γ b'` with `φ x ≤ φ (γ a)` is the start `γ b` of the chord, and `a = b`. -/
+/-- Let $`\varphi \circ \gamma` be strictly increasing on {lean}`I`, and $`a \le b < b'` in
+{lean}`I`. A point {lean}`x` of the chord from {lean}`γ b` to {lean}`γ b'` with
+{lean}`φ x ≤ φ (γ a)` is the start {lean}`γ b` of the chord, and $`a = b`. -/
 theorem StrictMonoOn.eq_of_mem_segment_of_le {I : Set ℝ}
     (hmono : StrictMonoOn (fun t ↦ φ (γ t)) I) {a b b' : ℝ} (ha : a ∈ I) (hb : b ∈ I)
     (hb' : b' ∈ I) (hab : a ≤ b) (hbb' : b < b') {x : E} (hx : φ x ≤ φ (γ a))
@@ -55,8 +64,9 @@ theorem StrictMonoOn.eq_of_mem_segment_of_le {I : Set ℝ}
   simp only [zero_smul, add_zero, zero_mul] at hx ⊢
   exact ⟨hmono.injOn ha hb (le_antisymm h₂ hx), trivial⟩
 
-/-- Let `φ ∘ γ` be strictly increasing on `I`, and `b < b' ≤ a` in `I`. A point `x` of the chord
-from `γ b` to `γ b'` with `φ (γ a) ≤ φ x` is the end `γ b'` of the chord, and `b' = a`. -/
+/-- Let $`\varphi \circ \gamma` be strictly increasing on {lean}`I`, and $`b < b' \le a` in
+{lean}`I`. A point {lean}`x` of the chord from {lean}`γ b` to {lean}`γ b'` with
+{lean}`φ (γ a) ≤ φ x` is the end {lean}`γ b'` of the chord, and $`b' = a`. -/
 theorem StrictMonoOn.eq_of_mem_segment_of_ge {I : Set ℝ}
     (hmono : StrictMonoOn (fun t ↦ φ (γ t)) I) {a b b' : ℝ} (ha : a ∈ I) (hb : b ∈ I)
     (hb' : b' ∈ I) (hbb' : b < b') (hb'a : b' ≤ a) {x : E} (hx : φ (γ a) ≤ φ x)
@@ -70,8 +80,8 @@ theorem StrictMonoOn.eq_of_mem_segment_of_ge {I : Set ℝ}
   simp only [zero_smul, add_zero, zero_mul] at hx ⊢
   exact ⟨hmono.injOn hb' ha (le_antisymm h₂ hx), trivial⟩
 
-/-- If `φ ∘ γ` is monotone on `[c, c']` and `c ≤ u ≤ c'`, then `φ` is at most `φ (γ c')` on the
-triangle with vertices `γ c`, `γ u`, `γ c'`. -/
+/-- If $`\varphi \circ \gamma` is monotone on $`[c, c']` and $`c \le u \le c'`, then {lean}`φ` is at
+most {lean}`φ (γ c')` on the triangle with vertices {lean}`γ c`, {lean}`γ u`, {lean}`γ c'`. -/
 theorem MonotoneOn.le_of_mem_convexHull {c c' u : ℝ} {y : E}
     (hφ : MonotoneOn (fun t ↦ φ (γ t)) (Icc c c')) (hcu : c ≤ u) (huc : u ≤ c')
     (hy : y ∈ convexHull ℝ {γ c, γ u, γ c'}) : φ y ≤ φ (γ c') := by
@@ -81,8 +91,8 @@ theorem MonotoneOn.le_of_mem_convexHull {c c' u : ℝ} {y : E}
   · exact hφ ⟨hcu, huc⟩ ⟨hcu.trans huc, le_rfl⟩ huc
   · exact le_rfl
 
-/-- If `φ ∘ γ` is monotone on `[c, c']` and `c ≤ u ≤ c'`, then `φ` is at least `φ (γ c)` on the
-triangle with vertices `γ c`, `γ u`, `γ c'`. -/
+/-- If $`\varphi \circ \gamma` is monotone on $`[c, c']` and $`c \le u \le c'`, then {lean}`φ` is at
+least {lean}`φ (γ c)` on the triangle with vertices {lean}`γ c`, {lean}`γ u`, {lean}`γ c'`. -/
 theorem MonotoneOn.ge_of_mem_convexHull {c c' u : ℝ} {y : E}
     (hφ : MonotoneOn (fun t ↦ φ (γ t)) (Icc c c')) (hcu : c ≤ u) (huc : u ≤ c')
     (hy : y ∈ convexHull ℝ {γ c, γ u, γ c'}) : φ (γ c) ≤ φ y := by
@@ -92,9 +102,10 @@ theorem MonotoneOn.ge_of_mem_convexHull {c c' u : ℝ} {y : E}
   · exact hφ ⟨le_rfl, hcu.trans huc⟩ ⟨hcu, huc⟩ hcu
   · exact hφ ⟨le_rfl, hcu.trans huc⟩ ⟨hcu.trans huc, le_rfl⟩ (hcu.trans huc)
 
-/-- If `φ ∘ γ` is monotone on `I` and `[c, d] ⊆ I` lies entirely on one side of two
-points `a`, `b` of `I` (`d ≤ a` or `b ≤ c`), then the piece of the curve over `[c, d]`, and its
-chord, do not meet the region where `φ` is strictly between its values at `γ a` and `γ b`. -/
+/-- If $`\varphi \circ \gamma` is monotone on {lean}`I` and $`[c, d] \subseteq I` lies entirely on
+one side of two points {lean}`a`, {lean}`b` of {lean}`I` ($`d \le a` or $`b \le c`), then the piece
+of the curve over $`[c, d]`, and its chord, do not meet the region where {lean}`φ` is strictly
+between its values at {lean}`γ a` and {lean}`γ b`. -/
 theorem MonotoneOn.notMem_between_of_le_or_le {I : Set ℝ} {a b c d : ℝ}
     (hφ : MonotoneOn (fun t ↦ φ (γ t)) I) (ha : a ∈ I) (hb : b ∈ I) (hcd : c ≤ d)
     (hW : Icc c d ⊆ I) (hle : d ≤ a ∨ b ≤ c) {x : E}

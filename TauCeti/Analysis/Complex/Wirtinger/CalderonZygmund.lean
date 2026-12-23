@@ -11,44 +11,50 @@ import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Homogeneous
 import TauCeti.Analysis.Distribution.SchwartzSpace.Fourier
 import TauCeti.Analysis.InnerProductSpace.Orthonormal.Multilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Calderón–Zygmund inequality for the Cauchy–Riemann operator
 
-For `1 < p < ∞` there is a constant `C` with
+For $`1 < p < \infty` there is a constant $`C` with
 
-`‖Du‖_{Lᵖ} ≤ C ‖\bar∂u‖_{Lᵖ}`
+$`\|Du\|_{L^p} \le C \|\bar\partial u\|_{L^p}`
 
-for every Schwartz function `u : ℂ → F` with values in a complex Hilbert space
-(`TauCeti.exists_eLpNorm_fderiv_le_eLpNorm_conjWirtingerDeriv`), and hence for every smooth
-compactly supported `u`
-(`TauCeti.exists_eLpNorm_fderiv_le_eLpNorm_conjWirtingerDeriv_of_hasCompactSupport`). Here `Du` is
-the real derivative of `u` and `\bar∂u = (∂ₓu + I ∂ᵧu) / 2` is its conjugate Wirtinger derivative
-`TauCeti.conjWirtingerDeriv u z 1`. For `F = ℂⁿ` this is the inequality
-`‖∇u‖_{Lᵖ} ≤ C ‖∂ₛu + J₀ ∂ₜu‖_{Lᵖ}` behind the elliptic estimates for `J`-holomorphic curves. It
-fails at the endpoints `p = 1` and `p = ∞`.
+for every Schwartz function $`u : \mathbb{C} \to F` with values in a complex Hilbert space
+({forward}`TauCeti.exists_eLpNorm_fderiv_le_eLpNorm_conjWirtingerDeriv`), and hence for every smooth
+compactly supported $`u`
+({forward}`TauCeti.exists_eLpNorm_fderiv_le_eLpNorm_conjWirtingerDeriv_of_hasCompactSupport`). Here
+$`Du` is the real derivative of $`u` and $`\bar\partial u = (\partial_x u + I \partial_y u) / 2` is
+its conjugate Wirtinger derivative {name}`TauCeti.conjWirtingerDeriv` applied to $`u`, $`z` and
+$`1`. For $`F = \mathbb{C}^n` this is the inequality
+$`\|\nabla u\|_{L^p} \le C \|\partial_s u + J_0 \partial_t u\|_{L^p}` behind the elliptic estimates
+for $`J`-holomorphic curves. It fails at the endpoints $`p = 1` and $`p = \infty`.
 
 ## The argument
 
-With Mathlib's normalization of the Fourier transform, `𝓕 (∂_v u) ξ = 2πi ⟪ξ, v⟫ 𝓕 u ξ` and
-hence `𝓕 (\bar∂u) ξ = πi ξ 𝓕 u ξ`, the real inner product on `ℂ` being `⟪ξ, v⟫ = re (conj ξ v)`.
-So on Schwartz functions `∂_v = T_{m_v} ∘ \bar∂`, where `T_{m_v}` is the Fourier multiplier with
-symbol
+With Mathlib's normalization of the Fourier transform,
+$`\mathcal{F}(\partial_v u)(\xi) = 2\pi i \langle \xi, v \rangle \mathcal{F}(u)(\xi)` and hence
+$`\mathcal{F}(\bar\partial u)(\xi) = \pi i \xi \mathcal{F}(u)(\xi)`, the real inner product on
+$`\mathbb{C}` being $`\langle \xi, v \rangle = \operatorname{re}(\operatorname{conj}(\xi) v)`. So on
+Schwartz functions $`\partial_v = T_{m_v} \circ \bar\partial`, where $`T_{m_v}` is the Fourier
+multiplier with symbol
 
-`m_v(ξ) = 2 ⟪ξ, v⟫ / ξ = conj v + v (conj ξ / ξ)`.
+$`m_v(\xi) = 2 \langle \xi, v \rangle / \xi = \operatorname{conj}(v) + v (\operatorname{conj}(\xi) / \xi)`.
 
-Up to the constant term, this is `v` times the symbol `conj ξ / ξ` of the Beurling transform.
-The symbol is smooth away from the origin and homogeneous of degree `0`, so it satisfies Mihlin's
-condition (`TauCeti.exists_norm_iteratedFDeriv_le_div_pow_of_smul_eq`), and the Mihlin–Hörmander
-multiplier theorem (`TauCeti.exists_eLpNorm_fourierMultiplierCLM_le_of_norm_iteratedFDeriv_le`)
-bounds `T_{m_v}` on `Lᵖ`. Applying this to the directions `v = 1` and `v = I` bounds the whole
-derivative.
+Up to the constant term, this is $`v` times the symbol $`\operatorname{conj}(\xi) / \xi` of the
+Beurling transform. The symbol is smooth away from the origin and homogeneous of degree $`0`, so it
+satisfies Mihlin's condition ({name}`TauCeti.exists_norm_iteratedFDeriv_le_div_pow_of_smul_eq`), and
+the Mihlin–Hörmander multiplier theorem
+({name}`TauCeti.exists_eLpNorm_fourierMultiplierCLM_le_of_norm_iteratedFDeriv_le`) bounds $`T_{m_v}`
+on $`L^p`. Applying this to the directions $`v = 1` and $`v = I` bounds the whole derivative.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Appendix B.2 (the Calderón–Zygmund inequality).
-* E. M. Stein, *Singular Integrals and Differentiability Properties of Functions*, Chapter IV, §3.
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Appendix B.2 (the Calderón–Zygmund inequality).
+* E. M. Stein, _Singular Integrals and Differentiability Properties of Functions_, Chapter IV, §3.
 -/
 
 public section
@@ -60,10 +66,10 @@ open FourierTransform MeasureTheory Complex
 
 namespace TauCeti
 
-/-! ### The symbol of `∂_v ∘ \bar∂⁻¹` -/
+/-! ### The symbol of $`\partial_v \circ \bar\partial^{-1}` -/
 
-/-- The symbol `ξ ↦ 2 ⟪ξ, v⟫ / ξ` of the operator `∂_v ∘ \bar∂⁻¹` on `ℂ`. At the origin it takes
-the value `0`. -/
+/-- The symbol $`\xi \mapsto 2 \langle \xi, v \rangle / \xi` of the operator
+$`\partial_v \circ \bar\partial^{-1}` on $`\mathbb{C}`. At the origin it takes the value $`0`. -/
 private def dbarSymbol (v ξ : ℂ) : ℂ := 2 * ((inner ℝ ξ v : ℝ) : ℂ) * ξ⁻¹
 
 private theorem dbarSymbol_mul (v ξ : ℂ) : dbarSymbol v ξ * ξ = 2 * ((inner ℝ ξ v : ℝ) : ℂ) := by
@@ -101,7 +107,8 @@ private theorem memLp_dbarSymbol (v : ℂ) (μ : Measure ℂ) : MemLp (dbarSymbo
 
 variable {F : Type*} [NormedAddCommGroup F]
 
-/-- On the Fourier side, `∂_v u` is the symbol `2 ⟪ξ, v⟫ / ξ` times `\bar∂u`. -/
+/-- On the Fourier side, $`\partial_v u` is the symbol $`2 \langle \xi, v \rangle / \xi` times
+$`\bar\partial u`. -/
 private theorem fourier_lineDerivOp_apply_eq_dbarSymbol_smul [NormedSpace ℂ F] (u : 𝓢(ℂ, F))
     (v ξ : ℂ) : 𝓕 (∂_{v} u) ξ = dbarSymbol v ξ • 𝓕 (SchwartzMap.conjWirtingerDerivCLM F u) ξ := by
   rw [SchwartzMap.fourier_lineDerivOp_apply,
@@ -111,16 +118,16 @@ private theorem fourier_lineDerivOp_apply_eq_dbarSymbol_smul [NormedSpace ℂ F]
 
 variable [InnerProductSpace ℂ F] [CompleteSpace F]
 
-/-- In `L²`, `∂_v u = T_{m_v} (\bar∂u)` for the Fourier multiplier with symbol
-`m_v(ξ) = 2 ⟪ξ, v⟫ / ξ`. -/
+/-- In $`L^2`, $`\partial_v u = T_{m_v} (\bar\partial u)` for the Fourier multiplier with symbol
+$`m_v(\xi) = 2 \langle \xi, v \rangle / \xi`. -/
 private theorem toLp_lineDerivOp_eq_fourierMultiplierCLM (u : 𝓢(ℂ, F)) (v : ℂ) :
     (∂_{v} u).toLp 2 = Lp.fourierMultiplierCLM F ((memLp_dbarSymbol v volume).toLp _)
       ((SchwartzMap.conjWirtingerDerivCLM F u).toLp 2) :=
   SchwartzMap.toLp_eq_fourierMultiplierCLM_of_fourier_eq_smul _
     (memLp_dbarSymbol v volume).coeFn_toLp (fourier_lineDerivOp_apply_eq_dbarSymbol_smul u v)
 
-/-- The estimate `‖∂_v u‖_{Lᵖ} ≤ C ‖\bar∂u‖_{Lᵖ}` for one direction `v`, from the Mihlin–Hörmander
-multiplier theorem. -/
+/-- The estimate $`\|\partial_v u\|_{L^p} \le C \|\bar\partial u\|_{L^p}` for one direction
+{lean}`v`, from the Mihlin–Hörmander multiplier theorem. -/
 private theorem exists_eLpNorm_lineDerivOp_le (v : ℂ) {p : ℝ≥0∞} (hp : 1 < p)
     (hp_top : p ≠ (∞ : ℝ≥0∞)) :
     ∃ C : ℝ≥0, ∀ u : 𝓢(ℂ, F),
@@ -139,13 +146,15 @@ private theorem exists_eLpNorm_lineDerivOp_le (v : ℂ) {p : ℝ≥0∞} (hp : 1
 
 /-! ### The Calderón–Zygmund inequality -/
 
-/-- **The Calderón–Zygmund inequality for the Cauchy–Riemann operator.** Let `1 < p < ∞`. There
-is a constant `C` with
+/-- *The Calderón–Zygmund inequality for the Cauchy–Riemann operator.* Let $`1 < p < \infty`. There
+is a constant $`C` with
 
-`‖Du‖_{Lᵖ} ≤ C ‖\bar∂u‖_{Lᵖ}`
+$`\|Du\|_{L^p} \le C \|\bar\partial u\|_{L^p}`
 
-for every Schwartz function `u` on `ℂ` with values in a complex Hilbert space, where `Du` is the
-real derivative of `u` and `\bar∂u = (∂ₓu + I ∂ᵧu) / 2` its conjugate Wirtinger derivative. -/
+for every Schwartz function $`u` on $`\mathbb{C}` with values in a complex Hilbert space, where
+$`Du` is the real derivative of $`u` and $`\bar\partial u = (\partial_x u + I \partial_y u) / 2` its
+conjugate Wirtinger derivative.
+-/
 theorem exists_eLpNorm_fderiv_le_eLpNorm_conjWirtingerDeriv {p : ℝ≥0∞} (hp : 1 < p)
     (hp_top : p ≠ (∞ : ℝ≥0∞)) :
     ∃ C : ℝ≥0, ∀ u : 𝓢(ℂ, F), eLpNorm (fderiv ℝ ⇑u) p volume ≤
@@ -172,9 +181,9 @@ theorem exists_eLpNorm_fderiv_le_eLpNorm_conjWirtingerDeriv {p : ℝ≥0∞} (hp
     _ = (C₁ + C₂ : ℝ≥0) * eLpNorm (fun z ↦ conjWirtingerDeriv (⇑u) z 1) p volume := by
         rw [← funext (SchwartzMap.conjWirtingerDerivCLM_apply u), ENNReal.coe_add, add_mul]
 
-/-- **The Calderón–Zygmund inequality for smooth compactly supported maps.** Let `1 < p < ∞`.
-There is a constant `C` with `‖Du‖_{Lᵖ} ≤ C ‖\bar∂u‖_{Lᵖ}` for every smooth compactly supported map
-`u` from `ℂ` to a complex Hilbert space. -/
+/-- *The Calderón–Zygmund inequality for smooth compactly supported maps.* Let $`1 < p < \infty`.
+There is a constant $`C` with $`\|Du\|_{L^p} \le C \|\bar\partial u\|_{L^p}` for every smooth
+compactly supported map $`u` from $`\mathbb{C}` to a complex Hilbert space. -/
 theorem exists_eLpNorm_fderiv_le_eLpNorm_conjWirtingerDeriv_of_hasCompactSupport {p : ℝ≥0∞}
     (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞)) :
     ∃ C : ℝ≥0, ∀ u : ℂ → F, ContDiff ℝ ∞ u → HasCompactSupport u →

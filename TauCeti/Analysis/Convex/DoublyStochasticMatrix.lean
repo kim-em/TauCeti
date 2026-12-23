@@ -14,50 +14,55 @@ import Mathlib.Algebra.Order.Rearrangement
 import Mathlib.Analysis.Convex.Birkhoff
 import Mathlib.Analysis.Convex.Mul
 import TauCeti.LinearAlgebra.Matrix.Permutation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inequalities under doubly stochastic averaging
 
-If `M` is a doubly stochastic matrix and `y = M x`, then every coordinate of `y` is a convex
-combination of the coordinates of `x`, with weights the corresponding row of `M`. Jensen's
-inequality bounds `φ (y i)` by the same convex combination of the values `φ (x j)`, and summing
-over `i`, the column sums of `M` being `1`, gives `∑ i, φ (y i) ≤ ∑ j, φ (x j)` for every convex
-`φ`. This is the easy direction of the Hardy–Littlewood–Pólya characterization of majorization;
-it is the step through which the forward Schur–Horn inequality passes from the spectrum of a
-symmetric operator to its diagonal in an arbitrary orthonormal basis.
+If $`M` is a doubly stochastic matrix and $`y = M x`, then every coordinate of $`y` is a convex
+combination of the coordinates of $`x`, with weights the corresponding row of $`M`. Jensen's
+inequality bounds $`\varphi(y(i))` by the same convex combination of the values $`\varphi(x(j))`,
+and summing over $`i`, the column sums of $`M` being $`1`, gives
+$`\sum_i \varphi(y(i)) \le \sum_j \varphi(x(j))` for every convex $`\varphi`. This is the easy
+direction of the Hardy–Littlewood–Pólya characterization of majorization; it is the step through
+which the forward Schur–Horn inequality passes from the spectrum of a symmetric operator to its
+diagonal in an arbitrary orthonormal basis.
 
-Doubly stochastic averaging also cannot increase a sorted pairing. If `x` and `y` monovary (for
+Doubly stochastic averaging also cannot increase a sorted pairing. If $`x` and $`y` monovary (for
 instance, both are sorted decreasingly), the rearrangement inequality says that the pairing
-`∑ i, x i * y (σ i)` is largest at `σ = 1`. By Birkhoff's theorem every doubly stochastic matrix is
-a convex combination of permutation matrices, so `x ⬝ᵥ (M *ᵥ y) ≤ x ⬝ᵥ y`. This is the
-combinatorial core of the von Neumann trace inequality.
+$`\sum_i x(i)\, y(\sigma(i))` is largest at $`\sigma = 1`. By Birkhoff's theorem every doubly
+stochastic matrix is a convex combination of permutation matrices, so
+$`x \cdot (M y) \le x \cdot y`. This is the combinatorial core of the von Neumann trace inequality.
 
-More generally, a linear function `M ↦ ∑ i, ∑ j, M i j * c i j` takes its smallest and its largest
-value on the doubly stochastic matrices at permutation matrices, where it is the assignment cost
-`∑ i, c i (σ i)`. This is the step of the Hoffman–Wielandt inequality for normal operators.
+More generally, a linear function $`M \mapsto \sum_i \sum_j M(i, j)\, c(i, j)` takes its smallest
+and its largest value on the doubly stochastic matrices at permutation matrices, where it is the
+assignment cost $`\sum_i c(i, \sigma(i))`. This is the step of the Hoffman–Wielandt inequality for
+normal operators.
 
 ## Main results
 
-* `Matrix.sum_smul_permMatrix_mem_doublyStochastic`: a convex combination of permutation matrices
-  is doubly stochastic.
-* `Matrix.kronecker_mem_doublyStochastic`: a Kronecker product of doubly stochastic matrices is
-  doubly stochastic.
-* `ConvexOn.sum_map_mulVec_le_of_mem_doublyStochastic`: for a doubly stochastic `M` and a convex
-  `φ`, `∑ i, φ ((M *ᵥ x) i) ≤ ∑ i, φ (x i)`.
-* `Matrix.mulVec_dotProduct_mulVec_le_of_mem_doublyStochastic`,
-  `Matrix.abs_dotProduct_mulVec_le_of_mem_doublyStochastic`: for a doubly stochastic `M`,
-  `(M *ᵥ x) ⬝ᵥ (M *ᵥ x) ≤ x ⬝ᵥ x` and `|x ⬝ᵥ (M *ᵥ x)| ≤ x ⬝ᵥ x`.
-* `Monovary.dotProduct_mulVec_le_of_mem_doublyStochastic`: for a doubly stochastic `M` and
-  monovarying `x` and `y`, `x ⬝ᵥ (M *ᵥ y) ≤ x ⬝ᵥ y`.
-* `Matrix.exists_perm_sum_le_sum_mul_of_mem_doublyStochastic`,
-  `Matrix.exists_perm_sum_mul_le_sum_of_mem_doublyStochastic`: a linear function of a doubly
-  stochastic matrix is bounded below and above by its values at permutation matrices.
+* {forward}`Matrix.sum_smul_permMatrix_mem_doublyStochastic`: a convex combination of permutation
+  matrices is doubly stochastic.
+* {forward}`Matrix.kronecker_mem_doublyStochastic`: a Kronecker product of doubly stochastic
+  matrices is doubly stochastic.
+* {forward}`ConvexOn.sum_map_mulVec_le_of_mem_doublyStochastic`: for a doubly stochastic $`M` and a
+  convex $`\varphi`, $`\sum_i \varphi((M x)(i)) \le \sum_i \varphi(x(i))`.
+* {forward}`Matrix.mulVec_dotProduct_mulVec_le_of_mem_doublyStochastic`,
+  {forward}`Matrix.abs_dotProduct_mulVec_le_of_mem_doublyStochastic`: for a doubly stochastic $`M`,
+  $`(M x) \cdot (M x) \le x \cdot x` and $`|x \cdot (M x)| \le x \cdot x`.
+* {forward}`Monovary.dotProduct_mulVec_le_of_mem_doublyStochastic`: for a doubly stochastic $`M` and
+  monovarying $`x` and $`y`, $`x \cdot (M y) \le x \cdot y`.
+* {forward}`Matrix.exists_perm_sum_le_sum_mul_of_mem_doublyStochastic`,
+  {forward}`Matrix.exists_perm_sum_mul_le_sum_of_mem_doublyStochastic`: a linear function of a
+  doubly stochastic matrix is bounded below and above by its values at permutation matrices.
 
 ## References
 
 * A. W. Marshall, I. Olkin, B. C. Arnold, *Inequalities: Theory of Majorization and Its
   Applications*, 2nd ed., Springer (2011), Proposition 4.B.1.
-* R. Bhatia, *Matrix Analysis*, Graduate Texts in Mathematics 169, Springer (1997), Chapter II.
+* R. Bhatia, _Matrix Analysis_, Graduate Texts in Mathematics 169, Springer (1997), Chapter II.
 -/
 
 public section
@@ -102,9 +107,9 @@ variable {𝕜 β n : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRin
   [PartialOrder β] [IsOrderedAddMonoid β] [Module 𝕜 β] [IsStrictOrderedModule 𝕜 β]
   [Fintype n] [DecidableEq n]
 
-/-- **Convex functions decrease under doubly stochastic averaging.** If `M` is doubly stochastic,
-`φ` is convex on `s`, and every coordinate of `x` lies in `s`, then
-`∑ i, φ ((M *ᵥ x) i) ≤ ∑ i, φ (x i)`. -/
+/-- *Convex functions decrease under doubly stochastic averaging.* If {lean}`M` is doubly
+stochastic, {lean}`φ` is convex on {lean}`s`, and every coordinate of {lean}`x` lies in {lean}`s`,
+then {lean}`∑ i, φ ((M *ᵥ x) i) ≤ ∑ i, φ (x i)`. -/
 theorem ConvexOn.sum_map_mulVec_le_of_mem_doublyStochastic {s : Set 𝕜} {φ : 𝕜 → β}
     (hφ : ConvexOn 𝕜 s φ) {M : Matrix n n 𝕜} (hM : M ∈ doublyStochastic 𝕜 n) {x : n → 𝕜}
     (hx : ∀ i, x i ∈ s) : ∑ i, φ ((M *ᵥ x) i) ≤ ∑ i, φ (x i) :=
@@ -119,18 +124,18 @@ theorem ConvexOn.sum_map_mulVec_le_of_mem_doublyStochastic {s : Set 𝕜} {φ : 
         simp only [Finset.sum_smul]
     _ = ∑ j, φ (x j) := by simp [sum_col_of_mem_doublyStochastic hM]
 
-/-- **Doubly stochastic matrices do not increase the sum of squares.** If `M` is doubly
-stochastic, then `(M *ᵥ x) ⬝ᵥ (M *ᵥ x) ≤ x ⬝ᵥ x`: the case `φ = (· ^ 2)` of Jensen's inequality
-under doubly stochastic averaging. -/
+/-- *Doubly stochastic matrices do not increase the sum of squares.* If {lean}`M` is doubly
+stochastic, then {lean}`(M *ᵥ x) ⬝ᵥ (M *ᵥ x) ≤ x ⬝ᵥ x`: the case $`\varphi(t) = t^2` of Jensen's
+inequality under doubly stochastic averaging. -/
 theorem Matrix.mulVec_dotProduct_mulVec_le_of_mem_doublyStochastic {M : Matrix n n 𝕜}
     (hM : M ∈ doublyStochastic 𝕜 n) (x : n → 𝕜) : (M *ᵥ x) ⬝ᵥ (M *ᵥ x) ≤ x ⬝ᵥ x := by
   simpa only [dotProduct, sq] using
     (Even.convexOn_pow (𝕜 := 𝕜) even_two).sum_map_mulVec_le_of_mem_doublyStochastic hM
       (fun _ ↦ Set.mem_univ _)
 
-/-- **The quadratic form of a doubly stochastic matrix is bounded by the sum of squares.** If
-`M` is doubly stochastic, then `|x ⬝ᵥ (M *ᵥ x)| ≤ x ⬝ᵥ x`, by the Cauchy–Schwarz inequality and
-`Matrix.mulVec_dotProduct_mulVec_le_of_mem_doublyStochastic`. -/
+/-- *The quadratic form of a doubly stochastic matrix is bounded by the sum of squares.* If
+{lean}`M` is doubly stochastic, then {lean}`|x ⬝ᵥ (M *ᵥ x)| ≤ x ⬝ᵥ x`, by the Cauchy–Schwarz
+inequality and {name}`Matrix.mulVec_dotProduct_mulVec_le_of_mem_doublyStochastic`. -/
 theorem Matrix.abs_dotProduct_mulVec_le_of_mem_doublyStochastic {M : Matrix n n 𝕜}
     (hM : M ∈ doublyStochastic 𝕜 n) (x : n → 𝕜) : |x ⬝ᵥ (M *ᵥ x)| ≤ x ⬝ᵥ x := by
   have hx : 0 ≤ x ⬝ᵥ x := Finset.sum_nonneg fun i _ ↦ mul_self_nonneg (x i)
@@ -142,8 +147,8 @@ theorem Matrix.abs_dotProduct_mulVec_le_of_mem_doublyStochastic {M : Matrix n n 
         gcongr
         exact mulVec_dotProduct_mulVec_le_of_mem_doublyStochastic hM x
 
-/-- **Doubly stochastic averaging decreases a sorted pairing.** If `x` and `y` monovary and `M` is
-doubly stochastic, then `x ⬝ᵥ (M *ᵥ y) ≤ x ⬝ᵥ y`. -/
+/-- *Doubly stochastic averaging decreases a sorted pairing.* If {lean}`x` and {lean}`y` monovary
+and {lean}`M` is doubly stochastic, then {lean}`x ⬝ᵥ (M *ᵥ y) ≤ x ⬝ᵥ y`. -/
 theorem Monovary.dotProduct_mulVec_le_of_mem_doublyStochastic {x y : n → 𝕜} (hxy : Monovary x y)
     {M : Matrix n n 𝕜} (hM : M ∈ doublyStochastic 𝕜 n) : x ⬝ᵥ (M *ᵥ y) ≤ x ⬝ᵥ y := by
   rw [← SetLike.mem_coe, doublyStochastic_eq_convexHull_permMatrix] at hM
@@ -153,9 +158,9 @@ theorem Monovary.dotProduct_mulVec_le_of_mem_doublyStochastic {x y : n → 𝕜}
     simpa [permMatrix_mulVec, dotProduct] using hxy.sum_mul_comp_perm_le_sum_mul (σ := σ)
   · exact ⟨fun A B ↦ by simp [add_mulVec], fun c A ↦ by simp [smul_mulVec]⟩
 
-/-- **A linear function on the Birkhoff polytope is bounded below at a permutation.** For a doubly
-stochastic `M` and every cost `c`, some permutation `σ` has
-`∑ i, c i (σ i) ≤ ∑ i, ∑ j, M i j * c i j`. -/
+/-- *A linear function on the Birkhoff polytope is bounded below at a permutation.* For a doubly
+stochastic {lean}`M` and every cost {lean}`c`, some permutation $`\sigma` has
+$`\sum_i c(i, \sigma(i)) \le \sum_i \sum_j M(i, j)\, c(i, j)`. -/
 theorem Matrix.exists_perm_sum_le_sum_mul_of_mem_doublyStochastic {M : Matrix n n 𝕜}
     (hM : M ∈ doublyStochastic 𝕜 n) (c : n → n → 𝕜) :
     ∃ σ : Equiv.Perm n, ∑ i, c i (σ i) ≤ ∑ i, ∑ j, M i j * c i j := by
@@ -169,9 +174,9 @@ theorem Matrix.exists_perm_sum_le_sum_mul_of_mem_doublyStochastic {M : Matrix n 
   rintro _ ⟨σ, rfl⟩
   simpa [Equiv.Perm.permMatrix, PEquiv.toMatrix_apply, eq_comm] using h σ
 
-/-- **A linear function on the Birkhoff polytope is bounded above at a permutation.** For a doubly
-stochastic `M` and every cost `c`, some permutation `σ` has
-`∑ i, ∑ j, M i j * c i j ≤ ∑ i, c i (σ i)`. -/
+/-- *A linear function on the Birkhoff polytope is bounded above at a permutation.* For a doubly
+stochastic {lean}`M` and every cost {lean}`c`, some permutation $`\sigma` has
+$`\sum_i \sum_j M(i, j)\, c(i, j) \le \sum_i c(i, \sigma(i))`. -/
 theorem Matrix.exists_perm_sum_mul_le_sum_of_mem_doublyStochastic {M : Matrix n n 𝕜}
     (hM : M ∈ doublyStochastic 𝕜 n) (c : n → n → 𝕜) :
     ∃ σ : Equiv.Perm n, ∑ i, ∑ j, M i j * c i j ≤ ∑ i, c i (σ i) := by

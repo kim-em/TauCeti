@@ -8,18 +8,22 @@ module
 public import Mathlib.Analysis.LocallyConvex.WithSeminorms
 public import TauCeti.Topology.ClusterSet
 import Mathlib.Analysis.Convex.PathConnected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cluster set of a map on a convex domain
 
 In a real locally convex topological vector space, every point has a neighbourhood basis of convex
-sets. Their intersections with a convex domain `U` are convex, hence preconnected. Thus a continuous
-map on `U` with values in a compact Hausdorff set has a preconnected cluster set, by
-`TauCeti.isPreconnected_clusterSetOn`.
+sets. Their intersections with a convex domain $`U` are convex, hence preconnected. Thus a
+continuous map on $`U` with values in a compact Hausdorff set has a preconnected cluster set, by
+{name}`TauCeti.isPreconnected_clusterSetOn`.
 
-The approach point `w` need not lie in `U`. At a point of `closure U`, compactness also makes the
-cluster set nonempty, so it is connected; `TauCeti.isCompact_clusterSetOn` supplies its compactness.
-No norm or separation assumption on the domain is needed.
+The approach point $`w` need not lie in $`U`. At a point of $`\operatorname{closure}(U)`,
+compactness also makes the cluster set nonempty, so it is connected;
+{name}`TauCeti.isCompact_clusterSetOn` supplies its compactness. No norm or separation assumption on
+the domain is needed.
 
 For example, the unit disc, half-planes and convex polygons are convex. The cluster set of a bounded
 holomorphic injection from the unit disc is therefore a continuum at each boundary point. This
@@ -28,16 +32,17 @@ continuum is a singleton when the image is a Jordan domain.
 
 ## Main results
 
-* `Convex.isPreconnectedApproachAt`: a convex set has preconnected approach regions at every point.
-* `Convex.isPreconnected_clusterSetOn` and `Convex.isConnected_clusterSetOn`: on a convex domain
-  the cluster set is preconnected, and is connected at a point of the closure.
-* `Convex.isConnected_clusterSetOn_of_isBounded`: the form for a
+* {forward}`Convex.isPreconnectedApproachAt`: a convex set has preconnected approach regions at
+  every point.
+* {forward}`Convex.isPreconnected_clusterSetOn` and {forward}`Convex.isConnected_clusterSetOn`: on a
+  convex domain the cluster set is preconnected, and is connected at a point of the closure.
+* {forward}`Convex.isConnected_clusterSetOn_of_isBounded`: the form for a
   continuous map with bounded image into a proper metric space.
 
 ## References
 
-* E. F. Collingwood and A. J. Lohwater, *The Theory of Cluster Sets*, Ch. 1.
-* Ch. Pommerenke, *Boundary Behaviour of Conformal Maps*, Ch. 2.
+* E. F. Collingwood and A. J. Lohwater, _The Theory of Cluster Sets_, Ch. 1.
+* Ch. Pommerenke, _Boundary Behaviour of Conformal Maps_, Ch. 2.
 -/
 
 public section
@@ -70,7 +75,7 @@ theorem isPreconnected_clusterSetOn (hUc : Convex ℝ U) (hK : IsCompact K)
 
 /-- A continuous map on a convex domain in a real locally convex space, with values in a compact
 Hausdorff set, has a connected cluster set at each point of the closure of its domain.
-Compactness of the cluster set is given by `TauCeti.isCompact_clusterSetOn`. -/
+Compactness of the cluster set is given by {name}`TauCeti.isCompact_clusterSetOn`. -/
 theorem isConnected_clusterSetOn (hUc : Convex ℝ U) (hK : IsCompact K)
     (hfK : MapsTo f U K) (hfc : ContinuousOn f U) (hw : w ∈ closure U) :
     IsConnected (clusterSetOn f U w) :=
@@ -85,7 +90,7 @@ variable {Y : Type*} [MetricSpace Y] [ProperSpace Y]
 
 /-- A continuous map on a convex domain in a real locally convex space, with bounded image in a
 proper metric space, has a connected cluster set at each point of the closure of its domain.
-Compactness of the cluster set is given by `TauCeti.isCompact_clusterSetOn_of_isBounded`. -/
+Compactness of the cluster set is given by {name}`TauCeti.isCompact_clusterSetOn_of_isBounded`. -/
 theorem isConnected_clusterSetOn_of_isBounded (hUc : Convex ℝ U) (hfc : ContinuousOn f U)
     (hfb : Bornology.IsBounded (f '' U)) (hw : w ∈ closure U) :
     IsConnected (clusterSetOn f U w) :=

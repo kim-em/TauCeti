@@ -8,46 +8,50 @@ module
 public import TauCeti.Analysis.Complex.PowSubstitution
 public import TauCeti.Analysis.Complex.Wirtinger.Regularity.Linear
 public import TauCeti.Analysis.Complex.Wirtinger.Root.Normalization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regularity of the root branches of the Newton coefficient equation at a collision
 
-Let `b₁, …, b_m` be `C¹` on a disc `ball x r`, with `b_j(y) = e_j(R(y))` for the multiset `R(y)` of
-the `m` roots of `P_y(W) = Wᵐ - b₁(y) W^(m-1) + ⋯ + (-1)ᵐ b_m(y)`, with the same number of distinct
-roots for every `y ≠ x`, and suppose that they solve the equation of the elementary symmetric
-functions of `m` solutions of `D_C = \bar∂ + ν W + μ \bar W`. Near the collision `x` the root
-multigraph is normalized by local branches `t ↦ (x + t^(kₐ), vₐ(t))` with sheet numbers `kₐ`
-summing to the number `d` of distinct roots off `x` and multiplicities `Nₐ`, `∑ Nₐ kₐ = m`
-(`TauCeti.exists_eq_sum_map_nthRoots_hasWeakConjWirtingerDerivOn`); each `vₐ` is continuous, `C¹`
-off `t = 0`, and solves the pulled-back equation
+Let $`b_1, \ldots, b_m` be $`C^1` on a disc $`\operatorname{ball}(x, r)`, with $`b_j(y) = e_j(R(y))`
+for the multiset $`R(y)` of the $`m` roots of
+$`P_y(W) = W^m - b_1(y) W^{m-1} + \cdots + (-1)^m b_m(y)`, with the same number of distinct roots
+for every $`y \ne x`, and suppose that they solve the equation of the elementary symmetric functions
+of $`m` solutions of $`D_C = \bar\partial + \nu W + \mu \bar W`. Near the collision $`x` the root
+multigraph is normalized by local branches $`t \mapsto (x + t^{k_a}, v_a(t))` with sheet numbers
+$`k_a` summing to the number $`d` of distinct roots off $`x` and multiplicities $`N_a`,
+$`\sum N_a k_a = m` ({name}`TauCeti.exists_eq_sum_map_nthRoots_hasWeakConjWirtingerDerivOn`); each
+$`v_a` is continuous, $`C^1` off $`t = 0`, and solves the pulled-back equation
 
-`\bar∂v + \overline{k t^(k-1)} (v ν(x + tᵏ) + \bar v μ(x + tᵏ)) = 0`
+$`\bar\partial v + \overline{k t^{k-1}} (v \nu(x + t^k) + \bar v \mu(x + t^k)) = 0`
 
-there classically and across `t = 0` only in the sense of distributions.
+there classically and across $`t = 0` only in the sense of distributions.
 
-This file shows that when the forms `ν` and `μ` are Hölder continuous, the branches are `C¹` across
-the collision as well, and solve the pulled-back equation at every point, centre included
-(`TauCeti.exists_eq_sum_map_nthRoots_contDiffOn`). The pulled-back coefficients
-`\overline{k t^(k-1)} ν(x + tᵏ)` and `\overline{k t^(k-1)} μ(x + tᵏ)` are Hölder on compact sets,
-so this is the regularity of continuous weak solutions of linear Cauchy–Riemann equations with
+This file shows that when the forms $`\nu` and $`\mu` are Hölder continuous, the branches are $`C^1`
+across the collision as well, and solve the pulled-back equation at every point, centre included
+({forward}`TauCeti.exists_eq_sum_map_nthRoots_contDiffOn`). The pulled-back coefficients
+$`\overline{k t^{k-1}} \nu(x + t^k)` and $`\overline{k t^{k-1}} \mu(x + t^k)` are Hölder on compact
+sets, so this is the regularity of continuous weak solutions of linear Cauchy–Riemann equations with
 Hölder coefficients
-(`TauCeti.HasWeakConjWirtingerDerivOn.contDiffOn_one_of_linear_of_holderOnWith`), applied to one
-branch at a time
-(`TauCeti.HasWeakConjWirtingerDerivOn.contDiffOn_and_conjWirtingerDeriv_add_smul_eq_zero`). So the
-root multigraph near `x` is the union of the images of finitely many `C¹` maps of discs, the
-normalization of the limiting curve across a collision of its branches.
+({name}`TauCeti.HasWeakConjWirtingerDerivOn.contDiffOn_one_of_linear_of_holderOnWith`), applied to
+one branch at a time
+({forward}`TauCeti.HasWeakConjWirtingerDerivOn.contDiffOn_and_conjWirtingerDeriv_add_smul_eq_zero`).
+So the root multigraph near $`x` is the union of the images of finitely many $`C^1` maps of discs,
+the normalization of the limiting curve across a collision of its branches.
 
-Consequently the derivatives of the branches are bounded near the centre, and every branch `V`
-of the roots over a region of `y`, `V(x + tᵏ) = v(t)` on an open sheet `s` of the substitution
-with closure in the disc, has `‖dV‖ ∈ L^{p_d}` on `x + sᵏ` for `p_d = 2 + 2 / d`: since the
-sheet numbers sum to `d`, `k ≤ d`, and the singularity `‖dV(y)‖ ≍ ‖y - x‖^(1 / k - 1)` keeps the
-margin `p_d (1 - 1 / k) < 2` (`TauCeti.memLp_norm_fderiv_image_add_pow_two_add_two_div`). As
-`d ≤ m`, this gives the integrability of the branch derivatives through a collision at the
-exponent `p_m = 2 + 2 / m` of the coefficient estimates, on the bounded region `x + sᵏ`.
+Consequently the derivatives of the branches are bounded near the centre, and every branch $`V` of
+the roots over a region of $`y`, $`V(x + t^k) = v(t)` on an open sheet $`s` of the substitution with
+closure in the disc, has $`\|dV\| \in L^{p_d}` on $`x + s^k` for $`p_d = 2 + 2 / d`: since the sheet
+numbers sum to $`d`, $`k \le d`, and the singularity $`\|dV(y)\| \asymp \|y - x\|^{1 / k - 1}` keeps
+the margin $`p_d (1 - 1 / k) < 2` ({name}`TauCeti.memLp_norm_fderiv_image_add_pow_two_add_two_div`).
+As $`d \le m`, this gives the integrability of the branch derivatives through a collision at the
+exponent $`p_m = 2 + 2 / m` of the coefficient estimates, on the bounded region $`x + s^k`.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
 -/
 
@@ -60,14 +64,15 @@ open scoped NNReal ComplexConjugate
 
 namespace TauCeti
 
-/-- **A branch through a power substitution is a classical solution.** Let `v` be continuous on an
-open set `Ω` and solve the pulled-back equation
+/-- *A branch through a power substitution is a classical solution.* Let {lean}`v` be continuous on
+an open set {lean}`Ω` and solve the pulled-back equation
 
-`\bar∂v + \overline{k t^(k-1)} (v ν(x + tᵏ) + \bar v μ(x + tᵏ)) = 0`
+$`\bar\partial v + \overline{k t^{k-1}} (v \nu(x + t^k) + \bar v \mu(x + t^k)) = 0`
 
-in the sense of distributions on `Ω`, where `t ↦ x + tᵏ` maps `Ω` into a set `U` on whose compact
-subsets the forms `ν` and `μ` are `α`-Hölder for some `α > 0`. Then `v` is `C¹` on `Ω` and solves
-the equation at every point of `Ω`, including the branch point `t = 0`. -/
+in the sense of distributions on {lean}`Ω`, where $`t \mapsto x + t^k` maps {lean}`Ω` into a set
+{lean}`U` on whose compact subsets the forms {lean}`ν` and {lean}`μ` are {lean}`α`-Hölder for some
+$`\alpha > 0`. Then {lean}`v` is $`C^1` on {lean}`Ω` and solves the equation at every point of
+{lean}`Ω`, including the branch point $`t = 0`. -/
 theorem HasWeakConjWirtingerDerivOn.contDiffOn_and_conjWirtingerDeriv_add_smul_eq_zero
     {Ω : Opens ℂ} {U : Set ℂ} {x : ℂ} {k : ℕ} {v : ℂ → ℂ} {ν μ : ℂ → ℂ →L⋆[ℂ] ℂ} {α : ℝ≥0}
     (hα : 0 < α)
@@ -109,28 +114,29 @@ theorem HasWeakConjWirtingerDerivOn.contDiffOn_and_conjWirtingerDeriv_add_smul_e
 
 variable {m d : ℕ} {b : ℕ → ℂ → ℂ} {x : ℂ} {r : ℝ} {R : ℂ → Multiset ℂ}
 
-/-- **Normalization of the root multigraph across a collision by `C¹` branches.** Let
-`b₁, …, b_m` be `C¹` on the disc `ball x r`, `r > 0`, with `b_j(y) = e_j(R(y))` for multisets
-`R(y)` of `m` points having the same number `d` of distinct points for every `y ≠ x`, and let them
-solve the equation of the elementary symmetric functions of `m` solutions of
-`D_C = \bar∂ + ν W + μ \bar W`, with forms `ν`, `μ` that are `α`-Hölder on the compact subsets of
-the disc for some `α > 0`. Then near `x` the root multigraph `{(y, w) : w ∈ R(y)}` is parametrized
-by finitely many local branches `t ↦ (x + t^(kₐ), vₐ(t))` on a disc `ball 0 δ`, with sheet numbers
-`kₐ ≥ 1` summing to `d` and multiplicities `Nₐ ≥ 1`, `∑ Nₐ kₐ = m`:
+/-- *Normalization of the root multigraph across a collision by $`C^1` branches.* Let
+$`b_1, \ldots, b_m` be $`C^1` on the disc {lean}`ball x r`, $`r > 0`, with $`b_j(y) = e_j(R(y))` for
+multisets $`R(y)` of {lean}`m` points having the same number {lean}`d` of distinct points for every
+$`y \ne x`, and let them solve the equation of the elementary symmetric functions of {lean}`m`
+solutions of $`D_C = \bar\partial + \nu W + \mu \bar W`, with forms {lean}`ν`, {lean}`μ` that are
+{lean}`α`-Hölder on the compact subsets of the disc for some $`\alpha > 0`. Then near {lean}`x` the
+root multigraph $`\{(y, w) : w \in R(y)\}` is parametrized by finitely many local branches
+$`t \mapsto (x + t^{k_a}, v_a(t))` on a disc {forward_lean}`ball 0 δ`, with sheet numbers
+$`k_a \ge 1` summing to {lean}`d` and multiplicities $`N_a \ge 1`, $`\sum N_a k_a = m`:
 
-* for `s` in a disc `ball 0 ε`, `R(x + s)` is, with multiplicity, `Nₐ` times the multiset of the
-  values `vₐ(t)` at the `kₐ`-th roots `t` of `s`, summed over the branches `a`, and these roots lie
-  in `ball 0 δ`;
-* each branch parametrization `t ↦ (t^(kₐ), vₐ(t))` is injective on `ball 0 δ`, the
-  parametrizations of distinct branches meet only over `s = 0`, and `t ↦ x + t^(kₐ)` maps
-  `ball 0 δ` into `ball x r`;
-* each `vₐ` is `C¹` on `ball 0 δ` and solves the pulled-back equation
-  `\bar∂v + \overline{kₐ t^(kₐ-1)} (v ν(x + t^(kₐ)) + \bar v μ(x + t^(kₐ))) = 0` at every point,
-  centre included;
-* the derivative of each branch over a region of `y` is `L^{p_d}`, `p_d = 2 + 2 / d`: if `s` is
-  open with closure in `ball 0 δ` and `V(x + t^(kₐ)) = vₐ(t)` for `t ∈ s`, then `‖dV‖` is
-  `L^{p_d}` on `x + s^(kₐ)`. Since `d ≤ m`, this contains the exponent `p_m = 2 + 2 / m` of the
-  coefficient estimates. -/
+* for $`s` in a disc {forward_lean}`ball 0 ε`, $`R(x + s)` is, with multiplicity, $`N_a` times the
+  multiset of the values $`v_a(t)` at the $`k_a`-th roots $`t` of $`s`, summed over the branches
+  $`a`, and these roots lie in {forward_lean}`ball 0 δ`;
+* each branch parametrization $`t \mapsto (t^{k_a}, v_a(t))` is injective on
+  {forward_lean}`ball 0 δ`, the parametrizations of distinct branches meet only over $`s = 0`, and
+  $`t \mapsto x + t^{k_a}` maps {forward_lean}`ball 0 δ` into {lean}`ball x r`;
+* each $`v_a` is $`C^1` on {forward_lean}`ball 0 δ` and solves the pulled-back equation
+  $`\bar\partial v + \overline{k_a t^{k_a-1}} (v \nu(x + t^{k_a}) + \bar v \mu(x + t^{k_a})) = 0` at
+  every point, centre included;
+* the derivative of each branch over a region of $`y` is $`L^{p_d}`, $`p_d = 2 + 2 / d`: if $`s` is
+  open with closure in {forward_lean}`ball 0 δ` and $`V(x + t^{k_a}) = v_a(t)` for $`t \in s`, then
+  $`\|dV\|` is $`L^{p_d}` on $`x + s^{k_a}`. Since $`d \le m`, this contains the exponent
+  $`p_m = 2 + 2 / m` of the coefficient estimates. -/
 theorem exists_eq_sum_map_nthRoots_contDiffOn (hr : 0 < r)
     (hb : ∀ j ∈ Finset.Icc 1 m, ContDiffOn ℝ 1 (b j) (ball x r))
     (hR : ∀ y ∈ ball x r, Multiset.card (R y) = m ∧ ∀ j ∈ Finset.Icc 1 m, b j y = (R y).esymm j)

@@ -13,51 +13,56 @@ import TauCeti.Analysis.Complex.Pompeiu.Holder.Basic
 import TauCeti.Analysis.Complex.Pompeiu.Parameter
 import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.MeasureTheory.Measure.Haar.Unique
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local solutions of the inhomogeneous Cauchy–Riemann equation
 
-The Cauchy transform gives a right inverse for `bar∂` on compactly supported `Cⁿ`
-functions into a complex Banach space, for `n ≥ 1`. Cutting off the source inside an
+The Cauchy transform gives a right inverse for $`\bar\partial` on compactly supported $`C^n`
+functions into a complex Banach space, for $`n \ge 1`. Cutting off the source inside an
 open set gives a solution on any compact subset, hence near any specified point of an open
 domain, with the same regularity.
 This supplies integrating factors for scalar Cauchy–Riemann equations.
 
-The construction uses the right-inverse identity in `TauCeti.Analysis.Complex.Pompeiu.Basic`,
-where the transform normalized by `(2π)⁻¹` inverts `2 bar∂`.
+The construction uses the right-inverse identity in
+{module}`TauCeti.Analysis.Complex.Pompeiu.Basic`, where the transform normalized by $`(2\pi)^{-1}`
+inverts $`2\bar\partial`.
 
-The same construction works for families. Cut off a family `f`, jointly `C^n` on `s ×ˢ U` for an
-open set `U ⊆ ℂ`, by a fixed smooth function of the plane variable which equals `1` near a
-compact set `K ⊆ U`. Its normalized transform (`TauCeti.Analysis.Complex.Pompeiu.Parameter`) is
-a family `u`, jointly `C^n` on `s ×ˢ univ`, with `bar∂ (u p) = f p` near `K` for every parameter
-`p ∈ s`. The cutoff does not depend on the parameter, so `s` need not be shrunk, and `u` is
-holomorphic in those parameters in which `f` is. This is the one-variable step of the
-`bar∂`-Poincaré lemma on polydiscs, which solves in one conjugate variable while keeping smooth
-dependence on some of the other variables and holomorphic dependence on the rest.
+The same construction works for families. Cut off a family $`f`, jointly $`C^n` on
+{forward_lean}`s ×ˢ U` for an open set $`U \subseteq \mathbb{C}`, by a fixed smooth function of the
+plane variable which equals $`1` near a compact set $`K \subseteq U`. Its normalized transform
+({module}`TauCeti.Analysis.Complex.Pompeiu.Parameter`) is a family $`u`, jointly $`C^n` on
+$`s \times \mathbb{C}`, with $`\bar\partial(u(p)) = f(p)` near $`K` for every parameter $`p \in s`.
+The cutoff does not depend on the parameter, so $`s` need not be shrunk, and $`u` is holomorphic in
+those parameters in which $`f` is. This is the one-variable step of the $`\bar\partial`-Poincaré
+lemma on polydiscs, which solves in one conjugate variable while keeping smooth dependence on some
+of the other variables and holomorphic dependence on the rest.
 
 ## Main results
 
-* `IsCompact.exists_contDiff_conjWirtingerDeriv_apply_one_eq`: a solution of `bar∂ g = f` on a
-  compact subset of the domain of `f`.
-* `TauCeti.exists_contDiff_conjWirtingerDeriv_apply_one_eventually_eq`: a local solution of
-  `bar∂ g = f` near a point of the domain of `f`.
-* `TauCeti.exists_contDiff_conjWirtingerDeriv_apply_one_eq_and_norm_le`: a solution of
-  `bar∂ g = a` on a closed disc `|z - c| ≤ r` with `‖g‖ ≤ 4 R B` there, for a source bounded by
-  `B` on a larger disc `|z - c| < R`.
-* `TauCeti.exists_analyticOnNhd_norm_sub_le_of_norm_conjWirtingerDeriv_apply_one_le`: a function
-  with `‖bar∂ F‖ ≤ ε` on the disc `|z - c| < R` is within `4 R ε` of a holomorphic function on
-  every smaller closed disc.
-* `TauCeti.exists_contDiffOn_conjWirtingerDeriv_apply_one_eventually_eq_with_param`: local
-  solutions of `bar∂ u = f` depending smoothly on parameters.
-* `TauCeti.exists_contDiffOn_conjWirtingerDeriv_apply_one_eventually_eq_with_holomorphic_param`:
+* {forward}`IsCompact.exists_contDiff_conjWirtingerDeriv_apply_one_eq`: a solution of
+  $`\bar\partial g = f` on a compact subset of the domain of $`f`.
+* {forward}`TauCeti.exists_contDiff_conjWirtingerDeriv_apply_one_eventually_eq`: a local solution of
+  $`\bar\partial g = f` near a point of the domain of $`f`.
+* {forward}`TauCeti.exists_contDiff_conjWirtingerDeriv_apply_one_eq_and_norm_le`: a solution of
+  $`\bar\partial g = a` on a closed disc $`|z - c| \le r` with $`\|g\| \le 4 R B` there, for a
+  source bounded by $`B` on a larger disc $`|z - c| < R`.
+* {forward}`TauCeti.exists_analyticOnNhd_norm_sub_le_of_norm_conjWirtingerDeriv_apply_one_le`: a
+  function with $`\|\bar\partial F\| \le \varepsilon` on the disc $`|z - c| < R` is within
+  $`4 R \varepsilon` of a holomorphic function on every smaller closed disc.
+* {forward}`TauCeti.exists_contDiffOn_conjWirtingerDeriv_apply_one_eventually_eq_with_param`: local
+  solutions of $`\bar\partial u = f` depending smoothly on parameters.
+* {forward}`TauCeti.exists_contDiffOn_conjWirtingerDeriv_apply_one_eventually_eq_with_holomorphic_param`:
   local solutions depending smoothly on some parameters and holomorphically on the others.
 
 ## References
 
-* L. Hörmander, *An Introduction to Complex Analysis in Several Variables*, 3rd ed.,
+* L. Hörmander, _An Introduction to Complex Analysis in Several Variables_, 3rd ed.,
   North-Holland, 1990, Chapter I, Theorem 1.2.2.
-* P. Griffiths and J. Harris, *Principles of Algebraic Geometry*, Wiley, 1978, Chapter 0,
-  §§1–2 (the `bar∂`-Poincaré lemma in one and in several variables, where the solution depends
+* P. Griffiths and J. Harris, _Principles of Algebraic Geometry_, Wiley, 1978, Chapter 0, §§1–2 (the
+  $`\bar\partial`-Poincaré lemma in one and in several variables, where the solution depends
   holomorphically on the remaining variables).
 -/
 
@@ -71,15 +76,16 @@ namespace TauCeti
 variable {W : Type*} [NormedAddCommGroup W] [NormedSpace ℂ W] [CompleteSpace W]
   {n : ℕ∞}
 
-/-- A compactly supported `Cⁿ` source, for `n ≥ 1`, has a global `Cⁿ` `bar∂` primitive. -/
+/-- A compactly supported $`C^n` source, for $`n \ge 1`, has a global $`C^n` $`\bar\partial`
+primitive. -/
 theorem exists_contDiff_conjWirtingerDeriv_apply_one_eq_of_hasCompactSupport {f : ℂ → W}
     (hn : 1 ≤ n) (hf : ContDiff ℝ n f) (hfc : HasCompactSupport f) :
     ∃ g : ℂ → W, ContDiff ℝ n g ∧ ∀ z, conjWirtingerDeriv g z 1 = f z :=
   ⟨cauchyTransform f, hfc.contDiff_cauchyTransform hf,
     hfc.conjWirtingerDeriv_cauchyTransform (hf.of_le (by exact_mod_cast hn))⟩
 
-/-- A `Cⁿ` source on an open set `U ⊆ ℂ`, for `n ≥ 1`, admits a global `Cⁿ` function whose `bar∂`
-agrees with the source on any compact subset `K ⊆ U`. -/
+/-- A $`C^n` source on an open set $`U \subseteq \mathbb{C}`, for $`n \ge 1`, admits a global $`C^n`
+function whose $`\bar\partial` agrees with the source on any compact subset $`K \subseteq U`. -/
 theorem _root_.IsCompact.exists_contDiff_conjWirtingerDeriv_apply_one_eq {f : ℂ → W}
     {K U : Set ℂ} (hK : IsCompact K) (hn : 1 ≤ n) (hU : IsOpen U) (hKU : K ⊆ U)
     (hf : ContDiffOn ℝ n f U) :
@@ -92,8 +98,8 @@ theorem _root_.IsCompact.exists_contDiff_conjWirtingerDeriv_apply_one_eq {f : �
   have hχz : χ z = 1 := interior_subset (hχK hz)
   rw [heq, hχz, one_smul]
 
-/-- A `Cⁿ` source on an open domain, for `n ≥ 1`, admits a global `Cⁿ` function whose
-`bar∂` agrees with the source near any specified point of the domain. -/
+/-- A $`C^n` source on an open domain, for $`n \ge 1`, admits a global $`C^n` function whose
+$`\bar\partial` agrees with the source near any specified point of the domain. -/
 theorem exists_contDiff_conjWirtingerDeriv_apply_one_eventually_eq {f : ℂ → W} {U : Set ℂ}
     (hn : 1 ≤ n) (hU : IsOpen U) (hf : ContDiffOn ℝ n f U) {z : ℂ} (hz : z ∈ U) :
     ∃ g : ℂ → W, ContDiff ℝ n g ∧ ∀ᶠ w in 𝓝 z, conjWirtingerDeriv g w 1 = f w := by
@@ -110,8 +116,8 @@ section Disc
 open Metric Function
 
 omit [CompleteSpace W] in
-/-- A cutoff `0 ≤ ψ ≤ 1` supported in `ball c R` times a function bounded by `M ≥ 0` on
-`ball c R` is bounded by `M` everywhere. -/
+/-- A cutoff $`0 \le \psi \le 1` supported in {lean}`ball c R` times a function bounded by
+$`M \ge 0` on {lean}`ball c R` is bounded by {lean}`M` everywhere. -/
 private lemma norm_smul_le_of_mem_ball {ψ : ℂ → ℝ} {D : ℂ → W} {c : ℂ} {R M : ℝ} (hM : 0 ≤ M)
     (hψ₀ : ∀ z, 0 ≤ ψ z) (hψ₁ : ∀ z, ψ z ≤ 1) (hψR : tsupport ψ ⊆ ball c R)
     (hD : ∀ z ∈ ball c R, ‖D z‖ ≤ M) (z : ℂ) : ‖ψ z • D z‖ ≤ M := by
@@ -121,10 +127,10 @@ private lemma norm_smul_le_of_mem_ball {ψ : ℂ → ℝ} {D : ℂ → W} {c : �
   · simpa [image_eq_zero_of_notMem_tsupport fun h ↦ hz (hψR h)] using hM
 
 omit [CompleteSpace W] in
-/-- A cutoff from the closed disc `|z - c| ≤ r` to the disc `|z - c| < R`: a bump `ψ`, equal to
-one on a closed disc of radius `ψ.rIn > r` and supported in `ball c R`, such that the Cauchy
-transform of `ψ D`, for any `D` bounded by `M` on `ball c R`, is at most `4 R M` on the smaller
-disc. -/
+/-- A cutoff from the closed disc $`|z - c| \le r` to the disc $`|z - c| < R`: a bump $`\psi`, equal
+to one on a closed disc of radius $`r_{\mathrm{in}}(\psi) > r` and supported in {lean}`ball c R`,
+such that the Cauchy transform of $`\psi D`, for any $`D` bounded by $`M` on {lean}`ball c R`, is at
+most $`4 R M` on the smaller disc. -/
 private lemma exists_contDiffBump_norm_cauchyTransform_smul_le {c : ℂ} {r R : ℝ} (hr : 0 ≤ r)
     (hrR : r < R) :
     ∃ ψ : ContDiffBump c, r < ψ.rIn ∧ tsupport ψ ⊆ ball c R ∧
@@ -143,10 +149,10 @@ private lemma exists_contDiffBump_norm_cauchyTransform_smul_le {c : ℂ} {r R : 
         have : ψ.rOut + r ≤ 2 * R := by simp only [ψ]; linarith
         nlinarith
 
-/-- **A bounded solution of `bar∂g = a`.** If `a` is `C¹` on the disc `|z - c| < R` and bounded
-there by `B`, then on every smaller closed disc `|z - c| ≤ r` the equation `bar∂g = a` has a
-solution `g`, `C¹` on the whole plane, with `‖g‖ ≤ 4 R B` there. It is the Cauchy transform of `a`
-cut off to the disc. -/
+/-- *A bounded solution of $`\bar\partial g = a`.* If {lean}`a` is $`C^1` on the disc $`|z - c| < R`
+and bounded there by {lean}`B`, then on every smaller closed disc $`|z - c| \le r` the equation
+$`\bar\partial g = a` has a solution $`g`, $`C^1` on the whole plane, with $`\|g\| \le 4 R B` there.
+It is the Cauchy transform of {lean}`a` cut off to the disc. -/
 theorem exists_contDiff_conjWirtingerDeriv_apply_one_eq_and_norm_le
     {a : ℂ → W} {c : ℂ} {r R B : ℝ} (hrR : r < R) (ha : ContDiffOn ℝ 1 a (ball c R))
     (hB : ∀ z ∈ ball c R, ‖a z‖ ≤ B) :
@@ -164,8 +170,8 @@ theorem exists_contDiff_conjWirtingerDeriv_apply_one_eq_and_norm_le
     ψ.one_of_mem_closedBall (closedBall_subset_closedBall hrψ.le hz), one_smul]
 
 omit [CompleteSpace W] in
-/-- Both terms of `bar∂(ψ F)` in `conjWirtingerDeriv_smul_apply_of_tsupport_subset` are
-continuous on the whole plane. -/
+/-- Both terms of $`\bar\partial(\psi F)` in
+{name}`conjWirtingerDeriv_smul_apply_of_tsupport_subset` are continuous on the whole plane. -/
 private lemma continuous_smul_conjWirtingerDeriv_and_continuous_conjWirtingerDeriv_smul
     {ψ : ℂ → ℝ} {F : ℂ → W} {U : Set ℂ} (hU : IsOpen U) (hψ : ContDiff ℝ 1 ψ)
     (hψU : tsupport ψ ⊆ U) (hF : ContDiffOn ℝ 1 F U) :
@@ -184,9 +190,10 @@ private lemma continuous_smul_conjWirtingerDeriv_and_continuous_conjWirtingerDer
       (contDiffOn_zero.2 ((ofRealCLM.contDiff.comp hψ).continuous_conjWirtingerDeriv_apply
         1).continuousOn) hφ).continuous⟩
 
-/-- **Nearly holomorphic functions are close to holomorphic ones.** If `F` is `C¹` on the disc
-`|z - c| < R` with `‖bar∂F‖ ≤ ε` there, then on every smaller closed disc `|z - c| ≤ ρ` it is
-within `4 R ε` of a function `k` analytic on that closed disc. -/
+/-- *Nearly holomorphic functions are close to holomorphic ones.* If {lean}`F` is $`C^1` on the disc
+$`|z - c| < R` with $`\|\bar\partial F\| \le \varepsilon` there, then on every smaller closed disc
+$`|z - c| \le \rho` it is within $`4 R \varepsilon` of a function $`k` analytic on that closed disc.
+-/
 theorem exists_analyticOnNhd_norm_sub_le_of_norm_conjWirtingerDeriv_apply_one_le
     {F : ℂ → W} {c : ℂ} {ρ R ε : ℝ} (hρR : ρ < R) (hF : ContDiffOn ℝ 1 F (ball c R))
     (hε : ∀ z ∈ ball c R, ‖conjWirtingerDeriv F z 1‖ ≤ ε) :
@@ -236,30 +243,31 @@ theorem exists_analyticOnNhd_norm_sub_le_of_norm_conjWirtingerDeriv_apply_one_le
 
 end Disc
 
-/-! ### Local solutions of `bar∂ u = f` with parameters -/
+/-! ### Local solutions of $`\bar\partial u = f` with parameters -/
 
 section LocalSolution
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] {P : Type*} {χ : ℂ → ℝ}
   {U K : Set ℂ}
 
-/-- The family `f` cut off by `χ` in the plane variable and divided by `π`, so that its Cauchy
-transform `cutoffTransform χ f` solves `bar∂ u = χ f`. -/
+/-- The family {lean}`f` cut off by {lean}`χ` in the plane variable and divided by $`\pi`, so that
+its Cauchy transform {lean}`cutoffTransform χ f` solves $`\bar\partial u = \chi f`. -/
 private noncomputable def cutoffFamily (χ : ℂ → ℝ) (f : P → ℂ → F) (p : P) (z : ℂ) : F :=
   ((π : ℂ)⁻¹ * χ z) • f p z
 
-/-- The Cauchy transform `w ↦ ∫ (w - z)⁻¹ • π⁻¹ χ z f p z` of the cut-off family. -/
+/-- The Cauchy transform $`w \mapsto \int (w - z)^{-1} \pi^{-1} \chi(z) f(p, z)` of the cut-off
+family. -/
 private noncomputable def cutoffTransform (χ : ℂ → ℝ) (f : P → ℂ → F) (p : P) (w : ℂ) : F :=
   ∫ z, (w - z)⁻¹ • cutoffFamily χ f p z
 
-/-- The cut-off family vanishes off the support of `χ`. -/
+/-- The cut-off family vanishes off the support of {lean}`χ`. -/
 private theorem cutoffFamily_eq_zero (f : P → ℂ → F) (p : P) {z : ℂ} (hz : z ∉ tsupport χ) :
     cutoffFamily χ f p z = 0 := by
   simp [cutoffFamily, image_eq_zero_of_notMem_tsupport hz]
 
 variable [NormedAddCommGroup P] [NormedSpace ℝ P]
 
-/-- The cut-off family is jointly `Cⁿ` in the parameter and the point, over the whole plane. -/
+/-- The cut-off family is jointly $`C^n` in the parameter and the point, over the whole plane. -/
 private theorem contDiffOn_cutoffFamily {f : P → ℂ → F} {s : Set P} (hs : IsOpen s)
     (hU : IsOpen U) (hχ : ContDiff ℝ n χ) (hχU : tsupport χ ⊆ U)
     (hf : ContDiffOn ℝ n ↿f (s ×ˢ U)) :
@@ -276,7 +284,7 @@ private theorem contDiffOn_cutoffFamily {f : P → ℂ → F} {s : Set P} (hs : 
       (mk_mem_prod (mem_univ p) hz)] with x hx
     exact cutoffFamily_eq_zero f x.1 hx.2
 
-/-- The cut-off transform is jointly `Cⁿ` in the parameter and the point. -/
+/-- The cut-off transform is jointly $`C^n` in the parameter and the point. -/
 private theorem contDiffOn_cutoffTransform {f : P → ℂ → F} {s : Set P} (hs : IsOpen s)
     (hU : IsOpen U) (hχ : ContDiff ℝ n χ) (hχc : HasCompactSupport χ) (hχU : tsupport χ ⊆ U)
     (hf : ContDiffOn ℝ n ↿f (s ×ˢ U)) :
@@ -286,7 +294,7 @@ private theorem contDiffOn_cutoffTransform {f : P → ℂ → F} {s : Set P} (hs
 
 variable [CompleteSpace F]
 
-/-- The cut-off transform solves `bar∂ u = χ f`. -/
+/-- The cut-off transform solves $`\bar\partial u = \chi f`. -/
 private theorem conjWirtingerDeriv_cutoffTransform {f : P → ℂ → F} {s : Set P} (hn : 1 ≤ n)
     (hs : IsOpen s) (hU : IsOpen U) (hχ : ContDiff ℝ n χ) (hχc : HasCompactSupport χ)
     (hχU : tsupport χ ⊆ U) (hf : ContDiffOn ℝ n ↿f (s ×ˢ U)) {p : P} (hp : p ∈ s) (w : ℂ) :
@@ -317,11 +325,12 @@ private theorem differentiableAt_cutoffTransform {Q : Type*} [NormedAddCommGroup
   · exact (differentiableAt_const (0 : F)).congr_of_eventuallyEq
       (.of_forall fun q ↦ cutoffFamily_eq_zero f q hz)
 
-/-- **Local solutions of `bar∂ u = f` with smooth parameters.** Let `f` be a family of maps
-`ℂ → F` which is jointly `Cⁿ`, `1 ≤ n`, on `s ×ˢ U` for an open set `s` of parameters and an
-open set `U ⊆ ℂ`, and let `K ⊆ U` be compact. Then some family `u`, jointly `Cⁿ` on `s ×ˢ univ`,
-satisfies `bar∂ (u p) = f p` near `K` for every `p ∈ s`, on a neighbourhood of `K` independent
-of `p`. No shrinking of the parameter domain is needed. -/
+/-- *Local solutions of $`\bar\partial u = f` with smooth parameters.* Let {lean}`f` be a family of
+maps $`\mathbb{C} \to F` which is jointly $`C^n`, $`1 \le n`, on {lean}`s ×ˢ U` for an open set
+{lean}`s` of parameters and an open set $`U \subseteq \mathbb{C}`, and let $`K \subseteq U` be
+compact. Then some family $`u`, jointly $`C^n` on {lean}`s ×ˢ univ`, satisfies
+$`\bar\partial(u(p)) = f(p)` near {lean}`K` for every $`p \in s`, on a neighbourhood of {lean}`K`
+independent of $`p`. No shrinking of the parameter domain is needed. -/
 theorem exists_contDiffOn_conjWirtingerDeriv_apply_one_eventually_eq_with_param {f : P → ℂ → F}
     {s : Set P} (hn : 1 ≤ n) (hs : IsOpen s) (hU : IsOpen U) (hK : IsCompact K) (hKU : K ⊆ U)
     (hf : ContDiffOn ℝ n ↿f (s ×ˢ U)) :
@@ -333,13 +342,14 @@ theorem exists_contDiffOn_conjWirtingerDeriv_apply_one_eventually_eq_with_param 
   filter_upwards [eventually_nhdsSet_iff_forall.2 hχK] with z hz p hp
   simp [conjWirtingerDeriv_cutoffTransform hn hs hU hχn hχc hχU hf hp, hz]
 
-/-- **Local solutions of `bar∂ u = f` with smooth and holomorphic parameters.** Let `f` be a
-family of maps `ℂ → F` indexed by `P × Q`, for a real normed space `P` and a complex normed space
-`Q`, which is jointly `Cⁿ`, `1 ≤ n`, on `s ×ˢ U` for an open set `s ⊆ P × Q` and an open set
-`U ⊆ ℂ`, and holomorphic in `q ∈ Q` at every point of `s ×ˢ U`. Let `K ⊆ U` be compact. Then some
-family `u`, jointly `Cⁿ` on `s ×ˢ univ`, satisfies `bar∂ (u x) = f x` near `K` for every `x ∈ s`,
-on a neighbourhood of `K` independent of `x`, and is holomorphic in `q` on `s` at every point of
-the plane. -/
+/-- *Local solutions of $`\bar\partial u = f` with smooth and holomorphic parameters.* Let {lean}`f`
+be a family of maps $`\mathbb{C} \to F` indexed by $`P \times Q`, for a real normed space {lean}`P`
+and a complex normed space {lean}`Q`, which is jointly $`C^n`, $`1 \le n`, on {lean}`s ×ˢ U` for an
+open set $`s \subseteq P \times Q` and an open set $`U \subseteq \mathbb{C}`, and holomorphic in
+$`q \in Q` at every point of {lean}`s ×ˢ U`. Let $`K \subseteq U` be compact. Then some family $`u`,
+jointly $`C^n` on {lean}`s ×ˢ univ`, satisfies $`\bar\partial(u(x)) = f(x)` near {lean}`K` for every
+$`x \in s`, on a neighbourhood of {lean}`K` independent of $`x`, and is holomorphic in $`q` on
+{lean}`s` at every point of the plane. -/
 theorem exists_contDiffOn_conjWirtingerDeriv_apply_one_eventually_eq_with_holomorphic_param
     {Q : Type*} [NormedAddCommGroup Q] [NormedSpace ℂ Q] {f : P × Q → ℂ → F} {s : Set (P × Q)}
     (hn : 1 ≤ n) (hs : IsOpen s) (hU : IsOpen U) (hK : IsCompact K) (hKU : K ⊆ U)

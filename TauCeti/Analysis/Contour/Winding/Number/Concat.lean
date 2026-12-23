@@ -6,32 +6,37 @@ Authors: Chris Birkbeck
 module
 
 public import TauCeti.Analysis.Contour.NullHomologous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Concatenation API for the generalized winding number
 
-This file records the additivity of `Contour.windingNumber` over adjacent parameter intervals.
-Finite decompositions of a curve into an avoiding part and model sectors (Hungerbühler--Wasem
-Proposition 2.2) need to add the corresponding generalized winding numbers after the principal
-values on the pieces have been constructed.
+This file records the additivity of
+{name (full := TauCeti.Contour.windingNumber)}`Contour.windingNumber` over adjacent parameter
+intervals. Finite decompositions of a curve into an avoiding part and model sectors
+(Hungerbühler--Wasem Proposition 2.2) need to add the corresponding generalized winding numbers
+after the principal values on the pieces have been constructed.
 
-The results here are deliberately conditional on the relevant pointwise principal-value
-existence statements. The generalized winding number is a `limUnder`-based value, so without those
-witnesses it is a junk value; the characteristic lemmas below keep the additivity statement tied to
-honest principal values.
+The results here are deliberately conditional on the relevant pointwise principal-value existence
+statements. The generalized winding number is a {name}`Filter.limUnder`-based value, so without
+those witnesses it is a junk value; the characteristic lemmas below keep the additivity statement
+tied to honest principal values.
 
 ## Main results
 
-* `Contour.windingNumber_eq_add_of_hasCauchyPVAt` — additivity from explicit principal-value
-  witnesses on two adjacent intervals.
-* `Contour.windingNumber_concat` — additivity from principal-value existence on the two adjacent
-  intervals, using the canonical `cauchyPVAt` values.
-* `Contour.IsNullHomologous.concat` — if a curve is null-homologous on both adjacent intervals and
-  the exterior pointwise principal values exist on those intervals, then it is null-homologous on
-  their concatenation.
-* `Contour.IsNullHomologous.concat_of_avoidance` — the same conclusion in the common case where
-  both curve pieces lie in the domain, so exterior points are avoided and the principal values are
-  ordinary integrals.
+* {forward (full := TauCeti.Contour.windingNumber_eq_add_of_hasCauchyPVAt)}`Contour.windingNumber_eq_add_of_hasCauchyPVAt`
+  — additivity from explicit principal-value witnesses on two adjacent intervals.
+* {forward (full := TauCeti.Contour.windingNumber_concat)}`Contour.windingNumber_concat` —
+  additivity from principal-value existence on the two adjacent intervals, using the canonical
+  {forward_lean (ns := TauCeti.Contour.IsNullHomologous)}`cauchyPVAt` values.
+* {forward (full := TauCeti.Contour.IsNullHomologous.concat)}`Contour.IsNullHomologous.concat` — if
+  a curve is null-homologous on both adjacent intervals and the exterior pointwise principal values
+  exist on those intervals, then it is null-homologous on their concatenation.
+* {forward (full := TauCeti.Contour.IsNullHomologous.concat_of_avoidance)}`Contour.IsNullHomologous.concat_of_avoidance`
+  — the same conclusion in the common case where both curve pieces lie in the domain, so exterior
+  points are avoided and the principal values are ordinary integrals.
 
 ## Provenance
 
@@ -53,9 +58,9 @@ variable {γ : ℝ → ℂ} {a b c : ℝ} {z₀ : ℂ} {Ω : Set ℂ}
 abbreviation keeps the concatenation statements readable. -/
 local notation "κ[" z "]" => (fun w : ℂ => (w - z)⁻¹)
 
-/-- **Additivity of the generalized winding number from explicit principal-value witnesses.**
-If the index-integrand principal values about `z₀` on `[a, b]` and `[b, c]` are `L₁` and `L₂`,
-then the winding number over `[a, c]` is the sum of the two winding numbers. -/
+/-- *Additivity of the generalized winding number from explicit principal-value witnesses.* If the
+index-integrand principal values about {lean}`z₀` on $`[a, b]` and $`[b, c]` are {lean}`L₁` and
+{lean}`L₂`, then the winding number over $`[a, c]` is the sum of the two winding numbers. -/
 theorem windingNumber_eq_add_of_hasCauchyPVAt {L₁ L₂ : ℂ} (h_ab : HasCauchyPVAt γ a b κ[z₀] z₀ L₁)
     (h_bc : HasCauchyPVAt γ b c κ[z₀] z₀ L₂) :
     windingNumber γ a c z₀ = windingNumber γ a b z₀ + windingNumber γ b c z₀ := by
@@ -63,18 +68,18 @@ theorem windingNumber_eq_add_of_hasCauchyPVAt {L₁ L₂ : ℂ} (h_ab : HasCauch
     windingNumber_eq_of_hasCauchyPVAt h_ab, windingNumber_eq_of_hasCauchyPVAt h_bc]
   ring
 
-/-- **Additivity of the generalized winding number over adjacent intervals.** It is enough to know
+/-- *Additivity of the generalized winding number over adjacent intervals.* It is enough to know
 that the principal values defining the two summand winding numbers exist; the principal value on
-the concatenated interval is then supplied by `HasCauchyPVAt.concat`. -/
+the concatenated interval is then supplied by {name}`HasCauchyPVAt.concat`. -/
 theorem windingNumber_concat (h_ab : CauchyPVExistsAt γ a b κ[z₀] z₀)
     (h_bc : CauchyPVExistsAt γ b c κ[z₀] z₀) :
     windingNumber γ a c z₀ = windingNumber γ a b z₀ + windingNumber γ b c z₀ := by
   exact windingNumber_eq_add_of_hasCauchyPVAt
     h_ab.hasCauchyPVAt_cauchyPVAt h_bc.hasCauchyPVAt_cauchyPVAt
 
-/-- If the winding numbers about `z₀` vanish on two adjacent intervals, and the two corresponding
-principal values exist, then the winding number about `z₀` also vanishes on the concatenated
-interval. -/
+/-- If the winding numbers about {lean}`z₀` vanish on two adjacent intervals, and the two
+corresponding principal values exist, then the winding number about {lean}`z₀` also vanishes on the
+concatenated interval. -/
 theorem windingNumber_eq_zero_concat (h_ab : windingNumber γ a b z₀ = 0)
     (h_bc : windingNumber γ b c z₀ = 0) (hpv_ab : CauchyPVExistsAt γ a b κ[z₀] z₀)
     (hpv_bc : CauchyPVExistsAt γ b c κ[z₀] z₀) :
@@ -94,9 +99,9 @@ theorem IsNullHomologous.concat (h_ab : IsNullHomologous γ a b Ω) (h_bc : IsNu
   exact windingNumber_eq_zero_concat (h_ab z hz) (h_bc z hz) (hpv_ab z hz) (hpv_bc z hz)
 
 /-- Null-homology is preserved by concatenating adjacent intervals in the ordinary avoided-pole
-case. If both pieces of the curve lie in `Ω`, then every exterior point is avoided; under
+case. If both pieces of the curve lie in {lean}`Ω`, then every exterior point is avoided; under
 continuity and interval-integrability of the exterior index integrands, the needed principal values
-are supplied by `cauchyPVExistsAt_of_avoidance`. -/
+are supplied by {name}`cauchyPVExistsAt_of_avoidance`. -/
 theorem IsNullHomologous.concat_of_avoidance (h_ab : IsNullHomologous γ a b Ω)
     (h_bc : IsNullHomologous γ b c Ω) (hγ_ab : ∀ t ∈ Set.uIcc a b, γ t ∈ Ω)
     (hγ_bc : ∀ t ∈ Set.uIcc b c, γ t ∈ Ω) (hcont_ab : ContinuousOn γ (Set.uIcc a b))

@@ -12,32 +12,39 @@ import TauCeti.Analysis.Contour.Curve.Circle.Lift
 import TauCeti.Analysis.Contour.Winding.Number.Circle.Basic
 import TauCeti.Analysis.Contour.Winding.Number.Periodic
 import TauCeti.Analysis.Contour.Winding.Number.Reparam
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The winding number of a function along a loop in a circle
 
-Let `ℓ : ℝ → ℂ` be a `C¹` curve with values in the circle of radius `r > 0` about `c`, closed on
-`[a, b]` in the sense that `ℓ a = ℓ b`, and let `g` be a `C¹` function near that circle without
-zeros on it. The loop `g ∘ ℓ` winds around `0` as many times as `g` does along the circle,
-multiplied by the number of times `ℓ` runs around the circle:
+Let $`\mathcal{l} : \mathbb{R} \to \mathbb{C}` be a $`C^1` curve with values in the circle of radius
+$`r > 0` about $`c`, closed on $`[a, b]` in the sense that $`\mathcal{l} a = \mathcal{l} b`, and let
+$`g` be a $`C^1` function near that circle without zeros on it. The loop $`g \circ \mathcal{l}`
+winds around $`0` as many times as $`g` does along the circle, multiplied by the number of times
+$`\mathcal{l}` runs around the circle:
 
-`n(g ∘ ℓ, 0) = n(ℓ, c) · n(g ∘ circleMap c r, 0)`
+$`n(g \circ \mathcal{l}, 0) = n(\mathcal{l}, c) \cdot n(g \circ \operatorname{circleMap}(c, r), 0)`
 
-(`TauCeti.Contour.windingNumber_comp_eq_mul_of_mem_sphere`). This is the degree law for the
-winding number: `n(ℓ, c)` is the degree of `ℓ` as a map from the source interval, closed up, to
-the circle.
+({forward}`TauCeti.Contour.windingNumber_comp_eq_mul_of_mem_sphere`). This is the degree law for the
+winding number: $`n(\mathcal{l}, c)` is the degree of $`\mathcal{l}` as a map from the source
+interval, closed up, to the circle.
 
-The curve `ℓ` lifts to a `C¹` angle, `ℓ t = circleMap c r (φ t)`
-(`TauCeti.Contour.exists_contDiff_eq_circleMap`), a smooth phase of the unimodular map
-`(ℓ - c) / r`. Since `ℓ` is closed, `φ b - φ a = 2π n(ℓ, c)`. Reparametrizing by `φ`
-(`TauCeti.Contour.windingNumber_comp_reparam`) turns the winding number of
-`g ∘ ℓ = (g ∘ circleMap c r) ∘ φ` into that of the periodic curve `g ∘ circleMap c r` over
-`n(ℓ, c)` periods, which is `n(ℓ, c)` times its winding number over one period
-(`TauCeti.Contour.windingNumber_add_mul_eq_of_periodic`).
+The curve $`\mathcal{l}` lifts to a $`C^1` angle,
+$`\mathcal{l}(t) = \operatorname{circleMap}(c, r, \varphi(t))`
+({name}`TauCeti.Contour.exists_contDiff_eq_circleMap`), a smooth phase of the unimodular map
+$`(\mathcal{l} - c) / r`. Since $`\mathcal{l}` is closed,
+$`\varphi b - \varphi a = 2\pi n(\mathcal{l}, c)`. Reparametrizing by $`\varphi`
+({name}`TauCeti.Contour.windingNumber_comp_reparam`) turns the winding number of
+{forward_lean}`g ∘ ℓ = (g ∘ circleMap c r) ∘ φ` into that of the periodic curve
+{forward_lean}`g ∘ circleMap c r` over $`n(\mathcal{l}, c)` periods, which is $`n(\mathcal{l}, c)`
+times its winding number over one period
+({name}`TauCeti.Contour.windingNumber_add_mul_eq_of_periodic`).
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Chapter 4.
+* L. Ahlfors, _Complex Analysis_, Chapter 4.
 -/
 
 public section
@@ -51,11 +58,12 @@ namespace TauCeti.Contour
 
 variable {ℓ : ℝ → ℂ} {c : ℂ} {r : ℝ}
 
-/-- **The degree law for the winding number.** Let `ℓ : ℝ → ℂ` be a `C¹` curve with values in the
-circle of radius `r > 0` about `c` and with `ℓ a = ℓ b`, and let `g` be `C¹` near that circle and
-nonzero on it. Then the winding number of `g ∘ ℓ` around `0` is the winding number of `ℓ` around
-`c` times the winding number of `g` along the circle, traversed once counterclockwise from any
-starting angle `s`. -/
+/-- *The degree law for the winding number.* Let $`\mathcal{l} : \mathbb{R} \to \mathbb{C}` be a
+$`C^1` curve with values in the circle of radius $`r > 0` about {lean}`c` and with
+{lean}`ℓ a = ℓ b`, and let {lean}`g` be $`C^1` near that circle and nonzero on it. Then the winding
+number of $`g \circ \mathcal{l}` around $`0` is the winding number of {lean}`ℓ` around {lean}`c`
+times the winding number of {lean}`g` along the circle, traversed once counterclockwise from any
+starting angle {lean}`s`. -/
 theorem windingNumber_comp_eq_mul_of_mem_sphere {g : ℂ → ℂ} (hr : 0 < r)
     (hg : ∀ w ∈ Metric.sphere c r, ContDiffAt ℝ 1 g w) (hg₀ : ∀ w ∈ Metric.sphere c r, g w ≠ 0)
     (hℓ : ContDiff ℝ 1 ℓ) (hs : ∀ t, ℓ t ∈ Metric.sphere c r) {a b : ℝ} (hab : ℓ a = ℓ b)

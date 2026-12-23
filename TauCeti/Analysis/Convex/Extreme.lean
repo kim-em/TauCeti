@@ -8,45 +8,51 @@ module
 public import Mathlib.Analysis.Convex.Combination
 public import Mathlib.Analysis.Convex.Extreme
 public import TauCeti.Analysis.Convex.Intrinsic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extreme subsets and convex combinations
 
-Over an ordered semiring and additive commutative monoid, injective linear maps preserve and
-reflect extreme subsets (`LinearMap.isExtreme_image_iff`) and commute with taking extreme points
-(`LinearMap.image_extremePoints`). If an extreme subset meets a closed segment between two points
-of the ambient set, it contains at least one endpoint (`IsExtreme.mem_or_mem_of_mem_segment`), so
-an extreme point on a segment is one of its ends
-(`TauCeti.eq_or_eq_of_mem_extremePoints_of_mem_segment`). A point of an extreme subset `B` in the
-convex hull of `s` lies in the convex hull of `s ∩ B` whenever `convexHull 𝕜 s ⊆ A`
-(`IsExtreme.convexHull_inter_subset`); this is how a triangulation of a convex set restricts to
-each of its faces. These results require no ring or group structure, so they apply in particular
-to measures with scalars in `ℝ≥0∞`.
+Over an ordered semiring and additive commutative monoid, injective linear maps preserve and reflect
+extreme subsets ({forward}`LinearMap.isExtreme_image_iff`) and commute with taking extreme points
+({forward}`LinearMap.image_extremePoints`). If an extreme subset meets a closed segment between two
+points of the ambient set, it contains at least one endpoint
+({forward}`IsExtreme.mem_or_mem_of_mem_segment`), so an extreme point on a segment is one of its
+ends ({forward}`TauCeti.eq_or_eq_of_mem_extremePoints_of_mem_segment`). A point of an extreme subset
+$`B` in the convex hull of $`s` lies in the convex hull of $`s \cap B` whenever
+$`\operatorname{convexHull}(\mathbb{k}, s) \subseteq A`
+({forward}`IsExtreme.convexHull_inter_subset`); this is how a triangulation of a convex set
+restricts to each of its faces. These results require no ring or group structure, so they apply in
+particular to measures with scalars in $`\mathbb{R}\ge0\infty`.
 
 Over a strictly ordered semiring, the maximizers of a linear functional on a set form an extreme
-subset (`LinearMap.isExtreme_setOf_eq_of_le`), and a point of `A` that strictly maximizes a linear
-functional on `A` is an extreme point of `convexHull 𝕜 A`
-(`TauCeti.mem_extremePoints_convexHull_of_strict_max`). Over a strictly ordered ring, every
+subset ({forward}`LinearMap.isExtreme_setOf_eq_of_le`), and a point of $`A` that strictly maximizes
+a linear functional on $`A` is an extreme point of $`\operatorname{convexHull}(\mathbb{k}, A)`
+({forward}`TauCeti.mem_extremePoints_convexHull_of_strict_max`). Over a strictly ordered ring, every
 subfamily of an affinely independent family spans an extreme subset of its convex hull
-(`AffineIndependent.isExtreme_convexHull`), with vertex-intersection form
-`AffineIndependent.isExtreme_convexHull_inter`; thus every face of a simplex is extreme without
-topological, field, linear-order, or finite-dimensional assumptions.
+({forward}`AffineIndependent.isExtreme_convexHull`), with vertex-intersection form
+{forward}`AffineIndependent.isExtreme_convexHull_inter`; thus every face of a simplex is extreme
+without topological, field, linear-order, or finite-dimensional assumptions.
 
-Over a linearly ordered field, an extreme subset `B` of `A` absorbs every point with strictly
-positive weight in a nonnegative convex combination that lands in `B`, as long as the convex hull
-of the combined points lies in `A` (`IsExtreme.mem_of_centerMass_mem`); its finite-set form with
-strictly positive weights is `IsExtreme.subset_of_centerMass_mem`.
+Over a linearly ordered field, an extreme subset $`B` of $`A` absorbs every point with strictly
+positive weight in a nonnegative convex combination that lands in $`B`, as long as the convex hull
+of the combined points lies in $`A` ({forward}`IsExtreme.mem_of_centerMass_mem`); its finite-set
+form with strictly positive weights is {forward}`IsExtreme.subset_of_centerMass_mem`.
 
 An extreme subset meeting the intrinsic interior of its ambient set is the whole set
-(`IsExtreme.eq_of_mem_intrinsicInterior`); hence proper extreme subsets lie in the intrinsic
-frontier, without convexity or finite dimension.
+({forward}`IsExtreme.eq_of_mem_intrinsicInterior`); hence proper extreme subsets lie in the
+intrinsic frontier, without convexity or finite dimension.
 
-An extreme point `p + q` of a Minkowski sum `P + Q`, with `p ∈ P` and `q ∈ Q`, has extreme
-summands (`TauCeti.mem_extremePoints_of_add_mem_extremePoints_add_left` and `_right`), and over a
-linearly ordered semifield this decomposition is unique
-(`TauCeti.eq_and_eq_of_add_eq_of_mem_extremePoints_add`). Thus an extreme point of
-`convexHull 𝕜 A + convexHull 𝕜 B` is `a + b` for exactly one pair `a ∈ A`, `b ∈ B`
-(`TauCeti.existsUnique_add_of_mem_extremePoints`).
+An extreme point $`p + q` of a Minkowski sum $`P + Q`, with $`p \in P` and $`q \in Q`, has extreme
+summands ({forward}`TauCeti.mem_extremePoints_of_add_mem_extremePoints_add_left` and
+{forward}`TauCeti.mem_extremePoints_of_add_mem_extremePoints_add_right`), and over a linearly
+ordered semifield this decomposition is unique
+({forward}`TauCeti.eq_and_eq_of_add_eq_of_mem_extremePoints_add`). Thus an extreme point of
+$`\operatorname{convexHull}(\mathbb{k}, A) + \operatorname{convexHull}(\mathbb{k}, B)` is $`a + b`
+for exactly one pair $`a \in A`, $`b \in B`
+({forward}`TauCeti.existsUnique_add_of_mem_extremePoints`).
 -/
 
 public section
@@ -59,8 +65,8 @@ section MulActionWithZero
 
 variable {𝕜 E : Type*} [Semiring 𝕜] [PartialOrder 𝕜] [AddCommMonoid E] [MulActionWithZero 𝕜 E]
 
-/-- If an extreme subset `B` of `A` meets the segment between two points of `A`, then at least one
-of the two endpoints lies in `B`. -/
+/-- If an extreme subset {lean}`B` of {lean}`A` meets the segment between two points of {lean}`A`,
+then at least one of the two endpoints lies in {lean}`B`. -/
 theorem IsExtreme.mem_or_mem_of_mem_segment {A B : Set E} (hAB : IsExtreme 𝕜 A B) {a b x : E}
     (ha : a ∈ A) (hb : b ∈ A) (hx : x ∈ B) (h : x ∈ segment 𝕜 a b) : a ∈ B ∨ b ∈ B := by
   obtain ⟨c, d, hc, hd, hcd, rfl⟩ := h
@@ -72,7 +78,8 @@ theorem IsExtreme.mem_or_mem_of_mem_segment {A B : Set E} (hAB : IsExtreme 𝕜 
     exact Or.inr (by simpa [hcd] using hx)
   exact Or.inl (hAB.left_mem_of_mem_openSegment ha hb hx ⟨c, d, hc', hd', hcd, rfl⟩)
 
-/-- An extreme point of `A` on the segment between two points of `A` is one of the two ends. -/
+/-- An extreme point of {lean}`A` on the segment between two points of {lean}`A` is one of the two
+ends. -/
 theorem TauCeti.eq_or_eq_of_mem_extremePoints_of_mem_segment {A : Set E} {a b x : E}
     (hx : x ∈ A.extremePoints 𝕜) (ha : a ∈ A) (hb : b ∈ A) (h : x ∈ segment 𝕜 a b) :
     x = a ∨ x = b :=
@@ -84,9 +91,9 @@ section Module
 
 variable {𝕜 E : Type*} [Semiring 𝕜] [PartialOrder 𝕜] [AddCommMonoid E] [Module 𝕜 E]
 
-/-- A point of an extreme subset `B` of `A` which is a convex combination of points of `s` is a
-convex combination of the points of `s` lying in `B`, provided the convex hull of `s` lies in
-`A`. -/
+/-- A point of an extreme subset {lean}`B` of {lean}`A` which is a convex combination of points of
+{lean}`s` is a convex combination of the points of {lean}`s` lying in {lean}`B`, provided the convex
+hull of {lean}`s` lies in {lean}`A`. -/
 theorem IsExtreme.convexHull_inter_subset {A B : Set E} (hAB : IsExtreme 𝕜 A B) {s : Set E}
     (hsA : convexHull 𝕜 s ⊆ A) : convexHull 𝕜 s ∩ B ⊆ convexHull 𝕜 (s ∩ B) := by
   have hconv : Convex 𝕜 ((convexHull 𝕜 s \ B) ∪ convexHull 𝕜 (s ∩ B)) := by
@@ -157,8 +164,8 @@ open scoped Pointwise
 variable {𝕜 E : Type*} [Semiring 𝕜] [PartialOrder 𝕜] [AddCancelCommMonoid E] [Module 𝕜 E]
   {P Q : Set E} {p q : E}
 
-/-- If `p + q` is an extreme point of the Minkowski sum `P + Q`, with `p ∈ P` and `q ∈ Q`, then
-`p` is an extreme point of `P`. -/
+/-- If $`p + q` is an extreme point of the Minkowski sum $`P + Q`, with $`p \in P` and $`q \in Q`,
+then {lean}`p` is an extreme point of {lean}`P`. -/
 theorem TauCeti.mem_extremePoints_of_add_mem_extremePoints_add_left (hp : p ∈ P) (hq : q ∈ Q)
     (h : p + q ∈ (P + Q).extremePoints 𝕜) : p ∈ P.extremePoints 𝕜 := by
   refine mem_extremePoints.2 ⟨hp, fun x₁ hx₁ x₂ hx₂ hseg ↦ ?_⟩
@@ -169,8 +176,8 @@ theorem TauCeti.mem_extremePoints_of_add_mem_extremePoints_add_left (hp : p ∈ 
     (mem_extremePoints.1 h).2 _ (add_mem_add hx₁ hq) _ (add_mem_add hx₂ hq) hseg'
   exact ⟨add_right_cancel h₁, add_right_cancel h₂⟩
 
-/-- If `p + q` is an extreme point of the Minkowski sum `P + Q`, with `p ∈ P` and `q ∈ Q`, then
-`q` is an extreme point of `Q`. -/
+/-- If $`p + q` is an extreme point of the Minkowski sum $`P + Q`, with $`p \in P` and $`q \in Q`,
+then {lean}`q` is an extreme point of {lean}`Q`. -/
 theorem TauCeti.mem_extremePoints_of_add_mem_extremePoints_add_right (hp : p ∈ P) (hq : q ∈ Q)
     (h : p + q ∈ (P + Q).extremePoints 𝕜) : q ∈ Q.extremePoints 𝕜 := by
   rw [add_comm P, add_comm p] at h
@@ -183,8 +190,8 @@ section StrictOrderedSemiring
 variable {𝕜 E : Type*} [Semiring 𝕜] [PartialOrder 𝕜] [IsStrictOrderedRing 𝕜]
   [AddCommMonoid E] [Module 𝕜 E]
 
-/-- The set of points of `A` where a linear functional achieves an upper bound `c` on `A` is an
-extreme subset of `A`. -/
+/-- The set of points of {lean}`A` where a linear functional achieves an upper bound {lean}`c` on
+{lean}`A` is an extreme subset of {lean}`A`. -/
 theorem LinearMap.isExtreme_setOf_eq_of_le {A : Set E} (f : E →ₗ[𝕜] 𝕜) {c : 𝕜}
     (hf : ∀ x ∈ A, f x ≤ c) : IsExtreme 𝕜 A {x ∈ A | f x = c} := by
   refine ⟨fun _ h ↦ h.1, fun x hx y hy z hz ⟨a, b, ha, hb, hab, hmix⟩ ↦ ⟨hx, ?_⟩⟩
@@ -197,8 +204,9 @@ theorem LinearMap.isExtreme_setOf_eq_of_le {A : Set E} (f : E →ₗ[𝕜] 𝕜)
     _ = c := by rw [hab, one_mul]
   exact hlt'.ne (by simpa only [map_add, map_smul, smul_eq_mul, hz.2] using congrArg f hmix)
 
-/-- A point of `A` at which a linear functional takes a strict maximum on `A` is an extreme point
-of `convexHull 𝕜 A`, without any topological or finite-dimensional assumption. -/
+/-- A point of {lean}`A` at which a linear functional takes a strict maximum on {lean}`A` is an
+extreme point of {lean}`convexHull 𝕜 A`, without any topological or finite-dimensional assumption.
+-/
 theorem TauCeti.mem_extremePoints_convexHull_of_strict_max {A : Set E} {p : E} (hp : p ∈ A)
     (f : E →ₗ[𝕜] 𝕜) (hf : ∀ q ∈ A, q ≠ p → f q < f p) :
     p ∈ (convexHull 𝕜 A).extremePoints 𝕜 := by
@@ -228,9 +236,9 @@ open Finset
 variable {𝕜 E : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] [AddCommGroup E]
   [Module 𝕜 E] {A B : Set E}
 
-/-- If a convex combination with nonnegative weights lies in an extreme subset `B` of a set
-`A` which contains the convex hull of the points combined, then every point with a strictly
-positive weight lies in `B`. -/
+/-- If a convex combination with nonnegative weights lies in an extreme subset {lean}`B` of a set
+{lean}`A` which contains the convex hull of the points combined, then every point with a strictly
+positive weight lies in {lean}`B`. -/
 theorem IsExtreme.mem_of_centerMass_mem {ι : Type*} (hAB : IsExtreme 𝕜 A B) {t : Finset ι}
     {w : ι → 𝕜} {z : ι → E} (hw : ∀ j ∈ t, 0 ≤ w j) (hzA : convexHull 𝕜 (z '' t) ⊆ A)
     (hB : t.centerMass w z ∈ B) {i : ι} (hi : i ∈ t) (hwi : 0 < w i) : z i ∈ B := by
@@ -269,8 +277,8 @@ open scoped Pointwise
 variable {𝕜 E : Type*} [Semifield 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
   [AddCancelCommMonoid E] [Module 𝕜 E]
 
-/-- An extreme point of a Minkowski sum `P + Q` has only one decomposition as `p + q` with
-`p ∈ P` and `q ∈ Q`. -/
+/-- An extreme point of a Minkowski sum $`P + Q` has only one decomposition as $`p + q` with
+$`p \in P` and $`q \in Q`. -/
 theorem TauCeti.eq_and_eq_of_add_eq_of_mem_extremePoints_add {P Q : Set E} {p q p' q' : E}
     (hp : p ∈ P) (hq : q ∈ Q) (hp' : p' ∈ P) (hq' : q' ∈ Q)
     (h : p + q ∈ (P + Q).extremePoints 𝕜) (he : p' + q' = p + q) : p' = p ∧ q' = q := by
@@ -296,8 +304,8 @@ open scoped Pointwise
 variable {𝕜 E : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] [AddCommGroup E]
   [Module 𝕜 E] {A B : Set E}
 
-/-- An extreme point of the Minkowski sum `convexHull 𝕜 A + convexHull 𝕜 B` is `a + b` for
-exactly one pair `a ∈ A`, `b ∈ B`. -/
+/-- An extreme point of the Minkowski sum {lean}`convexHull 𝕜 A + convexHull 𝕜 B` is $`a + b` for
+exactly one pair $`a \in A`, $`b \in B`. -/
 theorem TauCeti.existsUnique_add_of_mem_extremePoints {v : E}
     (hv : v ∈ (convexHull 𝕜 A + convexHull 𝕜 B).extremePoints 𝕜) :
     ∃! p : E × E, p.1 ∈ A ∧ p.2 ∈ B ∧ p.1 + p.2 = v := by

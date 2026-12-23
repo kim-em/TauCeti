@@ -10,15 +10,18 @@ public import Mathlib.Analysis.Calculus.ContDiff.Defs
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
 import Mathlib.Analysis.Calculus.Deriv.Shift
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Winding numbers of periodic curves
 
-If a `C¹` curve `γ` of period `T` avoids `w`, its winding number around `w` over `n` whole
-periods, starting anywhere, is `n` times its winding number over one period
-(`TauCeti.Contour.windingNumber_add_mul_eq_of_periodic`): the index integrand is continuous and
-periodic, so its integral over any interval of length `n T` is `n` times its integral over any
-interval of length `T`.
+If a $`C^1` curve $`\gamma` of period $`T` avoids $`w`, its winding number around $`w` over $`n`
+whole periods, starting anywhere, is $`n` times its winding number over one period
+({forward}`TauCeti.Contour.windingNumber_add_mul_eq_of_periodic`): the index integrand is continuous
+and periodic, so its integral over any interval of length $`n T` is $`n` times its integral over any
+interval of length $`T`.
 -/
 
 public section
@@ -29,9 +32,9 @@ open MeasureTheory
 
 namespace TauCeti.Contour
 
-/-- **Winding numbers of a periodic curve over whole periods.** If a `C¹` curve `γ` of period `T`
-avoids `w`, then its winding number around `w` over `n` periods, starting anywhere, is `n` times
-its winding number over one period. -/
+/-- *Winding numbers of a periodic curve over whole periods.* If a $`C^1` curve {lean}`γ` of period
+{lean}`T` avoids {lean}`w`, then its winding number around {lean}`w` over {lean}`n` periods,
+starting anywhere, is {lean}`n` times its winding number over one period. -/
 theorem windingNumber_add_mul_eq_of_periodic {γ : ℝ → ℂ} {T : ℝ} {w : ℂ} (hγ : ContDiff ℝ 1 γ)
     (hper : Function.Periodic γ T) (hw : ∀ t, γ t ≠ w) (n : ℤ) (t s : ℝ) :
     windingNumber γ t (t + n * T) w = n * windingNumber γ s (s + T) w := by

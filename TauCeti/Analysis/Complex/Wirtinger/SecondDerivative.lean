@@ -12,45 +12,53 @@ public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 public import Mathlib.Topology.MetricSpace.Equicontinuity
 import TauCeti.Analysis.Calculus.SecondDerivative
 import TauCeti.Analysis.RCLike.OperatorNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Second-derivative estimates for variable-coefficient Cauchy–Riemann equations
 
-Let `F` be a complex Hilbert space and let `u : ℂ → F` be smooth on an open set `U ⊆ ℂ` and solve
+Let $`F` be a complex Hilbert space and let $`u : \mathbb{C} \to F` be smooth on an open set
+$`U \subseteq \mathbb{C}` and solve
 
-`∂ₛu + A(z) ∂ₜu = f(z)`
+$`\partial_s u + A(z)\, \partial_t u = f(z)`
 
-there, where each `A(z)` is a real-linear map on `F` within `δ` of multiplication by `i` and `A`,
-`f` are differentiable. This is the form taken by a nonlinear Cauchy–Riemann equation
-`∂ₛu + J(z, u) ∂ₜu = h(z, u)` along a given solution, with `A(z) = J(z, u z)` and
-`f(z) = h(z, u z)`, in coordinates in which `J` is close to the standard complex structure.
+there, where each $`A(z)` is a real-linear map on $`F` within $`\delta` of multiplication by $`i`
+and $`A`, $`f` are differentiable. This is the form taken by a nonlinear Cauchy–Riemann equation
+$`\partial_s u + J(z, u)\, \partial_t u = h(z, u)` along a given solution, with $`A(z) = J(z, u(z))`
+and $`f(z) = h(z, u(z))`, in coordinates in which $`J` is close to the standard complex structure.
 
-* **The differentiated equation.** For every direction `e`, the directional derivative
-  `ξ = ∂ₑu` solves the same equation with right-hand side `∂ₑf - (∂ₑA) ∂ₜu`
-  (`TauCeti.fderiv_fderiv_apply_add_eq_of_forall_fderiv_add_eq`). Only the symmetry of the second
-  derivative of `u` is used.
-* **The interior `W^{2,p}` estimate.** For `1 < p < ∞`, applying the interior `Lᵖ` estimate for
-  the variable-coefficient operator (`TauCeti.exists_eLpNorm_fderiv_le_of_norm_sub_I_smul_le`) to
-  `ξ` bounds `‖Dξ‖_{Lᵖ(K)}` on a compact `K ⊆ U` by a constant depending only on `U`, `K`, `p`,
-  `F` and bounds `M` for `‖DA‖`, `‖Df‖` and `L` for `‖Du‖` on `U`
-  (`TauCeti.exists_eLpNorm_fderiv_fderiv_apply_le`). So uniform `C¹` bounds on solutions and
-  coefficients give uniform bounds on second derivatives.
-* **Equicontinuity of the derivatives.** For `p = 4 > 2 = dim ℂ`, Morrey's inequality on small
-  balls (`TauCeti.enorm_sub_le_of_mem_ball_of_finrank_lt`) turns these `L⁴` bounds into a common
-  Hölder modulus for the first derivatives. Hence a family of solutions whose first derivatives,
-  and those of its coefficients, are bounded on compact sets has equicontinuous derivatives
-  (`TauCeti.exists_pos_forall_equicontinuousOn_fderiv`). With the Arzelà–Ascoli theorem in `C¹`
-  (`TauCeti.exists_strictMono_tendstoLocallyUniformlyOn_fderiv`) this is the step from `C⁰` to
-  `C¹` convergence in compactness arguments for pseudoholomorphic curves and Floer solutions.
+* *The differentiated equation.* For every direction $`e`, the directional derivative
+  $`\xi = \partial_e u` solves the same equation with right-hand side
+  $`\partial_e f - (\partial_e A)\, \partial_t u`
+  ({forward}`TauCeti.fderiv_fderiv_apply_add_eq_of_forall_fderiv_add_eq`). Only the symmetry of the
+  second derivative of $`u` is used.
+* *The interior $`W^{2,p}` estimate.* For $`1 < p < \infty`, applying the interior $`L^p` estimate
+  for the variable-coefficient operator
+  ({name}`TauCeti.exists_eLpNorm_fderiv_le_of_norm_sub_I_smul_le`) to $`\xi` bounds
+  $`\|D\xi\|_{L^p(K)}` on a compact $`K \subseteq U` by a constant depending only on $`U`, $`K`,
+  $`p`, $`F` and bounds $`M` for $`\|DA\|`, $`\|Df\|` and $`L` for $`\|Du\|` on $`U`
+  ({forward}`TauCeti.exists_eLpNorm_fderiv_fderiv_apply_le`). So uniform $`C^1` bounds on solutions
+  and coefficients give uniform bounds on second derivatives.
+* *Equicontinuity of the derivatives.* For $`p = 4 > 2 = \dim \mathbb{C}`, Morrey's inequality on
+  small balls ({name}`TauCeti.enorm_sub_le_of_mem_ball_of_finrank_lt`) turns these $`L^4` bounds
+  into a common Hölder modulus for the first derivatives. Hence a family of solutions whose first
+  derivatives, and those of its coefficients, are bounded on compact sets has equicontinuous
+  derivatives ({forward}`TauCeti.exists_pos_forall_equicontinuousOn_fderiv`). With the Arzelà–Ascoli
+  theorem in $`C^1`
+  ({name (scope := "TauCeti.Analysis.Calculus.Equicontinuity")}`TauCeti.exists_strictMono_tendstoLocallyUniformlyOn_fderiv`)
+  this is the step from $`C^0` to $`C^1` convergence in compactness arguments for pseudoholomorphic
+  curves and Floer solutions.
 
-In the interior estimate the threshold `δ` depends only on `p` and `F`, through the
-Calderón–Zygmund constant; in the equicontinuity result, where `p = 4`, it depends only on `F`.
-The estimates are stated for smooth `u`, the regularity required by the interior `Lᵖ` estimate.
+In the interior estimate the threshold $`\delta` depends only on $`p` and $`F`, through the
+Calderón–Zygmund constant; in the equicontinuity result, where $`p = 4`, it depends only on $`F`.
+The estimates are stated for smooth $`u`, the regularity required by the interior $`L^p` estimate.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS Colloquium
-  Publications **52**, 2012, Appendix B.4 (elliptic bootstrapping) and Section 4.1.
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS Colloquium
+  Publications *52*, 2012, Appendix B.4 (elliptic bootstrapping) and Section 4.1.
 -/
 
 public section
@@ -64,9 +72,11 @@ section Differentiated
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- **The differentiated Cauchy–Riemann equation.** If a `C²` map `u` solves
-`∂ₛu + A(z) ∂ₜu = f(z)` on an open set `U`, with `A` differentiable, then for every direction `e`
-its directional derivative `ξ = ∂ₑu` solves `∂ₛξ + A(z) ∂ₜξ = ∂ₑf - (∂ₑA) ∂ₜu` on `U`. -/
+/-- *The differentiated Cauchy–Riemann equation.* If a $`C^2` map {lean}`u` solves
+$`\partial_s u + A(z)\, \partial_t u = f(z)` on an open set {lean}`U`, with {lean}`A`
+differentiable, then for every direction {lean}`e` its directional derivative $`\xi = \partial_e u`
+solves $`\partial_s \xi + A(z)\, \partial_t \xi = \partial_e f - (\partial_e A)\, \partial_t u` on
+{lean}`U`. -/
 theorem fderiv_fderiv_apply_add_eq_of_forall_fderiv_add_eq {U : Set ℂ} (hU : IsOpen U)
     {u f : ℂ → F} {A : ℂ → F →L[ℝ] F} (hu : ContDiffOn ℝ 2 u U)
     (hA : DifferentiableOn ℝ A U) (h : ∀ z ∈ U, fderiv ℝ u z 1 + A z (fderiv ℝ u z I) = f z)
@@ -94,11 +104,12 @@ section Estimate
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
 
-/-- **The interior second-derivative estimate.** For `1 < p < ∞` there is `δ > 0` with the
-following property. For `U ⊆ ℂ` open, `K ⊆ U` compact and bounds `M`, `L` there is a constant `C`
-such that whenever a smooth `u` solves `∂ₛu + A(z) ∂ₜu = f(z)` on `U`, with
-`‖A z w - i w‖ ≤ δ ‖w‖`, `‖DA‖ ≤ M`, `‖Df‖ ≤ M` and `‖Du‖ ≤ L` on `U`, every directional
-derivative `∂ₑu` with `‖e‖ ≤ 1` satisfies `‖D(∂ₑu)‖_{Lᵖ(K)} ≤ C`. -/
+/-- *The interior second-derivative estimate.* For $`1 < p < \infty` there is $`\delta > 0` with the
+following property. For $`U \subseteq \mathbb{C}` open, $`K \subseteq U` compact and bounds $`M`,
+$`L` there is a constant $`C` such that whenever a smooth $`u` solves
+$`\partial_s u + A(z)\, \partial_t u = f(z)` on $`U`, with $`\|A z w - i w\| \le \delta \|w\|`,
+$`\|DA\| \le M`, $`\|Df\| \le M` and $`\|Du\| \le L` on $`U`, every directional derivative
+$`\partial_e u` with $`\|e\| \le 1` satisfies $`\|D(\partial_e u)\|_{L^p(K)} \le C`. -/
 theorem exists_eLpNorm_fderiv_fderiv_apply_le {p : ℝ≥0∞} (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞)) :
     ∃ δ : ℝ≥0, 0 < δ ∧ ∀ ⦃U K : Set ℂ⦄, IsOpen U → IsCompact K → K ⊆ U → ∀ M L : ℝ≥0,
       ∃ C : ℝ≥0, ∀ (u f : ℂ → F) (A : ℂ → F →L[ℝ] F), ContDiffOn ℝ ∞ u U →
@@ -183,11 +194,12 @@ section Equicontinuity
 
 variable {F ι : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
 
-/-- **Solutions with bounded derivatives have equicontinuous derivatives.** There is `δ > 0` with
-the following property. Let `uᵢ` be smooth solutions of `∂ₛuᵢ + Aᵢ(z) ∂ₜuᵢ = fᵢ(z)` on an open
-set `Ω ⊆ ℂ`, with `Aᵢ` differentiable and `‖Aᵢ z w - i w‖ ≤ δ ‖w‖` on `Ω`. If `‖DAᵢ‖`, `‖Dfᵢ‖`
-and `‖Duᵢ‖` are bounded on each compact subset of `Ω`, uniformly in `i`, then the derivatives
-`Duᵢ` are equicontinuous on `Ω`. -/
+/-- *Solutions with bounded derivatives have equicontinuous derivatives.* There is $`\delta > 0`
+with the following property. Let $`u_i` be smooth solutions of
+$`\partial_s u_i + A_i(z)\, \partial_t u_i = f_i(z)` on an open set $`\Omega \subseteq \mathbb{C}`,
+with $`A_i` differentiable and $`\|A_i z w - i w\| \le \delta \|w\|` on $`\Omega`. If $`\|DA_i\|`,
+$`\|Df_i\|` and $`\|Du_i\|` are bounded on each compact subset of $`\Omega`, uniformly in $`i`, then
+the derivatives $`Du_i` are equicontinuous on $`\Omega`. -/
 theorem exists_pos_forall_equicontinuousOn_fderiv :
     ∃ δ : ℝ≥0, 0 < δ ∧ ∀ ⦃Ω : Set ℂ⦄ ⦃u f : ι → ℂ → F⦄ ⦃A : ι → ℂ → F →L[ℝ] F⦄, IsOpen Ω →
       (∀ i, ContDiffOn ℝ ∞ (u i) Ω) → (∀ i, DifferentiableOn ℝ (A i) Ω) →

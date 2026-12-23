@@ -21,27 +21,37 @@ import TauCeti.Analysis.Calculus.IteratedDeriv.Within
 import TauCeti.Analysis.Calculus.IteratedFDeriv.CompLinear
 import TauCeti.Analysis.Complex.HasPrimitives.Basic
 import TauCeti.Basic.Complex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vertical strips
 
-Mathlib's three-lines theorem is stated on the open strip `verticalStrip a b` and the closed
-strip `verticalClosedStrip a b`, the preimages of `Ioo a b` and `Icc a b` under `Complex.re`.
-This file records their membership criteria, behavior under reflection (including preservation of
-`DiffContOnCl` under the conjugated reflection `z ↦ a + b - conj z`,
-`DiffContOnCl.conj_comp_sub_conj_verticalStrip`), convexity, closure,
-their images in annuli under the translated exponential `w ↦ z₀ + exp w`, unique
-differentiability (`uniqueDiffOn_verticalClosedStrip`), vanishing of imaginary parts of iterated
-derivatives along the real segment for functions real-valued on `[a, b]`
-(`ContDiffOn.im_iteratedDerivWithin_verticalClosedStrip_eq_zero`), the vertical Taylor–Lagrange
-expansion of `Im f(c + i y)` (`TauCeti.exists_im_add_mul_I_eq_taylor_odd`), the bound
-`‖exp ((z - θ) a)‖ ≤ exp |a|` on the closed unit strip for `0 ≤ θ ≤ 1` (`norm_exp_sub_mul_le`)
-and its complex-power form `‖b ^ ((z - θ) s)‖ ≤ exp |s log b|` for `0 < b`
-(`norm_ofReal_cpow_sub_mul_le`), the exponential gauge multiplier `scaleFactor` normalizing strip
-boundary bounds, holomorphic primitives `Complex.wedgeIntegral` for functions satisfying
-`DiffContOnCl` on a vertical strip (specializing `TauCeti.Analysis.Complex.HasPrimitives.Basic` to
-`verticalClosedStrip a b = Icc a b ×ℂ univ`), and the Cauchy rectangle contour-shift identity
-`DiffContOnCl.intervalIntegral_add_mul_I_eq` equating vertical line integrals of vertically
+Mathlib's three-lines theorem is stated on the open strip $`\operatorname{verticalStrip}(a, b)` and
+the closed strip $`\operatorname{verticalClosedStrip}(a, b)`, the preimages of $`(a, b)` and
+$`[a, b]` under {name}`Complex.re`. This file records their membership criteria, behavior under
+reflection (including preservation of {name}`DiffContOnCl` under the conjugated reflection
+$`z \mapsto a + b - \operatorname{conj}(z)`,
+{forward}`DiffContOnCl.conj_comp_sub_conj_verticalStrip`), convexity, closure, their images in
+annuli under the translated exponential $`w \mapsto z_0 + \exp w`, unique differentiability
+({forward (full := TauCeti.Complex.HadamardThreeLines.uniqueDiffOn_verticalClosedStrip)}`uniqueDiffOn_verticalClosedStrip`),
+vanishing of imaginary parts of iterated derivatives along the real segment for functions
+real-valued on $`[a, b]` ({forward}`ContDiffOn.im_iteratedDerivWithin_verticalClosedStrip_eq_zero`),
+the vertical Taylor–Lagrange expansion of $`\operatorname{Im} f(c + i y)`
+({forward}`TauCeti.exists_im_add_mul_I_eq_taylor_odd`), the bound
+$`\|\exp ((z - \theta) a)\| \le \exp |a|` on the closed unit strip for $`0 \le \theta \le 1`
+({forward (full := TauCeti.Complex.HadamardThreeLines.norm_exp_sub_mul_le)}`norm_exp_sub_mul_le`)
+and its complex-power form $`\|b^{(z - \theta) s}\| \le \exp |s \log b|` for $`0 < b`
+({forward (full := TauCeti.Complex.HadamardThreeLines.norm_ofReal_cpow_sub_mul_le)}`norm_ofReal_cpow_sub_mul_le`),
+the exponential gauge multiplier
+{forward (full := TauCeti.Complex.HadamardThreeLines.scaleFactor)}`scaleFactor` normalizing strip
+boundary bounds, holomorphic primitives {name}`Complex.wedgeIntegral` for functions satisfying
+{name}`DiffContOnCl` on a vertical strip (specializing
+{module}`TauCeti.Analysis.Complex.HasPrimitives.Basic` to
+{forward_lean (ns := Complex.HadamardThreeLines)}`verticalClosedStrip a b = Set.Icc a b ×ℂ Set.univ`),
+and the Cauchy rectangle contour-shift identity
+{forward}`DiffContOnCl.intervalIntegral_add_mul_I_eq` equating vertical line integrals of vertically
 periodic holomorphic strip functions.
 -/
 
@@ -59,18 +69,18 @@ variable {a b : ℝ} {z : ℂ}
 @[simp] theorem mem_verticalClosedStrip_iff : z ∈ verticalClosedStrip a b ↔ z.re ∈ Icc a b :=
   Iff.rfl
 
-/-- The closed vertical strip `verticalClosedStrip a b` as a set comprehension. -/
+/-- The closed vertical strip {lean}`verticalClosedStrip a b` as a set comprehension. -/
 theorem verticalClosedStrip_eq_setOf (a b : ℝ) :
     verticalClosedStrip a b = {z : ℂ | a ≤ z.re ∧ z.re ≤ b} := by
   ext z; exact mem_verticalClosedStrip_iff
 
-/-- Reflection by `z ↦ w - z` reverses the real endpoints of an open vertical strip. -/
+/-- Reflection by $`z \mapsto w - z` reverses the real endpoints of an open vertical strip. -/
 theorem sub_mem_verticalStrip_iff (w z : ℂ) :
     w - z ∈ verticalStrip a b ↔ z ∈ verticalStrip (w.re - b) (w.re - a) := by
   simp only [mem_verticalStrip_iff, mem_Ioo, sub_re]
   constructor <;> rintro ⟨_, _⟩ <;> constructor <;> linarith
 
-/-- Reflection by `z ↦ w - z` reverses the real endpoints of a closed vertical strip. -/
+/-- Reflection by $`z \mapsto w - z` reverses the real endpoints of a closed vertical strip. -/
 theorem sub_mem_verticalClosedStrip_iff (w z : ℂ) :
     w - z ∈ verticalClosedStrip a b ↔ z ∈ verticalClosedStrip (w.re - b) (w.re - a) := by
   simp only [mem_verticalClosedStrip_iff, mem_Icc, sub_re]
@@ -115,15 +125,15 @@ theorem closure_verticalStrip_subset (a b : ℝ) :
   rw [verticalStrip, closure_preimage_re]
   exact preimage_mono (closure_minimal Ioo_subset_Icc_self isClosed_Icc)
 
-/-- When `a < b`, the closure of the open vertical strip `verticalStrip a b` is the closed strip
-`verticalClosedStrip a b`. -/
+/-- When $`a < b`, the closure of the open vertical strip {lean}`verticalStrip a b` is the closed
+strip {lean}`verticalClosedStrip a b`. -/
 theorem closure_verticalStrip (hab : a < b) :
     closure (verticalStrip a b) = verticalClosedStrip a b := by
   rw [verticalStrip, closure_preimage_re, closure_Ioo hab.ne, verticalClosedStrip]
 
-/-- The translated exponential `w ↦ z₀ + exp w` maps the open strip `log r₁ < re w < log r₂` into
-the open annulus `r₁ < ‖z - z₀‖ < r₂`. No sign condition on `r₁` is needed, since
-`r₁ ≤ exp (log r₁)` for every real `r₁`. -/
+/-- The translated exponential $`w \mapsto z_0 + \exp w` maps the open strip
+$`\log r_1 < re w < \log r_2` into the open annulus $`r_1 < \|z - z_0\| < r_2`. No sign condition on
+{lean}`r₁` is needed, since $`r_1 \le \exp(\log r_1)` for every real {lean}`r₁`. -/
 theorem mapsTo_add_exp_verticalStrip (z₀ : ℂ) (r₁ : ℝ) {r₂ : ℝ} (hr₂ : 0 < r₂) :
     MapsTo (fun w => z₀ + exp w) (verticalStrip (Real.log r₁) (Real.log r₂))
       (Metric.ball z₀ r₂ \ Metric.closedBall z₀ r₁) := by
@@ -133,9 +143,9 @@ theorem mapsTo_add_exp_verticalStrip (z₀ : ℂ) (r₁ : ℝ) {r₂ : ℝ} (hr�
   exact ⟨(Real.lt_log_iff_exp_lt hr₂).1 hw.2,
     (Real.le_exp_log r₁).trans_lt (Real.exp_lt_exp.2 hw.1)⟩
 
-/-- The translated exponential `w ↦ z₀ + exp w` maps the closed strip `log r₁ ≤ re w ≤ log r₂`
-into the closed annulus `r₁ ≤ ‖z - z₀‖ ≤ r₂`. No sign condition on `r₁` is needed, since
-`r₁ ≤ exp (log r₁)` for every real `r₁`. -/
+/-- The translated exponential $`w \mapsto z_0 + \exp w` maps the closed strip
+$`\log r_1 \le re w \le \log r_2` into the closed annulus $`r_1 \le \|z - z_0\| \le r_2`. No sign
+condition on {lean}`r₁` is needed, since $`r_1 \le \exp(\log r_1)` for every real {lean}`r₁`. -/
 theorem mapsTo_add_exp_verticalClosedStrip (z₀ : ℂ) (r₁ : ℝ) {r₂ : ℝ} (hr₂ : 0 < r₂) :
     MapsTo (fun w => z₀ + exp w) (verticalClosedStrip (Real.log r₁) (Real.log r₂))
       (Metric.closedBall z₀ r₂ \ Metric.ball z₀ r₁) := by
@@ -145,8 +155,9 @@ theorem mapsTo_add_exp_verticalClosedStrip (z₀ : ℂ) (r₁ : ℝ) {r₂ : ℝ
   exact ⟨(Real.le_log_iff_exp_le hr₂).1 hw.2,
     (Real.le_exp_log r₁).trans (Real.exp_le_exp.2 hw.1)⟩
 
-/-- A closed vertical strip `verticalClosedStrip a b` with `a < b` has unique complex derivatives
-at every point, including on both vertical boundary lines `Re z = a` and `Re z = b`. -/
+/-- A closed vertical strip {lean}`verticalClosedStrip a b` with $`a < b` has unique complex
+derivatives at every point, including on both vertical boundary lines $`\operatorname{Re} z = a` and
+$`\operatorname{Re} z = b`. -/
 theorem uniqueDiffOn_verticalClosedStrip (hab : a < b) :
     UniqueDiffOn ℂ (verticalClosedStrip a b) := by
   have hsub : verticalStrip a b ⊆ interior (verticalClosedStrip a b) :=
@@ -158,10 +169,10 @@ theorem uniqueDiffOn_verticalClosedStrip (hab : a < b) :
 
 end TauCeti.Complex.HadamardThreeLines
 
-/-- If `f : ℂ → ℂ` is `C^n` on the closed vertical strip `verticalClosedStrip a b` (`a < b`)
-and real-valued on `[a, b]`, then every iterated derivative
-`iteratedDerivWithin k f (verticalClosedStrip a b) c` (`k ≤ n`, `c ∈ [a, b]`) has vanishing
-imaginary part. -/
+/-- If $`f : \mathbb{C} \to \mathbb{C}` is $`C^n` on the closed vertical strip
+{lean}`verticalClosedStrip a b` ($`a < b`) and real-valued on $`[a, b]`, then every iterated
+derivative {lean}`iteratedDerivWithin k f (verticalClosedStrip a b) c` ($`k \le n`, $`c \in [a, b]`)
+has vanishing imaginary part. -/
 theorem ContDiffOn.im_iteratedDerivWithin_verticalClosedStrip_eq_zero {f : ℂ → ℂ} {a b c : ℝ}
     {n : WithTop ℕ∞} {k : ℕ} (hf : ContDiffOn ℂ n f (verticalClosedStrip a b))
     (hab : a < b) (hc : c ∈ Icc a b) (hk : (k : WithTop ℕ∞) ≤ n)
@@ -180,8 +191,8 @@ namespace TauCeti.Complex.HadamardThreeLines
 
 variable {a b : ℝ} {z : ℂ}
 
-/-- For `0 ≤ θ ≤ 1` and `z` in the closed unit strip, `|re z - θ| ≤ 1`, so the exponential
-`exp ((z - θ) a)` with real slope `a` has modulus at most `exp |a|`. -/
+/-- For $`0 \le \theta \le 1` and {lean}`z` in the closed unit strip, {lean}`|re z - θ| ≤ 1`, so the
+exponential $`\exp ((z - \theta) a)` with real slope {lean}`a` has modulus at most $`\exp |a|`. -/
 theorem norm_exp_sub_mul_le {θ : ℝ} (hθ : θ ∈ Icc 0 1) (a : ℝ)
     (hz : z ∈ verticalClosedStrip 0 1) : ‖exp ((z - θ) * a)‖ ≤ Real.exp |a| := by
   rw [norm_exp]
@@ -190,8 +201,9 @@ theorem norm_exp_sub_mul_le {θ : ℝ} (hθ : θ ∈ Icc 0 1) (a : ℝ)
   exact mul_le_of_le_one_left (abs_nonneg _)
     (abs_le.2 ⟨by linarith [hz.1, hθ.2], by linarith [hz.2, hθ.1]⟩)
 
-/-- For `0 < b`, `0 ≤ θ ≤ 1` and `z` in the closed unit strip, the complex power
-`b ^ ((z - θ) s)` with real exponent slope `s` has modulus at most `exp |s log b|`. -/
+/-- For $`0 < b`, $`0 \le \theta \le 1` and {lean}`z` in the closed unit strip, the complex power
+$`b^{(z - \theta) s}` with real exponent slope {lean}`s` has modulus at most
+{lean}`Real.exp |s * Real.log b|`. -/
 theorem norm_ofReal_cpow_sub_mul_le {b : ℝ} (hb : 0 < b) {θ : ℝ} (hθ : θ ∈ Icc 0 1) (s : ℝ)
     (hz : z ∈ verticalClosedStrip 0 1) :
     ‖(b : ℂ) ^ ((z - θ) * s)‖ ≤ Real.exp |s * Real.log b| := by
@@ -202,9 +214,9 @@ theorem norm_ofReal_cpow_sub_mul_le {b : ℝ} (hb : 0 < b) {θ : ℝ} (hθ : θ 
 
 section ScaleFactor
 
-/-- The exponential gauge multiplier `exp ((z - 1) * log M₀ - z * log M₁)` on the unit vertical
-strip, equal to `M₀ ^ (z - 1) * M₁ ^ (-z)` for `0 < M₀` and `0 < M₁`, with modulus `M₀⁻¹` on
-`re z = 0` and `M₁⁻¹` on `re z = 1`. -/
+/-- The exponential gauge multiplier {lean}`exp ((z - 1) * log M₀ - z * log M₁)` on the unit
+vertical strip, equal to $`M_0^{z - 1} \cdot M_1^{-z}` for $`0 < M_0` and $`0 < M_1`, with modulus
+$`M_0^{-1}` on {lean}`re z = 0` and $`M_1^{-1}` on {lean}`re z = 1`. -/
 noncomputable def scaleFactor (M₀ M₁ : ℝ) (z : ℂ) : ℂ :=
   exp ((z - 1) * Real.log M₀ - z * Real.log M₁)
 
@@ -268,9 +280,9 @@ open scoped ComplexConjugate
 
 variable {a b : ℝ}
 
-/-- Conjugated reflection in the middle line `re z = (a + b) / 2` preserves holomorphy on the open
-strip and continuity on its closure: if `g` satisfies `DiffContOnCl` on `verticalStrip a b`, so does
-`z ↦ conj (g (a + b - conj z))`. -/
+/-- Conjugated reflection in the middle line {forward_lean}`re z = (a + b) / 2` preserves holomorphy
+on the open strip and continuity on its closure: if {lean}`g` satisfies {name}`DiffContOnCl` on
+{lean}`verticalStrip a b`, so does {lean}`fun z ↦ conj (g (((a + b : ℝ) : ℂ) - conj z))`. -/
 theorem DiffContOnCl.conj_comp_sub_conj_verticalStrip {g : ℂ → ℂ}
     (hg : DiffContOnCl ℂ g (verticalStrip a b)) :
     DiffContOnCl ℂ (fun z ↦ conj (g (((a + b : ℝ) : ℂ) - conj z))) (verticalStrip a b) := by
@@ -301,15 +313,15 @@ private theorem verticalClosedStrip_eq_reProdIm (a b : ℝ) :
     verticalClosedStrip a b = Icc a b ×ℂ (univ : Set ℝ) := by
   ext; simp [verticalClosedStrip, mem_reProdIm]
 
-/-- For `a < b`, a function satisfying `DiffContOnCl ℂ f (verticalStrip a b)` is continuous on
-`verticalClosedStrip a b`. -/
+/-- For $`a < b`, a function satisfying {lean}`DiffContOnCl ℂ f (verticalStrip a b)` is continuous
+on {lean}`verticalClosedStrip a b`. -/
 theorem DiffContOnCl.continuousOn_verticalClosedStrip (hab : a < b)
     (hf : DiffContOnCl ℂ f (verticalStrip a b)) : ContinuousOn f (verticalClosedStrip a b) :=
   closure_verticalStrip hab ▸ hf.continuousOn
 
-/-- Cauchy–Goursat on the closed vertical strip: a function holomorphic on `verticalStrip a b` and
-continuous up to its boundary has zero integral around every closed rectangle in
-`verticalClosedStrip a b`, even when the rectangle meets the boundary lines. -/
+/-- Cauchy–Goursat on the closed vertical strip: a function holomorphic on {lean}`verticalStrip a b`
+and continuous up to its boundary has zero integral around every closed rectangle in
+{lean}`verticalClosedStrip a b`, even when the rectangle meets the boundary lines. -/
 theorem DiffContOnCl.isConservativeOn_verticalClosedStrip (hab : a < b)
     (hf : DiffContOnCl ℂ f (verticalStrip a b)) : IsConservativeOn f (verticalClosedStrip a b) :=
   Complex.isConservativeOn_of_continuousOn_of_differentiableOn_interior
@@ -317,8 +329,8 @@ theorem DiffContOnCl.isConservativeOn_verticalClosedStrip (hab : a < b)
     (by simpa [verticalClosedStrip, Complex.interior_preimage_re, interior_Icc, verticalStrip] using
       hf.differentiableOn)
 
-/-- Wedge integrals of a function satisfying `DiffContOnCl` on a vertical strip are additive across
-arbitrary points of the closed strip, including boundary points. -/
+/-- Wedge integrals of a function satisfying {name}`DiffContOnCl` on a vertical strip are additive
+across arbitrary points of the closed strip, including boundary points. -/
 theorem DiffContOnCl.wedgeIntegral_sub_wedgeIntegral_eq_of_mem_verticalClosedStrip (hab : a < b)
     (hf : DiffContOnCl ℂ f (verticalStrip a b)) {z₀ z w : ℂ}
     (hz₀ : z₀ ∈ verticalClosedStrip a b) (hz : z ∈ verticalClosedStrip a b)
@@ -353,8 +365,8 @@ theorem DiffContOnCl.hasDerivAt_wedgeIntegral_verticalStrip [CompleteSpace E]
   exact hc.hasDerivAt_wedgeIntegral_of_mem_reProdIm ordConnected_Icc ordConnected_univ hcont hz₀
     hnhds
 
-/-- The wedge integral of a function satisfying `DiffContOnCl` on a vertical strip again satisfies
-`DiffContOnCl` on that strip. -/
+/-- The wedge integral of a function satisfying {name}`DiffContOnCl` on a vertical strip again
+satisfies {name}`DiffContOnCl` on that strip. -/
 theorem DiffContOnCl.diffContOnCl_wedgeIntegral_verticalStrip [CompleteSpace E] (hab : a < b)
     (hf : DiffContOnCl ℂ f (verticalStrip a b)) {z₀ : ℂ} (hz₀ : z₀ ∈ verticalClosedStrip a b) :
     DiffContOnCl ℂ (fun w => wedgeIntegral z₀ w f) (verticalStrip a b) :=
@@ -370,9 +382,10 @@ open TauCeti.Complex.HadamardThreeLines
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] {f : ℂ → E} {a b : ℝ}
 
-/-- **Contour shift across a vertical strip.** If `f : ℂ → E` is holomorphic on `verticalStrip a b`
-(`a ≤ b`), continuous on its closure, and vertically periodic of period `T` on `[a, b]`, then its
-vertical interval integrals along `re z = a` and `re z = b` over `0..T` agree. -/
+/-- *Contour shift across a vertical strip.* If $`f : \mathbb{C} \to E` is holomorphic on
+{lean}`verticalStrip a b` ($`a \le b`), continuous on its closure, and vertically periodic of period
+{lean}`T` on $`[a, b]`, then its vertical interval integrals along {forward_lean}`re z = a` and
+{forward_lean}`re z = b` over $`[0, T]` agree. -/
 theorem DiffContOnCl.intervalIntegral_add_mul_I_eq (hf : DiffContOnCl ℂ f (verticalStrip a b))
     (hab : a ≤ b) (T : ℝ) (hper : ∀ x ∈ Icc a b, f (x + T * I) = f x) :
     (∫ y : ℝ in 0..T, f (a + y * I)) = ∫ y : ℝ in 0..T, f (b + y * I) := by
@@ -388,9 +401,9 @@ theorem DiffContOnCl.intervalIntegral_add_mul_I_eq (hf : DiffContOnCl ℂ f (ver
       rw [ofReal_zero, zero_mul, add_zero]; exact hper x (uIcc_of_le hab.le ▸ hx)
   rw [htop, sub_self, zero_add, sub_eq_zero, smul_right_inj I_ne_zero] at hrect; exact hrect.symm
 
-/-- Twisting a `T`-vertically periodic strip function by `exp (-(2π m / T) z)` (`m : ℤ`) preserves
-vertical `T`-periodicity, so its vertical integrals over `0..T` along `re z = a` and `re z = b`
-agree. -/
+/-- Twisting a {lean}`T`-vertically periodic strip function by $`\exp (-(2\pi m / T) z)`
+($`m : \mathbb{Z}`) preserves vertical {lean}`T`-periodicity, so its vertical integrals over
+$`[0, T]` along {forward_lean}`re z = a` and {forward_lean}`re z = b` agree. -/
 theorem DiffContOnCl.intervalIntegral_exp_smul_add_mul_I_eq
     (hf : DiffContOnCl ℂ f (verticalStrip a b)) (hab : a ≤ b) (T : ℝ)
     (hper : ∀ x ∈ Icc a b, f (x + T * I) = f x) (m : ℤ) :
@@ -412,8 +425,9 @@ open scoped Nat
 
 namespace TauCeti
 
-/-- The degree-`(2 * m - 1)` Taylor polynomial of `t ↦ Im f(c + i t)` on `[0, y]` collapses to
-the odd-order sum over `Finset.Icc 1 m` when `f` is real on `[a, b]`. -/
+/-- The degree-$`(2 \cdot m - 1)` Taylor polynomial of $`t \mapsto \operatorname{Im} f(c + i t)` on
+$`[0, y]` collapses to the odd-order sum over {lean}`Finset.Icc 1 m` when {lean}`f` is real on
+$`[a, b]`. -/
 private lemma taylorWithinEval_im_comp {f : ℂ → ℂ} {a b c y : ℝ} {m : ℕ}
     (hab : a < b) (hc : c ∈ Icc a b) (hm : 1 ≤ m) (hy : 0 < y)
     (hf : ContDiffOn ℂ (2 * m : ℕ) f (verticalClosedStrip a b))
@@ -459,11 +473,12 @@ private lemma taylorWithinEval_im_comp {f : ℂ → ℂ} {a b c y : ℝ} {m : �
   have hsub : 2 * (1 + j) - 1 = 2 * j + 1 := by omega
   rw [Nat.add_sub_cancel_left, hsub, _root_.Complex.im_I_pow_two_mul_add_one_mul]
 
-/-- Pointwise Taylor–Lagrange identity along a vertical line: if `f : ℂ → ℂ` is `C^{2m}`
-(`1 ≤ m`) on the closed vertical strip `verticalClosedStrip a b` (`a < b`) and real-valued on
-`[a, b]`, then for any `c ∈ [a, b]` and `y > 0` there exists `θ ∈ (0, 1)` such that
-`Im f(c + y i)` equals its odd-order Taylor polynomial of degree `2m - 1` plus the Lagrange
-remainder `(-1)^m * Im f^{(2m)}(c + θ y i) * y^{2m} / (2m)!`. -/
+/-- Pointwise Taylor–Lagrange identity along a vertical line: if $`f : \mathbb{C} \to \mathbb{C}` is
+$`C^{2m}` ($`1 \le m`) on the closed vertical strip {lean}`verticalClosedStrip a b` ($`a < b`) and
+real-valued on $`[a, b]`, then for any $`c \in [a, b]` and $`y > 0` there exists
+$`\theta \in (0, 1)` such that $`\operatorname{Im} f(c + y i)` equals its odd-order Taylor
+polynomial of degree $`2m - 1` plus the Lagrange remainder
+$`(-1)^m \cdot \operatorname{Im} f^{(2m)}(c + \theta y i) \cdot y^{2m} / (2m)!`. -/
 theorem exists_im_add_mul_I_eq_taylor_odd {f : ℂ → ℂ} {a b c y : ℝ} {m : ℕ}
     (hab : a < b) (hc : c ∈ Icc a b) (hm : 1 ≤ m) (hy : 0 < y)
     (hf : ContDiffOn ℂ (2 * m : ℕ) f (verticalClosedStrip a b))

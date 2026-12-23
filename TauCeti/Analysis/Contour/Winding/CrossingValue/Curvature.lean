@@ -17,40 +17,50 @@ import Mathlib.Analysis.Analytic.IsolatedZeros
 import Mathlib.Analysis.SpecialFunctions.NonIntegrable
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 import TauCeti.Analysis.SpecialFunctions.Complex.CircleMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The crossing value of the real winding integrand for a twice-differentiable curve
 
 Hungerbühler–Wasem Proposition 2.3 states that the real winding integrand of a plane curve
-`Λ = x + i y` about a point it passes through stays *bounded*: at a crossing parameter `t̃` the
-apparently singular quotient `(x ẏ - y ẋ) / (x² + y²)` converges, with limit `½ k_Λ(t̃) |Λ̇(t̃)|`,
-half the signed curvature times the speed.
+$`\Lambda = x + i y` about a point it passes through stays _bounded_: at a crossing parameter
+$`\tilde{t}` the apparently singular quotient $`(x \dot{y} - y \dot{x}) / (x^2 + y^2)` converges,
+with limit $`\tfrac{1}{2} k_{\Lambda}(\tilde{t}) |\dot{\Lambda}(\tilde{t})|`, half the signed
+curvature times the speed.
 
-`Contour.tendsto_realWindingIntegrand_at_crossing` already delivers that limit from two Peano
-expansions with abstract coefficients `L` (velocity) and `A` (acceleration). This file discharges
-those expansions from the differentiability of `γ` alone, and so states the crossing value in the
-explicit second-derivative form
+{name (full := TauCeti.Contour.tendsto_realWindingIntegrand_at_crossing)}`Contour.tendsto_realWindingIntegrand_at_crossing`
+already delivers that limit from two Peano expansions with abstract coefficients $`L` (velocity) and
+$`A` (acceleration). This file discharges those expansions from the differentiability of $`\gamma`
+alone, and so states the crossing value in the explicit second-derivative form
 
-`(ẋ ÿ - ẏ ẍ) / (2 (ẋ² + ẏ²))`,   `ẋ + i ẏ = γ' t₀`,  `ẍ + i ÿ = γ'' t₀`.
+$`(\dot{x} \ddot{y} - \dot{y} \ddot{x}) / (2 (\dot{x}^2 + \dot{y}^2))`,
+$`\dot{x} + i \dot{y} = \gamma'(t_0)`, $`\ddot{x} + i \ddot{y} = \gamma''(t_0)`.
 
-That explicit expression *is* `½ k_Λ(t₀) |Λ̇(t₀)|`; it is stated this way because Mathlib carries no
-signed-curvature API for plane curves to cite, so there is no `k_Λ` to name. The regularity is
-pinned per part: the crossing value needs the second derivative at `t₀` (the `C²` half of Prop 2.3),
-whereas the boundedness that the residue theorem consumes needs only `C^{1,1}`.
+That explicit expression _is_ $`\tfrac{1}{2} k_{\Lambda}(t_0) |\dot{\Lambda}(t_0)|`; it is stated
+this way because Mathlib carries no signed-curvature API for plane curves to cite, so there is no
+$`k_{\Lambda}` to name. The regularity is pinned per part: the crossing value needs the second
+derivative at $`t_0` (the $`C^2` half of Prop 2.3), whereas the boundedness that the residue theorem
+consumes needs only $`C^{1,1}`.
 
 ## Main results
 
-* `Contour.tendsto_realWindingIntegrand_at_crossing_of_hasDerivAt_deriv` — the crossing value for a
-  curve that is differentiable near `t₀` and whose derivative is differentiable at `t₀`, stated with
-  the acceleration `A` supplied by `HasDerivAt (deriv γ) A t₀`.
-* `Contour.tendsto_realWindingIntegrand_at_crossing_of_contDiffAt` — the same limit under a
-  `C²` hypothesis, with the acceleration read off as `deriv (deriv γ) t₀`.
-* `Contour.tendsto_realWindingIntegrand_circleMap_crossing` — the value `½` at every point of a
-  circle, the smooth-crossing check (`½ · |r|⁻¹ · |r|`) of the formula above.
+* {forward (full := TauCeti.Contour.tendsto_realWindingIntegrand_at_crossing_of_hasDerivAt_deriv)}`Contour.tendsto_realWindingIntegrand_at_crossing_of_hasDerivAt_deriv`
+  — the crossing value for a curve that is differentiable near $`t_0` and whose derivative is
+  differentiable at $`t_0`, stated with the acceleration $`A` supplied by the statement that
+  $`\operatorname{deriv}(\gamma)` has derivative $`A` at $`t_0` ({name}`HasDerivAt`).
+* {forward (full := TauCeti.Contour.tendsto_realWindingIntegrand_at_crossing_of_contDiffAt)}`Contour.tendsto_realWindingIntegrand_at_crossing_of_contDiffAt`
+  — the same limit under a $`C^2` hypothesis, with the acceleration read off as
+  $`\operatorname{deriv}(\operatorname{deriv}(\gamma), t_0)`.
+* {forward (full := TauCeti.Contour.tendsto_realWindingIntegrand_circleMap_crossing)}`Contour.tendsto_realWindingIntegrand_circleMap_crossing`
+  — the value $`\tfrac{1}{2}` at every point of a circle, the smooth-crossing check
+  ($`\tfrac{1}{2} \cdot |r|^{-1} \cdot |r|`) of the formula above.
 
 The second-order chord expansion behind the first result is obtained from Mathlib's mean-value
-engine `Convex.isLittleO_pow_succ_real`, the same lemma Mathlib's `taylor_isLittleO` runs on; it is
-proved here for the weaker "twice differentiable at `t₀`" hypothesis rather than assumed from `C²`.
+engine {name}`Convex.isLittleO_pow_succ_real`, the same lemma Mathlib's
+{name (scope := "Mathlib.Analysis.Calculus.Taylor")}`taylor_isLittleO` runs on; it is proved here
+for the weaker "twice differentiable at $`t_0`" hypothesis rather than assumed from $`C^2`.
 
 ## References
 
@@ -106,12 +116,12 @@ private theorem tendsto_div_ofReal_sq_of_isLittleO {G : ℝ → ℂ} {c : ℂ}
   field_simp
   ring
 
-/-- The second-order chord expansion at `t₀`: if `γ` is differentiable near `t₀` and its derivative
-has derivative `A` at `t₀`, then the chord `γ t - γ t₀` differs from its first-order part by
-`(t - t₀)² · A / 2` to leading order.
+/-- The second-order chord expansion at {lean}`t₀`: if {lean}`γ` is differentiable near {lean}`t₀`
+and its derivative has derivative {lean}`A` at {lean}`t₀`, then the chord $`\gamma t - \gamma t_0`
+differs from its first-order part by $`(t - t_0)^2 \cdot A / 2` to leading order.
 
-The proof feeds the first-order expansion of `deriv γ` at `t₀` into Mathlib's mean-value estimate
-`Convex.isLittleO_pow_succ_real` on a ball around `t₀`. -/
+The proof feeds the first-order expansion of {lean}`deriv γ` at {lean}`t₀` into Mathlib's mean-value
+estimate {name}`Convex.isLittleO_pow_succ_real` on a ball around {lean}`t₀`. -/
 private theorem tendsto_chord_secondOrder
     (hdiff : ∀ᶠ t in 𝓝 t₀, DifferentiableAt ℝ γ t) (hA : HasDerivAt (deriv γ) A t₀) :
     Tendsto (fun t ↦ (γ t - γ t₀ - ((t - t₀ : ℝ) : ℂ) * deriv γ t₀) / ((t - t₀ : ℝ) : ℂ) ^ 2)
@@ -141,16 +151,17 @@ private theorem tendsto_chord_secondOrder
   -- Move the comparison to the complex square, then divide by it.
   exact tendsto_div_ofReal_sq_of_isLittleO (isLittleO_ofReal_sq_of_isLittleO_pow hmain)
 
-/-- **Hungerbühler–Wasem Proposition 2.3, crossing value, in second-derivative form.** Let `γ` be
-differentiable near `t₀`, with `deriv γ` differentiable at `t₀` with derivative `A`, and let the
-velocity `deriv γ t₀` be nonzero (the immersion condition). At the crossing `γ t₀ = z₀` the real
-winding integrand converges,
+/-- *Hungerbühler–Wasem Proposition 2.3, crossing value, in second-derivative form.* Let {lean}`γ`
+be differentiable near {lean}`t₀`, with {lean}`deriv γ` differentiable at {lean}`t₀` with derivative
+{lean}`A`, and let the velocity {lean}`deriv γ t₀` be nonzero (the immersion condition). At the
+crossing {lean}`γ t₀ = z₀` the real winding integrand converges,
 
-`(x ẏ - y ẋ) / (x² + y²) → (ẋ ÿ - ẏ ẍ) / (2 (ẋ² + ẏ²))`,
+$`(x \dot{y} - y \dot{x}) / (x^2 + y^2) \to (\dot{x} \ddot{y} - \dot{y} \ddot{x}) / (2 (\dot{x}^2 + \dot{y}^2))`,
 
-with `x + i y = γ - z₀`, `ẋ + i ẏ = deriv γ t₀` and `ẍ + i ÿ = A`. The limit is
-`½ k_γ(t₀) |γ̇(t₀)|`, half the signed curvature times the speed, written out explicitly because
-Mathlib has no signed-curvature API to cite. -/
+with $`x + i y = \gamma - z_0`, $`\dot{x} + i \dot{y} = \operatorname{deriv}(\gamma, t_0)` and
+$`\ddot{x} + i \ddot{y} = A`. The limit is $`\tfrac{1}{2} k_{\gamma}(t_0) |\dot{\gamma}(t_0)|`, half
+the signed curvature times the speed, written out explicitly because Mathlib has no signed-curvature
+API to cite. -/
 theorem tendsto_realWindingIntegrand_at_crossing_of_hasDerivAt_deriv {z₀ : ℂ} (hcross : γ t₀ = z₀)
     (hL : deriv γ t₀ ≠ 0) (hdiff : ∀ᶠ t in 𝓝 t₀, DifferentiableAt ℝ γ t)
     (hA : HasDerivAt (deriv γ) A t₀) :
@@ -174,10 +185,11 @@ theorem tendsto_realWindingIntegrand_at_crossing_of_hasDerivAt_deriv {z₀ : ℂ
     rw [slope_def_module, Complex.real_smul, Complex.ofReal_inv, ← div_eq_inv_mul,
       Complex.ofReal_sub]
 
-/-- **Hungerbühler–Wasem Proposition 2.3, crossing value, under a `C²` hypothesis.** For a curve
-that is `C²` at the crossing parameter `t₀` with nonvanishing velocity there, the real winding
-integrand about `z₀ = γ t₀` tends to `(ẋ ÿ - ẏ ẍ) / (2 (ẋ² + ẏ²))`, where `ẋ + i ẏ` and `ẍ + i ÿ`
-are the first and second derivatives of `γ` at `t₀`. -/
+/-- *Hungerbühler–Wasem Proposition 2.3, crossing value, under a $`C^2` hypothesis.* For a curve
+that is $`C^2` at the crossing parameter {lean}`t₀` with nonvanishing velocity there, the real
+winding integrand about {lean}`z₀ = γ t₀` tends to
+$`(\dot{x} \ddot{y} - \dot{y} \ddot{x}) / (2 (\dot{x}^2 + \dot{y}^2))`, where $`\dot{x} + i \dot{y}`
+and $`\ddot{x} + i \ddot{y}` are the first and second derivatives of {lean}`γ` at {lean}`t₀`. -/
 theorem tendsto_realWindingIntegrand_at_crossing_of_contDiffAt {z₀ : ℂ}
     (hγ : ContDiffAt ℝ 2 γ t₀) (hcross : γ t₀ = z₀) (hL : deriv γ t₀ ≠ 0) :
     Tendsto (fun t ↦ realWindingIntegrand (γ t - z₀) (deriv γ t)) (𝓝[≠] t₀)
@@ -197,12 +209,13 @@ theorem tendsto_realWindingIntegrand_at_crossing_of_contDiffAt {z₀ : ℂ}
       ht₀).differentiableAt (hVopen.mem_nhds ht₀) |>.hasDerivAt
   exact tendsto_realWindingIntegrand_at_crossing_of_hasDerivAt_deriv hcross hL hdiff hA
 
-/-- **The smooth-crossing check.** At every parameter of a circle of nonzero radius, the real
-winding integrand about the point of the circle reached there tends to `½`: the circle has signed
-curvature `|r|⁻¹` and `circleMap c r` has speed `|r|` (a negative `r` traverses the circle of radius
-`|r|` counterclockwise too, only from the antipodal parameter), so `½ k |Λ̇| = ½`. This is the value
-a smooth crossing (opening angle `π`) carries, computed from
-`tendsto_realWindingIntegrand_at_crossing_of_contDiffAt` rather than assumed. -/
+/-- *The smooth-crossing check.* At every parameter of a circle of nonzero radius, the real winding
+integrand about the point of the circle reached there tends to $`\tfrac{1}{2}`: the circle has
+signed curvature {lean}`|r|⁻¹` and {lean}`circleMap c r` has speed $`|r|` (a negative {lean}`r`
+traverses the circle of radius $`|r|` counterclockwise too, only from the antipodal parameter), so
+$`\tfrac{1}{2} k |\dot{\Lambda}| = \tfrac{1}{2}`. This is the value a smooth crossing (opening angle
+$`\pi`) carries, computed from {name}`tendsto_realWindingIntegrand_at_crossing_of_contDiffAt` rather
+than assumed. -/
 theorem tendsto_realWindingIntegrand_circleMap_crossing {c : ℂ} {r : ℝ} (hr : r ≠ 0) (t₀ : ℝ) :
     Tendsto (fun t ↦ realWindingIntegrand (circleMap c r t - circleMap c r t₀)
         (deriv (circleMap c r) t)) (𝓝[≠] t₀) (𝓝 (1 / 2)) := by

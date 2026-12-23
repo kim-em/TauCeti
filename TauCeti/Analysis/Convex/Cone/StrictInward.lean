@@ -12,6 +12,9 @@ import Mathlib.Tactic.Module
 import Mathlib.Tactic.FunProp
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strict inward cones
@@ -20,29 +23,28 @@ A vector is strictly inward to a set at a point if small positive steps along it
 whose radius is proportional to the step size into the set. Unlike the closed tangent cone,
 this excludes directions tangent to the boundary of a half-space.
 
-For convex sets and base points in the set, membership is equivalent to reaching an interior
-point along the positive ray.
-The cone is open and convex, is invariant under positive scaling, and has ball estimates uniform
-near each admissible point and vector (hence along any relatively continuous vector field). Any
-set admitting a strictly inward vector has nonempty interior
-(`TauCeti.interior_nonempty_of_mem_strictInwardCone`), without any convexity assumption, and convex
-sets admitting a strictly inward vector are sets of unique differentiability
-(`Convex.uniqueDiffOn_of_mem_strictInwardCone`). A curve with a right derivative in the strict
-inward cone immediately enters the interior
-(`HasDerivWithinAt.eventually_mem_interior_of_mem_strictInwardCone`), without convexity. For a
-convex set `C`, a curve staying in `C` just before `t` with a strictly inward left derivative at `t`
-already lies in `interior C`
-(`Convex.mem_interior_of_hasDerivWithinAt_Iic_of_mem_strictInwardCone`), so curves staying in `C` on
-`[a, b)` with strictly inward derivatives throughout `(a, b)` map `(a, b)` into `interior C`
-(`Convex.mapsTo_Ioo_interior_of_hasDerivWithinAt_Ico_of_mem_strictInwardCone`). These estimates
-supply the local geometric input for constructing strictly inward vector fields and their forward
-semiflows on models with corners.
+For convex sets and base points in the set, membership is equivalent to reaching an interior point
+along the positive ray. The cone is open and convex, is invariant under positive scaling, and has
+ball estimates uniform near each admissible point and vector (hence along any relatively continuous
+vector field). Any set admitting a strictly inward vector has nonempty interior
+({forward}`TauCeti.interior_nonempty_of_mem_strictInwardCone`), without any convexity assumption,
+and convex sets admitting a strictly inward vector are sets of unique differentiability
+({forward}`Convex.uniqueDiffOn_of_mem_strictInwardCone`). A curve with a right derivative in the
+strict inward cone immediately enters the interior
+({forward}`HasDerivWithinAt.eventually_mem_interior_of_mem_strictInwardCone`), without convexity.
+For a convex set $`C`, a curve staying in $`C` just before $`t` with a strictly inward left
+derivative at $`t` already lies in $`\operatorname{interior}(C)`
+({forward}`Convex.mem_interior_of_hasDerivWithinAt_Iic_of_mem_strictInwardCone`), so curves staying
+in $`C` on $`[a, b)` with strictly inward derivatives throughout $`(a, b)` map $`(a, b)` into
+$`\operatorname{interior}(C)`
+({forward}`Convex.mapsTo_Ioo_interior_of_hasDerivWithinAt_Ico_of_mem_strictInwardCone`). These
+estimates supply the local geometric input for constructing strictly inward vector fields and their
+forward semiflows on models with corners.
 
-A derivative of dense range of a map into a convex set with nonempty interior sends strictly
-inward directions to strictly inward directions
-(`HasFDerivWithinAt.mapsTo_strictInwardCone`). Hence the strict inward cones of a convex model
-are invariant under the derivatives of `C¹` changes of coordinates, and define a cone in each
-tangent space of a manifold with corners.
+A derivative of dense range of a map into a convex set with nonempty interior sends strictly inward
+directions to strictly inward directions ({forward}`HasFDerivWithinAt.mapsTo_strictInwardCone`).
+Hence the strict inward cones of a convex model are invariant under the derivatives of $`C^1`
+changes of coordinates, and define a cone in each tangent space of a manifold with corners.
 -/
 
 public section
@@ -161,8 +163,8 @@ theorem strictInwardCone_prod {F : Type*} [SeminormedAddCommGroup F] [NormedSpac
       h₂ τ ⟨hτ.1, hτ.2.trans_le (min_le_right _ _)⟩
         (mem_ball.mpr (hz.2.trans_le (mul_le_mul_of_nonneg_right (min_le_right _ _) hτ.1.le)))⟩
 
-/-- Pairing a strictly inward vector with any direction at any base point in an unconstrained
-second factor yields a vector strictly inward to `s ×ˢ univ`, without any convexity assumption. -/
+/-- Pairing a strictly inward vector with any direction at any base point in an unconstrained second
+factor yields a vector strictly inward to {lean}`s ×ˢ univ`, without any convexity assumption. -/
 theorem mk_mem_strictInwardCone_prod_univ {F : Type*} [SeminormedAddCommGroup F]
     [NormedSpace ℝ F] (hv : v ∈ strictInwardCone s x) (y w : F) :
     (v, w) ∈ strictInwardCone (s ×ˢ (univ : Set F)) (x, y) := by
@@ -240,9 +242,9 @@ theorem Convex.exists_uniform_ball_subset_of_mem_strictInwardCone (hs : Convex �
   exact hs.exists_uniform_ball_subset_of_add_smul_mem_interior
     (by positivity : 0 < δ / 2) (h (δ / 2) ⟨by positivity, by linarith⟩)
 
-/-- If `X` is continuous within `u` at `x` and `X x ∈ strictInwardCone s x` for a convex set `s`,
-then uniform inward ball estimates hold for `X` at all points of `s` sufficiently close to `x`
-within `u`. -/
+/-- If {lean}`X` is continuous within {lean}`u` at {lean}`x` and {lean}`X x ∈ strictInwardCone s x`
+for a convex set {lean}`s`, then uniform inward ball estimates hold for {lean}`X` at all points of
+{lean}`s` sufficiently close to {lean}`x` within {lean}`u`. -/
 theorem Convex.exists_uniform_ball_subset_of_mem_strictInwardCone_of_continuousWithinAt
     {u : Set E} (hs : Convex ℝ s) {X : E → E} (hv : X x ∈ strictInwardCone s x)
     (hX : ContinuousWithinAt X u x) :
@@ -251,8 +253,9 @@ theorem Convex.exists_uniform_ball_subset_of_mem_strictInwardCone_of_continuousW
   obtain ⟨ε, hε, δ, hδ, hev⟩ := hs.exists_uniform_ball_subset_of_mem_strictInwardCone hv
   exact ⟨ε, hε, δ, hδ, (continuousWithinAt_id.prodMk hX).eventually hev⟩
 
-/-- If `X` is continuous within `u` at `x` and `X x ∈ strictInwardCone s x` for a convex set `s`,
-then `X y ∈ strictInwardCone s y` for all `y ∈ s` sufficiently close to `x` within `u`. -/
+/-- If {lean}`X` is continuous within {lean}`u` at {lean}`x` and {lean}`X x ∈ strictInwardCone s x`
+for a convex set {lean}`s`, then $`X(y) \in \operatorname{strictInwardCone}(s, y)` for all
+$`y \in s` sufficiently close to {lean}`x` within {lean}`u`. -/
 theorem Convex.eventually_mem_strictInwardCone_of_continuousWithinAt {u : Set E} (hs : Convex ℝ s)
     {X : E → E} (hv : X x ∈ strictInwardCone s x) (hX : ContinuousWithinAt X u x) :
     ∀ᶠ y in 𝓝[u] x, y ∈ s → X y ∈ strictInwardCone s y := by
@@ -322,10 +325,11 @@ theorem Convex.isOpen_setOf_mem_strictInwardCone (hs : Convex ℝ s) :
   exact isOpen_iUnion fun t ↦ isOpen_iUnion fun _ ↦
     isOpen_interior.preimage (by fun_prop)
 
-/-- **Derivatives preserve strict inwardness.** Let `f` send points of `s` near `x` into a convex
-set `t` with nonempty interior. If `f` has a derivative `f'` of dense range within `s` at `x`,
-then `f'` sends directions strictly inward to `s` at `x` to directions strictly inward to `t` at
-`f x`. The point `f x` need not lie in `t`. Without the density of the range this fails, as for a
+/-- *Derivatives preserve strict inwardness.* Let {lean}`f` send points of {lean}`s` near {lean}`x`
+into a convex set {lean}`t` with nonempty interior. If {lean}`f` has a derivative {lean}`f'` of
+dense range within {lean}`s` at {lean}`x`, then {lean}`f'` sends directions strictly inward to
+{lean}`s` at {lean}`x` to directions strictly inward to {lean}`t` at {lean}`f x`. The point
+{lean}`f x` need not lie in {lean}`t`. Without the density of the range this fails, as for a
 constant map. -/
 theorem HasFDerivWithinAt.mapsTo_strictInwardCone {F : Type*} [SeminormedAddCommGroup F]
     [NormedSpace ℝ F] {t : Set F} {f : E → F} {f' : E →L[ℝ] F}
@@ -417,7 +421,7 @@ theorem strictInwardCone_Ici_zero : strictInwardCone (Ici (0 : ℝ)) 0 = Ioi 0 :
     exact ⟨1, zero_lt_one, by simpa using hv⟩
 
 /-- At the vertex of the quadrant, both coordinates must point strictly inward. In particular
-an edge direction such as `(1, 0)` is excluded. -/
+an edge direction such as $`(1, 0)` is excluded. -/
 @[simp]
 theorem strictInwardCone_quadrant_zero :
     strictInwardCone (Ici (0 : ℝ × ℝ)) 0 = Ioi 0 ×ˢ Ioi 0 := by
@@ -440,14 +444,15 @@ theorem strictInwardCone_quadrant_zero :
 
 end TauCeti
 
-/-! ### Interior entry and persistence along curves -/
+/-! ## Interior entry and persistence along curves -/
 
 section InteriorPersistence
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- A curve whose right derivative at `a` lies in `strictInwardCone s (γ a)` lies in `interior s`
-for all sufficiently small times strictly greater than `a`. No convexity of `s` is required. -/
+/-- A curve whose right derivative at {lean}`a` lies in {lean}`strictInwardCone s (γ a)` lies in
+{lean}`interior s` for all sufficiently small times strictly greater than {lean}`a`. No convexity of
+{lean}`s` is required. -/
 theorem HasDerivWithinAt.eventually_mem_interior_of_mem_strictInwardCone {s : Set E} {γ : ℝ → E}
     {v : E} {a : ℝ} (hγ : HasDerivWithinAt γ v (Ici a) a)
     (hv : v ∈ TauCeti.strictInwardCone s (γ a)) :
@@ -466,8 +471,9 @@ theorem HasDerivWithinAt.eventually_mem_interior_of_mem_strictInwardCone {s : Se
     _ ≤ ‖z - γ t‖ + ‖γ t - γ a - (t - a) • v‖ := norm_add_le _ _
     _ < ε * (t - a) := by linarith
 
-/-- In a convex set `C`, if `γ` lies in `C` for times just before `t` and has left derivative at `t`
-in `strictInwardCone C (γ t)`, then `γ t` already lies in `interior C`. -/
+/-- In a convex set {lean}`C`, if {lean}`γ` lies in {lean}`C` for times just before {lean}`t` and
+has left derivative at {lean}`t` in {lean}`strictInwardCone C (γ t)`, then {lean}`γ t` already lies
+in {lean}`interior C`. -/
 theorem Convex.mem_interior_of_hasDerivWithinAt_Iic_of_mem_strictInwardCone {C : Set E}
     (hC : Convex ℝ C) {γ : ℝ → E} {v : E} {t : ℝ} (hγ' : HasDerivWithinAt γ v (Iic t) t)
     (hγC : ∀ᶠ s in 𝓝[<] t, γ s ∈ C) (hv : v ∈ TauCeti.strictInwardCone C (γ t)) :
@@ -494,8 +500,8 @@ theorem Convex.mem_interior_of_hasDerivWithinAt_Iic_of_mem_strictInwardCone {C :
   rw [← hmid]
   exact hC hsC hq (by norm_num) (by norm_num) (by norm_num)
 
-/-- Any curve in a convex set `C` on `[a, b)` whose derivatives within `[a, b)` on `(a, b)` lie in
-the strict inward cone of `C` maps `(a, b)` into `interior C`. -/
+/-- Any curve in a convex set {lean}`C` on $`[a, b)` whose derivatives within $`[a, b)` on $`(a, b)`
+lie in the strict inward cone of {lean}`C` maps $`(a, b)` into {lean}`interior C`. -/
 theorem Convex.mapsTo_Ioo_interior_of_hasDerivWithinAt_Ico_of_mem_strictInwardCone {C : Set E}
     (hC : Convex ℝ C) {v γ : ℝ → E} {a b : ℝ} (hγ : MapsTo γ (Ico a b) C)
     (hγ' : ∀ t ∈ Ioo a b, HasDerivWithinAt γ (v t) (Ico a b) t)

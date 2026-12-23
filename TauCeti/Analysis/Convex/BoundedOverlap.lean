@@ -12,33 +12,39 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import Mathlib.Analysis.Normed.Module.Ball.Pointwise
 import TauCeti.Analysis.Normed.Module.Convex
 import TauCeti.Analysis.Normed.Module.CoveringNumber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded overlap of star-shaped sets containing balls
 
-Let `E` be a real seminormed space of finite dimension `n`, and let `K i`, for `i` in a finite set
-`s`, be sets with pairwise disjoint interiors, all star-convex with respect to a common point `x`.
-Suppose that `K i` contains a ball `ball (c i) (r i)` with `r i > 0` whose centre is not too far
-from `x` compared with its radius: `dist x (c i) ≤ R * r i`. Then there are at most `(1 + R) ^ n`
-such sets (`TauCeti.card_le_of_starConvex_of_pairwiseDisjoint_interior`).
+Let $`E` be a real seminormed space of finite dimension $`n`, and let $`K(i)`, for $`i` in a finite
+set $`s`, be sets with pairwise disjoint interiors, all star-convex with respect to a common point
+$`x`. Suppose that $`K(i)` contains a ball $`\operatorname{ball}(c(i), r(i))` with $`r(i) > 0` whose
+centre is not too far from $`x` compared with its radius:
+$`\operatorname{dist}(x, c(i)) \le R \cdot r(i)`. Then there are at most $`(1 + R)^n` such sets
+({forward}`TauCeti.card_le_of_starConvex_of_pairwiseDisjoint_interior`).
 
-This is the bounded overlap property of shape-regular meshes. A closed simplex `K` of diameter
-`h_K` containing `x` is convex and contains its inscribed ball, of radius `ρ_K / 2`, and the
-incentre lies in `K`, so `dist x (c i) ≤ h_K`. If `h_K ≤ σ ρ_K`, the bound applies with `R = 2σ`:
-a point lies in at most `(1 + 2σ) ^ n` cells of a mesh whose cells have pairwise disjoint open
-simplices. The constant depends only on the dimension and the shape-regularity parameter. Such
-counts turn local estimates on the patches of cells meeting a cell into global ones.
+This is the bounded overlap property of shape-regular meshes. A closed simplex $`K` of diameter
+$`h_K` containing $`x` is convex and contains its inscribed ball, of radius $`\rho_K / 2`, and the
+incentre lies in $`K`, so $`\operatorname{dist}(x, c(i)) \le h_K`. If $`h_K \le \sigma \rho_K`, the
+bound applies with $`R = 2\sigma`: a point lies in at most $`(1 + 2\sigma)^n` cells of a mesh whose
+cells have pairwise disjoint open simplices. The constant depends only on the dimension and the
+shape-regularity parameter. Such counts turn local estimates on the patches of cells meeting a cell
+into global ones.
 
-The proof is a packing argument. Let `m` be the smallest of the radii. The homothety with centre
-`x` and ratio `m / r i` maps `ball (c i) (r i)` to a ball of radius `m` lying in the interior of
-`K i` (`StarConvex.ball_add_smul_sub_subset`), and its centre lies within `R * m` of `x`. These
-balls of a common radius `m` are pairwise disjoint, so their centres are `2 * m`-separated points
-of `closedBall x (R * m)`. The volumetric packing bound for indexed families
-`TauCeti.encard_le_of_le_dist_of_subset_closedBall` then gives at most `(1 + R) ^ n` of them.
+The proof is a packing argument. Let $`m` be the smallest of the radii. The homothety with centre
+$`x` and ratio $`m / r(i)` maps $`\operatorname{ball}(c(i), r(i))` to a ball of radius $`m` lying in
+the interior of $`K(i)` ({name}`StarConvex.ball_add_smul_sub_subset`), and its centre lies within
+$`R \cdot m` of $`x`. These balls of a common radius $`m` are pairwise disjoint, so their centres
+are $`2 \cdot m`-separated points of $`\operatorname{closedBall}(x, R \cdot m)`. The volumetric
+packing bound for indexed families {name}`TauCeti.encard_le_of_le_dist_of_subset_closedBall` then
+gives at most $`(1 + R)^n` of them.
 
 ## References
 
-* A. Ern and J.-L. Guermond, *Finite Elements I: Approximation and Interpolation*, Springer,
+* A. Ern and J.-L. Guermond, _Finite Elements I: Approximation and Interpolation_, Springer,
   2021, Remark 11.5 (bounded number of cells of a shape-regular mesh containing a point, by a
   solid-angle argument).
 -/
@@ -51,10 +57,11 @@ namespace TauCeti
 
 variable {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- **Bounded overlap.** In a real seminormed space of finite dimension `n`, let the sets `K i`,
-`i ∈ s`, have pairwise disjoint interiors and be star-convex with respect to a common point `x`.
-If each `K i` contains a ball `ball (c i) (r i)` with `r i > 0` and `dist x (c i) ≤ R * r i`, for
-some `R ≥ 0`, then `s` has at most `(1 + R) ^ n` elements. -/
+/-- *Bounded overlap.* In a real seminormed space of finite dimension $`n`, let the sets $`K(i)`,
+$`i \in s`, have pairwise disjoint interiors and be star-convex with respect to a common point
+{lean}`x`. If each $`K(i)` contains a ball $`\operatorname{ball}(c(i), r(i))` with $`r(i) > 0` and
+$`\operatorname{dist}(x, c(i)) \le R \cdot r(i)`, for some $`R \ge 0`, then {lean}`s` has at most
+$`(1 + R)^n` elements. -/
 theorem card_le_of_starConvex_of_pairwiseDisjoint_interior {ι : Type*} {s : Finset ι}
     {K : ι → Set E} {x : E} {c : ι → E} {r : ι → ℝ} {R : ℝ} (hR : 0 ≤ R)
     (hK : ∀ i ∈ s, StarConvex ℝ x (K i)) (hr : ∀ i ∈ s, 0 < r i)

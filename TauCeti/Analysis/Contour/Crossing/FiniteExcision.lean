@@ -6,43 +6,48 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Contour.Crossing.Excision
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simultaneous excision of finitely many crossing windows
 
-Hungerbühler–Wasem Proposition 2.2 replaces every crossing of a closed piecewise-`C¹`
-immersion by a circular cap. `Crossing.Excision` constructs this replacement for one window;
-this file iterates that construction over a finite list of pairwise disjoint windows.
+Hungerbühler–Wasem Proposition 2.2 replaces every crossing of a closed piecewise-$`C^1` immersion by
+a circular cap. {module}`TauCeti.Analysis.Contour.Crossing.Excision` constructs this replacement for
+one window; this file iterates that construction over a finite list of pairwise disjoint windows.
 
-`CircularCapWindow` records the five parameters of one replacement. Applying
-`exciseCrossings` to a pairwise disjoint list has the expected simultaneous description: it is
-the prescribed cap on each window and the original curve off their union. It remains piecewise
-`C¹` when the windows lie strictly inside the parameter interval and their cap endpoints match
-the original curve, and remains closed when the interval endpoints lie outside every window.
-Without a disjointness assumption, it avoids the crossing centre on `Icc a b` when every window
-meeting that interval has nonzero radius and the windows cover every parameter there at which the
-original curve meets that centre.
+{forward (full := TauCeti.Contour.CircularCapWindow)}`CircularCapWindow` records the five parameters
+of one replacement. Applying
+{forward_lean (ns := TauCeti.Contour.CircularCapWindow)}`exciseCrossings` to a pairwise disjoint
+list has the expected simultaneous description: it is the prescribed cap on each window and the
+original curve off their union. It remains piecewise $`C^1` when the windows lie strictly inside the
+parameter interval and their cap endpoints match the original curve, and remains closed when the
+interval endpoints lie outside every window. Without a disjointness assumption, it avoids the
+crossing centre on $`[a, b]` when every window meeting that interval has nonzero radius and the
+windows cover every parameter there at which the original curve meets that centre.
 
 This is the finite geometric surgery producing the modified curve in Proposition 2.2. The winding
-number accounting is deliberately separate: `Winding.Number.Partition` supplies finite
+number accounting is deliberately separate: the winding-number partition module supplies finite
 additivity, while the local crossing contribution is computed by the crossing-angle theory.
 
 ## Main definitions
 
-* `TauCeti.Contour.CircularCapWindow` — the parameters of one circular-cap replacement.
-* `TauCeti.Contour.CircularCapWindow.localContribution` — the window winding number minus the
-  cap's angular contribution.
-* `TauCeti.Contour.exciseCrossings` — iteration of `exciseCrossing` over a finite list.
+* {forward}`TauCeti.Contour.CircularCapWindow` — the parameters of one circular-cap replacement.
+* {forward}`TauCeti.Contour.CircularCapWindow.localContribution` — the window winding number minus
+  the cap's angular contribution.
+* {forward}`TauCeti.Contour.exciseCrossings` — iteration of
+  {forward_lean (ns := TauCeti.Contour.CircularCapWindow)}`exciseCrossing` over a finite list.
 
 ## Main results
 
-* `TauCeti.Contour.exciseCrossings_eqOn_window` and
-  `TauCeti.Contour.exciseCrossings_eqOn_compl` — the simultaneous pointwise description.
-* `TauCeti.IsPiecewiseC1On.exciseCrossings` — finite excision preserves piecewise
-  `C¹` regularity.
-* `TauCeti.Contour.exciseCrossings_closed` — finite excision preserves closedness.
-* `TauCeti.Contour.exciseCrossings_ne_center` — the resulting curve avoids the centre on
-  `Icc a b` when the windows cover every crossing there.
+* {forward}`TauCeti.Contour.exciseCrossings_eqOn_window` and
+  {forward}`TauCeti.Contour.exciseCrossings_eqOn_compl` — the simultaneous pointwise description.
+* {forward}`TauCeti.IsPiecewiseC1On.exciseCrossings` — finite excision preserves piecewise
+  $`C^1` regularity.
+* {forward}`TauCeti.Contour.exciseCrossings_closed` — finite excision preserves closedness.
+* {forward}`TauCeti.Contour.exciseCrossings_ne_center` — the resulting curve avoids the centre on
+  $`[a, b]` when the windows cover every crossing there.
 
 ## References
 
@@ -58,9 +63,13 @@ namespace TauCeti.Contour
 
 open Set
 
-/-- The parameters of a circular cap replacing one crossing window. Every field contributes to
-the replacement: `lower` and `upper` delimit the window, `radius` is the signed radial scale,
-and `startAngle` and `endAngle` specify the cap's angular sweep. -/
+/-- The parameters of a circular cap replacing one crossing window. Every field contributes to the
+replacement: {forward (full := TauCeti.Contour.CircularCapWindow.lower)}`lower` and
+{forward (full := TauCeti.Contour.CircularCapWindow.upper)}`upper` delimit the window,
+{forward (full := TauCeti.Contour.CircularCapWindow.radius)}`radius` is the signed radial scale, and
+{forward (full := TauCeti.Contour.CircularCapWindow.startAngle)}`startAngle` and
+{forward (full := TauCeti.Contour.CircularCapWindow.endAngle)}`endAngle` specify the cap's angular
+sweep. -/
 structure CircularCapWindow where
   /-- Signed radial scale of the cap. -/
   radius : ℝ
@@ -95,7 +104,7 @@ theorem disjoint_interval_of_upper_lt_lower {W V : CircularCapWindow}
 def cap (W : CircularCapWindow) (s : ℂ) : ℝ → ℂ :=
   circleCap s W.radius W.lower W.upper W.startAngle W.endAngle
 
-/-- At `t`, the bundled cap is the point at the corresponding affine interpolation of its
+/-- At {lean}`t`, the bundled cap is the point at the corresponding affine interpolation of its
 endpoint angles. -/
 theorem cap_apply (W : CircularCapWindow) (s : ℂ) (t : ℝ) :
     W.cap s t = circleMap s W.radius
@@ -117,7 +126,7 @@ theorem cap_right (W : CircularCapWindow) (s : ℂ) (hlu : W.lower ≠ W.upper) 
   simpa only [cap] using
     circleCap_right s W.radius hlu W.startAngle W.endAngle
 
-/-- A bundled cap is `C¹`. -/
+/-- A bundled cap is $`C^1`. -/
 theorem contDiff_cap (W : CircularCapWindow) (s : ℂ) : ContDiff ℝ 1 (W.cap s) := by
   simpa only [cap] using
     contDiff_circleCap s W.radius W.lower W.upper W.startAngle W.endAngle
@@ -134,7 +143,7 @@ theorem cauchyPVExistsAt_cap (W : CircularCapWindow) (s : ℂ) (a b : ℝ) :
   simpa only [cap] using cauchyPVExistsAt_circleCap s W.radius W.lower W.upper
     W.startAngle W.endAngle a b
 
-/-- The winding number of a nondegenerate bundled cap is its angular extent over `2π`. -/
+/-- The winding number of a nondegenerate bundled cap is its angular extent over $`2\pi`. -/
 theorem windingNumber_cap (W : CircularCapWindow) (s : ℂ) (hr : W.radius ≠ 0)
     (hlu : W.lower ≠ W.upper) :
     windingNumber (W.cap s) W.lower W.upper s =
@@ -142,10 +151,10 @@ theorem windingNumber_cap (W : CircularCapWindow) (s : ℂ) (hr : W.radius ≠ 0
   simpa only [cap] using (windingNumber_circleCap (s := s) (r := W.radius) (l := W.lower)
     (u := W.upper) hr hlu W.startAngle W.endAngle)
 
-/-- The contribution of one circular-cap window: the winding number of the original curve across
-the window minus the cap's angular term. Under the nondegeneracy hypotheses of
-`localContribution_eq_sub_windingNumber_cap`, this is the window winding number minus the cap
-winding number. -/
+/-- The contribution of one circular-cap window: the winding number of the original curve across the
+window minus the cap's angular term. Under the nondegeneracy hypotheses of
+{forward}`localContribution_eq_sub_windingNumber_cap`, this is the window winding number minus the
+cap winding number. -/
 def localContribution (W : CircularCapWindow) (γ : ℝ → ℂ) (s : ℂ) : ℂ :=
   windingNumber γ W.lower W.upper s -
     ((W.endAngle - W.startAngle : ℝ) : ℂ) / (2 * (Real.pi : ℂ))
@@ -165,7 +174,7 @@ theorem localContribution_eq_sub_windingNumber_cap
       windingNumber γ W.lower W.upper s - windingNumber (W.cap s) W.lower W.upper s := by
   rw [localContribution, W.windingNumber_cap s hr hlu]
 
-/-- Replace one crossing window of `γ` by its prescribed circular cap about `s`. -/
+/-- Replace one crossing window of {lean}`γ` by its prescribed circular cap about {lean}`s`. -/
 def excise (W : CircularCapWindow) (γ : ℝ → ℂ) (s : ℂ) : ℝ → ℂ :=
   exciseCrossing γ s W.radius W.lower W.upper W.startAngle W.endAngle
 
@@ -196,9 +205,9 @@ theorem pairwise_disjoint_interval_of_pairwise_upper_lt_lower
     windows.Pairwise fun W V => Disjoint W.interval V.interval :=
   hordered.imp fun h => CircularCapWindow.disjoint_interval_of_upper_lt_lower h
 
-/-- Replace each window in `windows` by its circular cap about `s`. Later replacements act on
-the curve produced by earlier ones. For pairwise disjoint windows the order is immaterial
-pointwise, and `exciseCrossings_eqOn_window` gives the simultaneous description. -/
+/-- Replace each window in the given list by its circular cap about {lean}`s`. Later replacements
+act on the curve produced by earlier ones. For pairwise disjoint windows the order is immaterial
+pointwise, and {forward}`exciseCrossings_eqOn_window` gives the simultaneous description. -/
 def exciseCrossings (γ : ℝ → ℂ) (s : ℂ) : List CircularCapWindow → ℝ → ℂ
   := fun windows => windows.foldl (fun δ W => W.excise δ s) γ
 
@@ -229,7 +238,7 @@ theorem exciseCrossings_eqOn_compl {γ : ℝ → ℂ} {s : ℂ}
         exciseCrossings (W.excise γ s) s windows t = W.excise γ s t := ih htail ht
         _ = γ t := W.excise_of_notMem fun htW => Set.disjoint_left.mp hW ht htW
 
-/-- Pointwise form of `exciseCrossings_eqOn_compl`. -/
+/-- Pointwise form of {name}`exciseCrossings_eqOn_compl`. -/
 theorem exciseCrossings_apply_of_forall_notMem {γ : ℝ → ℂ} {s : ℂ}
     {windows : List CircularCapWindow} {t : ℝ} (ht : ∀ W ∈ windows, t ∉ W.interval) :
     exciseCrossings γ s windows t = γ t := by
@@ -273,9 +282,10 @@ theorem exciseCrossings_perm {γ : ℝ → ℂ} {s : ℂ}
       exciseCrossings_apply_of_forall_notMem (fun W hW htW =>
         ht ⟨W, hperm.mem_iff.mpr hW, htW⟩)]
 
-/-- Finite excision preserves piecewise-`C¹` regularity when the windows are pairwise disjoint,
-nondegenerate (`lower < upper`), and their cap endpoints agree with the original curve. The
-windows need not lie inside the parameter interval. -/
+/-- Finite excision preserves piecewise-$`C^1` regularity when the windows are pairwise disjoint,
+nondegenerate ({forward_lean (ns := TauCeti.Contour.CircularCapWindow)}`lower < upper`), and their
+cap endpoints agree with the original curve. The windows need not lie inside the parameter interval.
+-/
 theorem _root_.TauCeti.IsPiecewiseC1On.exciseCrossings {γ : ℝ → ℂ} {s : ℂ} {a b : ℝ}
     {windows : List CircularCapWindow} (hγ : IsPiecewiseC1On γ a b)
     (hpw : windows.Pairwise fun W V => Disjoint W.interval V.interval)
@@ -314,9 +324,9 @@ theorem exciseCrossings_closed {γ : ℝ → ℂ} {s : ℂ} {a b : ℝ}
   rw [exciseCrossings_apply_of_forall_notMem (fun W hW => (hendpoints W hW).1),
     exciseCrossings_apply_of_forall_notMem (fun W hW => (hendpoints W hW).2), hclosed]
 
-/-- If closed windows cover every parameter in `Icc a b` where `γ` meets `s`, and every window
-meeting `Icc a b` has nonzero radius, finite excision produces a curve avoiding `s` there, even
-when the windows overlap. -/
+/-- If closed windows cover every parameter in {lean}`Icc a b` where {lean}`γ` meets {lean}`s`, and
+every window meeting {lean}`Icc a b` has nonzero radius, finite excision produces a curve avoiding
+{lean}`s` there, even when the windows overlap. -/
 theorem exciseCrossings_ne_center {γ : ℝ → ℂ} {s : ℂ} {a b : ℝ}
     {windows : List CircularCapWindow}
     (hr : ∀ W ∈ windows, (W.interval ∩ Icc a b).Nonempty → W.radius ≠ 0)

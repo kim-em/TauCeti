@@ -13,50 +13,57 @@ import TauCeti.Analysis.Complex.UniformLimit
 import TauCeti.Analysis.Complex.Wirtinger.Holomorphic
 import TauCeti.Analysis.Complex.Wirtinger.Potential
 import TauCeti.Analysis.Normed.Module.Exhaustion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Dolbeault lemma on open subsets of the plane
 
-Let `Ω ⊆ ℂ` be open and let `f : ℂ → W` be `Cⁿ` on `Ω`, for `n ≥ 1`, with values in a complex
-Banach space. Then the inhomogeneous Cauchy–Riemann equation `\bar∂ g = f` has a `Cⁿ` solution `g`
-on all of `Ω`. Here `\bar∂ g` is the conjugate Wirtinger derivative
-`TauCeti.conjWirtingerDeriv g z 1 = (∂ₓ g + i ∂ᵧ g) / 2`. No connectedness, boundedness or
-topological condition on `Ω` is needed.
+Let $`\Omega \subseteq \mathbb{C}` be open and let $`f : \mathbb{C} \to W` be $`C^n` on $`\Omega`,
+for $`n \ge 1`, with values in a complex Banach space. Then the inhomogeneous Cauchy–Riemann
+equation $`\bar\partial g = f` has a $`C^n` solution $`g` on all of $`\Omega`. Here
+$`\bar\partial g` is the conjugate Wirtinger derivative
+$`\operatorname{conjWirtingerDeriv}(g, z, 1) = (\partial_x g + i \partial_y g) / 2`. No
+connectedness, boundedness or topological condition on $`\Omega` is needed.
 
-Exhaust `Ω` by the compact sets `K k = TauCeti.filledExhaustion Ω k`, each filled in `Ω` and
-contained in the interior of the next. Cutting `f` off near `K (k + 1)` and applying the Cauchy
-transform gives a solution `h k` of `\bar∂ (h k) = f` on `K (k + 1)`
-(`IsCompact.exists_contDiff_conjWirtingerDeriv_apply_one_eq`). These local solutions do not
-converge, but consecutive ones differ by a function `h (k + 1) - h k` that is holomorphic on the
-interior of `K (k + 1)`, a neighbourhood of `K k`. Since `K k` is filled in `Ω`, Runge's theorem
-(`TauCeti.IsFilledIn.exists_differentiableOn_norm_sub_lt`) gives a function `P k`,
-holomorphic on all of `Ω`, within `2⁻ᵏ` of that difference on `K k`. The corrected solutions
-`h k - ∑_{j < k} P j` then converge on `Ω`: on the interior of `K m` the limit is `h m` plus a
-uniform limit of holomorphic functions (`IsOpen.exists_differentiableOn_eqOn_add_tsum`), so it is
-`Cⁿ` and has the same `\bar∂` as `h m`, namely `f`.
+Exhaust $`\Omega` by the compact sets $`K(k) = \operatorname{filledExhaustion}(\Omega, k)`
+({name}`TauCeti.filledExhaustion`), each filled in $`\Omega` and contained in the interior of the
+next. Cutting $`f` off near $`K(k + 1)` and applying the Cauchy transform gives a solution $`h(k)`
+of $`\bar\partial(h(k)) = f` on $`K(k + 1)`
+({name}`IsCompact.exists_contDiff_conjWirtingerDeriv_apply_one_eq`). These local solutions do not
+converge, but consecutive ones differ by a function $`h(k + 1) - h(k)` that is holomorphic on the
+interior of $`K(k + 1)`, a neighbourhood of $`K(k)`. Since $`K(k)` is filled in $`\Omega`, Runge's
+theorem ({name}`TauCeti.IsFilledIn.exists_differentiableOn_norm_sub_lt`) gives a function $`P(k)`,
+holomorphic on all of $`\Omega`, within $`2^{-k}` of that difference on $`K(k)`. The corrected
+solutions $`h k - \sum_{j < k} P j` then converge on $`\Omega`: on the interior of $`K(m)` the limit
+is $`h(m)` plus a uniform limit of holomorphic functions
+({name}`IsOpen.exists_differentiableOn_eqOn_add_tsum`), so it is $`C^n` and has the same
+$`\bar\partial` as $`h(m)`, namely $`f`.
 
-In the language of Dolbeault cohomology, this says that `H^{0,1}(Ω) = 0` for every open `Ω ⊆ ℂ`:
-the structure sheaf of holomorphic functions has no first cohomology on open subsets of the plane.
+In the language of Dolbeault cohomology, this says that $`H^{0,1}(\Omega) = 0` for every open
+$`\Omega \subseteq \mathbb{C}`: the structure sheaf of holomorphic functions has no first cohomology
+on open subsets of the plane.
 
 ## Main results
 
-* `IsOpen.exists_contDiffOn_conjWirtingerDeriv_apply_one_eq`: the Dolbeault lemma on an open set
-  `Ω ⊆ ℂ`.
-* `IsOpen.exists_contDiffOn_conjWirtingerDeriv_eq_wirtingerDeriv`: closed completion
-  `\bar∂ g = ∂ f` on an open set `Ω ⊆ ℂ`.
-* `TauCeti.contDiffOn_and_conjWirtingerDeriv_apply_one_eq_iff`: affine characterization of
-  solutions to `\bar∂ u = f` on `Ω` modulo holomorphic functions.
-* `TauCeti.exists_contDiff_conjWirtingerDeriv_apply_one_eq`: every `Cⁿ` function on the plane is
-  `\bar∂` of a `Cⁿ` function, without any support condition.
-* `IsOpen.exists_contDiffOn_differentiableOn_sub`: smooth functions `g k` on open sets covering
-  an open set `U ⊆ ℂ`, with holomorphic pairwise differences, are all `f` plus a holomorphic
-  function for one smooth `f` on `U`.
+* {forward}`IsOpen.exists_contDiffOn_conjWirtingerDeriv_apply_one_eq`: the Dolbeault lemma on an
+  open set $`\Omega \subseteq \mathbb{C}`.
+* {forward}`IsOpen.exists_contDiffOn_conjWirtingerDeriv_eq_wirtingerDeriv`: closed completion
+  $`\bar\partial g = \partial f` on an open set $`\Omega \subseteq \mathbb{C}`.
+* {forward}`TauCeti.contDiffOn_and_conjWirtingerDeriv_apply_one_eq_iff`: affine characterization of
+  solutions to $`\bar\partial u = f` on $`\Omega` modulo holomorphic functions.
+* {forward}`TauCeti.exists_contDiff_conjWirtingerDeriv_apply_one_eq`: every $`C^n` function on the
+  plane is $`\bar\partial` of a $`C^n` function, without any support condition.
+* {forward}`IsOpen.exists_contDiffOn_differentiableOn_sub`: smooth functions $`g(k)` on open sets
+  covering an open set $`U \subseteq \mathbb{C}`, with holomorphic pairwise differences, are all
+  $`f` plus a holomorphic function for one smooth $`f` on $`U`.
 
 ## References
 
-* L. Hörmander, *An Introduction to Complex Analysis in Several Variables*, 3rd ed.,
+* L. Hörmander, _An Introduction to Complex Analysis in Several Variables_, 3rd ed.,
   North-Holland, 1990, Theorem 1.4.4.
-* O. Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, Springer, 1981,
+* O. Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, Springer, 1981,
   Lemma 13.1 and Theorem 13.2 (Dolbeault's lemma on discs), and the proof of §14.7.
 -/
 
@@ -69,8 +76,9 @@ namespace TauCeti
 
 variable {W : Type*} [NormedAddCommGroup W] [NormedSpace ℂ W] [CompleteSpace W] {n : ℕ∞}
 
-/-- **The Dolbeault lemma on an open subset of the plane.** Let `f` be `Cⁿ`, `n ≥ 1`, on an open
-set `Ω ⊆ ℂ`. Then there is a function `g`, `Cⁿ` on `Ω`, with `\bar∂ g = f` on `Ω`. -/
+/-- *The Dolbeault lemma on an open subset of the plane.* Let {lean}`f` be $`C^n`, $`n \ge 1`, on an
+open set $`\Omega \subseteq \mathbb{C}`. Then there is a function $`g`, $`C^n` on {lean}`Ω`, with
+$`\bar\partial g = f` on {lean}`Ω`. -/
 theorem _root_.IsOpen.exists_contDiffOn_conjWirtingerDeriv_apply_one_eq {f : ℂ → W}
     {Ω : Set ℂ} (hΩ : IsOpen Ω) (hn : 1 ≤ n) (hf : ContDiffOn ℝ n f Ω) :
     ∃ g : ℂ → W, ContDiffOn ℝ n g Ω ∧ ∀ z ∈ Ω, conjWirtingerDeriv g z 1 = f z := by
@@ -120,9 +128,10 @@ theorem _root_.IsOpen.exists_contDiffOn_conjWirtingerDeriv_apply_one_eq {f : ℂ
         hR.contDiffOn isOpen_interior, hGR⟩
   exact ⟨G, hglue.1, fun z hz ↦ hglue.2 z hz ()⟩
 
-/-- **Affine solution space of `\bar∂ u = f`.** Given a particular `Cⁿ` solution `u₀` of
-`\bar∂ u₀ = f` on an open set `Ω ⊆ ℂ`, for `n ≥ 1`, another function `u` is a `Cⁿ` solution of
-`\bar∂ u = f` on `Ω` if and only if `u - u₀` is holomorphic on `Ω`. -/
+/-- *Affine solution space of $`\bar\partial u = f`.* Given a particular $`C^n` solution {lean}`u₀`
+of $`\bar\partial u_0 = f` on an open set $`\Omega \subseteq \mathbb{C}`, for $`n \ge 1`, another
+function {lean}`u` is a $`C^n` solution of $`\bar\partial u = f` on {lean}`Ω` if and only if
+$`u - u_0` is holomorphic on {lean}`Ω`. -/
 theorem contDiffOn_and_conjWirtingerDeriv_apply_one_eq_iff {u₀ u f : ℂ → W}
     {Ω : Set ℂ} {n : WithTop ℕ∞} (hn : 1 ≤ n) (hΩ : IsOpen Ω) (hu₀ : ContDiffOn ℝ n u₀ Ω)
     (hsol : ∀ z ∈ Ω, conjWirtingerDeriv u₀ z 1 = f z) :
@@ -144,10 +153,11 @@ theorem contDiffOn_and_conjWirtingerDeriv_apply_one_eq_iff {u₀ u f : ℂ → W
     rw [hu_eq, conjWirtingerDeriv_add hd₀ (hdh.restrictScalars ℝ), add_apply, hsol z hz,
       hdh.conjWirtingerDeriv_eq_zero, zero_apply, add_zero]
 
-/-- **Closed completion on an open subset of `ℂ`.** For every `Cⁿ` function `f : ℂ → W` on an
-arbitrary open set `Ω ⊆ ℂ` with `1 ≤ m` and `m + 1 ≤ n`, there exists a `Cᵐ` function
-`g : ℂ → W` on `Ω` solving `\bar∂ g = ∂ f` on `Ω`. When `W = ℂ`, this is the coefficient equation
-for `g dz + f dbar z` to be closed. -/
+/-- *Closed completion on an open subset of $`\mathbb{C}`.* For every $`C^n` function
+$`f : \mathbb{C} \to W` on an arbitrary open set $`\Omega \subseteq \mathbb{C}` with $`1 \le m` and
+$`m + 1 \le n`, there exists a $`C^m` function $`g : \mathbb{C} \to W` on {lean}`Ω` solving
+$`\bar\partial g = \partial f` on {lean}`Ω`. When $`W = \mathbb{C}`, this is the coefficient
+equation for $`g\,dz + f\,d\bar{z}` to be closed. -/
 theorem _root_.IsOpen.exists_contDiffOn_conjWirtingerDeriv_eq_wirtingerDeriv {m n : ℕ∞}
     {f : ℂ → W} {Ω : Set ℂ} (hΩ : IsOpen Ω) (hm : 1 ≤ m) (hmn : m + 1 ≤ n)
     (hf : ContDiffOn ℝ n f Ω) :
@@ -156,8 +166,8 @@ theorem _root_.IsOpen.exists_contDiffOn_conjWirtingerDeriv_eq_wirtingerDeriv {m 
   hΩ.exists_contDiffOn_conjWirtingerDeriv_apply_one_eq hm
     (hf.wirtingerDeriv_apply_of_isOpen hΩ (by exact_mod_cast hmn) 1)
 
-/-- **The Dolbeault lemma on the plane.** Every `Cⁿ` function `f : ℂ → W`, `n ≥ 1`, is `\bar∂ g`
-for a `Cⁿ` function `g`; no support condition on `f` is needed. -/
+/-- *The Dolbeault lemma on the plane.* Every $`C^n` function $`f : \mathbb{C} \to W`, $`n \ge 1`,
+is $`\bar\partial g` for a $`C^n` function $`g`; no support condition on {lean}`f` is needed. -/
 theorem exists_contDiff_conjWirtingerDeriv_apply_one_eq {f : ℂ → W} (hn : 1 ≤ n)
     (hf : ContDiff ℝ n f) :
     ∃ g : ℂ → W, ContDiff ℝ n g ∧ ∀ z, conjWirtingerDeriv g z 1 = f z := by
@@ -167,14 +177,15 @@ theorem exists_contDiff_conjWirtingerDeriv_apply_one_eq {f : ℂ → W} (hn : 1 
 
 /-! ### Smooth data with holomorphic differences
 
-Smooth functions `g k` on open sets `Ω k ⊆ ℂ` whose pairwise differences are holomorphic have
-conjugate Wirtinger derivatives that agree on overlaps. On an open set `U` covered by the `Ω k`
-these glue to one smooth function, and the Dolbeault lemma solves for it: some smooth `f` on `U`
-has every `f - g k` holomorphic. -/
+Smooth functions $`g(k)` on open sets $`\Omega k \subseteq \mathbb{C}` whose pairwise differences
+are holomorphic have conjugate Wirtinger derivatives that agree on overlaps. On an open set $`U`
+covered by the $`\Omega k` these glue to one smooth function, and the Dolbeault lemma solves for it:
+some smooth $`f` on $`U` has every $`f - g(k)` holomorphic. -/
 
-/-- **Smooth data with holomorphic differences glue on an open set.** Let `g k` be smooth on open
-sets `Ω k` covering an open set `U ⊆ ℂ`, with `g k - g l` complex differentiable on `Ω k ∩ Ω l`.
-Then some `f`, smooth on `U`, has `f - g k` complex differentiable on `U ∩ Ω k` for every `k`. -/
+/-- *Smooth data with holomorphic differences glue on an open set.* Let $`g(k)` be smooth on open
+sets $`\Omega k` covering an open set $`U \subseteq \mathbb{C}`, with $`g(k) - g(l)` complex
+differentiable on $`\Omega k \cap \Omega l`. Then some $`f`, smooth on {lean}`U`, has $`f - g(k)`
+complex differentiable on $`U \cap \Omega k` for every $`k`. -/
 theorem _root_.IsOpen.exists_contDiffOn_differentiableOn_sub {U : Set ℂ} (hU : IsOpen U)
     {ι : Type*} {Ω : ι → Set ℂ} {g : ι → ℂ → W} (hΩ : ∀ k, IsOpen (Ω k))
     (hg : ∀ k, ContDiffOn ℝ (⊤ : ℕ∞) (g k) (Ω k))

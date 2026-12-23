@@ -10,34 +10,41 @@ public import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.Calculus.Deriv.Shift
 import TauCeti.Analysis.Normed.Module.Basic
 import TauCeti.Analysis.Calculus.Taylor.LipschitzDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Boundedness of the real winding integrand at `C^{1,1}` crossings
+# Boundedness of the real winding integrand at $`C^{1,1}` crossings
 
-`Winding/BoundedIntegrand.lean` proves the real winding integrand stays bounded near a crossing
-where the curve is `C²`. This file weakens that regularity to merely `C^{1,1}` on each side of the
-crossing: `derivWithin γ (Icc c d)` Lipschitz on a one-sided closed piece `[c, d]` ending or
-starting at the crossing, with no second derivative -- pointwise or almost everywhere -- assumed
-to exist anywhere, and no assumption that the two sides agree. This covers a crossing that
-coincides with a breakpoint of a piecewise-`C¹` immersion (a corner, where the two one-sided
-tangents may differ), not just a crossing where `γ` is genuinely differentiable on a full
-two-sided neighborhood. This is a genuinely different proof technique from the `C²` case, not a
-weakening of it: the `C²` proof reads the bounded limit off an explicit curvature value at the
-crossing (which needs a second derivative there); this file instead bounds the integrand directly
-from the quadratic remainder a Lipschitz derivative forces on the curve itself, via the mean value
-inequality applied to the affine remainder on the segment from the crossing to each nearby
-parameter -- entirely on one side at a time, so the two sides never need to interact. Only plain
-differentiability of `γ` is assumed (not continuity of its derivative): Lipschitz-ness of
-`derivWithin γ (Icc c d)` already gives that for free.
+{module -checked}`TauCeti.Analysis.Contour.Winding.BoundedIntegrand` proves the real winding
+integrand stays bounded near a crossing where the curve is $`C^2`. This file weakens that regularity
+to merely $`C^{1,1}` on each side of the crossing: $`\operatorname{derivWithin}(\gamma, [c, d])`
+Lipschitz on a one-sided closed piece $`[c, d]` ending or starting at the crossing, with no second
+derivative -- pointwise or almost everywhere -- assumed to exist anywhere, and no assumption that
+the two sides agree. This covers a crossing that coincides with a breakpoint of a piecewise-$`C^1`
+immersion (a corner, where the two one-sided tangents may differ), not just a crossing where
+$`\gamma` is genuinely differentiable on a full two-sided neighborhood. This is a genuinely
+different proof technique from the $`C^2` case, not a weakening of it: the $`C^2` proof reads the
+bounded limit off an explicit curvature value at the crossing (which needs a second derivative
+there); this file instead bounds the integrand directly from the quadratic remainder a Lipschitz
+derivative forces on the curve itself, via the mean value inequality applied to the affine remainder
+on the segment from the crossing to each nearby parameter -- entirely on one side at a time, so the
+two sides never need to interact. Only plain differentiability of $`\gamma` is assumed (not
+continuity of its derivative): Lipschitz-ness of $`\operatorname{derivWithin}(\gamma, [c, d])`
+already gives that for free.
 
 ## Main results
 
-* `TauCeti.Contour.exists_isBounded_image_realWindingIntegrand_of_lipschitzOnWith_derivWithin_right`
-  and `..._left` -- the real winding integrand is bounded on a small enough one-sided window,
-  starting (resp. ending) at a crossing where `derivWithin γ` is Lipschitz and non-zero there, on
-  the one-sided piece the window lies in.
-* `..._corner` -- the two one-sided windows above combined into one full neighborhood of the
-  crossing, allowing the two sides to disagree.
+* {forward}`TauCeti.Contour.exists_isBounded_image_realWindingIntegrand_of_lipschitzOnWith_derivWithin_right`
+  and
+  {forward}`TauCeti.Contour.exists_isBounded_image_realWindingIntegrand_of_lipschitzOnWith_derivWithin_left`
+  -- the real winding integrand is bounded on a small enough one-sided window, starting
+  (resp. ending) at a crossing where $`\operatorname{derivWithin}(\gamma)` is Lipschitz and
+  non-zero there, on the one-sided piece the window lies in.
+* {forward}`TauCeti.Contour.exists_isBounded_image_realWindingIntegrand_of_lipschitzOnWith_derivWithin_corner`
+  -- the two one-sided windows above combined into one full neighborhood of the crossing,
+  allowing the two sides to disagree.
 
 ## References
 
@@ -56,10 +63,11 @@ open Complex Filter Set Topology
 
 open scoped NNReal Pointwise
 
-/-- **The cross product of two nearly parallel vectors is small.** The imaginary part of
-`u * conj z` is the two-dimensional cross product of `z` and `u`, so it vanishes when both are
-real multiples of one vector `v`. This bounds it by the two deviations from that configuration:
-`u` from `v`, and `z` from the real multiple `a • v`. -/
+/-- *The cross product of two nearly parallel vectors is small.* The imaginary part of
+$`u \cdot \operatorname{conj}(z)` is the two-dimensional cross product of {lean}`z` and {lean}`u`,
+so it vanishes when both are real multiples of one vector {lean}`v`. This bounds it by the two
+deviations from that configuration: {lean}`u` from {lean}`v`, and {lean}`z` from the real multiple
+$`a \cdot v`. -/
 private theorem abs_im_mul_conj_le_norm_sub_mul_add_mul_norm_sub_smul (u z v : ℂ) (a : ℝ) :
     |(u * (starRingEnd ℂ) z).im| ≤ ‖u - v‖ * ‖z‖ + ‖v‖ * ‖z - a • v‖ := by
   have habs : ∀ x y : ℂ, |(x * (starRingEnd ℂ) y).im| ≤ ‖x‖ * ‖y‖ := fun x y => by
@@ -75,9 +83,9 @@ private theorem abs_im_mul_conj_le_norm_sub_mul_add_mul_norm_sub_smul (u z v : �
   rw [hsplit, Complex.add_im, Complex.add_im, hreal, zero_add]
   exact (abs_add_le _ _).trans (add_le_add (habs _ _) (habs _ _))
 
-/-- **A quadratically small numerator over a linearly large denominator.** If `|x|` is at most
-`N * a ^ 2` while the denominator `d` is at least half of `|a| * b`, the quotient `|x| / d ^ 2`
-loses all dependence on `a` and is bounded by `4 * N / b ^ 2`. -/
+/-- *A quadratically small numerator over a linearly large denominator.* If $`|x|` is at most
+$`N \cdot a^2` while the denominator {lean}`d` is at least half of $`|a| \cdot b`, the quotient
+$`|x| / d^2` loses all dependence on {lean}`a` and is bounded by $`4 \cdot N / b^2`. -/
 private theorem abs_div_sq_le_of_abs_le_mul_sq {x a b d N : ℝ} (hN : 0 ≤ N) (hb : 0 < b)
     (hd : |a| * b ≤ 2 * d) (hx : |x| ≤ N * a ^ 2) :
     |x| / d ^ 2 ≤ 4 * N / b ^ 2 := by
@@ -91,10 +99,11 @@ private theorem abs_div_sq_le_of_abs_le_mul_sq {x a b d N : ℝ} (hN : 0 ≤ N) 
     have hsq : a ^ 2 * b ^ 2 ≤ 4 * d ^ 2 := by nlinarith [mul_pos hapos hb, sq_abs a]
     nlinarith [mul_le_mul_of_nonneg_right hx (sq_nonneg b), mul_le_mul_of_nonneg_left hsq hN]
 
-/-- **Pointwise bound on the real winding integrand near a one-sided `C^{1,1}` crossing.** For
-`t ∈ [c, d]` close enough to `t₀ ∈ [c, d]` that `|t - t₀| * (2 * K) ≤
-‖derivWithin γ (Icc c d) t₀‖`, the real winding integrand at `γ t - w` (using the within-piece
-derivative at `t`) is bounded independent of `t`. -/
+/-- *Pointwise bound on the real winding integrand near a one-sided $`C^{1,1}` crossing.* For
+$`t \in [c, d]` close enough to $`t_0 \in [c, d]` that
+{lean}`|t - t₀| * (2 * K) ≤ ‖derivWithin γ (Icc c d) t₀‖`, the real winding integrand at
+{lean}`γ t - w` (using the within-piece derivative at {lean}`t`) is bounded independent of
+{lean}`t`. -/
 private theorem abs_realWindingIntegrand_le_of_lipschitzOnWith_derivWithin {γ : ℝ → ℂ} {w : ℂ}
     {c d : ℝ} {K : ℝ≥0} (hdiff : DifferentiableOn ℝ γ (Icc c d))
     (hlip : LipschitzOnWith K (derivWithin γ (Icc c d)) (Icc c d))
@@ -145,17 +154,19 @@ private theorem abs_realWindingIntegrand_le_of_lipschitzOnWith_derivWithin {γ :
     abs_of_nonneg (by positivity : (0 : ℝ) ≤ ‖γ t - w‖ ^ 2), hnum_eq]
   exact abs_div_sq_le_of_abs_le_mul_sq (by positivity) (norm_pos_iff.mpr hvel) hlower hnum
 
-/-- **Boundedness of the real winding integrand at a `C^{1,1}` crossing, from the right.** If `γ`
-is differentiable on `[t₀, d]` and `derivWithin γ (Icc t₀ d)` is `K`-Lipschitz there and non-zero
-at `t₀`, where `γ t₀ = w`, then the real winding integrand (the ordinary derivative, which agrees
-with the within-piece one strictly inside `[t₀, d]`) is bounded on a small enough right-window
-`[t₀, t₀ + ρ]` -- no second derivative, pointwise or almost everywhere, is assumed to exist
-anywhere, and no assumption is made about `γ` to the left of `t₀`. At `t₀` itself `deriv γ t₀` may
-take any junk value (it need not equal the one-sided `derivWithin`): the integrand there is
-`realWindingIntegrand 0 _`, independent of the velocity argument, so the junk value is harmless.
-This is the corner case of `Winding/BoundedIntegrand.lean`'s smooth-crossing result: `t₀` may
-coincide with a breakpoint of a piecewise-`C¹` immersion, where the left tangent may disagree with
-this one. -/
+/-- *Boundedness of the real winding integrand at a $`C^{1,1}` crossing, from the right.* If
+{lean}`γ` is differentiable on $`[t_0, d]` and {lean}`derivWithin γ (Icc t₀ d)` is
+{lean}`K`-Lipschitz there and non-zero at {lean}`t₀`, where {lean}`γ t₀ = w`, then the real winding
+integrand (the ordinary derivative, which agrees with the within-piece one strictly inside
+$`[t_0, d]`) is bounded on a small enough right-window $`[t_0, t_0 + \rho]` -- no second derivative,
+pointwise or almost everywhere, is assumed to exist anywhere, and no assumption is made about
+{lean}`γ` to the left of {lean}`t₀`. At {lean}`t₀` itself {lean}`deriv γ t₀` may take any junk value
+(it need not equal the one-sided {name}`derivWithin`): the integrand there is
+{lean}`realWindingIntegrand 0 _`, independent of the velocity argument, so the junk value is
+harmless. This is the corner case of
+{module -checked}`TauCeti.Analysis.Contour.Winding.BoundedIntegrand`'s smooth-crossing result:
+{lean}`t₀` may coincide with a breakpoint of a piecewise-$`C^1` immersion, where the left tangent
+may disagree with this one. -/
 theorem exists_isBounded_image_realWindingIntegrand_of_lipschitzOnWith_derivWithin_right
     {γ : ℝ → ℂ} {w : ℂ} {t₀ d : ℝ} {K : ℝ≥0} (htd : t₀ < d)
     (hdiff : DifferentiableOn ℝ γ (Icc t₀ d))
@@ -200,8 +211,9 @@ theorem exists_isBounded_image_realWindingIntegrand_of_lipschitzOnWith_derivWith
       _ = ‖derivWithin γ (Icc t₀ d) t₀‖ / 2 := by field_simp; ring
       _ ≤ ‖derivWithin γ (Icc t₀ d) t₀‖ := half_le_self (norm_nonneg _)
 
-/-- **The point-reflected piece is differentiable.** If `γ` is differentiable on `[c, t₀]`, then
-`s ↦ γ (2 * t₀ - s)` is differentiable on the mirrored piece `[t₀, 2 * t₀ - c]`. -/
+/-- *The point-reflected piece is differentiable.* If {lean}`γ` is differentiable on $`[c, t_0]`,
+then {lean}`fun s => γ (2 * t₀ - s)` is differentiable on the mirrored piece
+$`[t_0, 2 \cdot t_0 - c]`. -/
 private theorem differentiableOn_comp_const_sub {γ : ℝ → ℂ} {c t₀ : ℝ}
     (hdiff : DifferentiableOn ℝ γ (Icc c t₀)) :
     DifferentiableOn ℝ (fun s => γ (2 * t₀ - s)) (Icc t₀ (2 * t₀ - c)) := by
@@ -209,9 +221,9 @@ private theorem differentiableOn_comp_const_sub {γ : ℝ → ℂ} {c t₀ : ℝ
     fun s hs => ⟨by linarith [hs.2], by linarith [hs.1]⟩
   exact hdiff.comp (differentiable_id.const_sub (2 * t₀)).differentiableOn hmap
 
-/-- **The within-derivative of the point-reflected piece.** The within-derivative of
-`s ↦ γ (2 * t₀ - s)` on `[t₀, 2 * t₀ - c]` is minus `γ`'s own within-derivative on `[c, t₀]` at
-the reflected point. -/
+/-- *The within-derivative of the point-reflected piece.* The within-derivative of
+{lean}`fun s => γ (2 * t₀ - s)` on $`[t_0, 2 \cdot t_0 - c]` is minus {lean}`γ`'s own
+within-derivative on $`[c, t_0]` at the reflected point. -/
 private theorem derivWithin_comp_const_sub_Icc (γ : ℝ → ℂ) (c t₀ t : ℝ) :
     derivWithin (fun s => γ (2 * t₀ - s)) (Icc t₀ (2 * t₀ - c)) t
       = -derivWithin γ (Icc c t₀) (2 * t₀ - t) := by
@@ -225,9 +237,10 @@ private theorem derivWithin_comp_const_sub_Icc (γ : ℝ → ℂ) (c t₀ t : �
     · rintro ⟨hx1, hx2⟩; exact ⟨x - 2 * t₀, ⟨by linarith, by linarith⟩, by ring⟩
   rw [derivWithin_comp_const_sub, hset]
 
-/-- **The point-reflected piece is `C^{1,1}` with the same Lipschitz constant.** If
-`derivWithin γ (Icc c t₀)` is `K`-Lipschitz, so is the within-derivative of the point-reflected
-piece `s ↦ γ (2 * t₀ - s)` on `[t₀, 2 * t₀ - c]`, with the *same* constant `K`. -/
+/-- *The point-reflected piece is $`C^{1,1}` with the same Lipschitz constant.* If
+{lean}`derivWithin γ (Icc c t₀)` is {lean}`K`-Lipschitz, so is the within-derivative of the
+point-reflected piece {lean}`fun s => γ (2 * t₀ - s)` on $`[t_0, 2 \cdot t_0 - c]`, with the _same_
+constant {lean}`K`. -/
 private theorem lipschitzOnWith_derivWithin_comp_const_sub {γ : ℝ → ℂ} {c t₀ : ℝ}
     {K : ℝ≥0} (hlip : LipschitzOnWith K (derivWithin γ (Icc c t₀)) (Icc c t₀)) :
     LipschitzOnWith K (derivWithin (fun s => γ (2 * t₀ - s)) (Icc t₀ (2 * t₀ - c)))
@@ -241,11 +254,12 @@ private theorem lipschitzOnWith_derivWithin_comp_const_sub {γ : ℝ → ℂ} {c
   rw [← dist_sub_left (2 * t₀) t s]
   exact hlip (2 * t₀ - t) hmem_t (2 * t₀ - s) hmem_s
 
-/-- **Reflecting the curve turns the left-hand integrand image into the negated right-hand one.**
-Writing `γ'` for the reflection `s ↦ γ (2 * t₀ - s)` of `γ` about `t₀`, the image of the real
-winding integrand over `[t₀ - ρ, t₀]` is the negation of the corresponding image for `γ'` over
-`[t₀, t₀ + ρ]`: reflection negates the velocity (`deriv_comp_const_sub`) and
-`realWindingIntegrand` is odd in it. No hypothesis on `γ`, `w` or `ρ` is needed. -/
+/-- *Reflecting the curve turns the left-hand integrand image into the negated right-hand one.*
+Writing $`\gamma'` for the reflection {lean}`fun s => γ (2 * t₀ - s)` of {lean}`γ` about {lean}`t₀`,
+the image of the real winding integrand over $`[t_0 - \rho, t_0]` is the negation of the
+corresponding image for $`\gamma'` over $`[t_0, t_0 + \rho]`: reflection negates the velocity
+({name}`deriv_comp_const_sub`) and {name}`realWindingIntegrand` is odd in it. No hypothesis on
+{lean}`γ`, {lean}`w` or {lean}`ρ` is needed. -/
 private theorem image_realWindingIntegrand_comp_const_sub {γ : ℝ → ℂ} {w : ℂ} {t₀ ρ : ℝ} :
     (fun t => realWindingIntegrand (γ t - w) (deriv γ t)) '' Icc (t₀ - ρ) t₀
       = Neg.neg '' ((fun t => realWindingIntegrand ((fun s => γ (2 * t₀ - s)) t - w)
@@ -257,14 +271,17 @@ private theorem image_realWindingIntegrand_comp_const_sub {γ : ℝ → ℂ} {w 
   simp only [deriv_comp_const_sub, realWindingIntegrand_neg_right, neg_neg]
 
 
-/-- **Boundedness of the real winding integrand at a `C^{1,1}` crossing, from the left.** If `γ`
-is differentiable on `[c, t₀]` and `derivWithin γ (Icc c t₀)` is `K`-Lipschitz there and non-zero
-at `t₀`, where `γ t₀ = w`, then the real winding integrand (the ordinary derivative, which agrees
-with the within-piece one strictly inside `[c, t₀]`) is bounded on a small enough left-window
-`[t₀ - ρ, t₀]` -- no second derivative, pointwise or almost everywhere, is assumed to exist
-anywhere, and no assumption is made about `γ` to the right of `t₀`. As in `_right`, `deriv γ t₀`'s
-junk value at the crossing itself is harmless: the integrand there is `realWindingIntegrand 0 _`,
-independent of the velocity argument. The mirror case of `_right` above. -/
+/-- *Boundedness of the real winding integrand at a $`C^{1,1}` crossing, from the left.* If
+{lean}`γ` is differentiable on $`[c, t_0]` and {lean}`derivWithin γ (Icc c t₀)` is
+{lean}`K`-Lipschitz there and non-zero at {lean}`t₀`, where {lean}`γ t₀ = w`, then the real winding
+integrand (the ordinary derivative, which agrees with the within-piece one strictly inside
+$`[c, t_0]`) is bounded on a small enough left-window $`[t_0 - \rho, t_0]` -- no second derivative,
+pointwise or almost everywhere, is assumed to exist anywhere, and no assumption is made about
+{lean}`γ` to the right of {lean}`t₀`. As in
+{name}`exists_isBounded_image_realWindingIntegrand_of_lipschitzOnWith_derivWithin_right`,
+{lean}`deriv γ t₀`'s junk value at the crossing itself is harmless: the integrand there is
+{lean}`realWindingIntegrand 0 _`, independent of the velocity argument. The mirror case of
+{name}`exists_isBounded_image_realWindingIntegrand_of_lipschitzOnWith_derivWithin_right` above. -/
 theorem exists_isBounded_image_realWindingIntegrand_of_lipschitzOnWith_derivWithin_left
     {γ : ℝ → ℂ} {w : ℂ} {c t₀ : ℝ} {K : ℝ≥0} (hct : c < t₀)
     (hdiff : DifferentiableOn ℝ γ (Icc c t₀))
@@ -297,10 +314,13 @@ theorem exists_isBounded_image_realWindingIntegrand_of_lipschitzOnWith_derivWith
   rw [image_realWindingIntegrand_comp_const_sub, Set.image_neg_eq_neg]
   exact hbdd.neg
 
-/-- **Boundedness of the real winding integrand on the full neighborhood of a `C^{1,1}` corner
-crossing.** Combines `_right` and `_left` above into the full two-sided window `[t₀ - ρ, t₀ + ρ]`,
-allowing the two sides to have genuinely different pieces and Lipschitz constants, as at a
-corner where the one-sided tangents themselves may differ. -/
+/-- *Boundedness of the real winding integrand on the full neighborhood of a $`C^{1,1}` corner
+crossing.* Combines
+{name}`exists_isBounded_image_realWindingIntegrand_of_lipschitzOnWith_derivWithin_right` and
+{name}`exists_isBounded_image_realWindingIntegrand_of_lipschitzOnWith_derivWithin_left`
+above into the full two-sided window $`[t_0 - \rho, t_0 + \rho]`, allowing the two sides to have
+genuinely different pieces and Lipschitz constants, as at a corner where the one-sided tangents
+themselves may differ. -/
 theorem exists_isBounded_image_realWindingIntegrand_of_lipschitzOnWith_derivWithin_corner
     {γ : ℝ → ℂ} {w : ℂ} {c t₀ d : ℝ} {KR KL : ℝ≥0} (hct : c < t₀) (htd : t₀ < d)
     (hdiffR : DifferentiableOn ℝ γ (Icc t₀ d))

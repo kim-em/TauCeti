@@ -14,29 +14,35 @@ import TauCeti.Analysis.Contour.LogDerivFTC
 import TauCeti.Analysis.Contour.Winding.Number.AbsolutelyContinuous
 import TauCeti.Analysis.Contour.Winding.SegmentSum
 import TauCeti.MeasureTheory.Function.AbsolutelyContinuous.Comp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The variation of a continuous argument along a curve
 
-A curve `c : ℝ → ℂ`, continuous and nowhere zero on `[a, b]`, has a *continuous argument*: a
-function `θ`, continuous on `[a, b]`, with `c t = ‖c t‖ · exp (i θ t)` there
-(`TauCeti.Contour.exists_continuousOn_eq_norm_mul_exp`). Two such arguments differ by a constant
-multiple of `2π`, so the *variation* `θ b - θ a` does not depend on the choice
-(`TauCeti.Contour.sub_eq_sub_of_eq_norm_mul_exp`); both facts are proved in
-`TauCeti.Analysis.Contour.Argument.Lift`.
+A curve $`c : \mathbb{R} \to \mathbb{C}`, continuous and nowhere zero on $`[a, b]`, has a
+_continuous argument_: a function $`\theta`, continuous on $`[a, b]`, with
+$`c t = \|c t\| \cdot \exp (i \theta t)` there
+({name}`TauCeti.Contour.exists_continuousOn_eq_norm_mul_exp`). Two such arguments differ by a
+constant multiple of $`2\pi`, so the _variation_ $`\theta b - \theta a` does not depend on the
+choice ({name}`TauCeti.Contour.sub_eq_sub_of_eq_norm_mul_exp`); both facts are proved in
+{module}`TauCeti.Analysis.Contour.Argument.Lift`.
 
-The variation is the imaginary part of the logarithmic integral: if `c` is absolutely continuous,
+The variation is the imaginary part of the logarithmic integral: if $`c` is absolutely continuous,
 
-`∫_a^b c' / c = (log ‖c b‖ - log ‖c a‖) + i (θ b - θ a)`
+$`\int_a^b c' / c = (\log \|c(b)\| - \log \|c(a)\|) + i (\theta(b) - \theta(a))`
 
-(`AbsolutelyContinuousOnInterval.integral_deriv_div_eq_log_norm_add_I_mul_sub`), with no condition
-on how `θ` was built. Applied to `c = h ∘ γ` for `h` analytic and zero-free along an absolutely
-continuous curve `γ`, the left side is the contour integral of the logarithmic derivative `h' / h`
-along `γ` (`AbsolutelyContinuousOnInterval.integral_deriv_smul_logDeriv_eq_log_norm_add_I_mul_sub`).
-For a closed curve the modulus term vanishes, and the winding number about `w` is the variation of
-a continuous argument of `γ - w` divided by `2π`
-(`AbsolutelyContinuousOnInterval.windingNumber_eq_sub_div_two_pi`). These identities hold for
-either order of the endpoints, with the hypotheses stated on `[[a, b]] = uIcc a b`.
+({forward}`AbsolutelyContinuousOnInterval.integral_deriv_div_eq_log_norm_add_I_mul_sub`), with no
+condition on how $`\theta` was built. Applied to $`c = h \circ \gamma` for $`h` analytic and
+zero-free along an absolutely continuous curve $`\gamma`, the left side is the contour integral of
+the logarithmic derivative $`h' / h` along $`\gamma`
+({forward}`AbsolutelyContinuousOnInterval.integral_deriv_smul_logDeriv_eq_log_norm_add_I_mul_sub`).
+For a closed curve the modulus term vanishes, and the winding number about $`w` is the variation of
+a continuous argument of $`\gamma - w` divided by $`2\pi`
+({forward}`AbsolutelyContinuousOnInterval.windingNumber_eq_sub_div_two_pi`). These identities hold
+for either order of the endpoints, with the hypotheses stated on
+$`[[a, b]] = \operatorname{uIcc}(a, b)`.
 
 These are the forms in which the argument principle is used to count zeros by following the
 argument of a function along a contour, as in the classical proof of the Riemann–von Mangoldt
@@ -44,8 +50,8 @@ formula, where only the difference of the argument at two points of a path enter
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Chapter 4, §5.2.
-* E. C. Titchmarsh, *The Theory of the Riemann Zeta-Function*, §9.3.
+* L. Ahlfors, _Complex Analysis_, Chapter 4, §5.2.
+* E. C. Titchmarsh, _The Theory of the Riemann Zeta-Function_, §9.3.
 -/
 
 public section
@@ -58,11 +64,11 @@ namespace AbsolutelyContinuousOnInterval
 
 variable {c : ℝ → ℂ} {a b : ℝ} {θ : ℝ → ℝ}
 
-/-- **The logarithmic integral is the change of the logarithm of the modulus plus `i` times the
-variation of a continuous argument.** For `c` absolutely continuous and nowhere zero on
-`[[a, b]]`, and any continuous argument `θ` of `c` on `[[a, b]]`,
+/-- *The logarithmic integral is the change of the logarithm of the modulus plus $`i` times the
+variation of a continuous argument.* For {lean}`c` absolutely continuous and nowhere zero on
+$`[[a, b]]`, and any continuous argument {lean}`θ` of {lean}`c` on $`[[a, b]]`,
 
-`∫_a^b c' / c = (log ‖c b‖ - log ‖c a‖) + i (θ b - θ a)`. -/
+$`\int_a^b c' / c = (\log \|c(b)\| - \log \|c(a)\|) + i (\theta(b) - \theta(a))`. -/
 theorem integral_deriv_div_eq_log_norm_add_I_mul_sub (hc : AbsolutelyContinuousOnInterval c a b)
     (hne : ∀ t ∈ uIcc a b, c t ≠ 0) (hθ : ContinuousOn θ (uIcc a b))
     (hlift : ∀ t ∈ uIcc a b, c t = ‖c t‖ * exp (I * θ t)) :
@@ -89,11 +95,12 @@ theorem integral_deriv_div_eq_log_norm_add_I_mul_sub (hc : AbsolutelyContinuousO
     sum_im_log_segRatio_eq_zero_of_le hsmono (fun j hj ↦ by simpa using hsne j hj.le) hs0.ge]
   simp
 
-/-- **The contour integral of a logarithmic derivative in terms of a continuous argument.** If `h`
-is analytic and zero-free along an absolutely continuous curve `γ` on `[[a, b]]`, and `θ` is a
-continuous argument of `h ∘ γ` there, then
+/-- *The contour integral of a logarithmic derivative in terms of a continuous argument.* If
+{lean}`h` is analytic and zero-free along an absolutely continuous curve {lean}`γ` on $`[[a, b]]`,
+and {lean}`θ` is a continuous argument of $`h \circ \gamma` there, then
 
-`∫_a^b γ' · (h' / h) ∘ γ = (log ‖h (γ b)‖ - log ‖h (γ a)‖) + i (θ b - θ a)`. -/
+$`\int_a^b \gamma' \cdot (h' / h) \circ \gamma = (\log \|h(\gamma(b))\| - \log \|h(\gamma(a))\|) + i (\theta(b) - \theta(a))`.
+-/
 theorem integral_deriv_smul_logDeriv_eq_log_norm_add_I_mul_sub {γ : ℝ → ℂ} {h : ℂ → ℂ}
     (hγ : AbsolutelyContinuousOnInterval γ a b) (hh : ∀ t ∈ uIcc a b, AnalyticAt ℂ h (γ t))
     (hne : ∀ t ∈ uIcc a b, h (γ t) ≠ 0) (hθ : ContinuousOn θ (uIcc a b))
@@ -113,9 +120,10 @@ theorem integral_deriv_smul_logDeriv_eq_log_norm_add_I_mul_sub {γ : ℝ → ℂ
   simpa only [Function.comp_apply, sub_zero, inv_mul_eq_div] using
     hhγ.integral_deriv_div_eq_log_norm_add_I_mul_sub hne hθ hlift
 
-/-- **The winding number is the variation of a continuous argument divided by `2π`.** For a
-closed absolutely continuous curve `γ` on `[[a, b]]` avoiding `w`, and any continuous argument `θ`
-of `γ - w` on `[[a, b]]`, the winding number of `γ` about `w` is `(θ b - θ a) / (2π)`. -/
+/-- *The winding number is the variation of a continuous argument divided by $`2\pi`.* For a closed
+absolutely continuous curve {lean}`γ` on $`[[a, b]]` avoiding {lean}`w`, and any continuous argument
+{lean}`θ` of $`\gamma - w` on $`[[a, b]]`, the winding number of {lean}`γ` about {lean}`w` is
+$`(\theta b - \theta a) / (2\pi)`. -/
 theorem windingNumber_eq_sub_div_two_pi {γ : ℝ → ℂ} {w : ℂ}
     (hγ : AbsolutelyContinuousOnInterval γ a b) (hclosed : γ a = γ b)
     (hne : ∀ t ∈ uIcc a b, γ t ≠ w) (hθ : ContinuousOn θ (uIcc a b))

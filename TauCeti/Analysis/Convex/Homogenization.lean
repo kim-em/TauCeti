@@ -11,12 +11,15 @@ public import TauCeti.Topology.Algebra.ContinuousAffineMap
 public import Mathlib.Topology.Algebra.Module.Basic
 public import Mathlib.Topology.Algebra.Order.Module
 public import TauCeti.Analysis.Convex.Recession.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Carrier-defined homogenization
 
-The homogenization of `P` is the topological closure of the pointed cone hull
-of its height-one embedding. Its definition depends only on the carrier `P`.
+The homogenization of $`P` is the topological closure of the pointed cone hull
+of its height-one embedding. Its definition depends only on the carrier $`P`.
 In a Hausdorff space the empty carrier gives the zero cone. Positive-height
 slices recover a closed convex base after rescaling. Closure is essential for
 the height-zero directions of an unbounded base. Conversely, a closed cone in
@@ -24,20 +27,27 @@ nonnegative heights meeting height one is the homogenization of that slice.
 Pulling back its lineality to height zero recovers the lineality of the
 recession cone.
 
-`ContinuousAffineMap.homogenize` sends an affine map `g : V →ᴬ[R] W` to the linear map
-`(x, t) ↦ g.contLinear x + t • g 0`. For real-valued maps, `TauCeti.homogeneousInequalityCone g`
-consists of points of nonnegative height satisfying the homogenized inequalities.
-`Set.homogenization_setOf_forall_eq` identifies this cone with the homogenization of a
-nonempty solution set of continuous affine inequalities, allowing infinite families.
-Nonemptiness is essential: different presentations of the empty set can give different
-homogeneous inequality cones, whereas its homogenization is the closure of the zero cone
-(and is the zero cone in a Hausdorff space).
+{name}`ContinuousAffineMap.homogenize` sends a continuous $`R`-affine map $`g : V \to W` to the
+linear map $`(x, t) \mapsto L(x) + t \cdot g(0)`, where $`L` is
+{name}`ContinuousAffineMap.contLinear` of $`g`.
+For real-valued maps, {forward}`TauCeti.homogeneousInequalityCone` of $`g` consists of points of
+nonnegative height satisfying the homogenized inequalities.
+{forward}`Set.homogenization_setOf_forall_eq` identifies this cone with the homogenization of a
+nonempty solution set of continuous affine inequalities, allowing infinite families. Nonemptiness is
+essential: different presentations of the empty set can give different homogeneous inequality cones,
+whereas its homogenization is the closure of the zero cone (and is the zero cone in a Hausdorff
+space).
 
-Adapted from `Mei/Geometry/Convex/Homogenization.lean` at Mei commit
-`7f1e4c7714fb020473694755ad8748c8f15d0e7f`. The affine-inequality API is adapted from
-`Mei/Geometry/Convex/Homogenization/Inequalities.lean` in
-[yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca`, licensed under Apache 2.0.
+Adapted from
+[Mei/Geometry/Convex/Homogenization.lean](https://github.com/yuma-mizuno-lean/Mei/blob/7f1e4c7714fb020473694755ad8748c8f15d0e7f/Mei/Geometry/Convex/Homogenization.lean)
+at Mei commit [7f1e4c7714fb020473694755ad8748c8f15d0e7f][Mei-7f1e4c7]. The affine-inequality API is
+adapted from
+[Mei/Geometry/Convex/Homogenization/Inequalities.lean](https://github.com/yuma-mizuno-lean/Mei/blob/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca/Mei/Geometry/Convex/Homogenization/Inequalities.lean)
+in [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
+[3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca][Mei-3d2e9c8], licensed under Apache 2.0.
+
+[Mei-7f1e4c7]: https://github.com/yuma-mizuno-lean/Mei/tree/7f1e4c7714fb020473694755ad8748c8f15d0e7f
+[Mei-3d2e9c8]: https://github.com/yuma-mizuno-lean/Mei/tree/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca
 -/
 
 public section
@@ -292,9 +302,9 @@ variable {V ι : Type*} [AddCommGroup V] [Module ℝ V] [TopologicalSpace V]
 
 namespace TauCeti
 
-/-- The cone of `(x, t)` with `t ≥ 0` satisfying the homogenized inequalities of the family `g`.
-For a nonempty solution set of `g`, this is its homogenization
-(`Set.homogenization_setOf_forall_eq`). -/
+/-- The cone of $`(x, t)` with $`t \ge 0` satisfying the homogenized inequalities of the family
+{lean}`g`. For a nonempty solution set of {lean}`g`, this is its homogenization
+({forward}`Set.homogenization_setOf_forall_eq`). -/
 def homogeneousInequalityCone (g : ι → (V →ᴬ[ℝ] ℝ)) : PointedCone ℝ (V × ℝ) :=
   PointedCone.dual (topDualPairing ℝ (V × ℝ))
     (insert (ContinuousLinearMap.snd ℝ V ℝ) (Set.range fun i => -(g i).homogenize))
@@ -322,7 +332,7 @@ namespace Set
 
 variable [ContinuousSMul ℝ V]
 
-/-- **Homogenization by inequalities.** The homogenization of a nonempty solution set of
+/-- *Homogenization by inequalities.* The homogenization of a nonempty solution set of
 continuous affine inequalities is the homogeneous inequality cone of the family.
 The index family may be infinite. -/
 theorem homogenization_setOf_forall_eq (g : ι → (V →ᴬ[ℝ] ℝ))

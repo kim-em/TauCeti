@@ -6,39 +6,49 @@ Authors: Chris Birkbeck
 module
 
 public import TauCeti.Analysis.Contour.Dixon.Def
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cauchy's integral formula and the pointwise homology Cauchy theorem
 
-Once Dixon's glued function vanishes at a point — `dixonFunction f U γ a b w = 0`, the output of the
-Liouville step `dixonFunction_eq_zero` — two classical consequences follow by pure algebra, needing
-no curve regularity beyond continuity of `γ` and interval-integrability of the two integrands:
+Once Dixon's glued function vanishes at a point —
+{forward_lean (ns := TauCeti.Contour)}`dixonFunction f U γ a b w = 0`, the output of the Liouville
+step
+{name (scope := "TauCeti.Analysis.Contour.Dixon.Liouville")}`TauCeti.Contour.dixonFunction_eq_zero`
+— two classical consequences follow by pure algebra, needing no curve regularity beyond continuity
+of $`\gamma` and interval-integrability of the two integrands:
 
-* **Cauchy's integral formula**
-  (`dixonH2_eq_windingNumber_mul_f_of_dixonFunction_eq_zero`): on `U` the vanishing collapses the
-  `h₁`/`h₂` identity to `dixonH2 f γ a b w = 2πi · n(γ, w) · f w`, so the Cauchy-type integral
-  recovers `2πi` times the generalized winding number weighted by `f w`.
-* **The pointwise homology Cauchy theorem**
-  (`intervalIntegral_deriv_smul_eq_zero_of_dixonFunction_eq_zero`): applied to the twist
-  `g z = (z - w₀) · f z`, which has `g w₀ = 0`, the right side vanishes; and as
-  `g (γ t) / (γ t - w₀) = f (γ t)` off the curve, the Cauchy-type integral of `g` is the contour
-  integral of `f`, giving `∫ t in a..b, deriv γ t • f (γ t) = 0`.
+* *Cauchy's integral formula*
+  ({forward (full := TauCeti.Contour.dixonH2_eq_windingNumber_mul_f_of_dixonFunction_eq_zero)}`dixonH2_eq_windingNumber_mul_f_of_dixonFunction_eq_zero`):
+  on $`U` the vanishing collapses the $`h_1`/$`h_2` identity to
+  $`\operatorname{dixonH2}(f, \gamma, a, b, w) = 2\pi i \cdot n(\gamma, w) \cdot f(w)`, so the
+  Cauchy-type integral recovers $`2\pi i` times the generalized winding number weighted by $`f(w)`.
+* *The pointwise homology Cauchy theorem*
+  ({forward (full := TauCeti.Contour.intervalIntegral_deriv_smul_eq_zero_of_dixonFunction_eq_zero)}`intervalIntegral_deriv_smul_eq_zero_of_dixonFunction_eq_zero`):
+  applied to the twist $`g z = (z - w_0) \cdot f z`, which has $`g w_0 = 0`, the right side
+  vanishes; and as $`g(\gamma(t)) / (\gamma(t) - w_0) = f(\gamma(t))` off the curve, the Cauchy-type
+  integral of $`g` is the contour integral of $`f`, giving
+  $`\int_a^b \operatorname{deriv}(\gamma)(t) \cdot f(\gamma(t)) \, dt = 0`.
 
-Both take the pointwise vanishing `dixonFunction … = 0` as a hypothesis. Discharging it through
-`dixonFunction_eq_zero` for a null-homologous closed curve yields the homology Cauchy theorem
-`homologyCauchyTheorem`.
+Both take the pointwise vanishing {name}`TauCeti.Contour.dixonFunction` $`\ldots = 0` as a
+hypothesis. Discharging it through
+{name (scope := "TauCeti.Analysis.Contour.Dixon.Liouville")}`TauCeti.Contour.dixonFunction_eq_zero`
+for a null-homologous closed curve yields the homology Cauchy theorem
+{name (scope := "TauCeti.Analysis.Contour.HomologyCauchy")}`TauCeti.Contour.homologyCauchyTheorem`.
 
 ## Main results
 
-* `TauCeti.Contour.dixonH2_eq_windingNumber_mul_f_of_dixonFunction_eq_zero`
-* `TauCeti.Contour.intervalIntegral_deriv_smul_eq_zero_of_dixonFunction_eq_zero`
+* {forward}`TauCeti.Contour.dixonH2_eq_windingNumber_mul_f_of_dixonFunction_eq_zero`
+* {forward}`TauCeti.Contour.intervalIntegral_deriv_smul_eq_zero_of_dixonFunction_eq_zero`
 
 ## Provenance
 
-Adapted from `cauchyIntegralFormula_nullHomologous_at` and
-`contourIntegral_eq_zero_of_nullHomologous_at` in `DixonTheorem.lean` of the AINTLIB
-`LeanModularForms` development, restated for a raw `γ : ℝ → ℂ` on an oriented interval. See J. D.
-Dixon, *A brief proof of Cauchy's integral theorem*, Proc. Amer. Math. Soc. 29 (1971).
+Adapted from the source's null-homologous Cauchy integral formula and the source's null-homologous
+contour-integral vanishing lemma in the file DixonTheorem.lean of the AINTLIB LeanModularForms
+development, restated for a raw $`\gamma : \mathbb{R} \to \mathbb{C}` on an oriented interval. See
+J. D. Dixon, _A brief proof of Cauchy's integral theorem_, Proc. Amer. Math. Soc. 29 (1971).
 -/
 
 public section
@@ -49,12 +59,15 @@ open scoped Real Interval
 
 namespace TauCeti.Contour
 
-/-- **Cauchy's integral formula from pointwise Dixon-vanishing.** If Dixon's glued function vanishes
-at `w ∈ U` (`dixonFunction f U γ a b w = 0`), then for `γ` continuous on `uIcc a b` and avoiding `w`
-with the Cauchy-type and index integrands interval-integrable, the Cauchy-type integral evaluates to
-`dixonH2 f γ a b w = 2πi · n(γ, w) · f w`: on `U` the vanishing collapses the `h₁`/`h₂` identity,
-whose winding term is exactly this value. Discharging the vanishing hypothesis via
-`dixonFunction_eq_zero` gives Cauchy's integral formula for a null-homologous curve. -/
+/-- *Cauchy's integral formula from pointwise Dixon-vanishing.* If Dixon's glued function vanishes
+at $`w \in U` ({lean}`dixonFunction f U γ a b w = 0`), then for {lean}`γ` continuous on
+{lean}`uIcc a b` and avoiding {lean}`w` with the Cauchy-type and index integrands
+interval-integrable, the Cauchy-type integral evaluates to
+$`\operatorname{dixonH2}(f, \gamma, a, b, w) = 2\pi i \cdot n(\gamma, w) \cdot f(w)`: on {lean}`U`
+the vanishing collapses the $`h_1`/$`h_2` identity, whose winding term is exactly this value.
+Discharging the vanishing hypothesis via
+{name (scope := "TauCeti.Analysis.Contour.Dixon.Liouville")}`TauCeti.Contour.dixonFunction_eq_zero`
+gives Cauchy's integral formula for a null-homologous curve. -/
 theorem dixonH2_eq_windingNumber_mul_f_of_dixonFunction_eq_zero {f : ℂ → ℂ} {U : Set ℂ} {γ : ℝ → ℂ}
     {a b : ℝ} {w : ℂ} (h_cont : ContinuousOn γ (uIcc a b)) (hw : w ∈ U)
     (hoff : ∀ t ∈ uIcc a b, γ t ≠ w) (h_zero_at : dixonFunction f U γ a b w = 0)
@@ -66,13 +79,16 @@ theorem dixonH2_eq_windingNumber_mul_f_of_dixonFunction_eq_zero {f : ℂ → ℂ
   rw [h_zero_at] at h_identity
   exact sub_eq_zero.mp h_identity.symm
 
-/-- **The pointwise homology Cauchy theorem** `∮_γ f = 0`. Applying the Cauchy integral formula to
-the twist `g z = (z - w₀) · f z`, which satisfies `g w₀ = 0`, forces `dixonH2 g γ a b w₀ = 0`; and
-since `g (γ t) / (γ t - w₀) = f (γ t)` for `γ` off `w₀`, that Cauchy-type integral is the contour
-integral of `f`. Hence `∫ t in a..b, deriv γ t • f (γ t) = 0`, given the pointwise vanishing
-`dixonFunction (fun z ↦ (z - w₀) * f z) U γ a b w₀ = 0`, interval-integrability of the contour
-integrand `deriv γ • f ∘ γ`, and of the index integrand. Discharging the vanishing via
-`dixonFunction_eq_zero` yields `homologyCauchyTheorem`. -/
+/-- *The pointwise homology Cauchy theorem* $`\oint_\gamma f = 0`. Applying the Cauchy integral
+formula to the twist $`g z = (z - w_0) \cdot f z`, which satisfies $`g w_0 = 0`, forces
+{forward_lean}`dixonH2 g γ a b w₀ = 0`; and since $`g(\gamma(t)) / (\gamma(t) - w_0) = f(\gamma(t))`
+for {lean}`γ` off {lean}`w₀`, that Cauchy-type integral is the contour integral of {lean}`f`. Hence
+{lean}`∫ t in a..b, deriv γ t • f (γ t) = 0`, given the pointwise vanishing
+{lean}`dixonFunction (fun z ↦ (z - w₀) * f z) U γ a b w₀ = 0`, interval-integrability of the contour
+integrand {lean}`deriv γ • f ∘ γ`, and of the index integrand. Discharging the vanishing via
+{name (scope := "TauCeti.Analysis.Contour.Dixon.Liouville")}`TauCeti.Contour.dixonFunction_eq_zero`
+yields
+{name (scope := "TauCeti.Analysis.Contour.HomologyCauchy")}`TauCeti.Contour.homologyCauchyTheorem`. -/
 theorem intervalIntegral_deriv_smul_eq_zero_of_dixonFunction_eq_zero {f : ℂ → ℂ} {U : Set ℂ}
     {γ : ℝ → ℂ} {a b : ℝ} (h_cont : ContinuousOn γ (uIcc a b)) (w₀ : ℂ) (hw₀_in_U : w₀ ∈ U)
     (hw₀_off : ∀ t ∈ uIcc a b, γ t ≠ w₀)

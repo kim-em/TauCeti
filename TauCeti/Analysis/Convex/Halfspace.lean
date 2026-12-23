@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Analysis.Convex.Topology
 public import Mathlib.Topology.Algebra.ContinuousAffineMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Affine half-space cuts of convex sets
@@ -14,17 +17,21 @@ public import Mathlib.Topology.Algebra.ContinuousAffineMap
 A nonempty cut of a closed convex set by continuous strict affine inequalities
 has closure equal to the corresponding weak cut. The inequalities may form an
 infinite family. This computes closures of locally closed polyhedra. The coordinate half-space
-`Σ_i s_i < c` of `β^ι` is convex (`convex_setOf_sum_lt`).
+$`\Sigma_i s_i < c` of $`\beta^{\iota}` is convex ({forward}`convex_setOf_sum_lt`).
 
 A weak affine half-space cut that contains a strictly feasible point of a convex set retains the
-affine span of the set (`AffineMap.affineSpan_inter_le_eq`), without any topological or continuity
-assumption.
+affine span of the set ({forward}`AffineMap.affineSpan_inter_le_eq`), without any topological or
+continuity assumption.
 
-Adapted from `Mei/Analysis/Convex/Halfspace.lean` in
-[yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commits
-`a79c57178cc83666fc244ca6e6eeaa722e9b8bc7` and
-`89e818a8131530bb5a695081c1a5b01653ff6fea` (Apache 2.0, original copyright 2026 Mei contributors,
-original author Codex).
+Adapted from
+[Mei/Analysis/Convex/Halfspace.lean](https://github.com/yuma-mizuno-lean/Mei/blob/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7/Mei/Analysis/Convex/Halfspace.lean)
+in [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commits
+[a79c57178cc83666fc244ca6e6eeaa722e9b8bc7][Mei-a79c571] and
+[89e818a8131530bb5a695081c1a5b01653ff6fea][Mei-89e818a] (Apache 2.0, original copyright 2026 Mei
+contributors, original author Codex).
+
+[Mei-a79c571]: https://github.com/yuma-mizuno-lean/Mei/tree/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7
+[Mei-89e818a]: https://github.com/yuma-mizuno-lean/Mei/tree/89e818a8131530bb5a695081c1a5b01653ff6fea
 -/
 
 public section
@@ -32,8 +39,8 @@ public section
 open Set AffineSubspace
 
 /-- A nonempty cut of a closed convex set by strict continuous affine inequalities has
-as closure the cut by the weakened inequalities. Nonemptiness is essential: in `ℝ`, the
-cut of `{x | x ≤ 0}` by `-x < 0` is empty, while the weak cut is `{0}`. -/
+as closure the cut by the weakened inequalities. Nonemptiness is essential: in $`\mathbb{R}`, the
+cut of {lean}`{x | x ≤ 0}` by $`-x < 0` is empty, while the weak cut is {lean}`({0} : Set ℝ)`. -/
 theorem Convex.closure_inter_setOf_forall_neg {V ι : Type*} [AddCommGroup V] [Module ℝ V]
     [TopologicalSpace V] [IsTopologicalAddGroup V] [ContinuousSMul ℝ V] {P : Set V}
     (hP : Convex ℝ P) (hPc : IsClosed P) (g : ι → V →ᴬ[ℝ] ℝ)
@@ -56,7 +63,7 @@ theorem Convex.closure_inter_setOf_forall_neg {V ι : Type*} [AddCommGroup V] [M
         (mul_neg_of_pos_of_neg hb (hpg k))
     exact closure_mono hs (segment_subset_closure_openSegment (left_mem_segment ℝ x p))
 
-/-- The coordinate half-space `Σ_i s_i < c` of `β^ι` is convex. -/
+/-- The coordinate half-space $`\Sigma_i s_i < c` of $`\beta^{\iota}` is convex. -/
 theorem convex_setOf_sum_lt {𝕜 β ι : Type*} [Semiring 𝕜] [PartialOrder 𝕜] [AddCommMonoid β]
     [PartialOrder β] [IsOrderedCancelAddMonoid β] [Module 𝕜 β] [PosSMulStrictMono 𝕜 β]
     [Fintype ι] (c : β) : Convex 𝕜 {s : ι → β | ∑ i, s i < c} :=

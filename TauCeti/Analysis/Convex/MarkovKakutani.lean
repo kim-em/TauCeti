@@ -16,35 +16,40 @@ import Mathlib.Dynamics.FixedPoints.Topology
 import TauCeti.Analysis.Convex.AffineOn
 import TauCeti.Dynamics.BirkhoffSum.Average
 import TauCeti.Topology.MapClusterPt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Markov–Kakutani fixed-point theorem
 
-Let `K` be a convex subset of a vector space `E`. A self-map `T : K → K` is *affine* when
-`T (a • x + b • y) = a • T x + b • T y` in `E` for all `x y ∈ K` and `a b ≥ 0` with `a + b = 1`;
-it is not assumed to be the restriction of an affine map of `E`. This file proves the
-**Markov–Kakutani theorem** (`IsCompact.exists_forall_isFixedPt_of_commute`): a family of pairwise
-commuting continuous affine self-maps of a nonempty compact convex subset `K` of a Hausdorff real
-topological vector space has a common fixed point. The family may be infinite or empty, the maps
-need not be invertible, and no local convexity is assumed.
+Let $`K` be a convex subset of a vector space $`E`. A self-map $`T : K \to K` is _affine_ when
+$`T (a \cdot x + b \cdot y) = a \cdot T x + b \cdot T y` in $`E` for all $`x y \in K` and
+$`a b \ge 0` with $`a + b = 1`; it is not assumed to be the restriction of an affine map of $`E`.
+This file proves the *Markov–Kakutani theorem*
+({forward}`IsCompact.exists_forall_isFixedPt_of_commute`): a family of pairwise commuting continuous
+affine self-maps of a nonempty compact convex subset $`K` of a Hausdorff real topological vector
+space has a common fixed point. The family may be infinite or empty, the maps need not be
+invertible, and no local convexity is assumed.
 
-* `TauCeti.exists_mem_isFixedPt_of_mapsTo`: a continuous affine self-map of `K` has a fixed point
-  in every nonempty compact subset `S` of `K` that it maps into itself and whose image in `E` is
-  convex.
-* `IsCompact.exists_forall_isFixedPt_of_commute`: the Markov–Kakutani theorem.
+* {forward}`TauCeti.exists_mem_isFixedPt_of_mapsTo`: a continuous affine self-map of $`K` has a
+  fixed point in every nonempty compact subset $`S` of $`K` that it maps into itself and whose image
+  in $`E` is convex.
+* {forward}`IsCompact.exists_forall_isFixedPt_of_commute`: the Markov–Kakutani theorem.
 
 The proofs rest on facts about affine self-maps that need no topology: such a map sends Birkhoff
-averages of an orbit to Birkhoff averages (`TauCeti.apply_birkhoffAverage_of_affine`, in
-`TauCeti.Dynamics.BirkhoffSum.Average`), and the common fixed points of a family of them form a
-convex set (`TauCeti.convex_image_biInter_fixedPoints`, in `TauCeti.Analysis.Convex.AffineOn`).
+averages of an orbit to Birkhoff averages ({name}`TauCeti.apply_birkhoffAverage_of_affine`, in
+{module}`TauCeti.Dynamics.BirkhoffSum.Average`), and the common fixed points of a family of them
+form a convex set ({name}`TauCeti.convex_image_biInter_fixedPoints`, in
+{module}`TauCeti.Analysis.Convex.AffineOn`).
 
 ## References
 
-* A. Markov, *Quelques théorèmes sur les ensembles abéliens*, Doklady Akad. Nauk SSSR (N.S.) 10
+* A. Markov, _Quelques théorèmes sur les ensembles abéliens_, Doklady Akad. Nauk SSSR (N.S.) 10
   (1936), 311–314.
-* S. Kakutani, *Two fixed-point theorems concerning bicompact convex sets*, Proc. Imp. Acad.
+* S. Kakutani, _Two fixed-point theorems concerning bicompact convex sets_, Proc. Imp. Acad.
   Tokyo 14 (1938), 242–245.
-* W. Rudin, *Functional Analysis*, 2nd ed., McGraw-Hill, 1991, Theorem 5.23.
+* W. Rudin, _Functional Analysis_, 2nd ed., McGraw-Hill, 1991, Theorem 5.23.
 -/
 
 public section
@@ -56,9 +61,9 @@ variable {E : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E] [IsTop
 
 namespace TauCeti
 
-/-- An affine self-map `T` of a convex set `K` in a Hausdorff real topological vector space has a
-fixed point in every nonempty compact `S ⊆ K` that `T` maps into itself, on which `T` is
-continuous, and whose image in `E` is convex. -/
+/-- An affine self-map {lean}`T` of a convex set {lean}`K` in a Hausdorff real topological vector
+space has a fixed point in every nonempty compact $`S \subseteq K` that {lean}`T` maps into itself,
+on which {lean}`T` is continuous, and whose image in {lean}`E` is convex. -/
 theorem exists_mem_isFixedPt_of_mapsTo {hKc : Convex ℝ K} {T : K → K}
     (haff : ∀ (x y : K) (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a + b = 1),
       (T ⟨a • (x : E) + b • (y : E), hKc x.property y.property ha hb hab⟩ : E) =
@@ -91,8 +96,8 @@ theorem exists_mem_isFixedPt_of_mapsTo {hKc : Convex ℝ K} {T : K → K}
 
 end TauCeti
 
-/-- **The Markov–Kakutani theorem.** A family of pairwise commuting continuous affine self-maps
-of a nonempty compact convex subset `K` of a Hausdorff real topological vector space has a common
+/-- *The Markov–Kakutani theorem.* A family of pairwise commuting continuous affine self-maps of a
+nonempty compact convex subset {lean}`K` of a Hausdorff real topological vector space has a common
 fixed point. -/
 theorem IsCompact.exists_forall_isFixedPt_of_commute (hK : IsCompact K) (hKc : Convex ℝ K)
     (hne : K.Nonempty) {ι : Type*} (T : ι → K → K) (hT : ∀ i, Continuous (T i))

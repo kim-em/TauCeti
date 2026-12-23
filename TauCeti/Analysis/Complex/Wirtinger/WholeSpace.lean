@@ -12,55 +12,68 @@ import TauCeti.Analysis.Complex.PowerSeries.Polydisc
 import TauCeti.Analysis.Complex.UniformLimit
 import TauCeti.Analysis.Complex.Wirtinger.Holomorphic
 import TauCeti.Analysis.Complex.Wirtinger.Polydisc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `bar∂`-Poincaré lemma on `ℂⁿ` and holomorphic gauges
+# The $`\bar\partial`-Poincaré lemma on $`\mathbb{C}^n` and holomorphic gauges
 
-On the coordinate space `ι → ℂ` of a finite index type, write
-`∂u/∂(conj z_j) = conjWirtingerDeriv u z (Pi.single j 1)`. A smooth `(0,1)`-form
-`∑ j, f_j d(conj z_j)` with coefficients in a complex Banach space is `bar∂`-closed when
-`∂f_j/∂(conj z_i) = ∂f_i/∂(conj z_j)` for all `i, j`. This file proves that every such form on
-all of `ℂⁿ` is `bar∂`-exact: some smooth `u` has `∂u/∂(conj z_j) = f_j` for every `j`
-(`TauCeti.exists_contDiff_conjWirtingerDeriv_apply_single_eq`), extending the polydisc version
-(`TauCeti.exists_contDiffOn_conjWirtingerDeriv_apply_single_eq_of_polydisc`) to `ℂⁿ`.
+On the coordinate space $`\iota \to \mathbb{C}` of a finite index type, write
+$`\partial u/\partial(\operatorname{conj}(z_j))` $`=`
+{forward_lean (ns := TauCeti)}`conjWirtingerDeriv u z (Pi.single j 1)`. A smooth $`(0,1)`-form
+$`\sum_j f_j \, d(\operatorname{conj}(z_j))` with coefficients in a complex Banach space is
+$`\bar\partial`-closed when
+$`\partial f_j/\partial(\operatorname{conj}(z_i)) = \partial f_i/\partial(\operatorname{conj}(z_j))`
+for all $`i, j`. This file proves that every such form on all of $`\mathbb{C}^n` is
+$`\bar\partial`-exact: some smooth $`u` has $`\partial u/\partial(\operatorname{conj}(z_j)) = f_j`
+for every $`j` ({forward}`TauCeti.exists_contDiff_conjWirtingerDeriv_apply_single_eq`), extending
+the polydisc version
+({name}`TauCeti.exists_contDiffOn_conjWirtingerDeriv_apply_single_eq_of_polydisc`) to
+$`\mathbb{C}^n`.
 
-The proof exhausts `ℂⁿ` by the balls of the sup norm, which are polydiscs. The polydisc lemma
-gives local solutions `h k` on the balls `ball 0 (k + 2)`. Consecutive ones differ by a
-holomorphic function
-(`TauCeti.differentiableAt_iff_forall_conjWirtingerDeriv_apply_single_eq_zero`), which a partial
-sum of its multivariate Cauchy expansion approximates within `2⁻ᵏ` on `closedBall 0 (k + 1)`
-(`DifferentiableOn.exists_differentiable_norm_sub_lt_of_pi`). Subtracting these polynomials makes
-the local solutions converge, and on each `ball 0 (m + 1)` the limit is `h m` plus a uniform limit
-of holomorphic functions (`TauCeti.exists_differentiableOn_eqOn_add_tsum`).
+The proof exhausts $`\mathbb{C}^n` by the balls of the sup norm, which are polydiscs. The polydisc
+lemma gives local solutions $`h(k)` on the balls $`\operatorname{ball}(0, k + 2)`. Consecutive ones
+differ by a holomorphic function
+({name}`TauCeti.differentiableAt_iff_forall_conjWirtingerDeriv_apply_single_eq_zero`), which a
+partial sum of its multivariate Cauchy expansion approximates within $`2^{-k}` on
+$`\operatorname{closedBall}(0, k + 1)`
+({name}`DifferentiableOn.exists_differentiable_norm_sub_lt_of_pi`). Subtracting these polynomials
+makes the local solutions converge, and on each $`\operatorname{ball}(0, m + 1)` the limit is
+$`h(m)` plus a uniform limit of holomorphic functions
+({name}`TauCeti.exists_differentiableOn_eqOn_add_tsum`).
 
-The lemma holds on every finite-dimensional complex space `V`, by transport along a basis: a smooth
-`bar∂`-closed `(0,1)`-form `c`, a family of complex-antilinear maps `c z : V → F` with
-`∂_v (c · w) = ∂_w (c · v)`, is `bar∂ u` for a smooth `u`
-(`TauCeti.exists_contDiff_conjWirtingerDeriv_eq`).
+The lemma holds on every finite-dimensional complex space $`V`, by transport along a basis: a smooth
+$`\bar\partial`-closed $`(0,1)`-form $`c`, a family of complex-antilinear maps $`c z : V \to F` with
+$`\partial_v (c \cdot w) = \partial_w (c \cdot v)`, is $`\bar\partial u` for a smooth $`u`
+({forward}`TauCeti.exists_contDiff_conjWirtingerDeriv_eq`).
 
-**Holomorphic gauges.** A unitary connection `d + a` on the trivial line over `V` whose curvature
-has no `(0,2)` part has a `bar∂`-closed `(0,1)` part `c`. If a section `α` satisfies
-`bar∂_a α = 0`, that is `bar∂ α + c α = 0`, choose `g` with `bar∂ g = c`; then `exp g • α` is
-holomorphic (`TauCeti.exists_contDiff_differentiable_exp_smul`). So `α` is a holomorphic function
-times the nowhere vanishing factor `exp (-g)`, and its zeros are those of a holomorphic function,
-with their multiplicities. In Taubes's analysis of Seiberg–Witten solutions near a
-pseudoholomorphic curve, the rescaled limits are such pairs on `ℂ_base × ℂ_normal`, and this
-complex gauge is how their zero divisors become holomorphic.
+*Holomorphic gauges.* A unitary connection $`d + a` on the trivial line over $`V` whose curvature
+has no $`(0,2)` part has a $`\bar\partial`-closed $`(0,1)` part $`c`. If a section $`\alpha`
+satisfies $`\bar\partial_a \alpha = 0`, that is $`\bar\partial \alpha + c \alpha = 0`, choose $`g`
+with $`\bar\partial g = c`; then $`\exp g \cdot \alpha` is holomorphic
+({forward}`TauCeti.exists_contDiff_differentiable_exp_smul`). So $`\alpha` is a holomorphic function
+times the nowhere vanishing factor $`\exp (-g)`, and its zeros are those of a holomorphic function,
+with their multiplicities. In Taubes's analysis of Seiberg–Witten solutions near a pseudoholomorphic
+curve, the rescaled limits are such pairs on
+$`\mathbb{C}_{\mathrm{base}} \times \mathbb{C}_{\mathrm{normal}}`, and this complex gauge is how
+their zero divisors become holomorphic.
 
 ## Main results
 
-* `TauCeti.exists_contDiff_conjWirtingerDeriv_apply_single_eq`: the `bar∂`-Poincaré lemma for
-  `(0,1)`-forms on `ℂⁿ`.
-* `TauCeti.exists_contDiff_conjWirtingerDeriv_eq`: the `bar∂`-Poincaré lemma on a
+* {forward}`TauCeti.exists_contDiff_conjWirtingerDeriv_apply_single_eq`: the
+  $`\bar\partial`-Poincaré lemma for $`(0,1)`-forms on $`\mathbb{C}^n`.
+* {forward}`TauCeti.exists_contDiff_conjWirtingerDeriv_eq`: the $`\bar\partial`-Poincaré lemma on a
   finite-dimensional complex space.
-* `TauCeti.exists_contDiff_differentiable_exp_smul`: a section annihilated by `bar∂ + c` for a
-  `bar∂`-closed `(0,1)`-form `c` is holomorphic in a smooth complex gauge.
+* {forward}`TauCeti.exists_contDiff_differentiable_exp_smul`: a section annihilated by
+  $`\bar\partial + c` for a $`\bar\partial`-closed $`(0,1)`-form $`c` is holomorphic in a smooth
+  complex gauge.
 
 ## References
 
-* L. Hörmander, *An Introduction to Complex Analysis in Several Variables*, 3rd ed.,
-  North-Holland, 1990, Theorem 2.3.3 and §2.3 (the `bar∂` equation in polydiscs and in `ℂⁿ`).
-* C. H. Taubes, *SW ⇒ Gr: From the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* L. Hörmander, _An Introduction to Complex Analysis in Several Variables_, 3rd ed., North-Holland,
+  1990, Theorem 2.3.3 and §2.3 (the $`\bar\partial` equation in polydiscs and in $`\mathbb{C}^n`).
+* C. H. Taubes, _SW ⇒ Gr: From the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
 -/
 
@@ -74,9 +87,10 @@ namespace TauCeti
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [CompleteSpace F]
 
-/-- **The `bar∂`-Poincaré lemma on `ℂⁿ`.** A smooth `bar∂`-closed `(0,1)`-form
-`∑ j, f_j d(conj z_j)` on all of `ι → ℂ`, with coefficients in a complex Banach space, is
-`bar∂`-exact: some smooth `u` satisfies `∂u/∂(conj z_j) = f_j` for every `j`. -/
+/-- *The $`\bar\partial`-Poincaré lemma on $`\mathbb{C}^n`.* A smooth $`\bar\partial`-closed
+$`(0,1)`-form $`\sum_j f_j \, d(\operatorname{conj}(z_j))` on all of $`\iota \to \mathbb{C}`, with
+coefficients in a complex Banach space, is $`\bar\partial`-exact: some smooth $`u` satisfies
+$`\partial u/\partial(\operatorname{conj}(z_j)) = f_j` for every $`j`. -/
 theorem exists_contDiff_conjWirtingerDeriv_apply_single_eq {f : ι → (ι → ℂ) → F}
     (hf : ∀ j, ContDiff ℝ ∞ (f j))
     (hclosed : ∀ z i j,
@@ -136,11 +150,12 @@ theorem exists_contDiff_conjWirtingerDeriv_apply_single_eq {f : ι → (ι → �
   exact ⟨u, contDiffOn_univ.1 hglue.1, fun z ↦ hglue.2 z trivial⟩
 
 
-/-- **The `bar∂`-Poincaré lemma on a finite-dimensional complex space.** Let `c` be a smooth
-`(0,1)`-form on `V`, a family of complex-antilinear maps `c z : V → F` whose coefficients
-`z ↦ c z v` are smooth, with coefficients in a complex Banach space. If `c` is `bar∂`-closed,
-`∂_v (c · w) = ∂_w (c · v)` for the conjugate Wirtinger derivatives `∂_v = \bar∂(·)(v)`, then it is
-`bar∂`-exact: some smooth `u` satisfies `\bar∂u = c`. -/
+/-- *The $`\bar\partial`-Poincaré lemma on a finite-dimensional complex space.* Let {lean}`c` be a
+smooth $`(0,1)`-form on {lean}`V`, a family of complex-antilinear maps $`c z : V \to F` whose
+coefficients $`z \mapsto c z v` are smooth, with coefficients in a complex Banach space. If
+{lean}`c` is $`\bar\partial`-closed, $`\partial_v (c \cdot w) = \partial_w (c \cdot v)` for the
+conjugate Wirtinger derivatives $`\partial_v = \bar\partial(\cdot)(v)`, then it is
+$`\bar\partial`-exact: some smooth $`u` satisfies $`\bar\partial u = c`. -/
 theorem exists_contDiff_conjWirtingerDeriv_eq {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
     [FiniteDimensional ℂ V] {c : V → V →L⋆[ℂ] F} (hc : ∀ v, ContDiff ℝ ∞ fun z ↦ c z v)
     (hclosed : ∀ z v w,
@@ -166,10 +181,11 @@ theorem exists_contDiff_conjWirtingerDeriv_eq {V : Type*} [NormedAddCommGroup V]
     ContinuousLinearMap.comp_apply, ContinuousLinearEquiv.coe_coe, hej, hdu, e.apply_symm_apply]
 
 omit [CompleteSpace F] in
-/-- **Holomorphic gauge.** Let `c` be a smooth `bar∂`-closed `(0,1)`-form on a finite-dimensional
-complex space `V`, for instance the `(0,1)` part of a connection whose curvature has no `(0,2)`
-part, and let `α` be a real-differentiable section with `bar∂ α + c α = 0`. Then some smooth `g`
-with `bar∂ g = c` makes `exp g • α` holomorphic. -/
+/-- *Holomorphic gauge.* Let {lean}`c` be a smooth $`\bar\partial`-closed $`(0,1)`-form on a
+finite-dimensional complex space {lean}`V`, for instance the $`(0,1)` part of a connection whose
+curvature has no $`(0,2)` part, and let {lean}`α` be a real-differentiable section with
+$`\bar\partial \alpha + c \alpha = 0`. Then some smooth $`g` with $`\bar\partial g = c` makes
+$`\exp g \cdot \alpha` holomorphic. -/
 theorem exists_contDiff_differentiable_exp_smul {V : Type*} [NormedAddCommGroup V]
     [NormedSpace ℂ V] [FiniteDimensional ℂ V] {c : V → V →L⋆[ℂ] ℂ}
     (hc : ∀ v, ContDiff ℝ ∞ fun z ↦ c z v)

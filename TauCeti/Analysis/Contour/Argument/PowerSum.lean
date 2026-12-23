@@ -16,37 +16,44 @@ import Mathlib.Analysis.Calculus.FDeriv.Analytic
 import TauCeti.Analysis.Complex.CauchyIntegralPolydisc
 import TauCeti.Analysis.Contour.Residue.LogDeriv
 import TauCeti.Analysis.Contour.Residue.Theorem
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Power sums of the zeros inside a circle
 
-Let `g` be analytic on the closed disc `closedBall c R`, and let
-`AnalyticOnNhd.zeroMultiset g (ball c R)` be its zeros in the open disc, counted with
-multiplicity. When `g` has no zero on the circle `sphere c R`, the residue theorem applied to
-`φ · g' / g` gives the **weighted argument principle**
+Let $`g` be analytic on the closed disc $`\operatorname{closedBall}(c, R)`, and let
+{name}`AnalyticOnNhd.zeroMultiset` applied to $`g` and $`\operatorname{ball}(c, R)` be its zeros in
+the open disc, counted with multiplicity. When $`g` has no zero on the circle
+$`\operatorname{sphere}(c, R)`, the residue theorem applied to $`\varphi \cdot g' / g` gives the
+*weighted argument principle*
 
-`∑_{a ∈ zeros} φ(a) = (2πi)⁻¹ ∮_{C(c,R)} φ(ζ) g'(ζ) / g(ζ) dζ`
+$`\sum_{a \in \text{zeros}} \varphi(a) = (2\pi i)^{-1} \oint_{C(c,R)} \varphi(\zeta) g'(\zeta) / g(\zeta) \, d\zeta`
 
-for every `φ` analytic on the closed disc. For `φ = 1` this is the argument principle; for
-`φ(ζ) = ζᵏ` it expresses the power sums of the zeros as contour integrals. Since the right side
-depends analytically on parameters in `g`, so do these sums, and through Newton's identities
-the elementary symmetric functions of the zeros: this is how the Weierstrass preparation theorem
-and the base-independence of confined divisors are proved.
+for every $`\varphi` analytic on the closed disc. For $`\varphi = 1` this is the argument principle;
+for $`\varphi(\zeta) = \zeta^k` it expresses the power sums of the zeros as contour integrals. Since
+the right side depends analytically on parameters in $`g`, so do these sums, and through Newton's
+identities the elementary symmetric functions of the zeros: this is how the Weierstrass preparation
+theorem and the base-independence of confined divisors are proved.
 
 ## Main results
 
-* `TauCeti.Contour.sum_map_zeroMultiset_eq_circleIntegral`: the weighted argument principle.
-* `TauCeti.Contour.sum_map_zeroMultiset_eq_circleIntegral_fderiv`: for a slice
-  `w ↦ f (x, w)` of a function on `E × ℂ`, the sum of `φ` over its zeros is the contour integral
-  of `φ ∂_w f / f`; `TauCeti.Contour.sum_map_pow_zeroMultiset_eq_circleIntegral_fderiv` is the
-  case of the power sums.
-* `TauCeti.Contour.differentiableAt_sum_map_zeroMultiset` and
-  `TauCeti.Contour.differentiableAt_sum_map_pow_zeroMultiset`: these sums depend holomorphically
-  on the parameter `x`, near every `x` satisfying the hypotheses of the slice formula;
-  `TauCeti.Contour.differentiableOn_sum_map_zeroMultiset` and
-  `TauCeti.Contour.differentiableOn_sum_map_pow_zeroMultiset` are their forms on a parameter set.
-* `TauCeti.Contour.card_zeroMultiset_eq_of_isPreconnected`: the number of zeros is constant on a
-  preconnected parameter set.
+* {forward}`TauCeti.Contour.sum_map_zeroMultiset_eq_circleIntegral`: the weighted argument
+  principle.
+* {forward}`TauCeti.Contour.sum_map_zeroMultiset_eq_circleIntegral_fderiv`: for a slice
+  $`w \mapsto f (x, w)` of a function on $`E \times \mathbb{C}`, the sum of $`\varphi` over its
+  zeros is the contour integral of $`\varphi \, \partial_w f / f`;
+  {forward}`TauCeti.Contour.sum_map_pow_zeroMultiset_eq_circleIntegral_fderiv` is the case of the
+  power sums.
+* {forward}`TauCeti.Contour.differentiableAt_sum_map_zeroMultiset` and
+  {forward}`TauCeti.Contour.differentiableAt_sum_map_pow_zeroMultiset`: these sums depend
+  holomorphically on the parameter $`x`, near every $`x` satisfying the hypotheses of the slice
+  formula; {forward}`TauCeti.Contour.differentiableOn_sum_map_zeroMultiset` and
+  {forward}`TauCeti.Contour.differentiableOn_sum_map_pow_zeroMultiset` are their forms on a
+  parameter set.
+* {forward}`TauCeti.Contour.card_zeroMultiset_eq_of_isPreconnected`: the number of zeros is constant
+  on a preconnected parameter set.
 -/
 
 public section
@@ -55,9 +62,10 @@ open Complex Metric Real Set Topology
 
 namespace TauCeti.Contour
 
-/-- **The weighted argument principle.** If `g` is analytic on `closedBall c R` and has no zero on
-`sphere c R`, with `R ≥ 0`, then for every `φ` analytic on the closed disc, the sum of `φ` over
-the zeros of `g` in the open disc, counted with multiplicity, is `(2πi)⁻¹ ∮ φ g' / g`. -/
+/-- *The weighted argument principle.* If {lean}`g` is analytic on {lean}`closedBall c R` and has no
+zero on {lean}`sphere c R`, with $`R \ge 0`, then for every {lean}`φ` analytic on the closed disc,
+the sum of {lean}`φ` over the zeros of {lean}`g` in the open disc, counted with multiplicity, is
+$`(2\pi i)^{-1} \oint \varphi \, g' / g`. -/
 theorem sum_map_zeroMultiset_eq_circleIntegral {g φ : ℂ → ℂ} {c : ℂ} {R : ℝ} (hR : 0 ≤ R)
     (hg : AnalyticOnNhd ℂ g (closedBall c R)) (hsphere : ∀ ζ ∈ sphere c R, g ζ ≠ 0)
     (hφ : AnalyticOnNhd ℂ φ (closedBall c R)) :
@@ -107,11 +115,12 @@ section Family
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
-/-- **The weighted argument principle for a slice.** For `R ≥ 0`, let
-`f : E × ℂ → ℂ` be analytic at every point of `{x} × closedBall c R`, with no zero on
-`{x} × sphere c R`. Then for every `φ` analytic on
-the closed disc, the sum of `φ` over the zeros of `w ↦ f (x, w)` in `ball c R`, counted with
-multiplicity, is `(2πi)⁻¹ ∮ φ ∂_w f / f`. -/
+/-- *The weighted argument principle for a slice.* For $`R \ge 0`, let
+$`f : E \times \mathbb{C} \to \mathbb{C}` be analytic at every point of
+{lean}`({x} : Set E) ×ˢ closedBall c R`, with no zero on {lean}`({x} : Set E) ×ˢ sphere c R`. Then
+for every {lean}`φ` analytic on the closed disc, the sum of {lean}`φ` over the zeros of
+$`w \mapsto f (x, w)` in {lean}`ball c R`, counted with multiplicity, is
+$`(2\pi i)^{-1} \oint \varphi \, \partial_w f / f`. -/
 theorem sum_map_zeroMultiset_eq_circleIntegral_fderiv {f : E × ℂ → ℂ} {φ : ℂ → ℂ} {x : E}
     {c : ℂ} {R : ℝ} (hR : 0 ≤ R) (hf : ∀ ζ ∈ closedBall c R, AnalyticAt ℂ f (x, ζ))
     (hsphere : ∀ ζ ∈ sphere c R, f (x, ζ) ≠ 0) (hφ : AnalyticOnNhd ℂ φ (closedBall c R)) :
@@ -125,10 +134,11 @@ theorem sum_map_zeroMultiset_eq_circleIntegral_fderiv {f : E × ℂ → ℂ} {φ
       ((hasDerivAt_const ζ x).prodMk (hasDerivAt_id' ζ))).deriv
   rw [logDeriv_apply, hderiv]
 
-/-- **Power sums of the zeros of a slice.** For `R ≥ 0`, let `f : E × ℂ → ℂ` be analytic
-at every point of
-`{x} × closedBall c R` with no zero on `{x} × sphere c R`. Then the `k`-th power sum of the zeros
-of `w ↦ f (x, w)` in `ball c R`, counted with multiplicity, is `(2πi)⁻¹ ∮ ζᵏ ∂_w f / f`. -/
+/-- *Power sums of the zeros of a slice.* For $`R \ge 0`, let
+$`f : E \times \mathbb{C} \to \mathbb{C}` be analytic at every point of
+{lean}`({x} : Set E) ×ˢ closedBall c R` with no zero on {lean}`({x} : Set E) ×ˢ sphere c R`. Then
+the {lean}`k`-th power sum of the zeros of $`w \mapsto f (x, w)` in {lean}`ball c R`, counted with
+multiplicity, is $`(2\pi i)^{-1} \oint \zeta^k \, \partial_w f / f`. -/
 theorem sum_map_pow_zeroMultiset_eq_circleIntegral_fderiv {f : E × ℂ → ℂ} {x : E} {c : ℂ} {R : ℝ}
     (hR : 0 ≤ R) (hf : ∀ ζ ∈ closedBall c R, AnalyticAt ℂ f (x, ζ))
     (hsphere : ∀ ζ ∈ sphere c R, f (x, ζ) ≠ 0) (k : ℕ) :
@@ -136,11 +146,12 @@ theorem sum_map_pow_zeroMultiset_eq_circleIntegral_fderiv {f : E × ℂ → ℂ}
       (2 * π * I)⁻¹ * ∮ ζ in C(c, R), ζ ^ k * (fderiv ℂ f (x, ζ) (0, 1) / f (x, ζ)) :=
   sum_map_zeroMultiset_eq_circleIntegral_fderiv hR hf hsphere (analyticOnNhd_id.pow k)
 
-/-- **Sums over zeros in a holomorphic family.** For every real radius, let
-`f : E × ℂ → ℂ` be analytic at every point of
-`{x} × closedBall c R` with no zero on `{x} × sphere c R`, and let `φ` be analytic on the closed
-disc. Then the sum of `φ` over the zeros of `w ↦ f (y, w)` in `ball c R`, counted with
-multiplicity, is a holomorphic function of `y` at `x`. -/
+/-- *Sums over zeros in a holomorphic family.* For every real radius, let
+$`f : E \times \mathbb{C} \to \mathbb{C}` be analytic at every point of
+{lean}`({x} : Set E) ×ˢ closedBall c R` with no zero on {lean}`({x} : Set E) ×ˢ sphere c R`, and let
+{lean}`φ` be analytic on the closed disc. Then the sum of {lean}`φ` over the zeros of
+$`w \mapsto f (y, w)` in {lean}`ball c R`, counted with multiplicity, is a holomorphic function of
+$`y` at {lean}`x`. -/
 theorem differentiableAt_sum_map_zeroMultiset {f : E × ℂ → ℂ} {φ : ℂ → ℂ} {x : E} {c : ℂ}
     {R : ℝ} (hf : ∀ ζ ∈ closedBall c R, AnalyticAt ℂ f (x, ζ))
     (hsphere : ∀ ζ ∈ sphere c R, f (x, ζ) ≠ 0) (hφ : AnalyticOnNhd ℂ φ (closedBall c R)) :
@@ -174,9 +185,9 @@ theorem differentiableAt_sum_map_zeroMultiset {f : E × ℂ → ℂ} {φ : ℂ �
     simpa only [hzero, Multiset.map_zero, Multiset.sum_zero] using
       (differentiableAt_const (c := (0 : ℂ)) : DifferentiableAt ℂ (fun _ : E ↦ (0 : ℂ)) x)
 
-/-- **Power sums of zeros in a holomorphic family.** Under the hypotheses of
-`TauCeti.Contour.differentiableAt_sum_map_zeroMultiset`, every power sum of the zeros of
-`w ↦ f (y, w)` in `ball c R` is a holomorphic function of `y` at `x`. -/
+/-- *Power sums of zeros in a holomorphic family.* Under the hypotheses of
+{name}`TauCeti.Contour.differentiableAt_sum_map_zeroMultiset`, every power sum of the zeros of
+$`w \mapsto f (y, w)` in {lean}`ball c R` is a holomorphic function of $`y` at {lean}`x`. -/
 theorem differentiableAt_sum_map_pow_zeroMultiset {f : E × ℂ → ℂ} {x : E} {c : ℂ} {R : ℝ}
     (hf : ∀ ζ ∈ closedBall c R, AnalyticAt ℂ f (x, ζ))
     (hsphere : ∀ ζ ∈ sphere c R, f (x, ζ) ≠ 0) (k : ℕ) :
@@ -184,11 +195,11 @@ theorem differentiableAt_sum_map_pow_zeroMultiset {f : E × ℂ → ℂ} {x : E}
       (fun y ↦ ((AnalyticOnNhd.zeroMultiset (fun w ↦ f (y, w)) (ball c R)).map (· ^ k)).sum) x :=
   differentiableAt_sum_map_zeroMultiset hf hsphere (analyticOnNhd_id.pow k)
 
-/-- **Sums over zeros in a holomorphic family, on a parameter set.** For every real radius,
-let `f : E × ℂ → ℂ` be
-analytic at every point of `U ×ˢ closedBall c R` with no zero on `U ×ˢ sphere c R`, and let `φ` be
-analytic on the closed disc. Then the sum of `φ` over the zeros of `w ↦ f (x, w)` in `ball c R`,
-counted with multiplicity, is a holomorphic function of `x` on `U`. -/
+/-- *Sums over zeros in a holomorphic family, on a parameter set.* For every real radius, let
+$`f : E \times \mathbb{C} \to \mathbb{C}` be analytic at every point of {lean}`U ×ˢ closedBall c R`
+with no zero on {lean}`U ×ˢ sphere c R`, and let {lean}`φ` be analytic on the closed disc. Then the
+sum of {lean}`φ` over the zeros of $`w \mapsto f (x, w)` in {lean}`ball c R`, counted with
+multiplicity, is a holomorphic function of {lean}`x` on {lean}`U`. -/
 theorem differentiableOn_sum_map_zeroMultiset {f : E × ℂ → ℂ} {φ : ℂ → ℂ} {U : Set E} {c : ℂ}
     {R : ℝ} (hf : ∀ x ∈ U, ∀ ζ ∈ closedBall c R, AnalyticAt ℂ f (x, ζ))
     (hsphere : ∀ x ∈ U, ∀ ζ ∈ sphere c R, f (x, ζ) ≠ 0)
@@ -198,9 +209,9 @@ theorem differentiableOn_sum_map_zeroMultiset {f : E × ℂ → ℂ} {φ : ℂ �
   fun x hx ↦
     (differentiableAt_sum_map_zeroMultiset (hf x hx) (hsphere x hx) hφ).differentiableWithinAt
 
-/-- **Power sums of zeros in a holomorphic family, on a parameter set.** Under the hypotheses of
-`TauCeti.Contour.differentiableOn_sum_map_zeroMultiset`, every power sum of the zeros of
-`w ↦ f (x, w)` in `ball c R` is a holomorphic function of `x` on `U`. -/
+/-- *Power sums of zeros in a holomorphic family, on a parameter set.* Under the hypotheses of
+{name}`TauCeti.Contour.differentiableOn_sum_map_zeroMultiset`, every power sum of the zeros of
+$`w \mapsto f (x, w)` in {lean}`ball c R` is a holomorphic function of {lean}`x` on {lean}`U`. -/
 theorem differentiableOn_sum_map_pow_zeroMultiset {f : E × ℂ → ℂ} {U : Set E} {c : ℂ} {R : ℝ}
     (hf : ∀ x ∈ U, ∀ ζ ∈ closedBall c R, AnalyticAt ℂ f (x, ζ))
     (hsphere : ∀ x ∈ U, ∀ ζ ∈ sphere c R, f (x, ζ) ≠ 0) (k : ℕ) :
@@ -208,9 +219,10 @@ theorem differentiableOn_sum_map_pow_zeroMultiset {f : E × ℂ → ℂ} {U : Se
       (fun x ↦ ((AnalyticOnNhd.zeroMultiset (fun w ↦ f (x, w)) (ball c R)).map (· ^ k)).sum) U :=
   differentiableOn_sum_map_zeroMultiset hf hsphere (analyticOnNhd_id.pow k)
 
-/-- **Constancy of the number of zeros in a holomorphic family.** Under the hypotheses of
-`TauCeti.Contour.differentiableOn_sum_map_zeroMultiset`, if `U` is moreover preconnected,
-then the number of zeros of `w ↦ f (x, w)` in `ball c R` does not depend on `x ∈ U`. -/
+/-- *Constancy of the number of zeros in a holomorphic family.* Under the hypotheses of
+{name}`TauCeti.Contour.differentiableOn_sum_map_zeroMultiset`, if {lean}`U` is moreover
+preconnected, then the number of zeros of $`w \mapsto f (x, w)` in {lean}`ball c R` does not depend
+on $`x \in U`. -/
 theorem card_zeroMultiset_eq_of_isPreconnected {f : E × ℂ → ℂ} {U : Set E}
     (hU : IsPreconnected U) {c : ℂ} {R : ℝ}
     (hf : ∀ x ∈ U, ∀ ζ ∈ closedBall c R, AnalyticAt ℂ f (x, ζ))

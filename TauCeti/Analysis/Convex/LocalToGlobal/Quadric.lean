@@ -11,46 +11,52 @@ import TauCeti.Analysis.Convex.PathConnected
 import Mathlib.Analysis.Normed.Module.Connected
 import Mathlib.Topology.Order.IntermediateValue
 import TauCeti.Analysis.Normed.MulAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convexity charts of an indefinite quadratic form
 
-Let `V` and `W` be real normed spaces and let `Q (a, b) = ‖b‖² - ‖a‖²` on `V × W`. This is the
-local model of a Morse–Bott function near a critical point: by the Morse–Bott lemma, a function
-`f` reads `f (i s) - ‖a‖² + ‖b‖²` in suitable coordinates `(x, a, b)` near a point of a
-nondegenerate critical submanifold, the coordinates `a` spanning the negative directions of the
-Hessian and `b` the positive ones.
+Let $`V` and $`W` be real normed spaces and let $`Q(a, b) = \|b\|^2 - \|a\|^2` on $`V \times W`.
+This is the local model of a Morse–Bott function near a critical point: by the Morse–Bott lemma, a
+function $`f` reads $`f(i(s)) - \|a\|^2 + \|b\|^2` in suitable coordinates $`(x, a, b)` near a point
+of a nondegenerate critical submanifold, the coordinates $`a` spanning the negative directions of
+the Hessian and $`b` the positive ones.
 
-This file shows that when neither `V` nor `W` has dimension one, `Q` is a *convex map* near the
-origin in the sense of the local-to-global principle (`TauCeti.IsConvexChart`): on the ball
-`R = {‖a‖² + ‖b‖² < r}`,
+This file shows that when neither $`V` nor $`W` has dimension one, $`Q` is a _convex map_ near the
+origin in the sense of the local-to-global principle ({name}`TauCeti.IsConvexChart`): on the ball
+$`R = \{\|a\|^2 + \|b\|^2 < r\}`,
 
-* every fibre `R ∩ {Q = v}` is preconnected
-  (`TauCeti.isPreconnected_setOf_norm_sq_sub_norm_sq_eq`). For `v > 0` it is the image of
-  `{a | v + 2 ‖a‖² < r} × S(W)` under `(a, u) ↦ (a, √(v + ‖a‖²) u)`, and the unit sphere `S(W)` is
-  preconnected because `W` does not have dimension one; for `v = 0` it is a cone, star-shaped about
-  the origin; and `v < 0` is the case `v > 0` with the factors exchanged;
-* `Q` is open onto its range at every point (`TauCeti.image_norm_sq_sub_norm_sq_mem_nhdsWithin`),
-  with no hypothesis on the dimensions. Near a point `(a, b)` with `a ≠ 0` shrinking `a` raises `Q`
-  and enlarging it lowers `Q`, and similarly for `b`, so by the intermediate value theorem `Q` takes
-  every nearby value on each side, except on a side where the range of `Q` stops: at the origin,
-  `Q ≤ 0` when `W = 0` and `Q ≥ 0` when `V = 0`.
+* every fibre $`R \cap \{Q = v\}` is preconnected
+  ({forward}`TauCeti.isPreconnected_setOf_norm_sq_sub_norm_sq_eq`). For $`v > 0` it is the image of
+  $`\{a \mid v + 2\|a\|^2 < r\} \times S(W)` under $`(a, u) \mapsto (a, \sqrt{v + \|a\|^2}\, u)`,
+  and the unit sphere $`S(W)` is preconnected because $`W` does not have dimension one; for $`v = 0`
+  it is a cone, star-shaped about the origin; and $`v < 0` is the case $`v > 0` with the factors
+  exchanged;
+* $`Q` is open onto its range at every point
+  ({forward}`TauCeti.image_norm_sq_sub_norm_sq_mem_nhdsWithin`), with no hypothesis on the
+  dimensions. Near a point $`(a, b)` with $`a \ne 0` shrinking $`a` raises $`Q` and enlarging it
+  lowers $`Q`, and similarly for $`b`, so by the intermediate value theorem $`Q` takes every nearby
+  value on each side, except on a side where the range of $`Q` stops: at the origin, $`Q \le 0` when
+  $`W = 0` and $`Q \ge 0` when $`V = 0`.
 
-Hence for every preconnected open set `B` of a third space `P`, the product `B × R` is a convexity
-chart of `(x, a, b) ↦ c + Q (a, b)` (`TauCeti.isConvexChart_prod_setOf_norm_sq_add_norm_sq_lt`),
-and a map reading as this model in a chart has convexity charts at the points of the zero section
-(`TauCeti.exists_isConvexChart_of_eqOn_norm_sq_sub_norm_sq`).
+Hence for every preconnected open set $`B` of a third space $`P`, the product $`B \times R` is a
+convexity chart of $`(x, a, b) \mapsto c + Q (a, b)`
+({forward}`TauCeti.isConvexChart_prod_setOf_norm_sq_add_norm_sq_lt`), and a map reading as this
+model in a chart has convexity charts at the points of the zero section
+({forward}`TauCeti.exists_isConvexChart_of_eqOn_norm_sq_sub_norm_sq`).
 
-The hypothesis on the dimensions cannot be dropped: for `V = 0` and `W = ℝ` the fibre
-`{b² = v}` of a positive value is the two points `±√v`. This is why the levels of a Morse–Bott
-function are connected only in the absence of critical points of index or coindex one, as for the
-components of a moment map.
+The hypothesis on the dimensions cannot be dropped: for $`V = 0` and $`W = \mathbb{R}` the fibre
+$`\{b^2 = v\}` of a positive value is the two points $`\pm\sqrt{v}`. This is why the levels of a
+Morse–Bott function are connected only in the absence of critical points of index or coindex one, as
+for the components of a moment map.
 
 ## References
 
-* M. F. Atiyah, *Convexity and commuting Hamiltonians*, Bull. London Math. Soc. 14 (1982), 1–15,
+* M. F. Atiyah, _Convexity and commuting Hamiltonians_, Bull. London Math. Soc. 14 (1982), 1–15,
   § 2 (the levels of a Morse–Bott function without index or coindex one are connected).
-* V. Guillemin and S. Sternberg, *Convexity properties of the moment mapping*, Invent. Math. 67
+* V. Guillemin and S. Sternberg, _Convexity properties of the moment mapping_, Invent. Math. 67
   (1982), 491–513, § 3.
 -/
 
@@ -65,8 +71,8 @@ variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddComm
 
 /-! ### The fibres -/
 
-/-- The fibres of `‖b‖² - ‖a‖²` of positive value in the ball `‖a‖² + ‖b‖² < r` are preconnected
-when `W` does not have dimension one. -/
+/-- The fibres of $`\|b\|^2 - \|a\|^2` of positive value in the ball $`\|a\|^2 + \|b\|^2 < r` are
+preconnected when {lean}`W` does not have dimension one. -/
 private theorem isPreconnected_setOf_norm_sq_sub_norm_sq_eq_of_pos (hW : Module.rank ℝ W ≠ 1)
     (r : ℝ) {v : ℝ} (hv : 0 < v) :
     IsPreconnected {y : V × W | ‖y.1‖ ^ 2 + ‖y.2‖ ^ 2 < r ∧ ‖y.2‖ ^ 2 - ‖y.1‖ ^ 2 = v} := by
@@ -109,9 +115,9 @@ private theorem isPreconnected_setOf_norm_sq_sub_norm_sq_eq_of_pos (hW : Module.
     · exact isPreconnected_sphere h 0 1
   exact (hD.prod hS).image _ (by fun_prop)
 
-/-- **The fibres of an indefinite quadratic form are preconnected.** If neither `V` nor `W` has
-dimension one, then for all `r` and `v` the points `(a, b)` of the ball `‖a‖² + ‖b‖² < r` with
-`‖b‖² - ‖a‖² = v` form a preconnected set. -/
+/-- *The fibres of an indefinite quadratic form are preconnected.* If neither {lean}`V` nor
+{lean}`W` has dimension one, then for all {lean}`r` and {lean}`v` the points $`(a, b)` of the ball
+$`\|a\|^2 + \|b\|^2 < r` with $`\|b\|^2 - \|a\|^2 = v` form a preconnected set. -/
 theorem isPreconnected_setOf_norm_sq_sub_norm_sq_eq (hV : Module.rank ℝ V ≠ 1)
     (hW : Module.rank ℝ W ≠ 1) (r v : ℝ) :
     IsPreconnected {y : V × W | ‖y.1‖ ^ 2 + ‖y.2‖ ^ 2 < r ∧ ‖y.2‖ ^ 2 - ‖y.1‖ ^ 2 = v} := by
@@ -135,9 +141,9 @@ theorem isPreconnected_setOf_norm_sq_sub_norm_sq_eq (hV : Module.rank ℝ V ≠ 
 
 /-! ### Openness onto the range -/
 
-/-- Above its value at `y`, the function `‖b‖² - ‖a‖²` maps every neighbourhood of `y` onto a set
-containing an interval `[q y, b]` with `b > q y`, unless `y = 0` and `W = 0`, when its range lies
-below `q y = 0`. -/
+/-- Above its value at {lean}`y`, the function $`\|b\|^2 - \|a\|^2` maps every neighbourhood of
+{lean}`y` onto a set containing an interval $`[q(y), b]` with $`b > q(y)`, unless $`y = 0` and
+$`W = 0`, when its range lies below $`q(y) = 0`. -/
 private theorem exists_Icc_subset_image_norm_sq_sub_norm_sq_or (y : V × W) {N : Set (V × W)}
     (hN : N ∈ 𝓝 y) :
     (∃ b > ‖y.2‖ ^ 2 - ‖y.1‖ ^ 2,
@@ -190,8 +196,9 @@ private theorem exists_Icc_subset_image_norm_sq_sub_norm_sq_or (y : V × W) {N :
     have : (1 - t) ^ 2 < 1 := by nlinarith [ht.1, ht.2]
     nlinarith [mul_lt_mul_of_pos_right this (pow_pos ha 2)]
 
-/-- **An indefinite quadratic form is open onto its range.** The function `‖b‖² - ‖a‖²` on `V × W`
-maps every neighbourhood of a point `y` onto a neighbourhood of its value at `y` within its range.
+/-- *An indefinite quadratic form is open onto its range.* The function $`\|b\|^2 - \|a\|^2` on
+$`V \times W` maps every neighbourhood of a point {lean}`y` onto a neighbourhood of its value at
+{lean}`y` within its range.
 -/
 theorem image_norm_sq_sub_norm_sq_mem_nhdsWithin (y : V × W) {N : Set (V × W)} (hN : N ∈ 𝓝 y) :
     (fun z : V × W ↦ ‖z.2‖ ^ 2 - ‖z.1‖ ^ 2) '' N ∈
@@ -235,9 +242,10 @@ theorem image_norm_sq_sub_norm_sq_mem_nhdsWithin (y : V × W) {N : Set (V × W)}
 
 /-! ### Convexity charts -/
 
-/-- **Convexity charts of an indefinite quadratic form.** If neither `V` nor `W` has dimension one,
-then for every preconnected open set `B` of a topological space `P` and all `c` and `r`, the product
-of `B` with the ball `‖a‖² + ‖b‖² < r` is a convexity chart of `(x, a, b) ↦ c + ‖b‖² - ‖a‖²`. -/
+/-- *Convexity charts of an indefinite quadratic form.* If neither {lean}`V` nor {lean}`W` has
+dimension one, then for every preconnected open set {lean}`B` of a topological space {lean}`P` and
+all {lean}`c` and {lean}`r`, the product of {lean}`B` with the ball $`\|a\|^2 + \|b\|^2 < r` is a
+convexity chart of $`(x, a, b) \mapsto c + \|b\|^2 - \|a\|^2`. -/
 theorem isConvexChart_prod_setOf_norm_sq_add_norm_sq_lt {P : Type*} [TopologicalSpace P]
     (hV : Module.rank ℝ V ≠ 1) (hW : Module.rank ℝ W ≠ 1) (c r : ℝ) {B : Set P} (hBo : IsOpen B)
     (hB : IsPreconnected B) :
@@ -276,10 +284,10 @@ theorem isConvexChart_prod_setOf_norm_sq_add_norm_sq_lt {P : Type*} [Topological
     · rintro ⟨hx, hy, hv⟩
       exact ⟨⟨hx, hy⟩, by linarith⟩
 
-/-- **Convexity charts of a map reading as an indefinite quadratic form.** If neither `V` nor `W`
-has dimension one, and in a chart `e : X → P × (V × W)` a real function `f` reads
-`(x, a, b) ↦ c + ‖b‖² - ‖a‖²`, then every point of the source of `e` sent to the zero section
-`P × {0}` lies in a convexity chart of `f`. -/
+/-- *Convexity charts of a map reading as an indefinite quadratic form.* If neither {lean}`V` nor
+{lean}`W` has dimension one, and in a chart $`e : X \to P \times (V \times W)` a real function
+{lean}`f` reads $`(x, a, b) \mapsto c + \|b\|^2 - \|a\|^2`, then every point of the source of
+{lean}`e` sent to the zero section $`P \times \{0\}` lies in a convexity chart of {lean}`f`. -/
 theorem exists_isConvexChart_of_eqOn_norm_sq_sub_norm_sq {X P : Type*} [TopologicalSpace X]
     [NormedAddCommGroup P] [NormedSpace ℝ P] (hV : Module.rank ℝ V ≠ 1)
     (hW : Module.rank ℝ W ≠ 1) {f : X → ℝ} {c : ℝ} {e : OpenPartialHomeomorph X (P × (V × W))}

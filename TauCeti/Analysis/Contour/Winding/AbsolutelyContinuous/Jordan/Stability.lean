@@ -10,6 +10,8 @@ import TauCeti.Analysis.Complex.PlaneSeparation.JordanCurve
 import TauCeti.Analysis.Contour.Winding.AbsolutelyContinuous.Proximity
 import TauCeti.MeasureTheory.Function.AbsolutelyContinuous.JordanCurve
 
+set_option doc.verso true
+
 /-!
 # Orientation of nearby Jordan curves
 
@@ -18,9 +20,9 @@ in which simple closed absolutely continuous parametrizations on the same interv
 same orientation. The tolerance depends on the original parametrization.
 
 A point of the original bounded complementary component, separated from the trace, keeps its
-nonzero index by `AbsolutelyContinuousOnInterval.windingNumber_eq_of_dist_lt_dist`.
+nonzero index by {name}`AbsolutelyContinuousOnInterval.windingNumber_eq_of_dist_lt_dist`.
 The Jordan index theorem
-`AbsolutelyContinuousOnInterval.windingNumber_eq_jordanSign_of_mem_filledHull_sdiff`
+{name}`AbsolutelyContinuousOnInterval.windingNumber_eq_jordanSign_of_mem_filledHull_sdiff`
 then identifies the orientation of the perturbed curve.
 -/
 

@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Analysis.Contour.Winding.Number.Homotopy
 import TauCeti.Analysis.Contour.HomologyCauchy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cauchy's theorem for null-homotopic contours
@@ -16,25 +19,27 @@ is null-homologous there. Consequently, the homology form of Cauchy's theorem ma
 integral of every holomorphic function vanish along such a path. This is the null-homotopic special
 case of the homology Cauchy theorem.
 
-The homotopy is represented by Mathlib's `Path.Homotopy`; no differentiability of it is required.
-The source path itself is assumed absolutely continuous, the regularity under which both the
-homotopy invariance of the winding number and `homologyCauchyTheorem` are proved.
+The homotopy is represented by Mathlib's {name}`Path.Homotopy`; no differentiability of it is
+required. The source path itself is assumed absolutely continuous, the regularity under which both
+the homotopy invariance of the winding number and
+{forward_lean (ns := TauCeti.Contour)}`homologyCauchyTheorem` are proved.
 
 ## Main results
 
-* `AbsolutelyContinuousOnInterval.windingNumber_eq_zero_of_pathHomotopy_refl` — an absolutely
-  continuous loop continuously homotopic to its constant path through a point-avoiding homotopy has
-  winding number zero about that point.
-* `AbsolutelyContinuousOnInterval.isNullHomologous_of_pathHomotopy_refl` — an absolutely continuous
-  loop continuously contracted inside `Ω` is null-homologous in `Ω`.
-* `cauchyTheorem_of_pathHomotopy_refl` — Cauchy's theorem for such a contractible contour.
+* {forward}`AbsolutelyContinuousOnInterval.windingNumber_eq_zero_of_pathHomotopy_refl` — an
+  absolutely continuous loop continuously homotopic to its constant path through a point-avoiding
+  homotopy has winding number zero about that point.
+* {forward}`AbsolutelyContinuousOnInterval.isNullHomologous_of_pathHomotopy_refl` — an absolutely
+  continuous loop continuously contracted inside $`\Omega` is null-homologous in $`\Omega`.
+* {forward (full := TauCeti.Contour.cauchyTheorem_of_pathHomotopy_refl)}`cauchyTheorem_of_pathHomotopy_refl`
+  — Cauchy's theorem for such a contractible contour.
 
 ## Provenance
 
 No formalization is vendored. The proof combines Tau Ceti's homotopy invariance of the winding
 number with its homology Cauchy theorem. The implication “null-homotopic implies
-null-homologous” and the resulting Cauchy theorem are standard; see S. Lang, *Complex Analysis*,
-Chapter VI, and L. Ahlfors, *Complex Analysis*, Chapter 4.
+null-homologous” and the resulting Cauchy theorem are standard; see S. Lang, _Complex Analysis_,
+Chapter VI, and L. Ahlfors, _Complex Analysis_, Chapter 4.
 -/
 
 public section
@@ -47,7 +52,7 @@ open Set
 namespace TauCeti.Contour
 
 /-- An absolutely continuous loop continuously homotopic to its constant path through points
-avoiding `w` has winding number zero about `w`. -/
+avoiding {lean}`w` has winding number zero about {lean}`w`. -/
 theorem _root_.AbsolutelyContinuousOnInterval.windingNumber_eq_zero_of_pathHomotopy_refl
     {x w : ℂ} {p : Path x x} (hp : AbsolutelyContinuousOnInterval p.extend 0 1)
     (φ : p.Homotopy (Path.refl x)) (havoid : ∀ st : I × I, φ st ≠ w) :
@@ -59,9 +64,9 @@ theorem _root_.AbsolutelyContinuousOnInterval.windingNumber_eq_zero_of_pathHomot
   rw [windingNumber_eq_of_pathHomotopy φ hp hrefl havoid, Path.refl_extend]
   exact windingNumber_const x 0 1 w
 
-/-- **Null-homotopic implies null-homologous.** If an absolutely continuous loop admits a continuous
-path homotopy to its constant path whose image lies in `Ω`, then its generalized winding number
-vanishes at every point outside `Ω`. Thus the loop is null-homologous in `Ω`.
+/-- *Null-homotopic implies null-homologous.* If an absolutely continuous loop admits a continuous
+path homotopy to its constant path whose image lies in {lean}`Ω`, then its generalized winding
+number vanishes at every point outside {lean}`Ω`. Thus the loop is null-homologous in {lean}`Ω`.
 
 This is one direction only: a null-homologous loop need not be null-homotopic. -/
 theorem _root_.AbsolutelyContinuousOnInterval.isNullHomologous_of_pathHomotopy_refl {x : ℂ}
@@ -71,9 +76,9 @@ theorem _root_.AbsolutelyContinuousOnInterval.isNullHomologous_of_pathHomotopy_r
   isNullHomologous_iff.2 fun _ hz ↦
     hp.windingNumber_eq_zero_of_pathHomotopy_refl φ fun st hst ↦ hz (hst ▸ hφΩ st)
 
-/-- **Cauchy's theorem for a null-homotopic contour.** Let `p` be an absolutely continuous loop
-admitting a continuous path homotopy to its constant path inside an open set `Ω`. If `f` is
-holomorphic on `Ω`, then the contour integral of `f` along `p` vanishes. -/
+/-- *Cauchy's theorem for a null-homotopic contour.* Let {lean}`p` be an absolutely continuous loop
+admitting a continuous path homotopy to its constant path inside an open set {lean}`Ω`. If {lean}`f`
+is holomorphic on {lean}`Ω`, then the contour integral of {lean}`f` along {lean}`p` vanishes. -/
 theorem cauchyTheorem_of_pathHomotopy_refl {f : ℂ → ℂ} {Ω : Set ℂ} (hΩ : IsOpen Ω)
     {x : ℂ} (p : Path x x) (hp : AbsolutelyContinuousOnInterval p.extend 0 1)
     (φ : p.Homotopy (Path.refl x)) (hφΩ : ∀ st : I × I, φ st ∈ Ω)

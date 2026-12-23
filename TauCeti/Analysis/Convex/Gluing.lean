@@ -9,42 +9,45 @@ public import Mathlib.Analysis.Normed.Module.Convex
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
 import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 import Mathlib.Topology.MetricSpace.Thickening
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Properties of open sets that glue across convex overlaps
 
-Let `L` be a property of subsets of a finite-dimensional real normed space `X`, inherited by
-subsets, which holds on a neighbourhood of each point of a nonempty compact convex set `K`. Suppose
-that `L` glues across convex overlaps: whenever it holds on two convex open sets `U` and `V`, it
-holds on a neighbourhood of `A ∪ B` for all closed `A ⊆ U` and `B ⊆ V`. Then `L` holds on a
-neighbourhood of `K` (`IsCompact.exists_isOpen_superset_of_convex_glue`).
+Let $`L` be a property of subsets of a finite-dimensional real normed space $`X`, inherited by
+subsets, which holds on a neighbourhood of each point of a nonempty compact convex set $`K`. Suppose
+that $`L` glues across convex overlaps: whenever it holds on two convex open sets $`U` and $`V`, it
+holds on a neighbourhood of $`A \cup B` for all closed $`A \subseteq U` and $`B \subseteq V`. Then
+$`L` holds on a neighbourhood of $`K` ({forward}`IsCompact.exists_isOpen_superset_of_convex_glue`).
 
-The typical `L` asks for a local object over the set, such as an isomorphism of two spaces fibred
-over `X` defined over it, which is unique up to automorphisms classified on convex sets. Two such
+The typical $`L` asks for a local object over the set, such as an isomorphism of two spaces fibred
+over $`X` defined over it, which is unique up to automorphisms classified on convex sets. Two such
 objects over convex sets then differ over their convex overlap by an automorphism of the
 classified kind, which can be cut off to correct one of them, whereas over a nonconvex overlap the
 comparison can carry an obstruction. The theorem is the gluing step of Delzant's classification of
-symplectic toric manifolds, where `X` is the dual of the Lie algebra of the torus and `K` is the
+symplectic toric manifolds, where $`X` is the dual of the Lie algebra of the torus and $`K` is the
 moment polytope.
 
-The proof sweeps `K` one coordinate at a time. In linear coordinates `x₁, …, xₙ` on `X`, by
-downward induction on `m` every point `c` has an `r > 0` such that `L` holds near the part of `K`
-in the slab `|xᵢ - cᵢ| ≤ r` for `i < m`; for `m = n` this slab is a small cube. To pass from `m + 1`
-to `m`, cover the compact range of `x_m` on `K` by finitely many intervals over which the slabs of
-`m + 1` coordinates are known, and add these pieces one after another in increasing order of
-`x_m`. The part `{x_m ≤ s}` already treated and the next piece `{s ≤ x_m ≤ s + δ}` are compact
-convex sets, so they have convex neighbourhoods inside the sets where `L` holds, across which
-`L` glues. For `m = 0` the slab is all of `X`.
+The proof sweeps $`K` one coordinate at a time. In linear coordinates $`x_1, \ldots, x_n` on $`X`,
+by downward induction on $`m` every point $`c` has an $`r > 0` such that $`L` holds near the part of
+$`K` in the slab $`|x_i - c_i| \le r` for $`i < m`; for $`m = n` this slab is a small cube. To pass
+from $`m + 1` to $`m`, cover the compact range of $`x_m` on $`K` by finitely many intervals over
+which the slabs of $`m + 1` coordinates are known, and add these pieces one after another in
+increasing order of $`x_m`. The part $`\{x_m \le s\}` already treated and the next piece
+$`\{s \le x_m \le s + \delta\}` are compact convex sets, so they have convex neighbourhoods inside
+the sets where $`L` holds, across which $`L` glues. For $`m = 0` the slab is all of $`X`.
 
 ## Main results
 
-* `IsCompact.exists_isOpen_superset_of_convex_glue`: a property of open sets that holds locally,
-  passes to subsets and glues across convex overlaps holds on a neighbourhood of every nonempty
-  compact convex set.
+* {forward}`IsCompact.exists_isOpen_superset_of_convex_glue`: a property of open sets that holds
+  locally, passes to subsets and glues across convex overlaps holds on a neighbourhood of every
+  nonempty compact convex set.
 
 ## References
 
-* T. Delzant, *Hamiltoniens périodiques et images convexes de l'application moment*, Bull. Soc.
+* T. Delzant, _Hamiltoniens périodiques et images convexes de l'application moment_, Bull. Soc.
   Math. France 116 (1988), 315–339.
 -/
 
@@ -56,7 +59,7 @@ variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
 
 variable {n : ℕ}
 
-/-- The slab `|xᵢ - cᵢ| ≤ r` for the coordinates `i < m` read through `e`. -/
+/-- The slab $`|x_i - c_i| \le r` for the coordinates $`i < m` read through {lean}`e`. -/
 private def slab (e : X ≃L[ℝ] (Fin n → ℝ)) (m : ℕ) (c : X) (r : ℝ) : Set X :=
   {x | ∀ i : Fin n, (i : ℕ) < m → e x i ∈ Icc (e c i - r) (e c i + r)}
 
@@ -97,8 +100,8 @@ private theorem exists_slab_self (hK : IsCompact K) (hL : L ∅)
     constructor <;> linarith [hi.1, hi.2]
   simpa using hεW hx'
 
-/-- The sweep along a continuous linear functional `f`: if `L` holds near every nonempty piece
-`{s ≤ f ≤ s + δ}` of a compact convex set `C`, it holds near `C`. -/
+/-- The sweep along a continuous linear functional {lean}`f`: if {lean}`L` holds near every nonempty
+piece $`\{s \le f \le s + \delta\}` of a compact convex set {lean}`C`, it holds near {lean}`C`. -/
 private theorem exists_isOpen_superset_of_sweep {C : Set X} (hC : IsCompact C)
     (hCc : Convex ℝ C) (hL : L ∅) (hmono : ∀ ⦃U V⦄, V ⊆ U → L U → L V)
     (hglue : ∀ ⦃U V⦄, IsOpen U → IsOpen V → Convex ℝ U → Convex ℝ V → L U → L V →
@@ -156,7 +159,7 @@ private theorem exists_isOpen_superset_of_sweep {C : Set X} (hC : IsCompact C)
   simp only [mem_ofPred_eq]
   linarith
 
-/-- The inductive step of the sweep: slabs of `m + 1` coordinates give slabs of `m`
+/-- The inductive step of the sweep: slabs of $`m + 1` coordinates give slabs of {lean}`m`
 coordinates. -/
 private theorem exists_slab_of_succ (hK : IsCompact K) (hKc : Convex ℝ K) (hL : L ∅)
     (hmono : ∀ ⦃U V⦄, V ⊆ U → L U → L V)
@@ -205,11 +208,11 @@ private theorem exists_slab_of_succ (hK : IsCompact K) (hKc : Convex ℝ K) (hL 
       constructor <;> linarith
     exact Ioo_subset_Icc_self (hyt hxy)
 
-/-- **Gluing across convex overlaps.** Let `L` be a property of subsets of a finite-dimensional
-real normed space `X`, inherited by subsets, which holds on a neighbourhood of each point of a
-nonempty compact convex set `K`. Suppose that whenever `L` holds on two convex open sets `U` and
-`V`, it holds on a neighbourhood of `A ∪ B` for all closed `A ⊆ U` and `B ⊆ V`. Then `L` holds on
-a neighbourhood of `K`. -/
+/-- *Gluing across convex overlaps.* Let {lean}`L` be a property of subsets of a finite-dimensional
+real normed space {lean}`X`, inherited by subsets, which holds on a neighbourhood of each point of a
+nonempty compact convex set {lean}`K`. Suppose that whenever {lean}`L` holds on two convex open sets
+$`U` and $`V`, it holds on a neighbourhood of $`A \cup B` for all closed $`A \subseteq U` and
+$`B \subseteq V`. Then {lean}`L` holds on a neighbourhood of {lean}`K`. -/
 theorem IsCompact.exists_isOpen_superset_of_convex_glue [FiniteDimensional ℝ X] (hK : IsCompact K)
     (hKc : Convex ℝ K) (hK₀ : K.Nonempty) (hmono : ∀ ⦃U V⦄, V ⊆ U → L U → L V)
     (hloc : ∀ x ∈ K, ∃ U, IsOpen U ∧ x ∈ U ∧ L U)

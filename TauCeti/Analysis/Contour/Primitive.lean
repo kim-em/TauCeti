@@ -21,57 +21,63 @@ import TauCeti.Order.Interval.Set.Piecewise
 import TauCeti.Order.Interval.Set.UnorderedInterval
 import TauCeti.Analysis.Contour.Winding.AbsolutelyContinuous.UnboundedComponent
 import TauCeti.Analysis.Contour.Winding.AbsolutelyContinuous.StarConvex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Primitives from vanishing contour integrals, and logarithms on sets without holes
 
-A continuous function `f` on an open set `U ⊆ ℂ` whose contour integral
-`∫ t in a..b, deriv γ t • f (γ t)` vanishes along every closed piecewise-`C¹` curve `γ` in `U` has
-a primitive on `U` (`Complex.IsExactOn f U`): fix a base point in each path component of `U`, and
-integrate `f` from it along any piecewise-`C¹` curve in `U`. The vanishing of closed integrals
-makes the value independent of the curve, and near each point the primitive differs from the
-integral along a segment by a constant, whose derivative Mathlib computes
-(`HasFDerivAt.curveIntegral_segment_source'`).
+A continuous function $`f` on an open set $`U \subseteq \mathbb{C}` whose contour integral
+$`\int_a^b \operatorname{deriv}(\gamma)(t) \cdot f(\gamma(t))\,dt` vanishes along every closed
+piecewise-$`C^1` curve $`\gamma` in $`U` has a primitive on $`U`
+({name}`Complex.IsExactOn` for $`f` on $`U`): fix a base point in each path component of $`U`,
+and integrate $`f` from it along any piecewise-$`C^1` curve in $`U`. The vanishing of closed
+integrals makes the value independent of the curve, and near each point the primitive differs from
+the integral along a segment by a constant, whose derivative Mathlib computes
+({name}`HasFDerivAt.curveIntegral_segment_source'`).
 
-By the homology form of Cauchy's theorem, the hypothesis holds for every holomorphic `f` as soon as
-every closed curve in `U` is null-homologous in `U`, and that is the case when `U` has no holes:
-when every connected component of `ℂ \ U` is unbounded (`filledHull U ⊆ U`), the condition that
-the complement of `U` in the Riemann sphere is connected. On such a set every holomorphic function
-has a primitive, so every nowhere-zero holomorphic function `g` has a holomorphic logarithm — a
-primitive of `g' / g`, corrected by a locally constant function — and holomorphic `n`-th roots.
-These are the implications (d) ⇒ (c) ⇒ (f) ⇒ (g) ⇒ (h) ⇒ (i) of Rudin's characterisation of
-simply connected plane domains, the step (c) ⇒ (f) being the homology form of Cauchy's theorem: a
-set without holes has holomorphic square roots.
+By the homology form of Cauchy's theorem, the hypothesis holds for every holomorphic $`f` as soon as
+every closed curve in $`U` is null-homologous in $`U`, and that is the case when $`U` has no holes:
+when every connected component of $`\mathbb{C} \setminus U` is unbounded
+($`\operatorname{filledHull}(U) \subseteq U`), the condition that the complement of $`U` in the
+Riemann sphere is connected. On such a set every holomorphic function has a primitive, so every
+nowhere-zero holomorphic function $`g` has a holomorphic logarithm — a primitive of $`g' / g`,
+corrected by a locally constant function — and holomorphic $`n`-th roots. These are the implications
+(d) ⇒ (c) ⇒ (f) ⇒ (g) ⇒ (h) ⇒ (i) of Rudin's characterisation of simply connected plane domains, the
+step (c) ⇒ (f) being the homology form of Cauchy's theorem: a set without holes has holomorphic
+square roots.
 
 ## Main results
 
-* `TauCeti.Contour.intervalIntegral_deriv_smul_eq_of_forall_closed_integral_eq_zero` — if the
-  contour integrals of `f` along closed curves in `U` vanish, its contour integral along a curve in
-  `U` depends only on the endpoints.
-* `TauCeti.Contour.intervalIntegral_deriv_smul_segment_eq_curveIntegral` — the contour integral
-  along an affinely parametrized segment is Mathlib's curve integral along `Path.segment`.
-* `TauCeti.Contour.isExactOn_of_forall_closed_integral_eq_zero` — the converse of Cauchy's theorem:
-  such an `f` has a primitive on `U`.
-* `TauCeti.Contour.isExactOn_of_forall_isNullHomologous` — a holomorphic function has a primitive
-  on an open set in which every closed curve is null-homologous.
-* `TauCeti.Contour.isExactOn_of_filledHull_subset` — a holomorphic function has a primitive on an
-  open set without holes.
-* `TauCeti.Contour.isExactOn_of_starConvex` — a holomorphic function has a primitive on an open
-  star-shaped set.
-* `TauCeti.Contour.curveIntegral_segment_add_segment_eq_intervalIntegral_deriv_smul`: on an open
-  set star-shaped about `c`, the contour integral of a holomorphic function along a curve equals the
-  sum of its curve integrals along the two segments through `c`.
-* `TauCeti.Contour.exists_differentiableOn_eqOn_exp_comp_of_isExactOn` — a nowhere-zero
+* {forward}`TauCeti.Contour.intervalIntegral_deriv_smul_eq_of_forall_closed_integral_eq_zero` — if
+  the contour integrals of $`f` along closed curves in $`U` vanish, its contour integral along a
+  curve in $`U` depends only on the endpoints.
+* {forward}`TauCeti.Contour.intervalIntegral_deriv_smul_segment_eq_curveIntegral` — the contour
+  integral along an affinely parametrized segment is Mathlib's curve integral along
+  {name}`Path.segment`.
+* {forward}`TauCeti.Contour.isExactOn_of_forall_closed_integral_eq_zero` — the converse of Cauchy's
+  theorem: such an $`f` has a primitive on $`U`.
+* {forward}`TauCeti.Contour.isExactOn_of_forall_isNullHomologous` — a holomorphic function has a
+  primitive on an open set in which every closed curve is null-homologous.
+* {forward}`TauCeti.Contour.isExactOn_of_filledHull_subset` — a holomorphic function has a primitive
+  on an open set without holes.
+* {forward}`TauCeti.Contour.isExactOn_of_starConvex` — a holomorphic function has a primitive on an
+  open star-shaped set.
+* {forward}`TauCeti.Contour.curveIntegral_segment_add_segment_eq_intervalIntegral_deriv_smul`: on an
+  open set star-shaped about $`c`, the contour integral of a holomorphic function along a curve
+  equals the sum of its curve integrals along the two segments through $`c`.
+* {forward}`TauCeti.Contour.exists_differentiableOn_eqOn_exp_comp_of_isExactOn` — a nowhere-zero
   holomorphic function whose logarithmic derivative has a primitive has a holomorphic logarithm.
-* `TauCeti.Contour.exists_differentiableOn_eqOn_exp_comp_of_filledHull_subset`,
-  `TauCeti.Contour.exists_differentiableOn_pow_eq_of_filledHull_subset` — holomorphic logarithms and
-  `n`-th roots on an open set without holes.
+* {forward}`TauCeti.Contour.exists_differentiableOn_eqOn_exp_comp_of_filledHull_subset`,
+  {forward}`TauCeti.Contour.exists_differentiableOn_pow_eq_of_filledHull_subset` — holomorphic
+  logarithms and $`n`-th roots on an open set without holes.
 
 ## References
 
-* W. Rudin, *Real and Complex Analysis*, 3rd ed., Theorem 13.11 ((d) ⇒ (c) ⇒ (f) ⇒ (g) ⇒ (h) ⇒
+* W. Rudin, _Real and Complex Analysis_, 3rd ed., Theorem 13.11 ((d) ⇒ (c) ⇒ (f) ⇒ (g) ⇒ (h) ⇒
   (i)).
-* L. Ahlfors, *Complex Analysis*, 3rd ed., Ch. 4, Section 1.3, Theorem 1.
+* L. Ahlfors, _Complex Analysis_, 3rd ed., Ch. 4, Section 1.3, Theorem 1.
 -/
 
 public section
@@ -82,9 +88,9 @@ open Set Filter Topology MeasureTheory
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] {U : Set ℂ} {f : ℂ → E}
 
-/-- **Path independence.** If the contour integral of a continuous `f` vanishes along every closed
-piecewise-`C¹` curve in `U`, then its contour integrals along two piecewise-`C¹` curves in `U` with
-the same endpoints agree. -/
+/-- *Path independence.* If the contour integral of a continuous {lean}`f` vanishes along every
+closed piecewise-$`C^1` curve in {lean}`U`, then its contour integrals along two piecewise-$`C^1`
+curves in {lean}`U` with the same endpoints agree. -/
 theorem intervalIntegral_deriv_smul_eq_of_forall_closed_integral_eq_zero (hf : ContinuousOn f U)
     (h : ∀ (γ : ℝ → ℂ) (a b : ℝ), IsPiecewiseC1On γ a b → MapsTo γ (uIcc a b) U → γ a = γ b →
       ∫ t in a..b, deriv γ t • f (γ t) = 0)
@@ -136,9 +142,9 @@ theorem intervalIntegral_deriv_smul_eq_of_forall_closed_integral_eq_zero (hf : C
   rw [hsplit, hrev, ← sub_eq_add_neg] at hzero
   exact sub_eq_zero.mp hzero
 
-/-- **Segments as contour integrals.** The contour integral along the segment from `z` to `w`,
-parametrized affinely on `[s, s + 1]`, is Mathlib's curve integral of the `1`-form `v ↦ v • f x`
-along `Path.segment z w`. -/
+/-- *Segments as contour integrals.* The contour integral along the segment from {lean}`z` to
+{lean}`w`, parametrized affinely on $`[s, s + 1]`, is Mathlib's curve integral of the $`1`-form
+$`v \mapsto v \cdot f x` along {lean}`Path.segment z w`. -/
 theorem intervalIntegral_deriv_smul_segment_eq_curveIntegral (f : ℂ → E) (z w : ℂ) (s : ℝ) :
     ∫ t in s..s + 1, deriv (fun t : ℝ => (t - s) • (w - z) + z) t •
         f ((t - s) • (w - z) + z) =
@@ -150,9 +156,10 @@ theorem intervalIntegral_deriv_smul_segment_eq_curveIntegral (f : ℂ → E) (z 
   rw [intervalIntegral.integral_comp_sub_right (fun t : ℝ => (w - z) • f (t • (w - z) + z))]
   norm_num
 
-/-- Following a curve `γ` on `[0, 1]` in `U` that ends at `z` by the segment from `z` to `w`, when
-that segment lies in `U`, gives a curve on `[0, 2]` in `U` from `γ 0` to `w`, along which the
-contour integral of `f` is that along `γ` plus the curve integral along the segment. -/
+/-- Following a curve {lean}`γ` on $`[0, 1]` in {lean}`U` that ends at {lean}`z` by the segment from
+{lean}`z` to {lean}`w`, when that segment lies in {lean}`U`, gives a curve on $`[0, 2]` in {lean}`U`
+from {lean}`γ 0` to {lean}`w`, along which the contour integral of {lean}`f` is that along {lean}`γ`
+plus the curve integral along the segment. -/
 private theorem exists_intervalIntegral_deriv_smul_eq_add_curveIntegral_segment
     (hf : ContinuousOn f U) {γ : ℝ → ℂ} (hγ : IsPiecewiseC1On γ 0 1)
     (hγU : MapsTo γ (uIcc 0 1) U) {z w : ℂ} (hz : γ 1 = z) (hseg : segment ℝ z w ⊆ U) :
@@ -180,8 +187,9 @@ private theorem exists_intervalIntegral_deriv_smul_eq_add_curveIntegral_segment
       (hσpc.absolutelyContinuousOnInterval.intervalIntegrable_deriv_smul_comp_of_mapsTo hf hσU),
     hσ, hseg']
 
-/-- **The converse of Cauchy's theorem.** A continuous function on an open set `U` whose contour
-integral vanishes along every closed piecewise-`C¹` curve in `U` has a primitive on `U`. -/
+/-- *The converse of Cauchy's theorem.* A continuous function on an open set {lean}`U` whose contour
+integral vanishes along every closed piecewise-$`C^1` curve in {lean}`U` has a primitive on
+{lean}`U`. -/
 theorem isExactOn_of_forall_closed_integral_eq_zero [CompleteSpace E] (hU : IsOpen U)
     (hf : ContinuousOn f U)
     (h : ∀ (γ : ℝ → ℂ) (a b : ℝ), IsPiecewiseC1On γ a b → MapsTo γ (uIcc a b) U → γ a = γ b →
@@ -233,9 +241,9 @@ theorem isExactOn_of_forall_closed_integral_eq_zero [CompleteSpace E] (hU : IsOp
   rw [ContinuousLinearMap.toSpanSingleton_apply_one] at hder
   exact (hder.const_add _).congr_of_eventuallyEq (eventually_of_mem hbz hloc)
 
-/-- **Holomorphic functions have primitives where closed curves are null-homologous.** If every
-closed piecewise-`C¹` curve in the open set `U` is null-homologous in `U`, then every function
-holomorphic on `U` has a primitive on `U`. -/
+/-- *Holomorphic functions have primitives where closed curves are null-homologous.* If every closed
+piecewise-$`C^1` curve in the open set {lean}`U` is null-homologous in {lean}`U`, then every
+function holomorphic on {lean}`U` has a primitive on {lean}`U`. -/
 theorem isExactOn_of_forall_isNullHomologous {f : ℂ → ℂ} (hU : IsOpen U)
     (hf : DifferentiableOn ℂ f U)
     (h : ∀ (γ : ℝ → ℂ) (a b : ℝ), IsPiecewiseC1On γ a b → MapsTo γ (uIcc a b) U → γ a = γ b →
@@ -245,26 +253,27 @@ theorem isExactOn_of_forall_isNullHomologous {f : ℂ → ℂ} (hU : IsOpen U)
     homologyCauchyTheorem hU γ a b hγ.absolutelyContinuousOnInterval (fun _ ht => hγU ht) hclosed
       hf (h γ a b hγ hγU hclosed)
 
-/-- **Holomorphic functions have primitives on a set without holes.** If `U` is open and every
-connected component of `ℂ \ U` is unbounded (`filledHull U ⊆ U`), then every function holomorphic
-on `U` has a primitive on `U`. -/
+/-- *Holomorphic functions have primitives on a set without holes.* If {lean}`U` is open and every
+connected component of $`\mathbb{C} \setminus U` is unbounded ({lean}`filledHull U ⊆ U`), then every
+function holomorphic on {lean}`U` has a primitive on {lean}`U`. -/
 theorem isExactOn_of_filledHull_subset {f : ℂ → ℂ} (hU : IsOpen U) (hUf : filledHull U ⊆ U)
     (hf : DifferentiableOn ℂ f U) : Complex.IsExactOn f U :=
   isExactOn_of_forall_isNullHomologous hU hf fun _ _ _ hγ hγU hclosed =>
     hγ.absolutelyContinuousOnInterval.isNullHomologous_of_filledHull_subset hclosed
       ((filledHull_mono (image_subset_iff.2 fun _ ht ↦ hγU ht)).trans hUf)
 
-/-- **Holomorphic functions have primitives on a star-shaped set.** If `U` is open and
-star-shaped about some point, then every function holomorphic on `U` has a primitive on `U`. -/
+/-- *Holomorphic functions have primitives on a star-shaped set.* If {lean}`U` is open and
+star-shaped about some point, then every function holomorphic on {lean}`U` has a primitive on
+{lean}`U`. -/
 theorem isExactOn_of_starConvex {f : ℂ → ℂ} {x : ℂ} (hU : IsOpen U) (hstar : StarConvex ℝ x U)
     (hf : DifferentiableOn ℂ f U) : Complex.IsExactOn f U :=
   isExactOn_of_forall_isNullHomologous hU hf fun _ _ _ hγ hγU hclosed =>
     hγ.absolutelyContinuousOnInterval.isNullHomologous_of_starConvex hstar hclosed
       fun _ ht => hγU ht
 
-/-- **A holomorphic logarithm from a primitive of the logarithmic derivative.** If `g` is
-holomorphic and nowhere zero on an open set `U` and `g' / g` has a primitive `h` on `U`, then `g`
-has a holomorphic logarithm on `U`. -/
+/-- *A holomorphic logarithm from a primitive of the logarithmic derivative.* If {lean}`g` is
+holomorphic and nowhere zero on an open set {lean}`U` and $`g' / g` has a primitive $`h` on
+{lean}`U`, then {lean}`g` has a holomorphic logarithm on {lean}`U`. -/
 theorem exists_differentiableOn_eqOn_exp_comp_of_isExactOn {g : ℂ → ℂ} (hU : IsOpen U)
     (hg : DifferentiableOn ℂ g U) (hg₀ : 0 ∉ g '' U) (hex : Complex.IsExactOn (logDeriv g) U) :
     ∃ L : ℂ → ℂ, DifferentiableOn ℂ L U ∧ EqOn (Complex.exp ∘ L) g U := by
@@ -292,9 +301,9 @@ theorem exists_differentiableOn_eqOn_exp_comp_of_isExactOn {g : ℂ → ℂ} (hU
     rw [Function.comp_apply, Complex.exp_add, Complex.exp_log hk0, hkz, Complex.exp_neg]
     field_simp
 
-/-- **Holomorphic logarithms on a set without holes.** If `U` is open and every connected component
-of `ℂ \ U` is unbounded (`filledHull U ⊆ U`), then every function holomorphic and nowhere zero on
-`U` has a holomorphic logarithm on `U`. -/
+/-- *Holomorphic logarithms on a set without holes.* If {lean}`U` is open and every connected
+component of $`\mathbb{C} \setminus U` is unbounded ({lean}`filledHull U ⊆ U`), then every function
+holomorphic and nowhere zero on {lean}`U` has a holomorphic logarithm on {lean}`U`. -/
 theorem exists_differentiableOn_eqOn_exp_comp_of_filledHull_subset {g : ℂ → ℂ} (hU : IsOpen U)
     (hUf : filledHull U ⊆ U) (hg : DifferentiableOn ℂ g U) (hg₀ : 0 ∉ g '' U) :
     ∃ L : ℂ → ℂ, DifferentiableOn ℂ L U ∧ EqOn (Complex.exp ∘ L) g U := by
@@ -305,10 +314,10 @@ theorem exists_differentiableOn_eqOn_exp_comp_of_filledHull_subset {g : ℂ → 
   exact (hd.div ((hg z hz).differentiableAt (hU.mem_nhds hz)) hgz).differentiableWithinAt.congr
     (fun w _ => logDeriv_apply g w) (logDeriv_apply g z)
 
-/-- **Holomorphic `n`-th roots on a set without holes.** If `U` is open and every connected
-component of `ℂ \ U` is unbounded (`filledHull U ⊆ U`), then every function holomorphic and nowhere
-zero on `U` has a holomorphic `n`-th root on `U`, namely `exp (L / n)` for a holomorphic logarithm
-`L`. -/
+/-- *Holomorphic {lean}`n`-th roots on a set without holes.* If {lean}`U` is open and every
+connected component of $`\mathbb{C} \setminus U` is unbounded ({lean}`filledHull U ⊆ U`), then every
+function holomorphic and nowhere zero on {lean}`U` has a holomorphic {lean}`n`-th root on {lean}`U`,
+namely $`\exp (L / n)` for a holomorphic logarithm $`L`. -/
 theorem exists_differentiableOn_pow_eq_of_filledHull_subset {g : ℂ → ℂ} (hU : IsOpen U)
     (hUf : filledHull U ⊆ U) (hg : DifferentiableOn ℂ g U) (hg₀ : 0 ∉ g '' U) {n : ℕ}
     (hn : n ≠ 0) :
@@ -320,10 +329,10 @@ theorem exists_differentiableOn_pow_eq_of_filledHull_subset {g : ℂ → ℂ} (h
   rw [← Complex.exp_natCast_mul, mul_div_cancel₀ _ (Nat.cast_ne_zero.2 hn)]
   exact hLeq hz
 
-/-- **Path independence through a star centre.** If `g` is holomorphic on an open set `U` that is
-star-shaped about `c`, then for every piecewise-`C¹` curve `γ` in `U` the contour integral
-`∫ t in a..b, γ' t • g (γ t)` equals the sum of the curve integrals of `g(z) dz` along
-`Path.segment (γ a) c` and `Path.segment c (γ b)`. -/
+/-- *Path independence through a star centre.* If {lean}`g` is holomorphic on an open set {lean}`U`
+that is star-shaped about {lean}`c`, then for every piecewise-$`C^1` curve {lean}`γ` in {lean}`U`
+the contour integral $`\int_a^b \gamma'(t) \cdot g(\gamma(t))\,dt` equals the sum of the curve
+integrals of $`g(z)\,dz` along {lean}`Path.segment (γ a) c` and {lean}`Path.segment c (γ b)`. -/
 theorem curveIntegral_segment_add_segment_eq_intervalIntegral_deriv_smul {c : ℂ} {g : ℂ → ℂ}
     {γ : ℝ → ℂ} {a b : ℝ} (hU : IsOpen U) (hstar : StarConvex ℝ c U)
     (hg : DifferentiableOn ℂ g U) (hγ : IsPiecewiseC1On γ a b) (hγU : MapsTo γ (uIcc a b) U) :

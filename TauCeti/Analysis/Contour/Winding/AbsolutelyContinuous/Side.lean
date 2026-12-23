@@ -9,34 +9,40 @@ public import TauCeti.Analysis.Contour.Winding.AbsolutelyContinuous.Jordan.Basic
 import Mathlib.Topology.Algebra.Group.Order
 import TauCeti.Analysis.Calculus.Deriv.TraceNearTangent
 import TauCeti.Order.Interval.Set.Injective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The side of a Jordan curve entered by a transverse curve
 
-Near a point where a curve `γ` has nonzero derivative `v`, and which `γ` visits only once on a
-compact parameter set, the trace of `γ` lies in arbitrarily thin double cones
-`|Im (conj v * (z - γ t₀))| ≤ η * ‖z - γ t₀‖` around the tangent line
-(`IsCompact.exists_pos_forall_abs_im_conj_mul_sub_le`).
+Near a point where a curve $`\gamma` has nonzero derivative $`v`, and which $`\gamma` visits only
+once on a compact parameter set, the trace of $`\gamma` lies in arbitrarily thin double cones
+$`|\operatorname{Im}(\operatorname{conj}(v) \cdot (z - \gamma(t_0)))| \le \eta \cdot \|z - \gamma(t_0)\|`
+around the tangent line ({name}`IsCompact.exists_pos_forall_abs_im_conj_mul_sub_le`).
 
 For a simple closed absolutely continuous curve, this upgrades the normal identification of the
-orientation sign `jordanSign γ a b` (normal rays at a regular point enter the inside or the
-outside) to arbitrary curves `p` leaving `γ t₀` transversally at a parameter `s₀`: a short segment
-joins `p s` to the normal ray without meeting the trace. A curve leaving strictly to the left of
-the tangent, that is with `0 < Im (conj v * w)` for its right derivative `w`, enters the bounded
-inside of a positively oriented curve and the unbounded outside of a negatively oriented one.
+orientation sign $`\operatorname{jordanSign}(\gamma, a, b)` (normal rays at a regular point enter
+the inside or the outside) to arbitrary curves $`p` leaving $`\gamma t_0` transversally at a
+parameter $`s_0`: a short segment joins $`p(s)` to the normal ray without meeting the trace. A curve
+leaving strictly to the left of the tangent, that is with
+$`0 < \operatorname{Im}(\operatorname{conj}(v) \cdot w)` for its right derivative $`w`, enters the
+bounded inside of a positively oriented curve and the unbounded outside of a negatively oriented
+one.
 
 ## Main results
 
-* `AbsolutelyContinuousOnInterval.eventually_mem_filledHull_sdiff_of_hasDerivAt`: a curve leaving
-  a regular point on the side selected by `jordanSign γ a b` enters the bounded inside.
-* `AbsolutelyContinuousOnInterval.eventually_notMem_filledHull_of_hasDerivAt`: a curve leaving a
-  regular point on the other side enters the unbounded outside.
+* {forward}`AbsolutelyContinuousOnInterval.eventually_mem_filledHull_sdiff_of_hasDerivAt`: a curve
+  leaving a regular point on the side selected by $`\operatorname{jordanSign}(\gamma, a, b)` enters
+  the bounded inside.
+* {forward}`AbsolutelyContinuousOnInterval.eventually_notMem_filledHull_of_hasDerivAt`: a curve
+  leaving a regular point on the other side enters the unbounded outside.
 
-`AbsolutelyContinuousOnInterval.jordanSign_mul_im_conj_mul_pos_iff_eventually_mem_filledHull_sdiff`
+{forward}`AbsolutelyContinuousOnInterval.jordanSign_mul_im_conj_mul_pos_iff_eventually_mem_filledHull_sdiff`
 states that a transverse curve enters the inside exactly when its direction agrees with the
 orientation.
 
-`AbsolutelyContinuousOnInterval.jordanSign_mul_im_conj_mul_neg_iff_eventually_notMem_filledHull`
+{forward}`AbsolutelyContinuousOnInterval.jordanSign_mul_im_conj_mul_neg_iff_eventually_notMem_filledHull`
 states that a transverse curve enters the outside exactly when its direction opposes the
 orientation.
 -/
@@ -52,7 +58,7 @@ namespace AbsolutelyContinuousOnInterval
 
 variable {γ : ℝ → ℂ} {a b t₀ s₀ : ℝ} {v w : ℂ} {p : ℝ → ℂ}
 
-/-- A transverse curve on the side selected by `σ = ±1` avoids the trace on a segment to
+/-- A transverse curve on the side selected by $`\sigma = \pm1` avoids the trace on a segment to
 that side's normal ray. The transverse inequality also guarantees that the tangent is nonzero. -/
 private theorem eventually_segment_subset_compl_of_hasDerivAt {σ : ℝ}
     (hγ : AbsolutelyContinuousOnInterval γ a b) (hclosed : γ a = γ b) (hinj : InjOn γ (Ico a b))
@@ -78,13 +84,14 @@ private theorem eventually_segment_subset_compl_of_hasDerivAt {σ : ℝ}
   refine ⟨ρ, hρ, forall_mem_image.2 (fun s hs hsρ ↦ ?_)⟩
   rcases hu with hu | hu <;> simpa only [hu, map_neg, neg_mul, neg_im, abs_neg] using h s hs hsρ
 
-/-- **A transverse curve enters the inside on the side selected by the orientation.** Let `γ` be
-a simple closed absolutely continuous curve on `[a, b]`, with derivative `v` at an interior
-parameter `t₀`. A curve `p` with `p s₀ = γ t₀` and right derivative `w` at `s₀` satisfying
-`0 < jordanSign γ a b * Im (conj v * w)` lies in the bounded inside
-`filledHull (γ '' uIcc a b) \ γ '' uIcc a b` for parameters sufficiently close to `s₀` from above.
-For a positively oriented curve, this is the case of a curve leaving `γ t₀` strictly to the left
-of the tangent. -/
+/-- *A transverse curve enters the inside on the side selected by the orientation.* Let {lean}`γ` be
+a simple closed absolutely continuous curve on $`[a, b]`, with derivative {lean}`v` at an interior
+parameter {lean}`t₀`. A curve {lean}`p` with {lean}`p s₀ = γ t₀` and right derivative {lean}`w` at
+{lean}`s₀` satisfying
+$`0 < \operatorname{jordanSign}(\gamma, a, b) \cdot \operatorname{Im}(\operatorname{conj}(v) \cdot w)`
+lies in the bounded inside {lean}`filledHull (γ '' uIcc a b) \ γ '' uIcc a b` for parameters
+sufficiently close to {lean}`s₀` from above. For a positively oriented curve, this is the case of a
+curve leaving {lean}`γ t₀` strictly to the left of the tangent. -/
 theorem eventually_mem_filledHull_sdiff_of_hasDerivAt
     (hγ : AbsolutelyContinuousOnInterval γ a b) (hclosed : γ a = γ b) (hinj : InjOn γ (Ico a b))
     (ht₀ : t₀ ∈ Ioo a b) (hd : HasDerivAt γ v t₀) (hp0 : p s₀ = γ t₀)
@@ -104,12 +111,14 @@ theorem eventually_mem_filledHull_sdiff_of_hasDerivAt
   exact ⟨(mem_filledHull_iff_of_mem_connectedComponentIn hmem).mpr hn.1.1,
     hseg (left_mem_segment _ _ _)⟩
 
-/-- **A transverse curve enters the outside on the side opposite to the orientation.** Let `γ` be
-a simple closed absolutely continuous curve on `[a, b]`, with derivative `v` at an interior
-parameter `t₀`. A curve `p` with `p s₀ = γ t₀` and right derivative `w` at `s₀` satisfying
-`jordanSign γ a b * Im (conj v * w) < 0` lies outside `filledHull (γ '' uIcc a b)` for parameters
-sufficiently close to `s₀` from above. For a negatively oriented curve, this is the case of a curve
-leaving `γ t₀` strictly to the left of the tangent. -/
+/-- *A transverse curve enters the outside on the side opposite to the orientation.* Let {lean}`γ`
+be a simple closed absolutely continuous curve on $`[a, b]`, with derivative {lean}`v` at an
+interior parameter {lean}`t₀`. A curve {lean}`p` with {lean}`p s₀ = γ t₀` and right derivative
+{lean}`w` at {lean}`s₀` satisfying
+$`\operatorname{jordanSign}(\gamma, a, b) \cdot \operatorname{Im}(\operatorname{conj}(v) \cdot w) < 0`
+lies outside {lean}`filledHull (γ '' uIcc a b)` for parameters sufficiently close to {lean}`s₀` from
+above. For a negatively oriented curve, this is the case of a curve leaving {lean}`γ t₀` strictly to
+the left of the tangent. -/
 theorem eventually_notMem_filledHull_of_hasDerivAt
     (hγ : AbsolutelyContinuousOnInterval γ a b) (hclosed : γ a = γ b) (hinj : InjOn γ (Ico a b))
     (ht₀ : t₀ ∈ Ioo a b) (hd : HasDerivAt γ v t₀) (hp0 : p s₀ = γ t₀)
@@ -131,7 +140,7 @@ theorem eventually_notMem_filledHull_of_hasDerivAt
     (right_mem_segment _ _ _) hseg (left_mem_segment _ _ _)
   exact mt (mem_filledHull_iff_of_mem_connectedComponentIn hmem).mp hn.2
 
-/-- A transverse curve enters the bounded inside for all parameters sufficiently close to `s₀`
+/-- A transverse curve enters the bounded inside for all parameters sufficiently close to {lean}`s₀`
 from above if and only if its right derivative lies on the side selected by the orientation sign. -/
 theorem jordanSign_mul_im_conj_mul_pos_iff_eventually_mem_filledHull_sdiff
     (hγ : AbsolutelyContinuousOnInterval γ a b) (hclosed : γ a = γ b) (hinj : InjOn γ (Ico a b))
@@ -149,8 +158,9 @@ theorem jordanSign_mul_im_conj_mul_pos_iff_eventually_mem_filledHull_sdiff
   obtain ⟨ε, hin, hout⟩ := (hmem.and hout).exists
   exact hout hin.1
 
-/-- A transverse curve enters the unbounded outside for all parameters sufficiently close to `s₀`
-from above if and only if its right derivative lies on the side opposite to the orientation sign. -/
+/-- A transverse curve enters the unbounded outside for all parameters sufficiently close to
+{lean}`s₀` from above if and only if its right derivative lies on the side opposite to the
+orientation sign. -/
 theorem jordanSign_mul_im_conj_mul_neg_iff_eventually_notMem_filledHull
     (hγ : AbsolutelyContinuousOnInterval γ a b) (hclosed : γ a = γ b) (hinj : InjOn γ (Ico a b))
     (ht₀ : t₀ ∈ Ioo a b) (hd : HasDerivAt γ v t₀) (hp0 : p s₀ = γ t₀)

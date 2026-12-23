@@ -7,26 +7,31 @@ module
 
 public import TauCeti.Analysis.Contour.Winding.Number.Scale
 public import TauCeti.Analysis.Contour.Winding.Number.Translate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Affine coordinate changes for contour winding numbers
 
-This file packages the translation and nonzero-scaling invariance of the generalized winding
-number into the affine-coordinate form used by local contour geometry. A sector or crossing is
-typically normalized by sending its distinguished point to the origin and rescaling the tangent
-direction; the results here let downstream finite-decomposition arguments use the single map
-`z ↦ c * z + d` rather than manually alternating the separate translation and scaling lemmas.
+This file packages the translation and nonzero-scaling invariance of the generalized winding number
+into the affine-coordinate form used by local contour geometry. A sector or crossing is typically
+normalized by sending its distinguished point to the origin and rescaling the tangent direction; the
+results here let downstream finite-decomposition arguments use the single map
+$`z \mapsto c \cdot z + d` rather than manually alternating the separate translation and scaling
+lemmas.
 
 ## Main results
 
-* `Contour.windingNumber_affine` — simultaneous affine change of the curve and base point
-  preserves the generalized winding number when the linear coefficient is nonzero.
-* `Contour.windingNumber_affine_preimage` — the same statement with an arbitrary target point,
-  pulled back through the inverse affine map.
-* `Contour.IsNullHomologous.affine` — null-homology is preserved by affine image of the curve and
-  ambient set.
-* `Contour.isNullHomologous_affine_iff` — the corresponding equivalence for nondegenerate affine
-  coordinate changes.
+* {forward (full := TauCeti.Contour.windingNumber_affine)}`Contour.windingNumber_affine` —
+  simultaneous affine change of the curve and base point preserves the generalized winding number
+  when the linear coefficient is nonzero.
+* {forward (full := TauCeti.Contour.windingNumber_affine_preimage)}`Contour.windingNumber_affine_preimage`
+  — the same statement with an arbitrary target point, pulled back through the inverse affine map.
+* {forward (full := TauCeti.Contour.IsNullHomologous.affine)}`Contour.IsNullHomologous.affine` —
+  null-homology is preserved by affine image of the curve and ambient set.
+* {forward (full := TauCeti.Contour.isNullHomologous_affine_iff)}`Contour.isNullHomologous_affine_iff`
+  — the corresponding equivalence for nondegenerate affine coordinate changes.
 
 ## Provenance
 
@@ -53,10 +58,10 @@ private lemma affine_apply_preimage (hc : c ≠ 0) (z d : ℂ) :
   rw [hmul]
   ring
 
-/-- **Index principal value under an affine coordinate change.** If `c ≠ 0`, applying
-`z ↦ c * z + d` to both the curve and the distinguished point transports the single-point Cauchy
-principal value of the winding kernel without changing its value. This is the composed
-translation/scaling form of `hasCauchyPVAt_inv_sub_const_mul`. -/
+/-- *Index principal value under an affine coordinate change.* If $`c \ne 0`, applying
+$`z \mapsto c \cdot z + d` to both the curve and the distinguished point transports the single-point
+Cauchy principal value of the winding kernel without changing its value. This is the composed
+translation/scaling form of {name}`hasCauchyPVAt_inv_sub_const_mul`. -/
 theorem hasCauchyPVAt_inv_sub_affine (h : HasCauchyPVAt γ a b κ[z₀] z₀ L) (hc : c ≠ 0) :
     HasCauchyPVAt (fun t => c * γ t + d) a b κ[c * z₀ + d] (c * z₀ + d) L := by
   refine ((hasCauchyPVAt_inv_sub_const_mul (c := c) h hc).translate d).congr_along_curve ?_
@@ -64,9 +69,9 @@ theorem hasCauchyPVAt_inv_sub_affine (h : HasCauchyPVAt γ a b κ[z₀] z₀ L) 
   congr 1
   ring
 
-/-- Existence form of `hasCauchyPVAt_inv_sub_affine`: affine coordinate changes preserve existence
-of the index principal value. For `c = 0` the image curve is constant, so every truncated integrand
-vanishes. -/
+/-- Existence form of {name}`hasCauchyPVAt_inv_sub_affine`: affine coordinate changes preserve
+existence of the index principal value. For $`c = 0` the image curve is constant, so every truncated
+integrand vanishes. -/
 theorem cauchyPVExistsAt_inv_sub_affine (h : CauchyPVExistsAt γ a b κ[z₀] z₀) :
     CauchyPVExistsAt (fun t => c * γ t + d) a b κ[c * z₀ + d] (c * z₀ + d) := by
   by_cases hc : c = 0
@@ -104,7 +109,7 @@ theorem windingNumber_affine_preimage (hc : c ≠ 0) :
       windingNumber_affine (γ := γ) (a := a) (b := b) (z₀ := c⁻¹ * (z - d)) hc
 
 /-- Null-homology is preserved by affine coordinate change of the curve and ambient set. For
-`c = 0` the image curve is constant, hence null-homologous in any set. -/
+$`c = 0` the image curve is constant, hence null-homologous in any set. -/
 theorem IsNullHomologous.affine (h : IsNullHomologous γ a b Ω) :
     IsNullHomologous (fun t => c * γ t + d) a b ((fun z => c * z + d) '' Ω) := by
   by_cases hc : c = 0

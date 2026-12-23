@@ -9,6 +9,9 @@ public import TauCeti.Analysis.Contour.Cycle.Basic
 public import TauCeti.Analysis.Contour.Winding.UnboundedComponent
 import TauCeti.Analysis.Contour.Cycle.Trace
 import TauCeti.Analysis.Contour.Winding.AbsolutelyContinuous.LocallyConstant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Winding numbers and trace-zero weights of contour cycles
@@ -18,7 +21,7 @@ extension from its closed absolutely continuous generators. Away from the cycle'
 generator is in the classical regime: its principal value is an ordinary integral and its winding
 number is an integer. On the trace the principal value need not exist, even for a Lipschitz
 generator, and the value is then a junk value.
-This file transfers that classical package to finite formal `ℤ`-combinations of curves.
+This file transfers that classical package to finite formal $`\mathbb{Z}`-combinations of curves.
 
 The support formula is the bridge between the free-abelian-group definition and the single-curve
 theory. It gives the ordinary contour-integral formula and integer-valuedness off the trace. It also
@@ -27,26 +30,29 @@ the cycle, and hence vanishes on every unbounded connected component of the comp
 
 ## Main results
 
-* `TauCeti.Contour.Cycle.windingWeight` is the real index set to zero on the trace;
-  `hasCompactSupport_windingWeight`, `windingWeight_sub_ae`, `indicator_windingWeight_eq_self`, and
-  `tsupport_windingWeight_subset` characterize its support, additivity a.e., and restriction to a
-  null-homology domain.
-* `TauCeti.Contour.Cycle.windingNumber_eq_integral_of_not_mem_trace` identifies the winding number
-  off the trace with the normalized ordinary cycle integral of the Cauchy kernel.
-* `TauCeti.Contour.Cycle.exists_int_windingNumber_of_not_mem_trace` proves integer-valuedness off
-  the trace.
-* `TauCeti.Contour.Cycle.isLocallyConstant_windingNumber` and
-  `TauCeti.Contour.Cycle.windingNumber_eventuallyEq` prove local constancy on the trace complement,
-  and `TauCeti.Contour.Cycle.windingOneOpen` packages the open set of points off the trace with
-  winding number `1`.
-* `TauCeti.Contour.Cycle.windingNumber_eq_zero_of_unbounded_component` proves vanishing on every
-  unbounded component of the complement.
+* {forward}`TauCeti.Contour.Cycle.windingWeight` is the real index set to zero on the trace;
+  {forward (full := TauCeti.Contour.Cycle.hasCompactSupport_windingWeight)}`hasCompactSupport_windingWeight`,
+  {forward (full := TauCeti.Contour.Cycle.windingWeight_sub_ae)}`windingWeight_sub_ae`,
+  {forward (full := TauCeti.Contour.Cycle.indicator_windingWeight_eq_self)}`indicator_windingWeight_eq_self`,
+  and
+  {forward (full := TauCeti.Contour.Cycle.tsupport_windingWeight_subset)}`tsupport_windingWeight_subset`
+  characterize its support, additivity a.e., and restriction to a null-homology domain.
+* {forward}`TauCeti.Contour.Cycle.windingNumber_eq_integral_of_not_mem_trace` identifies the winding
+  number off the trace with the normalized ordinary cycle integral of the Cauchy kernel.
+* {forward}`TauCeti.Contour.Cycle.exists_int_windingNumber_of_not_mem_trace` proves
+  integer-valuedness off the trace.
+* {forward}`TauCeti.Contour.Cycle.isLocallyConstant_windingNumber` and
+  {forward}`TauCeti.Contour.Cycle.windingNumber_eventuallyEq` prove local constancy on the trace
+  complement, and {forward}`TauCeti.Contour.Cycle.windingOneOpen` packages the open set of points
+  off the trace with winding number $`1`.
+* {forward}`TauCeti.Contour.Cycle.windingNumber_eq_zero_of_unbounded_component` proves vanishing on
+  every unbounded component of the complement.
 
 ## References
 
 * N. Hungerbühler and M. Wasem, *Non-integer valued winding numbers and a generalized Residue
   Theorem*, arXiv:1808.00997 (2018), Section 2.
-* L. Ahlfors, *Complex Analysis*, Chapter 4.
+* L. Ahlfors, _Complex Analysis_, Chapter 4.
 -/
 
 public section
@@ -68,13 +74,14 @@ theorem windingNumber_eq_sum_support (C : Cycle) (z : ℂ) :
   conv_lhs => rw [FreeAddCommGroup.eq_sum_support_coeff_smul_of C]
   simp only [map_sum, map_zsmul, windingNumber_of, ← Int.cast_smul_eq_zsmul ℂ, smul_eq_mul]
 
-/-- **A per-generator splitting resums to the cycle-level one.** Summing, over the generators of a
-cycle and weighted by their coefficients, an integral of `g` plus `c` times a `w`-weighted sum of
-that generator's winding numbers gives the cycle integral of `g` plus `c` times the `w`-weighted
-sum of the *cycle's* winding numbers.
+/-- *A per-generator splitting resums to the cycle-level one.* Summing, over the generators of a
+cycle and weighted by their coefficients, an integral of {lean}`g` plus {lean}`c` times a
+{lean}`w`-weighted sum of that generator's winding numbers gives the cycle integral of {lean}`g`
+plus {lean}`c` times the {lean}`w`-weighted sum of the _cycle's_ winding numbers.
 
-The scalar `c`, the integrand `g` and the weight `w` are all arbitrary; residue applications take
-`c = 2πi`. At `S = ∅` both sides collapse to `integral g C`, and at `c = 0` to the same. -/
+The scalar {lean}`c`, the integrand {lean}`g` and the weight {lean}`w` are all arbitrary; residue
+applications take $`c = 2\pi i`. At $`S = \emptyset` both sides collapse to {lean}`integral g C`,
+and at $`c = 0` to the same. -/
 theorem sum_support_smul_eq_integral_add_windingNumber_sum
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     (c : ℂ) (g w : ℂ → E) (S : Finset ℂ) (C : Cycle) :
@@ -110,10 +117,10 @@ theorem sum_support_smul_eq_integral_add_windingNumber_sum
           rw [windingNumber_eq_sum_support, Finset.sum_smul, Finset.smul_sum]
           exact Finset.sum_congr rfl fun x _ ↦ by rw [mul_smul]
 
-/-- **Ordinary-integral formula off the trace.** At a point `z` outside a contour cycle's trace,
+/-- *Ordinary-integral formula off the trace.* At a point {lean}`z` outside a contour cycle's trace,
 the generalized winding number is the normalized ordinary cycle integral of the Cauchy kernel
-`w ↦ (w - z)⁻¹`. No principal value remains: every generator in the canonical support avoids
-`z`. -/
+$`w \mapsto (w - z)^{-1}`. No principal value remains: every generator in the canonical support
+avoids {lean}`z`. -/
 theorem windingNumber_eq_integral_of_not_mem_trace (C : Cycle) {z : ℂ} (hz : z ∉ trace C) :
     windingNumber z C =
       (2 * (Real.pi : ℂ) * Complex.I)⁻¹ * integral (fun w ↦ (w - z)⁻¹) C := by
@@ -136,7 +143,7 @@ theorem windingNumber_eq_integral_of_not_mem_trace (C : Cycle) {z : ℂ} (hz : z
   rw [hinter]
   ring
 
-/-- **Integer-valuedness off the trace.** The winding number of a contour cycle about a point
+/-- *Integer-valuedness off the trace.* The winding number of a contour cycle about a point
 outside its trace is an integer. Each supported generator has an integer winding number there, and
 the cycle value is their coefficient-weighted sum. -/
 theorem exists_int_windingNumber_of_not_mem_trace (C : Cycle) {z : ℂ} (hz : z ∉ trace C) :
@@ -159,7 +166,7 @@ theorem exists_int_windingNumber_of_not_mem_trace (C : Cycle) {z : ℂ} (hz : z 
   refine Finset.sum_congr rfl fun γ hγ ↦ ?_
   rw [hn γ hγ]
 
-/-- **Local constancy off the trace.** The winding number of a contour cycle, viewed as a function
+/-- *Local constancy off the trace.* The winding number of a contour cycle, viewed as a function
 on the complement of its trace, is locally constant. This is the finite-sum extension of local
 constancy for the closed generator curves. -/
 theorem isLocallyConstant_windingNumber (C : Cycle) :
@@ -200,13 +207,15 @@ theorem isLocallyConstant_windingNumber (C : Cycle) :
   rw [heq]
   exact hsum
 
-/-- The open set of points off the trace of a cycle `C` around which `C` has winding number `1`. -/
+/-- The open set of points off the trace of a cycle {lean}`C` around which {lean}`C` has winding
+number $`1`. -/
 def windingOneOpen (C : Cycle) : TopologicalSpace.Opens ℂ where
   carrier := Subtype.val '' {z : {z : ℂ // z ∉ trace C} | windingNumber z C = 1}
   is_open' := (isCompact_trace C).isClosed.isOpen_compl.isOpenMap_subtypeVal _
     ((isLocallyConstant_windingNumber C).isOpen_fiber 1)
 
-/-- Membership in `windingOneOpen C` means avoiding `trace C` with winding number `1`. -/
+/-- Membership in {lean}`windingOneOpen C` means avoiding {lean}`trace C` with winding number $`1`.
+-/
 @[simp]
 theorem mem_windingOneOpen {C : Cycle} {z : ℂ} :
     z ∈ windingOneOpen C ↔ z ∉ trace C ∧ windingNumber z C = 1 := by
@@ -248,7 +257,7 @@ theorem windingNumber_eventually_zero_cocompact (C : Cycle) :
   · rw [windingNumber_eq_sum_support]
     exact Finset.sum_eq_zero fun γ hγ ↦ by rw [(hz γ hγ).2, mul_zero]
 
-/-- **Vanishing on an unbounded component.** If the connected component of a point in the
+/-- *Vanishing on an unbounded component.* If the connected component of a point in the
 complement of a contour cycle's trace is unbounded, then the cycle has winding number zero about
 that point. -/
 theorem windingNumber_eq_zero_of_unbounded_component {C : Cycle} {z : ℂ}
@@ -277,8 +286,8 @@ theorem windingWeight_eq_of_notMem (C : Contour.Cycle) {z : ℂ} (hz : z ∉ tra
     C.windingWeight z = (windingNumber z C).re :=
   indicator_of_mem hz _
 
-/-- Almost everywhere, the trace-zero winding weight of `C - D` equals
-`C.windingWeight - D.windingWeight`. -/
+/-- Almost everywhere, the trace-zero winding weight of $`C - D` equals
+{lean}`C.windingWeight - D.windingWeight`. -/
 theorem windingWeight_sub_ae (C D : Cycle) :
     (C - D).windingWeight =ᵐ[volume] C.windingWeight - D.windingWeight := by
   have hae (E : Cycle) : ∀ᵐ z ∂volume, z ∉ trace E :=
@@ -323,9 +332,9 @@ theorem indicator_windingWeight_eq_self (C : Contour.Cycle) {U : Set ℂ}
     · rw [C.windingWeight_eq_of_notMem ht,
         Contour.Cycle.isNullHomologous_iff.mp hindex z hz, Complex.zero_re]
 
-/-- If `C` lies in `U` and is null-homologous in `U`, then `tsupport C.windingWeight ⊆ U`.
-Compactness of `tsupport C.windingWeight` is given separately by
-`hasCompactSupport_windingWeight`. -/
+/-- If {lean}`C` lies in {lean}`U` and is null-homologous in {lean}`U`, then
+{lean}`tsupport C.windingWeight ⊆ U`. Compactness of {lean}`tsupport C.windingWeight` is given
+separately by {name}`hasCompactSupport_windingWeight`. -/
 theorem tsupport_windingWeight_subset (C : Cycle) {U : Set ℂ} (htrace : C.IsIn U)
     (hnull : C.IsNullHomologous U) : tsupport C.windingWeight ⊆ U := fun z hz ↦ by
   by_contra hzU

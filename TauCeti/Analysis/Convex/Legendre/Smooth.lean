@@ -14,52 +14,60 @@ import Mathlib.Analysis.Calculus.FDeriv.CompCLM
 import TauCeti.Analysis.Convex.Bregman
 import TauCeti.Analysis.Convex.SecondDeriv
 import TauCeti.Topology.Algebra.Module.BilinearForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The smooth Legendre transform
 
-Let `η` be a real function on a real normed space `E` whose second derivative is positive definite
-on a convex set `U`: `0 < D²η(u)(v, v)` for every `u ∈ U` and every `v ≠ 0`. Its derivative
-`Dη : E → StrongDual ℝ E` is then strictly monotone, hence injective, on `U`
-(`TauCeti.injOn_fderiv_of_fderiv_fderiv_pos`), and when `η` is differentiable on `U`, its Bregman
-divergence `η a − η b − Dη(b)(a − b)` is positive for `a ≠ b`
-(`TauCeti.bregmanDiv_pos_of_fderiv_fderiv_pos`). If moreover `E` is finite-dimensional, `U` is open
-and `η` is `C^{n+1}` with `n ≠ 0`, then each `D²η(u)` is invertible, and by the inverse function
-theorem `Dη` is a `C^n` change of variables from `U` onto the open set `Dη(U)` of the dual.
+Let $`\eta` be a real function on a real normed space $`E` whose second derivative is positive
+definite on a convex set $`U`: $`0 < D^2\eta(u)(v, v)` for every $`u \in U` and every $`v \ne 0`.
+Its derivative $`D\eta : E \to \operatorname{StrongDual}_{\mathbb{R}}(E)` is then strictly monotone,
+hence injective, on $`U` ({name}`TauCeti.injOn_fderiv_of_fderiv_fderiv_pos`), and when $`\eta` is
+differentiable on $`U`, its Bregman divergence $`\eta(a) - \eta(b) - D\eta(b)(a - b)` is positive
+for $`a \ne b` ({name}`TauCeti.bregmanDiv_pos_of_fderiv_fderiv_pos`). If moreover $`E` is
+finite-dimensional, $`U` is open and $`\eta` is $`C^{n+1}` with $`n \ne 0`, then each $`D^2\eta(u)`
+is invertible, and by the inverse function theorem $`D\eta` is a $`C^n` change of variables from
+$`U` onto the open set $`D\eta(U)` of the dual.
 
-The **Legendre transform** of `η` on `U` is `η*(w) = w(u) − η(u)` for `w = Dη(u)`, `u ∈ U`
-(`TauCeti.legendreTransformOn`). If `η` is convex on `U` and differentiable at every point of
-`U`, it is the largest value of `a ↦ w(a) − η(a)` on `U`, attained at `u`: the Legendre–Fenchel
-conjugate (`TauCeti.fenchelConjugate`) of the restriction of `η` to `U`, evaluated at the slopes of
-`η`. Its calculus needs no convexity: for `η` of class `C^{n+1}`, `n ≠ 0`, on an open subset `U` of
-a Banach space, with `Dη` injective on `U` and every `D²η(u)` invertible, `η*` is `C^{n+1}` on
-`Dη(U)`, its derivative at `Dη(u)` is `u` seen in the double dual, `Dη*(Dη(u))(w) = w(u)`, and its
-second derivative there is `D²η(u)⁻¹`, positive definite when `D²η(u)` is. The first derivative at
-`Dη(u)` only needs `η` to be `C²` near `u`, `Dη` injective near `u` and `D²η(u)` invertible.
+The *Legendre transform* of $`\eta` on $`U` is $`\eta\cdot(w) = w(u) - \eta(u)` for $`w = D\eta(u)`,
+$`u \in U` ({forward}`TauCeti.legendreTransformOn`). If $`\eta` is convex on $`U` and differentiable
+at every point of $`U`, it is the largest value of $`a \mapsto w(a) - \eta(a)` on $`U`, attained at
+$`u`: the Legendre–Fenchel conjugate ({name}`TauCeti.fenchelConjugate`) of the restriction of
+$`\eta` to $`U`, evaluated at the slopes of $`\eta`. Its calculus needs no convexity: for $`\eta` of
+class $`C^{n+1}`, $`n \ne 0`, on an open subset $`U` of a Banach space, with $`D\eta` injective on
+$`U` and every $`D^2\eta(u)` invertible, $`\eta^*` is $`C^{n+1}` on $`D\eta(U)`, its derivative at
+$`D\eta(u)` is $`u` seen in the double dual, $`D\eta^*(D\eta(u))(w) = w(u)`, and its second
+derivative there is $`D^2\eta(u)^{-1}`, positive definite when $`D^2\eta(u)` is. The first
+derivative at $`D\eta(u)` only needs $`\eta` to be $`C^2` near $`u`, $`D\eta` injective near $`u`
+and $`D^2\eta(u)` invertible.
 
-For a system of conservation laws with a strictly convex entropy `η`, the slopes `w = Dη(u)` are
-the *entropy variables*. In them the system takes Godunov's symmetric form
-`∂ₜ ∇η*(w) + Σⱼ ∂ⱼ ∇ψⱼ(w) = 0`, whose time potential is the Legendre transform `η*`.
+For a system of conservation laws with a strictly convex entropy $`\eta`, the slopes $`w = D\eta(u)`
+are the _entropy variables_. In them the system takes Godunov's symmetric form
+$`\partial_t \nabla\eta^*(w) + \sum_j \partial_j \nabla\psi_j(w) = 0`, whose time potential is the
+Legendre transform $`\eta^*`.
 
 ## Main results
 
-* `TauCeti.exists_openPartialHomeomorph_fderiv`: `Dη` is an open partial homeomorphism from `U`
-  onto `Dη(U)` with `C^n` inverse.
-* `TauCeti.legendreTransformOn_fderiv`, `TauCeti.isGreatest_legendreTransformOn`: the value of the
-  Legendre transform at a slope, and its characterization as a maximum.
-* `TauCeti.legendreTransformOn_fderiv_eq_fenchelConjugate`: at a slope, the Legendre transform is
-  the Legendre–Fenchel conjugate of `η` restricted to `U`.
-* `TauCeti.hasFDerivAt_legendreTransformOn`, `TauCeti.hasFDerivAt_fderiv_legendreTransformOn`,
-  `TauCeti.fderiv_fderiv_legendreTransformOn_apply_self_pos`,
-  `TauCeti.contDiffOn_legendreTransformOn`: the derivatives and regularity of `η*`.
+* {forward}`TauCeti.exists_openPartialHomeomorph_fderiv`: $`D\eta` is an open partial homeomorphism
+  from $`U` onto $`D\eta(U)` with $`C^n` inverse.
+* {forward}`TauCeti.legendreTransformOn_fderiv`, {forward}`TauCeti.isGreatest_legendreTransformOn`:
+  the value of the Legendre transform at a slope, and its characterization as a maximum.
+* {forward}`TauCeti.legendreTransformOn_fderiv_eq_fenchelConjugate`: at a slope, the Legendre
+  transform is the Legendre–Fenchel conjugate of $`\eta` restricted to $`U`.
+* {forward}`TauCeti.hasFDerivAt_legendreTransformOn`,
+  {forward}`TauCeti.hasFDerivAt_fderiv_legendreTransformOn`,
+  {forward}`TauCeti.fderiv_fderiv_legendreTransformOn_apply_self_pos`,
+  {forward}`TauCeti.contDiffOn_legendreTransformOn`: the derivatives and regularity of $`\eta^*`.
 
 ## References
 
-* R. T. Rockafellar, *Convex Analysis*, Princeton University Press, 1970, §26 (Theorem 26.5: the
+* R. T. Rockafellar, _Convex Analysis_, Princeton University Press, 1970, §26 (Theorem 26.5: the
   gradient of a convex function of Legendre type is a homeomorphism onto the interior of the domain
   of the conjugate, whose gradient is its inverse).
-* S. K. Godunov, *An interesting class of quasilinear systems*, Dokl. Akad. Nauk SSSR 139 (1961).
-* C. M. Dafermos, *Hyperbolic Conservation Laws in Continuum Physics*, 4th ed., Springer, 2016,
+* S. K. Godunov, _An interesting class of quasilinear systems_, Dokl. Akad. Nauk SSSR 139 (1961).
+* C. M. Dafermos, _Hyperbolic Conservation Laws in Continuum Physics_, 4th ed., Springer, 2016,
   Chapter 3 (entropy variables and the symmetric form of Godunov and Mock).
 -/
 
@@ -76,10 +84,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {η : E → ℝ}
 
 section Inverse
 
-/-- **The derivative of a strictly convex function is a change of variables.** If `η` is
-`C^{n+1}`, `n ≠ 0`, on a convex open subset `U` of a finite-dimensional space, with positive
-definite second derivative, then `Dη` is an open partial homeomorphism from `U` onto the open set
-`Dη(U)`, with `C^n` inverse. -/
+/-- *The derivative of a strictly convex function is a change of variables.* If {lean}`η` is
+$`C^{n+1}`, $`n \ne 0`, on a convex open subset {lean}`U` of a finite-dimensional space, with
+positive definite second derivative, then $`D\eta` is an open partial homeomorphism from {lean}`U`
+onto the open set $`D\eta(U)`, with $`C^n` inverse. -/
 theorem exists_openPartialHomeomorph_fderiv [FiniteDimensional ℝ E] {n : WithTop ℕ∞}
     (hU : IsOpen U) (hUc : Convex ℝ U) (hη : ContDiffOn ℝ (n + 1) η U) (hn : n ≠ 0)
     (hpos : ∀ u ∈ U, ∀ v, v ≠ 0 → 0 < fderiv ℝ (fderiv ℝ η) u v v) :
@@ -93,11 +101,11 @@ end Inverse
 
 section Legendre
 
-/-- The **Legendre transform** of `η` on `U`: at a slope `w = Dη(u)` with `u ∈ U`, it is
-`w(u) − η(u)`, where `u` is recovered as `invFunOn (fderiv ℝ η) U w`. Off the set of slopes
-`Dη(U)` its value carries no meaning. When `η` is convex on `U` and differentiable at every point
-of `U`, this is the largest value of `a ↦ w(a) − η(a)` on `U`
-(`TauCeti.isGreatest_legendreTransformOn`). -/
+/-- The *Legendre transform* of {lean}`η` on {lean}`U`: at a slope $`w = D\eta(u)` with $`u \in U`,
+it is $`w(u) - \eta(u)`, where $`u` is recovered as {lean}`invFunOn (fderiv ℝ η) U w`. Off the set
+of slopes $`D\eta(U)` its value carries no meaning. When {lean}`η` is convex on {lean}`U` and
+differentiable at every point of {lean}`U`, this is the largest value of $`a \mapsto w(a) - \eta(a)`
+on {lean}`U` ({forward}`TauCeti.isGreatest_legendreTransformOn`). -/
 def legendreTransformOn (η : E → ℝ) (U : Set E) (w : StrongDual ℝ E) : ℝ :=
   w (invFunOn (fderiv ℝ η) U w) - η (invFunOn (fderiv ℝ η) U w)
 
@@ -106,15 +114,15 @@ theorem legendreTransformOn_def (η : E → ℝ) (U : Set E) (w : StrongDual ℝ
       w (invFunOn (fderiv ℝ η) U w) - η (invFunOn (fderiv ℝ η) U w) :=
   (rfl)
 
-/-- The Legendre transform at the slope `Dη(u)` is `Dη(u)(u) − η(u)`, when `Dη` is injective on
-`U`. -/
+/-- The Legendre transform at the slope $`D\eta(u)` is $`D\eta(u)(u) - \eta(u)`, when $`D\eta` is
+injective on {lean}`U`. -/
 theorem legendreTransformOn_fderiv (hinj : InjOn (fderiv ℝ η) U) {u : E} (hu : u ∈ U) :
     legendreTransformOn η U (fderiv ℝ η u) = fderiv ℝ η u u - η u := by
   rw [legendreTransformOn_def, hinj.leftInvOn_invFunOn hu]
 
-/-- **The Legendre transform is a maximum.** If `η` is convex on `U` and differentiable at every
-point of `U`, then at the slope `Dη(b)`, `b ∈ U`, the Legendre transform is the largest value of
-`a ↦ Dη(b)(a) − η(a)` on `U`. -/
+/-- *The Legendre transform is a maximum.* If {lean}`η` is convex on {lean}`U` and differentiable at
+every point of {lean}`U`, then at the slope $`D\eta(b)`, $`b \in U`, the Legendre transform is the
+largest value of $`a \mapsto D\eta(b)(a) - \eta(a)` on {lean}`U`. -/
 theorem isGreatest_legendreTransformOn (hη : ConvexOn ℝ U η)
     (hd : ∀ u ∈ U, DifferentiableAt ℝ η u) {b : E} (hb : b ∈ U) :
     IsGreatest ((fun a ↦ fderiv ℝ η b a - η a) '' U) (legendreTransformOn η U (fderiv ℝ η b)) := by
@@ -129,9 +137,9 @@ theorem isGreatest_legendreTransformOn (hη : ConvexOn ℝ U η)
   dsimp only
   linarith
 
-/-- **The Legendre transform is the Legendre–Fenchel conjugate** of the restriction of `η` to `U`,
-extended by `⊤` off `U`, at the slope `Dη(b)`, `b ∈ U`, when `η` is convex on `U` and
-differentiable at every point of `U`. -/
+/-- *The Legendre transform is the Legendre–Fenchel conjugate* of the restriction of {lean}`η` to
+{lean}`U`, extended by {lean}`(⊤ : EReal)` off {lean}`U`, at the slope $`D\eta(b)`, $`b \in U`, when
+{lean}`η` is convex on {lean}`U` and differentiable at every point of {lean}`U`. -/
 theorem legendreTransformOn_fderiv_eq_fenchelConjugate [DecidablePred (· ∈ U)]
     (hη : ConvexOn ℝ U η) (hd : ∀ u ∈ U, DifferentiableAt ℝ η u) {b : E} (hb : b ∈ U) :
     (legendreTransformOn η U (fderiv ℝ η b) : EReal) =
@@ -151,10 +159,10 @@ theorem legendreTransformOn_fderiv_eq_fenchelConjugate [DecidablePred (· ∈ U)
 
 variable [CompleteSpace E]
 
-/-- **The derivative of the Legendre transform inverts `Dη`.** Let `η` be `C²` near a point `u` of
-a Banach space, with `Dη` injective on a neighbourhood `U` of `u` and `D²η(u)` invertible. At the
-slope `Dη(u)`, the derivative of the Legendre transform is `u`, seen in the double dual:
-`Dη*(Dη(u))(w) = w(u)`. -/
+/-- *The derivative of the Legendre transform inverts $`D\eta`.* Let {lean}`η` be $`C^2` near a
+point {lean}`u` of a Banach space, with $`D\eta` injective on a neighbourhood {lean}`U` of {lean}`u`
+and $`D^2\eta(u)` invertible. At the slope $`D\eta(u)`, the derivative of the Legendre transform is
+{lean}`u`, seen in the double dual: $`D\eta^*(D\eta(u))(w) = w(u)`. -/
 theorem hasFDerivAt_legendreTransformOn {u : E} (hU : U ∈ 𝓝 u) (hη : ContDiffAt ℝ 2 η u)
     (hinj : InjOn (fderiv ℝ η) U) (hinv : (fderiv ℝ (fderiv ℝ η) u).IsInvertible) :
     HasFDerivAt (legendreTransformOn η U) (ContinuousLinearMap.apply ℝ ℝ u) (fderiv ℝ η u) := by
@@ -174,15 +182,15 @@ theorem hasFDerivAt_legendreTransformOn {u : E} (hU : U ∈ 𝓝 u) (hη : ContD
     simp [hgu]
   · exact legendreTransformOn_def η U w
 
-/-- At the slope `Dη(u)`, the derivative of the Legendre transform is `u`, seen in the double
-dual. -/
+/-- At the slope $`D\eta(u)`, the derivative of the Legendre transform is {lean}`u`, seen in the
+double dual. -/
 theorem fderiv_legendreTransformOn {u : E} (hU : U ∈ 𝓝 u) (hη : ContDiffAt ℝ 2 η u)
     (hinj : InjOn (fderiv ℝ η) U) (hinv : (fderiv ℝ (fderiv ℝ η) u).IsInvertible) :
     fderiv ℝ (legendreTransformOn η U) (fderiv ℝ η u) = ContinuousLinearMap.apply ℝ ℝ u :=
   (hasFDerivAt_legendreTransformOn hU hη hinj hinv).fderiv
 
-/-- On the set of slopes, the derivative of the Legendre transform is the inverse of `Dη`, seen in
-the double dual. -/
+/-- On the set of slopes, the derivative of the Legendre transform is the inverse of $`D\eta`, seen
+in the double dual. -/
 theorem eqOn_fderiv_legendreTransformOn (hU : IsOpen U) (hη : ContDiffOn ℝ 2 η U)
     (hinj : InjOn (fderiv ℝ η) U) (hinv : ∀ u ∈ U, (fderiv ℝ (fderiv ℝ η) u).IsInvertible) :
     EqOn (fderiv ℝ (legendreTransformOn η U))
@@ -191,9 +199,9 @@ theorem eqOn_fderiv_legendreTransformOn (hU : IsOpen U) (hη : ContDiffOn ℝ 2 
   simp only [fderiv_legendreTransformOn (hU.mem_nhds hu) (hη.contDiffAt (hU.mem_nhds hu)) hinj
     (hinv u hu), hinj.leftInvOn_invFunOn hu]
 
-/-- **The second derivative of the Legendre transform is the inverse of the second derivative of
-`η`.** At the slope `Dη(u)`, the derivative of `Dη*` is `D²η(u)⁻¹`, followed by the inclusion of
-`E` in its double dual. -/
+/-- *The second derivative of the Legendre transform is the inverse of the second derivative of
+{lean}`η`.* At the slope $`D\eta(u)`, the derivative of $`D\eta^*` is $`D^2\eta(u)^{-1}`, followed
+by the inclusion of {lean}`E` in its double dual. -/
 theorem hasFDerivAt_fderiv_legendreTransformOn (hU : IsOpen U) (hη : ContDiffOn ℝ 2 η U)
     (hinj : InjOn (fderiv ℝ η) U) (hinv : ∀ u ∈ U, (fderiv ℝ (fderiv ℝ η) u).IsInvertible)
     {u : E} (hu : u ∈ U) :
@@ -212,8 +220,8 @@ theorem hasFDerivAt_fderiv_legendreTransformOn (hU : IsOpen U) (hη : ContDiffOn
   exact eventually_of_mem (hW.mem_nhds (mem_image_of_mem _ hu))
     (eqOn_fderiv_legendreTransformOn hU hη hinj hinv)
 
-/-- **The second derivative of the Legendre transform is positive definite at `Dη(u)`** when that
-of `η` is at `u`. -/
+/-- *The second derivative of the Legendre transform is positive definite at $`D\eta(u)`* when that
+of {lean}`η` is at {lean}`u`. -/
 theorem fderiv_fderiv_legendreTransformOn_apply_self_pos (hU : IsOpen U)
     (hη : ContDiffOn ℝ 2 η U) (hinj : InjOn (fderiv ℝ η) U)
     (hinv : ∀ u ∈ U, (fderiv ℝ (fderiv ℝ η) u).IsInvertible) {u : E} (hu : u ∈ U)
@@ -226,9 +234,10 @@ theorem fderiv_fderiv_legendreTransformOn_apply_self_pos (hU : IsOpen U)
   rw [← hH, ContinuousLinearMap.inverse_equiv]
   simpa using h
 
-/-- **The Legendre transform is as smooth as `η`.** Let `η` be `C^{n+1}`, `n ≠ 0`, on an open set
-`U` of a Banach space, with `Dη` injective on `U` and `D²η` invertible at every point of `U`. Then
-its Legendre transform is `C^{n+1}` on the open set of slopes `Dη(U)`. -/
+/-- *The Legendre transform is as smooth as {lean}`η`.* Let {lean}`η` be $`C^{n+1}`, $`n \ne 0`, on
+an open set {lean}`U` of a Banach space, with $`D\eta` injective on {lean}`U` and $`D^2\eta`
+invertible at every point of {lean}`U`. Then its Legendre transform is $`C^{n+1}` on the open set of
+slopes $`D\eta(U)`. -/
 theorem contDiffOn_legendreTransformOn {n : WithTop ℕ∞} (hU : IsOpen U)
     (hη : ContDiffOn ℝ (n + 1) η U) (hn : n ≠ 0) (hinj : InjOn (fderiv ℝ η) U)
     (hinv : ∀ u ∈ U, (fderiv ℝ (fderiv ℝ η) u).IsInvertible) :

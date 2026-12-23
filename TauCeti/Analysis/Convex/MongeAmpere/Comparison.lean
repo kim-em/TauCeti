@@ -11,6 +11,8 @@ import TauCeti.Analysis.Convex.Function.Topology
 import TauCeti.Analysis.Convex.MongeAmpere.Affine
 import TauCeti.Topology.Frontier
 
+set_option doc.verso true
+
 /-!
 # The comparison principle for the Monge–Ampère equation
 
@@ -21,7 +23,7 @@ Monge–Ampère measures `MA_u` and `MA_v` (of `u` and `v` extended by `⊤` off
 * If `u ≤ v` on `Ω` and `v ≤ u` on the frontier of `Ω`, then every subgradient of `v` relative
   to `Ω` is a subgradient of `u` relative to `Ω`, so `MA_v(Ω) ≤ MA_u(Ω)`: the lower function
   carries more Monge–Ampère mass.
-* **The comparison principle.** If `MA_u ≤ MA_v` and `v ≤ u` on the frontier of `Ω`, then
+* *The comparison principle.* If `MA_u ≤ MA_v` and `v ≤ u` on the frontier of `Ω`, then
   `v ≤ u` on `Ω`. Hence a convex function on `Ω`, continuous on the closure, is determined by
   its Monge–Ampère measure and its boundary values; this is the uniqueness half of the
   Dirichlet problem for the Monge–Ampère equation.
@@ -42,7 +44,7 @@ impossible.
 
 * `TauCeti.mongeAmpereMeasure_le_of_le_of_le_frontier` — a convex function lying below
   another, with the reverse inequality on the frontier, has larger Monge–Ampère mass;
-* `TauCeti.le_of_mongeAmpereMeasure_le_of_le_frontier` — **the comparison principle**;
+* `TauCeti.le_of_mongeAmpereMeasure_le_of_le_frontier` — *the comparison principle*;
 * `TauCeti.eqOn_of_mongeAmpereMeasure_eq_of_eqOn_frontier` — two convex functions with the same
   Monge–Ampère measure and the same boundary values agree.
 * `TauCeti.abs_sub_le_of_smul_le_mongeAmpereMeasure_le_smul` — two-sided measure bounds give a
@@ -50,13 +52,14 @@ impossible.
 
 ## References
 
-* C. E. Gutiérrez, *The Monge–Ampère Equation*, 2nd ed., Progress in Nonlinear Differential
+* C. E. Gutiérrez, _The Monge–Ampère Equation_, 2nd ed., Progress in Nonlinear Differential
   Equations and Their Applications 89, Birkhäuser, 2016, §1.4.
-* A. Figalli, *The Monge–Ampère Equation and Its Applications*, Zurich Lectures in Advanced
+* A. Figalli, _The Monge–Ampère Equation and Its Applications_, Zurich Lectures in Advanced
   Mathematics, EMS, 2017, Chapter 2.
 * G. De Philippis and A. Figalli, [The Monge–Ampère equation and its link to optimal
   transportation](https://arxiv.org/abs/1310.6167v1), §2.4, the perturbation argument.
-* The density bracketing follows the [KLS formalization](https://github.com/human-ai-mathematics/kls-lean/blob/9cde7938fc09cd017519c7c8a498bee99c12f717/formalization/FunctionalInequalities/Analysis/Convex/Alexandrov/Comparison.lean#L404).
+* The density bracketing follows the [KLS
+  formalization](https://github.com/human-ai-mathematics/kls-lean/blob/9cde7938fc09cd017519c7c8a498bee99c12f717/formalization/FunctionalInequalities/Analysis/Convex/Alexandrov/Comparison.lean#L404).
 -/
 
 public section
@@ -70,9 +73,9 @@ open scoped Topology ENNReal Pointwise
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {Ω : Set E} [DecidablePred (· ∈ Ω)] {u v : E → ℝ}
 
-/-- A contradiction from a set of large measure: let `MAu ≤ MAv` and `MAw = r • MAv` be measures
-with `r > 1`, and `G` a set with `MAv G < ∞`. If `MAu G = μ Su` and `MAw G = μ Sw` with `Sw ⊆ Su`
-and `0 < μ Su`, then `False`. -/
+/-- A contradiction from a set of large measure: let {lean}`MAu ≤ MAv` and {lean}`MAw = r • MAv` be
+measures with $`r > 1`, and {lean}`G` a set with {lean}`MAv G < ∞`. If {lean}`MAu G = μ Su` and
+{lean}`MAw G = μ Sw` with {lean}`Sw ⊆ Su` and {lean}`0 < μ Su`, then {name}`False`. -/
 private theorem _root_.MeasureTheory.Measure.false_of_subset_of_pos {X : Type*}
     [MeasurableSpace X] (μ : Measure X)
     {G Su Sw : Set X} {MAu MAv MAw : Measure X} {r : ℝ≥0∞} (hr : 1 < r) (hMA : MAu ≤ MAv)
@@ -86,11 +89,12 @@ private theorem _root_.MeasureTheory.Measure.false_of_subset_of_pos {X : Type*}
   rw [one_mul] at this
   exact (this.trans_le (h₁.trans h₂)).false
 
-/-- **A lower convex function with the reverse boundary inequality has more Monge–Ampère mass.**
-Let `Ω` be a bounded open set, and let `u` and `v` be convex on `Ω` and continuous on its
-closure, with `u ≤ v` on `Ω` and `v ≤ u` on the frontier of `Ω`. Then `MA_v(Ω) ≤ MA_u(Ω)` for
-the Monge–Ampère measures of `u` and `v` (extended by `⊤` off `Ω`) with respect to any measure
-`μ` absolutely continuous with respect to an additive Haar measure. -/
+/-- *A lower convex function with the reverse boundary inequality has more Monge–Ampère mass.* Let
+{lean}`Ω` be a bounded open set, and let {lean}`u` and {lean}`v` be convex on {lean}`Ω` and
+continuous on its closure, with $`u \le v` on {lean}`Ω` and $`v \le u` on the frontier of {lean}`Ω`.
+Then $`\operatorname{MA}_v(\Omega) \le \operatorname{MA}_u(\Omega)` for the Monge–Ampère measures of
+{lean}`u` and {lean}`v` (extended by $`\top` off {lean}`Ω`) with respect to any measure {lean}`μ`
+absolutely continuous with respect to an additive Haar measure. -/
 theorem mongeAmpereMeasure_le_of_le_of_le_frontier (μ : Measure E) {ν : Measure E}
     [ν.IsAddHaarMeasure] (hμ : μ ≪ ν) (hΩo : IsOpen Ω) (hΩ : Bornology.IsBounded Ω)
     (hu : ConvexOn ℝ Ω u) (hv : ConvexOn ℝ Ω v) (huc : ContinuousOn u (closure Ω))
@@ -107,10 +111,11 @@ theorem mongeAmpereMeasure_le_of_le_of_le_frontier (μ : Measure E) {ν : Measur
   exact mem_biUnion ⟨hx₁, hx₁⟩ (by simpa using h)
 
 omit [MeasurableSpace E] [BorelSpace E] [DecidablePred (· ∈ Ω)] in
-/-- Let `u` be convex on `Ω`, and let `G ⊆ Ω` be a bounded open set on whose closure `u` and `w`
-are continuous, with `w ≤ u` on the frontier of `G`. If `p` is a subgradient of `w` relative to
-`G` at `y ∈ G` and `‖q‖ * diam G ≤ w y - u y`, then `p + q` is a subgradient of `u` relative to
-`Ω` at some point of `G`. -/
+/-- Let {lean}`u` be convex on {lean}`Ω`, and let $`G \subseteq \Omega` be a bounded open set on
+whose closure {lean}`u` and {lean}`w` are continuous, with $`w \le u` on the frontier of {lean}`G`.
+If {lean}`p` is a subgradient of {lean}`w` relative to {lean}`G` at $`y \in G` and
+{lean}`‖q‖ * diam G ≤ w y - u y`, then $`p + q` is a subgradient of {lean}`u` relative to {lean}`Ω`
+at some point of {lean}`G`. -/
 private theorem add_mem_biUnion_of_forall_frontier_le (hu : ConvexOn ℝ Ω u) {w : E → ℝ}
     {G : Set E} (hGo : IsOpen G) (hGΩ : G ⊆ Ω) (hGb : Bornology.IsBounded G)
     (huc : ContinuousOn u (closure G)) (hwc : ContinuousOn w (closure G))
@@ -127,9 +132,9 @@ private theorem add_mem_biUnion_of_forall_frontier_le (hu : ConvexOn ℝ Ω u) {
     simpa only [LinearMap.flip_apply, innerₗ_apply_apply] using h' x' hx'
 
 omit [DecidablePred (· ∈ Ω)] in
-/-- A convex function on an open set `Ω` has a subgradient relative to `Ω` at some point of every
-nonempty open subset `G` of `Ω`: by Rademacher's theorem it is differentiable at some point of
-`G`, and its gradient there is a subgradient. -/
+/-- A convex function on an open set {lean}`Ω` has a subgradient relative to {lean}`Ω` at some point
+of every nonempty open subset {lean}`G` of {lean}`Ω`: by Rademacher's theorem it is differentiable
+at some point of {lean}`G`, and its gradient there is a subgradient. -/
 private theorem exists_mem_forall_add_inner_le (hv : ConvexOn ℝ Ω v) {G : Set E} (hGo : IsOpen G)
     (hGΩ : G ⊆ Ω) (hG : G.Nonempty) :
     ∃ x ∈ G, ∃ p, ∀ x' ∈ Ω, v x + inner ℝ (x' - x) p ≤ v x' := by
@@ -150,10 +155,10 @@ private theorem exists_mem_forall_add_inner_le (hv : ConvexOn ℝ Ω v) {G : Set
 variable [Nontrivial E] (μ : Measure E) [μ.IsAddHaarMeasure]
 
 omit [Nontrivial E] in
-/-- Let `w ≤ u` on the frontier of a bounded open subset `G` of `Ω` on which `u < w`, with `u`, `w`
-convex on `Ω` and continuous on its closure. Then the subgradient images of `u` and `w` over `G`
-(whose measures are the Monge–Ampère measures of `G`) satisfy `S_w ⊆ S_u`, and `S_u` contains a
-ball. -/
+/-- Let $`w \le u` on the frontier of a bounded open subset {lean}`G` of {lean}`Ω` on which
+$`u < w`, with {lean}`u`, {lean}`w` convex on {lean}`Ω` and continuous on its closure. Then the
+subgradient images of {lean}`u` and {lean}`w` over {lean}`G` (whose measures are the Monge–Ampère
+measures of {lean}`G`) satisfy $`S_w \subseteq S_u`, and $`S_u` contains a ball. -/
 private theorem _root_.MeasureTheory.Measure.exists_measure_eq_subset_ball (hΩo : IsOpen Ω)
     (hu : ConvexOn ℝ Ω u) {w : E → ℝ}
     (hwconv : ConvexOn ℝ Ω w) (huc : ContinuousOn u (closure Ω)) (hwc : ContinuousOn w (closure Ω))
@@ -189,11 +194,12 @@ private theorem _root_.MeasureTheory.Measure.exists_measure_eq_subset_ball (hΩo
     mongeAmpereMeasure_ite_apply μ hΩo hwconv AbsolutelyContinuous.rfl hGo.measurableSet,
     hsub, hball⟩
 
-/-- **The comparison principle for the Monge–Ampère equation.** Let `Ω` be a bounded open subset
-of a real inner product space `E` of finite dimension `n ≥ 1`, and let `u` and `v` be convex on
-`Ω` and continuous on its closure. If `MA_u ≤ MA_v` for their Aleksandrov Monge–Ampère measures
-(of `u` and `v` extended by `⊤` off `Ω`, with respect to an additive Haar measure `μ`) and
-`v ≤ u` on the frontier of `Ω`, then `v ≤ u` on `Ω`. -/
+/-- *The comparison principle for the Monge–Ampère equation.* Let {lean}`Ω` be a bounded open subset
+of a real inner product space {lean}`E` of finite dimension $`n \ge 1`, and let {lean}`u` and
+{lean}`v` be convex on {lean}`Ω` and continuous on its closure. If
+$`\operatorname{MA}_u \le \operatorname{MA}_v` for their Aleksandrov Monge–Ampère measures (of
+{lean}`u` and {lean}`v` extended by $`\top` off {lean}`Ω`, with respect to an additive Haar measure
+{lean}`μ`) and $`v \le u` on the frontier of {lean}`Ω`, then $`v \le u` on {lean}`Ω`. -/
 theorem le_of_mongeAmpereMeasure_le_of_le_frontier (hΩo : IsOpen Ω)
     (hΩ : Bornology.IsBounded Ω) (hu : ConvexOn ℝ Ω u) (hv : ConvexOn ℝ Ω v)
     (huc : ContinuousOn u (closure Ω)) (hvc : ContinuousOn v (closure Ω))
@@ -224,11 +230,12 @@ theorem le_of_mongeAmpereMeasure_le_of_le_frontier (hΩo : IsOpen Ω)
       AbsolutelyContinuous.rfl hGb.isCompact_closure ?_
     rwa [setOf_ite_ne_top, hΩo.interior_eq]
 
-/-- **Uniqueness for the Dirichlet problem for the Monge–Ampère equation.** Let `Ω` be a bounded
-open subset of a real inner product space of finite dimension `n ≥ 1`, and let `u` and `v` be
-convex on `Ω` and continuous on its closure. If `u` and `v` have the same Aleksandrov
-Monge–Ampère measure (extended by `⊤` off `Ω`, with respect to an additive Haar measure `μ`) and
-agree on the frontier of `Ω`, then they agree on `Ω`. -/
+/-- *Uniqueness for the Dirichlet problem for the Monge–Ampère equation.* Let {lean}`Ω` be a bounded
+open subset of a real inner product space of finite dimension $`n \ge 1`, and let {lean}`u` and
+{lean}`v` be convex on {lean}`Ω` and continuous on its closure. If {lean}`u` and {lean}`v` have the
+same Aleksandrov Monge–Ampère measure (extended by $`\top` off {lean}`Ω`, with respect to an
+additive Haar measure {lean}`μ`) and agree on the frontier of {lean}`Ω`, then they agree on
+{lean}`Ω`. -/
 theorem eqOn_of_mongeAmpereMeasure_eq_of_eqOn_frontier (hΩo : IsOpen Ω)
     (hΩ : Bornology.IsBounded Ω) (hu : ConvexOn ℝ Ω u) (hv : ConvexOn ℝ Ω v)
     (huc : ContinuousOn u (closure Ω)) (hvc : ContinuousOn v (closure Ω))
@@ -241,10 +248,11 @@ theorem eqOn_of_mongeAmpereMeasure_eq_of_eqOn_frontier (hΩo : IsOpen Ω)
     (le_of_mongeAmpereMeasure_le_of_le_frontier μ hΩo hΩ hu hv huc hvc hMA.le
       (fun _ hy => (hfr hy).ge) hx)
 
-/-- **Quantitative comparison.** On a bounded open set, suppose the convex potentials `u`
-and `v` are continuous on the closure and vanish on the frontier. If the Monge–Ampère
-measure of `v` is `ν` and that of `u` lies between `(1 - ε)^n • ν` and `(1 + ε)^n • ν`
-for `0 ≤ ε < 1`, then `|u - v| ≤ ε |v|` pointwise. -/
+/-- *Quantitative comparison.* On a bounded open set, suppose the convex potentials {lean}`u` and
+{lean}`v` are continuous on the closure and vanish on the frontier. If the Monge–Ampère measure of
+{lean}`v` is {lean}`ν` and that of {lean}`u` lies between $`(1 - \varepsilon)^n \cdot \nu` and
+$`(1 + \varepsilon)^n \cdot \nu` for $`0 \le \varepsilon < 1`, then $`|u - v| \le \varepsilon |v|`
+pointwise. -/
 theorem abs_sub_le_of_smul_le_mongeAmpereMeasure_le_smul
     (hΩ : IsOpen Ω) (hΩb : Bornology.IsBounded Ω)
     (hu : ConvexOn ℝ Ω u) (hv : ConvexOn ℝ Ω v)

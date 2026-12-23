@@ -11,32 +11,37 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import TauCeti.Algebra.Order.BigOperators.Sum.PrefixSumSign
 import TauCeti.Analysis.Convex.SupportingChord
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Jensen–Steffensen inequality
 
-Jensen's inequality `φ (∑ i, w i * x i) ≤ ∑ i, w i * φ (x i)` for a convex function `φ` holds for
-weights `w i ≥ 0` of total `1`. Steffensen observed that, when the points `x i` are ordered, the
-weights may be negative as long as all their prefix sums `W k = TauCeti.prefixSum k w` lie in
-`[0, 1]`.
+Jensen's inequality
+$`\varphi\left(\sum_i w(i) \cdot x(i)\right) \le \sum_i w(i) \cdot \varphi(x(i))` for a convex
+function $`\varphi` holds for weights $`w i \ge 0` of total $`1`. Steffensen observed that, when the
+points $`x(i)` are ordered, the weights may be negative as long as all their prefix sums $`W(k)`
+(that is, {name}`TauCeti.prefixSum` of $`k` and $`w`) lie in $`[0, 1]`.
 
-The proof uses two summations by parts. The first shows that the mean `m = ∑ i, w i * x i` lies
-between the first and the last point, hence in the domain of `φ`. A line through `(m, φ m)` lies
-below the graph of `φ` at all the points `x i`; subtracting it from `φ` leaves a convex
-function `ψ` with `ψ m = 0` and `0 ≤ ψ (x i)` at every sampled point. Along the monotone tuple,
-`ψ (x j) ≤ ψ (x i)` when `i ≤ j` and `x j ≤ m`, and `ψ (x i) ≤ ψ (x j)` when `i ≤ j` and
-`m < x i`. The second summation by parts shows `0 ≤ ∑ i, w i * ψ (x i)`, which is the claim.
+The proof uses two summations by parts. The first shows that the mean $`m = \sum_i w(i) \cdot x(i)`
+lies between the first and the last point, hence in the domain of $`\varphi`. A line through
+$`(m, \varphi m)` lies below the graph of $`\varphi` at all the points $`x(i)`; subtracting it from
+$`\varphi` leaves a convex function $`\psi` with $`\psi m = 0` and $`0 \le \psi(x(i))` at every
+sampled point. Along the monotone tuple, $`\psi(x(j)) \le \psi(x(i))` when $`i \le j` and
+$`x j \le m`, and $`\psi(x(i)) \le \psi(x(j))` when $`i \le j` and $`m < x(i)`. The second summation
+by parts shows $`0 \le \sum_i w(i) \cdot \psi(x(i))`, which is the claim.
 
 ## Main results
 
-* `ConvexOn.jensen_steffensen_of_monotone`: the inequality for a monotone tuple of points.
-* `ConvexOn.jensen_steffensen`: the inequality for a monotone or antitone tuple of points.
+* {forward}`ConvexOn.jensen_steffensen_of_monotone`: the inequality for a monotone tuple of points.
+* {forward}`ConvexOn.jensen_steffensen`: the inequality for a monotone or antitone tuple of points.
 
 ## References
 
-* P. S. Bullen, *Handbook of Means and Their Inequalities*, Kluwer, 2003, Chapter I, §4.3,
+* P. S. Bullen, _Handbook of Means and Their Inequalities_, Kluwer, 2003, Chapter I, §4.3,
   Theorem 20, pp. 37–38.
-* C. P. Niculescu and L.-E. Persson, *Convex Functions and Their Applications*, Springer, 2006,
+* C. P. Niculescu and L.-E. Persson, _Convex Functions and Their Applications_, Springer, 2006,
   Theorem 1.9.4, p. 57.
 -/
 
@@ -49,9 +54,10 @@ open Finset TauCeti
 variable {𝕜 : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] {n : ℕ} {s : Set 𝕜}
   {φ : 𝕜 → 𝕜} {w x : Fin n → 𝕜}
 
-/-- **The Jensen–Steffensen inequality** for a monotone tuple of points: if `φ` is convex on `s`,
-the points `x i ∈ s` are monotone in `i`, and the weights `w i`, of any sign, have total `1` and
-all prefix sums in `[0, 1]`, then `φ (∑ i, w i * x i) ≤ ∑ i, w i * φ (x i)`. -/
+/-- *The Jensen–Steffensen inequality* for a monotone tuple of points: if {lean}`φ` is convex on
+{lean}`s`, the points $`x i \in s` are monotone in $`i`, and the weights $`w(i)`, of any sign, have
+total $`1` and all prefix sums in $`[0, 1]`, then {lean}`φ (∑ i, w i * x i) ≤ ∑ i, w i * φ (x i)`.
+-/
 theorem jensen_steffensen_of_monotone (hφ : ConvexOn 𝕜 s φ) (hx : Monotone x)
     (hxs : ∀ i, x i ∈ s) (hw1 : ∑ i, w i = 1)
     (hW : ∀ k, 0 ≤ prefixSum k w ∧ prefixSum k w ≤ 1) :
@@ -99,9 +105,9 @@ theorem jensen_steffensen_of_monotone (hφ : ConvexOn 𝕜 s φ) (hx : Monotone 
   rw [hsum, hw1] at key
   linarith
 
-/-- **The Jensen–Steffensen inequality**: if `φ` is convex on `s`, the points `x i ∈ s` are
-monotone or antitone in `i`, and the weights `w i`, of any sign, have total `1` and all prefix
-sums in `[0, 1]`, then `φ (∑ i, w i * x i) ≤ ∑ i, w i * φ (x i)`. -/
+/-- *The Jensen–Steffensen inequality*: if {lean}`φ` is convex on {lean}`s`, the points $`x i \in s`
+are monotone or antitone in $`i`, and the weights $`w(i)`, of any sign, have total $`1` and all
+prefix sums in $`[0, 1]`, then {lean}`φ (∑ i, w i * x i) ≤ ∑ i, w i * φ (x i)`. -/
 theorem jensen_steffensen (hφ : ConvexOn 𝕜 s φ) (hx : Monotone x ∨ Antitone x)
     (hxs : ∀ i, x i ∈ s) (hw1 : ∑ i, w i = 1)
     (hW : ∀ k, 0 ≤ prefixSum k w ∧ prefixSum k w ≤ 1) :

@@ -11,36 +11,39 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import TauCeti.Analysis.Convex.Function.Basic
 import TauCeti.Analysis.Convex.Integral
 import TauCeti.Order.Interval.Set.Disjoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hermite–Hadamard inequality
 
-For `a < b` and a function `φ` convex on `[a, b]`, the mean value of `φ` over `[a, b]` lies
-between its value at the midpoint and the mean of its values at the endpoints:
+For $`a < b` and a function $`\varphi` convex on $`[a, b]`, the mean value of $`\varphi` over
+$`[a, b]` lies between its value at the midpoint and the mean of its values at the endpoints:
 
-`φ ((a + b) / 2) ≤ (b - a)⁻¹ ∫_a^b φ ≤ (φ a + φ b) / 2`.
+$`\varphi ((a + b) / 2) \le (b - a)^{-1} \int_a^b \varphi \le (\varphi a + \varphi b) / 2`.
 
-A convex function on `[a, b]` need not be continuous at the endpoints, but it is integrable on
-`[a, b]` (`ConvexOn.integrableOn_Icc`), so integrability is not a hypothesis.
+A convex function on $`[a, b]` need not be continuous at the endpoints, but it is integrable on
+$`[a, b]` ({name}`ConvexOn.integrableOn_Icc`), so integrability is not a hypothesis.
 
 ## Main results
 
-* `TauCeti.hermite_hadamard`: the Hermite–Hadamard inequality.
-* `ConvexOn.sub_mul_le_intervalIntegral_midpoint`: the lower bound without normalization.
-* `ConvexOn.sum_mul_le_intervalIntegral_midpoint`: the lower bound summed over separated
+* {forward}`TauCeti.hermite_hadamard`: the Hermite–Hadamard inequality.
+* {forward}`ConvexOn.sub_mul_le_intervalIntegral_midpoint`: the lower bound without normalization.
+* {forward}`ConvexOn.sum_mul_le_intervalIntegral_midpoint`: the lower bound summed over separated
   centered intervals.
 
 ## Implementation notes
 
-For `x ∈ [a, b]` the reflection `a + b - x` lies in `[a, b]`, and
-`2 φ ((a + b) / 2) ≤ φ x + φ (a + b - x) ≤ φ a + φ b` by `ConvexOn.two_mul_map_add_div_two_le` and
-`ConvexOn.map_add_map_add_sub_le`. Integrating over `[a, b]`, where the reflection
-preserves the integral, gives both inequalities.
+For $`x \in [a, b]` the reflection $`a + b - x` lies in $`[a, b]`, and
+$`2 \varphi ((a + b) / 2) \le \varphi x + \varphi (a + b - x) \le \varphi a + \varphi b` by
+{name}`ConvexOn.two_mul_map_add_div_two_le` and {name}`ConvexOn.map_add_map_add_sub_le`. Integrating
+over $`[a, b]`, where the reflection preserves the integral, gives both inequalities.
 
 ## References
 
-* P. S. Bullen, *A Dictionary of Inequalities*, Chapter I, Theorem 9 (p. 29).
-* C. P. Niculescu, L.-E. Persson, *Convex Functions and Their Applications*, 2nd ed., Springer
+* P. S. Bullen, _A Dictionary of Inequalities_, Chapter I, Theorem 9 (p. 29).
+* C. P. Niculescu, L.-E. Persson, _Convex Functions and Their Applications_, 2nd ed., Springer
   (2018), (1.32) (p. 60).
 -/
 
@@ -52,8 +55,9 @@ variable {a b : ℝ} {φ : ℝ → ℝ}
 
 namespace TauCeti
 
-/-- **The Hermite–Hadamard inequality**: for `a < b` and `φ` convex on `[a, b]`, the mean value
-of `φ` over `[a, b]` lies between `φ ((a + b) / 2)` and `(φ a + φ b) / 2`. -/
+/-- *The Hermite–Hadamard inequality*: for $`a < b` and {lean}`φ` convex on $`[a, b]`, the mean
+value of {lean}`φ` over $`[a, b]` lies between {lean}`φ ((a + b) / 2)` and {lean}`(φ a + φ b) / 2`.
+-/
 theorem hermite_hadamard (hab : a < b) (hφ : ConvexOn ℝ (Icc a b) φ) :
     φ ((a + b) / 2) ≤ (b - a)⁻¹ * ∫ x in a..b, φ x ∧
       (b - a)⁻¹ * ∫ x in a..b, φ x ≤ (φ a + φ b) / 2 := by
@@ -90,9 +94,9 @@ theorem ConvexOn.sub_mul_le_intervalIntegral_midpoint (hφ : ConvexOn ℝ (Icc a
   · simp
 
 /-- The weighted sum of midpoint values of a nonnegative convex function over separated centered
-intervals is bounded by the integral over the enclosing interval `[a, b]`. Each width `r j`
+intervals is bounded by the integral over the enclosing interval $`[a, b]`. Each width $`r(j)`
 is at most the distance to every other center. Negative widths are allowed, provided the
-function is nonnegative also at their centers, which may lie outside `[a, b]`. -/
+function is nonnegative also at their centers, which may lie outside $`[a, b]`. -/
 theorem ConvexOn.sum_mul_le_intervalIntegral_midpoint {ι : Type*} {s : Finset ι}
     {z r : ι → ℝ} (hφ : ConvexOn ℝ (Icc a b) φ) (hab : a ≤ b)
     (hφ₀ : ∀ t ∈ Icc a b, 0 ≤ φ t) (hneg : ∀ j ∈ s, r j < 0 → 0 ≤ φ (z j))

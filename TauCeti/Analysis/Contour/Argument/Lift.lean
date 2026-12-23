@@ -13,57 +13,66 @@ import TauCeti.Analysis.Contour.Curve.Distance
 import TauCeti.Analysis.SpecialFunctions.Complex.Arg
 import TauCeti.Topology.Circle.Degree
 import TauCeti.Topology.Order.Interval.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous argument lift for a point-avoiding curve
 
-For a curve `γ : ℝ → ℂ` continuous on `[a, b]` and avoiding a point `w`, the function
-`t ↦ γ t - w` is nowhere zero there, so on `[a, b]` it admits a real-valued *argument lift* `θ`,
-continuous on `[a, b]`, with `γ t - w = ‖γ t - w‖ · exp (i θ t)` for `t ∈ [a, b]`. This is the
-geometric heart of the integer-valuedness of the generalized winding number: for a closed
-curve the total argument change `θ b - θ a` is an integer multiple of `2π`.
+For a curve $`\gamma : \mathbb{R} \to \mathbb{C}` continuous on $`[a, b]` and avoiding a point $`w`,
+the function $`t \mapsto \gamma t - w` is nowhere zero there, so on $`[a, b]` it admits a
+real-valued _argument lift_ $`\theta`, continuous on $`[a, b]`, with
+$`\gamma t - w = \|\gamma t - w\| \cdot \exp (i \theta t)` for $`t \in [a, b]`. This is the
+geometric heart of the integer-valuedness of the generalized winding number: for a closed curve the
+total argument change $`\theta b - \theta a` is an integer multiple of $`2\pi`.
 
-The lift is built on a partition `a = s₀ ≤ ⋯ ≤ s_N = b` fine enough that each segment ratio
-`(γ t - w) / (γ (s j) - w)` stays within distance `1/2` of `1`, hence in `Complex.slitPlane`, where
-`Complex.log` extracts a single-valued argument; the segment contributions telescope to the global
-lift.
+The lift is built on a partition $`a = s_0 \le \cdots \le s_N = b` fine enough that each segment
+ratio $`(\gamma(t) - w) / (\gamma(s(j)) - w)` stays within distance $`1/2` of $`1`, hence in
+{name}`Complex.slitPlane`, where {name}`Complex.log` extracts a single-valued argument; the segment
+contributions telescope to the global lift.
 
-Mathlib's `Complex.exists_continuousOn_eqOn_exp_comp` already gives a continuous logarithm (hence
-argument) branch for a nowhere-zero continuous function on a simply connected open set. The explicit
-partition-and-`segRatio` construction here is retained because the downstream winding-number
-integral is evaluated segment by segment, which needs the partition data that the bare-existence
-API does not expose.
+Mathlib's
+{name (scope := "Mathlib.Analysis.Complex.BranchLogRoot")}`Complex.exists_continuousOn_eqOn_exp_comp`
+already gives a continuous logarithm (hence argument) branch for a nowhere-zero continuous function
+on a simply connected open set. The explicit
+partition-and-{forward (full := TauCeti.Contour.segRatio)}`segRatio` construction here is retained
+because the downstream winding-number integral is evaluated segment by segment, which needs the
+partition data that the bare-existence API does not expose.
 
 ## Main results
 
-* `TauCeti.Contour.exists_continuousOn_arg_lift_with_partition` — a real argument lift, continuous
-  on `[a, b]`, for a curve continuous there and avoiding `w`, plus a monotone partition witness.
-* `TauCeti.Contour.exists_continuousOn_eq_norm_mul_exp` and
-  `TauCeti.Contour.sub_eq_sub_of_eq_norm_mul_exp` — a curve continuous and nowhere zero on
-  `[a, b]` has a continuous argument there, and any two continuous arguments of a nowhere-zero
+* {forward}`TauCeti.Contour.exists_continuousOn_arg_lift_with_partition` — a real argument lift,
+  continuous on $`[a, b]`, for a curve continuous there and avoiding $`w`, plus a monotone partition
+  witness.
+* {forward}`TauCeti.Contour.exists_continuousOn_eq_norm_mul_exp` and
+  {forward}`TauCeti.Contour.sub_eq_sub_of_eq_norm_mul_exp` — a curve continuous and nowhere zero on
+  $`[a, b]` has a continuous argument there, and any two continuous arguments of a nowhere-zero
   function on a preconnected set have the same variation between two of its points.
-* `TauCeti.Contour.segRatio` and its evaluation lemmas — the segment-ratio building block used to
-  assemble the index integral downstream; `TauCeti.Contour.sum_im_log_segRatio_eq_zero_of_le` and
-  `TauCeti.Contour.sum_im_log_segRatio_eq_sum_of_le` evaluate the lift's segment sum before and
-  after the partition.
-* `TauCeti.Contour.exp_mul_I_congr_angle` — equal real angles have equal unit complex
+* {forward}`TauCeti.Contour.segRatio` and its evaluation lemmas — the segment-ratio building block
+  used to assemble the index integral downstream;
+  {forward}`TauCeti.Contour.sum_im_log_segRatio_eq_zero_of_le` and
+  {forward}`TauCeti.Contour.sum_im_log_segRatio_eq_sum_of_le` evaluate the lift's segment sum before
+  and after the partition.
+* {forward}`TauCeti.Contour.exp_mul_I_congr_angle` — equal real angles have equal unit complex
   exponentials.
-* `ContinuousOn.exists_continuousOn_circleMap_comp_eqOn` — a curve in a circle `sphere c r` is
-  `circleMap c r` composed with an angle function continuous on `[a, b]`.
-* `ContinuousOn.strictMonoOn_and_le_add_two_pi_or_strictAntiOn_and_le_add_two_pi` — an angle
-  function of a curve in a circle that is injective on `(a, b)` is strictly monotone or strictly
-  antitone on `[a, b]` with total turn at most `2π`.
-* `ContinuousOn.monotoneOn_and_eq_add_two_pi_or_antitoneOn_and_eq_add_two_pi` — if moreover
-  `a < b` and the curve is closed, the angle function is monotone or antitone with total turn
-  exactly `± 2π`.
-* `ContinuousOn.apply_eq_apply_of_injOn_Ioo_of_image_eq_sphere` — a continuous parametrization of
-  a circle that is injective on `(a, b)` is closed.
+* {forward}`ContinuousOn.exists_continuousOn_circleMap_comp_eqOn` — a curve in a circle
+  $`\operatorname{sphere}(c, r)` is {forward_lean}`circleMap c r` composed with an angle function
+  continuous on $`[a, b]`.
+* {forward}`ContinuousOn.strictMonoOn_and_le_add_two_pi_or_strictAntiOn_and_le_add_two_pi` — an
+  angle function of a curve in a circle that is injective on $`(a, b)` is strictly monotone or
+  strictly antitone on $`[a, b]` with total turn at most $`2\pi`.
+* {forward}`ContinuousOn.monotoneOn_and_eq_add_two_pi_or_antitoneOn_and_eq_add_two_pi` — if moreover
+  $`a < b` and the curve is closed, the angle function is monotone or antitone with total turn
+  exactly $`\pm 2\pi`.
+* {forward}`ContinuousOn.apply_eq_apply_of_injOn_Ioo_of_image_eq_sphere` — a continuous
+  parametrization of a circle that is injective on $`(a, b)` is closed.
 
 ## Provenance
 
-Adapted from `WindingInteger.lean` in the AINTLIB `LeanModularForms` development. Prerequisite for
+Adapted from the WindingInteger file in the AINTLIB LeanModularForms development. Prerequisite for
 the integer-valuedness and local constancy of the generalized winding number, hence for the homology
-Cauchy theorem (`homologyCauchyTheorem`) and the generalized residue theorem.
+Cauchy theorem (to be stated separately) and the generalized residue theorem.
 -/
 
 public section
@@ -77,10 +86,10 @@ namespace TauCeti.Contour
 
 /-! ### Partition lemma -/
 
-/-- For a continuous function `γ : ℝ → ℂ` avoiding `w` on a compact interval, there
-exists `δ > 0` such that on any sub-interval of length `< δ`, `γ` varies by less than
-half the minimum distance to `w`. This gives a partition where each segment of
-`γ - w` lies in a ball avoiding `0`. -/
+/-- For a continuous function $`\gamma : \mathbb{R} \to \mathbb{C}` avoiding {lean}`w` on a compact
+interval, there exists $`\delta > 0` such that on any sub-interval of length $`< \delta`, {lean}`γ`
+varies by less than half the minimum distance to {lean}`w`. This gives a partition where each
+segment of $`\gamma - w` lies in a ball avoiding $`0`. -/
 private theorem exists_uniform_modulus_avoiding {γ : ℝ → ℂ} {w : ℂ} {a b : ℝ} (hab : a ≤ b)
     (hγ : ContinuousOn γ (Icc a b)) (h_avoid : ∀ t ∈ Icc a b, γ t ≠ w) :
     ∃ δ' > 0, ∃ ρ > 0, (∀ t ∈ Icc a b, ρ ≤ ‖γ t - w‖) ∧
@@ -102,13 +111,14 @@ private theorem exists_uniform_modulus_avoiding {γ : ℝ → ℂ} {w : ℂ} {a 
 
 /-! ### Segment-ratio helpers
 
-The continuous argument lift below is assembled from a partition of `[a, b]`: on each segment the
-ratio `(γ t - w) / (γ (s j) - w)` lies within distance `1/2` of `1`, hence in `Complex.slitPlane`
-(via Mathlib's `Complex.ball_one_subset_slitPlane`), where `Complex.log` extracts a single-valued
-argument; the `Im (log ·)` contributions telescope across the partition. The definitions and lemmas
-supporting that construction follow. -/
+The continuous argument lift below is assembled from a partition of $`[a, b]`: on each segment the
+ratio $`(\gamma(t) - w) / (\gamma(s(j)) - w)` lies within distance $`1/2` of $`1`, hence in
+{name}`Complex.slitPlane` (via Mathlib's {name}`Complex.ball_one_subset_slitPlane`), where
+{name}`Complex.log` extracts a single-valued argument; the $`\operatorname{Im} (\log \cdot)`
+contributions telescope across the partition. The definitions and lemmas supporting that
+construction follow. -/
 
-/-- Helper: clamp `t` to `[s_j, s_{j+1}]`. For partition segment `j`. -/
+/-- Helper: clamp {lean}`t` to $`[s_j, s_{j+1}]`. For partition segment $`j`. -/
 private def segClamp (s_j s_jp1 t : ℝ) : ℝ := max s_j (min t s_jp1)
 
 @[fun_prop]
@@ -136,35 +146,36 @@ private theorem segClamp_eq_right {s_j s_jp1 t : ℝ} (h : s_j ≤ s_jp1) (ht : 
     segClamp s_j s_jp1 t = s_jp1 := by
   rw [segClamp, min_eq_right ht, max_eq_right h]
 
-/-- The **segment ratio** `(γ (segClamp s_j s_jp1 t) - w) / (γ s_j - w)`: on the partition segment
-`[s_j, s_{j+1}]` it measures `γ t - w` against its value at the left endpoint `s_j`, held constant
-in `t` outside the segment. Summing the `Complex.log`s of these ratios over a partition yields a
-continuous argument lift of `t ↦ γ t - w`. -/
+/-- The *segment ratio* {lean}`(γ (segClamp s_j s_jp1 t) - w) / (γ s_j - w)`: on the partition
+segment $`[s_j, s_{j+1}]` it measures {lean}`γ t - w` against its value at the left endpoint
+{lean}`s_j`, held constant in {lean}`t` outside the segment. Summing the {name}`Complex.log`s of
+these ratios over a partition yields a continuous argument lift of $`t \mapsto \gamma t - w`. -/
 noncomputable def segRatio (γ : ℝ → ℂ) (w : ℂ) (s_j s_jp1 t : ℝ) : ℂ :=
   (γ (segClamp s_j s_jp1 t) - w) / (γ s_j - w)
 
-/-- Before its segment (`t ≤ s_j`), the segment ratio equals `1`. -/
+/-- Before its segment ($`t \le s_j`), the segment ratio equals $`1`. -/
 theorem segRatio_eq_one_of_le {γ : ℝ → ℂ} {w : ℂ} {s_j s_jp1 t : ℝ}
     (ht : t ≤ s_j) (h_ne : γ s_j - w ≠ 0) :
     segRatio γ w s_j s_jp1 t = 1 := by
   rw [segRatio, segClamp_eq_left ht, div_self h_ne]
 
-/-- On its segment (`t ∈ [s_j, s_{j+1}]`), the segment ratio is `(γ t - w) / (γ s_j - w)` — the
-primary meaning of `segRatio`. -/
+/-- On its segment ($`t \in [s_j, s_{j+1}]`), the segment ratio is {lean}`(γ t - w) / (γ s_j - w)` —
+the primary meaning of {name}`segRatio`. -/
 theorem segRatio_eq_div_of_mem_Icc {γ : ℝ → ℂ} {w : ℂ} {s_j s_jp1 t : ℝ}
     (ht : t ∈ Set.Icc s_j s_jp1) :
     segRatio γ w s_j s_jp1 t = (γ t - w) / (γ s_j - w) := by
   rw [segRatio, segClamp_eq_self ht.1 ht.2]
 
-/-- After its segment (`s_{j+1} ≤ t`), the segment ratio equals the full endpoint ratio
-`(γ s_{j+1} - w) / (γ s_j - w)`. -/
+/-- After its segment ($`s_{j+1} \le t`), the segment ratio equals the full endpoint ratio
+$`(\gamma s_{j+1} - w) / (\gamma s_j - w)`. -/
 theorem segRatio_eq_endpoint_div_of_le {γ : ℝ → ℂ} {w : ℂ} {s_j s_jp1 t : ℝ}
     (h : s_j ≤ s_jp1) (ht : s_jp1 ≤ t) :
     segRatio γ w s_j s_jp1 t = (γ s_jp1 - w) / (γ s_j - w) := by
   rw [segRatio, segClamp_eq_right h ht]
 
-/-- Before a monotone partition starts (`t ≤ s 0`), every segment ratio is `1`, so the segment sum
-of arguments in the lift of `exists_continuousOn_arg_lift_with_partition` vanishes. -/
+/-- Before a monotone partition starts ({lean}`t ≤ s 0`), every segment ratio is $`1`, so the
+segment sum of arguments in the lift of {forward}`exists_continuousOn_arg_lift_with_partition`
+vanishes. -/
 theorem sum_im_log_segRatio_eq_zero_of_le {γ : ℝ → ℂ} {w : ℂ} {N : ℕ} {s : ℕ → ℝ} {t : ℝ}
     (hs : Monotone s) (h_ne : ∀ j < N, γ (s j) - w ≠ 0) (ht : t ≤ s 0) :
     ∑ j ∈ Finset.range N, (Complex.log (segRatio γ w (s j) (s (j + 1)) t)).im = 0 := by
@@ -172,9 +183,10 @@ theorem sum_im_log_segRatio_eq_zero_of_le {γ : ℝ → ℂ} {w : ℂ} {N : ℕ}
   rw [segRatio_eq_one_of_le (ht.trans (hs (Nat.zero_le j))) (h_ne j (Finset.mem_range.mp hj)),
     Complex.log_one, Complex.zero_im]
 
-/-- After a monotone partition ends (`s N ≤ t`), every segment ratio is its full endpoint ratio,
-so the segment sum of arguments in the lift of `exists_continuousOn_arg_lift_with_partition` is the
-sum of the arguments of the endpoint ratios. -/
+/-- After a monotone partition ends ({lean}`s N ≤ t`), every segment ratio is its full endpoint
+ratio, so the segment sum of arguments in the lift of
+{forward}`exists_continuousOn_arg_lift_with_partition` is the sum of the arguments of the endpoint
+ratios. -/
 theorem sum_im_log_segRatio_eq_sum_of_le {γ : ℝ → ℂ} {w : ℂ} {N : ℕ} {s : ℕ → ℝ} {t : ℝ}
     (hs : Monotone s) (ht : s N ≤ t) :
     ∑ j ∈ Finset.range N, (Complex.log (segRatio γ w (s j) (s (j + 1)) t)).im =
@@ -183,8 +195,9 @@ theorem sum_im_log_segRatio_eq_sum_of_le {γ : ℝ → ℂ} {w : ℂ} {N : ℕ} 
   rw [segRatio_eq_endpoint_div_of_le (hs (Nat.le_succ j))
     ((hs (Nat.succ_le_of_lt (Finset.mem_range.mp hj))).trans ht)]
 
-/-- For partition with mesh < δ' and segments [s_j, s_{j+1}] of length ≤ mesh,
-on the j-th segment, `γ(clamp t) - γ s_j` is small, so `segRatio j t ∈ ball(1, 1/2)`. -/
+/-- For partition with mesh < δ' and segments $`[s_j, s_{j+1}]` of length ≤ mesh,
+on the j-th segment, $`\gamma(\operatorname{clamp}(t)) - \gamma(s_j)` is small, so
+$`\operatorname{segRatio}_j(t) \in \operatorname{ball}(1, 1/2)`. -/
 private theorem segRatio_mem_ball_one {γ : ℝ → ℂ} {w : ℂ} {a b δ' ρ : ℝ} (hρ_pos : 0 < ρ)
     (h_dist_lb : ∀ t ∈ Icc a b, ρ ≤ ‖γ t - w‖) (h_unif : ∀ t s : ℝ, t ∈ Icc a b → s ∈ Icc a b →
       |t - s| < δ' → ‖γ t - γ s‖ < ρ / 2)
@@ -211,7 +224,7 @@ private theorem segRatio_mem_ball_one {γ : ℝ → ℂ} {w : ℂ} {a b δ' ρ :
     _ ≤ ‖γ s_j - w‖ / 2 := by linarith
     _ = 1 / 2 * ‖γ s_j - w‖ := by ring
 
-/-- Continuity of `t ↦ segRatio γ w s_j s_jp1 t` on `Icc a b`. -/
+/-- Continuity of {lean}`fun t ↦ segRatio γ w s_j s_jp1 t` on {lean}`Icc a b`. -/
 private theorem continuousOn_segRatio {γ : ℝ → ℂ} {a b : ℝ} (hγ : ContinuousOn γ (Icc a b))
     {w : ℂ} {s_j s_jp1 : ℝ} (hsj : s_j ∈ Icc a b) (hsjp1 : s_jp1 ∈ Icc a b) (h_le : s_j ≤ s_jp1) :
     ContinuousOn (fun t ↦ segRatio γ w s_j s_jp1 t) (Icc a b) := by
@@ -223,7 +236,8 @@ private theorem continuousOn_segRatio {γ : ℝ → ℂ} {a b : ℝ} (hγ : Cont
   exact ⟨hsj.1.trans (segClamp_mem_Icc s_j s_jp1 t h_le).1,
     (segClamp_mem_Icc s_j s_jp1 t h_le).2.trans hsjp1.2⟩
 
-/-- Combined: for partition with mesh < δ', `segRatio j t ∈ slitPlane`. -/
+/-- Combined: for partition with mesh < δ',
+$`\operatorname{segRatio}(j, t) \in \operatorname{slitPlane}`. -/
 private theorem segRatio_mem_slitPlane {γ : ℝ → ℂ} {w : ℂ} {a b δ' ρ : ℝ} (hρ_pos : 0 < ρ)
     (h_dist_lb : ∀ t ∈ Icc a b, ρ ≤ ‖γ t - w‖) (h_unif : ∀ t s : ℝ, t ∈ Icc a b → s ∈ Icc a b →
       |t - s| < δ' → ‖γ t - γ s‖ < ρ / 2)
@@ -237,9 +251,12 @@ private theorem segRatio_mem_slitPlane {γ : ℝ → ℂ} {w : ℂ} {a b δ' ρ 
 
 /-! ### Telescoping product over a partition -/
 
-/-- Telescoping product in `ℂ` over `Finset.range`. For `a : ℕ → ℂ` nonzero on indices `0..k`,
-`∏ j ∈ range k, a (j+1)/a j = a k / a 0`. The nonzero-field analogue of the group telescoping lemma
-`Finset.prod_range_div`, obtained from it by lifting the nonzero values into `ℂˣ`. -/
+/-- Telescoping product in $`\mathbb{C}` over {name}`Finset.range`. For
+$`a : \mathbb{N} \to \mathbb{C}` nonzero on indices $`0, \ldots, k`,
+{lean}`∏ j ∈ Finset.range k, a (j+1) / a j = a k / a 0`. The nonzero-field analogue of the group
+telescoping lemma {name}`Finset.prod_range_div`, obtained from it by lifting the nonzero values into
+$`\mathbb{C}^x`.
+-/
 private lemma prod_range_div_complex (a : ℕ → ℂ) (k : ℕ) (ha : ∀ j ≤ k, a j ≠ 0) :
     ∏ j ∈ Finset.range k, (a (j + 1) / a j) = a k / a 0 := by
   classical
@@ -255,12 +272,13 @@ private lemma prod_range_div_complex (a : ℕ → ℂ) (k : ℕ) (ha : ∀ j ≤
   rw [hstep, Finset.prod_range_div u k, Units.val_div_eq_div_val, hu k le_rfl,
     hu 0 (Nat.zero_le k)]
 
-/-- Telescoping product: for `t ∈ [s_k, s_{k+1}]` along a monotone partition
-`s : ℕ → ℝ` with `γ(s_j) ≠ w` for `j < N`, the product
-`∏_{j < N} segRatio γ w (s j) (s (j+1)) t` collapses to `(γ t - w) / (γ (s 0) - w)`.
+/-- Telescoping product: for $`t \in [s_k, s_{k+1}]` along a monotone partition
+$`s : \mathbb{N} \to \mathbb{R}` with $`\gamma(s_j) \ne w` for $`j < N`, the product
+$`\prod_{j < N} \operatorname{segRatio}(\gamma, w, s(j), s(j+1), t)` collapses to
+{lean}`(γ t - w) / (γ (s 0) - w)`.
 
-This is the key identity making `Im(log)` of each `segRatio` add up to a
-continuous argument lift of `t ↦ γ t - w`. -/
+This is the key identity making $`\operatorname{Im}(\log)` of each {name}`segRatio` add up to a
+continuous argument lift of $`t \mapsto \gamma t - w`. -/
 private theorem prod_segRatio_telescope {γ : ℝ → ℂ} {w : ℂ} {N : ℕ} {s : ℕ → ℝ}
     (hs_mono : Monotone s) (h_avoid : ∀ j < N, γ (s j) - w ≠ 0)
     {t : ℝ} {k : ℕ} (hk : k < N) (hk_lo : s k ≤ t) (hk_hi : t ≤ s (k + 1)) :
@@ -312,24 +330,28 @@ private theorem continuousOn_im_log_segRatio {γ : ℝ → ℂ} {a b : ℝ}
 
 /-! ### The unit direction in polar form -/
 
-/-- Two real representatives of the same `Real.Angle` have the same unit complex exponential.
+/-- Two real representatives of the same {name}`Real.Angle` have the same unit complex exponential.
 This is the coercion bridge from the quotient-valued angle API to complex polar form. -/
 theorem exp_mul_I_congr_angle {x y : ℝ} (h : (x : Real.Angle) = (y : Real.Angle)) :
     Complex.exp ((x : ℂ) * Complex.I) = Complex.exp ((y : ℂ) * Complex.I) := by
   have hcircle := congrArg (fun z : Circle => (z : ℂ)) (congrArg Real.Angle.toCircle h)
   simpa only [Real.Angle.toCircle_coe, Circle.coe_exp] using hcircle
 
-/-- For a nonzero complex number `z`, `exp(I · Im(log z)) = z / ↑‖z‖`. -/
+/-- For a nonzero complex number {lean}`z`, $`\exp(I \cdot \operatorname{Im}(\log(z))) = z / \|z\|`.
+-/
 private lemma exp_I_log_im_eq_div_norm {z : ℂ} (hz : z ≠ 0) :
     Complex.exp (Complex.I * ((Complex.log z).im : ℂ)) = z / (‖z‖ : ℂ) := by
   rw [Complex.log_im, mul_comm, Complex.exp_arg_mul_I hz]
 
 /-! ### Polar form of a product -/
 
-/-- If `z = z0 · ∏ zs j` with `z0` and each factor `zs j` nonzero, then
-`z = ‖z‖ · exp (I · θ)` with `θ = arg z0 + ∑ Im (log (zs j))`: the arguments of the factors add
-and the norms multiply out to `‖z‖`. This packages the argument bookkeeping of the continuous
-lift, whose telescoped product `(γ a - w) · ∏ segRatio = γ t - w` has exactly this shape. -/
+/-- If {lean}`z = z0 * ∏ j ∈ Finset.range N, zs j` with {lean}`z0` and each factor
+$`\operatorname{zs}(j)` nonzero, then $`z = \|z\| \cdot \exp (I \cdot \theta)` with
+$`\theta = \arg(z0) + \sum_j \operatorname{Im}(\log(\operatorname{zs}(j)))`: the arguments of the
+factors add and the norms multiply out to $`\|z\|`. This packages the argument bookkeeping of the
+continuous lift, whose telescoped product
+$`(\gamma(a) - w) \cdot \prod \operatorname{segRatio} = \gamma(t) - w` has exactly this shape.
+-/
 private lemma polar_form_of_prod {N : ℕ} {z0 : ℂ} {zs : ℕ → ℂ} {z : ℂ}
     (hz0 : z0 ≠ 0) (hzs : ∀ j ∈ Finset.range N, zs j ≠ 0)
     (hprod : z0 * ∏ j ∈ Finset.range N, zs j = z) :
@@ -361,8 +383,8 @@ private lemma polar_form_of_prod {N : ℕ} {z0 : ℂ} {zs : ℕ → ℂ} {z : �
 
 /-! ### Covering segment -/
 
-/-- On a monotone partition covering `[s 0, s N]`, every point `t` with `s 0 ≤ t ≤ s N` lies in
-some segment `[s k, s (k+1)]` with `k < N`. -/
+/-- On a monotone partition covering {lean}`[s 0, s N]`, every point {lean}`t` with
+$`s 0 \le t \le s N` lies in some segment $`[s(k), s(k+1)]` with $`k < N`. -/
 private lemma exists_covering_segment {N : ℕ} (hN : 0 < N) {s : ℕ → ℝ} (hmono : Monotone s)
     {t : ℝ} (h_lo : s 0 ≤ t) (h_hi : t ≤ s N) :
     ∃ k, k < N ∧ s k ≤ t ∧ t ≤ s (k + 1) := by
@@ -385,10 +407,11 @@ private lemma exists_covering_segment {N : ℕ} (hN : 0 < N) {s : ℕ → ℝ} (
 
 /-! ### Uniform partition with bounded mesh -/
 
-/-- **Monotone partition with mesh below `δ`.** For `a ≤ b` and `δ > 0`, the interval `[a, b]`
-admits a monotone partition `a = s 0 ≤ ⋯ ≤ s N = b` with `N > 0` segments (so `N + 1` nodes), each
-node in `[a, b]`, and every gap `s (j + 1) - s j` strictly below `δ`. Built from Mathlib's
-fixed-step `Set.Icc.addNSMul` partition (step `δ / 2`, stabilising at `b`). -/
+/-- *Monotone partition with mesh below {lean}`δ`.* For $`a \le b` and $`\delta > 0`, the interval
+$`[a, b]` admits a monotone partition $`a = s 0 \le \cdots \le s N = b` with $`N > 0` segments (so
+$`N + 1` nodes), each node in $`[a, b]`, and every gap $`s(j + 1) - s(j)` strictly below {lean}`δ`.
+Built from Mathlib's fixed-step {name}`Set.Icc.addNSMul` partition (step $`\delta / 2`, stabilising
+at {lean}`b`). -/
 private theorem exists_monotone_partition_mesh_lt {a b δ : ℝ} (hab : a ≤ b) (hδ : 0 < δ) :
     ∃ (N : ℕ) (s : ℕ → ℝ), 0 < N ∧ s 0 = a ∧ s N = b ∧ Monotone s ∧
       (∀ j ≤ N, s j ∈ Icc a b) ∧ ∀ j, s (j + 1) - s j < δ := by
@@ -408,13 +431,13 @@ private theorem exists_monotone_partition_mesh_lt {a b δ : ℝ} (hab : a ≤ b)
     rw [abs_of_nonneg (by linarith)] at hbd
     linarith
 
-/-- **The polar form at a point, from the partition data alone.** For a monotone `s` sending no
-node `s j` with `j < N` to `w`, any `t` between `s 0` and `s N` satisfies
-`γ t - w = ‖γ t - w‖ · exp (I · θ t)`, where
-`θ t = arg (γ (s 0) - w) + ∑_{j < N} (log (segRatio γ w (s j) (s (j+1)) t)).im`.
+/-- *The polar form at a point, from the partition data alone.* For a monotone {lean}`s` sending no
+node $`s(j)` with $`j < N` to {lean}`w`, any {lean}`t` between {lean}`s 0` and {lean}`s N` satisfies
+$`\gamma t - w = \|\gamma t - w\| \cdot \exp (I \cdot \theta t)`, where
+$`\theta(t) = \arg(\gamma(s(0)) - w) + \sum_{j < N} \operatorname{Im}(\log(\operatorname{segRatio}(\gamma, w, s(j), s(j+1), t)))`.
 
-For `N = 0` the avoidance hypothesis is vacuous and monotonicity goes unused; the coverage
-bounds still do the work, pinning `t = s 0`, where the conclusion is the ordinary polar
+For $`N = 0` the avoidance hypothesis is vacuous and monotonicity goes unused; the coverage
+bounds still do the work, pinning {lean}`t = s 0`, where the conclusion is the ordinary polar
 identity. -/
 private theorem polar_form_of_partition {γ : ℝ → ℂ} {w : ℂ} {N : ℕ} {s : ℕ → ℝ}
     (hs_mono : Monotone s) (hs_avoid : ∀ j < N, γ (s j) - w ≠ 0) {t : ℝ}
@@ -443,13 +466,15 @@ private theorem polar_form_of_partition {γ : ℝ → ℂ} {w : ℂ} {N : ℕ} {
   exact polar_form_of_prod (zs := fun j ↦ segRatio γ w (s j) (s (j + 1)) t)
     h_avoid_a (Finset.prod_ne_zero_iff.mp (right_ne_zero_of_mul hprod_ne)) h_prod_eq
 
-/-! ### Main theorem: argument lift on `[a, b]` -/
+/-! ### Main theorem: argument lift on $`[a, b]` -/
 
-/-- **Argument lift on `[a, b]`, with a partition.** For `γ` continuous on `[a, b]` (`a ≤ b`) and
-avoiding `w`, there is a monotone partition `a = s 0 ≤ ⋯ ≤ s N = b` and a real function
-`θ t = arg (γ a - w) + ∑_{j < N} (log (segRatio γ w (s j) (s (j+1)) t)).im`, continuous on `[a, b]`,
-satisfying `γ t - w = ‖γ t - w‖ · exp (I · θ t)` there. Each node has `γ (s j) ≠ w`, and on each
-segment `j` the ratio `(γ t - w) / (γ (s j) - w)` lies in `Complex.slitPlane`. -/
+/-- *Argument lift on $`[a, b]`, with a partition.* For {lean}`γ` continuous on $`[a, b]`
+($`a \le b`) and avoiding {lean}`w`, there is a monotone partition $`a = s 0 \le \cdots \le s N = b`
+and a real function
+$`\theta(t) = \arg(\gamma(a) - w) + \sum_{j < N} \operatorname{Im}(\log(\operatorname{segRatio}(\gamma, w, s(j), s(j+1), t)))`,
+continuous on $`[a, b]`, satisfying $`\gamma t - w = \|\gamma t - w\| \cdot \exp (I \cdot \theta t)`
+there. Each node has $`\gamma(s(j)) \ne w`, and on each segment $`j` the ratio
+$`(\gamma(t) - w) / (\gamma(s(j)) - w)` lies in {name}`Complex.slitPlane`. -/
 theorem exists_continuousOn_arg_lift_with_partition {γ : ℝ → ℂ} {w : ℂ} {a b : ℝ} (hab : a ≤ b)
     (hγ : ContinuousOn γ (Icc a b)) (h_avoid : ∀ t ∈ Icc a b, γ t ≠ w) :
     ∃ (N : ℕ) (s : ℕ → ℝ),
@@ -500,8 +525,9 @@ open Complex
 
 variable {c : ℝ → ℂ} {a b : ℝ}
 
-/-- **Continuous arguments exist.** A curve continuous and nowhere zero on `[a, b]` has an
-argument `θ` continuous on `[a, b]`: `c t = ‖c t‖ · exp (i θ t)` for every `t ∈ [a, b]`. -/
+/-- *Continuous arguments exist.* A curve continuous and nowhere zero on $`[a, b]` has an argument
+$`\theta` continuous on $`[a, b]`: $`c t = \|c t\| \cdot \exp (i \theta t)` for every
+$`t \in [a, b]`. -/
 theorem exists_continuousOn_eq_norm_mul_exp (hc : ContinuousOn c (Icc a b))
     (hne : ∀ t ∈ Icc a b, c t ≠ 0) :
     ∃ θ : ℝ → ℝ, ContinuousOn θ (Icc a b) ∧ ∀ t ∈ Icc a b, c t = ‖c t‖ * exp (I * θ t) := by
@@ -511,9 +537,9 @@ theorem exists_continuousOn_eq_norm_mul_exp (hc : ContinuousOn c (Icc a b))
     exact ⟨_, hθ, fun t ht ↦ by simpa only [sub_zero] using hlift t ht⟩
   · exact ⟨0, continuousOn_const, fun t ht ↦ absurd ht (by simp [Icc_eq_empty_of_lt hab])⟩
 
-/-- **The variation of a continuous argument is well defined.** Two continuous arguments `φ` and
-`φ'` of a function `f` nowhere zero on a preconnected set `s` change by the same amount between
-any two points `x` and `y` of `s`. -/
+/-- *The variation of a continuous argument is well defined.* Two continuous arguments {lean}`φ` and
+{lean}`φ'` of a function {lean}`f` nowhere zero on a preconnected set {lean}`s` change by the same
+amount between any two points {lean}`x` and {lean}`y` of {lean}`s`. -/
 theorem sub_eq_sub_of_eq_norm_mul_exp {X : Type*} [TopologicalSpace X] {s : Set X} {f : X → ℂ}
     {φ φ' : X → ℝ} {x y : X} (hs : IsPreconnected s) (hx : x ∈ s) (hy : y ∈ s)
     (hne : ∀ p ∈ s, f p ≠ 0) (hφ : ContinuousOn φ s) (hφ' : ContinuousOn φ' s)
@@ -542,9 +568,10 @@ namespace ContinuousOn
 open Metric Real
 open scoped Interval
 
-/-- **Angle function of a curve in a circle.** A curve continuous on `[a, b]` with values in the
-circle `sphere c r` factors through `circleMap c r` with a continuous angle: there is `θ`,
-continuous on `[a, b]`, such that `γ t = circleMap c r (θ t)` for every `t ∈ [a, b]`. -/
+/-- *Angle function of a curve in a circle.* A curve continuous on $`[a, b]` with values in the
+circle {lean}`sphere c r` factors through {lean}`circleMap c r` with a continuous angle: there is
+$`\theta`, continuous on $`[a, b]`, such that
+$`\gamma(t) = \operatorname{circleMap}(c, r, \theta(t))` for every $`t \in [a, b]`. -/
 theorem exists_continuousOn_circleMap_comp_eqOn {γ : ℝ → ℂ} {a b : ℝ} {c : ℂ} {r : ℝ}
     (hγ : ContinuousOn γ (Icc a b)) (hmaps : MapsTo γ (Icc a b) (sphere c r)) :
     ∃ θ : ℝ → ℝ, ContinuousOn θ (Icc a b) ∧ EqOn (circleMap c r ∘ θ) γ (Icc a b) := by
@@ -568,8 +595,8 @@ theorem exists_continuousOn_circleMap_comp_eqOn {γ : ℝ → ℂ} {a b : ℝ} {
   rw [Function.comp_apply, circleMap, eq_comm, ← sub_eq_iff_eq_add', hlift t ht, hnorm,
     mul_comm Complex.I]
 
-/-- A curve `circleMap c r ∘ θ` injective on a nonempty open interval `(a, b)` has nonzero radius:
-for `r = 0` the curve is constant. -/
+/-- A curve {lean}`circleMap c r ∘ θ` injective on a nonempty open interval $`(a, b)` has nonzero
+radius: for $`r = 0` the curve is constant. -/
 private theorem ne_zero_of_injOn_circleMap_comp_Ioo {θ : ℝ → ℝ} {a b : ℝ} {c : ℂ} {r : ℝ}
     (hab : a < b) (hinj : InjOn (circleMap c r ∘ θ) (Ioo a b)) : r ≠ 0 := by
   rintro rfl
@@ -577,9 +604,9 @@ private theorem ne_zero_of_injOn_circleMap_comp_Ioo {θ : ℝ → ℝ} {a b : �
   obtain ⟨t, hst, htb⟩ := exists_between hsb
   exact hst.ne (hinj ⟨has, hsb⟩ ⟨has.trans hst, htb⟩ (by simp))
 
-/-- An angle function `θ`, continuous on `[a, b]`, of a curve `circleMap c r ∘ θ` that is injective
-on `(a, b)` is strictly monotone on `[a, b]` with a total turn of at most one full turn, or
-strictly antitone with a total turn of at most one full turn. -/
+/-- An angle function {lean}`θ`, continuous on $`[a, b]`, of a curve {lean}`circleMap c r ∘ θ` that
+is injective on $`(a, b)` is strictly monotone on $`[a, b]` with a total turn of at most one full
+turn, or strictly antitone with a total turn of at most one full turn. -/
 theorem strictMonoOn_and_le_add_two_pi_or_strictAntiOn_and_le_add_two_pi {θ : ℝ → ℝ} {a b : ℝ}
     {c : ℂ} {r : ℝ} (hθ : ContinuousOn θ (Icc a b)) (hab : a ≤ b)
     (hinj : InjOn (circleMap c r ∘ θ) (Ioo a b)) :
@@ -616,9 +643,9 @@ theorem strictMonoOn_and_le_add_two_pi_or_strictAntiOn_and_le_add_two_pi {θ : �
         constructor <;> linarith [Real.pi_pos])
     exact hrepeat hs ht (by rw [hsv, htv])
 
-/-- An angle function `θ`, continuous on a nontrivial interval `[a, b]` (`a < b`), of a closed
-curve `circleMap c r ∘ θ` that is injective on `(a, b)` increases or decreases by exactly one full
-turn. -/
+/-- An angle function {lean}`θ`, continuous on a nontrivial interval $`[a, b]` ($`a < b`), of a
+closed curve {lean}`circleMap c r ∘ θ` that is injective on $`(a, b)` increases or decreases by
+exactly one full turn. -/
 theorem monotoneOn_and_eq_add_two_pi_or_antitoneOn_and_eq_add_two_pi {θ : ℝ → ℝ} {a b : ℝ}
     {c : ℂ} {r : ℝ} (hθ : ContinuousOn θ (Icc a b)) (hab : a < b)
     (hinj : InjOn (circleMap c r ∘ θ) (Ioo a b))
@@ -636,7 +663,7 @@ theorem monotoneOn_and_eq_add_two_pi_or_antitoneOn_and_eq_add_two_pi {θ : ℝ �
     refine Or.inr ⟨hanti.antitoneOn, hle.antisymm (not_lt.1 fun h ↦ ?_)⟩
     exact hlt.ne' (eq_of_circleMap_eq hr (by rw [abs_lt]; constructor <;> linarith) hclosed)
 
-/-- A continuous parametrization of a circle on `[a, b]` that is injective on `(a, b)` is
+/-- A continuous parametrization of a circle on $`[a, b]` that is injective on $`(a, b)` is
 closed. -/
 theorem apply_eq_apply_of_injOn_Ioo_of_image_eq_sphere {γ : ℝ → ℂ} {a b : ℝ} {c : ℂ} {r : ℝ}
     (hγ : ContinuousOn γ (Icc a b)) (hab : a ≤ b) (hinj : InjOn γ (Ioo a b))

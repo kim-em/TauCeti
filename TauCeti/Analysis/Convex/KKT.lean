@@ -14,71 +14,80 @@ import TauCeti.Analysis.Convex.NormalCone
 import TauCeti.Analysis.Convex.Separation
 import TauCeti.Analysis.Convex.Subdifferential.InnerProduct
 import TauCeti.Analysis.Convex.Subdifferential.Sum.InnerProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Karush–Kuhn–Tucker conditions
 
-Let `E` and `F` be real Hilbert spaces, `f : E → ℝ` an objective, `g : ι → E → ℝ` finitely many
-inequality constraints and `A x = b` a continuous linear equality constraint, with feasible set
-`{x | (∀ i, g i x ≤ 0) ∧ A x = b}`. The *Karush–Kuhn–Tucker conditions* at a point `xs` are primal
-feasibility (`xs` lies in the feasible set), multipliers `l i ≥ 0` and `y : F` with complementary
-slackness `l i * g i xs = 0`, and subgradients `u ∈ ∂f(xs)`, `v i ∈ ∂gᵢ(xs)` (the subdifferential
-`TauCeti.subdifferential` for the inner product pairing) such that
-`u + ∑ i, l i • v i + Aᵀ y = 0`, where `Aᵀ` is the Hilbert adjoint.
+Let $`E` and $`F` be real Hilbert spaces, $`f : E \to \mathbb{R}` an objective,
+$`g : \iota \to E \to \mathbb{R}` finitely many inequality constraints and $`A x = b` a continuous
+linear equality constraint, with feasible set
+$`\{x \mid (\forall i,\ g(i, x) \le 0) \land A x = b\}`. The _Karush–Kuhn–Tucker conditions_ at a
+point $`xs` are primal feasibility ($`xs` lies in the feasible set), multipliers $`l i \ge 0` and
+$`y : F` with complementary slackness $`l(i) \cdot g(i, xs) = 0`, and subgradients
+$`u \in \partial f(xs)`, $`v i \in \partial g_i(xs)` (the subdifferential
+{name}`TauCeti.subdifferential` for the inner product pairing) such that
+$`u + \sum_i l(i) \cdot v(i) + A^T y = 0`, where $`A^T` is the Hilbert adjoint.
 
-**Sufficiency.** The theorem `ContinuousLinearMap.isMinOn_of_kkt` assumes these conditions with
-primal feasibility weakened to the equality constraint `A xs = b`, and concludes
-`IsMinOn f {x | (∀ i, g i x ≤ 0) ∧ A x = b} xs`, that is, `f xs ≤ f x` for every feasible `x`.
-`IsMinOn` does not include membership of `xs` in the set: without `g i xs ≤ 0` the point `xs` may
-be infeasible, and the conclusion is only this comparison of objective values. When also
-`g i xs ≤ 0` for all `i`, so that all the KKT conditions hold, `xs` is a minimizer of `f` on the
-feasible set. No constraint qualification and no convexity hypothesis is needed: the subgradient
-inequalities themselves carry the argument, and complementary slackness controls the terms with
-`l i ≠ 0`.
+*Sufficiency.* The theorem {forward}`ContinuousLinearMap.isMinOn_of_kkt` assumes these conditions
+with primal feasibility weakened to the equality constraint $`A xs = b`, and concludes
+{name}`IsMinOn` $`f` $`\{x \mid (\forall i,\ g(i, x) \le 0) \land A x = b\}` $`xs`, that is,
+$`f xs \le f x` for every feasible $`x`. {name}`IsMinOn` does not include membership of $`xs` in the
+set: without $`g i xs \le 0` the point $`xs` may be infeasible, and the conclusion is only this
+comparison of objective values. When also $`g i xs \le 0` for all $`i`, so that all the KKT
+conditions hold, $`xs` is a minimizer of $`f` on the feasible set. No constraint qualification and
+no convexity hypothesis is needed: the subgradient inequalities themselves carry the argument, and
+complementary slackness controls the terms with $`l i \ne 0`.
 
-**Necessity.** Conversely, when `E` is finite-dimensional, `f` and the `g i` are convex and
-Slater's condition holds (some `x` has `A x = b` and `g i x < 0` for all `i`), every feasible
-minimizer satisfies the KKT conditions (`ContinuousLinearMap.exists_kkt_of_slater`). The
+*Necessity.* Conversely, when $`E` is finite-dimensional, $`f` and the $`g(i)` are convex and
+Slater's condition holds (some $`x` has $`A x = b` and $`g(i, x) < 0` for all $`i`), every feasible
+minimizer satisfies the KKT conditions ({forward}`ContinuousLinearMap.exists_kkt_of_slater`). The
 multipliers come from the theorem of the alternative
-`Convex.exists_nonneg_weights_of_forall_exists_nonneg`, applied in `Option ι → ℝ` to the vectors
-dominating the objective increase and the constraint values at points of the affine fiber
-`{x | A x = b}`; Slater's point makes the objective weight positive
-(`TauCeti.exists_lagrange_multipliers_of_slater`). Then `xs` minimizes the Lagrangian
-`f + ∑ i, l i * g i` on the fiber, so some `-(Aᵀ y)` is a subgradient of the Lagrangian
-(`ContinuousLinearMap.exists_neg_adjoint_mem_subdifferential_of_isMinOn`: by the first-order
-condition `TauCeti.zero_mem_subdifferential_add_normalCone_of_isMinOn` a normal vector of the
-fiber cancels a subgradient, and the normal vectors of the fiber are orthogonal to `ker A`, hence
-lie in `(ker A)ᗮ = range Aᵀ`), and the
-sum rule for convex functions on a finite-dimensional space splits it into subgradients of `f`
-and of the `l i * g i`.
+{name}`Convex.exists_nonneg_weights_of_forall_exists_nonneg`, applied in
+{forward_lean}`Option ι → ℝ` to the vectors dominating the objective increase and the constraint
+values at points of the affine fiber $`\{x \mid A x = b\}`; Slater's point makes the objective
+weight positive ({forward}`TauCeti.exists_lagrange_multipliers_of_slater`). Then $`xs` minimizes the
+Lagrangian $`f + \sum_i l(i) \cdot g(i)` on the fiber, so some $`-(A^T y)` is a subgradient of the
+Lagrangian ({forward}`ContinuousLinearMap.exists_neg_adjoint_mem_subdifferential_of_isMinOn`: by the
+first-order condition {name}`TauCeti.zero_mem_subdifferential_add_normalCone_of_isMinOn` a normal
+vector of the fiber cancels a subgradient, and the normal vectors of the fiber are orthogonal to
+$`\ker A`, hence lie in $`(\ker A)^\perp = \operatorname{range} A^T`), and the sum rule for convex
+functions on a finite-dimensional space splits it into subgradients of $`f` and of the
+$`l(i) \cdot g(i)`.
 
 ## Main statements
 
-* `ContinuousLinearMap.isMinOn_of_kkt` — **sufficiency of the Karush–Kuhn–Tucker conditions**:
-  `f xs ≤ f x` for every feasible `x`.
-* `TauCeti.exists_lagrange_multipliers_of_slater` — **Lagrange multipliers under Slater's
-  condition**: for convex `f`, `g i` on a set `C` with a strictly feasible point, a minimizer of
-  `f` on `{x ∈ C | ∀ i, g i x ≤ 0}` minimizes `f + ∑ i, l i * g i` on `C` for some `l i ≥ 0`
-  with `l i * g i xs = 0`.
-* `ContinuousLinearMap.exists_neg_adjoint_mem_subdifferential_of_isMinOn` — **optimality on an
-  affine fiber**: a minimizer `xs` of a convex `L` on `{x | A x = A xs}` has `-(Aᵀ y) ∈ ∂L(xs)`.
-* `ContinuousLinearMap.exists_kkt_of_slater` — **necessity of the Karush–Kuhn–Tucker conditions
-  under Slater's condition**, on a finite-dimensional space.
+* {forward}`ContinuousLinearMap.isMinOn_of_kkt` — *sufficiency of the Karush–Kuhn–Tucker
+  conditions*: $`f xs \le f x` for every feasible $`x`.
+* {forward}`TauCeti.exists_lagrange_multipliers_of_slater` — *Lagrange multipliers under Slater's
+  condition*: for convex $`f`, $`g(i)` on a set $`C` with a strictly feasible point, a minimizer of
+  $`f` on $`\{x \in C \mid \forall i,\ g(i, x) \le 0\}` minimizes $`f + \sum_i l(i) \cdot g(i)` on
+  $`C` for some $`l i \ge 0` with $`l(i) \cdot g(i, xs) = 0`.
+* {forward}`ContinuousLinearMap.exists_neg_adjoint_mem_subdifferential_of_isMinOn` — *optimality on
+  an affine fiber*: a minimizer $`xs` of a convex $`L` on $`\{x \mid A x = A xs\}` has
+  $`-(A^T y) \in \partial L(xs)`.
+* {forward}`ContinuousLinearMap.exists_kkt_of_slater` — *necessity of the Karush–Kuhn–Tucker
+  conditions under Slater's condition*, on a finite-dimensional space.
 
 ## References
 
-* J.-B. Hiriart-Urruty and C. Lemaréchal, *Convex Analysis and Minimization Algorithms I*,
+* J.-B. Hiriart-Urruty and C. Lemaréchal, _Convex Analysis and Minimization Algorithms I_,
   Grundlehren 305, Springer 1993, Chapter VII, Theorem 2.2.5, p. 310 (for convex data).
-* J. M. Borwein and A. S. Lewis, *Convex Analysis and Nonlinear Optimization*, 2nd ed.,
+* J. M. Borwein and A. S. Lewis, _Convex Analysis and Nonlinear Optimization_, 2nd ed.,
   Springer, 2006, Theorem 3.2.8, p. 44.
-* S. Boyd and L. Vandenberghe, *Convex Optimization*, Cambridge University Press, 2004, §5.5.3,
+* S. Boyd and L. Vandenberghe, _Convex Optimization_, Cambridge University Press, 2004, §5.5.3,
   pp. 243–244 (for differentiable data).
 
-The argument for sufficiency follows `CKMA.HasConvexKKTMultipliers.isMinOn`, and the argument for
-necessity follows `CKMA.exists_convexKKTMultipliers`, in `CKMA/Analysis/Convex/Duality/KKT.lean`
-of B. Braams, `lean-CKMA` (<https://github.com/bjbraams/lean-CKMA>), which are stated for the
-evaluation pairing with values in `Fin m → ℝ`; here they are restated for the inner product
-pairing, a general equality constraint `A : E →L[ℝ] F` and the Hilbert adjoint.
+The argument for sufficiency follows the source's theorem CKMA.HasConvexKKTMultipliers.isMinOn, and
+the argument for necessity follows the source's existence theorem for convex KKT multipliers,
+in the file CKMA/Analysis/Convex/Duality/KKT.lean of B. Braams,
+[bjbraams/lean-CKMA](https://github.com/bjbraams/lean-CKMA)
+({url}`https://github.com/bjbraams/lean-CKMA`), which are stated for the evaluation pairing with
+values in {forward_lean}`Fin m → ℝ`; here they are restated for the inner product pairing, a general
+equality constraint $`A`, a continuous $`\mathbb{R}`-linear map from $`E` to $`F` and the Hilbert
+adjoint.
 -/
 
 public section
@@ -88,11 +97,12 @@ open scoped InnerProductSpace RealInnerProductSpace Pointwise
 
 namespace TauCeti
 
-/-- **Lagrange multipliers under Slater's condition.** Let `f` and `g i` (finitely many) be real
-functions convex on a set `C` of a real vector space, and let some point of `C` satisfy
-`g i x < 0` for every `i`. If `xs ∈ C` satisfies `g i xs ≤ 0` and minimizes `f` on
-`{x | x ∈ C ∧ ∀ i, g i x ≤ 0}`, then there are multipliers `l i ≥ 0` with complementary slackness
-`l i * g i xs = 0` such that `xs` minimizes the Lagrangian `f + ∑ i, l i * g i` on all of `C`. -/
+/-- *Lagrange multipliers under Slater's condition.* Let {lean}`f` and $`g(i)` (finitely many) be
+real functions convex on a set {lean}`C` of a real vector space, and let some point of {lean}`C`
+satisfy $`g(i, x) < 0` for every $`i`. If $`xs \in C` satisfies $`g i xs \le 0` and minimizes
+{lean}`f` on {lean}`{x | x ∈ C ∧ ∀ i, g i x ≤ 0}`, then there are multipliers $`l i \ge 0` with
+complementary slackness $`l(i) \cdot g(i, xs) = 0` such that {lean}`xs` minimizes the Lagrangian
+$`f + \sum_i l(i) \cdot g(i)` on all of {lean}`C`. -/
 theorem exists_lagrange_multipliers_of_slater {E ι : Type*} [AddCommGroup E] [Module ℝ E]
     [Fintype ι] {C : Set E} {f : E → ℝ} {g : ι → E → ℝ} (hf : ConvexOn ℝ C f)
     (hg : ∀ i, ConvexOn ℝ C (g i)) (hslater : ∃ x ∈ C, ∀ i, g i x < 0) {xs : E} (hxs : xs ∈ C)
@@ -161,13 +171,15 @@ section Sufficiency
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
   [NormedAddCommGroup F] [InnerProductSpace ℝ F] [CompleteSpace F]
 
-/-- **Sufficiency of the Karush–Kuhn–Tucker conditions.** Let `xs` satisfy the equality
-constraint `A xs = b`, and let `l i ≥ 0` and `y` be multipliers with complementary slackness
-`l i * g i xs = 0` and subgradients `u ∈ ∂f(xs)`, `v i ∈ ∂gᵢ(xs)` for the inner product pairing
-with `u + ∑ i, l i • v i + Aᵀ y = 0`. Then `f xs ≤ f x` for every `x` in the feasible set
-`{x | (∀ i, g i x ≤ 0) ∧ A x = b}`. The point `xs` itself need not satisfy `g i xs ≤ 0`; when it
-does, all the KKT conditions hold and `xs` is a minimizer of `f` on the feasible set. No convexity
-of `f` or `g i` and no constraint qualification is assumed. -/
+/-- *Sufficiency of the Karush–Kuhn–Tucker conditions.* Let {lean}`xs` satisfy the equality
+constraint {lean}`A xs = b`, and let $`l i \ge 0` and {lean}`y` be multipliers with complementary
+slackness $`l(i) \cdot g(i, xs) = 0` and subgradients $`u \in \partial f(xs)`,
+$`v i \in \partial g_i(xs)` for the inner product pairing with
+$`u + \sum_i l(i) \cdot v(i) + A^T y = 0`. Then $`f xs \le f x` for every $`x` in the feasible set
+{lean}`{x | (∀ i, g i x ≤ 0) ∧ A x = b}`. The point {lean}`xs` itself need not satisfy
+$`g i xs \le 0`; when it does, all the KKT conditions hold and {lean}`xs` is a minimizer of
+{lean}`f` on the feasible set. No convexity of {lean}`f` or $`g(i)` and no constraint qualification
+is assumed. -/
 theorem isMinOn_of_kkt {ι : Type*} [Fintype ι] {f : E → ℝ} {g : ι → E → ℝ}
     (A : E →L[ℝ] F) (b : F) {xs : E} (hxs : A xs = b) (l : ι → ℝ) (y : F)
     (hl : ∀ i, 0 ≤ l i) (hcs : ∀ i, l i * g i xs = 0) (u : E)
@@ -200,10 +212,11 @@ section Necessity
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [NormedAddCommGroup F] [InnerProductSpace ℝ F] [CompleteSpace F]
 
-/-- **Optimality on an affine fiber.** On a finite-dimensional real inner product space, if `xs`
-minimizes a real function `L`, convex on `E`, on the fiber `{x | A x = A xs}` of a continuous
-linear map `A` through `xs`, then `-(Aᵀ y)` is a subgradient of `L` at `xs` for the inner product
-pairing for some `y : F`, where `Aᵀ` is the Hilbert adjoint. -/
+/-- *Optimality on an affine fiber.* On a finite-dimensional real inner product space, if {lean}`xs`
+minimizes a real function {lean}`L`, convex on {lean}`E`, on the fiber {lean}`{x | A x = A xs}` of a
+continuous linear map {lean}`A` through {lean}`xs`, then $`-(A^T y)` is a subgradient of {lean}`L`
+at {lean}`xs` for the inner product pairing for some $`y : F`, where $`A^T` is the Hilbert adjoint.
+-/
 theorem exists_neg_adjoint_mem_subdifferential_of_isMinOn (A : E →L[ℝ] F) {L : E → ℝ}
     (hL : ConvexOn ℝ univ L) {xs : E} (hmin : IsMinOn L {x | A x = A xs} xs) :
     ∃ y : F, -adjoint A y ∈ subdifferential (innerₗ E) (fun x => (L x : EReal)) xs := by
@@ -229,13 +242,14 @@ theorem exists_neg_adjoint_mem_subdifferential_of_isMinOn (A : E →L[ℝ] F) {L
   rw [ContinuousLinearMap.coe_coe] at hy
   exact ⟨-y, by rwa [map_neg, neg_neg, hy]⟩
 
-/-- **Necessity of the Karush–Kuhn–Tucker conditions under Slater's condition.** Let `E` be a
-finite-dimensional real inner product space, `f` and `g i` real functions convex on `E`, and
-`A x = b` a continuous linear equality constraint. If some point `x` satisfies `A x = b` and
-`g i x < 0` for every `i`, then every minimizer `xs` of `f` on the feasible set
-`{x | (∀ i, g i x ≤ 0) ∧ A x = b}` carries multipliers `l i ≥ 0` and `y : F` with complementary
-slackness `l i * g i xs = 0` and subgradients `u ∈ ∂f(xs)`, `v i ∈ ∂gᵢ(xs)` for the inner product
-pairing with `u + ∑ i, l i • v i + Aᵀ y = 0`, where `Aᵀ` is the Hilbert adjoint. -/
+/-- *Necessity of the Karush–Kuhn–Tucker conditions under Slater's condition.* Let {lean}`E` be a
+finite-dimensional real inner product space, {lean}`f` and $`g(i)` real functions convex on
+{lean}`E`, and $`A x = b` a continuous linear equality constraint. If some point $`x` satisfies
+$`A x = b` and $`g(i, x) < 0` for every $`i`, then every minimizer {lean}`xs` of {lean}`f` on the
+feasible set {lean}`{x | (∀ i, g i x ≤ 0) ∧ A x = b}` carries multipliers $`l i \ge 0` and $`y : F`
+with complementary slackness $`l(i) \cdot g(i, xs) = 0` and subgradients $`u \in \partial f(xs)`,
+$`v i \in \partial g_i(xs)` for the inner product pairing with
+$`u + \sum_i l(i) \cdot v(i) + A^T y = 0`, where $`A^T` is the Hilbert adjoint. -/
 theorem exists_kkt_of_slater {ι : Type*} [Fintype ι] {f : E → ℝ} {g : ι → E → ℝ}
     (A : E →L[ℝ] F) (b : F) (hf : ConvexOn ℝ univ f) (hg : ∀ i, ConvexOn ℝ univ (g i))
     (hslater : ∃ x, (∀ i, g i x < 0) ∧ A x = b) {xs : E}

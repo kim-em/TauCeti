@@ -12,58 +12,64 @@ import TauCeti.Analysis.Polynomial.Monic.RootBound
 import TauCeti.Analysis.Polynomial.ContinuityOfRoots.Holder
 import TauCeti.RingTheory.Polynomial.Vieta
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regularity of Hölder solutions of the equation of elementary symmetric functions
 
-Let `D = \bar∂ + ν W + μ \bar W` be a real Cauchy–Riemann operator on functions of `z ∈ ℂ`, with
-`(0,1)`-form coefficients `ν` and `μ`. If `R(z)` is a multiset of `m` solutions of `D`, the
-elementary symmetric functions `c_j = e_j(R)`, `1 ≤ j ≤ m`, the signed coefficients of
-`∏_{w ∈ R} (W - w)`, solve
+Let $`D = \bar\partial + \nu W + \mu \bar W` be a real Cauchy–Riemann operator on functions of
+$`z \in \mathbb{C}`, with $`(0,1)`-form coefficients $`\nu` and $`\mu`. If $`R(z)` is a multiset of
+$`m` solutions of $`D`, the elementary symmetric functions $`c_j = e_j(R)`, $`1 \le j \le m`, the
+signed coefficients of $`\prod_{w \in R} (W - w)`, solve
 
-`\bar∂ c_j + j ν c_j + μ ∑_{w ∈ R} \bar w e_{j-1}(R ∖ w) = 0`.
+$`\bar\partial c_j + j \nu c_j + \mu \sum_{w \in R} \bar w \, e_{j-1}(R \setminus w) = 0`.
 
 Limits of approximate solutions of this equation are a priori only Hölder continuous, of some
-exponent `α`, and solve it in the sense of distributions
-(`TauCeti.exists_strictMono_hasWeakConjWirtingerDerivOn_of_esymm`). This file proves that such
-solutions are `C¹` and solve the equation classically, which is the form in which the root
-branches of `TauCeti.Analysis.Complex.Wirtinger.Root.Branch` and their normalization across
-collisions in `TauCeti.Analysis.Complex.Wirtinger.Root.Normalization` consume it.
+exponent $`\alpha`, and solve it in the sense of distributions
+({name}`TauCeti.exists_strictMono_hasWeakConjWirtingerDerivOn_of_esymm`). This file proves that such
+solutions are $`C^1` and solve the equation classically, which is the form in which the root
+branches of {module -checked}`TauCeti.Analysis.Complex.Wirtinger.Root.Branch` and their
+normalization across collisions in
+{module -checked}`TauCeti.Analysis.Complex.Wirtinger.Root.Normalization` consume it.
 
-The zeroth-order term `j ν c_j + μ ∑_{w ∈ R} \bar w e_{j-1}(R ∖ w)` is not a polynomial in the
-coefficients `c_i`: the sum `∑_{w ∈ R} \bar w e_{j-1}(R ∖ w)` involves the roots and their
-conjugates. By Ostrowski's theorem (`Multiset.rel_norm_sub_le_of_norm_esymm_sub_le`) the roots
-of polynomials with bounded `α`-Hölder coefficients match, with multiplicity, within a constant
-times `|z - z'|^(α / m)`. Replacing one root `a` of a multiset `u` by `b` changes the sum by
-`(\bar a - \bar b) e_{j-1}(u) + (a - b) ∑_{w ∈ u} \bar w e_{j-2}(u ∖ w)`
-(`Multiset.sum_map_mul_esymm_erase_cons`), at most a constant times `|a - b|` for bounded roots,
-so the sum is Hölder of exponent `α / m` on compact sets
-(`TauCeti.exists_holderOnWith_sum_map_conj_mul_esymm_erase`). With `ν` and `μ` Hölder of the
-same exponent, the right side of `\bar∂ c_j = -(j ν c_j + μ ∑ \bar w e_{j-1}(R ∖ w))` is locally
-Hölder, and the interior Schauder estimate for `\bar∂`
-(`TauCeti.HasWeakConjWirtingerDerivOn.contDiffOn_one_of_holderOnWith`) makes `c_j` a `C¹`
-classical solution with locally `(α / m)`-Hölder derivative
-(`TauCeti.contDiffOn_and_conjWirtingerDeriv_add_add_eq_zero_of_esymm`). Applied to the limits of
-`TauCeti.exists_strictMono_hasWeakConjWirtingerDerivOn_of_esymm`, when the limit forms `ν₀` and
-`μ₀` are `((1 - 2 / p) / m)`-Hölder on compact sets, this gives `C¹` limits solving the equation
-classically (`TauCeti.exists_strictMono_contDiffOn_of_esymm`).
+The zeroth-order term $`j \nu c_j + \mu \sum_{w \in R} \bar w \, e_{j-1}(R \setminus w)` is not a
+polynomial in the coefficients $`c_i`: the sum $`\sum_{w \in R} \bar w \, e_{j-1}(R \setminus w)`
+involves the roots and their conjugates. By Ostrowski's theorem
+({name}`Multiset.rel_norm_sub_le_of_norm_esymm_sub_le`) the roots of polynomials with bounded
+$`\alpha`-Hölder coefficients match, with multiplicity, within a constant times
+$`|z - z'|^{\alpha / m}`. Replacing one root $`a` of a multiset $`u` by $`b` changes the sum by
+$`(\bar a - \bar b) e_{j-1}(u) + (a - b) \sum_{w \in u} \bar w \, e_{j-2}(u \setminus w)`
+({name}`Multiset.sum_map_mul_esymm_erase_cons`), at most a constant times $`|a - b|` for bounded
+roots, so the sum is Hölder of exponent $`\alpha / m` on compact sets
+({forward}`TauCeti.exists_holderOnWith_sum_map_conj_mul_esymm_erase`). With $`\nu` and $`\mu` Hölder
+of the same exponent, the right side of
+$`\bar\partial c_j = -(j \nu c_j + \mu \sum \bar w \, e_{j-1}(R \setminus w))` is locally Hölder,
+and the interior Schauder estimate for $`\bar\partial`
+({name}`TauCeti.HasWeakConjWirtingerDerivOn.contDiffOn_one_of_holderOnWith`) makes $`c_j` a $`C^1`
+classical solution with locally $`(\alpha / m)`-Hölder derivative
+({forward}`TauCeti.contDiffOn_and_conjWirtingerDeriv_add_add_eq_zero_of_esymm`). Applied to the
+limits of {name}`TauCeti.exists_strictMono_hasWeakConjWirtingerDerivOn_of_esymm`, when the limit
+forms $`\nu_0` and $`\mu_0` are $`((1 - 2 / p) / m)`-Hölder on compact sets, this gives $`C^1`
+limits solving the equation classically ({forward}`TauCeti.exists_strictMono_contDiffOn_of_esymm`).
 
 ## Main results
 
-* `TauCeti.exists_holderOnWith_sum_map_conj_mul_esymm_erase`: if the elementary symmetric
-  functions of multisets `R z` of `m` complex numbers are bounded and `α`-Hölder on a set, then
-  `∑_{w ∈ R z} \bar w e_k(R z ∖ w)` is `(α / m)`-Hölder there.
-* `TauCeti.contDiffOn_and_conjWirtingerDeriv_add_add_eq_zero_of_esymm`: locally `α`-Hölder weak
-  solutions of the equation of elementary symmetric functions, with locally `(α / m)`-Hölder
-  coefficients `ν` and `μ`, are `C¹` classical solutions.
-* `TauCeti.exists_strictMono_contDiffOn_of_esymm`: subsequential limits of approximate solutions
-  are `C¹` classical solutions when the limit forms are Hölder on compact sets.
+* {forward}`TauCeti.exists_holderOnWith_sum_map_conj_mul_esymm_erase`: if the elementary symmetric
+  functions of multisets $`R(z)` of $`m` complex numbers are bounded and $`\alpha`-Hölder on a set,
+  then $`\sum_{w \in R(z)} \bar w \, e_k(R(z) \setminus w)` is $`(\alpha / m)`-Hölder there.
+* {forward}`TauCeti.contDiffOn_and_conjWirtingerDeriv_add_add_eq_zero_of_esymm`: locally
+  $`\alpha`-Hölder weak solutions of the equation of elementary symmetric functions, with locally
+  $`(\alpha / m)`-Hölder coefficients $`\nu` and $`\mu`, are $`C^1` classical solutions.
+* {forward}`TauCeti.exists_strictMono_contDiffOn_of_esymm`: subsequential limits of approximate
+  solutions are $`C^1` classical solutions when the limit forms are Hölder on compact sets.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, Section 6.
-* A. M. Ostrowski, *Solution of Equations in Euclidean and Banach Spaces*, Academic Press, 1973,
+* A. M. Ostrowski, _Solution of Equations in Euclidean and Banach Spaces_, Academic Press, 1973,
   Appendix A.
 -/
 
@@ -76,9 +82,10 @@ namespace TauCeti
 
 /-! ### The zeroth-order term is Hölder in the coefficients -/
 
-/-- Replacing one element `a` of `a :: u` by `b` changes `∑_{w ∈ a :: u} \bar w e_k((a :: u) ∖ w)`
-by at most `(C(m, k) Mᵏ + m M C(m, k - 1) M^(k-1)) ‖a - b‖`, when `u` has at most `m` elements
-and all elements have norm at most `M`. -/
+/-- Replacing one element {lean}`a` of $`a :: u` by {lean}`b` changes
+$`\sum_{w \in a :: u} \bar w \, e_k((a :: u) \setminus w)` by at most
+$`(C(m, k) M^k + m M C(m, k - 1) M^{k-1}) \|a - b\|`, when {lean}`u` has at most {lean}`m` elements
+and all elements have norm at most {lean}`M`. -/
 private theorem norm_sum_map_conj_mul_esymm_erase_cons_sub_le {m k : ℕ} {M : ℝ} (hM : 0 ≤ M)
     {a b : ℂ} {u : Multiset ℂ} (hu : ∀ w ∈ u, ‖w‖ ≤ M) (hum : Multiset.card u ≤ m) :
     ‖((a ::ₘ u).map fun w ↦ conj w * ((a ::ₘ u).erase w).esymm k).sum -
@@ -110,10 +117,11 @@ private theorem norm_sum_map_conj_mul_esymm_erase_cons_sub_le {m k : ℕ} {M : �
             gcongr
       _ = _ := by ring
 
-/-- **The zeroth-order term of the equation is Hölder in the coefficients.** Let `R z` be a
-multiset of `m` complex numbers for `z ∈ K`, whose elementary symmetric functions `e_j(R z)`,
-`1 ≤ j ≤ m`, have norm at most `B` and are `α`-Hölder on `K` with constant `C`. Then for every `k`,
-`z ↦ ∑_{w ∈ R z} \bar w e_k(R z ∖ w)` is `(α / m)`-Hölder on `K`. -/
+/-- *The zeroth-order term of the equation is Hölder in the coefficients.* Let $`R(z)` be a multiset
+of {lean}`m` complex numbers for $`z \in K`, whose elementary symmetric functions $`e_j(R z)`,
+$`1 \le j \le m`, have norm at most {lean}`B` and are {lean}`α`-Hölder on {lean}`K` with constant
+{lean}`C`. Then for every {lean}`k`, $`z \mapsto \sum_{w \in R(z)} \bar w \, e_k(R(z) \setminus w)`
+is $`(\alpha / m)`-Hölder on {lean}`K`. -/
 theorem exists_holderOnWith_sum_map_conj_mul_esymm_erase {m : ℕ} (k : ℕ) {K : Set ℂ}
     {R : ℂ → Multiset ℂ} {B C α : ℝ≥0} (hcard : ∀ z ∈ K, Multiset.card (R z) = m)
     (hB : ∀ j ∈ Finset.Icc 1 m, ∀ z ∈ K, ‖(R z).esymm j‖ ≤ B)
@@ -165,9 +173,10 @@ theorem exists_holderOnWith_sum_map_conj_mul_esymm_erase {m : ℕ} (k : ℕ) {K 
 
 /-! ### The equation of elementary symmetric functions -/
 
-/-- The right side `-(j ν c_j + μ ∑_{w ∈ R} \bar w e_{j-1}(R ∖ w))(1)` of the equation of
-elementary symmetric functions is `(α / m)`-Hölder on a compact set `K` on which the coefficients
-`c_i = e_i(R)` are `α`-Hölder and the forms `ν` and `μ` are `(α / m)`-Hölder. -/
+/-- The right side $`-(j \nu c_j + \mu \sum_{w \in R} \bar w \, e_{j-1}(R \setminus w))(1)` of the
+equation of elementary symmetric functions is $`(\alpha / m)`-Hölder on a compact set {lean}`K` on
+which the coefficients $`c_i = e_i(R)` are {lean}`α`-Hölder and the forms {lean}`ν` and {lean}`μ`
+are $`(\alpha / m)`-Hölder. -/
 private theorem exists_holderOnWith_neg_smul_add_smul_apply_one {m j : ℕ}
     (hj : j ∈ Finset.Icc 1 m) {α : ℝ≥0} {K : Set ℂ} (hK : IsCompact K) {c : ℕ → ℂ → ℂ}
     {R : ℂ → Multiset ℂ} {ν μ : ℂ → ℂ →L⋆[ℂ] ℂ}
@@ -210,16 +219,18 @@ private theorem exists_holderOnWith_neg_smul_add_smul_apply_one {m j : ℕ}
     exact mul_le_mul_of_nonneg_left (hDc j hj z hz) (norm_nonneg _)
   · simp [smul_eq_mul, mul_comm]
 
-/-- **Hölder weak solutions of the equation of elementary symmetric functions are classical.**
-Let `U ⊆ ℂ` be open, `0 < α < 1`, and for `z ∈ U` let `R z` be a multiset of `m` complex numbers
-with elementary symmetric functions `c_j(z) = e_j(R z)`, `1 ≤ j ≤ m`, `α`-Hölder on every compact
-subset of `U`. Let the `(0,1)`-forms `ν` and `μ` be `(α / m)`-Hölder on every compact subset of
-`U`. If the `c_j` solve
+/-- *Hölder weak solutions of the equation of elementary symmetric functions are classical.* Let
+$`U \subseteq \mathbb{C}` be open, $`0 < \alpha < 1`, and for $`z \in U` let $`R(z)` be a multiset
+of {lean}`m` complex numbers with elementary symmetric functions $`c_j(z) = e_j(R z)`,
+$`1 \le j \le m`, {lean}`α`-Hölder on every compact subset of {lean}`U`. Let the $`(0,1)`-forms
+{lean}`ν` and {lean}`μ` be $`(\alpha / m)`-Hölder on every compact subset of {lean}`U`. If the
+$`c_j` solve
 
-`\bar∂ c_j + j ν c_j + μ ∑_{w ∈ R} \bar w e_{j-1}(R ∖ w) = 0`
+$`\bar\partial c_j + j \nu c_j + \mu \sum_{w \in R} \bar w \, e_{j-1}(R \setminus w) = 0`
 
-in the sense of distributions on `U`, then each `c_j` is `C¹` on `U`, solves the equation at every
-point of `U`, and has `(α / m)`-Hölder derivative on every compact subset of `U`. -/
+in the sense of distributions on {lean}`U`, then each $`c_j` is $`C^1` on {lean}`U`, solves the
+equation at every point of {lean}`U`, and has $`(\alpha / m)`-Hölder derivative on every compact
+subset of {lean}`U`. -/
 theorem contDiffOn_and_conjWirtingerDeriv_add_add_eq_zero_of_esymm {m : ℕ} {α : ℝ≥0}
     (hα : 0 < α) (hα1 : α < 1) {U : Set ℂ} (hU : IsOpen U) {c : ℕ → ℂ → ℂ}
     {R : ℂ → Multiset ℂ} {ν μ : ℂ → ℂ →L⋆[ℂ] ℂ}
@@ -249,16 +260,17 @@ theorem contDiffOn_and_conjWirtingerDeriv_add_add_eq_zero_of_esymm {m : ℕ} {α
     LinearMap.zero_apply]
   ring
 
-/-- **Subsequential limits of the coefficients are classical solutions.** Under the hypotheses of
-`TauCeti.exists_strictMono_hasWeakConjWirtingerDerivOn_of_esymm`, suppose moreover that the limit
-forms `ν₀` and `μ₀` are Hölder of exponent `(1 - 2 / p) / m` on every compact subset of `U`, as
-smooth forms are. Then along a subsequence every `b n j`, `1 ≤ j ≤ m`, converges locally uniformly
-on `U` to a limit `c j` that is `C¹` on `U`; the `c j` are the elementary symmetric functions of
-multisets `R₀ z` of `m` complex numbers, and they solve
+/-- *Subsequential limits of the coefficients are classical solutions.* Under the hypotheses of
+{name}`TauCeti.exists_strictMono_hasWeakConjWirtingerDerivOn_of_esymm`, suppose moreover that the
+limit forms {lean}`ν₀` and {lean}`μ₀` are Hölder of exponent $`(1 - 2 / p) / m` on every compact
+subset of {lean}`U`, as smooth forms are. Then along a subsequence every $`b(n, j)`,
+$`1 \le j \le m`, converges locally uniformly on {lean}`U` to a limit $`c(j)` that is $`C^1` on
+{lean}`U`; the $`c(j)` are the elementary symmetric functions of multisets $`R_0 z` of {lean}`m`
+complex numbers, and they solve
 
-`\bar∂ c_j + j ν₀ c_j + μ₀ ∑_{V ∈ R₀} \bar V e_{j-1}(R₀ ∖ V) = 0`
+$`\bar\partial c_j + j \nu_0 c_j + \mu_0 \sum_{V \in R_0} \bar V \, e_{j-1}(R_0 \setminus V) = 0`
 
-at every point of `U`. -/
+at every point of {lean}`U`. -/
 theorem exists_strictMono_contDiffOn_of_esymm {m : ℕ} {p : ℝ≥0} (hp : 2 < p)
     {U : Set ℂ} (hU : IsOpen U) {ρ Λ : ℝ≥0} {b : ℕ → ℕ → ℂ → ℂ} {R : ℕ → ℂ → Multiset ℂ}
     {ν μ : ℕ → ℂ → ℂ →L⋆[ℂ] ℂ} {ν₀ μ₀ : ℂ → ℂ →L⋆[ℂ] ℂ}

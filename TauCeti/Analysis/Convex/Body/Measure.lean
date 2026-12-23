@@ -12,40 +12,51 @@ public import TauCeti.Analysis.Convex.Body
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.MeasureTheory.Integral.Indicator
 import TauCeti.Analysis.Convex.Measure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of the measure of convex bodies
 
-Let `μ` be an additive Haar measure on a finite-dimensional real normed space `E`. The measure
-`μ K` of a convex body `K` depends continuously on `K` for the Hausdorff metric
-(`ConvexBody.continuous_measure`, `ConvexBody.continuous_measureReal`). The indicator of a nearby
-convex body `L` agrees with that of `K` at every point off the frontier of `K`
-(`ConvexBody.eventually_mem_of_mem_interior`, `ConvexBody.eventually_notMem_of_notMem`), the
-frontier of a convex set is `μ`-null, and the bodies near `K` stay in a fixed compact
-neighbourhood of `K`, so dominated convergence applies.
+Let $`\mu` be an additive Haar measure on a finite-dimensional real normed space $`E`. The measure
+$`\mu K` of a convex body $`K` depends continuously on $`K` for the Hausdorff metric
+({forward}`ConvexBody.continuous_measure`, {forward}`ConvexBody.continuous_measureReal`). The
+indicator of a nearby convex body $`L` agrees with that of $`K` at every point off the frontier of
+$`K` ({name}`ConvexBody.eventually_mem_of_mem_interior`,
+{name}`ConvexBody.eventually_notMem_of_notMem`), the frontier of a convex set is $`\mu`-null, and
+the bodies near $`K` stay in a fixed compact neighbourhood of $`K`, so dominated convergence
+applies.
 
 Combined with the Lipschitz continuity of the Minkowski sum with a fixed body
-(`ConvexBody.lipschitzWith_add_right`), this makes `K ↦ μ (K + B)` continuous for every fixed
-convex body `B` (`ConvexBody.continuous_measure_add`, `ConvexBody.continuous_measureReal_add`).
-In particular, every parallel volume
-`K ↦ μ (K + closedBall x r)` is continuous (`ConvexBody.continuous_measureReal_add_closedBall`).
+({name}`ConvexBody.lipschitzWith_add_right`), this makes $`K \mapsto \mu (K + B)` continuous for
+every fixed convex body $`B` ({forward}`ConvexBody.continuous_measure_add`,
+{forward}`ConvexBody.continuous_measureReal_add`). In particular, every parallel volume
+$`K \mapsto \mu(K + \operatorname{closedBall}(x, r))` is continuous
+({forward}`ConvexBody.continuous_measureReal_add_closedBall`).
 
 ## Main results
 
-* `ConvexBody.continuous_measure`: `K ↦ μ K` is continuous on `ConvexBody E`, with values in
-  `ℝ≥0∞`.
-* `ConvexBody.continuous_measureReal`: `K ↦ μ.real K` is continuous on `ConvexBody E`.
-* `ConvexBody.continuous_measure_add`, `ConvexBody.continuous_measureReal_add`: the measure of
-  `K + B` depends continuously on `K` for every fixed convex body `B`.
-* `ConvexBody.continuous_measureReal_add_closedBall`: `K ↦ μ.real (K + closedBall x r)` is
-  continuous on `ConvexBody E`.
+* {forward}`ConvexBody.continuous_measure`: $`K \mapsto \mu K` is continuous on {name}`ConvexBody`
+  $`E`, with values in $`\mathbb{R}\ge0\infty`.
+* {forward}`ConvexBody.continuous_measureReal`: $`K \mapsto \mu(K)`, as a real number (via
+  {name}`MeasureTheory.Measure.real`), is continuous on {name}`ConvexBody` $`E`.
+* {forward}`ConvexBody.continuous_measure_add`, {forward}`ConvexBody.continuous_measureReal_add`:
+  the measure of $`K + B` depends continuously on $`K` for every fixed convex body $`B`.
+* {forward}`ConvexBody.continuous_measureReal_add_closedBall`:
+  $`K \mapsto \mu(K + \operatorname{closedBall}(x, r))`, as a real number (via
+  {name}`MeasureTheory.Measure.real`), is continuous on {name}`ConvexBody` $`E`.
 
 ## References
 
-* R. Schneider and W. Weil, *Stochastic and Integral Geometry*, Springer, 2008, Theorem 14.2.2,
+* R. Schneider and W. Weil, _Stochastic and Integral Geometry_, Springer, 2008, Theorem 14.2.2,
   p. 601 (continuity of the intrinsic volumes, whose parallel volumes these are).
-* The proof is adapted from the lean-MSSS project (`https://github.com/bjbraams/lean-MSSS`, file
-  `MSSS/StochasticGeometry/IntegralGeometry.lean`, `continuous_volume_real_convexBody`).
+* The proof is adapted from the lean-MSSS project
+  ([https://github.com/bjbraams/lean-MSSS][leanMSSS], file
+  MSSS/StochasticGeometry/IntegralGeometry.lean, the source's lemma on the continuity of the real
+  volume of convex bodies).
+
+[leanMSSS]: https://github.com/bjbraams/lean-MSSS
 -/
 
 public section
@@ -96,9 +107,9 @@ theorem continuous_measureReal_add (B : ConvexBody E) :
   simpa only [Function.comp_def, coe_add] using
     (continuous_measureReal μ).comp (lipschitzWith_add_right B).continuous
 
-/-- The parallel volume `μ (K + closedBall x r)` of a convex body `K` in a finite-dimensional real
-normed space depends continuously on `K` for the Hausdorff metric. For `r < 0` the ball is empty
-and the parallel volume is `0`. -/
+/-- The parallel volume $`\mu(K + \operatorname{closedBall}(x, r))` of a convex body $`K` in a
+finite-dimensional real normed space depends continuously on $`K` for the Hausdorff metric. For
+$`r < 0` the ball is empty and the parallel volume is $`0`. -/
 theorem continuous_measureReal_add_closedBall (x : E) (r : ℝ) :
     Continuous fun K : ConvexBody E ↦ μ.real ((K : Set E) + Metric.closedBall x r) := by
   rcases lt_or_ge r 0 with hr | hr

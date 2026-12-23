@@ -9,27 +9,31 @@ public import Mathlib.Analysis.Convex.Topology
 public import Mathlib.Analysis.Normed.Module.Basic
 import Mathlib.Analysis.Normed.Module.Convex
 import Mathlib.Analysis.SpecificLimits.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exhausting a convex open set from inside
 
-A convex open subset `Ω` of a *proper* real seminormed space — a finite-dimensional normed space,
-say — is the increasing union of convex open subsets `U n` whose closures are compact subsets of
-`Ω`, with the closure of each `U n` inside `U (n + 1)`.  Intersecting the shrunken copies
-`c + r⁻¹ • (Ω - c)` about a point `c ∈ Ω`, for ratios `r > 1` decreasing to `1`, with expanding
-balls gives the subsets: convexity puts the closure of each copy inside the next, the balls make
-them bounded, and properness makes their closures compact.  Properness cannot be dropped: in an
-infinite-dimensional normed space the unit ball is exhausted by no sequence of relatively compact
-open subsets.
+A convex open subset $`\Omega` of a _proper_ real seminormed space — a finite-dimensional normed
+space, say — is the increasing union of convex open subsets $`U(n)` whose closures are compact
+subsets of $`\Omega`, with the closure of each $`U(n)` inside $`U(n + 1)`. Intersecting the shrunken
+copies $`c + r^{-1} \cdot (\Omega - c)` about a point $`c \in \Omega`, for ratios $`r > 1`
+decreasing to $`1`, with expanding balls gives the subsets: convexity puts the closure of each copy
+inside the next, the balls make them bounded, and properness makes their closures compact.
+Properness cannot be dropped: in an infinite-dimensional normed space the unit ball is exhausted by
+no sequence of relatively compact open subsets.
 
-Convexity of the pieces is the point of the construction.  A general open set is exhausted by the
-relatively compact open sets `{x | dist x Ωᶜ > 1 / n} ∩ ball 0 n`, but those are not convex, and an
-estimate whose constant depends on convexity of the domain — a Poincaré-type inequality, say —
-cannot be transported along them.
+Convexity of the pieces is the point of the construction. A general open set is exhausted by the
+relatively compact open sets
+$`\{x \mid \operatorname{dist}(x, \Omega^c) > 1 / n\} \cap \operatorname{ball}(0, n)`, but those are
+not convex, and an estimate whose constant depends on convexity of the domain — a Poincaré-type
+inequality, say — cannot be transported along them.
 
 ## Main declaration
 
-* `TauCeti.exists_seq_isOpen_convex_isCompact_closure_subset_iUnion_eq`: the exhaustion.
+* {forward}`TauCeti.exists_seq_isOpen_convex_isCompact_closure_subset_iUnion_eq`: the exhaustion.
 -/
 
 public section
@@ -40,10 +44,10 @@ open AffineMap Filter Set Topology
 
 variable {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E] [ProperSpace E] {Ω : Set E}
 
-/-- **A convex open set is exhausted from inside by convex open sets.**  In a proper real
-seminormed space, if `Ω` is open and convex, there is an increasing sequence of convex open sets
-`U n` whose closures are compact subsets of `Ω`, each contained in the next set `U (n + 1)`, and
-whose union is `Ω`. -/
+/-- *A convex open set is exhausted from inside by convex open sets.* In a proper real seminormed
+space, if {lean}`Ω` is open and convex, there is an increasing sequence of convex open sets $`U(n)`
+whose closures are compact subsets of {lean}`Ω`, each contained in the next set $`U(n + 1)`, and
+whose union is {lean}`Ω`. -/
 theorem exists_seq_isOpen_convex_isCompact_closure_subset_iUnion_eq
     (hΩ : IsOpen Ω) (hconv : Convex ℝ Ω) :
     ∃ U : ℕ → Set E, Monotone U ∧ (∀ n, IsOpen (U n)) ∧ (∀ n, Convex ℝ (U n)) ∧

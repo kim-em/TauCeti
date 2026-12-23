@@ -13,42 +13,49 @@ import TauCeti.Analysis.Distribution.SchwartzSpace.Basic
 import TauCeti.Analysis.Fourier.L2Multiplier.Basic
 import TauCeti.MeasureTheory.Function.Lp.Complete
 import TauCeti.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Beurling operator is the Wirtinger derivative of the Cauchy transform on smooth data
 
-The Cauchy transform `T f w = π⁻¹ ∫ (w - z)⁻¹ • f z` inverts `bar∂ = (∂ₛ + i ∂ₜ) / 2`, and the
-Beurling operator `B`, the Fourier multiplier with symbol `conj ξ / ξ`, is `∂ = (∂ₛ - i ∂ₜ) / 2`
-composed with that inverse. This file proves the two identities behind this description, the
-second for smooth compactly supported data.
+The Cauchy transform $`T f(w) = \pi^{-1} \int (w - z)^{-1} \cdot f(z)` inverts
+$`\bar\partial = (\partial_s + i \partial_t) / 2`, and the Beurling operator $`B`, the Fourier
+multiplier with symbol $`\operatorname{conj}(\xi) / \xi`, is
+$`\partial = (\partial_s - i \partial_t) / 2` composed with that inverse. This file proves the two
+identities behind this description, the second for smooth compactly supported data.
 
-* On Schwartz functions `B (bar∂ u) = ∂ u`
-  (`TauCeti.beurlingL2_toLp_conjWirtingerDerivCLM`,
-  `TauCeti.beurlingLp_toLp_conjWirtingerDerivCLM`).
-  On the Fourier side `bar∂` and `∂` multiply by `πi ξ` and `πi conj ξ`.
-* For smooth compactly supported `f`, `∂ (T f) = B f` almost everywhere
-  (`HasCompactSupport.wirtingerDeriv_cauchyTransform_ae_eq_beurlingLp`). In particular
-  `∂ (T f) ∈ Lᵖ(ℂ)` for `1 < p < ∞`, and the full real derivative obeys the global bound
-  `‖D (T f)‖_{Lᵖ(ℂ)} ≤ C ‖f‖_{Lᵖ(ℂ)}` (`TauCeti.exists_eLpNorm_fderiv_cauchyTransform_le`).
+* On Schwartz functions $`B (\bar\partial u) = \partial u`
+  ({forward}`TauCeti.beurlingL2_toLp_conjWirtingerDerivCLM`,
+  {forward}`TauCeti.beurlingLp_toLp_conjWirtingerDerivCLM`). On the Fourier side $`\bar\partial` and
+  $`\partial` multiply by $`\pi i \xi` and $`\pi i \operatorname{conj}(\xi)`.
+* For smooth compactly supported $`f`, $`\partial (T f) = B f` almost everywhere
+  ({forward}`HasCompactSupport.wirtingerDeriv_cauchyTransform_ae_eq_beurlingLp`). In particular
+  $`\partial (T f) \in L^p(\mathbb{C})` for $`1 < p < \infty`, and the full real derivative obeys
+  the global bound $`\|D (T f)\|_{L^p(\mathbb{C})} \le C \|f\|_{L^p(\mathbb{C})}`
+  ({forward}`TauCeti.exists_eLpNorm_fderiv_cauchyTransform_le`).
 
-The transform `T f` itself is not a Schwartz function: it decays only like `1 / w`, and for
-`1 < p ≤ 2` and data with nonzero integral it is not in `Lᵖ(ℂ)`. The proof of `∂ (T f) = B f`
-therefore cuts `T f` off. For a cutoff `χ_R` equal to `1` on the disc of radius `R` and to `0`
-outside radius `2 R`, with `‖Dχ_R‖ ≤ C / R`, the product `χ_R • T f` is a Schwartz function, so
-`B (bar∂ (χ_R • T f)) = ∂ (χ_R • T f)`. Once `R` exceeds the support radius,
-`bar∂ (χ_R • T f) = f + (bar∂ χ_R) • T f` and `∂ (χ_R • T f) = χ_R • ∂ (T f) + (∂ χ_R) • T f`.
-Both error terms are bounded by `(C / R) (M / R)` on a disc of radius `2 R`, from the decay
-`‖w‖ ‖T f w‖ ≤ M` (`TauCeti.norm_mul_norm_cauchyTransform_le`), so their `L²` norms are
-`O(1 / R)`. Hence `χ_R • ∂ (T f) → B f` in `L²`, and Fatou's lemma identifies the pointwise limit
-`∂ (T f)` with `B f`. Passing from `L²` to `Lᵖ` uses that the `Lᵖ` and `L²` realizations of `B`
-agree on Schwartz functions.
+The transform $`T f` itself is not a Schwartz function: it decays only like $`1 / w`, and for
+$`1 < p \le 2` and data with nonzero integral it is not in $`L^p(\mathbb{C})`. The proof of
+$`\partial (T f) = B f` therefore cuts $`T f` off. For a cutoff $`\chi_R` equal to $`1` on the disc
+of radius $`R` and to $`0` outside radius $`2 R`, with $`\|D\chi_R\| \le C / R`, the product
+$`\chi_R \cdot T f` is a Schwartz function, so
+$`B (\bar\partial (\chi_R \cdot T f)) = \partial (\chi_R \cdot T f)`. Once $`R` exceeds the support
+radius, $`\bar\partial (\chi_R \cdot T f) = f + (\bar\partial \chi_R) \cdot T f` and
+$`\partial (\chi_R \cdot T f) = \chi_R \cdot \partial (T f) + (\partial \chi_R) \cdot T f`. Both
+error terms are bounded by $`(C / R) (M / R)` on a disc of radius $`2 R`, from the decay
+$`\|w\| \|T f w\| \le M` ({name}`TauCeti.norm_mul_norm_cauchyTransform_le`), so their $`L^2` norms
+are $`O(1 / R)`. Hence $`\chi_R \cdot \partial (T f) \to B f` in $`L^2`, and Fatou's lemma
+identifies the pointwise limit $`\partial (T f)` with $`B f`. Passing from $`L^2` to $`L^p` uses
+that the $`L^p` and $`L^2` realizations of $`B` agree on Schwartz functions.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
-  Appendix B.2 (the Beurling transform `∂ ∘ T` and the Calderón–Zygmund inequality).
-* L. V. Ahlfors, *Lectures on Quasiconformal Mappings*, second edition, Chapter V, §A
-  (the operators `P` and `T` with `∂(P f) = T f` and `bar∂ (P f) = f`).
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
+  Appendix B.2 (the Beurling transform $`\partial \circ T` and the Calderón–Zygmund inequality).
+* L. V. Ahlfors, _Lectures on Quasiconformal Mappings_, second edition, Chapter V, §A
+  (the operators $`P` and $`T` with $`\partial(P f) = T f` and $`\bar\partial (P f) = f`).
 -/
 
 public noncomputable section
@@ -62,8 +69,9 @@ variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteS
 
 /-! ### The Beurling operator on Schwartz functions -/
 
-/-- **`B bar∂ = ∂` on Schwartz functions**, for the spectral `L²` realization of the Beurling
-operator. On the Fourier side this is `(conj ξ / ξ) (πi ξ) = πi conj ξ`. -/
+/-- *$`B \bar\partial = \partial` on Schwartz functions*, for the spectral $`L^2` realization of the
+Beurling operator. On the Fourier side this is
+$`(\operatorname{conj}(\xi) / \xi) (\pi i \xi) = \pi i \operatorname{conj}(\xi)`. -/
 @[simp]
 theorem beurlingL2_toLp_conjWirtingerDerivCLM (u : 𝓢(ℂ, F)) :
     beurlingL2 F ((SchwartzMap.conjWirtingerDerivCLM F u).toLp 2) =
@@ -77,7 +85,7 @@ theorem beurlingL2_toLp_conjWirtingerDerivCLM (u : 𝓢(ℂ, F)) :
   congr 1
   linear_combination (-(π : ℂ) * I) * beurlingSymbol_mul ξ
 
-/-- **`B bar∂ = ∂` on Schwartz functions** in every `Lᵖ`, `1 < p < ∞`. -/
+/-- *$`B \bar\partial = \partial` on Schwartz functions* in every $`L^p`, $`1 < p < \infty`. -/
 @[simp]
 theorem beurlingLp_toLp_conjWirtingerDerivCLM {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : 1 < p)
     (hp_top : p ≠ (∞ : ℝ≥0∞)) (u : 𝓢(ℂ, F)) :
@@ -92,8 +100,8 @@ theorem beurlingLp_toLp_conjWirtingerDerivCLM {p : ℝ≥0∞} [Fact (1 ≤ p)] 
 
 /-! ### The Wirtinger derivative of the Cauchy transform -/
 
-/-- For cutoffs at radius `R = a + n` with derivative at most `A / R`, against data of decay
-`M / R`, the `L²` norm of the error bound on the disc of radius `2 R` is `O(1 / R)`. -/
+/-- For cutoffs at radius $`R = a + n` with derivative at most $`A / R`, against data of decay
+$`M / R`, the $`L^2` norm of the error bound on the disc of radius $`2 R` is $`O(1 / R)`. -/
 private theorem tendsto_eLpNorm_indicator_closedBall {a A M : ℝ} (ha : 0 < a) (hA : 0 ≤ A)
     (hM : 0 ≤ M) :
     Tendsto (fun n : ℕ ↦ eLpNorm ((closedBall (0 : ℂ) (2 * (a + n))).indicator
@@ -110,8 +118,9 @@ private theorem tendsto_eLpNorm_indicator_closedBall {a A M : ℝ} (ha : 0 < a) 
   exact ENNReal.tendsto_ofReal (tendsto_const_nhds.div_atTop
     (tendsto_atTop_add_const_left _ _ tendsto_natCast_atTop_atTop))
 
-/-- The Beurling identity `B bar∂ = ∂` with an error: for Schwartz `g` and `φ`,
-`‖B g - ∂φ‖_{L²}` is controlled by `‖g - bar∂φ‖_{L²}` through any `L²` bound for `B`. -/
+/-- The Beurling identity $`B \bar\partial = \partial` with an error: for Schwartz {lean}`g` and
+{lean}`φ`, $`\|B g - \partial\varphi\|_{L^2}` is controlled by $`\|g - \bar\partial\varphi\|_{L^2}`
+through any $`L^2` bound for $`B`. -/
 private theorem eLpNorm_beurlingL2_sub_wirtingerDeriv_le {C : ℝ≥0}
     (hC : ∀ v : Lp F 2 (volume : Measure ℂ),
       eLpNorm (beurlingL2 F v) 2 volume ≤ C * eLpNorm v 2 volume) (g φ : 𝓢(ℂ, F)) :
@@ -134,9 +143,9 @@ private theorem eLpNorm_beurlingL2_sub_wirtingerDeriv_le {C : ℝ≥0}
   rw [← eLpNorm_congr_ae hBae, ← eLpNorm_congr_ae hvae]
   exact hC v
 
-/-- **One cutoff step.** For a smooth compactly supported cutoff `χ` with `χ • f = f`, the `L²`
-distance from `B f` to `χ • ∂ (T f)` is at most `(C + 1) ‖b‖_{L²}` for any pointwise bound `b`
-of `‖Dχ‖ ‖T f‖`, where `C` bounds `B` on `L²`. -/
+/-- *One cutoff step.* For a smooth compactly supported cutoff {lean}`χ` with $`\chi \cdot f = f`,
+the $`L^2` distance from $`B f` to $`\chi \cdot \partial (T f)` is at most $`(C + 1) \|b\|_{L^2}`
+for any pointwise bound {lean}`b` of $`\|D\chi\| \|T f\|`, where {lean}`C` bounds $`B` on $`L^2`. -/
 private theorem eLpNorm_beurlingL2_sub_smul_wirtingerDeriv_cauchyTransform_le {f : ℂ → F}
     (hc : HasCompactSupport f) (hf : ContDiff ℝ ∞ f) {C : ℝ≥0}
     (hC : ∀ v : Lp F 2 (volume : Measure ℂ),
@@ -193,9 +202,9 @@ private theorem eLpNorm_beurlingL2_sub_smul_wirtingerDeriv_cauchyTransform_le {f
     _ ≤ _ := eLpNorm_add_le one_le_two
     _ ≤ C * eLpNorm b 2 volume + eLpNorm b 2 volume := add_le_add h₁ h₂
 
-/-- **`∂ (T f) = B f` in `L²`.** For smooth compactly supported `f`, the Wirtinger derivative of
-the Cauchy transform agrees almost everywhere with the spectral `L²` Beurling operator applied
-to `f`. -/
+/-- *$`\partial (T f) = B f` in $`L^2`.* For smooth compactly supported {lean}`f`, the Wirtinger
+derivative of the Cauchy transform agrees almost everywhere with the spectral $`L^2` Beurling
+operator applied to {lean}`f`. -/
 theorem _root_.HasCompactSupport.wirtingerDeriv_cauchyTransform_ae_eq_beurlingL2 {f : ℂ → F}
     (hc : HasCompactSupport f) (hf : ContDiff ℝ ∞ f) :
     (fun w ↦ wirtingerDeriv (cauchyTransform f) w 1) =ᵐ[volume]
@@ -259,9 +268,9 @@ theorem _root_.HasCompactSupport.wirtingerDeriv_cauchyTransform_ae_eq_beurlingL2
   filter_upwards [hzero] with x hx
   exact (sub_eq_zero.1 hx).symm
 
-/-- **`∂ T = B` on smooth compactly supported data.** For `1 < p < ∞` and smooth compactly
-supported `f`, the Wirtinger derivative `∂ (T f)` of the Cauchy transform agrees almost
-everywhere with the Beurling operator on `Lᵖ(ℂ)` applied to `f`. -/
+/-- *$`\partial T = B` on smooth compactly supported data.* For $`1 < p < \infty` and smooth
+compactly supported {lean}`f`, the Wirtinger derivative $`\partial (T f)` of the Cauchy transform
+agrees almost everywhere with the Beurling operator on $`L^p(\mathbb{C})` applied to {lean}`f`. -/
 theorem _root_.HasCompactSupport.wirtingerDeriv_cauchyTransform_ae_eq_beurlingLp {f : ℂ → F}
     (hc : HasCompactSupport f) (hf : ContDiff ℝ ∞ f) {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : 1 < p)
     (hp_top : p ≠ (∞ : ℝ≥0∞)) :
@@ -272,8 +281,8 @@ theorem _root_.HasCompactSupport.wirtingerDeriv_cauchyTransform_ae_eq_beurlingLp
   rw [← hc.toSchwartzMap_toLp hf (zero_lt_one.trans hp).ne']
   exact h.trans (beurlingLp_toLp hp hp_top _).symm
 
-/-- For `1 < p < ∞` the Wirtinger derivative `∂ (T f)` of the Cauchy transform of smooth
-compactly supported data lies in `Lᵖ(ℂ)`. -/
+/-- For $`1 < p < \infty` the Wirtinger derivative $`\partial (T f)` of the Cauchy transform of
+smooth compactly supported data lies in $`L^p(\mathbb{C})`. -/
 theorem _root_.HasCompactSupport.memLp_wirtingerDeriv_cauchyTransform {f : ℂ → F}
     (hc : HasCompactSupport f) (hf : ContDiff ℝ ∞ f) {p : ℝ≥0∞} (hp : 1 < p)
     (hp_top : p ≠ (∞ : ℝ≥0∞)) :
@@ -281,10 +290,11 @@ theorem _root_.HasCompactSupport.memLp_wirtingerDeriv_cauchyTransform {f : ℂ �
   have : Fact (1 ≤ p) := ⟨hp.le⟩
   exact (Lp.memLp _).ae_eq (hc.wirtingerDeriv_cauchyTransform_ae_eq_beurlingLp hf hp hp_top).symm
 
-/-- **The global derivative bound for the Cauchy transform.** For `1 < p < ∞` there is a
-constant `C` with `‖D (T f)‖_{Lᵖ(ℂ)} ≤ C ‖f‖_{Lᵖ(ℂ)}` for every smooth compactly supported `f`
-with values in a complex Hilbert space. For `1 < p ≤ 2` and data with nonzero integral the
-transform `T f` itself does not lie in `Lᵖ(ℂ)`, so only its derivative is bounded globally. -/
+/-- *The global derivative bound for the Cauchy transform.* For $`1 < p < \infty` there is a
+constant $`C` with $`\|D (T f)\|_{L^p(\mathbb{C})} \le C \|f\|_{L^p(\mathbb{C})}` for every smooth
+compactly supported $`f` with values in a complex Hilbert space. For $`1 < p \le 2` and data with
+nonzero integral the transform $`T f` itself does not lie in $`L^p(\mathbb{C})`, so only its
+derivative is bounded globally. -/
 theorem exists_eLpNorm_fderiv_cauchyTransform_le {p : ℝ≥0∞} (hp : 1 < p)
     (hp_top : p ≠ (∞ : ℝ≥0∞)) :
     ∃ C : ℝ≥0, ∀ f : ℂ → F, HasCompactSupport f → ContDiff ℝ ∞ f →

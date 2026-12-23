@@ -9,44 +9,52 @@ public import Mathlib.Analysis.Convex.Exposed
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 public import Mathlib.Topology.Algebra.ContinuousAffineEquiv
 public import TauCeti.Analysis.Convex.Extreme
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exposed sets, relative interiors and continuous affine equivalences
 
-An exposed subset of a set `P` which meets the intrinsic interior of `P` is all of `P`
-(`IsExposed.eq_of_mem_intrinsicInterior`), by extreme-subset rigidity.
-A nonempty exposed subset with the same finite affine dimension as `P` is also all of `P`
-(`IsExposed.eq_of_finrank_vectorSpan_eq`). Subtracting a multiple of a functional constant
-on `P` preserves the maximizers on `P` (`ContinuousLinearMap.toExposed_sub_smul_of_eq`).
-Continuous affine equivalences carry exposed subsets to
-exposed subsets (`IsExposed.image_continuousAffineEquiv`): composing an exposing functional with
-the inverse linear part preserves all comparisons, since the inverse translation contributes the
-same additive constant at every point. The part of an exposed subset in a subset of the ambient
-set is exposed in that subset (`IsExposed.inter_of_subset`).
+An exposed subset of a set $`P` which meets the intrinsic interior of $`P` is all of $`P`
+({forward}`IsExposed.eq_of_mem_intrinsicInterior`), by extreme-subset rigidity. A nonempty exposed
+subset with the same finite affine dimension as $`P` is also all of $`P`
+({forward}`IsExposed.eq_of_finrank_vectorSpan_eq`). Subtracting a multiple of a functional constant
+on $`P` preserves the maximizers on $`P` ({forward}`ContinuousLinearMap.toExposed_sub_smul_of_eq`).
+Continuous affine equivalences carry exposed subsets to exposed subsets
+({forward}`IsExposed.image_continuousAffineEquiv`): composing an exposing functional with the
+inverse linear part preserves all comparisons, since the inverse translation contributes the same
+additive constant at every point. The part of an exposed subset in a subset of the ambient set is
+exposed in that subset ({forward}`IsExposed.inter_of_subset`).
 
-A nonempty exposed subset of a set containing the origin, which does not itself contain the
-origin, is the level set of an exposing functional at a positive level
-(`IsExposed.eq_setOf_apply_eq_of_zero_notMem`); this is how the faces of a polytope containing the
-origin are tested away from it. An endpoint of a segment is exposed once a continuous functional
-separates the two endpoints (`ContinuousLinearMap.isExposed_segment_singleton_right`).
+A nonempty exposed subset of a set containing the origin, which does not itself contain the origin,
+is the level set of an exposing functional at a positive level
+({forward}`IsExposed.eq_setOf_apply_eq_of_zero_notMem`); this is how the faces of a polytope
+containing the origin are tested away from it. An endpoint of a segment is exposed once a continuous
+functional separates the two endpoints
+({forward}`ContinuousLinearMap.isExposed_segment_singleton_right`).
 
 An exposing functional is constant on its exposed set and strictly smaller on the
 other points of the parent set. It annihilates the direction of the exposed set.
 These facts allow an exposing functional to serve as an outward conormal.
 
-Adapted from `Mei/Analysis/Convex/Exposed.lean` in
-[yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei),
-commit `3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca` (Apache 2.0).
-The intersection lemma (copyright 2026 Mei contributors, author Codex) is adapted
-from the same file at Mei commit
-`7f1e4c7714fb020473694755ad8748c8f15d0e7f` (Apache 2.0).
-The exposed-direction, equal-dimension, constant-height and supporting-facet lemmas are adapted
-from the same file at Mei commit `b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
-The common-facet lemma is adapted from `Mei/Geometry/Convex/Polyhedron/Face/Ridge.lean`
-at that commit.
-The first segment parameter lemma is adapted from
-`Mei/Geometry/Convex/PolyhedralCochain/Stokes/Endpoint.lean` at that commit.
-Original author: Codex. Original copyright: Mei contributors.
+Adapted from
+[Mei/Analysis/Convex/Exposed.lean](https://github.com/yuma-mizuno-lean/Mei/blob/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca/Mei/Analysis/Convex/Exposed.lean)
+in [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
+[3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca][Mei-3d2e9c8] (Apache 2.0). The intersection lemma
+(copyright 2026 Mei contributors, author Codex) is adapted from the same file at Mei commit
+[7f1e4c7714fb020473694755ad8748c8f15d0e7f][Mei-7f1e4c7] (Apache 2.0). The exposed-direction,
+equal-dimension, constant-height and supporting-facet lemmas are adapted from the same file at Mei
+commit [b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0). The common-facet lemma
+is adapted from
+[Mei/Geometry/Convex/Polyhedron/Face/Ridge.lean](https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/Polyhedron/Face/Ridge.lean)
+at that commit. The first segment parameter lemma is adapted from
+[Mei/Geometry/Convex/PolyhedralCochain/Stokes/Endpoint.lean](https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/PolyhedralCochain/Stokes/Endpoint.lean)
+at that commit. Original author: Codex. Original copyright: Mei contributors.
+
+[Mei-3d2e9c8]: https://github.com/yuma-mizuno-lean/Mei/tree/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca
+[Mei-7f1e4c7]: https://github.com/yuma-mizuno-lean/Mei/tree/7f1e4c7714fb020473694755ad8748c8f15d0e7f
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section
@@ -99,8 +107,8 @@ section Restrict
 variable {𝕜 E : Type*} [TopologicalSpace 𝕜] [Ring 𝕜] [PartialOrder 𝕜] [AddCommMonoid E]
   [TopologicalSpace E] [Module 𝕜 E] {A F Q : Set E}
 
-/-- Shrinking the ambient set of an exposed subset: the part of `F` in a subset `Q` of `A` is
-exposed in `Q`. -/
+/-- Shrinking the ambient set of an exposed subset: the part of {lean}`F` in a subset {lean}`Q` of
+{lean}`A` is exposed in {lean}`Q`. -/
 theorem inter_of_subset (hF : IsExposed 𝕜 A F) (hQA : Q ⊆ A) : IsExposed 𝕜 Q (F ∩ Q) := by
   rintro ⟨x, hxF, hxQ⟩
   obtain ⟨l, rfl⟩ := hF ⟨x, hxF⟩
@@ -114,9 +122,9 @@ section PositiveLevel
 variable {𝕜 E : Type*} [TopologicalSpace 𝕜] [Ring 𝕜] [PartialOrder 𝕜] [AddCommMonoid E]
   [TopologicalSpace E] [Module 𝕜 E] {A B : Set E}
 
-/-- A nonempty exposed subset `B` of a set `A` containing the origin, with `0 ∉ B`, is the level
-set `{x ∈ A | l x = c}` of a continuous linear functional `l` at a positive level `c` which bounds
-`l` on `A`. -/
+/-- A nonempty exposed subset {lean}`B` of a set {lean}`A` containing the origin, with
+$`0 \notin B`, is the level set $`\{x \in A \mid l(x) = c\}` of a continuous linear functional $`l`
+at a positive level $`c` which bounds $`l` on {lean}`A`. -/
 theorem eq_setOf_apply_eq_of_zero_notMem (hAB : IsExposed 𝕜 A B) (hB : B.Nonempty)
     (h0A : 0 ∈ A) (h0B : 0 ∉ B) :
     ∃ (l : StrongDual 𝕜 E) (c : 𝕜), 0 < c ∧ (∀ x ∈ A, l x ≤ c) ∧ B = {x ∈ A | l x = c} := by
@@ -204,10 +212,14 @@ theorem inter_eq_of_common_facet {G Q : Set V} [FiniteDimensional 𝕜 (vectorSp
 open Module in
 /-- An exposed facet is maximal among proper exposed subsets of its parent.
 
-Adapted from `Mei/Analysis/Convex/Exposed.lean` in
+Adapted from [Mei/Analysis/Convex/Exposed.lean][Exposed] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
-Original copyright (c) 2026 Mei contributors. Original author: Codex. -/
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0).
+Original copyright (c) 2026 Mei contributors. Original author: Codex.
+
+[Exposed]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Analysis/Convex/Exposed.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
+-/
 theorem eq_of_subset_of_finrank_add_one {G : Set V} (hF : IsExposed 𝕜 P F)
     (hne : F.Nonempty)
     (hdim : Module.finrank 𝕜 (vectorSpan 𝕜 F) + 1 = Module.finrank 𝕜 (vectorSpan 𝕜 P))
@@ -393,8 +405,8 @@ section Segment
 variable {𝕜 E : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] [TopologicalSpace 𝕜]
   [ContinuousMul 𝕜] [AddCommGroup E] [Module 𝕜 E] [TopologicalSpace E]
 
-/-- An endpoint `y` of a segment `[x, y]` is an exposed point of it as soon as some continuous
-linear functional separates `x` from `y`. -/
+/-- An endpoint {lean}`y` of a segment $`[x, y]` is an exposed point of it as soon as some
+continuous linear functional separates {lean}`x` from {lean}`y`. -/
 theorem isExposed_segment_singleton_right {x y : E} (l : StrongDual 𝕜 E) (h : l x ≠ l y) :
     IsExposed 𝕜 (segment 𝕜 x y) {y} := by
   have hpos : 0 < (l y - l x) ^ 2 := by positivity [sub_ne_zero.2 h.symm]
@@ -416,7 +428,8 @@ theorem isExposed_segment_singleton_right {x y : E} (l : StrongDual 𝕜 E) (h :
 
 end Segment
 
-/-- Subtracting a multiple of a height constant on `P` preserves the maximizers on `P`. -/
+/-- Subtracting a multiple of a height constant on {lean}`P` preserves the maximizers on {lean}`P`.
+-/
 theorem toExposed_sub_smul_of_eq {𝕜 V : Type*} [CommRing 𝕜] [PartialOrder 𝕜] [IsOrderedAddMonoid 𝕜]
     [TopologicalSpace 𝕜] [IsTopologicalRing 𝕜] [AddCommGroup V] [Module 𝕜 V] [TopologicalSpace V]
     (l f : StrongDual 𝕜 V) (P : Set V) (a : 𝕜) {c : 𝕜} (hf : ∀ x ∈ P, f x = c) :

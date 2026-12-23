@@ -11,44 +11,47 @@ import Mathlib.Analysis.Convex.Continuous
 import Mathlib.Topology.Order.IntermediateValue
 import TauCeti.Analysis.Convex.Function.Basic
 import TauCeti.Analysis.Convex.Monotone
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivatives and convexity on intervals
 
-For real convex functions on a set `I`, inequalities between slopes on adjacent intervals imply
+For real convex functions on a set $`I`, inequalities between slopes on adjacent intervals imply
 inequalities between their right derivatives at interior points. If the slopes interlace in
-both directions, the difference of the functions is constant on the interior of `I`. These
+both directions, the difference of the functions is constant on the interior of $`I`. These
 results support uniqueness up to an additive constant when derivatives agree only on a dense set.
 
-A real function whose third derivative is positive on `(a, b)` and whose second derivative is
-continuous on `[a, b]` and nonnegative at `a` is strictly convex on `[a, b]`, since its second
+A real function whose third derivative is positive on $`(a, b)` and whose second derivative is
+continuous on $`[a, b]` and nonnegative at $`a` is strictly convex on $`[a, b]`, since its second
 derivative increases from a nonnegative value.
 
-A differentiable strictly convex function on `[l, u]`, positive at both ends and negative at some
-interior point, has exactly two zeros in `(l, u)`, with negative derivative at the first and
+A differentiable strictly convex function on $`[l, u]`, positive at both ends and negative at some
+interior point, has exactly two zeros in $`(l, u)`, with negative derivative at the first and
 positive derivative at the second.
 
 ## Main statements
 
-* `ConvexOn.rightDeriv_le_rightDeriv_of_slope_le` compares right derivatives from
+* {forward}`ConvexOn.rightDeriv_le_rightDeriv_of_slope_le` compares right derivatives from
   adjacent-slope inequalities.
-* `ConvexOn.sub_eq_sub_of_slope_le` proves constancy of the difference when the slopes
+* {forward}`ConvexOn.sub_eq_sub_of_slope_le` proves constancy of the difference when the slopes
   interlace.
-* `ConvexOn.add_rightDeriv_mul_sub_le`: the tangent line with the right derivative as slope lies
-  below a convex function.
-* `ConvexOn.exists_mul_sub_le_max_zero`: a supporting line with nonnegative slope and
-  nonpositive intercept to the positive part of a convex function `Φ` on `[0, ∞)` with
-  `Φ 0 ≤ 0`.
-* `ConcaveOn.exists_le_mul_add`: a supporting line with nonnegative slope and nonnegative
-  intercept to a nonnegative concave function on `(0, ∞)`.
-* `StrictConvexOn.exists_setOf_eq_zero_eq_pair`: the two zeros of a strictly convex function that
-  is positive at the ends of an interval and negative inside.
-* `TauCeti.strictConvexOn_Icc_of_deriv3_pos`: strict convexity on `[a, b]` from a positive third
-  derivative and a nonnegative second derivative at `a`.
+* {forward}`ConvexOn.add_rightDeriv_mul_sub_le`: the tangent line with the right derivative as slope
+  lies below a convex function.
+* {forward}`ConvexOn.exists_mul_sub_le_max_zero`: a supporting line with nonnegative slope and
+  nonpositive intercept to the positive part of a convex function $`\Phi` on $`[0, \infty)` with
+  $`\Phi 0 \le 0`.
+* {forward}`ConcaveOn.exists_le_mul_add`: a supporting line with nonnegative slope and nonnegative
+  intercept to a nonnegative concave function on $`(0, \infty)`.
+* {forward}`StrictConvexOn.exists_setOf_eq_zero_eq_pair`: the two zeros of a strictly convex
+  function that is positive at the ends of an interval and negative inside.
+* {forward}`TauCeti.strictConvexOn_Icc_of_deriv3_pos`: strict convexity on $`[a, b]` from a positive
+  third derivative and a nonnegative second derivative at $`a`.
 
 ## References
 
-* R. T. Rockafellar, *Convex Analysis*, Princeton Mathematical Series 28, 1970, §24
+* R. T. Rockafellar, _Convex Analysis_, Princeton Mathematical Series 28, 1970, §24
   (one-sided derivatives of convex functions).
 -/
 
@@ -61,9 +64,9 @@ namespace ConvexOn
 
 variable {φ ψ : ℝ → ℝ} {I : Set ℝ}
 
-/-- If no slope of `φ` on an interval `[x, y]` exceeds a slope of `ψ` on an adjacent interval
-`[y, z]` in `I`, then the right derivative of `φ` at an interior point `x` of `I` is at most that
-of `ψ`. -/
+/-- If no slope of {lean}`φ` on an interval $`[x, y]` exceeds a slope of {lean}`ψ` on an adjacent
+interval $`[y, z]` in {lean}`I`, then the right derivative of {lean}`φ` at an interior point
+{lean}`x` of {lean}`I` is at most that of {lean}`ψ`. -/
 theorem rightDeriv_le_rightDeriv_of_slope_le (hφ : ConvexOn ℝ I φ) (hψ : ConvexOn ℝ I ψ)
     {x : ℝ} (hx : x ∈ interior I)
     (h : ∀ y z, z ∈ I → x < y → y < z → slope φ x y ≤ slope ψ y z) :
@@ -85,8 +88,8 @@ theorem rightDeriv_le_rightDeriv_of_slope_le (hφ : ConvexOn ℝ I φ) (hψ : Co
   filter_upwards [Ioo_mem_nhdsGT hxz] with y hy
   exact h y z hz hy.1 hy.2
 
-/-- Two convex functions on a set `I` whose slopes on adjacent intervals in `I` interlace in both
-directions differ by a constant on the interior of `I`. -/
+/-- Two convex functions on a set {lean}`I` whose slopes on adjacent intervals in {lean}`I`
+interlace in both directions differ by a constant on the interior of {lean}`I`. -/
 theorem sub_eq_sub_of_slope_le (hφ : ConvexOn ℝ I φ) (hψ : ConvexOn ℝ I ψ)
     (h₁ : ∀ a b c, a ∈ I → c ∈ I → a < b → b < c → slope φ a b ≤ slope ψ b c)
     (h₂ : ∀ a b c, a ∈ I → c ∈ I → a < b → b < c → slope ψ a b ≤ slope φ b c)
@@ -105,8 +108,9 @@ theorem sub_eq_sub_of_slope_le (hφ : ConvexOn ℝ I φ) (hψ : ConvexOn ℝ I �
     (hψ.rightDeriv_le_rightDeriv_of_slope_le hφ hx (h₂ x · · hxI)), sub_self] at hd
   exact hasDerivWithinAt_Ioi_iff_Ici.1 hd
 
-/-- **The tangent line of a convex function.** At an interior point `x` of `I`, the line through
-`(x, φ x)` whose slope is the right derivative of `φ` at `x` lies below `φ` on all of `I`. -/
+/-- *The tangent line of a convex function.* At an interior point {lean}`x` of {lean}`I`, the line
+through {lean}`(x, φ x)` whose slope is the right derivative of {lean}`φ` at {lean}`x` lies below
+{lean}`φ` on all of {lean}`I`. -/
 theorem add_rightDeriv_mul_sub_le (hφ : ConvexOn ℝ I φ) {x y : ℝ} (hx : x ∈ interior I)
     (hy : y ∈ I) : φ x + derivWithin φ (Ioi x) x * (y - x) ≤ φ y := by
   rcases lt_trichotomy x y with hxy | rfl | hyx
@@ -120,9 +124,10 @@ theorem add_rightDeriv_mul_sub_le (hφ : ConvexOn ℝ I φ) {x y : ℝ} (hx : x 
       (sub_pos.2 hyx).le
     linarith
 
-/-- **A supporting line to the positive part.** If `Φ` is convex on `[0, ∞)` with `Φ 0 ≤ 0`, then
-at every `c > 0` the positive part `max (Φ ·) 0` has a supporting line `s ↦ k * s - d` with slope
-`k ≥ 0` and intercept `-d ≤ 0`: it lies below `max (Φ ·) 0` on `[0, ∞)` and touches it at `c`. -/
+/-- *A supporting line to the positive part.* If {lean}`Φ` is convex on $`[0, \infty)` with
+{lean}`Φ 0 ≤ 0`, then at every $`c > 0` the positive part {lean}`max (Φ ·) 0` has a supporting line
+$`s \mapsto k \cdot s - d` with slope $`k \ge 0` and intercept $`-d \le 0`: it lies below
+{lean}`max (Φ ·) 0` on $`[0, \infty)` and touches it at {lean}`c`. -/
 theorem exists_mul_sub_le_max_zero {Φ : ℝ → ℝ} (hΦ : ConvexOn ℝ (Ici 0) Φ) (hΦ0 : Φ 0 ≤ 0)
     {c : ℝ} (hc : 0 < c) :
     ∃ k d : ℝ, 0 ≤ k ∧ 0 ≤ d ∧ (∀ s, 0 ≤ s → k * s ≤ max (Φ s) 0 + d) ∧
@@ -141,9 +146,10 @@ end ConvexOn
 
 namespace ConcaveOn
 
-/-- **A supporting line to a nonnegative concave function.** If `ψ` is concave and nonnegative on
-`(0, ∞)`, then at every `x > 0` it has a supporting line `r ↦ k * r + d` with slope `k ≥ 0` and
-intercept `d ≥ 0`: it lies above `ψ` on `(0, ∞)` and touches it at `x`. -/
+/-- *A supporting line to a nonnegative concave function.* If {lean}`ψ` is concave and nonnegative
+on $`(0, \infty)`, then at every $`x > 0` it has a supporting line $`r \mapsto k \cdot r + d` with
+slope $`k \ge 0` and intercept $`d \ge 0`: it lies above {lean}`ψ` on $`(0, \infty)` and touches it
+at {lean}`x`. -/
 theorem exists_le_mul_add {ψ : ℝ → ℝ} (hψ : ConcaveOn ℝ (Ioi 0) ψ)
     (hψ₀ : ∀ r, 0 < r → 0 ≤ ψ r) {x : ℝ} (hx : 0 < x) :
     ∃ k d : ℝ, 0 ≤ k ∧ 0 ≤ d ∧ (∀ r, 0 < r → ψ r ≤ k * r + d) ∧ ψ x = k * x + d := by
@@ -170,9 +176,9 @@ theorem exists_le_mul_add {ψ : ℝ → ℝ} (hψ : ConcaveOn ℝ (Ioi 0) ψ)
 
 end ConcaveOn
 
-/-- A strictly convex function, differentiable on `[l, u]`, positive at `l` and `u` and negative
-at `x ∈ (l, u)`, has exactly two zeros `p < x < q` in `(l, u)`. It is negative between them, with
-negative derivative at `p` and positive derivative at `q`. -/
+/-- A strictly convex function, differentiable on $`[l, u]`, positive at {lean}`l` and {lean}`u` and
+negative at $`x \in (l, u)`, has exactly two zeros $`p < x < q` in $`(l, u)`. It is negative between
+them, with negative derivative at $`p` and positive derivative at $`q`. -/
 theorem StrictConvexOn.exists_setOf_eq_zero_eq_pair {φ : ℝ → ℝ} {l u x : ℝ}
     (hφ : StrictConvexOn ℝ (Icc l u) φ) (hd : ∀ y ∈ Icc l u, DifferentiableAt ℝ φ y)
     (hl : 0 < φ l) (hu : 0 < φ u) (hx : x ∈ Ioo l u) (hφx : φ x < 0) :
@@ -204,8 +210,8 @@ theorem StrictConvexOn.exists_setOf_eq_zero_eq_pair {φ : ℝ → ℝ} {l u x : 
 
 namespace TauCeti
 
-/-- A function whose second derivative is continuous on `[a, b]` and nonnegative at `a`, and whose
-third derivative is positive on `(a, b)`, is strictly convex on `[a, b]`. -/
+/-- A function whose second derivative is continuous on $`[a, b]` and nonnegative at {lean}`a`, and
+whose third derivative is positive on $`(a, b)`, is strictly convex on $`[a, b]`. -/
 theorem strictConvexOn_Icc_of_deriv3_pos {g : ℝ → ℝ} {a b : ℝ} (hc : ContinuousOn g (Icc a b))
     (h2 : 0 ≤ deriv^[2] g a) (hc2 : ContinuousOn (deriv^[2] g) (Icc a b))
     (h3 : ∀ x ∈ Ioo a b, 0 < deriv^[3] g x) : StrictConvexOn ℝ (Icc a b) g := by

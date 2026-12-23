@@ -15,36 +15,44 @@ import TauCeti.Analysis.Contour.Crossing.Finiteness
 import TauCeti.Analysis.Contour.Crossing.PVAggregation
 import TauCeti.Analysis.Contour.Crossing.Windows
 import TauCeti.Analysis.Contour.PerWindow.CPV
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Existence of the Cauchy-kernel principal value along an immersed curve
 
-For a piecewise-`C¹` immersed curve `γ` on `[a, b]` whose value-`s` parameters are all
-interior, the single-point Cauchy principal value of `t ↦ (γ t - s)⁻¹ * deriv γ t` exists on
-`[a, b]` — the integral defining the winding number converges even when the curve passes
-through `s`. The immersion makes the crossing set finite; each interior crossing carries a
-slit-plane radius (`Contour.exists_crossing_slitPlane_radius`), the radii shrink to a common
-window radius (`Contour.exists_common_window_radius`), each window integral converges
-(`Contour.perWindow_truncated_integral_tendsto`), and the windows aggregate
-(`Contour.cauchyPVExistsAt_of_perWindow_tendsto_of_interiorDisjoint`).
+For a piecewise-$`C^1` immersed curve $`\gamma` on $`[a, b]` whose value-$`s` parameters are all
+interior, the single-point Cauchy principal value of
+{forward_lean (ns := TauCeti.Contour)}`fun t : ℝ => ((γ : ℝ → ℂ) t - (s : ℂ))⁻¹ * deriv γ t` exists
+on $`[a, b]` — the integral defining the winding number converges even when the curve passes through
+$`s`. The immersion makes the crossing set finite; each interior crossing carries a slit-plane
+radius
+({name (full := TauCeti.Contour.exists_crossing_slitPlane_radius)}`Contour.exists_crossing_slitPlane_radius`),
+the radii shrink to a common window radius
+({name (full := TauCeti.Contour.exists_common_window_radius)}`Contour.exists_common_window_radius`),
+each window integral converges
+({name (full := TauCeti.Contour.perWindow_truncated_integral_tendsto)}`Contour.perWindow_truncated_integral_tendsto`),
+and the windows aggregate
+({name (full := TauCeti.Contour.cauchyPVExistsAt_of_perWindow_tendsto_of_interiorDisjoint)}`Contour.cauchyPVExistsAt_of_perWindow_tendsto_of_interiorDisjoint`).
 
 ## Main results
 
-* `Contour.IsPwC1ImmersionOn.cauchyPVExistsAt_inv_sub` — the single-point principal value at
-  `s` of the Cauchy kernel exists along a piecewise-`C¹` immersion whose crossings of `s` are
-  interior to `[a, b]`.
-* `Contour.exists_radius_perWindow_tendsto_log_norm_add_arg` — the same per-window convergence,
-  but with the limit's explicit log-norm-plus-argument value exposed rather than only its
-  existence, for callers (the on-curve real-integral formula) that need the limit's real or
-  imaginary part, not just that it exists.
+* {forward (full := TauCeti.Contour.IsPwC1ImmersionOn.cauchyPVExistsAt_inv_sub)}`Contour.IsPwC1ImmersionOn.cauchyPVExistsAt_inv_sub`
+  — the single-point principal value at $`s` of the Cauchy kernel exists along a piecewise-$`C^1`
+  immersion whose crossings of $`s` are interior to $`[a, b]`.
+* {forward (full := TauCeti.Contour.exists_radius_perWindow_tendsto_log_norm_add_arg)}`Contour.exists_radius_perWindow_tendsto_log_norm_add_arg`
+  — the same per-window convergence, but with the limit's explicit log-norm-plus-argument value
+  exposed rather than only its existence, for callers (the on-curve real-integral formula) that need
+  the limit's real or imaginary part, not just that it exists.
 
 ## Provenance
 
-Migrated from the existence content of `hasCauchyPV_inv_sub_multiCrossing_corner` of
-`MultiCrossingCPV.lean` in the AINTLIB `LeanModularForms` development (there stated for the
-bundled `ClosedPwC1Immersion`, with the per-crossing radii of `exists_per_crossing_radius`).
-See N. Hungerbühler, M. Wasem, *Non-integer valued winding numbers and a generalized Residue
-Theorem*, arXiv:1808.00997, §3.
+Migrated from the existence content of the source's multi-crossing corner principal-value theorem of
+the source file MultiCrossingCPV.lean in the AINTLIB LeanModularForms development (there stated for
+the bundled closed piecewise-$`C^1` immersion structure, with the per-crossing radii of the source's
+per-crossing radius lemma). See N. Hungerbühler, M. Wasem, *Non-integer valued winding numbers and a
+generalized Residue Theorem*, arXiv:1808.00997, §3.
 -/
 
 public section
@@ -55,8 +63,8 @@ namespace TauCeti.Contour
 
 open Filter MeasureTheory Set Topology
 
-/-- At an interior parameter, a piecewise-`C¹` immersion has non-zero one-sided tangents:
-limits of `deriv γ` that are also one-sided derivatives. -/
+/-- At an interior parameter, a piecewise-$`C^1` immersion has non-zero one-sided tangents:
+limits of {lean}`deriv γ` that are also one-sided derivatives. -/
 private theorem exists_one_sided_tangents {γ : ℝ → ℂ} {a b t₀ : ℝ}
     (h_imm : IsPwC1ImmersionOn γ a b) (ht₀ : t₀ ∈ Ioo a b) :
     ∃ L_R L_L : ℂ, L_R ≠ 0 ∧ L_L ≠ 0 ∧
@@ -75,14 +83,15 @@ private theorem exists_one_sided_tangents {γ : ℝ → ℂ} {a b t₀ : ℝ}
     hasDerivWithinAt_Ioi_of_tendsto_deriv_of_ne_zero h_cont.continuousWithinAt hL_R h_tend_R,
     hasDerivWithinAt_Iio_of_tendsto_deriv_of_ne_zero h_cont.continuousWithinAt hL_L h_tend_L⟩
 
-/-- **Value-exposing form of the per-crossing window radius.** Around each interior crossing
-there is a radius `R > 0` and the crossing's nonzero one-sided tangent limits `L_R`, `L_L` of
-`deriv γ` (from the right and left respectively — `hL_tend_R`, `hL_tend_L` pin them down, so a
-caller can compute with the value below rather than treat `L_R`, `L_L` as opaque), such that at
-every window `[l, u] ⊆ [t₀ - R, t₀ + R]` with `l < t₀ < u`, `a < l` and `u ≤ b`, the truncated
-window integral of the Cauchy kernel converges to that explicit log-norm-plus-argument value (the
-value `perWindow_truncated_integral_tendsto` supplies), rather than to a merely existentially-bound
-limit. No crossing-uniqueness hypothesis on `[l, u]` is required. A consumer that only needs
+/-- *Value-exposing form of the per-crossing window radius.* Around each interior crossing there is
+a radius $`R > 0` and the crossing's nonzero one-sided tangent limits $`L_R`, $`L_L` of
+{lean}`deriv γ` (from the right and left respectively — the right tangent-limit conjunct, the left
+tangent-limit conjunct pin them down, so a caller can compute with the value below rather than treat
+$`L_R`, $`L_L` as opaque), such that at every window $`[l, u] \subseteq [t_0 - R, t_0 + R]` with
+$`l < t_0 < u`, $`a < l` and $`u \le b`, the truncated window integral of the Cauchy kernel
+converges to that explicit log-norm-plus-argument value (the value
+{name}`perWindow_truncated_integral_tendsto` supplies), rather than to a merely existentially-bound
+limit. No crossing-uniqueness hypothesis on $`[l, u]` is required. A consumer that only needs
 existence of the limit (not its value) can take the displayed value itself as the existential
 witness, so no separate existence-only wrapper is kept here. -/
 theorem exists_radius_perWindow_tendsto_log_norm_add_arg
@@ -117,10 +126,12 @@ theorem exists_radius_perWindow_tendsto_log_norm_add_arg
       (by simpa only [h_endpoint_L] using
         hc_minus (t₀ - l) (sub_pos.mpr hlt) (by linarith))
 
-/-- **Existence of the Cauchy-kernel principal value along a piecewise-`C¹` immersion**: if
-every parameter of `[a, b]` where `γ` meets `s` is interior, the single-point Cauchy principal
-value of `t ↦ (γ t - s)⁻¹ * deriv γ t` at `s` exists on `[a, b]`. Endpoint crossings are
-excluded by `h_interior`; for a closed curve this is the choice of a basepoint off `s`. -/
+/-- *Existence of the Cauchy-kernel principal value along a piecewise-$`C^1` immersion*: if every
+parameter of $`[a, b]` where {lean}`γ` meets {lean}`s` is interior, the single-point Cauchy
+principal value of
+{forward_lean (ns := TauCeti.Contour)}`fun t : ℝ => ((γ : ℝ → ℂ) t - (s : ℂ))⁻¹ * deriv γ t` at
+{lean}`s` exists on $`[a, b]`. Endpoint crossings are excluded by {lean}`h_interior`; for a closed
+curve this is the choice of a basepoint off {lean}`s`. -/
 theorem IsPwC1ImmersionOn.cauchyPVExistsAt_inv_sub {γ : ℝ → ℂ} {a b : ℝ} {s : ℂ}
     (h_imm : IsPwC1ImmersionOn γ a b) (hab : a ≤ b)
     (h_interior : ∀ t ∈ Icc a b, γ t = s → t ∈ Ioo a b) :
@@ -160,9 +171,10 @@ theorem IsPwC1ImmersionOn.cauchyPVExistsAt_inv_sub {γ : ℝ → ℂ} {a b : ℝ
     (exists_complement_windows_dist_lower_bound hγ_cont h_complete (fun _ => ρ)
       fun t _ => hρ_pos)
 
-/-- Along a **closed** piecewise-`C¹` immersion whose basepoint is not `s`, in either orientation
-of `[a, b]`, the single-point Cauchy principal value of `t ↦ (γ t - s)⁻¹ * deriv γ t` at `s`
-exists: every crossing of `s` is interior. -/
+/-- Along a *closed* piecewise-$`C^1` immersion whose basepoint is not {lean}`s`, in either
+orientation of $`[a, b]`, the single-point Cauchy principal value of
+{forward_lean (ns := TauCeti.Contour)}`fun t : ℝ => ((γ : ℝ → ℂ) t - (s : ℂ))⁻¹ * deriv γ t` at
+{lean}`s` exists: every crossing of {lean}`s` is interior. -/
 theorem IsPwC1ImmersionOn.cauchyPVExistsAt_inv_sub_of_closed {γ : ℝ → ℂ} {a b : ℝ} {s : ℂ}
     (h_imm : IsPwC1ImmersionOn γ a b) (hclosed : γ a = γ b) (hs : γ a ≠ s) :
     CauchyPVExistsAt γ a b (fun z => (z - s)⁻¹) s := by

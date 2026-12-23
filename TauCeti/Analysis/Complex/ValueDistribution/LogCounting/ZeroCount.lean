@@ -7,16 +7,20 @@ module
 
 public import TauCeti.Analysis.Complex.ValueDistribution.LogCounting.Basic
 public import TauCeti.Analysis.Meromorphic.Counting.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed-ball zero counts and logarithmic counting increments
 
-`TauCeti.zeroCount_mul_log_le_logCounting_sub` bounds `TauCeti.zeroCount` in the closed ball of
-radius `r`, weighted by `Real.log (R / r)`, by the increment of the Nevanlinna zero-counting
-function `ValueDistribution.logCounting f 0` between radii `0 < r ≤ R`. This converts bounds on the
-logarithmic counting increment into bounds on the number of zeros when `r < R`.
+{forward}`TauCeti.zeroCount_mul_log_le_logCounting_sub` bounds {name}`TauCeti.zeroCount` in the
+closed ball of radius $`r`, weighted by {forward_lean}`Real.log (R / r)`, by the increment of the
+Nevanlinna zero-counting function {name}`ValueDistribution.logCounting` of $`f` at the value $`0`
+between radii $`0 < r \le R`. This converts bounds on the logarithmic counting increment into bounds
+on the number of zeros when $`r < R`.
 
-See Calegari, Dimitrov, and Tang, *The unbounded denominators conjecture*, §6.1.1.
+See Calegari, Dimitrov, and Tang, _The unbounded denominators conjecture_, §6.1.1.
 -/
 
 public section
@@ -28,8 +32,8 @@ namespace TauCeti
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [ProperSpace 𝕜]
   {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
 
-/-- The zero count in `Metric.closedBall 0 r`, weighted by `Real.log (R / r)`, is bounded by
-the increment of `ValueDistribution.logCounting f 0` between radii `0 < r ≤ R`.
+/-- The zero count in {lean}`Metric.closedBall 0 r`, weighted by {lean}`Real.log (R / r)`, is
+bounded by the increment of {lean}`ValueDistribution.logCounting f 0` between radii $`0 < r \le R`.
 Both counts use the same totalized divisor, so no meromorphicity hypothesis is needed. -/
 theorem zeroCount_mul_log_le_logCounting_sub (f : 𝕜 → E) {r R : ℝ} (hr : 0 < r)
     (hrR : r ≤ R) :

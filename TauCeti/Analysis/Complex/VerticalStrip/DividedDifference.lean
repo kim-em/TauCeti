@@ -13,50 +13,58 @@ import Mathlib.Analysis.Calculus.FDeriv.Pi
 import TauCeti.Analysis.Complex.VerticalStrip.Division
 import TauCeti.Analysis.Normed.Group.Pi
 import TauCeti.LinearAlgebra.AffineSpace.AffineMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Divided differences of affine reflections on vertical strips
 
-Let `ℓ` and `a` be real vectors indexed by `ι` with `∑ i, ℓ i * a i = 2`, and let `c : ℂ`. Then
+Let $`\mathcal{l}` and $`a` be real vectors indexed by $`\iota` with $`\sum_i \ell(i) a(i) = 2`, and
+let $`c : \mathbb{C}`. Then
 
-  `s z = z - (∑ i, ℓ i * z i - c) • a`
+  $`s(z) = z - \left(\sum_i \ell(i) z(i) - c\right) a`
 
-is the affine reflection of `ι → ℂ` along `a` in the hyperplane `∑ i, ℓ i * z i = c`: it fixes
-that hyperplane pointwise and is an involution. Its linear part is real, so it maps each vertical
-strip `‖Re z‖ ≤ M` into another one. The affine reflections of the affine Weyl group acting on the
-complexified dual of a Cartan subalgebra are of this form, with `ℓ` a coroot and `a` the
-corresponding root.
+is the affine reflection of $`\iota \to \mathbb{C}` along $`a` in the hyperplane
+$`\sum_i \ell(i) z(i) = c`: it fixes that hyperplane pointwise and is an involution. Its linear part
+is real, so it maps each vertical strip $`\|\operatorname{Re} z\| \le M` into another one. The
+affine reflections of the affine Weyl group acting on the complexified dual of a Cartan subalgebra
+are of this form, with $`\mathcal{l}` a coroot and $`a` the corresponding root.
 
-For an entire function `μ`, the difference `μ - μ ∘ s` vanishes on the hyperplane, so the
-*divided difference* `(μ - μ ∘ s) / (∑ i, ℓ i * z i - c)` extends to an entire function `ν`. It
-is unique (`Continuous.eq_of_forall_apply_sub_mul_eq`) and controlled by `μ` on wider strips, with
-the same exponent:
+For an entire function $`\mu`, the difference $`\mu - \mu \circ s` vanishes on the hyperplane, so
+the _divided difference_ $`(\mu - \mu \circ s) / \left(\sum_i \ell(i) z(i) - c\right)` extends to an
+entire function $`\nu`. It is unique
+({name (scope := "TauCeti.Topology.Algebra.Module.AffineFormQuotient")}`Continuous.eq_of_forall_apply_sub_mul_eq`)
+and controlled by $`\mu` on wider strips, with the same exponent:
 
-  `p_{M,r}(ν) ≤ (1 + 2 / ‖ℓ‖) ^ |r| (p_{M + 2 / ‖ℓ‖, r}(μ) + K ^ |r| p_{M',r}(μ))`
+  $`p_{M,r}(\nu) \le (1 + 2 / \|\ell\|)^{|r|} \left(p_{M + 2 / \|\ell\|, r}(\mu) + K^{|r|} p_{M',r}(\mu)\right)`
 
-where `p_{M,r}` is `TauCeti.eVerticalStripSeminorm`, `K = 1 + ‖a‖ (∑ i, |ℓ i| + ‖c‖)`, and `M'` is
-any width such that the real reflection `x ↦ x - (∑ i, ℓ i * x i - Re c) • a` maps the ball of
-radius `M + 2 / ‖ℓ‖` into the ball of radius `M'`. One can always take
-`M' = M₁ + ‖a‖ ((∑ i, |ℓ i|) M₁ + |Re c|)` with `M₁ = M + 2 / ‖ℓ‖`
-(`TauCeti.norm_sub_sum_mul_sub_smul_le`). When the linear part is an isometry for the sup norm,
-`M' = M₁ + ‖a‖ |Re c|` already works; for `z ↦ 2 c - z` in one variable (`ℓ = 1`, `a = 2`) this is
-`M₁ + 2 |Re c|`. The divided difference therefore costs a widening of the strip to a width `M'`
-depending affinely on `M` (exceeding `M` by a constant independent of `M` when the linear part is
-a sup-norm isometry) and a constant factor, but no shift of the exponent. This is the rank-one
-case of the strip estimates for difference operators on spectral symbols.
+where $`p_{M,r}` is {name}`TauCeti.eVerticalStripSeminorm`,
+$`K = 1 + \|a\| \left(\sum_i |\ell(i)| + \|c\|\right)`, and $`M'` is any width such that the real
+reflection $`x \mapsto x - \left(\sum_i \ell(i) x(i) - \operatorname{Re} c\right) a` maps the ball
+of radius $`M + 2 / \|\mathcal{l}\|` into the ball of radius $`M'`. One can always take
+$`M' = M_1 + \|a\| \left(\left(\sum_i |\ell(i)|\right) M_1 + |\operatorname{Re} c|\right)` with
+$`M_1 = M + 2 / \|\mathcal{l}\|` ({name}`TauCeti.norm_sub_sum_mul_sub_smul_le`). When the linear
+part is an isometry for the sup norm, $`M' = M_1 + \|a\| |\operatorname{Re} c|` already works; for
+$`z \mapsto 2 c - z` in one variable ($`\mathcal{l} = 1`, $`a = 2`) this is
+$`M_1 + 2 |\operatorname{Re} c|`. The divided difference therefore costs a widening of the strip to
+a width $`M'` depending affinely on $`M` (exceeding $`M` by a constant independent of $`M` when the
+linear part is a sup-norm isometry) and a constant factor, but no shift of the exponent. This is the
+rank-one case of the strip estimates for difference operators on spectral symbols.
 
 ## Main results
 
-* `TauCeti.eVerticalStripSeminorm_comp_sub_smul_le`: pulling back along an affine reflection with
-  real linear part costs the factor `K ^ |r|` and the change of width `M ↦ M'`.
-* `Differentiable.exists_sub_comp_eq_mul_eVerticalStripSeminorm_le`: the divided difference of an
-  entire function along an affine reflection with real linear part is entire and satisfies the
+* {forward}`TauCeti.eVerticalStripSeminorm_comp_sub_smul_le`: pulling back along an affine
+  reflection with real linear part costs the factor $`K^{|r|}` and the change of width
+  $`M \mapsto M'`.
+* {forward}`Differentiable.exists_sub_comp_eq_mul_eVerticalStripSeminorm_le`: the divided difference
+  of an entire function along an affine reflection with real linear part is entire and satisfies the
   strip estimates above.
 
 ## References
 
 * R. Beuzart-Plessis, Y. Liu, W. Zhang, X. Zhu, *Isolation of cuspidal spectrum, with application
-  to the Gan–Gross–Prasad conjecture*, Ann. of Math. (2) **194** (2021), §2.4, Lemmas 2.20 and
+  to the Gan–Gross–Prasad conjecture*, Ann. of Math. (2) *194* (2021), §2.4, Lemmas 2.20 and
   2.21.
 -/
 
@@ -76,11 +84,14 @@ private theorem re_sub_sum_mul_sub_smul (ℓ a : ι → ℝ) (c : ℂ) (z : ι �
   ext i
   simp [Complex.re_sum]
 
-/-- **Pullback along an affine reflection.** Let `ℓ` and `a` be real with `∑ i, ℓ i * a i = 2`, and
-let `s` be the affine reflection `s z = z - (∑ i, ℓ i * z i - c) • a`. If the real reflection
-`x ↦ x - (∑ i, ℓ i * x i - Re c) • a` maps the ball of radius `M` into the ball of radius `M'`, then
+/-- *Pullback along an affine reflection.* Let {lean}`ℓ` and {lean}`a` be real with
+{lean}`∑ i, ℓ i * a i = 2`, and let {lean}`s` be the affine reflection
+$`s(z) = z - \left(\sum_i \ell(i) z(i) - c\right) a`. If the real reflection
+$`x \mapsto x - \left(\sum_i \ell(i) x(i) - \operatorname{Re} c\right) a` maps the ball of radius
+{lean}`M` into the ball of radius {lean}`M'`, then
 
-  `p_{M,r}(μ ∘ s) ≤ (1 + ‖a‖ (∑ i, |ℓ i| + ‖c‖)) ^ |r| p_{M',r}(μ)`. -/
+  $`p_{M,r}(\mu \circ s) \le \left(1 + \|a\| \left(\sum_i |\ell(i)| + \|c\|\right)\right)^{|r|} p_{M',r}(\mu)`.
+-/
 theorem eVerticalStripSeminorm_comp_sub_smul_le {ℓ a : ι → ℝ} (ha : ∑ i, ℓ i * a i = 2) {c : ℂ}
     {s : (ι → ℂ) →ᵃ[ℂ] (ι → ℂ)}
     (hs : ∀ z, s z = z - (∑ i, (ℓ i : ℂ) * z i - c) • fun i ↦ (a i : ℂ)) {M M' : ℝ}
@@ -122,17 +133,20 @@ open TauCeti
 
 variable {ι : Type*} [Fintype ι]
 
-/-- **Divided differences of affine reflections with strip estimates.** Let `ℓ` and `a` be real
-with `∑ i, ℓ i * a i = 2`, and let `s` be the affine reflection `s z = z - (∑ i, ℓ i * z i - c) • a`
-along `a` in the hyperplane `∑ i, ℓ i * z i = c`. For an entire function `μ` there is an entire
-`ν` with `μ z - μ (s z) = (∑ i, ℓ i * z i - c) ν z`, and
+/-- *Divided differences of affine reflections with strip estimates.* Let {lean}`ℓ` and {lean}`a` be
+real with {lean}`∑ i, ℓ i * a i = 2`, and let {lean}`s` be the affine reflection
+$`s(z) = z - \left(\sum_i \ell(i) z(i) - c\right) a` along {lean}`a` in the hyperplane
+$`\sum_i \ell(i) z(i) = c`. For an entire function {lean}`μ` there is an entire $`\nu` with
+$`\mu(z) - \mu(s(z)) = \left(\sum_i \ell(i) z(i) - c\right) \nu(z)`, and
 
-  `p_{M,r}(ν) ≤ (1 + 2 / ‖ℓ‖) ^ |r| (p_{M + 2 / ‖ℓ‖, r}(μ) + K ^ |r| p_{M',r}(μ))`
+  $`p_{M,r}(\nu) \le (1 + 2 / \|\ell\|)^{|r|} \left(p_{M + 2 / \|\ell\|, r}(\mu) + K^{|r|} p_{M',r}(\mu)\right)`
 
-with `K = 1 + ‖a‖ (∑ i, |ℓ i| + ‖c‖)`, for every width `M`, every real exponent `r`, and every
-`M'` such that the real reflection `x ↦ x - (∑ i, ℓ i * x i - Re c) • a` maps the ball of radius
-`M + 2 / ‖ℓ‖` into the ball of radius `M'`. By `Continuous.eq_of_forall_apply_sub_mul_eq`, `ν` is
-the only continuous function with this property. -/
+with $`K = 1 + \|a\| \left(\sum_i |\ell(i)| + \|c\|\right)`, for every width $`M`, every real
+exponent $`r`, and every $`M'` such that the real reflection
+$`x \mapsto x - \left(\sum_i \ell(i) x(i) - \operatorname{Re} c\right) a` maps the ball of radius
+$`M + 2 / \|\mathcal{l}\|` into the ball of radius $`M'`. By
+{name (scope := "TauCeti.Topology.Algebra.Module.AffineFormQuotient")}`Continuous.eq_of_forall_apply_sub_mul_eq`,
+$`\nu` is the only continuous function with this property. -/
 theorem exists_sub_comp_eq_mul_eVerticalStripSeminorm_le {μ : (ι → ℂ) → ℂ}
     (hμ : Differentiable ℂ μ) {ℓ a : ι → ℝ} (ha : ∑ i, ℓ i * a i = 2) {c : ℂ}
     {s : (ι → ℂ) →ᵃ[ℂ] (ι → ℂ)}

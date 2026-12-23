@@ -13,47 +13,52 @@ import TauCeti.Analysis.Contour.Cycle.Winding
 import TauCeti.Analysis.Contour.Winding.Number.Segment.Bounds
 import TauCeti.Analysis.Contour.Winding.StarConvex
 import TauCeti.Analysis.Green.Polygonal.Geometry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A cycle winding once around a compact set
 
-Let `K` be a compact subset of an open set `G ⊆ ℂ`. This file constructs a contour cycle `Γ` in
-`G \ K` that winds once around every point of `K` and is null-homologous in `G`. Such cycles are
-the contours of the Cauchy integral formula for compact sets and of the holomorphic functional
-calculus, where `K` is the spectrum of an element of a Banach algebra and `G` is the domain of
-the function applied to it. Applying the construction again inside the outer cycle's
-winding-one region gives disjoint nested cycles in `G \ K`, both null-homologous in `G`
-and winding once around `K`.
+Let $`K` be a compact subset of an open set $`G \subseteq \mathbb{C}`. This file constructs a
+contour cycle $`\Gamma` in $`G \setminus K` that winds once around every point of $`K` and is
+null-homologous in $`G`. Such cycles are the contours of the Cauchy integral formula for compact
+sets and of the holomorphic functional calculus, where $`K` is the spectrum of an element of a
+Banach algebra and $`G` is the domain of the function applied to it. Applying the construction again
+inside the outer cycle's winding-one region gives disjoint nested cycles in $`G \setminus K`, both
+null-homologous in $`G` and winding once around $`K`.
 
-The construction is the classical one by grid squares. For `δ > 0`, take the closed squares of
-side `δ` of the lattice `δ (ℤ + ℤ i)` that meet `K`, and the four positively oriented edges of
-each. An edge shared by two of these squares occurs once in each direction; discarding all such
-pairs leaves the edges whose square across the edge misses `K`. These lie in the union of the
-squares and avoid `K`. Every lattice point still ends as many of the remaining edges as it
-starts, so they assemble into a contour cycle. Off the grid lines, the winding number of that
-cycle is the sum of the winding numbers of the boundaries of the squares, since the discarded
-pairs cancel, and so it is `1` on the union of the squares and `0` outside it. Local constancy of
-winding numbers off the trace extends this to the points of `K` and to the points outside the
-union. For small `δ` the union lies in `G`.
+The construction is the classical one by grid squares. For $`\delta > 0`, take the closed squares of
+side $`\delta` of the lattice $`\delta(\mathbb{Z} + \mathbb{Z} i)` that meet $`K`, and the four
+positively oriented edges of each. An edge shared by two of these squares occurs once in each
+direction; discarding all such pairs leaves the edges whose square across the edge misses $`K`.
+These lie in the union of the squares and avoid $`K`. Every lattice point still ends as many of the
+remaining edges as it starts, so they assemble into a contour cycle. Off the grid lines, the winding
+number of that cycle is the sum of the winding numbers of the boundaries of the squares, since the
+discarded pairs cancel, and so it is $`1` on the union of the squares and $`0` outside it. Local
+constancy of winding numbers off the trace extends this to the points of $`K` and to the points
+outside the union. For small $`\delta` the union lies in $`G`.
 
 ## Main results
 
-* `TauCeti.Contour.exists_segments_cycle_trace_subset_gridCover`: for `δ > 0` and bounded `K`,
-  there is a cycle carried on a finite segment family in `gridCover δ K \ K`, null-homologous in
-  `gridCover δ K`, winding once around every point of `K`, and integrating continuous functions as
-  the sum of their segment integrals.
-* `IsCompact.exists_segments_cycle_windingNumber_eq_one`,
-  `IsCompact.exists_open_segments_cycle_windingNumber_eq_one`, and
-  `IsCompact.exists_cycle_windingNumber_eq_one`: for a compact subset `K` of an open set `G`,
-  there is such a polygonal segment cycle in `G \ K` (and even disjoint from an open neighbourhood
-  `V` of `K` in `G`), null-homologous in `G`, winding once around every point of `K` (or `V`).
-* `IsCompact.exists_nested_cycles_windingNumber_eq_one`: disjoint nested cycles in `G \ K`,
-  each null-homologous in `G` and winding once around every point of `K`.
+* {forward}`TauCeti.Contour.exists_segments_cycle_trace_subset_gridCover`: for $`\delta > 0` and
+  bounded $`K`, there is a cycle carried on a finite segment family in
+  {forward_lean (ns := TauCeti.Contour.OffGrid)}`gridCover δ K \ K`, null-homologous in
+  {forward_lean (ns := TauCeti.Contour.OffGrid)}`gridCover δ K`, winding once around every point of
+  $`K`, and integrating continuous functions as the sum of their segment integrals.
+* {forward}`IsCompact.exists_segments_cycle_windingNumber_eq_one`,
+  {forward}`IsCompact.exists_open_segments_cycle_windingNumber_eq_one`, and
+  {forward}`IsCompact.exists_cycle_windingNumber_eq_one`: for a compact subset $`K` of an open set
+  $`G`, there is such a polygonal segment cycle in $`G \setminus K` (and even disjoint from an open
+  neighbourhood $`V` of $`K` in $`G`), null-homologous in $`G`, winding once around every point of
+  $`K` (or $`V`).
+* {forward}`IsCompact.exists_nested_cycles_windingNumber_eq_one`: disjoint nested cycles in
+  $`G \setminus K`, each null-homologous in $`G` and winding once around every point of $`K`.
 
 ## References
 
-* W. Rudin, *Real and Complex Analysis*, third edition, Theorem 13.5.
-* J. B. Conway, *Functions of One Complex Variable I*, second edition, Proposition VIII.1.1.
+* W. Rudin, _Real and Complex Analysis_, third edition, Theorem 13.5.
+* J. B. Conway, _Functions of One Complex Variable I_, second edition, Proposition VIII.1.1.
 -/
 
 public section
@@ -70,17 +75,17 @@ variable {δ : ℝ} {K : Set ℂ} {z : ℂ}
 
 /-! ### Lattice squares and their edges -/
 
-/-- The corners of the unit lattice square with lower left corner `p`, counterclockwise. -/
+/-- The corners of the unit lattice square with lower left corner {lean}`p`, counterclockwise. -/
 private def corner (p : ℤ × ℤ) : Fin 4 → ℤ × ℤ :=
   ![p, p + (1, 0), p + (1, 1), p + (0, 1)]
 
-/-- The unit lattice square on the other side of the edge of the square `p` from corner `i` to
-corner `i + 1`. -/
+/-- The unit lattice square on the other side of the edge of the square {lean}`p` from corner $`i`
+to corner $`i + 1`. -/
 private def neighbour (p : ℤ × ℤ) : Fin 4 → ℤ × ℤ :=
   ![p - (0, 1), p + (1, 0), p + (0, 1), p - (1, 0)]
 
-/-- The edge from corner `i` to corner `i + 1` of the square `p`, traversed backwards, is the edge
-from corner `i + 2` to corner `i + 3` of its neighbour across that edge. -/
+/-- The edge from corner {lean}`i` to corner $`i + 1` of the square {lean}`p`, traversed backwards,
+is the edge from corner $`i + 2` to corner $`i + 3` of its neighbour across that edge. -/
 private theorem corner_neighbour (p : ℤ × ℤ) (i : Fin 4) :
     corner (neighbour p i) (i + 2) = corner p (i + 1) ∧
       corner (neighbour p i) (i + 2 + 1) = corner p i := by
@@ -100,12 +105,12 @@ private theorem injective_corner :
   fin_cases i <;> fin_cases j <;>
     simp [corner, Prod.ext_iff] at h₁ h₂ ⊢ <;> omega
 
-/-- The edges `(p, i)` of the squares `p ∈ S` whose neighbouring square across the edge is not
-in `S`: the edges left after cancelling the pairs of opposite edges shared by two squares. -/
+/-- The edges $`(p, i)` of the squares $`p \in S` whose neighbouring square across the edge is not
+in {lean}`S`: the edges left after cancelling the pairs of opposite edges shared by two squares. -/
 private def boundaryEdges (S : Finset (ℤ × ℤ)) : Finset ((ℤ × ℤ) × Fin 4) :=
   {t ∈ S ×ˢ Finset.univ | neighbour t.1 t.2 ∉ S}
 
-/-- Exchanging every edge shared by two squares of `S` with its opposite edge: a sum over the
+/-- Exchanging every edge shared by two squares of {lean}`S` with its opposite edge: a sum over the
 shared edges is unchanged when the summand is replaced by one that agrees with it on opposite
 edges. -/
 private theorem sum_shared_edges {M : Type*} [AddCommMonoid M] (S : Finset (ℤ × ℤ))
@@ -122,7 +127,7 @@ private theorem sum_shared_edges {M : Type*} [AddCommMonoid M] (S : Finset (ℤ 
     simp only [Finset.mem_filter, Finset.mem_product, Finset.mem_univ, and_true] at ht ⊢
     exact ⟨ht.2, by rw [neighbour_neighbour]; exact ht.1⟩
 
-/-- **The remaining edges are balanced**: summed over the boundary edges, a function of the end
+/-- *The remaining edges are balanced*: summed over the boundary edges, a function of the end
 points agrees with the same function of the starting points. -/
 private theorem sum_boundaryEdges_corner_succ (S : Finset (ℤ × ℤ)) (f : ℤ × ℤ → ℕ) :
     ∑ t ∈ boundaryEdges S, f (corner t.1 (t.2 + 1)) =
@@ -144,7 +149,7 @@ private theorem sum_boundaryEdges_corner_succ (S : Finset (ℤ × ℤ)) (f : ℤ
 
 /-! ### Grid edges in the plane -/
 
-/-- The lattice point `q` of the grid `δ (ℤ + ℤ i)`. -/
+/-- The lattice point {lean}`q` of the grid $`\delta(\mathbb{Z} + \mathbb{Z} i)`. -/
 private def gridPoint (δ : ℝ) (q : ℤ × ℤ) : ℂ :=
   ⟨δ * q.1, δ * q.2⟩
 
@@ -156,7 +161,7 @@ private theorem gridPoint_re (q : ℤ × ℤ) : (gridPoint δ q).re = δ * q.1 :
 private theorem gridPoint_im (q : ℤ × ℤ) : (gridPoint δ q).im = δ * q.2 :=
   rfl
 
-/-- For `δ ≠ 0`, distinct lattice points give distinct grid points. -/
+/-- For $`\delta \ne 0`, distinct lattice points give distinct grid points. -/
 private theorem injective_gridPoint (hδ : δ ≠ 0) : Injective (gridPoint δ) := by
   intro q q' h
   have hre := congrArg re h
@@ -164,12 +169,12 @@ private theorem injective_gridPoint (hδ : δ ≠ 0) : Injective (gridPoint δ) 
   simp only [gridPoint_re, gridPoint_im, mul_right_inj' hδ, Int.cast_inj] at hre him
   exact Prod.ext hre him
 
-/-- The edge from corner `t.2` to corner `t.2 + 1` of the grid square `t.1`, as a pair of points
-of the plane. -/
+/-- The edge from corner {lean}`t.2` to corner {lean}`t.2 + 1` of the grid square {lean}`t.1`, as a
+pair of points of the plane. -/
 private def gridEdge (δ : ℝ) (t : (ℤ × ℤ) × Fin 4) : ℂ × ℂ :=
   (gridPoint δ (corner t.1 t.2), gridPoint δ (corner t.1 (t.2 + 1)))
 
-/-- For `δ ≠ 0`, distinct edges of grid squares are distinct oriented segments. -/
+/-- For $`\delta \ne 0`, distinct edges of grid squares are distinct oriented segments. -/
 private theorem injective_gridEdge (hδ : δ ≠ 0) : Injective (gridEdge δ) :=
   fun _ _ h ↦ injective_corner (Prod.map_injective.2
     ⟨injective_gridPoint hδ, injective_gridPoint hδ⟩ h)
@@ -199,8 +204,8 @@ private theorem segment_gridEdge_subset_neighbour (hδ : 0 ≤ δ) (t : (ℤ × 
 
 /-! ### Points off the grid lines -/
 
-/-- A point lies off the grid lines of `δ (ℤ + ℤ i)` when neither its real nor its imaginary part
-is an integer multiple of `δ`. -/
+/-- A point lies off the grid lines of $`\delta(\mathbb{Z} + \mathbb{Z} i)` when neither its real
+nor its imaginary part is an integer multiple of {lean}`δ`. -/
 private def OffGrid (δ : ℝ) (z : ℂ) : Prop :=
   (∀ m : ℤ, z.re ≠ δ * m) ∧ ∀ m : ℤ, z.im ≠ δ * m
 
@@ -248,7 +253,7 @@ private theorem OffGrid.mem_gridSquare_iff (hδ : 0 < δ) (hz : OffGrid δ z) {p
 
 /-! ### Winding numbers of grid squares -/
 
-/-- The winding number about `z` of the edge `t` of the grid. -/
+/-- The winding number about {lean}`z` of the edge {lean}`t` of the grid. -/
 private def edgeWinding (δ : ℝ) (z : ℂ) (t : (ℤ × ℤ) × Fin 4) : ℂ :=
   windingNumber (AffineMap.lineMap (k := ℝ) (gridEdge δ t).1 (gridEdge δ t).2) 0 1 z
 
@@ -259,7 +264,7 @@ private theorem OffGrid.edgeWinding_neighbour (hz : OffGrid δ z) (t : (ℤ × �
   simpa only [AffineMap.coe_lineMap, vsub_eq_sub, vadd_eq_add, add_comm] using
     windingNumber_segment_swap (hz.notMem_segment t)
 
-/-- The boundary of the grid square `p` as a polygon with four vertices. -/
+/-- The boundary of the grid square {lean}`p` as a polygon with four vertices. -/
 private def gridPolygon (δ : ℝ) (p : ℤ × ℤ) : Polygon ℂ 4 :=
   ⟨fun i ↦ gridPoint δ (corner p i)⟩
 
@@ -315,9 +320,9 @@ private theorem OffGrid.sum_edgeWinding_eq_zero (hδ : 0 < δ) (hz : OffGrid δ 
     ((convex_gridSquare δ p).starConvex (gridPoint_corner_mem_gridSquare hδ.le p 0)) hin
   rw [hn, ← hwind, Cycle.isNullHomologous_iff.1 hnull z hp]
 
-/-- **Cancellation of shared edges.** Off the grid lines, the sum of the winding numbers of the
-boundary edges of a finite set `S` of grid squares is `1` if the point lies in a square of `S`,
-and `0` otherwise. -/
+/-- *Cancellation of shared edges.* Off the grid lines, the sum of the winding numbers of the
+boundary edges of a finite set {lean}`S` of grid squares is $`1` if the point lies in a square of
+{lean}`S`, and $`0` otherwise. -/
 private theorem OffGrid.sum_boundaryEdges_edgeWinding (hδ : 0 < δ) (hz : OffGrid δ z)
     (S : Finset (ℤ × ℤ)) :
     ∑ t ∈ boundaryEdges S, edgeWinding δ z t =
@@ -347,13 +352,13 @@ private theorem OffGrid.sum_boundaryEdges_edgeWinding (hδ : 0 < δ) (hz : OffGr
 
 /-! ### The cycle -/
 
-/-- The union of the boundary edges of a finite set `S` of grid squares. -/
+/-- The union of the boundary edges of a finite set {lean}`S` of grid squares. -/
 private def boundaryEdgeSet (δ : ℝ) (S : Finset (ℤ × ℤ)) : Set ℂ :=
   ⋃ t ∈ boundaryEdges S, segment ℝ (gridEdge δ t).1 (gridEdge δ t).2
 
-/-- **The boundary edges of a finite set of grid squares form a cycle.** Its trace lies on those
-edges, off the grid lines its winding number is `1` on the squares of `S` and `0` elsewhere, and
-its integral is the sum of the segment integrals along the boundary edges. -/
+/-- *The boundary edges of a finite set of grid squares form a cycle.* Its trace lies on those
+edges, off the grid lines its winding number is $`1` on the squares of {lean}`S` and $`0` elsewhere,
+and its integral is the sum of the segment integrals along the boundary edges. -/
 private theorem exists_cycle_boundaryEdges.{u} (hδ : 0 < δ) (S : Finset (ℤ × ℤ)) :
     ∃ (E : Finset (ℂ × ℂ)) (Γ : Cycle),
       (⋃ e ∈ E, segment ℝ e.1 e.2) = boundaryEdgeSet δ S ∧
@@ -383,10 +388,11 @@ private theorem exists_cycle_boundaryEdges.{u} (hδ : 0 < δ) (S : Finset (ℤ �
   rw [hwind w (hE ▸ hwU), Finset.sum_image hinj]
   exact hw.sum_boundaryEdges_edgeWinding hδ S
 
-/-- **A grid-segment cycle around a bounded set.** For `δ > 0` and a bounded set `K`, the boundary
-segments of `gridCover δ K` form a finite family `E` in `gridCover δ K \ K` and a cycle `Γ` whose
-trace lies in those segments, which is null-homologous in `gridCover δ K`, winds once around `K`,
-and integrates continuous functions as the sum over `E` of their segment integrals. -/
+/-- *A grid-segment cycle around a bounded set.* For $`\delta > 0` and a bounded set {lean}`K`, the
+boundary segments of {lean}`gridCover δ K` form a finite family $`E` in {lean}`gridCover δ K \ K`
+and a cycle $`\Gamma` whose trace lies in those segments, which is null-homologous in
+{lean}`gridCover δ K`, winds once around {lean}`K`, and integrates continuous functions as the sum
+over $`E` of their segment integrals. -/
 theorem exists_segments_cycle_trace_subset_gridCover.{u} (hδ : 0 < δ)
     (hK : Bornology.IsBounded K) :
     ∃ (E : Finset (ℂ × ℂ)) (Γ : Cycle),
@@ -446,10 +452,11 @@ theorem exists_segments_cycle_trace_subset_gridCover.{u} (hδ : 0 < δ)
 end TauCeti.Contour
 
 open TauCeti.Contour in
-/-- **A polygonal segment cycle around a compact set.** If `K` is a compact subset of an open set
-`G ⊆ ℂ`, there are a finite family `E` of segments in `G \ K` and a contour cycle `Γ` carried on
-those segments that is null-homologous in `G`, winds once around every point of `K`, and integrates
-every continuous Banach-space-valued function as the sum of its segment integrals over `E`. -/
+/-- *A polygonal segment cycle around a compact set.* If {lean}`K` is a compact subset of an open
+set $`G \subseteq \mathbb{C}`, there are a finite family $`E` of segments in {lean}`G \ K` and a
+contour cycle $`\Gamma` carried on those segments that is null-homologous in {lean}`G`, winds once
+around every point of {lean}`K`, and integrates every continuous Banach-space-valued function as the
+sum of its segment integrals over $`E`. -/
 theorem IsCompact.exists_segments_cycle_windingNumber_eq_one.{u} {K G : Set ℂ} (hK : IsCompact K)
     (hG : IsOpen G) (hKG : K ⊆ G) :
     ∃ (E : Finset (ℂ × ℂ)) (Γ : Cycle),
@@ -467,11 +474,12 @@ theorem IsCompact.exists_segments_cycle_windingNumber_eq_one.{u} {K G : Set ℂ}
   exact ⟨E, Γ, hsub.trans (sdiff_subset_sdiff_left hcover), hin, hnull.mono hcover, hK1, hint⟩
 
 open TauCeti.Contour in
-/-- **An open neighbourhood and polygonal segment cycle around a compact set.** If `K` is a compact
-subset of an open set `G ⊆ ℂ`, there are an open neighbourhood `V` of `K` with `V ⊆ G`, a finite
-family `E` of segments in `G` disjoint from `V`, and a contour cycle `Γ` carried on those segments
-that is null-homologous in `G`, winds once around every point of `V`, and integrates every
-continuous Banach-space-valued function as the sum of its segment integrals over `E`. -/
+/-- *An open neighbourhood and polygonal segment cycle around a compact set.* If {lean}`K` is a
+compact subset of an open set $`G \subseteq \mathbb{C}`, there are an open neighbourhood $`V` of
+{lean}`K` with $`V \subseteq G`, a finite family $`E` of segments in {lean}`G` disjoint from $`V`,
+and a contour cycle $`\Gamma` carried on those segments that is null-homologous in {lean}`G`, winds
+once around every point of $`V`, and integrates every continuous Banach-space-valued function as the
+sum of its segment integrals over $`E`. -/
 theorem IsCompact.exists_open_segments_cycle_windingNumber_eq_one.{u} {K G : Set ℂ}
     (hK : IsCompact K) (hG : IsOpen G) (hKG : K ⊆ G) :
     ∃ (V : Set ℂ) (E : Finset (ℂ × ℂ)) (Γ : Cycle),
@@ -503,9 +511,9 @@ theorem IsCompact.exists_open_segments_cycle_windingNumber_eq_one.{u} {K G : Set
   exact hw1
 
 open TauCeti.Contour in
-/-- **A cycle around a compact set.** If `K` is a compact subset of an open set `G ⊆ ℂ`, there is
-a contour cycle in `G \ K` that is null-homologous in `G` and winds once around every point of
-`K`. -/
+/-- *A cycle around a compact set.* If {lean}`K` is a compact subset of an open set
+$`G \subseteq \mathbb{C}`, there is a contour cycle in {lean}`G \ K` that is null-homologous in
+{lean}`G` and winds once around every point of {lean}`K`. -/
 theorem IsCompact.exists_cycle_windingNumber_eq_one {K G : Set ℂ} (hK : IsCompact K)
     (hG : IsOpen G) (hKG : K ⊆ G) :
     ∃ Γ : Cycle, Γ.IsIn (G \ K) ∧ Γ.IsNullHomologous G ∧ ∀ z ∈ K, Cycle.windingNumber z Γ = 1 := by
@@ -514,10 +522,10 @@ theorem IsCompact.exists_cycle_windingNumber_eq_one {K G : Set ℂ} (hK : IsComp
   exact ⟨Γ, Cycle.isIn_iff.2 ((Cycle.isIn_iff.1 hin).trans hsub), hnull, hK1⟩
 
 open TauCeti.Contour in
-/-- Two nested cycles around a compact subset `K` of an open set `G` can be chosen with
-disjoint traces. Both lie in `G \ K`, are null-homologous in `G`, and wind once around every
-point of `K`. The outer cycle `Γ₂` winds once around the trace of the inner cycle `Γ₁`,
-while `Γ₁` has winding zero on the trace of `Γ₂`. -/
+/-- Two nested cycles around a compact subset {lean}`K` of an open set {lean}`G` can be chosen with
+disjoint traces. Both lie in {lean}`G \ K`, are null-homologous in {lean}`G`, and wind once around
+every point of {lean}`K`. The outer cycle $`\Gamma_2` winds once around the trace of the inner cycle
+$`\Gamma_1`, while $`\Gamma_1` has winding zero on the trace of $`\Gamma_2`. -/
 theorem IsCompact.exists_nested_cycles_windingNumber_eq_one {K G : Set ℂ} (hK : IsCompact K)
     (hG : IsOpen G) (hKG : K ⊆ G) :
     ∃ Γ₁ Γ₂ : Cycle,

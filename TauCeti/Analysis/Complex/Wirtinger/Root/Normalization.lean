@@ -22,90 +22,99 @@ import TauCeti.Analysis.Complex.RootsOfUnity.Branches
 import TauCeti.Analysis.Complex.RootsOfUnity.Quotient
 import Mathlib.RingTheory.RootsOfUnity.Complex
 import TauCeti.Data.Multiset.Replicate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Root branches of the Newton coefficient equation through a collision
 
-Let `b₁, …, b_m` be `C¹` complex functions on a disc `ball x r` in `ℂ`, with `b_j(y) = e_j(R(y))`
-for the multiset `R(y)` of the `m` roots of
+Let $`b_1, \ldots, b_m` be $`C^1` complex functions on a disc $`\operatorname{ball}(x, r)` in
+$`\mathbb{C}`, with $`b_j(y) = e_j(R(y))` for the multiset $`R(y)` of the $`m` roots of
 
-`P_y(W) = Wᵐ - b₁(y) W^(m-1) + ⋯ + (-1)ᵐ b_m(y)`,
+$`P_y(W) = W^m - b_1(y) W^{m-1} + \cdots + (-1)^m b_m(y)`,
 
-and suppose that they solve the equation of the elementary symmetric functions of `m` solutions of
-`D_C = \bar∂ + ν W + μ \bar W`,
+and suppose that they solve the equation of the elementary symmetric functions of $`m` solutions of
+$`D_C = \bar\partial + \nu W + \mu \bar W`,
 
-`\bar∂ b_j + j ν b_j + (∑_{w ∈ R} \bar w e_{j-1}(R ∖ w)) μ = 0`,  `1 ≤ j ≤ m`,
+$`\bar\partial b_j + j \nu b_j + \left(\sum_{w \in R} \bar w e_{j-1}(R \setminus w)\right) \mu = 0`,
+$`1 \le j \le m`,
 
-with continuous `(0,1)`-forms `ν`, `μ`. Where the roots are simple, the root multigraph
-`{(y, w) : P_y(w) = 0}` is a union of graphs of solutions of `D_C`
-(`TauCeti.exists_root_branch_conjWirtingerDeriv_add_add_eq_zero`), and so it is where the number
-of distinct roots is locally maximal, with constant multiplicities
-(`TauCeti.exists_root_branches_conjWirtingerDeriv_add_add_eq_zero_of_card_toFinset_le`). This file
-treats a point `x` where roots may collide, assuming that the roots have the same number `d` of
-distinct values at every other point of the disc, and parametrizes the roots there by continuous
+with continuous $`(0,1)`-forms $`\nu`, $`\mu`. Where the roots are simple, the root multigraph
+$`\{(y, w) : P_y(w) = 0\}` is a union of graphs of solutions of $`D_C`
+({name}`TauCeti.exists_root_branch_conjWirtingerDeriv_add_add_eq_zero`), and so it is where the
+number of distinct roots is locally maximal, with constant multiplicities
+({name}`TauCeti.exists_root_branches_conjWirtingerDeriv_add_add_eq_zero_of_card_toFinset_le`). This
+file treats a point $`x` where roots may collide, assuming that the roots have the same number $`d`
+of distinct values at every other point of the disc, and parametrizes the roots there by continuous
 weak solutions of the pulled-back equation. Roots may be repeated throughout the disc, as along a
 multiply covered component of the limiting curve, where two roots coincide on an open set.
 
-After the substitution `y = x + ζⁿ`, `n = m!`, the distinct roots become `d` continuous functions
-`u_i` on a disc about `ζ = 0`, with constant multiplicities `N_i`
-(`TauCeti.exists_root_branches_hasWeakConjWirtingerDerivOn`):
+After the substitution $`y = x + \zeta^n`, $`n = m!`, the distinct roots become $`d` continuous
+functions $`u_i` on a disc about $`\zeta = 0`, with constant multiplicities $`N_i`
+({forward}`TauCeti.exists_root_branches_hasWeakConjWirtingerDerivOn`):
 
-* `R(x + ζⁿ) = ∑ N_i {u_i(ζ)}` for every `ζ` in the disc, including `ζ = 0`, and the `u_i(ζ)` are
-  distinct for `ζ ≠ 0`;
-* off `ζ = 0` each `u_i` is `C¹` and solves the pulled-back equation
-  `\bar∂u + \overline{n ζ^(n-1)} (u ν(x + ζⁿ) + \bar u μ(x + ζⁿ)) = 0`;
-* across `ζ = 0` each `u_i` is a continuous distributional solution of the same equation
-  (`TauCeti.HasWeakConjWirtingerDerivOn`), whose coefficient is continuous on the whole disc.
+* $`R(x + \zeta^n) = \sum N_i \{u_i(\zeta)\}` for every $`\zeta` in the disc, including
+  $`\zeta = 0`, and the $`u_i(\zeta)` are distinct for $`\zeta \ne 0`;
+* off $`\zeta = 0` each $`u_i` is $`C^1` and solves the pulled-back equation
+  $`\bar\partial u + \overline{n \zeta^{n-1}} (u \nu(x + \zeta^n) + \bar u \mu(x + \zeta^n)) = 0`;
+* across $`\zeta = 0` each $`u_i` is a continuous distributional solution of the same equation
+  ({name}`TauCeti.HasWeakConjWirtingerDerivOn`), whose coefficient is continuous on the whole disc.
 
 So near the collision the root multigraph is the union of the images of finitely many continuous
-maps `ζ ↦ (x + ζⁿ, u_i(ζ))` of a disc, each a distributional solution of a real-linear
-Cauchy–Riemann equation with continuous coefficients, the kind of equation treated by the
-similarity principle (`TauCeti.exists_similarity_of_hasWeakConjWirtingerDerivOn`).
+maps $`\zeta \mapsto (x + \zeta^n, u_i(\zeta))` of a disc, each a distributional solution of a
+real-linear Cauchy–Riemann equation with continuous coefficients, the kind of equation treated by
+the similarity principle
+({name (scope := "TauCeti.Analysis.Complex.CauchyRiemann.Similarity")}`TauCeti.exists_similarity_of_hasWeakConjWirtingerDerivOn`).
 
-**Branch multiplicities.** The rotation `ζ ↦ c ζ` by a primitive `n`-th root of unity `c` fixes
-`x + ζⁿ`, so it permutes the branches together with their multiplicities:
-`(u_(σ i)(ζ), N_(σ i)) = (u_i(c ζ), N_i)` for a permutation `σ` of the labels, the same on the
-whole disc because the distinct roots are distinct off the centre
-(`TauCeti.exists_perm_pow_apply_eq_of_map_eq`). Along a cycle of `σ` of length `k`, the branch `u_a`
-is invariant under the rotations by the `(n / k)`-th roots of unity, so it factors as
-`u_a(ζ) = v(ζ^(n / k))` through its descent `v = TauCeti.descendPow (n / k) u_a`, which is
-continuous because `ζ ↦ ζ^(n / k)` is an open map (`TauCeti.continuousOn_descendPow`). These
-functions are the local branches of the root multigraph at `x`, with the cycle lengths `k` as sheet
-numbers and the `N_a` as multiplicities
-(`TauCeti.exists_eq_sum_map_nthRoots_hasWeakConjWirtingerDerivOn`):
+*Branch multiplicities.* The rotation $`\zeta \mapsto c \zeta` by a primitive $`n`-th root of unity
+$`c` fixes $`x + \zeta^n`, so it permutes the branches together with their multiplicities:
+$`(u_{\sigma i}(\zeta), N_{\sigma i}) = (u_i(c \zeta), N_i)` for a permutation $`\sigma` of the
+labels, the same on the whole disc because the distinct roots are distinct off the centre
+({name}`TauCeti.exists_perm_pow_apply_eq_of_map_eq`). Along a cycle of $`\sigma` of length $`k`, the
+branch $`u_a` is invariant under the rotations by the $`(n / k)`-th roots of unity, so it factors as
+$`u_a(\zeta) = v(\zeta^{n / k})` through its descent $`v`, given by {name}`TauCeti.descendPow`
+applied to $`n / k` and $`u_a`, which is continuous because $`\zeta \mapsto \zeta^{n / k}` is an
+open map ({name}`TauCeti.continuousOn_descendPow`). These functions are the local branches of the
+root multigraph at $`x`, with the cycle lengths $`k` as sheet numbers and the $`N_a` as
+multiplicities ({forward}`TauCeti.exists_eq_sum_map_nthRoots_hasWeakConjWirtingerDerivOn`):
 
-* `∑ N k = m`, and for `s` near `0` the roots `R(x + s)` are, with multiplicity, `N` times the
-  values `v(t)` at the `k`-th roots `t` of `s` (`Polynomial.nthRoots`), summed over the branches;
-* each branch `t ↦ (x + tᵏ, v(t))` is injective on its disc, and distinct branches meet only over
-  `y = x`;
-* each `v` is `C¹` off `t = 0` and solves `\bar∂v + \overline{k t^(k-1)} (v ν(x + tᵏ) +
-  \bar v μ(x + tᵏ)) = 0` there, and it solves the same equation distributionally across `t = 0`.
+* $`\sum N k = m`, and for $`s` near $`0` the roots $`R(x + s)` are, with multiplicity, $`N` times
+  the values $`v(t)` at the $`k`-th roots $`t` of $`s` ({name}`Polynomial.nthRoots`), summed over
+  the branches;
+* each branch $`t \mapsto (x + t^k, v(t))` is injective on its disc, and distinct branches meet only
+  over $`y = x`;
+* each $`v` is $`C^1` off $`t = 0` and solves
+  $`\bar\partial v + \overline{k t^{k-1}} (v \nu(x + t^k) + \bar v \mu(x + t^k)) = 0` there, and it
+  solves the same equation distributionally across $`t = 0`.
 
 So near the collision the root multigraph is the union of the images of finitely many injective
-continuous maps `t ↦ (x + tᵏ, v(t))` of discs, disjoint off the fibre over `x`, with
-multiplicities: its normalization there. When `ν` and `μ` are Hölder continuous, the branches are
-`C¹` across the centre as well (`TauCeti.exists_eq_sum_map_nthRoots_contDiffOn`, in
-`TauCeti.Analysis.Complex.Wirtinger.Root.Regularity`).
+continuous maps $`t \mapsto (x + t^k, v(t))` of discs, disjoint off the fibre over $`x`, with
+multiplicities: its normalization there. When $`\nu` and $`\mu` are Hölder continuous, the branches
+are $`C^1` across the centre as well
+({name (scope := "TauCeti.Analysis.Complex.Wirtinger.Root.Regularity")}`TauCeti.exists_eq_sum_map_nthRoots_contDiffOn`,
+in {module -checked}`TauCeti.Analysis.Complex.Wirtinger.Root.Regularity`).
 
-The proof follows the distinct roots. Off the centre they are the roots of the separable
-polynomial `∏_{w ∈ R(y)} (X - w)` with `d` roots, whose coefficients are continuous since near
-each point the roots are listed by branches of constant multiplicity; after the substitution these
-roots are continuous on the punctured disc
-(`TauCeti.Polynomial.exists_continuousOn_prod_X_sub_C_add_pow_of_ne`) and extend across the
-centre by their limits (`TauCeti.Polynomial.exists_continuousOn_isRoot_of_continuousOn`). Their
-multiplicities are locally constant on the connected punctured disc, hence constant, and the
+The proof follows the distinct roots. Off the centre they are the roots of the separable polynomial
+$`\prod_{w \in R(y)} (X - w)` with $`d` roots, whose coefficients are continuous since near each
+point the roots are listed by branches of constant multiplicity; after the substitution these roots
+are continuous on the punctured disc
+({name}`TauCeti.Polynomial.exists_continuousOn_prod_X_sub_C_add_pow_of_ne`) and extend across the
+centre by their limits ({name}`TauCeti.Polynomial.exists_continuousOn_isRoot_of_continuousOn`).
+Their multiplicities are locally constant on the connected punctured disc, hence constant, and the
 roots at the centre are the limits of the roots nearby
-(`TauCeti.Polynomial.eq_prod_X_sub_C_of_continuousAt`). Off the centre a branch agrees with the
-`C¹` branch of constant multiplicity through its value
-(`TauCeti.exists_root_branches_conjWirtingerDeriv_add_add_eq_zero_of_card_toFinset_le`), and the
-chain rule `TauCeti.conjWirtingerDeriv_comp_eq_conj_smul` pulls its equation back along
-`ζ ↦ x + ζⁿ`. The continuous branch acquires no point mass at the centre
-(`TauCeti.HasWeakConjWirtingerDerivOn.of_diff_singleton`). The rotation acts on the branches
-labelled by their multiplicities, values in `ℂ × ℕ`, which stay distinct off the centre.
+({name}`TauCeti.Polynomial.eq_prod_X_sub_C_of_continuousAt`). Off the centre a branch agrees with
+the $`C^1` branch of constant multiplicity through its value
+({name}`TauCeti.exists_root_branches_conjWirtingerDeriv_add_add_eq_zero_of_card_toFinset_le`), and
+the chain rule {name}`TauCeti.conjWirtingerDeriv_comp_eq_conj_smul` pulls its equation back along
+$`\zeta \mapsto x + \zeta^n`. The continuous branch acquires no point mass at the centre
+({name}`TauCeti.HasWeakConjWirtingerDerivOn.of_diff_singleton`). The rotation acts on the branches
+labelled by their multiplicities, values in $`\mathbb{C} \times \mathbb{N}`, which stay distinct off
+the centre.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
 -/
 
@@ -117,8 +126,8 @@ namespace TauCeti
 
 variable {m d : ℕ} {b : ℕ → ℂ → ℂ} {x : ℂ} {r : ℝ} {R : ℂ → Multiset ℂ}
 
-/-- The coefficients of `∏_{w ∈ R(y)} (X - w)` are `±b_j(y)` or `±1`, hence continuous where the
-`b_j` are. -/
+/-- The coefficients of $`\prod_{w \in R(y)} (X - w)` are $`\pm b_j(y)` or $`\pm1`, hence continuous
+where the $`b_j` are. -/
 private theorem continuousOn_coeff_prod_X_sub_C
     (hb : ∀ j ∈ Icc 1 m, ContinuousOn (b j) (ball x r))
     (hR : ∀ y ∈ ball x r, Multiset.card (R y) = m ∧ ∀ j ∈ Icc 1 m, b j y = (R y).esymm j)
@@ -135,8 +144,8 @@ private theorem continuousOn_coeff_prod_X_sub_C
     rw [Pi.mul_apply, Multiset.prod_X_sub_C_coeff (R y) (hcard ▸ hk), hcard,
       hbR (m - k) (mem_Icc.2 ⟨by omega, by omega⟩)]
 
-/-- After the substitution `y = x + ζⁿ`, the coefficients of `∏_{w ∈ R(x + ζⁿ)} (X - w)` are
-continuous at the centre `ζ = 0`. -/
+/-- After the substitution $`y = x + \zeta^n`, the coefficients of
+$`\prod_{w \in R(x + \zeta^n)} (X - w)` are continuous at the centre $`\zeta = 0`. -/
 private theorem continuousAt_coeff_prod_X_sub_C_add_pow {n : ℕ} {R' : ℝ}
     (hb : ∀ j ∈ Icc 1 m, ContinuousOn (b j) (ball x r))
     (hR : ∀ y ∈ ball x r, Multiset.card (R y) = m ∧ ∀ j ∈ Icc 1 m, b j y = (R y).esymm j)
@@ -146,9 +155,10 @@ private theorem continuousAt_coeff_prod_X_sub_C_add_pow {n : ℕ} {R' : ℝ}
     (isOpen_ball.mem_nhds (mapsTo_add_pow_ball hn hR'n (mem_ball_self hR')))).comp_of_eq
     (f := fun ζ : ℂ ↦ x + ζ ^ n) (by fun_prop) rfl
 
-/-- Near a point `y₀ ≠ x` of the disc, when the roots have the same number `d` of distinct values
-at every point of the disc other than `x`, they are listed by branches of constant multiplicity
-through the roots of `P_(y₀)`, each `C¹` at `y₀` and solving `D_C` near `y₀`. -/
+/-- Near a point $`y_0 \ne x` of the disc, when the roots have the same number {lean}`d` of distinct
+values at every point of the disc other than {lean}`x`, they are listed by branches of constant
+multiplicity through the roots of $`P_{y_0}`, each $`C^1` at {lean}`y₀` and solving $`D_C` near
+{lean}`y₀`. -/
 private theorem exists_root_branches_of_ne
     (hb : ∀ j ∈ Icc 1 m, ContDiffOn ℝ 1 (b j) (ball x r))
     (hR : ∀ y ∈ ball x r, Multiset.card (R y) = m ∧ ∀ j ∈ Icc 1 m, b j y = (R y).esymm j)
@@ -167,9 +177,9 @@ private theorem exists_root_branches_of_ne
       ((hcard y hy.1 hy.2).trans (hcard y₀ hy₀.1 hy₀.2).symm).le)
     ν μ (eventually_of_mem hnhds fun y hy ↦ heq y hy.1)
 
-/-- Near a point `y₀ ≠ x` where the roots are listed by branches `v w` through the roots of
-`P_(y₀)`, the branches through distinct roots stay distinct, since the roots keep `d` distinct
-values. -/
+/-- Near a point $`y_0 \ne x` where the roots are listed by branches $`v(w)` through the roots of
+$`P_{y_0}`, the branches through distinct roots stay distinct, since the roots keep {lean}`d`
+distinct values. -/
 private theorem eventually_injOn_root_branches
     (hcard : ∀ y ∈ ball x r, y ≠ x → (R y).toFinset.card = d) {y₀ : ℂ}
     (hy₀ : y₀ ∈ ball x r \ {x}) {v : ℂ → ℂ → ℂ}
@@ -182,10 +192,11 @@ private theorem eventually_injOn_root_branches
     rw [← Multiset.toFinset_map, ← hy, hcard y hyU.1 hyU.2, hcard y₀ hy₀.1 hy₀.2])
   rwa [Multiset.coe_toFinset] at h
 
-/-- **A continuous root follows a branch.** If near `y₀` the roots are listed by branches `v w`
-through the roots `w ∈ R(y₀)`, continuous at `y₀` with `v w (y₀) = w`, then a function `u`
-continuous at `ζ`, whose values `u(z)` are roots in `R(h(z))` for a map `h` continuous at `ζ` with
-`h(ζ) = y₀`, is near `ζ` the branch through `u(ζ)` composed with `h`. -/
+/-- *A continuous root follows a branch.* If near {lean}`y₀` the roots are listed by branches
+$`v(w)` through the roots $`w \in R(y_0)`, continuous at {lean}`y₀` with $`v w (y_0) = w`, then a
+function {lean}`u` continuous at {lean}`ζ`, whose values $`u(z)` are roots in $`R(h(z))` for a map
+{lean}`h` continuous at {lean}`ζ` with $`h(\zeta) = y_0`, is near {lean}`ζ` the branch through
+$`u(\zeta)` composed with {lean}`h`. -/
 private theorem eventuallyEq_root_branch {y₀ : ℂ} {v : ℂ → ℂ → ℂ}
     (hv : ∀ w ∈ R y₀, v w y₀ = w ∧ ContinuousAt (v w) y₀)
     (hRv : ∀ᶠ y in 𝓝 y₀, R y = (R y₀).map fun w ↦ v w y) {h u : ℂ → ℂ} {ζ : ℂ}
@@ -209,12 +220,15 @@ private theorem eventuallyEq_root_branch {y₀ : ℂ} {v : ℂ → ℂ → ℂ}
     exact hwz.symm
   · exact (hzsep w (Multiset.mem_toFinset.2 hw) hwu hwz).elim
 
-/-- **A root branch off the collision solves the pulled-back equation.** Let the roots have the
-same number `d` of distinct values at every point of `ball x r` other than `x`, let `u` be
-continuous at `ζ ≠ 0`, with `u(z)` a root of `P_(x + zⁿ)` for `z` near `ζ`, and let
-`x + ζⁿ ∈ ball x r`. Then `u` is `C¹` at `ζ` and solves
-`\bar∂u + \overline{n ζ^(n-1)} (u ν(x + ζⁿ) + \bar u μ(x + ζⁿ)) = 0` there, the pullback of
-`D_C u = 0` along `ζ ↦ x + ζⁿ`. The root `u(ζ)` may be repeated. -/
+/-- *A root branch off the collision solves the pulled-back equation.* Let the roots have the same
+number {lean}`d` of distinct values at every point of {lean}`ball x r` other than {lean}`x`, let
+{lean}`u` be continuous at $`\zeta \ne 0`, with $`u(z)` a root of $`P_{x + z^n}` for $`z` near
+{lean}`ζ`, and let $`x + \zeta^n \in \operatorname{ball}(x, r)`. Then {lean}`u` is $`C^1` at
+{lean}`ζ` and solves
+$`\bar\partial u + \overline{n \zeta^{n-1}} (u \nu(x + \zeta^n) + \bar u \mu(x + \zeta^n)) = 0`
+there, the pullback of $`D_C u = 0` along $`\zeta \mapsto x + \zeta^n`. The root $`u(\zeta)` may be
+repeated.
+-/
 private theorem contDiffAt_and_conjWirtingerDeriv_add_smul_eq_zero {n : ℕ}
     (hb : ∀ j ∈ Icc 1 m, ContDiffOn ℝ 1 (b j) (ball x r))
     (hR : ∀ y ∈ ball x r, Multiset.card (R y) = m ∧ ∀ j ∈ Icc 1 m, b j y = (R y).esymm j)
@@ -247,9 +261,9 @@ private theorem contDiffAt_and_conjWirtingerDeriv_add_smul_eq_zero {n : ℕ}
   rw [hpull, hv']
   module
 
-/-- Off `x`, the coefficients of the polynomial `∏_{w ∈ R(y)} (X - w)` whose roots are the
-distinct roots are continuous, since near each `y₀ ≠ x` its roots are the branches through the
-distinct roots of `P_(y₀)`. -/
+/-- Off {lean}`x`, the coefficients of the polynomial $`\prod_{w \in R(y)} (X - w)` whose roots are
+the distinct roots are continuous, since near each $`y_0 \ne x` its roots are the branches through
+the distinct roots of $`P_{y_0}`. -/
 private theorem continuousOn_coeff_prod_toFinset
     (hb : ∀ j ∈ Icc 1 m, ContDiffOn ℝ 1 (b j) (ball x r))
     (hR : ∀ y ∈ ball x r, Multiset.card (R y) = m ∧ ∀ j ∈ Icc 1 m, b j y = (R y).esymm j)
@@ -272,11 +286,12 @@ private theorem continuousOn_coeff_prod_toFinset
   refine ((hcoeff.congr (Eventually.of_forall fun y ↦ ?_)).congr hprod).continuousWithinAt
   exact congrArg (fun p : ℂ[X] ↦ p.coeff k)
     (Finset.prod_coe_sort (R y₀).toFinset fun w ↦ X - C (v w y))
-/-- **Root branches extend across the centre.** Let `v_i` be continuous on the punctured disc
-`ball 0 R' \ {0}`, `R' > 0`, with values roots of `P_(x + ζⁿ)`, where `ζ ↦ x + ζⁿ` maps `ball 0 R'`
-into `ball x r` and the `b_j` are continuous on `ball x r`. Then each `v_i` converges at the centre
-to a root of `P_x`, so it extends to a function `u_i` continuous on `ball 0 R'` with values roots
-of `P_(x + ζⁿ)`. -/
+/-- *Root branches extend across the centre.* Let $`v_i` be continuous on the punctured disc
+{lean}`ball 0 R' \ {0}`, $`R' > 0`, with values roots of $`P_{x + \zeta^n}`, where
+$`\zeta \mapsto x + \zeta^n` maps {lean}`ball 0 R'` into {lean}`ball x r` and the $`b_j` are
+continuous on {lean}`ball x r`. Then each $`v_i` converges at the centre to a root of $`P_x`, so it
+extends to a function $`u_i` continuous on {lean}`ball 0 R'` with values roots of
+$`P_{x + \zeta^n}`. -/
 private theorem exists_continuousOn_extend_root_branches {n : ℕ} {R' : ℝ} {v : Fin d → ℂ → ℂ}
     (hb : ∀ j ∈ Icc 1 m, ContinuousOn (b j) (ball x r))
     (hR : ∀ y ∈ ball x r, Multiset.card (R y) = m ∧ ∀ j ∈ Icc 1 m, b j y = (R y).esymm j)
@@ -309,10 +324,11 @@ private theorem exists_continuousOn_extend_root_branches {n : ℕ} {R' : ℝ} {v
   · rw [hu i ζ hζ0]
     exact hmemv ζ ⟨hζ, hζ0⟩ i
 
-/-- **The distinct roots continue across the collision.** If the roots have `d` distinct values at
-every point of `ball x r` other than `x`, then after the substitution `y = x + ζⁿ`, `d! ∣ n`, there
-are `d` functions `u_i`, continuous on `ball 0 R'`, whose values are roots of `P_(x + ζⁿ)` and
-which list the distinct roots off the centre. -/
+/-- *The distinct roots continue across the collision.* If the roots have {lean}`d` distinct values
+at every point of {lean}`ball x r` other than {lean}`x`, then after the substitution
+$`y = x + \zeta^n`, $`d! \mid n`, there are {lean}`d` functions $`u_i`, continuous on
+{lean}`ball 0 R'`, whose values are roots of $`P_{x + \zeta^n}` and which list the distinct roots
+off the centre. -/
 private theorem exists_continuousOn_distinct_root_branches {n : ℕ} {R' : ℝ}
     (hb : ∀ j ∈ Icc 1 m, ContDiffOn ℝ 1 (b j) (ball x r))
     (hR : ∀ y ∈ ball x r, Multiset.card (R y) = m ∧ ∀ j ∈ Icc 1 m, b j y = (R y).esymm j)
@@ -350,10 +366,10 @@ private theorem exists_continuousOn_distinct_root_branches {n : ℕ} {R' : ℝ}
   refine ⟨u, huc, hmem, fun ζ hζ hζ0 ↦ ?_⟩
   simpa only [hu _ _ hζ0] using hset ζ ⟨hζ, hζ0⟩
 
-/-- **The multiplicities of the branches are constant off the centre.** For branches `u_i`
-continuous on `ball 0 R'` whose values are roots of `P_(x + ζⁿ)`, the multiplicity of `u_i(ζ)` in
-`R(x + ζⁿ)` does not depend on `ζ ≠ 0`: near each point of the connected punctured disc the
-branch follows a root branch of constant multiplicity. -/
+/-- *The multiplicities of the branches are constant off the centre.* For branches $`u_i` continuous
+on {lean}`ball 0 R'` whose values are roots of $`P_{x + \zeta^n}`, the multiplicity of $`u_i(\zeta)`
+in $`R(x + \zeta^n)` does not depend on $`\zeta \ne 0`: near each point of the connected punctured
+disc the branch follows a root branch of constant multiplicity. -/
 private theorem exists_count_eq {n : ℕ} {R' : ℝ} {u : Fin d → ℂ → ℂ}
     (hb : ∀ j ∈ Icc 1 m, ContDiffOn ℝ 1 (b j) (ball x r))
     (hR : ∀ y ∈ ball x r, Multiset.card (R y) = m ∧ ∀ j ∈ Icc 1 m, b j y = (R y).esymm j)
@@ -389,9 +405,10 @@ private theorem exists_count_eq {n : ℕ} {R' : ℝ} {u : Fin d → ℂ → ℂ}
   rw [ContinuousAt, nhds_discrete ℕ, tendsto_pure]
   exact hloc i ζ₁ hζ₁
 
-/-- **The roots at the centre, with multiplicity.** If `u_i` are continuous on `ball 0 R'`,
-`R' > 0`, and off the centre `R(x + ζⁿ)` lists each `u_i(ζ)` with multiplicity `N_i`, then so does
-`R(x)` with the values `u_i(0)`: the roots depend continuously on the coefficients. -/
+/-- *The roots at the centre, with multiplicity.* If $`u_i` are continuous on {lean}`ball 0 R'`,
+$`R' > 0`, and off the centre $`R(x + \zeta^n)` lists each $`u_i(\zeta)` with multiplicity $`N_i`,
+then so does $`R(x)` with the values $`u_i(0)`: the roots depend continuously on the coefficients.
+-/
 private theorem eq_sum_replicate_zero {n : ℕ} {R' : ℝ} {u : Fin d → ℂ → ℂ} {N : Fin d → ℕ}
     (hb : ∀ j ∈ Icc 1 m, ContinuousOn (b j) (ball x r))
     (hR : ∀ y ∈ ball x r, Multiset.card (R y) = m ∧ ∀ j ∈ Icc 1 m, b j y = (R y).esymm j)
@@ -428,9 +445,9 @@ private theorem eq_sum_replicate_zero {n : ℕ} {R' : ℝ} {u : Fin d → ℂ �
   have h := congrArg Polynomial.roots (h0.trans (hprod fun i ↦ u i 0).symm)
   rwa [hP, roots_multiset_prod_X_sub_C, roots_multiset_prod_X_sub_C, zero_pow hn, add_zero] at h
 
-/-- A continuous function on `ball 0 R'` that solves the pulled-back equation classically off the
-centre solves it distributionally on `ball 0 (R' / 2)`, centre included: there its coefficient is
-bounded and the centre is removable. -/
+/-- A continuous function on {lean}`ball 0 R'` that solves the pulled-back equation classically off
+the centre solves it distributionally on {lean}`ball 0 (R' / 2)`, centre included: there its
+coefficient is bounded and the centre is removable. -/
 private theorem hasWeakConjWirtingerDerivOn_ball_half {n : ℕ} {ν μ : ℂ → ℂ →L⋆[ℂ] ℂ}
     (hν : ContinuousOn ν (ball x r)) (hμ : ContinuousOn μ (ball x r)) {R' : ℝ} (hR' : 0 < R')
     (hpow : Set.MapsTo (fun ζ : ℂ ↦ x + ζ ^ n) (ball 0 R') (ball x r)) {u : ℂ → ℂ}
@@ -468,7 +485,8 @@ private theorem hasWeakConjWirtingerDerivOn_ball_half {n : ℕ} {ν μ : ℂ →
   simp only [g]
   linear_combination h1
 
-/-- The number `d` of distinct roots off `x` is at most the number `m` of roots. -/
+/-- The number {lean}`d` of distinct roots off {lean}`x` is at most the number {lean}`m` of roots.
+-/
 private theorem le_of_card_toFinset_eq_of_ne (hr : 0 < r)
     (hR : ∀ y ∈ ball x r, Multiset.card (R y) = m ∧ ∀ j ∈ Icc 1 m, b j y = (R y).esymm j)
     (hcard : ∀ y ∈ ball x r, y ≠ x → (R y).toFinset.card = d) : d ≤ m := by
@@ -480,11 +498,12 @@ private theorem le_of_card_toFinset_eq_of_ne (hr : 0 < r)
   rw [← hcard _ hy hyx, ← (hR _ hy).1]
   exact Multiset.toFinset_card_le _
 
-/-- **Constant-multiplicity root branches through a collision.** If the roots have `d` distinct
-values at every point of `ball x r` other than `x`, then after the substitution `y = x + ζⁿ`,
-`d! ∣ n`, there are `d` functions `u_i`, continuous on `ball 0 R'` and distinct off the centre, and
-multiplicities `N_i ≥ 1` with `R(x + ζⁿ) = ∑ N_i {u_i(ζ)}` on the whole disc, centre included. Off
-the centre, labelling each distinct root by its multiplicity lists the pairs `(u_i(ζ), N_i)`. -/
+/-- *Constant-multiplicity root branches through a collision.* If the roots have {lean}`d` distinct
+values at every point of {lean}`ball x r` other than {lean}`x`, then after the substitution
+$`y = x + \zeta^n`, $`d! \mid n`, there are {lean}`d` functions $`u_i`, continuous on
+{lean}`ball 0 R'` and distinct off the centre, and multiplicities $`N_i \ge 1` with
+$`R(x + \zeta^n) = \sum N_i \{u_i(\zeta)\}` on the whole disc, centre included. Off the centre,
+labelling each distinct root by its multiplicity lists the pairs $`(u_i(\zeta), N_i)`. -/
 private theorem exists_continuousOn_root_branches {n : ℕ} {R' : ℝ}
     (hb : ∀ j ∈ Icc 1 m, ContDiffOn ℝ 1 (b j) (ball x r))
     (hR : ∀ y ∈ ball x r, Multiset.card (R y) = m ∧ ∀ j ∈ Icc 1 m, b j y = (R y).esymm j)
@@ -525,22 +544,24 @@ private theorem exists_continuousOn_root_branches {n : ℕ} {R' : ℝ}
   · rw [hset ζ hζ hζ0, Multiset.map_map]
     exact Multiset.map_congr rfl fun i _ ↦ by simp [hN i ζ ⟨hζ, hζ0⟩]
 
-/-- **Normalization of the root multigraph across a collision, branch by branch.** Let
-`b₁, …, b_m` be `C¹` on the disc `ball x r`, `r > 0`, with `b_j(y) = e_j(R(y))` for multisets
-`R(y)` of `m` points having the same number `d` of distinct points for every `y ≠ x`, and let them
-solve the equation of the elementary symmetric functions of `m` solutions of
-`D_C = \bar∂ + ν W + μ \bar W` with continuous `ν`, `μ`. Put `n = m!`. Then there are `ρ > 0`,
-functions `u₁, …, u_d`, continuous on `ball 0 ρ`, and multiplicities `N₁, …, N_d ≥ 1` such that
+/-- *Normalization of the root multigraph across a collision, branch by branch.* Let
+$`b_1, \ldots, b_m` be $`C^1` on the disc {lean}`ball x r`, $`r > 0`, with $`b_j(y) = e_j(R(y))` for
+multisets $`R(y)` of {lean}`m` points having the same number {lean}`d` of distinct points for every
+$`y \ne x`, and let them solve the equation of the elementary symmetric functions of {lean}`m`
+solutions of $`D_C = \bar\partial + \nu W + \mu \bar W` with continuous {lean}`ν`, {lean}`μ`. Put
+$`n = m!`. Then there are $`\rho > 0`, functions $`u_1, \ldots, u_d`, continuous on
+{forward_lean}`ball 0 ρ`, and multiplicities $`N_1, \ldots, N_d \ge 1` such that
 
-* `R(x + ζⁿ) = ∑ N_i {u_i(ζ)}` for `ζ ∈ ball 0 ρ`, and the `u_i(ζ)` are distinct for `ζ ≠ 0`;
-* for `ζ ≠ 0` each `u_i` is `C¹` at `ζ` and solves the pulled-back equation
-  `\bar∂u + \overline{n ζ^(n-1)} (u ν(x + ζⁿ) + \bar u μ(x + ζⁿ)) = 0`;
-* each `u_i` solves the same equation distributionally on the whole disc `ball 0 ρ`, centre
-  included, in the normalized form `\bar∂u(1) = -\overline{n ζ^(n-1)} (u ν(x + ζⁿ)(1) + \bar u
-  μ(x + ζⁿ)(1))`.
+* $`R(x + \zeta^n) = \sum N_i \{u_i(\zeta)\}` for {forward_lean}`ζ ∈ ball 0 ρ`, and the
+  $`u_i(\zeta)` are distinct for $`\zeta \ne 0`;
+* for $`\zeta \ne 0` each $`u_i` is $`C^1` at $`\zeta` and solves the pulled-back equation
+  $`\bar\partial u + \overline{n \zeta^{n-1}} (u \nu(x + \zeta^n) + \bar u \mu(x + \zeta^n)) = 0`;
+* each $`u_i` solves the same equation distributionally on the whole disc {forward_lean}`ball 0 ρ`,
+  centre included, in the normalized form
+  $`\bar\partial u(1) = -\overline{n \zeta^{n-1}} (u \nu(x + \zeta^n)(1) + \bar u \mu(x + \zeta^n)(1))`.
 
-Repeated roots are allowed: a root of multiplicity `N` throughout the punctured disc, as along a
-multiply covered component, is one branch `u_i` with `N_i = N`. -/
+Repeated roots are allowed: a root of multiplicity $`N` throughout the punctured disc, as along a
+multiply covered component, is one branch $`u_i` with $`N_i = N`. -/
 theorem exists_root_branches_hasWeakConjWirtingerDerivOn (hr : 0 < r)
     (hb : ∀ j ∈ Icc 1 m, ContDiffOn ℝ 1 (b j) (ball x r))
     (hR : ∀ y ∈ ball x r, Multiset.card (R y) = m ∧ ∀ j ∈ Icc 1 m, b j y = (R y).esymm j)
@@ -595,13 +616,15 @@ private theorem injective_labelled_of_injective
     ∀ ζ ∈ ball (0 : ℂ) ρ, ζ ≠ 0 → Function.Injective fun i ↦ (u i ζ, N i) :=
   fun ζ hζ hζ0 ↦ (hinj ζ hζ hζ0).of_comp (f := Prod.fst)
 
-/-- **The descended branches solve the pulled-back equation.** Let `u_i` be continuous branches
-on `ball 0 ρ`, `0 < ρ ≤ min 1 r`, whose values are roots `u_i(ζ) ∈ R(x + ζⁿ)`, labelled by
-multiplicities `N_i`, with the labelled values `(u_i(ζ), N_i)` distinct off the centre and rotated
-by `σ`, where the roots have `d` distinct values off `x`. Then the descent `v` of `u_a` through
-`ζ ↦ ζ^(n / k)`, for a label `a` whose cycle has length `k`, is continuous on `ball 0 ρⁿ`; off
-`t = 0` it is `C¹` and solves `\bar∂v + \overline{k t^(k-1)} (v ν(x + tᵏ) + \bar v μ(x + tᵏ)) = 0`,
-and it solves the same equation distributionally on `ball 0 (ρⁿ / 2)`, centre included. -/
+/-- *The descended branches solve the pulled-back equation.* Let $`u_i` be continuous branches on
+{lean}`ball 0 ρ`, $`0 < \rho \le \min 1 r`, whose values are roots $`u_i(\zeta) \in R(x + \zeta^n)`,
+labelled by multiplicities $`N_i`, with the labelled values $`(u_i(\zeta), N_i)` distinct off the
+centre and rotated by {lean}`σ`, where the roots have {lean}`d` distinct values off {lean}`x`. Then
+the descent $`v` of $`u_a` through $`\zeta \mapsto \zeta^{n / k}`, for a label {lean}`a` whose cycle
+has length $`k`, is continuous on $`\operatorname{ball}(0, \rho^n)`; off $`t = 0` it is $`C^1` and
+solves $`\bar\partial v + \overline{k t^{k-1}} (v \nu(x + t^k) + \bar v \mu(x + t^k)) = 0`, and it
+solves the same equation distributionally on $`\operatorname{ball}(0, \rho^n / 2)`, centre included.
+-/
 private theorem descendPow_hasWeakConjWirtingerDerivOn
     (hb : ∀ j ∈ Icc 1 m, ContDiffOn ℝ 1 (b j) (ball x r))
     (hR : ∀ y ∈ ball x r, Multiset.card (R y) = m ∧ ∀ j ∈ Icc 1 m, b j y = (R y).esymm j)
@@ -653,12 +676,12 @@ private theorem descendPow_hasWeakConjWirtingerDerivOn
       (eventually_of_mem (isOpen_ball.mem_nhds ht) hmem')
   exact ⟨hvc, hcl, hasWeakConjWirtingerDerivOn_ball_half hν hμ (by positivity) hpow hvc hcl⟩
 
-/-- The setting of the orbit branches: for `n = m!` there are continuous branches `u_i` on
-`ball 0 ρ`, `0 < ρ ≤ min 1 r`, distinct off the centre, and multiplicities `N_i ≥ 1` with
-`R(x + ζⁿ) = ∑ N_i {u_i(ζ)}`; a tuple `g(ζⁿ)` of the labelled values `(u_i(ζ), N_i)` that depends
-on `ζ` only through `ζⁿ`; and a permutation `σ` of the labels through which the rotation
-`ζ ↦ c ζ` by a primitive `n`-th root of unity `c` acts:
-`(u_(σʲ i)(ζ), N_(σʲ i)) = (u_i(cʲ ζ), N_i)`. -/
+/-- The setting of the orbit branches: for $`n = m!` there are continuous branches $`u_i` on
+{forward_lean}`ball 0 ρ`, $`0 < \rho \le \min 1 r`, distinct off the centre, and multiplicities
+$`N_i \ge 1` with $`R(x + \zeta^n) = \sum N_i \{u_i(\zeta)\}`; a tuple $`g(\zeta^n)` of the labelled
+values $`(u_i(\zeta), N_i)` that depends on $`\zeta` only through $`\zeta^n`; and a permutation
+$`\sigma` of the labels through which the rotation $`\zeta \mapsto c \zeta` by a primitive $`n`-th
+root of unity $`c` acts: $`(u_{\sigma^j i}(\zeta), N_{\sigma^j i}) = (u_i(c^j \zeta), N_i)`. -/
 private theorem exists_perm_root_branches (hr : 0 < r)
     (hb : ∀ j ∈ Icc 1 m, ContDiffOn ℝ 1 (b j) (ball x r))
     (hR : ∀ y ∈ ball x r, Multiset.card (R y) = m ∧ ∀ j ∈ Icc 1 m, b j y = (R y).esymm j)
@@ -698,10 +721,11 @@ private theorem exists_perm_root_branches (hr : 0 < r)
     (injective_labelled_of_injective hinj) hg
   exact ⟨ρ, hρ, hρ1, min_le_right _ _, _, hc, u, N, σ, g, hN, huc, hroots, hinj, hg, hσ⟩
 
-/-- **The roots near `x` through the descended branches.** In the setting of
-`exists_perm_root_branches`, for `0 < δ ≤ ρⁿ` and `s ∈ ball 0 (δ ^ (d + 1))`, `R(x + s)` is the sum
-over the cycles `q` of `σ` of `N_q` times the values of the descended branch `v_q` at the
-`k_q`-th roots of `s`, where `k_q` is the length of `q`. -/
+/-- *The roots near {lean}`x` through the descended branches.* In the setting of
+{name}`exists_perm_root_branches`, for $`0 < \delta \le \rho^n` and
+{lean}`s ∈ ball 0 (δ ^ (d + 1))`, $`R(x + s)` is the sum over the cycles $`q` of {lean}`σ` of $`N_q`
+times the values of the descended branch $`v_q` at the $`k_q`-th roots of {lean}`s`, where $`k_q` is
+the length of $`q`. -/
 private theorem eq_sum_nsmul_map_nthRoots_descendPow {g : ℂ → Multiset (ℂ × ℕ)} {δ : ℝ}
     [Fintype (Quotient (Equiv.Perm.SameCycle.setoid σ))]
     [∀ i, NeZero (n / Function.minimalPeriod σ i)] (hρ : 0 < ρ) (hρ1 : ρ ≤ 1)
@@ -735,11 +759,11 @@ private theorem eq_sum_nsmul_map_nthRoots_descendPow {g : ℂ → Multiset (ℂ 
   refine congrArg Multiset.sum (Multiset.map_congr rfl fun t _ ↦ ?_)
   simp [descendPow_prodMk, descendPow_const, Multiset.nsmul_singleton]
 
-/-- **Distinct descended branches meet only over `0`.** In the setting of
-`exists_perm_root_branches`, for `0 < δ ≤ ρⁿ`, the descended branches `t ↦ (t^(k_q), v_q(t))` of
-distinct cycles `q ≠ q'` of `σ` take distinct values at every `t ≠ 0` of `ball 0 δ`: over
-`tᵏ ≠ 0` their values are distinct roots, since the labelled roots `(w, N)` over a point are
-determined by `w`. -/
+/-- *Distinct descended branches meet only over $`0`.* In the setting of
+{name}`exists_perm_root_branches`, for $`0 < \delta \le \rho^n`, the descended branches
+$`t \mapsto (t^{k_q}, v_q(t))` of distinct cycles $`q \ne q'` of {lean}`σ` take distinct values at
+every $`t \ne 0` of {lean}`ball 0 δ`: over $`t^k \ne 0` their values are distinct roots, since the
+labelled roots $`(w, N)` over a point are determined by $`w`. -/
 private theorem pow_descendPow_ne_of_ne {g : ℂ → Multiset (ℂ × ℕ)} {δ : ℝ}
     [∀ i, NeZero (n / Function.minimalPeriod σ i)] (hρ : 0 < ρ) (hρ1 : ρ ≤ 1)
     (hc : IsPrimitiveRoot c n) (hn : n ≠ 0)
@@ -784,31 +808,33 @@ private theorem pow_descendPow_ne_of_ne {g : ℂ → Multiset (ℂ × ℕ)} {δ 
   obtain rfl : i = j := hinj ζ hζ hζ0 (hi1.trans (h.2.trans hj1.symm))
   exact hdisj q q' hqq' t ht t' ht' ht0 (Prod.ext h.1 (hi.symm.trans hj))
 
-/-- **Normalization of the root multigraph across a collision, with branch multiplicities.** Let
-`b₁, …, b_m` be `C¹` on the disc `ball x r`, `r > 0`, with `b_j(y) = e_j(R(y))` for multisets
-`R(y)` of `m` points having the same number `d` of distinct points for every `y ≠ x`, and let them
-solve the equation of the elementary symmetric functions of `m` solutions of
-`D_C = \bar∂ + ν W + μ \bar W` with continuous `ν`, `μ`. Then near `x` the root multigraph
-`{(y, w) : w ∈ R(y)}` is parametrized by finitely many local branches `t ↦ (x + t^(kₐ), vₐ(t))` on a
-disc `ball 0 δ`, with sheet numbers `kₐ ≥ 1` summing to `d` and multiplicities `Nₐ ≥ 1`,
-`∑ Nₐ kₐ = m`:
+/-- *Normalization of the root multigraph across a collision, with branch multiplicities.* Let
+$`b_1, \ldots, b_m` be $`C^1` on the disc {lean}`ball x r`, $`r > 0`, with $`b_j(y) = e_j(R(y))` for
+multisets $`R(y)` of {lean}`m` points having the same number {lean}`d` of distinct points for every
+$`y \ne x`, and let them solve the equation of the elementary symmetric functions of {lean}`m`
+solutions of $`D_C = \bar\partial + \nu W + \mu \bar W` with continuous {lean}`ν`, {lean}`μ`. Then
+near {lean}`x` the root multigraph $`\{(y, w) : w \in R(y)\}` is parametrized by finitely many local
+branches $`t \mapsto (x + t^{k_a}, v_a(t))` on a disc {forward_lean}`ball 0 δ`, with sheet numbers
+$`k_a \ge 1` summing to {lean}`d` and multiplicities $`N_a \ge 1`, $`\sum N_a k_a = m`:
 
-* for `s` in a disc `ball 0 ε`, `R(x + s)` is, with multiplicity, `Nₐ` times the multiset of the
-  values `vₐ(t)` at the `kₐ`-th roots `t` of `s`, summed over the branches `a`, and these roots lie
-  in `ball 0 δ`;
-* each branch parametrization `t ↦ (t^(kₐ), vₐ(t))` is injective on `ball 0 δ`, and the
-  parametrizations of distinct branches meet only over `s = 0`;
-* each branch lies over the disc: `t ↦ x + t^(kₐ)` maps `ball 0 δ` into `ball x r`;
-* each `vₐ` is continuous on `ball 0 δ`, and off `t = 0` it is `C¹` and solves the pulled-back
-  equation `\bar∂v + \overline{kₐ t^(kₐ-1)} (v ν(x + t^(kₐ)) + \bar v μ(x + t^(kₐ))) = 0`;
-* each `vₐ` solves the same equation distributionally on the whole disc `ball 0 δ`, centre
-  included.
+* for $`s` in a disc {forward_lean}`ball 0 ε`, $`R(x + s)` is, with multiplicity, $`N_a` times the
+  multiset of the values $`v_a(t)` at the $`k_a`-th roots $`t` of $`s`, summed over the branches
+  $`a`, and these roots lie in {forward_lean}`ball 0 δ`;
+* each branch parametrization $`t \mapsto (t^{k_a}, v_a(t))` is injective on
+  {forward_lean}`ball 0 δ`, and the parametrizations of distinct branches meet only over $`s = 0`;
+* each branch lies over the disc: $`t \mapsto x + t^{k_a}` maps {forward_lean}`ball 0 δ` into
+  {lean}`ball x r`;
+* each $`v_a` is continuous on {forward_lean}`ball 0 δ`, and off $`t = 0` it is $`C^1` and solves
+  the pulled-back equation
+  $`\bar\partial v + \overline{k_a t^{k_a-1}} (v \nu(x + t^{k_a}) + \bar v \mu(x + t^{k_a})) = 0`;
+* each $`v_a` solves the same equation distributionally on the whole disc {forward_lean}`ball 0 δ`,
+  centre included.
 
-The branches are the orbits of the rotation `ζ ↦ e^(2πi/m!) ζ` on the `d` branches of
-`TauCeti.exists_root_branches_hasWeakConjWirtingerDerivOn`; `kₐ` is the length of an orbit, the
-number of sheets of the root multigraph over `ball x ε` that come together at `x` along the branch
-`a`, and `Nₐ` is the multiplicity of the roots along it, which is more than one along a multiply
-covered component. -/
+The branches are the orbits of the rotation $`\zeta \mapsto e^{2\pi i/m!} \zeta` on the {lean}`d`
+branches of {name}`TauCeti.exists_root_branches_hasWeakConjWirtingerDerivOn`; $`k_a` is the length
+of an orbit, the number of sheets of the root multigraph over $`\operatorname{ball}(x, \varepsilon)`
+that come together at {lean}`x` along the branch $`a`, and $`N_a` is the multiplicity of the roots
+along it, which is more than one along a multiply covered component. -/
 theorem exists_eq_sum_map_nthRoots_hasWeakConjWirtingerDerivOn (hr : 0 < r)
     (hb : ∀ j ∈ Icc 1 m, ContDiffOn ℝ 1 (b j) (ball x r))
     (hR : ∀ y ∈ ball x r, Multiset.card (R y) = m ∧ ∀ j ∈ Icc 1 m, b j y = (R y).esymm j)

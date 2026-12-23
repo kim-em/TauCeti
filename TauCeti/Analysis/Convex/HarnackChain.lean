@@ -7,21 +7,24 @@ module
 
 public import Mathlib.Analysis.Convex.Basic
 public import Mathlib.Analysis.Normed.Affine.AddTorsor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Harnack chains along segments
 
-A Harnack inequality is usually first proved at a single scale: for a nonnegative solution `g`,
-`g x ≤ C (g y + K)` whenever `x` and `y` are within distance `t` of each other, where `K` accounts
-for the right-hand side of the equation. Joining two points of a convex set by a segment cut into
-`N` pieces of length at most `t` propagates the estimate to points at distance at most `N t`, with
-the constant `C ^ N` and the error `N K`
-(`Convex.le_pow_mul_add_mul_of_dist_le_mul`). This is the *Harnack chain* argument
+A Harnack inequality is usually first proved at a single scale: for a nonnegative solution $`g`,
+$`g(x) \le C (g(y) + K)` whenever $`x` and $`y` are within distance $`t` of each other, where $`K`
+accounts for the right-hand side of the equation. Joining two points of a convex set by a segment
+cut into $`N` pieces of length at most $`t` propagates the estimate to points at distance at most
+$`N t`, with the constant $`C^N` and the error $`N K`
+({forward}`Convex.le_pow_mul_add_mul_of_dist_le_mul`). This is the _Harnack chain_ argument
 (Gilbarg–Trudinger, proof of Theorem 8.20).
 
 ## References
 
-* D. Gilbarg and N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg and N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 8.20.
 -/
 
@@ -33,9 +36,9 @@ namespace Convex
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {s : Set E}
 
-/-- **Harnack chains.** Let `s` be convex, and let `g x ≤ C (g y + K)` hold for all `x, y ∈ s` at
-distance at most `t`, with `C ≥ 1` and `K ≥ 0`. Then `g x ≤ C ^ N (g y + N K)` for all `x, y ∈ s`
-at distance at most `N t`. -/
+/-- *Harnack chains.* Let {lean}`s` be convex, and let $`g(x) \le C (g(y) + K)` hold for all
+$`x, y \in s` at distance at most {lean}`t`, with $`C \ge 1` and $`K \ge 0`. Then
+{lean}`g x ≤ C ^ N * (g y + N * K)` for all $`x, y \in s` at distance at most $`N t`. -/
 theorem le_pow_mul_add_mul_of_dist_le_mul (hs : Convex ℝ s) {g : E → ℝ} {C K t : ℝ}
     (hC : 1 ≤ C) (hK : 0 ≤ K) (h : ∀ x ∈ s, ∀ y ∈ s, dist x y ≤ t → g x ≤ C * (g y + K))
     (N : ℕ) {x y : E} (hx : x ∈ s) (hy : y ∈ s) (hxy : dist x y ≤ N * t) :

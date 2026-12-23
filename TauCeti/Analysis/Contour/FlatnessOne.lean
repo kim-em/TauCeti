@@ -8,31 +8,39 @@ module
 public import TauCeti.Analysis.Contour.PwC1ImmersionOn
 public import TauCeti.Analysis.Contour.RegularityConditions
 import TauCeti.Analysis.Contour.Chord.TangentBound
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Immersions are flat of order one
 
-A piecewise-`C¹` immersion is `FlatOfOrder γ t₀ 1` at every interior parameter, and
-`FlatOfOrderBasepoint γ a b 1` across the join: the curve leaves each point first-order tangent
-to its non-zero one-sided tangent, so the perpendicular deviation from the tangent line is
-`o(‖γ t - γ t₀‖)`. This discharges the flatness clauses of `Contour.ConditionAprime` at simple
-poles for immersed cycles — together with `IsPwC1ImmersionOn.finite_crossings` it makes (A′) at
-simple poles a theorem about immersions rather than a hypothesis.
+A piecewise-$`C^1` immersion is
+{forward_lean (ns := TauCeti.Contour.IsPwC1ImmersionOn)}`FlatOfOrder γ t₀ 1` at every interior
+parameter, and
+{forward_lean (ns := TauCeti.Contour.IsPwC1ImmersionOn)}`FlatOfOrderBasepoint γ a b 1` across the
+join: the curve leaves each point first-order tangent to its non-zero one-sided tangent, so the
+perpendicular deviation from the tangent line is $`o(\|\gamma t - \gamma t_0\|)`. This discharges
+the flatness clauses of {name (full := TauCeti.Contour.ConditionAprime)}`Contour.ConditionAprime` at
+simple poles for immersed cycles — together with
+{name (scope := "TauCeti.Analysis.Contour.Crossing.Finiteness")}`TauCeti.Contour.IsPwC1ImmersionOn.finite_crossings`
+it makes (A′) at simple poles a theorem about immersions rather than a hypothesis.
 
 ## Main results
 
-* `Contour.IsPwC1ImmersionOn.flatOfOrder_one` — an immersion is flat of order `1` at every
-  interior parameter.
-* `Contour.IsPwC1ImmersionOn.flatOfOrderBasepoint_one` — an immersion is flat of order `1`
-  across the basepoint join.
+* {forward (full := TauCeti.Contour.IsPwC1ImmersionOn.flatOfOrder_one)}`Contour.IsPwC1ImmersionOn.flatOfOrder_one`
+  — an immersion is flat of order $`1` at every interior parameter.
+* {forward (full := TauCeti.Contour.IsPwC1ImmersionOn.flatOfOrderBasepoint_one)}`Contour.IsPwC1ImmersionOn.flatOfOrderBasepoint_one`
+  — an immersion is flat of order $`1` across the basepoint join.
 
 ## Provenance
 
-Migrated from `isFlatOfOrder_one` of `FlatnessConditions.lean` in the AINTLIB `LeanModularForms`
-development, restated for the raw curve on `[[a, b]]`: the one-sided derivatives recovered there
-from tendsto limits are here the within-piece derivatives of `IsPwC1ImmersionOn` at the piece
-endpoints. See N. Hungerbühler, M. Wasem, *Non-integer valued winding numbers and a generalized
-Residue Theorem*, arXiv:1808.00997, §3 (condition (A′) at simple poles).
+Migrated from the source's first-order flatness lemma of the source file FlatnessConditions.lean in
+the AINTLIB LeanModularForms development, restated for the raw curve on $`[[a, b]]`: the one-sided
+derivatives recovered there from tendsto limits are here the within-piece derivatives of
+{forward_lean (ns := TauCeti.Contour.IsPwC1ImmersionOn)}`IsPwC1ImmersionOn` at the piece endpoints.
+See N. Hungerbühler, M. Wasem, *Non-integer valued winding numbers and a generalized Residue
+Theorem*, arXiv:1808.00997, §3 (condition (A′) at simple poles).
 -/
 
 public section
@@ -45,9 +53,10 @@ open Asymptotics Filter Set Topology
 
 variable {γ : ℝ → ℂ} {a b : ℝ}
 
-/-- The one-sided first-order tangency computation: if `γ` has one-sided derivative `L ≠ 0` at
-`t₀` within a set `s`, then along any filter `l ≤ 𝓝[s] t₀`, the perpendicular
-deviation of `γ t` from the tangent line through `γ t₀` in direction `L` is `o(‖γ t - γ t₀‖)`. -/
+/-- The one-sided first-order tangency computation: if {lean}`γ` has one-sided derivative $`L \ne 0`
+at {lean}`t₀` within a set {lean}`s`, then along any filter $`l \le \mathcal{N}[s] t_0`, the
+perpendicular deviation of $`\gamma t` from the tangent line through {lean}`γ t₀` in direction
+{lean}`L` is $`o(\|\gamma t - \gamma t_0\|)`. -/
 private theorem perp_isLittleO_of_hasDerivWithinAt {s : Set ℝ} {t₀ : ℝ} {L : ℂ} (hL : L ≠ 0)
     (hd : HasDerivWithinAt γ L s t₀) {l : Filter ℝ} (hl : l ≤ 𝓝[s] t₀) :
     (fun t => |((γ t - γ t₀) * star L).im| / ‖L‖) =o[l] (fun t => ‖γ t - γ t₀‖ ^ 1) := by
@@ -81,9 +90,9 @@ private theorem perp_isLittleO_of_hasDerivWithinAt {s : Set ℝ} {t₀ : ℝ} {L
     nlinarith [hnorm, hb, abs_nonneg (t - t₀)]
   simpa [pow_one] using h1.trans_isBigO h2
 
-/-- The right-piece flatness clause: on a `C¹` piece `[t₀, d]` with non-vanishing within-piece
-derivative, the perpendicular deviation from the right tangent at `t₀` is `o(‖γ t - γ t₀‖)` from
-the right. -/
+/-- The right-piece flatness clause: on a $`C^1` piece $`[t_0, d]` with non-vanishing within-piece
+derivative, the perpendicular deviation from the right tangent at {lean}`t₀` is
+$`o(\|\gamma t - \gamma t_0\|)` from the right. -/
 private theorem perp_isLittleO_right {t₀ d : ℝ} (hd : t₀ < d)
     (hC1 : ContDiffOn ℝ 1 γ (Icc t₀ d)) (hne : derivWithin γ (Icc t₀ d) t₀ ≠ 0) :
     (fun t => |((γ t - γ t₀) * star (derivWithin γ (Icc t₀ d) t₀)).im| /
@@ -93,9 +102,9 @@ private theorem perp_isLittleO_right {t₀ d : ℝ} (hd : t₀ < d)
   rw [← nhdsWithin_Ioo_eq_nhdsGT hd]
   exact nhdsWithin_mono t₀ Ioo_subset_Icc_self
 
-/-- The left-piece flatness clause: on a `C¹` piece `[c, t₀]` with non-vanishing within-piece
-derivative, the perpendicular deviation from the left tangent at `t₀` is `o(‖γ t - γ t₀‖)` from
-the left. -/
+/-- The left-piece flatness clause: on a $`C^1` piece $`[c, t_0]` with non-vanishing within-piece
+derivative, the perpendicular deviation from the left tangent at {lean}`t₀` is
+$`o(\|\gamma t - \gamma t_0\|)` from the left. -/
 private theorem perp_isLittleO_left {c t₀ : ℝ} (hc : c < t₀)
     (hC1 : ContDiffOn ℝ 1 γ (Icc c t₀)) (hne : derivWithin γ (Icc c t₀) t₀ ≠ 0) :
     (fun t => |((γ t - γ t₀) * star (derivWithin γ (Icc c t₀) t₀)).im| /
@@ -105,9 +114,9 @@ private theorem perp_isLittleO_left {c t₀ : ℝ} (hc : c < t₀)
   rw [← nhdsWithin_Ioo_eq_nhdsLT hc]
   exact nhdsWithin_mono t₀ Ioo_subset_Icc_self
 
-/-- **An immersion is flat of order one at every interior parameter** (HW condition (A′) at a
+/-- *An immersion is flat of order one at every interior parameter* (HW condition (A′) at a
 simple pole): the curve is first-order tangent to its non-zero one-sided tangents, so the
-perpendicular deviation from each tangent line is `o(‖γ t - γ t₀‖)`. -/
+perpendicular deviation from each tangent line is $`o(\|\gamma t - \gamma t_0\|)`. -/
 theorem IsPwC1ImmersionOn.flatOfOrder_one (h : IsPwC1ImmersionOn γ a b) {t₀ : ℝ}
     (ht₀ : t₀ ∈ Ioo (min a b) (max a b)) : FlatOfOrder γ t₀ 1 := by
   obtain ⟨d, hd, -, hC1d, hned⟩ := h.exists_Icc_piece_right ⟨ht₀.1.le, ht₀.2⟩
@@ -117,8 +126,8 @@ theorem IsPwC1ImmersionOn.flatOfOrder_one (h : IsPwC1ImmersionOn γ a b) {t₀ :
     perp_isLittleO_right hd hC1d (hned t₀ (left_mem_Icc.mpr hd.le)),
     perp_isLittleO_left hc hC1c (hnec t₀ (right_mem_Icc.mpr hc.le))⟩
 
-/-- **An immersion is flat of order one across the basepoint join** (`a < b`): the outgoing
-branch at `a` and the incoming branch at `b` are each first-order tangent to their non-zero
+/-- *An immersion is flat of order one across the basepoint join* ($`a < b`): the outgoing branch at
+{lean}`a` and the incoming branch at {lean}`b` are each first-order tangent to their non-zero
 one-sided tangents. -/
 theorem IsPwC1ImmersionOn.flatOfOrderBasepoint_one (h : IsPwC1ImmersionOn γ a b)
     (hab : a < b) : FlatOfOrderBasepoint γ a b 1 := by

@@ -8,12 +8,14 @@ module
 public import TauCeti.Analysis.Contour.Curve.Rectangle
 import Mathlib.Analysis.Complex.Basic
 
+set_option doc.verso true
+
 /-!
 # Integrating along the boundary of a symmetric rectangle
 
 An integrand real on the bottom edge and odd under conjugate reflection across the
 vertical midline has boundary integral equal to twice the imaginary part of its upper-right
-path integral, multiplied by `I`. The sides may degenerate or be oriented in either direction.
+path integral, multiplied by $`I`. The sides may degenerate or be oriented in either direction.
 
 The proof adapts the edge reflection in [Axiom Math's contour fold][fold] from the completed
 zeta function to arbitrary integrands on native rectangular contours.
@@ -65,8 +67,8 @@ private theorem reflect_ofReal_add_mul_I (m x t : ℝ) :
   simp only [map_add, map_mul, conj_ofReal, conj_I]
   ring
 
-/-- Fold the contour integral of a conjugate-odd integrand onto the two edges from `b` up to
-`b + Ti` and then across to the vertical midline, when the bottom integral is real. Only
+/-- Fold the contour integral of a conjugate-odd integrand onto the two edges from {lean}`b` up to
+$`b + Ti` and then across to the vertical midline, when the bottom integral is real. Only
 identities on the contour are needed. -/
 theorem integral_rectBoundary_eq_two_mul_I_im_of_reflect {f : ℂ → ℂ} {a b T : ℝ}
     (hf : ContinuousOn f (frontier (Rectangle (a : ℂ) (b + T * I))))

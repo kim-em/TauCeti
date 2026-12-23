@@ -6,15 +6,18 @@ Authors: Chris Birkbeck
 module
 
 public import TauCeti.Analysis.Contour.NullHomologous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scaling invariance for contour winding numbers
 
-This file records the basic nonzero-scaling API for the generalized winding number. Multiplying
-both the curve and the distinguished point by the same nonzero complex number leaves the index
-principal value unchanged, so the winding number and null-homology are invariant. Scaling only
-reindexes the excision radius by the order-isomorphism `ε ↦ ε / ‖c‖`, so no principal-value
-existence hypothesis is needed.
+This file records the basic nonzero-scaling API for the generalized winding number. Multiplying both
+the curve and the distinguished point by the same nonzero complex number leaves the index principal
+value unchanged, so the winding number and null-homology are invariant. Scaling only reindexes the
+excision radius by the order-isomorphism $`\varepsilon \mapsto \varepsilon / \|c\|`, so no
+principal-value existence hypothesis is needed.
 
 These lemmas are bookkeeping for curves and cycles. The geometry of the generalized winding number
 is local at a crossing or sector; after translating the crossing point to the origin,
@@ -22,15 +25,19 @@ finite-decomposition arguments also rescale the local model before applying the 
 
 ## Main results
 
-* `Contour.hasCauchyPVAt_inv_sub_const_mul` /
-  `Contour.cauchyPVExistsAt_inv_sub_const_mul` — the index principal value transports under
-  nonzero scaling of the curve and base point; these are exposed so downstream normalization steps
-  can obtain the scaled `HasCauchyPVAt` / `CauchyPVExistsAt` fact and chain further
+* {forward (full := TauCeti.Contour.hasCauchyPVAt_inv_sub_const_mul)}`Contour.hasCauchyPVAt_inv_sub_const_mul`
+  /
+  {forward (full := TauCeti.Contour.cauchyPVExistsAt_inv_sub_const_mul)}`Contour.cauchyPVExistsAt_inv_sub_const_mul`
+  — the index principal value transports under nonzero scaling of the curve and base point; these
+  are exposed so downstream normalization steps can obtain the scaled
+  {forward_lean (ns := TauCeti.Contour.IsNullHomologous)}`HasCauchyPVAt` /
+  {forward_lean (ns := TauCeti.Contour.IsNullHomologous)}`CauchyPVExistsAt` fact and chain further
   principal-value APIs.
-* `Contour.windingNumber_const_mul` — multiplying the curve and base point by the same nonzero
-  complex number preserves the generalized winding number.
-* `Contour.IsNullHomologous.const_mul` — null-homology is preserved by nonzero complex scaling of
-  both the curve and the ambient set.
+* {forward (full := TauCeti.Contour.windingNumber_const_mul)}`Contour.windingNumber_const_mul` —
+  multiplying the curve and base point by the same nonzero complex number preserves the generalized
+  winding number.
+* {forward (full := TauCeti.Contour.IsNullHomologous.const_mul)}`Contour.IsNullHomologous.const_mul`
+  — null-homology is preserved by nonzero complex scaling of both the curve and the ambient set.
 
 ## Provenance
 
@@ -55,18 +62,19 @@ private lemma inv_sub_const_mul_eq (hc : c ≠ 0) (w : ℂ) :
   simp only [inv_mul_cancel_left₀ hc]
   rw [← mul_sub, mul_inv]
 
-/-- **Index principal value under nonzero scaling.** Multiplying the curve and the base point by a
-nonzero complex number `c` transports the single-point Cauchy principal value of the winding kernel
-`κ[z₀]` about `z₀` to that of `κ[c * z₀]` about `c * z₀`, with the same value. This specializes the
-general `HasCauchyPVAt.const_mul_curve` to the winding kernel, where the rescaled integrand
-`z ↦ c⁻¹ * κ[z₀] (c⁻¹ * z)` agrees with `κ[c * z₀]` along the scaled curve. Exposed so downstream
-normalization steps can chain further principal-value APIs from the scaled fact. -/
+/-- *Index principal value under nonzero scaling.* Multiplying the curve and the base point by a
+nonzero complex number {lean}`c` transports the single-point Cauchy principal value of the winding
+kernel $`\kappa[z_0]` about {lean}`z₀` to that of $`\kappa[c \cdot z_0]` about $`c \cdot z_0`, with
+the same value. This specializes the general {name}`HasCauchyPVAt.const_mul_curve` to the winding
+kernel, where the rescaled integrand {lean}`fun z ↦ c⁻¹ * κ[z₀] (c⁻¹ * z)` agrees with
+$`\kappa[c \cdot z_0]` along the scaled curve. Exposed so downstream normalization steps can chain
+further principal-value APIs from the scaled fact. -/
 theorem hasCauchyPVAt_inv_sub_const_mul (h : HasCauchyPVAt γ a b κ[z₀] z₀ L) (hc : c ≠ 0) :
     HasCauchyPVAt (fun t => c * γ t) a b κ[c * z₀] (c * z₀) L := by
   refine (h.const_mul_curve hc).congr_along_curve fun t _ => ?_
   exact inv_sub_const_mul_eq (z₀ := z₀) hc (γ t)
 
-/-- Existence form of `hasCauchyPVAt_inv_sub_const_mul`: nonzero scaling of the curve and base
+/-- Existence form of {name}`hasCauchyPVAt_inv_sub_const_mul`: nonzero scaling of the curve and base
 point preserves existence of the index principal value, exposed for the same downstream chaining. -/
 theorem cauchyPVExistsAt_inv_sub_const_mul (h : CauchyPVExistsAt γ a b κ[z₀] z₀) (hc : c ≠ 0) :
     CauchyPVExistsAt (fun t => c * γ t) a b κ[c * z₀] (c * z₀) :=

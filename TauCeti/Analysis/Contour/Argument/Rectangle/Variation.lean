@@ -10,32 +10,38 @@ import Mathlib.Analysis.Meromorphic.NormalForm
 import TauCeti.Analysis.Contour.Argument.Lift
 import TauCeti.Analysis.Contour.Argument.Variation
 import TauCeti.Analysis.Calculus.ContDiff.PiecewiseC1On.AbsolutelyContinuous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The argument principle on a rectangle as a variation of the argument
 
-A function `f` continuous and nowhere zero on the frontier of the rectangle `Rectangle z w` has a
-continuous argument `θ` on `[0, 4]` along the boundary curve `Complex.rectBoundary z w`
-(`TauCeti.Contour.exists_continuousOn_eq_norm_mul_exp_rectBoundary`); this needs no ordering of
-the corners `z` and `w`.
+A function $`f` continuous and nowhere zero on the frontier of the rectangle
+{forward_lean (ns := Complex)}`Rectangle z w` has a continuous argument $`\theta` on $`[0, 4]` along
+the boundary curve {forward_lean}`Complex.rectBoundary z w`
+({forward}`TauCeti.Contour.exists_continuousOn_eq_norm_mul_exp_rectBoundary`); this needs no
+ordering of the corners $`z` and $`w`.
 
-Now let `z` be the lower-left corner (`z.re ≤ w.re` and `z.im ≤ w.im`), so that
-`rectBoundary z w` runs counterclockwise, and let `f` be meromorphic on a set containing the
-closed rectangle, with its chosen representative analytic and nonzero at every point of the
-frontier. Then for every such continuous argument `θ`, its total change around the boundary is
-`2π` times the signed divisor count of `f` in the rectangle
-(`TauCeti.Contour.sub_eq_two_pi_mul_divisorCount_of_rectBoundary`), and `2π` times the zero
-count when `f` has no poles there (`TauCeti.Contour.sub_eq_two_pi_mul_zeroCount_of_rectBoundary`).
+Now let $`z` be the lower-left corner ({forward_lean}`(z : ℂ).re ≤ (w : ℂ).re` and
+{forward_lean}`(z : ℂ).im ≤ (w : ℂ).im`), so that $`\operatorname{rectBoundary}(z, w)` runs
+counterclockwise, and let $`f` be meromorphic on a set containing the closed rectangle, with its
+chosen representative analytic and nonzero at every point of the frontier. Then for every such
+continuous argument $`\theta`, its total change around the boundary is $`2\pi` times the signed
+divisor count of $`f` in the rectangle
+({forward}`TauCeti.Contour.sub_eq_two_pi_mul_divisorCount_of_rectBoundary`), and $`2\pi` times the
+zero count when $`f` has no poles there
+({forward}`TauCeti.Contour.sub_eq_two_pi_mul_zeroCount_of_rectBoundary`).
 
 This is the form of the argument principle used to count the zeros of the Riemann zeta function
-and of other `L`-functions up to a given height: the count is read off from the change of the
+and of other $`L`-functions up to a given height: the count is read off from the change of the
 argument of the function along the boundary of a rectangle, and that change is then estimated
 edge by edge.
 
 ## References
 
-* E. C. Titchmarsh, *The Theory of the Riemann Zeta-Function*, §9.3.
-* H. Davenport, *Multiplicative Number Theory*, Chapter 15.
+* E. C. Titchmarsh, _The Theory of the Riemann Zeta-Function_, §9.3.
+* H. Davenport, _Multiplicative Number Theory_, Chapter 15.
 -/
 
 public section
@@ -48,7 +54,7 @@ namespace TauCeti.Contour
 variable {f : ℂ → ℂ} {U : Set ℂ} {z w : ℂ} {θ : ℝ → ℝ}
 
 /-- A function continuous and nowhere zero on the frontier of a rectangle has a continuous
-argument along the boundary curve on `[0, 4]`. -/
+argument along the boundary curve on $`[0, 4]`. -/
 theorem exists_continuousOn_eq_norm_mul_exp_rectBoundary
     (hf : ContinuousOn f (frontier (Rectangle z w)))
     (hne : ∀ x ∈ frontier (Rectangle z w), f x ≠ 0) :
@@ -59,12 +65,12 @@ theorem exists_continuousOn_eq_norm_mul_exp_rectBoundary
   exact exists_continuousOn_eq_norm_mul_exp
     (hf.comp hc fun t _ ↦ rectBoundary_mem_frontier t) fun t _ ↦ hne _ (rectBoundary_mem_frontier t)
 
-/-- **The argument principle on a rectangle, as a variation of the argument.** Let `z` be the
-lower-left corner of the rectangle `Rectangle z w` (`z.re ≤ w.re`, `z.im ≤ w.im`), so that the
-boundary curve `rectBoundary z w` runs counterclockwise. For `f` meromorphic on a set `U`
-containing the closed rectangle, analytic and nonzero on its frontier, any
-continuous argument `θ` of `f` along the boundary curve on `[0, 4]` changes by `2π` times the signed
-divisor count of `f` in the rectangle. -/
+/-- *The argument principle on a rectangle, as a variation of the argument.* Let {lean}`z` be the
+lower-left corner of the rectangle {lean}`Rectangle z w` ({lean}`z.re ≤ w.re`, {lean}`z.im ≤ w.im`),
+so that the boundary curve {lean}`rectBoundary z w` runs counterclockwise. For {lean}`f` meromorphic
+on a set {lean}`U` containing the closed rectangle, analytic and nonzero on its frontier, any
+continuous argument {lean}`θ` of {lean}`f` along the boundary curve on $`[0, 4]` changes by $`2\pi`
+times the signed divisor count of {lean}`f` in the rectangle. -/
 theorem sub_eq_two_pi_mul_divisorCount_of_rectBoundary (hre : z.re ≤ w.re) (him : z.im ≤ w.im)
     (hRU : Rectangle z w ⊆ U) (hf : MeromorphicOn f U)
     (hreg : ∀ x ∈ frontier (Rectangle z w), AnalyticAt ℂ f x)
@@ -89,13 +95,13 @@ theorem sub_eq_two_pi_mul_divisorCount_of_rectBoundary (hre : z.re ≤ w.re) (hi
     ring
   exact_mod_cast mul_left_cancel₀ I_ne_zero h
 
-/-- **The argument principle on a rectangle without poles, as a variation of the argument.** Let `z`
-be the lower-left corner of the rectangle `Rectangle z w` (`z.re ≤ w.re`, `z.im ≤ w.im`), so that
-the boundary curve `rectBoundary z w` runs counterclockwise. For `f` meromorphic on a set `U`
-containing the closed rectangle, without poles in the rectangle, and analytic and
-nonzero on its frontier, any continuous argument `θ` of `f` along the boundary curve on
-`[0, 4]` changes by `2π` times the number of zeros of `f` in the rectangle, counted with
-multiplicity. -/
+/-- *The argument principle on a rectangle without poles, as a variation of the argument.* Let
+{lean}`z` be the lower-left corner of the rectangle {lean}`Rectangle z w` ({lean}`z.re ≤ w.re`,
+{lean}`z.im ≤ w.im`), so that the boundary curve {lean}`rectBoundary z w` runs counterclockwise. For
+{lean}`f` meromorphic on a set {lean}`U` containing the closed rectangle, without poles in the
+rectangle, and analytic and nonzero on its frontier, any continuous argument {lean}`θ` of {lean}`f`
+along the boundary curve on $`[0, 4]` changes by $`2\pi` times the number of zeros of {lean}`f` in
+the rectangle, counted with multiplicity. -/
 theorem sub_eq_two_pi_mul_zeroCount_of_rectBoundary (hre : z.re ≤ w.re) (him : z.im ≤ w.im)
     (hRU : Rectangle z w ⊆ U) (hf : MeromorphicOn f U)
     (hreg : ∀ x ∈ frontier (Rectangle z w), AnalyticAt ℂ f x)

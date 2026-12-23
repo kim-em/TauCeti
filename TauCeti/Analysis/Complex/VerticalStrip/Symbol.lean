@@ -17,53 +17,59 @@ import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import TauCeti.LinearAlgebra.Matrix.OfReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moderate and rapid spectral symbols on vertical strips
 
-An entire function `μ` on `ℂⁿ = ι → ℂ` is a *moderate symbol* if on each vertical strip
-`‖Re z‖ ≤ M` it grows at most polynomially: some vertical strip seminorm
-`p_{M,r}(μ) = sup_{‖Re z‖ ≤ M} ‖μ z‖ (1 + ‖z‖) ^ r` (`TauCeti.eVerticalStripSeminorm`) is finite,
-where the exponent `r` may depend on `M`. It is a *rapid symbol* if every `p_{M,r}(μ)` is finite.
-On the complexified Cartan dual of a real reductive group, with respect to a basis of the real
-Cartan dual, these are the symbol spaces `M` and `N` of Beuzart-Plessis, Liu, Zhang and Zhu for the
-trivial real-form involution, from whose Weyl-invariant elements Schwartz multipliers on real
-reductive groups are built.
+An entire function $`\mu` on $`\mathbb{C}^n = \iota \to \mathbb{C}` is a _moderate symbol_ if on
+each vertical strip $`\|\operatorname{Re} z\| \le M` it grows at most polynomially: some vertical
+strip seminorm $`p_{M,r}(\mu) = \sup_{\|\operatorname{Re} z\| \le M} \|\mu z\| (1 + \|z\|)^r`
+({name}`TauCeti.eVerticalStripSeminorm`) is finite, where the exponent $`r` may depend on $`M`. It
+is a _rapid symbol_ if every $`p_{M,r}(\mu)` is finite. On the complexified Cartan dual of a real
+reductive group, with respect to a basis of the real Cartan dual, these are the symbol spaces $`M`
+and $`N` of Beuzart-Plessis, Liu, Zhang and Zhu for the trivial real-form involution, from whose
+Weyl-invariant elements Schwartz multipliers on real reductive groups are built.
 
-The moderate symbols form a unital subalgebra `TauCeti.moderateSymbols ι` of the functions on
-`ι → ℂ`, containing every polynomial with the exponent `-deg` on every strip. The rapid symbols
-form a subspace `TauCeti.rapidSymbols ι` of it, and the product of a moderate and a rapid symbol
-is rapid, so the rapid symbols are an ideal of the moderate ones. A rapid symbol is the same as an
-entire function decaying rapidly on vertical strips in the sense of
-`TauCeti.HasRapidVerticalDecay`, so the interpolants of
-`TauCeti.Analysis.Complex.VerticalStrip.RapidDecay.Interpolation` are rapid symbols. Both spaces
-are stable under translation. Moderate symbols pull back along the complexification of a
-real-linear map, given by a real matrix, and rapid symbols along that of an injective one.
+The moderate symbols form a unital subalgebra {forward}`TauCeti.moderateSymbols` ι of the functions
+on $`\iota \to \mathbb{C}`, containing every polynomial with the exponent $`-\deg` on every strip.
+The rapid symbols form a subspace {forward}`TauCeti.rapidSymbols` ι of it, and the product of a
+moderate and a rapid symbol is rapid, so the rapid symbols are an ideal of the moderate ones. A
+rapid symbol is the same as an entire function decaying rapidly on vertical strips in the sense of
+{name}`TauCeti.HasRapidVerticalDecay`, so the interpolants of
+{module -checked}`TauCeti.Analysis.Complex.VerticalStrip.RapidDecay.Interpolation` are rapid
+symbols. Both spaces are stable under translation. Moderate symbols pull back along the
+complexification of a real-linear map, given by a real matrix, and rapid symbols along that of an
+injective one.
 
 ## Main definitions
 
-* `TauCeti.moderateSymbols ι`: the subalgebra of moderate symbols.
-* `TauCeti.rapidSymbols ι`: the subspace of rapid symbols.
+* {forward}`TauCeti.moderateSymbols` ι: the subalgebra of moderate symbols.
+* {forward}`TauCeti.rapidSymbols` ι: the subspace of rapid symbols.
 
 ## Main results
 
-* `TauCeti.mem_moderateSymbols_iff_exists_norm_le`: a moderate symbol is an entire function
-  bounded on each vertical strip by a multiple of `(1 + ‖z‖) ^ k`, for some `k : ℕ`.
-* `MvPolynomial.eVerticalStripSeminorm_eval_le`, `MvPolynomial.eval_mem_moderateSymbols`:
-  polynomials are moderate symbols.
-* `TauCeti.comp_mulVec_mem_moderateSymbols`, `TauCeti.comp_mulVec_mem_rapidSymbols`: moderate
-  symbols pull back along real matrices, and rapid symbols along injective ones.
-* `TauCeti.mem_rapidSymbols_iff_hasRapidVerticalDecay`: rapid symbols are the entire functions
-  decaying rapidly on vertical strips.
-* `TauCeti.rapidSymbols_le_moderateSymbols`, `TauCeti.mul_mem_rapidSymbols`: rapid symbols are
-  moderate, and form an ideal among them.
-* `TauCeti.cexp_sum_sq_mem_rapidSymbols`, `TauCeti.one_notMem_rapidSymbols`: the Gaussian
-  `exp (∑ i, z i ^ 2)` is a rapid symbol, while the constant `1` is not in positive dimension.
+* {forward}`TauCeti.mem_moderateSymbols_iff_exists_norm_le`: a moderate symbol is an entire function
+  bounded on each vertical strip by a multiple of $`(1 + \|z\|)^k`, for some $`k : \mathbb{N}`.
+* {forward}`MvPolynomial.eVerticalStripSeminorm_eval_le`,
+  {forward}`MvPolynomial.eval_mem_moderateSymbols`: polynomials are moderate symbols.
+* {forward}`TauCeti.comp_mulVec_mem_moderateSymbols`,
+  {forward}`TauCeti.comp_mulVec_mem_rapidSymbols`: moderate symbols pull back along real matrices,
+  and rapid symbols along injective ones.
+* {forward}`TauCeti.mem_rapidSymbols_iff_hasRapidVerticalDecay`: rapid symbols are the entire
+  functions decaying rapidly on vertical strips.
+* {forward}`TauCeti.rapidSymbols_le_moderateSymbols`, {forward}`TauCeti.mul_mem_rapidSymbols`: rapid
+  symbols are moderate, and form an ideal among them.
+* {forward}`TauCeti.cexp_sum_sq_mem_rapidSymbols`, {forward}`TauCeti.one_notMem_rapidSymbols`: the
+  Gaussian $`\exp\left(\sum_i z_i^2\right)` is a rapid symbol, while the constant $`1` is not in
+  positive dimension.
 
 ## References
 
 * R. Beuzart-Plessis, Y. Liu, W. Zhang, X. Zhu, *Isolation of cuspidal spectrum, with application
-  to the Gan–Gross–Prasad conjecture*, Ann. of Math. (2) **194** (2021), §2.1, Definition 2.3,
+  to the Gan–Gross–Prasad conjecture*, Ann. of Math. (2) *194* (2021), §2.1, Definition 2.3,
   and §2.2, Definition 2.8 and Remark 2.9.
 -/
 
@@ -79,9 +85,10 @@ variable {ι : Type*} [Fintype ι] {μ ν : (ι → ℂ) → ℂ}
 
 /-! ### Moderate symbols -/
 
-/-- The **moderate symbols** on `ι → ℂ`: the entire functions `μ` such that for every width `M`
-some vertical strip seminorm `p_{M,r}(μ)` is finite, that is, `μ` grows at most polynomially on
-each vertical strip `‖Re z‖ ≤ M`. They form a unital subalgebra of the functions on `ι → ℂ`. -/
+/-- The *moderate symbols* on $`\iota \to \mathbb{C}`: the entire functions $`\mu` such that for
+every width $`M` some vertical strip seminorm $`p_{M,r}(\mu)` is finite, that is, $`\mu` grows at
+most polynomially on each vertical strip $`\|\operatorname{Re} z\| \le M`. They form a unital
+subalgebra of the functions on $`\iota \to \mathbb{C}`. -/
 def moderateSymbols (ι : Type*) [Fintype ι] : Subalgebra ℂ ((ι → ℂ) → ℂ) where
   carrier := {μ | Differentiable ℂ μ ∧ ∀ M : ℝ, ∃ r : ℝ, eVerticalStripSeminorm M r μ ≠ ∞}
   mul_mem' {μ ν} hμ hν := by
@@ -113,7 +120,7 @@ theorem differentiable_of_mem_moderateSymbols (hμ : μ ∈ moderateSymbols ι) 
   hμ.1
 
 /-- A moderate symbol is an entire function bounded on each vertical strip by a multiple of
-`(1 + ‖z‖) ^ k`, for some natural number `k` depending on the strip. -/
+$`(1 + \|z\|)^k`, for some natural number $`k` depending on the strip. -/
 theorem mem_moderateSymbols_iff_exists_norm_le :
     μ ∈ moderateSymbols ι ↔ Differentiable ℂ μ ∧ ∀ M : ℝ, ∃ C : ℝ, ∃ k : ℕ, ∀ z : ι → ℂ,
       ‖fun i ↦ (z i).re‖ ≤ M → ‖μ z‖ ≤ C * (1 + ‖z‖) ^ k := by
@@ -135,7 +142,7 @@ theorem exists_norm_le_of_mem_moderateSymbols (hμ : μ ∈ moderateSymbols ι) 
   exact ⟨max C 0, le_max_right C 0, k, fun z hz ↦
     (hC z hz).trans (by gcongr; exact le_max_left C 0)⟩
 
-/-- **Translation.** Translating a moderate symbol gives a moderate symbol. -/
+/-- *Translation.* Translating a moderate symbol gives a moderate symbol. -/
 theorem comp_add_mem_moderateSymbols (hμ : μ ∈ moderateSymbols ι) (a : ι → ℂ) :
     (fun z ↦ μ (z + a)) ∈ moderateSymbols ι := by
   refine ⟨hμ.1.comp (differentiable_id.add_const a), fun M ↦ ?_⟩
@@ -143,10 +150,11 @@ theorem comp_add_mem_moderateSymbols (hμ : μ ∈ moderateSymbols ι) (a : ι �
   exact ⟨r, ne_top_of_le_ne_top (ENNReal.mul_ne_top ENNReal.ofReal_ne_top hr)
     (eVerticalStripSeminorm_comp_add_le M r μ a)⟩
 
-/-- **Pullback along a real-linear map.** Let `A` be a real matrix, viewed as a linear map
-`(ι → ℝ) → (κ → ℝ)`. If `μ` is a moderate symbol on `κ → ℂ`, then `μ` composed with the
-complexification `z ↦ A *ᵥ z` of that map is a moderate symbol on `ι → ℂ`: it sends the strip of
-width `M` into the strip of width `‖A‖ M`. -/
+/-- *Pullback along a real-linear map.* Let {lean}`A` be a real matrix, viewed as a linear map
+$`(\iota \to \mathbb{R}) \to (\kappa \to \mathbb{R})`. If {lean}`μ` is a moderate symbol on
+$`\kappa \to \mathbb{C}`, then {lean}`μ` composed with the complexification {lean}`fun z ↦ A *ᵥ z`
+of that map is a moderate symbol on $`\iota \to \mathbb{C}`: it sends the strip of width $`M` into
+the strip of width $`\|A\| M`. -/
 theorem comp_mulVec_mem_moderateSymbols {κ : Type*} [Fintype κ] {μ : (κ → ℂ) → ℂ}
     (hμ : μ ∈ moderateSymbols κ) (A : Matrix κ ι ℝ) :
     (fun z ↦ μ (A.map (↑) *ᵥ z)) ∈ moderateSymbols ι := by
@@ -171,8 +179,8 @@ open TauCeti
 
 variable {ι : Type*} [Fintype ι]
 
-/-- A polynomial `p` has vertical strip seminorm at most `‖p‖₁` with the exponent `-deg p`, on
-every strip: `‖p z‖ ≤ ‖p‖₁ (1 + ‖z‖) ^ deg p` everywhere. -/
+/-- A polynomial {lean}`p` has vertical strip seminorm at most $`\|p\|_1` with the exponent
+$`-\deg p`, on every strip: $`\|p(z)\| \le \|p\|_1 (1 + \|z\|)^{\deg p}` everywhere. -/
 theorem eVerticalStripSeminorm_eval_le (p : MvPolynomial ι ℂ) (M : ℝ) :
     eVerticalStripSeminorm M (-p.totalDegree) (fun z ↦ eval z p) ≤ ENNReal.ofReal p.l1Norm :=
   (eVerticalStripSeminorm_neg_natCast_le_ofReal_iff p.l1Norm_nonneg).2 fun z _ ↦
@@ -192,10 +200,10 @@ variable {ι : Type*} [Fintype ι] {μ ν : (ι → ℂ) → ℂ}
 
 /-! ### Rapid symbols -/
 
-/-- The **rapid symbols** on `ι → ℂ`: the entire functions `μ` all of whose vertical strip
-seminorms `p_{M,r}(μ)` are finite, that is, `μ` decays faster than every power of `1 + ‖z‖` on
-each vertical strip `‖Re z‖ ≤ M`. They form a subspace of the moderate symbols, and an ideal among
-them (`TauCeti.mul_mem_rapidSymbols`). -/
+/-- The *rapid symbols* on $`\iota \to \mathbb{C}`: the entire functions $`\mu` all of whose
+vertical strip seminorms $`p_{M,r}(\mu)` are finite, that is, $`\mu` decays faster than every power
+of $`1 + \|z\|` on each vertical strip $`\|\operatorname{Re} z\| \le M`. They form a subspace of the
+moderate symbols, and an ideal among them ({forward}`TauCeti.mul_mem_rapidSymbols`). -/
 def rapidSymbols (ι : Type*) [Fintype ι] : Submodule ℂ ((ι → ℂ) → ℂ) where
   carrier := {μ | Differentiable ℂ μ ∧ ∀ M r : ℝ, eVerticalStripSeminorm M r μ ≠ ∞}
   add_mem' {μ ν} hμ hν := ⟨hμ.1.add hν.1, fun M r ↦ ne_top_of_le_ne_top
@@ -215,7 +223,7 @@ theorem differentiable_of_mem_rapidSymbols (hμ : μ ∈ rapidSymbols ι) : Diff
   hμ.1
 
 /-- Rapid symbols are exactly the entire functions decaying rapidly on vertical strips; in
-particular natural exponents `r` suffice in the definition. -/
+particular natural exponents $`r` suffice in the definition. -/
 theorem mem_rapidSymbols_iff_hasRapidVerticalDecay :
     μ ∈ rapidSymbols ι ↔ Differentiable ℂ μ ∧ HasRapidVerticalDecay μ := by
   rw [hasRapidVerticalDecay_def]
@@ -238,9 +246,9 @@ theorem rapidSymbols_le_moderateSymbols :
     rapidSymbols ι ≤ Subalgebra.toSubmodule (moderateSymbols ι) :=
   fun _ hμ ↦ ⟨hμ.1, fun M ↦ ⟨0, hμ.2 M 0⟩⟩
 
-/-- **Rapid symbols are an ideal of the moderate symbols.** The product of a moderate symbol and
-a rapid symbol is a rapid symbol: if `p_{M,s}(μ)` is finite, then
-`p_{M,r}(μ ν) ≤ p_{M,s}(μ) p_{M,r-s}(ν)`. -/
+/-- *Rapid symbols are an ideal of the moderate symbols.* The product of a moderate symbol and
+a rapid symbol is a rapid symbol: if $`p_{M,s}(\mu)` is finite, then
+$`p_{M,r}(\mu \nu) \le p_{M,s}(\mu) p_{M,r-s}(\nu)`. -/
 theorem mul_mem_rapidSymbols (hμ : μ ∈ moderateSymbols ι) (hν : ν ∈ rapidSymbols ι) :
     μ * ν ∈ rapidSymbols ι := by
   refine ⟨hμ.1.mul hν.1, fun M r ↦ ?_⟩
@@ -249,16 +257,17 @@ theorem mul_mem_rapidSymbols (hμ : μ ∈ moderateSymbols ι) (hν : ν ∈ rap
   rw [add_sub_cancel] at h
   exact ne_top_of_le_ne_top (ENNReal.mul_ne_top hs (hν.2 M (r - s))) h
 
-/-- **Translation.** Translating a rapid symbol gives a rapid symbol. -/
+/-- *Translation.* Translating a rapid symbol gives a rapid symbol. -/
 theorem comp_add_mem_rapidSymbols (hμ : μ ∈ rapidSymbols ι) (a : ι → ℂ) :
     (fun z ↦ μ (z + a)) ∈ rapidSymbols ι :=
   ⟨hμ.1.comp (differentiable_id.add_const a), fun M r ↦ ne_top_of_le_ne_top
     (ENNReal.mul_ne_top ENNReal.ofReal_ne_top (hμ.2 _ r))
     (eVerticalStripSeminorm_comp_add_le M r μ a)⟩
 
-/-- **Pullback along an injective real-linear map.** Let `A` be a real matrix whose linear map
-`(ι → ℝ) → (κ → ℝ)` is injective. If `μ` is a rapid symbol on `κ → ℂ`, then `μ` composed with the
-complexification `z ↦ A *ᵥ z` of that map is a rapid symbol on `ι → ℂ`. -/
+/-- *Pullback along an injective real-linear map.* Let {lean}`A` be a real matrix whose linear map
+$`(\iota \to \mathbb{R}) \to (\kappa \to \mathbb{R})` is injective. If {lean}`μ` is a rapid symbol
+on $`\kappa \to \mathbb{C}`, then {lean}`μ` composed with the complexification
+{lean}`fun z ↦ A *ᵥ z` of that map is a rapid symbol on $`\iota \to \mathbb{C}`. -/
 theorem comp_mulVec_mem_rapidSymbols {κ : Type*} [Fintype κ] {μ : (κ → ℂ) → ℂ}
     (hμ : μ ∈ rapidSymbols κ) {A : Matrix κ ι ℝ} (hA : Function.Injective A.mulVec) :
     (fun z ↦ μ (A.map (↑) *ᵥ z)) ∈ rapidSymbols ι := by
@@ -266,11 +275,11 @@ theorem comp_mulVec_mem_rapidSymbols {κ : Type*} [Fintype κ] {μ : (κ → ℂ
   refine ⟨hμ.1.comp ?_, hμ.2.comp_mulVec hA⟩
   exact (Matrix.mulVecLin (A.map ((↑) : ℝ → ℂ))).toContinuousLinearMap.differentiable
 
-/-- The Gaussian `exp (∑ i, z i ^ 2)` is a rapid symbol. -/
+/-- The Gaussian $`\exp\left(\sum_i z_i^2\right)` is a rapid symbol. -/
 theorem cexp_sum_sq_mem_rapidSymbols : (fun z : ι → ℂ ↦ cexp (∑ i, z i ^ 2)) ∈ rapidSymbols ι :=
   mem_rapidSymbols_iff_hasRapidVerticalDecay.2 ⟨by fun_prop, hasRapidVerticalDecay_cexp_sum_sq⟩
 
-/-- In positive dimension the constant `1`, a moderate symbol, is not a rapid symbol: along the
+/-- In positive dimension the constant $`1`, a moderate symbol, is not a rapid symbol: along the
 imaginary directions it does not decay. -/
 theorem one_notMem_rapidSymbols [Nonempty ι] : (1 : (ι → ℂ) → ℂ) ∉ rapidSymbols ι := by
   intro h

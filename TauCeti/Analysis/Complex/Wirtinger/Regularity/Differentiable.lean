@@ -8,46 +8,54 @@ module
 public import TauCeti.Analysis.Complex.Wirtinger.Regularity.Linear
 import Mathlib.Analysis.Complex.CauchyIntegral
 import TauCeti.Analysis.Green.Directional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Pointwise differentiable solutions of `\bar∂` equations
+# Pointwise differentiable solutions of $`\bar\partial` equations
 
-A map `u : ℂ → F` that is real differentiable at every point of an open set `Ω` has a pointwise
-conjugate Wirtinger derivative `\bar∂u`, but neither of its real partial derivatives need be
-locally integrable, so `u` need not be a Sobolev function. This file shows that local
-integrability of the single combination `\bar∂u` suffices for `u` to solve `\bar∂u = \bar∂u` in the
-sense of distributions (`TauCeti.hasWeakConjWirtingerDerivOn_of_differentiableAt`). For
-`\bar∂u = 0` this shows that a complex differentiable map is weakly holomorphic, with no
-continuity of its derivative assumed.
+A map $`u : \mathbb{C} \to F` that is real differentiable at every point of an open set $`\Omega`
+has a pointwise conjugate Wirtinger derivative $`\bar\partial u`, but neither of its real partial
+derivatives need be locally integrable, so $`u` need not be a Sobolev function. This file shows that
+local integrability of the single combination $`\bar\partial u` suffices for $`u` to solve
+$`\bar\partial u = \bar\partial u` in the sense of distributions
+({forward}`TauCeti.hasWeakConjWirtingerDerivOn_of_differentiableAt`). For $`\bar\partial u = 0` this
+shows that a complex differentiable map is weakly holomorphic, with no continuity of its derivative
+assumed.
 
 The proof is the rectangle form of the Cauchy–Green formula,
-`Complex.integral_boundary_rect_of_hasFDerivAt_real_off_countable`, whose only integrability
-hypothesis is on `i ∂ₓu - ∂ᵧu = 2 i \bar∂u`. Applied to a compactly supported map `w` on a square
-whose boundary misses the support, it gives `∫ \bar∂w = 0`
-(`TauCeti.integral_conjWirtingerDeriv_eq_zero_of_differentiable`). For a test function `φ` the
-product `w = φ u` is such a map, and `\bar∂(φ u) = (\bar∂φ) u + φ \bar∂u` is the weak equation.
+{name}`Complex.integral_boundary_rect_of_hasFDerivAt_real_off_countable`, whose only integrability
+hypothesis is on $`i \partial_x u - \partial_y u = 2 i \bar\partial u`. Applied to a compactly
+supported map $`w` on a square whose boundary misses the support, it gives
+$`\int \bar\partial w = 0`
+({forward}`TauCeti.integral_conjWirtingerDeriv_eq_zero_of_differentiable`). For a test function
+$`\varphi` the product $`w = \varphi u` is such a map, and
+$`\bar\partial(\varphi u) = (\bar\partial\varphi) u + \varphi \bar\partial u` is the weak equation.
 
-Consequently the regularity theory of distributional solutions applies to pointwise solutions. A
-map that is differentiable at every point of `Ω` and solves the linear equation
-`\bar∂u + a u + b \bar u = 0` there, with coefficients `a`, `b` Hölder continuous on the compact
-subsets of `Ω`, is `C¹` on `Ω` with locally Hölder derivative
-(`TauCeti.contDiffOn_one_of_differentiableAt_of_linear_of_holderOnWith`), by
-`TauCeti.HasWeakConjWirtingerDerivOn.contDiffOn_one_of_linear_of_holderOnWith`.
+Consequently the regularity theory of distributional solutions applies to pointwise solutions. A map
+that is differentiable at every point of $`\Omega` and solves the linear equation
+$`\bar\partial u + a u + b \bar u = 0` there, with coefficients $`a`, $`b` Hölder continuous on the
+compact subsets of $`\Omega`, is $`C^1` on $`\Omega` with locally Hölder derivative
+({forward}`TauCeti.contDiffOn_one_of_differentiableAt_of_linear_of_holderOnWith`), by
+{name}`TauCeti.HasWeakConjWirtingerDerivOn.contDiffOn_one_of_linear_of_holderOnWith`.
 
 ## Main results
 
-* `TauCeti.integral_conjWirtingerDeriv_eq_zero_of_differentiable`: `∫ \bar∂w = 0` for a compactly
-  supported map, differentiable everywhere, with integrable `\bar∂w`.
-* `TauCeti.hasWeakConjWirtingerDerivOn_of_differentiableAt`: a map differentiable at every point
-  of `Ω`, with `\bar∂u` locally integrable on `Ω`, solves `\bar∂u = \bar∂u` weakly on `Ω`.
-* `TauCeti.contDiffOn_one_of_differentiableAt_of_linear_of_holderOnWith`: pointwise solutions of
-  linear Cauchy–Riemann equations with Hölder coefficients are `C¹`.
+* {forward}`TauCeti.integral_conjWirtingerDeriv_eq_zero_of_differentiable`:
+  $`\int \bar\partial w = 0` for a compactly supported map, differentiable everywhere, with
+  integrable $`\bar\partial w`.
+* {forward}`TauCeti.hasWeakConjWirtingerDerivOn_of_differentiableAt`: a map differentiable at every
+  point of $`\Omega`, with $`\bar\partial u` locally integrable on $`\Omega`, solves
+  $`\bar\partial u = \bar\partial u` weakly on $`\Omega`.
+* {forward}`TauCeti.contDiffOn_one_of_differentiableAt_of_linear_of_holderOnWith`: pointwise
+  solutions of linear Cauchy–Riemann equations with Hölder coefficients are $`C^1`.
 
 ## References
 
-* L. V. Ahlfors, *Complex Analysis*, 3rd ed., McGraw–Hill, 1979, Chapter 4, Theorem 4 (Goursat's
+* L. V. Ahlfors, _Complex Analysis_, 3rd ed., McGraw–Hill, 1979, Chapter 4, Theorem 4 (Goursat's
   argument for rectangles).
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B (elliptic regularity for the Cauchy–Riemann operator).
 -/
 
@@ -62,9 +70,11 @@ namespace TauCeti
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
 
-/-- **The integral of `\bar∂` of a compactly supported differentiable map vanishes.** Let
-`w : ℂ → F` be real differentiable at every point, with compact support and integrable `\bar∂w`.
-Then `∫ \bar∂w = 0`. Neither real partial derivative of `w` needs to be integrable. -/
+/-- *The integral of $`\bar\partial` of a compactly supported differentiable map vanishes.* Let
+$`w : \mathbb{C} \to F` be real differentiable at every point, with compact support and integrable
+$`\bar\partial w`. Then $`\int \bar\partial w = 0`. Neither real partial derivative of {lean}`w`
+needs to be integrable.
+-/
 theorem integral_conjWirtingerDeriv_eq_zero_of_differentiable {w : ℂ → F}
     (hw : Differentiable ℝ w) (hc : HasCompactSupport w)
     (hg : Integrable fun z ↦ conjWirtingerDeriv w z 1) :
@@ -106,10 +116,11 @@ theorem integral_conjWirtingerDeriv_eq_zero_of_differentiable {w : ℂ → F}
   rw [hsq]
   exact (smul_eq_zero.1 key.symm).resolve_left (mul_ne_zero two_ne_zero I_ne_zero)
 
-/-- **Pointwise differentiable maps with locally integrable `\bar∂` solve `\bar∂` weakly.** If `u`
-is real differentiable at every point of an open set `Ω` and its pointwise `\bar∂u` is locally
-integrable on `Ω`, then `u` solves `\bar∂u = \bar∂u` in the sense of distributions on `Ω`. Neither
-real partial derivative of `u` needs to be locally integrable. -/
+/-- *Pointwise differentiable maps with locally integrable $`\bar\partial` solve $`\bar\partial`
+weakly.* If {lean}`u` is real differentiable at every point of an open set {lean}`Ω` and its
+pointwise $`\bar\partial u` is locally integrable on {lean}`Ω`, then {lean}`u` solves
+$`\bar\partial u = \bar\partial u` in the sense of distributions on {lean}`Ω`. Neither real partial
+derivative of {lean}`u` needs to be locally integrable. -/
 theorem hasWeakConjWirtingerDerivOn_of_differentiableAt [CompleteSpace F] {Ω : Opens ℂ}
     {u : ℂ → F} (hu : ∀ z ∈ Ω, DifferentiableAt ℝ u z)
     (hg : LocallyIntegrableOn (fun z ↦ conjWirtingerDeriv u z 1) Ω) :
@@ -148,11 +159,12 @@ theorem hasWeakConjWirtingerDerivOn_of_differentiableAt [CompleteSpace F] {Ω : 
   rw [integral_add hφg h12, integral_smul, integral_add h1 hI, integral_smul] at hzero
   linear_combination (norm := module) (2 : ℂ) • hzero
 
-/-- **Pointwise differentiable solutions of linear Cauchy–Riemann equations are `C¹`.** Let `u` be
-real differentiable at every point of an open set `Ω` and solve `\bar∂u + a u + b \bar u = 0` at
-every point of `Ω`, where the coefficients `a` and `b` are `α`-Hölder on every compact subset of
-`Ω` for some `α > 0`. Then `u` is `C¹` on `Ω`, and its derivative is Hölder with exponent
-`min α (1 / 2)` on every compact subset of `Ω`. -/
+/-- *Pointwise differentiable solutions of linear Cauchy–Riemann equations are $`C^1`.* Let
+{lean}`u` be real differentiable at every point of an open set {lean}`Ω` and solve
+$`\bar\partial u + a u + b \bar u = 0` at every point of {lean}`Ω`, where the coefficients {lean}`a`
+and {lean}`b` are {lean}`α`-Hölder on every compact subset of {lean}`Ω` for some $`\alpha > 0`. Then
+{lean}`u` is $`C^1` on {lean}`Ω`, and its derivative is Hölder with exponent {lean}`min α (1 / 2)`
+on every compact subset of {lean}`Ω`. -/
 theorem contDiffOn_one_of_differentiableAt_of_linear_of_holderOnWith {Ω : Opens ℂ}
     {u a b : ℂ → ℂ} {α : ℝ≥0} (hα : 0 < α) (hu : ∀ z ∈ Ω, DifferentiableAt ℝ u z)
     (heq : ∀ z ∈ Ω, conjWirtingerDeriv u z 1 + a z * u z + b z * conj (u z) = 0)

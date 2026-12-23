@@ -12,35 +12,40 @@ import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.Calculus.Deriv.Shift
 import Mathlib.Analysis.InnerProductSpace.Calculus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strict monotonicity of the distance to a crossed point
 
-Near a transverse crossing — `γ t₀ = s` with non-zero one-sided derivative limit `L`, for a
-curve `γ : ℝ → F` into a real inner product space — the distance `‖γ t - s‖` is strictly
-monotone on a one-sided closed interval at `t₀`: increasing to
-the right, decreasing to the left. Consequently the curve exits each small disc around `s`
-exactly once on each side, which is what lets the crossing analysis of the generalized residue
-theorem invert `ε ↦ exit time` and build the excision cutoffs of the principal value.
+Near a transverse crossing — $`\gamma t_0 = s` with non-zero one-sided derivative limit $`L`, for a
+curve $`\gamma : \mathbb{R} \to F` into a real inner product space — the distance
+$`\|\gamma t - s\|` is strictly monotone on a one-sided closed interval at $`t_0`: increasing to the
+right, decreasing to the left. Consequently the curve exits each small disc around $`s` exactly once
+on each side, which is what lets the crossing analysis of the generalized residue theorem invert
+$`\varepsilon \mapsto \text{exit time}` and build the excision cutoffs of the principal value.
 
-The mechanism: `(d/dt)‖γ t - s‖² = 2⟪γ t - s, deriv γ t⟫_ℝ`, whose leading term
-`(t - t₀)‖L‖²` dominates the differentiation errors on a small one-sided interval.
+The mechanism:
+$`\frac{d}{dt}\|\gamma t - s\|^2 = 2\langle \gamma t - s, \operatorname{deriv} \gamma\, t\rangle_{\mathbb{R}}`,
+whose leading term $`(t - t_0)\|L\|^2` dominates the differentiation errors on a small one-sided
+interval.
 
 ## Main results
 
-* `Contour.exists_strictMonoOn_norm_sub_right` — `‖γ t - s‖` is strictly increasing on
-  `[t₀, t₀ + r]` for some `r > 0`.
-* `Contour.exists_strictAntiOn_norm_sub_left` — `‖γ t - s‖` is strictly decreasing on
-  `[t₀ - r, t₀]` for some `r > 0`.
+* {forward (full := TauCeti.Contour.exists_strictMonoOn_norm_sub_right)}`Contour.exists_strictMonoOn_norm_sub_right`
+  — $`\|\gamma t - s\|` is strictly increasing on $`[t_0, t_0 + r]` for some $`r > 0`.
+* {forward (full := TauCeti.Contour.exists_strictAntiOn_norm_sub_left)}`Contour.exists_strictAntiOn_norm_sub_left`
+  — $`\|\gamma t - s\|` is strictly decreasing on $`[t_0 - r, t_0]` for some $`r > 0`.
 
 ## Provenance
 
-Migrated from `norm_sub_strictMonoOn_right` and `norm_sub_strictAntiOn_left` of
-`CrossingDataBuilder.lean` in the AINTLIB `LeanModularForms` development, restated for a raw
-curve (there the one-sided data come from a bundled `ClosedPwC1Immersion`); the
-left lemma is derived from the right one by the reflection `t ↦ -t` instead of repeating
-the argument. See N. Hungerbühler, M. Wasem, *Non-integer valued winding numbers and a
-generalized Residue Theorem*, arXiv:1808.00997, §3.
+Migrated from the source's right-hand strict-monotonicity lemma for the norm of the difference and
+its left-hand strict-antitonicity lemma of the source's crossing-data builder file in the AINTLIB
+LeanModularForms development, restated for a raw curve (there the one-sided data come from a bundled
+closed piecewise $`C^1` immersion structure); the left lemma is derived from the right one by the
+reflection $`t \mapsto -t` instead of repeating the argument. See N. Hungerbühler, M. Wasem,
+*Non-integer valued winding numbers and a generalized Residue Theorem*, arXiv:1808.00997, §3.
 -/
 
 public section
@@ -53,10 +58,10 @@ open Filter Set Topology
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 
-/-- **Two-sided inner-product expansion bound.** Near a one-sided derivative limit `L`, the
-derivative of `‖γ t - s‖²` (up to the factor `2`) deviates from its leading term
-`(t - t₀)‖L‖²` by at most `|t - t₀|‖L‖²/2`. Both one-sided strict-monotonicity statements read
-off their sign from this single bound. -/
+/-- *Two-sided inner-product expansion bound.* Near a one-sided derivative limit {lean}`L`, the
+derivative of $`\|\gamma t - s\|^2` (up to the factor $`2`) deviates from its leading term
+$`(t - t_0)\|L\|^2` by at most $`|t - t_0|\,\|L\|^2/2`. Both one-sided strict-monotonicity
+statements read off their sign from this single bound. -/
 private theorem abs_inner_chord_deriv_sub_le {γ : ℝ → F} {t₀ : ℝ} {s : F} (h_at : γ t₀ = s)
     {L : F} (hL : L ≠ 0) {u : Set ℝ} (h_deriv : HasDerivWithinAt γ L u t₀)
     (hL_tendsto : Tendsto (deriv γ) (𝓝[u] t₀) (𝓝 L)) :
@@ -103,10 +108,10 @@ private theorem abs_inner_chord_deriv_sub_le {γ : ℝ → F} {t₀ : ℝ} {s : 
     _ ≤ |t - t₀| * ‖L‖ ^ 2 / 2 := by
         nlinarith [mul_le_mul_of_nonneg_left h_eta_bound (abs_nonneg (t - t₀))]
 
-/-- **The distance to a crossed point is strictly increasing to the right of the crossing**:
-for a curve through `s = γ t₀`, continuous from the right at `t₀`, with non-zero right
-derivative limit `L`, `‖γ t - s‖` is strictly monotone on `[t₀, t₀ + r]` for some `r > 0` — the
-curve exits each small disc around `s` exactly once. -/
+/-- *The distance to a crossed point is strictly increasing to the right of the crossing*: for a
+curve through {lean}`s = γ t₀`, continuous from the right at {lean}`t₀`, with non-zero right
+derivative limit {lean}`L`, $`\|\gamma t - s\|` is strictly monotone on $`[t_0, t_0 + r]` for some
+$`r > 0` — the curve exits each small disc around {lean}`s` exactly once. -/
 theorem exists_strictMonoOn_norm_sub_right {γ : ℝ → F} {t₀ : ℝ} {s : F} (h_at : γ t₀ = s)
     {L : F} (hL : L ≠ 0) (hL_right : Tendsto (deriv γ) (𝓝[>] t₀) (𝓝 L))
     (hγ_cont : ContinuousWithinAt γ (Ici t₀) t₀) :
@@ -140,11 +145,11 @@ theorem exists_strictMonoOn_norm_sub_right {γ : ℝ → F} {t₀ : ℝ} {s : F}
   exact fun a ha b hb hab =>
     lt_of_pow_lt_pow_left₀ 2 (norm_nonneg _) (h_f_strictMono ha hb hab)
 
-/-- **The distance to a crossed point is strictly decreasing to the left of the crossing**: the
-counterpart of `exists_strictMonoOn_norm_sub_right` for a curve continuous from the left at `t₀`
-with non-zero left derivative limit `L`. It is derived from the right-hand statement by the
-reflection `t ↦ -t`, which carries the left data of `γ` at `t₀` to right data of
-`fun t => γ (-t)` at `-t₀` with derivative limit `-L`. -/
+/-- *The distance to a crossed point is strictly decreasing to the left of the crossing*: the
+counterpart of {name}`exists_strictMonoOn_norm_sub_right` for a curve continuous from the left at
+{lean}`t₀` with non-zero left derivative limit {lean}`L`. It is derived from the right-hand
+statement by the reflection $`t \mapsto -t`, which carries the left data of {lean}`γ` at {lean}`t₀`
+to right data of {lean}`fun t => γ (-t)` at $`-t_0` with derivative limit $`-L`. -/
 theorem exists_strictAntiOn_norm_sub_left {γ : ℝ → F} {t₀ : ℝ} {s : F} (h_at : γ t₀ = s)
     {L : F} (hL : L ≠ 0) (hL_left : Tendsto (deriv γ) (𝓝[<] t₀) (𝓝 L))
     (hγ_cont : ContinuousWithinAt γ (Iic t₀) t₀) :

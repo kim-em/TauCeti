@@ -13,39 +13,48 @@ import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Normed.Module.Dual
 import TauCeti.Analysis.Complex.Wirtinger.Curl
 import TauCeti.Analysis.Contour.Cycle.Circle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complex Green–Stokes formulas on contour cycles
 
-For a contour cycle `C` lying in an open set `U` (`C.IsIn U`) and null-homologous in `U`
-(`C.IsNullHomologous U`), and a scalar map `F : ℂ → ℂ` that is real `C¹` on `U`
-(`ContDiffOn ℝ 1 F U`), applying `TauCeti.Contour.Cycle.green_winding` to the real coordinate
-pairs `(Re F, -Im F)` and `(Im F, Re F)` yields the scalar complex Green formula
-`C.integral F = (2 * I) * ∫ z in U, (C.windingWeight z : ℂ) * conjWirtingerDeriv F z 1`.
-For maps `F : ℂ → E` into a complex Banach space `E` (`CompleteSpace E`), pairing with
-continuous `ℂ`-linear functionals (`SeparatingDual`) extends this to
-`C.integral F = (2 * I : ℂ) • ∫ z in U, C.windingWeight z • conjWirtingerDeriv F z 1`; when `E`
-is incomplete, the same identity holds trivially because both Bochner integrals vanish by
-convention (`MeasureTheory.integral_of_not_completeSpace`).
+For a contour cycle $`C` lying in an open set $`U` ($`C \subseteq U`) and null-homologous in $`U`
+({forward_lean (ns := TauCeti.Contour.Cycle)}`(C : Cycle).IsNullHomologous (U : Set ℂ)`), and a
+scalar map $`F : \mathbb{C} \to \mathbb{C}` that is real $`C^1` on $`U`
+({forward_lean (ns := TauCeti.Contour.Cycle)}`ContDiffOn ℝ 1 (F : ℂ → ℂ) (U : Set ℂ)`),
+applying {name}`TauCeti.Contour.Cycle.green_winding` to the real coordinate pairs
+$`(\operatorname{Re} F, -\operatorname{Im} F)` and $`(\operatorname{Im} F, \operatorname{Re} F)`
+yields the scalar complex Green formula
+{forward_lean (ns := TauCeti.Contour.Cycle)}`(C : Cycle).integral F = (2 * Complex.I) * ∫ z in (U : Set ℂ), (C.windingWeight z : ℂ) * conjWirtingerDeriv F z 1`.
+For maps $`F : \mathbb{C} \to E` into a complex Banach space $`E` ({name}`CompleteSpace` $`E`),
+pairing with continuous $`\mathbb{C}`-linear functionals ({name}`SeparatingDual`) extends this to
+$`\operatorname{integral}_C(F) = (2 I) \cdot \int_{z \in U} \operatorname{windingWeight}_C(z) \cdot \operatorname{conjWirtingerDeriv}(F, z, 1)`;
+when $`E` is incomplete, the same identity holds trivially because both Bochner integrals vanish by
+convention ({name}`MeasureTheory.integral_of_not_completeSpace`).
 
-Applying the scalar `dz` formula to `conj ∘ F` and conjugating yields the dual `F dbar z`
-circulation formula on contour cycles (under the same `U`, `C.IsIn U`, `C.IsNullHomologous U`, and
-`ContDiffOn ℝ 1 F U` hypotheses), and specializing to `Contour.circleCycle c R` yields the
-complex circle Stokes formula for `F dbar z` on any ball `ball c |R|`.
+Applying the scalar $`dz` formula to $`\operatorname{conj} \circ F` and conjugating yields the dual
+$`F\,d\bar{z}` circulation formula on contour cycles (under the same $`U`, $`C \subseteq U`, $`C`
+null-homologous in $`U`, and
+{forward_lean (ns := TauCeti.Contour.Cycle)}`ContDiffOn ℝ 1 (F : ℂ → ℂ) (U : Set ℂ)` hypotheses),
+and specializing to {forward_lean (ns := TauCeti.Contour.Cycle)}`Contour.circleCycle c R` yields the
+complex circle Stokes formula for $`F\,d\bar{z}` on any ball
+{forward_lean (ns := TauCeti.Contour.Cycle)}`Metric.ball (c : ℂ) |(R : ℝ)|`.
 
 ## Main results
 
-* `TauCeti.Contour.Cycle.integral_eq_two_mul_I_mul_integral_windingWeight_conjWirtingerDeriv`,
-  `TauCeti.Contour.Cycle.integral_eq_two_mul_I_smul_integral_windingWeight_conjWirtingerDeriv`
-* `Contour.Cycle.conj_integral_conj_eq_neg_two_mul_I_mul_integral_windingWeight_wirtingerDeriv`
-* `Contour.Cycle.circulation_dzBar_eq_neg_two_mul_I_mul_integral_windingWeight_wirtingerDeriv`
-* `TauCeti.integral_mul_conj_deriv_circleMap_eq_neg_two_mul_I_mul_integral_ball_wirtingerDeriv`
+* {forward}`TauCeti.Contour.Cycle.integral_eq_two_mul_I_mul_integral_windingWeight_conjWirtingerDeriv`,
+  {forward}`TauCeti.Contour.Cycle.integral_eq_two_mul_I_smul_integral_windingWeight_conjWirtingerDeriv`
+* {forward (full := TauCeti.Contour.Cycle.conj_integral_conj_eq_neg_two_mul_I_mul_integral_windingWeight_wirtingerDeriv)}`Contour.Cycle.conj_integral_conj_eq_neg_two_mul_I_mul_integral_windingWeight_wirtingerDeriv`
+* {forward (full := TauCeti.Contour.Cycle.circulation_dzBar_eq_neg_two_mul_I_mul_integral_windingWeight_wirtingerDeriv)}`Contour.Cycle.circulation_dzBar_eq_neg_two_mul_I_mul_integral_windingWeight_wirtingerDeriv`
+* {forward}`TauCeti.integral_mul_conj_deriv_circleMap_eq_neg_two_mul_I_mul_integral_ball_wirtingerDeriv`
 
 ## References
 
-* A. Rainer, *Advanced Complex Analysis*, §10, p. 23, Proposition 10.1.
-* L. Ahlfors, *Complex Analysis*, 3rd ed., McGraw-Hill, 1979, Chapter 4, §4.
-* L. Hörmander, *An Introduction to Complex Analysis in Several Variables*, 3rd ed.,
+* A. Rainer, _Advanced Complex Analysis_, §10, p. 23, Proposition 10.1.
+* L. Ahlfors, _Complex Analysis_, 3rd ed., McGraw-Hill, 1979, Chapter 4, §4.
+* L. Hörmander, _An Introduction to Complex Analysis in Several Variables_, 3rd ed.,
   North-Holland, 1990, Section 1.2.
 -/
 
@@ -76,9 +85,10 @@ private theorem setIntegral_windingWeight_mul_curl_eq (C : Cycle) {U : Set ℂ} 
     _ = c * L (∫ z in U, (C.windingWeight z : ℂ) * g z) := by
           rw [integral_const_mul, L.integral_comp_comm hint]
 
-/-- **Scalar complex Green formula on a contour cycle.** For `F : ℂ → ℂ` real `C¹` on an open set
-`U` and a cycle `C` in `U` that is null-homologous in `U`,
-`C.integral F = (2 * I) * ∫ z in U, C.windingWeight z * conjWirtingerDeriv F z 1`. -/
+/-- *Scalar complex Green formula on a contour cycle.* For $`F : \mathbb{C} \to \mathbb{C}` real
+$`C^1` on an open set {lean}`U` and a cycle {lean}`C` in {lean}`U` that is null-homologous in
+{lean}`U`, {lean}`C.integral F = (2 * I) * ∫ z in U, C.windingWeight z * conjWirtingerDeriv F z 1`.
+-/
 theorem integral_eq_two_mul_I_mul_integral_windingWeight_conjWirtingerDeriv (C : Cycle)
     {U : Set ℂ} {F : ℂ → ℂ} (hU : IsOpen U) (htrace : C.IsIn U) (hnull : C.IsNullHomologous U)
     (hF : ContDiffOn ℝ 1 F U) :
@@ -106,12 +116,12 @@ theorem integral_eq_two_mul_I_mul_integral_windingWeight_conjWirtingerDeriv (C :
         ((hF.contDiffAt (hU.mem_nhds hz)).differentiableAt one_ne_zero)
   apply Complex.ext <;> simp [hre, him]
 
-/-- **Complex Green formula on a contour cycle (vector-valued).** For `F : ℂ → E` real `C¹` on an
-open set `U` and a cycle `C` in `U` that is null-homologous in `U`,
-`C.integral F = (2 * I) • ∫ z in U, C.windingWeight z • conjWirtingerDeriv F z 1`. When `E` is a
-complex Banach space (`CompleteSpace E`), this extends the scalar identity by Hahn–Banach
-duality (`SeparatingDual`); when `E` is incomplete, both Bochner integrals vanish by convention
-(`MeasureTheory.integral_of_not_completeSpace`). -/
+/-- *Complex Green formula on a contour cycle (vector-valued).* For $`F : \mathbb{C} \to E` real
+$`C^1` on an open set {lean}`U` and a cycle {lean}`C` in {lean}`U` that is null-homologous in
+{lean}`U`, {lean}`C.integral F = (2 * I) • ∫ z in U, C.windingWeight z • conjWirtingerDeriv F z 1`.
+When {lean}`E` is a complex Banach space ({lean}`CompleteSpace E`), this extends the scalar identity
+by Hahn–Banach duality ({name}`SeparatingDual`); when {lean}`E` is incomplete, both Bochner
+integrals vanish by convention ({name}`MeasureTheory.integral_of_not_completeSpace`). -/
 theorem integral_eq_two_mul_I_smul_integral_windingWeight_conjWirtingerDeriv
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] (C : Cycle) {U : Set ℂ} {F : ℂ → E}
     (hU : IsOpen U) (htrace : C.IsIn U) (hnull : C.IsNullHomologous U)
@@ -140,10 +150,10 @@ theorem integral_eq_two_mul_I_smul_integral_windingWeight_conjWirtingerDeriv
   · rw [integral_of_not_completeSpace hE, MeasureTheory.integral_of_not_completeSpace hE,
       smul_zero]
 
-/-- **Dual complex Green formula for `F dbar z` on a contour cycle.** For `F : ℂ → ℂ` real `C¹`
-on an open set `U` and a cycle `C` in `U` that is null-homologous in `U`,
-`conj (C.integral (fun z ↦ conj (F z)))` equals
-`(-2 * I) * ∫ z in U, C.windingWeight z * wirtingerDeriv F z 1`. -/
+/-- *Dual complex Green formula for $`F\,d\bar{z}` on a contour cycle.* For
+$`F : \mathbb{C} \to \mathbb{C}` real $`C^1` on an open set {lean}`U` and a cycle {lean}`C` in
+{lean}`U` that is null-homologous in {lean}`U`, {lean}`conj (C.integral (fun z ↦ conj (F z)))`
+equals {lean}`(-2 * I) * ∫ z in U, C.windingWeight z * wirtingerDeriv F z 1`. -/
 theorem conj_integral_conj_eq_neg_two_mul_I_mul_integral_windingWeight_wirtingerDeriv
     (C : Cycle) {U : Set ℂ} {F : ℂ → ℂ} (hU : IsOpen U) (htrace : C.IsIn U)
     (hnull : C.IsNullHomologous U) (hF : ContDiffOn ℝ 1 F U) :
@@ -159,10 +169,12 @@ theorem conj_integral_conj_eq_neg_two_mul_I_mul_integral_windingWeight_wirtinger
   refine hdz.trans (congrArg ((-2 * I) * ·) (setIntegral_congr_fun hU.measurableSet fun z _ ↦ ?_))
   rw [map_mul, Complex.conj_ofReal, conjWirtingerDeriv_conj_comp_apply, starRingEnd_self_apply]
 
-/-- **Complex circulation Stokes formula for `F dbar z` on a contour cycle.** For `F = u + i v`
-real `C¹` on an open set `U` and a cycle `C` in `U` that is null-homologous in `U`, the complex
-combination `(∮_C u dx + v dy) + i (∮_C v dx - u dy)` of the two real `Cycle.green_winding`
-circulations equals `(-2 * I) * ∫ z in U, C.windingWeight z * wirtingerDeriv F z 1`. -/
+/-- *Complex circulation Stokes formula for $`F\,d\bar{z}` on a contour cycle.* For $`F = u + i v`
+real $`C^1` on an open set {lean}`U` and a cycle {lean}`C` in {lean}`U` that is null-homologous in
+{lean}`U`, the complex combination
+$`\left(\oint_C u\,dx + v\,dy\right) + i \left(\oint_C v\,dx - u\,dy\right)` of the two real
+{name}`Cycle.green_winding` circulations equals
+{lean}`(-2 * I) * ∫ z in U, C.windingWeight z * wirtingerDeriv F z 1`. -/
 theorem circulation_dzBar_eq_neg_two_mul_I_mul_integral_windingWeight_wirtingerDeriv (C : Cycle)
     {U : Set ℂ} {F : ℂ → ℂ} (hU : IsOpen U) (htrace : C.IsIn U) (hnull : C.IsNullHomologous U)
     (hF : ContDiffOn ℝ 1 F U) :
@@ -194,10 +206,10 @@ theorem circulation_dzBar_eq_neg_two_mul_I_mul_integral_windingWeight_wirtingerD
 
 end Contour.Cycle
 
-/-- **Complex circle Stokes formula for `F dbar z`.** For `F` real `C¹` on an open neighborhood `U`
-of `closedBall c |R|`,
-`∫ θ in 0..2 * π, F (circleMap c R θ) * conj (deriv (circleMap c R) θ) =`
-`  (-2 * I) * ∫ z in ball c |R|, wirtingerDeriv F z 1`. -/
+/-- *Complex circle Stokes formula for $`F\,d\bar{z}`.* For {lean}`F` real $`C^1` on an open
+neighborhood {lean}`U` of {lean}`closedBall c |R|`,
+{lean}`∫ θ in 0..2 * π, F (circleMap c R θ) * conj (deriv (circleMap c R) θ)` =
+{lean}`  (-2 * I) * ∫ z in ball c |R|, wirtingerDeriv F z 1`. -/
 theorem integral_mul_conj_deriv_circleMap_eq_neg_two_mul_I_mul_integral_ball_wirtingerDeriv
     {c : ℂ} {R : ℝ} {U : Set ℂ} {F : ℂ → ℂ} (hU : IsOpen U)
     (hball : closedBall c |R| ⊆ U) (hF : ContDiffOn ℝ 1 F U) :

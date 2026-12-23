@@ -11,24 +11,29 @@ public import Mathlib.Data.Finset.Max
 public import TauCeti.Algebra.Order.Field.Basic
 import Mathlib.Tactic.Linarith
 
+set_option doc.verso true
+
 /-!
 # Elimination of one ordered-field variable
 
-A finite system `a i * t ≤ b i` with `0 ≤ t` is feasible exactly when its
+A finite system $`a(i) \cdot t \le b(i)` with $`0 \le t` is feasible exactly when its
 nonnegative rows are compatible with zero and each negative row is compatible
 with every positive row. The compatibility conditions contain no divisions.
 
 The witness is the maximum of zero and all lower bounds from the negative rows.
 In particular the result handles empty systems and systems without upper or
-lower bounds. For a strictly bounded parameter `0 < t < T`, the bounds against
-zero and `T` become strict, while pairs of support inequalities remain weak.
+lower bounds. For a strictly bounded parameter $`0 < t < T`, the bounds against
+zero and $`T` become strict, while pairs of support inequalities remain weak.
 This is the scalar elimination step for rational polyhedra; the coefficients
-`a` and `b` in this file may lie in any linearly ordered field.
+$`a` and $`b` in this file may lie in any linearly ordered field.
 
-Adapted from `Mei/Analysis/Convex/FourierMotzkin.lean` in
+Adapted from [Mei/Analysis/Convex/FourierMotzkin.lean][FourierMotzkin] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`a79c57178cc83666fc244ca6e6eeaa722e9b8bc7`, released under Apache 2.0.
+[a79c57178cc83666fc244ca6e6eeaa722e9b8bc7][Mei-a79c571], released under Apache 2.0.
 Original copyright (c) 2026 Mei contributors; original author: Codex.
+
+[FourierMotzkin]: https://github.com/yuma-mizuno-lean/Mei/blob/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7/Mei/Analysis/Convex/FourierMotzkin.lean
+[Mei-a79c571]: https://github.com/yuma-mizuno-lean/Mei/tree/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7
 -/
 
 public section

@@ -12,6 +12,8 @@ import TauCeti.Analysis.Contour.Residue.Germ
 import TauCeti.Analysis.Meromorphic.Basic
 import TauCeti.Analysis.Meromorphic.Order
 
+set_option doc.verso true
+
 /-!
 # Noncancellation of simple poles in finite sums
 
@@ -21,8 +23,9 @@ real weights, only the summands of positive weight contribute to the pole set. T
 summing Mellin transforms of Riesz remainders: at a given zero the individual residues are
 nonnegative multiples of the same complex factor.
 
-The application to weighted families of Dirichlet characters is from `Deduction.poleData` in
-Levent Alpöge's formalization: <https://github.com/leanprover-community/riemann-hypothesis>.
+The application to weighted families of Dirichlet characters is from the source's pole-data
+declaration in Levent Alpöge's formalization:
+{url}`https://github.com/leanprover-community/riemann-hypothesis`.
 -/
 
 public section
@@ -31,8 +34,8 @@ open scoped Function
 
 namespace TauCeti.Contour
 
-/-- A finite sum of functions with at most simple poles at `z` has a pole at `z` if and only
-if some summand does, provided the residues there lie on a common closed ray. -/
+/-- A finite sum of functions with at most simple poles at {lean}`z` has a pole at {lean}`z` if and
+only if some summand does, provided the residues there lie on a common closed ray. -/
 theorem meromorphicOrderAt_sum_lt_zero_iff_of_pairwise_sameRay {ι : Type*} {s : Finset ι}
     {f : ι → ℂ → ℂ} {z : ℂ} (hf : ∀ i ∈ s, MeromorphicAt (f i) z)
     (hord : ∀ i ∈ s, -1 ≤ meromorphicOrderAt (f i) z)

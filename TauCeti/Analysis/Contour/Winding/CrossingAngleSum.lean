@@ -13,60 +13,68 @@ import TauCeti.Analysis.Contour.Crossing.Windows
 import TauCeti.Analysis.Contour.InvSubCPVExistence
 import TauCeti.Analysis.Calculus.ContDiff.PiecewiseC1On.AbsolutelyContinuous
 import TauCeti.Analysis.Contour.Winding.AbsolutelyContinuous.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The crossing angles of a closed immersion, modulo an integer
 
-Hungerbühler–Wasem Proposition 2.2 decomposes a closed piecewise-`C¹` immersion `Λ` meeting a
-point `s` at the finitely many parameters `t₁, …, tₙ` as
-`Λ = \tilde{\Lambda} + Γ₁ + ⋯ + Γₙ`, with `\tilde{\Lambda}` avoiding `s` and each `Γ_ℓ`
-a model sector of opening angle `α_ℓ`, and concludes
+Hungerbühler–Wasem Proposition 2.2 decomposes a closed piecewise-$`C^1` immersion $`\Lambda` meeting
+a point $`s` at the finitely many parameters $`t_1, \ldots, t_n` as
+$`\Lambda = \tilde{\Lambda} + \Gamma_1 + \cdots + \Gamma_n`, with $`\tilde{\Lambda}` avoiding $`s`
+and each $`\Gamma_{\mathcal{l}}` a model sector of opening angle $`\alpha_{\mathcal{l}}`, and
+concludes
 
-`n_s(Λ) = n_s(\tilde{\Lambda}) + ∑_ℓ α_ℓ / 2π`.
+$`n_s(\Lambda) = n_s(\tilde{\Lambda}) + \sum_{\ell} \alpha_{\ell} / 2\pi`.
 
-Since `\tilde{\Lambda}` avoids `s`, its winding number is an integer
-(`AbsolutelyContinuousOnInterval.exists_int_windingNumber`). This file proves the identity in
+Since $`\tilde{\Lambda}` avoids $`s`, its winding number is an integer
+({name}`AbsolutelyContinuousOnInterval.exists_int_windingNumber`). This file proves the identity in
 the form that does not name the surgered curve:
 
-`n_s(Λ) - ∑_ℓ α_ℓ / 2π ∈ ℤ`,
+$`n_s(\Lambda) - \sum_{\mathcal{l}} \alpha_{\mathcal{l}} / 2\pi \in \mathbb{Z}`,
 
-where `α_ℓ = crossingAngle Λ t_ℓ` is read off the one-sided tangents at the crossing.
-Nothing here builds `\tilde{\Lambda}`, so the integer is produced abstractly rather than
-identified with `n_s(\tilde{\Lambda})`; that identification, which needs the excise-and-cap
-construction, is what remains of HW Proposition 2.2.
+where $`\alpha_{\mathcal{l}} = \operatorname{crossingAngle}(\Lambda, t_{\mathcal{l}})` is read off
+the one-sided tangents at the crossing. Nothing here builds $`\tilde{\Lambda}`, so the integer is
+produced abstractly rather than identified with $`n_s(\tilde{\Lambda})`; that identification, which
+needs the excise-and-cap construction, is what remains of HW Proposition 2.2.
 
 The proof does not decompose the curve either. It exponentiates. The principal value
-`2πi · n_s(Λ)` is aggregated out of plain pieces and crossing windows exactly as the existence
-proof aggregates it (`TauCeti.Contour.IsPwC1ImmersionOn.cauchyPVExistsAt_inv_sub`), and both
-kinds of contribution exponentiate to a chord ratio: a plain piece to `(Λ u - s)/(Λ l - s)`
-(`AbsolutelyContinuousOnInterval.exp_two_pi_I_mul_windingNumber`), and a crossing window to
-that same ratio times `exp (i α_ℓ)`
-(`TauCeti.Contour.exp_log_norm_add_arg_eq_mul_exp_crossingAngle` below, which is where the
-crossing angle enters). The ratios telescope along the curve and cancel at the closed-up
-basepoint, leaving `exp (2πi · n_s(Λ)) = exp (i ∑_ℓ α_ℓ)`. Reading that off is the whole
-content: with no crossings it is the classical integrality statement, and each crossing shifts
-the winding number by its angle over `2π`.
+$`2\pi i \cdot n_s(\Lambda)` is aggregated out of plain pieces and crossing windows exactly as the
+existence proof aggregates it ({name}`TauCeti.Contour.IsPwC1ImmersionOn.cauchyPVExistsAt_inv_sub`),
+and both kinds of contribution exponentiate to a chord ratio: a plain piece to
+$`(\Lambda u - s)/(\Lambda l - s)`
+({name}`AbsolutelyContinuousOnInterval.exp_two_pi_I_mul_windingNumber`), and a crossing window to
+that same ratio times $`\exp(i(\alpha_{\mathcal{l}}))`
+({forward}`TauCeti.Contour.exp_log_norm_add_arg_eq_mul_exp_crossingAngle` below, which is where the
+crossing angle enters). The ratios telescope along the curve and cancel at the closed-up basepoint,
+leaving $`\exp(2\pi i \cdot n_s(\Lambda)) = \exp(i \sum_{\ell} \alpha_{\ell})`. Reading that off is
+the whole content: with no crossings it is the classical integrality statement, and each crossing
+shifts the winding number by its angle over $`2\pi`.
 
 ## Main results
 
-* `TauCeti.Contour.exp_log_norm_add_arg_eq_mul_exp_crossingAngle` — the per-window principal
-  value of the Cauchy kernel exponentiates to the window's chord ratio times
-  `exp (i · crossingAngle)`.
-* `TauCeti.Contour.IsPwC1ImmersionOn.exp_two_pi_I_mul_windingNumber_eq_exp_sum_crossingAngle` —
-  `exp (2πi · n_s(γ)) = exp (i ∑ α)` for a closed piecewise-`C¹` immersion based off `s`.
-* `TauCeti.Contour.IsPwC1ImmersionOn.exists_int_windingNumber_eq_add_sum_crossingAngle` — **HW
-  Proposition 2.2, modulo the integer**: `n_s(γ) = k + (∑ α) / 2π` for some `k : ℤ`, and
-  `…_toFinset`, the same against the canonical crossing set of the immersion.
-* `TauCeti.Contour.IsPwC1ImmersionOn.exists_int_windingNumber_eq_add_card_div_two` — the smooth
-  case: if every crossing is smooth, each contributes `½`.
+* {forward}`TauCeti.Contour.exp_log_norm_add_arg_eq_mul_exp_crossingAngle` — the per-window
+  principal value of the Cauchy kernel exponentiates to the window's chord ratio times
+  $`\exp(i \cdot \operatorname{crossingAngle})`.
+* {forward}`TauCeti.Contour.IsPwC1ImmersionOn.exp_two_pi_I_mul_windingNumber_eq_exp_sum_crossingAngle`
+  — $`\exp(2\pi i \cdot n_s(\gamma)) = \exp(i \sum \alpha)` for a closed piecewise-$`C^1` immersion
+  based off $`s`.
+* {forward}`TauCeti.Contour.IsPwC1ImmersionOn.exists_int_windingNumber_eq_add_sum_crossingAngle` —
+  *HW Proposition 2.2, modulo the integer*: $`n_s(\gamma) = k + (\sum \alpha) / 2\pi` for some
+  $`k : \mathbb{Z}`, and
+  {forward}`TauCeti.Contour.IsPwC1ImmersionOn.exists_int_windingNumber_eq_add_sum_crossingAngle_toFinset`,
+  the same against the canonical crossing set of the immersion.
+* {forward}`TauCeti.Contour.IsPwC1ImmersionOn.exists_int_windingNumber_eq_add_card_div_two` — the
+  smooth case: if every crossing is smooth, each contributes $`\frac{1}{2}`.
 
 ## Provenance
 
 No formal source is vendored for the exponential argument. Its two inputs are migrated material:
 the per-window principal value of the Cauchy kernel
-(`TauCeti.Analysis.Contour.PerWindow.CPV`, from `LocalCutoffs.lean` of the AINTLIB
-`LeanModularForms` development) and the crossing-angle reading of its boundary arguments
-(`TauCeti.Analysis.Contour.RegularityConditions`).
+({module}`TauCeti.Analysis.Contour.PerWindow.CPV`, from the file LocalCutoffs.lean of the AINTLIB
+LeanModularForms development) and the crossing-angle reading of its boundary arguments
+({module}`TauCeti.Analysis.Contour.RegularityConditions`).
 
 ## References
 
@@ -82,18 +90,19 @@ open Filter MeasureTheory Set Topology
 
 namespace TauCeti.Contour
 
-/-- **The per-window principal value exponentiates to the chord ratio times the crossing angle.**
-`TauCeti.Contour.perWindow_truncated_integral_tendsto` evaluates the `ε`-truncated integral of
-the Cauchy kernel over a crossing window to
-`(log ‖w_R‖ - log ‖w_L‖) + i · (arg (-L_L / w_L) + arg (w_R / L_R))`, where `w_L`, `w_R` are the
-chords to the two window endpoints and `L_L`, `L_R` the one-sided tangents at the crossing. This
-identity says its exponential is `w_R / w_L · exp (i · crossingAngle γ t₀)`: the log-norm part
+/-- *The per-window principal value exponentiates to the chord ratio times the crossing angle.*
+{name (scope := "TauCeti.Analysis.Contour.PerWindow.CPV")}`TauCeti.Contour.perWindow_truncated_integral_tendsto`
+evaluates the $`\varepsilon`-truncated integral of the Cauchy kernel over a crossing window to
+$`(\log \|w_R\| - \log \|w_L\|) + i \cdot (\arg (-L_L / w_L) + \arg (w_R / L_R))`, where
+{lean}`w_L`, {lean}`w_R` are the chords to the two window endpoints and {lean}`L_L`, {lean}`L_R` the
+one-sided tangents at the crossing. This identity says its exponential is
+$`w_R / w_L \cdot \exp(i \cdot \operatorname{crossingAngle}(\gamma, t_0))`: the log-norm part
 supplies the modulus of the chord ratio, and the two boundary arguments supply its argument plus
 exactly the crossing angle, by
-`TauCeti.Contour.coe_crossingAngle_eq_arg_neg_div_add_arg_div_sub_arg_div`.
+{name}`TauCeti.Contour.coe_crossingAngle_eq_arg_neg_div_add_arg_div_sub_arg_div`.
 
-The chords `w_L`, `w_R` are left free, as they are there; the intended reading takes them to be
-`γ (t₀ - ρ) - s` and `γ (t₀ + ρ) - s`. -/
+The chords {lean}`w_L`, {lean}`w_R` are left free, as they are there; the intended reading takes
+them to be $`\gamma (t_0 - \rho) - s` and $`\gamma (t_0 + \rho) - s`. -/
 theorem exp_log_norm_add_arg_eq_mul_exp_crossingAngle {γ : ℝ → ℂ} {t₀ : ℝ} {L_R L_L w_L w_R : ℂ}
     (hL_L : L_L ≠ 0) (hL_R : L_R ≠ 0) (hw_L : w_L ≠ 0) (hw_R : w_R ≠ 0)
     (h_R : Tendsto (deriv γ) (𝓝[>] t₀) (𝓝 L_R))
@@ -125,10 +134,10 @@ theorem exp_log_norm_add_arg_eq_mul_exp_crossingAngle {γ : ℝ → ℂ} {t₀ :
     _ = w_R / w_L * Complex.exp ((crossingAngle γ t₀ : ℂ) * Complex.I) := by
         rw [Complex.norm_mul_exp_arg_mul_I]
 
-/-- **A plain piece of the aggregation.** On a piece `[l, u]` of `[a, b]` that keeps a positive
-distance from `s`, the principal value is the winding integral, and its exponential carries the
-chord `γ l - s` to `γ u - s`; no point of `T` lies in the piece, so the sector product is the same
-at both ends. -/
+/-- *A plain piece of the aggregation.* On a piece $`[l, u]` of $`[a, b]` that keeps a positive
+distance from {lean}`s`, the principal value is the winding integral, and its exponential carries
+the chord {lean}`γ l - s` to {lean}`γ u - s`; no point of {lean}`T` lies in the piece, so the sector
+product is the same at both ends. -/
 private theorem exists_hasCauchyPVAt_exp_mul_eq_of_forall_le {γ : ℝ → ℂ} {a b : ℝ} {s : ℂ}
     {T : Finset ℝ} (h_imm : IsPwC1ImmersionOn γ a b) (hab : a ≤ b)
     (hT : ∀ t, t ∈ T ↔ t ∈ Icc a b ∧ γ t = s) {cf : ℝ → ℂ} {m l u : ℝ} (hm_pos : 0 < m)
@@ -167,11 +176,12 @@ private theorem exists_hasCauchyPVAt_exp_mul_eq_of_forall_le {γ : ℝ → ℂ} 
     simp only [hac.exp_two_pi_I_mul_windingNumber hw, hfilter]
     field_simp
 
-/-- **A crossing window of the aggregation.** On a window `[t₀ - ρ, t₀ + ρ]` inside `[a, b]` whose
-only point on `s` is the crossing `t₀ ∈ T`, with the one-sided tangents `L_L`, `L_R` at `t₀` and
-the truncated integral converging to the per-window value `hspec` for windows of radius `ρ ≤ R`,
-the principal value exponentiates to the chord ratio times `exp (i · crossingAngle γ t₀)`, which
-is the factor the sector product `cf` gains at `t₀`. -/
+/-- *A crossing window of the aggregation.* On a window $`[t_0 - \rho, t_0 + \rho]` inside $`[a, b]`
+whose only point on {lean}`s` is the crossing $`t_0 \in T`, with the one-sided tangents {lean}`L_L`,
+{lean}`L_R` at {lean}`t₀` and the truncated integral converging to the per-window value
+{lean}`hspec` for windows of radius $`\rho \le R`, the principal value exponentiates to the chord
+ratio times $`\exp(i \cdot \operatorname{crossingAngle}(\gamma, t_0))`, which is the factor the
+sector product {lean}`cf` gains at {lean}`t₀`. -/
 private theorem exists_hasCauchyPVAt_exp_mul_eq_of_crossing_window {γ : ℝ → ℂ} {a b : ℝ} {s : ℂ}
     {T : Finset ℝ} (h_imm : IsPwC1ImmersionOn γ a b) (hab : a ≤ b)
     (hT : ∀ t, t ∈ T ↔ t ∈ Icc a b ∧ γ t = s) {cf : ℝ → ℂ} {t₀ ρ R : ℝ} {L_R L_L : ℂ}
@@ -216,18 +226,18 @@ private theorem exists_hasCauchyPVAt_exp_mul_eq_of_crossing_window {γ : ℝ →
     exp_log_norm_add_arg_eq_mul_exp_crossingAngle hL_L hL_R hw_L hw_R h_tend_R h_tend_L]
   field_simp
 
-/-- **The winding number of a closed immersion exponentiates to its crossing angles.** For a
-closed piecewise-`C¹` immersion `γ` on `[a, b]` whose basepoint avoids `s`, and a finset `T`
-listing exactly the parameters where `γ` meets `s`,
+/-- *The winding number of a closed immersion exponentiates to its crossing angles.* For a closed
+piecewise-$`C^1` immersion {lean}`γ` on $`[a, b]` whose basepoint avoids {lean}`s`, and a finset
+{lean}`T` listing exactly the parameters where {lean}`γ` meets {lean}`s`,
 
-`exp (2πi · n_s(γ)) = exp (i · ∑_{t ∈ T} crossingAngle γ t)`.
+$`\exp(2\pi i \cdot n_s(\gamma)) = \exp(i \cdot \sum_{t \in T} \operatorname{crossingAngle}(\gamma, t))`.
 
-The principal value on the left is aggregated by cutting `[a, b]` into plain pieces, on which
-`γ` keeps a positive distance from `s`, and one window around each crossing. Exponentiated, a
-plain piece contributes the chord ratio of its endpoints, and a crossing window contributes
-that ratio times `exp (i · crossingAngle)`
-(`TauCeti.Contour.exp_log_norm_add_arg_eq_mul_exp_crossingAngle`); the ratios telescope, and
-closedness cancels the two ends. With `T = ∅` this is the endpoint-ratio proof of
+The principal value on the left is aggregated by cutting $`[a, b]` into plain pieces, on which
+{lean}`γ` keeps a positive distance from {lean}`s`, and one window around each crossing.
+Exponentiated, a plain piece contributes the chord ratio of its endpoints, and a crossing window
+contributes that ratio times $`\exp(i \cdot \operatorname{crossingAngle})`
+({name}`TauCeti.Contour.exp_log_norm_add_arg_eq_mul_exp_crossingAngle`); the ratios telescope, and
+closedness cancels the two ends. With $`T = \emptyset` this is the endpoint-ratio proof of
 integrality. -/
 theorem IsPwC1ImmersionOn.exp_two_pi_I_mul_windingNumber_eq_exp_sum_crossingAngle
     {γ : ℝ → ℂ} {a b : ℝ} {s : ℂ} {T : Finset ℝ}
@@ -287,21 +297,23 @@ theorem IsPwC1ImmersionOn.exp_two_pi_I_mul_windingNumber_eq_exp_sum_crossingAngl
     mul_right_cancel₀ (sub_ne_zero.mpr hbase) (by rw [he]; ring)
   rw [hprod, hcf, ← Complex.exp_sum, ← Finset.sum_mul, Complex.ofReal_sum]
 
-/-- **Hungerbühler–Wasem Proposition 2.2, modulo the integer.** For a closed piecewise-`C¹`
-immersion `γ` on `[a, b]` whose basepoint avoids `s`, and a finset `T` listing exactly the
-parameters where `γ` meets `s`, the generalized winding number is an integer plus the crossing
-angles over `2π`:
+/-- *Hungerbühler–Wasem Proposition 2.2, modulo the integer.* For a closed piecewise-$`C^1`
+immersion {lean}`γ` on $`[a, b]` whose basepoint avoids {lean}`s`, and a finset {lean}`T` listing
+exactly the parameters where {lean}`γ` meets {lean}`s`, the generalized winding number is an integer
+plus the crossing angles over $`2\pi`:
 
-`n_s(γ) = k + (∑_{t ∈ T} crossingAngle γ t) / 2π`.
+$`n_s(\gamma) = k + (\sum_{t \in T} \operatorname{crossingAngle}(\gamma, t)) / 2\pi`.
 
-In HW's decomposition `Λ = \tilde{\Lambda} + Γ₁ + ⋯ + Γₙ` the integer is
-`n_s(\tilde{\Lambda})`, the winding number of the curve obtained by excising the crossings and
-capping them off; that surgery is not performed here, so `k` is produced abstractly.
-Everything else is: the crossings' contribution is exactly their model-sector value `α_ℓ / 2π`.
+In HW's decomposition $`\Lambda = \tilde{\Lambda} + \Gamma_1 + \cdots + \Gamma_n` the integer is
+$`n_s(\tilde{\Lambda})`, the winding number of the curve obtained by excising the crossings and
+capping them off; that surgery is not performed here, so $`k` is produced abstractly. Everything
+else is: the crossings' contribution is exactly their model-sector value
+$`\alpha_{\mathcal{l}} / 2\pi`.
 
-With no crossings this is `AbsolutelyContinuousOnInterval.exists_int_windingNumber`, and with a
-single smooth crossing it gives the half-integral winding number of the half-residue regime
-(`exists_int_windingNumber_eq_add_card_div_two`). -/
+With no crossings this is {name}`AbsolutelyContinuousOnInterval.exists_int_windingNumber`, and with
+a single smooth crossing it gives the half-integral winding number of the half-residue regime
+({forward (full := TauCeti.Contour.IsPwC1ImmersionOn.exists_int_windingNumber_eq_add_card_div_two)}`exists_int_windingNumber_eq_add_card_div_two`).
+-/
 theorem IsPwC1ImmersionOn.exists_int_windingNumber_eq_add_sum_crossingAngle
     {γ : ℝ → ℂ} {a b : ℝ} {s : ℂ} {T : Finset ℝ}
     (h_imm : IsPwC1ImmersionOn γ a b) (hab : a ≤ b) (hclosed : γ a = γ b) (hbase : γ a ≠ s)
@@ -316,10 +328,10 @@ theorem IsPwC1ImmersionOn.exists_int_windingNumber_eq_add_sum_crossingAngle
   field_simp
   ring
 
-/-- **Hungerbühler–Wasem Proposition 2.2 against the canonical crossing set.** The form of
-`exists_int_windingNumber_eq_add_sum_crossingAngle` that takes its crossing finset from the
-finiteness of the crossing set of an immersion
-(`TauCeti.Contour.IsPwC1ImmersionOn.finite_crossings`) rather than from the caller. -/
+/-- *Hungerbühler–Wasem Proposition 2.2 against the canonical crossing set.* The form of
+{name (full := TauCeti.Contour.IsPwC1ImmersionOn.exists_int_windingNumber_eq_add_sum_crossingAngle)}`exists_int_windingNumber_eq_add_sum_crossingAngle`
+that takes its crossing finset from the finiteness of the crossing set of an immersion
+({name}`TauCeti.Contour.IsPwC1ImmersionOn.finite_crossings`) rather than from the caller. -/
 theorem IsPwC1ImmersionOn.exists_int_windingNumber_eq_add_sum_crossingAngle_toFinset
     {γ : ℝ → ℂ} {a b : ℝ} {s : ℂ}
     (h_imm : IsPwC1ImmersionOn γ a b) (hab : a ≤ b) (hclosed : γ a = γ b) (hbase : γ a ≠ s) :
@@ -329,11 +341,11 @@ theorem IsPwC1ImmersionOn.exists_int_windingNumber_eq_add_sum_crossingAngle_toFi
   h_imm.exists_int_windingNumber_eq_add_sum_crossingAngle hab hclosed hbase fun t => by
     rw [h_imm.mem_toFinset_finite_crossings_of_le hab]
 
-/-- **Every smooth crossing contributes `½`.** A crossing where the two one-sided tangents agree
-has angle `π` (`TauCeti.Contour.crossingAngle_eq_pi`), hence winding weight `π / 2π = ½`. So a
-closed immersion running smoothly through `s` exactly `n` times has winding number `n / 2` modulo
-an integer — in particular a single smooth crossing gives the `½` of the half-residue regime and
-of the valence formula's elliptic point `i`. -/
+/-- *Every smooth crossing contributes $`\frac{1}{2}`.* A crossing where the two one-sided tangents
+agree has angle $`\pi` ({name}`TauCeti.Contour.crossingAngle_eq_pi`), hence winding weight
+$`\pi / 2\pi = \frac{1}{2}`. So a closed immersion running smoothly through {lean}`s` exactly $`n`
+times has winding number $`n / 2` modulo an integer — in particular a single smooth crossing gives
+the $`\frac{1}{2}` of the half-residue regime and of the valence formula's elliptic point $`i`. -/
 theorem IsPwC1ImmersionOn.exists_int_windingNumber_eq_add_card_div_two
     {γ : ℝ → ℂ} {a b : ℝ} {s : ℂ} {T : Finset ℝ}
     (h_imm : IsPwC1ImmersionOn γ a b) (hab : a ≤ b) (hclosed : γ a = γ b) (hbase : γ a ≠ s)

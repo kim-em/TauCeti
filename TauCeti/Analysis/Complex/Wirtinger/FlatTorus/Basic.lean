@@ -21,80 +21,98 @@ import TauCeti.Analysis.SpecialFunctions.Exp.Periodic
 import TauCeti.LinearAlgebra.Complex.Determinant
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Integral.Rectangle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Cauchy–Riemann operator on a flat line bundle over a torus
 
-Let `ω₁, ω₂ ∈ ℂ` be linearly independent over `ℝ`, so that they span a lattice `Λ` and `ℂ / Λ` is a
-torus with its flat complex structure. A unitary character `χ : Λ → U(1)`,
-`χ(ω₁) = exp (2πiθ₁)`, `χ(ω₂) = exp (2πiθ₂)`, defines a flat Hermitian line bundle over `ℂ / Λ`,
-with holonomy `χ`. Its sections are the functions `u : ℂ → ℂ` with
+Let $`\omega_1, \omega_2 \in \mathbb{C}` be linearly independent over $`\mathbb{R}`, so that they
+span a lattice $`\Lambda` and $`\mathbb{C} / \Lambda` is a torus with its flat complex structure. A
+unitary character $`\chi : \Lambda \to U(1)`, $`\chi(\omega_1) = \exp(2\pi i \theta_1)`,
+$`\chi(\omega_2) = \exp(2\pi i \theta_2)`, defines a flat Hermitian line bundle over
+$`\mathbb{C} / \Lambda`, with holonomy $`\chi`. Its sections are the functions
+$`u : \mathbb{C} \to \mathbb{C}` with
 
-`u (z + ω₁) = exp (2πiθ₁) u z`,  `u (z + ω₂) = exp (2πiθ₂) u z`,
+$`u(z + \omega_1) = \exp(2\pi i \theta_1) u(z)`,  $`u(z + \omega_2) = \exp(2\pi i \theta_2) u(z)`,
 
-and its holomorphic structure is the Cauchy–Riemann operator `∂bar u`
-(`TauCeti.conjWirtingerDeriv u z 1`). The line bundle is trivial as a flat bundle exactly when
-`θ₁` and `θ₂` are integers. The `Cⁿ` sections form the submodule `TauCeti.flatLineSections`;
-`∂bar` preserves the smooth ones (`TauCeti.conjWirtingerDeriv_mem_flatLineSections`), on which
-it is the complex-linear map `TauCeti.flatLineConjWirtingerDerivₗ`. This file proves the a priori
-estimate behind the invertibility of `∂bar` on every nontrivial flat line: for every `C²` section
-`u`,
+and its holomorphic structure is the Cauchy–Riemann operator $`\partial\operatorname{bar}(u)`
+({name}`TauCeti.conjWirtingerDeriv` applied to $`u`, $`z` and $`1`). The line bundle is trivial as a
+flat bundle exactly when $`\theta_1` and $`\theta_2` are integers. The $`C^n` sections form the
+submodule {forward}`TauCeti.flatLineSections`; $`\bar\partial` preserves the smooth ones
+({forward}`TauCeti.conjWirtingerDeriv_mem_flatLineSections`), on which it is the complex-linear map
+{forward}`TauCeti.flatLineConjWirtingerDerivₗ`. This file proves the a priori estimate behind the
+invertibility of $`\bar\partial` on every nontrivial flat line: for every $`C^2` section $`u`,
 
-`π² / 2 · (‖θ₁‖ℤ² / |ω₁|² + ‖θ₂‖ℤ² / |ω₂|²) ∫_P |u|² ≤ ∫_P |∂bar u|²`
+$`\frac{\pi^2}{2} \left(\frac{\|\theta_1\|_{\mathbb{Z}}^2}{|\omega_1|^2} + \frac{\|\theta_2\|_{\mathbb{Z}}^2}{|\omega_2|^2}\right) \int_P |u|^2 \le \int_P |\bar\partial u|^2`
 
-(`TauCeti.mul_setIntegral_norm_sq_le_setIntegral_norm_conjWirtingerDeriv_sq`), where
-`‖θ‖ℤ = |θ - round θ|` is the distance to the nearest integer and the integrals are over the
-fundamental parallelogram `P = {s ω₁ + t ω₂ | s, t ∈ [0, 1]}`, written in the lattice coordinates
-`(s, t)`. The constant is positive exactly when the holonomy is nontrivial. The same estimate holds
-for the formal adjoint, the operator `∂`
-(`TauCeti.mul_setIntegral_norm_sq_le_setIntegral_norm_wirtingerDeriv_sq`). For the square lattice
-`ω₁ = 1`, `ω₂ = i` the constant is `π² (‖θ₁‖ℤ² + ‖θ₂‖ℤ²) / 2`.
+({forward}`TauCeti.mul_setIntegral_norm_sq_le_setIntegral_norm_conjWirtingerDeriv_sq`), where
+$`\|\theta\|_{\mathbb{Z}} = |\theta - \operatorname{round}(\theta)|` is the distance to the nearest
+integer and the integrals are over the fundamental parallelogram
+$`P = \{s \omega_1 + t \omega_2 \mid s, t \in [0, 1]\}`, written in the lattice coordinates
+$`(s, t)`. The constant is positive exactly when the holonomy is nontrivial. The same estimate holds
+for the formal adjoint, the operator $`\partial`
+({forward}`TauCeti.mul_setIntegral_norm_sq_le_setIntegral_norm_wirtingerDeriv_sq`). For the square
+lattice $`\omega_1 = 1`, $`\omega_2 = i` the constant is
+$`\pi^2 (\|\theta_1\|\mathbb{Z}^2 + \|\theta_2\|\mathbb{Z}^2) / 2`.
 
-If the holonomy has infinite image, that is if `θ₁` or `θ₂` is irrational, then every power of
-the line and every pullback to a finite cover of the torus is again a nontrivial flat line
-(`TauCeti.notMem_range_intCast_or_notMem_range_intCast_of_irrational`). A section of the `j`-th
-power pulled back to the cover with lattice basis `a ω₁ + b ω₂, c ω₁ + d ω₂`, `a d - b c ≠ 0`,
-is twisted by `j (a θ₁ + b θ₂)` and `j (c θ₁ + d θ₂)`
-(`TauCeti.flatLineSections_le_intCast_mul_add`,
-`TauCeti.flatLineSections_intCast_mul_le_intCast_mul_add`). The new basis is again linearly
-independent (`TauCeti.im_conj_ofReal_mul_add_mul_ofReal_mul_add_ne_zero`), and the constant of the
-estimate stays positive (`TauCeti.pi_sq_div_two_mul_sq_abs_sub_round_div_add_pos`). So the
-estimates for `∂bar` and for `∂` hold with a positive constant on every power and finite cover:
-`TauCeti.exists_pos_mul_setIntegral_norm_sq_le_setIntegral_norm_conjWirtingerDeriv_sq_of_irrational`
-and `TauCeti.exists_pos_mul_setIntegral_norm_sq_le_setIntegral_norm_wirtingerDeriv_sq_of_irrational`
+If the holonomy has infinite image, that is if $`\theta_1` or $`\theta_2` is irrational, then every
+power of the line and every pullback to a finite cover of the torus is again a nontrivial flat line
+({name}`TauCeti.notMem_range_intCast_or_notMem_range_intCast_of_irrational`). A section of the
+$`j`-th power pulled back to the cover with lattice basis
+$`a \omega_1 + b \omega_2, c \omega_1 + d \omega_2`, $`a d - b c \ne 0`, is twisted by
+$`j (a \theta_1 + b \theta_2)` and $`j (c \theta_1 + d \theta_2)`
+({forward}`TauCeti.flatLineSections_le_intCast_mul_add`,
+{forward}`TauCeti.flatLineSections_intCast_mul_le_intCast_mul_add`). The new basis is again linearly
+independent ({name}`TauCeti.im_conj_ofReal_mul_add_mul_ofReal_mul_add_ne_zero`), and the constant of
+the estimate stays positive ({forward}`TauCeti.pi_sq_div_two_mul_sq_abs_sub_round_div_add_pos`). So
+the estimates for $`\bar\partial` and for $`\partial` hold with a positive constant on every power
+and finite cover:
+{forward}`TauCeti.exists_pos_mul_setIntegral_norm_sq_le_setIntegral_norm_conjWirtingerDeriv_sq_of_irrational`
+and
+{forward}`TauCeti.exists_pos_mul_setIntegral_norm_sq_le_setIntegral_norm_wirtingerDeriv_sq_of_irrational`
 are their versions with an existential constant. This is the leading-order model in Taubes's
 construction of Seiberg–Witten solutions near a square-zero pseudoholomorphic torus with a flat
-normal bundle of irrational holonomy, where the leading inverse acts on the powers `N ^ j` of the
+normal bundle of irrational holonomy, where the leading inverse acts on the powers $`N^j` of the
 normal line.
 
-Integration by parts over the fundamental domain rests on one periodicity: for `C¹` sections `u`
-and `φ` twisted by the same unit complex number along `ω₁`, the function `u conj φ` is periodic in
-the first lattice coordinate, so its derivative along `ω₁` integrates to zero
-(`TauCeti.setIntegral_fderiv_mul_conj_add_mul_conj_fderiv_eq_zero`). Derivatives of sections are
-again sections of the same line (`TauCeti.fderiv_add_eq_smul`,
-`TauCeti.wirtingerDeriv_add_apply_one_eq_mul`, `TauCeti.conjWirtingerDeriv_add_apply_one_eq_mul`).
+Integration by parts over the fundamental domain rests on one periodicity: for $`C^1` sections $`u`
+and $`\varphi` twisted by the same unit complex number along $`\omega_1`, the function
+$`u \operatorname{conj}(\varphi)` is periodic in the first lattice coordinate, so its derivative
+along $`\omega_1` integrates to zero
+({forward}`TauCeti.setIntegral_fderiv_mul_conj_add_mul_conj_fderiv_eq_zero`). Derivatives of
+sections are again sections of the same line ({name}`TauCeti.fderiv_add_eq_smul`,
+{forward}`TauCeti.wirtingerDeriv_add_apply_one_eq_mul`,
+{forward}`TauCeti.conjWirtingerDeriv_add_apply_one_eq_mul`).
 
 ## Proof
 
-Write `v (s, t) = u (s ω₁ + t ω₂)`, `A = ∂_s v` and `B = ∂_t v`. Eliminating `∂u` from
-`A = ω₁ ∂u + conj ω₁ ∂bar u` and `B = ω₂ ∂u + conj ω₂ ∂bar u` gives
-`2 i D ∂bar u = ω₂ A - ω₁ B` with `D = Im (conj ω₁ ω₂) ≠ 0`, hence
+Write $`v(s, t) = u(s \omega_1 + t \omega_2)`, $`A = \partial_s v` and $`B = \partial_t v`.
+Eliminating $`\partial u` from
+$`A = \omega_1 \partial u + \operatorname{conj}(\omega_1) \partial\operatorname{bar}(u)` and
+$`B = \omega_2 \partial u + \operatorname{conj}(\omega_2) \partial\operatorname{bar}(u)` gives
+$`2 i D \partial\operatorname{bar}(u) = \omega_2(A) - \omega_1(B)` with
+$`D = \operatorname{Im}(\operatorname{conj}(\omega_1, \omega_2)) \ne 0`, hence
 
-`4 D² |∂bar u|² = |ω₂|² |A|² + |ω₁|² |B|² - 2 Re (conj ω₁ ω₂) Re (A conj B) + 2 D Im (A conj B)`.
+$`4 D^2 |\bar\partial u|^2 = |\omega_2|^2 |A|^2 + |\omega_1|^2 |B|^2 - 2 \operatorname{Re}(\operatorname{conj}(\omega_1) \omega_2) \operatorname{Re}(A \operatorname{conj}(B)) + 2 D \operatorname{Im}(A \operatorname{conj}(B))`.
 
-The last term integrates to zero over the fundamental domain: `2 i Im (A conj B)` is
-`∂_s (v conj B) - ∂_t (v conj A)` by symmetry of second derivatives, and `v conj B` and `v conj A`
-are periodic because the twists have modulus one. The remaining terms are bounded below pointwise
-by `D² / 2 · (|A|² / |ω₁|² + |B|² / |ω₂|²)`, and on each coordinate line the twisted Wirtinger
-inequality (`TauCeti.mul_integral_norm_sq_le_integral_norm_sq_of_eq_exp_mul`) bounds
-`∫ |A|²` and `∫ |B|²` below by `(2π ‖θ₁‖ℤ)² ∫ |v|²` and `(2π ‖θ₂‖ℤ)² ∫ |v|²`. Fubini's theorem
-assembles the lines.
+The last term integrates to zero over the fundamental domain:
+$`2 i \operatorname{Im}(A \operatorname{conj}(B))` is
+$`\partial_s (v \operatorname{conj}(B)) - \partial_t (v \operatorname{conj}(A))` by symmetry of
+second derivatives, and $`v \operatorname{conj}(B)` and $`v \operatorname{conj}(A)` are periodic
+because the twists have modulus one. The remaining terms are bounded below pointwise by
+$`\frac{D^2}{2} \left(\frac{|A|^2}{|\omega_1|^2} + \frac{|B|^2}{|\omega_2|^2}\right)`, and on each
+coordinate line the twisted Wirtinger inequality
+({name}`TauCeti.mul_integral_norm_sq_le_integral_norm_sq_of_eq_exp_mul`) bounds $`\int |A|^2` and
+$`\int |B|^2` below by $`(2\pi \|\theta_1\|_{\mathbb{Z}})^2 \int |v|^2` and
+$`(2\pi \|\theta_2\|_{\mathbb{Z}})^2 \int |v|^2`. Fubini's theorem assembles the lines.
 
 ## References
 
-* C. H. Taubes, *Gr ⇒ SW: from pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: from pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*,
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_,
   J. Differential Geom. 44 (1996), 818–893.
 -/
 
@@ -109,16 +127,17 @@ variable {u : ℂ → ℂ} {ω₁ ω₂ χ₁ χ₂ : ℂ} {θ₁ θ₂ : ℝ}
 
 /-! ### Smooth sections of a flat line and the Cauchy–Riemann operator -/
 
-/-- If `u (z + ω) = χ u z`, then also `∂u (z + ω) = χ ∂u z`: the Wirtinger derivative of a
-section of a flat line is a section of the same line. -/
+/-- If $`u (z + \omega) = \chi u z`, then also $`\partial u (z + \omega) = \chi \partial u z`: the
+Wirtinger derivative of a section of a flat line is a section of the same line. -/
 theorem wirtingerDeriv_add_apply_one_eq_mul {ω χ : ℂ} (h : ∀ z, u (z + ω) = χ * u z) (z : ℂ) :
     wirtingerDeriv u (z + ω) 1 = χ * wirtingerDeriv u z 1 := by
   simp only [wirtingerDeriv_apply, fderiv_add_eq_smul (𝕜 := ℝ) (a := χ) h, smul_apply,
     smul_eq_mul]
   ring
 
-/-- If `u (z + ω) = χ u z`, then also `∂bar u (z + ω) = χ ∂bar u z`: the conjugate Wirtinger
-derivative of a section of a flat line is a section of the same line. -/
+/-- If $`u (z + \omega) = \chi u z`, then also
+$`\partial\operatorname{bar}(u, z + \omega) = \chi \partial\operatorname{bar}(u, z)`: the conjugate
+Wirtinger derivative of a section of a flat line is a section of the same line. -/
 theorem conjWirtingerDeriv_add_apply_one_eq_mul {ω χ : ℂ} (h : ∀ z, u (z + ω) = χ * u z)
     (z : ℂ) : conjWirtingerDeriv u (z + ω) 1 = χ * conjWirtingerDeriv u z 1 := by
   simp only [conjWirtingerDeriv_apply, fderiv_add_eq_smul (𝕜 := ℝ) (a := χ) h, smul_apply,
@@ -129,9 +148,11 @@ section Sections
 
 open scoped ContDiff
 
-/-- The `Cⁿ` sections of the flat line over `ℂ / (ℤ ω₁ + ℤ ω₂)` with holonomy `exp (2πiθ₁)`,
-`exp (2πiθ₂)` along `ω₁`, `ω₂`: the `Cⁿ` functions `u : ℂ → ℂ` with
-`u (z + ω₁) = exp (2πiθ₁) u z` and `u (z + ω₂) = exp (2πiθ₂) u z`. -/
+/-- The $`C^n` sections of the flat line over
+$`\mathbb{C} / (\mathbb{Z} \omega_1 + \mathbb{Z} \omega_2)` with holonomy $`\exp(2\pi i \theta_1)`,
+$`\exp(2\pi i \theta_2)` along {lean}`ω₁`, {lean}`ω₂`: the $`C^n` functions
+$`u : \mathbb{C} \to \mathbb{C}` with $`u(z + \omega_1) = \exp(2\pi i \theta_1) u(z)` and
+$`u(z + \omega_2) = \exp(2\pi i \theta_2) u(z)`. -/
 def flatLineSections (n : WithTop ℕ∞) (ω₁ ω₂ : ℂ) (θ₁ θ₂ : ℝ) : Submodule ℂ (ℂ → ℂ) where
   carrier := {u | ContDiff ℝ n u ∧ (∀ z, u (z + ω₁) = exp (2 * π * θ₁ * I) * u z) ∧
     ∀ z, u (z + ω₂) = exp (2 * π * θ₂ * I) * u z}
@@ -143,7 +164,7 @@ def flatLineSections (n : WithTop ℕ∞) (ω₁ ω₂ : ℂ) (θ₁ θ₂ : ℝ
     ⟨hu.1.const_smul c, fun z ↦ by simp [hu.2.1, mul_left_comm],
       fun z ↦ by simp [hu.2.2, mul_left_comm]⟩
 
-/-- Membership in `flatLineSections`, unfolded. -/
+/-- Membership in {name}`flatLineSections`, unfolded. -/
 @[simp]
 theorem mem_flatLineSections {n : WithTop ℕ∞} :
     u ∈ flatLineSections n ω₁ ω₂ θ₁ θ₂ ↔ ContDiff ℝ n u ∧
@@ -151,20 +172,20 @@ theorem mem_flatLineSections {n : WithTop ℕ∞} :
       ∀ z, u (z + ω₂) = exp (2 * π * θ₂ * I) * u z :=
   Iff.rfl
 
-/-- A `Cⁿ` section of a flat line is `Cⁿ`. -/
+/-- A $`C^n` section of a flat line is $`C^n`. -/
 theorem contDiff_of_mem_flatLineSections {n : WithTop ℕ∞}
     (hu : u ∈ flatLineSections n ω₁ ω₂ θ₁ θ₂) : ContDiff ℝ n u :=
   (mem_flatLineSections.1 hu).1
 
-/-- A `Cⁿ` section of a flat line is a `Cᵐ` section for every `m ≤ n`. -/
+/-- A $`C^n` section of a flat line is a $`C^m` section for every $`m \le n`. -/
 theorem flatLineSections_antitone :
     Antitone fun n : WithTop ℕ∞ ↦ flatLineSections n ω₁ ω₂ θ₁ θ₂ :=
   fun _ _ hmn _ hu ↦
     mem_flatLineSections.2 ⟨(contDiff_of_mem_flatLineSections hu).of_le hmn,
       (mem_flatLineSections.1 hu).2⟩
 
-/-- If `u (z + w) = exp (2πiθ) u z`, then `u (z + k w) = exp (2πi kθ) u z` for every integer
-`k`. -/
+/-- If $`u(z + w) = \exp(2\pi i \theta) u(z)`, then $`u(z + k w) = \exp(2\pi i k\theta) u(z)` for
+every integer {lean}`k`. -/
 private theorem apply_add_intCast_mul_eq_exp_mul {w : ℂ} {θ : ℝ}
     (h : ∀ z, u (z + w) = exp (2 * π * θ * I) * u z) (k : ℤ) (z : ℂ) :
     u (z + k * w) = exp (2 * π * (k * θ) * I) * u z := by
@@ -176,10 +197,11 @@ private theorem apply_add_intCast_mul_eq_exp_mul {w : ℂ} {θ : ℝ}
   congr 2
   ring
 
-/-- **Sections over a finite cover.** A section of a flat line over `ℂ / (ℤ ω₁ + ℤ ω₂)` is a
-section of its pullback to the torus of the sublattice spanned by `a ω₁ + b ω₂` and
-`c ω₁ + d ω₂`, whose holonomy along these periods is `exp (2πi (a θ₁ + b θ₂))` and
-`exp (2πi (c θ₁ + d θ₂))`. -/
+/-- *Sections over a finite cover.* A section of a flat line over
+$`\mathbb{C} / (\mathbb{Z} \omega_1 + \mathbb{Z} \omega_2)` is a section of its pullback to the
+torus of the sublattice spanned by $`a \omega_1 + b \omega_2` and $`c \omega_1 + d \omega_2`, whose
+holonomy along these periods is $`\exp(2\pi i (a \theta_1 + b \theta_2))` and
+$`\exp(2\pi i (c \theta_1 + d \theta_2))`. -/
 theorem flatLineSections_le_intCast_mul_add (n : WithTop ℕ∞) (a b c d : ℤ) :
     flatLineSections n ω₁ ω₂ θ₁ θ₂ ≤ flatLineSections n (a * ω₁ + b * ω₂) (c * ω₁ + d * ω₂)
       (a * θ₁ + b * θ₂) (c * θ₁ + d * θ₂) := by
@@ -194,18 +216,20 @@ theorem flatLineSections_le_intCast_mul_add (n : WithTop ℕ∞) (a b c d : ℤ)
     ring
   exact mem_flatLineSections.2 ⟨hc, h a b, h c d⟩
 
-/-- **Sections of a power over a finite cover.** A section of the `j`-th power of a flat line
-over `ℂ / (ℤ ω₁ + ℤ ω₂)`, whose holonomy is `exp (2πi jθ₁)`, `exp (2πi jθ₂)`, is a section of
-the `j`-th power of its pullback to the torus of the sublattice spanned by `a ω₁ + b ω₂` and
-`c ω₁ + d ω₂`. These are the sections on which
-`TauCeti.bijective_flatLineConjWirtingerDerivₗ_of_irrational` inverts `∂bar`. -/
+/-- *Sections of a power over a finite cover.* A section of the {lean}`j`-th power of a flat line
+over $`\mathbb{C} / (\mathbb{Z} \omega_1 + \mathbb{Z} \omega_2)`, whose holonomy is
+$`\exp(2\pi i j\theta_1)`, $`\exp(2\pi i j\theta_2)`, is a section of the {lean}`j`-th power of its
+pullback to the torus of the sublattice spanned by $`a \omega_1 + b \omega_2` and
+$`c \omega_1 + d \omega_2`. These are the sections on which
+{name (scope := "TauCeti.Analysis.Complex.Wirtinger.FlatTorus.SmoothInverse")}`TauCeti.bijective_flatLineConjWirtingerDerivₗ_of_irrational`
+inverts $`\bar\partial`. -/
 theorem flatLineSections_intCast_mul_le_intCast_mul_add (n : WithTop ℕ∞) (j a b c d : ℤ) :
     flatLineSections n ω₁ ω₂ (j * θ₁) (j * θ₂) ≤
       flatLineSections n (a * ω₁ + b * ω₂) (c * ω₁ + d * ω₂) (j * (a * θ₁ + b * θ₂))
         (j * (c * θ₁ + d * θ₂)) := by
   convert flatLineSections_le_intCast_mul_add n a b c d using 2 <;> ring
 
-/-- `∂bar` maps smooth sections of a flat line to smooth sections of the same line. -/
+/-- $`\bar\partial` maps smooth sections of a flat line to smooth sections of the same line. -/
 theorem conjWirtingerDeriv_mem_flatLineSections (hu : u ∈ flatLineSections ∞ ω₁ ω₂ θ₁ θ₂) :
     (fun z ↦ conjWirtingerDeriv u z 1) ∈ flatLineSections ∞ ω₁ ω₂ θ₁ θ₂ := by
   obtain ⟨hc, hu₁, hu₂⟩ := mem_flatLineSections.1 hu
@@ -213,8 +237,9 @@ theorem conjWirtingerDeriv_mem_flatLineSections (hu : u ∈ flatLineSections ∞
     ⟨contDiff_iff_contDiffAt.2 fun z ↦ hc.contDiffAt.conjWirtingerDeriv_apply (by simp) 1,
       conjWirtingerDeriv_add_apply_one_eq_mul hu₁, conjWirtingerDeriv_add_apply_one_eq_mul hu₂⟩
 
-/-- The Cauchy–Riemann operator `∂bar` as a complex-linear map on the smooth sections of the flat
-line over `ℂ / (ℤ ω₁ + ℤ ω₂)` with holonomy `exp (2πiθ₁)`, `exp (2πiθ₂)`. -/
+/-- The Cauchy–Riemann operator $`\bar\partial` as a complex-linear map on the smooth sections of
+the flat line over $`\mathbb{C} / (\mathbb{Z} \omega_1 + \mathbb{Z} \omega_2)` with holonomy
+$`\exp(2\pi i \theta_1)`, $`\exp(2\pi i \theta_2)`. -/
 noncomputable def flatLineConjWirtingerDerivₗ (ω₁ ω₂ : ℂ) (θ₁ θ₂ : ℝ) :
     flatLineSections ∞ ω₁ ω₂ θ₁ θ₂ →ₗ[ℂ] flatLineSections ∞ ω₁ ω₂ θ₁ θ₂ where
   toFun u := ⟨fun z ↦ conjWirtingerDeriv u z 1, conjWirtingerDeriv_mem_flatLineSections u.property⟩
@@ -233,25 +258,25 @@ end Sections
 
 section Lines
 
-/-- The lattice coordinate line `s ↦ s ω₁ + t ω₂` has velocity `ω₁`. -/
+/-- The lattice coordinate line $`s \mapsto s \omega_1 + t \omega_2` has velocity {lean}`ω₁`. -/
 private theorem hasDerivAt_latticeCoord_fst (s t : ℝ) :
     HasDerivAt (fun s : ℝ ↦ (s : ℂ) * ω₁ + t * ω₂) ω₁ s := by
   simpa using ((hasDerivAt_id s).ofReal_comp.mul_const ω₁).add_const ((t : ℂ) * ω₂)
 
-/-- The lattice coordinate line `t ↦ s ω₁ + t ω₂` has velocity `ω₂`. -/
+/-- The lattice coordinate line $`t \mapsto s \omega_1 + t \omega_2` has velocity {lean}`ω₂`. -/
 private theorem hasDerivAt_latticeCoord_snd (s t : ℝ) :
     HasDerivAt (fun t : ℝ ↦ (s : ℂ) * ω₁ + t * ω₂) ω₂ t := by
   simpa using ((hasDerivAt_id t).ofReal_comp.mul_const ω₂).const_add ((s : ℂ) * ω₁)
 
-/-- The lattice coordinate map `(s, t) ↦ s ω₁ + t ω₂` is continuous. -/
+/-- The lattice coordinate map $`(s, t) \mapsto s \omega_1 + t \omega_2` is continuous. -/
 theorem continuous_ofReal_fst_mul_add_ofReal_snd_mul :
     Continuous fun p : ℝ × ℝ ↦ (p.1 : ℂ) * ω₁ + p.2 * ω₂ :=
   ((continuous_ofReal.comp continuous_fst).mul continuous_const).add
     ((continuous_ofReal.comp continuous_snd).mul continuous_const)
 
-/-- **Twisted Wirtinger inequality along the second lattice direction.** If `u` is `C¹` and
-`u (z + ω₂) = exp (2πiθ₂) u z`, the derivative of `u` along `ω₂` controls `u` in `L²` over the
-fundamental domain, in lattice coordinates. -/
+/-- *Twisted Wirtinger inequality along the second lattice direction.* If {lean}`u` is $`C^1` and
+$`u(z + \omega_2) = \exp(2\pi i \theta_2) u(z)`, the derivative of {lean}`u` along {lean}`ω₂`
+controls {lean}`u` in $`L^2` over the fundamental domain, in lattice coordinates. -/
 private theorem mul_setIntegral_norm_sq_le_snd (hu : ContDiff ℝ 1 u)
     (h₂ : ∀ z, u (z + ω₂) = exp (2 * π * θ₂ * I) * u z) :
     (2 * π * |θ₂ - round θ₂|) ^ 2 *
@@ -302,7 +327,7 @@ theorem setIntegral_comp_ofReal_fst_mul_add_ofReal_snd_mul_swap {E : Type*}
   rw [Measure.volume_eq_prod, ← setIntegral_prod_swap]
   simp only [Prod.fst_swap, Prod.snd_swap, add_comm]
 
-/-- **Twisted Wirtinger inequality along the first lattice direction**, by exchanging the two
+/-- *Twisted Wirtinger inequality along the first lattice direction*, by exchanging the two
 lattice vectors and the two coordinates. -/
 private theorem mul_setIntegral_norm_sq_le_fst (hu : ContDiff ℝ 1 u)
     (h₁ : ∀ z, u (z + ω₁) = exp (2 * π * θ₁ * I) * u z) :
@@ -317,8 +342,9 @@ end Lines
 
 section IntegrationByParts
 
-/-- The derivative `Du w conj φ + u conj (Dφ w)` of `u conj φ` in the direction `w` is continuous
-for `C¹` functions `u` and `φ`. -/
+/-- The derivative $`Du(w) \operatorname{conj}(\varphi) + u \operatorname{conj}(D\varphi(w))` of
+$`u \operatorname{conj}(\varphi)` in the direction {lean}`w` is continuous for $`C^1` functions
+{lean}`u` and {lean}`φ`. -/
 theorem continuous_fderiv_mul_conj_add_mul_conj_fderiv {φ : ℂ → ℂ} (hu : ContDiff ℝ 1 u)
     (hφ : ContDiff ℝ 1 φ) (w : ℂ) :
     Continuous fun z ↦ fderiv ℝ u z w * conj (φ z) + u z * conj (fderiv ℝ φ z w) := by
@@ -326,10 +352,11 @@ theorem continuous_fderiv_mul_conj_add_mul_conj_fderiv {φ : ℂ → ℂ} (hu : 
   have := hu.continuous; have := hφ.continuous
   fun_prop
 
-/-- **Integration by parts along the first lattice direction.** For `C¹` functions `u` and `φ`
-twisted by the same unit complex number `χ₁` along `ω₁`, the function `u conj φ` is periodic in
-the first lattice coordinate, so its derivative `Du ω₁ conj φ + u conj (Dφ ω₁)` integrates to zero
-over the fundamental domain. -/
+/-- *Integration by parts along the first lattice direction.* For $`C^1` functions {lean}`u` and
+{lean}`φ` twisted by the same unit complex number {lean}`χ₁` along {lean}`ω₁`, the function
+$`u \operatorname{conj}(\varphi)` is periodic in the first lattice coordinate, so its derivative
+$`Du(\omega_1) \operatorname{conj}(\varphi) + u \operatorname{conj}(D\varphi(\omega_1))` integrates
+to zero over the fundamental domain. -/
 theorem setIntegral_fderiv_mul_conj_add_mul_conj_fderiv_eq_zero {φ : ℂ → ℂ} (hu : ContDiff ℝ 1 u)
     (hφ : ContDiff ℝ 1 φ) (hχ₁ : ‖χ₁‖ = 1) (hu₁ : ∀ z, u (z + ω₁) = χ₁ * u z)
     (hφ₁ : ∀ z, φ (z + ω₁) = χ₁ * φ z) :
@@ -355,10 +382,11 @@ theorem setIntegral_fderiv_mul_conj_add_mul_conj_fderiv_eq_zero {φ : ℂ → �
   simp only [hL₁, hu₁, hφ₁, map_mul]
   linear_combination (u (L (0, t)) * conj (φ (L (0, t)))) * hconj
 
-/-- **A periodic potential.** Let `u` be `C²` with `u (z + ω₁) = χ₁ u z` for a unit complex
-number `χ₁`, and `v (s, t) = u (s ω₁ + t ω₂)`. For every direction `w`, the function
-`v conj (Du w)` is periodic in `s`, so its `s`-derivative `∂_s v conj (Du w) + v conj (D²u ω₁ w)`
-integrates to zero over the fundamental domain. -/
+/-- *A periodic potential.* Let {lean}`u` be $`C^2` with $`u (z + \omega_1) = \chi_1 u z` for a unit
+complex number {lean}`χ₁`, and $`v(s, t) = u(s \omega_1 + t \omega_2)`. For every direction
+{lean}`w`, the function $`v \operatorname{conj}(Du(w))` is periodic in $`s`, so its $`s`-derivative
+$`\partial_s v \operatorname{conj}(Du(w)) + v \operatorname{conj}(D^2u(\omega_1, w))` integrates to
+zero over the fundamental domain. -/
 private theorem setIntegral_potential_eq_zero (hu : ContDiff ℝ 2 u) (hχ₁ : ‖χ₁‖ = 1)
     (h₁ : ∀ z, u (z + ω₁) = χ₁ * u z) (w : ℂ) :
     ∫ p in Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1,
@@ -378,10 +406,12 @@ private theorem setIntegral_potential_eq_zero (hu : ContDiff ℝ 2 u) (hχ₁ : 
     fun z ↦ by simp [hdu₁]
   simpa only [hd] using h
 
-/-- **The imaginary part of the cross term integrates to zero.** For a `C²` function `u` twisted by
-unit complex numbers along `ω₁` and `ω₂`, with `A = ∂_s v`, `B = ∂_t v` and
-`v (s, t) = u (s ω₁ + t ω₂)`, the integral of `Im (A conj B)` over the fundamental domain
-vanishes: `2 i Im (A conj B) = ∂_s (v conj B) - ∂_t (v conj A)`, and both potentials are periodic.
+/-- *The imaginary part of the cross term integrates to zero.* For a $`C^2` function {lean}`u`
+twisted by unit complex numbers along {lean}`ω₁` and {lean}`ω₂`, with $`A = \partial_s v`,
+$`B = \partial_t v` and $`v(s, t) = u(s \omega_1 + t \omega_2)`, the integral of
+$`\operatorname{Im}(A \operatorname{conj}(B))` over the fundamental domain vanishes:
+$`2 i \operatorname{Im}(A \operatorname{conj}(B)) = \partial_s (v \operatorname{conj}(B)) - \partial_t (v \operatorname{conj}(A))`,
+and both potentials are periodic.
 -/
 private theorem setIntegral_im_mul_conj_eq_zero (hu : ContDiff ℝ 2 u) (hχ₁ : ‖χ₁‖ = 1)
     (hχ₂ : ‖χ₂‖ = 1) (h₁ : ∀ z, u (z + ω₁) = χ₁ * u z) (h₂ : ∀ z, u (z + ω₂) = χ₂ * u z) :
@@ -420,8 +450,9 @@ end IntegrationByParts
 
 section Estimate
 
-/-- The pointwise expansion of `|ω₂ A - ω₁ B|²`, written for `W` with `2 i D W = ω₂ A - ω₁ B`,
-`D = Im (conj ω₁ ω₂)`. -/
+/-- The pointwise expansion of $`|\omega_2 A - \omega_1 B|^2`, written for {lean}`W` with
+$`2 i D W = \omega_2 A - \omega_1 B`,
+$`D = \operatorname{Im}(\operatorname{conj}(\omega_1, \omega_2))`. -/
 private theorem four_mul_sq_mul_norm_sq_eq_of_mul_eq {W A B : ℂ}
     (hW : W * (2 * I * (conj ω₁ * ω₂).im) = ω₂ * A - ω₁ * B) :
     4 * (conj ω₁ * ω₂).im ^ 2 * ‖W‖ ^ 2 = ‖ω₂‖ ^ 2 * ‖A‖ ^ 2 + ‖ω₁‖ ^ 2 * ‖B‖ ^ 2 -
@@ -431,8 +462,10 @@ private theorem four_mul_sq_mul_norm_sq_eq_of_mul_eq {W A B : ℂ}
     I_re, I_im, ofReal_re, ofReal_im, re_ofNat, im_ofNat] at h ⊢
   linear_combination h
 
-/-- The pointwise expansion of `|conj ω₂ A - conj ω₁ B|²`, written for `W` with
-`-2 i D W = conj ω₂ A - conj ω₁ B`, `D = Im (conj ω₁ ω₂)`. -/
+/-- The pointwise expansion of
+$`|\operatorname{conj}(\omega_2) A - \operatorname{conj}(\omega_1) B|^2`, written for {lean}`W` with
+$`-2 i D W = \operatorname{conj}(\omega_2, A) - \operatorname{conj}(\omega_1, B)`,
+$`D = \operatorname{Im}(\operatorname{conj}(\omega_1, \omega_2))`. -/
 private theorem four_mul_sq_mul_norm_sq_eq_of_mul_neg_eq {W A B : ℂ}
     (hW : W * -(2 * I * (conj ω₁ * ω₂).im) = conj ω₂ * A - conj ω₁ * B) :
     4 * (conj ω₁ * ω₂).im ^ 2 * ‖W‖ ^ 2 = ‖ω₂‖ ^ 2 * ‖A‖ ^ 2 + ‖ω₁‖ ^ 2 * ‖B‖ ^ 2 -
@@ -446,9 +479,11 @@ private theorem four_mul_sq_mul_norm_sq_eq_of_mul_neg_eq {W A B : ℂ}
   rw [norm_conj, norm_conj, norm_conj, ← map_mul, conj_re, conj_im] at h
   linear_combination h
 
-/-- The pointwise lower bound for the real part of the expansion: with `D = Im (conj ω₁ ω₂) ≠ 0`,
-`|ω₂|² |A|² + |ω₁|² |B|² - 2 Re (conj ω₁ ω₂) Re (A conj B)` is at least
-`D² / 2 · (|A|² / |ω₁|² + |B|² / |ω₂|²)`. -/
+/-- The pointwise lower bound for the real part of the expansion: with
+$`D = \operatorname{Im}(\operatorname{conj}(\omega_1, \omega_2)) \ne 0`,
+$`|\omega_2|^2 |A|^2 + |\omega_1|^2 |B|^2 - 2 \operatorname{Re}(\operatorname{conj}(\omega_1) \omega_2) \operatorname{Re}(A \operatorname{conj}(B))`
+is at least $`\frac{D^2}{2} \left(\frac{|A|^2}{|\omega_1|^2} + \frac{|B|^2}{|\omega_2|^2}\right)`.
+-/
 private theorem le_norm_sq_mul_add_norm_sq_mul_sub (hω : (conj ω₁ * ω₂).im ≠ 0) (A B : ℂ) :
     (conj ω₁ * ω₂).im ^ 2 / 2 * (‖A‖ ^ 2 / ‖ω₁‖ ^ 2 + ‖B‖ ^ 2 / ‖ω₂‖ ^ 2) ≤
       ‖ω₂‖ ^ 2 * ‖A‖ ^ 2 + ‖ω₁‖ ^ 2 * ‖B‖ ^ 2 - 2 * (conj ω₁ * ω₂).re * (A * conj B).re := by
@@ -546,8 +581,8 @@ private theorem mul_setIntegral_le_setIntegral_sub (hu : ContDiff ℝ 1 u)
       rw [integral_const_mul, integral_add hA' hB', integral_div, integral_div]
     _ ≤ _ := hmono
 
-/-- The common lower bound for `∂bar` and `∂`: if `4 D² ∫ |W|²` equals the integral of the real part
-of the expansion, it dominates `∫ |u|²`. -/
+/-- The common lower bound for $`\bar\partial` and $`\partial`: if $`4 D^2 \int |W|^2` equals the
+integral of the real part of the expansion, it dominates $`\int |u|^2`. -/
 private theorem mul_setIntegral_le_of_four_mul (hD : (conj ω₁ * ω₂).im ≠ 0) {W : ℝ × ℝ → ℂ}
     {G : ℝ × ℝ → ℝ} {V : ℝ}
     (hlow : (conj ω₁ * ω₂).im ^ 2 / 2 * (4 * π ^ 2) *
@@ -563,9 +598,10 @@ private theorem mul_setIntegral_le_of_four_mul (hD : (conj ω₁ * ω₂).im ≠
   refine le_of_eq_of_le ?_ hlow
   ring
 
-/-- **The estimate from a pointwise identity.** If `4 D² |W|²` equals the real part of the expansion
-plus `ε` times its imaginary part `2 D Im (A conj B)`, then `∫ |W|²` dominates `∫ |u|²`, since the
-imaginary part integrates to zero. -/
+/-- *The estimate from a pointwise identity.* If $`4 D^2 |W|^2` equals the real part of the
+expansion plus {lean}`ε` times its imaginary part
+$`2 D \operatorname{Im}(A \operatorname{conj}(B))`, then $`\int |W|^2` dominates $`\int |u|^2`,
+since the imaginary part integrates to zero. -/
 private theorem mul_setIntegral_norm_sq_le_of_four_mul_sq_mul_norm_sq_eq (hu : ContDiff ℝ 2 u)
     (hω : (conj ω₁ * ω₂).im ≠ 0)
     (h₁ : ∀ z, u (z + ω₁) = exp (2 * π * θ₁ * I) * u z)
@@ -601,12 +637,13 @@ private theorem mul_setIntegral_norm_sq_le_of_four_mul_sq_mul_norm_sq_eq (hu : C
     (hIc.continuousOn.integrableOn_compact hR), integral_const_mul, integral_const_mul, him,
     mul_zero, mul_zero, add_zero]
 
-/-- **The Cauchy–Riemann operator on a flat line over a torus is coercive.** Let `ω₁, ω₂` be
-linearly independent over `ℝ`, and let `u` be a `C²` section of the flat line with holonomy
-`exp (2πiθ₁)`, `exp (2πiθ₂)` along `ω₁`, `ω₂`. Then, over the fundamental parallelogram in lattice
-coordinates,
-`π² / 2 · (‖θ₁‖ℤ² / |ω₁|² + ‖θ₂‖ℤ² / |ω₂|²) ∫ |u|² ≤ ∫ |∂bar u|²`, with `‖θ‖ℤ = |θ - round θ|`.
-The constant is positive exactly when the holonomy is nontrivial. -/
+/-- *The Cauchy–Riemann operator on a flat line over a torus is coercive.* Let $`\omega_1, \omega_2`
+be linearly independent over $`\mathbb{R}`, and let {lean}`u` be a $`C^2` section of the flat line
+with holonomy $`\exp(2\pi i \theta_1)`, $`\exp(2\pi i \theta_2)` along {lean}`ω₁`, {lean}`ω₂`. Then,
+over the fundamental parallelogram in lattice coordinates,
+$`\frac{\pi^2}{2} \left(\frac{\|\theta_1\|_{\mathbb{Z}}^2}{|\omega_1|^2} + \frac{\|\theta_2\|_{\mathbb{Z}}^2}{|\omega_2|^2}\right) \int |u|^2 \le \int |\bar\partial u|^2`,
+with $`\|\theta\|_{\mathbb{Z}} = |\theta - \operatorname{round}(\theta)|`. The constant is positive
+exactly when the holonomy is nontrivial. -/
 theorem mul_setIntegral_norm_sq_le_setIntegral_norm_conjWirtingerDeriv_sq (hu : ContDiff ℝ 2 u)
     (hω : (conj ω₁ * ω₂).im ≠ 0)
     (h₁ : ∀ z, u (z + ω₁) = exp (2 * π * θ₁ * I) * u z)
@@ -622,9 +659,9 @@ theorem mul_setIntegral_norm_sq_le_setIntegral_norm_conjWirtingerDeriv_sq (hu : 
   refine four_mul_sq_mul_norm_sq_eq_of_mul_eq ?_
   simpa only [smul_eq_mul, mul_comm] using smul_conjWirtingerDeriv_apply_one_eq_sub u ω₁ ω₂ z
 
-/-- **The adjoint estimate.** Under the hypotheses of
-`TauCeti.mul_setIntegral_norm_sq_le_setIntegral_norm_conjWirtingerDeriv_sq`, the operator `∂`,
-the formal adjoint of `∂bar` up to sign, satisfies the same estimate. -/
+/-- *The adjoint estimate.* Under the hypotheses of
+{name}`TauCeti.mul_setIntegral_norm_sq_le_setIntegral_norm_conjWirtingerDeriv_sq`, the operator
+$`\partial`, the formal adjoint of $`\bar\partial` up to sign, satisfies the same estimate. -/
 theorem mul_setIntegral_norm_sq_le_setIntegral_norm_wirtingerDeriv_sq (hu : ContDiff ℝ 2 u)
     (hω : (conj ω₁ * ω₂).im ≠ 0)
     (h₁ : ∀ z, u (z + ω₁) = exp (2 * π * θ₁ * I) * u z)
@@ -645,7 +682,7 @@ end Estimate
 
 section Irrational
 
-/-- **The constant of the coercivity estimates is positive** when one of the two twists is not an
+/-- *The constant of the coercivity estimates is positive* when one of the two twists is not an
 integer and both lattice vectors are nonzero. -/
 theorem pi_sq_div_two_mul_sq_abs_sub_round_div_add_pos {x y : ℝ}
     (hxy : x ∉ range ((↑) : ℤ → ℝ) ∨ y ∉ range ((↑) : ℤ → ℝ)) (hω₁ : ω₁ ≠ 0) (hω₂ : ω₂ ≠ 0) :
@@ -678,11 +715,13 @@ private theorem im_conj_mul_ne_zero_and_pos_of_irrational (hθ : Irrational θ�
   · rintro h0
     simp [h0] at hne
 
-/-- **Coercivity of `∂bar` on the powers and finite covers of a flat line with infinite
-holonomy.** Let `ω₁, ω₂` be linearly independent and let `θ₁` or `θ₂` be irrational. For every
-nonzero integer `j` and every sublattice basis `a ω₁ + b ω₂, c ω₁ + d ω₂` with `a d - b c ≠ 0`,
-there is `C > 0` such that every `C²` section `u` of the `j`-th power of the line, pulled back to
-the torus of the sublattice, satisfies `C ∫ |u|² ≤ ∫ |∂bar u|²` over its fundamental domain. -/
+/-- *Coercivity of $`\bar\partial` on the powers and finite covers of a flat line with infinite
+holonomy.* Let $`\omega_1, \omega_2` be linearly independent and let {lean}`θ₁` or {lean}`θ₂` be
+irrational. For every nonzero integer {lean}`j` and every sublattice basis
+$`a \omega_1 + b \omega_2, c \omega_1 + d \omega_2` with $`a d - b c \ne 0`, there is $`C > 0` such
+that every $`C^2` section {lean}`u` of the {lean}`j`-th power of the line, pulled back to the torus
+of the sublattice, satisfies $`C \int |u|^2 \le \int |\bar\partial u|^2` over its fundamental
+domain. -/
 theorem exists_pos_mul_setIntegral_norm_sq_le_setIntegral_norm_conjWirtingerDeriv_sq_of_irrational
     (hu : ContDiff ℝ 2 u) (hθ : Irrational θ₁ ∨ Irrational θ₂) (hω : (conj ω₁ * ω₂).im ≠ 0)
     {j a b c d : ℤ} (hj : j ≠ 0) (hdet : a * d - b * c ≠ 0)
@@ -697,9 +736,9 @@ theorem exists_pos_mul_setIntegral_norm_sq_le_setIntegral_norm_conjWirtingerDeri
   have h := im_conj_mul_ne_zero_and_pos_of_irrational hθ hω hj hdet
   ⟨_, h.2, mul_setIntegral_norm_sq_le_setIntegral_norm_conjWirtingerDeriv_sq hu h.1 h₁ h₂⟩
 
-/-- **Coercivity of `∂` on the powers and finite covers of a flat line with infinite holonomy.**
-Under the same hypotheses as the estimate for `∂bar`, the formal adjoint `∂` satisfies
-`C ∫ |u|² ≤ ∫ |∂u|²` for some `C > 0`. -/
+/-- *Coercivity of $`\partial` on the powers and finite covers of a flat line with infinite
+holonomy.* Under the same hypotheses as the estimate for $`\bar\partial`, the formal adjoint
+$`\partial` satisfies $`C \int |u|^2 \le \int |\partial u|^2` for some $`C > 0`. -/
 theorem exists_pos_mul_setIntegral_norm_sq_le_setIntegral_norm_wirtingerDeriv_sq_of_irrational
     (hu : ContDiff ℝ 2 u) (hθ : Irrational θ₁ ∨ Irrational θ₂) (hω : (conj ω₁ * ω₂).im ≠ 0)
     {j a b c d : ℤ} (hj : j ≠ 0) (hdet : a * d - b * c ≠ 0)

@@ -13,36 +13,41 @@ public import Mathlib.Topology.Defs.Filter
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomial growth on vertical strips
 
-`TauCeti.HasVerticalStripGrowth f` says that on each bounded interval of real parts,
-`f` is bounded by a power of `1 + |Im s|` at sufficiently large absolute height.
+{forward_lean}`TauCeti.HasVerticalStripGrowth f` says that on each bounded interval of real parts,
+$`f` is bounded by a power of $`1 + |\operatorname{Im} s|` at sufficiently large absolute height.
 The height threshold depends on the strip: in particular, poles at nonzero heights
-need not obstruct this property. No regularity of `f` is required.
+need not obstruct this property. No regularity of $`f` is required.
 
 The property is stable under addition, finite sums, multiplication and affine pullbacks
-`s ↦ a * s + b` with a real dilation `a : ℝ` (whereas a non-real dilation rotates vertical strips
-into horizontal ones, so `exp (-I * s)` fails to have vertical-strip growth). Every function
-bounded on each closed vertical strip has it, as do the identity function and every complex
-polynomial (`Polynomial.hasVerticalStripGrowth_eval`). Since only large heights matter, the
-property passes between functions that agree above some height on each closed strip
-(`TauCeti.HasVerticalStripGrowth.congr_of_le_abs_im`). Bounds extend to
-degenerate strips, and real exponential functions provide nonconstant examples. Any function with
-vertical-strip growth decays faster than `exp (r * |Im s|)` for every `r > 0` uniformly on closed
-strips (`TauCeti.HasVerticalStripGrowth.tendsto_mul_exp_neg_mul_abs_im`), and this uniform
+$`s \mapsto a \cdot s + b` with a real dilation $`a : \mathbb{R}` (whereas a non-real dilation
+rotates vertical strips into horizontal ones, so $`\exp (-I \cdot s)` fails to have vertical-strip
+growth). Every function bounded on each closed vertical strip has it, as do the identity function
+and every complex polynomial ({forward}`Polynomial.hasVerticalStripGrowth_eval`). Since only large
+heights matter, the property passes between functions that agree above some height on each closed
+strip ({forward}`TauCeti.HasVerticalStripGrowth.congr_of_le_abs_im`). Bounds extend to degenerate
+strips, and real exponential functions provide nonconstant examples. Any function with
+vertical-strip growth decays faster than $`\exp (r \cdot |\operatorname{Im} s|)` for every $`r > 0`
+uniformly on closed strips
+({forward}`TauCeti.HasVerticalStripGrowth.tendsto_mul_exp_neg_mul_abs_im`), and this uniform
 exponential decay is preserved by Schwarz conjugation
-(`TauCeti.tendsto_conj_comp_conj_mul_exp_neg_mul_abs_im`). These facts allow
-growth estimates for completed and pole-cleared L-functions to be assembled from their factors.
+({forward}`TauCeti.tendsto_conj_comp_conj_mul_exp_neg_mul_abs_im`). These facts allow growth
+estimates for completed and pole-cleared L-functions to be assembled from their factors.
 
 A function with vertical-strip growth that is continuous on a closed strip is bounded there by a
-power of `1 + |Im s|` at every height, not only at large height.
+power of $`1 + |\operatorname{Im} s|` at every height, not only at large height.
 
-A bound `C (a (|Im s| + 2)) ^ B` on a closed strip of half-width `R` about `Re s = σ₀` gives the
-bound `C (|R| + 1) ^ B (a (|Im s₀| + 2)) ^ B` on the closed disc of radius `R` about each `s₀` on
-that line (`TauCeti.le_mul_rpow_mul_rpow_of_norm_sub_le`); this is the form of growth bounds used
-by Jensen's and Landau's lemmas on discs.
+A bound $`C (a (|\operatorname{Im} s| + 2))^B` on a closed strip of half-width $`R` about
+$`\operatorname{Re} s = \sigma_0` gives the bound
+$`C (|R| + 1)^B (a (|\operatorname{Im} s_0| + 2))^B` on the closed disc of radius $`R` about each
+$`s_0` on that line ({forward}`TauCeti.le_mul_rpow_mul_rpow_of_norm_sub_le`); this is the form of
+growth bounds used by Jensen's and Landau's lemmas on discs.
 -/
 
 public section
@@ -57,7 +62,7 @@ def HasVerticalStripGrowth (f : ℂ → ℂ) : Prop :=
     ∀ s : ℂ, s.re ∈ Set.Icc a b → T₀ ≤ |s.im| →
       ‖f s‖ ≤ C * (1 + |s.im|) ^ A
 
-/-- Unfolds `HasVerticalStripGrowth` into its quantifier form. -/
+/-- Unfolds {name}`HasVerticalStripGrowth` into its quantifier form. -/
 theorem hasVerticalStripGrowth_iff {f : ℂ → ℂ} :
     HasVerticalStripGrowth f ↔
       ∀ a b : ℝ, a < b → ∃ C : ℝ, 0 < C ∧ ∃ A : ℝ, 0 ≤ A ∧ ∃ T₀ : ℝ, 0 ≤ T₀ ∧
@@ -68,7 +73,7 @@ namespace HasVerticalStripGrowth
 
 variable {f g : ℂ → ℂ}
 
-/-- Growth bounds hold on every closed strip `a ≤ re s ≤ b` with `a ≤ b`,
+/-- Growth bounds hold on every closed strip $`a \le re s \le b` with $`a \le b`,
 including a single vertical line. -/
 theorem exists_bound (hf : HasVerticalStripGrowth f) {a b : ℝ} (hab : a ≤ b) :
     ∃ C : ℝ, 0 < C ∧ ∃ A : ℝ, 0 ≤ A ∧ ∃ T₀ : ℝ, 0 ≤ T₀ ∧
@@ -173,9 +178,9 @@ theorem sum {ι : Type*} {t : Finset ι} {F : ι → ℂ → ℂ}
     exact (h i (Finset.mem_insert_self i t)).add
       (ih fun j hj ↦ h j (Finset.mem_insert_of_mem hj))
 
-/-- **Growth bounds at every height.** If `f` has vertical-strip growth and is continuous on the
-closed strip `a ≤ re s ≤ b`, then `‖f s‖ ≤ C * (1 + |Im s|) ^ A` on the whole strip, for some
-`C > 0` and `A ≥ 0`. -/
+/-- *Growth bounds at every height.* If {lean}`f` has vertical-strip growth and is continuous on the
+closed strip $`a \le re s \le b`, then $`\|f(s)\| \le C \cdot (1 + |\operatorname{Im} s|)^A` on the
+whole strip, for some $`C > 0` and $`A \ge 0`. -/
 theorem exists_bound_of_continuousOn (hf : HasVerticalStripGrowth f) {a b : ℝ}
     (hc : ContinuousOn f {s : ℂ | s.re ∈ Set.Icc a b}) :
     ∃ C : ℝ, 0 < C ∧ ∃ A : ℝ, 0 ≤ A ∧ ∀ s : ℂ, s.re ∈ Set.Icc a b →
@@ -211,8 +216,9 @@ theorem hasVerticalStripGrowth_congr {f g : ℂ → ℂ} (h : ∀ s, f s = g s) 
     HasVerticalStripGrowth f ↔ HasVerticalStripGrowth g := by
   rw [funext h]
 
-/-- Vertical-strip growth depends only on values at large height: if `g` agrees with `f` on each
-closed strip above some height, then `g` has vertical-strip growth whenever `f` has. -/
+/-- Vertical-strip growth depends only on values at large height: if {lean}`g` agrees with {lean}`f`
+on each closed strip above some height, then {lean}`g` has vertical-strip growth whenever {lean}`f`
+has. -/
 theorem HasVerticalStripGrowth.congr_of_le_abs_im {f g : ℂ → ℂ} (hf : HasVerticalStripGrowth f)
     (h : ∀ a b : ℝ, a < b → ∃ T : ℝ, ∀ s : ℂ, s.re ∈ Set.Icc a b → T ≤ |s.im| → f s = g s) :
     HasVerticalStripGrowth g := by
@@ -222,7 +228,7 @@ theorem HasVerticalStripGrowth.congr_of_le_abs_im {f g : ℂ → ℂ} (hf : HasV
   exact ⟨C, hC, A, hA, max T₀ T, le_max_of_le_left hT₀, fun s hs ht ↦
     hT s hs ((le_max_right _ _).trans ht) ▸ hbound s hs ((le_max_left _ _).trans ht)⟩
 
-/-- Real exponentials `exp (r * s)` have vertical-strip growth. -/
+/-- Real exponentials $`\exp (r \cdot s)` have vertical-strip growth. -/
 theorem hasVerticalStripGrowth_cexp_ofReal_mul {r : ℝ} :
     HasVerticalStripGrowth (fun s : ℂ ↦ Complex.exp (r * s)) := by
   intro a b _
@@ -234,7 +240,7 @@ theorem hasVerticalStripGrowth_cexp_ofReal_mul {r : ℝ} :
   apply Real.exp_le_exp.mpr
   exact (le_abs_self _).trans (by rw [abs_mul]; gcongr)
 
-/-- For a positive integer `n` and real `c`, the powers `n ^ (c s)` have vertical-strip
+/-- For a positive integer {lean}`n` and real {lean}`c`, the powers $`n^{c s}` have vertical-strip
 growth. -/
 theorem hasVerticalStripGrowth_natCast_cpow_ofReal_mul {n : ℕ} (hn : n ≠ 0) (c : ℝ) :
     HasVerticalStripGrowth fun s : ℂ ↦ (n : ℂ) ^ ((c : ℂ) * s) :=
@@ -252,8 +258,8 @@ theorem hasVerticalStripGrowth_id : HasVerticalStripGrowth id := by
   rw [Real.rpow_one]
   nlinarith [abs_nonneg s.im, (abs_nonneg s.re).trans hre]
 
-/-- Pulling back along `s ↦ a * s + b` with a real dilation `a : ℝ` and complex shift `b : ℂ`
-preserves vertical-strip growth, including when `a = 0`. -/
+/-- Pulling back along $`s \mapsto a \cdot s + b` with a real dilation $`a : \mathbb{R}` and complex
+shift $`b : \mathbb{C}` preserves vertical-strip growth, including when $`a = 0`. -/
 theorem HasVerticalStripGrowth.comp_ofReal_mul_add {f : ℂ → ℂ} (hf : HasVerticalStripGrowth f)
     (a : ℝ) (b : ℂ) : HasVerticalStripGrowth (fun s ↦ f ((a : ℂ) * s + b)) := by
   rcases eq_or_ne a 0 with rfl | ha
@@ -308,8 +314,8 @@ theorem hasVerticalStripGrowth_comp_ofReal_mul_add_iff {f : ℂ → ℂ} {a : �
   field_simp
   ring
 
-/-- Non-real dilations need not preserve vertical-strip growth: `exp (-I * s)` grows as `exp t`
-along the imaginary axis `s = I * t`. -/
+/-- Non-real dilations need not preserve vertical-strip growth: $`\exp (-I \cdot s)` grows as
+$`\exp t` along the imaginary axis $`s = I \cdot t`. -/
 theorem not_hasVerticalStripGrowth_cexp_neg_I_mul :
     ¬ HasVerticalStripGrowth (fun s : ℂ ↦ Complex.exp (-Complex.I * s)) := by
   intro h
@@ -340,9 +346,11 @@ theorem not_hasVerticalStripGrowth_cexp_neg_I_mul :
 
 open Filter in
 open scoped Topology in
-/-- Any function bounded eventually for large `|Im z|` on `verticalClosedStrip a b` by
-`C * (1 + |z.im|) ^ p * exp (c * |z.im|)` with `c < r` satisfies
-`f z * exp (-(r * |z.im|)) → 0` as `|z.im| → ∞` uniformly in the strip. -/
+/-- Any function bounded eventually for large $`|\operatorname{Im} z|` on
+$`\operatorname{verticalClosedStrip}(a, b)` by
+$`C \cdot (1 + |\operatorname{Im} z|)^p \cdot \exp(c \cdot |\operatorname{Im} z|)` with $`c < r`
+satisfies $`f(z) \cdot \exp(-(r \cdot |\operatorname{Im} z|)) \to 0` as
+$`|\operatorname{Im} z| \to \infty` uniformly in the strip. -/
 theorem tendsto_mul_exp_neg_mul_abs_im_of_norm_le {f : ℂ → ℂ} {a b C p c r : ℝ}
     (hc : c < r)
     (hbound : ∀ᶠ z in comap (fun z : ℂ => |z.im|) atTop ⊓
@@ -380,8 +388,9 @@ theorem tendsto_mul_exp_neg_mul_abs_im_of_norm_le {f : ℂ → ℂ} {a b C p c r
 
 open Filter in
 open scoped Topology in
-/-- Any function with `HasVerticalStripGrowth` decays faster than `exp (r * |Im z|)` for any
-positive rate `r > 0`, uniformly on every closed vertical strip `verticalClosedStrip a b`. -/
+/-- Any function with {name}`HasVerticalStripGrowth` decays faster than
+$`\exp (r \cdot |\operatorname{Im} z|)` for any positive rate $`r > 0`, uniformly on every closed
+vertical strip $`\operatorname{verticalClosedStrip}(a, b)`. -/
 theorem HasVerticalStripGrowth.tendsto_mul_exp_neg_mul_abs_im {f : ℂ → ℂ}
     (hf : HasVerticalStripGrowth f) {r : ℝ} (hr : 0 < r) (a b : ℝ) :
     Tendsto (fun z : ℂ => f z * Real.exp (-(r * |z.im|)))
@@ -403,8 +412,9 @@ theorem HasVerticalStripGrowth.tendsto_mul_exp_neg_mul_abs_im {f : ℂ → ℂ}
 open Filter in
 open scoped ComplexConjugate Topology in
 /-- Conjugating input and output preserves uniform exponential decay along closed vertical strips:
-if `f z * exp (-(r * |z.im|)) → 0` as `|z.im| → ∞` uniformly on `verticalClosedStrip a b`, then
-the same holds for `fun z => conj (f (conj z))`. -/
+if $`f(z) \cdot \exp(-(r \cdot |\operatorname{Im} z|)) \to 0` as $`|\operatorname{Im} z| \to \infty`
+uniformly on $`\operatorname{verticalClosedStrip}(a, b)`, then the same holds for
+{lean}`fun z => conj (f (conj z))`. -/
 theorem tendsto_conj_comp_conj_mul_exp_neg_mul_abs_im {f : ℂ → ℂ} {a b r : ℝ}
     (hgrowth : Tendsto (fun z : ℂ => f z * Real.exp (-(r * |z.im|)))
       (comap (fun z : ℂ => |z.im|) atTop ⊓
@@ -431,10 +441,11 @@ theorem tendsto_conj_comp_conj_mul_exp_neg_mul_abs_im {f : ℂ → ℂ} {a b r :
   simp only [Function.comp_apply, map_mul, Complex.conj_ofReal, Complex.conj_im, abs_neg]
 
 
-/-- **From vertical strips to discs.** If `g s ≤ C (a (|Im s| + 2)) ^ B` on the closed strip
-`σ₀ - R ≤ Re s ≤ σ₀ + R`, with `C, a, B ≥ 0`, then
-`g w ≤ C (|R| + 1) ^ B (a (|Im s₀| + 2)) ^ B` on the closed disc of radius `R` about every `s₀`
-with `Re s₀ = σ₀`, since the height of `w` differs from that of `s₀` by at most `R`. -/
+/-- *From vertical strips to discs.* If $`g s \le C (a (|\operatorname{Im} s| + 2))^B` on the closed
+strip $`\sigma_0 - R \le \operatorname{Re} s \le \sigma_0 + R`, with $`C, a, B \ge 0`, then
+$`g w \le C (|R| + 1)^B (a (|\operatorname{Im} s_0| + 2))^B` on the closed disc of radius {lean}`R`
+about every {lean}`s₀` with $`\operatorname{Re} s_0 = \sigma_0`, since the height of {lean}`w`
+differs from that of {lean}`s₀` by at most {lean}`R`. -/
 theorem le_mul_rpow_mul_rpow_of_norm_sub_le {g : ℂ → ℝ} {σ₀ R C a B : ℝ} (hC : 0 ≤ C)
     (ha : 0 ≤ a) (hB : 0 ≤ B)
     (hg : ∀ s : ℂ, σ₀ - R ≤ s.re → s.re ≤ σ₀ + R → g s ≤ C * (a * (|s.im| + 2)) ^ B)

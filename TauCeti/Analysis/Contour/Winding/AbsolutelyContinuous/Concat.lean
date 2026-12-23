@@ -8,10 +8,12 @@ module
 public import TauCeti.Analysis.Contour.Winding.Number.AbsolutelyContinuous
 import TauCeti.Analysis.Contour.Winding.Number.Concat
 
+set_option doc.verso true
+
 /-!
 # Concatenation of winding numbers for absolutely continuous curves
 
-For an absolutely continuous curve avoiding a point `z` on two intervals sharing an endpoint, the
+For an absolutely continuous curve avoiding a point $`z` on two intervals sharing an endpoint, the
 winding number over the combined interval is the sum of the winding numbers on the two pieces, in
 either orientation.
 -/

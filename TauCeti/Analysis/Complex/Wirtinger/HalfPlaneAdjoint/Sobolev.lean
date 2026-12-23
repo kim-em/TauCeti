@@ -9,6 +9,8 @@ public import Mathlib.Basic.Complex.Basic
 public import TauCeti.Analysis.Sobolev.Trace.Green
 import TauCeti.MeasureTheory.Function.Holder
 
+set_option doc.verso true
+
 /-!
 # Sobolev Green pairing for the half-plane Cauchy–Riemann operator
 
@@ -18,12 +20,12 @@ coordinatewise for an arbitrary finite complex rank with its standard real bound
 
 This is the Sobolev (trace) version of McDuff–Salamon, Lemma C.1.9. The smooth counterpart, whose
 coordinate and sign conventions are followed here, is
-`TauCeti.setIntegral_im_pos_re_inner_cauchyRiemann` in
-`TauCeti.Analysis.Complex.Wirtinger.HalfPlaneAdjoint.Basic`.
+{name (scope := "TauCeti.Analysis.Complex.Wirtinger.HalfPlaneAdjoint.Basic")}`TauCeti.setIntegral_im_pos_re_inner_cauchyRiemann`
+in {module -checked}`TauCeti.Analysis.Complex.Wirtinger.HalfPlaneAdjoint.Basic`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
   Colloquium Publications 52, 2012, Lemma C.1.9.
 -/
 
@@ -40,9 +42,9 @@ local notation "𝓧" => WithLp 2 (ℝ × ℝ)
 local notation "𝓗" => normalHalfSpace (E := ℝ)
 local notation "𝓦[" a "]" => W1p (volume : Measure 𝓧) (𝓗 a)
 
-/-- The unnormalized Cauchy–Riemann operator `∂ₛ + i∂ₜ` on the section `u + i v`, with real
-Sobolev components `u` and `v`. The first coordinate is the inward normal `t`, and the second is
-the tangential coordinate `s`. -/
+/-- The unnormalized Cauchy–Riemann operator $`\partial_s + i\partial_t` on the section $`u + i v`,
+with real Sobolev components {lean}`u` and {lean}`v`. The first coordinate is the inward normal
+$`t`, and the second is the tangential coordinate $`s`. -/
 def halfPlaneCauchyRiemann (a : ℝ) (u v : 𝓦[a] p) (x : 𝓧) : ℂ :=
   let s : 𝓧 := WithLp.toLp 2 (0, 1)
   let t : 𝓧 := WithLp.toLp 2 (1, 0)
@@ -61,8 +63,8 @@ theorem halfPlaneCauchyRiemann_im (a : ℝ) (u v : 𝓦[a] p) (x : 𝓧) :
       ⟪WithLp.toLp 2 (0, 1), W1p.gradient v x⟫_ℝ + ⟪WithLp.toLp 2 (1, 0), W1p.gradient u x⟫_ℝ :=
   (rfl)
 
-/-- The formal adjoint `-∂ₛ + i∂ₜ` in weak coordinates on the section `u + i v`, with real
-Sobolev components `u` and `v`. -/
+/-- The formal adjoint $`-\partial_s + i\partial_t` in weak coordinates on the section $`u + i v`,
+with real Sobolev components {lean}`u` and {lean}`v`. -/
 def halfPlaneCauchyRiemannFormalAdjoint (a : ℝ) (u v : 𝓦[a] q) (x : 𝓧) : ℂ :=
   let s : 𝓧 := WithLp.toLp 2 (0, 1)
   let t : 𝓧 := WithLp.toLp 2 (1, 0)
@@ -81,8 +83,10 @@ theorem halfPlaneCauchyRiemannFormalAdjoint_im (a : ℝ) (u v : 𝓦[a] q) (x : 
       -⟪WithLp.toLp 2 (0, 1), W1p.gradient v x⟫_ℝ + ⟪WithLp.toLp 2 (1, 0), W1p.gradient u x⟫_ℝ :=
   (rfl)
 
-/-- The real Green pairing `Re ⟪D u, w⟫ − Re ⟪u, D* w⟫` of the Sobolev sections
-`u = ur + i ui` and `w = wr + i wi`, with `D = ∂ₛ + i∂ₜ` and `D* = -∂ₛ + i∂ₜ`. -/
+/-- The real Green pairing
+$`\operatorname{Re} \langle D u, w \rangle - \operatorname{Re} \langle u, D^* w \rangle` of the
+Sobolev sections $`u = ur + i\,ui` and $`w = wr + i\,wi`, with $`D = \partial_s + i\partial_t` and
+$`D^* = -\partial_s + i\partial_t`. -/
 def halfPlaneCauchyRiemannGreenIntegrand (a : ℝ)
     (ur ui : 𝓦[a] p)
     (wr wi : 𝓦[a] q)
@@ -130,9 +134,10 @@ theorem integrableOn_halfPlaneCauchyRiemannGreenIntegrand (a : ℝ) [p.HolderCon
   exact (((hrs.add his).sub hil).add hir).congr
     (.of_forall fun x ↦ (halfPlaneCauchyRiemannGreenIntegrand_eq a ur ui wr wi x).symm)
 
-/-- The real Green pairing for the Sobolev sections `u = ur + i ui` and `w = wr + i wi`
-equals the boundary flux. In coordinates `(t, s)` the outward normal is `-∂ₜ`, so the flux is
-`-Re ⟪i Tr(u), Tr(w)⟫` integrated along the boundary, with each trace taken componentwise. -/
+/-- The real Green pairing for the Sobolev sections $`u = ur + i\,ui` and $`w = wr + i\,wi` equals
+the boundary flux. In coordinates $`(t, s)` the outward normal is $`-\partial_t`, so the flux is
+$`-\operatorname{Re} \langle i \operatorname{Tr}(u), \operatorname{Tr}(w) \rangle` integrated along
+the boundary, with each trace taken componentwise. -/
 theorem setIntegral_halfPlaneCauchyRiemannGreenIntegrand (a : ℝ) (hp : p ≠ ⊤) (hq : q ≠ ⊤)
     [p.HolderConjugate q] (ur ui : 𝓦[a] p) (wr wi : 𝓦[a] q) :
     (∫ x in 𝓗 a, halfPlaneCauchyRiemannGreenIntegrand a ur ui wr wi x) =
@@ -173,9 +178,10 @@ theorem setIntegral_halfPlaneCauchyRiemannGreenIntegrand_eq_zero (a : ℝ) (hp :
   rw [hpair, hpair, hu, hw]
   simp
 
-/-- The summed real Green pairing over a finite family of components vanishes when every
-imaginary trace `Tr(ui j)` and `Tr(wi j)` is zero. This is the boundary condition that both
-traces take values in `ℝ^ι ⊆ ℂ^ι`. -/
+/-- The summed real Green pairing over a finite family of components vanishes when every imaginary
+trace $`\operatorname{Tr}(\operatorname{ui}(j))` and $`\operatorname{Tr}(\operatorname{wi}(j))` is
+zero. This is the boundary condition that both traces take values in
+$`\mathbb{R}^{\iota} \subseteq \mathbb{C}^{\iota}`. -/
 theorem setIntegral_sum_halfPlaneCauchyRiemannGreenIntegrand_eq_zero (a : ℝ)
     (hp : p ≠ ⊤) (hq : q ≠ ⊤) [p.HolderConjugate q]
     {ι : Type*} [Fintype ι]

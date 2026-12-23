@@ -10,51 +10,55 @@ public import Mathlib.Topology.MetricSpace.Holder
 import TauCeti.Analysis.Sobolev.Morrey.Basic
 import TauCeti.MeasureTheory.Function.LpSeminorm.TriangleInequality
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Uniform `W^{1,p}` and Hölder bounds for bounded maps with `\bar∂` bounded in `Lᵖ`, `p > 2`
+# Uniform $`W^{1,p}` and Hölder bounds for bounded maps with $`\bar\partial` bounded in $`L^p`,
+$`p > 2`
 
-Let `2 < p < ∞` and let `U ⊆ ℂ` be open. This file proves that a family of smooth maps
-`u : ℂ → F` into a complex Hilbert space which is uniformly bounded on `U`, and whose
-conjugate Wirtinger derivatives `\bar∂u` are, up to a uniformly bounded error, uniformly
-bounded in `Lᵖ(U)`, is bounded in `W^{1,p}` on every compact subset of `U`
-(`TauCeti.exists_eLpNorm_fderiv_le_of_norm_conjWirtingerDeriv_sub_le`, which only needs
-`1 < p < ∞`) and uniformly Hölder continuous of exponent `1 - 2 / p` there
-(`TauCeti.exists_holderOnWith_of_norm_conjWirtingerDeriv_sub_le`). The resulting locally uniformly
-convergent subsequences for a proper target are
-`TauCeti.exists_strictMono_tendstoLocallyUniformlyOn_of_norm_conjWirtingerDeriv_sub_le` in
-`TauCeti.Analysis.Complex.Wirtinger.Compactness`.
+Let $`2 < p < \infty` and let $`U \subseteq \mathbb{C}` be open. This file proves that a family of
+smooth maps $`u : \mathbb{C} \to F` into a complex Hilbert space which is uniformly bounded on $`U`,
+and whose conjugate Wirtinger derivatives $`\bar\partial u` are, up to a uniformly bounded error,
+uniformly bounded in $`L^p(U)`, is bounded in $`W^{1,p}` on every compact subset of $`U`
+({forward}`TauCeti.exists_eLpNorm_fderiv_le_of_norm_conjWirtingerDeriv_sub_le`, which only needs
+$`1 < p < \infty`) and uniformly Hölder continuous of exponent $`1 - 2 / p` there
+({forward}`TauCeti.exists_holderOnWith_of_norm_conjWirtingerDeriv_sub_le`). The resulting locally
+uniformly convergent subsequences for a proper target are
+{name (scope := "TauCeti.Analysis.Complex.Wirtinger.Compactness")}`TauCeti.exists_strictMono_tendstoLocallyUniformlyOn_of_norm_conjWirtingerDeriv_sub_le`
+in {module -checked}`TauCeti.Analysis.Complex.Wirtinger.Compactness`.
 
-The bounded error term allows `\bar∂u` to differ from an `Lᵖ`-small or `Lᵖ`-bounded function by
-bounded zeroth-order terms, as for the equation `\bar∂u + ν u = g` with bounded `ν` and bounded
-`u`. The exponent `1 - 2 / p` is the exponent of Morrey's embedding `W^{1,p} ⊆ C^{1 - 2 / p}` in
-the plane; for `p = 2 + 2 / m` it is `1 / (m + 1)`.
+The bounded error term allows $`\bar\partial u` to differ from an $`L^p`-small or $`L^p`-bounded
+function by bounded zeroth-order terms, as for the equation $`\bar\partial u + \nu u = g` with
+bounded $`\nu` and bounded $`u`. The exponent $`1 - 2 / p` is the exponent of Morrey's embedding
+$`W^{1,p} \subseteq C^{1 - 2 / p}` in the plane; for $`p = 2 + 2 / m` it is $`1 / (m + 1)`.
 
 ## The argument
 
-Fix a compact set `K ⊆ U`. On a bounded open neighbourhood `V` of `K` inside `U` the bounded
-maps `u` and `\bar∂u - g` lie in `Lᵖ(V)` with uniform bounds, so the interior estimate for the
-Cauchy–Riemann operator
-(`TauCeti.exists_eLpNorm_fderiv_le_eLpNorm_conjWirtingerDeriv_add_eLpNorm`) bounds the
-derivative `Du` in `Lᵖ(K)` uniformly over the family. Applied to a closed thickening `L` of `K`
-inside `U`, Morrey's inequality on `L`, in the plane form
-`TauCeti.exists_edist_le_of_contDiffOn_cthickening_of_two_lt`, bounds `‖u x - u y‖` by a
-multiple of `|x - y|^(1 - 2 / p)` for nearby points `x, y ∈ K`, and the sup bound handles
-distant points (`HolderOnWith.of_dist_lt_of_dist_le`).
+Fix a compact set $`K \subseteq U`. On a bounded open neighbourhood $`V` of $`K` inside $`U` the
+bounded maps $`u` and $`\bar\partial u - g` lie in $`L^p(V)` with uniform bounds, so the interior
+estimate for the Cauchy–Riemann operator
+({name}`TauCeti.exists_eLpNorm_fderiv_le_eLpNorm_conjWirtingerDeriv_add_eLpNorm`) bounds the
+derivative $`Du` in $`L^p(K)` uniformly over the family. Applied to a closed thickening $`L` of $`K`
+inside $`U`, Morrey's inequality on $`L`, in the plane form
+{name}`TauCeti.exists_edist_le_of_contDiffOn_cthickening_of_two_lt`, bounds $`\|u x - u y\|` by a
+multiple of $`|x - y|^{1 - 2 / p}` for nearby points $`x, y \in K`, and the sup bound handles
+distant points ({name}`HolderOnWith.of_dist_lt_of_dist_le`).
 
 ## Main results
 
-* `TauCeti.eLpNorm_conjWirtingerDeriv_restrict_le_of_norm_sub_le`: an `Lᵖ(K)` bound on `\bar∂u`
-  from `‖\bar∂u - g‖ ≤ M` on `K` and an `Lᵖ(K)` bound on `g`.
-* `TauCeti.exists_eLpNorm_fderiv_le_of_norm_conjWirtingerDeriv_sub_le`: the uniform interior
-  `W^{1,p}` bound.
-* `TauCeti.exists_holderOnWith_of_norm_conjWirtingerDeriv_sub_le`: the uniform Hölder bound on
-  compact subsets.
+* {forward}`TauCeti.eLpNorm_conjWirtingerDeriv_restrict_le_of_norm_sub_le`: an $`L^p(K)` bound on
+  $`\bar\partial u` from $`\|\bar\partial u - g\| \le M` on $`K` and an $`L^p(K)` bound on $`g`.
+* {forward}`TauCeti.exists_eLpNorm_fderiv_le_of_norm_conjWirtingerDeriv_sub_le`: the uniform
+  interior $`W^{1,p}` bound.
+* {forward}`TauCeti.exists_holderOnWith_of_norm_conjWirtingerDeriv_sub_le`: the uniform Hölder bound
+  on compact subsets.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Appendix B (Morrey's inequality and interior estimates
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Appendix B (Morrey's inequality and interior estimates
   for the Cauchy–Riemann operator).
 -/
 
@@ -67,9 +71,10 @@ namespace TauCeti
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
 
-/-- **`Lᵖ` bounds on `\bar∂` up to a bounded error.** Let `1 ≤ p`, let `U ⊆ ℂ` be open and let
-`K ⊆ U` be measurable. If `u` is smooth on `U`, `‖\bar∂u - g‖ ≤ M` on `K` and
-`‖g‖_{Lᵖ(K)} ≤ B`, then `‖\bar∂u‖_{Lᵖ(K)} ≤ |K|^(1/p) M + B`. -/
+/-- *$`L^p` bounds on $`\bar\partial` up to a bounded error.* Let $`1 \le p`, let
+$`U \subseteq \mathbb{C}` be open and let $`K \subseteq U` be measurable. If {lean}`u` is smooth on
+{lean}`U`, $`\|\bar\partial u - g\| \le M` on {lean}`K` and $`\|g\|_{L^p(K)} \le B`, then
+$`\|\bar\partial u\|_{L^p(K)} \le |K|^{1/p} M + B`. -/
 theorem eLpNorm_conjWirtingerDeriv_restrict_le_of_norm_sub_le {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℂ E] {p : ℝ≥0∞} (hp : 1 ≤ p) {U K : Set ℂ} (hU : IsOpen U)
     (hK : MeasurableSet K) (hKU : K ⊆ U) {u g : ℂ → E} (hu : ContDiffOn ℝ ∞ u U) {M : ℝ}
@@ -80,10 +85,11 @@ theorem eLpNorm_conjWirtingerDeriv_restrict_le_of_norm_sub_le {E : Type*} [Norme
   eLpNorm_restrict_le_of_norm_sub_le hp hK ((hu.conjWirtingerDeriv_apply_of_isOpen hU (m := 0)
     (by simp) 1).continuousOn.mono hKU |>.aestronglyMeasurable hK) hM hB
 
-/-- **Uniform interior `W^{1,p}` bounds from `\bar∂` bounds.** Let `1 < p < ∞`, let `U ⊆ ℂ` be
-open and `K ⊆ U` compact, and let `A, M, B ≥ 0`. There is a constant `N` such that every map `u`
-smooth on `U` with `‖u‖ ≤ A` on `U`, and `‖\bar∂u - g‖ ≤ M` on `U` for some `g` with
-`‖g‖_{Lᵖ(U)} ≤ B`, satisfies `‖Du‖_{Lᵖ(K)} ≤ N`. -/
+/-- *Uniform interior $`W^{1,p}` bounds from $`\bar\partial` bounds.* Let $`1 < p < \infty`, let
+$`U \subseteq \mathbb{C}` be open and $`K \subseteq U` compact, and let $`A, M, B \ge 0`. There is a
+constant $`N` such that every map $`u` smooth on {lean}`U` with $`\|u\| \le A` on {lean}`U`, and
+$`\|\bar\partial u - g\| \le M` on {lean}`U` for some $`g` with $`\|g\|_{L^p(U)} \le B`, satisfies
+$`\|Du\|_{L^p(K)} \le N`. -/
 theorem exists_eLpNorm_fderiv_le_of_norm_conjWirtingerDeriv_sub_le {p : ℝ≥0∞} (hp : 1 < p)
     (hp_top : p ≠ (∞ : ℝ≥0∞)) {U K : Set ℂ} (hU : IsOpen U) (hK : IsCompact K) (hKU : K ⊆ U)
     (A M B : ℝ≥0) :
@@ -117,10 +123,11 @@ theorem exists_eLpNorm_fderiv_le_of_norm_conjWirtingerDeriv_sub_le {p : ℝ≥0�
   gcongr
   exact hbound (hu.continuousOn.mono hVU |>.aestronglyMeasurable hV.measurableSet) hA
 
-/-- **Uniform Hölder bounds from `\bar∂` bounds.** Let `2 < p < ∞`, let `U ⊆ ℂ` be open and
-`K ⊆ U` compact, and let `A, M, B ≥ 0`. There is a constant `C` such that every map `u` smooth on
-`U` with `‖u‖ ≤ A` on `U`, and `‖\bar∂u - g‖ ≤ M` on `U` for some `g` with `‖g‖_{Lᵖ(U)} ≤ B`, is
-Hölder continuous on `K` with exponent `1 - 2 / p` and constant `C`. -/
+/-- *Uniform Hölder bounds from $`\bar\partial` bounds.* Let $`2 < p < \infty`, let
+$`U \subseteq \mathbb{C}` be open and $`K \subseteq U` compact, and let $`A, M, B \ge 0`. There is a
+constant $`C` such that every map $`u` smooth on {lean}`U` with $`\|u\| \le A` on {lean}`U`, and
+$`\|\bar\partial u - g\| \le M` on {lean}`U` for some $`g` with $`\|g\|_{L^p(U)} \le B`, is Hölder
+continuous on {lean}`K` with exponent $`1 - 2 / p` and constant $`C`. -/
 theorem exists_holderOnWith_of_norm_conjWirtingerDeriv_sub_le {p : ℝ≥0} (hp : 2 < p)
     {U K : Set ℂ} (hU : IsOpen U) (hK : IsCompact K) (hKU : K ⊆ U) (A M B : ℝ≥0) :
     ∃ C : ℝ≥0, ∀ u g : ℂ → F, ContDiffOn ℝ ∞ u U → (∀ z ∈ U, ‖u z‖ ≤ A) →

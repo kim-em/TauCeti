@@ -25,71 +25,84 @@ import TauCeti.Analysis.Contour.Residue.Cycle
 import TauCeti.Analysis.Contour.Residue.SingularPart
 import TauCeti.MeasureTheory.Function.MetricDerivative.ConstantSpeed
 import TauCeti.Topology.Order.IntermediateValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hungerbühler–Wasem generalized residue theorem
 
-HW Thm 3.3: for `f` holomorphic on `U ∖ S`, for a finite `S`, and a **null-homologous, closed**
-piecewise-`C¹` **immersion** `γ` in `U` rooted off `S`, along which `f` is meromorphic at the
-points of `S` it meets, under the regularity conditions (A′) and (B), the set-level Cauchy
-principal value of `f` along `γ` exists and equals `2πi · Σ_{s ∈ S} n_s(γ) · Res_s f` — with the
-generalized (non-integer) winding numbers as weights, valid when singularities lie **on** the
-curve. The points of `S` in `U` off the curve may be isolated singularities of any kind, and a
-point of `S` outside `U` has winding number `0` and contributes nothing. A singularity `s` on `γ`
-with `n_s(γ) = ½` contributes the summand `πi · Res_s f` to that sum. In the valence formula `f`
-is the logarithmic derivative of a modular form, with simple poles at the zeros of the form, and a
-zero at the smooth boundary point `i` of the modular fundamental domain contributes such a
-summand. The single-singularity case `S = {s}` with `n_s(γ) = ½` is `hasCauchyPV_half_residue`:
-there `s` is the only singularity of `f` in `U`, and the principal value is `πi · Res_s f`.
+HW Thm 3.3: for $`f` holomorphic on $`U \setminus S`, for a finite $`S`, and a *null-homologous,
+closed* piecewise-$`C^1` *immersion* $`\gamma` in $`U` rooted off $`S`, along which $`f` is
+meromorphic at the points of $`S` it meets, under the regularity conditions (A′) and (B), the
+set-level Cauchy principal value of $`f` along $`\gamma` exists and equals
+$`2\pi i \cdot \sum_{s \in S} n_s(\gamma) \cdot \operatorname{Res}_s f` — with the generalized
+(non-integer) winding numbers as weights, valid when singularities lie *on* the curve. The points of
+$`S` in $`U` off the curve may be isolated singularities of any kind, and a point of $`S` outside
+$`U` has winding number $`0` and contributes nothing. A singularity $`s` on $`\gamma` with
+$`n_s(\gamma) = \tfrac{1}{2}` contributes the summand $`\pi i \cdot \operatorname{Res}_s f` to that
+sum. In the valence formula $`f` is the logarithmic derivative of a modular form, with simple poles
+at the zeros of the form, and a zero at the smooth boundary point $`i` of the modular fundamental
+domain contributes such a summand. The single-singularity case $`S = \{s\}` with
+$`n_s(\gamma) = \tfrac{1}{2}` is
+{forward (full := TauCeti.Contour.hasCauchyPV_half_residue)}`hasCauchyPV_half_residue`: there $`s`
+is the only singularity of $`f` in $`U`, and the principal value is
+$`\pi i \cdot \operatorname{Res}_s f`.
 
-The proof first splits off the singular parts of `f` at the points of `S` in `U` off the curve
-(`DifferentiableOn.exists_sum_singularParts_off`): holomorphic on the curve, they integrate to their
-winding-weighted residues by the classical residue theorem, and what remains is meromorphic at
-every point of `S` in `U`. For that remainder the proof instantiates the canonical polar
+The proof first splits off the singular parts of $`f` at the points of $`S` in $`U` off the curve
+({name}`DifferentiableOn.exists_sum_singularParts_off`): holomorphic on the curve, they integrate to
+their winding-weighted residues by the classical residue theorem, and what remains is meromorphic at
+every point of $`S` in $`U`. For that remainder the proof instantiates the canonical polar
 decomposition, discharges the conditions into the per-pole hypotheses, and assembles the residue
-sum; a reversed parametrization (`b ≤ a`) reduces to the oriented case through the orientation
+sum; a reversed parametrization ($`b \le a`) reduces to the oriented case through the orientation
 lemmas, every ingredient being endpoint-swap invariant. That assembly is kept separate from the
-null-homology hypothesis, which enters only at the last step to kill the analytic remainder — so
-the splitting it factors through is available to callers that must add several curves up before
-any of them bounds.
+null-homology hypothesis, which enters only at the last step to kill the analytic remainder — so the
+splitting it factors through is available to callers that must add several curves up before any of
+them bounds.
 
 ## Main results
 
-* `Contour.PolarPartDecomposition.hasCauchyPV_analyticRemainder_add_residue_sum_of_conditions` —
-  the null-homology-free splitting of the principal value into the analytic remainder's contour
+* {forward (full := TauCeti.Contour.PolarPartDecomposition.hasCauchyPV_analyticRemainder_add_residue_sum_of_conditions)}`Contour.PolarPartDecomposition.hasCauchyPV_analyticRemainder_add_residue_sum_of_conditions`
+  — the null-homology-free splitting of the principal value into the analytic remainder's contour
   integral and the winding-weighted residue sum, in either parametrization orientation.
-* `Contour.PolarPartDecomposition.hasCauchyPV_analyticRemainder_add_residue_sum_of_eqOn_comp` —
-  the same splitting along a curve that agrees with a monotone or antitone absolutely continuous
+* {forward (full := TauCeti.Contour.PolarPartDecomposition.hasCauchyPV_analyticRemainder_add_residue_sum_of_eqOn_comp)}`Contour.PolarPartDecomposition.hasCauchyPV_analyticRemainder_add_residue_sum_of_eqOn_comp`
+  — the same splitting along a curve that agrees with a monotone or antitone absolutely continuous
   reparametrization of such an immersion, whose speed may vanish; the per-curve step of the cycle
   theorem for such curves.
-* `Contour.hungerbuhlerWasem_residueTheorem` — HW Thm 3.3.
-* `Contour.hungerbuhlerWasem_residueTheorem_comp` — HW Thm 3.3 along a monotone or antitone
-  absolutely continuous reparametrization of such an immersion, whose speed may vanish.
-* `Contour.hungerbuhlerWasem_residueTheorem_of_isPiecewiseC1On` — HW Thm 3.3 for a piecewise `C¹`
-  curve `γ` on `[a, b]` with `deriv γ t = 0` for only finitely many `t ∈ [a, b]`, among them every
-  point where `γ` is not differentiable, at each of which the unit tangent `‖γ'‖⁻¹ • γ'` has
-  one-sided limits on the sides inside `[a, b]`, with conditions (A′) and (B) asked of its
-  arclength parametrization.
-* `Contour.hasCauchyPV_half_residue` — the single-singularity (`S = {s}`), winding-`½` on-cycle
-  case.
-* `Contour.hungerbuhlerWasem_residueTheorem_of_simple_poles` — the simple-pole form, with
-  conditions (A′) and (B) discharged automatically; the form the argument principle and the
-  valence formula need, since a logarithmic derivative has only simple poles.
-* `Contour.hungerbuhlerWasem_residueTheorem_of_isPiecewiseC1On_of_simple_poles` — the simple-pole
-  form for a curve that stops, the conditions holding automatically along its arclength
-  parametrization (`IsPiecewiseC1On.conditionAprime_naturalParameterization_of_simple_poles`,
-  `BoundedVariationOn.conditionB_naturalParameterization_of_simple_poles`).
-* `Contour.hasCauchyPV_half_residue_of_simple_pole` — its `S = {s}`, winding-`½` specialization,
-  the simple-pole form of `Contour.hasCauchyPV_half_residue`.
+* {forward (full := TauCeti.Contour.hungerbuhlerWasem_residueTheorem)}`Contour.hungerbuhlerWasem_residueTheorem`
+  — HW Thm 3.3.
+* {forward (full := TauCeti.Contour.hungerbuhlerWasem_residueTheorem_comp)}`Contour.hungerbuhlerWasem_residueTheorem_comp`
+  — HW Thm 3.3 along a monotone or antitone absolutely continuous reparametrization of such an
+  immersion, whose speed may vanish.
+* {forward (full := TauCeti.Contour.hungerbuhlerWasem_residueTheorem_of_isPiecewiseC1On)}`Contour.hungerbuhlerWasem_residueTheorem_of_isPiecewiseC1On`
+  — HW Thm 3.3 for a piecewise $`C^1` curve $`\gamma` on $`[a, b]` with
+  $`\operatorname{deriv}(\gamma, t) = 0` for only finitely many $`t \in [a, b]`, among them every
+  point where $`\gamma` is not differentiable, at each of which the unit tangent
+  $`\|\gamma'\|^{-1} \cdot \gamma'` has one-sided limits on the sides inside $`[a, b]`, with
+  conditions (A′) and (B) asked of its arclength parametrization.
+* {forward (full := TauCeti.Contour.hasCauchyPV_half_residue)}`Contour.hasCauchyPV_half_residue` —
+  the single-singularity ($`S = \{s\}`), winding-$`\tfrac{1}{2}` on-cycle case.
+* {forward (full := TauCeti.Contour.hungerbuhlerWasem_residueTheorem_of_simple_poles)}`Contour.hungerbuhlerWasem_residueTheorem_of_simple_poles`
+  — the simple-pole form, with conditions (A′) and (B) discharged automatically; the form the
+  argument principle and the valence formula need, since a logarithmic derivative has only simple
+  poles.
+* {forward (full := TauCeti.Contour.hungerbuhlerWasem_residueTheorem_of_isPiecewiseC1On_of_simple_poles)}`Contour.hungerbuhlerWasem_residueTheorem_of_isPiecewiseC1On_of_simple_poles`
+  — the simple-pole form for a curve that stops, the conditions holding automatically along its
+  arclength parametrization
+  ({forward (full := TauCeti.IsPiecewiseC1On.conditionAprime_naturalParameterization_of_simple_poles)}`IsPiecewiseC1On.conditionAprime_naturalParameterization_of_simple_poles`,
+  {forward}`BoundedVariationOn.conditionB_naturalParameterization_of_simple_poles`).
+* {forward (full := TauCeti.Contour.hasCauchyPV_half_residue_of_simple_pole)}`Contour.hasCauchyPV_half_residue_of_simple_pole`
+  — its $`S = \{s\}`, winding-$`\tfrac{1}{2}` specialization, the simple-pole form of
+  {forward (full := TauCeti.Contour.hasCauchyPV_half_residue)}`Contour.hasCauchyPV_half_residue`.
 
 ## Provenance
 
-Migrated from `residueTheorem_crossing_paper_faithful_clean` of `MultiCrossingCPV.lean`
-(re-exported as `hw_3_3_clean_full_mero` in `HW33Clean.lean`) in the AINTLIB
-`LeanModularForms` development, restated for a raw curve over `[a, b]`; the basepoint
-hypothesis `hγa` is that statement's `hx_notin_S`. See N. Hungerbühler, M. Wasem,
-*Non-integer valued winding numbers and a generalized Residue Theorem*, arXiv:1808.00997,
-Thm 3.3.
+Migrated from the source's paper-faithful crossing residue theorem of the file MultiCrossingCPV.lean
+(re-exported as the source's clean meromorphic HW 3.3 statement in the file HW33Clean.lean) in the
+AINTLIB LeanModularForms development, restated for a raw curve over $`[a, b]`; the basepoint
+hypothesis that the basepoint lies off $`S` is that statement's hypothesis that the basepoint lies
+off $`S`. See N. Hungerbühler, M. Wasem, _Non-integer valued winding numbers and a generalized
+Residue Theorem_, arXiv:1808.00997, Thm 3.3.
 -/
 
 public section
@@ -100,18 +113,19 @@ namespace TauCeti.Contour
 
 open Filter Set Topology
 
-/-- **The winding-weighted residue sum splits off the generalized principal value.** For `f`
-holomorphic on `U ∖ S` and meromorphic at each point of the finite `S ⊆ U`, and a **closed**
-piecewise-`C¹` immersion `γ` in `U` rooted off the poles, under conditions (A′) and (B) the
-set-level Cauchy principal value of `f` along `γ` is the ordinary contour integral of the
-analytic remainder of a polar decomposition plus `2πi · Σ_{s ∈ S} n_s(γ) · Res_s f`.
+/-- *The winding-weighted residue sum splits off the generalized principal value.* For {lean}`f`
+holomorphic on $`U \setminus S` and meromorphic at each point of the finite $`S \subseteq U`, and a
+*closed* piecewise-$`C^1` immersion {lean}`γ` in {lean}`U` rooted off the poles, under conditions
+(A′) and (B) the set-level Cauchy principal value of {lean}`f` along {lean}`γ` is the ordinary
+contour integral of the analytic remainder of a polar decomposition plus
+$`2\pi i \cdot \sum_{s \in S} n_s(\gamma) \cdot \operatorname{Res}_s f`.
 
-No null-homology is asked of `γ`, so this is the form that survives being summed over the
+No null-homology is asked of {lean}`γ`, so this is the form that survives being summed over the
 generators of a formal cycle, none of which need bound on its own
-(`TauCeti.Contour.Cycle.hungerbuhlerWasem_residueTheorem`). Discharging the analytic remainder
-by the homology Cauchy theorem recovers HW Thm 3.3 itself.
+({name (scope := "TauCeti.Analysis.Contour.Cycle.HungerbuhlerWasem")}`TauCeti.Contour.Cycle.hungerbuhlerWasem_residueTheorem`).
+Discharging the analytic remainder by the homology Cauchy theorem recovers HW Thm 3.3 itself.
 
-Both parametrization orientations are covered: the reversed case reduces to `a ≤ b` on `(b, a)`
+Both parametrization orientations are covered: the reversed case reduces to $`a \le b` on $`(b, a)`
 through the orientation lemmas, every ingredient being endpoint-swap invariant. -/
 theorem PolarPartDecomposition.hasCauchyPV_analyticRemainder_add_residue_sum_of_conditions
     {f : ℂ → ℂ} {S : Finset ℂ} {U : Set ℂ} (decomp : PolarPartDecomposition f S U)
@@ -162,14 +176,15 @@ theorem PolarPartDecomposition.hasCauchyPV_analyticRemainder_add_residue_sum_of_
     have h := h_core.symm
     rwa [h_val, neg_neg] at h
 
-/-- **The splitting along a reparametrized immersion.** Let `γ` agree on `[[a, b]]` with `Γ ∘ θ`,
-for `θ` absolutely continuous and monotone or antitone on `[[a, b]]` and `Γ` a piecewise-`C¹`
-immersion on `[[θ a, θ b]]` satisfying conditions (A′) and (B) there. For a closed `γ` in `U`
-rooted off the poles, the set-level Cauchy principal value of `f` along `γ` is the contour
-integral of the analytic remainder of the polar decomposition plus
-`2πi · Σ_{s ∈ S} n_s(γ) · Res_s f`, in either orientation of `[a, b]`. The speed of `γ` may
-vanish, also where `γ` meets `S`. For `θ = id` this is
-`PolarPartDecomposition.hasCauchyPV_analyticRemainder_add_residue_sum_of_conditions`. -/
+/-- *The splitting along a reparametrized immersion.* Let {lean}`γ` agree on $`[[a, b]]` with
+$`\Gamma \circ \theta`, for {lean}`θ` absolutely continuous and monotone or antitone on $`[[a, b]]`
+and {lean}`Γ` a piecewise-$`C^1` immersion on {lean}`[[θ a, θ b]]` satisfying conditions (A′) and
+(B) there. For a closed {lean}`γ` in {lean}`U` rooted off the poles, the set-level Cauchy principal
+value of {lean}`f` along {lean}`γ` is the contour integral of the analytic remainder of the polar
+decomposition plus $`2\pi i \cdot \sum_{s \in S} n_s(\gamma) \cdot \operatorname{Res}_s f`, in
+either orientation of $`[a, b]`. The speed of {lean}`γ` may vanish, also where {lean}`γ` meets
+{lean}`S`. For $`\theta = id` this is
+{name}`PolarPartDecomposition.hasCauchyPV_analyticRemainder_add_residue_sum_of_conditions`. -/
 theorem PolarPartDecomposition.hasCauchyPV_analyticRemainder_add_residue_sum_of_eqOn_comp
     {f : ℂ → ℂ} {S : Finset ℂ} {U : Set ℂ} (decomp : PolarPartDecomposition f S U)
     (hU : IsOpen U) (h_ord : ∀ s : S, decomp.order s = meromorphicPolarOrderAt f ↑s)
@@ -227,7 +242,8 @@ theorem PolarPartDecomposition.hasCauchyPV_analyticRemainder_add_residue_sum_of_
     rw [windingNumber_congr_curve hγΓ'.symm, hΓ.windingNumber_comp hθ hab horder']]
   exact (h.comp hΓ hθ hab horder').congr_curve hγΓ'
 
-/-- The Hungerbühler–Wasem theorem for `f` meromorphic at every point of `S` in `U`. -/
+/-- The Hungerbühler–Wasem theorem for {lean}`f` meromorphic at every point of {lean}`S` in
+{lean}`U`. -/
 private theorem hungerbuhlerWasem_residueTheorem_of_meromorphicAt {f : ℂ → ℂ} {U : Set ℂ}
     (hU : IsOpen U)
     (S : Finset ℂ) (γ : ℝ → ℂ) (a b : ℝ) (hγ_imm : IsPwC1ImmersionOn γ a b)
@@ -258,8 +274,9 @@ private theorem hungerbuhlerWasem_residueTheorem_of_meromorphicAt {f : ℂ → �
     (PolarPartDecomposition.ofMeromorphic hf' hmero') hU
     hγ_imm.isPiecewiseC1On.absolutelyContinuousOnInterval hγU hclosed hnull, zero_add, hsum] at h
 
-/-- A function holomorphic off a point `s` that the closed curve avoids, such as the singular part
-of a Laurent expansion at `s`, has principal value `2πi · n_s(γ) · Res_s q` along the curve. -/
+/-- A function holomorphic off a point {lean}`s` that the closed curve avoids, such as the singular
+part of a Laurent expansion at {lean}`s`, has principal value
+$`2\pi i \cdot n_s(\gamma) \cdot \operatorname{Res}_s q` along the curve. -/
 private theorem hasCauchyPV_of_analyticOnNhd_compl_singleton {γ : ℝ → ℂ} {a b : ℝ} {q : ℂ → ℂ}
     {s : ℂ} (hγ : AbsolutelyContinuousOnInterval γ a b) (hclosed : γ a = γ b)
     (hs : s ∉ γ '' uIcc a b) (hq : AnalyticOnNhd ℂ q {s}ᶜ) :
@@ -280,13 +297,15 @@ private theorem hasCauchyPV_of_analyticOnNhd_compl_singleton {γ : ℝ → ℂ} 
   rw [← hres]
   exact intervalIntegral.integral_congr fun t _ ↦ by rw [smul_eq_mul, mul_comm]
 
-/-- **The Hungerbühler–Wasem generalized residue theorem** (HW Thm 3.3): for `f` holomorphic
-on `U ∖ S`, and a null-homologous closed piecewise-`C¹` immersion `γ` in `U` rooted off `S` along
-which `f` is meromorphic at the points of `S` it meets, under conditions (A′) and (B) the set-level
-Cauchy principal value of `f` along `γ` is `2πi · Σ_{s ∈ S} n_s(γ) · Res_s f`, with the generalized
-(non-integer) winding numbers as weights — valid when singularities of `f` lie **on** the curve.
-The points of `S` in `U` off the curve may be isolated singularities of any kind, and a point of `S`
-outside `U` has winding number `0` by null-homology, so nothing is assumed of `f` there. -/
+/-- *The Hungerbühler–Wasem generalized residue theorem* (HW Thm 3.3): for {lean}`f` holomorphic on
+$`U \setminus S`, and a null-homologous closed piecewise-$`C^1` immersion {lean}`γ` in {lean}`U`
+rooted off {lean}`S` along which {lean}`f` is meromorphic at the points of {lean}`S` it meets, under
+conditions (A′) and (B) the set-level Cauchy principal value of {lean}`f` along {lean}`γ` is
+$`2\pi i \cdot \sum_{s \in S} n_s(\gamma) \cdot \operatorname{Res}_s f`, with the generalized
+(non-integer) winding numbers as weights — valid when singularities of {lean}`f` lie *on* the curve.
+The points of {lean}`S` in {lean}`U` off the curve may be isolated singularities of any kind, and a
+point of {lean}`S` outside {lean}`U` has winding number $`0` by null-homology, so nothing is assumed
+of {lean}`f` there. -/
 theorem hungerbuhlerWasem_residueTheorem {f : ℂ → ℂ} {U : Set ℂ} (hU : IsOpen U)
     (S : Finset ℂ) (γ : ℝ → ℂ) (a b : ℝ) (hγ_imm : IsPwC1ImmersionOn γ a b)
     (hclosed : γ a = γ b) (hγa : γ a ∉ (S : Set ℂ))
@@ -317,13 +336,14 @@ theorem hungerbuhlerWasem_residueTheorem {f : ℂ → ℂ} {U : Set ℂ} (hU : I
     rw [hres (windingNumber γ a b) fun s hs ↦ isNullHomologous_iff.mp hnull s hs, mul_add,
       Finset.mul_sum, Finset.mul_sum]
 
-/-- **The Hungerbühler–Wasem theorem along a reparametrized immersion.** Let `Γ` satisfy the
-hypotheses of `hungerbuhlerWasem_residueTheorem` from `θ a` to `θ b`, in that orientation, its
-interval hypotheses being on `Set.uIcc (θ a) (θ b)`, and let `θ` be absolutely continuous and
-monotone or antitone on `[a, b]`, `a ≤ b`. Then the set-level Cauchy principal value
-of `f` along `Γ ∘ θ` on `[a, b]` is `2πi · Σ_{s ∈ S} n_s(Γ ∘ θ) · Res_s f`. The speed of `Γ ∘ θ` may
-vanish, also where the curve meets `S`. For `θ = id` it is `hungerbuhlerWasem_residueTheorem` with
-`a ≤ b`. -/
+/-- *The Hungerbühler–Wasem theorem along a reparametrized immersion.* Let {lean}`Γ` satisfy the
+hypotheses of {name}`hungerbuhlerWasem_residueTheorem` from {lean}`θ a` to {lean}`θ b`, in that
+orientation, its interval hypotheses being on {lean}`Set.uIcc (θ a) (θ b)`, and let {lean}`θ` be
+absolutely continuous and monotone or antitone on $`[a, b]`, $`a \le b`. Then the set-level Cauchy
+principal value of {lean}`f` along $`\Gamma \circ \theta` on $`[a, b]` is
+$`2\pi i \cdot \sum_{s \in S} n_s(\Gamma \circ \theta) \cdot \operatorname{Res}_s f`. The speed of
+$`\Gamma \circ \theta` may vanish, also where the curve meets {lean}`S`. For $`\theta = id` it is
+{name}`hungerbuhlerWasem_residueTheorem` with $`a \le b`. -/
 theorem hungerbuhlerWasem_residueTheorem_comp {f : ℂ → ℂ} {U : Set ℂ} (hU : IsOpen U)
     (S : Finset ℂ) (Γ : ℝ → ℂ) {θ : ℝ → ℝ} {a b : ℝ}
     (hΓ_imm : IsPwC1ImmersionOn Γ (θ a) (θ b)) (hclosed : Γ (θ a) = Γ (θ b))
@@ -341,13 +361,15 @@ theorem hungerbuhlerWasem_residueTheorem_comp {f : ℂ → ℂ} {U : Set ℂ} (h
   exact (hungerbuhlerWasem_residueTheorem hU S Γ _ _ hΓ_imm hclosed hΓa hΓU hf hmero hnull hA
     hB).comp hΓ hθ hab horder
 
-/-- **The Hungerbühler–Wasem theorem for a curve that stops.** Let `γ` be a closed piecewise `C¹`
-curve on `[a, b]`, `a ≤ b`, with `deriv γ t = 0` for only finitely many `t ∈ [a, b]`, among them
-every point where `γ` is not differentiable. At each such `t` let the unit tangent `‖γ'‖⁻¹ • γ'`
-have a limit from the right if `t < b`, and from the left if `a < t`, and let its arclength
-parametrization `naturalParameterization γ (Icc a b) a` satisfy conditions (A′) and (B) on the
-length interval. Under the other hypotheses of `hungerbuhlerWasem_residueTheorem`, the set-level
-Cauchy principal value of `f` along `γ` is `2πi · Σ_{s ∈ S} n_s(γ) · Res_s f`. -/
+/-- *The Hungerbühler–Wasem theorem for a curve that stops.* Let {lean}`γ` be a closed piecewise
+$`C^1` curve on $`[a, b]`, $`a \le b`, with $`\operatorname{deriv}(\gamma, t) = 0` for only finitely
+many $`t \in [a, b]`, among them every point where {lean}`γ` is not differentiable. At each such
+$`t` let the unit tangent $`\|\gamma'\|^{-1} \cdot \gamma'` have a limit from the right if $`t < b`,
+and from the left if $`a < t`, and let its arclength parametrization
+{lean}`naturalParameterization γ (Icc a b) a` satisfy conditions (A′) and (B) on the length
+interval. Under the other hypotheses of {name}`hungerbuhlerWasem_residueTheorem`, the set-level
+Cauchy principal value of {lean}`f` along {lean}`γ` is
+$`2\pi i \cdot \sum_{s \in S} n_s(\gamma) \cdot \operatorname{Res}_s f`. -/
 theorem hungerbuhlerWasem_residueTheorem_of_isPiecewiseC1On {f : ℂ → ℂ} {U : Set ℂ}
     (hU : IsOpen U) (S : Finset ℂ) (γ : ℝ → ℂ) {a b : ℝ} (hab : a ≤ b)
     (hγ : IsPiecewiseC1On γ a b) (hZ : {t ∈ Icc a b | deriv γ t = 0}.Finite)
@@ -392,11 +414,12 @@ theorem hungerbuhlerWasem_residueTheorem_of_isPiecewiseC1On {f : ℂ → ℂ} {U
   simp only [windingNumber_congr_curve hfactor'] at h
   exact h.congr_curve hfactor'
 
-/-- **Half-residue: the winding-`½` on-cycle case of HW Thm 3.3** — the `S = {s}`
-specialisation: when the generalized winding number of the closed, null-homologous immersion
-about the on-cycle singularity `s` is `½`, the principal value is `πi · Res_s f`. (Then `s ∈ U`
-automatically, since the winding number about a point outside `U` vanishes, so meromorphy is only
-asked of `f` at `s` when `s ∈ U`.) -/
+/-- *Half-residue: the winding-$`\tfrac{1}{2}` on-cycle case of HW Thm 3.3* — the $`S = \{s\}`
+specialisation: when the generalized winding number of the closed, null-homologous immersion about
+the on-cycle singularity {lean}`s` is $`\tfrac{1}{2}`, the principal value is
+$`\pi i \cdot \operatorname{Res}_s f`. (Then $`s \in U` automatically, since the winding number
+about a point outside {lean}`U` vanishes, so meromorphy is only asked of {lean}`f` at {lean}`s` when
+$`s \in U`.) -/
 theorem hasCauchyPV_half_residue {f : ℂ → ℂ} {U : Set ℂ} (hU : IsOpen U) (γ : ℝ → ℂ)
     (a b : ℝ) (s : ℂ) (hγ_imm : IsPwC1ImmersionOn γ a b)
     (hclosed : γ a = γ b) (hγa : γ a ≠ s)
@@ -421,26 +444,27 @@ theorem hasCauchyPV_half_residue {f : ℂ → ℂ} {U : Set ℂ} (hU : IsOpen U)
 
 When every prescribed singularity on the curve is at worst a simple pole, conditions (A′) and (B)
 hold automatically — first-order flatness is every immersion's geometry, and the sector condition
-only constrains poles of order `> 1`. This is HW's own base regime (Thm 3.3's unconditional
-case, "`C` only contains singularities of `f` which are poles of order `1`"), and the form
+only constrains poles of order $`> 1`. This is HW's own base regime (Thm 3.3's unconditional
+case, "$`C` only contains singularities of $`f` which are poles of order $`1`"), and the form
 the argument principle and the valence formula need: a logarithmic derivative has only
 simple poles. -/
 
-/-- **Condition (A′) is automatic at simple poles.** The only pole order the interior clause can
-meet is `1`, discharged by the first-order flatness of the immersion, and the basepoint
-`γ (min a b)` is off the singularities.
+/-- *Condition (A′) is automatic at simple poles.* The only pole order the interior clause can
+meet is $`1`, discharged by the first-order flatness of the immersion, and the basepoint
+{lean}`γ (min a b)` is off the singularities.
 
-The curve need not be closed: `ConditionAprime` constrains the basepoint `γ (min a b)`, so
-`hymin` is the whole premise the proof consumes. A closed contour supplies it from
-`γ a = γ b` together with `γ a ∉ S`, which is what
-`hungerbuhlerWasem_residueTheorem_of_simple_poles` does at its call site.
+The curve need not be closed: {name}`ConditionAprime` constrains the basepoint {lean}`γ (min a b)`,
+so {lean}`hymin` is the whole premise the proof consumes. A closed contour supplies it from
+{lean}`γ a = γ b` together with {lean}`γ a ∉ S`, which is what
+{forward}`hungerbuhlerWasem_residueTheorem_of_simple_poles` does at its call site.
 
-This is an instantiation lemma for `TauCeti.Contour.ConditionAprime`: it exhibits a hypothesis
-set a caller can actually supply — a piecewise-`C¹` immersion whose basepoint lies off `S`, with
-`f` having at worst simple poles on the curve — under which the condition holds. Where an interior
-crossing occurs the flatness clause is met with content rather than by vacuity: the pole order there
-is forced to `1` and `IsPwC1ImmersionOn.flatOfOrder_one` supplies the first-order flatness. On a
-curve with no interior crossing the clause holds because there is nothing to discharge. -/
+This is an instantiation lemma for {name}`TauCeti.Contour.ConditionAprime`: it exhibits a hypothesis
+set a caller can actually supply — a piecewise-$`C^1` immersion whose basepoint lies off {lean}`S`,
+with {lean}`f` having at worst simple poles on the curve — under which the condition holds. Where an
+interior crossing occurs the flatness clause is met with content rather than by vacuity: the pole
+order there is forced to $`1` and {name}`IsPwC1ImmersionOn.flatOfOrder_one` supplies the first-order
+flatness. On a curve with no interior crossing the clause holds because there is nothing to
+discharge. -/
 theorem conditionAprime_of_simple_poles {γ : ℝ → ℂ} {a b : ℝ} {f : ℂ → ℂ}
     {S : Finset ℂ} (hγ_imm : IsPwC1ImmersionOn γ a b)
     (hymin : γ (min a b) ∉ (S : Set ℂ))
@@ -458,12 +482,12 @@ theorem conditionAprime_of_simple_poles {γ : ℝ → ℂ} {a b : ℝ} {f : ℂ 
     exact hγ_imm.flatOfOrder_one ht₀
   · exact absurd hmem hymin
 
-/-- **Condition (B) is automatic when the only poles on the curve are simple.** Both clauses
+/-- *Condition (B) is automatic when the only poles on the curve are simple.* Both clauses
 require an on-curve pole of order greater than one.
 
-The companion instantiation lemma to `conditionAprime_of_simple_poles`: together the two
+The companion instantiation lemma to {name}`conditionAprime_of_simple_poles`: together the two
 discharge both regularity hypotheses of HW Thm 3.3 from the same simple-pole hypothesis, which
-is what makes `hungerbuhlerWasem_residueTheorem_of_simple_poles` unconditional. -/
+is what makes {forward}`hungerbuhlerWasem_residueTheorem_of_simple_poles` unconditional. -/
 theorem conditionB_of_simple_poles {γ : ℝ → ℂ} {a b : ℝ} {f : ℂ → ℂ}
     {U : Set ℂ} {S : Finset ℂ} (hU : IsOpen U) (hγU : ∀ t ∈ Set.uIcc a b, γ t ∈ U)
     (hf : DifferentiableOn ℂ f (U \ (S : Set ℂ)))
@@ -479,13 +503,13 @@ theorem conditionB_of_simple_poles {γ : ℝ → ℂ} {a b : ℝ} {f : ℂ → �
     fun h_lt => absurd h_lt (not_lt.mpr (h_ge (min a b)
       (by rw [← Set.Icc_min_max]; exact Set.left_mem_Icc.mpr min_le_max)))⟩
 
-/-- **The generalized residue theorem for simple poles** — HW Thm 3.3's unconditional regime:
-when every prescribed singularity on the curve is at worst a simple pole of `f`
-(`meromorphicOrderAt f s ≥ -1`), conditions (A′) and (B) hold automatically, and the principal
-value is the winding-weighted residue sum with no regularity hypotheses beyond the immersion. The
-points of `S` in `U` off the curve may be isolated singularities of any kind, and a point of `S`
-outside `U` has winding number `0` by null-homology and contributes nothing. The form the
-argument principle and the valence formula need. -/
+/-- *The generalized residue theorem for simple poles* — HW Thm 3.3's unconditional regime: when
+every prescribed singularity on the curve is at worst a simple pole of {lean}`f`
+($`\operatorname{meromorphicOrderAt}(f, s) \ge -1`), conditions (A′) and (B) hold automatically, and
+the principal value is the winding-weighted residue sum with no regularity hypotheses beyond the
+immersion. The points of {lean}`S` in {lean}`U` off the curve may be isolated singularities of any
+kind, and a point of {lean}`S` outside {lean}`U` has winding number $`0` by null-homology and
+contributes nothing. The form the argument principle and the valence formula need. -/
 theorem hungerbuhlerWasem_residueTheorem_of_simple_poles {f : ℂ → ℂ} {U : Set ℂ}
     (hU : IsOpen U) (S : Finset ℂ) (γ : ℝ → ℂ) (a b : ℝ) (hγ_imm : IsPwC1ImmersionOn γ a b)
     (hclosed : γ a = γ b) (hγa : γ a ∉ (S : Set ℂ))
@@ -504,10 +528,10 @@ theorem hungerbuhlerWasem_residueTheorem_of_simple_poles {f : ℂ → ℂ} {U : 
     (conditionB_of_simple_poles hU hγU hf h_simple)
 
 /-- Along the arclength parametrization of a curve that stops, as in
-`hungerbuhlerWasem_residueTheorem_of_isPiecewiseC1On`, **condition (A′) is automatic** when every
-prescribed singularity on the curve is at worst a simple pole of `f` and the basepoint is not one
-of them: the parametrization is an immersion
-(`IsPiecewiseC1On.isPwC1ImmersionOn_naturalParameterization`), with the trace of `γ`. -/
+{name}`hungerbuhlerWasem_residueTheorem_of_isPiecewiseC1On`, *condition (A′) is automatic* when
+every prescribed singularity on the curve is at worst a simple pole of {lean}`f` and the basepoint
+is not one of them: the parametrization is an immersion
+({name}`IsPiecewiseC1On.isPwC1ImmersionOn_naturalParameterization`), with the trace of {lean}`γ`. -/
 theorem _root_.TauCeti.IsPiecewiseC1On.conditionAprime_naturalParameterization_of_simple_poles
     {γ : ℝ → ℂ} {a b : ℝ} {f : ℂ → ℂ} {S : Finset ℂ} (hγ : IsPiecewiseC1On γ a b) (hab : a ≤ b)
     (hZ : {t ∈ Icc a b | deriv γ t = 0}.Finite)
@@ -526,9 +550,10 @@ theorem _root_.TauCeti.IsPiecewiseC1On.conditionAprime_naturalParameterization_o
       hBV.locallyBoundedVariationOn.naturalParameterization_zero (left_mem_Icc.2 hab)]) ?_
   rwa [hBV.image_naturalParameterization_uIcc hγ.continuousOn_Icc hab]
 
-/-- Along the arclength parametrization of a continuous curve `γ` in `U` of bounded variation on
-`[a, b]`, **condition (B) is automatic** for `f` holomorphic on `U ∖ S` when every prescribed
-singularity on the curve is at worst a simple pole: the parametrization has the trace of `γ`. -/
+/-- Along the arclength parametrization of a continuous curve {lean}`γ` in {lean}`U` of bounded
+variation on $`[a, b]`, *condition (B) is automatic* for {lean}`f` holomorphic on $`U \setminus S`
+when every prescribed singularity on the curve is at worst a simple pole: the parametrization has
+the trace of {lean}`γ`. -/
 theorem _root_.BoundedVariationOn.conditionB_naturalParameterization_of_simple_poles
     {γ : ℝ → ℂ} {a b : ℝ} {f : ℂ → ℂ} {U : Set ℂ} {S : Finset ℂ}
     (hγ : BoundedVariationOn γ (Icc a b)) (hcont : ContinuousOn γ (Icc a b)) (hab : a ≤ b)
@@ -542,11 +567,11 @@ theorem _root_.BoundedVariationOn.conditionB_naturalParameterization_of_simple_p
   obtain ⟨t, ht, htu⟩ := himage ▸ mem_image_of_mem _ hu
   exact htu ▸ hγU t ht
 
-/-- **The generalized residue theorem for simple poles along a curve that stops**: for `γ` as in
-`hungerbuhlerWasem_residueTheorem_of_isPiecewiseC1On`, when every prescribed singularity on the
-curve is at worst a simple pole of `f`, conditions (A′) and (B) hold automatically along the
-arclength parametrization, and the principal value is the winding-weighted residue sum with no
-regularity hypotheses beyond the one-sided limits of the unit tangent where `γ` stops. -/
+/-- *The generalized residue theorem for simple poles along a curve that stops*: for {lean}`γ` as in
+{name}`hungerbuhlerWasem_residueTheorem_of_isPiecewiseC1On`, when every prescribed singularity on
+the curve is at worst a simple pole of {lean}`f`, conditions (A′) and (B) hold automatically along
+the arclength parametrization, and the principal value is the winding-weighted residue sum with no
+regularity hypotheses beyond the one-sided limits of the unit tangent where {lean}`γ` stops. -/
 theorem hungerbuhlerWasem_residueTheorem_of_isPiecewiseC1On_of_simple_poles {f : ℂ → ℂ}
     {U : Set ℂ} (hU : IsOpen U) (S : Finset ℂ) (γ : ℝ → ℂ) {a b : ℝ} (hab : a ≤ b)
     (hγ : IsPiecewiseC1On γ a b) (hZ : {t ∈ Icc a b | deriv γ t = 0}.Finite)
@@ -568,14 +593,15 @@ theorem hungerbuhlerWasem_residueTheorem_of_isPiecewiseC1On_of_simple_poles {f :
     (hγ.boundedVariationOn_Icc.conditionB_naturalParameterization_of_simple_poles
       hγ.continuousOn_Icc hab hU hγU hf h_simple)
 
-/-- **The half-residue theorem at a simple pole**: the `S = {s}`, winding-`½` specialization of
-`hungerbuhlerWasem_residueTheorem_of_simple_poles`, with conditions (A′) and (B) discharged
-automatically. Since `f` is differentiable on `U ∖ {s}`, the point `s`, at worst a simple pole, is
-the only singularity of `f` in `U`, and the principal value is `πi · Res_s f`, for example when `γ`
-is the boundary of a half-disc and `s` an interior point of its diameter. With several
-singularities, such as the poles of a logarithmic derivative in the argument principle or the
-valence formula, use `hungerbuhlerWasem_residueTheorem_of_simple_poles`, where each pole with
-winding number `½` contributes the summand `πi · Res_s f`. -/
+/-- *The half-residue theorem at a simple pole*: the $`S = \{s\}`, winding-$`\tfrac{1}{2}`
+specialization of {name}`hungerbuhlerWasem_residueTheorem_of_simple_poles`, with conditions (A′) and
+(B) discharged automatically. Since {lean}`f` is differentiable on {lean}`U \ {s}`, the point
+{lean}`s`, at worst a simple pole, is the only singularity of {lean}`f` in {lean}`U`, and the
+principal value is $`\pi i \cdot \operatorname{Res}_s f`, for example when {lean}`γ` is the boundary
+of a half-disc and {lean}`s` an interior point of its diameter. With several singularities, such as
+the poles of a logarithmic derivative in the argument principle or the valence formula, use
+{name}`hungerbuhlerWasem_residueTheorem_of_simple_poles`, where each pole with winding number
+$`\tfrac{1}{2}` contributes the summand $`\pi i \cdot \operatorname{Res}_s f`. -/
 theorem hasCauchyPV_half_residue_of_simple_pole {f : ℂ → ℂ} {U : Set ℂ} (hU : IsOpen U)
     (γ : ℝ → ℂ) (a b : ℝ) (s : ℂ) (hγ_imm : IsPwC1ImmersionOn γ a b)
     (hclosed : γ a = γ b) (hγa : γ a ≠ s)

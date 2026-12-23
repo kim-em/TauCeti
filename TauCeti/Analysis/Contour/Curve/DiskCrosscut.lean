@@ -16,32 +16,38 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 import TauCeti.Analysis.Complex.PlaneSeparation.Inside
 import TauCeti.MeasureTheory.Function.AbsolutelyContinuous.Gluing
 import TauCeti.Topology.JordanCurve.Interval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Crosscuts of a disk closed up by circle arcs
 
-The loop `TauCeti.Contour.arcLoop` follows an arc `c` up to its endpoint parameter `b`, then
-follows an affinely reparametrized circle arc on `[b, b + 1]`. If the interior of the injective
-arc lies in the open disk and its endpoints lie on the circle, closing it by a nontrivial
+The loop {forward}`TauCeti.Contour.arcLoop` follows an arc $`c` up to its endpoint parameter $`b`,
+then follows an affinely reparametrized circle arc on $`[b, b + 1]`. If the interior of the
+injective arc lies in the open disk and its endpoints lie on the circle, closing it by a nontrivial
 circle arc shorter than a full turn gives a Jordan curve.
 
 This file develops the construction, branch derivatives, piece integrals, regularity and trace,
-and locates the Jordan inside in the disk off `c`. Winding numbers and orientation are developed
-in `TauCeti/Analysis/Contour/Winding/AbsolutelyContinuous/DiskCrosscut.lean`.
+and locates the Jordan inside in the disk off $`c`. Winding numbers and orientation are developed
+in {module -checked}`TauCeti.Analysis.Contour.Winding.AbsolutelyContinuous.DiskCrosscut`.
 
 ## Main results
 
-* `TauCeti.Contour.arcLoop`: the arc `c` followed by a circle arc.
-* `AbsolutelyContinuousOnInterval.arcLoop`: closing the arc preserves absolute continuity.
-* `TauCeti.Contour.isPiecewiseC1On_arcLoop`: closing the arc preserves piecewise `C¹` regularity.
-* `TauCeti.Contour.isJordanCurve_image_arcLoop`: the trace of the loop is a Jordan curve.
-* `TauCeti.Contour.integral_arcLoop_left` and `TauCeti.Contour.integral_arcLoop_circle`: integrals
-  along the two pieces for an arbitrary complex integrand.
-* `TauCeti.Contour.mem_filledHull_sdiff_image_arcLoop_iff`: the inside lies in the disk off `c`.
+* {forward}`TauCeti.Contour.arcLoop`: the arc $`c` followed by a circle arc.
+* {forward}`AbsolutelyContinuousOnInterval.arcLoop`: closing the arc preserves absolute continuity.
+* {forward}`TauCeti.Contour.isPiecewiseC1On_arcLoop`: closing the arc preserves piecewise $`C^1`
+  regularity.
+* {forward}`TauCeti.Contour.isJordanCurve_image_arcLoop`: the trace of the loop is a Jordan curve.
+* {forward}`TauCeti.Contour.integral_arcLoop_left` and
+  {forward}`TauCeti.Contour.integral_arcLoop_circle`: integrals along the two pieces for an
+  arbitrary complex integrand.
+* {forward}`TauCeti.Contour.mem_filledHull_sdiff_image_arcLoop_iff`: the inside lies in the disk off
+  $`c`.
 
 ## References
 
-* C. Pommerenke, *Boundary Behaviour of Conformal Maps*, Springer, 1992, Section 2.1.
+* C. Pommerenke, _Boundary Behaviour of Conformal Maps_, Springer, 1992, Section 2.1.
 -/
 
 public section
@@ -53,33 +59,34 @@ open scoped Topology Interval
 
 namespace TauCeti.Contour
 
-/-- The loop which follows `c` up to the parameter `b` and then, on `[b, b + 1]`, the arc of the
-circle of center `z₀` and radius `r` from the angle `α` to the angle `β`. -/
+/-- The loop which follows {lean}`c` up to the parameter {lean}`b` and then, on $`[b, b + 1]`, the
+arc of the circle of center {lean}`z₀` and radius {lean}`r` from the angle {lean}`α` to the angle
+{lean}`β`. -/
 def arcLoop (c : ℝ → ℂ) (b : ℝ) (z₀ : ℂ) (r α β : ℝ) (s : ℝ) : ℂ :=
   if s ≤ b then c s else circleCap z₀ r b (b + 1) α β s
 
 variable {c : ℝ → ℂ} {a b : ℝ} {z₀ : ℂ} {r α β : ℝ}
 
-/-- Up to the parameter `b`, the loop is the arc `c`. -/
+/-- Up to the parameter {lean}`b`, the loop is the arc {lean}`c`. -/
 @[simp]
 theorem arcLoop_of_le {s : ℝ} (hs : s ≤ b) : arcLoop c b z₀ r α β s = c s := ite_eq_left hs
 
-/-- After the parameter `b`, the loop is the affinely reparametrized circle. -/
+/-- After the parameter {lean}`b`, the loop is the affinely reparametrized circle. -/
 @[simp]
 theorem arcLoop_of_lt {s : ℝ} (hs : b < s) :
     arcLoop c b z₀ r α β s = circleMap z₀ r (α + (s - b) * (β - α)) := by
   simp [arcLoop, hs.not_ge, circleCap_apply, mul_comm]
 
-/-- At the parameter `b + 1`, the loop reaches the point of angle `β` of the circle. -/
+/-- At the parameter $`b + 1`, the loop reaches the point of angle {lean}`β` of the circle. -/
 theorem arcLoop_add_one : arcLoop c b z₀ r α β (b + 1) = circleMap z₀ r β := by
   rw [arcLoop, ite_eq_right (lt_add_one b).not_ge,
     circleCap_right z₀ r (lt_add_one b).ne α β]
 
-/-- The loop agrees with the arc `c` near every parameter before `b`. -/
+/-- The loop agrees with the arc {lean}`c` near every parameter before {lean}`b`. -/
 theorem arcLoop_eventuallyEq_of_lt {s : ℝ} (hs : s < b) : arcLoop c b z₀ r α β =ᶠ[𝓝 s] c :=
   (eventually_lt_nhds hs).mono fun _ h => arcLoop_of_le h.le
 
-/-- The loop agrees with the affinely reparametrized circle near every parameter after `b`. -/
+/-- The loop agrees with the affinely reparametrized circle near every parameter after {lean}`b`. -/
 theorem arcLoop_eventuallyEq_of_gt {s : ℝ} (hs : b < s) :
     arcLoop c b z₀ r α β =ᶠ[𝓝 s] fun s => circleMap z₀ r (α + (s - b) * (β - α)) :=
   (eventually_gt_nhds hs).mono fun _ h => arcLoop_of_lt h
@@ -107,7 +114,7 @@ theorem deriv_arcLoop_of_gt {s : ℝ} (hs : b < s) :
       (β - α) • (circleMap 0 r (α + (s - b) * (β - α)) * I) :=
   (hasDerivAt_arcLoop_of_gt hs).deriv
 
-/-- Integrating along the original piece of the loop gives the integral along `c`. -/
+/-- Integrating along the original piece of the loop gives the integral along {lean}`c`. -/
 theorem integral_arcLoop_left (f : ℂ → ℂ) (hab : a ≤ b) :
     ∫ s in a..b, f (arcLoop c b z₀ r α β s) * deriv (arcLoop c b z₀ r α β) s =
       ∫ s in a..b, f (c s) * deriv c s := by
@@ -115,8 +122,8 @@ theorem integral_arcLoop_left (f : ℂ → ℂ) (hab : a ≤ b) :
   rw [uIoo_of_le hab] at hs
   rw [arcLoop_of_le hs.2.le, deriv_arcLoop_of_lt hs.2]
 
-/-- Integrating along the closing piece gives the integral along the circle from `α` to `β`,
-for an arbitrary complex integrand. -/
+/-- Integrating along the closing piece gives the integral along the circle from {lean}`α` to
+{lean}`β`, for an arbitrary complex integrand. -/
 theorem integral_arcLoop_circle (f : ℂ → ℂ) :
     ∫ s in b..b + 1, f (arcLoop c b z₀ r α β s) * deriv (arcLoop c b z₀ r α β) s =
       ∫ θ in α..β, f (circleMap z₀ r θ) * deriv (circleMap z₀ r) θ := by
@@ -135,20 +142,20 @@ theorem integral_arcLoop_circle (f : ℂ → ℂ) :
   have h2 : (β - α) * (b + 1) + (α - b * (β - α)) = β := by ring
   rw [h1, h2]
 
-/-- The loop closed by a circle arc ending at the point where `c` starts is closed. -/
+/-- The loop closed by a circle arc ending at the point where {lean}`c` starts is closed. -/
 theorem arcLoop_eq_arcLoop_add_one (hab : a ≤ b) (ha : c a = circleMap z₀ r β) :
     arcLoop c b z₀ r α β a = arcLoop c b z₀ r α β (b + 1) := by
   rw [arcLoop_of_le hab, arcLoop_add_one, ha]
 
-/-- Closing a piecewise `C¹` arc by a circle arc gives a piecewise `C¹` loop. -/
+/-- Closing a piecewise $`C^1` arc by a circle arc gives a piecewise $`C^1` loop. -/
 theorem isPiecewiseC1On_arcLoop (hc : IsPiecewiseC1On c a b) (hab : a ≤ b)
     (hb : c b = circleMap z₀ r α) : IsPiecewiseC1On (arcLoop c b z₀ r α β) a (b + 1) := by
   have harc : IsPiecewiseC1On (circleCap z₀ r b (b + 1) α β) b (b + 1) :=
     IsPiecewiseC1On.of_contDiffOn (contDiff_circleCap z₀ r b (b + 1) α β).contDiffOn
   exact hc.if_le harc hab (by linarith) (by simpa using hb)
 
-/-- From the parameter `b` on, the loop is the affinely reparametrized circle, provided the arc `c`
-ends at the point of angle `α`. -/
+/-- From the parameter {lean}`b` on, the loop is the affinely reparametrized circle, provided the
+arc {lean}`c` ends at the point of angle {lean}`α`. -/
 theorem eqOn_arcLoop_Ici (hb : c b = circleMap z₀ r α) :
     EqOn (arcLoop c b z₀ r α β) (circleCap z₀ r b (b + 1) α β) (Ici b) := by
   intro s hs
@@ -201,7 +208,7 @@ theorem image_arcLoop (hab : a ≤ b) (hb : c b = circleMap z₀ r α) :
     ← uIcc_of_le hb1, AffineMap.image_uIcc, hf, hf]
   simp
 
-/-- A point of the open disk off the arc `c` is off the trace of the loop. -/
+/-- A point of the open disk off the arc {lean}`c` is off the trace of the loop. -/
 theorem notMem_image_arcLoop (hab : a ≤ b) (hb : c b = circleMap z₀ r α) {z : ℂ}
     (hz : z ∈ ball z₀ r) (hzc : z ∉ c '' Icc a b) :
     z ∉ arcLoop c b z₀ r α β '' uIcc a (b + 1) := by
@@ -210,8 +217,8 @@ theorem notMem_image_arcLoop (hab : a ≤ b) (hb : c b = circleMap z₀ r α) {z
   · exact hzc h
   · exact circleMap_notMem_ball z₀ r θ hz
 
-/-- If the interior of the arc `c` lies in the open disk and its endpoints lie on the circle, then
-the trace of the loop lies in the closed disk. -/
+/-- If the interior of the arc {lean}`c` lies in the open disk and its endpoints lie on the circle,
+then the trace of the loop lies in the closed disk. -/
 theorem image_arcLoop_subset_closedBall (hab : a ≤ b) (hin : ∀ s ∈ Ioo a b, c s ∈ ball z₀ r)
     (hr : 0 ≤ r) (ha : c a = circleMap z₀ r β) (hb : c b = circleMap z₀ r α) :
     arcLoop c b z₀ r α β '' uIcc a (b + 1) ⊆ closedBall z₀ r := by
@@ -226,8 +233,8 @@ theorem image_arcLoop_subset_closedBall (hab : a ≤ b) (hin : ∀ s ∈ Ioo a b
     exact ball_subset_closedBall (hin s ⟨has, hsb⟩)
   · exact circleMap_mem_closedBall z₀ hr θ
 
-/-- If the interior of the arc `c` lies in the open disk and its endpoints lie on the circle, then
-the filled hull of the trace of the loop lies in the closed disk. -/
+/-- If the interior of the arc {lean}`c` lies in the open disk and its endpoints lie on the circle,
+then the filled hull of the trace of the loop lies in the closed disk. -/
 theorem filledHull_image_arcLoop_subset_closedBall (hab : a ≤ b)
     (hin : ∀ s ∈ Ioo a b, c s ∈ ball z₀ r) (hr : 0 ≤ r) (ha : c a = circleMap z₀ r β)
     (hb : c b = circleMap z₀ r α) :
@@ -236,9 +243,9 @@ theorem filledHull_image_arcLoop_subset_closedBall (hab : a ≤ b)
     (closedConvexHull_min (image_arcLoop_subset_closedBall hab hin hr ha hb)
       (convex_closedBall z₀ r) isClosed_closedBall)
 
-/-- If the interior of the injective arc `c` lies in the open disk, its endpoints lie on the
+/-- If the interior of the injective arc {lean}`c` lies in the open disk, its endpoints lie on the
 circle, and the closing circle arc is nontrivial and shorter than the full circle, then the loop
-is injective on `[a, b + 1)`. -/
+is injective on $`[a, b + 1)`. -/
 theorem injOn_arcLoop (hab : a < b) (hinj : InjOn c (Icc a b))
     (hin : ∀ s ∈ Ioo a b, c s ∈ ball z₀ r)
     (ha : c a = circleMap z₀ r β) (hb : c b = circleMap z₀ r α)
@@ -298,7 +305,7 @@ theorem injOn_arcLoop (hab : a < b) (hinj : InjOn c (Icc a b))
   · exact harc ⟨hsb.le, hs.2.le⟩ ⟨hs'b.le, hs'.2.le⟩
       (((eqOn_arcLoop_Ici hb hsb.le).symm.trans h).trans (eqOn_arcLoop_Ici hb hs'b.le))
 
-/-- If the interior of the injective arc `c` lies in the open disk, its endpoints lie on the
+/-- If the interior of the injective arc {lean}`c` lies in the open disk, its endpoints lie on the
 circle, and the closing circle arc is nontrivial and shorter than the full circle, then the trace
 of the loop is a Jordan curve. -/
 theorem isJordanCurve_image_arcLoop (hab : a < b) (hc : ContinuousOn c (Icc a b))
@@ -311,7 +318,7 @@ theorem isJordanCurve_image_arcLoop (hab : a < b) (hc : ContinuousOn c (Icc a b)
     (arcLoop_eq_arcLoop_add_one hab.le ha) (injOn_arcLoop hab hinj hin ha hb hβα)
 
 /-- The inside of the closed-up crosscut is precisely its filled hull in the open disk off
-`c`. This characterization needs only continuity of the crosscut. -/
+{lean}`c`. This characterization needs only continuity of the crosscut. -/
 theorem mem_filledHull_sdiff_image_arcLoop_iff (hab : a < b) (hc : ContinuousOn c (Icc a b))
     (hinj : InjOn c (Icc a b)) (hin : ∀ s ∈ Ioo a b, c s ∈ ball z₀ r)
     (ha : c a = circleMap z₀ r β) (hb : c b = circleMap z₀ r α)

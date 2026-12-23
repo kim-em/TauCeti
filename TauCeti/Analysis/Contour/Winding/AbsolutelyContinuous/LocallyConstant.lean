@@ -8,16 +8,19 @@ module
 public import TauCeti.Analysis.Contour.Winding.AbsolutelyContinuous.Basic
 public import Mathlib.Topology.LocallyConstant.Basic
 import TauCeti.Analysis.Contour.Winding.LocallyConstant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local constancy of winding numbers for absolutely continuous curves
 
-The winding number of a closed absolutely continuous curve is locally constant off its trace,
-and is consequently constant on each connected component of the trace complement. In particular,
-around an off-curve point where the winding number of an absolutely continuous curve vanishes, it
-vanishes on a whole ball that stays off the curve
-(`AbsolutelyContinuousOnInterval.exists_ball_windingNumber_zero`): this is the local matching data
-that Dixon's argument for the homology form of Cauchy's theorem uses.
+The winding number of a closed absolutely continuous curve is locally constant off its trace, and is
+consequently constant on each connected component of the trace complement. In particular, around an
+off-curve point where the winding number of an absolutely continuous curve vanishes, it vanishes on
+a whole ball that stays off the curve
+({forward}`AbsolutelyContinuousOnInterval.exists_ball_windingNumber_zero`): this is the local
+matching data that Dixon's argument for the homology form of Cauchy's theorem uses.
 -/
 
 public section
@@ -46,10 +49,10 @@ theorem _root_.AbsolutelyContinuousOnInterval.windingNumber_eq_of_mem_connectedC
     hγ.intervalIntegrable_deriv_of_finiteDimensional
     (fun _ hz ↦ hγ.exists_int_windingNumber hclosed hz) hw
 
-/-- **The winding number vanishes on a ball around an off-curve null point.** For an absolutely
-continuous curve `γ`, if the winding number about an off-curve point `w` is `0`, then it is `0`
-throughout a ball around `w` that stays off the curve. No closedness hypothesis is needed: a
-vanishing winding number about an off-curve point forces `γ a = γ b`. -/
+/-- *The winding number vanishes on a ball around an off-curve null point.* For an absolutely
+continuous curve {lean}`γ`, if the winding number about an off-curve point {lean}`w` is $`0`, then
+it is $`0` throughout a ball around {lean}`w` that stays off the curve. No closedness hypothesis is
+needed: a vanishing winding number about an off-curve point forces {lean}`γ a = γ b`. -/
 theorem _root_.AbsolutelyContinuousOnInterval.exists_ball_windingNumber_zero
     {γ : ℝ → ℂ} {w : ℂ} {a b : ℝ} (hγ : AbsolutelyContinuousOnInterval γ a b)
     (hoff : ∀ t ∈ uIcc a b, γ t ≠ w) (hw_zero : windingNumber γ a b w = 0) :

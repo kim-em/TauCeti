@@ -10,45 +10,51 @@ import TauCeti.Analysis.Complex.SlitPlane
 import TauCeti.Analysis.Contour.LogDerivFTC
 import TauCeti.Analysis.Calculus.ContDiff.PiecewiseC1On.AbsolutelyContinuous
 import TauCeti.Analysis.Contour.Winding.AbsolutelyContinuous.UnboundedComponent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The winding numbers of the half-disc contour
 
-`WorkedExamples/HalfDisc/Basic.lean` builds the boundary of the upper half-disc of radius `R`
-about the origin and computes its generalized winding number at the one point of the contour that
-the Hungerbühler–Wasem half-residue theorem needs: the origin, where the value is `½`. This file
-computes the winding number at every point *off the contour*, which is what turns the contour
-from the carrier of a single worked example into a general tool:
+{module}`TauCeti.Analysis.Contour.WorkedExamples.HalfDisc.Basic` builds the boundary of the upper
+half-disc of radius $`R` about the origin and computes its generalized winding number at the one
+point of the contour that the Hungerbühler–Wasem half-residue theorem needs: the origin, where the
+value is $`\tfrac{1}{2}`. This file computes the winding number at every point _off the contour_,
+which is what turns the contour from the carrier of a single worked example into a general tool:
 
-* `1` at every point of the **open upper half-disc**, the classical interior value, so a
+* $`1` at every point of the *open upper half-disc*, the classical interior value, so a
   singularity there contributes its full residue;
-* `0` below the real axis and outside the closed disc, so a singularity there contributes nothing.
+* $`0` below the real axis and outside the closed disc, so a singularity there contributes nothing.
 
-The interior value is obtained with no homotopy or Jordan-curve input. Write `Λ` for the diameter
-piece, `A` for the upper arc and `B` for the lower arc of the same circle. The full circle gives
-`n(A) + n(B) = 1`, and `Λ` and `B` are evaluated by the *same* logarithmic FTC: about a point `s`
-strictly above the real axis, neither `Λ t - s` nor `B θ - s` ever leaves the open lower
-half-plane, hence never leaves `Complex.slitPlane`, so the principal branch of `Complex.log` is a
-single-valued primitive along each and both integrals telescope to the same value
-`log (R - s) - log (-R - s)`. Hence `n(Λ) + n(A) = n(B) + n(A) = 1`.
+The interior value is obtained with no homotopy or Jordan-curve input. Write $`\Lambda` for the
+diameter piece, $`A` for the upper arc and $`B` for the lower arc of the same circle. The full
+circle gives $`n(A) + n(B) = 1`, and $`\Lambda` and $`B` are evaluated by the _same_ logarithmic
+FTC: about a point $`s` strictly above the real axis, neither $`\Lambda t - s` nor $`B \theta - s`
+ever leaves the open lower half-plane, hence never leaves {name}`Complex.slitPlane`, so the
+principal branch of {name}`Complex.log` is a single-valued primitive along each and both integrals
+telescope to the same value $`\log (R - s) - \log (-R - s)`. Hence
+$`n(\Lambda) + n(A) = n(B) + n(A) = 1`.
 
-The vanishing statements go through `AbsolutelyContinuousOnInterval.windingNumber_eq_zero_of_ray`:
-a point below the axis escapes to infinity straight downwards, and a point outside the closed disc
-escapes radially, in both cases without meeting the contour.
+The vanishing statements go through
+{name}`AbsolutelyContinuousOnInterval.windingNumber_eq_zero_of_ray`: a point below the axis escapes
+to infinity straight downwards, and a point outside the closed disc escapes radially, in both cases
+without meeting the contour.
 
-Together with `windingNumber_halfDiscBoundary`, this settles every point except those *on* the
-contour other than the origin -- a real `t` with `|t| < R`, or a point of the upper semicircle.
-There the winding number is a genuine principal value rather than an ordinary integral, and the
-diameter's contribution is the principal value of a segment crossed away from its midpoint, which
-the segment API does not yet evaluate.
+Together with
+{name (full := TauCeti.Contour.windingNumber_halfDiscBoundary)}`windingNumber_halfDiscBoundary`,
+this settles every point except those _on_ the contour other than the origin -- a real $`t` with
+$`|t| < R`, or a point of the upper semicircle. There the winding number is a genuine principal
+value rather than an ordinary integral, and the diameter's contribution is the principal value of a
+segment crossed away from its midpoint, which the segment API does not yet evaluate.
 
 ## Main results
 
-* `TauCeti.Contour.windingNumber_halfDiscBoundary_eq_one` — the winding number is `1` at every
-  point of the open upper half-disc.
-* `TauCeti.Contour.windingNumber_halfDiscBoundary_eq_zero_of_im_neg` and
-  `TauCeti.Contour.windingNumber_halfDiscBoundary_eq_zero_of_lt_norm` — it is `0` below the real
-  axis and outside the closed disc.
+* {forward}`TauCeti.Contour.windingNumber_halfDiscBoundary_eq_one` — the winding number is $`1` at
+  every point of the open upper half-disc.
+* {forward}`TauCeti.Contour.windingNumber_halfDiscBoundary_eq_zero_of_im_neg` and
+  {forward}`TauCeti.Contour.windingNumber_halfDiscBoundary_eq_zero_of_lt_norm` — it is $`0` below
+  the real axis and outside the closed disc.
 
 ## References
 
@@ -71,7 +77,7 @@ variable {R : ℝ}
 /-! ### The interior value -/
 
 /-- The index integral over the diameter of the half-disc contour about a point strictly above the
-real axis is `log (R - s) - log (-R - s)`. -/
+real axis is {lean}`log (R - s) - log (-R - s)`. -/
 private theorem integral_halfDiscBoundary_index_diameter {s : ℂ} (hR : 0 ≤ R) (him : 0 < s.im) :
     (∫ t in (-R)..R, (halfDiscBoundary R t - s)⁻¹ * deriv (halfDiscBoundary R) t)
       = Complex.log ((R : ℂ) - s) - Complex.log (-(R : ℂ) - s) := by
@@ -90,14 +96,14 @@ private theorem integral_halfDiscBoundary_index_diameter {s : ℂ} (hR : 0 ≤ R
   push_cast
   ring_nf
 
-/-- **The half-disc contour has winding number `1` about every point of the open upper half-disc.**
+/-- *The half-disc contour has winding number $`1` about every point of the open upper half-disc.*
 
-The diameter and the *lower* semicircle both telescope, through the principal logarithm, to
-`log (R - s) - log (-R - s)`: about a point `s` above the real axis, neither `t - s` (for real `t`)
-nor `B θ - s` (for `B` the lower semicircle) ever leaves the open lower half-plane, which is
-contained in `Complex.slitPlane`. Since the whole circle has winding number `1`, the upper
-semicircle contributes `1` minus the lower one, and the two occurrences of that common
-logarithmic value cancel. -/
+The diameter and the _lower_ semicircle both telescope, through the principal logarithm, to
+{lean}`log (R - s) - log (-R - s)`: about a point {lean}`s` above the real axis, neither $`t - s`
+(for real $`t`) nor $`B \theta - s` (for $`B` the lower semicircle) ever leaves the open lower
+half-plane, which is contained in {name}`Complex.slitPlane`. Since the whole circle has winding
+number $`1`, the upper semicircle contributes $`1` minus the lower one, and the two occurrences of
+that common logarithmic value cancel. -/
 theorem windingNumber_halfDiscBoundary_eq_one {s : ℂ} (him : 0 < s.im) (hs : ‖s‖ < R) :
     windingNumber (halfDiscBoundary R) (-R) (R + Real.pi) s = 1 := by
   have hR : 0 < R := (norm_nonneg s).trans_lt hs
@@ -147,12 +153,12 @@ theorem windingNumber_halfDiscBoundary_eq_one {s : ℂ} (him : 0 < s.im) (hs : �
 
 /-! ### The exterior values -/
 
-/-- The half-disc contour is closed: both endpoints are `-R`. -/
+/-- The half-disc contour is closed: both endpoints are $`-R`. -/
 private theorem halfDiscBoundary_closed (hR : 0 ≤ R) :
     halfDiscBoundary R (-R) = halfDiscBoundary R (R + Real.pi) :=
   (halfDiscBoundary_left hR).trans (halfDiscBoundary_right R).symm
 
-/-- **The half-disc contour has winding number `0` below the real axis.** The contour lies in the
+/-- *The half-disc contour has winding number $`0` below the real axis.* The contour lies in the
 closed upper half-plane, so a point beneath the axis escapes to infinity straight downwards
 without meeting it. -/
 theorem windingNumber_halfDiscBoundary_eq_zero_of_im_neg (hR : 0 < R) {s : ℂ} (him : s.im < 0) :
@@ -168,8 +174,8 @@ theorem windingNumber_halfDiscBoundary_eq_zero_of_im_neg (hR : 0 < R) {s : ℂ} 
     Complex.neg_im, Complex.neg_re, Complex.I_im, Complex.I_re] at him'
   nlinarith [him']
 
-/-- **The half-disc contour has winding number `0` outside the closed disc.** The contour lies in
-the closed disc of radius `R`, so a point beyond it escapes to infinity radially without meeting
+/-- *The half-disc contour has winding number $`0` outside the closed disc.* The contour lies in the
+closed disc of radius {lean}`R`, so a point beyond it escapes to infinity radially without meeting
 the contour. -/
 theorem windingNumber_halfDiscBoundary_eq_zero_of_lt_norm (hR : 0 < R) {s : ℂ} (hs : R < ‖s‖) :
     windingNumber (halfDiscBoundary R) (-R) (R + Real.pi) s = 0 := by

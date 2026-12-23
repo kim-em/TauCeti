@@ -8,39 +8,44 @@ module
 public import TauCeti.Analysis.Contour.Curve.Reparam
 public import TauCeti.Analysis.Contour.NullHomologous
 import TauCeti.Analysis.Contour.Cauchy.PrincipalValue.Reparam
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reparametrization invariance of the generalized winding number
 
-Precomposing a curve `γ` with a `C¹` change of parameter `φ` leaves the generalized winding number
-of Hungerbühler–Wasem (Def 2.1) about a point off the curve unchanged, the parameter interval
-`[[a, b]]` being replaced by `[[φ a, φ b]]`; null-homology in an ambient set transports the same
-way. These are consequences of the reparametrization invariance of the contour integral proved in
-`TauCeti/Analysis/Contour/Curve/Reparam.lean`. As there, "`C¹`" is shorthand for ambient pointwise
-`HasDerivAt`/`DifferentiableAt` data, and the curve is asked to be `C¹` with no breakpoints — the
-piecewise-`C¹` case is a separate increment.
+Precomposing a curve $`\gamma` with a $`C^1` change of parameter $`\varphi` leaves the generalized
+winding number of Hungerbühler–Wasem (Def 2.1) about a point off the curve unchanged, the parameter
+interval $`[[a, b]]` being replaced by $`[[\varphi a, \varphi b]]`; null-homology in an ambient set
+transports the same way. These are consequences of the reparametrization invariance of the contour
+integral proved in {module}`TauCeti.Analysis.Contour.Curve.Reparam`. As there, "$`C^1`" is shorthand
+for ambient pointwise {name}`HasDerivAt`/{name}`DifferentiableAt` data, and the curve is asked to be
+$`C^1` with no breakpoints — the piecewise-$`C^1` case is a separate increment.
 
-As there, the regularity hypotheses on `γ` are placed on the swept image `φ '' [[a, b]]` rather than
-on `[[φ a, φ b]]`: `φ` is not assumed monotone, and `intermediate_value_uIcc` gives
-`[[φ a, φ b]] ⊆ φ '' [[a, b]]`, so hypotheses on the image also cover the reparametrized interval.
+As there, the regularity hypotheses on $`\gamma` are placed on the swept image
+$`\varphi '' [[a, b]]` rather than on $`[[\varphi a, \varphi b]]`: $`\varphi` is not assumed
+monotone, and {name}`intermediate_value_uIcc` gives
+$`[[\varphi a, \varphi b]] \subseteq \varphi '' [[a, b]]`, so hypotheses on the image also cover the
+reparametrized interval.
 
-An affine change of parameter `t ↦ r * t + s`, and in particular the normalization
-`AffineMap.lineMap a b` of `[0, 1]` onto `[a, b]`, preserves the winding number of every curve about
-every point, on the curve or off it: the winding number is a principal value whose truncated
-integrals excise a ball in the plane, and an affine substitution preserves each of them
-(`TauCeti.Contour.cauchyPVAt_comp_mul_add`). Monotone absolutely continuous changes of parameter,
-which also preserve winding numbers about points on the curve, are treated in
-`TauCeti/Analysis/Contour/Winding/AbsolutelyContinuous/Reparam.lean`.
+An affine change of parameter $`t \mapsto r \cdot t + s`, and in particular the normalization
+{name}`AffineMap.lineMap` (with endpoints $`a` and $`b`) of $`[0, 1]` onto $`[a, b]`, preserves the
+winding number of every curve about every point, on the curve or off it: the winding number is a
+principal value whose truncated integrals excise a ball in the plane, and an affine substitution
+preserves each of them ({name}`TauCeti.Contour.cauchyPVAt_comp_mul_add`). Monotone absolutely
+continuous changes of parameter, which also preserve winding numbers about points on the curve, are
+treated in {module -checked}`TauCeti.Analysis.Contour.Winding.AbsolutelyContinuous.Reparam`.
 
 ## Main results
 
-* `TauCeti.Contour.windingNumber_comp_reparam` — the generalized winding number about a point off
-  the curve is unchanged by a `C¹` reparametrization.
-* `TauCeti.Contour.windingNumber_comp_mul_add` — an affine change of parameter `φ t = r * t + s`
-  preserves the winding number of every curve about every point.
-* `TauCeti.Contour.windingNumber_comp_lineMap` — so does the normalization to the unit
+* {forward}`TauCeti.Contour.windingNumber_comp_reparam` — the generalized winding number about a
+  point off the curve is unchanged by a $`C^1` reparametrization.
+* {forward}`TauCeti.Contour.windingNumber_comp_mul_add` — an affine change of parameter
+  $`\varphi(t) = r \cdot t + s` preserves the winding number of every curve about every point.
+* {forward}`TauCeti.Contour.windingNumber_comp_lineMap` — so does the normalization to the unit
   interval.
-* `TauCeti.Contour.IsNullHomologous.comp_reparam` — null-homology transports along a `C¹`
+* {forward}`TauCeti.Contour.IsNullHomologous.comp_reparam` — null-homology transports along a $`C^1`
   reparametrization of a curve lying in the ambient set.
 
 It is the reparametrization-invariance API needed to treat a closed curve independently of its
@@ -67,15 +72,15 @@ namespace TauCeti.Contour
 
 variable {γ : ℝ → ℂ} {φ φ' : ℝ → ℝ} {a b : ℝ} {z₀ : ℂ} {Ω : Set ℂ}
 
-/-- **Reparametrization invariance of the generalized winding number** (HW Def 2.1), for a point
-`z₀` off the curve. Precomposing with a change of parameter `φ` that has an ambient derivative
-`φ' t` at each `t ∈ [[a, b]]`, with `φ'` continuous, leaves the winding number unchanged, the
-parameter interval `[[a, b]]` being replaced by `[[φ a, φ b]]`.
+/-- *Reparametrization invariance of the generalized winding number* (HW Def 2.1), for a point
+{lean}`z₀` off the curve. Precomposing with a change of parameter {lean}`φ` that has an ambient
+derivative $`\varphi' t` at each $`t \in [[a, b]]`, with {lean}`φ'` continuous, leaves the winding
+number unchanged, the parameter interval $`[[a, b]]` being replaced by {lean}`[[φ a, φ b]]`.
 
-The hypotheses on `γ` are stated on the swept image `φ '' [[a, b]]`, which contains `[[φ a, φ b]]`
-by the intermediate value theorem, so `φ` need not be monotone. Off-curve is essential: on the
-curve the winding number is a principal value, whose excision windows are themselves
-reparametrized. -/
+The hypotheses on {lean}`γ` are stated on the swept image $`\varphi '' [[a, b]]`, which contains
+{lean}`[[φ a, φ b]]` by the intermediate value theorem, so {lean}`φ` need not be monotone. Off-curve
+is essential: on the curve the winding number is a principal value, whose excision windows are
+themselves reparametrized. -/
 theorem windingNumber_comp_reparam (hφ : ∀ t ∈ Set.uIcc a b, HasDerivAt φ (φ' t) t)
     (hφ' : ContinuousOn φ' (Set.uIcc a b)) (hγ : ∀ u ∈ φ '' Set.uIcc a b, DifferentiableAt ℝ γ u)
     (hγ' : ContinuousOn (deriv γ) (φ '' Set.uIcc a b))
@@ -115,26 +120,26 @@ theorem windingNumber_comp_reparam (hφ : ∀ t ∈ Set.uIcc a b, HasDerivAt φ 
   rw [hL, hR]
   exact integral_deriv_smul_comp_reparam (f := fun z : ℂ => (z - z₀)⁻¹) hφ hφ' hγ hγ' hker
 
-/-- **The winding number under an affine change of parameter.** Precomposing a curve with
-`t ↦ r * t + s` moves the parameter interval to `[[r * a + s, r * b + s]]` and leaves the winding
-number about every point unchanged, for every curve, on the trace or off it. -/
+/-- *The winding number under an affine change of parameter.* Precomposing a curve with
+$`t \mapsto r \cdot t + s` moves the parameter interval to $`[[r \cdot a + s, r \cdot b + s]]` and
+leaves the winding number about every point unchanged, for every curve, on the trace or off it. -/
 theorem windingNumber_comp_mul_add {r s : ℝ} :
     windingNumber (γ ∘ fun t => r * t + s) a b z₀
       = windingNumber γ (r * a + s) (r * b + s) z₀ := by
   rw [windingNumber_eq_cauchyPVAt, windingNumber_eq_cauchyPVAt, cauchyPVAt_comp_mul_add]
 
-/-- **The winding number under normalization to the unit interval.** Precomposing a curve with
-`AffineMap.lineMap a b` leaves the winding number about every point unchanged, with the orientation
-of `[a, b]`, for every curve, including on constant intervals. -/
+/-- *The winding number under normalization to the unit interval.* Precomposing a curve with
+$`\operatorname{lineMap}(a, b)` leaves the winding number about every point unchanged, with the
+orientation of $`[a, b]`, for every curve, including on constant intervals. -/
 theorem windingNumber_comp_lineMap :
     windingNumber (γ ∘ AffineMap.lineMap a b) 0 1 z₀ = windingNumber γ a b z₀ := by
   have h : (AffineMap.lineMap a b : ℝ → ℝ) = fun t ↦ (b - a) * t + a :=
     funext fun t ↦ by rw [AffineMap.lineMap_apply_ring', mul_comm]
   rw [h, windingNumber_comp_mul_add, mul_zero, zero_add, mul_one, sub_add_cancel]
 
-/-- **Null-homology transports along a reparametrization.** If a curve lies in `Ω` and is
-null-homologous there, then so is its precomposition with any change of parameter `φ` that has an
-ambient derivative `φ' t` at each `t ∈ [[a, b]]`, with `φ'` continuous. -/
+/-- *Null-homology transports along a reparametrization.* If a curve lies in {lean}`Ω` and is
+null-homologous there, then so is its precomposition with any change of parameter {lean}`φ` that has
+an ambient derivative $`\varphi' t` at each $`t \in [[a, b]]`, with {lean}`φ'` continuous. -/
 theorem IsNullHomologous.comp_reparam (h : IsNullHomologous γ (φ a) (φ b) Ω)
     (hφ : ∀ t ∈ Set.uIcc a b, HasDerivAt φ (φ' t) t) (hφ' : ContinuousOn φ' (Set.uIcc a b))
     (hγ : ∀ u ∈ φ '' Set.uIcc a b, DifferentiableAt ℝ γ u)

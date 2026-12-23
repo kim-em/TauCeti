@@ -11,13 +11,15 @@ import TauCeti.Analysis.Contour.Winding.AbsolutelyContinuous.Reparam
 import TauCeti.Analysis.Contour.Winding.Number.Reparam
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 
+set_option doc.verso true
+
 /-!
 # Winding bounds for a straight segment
 
 The winding real part of an oriented segment at a point strictly to its left lies between zero
 and one half, and at a point strictly to its right between minus one half and zero. Positivity
 follows from the imaginary part of the reciprocal kernel; the logarithm formula bounds the
-argument increment by `π`. Affine reparametrization preserves the index and reversal negates it
+argument increment by $`\pi`. Affine reparametrization preserves the index and reversal negates it
 away from the segment, which gives the bounds on the right.
 -/
 
@@ -94,7 +96,7 @@ theorem windingNumber_segment_re_mem_Ioo {p q z : ℂ} (hleft : 0 < ((z - p) / (
   exact windingNumber_unitSegment_re_bounds hleft
 
 /-- An affine parametrization of a straight segment over a nondegenerate interval, in either
-orientation, has the winding number of the segment parametrized over `[0, 1]`. -/
+orientation, has the winding number of the segment parametrized over $`[0, 1]`. -/
 theorem windingNumber_segment_interval {p q z : ℂ} {a b : ℝ} (hab : a ≠ b) :
     windingNumber (fun t : ℝ ↦ p + ((t - a) / (b - a)) • (q - p)) a b z =
       windingNumber (fun t : ℝ ↦ p + t • (q - p)) 0 1 z := by
@@ -155,8 +157,9 @@ theorem windingNumber_segment_re_mem_Ioo_of_im_neg {p q z : ℂ}
   exact ⟨by linarith [hre.2], by linarith [hre.1]⟩
 
 
-/-- On a nondegenerate cell between `p` and `q`, in either order, where `γ` is affine, the winding
-number of `γ` about every point equals that of the straight segment parametrised over `[0, 1]`. -/
+/-- On a nondegenerate cell between {lean}`p` and {lean}`q`, in either order, where {lean}`γ` is
+affine, the winding number of {lean}`γ` about every point equals that of the straight segment
+parametrised over $`[0, 1]`. -/
 theorem windingNumber_eq_of_affine_cell {γ : ℝ → ℂ} {p q : ℝ} {z : ℂ} (hpq : p ≠ q)
     (hsegments : ∀ t ∈ uIcc p q, γ t = γ p + ((t - p) / (q - p)) • (γ q - γ p)) :
     windingNumber γ p q z =

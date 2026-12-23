@@ -9,45 +9,52 @@ public import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.Analysis.LocallyConvex.SeparatingDual
 import TauCeti.Analysis.Normed.Module.WeakSpace.Bounded
 import TauCeti.MeasureTheory.Integral.Circle.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weakly holomorphic functions are holomorphic
 
-Let `E` be a complex Banach space, `U ⊆ ℂ` open and `f : ℂ → E`. If `z ↦ ℓ (f z)` is complex
-differentiable on `U` for every continuous linear functional `ℓ` on `E`, then `f` itself is
-complex differentiable on `U`. This lets holomorphy of vector-valued functions, such as resolvents
-and other operator-valued functions, be checked one scalar functional at a time.
+Let $`E` be a complex Banach space, $`U \subseteq \mathbb{C}` open and $`f : \mathbb{C} \to E`. If
+$`z \mapsto \ell(f(z))` is complex differentiable on $`U` for every continuous linear functional
+$`\mathcal{l}` on $`E`, then $`f` itself is complex differentiable on $`U`. This lets holomorphy of
+vector-valued functions, such as resolvents and other operator-valued functions, be checked one
+scalar functional at a time.
 
 The proof has two steps.
 
-* Weak differentiability gives continuity, on any set `U`. Along a sequence `zₙ → c` in `U` the
-  difference quotients of `f` at `c` are bounded after applying any functional, so the uniform
-  boundedness principle (`TauCeti.NormedSpace.isBounded_iff_forall_dual_isBounded`) bounds their
-  norms, which makes `f` continuous at `c`.
-* For `U` open, being continuous, `f` has a Banach-valued Cauchy integral over every small circle
-  in `U`, and this integral is analytic inside the circle. Continuous linear functionals commute
-  with circle integrals (`ContinuousLinearMap.circleIntegral_comp_comm`), so the scalar Cauchy
-  integral formula shows that every functional takes the same value on `f` and on its Cauchy
-  integral. These functionals separate points, so `f` agrees with its Cauchy integral near each
-  point of `U`.
+* Weak differentiability gives continuity, on any set $`U`. Along a sequence $`z_n \to c` in $`U`
+  the difference quotients of $`f` at $`c` are bounded after applying any functional, so the uniform
+  boundedness principle ({name}`TauCeti.NormedSpace.isBounded_iff_forall_dual_isBounded`) bounds
+  their norms, which makes $`f` continuous at $`c`.
+* For $`U` open, being continuous, $`f` has a Banach-valued Cauchy integral over every small circle
+  in $`U`, and this integral is analytic inside the circle. Continuous linear functionals commute
+  with circle integrals ({name}`ContinuousLinearMap.circleIntegral_comp_comm`), so the scalar Cauchy
+  integral formula shows that every functional takes the same value on $`f` and on its Cauchy
+  integral. These functionals separate points, so $`f` agrees with its Cauchy integral near each
+  point of $`U`.
 
-Completeness of `E` is used only in the last step, where the vector-valued integral is formed.
+Completeness of $`E` is used only in the last step, where the vector-valued integral is formed.
 
 ## Main results
 
-* `TauCeti.continuousWithinAt_of_forall_dual_differentiableWithinAt`: weak differentiability
-  within a set at a point implies continuity within the set at that point.
-* `TauCeti.continuousOn_of_forall_dual_differentiableOn`: weak differentiability on any set
-  implies continuity, even when `E` is not complete.
-* `TauCeti.differentiableOn_of_forall_dual`: weak holomorphy on an open set implies holomorphy.
-* `TauCeti.differentiableOn_of_continuousOn_of_forall_comp`: a continuous function is holomorphic
-  as soon as its composites with a jointly injective family of continuous linear maps are.
-* `TauCeti.differentiableOn_iff_forall_dual`, `TauCeti.differentiable_iff_forall_dual`: the
-  equivalence of holomorphy and weak holomorphy.
+* {forward}`TauCeti.continuousWithinAt_of_forall_dual_differentiableWithinAt`: weak
+  differentiability within a set at a point implies continuity within the set at that point.
+* {forward}`TauCeti.continuousOn_of_forall_dual_differentiableOn`: weak differentiability on any set
+  implies continuity, even when $`E` is not complete.
+* {forward}`TauCeti.differentiableOn_of_forall_dual`: weak holomorphy on an open set implies
+  holomorphy.
+* {forward}`TauCeti.differentiableOn_of_continuousOn_of_forall_comp`: a continuous function is
+  holomorphic as soon as its composites with a jointly injective family of continuous linear maps
+  are.
+* {forward}`TauCeti.differentiableOn_iff_forall_dual`,
+  {forward}`TauCeti.differentiable_iff_forall_dual`: the equivalence of holomorphy and weak
+  holomorphy.
 
 ## References
 
-* W. Rudin, *Functional Analysis*, 2nd ed., Theorem 3.31.
+* W. Rudin, _Functional Analysis_, 2nd ed., Theorem 3.31.
 -/
 
 public section
@@ -62,8 +69,8 @@ namespace TauCeti
 
 variable {f : ℂ → E} {U : Set ℂ}
 
-/-- A function that is weakly differentiable within `U` at `c` is continuous within `U` at `c`.
-This needs neither openness of `U` nor completeness of `E`. -/
+/-- A function that is weakly differentiable within {lean}`U` at {lean}`c` is continuous within
+{lean}`U` at {lean}`c`. This needs neither openness of {lean}`U` nor completeness of {lean}`E`. -/
 theorem continuousWithinAt_of_forall_dual_differentiableWithinAt {c : ℂ}
     (hf : ∀ ℓ : StrongDual ℂ E, DifferentiableWithinAt ℂ (fun z ↦ ℓ (f z)) U c) :
     ContinuousWithinAt f U c := by
@@ -101,21 +108,22 @@ theorem continuousWithinAt_of_forall_dual_differentiableWithinAt {c : ℂ}
   refine squeeze_zero (fun n ↦ norm_nonneg _) key ?_
   simpa using hzc.const_mul M
 
-/-- A function that is weakly differentiable on a set `U` is continuous on `U`. This needs neither
-openness of `U` nor completeness of `E`. -/
+/-- A function that is weakly differentiable on a set {lean}`U` is continuous on {lean}`U`. This
+needs neither openness of {lean}`U` nor completeness of {lean}`E`. -/
 theorem continuousOn_of_forall_dual_differentiableOn
     (hf : ∀ ℓ : StrongDual ℂ E, DifferentiableOn ℂ (fun z ↦ ℓ (f z)) U) :
     ContinuousOn f U := fun c hc ↦
   continuousWithinAt_of_forall_dual_differentiableWithinAt fun ℓ ↦ hf ℓ c hc
 
-/-- **Holomorphy can be tested along a jointly injective family of continuous linear maps.** Let
-`f` be continuous on the open set `U` with values in a complex Banach space `E`, and let
-`L i : E →L[ℂ] G` be continuous linear maps into a complex Banach space `G` whose kernels meet
-only in `0`. If every composite `z ↦ L i (f z)` is complex differentiable on `U`, then so is `f`.
+/-- *Holomorphy can be tested along a jointly injective family of continuous linear maps.* Let
+{lean}`f` be continuous on the open set {lean}`U` with values in a complex Banach space {lean}`E`,
+and let {lean}`fun i ↦ (L i : E →L[ℂ] G)` be continuous linear maps into a complex Banach space
+{lean}`G` whose kernels meet only in $`0`. If every composite $`z \mapsto L_i(f(z))` is complex
+differentiable on {lean}`U`, then so is {lean}`f`.
 
-Unlike `TauCeti.differentiableOn_of_forall_dual`, the family need not consist of all continuous
-linear functionals, for instance the pairings of a space of distributions with test functions;
-continuity of `f` is then assumed rather than deduced. -/
+Unlike {forward}`TauCeti.differentiableOn_of_forall_dual`, the family need not consist of all
+continuous linear functionals, for instance the pairings of a space of distributions with test
+functions; continuity of {lean}`f` is then assumed rather than deduced. -/
 theorem differentiableOn_of_continuousOn_of_forall_comp [CompleteSpace E] {G : Type*}
     [NormedAddCommGroup G] [NormedSpace ℂ G] [CompleteSpace G] {ι : Type*} (L : ι → E →L[ℂ] G)
     (hL : ∀ x, (∀ i, L i x = 0) → x = 0) (hcont : ContinuousOn f U)
@@ -148,9 +156,10 @@ theorem differentiableOn_of_continuousOn_of_forall_comp [CompleteSpace E] {G : T
   filter_upwards [isOpen_ball.mem_nhds (mem_ball_self (NNReal.coe_pos.2 hR))] with z hz
   exact (heq z hz).symm
 
-/-- **Weak holomorphy implies holomorphy.** If `E` is a complex Banach space and
-`z ↦ ℓ (f z)` is complex differentiable on the open set `U` for every continuous linear
-functional `ℓ` on `E`, then `f` is complex differentiable on `U`. -/
+/-- *Weak holomorphy implies holomorphy.* If {lean}`E` is a complex Banach space and
+$`z \mapsto \ell(f(z))` is complex differentiable on the open set {lean}`U` for every continuous
+linear functional $`\mathcal{l}` on {lean}`E`, then {lean}`f` is complex differentiable on
+{lean}`U`. -/
 theorem differentiableOn_of_forall_dual [CompleteSpace E]
     (hf : ∀ ℓ : StrongDual ℂ E, DifferentiableOn ℂ (fun z ↦ ℓ (f z)) U) (hU : IsOpen U) :
     DifferentiableOn ℂ f U :=

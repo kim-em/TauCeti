@@ -10,32 +10,40 @@ public import Mathlib.MeasureTheory.Integral.CircleIntegral
 public import Mathlib.MeasureTheory.Integral.DivergenceTheorem
 import Mathlib.Analysis.Calculus.Deriv.Comp
 import TauCeti.Analysis.Calculus.DSlope.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Integrating `(z - c)⁻¹ • g z` through a primitive of `dslope g c`
+# Integrating $`(z - c)^{-1} \cdot g z` through a primitive of $`\operatorname{dslope}(g, c)`
 
-Let `g : 𝕜 → E` be continuous on a set `U`, for `𝕜 = ℝ` or `ℂ` and `E` a complete normed
-`𝕜`-space. Off `c`, the integrand `(z - c)⁻¹ • g z` splits as `dslope g c z + (z - c)⁻¹ • g c`
-(`TauCeti.sub_inv_smul_eq_dslope_add_sub_inv_smul`), where off `c` the divided difference
-`dslope g c z` is the difference quotient `(z - c)⁻¹ • (g z - g c)`, continuous on `U \ {c}`.
-So along a path `γ` in `U` avoiding `c`, a primitive `H` of `dslope g c` on `U` evaluates the
-first part as an endpoint difference, and the integral of `(z - c)⁻¹ • g z` reduces to the
-integral of `dz / (z - c)` times `g c`. The path never meets `c`, so the value
-`dslope g c c = deriv g c` plays no role. When `g` is holomorphic on an open star-convex set
-containing `c`, the singularity of `dslope g c` at `c` is removable, so a primitive exists
-(Mathlib's `Complex.differentiableOn_dslope`).
+Let $`g : \mathbb{k} \to E` be continuous on a set $`U`, for $`\mathbb{k} = \mathbb{R}` or
+$`\mathbb{C}` and $`E` a complete normed $`\mathbb{k}`-space. Off $`c`, the integrand
+$`(z - c)^{-1} \cdot g z` splits as $`\operatorname{dslope}(g, c, z) + (z - c)^{-1} \cdot g(c)`
+({name}`TauCeti.sub_inv_smul_eq_dslope_add_sub_inv_smul`), where off $`c` the divided difference
+$`\operatorname{dslope}(g, c, z)` is the difference quotient $`(z - c)^{-1} \cdot (g z - g c)`,
+continuous on $`U \setminus \{c\}`. So along a path $`\gamma` in $`U` avoiding $`c`, a primitive
+$`H` of $`\operatorname{dslope}(g, c)` on $`U` evaluates the first part as an endpoint difference,
+and the integral of $`(z - c)^{-1} \cdot g z` reduces to the integral of $`dz / (z - c)` times
+$`g(c)`. The path never meets $`c`, so the value
+$`\operatorname{dslope}(g, c, c) = \operatorname{deriv}(g, c)` plays no role. When $`g` is
+holomorphic on an open star-convex set containing $`c`, the singularity of
+$`\operatorname{dslope}(g, c)` at $`c` is removable, so a primitive exists (Mathlib's
+{name (scope := "Mathlib.Analysis.Complex.RemovableSingularity")}`Complex.differentiableOn_dslope`).
 
-For `R ≠ 0`, along an arc of `circleMap c R` the integral of `dz / (z - c)` is elementary, the
-integrand being constantly `i`, so the integral of `(z - c)⁻¹ • g z` over the arc on `[a, b]` is
-`H (circleMap c R b) - H (circleMap c R a) + ((b - a) i) • g c`.
+For $`R \ne 0`, along an arc of {forward_lean}`circleMap c R` the integral of $`dz / (z - c)` is
+elementary, the integrand being constantly $`i`, so the integral of $`(z - c)^{-1} \cdot g z` over
+the arc on $`[a, b]` is
+$`H(\operatorname{circleMap}(c, R, b)) - H(\operatorname{circleMap}(c, R, a)) + ((b - a)(i)) \cdot g(c)`.
 
 ## Main results
 
-* `TauCeti.Contour.integral_smul_sub_inv_smul_eq_of_hasDerivWithinAt_dslope`: along a path `γ`
-  in `U` avoiding `c`, differentiable off a countable set with integrable velocity, the integral
-  of `(z - c)⁻¹ • g z` is `H (γ b) - H (γ a) + (∫ dz / (z - c)) • g c`.
-* `TauCeti.Contour.integral_circleMap_smul_sub_inv_smul_eq_of_hasDerivWithinAt_dslope`: its
-  specialization to an arc of `circleMap c R` with `R ≠ 0`.
+* {forward}`TauCeti.Contour.integral_smul_sub_inv_smul_eq_of_hasDerivWithinAt_dslope`: along a path
+  $`\gamma` in $`U` avoiding $`c`, differentiable off a countable set with integrable velocity, the
+  integral of $`(z - c)^{-1} \cdot g z` is
+  $`H(\gamma(b)) - H(\gamma(a)) + \left(\int dz / (z - c)\right) \cdot g(c)`.
+* {forward}`TauCeti.Contour.integral_circleMap_smul_sub_inv_smul_eq_of_hasDerivWithinAt_dslope`: its
+  specialization to an arc of {forward_lean}`circleMap c R` with $`R \ne 0`.
 -/
 
 public section
@@ -47,11 +55,12 @@ namespace TauCeti.Contour
 
 variable {E : Type*} [NormedAddCommGroup E] [CompleteSpace E] {a b : ℝ}
 
-/-- **The integral of `(z - c)⁻¹ • g z` through a primitive of `dslope g c`.** Let `g` be
-continuous on a set `U` and `H` a primitive of `dslope g c` within `U`. Along a path `γ` in `U`
-avoiding `c`, continuous on `[a, b]`, with derivative `γ'` off a countable set and `γ'` interval
-integrable, the integral of `(z - c)⁻¹ • g z` is the endpoint difference of `H` plus the integral
-of `dz / (z - c)` times `g c`. -/
+/-- *The integral of $`(z - c)^{-1} \cdot g z` through a primitive of {lean}`dslope g c`.* Let
+{lean}`g` be continuous on a set {lean}`U` and {lean}`H` a primitive of {lean}`dslope g c` within
+{lean}`U`. Along a path {lean}`γ` in {lean}`U` avoiding {lean}`c`, continuous on $`[a, b]`, with
+derivative {lean}`γ'` off a countable set and {lean}`γ'` interval integrable, the integral of
+$`(z - c)^{-1} \cdot g z` is the endpoint difference of {lean}`H` plus the integral of
+$`dz / (z - c)` times {lean}`g c`. -/
 theorem integral_smul_sub_inv_smul_eq_of_hasDerivWithinAt_dslope {𝕜 : Type*} [RCLike 𝕜]
     [NormedSpace ℝ E] [NormedSpace 𝕜 E] [IsScalarTower ℝ 𝕜 E] {U : Set 𝕜} {g H : 𝕜 → E} {c : 𝕜}
     {γ γ' : ℝ → 𝕜} {P : Set ℝ}
@@ -87,11 +96,13 @@ theorem integral_smul_sub_inv_smul_eq_of_hasDerivWithinAt_dslope {𝕜 : Type*} 
     intervalIntegral.integral_add hi (hq.smul_continuousOn continuousOn_const),
     intervalIntegral.integral_smul_const, hFTC]
 
-/-- **The integral of `(z - c)⁻¹ • g z` over an arc of a circle about `c`.** Let `g` be
-continuous on a set `U` and `H` a primitive of `dslope g c` within `U`. If `R ≠ 0` and the arc
-of `circleMap c R` on `[a, b]` lies in `U`, then the integral of `(z - c)⁻¹ • g z` over the arc,
-with the velocity `circleMap 0 R θ * I` of the parametrization, is
-`H (circleMap c R b) - H (circleMap c R a) + ((b - a) i) • g c`. -/
+/-- *The integral of $`(z - c)^{-1} \cdot g z` over an arc of a circle about {lean}`c`.* Let
+{lean}`g` be continuous on a set {lean}`U` and {lean}`H` a primitive of {lean}`dslope g c` within
+{lean}`U`. If $`R \ne 0` and the arc of {lean}`circleMap c R` on $`[a, b]` lies in {lean}`U`, then
+the integral of $`(z - c)^{-1} \cdot g z` over the arc, with the velocity
+{forward_lean}`circleMap 0 R θ * I` of the parametrization, is
+$`H(\operatorname{circleMap}(c, R, b)) - H(\operatorname{circleMap}(c, R, a)) + ((b - a)(i)) \cdot g(c)`.
+-/
 theorem integral_circleMap_smul_sub_inv_smul_eq_of_hasDerivWithinAt_dslope [NormedSpace ℂ E]
     {U : Set ℂ} {g H : ℂ → E} {c : ℂ} {R : ℝ} (hR : R ≠ 0) (hg : ContinuousOn g U)
     (hH : ∀ z ∈ U, HasDerivWithinAt H (dslope g c z) U z)

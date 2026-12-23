@@ -11,54 +11,61 @@ public import Mathlib.Topology.UniformSpace.LocallyUniformConvergence
 import Mathlib.Analysis.Convex.Continuous
 import Mathlib.Analysis.Convex.Extrema
 import Mathlib.MeasureTheory.Measure.Portmanteau
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak continuity of the Monge–Ampère measure
 
-Let `Ω` be an open subset of a finite-dimensional real inner product space `E`, and let
-`F k → u` locally uniformly on `Ω` along a filter `l`, where the `F k` are eventually convex on
-`Ω`. Then the limit `u` is convex on `Ω`, and the Aleksandrov Monge–Ampère measures
-`MA_{F k}` (of `F k` extended by `⊤` off `Ω`) converge to `MA_u` in the weak sense:
+Let $`\Omega` be an open subset of a finite-dimensional real inner product space $`E`, and let
+$`F k \to u` locally uniformly on $`\Omega` along a filter $`l`, where the $`F k` are eventually
+convex on $`\Omega`. Then the limit $`u` is convex on $`\Omega`, and the Aleksandrov Monge–Ampère
+measures $`\operatorname{MA}_{F k}` (of $`F k` extended by $`\top` off $`\Omega`) converge to
+$`\operatorname{MA}_u` in the weak sense:
 
-* for a compact `K ⊆ Ω`, `limsup MA_{F k}(K) ≤ MA_u(K)`;
-* for an open `U ⊆ Ω`, `MA_u(U) ≤ liminf MA_{F k}(U)`;
-* consequently, `MA_{F k}(s) → MA_u(s)` for every bounded `s` with closure inside `Ω` and
-  `MA_u(frontier s) = 0`.
+* for a compact $`K \subseteq \Omega`,
+  $`\limsup \operatorname{MA}_{F k}(K) \le \operatorname{MA}_u(K)`;
+* for an open $`U \subseteq \Omega`,
+  $`\operatorname{MA}_u(U) \le \liminf \operatorname{MA}_{F k}(U)`;
+* consequently, $`\operatorname{MA}_{F k}(s) \to \operatorname{MA}_u(s)` for every bounded $`s` with
+  closure inside $`\Omega` and $`\operatorname{MA}_u(\operatorname{frontier} s) = 0`.
 
-The measures are taken with respect to any measure `μ` absolutely continuous with respect to an
+The measures are taken with respect to any measure $`\mu` absolutely continuous with respect to an
 additive Haar measure (outer regular for the bounds on compact sets), so the weighted measures
-`∫_{∂u(s)} g` are covered as well. This stability of Aleksandrov solutions under locally uniform
-convergence is the limiting step when the Dirichlet problem for the Monge–Ampère equation is
+$`\int_{\partial u(s)} g` are covered as well. This stability of Aleksandrov solutions under locally
+uniform convergence is the limiting step when the Dirichlet problem for the Monge–Ampère equation is
 solved by approximation.
 
 The bound on compact sets follows from the upper semicontinuity of subgradient images
-(`TauCeti.eventually_biUnion_subset_of_tendstoLocallyUniformlyOn`): every open neighbourhood `V`
-of `∂u(K)` eventually contains `∂F_k(K)`. Outer regularity of `μ` then bounds
-`limsup μ(∂F_k(K))` by `μ(∂u(K))`.
+({name}`TauCeti.eventually_biUnion_subset_of_tendstoLocallyUniformlyOn`): every open neighbourhood
+$`V` of $`\partial u(K)` eventually contains $`\partial F_k(K)`. Outer regularity of $`\mu` then
+bounds $`\limsup \mu(\partial F_k(K))` by $`\mu(\partial u(K))`.
 
-For the bound on open sets, first let `U` be bounded with closure inside `Ω`. Almost every
-`y ∈ ∂u(U)` is a subgradient of `u` at a single point `x₀ ∈ U`
-(`TauCeti.measure_setOf_exists_ne_mem_subdifferential_eq_zero`). For such `y` the convex
-function `u - ⟪·, y⟫` exceeds its value at `x₀` by some `η > 0` on a small sphere about `x₀`.
-Once `|F k - u| < η / 2` on the closure of `U`, the function `F k - ⟪·, y⟫` attains its minimum
-over the closed ball inside the ball, so `y ∈ ∂F_k(U)`. Sorting such `y` by `η` gives an
-increasing sequence of sets, each eventually contained in `∂F_k(U)`. A general open `U ⊆ Ω` is
-the increasing union of bounded open sets with closure inside `U`.
+For the bound on open sets, first let $`U` be bounded with closure inside $`\Omega`. Almost every
+$`y \in \partial u(U)` is a subgradient of $`u` at a single point $`x_0 \in U`
+({name}`TauCeti.measure_setOf_exists_ne_mem_subdifferential_eq_zero`). For such $`y` the convex
+function $`u - \langle \cdot, y \rangle` exceeds its value at $`x_0` by some $`\eta > 0` on a small
+sphere about $`x_0`. Once $`|F k - u| < \eta / 2` on the closure of $`U`, the function
+$`F k - \langle \cdot, y \rangle` attains its minimum over the closed ball inside the ball, so
+$`y \in \partial F_k(U)`. Sorting such $`y` by $`\eta` gives an increasing sequence of sets, each
+eventually contained in $`\partial F_k(U)`. A general open $`U \subseteq \Omega` is the increasing
+union of bounded open sets with closure inside $`U`.
 
 The convergence on continuity sets then follows from both bounds by Mathlib's
-`MeasureTheory.tendsto_measure_of_le_liminf_measure_of_limsup_measure_le`.
+{name}`MeasureTheory.tendsto_measure_of_le_liminf_measure_of_limsup_measure_le`.
 
 ## Main statements
 
-* `TauCeti.limsup_mongeAmpereMeasure_le` — the bound on compact sets;
-* `TauCeti.mongeAmpereMeasure_le_liminf` — the bound on open sets;
-* `TauCeti.tendsto_mongeAmpereMeasure` — convergence on relatively compact continuity sets.
+* {forward}`TauCeti.limsup_mongeAmpereMeasure_le` — the bound on compact sets;
+* {forward}`TauCeti.mongeAmpereMeasure_le_liminf` — the bound on open sets;
+* {forward}`TauCeti.tendsto_mongeAmpereMeasure` — convergence on relatively compact continuity sets.
 
 ## References
 
-* C. E. Gutiérrez, *The Monge–Ampère Equation*, 2nd ed., Progress in Nonlinear Differential
+* C. E. Gutiérrez, _The Monge–Ampère Equation_, 2nd ed., Progress in Nonlinear Differential
   Equations and Their Applications 89, Birkhäuser, 2016, §1.2.
-* A. Figalli, *The Monge–Ampère Equation and Its Applications*, Zurich Lectures in Advanced
+* A. Figalli, _The Monge–Ampère Equation and Its Applications_, Zurich Lectures in Advanced
   Mathematics, EMS, 2017, §2.1.
 -/
 
@@ -73,10 +80,12 @@ open scoped Topology ENNReal
 variable {E ι : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {Ω : Set E} {l : Filter ι} {F : ι → E → ℝ} {u : E → ℝ}
 
-/-- Let `g` be convex on an open set `Ω ⊇ U`, and let the closed ball of radius `r > 0` about `x₀`
-lie in `U`. If `u - ⟪·, y⟫` exceeds its value at `x₀` by at least `η` on the sphere of radius `r`
-about `x₀`, and `|g - u| < η / 2` on the ball, then `y` is a subgradient of `g` relative to `Ω` at
-some point of `U`. -/
+/-- Let {lean}`g` be convex on an open set $`\Omega \supseteq U`, and let the closed ball of radius
+$`r > 0` about {lean}`x₀` lie in {lean}`U`. If $`u - \langle \cdot, y \rangle` exceeds its value at
+{lean}`x₀` by at least {lean}`η` on the sphere of radius {lean}`r` about {lean}`x₀`, and
+$`|g - u| < \eta / 2` on the ball, then {lean}`y` is a subgradient of {lean}`g` relative to
+{lean}`Ω` at some point of {lean}`U`.
+-/
 private theorem mem_biUnion_of_forall_sphere {g : E → ℝ} (hΩ : IsOpen Ω) (hg : ConvexOn ℝ Ω g)
     {U : Set E} (hUΩ : U ⊆ Ω) {x₀ y : E} {r η : ℝ} (hr : 0 < r) (hball : closedBall x₀ r ⊆ U)
     (hη : ∀ z ∈ sphere x₀ r, η ≤ u z - u x₀ - inner ℝ (z - x₀) y)
@@ -108,10 +117,12 @@ private theorem mem_biUnion_of_forall_sphere {g : E → ℝ} (hΩ : IsOpen Ω) (
   simp only [h, inner_sub_left] at this ⊢
   linarith
 
-/-- Let `u` be continuous on an open set `Ω`, let `U ⊆ Ω` be open, and let `y` be a subgradient
-of `u` relative to `Ω` at `x₀ ∈ U` which is a subgradient of `u` (extended by `⊤` off `Ω`) at no
-other point. Then `u - ⟪·, y⟫` exceeds its value at `x₀` by some `η > 0` on a sphere about `x₀`
-whose closed ball lies in `U`. -/
+/-- Let {lean}`u` be continuous on an open set {lean}`Ω`, let $`U \subseteq \Omega` be open, and let
+{lean}`y` be a subgradient of {lean}`u` relative to {lean}`Ω` at $`x_0 \in U` which is a subgradient
+of {lean}`u` (extended by $`\top` off {lean}`Ω`) at no other point. Then
+$`u - \langle \cdot, y \rangle` exceeds its value at {lean}`x₀` by some $`\eta > 0` on a sphere
+about {lean}`x₀` whose closed ball lies in {lean}`U`.
+-/
 private theorem exists_forall_sphere [DecidablePred (· ∈ Ω)] (hu : ContinuousOn u Ω)
     {U : Set E} (hU : IsOpen U) (hUΩ : U ⊆ Ω) {x₀ y : E} (hx₀ : x₀ ∈ U)
     (hy : ∀ x' ∈ Ω, u x₀ + inner ℝ (x' - x₀) y ≤ u x')
@@ -142,11 +153,12 @@ private theorem exists_forall_sphere [DecidablePred (· ∈ Ω)] (hu : Continuou
 variable [MeasurableSpace E] [BorelSpace E] (μ : Measure E) {ν : Measure E}
   [ν.IsAddHaarMeasure] [DecidablePred (· ∈ Ω)]
 
-/-- **Upper semicontinuity of the Monge–Ampère measure on compact sets.** Let `F k → u` locally
-uniformly on an open set `Ω`, where the `F k` are eventually convex on `Ω`. For every compact
-`K ⊆ Ω`, `limsup MA_{F k}(K) ≤ MA_u(K)`, for the Monge–Ampère measures of `F k` and `u` (extended
-by `⊤` off `Ω`) with respect to an outer regular measure `μ` absolutely continuous with respect
-to an additive Haar measure. -/
+/-- *Upper semicontinuity of the Monge–Ampère measure on compact sets.* Let $`F k \to u` locally
+uniformly on an open set {lean}`Ω`, where the $`F k` are eventually convex on {lean}`Ω`. For every
+compact $`K \subseteq \Omega`, $`\limsup \operatorname{MA}_{F k}(K) \le \operatorname{MA}_u(K)`, for
+the Monge–Ampère measures of $`F k` and {lean}`u` (extended by $`\top` off {lean}`Ω`) with respect
+to an outer regular measure {lean}`μ` absolutely continuous with respect to an additive Haar
+measure. -/
 theorem limsup_mongeAmpereMeasure_le [μ.OuterRegular] (hμ : μ ≪ ν) (hΩ : IsOpen Ω)
     (hF : ∀ᶠ k in l, ConvexOn ℝ Ω (F k)) (hFu : TendstoLocallyUniformlyOn F u l Ω)
     {K : Set E} (hK : IsCompact K) (hKΩ : K ⊆ Ω) :
@@ -163,8 +175,8 @@ theorem limsup_mongeAmpereMeasure_le [μ.OuterRegular] (hμ : μ ≪ ν) (hΩ : 
   rw [mongeAmpereMeasure_ite_apply μ hΩ hk hμ hK.measurableSet, inter_eq_left.2 hKΩ]
   exact measure_mono hkV
 
-/-- The lower bound `MA_u(U) ≤ liminf MA_{F k}(U)` for a bounded open `U` whose closure lies in
-`Ω`. -/
+/-- The lower bound $`\operatorname{MA}_u(U) \le \liminf \operatorname{MA}_{F k}(U)` for a bounded
+open {lean}`U` whose closure lies in {lean}`Ω`. -/
 private theorem mongeAmpereMeasure_le_liminf_of_isBounded (hμ : μ ≪ ν) (hΩ : IsOpen Ω)
     (hF : ∀ᶠ k in l, ConvexOn ℝ Ω (F k)) (hFu : TendstoLocallyUniformlyOn F u l Ω)
     {U : Set E} (hU : IsOpen U) (hUb : Bornology.IsBounded U) (hUΩ : closure U ⊆ Ω) :
@@ -218,11 +230,11 @@ private theorem mongeAmpereMeasure_le_liminf_of_isBounded (hμ : μ ≪ ν) (hΩ
     _ = ⨆ n, μ (A n) := hAmono.measure_iUnion
     _ ≤ _ := iSup_le hA
 
-/-- **Lower semicontinuity of the Monge–Ampère measure on open sets.** Let `F k → u` locally
-uniformly on an open set `Ω`, where the `F k` are eventually convex on `Ω`. For every open
-`U ⊆ Ω`, `MA_u(U) ≤ liminf MA_{F k}(U)`, for the Monge–Ampère measures of `F k` and `u` (extended
-by `⊤` off `Ω`) with respect to any measure `μ` absolutely continuous with respect to an additive
-Haar measure. -/
+/-- *Lower semicontinuity of the Monge–Ampère measure on open sets.* Let $`F k \to u` locally
+uniformly on an open set {lean}`Ω`, where the $`F k` are eventually convex on {lean}`Ω`. For every
+open $`U \subseteq \Omega`, $`\operatorname{MA}_u(U) \le \liminf \operatorname{MA}_{F k}(U)`, for
+the Monge–Ampère measures of $`F k` and {lean}`u` (extended by $`\top` off {lean}`Ω`) with respect
+to any measure {lean}`μ` absolutely continuous with respect to an additive Haar measure. -/
 theorem mongeAmpereMeasure_le_liminf (hμ : μ ≪ ν) (hΩ : IsOpen Ω)
     (hF : ∀ᶠ k in l, ConvexOn ℝ Ω (F k)) (hFu : TendstoLocallyUniformlyOn F u l Ω)
     {U : Set E} (hU : IsOpen U) (hUΩ : U ⊆ Ω) :
@@ -262,11 +274,12 @@ theorem mongeAmpereMeasure_le_liminf (hμ : μ ≪ ν) (hΩ : IsOpen Ω)
       (liminf_le_liminf (Eventually.of_forall fun k =>
         measure_mono (subset_closure.trans (hVU n))))
 
-/-- **Weak continuity of the Monge–Ampère measure.** Let `F k → u` locally uniformly on an open set
-`Ω`, where the `F k` are eventually convex on `Ω`. For every bounded set `s` whose closure lies in
-`Ω` and whose frontier is `MA_u`-null, `MA_{F k}(s) → MA_u(s)`, for the Monge–Ampère measures of
-`F k` and `u` (extended by `⊤` off `Ω`) with respect to an outer regular measure `μ` absolutely
-continuous with respect to an additive Haar measure. -/
+/-- *Weak continuity of the Monge–Ampère measure.* Let $`F k \to u` locally uniformly on an open set
+{lean}`Ω`, where the $`F k` are eventually convex on {lean}`Ω`. For every bounded set {lean}`s`
+whose closure lies in {lean}`Ω` and whose frontier is $`\operatorname{MA}_u`-null,
+$`\operatorname{MA}_{F k}(s) \to \operatorname{MA}_u(s)`, for the Monge–Ampère measures of $`F k`
+and {lean}`u` (extended by $`\top` off {lean}`Ω`) with respect to an outer regular measure {lean}`μ`
+absolutely continuous with respect to an additive Haar measure. -/
 theorem tendsto_mongeAmpereMeasure [μ.OuterRegular] (hμ : μ ≪ ν) (hΩ : IsOpen Ω)
     (hF : ∀ᶠ k in l, ConvexOn ℝ Ω (F k)) (hFu : TendstoLocallyUniformlyOn F u l Ω)
     {s : Set E} (hsb : Bornology.IsBounded s) (hsΩ : closure s ⊆ Ω)

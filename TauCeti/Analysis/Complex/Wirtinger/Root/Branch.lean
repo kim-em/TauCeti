@@ -13,64 +13,70 @@ import Mathlib.Analysis.Calculus.FDeriv.Pow
 import Mathlib.Analysis.Calculus.Deriv.Polynomial
 import TauCeti.Analysis.Polynomial.SimpleRoots.ContDiff
 import TauCeti.RingTheory.Polynomial.Vieta
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Root branches of the Newton coefficient equation
 
-Let `b₁, …, b_m` be complex functions on a complex normed space `V`, and let
+Let $`b_1, \ldots, b_m` be complex functions on a complex normed space $`V`, and let
 
-`P_y(W) = Wᵐ - b₁(y) W^(m-1) + ⋯ + (-1)ᵐ b_m(y)`
+$`P_y(W) = W^m - b_1(y) W^{m-1} + \cdots + (-1)^m b_m(y)`
 
-be the monic polynomial they define at each `y`. When the `b_j` are the Newton coefficients of the
-normal moments of a current concentrating along a pseudoholomorphic curve `C`, the roots of `P_y`
+be the monic polynomial they define at each $`y`. When the $`b_j` are the Newton coefficients of the
+normal moments of a current concentrating along a pseudoholomorphic curve $`C`, the roots of $`P_y`
 are the candidate positions of the local branches of the limiting curve in the normal fibre, and
-`TauCeti.conjWirtingerDeriv_add_esymm_erase_eq_of_newton` gives the equation
+{name (scope := "TauCeti.Analysis.Complex.Wirtinger.NewtonIdentities")}`TauCeti.conjWirtingerDeriv_add_esymm_erase_eq_of_newton`
+gives the equation
 
-`\bar∂ b_j + j ν b_j + μ ∑_{w ∈ R} \bar w e_{j-1}(R ∖ w) = r_j`,  `1 ≤ j ≤ m`,
+$`\bar\partial b_j + j \nu b_j + \mu \sum_{w \in R} \bar w e_{j-1}(R \setminus w) = r_j`,
+$`1 \le j \le m`,
 
-with `R` the roots of `P_y`, `D_C = \bar∂ + ν W + μ \bar W` a real normal Cauchy–Riemann operator
-and `r_j` a remainder. This is the equation satisfied by the elementary symmetric functions of `m`
-solutions of `D_C`. This file goes the other way: it shows that the roots themselves solve `D_C`
-where they are simple, so that away from the collisions of roots the root multigraph of `P` is a
-union of graphs of solutions of `D_C`, that is, of pseudoholomorphic sections of the normal line.
+with $`R` the roots of $`P_y`, $`D_C = \bar\partial + \nu W + \mu \bar W` a real normal
+Cauchy–Riemann operator and $`r_j` a remainder. This is the equation satisfied by the elementary
+symmetric functions of $`m` solutions of $`D_C`. This file goes the other way: it shows that the
+roots themselves solve $`D_C` where they are simple, so that away from the collisions of roots the
+root multigraph of $`P` is a union of graphs of solutions of $`D_C`, that is, of pseudoholomorphic
+sections of the normal line.
 
-* `TauCeti.conjWirtingerDeriv_pow_add_sum_eq`: for any real-differentiable `v`, the
-  `\bar∂`-equation of `y ↦ P_y(v(y))`,
+* {forward}`TauCeti.conjWirtingerDeriv_pow_add_sum_eq`: for any real-differentiable $`v`, the
+  $`\bar\partial`-equation of $`y \mapsto P_y(v(y))`,
 
-  `\bar∂ (P(v))(x) = P_x'(v) (\bar∂ v + v ν + \bar v μ)(x) - m P_x(v) ν -
-    (∑_{w ∈ R} \overline{(v - w)} ∏_{u ∈ R ∖ w} (v - u)) μ - ∑_{j=1}^{m} (-1)^(j-1) v^(m-j) r_j`,
+  $`\bar\partial (P(v))(x) = P_x'(v) (\bar\partial v + v \nu + \bar v \mu)(x) - m P_x(v) \nu - \left(\sum_{w \in R} \overline{(v - w)} \prod_{u \in R \setminus w} (v - u)\right) \mu - \sum_{j=1}^{m} (-1)^{j-1} v^{m-j} r_j`,
 
-  with `v = v(x)`. It needs no root and no simplicity: it is the equation along a curve that need
+  with $`v = v(x)`. It needs no root and no simplicity: it is the equation along a curve that need
   not lie on the root multigraph, and its polynomial form survives the collisions of the roots.
-* `TauCeti.prod_map_sub_smul_conjWirtingerDeriv_add_add_eq_sum`: for a real-differentiable root
-  branch `v` of `P`, that is `P_y(v(y)) = 0` near `x`, where `P_x(v)` and the `μ`-coefficient
-  above vanish,
+* {forward}`TauCeti.prod_map_sub_smul_conjWirtingerDeriv_add_add_eq_sum`: for a real-differentiable
+  root branch $`v` of $`P`, that is $`P_y(v(y)) = 0` near $`x`, where $`P_x(v)` and the
+  $`\mu`-coefficient above vanish,
 
-  `∏_{w ∈ R ∖ v(x)} (v(x) - w) • (\bar∂ v + v ν + \bar v μ)(x) =
-    ∑_{j=1}^{m} (-1)^(j-1) v(x)^(m-j) r_j`.
+  $`\prod_{w \in R \setminus v(x)} (v(x) - w) \cdot (\bar\partial v + v \nu + \bar v \mu)(x) = \sum_{j=1}^{m} (-1)^{j-1} v(x)^{m-j} r_j`.
 
-  The factor on the left is `P_x'(v(x))`, which is nonzero exactly when `v(x)` is a simple root.
-* `TauCeti.conjWirtingerDeriv_add_add_eq_zero_of_root`: consequently, at a point `x` where `v(x)` is
-  a simple root of `P_x` and the remainders `r_j(x)` vanish, `D_C v(x) = 0`.
-* `TauCeti.exists_contDiffAt_root_branch`: if the `b_j` are `Cⁿ` at `x`, `n ≠ 0`, then near a simple
-  root `v₀` of `P_x` the zero set `{(y, w) : P_y(w) = 0}` is the graph of a `Cⁿ` function `v` with
-  `v(x) = v₀`, by the implicit function theorem for polynomial families
-  (`TauCeti.Polynomial.exists_contDiffAt_isRoot_iff`).
-* `TauCeti.exists_root_branch_conjWirtingerDeriv_add_add_eq_zero`: if the `b_j` are `Cⁿ`, `n ≠ 0`,
-  and the equation holds with zero remainder near `x`, this branch solves `D_C v = 0` near `x`.
+  The factor on the left is $`P_x'(v(x))`, which is nonzero exactly when $`v(x)` is a simple root.
+* {forward}`TauCeti.conjWirtingerDeriv_add_add_eq_zero_of_root`: consequently, at a point $`x` where
+  $`v(x)` is a simple root of $`P_x` and the remainders $`r_j(x)` vanish, $`D_C v(x) = 0`.
+* {forward}`TauCeti.exists_contDiffAt_root_branch`: if the $`b_j` are $`C^n` at $`x`, $`n \ne 0`,
+  then near a simple root $`v_0` of $`P_x` the zero set $`\{(y, w) : P_y(w) = 0\}` is the graph of a
+  $`C^n` function $`v` with $`v(x) = v_0`, by the implicit function theorem for polynomial families
+  ({name}`TauCeti.Polynomial.exists_contDiffAt_isRoot_iff`).
+* {forward}`TauCeti.exists_root_branch_conjWirtingerDeriv_add_add_eq_zero`: if the $`b_j` are
+  $`C^n`, $`n \ne 0`, and the equation holds with zero remainder near $`x`, this branch solves
+  $`D_C v = 0` near $`x`.
 
-The collisions of roots, where `P'` vanishes, are shown to be isolated in
-`TauCeti.Analysis.Complex.Wirtinger.Root.Collision`. At an isolated collision of roots in a disc of
-`ℂ`, with the same number of distinct roots elsewhere on the disc, the distinct roots are
-parametrized after a power substitution, with constant multiplicities, by continuous weak
-solutions of the pulled-back equation in `TauCeti.Analysis.Complex.Wirtinger.Root.Normalization`.
-Branches listing all the roots of `P_y` near `x`, simple or repeated with multiplicities that do
-not change, as along a multiply covered component, are constructed in
-`TauCeti.Analysis.Complex.Wirtinger.Root.Multiple`.
+The collisions of roots, where $`P'` vanishes, are shown to be isolated in
+{module -checked}`TauCeti.Analysis.Complex.Wirtinger.Root.Collision`. At an isolated collision of
+roots in a disc of $`\mathbb{C}`, with the same number of distinct roots elsewhere on the disc, the
+distinct roots are parametrized after a power substitution, with constant multiplicities, by
+continuous weak solutions of the pulled-back equation in
+{module -checked}`TauCeti.Analysis.Complex.Wirtinger.Root.Normalization`. Branches listing all the
+roots of $`P_y` near $`x`, simple or repeated with multiplicities that do not change, as along a
+multiply covered component, are constructed in
+{module -checked}`TauCeti.Analysis.Complex.Wirtinger.Root.Multiple`.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
 -/
 
@@ -82,19 +88,20 @@ namespace TauCeti
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
 
-/-- **The `\bar∂`-equation of `P_y(v(y))`.** Let `b₁, …, b_m : V → ℂ` and `v : V → ℂ` be real
-differentiable at `x`, let `R` be a multiset of `m` points with `b_j(x) = e_j(R)`, so that `R` is
-the multiset of roots of `P_x(W) = Wᵐ + ∑_{j=1}^{m} (-1)ʲ b_j(x) W^(m-j)`, and let `ν, μ` be
-`(0,1)`-forms at `x`. Write `P_x(v) = ∏_{w ∈ R} (v - w)` and
-`P_x'(v) = ∑_{w ∈ R} ∏_{u ∈ R ∖ w} (v - u)` for its derivative, and
+/-- *The $`\bar\partial`-equation of $`P_y(v(y))`.* Let $`b_1, \ldots, b_m : V \to \mathbb{C}` and
+$`v : V \to \mathbb{C}` be real differentiable at {lean}`x`, let {lean}`R` be a multiset of
+{lean}`m` points with $`b_j(x) = e_j(R)`, so that {lean}`R` is the multiset of roots of
+$`P_x(W) = W^m + \sum_{j=1}^m (-1)^j b_j(x) W^{m-j}`, and let $`\nu, \mu` be $`(0,1)`-forms at
+{lean}`x`. Write $`P_x(v) = \prod_{w \in R} (v - w)` and
+$`P_x'(v) = \sum_{w \in R} \prod_{u \in R \setminus w} (v - u)` for its derivative, and
 
-`r_j = \bar∂ b_j(x) + j b_j(x) ν + (∑_{w ∈ R} \bar w e_{j-1}(R ∖ w)) μ`
+$`r_j = \bar\partial b_j(x) + j b_j(x) \nu + \left(\sum_{w \in R} \bar w e_{j-1}(R \setminus w)\right) \mu`
 
-for the remainders of the equation of the elementary symmetric functions of `m` solutions of
-`\bar∂ + ν W + μ \bar W`. Then, with `v = v(x)`,
+for the remainders of the equation of the elementary symmetric functions of {lean}`m` solutions of
+$`\bar\partial + \nu W + \mu \bar W`. Then, with $`v = v(x)`,
 
-`\bar∂ (y ↦ P_y(v(y)))(x) = P_x'(v) (\bar∂ v(x) + v ν + \bar v μ) - m P_x(v) ν -
-  (∑_{w ∈ R} \overline{(v - w)} ∏_{u ∈ R ∖ w} (v - u)) μ - ∑_{j=1}^{m} (-1)^(j-1) v^(m-j) r_j`. -/
+$`\bar\partial (y \mapsto P_y(v(y)))(x) = P_x'(v) (\bar\partial v(x) + v \nu + \bar v \mu) - m P_x(v) \nu - \left(\sum_{w \in R} \overline{(v - w)} \prod_{u \in R \setminus w} (v - u)\right) \mu - \sum_{j=1}^{m} (-1)^{j-1} v^{m-j} r_j`.
+-/
 theorem conjWirtingerDeriv_pow_add_sum_eq {m : ℕ} {b : ℕ → V → ℂ} {v : V → ℂ} {x : V}
     (hb : ∀ j ∈ Icc 1 m, DifferentiableAt ℝ (b j) x) (hv : DifferentiableAt ℝ v x)
     {R : Multiset ℂ} (hR : Multiset.card R = m) (hbR : ∀ j ∈ Icc 1 m, b j x = R.esymm j)
@@ -147,18 +154,20 @@ theorem conjWirtingerDeriv_pow_add_sum_eq {m : ℕ} {b : ℕ → V → ℂ} {v :
     Multiset.sum_map_prod_map_sub_erase_eq_sum_esymm hR]
   module
 
-/-- **The equation of a root branch.** Let `b₁, …, b_m : V → ℂ` and `v : V → ℂ` be real
-differentiable at `x`, with `v(y)` a root of `P_y(W) = Wᵐ + ∑_{j=1}^{m} (-1)ʲ b_j(y) W^(m-j)` for
-all `y` near `x`. Let `R` be a multiset of `m` points with `b_j(x) = e_j(R)`, so that `R` is the
-multiset of roots of `P_x` and `v(x) ∈ R`, and let `ν, μ` be `(0,1)`-forms at `x`. Then, with the
+/-- *The equation of a root branch.* Let $`b_1, \ldots, b_m : V \to \mathbb{C}` and
+$`v : V \to \mathbb{C}` be real differentiable at {lean}`x`, with $`v(y)` a root of
+$`P_y(W) = W^m + \sum_{j=1}^m (-1)^j b_j(y) W^{m-j}` for all $`y` near {lean}`x`. Let {lean}`R` be a
+multiset of {lean}`m` points with $`b_j(x) = e_j(R)`, so that {lean}`R` is the multiset of roots of
+$`P_x` and $`v(x) \in R`, and let $`\nu, \mu` be $`(0,1)`-forms at {lean}`x`. Then, with the
 remainders
 
-`r_j = \bar∂ b_j(x) + j b_j(x) ν + (∑_{w ∈ R} \bar w e_{j-1}(R ∖ w)) μ`
+$`r_j = \bar\partial b_j(x) + j b_j(x) \nu + \left(\sum_{w \in R} \bar w e_{j-1}(R \setminus w)\right) \mu`
 
-of the equation of the elementary symmetric functions of `m` solutions of `\bar∂ + ν W + μ \bar W`,
+of the equation of the elementary symmetric functions of {lean}`m` solutions of
+$`\bar\partial + \nu W + \mu \bar W`,
 
-`∏_{w ∈ R ∖ v(x)} (v(x) - w) • (\bar∂ v(x) + v(x) ν + \bar v(x) μ) =
-  ∑_{j=1}^{m} (-1)^(j-1) v(x)^(m-j) r_j`. -/
+$`\prod_{w \in R \setminus v(x)} (v(x) - w) \cdot (\bar\partial v(x) + v(x) \nu + \overline{v(x)} \mu) = \sum_{j=1}^{m} (-1)^{j-1} v(x)^{m-j} r_j`.
+-/
 theorem prod_map_sub_smul_conjWirtingerDeriv_add_add_eq_sum {m : ℕ} {b : ℕ → V → ℂ}
     {v : V → ℂ} {x : V} (hb : ∀ j ∈ Icc 1 m, DifferentiableAt ℝ (b j) x)
     (hv : DifferentiableAt ℝ v x)
@@ -182,9 +191,9 @@ theorem prod_map_sub_smul_conjWirtingerDeriv_add_add_eq_sum {m : ℕ} {b : ℕ �
     zero_mul] at h
   linear_combination (norm := module) -h
 
-/-- Under the hypotheses of `TauCeti.prod_map_sub_smul_conjWirtingerDeriv_add_add_eq_sum`, if
-`P_x'(v(x)) = ∏_{w ∈ R ∖ v(x)} (v(x) - w)` is nonzero and the remainders `r_j` all vanish, then
-`\bar∂ v(x) + v(x) ν + \bar v(x) μ = 0`. -/
+/-- Under the hypotheses of {name}`TauCeti.prod_map_sub_smul_conjWirtingerDeriv_add_add_eq_sum`, if
+$`P_x'(v(x)) = \prod_{w \in R \setminus v(x)} (v(x) - w)` is nonzero and the remainders $`r_j` all
+vanish, then $`\bar\partial v(x) + v(x) \nu + \overline{v(x)} \mu = 0`. -/
 private theorem conjWirtingerDeriv_add_add_eq_zero_of_prod_ne_zero {m : ℕ} {b : ℕ → V → ℂ}
     {v : V → ℂ} {x : V} (hb : ∀ j ∈ Icc 1 m, DifferentiableAt ℝ (b j) x)
     (hv : DifferentiableAt ℝ v x)
@@ -198,10 +207,10 @@ private theorem conjWirtingerDeriv_add_add_eq_zero_of_prod_ne_zero {m : ℕ} {b 
   rw [sum_congr rfl fun j hj ↦ by rw [heq j hj, smul_zero], sum_const_zero] at h
   exact (smul_eq_zero.1 h).resolve_left hne
 
-/-- **Simple root branches solve `D_C`.** Under the hypotheses of
-`TauCeti.prod_map_sub_smul_conjWirtingerDeriv_add_add_eq_sum`, if `v(x)` is a simple root of
-`P_x`, that is `R.count (v x) = 1`, and the remainders `r_j` all vanish, then
-`\bar∂ v(x) + v(x) ν + \bar v(x) μ = 0`. -/
+/-- *Simple root branches solve $`D_C`.* Under the hypotheses of
+{name}`TauCeti.prod_map_sub_smul_conjWirtingerDeriv_add_add_eq_sum`, if $`v(x)` is a simple root of
+$`P_x`, that is {lean}`R.count (v x) = 1`, and the remainders $`r_j` all vanish, then
+$`\bar\partial v(x) + v(x) \nu + \overline{v(x)} \mu = 0`. -/
 theorem conjWirtingerDeriv_add_add_eq_zero_of_root {m : ℕ} {b : ℕ → V → ℂ} {v : V → ℂ} {x : V}
     (hb : ∀ j ∈ Icc 1 m, DifferentiableAt ℝ (b j) x) (hv : DifferentiableAt ℝ v x)
     (hroot : ∀ᶠ y in 𝓝 x, v y ^ m + ∑ j ∈ Icc 1 m, (-1) ^ j * b j y * v y ^ (m - j) = 0)
@@ -214,11 +223,12 @@ theorem conjWirtingerDeriv_add_add_eq_zero_of_root {m : ℕ} {b : ℕ → V → 
     (Multiset.prod_map_sub_erase_ne_zero hvR) ν μ heq
 
 open _root_.Polynomial in
-/-- **Root branches through a simple root.** Let `V` be complete, let `b₁, …, b_m : V → ℂ` be `Cⁿ`
-at `x`, `n ≠ 0`, with `b_j(x) = e_j(R)` for a multiset `R` of `m` points, and let `v₀` be a simple
-root of `P_x`, that is `R.count v₀ = 1`. Then near `(x, v₀)` the zero set of
-`P_y(w) = wᵐ + ∑_{j=1}^{m} (-1)ʲ b_j(y) w^(m-j)` is the graph of a function `v` which is `Cⁿ` at
-`x`, with `v(x) = v₀`. -/
+/-- *Root branches through a simple root.* Let {lean}`V` be complete, let
+$`b_1, \ldots, b_m : V \to \mathbb{C}` be $`C^n` at {lean}`x`, $`n \ne 0`, with $`b_j(x) = e_j(R)`
+for a multiset {lean}`R` of {lean}`m` points, and let {lean}`v₀` be a simple root of $`P_x`, that is
+{lean}`R.count v₀ = 1`. Then near $`(x, v_0)` the zero set of
+$`P_y(w) = w^m + \sum_{j=1}^m (-1)^j b_j(y) w^{m-j}` is the graph of a function $`v` which is $`C^n`
+at {lean}`x`, with $`v(x) = v_0`. -/
 theorem exists_contDiffAt_root_branch [CompleteSpace V] {n : WithTop ℕ∞} (hn : n ≠ 0) {m : ℕ}
     {b : ℕ → V → ℂ} {x : V} (hb : ∀ j ∈ Icc 1 m, ContDiffAt ℝ n (b j) x) {R : Multiset ℂ}
     (hR : Multiset.card R = m) (hbR : ∀ j ∈ Icc 1 m, b j x = R.esymm j) {v₀ : ℂ}
@@ -258,16 +268,19 @@ theorem exists_contDiffAt_root_branch [CompleteSpace V] {n : WithTop ℕ∞} (hn
     TauCeti.Polynomial.exists_contDiffAt_isRoot_iff hn hPc hdeg hroot hsimple
   exact ⟨v, hvx, hv, by simpa only [IsRoot.def, heval] using hgraph⟩
 
-/-- **Simple root branches solve `D_C`.** Let `V` be complete, let `b₁, …, b_m : V → ℂ` be `Cⁿ` at
-`x`, `n ≠ 0`, and for `y` near `x` let `R(y)` be the multiset of the `m` roots of
-`P_y(W) = Wᵐ + ∑_{j=1}^{m} (-1)ʲ b_j(y) W^(m-j)`, that is `b_j(y) = e_j(R(y))`. Suppose that near
-`x` the `b_j` satisfy the equation of the elementary symmetric functions of `m` solutions of
-`D_C = \bar∂ + ν W + μ \bar W`,
+/-- *Simple root branches solve $`D_C`.* Let {lean}`V` be complete, let
+$`b_1, \ldots, b_m : V \to \mathbb{C}` be $`C^n` at {lean}`x`, $`n \ne 0`, and for $`y` near
+{lean}`x` let $`R(y)` be the multiset of the {lean}`m` roots of
+$`P_y(W) = W^m + \sum_{j=1}^m (-1)^j b_j(y) W^{m-j}`, that is $`b_j(y) = e_j(R(y))`. Suppose that
+near {lean}`x` the $`b_j` satisfy the equation of the elementary symmetric functions of {lean}`m`
+solutions of $`D_C = \bar\partial + \nu W + \mu \bar W`,
 
-`\bar∂ b_j + j ν b_j + (∑_{w ∈ R} \bar w e_{j-1}(R ∖ w)) μ = 0`,  `1 ≤ j ≤ m`.
+$`\bar\partial b_j + j \nu b_j + \left(\sum_{w \in R} \bar w e_{j-1}(R \setminus w)\right) \mu = 0`,
+$`1 \le j \le m`.
 
-Then through a simple root `v₀` of `P_x` there is a branch `v`, `Cⁿ` at `x` with `v(x) = v₀`, whose
-graph is the zero set of `P` near `(x, v₀)`, and `\bar∂ v + v ν + \bar v μ = 0` near `x`. -/
+Then through a simple root {lean}`v₀` of $`P_x` there is a branch $`v`, $`C^n` at {lean}`x` with
+$`v(x) = v_0`, whose graph is the zero set of $`P` near $`(x, v_0)`, and
+$`\bar\partial v + v \nu + \bar v \mu = 0` near {lean}`x`. -/
 theorem exists_root_branch_conjWirtingerDeriv_add_add_eq_zero [CompleteSpace V]
     {n : WithTop ℕ∞} (hn : n ≠ 0) {m : ℕ} {b : ℕ → V → ℂ} {x : V}
     (hb : ∀ j ∈ Icc 1 m, ContDiffAt ℝ n (b j) x) {R : V → Multiset ℂ}

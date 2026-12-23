@@ -7,30 +7,34 @@ module
 
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrability of contour integrands
 
-An absolutely continuous curve in `ℂ` has interval-integrable derivative. Multiplying that
+An absolutely continuous curve in $`\mathbb{C}` has interval-integrable derivative. Multiplying that
 derivative by a continuous function along the compact curve image therefore gives an
 interval-integrable contour integrand. This file packages that conclusion for vector-valued
-integrands over `ℂ`; a piecewise-`C¹` curve is absolutely continuous
-(`TauCeti.IsPiecewiseC1On.absolutelyContinuousOnInterval`).
+integrands over $`\mathbb{C}`; a piecewise-$`C^1` curve is absolutely continuous
+({name (scope := "TauCeti.Analysis.Calculus.ContDiff.PiecewiseC1On.AbsolutelyContinuous")}`TauCeti.IsPiecewiseC1On.absolutelyContinuousOnInterval`).
 
-The main theorem assumes continuity on the exact image `γ '' [[a, b]]`; a companion form accepts
-continuity on any set containing that image.
+The main theorem assumes continuity on the exact image $`\gamma '' [[a, b]]`; a companion form
+accepts continuity on any set containing that image.
 
 ## Main results
 
-* `AbsolutelyContinuousOnInterval.intervalIntegrable_deriv_smul_comp` — `t ↦ deriv γ t • f (γ t)`
-  is interval-integrable when `f` is continuous on the curve image.
-* `AbsolutelyContinuousOnInterval.intervalIntegrable_deriv_smul_comp_of_mapsTo` — the same
+* {forward}`AbsolutelyContinuousOnInterval.intervalIntegrable_deriv_smul_comp` —
+  $`t \mapsto \gamma'(t) \cdot f(\gamma(t))` is interval-integrable when $`f` is continuous on the
+  curve image.
+* {forward}`AbsolutelyContinuousOnInterval.intervalIntegrable_deriv_smul_comp_of_mapsTo` — the same
   conclusion from continuity on an ambient set containing the curve.
-* `IntervalIntegrable.norm_intervalIntegral_deriv_smul_le` — a norm bound by the integrated
-  speed times a uniform bound on the trace, using `MeasureTheory.norm_integral_le_of_norm_le`.
+* {forward}`IntervalIntegrable.norm_intervalIntegral_deriv_smul_le` — a norm bound by the integrated
+  speed times a uniform bound on the trace, using {name}`MeasureTheory.norm_integral_le_of_norm_le`.
 
-The proof uses Mathlib's `IntervalIntegrable.smul_continuousOn`, after
-`AbsolutelyContinuousOnInterval.intervalIntegrable_deriv_of_finiteDimensional` supplies
+The proof uses Mathlib's {name}`IntervalIntegrable.smul_continuousOn`, after
+{name}`AbsolutelyContinuousOnInterval.intervalIntegrable_deriv_of_finiteDimensional` supplies
 integrability of the velocity.
 -/
 
@@ -48,24 +52,24 @@ variable {γ : ℝ → ℂ} {f : ℂ → E} {a b : ℝ}
 
 /-- Along an absolutely continuous curve, the product of the curve velocity with a function
 continuous on the curve image is interval-integrable. This is the vector-valued contour integrand
-`t ↦ deriv γ t • f (γ t)`. -/
+{lean}`fun t ↦ deriv γ t • f (γ t)`. -/
 theorem _root_.AbsolutelyContinuousOnInterval.intervalIntegrable_deriv_smul_comp
     (hγ : AbsolutelyContinuousOnInterval γ a b) (hf : ContinuousOn f (γ '' uIcc a b)) :
     IntervalIntegrable (fun t ↦ deriv γ t • f (γ t)) volume a b :=
   hγ.intervalIntegrable_deriv_of_finiteDimensional.smul_continuousOn
     (hf.comp hγ.continuousOn (mapsTo_image γ (uIcc a b)))
 
-/-- Ambient-set form of `AbsolutelyContinuousOnInterval.intervalIntegrable_deriv_smul_comp`: it
-suffices for `f` to be continuous on a set `s` containing the curve image. -/
+/-- Ambient-set form of {name}`AbsolutelyContinuousOnInterval.intervalIntegrable_deriv_smul_comp`:
+it suffices for {lean}`f` to be continuous on a set {lean}`s` containing the curve image. -/
 theorem _root_.AbsolutelyContinuousOnInterval.intervalIntegrable_deriv_smul_comp_of_mapsTo
     {s : Set ℂ} (hγ : AbsolutelyContinuousOnInterval γ a b) (hf : ContinuousOn f s)
     (hγs : MapsTo γ (uIcc a b) s) :
     IntervalIntegrable (fun t ↦ deriv γ t • f (γ t)) volume a b :=
   hγ.intervalIntegrable_deriv_smul_comp (hf.mono (image_subset_iff.mpr hγs))
 
-/-- If the velocity of `γ` is interval-integrable and `‖f‖ ≤ M` on its trace, then the norm
-of the contour integral of `f` is bounded by the integrated speed times `M`. No continuity of
-`f` is needed. -/
+/-- If the velocity of {lean}`γ` is interval-integrable and $`\|f\| \le M` on its trace, then the
+norm of the contour integral of {lean}`f` is bounded by the integrated speed times {lean}`M`. No
+continuity of {lean}`f` is needed. -/
 theorem _root_.IntervalIntegrable.norm_intervalIntegral_deriv_smul_le
     {M : ℝ} (hγ : IntervalIntegrable (deriv γ) volume a b)
     (hM : ∀ z ∈ γ '' uIcc a b, ‖f z‖ ≤ M) :

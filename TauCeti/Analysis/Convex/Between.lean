@@ -7,30 +7,36 @@ module
 
 public import Mathlib.Analysis.Convex.Between
 public import Mathlib.Analysis.Convex.Hull
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Segments in affine spaces
 
 Two sides of a nondegenerate triangle meet only at their common vertex. This is the affine-space
-form of Mathlib's `segment_inter_eq_endpoint_of_linearIndependent_sub`, with affine independence
-of the three vertices in place of linear independence of the two edge vectors.
+form of Mathlib's {name}`segment_inter_eq_endpoint_of_linearIndependent_sub`, with affine
+independence of the three vertices in place of linear independence of the two edge vectors.
 
-Over an ordered domain acting on a torsion-free module, if the segments from `z` to `a` and to `b`
-meet only at `z`, then the nonzero directions `a -ᵥ z` and `b -ᵥ z` do not lie on a common ray
-from the origin: `0 ∉ [-(a -ᵥ z), b -ᵥ z]`. This is the form in which a separating functional can be
-found for the two directions (`TauCeti.exists_strongDual_neg_pos_ne_zero`).
+Over an ordered domain acting on a torsion-free module, if the segments from $`z` to $`a` and to
+$`b` meet only at $`z`, then the nonzero directions $`a \mathbin{-_{v}} z` and
+$`b \mathbin{-_{v}} z` do not lie on a common ray from the origin:
+$`0 \notin [-(a \mathbin{-_{v}} z), b \mathbin{-_{v}} z]`. This is the form in which a separating
+functional can be found for the two directions
+({name (scope := "TauCeti.Analysis.LocallyConvex.Separation")}`TauCeti.exists_strongDual_neg_pos_ne_zero`).
 
 ## Main results
 
-* `TauCeti.affineSegment_eq_union_of_mem_affineSegment` and
-  `TauCeti.segment_eq_union_of_mem_segment`: a point of a segment splits it into two subsegments.
+* {forward}`TauCeti.affineSegment_eq_union_of_mem_affineSegment` and
+  {forward}`TauCeti.segment_eq_union_of_mem_segment`: a point of a segment splits it into two
+  subsegments.
 
-* `AffineIndependent.affineSegment_inter_eq_endpoint`: two sides of a nondegenerate triangle meet
-  only at their common vertex.
-* `TauCeti.zero_notMem_segment_of_affineSegment_inter_eq`: two segments from `z` meeting only at
-  `z` point in directions not on a common ray.
-* `Set.EqOn.image_Icc_eq_segment`: a map of the line that is affine on `[a, b]` sends it onto the
-  segment between the images of the endpoints.
+* {forward}`AffineIndependent.affineSegment_inter_eq_endpoint`: two sides of a nondegenerate
+  triangle meet only at their common vertex.
+* {forward}`TauCeti.zero_notMem_segment_of_affineSegment_inter_eq`: two segments from $`z` meeting
+  only at $`z` point in directions not on a common ray.
+* {forward}`Set.EqOn.image_Icc_eq_segment`: a map of the line that is affine on $`[a, b]` sends it
+  onto the segment between the images of the endpoints.
 -/
 
 public section
@@ -76,8 +82,9 @@ section IsTorsionFree
 variable {k : Type*} [Ring k] [PartialOrder k] [IsOrderedRing k] [IsDomain k] [Module k V]
   [Module.IsTorsionFree k V]
 
-/-- If the segments from `z` to `a` and to `b` meet only at `z`, then `a -ᵥ z` and `b -ᵥ z` are
-nonzero and do not lie on a common ray from `0`: `0 ∉ [-(a -ᵥ z), b -ᵥ z]`. -/
+/-- If the segments from {lean}`z` to {lean}`a` and to {lean}`b` meet only at {lean}`z`, then
+{lean}`a -ᵥ z` and {lean}`b -ᵥ z` are nonzero and do not lie on a common ray from $`0`:
+{lean}`0 ∉ [-(a -ᵥ z), b -ᵥ z]`. -/
 theorem zero_notMem_segment_of_affineSegment_inter_eq {a b z : P} (ha : a ≠ z) (hb : b ≠ z)
     (hab : affineSegment k z a ∩ affineSegment k z b = {z}) :
     (0 : V) ∉ segment k (-(a -ᵥ z)) (b -ᵥ z) := by
@@ -121,7 +128,7 @@ theorem segment_eq_union_of_mem_segment {x y z : V} (hz : z ∈ segment k x y) :
     (affineSegment_eq_union_of_mem_affineSegment (k := k) (x := x) (y := y) (z := z)
       (by rwa [affineSegment_eq_segment]))
 
-/-- A map of the line that agrees with an affine map on `[a, b]` sends `[a, b]` onto the segment
+/-- A map of the line that agrees with an affine map on $`[a, b]` sends $`[a, b]` onto the segment
 between the images of its endpoints. -/
 theorem _root_.Set.EqOn.image_Icc_eq_segment {g : k → V} {A : k →ᵃ[k] V} {a b : k}
     (hA : Set.EqOn g A (Set.Icc a b)) (hab : a ≤ b) :

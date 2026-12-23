@@ -10,14 +10,16 @@ public import Mathlib.Analysis.Calculus.DSlope
 import Mathlib.Analysis.Complex.CauchyIntegral
 import TauCeti.Analysis.Complex.Wirtinger.Holomorphic
 
+set_option doc.verso true
+
 /-!
 # Smooth division under the conjugate Wirtinger derivative
 
-When the conjugate Wirtinger derivative of a function `f` factors as `(z - a) • η z`
-near `a`, the local Cauchy transform removes the inhomogeneous term. Holomorphic division
-of the remainder then factors `f z - f a` as `(z - a) • g z`. The quotient is `C^n` at `a`
-when `η` is `C^n` near `a`, and its conjugate Wirtinger derivative is `η` near `a`. This is the
-local smooth division used for exactness of the positive point twist.
+When the conjugate Wirtinger derivative of a function $`f` factors as $`(z - a) \cdot \eta z` near
+$`a`, the local Cauchy transform removes the inhomogeneous term. Holomorphic division of the
+remainder then factors $`f(z) - f(a)` as $`(z - a) \cdot g z`. The quotient is $`C^n` at $`a` when
+$`\eta` is $`C^n` near $`a`, and its conjugate Wirtinger derivative is $`\eta` near $`a`. This is
+the local smooth division used for exactness of the positive point twist.
 -/
 
 public noncomputable section
@@ -29,9 +31,10 @@ namespace TauCeti
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [CompleteSpace F]
 
-/-- If `∂bar f = (z - a) • η` near `a`, there is a quotient `g` of `f - f a` by `z - a`
-such that `∂bar g = η` near `a`. The quotient is `C^n` at `a` if the source `η` is `C^n`
-on an open neighbourhood of `a`, with `n ≥ 1`. -/
+/-- If $`\partial\operatorname{bar}(f) = (z - a) \cdot \eta` near {lean}`a`, there is a quotient
+$`g` of {lean}`fun z => f z - f a` by $`z - a` such that $`\partial\operatorname{bar}(g) = \eta`
+near {lean}`a`. The quotient is $`C^n` at {lean}`a` if the source {lean}`η` is $`C^n` on an open
+neighbourhood of {lean}`a`, with $`n \ge 1`. -/
 private theorem exists_contDiffAt_sub_smul_and_conjWirtingerDeriv_apply_one_eventually_eq
     {n : ℕ∞} (hn : 1 ≤ n) {U : Set ℂ} (hU : IsOpen U) {f η : ℂ → F} {a : ℂ} (ha : a ∈ U)
     (hf : DifferentiableOn ℝ f U) (hη : ContDiffOn ℝ n η U)
@@ -70,7 +73,7 @@ private theorem exists_contDiffAt_sub_smul_and_conjWirtingerDeriv_apply_one_even
     rw [conjWirtingerDeriv_add (hz'.restrictScalars ℝ) (hu' z), hz'.conjWirtingerDeriv_eq_zero]
     simp [huz]
 
-/-- The canonical divided difference `dslope f a` is the quotient of the previous lemma. -/
+/-- The canonical divided difference {lean}`dslope f a` is the quotient of the previous lemma. -/
 private theorem contDiffAt_dslope_and_conjWirtingerDeriv_dslope_apply_one_eventually_eq
     {n : ℕ∞} (hn : 1 ≤ n) {U : Set ℂ} (hU : IsOpen U) {f η : ℂ → F} {a : ℂ} (ha : a ∈ U)
     (hf : DifferentiableOn ℝ f U) (hη : ContDiffOn ℝ n η U)
@@ -98,8 +101,9 @@ private theorem contDiffAt_dslope_and_conjWirtingerDeriv_dslope_apply_one_eventu
   filter_upwards [hfull.eventuallyEq_nhds, hq] with z hz he
   rw [hz.conjWirtingerDeriv_eq, he.2]
 
-/-- If `∂bar f z = (z - a) • η z` near `a`, with `f` real-differentiable and `η` `C^n` on an
-open neighbourhood `U` of `a` (`1 ≤ n`), then `dslope f a` is `C^n` at `a`. -/
+/-- If $`\partial\operatorname{bar}(f, z) = (z - a) \cdot \eta(z)` near {lean}`a`, with {lean}`f`
+real-differentiable and {lean}`η` $`C^n` on an open neighbourhood {lean}`U` of {lean}`a`
+($`1 \le n`), then {lean}`dslope f a` is $`C^n` at {lean}`a`. -/
 theorem contDiffAt_dslope_of_conjWirtingerDeriv_apply_one_eq_smul
     {n : ℕ∞} (hn : 1 ≤ n) {U : Set ℂ} (hU : IsOpen U) {f η : ℂ → F} {a : ℂ} (ha : a ∈ U)
     (hf : DifferentiableOn ℝ f U) (hη : ContDiffOn ℝ n η U)
@@ -107,8 +111,10 @@ theorem contDiffAt_dslope_of_conjWirtingerDeriv_apply_one_eq_smul
     ContDiffAt ℝ n (dslope f a) a :=
   (contDiffAt_dslope_and_conjWirtingerDeriv_dslope_apply_one_eventually_eq hn hU ha hf hη heq).1
 
-/-- If `∂bar f z = (z - a) • η z` near `a`, with `f` real-differentiable and `η` `C^n` on an
-open neighbourhood `U` of `a` (`1 ≤ n`), then `∂bar (dslope f a) = η` near `a`. -/
+/-- If $`\partial\operatorname{bar}(f, z) = (z - a) \cdot \eta(z)` near {lean}`a`, with {lean}`f`
+real-differentiable and {lean}`η` $`C^n` on an open neighbourhood {lean}`U` of {lean}`a`
+($`1 \le n`), then $`\partial\operatorname{bar}(\operatorname{dslope}(f, a)) = \eta` near {lean}`a`.
+-/
 theorem conjWirtingerDeriv_dslope_apply_one_eventually_eq_of_conjWirtingerDeriv_apply_one_eq_smul
     {n : ℕ∞} (hn : 1 ≤ n) {U : Set ℂ} (hU : IsOpen U) {f η : ℂ → F} {a : ℂ} (ha : a ∈ U)
     (hf : DifferentiableOn ℝ f U) (hη : ContDiffOn ℝ n η U)

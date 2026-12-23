@@ -20,11 +20,11 @@ set_option doc.verso true
 # Point stabilizers of subgroups of $`\operatorname{PSL}(2, \mathbb{R})`
 
 The transformations fixing a point $`z` of the upper half-plane are recorded by their derivative
-there. By the chain rule that derivative is multiplicative on the stabilizer, so it is a character
-`stabilizer Γ z →* ℂ` for any subgroup $`\Gamma \le \operatorname{PSL}(2, \mathbb{R})`, and it is
-injective: a Möbius transformation fixing $`z` with derivative $`1` there is the identity. Hence a
-point stabilizer is commutative, and cyclic as soon as it is finite — a finite subgroup of the
-multiplicative monoid of a field is cyclic.
+there. By the chain rule that derivative is multiplicative on the stabilizer, so it is a character a
+monoid homomorphism from $`\operatorname{stabilizer}(\Gamma, z)` to $`\mathbb{C}` for any subgroup
+$`\Gamma \le \operatorname{PSL}(2, \mathbb{R})`, and it is injective: a Möbius transformation fixing
+$`z` with derivative $`1` there is the identity. Hence a point stabilizer is commutative, and cyclic
+as soon as it is finite — a finite subgroup of the multiplicative monoid of a field is cyclic.
 
 The injectivity of the character turns the order of a generator into the order of its
 derivative, so the derivative of a generator of a finite point stabilizer is a primitive root of
@@ -47,7 +47,8 @@ The specialization to discrete subgroups, whose point stabilizers are finite, is
   derivative character of a point stabilizer, and, for a finite stabilizer of order $`m`, the
   isomorphism it gives onto the $`m`-th roots of unity.
 * {forward}`Subgroup.positiveStabilizerGenerator`: the generator of a finite stabilizer whose
-  derivative is `exp (2πi/m)`, together with its order, generation, and disc-coordinate formulas.
+  derivative is $`\exp(2\pi i/m)`, together with its order, generation, and disc-coordinate
+  formulas.
 * {forward}`Subgroup.coe_stabilizerRotation_eq_denom_zpow` and
   {forward}`Subgroup.smul_eq_self_of_coe_eq`: a lift $`g \in \operatorname{SL}(2, \mathbb{R})` of an
   element of the stabilizer fixes $`z`, and its rotation is $`\operatorname{denom}(g, z)^{-2}`.
@@ -240,7 +241,8 @@ instance instIsMulCommutativeStabilizer (Γ : Subgroup PSL(2, ℝ)) (z : ℍ) :
 
 /-- *A finite point stabilizer is cyclic.* For a discrete subgroup of
 $`\operatorname{PSL}(2, \mathbb{R})`, where the finiteness hypothesis is automatic, see
-`Subgroup.instIsCyclicStabilizer`. -/
+{name (scope := "TauCeti.Analysis.Complex.Fuchsian.Stabilizer")}`Subgroup.instIsCyclicStabilizer`.
+-/
 theorem isCyclic_stabilizer (Γ : Subgroup PSL(2, ℝ)) (z : ℍ) [Finite (stabilizer Γ z)] :
     IsCyclic (stabilizer Γ z) :=
   isCyclic_of_injective_ringHom _ (stabilizerDeriv_injective Γ z)
@@ -293,9 +295,9 @@ theorem exists_isPrimitiveRoot_stabilizerDeriv (Γ : Subgroup PSL(2, ℝ)) (z : 
   exact IsPrimitiveRoot.orderOf _
 
 /-- The rotation character of a point stabilizer: its derivative character at the fixed point, which
-lands in the group of $`m`-th roots of unity for `m = Nat.card (stabilizer Γ z)`. For a finite
-stabilizer — the case of interest, and the only one in which $`m` is the order of the stabilizer —
-that is Lagrange's theorem, and the character is moreover an isomorphism, by
+lands in the group of $`m`-th roots of unity for $`m` = {lean}`Nat.card (stabilizer Γ z)`. For a
+finite stabilizer — the case of interest, and the only one in which $`m` is the order of the
+stabilizer — that is Lagrange's theorem, and the character is moreover an isomorphism, by
 {forward}`Subgroup.stabilizerRotationEquiv`. For an infinite stabilizer $`m = 0`, so the codomain is
 the whole unit group and the roots-of-unity condition is vacuous. -/
 def stabilizerRotation (Γ : Subgroup PSL(2, ℝ)) (z : ℍ) :
@@ -329,8 +331,9 @@ $`g \in \operatorname{SL}(2, \mathbb{R})` lies in the stabilizer of {lean}`z`, o
 {forward_lean}`denom g z ^ (2 * m) = 1`, since the image rotates the disc coordinate by
 $`\operatorname{denom}(g, z)^{-2}`, an $`m`-th root of unity. Hence {lean}`denom g z ^ n = 1`
 whenever $`2 \cdot m \mid n`. With $`n = 2 \cdot r + k` this is the condition on the exponent $`r`
-of the local automorphy frame `Subgroup.LinearizingCoordinate.automorphyFrame`; for even $`k` such
-an $`r < m` exists, $`r \equiv -k / 2` modulo $`m`. -/
+of the local automorphy frame
+{name (scope := "TauCeti.Analysis.Complex.Fuchsian.Elliptic.Automorphy.Basic")}`Subgroup.LinearizingCoordinate.automorphyFrame`;
+for even $`k` such an $`r < m` exists, $`r \equiv -k / 2` modulo $`m`. -/
 theorem denom_zpow_eq_one_of_dvd {Γ : Subgroup PSL(2, ℝ)} {z : ℍ} {g : SL(2, ℝ)}
     (hg : (g : PSL(2, ℝ)) ∈ Γ) (hgz : g • z = z) {n : ℤ}
     (hdvd : (2 * Nat.card (stabilizer Γ z) : ℤ) ∣ n) :
@@ -405,7 +408,7 @@ section PositiveGenerator
 variable (Γ : Subgroup PSL(2, ℝ)) (z : ℍ) [Finite (stabilizer Γ z)]
 
 /-- The generator of a finite point stabilizer whose rotation in the disc coordinate is
-`exp (2πi/m)`, where $`m` is the order of the stabilizer. -/
+$`\exp(2\pi i/m)`, where $`m` is the order of the stabilizer. -/
 def positiveStabilizerGenerator : stabilizer Γ z :=
   (stabilizerRotationEquiv Γ z).symm
     (Complex.isPrimitiveRoot_exp (Nat.card (stabilizer Γ z)) (NeZero.ne _)).toRootsOfUnity
@@ -432,7 +435,7 @@ theorem orderOf_positiveStabilizerGenerator :
 theorem zpowers_positiveStabilizerGenerator : zpowers (positiveStabilizerGenerator Γ z) = ⊤ := by
   rw [← card_eq_iff_eq_top, Nat.card_zpowers, orderOf_positiveStabilizerGenerator]
 
-/-- Signed powers of the positive generator rotate the disc coordinate through `2πn/m`. -/
+/-- Signed powers of the positive generator rotate the disc coordinate through $`2\pi n/m`. -/
 theorem discCoordinate_positiveStabilizerGenerator_zpow (n : ℤ) (τ : ℍ) :
     discCoordinate z (positiveStabilizerGenerator Γ z ^ n • τ) =
       discCoordinate z τ * Complex.exp

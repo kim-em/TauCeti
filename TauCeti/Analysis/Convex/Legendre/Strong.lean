@@ -11,32 +11,38 @@ public import TauCeti.Analysis.Convex.Subdifferential.Strong.Basic
 import TauCeti.Analysis.Convex.Cocoercive
 import TauCeti.Analysis.Convex.Strong
 import TauCeti.Analysis.InnerProductSpace.Young
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semiconcavity of the Legendre transform and finite-dimensional gradient estimates
 
-Let `H` be a real-valued `θ`-strongly convex function on a real inner product space, with `θ > 0`.
-Its Fenchel conjugate is either finite everywhere or identically `⊤`. In both cases its real
-Legendre transform is semiconcave with constant `θ⁻¹` (in the second case the transform is zero).
-`StrongConvexOn.strongConcaveOn_legendreTransformToReal` gives the estimate used in Lemma 4
-for the Hopf–Lax formula. At the midpoint of `p` and `q`, the gap between the average of the
-endpoint values and the value at the midpoint is at most `‖p - q‖² / (8θ)`.
+Let $`H` be a real-valued $`\theta`-strongly convex function on a real inner product space, with
+$`\theta > 0`. Its Fenchel conjugate is either finite everywhere or identically $`\top`. In both
+cases its real Legendre transform is semiconcave with constant $`\theta^{-1}` (in the second case
+the transform is zero). {forward}`StrongConvexOn.strongConcaveOn_legendreTransformToReal` gives the
+estimate used in Lemma 4 for the Hopf–Lax formula. At the midpoint of $`p` and $`q`, the gap between
+the average of the endpoint values and the value at the midpoint is at most
+$`\|p - q\|^2 / (8\theta)`.
 
-In finite dimensions, `H` is continuous and superlinear. Its real Legendre transform has
-`θ⁻¹`-Lipschitz gradient and lies below its tangent paraboloids of curvature `θ⁻¹`.
-No differentiability of `H` is required.
+In finite dimensions, $`H` is continuous and superlinear. Its real Legendre transform has
+$`\theta^{-1}`-Lipschitz gradient and lies below its tangent paraboloids of curvature
+$`\theta^{-1}`. No differentiability of $`H` is required.
 
-See L. C. Evans, *Partial Differential Equations*, 2nd ed., §3.3.3, proof of Lemma 4.
+See L. C. Evans, _Partial Differential Equations_, 2nd ed., §3.3.3, proof of Lemma 4.
 The gradient estimates use the inverse-subgradient characterization in
-`TauCeti.Analysis.Convex.Superlinear` and the descent lemma in
-`TauCeti.Analysis.Convex.Cocoercive`. These gradient estimates do not rely on an external
+{module}`TauCeti.Analysis.Convex.Superlinear` and the descent lemma in
+{module}`TauCeti.Analysis.Convex.Cocoercive`. These gradient estimates do not rely on an external
 formalization.
 
-The bound on second differences of the Legendre transform is ported, with its authors'
-agreement, from PDEAtlas (https://github.com/lean-dojo/PDEAtlas, Apache-2.0, commit 69b65dd,
-`PDE/Hyperbolic/HamiltonJacobi/HopfLax/Semiconcavity/Hamiltonian.lean`), where it is proved at
-midpoints for superlinear `H`. Here it is proved for every convex combination, which is strong
-concavity, with no hypothesis of superlinearity or finiteness.
+The bound on second differences of the Legendre transform is ported, with its authors' agreement,
+from PDEAtlas (https://github.com/lean-dojo/PDEAtlas, Apache-2.0, commit 69b65dd,
+[PDE/Hyperbolic/HamiltonJacobi/HopfLax/Semiconcavity/Hamiltonian.lean][Hamiltonian]), where it is
+proved at midpoints for superlinear $`H`. Here it is proved for every convex combination, which is
+strong concavity, with no hypothesis of superlinearity or finiteness.
+
+[Hamiltonian]: https://github.com/lean-dojo/PDEAtlas/blob/69b65dd04186182aa355898ce14a82f2ba3a8834/PDE/Hyperbolic/HamiltonJacobi/HopfLax/Semiconcavity/Hamiltonian.lean
 -/
 
 public section
@@ -51,8 +57,8 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {H : E → ℝ} {θ : ℝ}
 
-/-- If the conjugate of a `θ`-strongly convex real function with `θ > 0` is finite at one point,
-it is finite everywhere. -/
+/-- If the conjugate of a {lean}`θ`-strongly convex real function with $`\theta > 0` is finite at
+one point, it is finite everywhere. -/
 theorem _root_.StrongConvexOn.fenchelConjugate_coe_ne_top_of_ne_top
     (hH : StrongConvexOn univ θ H) (hθ : 0 < θ) {q₀ : E}
     (h₀ : fenchelConjugate (innerₗ E) (fun p ↦ (H p : EReal)) q₀ ≠ ⊤) (q : E) :
@@ -68,10 +74,10 @@ theorem _root_.StrongConvexOn.fenchelConjugate_coe_ne_top_of_ne_top
   rw [innerSL_apply_apply, real_inner_comm]
   linarith
 
-/-- **The Legendre transform of a strongly convex function is semiconcave.** If `H` is
-`θ`-strongly convex, `θ > 0`, then its real Legendre transform is semiconcave with constant `θ⁻¹`.
-The conjugate is finite everywhere or nowhere, and in the second case the real Legendre transform
-vanishes. -/
+/-- *The Legendre transform of a strongly convex function is semiconcave.* If {lean}`H` is
+{lean}`θ`-strongly convex, $`\theta > 0`, then its real Legendre transform is semiconcave with
+constant $`\theta^{-1}`. The conjugate is finite everywhere or nowhere, and in the second case the
+real Legendre transform vanishes. -/
 theorem _root_.StrongConvexOn.strongConcaveOn_legendreTransformToReal
     (hH : StrongConvexOn univ θ H) (hθ : 0 < θ) :
     StrongConcaveOn univ (-θ⁻¹) (legendreTransformToReal H) := by
@@ -109,8 +115,8 @@ theorem _root_.StrongConvexOn.strongConcaveOn_legendreTransformToReal
   linarith [mul_le_mul_of_nonneg_left hp₁.le ha, mul_le_mul_of_nonneg_left hp₂.le hb,
     mul_le_mul_of_nonneg_left hy (mul_nonneg ha hb)]
 
-/-- The midpoint gap of the real Legendre transform of a `θ`-strongly convex Hamiltonian is at
-most `‖p - q‖² / (8θ)` (Evans, §3.3.3, proof of Lemma 4). -/
+/-- The midpoint gap of the real Legendre transform of a {lean}`θ`-strongly convex Hamiltonian is at
+most $`\|p - q\|^2 / (8\theta)` (Evans, §3.3.3, proof of Lemma 4). -/
 theorem _root_.StrongConvexOn.add_div_two_legendreTransformToReal_le
     (hH : StrongConvexOn univ θ H) (hθ : 0 < θ) (p q : E) :
     legendreTransformToReal H p / 2 + legendreTransformToReal H q / 2 ≤
@@ -122,7 +128,7 @@ theorem _root_.StrongConvexOn.add_div_two_legendreTransformToReal_le
 variable [FiniteDimensional ℝ E]
 
 /-- The gradient of the real Legendre transform of a strongly convex Hamiltonian with positive
-modulus `θ` is `1 / θ`-Lipschitz, even when the Hamiltonian is not differentiable. -/
+modulus {lean}`θ` is $`1 / \theta`-Lipschitz, even when the Hamiltonian is not differentiable. -/
 theorem _root_.StrongConvexOn.lipschitzWith_gradient_legendreTransformToReal
     (hH : StrongConvexOn univ θ H) (hθ : 0 < θ) :
     LipschitzWith (Real.toNNReal θ⁻¹) (gradient (legendreTransformToReal H)) := by
@@ -137,7 +143,7 @@ theorem _root_.StrongConvexOn.lipschitzWith_gradient_legendreTransformToReal
     mul_comm] using hH.norm_sub_le_div_of_mem_subdifferential hθ (hsub p) (hsub q)
 
 /-- The real Legendre transform of a strongly convex Hamiltonian lies below its tangent
-paraboloids of curvature `1 / θ`. -/
+paraboloids of curvature $`1 / \theta`. -/
 theorem _root_.StrongConvexOn.legendreTransformToReal_le_add_inner_add
     (hH : StrongConvexOn univ θ H) (hθ : 0 < θ) (p q : E) :
     legendreTransformToReal H q ≤ legendreTransformToReal H p +

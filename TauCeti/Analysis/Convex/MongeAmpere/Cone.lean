@@ -8,53 +8,62 @@ module
 public import TauCeti.Analysis.Convex.MongeAmpere.Basic
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Monge–Ampère measure of a cone
 
-Let `E` be a finite-dimensional real inner product space, `a : E` and `0 ≤ r`, and let `μ` be a
-measure on `E` absolutely continuous with respect to a Haar measure. In positive dimension, the
-*cone* `u x = r * ‖x - a‖` with vertex `a` and slope `r` is the basic example of a convex function
-whose Aleksandrov Monge–Ampère measure is singular: all of its mass sits at the vertex,
+Let $`E` be a finite-dimensional real inner product space, $`a : E` and $`0 \le r`, and let $`\mu`
+be a measure on $`E` absolutely continuous with respect to a Haar measure. In positive dimension,
+the _cone_ $`u(x) = r \cdot \|x - a\|` with vertex $`a` and slope $`r` is the basic example of a
+convex function whose Aleksandrov Monge–Ampère measure is singular: all of its mass sits at the
+vertex,
 
-  `MA_u = μ (closedBall 0 r) • δ_a`
+  $`\operatorname{MA}_u = \mu(\operatorname{closedBall}(0, r)) \cdot \delta_a`
 
-(`TauCeti.mongeAmpereMeasure_mul_norm_sub`; this formula holds in every dimension). The
-subdifferential of the cone at `x` is the set of `y` with `‖y‖ ≤ r` and `⟪x - a, y⟫ = r * ‖x - a‖`
-(`TauCeti.mem_subdifferential_mul_norm_sub_iff`). At the vertex this is the whole closed ball of
-radius `r`, while at every other point it is the single gradient `(r / ‖x - a‖) • (x - a)`, which
-lies on the sphere of radius `r`. In positive dimension spheres are null for a Haar measure, so
-only the vertex carries mass.
+({forward}`TauCeti.mongeAmpereMeasure_mul_norm_sub`; this formula holds in every dimension). The
+subdifferential of the cone at $`x` is the set of $`y` with $`\|y\| \le r` and
+$`\langle x - a, y \rangle = r \cdot \|x - a\|`
+({forward}`TauCeti.mem_subdifferential_mul_norm_sub_iff`). At the vertex this is the whole closed
+ball of radius $`r`, while at every other point it is the single gradient
+$`(r / \|x - a\|) \cdot (x - a)`, which lies on the sphere of radius $`r`. In positive dimension
+spheres are null for a Haar measure, so only the vertex carries mass.
 
 The cone is also the standard example showing that the pointwise Hessian determinant does not
 determine the Aleksandrov measure. The cone is twice differentiable away from its vertex, and there
-its Hessian has determinant `0`, because the gradient is constant along each ray from `a`
-(`TauCeti.det_fderiv_gradient_mul_norm_sub_eq_zero`). In positive dimension and for a Haar measure
-`μ`, this gives `det D²u = 0` almost everywhere, yet for `r > 0` the Aleksandrov measure is not
-`det (D²u) dμ` (`TauCeti.mongeAmpereMeasure_mul_norm_sub_ne_withDensity_det`): it is mutually
-singular with `μ` (`TauCeti.mutuallySingular_mongeAmpereMeasure_mul_norm_sub`). So an identity
-`det D²u = f` almost everywhere is strictly weaker than `MA_u = f dμ`.
+its Hessian has determinant $`0`, because the gradient is constant along each ray from $`a`
+({forward}`TauCeti.det_fderiv_gradient_mul_norm_sub_eq_zero`). In positive dimension and for a Haar
+measure $`\mu`, this gives $`\det D^2u = 0` almost everywhere, yet for $`r > 0` the Aleksandrov
+measure is not $`\det(D^2u)\,d\mu`
+({forward}`TauCeti.mongeAmpereMeasure_mul_norm_sub_ne_withDensity_det`): it is mutually singular
+with $`\mu` ({forward}`TauCeti.mutuallySingular_mongeAmpereMeasure_mul_norm_sub`). So an identity
+$`\det D^2u = f` almost everywhere is strictly weaker than $`\operatorname{MA}_u = f\,d\mu`.
 
 ## Main statements
 
-* `TauCeti.mem_subdifferential_mul_norm_sub_iff` — the subdifferential of the cone;
-* `TauCeti.subdifferential_mul_norm_sub_self` and `TauCeti.subdifferential_mul_norm_sub_of_ne` —
-  it is the closed ball of radius `r` at the vertex and the gradient elsewhere;
-* `TauCeti.mongeAmpereMeasure_mul_norm_sub` — for `μ` absolutely continuous with respect to a Haar
-  measure, the Monge–Ampère measure of the cone is `μ (closedBall 0 r) • δ_a`;
-* `TauCeti.mutuallySingular_mongeAmpereMeasure_mul_norm_sub` — in positive dimension this measure
-  is mutually singular with `μ`;
-* `TauCeti.differentiableAt_gradient_mul_norm_sub` and
-  `TauCeti.det_fderiv_gradient_mul_norm_sub_eq_zero` — away from the vertex the cone is twice
-  differentiable and its Hessian has determinant `0`;
-* `TauCeti.mongeAmpereMeasure_mul_norm_sub_ne_withDensity_det` — in positive dimension, for a Haar
-  measure `μ` and `r > 0`, the Monge–Ampère measure of the cone is not `det (D²u) dμ`.
+* {forward}`TauCeti.mem_subdifferential_mul_norm_sub_iff` — the subdifferential of the cone;
+* {forward}`TauCeti.subdifferential_mul_norm_sub_self` and
+  {forward}`TauCeti.subdifferential_mul_norm_sub_of_ne` — it is the closed ball of radius $`r` at
+  the vertex and the gradient elsewhere;
+* {forward}`TauCeti.mongeAmpereMeasure_mul_norm_sub` — for $`\mu` absolutely continuous with respect
+  to a Haar measure, the Monge–Ampère measure of the cone is
+  $`\mu(\operatorname{closedBall}(0, r)) \cdot \delta_a`;
+* {forward}`TauCeti.mutuallySingular_mongeAmpereMeasure_mul_norm_sub` — in positive dimension this
+  measure is mutually singular with $`\mu`;
+* {forward}`TauCeti.differentiableAt_gradient_mul_norm_sub` and
+  {forward}`TauCeti.det_fderiv_gradient_mul_norm_sub_eq_zero` — away from the vertex the cone is
+  twice differentiable and its Hessian has determinant $`0`;
+* {forward}`TauCeti.mongeAmpereMeasure_mul_norm_sub_ne_withDensity_det` — in positive dimension, for
+  a Haar measure $`\mu` and $`r > 0`, the Monge–Ampère measure of the cone is not
+  $`\det(D^2u)\,d\mu`.
 
 ## References
 
-* C. E. Gutiérrez, *The Monge–Ampère Equation*, 2nd ed., Progress in Nonlinear Differential
+* C. E. Gutiérrez, _The Monge–Ampère Equation_, 2nd ed., Progress in Nonlinear Differential
   Equations and Their Applications 89, Birkhäuser, 2016, §1.1.
-* A. Figalli, *The Monge–Ampère Equation and Its Applications*, Zurich Lectures in Advanced
+* A. Figalli, _The Monge–Ampère Equation and Its Applications_, Zurich Lectures in Advanced
   Mathematics, EMS, 2017, §2.1.
 -/
 
@@ -71,8 +80,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {r : ℝ} 
 
 section Subdifferential
 
-/-- **The subdifferential of a cone.** For `0 ≤ r`, `y` is a subgradient of `x ↦ r * ‖x - a‖` at
-`x` exactly when `‖y‖ ≤ r` and `⟪x - a, y⟫ = r * ‖x - a‖`. -/
+/-- *The subdifferential of a cone.* For $`0 \le r`, {lean}`y` is a subgradient of
+$`x \mapsto r \cdot \|x - a\|` at {lean}`x` exactly when $`\|y\| \le r` and
+$`\langle x - a, y \rangle = r \cdot \|x - a\|`. -/
 theorem mem_subdifferential_mul_norm_sub_iff (hr : 0 ≤ r) :
     y ∈ subdifferential (innerₗ E) (fun x => ((r * ‖x - a‖ : ℝ) : EReal)) x ↔
       ‖y‖ ≤ r ∧ ⟪x - a, y⟫_ℝ = r * ‖x - a‖ := by
@@ -100,16 +110,16 @@ theorem mem_subdifferential_mul_norm_sub_iff (hr : 0 ≤ r) :
       rw [← inner_sub_left, sub_sub_sub_cancel_right]
     linarith
 
-/-- At its vertex, the subdifferential of the cone `x ↦ r * ‖x - a‖` is the closed ball of radius
-`r`. -/
+/-- At its vertex, the subdifferential of the cone $`x \mapsto r \cdot \|x - a\|` is the closed ball
+of radius {lean}`r`. -/
 theorem subdifferential_mul_norm_sub_self (hr : 0 ≤ r) (a : E) :
     subdifferential (innerₗ E) (fun x => ((r * ‖x - a‖ : ℝ) : EReal)) a = closedBall 0 r := by
   ext y
   rw [mem_subdifferential_mul_norm_sub_iff hr]
   simp
 
-/-- Away from its vertex, the subdifferential of the cone `x ↦ r * ‖x - a‖` is the single point
-`(r / ‖x - a‖) • (x - a)`. -/
+/-- Away from its vertex, the subdifferential of the cone $`x \mapsto r \cdot \|x - a\|` is the
+single point $`(r / \|x - a\|) \cdot (x - a)`. -/
 theorem subdifferential_mul_norm_sub_of_ne (hr : 0 ≤ r) (hx : x ≠ a) :
     subdifferential (innerₗ E) (fun x => ((r * ‖x - a‖ : ℝ) : EReal)) x =
       {(r / ‖x - a‖) • (x - a)} := by
@@ -130,7 +140,8 @@ theorem subdifferential_mul_norm_sub_of_ne (hr : 0 ≤ r) (hx : x ≠ a) :
     refine ⟨le_rfl, ?_⟩
     field_simp
 
-/-- Every subgradient of the cone `x ↦ r * ‖x - a‖` away from its vertex has norm `r`. -/
+/-- Every subgradient of the cone $`x \mapsto r \cdot \|x - a\|` away from its vertex has norm
+{lean}`r`. -/
 theorem norm_eq_of_mem_subdifferential_mul_norm_sub (hr : 0 ≤ r) (hx : x ≠ a)
     (hy : y ∈ subdifferential (innerₗ E) (fun x => ((r * ‖x - a‖ : ℝ) : EReal)) x) :
     ‖y‖ = r := by
@@ -144,7 +155,8 @@ section Gradient
 
 variable [CompleteSpace E]
 
-/-- Away from its vertex, the cone `x ↦ r * ‖x - a‖` has gradient `(r / ‖x - a‖) • (x - a)`. -/
+/-- Away from its vertex, the cone $`x \mapsto r \cdot \|x - a\|` has gradient
+$`(r / \|x - a\|) \cdot (x - a)`. -/
 theorem hasGradientAt_mul_norm_sub (r : ℝ) (hx : x ≠ a) :
     HasGradientAt (fun x => r * ‖x - a‖) ((r / ‖x - a‖) • (x - a)) x := by
   -- The gradient of the norm cone of slope `1` is its unique subgradient.
@@ -160,15 +172,15 @@ theorem hasGradientAt_mul_norm_sub (r : ℝ) (hx : x ≠ a) :
   convert h₁.const_mul r using 1
   rw [div_eq_mul_inv, mul_smul, map_smul, one_div]
 
-/-- Away from its vertex, the gradient of the cone `x ↦ r * ‖x - a‖` is
-`(r / ‖x - a‖) • (x - a)`. -/
+/-- Away from its vertex, the gradient of the cone $`x \mapsto r \cdot \|x - a\|` is
+$`(r / \|x - a\|) \cdot (x - a)`. -/
 @[simp]
 theorem gradient_mul_norm_sub (r : ℝ) (hx : x ≠ a) :
     ∇ (fun x => r * ‖x - a‖) x = (r / ‖x - a‖) • (x - a) :=
   (hasGradientAt_mul_norm_sub r hx).gradient
 
-/-- Away from its vertex, the gradient of the cone `x ↦ r * ‖x - a‖` is differentiable: the cone
-is twice differentiable there. -/
+/-- Away from its vertex, the gradient of the cone $`x \mapsto r \cdot \|x - a\|` is differentiable:
+the cone is twice differentiable there. -/
 theorem differentiableAt_gradient_mul_norm_sub (r : ℝ) (hx : x ≠ a) :
     DifferentiableAt ℝ (∇ fun x => r * ‖x - a‖) x := by
   have hd : DifferentiableAt ℝ (fun x => (r * ‖x - a‖⁻¹) • (x - a)) x :=
@@ -178,8 +190,9 @@ theorem differentiableAt_gradient_mul_norm_sub (r : ℝ) (hx : x ≠ a) :
   exact hd.congr_of_eventuallyEq <| eventually_of_mem (isOpen_ne.mem_nhds hx) fun x' hx' => by
     rw [gradient_mul_norm_sub r hx', div_eq_mul_inv]
 
-/-- The gradient of the cone `x ↦ r * ‖x - a‖` is constant along each open ray from the vertex `a`,
-so away from `a` its derivative vanishes in the radial direction `x - a`. -/
+/-- The gradient of the cone $`x \mapsto r \cdot \|x - a\|` is constant along each open ray from the
+vertex {lean}`a`, so away from {lean}`a` its derivative vanishes in the radial direction $`x - a`.
+-/
 @[simp]
 theorem fderiv_gradient_mul_norm_sub_apply_sub (r : ℝ) (hx : x ≠ a) :
     fderiv ℝ (∇ fun x => r * ‖x - a‖) x (x - a) = 0 := by
@@ -207,8 +220,9 @@ theorem fderiv_gradient_mul_norm_sub_apply_sub (r : ℝ) (hx : x ≠ a) :
 
 end Gradient
 
-/-- **The Hessian of a cone is degenerate.** Away from its vertex `a`, the Hessian of the cone
-`x ↦ r * ‖x - a‖` has determinant `0`, since it annihilates the radial direction `x - a`. -/
+/-- *The Hessian of a cone is degenerate.* Away from its vertex {lean}`a`, the Hessian of the cone
+$`x \mapsto r \cdot \|x - a\|` has determinant $`0`, since it annihilates the radial direction
+$`x - a`. -/
 @[simp]
 theorem det_fderiv_gradient_mul_norm_sub_eq_zero [FiniteDimensional ℝ E] (r : ℝ) (hx : x ≠ a) :
     (fderiv ℝ (∇ fun x => r * ‖x - a‖) x).det = 0 := by
@@ -220,9 +234,10 @@ section Measure
 variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] {μ ν : Measure E}
   [ν.IsAddHaarMeasure]
 
-/-- **The Monge–Ampère measure of a cone.** For `0 ≤ r` and a measure `μ` absolutely continuous
-with respect to a Haar measure, the Aleksandrov Monge–Ampère measure of the cone
-`x ↦ r * ‖x - a‖` is the point mass `μ (closedBall 0 r) • δ_a` at its vertex. -/
+/-- *The Monge–Ampère measure of a cone.* For $`0 \le r` and a measure {lean}`μ` absolutely
+continuous with respect to a Haar measure, the Aleksandrov Monge–Ampère measure of the cone
+$`x \mapsto r \cdot \|x - a\|` is the point mass
+$`\mu(\operatorname{closedBall}(0, r)) \cdot \delta_a` at its vertex. -/
 theorem mongeAmpereMeasure_mul_norm_sub (hμ : μ ≪ ν) (hr : 0 ≤ r) (a : E) :
     mongeAmpereMeasure μ (fun x => ((r * ‖x - a‖ : ℝ) : EReal)) =
       μ (closedBall 0 r) • dirac a := by
@@ -254,19 +269,19 @@ theorem mongeAmpereMeasure_mul_norm_sub (hμ : μ ≪ ν) (hr : 0 ≤ r) (a : E)
     exact mem_sphere_zero_iff_norm.2
       (norm_eq_of_mem_subdifferential_mul_norm_sub hr (ne_of_mem_of_not_mem hx ha) hy)
 
-/-- **The Monge–Ampère measure of a cone is singular.** In positive dimension, the Aleksandrov
-Monge–Ampère measure of the cone `x ↦ r * ‖x - a‖`, for `0 ≤ r`, is mutually singular with every
-measure `μ` absolutely continuous with respect to a Haar measure. -/
+/-- *The Monge–Ampère measure of a cone is singular.* In positive dimension, the Aleksandrov
+Monge–Ampère measure of the cone $`x \mapsto r \cdot \|x - a\|`, for $`0 \le r`, is mutually
+singular with every measure {lean}`μ` absolutely continuous with respect to a Haar measure. -/
 theorem mutuallySingular_mongeAmpereMeasure_mul_norm_sub [Nontrivial E] (hμ : μ ≪ ν) (hr : 0 ≤ r)
     (a : E) : mongeAmpereMeasure μ (fun x => ((r * ‖x - a‖ : ℝ) : EReal)) ⟂ₘ μ := by
   rw [mongeAmpereMeasure_mul_norm_sub hμ hr a]
   exact ⟨{a}ᶜ, (measurableSet_singleton a).compl, by simp, by simpa using hμ (measure_singleton a)⟩
 
-/-- **The Hessian determinant does not determine the Monge–Ampère measure.** In positive
-dimension, for a Haar measure `μ` and `0 < r`, the cone `x ↦ r * ‖x - a‖` is twice differentiable
-off its vertex with Hessian determinant `0` there
-(`TauCeti.det_fderiv_gradient_mul_norm_sub_eq_zero`), yet its Aleksandrov Monge–Ampère measure is
-not `det (D²u) dx`. -/
+/-- *The Hessian determinant does not determine the Monge–Ampère measure.* In positive dimension,
+for a Haar measure {lean}`μ` and $`0 < r`, the cone $`x \mapsto r \cdot \|x - a\|` is twice
+differentiable off its vertex with Hessian determinant $`0` there
+({name}`TauCeti.det_fderiv_gradient_mul_norm_sub_eq_zero`), yet its Aleksandrov Monge–Ampère measure
+is not $`\det (D^2u) dx`. -/
 theorem mongeAmpereMeasure_mul_norm_sub_ne_withDensity_det [μ.IsAddHaarMeasure] [Nontrivial E]
     (hr : 0 < r) (a : E) :
     mongeAmpereMeasure μ (fun x => ((r * ‖x - a‖ : ℝ) : EReal)) ≠

@@ -10,64 +10,75 @@ public import TauCeti.Analysis.Complex.CauchyRiemann.RoughCoefficients.Weak
 public import TauCeti.Analysis.Complex.Wirtinger.HalfPlaneAdjoint.Variable
 import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
 import TauCeti.Analysis.Complex.Wirtinger.HalfPlaneAdjoint.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lemma C.1.9 on the half-plane with variable coefficients and the dual boundary condition
 
-Let `V` be a real inner product space, write `z = s + i t`, and let `J, S : ℂ → (V →L[ℝ] V)` be
-coefficient fields, with `J` of class `C¹` and `S` continuous. For the real Cauchy–Riemann
-operator `D ξ = ∂_s ξ + J ∂_t ξ + S ξ` and its formal adjoint
-`D* φ = -∂_s φ - Jᵀ ∂_t φ - (∂_t J)ᵀ φ + Sᵀ φ` (`TauCeti.crFormalAdjoint J (fderiv ℝ J) S`, the
-normalization of the weak equation `TauCeti.IsWeakCRSolution`), integration by parts over the
-half-plane `{0 < t}` gives
+Let $`V` be a real inner product space, write $`z = s + i t`, and let
+$`J, S \colon \mathbb{C} \to \operatorname{End}_{\mathbb{R}}(V)` (continuous $`\mathbb{R}`-linear
+maps of $`V`) be coefficient fields, with $`J` of class $`C^1` and $`S` continuous. For the real
+Cauchy–Riemann operator $`D \xi = \partial_s \xi + J \partial_t \xi + S \xi` and its formal adjoint
+$`D^* \varphi = -\partial_s \varphi - J^T \partial_t \varphi - (\partial_t J)^T \varphi + S^T \varphi`
+($`\operatorname{crFormalAdjoint}(J, \operatorname{fderiv}(\mathbb{R}, J), S)`, the normalization of
+the weak equation {name}`TauCeti.IsWeakCRSolution`), integration by parts over the half-plane
+$`\{0 < t\}` gives
 
-`∫_{0 < t} ⟪D* φ, ξ⟫ = ∫_{0 < t} ⟪φ, D ξ⟫ + ∫_ℝ ⟪φ(s), J(s) ξ(s)⟫ ds`
+$`\int_{0 < t} \langle D^* \varphi, \xi \rangle = \int_{0 < t} \langle \varphi, D \xi \rangle + \int_{\mathbb{R}} \langle \varphi(s), J(s) \xi(s) \rangle \, ds`
 
-for `C¹` maps `φ`, `ξ` with `tsupport φ ∩ tsupport ξ` compact, so either factor may be the
-compactly supported test map. The `∂_t J` term of `D*` cancels the derivative of `J` produced by
-integrating `J ∂_t ξ` by parts. So `∫ ⟪D* φ, ξ⟫ = ∫ ⟪φ, D ξ⟫` as soon as the boundary integrand
-vanishes: this is McDuff–Salamon Lemma C.1.9 on the half-plane.
+for $`C^1` maps $`\varphi`, $`\xi` with
+$`\operatorname{tsupport}(\varphi) \cap \operatorname{tsupport}(\xi)` compact, so either factor may
+be the compactly supported test map. The $`\partial_t J` term of $`D^*` cancels the derivative of
+$`J` produced by integrating $`J \partial_t \xi` by parts. So
+$`\int \langle D^* \varphi, \xi \rangle = \int \langle \varphi, D \xi \rangle` as soon as the
+boundary integrand vanishes: this is McDuff–Salamon Lemma C.1.9 on the half-plane.
 
-If `ξ` satisfies the boundary condition `ξ(s) ∈ Λ` for a real subspace `Λ`, the boundary term
-vanishes for every such `ξ` exactly when `φ(s) ⊥ J(s) Λ` for every real `s`
-(`Submodule.forall_integral_inner_clm_apply_eq_zero_iff`): this is the dual boundary condition
-carried by `D*`. It depends on `J(s)` and not only on `Λ`. When `Λ` admits an orthogonal
-projection and `J(s)` maps `Λ` onto `Λᗮ`, as for a metric compatible with a totally real
-boundary condition (the bundle statement along the boundary is
-`TauCeti.exists_contMDiffRiemannianMetric_compatible_totallyReal_on`), the dual condition is
-again `φ(s) ∈ Λ`, so `D*` carries the same boundary condition as `D`.
+If $`\xi` satisfies the boundary condition $`\xi(s) \in \Lambda` for a real subspace $`\Lambda`, the
+boundary term vanishes for every such $`\xi` exactly when $`\varphi(s) \bot J(s) \Lambda` for every
+real $`s` ({name}`Submodule.forall_integral_inner_clm_apply_eq_zero_iff`): this is the dual boundary
+condition carried by $`D^*`. It depends on $`J(s)` and not only on $`\Lambda`. When $`\Lambda`
+admits an orthogonal projection and $`J(s)` maps $`\Lambda` onto $`\Lambda^\perp`, as for a metric
+compatible with a totally real boundary condition (the bundle statement along the boundary is
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Riemannian.TotallyReal")}`TauCeti.exists_contMDiffRiemannianMetric_compatible_totallyReal_on`),
+the dual condition is again $`\varphi(s) \in \Lambda`, so $`D^*` carries the same boundary condition
+as $`D`.
 
-The case `J = i`, `S = 0` on a complex inner product space, with the same normalization
-`D* = -∂_s + i ∂_t`, is `TauCeti.setIntegral_im_pos_re_inner_cauchyRiemann`, which places the
-compact support on `ξ` and needs no completeness, and
-`Submodule.forall_integral_re_inner_I_smul_eq_zero_iff`.
+The case $`J = i`, $`S = 0` on a complex inner product space, with the same normalization
+$`D^* = -\partial_s + i \partial_t`, is {name}`TauCeti.setIntegral_im_pos_re_inner_cauchyRiemann`,
+which places the compact support on $`\xi` and needs no completeness, and
+{name}`Submodule.forall_integral_re_inner_I_smul_eq_zero_iff`.
 
 ## Main results
 
-* `TauCeti.setIntegral_im_pos_inner_crFormalAdjoint`: the formula above on the half-plane, for
-  `φ`, `ξ`, `J` only `C¹` and `S` only continuous on an open set containing
-  `tsupport φ ∩ tsupport ξ`, and `TauCeti.setIntegral_halfDisc_inner_crFormalAdjoint` on the
-  half-disc `D⁺_r = {|z| < r, 0 < t}`.
-* `TauCeti.integrableOn_im_pos_inner_crFormalAdjoint_of_contDiffOn`:
-  for `C¹` coefficients and a continuous field, the pairing
-  `⟪D* φ, ξ⟫` of the formal adjoint of a compactly supported `C¹` map `φ` with `ξ` is integrable on
-  the half-plane.
-* `TauCeti.setIntegral_im_pos_inner_crFormalAdjoint_of_inner_eq_zero` and
-  `TauCeti.setIntegral_halfDisc_inner_crFormalAdjoint_of_inner_eq_zero`: Lemma C.1.9,
-  `∫ ⟪D* φ, ξ⟫ = ∫ ⟪φ, D ξ⟫` on the half-plane and on the half-disc, when
-  `⟪φ(s), J(s) ξ(s)⟫ = 0` on the real axis.
-* `Submodule.forall_integral_inner_clm_apply_eq_zero_iff_mem_of_isOpen` and
-  `Submodule.forall_integral_inner_clm_apply_eq_zero_iff_mem`: if `Λ` admits an orthogonal
-  projection and `J(s)` maps `Λ` onto `Λᗮ`, the dual condition is `η(s) ∈ Λ`, on `U ∩ ℝ` for an
-  open `U ⊆ ℂ` or on all of `ℝ`.
-* Check: `TauCeti.comp_self_eq_neg_one_and_not_forall_integral_inner_one_clm_apply_eq_zero` (for
-  the complex structure `A i A⁻¹` on `ℂ` and `Λ = ℝ`, the constant `η = 1`, which satisfies the
-  dual condition of `i`, violates the dual condition). The wrong dual condition `η(s) ∈ J(s) Λ`
-  leaves a positive boundary term by `TauCeti.integral_inner_clm_apply_pos`.
+* {forward}`TauCeti.setIntegral_im_pos_inner_crFormalAdjoint`: the formula above on the half-plane,
+  for $`\varphi`, $`\xi`, $`J` only $`C^1` and $`S` only continuous on an open set containing
+  $`\operatorname{tsupport}(\varphi) \cap \operatorname{tsupport}(\xi)`, and
+  {forward}`TauCeti.setIntegral_halfDisc_inner_crFormalAdjoint` on the half-disc
+  $`D^+_r = \{|z| < r, 0 < t\}`.
+* {forward}`TauCeti.integrableOn_im_pos_inner_crFormalAdjoint_of_contDiffOn`: for $`C^1`
+  coefficients and a continuous field, the pairing $`\langle D^* \varphi, \xi \rangle` of the formal
+  adjoint of a compactly supported $`C^1` map $`\varphi` with $`\xi` is integrable on the
+  half-plane.
+* {forward}`TauCeti.setIntegral_im_pos_inner_crFormalAdjoint_of_inner_eq_zero` and
+  {forward}`TauCeti.setIntegral_halfDisc_inner_crFormalAdjoint_of_inner_eq_zero`: Lemma C.1.9,
+  $`\int \langle D^* \varphi, \xi \rangle = \int \langle \varphi, D \xi \rangle` on the half-plane
+  and on the half-disc, when $`\langle \varphi(s), J(s) \xi(s) \rangle = 0` on the real axis.
+* {forward}`Submodule.forall_integral_inner_clm_apply_eq_zero_iff_mem_of_isOpen` and
+  {forward}`Submodule.forall_integral_inner_clm_apply_eq_zero_iff_mem`: if $`\Lambda` admits an
+  orthogonal projection and $`J(s)` maps $`\Lambda` onto $`\Lambda^\perp`, the dual condition is
+  $`\eta(s) \in \Lambda`, on $`U \cap \mathbb{R}` for an open $`U \subseteq \mathbb{C}` or on all of
+  $`\mathbb{R}`.
+* Check: {forward}`TauCeti.comp_self_eq_neg_one_and_not_forall_integral_inner_one_clm_apply_eq_zero`
+  (for the complex structure $`A i A^{-1}` on $`\mathbb{C}` and $`\Lambda = \mathbb{R}`, the
+  constant $`\eta = 1`, which satisfies the dual condition of $`i`, violates the dual condition).
+  The wrong dual condition $`\eta(s) \in J(s) \Lambda` leaves a positive boundary term by
+  {name}`TauCeti.integral_inner_clm_apply_pos`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, second edition,
   Lemma C.1.9.
 -/
 
@@ -81,8 +92,8 @@ namespace TauCeti
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [CompleteSpace V]
   {φ ξ : ℂ → V} {J S : ℂ → V →L[ℝ] V} {U : Set ℂ}
 
-/-- Off `tsupport φ ∩ tsupport ξ`, the three integrands of Green's formula for the formal adjoint
-vanish. -/
+/-- Off {lean}`tsupport φ ∩ tsupport ξ`, the three integrands of Green's formula for the formal
+adjoint vanish. -/
 private theorem inner_eq_zero_of_notMem_tsupport_inter {z : ℂ}
     (hz : z ∉ tsupport φ ∩ tsupport ξ) :
     ⟪crFormalAdjoint J (fderiv ℝ J) S φ z, ξ z⟫_ℝ = 0 ∧
@@ -92,14 +103,15 @@ private theorem inner_eq_zero_of_notMem_tsupport_inter {z : ℂ}
   · simp [crFormalAdjoint_of_notMem_tsupport h, image_eq_zero_of_notMem_tsupport h]
   · simp [fderiv_of_notMem_tsupport ℝ h, image_eq_zero_of_notMem_tsupport h]
 
-/-- **Green's formula for the formal adjoint on the half-plane.** For `φ`, `ξ`, `J` of class `C¹`
-and `S` continuous on an open set `U` containing the compact set `tsupport φ ∩ tsupport ξ`,
+/-- *Green's formula for the formal adjoint on the half-plane.* For {lean}`φ`, {lean}`ξ`, {lean}`J`
+of class $`C^1` and {lean}`S` continuous on an open set {lean}`U` containing the compact set
+{lean}`tsupport φ ∩ tsupport ξ`,
 
-`∫_{0 < t} ⟪D* φ, ξ⟫ = ∫_{0 < t} ⟪φ, ∂_s ξ + J ∂_t ξ + S ξ⟫ + ∫_ℝ ⟪φ(s), J(s) ξ(s)⟫ ds`,
+$`\int_{0 < t} \langle D^* \varphi, \xi \rangle = \int_{0 < t} \langle \varphi, \partial_s \xi + J \partial_t \xi + S \xi \rangle + \int_{\mathbb{R}} \langle \varphi(s), J(s) \xi(s) \rangle \, ds`,
 
-where `D*` is `TauCeti.crFormalAdjoint J (fderiv ℝ J) S`. Either factor may carry the compact
-support: `φ` as a test map against a solution `ξ`, or `ξ` as a test map against a dual
-solution `φ`. -/
+where $`D^*` is {lean}`TauCeti.crFormalAdjoint J (fderiv ℝ J) S`. Either factor may carry the
+compact support: {lean}`φ` as a test map against a solution {lean}`ξ`, or {lean}`ξ` as a test map
+against a dual solution {lean}`φ`. -/
 theorem setIntegral_im_pos_inner_crFormalAdjoint (hU : IsOpen U) (hφ : ContDiffOn ℝ 1 φ U)
     (hξ : ContDiffOn ℝ 1 ξ U) (hJ : ContDiffOn ℝ 1 J U) (hS : ContinuousOn S U)
     (hc : IsCompact (tsupport φ ∩ tsupport ξ)) (hφξU : tsupport φ ∩ tsupport ξ ⊆ U) :
@@ -145,9 +157,9 @@ theorem setIntegral_im_pos_inner_crFormalAdjoint (hU : IsOpen U) (hφ : ContDiff
     hS' hφ'U]
   ring
 
-/-- For `C¹` coefficients with `DJ = fderiv ℝ J`, the pairing of the formal adjoint of a
-compactly supported `C¹` field `φ` with a continuous field `ξ` is integrable on the upper
-half-plane. -/
+/-- For $`C^1` coefficients with $`DJ` equal to {lean}`fderiv ℝ J`, the pairing of the formal
+adjoint of a compactly supported $`C^1` field {lean}`φ` with a continuous field {lean}`ξ` is
+integrable on the upper half-plane. -/
 theorem integrableOn_im_pos_inner_crFormalAdjoint_of_contDiffOn
     (hφ : ContDiff ℝ 1 φ) (hφc : HasCompactSupport φ) (hU : IsOpen U) (hξ : ContinuousOn ξ U)
     (hJ : ContDiffOn ℝ 1 J U) (hS : ContinuousOn S U) (hφU : tsupport φ ⊆ U) :
@@ -165,10 +177,11 @@ theorem integrableOn_im_pos_inner_crFormalAdjoint_of_contDiffOn
   exact (((hc.mono hφU).integrableOn_compact hφc).integrable_of_forall_notMem_eq_zero
     fun z hz => by simp [crFormalAdjoint_of_notMem_tsupport hz]).integrableOn
 
-/-- **Green's formula for the formal adjoint on the half-disc.** For `φ`, `ξ`, `J` of class `C¹`
-and `S` continuous on the open disc of radius `r`, with `tsupport φ ∩ tsupport ξ` inside that
-disc, the formula of `TauCeti.setIntegral_im_pos_inner_crFormalAdjoint` holds on the half-disc
-`D⁺_r = {|z| < r, 0 < t}`, with boundary term over `(-r, r)`. -/
+/-- *Green's formula for the formal adjoint on the half-disc.* For {lean}`φ`, {lean}`ξ`, {lean}`J`
+of class $`C^1` and {lean}`S` continuous on the open disc of radius {lean}`r`, with
+{lean}`tsupport φ ∩ tsupport ξ` inside that disc, the formula of
+{name}`TauCeti.setIntegral_im_pos_inner_crFormalAdjoint` holds on the half-disc
+$`D^+_r = \{|z| < r, 0 < t\}`, with boundary term over $`(-r, r)`. -/
 theorem setIntegral_halfDisc_inner_crFormalAdjoint {r : ℝ} (hφ : ContDiffOn ℝ 1 φ (ball 0 r))
     (hξ : ContDiffOn ℝ 1 ξ (ball 0 r)) (hJ : ContDiffOn ℝ 1 J (ball 0 r))
     (hS : ContinuousOn S (ball 0 r)) (hφξr : tsupport φ ∩ tsupport ξ ⊆ ball 0 r) :
@@ -188,8 +201,10 @@ theorem setIntegral_halfDisc_inner_crFormalAdjoint {r : ℝ} (hφ : ContDiffOn �
       (inner_eq_zero_of_notMem_tsupport_inter (S := S) (hout hs)).2.2]
   exact setIntegral_im_pos_inner_crFormalAdjoint isOpen_ball hφ hξ hJ hS hc hφξr
 
-/-- **Lemma C.1.9 on the half-plane.** If the boundary integrand `⟪φ(s), J(s) ξ(s)⟫` vanishes at
-every real `s` in `U`, then `∫_{0 < t} ⟪D* φ, ξ⟫ = ∫_{0 < t} ⟪φ, ∂_s ξ + J ∂_t ξ + S ξ⟫`. -/
+/-- *Lemma C.1.9 on the half-plane.* If the boundary integrand
+$`\langle \varphi(s), J(s) \xi(s) \rangle` vanishes at every real $`s` in {lean}`U`, then
+$`\int_{0 < t} \langle D^* \varphi, \xi \rangle = \int_{0 < t} \langle \varphi, \partial_s \xi + J \partial_t \xi + S \xi \rangle`.
+-/
 theorem setIntegral_im_pos_inner_crFormalAdjoint_of_inner_eq_zero (hU : IsOpen U)
     (hφ : ContDiffOn ℝ 1 φ U) (hξ : ContDiffOn ℝ 1 ξ U) (hJ : ContDiffOn ℝ 1 J U)
     (hS : ContinuousOn S U) (hc : IsCompact (tsupport φ ∩ tsupport ξ))
@@ -203,8 +218,10 @@ theorem setIntegral_im_pos_inner_crFormalAdjoint_of_inner_eq_zero (hU : IsOpen U
   rw [setIntegral_im_pos_inner_crFormalAdjoint hU hφ hξ hJ hS hc hφξU]
   simp [h']
 
-/-- **Lemma C.1.9 on the half-disc.** If the boundary integrand `⟪φ(s), J(s) ξ(s)⟫` vanishes on
-`(-r, r)`, then `∫_{D⁺_r} ⟪D* φ, ξ⟫ = ∫_{D⁺_r} ⟪φ, ∂_s ξ + J ∂_t ξ + S ξ⟫`. -/
+/-- *Lemma C.1.9 on the half-disc.* If the boundary integrand
+$`\langle \varphi(s), J(s) \xi(s) \rangle` vanishes on $`(-r, r)`, then
+$`\int_{D^+_r} \langle D^* \varphi, \xi \rangle = \int_{D^+_r} \langle \varphi, \partial_s \xi + J \partial_t \xi + S \xi \rangle`.
+-/
 theorem setIntegral_halfDisc_inner_crFormalAdjoint_of_inner_eq_zero {r : ℝ}
     (hφ : ContDiffOn ℝ 1 φ (ball 0 r)) (hξ : ContDiffOn ℝ 1 ξ (ball 0 r))
     (hJ : ContDiffOn ℝ 1 J (ball 0 r)) (hS : ContinuousOn S (ball 0 r))
@@ -224,10 +241,10 @@ section Dual
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] {J : ℝ → V →L[ℝ] V}
   {η : ℝ → V}
 
-/-- **Compatible boundary conditions on an open set.** Let `Λ` be a real subspace admitting an
-orthogonal projection. If `J(s)` maps `Λ` onto `Λᗮ` for every real `s ∈ U`, the dual boundary
-condition of `Submodule.forall_integral_inner_clm_apply_eq_zero_iff_of_isOpen` is `η(s) ∈ Λ`: the
-formal adjoint carries the same boundary condition as the operator. -/
+/-- *Compatible boundary conditions on an open set.* Let {lean}`Λ` be a real subspace admitting an
+orthogonal projection. If $`J(s)` maps {lean}`Λ` onto {lean}`Λᗮ` for every real $`s \in U`, the dual
+boundary condition of {name}`Submodule.forall_integral_inner_clm_apply_eq_zero_iff_of_isOpen` is
+$`\eta(s) \in \Lambda`: the formal adjoint carries the same boundary condition as the operator. -/
 theorem Submodule.forall_integral_inner_clm_apply_eq_zero_iff_mem_of_isOpen
     (Λ : Submodule ℝ V) [Λ.HasOrthogonalProjection] {U : Set ℂ} (hU : IsOpen U)
     (hJΛ : ∀ s : ℝ, (s : ℂ) ∈ U → Λ.map (J s : V →ₗ[ℝ] V) = Λᗮ)
@@ -239,10 +256,10 @@ theorem Submodule.forall_integral_inner_clm_apply_eq_zero_iff_mem_of_isOpen
   conv_rhs => rw [← Λ.orthogonal_orthogonal, ← hJΛ s hs]
   simp [Submodule.mem_orthogonal']
 
-/-- **Compatible boundary conditions.** Let `Λ` be a real subspace admitting an orthogonal
-projection. If `J(s)` maps `Λ` onto `Λᗮ` for every real `s`, the dual boundary condition of
-`Submodule.forall_integral_inner_clm_apply_eq_zero_iff` is `η(s) ∈ Λ`: the formal adjoint
-carries the same boundary condition as the operator. -/
+/-- *Compatible boundary conditions.* Let {lean}`Λ` be a real subspace admitting an orthogonal
+projection. If $`J(s)` maps {lean}`Λ` onto {lean}`Λᗮ` for every real $`s`, the dual boundary
+condition of {name}`Submodule.forall_integral_inner_clm_apply_eq_zero_iff` is
+$`\eta(s) \in \Lambda`: the formal adjoint carries the same boundary condition as the operator. -/
 theorem Submodule.forall_integral_inner_clm_apply_eq_zero_iff_mem (Λ : Submodule ℝ V)
     [Λ.HasOrthogonalProjection] (hJΛ : ∀ s : ℝ, Λ.map (J s : V →ₗ[ℝ] V) = Λᗮ)
     (hJ : Continuous J) (hη : Continuous η) :
@@ -253,11 +270,13 @@ theorem Submodule.forall_integral_inner_clm_apply_eq_zero_iff_mem (Λ : Submodul
 
 namespace TauCeti
 
-/-- **Check: the dual condition depends on `J`, not only on `Λ`.** On `V = ℂ` with `Λ = ℝ`, let
-`J' = A i A⁻¹` for the real linear `A(x + iy) = x + i(x + y)`, which moves `ℝ`; explicitly
-`J'(x + iy) = (x - y) + i(2x - y)`, and `J'² = -1`. For `J = i` the dual condition is `η(s) ∈ ℝ`
-(`Real.inner_ofReal_I_mul_ofReal`), so the constant `η = 1` satisfies it; for `J'` the boundary
-term of `η = 1` does not vanish for every `ξ` with real boundary values. -/
+/-- *Check: the dual condition depends on $`J`, not only on $`\Lambda`.* On $`V = \mathbb{C}` with
+$`\Lambda = \mathbb{R}`, let $`J' = A i A^{-1}` for the real linear $`A(x + iy) = x + i(x + y)`,
+which moves $`\mathbb{R}`; explicitly $`J'(x + iy) = (x - y) + i(2x - y)`, and $`J'^2 = -1`. For
+$`J = i` the dual condition is $`\eta(s) \in \mathbb{R}`
+({name (scope := "TauCeti.Analysis.Complex.Inner")}`Real.inner_ofReal_I_mul_ofReal`), so the
+constant $`\eta = 1` satisfies it; for $`J'` the boundary term of $`\eta = 1` does not vanish for
+every $`\xi` with real boundary values. -/
 theorem comp_self_eq_neg_one_and_not_forall_integral_inner_one_clm_apply_eq_zero :
     let J' : ℂ →L[ℝ] ℂ := reCLM.smulRight (1 + 2 * I) + imCLM.smulRight (-1 - I)
     J'.comp J' = -1 ∧ ¬ ∀ ξ : ℂ → ℂ, ContDiff ℝ ∞ ξ → HasCompactSupport ξ →

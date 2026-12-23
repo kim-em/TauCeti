@@ -9,29 +9,33 @@ public import Mathlib.Analysis.Convex.Function
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Analysis.Convex.Continuous
 public import TauCeti.Topology.Order.BoundaryBlowUp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Central points of a barrier
 
 A strictly convex continuous function on a set with compact closure that tends to infinity at the
-boundary of the set has exactly one minimizer on the set. Applied to `x ↦ t * c x + F x`, for a
-continuous linear functional `c` and a function `F` on a bounded set `U` of a finite-dimensional
-space, this gives the *central points* `x⋆(t)` of path-following methods; the value `t = 0` gives
-the *analytic center* of `U`, the minimizer of `F`.
+boundary of the set has exactly one minimizer on the set. Applied to
+$`x \mapsto t \cdot c(x) + F(x)`, for a continuous linear functional $`c` and a function $`F` on a
+bounded set $`U` of a finite-dimensional space, this gives the _central points_ $`x^\star(t)` of
+path-following methods; the value $`t = 0` gives the _analytic center_ of $`U`, the minimizer of
+$`F`.
 
 ## Main results
 
-* `StrictConvexOn.existsUnique_isMinOn_of_tendsto_atTop`: a strictly convex function that is
-  continuous on a nonempty set `U` with compact closure and tends to infinity along `U` at every
-  point of `closure U \ U` has a unique minimizer on `U`.
-* `StrictConvexOn.existsUnique_isMinOn_linear_add`: in a finite-dimensional real normed space,
-  if `F` is strictly convex on a bounded nonempty set `U` and tends to infinity at the frontier
-  of `U`, then `x ↦ t * c x + F x` has a unique minimizer on `U`, for every continuous linear
-  functional `c` and every real `t`.
+* {forward}`StrictConvexOn.existsUnique_isMinOn_of_tendsto_atTop`: a strictly convex function that
+  is continuous on a nonempty set $`U` with compact closure and tends to infinity along $`U` at
+  every point of $`\operatorname{closure}(U) \setminus U` has a unique minimizer on $`U`.
+* {forward}`StrictConvexOn.existsUnique_isMinOn_linear_add`: in a finite-dimensional real normed
+  space, if $`F` is strictly convex on a bounded nonempty set $`U` and tends to infinity at the
+  frontier of $`U`, then $`x \mapsto t \cdot c(x) + F(x)` has a unique minimizer on $`U`, for every
+  continuous linear functional $`c` and every real $`t`.
 
 ## References
 
-* Yu. Nesterov, *Lectures on Convex Optimization*, 2nd ed., Springer Optimization and Its
+* Yu. Nesterov, _Lectures on Convex Optimization_, 2nd ed., Springer Optimization and Its
   Applications 137, Springer, 2018: (5.3.19)–(5.3.21), p. 379, for the central path, and
   Definition 5.3.3, p. 377, for the analytic center.
 -/
@@ -40,9 +44,9 @@ public section
 
 open Filter Set Topology
 
-/-- A strictly convex function `g` that is continuous on a nonempty set `U` with compact closure
-and tends to infinity along `U` at every point of `closure U \ U` has exactly one minimizer on
-`U`. -/
+/-- A strictly convex function {lean}`g` that is continuous on a nonempty set {lean}`U` with compact
+closure and tends to infinity along {lean}`U` at every point of {lean}`closure U \ U` has exactly
+one minimizer on {lean}`U`. -/
 theorem StrictConvexOn.existsUnique_isMinOn_of_tendsto_atTop {𝕜 E β : Type*} [Field 𝕜]
     [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] [AddCommMonoid E] [SMul 𝕜 E] [TopologicalSpace E]
     [AddCommMonoid β] [LinearOrder β] [IsOrderedAddMonoid β] [Module 𝕜 β] [PosSMulMono 𝕜 β]
@@ -55,12 +59,12 @@ theorem StrictConvexOn.existsUnique_isMinOn_of_tendsto_atTop {𝕜 E β : Type*}
 
 namespace StrictConvexOn
 
-/-- **Central points exist.** In a finite-dimensional real normed space, let `F` be strictly convex
-on a bounded nonempty set `U` and tend to infinity along `U` at every point of the frontier of
-`U`. Then for every continuous linear functional `c` and every real `t` the function
-`x ↦ t * c x + F x` has exactly one minimizer on `U`. For `t = 0` this is the analytic center of
-`U` with respect to `F`. The blow-up at the frontier makes `U` open, so that the convex function
-`F` is continuous on `U`. -/
+/-- *Central points exist.* In a finite-dimensional real normed space, let {lean}`F` be strictly
+convex on a bounded nonempty set {lean}`U` and tend to infinity along {lean}`U` at every point of
+the frontier of {lean}`U`. Then for every continuous linear functional {lean}`c` and every real
+{lean}`t` the function $`x \mapsto t \cdot c(x) + F(x)` has exactly one minimizer on {lean}`U`. For
+$`t = 0` this is the analytic center of {lean}`U` with respect to {lean}`F`. The blow-up at the
+frontier makes {lean}`U` open, so that the convex function {lean}`F` is continuous on {lean}`U`. -/
 theorem existsUnique_isMinOn_linear_add {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {F : E → ℝ} {U : Set E} (hF : StrictConvexOn ℝ U F)
     (hU : Bornology.IsBounded U) (hne : U.Nonempty)

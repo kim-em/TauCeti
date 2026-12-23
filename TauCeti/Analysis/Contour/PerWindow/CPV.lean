@@ -11,40 +11,51 @@ import TauCeti.Analysis.Contour.Chord.QuotientAsymptotics
 import TauCeti.Analysis.Contour.LogDerivFTC
 import TauCeti.Analysis.Contour.WindowSplitting
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The per-window principal value at a simple pole
 
-At a transverse crossing `γ t₀ = s` with unique crossing on a window `[l, u]`, the
-`ε`-truncated integral of the simple-pole integrand `(γ t - s)⁻¹ * deriv γ t` over the window
-converges as `ε → 0⁺` (`perWindow_truncated_integral_tendsto`). The window integral
-splits at the exit times (`exists_exit_times_truncated_integral_split`); each side integral is
-the logarithm of a chord quotient by the logarithmic fundamental theorem of calculus; the
-`log ε` real parts of the two sides cancel — both exit radii are exactly `ε` — and the argument
-parts converge by the annular argument limits, so the whole expression tends to
+At a transverse crossing $`\gamma t_0 = s` with unique crossing on a window $`[l, u]`, the
+$`\varepsilon`-truncated integral of the simple-pole integrand
+$`(\gamma(t) - s)^{-1} \cdot \operatorname{deriv}(\gamma)(t)` over the window converges as
+$`\varepsilon \to 0^+`
+({forward (full := TauCeti.Contour.perWindow_truncated_integral_tendsto)}`perWindow_truncated_integral_tendsto`).
+The window integral splits at the exit times
+({name (full := TauCeti.Contour.exists_exit_times_truncated_integral_split)}`exists_exit_times_truncated_integral_split`);
+each side integral is the logarithm of a chord quotient by the logarithmic fundamental theorem of
+calculus; the $`\log \varepsilon` real parts of the two sides cancel — both exit radii are exactly
+$`\varepsilon` — and the argument parts converge by the annular argument limits, so the whole
+expression tends to
 
-  `(log ‖γ u - s‖ - log ‖γ l - s‖) + (arg_R + arg_L) · I`.
+  $`(\log \|\gamma u - s\| - \log \|\gamma l - s\|) + (\arg_R + \arg_L) \cdot I`.
 
 The slit-plane hypotheses are taken as inputs rather than derived internally — the caller fixes
 the window radius once (for multi-crossing aggregation each crossing supplies a threshold
 radius and the minimum is used). The chord-quotient inputs are produced by
-`Contour.exists_chord_quotient_mem_slitPlane_right/left`; the tangent-side inputs are supplied
-externally by the window-boundary radii.
+{name (full := TauCeti.Contour.exists_chord_quotient_mem_slitPlane_right)}`Contour.exists_chord_quotient_mem_slitPlane_right`
+and
+{name (full := TauCeti.Contour.exists_chord_quotient_mem_slitPlane_left)}`Contour.exists_chord_quotient_mem_slitPlane_left`;
+the tangent-side inputs are supplied externally by the window-boundary radii.
 
 ## Main results
 
-* `Contour.perWindow_truncated_integral_tendsto` — the truncated window integral of the
-  simple-pole integrand converges as `ε → 0⁺`, to the log-norm difference of the window
-  boundary plus the boundary arguments.
+* {forward (full := TauCeti.Contour.perWindow_truncated_integral_tendsto)}`Contour.perWindow_truncated_integral_tendsto`
+  — the truncated window integral of the simple-pole integrand converges as $`\varepsilon \to 0^+`,
+  to the log-norm difference of the window boundary plus the boundary arguments.
 
 ## Provenance
 
-Migrated from `perCrossing_window_integral_tendsto_exact` and its supporting lemmas
-(`annular_log_diff_of_window`, `right/left_annular_log_diff_local`, `log_div_re_im_decomp`) of
-`LocalCutoffs.lean` in the AINTLIB `LeanModularForms` development, restated for a raw curve on
-its crossing window. The truncated-integrability lemma migrated alongside them,
-`cpvIntegrand_inv_intervalIntegrable`, lives with the rest of the truncation API in
-`Contour.Cauchy.PrincipalValue.Basic` as `intervalIntegrable_inv_sub_truncated`.
+Migrated from the source's exact per-crossing window-integral limit and its supporting lemmas (the
+source's annular log-difference lemma on a window, its right- and left-sided local annular
+log-difference lemmas, and its decomposition of the logarithm of a quotient into real and
+imaginary parts) of the LocalCutoffs.lean file in the AINTLIB LeanModularForms development,
+restated for a raw curve on its crossing window. The truncated-integrability lemma migrated
+alongside them, the source's interval-integrability lemma for the inverse CPV integrand, lives with
+the rest of the truncation API in {module}`TauCeti.Analysis.Contour.Cauchy.PrincipalValue.Basic` as
+{name (full := TauCeti.Contour.intervalIntegrable_inv_sub_truncated)}`intervalIntegrable_inv_sub_truncated`.
 See N. Hungerbühler, M. Wasem, *Non-integer valued winding numbers and a generalized Residue
 Theorem*, arXiv:1808.00997, §3.
 -/
@@ -57,8 +68,8 @@ namespace TauCeti.Contour
 
 open Filter MeasureTheory Set Topology
 
-/-- **Real/imaginary decomposition of a sum of two chord logarithms with matching inner
-radii**: for nonzero chords with `‖B‖ = ‖C‖`, the inner `log`-radius terms cancel, leaving the
+/-- *Real/imaginary decomposition of a sum of two chord logarithms with matching inner
+radii*: for nonzero chords with $`\|B\| = \|C\|`, the inner $`\log`-radius terms cancel, leaving the
 outer log-norm difference plus the argument parts. -/
 private theorem log_sum_decomp {A B C D : ℂ} (hA : A ≠ 0) (hB : B ≠ 0) (hC : C ≠ 0)
     (hD : D ≠ 0) (hnorm : ‖B‖ = ‖C‖) :
@@ -81,11 +92,12 @@ private theorem log_sum_decomp {A B C D : ℂ} (hA : A ≠ 0) (hB : B ≠ 0) (hC
   push_cast
   ring
 
-/-- **Closed form of the truncated window integral at a fixed truncation level.** For points
-`τl ∈ Ioo l t₀` and `τr ∈ Ioo t₀ u` at the same distance from `s`, a curve absolutely continuous on
-the window `[l, u]`, the anchored slit-plane chord quotients on each side, and the window-split
-identity for the `ε`-truncated simple-pole integrand, the truncated window integral equals the
-log-norm difference of the window endpoints plus the two boundary chord arguments times `I`. -/
+/-- *Closed form of the truncated window integral at a fixed truncation level.* For points
+{lean}`τl ∈ Ioo l t₀` and {lean}`τr ∈ Ioo t₀ u` at the same distance from {lean}`s`, a curve
+absolutely continuous on the window $`[l, u]`, the anchored slit-plane chord quotients on each side,
+and the window-split identity for the {lean}`ε`-truncated simple-pole integrand, the truncated
+window integral equals the log-norm difference of the window endpoints plus the two boundary chord
+arguments times $`I`. -/
 private theorem perWindow_truncated_integral_eq_log_form {γ : ℝ → ℂ} {s : ℂ} {l t₀ u ε : ℝ}
     {τl τr : ℝ} (hγ : AbsolutelyContinuousOnInterval γ l u)
     (h_slit_R : ∀ a b, t₀ < a → a ≤ b → b ≤ u → (γ b - s) / (γ a - s) ∈ Complex.slitPlane)
@@ -131,11 +143,11 @@ private theorem arg_sum_exitTimes_tendsto {γ : ℝ → ℂ} {s : ℂ} {l t₀ u
   (tendsto_arg_chord_div_left h_deriv_L h_at h_slit_minus h_toL).add
     (tendsto_arg_div_chord_right h_deriv_R h_at h_slit_plus h_toR)
 
-/-- **The per-window principal value at a simple pole**: at a transverse crossing `γ t₀ = s`
+/-- *The per-window principal value at a simple pole*: at a transverse crossing {lean}`γ t₀ = s`
 with non-zero one-sided derivative limits, and the slit-plane inputs at the window radius (which
-force the crossing to be unique on the window), the `ε`-truncated window integral of
-`(γ t - s)⁻¹ * deriv γ t` converges as `ε → 0⁺` to the log-norm difference of the window boundary
-plus the two boundary arguments. -/
+force the crossing to be unique on the window), the $`\varepsilon`-truncated window integral of
+$`(\gamma(t) - s)^{-1} \cdot \operatorname{deriv}(\gamma)(t)` converges as $`\varepsilon \to 0^+` to
+the log-norm difference of the window boundary plus the two boundary arguments. -/
 theorem perWindow_truncated_integral_tendsto {γ : ℝ → ℂ} {s : ℂ} {l t₀ u : ℝ}
     {L_R L_L : ℂ} (hlt : l < t₀) (htu : t₀ < u) (h_at : γ t₀ = s)
     (hγ : AbsolutelyContinuousOnInterval γ l u)

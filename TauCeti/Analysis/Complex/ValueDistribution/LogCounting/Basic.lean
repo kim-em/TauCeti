@@ -6,34 +6,40 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.Complex.ValueDistribution.LogCounting.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounds for logarithmic counting weights and increments
 
-Nevanlinna's logarithmic counting function weights a divisor `D` on a closed ball `closedBall 0 r`
-by the radial logarithmic factors `(D z : ℝ) * Real.log (r * ‖z‖⁻¹)`. In
-`Mathlib.Analysis.Complex.ValueDistribution.LogCounting.Basic` (by Stefan Kebekus), nonnegativity of
-these summands is proved inline for restrictions `toClosedBall r D` of whole-space divisors under
-`1 ≤ r`.
+Nevanlinna's logarithmic counting function weights a divisor $`D` on a closed ball
+$`\operatorname{closedBall}(0, r)` by the radial logarithmic factors
+$`D(z) \cdot \log(r \cdot \|z\|^{-1})`. In
+{module}`Mathlib.Analysis.Complex.ValueDistribution.LogCounting.Basic` (by Stefan Kebekus),
+nonnegativity of these summands is proved inline for restrictions
+$`\operatorname{toClosedBall}(r, D)` of whole-space divisors under $`1 \le r`.
 
 This file provides the standalone pointwise nonnegativity lemma
-`Function.locallyFinsuppWithin.mul_log_nonneg_of_subset_closedBall` for any nonnegative
-`D : Function.locallyFinsuppWithin U ℤ` supported in `U ⊆ Metric.closedBall 0 r` over a seminormed
-additive commutative group, with no `1 ≤ r`, `ProperSpace`, or global-support assumption.
+{forward}`Function.locallyFinsuppWithin.mul_log_nonneg_of_subset_closedBall` for any nonnegative
+$`D`, an element of {name}`Function.locallyFinsuppWithin` on $`U` with values in $`\mathbb{Z}`,
+supported in {forward_lean}`U ⊆ Metric.closedBall 0 r` over a seminormed additive commutative group,
+with no $`1 \le r`, {name}`ProperSpace`, or global-support assumption.
 
-The finite-subset estimate `sum_mul_log_le_logCounting_sub` bounds multiplicity-weighted mass
-in a ball by the increment of the logarithmic counting function between two positive radii.
-It applies on any proper normed additive commutative group, allows points at the origin and
-radii below one, and includes equal radii. Keeping the increment accounts for the origin's
-logarithmic contribution even when the individual counting values are negative.
+The finite-subset estimate
+{forward (full := Function.locallyFinsuppWithin.sum_mul_log_le_logCounting_sub)}`sum_mul_log_le_logCounting_sub`
+bounds multiplicity-weighted mass in a ball by the increment of the logarithmic counting function
+between two positive radii. It applies on any proper normed additive commutative group, allows
+points at the origin and radii below one, and includes equal radii. Keeping the increment accounts
+for the origin's logarithmic contribution even when the individual counting values are negative.
 
 ## References
 
-* F. Calegari, V. Dimitrov, Y. Tang, *The unbounded denominators conjecture*, J. Amer. Math. Soc.
-  **38** (2025), 627–702, §6.1.1.
-* S. Lang, *Introduction to Complex Hyperbolic Spaces*, Springer, 1987, §VI.1.
+* F. Calegari, V. Dimitrov, Y. Tang, _The unbounded denominators conjecture_, J. Amer. Math. Soc.
+  *38* (2025), 627–702, §6.1.1.
+* S. Lang, _Introduction to Complex Hyperbolic Spaces_, Springer, 1987, §VI.1.
 * Matteo Cipollina, PNT+,
-  `PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/ValueDistribution/LogCounting/Growth.lean`,
+  [PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/ValueDistribution/LogCounting/Growth.lean](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/main/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/ValueDistribution/LogCounting/Growth.lean),
   for the punctured-ball comparison at twice the radius.
 -/
 
@@ -41,9 +47,9 @@ public section
 
 namespace Function.locallyFinsuppWithin
 
-/-- Each radial logarithmic weight `(D z : ℝ) * Real.log (r * ‖z‖⁻¹)` is nonnegative for a
-nonnegative `locallyFinsuppWithin` supported inside `Metric.closedBall 0 r` (when `‖z‖ = 0`,
-`Real.log 0 = 0`, and outside `U`, `D z = 0`). -/
+/-- Each radial logarithmic weight {lean}`(D z : ℝ) * Real.log (r * ‖z‖⁻¹)` is nonnegative for a
+nonnegative {name}`locallyFinsuppWithin` supported inside {lean}`Metric.closedBall 0 r` (when
+$`\|z\| = 0`, {lean}`Real.log 0 = 0`, and outside {lean}`U`, {lean}`D z = 0`). -/
 theorem mul_log_nonneg_of_subset_closedBall {E : Type*} [SeminormedAddCommGroup E]
     {U : Set E} {r : ℝ} {D : locallyFinsuppWithin U ℤ}
     (hU : U ⊆ Metric.closedBall 0 r) (hD : 0 ≤ D) (z : E) :
@@ -56,10 +62,10 @@ theorem mul_log_nonneg_of_subset_closedBall {E : Type*} [SeminormedAddCommGroup 
     exact mem_closedBall_zero_iff.1 (hU hzu)
   · simp [apply_eq_zero_of_notMem _ hzu]
 
-/-- The multiplicity-weighted mass of a finite subset of the closed ball of positive radius `r`,
-weighted by `log (R / r)`, is bounded by the increment of `logCounting` from `r` to `R`.
-The subset may contain the origin, and the radii may lie below one or coincide. Only divisor
-values in the outer closed ball are assumed nonnegative. -/
+/-- The multiplicity-weighted mass of a finite subset of the closed ball of positive radius
+{lean}`r`, weighted by $`\log (R / r)`, is bounded by the increment of {name}`logCounting` from
+{lean}`r` to {lean}`R`. The subset may contain the origin, and the radii may lie below one or
+coincide. Only divisor values in the outer closed ball are assumed nonnegative. -/
 theorem sum_mul_log_le_logCounting_sub {E : Type*} [NormedAddCommGroup E] [ProperSpace E]
     {D : locallyFinsupp E ℤ} {r R : ℝ} (hD : ∀ z, ‖z‖ ≤ R → 0 ≤ D z)
     (hr : 0 < r) (hrR : r ≤ R)

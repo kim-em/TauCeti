@@ -11,53 +11,64 @@ public import Mathlib.Topology.Algebra.Module.Basic
 import Mathlib.Tactic.Field
 import Mathlib.Tactic.Module
 import TauCeti.Algebra.BigOperators.Finset.SquaredDeviation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The mean of a finite family of vectors
 
-The mean `m = (card ι)⁻¹ • ∑ i, z i` of a finite family `z : ι → E` in a vector space over a field
-`R` is its center of mass with equal weights, `Finset.univ.centerMass (fun _ ↦ 1) z`. Through total
-inversion, the mean of the empty family is `0`. For a nonempty family this is the affine
-`Finset.centroid`, which has no canonical value on the empty family. Mathlib's average
-`Finset.expect` needs a `ℚ≥0`-module structure, which a vector space over a general field, such
-as an inner product space over `ℝ` or `ℂ`, does not carry as an instance.
+The mean $`m = (\operatorname{card} \iota)^{-1} \cdot \sum_i z_i` of a finite family
+$`z : \iota \to E` in a vector space over a field $`R` is its center of mass with equal weights,
+{name}`Finset.centerMass` over {name}`Finset.univ` with every weight $`1`. Through total
+inversion, the mean of the empty family is $`0`. For a nonempty family this is the affine
+{name}`Finset.centroid`, which has no canonical value on the empty family. Mathlib's average
+{name (scope := "Mathlib.Algebra.BigOperators.Expect")}`Finset.expect` needs a
+$`\mathbb{Q}\ge0`-module structure, which a vector space over a general field, such as an inner
+product space over $`\mathbb{R}` or $`\mathbb{C}`, does not carry as an instance.
 
-Over a field of characteristic zero, this file records the identities of descriptive statistics
-used for sample means and scatter operators: the sum of a family is its size times its mean, the
-deviations `zᵢ - m` sum to zero, for a scalar family the squared deviations from `m` sum to the
-squared deviations from any point `c` less `card ι (m - c)²`, subtracting a constant `c` from a
-nonempty family subtracts it from the mean, and appending a point `y` to a family of `n` points
-moves the mean by `(n + 1)⁻¹ (y - m)`, including for `n = 0`.
+Over a field of characteristic zero, this file records the identities of descriptive statistics used
+for sample means and scatter operators: the sum of a family is its size times its mean, the
+deviations $`z_i - m` sum to zero, for a scalar family the squared deviations from $`m` sum to the
+squared deviations from any point $`c` less $`\operatorname{card} \iota (m - c)^2`, subtracting a
+constant $`c` from a nonempty family subtracts it from the mean, and appending a point $`y` to a
+family of $`n` points moves the mean by $`(n + 1)^{-1} (y - m)`, including for $`n = 0`.
 
-The sample variance of a scalar family `x : ι → R` is `s² = (r - 1)⁻¹ ∑ᵢ (x i - m)²`, where `r`
-is the number of samples and `m` the mean. Through total inversion it is `0` for `r ≤ 1`. Over a
-field of characteristic zero it equals `r / (r - 1)` times the mean of the squares less the square
-of the mean. Its unbiasedness and strong consistency are proved in
-`TauCeti.Probability.Moments.Sample.Variance`.
+The sample variance of a scalar family $`x : \iota \to R` is
+$`s^2 = (r - 1)^{-1} \sum_i (x_i - m)^2`, where $`r` is the number of samples and $`m` the mean.
+Through total inversion it is $`0` for $`r \le 1`. Over a field of characteristic zero it equals
+$`r / (r - 1)` times the mean of the squares less the square of the mean. Its unbiasedness and
+strong consistency are proved in {module -checked}`TauCeti.Probability.Moments.Sample.Variance`.
 
 ## Main declarations
 
-* `TauCeti.finiteMean`: the mean of a finite family.
-* `TauCeti.finiteMean_of_isEmpty`: the mean of the empty family is `0`.
-* `TauCeti.sum_eq_card_smul_finiteMean`: `∑ i, z i = card ι • m`.
-* `TauCeti.sum_sub_finiteMean`: `∑ i, (z i - m) = 0`.
-* `TauCeti.sum_sub_finiteMean_sq`: `∑ i, (z i - m) ^ 2 = ∑ i, (z i - c) ^ 2 - card ι * (m - c) ^ 2`
-  for a scalar family.
-* `TauCeti.finiteMean_sub_const`: the mean of the deviations `zᵢ - c` is `m - c`.
-* `TauCeti.finiteMean_snoc`: the mean after appending a point.
-* `TauCeti.sampleVariance`: the sample variance with divisor `r - 1`.
-* `TauCeti.continuous_sampleVariance`: continuity over a topological field.
-* `TauCeti.sampleVariance_nonneg`: nonnegativity over an ordered field.
-* `TauCeti.card_sub_one_mul_sampleVariance`: the sum of the squared deviations from the mean.
-* `TauCeti.sampleVariance_eq_mul_finiteMean_sub`: `s² = r / (r - 1) (mean of x² - m²)`.
+* {forward}`TauCeti.finiteMean`: the mean of a finite family.
+* {forward}`TauCeti.finiteMean_of_isEmpty`: the mean of the empty family is $`0`.
+* {forward}`TauCeti.sum_eq_card_smul_finiteMean`:
+  $`\sum_i z_i = \operatorname{card}(\iota) \cdot m`.
+* {forward}`TauCeti.sum_sub_finiteMean`: $`\sum_i (z_i - m) = 0`.
+* {forward}`TauCeti.sum_sub_finiteMean_sq`:
+  $`\sum_i (z_i - m)^2 = \sum_i (z_i - c)^2 - \operatorname{card}(\iota) (m - c)^2` for a scalar
+  family.
+* {forward}`TauCeti.finiteMean_sub_const`: the mean of the deviations $`z_i - c` is $`m - c`.
+* {forward}`TauCeti.finiteMean_snoc`: the mean after appending a point.
+* {forward}`TauCeti.sampleVariance`: the sample variance with divisor $`r - 1`.
+* {forward}`TauCeti.continuous_sampleVariance`: continuity over a topological field.
+* {forward}`TauCeti.sampleVariance_nonneg`: nonnegativity over an ordered field.
+* {forward}`TauCeti.card_sub_one_mul_sampleVariance`: the sum of the squared deviations from the
+  mean.
+* {forward}`TauCeti.sampleVariance_eq_mul_finiteMean_sub`:
+  $`s^2 = r / (r - 1)(\operatorname{mean}(of, x^2) - m^2)`.
 
 ## References
 
-* S. Asmussen and P. W. Glynn, *Stochastic Simulation: Algorithms and Analysis*, Springer, 2007,
+* S. Asmussen and P. W. Glynn, _Stochastic Simulation: Algorithms and Analysis_, Springer, 2007,
   §III.1, (1.3), p. 69, and Exercise 1.1, p. 71 (the sample variance).
 
-The definition of the sample variance follows `NASC/MonteCarlo/Sampling.lean`
-(`sampleVariance`) of the project https://github.com/bjbraams/lean-NASC.
+The definition of the sample variance follows
+[NASC/MonteCarlo/Sampling.lean](https://github.com/bjbraams/lean-NASC/blob/main/NASC/MonteCarlo/Sampling.lean)
+({forward (full := TauCeti.sampleVariance)}`sampleVariance`) of the project
+https://github.com/bjbraams/lean-NASC.
 -/
 
 public section
@@ -69,8 +80,8 @@ namespace TauCeti
 variable {R E ι : Type*} [Field R] [AddCommGroup E] [Module R E] [Fintype ι]
 
 variable (R) in
-/-- The mean `(card ι)⁻¹ • ∑ i, z i` of a finite family `z` of vectors: its center of mass with
-equal weights. The mean of the empty family is `0`. -/
+/-- The mean {lean}`((Fintype.card ι : R)⁻¹ • ∑ i, z i : E)` of a finite family {lean}`z` of
+vectors: its center of mass with equal weights. The mean of the empty family is $`0`. -/
 noncomputable def finiteMean (z : ι → E) : E :=
   univ.centerMass (fun _ ↦ (1 : R)) z
 
@@ -114,7 +125,7 @@ theorem continuous_finiteMean [TopologicalSpace E] [ContinuousAdd E] [Continuous
   have h : Continuous (fun z : ι → E ↦ (Fintype.card ι : R)⁻¹ • ∑ i, z i) := by fun_prop
   simpa only [← finiteMean_eq_inv_smul_sum] using h
 
-/-- The mean of the empty family is `0`. -/
+/-- The mean of the empty family is $`0`. -/
 @[simp]
 theorem finiteMean_of_isEmpty [IsEmpty ι] (z : ι → E) : finiteMean R z = 0 := by
   simp [finiteMean_eq_inv_smul_sum]
@@ -132,12 +143,13 @@ theorem finiteMean_sub_mul_sub (f g : ι → R) :
   field_simp
   ring
 
-/-- The sample variance `(r - 1)⁻¹ ∑ᵢ (x i - m)²` of a finite family `x`, with `r` the number of
-samples and `m = TauCeti.finiteMean R x` the sample mean. It is `0` for `r ≤ 1`. -/
+/-- The sample variance $`(r - 1)^{-1} \sum_i (x_i - m)^2` of a finite family {lean}`x`, with $`r`
+the number of samples and $`m` = {lean}`TauCeti.finiteMean R x` the sample mean. It is $`0` for
+$`r \le 1`. -/
 noncomputable def sampleVariance (x : ι → R) : R :=
   ((Fintype.card ι : R) - 1)⁻¹ * ∑ i, (x i - finiteMean R x) ^ 2
 
-/-- The defining formula of `TauCeti.sampleVariance`. -/
+/-- The defining formula of {name}`TauCeti.sampleVariance`. -/
 theorem sampleVariance_def (x : ι → R) :
     sampleVariance x = ((Fintype.card ι : R) - 1)⁻¹ * ∑ i, (x i - finiteMean R x) ^ 2 :=
   (rfl)
@@ -150,7 +162,7 @@ theorem continuous_sampleVariance [TopologicalSpace R] [IsTopologicalRing R] :
       ((Fintype.card ι : R) - 1)⁻¹ * ∑ i, (x i - finiteMean R x) ^ 2 := by fun_prop
   simpa only [← sampleVariance_def] using h
 
-/-- The sample variance of at most one sample is `0`. -/
+/-- The sample variance of at most one sample is $`0`. -/
 @[simp]
 theorem sampleVariance_of_subsingleton [Subsingleton ι] (x : ι → R) : sampleVariance x = 0 := by
   rcases Nat.le_one_iff_eq_zero_or_eq_one.1 (Fintype.card_le_one_iff_subsingleton.2 ‹_›) with h | h
@@ -158,7 +170,7 @@ theorem sampleVariance_of_subsingleton [Subsingleton ι] (x : ι → R) : sample
     simp [sampleVariance_def]
   · simp [sampleVariance_def, h]
 
-/-- A constant family has sample variance `0`. -/
+/-- A constant family has sample variance $`0`. -/
 @[simp]
 theorem sampleVariance_const (c : R) : sampleVariance (fun _ : ι ↦ c) = 0 := by
   by_cases h : (Fintype.card ι : R) = 0
@@ -184,10 +196,10 @@ theorem sum_eq_card_smul_finiteMean (z : ι → E) :
 theorem sum_sub_finiteMean (z : ι → E) : ∑ i, (z i - finiteMean R z) = 0 := by
   simp [← Nat.cast_smul_eq_nsmul R, ← sum_eq_card_smul_finiteMean]
 
-/-- **König–Huygens for a scalar family.** The sum of the squared deviations of a finite family
-from its mean is the sum of its squared deviations from any point `c`, less the size of the family
-times the squared deviation of the mean from `c`. This is `Finset.sum_sq_sub_mean` for the mean
-`TauCeti.finiteMean`. -/
+/-- *König–Huygens for a scalar family.* The sum of the squared deviations of a finite family from
+its mean is the sum of its squared deviations from any point {lean}`c`, less the size of the family
+times the squared deviation of the mean from {lean}`c`. This is {name}`Finset.sum_sq_sub_mean` for
+the mean {name}`TauCeti.finiteMean`. -/
 theorem sum_sub_finiteMean_sq (z : ι → R) (c : R) :
     ∑ i, (z i - finiteMean R z) ^ 2 =
       ∑ i, (z i - c) ^ 2 - Fintype.card ι * (finiteMean R z - c) ^ 2 := by
@@ -201,9 +213,9 @@ theorem finiteMean_sub_const [Nonempty ι] (z : ι → E) (c : E) :
   simp [finiteMean_eq_inv_smul_sum, sum_sub_distrib, smul_sub, ← Nat.cast_smul_eq_nsmul R,
     smul_smul]
 
-/-- **Appending a point.** Appending `y` to a family `z` of `n` points with mean `m` moves the
-mean by `(n + 1)⁻¹ • (y - m)`. For `n = 0` this says that the mean of the single point `y` is
-`y`. -/
+/-- *Appending a point.* Appending {lean}`y` to a family {lean}`z` of {lean}`n` points with mean
+$`m` moves the mean by $`(n + 1)^{-1} \cdot (y - m)`. For $`n = 0` this says that the mean of the
+single point {lean}`y` is {lean}`y`. -/
 theorem finiteMean_snoc {n : ℕ} (z : Fin n → E) (y : E) :
     finiteMean R (Fin.snoc z y : Fin (n + 1) → E) =
       finiteMean R z + ((n : R) + 1)⁻¹ • (y - finiteMean R z) := by
@@ -212,8 +224,8 @@ theorem finiteMean_snoc {n : ℕ} (z : Fin n → E) (y : E) :
   rw [sum_eq_card_smul_finiteMean (R := R), Fintype.card_fin]
   match_scalars <;> field
 
-/-- `r - 1` times the sample variance of `r` samples is the sum of the squared deviations from the
-sample mean; for `r = 1` both sides are `0`. -/
+/-- $`r - 1` times the sample variance of $`r` samples is the sum of the squared deviations from the
+sample mean; for $`r = 1` both sides are $`0`. -/
 theorem card_sub_one_mul_sampleVariance (x : ι → R) :
     ((Fintype.card ι : R) - 1) * sampleVariance x = ∑ i, (x i - finiteMean R x) ^ 2 := by
   by_cases h : Fintype.card ι = 1
@@ -223,7 +235,7 @@ theorem card_sub_one_mul_sampleVariance (x : ι → R) :
   have h' : (Fintype.card ι : R) - 1 ≠ 0 := sub_ne_zero.2 (by exact_mod_cast h)
   rw [sampleVariance_def, ← mul_assoc, mul_inv_cancel₀ h', one_mul]
 
-/-- The sample variance of `r` samples is `r / (r - 1)` times the mean of the squares less the
+/-- The sample variance of $`r` samples is $`r / (r - 1)` times the mean of the squares less the
 square of the sample mean. -/
 theorem sampleVariance_eq_mul_finiteMean_sub (x : ι → R) :
     sampleVariance x = (Fintype.card ι : R) / ((Fintype.card ι : R) - 1) *

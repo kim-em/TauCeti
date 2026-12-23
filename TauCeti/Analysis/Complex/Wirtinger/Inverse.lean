@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Complex.Wirtinger.Basic
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 
+set_option doc.verso true
+
 /-!
 # Conjugate Wirtinger derivative of an algebra inverse
 

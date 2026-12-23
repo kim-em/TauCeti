@@ -9,36 +9,42 @@ public import Mathlib.MeasureTheory.Integral.CircleAverage
 public import TauCeti.Analysis.Complex.VerticalStrip.Disk
 import TauCeti.Analysis.Complex.Poisson.Integral
 import TauCeti.Analysis.Complex.VerticalStrip.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Holomorphic multipliers on the strip with prescribed boundary modulus
 
-Let `0 < θ < 1` and let `φ` be continuous on the unit circle. Transport `φ` to the two boundary
-lines of the strip `0 ≤ re z ≤ 1` by the map
-`TauCeti.Complex.HadamardThreeLines.stripToDisk θ`, which sends `θ` to the centre of the disc.
-For every `η > 0` this file constructs a bounded function `m`, holomorphic on the open strip and
-continuous on its closure, with
+Let $`0 < \theta < 1` and let $`\varphi` be continuous on the unit circle. Transport $`\varphi` to
+the two boundary lines of the strip $`0 \le re z \le 1` by the map
+{forward_lean}`TauCeti.Complex.HadamardThreeLines.stripToDisk θ`, which sends $`\theta` to the
+centre of the disc. For every $`\eta > 0` this file constructs a bounded function $`m`, holomorphic
+on the open strip and continuous on its closure, with
 
-`‖m z‖ ≤ exp (η - φ (stripToDisk θ z))` on both boundary lines and `‖m θ‖ = exp (-⨍ φ)`,
+$`\|m(z)\| \le \exp(\eta - \varphi(\operatorname{stripToDisk}(\theta, z)))` on both boundary lines
+and $`\|m(\theta)\| = \exp(-⨍ \varphi)`,
 
-where `⨍ φ` is the average of `φ` over the unit circle. Multiplying a holomorphic function on the
-strip by `m` turns pointwise bounds `exp ∘ φ ∘ stripToDisk θ` on its boundary values into the
-uniform bound `exp η`, at the price of the factor `exp (⨍ φ)` at `θ`.
+where $`⨍ \varphi` is the average of $`\varphi` over the unit circle. Multiplying a holomorphic
+function on the strip by $`m` turns pointwise bounds
+$`\exp \circ \varphi \circ \operatorname{stripToDisk}(\theta)` on its boundary values into the
+uniform bound $`\exp \eta`, at the price of the factor $`\exp(⨍ \varphi)` at $`\theta`.
 
-The multiplier is `exp (-H (r • stripToDisk θ z))`, where `H` is the Herglotz–Riesz integral of
-`φ` over the unit circle, holomorphic off the circle (Mathlib's
-`differentiableOn_circleAverage_herglotzRieszKernel_smul`), whose real part is the Poisson
-integral of `φ` (`TauCeti.planarPoissonIntegral_eq_re_circleAverage_herglotzRieszKernel_smul`).
-The dilation `r < 1` keeps `H` away from the circle, where the harmonic conjugate of continuous
-data need not extend continuously; uniform radial boundary recovery of the Poisson integral
-(`TauCeti.exists_dist_planarPoissonIntegral_add_smul_sub_lt`) chooses `r` so that the dilation
-costs at most `η` on the boundary.
+The multiplier is $`\exp(-H(r \cdot \operatorname{stripToDisk}(\theta, z)))`, where $`H` is the
+Herglotz–Riesz integral of $`\varphi` over the unit circle, holomorphic off the circle (Mathlib's
+{name}`differentiableOn_circleAverage_herglotzRieszKernel_smul`), whose real part is the Poisson
+integral of $`\varphi`
+({name}`TauCeti.planarPoissonIntegral_eq_re_circleAverage_herglotzRieszKernel_smul`). The dilation
+$`r < 1` keeps $`H` away from the circle, where the harmonic conjugate of continuous data need not
+extend continuously; uniform radial boundary recovery of the Poisson integral
+({name}`TauCeti.exists_dist_planarPoissonIntegral_add_smul_sub_lt`) chooses $`r` so that the
+dilation costs at most $`\eta` on the boundary.
 
 ## References
 
-* J. Bergh and J. Löfström, *Interpolation Spaces. An Introduction*, Grundlehren 223,
+* J. Bergh and J. Löfström, _Interpolation Spaces. An Introduction_, Grundlehren 223,
   Springer, 1976, Lemma 4.3.2.
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*, Springer,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_, Springer,
   2016, Lemma C.2.10.
 -/
 
@@ -51,10 +57,12 @@ namespace TauCeti.Complex.HadamardThreeLines
 
 variable {θ : ℝ}
 
-/-- **Multipliers with prescribed boundary modulus.** Let `0 < θ < 1`, let `φ` be continuous on the
-unit circle and `η > 0`. There is a function `m`, holomorphic on the open strip `0 < re z < 1`,
-continuous and bounded on its closure, with `‖m z‖ ≤ exp (η - φ (stripToDisk θ z))` on the two
-boundary lines and `‖m θ‖ = exp (-⨍ φ)`, where `⨍ φ` is the average of `φ` over the unit circle. -/
+/-- *Multipliers with prescribed boundary modulus.* Let $`0 < \theta < 1`, let {lean}`φ` be
+continuous on the unit circle and $`\eta > 0`. There is a function $`m`, holomorphic on the open
+strip $`0 < \operatorname{re}(z) < 1`, continuous and bounded on its closure, with
+$`\|m(z)\| \le \exp(\eta - \varphi(\operatorname{stripToDisk}(\theta, z)))` on the two boundary
+lines and $`\|m(\theta)\| = \exp(-⨍ \varphi)`, where $`⨍ \varphi` is the average of {lean}`φ` over
+the unit circle. -/
 theorem exists_diffContOnCl_norm_le_exp_sub_stripToDisk (hθ : θ ∈ Ioo 0 1) {φ : ℂ → ℝ}
     (hφ : ContinuousOn φ (sphere 0 1)) {η : ℝ} (hη : 0 < η) :
     ∃ m : ℂ → ℂ, DiffContOnCl ℂ m (verticalStrip 0 1) ∧

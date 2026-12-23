@@ -14,24 +14,26 @@ import TauCeti.Analysis.Convex.ContinuousFDeriv
 import TauCeti.Analysis.Convex.FenchelMoreau
 import TauCeti.Analysis.Convex.Legendre.Basic
 
+set_option doc.verso true
+
 /-!
 # Smoothness of the real Legendre transform
 
-Write `L = legendreTransformToReal H` for the real Legendre transform of a superlinear
-Hamiltonian on a finite-dimensional real inner product space. Differentiability of `H`
-forces strict convexity of `L`. For convex `H` the converse holds as well.
+Write $`L = \operatorname{legendreTransformToReal}(H)` for the real Legendre transform of a
+superlinear Hamiltonian on a finite-dimensional real inner product space. Differentiability of $`H`
+forces strict convexity of $`L`. For convex $`H` the converse holds as well.
 
-For differentiable, strictly convex `H`, the inverse gradient identities of
-`TauCeti.Analysis.Convex.Superlinear` give a homeomorphism with forward map `∇ H` and
-inverse `∇ L`. At a dual pair `p = ∇ L q` where `H` is `C^n` for `n ≥ 2`, the transform
-`L` is `C^n` at `q` exactly when the Hessian of `H` at `p` is invertible. The Hessians are
-then inverse operators. In particular a positive strong convexity modulus suffices everywhere,
-as needed for the inverse flux derivative in the Lax–Oleinik formula.
+For differentiable, strictly convex $`H`, the inverse gradient identities of
+{module}`TauCeti.Analysis.Convex.Superlinear` give a homeomorphism with forward map $`\nabla H` and
+inverse $`\nabla L`. At a dual pair $`p = \nabla L q` where $`H` is $`C^n` for $`n \ge 2`, the
+transform $`L` is $`C^n` at $`q` exactly when the Hessian of $`H` at $`p` is invertible. The
+Hessians are then inverse operators. In particular a positive strong convexity modulus suffices
+everywhere, as needed for the inverse flux derivative in the Lax–Oleinik formula.
 
 ## References
 
-* R. T. Rockafellar, *Convex Analysis*, §26 (duality of gradient mappings).
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §§3.3.2 and 3.4.2.
+* R. T. Rockafellar, _Convex Analysis_, §26 (duality of gradient mappings).
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §§3.3.2 and 3.4.2.
 -/
 
 public section
@@ -144,8 +146,8 @@ theorem hasFDerivAt_gradient_legendreTransformToReal_of_superlinear {q : E}
 
 include hd
 
-/-- For a differentiable strictly convex superlinear Hamiltonian which is `C^n` at the primal
-point with `n ≥ 2`, its transform is `C^n` at the dual point exactly when the primal Hessian
+/-- For a differentiable strictly convex superlinear Hamiltonian which is $`C^n` at the primal
+point with $`n \ge 2`, its transform is $`C^n` at the dual point exactly when the primal Hessian
 is invertible. -/
 theorem contDiffAt_legendreTransformToReal_iff_of_superlinear {q : E} {n : WithTop ℕ∞}
     (hn : 2 ≤ n) (hH : ContDiffAt ℝ n H (∇ (legendreTransformToReal H) q)) :
@@ -196,8 +198,8 @@ namespace StrongConvexOn
 variable {θ : ℝ} (hc : StrongConvexOn univ θ H) (hθ : 0 < θ)
 include hc hθ
 
-/-- The real Legendre transform of a `C^n` strongly convex Hamiltonian with positive modulus
-is `C^n` for every `n ≥ 2`. -/
+/-- The real Legendre transform of a $`C^n` strongly convex Hamiltonian with positive modulus
+is $`C^n` for every $`n \ge 2`. -/
 theorem contDiff_legendreTransformToReal {n : WithTop ℕ∞} (hn : 2 ≤ n) (hH : ContDiff ℝ n H) :
     ContDiff ℝ n (legendreTransformToReal H) := by
   have hd := hH.differentiable (zero_lt_two.trans_le hn).ne'

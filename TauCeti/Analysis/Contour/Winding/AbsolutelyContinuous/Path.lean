@@ -10,6 +10,8 @@ public import Mathlib.MeasureTheory.Integral.CurveIntegral.Basic
 import TauCeti.MeasureTheory.Function.AbsolutelyContinuous.Path
 import TauCeti.MeasureTheory.Integral.CurveIntegral.Basic
 
+set_option doc.verso true
+
 /-!
 # The winding number as an ordinary path integral
 

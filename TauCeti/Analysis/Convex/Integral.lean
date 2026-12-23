@@ -16,84 +16,92 @@ import Mathlib.MeasureTheory.Measure.Haar.Unique
 import TauCeti.Algebra.Order.Interval.Set.Group
 import TauCeti.Analysis.Convex.Function.Basic
 import TauCeti.Analysis.Convex.Subdifferential.Nonempty
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Variants of Jensen's inequality, and integrability of convex functions
 
-Mathlib proves Jensen's inequality `g (⨍ x, f x ∂μ) ≤ ⨍ x, g (f x) ∂μ` for a Bochner integrable
-`f : α → E` with values almost everywhere in a closed convex set `s`, and a convex function `g`
-that is *continuous* on `s` (`ConvexOn.map_average_le`). This file weakens continuity to lower
-semicontinuity on `s`. A convex function that is lower semicontinuous on a closed convex set need
-not be continuous at its boundary, and in infinite dimensions closed convex sets often have empty
-interior. For instance, on `s = {(x, y) ∈ ℝ² | y ^ 2 ≤ x ≤ 1}` the function with
-`g (x, y) = y ^ 2 / x` for `x > 0` and `g (0, 0) = 0` is convex (a perspective of `y ^ 2`) and
-lower semicontinuous on `s` (as `g ≥ 0 = g (0, 0)`), but not continuous at the origin, since
-`g = 1` along the curve `x = y ^ 2`. Only the values of `g` on `s` matter, so a convex function
-defined on `s` alone may be extended to `E` arbitrarily.
+Mathlib proves Jensen's inequality $`g\left(⨍ f \, d\mu\right) \le ⨍ g(f(x)) \, d\mu` for a Bochner
+integrable $`f : \alpha \to E` with values almost everywhere in a closed convex set $`s`, and a
+convex function $`g` that is _continuous_ on $`s` ({name}`ConvexOn.map_average_le`). This file
+weakens continuity to lower semicontinuity on $`s`. A convex function that is lower semicontinuous
+on a closed convex set need not be continuous at its boundary, and in infinite dimensions closed
+convex sets often have empty interior. For instance, on
+$`s = \{(x, y) \in \mathbb{R}^2 \mid y^2 \le x \le 1\}` the function with $`g (x, y) = y^2 / x` for
+$`x > 0` and $`g(0, 0) = 0` is convex (a perspective of $`y^2`) and lower semicontinuous on $`s` (as
+$`g \ge 0 = g (0, 0)`), but not continuous at the origin, since $`g = 1` along the curve $`x = y^2`.
+Only the values of $`g` on $`s` matter, so a convex function defined on $`s` alone may be extended
+to $`E` arbitrarily.
 
-Jensen's inequality also holds on an *open* convex set `s` for a function continuous on `s`
-(`ConcaveOn.le_map_integral_of_isOpen`): the integral of `f` then lies in `s` itself
-(`Convex.integral_mem_of_isOpen`), and the function has a supporting affine function there
-(`ConcaveOn.exists_continuousLinearMap_le_add`). The set `s` must be open in the ambient space
-`E`. A convex cone that is open only within a subspace, such as the positive definite matrices
-among the Hermitian ones, is handled through its preimage under a continuous linear projection
-onto that subspace, such as the Hermitian part. This covers functions like the matrix logarithm,
-which have no continuous extension to the boundary of the cone.
+Jensen's inequality also holds on an _open_ convex set $`s` for a function continuous on $`s`
+({forward}`ConcaveOn.le_map_integral_of_isOpen`): the integral of $`f` then lies in $`s` itself
+({forward}`Convex.integral_mem_of_isOpen`), and the function has a supporting affine function there
+({name}`ConcaveOn.exists_continuousLinearMap_le_add`). The set $`s` must be open in the ambient
+space $`E`. A convex cone that is open only within a subspace, such as the positive definite
+matrices among the Hermitian ones, is handled through its preimage under a continuous linear
+projection onto that subspace, such as the Hermitian part. This covers functions like the matrix
+logarithm, which have no continuous extension to the boundary of the cone.
 
-The file also shows that a real function convex or concave on a compact interval `Icc a b` is
-integrable there for every locally finite measure (`ConvexOn.integrableOn_Icc`,
-`ConcaveOn.integrableOn_Icc`), with no continuity hypothesis at the endpoints. On a whole
+The file also shows that a real function convex or concave on a compact interval $`[a, b]` is
+integrable there for every locally finite measure ({forward}`ConvexOn.integrableOn_Icc`,
+{forward}`ConcaveOn.integrableOn_Icc`), with no continuity hypothesis at the endpoints. On a whole
 finite-dimensional space of positive dimension, the exponential of a convex function is never
-integrable for an additive Haar measure (`ConvexOn.lintegral_exp_eq_top`).
+integrable for an additive Haar measure ({forward}`ConvexOn.lintegral_exp_eq_top`).
 
 ## Implementation notes
 
-Lower semicontinuity of `g` on the closed set `s` is exactly closedness of the epigraph
-`{p | p.1 ∈ s ∧ g p.1 ≤ p.2}` (`lowerSemicontinuousOn_iff_isClosed_epigraph`), and the epigraph of
-a convex function is convex, so `Convex.average_mem` applies to `x ↦ (f x, g (f x))`. Concave,
-upper semicontinuous functions are treated through hypographs.
+Lower semicontinuity of $`g` on the closed set $`s` is exactly closedness of the epigraph
+$`\{p \mid p_1 \in s \land g(p_1) \le p_2\}` ({name}`lowerSemicontinuousOn_iff_isClosed_epigraph`),
+and the epigraph of a convex function is convex, so {name}`Convex.average_mem` applies to
+$`x \mapsto (f(x), g(f(x)))`. Concave, upper semicontinuous functions are treated through
+hypographs.
 
-On an open convex set, `∫ f ∈ s` follows by separating `∫ f` from `s` with a continuous linear
-functional (`geometric_hahn_banach_open_point`). Integrating a supporting affine function of `g`
-at `∫ f` (`ConcaveOn.exists_continuousLinearMap_le_add`, from
-`TauCeti.Analysis.Convex.Subdifferential.Nonempty`) gives the inequality.
+On an open convex set, $`\int f \in s` follows by separating $`\int f` from $`s` with a continuous
+linear functional ({name}`geometric_hahn_banach_open_point`). Integrating a supporting affine
+function of $`g` at $`\int f` ({name}`ConcaveOn.exists_continuousLinearMap_le_add`, from
+{module}`TauCeti.Analysis.Convex.Subdifferential.Nonempty`) gives the inequality.
 
 The semicontinuous statements, their order and their proofs are adapted from Mathlib's
-`Mathlib/Analysis/Convex/Integral.lean` (`ConvexOn.average_mem_epigraph`,
-`ConcaveOn.average_mem_hypograph`, `ConvexOn.map_average_le`, `ConvexOn.map_set_average_le`,
-`ConvexOn.map_integral_le` and their concave counterparts), with `ContinuousOn` replaced by
-semicontinuity through `lowerSemicontinuousOn_iff_isClosed_epigraph` and
-`upperSemicontinuousOn_iff_isClosed_hypograph`.
+{module}`Mathlib.Analysis.Convex.Integral` ({name}`ConvexOn.average_mem_epigraph`,
+{name}`ConcaveOn.average_mem_hypograph`, {name}`ConvexOn.map_average_le`,
+{name}`ConvexOn.map_set_average_le`, {name}`ConvexOn.map_integral_le` and their concave
+counterparts), with {name}`ContinuousOn` replaced by semicontinuity through
+{name}`lowerSemicontinuousOn_iff_isClosed_epigraph` and
+{name}`upperSemicontinuousOn_iff_isClosed_hypograph`.
 
 ## Main results
 
-* `ConvexOn.map_average_le_of_lowerSemicontinuousOn`,
-  `ConvexOn.map_setAverage_le_of_lowerSemicontinuousOn` and
-  `ConvexOn.map_integral_le_of_lowerSemicontinuousOn`: Jensen's inequality for averages over a
-  finite nonzero measure, for averages over a set of finite positive measure, and for integrals
-  against a probability measure, for convex functions lower semicontinuous on a closed convex set.
-* `ConcaveOn.le_map_average_of_upperSemicontinuousOn`,
-  `ConcaveOn.le_map_setAverage_of_upperSemicontinuousOn` and
-  `ConcaveOn.le_map_integral_of_upperSemicontinuousOn`: the concave counterparts.
-* `Convex.integral_mem_of_isOpen`: an integral against a probability measure of a function with
-  values almost everywhere in an open convex set lies in that set.
-* `ConvexOn.map_integral_le_of_isOpen`, `ConcaveOn.le_map_integral_of_isOpen`: Jensen's
-  inequality for integrals against a probability measure, for functions convex (or concave) and
-  continuous on an open convex set.
-* `MeasureTheory.Integrable.integral_mem_closedConvexHull_image`,
-  `MeasureTheory.Integrable.average_mem_closedConvexHull_image` and
-  `MeasureTheory.IntegrableOn.setAverage_mem_closedConvexHull_image`: an integral against a
+* {forward}`ConvexOn.map_average_le_of_lowerSemicontinuousOn`,
+  {forward}`ConvexOn.map_setAverage_le_of_lowerSemicontinuousOn` and
+  {forward}`ConvexOn.map_integral_le_of_lowerSemicontinuousOn`: Jensen's inequality for averages
+  over a finite nonzero measure, for averages over a set of finite positive measure, and for
+  integrals against a probability measure, for convex functions lower semicontinuous on a closed
+  convex set.
+* {forward}`ConcaveOn.le_map_average_of_upperSemicontinuousOn`,
+  {forward}`ConcaveOn.le_map_setAverage_of_upperSemicontinuousOn` and
+  {forward}`ConcaveOn.le_map_integral_of_upperSemicontinuousOn`: the concave counterparts.
+* {forward}`Convex.integral_mem_of_isOpen`: an integral against a probability measure of a function
+  with values almost everywhere in an open convex set lies in that set.
+* {forward}`ConvexOn.map_integral_le_of_isOpen`, {forward}`ConcaveOn.le_map_integral_of_isOpen`:
+  Jensen's inequality for integrals against a probability measure, for functions convex (or concave)
+  and continuous on an open convex set.
+* {forward}`MeasureTheory.Integrable.integral_mem_closedConvexHull_image`,
+  {forward}`MeasureTheory.Integrable.average_mem_closedConvexHull_image` and
+  {forward}`MeasureTheory.IntegrableOn.setAverage_mem_closedConvexHull_image`: an integral against a
   probability measure, or an average, lies in the closed convex hull of the values of the
   function on any set of full measure.
-* `ConvexOn.integrableOn_Icc`, `ConcaveOn.integrableOn_Icc`: a real function convex (or concave)
-  on `Icc a b` is integrable there for every locally finite measure. It need not be continuous at
-  the endpoints, but it is continuous on `Ioo a b` and bounded on `Icc a b`.
-* `ConvexOn.lintegral_exp_eq_top`: the exponential of a convex function on a finite-dimensional
-  real normed space of positive dimension has infinite integral for every additive Haar measure.
+* {forward}`ConvexOn.integrableOn_Icc`, {forward}`ConcaveOn.integrableOn_Icc`: a real function
+  convex (or concave) on $`[a, b]` is integrable there for every locally finite measure. It need not
+  be continuous at the endpoints, but it is continuous on $`(a, b)` and bounded on $`[a, b]`.
+* {forward}`ConvexOn.lintegral_exp_eq_top`: the exponential of a convex function on a
+  finite-dimensional real normed space of positive dimension has infinite integral for every
+  additive Haar measure.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Springer, 2016, Propositions 1.2.11 and 1.2.12.
 -/
 
@@ -107,9 +115,10 @@ variable {α E : Type*} {m0 : MeasurableSpace α} [NormedAddCommGroup E] [Normed
 
 /-! ### Jensen's inequality for semicontinuous functions -/
 
-/-- If `g` is convex and lower semicontinuous on a closed convex set `s`, `μ` is a finite nonzero
-measure and `f` sends `μ`-almost every point to `s`, then the pair of averages of `f` and `g ∘ f`
-lies in the epigraph of `g` over `s`, provided both `f` and `g ∘ f` are integrable. -/
+/-- If {lean}`g` is convex and lower semicontinuous on a closed convex set {lean}`s`, {lean}`μ` is a
+finite nonzero measure and {lean}`f` sends {lean}`μ`-almost every point to {lean}`s`, then the pair
+of averages of {lean}`f` and $`g \circ f` lies in the epigraph of {lean}`g` over {lean}`s`, provided
+both {lean}`f` and $`g \circ f` are integrable. -/
 theorem ConvexOn.average_mem_epigraph_of_lowerSemicontinuousOn [IsFiniteMeasure μ] [NeZero μ]
     (hg : ConvexOn ℝ s g) (hgc : LowerSemicontinuousOn g s) (hsc : IsClosed s)
     (hfs : ∀ᵐ x ∂μ, f x ∈ s) (hfi : Integrable f μ) (hgi : Integrable (g ∘ f) μ) :
@@ -118,9 +127,10 @@ theorem ConvexOn.average_mem_epigraph_of_lowerSemicontinuousOn [IsFiniteMeasure 
     ((lowerSemicontinuousOn_iff_isClosed_epigraph hsc).1 hgc)
     (hfs.mono fun _ hx ↦ ⟨hx, le_rfl⟩) (hfi.prodMk hgi)
 
-/-- If `g` is concave and upper semicontinuous on a closed convex set `s`, `μ` is a finite nonzero
-measure and `f` sends `μ`-almost every point to `s`, then the pair of averages of `f` and `g ∘ f`
-lies in the hypograph of `g` over `s`, provided both `f` and `g ∘ f` are integrable. -/
+/-- If {lean}`g` is concave and upper semicontinuous on a closed convex set {lean}`s`, {lean}`μ` is
+a finite nonzero measure and {lean}`f` sends {lean}`μ`-almost every point to {lean}`s`, then the
+pair of averages of {lean}`f` and $`g \circ f` lies in the hypograph of {lean}`g` over {lean}`s`,
+provided both {lean}`f` and $`g \circ f` are integrable. -/
 theorem ConcaveOn.average_mem_hypograph_of_upperSemicontinuousOn [IsFiniteMeasure μ] [NeZero μ]
     (hg : ConcaveOn ℝ s g) (hgc : UpperSemicontinuousOn g s) (hsc : IsClosed s)
     (hfs : ∀ᵐ x ∂μ, f x ∈ s) (hfi : Integrable f μ) (hgi : Integrable (g ∘ f) μ) :
@@ -129,30 +139,33 @@ theorem ConcaveOn.average_mem_hypograph_of_upperSemicontinuousOn [IsFiniteMeasur
     ((upperSemicontinuousOn_iff_isClosed_hypograph hsc).1 hgc)
     (hfs.mono fun _ hx ↦ ⟨hx, le_rfl⟩) (hfi.prodMk hgi)
 
-/-- **Jensen's inequality** for lower semicontinuous functions: if `g` is convex and lower
-semicontinuous on a closed convex set `s`, `μ` is a finite nonzero measure and `f` sends
-`μ`-almost every point to `s`, then the value of `g` at the average of `f` is at most the average
-of `g ∘ f`, provided both `f` and `g ∘ f` are integrable. -/
+/-- *Jensen's inequality* for lower semicontinuous functions: if {lean}`g` is convex and lower
+semicontinuous on a closed convex set {lean}`s`, {lean}`μ` is a finite nonzero measure and {lean}`f`
+sends {lean}`μ`-almost every point to {lean}`s`, then the value of {lean}`g` at the average of
+{lean}`f` is at most the average of $`g \circ f`, provided both {lean}`f` and $`g \circ f` are
+integrable. -/
 theorem ConvexOn.map_average_le_of_lowerSemicontinuousOn [IsFiniteMeasure μ] [NeZero μ]
     (hg : ConvexOn ℝ s g) (hgc : LowerSemicontinuousOn g s) (hsc : IsClosed s)
     (hfs : ∀ᵐ x ∂μ, f x ∈ s) (hfi : Integrable f μ) (hgi : Integrable (g ∘ f) μ) :
     g (⨍ x, f x ∂μ) ≤ ⨍ x, g (f x) ∂μ :=
   (hg.average_mem_epigraph_of_lowerSemicontinuousOn hgc hsc hfs hfi hgi).2
 
-/-- **Jensen's inequality** for upper semicontinuous functions: if `g` is concave and upper
-semicontinuous on a closed convex set `s`, `μ` is a finite nonzero measure and `f` sends
-`μ`-almost every point to `s`, then the average of `g ∘ f` is at most the value of `g` at the
-average of `f`, provided both `f` and `g ∘ f` are integrable. -/
+/-- *Jensen's inequality* for upper semicontinuous functions: if {lean}`g` is concave and upper
+semicontinuous on a closed convex set {lean}`s`, {lean}`μ` is a finite nonzero measure and {lean}`f`
+sends {lean}`μ`-almost every point to {lean}`s`, then the average of $`g \circ f` is at most the
+value of {lean}`g` at the average of {lean}`f`, provided both {lean}`f` and $`g \circ f` are
+integrable. -/
 theorem ConcaveOn.le_map_average_of_upperSemicontinuousOn [IsFiniteMeasure μ] [NeZero μ]
     (hg : ConcaveOn ℝ s g) (hgc : UpperSemicontinuousOn g s) (hsc : IsClosed s)
     (hfs : ∀ᵐ x ∂μ, f x ∈ s) (hfi : Integrable f μ) (hgi : Integrable (g ∘ f) μ) :
     ⨍ x, g (f x) ∂μ ≤ g (⨍ x, f x ∂μ) :=
   (hg.average_mem_hypograph_of_upperSemicontinuousOn hgc hsc hfs hfi hgi).2
 
-/-- **Jensen's inequality** for lower semicontinuous functions and set averages: if `g` is convex
-and lower semicontinuous on a closed convex set `s` and `f` sends almost every point of a set `t`
-of finite positive measure to `s`, then the value of `g` at the average of `f` over `t` is at most
-the average of `g ∘ f` over `t`, provided both `f` and `g ∘ f` are integrable on `t`. -/
+/-- *Jensen's inequality* for lower semicontinuous functions and set averages: if {lean}`g` is
+convex and lower semicontinuous on a closed convex set {lean}`s` and {lean}`f` sends almost every
+point of a set {lean}`t` of finite positive measure to {lean}`s`, then the value of {lean}`g` at the
+average of {lean}`f` over {lean}`t` is at most the average of $`g \circ f` over {lean}`t`, provided
+both {lean}`f` and $`g \circ f` are integrable on {lean}`t`. -/
 theorem ConvexOn.map_setAverage_le_of_lowerSemicontinuousOn (hg : ConvexOn ℝ s g)
     (hgc : LowerSemicontinuousOn g s) (hsc : IsClosed s) (h0 : μ t ≠ 0) (ht : μ t ≠ ∞)
     (hfs : ∀ᵐ x ∂μ.restrict t, f x ∈ s) (hfi : IntegrableOn f t μ)
@@ -162,10 +175,11 @@ theorem ConvexOn.map_setAverage_le_of_lowerSemicontinuousOn (hg : ConvexOn ℝ s
   have := NeZero.mk h0
   hg.map_average_le_of_lowerSemicontinuousOn hgc hsc hfs hfi hgi
 
-/-- **Jensen's inequality** for upper semicontinuous functions and set averages: if `g` is concave
-and upper semicontinuous on a closed convex set `s` and `f` sends almost every point of a set `t`
-of finite positive measure to `s`, then the average of `g ∘ f` over `t` is at most the value of
-`g` at the average of `f` over `t`, provided both `f` and `g ∘ f` are integrable on `t`. -/
+/-- *Jensen's inequality* for upper semicontinuous functions and set averages: if {lean}`g` is
+concave and upper semicontinuous on a closed convex set {lean}`s` and {lean}`f` sends almost every
+point of a set {lean}`t` of finite positive measure to {lean}`s`, then the average of $`g \circ f`
+over {lean}`t` is at most the value of {lean}`g` at the average of {lean}`f` over {lean}`t`,
+provided both {lean}`f` and $`g \circ f` are integrable on {lean}`t`. -/
 theorem ConcaveOn.le_map_setAverage_of_upperSemicontinuousOn (hg : ConcaveOn ℝ s g)
     (hgc : UpperSemicontinuousOn g s) (hsc : IsClosed s) (h0 : μ t ≠ 0) (ht : μ t ≠ ∞)
     (hfs : ∀ᵐ x ∂μ.restrict t, f x ∈ s) (hfi : IntegrableOn f t μ)
@@ -175,9 +189,10 @@ theorem ConcaveOn.le_map_setAverage_of_upperSemicontinuousOn (hg : ConcaveOn ℝ
   have := NeZero.mk h0
   hg.le_map_average_of_upperSemicontinuousOn hgc hsc hfs hfi hgi
 
-/-- **Jensen's inequality** for lower semicontinuous functions and probability measures: if `g` is
-convex and lower semicontinuous on a closed convex set `s` and `f` sends `μ`-almost every point to
-`s`, then `g (∫ f) ≤ ∫ g ∘ f`, provided both `f` and `g ∘ f` are integrable. -/
+/-- *Jensen's inequality* for lower semicontinuous functions and probability measures: if {lean}`g`
+is convex and lower semicontinuous on a closed convex set {lean}`s` and {lean}`f` sends
+{lean}`μ`-almost every point to {lean}`s`, then {lean}`g (∫ x, f x ∂μ) ≤ ∫ x, (g ∘ f) x ∂μ`,
+provided both {lean}`f` and $`g \circ f` are integrable. -/
 theorem ConvexOn.map_integral_le_of_lowerSemicontinuousOn [IsProbabilityMeasure μ]
     (hg : ConvexOn ℝ s g) (hgc : LowerSemicontinuousOn g s) (hsc : IsClosed s)
     (hfs : ∀ᵐ x ∂μ, f x ∈ s) (hfi : Integrable f μ) (hgi : Integrable (g ∘ f) μ) :
@@ -185,9 +200,10 @@ theorem ConvexOn.map_integral_le_of_lowerSemicontinuousOn [IsProbabilityMeasure 
   simpa only [average_eq_integral] using
     hg.map_average_le_of_lowerSemicontinuousOn hgc hsc hfs hfi hgi
 
-/-- **Jensen's inequality** for upper semicontinuous functions and probability measures: if `g` is
-concave and upper semicontinuous on a closed convex set `s` and `f` sends `μ`-almost every point to
-`s`, then `∫ g ∘ f ≤ g (∫ f)`, provided both `f` and `g ∘ f` are integrable. -/
+/-- *Jensen's inequality* for upper semicontinuous functions and probability measures: if {lean}`g`
+is concave and upper semicontinuous on a closed convex set {lean}`s` and {lean}`f` sends
+{lean}`μ`-almost every point to {lean}`s`, then {lean}`∫ x, (g ∘ f) x ∂μ ≤ g (∫ x, f x ∂μ)`,
+provided both {lean}`f` and $`g \circ f` are integrable. -/
 theorem ConcaveOn.le_map_integral_of_upperSemicontinuousOn [IsProbabilityMeasure μ]
     (hg : ConcaveOn ℝ s g) (hgc : UpperSemicontinuousOn g s) (hsc : IsClosed s)
     (hfs : ∀ᵐ x ∂μ, f x ∈ s) (hfi : Integrable f μ) (hgi : Integrable (g ∘ f) μ) :
@@ -214,9 +230,10 @@ theorem Convex.integral_mem_of_isOpen [IsProbabilityMeasure μ] (hs : Convex ℝ
     (hpos.mono fun _ h ↦ h.le) ((integrable_const _).sub (φ.integrable_comp hfi))).1 hzero)).exists
   exact hx.ne' hx0
 
-/-- **Jensen's inequality** on open convex sets: if `g` is concave and continuous on an open convex
-set `s` and `f` sends `μ`-almost every point to `s`, then `∫ g ∘ f ≤ g (∫ f)` for a probability
-measure `μ`, provided both `f` and `g ∘ f` are integrable. -/
+/-- *Jensen's inequality* on open convex sets: if {lean}`g` is concave and continuous on an open
+convex set {lean}`s` and {lean}`f` sends {lean}`μ`-almost every point to {lean}`s`, then
+{lean}`∫ x, (g ∘ f) x ∂μ ≤ g (∫ x, f x ∂μ)` for a probability measure {lean}`μ`, provided both
+{lean}`f` and $`g \circ f` are integrable. -/
 theorem ConcaveOn.le_map_integral_of_isOpen [IsProbabilityMeasure μ] (hg : ConcaveOn ℝ s g)
     (hgc : ContinuousOn g s) (hso : IsOpen s) (hfs : ∀ᵐ x ∂μ, f x ∈ s) (hfi : Integrable f μ)
     (hgi : Integrable (g ∘ f) μ) : ∫ x, g (f x) ∂μ ≤ g (∫ x, f x ∂μ) := by
@@ -233,9 +250,10 @@ theorem ConcaveOn.le_map_integral_of_isOpen [IsProbabilityMeasure μ] (hg : Conc
           integral_sub hfi (integrable_const m)]
         simp [m]
 
-/-- **Jensen's inequality** on open convex sets: if `g` is convex and continuous on an open convex
-set `s` and `f` sends `μ`-almost every point to `s`, then `g (∫ f) ≤ ∫ g ∘ f` for a probability
-measure `μ`, provided both `f` and `g ∘ f` are integrable. -/
+/-- *Jensen's inequality* on open convex sets: if {lean}`g` is convex and continuous on an open
+convex set {lean}`s` and {lean}`f` sends {lean}`μ`-almost every point to {lean}`s`, then
+{lean}`g (∫ x, f x ∂μ) ≤ ∫ x, (g ∘ f) x ∂μ` for a probability measure {lean}`μ`, provided both
+{lean}`f` and $`g \circ f` are integrable. -/
 theorem ConvexOn.map_integral_le_of_isOpen [IsProbabilityMeasure μ] (hg : ConvexOn ℝ s g)
     (hgc : ContinuousOn g s) (hso : IsOpen s) (hfs : ∀ᵐ x ∂μ, f x ∈ s) (hfi : Integrable f μ)
     (hgi : Integrable (g ∘ f) μ) : g (∫ x, f x ∂μ) ≤ ∫ x, g (f x) ∂μ := by
@@ -258,8 +276,8 @@ theorem MeasureTheory.Integrable.average_mem_closedConvexHull_image [IsFiniteMea
   convex_closedConvexHull.average_mem isClosed_closedConvexHull
     (ht.mono fun _ hx ↦ subset_closedConvexHull (mem_image_of_mem f hx)) hfi
 
-/-- The average of a function over a null measurable set `t` of finite positive measure, on which
-it is integrable, lies in the closed convex hull of its values on `t`. -/
+/-- The average of a function over a null measurable set {lean}`t` of finite positive measure, on
+which it is integrable, lies in the closed convex hull of its values on {lean}`t`. -/
 theorem MeasureTheory.IntegrableOn.setAverage_mem_closedConvexHull_image
     (hfi : IntegrableOn f t μ) (htm : NullMeasurableSet t μ) (h0 : μ t ≠ 0) (ht : μ t ≠ ∞) :
     ⨍ x in t, f x ∂μ ∈ closedConvexHull ℝ (f '' t) :=
@@ -268,9 +286,9 @@ theorem MeasureTheory.IntegrableOn.setAverage_mem_closedConvexHull_image
 
 /-! ### Integrability of convex functions on compact intervals -/
 
-/-- A real function convex on `Icc a b` is integrable on `Icc a b` for every locally finite
-measure: it is continuous on `Ioo a b`, below `max (φ a) (φ b)`, and above
-`2 φ ((a + b) / 2) - max (φ a) (φ b)`. -/
+/-- A real function convex on {lean}`Icc a b` is integrable on {lean}`Icc a b` for every locally
+finite measure: it is continuous on {lean}`Ioo a b`, below {lean}`max (φ a) (φ b)`, and above
+$`2 \varphi ((a + b) / 2) - \max(\varphi(a), \varphi(b))`. -/
 theorem ConvexOn.integrableOn_Icc {a b : ℝ} {φ : ℝ → ℝ} {μ : Measure ℝ}
     [IsLocallyFiniteMeasure μ] (hφ : ConvexOn ℝ (Icc a b) φ) : IntegrableOn φ (Icc a b) μ := by
   rcases lt_or_ge b a with hba | hab
@@ -295,16 +313,16 @@ theorem ConvexOn.integrableOn_Icc {a b : ℝ} {φ : ℝ → ℝ} {μ : Measure �
   rw [Real.norm_eq_abs, abs_le]
   constructor <;> linarith
 
-/-- A real function concave on `Icc a b` is integrable on `Icc a b` for every locally finite
-measure. -/
+/-- A real function concave on {lean}`Icc a b` is integrable on {lean}`Icc a b` for every locally
+finite measure. -/
 theorem ConcaveOn.integrableOn_Icc {a b : ℝ} {φ : ℝ → ℝ} {μ : Measure ℝ}
     [IsLocallyFiniteMeasure μ] (hφ : ConcaveOn ℝ (Icc a b) φ) : IntegrableOn φ (Icc a b) μ := by
   simpa using hφ.neg.integrableOn_Icc.neg
 
 /-! ### Exponentials of convex functions -/
 
-/-- For a convex function `g` on a finite-dimensional real normed space of positive dimension, the
-exponential `exp ∘ g` has infinite integral for every additive Haar measure `μ`. -/
+/-- For a convex function {lean}`g` on a finite-dimensional real normed space of positive dimension,
+the exponential $`\exp \circ g` has infinite integral for every additive Haar measure {lean}`μ`. -/
 theorem ConvexOn.lintegral_exp_eq_top {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [Nontrivial E] [MeasurableSpace E] [BorelSpace E] (μ : Measure E)
     [μ.IsAddHaarMeasure] {g : E → ℝ} (hg : ConvexOn ℝ univ g) :

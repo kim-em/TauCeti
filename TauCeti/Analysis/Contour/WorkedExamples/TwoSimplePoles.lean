@@ -9,22 +9,24 @@ public import TauCeti.Analysis.Contour.Curve.Circle.PrincipalPart
 public import TauCeti.Analysis.Contour.Residue.SimplePole
 import TauCeti.Analysis.Meromorphic.Basic
 
+set_option doc.verso true
+
 /-!
 # A circle integral with two simple poles
 
 This file works out the residue theorem for a circle and two simple poles.  For two
-distinct points `s₁` and `s₂`, the function
+distinct points $`s_1` and $`s_2`, the function
 
-`z ↦ A / (z - s₁) + B / (z - s₂)`
+$`z \mapsto A / (z - s_1) + B / (z - s_2)`
 
-has residues `A` and `B` at the respective poles.  When both poles lie inside a circle, its
-contour integral is therefore `2πi (A + B)`.  The calculation is stated directly for arbitrary
+has residues $`A` and $`B` at the respective poles.  When both poles lie inside a circle, its
+contour integral is therefore $`2\pi i (A + B)`.  The calculation is stated directly for arbitrary
 centres, radii, pole positions, and coefficients, so it also covers a vanishing coefficient
 without pretending that the corresponding point remains a pole.
 
 The integral calculation integrates each principal part with the single-principal-part API in
-`TauCeti.Analysis.Contour.Curve.Circle.PrincipalPart`; the residue calculations use the simple-pole
-API in `TauCeti.Analysis.Contour.Residue.SimplePole`.
+{module}`TauCeti.Analysis.Contour.Curve.Circle.PrincipalPart`; the residue calculations use the
+simple-pole API in {module}`TauCeti.Analysis.Contour.Residue.SimplePole`.
 -/
 
 public section
@@ -37,18 +39,18 @@ open scoped Topology
 
 namespace TauCeti.Contour
 
-/-- The rational function with prescribed principal parts `A / (z - s₁)` and
-`B / (z - s₂)`. -/
+/-- The rational function with prescribed principal parts $`A / (z - s_1)` and
+$`B / (z - s_2)`. -/
 def twoPrincipalParts (A B s₁ s₂ : ℂ) (z : ℂ) : ℂ :=
   A * (z - s₁)⁻¹ + B * (z - s₂)⁻¹
 
-/-- The value of `twoPrincipalParts` at a point. -/
+/-- The value of {name}`twoPrincipalParts` at a point. -/
 @[simp]
 theorem twoPrincipalParts_apply (A B s₁ s₂ z : ℂ) :
     twoPrincipalParts A B s₁ s₂ z = A * (z - s₁)⁻¹ + B * (z - s₂)⁻¹ :=
   twoPrincipalParts.eq_1 A B s₁ s₂ z
 
-/-- The function-level defining equation for `twoPrincipalParts`. -/
+/-- The function-level defining equation for {name}`twoPrincipalParts`. -/
 theorem twoPrincipalParts_eq (A B s₁ s₂ : ℂ) :
     twoPrincipalParts A B s₁ s₂ = fun z => A * (z - s₁)⁻¹ + B * (z - s₂)⁻¹ :=
   funext fun z => twoPrincipalParts_apply A B s₁ s₂ z
@@ -58,14 +60,14 @@ theorem twoPrincipalParts_self (A B s : ℂ) :
     twoPrincipalParts A B s s = fun z => (A + B) * (z - s)⁻¹ :=
   funext fun z => by rw [twoPrincipalParts_apply, add_mul]
 
-/-- The function `twoPrincipalParts` is meromorphic everywhere. -/
+/-- The function {name}`twoPrincipalParts` is meromorphic everywhere. -/
 theorem meromorphicAt_twoPrincipalParts (A B s₁ s₂ z : ℂ) :
     MeromorphicAt (twoPrincipalParts A B s₁ s₂) z := by
   rw [twoPrincipalParts_eq]
   fun_prop
 
-/-- At the first designated point, the residue of `twoPrincipalParts` is the first coefficient if
-the other principal part vanishes or is designated at a distinct point. -/
+/-- At the first designated point, the residue of {name}`twoPrincipalParts` is the first coefficient
+if the other principal part vanishes or is designated at a distinct point. -/
 @[simp]
 theorem residue_twoPrincipalParts_left {A B s₁ s₂ : ℂ} (h : B = 0 ∨ s₁ ≠ s₂) :
     residue (twoPrincipalParts A B s₁ s₂) s₁ = A := by
@@ -76,8 +78,8 @@ theorem residue_twoPrincipalParts_left {A B s₁ s₂ : ℂ} (h : B = 0 ∨ s₁
     residue_const_mul_sub_inv, residue_eq_zero_of_analyticAt (analyticAt_const_mul_sub_inv h),
     add_zero]
 
-/-- At the second designated point, the residue of `twoPrincipalParts` is the second coefficient if
-the other principal part vanishes or is designated at a distinct point. -/
+/-- At the second designated point, the residue of {name}`twoPrincipalParts` is the second
+coefficient if the other principal part vanishes or is designated at a distinct point. -/
 @[simp]
 theorem residue_twoPrincipalParts_right {A B s₁ s₂ : ℂ} (h : A = 0 ∨ s₁ ≠ s₂) :
     residue (twoPrincipalParts A B s₁ s₂) s₂ = B := by
@@ -88,8 +90,9 @@ theorem residue_twoPrincipalParts_right {A B s₁ s₂ : ℂ} (h : A = 0 ∨ s�
     residue_const_mul_sub_inv,
     residue_eq_zero_of_analyticAt (analyticAt_const_mul_sub_inv (h.imp_right Ne.symm)), zero_add]
 
-/-- `twoPrincipalParts` is analytic at `z` if and only if each nonzero principal part is designated
-away from `z`, or the two principal parts are designated at the same point and cancel. -/
+/-- {name}`twoPrincipalParts` is analytic at {lean}`z` if and only if each nonzero principal part is
+designated away from {lean}`z`, or the two principal parts are designated at the same point and
+cancel. -/
 theorem analyticAt_twoPrincipalParts_iff {A B s₁ s₂ z : ℂ} :
     AnalyticAt ℂ (twoPrincipalParts A B s₁ s₂) z ↔
       ((A = 0 ∨ z ≠ s₁) ∧ (B = 0 ∨ z ≠ s₂)) ∨ (s₁ = s₂ ∧ A + B = 0) := by
@@ -110,10 +113,11 @@ theorem analyticAt_twoPrincipalParts_iff {A B s₁ s₂ z : ℂ} :
     exact (analyticAt_const_mul_sub_inv h₁).add (analyticAt_const_mul_sub_inv h₂)
   · simpa [twoPrincipalParts_self, hAB] using analyticAt_const
 
-/-- **Two-pole circle integral.** If the designated point of each nonzero principal part lies
-strictly inside the circle `C(c, R)`, then the integral of `A / (z - s₁) + B / (z - s₂)` around
-that circle is `2πi (A + B)`.  Together with `residue_twoPrincipalParts_left` and
-`residue_twoPrincipalParts_right`, this is the classical residue theorem for two simple poles. -/
+/-- *Two-pole circle integral.* If the designated point of each nonzero principal part lies strictly
+inside the circle $`C(c, R)`, then the integral of $`A / (z - s_1) + B / (z - s_2)` around that
+circle is $`2\pi i (A + B)`. Together with {name}`residue_twoPrincipalParts_left` and
+{name}`residue_twoPrincipalParts_right`, this is the classical residue theorem for two simple poles.
+-/
 theorem circleIntegral_twoPrincipalParts {A B c s₁ s₂ : ℂ} {R : ℝ}
     (hs₁ : A = 0 ∨ s₁ ∈ ball c R) (hs₂ : B = 0 ∨ s₂ ∈ ball c R) :
     circleIntegral (twoPrincipalParts A B s₁ s₂) c R =
@@ -126,9 +130,9 @@ theorem circleIntegral_twoPrincipalParts {A B c s₁ s₂ : ℂ} {R : ℝ}
     (circleIntegrable_const_mul_sub_inv (hs₂.imp_right hsphere)),
     circleIntegral_const_mul_sub_inv hs₁, circleIntegral_const_mul_sub_inv hs₂, mul_add]
 
-/-- The two-pole calculation in residue-theorem form: for distinct designated points, with the
-point of each nonzero principal part inside the circle, the integral is `2πi` times the sum of the
-two residues. -/
+/-- The two-pole calculation in residue-theorem form: for distinct designated points, with the point
+of each nonzero principal part inside the circle, the integral is $`2\pi i` times the sum of the two
+residues. -/
 theorem circleIntegral_twoPrincipalParts_eq_residue_sum {A B c s₁ s₂ : ℂ} {R : ℝ}
     (hs : s₁ ≠ s₂) (hs₁ : A = 0 ∨ s₁ ∈ ball c R) (hs₂ : B = 0 ∨ s₂ ∈ ball c R) :
     circleIntegral (twoPrincipalParts A B s₁ s₂) c R =

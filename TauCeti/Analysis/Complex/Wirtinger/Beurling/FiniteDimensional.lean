@@ -8,26 +8,34 @@ module
 public import TauCeti.Analysis.Complex.Wirtinger.Beurling.Basic
 public import TauCeti.MeasureTheory.Function.Lp.Basic
 public import TauCeti.MeasureTheory.Function.Lp.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Beurling transformation in finite-dimensional complex norms
 
-For every finite-dimensional complex normed target and every finite `1 < p < ∞`,
-`TauCeti.beurlingL` is a bounded complex-linear operator on whole-plane `Lᵖ` with the
+For every finite-dimensional complex normed target and every finite $`1 < p < \infty`,
+{forward}`TauCeti.beurlingL` is a bounded complex-linear operator on whole-plane $`L^p` with the
 original target norm. Its scalar coordinates are transformed by the scalar Beurling operator.
 The construction is independent of the finite basis and commutes with constant complex-linear
 coefficient maps.
 
 ## Main declarations
 
-* `beurlingWithBasis`, `beurlingWithBasis_eq`: reconstruction in any finite complex basis.
-* `beurlingL`, `beurling_eq_withBasis`: the intrinsic operator and its basis formulas.
-* `functional_beurling`, `beurling_naturality`: compatibility with scalar functionals and
-  complex-linear coefficient maps.
+* {forward (full := TauCeti.beurlingWithBasis)}`beurlingWithBasis`,
+  {forward (full := TauCeti.beurlingWithBasis_eq)}`beurlingWithBasis_eq`: reconstruction in any
+  finite complex basis.
+* {forward (full := TauCeti.beurlingL)}`beurlingL`,
+  {forward (full := TauCeti.beurling_eq_withBasis)}`beurling_eq_withBasis`: the intrinsic operator
+  and its basis formulas.
+* {forward (full := TauCeti.functional_beurling)}`functional_beurling`,
+  {forward (full := TauCeti.beurling_naturality)}`beurling_naturality`: compatibility with scalar
+  functionals and complex-linear coefficient maps.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.2.
 -/
 

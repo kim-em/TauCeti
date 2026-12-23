@@ -8,69 +8,75 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Dual
 public import Mathlib.Analysis.LocallyConvex.Separation
 public import TauCeti.Analysis.Convex.Subdifferential.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Fenchel–Moreau theorem
 
-Let `E` be a real locally convex topological vector space and let `f : E → EReal` be convex
-(its real epigraph `{(x, r) | f x ≤ r}` is convex), lower semicontinuous, and never `⊥`. This file
-proves that such an `f` is the pointwise supremum of the continuous affine functions below it:
-for every `x₀` and every real `t < f x₀` there is a continuous linear functional `ℓ` and a real
-`c` with `ℓ + c ≤ f` everywhere and `ℓ x₀ + c = t`. The value `f x₀ = ⊤` is allowed, and no
-point of the effective domain is singled out: this is the extended-valued form of Mathlib's
-`ConvexOn.exists_affine_le_of_lt`, which treats real-valued functions on a closed convex set.
+Let $`E` be a real locally convex topological vector space and let $`f : E \to \operatorname{EReal}`
+be convex (its real epigraph $`\{(x, r) \mid f(x) \le r\}` is convex), lower semicontinuous, and
+never {lean}`(⊥ : EReal)`. This file proves that such an $`f` is the pointwise supremum of the
+continuous affine functions below it: for every $`x_0` and every real $`t < f x_0` there is a
+continuous linear functional $`\mathcal{l}` and a real $`c` with $`\mathcal{l} + c \le f` everywhere
+and $`\mathcal{l} x_0 + c = t`. The value $`f x_0 = \top` is allowed, and no point of the effective
+domain is singled out: this is the extended-valued form of Mathlib's
+{name (scope := "Mathlib.Analysis.Convex.Approximation")}`ConvexOn.exists_affine_le_of_lt`, which
+treats real-valued functions on a closed convex set.
 
-For a pairing `B : E →ₗ[ℝ] F →ₗ[ℝ] ℝ` that represents every continuous linear functional on `E`,
-each such affine minorant is `x ↦ B x y + c`, and each affine minorant lies below the
-biconjugate `f⋆⋆`. Together with the algebraic inequality `f⋆⋆ ≤ f`, this gives the
-**Fenchel–Moreau theorem** `f⋆⋆ = f`. If moreover every functional `x ↦ B x y` is continuous
-(that is, the topology of `E` is compatible with the pairing), the equality characterises the
-functions it applies to: `f⋆⋆ = f` holds exactly when `f` is convex and lower semicontinuous and
-either never takes the value `⊥` or is identically `⊥`. Neither a Hausdorff hypothesis on `E`
-nor any topology on `F` is needed. For a complete real inner product space the inner product
-represents every continuous linear functional (the Fréchet–Riesz theorem), which gives the
-self-dual form used in Euclidean optimal transport.
+For a pairing $`B`, an $`\mathbb{R}`-linear map from $`E` to the $`\mathbb{R}`-linear functionals on
+$`F`, that represents every continuous linear functional on $`E`, each such affine minorant is
+$`x \mapsto B x y + c`, and each affine minorant lies below the biconjugate $`f^{\star\star}`.
+Together with the algebraic inequality $`f^{\star\star} \le f`, this gives the *Fenchel–Moreau
+theorem* $`f^{\star\star} = f`. If moreover every functional $`x \mapsto B x y` is continuous (that
+is, the topology of $`E` is compatible with the pairing), the equality characterises the functions
+it applies to: $`f^{\star\star} = f` holds exactly when $`f` is convex and lower semicontinuous and
+either never takes the value {lean}`(⊥ : EReal)` or is identically {lean}`(⊥ : EReal)`. Neither a
+Hausdorff hypothesis on $`E` nor any topology on $`F` is needed. For a complete real inner product
+space the inner product represents every continuous linear functional (the Fréchet–Riesz theorem),
+which gives the self-dual form used in Euclidean optimal transport.
 
-Conversely, slopes can be confined: on a Hilbert space, the conjugate `g⋆` of a function that is
-`⊤` off a closed convex set `K` is a supremum of affine functions with slopes in `K`, and by
-separation all of its subgradients lie in `K`.
+Conversely, slopes can be confined: on a Hilbert space, the conjugate $`g^{\star}` of a function
+that is {lean}`(⊤ : EReal)` off a closed convex set $`K` is a supremum of affine functions with
+slopes in $`K`, and by separation all of its subgradients lie in $`K`.
 
 ## Main statements
 
-* `TauCeti.exists_affine_le_of_lt` — a convex lower-semicontinuous function
-  `f : E → EReal` that is never `⊥` has, below every real `t < f x₀`, a continuous affine minorant
-  taking the value `t` at `x₀`;
-* `TauCeti.fenchelConjugate_flip_fenchelConjugate_eq` — **the Fenchel–Moreau theorem**
-  `f⋆⋆ = f` for a pairing representing the continuous dual of `E`, and
-  `TauCeti.fenchelConjugate_flip_fenchelConjugate_eq_iff`, its converse for a compatible
+* {forward}`TauCeti.exists_affine_le_of_lt` — a convex lower-semicontinuous function
+  $`f : E \to \operatorname{EReal}` that is never {lean}`(⊥ : EReal)` has, below every real
+  $`t < f x_0`, a continuous affine minorant taking the value $`t` at $`x_0`;
+* {forward}`TauCeti.fenchelConjugate_flip_fenchelConjugate_eq` — *the Fenchel–Moreau theorem*
+  $`f^{\star\star} = f` for a pairing representing the continuous dual of $`E`, and
+  {forward}`TauCeti.fenchelConjugate_flip_fenchelConjugate_eq_iff`, its converse for a compatible
   topology;
-* `TauCeti.exists_innerₗ_eq` — the inner product pairing of a complete real inner product space
-  represents every continuous linear functional, and
-  `TauCeti.fenchelConjugate_innerₗ_fenchelConjugate_innerₗ` — the Fenchel–Moreau theorem on such
-  a space;
-* `ConvexOn.legendreTransformToReal_legendreTransformToReal` — real biconjugation for a convex,
-  lower semicontinuous function with everywhere finite conjugate on a complete real inner product
-  space;
-* `TauCeti.subdifferential_fenchelConjugate_subset_of_eq_top` — on a Hilbert space, the
-  subgradients of the conjugate of a function that is `⊤` off a closed convex set `K` lie in `K`,
-  and `TauCeti.exists_le_subdifferential_subset` — every function lies above a convex, lower
-  semicontinuous one with all slopes in `K` that keeps its slopes in `K`.
+* {forward}`TauCeti.exists_innerₗ_eq` — the inner product pairing of a complete real inner product
+  space represents every continuous linear functional, and
+  {forward}`TauCeti.fenchelConjugate_innerₗ_fenchelConjugate_innerₗ` — the Fenchel–Moreau theorem on
+  such a space;
+* {forward}`ConvexOn.legendreTransformToReal_legendreTransformToReal` — real biconjugation for a
+  convex, lower semicontinuous function with everywhere finite conjugate on a complete real inner
+  product space;
+* {forward}`TauCeti.subdifferential_fenchelConjugate_subset_of_eq_top` — on a Hilbert space, the
+  subgradients of the conjugate of a function that is {lean}`(⊤ : EReal)` off a closed convex set
+  $`K` lie in $`K`, and {forward}`TauCeti.exists_le_subdifferential_subset` — every function lies
+  above a convex, lower semicontinuous one with all slopes in $`K` that keeps its slopes in $`K`.
 
 ## Implementation notes
 
-The affine minorant is obtained by separating the point `(x₀, t)` from the closed convex real
-epigraph of `f` in `E × ℝ` with `geometric_hahn_banach_point_closed`. The separating functional
-has the form `(x, r) ↦ ℓ x + a * r`. When `a > 0` it is non-vertical and yields the minorant at
-once. This is always the case when `f x₀` is finite. When `f x₀ = ⊤` the hyperplane may be
-vertical (`a = 0`); then `f` is either identically `⊤`, or it has a non-vertical minorant
-through a point of its effective domain, and adding a large multiple of the vertical separator
-to that minorant lifts it above `t` at `x₀`.
+The affine minorant is obtained by separating the point $`(x_0, t)` from the closed convex real
+epigraph of $`f` in $`E \times \mathbb{R}` with {name}`geometric_hahn_banach_point_closed`. The
+separating functional has the form $`(x, r) \mapsto \ell(x) + a \cdot r`. When $`a > 0` it is
+non-vertical and yields the minorant at once. This is always the case when $`f x_0` is finite. When
+$`f x_0 = \top` the hyperplane may be vertical ($`a = 0`); then $`f` is either identically
+{lean}`(⊤ : EReal)`, or it has a non-vertical minorant through a point of its effective domain, and
+adding a large multiple of the vertical separator to that minorant lifts it above $`t` at $`x_0`.
 
 ## References
 
-* R. T. Rockafellar, *Convex Analysis*, Princeton Mathematical Series 28, 1970, Theorem 12.1 and
+* R. T. Rockafellar, _Convex Analysis_, Princeton Mathematical Series 28, 1970, Theorem 12.1 and
   Corollary 12.2.1.
-* I. Ekeland and R. Témam, *Convex Analysis and Variational Problems*, Classics in Applied
+* I. Ekeland and R. Témam, _Convex Analysis and Variational Problems_, Classics in Applied
   Mathematics 28, SIAM 1999, Chapter I, Proposition 3.1 and Proposition 4.1.
 * H. H. Bauschke and P. L. Combettes, *Convex Analysis and Monotone Operator Theory in Hilbert
   Spaces*, CMS Books in Mathematics, Springer 2011, Theorem 13.32.
@@ -86,7 +92,8 @@ variable {E : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E] [IsTop
   [ContinuousSMul ℝ E] [LocallyConvexSpace ℝ E] {f : E → EReal}
 
 /-- Separation of a point strictly below the graph of a convex lower-semicontinuous function from
-its real epigraph, with the separating functional on `E × ℝ` written as `(x, r) ↦ ℓ x + r * a`. -/
+its real epigraph, with the separating functional on $`E \times \mathbb{R}` written as
+$`(x, r) \mapsto \ell(x) + r \cdot a`. -/
 private theorem exists_separation_epigraph (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2})
     (hlsc : LowerSemicontinuous f) {x₀ : E} {t : ℝ} (ht : (t : EReal) < f x₀) :
     ∃ (ℓ : E →L[ℝ] ℝ) (a u : ℝ), ℓ x₀ + t * a < u ∧
@@ -109,7 +116,8 @@ private theorem exists_separation_epigraph (hf : Convex ℝ {p : E × ℝ | f p.
 
 omit [IsTopologicalAddGroup E] [ContinuousSMul ℝ E] [LocallyConvexSpace ℝ E] in
 /-- A separating functional whose epigraph side contains a point above the separated point is
-non-vertical, and it yields a continuous affine minorant of `f` exceeding `t` at `x₀`. -/
+non-vertical, and it yields a continuous affine minorant of {lean}`f` exceeding {lean}`t` at
+{lean}`x₀`. -/
 private theorem exists_lt_of_separation (hbot : ∀ x, f x ≠ ⊥) {x₀ : E} {t : ℝ} {ℓ : E →L[ℝ] ℝ}
     {a u : ℝ} (ha : 0 < a) (hx₀ : ℓ x₀ + t * a < u)
     (hepi : ∀ x (r : ℝ), f x ≤ r → u < ℓ x + r * a) :
@@ -127,8 +135,8 @@ private theorem exists_lt_of_separation (hbot : ∀ x, f x ≠ ⊥) {x₀ : E} {
   · rw [hval, lt_div_iff₀ ha]
     linarith
 
-/-- At a point where `f` is finite, every real `t < f x₀` is exceeded at `x₀` by a continuous
-affine minorant of `f`. -/
+/-- At a point where {lean}`f` is finite, every real {lean}`t < f x₀` is exceeded at {lean}`x₀` by a
+continuous affine minorant of {lean}`f`. -/
 private theorem exists_lt_of_lt_of_ne_top (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2})
     (hlsc : LowerSemicontinuous f) (hbot : ∀ x, f x ≠ ⊥) {x₀ : E} {t : ℝ}
     (ht : (t : EReal) < f x₀) (htop : f x₀ ≠ ⊤) :
@@ -143,12 +151,13 @@ private theorem exists_lt_of_lt_of_ne_top (hf : Convex ℝ {p : E × ℝ | f p.1
   by_contra! ha
   linarith [mul_le_mul_of_nonpos_right htr.le ha]
 
-/-- **Continuous affine minorants of a convex lower-semicontinuous function.** On a real locally
-convex space, let `f : E → EReal` have convex real epigraph, be lower semicontinuous and never
-take the value `⊥`. For every point `x₀` and every real `t < f x₀` (including the case
-`f x₀ = ⊤`) there are a continuous linear functional `ℓ` and a real `c` such that `ℓ + c` lies
-below `f` everywhere and takes the value `t` at `x₀`. Consequently `f` is the pointwise supremum
-of its continuous affine minorants. -/
+/-- *Continuous affine minorants of a convex lower-semicontinuous function.* On a real locally
+convex space, let {lean}`f : E → EReal` have convex real epigraph, be lower semicontinuous and never
+take the value {lean}`(⊥ : EReal)`. For every point {lean}`x₀` and every real {lean}`t < f x₀`
+(including the case {lean}`f x₀ = ⊤`) there are a continuous linear functional $`\mathcal{l}` and a
+real $`c` such that $`\mathcal{l} + c` lies below {lean}`f` everywhere and takes the value {lean}`t`
+at {lean}`x₀`. Consequently {lean}`f` is the pointwise supremum of its continuous affine minorants.
+-/
 theorem exists_affine_le_of_lt (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2})
     (hlsc : LowerSemicontinuous f) (hbot : ∀ x, f x ≠ ⊥) {x₀ : E} {t : ℝ}
     (ht : (t : EReal) < f x₀) :
@@ -205,10 +214,10 @@ section Pairing
 
 variable {F : Type*} [AddCommGroup F] [Module ℝ F] {B : E →ₗ[ℝ] F →ₗ[ℝ] ℝ}
 
-/-- **The Fenchel–Moreau theorem.** Let the pairing `B` represent every continuous linear
-functional on the locally convex space `E`. If `f : E → EReal` has convex real epigraph, is lower
-semicontinuous and never takes the value `⊥`, then `f` equals its biconjugate `f⋆⋆`, the second
-conjugate being taken for the transposed pairing. -/
+/-- *The Fenchel–Moreau theorem.* Let the pairing {lean}`B` represent every continuous linear
+functional on the locally convex space {lean}`E`. If {lean}`f : E → EReal` has convex real epigraph,
+is lower semicontinuous and never takes the value {lean}`(⊥ : EReal)`, then {lean}`f` equals its
+biconjugate $`f^{\star\star}`, the second conjugate being taken for the transposed pairing. -/
 theorem fenchelConjugate_flip_fenchelConjugate_eq (hB : ∀ ℓ : E →L[ℝ] ℝ, ∃ y, ∀ x, B x y = ℓ x)
     (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2}) (hlsc : LowerSemicontinuous f)
     (hbot : ∀ x, f x ≠ ⊥) : fenchelConjugate B.flip (fenchelConjugate B f) = f := by
@@ -219,10 +228,11 @@ theorem fenchelConjugate_flip_fenchelConjugate_eq (hB : ∀ ℓ : E →L[ℝ] �
   rw [← hx₀, ← hy]
   exact coe_add_le_fenchelConjugate_flip_fenchelConjugate B (fun x => (hy x).symm ▸ hle x) x₀
 
-/-- **The Fenchel–Moreau theorem, with its converse.** For a pairing `B` that represents every
-continuous linear functional on `E` and makes every functional `x ↦ B x y` continuous, a function
-`f : E → EReal` equals its biconjugate exactly when it has convex real epigraph, is lower
-semicontinuous, and either never takes the value `⊥` or is identically `⊥`. -/
+/-- *The Fenchel–Moreau theorem, with its converse.* For a pairing {lean}`B` that represents every
+continuous linear functional on {lean}`E` and makes every functional $`x \mapsto B x y` continuous,
+a function {lean}`f : E → EReal` equals its biconjugate exactly when it has convex real epigraph, is
+lower semicontinuous, and either never takes the value {lean}`(⊥ : EReal)` or is identically
+{lean}`(⊥ : EReal)`. -/
 theorem fenchelConjugate_flip_fenchelConjugate_eq_iff
     (hB : ∀ ℓ : E →L[ℝ] ℝ, ∃ y, ∀ x, B x y = ℓ x) (hBc : ∀ y, Continuous fun x => B x y) :
     fenchelConjugate B.flip (fenchelConjugate B f) = f ↔
@@ -251,9 +261,9 @@ theorem exists_innerₗ_eq {G : Type*} [NormedAddCommGroup G] [InnerProductSpace
   ⟨(InnerProductSpace.toDual ℝ G).symm ℓ, fun x => by
     rw [innerₗ_apply_apply, real_inner_comm, InnerProductSpace.toDual_symm_apply]⟩
 
-/-- **The Fenchel–Moreau theorem on a complete real inner product space.** A function
-`f : G → EReal` with convex real epigraph that is lower semicontinuous and never takes the value
-`⊥` is the conjugate of its conjugate for the inner product pairing. -/
+/-- *The Fenchel–Moreau theorem on a complete real inner product space.* A function
+{lean}`f : G → EReal` with convex real epigraph that is lower semicontinuous and never takes the
+value {lean}`(⊥ : EReal)` is the conjugate of its conjugate for the inner product pairing. -/
 theorem fenchelConjugate_innerₗ_fenchelConjugate_innerₗ {G : Type*} [NormedAddCommGroup G]
     [InnerProductSpace ℝ G] [CompleteSpace G] {f : G → EReal}
     (hf : Convex ℝ {p : G × ℝ | f p.1 ≤ p.2}) (hlsc : LowerSemicontinuous f)
@@ -278,7 +288,7 @@ open TauCeti
 
 /-- The extended-real conjugate of the real Legendre transform of a lower semicontinuous convex
 function on a complete real inner product space with finite conjugate recovers the original
-function, coerced to `EReal`. -/
+function, coerced to {name}`EReal`. -/
 theorem fenchelConjugate_coe_legendreTransformToReal (hH : ConvexOn ℝ Set.univ H)
     (hlsc : LowerSemicontinuous H)
     (hfin : ∀ q, fenchelConjugate (innerₗ G) (fun p ↦ (H p : EReal)) q ≠ ⊤) :
@@ -326,10 +336,11 @@ end ConvexOn
 
 namespace TauCeti
 
-/-- **A conjugate has its slopes in the closed convex set where its argument is finite.** On a
-real Hilbert space, let `g : G → EReal` be `⊤` off a closed convex set `K`, so that its conjugate
-`g⋆ x = ⨆ y ∈ K, (⟪y, x⟫ - g y)` is a supremum of affine functions with slopes in `K`. Then every
-subgradient of `g⋆` lies in `K`. -/
+/-- *A conjugate has its slopes in the closed convex set where its argument is finite.* On a real
+Hilbert space, let {lean}`g : G → EReal` be {lean}`(⊤ : EReal)` off a closed convex set {lean}`K`,
+so that its conjugate $`g^{\star}(x) = \sup_{y \in K} (\langle y, x \rangle - g(y))` is a supremum
+of affine functions with slopes in {lean}`K`. Then every subgradient of $`g^{\star}` lies in
+{lean}`K`. -/
 theorem subdifferential_fenchelConjugate_subset_of_eq_top {K : Set G}
     (hKc : Convex ℝ K) (hKcl : IsClosed K) {g : G → EReal} (hg : ∀ y ∉ K, g y = ⊤) (x : G) :
     subdifferential (innerₗ G) (fenchelConjugate (innerₗ G) g) x ⊆ K := by
@@ -360,11 +371,13 @@ theorem subdifferential_fenchelConjugate_subset_of_eq_top {K : Set G}
   norm_cast at hsub
   linarith
 
-/-- **Confining the slopes of a function to a closed convex set.** On a real Hilbert space, let
-`K` be closed and convex. Every `u : G → EReal` lies above a convex, lower semicontinuous `v`
-whose subgradients all lie in `K` and which keeps every subgradient of `u` that lies in `K`:
-`∂u(x) ∩ K ⊆ ∂v(x)` for every `x`. One such `v` is the conjugate of the function equal to `u⋆` on
-`K` and to `⊤` off `K`. -/
+/-- *Confining the slopes of a function to a closed convex set.* On a real Hilbert space, let
+{lean}`K` be closed and convex. Every {lean}`u : G → EReal` lies above a convex, lower
+semicontinuous $`v` whose subgradients all lie in {lean}`K` and which keeps every subgradient of
+{lean}`u` that lies in {lean}`K`: $`\partial u(x) \cap K \subseteq \partial v(x)` for every $`x`.
+One such $`v` is the conjugate of the function equal to $`u^{\star}` on {lean}`K` and to
+{lean}`(⊤ : EReal)` off {lean}`K`.
+-/
 theorem exists_le_subdifferential_subset (u : G → EReal) {K : Set G}
     (hKc : Convex ℝ K) (hKcl : IsClosed K) :
     ∃ v : G → EReal, Convex ℝ {p : G × ℝ | v p.1 ≤ p.2} ∧ LowerSemicontinuous v ∧ v ≤ u ∧

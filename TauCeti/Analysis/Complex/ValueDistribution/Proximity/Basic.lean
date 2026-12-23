@@ -8,53 +8,66 @@ module
 public import Mathlib.Analysis.Complex.ValueDistribution.Proximity.Basic
 public import TauCeti.Analysis.SpecialFunctions.Integrability.PosLog
 import TauCeti.MeasureTheory.Integral.Circle.Average
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Single-circle properties of the Nevanlinna proximity function
 
 Mathlib develops the arithmetic, inversion, and continuity properties of
-`ValueDistribution.proximity` under a global `Meromorphic f` or `Continuous f` hypothesis on `ℂ`.
-However, for a fixed radius `r`, `proximity f a r` depends only on the values of `f` along
-`sphere 0 |r|`. Functions meromorphic only on an open disc (such as `ball 0 1`, where boundary
-singularities prevent any global meromorphic extension) still satisfy
-`MeromorphicOn f (sphere 0 |r|)` on every interior circle, and are continuous on a neighbourhood of
-`sphere 0 |r|` at every radius whose circle avoids their poles.
+{name}`ValueDistribution.proximity` under a global
+{forward_lean (ns := TauCeti)}`Meromorphic (f : ℂ → ℂ)` or
+{forward_lean (ns := TauCeti)}`Continuous (f : ℂ → ℂ)` hypothesis on $`\mathbb{C}`. However, for a
+fixed radius $`r`, $`\operatorname{proximity}(f, a, r)` depends only on the values of $`f` along
+{forward_lean (ns := Metric)}`sphere (0 : ℂ) |r|`. Functions meromorphic only on an open disc (such
+as $`\operatorname{ball}(0, 1)`, where boundary singularities prevent any global meromorphic
+extension) still satisfy {forward_lean (ns := Metric)}`MeromorphicOn (f : ℂ → ℂ) (sphere 0 |r|)` on
+every interior circle, and are continuous on a neighbourhood of
+{forward_lean (ns := Metric)}`sphere (0 : ℂ) |r|` at every radius whose circle avoids their poles.
 
 This file localizes the single-circle proximity identities, bounds, and radial continuity to
-`CircleIntegrable`, `MeromorphicOn · (sphere 0 |r|)`, and `ContinuousOn` on a neighbourhood of
-`sphere 0 |r|`:
+{name}`CircleIntegrable`, {name}`MeromorphicOn` on $`\operatorname{sphere}(0, |r|)`, and
+{name}`ContinuousOn` on a neighbourhood of {forward_lean (ns := Metric)}`sphere (0 : ℂ) |r|`:
 
-* `TauCeti.proximity_neg_top`: negation invariance `proximity (-f) ⊤ = proximity f ⊤`.
-* `CircleIntegrable.abs_proximity_sub_const_sub_proximity_top_le` and
-  `MeromorphicOn.abs_proximity_sub_const_sub_proximity_top_le`: shifting `f` by `a₀` changes
-  `proximity · ⊤ r` by at most `log⁺ ‖a₀‖ + log 2`.
-* `CircleIntegrable.proximity_sum_top_le`, `TauCeti.proximity_sum_top_le`,
-  `CircleIntegrable.proximity_add_top_le`, and `MeromorphicOn.proximity_add_top_le`: subadditivity
-  of `proximity · ⊤ r` up to `log #s` / `log 2`.
-* `CircleIntegrable.proximity_smul_top_le`, `CircleIntegrable.proximity_mul_top_le`,
-  `MeromorphicOn.proximity_smul_top_le`, and `MeromorphicOn.proximity_mul_top_le`: subadditivity of
-  `proximity · ⊤ r` under products and scalar multiplication.
-* `CircleIntegrable.abs_proximity_top_sub_proximity_const_smul_top_le` and
-  `MeromorphicOn.abs_proximity_top_sub_proximity_const_smul_top_le`: scaling by `s ≠ 0` changes
-  `proximity · ⊤ r` by at most `log⁺ ‖s‖ + log⁺ ‖s⁻¹‖`.
-* `MeromorphicOn.proximity_top_sub_proximity_inv_top_eq_circleAverage`: on `sphere 0 |r|`,
-  `proximity f ⊤ r - proximity f⁻¹ ⊤ r = circleAverage (Real.log ‖f ·‖) 0 r`.
-* `ContinuousOn.continuousAt_proximity_top`: local radial continuity of
-  `ValueDistribution.proximity g ⊤` at `R` when `g` is continuous on a neighbourhood of
-  `sphere 0 |R|` (including across interior poles and boundary zeros).
+* {forward}`TauCeti.proximity_neg_top`: negation invariance
+  $`\operatorname{proximity}(-f) \top = \operatorname{proximity}(f) \top`.
+* {forward}`CircleIntegrable.abs_proximity_sub_const_sub_proximity_top_le` and
+  {forward}`MeromorphicOn.abs_proximity_sub_const_sub_proximity_top_le`: shifting $`f` by $`a_0`
+  changes $`\operatorname{proximity}(\cdot, \top, r)` by at most $`\log^+ \|a_0\| + \log 2`.
+* {forward}`CircleIntegrable.proximity_sum_top_le`, {forward}`TauCeti.proximity_sum_top_le`,
+  {forward}`CircleIntegrable.proximity_add_top_le`, and
+  {forward}`MeromorphicOn.proximity_add_top_le`: subadditivity of
+  $`\operatorname{proximity}(\cdot, \top, r)` up to $`\log \#s` / $`\log 2`.
+* {forward}`CircleIntegrable.proximity_smul_top_le`,
+  {forward}`CircleIntegrable.proximity_mul_top_le`, {forward}`MeromorphicOn.proximity_smul_top_le`,
+  and {forward}`MeromorphicOn.proximity_mul_top_le`: subadditivity of
+  $`\operatorname{proximity}(\cdot, \top, r)` under products and scalar multiplication.
+* {forward}`CircleIntegrable.abs_proximity_top_sub_proximity_const_smul_top_le` and
+  {forward}`MeromorphicOn.abs_proximity_top_sub_proximity_const_smul_top_le`: scaling by $`s \ne 0`
+  changes $`\operatorname{proximity}(\cdot, \top, r)` by at most
+  $`\log^+ \|s\| + \log^+ \|s^{-1}\|`.
+* {forward}`MeromorphicOn.proximity_top_sub_proximity_inv_top_eq_circleAverage`: on
+  {forward_lean (ns := Metric)}`sphere (0 : ℂ) |r|`,
+  $`\operatorname{proximity}(f, \top, r) - \operatorname{proximity}(f^{-1}, \top, r) = \operatorname{circleAverage}(\log \|f(\cdot)\|, 0, r)`.
+* {forward}`ContinuousOn.continuousAt_proximity_top`: local radial continuity of
+  {forward_lean (ns := TauCeti)}`ValueDistribution.proximity (g : ℂ → ℂ) ⊤` at $`R` when $`g` is
+  continuous on a neighbourhood of {forward_lean (ns := Metric)}`sphere (0 : ℂ) |R|` (including
+  across interior poles and boundary zeros).
 
 ## Implementation notes
 
 The arithmetic and reciprocal statements localize the global theorems in
-`Mathlib.Analysis.Complex.ValueDistribution.Proximity.Basic` (by Stefan Kebekus) from `Meromorphic`
-on `ℂ` to circle integrability and `MeromorphicOn` on `sphere 0 |r|`. Local radial continuity
-delegates to `ContinuousOn.continuousAt_circleAverage`.
+{module}`Mathlib.Analysis.Complex.ValueDistribution.Proximity.Basic` (by Stefan Kebekus) from
+{name}`Meromorphic` on $`\mathbb{C}` to circle integrability and {name}`MeromorphicOn` on
+{forward_lean (ns := Metric)}`sphere (0 : ℂ) |r|`. Local radial continuity delegates to
+{name}`ContinuousOn.continuousAt_circleAverage`.
 
 ## References
 
-* F. Calegari, V. Dimitrov, Y. Tang, *The unbounded denominators conjecture*, J. Amer. Math. Soc.
-  **38** (2025), 627–702, §6.1.
-* S. Lang, *Introduction to Complex Hyperbolic Spaces*, Springer, 1987, §VI.2.
+* F. Calegari, V. Dimitrov, Y. Tang, _The unbounded denominators conjecture_, J. Amer. Math. Soc.
+  *38* (2025), 627–702, §6.1.
+* S. Lang, _Introduction to Complex Hyperbolic Spaces_, Springer, 1987, §VI.2.
 -/
 
 open scoped Finset Topology
@@ -65,7 +78,7 @@ open Filter MeasureTheory Metric Real Set
 
 namespace TauCeti
 
-/-- Negating a function leaves `ValueDistribution.proximity · ⊤` unchanged. -/
+/-- Negating a function leaves {name}`ValueDistribution.proximity` $`(\cdot, \top)` unchanged. -/
 @[to_fun (attr := simp) proximity_fun_neg_top]
 theorem proximity_neg_top {E : Type*} [NormedAddCommGroup E] (f : ℂ → E) :
     ValueDistribution.proximity (-f) ⊤ = ValueDistribution.proximity f ⊤ := by
@@ -78,9 +91,9 @@ section CircleIntegrable
 
 variable {E : Type*} [NormedAddCommGroup E] {r : ℝ}
 
-/-- Shifting `f` by a constant `a₀` changes `ValueDistribution.proximity · ⊤ r` by at most
-`log⁺ ‖a₀‖ + log 2`, assuming only circle integrability of `log⁺ ‖f‖` and `log⁺ ‖f - a₀‖` on
-`sphere 0 |r|`. -/
+/-- Shifting {lean}`f` by a constant {lean}`a₀` changes {name}`ValueDistribution.proximity`
+$`(\cdot, \top, r)` by at most {lean}`log⁺ ‖a₀‖ + log 2`, assuming only circle integrability of
+$`\log^+ \|f\|` and $`\log^+ \|f - a_0\|` on {lean}`sphere 0 |r|`. -/
 theorem CircleIntegrable.abs_proximity_sub_const_sub_proximity_top_le {f : ℂ → E} {a₀ : E}
     (hf : CircleIntegrable (fun z ↦ log⁺ ‖f z‖) 0 r)
     (hfa : CircleIntegrable (fun z ↦ log⁺ ‖f z - a₀‖) 0 r) :
@@ -95,8 +108,8 @@ theorem CircleIntegrable.abs_proximity_sub_const_sub_proximity_top_le {f : ℂ �
     simp only [sub_neg_eq_add, sub_add_cancel, norm_neg] at hbound
     linarith
 
-/-- Single-circle finite-sum bound for `ValueDistribution.proximity · ⊤` under circle integrability
-of `log⁺` of the sum and of each summand. -/
+/-- Single-circle finite-sum bound for {name}`ValueDistribution.proximity` $`(\cdot, \top)` under
+circle integrability of $`\log^+` of the sum and of each summand. -/
 theorem CircleIntegrable.proximity_sum_top_le {α : Type*} {s : Finset α} {f : α → ℂ → E}
     (hsum : CircleIntegrable (fun z ↦ log⁺ ‖∑ a ∈ s, f a z‖) 0 r)
     (hf : ∀ a ∈ s, CircleIntegrable (fun z ↦ log⁺ ‖f a z‖) 0 r) :
@@ -117,8 +130,8 @@ theorem CircleIntegrable.proximity_sum_top_le {α : Type*} {s : Finset α} {f : 
       ext z
       simp
 
-/-- Single-circle binary-sum bound for `ValueDistribution.proximity · ⊤` under circle
-integrability. -/
+/-- Single-circle binary-sum bound for {name}`ValueDistribution.proximity` $`(\cdot, \top)` under
+circle integrability. -/
 @[to_fun proximity_fun_add_top_le]
 theorem CircleIntegrable.proximity_add_top_le {f₁ f₂ : ℂ → E}
     (hf₁ : CircleIntegrable (fun z ↦ log⁺ ‖f₁ z‖) 0 r)
@@ -137,8 +150,8 @@ theorem CircleIntegrable.proximity_add_top_le {f₁ f₂ : ℂ → E}
     · exact hf₂
   simpa [Fin.sum_univ_two] using hsum_int.proximity_sum_top_le hmem
 
-/-- Single-circle scalar-product bound for `ValueDistribution.proximity · ⊤` under circle
-integrability. -/
+/-- Single-circle scalar-product bound for {name}`ValueDistribution.proximity` $`(\cdot, \top)`
+under circle integrability. -/
 @[to_fun proximity_fun_smul_top_le]
 theorem CircleIntegrable.proximity_smul_top_le [NormedSpace ℂ E] {f₁ : ℂ → ℂ} {f₂ : ℂ → E}
     (hf₁ : CircleIntegrable (fun z ↦ log⁺ ‖f₁ z‖) 0 r)
@@ -152,7 +165,8 @@ theorem CircleIntegrable.proximity_smul_top_le [NormedSpace ℂ E] {f₁ : ℂ �
   simp only [Pi.smul_apply', norm_smul, Pi.add_apply]
   exact posLog_mul
 
-/-- Single-circle product bound for `ValueDistribution.proximity · ⊤` under circle integrability. -/
+/-- Single-circle product bound for {name}`ValueDistribution.proximity` $`(\cdot, \top)` under
+circle integrability. -/
 @[to_fun proximity_fun_mul_top_le]
 theorem CircleIntegrable.proximity_mul_top_le {f₁ f₂ : ℂ → ℂ}
     (hf₁ : CircleIntegrable (fun z ↦ log⁺ ‖f₁ z‖) 0 r)
@@ -162,8 +176,10 @@ theorem CircleIntegrable.proximity_mul_top_le {f₁ f₂ : ℂ → ℂ}
       ValueDistribution.proximity f₁ ⊤ r + ValueDistribution.proximity f₂ ⊤ r :=
   hf₁.proximity_smul_top_le hf₂ hmul
 
-/-- Scaling `f` by a nonzero constant `s : ℂ` changes `ValueDistribution.proximity · ⊤ r` by at most
-`log⁺ ‖s‖ + log⁺ ‖s⁻¹‖`, assuming circle integrability of `log⁺ ‖f‖` and `log⁺ ‖s • f‖`. -/
+/-- Scaling {lean}`f` by a nonzero constant $`s : \mathbb{C}` changes
+{name}`ValueDistribution.proximity` $`(\cdot, \top, r)` by at most
+$`\log^+ \|s\| + \log^+ \|s^{-1}\|`, assuming circle integrability of $`\log^+ \|f\|` and
+$`\log^+ \|s \cdot f\|`. -/
 @[to_fun abs_proximity_top_sub_proximity_fun_const_smul_top_le]
 theorem CircleIntegrable.abs_proximity_top_sub_proximity_const_smul_top_le [NormedSpace ℂ E]
     {f : ℂ → E} {s : ℂ} (hf : CircleIntegrable (fun z ↦ log⁺ ‖f z‖) 0 r)
@@ -185,9 +201,10 @@ section MeromorphicOn
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] {r : ℝ}
 
-/-- Local version of `ValueDistribution.proximity_sum_top_le`: if every `f a` (`a ∈ s`) is
-meromorphic on `sphere 0 |r|`, then
-`proximity (∑ a ∈ s, f a) ⊤ r ≤ ∑ a ∈ s, proximity (f a) ⊤ r + log #s`. -/
+/-- Local version of {name}`ValueDistribution.proximity_sum_top_le`: if every $`f(a)` ($`a \in s`)
+is meromorphic on {lean}`sphere 0 |r|`, then
+{lean}`ValueDistribution.proximity (∑ a ∈ s, f a) ⊤ r ≤ ∑ a ∈ s, ValueDistribution.proximity (f a) ⊤ r + log #s`.
+-/
 theorem TauCeti.proximity_sum_top_le {α : Type*} (s : Finset α) (f : α → ℂ → E)
     (hf : ∀ a ∈ s, MeromorphicOn (f a) (sphere 0 |r|)) :
     ValueDistribution.proximity (∑ a ∈ s, f a) ⊤ r ≤
@@ -197,8 +214,9 @@ theorem TauCeti.proximity_sum_top_le {α : Type*} (s : Finset α) (f : α → �
     simpa only [Finset.sum_apply] using hsum.circleIntegrable_posLog_norm
   exact hsum_int.proximity_sum_top_le fun a ha ↦ (hf a ha).circleIntegrable_posLog_norm
 
-/-- If `f : ℂ → E` is meromorphic on `sphere 0 |r|`, then
-`|proximity (f · - a₀) ⊤ r - proximity f ⊤ r| ≤ log⁺ ‖a₀‖ + log 2`. -/
+/-- If $`f : \mathbb{C} \to E` is meromorphic on {lean}`sphere 0 |r|`, then
+{lean}`|ValueDistribution.proximity (f · - a₀) ⊤ r - ValueDistribution.proximity f ⊤ r| ≤ log⁺ ‖a₀‖ + log 2`.
+-/
 theorem MeromorphicOn.abs_proximity_sub_const_sub_proximity_top_le {f : ℂ → E}
     (hf : MeromorphicOn f (sphere 0 |r|)) (a₀ : E) :
     |ValueDistribution.proximity (fun z ↦ f z - a₀) ⊤ r - ValueDistribution.proximity f ⊤ r| ≤
@@ -206,8 +224,10 @@ theorem MeromorphicOn.abs_proximity_sub_const_sub_proximity_top_le {f : ℂ → 
   hf.circleIntegrable_posLog_norm.abs_proximity_sub_const_sub_proximity_top_le
     (hf.sub (MeromorphicOn.const a₀)).circleIntegrable_posLog_norm
 
-/-- Local version of `ValueDistribution.proximity_add_top_le`: if `f₁` and `f₂` are meromorphic on
-`sphere 0 |r|`, then `proximity (f₁ + f₂) ⊤ r ≤ proximity f₁ ⊤ r + proximity f₂ ⊤ r + log 2`. -/
+/-- Local version of {name}`ValueDistribution.proximity_add_top_le`: if {lean}`f₁` and {lean}`f₂`
+are meromorphic on {lean}`sphere 0 |r|`, then
+$`\operatorname{proximity}(f_1 + f_2) \top r \le \operatorname{proximity}(f_1) \top r + \operatorname{proximity}(f_2) \top r + \log 2`.
+-/
 @[to_fun proximity_fun_add_top_le]
 theorem MeromorphicOn.proximity_add_top_le {f₁ f₂ : ℂ → E}
     (hf₁ : MeromorphicOn f₁ (sphere 0 |r|)) (hf₂ : MeromorphicOn f₂ (sphere 0 |r|)) :
@@ -216,9 +236,11 @@ theorem MeromorphicOn.proximity_add_top_le {f₁ f₂ : ℂ → E}
   hf₁.circleIntegrable_posLog_norm.proximity_add_top_le hf₂.circleIntegrable_posLog_norm
     (hf₁.add hf₂).circleIntegrable_posLog_norm
 
-/-- Local version of `ValueDistribution.proximity_smul_top_le`: if `f₁ : ℂ → ℂ` and `f₂ : ℂ → E` are
-meromorphic on `sphere 0 |r|`, then
-`proximity (f₁ • f₂) ⊤ r ≤ proximity f₁ ⊤ r + proximity f₂ ⊤ r`. -/
+/-- Local version of {name}`ValueDistribution.proximity_smul_top_le`: if
+$`f_1 : \mathbb{C} \to \mathbb{C}` and $`f_2 : \mathbb{C} \to E` are meromorphic on
+{lean}`sphere 0 |r|`, then
+$`\operatorname{proximity}(f_1 \cdot f_2) \top r \le \operatorname{proximity}(f_1) \top r + \operatorname{proximity}(f_2) \top r`.
+-/
 @[to_fun proximity_fun_smul_top_le]
 theorem MeromorphicOn.proximity_smul_top_le {f₁ : ℂ → ℂ} {f₂ : ℂ → E}
     (hf₁ : MeromorphicOn f₁ (sphere 0 |r|)) (hf₂ : MeromorphicOn f₂ (sphere 0 |r|)) :
@@ -227,8 +249,10 @@ theorem MeromorphicOn.proximity_smul_top_le {f₁ : ℂ → ℂ} {f₂ : ℂ →
   hf₁.circleIntegrable_posLog_norm.proximity_smul_top_le hf₂.circleIntegrable_posLog_norm
     (hf₁.smul hf₂).circleIntegrable_posLog_norm
 
-/-- Local version of `ValueDistribution.proximity_mul_top_le`: if `f₁, f₂ : ℂ → ℂ` are meromorphic
-on `sphere 0 |r|`, then `proximity (f₁ * f₂) ⊤ r ≤ proximity f₁ ⊤ r + proximity f₂ ⊤ r`. -/
+/-- Local version of {name}`ValueDistribution.proximity_mul_top_le`: if
+$`f_1, f_2 : \mathbb{C} \to \mathbb{C}` are meromorphic on {lean}`sphere 0 |r|`, then
+$`\operatorname{proximity}(f_1 \cdot f_2) \top r \le \operatorname{proximity}(f_1) \top r + \operatorname{proximity}(f_2) \top r`.
+-/
 @[to_fun proximity_fun_mul_top_le]
 theorem MeromorphicOn.proximity_mul_top_le {f₁ f₂ : ℂ → ℂ}
     (hf₁ : MeromorphicOn f₁ (sphere 0 |r|)) (hf₂ : MeromorphicOn f₂ (sphere 0 |r|)) :
@@ -236,9 +260,10 @@ theorem MeromorphicOn.proximity_mul_top_le {f₁ f₂ : ℂ → ℂ}
       ValueDistribution.proximity f₁ ⊤ r + ValueDistribution.proximity f₂ ⊤ r :=
   hf₁.proximity_smul_top_le hf₂
 
-/-- Local version of `ValueDistribution.proximity_top_sub_proximity_const_smul_top_le`: if
-`f : ℂ → E` is meromorphic on `sphere 0 |r|` and `s ≠ 0`, then
-`|proximity f ⊤ r - proximity (s • f) ⊤ r| ≤ log⁺ ‖s‖ + log⁺ ‖s⁻¹‖`. -/
+/-- Local version of {name}`ValueDistribution.proximity_top_sub_proximity_const_smul_top_le`: if
+$`f : \mathbb{C} \to E` is meromorphic on {lean}`sphere 0 |r|` and $`s \ne 0`, then
+{lean}`|ValueDistribution.proximity f ⊤ r - ValueDistribution.proximity (s • f) ⊤ r| ≤ log⁺ ‖s‖ + log⁺ ‖s⁻¹‖`.
+-/
 @[to_fun abs_proximity_top_sub_proximity_fun_const_smul_top_le]
 theorem MeromorphicOn.abs_proximity_top_sub_proximity_const_smul_top_le {f : ℂ → E} {s : ℂ}
     (hf : MeromorphicOn f (sphere 0 |r|)) (hs : s ≠ 0) :
@@ -247,9 +272,10 @@ theorem MeromorphicOn.abs_proximity_top_sub_proximity_const_smul_top_le {f : ℂ
   hf.circleIntegrable_posLog_norm.abs_proximity_top_sub_proximity_const_smul_top_le
     ((MeromorphicOn.const s).smul hf).circleIntegrable_posLog_norm hs
 
-/-- Local version of `ValueDistribution.proximity_sub_proximity_inv_eq_circleAverage`: if `f` is
-meromorphic on `sphere 0 |r|`, then `proximity f ⊤ r - proximity f⁻¹ ⊤ r` equals the circle average
-of `Real.log ‖f ·‖` on `sphere 0 |r|`. -/
+/-- Local version of {name}`ValueDistribution.proximity_sub_proximity_inv_eq_circleAverage`: if
+{lean}`f` is meromorphic on {lean}`sphere 0 |r|`, then
+$`\operatorname{proximity}(f) \top r - \operatorname{proximity}(f^{-1}) \top r` equals the circle
+average of {lean}`(Real.log ‖f ·‖)` on {lean}`sphere 0 |r|`. -/
 @[to_fun proximity_top_sub_proximity_fun_inv_top_eq_circleAverage]
 theorem MeromorphicOn.proximity_top_sub_proximity_inv_top_eq_circleAverage {f : ℂ → ℂ}
     (hf : MeromorphicOn f (sphere 0 |r|)) :
@@ -261,9 +287,10 @@ theorem MeromorphicOn.proximity_top_sub_proximity_inv_top_eq_circleAverage {f : 
 
 end MeromorphicOn
 
-/-- If `g : ℂ → E` is continuous on a set `s` that is a neighbourhood of `sphere 0 |R|`, then its
-Nevanlinna proximity function `ValueDistribution.proximity g ⊤` is continuous at `R` (including
-when `g` has poles inside `ball 0 |R|` or zeros on `sphere 0 |R|`). -/
+/-- If $`g : \mathbb{C} \to E` is continuous on a set {lean}`s` that is a neighbourhood of
+{lean}`sphere 0 |R|`, then its Nevanlinna proximity function {lean}`ValueDistribution.proximity g ⊤`
+is continuous at {lean}`R` (including when {lean}`g` has poles inside {lean}`ball 0 |R|` or zeros on
+{lean}`sphere 0 |R|`). -/
 theorem ContinuousOn.continuousAt_proximity_top {E : Type*} [NormedAddCommGroup E]
     {g : ℂ → E} {s : Set ℂ} {R : ℝ} (hg : ContinuousOn g s) (hs : s ∈ 𝓝ˢ (sphere 0 |R|)) :
     ContinuousAt (ValueDistribution.proximity g ⊤) R := by

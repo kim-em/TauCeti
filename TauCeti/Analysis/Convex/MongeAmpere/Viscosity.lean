@@ -9,67 +9,72 @@ public import TauCeti.Analysis.Convex.MongeAmpere.Comparison
 import TauCeti.Analysis.InnerProductSpace.Coercive
 import TauCeti.Analysis.Normed.Operator.Determinant
 import Mathlib.Analysis.InnerProductSpace.Calculus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Viscosity solutions of the Monge–Ampère equation
 
-Let `Ω` be an open subset of a finite-dimensional real inner product space `E` and `f : E → ℝ`.
-Besides the Aleksandrov (measure) sense `MA_u = f dx` of the Monge–Ampère equation
-`det D²u = f`, a convex function `u` can solve it in the *viscosity* sense, which tests the
-equation against `C²` convex functions touching `u` at a point:
+Let $`\Omega` be an open subset of a finite-dimensional real inner product space $`E` and
+$`f : E \to \mathbb{R}`. Besides the Aleksandrov (measure) sense `MA_u = f dx` of the Monge–Ampère
+equation $`\det D^2u = f`, a convex function $`u` can solve it in the _viscosity_ sense, which tests
+the equation against $`C^2` convex functions touching $`u` at a point:
 
-* `u` is a **viscosity subsolution** if, whenever a convex function `φ` of class `C²` near
-  `x₀ ∈ Ω` touches `u` from above at `x₀` (`u - φ` has a local maximum at `x₀`), then
-  `f x₀ ≤ det D²φ(x₀)`;
-* `u` is a **viscosity supersolution** if, whenever such a `φ` touches `u` from below at `x₀`
-  (`u - φ` has a local minimum at `x₀`), then `det D²φ(x₀) ≤ f x₀`;
-* `u` is a **viscosity solution** if it is both.
+* $`u` is a *viscosity subsolution* if, whenever a convex function $`\varphi` of class $`C^2` near
+  $`x_0 \in \Omega` touches $`u` from above at $`x_0` ($`u - \varphi` has a local maximum at
+  $`x_0`), then $`f x_0 \le \det D^2\varphi(x_0)`;
+* $`u` is a *viscosity supersolution* if, whenever such a $`\varphi` touches $`u` from below at
+  $`x_0` ($`u - \varphi` has a local minimum at $`x_0`), then $`\det D^2\varphi(x_0) \le f x_0`;
+* $`u` is a *viscosity solution* if it is both.
 
-Here `D²φ(x₀)` is the derivative of the gradient `∇ φ` at `x₀`, an endomorphism of `E`. The test
-functions are required to be convex only near `x₀`, so the class of test functions is at least as
-large as that of convex `C²` functions on `Ω`.
+Here $`D^2\varphi(x_0)` is the derivative of the gradient $`\nabla \varphi` at $`x_0`, an
+endomorphism of $`E`. The test functions are required to be convex only near $`x_0`, so the class of
+test functions is at least as large as that of convex $`C^2` functions on $`\Omega`.
 
-Aleksandrov solutions are viscosity solutions. If `u` is convex on `Ω`, `f` is continuous on `Ω`,
-and `f dx ≤ MA_u`, then `u` is a viscosity subsolution; if `MA_u ≤ f dx` and `f ≥ 0`, it is a
-viscosity supersolution. The proof compares `u` with a quadratic perturbation
-`ψ = φ + (t / 2) ‖x - x₀‖² + c` of a test function on a small ball around `x₀`. If the viscosity
-inequality failed at `x₀`, then for a suitable small `t` the Hessian `D²φ + t` of `ψ` is positive
-and its determinant lies strictly on the wrong side of `f` near `x₀`, so `ψ` is convex there and
-its Monge–Ampère measure `det (D²φ + t) dx` compares with `MA_u`. The constant `c` makes `ψ` lie
-strictly on one side of `u` on the boundary sphere and strictly on the other side at the centre,
-which contradicts the comparison principle
-(`TauCeti.le_of_mongeAmpereMeasure_le_of_le_frontier`).
+Aleksandrov solutions are viscosity solutions. If $`u` is convex on $`\Omega`, $`f` is continuous on
+$`\Omega`, and `f dx ≤ MA_u`, then $`u` is a viscosity subsolution; if `MA_u ≤ f dx` and $`f \ge 0`,
+it is a viscosity supersolution. The proof compares $`u` with a quadratic perturbation
+`ψ = φ + (t / 2) ‖x - x₀‖² + c` of a test function on a small ball around $`x_0`. If the viscosity
+inequality failed at $`x_0`, then for a suitable small $`t` the Hessian $`D^2\varphi + t` of $`\psi`
+is positive and its determinant lies strictly on the wrong side of $`f` near $`x_0`, so $`\psi` is
+convex there and its Monge–Ampère measure $`\det (D^2\varphi + t) dx` compares with `MA_u`. The
+constant $`c` makes $`\psi` lie strictly on one side of $`u` on the boundary sphere and strictly on
+the other side at the centre, which contradicts the comparison principle
+({name}`TauCeti.le_of_mongeAmpereMeasure_le_of_le_frontier`).
 
-For a convex function of class `C²` the viscosity sense agrees with the classical one: it is a
-viscosity solution exactly when `det D²u = f` at every point of `Ω`. One direction tests the
-equation with `φ = u`; the other goes through the Aleksandrov measure `MA_u = det (D²u) dx`.
+For a convex function of class $`C^2` the viscosity sense agrees with the classical one: it is a
+viscosity solution exactly when $`\det D^2u = f` at every point of $`\Omega`. One direction tests
+the equation with $`\varphi = u`; the other goes through the Aleksandrov measure
+`MA_u = det (D²u) dx`.
 
 ## Main definitions
 
 * `TauCeti.IsMongeAmpereViscositySubsolution Ω u f`,
   `TauCeti.IsMongeAmpereViscositySupersolution Ω u f` and
   `TauCeti.IsMongeAmpereViscositySolution Ω u f`: viscosity sub-, super- and solutions of
-  `det D²u = f` on `Ω`.
+  $`\det D^2u = f` on $`\Omega`.
 
 ## Main statements
 
-* `TauCeti.IsMongeAmpereViscositySubsolution.mono`, `.mono_rhs` and their supersolution and
-  solution counterparts: the predicates restrict to subsets of `Ω`, and sub- (super-) solutions
-  stay so for smaller (larger) right-hand sides;
-* `TauCeti.isMongeAmpereViscositySubsolution_of_withDensity_le_mongeAmpereMeasure` and
-  `TauCeti.isMongeAmpereViscositySupersolution_of_mongeAmpereMeasure_le_withDensity`: Aleksandrov
-  sub- and supersolutions with continuous right-hand side (and `f ≥ 0` for supersolutions) are
-  viscosity sub- and supersolutions;
-* `TauCeti.isMongeAmpereViscositySolution_of_mongeAmpereMeasure_eq`: **an Aleksandrov solution of
-  `MA_u = f dx` with `f ≥ 0` continuous is a viscosity solution**;
-* `TauCeti.isMongeAmpereViscositySolution_iff_forall_det_eq`: a convex `C²` function is a
+* {forward}`TauCeti.IsMongeAmpereViscositySubsolution.mono`,
+  {forward}`TauCeti.IsMongeAmpereViscositySubsolution.mono_rhs` and their supersolution and solution
+  counterparts: the predicates restrict to subsets of $`\Omega`, and sub- (super-) solutions stay so
+  for smaller (larger) right-hand sides;
+* {forward}`TauCeti.isMongeAmpereViscositySubsolution_of_withDensity_le_mongeAmpereMeasure` and
+  {forward}`TauCeti.isMongeAmpereViscositySupersolution_of_mongeAmpereMeasure_le_withDensity`:
+  Aleksandrov sub- and supersolutions with continuous right-hand side (and $`f \ge 0` for
+  supersolutions) are viscosity sub- and supersolutions;
+* {forward}`TauCeti.isMongeAmpereViscositySolution_of_mongeAmpereMeasure_eq`: *an Aleksandrov
+  solution of `MA_u = f dx` with $`f \ge 0` continuous is a viscosity solution*;
+* {forward}`TauCeti.isMongeAmpereViscositySolution_iff_forall_det_eq`: a convex $`C^2` function is a
   viscosity solution exactly when it is a classical solution.
 
 ## References
 
-* C. E. Gutiérrez, *The Monge–Ampère Equation*, 2nd ed., Progress in Nonlinear Differential
+* C. E. Gutiérrez, _The Monge–Ampère Equation_, 2nd ed., Progress in Nonlinear Differential
   Equations and Their Applications 89, Birkhäuser, 2016, §1.3.
-* A. Figalli, *The Monge–Ampère Equation and Its Applications*, Zurich Lectures in Advanced
+* A. Figalli, _The Monge–Ampère Equation and Its Applications_, Zurich Lectures in Advanced
   Mathematics, EMS, 2017, Chapter 2.
 -/
 
@@ -84,36 +89,38 @@ section Defs
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
 
-/-- `u` is a **viscosity subsolution** of the Monge–Ampère equation `det D²u = f` on `Ω`: whenever
-a function `φ`, of class `C²` at `x₀ ∈ Ω` and convex on a neighbourhood of `x₀`, touches `u` from
-above at `x₀` (that is, `u - φ` has a local maximum at `x₀`), the Hessian of `φ` satisfies
-`f x₀ ≤ det D²φ(x₀)`. The Hessian is the derivative of the gradient `∇ φ` at `x₀`. -/
+/-- {lean}`u` is a *viscosity subsolution* of the Monge–Ampère equation $`\det D^2u = f` on
+{lean}`Ω`: whenever a function $`\varphi`, of class $`C^2` at $`x_0 \in \Omega` and convex on a
+neighbourhood of $`x_0`, touches {lean}`u` from above at $`x_0` (that is, $`u - \varphi` has a local
+maximum at $`x_0`), the Hessian of $`\varphi` satisfies $`f x_0 \le \det D^2\varphi(x_0)`. The
+Hessian is the derivative of the gradient $`\nabla \varphi` at $`x_0`. -/
 structure IsMongeAmpereViscositySubsolution (Ω : Set E) (u f : E → ℝ) : Prop where
-  /-- The viscosity inequality `f x₀ ≤ det D²φ(x₀)` for a convex `C²` test function `φ`
-  touching `u` from above at `x₀`. -/
+  /-- The viscosity inequality $`f x_0 \le \det D^2\varphi(x_0)` for a convex $`C^2` test function
+  {lean}`φ` touching {lean}`u` from above at {lean}`x₀`. -/
   le_det ⦃x₀ : E⦄ (hx₀ : x₀ ∈ Ω) ⦃φ : E → ℝ⦄ (hφ : ContDiffAt ℝ 2 φ x₀)
     (hφc : ∃ s ∈ 𝓝 x₀, ConvexOn ℝ s φ) (hmax : IsLocalMax (fun x => u x - φ x) x₀) :
     f x₀ ≤ (fderiv ℝ (∇ φ) x₀).det
 
-/-- `u` is a **viscosity supersolution** of the Monge–Ampère equation `det D²u = f` on `Ω`:
-whenever a function `φ`, of class `C²` at `x₀ ∈ Ω` and convex on a neighbourhood of `x₀`, touches
-`u` from below at `x₀` (that is, `u - φ` has a local minimum at `x₀`), the Hessian of `φ`
-satisfies `det D²φ(x₀) ≤ f x₀`. The Hessian is the derivative of the gradient `∇ φ` at `x₀`. -/
+/-- {lean}`u` is a *viscosity supersolution* of the Monge–Ampère equation $`\det D^2u = f` on
+{lean}`Ω`: whenever a function $`\varphi`, of class $`C^2` at $`x_0 \in \Omega` and convex on a
+neighbourhood of $`x_0`, touches {lean}`u` from below at $`x_0` (that is, $`u - \varphi` has a local
+minimum at $`x_0`), the Hessian of $`\varphi` satisfies $`\det D^2\varphi(x_0) \le f x_0`. The
+Hessian is the derivative of the gradient $`\nabla \varphi` at $`x_0`. -/
 structure IsMongeAmpereViscositySupersolution (Ω : Set E) (u f : E → ℝ) : Prop where
-  /-- The viscosity inequality `det D²φ(x₀) ≤ f x₀` for a convex `C²` test function `φ`
-  touching `u` from below at `x₀`. -/
+  /-- The viscosity inequality $`\det D^2\varphi(x_0) \le f x_0` for a convex $`C^2` test function
+  {lean}`φ` touching {lean}`u` from below at {lean}`x₀`. -/
   det_le ⦃x₀ : E⦄ (hx₀ : x₀ ∈ Ω) ⦃φ : E → ℝ⦄ (hφ : ContDiffAt ℝ 2 φ x₀)
     (hφc : ∃ s ∈ 𝓝 x₀, ConvexOn ℝ s φ) (hmin : IsLocalMin (fun x => u x - φ x) x₀) :
     (fderiv ℝ (∇ φ) x₀).det ≤ f x₀
 
-/-- `u` is a **viscosity solution** of the Monge–Ampère equation `det D²u = f` on `Ω`: it is both a
-viscosity subsolution and a viscosity supersolution.
+/-- {lean}`u` is a *viscosity solution* of the Monge–Ampère equation $`\det D^2u = f` on {lean}`Ω`:
+it is both a viscosity subsolution and a viscosity supersolution.
 
-Convexity and continuity of `u` are not part of the predicate. The usual notion, a convex
-viscosity solution, is this predicate together with `ConvexOn ℝ Ω u`, which the results below
-assume. Without it the test-function conditions can hold vacuously: when `E` is nontrivial, no
-convex test function touches a strictly concave `u` from below, so `u x = 1 - ‖x‖ ^ 2` passes
-the supersolution test for every `f`. -/
+Convexity and continuity of {lean}`u` are not part of the predicate. The usual notion, a convex
+viscosity solution, is this predicate together with {lean}`ConvexOn ℝ Ω u`, which the results below
+assume. Without it the test-function conditions can hold vacuously: when {lean}`E` is nontrivial, no
+convex test function touches a strictly concave {lean}`u` from below, so $`u x = 1 - \|x\|^2` passes
+the supersolution test for every {lean}`f`. -/
 structure IsMongeAmpereViscositySolution (Ω : Set E) (u f : E → ℝ) : Prop
     extends IsMongeAmpereViscositySubsolution Ω u f, IsMongeAmpereViscositySupersolution Ω u f
 
@@ -121,13 +128,13 @@ namespace IsMongeAmpereViscositySubsolution
 
 variable {Ω Ω' : Set E} {u f f' : E → ℝ}
 
-/-- A viscosity subsolution on `Ω` is a viscosity subsolution on every subset of `Ω`. -/
+/-- A viscosity subsolution on {lean}`Ω` is a viscosity subsolution on every subset of {lean}`Ω`. -/
 theorem mono (h : IsMongeAmpereViscositySubsolution Ω u f) (hΩ' : Ω' ⊆ Ω) :
     IsMongeAmpereViscositySubsolution Ω' u f :=
   ⟨fun _ hx₀ _ hφ hφc hmax => h.le_det (hΩ' hx₀) hφ hφc hmax⟩
 
-/-- A viscosity subsolution of `det D²u = f` is a viscosity subsolution of `det D²u = f'` for every
-`f' ≤ f` on `Ω`. -/
+/-- A viscosity subsolution of $`\det D^2u = f` is a viscosity subsolution of $`\det D^2u = f'` for
+every $`f' \le f` on {lean}`Ω`. -/
 theorem mono_rhs (h : IsMongeAmpereViscositySubsolution Ω u f) (hf : ∀ x ∈ Ω, f' x ≤ f x) :
     IsMongeAmpereViscositySubsolution Ω u f' :=
   ⟨fun _ hx₀ _ hφ hφc hmax => (hf _ hx₀).trans (h.le_det hx₀ hφ hφc hmax)⟩
@@ -138,20 +145,21 @@ namespace IsMongeAmpereViscositySupersolution
 
 variable {Ω Ω' : Set E} {u f f' : E → ℝ}
 
-/-- A viscosity supersolution on `Ω` is a viscosity supersolution on every subset of `Ω`. -/
+/-- A viscosity supersolution on {lean}`Ω` is a viscosity supersolution on every subset of
+{lean}`Ω`. -/
 theorem mono (h : IsMongeAmpereViscositySupersolution Ω u f) (hΩ' : Ω' ⊆ Ω) :
     IsMongeAmpereViscositySupersolution Ω' u f :=
   ⟨fun _ hx₀ _ hφ hφc hmin => h.det_le (hΩ' hx₀) hφ hφc hmin⟩
 
-/-- A viscosity supersolution of `det D²u = f` is a viscosity supersolution of `det D²u = f'` for
-every `f' ≥ f` on `Ω`. -/
+/-- A viscosity supersolution of $`\det D^2u = f` is a viscosity supersolution of $`\det D^2u = f'`
+for every $`f' \ge f` on {lean}`Ω`. -/
 theorem mono_rhs (h : IsMongeAmpereViscositySupersolution Ω u f) (hf : ∀ x ∈ Ω, f x ≤ f' x) :
     IsMongeAmpereViscositySupersolution Ω u f' :=
   ⟨fun _ hx₀ _ hφ hφc hmin => (h.det_le hx₀ hφ hφc hmin).trans (hf _ hx₀)⟩
 
 end IsMongeAmpereViscositySupersolution
 
-/-- A viscosity solution on `Ω` is a viscosity solution on every subset of `Ω`. -/
+/-- A viscosity solution on {lean}`Ω` is a viscosity solution on every subset of {lean}`Ω`. -/
 theorem IsMongeAmpereViscositySolution.mono {Ω Ω' : Set E} {u f : E → ℝ}
     (h : IsMongeAmpereViscositySolution Ω u f) (hΩ' : Ω' ⊆ Ω) :
     IsMongeAmpereViscositySolution Ω' u f :=
@@ -168,10 +176,11 @@ section Measure
 variable [MeasurableSpace E] [BorelSpace E] [DecidablePred (· ∈ Ω)] (μ : Measure E)
   [μ.IsAddHaarMeasure]
 
-/-- **The quadratic perturbation of a test function.** Let `φ` be differentiable with
-differentiable gradient on `ball x₀ R`, and suppose that `D²φ + t` is a positive operator there.
-For `r < R`, the function `ψ = φ + (t / 2) ‖· - x₀‖² + c` is convex on `ball x₀ r`, continuous
-on its closure, and its Monge–Ampère measure there is `det (D²φ + t) dx`. -/
+/-- *The quadratic perturbation of a test function.* Let {lean}`φ` be differentiable with
+differentiable gradient on {lean}`ball x₀ R`, and suppose that $`D^2\varphi + t` is a positive
+operator there. For $`r < R`, the function `ψ = φ + (t / 2) ‖· - x₀‖² + c` is convex on
+{lean}`ball x₀ r`, continuous on its closure, and its Monge–Ampère measure there is
+$`\det (D^2\varphi + t) dx`. -/
 private theorem convexOn_mongeAmpereMeasure_add_mul_norm_sq {φ : E → ℝ} {x₀ : E} {t R r : ℝ}
     (c : ℝ) (hrR : r < R) (hd : ∀ x ∈ ball x₀ R, DifferentiableAt ℝ φ x)
     (hd' : ∀ x ∈ ball x₀ R, DifferentiableAt ℝ (∇ φ) x)
@@ -216,9 +225,9 @@ private theorem convexOn_mongeAmpereMeasure_add_mul_norm_sq {φ : E → ℝ} {x�
   exact withDensity_congr_ae (ae_restrict_of_forall_mem measurableSet_ball fun x hx => by
     simp only [(hH x (hrB hx)).fderiv])
 
-/-- **The comparison principle on a ball, in contradiction form.** Two convex functions `v` and
-`w` on `ball x₀ r`, continuous on its closure, with `MA_v ≤ MA_w` and `w ≤ v` on the sphere cannot
-satisfy `v x₀ < w x₀`. -/
+/-- *The comparison principle on a ball, in contradiction form.* Two convex functions {lean}`v` and
+{lean}`w` on {lean}`ball x₀ r`, continuous on its closure, with `MA_v ≤ MA_w` and $`w \le v` on the
+sphere cannot satisfy {lean}`v x₀ < w x₀`. -/
 private theorem false_of_mongeAmpereMeasure_le_of_le_sphere [Nontrivial E] {v w : E → ℝ}
     {x₀ : E} {r : ℝ} (hr : 0 < r) [DecidablePred (· ∈ ball x₀ r)]
     (hv : ConvexOn ℝ (ball x₀ r) v) (hw : ConvexOn ℝ (ball x₀ r) w)
@@ -231,11 +240,11 @@ private theorem false_of_mongeAmpereMeasure_le_of_le_sphere [Nontrivial E] {v w 
   exact hx₀.not_ge (le_of_mongeAmpereMeasure_le_of_le_frontier μ isOpen_ball isBounded_ball hv hw
     hvc hwc hMA hsph (mem_ball_self hr))
 
-/-- **Aleksandrov subsolutions are viscosity subsolutions.** Let `u` be convex on an open set `Ω`
-of a real inner product space of finite dimension `n ≥ 1`, and let `f` be continuous on `Ω`. If
-the Aleksandrov Monge–Ampère measure of `u` (extended by `⊤` off `Ω`, with respect to an additive
-Haar measure `μ`) dominates `f dμ` on `Ω`, then `u` is a viscosity subsolution of `det D²u = f`
-on `Ω`. -/
+/-- *Aleksandrov subsolutions are viscosity subsolutions.* Let {lean}`u` be convex on an open set
+{lean}`Ω` of a real inner product space of finite dimension $`n \ge 1`, and let {lean}`f` be
+continuous on {lean}`Ω`. If the Aleksandrov Monge–Ampère measure of {lean}`u` (extended by `⊤` off
+{lean}`Ω`, with respect to an additive Haar measure {lean}`μ`) dominates `f dμ` on {lean}`Ω`, then
+{lean}`u` is a viscosity subsolution of $`\det D^2u = f` on {lean}`Ω`. -/
 theorem isMongeAmpereViscositySubsolution_of_withDensity_le_mongeAmpereMeasure [Nontrivial E]
     (hΩ : IsOpen Ω) (hu : ConvexOn ℝ Ω u) (hf : ContinuousOn f Ω)
     (hMA : (μ.restrict Ω).withDensity (fun x => ENNReal.ofReal (f x)) ≤
@@ -300,11 +309,11 @@ theorem isMongeAmpereViscositySubsolution_of_withDensity_le_mongeAmpereMeasure [
   · simp only [sub_self, norm_zero, hc]
     nlinarith [mul_pos ht (pow_pos hr 2)]
 
-/-- **Aleksandrov supersolutions are viscosity supersolutions.** Let `u` be convex on an open set
-`Ω` of a real inner product space of finite dimension `n ≥ 1`, and let `f ≥ 0` be continuous on
-`Ω`. If the Aleksandrov Monge–Ampère measure of `u` (extended by `⊤` off `Ω`, with respect to an
-additive Haar measure `μ`) is at most `f dμ`, then `u` is a viscosity supersolution of
-`det D²u = f` on `Ω`. -/
+/-- *Aleksandrov supersolutions are viscosity supersolutions.* Let {lean}`u` be convex on an open
+set {lean}`Ω` of a real inner product space of finite dimension $`n \ge 1`, and let $`f \ge 0` be
+continuous on {lean}`Ω`. If the Aleksandrov Monge–Ampère measure of {lean}`u` (extended by `⊤` off
+{lean}`Ω`, with respect to an additive Haar measure {lean}`μ`) is at most `f dμ`, then {lean}`u` is
+a viscosity supersolution of $`\det D^2u = f` on {lean}`Ω`. -/
 theorem isMongeAmpereViscositySupersolution_of_mongeAmpereMeasure_le_withDensity [Nontrivial E]
     (hΩ : IsOpen Ω) (hu : ConvexOn ℝ Ω u) (hf : ContinuousOn f Ω) (hf₀ : ∀ x ∈ Ω, 0 ≤ f x)
     (hMA : mongeAmpereMeasure μ (fun x => if x ∈ Ω then (u x : EReal) else ⊤) ≤
@@ -375,11 +384,12 @@ theorem isMongeAmpereViscositySupersolution_of_mongeAmpereMeasure_le_withDensity
   · simp only [sub_self, norm_zero, hc]
     nlinarith [mul_neg_of_neg_of_pos ht (pow_pos hr 2)]
 
-/-- **Aleksandrov solutions are viscosity solutions.** Let `u` be convex on an open set `Ω` of a
-real inner product space of finite dimension `n ≥ 1`, and let `f ≥ 0` be continuous on `Ω`. If
-`u` solves the Monge–Ampère equation `MA_u = f dμ` in the sense of Aleksandrov (for the
-Monge–Ampère measure of `u` extended by `⊤` off `Ω`, with respect to an additive Haar measure
-`μ`), then `u` is a viscosity solution of `det D²u = f` on `Ω`. -/
+/-- *Aleksandrov solutions are viscosity solutions.* Let {lean}`u` be convex on an open set
+{lean}`Ω` of a real inner product space of finite dimension $`n \ge 1`, and let $`f \ge 0` be
+continuous on {lean}`Ω`. If {lean}`u` solves the Monge–Ampère equation `MA_u = f dμ` in the sense of
+Aleksandrov (for the Monge–Ampère measure of {lean}`u` extended by `⊤` off {lean}`Ω`, with respect
+to an additive Haar measure {lean}`μ`), then {lean}`u` is a viscosity solution of $`\det D^2u = f`
+on {lean}`Ω`. -/
 theorem isMongeAmpereViscositySolution_of_mongeAmpereMeasure_eq [Nontrivial E] (hΩ : IsOpen Ω)
     (hu : ConvexOn ℝ Ω u) (hf : ContinuousOn f Ω) (hf₀ : ∀ x ∈ Ω, 0 ≤ f x)
     (hMA : mongeAmpereMeasure μ (fun x => if x ∈ Ω then (u x : EReal) else ⊤) =
@@ -393,10 +403,10 @@ theorem isMongeAmpereViscositySolution_of_mongeAmpereMeasure_eq [Nontrivial E] (
 
 end Measure
 
-/-- **Classical and viscosity solutions agree for `C²` convex functions.** Let `u` be convex and
-of class `C²` on an open set `Ω` of a real inner product space of finite dimension `n ≥ 1`. Then
-`u` is a viscosity solution of `det D²u = f` on `Ω` exactly when `det D²u(x) = f x` at every
-`x ∈ Ω`. -/
+/-- *Classical and viscosity solutions agree for $`C^2` convex functions.* Let {lean}`u` be convex
+and of class $`C^2` on an open set {lean}`Ω` of a real inner product space of finite dimension
+$`n \ge 1`. Then {lean}`u` is a viscosity solution of $`\det D^2u = f` on {lean}`Ω` exactly when
+$`\det D^2u(x) = f x` at every $`x \in \Omega`. -/
 theorem isMongeAmpereViscositySolution_iff_forall_det_eq [Nontrivial E] (hΩ : IsOpen Ω)
     (hu : ConvexOn ℝ Ω u) (hu₂ : ContDiffOn ℝ 2 u Ω) :
     IsMongeAmpereViscositySolution Ω u f ↔ ∀ x ∈ Ω, (fderiv ℝ (∇ u) x).det = f x := by

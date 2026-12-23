@@ -8,24 +8,28 @@ module
 public import TauCeti.Analysis.Complex.Conformal.Jordan.Schoenflies
 public import TauCeti.Analysis.Contour.Winding.Number.Homotopy
 import TauCeti.Analysis.Contour.Winding.Number.Translate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Winding of differences of loops on a Jordan curve
 
-Let `p` and `q` be two closed absolutely continuous loops on the same planar Jordan curve `C` with
-`p t ≠ q t` for every `t`. The winding number of the difference loop `p - q` about `0` equals the
-winding number of `p` about any point `z` of the inside `filledHull C \ C`
-(`TauCeti.Contour.windingNumber_sub_eq_of_isJordanCurve`). Contracting `q` to `z` through the
-inside, along the radii of a Schoenflies homeomorphism, is a homotopy of `p - q` to `p - z` in
-`ℂ \ {0}`.
+Let $`p` and $`q` be two closed absolutely continuous loops on the same planar Jordan curve $`C`
+with $`p t \ne q t` for every $`t`. The winding number of the difference loop $`p - q` about $`0`
+equals the winding number of $`p` about any point $`z` of the inside
+$`\operatorname{filledHull}(C) \setminus C`
+({forward}`TauCeti.Contour.windingNumber_sub_eq_of_isJordanCurve`). Contracting $`q` to $`z` through
+the inside, along the radii of a Schoenflies homeomorphism, is a homotopy of $`p - q` to $`p - z` in
+$`\mathbb{C} \setminus \{0\}`.
 
-This is the topological input of Hopf's proof of the theorem of turning tangents: `p` and `q` are
+This is the topological input of Hopf's proof of the theorem of turning tangents: $`p` and $`q` are
 the two endpoints of the secants of a simple closed curve, and the secant loop is compared with
 the winding of the curve about a point of its inside.
 
 ## References
 
-* H. Hopf, *Über die Drehung der Tangenten und Sehnen ebener Kurven*, Compositio Math. 2 (1935),
+* H. Hopf, _Über die Drehung der Tangenten und Sehnen ebener Kurven_, Compositio Math. 2 (1935),
   50–62.
 -/
 
@@ -38,10 +42,10 @@ noncomputable section
 
 namespace TauCeti.Contour
 
-/-- **Winding of the difference of two loops on a Jordan curve.** If `p` and `q` are closed
-absolutely continuous loops on a Jordan curve `C` with `p t ≠ q t` for all `t`, then the winding
-number of `p - q` about `0` is the winding number of `p` about any point `z` of the inside
-`filledHull C \ C`. -/
+/-- *Winding of the difference of two loops on a Jordan curve.* If {lean}`p` and {lean}`q` are
+closed absolutely continuous loops on a Jordan curve {lean}`C` with $`p t \ne q t` for all $`t`,
+then the winding number of $`p - q` about $`0` is the winding number of {lean}`p` about any point
+{lean}`z` of the inside {lean}`filledHull C \ C`. -/
 theorem windingNumber_sub_eq_of_isJordanCurve {C : Set ℂ} (hC : IsJordanCurve C)
     {x y z : ℂ} {p : Path x x} {q : Path y y}
     (hpC : ∀ t, p t ∈ C) (hqC : ∀ t, q t ∈ C) (hpq : ∀ t, p t ≠ q t)

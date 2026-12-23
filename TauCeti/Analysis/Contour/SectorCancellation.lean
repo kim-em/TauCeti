@@ -7,38 +7,44 @@ module
 
 public import TauCeti.Analysis.Contour.TangentForcing
 import TauCeti.Analysis.Contour.HigherOrder.Asymptotics
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sector-even cancellation at a flat crossing
 
-For a curve crossing a pole `s` of the Laurent term `c / (z - s)^k` (`k ≥ 2`), the two branch
-contributions to the principal value cancel when the one-sided tangent directions satisfy the
-power identity `(L₊ / ‖L₊‖)^(k-1) = (-L₋ / ‖L₋‖)^(k-1)` — condition (B) of Hungerbühler–Wasem,
-their equation 3.4: `PV ∮ dz/zⁿ = lim (1 - e^{-i(n-1)α}) / ((n-1)ε^{n-1})`, which vanishes
-whenever `(n-1)α ∈ 2πℤ`.
+For a curve crossing a pole $`s` of the Laurent term $`c / (z - s)^k` ($`k \ge 2`), the two branch
+contributions to the principal value cancel when the one-sided tangent directions satisfy the power
+identity $`(L_+ / \|L_+\|)^{k-1} = (-L_- / \|L_-\|)^{k-1}` — condition (B) of Hungerbühler–Wasem,
+their equation 3.4:
+$`\operatorname{PV} \oint dz/z^n = \lim (1 - e^{-i(n-1)\alpha}) / ((n-1)\varepsilon^{n-1})`, which
+vanishes whenever $`(n-1)\alpha \in 2\pi\mathbb{Z}`.
 
 This file contributes the antiderivative-difference half of that mechanism, for the
-antiderivative `F(z) = -1/((k-1)(z-s)^(k-1))` of `z ↦ (z - s)^(-k)`:
+antiderivative $`F(z) = -1/((k-1)(z-s)^{k-1})` of $`z \mapsto (z - s)^{-k}`:
 
 ## Main results
 
-* `Contour.smul_pow_eq_of_div_norm_pow_eq` — under the power identity, the radius-`ε` chords
-  `ε • (L₊ / ‖L₊‖)` and `ε • (-L₋ / ‖L₋‖)` have equal `(k-1)`-th powers.
-* `Contour.antiderivative_diff_across_crossing_tendsto_zero` — for a curve flat of order
-  `n ≥ k` at the crossing with one-sided tangents `L₋`, `L₊`, the difference of `F` along the
-  curve across the crossing, evaluated at exit times from the `ε`-disc on each side, tends to
-  `0` as `ε → 0⁺`.
+* {forward (full := TauCeti.Contour.smul_pow_eq_of_div_norm_pow_eq)}`Contour.smul_pow_eq_of_div_norm_pow_eq`
+  — under the power identity, the radius-$`\varepsilon` chords $`\varepsilon \cdot (L_+ / \|L_+\|)`
+  and $`\varepsilon \cdot (-L_- / \|L_-\|)` have equal $`(k-1)`-th powers.
+* {forward (full := TauCeti.Contour.antiderivative_diff_across_crossing_tendsto_zero)}`Contour.antiderivative_diff_across_crossing_tendsto_zero`
+  — for a curve flat of order $`n \ge k` at the crossing with one-sided tangents $`L_-`, $`L_+`, the
+  difference of $`F` along the curve across the crossing, evaluated at exit times from the
+  $`\varepsilon`-disc on each side, tends to $`0` as $`\varepsilon \to 0^+`.
 
 ## Provenance
 
-Migrated from `F_line_diff_eq_zero_under_conditionB` (here pared to the underlying chord
-power identity) and `F_curve_diff_tendsto_zero_under_conditionB` of `SectorCancellation.lean`
-in the AINTLIB `LeanModularForms` development. There the flatness hypothesis is tangent-indexed
-(`IsFlatOfOrder`), so the deviation bounds feed in directly; here `Contour.FlatOfOrder`
-quantifies its witness directions existentially, and the tangent-forcing bridge
-(`FlatOfOrder.tangentDeviation_isLittleO_right/left`) recovers them. See N. Hungerbühler,
-M. Wasem, *Non-integer valued winding numbers and a generalized Residue Theorem*,
-arXiv:1808.00997, §3.
+Migrated from the source's lemma that the line difference vanishes under condition (B) (here pared
+to the underlying chord power identity) and the source's lemma that the curve difference tends to
+zero under condition (B) of {module}`TauCeti.Analysis.Contour.SectorCancellation` in the AINTLIB
+LeanModularForms development. There the flatness hypothesis is tangent-indexed (the source's
+IsFlatOfOrder predicate), so the deviation bounds feed in directly; here
+{name (full := TauCeti.Contour.FlatOfOrder)}`Contour.FlatOfOrder` quantifies its witness directions
+existentially, and the tangent-forcing bridge (the right- and left-sided tangent-deviation lemmas
+for flat curves) recovers them. See N. Hungerbühler, M. Wasem, _Non-integer valued winding numbers
+and a generalized Residue Theorem_, arXiv:1808.00997, §3.
 -/
 
 public section
@@ -49,11 +55,11 @@ namespace TauCeti.Contour
 
 open Filter Set Topology
 
-/-- **Equal chord powers under condition (B).** For tangent directions `L₊` (rightward) and
-`-L₋` (the left tangent, used inward), the radius-`ε` chords have equal `(k-1)`-th powers
-under the power identity `(L₊ / ‖L₊‖)^(k-1) = (-L₋ / ‖L₋‖)^(k-1)` — condition (B) of
-Hungerbühler–Wasem. When the curve is `C¹` at the crossing (`L₋ = L₊`), condition (B) holds
-automatically for `k` odd, since `(-1)^(k-1) = 1`. -/
+/-- *Equal chord powers under condition (B).* For tangent directions $`L_+` (rightward) and
+$`-L_-` (the left tangent, used inward), the radius-{lean}`ε` chords have equal $`(k-1)`-th powers
+under the power identity $`(L_+ / \|L_+\|)^{k-1} = (-L_- / \|L_-\|)^{k-1}` — condition (B) of
+Hungerbühler–Wasem. When the curve is $`C^1` at the crossing ($`L_- = L_+`), condition (B) holds
+automatically for {lean}`k` odd, since $`(-1)^{k-1} = 1`. -/
 theorem smul_pow_eq_of_div_norm_pow_eq (L_minus L_plus : ℂ) (k : ℕ)
     (h_B : (L_plus / (‖L_plus‖ : ℂ)) ^ (k - 1) = ((-L_minus) / (‖L_minus‖ : ℂ)) ^ (k - 1)) (ε : ℝ) :
     (((ε / ‖L_plus‖ : ℝ) • L_plus : ℂ)) ^ (k - 1) =
@@ -65,14 +71,15 @@ theorem smul_pow_eq_of_div_norm_pow_eq (L_minus L_plus : ℂ) (k : ℕ)
     rw [div_mul_eq_mul_div, mul_div_assoc]
   rw [h_smul ‖L_plus‖ L_plus, h_smul ‖L_minus‖ (-L_minus), mul_pow, mul_pow, h_B]
 
-/-- **The antiderivative difference across a flat crossing tends to zero.** For a curve flat of
-order `n` at `t₀` over the pole `s = γ t₀`, with one-sided tangents `L₋` (left) and `L₊`
-(right) satisfying the condition-(B) power identity, and exit times `t_eps_plus`, `t_eps_minus`
-reaching radius `ε` on each side: the difference of `F(z) = -1/((k-1)(z-s)^(k-1))` along the
-curve between the two exits tends to `0` as `ε → 0⁺` (`k ≤ n`). This is the cancellation
-half of the Hungerbühler–Wasem principal-value mechanism at a condition-(B) crossing. The formula
-`F` is an antiderivative of `(z - s)^(-k)` for `2 ≤ k`; for `k < 2` it is `0` by convention and
-the statement is trivial. -/
+/-- *The antiderivative difference across a flat crossing tends to zero.* For a curve flat of order
+{lean}`n` at {lean}`t₀` over the pole {lean}`s = γ t₀`, with one-sided tangents $`L_-` (left) and
+$`L_+` (right) satisfying the condition-(B) power identity, and exit times {lean}`t_eps_plus`,
+{lean}`t_eps_minus` reaching radius $`\varepsilon` on each side: the difference of
+$`F(z) = -1/((k-1)(z-s)^{k-1})` along the curve between the two exits tends to $`0` as
+$`\varepsilon \to 0^+` ($`k \le n`). This is the cancellation half of the Hungerbühler–Wasem
+principal-value mechanism at a condition-(B) crossing. The formula $`F` is an antiderivative of
+$`(z - s)^{-k}` for $`2 \le k`; for $`k < 2` it is $`0` by convention and the statement is trivial.
+-/
 theorem antiderivative_diff_across_crossing_tendsto_zero
     {γ : ℝ → ℂ} {t₀ : ℝ} {s L_minus L_plus : ℂ} {n k : ℕ} (h_flat : FlatOfOrder γ t₀ n)
     (hL_minus : L_minus ≠ 0) (hL_plus : L_plus ≠ 0)

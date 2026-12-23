@@ -13,47 +13,60 @@ import Mathlib.Algebra.Order.Field.Pi
 import Mathlib.Data.List.Sort
 import Mathlib.Order.Interval.Set.UnorderedInterval
 import Mathlib.Topology.MetricSpace.Infsep
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pairwise-disjoint windows around a finite set of crossings
 
-For a finite set of crossing parameters in an open interval `(a, b)`, off a finite exceptional
-set, there is a common radius `r > 0` whose closed windows `[t_i - r, t_i + r]` stay within
-`[a, b]`, are pairwise disjoint, and avoid the exceptional set
-(`exists_common_window_radius`). Inside such a window, completeness of the crossing set makes
-the crossing unique (`eq_of_mem_window_of_eq`), and the distance from the curve to the crossed
-point is bounded below off the crossing (`exists_window_dist_lower_bound`) — the geometric
-scaffolding that localizes the principal-value analysis to one crossing per window.
+For a finite set of crossing parameters in an open interval $`(a, b)`, off a finite exceptional set,
+there is a common radius $`r > 0` whose closed windows $`[t_i - r, t_i + r]` stay within $`[a, b]`,
+are pairwise disjoint, and avoid the exceptional set
+({forward (full := TauCeti.Contour.exists_common_window_radius)}`exists_common_window_radius`).
+Inside such a window, completeness of the crossing set makes the crossing unique
+({forward (full := TauCeti.Contour.eq_of_mem_window_of_eq)}`eq_of_mem_window_of_eq`), and the
+distance from the curve to the crossed point is bounded below off the crossing
+({forward (full := TauCeti.Contour.exists_window_dist_lower_bound)}`exists_window_dist_lower_bound`)
+— the geometric scaffolding that localizes the principal-value analysis to one crossing per window.
 
 ## Main results
 
-* `Contour.exists_common_window_radius` — the common window radius.
-* `Contour.exists_common_window_radius_le` — a common window radius additionally held below a
-  positive per-crossing bound, with strict endpoint margins.
-* `Contour.eq_of_mem_window_of_eq_of_le_of_lt` — in-window uniqueness of the crossing, from
-  margins at that crossing alone.
-* `Contour.eq_of_mem_window_of_eq` — the same for a whole crossing family.
-* `Contour.eq_of_mem_window_of_eq_of_lt_of_two_mul_lt` — the same, from the strict margins
-  returned by `exists_common_window_radius_le`.
-* `Contour.exists_window_dist_lower_bound` — a positive lower bound for `‖γ t - s‖` on the two
-  closed half-windows of a (possibly asymmetric) window excluding the crossing.
-* `Contour.exists_complement_windows_dist_lower_bound` — a positive lower bound for
-  `‖γ t - s‖` on the complement of the open crossing windows in `[a, b]`.
-* `Contour.sorted_crossing_gluing_induction` — a generic invariant closed under piece
-  concatenation and holding on every plain piece and crossing window holds on `[a, b]`, by
-  induction on the sorted crossing list; every consumer of `Crossing.PVAggregation`'s per-window
-  aggregation instantiates this one induction.
+* {forward (full := TauCeti.Contour.exists_common_window_radius)}`Contour.exists_common_window_radius`
+  — the common window radius.
+* {forward (full := TauCeti.Contour.exists_common_window_radius_le)}`Contour.exists_common_window_radius_le`
+  — a common window radius additionally held below a positive per-crossing bound, with strict
+  endpoint margins.
+* {forward (full := TauCeti.Contour.eq_of_mem_window_of_eq_of_le_of_lt)}`Contour.eq_of_mem_window_of_eq_of_le_of_lt`
+  — in-window uniqueness of the crossing, from margins at that crossing alone.
+* {forward (full := TauCeti.Contour.eq_of_mem_window_of_eq)}`Contour.eq_of_mem_window_of_eq` — the
+  same for a whole crossing family.
+* {forward (full := TauCeti.Contour.eq_of_mem_window_of_eq_of_lt_of_two_mul_lt)}`Contour.eq_of_mem_window_of_eq_of_lt_of_two_mul_lt`
+  — the same, from the strict margins returned by
+  {forward (full := TauCeti.Contour.exists_common_window_radius_le)}`exists_common_window_radius_le`.
+* {forward (full := TauCeti.Contour.exists_window_dist_lower_bound)}`Contour.exists_window_dist_lower_bound`
+  — a positive lower bound for $`\|\gamma t - s\|` on the two closed half-windows of a (possibly
+  asymmetric) window excluding the crossing.
+* {forward (full := TauCeti.Contour.exists_complement_windows_dist_lower_bound)}`Contour.exists_complement_windows_dist_lower_bound`
+  — a positive lower bound for $`\|\gamma t - s\|` on the complement of the open crossing windows in
+  $`[a, b]`.
+* {forward (full := TauCeti.Contour.sorted_crossing_gluing_induction)}`Contour.sorted_crossing_gluing_induction`
+  — a generic invariant closed under piece concatenation and holding on every plain piece and
+  crossing window holds on $`[a, b]`, by induction on the sorted crossing list; every consumer of
+  the crossing principal-value aggregation module's per-window aggregation instantiates this one
+  induction.
 
 ## Provenance
 
-Migrated from `multi_pole_common_radius`, `multi_pole_local_uniqueness`,
-`multi_pole_local_far_bound` (`CPVExistenceMulti.lean`), and
-`multi_pole_smooth_complement_far_bound` (`LocalCutoffs.lean`) in the AINTLIB
-`LeanModularForms` development, restated for a raw curve over an arbitrary interval (there the
-domain is the bundled `[0, 1]` of a `ClosedPwC1Immersion`), with the half-window bounds from
-`Contour.exists_curve_dist_lower_bound` rather than a bespoke compactness argument. See
-N. Hungerbühler, M. Wasem, *Non-integer valued winding numbers and a generalized Residue
-Theorem*, arXiv:1808.00997, §3.
+Migrated from the source's multi-pole common-radius lemma, the source's multi-pole local-uniqueness
+lemma, the source's multi-pole local far-bound lemma (the source's multi-pole CPV-existence file),
+and the source's multi-pole smooth-complement far-bound lemma (the source's local-cutoffs file) in
+the AINTLIB LeanModularForms development, restated for a raw curve over an arbitrary interval (there
+the domain is the bundled $`[0, 1]` of a closed piecewise $`C^1` immersion), with the half-window
+bounds from
+{name (full := TauCeti.Contour.exists_curve_dist_lower_bound)}`Contour.exists_curve_dist_lower_bound`
+rather than a bespoke compactness argument. See N. Hungerbühler, M. Wasem, *Non-integer valued
+winding numbers and a generalized Residue Theorem*, arXiv:1808.00997, §3.
 -/
 
 public section
@@ -65,7 +78,7 @@ namespace TauCeti.Contour
 open Set
 
 /-- The minimum pairwise distance of a finite set with at least two elements is positive:
-`Set.infsep` positivity for finite sets. -/
+{name}`Set.infsep` positivity for finite sets. -/
 private theorem min_pairwise_distance_pos {crossings : Finset ℝ} (h_card : 2 ≤ crossings.card) :
     ∃ d > 0, ∀ t₁ ∈ crossings, ∀ t₂ ∈ crossings, t₁ ≠ t₂ → d ≤ |t₁ - t₂| := by
   have h_nt : (↑crossings : Set ℝ).Nontrivial := by
@@ -78,7 +91,7 @@ private theorem min_pairwise_distance_pos {crossings : Finset ℝ} (h_card : 2 �
     (Finset.mem_coe.mpr ht₁) (Finset.mem_coe.mpr ht₂) ht_ne
   rwa [Real.dist_eq] at h
 
-/-- A finite subset of the open interval `(a, b)` is uniformly separated from both
+/-- A finite subset of the open interval $`(a, b)` is uniformly separated from both
 endpoints. -/
 private theorem crossings_bounded_from_endpoints {a b : ℝ} {crossings : Finset ℝ}
     (h_nonempty : crossings.Nonempty) (h_Ioo : ∀ t ∈ crossings, t ∈ Ioo a b) :
@@ -108,11 +121,11 @@ private theorem crossings_bounded_from_exceptional {crossings P : Finset ℝ}
       h_off m.1 hm_mem.1 (sub_eq_zero.mp h_eq ▸ hm_mem.2), ?_⟩
     exact fun t ht p hp => hm (t, p) (Finset.mem_product.mpr ⟨ht, hp⟩)
 
-/-- **The common window radius**: for a finite set of crossings in `(a, b)` avoiding a finite
-exceptional set `P`, there is `r > 0` such that every window `[t_i - r, t_i + r]` stays within
-`[a, b]`, distinct crossings are more than `2r` apart (so the windows are pairwise disjoint),
-and no exceptional point comes within `r` of a crossing. For no crossings all three conditions are
-vacuous and any positive radius serves. -/
+/-- *The common window radius*: for a finite set of crossings in $`(a, b)` avoiding a finite
+exceptional set {lean}`P`, there is $`r > 0` such that every window $`[t_i - r, t_i + r]` stays
+within $`[a, b]`, distinct crossings are more than $`2r` apart (so the windows are pairwise
+disjoint), and no exceptional point comes within $`r` of a crossing. For no crossings all three
+conditions are vacuous and any positive radius serves. -/
 theorem exists_common_window_radius {a b : ℝ} {crossings P : Finset ℝ}
     (h_Ioo : ∀ t ∈ crossings, t ∈ Ioo a b)
     (h_off : ∀ t ∈ crossings, t ∉ P) :
@@ -149,13 +162,13 @@ theorem exists_common_window_radius {a b : ℝ} {crossings P : Finset ℝ}
     · linarith [h_exc t ht p hp,
         (min_le_right c (min (e / 2) (d / 4))).trans (min_le_left (e / 2) (d / 4))]
 
-/-- **A common window radius below a prescribed per-crossing bound.** The `P = ∅` case of
-`exists_common_window_radius` with the radius additionally placed under a given positive `R t` at
-every crossing — which is what lets a family of per-crossing window results, each valid only below
-its own radius, be applied at one shared radius. There is no exceptional-set clause; use
-`exists_common_window_radius` directly when one is needed.
+/-- *A common window radius below a prescribed per-crossing bound.* The $`P = \emptyset` case of
+{name}`exists_common_window_radius` with the radius additionally placed under a given positive
+$`R(t)` at every crossing — which is what lets a family of per-crossing window results, each valid
+only below its own radius, be applied at one shared radius. There is no exceptional-set clause; use
+{name}`exists_common_window_radius` directly when one is needed.
 
-The endpoint margins come out *strict* here: the radius is chosen strictly below the one that lemma
+The endpoint margins come out _strict_ here: the radius is chosen strictly below the one that lemma
 supplies, so it clears both endpoints with room to spare. -/
 theorem exists_common_window_radius_le {a b : ℝ} {crossings : Finset ℝ}
     (h_Ioo : ∀ t ∈ crossings, t ∈ Ioo a b) (R : ℝ → ℝ) (hR_pos : ∀ t ∈ crossings, 0 < R t) :
@@ -181,15 +194,15 @@ theorem exists_common_window_radius_le {a b : ℝ} {crossings : Finset ℝ}
     fun t ht t' ht' hne => by linarith [h_pair t ht t' ht' hne],
     fun t ht => le_of_lt (by simpa using hr_all (some ⟨t, ht⟩))⟩
 
-/-- **In-window uniqueness of the crossing, from margins at that crossing alone.** If the window
-`[t_i - r, t_i + r]` lies inside `[a, b]`, every listed crossing other than `t_i` is more than
-`r` from `t_i`, and the listing is complete — every parameter of `[a, b]` where `γ` takes the
-value `s` is listed — then the only parameter of that window where `γ` takes the value `s` is
-`t_i` itself.
+/-- *In-window uniqueness of the crossing, from margins at that crossing alone.* If the window
+$`[t_i - r, t_i + r]` lies inside $`[a, b]`, every listed crossing other than {lean}`t_i` is more
+than {lean}`r` from {lean}`t_i`, and the listing is complete — every parameter of $`[a, b]` where
+{lean}`γ` takes the value {lean}`s` is listed — then the only parameter of that window where
+{lean}`γ` takes the value {lean}`s` is {lean}`t_i` itself.
 
 This is the pointwise core: nothing is assumed about the other crossings' own windows, and
-`t_i` need not itself be listed. `eq_of_mem_window_of_eq` is the family-wide form, for callers
-holding margins for every crossing at once. Stated for a bare function; no regularity is
+{lean}`t_i` need not itself be listed. {forward}`eq_of_mem_window_of_eq` is the family-wide form,
+for callers holding margins for every crossing at once. Stated for a bare function; no regularity is
 used. -/
 theorem eq_of_mem_window_of_eq_of_le_of_lt {α : Type*} {γ : ℝ → α} {s : α} {a b : ℝ}
     {crossings : Finset ℝ} {r t_i : ℝ} (h_endpts : a + r ≤ t_i ∧ t_i ≤ b - r)
@@ -207,13 +220,14 @@ theorem eq_of_mem_window_of_eq_of_le_of_lt {α : Type*} {γ : ℝ → α} {s : �
     exact ⟨by linarith [ht.1], by linarith [ht.2]⟩
   linarith [abs_nonneg (t_i - t)]
 
-/-- **In-window uniqueness of the crossing**: with windows inside `[a, b]`, distinct crossings
-more than `r` apart, and completeness — every parameter of `[a, b]` where `γ` takes the value
-`s` is a listed crossing — the only parameter of the window `[t_i - r, t_i + r]` where `γ`
-takes the value `s` is `t_i` itself. Stated for a bare function; no regularity is used.
+/-- *In-window uniqueness of the crossing*: with windows inside $`[a, b]`, distinct crossings more
+than {lean}`r` apart, and completeness — every parameter of $`[a, b]` where {lean}`γ` takes the
+value {lean}`s` is a listed crossing — the only parameter of the window $`[t_i - r, t_i + r]` where
+{lean}`γ` takes the value {lean}`s` is {lean}`t_i` itself. Stated for a bare function; no regularity
+is used.
 
 The family-wide form, for callers holding margins for every crossing at once; it reads them off
-at `t_i` and defers to `eq_of_mem_window_of_eq_of_le_of_lt`. -/
+at {lean}`t_i` and defers to {name}`eq_of_mem_window_of_eq_of_le_of_lt`. -/
 theorem eq_of_mem_window_of_eq {α : Type*} {γ : ℝ → α} {s : α} {a b : ℝ}
     {crossings : Finset ℝ} {r : ℝ} (h_endpts : ∀ t ∈ crossings, a + r ≤ t ∧ t ≤ b - r)
     (h_pairwise : ∀ t ∈ crossings, ∀ t' ∈ crossings, t' ≠ t → r < |t - t'|)
@@ -222,12 +236,12 @@ theorem eq_of_mem_window_of_eq {α : Type*} {γ : ℝ → α} {s : α} {a b : �
     t = t_i :=
   eq_of_mem_window_of_eq_of_le_of_lt (h_endpts t_i ht_i) (h_pairwise t_i ht_i) h_complete ht h_eq
 
-/-- **In-window uniqueness of the crossing, from a common window radius.** The variant of
-`eq_of_mem_window_of_eq_of_le_of_lt` whose margins are the *strict* ones
-`exists_common_window_radius_le` returns, read off at `t_i`: `t_i` more than `r` inside the
-endpoints, and every other crossing more than `2 * r` from it. No sign condition on `r` is
-required — halving the pairwise margin needs `0 ≤ r`, but a negative radius leaves the window
-`[t_i - r, t_i + r]` empty, so `ht` supplies it. -/
+/-- *In-window uniqueness of the crossing, from a common window radius.* The variant of
+{name}`eq_of_mem_window_of_eq_of_le_of_lt` whose margins are the _strict_ ones
+{name}`exists_common_window_radius_le` returns, read off at {lean}`t_i`: {lean}`t_i` more than
+{lean}`r` inside the endpoints, and every other crossing more than $`2 \cdot r` from it. No sign
+condition on {lean}`r` is required — halving the pairwise margin needs $`0 \le r`, but a negative
+radius leaves the window $`[t_i - r, t_i + r]` empty, so {lean}`ht` supplies it. -/
 theorem eq_of_mem_window_of_eq_of_lt_of_two_mul_lt {α : Type*} {γ : ℝ → α} {s : α} {a b : ℝ}
     {crossings : Finset ℝ} {r t_i : ℝ} (h_endpts : a + r < t_i ∧ t_i < b - r)
     (h_pairwise : ∀ t' ∈ crossings, t' ≠ t_i → 2 * r < |t_i - t'|)
@@ -238,10 +252,10 @@ theorem eq_of_mem_window_of_eq_of_lt_of_two_mul_lt {α : Type*} {γ : ℝ → α
   exact eq_of_mem_window_of_eq_of_le_of_lt ⟨h_endpts.1.le, h_endpts.2.le⟩
     (fun t' ht' hne => by linarith [h_pairwise t' ht' hne]) h_complete ht h_eq
 
-/-- **Positive distance bound on the half-windows**: when the crossing `t_i` is unique in the
-window `[l, u]`, `‖γ t - s‖` is bounded below by a common `m > 0` on the two closed half-windows
-`[l, t_i - r']` and `[t_i + r', u]` excluding the crossing. The window need not be symmetric about
-`t_i`. -/
+/-- *Positive distance bound on the half-windows*: when the crossing {lean}`t_i` is unique in the
+window $`[l, u]`, $`\|\gamma t - s\|` is bounded below by a common $`m > 0` on the two closed
+half-windows $`[l, t_i - r']` and $`[t_i + r', u]` excluding the crossing. The window need not be
+symmetric about {lean}`t_i`. -/
 theorem exists_window_dist_lower_bound {γ : ℝ → ℂ} {s : ℂ} {l t_i u r' : ℝ}
     (hγ_cont : ContinuousOn γ (Icc l u))
     (h_unique : ∀ t ∈ Icc l u, γ t = s → t = t_i)
@@ -269,10 +283,10 @@ theorem exists_window_dist_lower_bound {γ : ℝ → ℂ} {s : ℂ} {l t_i u r' 
   · exact (min_le_left _ _).trans (hml t (by rwa [uIcc_of_le hlr']))
   · exact (min_le_right _ _).trans (hmr t (by rwa [uIcc_of_le hr'u]))
 
-/-- **Positive distance bound off the crossing windows**: with every value-`s` parameter of
-`[a, b]` a listed crossing, `‖γ t - s‖` is bounded below by a positive `m` on the complement of
-the open crossing windows in `[a, b]` — the far bound on the smooth part of a multi-crossing
-excision. -/
+/-- *Positive distance bound off the crossing windows*: with every value-{lean}`s` parameter of
+$`[a, b]` a listed crossing, $`\|\gamma t - s\|` is bounded below by a positive $`m` on the
+complement of the open crossing windows in $`[a, b]` — the far bound on the smooth part of a
+multi-crossing excision. -/
 theorem exists_complement_windows_dist_lower_bound {γ : ℝ → ℂ} {s : ℂ} {a b : ℝ}
     {crossings : Finset ℝ} (hγ_cont : ContinuousOn γ (Icc a b))
     (h_complete : ∀ t ∈ Icc a b, γ t = s → t ∈ crossings)
@@ -303,15 +317,17 @@ theorem exists_complement_windows_dist_lower_bound {γ : ℝ → ℂ} {s : ℂ} 
     exact ht_min_mem.2 t_min h_cross
       ⟨by linarith [hr_pos t_min h_cross], by linarith [hr_pos t_min h_cross]⟩
 
-/-- **Generic sorted-crossing-window gluing induction.** An invariant `Q : ℝ → ℝ → Prop` that
-holds on every plain piece where the curve keeps distance `≥ m` from `s` (`h_piece`) and on every
-crossing window (`h_win`), and is closed under concatenation at a shared endpoint (`hglue`),
-holds on `[a, b]`, by induction on the sorted crossing list. Every consumer instantiates this one
-induction — whether its own invariant is a bare `Prop` (interval-integrability) or carries an
-aggregated value (`∃ v, HasCauchyPVAt ... v`, or `HasCauchyPVAt ... (Φ (γ u) - Φ (γ l))` for a
-known closed form) — so none needs its own copy of the list recursion. Crossing-window-independent
-of the principal-value machinery it primarily feeds, so it lives here alongside the geometric
-window scaffolding above rather than in `Crossing.PVAggregation`. -/
+/-- *Generic sorted-crossing-window gluing induction.* An invariant {lean}`Q : ℝ → ℝ → Prop` that
+holds on every plain piece where the curve keeps distance $`\ge m` from {lean}`s` ({lean}`h_piece`)
+and on every crossing window $`[t - r, t + r]`, and is closed under concatenation at a
+shared endpoint ({lean}`hglue`), holds on $`[a, b]`, by induction on the sorted crossing list.
+Every consumer instantiates this one induction — whether its own invariant is a bare {lean}`Prop`
+(interval-integrability) or carries an aggregated value
+($`\exists v,\ \operatorname{HasCauchyPVAt}(\ldots, v)`, or
+$`\operatorname{HasCauchyPVAt}(\ldots, \Phi(\gamma(u)) - \Phi(\gamma(l)))` for a known closed form)
+— so none needs its own copy of the list recursion. Crossing-window-independent of the
+principal-value machinery it primarily feeds, so it lives here alongside the geometric window
+scaffolding above rather than in the crossing principal-value aggregation module. -/
 theorem sorted_crossing_gluing_induction {E : Type*} [NormedAddCommGroup E] {γ : ℝ → E} {s : E}
     {Q : ℝ → ℝ → Prop} {A b r m : ℝ}
     (h_piece : ∀ l u : ℝ, A ≤ l → l ≤ u → u ≤ b → (∀ t ∈ Icc l u, m ≤ ‖γ t - s‖) → Q l u)

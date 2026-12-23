@@ -12,24 +12,28 @@ import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Shifting a vertical line of integration without singularities
 
-Let `F : ℂ → E`, with values in any complex normed space, be continuous on the closed strip
-`d ≤ Re z ≤ c`, complex differentiable on the open strip, integrable on both boundary lines, and
-such that the horizontal connectors `∫_d^c F(σ + iT) dσ` tend to `0` as `|T| → ∞`. Then
-`∫_ℝ F(c + iy) dy = ∫_ℝ F(d + iy) dy`.
+Let $`F : \mathbb{C} \to E`, with values in any complex normed space, be continuous on the closed
+strip $`d \le \operatorname{Re} z \le c`, complex differentiable on the open strip, integrable on
+both boundary lines, and such that the horizontal connectors $`\int_d^c F(\sigma + iT) \, d\sigma`
+tend to $`0` as $`|T| \to \infty`. Then
+$`\int_{\mathbb{R}} F(c + iy) dy = \int_{\mathbb{R}} F(d + iy) dy`.
 
 The proof applies Mathlib's Cauchy theorem for rectangles
-(`Complex.integral_boundary_rect_eq_zero_of_continuousOn_of_differentiableOn`) to
-`[d, c] × [-T, T]` and lets `T → ∞`. Unlike the scalar line shift past isolated singularities in
-`TauCeti.Analysis.Contour.Residue.VerticalLineShift`, no residues occur and the values of `F` may
-lie in any complex normed space.
+({name}`Complex.integral_boundary_rect_eq_zero_of_continuousOn_of_differentiableOn`) to
+$`[d, c] \times [-T, T]` and lets $`T \to \infty`. Unlike the scalar line shift past isolated
+singularities in {module -checked}`TauCeti.Analysis.Contour.Residue.VerticalLineShift`, no residues
+occur and the values of $`F` may lie in any complex normed space.
 
 ## Main results
 
-* `TauCeti.Contour.integral_vertical_eq_of_differentiableOn`: the vertical line shift.
+* {forward}`TauCeti.Contour.integral_vertical_eq_of_differentiableOn`: the vertical line shift.
 -/
 
 public section
@@ -39,11 +43,12 @@ open scoped Topology
 
 namespace TauCeti.Contour
 
-/-- **Shifting a vertical line of integration without singularities.** Let `F : ℂ → E` be
-continuous on the closed strip `d ≤ Re z ≤ c`, complex differentiable on the open strip, integrable
-on both boundary lines, and with horizontal connectors `∫_d^c F(σ + iT) dσ` tending to `0` as
-`|T| → ∞`. Then `∫_ℝ F(c + iy) dy = ∫_ℝ F(d + iy) dy`. The values of `F` may lie in any complex
-normed space. -/
+/-- *Shifting a vertical line of integration without singularities.* Let $`F : \mathbb{C} \to E` be
+continuous on the closed strip $`d \le \operatorname{Re} z \le c`, complex differentiable on the
+open strip, integrable on both boundary lines, and with horizontal connectors
+$`\int_d^c F(\sigma + iT) \, d\sigma` tending to $`0` as $`|T| \to \infty`. Then
+$`\int_{\mathbb{R}} F(c + iy) dy = \int_{\mathbb{R}} F(d + iy) dy`. The values of {lean}`F` may lie
+in any complex normed space. -/
 theorem integral_vertical_eq_of_differentiableOn {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℂ E] {F : ℂ → E} {c d : ℝ} (hdc : d ≤ c)
     (hFc : ContinuousOn F {z : ℂ | d ≤ z.re ∧ z.re ≤ c})

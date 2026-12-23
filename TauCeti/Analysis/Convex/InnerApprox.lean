@@ -10,31 +10,36 @@ public import Mathlib.Topology.MetricSpace.HausdorffDistance
 public import TauCeti.Analysis.Calculus.BumpFunction.Semiconcavity
 import TauCeti.Analysis.Convex.Gauge.Basic
 import TauCeti.Analysis.Convex.Gauge.Translate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth convex inner approximation of a bounded convex set
 
-A bounded convex set `Ω` in a finite-dimensional real normed space is approximated from inside by
-sublevel sets `{g < 1}` of smooth convex functions `g : E → ℝ` with nonvanishing derivative on the
-level set `{g = 1}`: for every `δ > 0` there is such a `g` with
-`{x ∈ Ω | δ < infDist x Ωᶜ} ⊆ {g < 1} ⊆ Ω` (`Convex.exists_contDiff_convex_inner_approx`).
-So the sets `{g < 1}` are convex open sets whose boundary is a smooth hypersurface, by the
-implicit function theorem, and they exhaust the interior of `Ω` as `δ → 0`. This is how an
-estimate proved on convex domains with smooth boundary is carried over to an arbitrary convex
-domain, for instance Kadlec's `H²` estimate for the Dirichlet problem on convex domains.
+A bounded convex set $`\Omega` in a finite-dimensional real normed space is approximated from inside
+by sublevel sets $`\{g < 1\}` of smooth convex functions $`g : E \to \mathbb{R}` with nonvanishing
+derivative on the level set $`\{g = 1\}`: for every $`\delta > 0` there is such a $`g` with
+$`\{x \in \Omega \mid \delta < \operatorname{infDist}(x, \Omega^c)\} \subseteq \{g < 1\} \subseteq \Omega`
+({forward}`Convex.exists_contDiff_convex_inner_approx`). So the sets $`\{g < 1\}` are convex open
+sets whose boundary is a smooth hypersurface, by the implicit function theorem, and they exhaust the
+interior of $`\Omega` as $`\delta \to 0`. This is how an estimate proved on convex domains with
+smooth boundary is carried over to an arbitrary convex domain, for instance Kadlec's $`H^2` estimate
+for the Dirichlet problem on convex domains.
 
-The function `g` is a smooth convex majorant, uniformly close to it, of the gauge of the interior
-of `Ω` about one of its points; such majorants exist for the gauge of every convex neighbourhood of
-`0` (`Convex.exists_contDiff_convexOn_gauge_lt_lt_add`), as shifted mollifications of the gauge.
-The gauge is less than one exactly on the interior of `Ω`, and it is at most `R / (R + δ)` at the
-points at distance more than `δ` from the complement when `Ω` lies in a closed ball of radius `R`
-about the centre (`TauCeti.gauge_preimage_add_sub_le_of_closedBall_subset`); a majorant close
-enough to the gauge therefore separates the two sets. Convexity makes the derivative of `g` nonzero
-where `g = 1`, since the centre is a point where `g < 1` (`ConvexOn.fderiv_ne_zero_of_lt`).
+The function $`g` is a smooth convex majorant, uniformly close to it, of the gauge of the interior
+of $`\Omega` about one of its points; such majorants exist for the gauge of every convex
+neighbourhood of $`0` ({forward}`Convex.exists_contDiff_convexOn_gauge_lt_lt_add`), as shifted
+mollifications of the gauge. The gauge is less than one exactly on the interior of $`\Omega`, and it
+is at most $`R / (R + \delta)` at the points at distance more than $`\delta` from the complement
+when $`\Omega` lies in a closed ball of radius $`R` about the centre
+({name}`TauCeti.gauge_preimage_add_sub_le_of_closedBall_subset`); a majorant close enough to the
+gauge therefore separates the two sets. Convexity makes the derivative of $`g` nonzero where
+$`g = 1`, since the centre is a point where $`g < 1` ({name}`ConvexOn.fderiv_ne_zero_of_lt`).
 
 ## References
 
-* P. Grisvard, *Elliptic Problems in Nonsmooth Domains*, Pitman, 1985, Chapter 1 (the
+* P. Grisvard, _Elliptic Problems in Nonsmooth Domains_, Pitman, 1985, Chapter 1 (the
   approximation of convex domains by smooth convex domains, used in Chapter 3).
 -/
 
@@ -47,9 +52,9 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- **Smooth convex majorants of the gauge.** In a finite-dimensional real normed space, for a
-convex neighbourhood `s` of `0` and `η > 0`, there is a smooth convex function `g` with
-`gauge s < g < gauge s + η` everywhere. -/
+/-- *Smooth convex majorants of the gauge.* In a finite-dimensional real normed space, for a
+convex neighbourhood {lean}`s` of $`0` and $`\eta > 0`, there is a smooth convex function $`g` with
+$`\operatorname{gauge}(s) < g < \operatorname{gauge}(s) + \eta` everywhere. -/
 theorem _root_.Convex.exists_contDiff_convexOn_gauge_lt_lt_add {s : Set E} (hc : Convex ℝ s)
     (hs₀ : s ∈ 𝓝 0) {η : ℝ} (hη : 0 < η) :
     ∃ g : E → ℝ, ContDiff ℝ ∞ g ∧ ConvexOn ℝ univ g ∧
@@ -61,10 +66,11 @@ theorem _root_.Convex.exists_contDiff_convexOn_gauge_lt_lt_add {s : Set E} (hc :
   have := abs_sub_lt_iff.1 (Real.dist_eq _ _ ▸ hug x)
   constructor <;> linarith
 
-/-- **Smooth convex inner approximation.** For a bounded convex set `Ω` in a finite-dimensional
-real normed space and `δ > 0`, there is a smooth convex function `g : E → ℝ` with nonvanishing
-derivative on the level set `{g = 1}` whose sublevel set `{g < 1}` lies in `Ω` and contains the
-points of `Ω` at distance more than `δ` from the complement of `Ω`. -/
+/-- *Smooth convex inner approximation.* For a bounded convex set {lean}`Ω` in a finite-dimensional
+real normed space and $`\delta > 0`, there is a smooth convex function $`g : E \to \mathbb{R}` with
+nonvanishing derivative on the level set $`\{g = 1\}` whose sublevel set $`\{g < 1\}` lies in
+{lean}`Ω` and contains the points of {lean}`Ω` at distance more than {lean}`δ` from the complement
+of {lean}`Ω`. -/
 theorem _root_.Convex.exists_contDiff_convex_inner_approx {Ω : Set E} (hΩc : Convex ℝ Ω)
     (hΩb : Bornology.IsBounded Ω) {δ : ℝ} (hδ : 0 < δ) :
     ∃ g : E → ℝ, ContDiff ℝ ∞ g ∧ ConvexOn ℝ univ g ∧

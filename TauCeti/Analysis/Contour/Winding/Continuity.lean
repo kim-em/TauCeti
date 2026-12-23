@@ -10,26 +10,33 @@ import Mathlib.Analysis.Calculus.FDeriv.Measurable
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import TauCeti.Analysis.Contour.Curve.Distance
 import TauCeti.Analysis.Contour.Winding.Number.Reverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of the generalized winding number in the point
 
-For a curve `γ` continuous on the interval with endpoints `a`, `b` whose index integrand
-`(γ · - w₀)⁻¹ * deriv γ` at an avoided point `w₀` is interval-integrable, the generalized winding
-number `fun w ↦ windingNumber γ a b w` is continuous at `w₀`
-(`continuousAt_windingNumber_of_avoidance`). Combined with integer-valuedness for closed curves
-(`exists_int_windingNumber_of_closed`), this yields that the winding number is locally constant on
-the complement of the curve — a step toward the homology form of Cauchy's theorem.
+For a curve $`\gamma` continuous on the interval with endpoints $`a`, $`b` whose index integrand
+$`(\gamma(\cdot) - w_0)^{-1} \cdot \operatorname{deriv}(\gamma)` at an avoided point $`w_0` is
+interval-integrable, the generalized winding number
+{forward_lean (ns := TauCeti.Contour)}`fun w ↦ windingNumber γ a b w` is continuous at $`w_0`
+({forward (full := TauCeti.Contour.continuousAt_windingNumber_of_avoidance)}`continuousAt_windingNumber_of_avoidance`).
+Combined with integer-valuedness for closed curves
+({name (scope := "TauCeti.Analysis.Contour.Winding.Integer")}`TauCeti.Contour.exists_int_windingNumber_of_closed`),
+this yields that the winding number is locally constant on the complement of the curve — a step
+toward the homology form of Cauchy's theorem.
 
 ## Main results
 
-* `TauCeti.Contour.continuousAt_windingNumber_of_avoidance` — the generalized winding number is
-  continuous in the point, off the curve, on an arbitrary oriented interval.
+* {forward}`TauCeti.Contour.continuousAt_windingNumber_of_avoidance` — the generalized winding
+  number is continuous in the point, off the curve, on an arbitrary oriented interval.
 
 ## Provenance
 
-Adapted from `generalizedWindingNumber_continuousAt_of_avoids` in `GeneralizedWindingNumber.lean` of
-the AINTLIB `LeanModularForms` development, restated for a raw `γ : ℝ → ℂ` on `[a, b]`.
+Adapted from the source's lemma on continuity of the generalized winding number off the curve in the
+source file GeneralizedWindingNumber.lean of the AINTLIB LeanModularForms development, restated for
+a raw $`\gamma : \mathbb{R} \to \mathbb{C}` on $`[a, b]`.
 -/
 
 public section
@@ -40,7 +47,7 @@ open scoped Interval
 
 namespace TauCeti.Contour
 
-/-- The `a ≤ b` case of `continuousAt_windingNumber_of_avoidance`. -/
+/-- The $`a \le b` case of {forward}`continuousAt_windingNumber_of_avoidance`. -/
 private theorem continuousAt_windingNumber_of_avoidance_of_le {γ : ℝ → ℂ} {w₀ : ℂ} {a b : ℝ}
     (hab : a ≤ b) (hγ_cont : ContinuousOn γ (Icc a b)) (h_avoid : ∀ t ∈ Icc a b, γ t ≠ w₀)
     (hderiv_int : IntervalIntegrable (fun t ↦ deriv γ t) volume a b) :
@@ -85,11 +92,13 @@ private theorem continuousAt_windingNumber_of_avoidance_of_le {γ : ℝ → ℂ}
     exact (((continuous_const.sub continuous_id).continuousAt).inv₀
       (h_ne w₀ (Metric.mem_ball_self hε_pos) t ht_Icc)).mul continuousAt_const
 
-/-- **The generalized winding number is continuous in the point, off the curve.** If `γ` is
-continuous on `Set.uIcc a b`, avoids `w₀` there, and the index integrand `(γ · - w₀)⁻¹ * deriv γ`
-at `w₀` is interval-integrable, then `fun w ↦ windingNumber γ a b w` is continuous at `w₀`, on an
-arbitrary oriented interval. The stated hypothesis matches `windingNumber_eq_integral_of_avoidance`
-and `exists_int_windingNumber_of_closed`. -/
+/-- *The generalized winding number is continuous in the point, off the curve.* If {lean}`γ` is
+continuous on {lean}`Set.uIcc a b`, avoids {lean}`w₀` there, and the index integrand
+{lean}`(γ · - w₀)⁻¹ * deriv γ` at {lean}`w₀` is interval-integrable, then
+{lean}`fun w ↦ windingNumber γ a b w` is continuous at {lean}`w₀`, on an arbitrary oriented
+interval. The stated hypothesis matches {name}`windingNumber_eq_integral_of_avoidance` and
+{name (scope := "TauCeti.Analysis.Contour.Winding.Integer")}`TauCeti.Contour.exists_int_windingNumber_of_closed`.
+-/
 theorem continuousAt_windingNumber_of_avoidance {γ : ℝ → ℂ} {w₀ : ℂ} {a b : ℝ}
     (hγ_cont : ContinuousOn γ (Set.uIcc a b)) (h_avoid : ∀ t ∈ Set.uIcc a b, γ t ≠ w₀)
     (h_int : IntervalIntegrable (fun t ↦ (γ t - w₀)⁻¹ * deriv γ t) volume a b) :

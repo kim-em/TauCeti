@@ -10,69 +10,79 @@ import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
 import Mathlib.Analysis.Calculus.FDeriv.Measurable
 import TauCeti.Data.ENNReal.Inv
 import TauCeti.Topology.Algebra.Module.Equiv.RestrictScalars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Interior `Lᵖ` estimates for the Cauchy–Riemann operator
+# Interior $`L^p` estimates for the Cauchy–Riemann operator
 
-Let `1 < p < ∞`, let `U ⊆ ℂ` be open and let `K ⊆ U` be compact. There is a constant `C` such that
+Let $`1 < p < \infty`, let $`U \subseteq \mathbb{C}` be open and let $`K \subseteq U` be compact.
+There is a constant $`C` such that
 
-`‖Du‖_{Lᵖ(K)} ≤ C (‖\bar∂u‖_{Lᵖ(U)} + ‖u‖_{Lᵖ(U)})`
+$`\|Du\|_{L^p(K)} \le C (\|\bar\partial u\|_{L^p(U)} + \|u\|_{L^p(U)})`
 
-for every map `u : ℂ → F`, into a complex Hilbert space, that is smooth on `U`
-(`TauCeti.exists_eLpNorm_fderiv_le_eLpNorm_conjWirtingerDeriv_add_eLpNorm`). Here `Du` is the real
-derivative of `u` and `\bar∂u = (∂ₛu + I ∂ₜu) / 2` is its conjugate Wirtinger derivative
-`TauCeti.conjWirtingerDeriv u z 1`. Since `‖u‖_{Lᵖ(K)} ≤ ‖u‖_{Lᵖ(U)}`, this bounds the whole
-`W^{1,p}(K)` norm of `u`. It is the interior form of the Calderón–Zygmund inequality
-`TauCeti.exists_eLpNorm_fderiv_le_eLpNorm_conjWirtingerDeriv_of_hasCompactSupport`, which needs
-`u` to be compactly supported, and it is the basic interior estimate of elliptic regularity for
-`J`-holomorphic curves: the derivative of a solution is controlled on compact subsets by the
+for every map $`u : \mathbb{C} \to F`, into a complex Hilbert space, that is smooth on $`U`
+({forward}`TauCeti.exists_eLpNorm_fderiv_le_eLpNorm_conjWirtingerDeriv_add_eLpNorm`). Here $`Du` is
+the real derivative of $`u` and $`\bar\partial u = (\partial_s u + I \partial_t u) / 2` is its
+conjugate Wirtinger derivative {lean}`fun (u : ℂ → ℂ) (z : ℂ) ↦ TauCeti.conjWirtingerDeriv u z 1`.
+Since $`\|u\|_{L^p(K)} \le \|u\|_{L^p(U)}`, this bounds the whole $`W^{1,p}(K)` norm of $`u`. It is
+the interior form of the Calderón–Zygmund inequality
+{name}`TauCeti.exists_eLpNorm_fderiv_le_eLpNorm_conjWirtingerDeriv_of_hasCompactSupport`, which
+needs $`u` to be compactly supported, and it is the basic interior estimate of elliptic regularity
+for $`J`-holomorphic curves: the derivative of a solution is controlled on compact subsets by the
 equation and the solution itself.
 
-The estimate is stable under perturbations of `\bar∂` by a small multiple of the derivative and an
-arbitrary bounded multiple of the map
-(`TauCeti.exists_eLpNorm_fderiv_le_of_norm_sub_conjWirtingerDeriv_le`): there is `δ > 0`,
-depending only on `p` and `F`, such that if `‖g - \bar∂u‖ ≤ δ ‖Du‖ + M ‖u‖` pointwise on `U`, then
-`‖Du‖_{Lᵖ(K)} ≤ C (‖g‖_{Lᵖ(U)} + ‖u‖_{Lᵖ(U)})`. Its main instance is the variable-coefficient
-operator `(∂ₛu + J(z) ∂ₜu) / 2 + B(z) u` for a real-linear field `J` uniformly close to
-multiplication by `I` and a bounded zeroth-order term `B`
-(`TauCeti.exists_eLpNorm_fderiv_le_of_norm_sub_I_smul_le`). This is the form taken by the
-Cauchy–Riemann operator `∂ₛ + J ∂ₜ` and by its linearization in local coordinates in which the
-almost complex structure is close to the standard one. The `L²` estimate for perturbations of a
-constant compatible complex structure on a real inner product space, which needs no
-Calderón–Zygmund inequality, is in `TauCeti.Geometry.Symplectic.JHolomorphic.InteriorEstimate`.
+The estimate is stable under perturbations of $`\bar\partial` by a small multiple of the derivative
+and an arbitrary bounded multiple of the map
+({forward}`TauCeti.exists_eLpNorm_fderiv_le_of_norm_sub_conjWirtingerDeriv_le`): there is
+$`\delta > 0`, depending only on $`p` and $`F`, such that if
+$`\|g - \bar\partial u\| \le \delta \|Du\| + M \|u\|` pointwise on $`U`, then
+$`\|Du\|_{L^p(K)} \le C (\|g\|_{L^p(U)} + \|u\|_{L^p(U)})`. Its main instance is the
+variable-coefficient operator $`(\partial_s u + J(z) \partial_t u) / 2 + B(z) u` for a real-linear
+field $`J` uniformly close to multiplication by $`I` and a bounded zeroth-order term $`B`
+({forward}`TauCeti.exists_eLpNorm_fderiv_le_of_norm_sub_I_smul_le`). This is the form taken by the
+Cauchy–Riemann operator $`\partial_s + J \partial_t` and by its linearization in local coordinates
+in which the almost complex structure is close to the standard one. The $`L^2` estimate for
+perturbations of a constant compatible complex structure on a real inner product space, which needs
+no Calderón–Zygmund inequality, is in
+{module -checked}`TauCeti.Geometry.Symplectic.JHolomorphic.InteriorEstimate`.
 
-For maps into a finite-dimensional complex normed space whose real structure is only compatible
-with the complex one, the conjugate Wirtinger derivative is replaced by the complex-antilinear part
-`ContinuousLinearMap.complexAntilinearPartL` of the real derivative, and the estimate with a bounded
-zeroth-order term follows by transport along a complex-linear isomorphism with a Euclidean space
-(`TauCeti.exists_eLpNorm_fderiv_le_of_norm_sub_complexAntilinearPartL_le`).
+For maps into a finite-dimensional complex normed space whose real structure is only compatible with
+the complex one, the conjugate Wirtinger derivative is replaced by the complex-antilinear part
+{name}`ContinuousLinearMap.complexAntilinearPartL` of the real derivative, and the estimate with a
+bounded zeroth-order term follows by transport along a complex-linear isomorphism with a Euclidean
+space ({forward}`TauCeti.exists_eLpNorm_fderiv_le_of_norm_sub_complexAntilinearPartL_le`).
 
 ## The argument
 
-Choose a smooth cutoff `χ` with values in `[0, 1]`, equal to one near `K` and compactly supported
-in `U` (`IsCompact.exists_contDiff_cutoff`), and put `v = χ u`. Then `v` is smooth and compactly
-supported, and `Dv = Du` on `K`. The Calderón–Zygmund inequality bounds `‖Dv‖_{Lᵖ}` by
-`C₀ ‖\bar∂v‖_{Lᵖ}`, and the product rule gives `\bar∂v = χ \bar∂u + (\bar∂χ) u` with
-`|\bar∂χ| ≤ ‖Dχ‖`. Under the perturbation hypothesis, `χ ‖Du‖ ≤ ‖Dv‖ + ‖Dχ‖ ‖u‖` turns the term
-`δ χ ‖Du‖` into `δ ‖Dv‖` plus a multiple of `‖u‖`, and a choice with `C₀ δ ≤ 1 / 2` absorbs it
-into the left-hand side, which is finite because `v` is smooth with compact support.
+Choose a smooth cutoff $`\chi` with values in $`[0, 1]`, equal to one near $`K` and compactly
+supported in $`U` ({name}`IsCompact.exists_contDiff_cutoff`), and put $`v = \chi u`. Then $`v` is
+smooth and compactly supported, and $`Dv = Du` on $`K`. The Calderón–Zygmund inequality bounds
+$`\|Dv\|_{L^p}` by $`C_0 \|\bar\partial v\|_{L^p}`, and the product rule gives
+$`\bar\partial v = \chi \bar\partial u + (\bar\partial \chi) u` with
+$`|\bar\partial \chi| \le \|D\chi\|`. Under the perturbation hypothesis,
+$`\chi \|Du\| \le \|Dv\| + \|D\chi\| \|u\|` turns the term $`\delta \chi \|Du\|` into
+$`\delta \|Dv\|` plus a multiple of $`\|u\|`, and a choice with $`C_0 \delta \le 1 / 2` absorbs it
+into the left-hand side, which is finite because $`v` is smooth with compact support.
 
 ## Main results
 
-* `TauCeti.exists_eLpNorm_fderiv_le_of_norm_sub_conjWirtingerDeriv_le`: the interior estimate for
-  perturbations of `\bar∂`.
-* `TauCeti.exists_eLpNorm_fderiv_le_eLpNorm_conjWirtingerDeriv_add_eLpNorm`: the interior estimate
-  for `\bar∂` itself.
-* `TauCeti.exists_eLpNorm_fderiv_le_of_norm_sub_I_smul_le`: the interior estimate for the
-  variable-coefficient operator `(∂ₛu + J(z) ∂ₜu) / 2 + B(z) u`.
-* `TauCeti.exists_eLpNorm_fderiv_le_of_norm_sub_complexAntilinearPartL_le`: the interior estimate
-  for `\bar∂` plus a bounded zeroth-order term, for maps into a finite-dimensional complex normed
-  space with any compatible real structure, such as the model fibre of a complex vector bundle.
+* {forward}`TauCeti.exists_eLpNorm_fderiv_le_of_norm_sub_conjWirtingerDeriv_le`: the interior
+  estimate for perturbations of $`\bar\partial`.
+* {forward}`TauCeti.exists_eLpNorm_fderiv_le_eLpNorm_conjWirtingerDeriv_add_eLpNorm`: the interior
+  estimate for $`\bar\partial` itself.
+* {forward}`TauCeti.exists_eLpNorm_fderiv_le_of_norm_sub_I_smul_le`: the interior estimate for the
+  variable-coefficient operator $`(\partial_s u + J(z) \partial_t u) / 2 + B(z) u`.
+* {forward}`TauCeti.exists_eLpNorm_fderiv_le_of_norm_sub_complexAntilinearPartL_le`: the interior
+  estimate for $`\bar\partial` plus a bounded zeroth-order term, for maps into a finite-dimensional
+  complex normed space with any compatible real structure, such as the model fibre of a complex
+  vector bundle.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Appendix B (the Calderón–Zygmund inequality and the
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Appendix B (the Calderón–Zygmund inequality and the
   interior elliptic estimates for the Cauchy–Riemann operator).
 -/
 
@@ -87,9 +97,10 @@ section Cutoff
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
 
-/-- The pointwise form of the interior estimate: if `g` is within `δ ‖Du‖ + M ‖u‖` of `\bar∂u`,
-then `\bar∂(χ u)` is bounded by `‖g‖ + δ ‖D(χ u)‖` plus a multiple of `‖u‖`, for a cutoff `χ`
-with values in `[0, 1]` and `‖Dχ‖ ≤ L`. -/
+/-- The pointwise form of the interior estimate: if {lean}`g` is within $`\delta \|Du\| + M \|u\|`
+of $`\bar\partial u`, then $`\bar\partial(\chi u)` is bounded by $`\|g\| + \delta \|D(\chi u)\|`
+plus a multiple of $`\|u\|`, for a cutoff {lean}`χ` with values in $`[0, 1]` and $`\|D\chi\| \le L`.
+-/
 private theorem norm_conjWirtingerDeriv_smul_le {χ : ℂ → ℝ} {u g : ℂ → F} {z : ℂ} {δ M L : ℝ}
     (hχ : DifferentiableAt ℝ χ z) (hu : DifferentiableAt ℝ u z) (hχ0 : 0 ≤ χ z) (hχ1 : χ z ≤ 1)
     (hL : ‖fderiv ℝ χ z‖ ≤ L) (hδ : 0 ≤ δ) (hM : 0 ≤ M)
@@ -130,9 +141,11 @@ private theorem norm_conjWirtingerDeriv_smul_le {χ : ℂ → ℝ} {u g : ℂ �
         gcongr
     _ = ‖g z‖ + δ * ‖fderiv ℝ (fun y ↦ χ y • u y) z‖ + (δ * L + M + L) * ‖u z‖ := by ring
 
-/-- **The `Lᵖ` form of the cutoff estimate.** For a smooth cutoff `χ` with values in `[0, 1]`,
-supported in `U` and with `‖Dχ‖ ≤ L`, and `g` within `δ ‖Du‖ + M ‖u‖` of `\bar∂u` on `U`,
-`‖\bar∂(χ u)‖_{Lᵖ} ≤ ‖g‖_{Lᵖ(U)} + δ ‖D(χ u)‖_{Lᵖ} + (δ L + M + L) ‖u‖_{Lᵖ(U)}`. -/
+/-- *The $`L^p` form of the cutoff estimate.* For a smooth cutoff {lean}`χ` with values in
+$`[0, 1]`, supported in {lean}`U` and with $`\|D\chi\| \le L`, and {lean}`g` within
+$`\delta \|Du\| + M \|u\|` of $`\bar\partial u` on {lean}`U`,
+$`\|\bar\partial(\chi u)\|_{L^p} \le \|g\|_{L^p(U)} + \delta \|D(\chi u)\|_{L^p} + (\delta L + M + L) \|u\|_{L^p(U)}`.
+-/
 private theorem eLpNorm_conjWirtingerDeriv_smul_le {χ : ℂ → ℝ} {u g : ℂ → F} {U : Set ℂ}
     {δ M L : ℝ≥0} {p : ℝ≥0∞} (hp : 1 ≤ p) (hU : IsOpen U) (hχ : ContDiff ℝ ∞ χ)
     (hχr : range χ ⊆ Icc 0 1) (hχU : tsupport χ ⊆ U) (hL : ∀ z, ‖fderiv ℝ χ z‖ ≤ L)
@@ -174,9 +187,10 @@ private theorem eLpNorm_conjWirtingerDeriv_smul_le {χ : ℂ → ℝ} {u g : ℂ
   · rw [eLpNorm_const_smul, NNReal.eNorm_eq,
       eLpNorm_norm _ (hu.continuousOn.aestronglyMeasurable hU.measurableSet)]
 
-/-- **The Calderón–Zygmund inequality for the cut-off map.** If `C` is a Calderón–Zygmund
-constant and `C δ = 1 / 2`, then the term `δ ‖D(χ u)‖_{Lᵖ}` coming from the cutoff estimate is
-absorbed into the left-hand side, which is finite since `χ u` is smooth with compact support. -/
+/-- *The Calderón–Zygmund inequality for the cut-off map.* If {lean}`C` is a Calderón–Zygmund
+constant and $`C \delta = 1 / 2`, then the term $`\delta \|D(\chi u)\|_{L^p}` coming from the cutoff
+estimate is absorbed into the left-hand side, which is finite since $`\chi u` is smooth with compact
+support. -/
 private theorem eLpNorm_fderiv_smul_le {χ : ℂ → ℝ} {u g : ℂ → F} {U : Set ℂ}
     {C δ M L : ℝ≥0} {p : ℝ≥0∞} (hp : 1 ≤ p) (hU : IsOpen U) (hχ : ContDiff ℝ ∞ χ)
     (hχr : range χ ⊆ Icc 0 1) (hχc : HasCompactSupport χ) (hχU : tsupport χ ⊆ U)
@@ -213,11 +227,11 @@ section Hilbert
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
 
-/-- **The interior `Lᵖ` estimate for perturbations of `\bar∂`.** For `1 < p < ∞` there is
-`δ > 0` with the following property. For `U ⊆ ℂ` open, `K ⊆ U` compact and `M ≥ 0` there is a
-constant `C` such that every map `u` smooth on `U` and every `g` with
-`‖g - \bar∂u‖ ≤ δ ‖Du‖ + M ‖u‖` on `U` satisfy
-`‖Du‖_{Lᵖ(K)} ≤ C (‖g‖_{Lᵖ(U)} + ‖u‖_{Lᵖ(U)})`. -/
+/-- *The interior $`L^p` estimate for perturbations of $`\bar\partial`.* For $`1 < p < \infty` there
+is $`\delta > 0` with the following property. For $`U \subseteq \mathbb{C}` open, $`K \subseteq U`
+compact and $`M \ge 0` there is a constant $`C` such that every map $`u` smooth on $`U` and every
+$`g` with $`\|g - \bar\partial u\| \le \delta \|Du\| + M \|u\|` on $`U` satisfy
+$`\|Du\|_{L^p(K)} \le C (\|g\|_{L^p(U)} + \|u\|_{L^p(U)})`. -/
 theorem exists_eLpNorm_fderiv_le_of_norm_sub_conjWirtingerDeriv_le {p : ℝ≥0∞} (hp : 1 < p)
     (hp_top : p ≠ (∞ : ℝ≥0∞)) :
     ∃ δ : ℝ≥0, 0 < δ ∧ ∀ ⦃U K : Set ℂ⦄, IsOpen U → IsCompact K → K ⊆ U → ∀ M : ℝ≥0,
@@ -265,9 +279,10 @@ theorem exists_eLpNorm_fderiv_le_of_norm_sub_conjWirtingerDeriv_le {p : ℝ≥0�
         push_cast
         ring
 
-/-- **The interior `Lᵖ` estimate for the Cauchy–Riemann operator.** For `1 < p < ∞`, `U ⊆ ℂ`
-open and `K ⊆ U` compact, there is a constant `C` such that every map `u` smooth on `U` satisfies
-`‖Du‖_{Lᵖ(K)} ≤ C (‖\bar∂u‖_{Lᵖ(U)} + ‖u‖_{Lᵖ(U)})`. -/
+/-- *The interior $`L^p` estimate for the Cauchy–Riemann operator.* For $`1 < p < \infty`,
+$`U \subseteq \mathbb{C}` open and $`K \subseteq U` compact, there is a constant $`C` such that
+every map $`u` smooth on {lean}`U` satisfies
+$`\|Du\|_{L^p(K)} \le C (\|\bar\partial u\|_{L^p(U)} + \|u\|_{L^p(U)})`. -/
 theorem exists_eLpNorm_fderiv_le_eLpNorm_conjWirtingerDeriv_add_eLpNorm {p : ℝ≥0∞} (hp : 1 < p)
     (hp_top : p ≠ (∞ : ℝ≥0∞)) {U K : Set ℂ} (hU : IsOpen U) (hK : IsCompact K) (hKU : K ⊆ U) :
     ∃ C : ℝ≥0, ∀ u : ℂ → F, ContDiffOn ℝ ∞ u U →
@@ -279,12 +294,13 @@ theorem exists_eLpNorm_fderiv_le_eLpNorm_conjWirtingerDeriv_add_eLpNorm {p : ℝ
   obtain ⟨C, hC⟩ := hδ hU hK hKU 0
   exact ⟨C, fun u hu ↦ hC u _ hu fun z _ ↦ by simp [mul_nonneg]⟩
 
-/-- **The interior `Lᵖ` estimate for a variable-coefficient Cauchy–Riemann operator.** For
-`1 < p < ∞` there is `δ > 0` with the following property. For `U ⊆ ℂ` open, `K ⊆ U` compact and
-`M ≥ 0` there is a constant `C` such that, whenever the real-linear maps `J z` satisfy
-`‖J z w - I • w‖ ≤ δ ‖w‖` and the maps `B z` satisfy `‖B z‖ ≤ M` for `z ∈ U`, every map `u` smooth
-on `U` satisfies `‖Du‖_{Lᵖ(K)} ≤ C (‖(∂ₛu + J ∂ₜu) / 2 + B u‖_{Lᵖ(U)} + ‖u‖_{Lᵖ(U)})`. For
-`J z = I • ·` and `B = 0` the operator is `\bar∂`. -/
+/-- *The interior $`L^p` estimate for a variable-coefficient Cauchy–Riemann operator.* For
+$`1 < p < \infty` there is $`\delta > 0` with the following property. For $`U \subseteq \mathbb{C}`
+open, $`K \subseteq U` compact and $`M \ge 0` there is a constant $`C` such that, whenever the
+real-linear maps $`J(z)` satisfy $`\|J z w - I \cdot w\| \le \delta \|w\|` and the maps $`B(z)`
+satisfy $`\|B z\| \le M` for $`z \in U`, every map $`u` smooth on $`U` satisfies
+$`\|Du\|_{L^p(K)} \le C (\|(\partial_s u + J \partial_t u) / 2 + B u\|_{L^p(U)} + \|u\|_{L^p(U)})`.
+For $`J z = I \cdot \cdot` and $`B = 0` the operator is $`\bar\partial`. -/
 theorem exists_eLpNorm_fderiv_le_of_norm_sub_I_smul_le {p : ℝ≥0∞} (hp : 1 < p)
     (hp_top : p ≠ (∞ : ℝ≥0∞)) :
     ∃ δ : ℝ≥0, 0 < δ ∧ ∀ ⦃U K : Set ℂ⦄, IsOpen U → IsCompact K → K ⊆ U → ∀ M : ℝ≥0,
@@ -326,8 +342,9 @@ open ContinuousLinearMap (complexAntilinearPartL)
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedSpace ℂ F]
   [IsScalarTower ℝ ℂ F] {G : Type*} [NormedAddCommGroup G] [NormedSpace ℂ G]
 
-/-- A pointwise bound `‖g - \bar∂u‖ ≤ M ‖u‖` transported along a complex-linear isomorphism `e`,
-with `\bar∂(e ∘ u)` written as a conjugate Wirtinger derivative. -/
+/-- A pointwise bound $`\|g - \bar\partial u\| \le M \|u\|` transported along a complex-linear
+isomorphism {lean}`e`, with $`\bar\partial(e \circ u)` written as a conjugate Wirtinger derivative.
+-/
 private theorem norm_sub_conjWirtingerDeriv_comp_le (e : F ≃L[ℂ] G) {u : ℂ → F}
     {g : ℂ →L[ℝ] F} {M : ℝ≥0} {z : ℂ}
     (hg : ‖g - complexAntilinearPartL (fderiv ℝ u z)‖ ≤ M * ‖u z‖) :
@@ -348,13 +365,16 @@ private theorem norm_sub_conjWirtingerDeriv_comp_le (e : F ≃L[ℂ] G) {u : ℂ
 
 variable [FiniteDimensional ℝ F]
 
-/-- **The interior `Lᵖ` estimate for `\bar∂` plus a zeroth-order term, with finite-dimensional
-values.** For `1 < p < ∞`, `U ⊆ ℂ` open, `K ⊆ U` compact and `M ≥ 0` there is a constant `C` such
-that every map `u` smooth on `U`, with values in a finite-dimensional complex normed space, and
-every field `g` of real-linear maps with `‖g - \bar∂u‖ ≤ M ‖u‖` on `U` satisfy
-`‖Du‖_{Lᵖ(K)} ≤ C (‖g‖_{Lᵖ(U)} + ‖u‖_{Lᵖ(U)})`. Here `\bar∂u` is the complex-antilinear part
-`complexAntilinearPartL (fderiv ℝ u z)` of the derivative, a `(0,1)`-form, and the real structure of
-the values is any one compatible with the complex structure. -/
+/-- *The interior $`L^p` estimate for $`\bar\partial` plus a zeroth-order term, with
+finite-dimensional values.* For $`1 < p < \infty`, $`U \subseteq \mathbb{C}` open, $`K \subseteq U`
+compact and $`M \ge 0` there is a constant $`C` such that every map $`u` smooth on {lean}`U`, with
+values in a finite-dimensional complex normed space, and every field $`g` of real-linear maps with
+$`\|g - \bar\partial u\| \le M \|u\|` on {lean}`U` satisfy
+$`\|Du\|_{L^p(K)} \le C (\|g\|_{L^p(U)} + \|u\|_{L^p(U)})`. Here $`\bar\partial u` is the
+complex-antilinear part
+$`\operatorname{complexAntilinearPartL}(\operatorname{fderiv}(\mathbb{R}, u, z))` of the derivative,
+a $`(0,1)`-form, and the real structure of the values is any one compatible with the complex
+structure. -/
 theorem exists_eLpNorm_fderiv_le_of_norm_sub_complexAntilinearPartL_le {p : ℝ≥0∞} (hp : 1 < p)
     (hp_top : p ≠ (∞ : ℝ≥0∞)) {U K : Set ℂ} (hU : IsOpen U) (hK : IsCompact K) (hKU : K ⊆ U)
     (M : ℝ≥0) :

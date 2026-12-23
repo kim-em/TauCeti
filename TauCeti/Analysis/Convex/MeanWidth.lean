@@ -7,41 +7,47 @@ module
 
 public import TauCeti.Analysis.Convex.Width
 public import TauCeti.Probability.Distributions.Uniform.Sphere.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mean width
 
-The *mean width* of a set `K` in a finite-dimensional real inner product space `E` is the
-average of its width function `w_K(u) = h_K(u) + h_K(-u)` over the unit sphere, for the uniform
-law `σ = TauCeti.Probability.uniformSphereMeasure E`:
+The _mean width_ of a set $`K` in a finite-dimensional real inner product space $`E` is the
+average of its width function $`w_K(u) = h_K(u) + h_K(-u)` over the unit sphere, for the uniform
+law $`\sigma`, given by {name}`TauCeti.Probability.uniformSphereMeasure` applied to $`E`:
 
-`meanWidth K = ∫ w_K(u) dσ(u)` (`Set.meanWidth`).
+$`\operatorname{meanWidth}(K) = \int w_K(u) \, d\sigma(u)` ({forward}`Set.meanWidth`).
 
-It is the average width, not the average support function: in a nontrivial space a ball of
-radius `r ≥ 0` has mean width `2 r` (`Set.meanWidth_closedBall`). Since `σ` is invariant under
-`u ↦ -u`, the mean width of a bounded set is twice the average of its support function
-(`Set.meanWidth_eq_two_mul_integral_realSupportFunction`). For bounded sets the mean width is
-nonnegative, additive under Minkowski sums of nonempty sets, positively homogeneous, monotone,
-at most the diameter, and invariant under rigid motions (`Set.meanWidth_image_affineIsometryEquiv`).
-In dimension zero the sphere is empty, `σ = 0`, and every mean width is zero.
+It is the average width, not the average support function: in a nontrivial space a ball of radius
+$`r \ge 0` has mean width $`2 r` ({forward}`Set.meanWidth_closedBall`). Since $`\sigma` is invariant
+under $`u \mapsto -u`, the mean width of a bounded set is twice the average of its support function
+({forward}`Set.meanWidth_eq_two_mul_integral_realSupportFunction`). For bounded sets the mean width
+is nonnegative, additive under Minkowski sums of nonempty sets, positively homogeneous, monotone, at
+most the diameter, and invariant under rigid motions
+({forward}`Set.meanWidth_image_affineIsometryEquiv`). In dimension zero the sphere is empty,
+$`\sigma = 0`, and every mean width is zero.
 
 Mean width is the quantity in Cauchy's perimeter formula (the perimeter of a planar convex body
-is `π` times its mean width) and in Crofton's formula for curves.
+is $`\pi` times its mean width) and in Crofton's formula for curves.
 
 ## Main declarations
 
-* `Set.meanWidth K`: the average of the width of `K` over the unit sphere.
-* `Set.meanWidth_eq_two_mul_integral_realSupportFunction`: `meanWidth K = 2 ∫ h_K dσ`.
-* `Set.meanWidth_add`, `Set.meanWidth_smul`, `Set.meanWidth_mono`, `Set.meanWidth_nonneg`:
-  Minkowski additivity, homogeneity, monotonicity and nonnegativity.
-* `Set.meanWidth_sum`: additivity over finite Minkowski sums of nonempty bounded sets.
-* `Set.meanWidth_vadd`, `Set.meanWidth_image_linearIsometryEquiv`,
-  `Set.meanWidth_image_affineIsometryEquiv`: invariance under rigid motions.
-* `Set.meanWidth_le_diam` and `Set.meanWidth_closedBall`.
+* {forward}`Set.meanWidth` of $`K`: the average of the width of $`K` over the unit sphere.
+* {forward}`Set.meanWidth_eq_two_mul_integral_realSupportFunction`:
+  $`\operatorname{meanWidth}(K) = 2 \int h_K \, d\sigma`.
+* {forward}`Set.meanWidth_add`, {forward}`Set.meanWidth_smul`, {forward}`Set.meanWidth_mono`,
+  {forward}`Set.meanWidth_nonneg`: Minkowski additivity, homogeneity, monotonicity and
+  nonnegativity.
+* {forward}`Set.meanWidth_sum`: additivity over finite Minkowski sums of nonempty bounded sets.
+* {forward}`Set.meanWidth_vadd`, {forward}`Set.meanWidth_image_linearIsometryEquiv`,
+  {forward}`Set.meanWidth_image_affineIsometryEquiv`: invariance under rigid motions.
+* {forward}`Set.meanWidth_le_diam` and {forward}`Set.meanWidth_closedBall`.
 
 ## References
 
-* R. Schneider, *Convex Bodies: The Brunn–Minkowski Theory*, 2nd ed., Cambridge University
+* R. Schneider, _Convex Bodies: The Brunn–Minkowski Theory_, 2nd ed., Cambridge University
   Press, 2014, §1.7 and §4.2 (mean width).
 -/
 
@@ -57,9 +63,9 @@ namespace Set
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {K L : Set E}
 
-/-- The mean width of a set: the average of its width function `u ↦ h_K(u) + h_K(-u)` over the
-unit sphere, for the uniform law on the sphere. In a nontrivial space a ball of radius `r ≥ 0`
-has mean width `2 r`. -/
+/-- The mean width of a set: the average of its width function $`u \mapsto h_K(u) + h_K(-u)` over
+the unit sphere, for the uniform law on the sphere. In a nontrivial space a ball of radius
+$`r \ge 0` has mean width $`2 r`. -/
 def meanWidth (K : Set E) : ℝ :=
   ∫ u : sphere (0 : E) 1, widthFunction K u ∂uniformSphereMeasure E
 
@@ -118,7 +124,7 @@ theorem meanWidth_add (hK : K.Nonempty) (hL : L.Nonempty) (hKb : IsBounded K)
   exact integral_add (integrable_widthFunction_uniformSphereMeasure hKb)
     (integrable_widthFunction_uniformSphereMeasure hLb)
 
-/-- Scaling a set by `c ≥ 0` scales its mean width by `c`. -/
+/-- Scaling a set by $`c \ge 0` scales its mean width by {lean}`c`. -/
 theorem meanWidth_smul (K : Set E) {c : ℝ} (hc : 0 ≤ c) :
     meanWidth (c • K) = c * meanWidth K := by
   simp only [meanWidth_def, widthFunction_smul _ _ hc, integral_const_mul]
@@ -159,8 +165,8 @@ theorem meanWidth_image_linearIsometryEquiv (f : E ≃ₗᵢ[ℝ] F) (K : Set E)
   simp only [meanWidth_def, widthFunction_image_linearIsometryEquiv]
   exact f.symm.integral_comp_uniformSphereMeasure (widthFunction K)
 
-/-- **Invariance under rigid motions.** The mean width of a bounded set is invariant under
-affine isometric equivalences `x ↦ f 0 + f.linearIsometryEquiv x`. -/
+/-- *Invariance under rigid motions.* The mean width of a bounded set is invariant under
+affine isometric equivalences {lean}`fun x => f 0 + f.linearIsometryEquiv x`. -/
 theorem meanWidth_image_affineIsometryEquiv (f : E ≃ᵃⁱ[ℝ] F) (hK : IsBounded K) :
     meanWidth (f '' K) = meanWidth K := by
   have hf : f '' K = f 0 +ᵥ f.linearIsometryEquiv '' K := by
@@ -179,7 +185,7 @@ theorem meanWidth_le_diam (hK : IsBounded K) : meanWidth K ≤ diam K := by
           fun u ↦ by simpa using widthFunction_le_diam_mul_norm hK u
     _ = diam K := by simp
 
-/-- A closed ball of radius `r ≥ 0` in a nontrivial space has mean width `2 r`. -/
+/-- A closed ball of radius $`r \ge 0` in a nontrivial space has mean width $`2 r`. -/
 theorem meanWidth_closedBall [Nontrivial E] (c : E) {r : ℝ} (hr : 0 ≤ r) :
     meanWidth (closedBall c r) = 2 * r := by
   have h (u : sphere (0 : E) 1) : widthFunction (closedBall c r) u = 2 * r := by

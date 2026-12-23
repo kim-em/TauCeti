@@ -6,31 +6,37 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.MeasureTheory.Measure.Haar.OfBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The halved difference body of a parallelepiped
 
-For a set `K` in a real vector space, `K - K` is its difference body. Let `v : ι → V` be a finite
-family and `P = parallelepiped ℝ v`. Half the difference body of `P` is the translate of `P` by
-`-(1 / 2) • ∑ i, v i`, the copy of `P` centred at the origin. For a convex set `K` and a linearly
-independent family `v`, the converse holds: if `(1 / 2) • (K - K)` is a translate of `P`, then
-`K` is a translate of `P`. Convexity and linear independence are both necessary: the boundary of
-the unit square and a triangle in `ℝ²` with a family of three vectors give counterexamples.
+For a set $`K` in a real vector space, $`K - K` is its difference body. Let $`v : \iota \to V` be a
+finite family and $`P = \operatorname{parallelepiped}(\mathbb{R}, v)`. Half the difference body of
+$`P` is the translate of $`P` by $`-(1 / 2) \cdot \sum_i v(i)`, the copy of $`P` centred at the
+origin. For a convex set $`K` and a linearly independent family $`v`, the converse holds: if
+$`(1 / 2) \cdot (K - K)` is a translate of $`P`, then $`K` is a translate of $`P`. Convexity and
+linear independence are both necessary: the boundary of the unit square and a triangle in
+$`\mathbb{R}^2` with a family of three vectors give counterexamples.
 
 ## Main statements
 
-* `parallelepiped_eq_image_fintypeLinearCombination`: `P` is the image of the cube `[0, 1]^ι`
-  under `t ↦ ∑ i, t i • v i`.
-* `half_smul_parallelepiped_sub_parallelepiped`: `(1 / 2) • (P - P)` is the translate of `P` by
-  `-(1 / 2) • ∑ i, v i`.
-* `neg_vadd_parallelepiped_eq_self_iff`: a translate `c +ᵥ P` is symmetric under `x ↦ -x`
-  exactly when `c = -(1 / 2) • ∑ i, v i`.
-* `LinearIndependent.exists_subset_vadd_parallelepiped_of_sub_eq`: for linearly independent `v`,
-  a set `K` with `K - K = P - P` lies in a translate of `P`.
-* `Convex.sub_eq_parallelepiped_sub_iff`: for linearly independent `v`, a convex set `K` has the
-  difference body `P - P` exactly when `K` is a translate of `P`.
-* `exists_half_smul_sub_eq_vadd_parallelepiped_iff`: for linearly independent `v`,
-  `(1 / 2) • (K - K)` is a translate of `P` exactly when the convex set `K` is a translate of `P`.
+* {forward (full := TauCeti.parallelepiped_eq_image_fintypeLinearCombination)}`parallelepiped_eq_image_fintypeLinearCombination`:
+  $`P` is the image of the cube $`[0, 1]^{\iota}` under $`t \mapsto \sum_i t(i) \cdot v(i)`.
+* {forward (full := TauCeti.half_smul_parallelepiped_sub_parallelepiped)}`half_smul_parallelepiped_sub_parallelepiped`:
+  $`(1 / 2) \cdot (P - P)` is the translate of $`P` by $`-(1 / 2) \cdot \sum_i v(i)`.
+* {forward (full := TauCeti.neg_vadd_parallelepiped_eq_self_iff)}`neg_vadd_parallelepiped_eq_self_iff`:
+  a translate $`c + P` is symmetric under $`x \mapsto -x` exactly when
+  $`c = -(1 / 2) \cdot \sum_i v(i)`.
+* {forward}`LinearIndependent.exists_subset_vadd_parallelepiped_of_sub_eq`: for linearly independent
+  $`v`, a set $`K` with $`K - K = P - P` lies in a translate of $`P`.
+* {forward}`Convex.sub_eq_parallelepiped_sub_iff`: for linearly independent $`v`, a convex set $`K`
+  has the difference body $`P - P` exactly when $`K` is a translate of $`P`.
+* {forward (full := TauCeti.exists_half_smul_sub_eq_vadd_parallelepiped_iff)}`exists_half_smul_sub_eq_vadd_parallelepiped_iff`:
+  for linearly independent $`v`, $`(1 / 2) \cdot (K - K)` is a translate of $`P` exactly when the
+  convex set $`K` is a translate of $`P`.
 -/
 
 public section
@@ -42,15 +48,16 @@ namespace TauCeti
 
 variable {V ι : Type*} [AddCommGroup V] [Module ℝ V] [Fintype ι]
 
-/-- The parallelepiped spanned by `v` is the image of the cube `[0, 1]^ι` under the linear map
-`t ↦ ∑ i, t i • v i`. -/
+/-- The parallelepiped spanned by {lean}`v` is the image of the cube $`[0, 1]^{\iota}` under the
+linear map $`t \mapsto \sum_i t(i) \cdot v(i)`. -/
 theorem parallelepiped_eq_image_fintypeLinearCombination (v : ι → V) :
     parallelepiped ℝ v = Fintype.linearCombination ℝ v '' univ.pi fun _ ↦ Icc 0 1 := by
   ext x
   simp [mem_parallelepiped_iff, Fintype.linearCombination_apply, ← pi_univ_Icc, eq_comm]
 
-/-- Half the difference body of `parallelepiped ℝ v` is the translate of `parallelepiped ℝ v` by
-`-(1 / 2) • ∑ i, v i`, that is, the copy of the parallelepiped centred at the origin. -/
+/-- Half the difference body of {lean}`parallelepiped ℝ v` is the translate of
+{lean}`parallelepiped ℝ v` by {lean}`-(1 / 2) • ∑ i, v i`, that is, the copy of the parallelepiped
+centred at the origin. -/
 theorem half_smul_parallelepiped_sub_parallelepiped (v : ι → V) :
     (1 / 2 : ℝ) • (parallelepiped ℝ v - parallelepiped ℝ v) =
       (-(1 / 2 : ℝ) • ∑ i, v i) +ᵥ parallelepiped ℝ v := by
@@ -73,8 +80,8 @@ theorem half_smul_parallelepiped_sub_parallelepiped (v : ι → V) :
     · rw [map_sub]
       module
 
-/-- For every finite family `v`, the translate `c +ᵥ parallelepiped ℝ v` is symmetric under
-`x ↦ -x` exactly when `c = -(1 / 2) • ∑ i, v i`. -/
+/-- For every finite family {lean}`v`, the translate {lean}`c +ᵥ parallelepiped ℝ v` is symmetric
+under $`x \mapsto -x` exactly when {lean}`c = -(1 / 2) • ∑ i, v i`. -/
 theorem neg_vadd_parallelepiped_eq_self_iff {v : ι → V} {c : V} :
     -(c +ᵥ parallelepiped ℝ v) = c +ᵥ parallelepiped ℝ v ↔ c = -(1 / 2 : ℝ) • ∑ i, v i := by
   refine ⟨fun h ↦ ?_, fun h ↦ by
@@ -110,8 +117,8 @@ theorem neg_vadd_parallelepiped_eq_self_iff {v : ι → V} {c : V} :
   simp only [LinearMap.neg_apply, map_smul, map_sub, smul_eq_mul] at h1 h2 ⊢
   linarith
 
-/-- For a linearly independent family `v`, a set `K` whose difference body `K - K` is that of
-`parallelepiped ℝ v` lies in a translate of `parallelepiped ℝ v`. -/
+/-- For a linearly independent family {lean}`v`, a set {lean}`K` whose difference body $`K - K` is
+that of {lean}`parallelepiped ℝ v` lies in a translate of {lean}`parallelepiped ℝ v`. -/
 theorem _root_.LinearIndependent.exists_subset_vadd_parallelepiped_of_sub_eq {v : ι → V}
     (hv : LinearIndependent ℝ v) {K : Set V}
     (h : K - K = parallelepiped ℝ v - parallelepiped ℝ v) :
@@ -151,8 +158,9 @@ theorem _root_.LinearIndependent.exists_subset_vadd_parallelepiped_of_sub_eq {v 
   · rw [map_sub, hst, vadd_eq_add]
     abel
 
-/-- For a convex set `K` and a linearly independent family `v`, the difference body `K - K` is
-equal to that of `parallelepiped ℝ v` exactly when `K` is a translate of `parallelepiped ℝ v`. -/
+/-- For a convex set {lean}`K` and a linearly independent family {lean}`v`, the difference body
+$`K - K` is equal to that of {lean}`parallelepiped ℝ v` exactly when {lean}`K` is a translate of
+{lean}`parallelepiped ℝ v`. -/
 theorem _root_.Convex.sub_eq_parallelepiped_sub_iff {K : Set V} (hK : Convex ℝ K) {v : ι → V}
     (hv : LinearIndependent ℝ v) :
     K - K = parallelepiped ℝ v - parallelepiped ℝ v ↔ ∃ b : V, K = b +ᵥ parallelepiped ℝ v := by
@@ -198,9 +206,10 @@ theorem _root_.Convex.sub_eq_parallelepiped_sub_iff {K : Set V} (hK : Convex ℝ
   rw [hgL, ← hpσ]
   exact hx
 
-/-- **The halved difference body of a parallelepiped.** For a convex set `K` and a linearly
-independent finite family `v` in a real vector space, `(1 / 2) • (K - K)` is a translate of
-`parallelepiped ℝ v` exactly when `K` is a translate of `parallelepiped ℝ v`. -/
+/-- *The halved difference body of a parallelepiped.* For a convex set {lean}`K` and a linearly
+independent finite family {lean}`v` in a real vector space, $`(1 / 2) \cdot (K - K)` is a translate
+of {lean}`parallelepiped ℝ v` exactly when {lean}`K` is a translate of {lean}`parallelepiped ℝ v`.
+-/
 theorem exists_half_smul_sub_eq_vadd_parallelepiped_iff {K : Set V} (hK : Convex ℝ K)
     {v : ι → V} (hv : LinearIndependent ℝ v) :
     (∃ c : V, (1 / 2 : ℝ) • (K - K) = c +ᵥ parallelepiped ℝ v) ↔

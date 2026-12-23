@@ -14,15 +14,18 @@ import TauCeti.Analysis.Convex.Extrema
 import TauCeti.Analysis.Convex.SlopeSets
 import TauCeti.Topology.Bornology.Basic
 import TauCeti.Topology.MetricSpace.HausdorffDistance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Aleksandrov Monge–Ampère measure of a convex function
 
 Let `E` be a finite-dimensional real inner product space with an additive Haar measure `μ`, and
 let `f : E → EReal` be convex (convex real epigraph, never `⊥`), with `D` the interior of its
-effective domain `{x | f x ≠ ⊤}`. The *subgradient image* of a set `s` is
+effective domain `{x | f x ≠ ⊤}`. The _subgradient image_ of a set `s` is
 `∂f(s) = ⋃ x ∈ s, ∂f(x)` (`TauCeti.subgradientImage`), the union of the subdifferentials of `f`
-for the inner product. The *Aleksandrov Monge–Ampère measure* of `f` is
+for the inner product. The _Aleksandrov Monge–Ampère measure_ of `f` is
 
   `MA_f(s) = μ(∂f(s ∩ D))`
 
@@ -58,7 +61,7 @@ is nondegenerate (`TauCeti.apply_sub_eq_zero_of_isLittleO_subdifferentialNhds`) 
 the set where `H x` is degenerate to a null set. The Hessian of a convex function is positive
 (`TauCeti.isPositive_of_hasFDerivAt_gradient`).
 
-The *Aleksandrov maximum principle* bounds a convex function by its Monge–Ampère mass: if `u` is
+The _Aleksandrov maximum principle_ bounds a convex function by its Monge–Ampère mass: if `u` is
 convex on a bounded open convex `Ω`, continuous on the closure and nonnegative on the frontier,
 then `max (-u x₀) 0 ^ n ≤ C diam(Ω) ^ (n - 1) dist(x₀, ∂Ω) MA_u(Ω)` for `x₀ ∈ Ω`, with
 `C = 2 ^ (n + 1) / μ (ball 0 1)`
@@ -115,17 +118,17 @@ bounded below by `Convex.ofReal_dist_mul_pow_mul_addHaar_ball_le`.
 * `TauCeti.mongeAmpereMeasure_eq_withDensity_det` and
   `TauCeti.mongeAmpereMeasure_ite_eq_withDensity_det` — for a twice differentiable convex function,
   the Aleksandrov measure is `det (D²f) dx` on the interior of the effective domain;
-* `TauCeti.ofReal_neg_pow_mul_addHaar_ball_le_mul_mongeAmpereMeasure` — **the Aleksandrov
-  maximum principle**.
+* `TauCeti.ofReal_neg_pow_mul_addHaar_ball_le_mul_mongeAmpereMeasure` — *the Aleksandrov
+  maximum principle*.
 
 ## References
 
 * A. D. Aleksandrov, *Dirichlet's problem for the equation Det ‖z_{ij}‖ = φ(z₁, …, zₙ, z, x₁, …,
   xₙ). I*, Vestnik Leningrad. Univ. Ser. Mat. Meh. Astr. 13 (1958), 5–24.
-* C. E. Gutiérrez, *The Monge–Ampère Equation*, 2nd ed., Progress in Nonlinear Differential
+* C. E. Gutiérrez, _The Monge–Ampère Equation_, 2nd ed., Progress in Nonlinear Differential
   Equations and Their Applications 89, Birkhäuser, 2016, §1.1, in particular Theorem 1.1.13, and
   §1.4 for the Aleksandrov maximum principle.
-* A. Figalli, *The Monge–Ampère Equation and Its Applications*, Zurich Lectures in Advanced
+* A. Figalli, _The Monge–Ampère Equation and Its Applications_, Zurich Lectures in Advanced
   Mathematics, EMS, 2017, §2.1, in particular Theorem 2.3.
 -/
 
@@ -145,9 +148,9 @@ section Overlap
 variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] (μ : Measure E)
   [μ.IsAddHaarMeasure]
 
-/-- **Almost no point is a subgradient at two distinct points.** For any `f : E → EReal` on a
-finite-dimensional real inner product space, the set of `y` lying in the subdifferentials of `f`
-at two distinct points is null for every additive Haar measure. -/
+/-- *Almost no point is a subgradient at two distinct points.* For any {lean}`f : E → EReal` on a
+finite-dimensional real inner product space, the set of $`y` lying in the subdifferentials of
+{lean}`f` at two distinct points is null for every additive Haar measure. -/
 theorem measure_setOf_exists_ne_mem_subdifferential_eq_zero (f : E → EReal) :
     μ {y | ∃ x₁ x₂, x₁ ≠ x₂ ∧ y ∈ subdifferential (innerₗ E) f x₁ ∧
       y ∈ subdifferential (innerₗ E) f x₂} = 0 := by
@@ -168,7 +171,7 @@ theorem measure_setOf_exists_ne_mem_subdifferential_eq_zero (f : E → EReal) :
     rintro y ⟨x₁, -, -, h₁, -⟩
     exact ne_top_of_mem_subdifferential _ h₁ (hdom x₁)
 
-/-- **Subgradient images of disjoint sets are almost disjoint.** For any `f : E → EReal` on a
+/-- *Subgradient images of disjoint sets are almost disjoint.* For any {lean}`f : E → EReal` on a
 finite-dimensional real inner product space, the subgradient images of disjoint sets meet in a
 null set for every additive Haar measure. -/
 theorem aedisjoint_subgradientImage (f : E → EReal) {s t : Set E} (hst : Disjoint s t) :
@@ -189,11 +192,11 @@ include hf
 variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] (μ : Measure E)
   [μ.IsAddHaarMeasure]
 
-/-- **Subgradient images of Borel subsets of the domain are null measurable.** For a convex
-`f : E → EReal` on a finite-dimensional real inner product space, the subgradient image of the
+/-- *Subgradient images of Borel subsets of the domain are null measurable.* For a convex
+{lean}`f : E → EReal` on a finite-dimensional real inner product space, the subgradient image of the
 part of a measurable set inside the interior of the effective domain is null measurable for every
-additive Haar measure. If `f` takes the value `⊥`, then no point has a subgradient and the image
-is empty. -/
+additive Haar measure. If {lean}`f` takes the value {lean}`(⊥ : EReal)`, then no point has a
+subgradient and the image is empty. -/
 theorem nullMeasurableSet_subgradientImage {s : Set E} (hs : MeasurableSet s) :
     NullMeasurableSet (subgradientImage (innerₗ E) f (s ∩ interior {x | f x ≠ ⊤})) μ := by
   set D := interior {x | f x ≠ ⊤}
@@ -243,14 +246,15 @@ end Convex
 variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
 
 open Classical in
-/-- The **Aleksandrov Monge–Ampère measure** of `f : E → EReal` with respect to a measure `μ`
-that is absolutely continuous with respect to an additive Haar measure. When `f` is convex
-(convex real epigraph, never `⊥`), it is the measure with `MA_f(s) = μ(∂f(s ∩ D))` for
-measurable `s`, where `D` is the interior of the effective domain and `∂f` the subgradient image
-for the inner product (`mongeAmpereMeasure_apply`). For an additive Haar `μ` this is the
-Aleksandrov measure; for `μ = ν.withDensity g` it is the weighted measure `∫_{∂f(s ∩ D)} g dν`.
-If `f` is not convex, or `μ` is not absolutely continuous with respect to a Haar measure, it is
-`0`. -/
+/-- The *Aleksandrov Monge–Ampère measure* of {lean}`f : E → EReal` with respect to a measure
+{lean}`μ` that is absolutely continuous with respect to an additive Haar measure. When {lean}`f` is
+convex (convex real epigraph, never {lean}`(⊥ : EReal)`), it is the measure with
+$`\operatorname{MA}_f(s) = \mu(\partial f(s \cap D))` for measurable $`s`, where $`D` is the
+interior of the effective domain and $`\partial f` the subgradient image for the inner product
+({forward}`mongeAmpereMeasure_apply`). For an additive Haar {lean}`μ` this is the Aleksandrov
+measure; for $`\mu` equal to {name}`MeasureTheory.Measure.withDensity` of $`\nu` with density $`g`
+it is the weighted measure $`\int_{\partial f(s \cap D)} g \, d\nu`. If {lean}`f` is not convex, or
+{lean}`μ` is not absolutely continuous with respect to a Haar measure, it is $`0`. -/
 def mongeAmpereMeasure (μ : Measure E) (f : E → EReal) : Measure E :=
   if h : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2} ∧ (∀ x, f x ≠ ⊥) ∧
       ∃ ν : Measure E, ν.IsAddHaarMeasure ∧ μ ≪ ν then
@@ -267,8 +271,9 @@ def mongeAmpereMeasure (μ : Measure E) (f : E → EReal) : Measure E :=
 
 variable (μ : Measure E) {ν : Measure E} [ν.IsAddHaarMeasure]
 
-/-- The Aleksandrov Monge–Ampère measure of a convex function evaluated on a measurable set `s` is
-the measure of the subgradient image of the part of `s` in the interior of the effective domain. -/
+/-- The Aleksandrov Monge–Ampère measure of a convex function evaluated on a measurable set
+{lean}`s` is the measure of the subgradient image of the part of {lean}`s` in the interior of the
+effective domain. -/
 theorem mongeAmpereMeasure_apply (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2})
     (hbot : ∀ x, f x ≠ ⊥) (hμ : μ ≪ ν) {s : Set E} (hs : MeasurableSet s) :
     mongeAmpereMeasure μ f s =
@@ -276,7 +281,7 @@ theorem mongeAmpereMeasure_apply (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2}
   rw [mongeAmpereMeasure, dite_eq_left ⟨hf, hbot, ν, inferInstance, hμ⟩, ofMeasurable_apply _ hs]
 
 /-- The Aleksandrov Monge–Ampère measure of a function whose real epigraph is not convex is
-`0`. -/
+$`0`. -/
 theorem mongeAmpereMeasure_eq_zero_of_not_convex (hf : ¬Convex ℝ {p : E × ℝ | f p.1 ≤ p.2}) :
     mongeAmpereMeasure μ f = 0 := by
   rw [mongeAmpereMeasure, dite_eq_right fun h => hf h.1]
@@ -291,8 +296,8 @@ theorem _root_.MeasureTheory.Measure.mongeAmpereMeasure_ne_zero_of_smul_restrict
     Measure.restrict_eq_zero] at hlo
   exact hlo.elim hlam.ne' hs.ne'
 
-/-- A real function is convex on `Ω` if its extension by `⊤` off `Ω` has nonzero Monge–Ampère
-measure. -/
+/-- A real function is convex on {lean}`Ω` if its extension by {lean}`(⊤ : EReal)` off {lean}`Ω` has
+nonzero Monge–Ampère measure. -/
 theorem _root_.MeasureTheory.Measure.convexOn_of_mongeAmpereMeasure_ne_zero
     {Ω : Set E} [DecidablePred (· ∈ Ω)] {u : E → ℝ}
     (h : mongeAmpereMeasure μ (fun y ↦ if y ∈ Ω then (u y : EReal) else ⊤) ≠ 0) :
@@ -301,8 +306,9 @@ theorem _root_.MeasureTheory.Measure.convexOn_of_mongeAmpereMeasure_ne_zero
   by_contra hf
   exact h (mongeAmpereMeasure_eq_zero_of_not_convex μ hf)
 
-/-- A positive lower bound `λ μ.restrict Ω ≤ MA_u` on an open set `Ω` forces `u` to be convex on
-`Ω`, where `MA_u` is the measure of `u` extended by `⊤` off `Ω`. -/
+/-- A positive lower bound $`\lambda \, \mu|_{\Omega} \le \operatorname{MA}_u` on an open set
+{lean}`Ω` forces {lean}`u` to be convex on {lean}`Ω`, where $`\operatorname{MA}_u` is the measure of
+{lean}`u` extended by {lean}`(⊤ : EReal)` off {lean}`Ω`. -/
 theorem _root_.MeasureTheory.Measure.convexOn_of_smul_restrict_le_mongeAmpereMeasure_ite
     [μ.IsOpenPosMeasure] {Ω : Set E} [DecidablePred (· ∈ Ω)] {u : E → ℝ} {lam : ℝ≥0∞}
     (hΩ : IsOpen Ω) (hlam : 0 < lam)
@@ -313,13 +319,14 @@ theorem _root_.MeasureTheory.Measure.convexOn_of_smul_restrict_le_mongeAmpereMea
   exact μ.convexOn_of_mongeAmpereMeasure_ne_zero
     (μ.mongeAmpereMeasure_ne_zero_of_smul_restrict_le hlam (hΩ.measure_pos μ hne) hlo)
 
-/-- The Aleksandrov Monge–Ampère measure of a function taking the value `⊥` is `0`. -/
+/-- The Aleksandrov Monge–Ampère measure of a function taking the value {lean}`(⊥ : EReal)` is $`0`.
+-/
 theorem mongeAmpereMeasure_eq_zero_of_eq_bot {x : E} (hx : f x = ⊥) :
     mongeAmpereMeasure μ f = 0 := by
   rw [mongeAmpereMeasure, dite_eq_right fun h => h.2.1 x hx]
 
 /-- The Aleksandrov Monge–Ampère measure with respect to a measure that is not absolutely
-continuous with respect to an additive Haar measure is `0`. -/
+continuous with respect to an additive Haar measure is $`0`. -/
 theorem mongeAmpereMeasure_eq_zero_of_not_absolutelyContinuous (hμ : ¬μ ≪ ν) :
     mongeAmpereMeasure μ f = 0 := by
   rw [mongeAmpereMeasure, dite_eq_right]
@@ -394,7 +401,7 @@ theorem isLocallyFiniteMeasure_comap_mongeAmpereMeasure [IsFiniteMeasureOnCompac
 
 /-- The Aleksandrov Monge–Ampère measure with respect to a measure that is finite on compact sets
 is σ-finite. For a convex function it is carried by the interior of the effective domain, which is
-a countable union of compact sets of finite Monge–Ampère measure; otherwise it is `0`. -/
+a countable union of compact sets of finite Monge–Ampère measure; otherwise it is $`0`. -/
 theorem sigmaFinite_mongeAmpereMeasure (f : E → EReal) [IsFiniteMeasureOnCompacts μ] :
     SigmaFinite (mongeAmpereMeasure μ f) := by
   by_cases h : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2} ∧ (∀ x, f x ≠ ⊥) ∧
@@ -416,10 +423,11 @@ section Ite
 
 variable {Ω : Set E} [DecidablePred (· ∈ Ω)] {u : E → ℝ}
 
-/-- **The Aleksandrov Monge–Ampère measure of a finite convex function on an open set.** Let `u`
-be convex on an open set `Ω`, extended by `⊤` off `Ω`. On a measurable set `s`, its Monge–Ampère
-measure is the measure of the set of `y` that are subgradients of `u` relative to `Ω` at some
-point of `s ∩ Ω`, i.e. satisfy `u x + ⟪x' - x, y⟫ ≤ u x'` for every `x' ∈ Ω`. -/
+/-- *The Aleksandrov Monge–Ampère measure of a finite convex function on an open set.* Let {lean}`u`
+be convex on an open set {lean}`Ω`, extended by {lean}`(⊤ : EReal)` off {lean}`Ω`. On a measurable
+set {lean}`s`, its Monge–Ampère measure is the measure of the set of $`y` that are subgradients of
+{lean}`u` relative to {lean}`Ω` at some point of $`s \cap \Omega`, i.e. satisfy
+$`u(x) + \langle x' - x, y \rangle \le u(x')` for every $`x' \in \Omega`. -/
 theorem mongeAmpereMeasure_ite_apply (hΩ : IsOpen Ω) (hu : ConvexOn ℝ Ω u) (hμ : μ ≪ ν)
     {s : Set E} (hs : MeasurableSet s) :
     mongeAmpereMeasure μ (fun x => if x ∈ Ω then (u x : EReal) else ⊤) s =
@@ -431,10 +439,10 @@ theorem mongeAmpereMeasure_ite_apply (hΩ : IsOpen Ω) (hu : ConvexOn ℝ Ω u) 
   simp only [mem_subgradientImage_iff, mem_iUnion, exists_prop]
   exact exists_congr fun x => and_congr_right fun hx => mem_subdifferential_ite_iff _ hx.2
 
-/-- On a positive-dimensional space, a constant extended by `⊤` off any set `Ω` has zero
-Monge–Ampère measure with respect to any measure `μ`: at an interior point of `Ω` the real
-representative is locally constant, so its only subgradient is the gradient `0`, and a point is
-null for every additive Haar measure. -/
+/-- On a positive-dimensional space, a constant extended by {lean}`(⊤ : EReal)` off any set
+{lean}`Ω` has zero Monge–Ampère measure with respect to any measure {lean}`μ`: at an interior point
+of {lean}`Ω` the real representative is locally constant, so its only subgradient is the gradient
+$`0`, and a point is null for every additive Haar measure. -/
 theorem mongeAmpereMeasure_ite_const [Nontrivial E] (c : ℝ) :
     mongeAmpereMeasure μ (fun x => if x ∈ Ω then (c : EReal) else ⊤) = 0 := by
   by_cases hf : Convex ℝ {p : E × ℝ | (if p.1 ∈ Ω then (c : EReal) else ⊤) ≤ p.2}
@@ -454,10 +462,11 @@ theorem mongeAmpereMeasure_ite_const [Nontrivial E] (c : ℝ) :
   exact (hasGradientAt_toReal_of_mem_subdifferential hxy (hxΩ.mono fun x' h => by simp [h])
     h0.differentiableAt).unique h0
 
-/-- In a subsingleton space, the Monge–Ampère measure of a real function extended by `⊤` off a set
-`Ω` is the restriction of `μ` to `Ω`, for every measure `μ`: `Ω` is open, every function is convex
-on it, every measure is absolutely continuous with respect to an additive Haar measure, and every
-vector is a subgradient at the only point. -/
+/-- In a subsingleton space, the Monge–Ampère measure of a real function extended by
+{lean}`(⊤ : EReal)` off a set {lean}`Ω` is the restriction of {lean}`μ` to {lean}`Ω`, for every
+measure {lean}`μ`: {lean}`Ω` is open, every function is convex on it, every measure is absolutely
+continuous with respect to an additive Haar measure, and every vector is a subgradient at the only
+point. -/
 theorem mongeAmpereMeasure_ite_of_subsingleton [Subsingleton E] :
     mongeAmpereMeasure μ (fun x => if x ∈ Ω then (u x : EReal) else ⊤) = μ.restrict Ω := by
   have hu : ConvexOn ℝ Ω u := convexOn_iff_pairwise_pos.2
@@ -472,10 +481,11 @@ theorem mongeAmpereMeasure_ite_of_subsingleton [Subsingleton E] :
   exact ⟨fun ⟨x, hx, _⟩ => Subsingleton.elim x y ▸ hx,
     fun hy => ⟨y, hy, fun x' _ => by simp [Subsingleton.elim x' y]⟩⟩
 
-/-- **The Aleksandrov Monge–Ampère measure is local.** Let `u` be convex on a set `Ω`, and
-let `U ⊆ Ω` be open and convex. The Monge–Ampère measure of `u` restricted to `U` (extended by `⊤`
-off `U`) is the restriction to `U` of the Monge–Ampère measure of `u` on `Ω`: a subgradient of `u`
-relative to the neighbourhood `U` of a point is a subgradient relative to `Ω`. -/
+/-- *The Aleksandrov Monge–Ampère measure is local.* Let {lean}`u` be convex on a set {lean}`Ω`, and
+let $`U \subseteq \Omega` be open and convex. The Monge–Ampère measure of {lean}`u` restricted to
+{lean}`U` (extended by {lean}`(⊤ : EReal)` off {lean}`U`) is the restriction to {lean}`U` of the
+Monge–Ampère measure of {lean}`u` on {lean}`Ω`: a subgradient of {lean}`u` relative to the
+neighbourhood {lean}`U` of a point is a subgradient relative to {lean}`Ω`. -/
 theorem mongeAmpereMeasure_ite_eq_restrict {U : Set E} [DecidablePred (· ∈ U)]
     (hU : IsOpen U) (hUc : Convex ℝ U) (hUΩ : U ⊆ Ω) (hu : ConvexOn ℝ Ω u) :
     mongeAmpereMeasure μ (fun x => if x ∈ U then (u x : EReal) else ⊤) =
@@ -507,11 +517,13 @@ theorem mongeAmpereMeasure_ite_eq_restrict {U : Set E} [DecidablePred (· ∈ U)
       simpa only [LinearMap.flip_apply, innerₗ_apply_apply] using h x' hx')
   · exact fun h x' hx' => h x' (hUΩ hx')
 
-/-- **Density below an Aleksandrov subsolution on an open convex set.** Let `u` be convex on a set
-`Ω` and `U ⊆ Ω` open and convex. If `f dμ ≤ MA_u^Ω` on `Ω`, where `MA_u^Ω` is the
-Monge–Ampère measure of `u` extended by `⊤` off `Ω`, then every density `g ≤ f` on `U` satisfies
-`g dμ ≤ MA_u^U` on `U`, where `MA_u^U` is the Monge–Ampère measure of `u` extended by `⊤` off
-`U`. -/
+/-- *Density below an Aleksandrov subsolution on an open convex set.* Let {lean}`u` be convex on a
+set {lean}`Ω` and $`U \subseteq \Omega` open and convex. If
+$`f \, d\mu \le \operatorname{MA}_u^\Omega` on {lean}`Ω`, where $`\operatorname{MA}_u^\Omega` is the
+Monge–Ampère measure of {lean}`u` extended by {lean}`(⊤ : EReal)` off {lean}`Ω`, then every density
+$`g \le f` on {lean}`U` satisfies $`g \, d\mu \le \operatorname{MA}_u^U` on {lean}`U`, where
+$`\operatorname{MA}_u^U` is the Monge–Ampère measure of {lean}`u` extended by {lean}`(⊤ : EReal)`
+off {lean}`U`. -/
 theorem withDensity_restrict_le_mongeAmpereMeasure {U : Set E} [DecidablePred (· ∈ U)]
     {f g : E → ℝ} (hU : IsOpen U) (hUc : Convex ℝ U) (hUΩ : U ⊆ Ω)
     (hu : ConvexOn ℝ Ω u) (hg : ∀ x ∈ U, g x ≤ f x)
@@ -528,11 +540,13 @@ theorem withDensity_restrict_le_mongeAmpereMeasure {U : Set E} [DecidablePred (�
         rw [restrict_withDensity hU.measurableSet, restrict_restrict_of_subset hUΩ]
     _ ≤ _ := Measure.restrict_mono subset_rfl hMA
 
-/-- **Density above an Aleksandrov supersolution on an open convex set.** Let `u` be convex on a set
-`Ω` and `U ⊆ Ω` open and convex. If `MA_u^Ω ≤ f dμ` on `Ω`, where `MA_u^Ω` is the
-Monge–Ampère measure of `u` extended by `⊤` off `Ω`, then every density `g ≥ f` on `U` satisfies
-`MA_u^U ≤ g dμ` on `U`, where `MA_u^U` is the Monge–Ampère measure of `u` extended by `⊤` off
-`U`. -/
+/-- *Density above an Aleksandrov supersolution on an open convex set.* Let {lean}`u` be convex on a
+set {lean}`Ω` and $`U \subseteq \Omega` open and convex. If
+$`\operatorname{MA}_u^\Omega \le f \, d\mu` on {lean}`Ω`, where $`\operatorname{MA}_u^\Omega` is the
+Monge–Ampère measure of {lean}`u` extended by {lean}`(⊤ : EReal)` off {lean}`Ω`, then every density
+$`g \ge f` on {lean}`U` satisfies $`\operatorname{MA}_u^U \le g \, d\mu` on {lean}`U`, where
+$`\operatorname{MA}_u^U` is the Monge–Ampère measure of {lean}`u` extended by {lean}`(⊤ : EReal)`
+off {lean}`U`. -/
 theorem mongeAmpereMeasure_le_withDensity_restrict {U : Set E} [DecidablePred (· ∈ U)]
     {f g : E → ℝ} (hU : IsOpen U) (hUc : Convex ℝ U) (hUΩ : U ⊆ Ω)
     (hu : ConvexOn ℝ Ω u) (hg : ∀ x ∈ U, f x ≤ g x)
@@ -552,10 +566,11 @@ theorem mongeAmpereMeasure_le_withDensity_restrict {U : Set E} [DecidablePred (�
 
 end Ite
 
-/-- **Localising an extended-real convex function to an open convex subset.** Let `f : E → EReal`
-be convex and never `⊥`, and let `U ⊆ {x | f x ≠ ⊤}` be open and convex. Truncating `f` to `U` by
-extending its real representative `(f ·).toReal` by `⊤` off `U` restricts its Monge–Ampère measure
-to `U`. -/
+/-- *Localising an extended-real convex function to an open convex subset.* Let
+{lean}`f : E → EReal` be convex and never {lean}`(⊥ : EReal)`, and let {lean}`U ⊆ {x | f x ≠ ⊤}` be
+open and convex. Truncating {lean}`f` to {lean}`U` by extending its real representative
+{lean}`fun x => (f x).toReal` by {lean}`(⊤ : EReal)` off {lean}`U` restricts its Monge–Ampère
+measure to {lean}`U`. -/
 theorem mongeAmpereMeasure_ite_toReal_eq_restrict {U : Set E} [DecidablePred (· ∈ U)]
     (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2}) (hbot : ∀ x, f x ≠ ⊥) (hU : IsOpen U)
     (hUc : Convex ℝ U) (hUf : U ⊆ {x | f x ≠ ⊤}) :
@@ -577,12 +592,12 @@ section Smooth
 variable [μ.IsAddHaarMeasure]
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- The gradient of a convex `f : E → EReal` is injective on the points of a set `t` at which the
-subdifferential of `f` is the single gradient `∇F x`, with the expansion
-`y' = ∇F x + H x (x' - x) + o(‖x' - x‖)`, and `det (H x) ≠ 0`. If two such points `x₁ ≠ x₂` had
-the same gradient, it would be a subgradient along the segment between them, and the expansion
-at `x₁` would vanish in the direction `x₂ - x₁`
-(`apply_sub_eq_zero_of_isLittleO_subdifferentialNhds`). -/
+/-- The gradient of a convex {lean}`f : E → EReal` is injective on the points of a set {lean}`t` at
+which the subdifferential of {lean}`f` is the single gradient $`\nabla F x`, with the expansion
+$`y' = \nabla F x + H x (x' - x) + o(\|x' - x\|)`, and $`\det(H(x)) \ne 0`. If two such points
+$`x_1 \ne x_2` had the same gradient, it would be a subgradient along the segment between them, and
+the expansion at {lean}`x₁` would vanish in the direction $`x_2 - x_1`
+({name}`apply_sub_eq_zero_of_isLittleO_subdifferentialNhds`). -/
 theorem injOn_gradient_inter_setOf_det_ne_zero (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2})
     {H : E → E →L[ℝ] E} {t : Set E}
     (hP : ∀ x ∈ t, subdifferential (innerₗ E) f x = {(∇ fun x' => (f x').toReal) x} ∧
@@ -599,14 +614,15 @@ theorem injOn_gradient_inter_setOf_det_ne_zero (hf : Convex ℝ {p : E × ℝ | 
     ⟨x₂ - x₁, LinearMap.mem_ker.2 ?_, sub_ne_zero.2 (Ne.symm hne)⟩))
   exact apply_sub_eq_zero_of_isLittleO_subdifferentialNhds hf hy₁ hy₂ (hP x₁ hx₁.1).2
 
-/-- **Change of variables along the gradient of a convex function.** Let `f : E → EReal` be convex,
-with real representative `F x = (f x).toReal`, and let `t` be a set at each point of
-which the subdifferential of `f` is the single gradient `∇F x`, with the expansion
-`y' = ∇F x + H x (x' - x) + o(‖x' - x‖)` for a positive `H x`, and suppose the part of `t` where
-`det (H x) ≠ 0` is measurable. Then `∫_{∇F(t)} g dμ = ∫_t det (H x) g (∇F x) dμ` for
-every additive Haar measure `μ`. The gradient is injective on the nondegenerate part of `t`, by
-`apply_sub_eq_zero_of_isLittleO_subdifferentialNhds`, and maps the degenerate part to a
-null set. -/
+/-- *Change of variables along the gradient of a convex function.* Let {lean}`f : E → EReal` be
+convex, with real representative $`F(x) = \operatorname{toReal}(f(x))`, and let {lean}`t` be a set
+at each point of which the subdifferential of {lean}`f` is the single gradient $`\nabla F x`, with
+the expansion $`y' = \nabla F x + H x (x' - x) + o(\|x' - x\|)` for a positive $`H(x)`, and suppose
+the part of {lean}`t` where $`\det(H(x)) \ne 0` is measurable. Then
+$`\int_{\nabla F(t)} g \, d\mu = \int_t \det(H(x)) \, g(\nabla F(x)) \, d\mu` for every additive
+Haar measure {lean}`μ`. The gradient is injective on the nondegenerate part of {lean}`t`, by
+{name}`apply_sub_eq_zero_of_isLittleO_subdifferentialNhds`, and maps the degenerate part to a null
+set. -/
 theorem withDensity_image_gradient_eq_setLIntegral
     (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2}) {H : E → E →L[ℝ] E} {t : Set E}
     (htZ : MeasurableSet (t ∩ {x | (H x).det ≠ 0}))
@@ -649,11 +665,12 @@ theorem withDensity_image_gradient_eq_setLIntegral
         rw [abs_of_nonneg ((ContinuousLinearMap.isPositive_toLinearMap_iff _).2
           (hP x hx.1).2.1).det_nonneg]
 
-/-- **The Monge–Ampère measure of a twice differentiable convex function is `det (D²f) dx`.**
-Let `f : E → EReal` be convex and never `⊥`, with real representative `F x = (f x).toReal`, and
-suppose that on the interior `D` of the effective domain both `F` and its gradient `∇ F` are
-differentiable. Then for every additive Haar measure `μ`, the Aleksandrov Monge–Ampère measure of
-`f` is `μ` restricted to `D` with density `det (D(∇ F))`, the determinant of the Hessian. -/
+/-- *The Monge–Ampère measure of a twice differentiable convex function is $`\det (D^2f) dx`.* Let
+{lean}`f : E → EReal` be convex and never {lean}`(⊥ : EReal)`, with real representative
+$`F(x) = \operatorname{toReal}(f(x))`, and suppose that on the interior $`D` of the effective domain
+both $`F` and its gradient $`\nabla F` are differentiable. Then for every additive Haar measure
+{lean}`μ`, the Aleksandrov Monge–Ampère measure of {lean}`f` is {lean}`μ` restricted to $`D` with
+density $`\det (D(\nabla F))`, the determinant of the Hessian. -/
 theorem mongeAmpereMeasure_eq_withDensity_det (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2})
     (hbot : ∀ x, f x ≠ ⊥)
     (hd : ∀ x ∈ interior {x | f x ≠ ⊤}, DifferentiableAt ℝ (fun x' => (f x').toReal) x)
@@ -699,11 +716,12 @@ theorem mongeAmpereMeasure_eq_withDensity_det (hf : Convex ℝ {p : E × ℝ | f
   simpa [withDensity_one] using
     withDensity_image_gradient_eq_setLIntegral μ hf (hS.inter hN) (fun x hx => hP x hx.2) 1
 
-/-- **The Monge–Ampère measure of a twice differentiable convex function on an open set.** If `u`
-is convex on an open set `Ω`, and `u` and its gradient are differentiable on `Ω`, then the
-Aleksandrov Monge–Ampère measure of `u` (extended by `⊤` off `Ω`) is `det (D²u) dx` on `Ω`: it is
-`μ` restricted to `Ω` with density `det (D(∇ u))`, for every additive Haar measure `μ`. This
-applies in particular to every convex `u` of class `C²` on `Ω`. -/
+/-- *The Monge–Ampère measure of a twice differentiable convex function on an open set.* If
+{lean}`u` is convex on an open set {lean}`Ω`, and {lean}`u` and its gradient are differentiable on
+{lean}`Ω`, then the Aleksandrov Monge–Ampère measure of {lean}`u` (extended by {lean}`(⊤ : EReal)`
+off {lean}`Ω`) is $`\det (D^2u) dx` on {lean}`Ω`: it is {lean}`μ` restricted to {lean}`Ω` with
+density $`\det (D(\nabla u))`, for every additive Haar measure {lean}`μ`. This applies in particular
+to every convex {lean}`u` of class $`C^2` on {lean}`Ω`. -/
 theorem mongeAmpereMeasure_ite_eq_withDensity_det {Ω : Set E} [DecidablePred (· ∈ Ω)]
     {u : E → ℝ} (hΩ : IsOpen Ω) (hu : ConvexOn ℝ Ω u) (hd : DifferentiableOn ℝ u Ω)
     (hd₂ : DifferentiableOn ℝ (∇ u) Ω) :
@@ -742,17 +760,20 @@ variable {Ω : Set E} {u : E → ℝ}
 
 variable [Nontrivial E] (μ : Measure E) [μ.IsAddHaarMeasure] [DecidablePred (· ∈ Ω)]
 
-/-- **The Aleksandrov maximum principle.** Let `Ω` be a bounded open convex subset of a real inner
-product space `E` of finite dimension `n ≥ 1`, and let `u` be convex on `Ω`, continuous on its
-closure, and nonnegative on its frontier. Then at every `x₀ ∈ Ω`,
+/-- *The Aleksandrov maximum principle.* Let {lean}`Ω` be a bounded open convex subset of a real
+inner product space {lean}`E` of finite dimension $`n \ge 1`, and let {lean}`u` be convex on
+{lean}`Ω`, continuous on its closure, and nonnegative on its frontier. Then at every
+$`x_0 \in \Omega`,
 
-  `max (-u x₀) 0 ^ n * μ (ball 0 1) ≤ 2 ^ (n + 1) * diam Ω ^ (n - 1) * dist(x₀, ∂Ω) * MA_u(Ω)`,
+  $`\max(-u(x_0), 0)^n \, \mu(\operatorname{ball}(0, 1)) \le 2^{n+1} \operatorname{diam}(\Omega)^{n-1} \operatorname{dist}(x_0, \partial\Omega) \operatorname{MA}_u(\Omega)`,
 
-where `dist(x₀, ∂Ω)` is the distance from `x₀` to the complement of `Ω` and `MA_u` is the
-Aleksandrov Monge–Ampère measure of `u` (extended by `⊤` off `Ω`) with respect to the additive
-Haar measure `μ`. When `MA_u(Ω)` is finite, this bounds the negative part `max (-u x₀) 0` above
-on `Ω` and shows that `max (-u x₀) 0 = O(dist(x₀, ∂Ω) ^ (1 / n))` as `x₀` approaches the
-boundary. -/
+where $`\operatorname{dist}(x_0, \partial\Omega)` is the distance from {lean}`x₀` to the complement
+of {lean}`Ω` and $`\operatorname{MA}_u` is the Aleksandrov Monge–Ampère measure of {lean}`u`
+(extended by {lean}`(⊤ : EReal)` off {lean}`Ω`) with respect to the additive Haar measure {lean}`μ`.
+When $`\operatorname{MA}_u(\Omega)` is finite, this bounds the negative part {lean}`max (-u x₀) 0`
+above on {lean}`Ω` and shows that
+$`\max (-u x_0) 0 = O(\operatorname{dist}(x_0, \partial\Omega)^{1 / n})` as {lean}`x₀` approaches
+the boundary. -/
 theorem ofReal_neg_pow_mul_addHaar_ball_le_mul_mongeAmpereMeasure (hΩo : IsOpen Ω)
     (hΩ : Bornology.IsBounded Ω) (hu : ConvexOn ℝ Ω u) (hc : ContinuousOn u (closure Ω))
     (hfr : ∀ x ∈ frontier Ω, 0 ≤ u x) {x₀ : E} (hx₀ : x₀ ∈ Ω) :

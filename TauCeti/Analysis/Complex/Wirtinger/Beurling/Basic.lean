@@ -10,28 +10,31 @@ import Mathlib.Analysis.Normed.Operator.Extend
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Homogeneous
 
+set_option doc.verso true
+
 /-!
 # The Beurling operator on Lp
 
-The Beurling symbol is `conj ξ / ξ`, assigned the value zero at the origin. It is smooth away
-from zero, homogeneous of degree zero and bounded in modulus by one. The Fourier multiplier
-`TauCeti.beurlingL2` therefore acts on L². The Mihlin–Hörmander theorem bounds it in each Lp norm
-for `1 < p < ∞`, and extension from the dense Schwartz functions gives the continuous
-complex-linear operator `TauCeti.beurlingLp` on all of Lp.
+The Beurling symbol is $`\overline{\xi}/\xi`, assigned the value zero at the origin. It is
+smooth away from zero, homogeneous of degree zero and bounded in modulus by one. The Fourier
+multiplier {forward}`TauCeti.beurlingL2` therefore acts on L². The Mihlin–Hörmander theorem bounds
+it in each Lp norm for $`1 < p < \infty`, and extension from the dense Schwartz functions gives the
+continuous complex-linear operator {forward}`TauCeti.beurlingLp` on all of Lp.
 
 The extension is characterized by its action on Schwartz functions. The coefficient space may
-be any complex Hilbert space. `TauCeti.Analysis.Complex.Wirtinger.Beurling.Cauchy` shows that on
+be any complex Hilbert space.
+{module -checked}`TauCeti.Analysis.Complex.Wirtinger.Beurling.Cauchy` shows that on
 smooth compactly supported functions the operator agrees almost everywhere with the Wirtinger
 derivative of the Cauchy transform.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.2 (the Beurling transform and Cauchy–Riemann estimates).
-* E. M. Stein, *Singular Integrals and Differentiability Properties of Functions*, Chapter IV.
-* t4v1/damian_formalizare, `MorseFloer/Part2/CauchyPompeiu.lean` and `CauchyHolder.lean`,
-  revision `545ebb1a7d4c55299b1f59787a7ff0d4d703af27` (Cauchy/Beurling Hölder estimates).
-  Its raw principal-value integral requires the factor `-π⁻¹` for the normalization here.
+* E. M. Stein, _Singular Integrals and Differentiability Properties of Functions_, Chapter IV.
+* t4v1/damian\_formalizare, files MorseFloer/Part2/CauchyPompeiu.lean and CauchyHolder.lean,
+  revision 545ebb1a7d4c55299b1f59787a7ff0d4d703af27 (Cauchy/Beurling Hölder estimates).
+  Its raw principal-value integral requires the factor $`-\pi^{-1}` for the normalization here.
 -/
 
 public noncomputable section
@@ -120,7 +123,7 @@ theorem norm_beurlingL2_le : ‖beurlingL2 F‖ ≤ 1 :=
   (Lp.norm_fourierMultiplierCLM_le _).trans norm_beurlingSymbolLinf_le
 
 /-- The Mihlin–Hörmander bound for the Beurling multiplier, measured in any finite Lp norm with
-`1 < p`. The input may be any L² function. -/
+$`1 < p`. The input may be any L² function. -/
 theorem exists_eLpNorm_beurlingL2_le {p : ℝ≥0∞} (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞)) :
     ∃ C : ℝ≥0, ∀ u : Lp F 2 (volume : Measure ℂ),
       eLpNorm (beurlingL2 F u) p volume ≤ C * eLpNorm u p volume := by
@@ -134,7 +137,7 @@ theorem exists_eLpNorm_beurlingL2_le {p : ℝ≥0∞} (hp : 1 < p) (hp_top : p �
       hC (contDiffOn_beurlingSymbol.of_le (by simp)) hA beurlingSymbolLinf
         coeFn_beurlingSymbolLinf u⟩
 
-/-- The L² realization preserves membership in every other Lp class with `1 < p < ∞`. -/
+/-- The L² realization preserves membership in every other Lp class with $`1 < p < \infty`. -/
 theorem memLp_beurlingL2 {p : ℝ≥0∞} (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞))
     (u : Lp F 2 (volume : Measure ℂ)) (hu : MemLp u p volume) :
     MemLp (beurlingL2 F u) p volume := by
@@ -197,8 +200,8 @@ private theorem norm_beurlingSchwartzToLp_le (hp : 1 < p) (hp_top : p ≠ (∞ :
   obtain ⟨C, hC⟩ := exists_eLpNorm_beurlingL2_le (F := F) hp hp_top
   exact ⟨C, norm_beurlingSchwartzToLp_le_of_bound hp hp_top hC⟩
 
-/-- The Beurling operator on all of Lp, for `1 < p < ∞`, as the bounded extension from Schwartz
-functions of the L² Fourier multiplier. -/
+/-- The Beurling operator on all of Lp, for $`1 < p < \infty`, as the bounded extension from
+Schwartz functions of the L² Fourier multiplier. -/
 def beurlingLp (p : ℝ≥0∞) [Fact (1 ≤ p)] (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞)) :
     Lp F p (volume : Measure ℂ) →L[ℂ] Lp F p (volume : Measure ℂ) :=
   (beurlingSchwartzToLp hp hp_top).extendOfNorm

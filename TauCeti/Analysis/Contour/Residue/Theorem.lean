@@ -13,40 +13,43 @@ import TauCeti.MeasureTheory.Function.AbsolutelyContinuous.Circle
 import TauCeti.MeasureTheory.Integral.Circle.Integral
 import Mathlib.Analysis.Meromorphic.NormalForm
 import TauCeti.Analysis.Meromorphic.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The classical residue theorem on a circle
 
-For `f` meromorphic on a closed disc `C(c, R)` (`R > 0`) whose poles are contained in a finite set
-`S` inside the open disc, the contour integral of `f` around the boundary circle is `2πi` times the
-sum of the residues over `S`:
-`∮_{C(c,R)} f = 2πi · ∑_{s ∈ S} residue f s`.
+For $`f` meromorphic on a closed disc $`C(c, R)` ($`R > 0`) whose poles are contained in a finite
+set $`S` inside the open disc, the contour integral of $`f` around the boundary circle is $`2\pi i`
+times the sum of the residues over $`S`:
+$`\oint_{C(c,R)} f = 2\pi i \cdot \sum_{s \in S} \operatorname{residue}(f, s)`.
 
-The hypothesis on `S` asks only that every pole — every point of *negative* meromorphic order — lie
-in `S`. `S` may list further points (zeros, or removable/regular points), whose residues are `0` and
-so do not affect the sum. No pointwise regularity of the raw function `f` is required — `f` may take
-isolated "wrong values" where it disagrees with its meromorphic normal form — since both sides are
-stated up to that normal form.
+The hypothesis on $`S` asks only that every pole — every point of _negative_ meromorphic order — lie
+in $`S`. $`S` may list further points (zeros, or removable/regular points), whose residues are $`0`
+and so do not affect the sum. No pointwise regularity of the raw function $`f` is required — $`f`
+may take isolated "wrong values" where it disagrees with its meromorphic normal form — since both
+sides are stated up to that normal form.
 
 ## Main results
 
-* `TauCeti.Contour.classicalResidueTheorem_circle_of_meromorphicOrderAt_neg` — the sharp support
-  form: only the poles (points of negative meromorphic order) need lie in `S`.
-* `TauCeti.Contour.classicalResidueTheorem_circle` — the form asking every point of nonzero
-  meromorphic order to lie in `S`; a direct corollary since residues at non-poles vanish.
-* `TauCeti.Contour.circleIntegral_eq_residue_of_meromorphicOrderAt_nonneg` — a single pole `z₀`
-  inside the circle: `∮_{C(c,R)} f = 2πi · residue f z₀`;
-  `TauCeti.Contour.circleIntegral_eq_residue` is the form asking only that `f`, with values in any
-  complex normed space, be holomorphic at the other points of the closed disc, `z₀` being an
-  isolated singularity of any kind.
+* {forward}`TauCeti.Contour.classicalResidueTheorem_circle_of_meromorphicOrderAt_neg` — the sharp
+  support form: only the poles (points of negative meromorphic order) need lie in $`S`.
+* {forward}`TauCeti.Contour.classicalResidueTheorem_circle` — the form asking every point of nonzero
+  meromorphic order to lie in $`S`; a direct corollary since residues at non-poles vanish.
+* {forward}`TauCeti.Contour.circleIntegral_eq_residue_of_meromorphicOrderAt_nonneg` — a single pole
+  $`z_0` inside the circle: $`\oint_{C(c,R)} f = 2\pi i \cdot \operatorname{residue}(f, z_0)`;
+  {forward}`TauCeti.Contour.circleIntegral_eq_residue` is the form asking only that $`f`, with
+  values in any complex normed space, be holomorphic at the other points of the closed disc, $`z_0`
+  being an isolated singularity of any kind.
 
 This is the special case of the Hungerbühler–Wasem generalized residue theorem (HW Thm 3.3) for a
 round circle.
 
 ## Provenance
 
-Adapted from the AINTLIB `LeanModularForms` project (the residue theorem of
-`ForMathlib/GeneralizedResidueTheory/Residue/GeneralizedTheoremBase.lean`), specialised to a circle
+Adapted from the AINTLIB LeanModularForms project (the residue theorem of the file
+ForMathlib/GeneralizedResidueTheory/Residue/GeneralizedTheoremBase.lean), specialised to a circle
 and to raw functions, which are compared through their meromorphic normal form.
 
 ## References
@@ -62,8 +65,9 @@ open scoped Real
 
 namespace TauCeti.Contour
 
-/-- Subtracting the leading Laurent term strictly raises the meromorphic order: for `g` analytic at
-`s`, the order of `(· − s) ^ n • g − g s • (· − s) ^ n` at `s` exceeds `n`. -/
+/-- Subtracting the leading Laurent term strictly raises the meromorphic order: for {lean}`g`
+analytic at {lean}`s`, the order of $`(\cdot - s)^n \cdot g - g s \cdot (\cdot - s)^n` at {lean}`s`
+exceeds {lean}`n`. -/
 private theorem meromorphicOrderAt_sub_leadingTerm_gt {g : ℂ → ℂ} {s : ℂ} {n : ℤ}
     (hg : AnalyticAt ℂ g s) :
     (n : WithTop ℤ) < meromorphicOrderAt (fun z ↦ (z - s) ^ n • g z - g s • (z - s) ^ n) s := by
@@ -85,9 +89,10 @@ private theorem meromorphicOrderAt_sub_leadingTerm_gt {g : ℂ → ℂ} {s : ℂ
   calc (n : WithTop ℤ) = (n : WithTop ℤ) + 0 := (add_zero _).symm
     _ < _ := WithTop.add_lt_add_left WithTop.coe_ne_top hpos
 
-/-- The circle integral of a leading monomial equals `2πi` times its residue. For `s₀` in the open
-disc and `n < 0`, `∮_{C(c,R)} a·(· − s₀) ^ n = 2πi · residue (a·(· − s₀) ^ n) s₀` (the integral is
-`2πi·a` for a simple pole `n = −1` and `0` otherwise). -/
+/-- The circle integral of a leading monomial equals $`2\pi i` times its residue. For {lean}`s₀` in
+the open disc and $`n < 0`,
+$`\oint_{C(c,R)} a\cdot(\cdot - s_0)^n = 2\pi i \cdot \operatorname{residue}(a\cdot(\cdot - s_0)^n, s_0)`
+(the integral is $`2\pi i\cdot a` for a simple pole $`n = -1` and $`0` otherwise). -/
 private lemma circleIntegral_const_mul_zpow_sub {c s₀ : ℂ} {R : ℝ} {n : ℤ} (a : ℂ)
     (hs₀ : s₀ ∈ ball c R) (hn : n < 0) : (∮ z in C(c, R), a * (z - s₀) ^ n)
       = 2 * ↑Real.pi * Complex.I * residue (fun z ↦ a * (z - s₀) ^ n) s₀ := by
@@ -111,8 +116,9 @@ private lemma circleIntegral_const_mul_zpow_sub {c s₀ : ℂ} {R : ℝ} {n : �
       ite_eq_right (by omega)]
     ring
 
-/-- The peeled leading term `a·(· − s₀) ^ n` (`n < 0`, pole at `s₀ ∈ S ⊆ ball c R`) has its
-residue sum over `S` concentrated at `s₀`: `∮ = 2πi · ∑_{s ∈ S} residue s`. -/
+/-- The peeled leading term $`a\cdot(\cdot - s_0)^n` ($`n < 0`, pole at
+$`s_0 \in S \subseteq \operatorname{ball}(c, R)`) has its residue sum over {lean}`S` concentrated at
+{lean}`s₀`: $`\oint = 2\pi i \cdot \sum_{s \in S} \operatorname{residue}(s)`. -/
 private lemma circleIntegral_leadingTerm_eq_residueSum {c : ℂ} {R : ℝ} (a : ℂ) {s₀ : ℂ}
     (hs₀ : s₀ ∈ ball c R) {n : ℤ} (hn : n < 0) (S : Finset ℂ) (hs₀S : s₀ ∈ S) :
     circleIntegral (fun z ↦ a * (z - s₀) ^ n) c R
@@ -123,9 +129,10 @@ private lemma circleIntegral_leadingTerm_eq_residueSum {c : ℂ} {R : ℝ} (a : 
     residue_eq_zero_of_analyticAt (hP_an s hne)]
   exact circleIntegral_const_mul_zpow_sub a hs₀ hn
 
-/-- Pole depth `(-order.untop₀).toNat` does not increase when the order stays at or above a minimum
-taken with a nonnegative order: if `min oF oP ≤ oG` and `0 ≤ oP`, the depth of `oG` is at most that
-of `oF`. (`oG` is the order of `F − P` where `P` is analytic — `oP ≥ 0` — at the point.) -/
+/-- Pole depth {name}`Int.toNat` of the negated {name}`WithTop.untop₀` of the order does not
+increase when the order stays at or above a minimum taken with a nonnegative order: if
+{lean}`min oF oP ≤ oG` and {lean}`0 ≤ oP`, the depth of {lean}`oG` is at most that of {lean}`oF`.
+({lean}`oG` is the order of $`F - P` where $`P` is analytic — {lean}`oP ≥ 0` — at the point.) -/
 private lemma depthTerm_le_of_sub {oF oP oG : WithTop ℤ} (hP : 0 ≤ oP) (hG : min oF oP ≤ oG) :
     (-oG.untop₀).toNat ≤ (-oF.untop₀).toNat := by
   rcases eq_or_ne oG ⊤ with hGtop | hGtop
@@ -147,8 +154,9 @@ private lemma depthTerm_le_of_sub {oF oP oG : WithTop ℤ} (hP : 0 ≤ oP) (hG :
         have hfpg : min f p ≤ g := by exact_mod_cast hG
         omega
 
-/-- Pole depth strictly decreases when the order strictly rises above a negative integer order:
-if `n < 0` and `n < oG`, the depth of `oG` is strictly less than the depth `(-n).toNat` of `n`. -/
+/-- Pole depth strictly decreases when the order strictly rises above a negative integer order: if
+$`n < 0` and {lean}`n < oG`, the depth of {lean}`oG` is strictly less than the depth
+{lean}`(-n).toNat` of {lean}`n`. -/
 private lemma depthTerm_lt_of_lt {n : ℤ} {oG : WithTop ℤ} (hn : n < 0)
     (hlt : (n : WithTop ℤ) < oG) : (-oG.untop₀).toNat < (-n).toNat := by
   rcases eq_or_ne oG ⊤ with hGtop | hGtop
@@ -159,13 +167,14 @@ private lemma depthTerm_lt_of_lt {n : ℤ} {oG : WithTop ℤ} (hn : n < 0)
     have hng : n < g := by exact_mod_cast hlt
     omega
 
-/-- A function analytic on the boundary circle `sphere c R` is circle-integrable. -/
+/-- A function analytic on the boundary circle {lean}`sphere c R` is circle-integrable. -/
 private lemma circleIntegrable_of_analyticOn_sphere {A : ℂ → ℂ} {c : ℂ} {R : ℝ} (hR : 0 ≤ R)
     (hA : ∀ z ∈ sphere c R, AnalyticAt ℂ A z) : CircleIntegrable A c R :=
   ContinuousOn.circleIntegrable hR fun z hz ↦ (hA z hz).continuousAt.continuousWithinAt
 
-/-- **Peeling lowers the total pole depth.** A term `P` analytic away from `s₀` cannot deepen the
-pole at any other point of `S`, so a strict drop at `s₀` is a strict drop in the sum over `S`. -/
+/-- *Peeling lowers the total pole depth.* A term {lean}`P` analytic away from {lean}`s₀` cannot
+deepen the pole at any other point of {lean}`S`, so a strict drop at {lean}`s₀` is a strict drop in
+the sum over {lean}`S`. -/
 private lemma sum_depthTerm_sub_lt {c : ℂ} {R : ℝ} (S : Finset ℂ)
     {F P : ℂ → ℂ} (hF_mero : MeromorphicOn F (closedBall c R))
     (hmem_cb : ∀ s ∈ S, s ∈ closedBall c R)
@@ -187,8 +196,8 @@ private lemma sum_depthTerm_sub_lt {c : ℂ} {R : ℝ} (S : Finset ℂ)
       (hP_an_off s hss₀).meromorphicAt.neg
     rwa [← meromorphicOrderAt_neg, ← sub_eq_add_neg] at hadd
 
-/-- **Transferring the residue formula across a peeled term.** If the formula holds for the
-remainder `F − P` and `P` contributes its own residue sum, it holds for `F`: both the circle
+/-- *Transferring the residue formula across a peeled term.* If the formula holds for the remainder
+$`F - P` and {lean}`P` contributes its own residue sum, it holds for {lean}`F`: both the circle
 integral and the residue sum split additively across the subtraction. -/
 private lemma circleIntegral_eq_residueSum_of_sub {c : ℂ} {R : ℝ} (S : Finset ℂ)
     {F P : ℂ → ℂ} (hF_int : CircleIntegrable F c R) (hP_int : CircleIntegrable P c R)
@@ -215,9 +224,10 @@ private lemma circleIntegral_eq_residueSum_of_sub {c : ℂ} {R : ℝ} (S : Finse
   rw [hint, hG, hP, hres_add]
   ring
 
-/-- One pole-peeling step of the residue theorem. Given `F` analytic off the finite set `S` with a
-pole at `s₀ ∈ S`, subtracting the leading Laurent term at `s₀` yields `G` that is still analytic off
-`S`, has strictly smaller total pole depth, and whose residue formula implies that of `F`. -/
+/-- One pole-peeling step of the residue theorem. Given {lean}`F` analytic off the finite set
+{lean}`S` with a pole at $`s_0 \in S`, subtracting the leading Laurent term at {lean}`s₀` yields
+$`G` that is still analytic off {lean}`S`, has strictly smaller total pole depth, and whose residue
+formula implies that of {lean}`F`. -/
 private lemma residueTheorem_step {c : ℂ} {R : ℝ} (hR : 0 < R) (S : Finset ℂ)
     (hS : (S : Set ℂ) ⊆ ball c R) {F : ℂ → ℂ} (hF_mero : MeromorphicOn F (closedBall c R))
     (hF_off : ∀ z ∈ closedBall c R, z ∉ S → AnalyticAt ℂ F z)
@@ -281,10 +291,12 @@ private lemma residueTheorem_step {c : ℂ} {R : ℝ} (hR : 0 < R) (S : Finset �
   exact ⟨G, hG_mero, hG_off, hdepth_lt, fun hG_eq ↦
     circleIntegral_eq_residueSum_of_sub S hF_int hP_int hF_mero hP_mero hmem_cb hPint hG_eq⟩
 
-/-- The residue theorem for a function `F` analytic off the finite set `S` (so `S` contains every
-pole and `F` is continuous on the boundary circle): `∮ F = 2πi · ∑_{s ∈ S} residue F s`. The
-parameter `d` is the total pole depth `∑_{s ∈ S} (-(order F s).untop₀).toNat`, carried by the strong
-induction that peels one pole per step via `residueTheorem_step`. -/
+/-- The residue theorem for a function {lean}`F` analytic off the finite set {lean}`S` (so {lean}`S`
+contains every pole and {lean}`F` is continuous on the boundary circle):
+$`\oint F = 2\pi i \cdot \sum_{s \in S} \operatorname{residue}(F, s)`. The parameter {lean}`d` is
+the total pole depth
+$`\sum_{s \in S} \operatorname{toNat}(-\operatorname{untop_0}(\operatorname{order}(F, s)))`, carried
+by the strong induction that peels one pole per step via {name}`residueTheorem_step`. -/
 private lemma residueTheorem_aux {c : ℂ} {R : ℝ} (hR : 0 < R) (S : Finset ℂ)
     (hS : (S : Set ℂ) ⊆ ball c R) (d : ℕ) : ∀ F : ℂ → ℂ, MeromorphicOn F (closedBall c R) →
       (∀ z ∈ closedBall c R, z ∉ S → AnalyticAt ℂ F z) →
@@ -314,13 +326,13 @@ private lemma residueTheorem_aux {c : ℂ} {R : ℝ} (hR : 0 < R) (S : Finset �
             (hnonneg s (hmem_cb s hs))]
       ring
 
-/-- **The classical residue theorem on a circle** (sharp support form). If `f` is meromorphic on the
-closed disc `C(c, R)` (`R > 0`) and every pole lies in a finite set `S` inside the open disc, then
-the contour integral of `f` around the boundary circle is `2πi` times the sum of the residues over
-`S`:
-`∮_{C(c,R)} f = 2πi · ∑_{s ∈ S} residue f s`.
-`S` need only contain the poles (the points of negative meromorphic order); residues at points of
-nonnegative order vanish, so listing extra points leaves the sum unchanged. -/
+/-- *The classical residue theorem on a circle* (sharp support form). If {lean}`f` is meromorphic on
+the closed disc $`C(c, R)` ($`R > 0`) and every pole lies in a finite set {lean}`S` inside the open
+disc, then the contour integral of {lean}`f` around the boundary circle is $`2\pi i` times the sum
+of the residues over {lean}`S`:
+$`\oint_{C(c,R)} f = 2\pi i \cdot \sum_{s \in S} \operatorname{residue}(f, s)`. {lean}`S` need only
+contain the poles (the points of negative meromorphic order); residues at points of nonnegative
+order vanish, so listing extra points leaves the sum unchanged. -/
 theorem classicalResidueTheorem_circle_of_meromorphicOrderAt_neg {f : ℂ → ℂ} {c : ℂ} {R : ℝ}
     (hR : 0 < R) (S : Finset ℂ) (hf : MeromorphicOn f (Metric.closedBall c R))
     (hS : (S : Set ℂ) ⊆ Metric.ball c R)
@@ -353,11 +365,12 @@ theorem classicalResidueTheorem_circle_of_meromorphicOrderAt_neg {f : ℂ → �
   rw [htransfer_int, Finset.sum_congr rfl htransfer_res]
   exact residueTheorem_aux hR S hS _ F hF_mero hF_off rfl
 
-/-- **The classical residue theorem on a circle.** If `f` is meromorphic on the
-closed disc `C(c, R)` (`R > 0`) and every point of nonzero meromorphic order lies in a finite set
-`S` inside the open disc, then `∮_{C(c,R)} f = 2πi · ∑_{s ∈ S} residue f s`. Since residues at
-non-poles vanish, `classicalResidueTheorem_circle_of_meromorphicOrderAt_neg` proves the same
-conclusion asking only the poles (points of negative order) to lie in `S`. -/
+/-- *The classical residue theorem on a circle.* If {lean}`f` is meromorphic on the closed disc
+$`C(c, R)` ($`R > 0`) and every point of nonzero meromorphic order lies in a finite set {lean}`S`
+inside the open disc, then
+$`\oint_{C(c,R)} f = 2\pi i \cdot \sum_{s \in S} \operatorname{residue}(f, s)`. Since residues at
+non-poles vanish, {name}`classicalResidueTheorem_circle_of_meromorphicOrderAt_neg` proves the same
+conclusion asking only the poles (points of negative order) to lie in {lean}`S`. -/
 theorem classicalResidueTheorem_circle {f : ℂ → ℂ} {c : ℂ} {R : ℝ} (hR : 0 < R) (S : Finset ℂ)
     (hf : MeromorphicOn f (Metric.closedBall c R)) (hS : (S : Set ℂ) ⊆ Metric.ball c R)
     (hsupp : ∀ z ∈ Metric.closedBall c R, meromorphicOrderAt f z ≠ 0 → z ∈ S) :
@@ -365,9 +378,10 @@ theorem classicalResidueTheorem_circle {f : ℂ → ℂ} {c : ℂ} {R : ℝ} (hR
   classicalResidueTheorem_circle_of_meromorphicOrderAt_neg hR S hf hS
     fun z hz h ↦ hsupp z hz h.ne
 
-/-- **The residue theorem for a single pole on a circle.** If `f` is meromorphic on the closed
-disc of radius `R` about `c` and has nonnegative meromorphic order at every point of the closed
-disc other than a point `z₀` of the open disc, then `∮_{|z - c| = R} f dz = 2πi · Res_{z₀} f`. -/
+/-- *The residue theorem for a single pole on a circle.* If {lean}`f` is meromorphic on the closed
+disc of radius {lean}`R` about {lean}`c` and has nonnegative meromorphic order at every point of the
+closed disc other than a point {lean}`z₀` of the open disc, then
+$`\oint_{|z - c| = R} f\,dz = 2\pi i \cdot \operatorname{Res}_{z_0} f`. -/
 theorem circleIntegral_eq_residue_of_meromorphicOrderAt_nonneg {f : ℂ → ℂ} {c z₀ : ℂ} {R : ℝ}
     (hz₀ : z₀ ∈ ball c R) (hf : MeromorphicOn f (closedBall c R))
     (hord : ∀ z ∈ closedBall c R, z ≠ z₀ → 0 ≤ meromorphicOrderAt f z) :
@@ -378,10 +392,11 @@ theorem circleIntegral_eq_residue_of_meromorphicOrderAt_nonneg {f : ℂ → ℂ}
   by_contra hzz₀
   exact (hord z hz (by simpa using hzz₀)).not_gt hneg
 
-/-- **The residue theorem for a single singularity on a circle**, holomorphic form. If `f : ℂ → E`
-is holomorphic at every point of the closed disc of radius `R` about `c` other than a point `z₀` of
-the open disc, then `∮_{|z - c| = R} f dz = 2πi • Res_{z₀} f`. The singularity at `z₀` may be of any
-kind: removable, a pole or essential. -/
+/-- *The residue theorem for a single singularity on a circle*, holomorphic form. If
+$`f : \mathbb{C} \to E` is holomorphic at every point of the closed disc of radius {lean}`R` about
+{lean}`c` other than a point {lean}`z₀` of the open disc, then
+$`\oint_{|z - c| = R} f\,dz = 2\pi i \bullet \operatorname{Res}_{z_0} f`. The singularity at
+{lean}`z₀` may be of any kind: removable, a pole or essential. -/
 theorem circleIntegral_eq_residue {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] {f : ℂ → E}
     {c z₀ : ℂ} {R : ℝ} (hz₀ : z₀ ∈ ball c R)
     (hfa : ∀ z ∈ closedBall c R, z ≠ z₀ → AnalyticAt ℂ f z) :

@@ -10,47 +10,62 @@ public import TauCeti.Analysis.Contour.Cycle.Reverse
 public import TauCeti.Analysis.Contour.Cycle.Winding
 public import TauCeti.Analysis.Contour.Winding.AbsolutelyContinuous.Jordan.Basic
 import TauCeti.MeasureTheory.Function.AbsolutelyContinuous.JordanCurve
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Oriented boundary cycles of finitely connected Jordan regions
 
-Given an outer simple closed absolutely continuous curve `γ₀` and finitely many inner simple closed
-absolutely continuous curves `γ i` (`i ∈ s`) whose closed filled hulls are pairwise disjoint inside
-the inside of `γ₀`, this file packages the finitely connected Jordan region
-`TauCeti.Contour.jordanRegion γ₀ s γ` and its positively oriented boundary cycle
-`TauCeti.Contour.jordanBoundaryCycle γ₀ s γ := [γ₀⁺] - ∑ i ∈ s, [γᵢ⁺]` on the existing
-`TauCeti.Contour.Cycle` carrier, and proves its trace, winding-number, winding-weight, containment,
-and null-homology adapters.
+Given an outer simple closed absolutely continuous curve $`\gamma_0` and finitely many inner simple
+closed absolutely continuous curves $`\gamma i` ($`i \in s`) whose closed filled hulls are pairwise
+disjoint inside the inside of $`\gamma_0`, this file packages the finitely connected Jordan region
+{forward_lean}`TauCeti.Contour.jordanRegion γ₀ s γ` and its positively oriented boundary cycle
+{forward_lean}`TauCeti.Contour.jordanBoundaryCycle γ₀ s γ`
+$`= [\gamma_0^+] - \sum_{i \in s} [\gamma_i^+]` on the existing
+{name}`TauCeti.Contour.Cycle` carrier, and proves its trace, winding-number, winding-weight,
+containment, and null-homology adapters.
 
 ## Main definitions
 
-* `TauCeti.Contour.AbsolutelyContinuousClosedCurve.positivelyOrient`: orient a closed absolutely
-  continuous curve positively (reversing it when `jordanSign = -1`, leaving it unchanged otherwise).
-* `TauCeti.Contour.jordanBoundaryCycle`: oriented boundary cycle `[γ₀⁺] - ∑ i ∈ s, [γᵢ⁺]`.
-* `TauCeti.Contour.jordanRegion`: finitely connected Jordan region bounded externally by `γ₀` and
-  internally by the holes `γ i` (`i ∈ s`).
+* {forward}`TauCeti.Contour.AbsolutelyContinuousClosedCurve.positivelyOrient`: orient a closed
+  absolutely continuous curve positively (reversing it when
+  {forward_lean (ns := TauCeti.Contour.Cycle)}`jordanSign = -1`, leaving it unchanged otherwise).
+* {forward}`TauCeti.Contour.jordanBoundaryCycle`: oriented boundary cycle
+  $`[\gamma_0^+] - \sum_{i \in s} [\gamma_i^+]`.
+* {forward}`TauCeti.Contour.jordanRegion`: finitely connected Jordan region bounded externally by
+  $`\gamma_0` and internally by the holes $`\gamma i` ($`i \in s`).
 
 ## Main results
 
-* `TauCeti.Contour.AbsolutelyContinuousClosedCurve.positivelyOrient_positivelyOrient`,
-  `positivelyOrient_symm`, `uIcc_positivelyOrient`, `jordanSign_ne_zero_of_ne`,
-  `jordanSign_positivelyOrient`: algebraic and orientation properties of `positivelyOrient`.
-* `TauCeti.Contour.Cycle.windingNumber_of_positivelyOrient_eq_one_of_mem_filledHull_sdiff`: a
-  closed absolutely continuous curve with nonzero `jordanSign` has winding number `1` on its
-  inside after `positivelyOrient`.
-* `TauCeti.Contour.jordanRegion_def`, `TauCeti.Contour.mem_jordanRegion_iff`,
-  `TauCeti.Contour.jordanRegion_empty`, `TauCeti.Contour.jordanRegion_insert`,
-  `TauCeti.Contour.isOpen_jordanRegion`, `TauCeti.Contour.isBounded_jordanRegion`,
-  `TauCeti.Contour.closure_jordanRegion`, `TauCeti.Contour.Cycle.trace_jordanBoundaryCycle`,
-  `notMem_trace_jordanBoundaryCycle_of_mem`, `windingNumber_jordanBoundaryCycle`,
-  `windingWeight_jordanBoundaryCycle`, `isIn_jordanBoundaryCycle`,
-  `isNullHomologous_jordanBoundaryCycle`: region, openness, boundedness, closure, trace, winding,
-  and null-homology adapters.
+* {forward}`TauCeti.Contour.AbsolutelyContinuousClosedCurve.positivelyOrient_positivelyOrient`,
+  {forward (full := TauCeti.Contour.AbsolutelyContinuousClosedCurve.positivelyOrient_symm)}`positivelyOrient_symm`,
+  {forward (full := TauCeti.Contour.AbsolutelyContinuousClosedCurve.uIcc_positivelyOrient)}`uIcc_positivelyOrient`,
+  {forward (full := TauCeti.Contour.AbsolutelyContinuousClosedCurve.jordanSign_ne_zero_of_ne)}`jordanSign_ne_zero_of_ne`,
+  {forward (full := TauCeti.Contour.AbsolutelyContinuousClosedCurve.jordanSign_positivelyOrient)}`jordanSign_positivelyOrient`:
+  algebraic and orientation properties of
+  {forward (full := TauCeti.Contour.AbsolutelyContinuousClosedCurve.positivelyOrient)}`positivelyOrient`.
+* {forward}`TauCeti.Contour.Cycle.windingNumber_of_positivelyOrient_eq_one_of_mem_filledHull_sdiff`:
+  a closed absolutely continuous curve with nonzero
+  {forward_lean (ns := TauCeti.Contour.Cycle)}`jordanSign` has winding number $`1` on its inside
+  after
+  {forward (full := TauCeti.Contour.AbsolutelyContinuousClosedCurve.positivelyOrient)}`positivelyOrient`.
+* {forward}`TauCeti.Contour.jordanRegion_def`, {forward}`TauCeti.Contour.mem_jordanRegion_iff`,
+  {forward}`TauCeti.Contour.jordanRegion_empty`, {forward}`TauCeti.Contour.jordanRegion_insert`,
+  {forward}`TauCeti.Contour.isOpen_jordanRegion`, {forward}`TauCeti.Contour.isBounded_jordanRegion`,
+  {forward}`TauCeti.Contour.closure_jordanRegion`,
+  {forward}`TauCeti.Contour.Cycle.trace_jordanBoundaryCycle`,
+  {forward (full := TauCeti.Contour.Cycle.notMem_trace_jordanBoundaryCycle_of_mem)}`notMem_trace_jordanBoundaryCycle_of_mem`,
+  {forward (full := TauCeti.Contour.Cycle.windingNumber_jordanBoundaryCycle)}`windingNumber_jordanBoundaryCycle`,
+  {forward (full := TauCeti.Contour.Cycle.windingWeight_jordanBoundaryCycle)}`windingWeight_jordanBoundaryCycle`,
+  {forward (full := TauCeti.Contour.Cycle.isIn_jordanBoundaryCycle)}`isIn_jordanBoundaryCycle`,
+  {forward (full := TauCeti.Contour.Cycle.isNullHomologous_jordanBoundaryCycle)}`isNullHomologous_jordanBoundaryCycle`:
+  region, openness, boundedness, closure, trace, winding, and null-homology adapters.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, 3rd ed., McGraw-Hill, 1979, Chapter 4, §2 and §4.
-* A. Rainer, *Advanced Complex Analysis*, Proposition 10.1.
+* L. Ahlfors, _Complex Analysis_, 3rd ed., McGraw-Hill, 1979, Chapter 4, §2 and §4.
+* A. Rainer, _Advanced Complex Analysis_, Proposition 10.1.
 -/
 
 public section
@@ -66,37 +81,37 @@ namespace TauCeti.Contour
 
 namespace AbsolutelyContinuousClosedCurve
 
-/-- Orient a closed absolutely continuous curve positively: reverse `γ` via `γ.symm` if
-`jordanSign γ γ.a γ.b = -1`, and keep `γ` otherwise. In particular, `positivelyOrient` is
-idempotent on every curve, and for a simple closed curve (`γ.a ≠ γ.b`,
-`InjOn γ (Ico (min γ.a γ.b) (max γ.a γ.b))`), `positivelyOrient γ` always has orientation
-sign `1`. -/
+/-- Orient a closed absolutely continuous curve positively: reverse {lean}`γ` via {lean}`γ.symm` if
+{lean}`jordanSign γ γ.a γ.b = -1`, and keep {lean}`γ` otherwise. In particular,
+{name}`positivelyOrient` is idempotent on every curve, and for a simple closed curve
+({lean}`γ.a ≠ γ.b`, {lean}`InjOn γ (Ico (min γ.a γ.b) (max γ.a γ.b))`), {lean}`positivelyOrient γ`
+always has orientation sign $`1`. -/
 def positivelyOrient (γ : AbsolutelyContinuousClosedCurve) : AbsolutelyContinuousClosedCurve :=
   if jordanSign γ γ.a γ.b = -1 then γ.symm else γ
 
-/-- Defining formula for `AbsolutelyContinuousClosedCurve.positivelyOrient`. -/
+/-- Defining formula for {name}`AbsolutelyContinuousClosedCurve.positivelyOrient`. -/
 theorem positivelyOrient_def (γ : AbsolutelyContinuousClosedCurve) :
     γ.positivelyOrient = if jordanSign γ γ.a γ.b = -1 then γ.symm else γ :=
   (rfl)
 
-/-- A curve with `jordanSign = -1` is reversed by `positivelyOrient`. -/
+/-- A curve with {lean}`jordanSign = -1` is reversed by {name}`positivelyOrient`. -/
 @[simp]
 theorem positivelyOrient_of_jordanSign_eq_neg_one {γ : AbsolutelyContinuousClosedCurve}
     (h : jordanSign γ γ.a γ.b = -1) : γ.positivelyOrient = γ.symm := by
   simp [positivelyOrient, h]
 
-/-- A curve with `jordanSign ≠ -1` is unchanged by `positivelyOrient`. -/
+/-- A curve with {lean}`jordanSign ≠ -1` is unchanged by {name}`positivelyOrient`. -/
 theorem positivelyOrient_of_jordanSign_ne_neg_one {γ : AbsolutelyContinuousClosedCurve}
     (h : jordanSign γ γ.a γ.b ≠ -1) : γ.positivelyOrient = γ := by
   simp [positivelyOrient, h]
 
-/-- A curve that already has `jordanSign = 1` is unchanged by `positivelyOrient`. -/
+/-- A curve that already has {lean}`jordanSign = 1` is unchanged by {name}`positivelyOrient`. -/
 @[simp]
 theorem positivelyOrient_of_jordanSign_eq_one {γ : AbsolutelyContinuousClosedCurve}
     (h : jordanSign γ γ.a γ.b = 1) : γ.positivelyOrient = γ :=
   positivelyOrient_of_jordanSign_ne_neg_one (by omega)
 
-/-- `positivelyOrient` leaves the canonical extension to `ℝ` unchanged. -/
+/-- {name}`positivelyOrient` leaves the canonical extension to $`\mathbb{R}` unchanged. -/
 @[simp]
 theorem coe_positivelyOrient (γ : AbsolutelyContinuousClosedCurve) :
     (γ.positivelyOrient : ℝ → ℂ) = γ := by
@@ -104,7 +119,7 @@ theorem coe_positivelyOrient (γ : AbsolutelyContinuousClosedCurve) :
   · rw [positivelyOrient_of_jordanSign_eq_neg_one h, coe_symm]
   · rw [positivelyOrient_of_jordanSign_ne_neg_one h]
 
-/-- `positivelyOrient` leaves the unordered parameter interval `uIcc` unchanged. -/
+/-- {name}`positivelyOrient` leaves the unordered parameter interval {name}`uIcc` unchanged. -/
 @[simp]
 theorem uIcc_positivelyOrient (γ : AbsolutelyContinuousClosedCurve) :
     uIcc γ.positivelyOrient.a γ.positivelyOrient.b = uIcc γ.a γ.b := by
@@ -112,13 +127,13 @@ theorem uIcc_positivelyOrient (γ : AbsolutelyContinuousClosedCurve) :
   · rw [positivelyOrient_of_jordanSign_eq_neg_one h, symm_a, symm_b, uIcc_comm]
   · rw [positivelyOrient_of_jordanSign_ne_neg_one h]
 
-/-- Reversing a bundled closed absolutely continuous curve negates its `jordanSign`. -/
+/-- Reversing a bundled closed absolutely continuous curve negates its {name}`jordanSign`. -/
 theorem jordanSign_symm (γ : AbsolutelyContinuousClosedCurve) :
     jordanSign γ.symm γ.symm.a γ.symm.b = -jordanSign γ γ.a γ.b := by
   simp only [coe_symm, symm_a, symm_b,
     γ.absolutelyContinuousOnInterval.jordanSign_symm]
 
-/-- `positivelyOrient` is unconditionally idempotent. -/
+/-- {name}`positivelyOrient` is unconditionally idempotent. -/
 @[simp]
 theorem positivelyOrient_positivelyOrient (γ : AbsolutelyContinuousClosedCurve) :
     γ.positivelyOrient.positivelyOrient = γ.positivelyOrient := by
@@ -127,8 +142,8 @@ theorem positivelyOrient_positivelyOrient (γ : AbsolutelyContinuousClosedCurve)
     exact positivelyOrient_of_jordanSign_eq_one (by rw [jordanSign_symm, h, neg_neg])
   · rw [positivelyOrient_of_jordanSign_ne_neg_one h, positivelyOrient_of_jordanSign_ne_neg_one h]
 
-/-- On any curve with nonzero `jordanSign`, `positivelyOrient` is invariant under orientation
-reversal. -/
+/-- On any curve with nonzero {name}`jordanSign`, {name}`positivelyOrient` is invariant under
+orientation reversal. -/
 theorem positivelyOrient_symm {γ : AbsolutelyContinuousClosedCurve} (h : jordanSign γ γ.a γ.b ≠ 0) :
     γ.symm.positivelyOrient = γ.positivelyOrient := by
   rcases jordanSign_eq_one_or_neg_one_or_zero γ γ.a γ.b with h1 | h1 | h1
@@ -138,14 +153,14 @@ theorem positivelyOrient_symm {γ : AbsolutelyContinuousClosedCurve} (h : jordan
       positivelyOrient_of_jordanSign_eq_one (by rw [jordanSign_symm, h1, neg_neg])]
   · exact (h h1).elim
 
-/-- `positivelyOrient` leaves the interval image unchanged. -/
+/-- {name}`positivelyOrient` leaves the interval image unchanged. -/
 theorem image_positivelyOrient (γ : AbsolutelyContinuousClosedCurve) :
     γ.positivelyOrient '' uIcc γ.positivelyOrient.a γ.positivelyOrient.b =
       γ '' uIcc γ.a γ.b := by
   simp
 
-/-- Every simple closed absolutely continuous curve (`γ.a ≠ γ.b`,
-`InjOn γ (Ico (min γ.a γ.b) (max γ.a γ.b))`) has nonzero `jordanSign`. -/
+/-- Every simple closed absolutely continuous curve ({lean}`γ.a ≠ γ.b`,
+{lean}`InjOn γ (Ico (min γ.a γ.b) (max γ.a γ.b))`) has nonzero {name}`jordanSign`. -/
 theorem jordanSign_ne_zero_of_ne {γ : AbsolutelyContinuousClosedCurve} (hab : γ.a ≠ γ.b)
     (hinj : InjOn γ (Ico (min γ.a γ.b) (max γ.a γ.b))) :
     jordanSign γ γ.a γ.b ≠ 0 :=
@@ -154,8 +169,8 @@ theorem jordanSign_ne_zero_of_ne {γ : AbsolutelyContinuousClosedCurve} (hab : �
       hlt η.source_eq_target hinj')
     fun h ↦ by rwa [← neg_ne_zero, ← jordanSign_symm]
 
-/-- After `positivelyOrient`, every curve with nonzero `jordanSign` has `jordanSign` equal to
-`1`. -/
+/-- After {name}`positivelyOrient`, every curve with nonzero {name}`jordanSign` has
+{name}`jordanSign` equal to $`1`. -/
 theorem jordanSign_positivelyOrient {γ : AbsolutelyContinuousClosedCurve}
     (h : jordanSign γ γ.a γ.b ≠ 0) :
     jordanSign γ.positivelyOrient γ.positivelyOrient.a γ.positivelyOrient.b = 1 := by
@@ -164,8 +179,8 @@ theorem jordanSign_positivelyOrient {γ : AbsolutelyContinuousClosedCurve}
   · rw [positivelyOrient_of_jordanSign_eq_neg_one h1, jordanSign_symm, h1, neg_neg]
   · exact (h h1).elim
 
-/-- A simple closed absolutely continuous curve (`γ.a ≠ γ.b`,
-`InjOn γ (Ico (min γ.a γ.b) (max γ.a γ.b))`) has a Jordan curve as its interval image. -/
+/-- A simple closed absolutely continuous curve ({lean}`γ.a ≠ γ.b`,
+{lean}`InjOn γ (Ico (min γ.a γ.b) (max γ.a γ.b))`) has a Jordan curve as its interval image. -/
 theorem isJordanCurve_image_of_ne (γ : AbsolutelyContinuousClosedCurve) (hab : γ.a ≠ γ.b)
     (hinj : InjOn γ (Ico (min γ.a γ.b) (max γ.a γ.b))) :
     TauCeti.IsJordanCurve (γ '' uIcc γ.a γ.b) :=
@@ -178,17 +193,20 @@ end AbsolutelyContinuousClosedCurve
 
 namespace Cycle
 
-/-- `positivelyOrient` preserves the cycle trace of a generator. -/
+/-- {name (full := AbsolutelyContinuousClosedCurve.positivelyOrient)}`positivelyOrient`
+preserves the cycle trace of a generator. -/
 theorem trace_of_positivelyOrient (γ : AbsolutelyContinuousClosedCurve) :
     trace (FreeAddCommGroup.of γ.positivelyOrient) = trace (FreeAddCommGroup.of γ) := by
   simp
 
-/-- `positivelyOrient` preserves containment of a generator in any target set. -/
+/-- {name (full := AbsolutelyContinuousClosedCurve.positivelyOrient)}`positivelyOrient`
+preserves containment of a generator in any target set. -/
 theorem isIn_of_positivelyOrient_iff {γ : AbsolutelyContinuousClosedCurve} {Ω : Set ℂ} :
     IsIn (FreeAddCommGroup.of γ.positivelyOrient) Ω ↔ IsIn (FreeAddCommGroup.of γ) Ω := by
   rw [isIn_iff, isIn_iff, trace_of_positivelyOrient]
 
-/-- `positivelyOrient` preserves vanishing of a generator's cycle winding number. -/
+/-- {name (full := AbsolutelyContinuousClosedCurve.positivelyOrient)}`positivelyOrient`
+preserves vanishing of a generator's cycle winding number. -/
 theorem windingNumber_of_positivelyOrient_eq_zero_iff (γ : AbsolutelyContinuousClosedCurve)
     (z : ℂ) :
     windingNumber z (FreeAddCommGroup.of γ.positivelyOrient) = 0 ↔
@@ -198,15 +216,16 @@ theorem windingNumber_of_positivelyOrient_eq_zero_iff (γ : AbsolutelyContinuous
   · exact windingNumber_of_symm_eq_zero_iff γ z
   · rfl
 
-/-- `positivelyOrient` preserves null-homology of a generator. -/
+/-- {name (full := AbsolutelyContinuousClosedCurve.positivelyOrient)}`positivelyOrient`
+preserves null-homology of a generator. -/
 theorem isNullHomologous_of_positivelyOrient_iff {γ : AbsolutelyContinuousClosedCurve}
     {Ω : Set ℂ} :
     IsNullHomologous (FreeAddCommGroup.of γ.positivelyOrient) Ω ↔
       IsNullHomologous (FreeAddCommGroup.of γ) Ω := by
   simp only [isNullHomologous_iff, windingNumber_of_positivelyOrient_eq_zero_iff]
 
-/-- Outside `filledHull (γ '' uIcc γ.a γ.b)`, the cycle winding number of `γ.positivelyOrient`
-vanishes. -/
+/-- Outside {lean}`filledHull (γ '' uIcc γ.a γ.b)`, the cycle winding number of
+{lean}`γ.positivelyOrient` vanishes. -/
 theorem windingNumber_of_positivelyOrient_eq_zero_of_notMem_filledHull
     (γ : AbsolutelyContinuousClosedCurve) {z : ℂ} (hz : z ∉ filledHull (γ '' uIcc γ.a γ.b)) :
     windingNumber z (FreeAddCommGroup.of γ.positivelyOrient) = 0 := by
@@ -214,8 +233,8 @@ theorem windingNumber_of_positivelyOrient_eq_zero_of_notMem_filledHull
   exact γ.absolutelyContinuousOnInterval.windingNumber_eq_zero_of_notMem_filledHull
     γ.source_eq_target hz
 
-/-- For any curve with nonzero `jordanSign`, integrating over `γ.positivelyOrient` multiplies the
-integral over `γ` by `jordanSign γ γ.a γ.b ∈ {1, -1}`. -/
+/-- For any curve with nonzero {name}`jordanSign`, integrating over {lean}`γ.positivelyOrient`
+multiplies the integral over {lean}`γ` by {lean}`jordanSign γ γ.a γ.b ∈ ({1, -1} : Set ℤ)`. -/
 theorem integral_of_positivelyOrient {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     {γ : AbsolutelyContinuousClosedCurve} (h : jordanSign γ γ.a γ.b ≠ 0) (f : ℂ → E) :
     integral f (FreeAddCommGroup.of γ.positivelyOrient) =
@@ -226,9 +245,10 @@ theorem integral_of_positivelyOrient {E : Type*} [NormedAddCommGroup E] [NormedS
       integral_of_symm, h1, neg_one_smul]
   · exact (h h1).elim
 
-/-- Inside `filledHull (γ '' uIcc γ.a γ.b) \ (γ '' uIcc γ.a γ.b)`, any closed absolutely
-continuous curve with nonzero `jordanSign` has cycle winding number `1` after
-`positivelyOrient`. -/
+/-- Inside {lean}`filledHull (γ '' uIcc γ.a γ.b) \ (γ '' uIcc γ.a γ.b)`, any closed absolutely
+continuous curve with nonzero {name}`jordanSign` has cycle winding number $`1` after
+{name (full := TauCeti.Contour.AbsolutelyContinuousClosedCurve.positivelyOrient)}`positivelyOrient`.
+-/
 theorem windingNumber_of_positivelyOrient_eq_one_of_mem_filledHull_sdiff
     {γ : AbsolutelyContinuousClosedCurve} (h : jordanSign γ γ.a γ.b ≠ 0) {z : ℂ}
     (hz : z ∈ filledHull (γ '' uIcc γ.a γ.b) \ (γ '' uIcc γ.a γ.b)) :
@@ -249,18 +269,19 @@ section JordanBoundaryCycle
 
 variable {ι : Type*}
 
-/-- **Oriented boundary cycle of a finitely connected Jordan region.** Given an outer closed
-absolutely continuous curve `γ₀` and a finite family `(γ i)_{i ∈ s}` of hole curves, each curve is
-positively oriented via `AbsolutelyContinuousClosedCurve.positivelyOrient` and assembled into the
-formal sum `[γ₀⁺] - ∑ i ∈ s, [γᵢ⁺]` in `TauCeti.Contour.Cycle`. For arbitrary inputs this is only
-a formal cycle; it represents the geometric boundary when `γ₀` and the `γ i` (`i ∈ s`) are simple
-closed curves and the hole filled hulls `filledHull (γ i '' uIcc (γ i).a (γ i).b)` are pairwise
-disjoint and contained in the inside of `γ₀`. -/
+/-- *Oriented boundary cycle of a finitely connected Jordan region.* Given an outer closed
+absolutely continuous curve {lean}`γ₀` and a finite family $`(\gamma i)_{i \in s}` of hole curves,
+each curve is positively oriented via {name}`AbsolutelyContinuousClosedCurve.positivelyOrient` and
+assembled into the formal sum $`[\gamma_0^+] - \sum_{i \in s} [\gamma_i^+]` in
+{name}`TauCeti.Contour.Cycle`. For arbitrary inputs this is only a formal cycle; it represents the
+geometric boundary when {lean}`γ₀` and the $`\gamma i` ($`i \in s`) are simple closed curves and the
+hole filled hulls {lean}`fun i => filledHull (γ i '' uIcc (γ i).a (γ i).b)` are pairwise disjoint
+and contained in the inside of {lean}`γ₀`. -/
 def jordanBoundaryCycle (γ₀ : AbsolutelyContinuousClosedCurve) (s : Finset ι)
     (γ : ι → AbsolutelyContinuousClosedCurve) : Cycle :=
   FreeAddCommGroup.of γ₀.positivelyOrient - ∑ i ∈ s, FreeAddCommGroup.of (γ i).positivelyOrient
 
-/-- Defining formula for `TauCeti.Contour.jordanBoundaryCycle`. -/
+/-- Defining formula for {name}`TauCeti.Contour.jordanBoundaryCycle`. -/
 theorem jordanBoundaryCycle_def (γ₀ : AbsolutelyContinuousClosedCurve) (s : Finset ι)
     (γ : ι → AbsolutelyContinuousClosedCurve) :
     jordanBoundaryCycle γ₀ s γ =
@@ -268,14 +289,15 @@ theorem jordanBoundaryCycle_def (γ₀ : AbsolutelyContinuousClosedCurve) (s : F
         ∑ i ∈ s, FreeAddCommGroup.of (γ i).positivelyOrient :=
   (rfl)
 
-/-- With no holes (`s = ∅`), `jordanBoundaryCycle` is `[γ₀⁺]`. -/
+/-- With no holes ($`s = \emptyset`), {name}`jordanBoundaryCycle` is $`[\gamma_0^+]`. -/
 @[simp]
 theorem jordanBoundaryCycle_empty (γ₀ : AbsolutelyContinuousClosedCurve)
     (γ : ι → AbsolutelyContinuousClosedCurve) :
     jordanBoundaryCycle γ₀ ∅ γ = FreeAddCommGroup.of γ₀.positivelyOrient := by
   simp [jordanBoundaryCycle]
 
-/-- Inserting a new hole subtracts its positively oriented generator from `jordanBoundaryCycle`. -/
+/-- Inserting a new hole subtracts its positively oriented generator from
+{name}`jordanBoundaryCycle`. -/
 @[simp]
 theorem jordanBoundaryCycle_insert [DecidableEq ι] (γ₀ : AbsolutelyContinuousClosedCurve) {i : ι}
     {s : Finset ι} (hi : i ∉ s) (γ : ι → AbsolutelyContinuousClosedCurve) :
@@ -283,8 +305,8 @@ theorem jordanBoundaryCycle_insert [DecidableEq ι] (γ₀ : AbsolutelyContinuou
       jordanBoundaryCycle γ₀ s γ - FreeAddCommGroup.of (γ i).positivelyOrient := by
   rw [jordanBoundaryCycle, jordanBoundaryCycle, Finset.sum_insert hi, sub_sub, add_comm]
 
-/-- When `γ₀` and every `γ i` (`i ∈ s`) already have `jordanSign = 1`, `jordanBoundaryCycle` is
-simply `[γ₀] - ∑ i ∈ s, [γ i]`. -/
+/-- When {lean}`γ₀` and every $`\gamma i` ($`i \in s`) already have {lean}`jordanSign = 1`,
+{name}`jordanBoundaryCycle` is simply $`[\gamma_0] - \sum_{i \in s} [\gamma i]`. -/
 theorem jordanBoundaryCycle_of_jordanSign_eq_one {γ₀ : AbsolutelyContinuousClosedCurve}
     {s : Finset ι} {γ : ι → AbsolutelyContinuousClosedCurve} (h₀ : jordanSign γ₀ γ₀.a γ₀.b = 1)
     (h : ∀ i ∈ s, jordanSign (γ i) (γ i).a (γ i).b = 1) :
@@ -295,16 +317,17 @@ theorem jordanBoundaryCycle_of_jordanSign_eq_one {γ₀ : AbsolutelyContinuousCl
   exact congrArg _ (Finset.sum_congr rfl fun i hi ↦ by
     rw [AbsolutelyContinuousClosedCurve.positivelyOrient_of_jordanSign_eq_one (h i hi)])
 
-/-- **Finitely connected Jordan region** bounded externally by `γ₀ '' uIcc γ₀.a γ₀.b` and
-internally by the filled hulls of `γ i '' uIcc (γ i).a (γ i).b` (`i ∈ s`). When `γ₀` and the
-`γ i` (`i ∈ s`) are simple closed curves whose hole filled hulls are pairwise disjoint and contained
-in the inside of `γ₀`, this open set has oriented boundary cycle `jordanBoundaryCycle γ₀ s γ`. -/
+/-- *Finitely connected Jordan region* bounded externally by {lean}`γ₀ '' uIcc γ₀.a γ₀.b` and
+internally by the filled hulls of {lean}`fun i => γ i '' uIcc (γ i).a (γ i).b` ($`i \in s`). When
+{lean}`γ₀` and the $`\gamma i` ($`i \in s`) are simple closed curves whose hole filled hulls are
+pairwise disjoint and contained in the inside of {lean}`γ₀`, this open set has oriented boundary
+cycle {lean}`jordanBoundaryCycle γ₀ s γ`. -/
 def jordanRegion (γ₀ : AbsolutelyContinuousClosedCurve) (s : Finset ι)
     (γ : ι → AbsolutelyContinuousClosedCurve) : Set ℂ :=
   (filledHull (γ₀ '' uIcc γ₀.a γ₀.b) \ (γ₀ '' uIcc γ₀.a γ₀.b)) \
     ⋃ i ∈ s, filledHull (γ i '' uIcc (γ i).a (γ i).b)
 
-/-- Defining formula for `TauCeti.Contour.jordanRegion`. -/
+/-- Defining formula for {name}`TauCeti.Contour.jordanRegion`. -/
 theorem jordanRegion_def (γ₀ : AbsolutelyContinuousClosedCurve) (s : Finset ι)
     (γ : ι → AbsolutelyContinuousClosedCurve) :
     jordanRegion γ₀ s γ =
@@ -312,7 +335,7 @@ theorem jordanRegion_def (γ₀ : AbsolutelyContinuousClosedCurve) (s : Finset �
         ⋃ i ∈ s, filledHull (γ i '' uIcc (γ i).a (γ i).b) :=
   (rfl)
 
-/-- Membership in `TauCeti.Contour.jordanRegion`. -/
+/-- Membership in {name}`TauCeti.Contour.jordanRegion`. -/
 theorem mem_jordanRegion_iff {γ₀ : AbsolutelyContinuousClosedCurve} {s : Finset ι}
     {γ : ι → AbsolutelyContinuousClosedCurve} {z : ℂ} :
     z ∈ jordanRegion γ₀ s γ ↔
@@ -320,14 +343,14 @@ theorem mem_jordanRegion_iff {γ₀ : AbsolutelyContinuousClosedCurve} {s : Fins
         ∀ i ∈ s, z ∉ filledHull (γ i '' uIcc (γ i).a (γ i).b) := by
   simp only [jordanRegion, Set.mem_sdiff, mem_iUnion₂, not_exists]
 
-/-- With no holes (`s = ∅`), `jordanRegion` is the inside of `γ₀`. -/
+/-- With no holes ($`s = \emptyset`), {name}`jordanRegion` is the inside of {lean}`γ₀`. -/
 @[simp]
 theorem jordanRegion_empty (γ₀ : AbsolutelyContinuousClosedCurve)
     (γ : ι → AbsolutelyContinuousClosedCurve) :
     jordanRegion γ₀ ∅ γ = filledHull (γ₀ '' uIcc γ₀.a γ₀.b) \ (γ₀ '' uIcc γ₀.a γ₀.b) := by
   simp [jordanRegion]
 
-/-- Inserting a hole removes its filled hull from `jordanRegion`. -/
+/-- Inserting a hole removes its filled hull from {name}`jordanRegion`. -/
 @[simp]
 theorem jordanRegion_insert [DecidableEq ι] (γ₀ : AbsolutelyContinuousClosedCurve) (i : ι)
     (s : Finset ι) (γ : ι → AbsolutelyContinuousClosedCurve) :
@@ -337,26 +360,27 @@ theorem jordanRegion_insert [DecidableEq ι] (γ₀ : AbsolutelyContinuousClosed
   simp only [Set.mem_sdiff, mem_jordanRegion_iff, Finset.mem_insert, forall_eq_or_imp]
   tauto
 
-/-- The region `jordanRegion γ₀ s γ` determined by closed absolutely continuous curves `γ₀` and
-`γ i` (`i ∈ s`) is open. -/
+/-- The region {lean}`jordanRegion γ₀ s γ` determined by closed absolutely continuous curves
+{lean}`γ₀` and $`\gamma i` ($`i \in s`) is open. -/
 theorem isOpen_jordanRegion {γ₀ : AbsolutelyContinuousClosedCurve} {s : Finset ι}
     {γ : ι → AbsolutelyContinuousClosedCurve} :
     IsOpen (jordanRegion γ₀ s γ) :=
   (isCompact_uIcc.image_of_continuousOn γ₀.continuousOn).isClosed.isOpen_filledHull_sdiff_biUnion
     s fun i _ ↦ (isCompact_uIcc.image_of_continuousOn (γ i).continuousOn).isClosed
 
-/-- The region `jordanRegion γ₀ s γ` determined by closed absolutely continuous curves `γ₀` and
-`γ i` (`i ∈ s`) is bounded. -/
+/-- The region {lean}`jordanRegion γ₀ s γ` determined by closed absolutely continuous curves
+{lean}`γ₀` and $`\gamma i` ($`i \in s`) is bounded. -/
 theorem isBounded_jordanRegion {γ₀ : AbsolutelyContinuousClosedCurve} {s : Finset ι}
     {γ : ι → AbsolutelyContinuousClosedCurve} :
     IsBounded (jordanRegion γ₀ s γ) :=
   (isBounded_filledHull.mpr (isCompact_uIcc.image_of_continuousOn γ₀.continuousOn).isBounded).subset
     (sdiff_subset.trans sdiff_subset)
 
-/-- **Closure identification for `jordanRegion`.** When `γ₀` and `γ i` (`i ∈ s`) are simple
-closed curves whose filled hulls are pairwise disjoint and contained in the inside of `γ₀`, the
-closure of `jordanRegion γ₀ s γ` is `filledHull (γ₀ '' uIcc γ₀.a γ₀.b)` minus the open hole
-interiors `filledHull (γ i '' uIcc (γ i).a (γ i).b) \ (γ i '' uIcc (γ i).a (γ i).b)`. -/
+/-- *Closure identification for {name}`jordanRegion`.* When {lean}`γ₀` and $`\gamma i` ($`i \in s`)
+are simple closed curves whose filled hulls are pairwise disjoint and contained in the inside of
+{lean}`γ₀`, the closure of {lean}`jordanRegion γ₀ s γ` is {lean}`filledHull (γ₀ '' uIcc γ₀.a γ₀.b)`
+minus the open hole interiors
+{lean}`fun i => filledHull (γ i '' uIcc (γ i).a (γ i).b) \ (γ i '' uIcc (γ i).a (γ i).b)`. -/
 theorem closure_jordanRegion {γ₀ : AbsolutelyContinuousClosedCurve} {s : Finset ι}
     {γ : ι → AbsolutelyContinuousClosedCurve} (hab₀ : γ₀.a ≠ γ₀.b)
     (hinj₀ : InjOn γ₀ (Ico (min γ₀.a γ₀.b) (max γ₀.a γ₀.b)))
@@ -373,8 +397,9 @@ theorem closure_jordanRegion {γ₀ : AbsolutelyContinuousClosedCurve} {s : Fins
 
 namespace Cycle
 
-/-- For curves with nonzero `jordanSign`, integrating over `jordanBoundaryCycle γ₀ s γ` combines
-the `jordanSign`-weighted contour integrals of `γ₀` and of the hole curves `γ i` (`i ∈ s`). -/
+/-- For curves with nonzero {name}`jordanSign`, integrating over {lean}`jordanBoundaryCycle γ₀ s γ`
+combines the {name}`jordanSign`-weighted contour integrals of {lean}`γ₀` and of the hole curves
+$`\gamma i` ($`i \in s`). -/
 theorem integral_jordanBoundaryCycle {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     {γ₀ : AbsolutelyContinuousClosedCurve} {s : Finset ι}
     {γ : ι → AbsolutelyContinuousClosedCurve} (h₀ : jordanSign γ₀ γ₀.a γ₀.b ≠ 0)
@@ -399,8 +424,8 @@ private theorem ne_positivelyOrient_outer_of_hole
     rwa [← trace_of, ← trace_of_positivelyOrient, heq, trace_of_positivelyOrient, trace_of]
   exact (hsub i hi (subset_filledHull hz)).2 hz₀
 
-/-- When each hole's filled hull is contained in the inside of `γ₀`, the trace of
-`jordanBoundaryCycle γ₀ s γ` is the union of the outer curve and the hole curves. -/
+/-- When each hole's filled hull is contained in the inside of {lean}`γ₀`, the trace of
+{lean}`jordanBoundaryCycle γ₀ s γ` is the union of the outer curve and the hole curves. -/
 theorem trace_jordanBoundaryCycle_eq_union
     (hsub : ∀ i ∈ s, filledHull (γ i '' uIcc (γ i).a (γ i).b) ⊆
       filledHull (γ₀ '' uIcc γ₀.a γ₀.b) \ (γ₀ '' uIcc γ₀.a γ₀.b)) :
@@ -444,8 +469,8 @@ theorem trace_jordanBoundaryCycle_eq_union
       rw [FreeAddCommGroup.mem_support_iff]
       exact hneg.ne
 
-/-- **Trace identification for `jordanBoundaryCycle`.** The trace of the oriented boundary cycle of
-`jordanRegion γ₀ s γ` equals `frontier (jordanRegion γ₀ s γ)`. -/
+/-- *Trace identification for {name}`jordanBoundaryCycle`.* The trace of the oriented boundary cycle
+of {lean}`jordanRegion γ₀ s γ` equals {lean}`frontier (jordanRegion γ₀ s γ)`. -/
 theorem trace_jordanBoundaryCycle (hab₀ : γ₀.a ≠ γ₀.b)
     (hinj₀ : InjOn γ₀ (Ico (min γ₀.a γ₀.b) (max γ₀.a γ₀.b)))
     (hab : ∀ i ∈ s, (γ i).a ≠ (γ i).b)
@@ -458,7 +483,8 @@ theorem trace_jordanBoundaryCycle (hab₀ : γ₀.a ≠ γ₀.b)
     (γ₀.isJordanCurve_image_of_ne hab₀ hinj₀).frontier_filledHull_sdiff_biUnion
       (fun i hi ↦ (γ i).isJordanCurve_image_of_ne (hab i hi) (hinj i hi)) hsub hdisj]
 
-/-- Any point of `jordanRegion γ₀ s γ` lies off the trace of `jordanBoundaryCycle γ₀ s γ`. -/
+/-- Any point of {lean}`jordanRegion γ₀ s γ` lies off the trace of
+{lean}`jordanBoundaryCycle γ₀ s γ`. -/
 theorem notMem_trace_jordanBoundaryCycle_of_mem {z : ℂ} (hz : z ∈ jordanRegion γ₀ s γ) :
     z ∉ trace (jordanBoundaryCycle γ₀ s γ) := by
   intro htr
@@ -472,9 +498,9 @@ theorem notMem_trace_jordanBoundaryCycle_of_mem {z : ℂ} (hz : z ∈ jordanRegi
     exact hz.2 i hi (subset_filledHull hzi)
 
 open scoped Classical in
-/-- **Winding-number adapter for `jordanBoundaryCycle`.** Off its trace
-`frontier (jordanRegion γ₀ s γ)`, the oriented boundary cycle of `jordanRegion γ₀ s γ` has winding
-number `1` on `jordanRegion γ₀ s γ` and `0` everywhere else. -/
+/-- *Winding-number adapter for {name}`jordanBoundaryCycle`.* Off its trace
+{lean}`frontier (jordanRegion γ₀ s γ)`, the oriented boundary cycle of {lean}`jordanRegion γ₀ s γ`
+has winding number $`1` on {lean}`jordanRegion γ₀ s γ` and $`0` everywhere else. -/
 theorem windingNumber_jordanBoundaryCycle (hab₀ : γ₀.a ≠ γ₀.b)
     (hinj₀ : InjOn γ₀ (Ico (min γ₀.a γ₀.b) (max γ₀.a γ₀.b)))
     (hab : ∀ i ∈ s, (γ i).a ≠ (γ i).b)
@@ -511,8 +537,8 @@ theorem windingNumber_jordanBoundaryCycle (hab₀ : γ₀.a ≠ γ₀.b)
           windingNumber_of_positivelyOrient_eq_zero_of_notMem_filledHull (γ i)
             (fun h ↦ hzF₀ (hsub i hi h).1), sub_zero]
 
-/-- The trace-zero real `windingWeight` of `jordanBoundaryCycle γ₀ s γ` is the indicator of
-`jordanRegion γ₀ s γ`. -/
+/-- The trace-zero real {name}`windingWeight` of {lean}`jordanBoundaryCycle γ₀ s γ` is the indicator
+of {lean}`jordanRegion γ₀ s γ`. -/
 theorem windingWeight_jordanBoundaryCycle (hab₀ : γ₀.a ≠ γ₀.b)
     (hinj₀ : InjOn γ₀ (Ico (min γ₀.a γ₀.b) (max γ₀.a γ₀.b)))
     (hab : ∀ i ∈ s, (γ i).a ≠ (γ i).b)
@@ -530,8 +556,8 @@ theorem windingWeight_jordanBoundaryCycle (hab₀ : γ₀.a ≠ γ₀.b)
       windingNumber_jordanBoundaryCycle hab₀ hinj₀ hab hinj hsub hdisj htr]
     by_cases hzΔ : z ∈ jordanRegion γ₀ s γ <;> simp [hzΔ]
 
-/-- Whenever `closure (jordanRegion γ₀ s γ) ⊆ Ω`, the trace of `jordanBoundaryCycle γ₀ s γ` lies in
-`Ω`. -/
+/-- Whenever {lean}`closure (jordanRegion γ₀ s γ) ⊆ Ω`, the trace of
+{lean}`jordanBoundaryCycle γ₀ s γ` lies in {lean}`Ω`. -/
 theorem isIn_jordanBoundaryCycle {Ω : Set ℂ} (hab₀ : γ₀.a ≠ γ₀.b)
     (hinj₀ : InjOn γ₀ (Ico (min γ₀.a γ₀.b) (max γ₀.a γ₀.b)))
     (hab : ∀ i ∈ s, (γ i).a ≠ (γ i).b)
@@ -544,8 +570,8 @@ theorem isIn_jordanBoundaryCycle {Ω : Set ℂ} (hab₀ : γ₀.a ≠ γ₀.b)
   rw [isIn_iff, trace_jordanBoundaryCycle hab₀ hinj₀ hab hinj hsub hdisj]
   exact frontier_subset_closure.trans hΩ
 
-/-- Whenever `closure (jordanRegion γ₀ s γ) ⊆ Ω`, `jordanBoundaryCycle γ₀ s γ` is null-homologous
-in `Ω`. -/
+/-- Whenever {lean}`closure (jordanRegion γ₀ s γ) ⊆ Ω`, {lean}`jordanBoundaryCycle γ₀ s γ` is
+null-homologous in {lean}`Ω`. -/
 theorem isNullHomologous_jordanBoundaryCycle {Ω : Set ℂ} (hab₀ : γ₀.a ≠ γ₀.b)
     (hinj₀ : InjOn γ₀ (Ico (min γ₀.a γ₀.b) (max γ₀.a γ₀.b)))
     (hab : ∀ i ∈ s, (γ i).a ≠ (γ i).b)

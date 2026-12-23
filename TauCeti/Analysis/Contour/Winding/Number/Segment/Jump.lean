@@ -11,33 +11,36 @@ import TauCeti.Analysis.Complex.Coordinates
 import TauCeti.Analysis.Contour.Winding.AbsolutelyContinuous.Concat
 import TauCeti.Analysis.Contour.Winding.AbsolutelyContinuous.Continuity
 import TauCeti.Analysis.Contour.Winding.AbsolutelyContinuous.LocallyConstant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The winding number differs by one across a straight segment
 
-Letting the reference point `v · (s ± h·i) + z₀` approach an interior point `v · s + z₀`
-of the segment from the two sides as `h → 0⁺`, the two limits of the index integral differ
-by exactly `1`.
+Letting the reference point $`v \cdot (s \pm h\cdot i) + z_0` approach an interior point
+$`v \cdot s + z_0` of the segment from the two sides as $`h \to 0^+`, the two limits of the index
+integral differ by exactly $`1`.
 
-For a *closed* absolutely continuous curve one of whose pieces is a straight segment, if the rest
-of the curve avoids an interior point `p` of that piece (hypothesis `hp`), the non-segment
-contribution is continuous at `p`, so the winding number of the whole curve differs by exactly `1`
-between the two sides of the segment near `p`: it is one larger on the side to the left of the
+For a _closed_ absolutely continuous curve one of whose pieces is a straight segment, if the rest
+of the curve avoids an interior point $`p` of that piece (hypothesis hp), the non-segment
+contribution is continuous at $`p`, so the winding number of the whole curve differs by exactly $`1`
+between the two sides of the segment near $`p`: it is one larger on the side to the left of the
 direction of travel.
 
 ## Main results
 
-* `TauCeti.Contour.tendsto_windingNumber_segment_add_mul_I` and
-  `TauCeti.Contour.tendsto_windingNumber_segment_sub_mul_I` — one-sided limits of the winding
-  number at an interior point, from the left and from the right.
-* `TauCeti.Contour.tendsto_windingNumber_segment_sub` — the difference of
-  the winding numbers tends to `1`.
-* `AbsolutelyContinuousOnInterval.exists_forall_windingNumber_eq_add_one_of_eqOn_segment` — **a
-  closed curve differs by one across a straight piece**.
+* {forward}`TauCeti.Contour.tendsto_windingNumber_segment_add_mul_I` and
+  {forward}`TauCeti.Contour.tendsto_windingNumber_segment_sub_mul_I` — one-sided limits of the
+  winding number at an interior point, from the left and from the right.
+* {forward}`TauCeti.Contour.tendsto_windingNumber_segment_sub` — the difference of
+  the winding numbers tends to $`1`.
+* {forward}`AbsolutelyContinuousOnInterval.exists_forall_windingNumber_eq_add_one_of_eqOn_segment` —
+  *a closed curve differs by one across a straight piece*.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Chapter 4, §2.1.
+* L. Ahlfors, _Complex Analysis_, Chapter 4, §2.1.
 -/
 
 public section
@@ -70,9 +73,10 @@ private theorem tendsto_log_ofReal_sub_add_mul_I (hs : s < b) (σ : ℝ) :
     mem_slitPlane_iff.mpr (Or.inl (by simp only [sub_re, ofReal_re]; linarith))
   exact (continuousAt_clog hmem).tendsto.comp (tendsto_ofReal_sub_add_mul_I b s σ)
 
-/-- **The winding number of a segment about a point approaching it from the left.** For
-`s ∈ (a, b)` and `h → 0⁺`, the winding number about `v (s + h i) + z₀` — the side to the left of
-the direction of travel — tends to `(2πi)⁻¹ (log (b - s) - (Real.log (s - a) - πi))`. -/
+/-- *The winding number of a segment about a point approaching it from the left.* For
+$`s \in (a, b)` and $`h \to 0^+`, the winding number about $`v (s + h i) + z_0` — the side to the
+left of the direction of travel — tends to
+$`(2\pi i)^{-1} (\log(b - s) - (\log_{\mathbb{R}}(s - a) - \pi i))`. -/
 theorem tendsto_windingNumber_segment_add_mul_I (hv : v ≠ 0) (hs : s ∈ Ioo a b) :
     Tendsto (fun h : ℝ ↦
         windingNumber (fun t : ℝ ↦ v * (t : ℂ) + z₀) a b (v * (s + h * I) + z₀))
@@ -100,9 +104,10 @@ theorem tendsto_windingNumber_segment_add_mul_I (hv : v ≠ 0) (hs : s ∈ Ioo a
     (by simp only [sub_re, ofReal_re]; linarith [hs.1]) (by simp)).comp h1
   simpa [Function.comp_def, norm_ofReal_sub_eq hs] using h2
 
-/-- **The winding number of a segment about a point approaching it from the right.** For
-`s ∈ (a, b)` and `h → 0⁺`, the winding number about `v (s - h i) + z₀` — the side to the right of
-the direction of travel — tends to `(2πi)⁻¹ (log (b - s) - (Real.log (s - a) + πi))`. -/
+/-- *The winding number of a segment about a point approaching it from the right.* For
+$`s \in (a, b)` and $`h \to 0^+`, the winding number about $`v (s - h i) + z_0` — the side to the
+right of the direction of travel — tends to
+$`(2\pi i)^{-1} (\log(b - s) - (\log_{\mathbb{R}}(s - a) + \pi i))`. -/
 theorem tendsto_windingNumber_segment_sub_mul_I (hv : v ≠ 0) (hs : s ∈ Ioo a b) :
     Tendsto (fun h : ℝ ↦
         windingNumber (fun t : ℝ ↦ v * (t : ℂ) + z₀) a b (v * (s - h * I) + z₀))
@@ -130,9 +135,9 @@ theorem tendsto_windingNumber_segment_sub_mul_I (hv : v ≠ 0) (hs : s ∈ Ioo a
     (by simp only [sub_re, ofReal_re]; linarith [hs.1]) (by simp)).comp h1
   simpa [Function.comp_def, norm_ofReal_sub_eq hs] using h2
 
-/-- **The jump of the winding number across a straight segment is `1`.** As `h → 0⁺`, the winding
-numbers about the two points `v (s ± h i) + z₀` on either side of the interior point `v s + z₀`
-differ by a quantity tending to `1`: the left side minus the right side. -/
+/-- *The jump of the winding number across a straight segment is $`1`.* As $`h \to 0^+`, the winding
+numbers about the two points $`v (s \pm h i) + z_0` on either side of the interior point
+$`v s + z_0` differ by a quantity tending to $`1`: the left side minus the right side. -/
 theorem tendsto_windingNumber_segment_sub (hv : v ≠ 0) (hs : s ∈ Ioo a b) :
     Tendsto (fun h : ℝ ↦
         windingNumber (fun t : ℝ ↦ v * (t : ℂ) + z₀) a b (v * (s + h * I) + z₀) -
@@ -206,7 +211,7 @@ private theorem windingNumber_eq_of_mem_ball_of_mul_im_pos {Γ : ℝ → ℂ} {p
     ((convex_ball_inter_halfSpace_gt p v r σ).isPreconnected.subset_connectedComponentIn
       ⟨hw₂, h₂⟩ hDsub ⟨hw₁, h₁⟩)
 
-/-- The winding number of a curve which is a straight segment on `[a, b]` is the sum of the
+/-- The winding number of a curve which is a straight segment on $`[a, b]` is the sum of the
 winding number of that segment and of the rest of the curve, about a point off the whole curve. -/
 private theorem windingNumber_eq_segment_add_of_notMem {Γ : ℝ → ℂ} {w : ℂ}
     (hΓ : AbsolutelyContinuousOnInterval Γ a c) (hab : a ≤ b) (hbc : b ≤ c)
@@ -226,12 +231,12 @@ private theorem windingNumber_eq_segment_add_of_notMem {Γ : ℝ → ℂ} {w : �
   rw [uIoo_of_le hab] at ht
   exact Ioo_subset_Icc_self ht
 
-/-- **The winding numbers on the two sides of a straight piece differ by one in the limit.** Let `Γ`
-be an absolutely continuous curve on `[a, c]` which on `[a, b]` is the straight segment
-`t ↦ v · t + z₀`, and let `p = v · s + z₀` with `s ∈ (a, b)` be a point of that segment not
-visited by the rest of the curve. If the points `v (s ± h i) + z₀` avoid the curve for small
-`h > 0`, the winding number at the `+` point minus that at the `-` point tends to `1` as
-`h → 0⁺`. -/
+/-- *The winding numbers on the two sides of a straight piece differ by one in the limit.* Let
+{lean}`Γ` be an absolutely continuous curve on $`[a, c]` which on $`[a, b]` is the straight segment
+$`t \mapsto v \cdot t + z_0`, and let $`p = v \cdot s + z_0` with $`s \in (a, b)` be a point of that
+segment not visited by the rest of the curve. If the points $`v (s \pm h i) + z_0` avoid the curve
+for small $`h > 0`, the winding number at the $`+` point minus that at the $`-` point tends to $`1`
+as $`h \to 0^+`. -/
 private theorem tendsto_windingNumber_sub_of_eqOn_segment {Γ : ℝ → ℂ}
     (hΓ : AbsolutelyContinuousOnInterval Γ a c) (hbc : b ≤ c)
     (hseg : EqOn Γ (fun t : ℝ ↦ v * (t : ℂ) + z₀) (Icc a b)) (hv : v ≠ 0) (hs : s ∈ Ioo a b)
@@ -269,11 +274,12 @@ private theorem tendsto_windingNumber_sub_of_eqOn_segment {Γ : ℝ → ℂ}
   simp only [← hpos, ← hneg] at hrest
   simpa using (tendsto_windingNumber_segment_sub (z₀ := z₀) hv hs).add hrest
 
-/-- **A closed curve jumps by one across a straight piece.** Let `Γ` be a closed absolutely
-continuous curve on `[a, c]` which on `[a, b]` is the straight segment `t ↦ v · t + z₀`, and let
-`p = v · s + z₀` with `s ∈ (a, b)` be a point of that segment not visited by the rest of the curve.
-Then on a small disc about `p` the winding number takes one value on the side to the left of the
-direction of travel and the value one less on the side to the right. -/
+/-- *A closed curve jumps by one across a straight piece.* Let {lean}`Γ` be a closed absolutely
+continuous curve on $`[a, c]` which on $`[a, b]` is the straight segment
+$`t \mapsto v \cdot t + z_0`, and let $`p = v \cdot s + z_0` with $`s \in (a, b)` be a point of that
+segment not visited by the rest of the curve. Then on a small disc about $`p` the winding number
+takes one value on the side to the left of the direction of travel and the value one less on the
+side to the right. -/
 theorem _root_.AbsolutelyContinuousOnInterval.exists_forall_windingNumber_eq_add_one_of_eqOn_segment
     {Γ : ℝ → ℂ} (hΓ : AbsolutelyContinuousOnInterval Γ a c) (hclosed : Γ a = Γ c) (hbc : b ≤ c)
     (hseg : EqOn Γ (fun t : ℝ ↦ v * (t : ℂ) + z₀) (Icc a b)) (hs : s ∈ Ioo a b)

@@ -14,54 +14,62 @@ import TauCeti.Analysis.InnerProductSpace.Laplacian.Integral
 import TauCeti.Data.ENNReal.Inv
 import TauCeti.MeasureTheory.Function.LpSeminorm.AddMeasure
 import TauCeti.MeasureTheory.Function.LpSeminorm.Comp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The interior estimate for the divergence-form Laplace equation in the plane
 
-Write `z = s + i t` on `ℂ`. Let `V` be a finite-dimensional real normed space, `Ω ⊆ ℂ` open,
-`1 < r < ∞` and `1 ≤ q ≤ ∞`, and let `U ⊆ ℂ` have compact closure in `Ω`. There is a constant
-`C` such that for every `ξ : ℂ → V` locally integrable on `Ω` and all `f, g : ℂ → V` locally `Lʳ`
-on `Ω` with `Δξ = ∂ₛf + ∂ₜg` weakly on `Ω`, that is
+Write $`z = s + i t` on $`\mathbb{C}`. Let $`V` be a finite-dimensional real normed space,
+$`\Omega \subseteq \mathbb{C}` open, $`1 < r < \infty` and $`1 \le q \le \infty`, and let
+$`U \subseteq \mathbb{C}` have compact closure in $`\Omega`. There is a constant $`C` such that for
+every $`\xi : \mathbb{C} \to V` locally integrable on $`\Omega` and all $`f, g : \mathbb{C} \to V`
+locally $`L^r` on $`\Omega` with $`\Delta\xi = \partial_s f + \partial_t g` weakly on $`\Omega`,
+that is
 
-`∫ Δφ • ξ = -∫ (∂ₛφ • f + ∂ₜφ • g)` for every real test function `φ` on `Ω`,
+$`\int \Delta\varphi \cdot \xi = -\int (\partial_s\varphi \cdot f + \partial_t\varphi \cdot g)` for
+every real test function $`\varphi` on $`\Omega`,
 
-the `W^{1,r}(U)` norm of `ξ` is bounded by
+the $`W^{1,r}(U)` norm of $`\xi` is bounded by
 
-`‖ξ‖_{W^{1,r}(U)} ≤ C (‖f‖_{Lʳ(Ω)} + ‖g‖_{Lʳ(Ω)} + ‖ξ‖_{L^q(Ω)})`
+$`\|\xi\|_{W^{1,r}(U)} \le C (\|f\|_{L^r(\Omega)} + \|g\|_{L^r(\Omega)} + \|\xi\|_{L^q(\Omega)})`
 
-(`TauCeti.exists_eLpNormWkp_one_le_of_integral_laplacian_smul_eq`). The constant depends only on
-`r`, `q`, `U`, `Ω` and `V`. For bounded `Ω` the case `q = 1` is the strongest, since then
-`‖ξ‖_{L¹(Ω)}` is bounded by a multiple of `‖ξ‖_{L^q(Ω)}`; for unbounded `Ω` one first shrinks `Ω`
-to a bounded open neighbourhood of the closure of `U`. The case `r ≤ q` is the form in which the
-estimate is used for a solution `ξ ∈ L^q_loc`. The membership `ξ ∈ W^{1,r}_loc(Ω)` is
-`TauCeti.memWkpLoc_one_of_forall_integral_laplacian_smul_eq`; this file adds the estimate. The same
-bound holds for the `Lʳ(U)` norm of every weak derivative of `ξ` on `Ω`
-(`TauCeti.exists_eLpNorm_le_of_integral_laplacian_smul_eq_of_hasWeakFDerivOn`).
+({forward}`TauCeti.exists_eLpNormWkp_one_le_of_integral_laplacian_smul_eq`). The constant depends
+only on $`r`, $`q`, $`U`, $`\Omega` and $`V`. For bounded $`\Omega` the case $`q = 1` is the
+strongest, since then $`\|\xi\|_{L^1(\Omega)}` is bounded by a multiple of $`\|\xi\|_{L^q(\Omega)}`;
+for unbounded $`\Omega` one first shrinks $`\Omega` to a bounded open neighbourhood of the closure
+of $`U`. The case $`r \le q` is the form in which the estimate is used for a solution
+$`\xi \in L^q_{loc}`. The membership $`\xi \in W^{1,r}_{loc}(\Omega)` is
+{name}`TauCeti.memWkpLoc_one_of_forall_integral_laplacian_smul_eq`; this file adds the estimate. The
+same bound holds for the $`L^r(U)` norm of every weak derivative of $`\xi` on $`\Omega`
+({forward}`TauCeti.exists_eLpNorm_le_of_integral_laplacian_smul_eq_of_hasWeakFDerivOn`).
 
-The term `‖ξ‖_{L^q(Ω)}` cannot be dropped: the constant function `1` is harmonic, solves the
-equation with `f = g = 0`, and has positive `W^{1,r}` norm on every set of positive measure
-(`TauCeti.not_exists_eLpNormWkp_one_le_eLpNorm_add_eLpNorm_of_integral_laplacian_smul_eq`).
+The term $`\|\xi\|_{L^q(\Omega)}` cannot be dropped: the constant function $`1` is harmonic, solves
+the equation with $`f = g = 0`, and has positive $`W^{1,r}` norm on every set of positive measure
+({forward}`TauCeti.not_exists_eLpNormWkp_one_le_eLpNorm_add_eLpNorm_of_integral_laplacian_smul_eq`).
 
 ## The argument
 
-Coordinates in a basis reduce to `V = ℝ`. Cover the closure of `U` by finitely many discs
-`B(c, ρ)` whose concentric closed discs `D = closedBall c R`, `ρ < R`, lie in `Ω`. On each, with
-`h = 1_D (f + I g)`, the particular solution `ξ₀ = ½ Re T h` solves `Δξ₀ = ∂ₛf + ∂ₜg` on `B(c, R)`
-(`TauCeti.integral_laplacian_smul_half_re_cauchyTransform`), and the boundedness of the Cauchy and
-Beurling transforms bounds `‖ξ₀‖_{W^{1,r}(D)}` by a multiple of `‖h‖_{Lʳ}`
-(`TauCeti.eLpNorm_cauchyTransform_add_eLpNorm_wirtingerPartsCLM_beurlingLp_le`). The remainder
-`ξ - ξ₀` is weakly harmonic on `B(c, R)`
-(`TauCeti.weaklyHarmonicOn_sub_half_re_cauchyTransform`), so by Weyl's lemma it agrees almost
-everywhere with a harmonic `v` (`TauCeti.WeaklyHarmonicOn.exists_harmonicOnNhd_ae_eq`), and by the
-mean value property the `Lʳ(B(c, ρ))` norms of `v` and its derivative are bounded by a multiple of
-`‖ξ - ξ₀‖_{L¹(B(c, R))}`
-(`TauCeti.exists_eLpNorm_and_eLpNorm_fderiv_le_integral_norm_of_harmonicOnNhd`), which Hölder's
-inequality on `D` bounds by `‖ξ‖_{L^q(D)}` and `‖ξ₀‖_{Lʳ(D)}`. Summing over the discs gives the
-estimate.
+Coordinates in a basis reduce to $`V = \mathbb{R}`. Cover the closure of $`U` by finitely many discs
+$`B(c, \rho)` whose concentric closed discs $`D = \operatorname{closedBall}(c, R)`, $`\rho < R`, lie
+in $`\Omega`. On each, with $`h = 1_D (f + I g)`, the particular solution
+$`\xi_0 = \frac{1}{2} \operatorname{Re} T h` solves $`\Delta\xi_0 = \partial_s f + \partial_t g` on
+$`B(c, R)` ({name}`TauCeti.integral_laplacian_smul_half_re_cauchyTransform`), and the boundedness of
+the Cauchy and Beurling transforms bounds $`\|\xi_0\|_{W^{1,r}(D)}` by a multiple of $`\|h\|_{L^r}`
+({name}`TauCeti.eLpNorm_cauchyTransform_add_eLpNorm_wirtingerPartsCLM_beurlingLp_le`). The remainder
+$`\xi - \xi_0` is weakly harmonic on $`B(c, R)`
+({name}`TauCeti.weaklyHarmonicOn_sub_half_re_cauchyTransform`), so by Weyl's lemma it agrees almost
+everywhere with a harmonic $`v` ({name}`TauCeti.WeaklyHarmonicOn.exists_harmonicOnNhd_ae_eq`), and
+by the mean value property the $`L^r(B(c, \rho))` norms of $`v` and its derivative are bounded by a
+multiple of $`\|\xi - \xi_0\|_{L^1(B(c, R))}`
+({name}`TauCeti.exists_eLpNorm_and_eLpNorm_fderiv_le_integral_norm_of_harmonicOnNhd`), which
+Hölder's inequality on $`D` bounds by $`\|\xi\|_{L^q(D)}` and $`\|\xi_0\|_{L^r(D)}`. Summing over
+the discs gives the estimate.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.4 (the proof of Lemma B.4.6).
 -/
 
@@ -76,9 +84,10 @@ variable {r q : ℝ≥0∞} {Ω : Opens ℂ}
 
 section Scalar
 
-/-- The particular solution on one disc: for `f, g ∈ Lʳ(closedBall c R)` and
-`h = 1_{closedBall c R} (f + I g)`, the `W^{1,r}` norm of `½ Re T h` on `closedBall c R` is
-bounded by a multiple of `‖f‖_{Lʳ} + ‖g‖_{Lʳ}` on `closedBall c R`. -/
+/-- The particular solution on one disc: for $`f, g \in L^r(\operatorname{closedBall}(c, R))` and
+$`h = 1_{\operatorname{closedBall}(c, R)} (f + I g)`, the $`W^{1,r}` norm of
+$`\frac{1}{2} \operatorname{Re} T h` on {lean}`closedBall c R` is bounded by a multiple of
+$`\|f\|_{L^r} + \|g\|_{L^r}` on {lean}`closedBall c R`. -/
 private theorem exists_eLpNormWkp_one_closedBall_half_re_cauchyTransform_le (hr : 1 < r)
     (hr_top : r ≠ ⊤) (c : ℂ) (R : ℝ≥0) :
     ∃ C : ℝ≥0∞, C ≠ ∞ ∧ ∀ f g : ℂ → ℝ, MemLp f r (volume.restrict (closedBall c R)) →
@@ -118,9 +127,9 @@ private theorem exists_eLpNormWkp_one_closedBall_half_re_cauchyTransform_le (hr 
   rw [hA, mul_assoc]
   exact (eLpNormWkp_clm_comp_le A).trans (by gcongr; exact hTw.trans (by gcongr))
 
-/-- The harmonic part on one disc: if `u - w` is weakly harmonic on `B(c, R)`, its `W^{1,r}` norm
-on the smaller disc `B(c, ρ)` is bounded by a multiple of `‖u‖_{L^q} + ‖w‖_{Lʳ}` on
-`closedBall c R`. -/
+/-- The harmonic part on one disc: if $`u - w` is weakly harmonic on $`B(c, R)`, its $`W^{1,r}` norm
+on the smaller disc $`B(c, \rho)` is bounded by a multiple of $`\|u\|_{L^q} + \|w\|_{L^r}` on
+{lean}`closedBall c R`. -/
 private theorem exists_eLpNormWkp_one_ball_sub_le_of_weaklyHarmonicOn (hr : 1 ≤ r) (hq : 1 ≤ q)
     (c : ℂ) {ρ R : ℝ} (hρR : ρ < R) :
     ∃ C : ℝ≥0∞, C ≠ ∞ ∧ ∀ u w : ℂ → ℝ, WeaklyHarmonicOn volume ⟨ball c R, isOpen_ball⟩ (u - w) →
@@ -177,8 +186,8 @@ private theorem exists_eLpNormWkp_one_ball_sub_le_of_weaklyHarmonicOn (hr : 1 �
         exacts [le_self_add, le_add_self]
     _ = _ := by ring
 
-/-- The scalar estimate on one disc: the `W^{1,r}` norm of `ξ` on `B(c, ρ)` is bounded in terms of
-the data on `Ω ⊇ closedBall c R`. -/
+/-- The scalar estimate on one disc: the $`W^{1,r}` norm of $`\xi` on $`B(c, \rho)` is bounded in
+terms of the data on $`\Omega \supseteq \operatorname{closedBall}(c, R)`. -/
 private theorem exists_eLpNormWkp_one_ball_le_real (hr : 1 < r) (hr_top : r ≠ ⊤) (hq : 1 ≤ q)
     (c : ℂ) {ρ : ℝ} {R : ℝ≥0} (hρR : ρ < R) (hRΩ : closedBall c R ⊆ Ω) :
     ∃ C : ℝ≥0∞, C ≠ ∞ ∧ ∀ ξ f g : ℂ → ℝ, LocallyIntegrableOn ξ Ω volume → MemLpLoc r Ω f →
@@ -274,8 +283,8 @@ private theorem exists_eLpNormWkp_one_ball_le {V : Type*} [NormedAddCommGroup V]
         rw [Finset.sum_mul, Finset.sum_mul]
         exact Finset.sum_congr rfl fun i _ ↦ by ring
 
-/-- The covering step: on a set with compact closure in `Ω`, the `Lʳ` norms of `ξ` and of any weak
-derivative of `ξ` on `Ω` are bounded in terms of the data. -/
+/-- The covering step: on a set with compact closure in {lean}`Ω`, the $`L^r` norms of $`\xi` and of
+any weak derivative of $`\xi` on {lean}`Ω` are bounded in terms of the data. -/
 private theorem exists_eLpNorm_add_eLpNorm_le_of_hasWeakFDerivOn {V : Type*}
     [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V] (hr : 1 < r) (hr_top : r ≠ ⊤)
     (hq : 1 ≤ q) {U : Set ℂ} (hUc : IsCompact (closure U)) (hUΩ : closure U ⊆ Ω) :
@@ -338,12 +347,15 @@ private theorem exists_eLpNorm_add_eLpNorm_le_of_hasWeakFDerivOn {V : Type*}
         Finset.sum_le_sum fun x hx ↦ (hC x (htU x hx)).2 ξ f g hξ hf hg hdiv
     _ = _ := (Finset.sum_mul ..).symm
 
-/-- **The interior estimate for the divergence-form Laplace equation.** Let `V` be
-finite-dimensional, `1 < r < ∞`, `1 ≤ q ≤ ∞`, and let `U` have compact closure in the open set
-`Ω`. There is a constant `C` such that whenever `ξ` is locally integrable on `Ω`, `f` and `g` are
-locally `Lʳ` on `Ω`, and `Δξ = ∂ₛf + ∂ₜg` weakly on `Ω`, that is
-`∫ Δφ • ξ = -∫ (∂ₛφ • f + ∂ₜφ • g)` for every real test function `φ` on `Ω`,
-then `‖ξ‖_{W^{1,r}(U)} ≤ C (‖f‖_{Lʳ(Ω)} + ‖g‖_{Lʳ(Ω)} + ‖ξ‖_{L^q(Ω)})`. -/
+/-- *The interior estimate for the divergence-form Laplace equation.* Let {lean}`V` be
+finite-dimensional, $`1 < r < \infty`, $`1 \le q \le \infty`, and let {lean}`U` have compact closure
+in the open set {lean}`Ω`. There is a constant $`C` such that whenever $`\xi` is locally integrable
+on {lean}`Ω`, $`f` and $`g` are locally $`L^r` on {lean}`Ω`, and
+$`\Delta\xi = \partial_s f + \partial_t g` weakly on {lean}`Ω`, that is
+$`\int \Delta\varphi \cdot \xi = -\int (\partial_s\varphi \cdot f + \partial_t\varphi \cdot g)` for
+every real test function $`\varphi` on {lean}`Ω`, then
+$`\|\xi\|_{W^{1,r}(U)} \le C (\|f\|_{L^r(\Omega)} + \|g\|_{L^r(\Omega)} + \|\xi\|_{L^q(\Omega)})`.
+-/
 theorem exists_eLpNormWkp_one_le_of_integral_laplacian_smul_eq {V : Type*}
     [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V] (hr : 1 < r) (hr_top : r ≠ ⊤)
     (hq : 1 ≤ q) {U : Set ℂ} (hUc : IsCompact (closure U)) (hUΩ : closure U ⊆ Ω) :
@@ -363,11 +375,12 @@ theorem exists_eLpNormWkp_one_le_of_integral_laplacian_smul_eq {V : Type*}
   · rw [eLpNormWkp_zero]
     exact hC ξ f g hξ hf hg hdiv D hD
 
-/-- **The derivative bound for the divergence-form Laplace equation.** Under the hypotheses of
-`TauCeti.exists_eLpNormWkp_one_le_of_integral_laplacian_smul_eq`, the `Lʳ(U)` norm of every weak
-derivative `D` of `ξ` on `Ω` is at most `C (‖f‖_{Lʳ(Ω)} + ‖g‖_{Lʳ(Ω)} + ‖ξ‖_{L^q(Ω)})`. Unlike the
-`W^{1,r}(U)` norm, which only sees the derivative on the interior of `U`, this bounds the
-derivative on all of `U`. -/
+/-- *The derivative bound for the divergence-form Laplace equation.* Under the hypotheses of
+{name}`TauCeti.exists_eLpNormWkp_one_le_of_integral_laplacian_smul_eq`, the $`L^r(U)` norm of every
+weak derivative $`D` of $`\xi` on {lean}`Ω` is at most
+$`C (\|f\|_{L^r(\Omega)} + \|g\|_{L^r(\Omega)} + \|\xi\|_{L^q(\Omega)})`. Unlike the $`W^{1,r}(U)`
+norm, which only sees the derivative on the interior of {lean}`U`, this bounds the derivative on all
+of {lean}`U`. -/
 theorem exists_eLpNorm_le_of_integral_laplacian_smul_eq_of_hasWeakFDerivOn {V : Type*}
     [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V] (hr : 1 < r) (hr_top : r ≠ ⊤)
     (hq : 1 ≤ q) {U : Set ℂ} (hUc : IsCompact (closure U)) (hUΩ : closure U ⊆ Ω) :
@@ -381,9 +394,10 @@ theorem exists_eLpNorm_le_of_integral_laplacian_smul_eq_of_hasWeakFDerivOn {V : 
   obtain ⟨C, hC⟩ := exists_eLpNorm_add_eLpNorm_le_of_hasWeakFDerivOn (V := V) hr hr_top hq hUc hUΩ
   exact ⟨C, fun ξ f g hξ hf hg hdiv D hD ↦ le_add_self.trans (hC ξ f g hξ hf hg hdiv D hD)⟩
 
-/-- **Check: the `L^q` term is needed.** On no set `U` of positive measure does an estimate
-`‖ξ‖_{W^{1,r}(U)} ≤ C (‖f‖_{Lʳ(Ω)} + ‖g‖_{Lʳ(Ω)})` hold for solutions of `Δξ = ∂ₛf + ∂ₜg` on `Ω`:
-the harmonic function `ξ = 1` solves the equation with `f = g = 0` and has positive norm. -/
+/-- *Check: the $`L^q` term is needed.* On no set {lean}`U` of positive measure does an estimate
+$`\|\xi\|_{W^{1,r}(U)} \le C (\|f\|_{L^r(\Omega)} + \|g\|_{L^r(\Omega)})` hold for solutions of
+$`\Delta\xi = \partial_s f + \partial_t g` on {lean}`Ω`: the harmonic function $`\xi = 1` solves the
+equation with $`f = g = 0` and has positive norm. -/
 theorem not_exists_eLpNormWkp_one_le_eLpNorm_add_eLpNorm_of_integral_laplacian_smul_eq
     (hr : r ≠ 0) {U : Set ℂ} (hU : volume U ≠ 0) :
     ¬ ∃ C : ℝ≥0, ∀ ξ f g : ℂ → ℝ, LocallyIntegrableOn ξ Ω volume → MemLpLoc r Ω f →

@@ -14,104 +14,122 @@ import TauCeti.Analysis.SpecialFunctions.Exp.Periodic
 import TauCeti.MeasureTheory.Function.L2Space
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Function.Lp.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The inverse of the Cauchy–Riemann operator on a nontrivial flat line over a torus
 
-Let `ω₁, ω₂ ∈ ℂ` be linearly independent over `ℝ`, and consider the flat Hermitian line over the
-torus `ℂ / (ℤ ω₁ + ℤ ω₂)` with holonomy `exp (2πiθ₁)`, `exp (2πiθ₂)` along `ω₁`, `ω₂`, as in
-`TauCeti.Analysis.Complex.Wirtinger.FlatTorus.Basic`. Its sections are the functions `u : ℂ → ℂ`
-with `u (z + ω₁) = exp (2πiθ₁) u z` and `u (z + ω₂) = exp (2πiθ₂) u z`, and a section is
-determined by its values `u (s ω₁ + t ω₂)` in lattice coordinates `(s, t) ∈ [0, 1]²`. The
-square-integrable sections are therefore the elements of `L²([0, 1]²)`.
+Let $`\omega_1, \omega_2 \in \mathbb{C}` be linearly independent over $`\mathbb{R}`, and consider
+the flat Hermitian line over the torus $`\mathbb{C} / (\mathbb{Z} \omega_1 + \mathbb{Z} \omega_2)`
+with holonomy $`\exp(2\pi i \theta_1)`, $`\exp(2\pi i \theta_2)` along $`\omega_1`, $`\omega_2`, as
+in {module}`TauCeti.Analysis.Complex.Wirtinger.FlatTorus.Basic`. Its sections are the functions
+$`u : \mathbb{C} \to \mathbb{C}` with $`u(z + \omega_1) = \exp(2\pi i \theta_1) u(z)` and
+$`u(z + \omega_2) = \exp(2\pi i \theta_2) u(z)`, and a section is determined by its values
+$`u(s \omega_1 + t \omega_2)` in lattice coordinates $`(s, t) \in [0, 1]^2`. The square-integrable
+sections are therefore the elements of $`L^2([0, 1]^2)`.
 
-The operators `∂bar` and `-∂` are formally adjoint on sections of a unitary flat line: for `C¹`
-sections `u` and `φ` with the same twists,
+The operators $`\partial\operatorname{bar}` and $`-\partial` are formally adjoint on sections of a
+unitary flat line: for $`C^1` sections $`u` and $`\varphi` with the same twists,
 
-`∫ ∂bar u · conj φ = -∫ u · conj (∂φ)`
+$`\int \partial\operatorname{bar}(u) \cdot \operatorname{conj}(\varphi) = -\int u \cdot \operatorname{conj}(\partial \varphi)`
 
 over the fundamental domain in lattice coordinates
-(`TauCeti.setIntegral_conjWirtingerDeriv_mul_conj_eq_neg_setIntegral_mul_conj_wirtingerDeriv`).
-Accordingly a square-integrable section `y` is a *weak solution* of `∂bar y = f`, for `f` in
-`L²([0, 1]²)`, if `∫ y · conj (∂φ) = -∫ f · conj φ` for every `C²` section `φ`; a `C¹` section
-`y` with `∂bar y = f` is one.
+({forward}`TauCeti.setIntegral_conjWirtingerDeriv_mul_conj_eq_neg_setIntegral_mul_conj_wirtingerDeriv`).
+Accordingly a square-integrable section $`y` is a _weak solution_ of
+$`\partial\operatorname{bar}(y) = f`, for $`f` in $`L^2([0, 1]^2)`, if
+$`\int y \cdot \operatorname{conj}(\partial \varphi) = -\int f \cdot \operatorname{conj}(\varphi)`
+for every $`C^2` section $`\varphi`; a $`C^1` section $`y` with $`\partial\operatorname{bar}(y) = f`
+is one.
 
 When the holonomy is nontrivial, the coercivity estimate
-`C ∫ |φ|² ≤ ∫ |∂φ|²` of `TauCeti.mul_setIntegral_norm_sq_le_setIntegral_norm_wirtingerDeriv_sq`,
-with `C = π² / 2 · (‖θ₁‖ℤ² / |ω₁|² + ‖θ₂‖ℤ² / |ω₂|²) > 0`, bounds the formal adjoint below. This
-gives a bounded operator `Q` on `L²([0, 1]²)` of norm at most `C^(-1/2)` such that `Q f` is a weak
-solution of `∂bar y = f` for every `f`
-(`TauCeti.exists_continuousLinearMap_setIntegral_mul_conj_wirtingerDeriv_eq`), chosen as
-`TauCeti.flatLineCRInverse`. Since the
-twisted exponentials `exp (2πi ((k₁ + θ₁) s + (k₂ + θ₂) t))`, `k ∈ ℤ²`, are smooth sections whose
-`∂` is a nonzero multiple of themselves, and span a dense subspace of `L²([0, 1]²)`
-(`TauCeti.UnitAddTorus.ae_eq_zero_of_forall_setIntegral_cexp_mul_eq_zero`), the weak kernel of
-`∂bar` is zero (`TauCeti.eq_zero_of_forall_setIntegral_mul_conj_wirtingerDeriv_eq_zero`): weak
-solutions are unique. So `∂bar` is invertible on square-integrable sections of every flat line with
-nontrivial holonomy, in the weak sense, and `Q` is its inverse.
+$`C \int |\varphi|^2 \le \int |\partial \varphi|^2` of
+{name}`TauCeti.mul_setIntegral_norm_sq_le_setIntegral_norm_wirtingerDeriv_sq`, with
+$`C = \pi^2 / 2 \cdot (\|\theta_1\|_{\mathbb{Z}}^2 / |\omega_1|^2 + \|\theta_2\|_{\mathbb{Z}}^2 / |\omega_2|^2) > 0`,
+bounds the formal adjoint below. This gives a bounded operator $`Q` on $`L^2([0, 1]^2)` of norm at
+most $`C^{-1/2}` such that $`Q(f)` is a weak solution of $`\partial\operatorname{bar}(y) = f` for
+every $`f` ({forward}`TauCeti.exists_continuousLinearMap_setIntegral_mul_conj_wirtingerDeriv_eq`),
+chosen as {forward}`TauCeti.flatLineCRInverse`. Since the twisted exponentials
+$`\exp(2\pi i ((k_1 + \theta_1) s + (k_2 + \theta_2) t))`, $`k \in \mathbb{Z}^2`, are smooth
+sections whose $`\partial` is a nonzero multiple of themselves, and span a dense subspace of
+$`L^2([0, 1]^2)` ({name}`TauCeti.UnitAddTorus.ae_eq_zero_of_forall_setIntegral_cexp_mul_eq_zero`),
+the weak kernel of $`\partial\operatorname{bar}` is zero
+({forward}`TauCeti.eq_zero_of_forall_setIntegral_mul_conj_wirtingerDeriv_eq_zero`): weak solutions
+are unique. So $`\partial\operatorname{bar}` is invertible on square-integrable sections of every
+flat line with nontrivial holonomy, in the weak sense, and $`Q` is its inverse.
 
-The inverse gains one derivative. For a `C²` section `u` of a unitary flat line, the energies of
-`∂u` and `∂bar u` agree,
+The inverse gains one derivative. For a $`C^2` section $`u` of a unitary flat line, the energies of
+$`\partial u` and $`\partial\operatorname{bar}(u)` agree,
 
-`∫ |∂u|² = ∫ |∂bar u|²`
+$`\int |\partial u|^2 = \int |\partial\operatorname{bar}(u)|^2`
 
-(`TauCeti.setIntegral_norm_wirtingerDeriv_sq_eq_setIntegral_norm_conjWirtingerDeriv_sq`), by
-integrating by parts twice and commuting `∂` with `∂bar`. So the rule `∂bar u ↦ ∂u` extends to a
-contraction `TauCeti.flatLineBeurling` of `L²([0, 1]²)`, the Beurling transform of the flat line.
-When the holonomy is nontrivial, the `∂bar u` are dense in `L²([0, 1]²)`, because the twisted
-exponentials are eigenfunctions of `∂bar` with nonzero eigenvalues; the Beurling transform is then
-an isometry (`TauCeti.norm_flatLineBeurling_apply`) and it computes the weak `∂`-derivative of the
-inverse, `∂ (Q f) = flatLineBeurling f`
-(`TauCeti.setIntegral_flatLineCRInverse_mul_conj_conjWirtingerDeriv`). Hence `Q f` lies in `H¹`:
-along every direction `v ∈ ℂ` it has the weak derivative `v • flatLineBeurling f + conj v • f`
-(`TauCeti.setIntegral_flatLineCRInverse_mul_conj_fderiv`), of norm at most `2 ‖v‖ ‖f‖`
-(`TauCeti.norm_smul_flatLineBeurling_add_smul_le`). The directions `ω₁` and `ω₂` give the weak
-derivatives in lattice coordinates.
+({forward}`TauCeti.setIntegral_norm_wirtingerDeriv_sq_eq_setIntegral_norm_conjWirtingerDeriv_sq`),
+by integrating by parts twice and commuting $`\partial` with $`\partial\operatorname{bar}`. So the
+rule $`\partial\operatorname{bar}(u) \mapsto \partial u` extends to a contraction
+{forward}`TauCeti.flatLineBeurling` of $`L^2([0, 1]^2)`, the Beurling transform of the flat line.
+When the holonomy is nontrivial, the $`\partial\operatorname{bar}(u)` are dense in $`L^2([0, 1]^2)`,
+because the twisted exponentials are eigenfunctions of $`\partial\operatorname{bar}` with nonzero
+eigenvalues; the Beurling transform is then an isometry
+({forward}`TauCeti.norm_flatLineBeurling_apply`) and it computes the weak $`\partial`-derivative of
+the inverse, $`\partial (Q(f)) = \operatorname{flatLineBeurling}(f)`
+({forward}`TauCeti.setIntegral_flatLineCRInverse_mul_conj_conjWirtingerDeriv`). Hence $`Q(f)` lies
+in $`H^1`: along every direction $`v \in \mathbb{C}` it has the weak derivative
+$`v \cdot \operatorname{flatLineBeurling}(f) + \operatorname{conj}(v) \cdot f`
+({forward}`TauCeti.setIntegral_flatLineCRInverse_mul_conj_fderiv`), of norm at most $`2 \|v\| \|f\|`
+({forward}`TauCeti.norm_smul_flatLineBeurling_add_smul_le`). The directions $`\omega_1` and
+$`\omega_2` give the weak derivatives in lattice coordinates.
 
-If the holonomy has infinite image, every power of the line and every pullback to a finite cover
-of the torus has nontrivial holonomy
-(`TauCeti.notMem_range_intCast_or_notMem_range_intCast_of_irrational`), on a lattice whose basis
-is again linearly independent (`TauCeti.im_conj_ofReal_mul_add_mul_ofReal_mul_add_ne_zero`), so
-`∂bar` is invertible on all of them. These are the leading-order inverses in Taubes's construction
-of Seiberg–Witten solutions near a square-zero pseudoholomorphic torus whose normal line is flat
-with irrational holonomy, where the leading operator acts on the divisor bundle
-`N ⊕ N² ⊕ ⋯ ⊕ Nᵐ` of the normal line `N`.
+If the holonomy has infinite image, every power of the line and every pullback to a finite cover of
+the torus has nontrivial holonomy
+({name}`TauCeti.notMem_range_intCast_or_notMem_range_intCast_of_irrational`), on a lattice whose
+basis is again linearly independent
+({name (scope := "TauCeti.LinearAlgebra.Complex.Determinant")}`TauCeti.im_conj_ofReal_mul_add_mul_ofReal_mul_add_ne_zero`),
+so $`\partial\operatorname{bar}` is invertible on all of them. These are the leading-order inverses
+in Taubes's construction of Seiberg–Witten solutions near a square-zero pseudoholomorphic torus
+whose normal line is flat with irrational holonomy, where the leading operator acts on the divisor
+bundle $`N \oplus N^2 \oplus \cdots \oplus N^m` of the normal line $`N`.
 
 ## Main definitions
 
-* `TauCeti.flatLineCRInverse`: the inverse of `∂bar` on square-integrable sections of a flat line
-  with nontrivial holonomy.
-* `TauCeti.flatLineBeurling`: the Beurling transform `∂bar u ↦ ∂u` of a flat line.
+* {forward}`TauCeti.flatLineCRInverse`: the inverse of $`\partial\operatorname{bar}` on
+  square-integrable sections of a flat line with nontrivial holonomy.
+* {forward}`TauCeti.flatLineBeurling`: the Beurling transform
+  $`\partial\operatorname{bar}(u) \mapsto \partial u` of a flat line.
 
 ## Main results
 
-* `TauCeti.setIntegral_conjWirtingerDeriv_mul_conj_eq_neg_setIntegral_mul_conj_wirtingerDeriv`:
+* {forward}`TauCeti.setIntegral_conjWirtingerDeriv_mul_conj_eq_neg_setIntegral_mul_conj_wirtingerDeriv`:
   integration by parts for sections of a unitary flat line.
-* `TauCeti.exists_continuousLinearMap_setIntegral_mul_conj_wirtingerDeriv_eq`: the bounded weak
-  inverse of `∂bar` on a flat line with nontrivial holonomy.
-* `TauCeti.eq_zero_of_forall_setIntegral_mul_conj_wirtingerDeriv_eq_zero`: uniqueness of weak
-  solutions.
-* `TauCeti.norm_flatLineCRInverse_le`, `TauCeti.flatLineCRInverse_apply_eq_iff`: the inverse of
-  `∂bar` is bounded and sends `f` to the unique weak solution of `∂bar y = f`.
-* `TauCeti.flatLineCRInverse_ae_eq_of_ae_eq_conjWirtingerDeriv`: it inverts `∂bar` on `C¹`
+* {forward}`TauCeti.exists_continuousLinearMap_setIntegral_mul_conj_wirtingerDeriv_eq`: the bounded
+  weak inverse of $`\partial\operatorname{bar}` on a flat line with nontrivial holonomy.
+* {forward}`TauCeti.eq_zero_of_forall_setIntegral_mul_conj_wirtingerDeriv_eq_zero`: uniqueness of
+  weak solutions.
+* {forward}`TauCeti.norm_flatLineCRInverse_le`, {forward}`TauCeti.flatLineCRInverse_apply_eq_iff`:
+  the inverse of $`\partial\operatorname{bar}` is bounded and sends $`f` to the unique weak solution
+  of $`\partial\operatorname{bar}(y) = f`.
+* {forward}`TauCeti.flatLineCRInverse_ae_eq_of_ae_eq_conjWirtingerDeriv`: it inverts
+  $`\partial\operatorname{bar}` on $`C^1` sections.
+* {forward}`TauCeti.setIntegral_norm_wirtingerDeriv_sq_eq_setIntegral_norm_conjWirtingerDeriv_sq`:
+  the energy identity $`\int |\partial u|^2 = \int |\partial\operatorname{bar}(u)|^2` for $`C^2`
   sections.
-* `TauCeti.setIntegral_norm_wirtingerDeriv_sq_eq_setIntegral_norm_conjWirtingerDeriv_sq`: the
-  energy identity `∫ |∂u|² = ∫ |∂bar u|²` for `C²` sections.
-* `TauCeti.flatLineBeurling_ae_eq_of_ae_eq_conjWirtingerDeriv`, `TauCeti.norm_flatLineBeurling_le`,
-  `TauCeti.norm_flatLineBeurling_apply`: the Beurling transform sends `∂bar u` to `∂u`, is a
-  contraction, and is an isometry on a nontrivial flat line.
-* `TauCeti.setIntegral_flatLineCRInverse_mul_conj_conjWirtingerDeriv`,
-  `TauCeti.setIntegral_flatLineCRInverse_mul_conj_fderiv`,
-  `TauCeti.norm_smul_flatLineBeurling_add_smul_le`: the inverse of `∂bar` maps `L²` into `H¹`.
+* {forward}`TauCeti.flatLineBeurling_ae_eq_of_ae_eq_conjWirtingerDeriv`,
+  {forward}`TauCeti.norm_flatLineBeurling_le`, {forward}`TauCeti.norm_flatLineBeurling_apply`: the
+  Beurling transform sends $`\partial\operatorname{bar}(u)` to $`\partial u`, is a contraction, and
+  is an isometry on a nontrivial flat line.
+* {forward}`TauCeti.setIntegral_flatLineCRInverse_mul_conj_conjWirtingerDeriv`,
+  {forward}`TauCeti.setIntegral_flatLineCRInverse_mul_conj_fderiv`,
+  {forward}`TauCeti.norm_smul_flatLineBeurling_add_smul_le`: the inverse of
+  $`\partial\operatorname{bar}` maps $`L^2` into $`H^1`.
 
 ## References
 
-* C. H. Taubes, *Gr ⇒ SW: from pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: from pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*,
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_,
   J. Differential Geom. 44 (1996), 818–893.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
-  Appendix B.2 (the Beurling transform and the `L²` Calderón–Zygmund identity).
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
+  Appendix B.2 (the Beurling transform and the $`L^2` Calderón–Zygmund identity).
 -/
 
 public section
@@ -125,9 +143,11 @@ variable {u φ : ℂ → ℂ} {ω₁ ω₂ χ₁ χ₂ : ℂ} {θ₁ θ₂ : ℝ
 
 section IntegrationByParts
 
-/-- Pointwise, with `D = Im (conj ω₁ ω₂)`, `2 i D (∂bar u conj φ + u conj ∂φ)` is the combination
-`ω₂ F₁ - ω₁ F₂` of the derivatives `F_j = Du ω_j conj φ + u conj (Dφ ω_j)` of `u conj φ` along
-the lattice vectors. -/
+/-- Pointwise, with $`D = \operatorname{Im}(\operatorname{conj}(\omega_1, \omega_2))`,
+$`2 i D (\partial\operatorname{bar}(u) \operatorname{conj}(\varphi) + u \operatorname{conj}(\partial \varphi))`
+is the combination $`\omega_2 F_1 - \omega_1 F_2` of the derivatives
+$`F_j = Du(\omega_j) \operatorname{conj}(\varphi) + u \operatorname{conj}(D\varphi(\omega_j))` of
+$`u \operatorname{conj}(\varphi)` along the lattice vectors. -/
 private theorem two_mul_I_mul_im_mul_conjWirtingerDeriv_mul_conj_add (z : ℂ) :
     (2 * I * (conj ω₁ * ω₂).im : ℂ) *
         (conjWirtingerDeriv u z 1 * conj (φ z) + u z * conj (wirtingerDeriv φ z 1)) =
@@ -138,11 +158,14 @@ private theorem two_mul_I_mul_im_mul_conjWirtingerDeriv_mul_conj_add (z : ℂ) :
   simp only [smul_eq_mul, map_mul, map_sub, map_ofNat, conj_conj, conj_I, conj_ofReal] at hu hφ
   linear_combination conj (φ z) * hu - u z * hφ
 
-/-- **`∂bar` and `-∂` are formally adjoint on a unitary flat line.** Let `ω₁, ω₂` be linearly
-independent over `ℝ`, and let `u` and `φ` be `C¹` functions twisted by the same unit complex numbers
-`χ₁`, `χ₂` along `ω₁`, `ω₂`, that is, sections of the same flat Hermitian line over the torus
-`ℂ / (ℤ ω₁ + ℤ ω₂)`. Then, over the fundamental domain in lattice coordinates,
-`∫ ∂bar u · conj φ = -∫ u · conj (∂φ)`. -/
+/-- *$`\partial\operatorname{bar}` and $`-\partial` are formally adjoint on a unitary flat line.*
+Let $`\omega_1, \omega_2` be linearly independent over $`\mathbb{R}`, and let {lean}`u` and
+{lean}`φ` be $`C^1` functions twisted by the same unit complex numbers {lean}`χ₁`, {lean}`χ₂` along
+{lean}`ω₁`, {lean}`ω₂`, that is, sections of the same flat Hermitian line over the torus
+$`\mathbb{C} / (\mathbb{Z} \omega_1 + \mathbb{Z} \omega_2)`. Then, over the fundamental domain in
+lattice coordinates,
+$`\int \partial\operatorname{bar}(u) \cdot \operatorname{conj}(\varphi) = -\int u \cdot \operatorname{conj}(\partial \varphi)`.
+-/
 theorem setIntegral_conjWirtingerDeriv_mul_conj_eq_neg_setIntegral_mul_conj_wirtingerDeriv
     (hu : ContDiff ℝ 1 u) (hφ : ContDiff ℝ 1 φ) (hω : (conj ω₁ * ω₂).im ≠ 0) (hχ₁ : ‖χ₁‖ = 1)
     (hχ₂ : ‖χ₂‖ = 1) (hu₁ : ∀ z, u (z + ω₁) = χ₁ * u z) (hu₂ : ∀ z, u (z + ω₂) = χ₂ * u z)
@@ -188,7 +211,7 @@ private theorem memLp_comp_latticeCoord {g : ℂ → ℂ} (hg : Continuous g) :
     |>.memLp_restrict_of_subset_isCompact (isCompact_Icc.prod isCompact_Icc)
       (measurableSet_Icc.prod measurableSet_Icc) subset_rfl 2
 
-/-- The inclusion of the test sections into `L²` of the fundamental domain. -/
+/-- The inclusion of the test sections into $`L^2` of the fundamental domain. -/
 private noncomputable def sectionToLp (ω₁ ω₂ : ℂ) (θ₁ θ₂ : ℝ) :
     flatLineSections 2 ω₁ ω₂ θ₁ θ₂ →ₗ[ℂ]
       Lp ℂ 2 ((volume : Measure (ℝ × ℝ)).restrict (Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1)) where
@@ -207,7 +230,7 @@ private theorem sectionToLp_apply (u : flatLineSections 2 ω₁ ω₂ θ₁ θ�
         (fun p : ℝ × ℝ ↦ (u : ℂ → ℂ) (p.1 * ω₁ + p.2 * ω₂)) :=
   rfl
 
-/-- The Wirtinger derivative `∂` on test sections, with values in `L²` of the fundamental
+/-- The Wirtinger derivative $`\partial` on test sections, with values in $`L^2` of the fundamental
 domain. -/
 private noncomputable def wirtingerToLp (ω₁ ω₂ : ℂ) (θ₁ θ₂ : ℝ) :
     flatLineSections 2 ω₁ ω₂ θ₁ θ₂ →ₗ[ℂ]
@@ -232,7 +255,7 @@ private theorem wirtingerToLp_apply (u : flatLineSections 2 ω₁ ω₂ θ₁ θ
       (fun p : ℝ × ℝ ↦ wirtingerDeriv (u : ℂ → ℂ) (p.1 * ω₁ + p.2 * ω₂) 1) :=
   rfl
 
-/-- The coercivity estimate of `∂` in `L²` of the fundamental domain. -/
+/-- The coercivity estimate of $`\partial` in $`L^2` of the fundamental domain. -/
 private theorem sqrt_mul_norm_sectionToLp_le (hω : (conj ω₁ * ω₂).im ≠ 0)
     (u : flatLineSections 2 ω₁ ω₂ θ₁ θ₂) :
     √(π ^ 2 / 2 * (|θ₁ - round θ₁| ^ 2 / ‖ω₁‖ ^ 2 + |θ₂ - round θ₂| ^ 2 / ‖ω₂‖ ^ 2)) *
@@ -243,13 +266,16 @@ private theorem sqrt_mul_norm_sectionToLp_le (hω : (conj ω₁ * ω₂).im ≠ 
   obtain ⟨hu, hu₁, hu₂⟩ := mem_flatLineSections.1 u.property
   exact mul_setIntegral_norm_sq_le_setIntegral_norm_wirtingerDeriv_sq hu hω hu₁ hu₂
 
-/-- **The bounded weak inverse of `∂bar` on a flat line with nontrivial holonomy.** Let
-`ω₁, ω₂` be linearly independent over `ℝ`, and let `θ₁` or `θ₂` not be an integer, so that the
-flat line with holonomy `exp (2πiθ₁)`, `exp (2πiθ₂)` along `ω₁`, `ω₂` is nontrivial. Then there is
-a bounded operator `Q` on `L²([0, 1]²)`, the square-integrable sections in lattice coordinates,
-with `‖Q‖ ≤ C^(-1/2)` for `C = π² / 2 · (‖θ₁‖ℤ² / |ω₁|² + ‖θ₂‖ℤ² / |ω₂|²)`, such that `Q f` is a
-weak solution of `∂bar y = f` for every `f`: `∫ Q f · conj (∂φ) = -∫ f · conj φ` for every `C²`
-section `φ`. -/
+/-- *The bounded weak inverse of $`\partial\operatorname{bar}` on a flat line with nontrivial
+holonomy.* Let $`\omega_1, \omega_2` be linearly independent over $`\mathbb{R}`, and let {lean}`θ₁`
+or {lean}`θ₂` not be an integer, so that the flat line with holonomy $`\exp(2\pi i \theta_1)`,
+$`\exp(2\pi i \theta_2)` along {lean}`ω₁`, {lean}`ω₂` is nontrivial. Then there is a bounded
+operator $`Q` on $`L^2([0, 1]^2)`, the square-integrable sections in lattice coordinates, with
+$`\|Q\| \le C^{-1/2}` for
+$`C = \pi^2 / 2 \cdot (\|\theta_1\|_{\mathbb{Z}}^2 / |\omega_1|^2 + \|\theta_2\|_{\mathbb{Z}}^2 / |\omega_2|^2)`,
+such that $`Q(f)` is a weak solution of $`\partial\operatorname{bar}(y) = f` for every $`f`:
+$`\int Q(f) \cdot \operatorname{conj}(\partial \varphi) = -\int f \cdot \operatorname{conj}(\varphi)`
+for every $`C^2` section $`\varphi`. -/
 theorem exists_continuousLinearMap_setIntegral_mul_conj_wirtingerDeriv_eq
     (hω : (conj ω₁ * ω₂).im ≠ 0) (hθ : θ₁ ∉ range ((↑) : ℤ → ℝ) ∨ θ₂ ∉ range ((↑) : ℤ → ℝ)) :
     ∃ Q : Lp ℂ 2 ((volume : Measure (ℝ × ℝ)).restrict (Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1)) →L[ℂ]
@@ -279,8 +305,8 @@ end WeakInverse
 
 section Uniqueness
 
-/-- The coefficient `a` of the twisted exponential with `Im (a ω₁) = π c₁` and
-`Im (a ω₂) = π c₂`. -/
+/-- The coefficient $`a` of the twisted exponential with $`\operatorname{Im}(a \omega_1) = \pi c_1`
+and $`\operatorname{Im}(a \omega_2) = \pi c_2`. -/
 private noncomputable def dualCoeff (ω₁ ω₂ : ℂ) (c₁ c₂ : ℝ) : ℂ :=
   ((π / (conj ω₁ * ω₂).im : ℝ) : ℂ) * (c₂ * conj ω₁ - c₁ * conj ω₂)
 
@@ -295,7 +321,7 @@ private theorem im_dualCoeff_mul (hω : (conj ω₁ * ω₂).im ≠ 0) (c₁ c�
   rw [dualCoeff, mul_assoc, mul_assoc, im_ofReal_mul, im_ofReal_mul, h₁, h₂]
   constructor <;> field_simp
 
-/-- In lattice coordinates the twisted exponential is `exp (2πi (c₁ s + c₂ t))`. -/
+/-- In lattice coordinates the twisted exponential is $`\exp(2\pi i (c_1 s + c_2 t))`. -/
 private theorem cexp_dualCoeff_mul_sub_conj_mul_conj_latticeCoord (hω : (conj ω₁ * ω₂).im ≠ 0)
     (c₁ c₂ : ℝ) (p : ℝ × ℝ) :
     cexp (dualCoeff ω₁ ω₂ c₁ c₂ * (p.1 * ω₁ + p.2 * ω₂) -
@@ -310,9 +336,10 @@ private theorem cexp_dualCoeff_mul_sub_conj_mul_conj_latticeCoord (hω : (conj �
   push_cast
   ring_nf
 
-/-- The twisted exponential `exp (a z - conj a conj z)`, with coefficient
-`a = dualCoeff ω₁ ω₂ (k₁ + θ₁) (k₂ + θ₂)`, is a smooth section of the flat line with holonomy
-`exp (2πiθ₁)`, `exp (2πiθ₂)` along `ω₁`, `ω₂`. -/
+/-- The twisted exponential $`\exp(a z - \operatorname{conj}(a) \operatorname{conj}(z))`, with
+coefficient $`a = \operatorname{dualCoeff}(\omega_1, \omega_2, k_1 + \theta_1, k_2 + \theta_2)`, is
+a smooth section of the flat line with holonomy $`\exp(2\pi i \theta_1)`, $`\exp(2\pi i \theta_2)`
+along {lean}`ω₁`, {lean}`ω₂`. -/
 private theorem cexp_dualCoeff_mem_flatLineSections (hω : (conj ω₁ * ω₂).im ≠ 0) (k₁ k₂ : ℤ) :
     (fun z ↦ cexp (dualCoeff ω₁ ω₂ (k₁ + θ₁) (k₂ + θ₂) * z -
       conj (dualCoeff ω₁ ω₂ (k₁ + θ₁) (k₂ + θ₂)) * conj z)) ∈
@@ -335,7 +362,7 @@ private theorem dualCoeff_ne_zero (hω : (conj ω₁ * ω₂).im ≠ 0)
   · exact h ⟨-k₁, by push_cast; linarith⟩
   · exact h ⟨-k₂, by push_cast; linarith⟩
 
-/-- **Completeness of the twisted exponentials.** A square-integrable section in lattice
+/-- *Completeness of the twisted exponentials.* A square-integrable section in lattice
 coordinates which is orthogonal to every twisted exponential section of the flat line is zero. -/
 private theorem eq_zero_of_forall_setIntegral_mul_conj_cexp_dualCoeff_eq_zero
     (hω : (conj ω₁ * ω₂).im ≠ 0)
@@ -366,11 +393,13 @@ private theorem eq_zero_of_forall_setIntegral_mul_conj_cexp_dualCoeff_eq_zero
   filter_upwards [hzero] with p hp
   exact (mul_eq_zero.1 hp).resolve_left (Complex.exp_ne_zero _)
 
-/-- **Uniqueness of weak solutions of `∂bar y = f` on a flat line with nontrivial holonomy.** Let
-`ω₁, ω₂` be linearly independent over `ℝ`, and let `θ₁` or `θ₂` not be an integer. If `y` is a
-square-integrable section in lattice coordinates which is a weak solution of `∂bar y = 0`, that is,
-`∫ y · conj (∂φ) = 0` for every `C²` section `φ` of the flat line with holonomy `exp (2πiθ₁)`,
-`exp (2πiθ₂)` along `ω₁`, `ω₂`, then `y = 0`. -/
+/-- *Uniqueness of weak solutions of $`\partial\operatorname{bar}(y) = f` on a flat line with
+nontrivial holonomy.* Let $`\omega_1, \omega_2` be linearly independent over $`\mathbb{R}`, and let
+{lean}`θ₁` or {lean}`θ₂` not be an integer. If {lean}`y` is a square-integrable section in lattice
+coordinates which is a weak solution of $`\partial\operatorname{bar}(y) = 0`, that is,
+$`\int y \cdot \operatorname{conj}(\partial \varphi) = 0` for every $`C^2` section $`\varphi` of the
+flat line with holonomy $`\exp(2\pi i \theta_1)`, $`\exp(2\pi i \theta_2)` along {lean}`ω₁`,
+{lean}`ω₂`, then $`y = 0`. -/
 theorem eq_zero_of_forall_setIntegral_mul_conj_wirtingerDeriv_eq_zero
     (hω : (conj ω₁ * ω₂).im ≠ 0) (hθ : θ₁ ∉ range ((↑) : ℤ → ℝ) ∨ θ₂ ∉ range ((↑) : ℤ → ℝ))
     {y : Lp ℂ 2 ((volume : Measure (ℝ × ℝ)).restrict (Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1))}
@@ -390,7 +419,7 @@ end Uniqueness
 section Inverse
 
 /-- Against a continuous section read in lattice coordinates, the integral over the fundamental
-domain is an `L²` inner product. -/
+domain is an $`L^2` inner product. -/
 private theorem setIntegral_mul_conj_comp_latticeCoord_eq_inner {g : ℂ → ℂ} (hg : Continuous g)
     (y : Lp ℂ 2 ((volume : Measure (ℝ × ℝ)).restrict (Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1))) :
     ∫ p in Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1, y p * conj (g (p.1 * ω₁ + p.2 * ω₂)) =
@@ -401,11 +430,13 @@ private theorem setIntegral_mul_conj_comp_latticeCoord_eq_inner {g : ℂ → ℂ
   rw [hp, RCLike.inner_apply, mul_comm]
 
 open scoped Classical in
-/-- **The inverse of `∂bar` on a flat line over a torus.** When `ω₁, ω₂` are linearly independent
-over `ℝ` and `θ₁` or `θ₂` is not an integer, this is the bounded operator on `L²([0, 1]²)`, the
-square-integrable sections in lattice coordinates of the flat line with holonomy `exp (2πiθ₁)`,
-`exp (2πiθ₂)` along `ω₁`, `ω₂`, sending `f` to the unique weak solution of `∂bar y = f`
-(`TauCeti.flatLineCRInverse_apply_eq_iff`). Otherwise it is `0`. -/
+/-- *The inverse of $`\partial\operatorname{bar}` on a flat line over a torus.* When
+$`\omega_1, \omega_2` are linearly independent over $`\mathbb{R}` and {lean}`θ₁` or {lean}`θ₂` is
+not an integer, this is the bounded operator on $`L^2([0, 1]^2)`, the square-integrable sections in
+lattice coordinates of the flat line with holonomy $`\exp(2\pi i \theta_1)`,
+$`\exp(2\pi i \theta_2)` along {lean}`ω₁`, {lean}`ω₂`, sending $`f` to the unique weak solution of
+$`\partial\operatorname{bar}(y) = f` ({forward}`TauCeti.flatLineCRInverse_apply_eq_iff`). Otherwise
+it is $`0`. -/
 noncomputable def flatLineCRInverse (ω₁ ω₂ : ℂ) (θ₁ θ₂ : ℝ) :
     Lp ℂ 2 ((volume : Measure (ℝ × ℝ)).restrict (Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1)) →L[ℂ]
       Lp ℂ 2 ((volume : Measure (ℝ × ℝ)).restrict (Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1)) :=
@@ -413,19 +444,22 @@ noncomputable def flatLineCRInverse (ω₁ ω₂ : ℂ) (θ₁ θ₂ : ℝ) :
     (exists_continuousLinearMap_setIntegral_mul_conj_wirtingerDeriv_eq h.1 h.2).choose
   else 0
 
-/-- For a degenerate lattice or trivial holonomy, `flatLineCRInverse ω₁ ω₂ θ₁ θ₂` is `0`. -/
+/-- For a degenerate lattice or trivial holonomy, {lean}`flatLineCRInverse ω₁ ω₂ θ₁ θ₂` is $`0`. -/
 theorem flatLineCRInverse_of_not
     (h : ¬((conj ω₁ * ω₂).im ≠ 0 ∧ (θ₁ ∉ range ((↑) : ℤ → ℝ) ∨ θ₂ ∉ range ((↑) : ℤ → ℝ)))) :
     flatLineCRInverse ω₁ ω₂ θ₁ θ₂ = 0 := by
   rw [flatLineCRInverse, dite_eq_right_of_eq_false (eq_false h)]
 
-/-- On the trivial flat line, with integer `θ₁, θ₂`, `flatLineCRInverse ω₁ ω₂ θ₁ θ₂` is `0`. -/
+/-- On the trivial flat line, with integer $`\theta_1, \theta_2`,
+{forward_lean}`flatLineCRInverse ω₁ ω₂ θ₁ θ₂` is $`0`. -/
 @[simp]
 theorem flatLineCRInverse_intCast (k₁ k₂ : ℤ) : flatLineCRInverse ω₁ ω₂ k₁ k₂ = 0 :=
   flatLineCRInverse_of_not fun h ↦ h.2.elim (· ⟨k₁, rfl⟩) (· ⟨k₂, rfl⟩)
 
-/-- The inverse of `∂bar` on a flat line with nontrivial holonomy has norm at most `C^(-1/2)`, for
-`C = π² / 2 · (‖θ₁‖ℤ² / |ω₁|² + ‖θ₂‖ℤ² / |ω₂|²)`. -/
+/-- The inverse of $`\partial\operatorname{bar}` on a flat line with nontrivial holonomy has norm at
+most $`C^{-1/2}`, for
+$`C = \pi^2 / 2 \cdot (\|\theta_1\|_{\mathbb{Z}}^2 / |\omega_1|^2 + \|\theta_2\|_{\mathbb{Z}}^2 / |\omega_2|^2)`.
+-/
 theorem norm_flatLineCRInverse_le (hω : (conj ω₁ * ω₂).im ≠ 0)
     (hθ : θ₁ ∉ range ((↑) : ℤ → ℝ) ∨ θ₂ ∉ range ((↑) : ℤ → ℝ)) :
     ‖flatLineCRInverse ω₁ ω₂ θ₁ θ₂‖ ≤
@@ -433,8 +467,10 @@ theorem norm_flatLineCRInverse_le (hω : (conj ω₁ * ω₂).im ≠ 0)
   rw [flatLineCRInverse, dite_eq_left_of_eq_true (eq_true ⟨hω, hθ⟩)]
   exact (exists_continuousLinearMap_setIntegral_mul_conj_wirtingerDeriv_eq hω hθ).choose_spec.1
 
-/-- On a flat line with nontrivial holonomy, `flatLineCRInverse ω₁ ω₂ θ₁ θ₂ f` is a weak solution of
-`∂bar y = f`: `∫ y · conj (∂φ) = -∫ f · conj φ` for every `C²` section `φ`. -/
+/-- On a flat line with nontrivial holonomy, {lean}`flatLineCRInverse ω₁ ω₂ θ₁ θ₂ f` is a weak
+solution of $`\partial\operatorname{bar}(y) = f`:
+$`\int y \cdot \operatorname{conj}(\partial \varphi) = -\int f \cdot \operatorname{conj}(\varphi)`
+for every $`C^2` section {lean}`φ`. -/
 theorem setIntegral_flatLineCRInverse_mul_conj_wirtingerDeriv (hω : (conj ω₁ * ω₂).im ≠ 0)
     (hθ : θ₁ ∉ range ((↑) : ℤ → ℝ) ∨ θ₂ ∉ range ((↑) : ℤ → ℝ))
     (f : Lp ℂ 2 ((volume : Measure (ℝ × ℝ)).restrict (Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1)))
@@ -446,9 +482,11 @@ theorem setIntegral_flatLineCRInverse_mul_conj_wirtingerDeriv (hω : (conj ω₁
   exact (exists_continuousLinearMap_setIntegral_mul_conj_wirtingerDeriv_eq hω hθ).choose_spec.2
     f φ hφ
 
-/-- **Characterization of the inverse of `∂bar`.** On a flat line with nontrivial holonomy,
-`flatLineCRInverse ω₁ ω₂ θ₁ θ₂ f = y` exactly when `y` is a weak solution of `∂bar y = f`, that is,
-`∫ y · conj (∂φ) = -∫ f · conj φ` for every `C²` section `φ`. -/
+/-- *Characterization of the inverse of $`\partial\operatorname{bar}`.* On a flat line with
+nontrivial holonomy, {lean}`flatLineCRInverse ω₁ ω₂ θ₁ θ₂ f = y` exactly when {lean}`y` is a weak
+solution of $`\partial\operatorname{bar}(y) = f`, that is,
+$`\int y \cdot \operatorname{conj}(\partial \varphi) = -\int f \cdot \operatorname{conj}(\varphi)`
+for every $`C^2` section $`\varphi`. -/
 theorem flatLineCRInverse_apply_eq_iff (hω : (conj ω₁ * ω₂).im ≠ 0)
     (hθ : θ₁ ∉ range ((↑) : ℤ → ℝ) ∨ θ₂ ∉ range ((↑) : ℤ → ℝ))
     {f y : Lp ℂ 2 ((volume : Measure (ℝ × ℝ)).restrict (Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1))} :
@@ -470,9 +508,10 @@ theorem flatLineCRInverse_apply_eq_iff (hω : (conj ω₁ * ω₂).im ≠ 0)
     setIntegral_flatLineCRInverse_mul_conj_wirtingerDeriv hω hθ f hφ, h φ hφ,
     sub_self]
 
-/-- **The inverse of `∂bar` inverts `∂bar` on `C¹` sections.** On a flat line with nontrivial
-holonomy, if `u` is a `C¹` section and `f` represents `∂bar u` in lattice coordinates, then
-`flatLineCRInverse ω₁ ω₂ θ₁ θ₂ f` represents `u`. -/
+/-- *The inverse of $`\partial\operatorname{bar}` inverts $`\partial\operatorname{bar}` on $`C^1`
+sections.* On a flat line with nontrivial holonomy, if {lean}`u` is a $`C^1` section and {lean}`f`
+represents $`\partial\operatorname{bar}(u)` in lattice coordinates, then
+{lean}`flatLineCRInverse ω₁ ω₂ θ₁ θ₂ f` represents {lean}`u`. -/
 theorem flatLineCRInverse_ae_eq_of_ae_eq_conjWirtingerDeriv (hω : (conj ω₁ * ω₂).im ≠ 0)
     (hθ : θ₁ ∉ range ((↑) : ℤ → ℝ) ∨ θ₂ ∉ range ((↑) : ℤ → ℝ)) (hu : ContDiff ℝ 1 u)
     (hu₁ : ∀ z, u (z + ω₁) = exp (2 * π * θ₁ * I) * u z)
@@ -503,9 +542,11 @@ end Inverse
 
 section Regularity
 
-/-- Integration by parts in the form `∫ u · conj (∂bar φ) = -∫ ∂u · conj φ`, the complex conjugate
-of `TauCeti.setIntegral_conjWirtingerDeriv_mul_conj_eq_neg_setIntegral_mul_conj_wirtingerDeriv`
-with `u` and `φ` exchanged. -/
+/-- Integration by parts in the form
+$`\int u \cdot \operatorname{conj}(\partial\operatorname{bar}(\varphi)) = -\int \partial u \cdot \operatorname{conj}(\varphi)`,
+the complex conjugate of
+{name}`TauCeti.setIntegral_conjWirtingerDeriv_mul_conj_eq_neg_setIntegral_mul_conj_wirtingerDeriv`
+with {lean}`u` and {lean}`φ` exchanged. -/
 private theorem setIntegral_mul_conj_conjWirtingerDeriv_eq_neg (hu : ContDiff ℝ 1 u)
     (hφ : ContDiff ℝ 1 φ) (hω : (conj ω₁ * ω₂).im ≠ 0) (hχ₁ : ‖χ₁‖ = 1) (hχ₂ : ‖χ₂‖ = 1)
     (hu₁ : ∀ z, u (z + ω₁) = χ₁ * u z) (hu₂ : ∀ z, u (z + ω₂) = χ₂ * u z)
@@ -520,10 +561,13 @@ private theorem setIntegral_mul_conj_conjWirtingerDeriv_eq_neg (hu : ContDiff �
   rw [← integral_conj, map_neg, ← integral_conj] at h
   simpa only [map_mul, conj_conj, mul_comm] using h
 
-/-- **The `∂` and `∂bar` energies of a section agree.** Let `ω₁, ω₂` be linearly independent over
-`ℝ`, and let `u` be a `C²` function twisted by unit complex numbers `χ₁`, `χ₂` along `ω₁`, `ω₂`,
-that is, a section of a unitary flat line over the torus `ℂ / (ℤ ω₁ + ℤ ω₂)`. Then
-`∫ |∂u|² = ∫ |∂bar u|²` over the fundamental domain in lattice coordinates. -/
+/-- *The $`\partial` and $`\partial\operatorname{bar}` energies of a section agree.* Let
+$`\omega_1, \omega_2` be linearly independent over $`\mathbb{R}`, and let {lean}`u` be a $`C^2`
+function twisted by unit complex numbers {lean}`χ₁`, {lean}`χ₂` along {lean}`ω₁`, {lean}`ω₂`, that
+is, a section of a unitary flat line over the torus
+$`\mathbb{C} / (\mathbb{Z} \omega_1 + \mathbb{Z} \omega_2)`. Then
+$`\int |\partial u|^2 = \int |\partial\operatorname{bar}(u)|^2` over the fundamental domain in
+lattice coordinates. -/
 theorem setIntegral_norm_wirtingerDeriv_sq_eq_setIntegral_norm_conjWirtingerDeriv_sq
     (hu : ContDiff ℝ 2 u) (hω : (conj ω₁ * ω₂).im ≠ 0) (hχ₁ : ‖χ₁‖ = 1) (hχ₂ : ‖χ₂‖ = 1)
     (h₁ : ∀ z, u (z + ω₁) = χ₁ * u z) (h₂ : ∀ z, u (z + ω₂) = χ₂ * u z) :
@@ -552,8 +596,8 @@ theorem setIntegral_norm_wirtingerDeriv_sq_eq_setIntegral_norm_conjWirtingerDeri
   simp only [mul_conj', ← ofReal_pow, integral_complex_ofReal] at key
   exact (ofReal_injective key).symm
 
-/-- The conjugate Wirtinger derivative `∂bar` on test sections, with values in `L²` of the
-fundamental domain. -/
+/-- The conjugate Wirtinger derivative $`\partial\operatorname{bar}` on test sections, with values
+in $`L^2` of the fundamental domain. -/
 private noncomputable def conjWirtingerToLp (ω₁ ω₂ : ℂ) (θ₁ θ₂ : ℝ) :
     flatLineSections 2 ω₁ ω₂ θ₁ θ₂ →ₗ[ℂ]
       Lp ℂ 2 ((volume : Measure (ℝ × ℝ)).restrict (Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1)) where
@@ -577,7 +621,8 @@ private theorem conjWirtingerToLp_apply (u : flatLineSections 2 ω₁ ω₂ θ�
       (fun p : ℝ × ℝ ↦ conjWirtingerDeriv (u : ℂ → ℂ) (p.1 * ω₁ + p.2 * ω₂) 1) :=
   rfl
 
-/-- The energy identity in `L²`: `‖∂u‖ = ‖∂bar u‖` for every test section `u`. -/
+/-- The energy identity in $`L^2`: $`\|\partial u\| = \|\partial\operatorname{bar}(u)\|` for every
+test section {lean}`u`. -/
 private theorem norm_wirtingerToLp (hω : (conj ω₁ * ω₂).im ≠ 0)
     (u : flatLineSections 2 ω₁ ω₂ θ₁ θ₂) :
     ‖wirtingerToLp ω₁ ω₂ θ₁ θ₂ u‖ = ‖conjWirtingerToLp ω₁ ω₂ θ₁ θ₂ u‖ := by
@@ -587,9 +632,9 @@ private theorem norm_wirtingerToLp (hω : (conj ω₁ * ω₂).im ≠ 0)
   exact setIntegral_norm_wirtingerDeriv_sq_eq_setIntegral_norm_conjWirtingerDeriv_sq hu hω
     (norm_exp_two_pi_mul_ofReal_mul_I θ₁) (norm_exp_two_pi_mul_ofReal_mul_I θ₂) hu₁ hu₂
 
-/-- On a flat line with nontrivial holonomy, the `∂bar` of the test sections are dense in
-`L²`: the twisted exponentials are eigenfunctions of `∂bar` with nonzero eigenvalues, and they
-are complete. -/
+/-- On a flat line with nontrivial holonomy, the $`\partial\operatorname{bar}` of the test sections
+are dense in $`L^2`: the twisted exponentials are eigenfunctions of $`\partial\operatorname{bar}`
+with nonzero eigenvalues, and they are complete. -/
 private theorem topologicalClosure_range_conjWirtingerToLp (hω : (conj ω₁ * ω₂).im ≠ 0)
     (hθ : θ₁ ∉ range ((↑) : ℤ → ℝ) ∨ θ₂ ∉ range ((↑) : ℤ → ℝ)) :
     (LinearMap.range (conjWirtingerToLp ω₁ ω₂ θ₁ θ₂)).topologicalClosure = ⊤ := by
@@ -611,20 +656,24 @@ private theorem topologicalClosure_range_conjWirtingerToLp (hω : (conj ω₁ * 
     neg_mul, mul_neg, integral_neg, neg_eq_zero, mul_left_comm (y _) (dualCoeff _ _ _ _),
     integral_const_mul, mul_eq_zero, dualCoeff_ne_zero hω hθ, false_or] using h
 
-/-- The bound `‖∂u‖ ≤ ‖∂bar u‖` through which `∂bar u ↦ ∂u` is a bounded operator. -/
+/-- The bound $`\|\partial u\| \le \|\partial\operatorname{bar}(u)\|` through which
+$`\partial\operatorname{bar}(u) \mapsto \partial u` is a bounded operator. -/
 private theorem exists_norm_wirtingerToLp_le (hω : (conj ω₁ * ω₂).im ≠ 0) :
     ∃ C, ∀ u, ‖wirtingerToLp ω₁ ω₂ θ₁ θ₂ u‖ ≤ C * ‖conjWirtingerToLp ω₁ ω₂ θ₁ θ₂ u‖ :=
   ⟨1, fun u ↦ by rw [one_mul, norm_wirtingerToLp hω]⟩
 
-/-- **The Beurling transform of a flat line over a torus.** The bounded operator on
-`L²([0, 1]²)`, the square-integrable sections in lattice coordinates of the flat line with
-holonomy `exp (2πiθ₁)`, `exp (2πiθ₂)` along `ω₁`, `ω₂`, which sends `∂bar u` to `∂u` for every
-`C²` section `u` (`TauCeti.flatLineBeurling_ae_eq_of_ae_eq_conjWirtingerDeriv`) when `ω₁, ω₂`
-are linearly independent over `ℝ`, and is then a contraction (`TauCeti.norm_flatLineBeurling_le`).
-It is defined as the canonical factor (`ContinuousLinearMap.factorThru`) of `∂` through `∂bar` on
+/-- *The Beurling transform of a flat line over a torus.* The bounded operator on $`L^2([0, 1]^2)`,
+the square-integrable sections in lattice coordinates of the flat line with holonomy
+$`\exp(2\pi i \theta_1)`, $`\exp(2\pi i \theta_2)` along {lean}`ω₁`, {lean}`ω₂`, which sends
+$`\partial\operatorname{bar}(u)` to $`\partial u` for every $`C^2` section $`u`
+({forward}`TauCeti.flatLineBeurling_ae_eq_of_ae_eq_conjWirtingerDeriv`) when $`\omega_1, \omega_2`
+are linearly independent over $`\mathbb{R}`, and is then a contraction
+({forward}`TauCeti.norm_flatLineBeurling_le`). It is defined as the canonical factor
+({name}`ContinuousLinearMap.factorThru`) of $`\partial` through $`\partial\operatorname{bar}` on
 test sections. On a flat line with nontrivial holonomy it is an isometry
-(`TauCeti.norm_flatLineBeurling_apply`) and it is the weak `∂`-derivative of the inverse of `∂bar`
-(`TauCeti.setIntegral_flatLineCRInverse_mul_conj_conjWirtingerDeriv`). -/
+({forward}`TauCeti.norm_flatLineBeurling_apply`) and it is the weak $`\partial`-derivative of the
+inverse of $`\partial\operatorname{bar}`
+({forward}`TauCeti.setIntegral_flatLineCRInverse_mul_conj_conjWirtingerDeriv`). -/
 noncomputable def flatLineBeurling (ω₁ ω₂ : ℂ) (θ₁ θ₂ : ℝ) :
     Lp ℂ 2 ((volume : Measure (ℝ × ℝ)).restrict (Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1)) →L[ℂ]
       Lp ℂ 2 ((volume : Measure (ℝ × ℝ)).restrict (Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1)) :=
@@ -637,10 +686,11 @@ private theorem flatLineBeurling_conjWirtingerToLp (hω : (conj ω₁ * ω₂).i
       wirtingerToLp ω₁ ω₂ θ₁ θ₂ u :=
   ContinuousLinearMap.factorThru_compLeftInverse_apply (exists_norm_wirtingerToLp_le hω) u
 
-/-- **The Beurling transform sends `∂bar u` to `∂u`.** If `ω₁, ω₂` are linearly independent over
-`ℝ`, `u` is a `C²` section of the flat line with holonomy `exp (2πiθ₁)`, `exp (2πiθ₂)` along
-`ω₁`, `ω₂`, and `f` represents `∂bar u` in lattice coordinates, then
-`flatLineBeurling ω₁ ω₂ θ₁ θ₂ f` represents `∂u`. -/
+/-- *The Beurling transform sends $`\partial\operatorname{bar}(u)` to $`\partial u`.* If
+$`\omega_1, \omega_2` are linearly independent over $`\mathbb{R}`, {lean}`u` is a $`C^2` section of
+the flat line with holonomy $`\exp(2\pi i \theta_1)`, $`\exp(2\pi i \theta_2)` along {lean}`ω₁`,
+{lean}`ω₂`, and {lean}`f` represents $`\partial\operatorname{bar}(u)` in lattice coordinates, then
+{lean}`flatLineBeurling ω₁ ω₂ θ₁ θ₂ f` represents $`\partial u`. -/
 theorem flatLineBeurling_ae_eq_of_ae_eq_conjWirtingerDeriv (hω : (conj ω₁ * ω₂).im ≠ 0)
     (hu : ContDiff ℝ 2 u) (hu₁ : ∀ z, u (z + ω₁) = exp (2 * π * θ₁ * I) * u z)
     (hu₂ : ∀ z, u (z + ω₂) = exp (2 * π * θ₂ * I) * u z)
@@ -654,16 +704,16 @@ theorem flatLineBeurling_ae_eq_of_ae_eq_conjWirtingerDeriv (hω : (conj ω₁ * 
   rw [hf', flatLineBeurling_conjWirtingerToLp hω, wirtingerToLp_apply]
   exact MemLp.coeFn_toLp _
 
-/-- If `ω₁, ω₂` are linearly independent over `ℝ`, the Beurling transform of a flat line is a
-contraction. -/
+/-- If $`\omega_1, \omega_2` are linearly independent over $`\mathbb{R}`, the Beurling transform of
+a flat line is a contraction. -/
 theorem norm_flatLineBeurling_le (hω : (conj ω₁ * ω₂).im ≠ 0) :
     ‖flatLineBeurling ω₁ ω₂ θ₁ θ₂‖ ≤ 1 :=
   ContinuousLinearMap.norm_factorThru_le zero_le_one
     (LinearMap.norm_compLeftInverse_apply_le fun u ↦ by rw [one_mul, norm_wirtingerToLp hω])
 
-/-- **The Beurling transform of a nontrivial flat line is an isometry.** If `ω₁, ω₂` are linearly
-independent over `ℝ` and `θ₁` or `θ₂` is not an integer, then
-`‖flatLineBeurling ω₁ ω₂ θ₁ θ₂ f‖ = ‖f‖` for every square-integrable section `f`. -/
+/-- *The Beurling transform of a nontrivial flat line is an isometry.* If $`\omega_1, \omega_2` are
+linearly independent over $`\mathbb{R}` and {lean}`θ₁` or {lean}`θ₂` is not an integer, then
+{lean}`‖flatLineBeurling ω₁ ω₂ θ₁ θ₂ f‖ = ‖f‖` for every square-integrable section {lean}`f`. -/
 theorem norm_flatLineBeurling_apply (hω : (conj ω₁ * ω₂).im ≠ 0)
     (hθ : θ₁ ∉ range ((↑) : ℤ → ℝ) ∨ θ₂ ∉ range ((↑) : ℤ → ℝ))
     (f : Lp ℂ 2 ((volume : Measure (ℝ × ℝ)).restrict (Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1))) :
@@ -677,16 +727,19 @@ theorem norm_flatLineBeurling_apply (hω : (conj ω₁ * ω₂).im ≠ 0)
       topologicalClosure_range_conjWirtingerToLp hω hθ]
     exact Submodule.mem_top
 
-/-- The weak derivative `v • flatLineBeurling f + conj v • f` of the inverse of `∂bar` along a
-direction `v` (`TauCeti.setIntegral_flatLineCRInverse_mul_conj_fderiv`) has norm at most
-`2 ‖v‖ ‖f‖`, when `ω₁, ω₂` are linearly independent over `ℝ`. -/
+/-- The weak derivative
+$`v \cdot \operatorname{flatLineBeurling}(f) + \operatorname{conj}(v) \cdot f` of the inverse of
+$`\partial\operatorname{bar}` along a direction {lean}`v`
+({forward}`TauCeti.setIntegral_flatLineCRInverse_mul_conj_fderiv`) has norm at most
+$`2 \|v\| \|f\|`, when $`\omega_1, \omega_2` are linearly independent over $`\mathbb{R}`. -/
 theorem norm_smul_flatLineBeurling_add_smul_le (hω : (conj ω₁ * ω₂).im ≠ 0)
     (f : Lp ℂ 2 ((volume : Measure (ℝ × ℝ)).restrict (Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1))) (v : ℂ) :
     ‖v • flatLineBeurling ω₁ ω₂ θ₁ θ₂ f + conj v • f‖ ≤ 2 * ‖v‖ * ‖f‖ :=
   ContinuousLinearMap.norm_smul_apply_add_conj_smul_le (norm_flatLineBeurling_le hω) v f
 
 /-- Integration by parts for test sections in inner product form:
-`⟪∂bar φ, u⟫ + ⟪φ, ∂u⟫ = 0`. -/
+$`\langle \partial\operatorname{bar}(\varphi), u \rangle + \langle \varphi, \partial u \rangle = 0`.
+-/
 private theorem inner_conjWirtingerToLp_add_inner_wirtingerToLp (hω : (conj ω₁ * ω₂).im ≠ 0)
     (u φ : flatLineSections 2 ω₁ ω₂ θ₁ θ₂) :
     inner ℂ (conjWirtingerToLp ω₁ ω₂ θ₁ θ₂ φ) (sectionToLp ω₁ ω₂ θ₁ θ₂ u) +
@@ -716,8 +769,8 @@ private theorem inner_conjWirtingerToLp_add_inner_wirtingerToLp (hω : (conj ω�
     (hφ.of_le one_le_two) hω (norm_exp_two_pi_mul_ofReal_mul_I θ₁)
     (norm_exp_two_pi_mul_ofReal_mul_I θ₂) hu₁ hu₂ hφ₁ hφ₂
 
-/-- The weak equation `∂ (Q f) = flatLineBeurling f` for the inverse `Q` of `∂bar`, in inner
-product form. -/
+/-- The weak equation $`\partial (Q(f)) = \operatorname{flatLineBeurling}(f)` for the inverse $`Q`
+of $`\partial\operatorname{bar}`, in inner product form. -/
 private theorem inner_conjWirtingerToLp_flatLineCRInverse (hω : (conj ω₁ * ω₂).im ≠ 0)
     (hθ : θ₁ ∉ range ((↑) : ℤ → ℝ) ∨ θ₂ ∉ range ((↑) : ℤ → ℝ))
     (f : Lp ℂ 2 ((volume : Measure (ℝ × ℝ)).restrict (Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1)))
@@ -750,12 +803,16 @@ private theorem inner_conjWirtingerToLp_flatLineCRInverse (hω : (conj ω₁ * �
     innerSL_apply_apply]
   exact inner_conjWirtingerToLp_add_inner_wirtingerToLp hω u φ
 
-/-- **The `∂`-derivative of the inverse of `∂bar`.** Let `ω₁, ω₂` be linearly independent over `ℝ`
-and let `θ₁` or `θ₂` not be an integer. For every square-integrable section `f`, the section
-`flatLineCRInverse ω₁ ω₂ θ₁ θ₂ f` has weak derivative `∂ (Q f) = flatLineBeurling ω₁ ω₂ θ₁ θ₂ f`:
-`∫ Q f · conj (∂bar φ) = -∫ flatLineBeurling f · conj φ` for every `C²` section `φ`. Together
-with the weak equation `∂bar (Q f) = f`, both Wirtinger derivatives of `Q f` are square
-integrable, with `‖∂ (Q f)‖ = ‖∂bar (Q f)‖ = ‖f‖` (`TauCeti.norm_flatLineBeurling_apply`). -/
+/-- *The $`\partial`-derivative of the inverse of $`\partial\operatorname{bar}`.* Let
+$`\omega_1, \omega_2` be linearly independent over $`\mathbb{R}` and let {lean}`θ₁` or {lean}`θ₂`
+not be an integer. For every square-integrable section {lean}`f`, the section
+{lean}`flatLineCRInverse ω₁ ω₂ θ₁ θ₂ f` has weak derivative
+$`\partial (Q(f)) = \operatorname{flatLineBeurling}(\omega_1, \omega_2, \theta_1, \theta_2, f)`:
+$`\int Q(f) \cdot \operatorname{conj}(\partial\operatorname{bar}(\varphi)) = -\int \operatorname{flatLineBeurling}(f) \cdot \operatorname{conj}(\varphi)`
+for every $`C^2` section {lean}`φ`. Together with the weak equation
+$`\partial\operatorname{bar}(Q(f)) = f`, both Wirtinger derivatives of $`Q(f)` are square
+integrable, with $`\|\partial (Q(f))\| = \|\partial\operatorname{bar}(Q(f))\| = \|f\|`
+({name}`TauCeti.norm_flatLineBeurling_apply`). -/
 theorem setIntegral_flatLineCRInverse_mul_conj_conjWirtingerDeriv (hω : (conj ω₁ * ω₂).im ≠ 0)
     (hθ : θ₁ ∉ range ((↑) : ℤ → ℝ) ∨ θ₂ ∉ range ((↑) : ℤ → ℝ))
     (f : Lp ℂ 2 ((volume : Measure (ℝ × ℝ)).restrict (Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1)))
@@ -770,14 +827,16 @@ theorem setIntegral_flatLineCRInverse_mul_conj_conjWirtingerDeriv (hω : (conj �
     setIntegral_mul_conj_comp_latticeCoord_eq_inner hc.continuous]
   exact inner_conjWirtingerToLp_flatLineCRInverse hω hθ f ⟨φ, hφ⟩
 
-/-- **The inverse of `∂bar` gains one derivative.** Let `ω₁, ω₂` be linearly independent over `ℝ`
-and let `θ₁` or `θ₂` not be an integer. For every square-integrable section `f` and every
-direction `v ∈ ℂ`, the section `Q f = flatLineCRInverse ω₁ ω₂ θ₁ θ₂ f` has the square-integrable
-weak derivative `v • flatLineBeurling ω₁ ω₂ θ₁ θ₂ f + conj v • f` along `v`: for every `C²`
-section `φ`, `∫ Q f · conj (Dφ v) = -∫ (v • flatLineBeurling f + conj v • f) · conj φ`. Its norm
-is at most `2 ‖v‖ ‖f‖` (`TauCeti.norm_smul_flatLineBeurling_add_smul_le`). For `v = ω₁` and
-`v = ω₂` these are the weak derivatives of `Q f` in the lattice coordinates `s` and `t`, so `Q f`
-lies in `H¹`. -/
+/-- *The inverse of $`\partial\operatorname{bar}` gains one derivative.* Let $`\omega_1, \omega_2`
+be linearly independent over $`\mathbb{R}` and let {lean}`θ₁` or {lean}`θ₂` not be an integer. For
+every square-integrable section {lean}`f` and every direction $`v \in \mathbb{C}`, the section
+$`Q(f) = \operatorname{flatLineCRInverse}(\omega_1, \omega_2, \theta_1, \theta_2, f)` has the
+square-integrable weak derivative {lean}`v • flatLineBeurling ω₁ ω₂ θ₁ θ₂ f + conj v • f` along
+{lean}`v`: for every $`C^2` section {lean}`φ`,
+$`\int Q(f) \cdot \operatorname{conj}(D\varphi(v)) = -\int (v \cdot \operatorname{flatLineBeurling}(f) + \operatorname{conj}(v) \cdot f) \cdot \operatorname{conj}(\varphi)`.
+Its norm is at most $`2 \|v\| \|f\|` ({name}`TauCeti.norm_smul_flatLineBeurling_add_smul_le`). For
+$`v = \omega_1` and $`v = \omega_2` these are the weak derivatives of $`Q(f)` in the lattice
+coordinates $`s` and $`t`, so $`Q(f)` lies in $`H^1`. -/
 theorem setIntegral_flatLineCRInverse_mul_conj_fderiv (hω : (conj ω₁ * ω₂).im ≠ 0)
     (hθ : θ₁ ∉ range ((↑) : ℤ → ℝ) ∨ θ₂ ∉ range ((↑) : ℤ → ℝ))
     (f : Lp ℂ 2 ((volume : Measure (ℝ × ℝ)).restrict (Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1)))

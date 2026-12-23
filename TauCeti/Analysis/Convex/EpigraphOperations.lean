@@ -8,29 +8,34 @@ module
 public import TauCeti.Analysis.Convex.EffectiveDomain.Basic
 
 import TauCeti.Data.EReal.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Operations preserving convexity of extended-real functions
 
-A function `f : E → EReal` is convex when its real epigraph `{p : E × ℝ | f p.1 ≤ p.2}` is convex.
-Pointwise limits preserve this convexity, as do sums in which one summand is never `⊥`,
-precomposition with an affine or linear map, and partial minimization `y ↦ ⨅ x, h (x, y)`.
+A function $`f : E \to \operatorname{EReal}` is convex when its real epigraph
+$`\{p \in E \times \mathbb{R} \mid f(p_1) \le p_2\}` is convex. Pointwise limits preserve this
+convexity, as do sums in which one summand is never {lean}`(⊥ : EReal)`, precomposition with an
+affine or linear map, and partial minimization $`y \mapsto \inf_x h(x, y)`.
 
 ## Main results
 
-* `TauCeti.convex_epigraph_of_tendsto` preserves convexity of the epigraph under pointwise limits.
-* `TauCeti.convex_epigraph_add`: the sum of two convex functions, one of which is never `⊥`, is
-  convex.
-* `TauCeti.convex_epigraph_comp_linearMap`: precomposition with a linear map preserves
+* {forward}`TauCeti.convex_epigraph_of_tendsto` preserves convexity of the epigraph under pointwise
+  limits.
+* {forward}`TauCeti.convex_epigraph_add`: the sum of two convex functions, one of which is never
+  {lean}`(⊥ : EReal)`, is convex.
+* {forward}`TauCeti.convex_epigraph_comp_linearMap`: precomposition with a linear map preserves
   convexity.
-* `TauCeti.convex_epigraph_comp_affineMap`: precomposition with an affine map preserves
+* {forward}`TauCeti.convex_epigraph_comp_affineMap`: precomposition with an affine map preserves
   convexity.
-* `TauCeti.convex_epigraph_iInf_prod`: partial minimization of a jointly convex function is
+* {forward}`TauCeti.convex_epigraph_iInf_prod`: partial minimization of a jointly convex function is
   convex.
 
 ## References
 
-* R. T. Rockafellar, *Convex Analysis*, Princeton University Press, 1970, Theorems 5.2
+* R. T. Rockafellar, _Convex Analysis_, Princeton University Press, 1970, Theorems 5.2
   and 5.7.
 -/
 
@@ -42,9 +47,9 @@ open Filter Set Topology
 
 variable {E F : Type*}
 
-/-- A pointwise limit of functions `E → EReal` with convex real epigraphs has a convex real
-epigraph: if eventually along a nontrivial filter `f i` has a convex real epigraph and
-`f i x → g x` for every `x`, then `g` has a convex real epigraph. -/
+/-- A pointwise limit of functions {lean}`E → EReal` with convex real epigraphs has a convex real
+epigraph: if eventually along a nontrivial filter $`f(i)` has a convex real epigraph and
+$`f i x \to g x` for every {lean}`x`, then {lean}`g` has a convex real epigraph. -/
 theorem convex_epigraph_of_tendsto [AddCommMonoid E] [SMul ℝ E] {ι : Type*} {l : Filter ι} [l.NeBot]
     {f : ι → E → EReal}
     {g : E → EReal} (hf : ∀ᶠ i in l, Convex ℝ {p : E × ℝ | f i p.1 ≤ p.2})
@@ -63,8 +68,8 @@ theorem convex_epigraph_of_tendsto [AddCommMonoid E] [SMul ℝ E] {ι : Type*} {
   refine (convex_epigraph_iff.1 hi hix hiy ha hb hab).trans_eq (congrArg _ ?_)
   linear_combination δ * hab
 
-/-- The sum of two functions with convex real epigraphs, one of which never takes the value `⊥`,
-has convex real epigraph. -/
+/-- The sum of two functions with convex real epigraphs, one of which never takes the value
+{lean}`(⊥ : EReal)`, has convex real epigraph. -/
 theorem convex_epigraph_add [AddCommGroup E] [Module ℝ E] {f g : E → EReal}
     (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2})
     (hg : Convex ℝ {p : E × ℝ | g p.1 ≤ p.2}) (hgb : ∀ x, g x ≠ ⊥) :
@@ -125,8 +130,8 @@ theorem convex_epigraph_comp_linearMap {g : F → EReal} (hg : Convex ℝ {p : F
     (L : E →ₗ[ℝ] F) : Convex ℝ {p : E × ℝ | g (L p.1) ≤ p.2} :=
   hg.linear_preimage (L.prodMap LinearMap.id)
 
-/-- **Partial minimization.** If `h : E × F → EReal` has convex real epigraph, then so does
-`y ↦ ⨅ x, h (x, y)`. -/
+/-- *Partial minimization.* If {lean}`h : E × F → EReal` has convex real epigraph, then so does
+$`y \mapsto \inf_x h(x, y)`. -/
 theorem convex_epigraph_iInf_prod {h : E × F → EReal}
     (hh : Convex ℝ {p : (E × F) × ℝ | h p.1 ≤ p.2}) :
     Convex ℝ {p : F × ℝ | ⨅ x, h (x, p.1) ≤ p.2} := by

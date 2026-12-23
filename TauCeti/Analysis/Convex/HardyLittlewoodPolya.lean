@@ -12,66 +12,74 @@ public import TauCeti.Algebra.Order.BigOperators.Majorization
 import Mathlib.Analysis.Convex.Jensen
 import TauCeti.Analysis.Convex.DoublyStochasticMatrix
 import TauCeti.Analysis.Convex.PermutationOrbit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hardy–Littlewood–Pólya theorem and Karamata's inequality
 
-For real vectors `x y : ι → ℝ` on a finite index type, majorization `x ≺ y`
-(`TauCeti.Majorizes x y`) is characterised in three equivalent ways:
+For real vectors $`x y : \iota \to \mathbb{R}` on a finite index type, majorization $`x \prec y`
+({name}`TauCeti.Majorizes` applied to $`x` and $`y`) is characterised in three equivalent ways:
 
-* *Rado's theorem*: `x` lies in the convex hull of the rearrangements `y ∘ σ` of `y`;
-* the *Hardy–Littlewood–Pólya theorem*: `x = D *ᵥ y` for a doubly stochastic matrix `D`;
-* `∑ i, φ (x i) ≤ ∑ i, φ (y i)` for every convex `φ : ℝ → ℝ`.
+* _Rado's theorem_: $`x` lies in the convex hull of the rearrangements $`y \circ \sigma` of $`y`;
+* the _Hardy–Littlewood–Pólya theorem_: $`x = D y` for a doubly stochastic matrix $`D`;
+* $`\sum_i \varphi(x(i)) \le \sum_i \varphi(y(i))` for every convex
+  $`\varphi : \mathbb{R} \to \mathbb{R}`.
 
-The set of vectors majorized by `y` is convex, since every largest subset sum
-`TauCeti.maxSubsetSum i` is subadditive and positively homogeneous, and it contains every
-rearrangement of `y`; so it contains the convex hull of the rearrangements, over every linearly
-ordered semiring. Conversely, Rado's theorem for decreasing tuples on `Fin n`
-(`TauCeti.mem_convexHull_range_comp_perm_iff_of_antitone`) transports to an arbitrary finite index
-type along an enumeration that sorts both vectors. By Birkhoff's theorem the convex hull of the
-rearrangements of `y` is the set of images of `y` under doubly stochastic matrices
-(`Matrix.image_mulVec_doublyStochastic`), which gives the Hardy–Littlewood–Pólya theorem.
+The set of vectors majorized by $`y` is convex, since every largest subset sum
+{name}`TauCeti.maxSubsetSum` at $`i` is subadditive and positively homogeneous, and it contains
+every rearrangement of $`y`; so it contains the convex hull of the rearrangements, over every
+linearly ordered semiring. Conversely, Rado's theorem for decreasing tuples on {forward_lean}`Fin n`
+({name}`TauCeti.mem_convexHull_range_comp_perm_iff_of_antitone`) transports to an arbitrary finite
+index type along an enumeration that sorts both vectors. By Birkhoff's theorem the convex hull of
+the rearrangements of $`y` is the set of images of $`y` under doubly stochastic matrices
+({name}`Matrix.image_mulVec_doublyStochastic`), which gives the Hardy–Littlewood–Pólya theorem.
 
-*Karamata's inequality*, `∑ i, φ (x i) ≤ ∑ i, φ (y i)` for `x ≺ y` and `φ` convex on a set
-containing the coordinates of `y`, follows because convex functions decrease under doubly
-stochastic averaging (`ConvexOn.sum_map_mulVec_le_of_mem_doublyStochastic`); its prefix-sum
-form for antitone tuples on `Fin n` is `TauCeti.sum_comp_le_of_prefixSum_le_of_sum_eq`.
-Conversely, the convex functions `t ↦ max (t - c) 0` detect every largest subset sum
-(`TauCeti.exists_sum_max_sub_add_eq_maxSubsetSum`), and `t ↦ t`, `t ↦ -t` detect the total.
-For strictly convex `φ`, equality holds in Karamata's inequality only for rearrangements: write
-`x` as a convex combination of rearrangements of `y`; equality forces equality in Jensen's
-inequality at every coordinate, so every rearrangement of positive weight agrees with `x`.
+_Karamata's inequality_, $`\sum_i \varphi(x(i)) \le \sum_i \varphi(y(i))` for $`x \prec y` and
+$`\varphi` convex on a set containing the coordinates of $`y`, follows because convex functions
+decrease under doubly stochastic averaging
+({name}`ConvexOn.sum_map_mulVec_le_of_mem_doublyStochastic`); its prefix-sum form for antitone
+tuples on {forward_lean}`Fin n` is
+{name (scope := "TauCeti.Analysis.Convex.Majorization")}`TauCeti.sum_comp_le_of_prefixSum_le_of_sum_eq`.
+Conversely, the convex functions $`t \mapsto \max (t - c) 0` detect every largest subset sum
+({name}`TauCeti.exists_sum_max_sub_add_eq_maxSubsetSum`), and $`t \mapsto t`, $`t \mapsto -t` detect
+the total. For strictly convex $`\varphi`, equality holds in Karamata's inequality only for
+rearrangements: write $`x` as a convex combination of rearrangements of $`y`; equality forces
+equality in Jensen's inequality at every coordinate, so every rearrangement of positive weight
+agrees with $`x`.
 
 ## Main results
 
-* `TauCeti.convex_setOf_majorizes`: the vectors majorized by `y` form a convex set.
-* `TauCeti.majorizes_of_mem_convexHull_range_comp_perm`: over a linearly ordered semiring, the
-  convex hull of the rearrangements of `y` is majorized by `y`.
-* `TauCeti.majorizes_mulVec_of_mem_doublyStochastic`: over a linearly ordered field, every doubly
-  stochastic image of `y` is majorized by `y`.
-* `TauCeti.mem_convexHull_range_comp_perm_iff_majorizes`: Rado's theorem on an arbitrary finite
-  index type.
-* `TauCeti.majorizes_iff_exists_doublyStochastic`: the Hardy–Littlewood–Pólya theorem.
-* `TauCeti.Majorizes.sum_le_sum_of_convexOn`: Karamata's inequality.
-* `TauCeti.majorizes_iff_forall_convexOn`: majorization is the order tested by convex functions.
-* `TauCeti.Majorizes.sum_eq_sum_iff_of_strictConvexOn`: for strictly convex `φ`, equality holds
-  in Karamata's inequality exactly when `x` is a rearrangement of `y`.
+* {forward}`TauCeti.convex_setOf_majorizes`: the vectors majorized by $`y` form a convex set.
+* {forward}`TauCeti.majorizes_of_mem_convexHull_range_comp_perm`: over a linearly ordered semiring,
+  the convex hull of the rearrangements of $`y` is majorized by $`y`.
+* {forward}`TauCeti.majorizes_mulVec_of_mem_doublyStochastic`: over a linearly ordered field, every
+  doubly stochastic image of $`y` is majorized by $`y`.
+* {forward}`TauCeti.mem_convexHull_range_comp_perm_iff_majorizes`: Rado's theorem on an arbitrary
+  finite index type.
+* {forward}`TauCeti.majorizes_iff_exists_doublyStochastic`: the Hardy–Littlewood–Pólya theorem.
+* {forward}`TauCeti.Majorizes.sum_le_sum_of_convexOn`: Karamata's inequality.
+* {forward}`TauCeti.majorizes_iff_forall_convexOn`: majorization is the order tested by convex
+  functions.
+* {forward}`TauCeti.Majorizes.sum_eq_sum_iff_of_strictConvexOn`: for strictly convex $`\varphi`,
+  equality holds in Karamata's inequality exactly when $`x` is a rearrangement of $`y`.
 
 ## References
 
-* G. H. Hardy, J. E. Littlewood, G. Pólya, *Inequalities*, 2nd ed., Cambridge University Press
+* G. H. Hardy, J. E. Littlewood, G. Pólya, _Inequalities_, 2nd ed., Cambridge University Press
   (1952), Theorems 46 (p. 49) and 108 (p. 89).
 * A. W. Marshall, I. Olkin, B. C. Arnold, *Inequalities: Theory of Majorization and Its
   Applications*, 2nd ed., Springer (2011), 2.B.2 (p. 33), 3.C.1 (p. 92), 4.B.1 (p. 156) and
   4.C.1 (p. 162).
-* J. Karamata, *Sur une inégalité relative aux fonctions convexes*, Publ. Math. Univ. Belgrade
-  **1** (1932), 145–148.
-* R. Rado, *An inequality*, J. London Math. Soc. **27** (1952), 1–6.
-* P. S. Bullen, *Handbook of Means and Their Inequalities*, Kluwer (2003), Chapter I, Theorem 10
+* J. Karamata, _Sur une inégalité relative aux fonctions convexes_, Publ. Math. Univ. Belgrade
+  *1* (1932), 145–148.
+* R. Rado, _An inequality_, J. London Math. Soc. *27* (1952), 1–6.
+* P. S. Bullen, _Handbook of Means and Their Inequalities_, Kluwer (2003), Chapter I, Theorem 10
   (p. 30).
 
-The equality case of Karamata's inequality is adapted from `IsMajorizedBy.sum_strictConvex_eq_iff`
-in `CKMA/Analysis/Convex/Majorization.lean` of the lean-CKMA project,
+The equality case of Karamata's inequality is adapted from the source's equality-case lemma for
+strictly convex functions in the source's majorization file of the lean-CKMA project,
 https://github.com/bjbraams/lean-CKMA, restated for majorization by largest subset sums on an
 arbitrary finite index type.
 -/
@@ -88,7 +96,7 @@ variable {ι : Type*} [Fintype ι]
 
 section OrderedSemiring
 
-/-- The vectors majorized by `y` form a convex set. -/
+/-- The vectors majorized by {lean}`y` form a convex set. -/
 theorem convex_setOf_majorizes {R : Type*} [Semiring R] [LinearOrder R] [IsOrderedRing R]
     (y : ι → R) : Convex R {x | Majorizes x y} := by
   intro a ha b hb s t hs ht hst
@@ -104,13 +112,14 @@ theorem convex_setOf_majorizes {R : Type*} [Semiring R] [LinearOrder R] [IsOrder
           exacts [ha.sums i, hb.sums i]
       _ = maxSubsetSum i y := by rw [← add_smul, hst, one_smul]
 
-/-- Every point of the convex hull of the rearrangements `y ∘ σ` of `y` is majorized by `y`. -/
+/-- Every point of the convex hull of the rearrangements $`y \circ \sigma` of {lean}`y` is majorized
+by {lean}`y`. -/
 theorem majorizes_of_mem_convexHull_range_comp_perm {R : Type*} [Semiring R] [LinearOrder R]
     [IsOrderedRing R] {x y : ι → R}
     (hx : x ∈ convexHull R (Set.range fun σ : Equiv.Perm ι ↦ y ∘ σ)) : Majorizes x y :=
   convexHull_min (by rintro _ ⟨σ, rfl⟩; simp) (convex_setOf_majorizes y) hx
 
-/-- The image of `y` under a doubly stochastic matrix is majorized by `y`. -/
+/-- The image of {lean}`y` under a doubly stochastic matrix is majorized by {lean}`y`. -/
 theorem majorizes_mulVec_of_mem_doublyStochastic {R : Type*} [Field R] [LinearOrder R]
     [IsStrictOrderedRing R] [DecidableEq ι] {D : Matrix ι ι R} (hD : D ∈ doublyStochastic R ι)
     (y : ι → R) : Majorizes (D *ᵥ y) y :=
@@ -120,8 +129,8 @@ end OrderedSemiring
 
 /-! ### Rado's theorem and the Hardy–Littlewood–Pólya theorem -/
 
-/-- **Rado's theorem.** A real vector `x` lies in the convex hull of the rearrangements `y ∘ σ`
-of `y` exactly when `x` is majorized by `y`. -/
+/-- *Rado's theorem.* A real vector {lean}`x` lies in the convex hull of the rearrangements
+$`y \circ \sigma` of {lean}`y` exactly when {lean}`x` is majorized by {lean}`y`. -/
 theorem mem_convexHull_range_comp_perm_iff_majorizes (x y : ι → ℝ) :
     x ∈ convexHull ℝ (Set.range fun σ : Equiv.Perm ι ↦ y ∘ σ) ↔ Majorizes x y := by
   refine ⟨majorizes_of_mem_convexHull_range_comp_perm, fun h ↦ ?_⟩
@@ -140,8 +149,8 @@ theorem mem_convexHull_range_comp_perm_iff_majorizes (x y : ι → ℝ) :
     ← τ.comp_perm_mem_convexHull_range_comp_perm_iff, Equiv.comp_mem_convexHull_range_comp_perm_iff,
     Equiv.comp_mem_convexHull_range_comp_perm_iff] at hmem
 
-/-- **The Hardy–Littlewood–Pólya theorem.** A real vector `x` is majorized by `y` exactly when
-`x = D *ᵥ y` for a doubly stochastic matrix `D`. -/
+/-- *The Hardy–Littlewood–Pólya theorem.* A real vector {lean}`x` is majorized by {lean}`y` exactly
+when $`x = D y` for a doubly stochastic matrix $`D`. -/
 theorem majorizes_iff_exists_doublyStochastic [DecidableEq ι] (x y : ι → ℝ) :
     Majorizes x y ↔ ∃ D ∈ doublyStochastic ℝ ι, x = D *ᵥ y := by
   rw [← mem_convexHull_range_comp_perm_iff_majorizes, ← image_mulVec_doublyStochastic]
@@ -149,8 +158,8 @@ theorem majorizes_iff_exists_doublyStochastic [DecidableEq ι] (x y : ι → ℝ
 
 /-! ### Karamata's inequality -/
 
-/-- **Karamata's inequality.** If `x` is majorized by `y` and `φ` is convex on a set `s`
-containing the coordinates of `y`, then `∑ i, φ (x i) ≤ ∑ i, φ (y i)`. -/
+/-- *Karamata's inequality.* If {lean}`x` is majorized by {lean}`y` and {lean}`φ` is convex on a set
+{lean}`s` containing the coordinates of {lean}`y`, then {lean}`∑ i, φ (x i) ≤ ∑ i, φ (y i)`. -/
 theorem Majorizes.sum_le_sum_of_convexOn {β : Type*} [AddCommGroup β] [PartialOrder β]
     [IsOrderedAddMonoid β] [Module ℝ β] [IsStrictOrderedModule ℝ β] {x y : ι → ℝ}
     (hxy : Majorizes x y) {s : Set ℝ} {φ : ℝ → β} (hφ : ConvexOn ℝ s φ) (hy : ∀ i, y i ∈ s) :
@@ -159,8 +168,9 @@ theorem Majorizes.sum_le_sum_of_convexOn {β : Type*} [AddCommGroup β] [Partial
   obtain ⟨D, hD, rfl⟩ := (majorizes_iff_exists_doublyStochastic x y).1 hxy
   exact hφ.sum_map_mulVec_le_of_mem_doublyStochastic hD hy
 
-/-- **Majorization is the order tested by convex functions.** A real vector `x` is majorized by
-`y` exactly when `∑ i, φ (x i) ≤ ∑ i, φ (y i)` for every convex `φ : ℝ → ℝ`. -/
+/-- *Majorization is the order tested by convex functions.* A real vector {lean}`x` is majorized by
+{lean}`y` exactly when $`\sum_i \varphi(x(i)) \le \sum_i \varphi(y(i))` for every convex
+$`\varphi : \mathbb{R} \to \mathbb{R}`. -/
 theorem majorizes_iff_forall_convexOn (x y : ι → ℝ) :
     Majorizes x y ↔ ∀ φ : ℝ → ℝ, ConvexOn ℝ Set.univ φ → ∑ i, φ (x i) ≤ ∑ i, φ (y i) := by
   refine ⟨fun h φ hφ ↦ h.sum_le_sum_of_convexOn hφ fun _ ↦ Set.mem_univ _, fun h ↦ ⟨?_, fun i ↦ ?_⟩⟩
@@ -180,9 +190,10 @@ theorem majorizes_iff_forall_convexOn (x y : ι → ℝ) :
           exact h _ hφ
       _ = maxSubsetSum i y := hc
 
-/-- **Equality case of Karamata's inequality.** If `x` is majorized by `y` and `φ` is strictly
-convex on a set `s` containing the coordinates of `y`, then `∑ i, φ (x i) = ∑ i, φ (y i)` exactly
-when `x` is a rearrangement `y ∘ σ` of `y`. -/
+/-- *Equality case of Karamata's inequality.* If {lean}`x` is majorized by {lean}`y` and {lean}`φ`
+is strictly convex on a set {lean}`s` containing the coordinates of {lean}`y`, then
+{lean}`∑ i, φ (x i) = ∑ i, φ (y i)` exactly when {lean}`x` is a rearrangement $`y \circ \sigma` of
+{lean}`y`. -/
 theorem Majorizes.sum_eq_sum_iff_of_strictConvexOn {β : Type*} [AddCommGroup β] [PartialOrder β]
     [IsOrderedAddMonoid β] [Module ℝ β] [IsStrictOrderedModule ℝ β] {x y : ι → ℝ}
     (hxy : Majorizes x y) {s : Set ℝ} {φ : ℝ → β} (hφ : StrictConvexOn ℝ s φ)

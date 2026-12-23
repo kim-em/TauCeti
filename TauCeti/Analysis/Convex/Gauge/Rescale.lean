@@ -7,34 +7,38 @@ module
 
 public import Mathlib.Analysis.Convex.GaugeRescale
 public import Mathlib.Analysis.Normed.Module.Convex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gauge rescale homeomorphisms through prescribed interior points
 
-Mathlib's `exists_homeomorph_image_eq` gives, for two convex von Neumann bounded sets `s` and
-`t` with nonempty interiors in a real topological vector space, a homeomorphism of the ambient
-space sending the interior, the closure and the frontier of `s` to those of `t`. Its proof
-translates an interior point `x` of `s` and an interior point `y` of `t` to the origin and
-applies `gaugeRescaleHomeomorph`, which fixes the origin. Hence the homeomorphism can be chosen
-to send any prescribed interior point `x` of `s` to any prescribed interior point `y` of `t`.
+Mathlib's {name}`exists_homeomorph_image_eq` gives, for two convex von Neumann bounded sets $`s` and
+$`t` with nonempty interiors in a real topological vector space, a homeomorphism of the ambient
+space sending the interior, the closure and the frontier of $`s` to those of $`t`. Its proof
+translates an interior point $`x` of $`s` and an interior point $`y` of $`t` to the origin and
+applies {name}`gaugeRescaleHomeomorph`, which fixes the origin. Hence the homeomorphism can be
+chosen to send any prescribed interior point $`x` of $`s` to any prescribed interior point $`y` of
+$`t`.
 
-Taking `t = s`, the interior of a closed convex bounded set is homogeneous under the
+Taking $`t = s`, the interior of a closed convex bounded set is homogeneous under the
 homeomorphisms of the set preserving its interior. For instance, a closed ball can be recentred
 at any point of the open ball.
 
 ## Main declarations
 
-* `TauCeti.exists_homeomorph_image_eq_of_mem_interior`: the homeomorphism of
-  `exists_homeomorph_image_eq` can be chosen to send `x` to `y`.
-* `TauCeti.exists_homeomorph_apply_eq_of_mem_interior`: a self-homeomorphism of a closed convex
-  bounded set preserving its interior and sending one interior point to another.
-* `TauCeti.exists_homeomorph_closedBall_apply_eq`: the same for a closed ball of a real normed
-  space and two points of the open ball.
+* {forward}`TauCeti.exists_homeomorph_image_eq_of_mem_interior`: the homeomorphism of
+  {name}`exists_homeomorph_image_eq` can be chosen to send $`x` to $`y`.
+* {forward}`TauCeti.exists_homeomorph_apply_eq_of_mem_interior`: a self-homeomorphism of a closed
+  convex bounded set preserving its interior and sending one interior point to another.
+* {forward}`TauCeti.exists_homeomorph_closedBall_apply_eq`: the same for a closed ball of a real
+  normed space and two points of the open ball.
 
 ## References
 
-The proof of `TauCeti.exists_homeomorph_image_eq_of_mem_interior` is the proof of Mathlib's
-`exists_homeomorph_image_eq` in `Mathlib/Analysis/Convex/GaugeRescale.lean`, due to Yury
+The proof of {forward}`TauCeti.exists_homeomorph_image_eq_of_mem_interior` is the proof of Mathlib's
+{name}`exists_homeomorph_image_eq` in {module}`Mathlib.Analysis.Convex.GaugeRescale`, due to Yury
 Kudryashov, with the image of the chosen interior point recorded.
 -/
 
@@ -57,10 +61,11 @@ section Module
 variable {E : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E] [IsTopologicalAddGroup E]
   [ContinuousSMul ℝ E] [T1Space E] {s t : Set E} {x y : E}
 
-/-- Given two convex bounded sets `s` and `t` in a real topological vector space and interior
-points `x` of `s` and `y` of `t`, there is a homeomorphism of the ambient space sending `x` to `y`
-and the interior, the closure and the frontier of `s` to those of `t`. This is
-`exists_homeomorph_image_eq` with a prescribed image of one interior point. -/
+/-- Given two convex bounded sets {lean}`s` and {lean}`t` in a real topological vector space and
+interior points {lean}`x` of {lean}`s` and {lean}`y` of {lean}`t`, there is a homeomorphism of the
+ambient space sending {lean}`x` to {lean}`y` and the interior, the closure and the frontier of
+{lean}`s` to those of {lean}`t`. This is {name}`exists_homeomorph_image_eq` with a prescribed image
+of one interior point. -/
 theorem exists_homeomorph_image_eq_of_mem_interior (hsc : Convex ℝ s) (hsb : IsVonNBounded ℝ s)
     (htc : Convex ℝ t) (htb : IsVonNBounded ℝ t) (hx : x ∈ interior s) (hy : y ∈ interior t) :
     ∃ e : E ≃ₜ E, e x = y ∧ e '' interior s = interior t ∧ e '' closure s = closure t ∧
@@ -82,9 +87,9 @@ theorem exists_homeomorph_image_eq_of_mem_interior (hsc : Convex ℝ s) (hsb : I
   · simp [e, h]
   · simp_rw [← closure_sdiff_interior, image_sdiff e.injective, hint, hcl]
 
-/-- The interior of a closed convex bounded set `s` of a real topological vector space is
-homogeneous: for interior points `x` and `y` of `s`, some self-homeomorphism of `s` sends `x` to
-`y` and preserves the interior of `s`. -/
+/-- The interior of a closed convex bounded set {lean}`s` of a real topological vector space is
+homogeneous: for interior points {lean}`x` and {lean}`y` of {lean}`s`, some self-homeomorphism of
+{lean}`s` sends {lean}`x` to {lean}`y` and preserves the interior of {lean}`s`. -/
 theorem exists_homeomorph_apply_eq_of_mem_interior (hsc : Convex ℝ s) (hsb : IsVonNBounded ℝ s)
     (hs : IsClosed s) (hx : x ∈ interior s) (hy : y ∈ interior s) :
     ∃ f : s ≃ₜ s, (f ⟨x, interior_subset hx⟩ : E) = y ∧
@@ -102,8 +107,9 @@ end Module
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {c x y : E} {r : ℝ}
 
-/-- A closed ball of a real normed space can be recentred: for points `x` and `y` of the open
-ball, some self-homeomorphism of the closed ball sends `x` to `y` and preserves the open ball. -/
+/-- A closed ball of a real normed space can be recentred: for points {lean}`x` and {lean}`y` of the
+open ball, some self-homeomorphism of the closed ball sends {lean}`x` to {lean}`y` and preserves the
+open ball. -/
 theorem exists_homeomorph_closedBall_apply_eq (hx : x ∈ ball c r) (hy : y ∈ ball c r) :
     ∃ f : closedBall c r ≃ₜ closedBall c r, (f ⟨x, ball_subset_closedBall hx⟩ : E) = y ∧
       ∀ z : closedBall c r, (f z : E) ∈ ball c r ↔ (z : E) ∈ ball c r := by

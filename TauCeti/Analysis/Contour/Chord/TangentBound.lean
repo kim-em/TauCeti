@@ -7,53 +7,68 @@ module
 
 public import Mathlib.Analysis.Complex.Basic
 import Mathlib.Tactic.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chord-to-tangent bounds in the plane
 
 The elementary plane geometry behind the Hungerbühler–Wasem connecting-arc analysis: decompose a
-vector `w ∈ ℂ` into its projection on a direction `L` and the orthogonal remainder, and bound the
-chord from `w` to the "natural" tangent target `(‖w‖/‖L‖) • L` — the point of the ray `ℝ₊ • L` at
-the same distance — by the orthogonal deviation:
+vector $`w \in \mathbb{C}` into its projection on a direction $`L` and the orthogonal remainder, and
+bound the chord from $`w` to the "natural" tangent target $`(\|w\|/\|L\|) \cdot L` — the point of
+the ray $`\mathbb{R}_+ \cdot L` at the same distance — by the orthogonal deviation:
 
-  `‖w - (‖w‖/‖L‖) • L‖ ≤ ‖tangentDeviation w L‖ + ‖tangentDeviation w L‖² / ‖w‖`.
+  $`\|w - (\|w\|/\|L\|) \cdot L\| \le \|\operatorname{tangentDeviation}(w, L)\| + \|\operatorname{tangentDeviation}(w, L)\|^2 / \|w\|`.
 
-For a curve flat of order `n` at an on-cycle singularity the deviation is `o(‖w‖ⁿ)`
-(`Contour.FlatOfOrder`), so the chord to the tangent target is too — the radius-based bound the
-sector analysis of the generalized residue theorem consumes.
+For a curve flat of order $`n` at an on-cycle singularity the deviation is $`o(\|w\|^n)`
+({name (scope := "TauCeti.Analysis.Contour.RegularityConditions")}`TauCeti.Contour.FlatOfOrder`), so
+the chord to the tangent target is too — the radius-based bound the sector analysis of the
+generalized residue theorem consumes.
 
 ## Main definitions
 
-* `Contour.tangentDeviation w L` — the component of `w` perpendicular to the real line `ℝ • L`
-  (the remainder after subtracting the private projection on `L`). Its norm is the distance from
-  `w` to the line, the quantity `Contour.FlatOfOrder` bounds (`norm_tangentDeviation`).
+* {forward_lean (ns := TauCeti.Contour)}`Contour.tangentDeviation w L` — the component of $`w`
+  perpendicular to the real line $`\mathbb{R} \cdot L` (the remainder after subtracting the private
+  projection on $`L`). Its norm is the distance from $`w` to the line, the quantity
+  {name (scope := "TauCeti.Analysis.Contour.RegularityConditions")}`TauCeti.Contour.FlatOfOrder`
+  bounds ({forward (full := TauCeti.Contour.norm_tangentDeviation)}`norm_tangentDeviation`).
 
-This is a scalar formula on `ℂ`, deliberately not routed through Mathlib's submodule-valued
-`orthogonalProjection`: the contour development needs only the one-line projection onto a known
-direction, not the inner-product-space machinery.
+This is a scalar formula on $`\mathbb{C}`, deliberately not routed through Mathlib's
+submodule-valued orthogonal projection: the contour development needs only the one-line projection
+onto a known direction, not the inner-product-space machinery.
 
 ## Main results
 
-* `Contour.norm_tangentDeviation` — `‖tangentDeviation w L‖ = |(w * conj L).im| / ‖L‖`, the
-  bridge to the inline form used by `Contour.FlatOfOrder`.
-* `Contour.tangentDeviation_self`, `Contour.tangentDeviation_real_smul_self` — points of the
-  line `ℝ • L` have zero deviation.
-* `Contour.tangentDeviation_neg_right`, `Contour.tangentDeviation_real_smul_right` (with its
-  `simp`-normal form `Contour.tangentDeviation_ofReal_mul_right`) — the deviation depends only on
-  the line `ℝ • L`, not on the chosen nonzero direction vector.
-* `Contour.im_mul_conj_eq_zero_iff_exists_real_smul` — `Im(L · conj v) = 0` characterizes the
-  points of the line `ℝ • v`.
-* `Contour.norm_tangentDeviation_le_norm_sub_smul` — the deviation norm is at most the distance
-  to any point `r • L` of the line, generalising `Contour.norm_tangentDeviation_le`.
-* `Contour.norm_chord_to_tangent_target_le` — the chord-to-tangent-target bound (the Pythagoras
-  decomposition and norm-shortfall estimate behind it are private implementation steps).
+* {forward (full := TauCeti.Contour.norm_tangentDeviation)}`Contour.norm_tangentDeviation` —
+  $`\|\operatorname{tangentDeviation}(w, L)\| = |\operatorname{Im}(w \cdot \operatorname{conj}(L))| / \|L\|`,
+  the bridge to the inline form used by
+  {name (scope := "TauCeti.Analysis.Contour.RegularityConditions")}`TauCeti.Contour.FlatOfOrder`.
+* {forward (full := TauCeti.Contour.tangentDeviation_self)}`Contour.tangentDeviation_self`,
+  {forward (full := TauCeti.Contour.tangentDeviation_real_smul_self)}`Contour.tangentDeviation_real_smul_self`
+  — points of the line $`\mathbb{R} \cdot L` have zero deviation.
+* {forward (full := TauCeti.Contour.tangentDeviation_neg_right)}`Contour.tangentDeviation_neg_right`,
+  {forward (full := TauCeti.Contour.tangentDeviation_real_smul_right)}`Contour.tangentDeviation_real_smul_right`
+  (with its {tactic}`simp`-normal form
+  {forward (full := TauCeti.Contour.tangentDeviation_ofReal_mul_right)}`Contour.tangentDeviation_ofReal_mul_right`)
+  — the deviation depends only on the line $`\mathbb{R} \cdot L`, not on the chosen nonzero
+  direction vector.
+* {forward (full := TauCeti.Contour.im_mul_conj_eq_zero_iff_exists_real_smul)}`Contour.im_mul_conj_eq_zero_iff_exists_real_smul`
+  — $`\operatorname{Im}(L \cdot \operatorname{conj}(v)) = 0` characterizes the points of the line
+  $`\mathbb{R} \cdot v`.
+* {forward (full := TauCeti.Contour.norm_tangentDeviation_le_norm_sub_smul)}`Contour.norm_tangentDeviation_le_norm_sub_smul`
+  — the deviation norm is at most the distance to any point $`r \cdot L` of the line, generalising
+  {forward (full := TauCeti.Contour.norm_tangentDeviation_le)}`Contour.norm_tangentDeviation_le`.
+* {forward (full := TauCeti.Contour.norm_chord_to_tangent_target_le)}`Contour.norm_chord_to_tangent_target_le`
+  — the chord-to-tangent-target bound (the Pythagoras decomposition and norm-shortfall estimate
+  behind it are private implementation steps).
 
 ## Provenance
 
-Migrated from `FlatChordBound.lean` (with the `orthogonalProjectionComplex` and
-`tangentDeviation` definitions of `FlatnessConditions.lean`) of the AINTLIB `LeanModularForms`
-development. See N. Hungerbühler, M. Wasem, *Non-integer valued winding numbers and a
-generalized Residue Theorem*, arXiv:1808.00997, §3.
+Migrated from FlatChordBound.lean (with the {forward}`TauCeti.Contour.orthogonalProjectionComplex`
+and {forward (full := TauCeti.Contour.tangentDeviation)}`tangentDeviation` definitions of
+FlatnessConditions.lean) of the AINTLIB LeanModularForms development. See N. Hungerbühler, M. Wasem,
+*Non-integer valued winding numbers and a generalized Residue Theorem*, arXiv:1808.00997, §3.
 -/
 
 public section
@@ -64,18 +79,21 @@ namespace TauCeti.Contour
 
 open Complex
 
-/-- **Projection of `w` on the direction `L`** in the plane: the component of `w` along the real
-line `ℝ • L`, namely `(Re(w · conj L) / ‖L‖²) • L` (zero for `L = 0`). Implementation device for
-`tangentDeviation`; consumers work with the deviation and `norm_tangentDeviation`. -/
+/-- *Projection of {lean}`w` on the direction {lean}`L`* in the plane: the component of {lean}`w`
+along the real line $`\mathbb{R} \cdot L`, namely
+$`(\operatorname{Re}(w \cdot \operatorname{conj}(L)) / \|L\|^2) \cdot L` (zero for $`L = 0`).
+Implementation device for {forward}`tangentDeviation`; consumers work with the deviation and
+{forward}`norm_tangentDeviation`. -/
 private def orthogonalProjectionComplex (w L : ℂ) : ℂ :=
   ((w * starRingEnd ℂ L).re / Complex.normSq L : ℝ) • L
 
-/-- **Orthogonal deviation of `w` from the direction `L`**: the remainder
-`w - orthogonalProjectionComplex w L`, the component of `w` perpendicular to the line `ℝ • L`. -/
+/-- *Orthogonal deviation of {lean}`w` from the direction {lean}`L`*: the remainder
+{lean}`w - orthogonalProjectionComplex w L`, the component of {lean}`w` perpendicular to the line
+$`\mathbb{R} \cdot L`. -/
 def tangentDeviation (w L : ℂ) : ℂ :=
   w - orthogonalProjectionComplex w L
 
-/-- `tangentDeviation` is additive in its vector argument. -/
+/-- {name}`tangentDeviation` is additive in its vector argument. -/
 @[simp]
 theorem tangentDeviation_add (a b L : ℂ) :
     tangentDeviation (a + b) L = tangentDeviation a L + tangentDeviation b L := by
@@ -83,12 +101,12 @@ theorem tangentDeviation_add (a b L : ℂ) :
     add_smul]
   abel
 
-/-- `tangentDeviation` sends the zero vector to `0`. -/
+/-- {name}`tangentDeviation` sends the zero vector to $`0`. -/
 @[simp]
 theorem tangentDeviation_zero (L : ℂ) : tangentDeviation 0 L = 0 := by
   simp [tangentDeviation, orthogonalProjectionComplex]
 
-/-- `tangentDeviation` respects subtraction in its vector argument. -/
+/-- {name}`tangentDeviation` respects subtraction in its vector argument. -/
 @[simp]
 theorem tangentDeviation_sub (a b L : ℂ) :
     tangentDeviation (a - b) L = tangentDeviation a L - tangentDeviation b L := by
@@ -96,7 +114,7 @@ theorem tangentDeviation_sub (a b L : ℂ) :
     sub_smul]
   abel
 
-/-- `tangentDeviation` negates in its vector argument. -/
+/-- {name}`tangentDeviation` negates in its vector argument. -/
 @[simp]
 theorem tangentDeviation_neg (w L : ℂ) :
     tangentDeviation (-w) L = -tangentDeviation w L := by
@@ -104,8 +122,9 @@ theorem tangentDeviation_neg (w L : ℂ) :
     neg_smul]
   abel
 
-/-- `tangentDeviation` is homogeneous over real scalars in its vector argument. (Not `@[simp]`:
-`simp` normalizes the real smul `c • w` to `↑c * w`, so this left-hand side never fires.) -/
+/-- {name}`tangentDeviation` is homogeneous over real scalars in its vector argument. (Not
+{attr}`@[simp]`: {tactic}`simp` normalizes the real smul $`c \cdot w` to {lean}`↑c * w`, so this
+left-hand side never fires.) -/
 theorem tangentDeviation_real_smul (c : ℝ) (w L : ℂ) :
     tangentDeviation (c • w) L = c • tangentDeviation w L := by
   have hopc : orthogonalProjectionComplex (c • w) L = c • orthogonalProjectionComplex w L := by
@@ -113,15 +132,20 @@ theorem tangentDeviation_real_smul (c : ℝ) (w L : ℂ) :
       smul_eq_mul, mul_div_assoc]
   simp only [tangentDeviation, hopc, smul_sub]
 
-/-- The `simp`-normal companion of `tangentDeviation_real_smul`: `simp` normalizes the real smul
-`c • w` to `↑c * w`, so this is the form that fires for `simp`-driven automation. -/
+/-- The {tactic}`simp`-normal companion of {name}`tangentDeviation_real_smul`: {tactic}`simp`
+normalizes the real smul $`c \cdot w` to {lean}`↑c * w`, so this is the form that fires for
+{tactic}`simp`-driven automation. -/
 @[simp]
 theorem tangentDeviation_ofReal_mul (c : ℝ) (w L : ℂ) :
     tangentDeviation ((c : ℂ) * w) L = (c : ℂ) * tangentDeviation w L := by
   simpa only [Complex.real_smul] using tangentDeviation_real_smul c w L
 
-/-- The norm of the orthogonal deviation is the distance from `w` to the line `ℝ • L`:
-`‖tangentDeviation w L‖ = |Im(w · conj L)| / ‖L‖` — the quantity `Contour.FlatOfOrder` bounds. -/
+/-- The norm of the orthogonal deviation is the distance from {lean}`w` to the line
+$`\mathbb{R} \cdot L`:
+$`\|\operatorname{tangentDeviation}(w, L)\| = |\operatorname{Im}(w \cdot \operatorname{conj}(L))| / \|L\|`
+— the quantity
+{name (scope := "TauCeti.Analysis.Contour.RegularityConditions")}`TauCeti.Contour.FlatOfOrder`
+bounds. -/
 theorem norm_tangentDeviation {L : ℂ} (hL : L ≠ 0) (w : ℂ) :
     ‖tangentDeviation w L‖ = |(w * starRingEnd ℂ L).im| / ‖L‖ := by
   have hN : (Complex.normSq L : ℂ) ≠ 0 := by exact_mod_cast (Complex.normSq_pos.mpr hL).ne'
@@ -140,22 +164,23 @@ theorem tangentDeviation_self (L : ℂ) : tangentDeviation L L = 0 := by
   · simp [tangentDeviation, orthogonalProjectionComplex]
   simp [tangentDeviation, orthogonalProjectionComplex, Complex.mul_conj, hL]
 
-/-- Every real multiple of the direction lies on its line, so has no deviation. Not a `simp`
-lemma: `simp` already reaches it through `tangentDeviation_ofReal_mul` and
-`tangentDeviation_self`. -/
+/-- Every real multiple of the direction lies on its line, so has no deviation. Not a {tactic}`simp`
+lemma: {tactic}`simp` already reaches it through {name}`tangentDeviation_ofReal_mul` and
+{name}`tangentDeviation_self`. -/
 theorem tangentDeviation_real_smul_self (r : ℝ) (L : ℂ) : tangentDeviation (r • L) L = 0 := by
   rw [tangentDeviation_real_smul, tangentDeviation_self, smul_zero]
 
-/-- The deviation depends only on the line `ℝ • L`, not on the orientation of `L`: measuring
-against `-L` gives the same perpendicular component. -/
+/-- The deviation depends only on the line $`\mathbb{R} \cdot L`, not on the orientation of
+{lean}`L`: measuring against $`-L` gives the same perpendicular component. -/
 @[simp]
 theorem tangentDeviation_neg_right (w L : ℂ) : tangentDeviation w (-L) = tangentDeviation w L := by
   simp only [tangentDeviation, orthogonalProjectionComplex, map_neg, mul_neg, Complex.neg_re,
     Complex.normSq_neg, neg_div, neg_smul, smul_neg, neg_neg]
 
-/-- The deviation depends only on the line `ℝ • L`: rescaling the direction by a nonzero real
-does not change the perpendicular component. (Not `@[simp]`: `simp` normalizes the real smul
-`c • L` to `↑c * L`, so this left-hand side never fires; see `tangentDeviation_ofReal_mul_right`.)
+/-- The deviation depends only on the line $`\mathbb{R} \cdot L`: rescaling the direction by a
+nonzero real does not change the perpendicular component. (Not {attr}`@[simp]`: {tactic}`simp`
+normalizes the real smul $`c \cdot L` to {lean}`↑c * L`, so this left-hand side never fires; see
+{forward}`tangentDeviation_ofReal_mul_right`.)
 -/
 theorem tangentDeviation_real_smul_right {c : ℝ} (hc : c ≠ 0) (w L : ℂ) :
     tangentDeviation w (c • L) = tangentDeviation w L := by
@@ -169,15 +194,18 @@ theorem tangentDeviation_real_smul_right {c : ℝ} (hc : c ≠ 0) (w L : ℂ) :
     mul_left_comm w, Complex.re_ofReal_mul]
   field_simp
 
-/-- The `simp`-normal companion of `tangentDeviation_real_smul_right`: `simp` normalizes the real
-smul `c • L` to `↑c * L`, so this is the form that fires for `simp`-driven automation. -/
+/-- The {tactic}`simp`-normal companion of {name}`tangentDeviation_real_smul_right`: {tactic}`simp`
+normalizes the real smul $`c \cdot L` to {lean}`↑c * L`, so this is the form that fires for
+{tactic}`simp`-driven automation. -/
 @[simp]
 theorem tangentDeviation_ofReal_mul_right {c : ℝ} (hc : c ≠ 0) (w L : ℂ) :
     tangentDeviation w ((c : ℂ) * L) = tangentDeviation w L := by
   simpa only [Complex.real_smul] using tangentDeviation_real_smul_right hc w L
 
 /-- A complex number has real pairing against a nonzero direction exactly when it lies on the
-direction's real line: `Im(L · conj v) = 0 ↔ L = c • v` for some real `c`. -/
+direction's real line:
+$`\operatorname{Im}(L \cdot \operatorname{conj}(v)) = 0 \leftrightarrow L = c \cdot v` for some real
+$`c`. -/
 theorem im_mul_conj_eq_zero_iff_exists_real_smul {L v : ℂ} (hv : v ≠ 0) :
     (L * starRingEnd ℂ v).im = 0 ↔ ∃ c : ℝ, L = c • v := by
   refine ⟨fun h => ⟨(L * starRingEnd ℂ v).re / Complex.normSq v, ?_⟩, ?_⟩
@@ -189,8 +217,8 @@ theorem im_mul_conj_eq_zero_iff_exists_real_smul {L v : ℂ} (hv : v ≠ 0) :
   · rintro ⟨c, rfl⟩
     simp [Complex.real_smul, mul_assoc, Complex.mul_conj]
 
-/-- **Pythagoras for the plane projection.** The squared norm of `w` decomposes into the squared
-norms of its projection on `L` and its orthogonal deviation. -/
+/-- *Pythagoras for the plane projection.* The squared norm of {lean}`w` decomposes into the squared
+norms of its projection on {lean}`L` and its orthogonal deviation. -/
 private theorem proj_sq_add_dev_sq (w L : ℂ) :
     ‖orthogonalProjectionComplex w L‖ ^ 2 + ‖tangentDeviation w L‖ ^ 2 = ‖w‖ ^ 2 := by
   rcases eq_or_ne L 0 with rfl | hL
@@ -202,30 +230,30 @@ private theorem proj_sq_add_dev_sq (w L : ℂ) :
   field_simp
   ring
 
-/-- The projection on `L` is no longer than the vector. -/
+/-- The projection on {lean}`L` is no longer than the vector. -/
 private theorem norm_orthogonalProjectionComplex_le (w L : ℂ) :
     ‖orthogonalProjectionComplex w L‖ ≤ ‖w‖ :=
   (sq_le_sq₀ (norm_nonneg _) (norm_nonneg _)).1
     (by nlinarith [proj_sq_add_dev_sq w L, sq_nonneg ‖tangentDeviation w L‖])
 
 /-- The deviation norm is bounded by the vector norm: the perpendicular component is no longer
-than the vector. At `L = 0` the deviation is `w` itself and the bound is an equality. -/
+than the vector. At $`L = 0` the deviation is {lean}`w` itself and the bound is an equality. -/
 theorem norm_tangentDeviation_le (w L : ℂ) :
     ‖tangentDeviation w L‖ ≤ ‖w‖ :=
   (sq_le_sq₀ (norm_nonneg _) (norm_nonneg _)).1
     (by nlinarith [proj_sq_add_dev_sq w L, sq_nonneg ‖orthogonalProjectionComplex w L‖])
 
-/-- **The deviation norm is at most the distance to any point of the line.** The perpendicular
-component of `w` is bounded by `‖w - r • L‖` for every real `r`. At `L = 0` both sides are `‖w‖`,
-and at `r = 0` this is `norm_tangentDeviation_le`. -/
+/-- *The deviation norm is at most the distance to any point of the line.* The perpendicular
+component of {lean}`w` is bounded by $`\|w - r \cdot L\|` for every real {lean}`r`. At $`L = 0` both
+sides are $`\|w\|`, and at $`r = 0` this is {name}`norm_tangentDeviation_le`. -/
 theorem norm_tangentDeviation_le_norm_sub_smul (w L : ℂ) (r : ℝ) :
     ‖tangentDeviation w L‖ ≤ ‖w - r • L‖ := by
   calc ‖tangentDeviation w L‖ = ‖tangentDeviation (w - r • L) L‖ := by
         rw [tangentDeviation_sub, tangentDeviation_real_smul_self, sub_zero]
     _ ≤ ‖w - r • L‖ := norm_tangentDeviation_le _ _
 
-/-- **Norm shortfall of the projection.** The projection is shorter than `w` by at most
-`‖tangentDeviation w L‖² / ‖w‖`. -/
+/-- *Norm shortfall of the projection.* The projection is shorter than {lean}`w` by at most
+$`\|\operatorname{tangentDeviation}(w, L)\|^2 / \|w\|`. -/
 private theorem norm_sub_norm_orthogonalProjectionComplex_le (w L : ℂ) :
     ‖w‖ - ‖orthogonalProjectionComplex w L‖ ≤ ‖tangentDeviation w L‖ ^ 2 / ‖w‖ := by
   rcases (norm_nonneg w).eq_or_lt with hw | hw
@@ -234,9 +262,11 @@ private theorem norm_sub_norm_orthogonalProjectionComplex_le (w L : ℂ) :
   nlinarith [proj_sq_add_dev_sq w L, mul_nonneg (norm_nonneg (orthogonalProjectionComplex w L))
     (sub_nonneg.2 (norm_orthogonalProjectionComplex_le w L))]
 
-/-- **Chord-to-tangent-target bound.** For `w` in the closed `+L` half-plane, the chord from `w` to
-the natural tangent target `(‖w‖/‖L‖) • L` is controlled by the orthogonal deviation:
-`‖w - (‖w‖/‖L‖) • L‖ ≤ ‖tangentDeviation w L‖ + ‖tangentDeviation w L‖² / ‖w‖`. -/
+/-- *Chord-to-tangent-target bound.* For {lean}`w` in the closed $`+L` half-plane, the chord from
+{lean}`w` to the natural tangent target $`(\|w\|/\|L\|) \cdot L` is controlled by the orthogonal
+deviation:
+$`\|w - (\|w\|/\|L\|) \cdot L\| \le \|\operatorname{tangentDeviation}(w, L)\| + \|\operatorname{tangentDeviation}(w, L)\|^2 / \|w\|`.
+-/
 theorem norm_chord_to_tangent_target_le {w L : ℂ} (h_pos : 0 ≤ (w * starRingEnd ℂ L).re) :
     ‖w - (‖w‖ / ‖L‖ : ℝ) • L‖ ≤
       ‖tangentDeviation w L‖ + ‖tangentDeviation w L‖ ^ 2 / ‖w‖ := by

@@ -8,25 +8,30 @@ module
 public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 public import Mathlib.Topology.ContinuousMap.ZeroAtInfty
 import TauCeti.Topology.ContinuousMap.ZeroAtInfty.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Gaussian damping factor on a vertical strip
 
-For `δ, θ ∈ ℝ` the entire function `exp (δ (z - θ)²)` equals one at `θ`, is bounded on the closed
-strip `0 ≤ re z ≤ 1` for `δ ≥ 0`, and for `δ > 0` decays along every vertical line. Multiplying a
-bounded function on the strip by it therefore produces boundary values that vanish at infinity
-without changing the value at `θ`; this is the standard device for building admissible functions
-in the complex interpolation method.
+For $`\delta, \theta \in \mathbb{R}` the entire function $`\exp (\delta (z - \theta)^2)` equals one
+at $`\theta`, is bounded on the closed strip $`0 \le re z \le 1` for $`\delta \ge 0`, and for
+$`\delta > 0` decays along every vertical line. Multiplying a bounded function on the strip by it
+therefore produces boundary values that vanish at infinity without changing the value at $`\theta`;
+this is the standard device for building admissible functions in the complex interpolation method.
 
 ## Main declarations
 
-* `TauCeti.Complex.HadamardThreeLines.stripGaussian δ θ`: the factor `z ↦ exp (δ (z - θ)²)`.
-* `TauCeti.Complex.HadamardThreeLines.norm_stripGaussian_le`: for `δ ≥ 0`, its norm is at most
-  `exp (δ (|θ| + 1)²)` on the closed strip.
-* `TauCeti.Complex.HadamardThreeLines.tendsto_norm_stripGaussian`: for `δ > 0`, it tends to zero
-  along every vertical line.
-* `TauCeti.Complex.HadamardThreeLines.stripGaussianSMul`: the product of the factor on the line
-  `re z = a` with a bounded continuous function, as a function vanishing at infinity.
+* {forward_lean}`TauCeti.Complex.HadamardThreeLines.stripGaussian δ θ`: the factor
+  $`z \mapsto \exp (\delta (z - \theta)^2)`.
+* {forward}`TauCeti.Complex.HadamardThreeLines.norm_stripGaussian_le`: for $`\delta \ge 0`, its norm
+  is at most $`\exp (\delta (|\theta| + 1)^2)` on the closed strip.
+* {forward}`TauCeti.Complex.HadamardThreeLines.tendsto_norm_stripGaussian`: for $`\delta > 0`, it
+  tends to zero along every vertical line.
+* {forward}`TauCeti.Complex.HadamardThreeLines.stripGaussianSMul`: the product of the factor on the
+  line $`\operatorname{re}(z) = a` with a bounded continuous function, as a function vanishing at
+  infinity.
 -/
 
 public noncomputable section
@@ -36,16 +41,16 @@ open scoped BoundedContinuousFunction ZeroAtInfty
 
 namespace TauCeti.Complex.HadamardThreeLines
 
-/-- The Gaussian factor `exp (δ (z - θ)²)`, equal to one at `θ` and decaying along vertical
-lines for `δ > 0`. Multiplying by it makes the boundary traces of an admissible function vanish
-at infinity without changing its value at `θ`. -/
+/-- The Gaussian factor $`\exp (\delta (z - \theta)^2)`, equal to one at {lean}`θ` and decaying
+along vertical lines for $`\delta > 0`. Multiplying by it makes the boundary traces of an admissible
+function vanish at infinity without changing its value at {lean}`θ`. -/
 def stripGaussian (δ θ : ℝ) (z : ℂ) : ℂ :=
   exp (δ * (z - θ) ^ 2)
 
 theorem stripGaussian_apply (δ θ : ℝ) (z : ℂ) : stripGaussian δ θ z = exp (δ * (z - θ) ^ 2) :=
   (rfl)
 
-/-- The Gaussian factor is one at `θ`. -/
+/-- The Gaussian factor is one at {lean}`θ`. -/
 @[simp]
 theorem stripGaussian_self (δ θ : ℝ) : stripGaussian δ θ θ = 1 := by
   simp [stripGaussian_apply]
@@ -55,14 +60,15 @@ theorem differentiable_stripGaussian (δ θ : ℝ) : Differentiable ℂ (stripGa
   simp_rw [funext (stripGaussian_apply δ θ)]
   fun_prop
 
-/-- The modulus of the Gaussian factor: `|exp (δ (z - θ)²)| = exp (δ ((re z - θ)² - (im z)²))`. -/
+/-- The modulus of the Gaussian factor:
+$`|\exp (\delta (z - \theta)^2)| = \exp (\delta ((re z - \theta)^2 - (im z)^2))`. -/
 theorem norm_stripGaussian (δ θ : ℝ) (z : ℂ) :
     ‖stripGaussian δ θ z‖ = Real.exp (δ * ((z.re - θ) ^ 2 - z.im ^ 2)) := by
   rw [stripGaussian_apply, norm_exp]
   congr 1
   simp [sq]
 
-/-- For `δ ≥ 0`, the Gaussian factor is bounded on the closed strip `0 ≤ re z ≤ 1`. -/
+/-- For $`\delta \ge 0`, the Gaussian factor is bounded on the closed strip $`0 \le re z \le 1`. -/
 theorem norm_stripGaussian_le {δ : ℝ} (hδ : 0 ≤ δ) (θ : ℝ) {z : ℂ} (hz : z.re ∈ Icc 0 1) :
     ‖stripGaussian δ θ z‖ ≤ Real.exp (δ * (|θ| + 1) ^ 2) := by
   rw [norm_stripGaussian]
@@ -71,7 +77,7 @@ theorem norm_stripGaussian_le {δ : ℝ} (hδ : 0 ≤ δ) (θ : ℝ) {z : ℂ} (
     sq_le_sq' (by linarith [hz.1, le_abs_self θ]) (by linarith [hz.2, neg_abs_le θ])
   nlinarith [sq_nonneg z.im]
 
-/-- For `δ > 0`, the Gaussian factor tends to zero along every vertical line. -/
+/-- For $`\delta > 0`, the Gaussian factor tends to zero along every vertical line. -/
 theorem tendsto_norm_stripGaussian {δ : ℝ} (hδ : 0 < δ) (θ a : ℝ) :
     Tendsto (fun t : ℝ => ‖stripGaussian δ θ (a + t * I)‖) (cocompact ℝ) (𝓝 0) := by
   have hsq : Tendsto (fun t : ℝ => t ^ 2) (cocompact ℝ) atTop :=
@@ -92,8 +98,9 @@ section StripGaussianSMul
 
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℂ X]
 
-/-- For `δ > 0`, the product `t ↦ exp (δ (a + i t - θ)²) • f t` of the Gaussian factor on the
-vertical line `re z = a` with a bounded continuous function `f`, which vanishes at infinity. -/
+/-- For $`\delta > 0`, the product $`t \mapsto \exp(\delta (a + i t - \theta)^2) \bullet f(t)` of
+the Gaussian factor on the vertical line {forward_lean}`re z = a` with a bounded continuous function
+{lean}`f`, which vanishes at infinity. -/
 def stripGaussianSMul {δ : ℝ} (hδ : 0 < δ) (θ a : ℝ) (f : ℝ →ᵇ X) : C₀(ℝ, X) :=
   ⟨⟨fun t => stripGaussian δ θ (a + t * I) • f t,
       ((differentiable_stripGaussian δ θ).continuous.comp (by fun_prop)).smul f.continuous⟩,
@@ -106,8 +113,8 @@ theorem stripGaussianSMul_apply {δ : ℝ} (hδ : 0 < δ) (θ a : ℝ) (f : ℝ 
     stripGaussianSMul hδ θ a f t = stripGaussian δ θ (a + t * I) • f t :=
   (rfl)
 
-/-- On a vertical line `re z = a` in the closed strip, the damped function has norm at most
-`exp (δ (|θ| + 1)²) ‖f‖`. -/
+/-- On a vertical line {forward_lean}`re z = a` in the closed strip, the damped function has norm at
+most $`\exp (\delta (|\theta| + 1)^2) \|f\|`. -/
 theorem norm_stripGaussianSMul_le {δ : ℝ} (hδ : 0 < δ) (θ : ℝ) {a : ℝ} (ha : a ∈ Icc 0 1)
     (f : ℝ →ᵇ X) : ‖stripGaussianSMul hδ θ a f‖ ≤ Real.exp (δ * (|θ| + 1) ^ 2) * ‖f‖ :=
   (ZeroAtInftyContinuousMap.norm_le (by positivity)).2 fun t =>

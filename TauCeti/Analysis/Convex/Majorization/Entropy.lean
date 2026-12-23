@@ -11,33 +11,42 @@ public import TauCeti.Algebra.Order.BigOperators.Majorization
 import TauCeti.Algebra.BigOperators.Pi
 import TauCeti.Analysis.Convex.HardyLittlewoodPolya
 import TauCeti.Analysis.SpecialFunctions.Log.NegMulLog
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Shannon entropy and majorization
 
-The Shannon entropy of a real vector `p` on a finite type `ι` is `∑ i, -p i log (p i)`, with
-`0 log 0 = 0`. It is used for nonnegative vectors, where `t ↦ -t log t` is strictly concave, so the
-entropy reverses the majorization order: a more spread out vector has the larger entropy. Among the
-probability vectors the uniform one has the largest entropy, `log (card ι)`, and the vertices
-`Pi.single i 1` have the smallest, `0`.
+The Shannon entropy of a real vector $`p` on a finite type $`\iota` is $`\sum_i -p(i) \log(p(i))`,
+with $`0 \log 0 = 0`. It is used for nonnegative vectors, where $`t \mapsto -t \log t` is strictly
+concave, so the entropy reverses the majorization order: a more spread out vector has the larger
+entropy. Among the probability vectors the uniform one has the largest entropy,
+$`\log(\operatorname{card} \iota)`, and the vertices {name}`Pi.single` $`i` $`1` have the smallest,
+$`0`.
 
-The entropy `TauCeti.labelEntropy` of a finite-valued random variable is this entropy of its vector
-of probabilities, and the von Neumann entropy of a Hermitian matrix is this entropy of its
-eigenvalues (`Matrix.IsHermitian.vonNeumannEntropy_eq_sum_negMulLog`).
+The entropy {name (scope := "TauCeti.InformationTheory.LabelEntropy")}`TauCeti.labelEntropy` of a
+finite-valued random variable is this entropy of its vector of probabilities, and the von Neumann
+entropy of a Hermitian matrix is this entropy of its eigenvalues
+({name (scope := "TauCeti.Analysis.Matrix.Entropy")}`Matrix.IsHermitian.vonNeumannEntropy_eq_sum_negMulLog`).
 
 ## Main definitions
 
-* `TauCeti.entropy`: the Shannon entropy `∑ i, negMulLog (p i)` of a real vector `p`.
+* {forward}`TauCeti.entropy`: the Shannon entropy $`\sum_i \operatorname{negMulLog}(p(i))` of a real
+  vector $`p`.
 
 ## Main results
 
-* `TauCeti.Majorizes.entropy_le`, `TauCeti.Majorizes.entropy_eq_iff`: if `p` is majorized by
-  `q ≥ 0`, then `entropy q ≤ entropy p`, with equality exactly when `p` is a rearrangement of `q`.
-* `TauCeti.entropy_le_entropy_mulVec`: a doubly stochastic matrix does not decrease the entropy.
-* `TauCeti.entropy_le_log_card`: a probability vector `p` has `entropy p ≤ log (card ι)`, with
-  equality exactly for the uniform vector.
-* `TauCeti.entropy_nonneg`, `TauCeti.entropy_eq_zero_iff`: a probability vector has nonnegative
-  entropy, which vanishes exactly at the vertices `Pi.single i 1`.
+* {forward}`TauCeti.Majorizes.entropy_le`, {forward}`TauCeti.Majorizes.entropy_eq_iff`: if $`p` is
+  majorized by $`q \ge 0`, then $`\operatorname{entropy}(q) \le \operatorname{entropy}(p)`, with
+  equality exactly when $`p` is a rearrangement of $`q`.
+* {forward}`TauCeti.entropy_le_entropy_mulVec`: a doubly stochastic matrix does not decrease the
+  entropy.
+* {forward}`TauCeti.entropy_le_log_card`: a probability vector $`p` has
+  $`\operatorname{entropy}(p) \le \log(\operatorname{card} \iota)`, with equality exactly for the
+  uniform vector.
+* {forward}`TauCeti.entropy_nonneg`, {forward}`TauCeti.entropy_eq_zero_iff`: a probability vector
+  has nonnegative entropy, which vanishes exactly at the vertices {name}`Pi.single` $`i` $`1`.
 
 ## References
 
@@ -53,10 +62,10 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι] {p q : ι → ℝ}
 
-/-- The **Shannon entropy** `∑ i, -p i log (p i)` of a real vector, with `0 log 0 = 0`. -/
+/-- The *Shannon entropy* $`\sum_i -p(i) \log(p(i))` of a real vector, with $`0 \log 0 = 0`. -/
 noncomputable def entropy (p : ι → ℝ) : ℝ := ∑ i, negMulLog (p i)
 
-/-- The defining formula of `TauCeti.entropy`. -/
+/-- The defining formula of {name}`TauCeti.entropy`. -/
 theorem entropy_def (p : ι → ℝ) : entropy p = ∑ i, negMulLog (p i) := (rfl)
 
 /-- Reindexing a vector by an equivalence preserves its entropy. -/
@@ -81,27 +90,28 @@ theorem entropy_def (p : ι → ℝ) : entropy p = ∑ i, negMulLog (p i) := (rf
     entropy (fun _ : ι ↦ (Fintype.card ι : ℝ)⁻¹) = log (Fintype.card ι) := by
   by_cases h : (Fintype.card ι : ℝ) = 0 <;> simp [entropy_def, negMulLog, h]
 
-/-- **Entropy is Schur-concave** on nonnegative vectors: if `p` is majorized by `q ≥ 0`, then
-`entropy q ≤ entropy p`. -/
+/-- *Entropy is Schur-concave* on nonnegative vectors: if {lean}`p` is majorized by $`q \ge 0`, then
+{lean}`entropy q ≤ entropy p`. -/
 theorem Majorizes.entropy_le (hpq : Majorizes p q) (hq : 0 ≤ q) : entropy q ≤ entropy p := by
   have h := hpq.sum_le_sum_of_convexOn concaveOn_negMulLog.neg hq
   simpa only [entropy_def, Pi.neg_apply, sum_neg_distrib, neg_le_neg_iff] using h
 
-/-- The equality case of the Schur-concavity of entropy: if `p` is majorized by `q ≥ 0`, then the
-two entropies agree exactly when `p` is a rearrangement of `q`. -/
+/-- The equality case of the Schur-concavity of entropy: if {lean}`p` is majorized by $`q \ge 0`,
+then the two entropies agree exactly when {lean}`p` is a rearrangement of {lean}`q`. -/
 theorem Majorizes.entropy_eq_iff (hpq : Majorizes p q) (hq : 0 ≤ q) :
     entropy p = entropy q ↔ ∃ σ : Equiv.Perm ι, p = q ∘ σ := by
   have h := hpq.sum_eq_sum_iff_of_strictConvexOn strictConcaveOn_negMulLog.neg hq
   simpa only [entropy_def, Pi.neg_apply, sum_neg_distrib, neg_inj] using h
 
-/-- **Mixing increases entropy**: for a doubly stochastic matrix `D` and a nonnegative vector `p`,
-`entropy p ≤ entropy (D *ᵥ p)`. -/
+/-- *Mixing increases entropy*: for a doubly stochastic matrix {lean}`D` and a nonnegative vector
+{lean}`p`, {lean}`entropy p ≤ entropy (D *ᵥ p)`. -/
 theorem entropy_le_entropy_mulVec [DecidableEq ι] {D : Matrix ι ι ℝ}
     (hD : D ∈ doublyStochastic ℝ ι) (hp : 0 ≤ p) : entropy p ≤ entropy (D *ᵥ p) :=
   (majorizes_mulVec_of_mem_doublyStochastic hD p).entropy_le hp
 
-/-- **The uniform vector maximizes entropy, and only it**: a probability vector `p` on a finite type
-`ι` has `entropy p ≤ log (card ι)`, with equality exactly when every `p i` is `(card ι)⁻¹`. -/
+/-- *The uniform vector maximizes entropy, and only it*: a probability vector {lean}`p` on a finite
+type {lean}`ι` has $`\operatorname{entropy}(p) \le \log(\operatorname{card} \iota)`, with equality
+exactly when every $`p(i)` is $`(\operatorname{card} \iota)^{-1}`. -/
 theorem entropy_le_log_card (hp : 0 ≤ p) (hp1 : ∑ i, p i = 1) :
     entropy p ≤ log (Fintype.card ι) ∧
       (entropy p = log (Fintype.card ι) ↔ p = fun _ ↦ (Fintype.card ι : ℝ)⁻¹) := by
@@ -119,8 +129,8 @@ theorem entropy_nonneg (hp : 0 ≤ p) (hp1 : ∑ i, p i = 1) : 0 ≤ entropy p :
   exact sum_nonneg fun i _ ↦
     negMulLog_nonneg (hp i) (hp1 ▸ single_le_sum (fun j _ ↦ hp j) (mem_univ i))
 
-/-- A probability vector has entropy zero exactly when it is a vertex `Pi.single i 1` of the
-simplex. -/
+/-- A probability vector has entropy zero exactly when it is a vertex {name}`Pi.single` $`i` $`1` of
+the simplex. -/
 theorem entropy_eq_zero_iff [DecidableEq ι] (hp : 0 ≤ p) (hp1 : ∑ i, p i = 1) :
     entropy p = 0 ↔ ∃ i, p = Pi.single i 1 := by
   have hle (i : ι) : p i ≤ 1 := hp1 ▸ single_le_sum (fun j _ ↦ hp j) (mem_univ i)

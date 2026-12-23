@@ -11,42 +11,52 @@ public import TauCeti.Analysis.Normed.Module.Alternating.ConjCoeff
 public import TauCeti.Analysis.Normed.Module.Alternating.Complex
 import Mathlib.Analysis.Calculus.FDeriv.CompCLM
 import TauCeti.Data.Finset.Sort
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The operator `bar∂` on `(0,q)`-forms in coordinates
+# The operator $`\bar\partial` on $`(0,q)`-forms in coordinates
 
-On the coordinate space `ι → ℂ` of a linearly ordered index type `ι`, a `(0,q)`-form with
-coefficients in a complex normed space `F` is a sum `∑_J u_J d(conj z)_J` over the subsets `J` of
-`ι` with `q` elements, where `d(conj z)_J = d(conj z_{j₁}) ∧ ⋯ ∧ d(conj z_{j_q})` for the
-increasing enumeration `j₁ < ⋯ < j_q` of `J`. Such a form is recorded by its family of coefficients
-`u : Finset ι → (ι → ℂ) → F`; only the coefficients indexed by sets with `q` elements matter.
+On the coordinate space $`\iota \to \mathbb{C}` of a linearly ordered index type $`\iota`, a
+$`(0,q)`-form with coefficients in a complex normed space $`F` is a sum
+$`\sum_J u_J \, d(\operatorname{conj}(z))_J` over the subsets $`J` of $`\iota` with $`q` elements,
+where
+$`d(\operatorname{conj}(z))_J = d(\operatorname{conj}(z_{j_1})) \wedge \cdots \wedge d(\operatorname{conj}(z_{j_q}))`
+for the increasing enumeration $`j_1 < \cdots < j_q` of $`J`. Such a form is recorded by its family
+of coefficients $`u` of type {forward_lean}`Finset ι → (ι → ℂ) → F`; only the coefficients indexed
+by sets with $`q` elements matter.
 
-Its `bar∂` is the `(0,q+1)`-form `∑_j ∂u_J/∂(conj z_j) d(conj z_j) ∧ d(conj z)_J`. Moving
-`d(conj z_j)` to its place in the increasing enumeration of `I = insert j J` costs the sign
-`(-1)^#{i ∈ I | i < j}`, so the coefficient of `d(conj z)_I` is
-`TauCeti.delBarCoeff u I z = ∑_{j ∈ I} (-1)^#{i ∈ I | i < j} ∂u_{I \ {j}}/∂(conj z_j)`.
+Its $`\bar\partial` is the $`(0,q+1)`-form
+$`\sum_j \partial u_J / \partial(\operatorname{conj}(z_j)) \, d(\operatorname{conj}(z_j)) \wedge d(\operatorname{conj}(z))_J`.
+Moving $`d(\operatorname{conj}(z_j))` to its place in the increasing enumeration of
+$`I = \operatorname{insert}(j, J)` costs the sign $`(-1)^{\#\{i \in I \mid i < j\}}`, so the
+coefficient of $`d(\operatorname{conj}(z))_I` is
+$`\operatorname{delBarCoeff}(u, I, z) = \sum_{j \in I} (-1)^{\#\{i \in I \mid i < j\}} \, \partial u_{I \setminus \{j\}} / \partial(\operatorname{conj}(z_j))`.
 
-The operator is additive on differentiable coefficients, preserves smoothness and squares to zero
-on `C²` coefficients, since the second conjugate Wirtinger derivatives commute. These are the
-coordinate `(0,q)`-forms of the Dolbeault–Grothendieck lemma on polydiscs in
-`TauCeti.Analysis.Complex.Wirtinger.Polydisc`. A `(p,q)`-form `∑_{I,J} u_{I,J} dz_I ∧ d(conj z)_J`
-is the `(0,q)`-form with coefficients `J ↦ (I ↦ u_{I,J})` in `Finset ι → F`, and its `bar∂` is
-`(-1)^p` times the `bar∂` of that `(0,q)`-form.
+The operator is additive on differentiable coefficients, preserves smoothness and squares to zero on
+$`C^2` coefficients, since the second conjugate Wirtinger derivatives commute. These are the
+coordinate $`(0,q)`-forms of the Dolbeault–Grothendieck lemma on polydiscs in
+{module -checked}`TauCeti.Analysis.Complex.Wirtinger.Polydisc`. A $`(p,q)`-form
+$`\sum_{I,J} u_{I,J} \, dz_I \wedge d(\operatorname{conj}(z))_J` is the $`(0,q)`-form with
+coefficients $`J \mapsto (I \mapsto u_{I,J})` in {forward_lean}`Finset ι → F`, and its
+$`\bar\partial` is $`(-1)^p` times the $`\bar\partial` of that $`(0,q)`-form.
 
 ## Main declarations
 
-* `TauCeti.delBarCoeff`: the coefficients of `bar∂` of a coordinate `(0,q)`-form.
-* `TauCeti.delBarCoeff_add`, `TauCeti.delBarCoeff_sub`: additivity on differentiable
+* {forward}`TauCeti.delBarCoeff`: the coefficients of $`\bar\partial` of a coordinate $`(0,q)`-form.
+* {forward}`TauCeti.delBarCoeff_add`, {forward}`TauCeti.delBarCoeff_sub`: additivity on
+  differentiable coefficients.
+* {forward}`TauCeti.contDiffAt_delBarCoeff`: $`\bar\partial` of a form with $`C^{m+1}` coefficients
+  has $`C^m` coefficients.
+* {forward}`TauCeti.delBarCoeff_delBarCoeff`: $`\bar\partial \bar\partial = 0` on forms with $`C^2`
   coefficients.
-* `TauCeti.contDiffAt_delBarCoeff`: `bar∂` of a form with `C^(m+1)` coefficients has `C^m`
-  coefficients.
-* `TauCeti.delBarCoeff_delBarCoeff`: `bar∂ bar∂ = 0` on forms with `C²` coefficients.
 
 ## References
 
-* L. Hörmander, *An Introduction to Complex Analysis in Several Variables*, 3rd ed.,
+* L. Hörmander, _An Introduction to Complex Analysis in Several Variables_, 3rd ed.,
   North-Holland, 1990, Section 2.1.
-* P. Griffiths and J. Harris, *Principles of Algebraic Geometry*, Wiley, 1978, Chapter 0, §2.
+* P. Griffiths and J. Harris, _Principles of Algebraic Geometry_, Wiley, 1978, Chapter 0, §2.
 -/
 
 public section
@@ -77,39 +87,43 @@ theorem alternatizeUncurryFin_complexAntilinearPartL_fderiv_apply
 variable {ι : Type*} [LinearOrder ι] [Fintype ι] {F : Type*} [NormedAddCommGroup F]
   [NormedSpace ℂ F]
 
-/-- The coefficients of `bar∂ u` for a coordinate `(0,q)`-form `u = ∑_J u_J d(conj z)_J` on
-`ι → ℂ`: the coefficient of `d(conj z)_I` is
-`∑_{j ∈ I} (-1)^#{i ∈ I | i < j} ∂u_{I \ {j}}/∂(conj z_j)`. Here `d(conj z)_I` is the wedge
-product of the `d(conj z_i)`, `i ∈ I`, in increasing order. -/
+/-- The coefficients of $`\bar\partial u` for a coordinate $`(0,q)`-form
+$`u = \sum_J u_J \, d(\operatorname{conj}(z))_J` on $`\iota \to \mathbb{C}`: the coefficient of
+$`d(\operatorname{conj}(z))_I` is
+$`\sum_{j \in I} (-1)^{\#\{i \in I \mid i < j\}} \, \partial u_{I \setminus \{j\}} / \partial(\operatorname{conj}(z_j))`.
+Here $`d(\operatorname{conj}(z))_I` is the wedge product of the $`d(\operatorname{conj}(z_i))`,
+$`i \in I`, in increasing order. -/
 noncomputable def delBarCoeff (u : Finset ι → (ι → ℂ) → F) (I : Finset ι) (z : ι → ℂ) : F :=
   ∑ j ∈ I, (-1 : ℂ) ^ #{i ∈ I | i < j} • conjWirtingerDeriv (u (I.erase j)) z (Pi.single j 1)
 
-/-- The defining formula of `TauCeti.delBarCoeff`. -/
+/-- The defining formula of {name}`TauCeti.delBarCoeff`. -/
 theorem delBarCoeff_def (u : Finset ι → (ι → ℂ) → F) (I : Finset ι) (z : ι → ℂ) :
     delBarCoeff u I z =
       ∑ j ∈ I, (-1 : ℂ) ^ #{i ∈ I | i < j} •
         conjWirtingerDeriv (u (I.erase j)) z (Pi.single j 1) :=
   (rfl)
 
-/-- The function-valued defining formula used to differentiate `delBarCoeff`. -/
+/-- The function-valued defining formula used to differentiate {name}`delBarCoeff`. -/
 private theorem delBarCoeff_eq_fun (u : Finset ι → (ι → ℂ) → F) (I : Finset ι) :
     delBarCoeff u I = fun z ↦ ∑ j ∈ I, (-1 : ℂ) ^ #{i ∈ I | i < j} •
       conjWirtingerDeriv (u (I.erase j)) z (Pi.single j 1) :=
   funext (delBarCoeff_def u I)
 
-/-- The coefficient of `bar∂ u` indexed by the empty set vanishes. -/
+/-- The coefficient of $`\bar\partial u` indexed by the empty set vanishes. -/
 @[simp]
 theorem delBarCoeff_empty (u : Finset ι → (ι → ℂ) → F) : delBarCoeff u ∅ = 0 := by
   ext z
   simp [delBarCoeff_def]
 
-/-- A singleton coefficient of `bar∂ u` is a conjugate coordinate derivative of `u ∅`. -/
+/-- A singleton coefficient of $`\bar\partial u` is a conjugate coordinate derivative of
+$`u \emptyset`. -/
 @[simp]
 theorem delBarCoeff_singleton (u : Finset ι → (ι → ℂ) → F) (j : ι) (z : ι → ℂ) :
     delBarCoeff u {j} z = conjWirtingerDeriv (u ∅) z (Pi.single j 1) := by
   simp [delBarCoeff_def, Finset.filter_singleton]
 
-/-- A two-element coefficient of `bar∂ u` is the difference of two coordinate derivatives. -/
+/-- A two-element coefficient of $`\bar\partial u` is the difference of two coordinate derivatives.
+-/
 theorem delBarCoeff_pair (u : Finset ι → (ι → ℂ) → F) {a b : ι} (hab : a < b) (z : ι → ℂ) :
     delBarCoeff u {a, b} z = conjWirtingerDeriv (u {b}) z (Pi.single a 1) -
       conjWirtingerDeriv (u {a}) z (Pi.single b 1) := by
@@ -117,13 +131,14 @@ theorem delBarCoeff_pair (u : Finset ι → (ι → ℂ) → F) {a b : ι} (hab 
     Finset.erase_insert_of_ne hab.ne, Finset.erase_singleton]
   simp [Finset.filter_insert, Finset.filter_singleton, hab, hab.not_gt, sub_eq_add_neg]
 
-/-- `bar∂` of the zero form vanishes. -/
+/-- $`\bar\partial` of the zero form vanishes. -/
 @[simp]
 theorem delBarCoeff_zero : delBarCoeff (0 : Finset ι → (ι → ℂ) → F) = 0 := by
   ext I z
   simp [delBarCoeff_def]
 
-/-- The coefficient of `bar∂ u` at `z` only depends on the germs at `z` of the coefficients. -/
+/-- The coefficient of $`\bar\partial u` at {lean}`z` only depends on the germs at {lean}`z` of the
+coefficients. -/
 theorem delBarCoeff_congr {u w : Finset ι → (ι → ℂ) → F} {I : Finset ι} {z : ι → ℂ}
     (h : ∀ j ∈ I, u (I.erase j) =ᶠ[𝓝 z] w (I.erase j)) :
     delBarCoeff u I z = delBarCoeff w I z :=
@@ -158,7 +173,7 @@ theorem delBarCoeff_eq_alternatizeUncurryFin {k : ℕ}
   rw [RelIso.coe_fn_toEquiv, coe_orderIsoOfFin_apply, card_filter_lt_orderEmbOfFin,
     hcoeff.conjWirtingerDeriv_eq]
 
-/-- `bar∂` is additive on forms whose coefficients are real-differentiable. -/
+/-- $`\bar\partial` is additive on forms whose coefficients are real-differentiable. -/
 theorem delBarCoeff_add {u w : Finset ι → (ι → ℂ) → F} {I : Finset ι} {z : ι → ℂ}
     (hu : ∀ j ∈ I, DifferentiableAt ℝ (u (I.erase j)) z)
     (hw : ∀ j ∈ I, DifferentiableAt ℝ (w (I.erase j)) z) :
@@ -167,7 +182,8 @@ theorem delBarCoeff_add {u w : Finset ι → (ι → ℂ) → F} {I : Finset ι}
   refine Finset.sum_congr rfl fun j hj ↦ ?_
   rw [Pi.add_apply, conjWirtingerDeriv_add (hu j hj) (hw j hj), _root_.add_apply]
 
-/-- `bar∂` commutes with subtraction of forms whose coefficients are real-differentiable. -/
+/-- $`\bar\partial` commutes with subtraction of forms whose coefficients are real-differentiable.
+-/
 theorem delBarCoeff_sub {u w : Finset ι → (ι → ℂ) → F} {I : Finset ι} {z : ι → ℂ}
     (hu : ∀ j ∈ I, DifferentiableAt ℝ (u (I.erase j)) z)
     (hw : ∀ j ∈ I, DifferentiableAt ℝ (w (I.erase j)) z) :
@@ -176,28 +192,29 @@ theorem delBarCoeff_sub {u w : Finset ι → (ι → ℂ) → F} {I : Finset ι}
   refine Finset.sum_congr rfl fun j hj ↦ ?_
   rw [Pi.sub_apply, conjWirtingerDeriv_sub (hu j hj) (hw j hj), _root_.sub_apply]
 
-/-- `bar∂` commutes with constant complex scaling. -/
+/-- $`\bar\partial` commutes with constant complex scaling. -/
 theorem delBarCoeff_const_smul (c : ℂ) {u : Finset ι → (ι → ℂ) → F} {I : Finset ι}
     {z : ι → ℂ} : delBarCoeff (c • u) I z = c • delBarCoeff u I z := by
   simp only [delBarCoeff_def, Finset.smul_sum]
   refine Finset.sum_congr rfl fun j _ ↦ ?_
   rw [Pi.smul_apply, conjWirtingerDeriv_const_smul, _root_.smul_apply, smul_comm]
 
-/-- `bar∂` commutes with negation. -/
+/-- $`\bar\partial` commutes with negation. -/
 theorem delBarCoeff_neg {u : Finset ι → (ι → ℂ) → F} {I : Finset ι} {z : ι → ℂ} :
     delBarCoeff (-u) I z = -delBarCoeff u I z := by
   rw [← neg_one_smul ℂ u, delBarCoeff_const_smul, neg_one_smul]
 
-/-- `bar∂` of a form whose coefficients are `C^(m+1)` at `z` has `C^m` coefficients at `z`. -/
+/-- $`\bar\partial` of a form whose coefficients are $`C^{m+1}` at {lean}`z` has $`C^m` coefficients
+at {lean}`z`. -/
 theorem contDiffAt_delBarCoeff {u : Finset ι → (ι → ℂ) → F} {I : Finset ι} {z : ι → ℂ}
     {m n : WithTop ℕ∞} (hu : ∀ j ∈ I, ContDiffAt ℝ n (u (I.erase j)) z) (hmn : m + 1 ≤ n) :
     ContDiffAt ℝ m (delBarCoeff u I) z := by
   rw [delBarCoeff_eq_fun]
   exact ContDiffAt.sum fun j hj ↦ ((hu j hj).conjWirtingerDeriv_apply hmn _).const_smul _
 
-/-- For a form with `C²` coefficients, the conjugate Wirtinger derivative of a coefficient of
-`bar∂ u` is the alternating sum of the second conjugate Wirtinger derivatives of the
-coefficients of `u`. -/
+/-- For a form with $`C^2` coefficients, the conjugate Wirtinger derivative of a coefficient of
+$`\bar\partial u` is the alternating sum of the second conjugate Wirtinger derivatives of the
+coefficients of {lean}`u`. -/
 private theorem conjWirtingerDeriv_delBarCoeff_apply {u : Finset ι → (ι → ℂ) → F}
     {J : Finset ι} {z : ι → ℂ} (hu : ∀ i ∈ J, ContDiffAt ℝ 2 (u (J.erase i)) z) (v : ι → ℂ) :
     conjWirtingerDeriv (delBarCoeff u J) z v =
@@ -214,9 +231,9 @@ private theorem conjWirtingerDeriv_delBarCoeff_apply {u : Finset ι → (ι → 
   rw [conjWirtingerDeriv_eq_sum_smul hD, _root_.sum_apply]
   simp only [_root_.smul_apply]
 
-/-- **`bar∂ bar∂ = 0`.** For a coordinate `(0,q)`-form whose coefficients indexed by `I` with two
-distinct elements removed are `C²` at `z`, the coefficient of `d(conj z)_I` in `bar∂ bar∂ u`
-vanishes at `z`. -/
+/-- *$`\bar\partial \bar\partial = 0`.* For a coordinate $`(0,q)`-form whose coefficients indexed by
+{name}`I` with two distinct elements removed are $`C^2` at {lean}`z`, the coefficient of
+$`d(\operatorname{conj}(z))_I` in $`\bar\partial \bar\partial u` vanishes at {lean}`z`. -/
 theorem delBarCoeff_delBarCoeff {u : Finset ι → (ι → ℂ) → F} {I : Finset ι} {z : ι → ℂ}
     (hu : ∀ j ∈ I, ∀ i ∈ I.erase j, ContDiffAt ℝ 2 (u ((I.erase j).erase i)) z) :
     delBarCoeff (delBarCoeff u) I z = 0 := by

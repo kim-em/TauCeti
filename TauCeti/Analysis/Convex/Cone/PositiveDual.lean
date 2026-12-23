@@ -7,29 +7,33 @@ module
 
 public import Mathlib.Analysis.Convex.Cone.Dual
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monotone continuous functionals determine a closed order
 
-Let `E` be a locally convex real topological vector space with a partial order compatible with
-its module structure, whose positive cone `{x | 0 ≤ x}` is closed. Farkas' lemma
-(`ProperCone.hyperplane_separation_point`) separates a point outside this cone from the cone by a
-continuous linear functional that is nonnegative on it, that is, by a monotone one. Consequently
-`x ≤ y` exactly when `f x ≤ f y` for every monotone continuous linear functional `f`, and such
-functionals separate the points of `E`. When `E` is moreover finite-dimensional, evaluation at the
-monotone functionals is an injective linear map, hence a closed embedding, so convergence in `E` is
-detected by the monotone functionals.
+Let $`E` be a locally convex real topological vector space with a partial order compatible with its
+module structure, whose positive cone {lean}`{x | 0 ≤ x}` is closed. Farkas' lemma
+({name}`ProperCone.hyperplane_separation_point`) separates a point outside this cone from the cone
+by a continuous linear functional that is nonnegative on it, that is, by a monotone one.
+Consequently $`x \le y` exactly when $`f x \le f y` for every monotone continuous linear functional
+$`f`, and such functionals separate the points of $`E`. When $`E` is moreover finite-dimensional,
+evaluation at the monotone functionals is an injective linear map, hence a closed embedding, so
+convergence in $`E` is detected by the monotone functionals.
 
 This reduces statements about vectors with nonnegative coordinates in an ordered space to
 statements about nonnegative real numbers, one monotone functional at a time.
 
 ## Main results
 
-* `TauCeti.le_iff_forall_monotone_dual_le`: `x ≤ y` if and only if `f x ≤ f y` for every
-  monotone continuous linear functional `f`.
-* `TauCeti.eq_iff_forall_monotone_dual_eq`: monotone continuous linear functionals separate points.
-* `TauCeti.tendsto_iff_forall_monotone_dual`: in finite dimension, `f → c` if and only if
-  `φ ∘ f → φ c` for every monotone continuous linear functional `φ`.
+* {forward}`TauCeti.le_iff_forall_monotone_dual_le`: $`x \le y` if and only if $`f x \le f y` for
+  every monotone continuous linear functional $`f`.
+* {forward}`TauCeti.eq_iff_forall_monotone_dual_eq`: monotone continuous linear functionals separate
+  points.
+* {forward}`TauCeti.tendsto_iff_forall_monotone_dual`: in finite dimension, $`f \to c` if and only
+  if $`\varphi \circ f \to \varphi c` for every monotone continuous linear functional $`\varphi`.
 -/
 
 public section
@@ -42,9 +46,9 @@ variable {E : Type*} [TopologicalSpace E] [AddCommGroup E] [IsTopologicalAddGrou
   [Module ℝ E] [ContinuousSMul ℝ E] [LocallyConvexSpace ℝ E] [PartialOrder E]
   [IsOrderedAddMonoid E] [PosSMulMono ℝ E] [OrderClosedTopology E] {x y : E}
 
-/-- **Closed orders are determined by monotone functionals.** In a locally convex real ordered
-vector space with closed positive cone, `x ≤ y` if and only if `f x ≤ f y` for every monotone
-continuous linear functional `f`. -/
+/-- *Closed orders are determined by monotone functionals.* In a locally convex real ordered
+vector space with closed positive cone, $`x \le y` if and only if $`f x \le f y` for every monotone
+continuous linear functional $`f`. -/
 theorem le_iff_forall_monotone_dual_le :
     x ≤ y ↔ ∀ f : StrongDual ℝ E, Monotone f → f x ≤ f y := by
   refine ⟨fun hxy f hf ↦ hf hxy, fun h ↦ ?_⟩
@@ -55,7 +59,7 @@ theorem le_iff_forall_monotone_dual_le :
   refine (h f <| (monotone_iff_map_nonneg f).2 fun z hz ↦ hf z ?_).not_gt (by simpa using hfyx)
   exact ProperCone.mem_nonneg.2 hz
 
-/-- **Monotone functionals separate points.** In a locally convex real ordered vector space with
+/-- *Monotone functionals separate points.* In a locally convex real ordered vector space with
 closed positive cone, two vectors are equal if and only if every monotone continuous linear
 functional agrees on them. -/
 theorem eq_iff_forall_monotone_dual_eq :
@@ -64,9 +68,10 @@ theorem eq_iff_forall_monotone_dual_eq :
     le_antisymm (le_iff_forall_monotone_dual_le.2 fun f hf ↦ (h f hf).le)
       (le_iff_forall_monotone_dual_le.2 fun f hf ↦ (h f hf).ge)⟩
 
-/-- **Monotone functionals detect convergence in finite dimension.** In a finite-dimensional
-locally convex real ordered vector space with closed positive cone, `f` tends to `c` along `l` if
-and only if `φ ∘ f` tends to `φ c` for every monotone continuous linear functional `φ`. -/
+/-- *Monotone functionals detect convergence in finite dimension.* In a finite-dimensional locally
+convex real ordered vector space with closed positive cone, {lean}`f` tends to {lean}`c` along
+{lean}`l` if and only if $`\varphi \circ f` tends to $`\varphi c` for every monotone continuous
+linear functional $`\varphi`. -/
 theorem tendsto_iff_forall_monotone_dual [FiniteDimensional ℝ E] {α : Type*} {l : Filter α}
     {f : α → E} {c : E} :
     Tendsto f l (𝓝 c) ↔
