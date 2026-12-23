@@ -18,157 +18,188 @@ import TauCeti.Analysis.Distribution.TestFunction.Transport.Tensor
 import TauCeti.Analysis.LocallyConvex.CompactConvergence
 import TauCeti.Analysis.Normed.Module.Complexification
 import TauCeti.Topology.MetricSpace.Pseudo.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Schwartz kernel theorem on open sets
 
-Let `Ω ⊆ E` and `O ⊆ D` be open sets of finite-dimensional real normed spaces and let `B` be a
-complex bilinear map on the complex test functions `𝓓(Ω, ℂ) × 𝓓(O, ℂ)`, with values in a complex
-Banach space `F`, which is continuous on each pair of compact sets: for compact sets `K₁ ⊆ Ω` and
-`K₂ ⊆ O` there are `C` and `k` with `‖B φ ψ‖ ≤ C N_k(φ) N_k(ψ)` for `φ` supported in `K₁` and `ψ`
-supported in `K₂`, where `N_k` is the `C^k` seminorm. Then there is exactly one continuous linear
-map `T` on the complex test functions on `Ω × O` with
+Let $`\Omega \subseteq E` and $`O \subseteq D` be open sets of finite-dimensional real normed spaces
+and let $`B` be a complex bilinear map on the complex test functions
+$`\mathcal{D}(\Omega, \mathbb{C}) \times \mathcal{D}(O, \mathbb{C})`, with values in a complex
+Banach space $`F`, which is continuous on each pair of compact sets: for compact sets
+$`K_1 \subseteq \Omega` and $`K_2 \subseteq O` there are $`C` and $`k` with
+$`\|B \varphi \psi\| \le C N_k(\varphi) N_k(\psi)` for $`\varphi` supported in $`K_1` and $`\psi`
+supported in $`K_2`, where $`N_k` is the $`C^k` seminorm. Then there is exactly one continuous
+linear map $`T` on the complex test functions on $`\Omega \times O` with
 
-`T (φ ⊗ ψ) = B φ ψ`,
+$`T (\varphi \otimes \psi) = B \varphi \psi`,
 
-where `(φ ⊗ ψ)(x, y) = φ x * ψ y` is `TestFunction.tensor`
-(`LinearMap.existsUnique_schwartzKernel_testFunction`). This is the Schwartz kernel theorem in the
-form of the construction in Hörmander's proof, which first derives the estimate above from the
-continuity of the map `ψ ↦ B (·) ψ` from `𝓓(O)` to `𝓓'(Ω)`. For `F = ℂ` the kernel is an actual
-distribution `K ∈ 𝓓'(Ω × O, ℂ)`, acting on complex test functions through its complex-linear
-extension `Distribution.complexPairing` (`LinearMap.existsUnique_schwartzKernel_distribution`).
+where $`(\varphi \otimes \psi)(x, y) = \varphi(x) \cdot \psi(y)` is {name}`TestFunction.tensor`
+({forward}`LinearMap.existsUnique_schwartzKernel_testFunction`). This is the Schwartz kernel theorem
+in the form of the construction in Hörmander's proof, which first derives the estimate above from
+the continuity of the map $`\psi \mapsto B (\cdot) \psi` from $`\mathcal{D}(O)` to
+$`\mathcal{D}'(\Omega)`. For $`F = \mathbb{C}` the kernel is an actual distribution
+$`K \in \mathcal{D}'(\Omega \times O, \mathbb{C})`, acting on complex test functions through its
+complex-linear extension {name}`Distribution.complexPairing`
+({forward}`LinearMap.existsUnique_schwartzKernel_distribution`).
 
-These two theorems take the estimate as a hypothesis, which is equivalent to `B` being continuous
-in each variable for the topologies of test functions. If `B` is separately continuous, its
-restriction to functions supported in `K₁` and `K₂` is a separately continuous bilinear map on two
-Fréchet spaces, which has finite order (`LinearMap.exists_bound_supportedIn_of_continuous`,
-through the Banach–Steinhaus theorem). Conversely, the estimate makes `B` continuous in each
-variable, since a test function `ψ` is supported in the compact set `tsupport ψ`
-(`LinearMap.continuous_apply_left_of_bound`, `LinearMap.continuous_apply_right_of_bound`). The
-forms of the theorem for separately continuous `B` are
-`LinearMap.existsUnique_schwartzKernel_testFunction_of_continuous` and
-`LinearMap.existsUnique_schwartzKernel_distribution_of_continuous`.
+These two theorems take the estimate as a hypothesis, which is equivalent to $`B` being continuous
+in each variable for the topologies of test functions. If $`B` is separately continuous, its
+restriction to functions supported in $`K_1` and $`K_2` is a separately continuous bilinear map on
+two Fréchet spaces, which has finite order
+({name}`LinearMap.exists_bound_supportedIn_of_continuous`, through the Banach–Steinhaus theorem).
+Conversely, the estimate makes $`B` continuous in each variable, since a test function $`\psi` is
+supported in the compact set $`\operatorname{tsupport}(\psi)`
+({name}`LinearMap.continuous_apply_left_of_bound`,
+{name}`LinearMap.continuous_apply_right_of_bound`). The forms of the theorem for separately
+continuous $`B` are {forward}`LinearMap.existsUnique_schwartzKernel_testFunction_of_continuous` and
+{forward}`LinearMap.existsUnique_schwartzKernel_distribution_of_continuous`.
 
-A real bilinear map `B` on the real test functions `𝓓(Ω, ℝ) × 𝓓(O, ℝ)` with values in a real
-Banach space `G`, under the same estimate, has a unique kernel `T ∈ 𝓓'(Ω × O, G)` with
-`T (φ ⊗ ψ) = B φ ψ` (`LinearMap.existsUnique_schwartzKernel_prodSMulCLM`). It is the real part of
-the kernel of the complex-bilinear extension of `B` with values in the complexification of `G`
-(`LinearMap.complexifyTestFunction`). If `B` is continuous in each variable it satisfies the
-estimate (`LinearMap.existsUnique_schwartzKernel_prodSMulCLM_of_continuous`).
+A real bilinear map $`B` on the real test functions
+$`\mathcal{D}(\Omega, \mathbb{R}) \times \mathcal{D}(O, \mathbb{R})` with values in a real Banach
+space $`G`, under the same estimate, has a unique kernel $`T \in \mathcal{D}'(\Omega \times O, G)`
+with $`T (\varphi \otimes \psi) = B \varphi \psi`
+({forward}`LinearMap.existsUnique_schwartzKernel_prodSMulCLM`). It is the real part of the kernel of
+the complex-bilinear extension of $`B` with values in the complexification of $`G`
+({name}`LinearMap.complexifyTestFunction`). If $`B` is continuous in each variable it satisfies the
+estimate ({forward}`LinearMap.existsUnique_schwartzKernel_prodSMulCLM_of_continuous`).
 
 ## Operators and their kernels
 
-A distribution `K` on an open set `V ⊇ Ω ×ˢ O` defines the operator
-`Distribution.kernelOperator hV K : 𝓓(O, ℝ) →ₗ[ℝ] 𝓓'(Ω, F)` by
+A distribution $`K` on an open set {forward_lean}`V ⊇ Ω ×ˢ O` defines the operator
+$`\operatorname{kernelOperator}(hV, K)`, a real-linear map from $`\mathcal{D}(O, \mathbb{R})` to
+$`\mathcal{D}'(\Omega, F)` by
 
-`⟨kernelOperator hV K ψ, φ⟩ = K (φ ⊗ ψ)`,
+$`\langle \operatorname{kernelOperator}(hV, K, \psi), \varphi\rangle = K(\varphi \otimes \psi)`,
 
-where `(φ ⊗ ψ)(x, y) = ψ y • φ x` is `TestFunction.prodSMulCLM ψ hV φ`. It is continuous for the
-weak topology of `𝓓'(Ω, F)`: each `ψ ↦ kernelOperator hV K ψ φ` is continuous
-(`Distribution.continuous_kernelOperator_apply`), and for `V = Ω ×ˢ O` it determines `K`
-(`Distribution.kernelOperator_injective`). When `F` is locally convex it is continuous for the
-topology of `𝓓'(Ω, F)` itself, uniform convergence on compact sets of test functions
-(`Distribution.continuous_kernelOperator`), so it is a continuous linear map
-(`Distribution.kernelOperatorCLM`). On the Fréchet space of test functions supported in a compact
-set `L ⊆ O`, the functionals `ψ ↦ K (φ ⊗ ψ)` with `φ` in a compact set `C` are pointwise bounded,
-hence equicontinuous by the Banach–Steinhaus theorem, so `K (φ ⊗ ψ) → 0` uniformly for `φ ∈ C` as
-`ψ → 0`; the universal property of the topology of test functions
-(`TestFunction.continuous_iff_continuous_comp`) gives continuity on all of `𝓓(O, ℝ)`.
+where $`(\varphi \otimes \psi)(x, y) = \psi y \cdot \varphi x` is
+$`\operatorname{prodSMulCLM}(\psi, hV, \varphi)`. It is continuous for the weak topology of
+$`\mathcal{D}'(\Omega, F)`: each $`\psi \mapsto \operatorname{kernelOperator}(hV, K, \psi, \varphi)`
+is continuous ({forward}`Distribution.continuous_kernelOperator_apply`), and for
+{forward_lean}`V = Ω ×ˢ O` it determines $`K` ({forward}`Distribution.kernelOperator_injective`).
+When $`F` is locally convex it is continuous for the topology of $`\mathcal{D}'(\Omega, F)` itself,
+uniform convergence on compact sets of test functions
+({forward}`Distribution.continuous_kernelOperator`), so it is a continuous linear map
+({forward}`Distribution.kernelOperatorCLM`). On the Fréchet space of test functions supported in a
+compact set $`L \subseteq O`, the functionals $`\psi \mapsto K (\varphi \otimes \psi)` with
+$`\varphi` in a compact set $`C` are pointwise bounded, hence equicontinuous by the Banach–Steinhaus
+theorem, so $`K (\varphi \otimes \psi) \to 0` uniformly for $`\varphi \in C` as $`\psi \to 0`; the
+universal property of the topology of test functions
+({name}`TestFunction.continuous_iff_continuous_comp`) gives continuity on all of
+$`\mathcal{D}(O, \mathbb{R})`.
 
 The Schwartz kernel theorem says that every such operator has a kernel: for a real Banach space
-`G`, a linear map `A : 𝓓(O, ℝ) →ₗ[ℝ] 𝓓'(Ω, G)` with every `ψ ↦ A ψ φ` continuous is
-`kernelOperator hV K` for exactly one `K ∈ 𝓓'(Ω × O, G)`
-(`LinearMap.existsUnique_kernelOperator_eq`), in particular every continuous linear map
-`𝓓(O, ℝ) →L[ℝ] 𝓓'(Ω, G)` (`ContinuousLinearMap.existsUnique_kernelOperator_eq`). For the proof,
-the real bilinear map `(φ, ψ) ↦ ⟨A ψ, φ⟩` is continuous in each variable, so
-`LinearMap.existsUnique_schwartzKernel_prodSMulCLM_of_continuous` supplies `K`. Together, the
-distributions on `Ω × O` and the continuous linear maps `𝓓(O, ℝ) →L[ℝ] 𝓓'(Ω, G)` correspond
-one-to-one through their kernels (`Distribution.kernelOperatorEquiv`).
+$`G`, a linear map $`A` from $`\mathcal{D}(O, \mathbb{R})` to $`\mathcal{D}'(\Omega, G)` over
+$`\mathbb{R}` with every $`\psi \mapsto A \psi \varphi` continuous is
+{forward}`Distribution.kernelOperator` of hV and $`K` for exactly one
+$`K \in \mathcal{D}'(\Omega \times O, G)` ({forward}`LinearMap.existsUnique_kernelOperator_eq`), in
+particular every continuous linear map from $`\mathcal{D}(O, \mathbb{R})` to
+$`\mathcal{D}'(\Omega, G)` over $`\mathbb{R}`
+({forward}`ContinuousLinearMap.existsUnique_kernelOperator_eq`). For the proof, the real bilinear
+map $`(\varphi, \psi) \mapsto \langle A \psi, \varphi\rangle` is continuous in each variable, so
+{forward}`LinearMap.existsUnique_schwartzKernel_prodSMulCLM_of_continuous` supplies $`K`. Together,
+the distributions on $`\Omega \times O` and the continuous linear maps from
+$`\mathcal{D}(O, \mathbb{R})` to $`\mathcal{D}'(\Omega, G)` over $`\mathbb{R}` correspond one-to-one
+through their kernels ({forward}`Distribution.kernelOperatorEquiv`).
 
-In the same way a continuous linear map `T : 𝓓(O, ℂ) → 𝓓'(Ω, ℂ)` on complex test functions has a
-unique kernel `K ∈ 𝓓'(Ω × O, ℂ)` with
+In the same way a continuous linear map
+$`T : \mathcal{D}(O, \mathbb{C}) \to \mathcal{D}'(\Omega, \mathbb{C})` on complex test functions has
+a unique kernel $`K \in \mathcal{D}'(\Omega \times O, \mathbb{C})` with
 
-`K (φ ⊗ ψ) = (T ψ) φ`
+$`K (\varphi \otimes \psi) = (T \psi) \varphi`
 
-(`ContinuousLinearMap.existsUnique_schwartzKernel`), its *Schwartz kernel*
-`ContinuousLinearMap.schwartzKernel`. The kernel depends linearly on `T` and determines it. The
-kernel of a transpose of `T`, a map `R : 𝓓(Ω, ℂ) → 𝓓'(O, ℂ)` with `(R φ) ψ = (T ψ) φ`, is the
-kernel of `T` with its two variables exchanged, and the kernel of a restriction of `T` to smaller
-open sets is the restriction of the kernel of `T`.
+({forward}`ContinuousLinearMap.existsUnique_schwartzKernel`), its _Schwartz kernel_
+{forward}`ContinuousLinearMap.schwartzKernel`. The kernel depends linearly on $`T` and determines
+it. The kernel of a transpose of $`T`, a map
+$`R : \mathcal{D}(\Omega, \mathbb{C}) \to \mathcal{D}'(O, \mathbb{C})` with
+$`(R \varphi) \psi = (T \psi) \varphi`, is the kernel of $`T` with its two variables exchanged, and
+the kernel of a restriction of $`T` to smaller open sets is the restriction of the kernel of $`T`.
 
 ## Proof
 
-The theorem is first proved for open sets of `ℝ^a × ℝ^b`, where test functions supported in small
-boxes are functions on a torus. For general `E` and `D`, linear coordinates `e₁ : E ≃ ℝ^a` and
-`e₂ : D ≃ ℝ^b` transport test functions, and with them tensor products and kernels, between the
-two settings. The coordinates are only used for continuity, so the theorem is first transported
-for separately continuous `B` (`LinearMap.existsUnique_schwartzKernel_testFunction_of_continuous`),
-and the estimate makes `B` separately continuous, since a test function `ψ` is supported in the
-compact set `tsupport ψ`.
+The theorem is first proved for open sets of $`\mathbb{R}^a \times \mathbb{R}^b`, where test
+functions supported in small boxes are functions on a torus. For general $`E` and $`D`, linear
+coordinates $`e_1 : E \simeq \mathbb{R}^a` and $`e_2 : D \simeq \mathbb{R}^b` transport test
+functions, and with them tensor products and kernels, between the two settings. The coordinates are
+only used for continuity, so the theorem is first transported for separately continuous $`B`
+({forward}`LinearMap.existsUnique_schwartzKernel_testFunction_of_continuous`), and the estimate
+makes $`B` separately continuous, since a test function $`\psi` is supported in the compact set
+$`\operatorname{tsupport}(\psi)`.
 
-On `ℝ^a × ℝ^b` the kernel is assembled from the kernels on small boxes supplied by
-`LinearMap.exists_schwartzKernel_supportedIn`. Call a box `closedBall x r ×ˢ closedBall y s` with
-`r, s < 1 / 2` *small*; its factors meet none of their nonzero integer translates, so the theorem
-on compact sets applies to it.
+On $`\mathbb{R}^a \times \mathbb{R}^b` the kernel is assembled from the kernels on small boxes
+supplied by {name}`LinearMap.exists_schwartzKernel_supportedIn`. Call a box
+$`\operatorname{closedBall}(x, r) \times \operatorname{closedBall}(y, s)` with $`r, s < 1 / 2`
+_small_; its factors meet none of their nonzero integer translates, so the theorem on compact sets
+applies to it.
 
-* **Uniqueness.** Two kernels of `B` on an open set `W ⊆ Ω × O` agree on every test supported in
-  the half-size box `closedBall x (r / 2) ×ˢ closedBall y (s / 2)` of a small box inside `W`, since
-  both restrict to the kernel on that half-size box. These half-size boxes form neighbourhoods
-  of every point of `W`, so the two kernels are equal by localization
-  (`AddMonoidHom.eq_zero_of_locally_vanishing`).
-* **Existence.** On each open box `ball x (r / 2) ×ˢ ball y (s / 2)` the kernel on the compact
-  half-size box is a kernel of `B`. By uniqueness these local kernels agree on overlaps, so they
-  glue to a continuous complex-linear map on `Ω × O`
-  (`Distribution.existsUnique_gluing_of_isScalarTower`). To evaluate it on `φ ⊗ ψ`, split `φ` and
-  `ψ` into finite sums of test functions supported in small balls
-  (`TestFunction.exists_sum_subordinate`); then
-  `φ ⊗ ψ = ∑ᵢ ∑ⱼ φᵢ ⊗ ψⱼ`, each term lies in one of the boxes, and bilinearity of `B` gives
-  `∑ᵢ ∑ⱼ B φᵢ ψⱼ = B φ ψ`.
+* *Uniqueness.* Two kernels of $`B` on an open set $`W \subseteq \Omega \times O` agree on every
+  test supported in the half-size box
+  $`\operatorname{closedBall}(x, r / 2) \times \operatorname{closedBall}(y, s / 2)` of a small box
+  inside $`W`, since both restrict to the kernel on that half-size box. These half-size boxes form
+  neighbourhoods of every point of $`W`, so the two kernels are equal by localization
+  ({name}`AddMonoidHom.eq_zero_of_locally_vanishing`).
+* *Existence.* On each open box
+  $`\operatorname{ball}(x, r / 2) \times \operatorname{ball}(y, s / 2)` the kernel on the compact
+  half-size box is a kernel of $`B`. By uniqueness these local kernels agree on overlaps, so they
+  glue to a continuous complex-linear map on $`\Omega \times O`
+  ({name}`Distribution.existsUnique_gluing_of_isScalarTower`). To evaluate it on
+  $`\varphi \otimes \psi`, split $`\varphi` and $`\psi` into finite sums of test functions supported
+  in small balls ({name}`TestFunction.exists_sum_subordinate`); then
+  $`\varphi \otimes \psi = \sum_i \sum_j \varphi_i \otimes \psi_j`, each term lies in one of the
+  boxes, and bilinearity of $`B` gives $`\sum_i \sum_j B(\varphi_i, \psi_j) = B(\varphi, \psi)`.
 
 ## Main declarations
 
-* `LinearMap.existsUnique_schwartzKernel_testFunction`: the Schwartz kernel theorem on open sets
-  of products `E × D` of finite-dimensional real normed spaces.
-* `LinearMap.existsUnique_schwartzKernel_distribution`: its form for complex-valued
+* {forward}`LinearMap.existsUnique_schwartzKernel_testFunction`: the Schwartz kernel theorem on open
+  sets of products $`E \times D` of finite-dimensional real normed spaces.
+* {forward}`LinearMap.existsUnique_schwartzKernel_distribution`: its form for complex-valued
   distributions.
-* `LinearMap.existsUnique_schwartzKernel_prodSMulCLM`: its form for real test functions and
+* {forward}`LinearMap.existsUnique_schwartzKernel_prodSMulCLM`: its form for real test functions and
   distributions with values in a real Banach space.
-* `LinearMap.existsUnique_schwartzKernel_testFunction_of_continuous`,
-  `LinearMap.existsUnique_schwartzKernel_distribution_of_continuous`,
-  `LinearMap.existsUnique_schwartzKernel_prodSMulCLM_of_continuous`: the same for bilinear maps
-  continuous in each variable.
+* {forward}`LinearMap.existsUnique_schwartzKernel_testFunction_of_continuous`,
+  {forward}`LinearMap.existsUnique_schwartzKernel_distribution_of_continuous`,
+  {forward}`LinearMap.existsUnique_schwartzKernel_prodSMulCLM_of_continuous`: the same for bilinear
+  maps continuous in each variable.
 
-* `Distribution.kernelOperator`: the operator `𝓓(O) → 𝓓'(Ω)` with kernel `K`, with
-  `Distribution.kernelOperator_apply`, `Distribution.continuous_kernelOperator_apply` and
-  `Distribution.kernelOperator_injective`.
-* `LinearMap.existsUnique_kernelOperator_eq`, `ContinuousLinearMap.existsUnique_kernelOperator_eq`:
-  the Schwartz kernel theorem for weakly continuous and for continuous linear maps
-  `𝓓(O, ℝ) → 𝓓'(Ω, G)`, for a real Banach space `G`.
-* `LinearMap.exists_kernelOperator_eq_iff`: the operators with a kernel are exactly the weakly
-  continuous ones.
-* `Distribution.continuous_kernelOperator`, `Distribution.kernelOperatorCLM`: the operator with a
-  kernel is continuous for the topology of `𝓓'(Ω, F)`, for a locally convex `F`.
-* `Distribution.kernelOperatorEquiv`: the linear equivalence between `𝓓'(Ω × O, G)` and the
-  continuous linear maps `𝓓(O, ℝ) →L[ℝ] 𝓓'(Ω, G)`, with the kernel of `A` characterized by
-  `Distribution.kernelOperatorEquiv_symm_apply_prodSMulCLM`.
-* `ContinuousLinearMap.existsUnique_schwartzKernel`: the Schwartz kernel theorem for continuous
-  linear maps `𝓓(O, ℂ) → 𝓓'(Ω, ℂ)` on complex test functions.
-* `ContinuousLinearMap.schwartzKernel`: the kernel of such a map, characterized by
-  `ContinuousLinearMap.complexPairing_schwartzKernel_tensor` and
-  `ContinuousLinearMap.eq_schwartzKernel_iff`; it determines the map
-  (`ContinuousLinearMap.schwartzKernel_injective`).
-* `ContinuousLinearMap.schwartzKernel_eq_transportCLM_of_complexPairing_eq`: the kernel of a
-  transpose is obtained by exchanging the two variables.
-* `ContinuousLinearMap.schwartzKernel_eq_restrictCLM_of_complexPairing_eq`: the kernel of a
+* {forward}`Distribution.kernelOperator`: the operator $`\mathcal{D}(O) \to \mathcal{D}'(\Omega)`
+  with kernel $`K`, with {forward}`Distribution.kernelOperator_apply`,
+  {forward}`Distribution.continuous_kernelOperator_apply` and
+  {forward}`Distribution.kernelOperator_injective`.
+* {forward}`LinearMap.existsUnique_kernelOperator_eq`,
+  {forward}`ContinuousLinearMap.existsUnique_kernelOperator_eq`: the Schwartz kernel theorem for
+  weakly continuous and for continuous linear maps
+  $`\mathcal{D}(O, \mathbb{R}) \to \mathcal{D}'(\Omega, G)`, for a real Banach space $`G`.
+* {forward}`LinearMap.exists_kernelOperator_eq_iff`: the operators with a kernel are exactly the
+  weakly continuous ones.
+* {forward}`Distribution.continuous_kernelOperator`, {forward}`Distribution.kernelOperatorCLM`: the
+  operator with a kernel is continuous for the topology of $`\mathcal{D}'(\Omega, F)`, for a locally
+  convex $`F`.
+* {forward}`Distribution.kernelOperatorEquiv`: the linear equivalence between
+  $`\mathcal{D}'(\Omega \times O, G)` and the continuous linear maps from
+  $`\mathcal{D}(O, \mathbb{R})` to $`\mathcal{D}'(\Omega, G)` over $`\mathbb{R}`, with the kernel of
+  $`A` characterized by {forward}`Distribution.kernelOperatorEquiv_symm_apply_prodSMulCLM`.
+* {forward}`ContinuousLinearMap.existsUnique_schwartzKernel`: the Schwartz kernel theorem for
+  continuous linear maps $`\mathcal{D}(O, \mathbb{C}) \to \mathcal{D}'(\Omega, \mathbb{C})` on
+  complex test functions.
+* {forward}`ContinuousLinearMap.schwartzKernel`: the kernel of such a map, characterized by
+  {forward}`ContinuousLinearMap.complexPairing_schwartzKernel_tensor` and
+  {forward}`ContinuousLinearMap.eq_schwartzKernel_iff`; it determines the map
+  ({forward}`ContinuousLinearMap.schwartzKernel_injective`).
+* {forward}`ContinuousLinearMap.schwartzKernel_eq_transportCLM_of_complexPairing_eq`: the kernel of
+  a transpose is obtained by exchanging the two variables.
+* {forward}`ContinuousLinearMap.schwartzKernel_eq_restrictCLM_of_complexPairing_eq`: the kernel of a
   restriction is the restriction of the kernel.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, Theorem 5.2.1 (the Schwartz kernel theorem) and its proof.
-* F. Trèves, *Topological Vector Spaces, Distributions and Kernels*, Academic Press, 1967,
-  Chapter 33 (the Banach–Steinhaus theorem) and Chapter 51 (the kernel theorem as an
-  isomorphism of `𝓓'(Ω × O)` with the continuous linear maps `𝓓(O) → 𝓓'(Ω)`).
+* F. Trèves, _Topological Vector Spaces, Distributions and Kernels_, Academic Press, 1967, Chapter
+  33 (the Banach–Steinhaus theorem) and Chapter 51 (the kernel theorem as an isomorphism of
+  $`\mathcal{D}'(\Omega \times O)` with the continuous linear maps
+  $`\mathcal{D}(O) \to \mathcal{D}'(\Omega)`).
 -/
 
 public section
@@ -186,8 +217,8 @@ variable {a b : Type*} [Fintype a] [Fintype b]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [CompleteSpace F]
   {Ω : Opens (a → ℝ)} {O : Opens (b → ℝ)} {B : 𝓓(Ω, ℂ) →ₗ[ℂ] 𝓓(O, ℂ) →ₗ[ℂ] F}
 
-/-- `S` is a kernel of `B` on tests on `W`: it takes the value `B φ ψ` on every test function on
-`W` of the form `(x, y) ↦ φ x * ψ y`. -/
+/-- {lean}`S` is a kernel of {lean}`B` on tests on {lean}`W`: it takes the value $`B \varphi \psi`
+on every test function on {lean}`W` of the form $`(x, y) \mapsto \varphi(x) \cdot \psi(y)`. -/
 private def IsKernelOn (B : 𝓓(Ω, ℂ) →ₗ[ℂ] 𝓓(O, ℂ) →ₗ[ℂ] F) {W : Opens ((a → ℝ) × (b → ℝ))}
     (S : 𝓓(W, ℂ) →L[ℂ] F) : Prop :=
   ∀ (φ : 𝓓(Ω, ℂ)) (ψ : 𝓓(O, ℂ)) (χ : 𝓓(W, ℂ)), (∀ p, χ p = φ p.1 * ψ p.2) → S χ = B φ ψ
@@ -202,7 +233,7 @@ private theorem coe_closedBallCompacts_subset {d : Type*} [Fintype d] {x : d →
     (closedBallCompacts x r' : Set (d → ℝ)) ⊆ U :=
   (closedBall_subset_closedBall hr).trans h
 
-/-- The centres and radii in `(0, 1 / 2)` of the closed balls contained in `U`. -/
+/-- The centres and radii in $`(0, 1 / 2)` of the closed balls contained in {lean}`U`. -/
 private abbrev SmallBall {d : Type*} [Fintype d] (U : Set (d → ℝ)) : Type _ :=
   {q : (d → ℝ) × ℝ // 0 < q.2 ∧ q.2 < 1 / 2 ∧ closedBall q.1 q.2 ⊆ U}
 
@@ -213,20 +244,21 @@ private theorem subset_iUnion_ball_smallBall {d : Type*} [Fintype d] {U : Set (d
     TauCeti.exists_pos_lt_closedBall_subset (hU.mem_nhds hx) one_half_pos
   exact mem_iUnion.2 ⟨⟨(x, r), hr₀, hr, hrU⟩, mem_ball_self (by positivity)⟩
 
-/-- The open ball of half the radius of a small ball in `U` lies in `U`. -/
+/-- The open ball of half the radius of a small ball in {lean}`U` lies in {lean}`U`. -/
 private theorem ball_smallBall_subset {d : Type*} [Fintype d] {U : Set (d → ℝ)} (i : SmallBall U) :
     ball i.val.1 (i.val.2 / 2) ⊆ U :=
   ball_subset_closedBall.trans ((closedBall_subset_closedBall (by linarith
       [i.property.1])).trans i.property.2.2)
 
-/-- The products of two small balls, in `Ω` and in `O`. -/
+/-- The products of two small balls, in {lean}`Ω` and in {lean}`O`. -/
 private abbrev SmallBox (Ω : Opens (a → ℝ)) (O : Opens (b → ℝ)) : Type _ :=
   SmallBall (Ω : Set (a → ℝ)) × SmallBall (O : Set (b → ℝ))
 
 omit [CompleteSpace F] in
-/-- A map on tests on `V = Ω × O` which takes the value `B φ ψ` on `φ ⊗ ψ` whenever `φ` and `ψ` are
-supported in open balls of half the radius of small balls takes this value on every `φ ⊗ ψ`: split
-`φ` and `ψ` into tests supported in such balls and use bilinearity. -/
+/-- A map on tests on $`V = \Omega \times O` which takes the value {lean}`B φ ψ` on
+$`\varphi \otimes \psi` whenever {lean}`φ` and {lean}`ψ` are supported in open balls of half the
+radius of small balls takes this value on every $`\varphi \otimes \psi`: split {lean}`φ` and
+{lean}`ψ` into tests supported in such balls and use bilinearity. -/
 private theorem apply_tensor_of_forall_smallBall {V : Opens ((a → ℝ) × (b → ℝ))}
     (hV : (Ω : Set (a → ℝ)) ×ˢ (O : Set (b → ℝ)) ⊆ V) (S : 𝓓(V, ℂ) →L[ℂ] F)
     (hS : ∀ (i : SmallBall (Ω : Set (a → ℝ))) (j : SmallBall (O : Set (b → ℝ))) (φ : 𝓓(Ω, ℂ))
@@ -258,9 +290,9 @@ variable (hB : ∀ (K₁ : Compacts (a → ℝ)) (K₂ : Compacts (b → ℝ)) (
         ContDiffMapSupportedIn.supSeminorm ℂ _ ℂ ⊤ K₂ k ψ)
 include hB
 
-/-- The kernel of `B` on the half-size box of a small box, from the theorem on compact sets: it
-represents `B` there, and every kernel of `B` on a test space containing the small box restricts
-to it. -/
+/-- The kernel of {lean}`B` on the half-size box of a small box, from the theorem on compact sets:
+it represents {lean}`B` there, and every kernel of {lean}`B` on a test space containing the small
+box restricts to it. -/
 private theorem exists_kernel_halfBox {x : a → ℝ} {y : b → ℝ} {r s : ℝ} (hr₀ : 0 < r)
     (hr : r < 1 / 2) (hs₀ : 0 < s) (hs : s < 1 / 2) (hxΩ : closedBall x r ⊆ Ω)
     (hyO : closedBall y s ⊆ O) :
@@ -309,7 +341,8 @@ private theorem exists_kernel_halfBox {x : a → ℝ} {y : b → ℝ} {r s : ℝ
     ext p
     simp [hKK]
 
-/-- **Uniqueness of kernels.** Two kernels of `B` on an open subset of `Ω × O` are equal. -/
+/-- *Uniqueness of kernels.* Two kernels of {lean}`B` on an open subset of $`\Omega \times O` are
+equal. -/
 private theorem eq_of_isKernelOn {W : Opens ((a → ℝ) × (b → ℝ))}
     (hWΩ : (W : Set ((a → ℝ) × (b → ℝ))) ⊆ (Ω : Set (a → ℝ)) ×ˢ (O : Set (b → ℝ)))
     {S S' : 𝓓(W, ℂ) →L[ℂ] F} (hS : IsKernelOn B S) (hS' : IsKernelOn B S') : S = S' := by
@@ -332,8 +365,8 @@ private theorem eq_of_isKernelOn {W : Opens ((a → ℝ) × (b → ℝ))}
   have hΦ' := hΦ.trans (prod_mono ball_subset_closedBall ball_subset_closedBall)
   simpa [sub_eq_zero] using (hT S hrW hS Φ hΦ').trans (hT S' hrW hS' Φ hΦ').symm
 
-/-- **Kernels on open boxes.** On the open box `ball x (r / 2) ×ˢ ball y (s / 2)` of a small box,
-`B` has a kernel. -/
+/-- *Kernels on open boxes.* On the open box {lean}`ball x (r / 2) ×ˢ ball y (s / 2)` of a small
+box, {lean}`B` has a kernel. -/
 private theorem exists_isKernelOn_box {x : a → ℝ} {y : b → ℝ} {r s : ℝ} (hr₀ : 0 < r)
     (hr : r < 1 / 2) (hs₀ : 0 < s) (hs : s < 1 / 2) (hxΩ : closedBall x r ⊆ Ω)
     (hyO : closedBall y s ⊆ O) {U : Opens ((a → ℝ) × (b → ℝ))}
@@ -393,8 +426,8 @@ private theorem exists_isKernelOn_box {x : a → ℝ} {y : b → ℝ} {r s : ℝ
   exact congrArg₂ (B · ·) (TestFunction.ext fun _ ↦ by simp) (TestFunction.ext fun _ ↦ by simp)
 
 variable (B) in
-/-- The Schwartz kernel theorem on open sets of `ℝ^a × ℝ^b`, under the estimate `hB`, from the
-kernels on small boxes. -/
+/-- The Schwartz kernel theorem on open sets of $`\mathbb{R}^a \times \mathbb{R}^b`, under the
+estimate {lean}`hB`, from the kernels on small boxes. -/
 private theorem existsUnique_schwartzKernel_testFunction_pi {V : Opens ((a → ℝ) × (b → ℝ))}
     (hV : (V : Set ((a → ℝ) × (b → ℝ))) = (Ω : Set (a → ℝ)) ×ˢ (O : Set (b → ℝ))) :
     ∃! T : 𝓓(V, ℂ) →L[ℂ] F, ∀ (φ : 𝓓(Ω, ℂ)) (ψ : 𝓓(O, ℂ)),
@@ -464,11 +497,12 @@ variable {E D : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddComm
   {B : 𝓓(Ω, ℂ) →ₗ[ℂ] 𝓓(O, ℂ) →ₗ[ℂ] F}
 
 variable (B) in
-/-- **The Schwartz kernel theorem for separately continuous bilinear maps.** Let `B` be a complex
-bilinear map on the complex test functions on open sets `Ω ⊆ E` and `O ⊆ D` of finite-dimensional
-real normed spaces, with values in a complex Banach space, which is continuous in each variable.
-Then there is a unique continuous linear map `T` on the complex test functions on `V = Ω × O` with
-`T (φ ⊗ ψ) = B φ ψ` for all `φ` and `ψ`. -/
+/-- *The Schwartz kernel theorem for separately continuous bilinear maps.* Let {lean}`B` be a
+complex bilinear map on the complex test functions on open sets $`\Omega \subseteq E` and
+$`O \subseteq D` of finite-dimensional real normed spaces, with values in a complex Banach space,
+which is continuous in each variable. Then there is a unique continuous linear map $`T` on the
+complex test functions on $`V = \Omega \times O` with $`T (\varphi \otimes \psi) = B \varphi \psi`
+for all $`\varphi` and $`\psi`. -/
 theorem existsUnique_schwartzKernel_testFunction_of_continuous
     (h₁ : ∀ ψ, Continuous fun φ ↦ B φ ψ) (h₂ : ∀ φ, Continuous (B φ))
     {V : Opens (E × D)} (hV : (V : Set (E × D)) = (Ω : Set E) ×ˢ (O : Set D)) :
@@ -519,12 +553,14 @@ theorem existsUnique_schwartzKernel_testFunction_of_continuous
     exact congr_arg T (TestFunction.ext fun _ ↦ by simp)
 
 variable (B) in
-/-- **The Schwartz kernel theorem on open sets.** Let `B` be a complex bilinear map on the complex
-test functions on open sets `Ω ⊆ E` and `O ⊆ D` of finite-dimensional real normed spaces, with
-values in a complex Banach space, such that for all compact sets `K₁ ⊆ Ω` and `K₂ ⊆ O` some `C`
-and `k` give `‖B φ ψ‖ ≤ C N_k(φ) N_k(ψ)` for `φ` supported in `K₁` and `ψ` supported in `K₂`.
-Then there is a unique continuous linear map `T` on the complex test functions on `V = Ω × O` with
-`T (φ ⊗ ψ) = B φ ψ` for all `φ` and `ψ`. -/
+/-- *The Schwartz kernel theorem on open sets.* Let {lean}`B` be a complex bilinear map on the
+complex test functions on open sets $`\Omega \subseteq E` and $`O \subseteq D` of finite-dimensional
+real normed spaces, with values in a complex Banach space, such that for all compact sets
+$`K_1 \subseteq \Omega` and $`K_2 \subseteq O` some $`C` and $`k` give
+$`\|B \varphi \psi\| \le C N_k(\varphi) N_k(\psi)` for $`\varphi` supported in $`K_1` and $`\psi`
+supported in $`K_2`. Then there is a unique continuous linear map $`T` on the complex test functions
+on $`V = \Omega \times O` with $`T (\varphi \otimes \psi) = B \varphi \psi` for all $`\varphi` and
+$`\psi`. -/
 theorem existsUnique_schwartzKernel_testFunction
     (hB : ∀ (K₁ : Compacts E) (K₂ : Compacts D) (hK₁ : (K₁ : Set E) ⊆ Ω)
       (hK₂ : (K₂ : Set D) ⊆ O), ∃ (C : ℝ) (k : ℕ), ∀ φ ψ,
@@ -538,11 +574,13 @@ theorem existsUnique_schwartzKernel_testFunction
   existsUnique_schwartzKernel_testFunction_of_continuous B
     (continuous_apply_left_of_bound B hB) (continuous_apply_right_of_bound B hB) hV
 
-/-- **The Schwartz kernel theorem for distributions on open sets.** Let `B` be a complex bilinear
-form on the complex test functions on open sets `Ω ⊆ E` and `O ⊆ D` such that for all
-compact sets `K₁ ⊆ Ω` and `K₂ ⊆ O` some `C` and `k` give `|B φ ψ| ≤ C N_k(φ) N_k(ψ)` for `φ`
-supported in `K₁` and `ψ` supported in `K₂`. Then there is a unique complex-valued distribution
-`K` on `V = Ω × O` whose complex-linear extension takes the value `B φ ψ` on `φ ⊗ ψ`. -/
+/-- *The Schwartz kernel theorem for distributions on open sets.* Let {lean}`B` be a complex
+bilinear form on the complex test functions on open sets $`\Omega \subseteq E` and $`O \subseteq D`
+such that for all compact sets $`K_1 \subseteq \Omega` and $`K_2 \subseteq O` some $`C` and $`k`
+give $`|B \varphi \psi| \le C N_k(\varphi) N_k(\psi)` for $`\varphi` supported in $`K_1` and $`\psi`
+supported in $`K_2`. Then there is a unique complex-valued distribution $`K` on
+$`V = \Omega \times O` whose complex-linear extension takes the value $`B \varphi \psi` on
+$`\varphi \otimes \psi`. -/
 theorem existsUnique_schwartzKernel_distribution (B : 𝓓(Ω, ℂ) →ₗ[ℂ] 𝓓(O, ℂ) →ₗ[ℂ] ℂ)
     (hB : ∀ (K₁ : Compacts E) (K₂ : Compacts D) (hK₁ : (K₁ : Set E) ⊆ Ω)
       (hK₂ : (K₂ : Set D) ⊆ O), ∃ (C : ℝ) (k : ℕ), ∀ φ ψ,
@@ -567,11 +605,13 @@ theorem existsUnique_schwartzKernel_distribution (B : 𝓓(Ω, ℂ) →ₗ[ℂ] 
   rw [← Distribution.complexPairing_postcompCLM_ofRealCLM, h, ← hK,
     Distribution.complexPairing_postcompCLM_ofRealCLM]
 
-/-- **The Schwartz kernel theorem on open sets, for real test functions.** Let `B` be a real
-bilinear map on the real test functions on open sets `Ω ⊆ E` and `O ⊆ D`, with values in a real
-Banach space `G`, such that for all compact sets `K₁ ⊆ Ω` and `K₂ ⊆ O` some `C` and `k` give
-`‖B φ ψ‖ ≤ C N_k(φ) N_k(ψ)` for `φ` supported in `K₁` and `ψ` supported in `K₂`. Then there is a
-unique `G`-valued distribution `T` on `V = Ω × O` with `T (φ ⊗ ψ) = B φ ψ` for all `φ` and `ψ`. -/
+/-- *The Schwartz kernel theorem on open sets, for real test functions.* Let {lean}`B` be a real
+bilinear map on the real test functions on open sets $`\Omega \subseteq E` and $`O \subseteq D`,
+with values in a real Banach space {lean}`G`, such that for all compact sets $`K_1 \subseteq \Omega`
+and $`K_2 \subseteq O` some $`C` and $`k` give $`\|B \varphi \psi\| \le C N_k(\varphi) N_k(\psi)`
+for $`\varphi` supported in $`K_1` and $`\psi` supported in $`K_2`. Then there is a unique
+{lean}`G`-valued distribution $`T` on $`V = \Omega \times O` with
+$`T (\varphi \otimes \psi) = B \varphi \psi` for all $`\varphi` and $`\psi`. -/
 theorem existsUnique_schwartzKernel_prodSMulCLM {G : Type*} [NormedAddCommGroup G]
     [NormedSpace ℝ G] [CompleteSpace G] (B : 𝓓(Ω, ℝ) →ₗ[ℝ] 𝓓(O, ℝ) →ₗ[ℝ] G)
     (hB : ∀ (K₁ : Compacts E) (K₂ : Compacts D) (hK₁ : (K₁ : Set E) ⊆ Ω)
@@ -615,10 +655,11 @@ theorem existsUnique_schwartzKernel_prodSMulCLM {G : Type*} [NormedAddCommGroup 
 
 /-! ### Separately continuous bilinear maps -/
 
-/-- **The Schwartz kernel theorem for separately continuous bilinear forms.** A complex bilinear
-form on the complex test functions on open sets `Ω ⊆ E` and `O ⊆ D` which is continuous in each
-variable is given by a unique complex-valued distribution `K` on `V = Ω × O`: the complex-linear
-extension of `K` takes the value `B φ ψ` on `φ ⊗ ψ`. -/
+/-- *The Schwartz kernel theorem for separately continuous bilinear forms.* A complex bilinear form
+on the complex test functions on open sets $`\Omega \subseteq E` and $`O \subseteq D` which is
+continuous in each variable is given by a unique complex-valued distribution $`K` on
+$`V = \Omega \times O`: the complex-linear extension of $`K` takes the value $`B \varphi \psi` on
+$`\varphi \otimes \psi`. -/
 theorem existsUnique_schwartzKernel_distribution_of_continuous
     (B : 𝓓(Ω, ℂ) →ₗ[ℂ] 𝓓(O, ℂ) →ₗ[ℂ] ℂ) (h₁ : ∀ ψ, Continuous fun φ ↦ B φ ψ)
     (h₂ : ∀ φ, Continuous (B φ)) {V : Opens (E × D)}
@@ -627,10 +668,11 @@ theorem existsUnique_schwartzKernel_distribution_of_continuous
       K.complexPairing (φ.tensor ψ hV.symm.subset) = B φ ψ :=
   existsUnique_schwartzKernel_distribution B (exists_bound_ofSupportedIn_of_continuous B h₁ h₂) hV
 
-/-- **The Schwartz kernel theorem for separately continuous bilinear maps, for real test
-functions.** A real bilinear map on the real test functions on open sets `Ω ⊆ E` and `O ⊆ D`,
-with values in a real Banach space `G`, which is continuous in each variable is given by a unique
-`G`-valued distribution `T` on `V = Ω × O` with `T (φ ⊗ ψ) = B φ ψ` for all `φ` and `ψ`. -/
+/-- *The Schwartz kernel theorem for separately continuous bilinear maps, for real test functions.*
+A real bilinear map on the real test functions on open sets $`\Omega \subseteq E` and
+$`O \subseteq D`, with values in a real Banach space {lean}`G`, which is continuous in each variable
+is given by a unique {lean}`G`-valued distribution $`T` on $`V = \Omega \times O` with
+$`T (\varphi \otimes \psi) = B \varphi \psi` for all $`\varphi` and $`\psi`. -/
 theorem existsUnique_schwartzKernel_prodSMulCLM_of_continuous {G : Type*} [NormedAddCommGroup G]
     [NormedSpace ℝ G] [CompleteSpace G] (B : 𝓓(Ω, ℝ) →ₗ[ℝ] 𝓓(O, ℝ) →ₗ[ℝ] G)
     (h₁ : ∀ ψ, Continuous fun φ ↦ B φ ψ) (h₂ : ∀ φ, Continuous (B φ))
@@ -652,7 +694,7 @@ variable {E D : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddComm
   {F : Type*} [AddCommGroup F] [Module ℝ F] [TopologicalSpace F] [IsTopologicalAddGroup F]
   [ContinuousSMul ℝ F]
 
-/-- The distribution `φ ↦ K (φ ⊗ ψ)` on `Ω`. -/
+/-- The distribution $`\varphi \mapsto K (\varphi \otimes \psi)` on {lean}`Ω`. -/
 private def compProdSMul (hV : (Ω : Set E) ×ˢ (O : Set D) ⊆ V) (K : 𝓓'(V, F)) (ψ : 𝓓(O, ℝ)) :
     𝓓'(Ω, F) :=
   K.comp (prodSMulCLM ψ hV)
@@ -662,9 +704,11 @@ private theorem compProdSMul_apply (hV : (Ω : Set E) ×ˢ (O : Set D) ⊆ V) (K
     (ψ : 𝓓(O, ℝ)) (φ : 𝓓(Ω, ℝ)) : compProdSMul hV K ψ φ = K (prodSMulCLM ψ hV φ) :=
   (rfl)
 
-/-- The **operator with Schwartz kernel** `K`: a distribution `K` on an open set `V ⊇ Ω ×ˢ O`
-defines the linear map `𝓓(O, ℝ) → 𝓓'(Ω, F)` sending `ψ` to the distribution `φ ↦ K (φ ⊗ ψ)`,
-where `(φ ⊗ ψ)(x, y) = ψ y • φ x`. It is linear in `K`. -/
+/-- The *operator with Schwartz kernel* $`K`: a distribution $`K` on an open set
+{forward_lean}`V ⊇ Ω ×ˢ O` defines the linear map
+$`\mathcal{D}(O, \mathbb{R}) \to \mathcal{D}'(\Omega, F)` sending $`\psi` to the distribution
+$`\varphi \mapsto K (\varphi \otimes \psi)`, where
+$`(\varphi \otimes \psi)(x, y) = \psi y \cdot \varphi x`. It is linear in $`K`. -/
 def kernelOperator (hV : (Ω : Set E) ×ˢ (O : Set D) ⊆ V) :
     𝓓'(V, F) →ₗ[ℝ] 𝓓(O, ℝ) →ₗ[ℝ] 𝓓'(Ω, F) :=
   LinearMap.mk₂ ℝ (compProdSMul hV)
@@ -673,21 +717,22 @@ def kernelOperator (hV : (Ω : Set E) ×ˢ (O : Set D) ⊆ V) :
     (fun K ψ ψ' ↦ by ext φ; simp [compProdSMul_apply, prodSMulCLM_add])
     (fun c K ψ ↦ by ext φ; simp [compProdSMul_apply, prodSMulCLM_smul])
 
-/-- The operator with kernel `K` pairs `ψ` with `φ` to `K (φ ⊗ ψ)`. -/
+/-- The operator with kernel {lean}`K` pairs {lean}`ψ` with {lean}`φ` to
+$`K (\varphi \otimes \psi)`. -/
 @[simp]
 theorem kernelOperator_apply (hV : (Ω : Set E) ×ˢ (O : Set D) ⊆ V) (K : 𝓓'(V, F))
     (ψ : 𝓓(O, ℝ)) (φ : 𝓓(Ω, ℝ)) : kernelOperator hV K ψ φ = K (prodSMulCLM ψ hV φ) :=
   (rfl)
 
-/-- The operator with kernel `K` is continuous for the weak topology of distributions:
-`ψ ↦ ⟨kernelOperator hV K ψ, φ⟩` is continuous for every test function `φ`. -/
+/-- The operator with kernel {lean}`K` is continuous for the weak topology of distributions:
+{lean}`fun ψ ↦ kernelOperator hV K ψ φ` is continuous for every test function {lean}`φ`. -/
 theorem continuous_kernelOperator_apply (hV : (Ω : Set E) ×ˢ (O : Set D) ⊆ V) (K : 𝓓'(V, F))
     (φ : 𝓓(Ω, ℝ)) : Continuous fun ψ ↦ kernelOperator hV K ψ φ := by
   simp only [kernelOperator_apply]
   exact K.continuous.comp (continuous_prodSMulCLM_apply hV φ)
 
-/-- A distribution on `Ω ×ˢ O` is determined by its operator, since tensor products of test
-functions span a dense subspace (`TestFunction.ext_prodSMulCLM`). -/
+/-- A distribution on {forward_lean}`Ω ×ˢ O` is determined by its operator, since tensor products of
+test functions span a dense subspace ({name}`TestFunction.ext_prodSMulCLM`). -/
 theorem kernelOperator_injective [T2Space F]
     (hV : (V : Set (E × D)) = (Ω : Set E) ×ˢ (O : Set D)) :
     Function.Injective (kernelOperator (F := F) hV.symm.subset) := fun K K' h ↦
@@ -705,12 +750,14 @@ variable {E D : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   {V : Opens (E × D)}
   {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] [CompleteSpace G]
 
-/-- **The Schwartz kernel theorem.** Let `Ω ⊆ E` and `O ⊆ D` be open sets and let
-`A : 𝓓(O, ℝ) → 𝓓'(Ω, G)` be a linear map into the distributions with values in a real Banach space
-`G` which is continuous for the weak topology of distributions: `ψ ↦ ⟨A ψ, φ⟩` is continuous for
-every test function `φ` on `Ω`. Then there is a unique `G`-valued distribution `K` on
-`V = Ω × O`, the Schwartz kernel of `A`, with `⟨A ψ, φ⟩ = K (φ ⊗ ψ)`, that is,
-`A = kernelOperator hV K`. -/
+/-- *The Schwartz kernel theorem.* Let $`\Omega \subseteq E` and $`O \subseteq D` be open sets and
+let $`A : \mathcal{D}(O, \mathbb{R}) \to \mathcal{D}'(\Omega, G)` be a linear map into the
+distributions with values in a real Banach space {lean}`G` which is continuous for the weak topology
+of distributions: $`\psi \mapsto \langle A \psi, \varphi\rangle` is continuous for every test
+function $`\varphi` on {lean}`Ω`. Then there is a unique {lean}`G`-valued distribution $`K` on
+$`V = \Omega \times O`, the Schwartz kernel of {lean}`A`, with
+$`\langle A \psi, \varphi\rangle = K (\varphi \otimes \psi)`, that is,
+$`A = \operatorname{kernelOperator}(hV, K)`. -/
 theorem existsUnique_kernelOperator_eq (A : 𝓓(O, ℝ) →ₗ[ℝ] 𝓓'(Ω, G))
     (hA : ∀ φ, Continuous fun ψ ↦ A ψ φ)
     (hV : (V : Set (E × D)) = (Ω : Set E) ×ˢ (O : Set D)) :
@@ -726,8 +773,9 @@ theorem existsUnique_kernelOperator_eq (A : 𝓓(O, ℝ) →ₗ[ℝ] 𝓓'(Ω, G
     rw [kernelOperator_apply, hK, LinearMap.mk₂_apply]
   exact ⟨K, hKA, fun K' hK' ↦ kernelOperator_injective hV (hK'.trans hKA.symm)⟩
 
-/-- **The operators with a Schwartz kernel** are exactly the linear maps `𝓓(O, ℝ) → 𝓓'(Ω, G)`
-that are continuous for the weak topology of distributions. -/
+/-- *The operators with a Schwartz kernel* are exactly the linear maps
+$`\mathcal{D}(O, \mathbb{R}) \to \mathcal{D}'(\Omega, G)` that are continuous for the weak topology
+of distributions. -/
 theorem exists_kernelOperator_eq_iff (A : 𝓓(O, ℝ) →ₗ[ℝ] 𝓓'(Ω, G))
     (hV : (V : Set (E × D)) = (Ω : Set E) ×ˢ (O : Set D)) :
     (∃ K : 𝓓'(V, G), kernelOperator hV.symm.subset K = A) ↔
@@ -746,10 +794,11 @@ variable {E D : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [NormedAddCommGroup D] [NormedSpace ℝ D] [FiniteDimensional ℝ D] {Ω : Opens E} {O : Opens D}
   {V : Opens (E × D)}
 
-/-- **The Schwartz kernel theorem for continuous operators.** Every continuous linear map
-`A : 𝓓(O, ℝ) → 𝓓'(Ω, G)` into the distributions with values in a real Banach space `G`, for the
-topology of compact convergence on distributions, is the operator `kernelOperator hV K` of a unique
-`G`-valued distribution `K` on `V = Ω × O`. -/
+/-- *The Schwartz kernel theorem for continuous operators.* Every continuous linear map
+$`A : \mathcal{D}(O, \mathbb{R}) \to \mathcal{D}'(\Omega, G)` into the distributions with values in
+a real Banach space {lean}`G`, for the topology of compact convergence on distributions, is the
+operator $`\operatorname{kernelOperator}(hV, K)` of a unique {lean}`G`-valued distribution $`K` on
+$`V = \Omega \times O`. -/
 theorem existsUnique_kernelOperator_eq {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     [CompleteSpace G] (A : 𝓓(O, ℝ) →L[ℝ] 𝓓'(Ω, G))
     (hV : (V : Set (E × D)) = (Ω : Set E) ×ˢ (O : Set D)) :
@@ -765,9 +814,9 @@ variable (T S : 𝓓(O, ℂ) →L[ℂ] 𝓓'(Ω, ℂ))
   (hV : (V : Set (E × D)) = (Ω : Set E) ×ˢ (O : Set D))
 
 
-/-- The bilinear form `(φ, ψ) ↦ (T ψ) φ` of a continuous linear map `T` from test functions to
-distributions, with the distributions `T ψ` acting on complex test functions through their
-complex-linear extensions. It is continuous in each variable. -/
+/-- The bilinear form $`(\varphi, \psi) \mapsto (T \psi) \varphi` of a continuous linear map
+{lean}`T` from test functions to distributions, with the distributions $`T \psi` acting on complex
+test functions through their complex-linear extensions. It is continuous in each variable. -/
 private def pairing : 𝓓(Ω, ℂ) →ₗ[ℂ] 𝓓(O, ℂ) →ₗ[ℂ] ℂ :=
   LinearMap.mk₂ ℂ (fun φ ψ ↦ (T ψ).complexPairing φ) (fun _ _ _ ↦ map_add _ _ _)
     (fun _ _ _ ↦ map_smul _ _ _) (fun _ _ _ ↦ by simp) (fun _ _ _ ↦ by simp)
@@ -786,11 +835,12 @@ private theorem continuous_pairing_right (φ : 𝓓(Ω, ℂ)) : Continuous (pair
   ((Distribution.continuous_complexPairing_apply φ).comp T.continuous).congr fun ψ ↦
     (pairing_apply T φ ψ).symm
 
-/-- **The Schwartz kernel theorem.** A continuous linear map `T` from the complex test functions on
-an open set `O ⊆ D` to the complex-valued distributions on an open set `Ω ⊆ E` has a unique
-*kernel*: a complex-valued distribution `K` on `V = Ω × O` with `K (φ ⊗ ψ) = (T ψ) φ` for all
-complex test functions `φ` on `Ω` and `ψ` on `O`, where both distributions act on complex test
-functions through their complex-linear extensions. -/
+/-- *The Schwartz kernel theorem.* A continuous linear map {lean}`T` from the complex test functions
+on an open set $`O \subseteq D` to the complex-valued distributions on an open set
+$`\Omega \subseteq E` has a unique _kernel_: a complex-valued distribution $`K` on
+$`V = \Omega \times O` with $`K (\varphi \otimes \psi) = (T \psi) \varphi` for all complex test
+functions $`\varphi` on {lean}`Ω` and $`\psi` on {lean}`O`, where both distributions act on complex
+test functions through their complex-linear extensions. -/
 theorem existsUnique_schwartzKernel :
     ∃! K : 𝓓'(V, ℂ), ∀ (φ : 𝓓(Ω, ℂ)) (ψ : 𝓓(O, ℂ)),
       K.complexPairing (φ.tensor ψ hV.symm.subset) = (T ψ).complexPairing φ := by
@@ -798,28 +848,29 @@ theorem existsUnique_schwartzKernel :
     LinearMap.existsUnique_schwartzKernel_distribution_of_continuous (pairing T)
       (continuous_pairing_left T) (continuous_pairing_right T) hV
 
-/-- The **Schwartz kernel** of a continuous linear map `T` from test functions on `O` to
-distributions on `Ω`: the unique distribution on `V = Ω × O` taking the value `(T ψ) φ` on
-`φ ⊗ ψ` (`ContinuousLinearMap.complexPairing_schwartzKernel_tensor`). -/
+/-- The *Schwartz kernel* of a continuous linear map {lean}`T` from test functions on {lean}`O` to
+distributions on {lean}`Ω`: the unique distribution on $`V = \Omega \times O` taking the value
+$`(T \psi) \varphi` on $`\varphi \otimes \psi`
+({forward}`ContinuousLinearMap.complexPairing_schwartzKernel_tensor`). -/
 def schwartzKernel : 𝓓'(V, ℂ) :=
   (existsUnique_schwartzKernel T hV).exists.choose
 
-/-- The defining property of the Schwartz kernel: `K (φ ⊗ ψ) = (T ψ) φ`. -/
+/-- The defining property of the Schwartz kernel: $`K (\varphi \otimes \psi) = (T \psi) \varphi`. -/
 @[simp]
 theorem complexPairing_schwartzKernel_tensor (φ : 𝓓(Ω, ℂ)) (ψ : 𝓓(O, ℂ)) :
     (T.schwartzKernel hV).complexPairing (φ.tensor ψ hV.symm.subset) = (T ψ).complexPairing φ :=
   (existsUnique_schwartzKernel T hV).exists.choose_spec φ ψ
 
-/-- A distribution on `Ω × O` is the Schwartz kernel of `T` exactly when it takes the value
-`(T ψ) φ` on every `φ ⊗ ψ`. -/
+/-- A distribution on $`\Omega \times O` is the Schwartz kernel of {lean}`T` exactly when it takes
+the value $`(T \psi) \varphi` on every $`\varphi \otimes \psi`. -/
 theorem eq_schwartzKernel_iff {K : 𝓓'(V, ℂ)} :
     K = T.schwartzKernel hV ↔ ∀ (φ : 𝓓(Ω, ℂ)) (ψ : 𝓓(O, ℂ)),
       K.complexPairing (φ.tensor ψ hV.symm.subset) = (T ψ).complexPairing φ :=
   ⟨fun h ↦ h ▸ complexPairing_schwartzKernel_tensor T hV, fun h ↦
     (existsUnique_schwartzKernel T hV).unique h (complexPairing_schwartzKernel_tensor T hV)⟩
 
-/-- The Schwartz kernel recovers `T`: for real test functions `φ`, the value `(T ψ) φ` is the
-kernel paired with `φ ⊗ ψ`. -/
+/-- The Schwartz kernel recovers {lean}`T`: for real test functions {lean}`φ`, the value
+{lean}`(T ψ) φ` is the kernel paired with $`\varphi \otimes \psi`. -/
 theorem apply_apply_eq_complexPairing_schwartzKernel (φ : 𝓓(Ω, ℝ)) (ψ : 𝓓(O, ℂ)) :
     T ψ φ = (T.schwartzKernel hV).complexPairing
       ((postcompCLM (𝕜 := ℝ) Complex.ofRealCLM φ).tensor ψ hV.symm.subset) := by
@@ -831,7 +882,7 @@ theorem schwartzKernel_add :
     (T + S).schwartzKernel hV = T.schwartzKernel hV + S.schwartzKernel hV :=
   ((eq_schwartzKernel_iff _ hV).2 fun φ ψ ↦ by simp).symm
 
-/-- The Schwartz kernel of `c • T` is `c` times the Schwartz kernel of `T`. -/
+/-- The Schwartz kernel of $`c \cdot T` is {lean}`c` times the Schwartz kernel of {lean}`T`. -/
 @[simp]
 theorem schwartzKernel_smul (c : ℂ) : (c • T).schwartzKernel hV = c • T.schwartzKernel hV :=
   ((eq_schwartzKernel_iff _ hV).2 fun φ ψ ↦ by simp).symm
@@ -857,10 +908,10 @@ exactly when they are equal. -/
 theorem schwartzKernel_inj : T.schwartzKernel hV = S.schwartzKernel hV ↔ T = S :=
   (schwartzKernel_injective hV).eq_iff
 
-/-- **Transposition swaps the variables of the kernel.** If `R` is a transpose of `T`, that is
-`(R φ) ψ = (T ψ) φ` for all complex test functions `φ` on `Ω` and `ψ` on `O`, then the kernel of
-`R` on `O × Ω` is the kernel of `T` with its two variables exchanged: its transport along
-`(y, x) ↦ (x, y)`. -/
+/-- *Transposition swaps the variables of the kernel.* If {lean}`R` is a transpose of {lean}`T`,
+that is $`(R \varphi) \psi = (T \psi) \varphi` for all complex test functions $`\varphi` on
+{lean}`Ω` and $`\psi` on {lean}`O`, then the kernel of {lean}`R` on $`O \times \Omega` is the kernel
+of {lean}`T` with its two variables exchanged: its transport along $`(y, x) \mapsto (x, y)`. -/
 theorem schwartzKernel_eq_transportCLM_of_complexPairing_eq {V' : Opens (D × E)}
     (hV' : (V' : Set (D × E)) = (O : Set D) ×ˢ (Ω : Set E))
     (R : 𝓓(Ω, ℂ) →L[ℂ] 𝓓'(O, ℂ))
@@ -873,9 +924,10 @@ theorem schwartzKernel_eq_transportCLM_of_complexPairing_eq {V' : Opens (D × E)
   ext p
   simp [mul_comm]
 
-/-- **Restriction of the kernel.** Let `Ω' ⊆ Ω` and `O' ⊆ O` be open and let `R` be a restriction
-of `T` to them: `(R ψ) φ = (T ψ) φ` for complex test functions `φ` on `Ω'` and `ψ` on `O'`,
-extended by zero. Then the kernel of `R` on `Ω' × O'` is the restriction of the kernel of `T`. -/
+/-- *Restriction of the kernel.* Let $`\Omega' \subseteq \Omega` and $`O' \subseteq O` be open and
+let {lean}`R` be a restriction of {lean}`T` to them: $`(R \psi) \varphi = (T \psi) \varphi` for
+complex test functions $`\varphi` on {lean}`Ω'` and $`\psi` on {lean}`O'`, extended by zero. Then
+the kernel of {lean}`R` on $`\Omega' \times O'` is the restriction of the kernel of {lean}`T`. -/
 theorem schwartzKernel_eq_restrictCLM_of_complexPairing_eq {Ω' : Opens E}
     {O' : Opens D} (hΩ : Ω' ≤ Ω) (hO : O' ≤ O) {V' : Opens (E × D)}
     (hV' : (V' : Set (E × D)) = (Ω' : Set E) ×ˢ (O' : Set D))
@@ -904,11 +956,12 @@ variable {E D : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddComm
   {F : Type*} [AddCommGroup F] [Module ℝ F] [TopologicalSpace F] [IsTopologicalAddGroup F]
   [ContinuousSMul ℝ F] [LocallyConvexSpace ℝ F]
 
-/-- **The operator with a Schwartz kernel is continuous.** For a distribution `K` on an open set
-`V ⊇ Ω ×ˢ O` with values in a locally convex space `F`, the operator
-`ψ ↦ (φ ↦ K (φ ⊗ ψ))` from `𝓓(O, ℝ)` to `𝓓'(Ω, F)` is continuous for the topology of uniform
-convergence on compact sets of `𝓓'(Ω, F)`, not only for the weak topology
-(`Distribution.continuous_kernelOperator_apply`). -/
+/-- *The operator with a Schwartz kernel is continuous.* For a distribution {lean}`K` on an open set
+{forward_lean}`V ⊇ Ω ×ˢ O` with values in a locally convex space {lean}`F`, the operator
+$`\psi \mapsto (\varphi \mapsto K (\varphi \otimes \psi))` from $`\mathcal{D}(O, \mathbb{R})` to
+$`\mathcal{D}'(\Omega, F)` is continuous for the topology of uniform convergence on compact sets of
+$`\mathcal{D}'(\Omega, F)`, not only for the weak topology
+({name}`Distribution.continuous_kernelOperator_apply`). -/
 theorem continuous_kernelOperator (hV : (Ω : Set E) ×ˢ (O : Set D) ⊆ V) (K : 𝓓'(V, F)) :
     Continuous (kernelOperator hV K) := by
   let _ := IsTopologicalAddGroup.rightUniformSpace F
@@ -941,8 +994,10 @@ theorem continuous_kernelOperator (hV : (Ω : Set E) ×ˢ (O : Set D) ⊆ V) (K 
   filter_upwards [h𝓕.equicontinuous 0 u hu] with ψ hψ φ hφ
   exact hψ ⟨φ, hφ⟩
 
-/-- The operator with Schwartz kernel `K`, `ψ ↦ (φ ↦ K (φ ⊗ ψ))`, as a continuous linear map
-`𝓓(O, ℝ) →L[ℝ] 𝓓'(Ω, F)` (`Distribution.continuous_kernelOperator`). It is linear in `K`. -/
+/-- The operator with Schwartz kernel $`K`,
+$`\psi \mapsto (\varphi \mapsto K (\varphi \otimes \psi))`, as a continuous linear map
+{lean}`𝓓(O, ℝ) →L[ℝ] 𝓓'(Ω, F)` ({name}`Distribution.continuous_kernelOperator`). It is linear in
+$`K`. -/
 def kernelOperatorCLM (hV : (Ω : Set E) ×ˢ (O : Set D) ⊆ V) :
     𝓓'(V, F) →ₗ[ℝ] 𝓓(O, ℝ) →L[ℝ] 𝓓'(Ω, F) where
   toFun K := ⟨kernelOperator hV K, continuous_kernelOperator hV K⟩
@@ -954,13 +1009,14 @@ theorem coe_kernelOperatorCLM (hV : (Ω : Set E) ×ˢ (O : Set D) ⊆ V) (K : �
     (kernelOperatorCLM hV K : 𝓓(O, ℝ) →ₗ[ℝ] 𝓓'(Ω, F)) = kernelOperator hV K :=
   (rfl)
 
-/-- The operator with kernel `K` pairs `ψ` with `φ` to `K (φ ⊗ ψ)`. -/
+/-- The operator with kernel {lean}`K` pairs {lean}`ψ` with {lean}`φ` to
+$`K (\varphi \otimes \psi)`. -/
 @[simp]
 theorem kernelOperatorCLM_apply (hV : (Ω : Set E) ×ˢ (O : Set D) ⊆ V) (K : 𝓓'(V, F))
     (ψ : 𝓓(O, ℝ)) (φ : 𝓓(Ω, ℝ)) : kernelOperatorCLM hV K ψ φ = K (prodSMulCLM ψ hV φ) :=
   (rfl)
 
-/-- A distribution on `Ω ×ˢ O` is determined by its operator. -/
+/-- A distribution on {forward_lean}`Ω ×ˢ O` is determined by its operator. -/
 theorem kernelOperatorCLM_injective [T2Space F]
     (hV : (V : Set (E × D)) = (Ω : Set E) ×ˢ (O : Set D)) :
     Function.Injective (kernelOperatorCLM (F := F) hV.symm.subset) := fun _ _ h ↦
@@ -973,14 +1029,16 @@ section Equiv
 variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ D]
   {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] [CompleteSpace G]
 
-/-- **The Schwartz kernel theorem as a correspondence.** For open sets `Ω ⊆ E` and `O ⊆ D` and a
-real Banach space `G`, the `G`-valued distributions `K` on `V = Ω × O` correspond to the continuous
-linear maps `A : 𝓓(O, ℝ) → 𝓓'(Ω, G)`, for the topology of uniform convergence on compact sets of
-`𝓓'(Ω, G)`, by `⟨A ψ, φ⟩ = K (φ ⊗ ψ)`. Every kernel defines a continuous operator
-(`Distribution.continuous_kernelOperator`), every continuous operator has a kernel
-(`ContinuousLinearMap.existsUnique_kernelOperator_eq`), and the kernel is determined by the
-operator (`Distribution.kernelOperator_injective`). The inverse sends `A` to its Schwartz kernel,
-characterized by `Distribution.kernelOperatorEquiv_symm_apply_prodSMulCLM`. -/
+/-- *The Schwartz kernel theorem as a correspondence.* For open sets $`\Omega \subseteq E` and
+$`O \subseteq D` and a real Banach space {lean}`G`, the {lean}`G`-valued distributions $`K` on
+$`V = \Omega \times O` correspond to the continuous linear maps
+$`A : \mathcal{D}(O, \mathbb{R}) \to \mathcal{D}'(\Omega, G)`, for the topology of uniform
+convergence on compact sets of $`\mathcal{D}'(\Omega, G)`, by
+$`\langle A \psi, \varphi\rangle = K (\varphi \otimes \psi)`. Every kernel defines a continuous
+operator ({name}`Distribution.continuous_kernelOperator`), every continuous operator has a kernel
+({name}`ContinuousLinearMap.existsUnique_kernelOperator_eq`), and the kernel is determined by the
+operator ({name}`Distribution.kernelOperator_injective`). The inverse sends $`A` to its Schwartz
+kernel, characterized by {forward}`Distribution.kernelOperatorEquiv_symm_apply_prodSMulCLM`. -/
 def kernelOperatorEquiv (hV : (V : Set (E × D)) = (Ω : Set E) ×ˢ (O : Set D)) :
     𝓓'(V, G) ≃ₗ[ℝ] (𝓓(O, ℝ) →L[ℝ] 𝓓'(Ω, G)) :=
   LinearEquiv.ofBijective (kernelOperatorCLM hV.symm.subset)
@@ -993,8 +1051,9 @@ theorem kernelOperatorEquiv_apply (hV : (V : Set (E × D)) = (Ω : Set E) ×ˢ (
     (K : 𝓓'(V, G)) : kernelOperatorEquiv hV K = kernelOperatorCLM hV.symm.subset K :=
   (rfl)
 
-/-- The kernel `K` of a continuous linear map `A : 𝓓(O, ℝ) → 𝓓'(Ω, G)` takes the value `A ψ φ` at
-the tensor product `φ ⊗ ψ`. -/
+/-- The kernel $`K` of a continuous linear map
+$`A : \mathcal{D}(O, \mathbb{R}) \to \mathcal{D}'(\Omega, G)` takes the value {lean}`A ψ φ` at the
+tensor product $`\varphi \otimes \psi`. -/
 @[simp]
 theorem kernelOperatorEquiv_symm_apply_prodSMulCLM
     (hV : (V : Set (E × D)) = (Ω : Set E) ×ˢ (O : Set D)) (A : 𝓓(O, ℝ) →L[ℝ] 𝓓'(Ω, G))
@@ -1002,7 +1061,7 @@ theorem kernelOperatorEquiv_symm_apply_prodSMulCLM
     (kernelOperatorEquiv hV).symm A (prodSMulCLM ψ hV.symm.subset φ) = A ψ φ := by
   rw [← kernelOperatorCLM_apply, ← kernelOperatorEquiv_apply hV, LinearEquiv.apply_symm_apply]
 
-/-- The kernel of `A` is the distribution `K` whose operator is `A`. -/
+/-- The kernel of {lean}`A` is the distribution {lean}`K` whose operator is {lean}`A`. -/
 theorem kernelOperatorEquiv_symm_eq_iff (hV : (V : Set (E × D)) = (Ω : Set E) ×ˢ (O : Set D))
     (A : 𝓓(O, ℝ) →L[ℝ] 𝓓'(Ω, G)) (K : 𝓓'(V, G)) :
     (kernelOperatorEquiv hV).symm A = K ↔ kernelOperator hV.symm.subset K = A := by

@@ -10,46 +10,57 @@ public import Mathlib.Topology.ContinuousMap.Compact
 public import Mathlib.Topology.ContinuousMap.SecondCountableSpace
 import TauCeti.Analysis.Normed.Module.Multilinear.SecondCountable
 import TauCeti.Topology.MetricSpace.Pseudo.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Second countability of the spaces of functions supported in a compact set
 
-For a compact set `K` in a real normed space `E` and a second countable real normed space `F`, the
-space `𝓓^{n}_{K}(E, F)` of `C^n` functions `E → F` supported in `K` is second countable
-(`ContDiffMapSupportedIn.instSecondCountableTopology`), hence separable. Together with
-completeness (`ContDiffMapSupportedIn.instCompleteSpace`) this makes it a separable Fréchet space
-when `F` is a separable Banach space. Separability is what gives a countable dense family of
-smooth functions supported in `K`, from which separable Banach spaces of smooth perturbations are
-built by weighted series (`TauCeti.Analysis.Distribution.TestFunction.SynthesisCarrier`).
+For a compact set $`K` in a real normed space $`E` and a second countable real normed space $`F`,
+the space $`\mathcal{D}^n_K(E, F)` of $`C^n` functions $`E \to F` supported in $`K` is second
+countable ({forward}`ContDiffMapSupportedIn.instSecondCountableTopology`), hence separable. Together
+with completeness
+({name (scope := "TauCeti.Analysis.Distribution.TestFunction.Frechet")}`ContDiffMapSupportedIn.instCompleteSpace`)
+this makes it a separable Fréchet space when $`F` is a separable Banach space. Separability is what
+gives a countable dense family of smooth functions supported in $`K`, from which separable Banach
+spaces of smooth perturbations are built by weighted series
+({module -checked}`TauCeti.Analysis.Distribution.TestFunction.SynthesisCarrier`).
 
-The topology of `𝓓^{n}_{K}(E, F)` is the coarsest one making each derivative
-`f ↦ D^i f ∈ E →ᵇ (E [×i]→L[ℝ] F)` continuous. The space of all bounded continuous functions on `E`
-is not separable, but `D^i f` vanishes off `K`, so its sup norm over `E` is its sup norm over `K`.
-Hence the same topology is induced by the restrictions `D^i f|_K ∈ C(K, E [×i]→L[ℝ] F)`
-(`ContDiffMapSupportedIn.restrictStructureMapCLM`, whose norm is the seminorm `N_i`), and the map
-`f ↦ (D^i f|_K)ᵢ` into the countable product `Π i, C(K, E [×i]→L[ℝ] F)` is a uniform
-embedding. When `E` is finite-dimensional, each factor is second countable because `K` is
-a compact metric space and `E [×i]→L[ℝ] F` is second countable
-(`ContinuousMultilinearMap.secondCountableTopology`). When `E` is infinite-dimensional, every
-compactly supported continuous function on `E` vanishes, so `𝓓^{n}_{K}(E, F)` is trivial.
+The topology of $`\mathcal{D}^n_K(E, F)` is the coarsest one making each derivative
+$`f \mapsto D^i f \in E \to^{\mathrm{b}} (E^i \to_{L[\mathbb{R}]} F)` continuous. The space of all
+bounded continuous functions on $`E` is not separable, but $`D^i f` vanishes off $`K`, so its sup
+norm over $`E` is its sup norm over $`K`. Hence the same topology is induced by the restrictions
+$`D^i f|_K`, continuous functions from $`K` to the continuous $`\mathbb{R}`-multilinear maps
+$`E^i \to F` ({forward}`ContDiffMapSupportedIn.restrictStructureMapCLM`, whose norm is the seminorm
+$`N_i`), and the map $`f \mapsto (D^i f|_K)_i` into the countable product
+$`\prod_i C(K, E^i \to_{L[\mathbb{R}]} F)` is a uniform
+embedding. When $`E` is finite-dimensional, each factor is second countable because $`K` is a
+compact metric space and the space of continuous $`\mathbb{R}`-multilinear maps from $`E^i` to $`F`
+is second countable ({name}`ContinuousMultilinearMap.secondCountableTopology`). When $`E` is
+infinite-dimensional, every compactly supported continuous function on $`E` vanishes, so
+$`\mathcal{D}^n_K(E, F)` is trivial.
 
 ## Main definitions
 
-* `ContDiffMapSupportedIn.restrictStructureMapCLM`: the `i`-th derivative restricted to `K`, as a
-  continuous linear map `𝓓^{n}_{K}(E, F) →L[𝕜] C(K, E [×i]→L[ℝ] F)`.
+* {forward}`ContDiffMapSupportedIn.restrictStructureMapCLM`: the $`i`-th derivative restricted to
+  $`K`, as a continuous linear map over $`\Bbbk` from $`\mathcal{D}^n_K(E, F)` to the continuous
+  functions from $`K` to the continuous $`\mathbb{R}`-multilinear maps $`E^i \to F`.
 
 ## Main results
 
-* `ContDiffMapSupportedIn.norm_restrictStructureMapCLM`: the norm of the restricted `i`-th
-  derivative is the seminorm `N_i`.
-* `ContDiffMapSupportedIn.isUniformEmbedding_pi_restrictStructureMapCLM`: the restricted
-  derivatives embed `𝓓^{n}_{K}(E, F)` uniformly into `Π i, C(K, E [×i]→L[ℝ] F)`.
-* `ContDiffMapSupportedIn.instSecondCountableTopology`: `𝓓^{n}_{K}(E, F)` is second countable.
+* {forward}`ContDiffMapSupportedIn.norm_restrictStructureMapCLM`: the norm of the restricted $`i`-th
+  derivative is the seminorm $`N_i`.
+* {forward}`ContDiffMapSupportedIn.isUniformEmbedding_pi_restrictStructureMapCLM`: the restricted
+  derivatives embed $`\mathcal{D}^n_K(E, F)` uniformly into the product over $`i` of the spaces of
+  continuous functions from $`K` to the continuous $`\mathbb{R}`-multilinear maps $`E^i \to F`.
+* {forward}`ContDiffMapSupportedIn.instSecondCountableTopology`: $`\mathcal{D}^n_K(E, F)` is second
+  countable.
 
 ## References
 
-* F. Trèves, *Topological Vector Spaces, Distributions and Kernels*, Academic Press, 1967,
-  Chapter 13 (the spaces `C^m_c(K)` of functions supported in a compact set).
+* F. Trèves, _Topological Vector Spaces, Distributions and Kernels_, Academic Press, 1967,
+  Chapter 13 (the spaces $`C^m_c(K)` of functions supported in a compact set).
 -/
 
 public section
@@ -64,17 +75,17 @@ variable (𝕜 : Type*) [NontriviallyNormedField 𝕜] {E F : Type*} [NormedAddC
   [SMulCommClass ℝ 𝕜 F] {n : ℕ∞} {K : Compacts E}
 
 variable (n) in
-/-- The `i`-th derivative of `f ∈ 𝓓^{n}_{K}(E, F)`, restricted to `K`, as a continuous linear map
-into the continuous maps on `K`. It is the derivative given by
-`ContDiffMapSupportedIn.structureMapCLM` (zero when `n < i`), read on `K`, outside of which it
-vanishes. -/
+/-- The {lean}`i`-th derivative of $`f \in \mathcal{D}^n_K(E, F)`, restricted to {lean}`K`, as a
+continuous linear map into the continuous maps on {lean}`K`. It is the derivative given by
+{name}`ContDiffMapSupportedIn.structureMapCLM` (zero when $`n < i`), read on {lean}`K`, outside of
+which it vanishes. -/
 noncomputable def restrictStructureMapCLM (i : ℕ) :
     𝓓^{n}_{K}(E, F) →L[𝕜] C(K, E [×i]→L[ℝ] F) :=
   (ContinuousMap.linearIsometryBoundedOfCompact K (E [×i]→L[ℝ] F) 𝕜).symm.toContinuousLinearEquiv
     ∘L BoundedContinuousFunction.compContinuousCLM _ 𝕜 (ContinuousMap.subtypeVal (K : Set E))
     ∘L structureMapCLM 𝕜 n i
 
-/-- The restricted derivative at a point of `K` is the structure map at that point. -/
+/-- The restricted derivative at a point of {lean}`K` is the structure map at that point. -/
 theorem restrictStructureMapCLM_apply_eq (i : ℕ) (f : 𝓓^{n}_{K}(E, F)) (x : K) :
     restrictStructureMapCLM 𝕜 n i f x = structureMapCLM 𝕜 n i f x :=
   (rfl)
@@ -85,8 +96,8 @@ theorem restrictStructureMapCLM_apply (i : ℕ) (f : 𝓓^{n}_{K}(E, F)) (x : K)
   rw [restrictStructureMapCLM_apply_eq, structureMapCLM_apply]
   split_ifs <;> simp
 
-/-- The norm of the `i`-th derivative restricted to `K` is the seminorm `N_i`: restricting to `K`
-does not change sup norms, since derivatives vanish off `K`. -/
+/-- The norm of the {lean}`i`-th derivative restricted to {lean}`K` is the seminorm $`N_i`:
+restricting to {lean}`K` does not change sup norms, since derivatives vanish off {lean}`K`. -/
 @[simp]
 theorem norm_restrictStructureMapCLM (i : ℕ) (f : 𝓓^{n}_{K}(E, F)) :
     ‖restrictStructureMapCLM 𝕜 n i f‖ = N[𝕜]_{K, n, i} f := by
@@ -103,7 +114,7 @@ theorem norm_restrictStructureMapCLM (i : ℕ) (f : 𝓓^{n}_{K}(E, F)) :
   · rw [structureMapCLM_apply_eq_zero_of_notMem 𝕜 i f hx, norm_zero]
     exact norm_nonneg _
 
-/-- Restricting a derivative to `K` does not change sup distances. -/
+/-- Restricting a derivative to {lean}`K` does not change sup distances. -/
 theorem dist_restrictStructureMapCLM (i : ℕ) (f g : 𝓓^{n}_{K}(E, F)) :
     dist (restrictStructureMapCLM 𝕜 n i f) (restrictStructureMapCLM 𝕜 n i g) =
       dist (structureMapCLM 𝕜 n i f) (structureMapCLM 𝕜 n i g) := by
@@ -118,8 +129,8 @@ theorem dist_restrictStructureMapCLM (i : ℕ) (f g : 𝓓^{n}_{K}(E, F)) :
       rw [map_sub]
       exact (dist_eq_norm (structureMapCLM 𝕜 n i f) (structureMapCLM 𝕜 n i g)).symm
 
-/-- The derivatives restricted to `K` embed `𝓓^{n}_{K}(E, F)` uniformly into the product
-`Π i, C(K, E [×i]→L[ℝ] F)`. -/
+/-- The derivatives restricted to {lean}`K` embed $`\mathcal{D}^n_K(E, F)` uniformly into the
+product {lean}`Π i, C(K, E [×i]→L[ℝ] F)`. -/
 theorem isUniformEmbedding_pi_restrictStructureMapCLM :
     IsUniformEmbedding (ContinuousLinearMap.pi (restrictStructureMapCLM 𝕜 n) :
       𝓓^{n}_{K}(E, F) →L[𝕜] Π i, C(K, E [×i]→L[ℝ] F)) where
@@ -139,7 +150,8 @@ theorem isUniformEmbedding_pi_restrictStructureMapCLM :
     exact TauCeti.uniformSpace_comap_eq_of_dist_eq fun f g ↦
       dist_restrictStructureMapCLM 𝕜 i f g
 
-/-- **`𝓓^{n}_{K}(E, F)` is second countable**, hence separable, for second countable `F`. -/
+/-- *$`\mathcal{D}^n_K(E, F)` is second countable*, hence separable, for second countable {lean}`F`.
+-/
 instance instSecondCountableTopology [SecondCountableTopology F] :
     SecondCountableTopology 𝓓^{n}_{K}(E, F) := by
   by_cases hE : FiniteDimensional ℝ E

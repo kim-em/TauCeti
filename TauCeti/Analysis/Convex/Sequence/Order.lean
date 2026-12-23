@@ -6,37 +6,47 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Convex.Sequence.SlopeData.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The order on height sequences and partial sums of slopes
 
-Height sequences `ℕ → WithTop Γ` are compared by the pointwise order, with the value `⊤`
-outside their finite domains. So `h ≤ g` forces the finite domain of `g` into that of `h`;
-equality of domains or of endpoints is an additional hypothesis whenever it is needed.
+Height sequences {forward_lean}`ℕ → WithTop Γ` are compared by the pointwise order, with the value
+$`\top` outside their finite domains. So $`h \le g` forces the finite domain of $`g` into that of
+$`h`; equality of domains or of endpoints is an additional hypothesis whenever it is needed.
 
 For two slope presentations with the same anchor and the same domain, the represented heights
-compare exactly when every partial sum of unit slopes does. This is weaker than comparing the
-slopes one by one: on `[0, 2]` the slopes `(0, 2)` lie below the slopes `(1, 1)`, although the
-second slope is larger. For an arbitrary height sequence `a`, the heights of slope data lie
-below `a` exactly when `a` is infinite outside the domain of the slope data and bounded below by
-the cumulative slope sums on it. The corresponding interfaces for lower-convex-envelope
-comparisons are `le_lowerConvexEnvelope_iff` and `isConvexSeq_heights`.
+compare exactly when every partial sum of unit slopes does. This is weaker than comparing the slopes
+one by one: on $`[0, 2]` the slopes $`(0, 2)` lie below the slopes $`(1, 1)`, although the second
+slope is larger. For an arbitrary height sequence $`a`, the heights of slope data lie below $`a`
+exactly when $`a` is infinite outside the domain of the slope data and bounded below by the
+cumulative slope sums on it. The corresponding interfaces for lower-convex-envelope comparisons are
+{name (scope := "TauCeti.Analysis.Convex.Sequence.Envelope")}`TauCeti.le_lowerConvexEnvelope_iff`
+and {forward_lean (ns := TauCeti.InfiniteSlopeData)}`isConvexSeq_heights`.
 
 ## Main results
 
-* `setOf_ne_top_subset_of_le`: the reversal of finite domains forced by the order.
-* `add_coe_le_add_coe_iff`, `add_affine_le_add_affine_iff`: common finite shifts, in particular
-  height translations and shears, preserve and reflect the order.
-* `le_iff_forall_sum_unitSlope_le`: two height sequences with the same anchor and the same
-  finite domain compare exactly when their partial sums of unit slopes do.
-* `FiniteSlopeData.heights_le_heights_iff`, `InfiniteSlopeData.heights_le_heights_iff`: the
-  partial-sum criterion for slope presentations with the same anchor and domain.
-* `FiniteSlopeData.heights_le_iff`, `InfiniteSlopeData.heights_le_iff`: the heights of slope
-  data lie below a height sequence exactly when the cumulative slope sums bound it.
+* {forward (full := TauCeti.setOf_ne_top_subset_of_le)}`setOf_ne_top_subset_of_le`: the reversal of
+  finite domains forced by the order.
+* {forward (full := TauCeti.add_coe_le_add_coe_iff)}`add_coe_le_add_coe_iff`,
+  {forward (full := TauCeti.add_affine_le_add_affine_iff)}`add_affine_le_add_affine_iff`: common
+  finite shifts, in particular height translations and shears, preserve and reflect the order.
+* {forward (full := TauCeti.le_iff_forall_sum_unitSlope_le)}`le_iff_forall_sum_unitSlope_le`: two
+  height sequences with the same anchor and the same finite domain compare exactly when their
+  partial sums of unit slopes do.
+* {forward (full := TauCeti.FiniteSlopeData.heights_le_heights_iff)}`FiniteSlopeData.heights_le_heights_iff`,
+  {forward (full := TauCeti.InfiniteSlopeData.heights_le_heights_iff)}`InfiniteSlopeData.heights_le_heights_iff`:
+  the partial-sum criterion for slope presentations with the same anchor and domain.
+* {forward (full := TauCeti.FiniteSlopeData.heights_le_iff)}`FiniteSlopeData.heights_le_iff`,
+  {forward (full := TauCeti.InfiniteSlopeData.heights_le_iff)}`InfiniteSlopeData.heights_le_iff`:
+  the heights of slope data lie below a height sequence exactly when the cumulative slope sums bound
+  it.
 
 ## References
 
-* N. Koblitz, *p-adic Numbers, p-adic Analysis, and Zeta-Functions*, Chapter IV §3.
+* N. Koblitz, _p-adic Numbers, p-adic Analysis, and Zeta-Functions_, Chapter IV §3.
 -/
 
 public section
@@ -47,7 +57,7 @@ namespace TauCeti
 
 /-! ### Height sequences -/
 
-/-- With the value `⊤` outside finite domains, a smaller height sequence has a larger finite
+/-- With the value $`\top` outside finite domains, a smaller height sequence has a larger finite
 domain. -/
 theorem setOf_ne_top_subset_of_le {α : Type*} [LE α] {h g : ℕ → WithTop α}
     (hhg : h ≤ g) : {n | g n ≠ ⊤} ⊆ {n | h n ≠ ⊤} :=
@@ -61,15 +71,15 @@ theorem add_coe_le_add_coe_iff {Γ : Type*} [AddCommMonoid Γ] [Preorder Γ]
   by simp only [Pi.le_def, WithTop.add_le_add_iff_right WithTop.coe_ne_top]
 
 /-- Adding a common real affine function to two height sequences does not change how they
-compare. With `m = 0` this is a common height translation; with `c = 0` a common shear. -/
+compare. With $`m = 0` this is a common height translation; with $`c = 0` a common shear. -/
 theorem add_affine_le_add_affine_iff {h g : ℕ → WithTop ℝ} (c m : ℝ) :
     ((fun n => h n + ((c + m * n : ℝ) : WithTop ℝ)) ≤
       fun n => g n + ((c + m * n : ℝ) : WithTop ℝ)) ↔ h ≤ g :=
   add_coe_le_add_coe_iff fun n => c + m * n
 
-/-- Two height sequences with the same finite domain and the same height at a lower bound `l`
-of that domain compare exactly when, at every finite index `l + j`, the sum of the first `j`
-unit slopes from `l` compares. No convexity is needed. For convex sequences these sums are
+/-- Two height sequences with the same finite domain and the same height at a lower bound {lean}`l`
+of that domain compare exactly when, at every finite index $`l + j`, the sum of the first $`j`
+unit slopes from {lean}`l` compares. No convexity is needed. For convex sequences these sums are
 partial sums of the slopes of the polygon, and the criterion is not termwise comparison of
 slopes. -/
 theorem le_iff_forall_sum_unitSlope_le {h g : ℕ → WithTop ℝ} {l : ℕ}
@@ -93,9 +103,9 @@ namespace FiniteSlopeData
 
 variable {Γ : Type*} [AddCommMonoid Γ]
 
-/-- The heights of finite slope data lie below a height sequence `a` exactly when `a` is
-infinite outside `[start, start + length]` and, on it, bounded below by the cumulative slope
-sums. -/
+/-- The heights of finite slope data lie below a height sequence {lean}`a` exactly when {lean}`a` is
+infinite outside the interval from {lean}`d.start` to {lean}`d.start + d.length` and, on it, bounded
+below by the cumulative slope sums. -/
 theorem heights_le_iff [Preorder Γ] {d : FiniteSlopeData Γ} {a : ℕ → WithTop Γ} :
     d.heights ≤ a ↔ (∀ n, n < d.start ∨ d.start + d.length < n → a n = ⊤) ∧
       ∀ k ≤ d.length,
@@ -112,9 +122,9 @@ theorem heights_le_iff [Preorder Γ] {d : FiniteSlopeData Γ} {a : ℕ → WithT
 
 variable [Preorder Γ] [IsOrderedCancelAddMonoid Γ]
 
-/-- **Partial-sum criterion.** For finite slope data with the same anchor and length,
-`d.heights ≤ e.heights` exactly when each partial sum of `d`'s slopes is at most the corresponding
-partial sum of `e`'s. The slopes themselves need not compare termwise. -/
+/-- *Partial-sum criterion.* For finite slope data with the same anchor and length,
+{lean}`d.heights ≤ e.heights` exactly when each partial sum of {lean}`d`'s slopes is at most the
+corresponding partial sum of {lean}`e`'s. The slopes themselves need not compare termwise. -/
 theorem heights_le_heights_iff {d e : FiniteSlopeData Γ} (hstart : d.start = e.start)
     (hheight : d.initialHeight = e.initialHeight) (hlength : d.length = e.length) :
     d.heights ≤ e.heights ↔ ∀ k, prefixSum k d.slope ≤ prefixSum k e.slope := by
@@ -141,8 +151,9 @@ namespace InfiniteSlopeData
 
 variable {Γ : Type*} [AddCommMonoid Γ]
 
-/-- The heights of infinite slope data lie below a height sequence `a` exactly when `a` is
-infinite before `start` and, from `start` on, bounded below by the cumulative slope sums. -/
+/-- The heights of infinite slope data lie below a height sequence {lean}`a` exactly when {lean}`a`
+is infinite before {name}`start` and, from {name}`start` on, bounded below by the cumulative slope
+sums. -/
 theorem heights_le_iff [Preorder Γ] {d : InfiniteSlopeData Γ} {a : ℕ → WithTop Γ} :
     d.heights ≤ a ↔ (∀ n < d.start, a n = ⊤) ∧
       ∀ k, ((d.initialHeight + ∑ i ∈ range k, d.slope i : Γ) : WithTop Γ) ≤ a (d.start + k) := by
@@ -158,9 +169,9 @@ theorem heights_le_iff [Preorder Γ] {d : InfiniteSlopeData Γ} {a : ℕ → Wit
 
 variable [Preorder Γ] [IsOrderedCancelAddMonoid Γ]
 
-/-- **Partial-sum criterion.** For infinite slope data with the same anchor,
-`d.heights ≤ e.heights` exactly when each partial sum of `d`'s slopes is at most the corresponding
-partial sum of `e`'s. The slopes themselves need not compare termwise. -/
+/-- *Partial-sum criterion.* For infinite slope data with the same anchor,
+{lean}`d.heights ≤ e.heights` exactly when each partial sum of {lean}`d`'s slopes is at most the
+corresponding partial sum of {lean}`e`'s. The slopes themselves need not compare termwise. -/
 theorem heights_le_heights_iff {d e : InfiniteSlopeData Γ} (hstart : d.start = e.start)
     (hheight : d.initialHeight = e.initialHeight) :
     d.heights ≤ e.heights ↔ ∀ k, ∑ i ∈ range k, d.slope i ≤ ∑ i ∈ range k, e.slope i := by

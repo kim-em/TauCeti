@@ -9,30 +9,33 @@ public import TauCeti.Analysis.Convex.Sequence.FiniteSlopeMultiset
 public import Mathlib.Data.Finsupp.Multiset
 public import Mathlib.Data.Finset.Sort
 import Mathlib.Algebra.BigOperators.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalized finite compressed slope data
 
-A finite convex polygon can be stored by its anchor and the positive integer lengths of
-its distinct slopes. `FiniteCompressedSlopeData` stores these lengths as a finitely
-supported natural-valued function. Its support, in increasing order, gives the strictly
-increasing segment slopes; every length on that support is positive. Thus zero-length
-segments and redundant subdivisions are absent by construction. Empty support represents
+A finite convex polygon can be stored by its anchor and the positive integer lengths of its distinct
+slopes. {forward (full := TauCeti.FiniteCompressedSlopeData)}`FiniteCompressedSlopeData` stores
+these lengths as a finitely supported natural-valued function. Its support, in increasing order,
+gives the strictly increasing segment slopes; every length on that support is positive. Thus
+zero-length segments and redundant subdivisions are absent by construction. Empty support represents
 a singleton at the anchor, not the empty polygon.
 
-Expansion repeats each slope according to its length, giving `FiniteSlopeData`.
-Compression counts equal unit slopes, merging collinear segments. Both round trips hold,
-and equality of represented heights determines compressed data when addition is cancellative.
-Compression requires only a preorder and decidable equality; expansion requires a linear
-order. Heights additionally require an additive commutative monoid. In particular the
-construction applies to rational as well as real slopes.
+Expansion repeats each slope according to its length, giving
+{forward_lean (ns := TauCeti.FiniteCompressedSlopeData)}`FiniteSlopeData`. Compression counts equal
+unit slopes, merging collinear segments. Both round trips hold, and equality of represented heights
+determines compressed data when addition is cancellative. Compression requires only a preorder and
+decidable equality; expansion requires a linear order. Heights additionally require an additive
+commutative monoid. In particular the construction applies to rational as well as real slopes.
 
-The expansion and compression reuse Mathlib's `Finsupp.toMultiset`, `Multiset.toFinsupp`
-and `Multiset.sort` rather than a separate run-length encoding algorithm.
+The expansion and compression reuse Mathlib's {name}`Finsupp.toMultiset`, {name}`Multiset.toFinsupp`
+and {name}`Multiset.sort` rather than a separate run-length encoding algorithm.
 
 ## References
 
-* N. Koblitz, *p-adic Numbers, p-adic Analysis, and Zeta-Functions*, Chapter IV §3.
+* N. Koblitz, _p-adic Numbers, p-adic Analysis, and Zeta-Functions_, Chapter IV §3.
 -/
 
 public section

@@ -6,25 +6,29 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.Distribution.TestFunction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changing the coefficient space of test functions
 
-A continuous linear equivalence of coefficient spaces induces a continuous linear equivalence
-of native test-function spaces. Postcomposition with a continuous linear map can only shrink the
-support (`TestFunction.tsupport_postcompCLM_subset`), and postcomposition with an injective one, in
-particular with an equivalence, preserves it exactly
-(`TestFunction.tsupport_postcompCLM_of_injective`). Postcomposition with any continuous linear map
-commutes with extension to a larger open domain (`TestFunction.postcompCLM_monoCLM`) and with
-reading a function supported in a compact set as a test function
-(`TestFunction.postcompCLM_ofSupportedIn`). Continuity uses Mathlib's `TestFunction.postcompCLM`,
-hence the native locally convex inductive-limit topology.
+A continuous linear equivalence of coefficient spaces induces a continuous linear equivalence of
+native test-function spaces. Postcomposition with a continuous linear map can only shrink the
+support ({forward}`TestFunction.tsupport_postcompCLM_subset`), and postcomposition with an injective
+one, in particular with an equivalence, preserves it exactly
+({forward}`TestFunction.tsupport_postcompCLM_of_injective`). Postcomposition with any continuous
+linear map commutes with extension to a larger open domain
+({forward}`TestFunction.postcompCLM_monoCLM`) and with reading a function supported in a compact set
+as a test function ({forward}`TestFunction.postcompCLM_ofSupportedIn`). Continuity uses Mathlib's
+{name}`TestFunction.postcompCLM`, hence the native locally convex inductive-limit topology.
 
-For complex test functions, postcomposition with the real and imaginary parts `Complex.reCLM` and
-`Complex.imCLM` gives real test functions. This file records how these parts transform under
-complex scalars, that they recover a real test function viewed as a complex one through
-`Complex.ofRealCLM`, whose values are computed by `TestFunction.postcompCLM_ofRealCLM_apply`,
-and that a complex test function is `Re φ + i Im φ`.
+For complex test functions, postcomposition with the real and imaginary parts {name}`Complex.reCLM`
+and {name}`Complex.imCLM` gives real test functions. This file records how these parts transform
+under complex scalars, that they recover a real test function viewed as a complex one through
+{name}`Complex.ofRealCLM`, whose values are computed by
+{forward}`TestFunction.postcompCLM_ofRealCLM_apply`, and that a complex test function is
+$`\operatorname{Re} \varphi + i \operatorname{Im} \varphi`.
 -/
 
 public section
@@ -104,7 +108,7 @@ theorem tsupport_postcompCLE (e : F ≃L[𝕜] G) (φ : 𝓓^{n}(Ω, F)) :
   exact tsupport_postcompCLM_of_injective e.injective φ
 
 /-- Postcomposition with a continuous linear map commutes with extension and lowering
-regularity, including the zero-map case of `monoCLM` when the domains or orders are
+regularity, including the zero-map case of {name}`monoCLM` when the domains or orders are
 incompatible. -/
 theorem postcompCLM_monoCLM (T : F →L[𝕜] G) {m : ℕ∞} (φ : 𝓓^{n}(Ω, F)) :
     postcompCLM T (monoCLM 𝕜 (Ω₂ := Ω') (n₂ := m) φ) =
@@ -138,7 +142,8 @@ theorem postcompCLM_imCLM_smul (c : ℂ) (φ : 𝓓^{n}(Ω, ℂ)) :
   simp
 
 /-- The value of a real test function viewed as a complex one. This is not a simp lemma, since
-`simp` already evaluates the left-hand side through `TestFunction.postcompCLM_apply`. -/
+{tactic}`simp` already evaluates the left-hand side through {name}`TestFunction.postcompCLM_apply`.
+-/
 theorem postcompCLM_ofRealCLM_apply (φ : 𝓓^{n}(Ω, ℝ)) (x : E) :
     postcompCLM (𝕜 := ℝ) ofRealCLM φ x = (φ x : ℂ) :=
   rfl
@@ -155,7 +160,8 @@ theorem postcompCLM_imCLM_ofRealCLM (φ : 𝓓^{n}(Ω, ℝ)) :
   ext x
   simp
 
-/-- A complex test function is the sum `Re φ + i Im φ` of its real and imaginary parts. -/
+/-- A complex test function is the sum $`\operatorname{Re} \varphi + i \operatorname{Im} \varphi` of
+its real and imaginary parts. -/
 theorem postcompCLM_re_add_I_smul_im (φ : 𝓓^{n}(Ω, ℂ)) :
     postcompCLM (𝕜 := ℝ) ofRealCLM (postcompCLM (𝕜 := ℝ) reCLM φ) +
       I • postcompCLM (𝕜 := ℝ) ofRealCLM (postcompCLM (𝕜 := ℝ) imCLM φ) = φ := by

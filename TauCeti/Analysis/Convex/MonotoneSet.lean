@@ -8,27 +8,34 @@ module
 public import Mathlib.Analysis.Convex.Basic
 public import Mathlib.Data.EReal.Basic
 public import Mathlib.Order.Minimal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monotone sets and the Fitzpatrick function
 
-A set `Γ ⊆ E × F` is *monotone* for a bilinear pairing `B : E →ₗ[ℝ] F →ₗ[ℝ] ℝ` when
-`0 ≤ B (x₁ - x₂) (y₁ - y₂)` for any two of its points `(x₁, y₁)` and `(x₂, y₂)`. For the inner
-product of a real Hilbert space these are the graphs of monotone operators, and maximality among
-monotone sets is Mathlib's `Maximal`. Maximal monotone sets are the operators whose resolvents
-are defined everywhere (Minty's theorem), which drives the proximal and splitting methods.
+A set $`\Gamma \subseteq E \times F` is _monotone_ for a bilinear pairing $`B`, an
+$`\mathbb{R}`-linear map from $`E` to the $`\mathbb{R}`-linear maps from $`F` to $`\mathbb{R}` when
+$`0 \le B (x_1 - x_2) (y_1 - y_2)` for any two of its points $`(x_1, y_1)` and $`(x_2, y_2)`. For
+the inner product of a real Hilbert space these are the graphs of monotone operators, and maximality
+among monotone sets is Mathlib's {name}`Maximal`. Maximal monotone sets are the operators whose
+resolvents are defined everywhere (Minty's theorem), which drives the proximal and splitting
+methods.
 
 This file develops the pairing-independent part of the theory:
 
-* `TauCeti.maximal_isMonotoneSet_iff_forall_mem`: a monotone set is maximal exactly when it
+* {forward}`TauCeti.maximal_isMonotoneSet_iff_forall_mem`: a monotone set is maximal exactly when it
   contains every point monotonically related to all of its points.
-* `TauCeti.maximal_isMonotoneSet_preimage_iff`: maximal monotonicity is invariant under the affine
-  substitutions `(x, y) ↦ (x + a, t • y + b)` with `0 < t`, which shift and rescale an operator.
-* `TauCeti.fitzpatrick`: the Fitzpatrick function `(x, u) ↦ ⨆ (y, v) ∈ Γ, B x v + B y u - B y v`.
-  It has convex real epigraph (`TauCeti.convex_epigraph_fitzpatrick`), is at most the pairing on a
-  monotone set (`TauCeti.IsMonotoneSet.fitzpatrick_le`), with equality on the set itself
-  (`TauCeti.IsMonotoneSet.fitzpatrick_eq`), and is at least the pairing everywhere
-  when the set is maximal monotone (`TauCeti.le_fitzpatrick_of_maximal`). These two inequalities
+* {forward}`TauCeti.maximal_isMonotoneSet_preimage_iff`: maximal monotonicity is invariant under the
+  affine substitutions $`(x, y) \mapsto (x + a, t \cdot y + b)` with $`0 < t`, which shift and
+  rescale an operator.
+* {forward}`TauCeti.fitzpatrick`: the Fitzpatrick function
+  $`(x, u) \mapsto \sup_{(y, v) \in \Gamma} B(x, v) + B(y, u) - B(y, v)`. It has convex real
+  epigraph ({forward}`TauCeti.convex_epigraph_fitzpatrick`), is at most the pairing on a monotone
+  set ({forward}`TauCeti.IsMonotoneSet.fitzpatrick_le`), with equality on the set itself
+  ({forward}`TauCeti.IsMonotoneSet.fitzpatrick_eq`), and is at least the pairing everywhere when the
+  set is maximal monotone ({forward}`TauCeti.le_fitzpatrick_of_maximal`). These two inequalities
   reduce Minty's theorem to Fenchel–Rockafellar duality.
 
 ## References
@@ -49,8 +56,8 @@ namespace TauCeti
 variable {E F : Type*} [AddCommGroup E] [Module ℝ E] [AddCommGroup F] [Module ℝ F]
   {B : E →ₗ[ℝ] F →ₗ[ℝ] ℝ} {Γ Γ' : Set (E × F)}
 
-/-- A set `Γ ⊆ E × F` is monotone for the pairing `B` when `0 ≤ B (x₁ - x₂) (y₁ - y₂)` for any
-two of its points `(x₁, y₁)` and `(x₂, y₂)`. -/
+/-- A set $`\Gamma \subseteq E \times F` is monotone for the pairing {lean}`B` when
+$`0 \le B (x_1 - x_2) (y_1 - y_2)` for any two of its points $`(x_1, y_1)` and $`(x_2, y_2)`. -/
 def IsMonotoneSet (B : E →ₗ[ℝ] F →ₗ[ℝ] ℝ) (Γ : Set (E × F)) : Prop :=
   ∀ p ∈ Γ, ∀ q ∈ Γ, 0 ≤ B (p.1 - q.1) (p.2 - q.2)
 
@@ -59,8 +66,8 @@ theorem isMonotoneSet_iff :
     IsMonotoneSet B Γ ↔ ∀ p ∈ Γ, ∀ q ∈ Γ, 0 ≤ B (p.1 - q.1) (p.2 - q.2) :=
   Iff.rfl
 
-/-- Any two points `(x₁, y₁)` and `(x₂, y₂)` of a monotone set satisfy
-`0 ≤ B (x₁ - x₂) (y₁ - y₂)`. -/
+/-- Any two points $`(x_1, y_1)` and $`(x_2, y_2)` of a monotone set satisfy
+$`0 \le B (x_1 - x_2) (y_1 - y_2)`. -/
 theorem IsMonotoneSet.nonneg (h : IsMonotoneSet B Γ) {p q : E × F} (hp : p ∈ Γ) (hq : q ∈ Γ) :
     0 ≤ B (p.1 - q.1) (p.2 - q.2) :=
   h p hp q hq
@@ -69,16 +76,16 @@ theorem IsMonotoneSet.nonneg (h : IsMonotoneSet B Γ) {p q : E × F} (hp : p ∈
 theorem IsMonotoneSet.mono (h : IsMonotoneSet B Γ) (h' : Γ' ⊆ Γ) : IsMonotoneSet B Γ' :=
   fun p hp q hq ↦ h p (h' hp) q (h' hq)
 
-/-- The monotonicity gap `B (x₁ - x₂) (y₁ - y₂)` of `p = (x₁, y₁)` and `q = (x₂, y₂)` is the
-pairing `B x₁ y₁` minus the affine minorant `B x₁ y₂ + B x₂ y₁ - B x₂ y₂` that `q` contributes to
-the Fitzpatrick function at `p`. -/
+/-- The monotonicity gap $`B (x_1 - x_2) (y_1 - y_2)` of $`p = (x_1, y_1)` and $`q = (x_2, y_2)` is
+the pairing $`B x_1 y_1` minus the affine minorant $`B x_1 y_2 + B x_2 y_1 - B x_2 y_2` that
+{lean}`q` contributes to the Fitzpatrick function at {lean}`p`. -/
 theorem apply_fst_sub_fst_snd_sub_snd (p q : E × F) :
     B (p.1 - q.1) (p.2 - q.2) = B p.1 p.2 - (B p.1 q.2 + B q.1 p.2 - B q.1 q.2) := by
   simp only [map_sub, LinearMap.sub_apply]
   ring
 
-/-- Adding a point `p` to a set keeps it monotone exactly when `p` is monotonically related to
-every point of the set. -/
+/-- Adding a point {lean}`p` to a set keeps it monotone exactly when {lean}`p` is monotonically
+related to every point of the set. -/
 theorem isMonotoneSet_insert_iff {p : E × F} :
     IsMonotoneSet B (insert p Γ) ↔
       IsMonotoneSet B Γ ∧ ∀ q ∈ Γ, 0 ≤ B (p.1 - q.1) (p.2 - q.2) := by
@@ -104,8 +111,8 @@ theorem maximal_isMonotoneSet_iff_forall_mem :
   · exact hmax p fun q hq ↦ h' p hp q (hΓ' hq)
 
 /-- Maximal monotonicity is invariant under the affine substitution
-`(x, y) ↦ (x + a, t • y + b)` with `0 < t`: it shifts the domain of the operator by `-a` and
-replaces the operator `A` by `t⁻¹ • (A - b)`. -/
+$`(x, y) \mapsto (x + a, t \cdot y + b)` with $`0 < t`: it shifts the domain of the operator by
+$`-a` and replaces the operator $`A` by $`t^{-1} \cdot (A - b)`. -/
 theorem maximal_isMonotoneSet_preimage_iff (a : E) (b : F) {t : ℝ} (ht : 0 < t) :
     Maximal (IsMonotoneSet B) ((fun p : E × F ↦ (p.1 + a, t • p.2 + b)) ⁻¹' Γ) ↔
       Maximal (IsMonotoneSet B) Γ := by
@@ -128,20 +135,20 @@ theorem maximal_isMonotoneSet_preimage_iff (a : E) (b : F) {t : ℝ} (ht : 0 < t
     obtain ⟨q, rfl⟩ := hφ q'
     exact (h p q).2 (hp q hq')
 
-/-- The Fitzpatrick function of `Γ ⊆ E × F` for the pairing `B`:
-`fitzpatrick B Γ (x, u) = ⨆ (y, v) ∈ Γ, B x v + B y u - B y v`, with value `⊥` when `Γ` is
-empty. -/
+/-- The Fitzpatrick function of $`\Gamma \subseteq E \times F` for the pairing {lean}`B`:
+$`\operatorname{fitzpatrick}(B, \Gamma, (x, u)) = \sup_{(y, v) \in \Gamma} B(x, v) + B(y, u) - B(y, v)`,
+with value {lean}`(⊥ : EReal)` when {lean}`Γ` is empty. -/
 noncomputable def fitzpatrick (B : E →ₗ[ℝ] F →ₗ[ℝ] ℝ) (Γ : Set (E × F)) (p : E × F) : EReal :=
   ⨆ q ∈ Γ, ((B p.1 q.2 + B q.1 p.2 - B q.1 q.2 : ℝ) : EReal)
 
-/-- Each point `q ∈ Γ` contributes the affine minorant `B x v + B y u - B y v` of the Fitzpatrick
-function, where `q = (y, v)` and `p = (x, u)`. -/
+/-- Each point $`q \in \Gamma` contributes the affine minorant $`B(x, v) + B(y, u) - B(y, v)` of the
+Fitzpatrick function, where $`q = (y, v)` and $`p = (x, u)`. -/
 theorem le_fitzpatrick_of_mem {p q : E × F} (hq : q ∈ Γ) :
     ((B p.1 q.2 + B q.1 p.2 - B q.1 q.2 : ℝ) : EReal) ≤ fitzpatrick B Γ p :=
   le_iSup₂ (f := fun q (_ : q ∈ Γ) ↦ ((B p.1 q.2 + B q.1 p.2 - B q.1 q.2 : ℝ) : EReal)) q hq
 
-/-- The Fitzpatrick function is at most `r` at `p = (x, u)` exactly when every affine minorant
-`B x v + B y u - B y v`, for `(y, v) ∈ Γ`, is. -/
+/-- The Fitzpatrick function is at most {lean}`r` at $`p = (x, u)` exactly when every affine
+minorant $`B(x, v) + B(y, u) - B(y, v)`, for $`(y, v) \in \Gamma`, is. -/
 theorem fitzpatrick_le_iff {p : E × F} {r : EReal} :
     fitzpatrick B Γ p ≤ r ↔ ∀ q ∈ Γ, ((B p.1 q.2 + B q.1 p.2 - B q.1 q.2 : ℝ) : EReal) ≤ r :=
   iSup₂_le_iff

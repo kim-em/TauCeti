@@ -18,76 +18,84 @@ import TauCeti.Analysis.Distribution.TemperedDistribution.Seminorm
 import TauCeti.Analysis.Distribution.TestFunction.Schwartz
 import TauCeti.LinearAlgebra.Dual.Codimension
 import TauCeti.Topology.Algebra.Module.Spaces.PointwiseConvergenceCLM
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Support of tempered distributions and distributions supported at a point
 
-Mathlib's support `dsupport T` of a tempered distribution `T` is the complement of the union of
-the open sets on which `T` vanishes. On a finite-dimensional real space `T` vanishes on that union
-(`Distribution.TemperedDistribution.isVanishingOn_compl_dsupport`, the localization principle).
-A Schwartz function whose closed support avoids `dsupport T` is the limit of its products with
-dilated compactly supported cutoffs, whose supports also avoid `dsupport T`, and on compactly
-supported functions the localization principle for test functions applies. In particular `T` is zero
-exactly when its support is empty.
+Mathlib's support $`\operatorname{dsupport}(T)` of a tempered distribution $`T` is the complement of
+the union of the open sets on which $`T` vanishes. On a finite-dimensional real space $`T` vanishes
+on that union ({forward}`Distribution.TemperedDistribution.isVanishingOn_compl_dsupport`, the
+localization principle). A Schwartz function whose closed support avoids
+$`\operatorname{dsupport}(T)` is the limit of its products with dilated compactly supported cutoffs,
+whose supports also avoid $`\operatorname{dsupport}(T)`, and on compactly supported functions the
+localization principle for test functions applies. In particular $`T` is zero exactly when its
+support is empty.
 
 Vanishing on an open ball about the origin passes to the closed ball: a test function supported in
-the closed ball need not vanish near the boundary sphere, but its dilates `g (c⁻¹ • ·)`, `c < 1`,
-are supported in the open ball and converge to it in Schwartz space as `c → 1`
-(`SchwartzMap.tendsto_dilate`). Likewise vanishing outside a closed ball passes to the complement of
-the open ball. Only the continuity of `T` on Schwartz space is used, not its finite order.
+the closed ball need not vanish near the boundary sphere, but its dilates $`g (c^{-1} \cdot \cdot)`,
+$`c < 1`, are supported in the open ball and converge to it in Schwartz space as $`c \to 1`
+({name}`SchwartzMap.tendsto_dilate`). Likewise vanishing outside a closed ball passes to the
+complement of the open ball. Only the continuity of $`T` on Schwartz space is used, not its finite
+order.
 
-The main results describe the tempered distributions supported at a point `x`.
+The main results describe the tempered distributions supported at a point $`x`.
 
-* Such a `T` with values in a normed space has finite order at `x`: there is an `N` such that
-  `T f = 0` for every Schwartz function `f` whose derivatives of order at most `N` vanish at `x`.
-  Indeed `T` is bounded by finitely many Schwartz seminorms, of derivative order at most `N`. The
-  value `T f` does not change when `f` is multiplied by a cutoff `φ (t • (· - x))` equal to one
-  near `x`, and the seminorms of order at most `N` of these products tend to zero as `t → ∞`,
-  since their derivatives of order at most `N` are `O(t⁻¹)`
-  (`SchwartzMap.tendsto_seminorm_smulLeftCLM_comp_smul_sub_atTop_of_iteratedFDeriv_eq_zero`).
-* Consequently a tempered distribution with values in a normed space `F` is supported in `{x}`
-  exactly when it is a finite linear combination of derivatives `∂^m δ_x` of the Dirac
-  distribution with coefficients in `F`. In coordinates on `ℝⁿ` these are the combinations
-  `∑_{|α| ≤ N} c_α ∂^α δ_x` with `c_α ∈ F`. The distributions `∂^α δ_x` of order at most `N` span a
+* Such a $`T` with values in a normed space has finite order at $`x`: there is an $`N` such that
+  $`T(f) = 0` for every Schwartz function $`f` whose derivatives of order at most $`N` vanish at
+  $`x`. Indeed $`T` is bounded by finitely many Schwartz seminorms, of derivative order at most
+  $`N`. The value $`T(f)` does not change when $`f` is multiplied by a cutoff
+  $`\varphi (t \cdot (\cdot - x))` equal to one near $`x`, and the seminorms of order at most $`N`
+  of these products tend to zero as $`t \to \infty`, since their derivatives of order at most $`N`
+  are $`O(t^{-1})`
+  ({name}`SchwartzMap.tendsto_seminorm_smulLeftCLM_comp_smul_sub_atTop_of_iteratedFDeriv_eq_zero`).
+* Consequently a tempered distribution with values in a normed space $`F` is supported in $`\{x\}`
+  exactly when it is a finite linear combination of derivatives $`\partial^m \delta_x` of the Dirac
+  distribution with coefficients in $`F`. In coordinates on $`\mathbb{R}^n` these are the
+  combinations $`\sum_{|\alpha| \le N} c_{\alpha} \partial^{\alpha} \delta_x` with
+  $`c_{\alpha} \in F`. The distributions $`\partial^{\alpha} \delta_x` of order at most $`N` span a
   finite-dimensional space of functionals whose common kernel lies in the kernel of the
   distribution, so the distribution factors through them
-  (`Module.Dual.exists_eq_sum_smulRight_of_iInf_ker_le_ker`).
+  ({name}`Module.Dual.exists_eq_sum_smulRight_of_iInf_ker_le_ker`).
 
-A normed target is needed for the finite order: on `ℝ`, the tempered distribution with values in
-`ℂ^ℕ` whose `n`-th coordinate is `f ↦ f⁽ⁿ⁾(0)` is supported at `0` but sees every derivative
-there.
+A normed target is needed for the finite order: on $`\mathbb{R}`, the tempered distribution with
+values in $`\mathbb{C}^{\mathbb{N}}` whose $`n`-th coordinate is $`f \mapsto f^{(n)}(0)` is
+supported at $`0` but sees every derivative there.
 
-This description of point-supported distributions is the input for classifying the distributions
-on `ℝ` and `ℂ` that are supported at the origin and transform by a character under dilations, as
-in Tate's local theory at the archimedean places.
+This description of point-supported distributions is the input for classifying the distributions on
+$`\mathbb{R}` and $`\mathbb{C}` that are supported at the origin and transform by a character under
+dilations, as in Tate's local theory at the archimedean places.
 
 ## Main results
 
-* `Distribution.TemperedDistribution.isVanishingOn_of_frequently_smul_subset`: vanishing passes to
-  sets dilated into the vanishing set by scales arbitrarily close to `1`, with the cases
-  `Distribution.TemperedDistribution.isVanishingOn_closedBall_of_isVanishingOn_ball` and
-  `Distribution.TemperedDistribution.isVanishingOn_compl_ball_of_isVanishingOn_compl_closedBall`.
-* `Distribution.TemperedDistribution.isVanishingOn_compl_dsupport`: the localization principle.
-* `Distribution.TemperedDistribution.isVanishingOn_iff_disjoint_dsupport`,
-  `Distribution.TemperedDistribution.dsupport_eq_empty_iff`: its consequences for open sets and
-  for the zero distribution.
-* `Distribution.TemperedDistribution.exists_apply_eq_zero_of_dsupport_subset_singleton`: a tempered
-  distribution supported at `x` vanishes on the Schwartz functions whose derivatives of order at
-  most some `N` vanish at `x`.
-* `Distribution.TemperedDistribution.dsupport_subset_singleton_iff_mem_span`: a tempered
-  distribution with values in `F` is supported in `{x}` if and only if it lies in the span of the
-  distributions `f ↦ (∂^m δ_x) f • c`, `c ∈ F`.
-* `SchwartzMap.isVanishingOn_toTemperedDistributionCLM_compl_tsupport`: a Schwartz function, as a
-  tempered distribution, vanishes off its support.
-* `TemperedDistribution.exists_pos_isVanishingOn_fourier_compl_closedBall_of_hasCompactSupport`: a
-  Schwartz function whose Fourier transform has compact support is band-limited.
+* {forward}`Distribution.TemperedDistribution.isVanishingOn_of_frequently_smul_subset`: vanishing
+  passes to sets dilated into the vanishing set by scales arbitrarily close to $`1`, with the cases
+  {forward}`Distribution.TemperedDistribution.isVanishingOn_closedBall_of_isVanishingOn_ball` and
+  {forward}`Distribution.TemperedDistribution.isVanishingOn_compl_ball_of_isVanishingOn_compl_closedBall`.
+* {forward}`Distribution.TemperedDistribution.isVanishingOn_compl_dsupport`: the localization
+  principle.
+* {forward}`Distribution.TemperedDistribution.isVanishingOn_iff_disjoint_dsupport`,
+  {forward}`Distribution.TemperedDistribution.dsupport_eq_empty_iff`: its consequences for open sets
+  and for the zero distribution.
+* {forward}`Distribution.TemperedDistribution.exists_apply_eq_zero_of_dsupport_subset_singleton`: a
+  tempered distribution supported at $`x` vanishes on the Schwartz functions whose derivatives of
+  order at most some $`N` vanish at $`x`.
+* {forward}`Distribution.TemperedDistribution.dsupport_subset_singleton_iff_mem_span`: a tempered
+  distribution with values in $`F` is supported in $`\{x\}` if and only if it lies in the span of
+  the distributions $`f \mapsto (\partial^m \delta_x)(f) \cdot c`, $`c \in F`.
+* {forward}`SchwartzMap.isVanishingOn_toTemperedDistributionCLM_compl_tsupport`: a Schwartz
+  function, as a tempered distribution, vanishes off its support.
+* {forward}`TemperedDistribution.exists_pos_isVanishingOn_fourier_compl_closedBall_of_hasCompactSupport`:
+  a Schwartz function whose Fourier transform has compact support is band-limited.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, Theorem 2.3.4
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, Theorem 2.3.4
   (distributions supported at a point).
-* W. Rudin, *Functional Analysis*, 2nd ed., Theorem 6.25.
-* S. S. Kudla, *Tate's thesis*, in *An Introduction to the Langlands Program*, §3.
+* W. Rudin, _Functional Analysis_, 2nd ed., Theorem 6.25.
+* S. S. Kudla, _Tate's thesis_, in _An Introduction to the Langlands Program_, §3.
 -/
 
 public section
@@ -105,10 +113,10 @@ open scoped Pointwise
 
 variable [AddCommGroup F] [Module ℂ F] [TopologicalSpace F] [T2Space F]
 
-/-- **Vanishing passes to sets dilated into the vanishing set.** If a tempered distribution `T`
-vanishes on `U`, and `c • S ⊆ U` for scales `c` arbitrarily close to `1`, then `T` vanishes on
-`S`. A test function supported in `S` is the limit in Schwartz space of its dilates
-`g (c⁻¹ • ·)`, which are supported in `c • S`. -/
+/-- *Vanishing passes to sets dilated into the vanishing set.* If a tempered distribution {lean}`T`
+vanishes on {lean}`U`, and $`c \cdot S \subseteq U` for scales $`c` arbitrarily close to $`1`, then
+{lean}`T` vanishes on {lean}`S`. A test function supported in {lean}`S` is the limit in Schwartz
+space of its dilates $`g (c^{-1} \cdot \cdot)`, which are supported in $`c \cdot S`. -/
 theorem isVanishingOn_of_frequently_smul_subset {T : 𝓢'(E, F)} {U S : Set E}
     (hT : IsVanishingOn T U) (hS : ∃ᶠ c in 𝓝 (1 : ℝ), c • S ⊆ U) : IsVanishingOn T S := by
   intro g hg
@@ -130,8 +138,8 @@ theorem isVanishingOn_of_frequently_smul_subset {T : 𝓢'(E, F)} {U S : Set E}
   rw [Function.mem_support, SchwartzMap.dilate_apply] at hx
   exact ⟨(c : ℝ)⁻¹ • x, subset_tsupport g hx, smul_inv_smul₀ c.property.1 x⟩
 
-/-- **Vanishing on an open ball gives vanishing on the closed ball.** A tempered distribution that
-vanishes on the open ball of radius `r > 0` about the origin vanishes on every test function
+/-- *Vanishing on an open ball gives vanishing on the closed ball.* A tempered distribution that
+vanishes on the open ball of radius $`r > 0` about the origin vanishes on every test function
 supported in the closed ball, even though such a function need not vanish near the boundary
 sphere. -/
 theorem isVanishingOn_closedBall_of_isVanishingOn_ball {T : 𝓢'(E, F)} {r : ℝ} (hr : 0 < r)
@@ -144,8 +152,8 @@ theorem isVanishingOn_closedBall_of_isVanishingOn_ball {T : 𝓢'(E, F)} {r : �
   calc c * ‖x‖ ≤ c * r := by gcongr
     _ < r := mul_lt_of_lt_one_left hr hc₁
 
-/-- **Vanishing outside a closed ball gives vanishing outside the open ball.** A tempered
-distribution that vanishes outside the closed ball of radius `r > 0` about the origin vanishes on
+/-- *Vanishing outside a closed ball gives vanishing outside the open ball.* A tempered
+distribution that vanishes outside the closed ball of radius $`r > 0` about the origin vanishes on
 every test function supported outside the open ball. -/
 theorem isVanishingOn_compl_ball_of_isVanishingOn_compl_closedBall {T : 𝓢'(E, F)} {r : ℝ}
     (hr : 0 < r) (hT : IsVanishingOn T (Metric.closedBall 0 r)ᶜ) :
@@ -166,7 +174,7 @@ section Localization
 
 variable [AddCommGroup F] [Module ℂ F] [TopologicalSpace F]
 
-/-- **Localization principle.** A tempered distribution on a finite-dimensional space vanishes on
+/-- *Localization principle.* A tempered distribution on a finite-dimensional space vanishes on
 every Schwartz function whose closed support avoids the support of the distribution. -/
 theorem isVanishingOn_compl_dsupport [T2Space F] (T : 𝓢'(E, F)) :
     IsVanishingOn T (dsupport T)ᶜ := by
@@ -223,10 +231,10 @@ section PointSupport
 
 variable [NormedAddCommGroup F] [NormedSpace ℂ F]
 
-/-- **A tempered distribution supported at a point has finite order there.** If a tempered
-distribution `T` with values in a normed space is supported in `{x}`, there is an `N` such that
-`T f = 0` for every Schwartz function `f` whose iterated derivatives of order at most `N` vanish
-at `x`. -/
+/-- *A tempered distribution supported at a point has finite order there.* If a tempered
+distribution {lean}`T` with values in a normed space is supported in $`\{x\}`, there is an $`N` such
+that $`T(f) = 0` for every Schwartz function $`f` whose iterated derivatives of order at most $`N`
+vanish at {lean}`x`. -/
 theorem exists_apply_eq_zero_of_dsupport_subset_singleton {T : 𝓢'(E, F)} {x : E}
     (hT : dsupport T ⊆ {x}) :
     ∃ N : ℕ, ∀ f : 𝓢(E, ℂ), (∀ i ≤ N, iteratedFDeriv ℝ i f x = 0) → T f = 0 := by
@@ -255,12 +263,13 @@ theorem exists_apply_eq_zero_of_dsupport_subset_singleton {T : 𝓢'(E, F)} {x :
   filter_upwards [eventually_gt_atTop 0] with t ht
   exact heq t ht
 
-/-- **Tempered distributions supported at a point.** A tempered distribution `T` on a
-finite-dimensional space, with values in a normed space `F`, is supported in `{x}` if and only if
-it is a finite sum of terms `f ↦ (∂^m δ_x) f • c` with `c ∈ F`, that is, a finite linear
-combination of iterated directional derivatives `∂^m δ_x` of the Dirac distribution at `x` with
-coefficients in `F`. For `F = ℂ`, `f ↦ (∂^m δ_x) f • c` is the scalar multiple `c • ∂^m δ_x`
-(`PointwiseConvergenceCLM.postcomp_toSpanSingleton_eq_smul`). -/
+/-- *Tempered distributions supported at a point.* A tempered distribution {lean}`T` on a
+finite-dimensional space, with values in a normed space {lean}`F`, is supported in $`\{x\}` if and
+only if it is a finite sum of terms $`f \mapsto (\partial^m \delta_x)(f) \cdot c` with $`c \in F`,
+that is, a finite linear combination of iterated directional derivatives $`\partial^m \delta_x` of
+the Dirac distribution at {lean}`x` with coefficients in {lean}`F`. For $`F = \mathbb{C}`,
+$`f \mapsto (\partial^m \delta_x)(f) \cdot c` is the scalar multiple $`c \cdot \partial^m \delta_x`
+({name}`PointwiseConvergenceCLM.postcomp_toSpanSingleton_eq_smul`). -/
 theorem dsupport_subset_singleton_iff_mem_span {T : 𝓢'(E, F)} {x : E} :
     dsupport T ⊆ {x} ↔
       T ∈ Submodule.span ℂ (⋃ n : ℕ, range fun p : (Fin n → E) × F ↦
@@ -327,8 +336,9 @@ open MeasureTheory
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E]
   [SecondCountableTopology E] [NormedAddCommGroup F] [NormedSpace ℂ F]
 
-/-- **A Schwartz function vanishes off its support as a tempered distribution.** The tempered
-distribution `∫ g • f ∂μ` of a Schwartz function `f` vanishes on the complement of `tsupport f`. -/
+/-- *A Schwartz function vanishes off its support as a tempered distribution.* The tempered
+distribution $`\int g \cdot f \, d\mu` of a Schwartz function {lean}`f` vanishes on the complement
+of {lean}`tsupport f`. -/
 theorem isVanishingOn_toTemperedDistributionCLM_compl_tsupport
     (μ : Measure E := by volume_tac) [μ.HasTemperateGrowth] (f : 𝓢(E, F)) :
     Distribution.IsVanishingOn (SchwartzMap.toTemperedDistributionCLM E F μ f) (tsupport f)ᶜ := by
@@ -348,9 +358,9 @@ open scoped FourierTransform
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F] [NormedSpace ℂ F]
 
-/-- **Compactly supported Fourier transforms are band-limited.** If the Fourier transform of a
-Schwartz function `φ` has compact support, then the Fourier transform of `φ` as a tempered
-distribution vanishes outside some closed ball of positive radius centred at `0`. -/
+/-- *Compactly supported Fourier transforms are band-limited.* If the Fourier transform of a
+Schwartz function {lean}`φ` has compact support, then the Fourier transform of {lean}`φ` as a
+tempered distribution vanishes outside some closed ball of positive radius centred at $`0`. -/
 theorem exists_pos_isVanishingOn_fourier_compl_closedBall_of_hasCompactSupport [CompleteSpace F]
     {φ : 𝓢(E, F)} (hφ : HasCompactSupport ((𝓕 φ : 𝓢(E, F)) : E → F)) :
     ∃ R > 0, Distribution.IsVanishingOn (𝓕 (φ : 𝓢'(E, F)) : 𝓢'(E, F))

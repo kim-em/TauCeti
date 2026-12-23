@@ -8,73 +8,87 @@ module
 public import TauCeti.Analysis.Distribution.TestFunction.Cone
 public import TauCeti.Analysis.Distribution.Mass.Augmentation
 public import TauCeti.Analysis.Distribution.Mass.Normal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mass bounds and normality for the Euclidean cone over a current
 
-Let `Ω` be an open subset of a real normed space `E` and let `x₀ : E` be a cone apex. Pairing the
-Euclidean cone `Distribution.cone x₀ T` with a test `(k + 1)`-form `ω` of supremum norm at most `1`
-evaluates `T` on `TestFunction.coneCLM x₀ χ ω` (`χ • poincareHomotopy x₀ ω`), where
-`χ : 𝓓(Ω, ℝ)` is a cutoff equal to `1` near `dsupport T` with values in `[0, 1]`. By the sharp
-radial estimate `‖poincareHomotopy x₀ ω x‖ ≤ ‖x - x₀‖ / (k + 1)`, localizing `χ` to open
-neighbourhoods of a closed ball around `x₀` yields the sharp Euclidean radius mass bound
+Let $`\Omega` be an open subset of a real normed space $`E` and let $`x_0 : E` be a cone apex.
+Pairing the Euclidean cone $`\operatorname{cone}(x_0, T)` with a test $`(k + 1)`-form $`\omega` of
+supremum norm at most $`1` evaluates $`T` on $`\operatorname{coneCLM}(x_0, \chi, \omega)`
+($`\chi \cdot \operatorname{poincareHomotopy}(x_0, \omega)`), where
+$`\chi : \mathcal{D}(\Omega, \mathbb{R})` is a cutoff equal to $`1` near
+$`\operatorname{dsupport}(T)` with values in $`[0, 1]`. By the sharp radial estimate
+$`\|\operatorname{poincareHomotopy}(x_0, \omega, x)\| \le \|x - x_0\| / (k + 1)`, localizing $`\chi`
+to open neighbourhoods of a closed ball around $`x_0` yields the sharp Euclidean radius mass bound
 
-`mass (cone x₀ T) ≤ ENNReal.ofReal (r / (k + 1)) * mass T`
+$`\operatorname{mass}(\operatorname{cone}(x_0, T)) \le \operatorname{ofReal}(r / (k + 1)) \cdot \operatorname{mass}(T)`
 
-whenever `dsupport T ⊆ Metric.closedBall x₀ r` and either `0 < r` or `mass T ≠ ⊤`
-(`Distribution.mass_cone_le_of_subset_closedBall`). In particular it holds whenever
-`dsupport T ⊆ Metric.ball x₀ r`, with no finiteness hypothesis on `mass T` and no sign assumption
-on `r` (`Distribution.mass_cone_le_of_subset_ball`), and unconditionally for every current of
-locally finite mass (`Distribution.HasLocallyFiniteMass.mass_cone_le`). Note that at `r = 0` a
-first-order distribution supported at `{x₀}` has infinite mass while its cone can have nonzero
-finite mass, whereas `0 * ⊤ = 0` in `ℝ≥0∞`; the hypothesis `0 < r ∨ mass T ≠ ⊤` precisely rules out
-this degenerate case, and for locally finite-mass currents supported in `{x₀}` the cone vanishes
-(`Distribution.HasLocallyFiniteMass.cone_eq_zero_of_dsupport_subset_singleton`).
+whenever $`\operatorname{dsupport}(T) \subseteq \operatorname{closedBall}(x_0, r)` and either
+$`0 < r` or $`\operatorname{mass}(T) \ne \top`
+({forward}`Distribution.mass_cone_le_of_subset_closedBall`). In particular it holds whenever
+$`\operatorname{dsupport}(T) \subseteq \operatorname{ball}(x_0, r)`, with no finiteness hypothesis
+on $`\operatorname{mass}(T)` and no sign assumption on $`r`
+({forward}`Distribution.mass_cone_le_of_subset_ball`), and unconditionally for every current of
+locally finite mass ({forward}`Distribution.HasLocallyFiniteMass.mass_cone_le`). Note that at
+$`r = 0` a first-order distribution supported at $`\{x_0\}` has infinite mass while its cone can
+have nonzero finite mass, whereas $`0 \cdot \top = 0` in $`\mathbb{R}\ge0\infty`; the hypothesis
+$`0 < r \lor \operatorname{mass}(T) \ne \top` precisely rules out this degenerate case, and for
+locally finite-mass currents supported in $`\{x_0\}` the cone vanishes
+({forward}`Distribution.HasLocallyFiniteMass.cone_eq_zero_of_dsupport_subset_singleton`).
 
 Combining the mass bound with the positive-degree and degree-zero homotopy boundary formulas shows
-that `cone x₀ T` is always a normal current whenever `T` is locally normal or normal
-(`Distribution.IsLocallyNormal.isNormal_cone`, `Distribution.IsNormal.cone`), without any geometric
-assumption on `Ω`. When `Metric.ball x₀ r ⊆ Ω`, this yields compactly supported normal fillings in
-`Metric.ball x₀ r` with radius-controlled mass both for positive-degree cycles and for
-augmented-zero `0`-currents. In degree zero, an augmented-zero two-point difference `δ_q - δ_p` in
-a ball is filled by a normal `1`-current supported in `segment ℝ p q` of mass at most
-`dist q p * ‖ℓ‖ ≤ 2 r * ‖ℓ‖`, whereas a single current with nonzero augmentation admits no
-compactly supported filling on `Ω` even though its ordinary `0`-current boundary is zero.
+that $`\operatorname{cone}(x_0, T)` is always a normal current whenever $`T` is locally normal or
+normal ({forward}`Distribution.IsLocallyNormal.isNormal_cone`,
+{forward}`Distribution.IsNormal.cone`), without any geometric assumption on $`\Omega`. When
+$`\operatorname{ball}(x_0, r) \subseteq \Omega`, this yields compactly supported normal fillings in
+$`\operatorname{ball}(x_0, r)` with radius-controlled mass both for positive-degree cycles and for
+augmented-zero $`0`-currents. In degree zero, an augmented-zero two-point difference
+$`\delta_q - \delta_p` in a ball is filled by a normal $`1`-current supported in
+$`\operatorname{segment}(\mathbb{R}, p, q)` of mass at most
+$`\operatorname{dist}(q, p) \cdot \|\ell\| \le 2 r \cdot \|\ell\|`, whereas a single current with
+nonzero augmentation admits no compactly supported filling on $`\Omega` even though its ordinary
+$`0`-current boundary is zero.
 
 On an infinite-dimensional space every test form is zero
-(`TestFunction.eq_zero_of_not_finiteDimensional`), so every cone is zero and the statements hold
-trivially.
+({name}`TestFunction.eq_zero_of_not_finiteDimensional`), so every cone is zero and the statements
+hold trivially.
 
 ## Main declarations
 
-* `Distribution.mass_cone_le_of_subset_ball`,
-  `Distribution.mass_cone_le_of_subset_closedBall`,
-  `Distribution.HasLocallyFiniteMass.mass_cone_le`,
-  `Distribution.HasLocallyFiniteMass.mass_cone_le_nnreal`: the sharp radius mass bound
-  `M(cone x₀ T) ≤ r / (k + 1) * M(T)`.
-* `Distribution.HasLocallyFiniteMass.cone_eq_zero_of_dsupport_subset_singleton`: a locally
-  finite-mass current supported in `{x₀}` has zero cone at `x₀`.
-* `Distribution.mass_cone_ne_top`, `Distribution.HasLocallyFiniteMass.mass_cone_ne_top`: finiteness
-  of the mass of `cone x₀ T`.
-* `Distribution.mass_cone_finZero_comp_extDerivCLM_le`,
-  `Distribution.mass_cone_comp_extDerivCLM_le_of_subset_ball`: mass bounds on `∂ (cone x₀ T)`.
-* `Distribution.IsLocallyNormal.isNormal_cone`, `Distribution.IsNormal.cone`: `cone x₀` sends
-  locally normal and normal currents to normal currents.
-* `Distribution.exists_isNormal_comp_extDerivCLM_eq_of_subset_ball`,
-  `Distribution.exists_isNormal_comp_extDerivCLM_finZero_eq_of_subset_ball`: normal fillings with
-  compact support in a ball and radius-controlled mass for positive-degree cycles and
-  augmented-zero `0`-currents.
-* `Distribution.mass_cone_comp_evalCLM_le`,
-  `Distribution.exists_isNormal_comp_extDerivCLM_eq_sub_comp_evalCLM_finZero`,
-  `Distribution.exists_isNormal_comp_extDerivCLM_eq_sub_comp_evalCLM_finZero_of_mem_ball`:
-  cone mass bound on point currents and normal segment-supported filling of two-point differences
-  on `Ω` and in a ball with radius-controlled mass (contrasting with
-  `Distribution.not_exists_comp_extDerivCLM_eq_comp_evalCLM` for a single nonzero point current).
+* {forward}`Distribution.mass_cone_le_of_subset_ball`,
+  {forward}`Distribution.mass_cone_le_of_subset_closedBall`,
+  {forward}`Distribution.HasLocallyFiniteMass.mass_cone_le`,
+  {forward}`Distribution.HasLocallyFiniteMass.mass_cone_le_nnreal`: the sharp radius mass bound
+  $`M(\operatorname{cone}(x_0, T)) \le r / (k + 1) \cdot M(T)`.
+* {forward}`Distribution.HasLocallyFiniteMass.cone_eq_zero_of_dsupport_subset_singleton`: a locally
+  finite-mass current supported in $`\{x_0\}` has zero cone at $`x_0`.
+* {forward}`Distribution.mass_cone_ne_top`,
+  {forward}`Distribution.HasLocallyFiniteMass.mass_cone_ne_top`: finiteness of the mass of
+  $`\operatorname{cone}(x_0, T)`.
+* {forward}`Distribution.mass_cone_finZero_comp_extDerivCLM_le`,
+  {forward}`Distribution.mass_cone_comp_extDerivCLM_le_of_subset_ball`: mass bounds on
+  $`\partial (\operatorname{cone}(x_0, T))`.
+* {forward}`Distribution.IsLocallyNormal.isNormal_cone`, {forward}`Distribution.IsNormal.cone`:
+  $`\operatorname{cone}(x_0, \cdot)` sends locally normal and normal currents to normal currents.
+* {forward}`Distribution.exists_isNormal_comp_extDerivCLM_eq_of_subset_ball`,
+  {forward}`Distribution.exists_isNormal_comp_extDerivCLM_finZero_eq_of_subset_ball`: normal
+  fillings with compact support in a ball and radius-controlled mass for positive-degree cycles and
+  augmented-zero $`0`-currents.
+* {forward}`Distribution.mass_cone_comp_evalCLM_le`,
+  {forward}`Distribution.exists_isNormal_comp_extDerivCLM_eq_sub_comp_evalCLM_finZero`,
+  {forward}`Distribution.exists_isNormal_comp_extDerivCLM_eq_sub_comp_evalCLM_finZero_of_mem_ball`:
+  cone mass bound on point currents and normal segment-supported filling of two-point differences on
+  $`\Omega` and in a ball with radius-controlled mass (contrasting with
+  {name}`Distribution.not_exists_comp_extDerivCLM_eq_comp_evalCLM` for a single nonzero point
+  current).
 
 ## References
 
-* H. Federer, *Geometric Measure Theory*, §4.1.11 (cones over currents and cone mass estimates).
-* L. Simon, *Introduction to Geometric Measure Theory*, Chapter 6, §2.
+* H. Federer, _Geometric Measure Theory_, §4.1.11 (cones over currents and cone mass estimates).
+* L. Simon, _Introduction to Geometric Measure Theory_, Chapter 6, §2.
 -/
 
 public section
@@ -93,11 +107,11 @@ variable {E F V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 section MassBounds
 
-/-- **Sharp Euclidean closed-ball mass bound for the cone.** If
-`dsupport T ⊆ Metric.closedBall x₀ r` and either `0 < r` or `mass T ≠ ⊤`, then
-`mass (cone x₀ T) ≤ ENNReal.ofReal (r / (k + 1)) * mass T`. At `r = 0`, `mass T ≠ ⊤` cannot be
-dropped because `0 * ⊤ = 0` in `ℝ≥0∞` while higher-order point distributions at `x₀` can have
-nonzero finite-mass cones. -/
+/-- *Sharp Euclidean closed-ball mass bound for the cone.* If
+{lean}`dsupport T ⊆ Metric.closedBall x₀ r` and either $`0 < r` or {lean}`mass T ≠ ⊤`, then
+{lean}`mass (cone x₀ T) ≤ ENNReal.ofReal (r / (k + 1)) * mass T`. At $`r = 0`, {lean}`mass T ≠ ⊤`
+cannot be dropped because $`0 \cdot \top = 0` in $`\mathbb{R}\ge0\infty` while higher-order point
+distributions at {lean}`x₀` can have nonzero finite-mass cones. -/
 theorem mass_cone_le_of_subset_closedBall (x₀ : E) {r : ℝ}
     {T : 𝓓(Ω, E [⋀^Fin k]→L[ℝ] F) →L[ℝ] V}
     (hT : dsupport T ⊆ Metric.closedBall x₀ r) (hrT : 0 < r ∨ mass T ≠ ⊤) :
@@ -117,9 +131,9 @@ theorem mass_cone_le_of_subset_closedBall (x₀ : E) {r : ℝ}
     rw [← ENNReal.ofReal_coe_nnreal]
     congr 1
 
-/-- **Sharp Euclidean open-ball mass bound for the cone.** If `dsupport T ⊆ Metric.ball x₀ r`,
-then `mass (cone x₀ T) ≤ ENNReal.ofReal (r / (k + 1)) * mass T`. Neither finiteness of `mass T`,
-compactness of `dsupport T`, nor nonnegativity of `r` is assumed. -/
+/-- *Sharp Euclidean open-ball mass bound for the cone.* If {lean}`dsupport T ⊆ Metric.ball x₀ r`,
+then {lean}`mass (cone x₀ T) ≤ ENNReal.ofReal (r / (k + 1)) * mass T`. Neither finiteness of
+{lean}`mass T`, compactness of {lean}`dsupport T`, nor nonnegativity of {lean}`r` is assumed. -/
 theorem mass_cone_le_of_subset_ball (x₀ : E) {r : ℝ}
     {T : 𝓓(Ω, E [⋀^Fin k]→L[ℝ] F) →L[ℝ] V}
     (hT : dsupport T ⊆ Metric.ball x₀ r) :
@@ -142,9 +156,9 @@ theorem mass_le_of_dsupport_comp_extDerivCLM_subset_ball
   rw [cone_comp_extDerivCLM_eq_self_of_isCompact_dsupport hdim p hQ hQΩ] at h
   simpa only [Nat.cast_add, Nat.cast_one, add_assoc, one_add_one_eq_two] using h
 
-/-- **Closed-ball cone mass bound for currents of locally finite mass.** Whenever `T` has locally
-finite mass and `dsupport T ⊆ Metric.closedBall x₀ r`,
-`mass (cone x₀ T) ≤ ENNReal.ofReal (r / (k + 1)) * mass T` (including at `r = 0`). -/
+/-- *Closed-ball cone mass bound for currents of locally finite mass.* Whenever {lean}`T` has
+locally finite mass and {lean}`dsupport T ⊆ Metric.closedBall x₀ r`,
+{lean}`mass (cone x₀ T) ≤ ENNReal.ofReal (r / (k + 1)) * mass T` (including at $`r = 0`). -/
 theorem HasLocallyFiniteMass.mass_cone_le (x₀ : E) {r : ℝ}
     {T : 𝓓(Ω, E [⋀^Fin k]→L[ℝ] F) →L[ℝ] V}
     (hT : HasLocallyFiniteMass T) (hsub : dsupport T ⊆ Metric.closedBall x₀ r) :
@@ -153,7 +167,7 @@ theorem HasLocallyFiniteMass.mass_cone_le (x₀ : E) {r : ℝ}
   · exact mass_cone_le_of_subset_closedBall x₀ hsub (Or.inr (hT.mass_ne_top hc.1 hc.2))
   · simp [cone_of_not_isCompact_and_subset hc]
 
-/-- `ℝ≥0`-radius form of `Distribution.HasLocallyFiniteMass.mass_cone_le`. -/
+/-- $`\mathbb{R}\ge0`-radius form of {name}`Distribution.HasLocallyFiniteMass.mass_cone_le`. -/
 theorem HasLocallyFiniteMass.mass_cone_le_nnreal (x₀ : E) {r : ℝ≥0}
     {T : 𝓓(Ω, E [⋀^Fin k]→L[ℝ] F) →L[ℝ] V}
     (hT : HasLocallyFiniteMass T) (hsub : dsupport T ⊆ Metric.closedBall x₀ r) :
@@ -164,7 +178,8 @@ theorem HasLocallyFiniteMass.mass_cone_le_nnreal (x₀ : E) {r : ℝ≥0}
     simpa using ENNReal.ofReal_natCast (k + 1)
   rw [hk]
 
-/-- If `T` has locally finite mass and is supported in `{x₀}`, then `cone x₀ T = 0`. -/
+/-- If {lean}`T` has locally finite mass and is supported in $`\{x_0\}`, then {lean}`cone x₀ T = 0`.
+-/
 theorem HasLocallyFiniteMass.cone_eq_zero_of_dsupport_subset_singleton {x₀ : E}
     {T : 𝓓(Ω, E [⋀^Fin k]→L[ℝ] F) →L[ℝ] V}
     (hT : HasLocallyFiniteMass T) (hsub : dsupport T ⊆ {x₀}) :
@@ -175,7 +190,7 @@ theorem HasLocallyFiniteMass.cone_eq_zero_of_dsupport_subset_singleton {x₀ : E
     simpa using hT.mass_cone_le x₀ hball
   exact DFunLike.coe_injective ((mass_eq_zero_iff (cone x₀ T)).1 (nonpos_iff_eq_zero.1 h0))
 
-/-- If `T` has finite mass, then `cone x₀ T` has finite mass. -/
+/-- If {lean}`T` has finite mass, then {lean}`cone x₀ T` has finite mass. -/
 theorem mass_cone_ne_top (x₀ : E) {T : 𝓓(Ω, E [⋀^Fin k]→L[ℝ] F) →L[ℝ] V}
     (hT : mass T ≠ ⊤) : mass (cone x₀ T) ≠ ⊤ := by
   by_cases hc : IsCompact (dsupport T)
@@ -184,7 +199,7 @@ theorem mass_cone_ne_top (x₀ : E) {T : 𝓓(Ω, E [⋀^Fin k]→L[ℝ] F) →L
       (mass_cone_le_of_subset_ball x₀ hr)
   · simp [cone_of_not_isCompact hc]
 
-/-- If `T` has locally finite mass, then `cone x₀ T` has finite total mass. -/
+/-- If {lean}`T` has locally finite mass, then {lean}`cone x₀ T` has finite total mass. -/
 theorem HasLocallyFiniteMass.mass_cone_ne_top (x₀ : E)
     {T : 𝓓(Ω, E [⋀^Fin k]→L[ℝ] F) →L[ℝ] V}
     (hT : HasLocallyFiniteMass T) : mass (cone x₀ T) ≠ ⊤ := by
@@ -194,8 +209,11 @@ theorem HasLocallyFiniteMass.mass_cone_ne_top (x₀ : E)
 
 variable [CompleteSpace F]
 
-/-- **Degree-zero cone boundary mass bound.** For a `0`-current `T` with compact support in `Ω`,
-`∂ (cone x₀ T) = T - (ev_{x₀})^* (augmentation T)` has mass at most `2 * mass T`. -/
+/-- *Degree-zero cone boundary mass bound.* For a $`0`-current {lean}`T` with compact support in
+{lean}`Ω`,
+$`\partial(\operatorname{cone}(x_0, T)) = T - (\operatorname{ev}_{x_0})^*(\operatorname{augmentation}(T))`
+has mass at most {lean}`2 * mass T`.
+-/
 theorem mass_cone_finZero_comp_extDerivCLM_le (x₀ : E)
     {T : 𝓓(Ω, E [⋀^Fin 0]→L[ℝ] F) →L[ℝ] V}
     (hT : IsCompact (dsupport T)) (hTΩ : dsupport T ⊆ Ω) :
@@ -208,9 +226,10 @@ theorem mass_cone_finZero_comp_extDerivCLM_le (x₀ : E)
   have hωx₀ : ‖ω x₀‖ₑ ≤ 1 := by simpa [← ofReal_norm] using hω x₀
   exact haug.trans (mul_le_of_le_one_right zero_le hωx₀)
 
-/-- **Positive-degree cone boundary mass bound.** For a `(k + 1)`-current `T` with compact support
-in `Ω` and `dsupport T ⊆ Metric.ball x₀ r`,
-`mass (∂ (cone x₀ T)) ≤ mass T + ENNReal.ofReal (r / (k + 1)) * mass (∂ T)`. -/
+/-- *Positive-degree cone boundary mass bound.* For a $`(k + 1)`-current {lean}`T` with compact
+support in {lean}`Ω` and {lean}`dsupport T ⊆ Metric.ball x₀ r`,
+$`\operatorname{mass}(\partial(\operatorname{cone}(x_0, T))) \le \operatorname{mass}(T) + \operatorname{ofReal}(r / (k + 1)) \cdot \operatorname{mass}(\partial T)`.
+-/
 theorem mass_cone_comp_extDerivCLM_le_of_subset_ball (x₀ : E) {r : ℝ}
     {T : 𝓓(Ω, E [⋀^Fin (k + 1)]→L[ℝ] F) →L[ℝ] V}
     (hT : IsCompact (dsupport T)) (hTΩ : dsupport T ⊆ Ω)
@@ -224,8 +243,8 @@ theorem mass_cone_comp_extDerivCLM_le_of_subset_ball (x₀ : E) {r : ℝ}
     exact (dsupport_comp_extDerivCLM_subset T).trans hball
   exact mass_cone_le_of_subset_ball x₀ hsub
 
-/-- **The Euclidean cone over a locally normal current is normal**, with no geometric assumption on
-`Ω` or compactness hypothesis on `dsupport T`. -/
+/-- *The Euclidean cone over a locally normal current is normal*, with no geometric assumption on
+{lean}`Ω` or compactness hypothesis on {lean}`dsupport T`. -/
 theorem IsLocallyNormal.isNormal_cone (x₀ : E) {T : 𝓓(Ω, E [⋀^Fin k]→L[ℝ] F) →L[ℝ] V}
     (hT : IsLocallyNormal T) : IsNormal (cone x₀ T) := by
   by_cases hc : IsCompact (dsupport T) ∧ dsupport T ⊆ Ω
@@ -244,7 +263,7 @@ theorem IsLocallyNormal.isNormal_cone (x₀ : E) {T : 𝓓(Ω, E [⋀^Fin k]→L
   · rw [cone_of_not_isCompact_and_subset hc]
     exact isNormal_zero
 
-/-- **The Euclidean cone over a normal current is normal.** -/
+/-- *The Euclidean cone over a normal current is normal.* -/
 theorem IsNormal.cone (x₀ : E) {T : 𝓓(Ω, E [⋀^Fin k]→L[ℝ] F) →L[ℝ] V}
     (hT : IsNormal T) : IsNormal (cone x₀ T) :=
   hT.isLocallyNormal.isNormal_cone x₀
@@ -253,11 +272,12 @@ end MassBounds
 
 section Filling
 
-/-- **Small-ball cycle filling in positive degree.** Every closed `(k + 1)`-current `T` (`∂ T = 0`)
-of locally finite mass whose support is a compact subset of `Ω` contained in `Metric.ball x₀ r`
-bounds a normal `(k + 2)`-current `Q` (namely `cone x₀ T`) with compact support in
-`Metric.ball x₀ r` and `mass Q ≤ ENNReal.ofReal (r / (k + 2)) * mass T` (so `dsupport Q ⊆ Ω`
-whenever `Metric.ball x₀ r ⊆ Ω`). -/
+/-- *Small-ball cycle filling in positive degree.* Every closed $`(k + 1)`-current {lean}`T`
+($`\partial T = 0`) of locally finite mass whose support is a compact subset of {lean}`Ω` contained
+in {lean}`Metric.ball x₀ r` bounds a normal $`(k + 2)`-current $`Q` (namely {lean}`cone x₀ T`) with
+compact support in {lean}`Metric.ball x₀ r` and
+$`\operatorname{mass}(Q) \le \operatorname{ofReal}(r / (k + 2)) \cdot \operatorname{mass}(T)` (so
+$`\operatorname{dsupport}(Q) \subseteq \Omega` whenever {lean}`Metric.ball x₀ r ⊆ Ω`). -/
 theorem exists_isNormal_comp_extDerivCLM_eq_of_subset_ball [CompleteSpace F] {x₀ : E} {r : ℝ}
     {T : 𝓓(Ω, E [⋀^Fin (k + 1)]→L[ℝ] F) →L[ℝ] V}
     (hT : HasLocallyFiniteMass T) (hc : IsCompact (dsupport T)) (hTΩ : dsupport T ⊆ Ω)
@@ -275,11 +295,11 @@ theorem exists_isNormal_comp_extDerivCLM_eq_of_subset_ball [CompleteSpace F] {x�
   simpa [Nat.cast_add, Nat.cast_one, add_assoc, one_add_one_eq_two] using
     mass_cone_le_of_subset_ball x₀ hsub
 
-/-- **Small-ball filling of augmented-zero `0`-currents.** Every `0`-current `T` of locally finite
-mass whose support is a compact subset of `Ω` contained in `Metric.ball x₀ r` and whose
-augmentation vanishes at every constant `0`-form bounds a normal `1`-current `Q` (namely
-`cone x₀ T`) with compact support in `Metric.ball x₀ r` and
-`mass Q ≤ ENNReal.ofReal r * mass T`. -/
+/-- *Small-ball filling of augmented-zero $`0`-currents.* Every $`0`-current {lean}`T` of locally
+finite mass whose support is a compact subset of {lean}`Ω` contained in {lean}`Metric.ball x₀ r` and
+whose augmentation vanishes at every constant $`0`-form bounds a normal $`1`-current $`Q` (namely
+{lean}`cone x₀ T`) with compact support in {lean}`Metric.ball x₀ r` and
+$`\operatorname{mass}(Q) \le \operatorname{ofReal}(r) \cdot \operatorname{mass}(T)`. -/
 theorem exists_isNormal_comp_extDerivCLM_finZero_eq_of_subset_ball [CompleteSpace F]
     {x₀ : E} {r : ℝ} {T : 𝓓(Ω, E [⋀^Fin 0]→L[ℝ] F) →L[ℝ] V}
     (hT : HasLocallyFiniteMass T) (hc : IsCompact (dsupport T)) (hTΩ : dsupport T ⊆ Ω)
@@ -292,8 +312,9 @@ theorem exists_isNormal_comp_extDerivCLM_finZero_eq_of_subset_ball [CompleteSpac
     cone_comp_extDerivCLM_finZero_of_augmentation_eq_zero T hc hTΩ haug, ?_⟩
   simpa using mass_cone_le_of_subset_ball x₀ hsub
 
-/-- **Mass of the cone over a point current.** For any `x₀, p : E` and `ℓ` on `k`-forms,
-`mass (cone x₀ δ_p) ≤ ENNReal.ofReal (dist p x₀ / (k + 1)) * ‖ℓ‖ₑ`. -/
+/-- *Mass of the cone over a point current.* For any $`x_0, p : E` and {lean}`ℓ` on {lean}`k`-forms,
+$`\operatorname{mass}(\operatorname{cone}(x_0, \delta_p)) \le \operatorname{ofReal}(\operatorname{dist}(p, x_0) / (k + 1)) \cdot \|\ell\|_e`.
+-/
 theorem mass_cone_comp_evalCLM_le (x₀ p : E) (ℓ : (E [⋀^Fin k]→L[ℝ] F) →L[ℝ] V) :
     mass (cone x₀ (ℓ ∘L BoundedContinuousFunction.evalCLM ℝ p ∘L
       (TestFunction.toBoundedContinuousFunctionCLM ℝ : 𝓓(Ω, E [⋀^Fin k]→L[ℝ] F) →L[ℝ] _))) ≤
@@ -315,13 +336,15 @@ theorem mass_cone_comp_evalCLM_le (x₀ p : E) (ℓ : (E [⋀^Fin k]→L[ℝ] F)
       simp [δp, φ.zero_on_compl hp, TestFunction.coe_toBoundedContinuousFunction]
     simp [hzero]
 
-/-- **Two-point difference filling on an open set.** In contrast to a single nonzero point
-`0`-current (`Distribution.not_exists_comp_extDerivCLM_eq_comp_evalCLM`), for any two points
-`p, q ∈ Ω`, the augmented-zero difference `δ_q - δ_p` is filled by a normal `1`-current `Q`
-(namely `cone p (δ_q - δ_p)`) with compact support contained in `segment ℝ p q` and
-`mass Q ≤ ENNReal.ofReal (dist q p) * ‖ℓ‖ₑ`. Note that `dsupport Q ⊆ Ω` requires `segment ℝ p q`
-(or at least `dsupport Q`) to lie in `Ω`, as in
-`Distribution.exists_isNormal_comp_extDerivCLM_eq_sub_comp_evalCLM_finZero_of_mem_ball`. -/
+/-- *Two-point difference filling on an open set.* In contrast to a single nonzero point
+$`0`-current ({name}`Distribution.not_exists_comp_extDerivCLM_eq_comp_evalCLM`), for any two points
+$`p, q \in \Omega`, the augmented-zero difference $`\delta_q - \delta_p` is filled by a normal
+$`1`-current $`Q` (namely $`\operatorname{cone}(p, \delta_q - \delta_p)`) with compact support
+contained in {lean}`segment ℝ p q` and
+$`\operatorname{mass}(Q) \le \operatorname{ofReal}(\operatorname{dist}(q, p)) \cdot \|\ell\|_e`.
+Note that $`\operatorname{dsupport}(Q) \subseteq \Omega` requires {lean}`segment ℝ p q` (or at least
+$`\operatorname{dsupport}(Q)`) to lie in {lean}`Ω`, as in
+{forward}`Distribution.exists_isNormal_comp_extDerivCLM_eq_sub_comp_evalCLM_finZero_of_mem_ball`. -/
 theorem exists_isNormal_comp_extDerivCLM_eq_sub_comp_evalCLM_finZero [CompleteSpace F]
     {p q : E} (hp : p ∈ Ω) (hq : q ∈ Ω)
     (ℓ : (E [⋀^Fin 0]→L[ℝ] F) →L[ℝ] V) :
@@ -353,12 +376,14 @@ theorem exists_isNormal_comp_extDerivCLM_eq_sub_comp_evalCLM_finZero [CompleteSp
   exact ((isNormal_comp_evalCLM_comp_toBoundedContinuousFunctionCLM ℓ q).sub
     (isNormal_comp_evalCLM_comp_toBoundedContinuousFunctionCLM ℓ p)).cone p
 
-/-- **Two-point difference filling in a ball.** In contrast to a single nonzero point `0`-current
-(`Distribution.not_exists_comp_extDerivCLM_eq_comp_evalCLM`), for any two points
-`p, q ∈ Metric.ball x₀ r` in a ball `Metric.ball x₀ r ⊆ Ω`, the augmented-zero difference
-`δ_q - δ_p` is filled by a normal `1`-current `Q` (namely `cone p (δ_q - δ_p)`) supported in
-`segment ℝ p q ⊆ Metric.ball x₀ r ⊆ Ω` with `mass Q ≤ ENNReal.ofReal (dist q p) * ‖ℓ‖ₑ` and
-`mass Q ≤ 2 * ENNReal.ofReal r * ‖ℓ‖ₑ`. -/
+/-- *Two-point difference filling in a ball.* In contrast to a single nonzero point $`0`-current
+({name}`Distribution.not_exists_comp_extDerivCLM_eq_comp_evalCLM`), for any two points
+{lean}`p ∈ Metric.ball x₀ r` and {lean}`q ∈ Metric.ball x₀ r` in a ball
+{lean}`Metric.ball x₀ r ⊆ Ω`, the augmented-zero difference $`\delta_q - \delta_p` is filled by a
+normal $`1`-current $`Q` (namely $`\operatorname{cone}(p, \delta_q - \delta_p)`) supported in
+{lean}`segment ℝ p q` $`\subseteq` {lean}`Metric.ball x₀ r` $`\subseteq` {lean}`Ω` with
+$`\operatorname{mass}(Q) \le \operatorname{ofReal}(\operatorname{dist}(q, p)) \cdot \|\ell\|_e` and
+$`\operatorname{mass}(Q) \le 2 \cdot \operatorname{ofReal}(r) \cdot \|\ell\|_e`. -/
 theorem exists_isNormal_comp_extDerivCLM_eq_sub_comp_evalCLM_finZero_of_mem_ball [CompleteSpace F]
     {x₀ p q : E} {r : ℝ} (hballΩ : Metric.ball x₀ r ⊆ Ω)
     (hp : p ∈ Metric.ball x₀ r) (hq : q ∈ Metric.ball x₀ r)

@@ -13,52 +13,59 @@ import TauCeti.Analysis.Distribution.TestFunction.PartitionOfUnity
 import TauCeti.Analysis.Distribution.TestFunction.SmulLeft
 import TauCeti.Analysis.Fourier.Torus.Decay
 import TauCeti.Analysis.Normed.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Density of tensor products of test functions
 
-Let `Ω ⊆ E` and `O ⊆ D` be open subsets of real normed spaces. The tensor
-products `(x, t) ↦ ψ t • φ x` of real test functions `φ` on `Ω` and `ψ` on `O`
-(`TestFunction.prodSMulCLM`) span a dense subspace of the real test functions on `Ω × O`, for the
-LF topology. Consequently a continuous linear map on the test functions on `Ω × O`, in particular
-a distribution on `Ω × O`, is determined by its values on these tensor products. This is the
-uniqueness half of the Schwartz kernel theorem: a distributional kernel `K` on `Ω × O` is
-determined by the pairings `K (ψ ⊗ φ)`. The argument below is for finite-dimensional `E` and
-`D`; otherwise every test function on `Ω × O` is zero and density is trivial.
+Let $`\Omega \subseteq E` and $`O \subseteq D` be open subsets of real normed spaces. The tensor
+products $`(x, t) \mapsto \psi t \cdot \varphi x` of real test functions $`\varphi` on $`\Omega` and
+$`\psi` on $`O` ({name}`TestFunction.prodSMulCLM`) span a dense subspace of the real test functions
+on $`\Omega \times O`, for the LF topology. Consequently a continuous linear map on the test
+functions on $`\Omega \times O`, in particular a distribution on $`\Omega \times O`, is determined
+by its values on these tensor products. This is the uniqueness half of the Schwartz kernel theorem:
+a distributional kernel $`K` on $`\Omega \times O` is determined by the pairings
+$`K (\psi \otimes \varphi)`. The argument below is for finite-dimensional $`E` and $`D`; otherwise
+every test function on $`\Omega \times O` is zero and density is trivial.
 
 ## The Fourier argument
 
-Fix a test function `f` on `Ω × O`. Its support lies in the product of two compact sets, and
-cutoffs `χ₁` on `Ω` and `χ₂` on `O` equal to one near them satisfy `f = (χ₁ ⊗ χ₂) f`. A linear
-change of coordinates `L : E × D → ℝⁿ` sends the support of `χ₁ ⊗ χ₂` into the open unit cube,
-where `f ∘ L⁻¹` is the limit in every `C^k` norm of trigonometric polynomials
-`∑ n ∈ s, c n exp (2πi ⟪n, y⟫)`
-(`TauCeti.UnitAddTorus.exists_tendstoUniformlyOn_iteratedFDeriv_sum_cexp`, a truncated Fourier
-series of the periodic extension). A linear form in `(x, t)` is the sum of a linear form in `x`
-and one in `t`, so each exponential `exp (2πi ⟪n, L (x, t)⟫)` is a product of a function of `x`
-and a function of `t`, and the real part of such a product is
-`Re a Re b - Im a Im b`. Hence the cut-off real parts `(χ₁ ⊗ χ₂) Re (p ∘ L)` of these polynomials
-are finite sums of tensor products of real test functions. They are supported in the fixed
-compact set `tsupport χ₁ ×ˢ tsupport χ₂`, and by the Leibniz rule
-(`ContDiffOn.tendstoUniformlyOn_iteratedFDerivWithin_clm_apply_comp`) their derivatives converge
-uniformly to those of `(χ₁ ⊗ χ₂) f = f`, so they converge to `f` in the LF topology
-(`TestFunction.tendsto_of_tendstoUniformly_iteratedFDeriv`).
+Fix a test function $`f` on $`\Omega \times O`. Its support lies in the product of two compact sets,
+and cutoffs $`\chi_1` on $`\Omega` and $`\chi_2` on $`O` equal to one near them satisfy
+$`f = (\chi_1 \otimes \chi_2) f`. A linear change of coordinates $`L : E \times D \to \mathbb{R}^n`
+sends the support of $`\chi_1 \otimes \chi_2` into the open unit cube, where $`f \circ L^{-1}` is
+the limit in every $`C^k` norm of trigonometric polynomials
+$`\sum_{n \in s} c(n) \exp(2\pi i \langle n, y \rangle)`
+({name}`TauCeti.UnitAddTorus.exists_tendstoUniformlyOn_iteratedFDeriv_sum_cexp`, a truncated Fourier
+series of the periodic extension). A linear form in $`(x, t)` is the sum of a linear form in $`x`
+and one in $`t`, so each exponential $`\exp(2\pi i \langle n, L(x, t) \rangle)` is a product of a
+function of $`x` and a function of $`t`, and the real part of such a product is
+$`\operatorname{Re} a \operatorname{Re} b - \operatorname{Im} a \operatorname{Im} b`. Hence the
+cut-off real parts $`(\chi_1 \otimes \chi_2) \operatorname{Re} (p \circ L)` of these polynomials are
+finite sums of tensor products of real test functions. They are supported in the fixed compact set
+$`\operatorname{tsupport} \chi_1 \times \operatorname{tsupport} \chi_2`, and by the Leibniz rule
+({name}`ContDiffOn.tendstoUniformlyOn_iteratedFDerivWithin_clm_apply_comp`) their derivatives
+converge uniformly to those of $`(\chi_1 \otimes \chi_2) f = f`, so they converge to $`f` in the LF
+topology ({name}`TestFunction.tendsto_of_tendstoUniformly_iteratedFDeriv`).
 
-Real-valued test functions are the ones on which Mathlib's distributions `𝓓'(Ω, F)` are defined.
+Real-valued test functions are the ones on which Mathlib's distributions $`\mathcal{D}'(\Omega, F)`
+are defined.
 
 ## Main declarations
 
-* `TestFunction.dense_span_prodSMulCLM`: tensor products of real test functions span a dense
-  subspace of the real test functions on a product.
-* `TestFunction.ext_prodSMulCLM`: a continuous linear map on the test functions on a product, with
-  Hausdorff target, is determined by its values on tensor products. In particular this applies to
-  distributions on a product.
-* `TestFunction.continuous_prodSMulCLM_apply`: the tensor product `(x, t) ↦ ψ t • φ x` of real
-  test functions is continuous in `ψ`.
+* {forward}`TestFunction.dense_span_prodSMulCLM`: tensor products of real test functions span a
+  dense subspace of the real test functions on a product.
+* {forward}`TestFunction.ext_prodSMulCLM`: a continuous linear map on the test functions on a
+  product, with Hausdorff target, is determined by its values on tensor products. In particular this
+  applies to distributions on a product.
+* {forward}`TestFunction.continuous_prodSMulCLM_apply`: the tensor product
+  $`(x, t) \mapsto \psi t \cdot \varphi x` of real test functions is continuous in $`\psi`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, §5.1 (tensor products
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, §5.1 (tensor products
   of distributions and of test functions) and Theorem 5.2.1 (the Schwartz kernel theorem).
 -/
 
@@ -74,13 +81,13 @@ namespace TestFunction
 variable {E D : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup D] [NormedSpace ℝ D] {Ω : Opens E} {O : Opens D} {V : Opens (E × D)}
 
-/-- The span of the tensor products of real test functions on `Ω` and on `O`, inside the real
-test functions on `V = Ω ×ˢ O`. -/
+/-- The span of the tensor products of real test functions on {lean}`Ω` and on {lean}`O`, inside the
+real test functions on {forward_lean}`V = Ω ×ˢ O`. -/
 private abbrev tensorSpan (hV : (Ω : Set E) ×ˢ (O : Set D) ⊆ V) : Submodule ℝ 𝓓(V, ℝ) :=
   Submodule.span ℝ (range fun p : 𝓓(O, ℝ) × 𝓓(Ω, ℝ) ↦ prodSMulCLM p.1 hV p.2)
 
-/-- The cut-off real part `(χ₁ ⊗ χ₂) Re (u ⊗ w)` of a separable smooth complex function is a
-difference of two tensor products of real test functions. -/
+/-- The cut-off real part $`(\chi_1 \otimes \chi_2) \operatorname{Re} (u \otimes w)` of a separable
+smooth complex function is a difference of two tensor products of real test functions. -/
 private theorem exists_mem_tensorSpan_eq_mul_re (hV : (Ω : Set E) ×ˢ (O : Set D) ⊆ V)
     (χ₁ : 𝓓(Ω, ℝ)) (χ₂ : 𝓓(O, ℝ)) {u : E → ℂ} {w : D → ℂ} (hu : ContDiff ℝ ∞ u)
     (hw : ContDiff ℝ ∞ w) :
@@ -102,8 +109,9 @@ private theorem exists_mem_tensorSpan_eq_mul_re (hV : (Ω : Set E) ×ˢ (O : Set
     smulLeftCLM_apply_apply (him u hu), smul_eq_mul, mul_re]
   ring
 
-/-- The cut-off real part `(χ₁ ⊗ χ₂) Re (p ∘ L)` of a trigonometric polynomial `p` read through a
-linear map `L : E × D → ℝⁿ` lies in the span of the tensor products. -/
+/-- The cut-off real part $`(\chi_1 \otimes \chi_2) \operatorname{Re} (p \circ L)` of a
+trigonometric polynomial $`p` read through a linear map $`L : E \times D \to \mathbb{R}^n` lies in
+the span of the tensor products. -/
 private theorem exists_mem_tensorSpan_eq_mul_re_sum (hV : (Ω : Set E) ×ˢ (O : Set D) ⊆ V)
     (χ₁ : 𝓓(Ω, ℝ)) (χ₂ : 𝓓(O, ℝ)) {ι : Type*} [Fintype ι] (L : E × D →L[ℝ] ι → ℝ)
     (c : (ι → ℤ) → ℂ) (s : Finset (ι → ℤ)) :
@@ -132,9 +140,10 @@ private theorem exists_mem_tensorSpan_eq_mul_re_sum (hV : (Ω : Set E) ×ˢ (O :
       exp_add]
     simp only [mul_assoc]
 
-/-- The functions `(χ₁ ⊗ χ₂) Re (P s ∘ L)` converge to `f = (χ₁ ⊗ χ₂) Re (g ∘ L)` in the LF
-topology, as soon as the derivatives of the `P s` converge to those of `g`, uniformly on a set
-containing the image under `L` of the support of `χ₁ ⊗ χ₂`. -/
+/-- The functions $`(\chi_1 \otimes \chi_2) \operatorname{Re} (P(s) \circ L)` converge to
+$`f = (\chi_1 \otimes \chi_2) \operatorname{Re} (g \circ L)` in the LF topology, as soon as the
+derivatives of the $`P(s)` converge to those of {lean}`g`, uniformly on a set containing the image
+under {lean}`L` of the support of $`\chi_1 \otimes \chi_2`. -/
 private theorem tendsto_of_eq_mul_re {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     {ι : Type*} {l : Filter ι} {f : 𝓓(V, ℝ)} {χ₁ : 𝓓(Ω, ℝ)} {χ₂ : 𝓓(O, ℝ)}
     (hCV : tsupport (χ₁ : E → ℝ) ×ˢ tsupport (χ₂ : D → ℝ) ⊆ V)
@@ -194,9 +203,10 @@ private theorem tendsto_of_eq_mul_re {G : Type*} [NormedAddCommGroup G] [NormedS
     rw [Function.notMem_support.1 fun h' ↦ hz' (support_iteratedFDeriv_subset k h'), norm_zero]
     exact hε
 
-/-- **Density of tensor products of test functions.** For open sets `Ω ⊆ E` and `O ⊆ D` of
-real normed spaces and `V = Ω ×ˢ O`, the tensor products `(x, t) ↦ ψ t • φ x` of real test
-functions `φ` on `Ω` and `ψ` on `O` span a dense subspace of the real test functions on `V`. -/
+/-- *Density of tensor products of test functions.* For open sets $`\Omega \subseteq E` and
+$`O \subseteq D` of real normed spaces and {forward_lean}`V = Ω ×ˢ O`, the tensor products
+$`(x, t) \mapsto \psi t \cdot \varphi x` of real test functions $`\varphi` on {lean}`Ω` and $`\psi`
+on {lean}`O` span a dense subspace of the real test functions on {lean}`V`. -/
 theorem dense_span_prodSMulCLM (hV : (V : Set (E × D)) = (Ω : Set E) ×ˢ (O : Set D)) :
     Dense (Submodule.span ℝ (range fun p : 𝓓(O, ℝ) × 𝓓(Ω, ℝ) ↦
       prodSMulCLM p.1 hV.symm.subset p.2) : Set 𝓓(V, ℝ)) := by
@@ -243,10 +253,11 @@ theorem dense_span_prodSMulCLM (hV : (V : Set (E × D)) = (Ω : Set E) ×ˢ (O :
   · have hof : ContDiff ℝ ∞ fun r : ℝ ↦ (r : ℂ) := ofRealCLM.contDiff
     fun_prop
 
-/-- **Uniqueness on tensor products.** A continuous linear map on the real test functions on
-`V = Ω ×ˢ O`, with values in a Hausdorff space, is determined by its values on the tensor products
-`(x, t) ↦ ψ t • φ x`. This applies in particular to distributions `𝓓'(V, F)` on `V`: a
-distributional kernel on a product is determined by its pairings with tensor products. -/
+/-- *Uniqueness on tensor products.* A continuous linear map on the real test functions on
+{forward_lean}`V = Ω ×ˢ O`, with values in a Hausdorff space, is determined by its values on the
+tensor products $`(x, t) \mapsto \psi t \cdot \varphi x`. This applies in particular to
+distributions $`\mathcal{D}'(V, F)` on {lean}`V`: a distributional kernel on a product is determined
+by its pairings with tensor products. -/
 theorem ext_prodSMulCLM {G 𝓕 : Type*}
     [AddCommMonoid G] [Module ℝ G] [TopologicalSpace G] [T2Space G] [FunLike 𝓕 𝓓(V, ℝ) G]
     [ContinuousLinearMapClass 𝓕 ℝ 𝓓(V, ℝ) G]
@@ -259,8 +270,8 @@ theorem ext_prodSMulCLM {G 𝓕 : Type*}
     ContinuousLinearMap.ext_on (dense_span_prodSMulCLM hV) <| by rintro _ ⟨p, rfl⟩; exact h p.1 p.2
   exact DFunLike.coe_injective congr($hT)
 
-/-- The tensor product `(x, y) ↦ ψ y • φ x` of real test functions is continuous in `ψ`, for the
-LF topologies. -/
+/-- The tensor product $`(x, y) \mapsto \psi y \cdot \varphi x` of real test functions is continuous
+in $`\psi`, for the LF topologies. -/
 theorem continuous_prodSMulCLM_apply (hV : (Ω : Set E) ×ˢ (O : Set D) ⊆ V) (φ : 𝓓(Ω, ℝ)) :
     Continuous fun ψ : 𝓓(O, ℝ) ↦ prodSMulCLM ψ hV φ := by
   -- It is the tensor product with `φ` in the first factor of `O × Ω`, transported along the swap.

@@ -10,26 +10,30 @@ public import Mathlib.MeasureTheory.VectorMeasure.Integral
 import TauCeti.Analysis.Distribution.TestFunction.Approximation
 import TauCeti.Analysis.Distribution.TestFunction.Integral
 import TauCeti.MeasureTheory.VectorMeasure.Uniqueness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar measures are determined by their integrals of test functions
 
-Let `Ω` be an open set of a finite-dimensional real normed space `E` and let `𝕜` be `ℝ` or `ℂ`
-(any `RCLike` field). A `𝕜`-valued measure `μ` on the subspace `Ω` is determined by the integrals
-`∫ ψ dμ` of the real test functions `ψ ∈ 𝓓(Ω, ℝ)`
-(`MeasureTheory.VectorMeasure.ext_of_integral_testFunction_eq`).
+Let $`\Omega` be an open set of a finite-dimensional real normed space $`E` and let $`\mathbb{k}` be
+$`\mathbb{R}` or $`\mathbb{C}` (any {name}`RCLike` field). A $`\mathbb{k}`-valued measure $`\mu` on
+the subspace $`\Omega` is determined by the integrals $`\int \psi \, d\mu` of the real test
+functions $`\psi \in \mathcal{D}(\Omega, \mathbb{R})`
+({forward}`MeasureTheory.VectorMeasure.ext_of_integral_testFunction_eq`).
 
 This is how a measure is identified from a distribution it represents, for instance the
 distributional derivative of a function of bounded variation. It refines the uniqueness of scalar
 measures of regular variation tested against compactly supported continuous functions,
-`MeasureTheory.VectorMeasure.ext_of_integral_eq_on_compactlySupported`, in two ways. A
-compactly supported continuous function on `Ω` is a uniform limit of test functions supported in
-one compact subset of `Ω`
-(`CompactlySupportedContinuousMap.exists_isCompact_forall_exists_testFunction_dist_le`), and the
-integrals against a measure of finite variation converge along such a limit. And no regularity
+{name}`MeasureTheory.VectorMeasure.ext_of_integral_eq_on_compactlySupported`, in two ways. A
+compactly supported continuous function on $`\Omega` is a uniform limit of test functions supported
+in one compact subset of $`\Omega`
+({name}`CompactlySupportedContinuousMap.exists_isCompact_forall_exists_testFunction_dist_le`), and
+the integrals against a measure of finite variation converge along such a limit. And no regularity
 hypothesis is needed: the variation of a scalar measure is finite
-(`MeasureTheory.VectorMeasure.isFiniteMeasure_variation`), and a finite measure on the
-`σ`-compact metrizable space `Ω` is regular.
+({name}`MeasureTheory.VectorMeasure.isFiniteMeasure_variation`), and a finite measure on the
+$`\sigma`-compact metrizable space $`\Omega` is regular.
 -/
 
 public section
@@ -42,9 +46,9 @@ namespace MeasureTheory.VectorMeasure
 variable {E 𝕜 : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] [RCLike 𝕜] {Ω : Opens E}
 
-/-- **Uniqueness of scalar measures tested against test functions.** On an open set `Ω` of a
+/-- *Uniqueness of scalar measures tested against test functions.* On an open set {lean}`Ω` of a
 finite-dimensional real normed space, two scalar measures with the same integral of every real
-test function `ψ ∈ 𝓓(Ω, ℝ)` are equal. -/
+test function $`\psi \in \mathcal{D}(\Omega, \mathbb{R})` are equal. -/
 theorem ext_of_integral_testFunction_eq {μ ν : VectorMeasure Ω 𝕜}
     (h : ∀ ψ : 𝓓(Ω, ℝ), ∫ᵛ x, (ψ x : 𝕜) ∂[mul ℝ 𝕜; μ] = ∫ᵛ x, (ψ x : 𝕜) ∂[mul ℝ 𝕜; ν]) :
     μ = ν := by

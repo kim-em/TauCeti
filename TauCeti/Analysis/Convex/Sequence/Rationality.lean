@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Convex.Sequence.Vertex
 public import TauCeti.Data.Rat.NumDenDvd
 
+set_option doc.verso true
+
 /-!
 # Rational slopes of bounded faces
 
@@ -22,12 +24,12 @@ Terminal rays are also excluded; integral coefficient heights do not force their
 be rational. For rational coefficient heights and an envelope with finite domain, every
 finite envelope height is rational, including the interpolated noncontact heights.
 
-The arithmetic uses `Rat.den_dvd_iff_exists_eq_intCast_div`, ultimately Mathlib's
-`Rat.den_dvd`, rather than introducing another reduced-fraction construction.
+The arithmetic uses {name}`Rat.den_dvd_iff_exists_eq_intCast_div`, ultimately Mathlib's
+{name}`Rat.den_dvd`, rather than introducing another reduced-fraction construction.
 
 ## References
 
-* N. Koblitz, *p-adic Numbers, p-adic Analysis, and Zeta-Functions*, second edition,
+* N. Koblitz, _p-adic Numbers, p-adic Analysis, and Zeta-Functions_, second edition,
   Graduate Texts in Mathematics 58, Springer, 1984, Chapter IV §3.
 -/
 

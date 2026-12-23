@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Convex.Sequence.Minkowski.Basic
 
 import Mathlib.Algebra.Order.Group.Pointwise.Interval
 
+set_option doc.verso true
+
 /-!
 # Supporting faces of Minkowski sums
 
@@ -23,8 +25,8 @@ Singleton faces are included; no assertion is made about endpoints of infinite f
 
 ## References
 
-* N. Koblitz, *p-adic Numbers, p-adic Analysis, and Zeta-Functions*, Chapter IV §3.
-* M. Lazard, *Les zéros d'une fonction analytique d'une variable sur un corps valué complet*,
+* N. Koblitz, _p-adic Numbers, p-adic Analysis, and Zeta-Functions_, Chapter IV §3.
+* M. Lazard, _Les zéros d'une fonction analytique d'une variable sur un corps valué complet_,
   §1, Proposition 1.
 -/
 

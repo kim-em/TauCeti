@@ -8,15 +8,22 @@ module
 public import TauCeti.Analysis.Convex.Sequence.Basic
 public import Mathlib.Order.Filter.EventuallyConst
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Terminal rays of height sequences
 
-`EqAffineFrom` records agreement with a finite affine ray from a given index, without
-requiring the index to be the least one. `eqAffineFrom_iff` and `EqAffineFrom.eq` give the
-height equation. `eqAffineFrom_iff_finite_and_unitSlope_eq` characterizes agreement using
-`unitSlope`, and `EqAffineFrom.eventually_unitSlope_eq`
-identifies the eventual slope. `exists_eqAffineFrom_iff_not_bddAbove_and_eventuallyConst_unitSlope`
+{forward (full := TauCeti.EqAffineFrom)}`EqAffineFrom` records agreement with a finite affine ray
+from a given index, without requiring the index to be the least one.
+{forward (full := TauCeti.eqAffineFrom_iff)}`eqAffineFrom_iff` and
+{forward (full := TauCeti.EqAffineFrom.eq)}`EqAffineFrom.eq` give the height equation.
+{forward (full := TauCeti.eqAffineFrom_iff_finite_and_unitSlope_eq)}`eqAffineFrom_iff_finite_and_unitSlope_eq`
+characterizes agreement using {forward_lean (ns := TauCeti.EqAffineFrom)}`unitSlope`, and
+{forward (full := TauCeti.EqAffineFrom.eventually_unitSlope_eq)}`EqAffineFrom.eventually_unitSlope_eq`
+identifies the eventual slope.
+{forward (full := TauCeti.exists_eqAffineFrom_iff_not_bddAbove_and_eventuallyConst_unitSlope)}`exists_eqAffineFrom_iff_not_bddAbove_and_eventuallyConst_unitSlope`
 characterizes the existence of an affine tail for an order-connected finite domain.
 -/
 
@@ -26,27 +33,27 @@ open scoped Filter
 
 namespace TauCeti
 
-/-- The heights of `h` agree on `n ≥ q` with the finite affine ray of slope `σ`
-through the height at `q`. The index `q` need not be the first index of agreement. -/
+/-- The heights of {lean}`h` agree on $`n \ge q` with the finite affine ray of slope {lean}`σ`
+through the height at {lean}`q`. The index {lean}`q` need not be the first index of agreement. -/
 def EqAffineFrom (h : ℕ → WithTop ℝ) (q : ℕ) (σ : ℝ) : Prop :=
   ∀ n ≥ q, h n = (((h q).untop₀ + σ * ((n : ℝ) - q) : ℝ) : WithTop ℝ)
 
-/-- Agreement with the affine ray from `q` is equivalent to the height equation at every
-index at least `q`. This is not a simp lemma: automatic rewriting would erase the named
+/-- Agreement with the affine ray from {lean}`q` is equivalent to the height equation at every
+index at least {lean}`q`. This is not a simp lemma: automatic rewriting would erase the named
 predicate even when callers want to use the slope and persistence API. -/
 theorem eqAffineFrom_iff {h : ℕ → WithTop ℝ} {q : ℕ} {σ : ℝ} :
     EqAffineFrom h q σ ↔
       ∀ n ≥ q, h n = (((h q).untop₀ + σ * ((n : ℝ) - q) : ℝ) : WithTop ℝ) := Iff.rfl
 
-/-- If `h` agrees with its affine ray from `q`, its height at any `n ≥ q` is given by the
-ray of slope `σ` through the height at `q`. -/
+/-- If {lean}`h` agrees with its affine ray from {lean}`q`, its height at any $`n \ge q` is given by
+the ray of slope {lean}`σ` through the height at {lean}`q`. -/
 theorem EqAffineFrom.eq {h : ℕ → WithTop ℝ} {q n : ℕ} {σ : ℝ}
     (haff : EqAffineFrom h q σ) (hn : q ≤ n) :
     h n = (((h q).untop₀ + σ * ((n : ℝ) - q) : ℝ) : WithTop ℝ) :=
   eqAffineFrom_iff.mp haff n hn
 
-/-- A ray of slope `σ` starts at `q` exactly when the heights from `q` onward are
-finite and their unit slopes equal `σ`. This does not require convexity. -/
+/-- A ray of slope {lean}`σ` starts at {lean}`q` exactly when the heights from {lean}`q` onward are
+finite and their unit slopes equal {lean}`σ`. This does not require convexity. -/
 theorem eqAffineFrom_iff_finite_and_unitSlope_eq {h : ℕ → WithTop ℝ} {q : ℕ} {σ : ℝ} :
     EqAffineFrom h q σ ↔ (∀ n ≥ q, h n ≠ ⊤) ∧ (∀ n ≥ q, unitSlope h n = σ) := by
   constructor
@@ -68,7 +75,8 @@ theorem eqAffineFrom_iff_finite_and_unitSlope_eq {h : ℕ → WithTop ℝ} {q : 
         exact mul_comm _ _
     rw [eq_coe_add_sum_unitSlope (hfinite n hn) hn, hsum]
 
-/-- If the finite affine tail of `h` has slope `σ`, then `unitSlope h` is eventually `σ`. -/
+/-- If the finite affine tail of {lean}`h` has slope {lean}`σ`, then {lean}`unitSlope h` is
+eventually {lean}`σ`. -/
 theorem EqAffineFrom.eventually_unitSlope_eq {h : ℕ → WithTop ℝ} {q : ℕ} {σ : ℝ}
     (haff : EqAffineFrom h q σ) : ∀ᶠ n in Filter.atTop, unitSlope h n = σ :=
   Filter.eventually_atTop.mpr ⟨q, (eqAffineFrom_iff_finite_and_unitSlope_eq.mp haff).2⟩

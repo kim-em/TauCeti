@@ -11,45 +11,50 @@ public import TauCeti.Analysis.Convex.SimplicialComplex.Subdivision
 import TauCeti.Analysis.Convex.Intrinsic
 import TauCeti.Analysis.Convex.SimplicialComplex.Carrier
 import TauCeti.Topology.LocallyFinite.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Common subdivisions of geometric simplicial complexes
 
-A geometric simplicial complex `K'` is a **subdivision** of `K`
-(`Geometry.SimplicialComplex.IsSubdivision K' K`, defined in
-`TauCeti.Analysis.Convex.SimplicialComplex.Subdivision`) when it has the same underlying space
-and each of its simplices lies in a simplex of `K`. This file proves that two locally finite
+A geometric simplicial complex $`K'` is a *subdivision* of $`K`
+({name}`Geometry.SimplicialComplex.IsSubdivision`, applied to $`K'` and $`K`, defined in
+{module}`TauCeti.Analysis.Convex.SimplicialComplex.Subdivision`) when it has the same underlying
+space and each of its simplices lies in a simplex of $`K`. This file proves that two locally finite
 triangulations of the same polyhedron have a common subdivision
-(`Geometry.SimplicialComplex.exists_isSubdivision_isSubdivision`), the basic comparison theorem of
-piecewise-linear topology. More generally, for any two locally finite complexes `K` and `L` in a
-finite-dimensional real normed space, the intersection `|K| ∩ |L|` of their underlying spaces is
-triangulated by a locally finite complex each of whose simplices lies in a simplex of `K` and in a
-simplex of `L` (`Geometry.SimplicialComplex.exists_space_eq_inter`).
+({forward}`Geometry.SimplicialComplex.exists_isSubdivision_isSubdivision`), the basic comparison
+theorem of piecewise-linear topology. More generally, for any two locally finite complexes $`K` and
+$`L` in a finite-dimensional real normed space, the intersection $`|K| \cap |L|` of their underlying
+spaces is triangulated by a locally finite complex each of whose simplices lies in a simplex of $`K`
+and in a simplex of $`L` ({forward}`Geometry.SimplicialComplex.exists_space_eq_inter`).
 
-The proof cuts `|K| ∩ |L|` into the convex cells `σ ∩ τ`, for the simplices `σ` of `K` and `τ`
-of `L` whose open simplices meet. The intrinsic interior of such a cell is the intersection of the
-two open simplices (`TauCeti.intrinsicInterior_inter`), so distinct cells have disjoint intrinsic
-interiors, because the open simplices of a complex are disjoint
-(`Geometry.SimplicialComplex.eq_of_mem_intrinsicInterior`). A point of the intrinsic frontier of
-`σ ∩ τ` lies in the open simplices of faces `σ'` of `σ` and `τ'` of `τ`
-(`Geometry.SimplicialComplex.exists_mem_faces_subset_mem_intrinsicInterior`), so in the strictly
-smaller cell `σ' ∩ τ'`. These are the hypotheses under which a locally finite family of compact
-convex cells has a simplicial subdivision (`Geometry.SimplicialComplex.exists_subdivision`).
+The proof cuts $`|K| \cap |L|` into the convex cells $`\sigma \cap \tau`, for the simplices
+$`\sigma` of $`K` and $`\tau` of $`L` whose open simplices meet. The intrinsic interior of such a
+cell is the intersection of the two open simplices ({name}`TauCeti.intrinsicInterior_inter`), so
+distinct cells have disjoint intrinsic interiors, because the open simplices of a complex are
+disjoint ({name}`Geometry.SimplicialComplex.eq_of_mem_intrinsicInterior`). A point of the intrinsic
+frontier of $`\sigma \cap \tau` lies in the open simplices of faces $`\sigma'` of $`\sigma` and
+$`\tau'` of $`\tau`
+({name}`Geometry.SimplicialComplex.exists_mem_faces_subset_mem_intrinsicInterior`), so in the
+strictly smaller cell $`\sigma' \cap \tau'`. These are the hypotheses under which a locally finite
+family of compact convex cells has a simplicial subdivision
+({name}`Geometry.SimplicialComplex.exists_subdivision`).
 
 ## Main results
 
-* `Geometry.SimplicialComplex.exists_space_eq_inter`: a triangulation of `|K| ∩ |L|` whose
-  simplices lie in simplices of both `K` and `L`.
-* `Geometry.SimplicialComplex.exists_isSubdivision_isSubdivision`: two locally finite
+* {forward}`Geometry.SimplicialComplex.exists_space_eq_inter`: a triangulation of $`|K| \cap |L|`
+  whose simplices lie in simplices of both $`K` and $`L`.
+* {forward}`Geometry.SimplicialComplex.exists_isSubdivision_isSubdivision`: two locally finite
   triangulations of the same polyhedron have a common locally finite subdivision.
 
 ## References
 
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Springer (1972),
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Springer (1972),
   Chapter 2 (subdivisions; any two triangulations of a polyhedron have a common subdivision).
-* J. F. P. Hudson, *Piecewise Linear Topology*, Benjamin (1969), Chapter I (cell complexes and
+* J. F. P. Hudson, _Piecewise Linear Topology_, Benjamin (1969), Chapter I (cell complexes and
   their simplicial subdivisions).
-* R. T. Rockafellar, *Convex Analysis*, Princeton (1970), Theorem 6.5 (relative interiors of
+* R. T. Rockafellar, _Convex Analysis_, Princeton (1970), Theorem 6.5 (relative interiors of
   intersections).
 -/
 
@@ -62,10 +67,10 @@ namespace Geometry.SimplicialComplex
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {K L : SimplicialComplex ℝ E}
 
-/-- **Triangulating the intersection of two polyhedra.** For locally finite geometric simplicial
-complexes `K` and `L` in a finite-dimensional real normed space, there is a locally finite complex
-`M` with underlying space `|K| ∩ |L|`, each of whose simplices lies both in a simplex of `K` and
-in a simplex of `L`. -/
+/-- *Triangulating the intersection of two polyhedra.* For locally finite geometric simplicial
+complexes {lean}`K` and {lean}`L` in a finite-dimensional real normed space, there is a locally
+finite complex $`M` with underlying space $`|K| \cap |L|`, each of whose simplices lies both in a
+simplex of {lean}`K` and in a simplex of {lean}`L`. -/
 theorem exists_space_eq_inter (hK : LocallyFinite fun s : K.faces => convexHull ℝ (s : Set E))
     (hL : LocallyFinite fun t : L.faces => convexHull ℝ (t : Set E)) :
     ∃ M : SimplicialComplex ℝ E, M.space = K.space ∩ L.space ∧
@@ -126,7 +131,7 @@ theorem exists_space_eq_inter (hK : LocallyFinite fun s : K.faces => convexHull 
     exact ⟨⟨_, p.val.1.property, hconv.trans inter_subset_left⟩,
       ⟨_, p.val.2.property, hconv.trans inter_subset_right⟩⟩
 
-/-- **Common subdivision.** Two locally finite geometric simplicial complexes in a
+/-- *Common subdivision.* Two locally finite geometric simplicial complexes in a
 finite-dimensional real normed space with the same underlying space have a common locally finite
 subdivision. -/
 theorem exists_isSubdivision_isSubdivision

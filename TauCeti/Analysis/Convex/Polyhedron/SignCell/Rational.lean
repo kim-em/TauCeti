@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Convex.Polyhedron.Rational.Basic
 public import TauCeti.Analysis.Convex.Polyhedron.SignCell.Basic
 
+set_option doc.verso true
+
 /-!
 # Rational-normal sign cells
 
@@ -15,9 +17,12 @@ Signing and doubling rational-normal affine inequalities gives rational-normal
 weak sign cells. Consequently the closures of realized sign cells have finite
 rational-normal presentations, including when the offsets are irrational.
 
-Adapted from `Mei/Geometry/Convex/Polyhedron/SignCell/Rational.lean` in
+Adapted from [Mei/Geometry/Convex/Polyhedron/SignCell/Rational.lean][Rational] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`a79c57178cc83666fc244ca6e6eeaa722e9b8bc7` (Apache 2.0).
+[a79c57178cc83666fc244ca6e6eeaa722e9b8bc7][Mei-a79c571] (Apache 2.0).
+
+[Rational]: https://github.com/yuma-mizuno-lean/Mei/blob/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7/Mei/Geometry/Convex/Polyhedron/SignCell/Rational.lean
+[Mei-a79c571]: https://github.com/yuma-mizuno-lean/Mei/tree/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7
 -/
 
 public section

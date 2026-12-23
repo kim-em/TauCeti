@@ -9,22 +9,25 @@ public import Mathlib.Analysis.Convolution
 public import Mathlib.Analysis.Normed.Group.RadialFunction
 public import Mathlib.MeasureTheory.Constructions.HaarToSphere
 import TauCeti.MeasureTheory.Constructions.HaarToSphere
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convolution with radial kernels
 
-Let `E` be a finite-dimensional real normed space with an additive Haar measure `μ`, and
-let `ρ` be a **radial mollifier**: a nonnegative kernel of integral `1`, supported in `ball 0 R`,
-whose value `ρ y` depends only on `‖y‖`. In polar coordinates the mollification
-`(ρ ⋆ f) x = ∫ ρ y f (x - y) dy` is an average over `r` of the means of `f` over the spheres
-`sphere x r`, `0 < r < R`, weighted by the radial profile of `ρ`. So if every such sphere mean is
-at least `a`, then `a ≤ (ρ ⋆ f) x`.
+Let $`E` be a finite-dimensional real normed space with an additive Haar measure $`\mu`, and let
+$`\rho` be a *radial mollifier*: a nonnegative kernel of integral $`1`, supported in
+$`\operatorname{ball}(0, R)`, whose value $`\rho y` depends only on $`\|y\|`. In polar coordinates
+the mollification $`(\rho \star f)(x) = \int \rho(y) f(x - y)\, dy` is an average over $`r` of the
+means of $`f` over the spheres $`\operatorname{sphere}(x, r)`, $`0 < r < R`, weighted by the radial
+profile of $`\rho`. So if every such sphere mean is at least $`a`, then $`a \le (\rho \star f)(x)`.
 
 ## Main declarations
 
-* `Function.IsRadial.le_convolution_lsmul_of_mul_le_integral_toSphere`: a lower bound for the
-  means of `f` over the spheres about `x` of radius less than `R` bounds the mollification
-  `(ρ ⋆ f) x` by a radial mollifier supported in `ball 0 R`.
+* {forward}`Function.IsRadial.le_convolution_lsmul_of_mul_le_integral_toSphere`: a lower bound for
+  the means of $`f` over the spheres about $`x` of radius less than $`R` bounds the mollification
+  $`(\rho \star f)(x)` by a radial mollifier supported in $`\operatorname{ball}(0, R)`.
 -/
 
 public section
@@ -38,10 +41,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure] {ρ f : E → ℝ} {x : E}
   {R a : ℝ}
 
-/-- **Sphere means bound radial mollifications.** Let `ρ` be a nonnegative radial kernel of
-integral `1` supported in `ball 0 R`. If `|S| a ≤ ∫_S f (x + r θ) dσ(θ)` for every radius
-`0 < r < R` at which `θ ↦ f (x + r θ)` is integrable over the unit sphere `S` (with its surface
-measure `μ.toSphere`), and `(ρ ⋆ f) x` exists, then `a ≤ (ρ ⋆ f) x`. -/
+/-- *Sphere means bound radial mollifications.* Let {lean}`ρ` be a nonnegative radial kernel of
+integral $`1` supported in {lean}`ball 0 R`. If
+$`|S|\, a \le \int_S f(x + r\theta)\, d\sigma(\theta)` for every radius $`0 < r < R` at which
+$`\theta \mapsto f(x + r\theta)` is integrable over the unit sphere $`S` (with its surface measure
+{lean}`μ.toSphere`), and $`(\rho \star f)(x)` exists, then $`a \le (\rho \star f)(x)`. -/
 theorem le_convolution_lsmul_of_mul_le_integral_toSphere [Nontrivial E]
     (hρr : ρ.IsRadial) (hρs : Function.support ρ ⊆ ball 0 R)
     (hρ0 : ∀ y, 0 ≤ ρ y) (hρ1 : ∫ y, ρ y ∂μ = 1) (hf : ConvolutionExistsAt ρ f x (lsmul ℝ ℝ) μ)

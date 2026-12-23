@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Analysis.Convex.Sequence.Minkowski.Basic
 
+set_option doc.verso true
+
 /-!
 # Initial segments of Minkowski sums
 
@@ -21,7 +23,7 @@ are useful for recovering initial Newton slopes of a product from one of its fac
 
 ## References
 
-* N. Koblitz, *p-adic Numbers, p-adic Analysis, and Zeta-Functions*, Chapter IV §§3–4.
+* N. Koblitz, _p-adic Numbers, p-adic Analysis, and Zeta-Functions_, Chapter IV §§3–4.
 -/
 
 public section
@@ -30,9 +32,9 @@ namespace TauCeti
 
 variable {h g : ℕ → WithTop ℝ}
 
-/-- If all slopes of `h` before `i` are at most all slopes of `g`, the split `(i, b)`
-minimizes the Minkowski sum, where `b` is the first finite index of `g`. This includes a
-singleton second polygon, whose slope condition is empty. -/
+/-- If all slopes of {lean}`h` before {lean}`i` are at most all slopes of {lean}`g`, the split
+$`(i, b)` minimizes the Minkowski sum, where {lean}`b` is the first finite index of {lean}`g`. This
+includes a singleton second polygon, whose slope condition is empty. -/
 theorem minkowskiSum_add_eq_of_unitSlope_le (hh : IsConvexSeq h) (hg : IsConvexSeq g)
     {i b : ℕ} (hi : h i ≠ ⊤) (hb : g b ≠ ⊤) (hbefore : ∀ j < b, g j = ⊤)
     (hslopes : ∀ k ∈ finiteEdges h, k < i →
@@ -69,7 +71,7 @@ theorem minkowskiSum_add_eq_of_unitSlope_le (hh : IsConvexSeq h) (hg : IsConvexS
     apply minkowskiSum_add_eq_of_mem_supportingFace hhline _ hgline
     all_goals simp [mem_supportingFace, WithTop.coe_untop₀_of_ne_top, hi, hb]
 
-/-- Slope separation preserves the whole initial segment through `p`, not just its finite
+/-- Slope separation preserves the whole initial segment through {lean}`p`, not just its finite
 heights. The second polygon shifts indices by its anchor and translates heights by its
 initial height. -/
 theorem minkowskiSum_eqOn_initialSegment (hh : IsConvexSeq h) (hg : IsConvexSeq g)
@@ -88,8 +90,8 @@ theorem minkowskiSum_eqOn_initialSegment (hh : IsConvexSeq h) (hg : IsConvexSeq 
   · exact minkowskiSum_add_eq_of_unitSlope_le hh hg hi hb hbefore
       (fun k hk hki => hslopes k hk (hki.trans_le hip))
 
-/-- Every genuine unit edge before `p` keeps its slope in the Minkowski sum, after shifting
-by the second polygon's anchor. No outgoing edge at `p` is asserted. -/
+/-- Every genuine unit edge before {lean}`p` keeps its slope in the Minkowski sum, after shifting
+by the second polygon's anchor. No outgoing edge at {lean}`p` is asserted. -/
 theorem unitSlope_minkowskiSum_of_unitSlope_le (hh : IsConvexSeq h) (hg : IsConvexSeq g)
     {p b : ℕ} (hp : h p ≠ ⊤) (hb : g b ≠ ⊤) (hbefore : ∀ j < b, g j = ⊤)
     (hslopes : ∀ k ∈ finiteEdges h, k < p →

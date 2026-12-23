@@ -14,39 +14,45 @@ import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import Mathlib.MeasureTheory.Function.L2Space
 import TauCeti.Analysis.Distribution.TestFunction.LineDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inner-product pairings and Riesz transport on test functions
 
-Let `Ω` be an open set of a real normed space `E` and `V` a real inner product space. A test
-function `φ ∈ 𝓓(Ω, V)` pairs with a field `w : E → V` through the inner product, and the integrals
-`∫ ⟪φ, w⟫` are the natural way to test a vector-valued equation. This file records that these
-pairings, and those with the coordinate derivatives of `φ`, are integrable for locally integrable
-`w`, and proves the fundamental lemma of the calculus of variations in this form: a locally
-integrable field is determined almost everywhere on `Ω` by its pairings with `𝓓(Ω, V)`.
+Let $`\Omega` be an open set of a real normed space $`E` and $`V` a real inner product space. A test
+function $`\varphi \in \mathcal{D}(\Omega, V)` pairs with a field $`w : E \to V` through the inner
+product, and the integrals $`\int \langle \varphi, w \rangle` are the natural way to test a
+vector-valued equation. This file records that these pairings, and those with the coordinate
+derivatives of $`\varphi`, are integrable for locally integrable $`w`, and proves the fundamental
+lemma of the calculus of variations in this form: a locally integrable field is determined almost
+everywhere on $`\Omega` by its pairings with $`\mathcal{D}(\Omega, V)`.
 
-For real or complex Hilbert coefficients, `TestFunction.rieszEquiv` is a real continuous
+For real or complex Hilbert coefficients, {forward}`TestFunction.rieszEquiv` is a real continuous
 linear equivalence to dual-valued tests, conjugating the coefficient scalar action. The original
 test topologies and every finite regularity order and infinity are retained.
-`TestFunction.eq_of_forall_integral_inner_eq` separates tests by their spatial inner pairings
-for any Borel measure finite on compact sets and positive on nonempty open sets; it needs no
-completeness of the coefficient space.
+{forward}`TestFunction.eq_of_forall_integral_inner_eq` separates tests by their spatial inner
+pairings for any Borel measure finite on compact sets and positive on nonempty open sets; it needs
+no completeness of the coefficient space.
 
 ## Main results
 
-* `TestFunction.integrable_inner`: `x ↦ ⟪φ x, w x⟫` is integrable for `w` locally integrable
-  on `Ω`.
-* `TestFunction.integrable_inner_fderiv`: `x ↦ ⟪∂_v φ x, w x⟫` is integrable for `w` locally
-  integrable on `Ω`.
-* `TauCeti.ae_eq_of_forall_integral_inner_eq`: two locally integrable fields with the same
-  pairings against every `φ ∈ 𝓓(Ω, V)` agree almost everywhere on `Ω`. The target `V` need only
-  be complete; the proof tests against `ψ • c` for scalar test functions `ψ` and a constant
-  vector `c`.
-* `TauCeti.ae_eq_of_forall_integral_inner_eq_rclike`: the same for fields valued in an inner
-  product space over `𝕜 = ℝ` or `ℂ`, paired through the `𝕜`-valued inner product.
-* `TauCeti.eq_of_forall_integral_inner_eq_of_continuous`: two continuous fields with the same
-  pairings `∫ ⟪φ, ·⟫_𝕜` against every test function on `E` are equal, for a measure finite on
-  compact sets and charging every nonempty open set.
+* {forward}`TestFunction.integrable_inner`: $`x \mapsto \langle \varphi(x), w(x) \rangle` is
+  integrable for $`w` locally integrable on $`\Omega`.
+* {forward}`TestFunction.integrable_inner_fderiv`:
+  $`x \mapsto \langle \partial_v \varphi(x), w(x) \rangle` is integrable for $`w` locally integrable
+  on $`\Omega`.
+* {forward}`TauCeti.ae_eq_of_forall_integral_inner_eq`: two locally integrable fields with the same
+  pairings against every $`\varphi \in \mathcal{D}(\Omega, V)` agree almost everywhere on $`\Omega`.
+  The target $`V` need only be complete; the proof tests against $`\psi \cdot c` for scalar test
+  functions $`\psi` and a constant vector $`c`.
+* {forward}`TauCeti.ae_eq_of_forall_integral_inner_eq_rclike`: the same for fields valued in an
+  inner product space over $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`, paired through the
+  $`\mathbb{k}`-valued inner product.
+* {forward}`TauCeti.eq_of_forall_integral_inner_eq_of_continuous`: two continuous fields with the
+  same pairings $`\int \langle \varphi, \cdot \rangle_{\mathbb{k}}` against every test function on
+  $`E` are equal, for a measure finite on compact sets and charging every nonempty open set.
 -/
 
 public section
@@ -81,9 +87,9 @@ namespace TauCeti
 
 variable [CompleteSpace V] [FiniteDimensional ℝ E] [BorelSpace E]
 
-/-- The **fundamental lemma** for vector-valued test functions: locally integrable `g, h` on the
-open set `Ω` with `∫ ⟪φ, g⟫ = ∫ ⟪φ, h⟫` for every `φ ∈ 𝓓(Ω, V)` agree almost everywhere on
-`Ω`. -/
+/-- The *fundamental lemma* for vector-valued test functions: locally integrable $`g, h` on the open
+set {lean}`Ω` with $`\int \langle \varphi, g \rangle = \int \langle \varphi, h \rangle` for every
+$`\varphi \in \mathcal{D}(\Omega, V)` agree almost everywhere on {lean}`Ω`. -/
 theorem ae_eq_of_forall_integral_inner_eq {g h : E → V} (hg : LocallyIntegrableOn g Ω μ)
     (hh : LocallyIntegrableOn h Ω μ)
     (H : ∀ φ : 𝓓(Ω, V), ∫ x, ⟪(φ : E → V) x, g x⟫_ℝ ∂μ = ∫ x, ⟪(φ : E → V) x, h x⟫_ℝ ∂μ) :
@@ -110,9 +116,10 @@ theorem ae_eq_of_forall_integral_inner_eq {g h : E → V} (hg : LocallyIntegrabl
   filter_upwards [key] with x hx hxΩ
   exact sub_eq_zero.1 (hx hxΩ)
 
-/-- The **fundamental lemma** for fields valued in an inner product space `F` over `𝕜 = ℝ` or `ℂ`:
-locally integrable `g, h` on the open set `Ω` with `∫ ⟪φ, g⟫_𝕜 = ∫ ⟪φ, h⟫_𝕜` for every
-`φ ∈ 𝓓(Ω, F)` agree almost everywhere on `Ω`. -/
+/-- The *fundamental lemma* for fields valued in an inner product space {lean}`F` over
+$`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`: locally integrable $`g, h` on the open set {lean}`Ω`
+with $`\int \langle \varphi, g \rangle_{\mathbb{k}} = \int \langle \varphi, h \rangle_{\mathbb{k}}`
+for every $`\varphi \in \mathcal{D}(\Omega, F)` agree almost everywhere on {lean}`Ω`. -/
 theorem ae_eq_of_forall_integral_inner_eq_rclike {𝕜 F : Type*} [RCLike 𝕜] [NormedAddCommGroup F]
     [InnerProductSpace 𝕜 F] [NormedSpace ℝ F] [IsScalarTower ℝ 𝕜 F] [CompleteSpace F]
     {g h : E → F} (hg : LocallyIntegrableOn g Ω μ) (hh : LocallyIntegrableOn h Ω μ)
@@ -144,9 +151,11 @@ theorem ae_eq_of_forall_integral_inner_eq_rclike {𝕜 F : Type*} [RCLike 𝕜] 
   simp only [hre]
   rw [integral_re (hint hg), integral_re (hint hh), H φ]
 
-/-- The **fundamental lemma** for continuous fields valued in an inner product space `F` over
-`𝕜 = ℝ` or `ℂ`: continuous `g, h : E → F` with `∫ ⟪φ, g⟫_𝕜 = ∫ ⟪φ, h⟫_𝕜` for every `φ ∈ 𝓓(E, F)`
-are equal, for a measure finite on compact sets and charging every nonempty open set. -/
+/-- The *fundamental lemma* for continuous fields valued in an inner product space {lean}`F` over
+$`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`: continuous $`g, h : E \to F` with
+$`\int \langle \varphi, g \rangle_{\mathbb{k}} = \int \langle \varphi, h \rangle_{\mathbb{k}}` for
+every $`\varphi \in \mathcal{D}(E, F)` are equal, for a measure finite on compact sets and charging
+every nonempty open set. -/
 theorem eq_of_forall_integral_inner_eq_of_continuous {𝕜 F : Type*} [RCLike 𝕜]
     [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [NormedSpace ℝ F] [IsScalarTower ℝ 𝕜 F]
     [CompleteSpace F] [IsFiniteMeasureOnCompacts μ] [μ.IsOpenPosMeasure] {g h : E → F}
@@ -181,7 +190,7 @@ def rieszEquiv : 𝓓^{n}(Ω, V) ≃L[ℝ] 𝓓^{n}(Ω, StrongDual 𝕜 V) :=
     |>.toRealLinearIsometryEquivOfMapZero (map_zero (InnerProductSpace.toDual 𝕜 V))
     |>.toContinuousLinearEquiv)
 
-/-- Riesz transport evaluates to the original `𝕜` Hilbert pairing. -/
+/-- Riesz transport evaluates to the original {lean}`𝕜` Hilbert pairing. -/
 @[simp]
 theorem rieszEquiv_apply (u : 𝓓^{n}(Ω, V)) (x : E) (v : V) :
     rieszEquiv u x v = inner 𝕜 (u x) v := by
@@ -199,7 +208,7 @@ theorem rieszEquiv_symm_apply (φ : 𝓓^{n}(Ω, StrongDual 𝕜 V)) (x : E) (v 
     (rieszEquiv.apply_symm_apply φ)
   simpa only [rieszEquiv_apply] using h
 
-/-- Native Riesz transport conjugates the original `𝕜` test action. -/
+/-- Native Riesz transport conjugates the original {lean}`𝕜` test action. -/
 theorem rieszEquiv_smul (c : 𝕜) (u : 𝓓^{n}(Ω, V)) :
     rieszEquiv (𝕜 := 𝕜) (c • u) = conj c • rieszEquiv (𝕜 := 𝕜) u := by
   apply TestFunction.ext

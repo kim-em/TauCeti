@@ -8,29 +8,33 @@ module
 public import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
 import Mathlib.Analysis.SpecialFunctions.JapaneseBracket
 import Mathlib.Analysis.SpecialFunctions.Pow.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Schwartz functions against singular power weights
 
-Let `E` be a finite-dimensional real normed space of dimension `d ≥ 1` with an additive Haar
-measure `μ`. The weight `‖x‖ ^ t` is locally integrable exactly when `-d < t`; it may be singular
-at `0`, and it grows polynomially at infinity. A Schwartz function absorbs the growth, so for every
-real `t > -d` the function `‖x‖ ^ t ‖f x‖` is integrable, and its integral is bounded by a constant
-times a finite supremum of Schwartz seminorms of `f`.
+Let $`E` be a finite-dimensional real normed space of dimension $`d \ge 1` with an additive Haar
+measure $`\mu`. The weight $`\|x\|^t` is locally integrable exactly when $`-d < t`; it may be
+singular at $`0`, and it grows polynomially at infinity. A Schwartz function absorbs the growth, so
+for every real $`t > -d` the function $`\|x\|^t \|f x\|` is integrable, and its integral is bounded
+by a constant times a finite supremum of Schwartz seminorms of $`f`.
 
-The case `t ≥ 0`, for every measure of temperate growth, is
-`SchwartzMap.integrable_norm_rpow_mul_norm`. The negative exponents are those of the archimedean
-local zeta integrals: `∫ f(x) |x| ^ (s - 1) dx` over `ℝ` and `∫ f(z) |z| ^ (2 s - 2) dz` over `ℂ`
-converge absolutely for every Schwartz `f` when `0 < re s`.
+The case $`t \ge 0`, for every measure of temperate growth, is
+{name (scope := "TauCeti.Analysis.Distribution.SchwartzSpace.Basic")}`SchwartzMap.integrable_norm_rpow_mul_norm`.
+The negative exponents are those of the archimedean local zeta integrals:
+$`\int f(x) |x|^{s - 1} \, dx` over $`\mathbb{R}` and $`\int f(z) |z|^{2 s - 2} \, dz` over
+$`\mathbb{C}` converge absolutely for every Schwartz $`f` when $`0 < \operatorname{re}(s)`.
 
 ## Main results
 
-* `TauCeti.integrable_norm_rpow_mul_one_add_norm_rpow_neg`: `‖x‖ ^ t (1 + ‖x‖) ^ (-r)` is
-  integrable for `-d < t` and `t + d < r`.
-* `SchwartzMap.integrable_norm_rpow_mul_norm_of_neg_finrank_lt`: `‖x‖ ^ t ‖f x‖` is integrable for
-  every Schwartz `f` and `-d < t`.
-* `SchwartzMap.exists_integral_norm_rpow_mul_norm_le`: `∫ ‖x‖ ^ t ‖f x‖ dμ` is bounded by a
-  constant times a finite supremum of Schwartz seminorms of `f`.
+* {forward}`TauCeti.integrable_norm_rpow_mul_one_add_norm_rpow_neg`: $`\|x\|^t (1 + \|x\|)^{-r}` is
+  integrable for $`-d < t` and $`t + d < r`.
+* {forward}`SchwartzMap.integrable_norm_rpow_mul_norm_of_neg_finrank_lt`: $`\|x\|^t \|f x\|` is
+  integrable for every Schwartz $`f` and $`-d < t`.
+* {forward}`SchwartzMap.exists_integral_norm_rpow_mul_norm_le`: $`\int \|x\|^t \|f(x)\| \, d\mu` is
+  bounded by a constant times a finite supremum of Schwartz seminorms of $`f`.
 -/
 
 public section
@@ -42,9 +46,9 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
 
 namespace TauCeti
 
-/-- On a finite-dimensional real normed space of dimension `d ≥ 1`, the weight
-`‖x‖ ^ t (1 + ‖x‖) ^ (-r)` is integrable for every Haar measure when `-d < t` (integrability at
-`0`) and `t + d < r` (integrability at infinity). -/
+/-- On a finite-dimensional real normed space of dimension $`d \ge 1`, the weight
+$`\|x\|^t (1 + \|x\|)^{-r}` is integrable for every Haar measure when $`-d < t` (integrability at
+$`0`) and $`t + d < r` (integrability at infinity). -/
 theorem integrable_norm_rpow_mul_one_add_norm_rpow_neg {t r : ℝ}
     (ht : -(finrank ℝ E : ℝ) < t) (hr : t + finrank ℝ E < r) :
     Integrable (fun x : E ↦ ‖x‖ ^ t * (1 + ‖x‖) ^ (-r)) μ := by
@@ -90,8 +94,8 @@ namespace SchwartzMap
 variable [NormedAddCommGroup F] [NormedSpace ℝ F]
 
 omit [FiniteDimensional ℝ E] [Nontrivial E] [MeasurableSpace E] [BorelSpace E] in
-/-- The Schwartz decay bound `‖x‖ ^ t ‖f x‖ ≤ 2 ^ m S(f) ‖x‖ ^ t (1 + ‖x‖) ^ (-m)`, where `S` is
-the supremum of the seminorms of index at most `(m, 0)`. -/
+/-- The Schwartz decay bound $`\|x\|^t \|f x\| \le 2^m S(f) \|x\|^t (1 + \|x\|)^{-m}`, where $`S` is
+the supremum of the seminorms of index at most $`(m, 0)`. -/
 private theorem norm_rpow_mul_norm_le (𝕜 : Type*) [RCLike 𝕜] [NormedSpace 𝕜 F]
     [SMulCommClass ℝ 𝕜 F] (f : 𝓢(E, F)) (t : ℝ) (m : ℕ) (x : E) :
     ‖x‖ ^ t * ‖f x‖ ≤ 2 ^ m * (Finset.Iic (m, 0)).sup (schwartzSeminormFamily 𝕜 E F) f *
@@ -108,9 +112,9 @@ private theorem norm_rpow_mul_norm_le (𝕜 : Type*) [RCLike 𝕜] [NormedSpace 
         positivity
     _ = _ := by ring
 
-/-- **Integrability against a singular power weight.** For a Schwartz function `f` on a
-finite-dimensional real normed space of dimension `d ≥ 1` and a real `t > -d`, the function
-`‖x‖ ^ t ‖f x‖` is integrable for every Haar measure. -/
+/-- *Integrability against a singular power weight.* For a Schwartz function {lean}`f` on a
+finite-dimensional real normed space of dimension $`d \ge 1` and a real $`t > -d`, the function
+$`\|x\|^t \|f x\|` is integrable for every Haar measure. -/
 theorem integrable_norm_rpow_mul_norm_of_neg_finrank_lt (f : 𝓢(E, F)) {t : ℝ}
     (ht : -(finrank ℝ E : ℝ) < t) :
     Integrable (fun x ↦ ‖x‖ ^ t * ‖f x‖) μ := by
@@ -122,9 +126,9 @@ theorem integrable_norm_rpow_mul_norm_of_neg_finrank_lt (f : 𝓢(E, F)) {t : �
   rw [Real.norm_of_nonneg (by positivity)]
   exact norm_rpow_mul_norm_le ℝ f t m x
 
-/-- **Seminorm bound for the singular power weight.** For a real `t > -d`, the integral
-`∫ ‖x‖ ^ t ‖f x‖ dμ` is bounded by a constant times a finite supremum of Schwartz seminorms of
-`f`. -/
+/-- *Seminorm bound for the singular power weight.* For a real $`t > -d`, the integral
+$`\int \|x\|^t \|f(x)\| \, d\mu` is bounded by a constant times a finite supremum of Schwartz
+seminorms of $`f`. -/
 theorem exists_integral_norm_rpow_mul_norm_le (𝕜 : Type*) [RCLike 𝕜] [NormedSpace 𝕜 F]
     [SMulCommClass ℝ 𝕜 F] {t : ℝ} (ht : -(finrank ℝ E : ℝ) < t) :
     ∃ (s : Finset (ℕ × ℕ)) (C : ℝ), 0 ≤ C ∧ ∀ f : 𝓢(E, F),

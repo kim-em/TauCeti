@@ -10,34 +10,38 @@ import TauCeti.Analysis.Calculus.FDeriv.Equiv
 import TauCeti.Analysis.Distribution.TemperateGrowth
 import TauCeti.Analysis.Distribution.TestFunction.PartitionOfUnity
 import TauCeti.Geometry.Manifold.Diffeomorph.Germ
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local pullbacks of distributions as tempered pullbacks
 
-Let `e` be a smooth open partial homeomorphism of a finite-dimensional real inner product space
-`E` with smooth inverse, `U` an open subset of its source and `Ω` an open set containing `e '' U`.
-A complex distribution `T` on `Ω` pulls back to the distribution `e^* T` on `U`
-(`Distribution.compCLMOfOpenPartialHomeomorph`). This file shows that near each point `x` of `U`,
-this pullback is the pullback of a tempered distribution along a global change of variables, so
-that the mapping theorems for tempered distributions on function spaces of `E` apply to it.
+Let $`e` be a smooth open partial homeomorphism of a finite-dimensional real inner product space
+$`E` with smooth inverse, $`U` an open subset of its source and $`\Omega` an open set containing
+$`e '' U`. A complex distribution $`T` on $`\Omega` pulls back to the distribution $`e^* T` on $`U`
+({name}`Distribution.compCLMOfOpenPartialHomeomorph`). This file shows that near each point $`x` of
+$`U`, this pullback is the pullback of a tempered distribution along a global change of variables,
+so that the mapping theorems for tempered distributions on function spaces of $`E` apply to it.
 
-Near `x`, `e` agrees with a bijection `Φ` of `E` such that `Φ` and `Φ⁻¹` are smooth with bounded
-derivatives of every positive order (`TauCeti.exists_equiv_eventuallyEq_of_det_fderiv_ne_zero`).
-On a neighbourhood `N` of `x`, `e^* T` is then the tempered pullback `Φ^* (χ T)` of the cut-off
-distribution `χ T`, for a test function `χ` equal to `1` on `e '' N`
-(`Distribution.restrictCLM_compCLMOfOpenPartialHomeomorph_eq_toDistribution`), and `χ` can be
-supported in any prescribed neighbourhood of `e x`
-(`Distribution.exists_restrictCLM_compCLMOfOpenPartialHomeomorph_eq_toDistribution`).
+Near $`x`, $`e` agrees with a bijection $`\Phi` of $`E` such that $`\Phi` and $`\Phi^{-1}` are
+smooth with bounded derivatives of every positive order
+({name}`TauCeti.exists_equiv_eventuallyEq_of_det_fderiv_ne_zero`). On a neighbourhood $`N` of $`x`,
+$`e^* T` is then the tempered pullback $`\Phi^* (\chi T)` of the cut-off distribution $`\chi T`, for
+a test function $`\chi` equal to $`1` on $`e '' N`
+({name}`Distribution.restrictCLM_compCLMOfOpenPartialHomeomorph_eq_toDistribution`), and $`\chi` can
+be supported in any prescribed neighbourhood of $`e(x)`
+({forward}`Distribution.exists_restrictCLM_compCLMOfOpenPartialHomeomorph_eq_toDistribution`).
 
 This reduces the invariance of local Sobolev or Besov regularity under smooth changes of variables
 to the global mapping theorems
-(`Distribution.IsLocallyMemSobolevAt.compCLMOfOpenPartialHomeomorph`,
-`Distribution.IsLocallyMemBesovAt.compCLMOfOpenPartialHomeomorph`).
+({name (scope := "TauCeti.Analysis.Sobolev.BesselPotential.Local")}`Distribution.IsLocallyMemSobolevAt.compCLMOfOpenPartialHomeomorph`,
+{name (scope := "TauCeti.Analysis.FunctionalSpaces.BesovSpace.Local.ChangeOfVariables")}`Distribution.IsLocallyMemBesovAt.compCLMOfOpenPartialHomeomorph`).
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, §6.1 (pullback of
-  distributions by diffeomorphisms) and *III*, Appendix B.1 (invariance of the local Sobolev
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, §6.1 (pullback of
+  distributions by diffeomorphisms) and _III_, Appendix B.1 (invariance of the local Sobolev
   spaces, by localization).
 -/
 
@@ -56,11 +60,12 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {hU : (U : Set E) ⊆ e.source} {hUΩ : MapsTo e U Ω}
 
 variable (he he' hU hUΩ) in
-/-- **Localization of a pullback.** Near a point `x ∈ U`, the pullback `e^* T` is the tempered
-pullback `Φ^* (χ T)` of a cut-off of `T`: there are a bijection `Φ` of `E` such that `Φ` and `Φ⁻¹`
-are smooth with bounded derivatives of every positive order, an open neighbourhood `N ⊆ U` of `x`
-and a test function `χ` supported in a prescribed neighbourhood `W` of `e x` such that `e^* T` and
-`Φ^* (χ T)` agree on `N`. -/
+/-- *Localization of a pullback.* Near a point $`x \in U`, the pullback $`e^* T` is the tempered
+pullback $`\Phi^* (\chi T)` of a cut-off of {lean}`T`: there are a bijection $`\Phi` of {lean}`E`
+such that $`\Phi` and $`\Phi^{-1}` are smooth with bounded derivatives of every positive order, an
+open neighbourhood $`N \subseteq U` of {lean}`x` and a test function $`\chi` supported in a
+prescribed neighbourhood {lean}`W` of {lean}`e x` such that $`e^* T` and $`\Phi^* (\chi T)` agree on
+$`N`. -/
 theorem exists_restrictCLM_compCLMOfOpenPartialHomeomorph_eq_toDistribution {x : E} (hx : x ∈ U)
     {W : Set E} (hW : W ∈ 𝓝 (e x)) (T : 𝓓'(Ω, ℂ)) :
     ∃ (Φ : E ≃ E) (hΦ : (Φ : E → E).HasTemperateGrowth)

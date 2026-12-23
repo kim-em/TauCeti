@@ -17,55 +17,66 @@ import TauCeti.Analysis.Fourier.Continuous
 import TauCeti.Analysis.SpecialFunctions.Exp.Deriv
 import TauCeti.Analysis.SpecialFunctions.Gaussian.Basic
 import TauCeti.MeasureTheory.Function.Lp.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complex Gaussians as Schwartz functions
 
-For `b : ℂ` with `0 < b.re`, the Gaussian `x ↦ exp (-b ‖x‖²)` on a real inner product space is a
-Schwartz function, `SchwartzMap.gaussian`. The parameter is complex, so this covers both the real
-heat-kernel Gaussians and the oscillating Gaussians `x ↦ exp (π i τ ‖x‖²)`, `0 < τ.im`, whose
-lattice sums are theta series. The normalisation `-b * ‖x‖ ^ 2` is the one of Mathlib's
-`fourier_gaussian_innerProductSpace`, which computes the Fourier transform of this function;
-`SchwartzMap.fourierInv_gaussian` restates it for the inverse Fourier transform of the Schwartz
-Gaussian.
-Translates of the Gaussian are Schwartz functions through Mathlib's
-`SchwartzMap.compSubConstCLM`.
+For $`b : \mathbb{C}` with $`0 < \operatorname{Re} b`, the Gaussian $`x \mapsto \exp(-b \|x\|^2)` on
+a real inner product space is a Schwartz function, {forward}`SchwartzMap.gaussian`. The parameter is
+complex, so this covers both the real heat-kernel Gaussians and the oscillating Gaussians
+$`x \mapsto \exp(\pi i \tau \|x\|^2)`, $`0 < \operatorname{Im} \tau`, whose lattice sums are theta
+series. The normalisation $`-b \cdot \|x\|^2` is the one of Mathlib's
+{name}`fourier_gaussian_innerProductSpace`, which computes the Fourier transform of this function;
+{forward}`SchwartzMap.fourierInv_gaussian` restates it for the inverse Fourier transform of the
+Schwartz Gaussian. Translates of the Gaussian are Schwartz functions through Mathlib's
+{name}`SchwartzMap.compSubConstCLM`.
 
-The decay estimate writes the Gaussian as `Complex.exp` composed with `x ↦ -b * ‖x‖ ^ 2`. Every
-real iterated derivative of `Complex.exp` at `z` has norm `‖exp z‖`, and the inner function has
-temperate growth (Mathlib's `Function.hasTemperateGrowth_norm_sq`), so the Faà di Bruno bound
-`norm_iteratedFDeriv_comp_le` bounds the `n`-th derivative by a polynomial in `‖x‖` times
-`exp (-b.re * ‖x‖ ^ 2)`. The two scalar inputs, `TauCeti.norm_iteratedFDeriv_real_cexp` and
-`TauCeti.one_add_pow_mul_exp_neg_mul_sq_le`, live in `TauCeti.Analysis.SpecialFunctions.Exp.Deriv`
-and `TauCeti.Analysis.SpecialFunctions.Gaussian.Basic`.
+The decay estimate writes the Gaussian as {name}`Complex.exp` composed with
+$`x \mapsto -b \cdot \|x\|^2`. Every real iterated derivative of {name}`Complex.exp` at $`z` has
+norm $`\|\exp z\|`, and the inner function has temperate growth (Mathlib's
+{name}`Function.hasTemperateGrowth_norm_sq`), so the Faà di Bruno bound
+{name}`norm_iteratedFDeriv_comp_le` bounds the $`n`-th derivative by a polynomial in $`\|x\|` times
+$`\exp(-\operatorname{Re} b \cdot \|x\|^2)`. The two scalar inputs,
+{name}`TauCeti.norm_iteratedFDeriv_real_cexp` and {name}`TauCeti.one_add_pow_mul_exp_neg_mul_sq_le`,
+live in {module}`TauCeti.Analysis.SpecialFunctions.Exp.Deriv` and
+{module}`TauCeti.Analysis.SpecialFunctions.Gaussian.Basic`.
 
 ## Main declarations
 
-* `SchwartzMap.gaussian`: the Gaussian `x ↦ exp (-b ‖x‖²)`, `0 < b.re`, as a Schwartz function.
-* `SchwartzMap.gaussian_apply`, `SchwartzMap.coe_gaussian`, `SchwartzMap.coe_gaussian_ofReal`:
-  its values.
-* `SchwartzMap.exists_apply_zero_ne_zero`: every finite-dimensional real normed space carries a
-  complex Schwartz function not vanishing at the origin.
-* `SchwartzMap.norm_gaussian_apply`, `SchwartzMap.norm_gaussian_apply_sq`: its modulus
-  `exp (-b.re ‖x‖²)` and squared modulus `exp (-2 b.re ‖x‖²)`.
-* `SchwartzMap.fourierInv_gaussian`: its inverse Fourier transform
-  `(π / b)^(n/2) exp (-π² ‖x‖² / b)`, where `n` is the dimension.
-* `SchwartzMap.fourier_gaussian_pi`: at `b = π`, the Gaussian is fixed by Fourier transform.
-* `SchwartzMap.eLpNorm_gaussian`, `SchwartzMap.eLpNorm_gaussian_top`: its `Lᵖ` norms
-  `(π / (p b.re))^(n/(2p))`, `0 < p < ∞`, and its `L^∞` norm `1`.
-* `SchwartzMap.eLpNorm_gaussian_pi`: at `b = π`, its `Lʳ` norms `(r^(1/r))^(-n/2)`,
-  `0 < r ≤ ∞`.
-* `TauCeti.norm_toLp_gaussian_sq`: its squared `L²` norm `(π / (2 b.re))^(n/2)`.
-* `TauCeti.fourierInv_gaussian_pi_smul`, `TauCeti.memLp_gaussian_pi_smul`,
-  `TauCeti.integral_gaussian_pi_smul`: the unit Gaussian `ξ ↦ exp (-π ‖ξ‖²) x₀` with values in a
-  complex Banach space is its own inverse Fourier transform, lies in every `Lᵖ`, `p ≠ 0`, and
-  has integral `x₀`.
-* `SchwartzMap.eLpNorm_fourier_gaussian`: the `L^q` norms
-  `π^(n/2) (π b.re q)^(-n/(2q)) ‖b‖^(n/q - n/2)`, `0 < q < ∞`, of its Fourier transform. For fixed
-  `b.re` they grow with `‖b‖` exactly when `q < 2`, while the norms of the Gaussian itself depend
-  only on `b.re`.
-* `Function.hasTemperateGrowth_exp_neg_mul_norm_sq`: the real Gaussian `x ↦ exp (-c ‖x‖²)`,
-  `0 ≤ c`, has temperate growth, so it is a Fourier multiplier symbol on tempered distributions.
+* {forward}`SchwartzMap.gaussian`: the Gaussian $`x \mapsto \exp(-b \|x\|^2)`,
+  $`0 < \operatorname{Re} b`, as a Schwartz function.
+* {forward}`SchwartzMap.gaussian_apply`, {forward}`SchwartzMap.coe_gaussian`,
+  {forward}`SchwartzMap.coe_gaussian_ofReal`: its values.
+* {forward}`SchwartzMap.exists_apply_zero_ne_zero`: every finite-dimensional real normed space
+  carries a complex Schwartz function not vanishing at the origin.
+* {forward}`SchwartzMap.norm_gaussian_apply`, {forward}`SchwartzMap.norm_gaussian_apply_sq`: its
+  modulus $`\exp(-\operatorname{Re} b \, \|x\|^2)` and squared modulus
+  $`\exp(-2 \operatorname{Re} b \, \|x\|^2)`.
+* {forward}`SchwartzMap.fourierInv_gaussian`: its inverse Fourier transform
+  $`(\pi / b)^{n/2} \exp(-\pi^2 \|x\|^2 / b)`, where $`n` is the dimension.
+* {forward}`SchwartzMap.fourier_gaussian_pi`: at $`b = \pi`, the Gaussian is fixed by Fourier
+  transform.
+* {forward}`SchwartzMap.eLpNorm_gaussian`, {forward}`SchwartzMap.eLpNorm_gaussian_top`: its $`L^p`
+  norms $`(\pi / (p \operatorname{Re} b))^{n/(2p)}`, $`0 < p < \infty`, and its $`L^{\infty}` norm
+  $`1`.
+* {forward}`SchwartzMap.eLpNorm_gaussian_pi`: at $`b = \pi`, its $`L^r` norms $`(r^{1/r})^{-n/2}`,
+  $`0 < r \le \infty`.
+* {forward}`TauCeti.norm_toLp_gaussian_sq`: its squared $`L^2` norm
+  $`(\pi / (2 \operatorname{Re} b))^{n/2}`.
+* {forward}`TauCeti.fourierInv_gaussian_pi_smul`, {forward}`TauCeti.memLp_gaussian_pi_smul`,
+  {forward}`TauCeti.integral_gaussian_pi_smul`: the unit Gaussian
+  $`\xi \mapsto \exp(-\pi \|\xi\|^2) x_0` with values in a complex Banach space is its own inverse
+  Fourier transform, lies in every $`L^p`, $`p \ne 0`, and has integral $`x_0`.
+* {forward}`SchwartzMap.eLpNorm_fourier_gaussian`: the $`L^q` norms
+  $`\pi^{n/2} (\pi \operatorname{Re} b \, q)^{-n/(2q)} \|b\|^{n/q - n/2}`, $`0 < q < \infty`, of its
+  Fourier transform. For fixed $`\operatorname{Re} b` they grow with $`\|b\|` exactly when $`q < 2`,
+  while the norms of the Gaussian itself depend only on $`\operatorname{Re} b`.
+* {forward}`Function.hasTemperateGrowth_exp_neg_mul_norm_sq`: the real Gaussian
+  $`x \mapsto \exp(-c \|x\|^2)`, $`0 \le c`, has temperate growth, so it is a Fourier multiplier
+  symbol on tempered distributions.
 -/
 
 public section
@@ -81,9 +92,9 @@ open TauCeti
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
-/-- The Gaussian `x ↦ exp (-b ‖x‖²)` on a real inner product space, for `0 < b.re`, as a
-Schwartz function. Its Fourier transform is computed by Mathlib's
-`fourier_gaussian_innerProductSpace`. -/
+/-- The Gaussian $`x \mapsto \exp(-b \|x\|^2)` on a real inner product space, for {lean}`0 < b.re`,
+as a Schwartz function. Its Fourier transform is computed by Mathlib's
+{name}`fourier_gaussian_innerProductSpace`. -/
 def gaussian {b : ℂ} (hb : 0 < b.re) : 𝓢(V, ℂ) where
   toFun x := cexp (-b * ‖x‖ ^ 2)
   smooth' := by
@@ -129,32 +140,33 @@ def gaussian {b : ℂ} (hb : 0 < b.re) : 𝓢(V, ℂ) where
       _ ≤ _ := mul_le_mul_of_nonneg_left
           (one_add_pow_mul_exp_neg_mul_sq_le hb m) (by positivity)
 
-/-- The value of the Schwartz Gaussian at `x` is `exp (-b ‖x‖²)`. -/
+/-- The value of the Schwartz Gaussian at {lean}`x` is $`\exp(-b \|x\|^2)`. -/
 @[simp]
 theorem gaussian_apply {b : ℂ} (hb : 0 < b.re) (x : V) :
     gaussian hb x = cexp (-b * ‖x‖ ^ 2) :=
   (rfl)
 
-/-- The modulus of the Schwartz Gaussian at `x` is the real Gaussian `exp (-b.re ‖x‖²)`. -/
+/-- The modulus of the Schwartz Gaussian at {lean}`x` is the real Gaussian
+$`\exp(-\operatorname{Re} b \, \|x\|^2)`. -/
 theorem norm_gaussian_apply {b : ℂ} (hb : 0 < b.re) (x : V) :
     ‖gaussian hb x‖ = Real.exp (-b.re * ‖x‖ ^ 2) := by
   rw [gaussian_apply]
   exact norm_cexp_neg_mul_sq b ‖x‖
 
-/-- The squared modulus of the Schwartz Gaussian at `x` is the real Gaussian
-`exp (-2 b.re ‖x‖²)`. -/
+/-- The squared modulus of the Schwartz Gaussian at {lean}`x` is the real Gaussian
+$`\exp(-2 \operatorname{Re} b \, \|x\|^2)`. -/
 theorem norm_gaussian_apply_sq {b : ℂ} (hb : 0 < b.re) (x : V) :
     ‖gaussian hb x‖ ^ 2 = Real.exp (-(2 * b.re) * ‖x‖ ^ 2) := by
   rw [norm_gaussian_apply, ← Real.exp_natCast_mul]
   ring_nf
 
-/-- The Schwartz Gaussian, as a function, is `x ↦ exp (-b ‖x‖²)`. -/
+/-- The Schwartz Gaussian, as a function, is $`x \mapsto \exp(-b \|x\|^2)`. -/
 theorem coe_gaussian {b : ℂ} (hb : 0 < b.re) :
     ((gaussian hb : 𝓢(V, ℂ)) : V → ℂ) = fun x ↦ cexp (-b * ‖x‖ ^ 2) :=
   funext (gaussian_apply hb)
 
-/-- At a real parameter `c`, the Schwartz Gaussian is the real Gaussian `x ↦ exp (-c ‖x‖²)`,
-viewed as a complex function. -/
+/-- At a real parameter {lean}`c`, the Schwartz Gaussian is the real Gaussian
+$`x \mapsto \exp(-c \|x\|^2)`, viewed as a complex function. -/
 theorem coe_gaussian_ofReal {c : ℝ} (hb : 0 < (c : ℂ).re) :
     ((gaussian hb : 𝓢(V, ℂ)) : V → ℂ) = fun x ↦ ((Real.exp (-(c * ‖x‖ ^ 2)) : ℝ) : ℂ) := by
   funext x
@@ -163,14 +175,15 @@ theorem coe_gaussian_ofReal {c : ℝ} (hb : 0 < (c : ℂ).re) :
   ring_nf
 
 /-- On every finite-dimensional real normed space there is a complex Schwartz function which does
-not vanish at the origin: a Gaussian in the coordinates of `toEuclidean`. -/
+not vanish at the origin: a Gaussian in the coordinates of {name}`toEuclidean`. -/
 theorem exists_apply_zero_ne_zero (W : Type*) [NormedAddCommGroup W] [NormedSpace ℝ W]
     [FiniteDimensional ℝ W] : ∃ g : 𝓢(W, ℂ), g 0 ≠ 0 :=
   ⟨compCLMOfContinuousLinearEquiv ℂ (toEuclidean : W ≃L[ℝ] _)
     (gaussian (b := Real.pi) (by simpa using Real.pi_pos)), by simp⟩
 
-/-- The inverse Fourier transform of the Schwartz Gaussian `exp (-b ‖ξ‖²)`, `0 < b.re`, on a
-real inner product space of dimension `n` is the Gaussian `(π / b)^(n/2) exp (-π² ‖x‖² / b)`. -/
+/-- The inverse Fourier transform of the Schwartz Gaussian $`\exp(-b \|\xi\|^2)`, {lean}`0 < b.re`,
+on a real inner product space of dimension $`n` is the Gaussian
+$`(\pi / b)^{n/2} \exp(-\pi^2 \|x\|^2 / b)`. -/
 theorem fourierInv_gaussian [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] {b : ℂ}
     (hb : 0 < b.re) (x : V) :
     𝓕⁻ (gaussian hb : 𝓢(V, ℂ)) x =
@@ -178,7 +191,7 @@ theorem fourierInv_gaussian [FiniteDimensional ℝ V] [MeasurableSpace V] [Borel
   rw [fourierInv_coe, Real.fourierInv_eq_fourier_neg, coe_gaussian,
     fourier_gaussian_innerProductSpace hb, norm_neg]
 
-/-- The unit-scale Schwartz Gaussian `exp (-π ‖x‖²)` is its own Fourier transform. -/
+/-- The unit-scale Schwartz Gaussian $`\exp(-\pi \|x\|^2)` is its own Fourier transform. -/
 @[simp]
 theorem fourier_gaussian_pi [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] :
     𝓕 (gaussian (b := Real.pi) (by simpa using Real.pi_pos) : 𝓢(V, ℂ)) =
@@ -192,9 +205,9 @@ theorem fourier_gaussian_pi [FiniteDimensional ℝ V] [MeasurableSpace V] [Borel
     field_simp
   simp [hπ₀, hexponent]
 
-/-- The squared modulus of the Fourier transform of the Schwartz Gaussian `exp (-b ‖x‖²)`,
-`0 < b.re`, on a real inner product space of dimension `n` is the real Gaussian
-`(π / |b|)ⁿ exp (-2π² (Re b / |b|²) ‖ξ‖²)`. -/
+/-- The squared modulus of the Fourier transform of the Schwartz Gaussian $`\exp(-b \|x\|^2)`,
+{lean}`0 < b.re`, on a real inner product space of dimension $`n` is the real Gaussian
+$`(\pi / |b|)^n \exp(-2\pi^2 (\operatorname{Re} b / |b|^2) \|\xi\|^2)`. -/
 theorem norm_fourier_gaussian_apply_sq [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V]
     {b : ℂ} (hb : 0 < b.re) (ξ : V) :
     ‖𝓕 (gaussian hb : 𝓢(V, ℂ)) ξ‖ ^ 2 =
@@ -221,9 +234,11 @@ theorem norm_fourier_gaussian_apply_sq [FiniteDimensional ℝ V] [MeasurableSpac
 
 open MeasureTheory Filter in
 open scoped ENNReal in
-/-- **The Lebesgue norms of the Gaussian.** For `0 < b.re` and `0 < p < ∞`, the Gaussian
-`exp (-b ‖x‖²)` on a real inner product space of dimension `n` has `Lᵖ` norm
-`(π / (p b.re))^(n/(2p))`. For `b = π` this is `p^(-n/(2p))`, in particular `1` for `p = 1`. -/
+/-- *The Lebesgue norms of the Gaussian.* For {lean}`0 < b.re` and $`0 < p < \infty`, the Gaussian
+$`\exp(-b \|x\|^2)` on a real inner product space of dimension $`n` has $`L^p` norm
+$`(\pi / (p \operatorname{Re} b))^{n/(2p)}`. For $`b = \pi` this is $`p^{-n/(2p)}`, in particular
+$`1` for $`p = 1`.
+-/
 theorem eLpNorm_gaussian [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] {b : ℂ}
     (hb : 0 < b.re) {p : ℝ≥0∞} (hp0 : p ≠ 0) (hp : p ≠ (⊤ : ℝ≥0∞)) :
     eLpNorm (gaussian hb : 𝓢(V, ℂ)) p volume =
@@ -253,8 +268,8 @@ theorem eLpNorm_gaussian [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpa
 
 open MeasureTheory Filter in
 open scoped ENNReal in
-/-- **The supremum of the Gaussian.** For `0 < b.re`, the Gaussian `exp (-b ‖x‖²)` has `L^∞`
-norm `1`, its modulus at the origin, for every measure positive on open sets. -/
+/-- *The supremum of the Gaussian.* For {lean}`0 < b.re`, the Gaussian $`\exp(-b \|x\|^2)` has
+$`L^{\infty}` norm $`1`, its modulus at the origin, for every measure positive on open sets. -/
 theorem eLpNorm_gaussian_top [MeasurableSpace V] [OpensMeasurableSpace V] {b : ℂ}
     (hb : 0 < b.re) (μ : Measure V) [μ.IsOpenPosMeasure] :
     eLpNorm (gaussian hb : 𝓢(V, ℂ)) ∞ μ = 1 := by
@@ -277,9 +292,10 @@ theorem eLpNorm_gaussian_top [MeasurableSpace V] [OpensMeasurableSpace V] {b : �
 
 open MeasureTheory in
 open scoped ENNReal in
-/-- **The Lebesgue norms of the self-dual Gaussian.** On a real inner product space of dimension
-`n`, the Gaussian `exp (-π ‖x‖²)` has `Lʳ` norm `(r ^ (1 / r)) ^ (-n / 2)` for every `0 < r ≤ ∞`,
-with `ENNReal.toReal` reading `∞` and `1 / ∞` as `0`, and `0 ^ 0 = 1`. -/
+/-- *The Lebesgue norms of the self-dual Gaussian.* On a real inner product space of dimension $`n`,
+the Gaussian $`\exp(-\pi \|x\|^2)` has $`L^r` norm $`(r^{1 / r})^{-n / 2}` for every
+$`0 < r \le \infty`, with {name}`ENNReal.toReal` reading $`\infty` and $`1 / \infty` as $`0`, and
+$`0^0 = 1`. -/
 theorem eLpNorm_gaussian_pi [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V]
     {r : ℝ≥0∞} (hr : r ≠ 0) :
     eLpNorm (gaussian (b := Real.pi) (by simpa using Real.pi_pos) : 𝓢(V, ℂ)) r volume =
@@ -298,12 +314,13 @@ theorem eLpNorm_gaussian_pi [FiniteDimensional ℝ V] [MeasurableSpace V] [Borel
 
 open MeasureTheory in
 open scoped ENNReal in
-/-- **The Lebesgue norms of the Fourier transform of the Gaussian.** For `0 < b.re` and
-`0 < q < ∞`, the Fourier transform of the Gaussian `exp (-b ‖x‖²)` on a real inner product space
-of dimension `n` has `L^q` norm `π^(n/2) (π b.re q)^(-n/(2q)) ‖b‖^(n/q - n/2)`. Indeed it is
-`(π / b)^(n/2)` times the Gaussian of parameter `π² / b`, whose real part is `π² b.re / ‖b‖²`.
-For `b = π` this is `q^(-n/(2q))`, the norm of the Gaussian itself, which is its own Fourier
-transform. -/
+/-- *The Lebesgue norms of the Fourier transform of the Gaussian.* For {lean}`0 < b.re` and
+$`0 < q < \infty`, the Fourier transform of the Gaussian $`\exp(-b \|x\|^2)` on a real inner product
+space of dimension $`n` has $`L^q` norm
+$`\pi^{n/2} (\pi \operatorname{Re} b \, q)^{-n/(2q)} \|b\|^{n/q - n/2}`. Indeed it is
+$`(\pi / b)^{n/2}` times the Gaussian of parameter $`\pi^2 / b`, whose real part is
+$`\pi^2 \operatorname{Re} b / \|b\|^2`. For $`b = \pi` this is $`q^{-n/(2q)}`, the norm of the
+Gaussian itself, which is its own Fourier transform. -/
 theorem eLpNorm_fourier_gaussian [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V]
     {b : ℂ} (hb : 0 < b.re) {q : ℝ≥0∞} (hq0 : q ≠ 0) (hq : q ≠ (⊤ : ℝ≥0∞)) :
     eLpNorm (𝓕 ⇑(gaussian hb : 𝓢(V, ℂ))) q volume =
@@ -350,9 +367,10 @@ namespace TauCeti
 open MeasureTheory
 open scoped Real ENNReal
 
-/-- **The `L²` norm of a Gaussian.** For `g(x) = exp(-b ‖x‖²)`, `0 < Re b`, on a real inner
-product space of dimension `n`,
-`‖g‖²_{L²} = ∫ |exp(-b ‖x‖²)|² dx = (π / (2 Re b))^(n/2)`; on `ℝ` this is `√(π / (2 Re b))`. -/
+/-- *The $`L^2` norm of a Gaussian.* For $`g(x) = \exp(-b \|x\|^2)`, $`0 < \operatorname{Re} b`, on
+a real inner product space of dimension $`n`,
+$`\|g\|^2_{L^2} = \int |\exp(-b \|x\|^2)|^2 \, dx = (\pi / (2 \operatorname{Re} b))^{n/2}`; on
+$`\mathbb{R}` this is $`\sqrt{\pi / (2 \operatorname{Re} b)}`. -/
 theorem norm_toLp_gaussian_sq {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] {b : ℂ} (hb : 0 < b.re) :
     ‖(SchwartzMap.gaussian (V := V) hb).toLp 2‖ ^ 2 =
@@ -368,8 +386,9 @@ section Smul
 variable {V E : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   [MeasurableSpace V] [BorelSpace V] [NormedAddCommGroup E] [NormedSpace ℂ E]
 
-/-- **The unit Gaussian is its own inverse Fourier transform**, also with values in a complex
-Banach space: `𝓕⁻ (ξ ↦ exp (-π ‖ξ‖²) x₀) = ξ ↦ exp (-π ‖ξ‖²) x₀`. -/
+/-- *The unit Gaussian is its own inverse Fourier transform*, also with values in a complex Banach
+space:
+$`\mathcal{F}^{-1}(\xi \mapsto \exp(-\pi \|\xi\|^2) x_0) = \xi \mapsto \exp(-\pi \|\xi\|^2) x_0`. -/
 theorem fourierInv_gaussian_pi_smul [CompleteSpace E] (x₀ : E) :
     𝓕⁻ (fun ξ : V => cexp (-π * ‖ξ‖ ^ 2) • x₀) = fun ξ => cexp (-π * ‖ξ‖ ^ 2) • x₀ := by
   ext x
@@ -378,7 +397,7 @@ theorem fourierInv_gaussian_pi_smul [CompleteSpace E] (x₀ : E) :
     norm_neg] at h
   rw [Real.fourierInv_eq_fourier_neg, fourier_smul_const, h]
 
-/-- The unit Gaussian `ξ ↦ exp (-π ‖ξ‖²) x₀` lies in every `Lᵖ`, `p ≠ 0`. -/
+/-- The unit Gaussian $`\xi \mapsto \exp(-\pi \|\xi\|^2) x_0` lies in every $`L^p`, $`p \ne 0`. -/
 theorem memLp_gaussian_pi_smul (x₀ : E) {p : ℝ≥0∞} (hp : p ≠ 0) :
     MemLp (fun ξ : V => cexp (-π * ‖ξ‖ ^ 2) • x₀) p volume := by
   have hπ : 0 < ((π : ℝ) : ℂ).re := by simpa using Real.pi_pos
@@ -386,7 +405,7 @@ theorem memLp_gaussian_pi_smul (x₀ : E) {p : ℝ≥0∞} (hp : p ≠ 0) :
     (by fun_prop) (.of_forall fun ξ => ?_)
   rw [norm_smul, SchwartzMap.gaussian_apply, mul_comm]
 
-/-- The integral of the unit Gaussian `ξ ↦ exp (-π ‖ξ‖²) x₀` is `x₀`. -/
+/-- The integral of the unit Gaussian $`\xi \mapsto \exp(-\pi \|\xi\|^2) x_0` is {lean}`x₀`. -/
 theorem integral_gaussian_pi_smul [CompleteSpace E] (x₀ : E) :
     ∫ ξ : V, cexp (-π * ‖ξ‖ ^ 2) • x₀ = x₀ := by
   rw [← Real.fourierInv_apply_zero, fourierInv_gaussian_pi_smul]
@@ -396,10 +415,10 @@ end Smul
 
 end TauCeti
 
-/-- The real Gaussian `x ↦ exp (-c ‖x‖²)`, `0 ≤ c`, has temperate growth: for `c > 0` it is the
-real part of the Schwartz function `SchwartzMap.gaussian`, and for `c = 0` it is constant.
-Composed with `Complex.ofReal`, this is the symbol of the heat semigroup as a Fourier
-multiplier. -/
+/-- The real Gaussian $`x \mapsto \exp(-c \|x\|^2)`, $`0 \le c`, has temperate growth: for $`c > 0`
+it is the real part of the Schwartz function {name}`SchwartzMap.gaussian`, and for $`c = 0` it is
+constant. Composed with {name}`Complex.ofReal`, this is the symbol of the heat semigroup as a
+Fourier multiplier. -/
 theorem Function.hasTemperateGrowth_exp_neg_mul_norm_sq {V : Type*}
     [NormedAddCommGroup V] [InnerProductSpace ℝ V] {c : ℝ} (hc : 0 ≤ c) :
     (fun x : V ↦ Real.exp (-(c * ‖x‖ ^ 2))).HasTemperateGrowth := by

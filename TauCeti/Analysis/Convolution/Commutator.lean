@@ -13,50 +13,55 @@ import Mathlib.MeasureTheory.Group.Prod
 import Mathlib.MeasureTheory.Integral.Prod
 import TauCeti.Analysis.Convolution.Young
 import TauCeti.Analysis.Normed.Module.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Commutators of convolution operators with Lipschitz functions
 
-Let `κ` be a scalar kernel on a seminormed additive group `G` and let `f` be a Lipschitz function
-with constant `K`. The commutator of the convolution operator `g ↦ κ ⋆ g` with multiplication by
-`f` is
+Let $`\kappa` be a scalar kernel on a seminormed additive group $`G` and let $`f` be a Lipschitz
+function with constant $`K`. The commutator of the convolution operator $`g \mapsto \kappa \star g`
+with multiplication by $`f` is
 
-`[κ ⋆ ·, f] g x = (κ ⋆ (f • g)) x - f x • (κ ⋆ g) x = ∫ (f (x - t) - f x) • κ t • g (x - t) dt`
+$`[\kappa \star \cdot, f]\, g(x) = (\kappa \star (f \cdot g))(x) - f(x) \cdot (\kappa \star g)(x) = \int (f(x - t) - f(x)) \cdot \kappa(t) \cdot g(x - t)\, dt`
 
-(`MeasureTheory.convolution_smul_sub_smul_convolution`, at every point where both convolutions
-exist). In the integrand on the right the factor `f (x - t) - f x` has size at most `K ‖t‖`, so the
-commutator is dominated by `K` times the convolution of `‖g‖` with the first moment `‖t‖ ‖κ t‖` of
-the kernel. Young's inequality then gives, for `1 ≤ p ≤ ∞`,
+({forward}`MeasureTheory.convolution_smul_sub_smul_convolution`, at every point where both
+convolutions exist). In the integrand on the right the factor $`f(x - t) - f(x)` has size at most
+$`K \|t\|`, so the commutator is dominated by $`K` times the convolution of $`\|g\|` with the first
+moment $`\|t\| \|\kappa t\|` of the kernel. Young's inequality then gives, for
+$`1 \le p \le \infty`,
 
-`‖[κ ⋆ ·, f] g‖_p ≤ K (∫ ‖t‖ ‖κ t‖ dt) ‖g‖_p`
+$`\|[\kappa \star \cdot, f]\, g\|_p \le K \left(\int \|t\| \|\kappa(t)\|\, dt\right) \|g\|_p`
 
-(`MeasureTheory.eLpNorm_integral_sub_smul_smul_le`). When `κ` is concentrated at scale `ε`, its
-first moment is of order `ε` times its `L¹` norm, which bounds `κ ⋆ ·` on `Lᵖ`. So the
-commutator gains a factor `ε` over that bound: a derivative, for a frequency localization at
-frequencies of size `ε⁻¹`. The estimate involves only the Lipschitz constant `K` of `f`, not the
-size of `f`. This is the basic commutator estimate of Littlewood–Paley theory, used for paraproducts
-and for transport equations.
+({forward}`MeasureTheory.eLpNorm_integral_sub_smul_smul_le`). When $`\kappa` is concentrated at
+scale $`\varepsilon`, its first moment is of order $`\varepsilon` times its $`L^1` norm, which
+bounds $`\kappa \star \cdot` on $`L^p`. So the commutator gains a factor $`\varepsilon` over that
+bound: a derivative, for a frequency localization at frequencies of size $`\varepsilon^{-1}`. The
+estimate involves only the Lipschitz constant $`K` of $`f`, not the size of $`f`. This is the basic
+commutator estimate of Littlewood–Paley theory, used for paraproducts and for transport equations.
 
-The estimate is stated for the integral on the right, which is defined for every `x` and needs no
-integrability or boundedness hypothesis on `f` or `g`: a Lipschitz function need not be bounded,
-and then `f • g` need not be in any `Lᵖ`.
+The estimate is stated for the integral on the right, which is defined for every $`x` and needs no
+integrability or boundedness hypothesis on $`f` or $`g`: a Lipschitz function need not be bounded,
+and then $`f \cdot g` need not be in any $`L^p`.
 
-The same estimates hold, with the same constant, when `f` is replaced by a `K`-Lipschitz field
-`a : G → (F →L[𝕜] F')` of operators acting on `g`
-(`MeasureTheory.eNorm_integral_sub_apply_smul_le`,
-`MeasureTheory.eLpNorm_integral_sub_apply_smul_le`); the scalar statements are the case
-`a = f • 1`. This is the form needed for Friedrichs' lemma on mollifiers and first-order systems
-`a ∂ᵥ`.
+The same estimates hold, with the same constant, when $`f` is replaced by a $`K`-Lipschitz field
+$`a`, a map from $`G` to the continuous $`\Bbbk`-linear maps from $`F` to $`F'`, of operators acting
+on $`g` ({forward}`MeasureTheory.eNorm_integral_sub_apply_smul_le`,
+{forward}`MeasureTheory.eLpNorm_integral_sub_apply_smul_le`); the scalar statements are the case
+$`a = f \cdot 1`. This is the form needed for Friedrichs' lemma on mollifiers and first-order
+systems $`a \partial_v`.
 
 ## Main declarations
 
-* `MeasureTheory.convolution_smul_sub_smul_convolution`: the commutator as a single integral.
-* `MeasureTheory.eNorm_integral_sub_smul_smul_le`: the pointwise bound by the convolution of `‖g‖`
-  with the first moment of the kernel.
-* `MeasureTheory.eLpNorm_integral_sub_smul_smul_le`: the `Lᵖ` bound.
-* `MeasureTheory.eNorm_integral_sub_apply_smul_le`,
-  `MeasureTheory.eLpNorm_integral_sub_apply_smul_le`: the same bounds for a Lipschitz field of
-  operators.
+* {forward}`MeasureTheory.convolution_smul_sub_smul_convolution`: the commutator as a single
+  integral.
+* {forward}`MeasureTheory.eNorm_integral_sub_smul_smul_le`: the pointwise bound by the convolution
+  of $`\|g\|` with the first moment of the kernel.
+* {forward}`MeasureTheory.eLpNorm_integral_sub_smul_smul_le`: the $`L^p` bound.
+* {forward}`MeasureTheory.eNorm_integral_sub_apply_smul_le`,
+  {forward}`MeasureTheory.eLpNorm_integral_sub_apply_smul_le`: the same bounds for a Lipschitz field
+  of operators.
 
 ## References
 
@@ -75,9 +80,10 @@ variable {𝕜 G F : Type*} [NontriviallyNormedField 𝕜] [MeasurableSpace G]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedSpace 𝕜 F]
   {μ : Measure G} {κ f : G → 𝕜} {g : G → F} {K : ℝ≥0}
 
-/-- **The commutator of a convolution with a multiplication is a single integral.** At a point
-where both convolutions exist,
-`(κ ⋆ (f • g)) x - f x • (κ ⋆ g) x = ∫ (f (x - t) - f x) • κ t • g (x - t) dt`. -/
+/-- *The commutator of a convolution with a multiplication is a single integral.* At a point where
+both convolutions exist,
+$`(\kappa \star (f \cdot g))(x) - f(x) \cdot (\kappa \star g)(x) = \int (f(x - t) - f(x)) \cdot \kappa(t) \cdot g(x - t)\, dt`.
+-/
 theorem convolution_smul_sub_smul_convolution [Sub G] [SMulCommClass ℝ 𝕜 F] {x : G}
     (hfg : ConvolutionExistsAt κ (fun y ↦ f y • g y) x (lsmul 𝕜 𝕜) μ)
     (hg : ConvolutionExistsAt κ g x (lsmul 𝕜 𝕜) μ) :
@@ -96,9 +102,11 @@ variable {F' : Type*} [NormedAddCommGroup F'] [NormedSpace ℝ F'] [NormedSpace 
   {a : G → F →L[𝕜] F'}
 
 omit [NormedSpace ℝ F] in
-/-- **Pointwise bound for the commutator with a Lipschitz operator field.** If
-`a : G → F →L[𝕜] F'` is `K`-Lipschitz, then `‖∫ (a (x - t) - a x) (κ t • g (x - t)) dt‖` is at
-most `K` times the convolution of `‖g‖` with the first moment `‖t‖ ‖κ t‖` of the kernel, at `x`. -/
+/-- *Pointwise bound for the commutator with a Lipschitz operator field.* If
+{lean}`a : G → F →L[𝕜] F'` is {lean}`K`-Lipschitz, then
+$`\left\| \int (a(x - t) - a(x))(\kappa(t) \cdot g(x - t))\, dt \right\|` is at most {lean}`K` times
+the convolution of $`\|g\|` with the first moment $`\|t\| \|\kappa t\|` of the kernel, at {lean}`x`.
+-/
 theorem eNorm_integral_sub_apply_smul_le (ha : LipschitzWith K a) (x : G) :
     ‖∫ t, (a (x - t) - a x) (κ t • g (x - t)) ∂μ‖ₑ ≤
       K * ((fun t ↦ ‖t‖ₑ * ‖κ t‖ₑ) ⋆ₗ[μ] fun y ↦ ‖g y‖ₑ) x := by
@@ -117,9 +125,10 @@ variable [SecondCountableTopology G] [BorelSpace G] [SFinite μ] [μ.IsAddLeftIn
   [μ.IsNegInvariant]
 
 omit [NormedSpace ℝ F] in
-/-- **The commutator of a convolution with a Lipschitz operator field on `Lᵖ`.** If
-`a : G → F →L[𝕜] F'` is `K`-Lipschitz, then for `1 ≤ p ≤ ∞`,
-`‖∫ (a (· - t) - a ·) (κ t • g (· - t)) dt‖_p ≤ K (∫ ‖t‖ ‖κ t‖ dt) ‖g‖_p`. -/
+/-- *The commutator of a convolution with a Lipschitz operator field on $`L^p`.* If
+{lean}`a : G → F →L[𝕜] F'` is {lean}`K`-Lipschitz, then for $`1 \le p \le \infty`,
+$`\left\| \int (a(\cdot - t) - a(\cdot))(\kappa(t) \cdot g(\cdot - t))\, dt \right\|_p \le K \left(\int \|t\| \|\kappa(t)\|\, dt\right) \|g\|_p`.
+-/
 theorem eLpNorm_integral_sub_apply_smul_le (ha : LipschitzWith K a)
     (hκ : AEStronglyMeasurable κ μ) (hg : AEStronglyMeasurable g μ) {p : ℝ≥0∞} (hp : 1 ≤ p) :
     eLpNorm (fun x ↦ ∫ t, (a (x - t) - a x) (κ t • g (x - t)) ∂μ) p μ ≤
@@ -150,9 +159,12 @@ theorem eLpNorm_integral_sub_apply_smul_le (ha : LipschitzWith K a)
 
 end Operator
 
-/-- **Pointwise bound for the commutator with a Lipschitz function.** If `f` is `K`-Lipschitz,
-then `‖∫ (f (x - t) - f x) • κ t • g (x - t) dt‖` is at most `K` times the convolution of `‖g‖`
-with the first moment `‖t‖ ‖κ t‖` of the kernel, at `x`. -/
+/-- *Pointwise bound for the commutator with a Lipschitz function.* If {lean}`f` is
+{lean}`K`-Lipschitz, then
+$`\left\| \int (f(x - t) - f(x)) \cdot \kappa(t) \cdot g(x - t)\, dt \right\|` is at most {lean}`K`
+times the convolution of $`\|g\|` with the first moment $`\|t\| \|\kappa t\|` of the kernel, at
+{lean}`x`.
+-/
 theorem eNorm_integral_sub_smul_smul_le (hf : LipschitzWith K f) (x : G) :
     ‖∫ t, (f (x - t) - f x) • κ t • g (x - t) ∂μ‖ₑ ≤
       K * ((fun t ↦ ‖t‖ₑ * ‖κ t‖ₑ) ⋆ₗ[μ] fun y ↦ ‖g y‖ₑ) x := by
@@ -164,11 +176,12 @@ theorem eNorm_integral_sub_smul_smul_le (hf : LipschitzWith K f) (x : G) :
 variable [SecondCountableTopology G] [BorelSpace G] [SFinite μ] [μ.IsAddLeftInvariant]
   [μ.IsNegInvariant]
 
-/-- **The commutator of a convolution with a Lipschitz function on `Lᵖ`.** If `f` is
-`K`-Lipschitz, then for `1 ≤ p ≤ ∞`,
-`‖∫ (f (· - t) - f ·) • κ t • g (· - t) dt‖_p ≤ K (∫ ‖t‖ ‖κ t‖ dt) ‖g‖_p`.
+/-- *The commutator of a convolution with a Lipschitz function on $`L^p`.* If {lean}`f` is
+{lean}`K`-Lipschitz, then for $`1 \le p \le \infty`,
+$`\left\| \int (f(\cdot - t) - f(\cdot)) \cdot \kappa(t) \cdot g(\cdot - t)\, dt \right\|_p \le K \left(\int \|t\| \|\kappa(t)\|\, dt\right) \|g\|_p`.
 At points where both convolutions exist, the integral is the commutator
-`(κ ⋆ (f • g)) x - f x • (κ ⋆ g) x` (`MeasureTheory.convolution_smul_sub_smul_convolution`). -/
+$`(\kappa \star (f \cdot g))(x) - f(x) \cdot (\kappa \star g)(x)`
+({name}`MeasureTheory.convolution_smul_sub_smul_convolution`). -/
 theorem eLpNorm_integral_sub_smul_smul_le (hf : LipschitzWith K f)
     (hκ : AEStronglyMeasurable κ μ) (hg : AEStronglyMeasurable g μ) {p : ℝ≥0∞} (hp : 1 ≤ p) :
     eLpNorm (fun x ↦ ∫ t, (f (x - t) - f x) • κ t • g (x - t) ∂μ) p μ ≤

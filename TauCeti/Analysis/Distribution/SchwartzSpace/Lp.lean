@@ -20,67 +20,79 @@ import TauCeti.MeasureTheory.Function.LpSeminorm.AddMeasure
 import TauCeti.MeasureTheory.Function.LpSeminorm.LpNorm
 import TauCeti.Topology.ContinuousMap.Bounded.ZeroAtInfty
 import TauCeti.Topology.ContinuousMap.ZeroAtInfty.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Schwartz functions in `Lᵖ`: extension of functionals, `L^∞`, uniform approximation, pairings
+# Schwartz functions in $`L^p`: extension of functionals, $`L^{\infty}`, uniform approximation,
+pairings
 
-A Schwartz function is bounded and continuous, so it has two canonical embeddings into `L^∞(μ)` for
-any measure `μ` of temperate growth: directly via `SchwartzMap.toLp ∞ μ` and via
-`BoundedContinuousFunction.toLpTop μ 𝕜` applied to `SchwartzMap.toBoundedContinuousFunction`. The
-two classes coincide (`SchwartzMap.toLp_top_eq_toLpTop`).
+A Schwartz function is bounded and continuous, so it has two canonical embeddings into
+$`L^{\infty}(\mu)` for any measure $`\mu` of temperate growth: directly via
+$`\operatorname{toLp}(\infty, \mu)` and via {name}`BoundedContinuousFunction.toLpTop` for the
+measure μ and the scalar field 𝕜 applied to {name}`SchwartzMap.toBoundedContinuousFunction`. The two
+classes coincide ({forward}`SchwartzMap.toLp_top_eq_toLpTop`).
 
-Schwartz functions are dense in `Lᵖ(μ)` for `p < ∞` (`SchwartzMap.denseRange_toLpCLM`), so a
-linear functional on them bounded by a multiple of the `Lᵖ` norm extends to a continuous linear
-functional on `Lᵖ(μ)` with the same bound
-(`SchwartzMap.exists_strongDual_apply_toLp_eq_and_norm_le`). They are not dense in `L^∞(μ)`. On
-bounded continuous functions, for any temperate measure `μ`
-positive on nonempty open sets, a bounded continuous function lies in the `L^∞(μ)` closure of the
-Schwartz functions exactly when it vanishes at infinity along `cocompact E`
-(`BoundedContinuousFunction.toLpTop_mem_closure_range_schwartz_toLp_top_iff`): uniform limits of
-Schwartz functions vanish at infinity, and conversely cutting off a function vanishing at infinity
-by a smooth bump and taking a support-preserving smooth approximation produces a Schwartz uniform
-approximant (`Continuous.exists_schwartzMap_norm_sub_le`).
+Schwartz functions are dense in $`L^p(\mu)` for $`p < \infty`
+({name}`SchwartzMap.denseRange_toLpCLM`), so a linear functional on them bounded by a multiple of
+the $`L^p` norm extends to a continuous linear functional on $`L^p(\mu)` with the same bound
+({forward}`SchwartzMap.exists_strongDual_apply_toLp_eq_and_norm_le`). They are not dense in
+$`L^{\infty}(\mu)`. On bounded continuous functions, for any temperate measure $`\mu` positive on
+nonempty open sets, a bounded continuous function lies in the $`L^{\infty}(\mu)` closure of the
+Schwartz functions exactly when it vanishes at infinity along $`\operatorname{cocompact}(E)`
+({forward}`BoundedContinuousFunction.toLpTop_mem_closure_range_schwartz_toLp_top_iff`): uniform
+limits of Schwartz functions vanish at infinity, and conversely cutting off a function vanishing at
+infinity by a smooth bump and taking a support-preserving smooth approximation produces a Schwartz
+uniform approximant ({forward}`Continuous.exists_schwartzMap_norm_sub_le`).
 
-In `L²`, the pairing `∫ ⟪χ, h⟫` of a Schwartz function `χ` with `h ∈ L²` is the `L²` inner product
-`⟪χ, h⟫` of the class of `χ` with `h` (`SchwartzMap.integral_inner_eq_inner_toLp`). More generally,
-for `u ∈ Lᵖ(μ)`, `1 ≤ p ≤ ∞`, the pairing `φ ↦ ∫ φ • u` is continuous on `𝓢(E, 𝕜)` for any
-`RCLike 𝕜` (`MeasureTheory.MemLp.continuous_integral_schwartzMap_smul`).
+In $`L^2`, the pairing $`\int \langle \chi, h \rangle` of a Schwartz function $`\chi` with
+$`h \in L^2` is the $`L^2` inner product $`\langle \chi, h \rangle` of the class of $`\chi` with
+$`h` ({forward}`SchwartzMap.integral_inner_eq_inner_toLp`). More generally, for $`u \in L^p(\mu)`,
+$`1 \le p \le \infty`, the pairing $`\varphi \mapsto \int \varphi \cdot u` is continuous on
+$`\mathcal{S}(E, \mathbb{k})` for any {forward_lean}`RCLike 𝕜`
+({forward}`MeasureTheory.MemLp.continuous_integral_schwartzMap_smul`).
 
-Every classical derivative of a Schwartz function lies in `Lᵖ(μ)`
-(`SchwartzMap.memLp_iteratedFDeriv`), by the decay bounds of the Schwartz seminorms. Hence a
-function agreeing on an open set `Ω` with a real-linear combination `∑ⱼ Lⱼ ∘ Gⱼ` of Schwartz
-functions has derivatives bounded in `Lᵖ(Ω)` by `∑ⱼ ‖Lⱼ‖ ‖Dᵃ Gⱼ‖_{Lᵖ}`
-(`SchwartzMap.lpNorm_iteratedFDeriv_restrict_le_sum`).
+Every classical derivative of a Schwartz function lies in $`L^p(\mu)`
+({forward}`SchwartzMap.memLp_iteratedFDeriv`), by the decay bounds of the Schwartz seminorms. Hence
+a function agreeing on an open set $`\Omega` with a real-linear combination $`\sum_j L_j \circ G_j`
+of Schwartz functions has derivatives bounded in $`L^p(\Omega)` by
+$`\sum_j \|L_j\| \, \|D^a G_j\|_{L^p}`
+({forward}`SchwartzMap.lpNorm_iteratedFDeriv_restrict_le_sum`).
 
 ## Main declarations
 
-* `SchwartzMap.zero_toLp`, `SchwartzMap.toLp_smul`: `SchwartzMap.toLp` sends `0` to `0` and
-  commutes with scalar multiplication, for every exponent `p`.
-* `SchwartzMap.toLp_top_eq_toLpTop`: `g.toLp ∞ μ` agrees with
-  `BoundedContinuousFunction.toLpTop μ 𝕜 g.toBoundedContinuousFunction`.
-* `SchwartzMap.exists_strongDual_apply_toLp_eq_and_norm_le`: a linear functional on the Schwartz
-  functions bounded in `Lᵖ(μ)`, `p < ∞`, extends to `Lᵖ(μ)` with the same bound.
-* `ContinuousLinearMap.ext_schwartzMap_toLp`: continuous linear maps from `Lᵖ(μ)`, `p < ∞`, that
-  agree on Schwartz functions are equal.
-* `Continuous.exists_schwartzMap_norm_sub_le`: a continuous function vanishing at infinity can be
-  uniformly approximated by Schwartz functions.
-* `SchwartzMap.denseRange_toZeroAtInftyCLM`: Schwartz functions are dense in `C₀`.
-* `BoundedContinuousFunction.toLpTop_mem_closure_range_schwartz_toLp_top_iff`: a bounded continuous
-  function lies in the `L^∞(μ)` closure of the Schwartz functions iff it vanishes at infinity.
-* `SchwartzMap.integral_inner_eq_inner_toLp`: the pairing `∫ ⟪χ, h⟫` of a Schwartz function with
-  `h ∈ L²` is the `L²` inner product.
-* `MeasureTheory.MemLp.continuous_integral_schwartzMap_smul`: for `u ∈ Lᵖ(μ)`, `1 ≤ p ≤ ∞`, the
-  pairing `φ ↦ ∫ φ • u` is continuous on the Schwartz functions.
-* `SchwartzMap.memLp_iteratedFDeriv`: the derivatives of a Schwartz function are in `Lᵖ`.
-* `SchwartzMap.lpNorm_iteratedFDeriv_restrict_le_sum`: on an open set where a function agrees with
-  a real-linear combination `∑ⱼ Lⱼ ∘ Gⱼ` of Schwartz functions, its derivatives are bounded in `Lᵖ`
-  by those of the `Gⱼ`.
+* {forward}`SchwartzMap.zero_toLp`, {forward}`SchwartzMap.toLp_smul`: {name}`SchwartzMap.toLp` sends
+  $`0` to $`0` and commutes with scalar multiplication, for every exponent $`p`.
+* {forward}`SchwartzMap.toLp_top_eq_toLpTop`: $`\operatorname{toLp}(g, \infty, \mu)` agrees with
+  {name}`BoundedContinuousFunction.toLpTop` for μ and 𝕜, applied to
+  {name}`SchwartzMap.toBoundedContinuousFunction` of g.
+* {forward}`SchwartzMap.exists_strongDual_apply_toLp_eq_and_norm_le`: a linear functional on the
+  Schwartz functions bounded in $`L^p(\mu)`, $`p < \infty`, extends to $`L^p(\mu)` with the same
+  bound.
+* {forward}`ContinuousLinearMap.ext_schwartzMap_toLp`: continuous linear maps from $`L^p(\mu)`,
+  $`p < \infty`, that agree on Schwartz functions are equal.
+* {forward}`Continuous.exists_schwartzMap_norm_sub_le`: a continuous function vanishing at infinity
+  can be uniformly approximated by Schwartz functions.
+* {forward}`SchwartzMap.denseRange_toZeroAtInftyCLM`: Schwartz functions are dense in $`C_0`.
+* {forward}`BoundedContinuousFunction.toLpTop_mem_closure_range_schwartz_toLp_top_iff`: a bounded
+  continuous function lies in the $`L^{\infty}(\mu)` closure of the Schwartz functions iff it
+  vanishes at infinity.
+* {forward}`SchwartzMap.integral_inner_eq_inner_toLp`: the pairing $`\int \langle \chi, h \rangle`
+  of a Schwartz function with $`h \in L^2` is the $`L^2` inner product.
+* {forward}`MeasureTheory.MemLp.continuous_integral_schwartzMap_smul`: for $`u \in L^p(\mu)`,
+  $`1 \le p \le \infty`, the pairing $`\varphi \mapsto \int \varphi \cdot u` is continuous on the
+  Schwartz functions.
+* {forward}`SchwartzMap.memLp_iteratedFDeriv`: the derivatives of a Schwartz function are in $`L^p`.
+* {forward}`SchwartzMap.lpNorm_iteratedFDeriv_restrict_le_sum`: on an open set where a function
+  agrees with a real-linear combination $`\sum_j L_j \circ G_j` of Schwartz functions, its
+  derivatives are bounded in $`L^p` by those of the $`G_j`.
 
 ## References
 
-* L. Grafakos, *Classical Fourier Analysis*, 3rd ed., §2.2 (Schwartz functions and approximation).
-* G. B. Folland, *Real Analysis*, 2nd ed., §8.1 (density of smooth compactly supported functions in
-  `C₀`).
+* L. Grafakos, _Classical Fourier Analysis_, 3rd ed., §2.2 (Schwartz functions and approximation).
+* G. B. Folland, _Real Analysis_, 2nd ed., §8.1 (density of smooth compactly supported functions in
+  $`C_0`).
 -/
 
 public section
@@ -98,14 +110,14 @@ variable {E F 𝕜 : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Measurab
   [BorelSpace E] [NormedAddCommGroup F] [NormedSpace ℝ F] [SecondCountableTopologyEither E F]
   {μ : Measure E} [μ.HasTemperateGrowth] {p : ℝ≥0∞}
 
-/-- The `Lᵖ` class of the zero Schwartz function is zero, for every exponent `p`. -/
+/-- The $`L^p` class of the zero Schwartz function is zero, for every exponent {lean}`p`. -/
 @[simp] theorem zero_toLp : (0 : 𝓢(E, F)).toLp p μ = 0 := by
   rcases eq_or_ne p 0 with rfl | hp
   · exact toLp_zero _
   · rw [toLp_of_ne_zero _ hp]
     exact MemLp.toLp_zero _
 
-/-- `SchwartzMap.toLp` commutes with scalar multiplication, for every exponent `p`. -/
+/-- {name}`SchwartzMap.toLp` commutes with scalar multiplication, for every exponent {lean}`p`. -/
 @[simp] theorem toLp_smul [NormedField 𝕜] [NormedSpace 𝕜 F] [SMulCommClass ℝ 𝕜 F] (c : 𝕜)
     (f : 𝓢(E, F)) : (c • f).toLp p μ = c • f.toLp p μ := by
   rcases eq_or_ne p 0 with rfl | hp
@@ -113,7 +125,7 @@ variable {E F 𝕜 : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Measurab
   · rw [toLp_of_ne_zero _ hp, toLp_of_ne_zero _ hp]
     exact MemLp.toLp_const_smul c _
 
-/-- Postcomposition by a continuous linear map commutes with taking the `Lᵖ` class. -/
+/-- Postcomposition by a continuous linear map commutes with taking the $`L^p` class. -/
 @[simp] theorem toLp_postcompCLM {G : Type*} [RCLike 𝕜] [NormedSpace 𝕜 F]
     [NormedAddCommGroup G] [NormedSpace ℝ G] [NormedSpace 𝕜 G]
     [SecondCountableTopologyEither E G] (f : 𝓢(E, F)) (L : F →L[𝕜] G) :
@@ -132,8 +144,8 @@ variable {E F 𝕜 : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Measurab
   [BorelSpace E] [NormedAddCommGroup F] [NormedSpace ℝ F] [SecondCountableTopologyEither E F]
   [NormedRing 𝕜] [Module 𝕜 F] [IsBoundedSMul 𝕜 F]
 
-/-- The `L^∞` class of a Schwartz function agrees with `BoundedContinuousFunction.toLpTop` of its
-underlying bounded continuous function. -/
+/-- The $`L^{\infty}` class of a Schwartz function agrees with
+{name}`BoundedContinuousFunction.toLpTop` of its underlying bounded continuous function. -/
 theorem toLp_top_eq_toLpTop {μ : Measure E} [μ.HasTemperateGrowth] (g : 𝓢(E, F)) :
     g.toLp ∞ μ = BoundedContinuousFunction.toLpTop μ 𝕜 g.toBoundedContinuousFunction :=
   Lp.ext <| (g.coeFn_toLp ENNReal.top_ne_zero μ).trans
@@ -141,9 +153,9 @@ theorem toLp_top_eq_toLpTop {μ : Measure E} [μ.HasTemperateGrowth] (g : 𝓢(E
 
 variable [FiniteDimensional ℝ E] {μ : Measure E} [μ.HasTemperateGrowth] {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **Extension from the Schwartz functions.** A linear functional `S` on the Schwartz functions
-with `‖S g‖ ≤ B ‖g‖_p`, `p < ∞`, extends from the dense Schwartz functions to a continuous linear
-functional on `Lᵖ(μ)` of norm at most `B`. -/
+/-- *Extension from the Schwartz functions.* A linear functional {lean}`S` on the Schwartz functions
+with $`\|S g\| \le B \|g\|_p`, $`p < \infty`, extends from the dense Schwartz functions to a
+continuous linear functional on $`L^p(\mu)` of norm at most {lean}`B`. -/
 theorem exists_strongDual_apply_toLp_eq_and_norm_le (hp_top : p ≠ ∞) (S : 𝓢(E, ℂ) →ₗ[ℂ] ℂ) {B : ℝ}
     (hB : 0 ≤ B) (hS : ∀ g : 𝓢(E, ℂ), ‖S g‖ ≤ B * ‖g.toLp p μ‖) :
     ∃ Λ : StrongDual ℂ (Lp ℂ p μ), (∀ g : 𝓢(E, ℂ), Λ (g.toLp p μ) = S g) ∧ ‖Λ‖ ≤ B := by
@@ -160,9 +172,9 @@ theorem exists_strongDual_apply_toLp_eq_and_norm_le (hp_top : p ≠ ∞) (S : �
     (LinearMap.norm_extendOfNorm_apply_le he B hS')⟩
   simpa [e] using LinearMap.extendOfNorm_eq he ⟨B, hS'⟩ g
 
-/-- **Extensionality from the Schwartz functions.** Two continuous linear maps from `Lᵖ(μ)`,
-`p < ∞`, to a Hausdorff space that agree on the classes of Schwartz functions are equal, since
-Schwartz functions are dense in `Lᵖ(μ)`. -/
+/-- *Extensionality from the Schwartz functions.* Two continuous linear maps from $`L^p(\mu)`,
+$`p < \infty`, to a Hausdorff space that agree on the classes of Schwartz functions are equal, since
+Schwartz functions are dense in $`L^p(\mu)`. -/
 theorem _root_.ContinuousLinearMap.ext_schwartzMap_toLp (hp_top : p ≠ ∞) {M : Type*}
     [TopologicalSpace M] [T2Space M] [AddCommMonoid M] [Module 𝕜 M] {A B : Lp F p μ →L[𝕜] M}
     (h : ∀ φ : 𝓢(E, F), A (φ.toLp p μ) = B (φ.toLp p μ)) : A = B := by
@@ -172,8 +184,9 @@ theorem _root_.ContinuousLinearMap.ext_schwartzMap_toLp (hp_top : p ≠ ∞) {M 
 
 end SchwartzMap
 
-/-- **Uniform approximation of `C₀` functions by Schwartz functions.** Any continuous function
-vanishing at infinity along `cocompact E` can be uniformly approximated by Schwartz functions. -/
+/-- *Uniform approximation of $`C_0` functions by Schwartz functions.* Any continuous function
+vanishing at infinity along {lean}`cocompact E` can be uniformly approximated by Schwartz functions.
+-/
 theorem Continuous.exists_schwartzMap_norm_sub_le {E F : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] {f : E → F}
     (hfc : Continuous f) (hf : Tendsto f (cocompact E) (𝓝 0)) {ε : ℝ} (hε : 0 < ε) :
@@ -233,10 +246,10 @@ variable {E F 𝕜 : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDi
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F] [NormedSpace ℝ F]
   [NormedRing 𝕜] [Module 𝕜 F] [IsBoundedSMul 𝕜 F]
 
-/-- **The `L^∞` closure of the Schwartz functions on bounded continuous functions.** For any
-temperate measure `μ` that is positive on nonempty open sets, a bounded continuous function
-`f : E →ᵇ F` lies in the `L^∞(μ)` closure of the Schwartz functions exactly when `f` vanishes at
-infinity along `cocompact E`. -/
+/-- *The $`L^{\infty}` closure of the Schwartz functions on bounded continuous functions.* For any
+temperate measure {lean}`μ` that is positive on nonempty open sets, a bounded continuous function
+{lean}`f : E →ᵇ F` lies in the $`L^{\infty}(\mu)` closure of the Schwartz functions exactly when
+{lean}`f` vanishes at infinity along {lean}`cocompact E`. -/
 theorem toLpTop_mem_closure_range_schwartz_toLp_top_iff {μ : Measure E}
     [μ.HasTemperateGrowth] [μ.IsOpenPosMeasure] (f : E →ᵇ F) :
     toLpTop μ 𝕜 f ∈ closure (Set.range fun g : 𝓢(E, F) ↦ g.toLp ∞ μ) ↔
@@ -270,7 +283,7 @@ theorem toLpTop_mem_closure_range_schwartz_toLp_top_iff {μ : Measure E}
 
 end BoundedContinuousFunction
 
-/-! ### Pairing Schwartz functions with `L²` functions -/
+/-! ### Pairing Schwartz functions with $`L^2` functions -/
 
 namespace SchwartzMap
 
@@ -280,8 +293,8 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpa
   [BorelSpace E] [NormedAddCommGroup F] [InnerProductSpace ℂ F] [SecondCountableTopologyEither E F]
   {μ : Measure E} [μ.HasTemperateGrowth]
 
-/-- The pairing `∫ ⟪χ(x), h(x)⟫ dμ` of a Schwartz function `χ` with `h ∈ L²(μ)` is the `L²` inner
-product `⟪χ, h⟫`. -/
+/-- The pairing $`\int \langle \chi(x), h(x) \rangle \, d\mu` of a Schwartz function {lean}`χ` with
+$`h \in L^2(\mu)` is the $`L^2` inner product $`\langle \chi, h \rangle`. -/
 theorem integral_inner_eq_inner_toLp (χ : 𝓢(E, F)) (h : Lp F 2 μ) :
     ∫ x, ⟪χ x, h x⟫ ∂μ = ⟪χ.toLp 2 μ, h⟫ := by
   rw [χ.toLp_of_ne_zero two_ne_zero]
@@ -289,7 +302,7 @@ theorem integral_inner_eq_inner_toLp (χ : 𝓢(E, F)) (h : Lp F 2 μ) :
 
 end SchwartzMap
 
-/-! ### Derivatives of Schwartz functions in `Lᵖ` -/
+/-! ### Derivatives of Schwartz functions in $`L^p` -/
 
 namespace SchwartzMap
 
@@ -298,8 +311,8 @@ section IteratedFDeriv
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E]
   [OpensMeasurableSpace E] [SecondCountableTopology E] [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- **The derivatives of a Schwartz function are in `Lᵖ`.** Every classical derivative of a
-Schwartz function lies in `Lᵖ(μ)` for every `p` and every measure `μ` of temperate growth. -/
+/-- *The derivatives of a Schwartz function are in $`L^p`.* Every classical derivative of a Schwartz
+function lies in $`L^p(\mu)` for every {lean}`p` and every measure {lean}`μ` of temperate growth. -/
 theorem memLp_iteratedFDeriv (u : 𝓢(E, F)) (i : ℕ) (p : ℝ≥0∞) (hp : p ≠ 0)
     (μ : Measure E := by volume_tac)
     [hμ : μ.HasTemperateGrowth] :
@@ -329,9 +342,10 @@ theorem memLp_iteratedFDeriv (u : 𝓢(E, F)) (i : ℕ) (p : ℝ≥0∞) (hp : p
         rw [norm_smul, norm_pow, Real.norm_of_nonneg (h_one_add x).le]
         exact one_add_le_sup_seminorm_apply (m := (k, i)) le_rfl le_rfl u x
 
-/-- **Derivatives of a function agreeing with combinations of Schwartz functions.** If a function
-`f` agrees on an open set `Ω` with a real-linear combination `∑ⱼ Lⱼ ∘ Gⱼ` of Schwartz functions,
-then for `1 ≤ p` each of its derivatives is bounded in `Lᵖ(Ω)` by `∑ⱼ ‖Lⱼ‖ ‖Dᵃ Gⱼ‖_{Lᵖ}`. -/
+/-- *Derivatives of a function agreeing with combinations of Schwartz functions.* If a function
+{lean}`f` agrees on an open set {lean}`Ω` with a real-linear combination $`\sum_j L_j \circ G_j` of
+Schwartz functions, then for $`1 \le p` each of its derivatives is bounded in $`L^p(\Omega)` by
+$`\sum_j \|L_j\| \, \|D^a G_j\|_{L^p}`. -/
 theorem lpNorm_iteratedFDeriv_restrict_le_sum {F' : Type*} [NormedAddCommGroup F']
     [NormedSpace ℝ F'] {p : ℝ≥0∞} [Fact (1 ≤ p)] {μ : Measure E} [μ.HasTemperateGrowth]
     {ι : Type*} [Fintype ι] {Ω : TopologicalSpace.Opens E} {f : E → F'} (G : ι → 𝓢(E, F))
@@ -366,7 +380,7 @@ theorem lpNorm_iteratedFDeriv_restrict_le_sum {F' : Type*} [NormedAddCommGroup F
 
 end IteratedFDeriv
 
-/-! ### Pairing with `Lᵖ` functions -/
+/-! ### Pairing with $`L^p` functions -/
 
 section Pairing
 
@@ -374,10 +388,12 @@ variable {E F 𝕜 : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Measurab
   [BorelSpace E] [RCLike 𝕜] [NormedAddCommGroup F] [NormedSpace ℝ F]
   [NormedSpace 𝕜 F] [SMulCommClass ℝ 𝕜 F] {μ : Measure E} [μ.HasTemperateGrowth] {p : ℝ≥0∞}
 
-/-- **Pairing a Schwartz function with an `Lᵖ` function is continuous.** For `u ∈ Lᵖ(μ)`,
-`1 ≤ p ≤ ∞`, the pairing `φ ↦ ∫ φ • u` is continuous on the Schwartz functions. This generalises
-the construction of `MeasureTheory.Lp.toTemperedDistribution` from `ℂ` to any `RCLike 𝕜`, and
-from the class of `u` in `Lᵖ(μ)` to a function `u` with `MemLp u p μ`. -/
+/-- *Pairing a Schwartz function with an $`L^p` function is continuous.* For $`u \in L^p(\mu)`,
+$`1 \le p \le \infty`, the pairing $`\varphi \mapsto \int \varphi \cdot u` is continuous on the
+Schwartz functions. This generalises the construction of
+{name (scope := "Mathlib.Analysis.Distribution.TemperedDistribution")}`MeasureTheory.Lp.toTemperedDistribution`
+from $`\mathbb{C}` to any {lean}`RCLike 𝕜`, and from the class of {lean}`u` in $`L^p(\mu)` to a
+function {lean}`u` with {lean}`MemLp u p μ`. -/
 theorem _root_.MeasureTheory.MemLp.continuous_integral_schwartzMap_smul {u : E → F}
     (hu : MemLp u p μ) (hp : 1 ≤ p) : Continuous fun φ : 𝓢(E, 𝕜) ↦ ∫ x, φ x • u x ∂μ := by
   by_cases hF : CompleteSpace F

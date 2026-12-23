@@ -9,45 +9,51 @@ public import Mathlib.Analysis.Convex.Function
 public import Mathlib.Topology.Algebra.ContinuousAffineEquiv
 public import TauCeti.Analysis.Convex.Intrinsic
 public import TauCeti.Topology.Order.RegionBetween
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graphs and bands of affine functions
 
-Over a simplex `convexHull ℝ s` of a real vector space, the graph of an affine function and the
-closed band `TauCeti.closedRegionBetween a b (convexHull ℝ s)` between two ordered affine
-functions `a ≤ b` are convex polytopes. These are the *rectilinear cells* of Łojasiewicz's
-triangulation of semianalytic sets: the cells whose simplicial subdivision
-(`Geometry.SimplicialComplex.exists_subdivision`) produces the triangulating complex. This file
-describes them in the terms that subdivision needs.
+Over a simplex $`\operatorname{convexHull}(\mathbb{R}, s)` of a real vector space, the graph of an
+affine function and the closed band
+$`\operatorname{closedRegionBetween}(a, b, \operatorname{convexHull}(\mathbb{R}, s))` between two
+ordered affine functions $`a \le b` are convex polytopes. These are the _rectilinear cells_ of
+Łojasiewicz's triangulation of semianalytic sets: the cells whose simplicial subdivision
+({name (scope := "TauCeti.Analysis.Convex.SimplicialComplex.Subdivision")}`Geometry.SimplicialComplex.exists_subdivision`)
+produces the triangulating complex. This file describes them in the terms that subdivision needs.
 
-* `AffineMap.graphOn_convexHull`: the graph of an affine map over the convex hull of `s` is the
-  convex hull of its graph over `s`. Over a simplex, the graph cell is the simplex spanned by the
-  graph points over its vertices.
-* `TauCeti.closedRegionBetween_convexHull`: if `a ≤ b` on `s`, the closed band between `a` and `b`
-  over the convex hull of `s` is the convex hull of the lower vertices `(x, a x)` and the upper
-  vertices `(x, b x)`, `x ∈ s`. Over a finite set `s` it is therefore a polytope, hence compact
-  (`TauCeti.isCompact_closedRegionBetween_convexHull`); where `a = b` it collapses to the graph
-  (`TauCeti.closedRegionBetween_self`).
-* `TauCeti.graphOn_inter_prod_nonempty`, `TauCeti.graphOn_inter_prod_nonempty_of_le`: by the
-  intermediate value theorem, the graph of a continuous function crosses a box `B ×ˢ Icc l r` over
-  a convex set `B` whenever the function takes values on both sides of it over `B`. In particular,
-  of two bands meeting the box one above the other, if the lower graph of the upper band misses the
-  box, then the upper graph of the lower band meets it.
-* `ContinuousAffineMap.intrinsicInterior_graphOn`, `ContinuousAffineMap.intrinsicFrontier_graphOn`:
-  the intrinsic interior of the graph of a continuous affine map lies over the intrinsic interior
-  of its domain, and, for a closed domain, its intrinsic frontier lies over the intrinsic frontier
-  of the domain.
-* `TauCeti.intrinsicInterior_closedRegionBetween`: if `a ≤ b` on `s`, with `a < b` somewhere on
-  `s`, the intrinsic interior of the closed band is the open band over the intrinsic interior of
-  `s`. For closed `s`, its intrinsic frontier therefore consists of the lower graph, the upper graph
-  and the closed band over the intrinsic frontier of `s`
-  (`TauCeti.intrinsicFrontier_closedRegionBetween`).
-* `TauCeti.closedRegionBetween_convexHull_subset_of_le`: the closed band over the convex hull of a
-  subset `t ⊆ s` lies in a band over the convex hull of `s` whose bounds lie beyond it on `t`.
+* {forward}`AffineMap.graphOn_convexHull`: the graph of an affine map over the convex hull of $`s`
+  is the convex hull of its graph over $`s`. Over a simplex, the graph cell is the simplex spanned
+  by the graph points over its vertices.
+* {forward}`TauCeti.closedRegionBetween_convexHull`: if $`a \le b` on $`s`, the closed band between
+  $`a` and $`b` over the convex hull of $`s` is the convex hull of the lower vertices $`(x, a(x))`
+  and the upper vertices $`(x, b(x))`, $`x \in s`. Over a finite set $`s` it is therefore a
+  polytope, hence compact ({forward}`TauCeti.isCompact_closedRegionBetween_convexHull`); where
+  $`a = b` it collapses to the graph ({name}`TauCeti.closedRegionBetween_self`).
+* {forward}`TauCeti.graphOn_inter_prod_nonempty`,
+  {forward}`TauCeti.graphOn_inter_prod_nonempty_of_le`: by the intermediate value theorem, the graph
+  of a continuous function crosses a box $`B \times \operatorname{Icc}(l, r)` over a convex set $`B`
+  whenever the function takes values on both sides of it over $`B`. In particular, of two bands
+  meeting the box one above the other, if the lower graph of the upper band misses the box, then the
+  upper graph of the lower band meets it.
+* {forward}`ContinuousAffineMap.intrinsicInterior_graphOn`,
+  {forward}`ContinuousAffineMap.intrinsicFrontier_graphOn`: the intrinsic interior of the graph of a
+  continuous affine map lies over the intrinsic interior of its domain, and, for a closed domain,
+  its intrinsic frontier lies over the intrinsic frontier of the domain.
+* {forward}`TauCeti.intrinsicInterior_closedRegionBetween`: if $`a \le b` on $`s`, with $`a < b`
+  somewhere on $`s`, the intrinsic interior of the closed band is the open band over the intrinsic
+  interior of $`s`. For closed $`s`, its intrinsic frontier therefore consists of the lower graph,
+  the upper graph and the closed band over the intrinsic frontier of $`s`
+  ({forward}`TauCeti.intrinsicFrontier_closedRegionBetween`).
+* {forward}`TauCeti.closedRegionBetween_convexHull_subset_of_le`: the closed band over the convex
+  hull of a subset $`t \subseteq s` lies in a band over the convex hull of $`s` whose bounds lie
+  beyond it on $`t`.
 
 ## References
 
-* S. Łojasiewicz, *Triangulation of semi-analytic sets*, Ann. Scuola Norm. Sup. Pisa (3) **18**
+* S. Łojasiewicz, _Triangulation of semi-analytic sets_, Ann. Scuola Norm. Sup. Pisa (3) *18*
   (1964), 449–474, §2, Lemma 15, and §4.
 -/
 
@@ -60,8 +66,8 @@ section ConvexHull
 variable {𝕜 E F : Type*} [Ring 𝕜] [PartialOrder 𝕜] [AddCommGroup E] [Module 𝕜 E]
   [AddCommGroup F] [Module 𝕜 F]
 
-/-- The graph of an affine map over the convex hull of `s` is the convex hull of its graph over
-`s`. -/
+/-- The graph of an affine map over the convex hull of {lean}`s` is the convex hull of its graph
+over {lean}`s`. -/
 theorem AffineMap.graphOn_convexHull (f : E →ᵃ[𝕜] F) (s : Set E) :
     (convexHull 𝕜 s).graphOn f = convexHull 𝕜 (s.graphOn f) := by
   have h : ∀ t : Set E, t.graphOn f = (AffineMap.id 𝕜 E).prod f '' t := fun t ↦ by
@@ -86,9 +92,9 @@ theorem _root_.ConvexOn.convex_closedRegionBetween {f g : E → ℝ} {s : Set E}
   simp only [mem_closedRegionBetween, mem_Icc, mem_inter_iff, mem_ofPred_eq]
   tauto
 
-/-- **Vertex description of a rectilinear band.** If `a ≤ b` on `s`, the closed band between the
-affine functions `a` and `b` over the convex hull of `s` is the convex hull of the lower vertices
-`(x, a x)` and the upper vertices `(x, b x)` for `x ∈ s`. -/
+/-- *Vertex description of a rectilinear band.* If $`a \le b` on {lean}`s`, the closed band between
+the affine functions {lean}`a` and {lean}`b` over the convex hull of {lean}`s` is the convex hull of
+the lower vertices $`(x, a(x))` and the upper vertices $`(x, b(x))` for $`x \in s`. -/
 theorem closedRegionBetween_convexHull {a b : E →ᵃ[ℝ] ℝ} {s : Set E}
     (hab : ∀ x ∈ s, a x ≤ b x) :
     closedRegionBetween a b (convexHull ℝ s) = convexHull ℝ (s.graphOn a ∪ s.graphOn b) := by
@@ -115,8 +121,8 @@ theorem closedRegionBetween_convexHull {a b : E →ᵃ[ℝ] ℝ} {s : Set E}
     · rw [b.decomp]
       exact (b.linear.concaveOn hs).add (concaveOn_const _ hs)
 
-/-- Over the convex hull of a finite set `s`, the closed band between two affine functions with
-`a ≤ b` on `s` is compact: it is the convex hull of finitely many vertices. -/
+/-- Over the convex hull of a finite set {lean}`s`, the closed band between two affine functions
+with $`a \le b` on {lean}`s` is compact: it is the convex hull of finitely many vertices. -/
 theorem isCompact_closedRegionBetween_convexHull [TopologicalSpace E] [IsTopologicalAddGroup E]
     [ContinuousSMul ℝ E] {a b : E →ᵃ[ℝ] ℝ} {s : Set E} (hs : s.Finite)
     (hab : ∀ x ∈ s, a x ≤ b x) : IsCompact (closedRegionBetween a b (convexHull ℝ s)) := by
@@ -130,9 +136,9 @@ section Box
 variable {E : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E] [ContinuousAdd E]
   [ContinuousSMul ℝ E]
 
-/-- A function continuous on a convex set `s`, taking values on both sides of `y ∈ Icc l r` at two
-points of the intersection of `s` with a convex set `B`, has its graph over `s` meeting the box
-`B ×ˢ Icc l r`. -/
+/-- A function continuous on a convex set {lean}`s`, taking values on both sides of
+{lean}`y ∈ Icc l r` at two points of the intersection of {lean}`s` with a convex set {lean}`B`, has
+its graph over {lean}`s` meeting the box {lean}`B ×ˢ Icc l r`. -/
 theorem graphOn_inter_prod_nonempty {s B : Set E} (hs : Convex ℝ s) (hB : Convex ℝ B)
     {f : E → ℝ} (hf : ContinuousOn f s) {x₁ x₂ : E} {y l r : ℝ} (hx₁ : x₁ ∈ s) (hx₂ : x₂ ∈ s)
     (hB₁ : x₁ ∈ B) (hB₂ : x₂ ∈ B) (hf₁ : f x₁ ≤ y) (hf₂ : y ≤ f x₂) (hy : y ∈ Icc l r) :
@@ -143,10 +149,10 @@ theorem graphOn_inter_prod_nonempty {s B : Set E} (hs : Convex ℝ s) (hB : Conv
   exact ⟨(x, y), mem_graphOn.2 ⟨hs.segment_subset hx₁ hx₂ hx, hfx⟩,
     hB.segment_subset hB₁ hB₂ hx, hy⟩
 
-/-- If two bands over a convex set `s` meet a box `B ×ˢ Icc l r` over a convex set `B`, the first
-lying below the second, and the lower graph of the second band misses the box, then the graph of
-the upper function of the first band crosses the box, provided that function is continuous on
-`s`. -/
+/-- If two bands over a convex set {lean}`s` meet a box {lean}`B ×ˢ Icc l r` over a convex set
+{lean}`B`, the first lying below the second, and the lower graph of the second band misses the box,
+then the graph of the upper function of the first band crosses the box, provided that function is
+continuous on {lean}`s`. -/
 theorem graphOn_inter_prod_nonempty_of_le {s B : Set E} (hs : Convex ℝ s)
     (hB : Convex ℝ B) {a₁ b₁ a₂ b₂ : E → ℝ} (hb₁ : ContinuousOn b₁ s) {l r : ℝ}
     (h : ∀ x ∈ s, b₁ x ≤ a₂ x)
@@ -180,7 +186,8 @@ namespace ContinuousAffineMap
 
 variable [IsTopologicalAddGroup E] (f : E →ᴬ[𝕜] F)
 
-/-- The shear `(x, y) ↦ (x, y + f x)`, which carries `s ×ˢ {0}` onto the graph of `f` over `s`. -/
+/-- The shear $`(x, y) \mapsto (x, y + f x)`, which carries {forward_lean}`s ×ˢ {0}` onto the graph
+of {lean}`f` over $`s`. -/
 private def graphShear : E × F ≃ᴬ[𝕜] E × F :=
   ((ContinuousLinearEquiv.refl 𝕜 E).skewProd (ContinuousLinearEquiv.refl 𝕜 F)
     f.contLinear).toContinuousAffineEquiv.trans
@@ -199,16 +206,16 @@ private theorem graphOn_eq_image_graphShear (s : Set E) :
   ext ⟨x, y⟩
   simp [graphShear_apply, eq_comm]
 
-/-- The intrinsic interior of the graph of a continuous affine map over `s` is its graph over the
-intrinsic interior of `s`. -/
+/-- The intrinsic interior of the graph of a continuous affine map over {lean}`s` is its graph over
+the intrinsic interior of {lean}`s`. -/
 @[simp]
 theorem intrinsicInterior_graphOn (s : Set E) :
     intrinsicInterior 𝕜 (s.graphOn f) = (intrinsicInterior 𝕜 s).graphOn f := by
   rw [graphOn_eq_image_graphShear, ContinuousAffineEquiv.intrinsicInterior_image,
     intrinsicInterior_prod_eq, intrinsicInterior_singleton, graphOn_eq_image_graphShear]
 
-/-- The intrinsic frontier of the graph of a continuous affine map over a closed set `s` is its
-graph over the intrinsic frontier of `s`. -/
+/-- The intrinsic frontier of the graph of a continuous affine map over a closed set {lean}`s` is
+its graph over the intrinsic frontier of {lean}`s`. -/
 theorem intrinsicFrontier_graphOn [T1Space F] {s : Set E} (hs : IsClosed s) :
     intrinsicFrontier 𝕜 (s.graphOn f) = (intrinsicFrontier 𝕜 s).graphOn f := by
   have hg : IsClosed (s.graphOn f) := by
@@ -260,9 +267,9 @@ private theorem affineSpan_closedRegionBetween (hab : ∀ x ∈ s, a x ≤ b x)
     (mk_mem_affineSpan_closedRegionBetween hx ⟨le_rfl, hab x hx⟩) using 1
   simp
 
-/-- **Intrinsic interior of a band.** If `a ≤ b` on `s`, with `a < b` somewhere on `s`, the
-intrinsic interior of the closed band between the continuous affine functions `a` and `b` over `s`
-is the open band over the intrinsic interior of `s`. -/
+/-- *Intrinsic interior of a band.* If $`a \le b` on {lean}`s`, with $`a < b` somewhere on
+{lean}`s`, the intrinsic interior of the closed band between the continuous affine functions
+{lean}`a` and {lean}`b` over {lean}`s` is the open band over the intrinsic interior of {lean}`s`. -/
 theorem intrinsicInterior_closedRegionBetween (hab : ∀ x ∈ s, a x ≤ b x)
     (h : ∃ x ∈ s, a x < b x) :
     intrinsicInterior ℝ (closedRegionBetween a b s) =
@@ -296,10 +303,10 @@ theorem intrinsicInterior_closedRegionBetween (hab : ∀ x ∈ s, a x ≤ b x)
     rintro p ⟨⟨hp, -⟩, h₁, h₂⟩
     exact mem_closedRegionBetween.2 ⟨hp, h₁.le, h₂.le⟩
 
-/-- **Intrinsic frontier of a band.** If `a ≤ b` on a closed set `s`, with `a < b` somewhere on
-`s`, the intrinsic frontier of the closed band between the continuous affine functions `a` and `b`
-over `s` consists of the graphs of `a` and `b` over `s` and the closed band over the intrinsic
-frontier of `s`. -/
+/-- *Intrinsic frontier of a band.* If $`a \le b` on a closed set {lean}`s`, with $`a < b` somewhere
+on {lean}`s`, the intrinsic frontier of the closed band between the continuous affine functions
+{lean}`a` and {lean}`b` over {lean}`s` consists of the graphs of {lean}`a` and {lean}`b` over
+{lean}`s` and the closed band over the intrinsic frontier of {lean}`s`. -/
 theorem intrinsicFrontier_closedRegionBetween (hs : IsClosed s) (hab : ∀ x ∈ s, a x ≤ b x)
     (h : ∃ x ∈ s, a x < b x) :
     intrinsicFrontier ℝ (closedRegionBetween a b s) =
@@ -319,8 +326,9 @@ section BandInclusion
 
 variable {E : Type*} [AddCommGroup E] [Module ℝ E] {s t : Set E} {a b c d : E →ᵃ[ℝ] ℝ}
 
-/-- The closed band between two affine functions over the convex hull of `t ⊆ s` lies in the
-closed band between two affine functions over the convex hull of `s` that bound them on `t`. -/
+/-- The closed band between two affine functions over the convex hull of $`t \subseteq s` lies in
+the closed band between two affine functions over the convex hull of {lean}`s` that bound them on
+{lean}`t`. -/
 theorem closedRegionBetween_convexHull_subset_of_le (hts : t ⊆ s) (hac : ∀ v ∈ t, a v ≤ c v)
     (hdb : ∀ v ∈ t, d v ≤ b v) :
     closedRegionBetween c d (convexHull ℝ t) ⊆ closedRegionBetween a b (convexHull ℝ s) := by

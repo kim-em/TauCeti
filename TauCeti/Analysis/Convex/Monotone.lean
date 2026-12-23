@@ -12,37 +12,44 @@ import Mathlib.Analysis.Convex.Segment
 import Mathlib.Analysis.Convex.Slope
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monotonicity of convex and concave functions of one variable
 
-Cutting off a convex function of one variable from below at a level `d` above its value at a point
-`c ∈ s` produces a nondecreasing function on `s ∩ Ici c`: for `c ≤ a ≤ b` with `b ∈ s`, convexity
-on the segment `[c, b]` bounds `Φ a ≤ max (Φ c) (Φ b) ≤ max (Φ b) d` via `ConvexOn.le_on_segment`.
+Cutting off a convex function of one variable from below at a level $`d` above its value at a point
+$`c \in s` produces a nondecreasing function on $`s \cap \operatorname{Ici}(c)`: for
+$`c \le a \le b` with $`b \in s`, convexity on the segment $`[c, b]` bounds
+$`\Phi(a) \le \max(\Phi(c), \Phi(b)) \le \max(\Phi(b), d)` via {name}`ConvexOn.le_on_segment`.
 
 A concave function that is bounded below on a set unbounded above is nondecreasing there: a
 decrease between two points would continue with at least the same negative slope to the right,
 and the function would eventually fall below any bound. In particular a nonnegative function
-concave on `[0, ∞)` (or on `(0, ∞)`) is nondecreasing there.
+concave on $`[0, \infty)` (or on $`(0, \infty)`) is nondecreasing there.
 
-A function concave and nonnegative on `(0, ∞)` lies above each of its chords from points near `0`,
-where it is nonnegative; letting the left endpoint tend to `0` shows that `x ↦ f x / x` is
-nonincreasing on `(0, ∞)`, that is, `f (s * x) ≤ s * f x` for `s ≥ 1` and `x > 0`. Comparing
-secant slopes also shows that, for `s ≥ 1`, the increment `f (s * t) - f t` divided by `t`
-decreases in `t > 0`.
+A function concave and nonnegative on $`(0, \infty)` lies above each of its chords from points near
+$`0`, where it is nonnegative; letting the left endpoint tend to $`0` shows that
+$`x \mapsto f x / x` is nonincreasing on $`(0, \infty)`, that is, $`f(s \cdot x) \le s \cdot f(x)`
+for $`s \ge 1` and $`x > 0`. Comparing secant slopes also shows that, for $`s \ge 1`, the increment
+$`f(s \cdot t) - f(t)` divided by $`t` decreases in $`t > 0`.
 
 ## Main results
 
-* `ConvexOn.monotoneOn_max_const`: if `Φ` is convex on `s` and `c ∈ s` with `Φ c ≤ d`, then
-  `x ↦ max (Φ x) d` is nondecreasing on `s ∩ Ici c`.
-* `ConcaveOn.monotoneOn_of_bddBelow`: a function concave on a set `s` that is not bounded above,
-  and bounded below on `s`, is nondecreasing on `s`; `ConcaveOn.monotoneOn_Ioi_of_nonneg` is the
-  case of a function nonnegative on `(0, ∞)`.
-* `ConcaveOn.antitoneOn_div_of_nonneg`: for `f` concave and nonnegative on `(0, ∞)`, `x ↦ f x / x`
-  is nonincreasing on `(0, ∞)`.
-* `ConcaveOn.apply_mul_le_mul_apply`: for such `f`, `f (s * x) ≤ s * f x` for `s ≥ 1` and `x > 0`.
-* `ConcaveOn.mul_sub_le_mul_sub`: for `f` concave on `(0, ∞)`, `s ≥ 1` and `0 < t ≤ T`,
-  `t * (f (s * T) - f T) ≤ T * (f (s * t) - f t)`.
+* {forward}`ConvexOn.monotoneOn_max_const`: if $`\Phi` is convex on $`s` and $`c \in s` with
+  $`\Phi c \le d`, then $`x \mapsto \max(\Phi(x), d)` is nondecreasing on
+  $`s \cap \operatorname{Ici}(c)`.
+* {forward}`ConcaveOn.monotoneOn_of_bddBelow`: a function concave on a set $`s` that is not bounded
+  above, and bounded below on $`s`, is nondecreasing on $`s`;
+  {forward}`ConcaveOn.monotoneOn_Ioi_of_nonneg` is the case of a function nonnegative on
+  $`(0, \infty)`.
+* {forward}`ConcaveOn.antitoneOn_div_of_nonneg`: for $`f` concave and nonnegative on $`(0, \infty)`,
+  $`x \mapsto f x / x` is nonincreasing on $`(0, \infty)`.
+* {forward}`ConcaveOn.apply_mul_le_mul_apply`: for such $`f`, $`f(s \cdot x) \le s \cdot f(x)` for
+  $`s \ge 1` and $`x > 0`.
+* {forward}`ConcaveOn.mul_sub_le_mul_sub`: for $`f` concave on $`(0, \infty)`, $`s \ge 1` and
+  $`0 < t \le T`, $`t \cdot (f(s \cdot T) - f(T)) \le T \cdot (f(s \cdot t) - f(t))`.
 -/
 
 public section
@@ -51,8 +58,8 @@ open Set
 
 namespace ConvexOn
 
-/-- Truncating a function convex on `s` from below at any level `d ≥ Φ c` (with `c ∈ s`) produces
-a nondecreasing function on `s ∩ Ici c`. -/
+/-- Truncating a function convex on {lean}`s` from below at any level {lean}`d ≥ Φ c` (with
+$`c \in s`) produces a nondecreasing function on {lean}`s ∩ Ici c`. -/
 theorem monotoneOn_max_const {𝕜 β : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
     [AddCommMonoid β] [LinearOrder β] [IsOrderedAddMonoid β] [Module 𝕜 β] [PosSMulStrictMono 𝕜 β]
     {Φ : 𝕜 → β} {s : Set 𝕜} {c : 𝕜} {d : β} (hΦ : ConvexOn 𝕜 s Φ) (hc : c ∈ s) (hd : Φ c ≤ d) :
@@ -67,8 +74,8 @@ end ConvexOn
 
 namespace ConcaveOn
 
-/-- A function concave on a set `s` that is not bounded above, and whose values on `s` are bounded
-below, is nondecreasing on `s`. -/
+/-- A function concave on a set {lean}`s` that is not bounded above, and whose values on {lean}`s`
+are bounded below, is nondecreasing on {lean}`s`. -/
 theorem monotoneOn_of_bddBelow {𝕜 : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
     {f : 𝕜 → 𝕜} {s : Set 𝕜} (hf : ConcaveOn 𝕜 s f) (hs : ¬BddAbove s)
     (hb : BddBelow (f '' s)) : MonotoneOn f s := by
@@ -93,15 +100,15 @@ theorem monotoneOn_of_bddBelow {𝕜 : Type*} [Field 𝕜] [LinearOrder 𝕜] [I
   have hcz : c ≤ f z := hc ⟨z, hz, rfl⟩
   linarith
 
-/-- A function concave and nonnegative on `(0, ∞)` is nondecreasing on `(0, ∞)`. -/
+/-- A function concave and nonnegative on $`(0, \infty)` is nondecreasing on $`(0, \infty)`. -/
 theorem monotoneOn_Ioi_of_nonneg {𝕜 : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
     {f : 𝕜 → 𝕜} (hf : ConcaveOn 𝕜 (Ioi 0) f) (hf₀ : ∀ x, 0 < x → 0 ≤ f x) :
     MonotoneOn f (Ioi 0) :=
   hf.monotoneOn_of_bddBelow (not_bddAbove_Ioi 0)
     ⟨0, by rintro _ ⟨x, hx, rfl⟩; exact hf₀ x (mem_Ioi.1 hx)⟩
 
-/-- If `f` is concave and nonnegative on `(0, ∞)`, then `x ↦ f x / x` is nonincreasing on
-`(0, ∞)`. -/
+/-- If {lean}`f` is concave and nonnegative on $`(0, \infty)`, then $`x \mapsto f x / x` is
+nonincreasing on $`(0, \infty)`. -/
 theorem antitoneOn_div_of_nonneg {𝕜 : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
     {f : 𝕜 → 𝕜} (hf : ConcaveOn 𝕜 (Ioi 0) f) (hf₀ : ∀ x, 0 < x → 0 ≤ f x) :
     AntitoneOn (fun x ↦ f x / x) (Ioi 0) := by
@@ -131,8 +138,8 @@ theorem antitoneOn_div_of_nonneg {𝕜 : Type*} [Field 𝕜] [LinearOrder 𝕜] 
   have := key ((x - q) / 2) (by linarith) (by linarith)
   nlinarith [mul_pos hfy (sub_pos.2 hqx)]
 
-/-- A function concave and nonnegative on `(0, ∞)` grows at most linearly under dilation:
-`f (s * x) ≤ s * f x` for `s ≥ 1` and `x > 0`. -/
+/-- A function concave and nonnegative on $`(0, \infty)` grows at most linearly under dilation:
+{lean}`f (s * x) ≤ s * f x` for $`s \ge 1` and $`x > 0`. -/
 theorem apply_mul_le_mul_apply {𝕜 : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
     {f : 𝕜 → 𝕜} {s x : 𝕜} (hf : ConcaveOn 𝕜 (Ioi 0) f) (hf₀ : ∀ x, 0 < x → 0 ≤ f x)
     (hs : 1 ≤ s) (hx : 0 < x) : f (s * x) ≤ s * f x := by
@@ -144,8 +151,9 @@ theorem apply_mul_le_mul_apply {𝕜 : Type*} [Field 𝕜] [LinearOrder 𝕜] [I
   have hle : f (s * x) * x ≤ s * f x * x := by linarith
   exact le_of_mul_le_mul_right hle hx
 
-/-- For `f` concave on `(0, ∞)`, `s ≥ 1` and `0 < t ≤ T`, the increment of `f` over `[t, s * t]`,
-divided by `t`, is at least its increment over `[T, s * T]`, divided by `T`. -/
+/-- For {lean}`f` concave on $`(0, \infty)`, $`s \ge 1` and $`0 < t \le T`, the increment of
+{lean}`f` over $`[t, s \cdot t]`, divided by {lean}`t`, is at least its increment over
+$`[T, s \cdot T]`, divided by {lean}`T`. -/
 theorem mul_sub_le_mul_sub {𝕜 : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
     {f : 𝕜 → 𝕜} {s t T : 𝕜} (hf : ConcaveOn 𝕜 (Ioi 0) f) (hs : 1 ≤ s) (ht : 0 < t)
     (htT : t ≤ T) : t * (f (s * T) - f T) ≤ T * (f (s * t) - f t) := by

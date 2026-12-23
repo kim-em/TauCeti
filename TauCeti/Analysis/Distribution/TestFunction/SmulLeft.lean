@@ -14,72 +14,83 @@ import TauCeti.Analysis.Calculus.ContDiff.Bounds
 import TauCeti.Analysis.Calculus.ContDiff.Matrix
 import TauCeti.Analysis.Calculus.DifferentialForm.Basic
 import TauCeti.Analysis.Distribution.TestFunction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth multiplication of test forms and the Leibniz rule for currents
 
-For an open set `Ω` of a real normed space `E`, a smooth function `f : E → ℝ` acts on test
-functions on `Ω` by pointwise multiplication, and a smooth covector field `α : E → E →L[ℝ] ℝ`
-acts on test `k`-forms by the wedge product `ω ↦ α ∧ ω`, with values in test `(k + 1)`-forms.
-Both are continuous linear maps for the LF topology: the first is Mathlib's
-`TestFunction.smulLeftCLM`, the second is built from Mathlib's `TestFunction.bilinLeftCLM`. They
-do not enlarge supports and commute with extension of test
-functions to a larger open set. In a finite-dimensional space, multiplication by a function that
-is `C^n` on `Ω` only, with no condition off `Ω`, is also a continuous linear map: on the tests
-supported in a compact `K ⊆ Ω` it is multiplication by a globally `C^n` function equal to it near
-`K`.
+For an open set $`\Omega` of a real normed space $`E`, a smooth function $`f : E \to \mathbb{R}`
+acts on test functions on $`\Omega` by pointwise multiplication, and a smooth covector field
+$`\alpha`, a map from $`E` to the continuous $`\mathbb{R}`-linear maps from $`E` to $`\mathbb{R}`
+acts on test $`k`-forms by the wedge product $`\omega \mapsto \alpha \land \omega`, with values in
+test $`(k + 1)`-forms. Both are continuous linear maps for the LF topology: the first is Mathlib's
+{name}`TestFunction.smulLeftCLM`, the second is built from Mathlib's
+{name}`TestFunction.bilinLeftCLM`. They do not enlarge supports and commute with extension of test
+functions to a larger open set. In a finite-dimensional space, multiplication by a function that is
+$`C^n` on $`\Omega` only, with no condition off $`\Omega`, is also a continuous linear map: on the
+tests supported in a compact $`K \subseteq \Omega` it is multiplication by a globally $`C^n`
+function equal to it near $`K`.
 
-The exterior derivative satisfies the Leibniz rule `d (f ω) = df ∧ ω + f dω` on test forms.
-Transposing, for a current `T` (a continuous linear functional on test `(k + 1)`-forms), the
-current `fT = T ∘ (f ·)` has boundary
-`∂(fT) = f ∂T - T ⌞ df`, where `∂T = T ∘ d` and `(T ⌞ df) ω = T (df ∧ ω)`.
+The exterior derivative satisfies the Leibniz rule $`d(f \omega) = df \land \omega + f\, d\omega` on
+test forms. Transposing, for a current $`T` (a continuous linear functional on test
+$`(k + 1)`-forms), the current $`fT = T \circ (f\, \cdot)` has boundary
+$`\partial(fT) = f\, \partial T - T \llcorner df`, where $`\partial T = T \circ d` and
+$`(T \llcorner df)(\omega) = T(df \land \omega)`.
 
-The wedge `α ∧ ω` with a one-form is the alternatization of `v ↦ α v • ω`, the operation through
-which Mathlib's `extDeriv` is defined, so that it lands in degree `k + 1` like the exterior
-derivative. `ContinuousAlternatingMap.alternatizeUncurryFin_smulRight_apply` identifies it with
-the paired wedge `ContinuousAlternatingMap.pairedWedge` of the one-form `α` with `ω`.
+The wedge $`\alpha \land \omega` with a one-form is the alternatization of
+$`v \mapsto \alpha v \cdot \omega`, the operation through which Mathlib's {name}`extDeriv` is
+defined, so that it lands in degree $`k + 1` like the exterior derivative.
+{name (scope := "TauCeti.Analysis.Normed.Module.Alternating.Wedge.Uncurry")}`ContinuousAlternatingMap.alternatizeUncurryFin_smulRight_apply`
+identifies it with the paired wedge
+{name (scope := "TauCeti.Topology.Algebra.Module.Alternating.Wedge.Basic")}`ContinuousAlternatingMap.pairedWedge`
+of the one-form $`\alpha` with $`\omega`.
 
 ## Main declarations
 
-* `TestFunction.tsupport_smulLeftCLM_subset`, `TestFunction.smulLeftCLM_monoCLM`: Mathlib's
-  multiplication `φ ↦ f φ` of test functions does not enlarge supports and commutes with extension
-  of test functions.
-* `TestFunction.smulLeftCLM_of_not_contDiff`: Mathlib's multiplication is zero on a multiplier
-  that is not `C^n`.
-* `TestFunction.smulLeftCLM_const`: multiplication by a constant function is scalar
+* {forward}`TestFunction.tsupport_smulLeftCLM_subset`, {forward}`TestFunction.smulLeftCLM_monoCLM`:
+  Mathlib's multiplication $`\varphi \mapsto f \varphi` of test functions does not enlarge supports
+  and commutes with extension of test functions.
+* {forward}`TestFunction.smulLeftCLM_of_not_contDiff`: Mathlib's multiplication is zero on a
+  multiplier that is not $`C^n`.
+* {forward}`TestFunction.smulLeftCLM_const`: multiplication by a constant function is scalar
   multiplication.
-* `TestFunction.smulLeftCLMOfContDiffOn`: multiplication `φ ↦ g φ` of test functions on `Ω` by a
-  function `C^n` on `Ω` only, which depends only on the values of the multiplier on `Ω`
-  (`TestFunction.smulLeftCLMOfContDiffOn_congr`).
-* `TestFunction.norm_iteratedFDeriv_smulLeftCLM_le`: the Leibniz bound for `a Ψ` when the
-  derivatives of `a` are only controlled on a set containing the support of `Ψ`.
-* `TestFunction.exists_mul_eq_of_forall_ne_zero`: a test function divided by a smooth function
-  that does not vanish near its support is a test function, with derivative bounds.
-* `TestFunction.exists_sum_mul_eq_ite_of_forall_det_ne_zero`: the same for a matrix of smooth
-  functions whose determinant does not vanish near the support: the columns of `A⁻¹ φ` are test
-  functions, with derivative bounds.
-* `TestFunction.hasTemperateGrowth_mul`: the product `χ f` of a complex test function with a
-  smooth function has temperate growth.
-* `TestFunction.exists_coe_eq_clm_apply_of_tsupport_inter_subset`: the pairing `x ↦ A x (φ x)`
-  of a test function on `Ω'` with a smooth operator field is a test function on any open `Ω`
-  containing `tsupport A ∩ Ω'`.
-* `TestFunction.exists_divergenceCLM_smul_eq`: the bounded test field for the divergence
+* {forward}`TestFunction.smulLeftCLMOfContDiffOn`: multiplication $`\varphi \mapsto g \varphi` of
+  test functions on $`\Omega` by a function $`C^n` on $`\Omega` only, which depends only on the
+  values of the multiplier on $`\Omega` ({forward}`TestFunction.smulLeftCLMOfContDiffOn_congr`).
+* {forward}`TestFunction.norm_iteratedFDeriv_smulLeftCLM_le`: the Leibniz bound for $`a \Psi` when
+  the derivatives of $`a` are only controlled on a set containing the support of $`\Psi`.
+* {forward}`TestFunction.exists_mul_eq_of_forall_ne_zero`: a test function divided by a smooth
+  function that does not vanish near its support is a test function, with derivative bounds.
+* {forward}`TestFunction.exists_sum_mul_eq_ite_of_forall_det_ne_zero`: the same for a matrix of
+  smooth functions whose determinant does not vanish near the support: the columns of
+  $`A^{-1} \varphi` are test functions, with derivative bounds.
+* {forward}`TestFunction.hasTemperateGrowth_mul`: the product $`\chi f` of a complex test function
+  with a smooth function has temperate growth.
+* {forward}`TestFunction.exists_coe_eq_clm_apply_of_tsupport_inter_subset`: the pairing
+  $`x \mapsto A(x)(\varphi(x))` of a test function on $`\Omega'` with a smooth operator field is a
+  test function on any open $`\Omega` containing $`\operatorname{tsupport}(A) \cap \Omega'`.
+* {forward}`TestFunction.exists_divergenceCLM_smul_eq`: the bounded test field for the divergence
   product rule.
-* `TestFunction.oneFormWedgeCLM`: the wedge `ω ↦ α ∧ ω` of test forms with a smooth one-form.
-* `TestFunction.norm_oneFormWedgeCLM_apply_le`: the pointwise bound
-  `‖(α ∧ ω) x‖ ≤ (k + 1) ‖α x‖ ‖ω x‖`, with its extended-norm form
-  `TestFunction.enorm_oneFormWedgeCLM_apply_le`.
-* `TestFunction.extDerivCLM_smulLeftCLM`: the Leibniz rule `d (f ω) = df ∧ ω + f dω`.
-* `ContinuousLinearMap.comp_smulLeftCLM_comp_extDerivCLM`: the boundary of a smooth multiple of
-  a current, `∂(fT) = f ∂T - T ⌞ df`.
-* `ContDiffMapSupportedIn.seminorm_bilinLeftCLM_mul_le`: the Leibniz bound
-  `N_i(χ g) ≤ 2 ^ k N_k(χ) M` for the product of a complex smooth function `χ` supported in a
-  compact set with a smooth function `g` whose derivatives of order at most `k` are bounded by `M`.
+* {forward}`TestFunction.oneFormWedgeCLM`: the wedge $`\omega \mapsto \alpha \land \omega` of test
+  forms with a smooth one-form.
+* {forward}`TestFunction.norm_oneFormWedgeCLM_apply_le`: the pointwise bound
+  $`\|(\alpha \land \omega) x\| \le (k + 1) \|\alpha x\| \|\omega x\|`, with its extended-norm form
+  {forward}`TestFunction.enorm_oneFormWedgeCLM_apply_le`.
+* {forward}`TestFunction.extDerivCLM_smulLeftCLM`: the Leibniz rule
+  $`d(f \omega) = df \land \omega + f\, d\omega`.
+* {forward}`ContinuousLinearMap.comp_smulLeftCLM_comp_extDerivCLM`: the boundary of a smooth
+  multiple of a current, $`\partial(fT) = f\, \partial T - T \llcorner df`.
+* {forward}`ContDiffMapSupportedIn.seminorm_bilinLeftCLM_mul_le`: the Leibniz bound
+  $`N_i(\chi g) \le 2^k N_k(\chi) M` for the product of a complex smooth function $`\chi` supported
+  in a compact set with a smooth function $`g` whose derivatives of order at most $`k` are bounded
+  by $`M`.
 
 ## References
 
-* H. Federer, *Geometric Measure Theory*, §4.1.7.
-* L. Simon, *Introduction to Geometric Measure Theory*, Chapter 6.
+* H. Federer, _Geometric Measure Theory_, §4.1.7.
+* L. Simon, _Introduction to Geometric Measure Theory_, Chapter 6.
 -/
 
 public section
@@ -94,8 +105,8 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 section SmulLeft
 
-/-- Mathlib's `TestFunction.smulLeftCLM` takes the junk value `0` on a multiplier that is not
-`C^n`. -/
+/-- Mathlib's {name}`TestFunction.smulLeftCLM` takes the junk value $`0` on a multiplier that is not
+$`C^n`. -/
 @[simp]
 theorem smulLeftCLM_of_not_contDiff {𝕜 : Type*} [NontriviallyNormedField 𝕜] [NormedAlgebra ℝ 𝕜]
     [NormedSpace 𝕜 F] {g : E → 𝕜} (hg : ¬ ContDiff ℝ n g) :
@@ -104,8 +115,8 @@ theorem smulLeftCLM_of_not_contDiff {𝕜 : Type*} [NontriviallyNormedField 𝕜
 
 variable {f g : E → ℝ}
 
-/-- Multiplying by a function does not enlarge the support of a test function. This holds for
-every `f`, since Mathlib's `TestFunction.smulLeftCLM` is zero when `f` is not `C^n`. -/
+/-- Multiplying by a function does not enlarge the support of a test function. This holds for every
+{lean}`f`, since Mathlib's {name}`TestFunction.smulLeftCLM` is zero when {lean}`f` is not $`C^n`. -/
 theorem tsupport_smulLeftCLM_subset (f : E → ℝ) (φ : 𝓓^{n}(Ω, F)) :
     tsupport (smulLeftCLM Ω F n f φ : E → F) ⊆ tsupport f ∩ tsupport φ := by
   by_cases hf : ContDiff ℝ n f
@@ -126,8 +137,9 @@ theorem smulLeftCLM_smul (hf : ContDiff ℝ n f) (c : ℝ) :
   ext φ x
   simp [hcf, hf, smul_smul]
 
-/-- Multiplication by a function commutes with extending test functions from `Ω'` to `Ω`. This
-holds for every `f`, since Mathlib's `TestFunction.smulLeftCLM` is zero when `f` is not `C^n`. -/
+/-- Multiplication by a function commutes with extending test functions from {lean}`Ω'` to
+{lean}`Ω`. This holds for every {lean}`f`, since Mathlib's {name}`TestFunction.smulLeftCLM` is zero
+when {lean}`f` is not $`C^n`. -/
 @[simp]
 theorem smulLeftCLM_monoCLM (f : E → ℝ) (φ : 𝓓^{n}(Ω', F)) :
     smulLeftCLM Ω F n f (monoCLM ℝ φ) = monoCLM ℝ (smulLeftCLM Ω' F n f φ) := by
@@ -151,10 +163,11 @@ section Bounds
 open Set
 open scoped ContDiff
 
-/-- **Dividing a test function by a smooth function.** Let `φ` be a test function supported in
-`K`, and let `p` be smooth and nonvanishing on an open set `W ⊇ K`. Then `φ / p` is a test function
-`Ψ` supported in `K` with `p Ψ = φ`. If the derivatives of order at most `n` of `p⁻¹` are bounded
-by `Q ≥ 0` on `K` and those of `φ` by `B`, then those of `Ψ` are bounded by `2 ^ n Q B`. -/
+/-- *Dividing a test function by a smooth function.* Let {lean}`φ` be a test function supported in
+{lean}`K`, and let {lean}`p` be smooth and nonvanishing on an open set $`W \supseteq K`. Then
+$`\varphi / p` is a test function $`\Psi` supported in {lean}`K` with $`p \Psi = \varphi`. If the
+derivatives of order at most {lean}`n` of $`p^{-1}` are bounded by $`Q \ge 0` on {lean}`K` and those
+of {lean}`φ` by {lean}`B`, then those of $`\Psi` are bounded by $`2^n Q B`. -/
 theorem exists_mul_eq_of_forall_ne_zero (φ : 𝓓(Ω, ℂ)) {K W : Set E} (hW : IsOpen W)
     (hKW : K ⊆ W) (hφK : tsupport φ ⊆ K) {p : E → ℂ} (hp : ContDiffOn ℝ ∞ p W)
     (hpW : ∀ y ∈ W, p y ≠ 0) {n : ℕ} {Q B : ℝ} (hQ0 : 0 ≤ Q)
@@ -179,13 +192,15 @@ theorem exists_mul_eq_of_forall_ne_zero (φ : 𝓓(Ω, ℂ)) {K W : Set E} (hW :
     gcongr
     exact one_le_two
 
-/-- **Dividing a test function by a matrix of smooth functions.** Let `φ` be a test function
-supported in `K`, and let `A` be a matrix of functions smooth on an open set `W ⊇ K` whose
-determinant does not vanish on `W`. For each `k` there are test functions `Ψ j` supported in `K`
-with `∑ j, A y i j Ψ j y = δ_ik φ y`, namely `Ψ j = (A⁻¹) j k φ`. If the derivatives of order at
-most `n` of the reciprocal of the determinant are bounded by `Q ≥ 0` on `K`, those of the entries of
-the adjugate by `G ≥ 0` on `K`, and those of `φ` by `B`, then those of every `Ψ j` are bounded by
-`2 ^ n Q (2 ^ n G B)`. -/
+/-- *Dividing a test function by a matrix of smooth functions.* Let {lean}`φ` be a test function
+supported in {lean}`K`, and let {lean}`A` be a matrix of functions smooth on an open set
+$`W \supseteq K` whose determinant does not vanish on {lean}`W`. For each {lean}`k` there are test
+functions $`\Psi j` supported in {lean}`K` with
+$`\sum_j A(y)_{ij}\, (\Psi j)(y) = \delta_{ik}\, \varphi(y)`, namely
+$`\Psi j = (A^{-1}) j k \varphi`. If the derivatives of order at most {lean}`n` of the reciprocal of
+the determinant are bounded by $`Q \ge 0` on {lean}`K`, those of the entries of the adjugate by
+$`G \ge 0` on {lean}`K`, and those of {lean}`φ` by {lean}`B`, then those of every $`\Psi j` are
+bounded by $`2^n Q (2^n G B)`. -/
 theorem exists_sum_mul_eq_ite_of_forall_det_ne_zero {ι : Type*} [Fintype ι] [DecidableEq ι]
     (φ : 𝓓(Ω, ℂ)) {K W : Set E} (hW : IsOpen W) (hKW : K ⊆ W) (hφK : tsupport φ ⊆ K)
     {A : E → Matrix ι ι ℂ} (hA : ∀ i j, ContDiffOn ℝ ∞ (fun z ↦ A z i j) W)
@@ -240,9 +255,9 @@ theorem exists_sum_mul_eq_ite_of_forall_det_ne_zero {ι : Type*} [Fintype ι] [D
     have hΨy (j : ι) : Ψ j y = 0 := image_eq_zero_of_notMem_tsupport fun h ↦ hy' (hΨK j h)
     simp [hφy, hΨy]
 
-/-- The derivatives of order at most `n` of a smooth multiple `a Ψ` of a test function supported in
-`K` are bounded by `2 ^ n G B`, if those of `a` are bounded by `G ≥ 0` on `K` and those of `Ψ` by
-`B`. -/
+/-- The derivatives of order at most {lean}`n` of a smooth multiple $`a \Psi` of a test function
+supported in {lean}`K` are bounded by $`2^n G B`, if those of {lean}`a` are bounded by $`G \ge 0` on
+{lean}`K` and those of {lean}`Ψ` by {lean}`B`. -/
 theorem norm_iteratedFDeriv_smulLeftCLM_le {a : E → ℝ} (ha : ContDiff ℝ ∞ a)
     (Ψ : 𝓓(Ω, ℂ)) {K : Set E} (hΨK : tsupport Ψ ⊆ K) {n : ℕ} {G B : ℝ} (hG0 : 0 ≤ G)
     (hG : ∀ l ≤ n, ∀ y ∈ K, ‖iteratedFDeriv ℝ l (fun z ↦ (a z : ℂ)) y‖ ≤ G)
@@ -269,7 +284,8 @@ open Set
 
 variable [FiniteDimensional ℝ E] {f g : E → ℝ}
 
-/-- A globally `C^n` function that agrees with `g` near the compact set `K ⊆ Ω`. -/
+/-- A globally $`C^n` function that agrees with {lean}`g` near the compact set
+$`K \subseteq \Omega`. -/
 private noncomputable def extendOn (hg : ContDiffOn ℝ n g Ω) {K : Compacts E}
     (hK : (K : Set E) ⊆ Ω) : E → ℝ :=
   (hg.exists_contDiff_eventuallyEq_on_isCompact K.isCompact Ω.isOpen hK).choose
@@ -284,11 +300,12 @@ private theorem extendOn_eventuallyEq (hg : ContDiffOn ℝ n g Ω) {K : Compacts
     (hg.exists_contDiff_eventuallyEq_on_isCompact K.isCompact Ω.isOpen hK).choose_spec
   exact h x hx
 
-/-- **Multiplication by a function `C^n` on `Ω`**, `φ ↦ g φ`, as a continuous linear map on the
-`C^n` test functions on `Ω`. Nothing is required of `g` off `Ω`; when `g` is `C^n` on all of `E`
-this is `TestFunction.smulLeftCLM` (`TestFunction.smulLeftCLMOfContDiffOn_eq_smulLeftCLM`). On the
-tests supported in a compact `K ⊆ Ω` it is multiplication by a globally `C^n` function that agrees
-with `g` near `K`. -/
+/-- *Multiplication by a function $`C^n` on {lean}`Ω`*, $`\varphi \mapsto g \varphi`, as a
+continuous linear map on the $`C^n` test functions on {lean}`Ω`. Nothing is required of {lean}`g`
+off {lean}`Ω`; when {lean}`g` is $`C^n` on all of {lean}`E` this is {name}`TestFunction.smulLeftCLM`
+({forward}`TestFunction.smulLeftCLMOfContDiffOn_eq_smulLeftCLM`). On the tests supported in a
+compact $`K \subseteq \Omega` it is multiplication by a globally $`C^n` function that agrees with
+{lean}`g` near $`K`. -/
 noncomputable def smulLeftCLMOfContDiffOn (hg : ContDiffOn ℝ n g Ω) :
     𝓓^{n}(Ω, F) →L[ℝ] 𝓓^{n}(Ω, F) :=
   TestFunction.limitCLM ℝ (fun φ ↦ (exists_coe_eq_smul_of_contDiffOn hg φ).choose)
@@ -306,26 +323,28 @@ theorem smulLeftCLMOfContDiffOn_apply (hg : ContDiffOn ℝ n g Ω) (φ : 𝓓^{n
     smulLeftCLMOfContDiffOn hg φ x = g x • φ x := by
   rw [smulLeftCLMOfContDiffOn, limitCLM_apply, (exists_coe_eq_smul_of_contDiffOn hg φ).choose_spec]
 
-/-- A multiple of a test function by a function `C^n` on `Ω`, as a function, is the pointwise
+/-- A multiple of a test function by a function $`C^n` on {lean}`Ω`, as a function, is the pointwise
 product. -/
 theorem coe_smulLeftCLMOfContDiffOn (hg : ContDiffOn ℝ n g Ω) (φ : 𝓓^{n}(Ω, F)) :
     (smulLeftCLMOfContDiffOn hg φ : E → F) = g • ⇑φ :=
   funext (smulLeftCLMOfContDiffOn_apply hg φ)
 
-/-- Multiplying by a function `C^n` on `Ω` does not enlarge the support of a test function. -/
+/-- Multiplying by a function $`C^n` on {lean}`Ω` does not enlarge the support of a test function.
+-/
 theorem tsupport_smulLeftCLMOfContDiffOn_subset (hg : ContDiffOn ℝ n g Ω) (φ : 𝓓^{n}(Ω, F)) :
     tsupport (smulLeftCLMOfContDiffOn hg φ : E → F) ⊆ tsupport g ∩ tsupport φ :=
   tsupport_subset_inter_of_apply_eq_smul (smulLeftCLMOfContDiffOn_apply hg φ)
 
-/-- For a function `C^n` on all of `E`, multiplication by it is `TestFunction.smulLeftCLM`. -/
+/-- For a function $`C^n` on all of {lean}`E`, multiplication by it is
+{name}`TestFunction.smulLeftCLM`. -/
 theorem smulLeftCLMOfContDiffOn_eq_smulLeftCLM (hg : ContDiff ℝ n g) :
     (smulLeftCLMOfContDiffOn hg.contDiffOn : 𝓓^{n}(Ω, F) →L[ℝ] 𝓓^{n}(Ω, F)) =
       smulLeftCLM Ω F n g := by
   ext φ x
   simp [hg]
 
-/-- Multiplication by a function `C^n` on `Ω` depends only on the values of the multiplier on
-`Ω`. -/
+/-- Multiplication by a function $`C^n` on {lean}`Ω` depends only on the values of the multiplier on
+{lean}`Ω`. -/
 theorem smulLeftCLMOfContDiffOn_congr (hf : ContDiffOn ℝ n f Ω) (hg : ContDiffOn ℝ n g Ω)
     (hfg : EqOn f g Ω) :
     (smulLeftCLMOfContDiffOn hf : 𝓓^{n}(Ω, F) →L[ℝ] 𝓓^{n}(Ω, F)) = smulLeftCLMOfContDiffOn hg := by
@@ -334,21 +353,21 @@ theorem smulLeftCLMOfContDiffOn_congr (hf : ContDiffOn ℝ n f Ω) (hg : ContDif
   · simp [hfg hx]
   · simp [image_eq_zero_of_notMem_tsupport fun h ↦ hx (φ.tsupport_subset h)]
 
-/-- Multiplication by a function `C^n` on `Ω` is additive in the multiplier. -/
+/-- Multiplication by a function $`C^n` on {lean}`Ω` is additive in the multiplier. -/
 theorem smulLeftCLMOfContDiffOn_add (hf : ContDiffOn ℝ n f Ω) (hg : ContDiffOn ℝ n g Ω) :
     (smulLeftCLMOfContDiffOn (hf.add hg) : 𝓓^{n}(Ω, F) →L[ℝ] 𝓓^{n}(Ω, F)) =
       smulLeftCLMOfContDiffOn hf + smulLeftCLMOfContDiffOn hg := by
   ext φ x
   simp [add_smul]
 
-/-- Multiplication by a function `C^n` on `Ω` is homogeneous in the multiplier. -/
+/-- Multiplication by a function $`C^n` on {lean}`Ω` is homogeneous in the multiplier. -/
 theorem smulLeftCLMOfContDiffOn_smul (hf : ContDiffOn ℝ n f Ω) (c : ℝ) :
     (smulLeftCLMOfContDiffOn (hf.const_smul c) : 𝓓^{n}(Ω, F) →L[ℝ] 𝓓^{n}(Ω, F)) =
       c • smulLeftCLMOfContDiffOn hf := by
   ext φ x
   simp [smul_smul]
 
-/-- Multiplying by two functions `C^n` on `Ω` in turn is multiplying by their product. -/
+/-- Multiplying by two functions $`C^n` on {lean}`Ω` in turn is multiplying by their product. -/
 @[simp]
 theorem smulLeftCLMOfContDiffOn_smulLeftCLMOfContDiffOn (hf : ContDiffOn ℝ n f Ω)
     (hg : ContDiffOn ℝ n g Ω) (φ : 𝓓^{n}(Ω, F)) :
@@ -357,8 +376,8 @@ theorem smulLeftCLMOfContDiffOn_smulLeftCLMOfContDiffOn (hf : ContDiffOn ℝ n f
   ext x
   simp [smul_smul]
 
-/-- Multiplication by a function `C^n` on `Ω` commutes with extending test functions from
-`Ω' ≤ Ω` to `Ω`. -/
+/-- Multiplication by a function $`C^n` on {lean}`Ω` commutes with extending test functions from
+$`\Omega' \le \Omega` to {lean}`Ω`. -/
 @[simp]
 theorem smulLeftCLMOfContDiffOn_monoCLM (hg : ContDiffOn ℝ n g Ω) (h : Ω' ≤ Ω)
     (φ : 𝓓^{n}(Ω', F)) :
@@ -376,10 +395,11 @@ open scoped ContDiff
 
 variable {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
 
-/-- **Pairing a test function with a `C^n` operator field from a smaller open set.** If
-`A : E → F →L[ℝ] G` is `C^n` with `tsupport A ∩ Ω' ⊆ Ω` and `φ` is a `C^n` test function on `Ω'`,
-then `x ↦ A x (φ x)` is a `C^n` test function on `Ω`, whether or not `Ω' ≤ Ω`. This covers a
-scalar multiple `f φ` (take `A x = f x • id`) and the pairing `Df φ` with a derivative. -/
+/-- *Pairing a test function with a $`C^n` operator field from a smaller open set.* If
+{lean}`A : E → F →L[ℝ] G` is $`C^n` with {lean}`tsupport A ∩ Ω' ⊆ Ω` and {lean}`φ` is a $`C^n` test
+function on {lean}`Ω'`, then $`x \mapsto A(x)(\varphi(x))` is a $`C^n` test function on {lean}`Ω`,
+whether or not $`\Omega' \le \Omega`. This covers a scalar multiple $`f \varphi` (take
+$`A x = f x \cdot id`) and the pairing $`Df\, \varphi` with a derivative. -/
 theorem exists_coe_eq_clm_apply_of_tsupport_inter_subset {A : E → F →L[ℝ] G}
     (hA : ContDiff ℝ n A) (h : tsupport A ∩ Ω' ⊆ Ω) (φ : 𝓓^{n}(Ω', F)) :
     ∃ ψ : 𝓓^{n}(Ω, G), ⇑ψ = fun x => A x (φ x) := by
@@ -396,9 +416,10 @@ section OneFormWedge
 
 variable {α : E → E →L[ℝ] ℝ}
 
-/-- The wedge `α ∧ ω` of a test `k`-form `ω` on `Ω` with a `C^n` one-form `α`, as a continuous
-linear map into test `(k + 1)`-forms. Pointwise, `α ∧ ω` is the alternatization of
-`v ↦ α v • ω`, see `TestFunction.oneFormWedgeCLM_apply`. -/
+/-- The wedge $`\alpha \land \omega` of a test {lean}`k`-form $`\omega` on {lean}`Ω` with a $`C^n`
+one-form {lean}`α`, as a continuous linear map into test $`(k + 1)`-forms. Pointwise,
+$`\alpha \land \omega` is the alternatization of $`v \mapsto \alpha v \cdot \omega`, see
+{forward}`TestFunction.oneFormWedgeCLM_apply`. -/
 noncomputable def oneFormWedgeCLM (hα : ContDiff ℝ n α) :
     𝓓^{n}(Ω, E [⋀^Fin k]→L[ℝ] F) →L[ℝ] 𝓓^{n}(Ω, E [⋀^Fin (k + 1)]→L[ℝ] F) :=
   bilinLeftCLM
@@ -410,13 +431,15 @@ theorem oneFormWedgeCLM_apply (hα : ContDiff ℝ n α) (ω : 𝓓^{n}(Ω, E [�
     oneFormWedgeCLM hα ω x = alternatizeUncurryFin ((α x).smulRight (ω x)) := by
   simp [oneFormWedgeCLM]
 
-/-- Pointwise, the wedge `α ∧ ω` is bounded in operator norm by `(k + 1) ‖α x‖ ‖ω x‖`. -/
+/-- Pointwise, the wedge $`\alpha \land \omega` is bounded in operator norm by
+$`(k + 1) \|\alpha x\| \|\omega x\|`. -/
 theorem norm_oneFormWedgeCLM_apply_le (hα : ContDiff ℝ n α) (ω : 𝓓^{n}(Ω, E [⋀^Fin k]→L[ℝ] F))
     (x : E) : ‖oneFormWedgeCLM hα ω x‖ ≤ (k + 1) * ‖α x‖ * ‖ω x‖ := by
   rw [oneFormWedgeCLM_apply, mul_assoc, ← ContinuousLinearMap.norm_smulRight_apply]
   exact norm_alternatizeUncurryFin_le _
 
-/-- The pointwise bound `‖(α ∧ ω) x‖ₑ ≤ (k + 1) ‖α x‖ₑ ‖ω x‖ₑ` in extended norms. -/
+/-- The pointwise bound
+$`\|(\alpha \land \omega)(x)\|_e \le (k + 1) \|\alpha(x)\|_e \|\omega(x)\|_e` in extended norms. -/
 theorem enorm_oneFormWedgeCLM_apply_le (hα : ContDiff ℝ n α)
     (ω : 𝓓^{n}(Ω, E [⋀^Fin k]→L[ℝ] F)) (x : E) :
     ‖oneFormWedgeCLM hα ω x‖ₑ ≤ (k + 1) * ‖α x‖ₑ * ‖ω x‖ₑ := by
@@ -432,7 +455,8 @@ theorem tsupport_oneFormWedgeCLM_subset (hα : ContDiff ℝ n α)
   refine Set.subset_inter (closure_mono fun x hx ↦ ?_) (closure_mono fun x hx ↦ ?_) <;>
     contrapose hx <;> simp [Function.notMem_support.1 hx, h₀]
 
-/-- The wedge with a smooth one-form commutes with extending test forms from `Ω'` to `Ω`. -/
+/-- The wedge with a smooth one-form commutes with extending test forms from {lean}`Ω'` to
+{lean}`Ω`. -/
 @[simp]
 theorem oneFormWedgeCLM_monoCLM (hα : ContDiff ℝ n α) (ω : 𝓓^{n}(Ω', E [⋀^Fin k]→L[ℝ] F)) :
     oneFormWedgeCLM hα (monoCLM ℝ ω : 𝓓^{n}(Ω, E [⋀^Fin k]→L[ℝ] F)) =
@@ -448,7 +472,8 @@ section Leibniz
 
 variable {f : E → ℝ}
 
-/-- **The Leibniz rule** for test forms: `d (f ω) = df ∧ ω + f dω` for a smooth function `f`. -/
+/-- *The Leibniz rule* for test forms: $`d(f \omega) = df \land \omega + f\, d\omega` for a smooth
+function {lean}`f`. -/
 theorem extDerivCLM_smulLeftCLM (hf : ContDiff ℝ (⊤ : ℕ∞) f) (ω : 𝓓(Ω, E [⋀^Fin k]→L[ℝ] F)) :
     extDerivCLM (smulLeftCLM Ω _ ⊤ f ω) =
       oneFormWedgeCLM (contDiff_infty_iff_fderiv.1 hf).2 ω +
@@ -472,9 +497,10 @@ variable {E F G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [AddCommGroup G] [Module ℝ G] [TopologicalSpace G]
   [IsTopologicalAddGroup G] {Ω : TopologicalSpace.Opens E} {k : ℕ} {f : E → ℝ}
 
-/-- **The boundary of a smooth multiple of a current**: for a continuous linear functional `T` on
-test `(k + 1)`-forms and a smooth function `f`, `∂(fT) = f ∂T - T ⌞ df`. Here `fT = T ∘ (f ·)`,
-the boundary is `∂T = T ∘ d`, and `(T ⌞ df) ω = T (df ∧ ω)`. -/
+/-- *The boundary of a smooth multiple of a current*: for a continuous linear functional {lean}`T`
+on test $`(k + 1)`-forms and a smooth function {lean}`f`,
+$`\partial(fT) = f\, \partial T - T \llcorner df`. Here $`fT = T \circ (f\, \cdot)`, the boundary is
+$`\partial T = T \circ d`, and $`(T \llcorner df)(\omega) = T(df \land \omega)`. -/
 theorem comp_smulLeftCLM_comp_extDerivCLM
     (T : 𝓓(Ω, E [⋀^Fin (k + 1)]→L[ℝ] F) →L[ℝ] G) (hf : ContDiff ℝ (⊤ : ℕ∞) f) :
     (T ∘L smulLeftCLM Ω _ ⊤ f) ∘L extDerivCLM =
@@ -492,8 +518,8 @@ open scoped ContDiff Distributions
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {K : Compacts E}
 
-/-- The `C^i` seminorms, `i ≤ k`, of `χ g` are bounded by `2 ^ k N_k(χ) M` when `M` bounds the
-derivatives of `g` of order at most `k`. -/
+/-- The $`C^i` seminorms, $`i \le k`, of $`\chi g` are bounded by $`2^k N_k(\chi) M` when {lean}`M`
+bounds the derivatives of {lean}`g` of order at most {lean}`k`. -/
 theorem seminorm_bilinLeftCLM_mul_le (χ : 𝓓_{K}(E, ℂ)) {g : E → ℂ} (hg : ContDiff ℝ ∞ g)
     {k : ℕ} {M : ℝ} (hM : ∀ j ≤ k, ∀ x, ‖iteratedFDeriv ℝ j g x‖ ≤ M) {i : ℕ} (hi : i ≤ k) :
     N[ℂ]_{K, i} (bilinLeftCLM (ContinuousLinearMap.mul ℂ ℂ) hg χ) ≤
@@ -525,8 +551,8 @@ open scoped ContDiff Distributions
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- A smooth bounded multiplier sends a test vector field to the specified open region,
-with pointwise value `χ x • φ x`, a controlled norm and the divergence product rule. -/
+/-- A smooth bounded multiplier sends a test vector field to the specified open region, with
+pointwise value $`\chi x \cdot \varphi x`, a controlled norm and the divergence product rule. -/
 theorem exists_divergenceCLM_smul_eq {W U : Opens E} (φ : 𝓓(W, E))
     (hφ : ∀ x, ‖φ x‖ ≤ 1) {χ : E → ℝ} (hχ : ContDiff ℝ ∞ χ)
     {c : ℝ} (hχc : ∀ x, |χ x| ≤ c) (hU : tsupport χ ∩ W ⊆ U) :

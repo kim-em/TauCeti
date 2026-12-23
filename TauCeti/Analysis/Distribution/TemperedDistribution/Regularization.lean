@@ -15,80 +15,90 @@ import TauCeti.Analysis.Distribution.SchwartzSpace.Cutoff
 import TauCeti.Analysis.Distribution.SchwartzSpace.WeightedJet
 import TauCeti.Analysis.Distribution.TemperedDistribution.Seminorm
 import TauCeti.Analysis.Normed.Operator.Extend
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regularization of tempered distributions by Schwartz functions
 
-For a tempered distribution `u` with values in a complex normed space `X` and a scalar Schwartz
-function `g`, the **convolution** `g ∗ u` is the function
+For a tempered distribution $`u` with values in a complex normed space $`X` and a scalar Schwartz
+function $`g`, the *convolution* $`g * u` is the function
 
-`(g ∗ u) (x) = u (y ↦ g (x - y))`
+$`(g * u) (x) = u (y \mapsto g (x - y))`
 
-(`TemperedDistribution.schwartzConvolution`). For the distribution of an `Lᵖ` function `f` it is
-the convolution integral `∫ g (x - y) • f y dy`
-(`MeasureTheory.Lp.schwartzConvolution_toTemperedDistribution`).
+({forward}`TemperedDistribution.schwartzConvolution`). For the distribution of an $`L^p` function
+$`f` it is the convolution integral $`\int g(x - y) \cdot f(y) \, dy`
+({forward}`MeasureTheory.Lp.schwartzConvolution_toTemperedDistribution`).
 
-This file shows that `g ∗ u` is a smooth function of temperate growth when the underlying space
+This file shows that $`g * u` is a smooth function of temperate growth when the underlying space
 is finite-dimensional. Its derivatives fall on the kernel:
 
-`D^n (g ∗ u) (x) (v₁, …, vₙ) = (∂_{v₁} ⋯ ∂_{vₙ} g ∗ u) (x)`,
+$`D^n (g * u)(x)(v_1, \ldots, v_n) = (\partial_{v_1} \cdots \partial_{v_n} g * u)(x)`,
 
-and equivalently on the distribution, `∂_v g ∗ u = g ∗ ∂_v u`. The growth is uniform in the
-kernel: `‖(g ∗ u) (x)‖` is at most a constant times `(1 + ‖x‖) ^ k` times finitely many Schwartz
-seminorms of `g`, with the constant, the exponent and the seminorms depending only on `u`
-(`TemperedDistribution.exists_norm_schwartzConvolution_le`).
+and equivalently on the distribution, $`\partial_v g * u = g * \partial_v u`. The growth is uniform
+in the kernel: $`\|(g * u) (x)\|` is at most a constant times $`(1 + \|x\|)^k` times finitely many
+Schwartz seminorms of $`g`, with the constant, the exponent and the seminorms depending only on $`u`
+({forward}`TemperedDistribution.exists_norm_schwartzConvolution_le`).
 
-The proof rests on the finite order of `u` (`TemperedDistribution.exists_norm_le_sum_seminorm`):
-`u` is bounded by finitely many Schwartz seminorms, and the seminorms of the first-order Taylor
-remainder of `x ↦ g (x - ·)` are quadratic in the increment
-(`SchwartzMap.seminorm_compSubConstCLM_sub_add_lineDerivOp_le`).
+The proof rests on the finite order of $`u`
+({name}`TemperedDistribution.exists_norm_le_sum_seminorm`): $`u` is bounded by finitely many
+Schwartz seminorms, and the seminorms of the first-order Taylor remainder of
+$`x \mapsto g (x - \cdot)` are quadratic in the increment
+({name}`SchwartzMap.seminorm_compSubConstCLM_sub_add_lineDerivOp_le`).
 
-The smoothness proof, an induction on the order in which each derivative is again a
-regularization, adapts the one for compactly supported kernels and distributions on open sets,
-`Distribution.contDiffOn_translatePairing` in `TauCeti.Analysis.Distribution.Regularization`.
+The smoothness proof, an induction on the order in which each derivative is again a regularization,
+adapts the one for compactly supported kernels and distributions on open sets,
+{name (scope := "TauCeti.Analysis.Distribution.Regularization")}`Distribution.contDiffOn_translatePairing`
+in {module -checked}`TauCeti.Analysis.Distribution.Regularization`.
 
-On a finite-dimensional real inner product space, the tempered distribution of the smooth
-function `g ∗ u` acts on a test function `φ` by first convolving `φ` with the reflected kernel
-`gᵣ = g (- ·)`:
+On a finite-dimensional real inner product space, the tempered distribution of the smooth function
+$`g * u` acts on a test function $`\varphi` by first convolving $`\varphi` with the reflected kernel
+$`g_r = g (- \cdot)`:
 
-`∫ φ x • (g ∗ u) (x) dx = u (gᵣ ⋆ φ)`
+$`\int \varphi(x) \cdot (g * u)(x) \, dx = u(g_r \star \varphi)`
 
-(`TemperedDistribution.integral_smul_schwartzConvolution`), with Mathlib's
-`SchwartzMap.convolution` on the right. This passes `u` under the integral
-`gᵣ ⋆ φ = ∫ φ x • gᵣ (· - x) dx` of Schwartz functions. As for distributions on open sets
-(`Distribution.apply_eq_integral_smul_translatePairing`), the seminorms bounding `u` are realized
-as the norm of a jet of weighted derivatives with values in a Banach space
-(`SchwartzMap.weightedJetCLM`), where the jets of the translates of `gᵣ` have a Bochner integral,
-and Hahn–Banach factors each scalar functional of `u` through the jet. The jet of the integral is
-computed from `SchwartzMap.iteratedLineDerivOp_convolution`; the path of jets is continuous since
-translation is continuous on Schwartz space (`SchwartzMap.continuous_compSubConstCLM`).
+({forward}`TemperedDistribution.integral_smul_schwartzConvolution`), with Mathlib's
+{name}`SchwartzMap.convolution` on the right. This passes $`u` under the integral
+$`g_r \star \varphi = \int \varphi(x) \cdot g_r(\cdot - x) \, dx` of Schwartz functions. As for
+distributions on open sets
+({name (scope := "TauCeti.Analysis.Distribution.Regularization")}`Distribution.apply_eq_integral_smul_translatePairing`),
+the seminorms bounding $`u` are realized as the norm of a jet of weighted derivatives with values in
+a Banach space ({name}`SchwartzMap.weightedJetCLM`), where the jets of the translates of $`g_r` have
+a Bochner integral, and Hahn–Banach factors each scalar functional of $`u` through the jet. The jet
+of the integral is computed from {name}`SchwartzMap.iteratedLineDerivOp_convolution`; the path of
+jets is continuous since translation is continuous on Schwartz space
+({name}`SchwartzMap.continuous_compSubConstCLM`).
 
-Cutting off `g ∗ u` by large dilates of a bump function, with kernels `g` forming an approximate
-identity, gives a single sequence of smooth compactly supported functions converging to `u`
-against every Schwartz test function
-(`TemperedDistribution.exists_seq_contDiff_hasCompactSupport_tendsto_integral_smul`). Pairing
-with a test function applies `u` to smoothed truncations of that test, which converge to it in the
-Schwartz topology (`SchwartzMap.tendsto_fourierMultiplierCLM_comp_inv_smul_smulLeftCLM`).
+Cutting off $`g * u` by large dilates of a bump function, with kernels $`g` forming an approximate
+identity, gives a single sequence of smooth compactly supported functions converging to $`u` against
+every Schwartz test function
+({forward}`TemperedDistribution.exists_seq_contDiff_hasCompactSupport_tendsto_integral_smul`).
+Pairing with a test function applies $`u` to smoothed truncations of that test, which converge to it
+in the Schwartz topology
+({name}`SchwartzMap.tendsto_fourierMultiplierCLM_comp_inv_smul_smulLeftCLM`).
 
 ## Main declarations
 
-* `TemperedDistribution.schwartzConvolution`: the convolution `x ↦ u (g (x - ·))`.
-* `TemperedDistribution.exists_norm_schwartzConvolution_le`: the polynomial bound, uniform in the
-  kernel.
-* `TemperedDistribution.fderiv_schwartzConvolution_apply`: the derivative along `v` is the
-  convolution with `∂_v g`.
-* `TemperedDistribution.iteratedFDeriv_schwartzConvolution_apply`: the same for iterated
+* {forward}`TemperedDistribution.schwartzConvolution`: the convolution
+  $`x \mapsto u (g (x - \cdot))`.
+* {forward}`TemperedDistribution.exists_norm_schwartzConvolution_le`: the polynomial bound, uniform
+  in the kernel.
+* {forward}`TemperedDistribution.fderiv_schwartzConvolution_apply`: the derivative along $`v` is the
+  convolution with $`\partial_v g`.
+* {forward}`TemperedDistribution.iteratedFDeriv_schwartzConvolution_apply`: the same for iterated
   derivatives.
-* `TemperedDistribution.hasTemperateGrowth_schwartzConvolution`: `g ∗ u` is smooth of temperate
-  growth.
-* `TemperedDistribution.integral_smul_schwartzConvolution`: pairing `g ∗ u` with a test function
-  `φ` is applying `u` to `gᵣ ⋆ φ`.
-* `TemperedDistribution.exists_seq_contDiff_hasCompactSupport_tendsto_integral_smul`: a single
-  sequence of smooth compactly supported functions converging to `u` against every Schwartz test.
+* {forward}`TemperedDistribution.hasTemperateGrowth_schwartzConvolution`: $`g * u` is smooth of
+  temperate growth.
+* {forward}`TemperedDistribution.integral_smul_schwartzConvolution`: pairing $`g * u` with a test
+  function $`\varphi` is applying $`u` to $`g_r \star \varphi`.
+* {forward}`TemperedDistribution.exists_seq_contDiff_hasCompactSupport_tendsto_integral_smul`: a
+  single sequence of smooth compactly supported functions converging to $`u` against every Schwartz
+  test.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, §7.1.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, §7.1.
 -/
 
 public section
@@ -101,8 +111,9 @@ namespace TemperedDistribution
 variable {E X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup X]
   [NormedSpace ℂ X]
 
-/-- The convolution `g ∗ u` of a tempered distribution `u` with a Schwartz function `g`: the
-function `x ↦ u (y ↦ g (x - y))`, which pairs `u` with the reflected translate of `g`. -/
+/-- The convolution $`g * u` of a tempered distribution {lean}`u` with a Schwartz function
+{lean}`g`: the function $`x \mapsto u (y \mapsto g (x - y))`, which pairs {lean}`u` with the
+reflected translate of {lean}`g`. -/
 noncomputable def schwartzConvolution (u : 𝓢'(E, X)) (g : 𝓢(E, ℂ)) (x : E) : X :=
   u (reflectTranslateCLM ℂ x g)
 
@@ -146,16 +157,17 @@ theorem schwartzConvolution_smul_right (u : 𝓢'(E, X)) (c : ℂ) (g : 𝓢(E, 
   funext x
   simp [schwartzConvolution_apply]
 
-/-- A derivative of the distribution can be moved to the kernel: `g ∗ ∂_v u = ∂_v g ∗ u`. -/
+/-- A derivative of the distribution can be moved to the kernel:
+$`g * \partial_v u = \partial_v g * u`. -/
 theorem schwartzConvolution_lineDerivOp_left (v : E) (u : 𝓢'(E, X)) (g : 𝓢(E, ℂ)) :
     schwartzConvolution (∂_{v} u) g = schwartzConvolution u (∂_{v} g) := by
   funext x
   simp [schwartzConvolution_apply, lineDerivOp_reflectTranslateCLM]
 
-/-- **Polynomial growth, uniformly in the kernel.** There are a finite set `S` of pairs `(k, n)`
-and a constant `c ≥ 0`, depending only on `u`, such that for every Schwartz function `g`,
-`‖(g ∗ u) (x)‖ ≤ c (1 + ‖x‖) ^ K ∑_{(k, n) ∈ S} (p_{k,n}(g) + p_{0,n}(g))`, where `K` is the
-largest `k` occurring in `S`. -/
+/-- *Polynomial growth, uniformly in the kernel.* There are a finite set $`S` of pairs $`(k, n)` and
+a constant $`c \ge 0`, depending only on {lean}`u`, such that for every Schwartz function $`g`,
+$`\|(g * u) (x)\| \le c (1 + \|x\|)^K \sum_{(k, n) \in S} (p_{k,n}(g) + p_{0,n}(g))`, where $`K` is
+the largest $`k` occurring in $`S`. -/
 theorem exists_norm_schwartzConvolution_le (u : 𝓢'(E, X)) :
     ∃ (S : Finset (ℕ × ℕ)) (c : ℝ), 0 ≤ c ∧ ∀ (g : 𝓢(E, ℂ)) (x : E),
       ‖schwartzConvolution u g x‖ ≤ c * (1 + ‖x‖) ^ S.sup Prod.fst *
@@ -194,8 +206,9 @@ theorem exists_norm_schwartzConvolution_le (u : 𝓢'(E, X)) :
         rw [← Finset.mul_sum, ← Finset.mul_sum]
         ring
 
-/-- The first-order Taylor remainder of `g ∗ u` at `x` in the direction `h` is `u` applied to the
-first-order Taylor remainder of the translates of `y ↦ g (x - y)`. -/
+/-- The first-order Taylor remainder of $`g * u` at {lean}`x` in the direction {lean}`h` is
+{lean}`u` applied to the first-order Taylor remainder of the translates of $`y \mapsto g (x - y)`.
+-/
 private theorem schwartzConvolution_add_sub_sub_eq (u : 𝓢'(E, X)) (g : 𝓢(E, ℂ)) (x h : E) :
     schwartzConvolution u g (x + h) - schwartzConvolution u g x -
         schwartzConvolution u (∂_{h} g) x =
@@ -203,7 +216,8 @@ private theorem schwartzConvolution_add_sub_sub_eq (u : 𝓢'(E, X)) (g : 𝓢(E
         ∂_{h} (reflectTranslateCLM ℂ x g)) := by
   simp [schwartzConvolution_apply, lineDerivOp_reflectTranslateCLM, sub_eq_add_neg]
 
-/-- `g ∗ u` is differentiable, and its derivative along `v` is the convolution with `∂_v g`. -/
+/-- $`g * u` is differentiable, and its derivative along $`v` is the convolution with
+$`\partial_v g`. -/
 private theorem exists_hasFDerivAt_schwartzConvolution (u : 𝓢'(E, X)) (g : 𝓢(E, ℂ)) (x : E) :
     ∃ L : E →L[ℝ] X, HasFDerivAt (schwartzConvolution u g) L x ∧
       ∀ v, L v = schwartzConvolution u (∂_{v} g) x := by
@@ -250,14 +264,14 @@ private theorem exists_hasFDerivAt_schwartzConvolution (u : 𝓢'(E, X)) (g : �
   rw [hasFDerivAt_iff_isLittleO_nhds_zero]
   exact hO.trans_isLittleO (isLittleO_norm_pow_id one_lt_two)
 
-/-- `g ∗ u` is differentiable. -/
+/-- $`g * u` is differentiable. -/
 theorem differentiable_schwartzConvolution (u : 𝓢'(E, X)) (g : 𝓢(E, ℂ)) :
     Differentiable ℝ (schwartzConvolution u g) := fun x ↦
   let ⟨_, hL, _⟩ := exists_hasFDerivAt_schwartzConvolution u g x
   hL.differentiableAt
 
-/-- **The derivative of a convolution falls on the kernel.** The derivative of `g ∗ u` along `v`
-is `∂_v g ∗ u`. -/
+/-- *The derivative of a convolution falls on the kernel.* The derivative of $`g * u` along
+{lean}`v` is $`\partial_v g * u`. -/
 theorem fderiv_schwartzConvolution_apply (u : 𝓢'(E, X)) (g : 𝓢(E, ℂ)) (x v : E) :
     fderiv ℝ (schwartzConvolution u g) x v = schwartzConvolution u (∂_{v} g) x := by
   obtain ⟨L, hL, hLv⟩ := exists_hasFDerivAt_schwartzConvolution u g x
@@ -265,7 +279,7 @@ theorem fderiv_schwartzConvolution_apply (u : 𝓢'(E, X)) (g : 𝓢(E, ℂ)) (x
 
 variable [FiniteDimensional ℝ E]
 
-/-- **Convolutions with Schwartz functions are smooth.** -/
+/-- *Convolutions with Schwartz functions are smooth.* -/
 theorem contDiff_schwartzConvolution (u : 𝓢'(E, X)) (g : 𝓢(E, ℂ)) :
     ContDiff ℝ ∞ (schwartzConvolution u g) := by
   rw [contDiff_infty]
@@ -281,8 +295,8 @@ theorem contDiff_schwartzConvolution (u : 𝓢'(E, X)) (g : 𝓢(E, ℂ)) :
     rw [hfd]
     exact ih _
 
-/-- **The iterated derivatives of a convolution fall on the kernel.**
-`D^n (g ∗ u) (x) (v₁, …, vₙ) = (∂_{v₁} ⋯ ∂_{vₙ} g ∗ u) (x)`. -/
+/-- *The iterated derivatives of a convolution fall on the kernel.*
+$`D^n (g * u)(x)(v_1, \ldots, v_n) = (\partial_{v_1} \cdots \partial_{v_n} g * u)(x)`. -/
 theorem iteratedFDeriv_schwartzConvolution_apply (u : 𝓢'(E, X)) (g : 𝓢(E, ℂ)) {n : ℕ}
     (v : Fin n → E) (x : E) :
     iteratedFDeriv ℝ n (schwartzConvolution u g) x v = schwartzConvolution u (∂^{v} g) x := by
@@ -298,9 +312,9 @@ theorem iteratedFDeriv_schwartzConvolution_apply (u : 𝓢'(E, X)) (g : 𝓢(E, 
       ← iteratedFDeriv_clm_apply_const_apply hfd (by exact_mod_cast le_top), hlast, ih,
       iteratedLineDerivOp_succ_right]
 
-/-- **Convolutions with Schwartz functions have temperate growth.** For a tempered distribution
-`u` and a Schwartz function `g`, the convolution `x ↦ u (g (x - ·))` is smooth and each of its
-derivatives grows at most polynomially. -/
+/-- *Convolutions with Schwartz functions have temperate growth.* For a tempered distribution
+{lean}`u` and a Schwartz function {lean}`g`, the convolution $`x \mapsto u (g (x - \cdot))` is
+smooth and each of its derivatives grows at most polynomially. -/
 theorem hasTemperateGrowth_schwartzConvolution (u : 𝓢'(E, X)) (g : 𝓢(E, ℂ)) :
     (schwartzConvolution u g).HasTemperateGrowth := by
   obtain ⟨S, c, hc, hbound⟩ := exists_norm_schwartzConvolution_le u
@@ -332,8 +346,8 @@ variable {E X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpa
   [NormedAddCommGroup X] [NormedSpace ℂ X] [CompleteSpace X] {μ : Measure E}
   [μ.HasTemperateGrowth] {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- For the tempered distribution of an `Lᵖ` function `f`, the convolution with a Schwartz
-function `g` is the convolution integral `x ↦ ∫ g (x - y) • f y dμ`. -/
+/-- For the tempered distribution of an $`L^p` function {lean}`f`, the convolution with a Schwartz
+function {lean}`g` is the convolution integral $`x \mapsto \int g(x - y) \cdot f(y) \, d\mu`. -/
 theorem schwartzConvolution_toTemperedDistribution (f : Lp X p μ) (g : 𝓢(E, ℂ)) (x : E) :
     TemperedDistribution.schwartzConvolution (f : 𝓢'(E, X)) g x = ∫ y, g (x - y) • f y ∂μ := by
   simp [TemperedDistribution.schwartzConvolution_apply]
@@ -346,20 +360,21 @@ open MeasureTheory ContinuousLinearMap LineDeriv SchwartzMap
 
 /-! ### Pairing a regularization with a test function
 
-To pass `u` under the integral `∫ φ x • u (g (x - ·)) dx`, the finitely many seminorms bounding
-`u` are realized as the norm of a weighted jet (`SchwartzMap.weightedJetCLM`): the derivatives of
-the orders in a finite set `S`, weighted by `‖y‖ ^ k` and evaluated on tuples of orthonormal basis
-vectors, as bounded continuous functions. The jets of the reflected translates of `g` are a
-continuous path of polynomial growth, integrable against `φ`, which integrates to the jet of the
-convolution of `φ` with the reflection of `g`. By Hahn–Banach each scalar functional of `u`
-factors through the jets, where it commutes with the Bochner integral. -/
+To pass $`u` under the integral $`\int \varphi(x) \cdot u(g(x - \cdot)) \, dx`, the finitely many
+seminorms bounding $`u` are realized as the norm of a weighted jet
+({name}`SchwartzMap.weightedJetCLM`): the derivatives of the orders in a finite set $`S`, weighted
+by $`\|y\|^k` and evaluated on tuples of orthonormal basis vectors, as bounded continuous functions.
+The jets of the reflected translates of $`g` are a continuous path of polynomial growth, integrable
+against $`\varphi`, which integrates to the jet of the convolution of $`\varphi` with the reflection
+of $`g`. By Hahn–Banach each scalar functional of $`u` factors through the jets, where it commutes
+with the Bochner integral. -/
 
 variable {E X : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [NormedAddCommGroup X] [NormedSpace ℂ X]
 
 variable [MeasurableSpace E] [BorelSpace E]
 
-/-- The jets of the reflected translates of `g` are integrable against a Schwartz function. -/
+/-- The jets of the reflected translates of {lean}`g` are integrable against a Schwartz function. -/
 private theorem integrable_smul_weightedJetCLM_reflectTranslateCLM (S : Finset (ℕ × ℕ))
     (g φ : 𝓢(E, ℂ)) :
     Integrable fun x ↦ φ x • weightedJetCLM ℂ E ℂ S (reflectTranslateCLM ℂ x g) := by
@@ -378,8 +393,8 @@ private theorem integrable_smul_weightedJetCLM_reflectTranslateCLM (S : Finset (
       (seminorm_reflectTranslateCLM_le x g _ _)) (norm_nonneg _)).trans_eq ?_
     ring
 
-/-- The path of jets of the reflected translates of `g` integrates, against `φ`, to the jet of the
-convolution of the reflection of `g` with `φ`. -/
+/-- The path of jets of the reflected translates of {lean}`g` integrates, against {lean}`φ`, to the
+jet of the convolution of the reflection of {lean}`g` with {lean}`φ`. -/
 private theorem integral_smul_weightedJetCLM_reflectTranslateCLM (S : Finset (ℕ × ℕ))
     (g φ : 𝓢(E, ℂ)) :
     ∫ x, φ x • weightedJetCLM ℂ E ℂ S (reflectTranslateCLM ℂ x g) =
@@ -398,14 +413,16 @@ private theorem integral_smul_weightedJetCLM_reflectTranslateCLM (S : Finset (�
     reflectTranslateCLM_apply_eq_compSubConstCLM, lsmul_apply, smul_eq_mul]
   rw [mul_comm, smul_mul_assoc]
 
-/-- **Pairing a regularization with a test function.** For a tempered distribution `u`, a
-Schwartz kernel `g` and a Schwartz test function `φ`, integrating the convolution `g ∗ u` against
-`φ` is applying `u` to the convolution of the reflected kernel `gᵣ = g (- ·)` with `φ`:
+/-- *Pairing a regularization with a test function.* For a tempered distribution {lean}`u`, a
+Schwartz kernel {lean}`g` and a Schwartz test function {lean}`φ`, integrating the convolution
+$`g * u` against {lean}`φ` is applying {lean}`u` to the convolution of the reflected kernel
+$`g_r = g (- \cdot)` with {lean}`φ`:
 
-`∫ φ x • (g ∗ u) (x) dx = u (gᵣ ⋆ φ)`.
+$`\int \varphi(x) \cdot (g * u)(x) \, dx = u(g_r \star \varphi)`.
 
-In other words the tempered distribution of the smooth function `g ∗ u` of temperate growth
-(`Function.HasTemperateGrowth.toTemperedDistribution`) is `φ ↦ u (gᵣ ⋆ φ)`. -/
+In other words the tempered distribution of the smooth function $`g * u` of temperate growth
+({name}`Function.HasTemperateGrowth.toTemperedDistribution`) is
+$`\varphi \mapsto u(g_r \star \varphi)`. -/
 theorem integral_smul_schwartzConvolution [CompleteSpace X] (u : 𝓢'(E, X)) (g φ : 𝓢(E, ℂ)) :
     ∫ x, φ x • schwartzConvolution u g x =
       u (convolution (lsmul ℂ ℂ)
@@ -436,17 +453,21 @@ theorem integral_smul_schwartzConvolution [CompleteSpace X] (u : 𝓢'(E, X)) (g
   refine integral_congr_ae (ae_of_all _ fun x ↦ ?_)
   simp [schwartzConvolution_apply, hLu]
 
-/-- **A single regularizing sequence.** Every tempered distribution `u` with values in a complex
-Banach space is the limit, against every Schwartz test function, of one sequence of smooth
-compactly supported functions: there are `fₙ ∈ C_c^∞(E, X)` with `∫ φ x • fₙ x dx → u φ` for every
-`φ ∈ 𝓢(E, ℂ)`.
+/-- *A single regularizing sequence.* Every tempered distribution {lean}`u` with values in a complex
+Banach space is the limit, against every Schwartz test function, of one sequence of smooth compactly
+supported functions: there are $`f_n \in C_c^{\infty}(E, X)` with
+$`\int \varphi(x) \cdot f_n(x) \, dx \to u(\varphi)` for every
+$`\varphi \in \mathcal{S}(E, \mathbb{C})`.
 
-The sequence is `fₙ = η (Rₙ⁻¹ • ·) • (gₙ ∗ u)` for a bump function `η` equal to `1` near the
-origin, scales `Rₙ = n + 1` and the reflections `gₙ` of the kernels `𝓕⁻ (η (Rₙ⁻¹ • ·))`, which
-form an approximate identity. By `TemperedDistribution.integral_smul_schwartzConvolution`,
-`∫ φ x • fₙ x dx` is `u` applied to the low-pass Fourier multiplier with symbol `η (Rₙ⁻¹ • ·)` of
-the truncation `η (Rₙ⁻¹ • ·) • φ`, and these smoothed truncations converge to `φ` in `𝓢(E, ℂ)`
-(`SchwartzMap.tendsto_fourierMultiplierCLM_comp_inv_smul_smulLeftCLM`). -/
+The sequence is $`f_n = \eta (R_n^{-1} \cdot \cdot) \cdot (g_n * u)` for a bump function $`\eta`
+equal to $`1` near the origin, scales $`R_n = n + 1` and the reflections $`g_n` of the kernels
+$`\mathcal{F}^- (\eta (R_n^{-1} \cdot \cdot))`, which form an approximate identity. By
+{name}`TemperedDistribution.integral_smul_schwartzConvolution`,
+$`\int \varphi(x) \cdot f_n(x) \, dx` is {lean}`u` applied to the low-pass Fourier multiplier with
+symbol $`\eta (R_n^{-1} \cdot \cdot)` of the truncation
+$`\eta (R_n^{-1} \cdot \cdot) \cdot \varphi`, and these smoothed truncations converge to $`\varphi`
+in $`\mathcal{S}(E, \mathbb{C})`
+({name}`SchwartzMap.tendsto_fourierMultiplierCLM_comp_inv_smul_smulLeftCLM`). -/
 theorem exists_seq_contDiff_hasCompactSupport_tendsto_integral_smul [CompleteSpace X]
     (u : 𝓢'(E, X)) :
     ∃ f : ℕ → E → X, (∀ n, ContDiff ℝ ∞ (f n) ∧ HasCompactSupport (f n)) ∧

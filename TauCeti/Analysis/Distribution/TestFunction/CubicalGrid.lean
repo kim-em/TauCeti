@@ -15,84 +15,100 @@ import TauCeti.Algebra.Ring.NegOnePow
 import Mathlib.Analysis.Calculus.FDeriv.Affine
 import TauCeti.Analysis.Normed.Module.Alternating.TopDegree
 import TauCeti.Data.Finset.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Coordinate boxes and the cubes of a cubical grid as currents in `ℝⁿ`
+# Coordinate boxes and the cubes of a cubical grid as currents in $`\mathbb{R}^n`
 
-For an injection `I : Fin k ↪ Fin n` of coordinate indices, a point `x ∈ ℝⁿ` and side lengths
-`r : Fin k → ℝ`, the **coordinate box** with corner `x` spanned by the directions `e_{I j}` is
+For an injection $`I \colon \operatorname{Fin}(k) \hookrightarrow \operatorname{Fin}(n)` of
+coordinate indices, a point $`x \in \mathbb{R}^n` and side lengths
+$`r \colon \operatorname{Fin}(k) \to \mathbb{R}`, the *coordinate box* with corner $`x` spanned by
+the directions $`e_{I j}` is
 
-`{x + ∑ⱼ sⱼ e_{I j} | 0 ≤ sⱼ ≤ rⱼ}`,
+$`\{x + \sum_j s_j e_{I j} \mid 0 \le s_j \le r_j\}`,
 
-oriented by the frame `e_{I 0}, …, e_{I (k-1)}`. Its oriented current `[[x; I, r]]`
-(`TauCeti.coordBoxCurrent`) is the `k`-current on test `k`-forms on an open set `Ω ⊆ ℝⁿ`
+oriented by the frame $`e_{I 0}, \ldots, e_{I (k-1)}`. Its oriented current $`[\![x; I, r]\!]`
+({forward}`TauCeti.coordBoxCurrent`) is the $`k`-current on test $`k`-forms on an open set
+$`\Omega \subseteq \mathbb{R}^n`
 
-`[[x; I, r]] ω = ∫_{[0, r]} ω(x + ∑ⱼ sⱼ e_{I j})(e_{I 0}, …, e_{I (k-1)}) ds`,
+$`[\![x; I, r]\!](\omega) = \int_{[0, r]} \omega\left(x + \sum_j s_j e_{I j}\right)(e_{I 0}, \ldots, e_{I (k-1)}) \, ds`,
 
-the pushforward of the top-dimensional box current `[[0, r]]` of `ℝᵏ` (`TauCeti.boxCurrent`) along
-the affine isometric embedding `TauCeti.coordPlaneMap I x : s ↦ x + ∑ⱼ sⱼ e_{I j}`.
+the pushforward of the top-dimensional box current $`[[0, r]]` of $`\mathbb{R}^k`
+({name}`TauCeti.boxCurrent`) along the affine isometric embedding
+{forward_lean (ns := TauCeti)}`coordPlaneMap I x`,
+$`s \mapsto x + \sum_j s_j e_{I j}`.
 
-Composing `coordPlaneMap I x` with the face maps of the box (`TauCeti.boxFaceMap`) gives coordinate
-planes of one dimension less, so the boundary formula of `[[0, r]]` pushes forward to the
-**cubical boundary formula**: for `r ≥ 0`,
+Composing {forward_lean (ns := TauCeti)}`coordPlaneMap I x` with the face maps of the box
+({name}`TauCeti.boxFaceMap`) gives coordinate planes of one dimension less, so the boundary formula
+of $`[[0, r]]` pushes forward to the *cubical boundary formula*: for $`r \ge 0`,
 
-`∂ [[x; I, r]] = ∑ⱼ (-1)ʲ ([[x + rⱼ e_{I j}; I ∘ δⱼ, r ∘ δⱼ]] - [[x; I ∘ δⱼ, r ∘ δⱼ]])`,
+$`\partial [\![x; I, r]\!] = \sum_j (-1)^j \left([\![x + r_j e_{I j}; I \circ \delta_j, r \circ \delta_j]\!] - [\![x; I \circ \delta_j, r \circ \delta_j]\!]\right)`,
 
-where `δⱼ = Fin.succAbove j` and `∂ T = T ∘ d`. The current is supported in the box, it has mass
-at most the `k`-volume `∏ⱼ rⱼ` of the box, and it is a normal current; in dimension zero it is the
-Dirac current at `x`.
+where {forward_lean}`δⱼ = Fin.succAbove j` and $`\partial T = T \circ d`. The current is supported
+in the box, it has mass at most the $`k`-volume $`\prod_j r_j` of the box, and it is a normal
+current; in dimension zero it is the Dirac current at $`x`.
 
-For a side length `ε` the **cubes of the cubical grid** of side `ε` are the coordinate boxes with
-corner on the lattice `εℤⁿ` and all sides equal to `ε` (`TauCeti.gridCubeCurrent`). Their faces
-are again grid cubes, so the integer combinations of grid cubes (`TauCeti.cubicalGridChains`), the
-integral chains of the cubical grid, are closed under the boundary. These are the polyhedral
-chains onto which the deformation theorem of Federer and Fleming pushes integral currents; this
-file supplies their boundary formula, supports and mass bounds.
+For a side length $`\varepsilon` the *cubes of the cubical grid* of side $`\varepsilon` are the
+coordinate boxes with corner on the lattice $`\varepsilon\mathbb{Z}^n` and all sides equal to
+$`\varepsilon` ({forward}`TauCeti.gridCubeCurrent`). Their faces are again grid cubes, so the
+integer combinations of grid cubes ({forward}`TauCeti.cubicalGridChains`), the integral chains of
+the cubical grid, are closed under the boundary. These are the polyhedral chains onto which the
+deformation theorem of Federer and Fleming pushes integral currents; this file supplies their
+boundary formula, supports and mass bounds.
 
 ## Main declarations
 
-* `TauCeti.coordPlaneMap I x`: the affine isometric embedding `s ↦ x + ∑ⱼ sⱼ e_{I j}`.
-* `TauCeti.coordPlaneMap_apply_apply`, `TauCeti.coordPlaneMap_apply_of_notMem_range`: its
-  coordinates along and off the directions `I`, which form the complement `(univ.map I)ᶜ`
-  (`TauCeti.mem_compl_map_univ_iff`, `TauCeti.card_compl_map_univ`, in
-  `TauCeti.Data.Finset.Card`).
-* `TauCeti.coordPlaneMap_succAboveEmb`: the face maps of the box are coordinate plane maps.
-* `TauCeti.coordPlaneMap_comp_boxFaceMap`: a coordinate plane composed with a face map of the
-  box is a coordinate plane of one dimension less.
-* `TauCeti.coordProj I`, `TauCeti.planeProj I x`: the coordinate projection and the affine
-  projection onto a coordinate plane, left inverses of the linear part of `coordPlaneMap I x` and
-  of `coordPlaneMap I x` itself.
-* `TauCeti.coordForm I`: the coordinate form `dx^I`, with
-  `TauCeti.compContinuousLinearMap_contLinear_coordPlaneMap_comp_coordProj` writing a form
-  restricted to the plane as its coefficient times `dx^I`.
-* `TauCeti.coordBoxCurrent I x r Ω`: the oriented current `[[x; I, r]]` of a coordinate box.
-* `TauCeti.coordBoxCurrent_apply`: its value as an integral over `[0, r]`.
-* `TauCeti.coordBoxCurrent_comp_extDerivCLM`: the cubical boundary formula.
-* `TauCeti.dsupport_coordBoxCurrent_subset`, `TauCeti.isCompact_dsupport_coordBoxCurrent`,
-  `TauCeti.mass_coordBoxCurrent_le`, `TauCeti.isNormal_coordBoxCurrent`: support, mass and
-  normality.
-* `TauCeti.gridCubeCurrent ε I z Ω`: the oriented grid cube with corner `εz`, `z ∈ ℤⁿ`.
-* `TauCeti.gridCubeCurrent_comp_extDerivCLM`: the boundary of a grid cube is an alternating sum of
-  grid cubes.
-* `TauCeti.gridSkeleton ε j`: the `j`-skeleton of the cubical grid of side `ε`, the points with at
-  least `n - j` coordinates in `εℤ`, with `TauCeti.gridCoords ε y`, the coordinates of `y` in
-  `εℤ`, `TauCeti.mem_gridSkeleton_iff_le_card_gridCoords`, `TauCeti.gridSkeleton_mono` and
-  `TauCeti.dsupport_gridCubeCurrent_subset_gridSkeleton`.
-* `TauCeti.exists_isOpen_forall_eq_of_mem_zmultiples`: near every point, the coordinates that are
-  multiples of `ε` are frozen.
-* `TauCeti.cubicalGridChains ε Ω k`: the integral cubical grid `k`-chains of side `ε`, with the
-  explicit description `TauCeti.mem_cubicalGridChains_iff`.
-* `TauCeti.comp_extDerivCLM_mem_cubicalGridChains`: grid chains are closed under the boundary.
-* `TauCeti.isNormal_of_mem_cubicalGridChains`,
-  `TauCeti.isCompact_dsupport_of_mem_cubicalGridChains`: grid chains are normal currents with
-  compact support.
+* {forward_lean}`TauCeti.coordPlaneMap I x`: the affine isometric embedding
+  $`s \mapsto x + \sum_j s_j e_{I j}`.
+* {forward}`TauCeti.coordPlaneMap_apply_apply`,
+  {forward}`TauCeti.coordPlaneMap_apply_of_notMem_range`: its coordinates along and off the
+  directions $`I`, which form the complement $`(I(\operatorname{univ}))^{c}`
+  ({name}`TauCeti.mem_compl_map_univ_iff`, {name}`TauCeti.card_compl_map_univ`, in
+  {module}`TauCeti.Data.Finset.Card`).
+* {forward}`TauCeti.coordPlaneMap_succAboveEmb`: the face maps of the box are coordinate plane maps.
+* {forward}`TauCeti.coordPlaneMap_comp_boxFaceMap`: a coordinate plane composed with a face map of
+  the box is a coordinate plane of one dimension less.
+* {forward_lean}`TauCeti.coordProj I`, {forward_lean}`TauCeti.planeProj I x`: the coordinate
+  projection and the affine projection onto a coordinate plane, left inverses of the linear part of
+  {forward_lean (ns := TauCeti)}`coordPlaneMap I x` and of
+  {forward_lean (ns := TauCeti)}`coordPlaneMap I x` itself.
+* {forward_lean}`TauCeti.coordForm I`: the coordinate form $`dx^I`, with
+  {forward}`TauCeti.compContinuousLinearMap_contLinear_coordPlaneMap_comp_coordProj` writing a form
+  restricted to the plane as its coefficient times $`dx^I`.
+* {forward_lean}`TauCeti.coordBoxCurrent I x r Ω`: the oriented current $`[\![x; I, r]\!]` of a
+  coordinate box.
+* {forward}`TauCeti.coordBoxCurrent_apply`: its value as an integral over $`[0, r]`.
+* {forward}`TauCeti.coordBoxCurrent_comp_extDerivCLM`: the cubical boundary formula.
+* {forward}`TauCeti.dsupport_coordBoxCurrent_subset`,
+  {forward}`TauCeti.isCompact_dsupport_coordBoxCurrent`, {forward}`TauCeti.mass_coordBoxCurrent_le`,
+  {forward}`TauCeti.isNormal_coordBoxCurrent`: support, mass and normality.
+* {forward_lean}`TauCeti.gridCubeCurrent ε I z Ω`: the oriented grid cube with corner
+  $`\varepsilon z`, $`z \in \mathbb{Z}^n`.
+* {forward}`TauCeti.gridCubeCurrent_comp_extDerivCLM`: the boundary of a grid cube is an alternating
+  sum of grid cubes.
+* {forward_lean}`TauCeti.gridSkeleton ε j`: the $`j`-skeleton of the cubical grid of side
+  $`\varepsilon`, the points with at least $`n - j` coordinates in $`\varepsilon\mathbb{Z}`, with
+  {forward_lean}`TauCeti.gridCoords ε y`, the coordinates of $`y` in $`\varepsilon\mathbb{Z}`,
+  {forward}`TauCeti.mem_gridSkeleton_iff_le_card_gridCoords`, {forward}`TauCeti.gridSkeleton_mono`
+  and {forward}`TauCeti.dsupport_gridCubeCurrent_subset_gridSkeleton`.
+* {forward}`TauCeti.exists_isOpen_forall_eq_of_mem_zmultiples`: near every point, the coordinates
+  that are multiples of $`\varepsilon` are frozen.
+* {forward_lean}`TauCeti.cubicalGridChains ε Ω k`: the integral cubical grid $`k`-chains of side
+  $`\varepsilon`, with the explicit description {forward}`TauCeti.mem_cubicalGridChains_iff`.
+* {forward}`TauCeti.comp_extDerivCLM_mem_cubicalGridChains`: grid chains are closed under the
+  boundary.
+* {forward}`TauCeti.isNormal_of_mem_cubicalGridChains`,
+  {forward}`TauCeti.isCompact_dsupport_of_mem_cubicalGridChains`: grid chains are normal currents
+  with compact support.
 
 ## References
 
-* H. Federer, *Geometric Measure Theory*, §4.1.8 (oriented intervals and cubes) and §4.2.6–4.2.9
-  (the cubical subdivision of `ℝⁿ` and the deformation theorem).
-* L. Simon, *Introduction to Geometric Measure Theory*, Chapter 6, §4 (the deformation theorem
-  and the cubical decomposition of `ℝⁿ`).
+* H. Federer, _Geometric Measure Theory_, §4.1.8 (oriented intervals and cubes) and §4.2.6–4.2.9
+  (the cubical subdivision of $`\mathbb{R}^n` and the deformation theorem).
+* L. Simon, _Introduction to Geometric Measure Theory_, Chapter 6, §4 (the deformation theorem
+  and the cubical decomposition of $`\mathbb{R}^n`).
 -/
 
 public section
@@ -106,46 +122,50 @@ variable {k n : ℕ}
 
 section CoordPlaneMap
 
-/-- The affine map `ℝᵏ → ℝⁿ`, `s ↦ x + ∑ⱼ sⱼ e_{I j}`, parametrizing the coordinate `k`-plane
-through `x` spanned by the directions `e_{I j}` (`TauCeti.coordPlaneMap_apply`). -/
+/-- The affine map $`\mathbb{R}^k \to \mathbb{R}^n`, $`s \mapsto x + \sum_j s_j e_{I j}`,
+parametrizing the coordinate {lean}`k`-plane through {lean}`x` spanned by the directions $`e_{I j}`
+({forward}`TauCeti.coordPlaneMap_apply`). -/
 noncomputable def coordPlaneMap (I : Fin k ↪ Fin n) (x : EuclideanSpace ℝ (Fin n)) :
     EuclideanSpace ℝ (Fin k) →ᴬ[ℝ] EuclideanSpace ℝ (Fin n) :=
   (LinearIsometry.piLpExtendByZero 2 ℝ ℝ I).toContinuousLinearMap.toContinuousAffineMap +
     ContinuousAffineMap.const ℝ _ x
 
-/-- `coordPlaneMap I x s` adds `sⱼ` to the `I j`-th coordinate of `x`. -/
+/-- {lean}`coordPlaneMap I x s` adds $`s_j` to the $`I(j)`-th coordinate of {lean}`x`. -/
 theorem coordPlaneMap_apply (I : Fin k ↪ Fin n) (x : EuclideanSpace ℝ (Fin n))
     (s : EuclideanSpace ℝ (Fin k)) :
     coordPlaneMap I x s = x + toLp 2 (Function.extend I (ofLp s) 0) := by
   ext m
   simp [coordPlaneMap, add_comm]
 
-/-- Along the direction `e_{I j}`, `coordPlaneMap I x s` adds `sⱼ` to the coordinate of `x`. -/
+/-- Along the direction $`e_{I j}`, {lean}`coordPlaneMap I x s` adds $`s_j` to the coordinate of
+{lean}`x`. -/
 @[simp]
 theorem coordPlaneMap_apply_apply (I : Fin k ↪ Fin n) (x : EuclideanSpace ℝ (Fin n))
     (s : EuclideanSpace ℝ (Fin k)) (j : Fin k) :
     coordPlaneMap I x s (I j) = x (I j) + s j := by
   simp [coordPlaneMap_apply, I.injective.extend_apply]
 
-/-- Off the directions `I`, `coordPlaneMap I x s` has the coordinates of `x`. -/
+/-- Off the directions {lean}`I`, {lean}`coordPlaneMap I x s` has the coordinates of {lean}`x`. -/
 theorem coordPlaneMap_apply_of_notMem_range {I : Fin k ↪ Fin n} {m : Fin n}
     (hm : m ∉ range I) (x : EuclideanSpace ℝ (Fin n)) (s : EuclideanSpace ℝ (Fin k)) :
     coordPlaneMap I x s m = x m := by
   simp [coordPlaneMap_apply, Function.extend_apply' _ _ _ hm]
 
-/-- The linear part of `coordPlaneMap I x` extends vectors by zero along `I`. -/
+/-- The linear part of {lean}`coordPlaneMap I x` extends vectors by zero along {lean}`I`. -/
 theorem contLinear_coordPlaneMap (I : Fin k ↪ Fin n) (x : EuclideanSpace ℝ (Fin n)) :
     (coordPlaneMap I x).contLinear =
       (LinearIsometry.piLpExtendByZero 2 ℝ ℝ I).toContinuousLinearMap := by
   simp [coordPlaneMap]
 
-/-- `coordPlaneMap I x s` differs from the base point `x` by the linear part applied to `s`. -/
+/-- {lean}`coordPlaneMap I x s` differs from the base point {lean}`x` by the linear part applied to
+{lean}`s`. -/
 theorem coordPlaneMap_sub_self (I : Fin k ↪ Fin n) (x : EuclideanSpace ℝ (Fin n))
     (s : EuclideanSpace ℝ (Fin k)) :
     coordPlaneMap I x s - x = (coordPlaneMap I x).contLinear s := by
   simp [coordPlaneMap]
 
-/-- The linear part of `coordPlaneMap I x` sends the `j`-th axis to the `I j`-th axis. -/
+/-- The linear part of {lean}`coordPlaneMap I x` sends the {lean}`j`-th axis to the {lean}`I j`-th
+axis. -/
 @[simp]
 theorem contLinear_coordPlaneMap_single (I : Fin k ↪ Fin n) (x : EuclideanSpace ℝ (Fin n))
     (j : Fin k) (a : ℝ) :
@@ -168,15 +188,15 @@ theorem isometry_coordPlaneMap (I : Fin k ↪ Fin n) (x : EuclideanSpace ℝ (Fi
   rw [h]
   exact (isometry_add_right x).comp (LinearIsometry.piLpExtendByZero 2 ℝ ℝ I).isometry
 
-/-- Preimages of compact sets under `coordPlaneMap I x` are compact, so it is proper from all of
-`ℝᵏ` and pulls test forms back to test forms. -/
+/-- Preimages of compact sets under {lean}`coordPlaneMap I x` are compact, so it is proper from all
+of $`\mathbb{R}^k` and pulls test forms back to test forms. -/
 theorem isCompact_inter_preimage_coordPlaneMap (I : Fin k ↪ Fin n) (x : EuclideanSpace ℝ (Fin n))
     {K : Set (EuclideanSpace ℝ (Fin n))} (hK : IsCompact K) :
     IsCompact (((⊤ : Opens (EuclideanSpace ℝ (Fin k))) : Set (EuclideanSpace ℝ (Fin k))) ∩
       coordPlaneMap I x ⁻¹' K) := by
   simpa using (isometry_coordPlaneMap I x).isClosedEmbedding.isCompact_preimage hK
 
-/-- In dimension zero the coordinate plane through `x` is the point `x`. -/
+/-- In dimension zero the coordinate plane through {lean}`x` is the point {lean}`x`. -/
 @[simp]
 theorem coordPlaneMap_finZero (I : Fin 0 ↪ Fin n) (x : EuclideanSpace ℝ (Fin n))
     (s : EuclideanSpace ℝ (Fin 0)) : coordPlaneMap I x s = x := by
@@ -184,8 +204,8 @@ theorem coordPlaneMap_finZero (I : Fin 0 ↪ Fin n) (x : EuclideanSpace ℝ (Fin
   ext m
   simp
 
-/-- The face maps of the box are the coordinate plane maps through `t eᵢ` spanned by the
-directions other than `eᵢ`. -/
+/-- The face maps of the box are the coordinate plane maps through $`t e_i` spanned by the
+directions other than $`e_i`. -/
 theorem coordPlaneMap_succAboveEmb (i : Fin (k + 1)) (t : ℝ) :
     coordPlaneMap i.succAboveEmb (EuclideanSpace.single i t) = boxFaceMap i t := by
   ext s m
@@ -193,9 +213,10 @@ theorem coordPlaneMap_succAboveEmb (i : Fin (k + 1)) (t : ℝ) :
   · simp [coordPlaneMap_apply]
   · simp [coordPlaneMap_apply, Fin.succAbove_ne, Fin.succAbove_right_injective.extend_apply]
 
-/-- **Faces of coordinate planes**: inserting `t` as the `j`-th parameter of the coordinate plane
-through `x` spanned by `e_{I 0}, …, e_{I k}` gives the coordinate plane through `x + t e_{I j}`
-spanned by the remaining directions `e_{I (j.succAbove l)}`. -/
+/-- *Faces of coordinate planes*: inserting {lean}`t` as the {lean}`j`-th parameter of the
+coordinate plane through {lean}`x` spanned by $`e_{I 0}, \ldots, e_{I k}` gives the coordinate plane
+through $`x + t e_{I j}` spanned by the remaining directions
+$`e_{I(\operatorname{succAbove}(j, l))}`. -/
 theorem coordPlaneMap_comp_boxFaceMap (I : Fin (k + 1) ↪ Fin n) (x : EuclideanSpace ℝ (Fin n))
     (j : Fin (k + 1)) (t : ℝ) :
     (coordPlaneMap I x).comp (boxFaceMap j t) =
@@ -223,8 +244,9 @@ theorem coordPlaneMap_comp_boxFaceMap (I : Fin (k + 1) ↪ Fin n) (x : Euclidean
 
 /-! ### Coordinate projections and coordinate forms -/
 
-/-- The coordinate projection `v ↦ (v (I j))ⱼ`, a left inverse of the linear part of
-`TauCeti.coordPlaneMap I x` (`TauCeti.coordProj_contLinear_coordPlaneMap`). -/
+/-- The coordinate projection $`v \mapsto (v(I(j)))_j`, a left inverse of the linear part of
+{forward_lean}`TauCeti.coordPlaneMap I x` ({forward}`TauCeti.coordProj_contLinear_coordPlaneMap`).
+-/
 noncomputable def coordProj (I : Fin k ↪ Fin n) :
     EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin k) :=
   (EuclideanSpace.equiv (Fin k) ℝ).symm.toContinuousLinearMap ∘L
@@ -242,7 +264,7 @@ theorem coordProj_contLinear_coordPlaneMap (I : Fin k ↪ Fin n)
   ext j
   simp [contLinear_coordPlaneMap, I.injective.extend_apply]
 
-/-- The directions of a coordinate plane lie in the span of `e_{I 0}, …, e_{I (k-1)}`. -/
+/-- The directions of a coordinate plane lie in the span of $`e_{I 0}, \ldots, e_{I (k-1)}`. -/
 theorem contLinear_coordPlaneMap_mem_span (I : Fin k ↪ Fin n)
     (x : EuclideanSpace ℝ (Fin n)) (v : EuclideanSpace ℝ (Fin k)) :
     (coordPlaneMap I x).contLinear v ∈
@@ -251,8 +273,8 @@ theorem contLinear_coordPlaneMap_mem_span (I : Fin k ↪ Fin n)
   conv_rhs => rw [← (EuclideanSpace.basisFun (Fin k) ℝ).toBasis.sum_repr v]
   simp [map_sum, map_smul, contLinear_coordPlaneMap_single]
 
-/-- The affine projection `y ↦ (y - x)_I` onto the coordinates of the plane, a left inverse of
-`TauCeti.coordPlaneMap I x` (`TauCeti.planeProj_coordPlaneMap`). -/
+/-- The affine projection $`y \mapsto (y - x)_I` onto the coordinates of the plane, a left inverse
+of {lean}`TauCeti.coordPlaneMap I x` ({forward}`TauCeti.planeProj_coordPlaneMap`). -/
 noncomputable def planeProj (I : Fin k ↪ Fin n) (x : EuclideanSpace ℝ (Fin n)) :
     EuclideanSpace ℝ (Fin n) →ᴬ[ℝ] EuclideanSpace ℝ (Fin k) :=
   (coordProj I).toContinuousAffineMap - ContinuousAffineMap.const ℝ _ (coordProj I x)
@@ -275,18 +297,20 @@ theorem planeProj_coordPlaneMap (I : Fin k ↪ Fin n) (x : EuclideanSpace ℝ (F
   ext j
   simp [planeProj_apply, coordPlaneMap_apply, I.injective.extend_apply]
 
-/-- The coordinate `k`-form `dx^I`: the determinant of the coordinates indexed by `I`. -/
+/-- The coordinate {lean}`k`-form $`dx^I`: the determinant of the coordinates indexed by {lean}`I`.
+-/
 noncomputable def coordForm (I : Fin k ↪ Fin n) :
     EuclideanSpace ℝ (Fin n) [⋀^Fin k]→L[ℝ] ℝ :=
   (EuclideanSpace.basisFun (Fin k) ℝ).toBasis.continuousDet.compContinuousLinearMap (coordProj I)
 
-/-- The coordinate form `dx^I` evaluates to the determinant of the coordinates indexed by `I`. -/
+/-- The coordinate form $`dx^I` evaluates to the determinant of the coordinates indexed by
+{lean}`I`. -/
 theorem coordForm_apply (I : Fin k ↪ Fin n) (v : Fin k → EuclideanSpace ℝ (Fin n)) :
     coordForm I v = (EuclideanSpace.basisFun (Fin k) ℝ).toBasis.det (coordProj I ∘ v) := by
   rw [coordForm, ContinuousAlternatingMap.compContinuousLinearMap_apply,
     Module.Basis.continuousDet_apply]
 
-/-- The coordinate form `dx^I` is one on `e_{I 0}, …, e_{I (k-1)}`. -/
+/-- The coordinate form $`dx^I` is one on $`e_{I 0}, \ldots, e_{I (k-1)}`. -/
 @[simp]
 theorem coordForm_apply_single (I : Fin k ↪ Fin n) :
     coordForm I (fun j ↦ EuclideanSpace.single (I j) 1) = 1 := by
@@ -297,8 +321,8 @@ theorem coordForm_apply_single (I : Fin k ↪ Fin n) :
     simp [I.injective.eq_iff, eq_comm]
   rw [coordForm_apply, h, Module.Basis.det_self]
 
-/-- Projecting onto a coordinate plane turns a `k`-form into the multiple of `dx^I` by its
-coefficient on `e_{I 0}, …, e_{I (k-1)}`. -/
+/-- Projecting onto a coordinate plane turns a {lean}`k`-form into the multiple of $`dx^I` by its
+coefficient on $`e_{I 0}, \ldots, e_{I (k-1)}`. -/
 theorem compContinuousLinearMap_contLinear_coordPlaneMap_comp_coordProj (I : Fin k ↪ Fin n)
     (x : EuclideanSpace ℝ (Fin n)) (α : EuclideanSpace ℝ (Fin n) [⋀^Fin k]→L[ℝ] ℝ) :
     α.compContinuousLinearMap ((coordPlaneMap I x).contLinear ∘L coordProj I) =
@@ -320,18 +344,19 @@ end CoordPlaneMap
 
 section CoordBoxCurrent
 
-/-- The **oriented current of a coordinate box** `[[x; I, r]]`: the pushforward of the box current
-`[[0, r]]` of `ℝᵏ` along `s ↦ x + ∑ⱼ sⱼ e_{I j}`, a `k`-current on test `k`-forms on an open set
-`Ω ⊆ ℝⁿ`. It integrates `ω(x + ∑ⱼ sⱼ e_{I j})(e_{I 0}, …, e_{I (k-1)})` over `s ∈ [0, r]`
-(`TauCeti.coordBoxCurrent_apply`). -/
+/-- The *oriented current of a coordinate box* $`[\![x; I, r]\!]`: the pushforward of the box
+current $`[[0, r]]` of $`\mathbb{R}^k` along $`s \mapsto x + \sum_j s_j e_{I j}`, a
+{lean}`k`-current on test {lean}`k`-forms on an open set $`\Omega \subseteq \mathbb{R}^n`. It
+integrates $`\omega\left(x + \sum_j s_j e_{I j}\right)(e_{I 0}, \ldots, e_{I (k-1)})` over
+$`s \in [0, r]` ({forward}`TauCeti.coordBoxCurrent_apply`). -/
 noncomputable def coordBoxCurrent (I : Fin k ↪ Fin n) (x : EuclideanSpace ℝ (Fin n))
     (r : Fin k → ℝ) (Ω : Opens (EuclideanSpace ℝ (Fin n))) :
     𝓓(Ω, EuclideanSpace ℝ (Fin n) [⋀^Fin k]→L[ℝ] ℝ) →L[ℝ] ℝ :=
   boxCurrent 0 r ⊤ ∘L pullbackCLM (coordPlaneMap I x) (coordPlaneMap I x).contDiff.contDiffOn
     (fun _ hK _ ↦ isCompact_inter_preimage_coordPlaneMap I x hK)
 
-/-- `[[x; I, r]]` is the pushforward of the box current `[[0, r]]` of `ℝᵏ` along the coordinate
-plane map `TauCeti.coordPlaneMap I x`. -/
+/-- $`[\![x; I, r]\!]` is the pushforward of the box current $`[[0, r]]` of $`\mathbb{R}^k` along
+the coordinate plane map {lean}`TauCeti.coordPlaneMap I x`. -/
 theorem coordBoxCurrent_def (I : Fin k ↪ Fin n) (x : EuclideanSpace ℝ (Fin n))
     (r : Fin k → ℝ) (Ω : Opens (EuclideanSpace ℝ (Fin n))) :
     coordBoxCurrent I x r Ω =
@@ -339,8 +364,8 @@ theorem coordBoxCurrent_def (I : Fin k ↪ Fin n) (x : EuclideanSpace ℝ (Fin n
         (fun _ hK _ ↦ isCompact_inter_preimage_coordPlaneMap I x hK) :=
   (rfl)
 
-/-- `[[x; I, r]]` integrates the coefficient of a test form on `e_{I 0}, …, e_{I (k-1)}` over the
-box. -/
+/-- $`[\![x; I, r]\!]` integrates the coefficient of a test form on $`e_{I 0}, \ldots, e_{I (k-1)}`
+over the box. -/
 theorem coordBoxCurrent_apply (I : Fin k ↪ Fin n) (x : EuclideanSpace ℝ (Fin n))
     (r : Fin k → ℝ) (Ω : Opens (EuclideanSpace ℝ (Fin n)))
     (ω : 𝓓(Ω, EuclideanSpace ℝ (Fin n) [⋀^Fin k]→L[ℝ] ℝ)) :
@@ -359,7 +384,7 @@ theorem coordBoxCurrent_eq_zero_of_nonpos (I : Fin k ↪ Fin n) (x : EuclideanSp
     coordBoxCurrent I x r Ω = 0 := by
   rw [coordBoxCurrent, boxCurrent_eq_zero_of_le j hj, ContinuousLinearMap.zero_comp]
 
-/-- **Dimension zero**: `[[x; I, r]]` is the Dirac current at `x`. -/
+/-- *Dimension zero*: $`[\![x; I, r]\!]` is the Dirac current at {lean}`x`. -/
 @[simp]
 theorem coordBoxCurrent_apply_finZero (I : Fin 0 ↪ Fin n) (x : EuclideanSpace ℝ (Fin n))
     (r : Fin 0 → ℝ) (Ω : Opens (EuclideanSpace ℝ (Fin n)))
@@ -370,8 +395,9 @@ theorem coordBoxCurrent_apply_finZero (I : Fin 0 ↪ Fin n) (x : EuclideanSpace 
     ContinuousAlternatingMap.compContinuousLinearMap_apply, coordPlaneMap_finZero]
   exact congrArg _ (Subsingleton.elim _ _)
 
-/-- `[[x; I, r]]` is compatible with restriction: on a test form extended by zero from a smaller
-open set `Ω'`, the current `[[x; I, r]]` on `Ω` is the current `[[x; I, r]]` on `Ω'`. -/
+/-- $`[\![x; I, r]\!]` is compatible with restriction: on a test form extended by zero from a
+smaller open set {lean}`Ω'`, the current $`[\![x; I, r]\!]` on {lean}`Ω` is the current
+$`[\![x; I, r]\!]` on {lean}`Ω'`. -/
 @[simp]
 theorem coordBoxCurrent_monoCLM (I : Fin k ↪ Fin n) (x : EuclideanSpace ℝ (Fin n))
     (r : Fin k → ℝ) {Ω Ω' : Opens (EuclideanSpace ℝ (Fin n))} (h : Ω' ≤ Ω)
@@ -380,8 +406,8 @@ theorem coordBoxCurrent_monoCLM (I : Fin k ↪ Fin n) (x : EuclideanSpace ℝ (F
       coordBoxCurrent I x r Ω' ω := by
   simp [coordBoxCurrent_apply, monoCLM_apply, h]
 
-/-- Pushing the face `[[0 ∘ δⱼ, r']]` of a box at height `t` forward along a coordinate plane map
-gives the coordinate box current through `x + t e_{I j}`. -/
+/-- Pushing the face $`[[0 \circ \delta_j, r']]` of a box at height {lean}`t` forward along a
+coordinate plane map gives the coordinate box current through $`x + t e_{I j}`. -/
 private theorem boxCurrent_comp_pullbackCLM_boxFaceMap_comp_pullbackCLM_coordPlaneMap
     (I : Fin (k + 1) ↪ Fin n) (x : EuclideanSpace ℝ (Fin n)) (j : Fin (k + 1)) (t : ℝ)
     {x' : EuclideanSpace ℝ (Fin n)} (hx' : x + EuclideanSpace.single (I j) t = x')
@@ -408,10 +434,10 @@ private theorem boxCurrent_comp_pullbackCLM_boxFaceMap_comp_pullbackCLM_coordPla
   -- The two pullbacks are along the maps identified by `hmap`, so they agree.
   congr 2
 
-/-- **The boundary of a coordinate box**: for `r ≥ 0`,
-`∂ [[x; I, r]] = ∑ⱼ (-1)ʲ ([[x + rⱼ e_{I j}; I ∘ δⱼ, r ∘ δⱼ]] - [[x; I ∘ δⱼ, r ∘ δⱼ]])`, where
-`∂ T = T ∘ d` and `δⱼ = Fin.succAbove j`: the faces `sⱼ = rⱼ` and `sⱼ = 0` of the box, with the
-orientation signs of the cubical boundary operator. -/
+/-- *The boundary of a coordinate box*: for $`r \ge 0`,
+$`\partial [\![x; I, r]\!] = \sum_j (-1)^j \left([\![x + r_j e_{I j}; I \circ \delta_j, r \circ \delta_j]\!] - [\![x; I \circ \delta_j, r \circ \delta_j]\!]\right)`,
+where $`\partial T = T \circ d` and {forward_lean}`δⱼ = Fin.succAbove j`: the faces $`s_j = r_j` and
+$`s_j = 0` of the box, with the orientation signs of the cubical boundary operator. -/
 theorem coordBoxCurrent_comp_extDerivCLM (I : Fin (k + 1) ↪ Fin n)
     (x : EuclideanSpace ℝ (Fin n)) {r : Fin (k + 1) → ℝ} (hr : 0 ≤ r)
     (Ω : Opens (EuclideanSpace ℝ (Fin n))) :
@@ -430,12 +456,13 @@ theorem coordBoxCurrent_comp_extDerivCLM (I : Fin (k + 1) ↪ Fin n)
       ((0 : Fin (k + 1) → ℝ) j)      (by simp)]
   simp only [ContinuousLinearMap.comp_apply]
 
-/-- The coordinate box `{x + ∑ⱼ sⱼ e_{I j} | 0 ≤ sⱼ ≤ rⱼ}` is compact. -/
+/-- The coordinate box $`\{x + \sum_j s_j e_{I j} \mid 0 \le s_j \le r_j\}` is compact. -/
 theorem isCompact_coordPlaneMap_image_Icc (I : Fin k ↪ Fin n) (x : EuclideanSpace ℝ (Fin n))
     (r : Fin k → ℝ) : IsCompact (coordPlaneMap I x '' (ofLp ⁻¹' Icc 0 r)) :=
   ((PiLp.homeomorph 2 _).isCompact_preimage.2 isCompact_Icc).image (coordPlaneMap I x).continuous
 
-/-- The support of `[[x; I, r]]` lies in the box `{x + ∑ⱼ sⱼ e_{I j} | 0 ≤ sⱼ ≤ rⱼ}`. -/
+/-- The support of $`[\![x; I, r]\!]` lies in the box
+$`\{x + \sum_j s_j e_{I j} \mid 0 \le s_j \le r_j\}`. -/
 theorem dsupport_coordBoxCurrent_subset (I : Fin k ↪ Fin n) (x : EuclideanSpace ℝ (Fin n))
     (r : Fin k → ℝ) (Ω : Opens (EuclideanSpace ℝ (Fin n))) :
     dsupport (coordBoxCurrent I x r Ω : 𝓓(Ω, EuclideanSpace ℝ (Fin n) [⋀^Fin k]→L[ℝ] ℝ) → ℝ) ⊆
@@ -445,7 +472,7 @@ theorem dsupport_coordBoxCurrent_subset (I : Fin k ↪ Fin n) (x : EuclideanSpac
   rw [(isCompact_coordPlaneMap_image_Icc I x r).isClosed.closure_subset_iff]
   exact image_mono (inter_subset_right.trans (dsupport_boxCurrent_subset 0 r ⊤))
 
-/-- The support of `[[x; I, r]]` is compact. -/
+/-- The support of $`[\![x; I, r]\!]` is compact. -/
 theorem isCompact_dsupport_coordBoxCurrent (I : Fin k ↪ Fin n) (x : EuclideanSpace ℝ (Fin n))
     (r : Fin k → ℝ) (Ω : Opens (EuclideanSpace ℝ (Fin n))) :
     IsCompact
@@ -453,7 +480,8 @@ theorem isCompact_dsupport_coordBoxCurrent (I : Fin k ↪ Fin n) (x : EuclideanS
   (isCompact_coordPlaneMap_image_Icc I x r).of_isClosed_subset isClosed_dsupport
     (dsupport_coordBoxCurrent_subset I x r Ω)
 
-/-- **The mass of a coordinate box**: `M([[x; I, r]]) ≤ ∏ⱼ rⱼ`, the `k`-volume of the box. -/
+/-- *The mass of a coordinate box*: $`M([\![x; I, r]\!]) \le \prod_j r_j`, the {lean}`k`-volume of
+the box. -/
 theorem mass_coordBoxCurrent_le (I : Fin k ↪ Fin n) (x : EuclideanSpace ℝ (Fin n))
     (r : Fin k → ℝ) (Ω : Opens (EuclideanSpace ℝ (Fin n))) :
     mass (coordBoxCurrent I x r Ω : 𝓓(Ω, EuclideanSpace ℝ (Fin n) [⋀^Fin k]→L[ℝ] ℝ) → ℝ) ≤
@@ -464,7 +492,7 @@ theorem mass_coordBoxCurrent_le (I : Fin k ↪ Fin n) (x : EuclideanSpace ℝ (F
     exact norm_contLinear_coordPlaneMap_le_one I x
   · simpa [Real.volume_Icc_pi] using mass_boxCurrent_le 0 r ⊤
 
-/-- **The coordinate box is a normal current**: `[[x; I, r]]` and its boundary have finite
+/-- *The coordinate box is a normal current*: $`[\![x; I, r]\!]` and its boundary have finite
 mass. -/
 theorem isNormal_coordBoxCurrent (I : Fin k ↪ Fin n) (x : EuclideanSpace ℝ (Fin n))
     (r : Fin k → ℝ) (Ω : Opens (EuclideanSpace ℝ (Fin n))) :
@@ -477,9 +505,10 @@ end CoordBoxCurrent
 
 section Grid
 
-/-- The **oriented cube of the cubical grid of side `ε`** with corner `εz`, `z ∈ ℤⁿ`, spanned by
-the directions `e_{I 0}, …, e_{I (k-1)}`: the coordinate box current `[[εz; I, (ε, …, ε)]]` on test
-`k`-forms on `Ω ⊆ ℝⁿ`. -/
+/-- The *oriented cube of the cubical grid of side {lean}`ε`* with corner $`\varepsilon z`,
+$`z \in \mathbb{Z}^n`, spanned by the directions $`e_{I 0}, \ldots, e_{I (k-1)}`: the coordinate box
+current $`[\![\varepsilon z; I, (\varepsilon, \ldots, \varepsilon)]\!]` on test {lean}`k`-forms on
+$`\Omega \subseteq \mathbb{R}^n`. -/
 noncomputable def gridCubeCurrent (ε : ℝ) (I : Fin k ↪ Fin n) (z : Fin n → ℤ)
     (Ω : Opens (EuclideanSpace ℝ (Fin n))) :
     𝓓(Ω, EuclideanSpace ℝ (Fin n) [⋀^Fin k]→L[ℝ] ℝ) →L[ℝ] ℝ :=
@@ -490,7 +519,8 @@ theorem gridCubeCurrent_def (ε : ℝ) (I : Fin k ↪ Fin n) (z : Fin n → ℤ)
     gridCubeCurrent ε I z Ω = coordBoxCurrent I (toLp 2 fun m ↦ ε * z m) (fun _ ↦ ε) Ω :=
   (rfl)
 
-/-- Moving the corner `εz` of a grid cube by `ε` along the `i`-th axis moves `z` by one. -/
+/-- Moving the corner $`\varepsilon z` of a grid cube by {lean}`ε` along the {lean}`i`-th axis moves
+{lean}`z` by one. -/
 private theorem toLp_mul_add_single (ε : ℝ) (z : Fin n → ℤ) (i : Fin n) :
     (toLp 2 fun m ↦ ε * z m) + EuclideanSpace.single i ε =
       toLp 2 fun m ↦ ε * ((z + Pi.single i 1 : Fin n → ℤ) m : ℝ) := by
@@ -500,9 +530,10 @@ private theorem toLp_mul_add_single (ε : ℝ) (z : Fin n → ℤ) (i : Fin n) :
     simp [mul_add]
   · simp [hm]
 
-/-- **The boundary of a grid cube**: for `ε ≥ 0`, `∂ Q = ∑ⱼ (-1)ʲ (Q⁺ⱼ - Q⁻ⱼ)`, where `Q⁻ⱼ` and
-`Q⁺ⱼ` are the grid cubes spanned by the directions `e_{I (j.succAbove l)}` with corners `εz` and
-`ε(z + e_{I j})`. -/
+/-- *The boundary of a grid cube*: for $`\varepsilon \ge 0`,
+$`\partial Q = \sum_j (-1)^j (Q^+_j - Q^-_j)`, where $`Q^-_j` and $`Q^+_j` are the grid cubes
+spanned by the directions $`e_{I(\operatorname{succAbove}(j, l))}` with corners $`\varepsilon z` and
+$`\varepsilon(z + e_{I j})`. -/
 theorem gridCubeCurrent_comp_extDerivCLM {ε : ℝ} (hε : 0 ≤ ε) (I : Fin (k + 1) ↪ Fin n)
     (z : Fin n → ℤ) (Ω : Opens (EuclideanSpace ℝ (Fin n))) :
     gridCubeCurrent ε I z Ω ∘L extDerivCLM =
@@ -512,16 +543,17 @@ theorem gridCubeCurrent_comp_extDerivCLM {ε : ℝ} (hε : 0 ≤ ε) (I : Fin (k
   simp only [gridCubeCurrent_def, coordBoxCurrent_comp_extDerivCLM I _ (fun _ ↦ hε) Ω,
     toLp_mul_add_single, Function.comp_def]
 
-/-- The support of a grid cube lies in the cube `{εz + ∑ⱼ sⱼ e_{I j} | 0 ≤ sⱼ ≤ ε}`. -/
+/-- The support of a grid cube lies in the cube
+$`\{\varepsilon z + \sum_j s_j e_{I j} \mid 0 \le s_j \le \varepsilon\}`. -/
 theorem dsupport_gridCubeCurrent_subset (ε : ℝ) (I : Fin k ↪ Fin n) (z : Fin n → ℤ)
     (Ω : Opens (EuclideanSpace ℝ (Fin n))) :
     dsupport (gridCubeCurrent ε I z Ω : 𝓓(Ω, EuclideanSpace ℝ (Fin n) [⋀^Fin k]→L[ℝ] ℝ) → ℝ) ⊆
       coordPlaneMap I (toLp 2 fun m ↦ ε * z m) '' (ofLp ⁻¹' Icc 0 fun _ ↦ ε) :=
   dsupport_coordBoxCurrent_subset _ _ _ Ω
 
-/-- The **`j`-skeleton of the cubical grid of side `ε`** in `ℝⁿ`: the points at least `n - j` of
-whose coordinates are multiples of `ε`. It contains every closed grid cube of dimension `j`
-(`TauCeti.dsupport_gridCubeCurrent_subset_gridSkeleton`). -/
+/-- The *{lean}`j`-skeleton of the cubical grid of side {lean}`ε`* in $`\mathbb{R}^n`: the points at
+least $`n - j` of whose coordinates are multiples of {lean}`ε`. It contains every closed grid cube
+of dimension {lean}`j` ({forward}`TauCeti.dsupport_gridCubeCurrent_subset_gridSkeleton`). -/
 def gridSkeleton (ε : ℝ) (j : ℕ) : Set (EuclideanSpace ℝ (Fin n)) :=
   {y | ∃ S : Finset (Fin n), n ≤ j + S.card ∧ ∀ i ∈ S, y i ∈ AddSubgroup.zmultiples ε}
 
@@ -532,9 +564,9 @@ theorem mem_gridSkeleton {ε : ℝ} {j : ℕ} {y : EuclideanSpace ℝ (Fin n)} :
   Iff.rfl
 
 open Classical in
-/-- The **grid coordinates** of `y`: the coordinates of `y` that are multiples of `ε`. They are
-the canonical witness for membership of `y` in the skeleta of the grid of side `ε`
-(`TauCeti.mem_gridSkeleton_iff_le_card_gridCoords`). -/
+/-- The *grid coordinates* of {lean}`y`: the coordinates of {lean}`y` that are multiples of
+{lean}`ε`. They are the canonical witness for membership of {lean}`y` in the skeleta of the grid of
+side {lean}`ε` ({forward}`TauCeti.mem_gridSkeleton_iff_le_card_gridCoords`). -/
 noncomputable def gridCoords (ε : ℝ) (y : EuclideanSpace ℝ (Fin n)) : Finset (Fin n) :=
   Finset.univ.filter fun i ↦ y i ∈ AddSubgroup.zmultiples ε
 
@@ -543,14 +575,14 @@ theorem mem_gridCoords {ε : ℝ} {y : EuclideanSpace ℝ (Fin n)} {i : Fin n} :
     i ∈ gridCoords ε y ↔ y i ∈ AddSubgroup.zmultiples ε := by
   simp [gridCoords]
 
-/-- Every set of coordinates of `y` that are multiples of `ε` is contained in the grid coordinates
-of `y`. -/
+/-- Every set of coordinates of {lean}`y` that are multiples of {lean}`ε` is contained in the grid
+coordinates of {lean}`y`. -/
 theorem subset_gridCoords {ε : ℝ} {y : EuclideanSpace ℝ (Fin n)} {S : Finset (Fin n)}
     (hS : ∀ i ∈ S, y i ∈ AddSubgroup.zmultiples ε) : S ⊆ gridCoords ε y :=
   fun i hi ↦ mem_gridCoords.2 (hS i hi)
 
-/-- A point lies in the `j`-skeleton exactly when at least `n - j` of its coordinates are
-multiples of `ε`: its grid coordinates are the canonical witness. -/
+/-- A point lies in the {lean}`j`-skeleton exactly when at least $`n - j` of its coordinates are
+multiples of {lean}`ε`: its grid coordinates are the canonical witness. -/
 theorem mem_gridSkeleton_iff_le_card_gridCoords {ε : ℝ} {j : ℕ} {y : EuclideanSpace ℝ (Fin n)} :
     y ∈ gridSkeleton ε j ↔ n ≤ j + (gridCoords ε y).card :=
   ⟨fun ⟨_, hS, hSy⟩ ↦ hS.trans (Nat.add_le_add_left (Finset.card_le_card (subset_gridCoords hSy))
@@ -563,7 +595,7 @@ theorem gridSkeleton_mono (ε : ℝ) :
   rintro j j' h y ⟨S, hS, hy⟩
   exact ⟨S, by omega, hy⟩
 
-/-- The support of a grid cube of dimension `k` lies in the `k`-skeleton. -/
+/-- The support of a grid cube of dimension {lean}`k` lies in the {lean}`k`-skeleton. -/
 theorem dsupport_gridCubeCurrent_subset_gridSkeleton (ε : ℝ) (I : Fin k ↪ Fin n) (z : Fin n → ℤ)
     (Ω : Opens (EuclideanSpace ℝ (Fin n))) :
     dsupport (gridCubeCurrent ε I z Ω : 𝓓(Ω, EuclideanSpace ℝ (Fin n) [⋀^Fin k]→L[ℝ] ℝ) → ℝ) ⊆
@@ -576,8 +608,8 @@ theorem dsupport_gridCubeCurrent_subset_gridSkeleton (ε : ℝ) (I : Fin k ↪ F
   rw [coordPlaneMap_apply_of_notMem_range (mem_compl_map_univ_iff.1 hm), PiLp.toLp_apply]
   exact AddSubgroup.mul_intCast_mem_zmultiples ε (z m)
 
-/-- Around every point `y` there is an open set on which each coordinate that is a multiple of `ε`
-equals the corresponding coordinate of `y`. -/
+/-- Around every point {lean}`y` there is an open set on which each coordinate that is a multiple of
+{lean}`ε` equals the corresponding coordinate of {lean}`y`. -/
 theorem exists_isOpen_forall_eq_of_mem_zmultiples {ε : ℝ} (hε : 0 < ε)
     (y : EuclideanSpace ℝ (Fin n)) :
     ∃ V : Set (EuclideanSpace ℝ (Fin n)), IsOpen V ∧ y ∈ V ∧
@@ -605,7 +637,7 @@ theorem exists_isOpen_forall_eq_of_mem_zmultiples {ε : ℝ} (hε : 0 < ε)
         (abs_sub_lt_iff.2 ⟨by linarith [h.2], by linarith [h.1]⟩)
     · exact absurd hi h
 
-/-- **The mass of a grid cube**: `M(Q) ≤ εᵏ`. -/
+/-- *The mass of a grid cube*: $`M(Q) \le \varepsilon^k`. -/
 theorem mass_gridCubeCurrent_le (ε : ℝ) (I : Fin k ↪ Fin n) (z : Fin n → ℤ)
     (Ω : Opens (EuclideanSpace ℝ (Fin n))) :
     mass (gridCubeCurrent ε I z Ω : 𝓓(Ω, EuclideanSpace ℝ (Fin n) [⋀^Fin k]→L[ℝ] ℝ) → ℝ) ≤
@@ -617,9 +649,10 @@ theorem isNormal_gridCubeCurrent (ε : ℝ) (I : Fin k ↪ Fin n) (z : Fin n →
     (Ω : Opens (EuclideanSpace ℝ (Fin n))) : IsNormal (gridCubeCurrent ε I z Ω) :=
   isNormal_coordBoxCurrent _ _ _ Ω
 
-/-- The **integral cubical grid `k`-chains of side `ε`**: the additive subgroup of `k`-currents on
-`Ω ⊆ ℝⁿ` generated by the oriented grid cubes `TauCeti.gridCubeCurrent ε I z Ω`, that is, their
-finite integer combinations (`TauCeti.mem_cubicalGridChains_iff`). -/
+/-- The *integral cubical grid {lean}`k`-chains of side {lean}`ε`*: the additive subgroup of
+{lean}`k`-currents on $`\Omega \subseteq \mathbb{R}^n` generated by the oriented grid cubes
+{forward_lean}`TauCeti.gridCubeCurrent ε I z Ω`, that is, their finite integer combinations
+({forward}`TauCeti.mem_cubicalGridChains_iff`). -/
 noncomputable def cubicalGridChains (ε : ℝ) (Ω : Opens (EuclideanSpace ℝ (Fin n))) (k : ℕ) :
     AddSubgroup (𝓓(Ω, EuclideanSpace ℝ (Fin n) [⋀^Fin k]→L[ℝ] ℝ) →L[ℝ] ℝ) :=
   AddSubgroup.closure (range fun c : (Fin k ↪ Fin n) × (Fin n → ℤ) ↦ gridCubeCurrent ε c.1 c.2 Ω)
@@ -631,7 +664,7 @@ theorem gridCubeCurrent_mem_cubicalGridChains (ε : ℝ) (I : Fin k ↪ Fin n) (
   AddSubgroup.subset_closure ⟨(I, z), rfl⟩
 
 /-- A current is a grid chain exactly when it is a finite integer combination
-`∑_c a_c • Q_c` of grid cubes. -/
+$`\sum_c a_c \cdot Q_c` of grid cubes. -/
 theorem mem_cubicalGridChains_iff {ε : ℝ} {Ω : Opens (EuclideanSpace ℝ (Fin n))}
     {T : 𝓓(Ω, EuclideanSpace ℝ (Fin n) [⋀^Fin k]→L[ℝ] ℝ) →L[ℝ] ℝ} :
     T ∈ cubicalGridChains ε Ω k ↔
@@ -639,8 +672,9 @@ theorem mem_cubicalGridChains_iff {ε : ℝ} {Ω : Opens (EuclideanSpace ℝ (Fi
         T = a.sum fun c m ↦ m • gridCubeCurrent ε c.1 c.2 Ω :=
   AddSubgroup.mem_closure_range_iff
 
-/-- **Grid chains are closed under the boundary**: the boundary `∂ T = T ∘ d` of an integral
-cubical grid `(k + 1)`-chain of side `ε` is an integral cubical grid `k`-chain. -/
+/-- *Grid chains are closed under the boundary*: the boundary $`\partial T = T \circ d` of an
+integral cubical grid $`(k + 1)`-chain of side {lean}`ε` is an integral cubical grid
+{lean}`k`-chain. -/
 theorem comp_extDerivCLM_mem_cubicalGridChains {ε : ℝ}
     {Ω : Opens (EuclideanSpace ℝ (Fin n))}
     {T : 𝓓(Ω, EuclideanSpace ℝ (Fin n) [⋀^Fin (k + 1)]→L[ℝ] ℝ) →L[ℝ] ℝ}
@@ -663,7 +697,7 @@ theorem comp_extDerivCLM_mem_cubicalGridChains {ε : ℝ}
     (gridCubeCurrent_mem_cubicalGridChains ε (j.succAboveEmb.trans I) z Ω)
   exact neg_one_pow_smul_mem hsub _
 
-/-- **Grid chains are normal currents.** -/
+/-- *Grid chains are normal currents.* -/
 theorem isNormal_of_mem_cubicalGridChains {ε : ℝ} {Ω : Opens (EuclideanSpace ℝ (Fin n))}
     {T : 𝓓(Ω, EuclideanSpace ℝ (Fin n) [⋀^Fin k]→L[ℝ] ℝ) →L[ℝ] ℝ}
     (hT : T ∈ cubicalGridChains ε Ω k) : IsNormal T := by
@@ -674,7 +708,7 @@ theorem isNormal_of_mem_cubicalGridChains {ε : ℝ} {Ω : Opens (EuclideanSpace
       exact mem_normalCurrentSubmodule.2 (isNormal_gridCubeCurrent ε I z Ω)
   exact mem_normalCurrentSubmodule.1 ((Submodule.mem_toAddSubgroup _).1 (h hT))
 
-/-- **Grid chains have compact support**: the support of a grid chain lies in the union of the
+/-- *Grid chains have compact support*: the support of a grid chain lies in the union of the
 finitely many cubes it is made of. -/
 theorem isCompact_dsupport_of_mem_cubicalGridChains {ε : ℝ}
     {Ω : Opens (EuclideanSpace ℝ (Fin n))}
@@ -692,7 +726,7 @@ theorem isCompact_dsupport_of_mem_cubicalGridChains {ε : ℝ}
     exact (hS.union hT).of_isClosed_subset isClosed_dsupport (dsupport_add_subset _ _)
   | neg T _ hT => rwa [FunLike.coe_neg, dsupport_neg]
 
-/-- **The mass of a grid chain**: `M(∑_c a_c • Q_c) ≤ (∑_c |a_c|) εᵏ`. -/
+/-- *The mass of a grid chain*: $`M(\sum_c a_c \cdot Q_c) \le (\sum_c |a_c|) \varepsilon^k`. -/
 theorem mass_finsuppSum_gridCubeCurrent_le (ε : ℝ) (Ω : Opens (EuclideanSpace ℝ (Fin n)))
     (a : (Fin k ↪ Fin n) × (Fin n → ℤ) →₀ ℤ) :
     mass (a.sum (fun c m ↦ m • gridCubeCurrent ε c.1 c.2 Ω) :

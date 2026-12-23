@@ -7,26 +7,30 @@ module
 
 public import Mathlib.Topology.Homotopy.Basic
 public import TauCeti.Analysis.Convex.Gauge.Translate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pushing a convex body onto its frontier away from an interior point
 
-Let `s` be a closed, von Neumann bounded convex set in a real topological vector space, let `p` be
-an interior point of `s` and let `U` be a neighbourhood of `p`. Moving every point `y` along the ray
-from `p` through `y`, scaled by the gauge of `s` centred at `p`, gives a homotopy of the identity,
-relative to the frontier of `s`, which keeps `s` inside itself and ends at a map sending every point
-outside `U` to the frontier of `s` (`Convex.exists_homotopyRel_frontier`). The points of `s`
-near `p` are spread over the whole of `s` at the end, so the homotopy is defined and continuous on
-the whole space.
+Let $`s` be a closed, von Neumann bounded convex set in a real topological vector space, let $`p` be
+an interior point of $`s` and let $`U` be a neighbourhood of $`p`. Moving every point $`y` along the
+ray from $`p` through $`y`, scaled by the gauge of $`s` centred at $`p`, gives a homotopy of the
+identity, relative to the frontier of $`s`, which keeps $`s` inside itself and ends at a map sending
+every point outside $`U` to the frontier of $`s` ({forward}`Convex.exists_homotopyRel_frontier`).
+The points of $`s` near $`p` are spread over the whole of $`s` at the end, so the homotopy is
+defined and continuous on the whole space.
 
-This is the deformation which, read through the characteristic map of a cell of a CW complex,
-pushes a map missing a neighbourhood of a point of an open cell off the whole cell. It generalises
-`TauCeti.radialPush`, which pushes the closed unit ball away from its centre.
+This is the deformation which, read through the characteristic map of a cell of a CW complex, pushes
+a map missing a neighbourhood of a point of an open cell off the whole cell. It generalises
+{name (scope := "TauCeti.Analysis.Normed.Module.Ball.Radial.Push")}`TauCeti.radialPush`, which
+pushes the closed unit ball away from its centre.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
-  Section 4.1, proof of Theorem 4.8, the deformation retraction of `Dᵏ ∖ {p}` onto `∂Dᵏ`.
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf), Section 4.1,
+  proof of Theorem 4.8, the deformation retraction of $`D^k \setminus \{p\}` onto $`\partial D^k`.
 -/
 
 public section
@@ -38,10 +42,11 @@ namespace Convex
 variable {E : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E] [IsTopologicalAddGroup E]
   [ContinuousSMul ℝ E] {s : Set E} {p : E}
 
-/-- **Pushing a convex body onto its frontier away from an interior point.** Let `s` be a closed
-von Neumann bounded convex set and `p` an interior point of `s`. For every neighbourhood `U` of `p`
-there is a homotopy `H` of the identity, relative to the frontier of `s`, which keeps `s` inside
-itself, and whose endpoint sends every point outside `U` to the frontier of `s`. -/
+/-- *Pushing a convex body onto its frontier away from an interior point.* Let {lean}`s` be a closed
+von Neumann bounded convex set and {lean}`p` an interior point of {lean}`s`. For every neighbourhood
+{lean}`U` of {lean}`p` there is a homotopy $`H` of the identity, relative to the frontier of
+{lean}`s`, which keeps {lean}`s` inside itself, and whose endpoint sends every point outside
+{lean}`U` to the frontier of {lean}`s`. -/
 theorem exists_homotopyRel_frontier (hs : Convex ℝ s) (hsc : IsClosed s)
     (hsb : Bornology.IsVonNBounded ℝ s) (hp : p ∈ interior s) {U : Set E} (hU : U ∈ 𝓝 p) :
     ∃ (g : C(E, E)) (H : (ContinuousMap.id E).HomotopyRel g (frontier s)),

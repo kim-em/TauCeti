@@ -14,58 +14,65 @@ import TauCeti.Analysis.Distribution.Support
 import TauCeti.Analysis.Distribution.TestFunction.LineDeriv
 import TauCeti.Analysis.Distribution.TestFunction.Postcomp
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complex-valued distributions on complex-valued test functions
 
-Mathlib's distributions `𝓓'(Ω, F)` are continuous linear maps on *real-valued* test functions.
-A complex-valued distribution `T : 𝓓'(Ω, ℂ)` extends uniquely to a complex-linear map on
-complex-valued test functions, by
+Mathlib's distributions $`\mathcal{D}'(\Omega, F)` are continuous linear maps on _real-valued_ test
+functions. A complex-valued distribution $`T : \mathcal{D}'(\Omega, \mathbb{C})` extends uniquely to
+a complex-linear map on complex-valued test functions, by
 
-`T (φ) = T (re ∘ φ) + i T (im ∘ φ)`.
+$`T (\varphi) = T (re \circ \varphi) + i T (im \circ \varphi)`.
 
-This is how a complex-valued distribution is paired with a complex kernel, such as the Cauchy
-kernel `t ↦ χ t / (t - z)` whose pairing with a distribution on `ℝ` is the Cauchy transform. This
-file defines the extension `Distribution.complexPairing` and transfers to it the two basic
-estimates used when the test function varies: the pairing depends only on the germ of the test
-function along the support of `T`, and it has finite order on each compact set. Complex
-conjugation of the values, `mapCLM conjCLE`, is an involution on complex distributions, and
-continuous linear maps of the values act functorially.
+This is how a complex-valued distribution is paired with a complex kernel, such as the Cauchy kernel
+$`t \mapsto \chi t / (t - z)` whose pairing with a distribution on $`\mathbb{R}` is the Cauchy
+transform. This file defines the extension {forward}`Distribution.complexPairing` and transfers to
+it the two basic estimates used when the test function varies: the pairing depends only on the germ
+of the test function along the support of $`T`, and it has finite order on each compact set. Complex
+conjugation of the values, {name}`Distribution.mapCLM` applied to {name}`Complex.conjCLE`, is an
+involution on complex distributions, and continuous linear maps of the values act functorially.
 
 ## Main declarations
 
-* `Distribution.complexPairing`: the complex-linear extension of `T : 𝓓'^{n}(Ω, ℂ)` to complex
-  test functions, as a continuous complex-linear map.
-* `Distribution.complexPairing_postcompCLM_ofRealCLM`: on real test functions it is `T`.
-* `Distribution.complexPairing_lineDerivOp`: it turns derivatives of `T` into derivatives of the
-  test function, `(∂_{v} T) φ = - T (∂_{v} φ)`.
-* `Distribution.complexPairing_mapCLM_ofRealCLM_delta`: for the complex point mass at `x` it is
-  evaluation at `x`.
-* `Distribution.complexPairing_eq_integral`, `Distribution.complexPairing_ofFun`: where `T` is
-  integration against a locally integrable function, so is its extension.
-* `Distribution.complexPairing_eq_of_eventuallyEq`: it depends only on the germ of the test
-  function along `dsupport T`.
-* `Distribution.exists_norm_complexPairing_le`: it has finite order on each compact set.
-* `Distribution.mul_norm_complexPairing_tsum_smul`: a nonnegative weight of the value of a
-  distribution on a series of test functions in `𝓓_K` moves into the coefficients of the series.
-* `Distribution.mapCLM_conj_mapCLM_conj`: conjugating a complex distribution twice gives it
-  back, and `Distribution.complexPairing_mapCLM_conjCLE`: the extension of the conjugate of `T` is
-  the conjugate of the extension of `T` at the conjugate test function.
-* `Distribution.mapCLM_ofRealCLM_comp_reCLM`: the real part of a complex distribution is the
-  average of the distribution and its complex conjugate.
-* `Distribution.mapCLM_id`, `Distribution.mapCLM_mapCLM`: continuous linear maps of the values
-  act functorially.
-* `Distribution.mapCLM_restrictScalars_eq_smul`, `Distribution.mapCLM_restrictScalars_smul`,
-  `Distribution.mapCLM_restrictScalars_symm_mapCLM`: complex-linear maps of the values; on
-  complex distributions they are scalar multiplications, they commute with complex scalar
-  multiples, and complex isomorphisms are undone by their inverses.
-* `Distribution.mapCLM_eq_re_inner_add_I_smul_re_inner`: for values in a complete complex inner
-  product space, the component of a distribution along a functional `ℓ` is
-  `Re ⟪w, T⟫ + i Re ⟪i w, T⟫`, for the vector `w` representing `ℓ`.
+* {forward}`Distribution.complexPairing`: the complex-linear extension of
+  $`T : \mathcal{D}'^n(\Omega, \mathbb{C})` to complex test functions, as a continuous
+  complex-linear map.
+* {forward}`Distribution.complexPairing_postcompCLM_ofRealCLM`: on real test functions it is $`T`.
+* {forward}`Distribution.complexPairing_lineDerivOp`: it turns derivatives of $`T` into derivatives
+  of the test function, $`(\partial_{v} T)(\varphi) = -T(\partial_{v} \varphi)`.
+* {forward}`Distribution.complexPairing_mapCLM_ofRealCLM_delta`: for the complex point mass at $`x`
+  it is evaluation at $`x`.
+* {forward}`Distribution.complexPairing_eq_integral`, {forward}`Distribution.complexPairing_ofFun`:
+  where $`T` is integration against a locally integrable function, so is its extension.
+* {forward}`Distribution.complexPairing_eq_of_eventuallyEq`: it depends only on the germ of the test
+  function along $`\operatorname{dsupport}(T)`.
+* {forward}`Distribution.exists_norm_complexPairing_le`: it has finite order on each compact set.
+* {forward}`Distribution.mul_norm_complexPairing_tsum_smul`: a nonnegative weight of the value of a
+  distribution on a series of test functions in $`\mathcal{D}_K` moves into the coefficients of the
+  series.
+* {forward}`Distribution.mapCLM_conj_mapCLM_conj`: conjugating a complex distribution twice gives it
+  back, and {forward}`Distribution.complexPairing_mapCLM_conjCLE`: the extension of the conjugate of
+  $`T` is the conjugate of the extension of $`T` at the conjugate test function.
+* {forward}`Distribution.mapCLM_ofRealCLM_comp_reCLM`: the real part of a complex distribution is
+  the average of the distribution and its complex conjugate.
+* {forward}`Distribution.mapCLM_id`, {forward}`Distribution.mapCLM_mapCLM`: continuous linear maps
+  of the values act functorially.
+* {forward}`Distribution.mapCLM_restrictScalars_eq_smul`,
+  {forward}`Distribution.mapCLM_restrictScalars_smul`,
+  {forward}`Distribution.mapCLM_restrictScalars_symm_mapCLM`: complex-linear maps of the values; on
+  complex distributions they are scalar multiplications, they commute with complex scalar multiples,
+  and complex isomorphisms are undone by their inverses.
+* {forward}`Distribution.mapCLM_eq_re_inner_add_I_smul_re_inner`: for values in a complete complex
+  inner product space, the component of a distribution along a functional $`\mathcal{l}` is
+  $`\operatorname{Re} \langle w, T \rangle + i \operatorname{Re} \langle i w, T \rangle`, for the
+  vector $`w` representing $`\mathcal{l}`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, §2.1.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, §2.1.
 -/
 
 public section
@@ -79,8 +86,8 @@ namespace Distribution
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {Ω : Opens E} {n : ℕ∞}
 
-/-- The **complex-linear extension** of a complex-valued distribution to complex-valued test
-functions: `φ ↦ T (re ∘ φ) + i T (im ∘ φ)`. -/
+/-- The *complex-linear extension* of a complex-valued distribution to complex-valued test
+functions: $`\varphi \mapsto T (re \circ \varphi) + i T (im \circ \varphi)`. -/
 def complexPairing (T : 𝓓'^{n}(Ω, ℂ)) : 𝓓^{n}(Ω, ℂ) →L[ℂ] ℂ where
   toFun φ := T (postcompCLM (𝕜 := ℝ) reCLM φ) + I * T (postcompCLM (𝕜 := ℝ) imCLM φ)
   map_add' φ ψ := by
@@ -101,8 +108,8 @@ theorem complexPairing_apply (T : 𝓓'^{n}(Ω, ℂ)) (φ : 𝓓^{n}(Ω, ℂ)) :
       T (postcompCLM (𝕜 := ℝ) reCLM φ) + I * T (postcompCLM (𝕜 := ℝ) imCLM φ) :=
   (rfl)
 
-/-- On real test functions, viewed as complex test functions, the complex-linear extension of `T`
-is `T` itself. -/
+/-- On real test functions, viewed as complex test functions, the complex-linear extension of
+{lean}`T` is {lean}`T` itself. -/
 @[simp]
 theorem complexPairing_postcompCLM_ofRealCLM (T : 𝓓'^{n}(Ω, ℂ)) (φ : 𝓓^{n}(Ω, ℝ)) :
     T.complexPairing (postcompCLM (𝕜 := ℝ) ofRealCLM φ) = T φ := by
@@ -126,8 +133,9 @@ theorem complexPairing_smul (c : ℂ) (T : 𝓓'^{n}(Ω, ℂ)) (φ : 𝓓^{n}(Ω
   simp
   ring
 
-/-- The complex-linear extension of the complex conjugate of `T`, at a complex test function `φ`,
-is the complex conjugate of the extension of `T` at the conjugate test function `conj ∘ φ`. -/
+/-- The complex-linear extension of the complex conjugate of {lean}`T`, at a complex test function
+{lean}`φ`, is the complex conjugate of the extension of {lean}`T` at the conjugate test function
+{lean}`conj ∘ φ`. -/
 theorem complexPairing_mapCLM_conjCLE (T : 𝓓'^{n}(Ω, ℂ)) (φ : 𝓓^{n}(Ω, ℂ)) :
     (mapCLM conjCLE.toContinuousLinearMap T).complexPairing φ =
       conj (T.complexPairing (postcompCLM (𝕜 := ℝ) conjCLE.toContinuousLinearMap φ)) := by
@@ -143,23 +151,24 @@ theorem complexPairing_mapCLM_conjCLE (T : 𝓓'^{n}(Ω, ℂ)) (φ : 𝓓^{n}(Ω
     ContinuousLinearEquiv.coe_coe, conjCLE_apply]
   ring
 
-/-- For a fixed complex test function `φ`, the pairing `T ↦ T φ` is continuous in the
-distribution `T`. -/
+/-- For a fixed complex test function {lean}`φ`, the pairing $`T \mapsto T \varphi` is continuous in
+the distribution $`T`. -/
 theorem continuous_complexPairing_apply (φ : 𝓓^{n}(Ω, ℂ)) :
     Continuous fun T : 𝓓'^{n}(Ω, ℂ) ↦ T.complexPairing φ := by
   simp only [complexPairing_apply]
   fun_prop
 
-/-- The complex-linear extension of a derivative of `T` is minus the extension of `T` applied to
-the derivative of the test function: `(∂_{v} T) φ = - T (∂_{v} φ)` on complex test functions. -/
+/-- The complex-linear extension of a derivative of {lean}`T` is minus the extension of {lean}`T`
+applied to the derivative of the test function:
+$`(\partial_{v} T)(\varphi) = -T(\partial_{v} \varphi)` on complex test functions. -/
 theorem complexPairing_lineDerivOp (T : 𝓓'(Ω, ℂ)) (v : E) (φ : 𝓓(Ω, ℂ)) :
     (∂_{v} T).complexPairing φ = -T.complexPairing (∂_{v} φ) := by
   simp only [complexPairing_apply, lineDerivOp_apply_apply, map_neg,
     TestFunction.lineDerivOp_eq_lineDerivCLM ℝ, lineDerivCLM_postcompCLM]
   ring
 
-/-- The complex-linear extension of the complex point mass at `x` evaluates a complex test
-function at `x`. -/
+/-- The complex-linear extension of the complex point mass at {lean}`x` evaluates a complex test
+function at {lean}`x`. -/
 @[simp]
 theorem complexPairing_mapCLM_ofRealCLM_delta (x : E) (φ : 𝓓^{n}(Ω, ℂ)) :
     (mapCLM ofRealCLM (delta x : 𝓓'^{n}(Ω, ℝ))).complexPairing φ = φ x := by
@@ -168,9 +177,9 @@ theorem complexPairing_mapCLM_ofRealCLM_delta (x : E) (φ : 𝓓^{n}(Ω, ℂ)) :
   rw [mul_comm]
   exact re_add_im (φ x)
 
-/-- If `T` is integration against a function `f` locally integrable on a set `U`, on real
-test functions supported in `U`, then its complex-linear extension is integration against `f` on
-complex test functions supported in `U`. -/
+/-- If {lean}`T` is integration against a function {lean}`f` locally integrable on a set {lean}`U`,
+on real test functions supported in {lean}`U`, then its complex-linear extension is integration
+against {lean}`f` on complex test functions supported in {lean}`U`. -/
 theorem complexPairing_eq_integral [MeasurableSpace E] [OpensMeasurableSpace E]
     {T : 𝓓'^{n}(Ω, ℂ)} {U : Set E} {f : E → ℂ} {μ : MeasureTheory.Measure E}
     (hf : MeasureTheory.LocallyIntegrableOn f U μ)
@@ -192,18 +201,20 @@ theorem complexPairing_eq_integral [MeasurableSpace E] [OpensMeasurableSpace E]
   conv_rhs => rw [← re_add_im (φ x)]
   ring
 
-/-- On a locally integrable function `f`, the complex-linear extension of the distribution
-`ofFun Ω f μ n` is integration against `f`. -/
+/-- On a locally integrable function {lean}`f`, the complex-linear extension of the distribution
+{lean}`ofFun Ω f μ n` is integration against {lean}`f`. -/
 theorem complexPairing_ofFun [MeasurableSpace E] [OpensMeasurableSpace E] {f : E → ℂ}
     {μ : MeasureTheory.Measure E} (hf : MeasureTheory.LocallyIntegrableOn f Ω μ)
     (φ : 𝓓^{n}(Ω, ℂ)) :
     (ofFun Ω f μ n).complexPairing φ = ∫ x, φ x * f x ∂μ :=
   complexPairing_eq_integral hf (fun _ _ => ofFun_apply hf) φ.tsupport_subset
 
-/-- **The complex-linear extension has finite order on each compact set.** For a distribution
-`T` of order at most `n` and a compact `K ⊆ Ω`, there are an order `N ≤ n` and a constant `C` such
-that `‖T.complexPairing φ‖ ≤ C * M` for every complex test function `φ` supported in `K` whose
-derivatives of order at most `N` are all bounded by `M`. -/
+/-- *The complex-linear extension has finite order on each compact set.* For a distribution
+{lean}`T` of order at most {lean}`n` and a compact $`K \subseteq \Omega`, there are an order
+$`N \le n` and a constant $`C` such that
+{lean}`fun (φ : 𝓓^{n}(Ω, ℂ)) (C M : ℝ) => ‖T.complexPairing φ‖ ≤ C * M` for every complex test
+function $`\varphi` supported in {lean}`K` whose derivatives of order at most $`N` are all bounded
+by $`M`. -/
 theorem exists_norm_complexPairing_le (T : 𝓓'^{n}(Ω, ℂ)) {K : Compacts E}
     (hK : (K : Set E) ⊆ Ω) :
     ∃ (N : ℕ) (C : ℝ), (N : ℕ∞) ≤ n ∧ 0 ≤ C ∧ ∀ φ : 𝓓^{n}(Ω, ℂ), tsupport φ ⊆ K → ∀ M, 0 ≤ M →
@@ -244,8 +255,8 @@ theorem mapCLM_ofRealCLM_comp_reCLM (T : 𝓓'^{n}(Ω, ℂ)) :
     conjCLE_apply, smul_eq_mul, re_eq_add_conj]
   ring
 
-/-- The complex-linear extension of `T` depends only on the germ of the test function along the
-support of `T`. -/
+/-- The complex-linear extension of {lean}`T` depends only on the germ of the test function along
+the support of {lean}`T`. -/
 theorem complexPairing_eq_of_eventuallyEq (T : 𝓓'^{n}(Ω, ℂ)) {φ ψ : 𝓓^{n}(Ω, ℂ)}
     (h : (φ : E → ℂ) =ᶠ[𝓝ˢ (dsupport T)] ψ) : T.complexPairing φ = T.complexPairing ψ := by
   rw [complexPairing_apply, complexPairing_apply,
@@ -265,13 +276,13 @@ variable {F F' F'' : Type*} [AddCommGroup F] [Module ℝ F] [TopologicalSpace F]
   [TopologicalSpace F'] [IsTopologicalAddGroup F'] [ContinuousSMul ℝ F'] [AddCommGroup F'']
   [Module ℝ F''] [TopologicalSpace F''] [IsTopologicalAddGroup F''] [ContinuousSMul ℝ F'']
 
-/-- The identity of the values acts trivially on `T`. -/
+/-- The identity of the values acts trivially on {lean}`T`. -/
 @[simp]
 theorem mapCLM_id (T : 𝓓'^{n}(Ω, F)) : mapCLM (ContinuousLinearMap.id ℝ F) T = T := by
   ext φ
   simp
 
-/-- Applying `B` and then `A` to the values is applying `A ∘ B`. -/
+/-- Applying {lean}`B` and then {lean}`A` to the values is applying $`A \circ B`. -/
 theorem mapCLM_mapCLM (A : F' →L[ℝ] F'') (B : F →L[ℝ] F') (T : 𝓓'^{n}(Ω, F)) :
     mapCLM A (mapCLM B T) = mapCLM (A.comp B) T := by
   ext φ
@@ -286,14 +297,16 @@ section ComplexValues
 variable {F F' : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [NormedAddCommGroup F']
   [NormedSpace ℂ F']
 
-/-- A complex-linear functional `ℓ` on `ℂ` is multiplication by `ℓ 1`, so applying it to the
-values of a complex distribution `T` gives the scalar multiple `ℓ 1 • T`. -/
+/-- A complex-linear functional {lean}`ℓ` on $`\mathbb{C}` is multiplication by {lean}`ℓ 1`, so
+applying it to the values of a complex distribution {lean}`T` gives the scalar multiple
+{lean}`ℓ 1 • T`. -/
 theorem mapCLM_restrictScalars_eq_smul (ℓ : ℂ →L[ℂ] ℂ) (T : 𝓓'^{n}(Ω, ℂ)) :
     mapCLM (ℓ.restrictScalars ℝ) T = ℓ 1 • T := by
   ext φ
   simpa [mul_comm] using ℓ.map_smul (T φ) (1 : ℂ)
 
-/-- Applying a complex isomorphism `A` of the values and then its inverse gives back `T`. -/
+/-- Applying a complex isomorphism {lean}`A` of the values and then its inverse gives back
+{lean}`T`. -/
 @[simp]
 theorem mapCLM_restrictScalars_symm_mapCLM (A : F ≃L[ℂ] F') (T : 𝓓'^{n}(Ω, F)) :
     mapCLM ((A.symm : F' →L[ℂ] F).restrictScalars ℝ)
@@ -317,8 +330,9 @@ section InnerProductValues
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
 
-/-- The component of an `F`-valued distribution `T` along a functional `ℓ` on `F` is
-`Re ⟪w, T⟫ + i Re ⟪i w, T⟫`, for the vector `w` representing `ℓ`. -/
+/-- The component of an {lean}`F`-valued distribution {lean}`T` along a functional {lean}`ℓ` on
+{lean}`F` is $`\operatorname{Re} \langle w, T \rangle + i \operatorname{Re} \langle i w, T \rangle`,
+for the vector $`w` representing {lean}`ℓ`. -/
 theorem mapCLM_eq_re_inner_add_I_smul_re_inner (ℓ : F →L[ℂ] ℂ) (T : 𝓓'^{n}(Ω, F)) :
     mapCLM (ℓ.restrictScalars ℝ) T =
       mapCLM (ofRealCLM ∘L reCLM)
@@ -336,8 +350,8 @@ end InnerProductValues
 
 section Series
 
-/-- The weight `w ≥ 0` of the pairing of a distribution with a series in `𝓓_K` moves into the
-coefficients of the series. -/
+/-- The weight $`w \ge 0` of the pairing of a distribution with a series in $`\mathcal{D}_K` moves
+into the coefficients of the series. -/
 theorem mul_norm_complexPairing_tsum_smul (T : 𝓓'(Ω, ℂ)) {K : Compacts E}
     (hKΩ : (K : Set E) ⊆ Ω) {ι : Type*} {c : ι → ℂ} {v : ι → 𝓓_{K}(E, ℂ)} {w : ℝ}
     (hw : 0 ≤ w) (hc : Summable fun m ↦ c m • v m) :

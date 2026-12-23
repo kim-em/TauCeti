@@ -12,40 +12,46 @@ import Mathlib.Analysis.Normed.Module.HahnBanach
 import TauCeti.Analysis.Convex.Intrinsic
 import TauCeti.Analysis.Convex.LocalUpperBound
 import TauCeti.Analysis.Convex.Subdifferential.Nonempty
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subgradients on the relative interior of the domain
 
-Let `E` be a finite-dimensional real normed space and `f : E → EReal` a function with convex real
-epigraph and effective domain `D = {x | f x ≠ ⊤}`. At an interior point of `D` where `f` is not `⊥`
-the max formula applies (`TauCeti.isGreatest_dirDeriv_of_mem_interior`, in
-`TauCeti.Analysis.Convex.Subdifferential.MaxFormula`), so the subdifferential is nonempty there.
+Let $`E` be a finite-dimensional real normed space and $`f : E \to \operatorname{EReal}` a function
+with convex real epigraph and effective domain $`D = \{x \mid f(x) \ne \top\}`. At an interior point
+of $`D` where $`f` is not {lean}`(⊥ : EReal)` the max formula applies
+({name (scope := "TauCeti.Analysis.Convex.Subdifferential.MaxFormula")}`TauCeti.isGreatest_dirDeriv_of_mem_interior`,
+in {module -checked}`TauCeti.Analysis.Convex.Subdifferential.MaxFormula`), so the subdifferential is
+nonempty there.
 
-When `D` has empty interior this says nothing, but the subdifferential is still nonempty at every
-point of the *relative* interior `intrinsicInterior ℝ D`: restricted to the direction `V` of the
-affine span of `D`, the function `v ↦ f (x + v)` has `0` as an interior point of its domain, hence
-a continuous linear subgradient on `V`, and any Hahn–Banach extension of it to `E` is a subgradient
-of `f` at `x`, since `f` is `⊤` off `x + V`. This is the finite-dimensional existence theorem for
-subgradients, the input of the subdifferential calculus under relative-interior qualifications.
+When $`D` has empty interior this says nothing, but the subdifferential is still nonempty at every
+point of the _relative_ interior $`\operatorname{intrinsicInterior}(\mathbb{R}, D)`: restricted to
+the direction $`V` of the affine span of $`D`, the function $`v \mapsto f (x + v)` has $`0` as an
+interior point of its domain, hence a continuous linear subgradient on $`V`, and any Hahn–Banach
+extension of it to $`E` is a subgradient of $`f` at $`x`, since $`f` is {lean}`(⊤ : EReal)` off
+$`x + V`. This is the finite-dimensional existence theorem for subgradients, the input of the
+subdifferential calculus under relative-interior qualifications.
 
-On a finite-dimensional inner product space the existence theorem is restated for the inner
-product, through the correspondence of `TauCeti.Analysis.Convex.Subdifferential.InnerProduct`
-between the subgradients for the evaluation pairing and those for `innerₗ E`.
+On a finite-dimensional inner product space the existence theorem is restated for the inner product,
+through the correspondence of {module}`TauCeti.Analysis.Convex.Subdifferential.InnerProduct` between
+the subgradients for the evaluation pairing and those for {name}`innerₗ` of $`E`.
 
 ## Main results
 
-* `TauCeti.nonempty_subdifferential_topDualPairing_of_mem_intrinsicInterior`: a continuous linear
-  subgradient exists at every point of the relative interior of the domain.
-* `TauCeti.nonempty_subdifferential_of_mem_intrinsicInterior`: the same existence for the inner
-  product.
+* {forward}`TauCeti.nonempty_subdifferential_topDualPairing_of_mem_intrinsicInterior`: a continuous
+  linear subgradient exists at every point of the relative interior of the domain.
+* {forward}`TauCeti.nonempty_subdifferential_of_mem_intrinsicInterior`: the same existence for the
+  inner product.
 
 ## References
 
-* J.-B. Hiriart-Urruty and C. Lemaréchal, *Convex Analysis and Minimization Algorithms II*,
+* J.-B. Hiriart-Urruty and C. Lemaréchal, _Convex Analysis and Minimization Algorithms II_,
   Grundlehren 306, Springer, 1993, Chapter X, Theorem 1.4.2, p. 47.
-* J. M. Borwein and J. D. Vanderwerff, *Convex Functions*, Cambridge University Press, 2010,
+* J. M. Borwein and J. D. Vanderwerff, _Convex Functions_, Cambridge University Press, 2010,
   Theorem 2.4.8, p. 67.
-* J. M. Borwein and A. S. Lewis, *Convex Analysis and Nonlinear Optimization*, 2nd ed., Springer,
+* J. M. Borwein and A. S. Lewis, _Convex Analysis and Nonlinear Optimization_, 2nd ed., Springer,
   2006, Theorem 3.1.8, p. 36.
 -/
 
@@ -60,9 +66,9 @@ section Normed
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {f : E → EReal} {x : E}
 
-/-- **Subgradients on the relative interior.** A function `f : E → EReal` with convex real epigraph
-on a finite-dimensional real normed space has a continuous linear subgradient at every point `x` of
-the relative interior of its effective domain at which `f x ≠ ⊥`. -/
+/-- *Subgradients on the relative interior.* A function {lean}`f : E → EReal` with convex real
+epigraph on a finite-dimensional real normed space has a continuous linear subgradient at every
+point {lean}`x` of the relative interior of its effective domain at which {lean}`f x ≠ ⊥`. -/
 theorem nonempty_subdifferential_topDualPairing_of_mem_intrinsicInterior
     (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2}) (hxb : f x ≠ ⊥)
     (hx : x ∈ intrinsicInterior ℝ {x | f x ≠ ⊤}) :
@@ -102,9 +108,9 @@ open InnerProductSpace RealInnerProductSpace
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {f : E → EReal} {x : E}
 
-/-- **Subgradients on the relative interior.** A function `f : E → EReal` with convex real epigraph
-on a finite-dimensional real inner product space has a subgradient for the inner product at every
-point `x` of the relative interior of its effective domain at which `f x ≠ ⊥`. -/
+/-- *Subgradients on the relative interior.* A function {lean}`f : E → EReal` with convex real
+epigraph on a finite-dimensional real inner product space has a subgradient for the inner product at
+every point {lean}`x` of the relative interior of its effective domain at which {lean}`f x ≠ ⊥`. -/
 theorem nonempty_subdifferential_of_mem_intrinsicInterior
     (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2}) (hxb : f x ≠ ⊥)
     (hx : x ∈ intrinsicInterior ℝ {x | f x ≠ ⊤}) :

@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Distribution.Flat.Simplex.Subdivision.AffineChain
 import TauCeti.Analysis.Distribution.TestFunction.Cone
 
+set_option doc.verso true
+
 /-!
 # Subdivision preserves the oriented simplex current
 
@@ -18,8 +20,8 @@ for every affine chain in a coordinate simplex.
 
 ## References
 
-* H. Federer, *Geometric Measure Theory*, §§4.1.7, 4.1.8 and 4.1.14.
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Chapter 18, for simplex orientations.
+* H. Federer, _Geometric Measure Theory_, §§4.1.7, 4.1.8 and 4.1.14.
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Chapter 18, for simplex orientations.
 -/
 
 public section

@@ -9,50 +9,55 @@ public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import TauCeti.Analysis.Convex.Polyhedron.SignCell.Interior
 public import TauCeti.Analysis.Convex.SimplicialComplex.Subdivision
 import TauCeti.Analysis.Convex.SimplicialComplex.Carrier
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subdividing a triangulation along finitely many affine functionals
 
-Let `K` be a finite geometric simplicial complex in a finite-dimensional real normed space and let
-`g i` be finitely many continuous affine functionals. Then `K` has a finite subdivision `K'` on
-each simplex of which every `g i` keeps a constant sign in the weak sense: it is either
+Let $`K` be a finite geometric simplicial complex in a finite-dimensional real normed space and let
+$`g(i)` be finitely many continuous affine functionals. Then $`K` has a finite subdivision $`K'` on
+each simplex of which every $`g(i)` keeps a constant sign in the weak sense: it is either
 nonnegative on the whole simplex or nonpositive on the whole simplex
-(`Geometry.SimplicialComplex.exists_isSubdivision_forall_nonneg_or_forall_nonpos`). The part of
-each hyperplane `g i = 0` in `|K|` is then a union of simplices of `K'`.
+({forward}`Geometry.SimplicialComplex.exists_isSubdivision_forall_nonneg_or_forall_nonpos`). The
+part of each hyperplane $`g(i) = 0` in $`|K|` is then a union of simplices of $`K'`.
 
-Consequently, for finitely many convex polyhedra `C j` there is a finite subdivision `K'` of `K`
-each of whose simplices lies in `C j` as soon as its open simplex meets `C j`
-(`Geometry.SimplicialComplex.exists_isSubdivision_convexHull_subset_of_inter_nonempty`): an
+Consequently, for finitely many convex polyhedra $`C(j)` there is a finite subdivision $`K'` of $`K`
+each of whose simplices lies in $`C(j)` as soon as its open simplex meets $`C(j)`
+({forward}`Geometry.SimplicialComplex.exists_isSubdivision_convexHull_subset_of_inter_nonempty`): an
 affine functional which is nonnegative on a simplex and vanishes at a point of its open simplex
-vanishes on the whole simplex (`TauCeti.eq_zero_of_nonneg_of_mem_intrinsicInterior`). This is
-the form in which the theorem is used for piecewise-linear maps: if `f` is affine on each `C j`
-and the `C j` cover `|K|`, then `f` is affine on every simplex of `K'`
-(`TauCeti.IsPLOn.exists_isSubdivision_eqOn` in `TauCeti.Topology.PL.Simplicial`).
+vanishes on the whole simplex ({name}`TauCeti.eq_zero_of_nonneg_of_mem_intrinsicInterior`). This is
+the form in which the theorem is used for piecewise-linear maps: if $`f` is affine on each $`C(j)`
+and the $`C(j)` cover $`|K|`, then $`f` is affine on every simplex of $`K'`
+({name (scope := "TauCeti.Topology.PL.Simplicial")}`TauCeti.IsPLOn.exists_isSubdivision_eqOn` in
+{module -checked}`TauCeti.Topology.PL.Simplicial`).
 
-The proof cuts `|K|` into the cells of the arrangement of the hyperplanes `g i = 0`, intersected
-with the simplices of `K`. A sign vector `τ : ι → SignType` defines the closed cell
-`{x | ∀ i, sign (g i x) = τ i ∨ g i x = 0}` and the open cell `{x | ∀ i, sign (g i x) = τ i}`.
-When the open cell is nonempty it is the intrinsic interior of the closed cell. So, as for the
-common subdivision of two triangulations
-(`Geometry.SimplicialComplex.exists_space_eq_inter`), the convex cells `σ ∩ C(τ)`, for the
-simplices `σ` of `K` and the sign vectors `τ` whose open cell meets the open simplex of `σ`, have
-pairwise disjoint intrinsic interiors, and the intrinsic frontier of each is covered by strictly
-smaller ones. They therefore have a simplicial subdivision
-(`Geometry.SimplicialComplex.exists_subdivision`).
+The proof cuts $`|K|` into the cells of the arrangement of the hyperplanes $`g(i) = 0`, intersected
+with the simplices of $`K`. A sign vector $`\tau : \iota \to \operatorname{SignType}` defines the
+closed cell $`\{x \mid \forall i,\ \operatorname{sign}(g(i, x)) = \tau(i) \lor g(i, x) = 0\}` and
+the open cell $`\{x \mid \forall i,\ \operatorname{sign}(g(i, x)) = \tau(i)\}`. When the open cell
+is nonempty it is the intrinsic interior of the closed cell. So, as for the common subdivision of
+two triangulations
+({name (scope := "TauCeti.Analysis.Convex.SimplicialComplex.CommonSubdivision.Basic")}`Geometry.SimplicialComplex.exists_space_eq_inter`),
+the convex cells $`\sigma \cap C(\tau)`, for the simplices $`\sigma` of $`K` and the sign vectors
+$`\tau` whose open cell meets the open simplex of $`\sigma`, have pairwise disjoint intrinsic
+interiors, and the intrinsic frontier of each is covered by strictly smaller ones. They therefore
+have a simplicial subdivision ({name}`Geometry.SimplicialComplex.exists_subdivision`).
 
 ## Main results
 
-* `Geometry.SimplicialComplex.exists_isSubdivision_forall_nonneg_or_forall_nonpos`: a finite
-  subdivision on whose simplices finitely many affine functionals do not change sign.
-* `Geometry.SimplicialComplex.exists_isSubdivision_convexHull_subset_of_inter_nonempty`: a finite
-  subdivision each of whose simplices lies in each of finitely many convex polyhedra that its open
-  simplex meets.
+* {forward}`Geometry.SimplicialComplex.exists_isSubdivision_forall_nonneg_or_forall_nonpos`: a
+  finite subdivision on whose simplices finitely many affine functionals do not change sign.
+* {forward}`Geometry.SimplicialComplex.exists_isSubdivision_convexHull_subset_of_inter_nonempty`: a
+  finite subdivision each of whose simplices lies in each of finitely many convex polyhedra that its
+  open simplex meets.
 
 ## References
 
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Springer (1972),
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Springer (1972),
   Chapter 2 (subdivisions of cell complexes, and triangulations of piecewise-linear maps).
-* J. F. P. Hudson, *Piecewise Linear Topology*, Benjamin (1969), Chapter I (cell complexes and
+* J. F. P. Hudson, _Piecewise Linear Topology_, Benjamin (1969), Chapter I (cell complexes and
   their simplicial subdivisions).
 -/
 
@@ -68,9 +73,9 @@ variable {E ι : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 variable [FiniteDimensional ℝ E] {K : SimplicialComplex ℝ E}
 
-/-- **Subdividing a triangulation along finitely many hyperplanes.** A finite geometric simplicial
-complex `K` in a finite-dimensional real normed space has a finite subdivision on each simplex of
-which each of finitely many continuous affine functionals `g i` is nonnegative throughout or
+/-- *Subdividing a triangulation along finitely many hyperplanes.* A finite geometric simplicial
+complex {lean}`K` in a finite-dimensional real normed space has a finite subdivision on each simplex
+of which each of finitely many continuous affine functionals $`g(i)` is nonnegative throughout or
 nonpositive throughout. -/
 theorem exists_isSubdivision_forall_nonneg_or_forall_nonpos [Finite ι] (hK : K.faces.Finite)
     (g : ι → E →ᴬ[ℝ] ℝ) :
@@ -145,9 +150,10 @@ theorem exists_isSubdivision_forall_nonneg_or_forall_nonpos [Finite ι] (hK : K.
   obtain ⟨p, hp⟩ := hconv s hs
   exact TauCeti.Convex.nonneg_or_nonpos_of_subset_weakSignCell (hp.trans inter_subset_right) i
 
-/-- **Subdividing a triangulation along finitely many convex polyhedra.** A finite geometric
-simplicial complex `K` in a finite-dimensional real normed space has a finite subdivision each of
-whose simplices lies in each of finitely many convex polyhedra `C j` that its open simplex meets.
+/-- *Subdividing a triangulation along finitely many convex polyhedra.* A finite geometric
+simplicial complex {lean}`K` in a finite-dimensional real normed space has a finite subdivision each
+of whose simplices lies in each of finitely many convex polyhedra $`C(j)` that its open simplex
+meets.
 -/
 theorem exists_isSubdivision_convexHull_subset_of_inter_nonempty {J : Type*} [Finite J]
     (hK : K.faces.Finite) {C : J → Set E} (hC : ∀ j, TauCeti.IsConvexPolyhedron (C j)) :

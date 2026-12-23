@@ -10,31 +10,36 @@ public import Mathlib.Analysis.Convolution
 import Mathlib.Analysis.Convex.Continuous
 import Mathlib.Analysis.Convex.Integral
 import TauCeti.MeasureTheory.Integral.Bochner.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Jensen's inequality for convolution with a probability kernel
 
-Let `ρ` be a probability kernel on a measurable additive group with a right-invariant measure
-`μ`, that is `ρ ≥ 0` almost everywhere and `∫ ρ = 1`. Convolution with `ρ` averages the
-translates of a function, so a convex integrand of the norm cannot increase. Precisely, let
-`Φ : ℝ → ℝ` be convex and monotone on `[0, ∞)`. Then at every point
+Let $`\rho` be a probability kernel on a measurable additive group with a right-invariant measure
+$`\mu`, that is $`\rho \ge 0` almost everywhere and $`\int \rho = 1`. Convolution with $`\rho`
+averages the translates of a function, so a convex integrand of the norm cannot increase. Precisely,
+let $`\Phi : \mathbb{R} \to \mathbb{R}` be convex and monotone on $`[0, \infty)`. Then at every
+point
 
-`Φ(‖(ρ ⋆ g)(x)‖) ≤ ∫ ρ(t) Φ(‖g(x - t)‖) dt`
+$`\Phi(\|(\rho \star g)(x)\|) \le \int \rho(t) \Phi(\|g(x - t)\|) \, dt`
 
-(`ConvexOn.ofReal_map_norm_convolution_le_lintegral`), and integrating in `x`,
+({forward}`ConvexOn.ofReal_map_norm_convolution_le_lintegral`), and integrating in $`x`,
 
-`∫ Φ(‖ρ ⋆ g‖) ≤ ∫ Φ(‖g‖)`
+$`\int \Phi(\|\rho \star g\|) \le \int \Phi(\|g\|)`
 
-(`ConvexOn.lintegral_ofReal_map_norm_convolution_le`). Both sides are extended nonnegative
-integrals of `ENNReal.ofReal ∘ Φ`, so no integrability of `g` or of `Φ(‖g‖)` is assumed and the
-bound is informative exactly when its right side is finite. For a mollifier `ρ` and the weak
-gradient `g = ∇u` of a Sobolev function this is the bound `∫ Φ(‖∇(ρ ⋆ u)‖) ≤ ∫ Φ(‖∇u‖)` that
-makes mollification compatible with de la Vallée Poussin's criterion
-(`MeasureTheory.Integrable.exists_convexOn_superlinear_integrable`).
+({forward}`ConvexOn.lintegral_ofReal_map_norm_convolution_le`). Both sides are extended nonnegative
+integrals of {forward_lean}`ENNReal.ofReal ∘ Φ`, so no integrability of $`g` or of $`\Phi(\|g\|)` is
+assumed and the bound is informative exactly when its right side is finite. For a mollifier $`\rho`
+and the weak gradient $`g = \nabla u` of a Sobolev function this is the bound
+$`\int \Phi(\|\nabla(\rho \star u)\|) \le \int \Phi(\|\nabla u\|)` that makes mollification
+compatible with de la Vallée Poussin's criterion
+({name (scope := "TauCeti.MeasureTheory.Function.DeLaValleePoussin")}`MeasureTheory.Integrable.exists_convexOn_superlinear_integrable`).
 
 ## References
 
-* L. C. Evans, R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, revised edition,
+* L. C. Evans, R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, revised edition,
   Chapter 4 (mollification of Sobolev functions).
 -/
 
@@ -47,8 +52,8 @@ variable {G F : Type*} [MeasurableSpace G] [AddGroup G] [MeasurableAdd₂ G] [Me
   {μ : Measure G} [SFinite μ] [μ.IsAddRightInvariant]
   [NormedAddCommGroup F] [NormedSpace ℝ F] {Φ : ℝ → ℝ} {ρ : G → ℝ}
 
-/-- The function `t ↦ max (Φ (max t 0)) 0`, which extends the positive part `max Φ 0` of `Φ`
-restricted to `[0, ∞)` to the whole line. -/
+/-- The function {lean}`fun t => max (Φ (max t 0)) 0`, which extends the positive part
+{lean}`max Φ 0` of {lean}`Φ` restricted to $`[0, \infty)` to the whole line. -/
 private def posExt (Φ : ℝ → ℝ) (t : ℝ) : ℝ :=
   max (Φ (max t 0)) 0
 
@@ -77,9 +82,10 @@ private lemma continuous_posExt (hΦ : ConvexOn ℝ (Ici 0) Φ) (hΦm : Monotone
 
 namespace ConvexOn
 
-/-- **Jensen's inequality for convolution.** If `Φ` is convex and monotone on `[0, ∞)` and `ρ`
-is a probability kernel, then at every point `Φ(‖(ρ ⋆ g)(x)‖) ≤ ∫ ρ(t) Φ(‖g(x - t)‖) dt`, in
-extended nonnegative form. -/
+/-- *Jensen's inequality for convolution.* If {lean}`Φ` is convex and monotone on $`[0, \infty)` and
+{lean}`ρ` is a probability kernel, then at every point
+$`\Phi(\|(\rho \star g)(x)\|) \le \int \rho(t) \Phi(\|g(x - t)\|) \, dt`, in extended nonnegative
+form. -/
 theorem ofReal_map_norm_convolution_le_lintegral (hΦ : ConvexOn ℝ (Ici 0) Φ)
     (hΦm : MonotoneOn Φ (Ici 0)) (hρ0 : 0 ≤ᵐ[μ] ρ) (hρ1 : ∫ t, ρ t ∂μ = 1) {g : G → F}
     (hg : AEStronglyMeasurable g μ) (x : G) :
@@ -134,9 +140,9 @@ theorem ofReal_map_norm_convolution_le_lintegral (hΦ : ConvexOn ℝ (Ici 0) Φ)
       calc Ψ 0 = ∫ _, Ψ 0 ∂ν := by simp
         _ ≤ ∫ t, Ψ ‖h t‖ ∂ν := integral_mono (integrable_const _) hΨi fun _ => hΨm (norm_nonneg _)
 
-/-- **Convolution with a probability kernel does not increase a convex integral of the norm.**
-If `Φ` is convex and monotone on `[0, ∞)` and `ρ` is a probability kernel, then
-`∫ Φ(‖ρ ⋆ g‖) ≤ ∫ Φ(‖g‖)`, in extended nonnegative form. -/
+/-- *Convolution with a probability kernel does not increase a convex integral of the norm.*
+If {lean}`Φ` is convex and monotone on $`[0, \infty)` and {lean}`ρ` is a probability kernel, then
+$`\int \Phi(\|\rho \star g\|) \le \int \Phi(\|g\|)`, in extended nonnegative form. -/
 theorem lintegral_ofReal_map_norm_convolution_le (hΦ : ConvexOn ℝ (Ici 0) Φ)
     (hΦm : MonotoneOn Φ (Ici 0)) (hρ0 : 0 ≤ᵐ[μ] ρ) (hρ1 : ∫ t, ρ t ∂μ = 1) {g : G → F}
     (hg : AEStronglyMeasurable g μ) :

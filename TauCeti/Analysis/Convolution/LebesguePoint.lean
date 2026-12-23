@@ -15,46 +15,53 @@ import TauCeti.MeasureTheory.Covering.DensityTheorem
 import TauCeti.MeasureTheory.Integral.Average.ChangeOfVariables
 -- Proof-only: the approximate-identity estimate for dilated kernels at a Lebesgue value.
 import TauCeti.MeasureTheory.Integral.Dilation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Approximate identities at Lebesgue points
 
-Let `k` be an essentially bounded, compactly supported real or complex kernel on a
-finite-dimensional real normed space `E` with an additive Haar measure `μ`, and write
-`k_ε(y) = ε⁻ᵈ k(ε⁻¹ • y)` for its dilations, where `d` is the dimension of `E`. For a function
-`f` with values in a Banach space, integrable near `x`, suppose that `x` is a Lebesgue point of
-`f` with value `v`: the mean oscillation `⨍_{ball x r} ‖f - v‖` tends to zero as `r → 0⁺`.
-Then
+Let $`k` be an essentially bounded, compactly supported real or complex kernel on a
+finite-dimensional real normed space $`E` with an additive Haar measure $`\mu`, and write
+$`k_{\varepsilon}(y) = \varepsilon^{-d} k(\varepsilon^{-1} \cdot y)` for its dilations, where $`d`
+is the dimension of $`E`. For a function $`f` with values in a Banach space, integrable near $`x`,
+suppose that $`x` is a Lebesgue point of $`f` with value $`v`: the mean oscillation
+$`\frac{1}{\mu(\operatorname{ball}(x, r))} \int_{\operatorname{ball}(x, r)} \|f - v\| \, d\mu` tends
+to zero as $`r \to 0^+`. Then
 
-`(k_ε ⋆ f)(x) = ∫ k_ε(y) • f (x - y) dy → (∫ k) • v`   as `ε → 0⁺`.
+$`(k_{\varepsilon} \star f)(x) = \int k_{\varepsilon}(y) \cdot f(x - y) \, dy \to \left(\int k\right) \cdot v`
+as $`\varepsilon \to 0^+`.
 
-The kernel need not be nonnegative, continuous or normalized, and `f` need not be continuous at
-`x`; the value `v` is prescribed by the Lebesgue point condition, not by the representative.
+The kernel need not be nonnegative, continuous or normalized, and $`f` need not be continuous at
+$`x`; the value $`v` is prescribed by the Lebesgue point condition, not by the representative.
 Since almost every point of a locally integrable function is a Lebesgue point for open balls,
-`k_ε ⋆ f → (∫ k) • f` almost everywhere.
+$`k_{\varepsilon} \star f \to \left(\int k\right) \cdot f` almost everywhere.
 
-For a kernel bounded by `K` and supported in `ball 0 R`, the estimate
-`TauCeti.norm_integral_comp_inv_smul_smul_sub_le`, applied to `y ↦ f (x - y)`, gives
-`‖(k_ε ⋆ f)(x) - (∫ k) • v‖ ≤ K μ(ball 0 R) ⨍_{ball x (ε R)} ‖f - v‖`, since reflection about `x`
-preserves `μ` and maps `ball 0 (ε R)` onto `ball x (ε R)`.
+For a kernel bounded by $`K` and supported in $`\operatorname{ball}(0, R)`, the estimate
+{name}`TauCeti.norm_integral_comp_inv_smul_smul_sub_le`, applied to $`y \mapsto f (x - y)`, gives
+$`\left\|(k_{\varepsilon} \star f)(x) - \left(\int k\right) \cdot v\right\| \le K \mu(\operatorname{ball}(0, R)) \frac{1}{\mu(\operatorname{ball}(x, \varepsilon R))} \int_{\operatorname{ball}(x, \varepsilon R)} \|f - v\| \, d\mu`,
+since reflection about $`x` preserves $`\mu` and maps $`\operatorname{ball}(0, \varepsilon(R))` onto
+$`\operatorname{ball}(x, \varepsilon(R))`.
 
 Mathlib proves the almost everywhere convergence for normalized smooth bump functions
-(`ContDiffBump.ae_convolution_tendsto_right_of_locallyIntegrable`); here the kernel is an arbitrary
-bounded compactly supported dilation family, and convergence holds at every prescribed Lebesgue
-value.
+({name (scope := "Mathlib.Analysis.Calculus.BumpFunction.Convolution")}`ContDiffBump.ae_convolution_tendsto_right_of_locallyIntegrable`);
+here the kernel is an arbitrary bounded compactly supported dilation family, and convergence holds
+at every prescribed Lebesgue value.
 
 ## Main declarations
 
-* `TauCeti.convolution_tendsto_right_of_tendsto_average_norm_sub`: convergence of `k_ε ⋆ f` at a
-  Lebesgue point with prescribed value.
-* `TauCeti.ae_convolution_tendsto_right_of_locallyIntegrable`: almost everywhere convergence of
-  `k_ε ⋆ f` to `(∫ k) • f` for a locally integrable `f`.
+* {forward}`TauCeti.convolution_tendsto_right_of_tendsto_average_norm_sub`: convergence of
+  $`k_{\varepsilon} \star f` at a Lebesgue point with prescribed value.
+* {forward}`TauCeti.ae_convolution_tendsto_right_of_locallyIntegrable`: almost everywhere
+  convergence of $`k_{\varepsilon} \star f` to $`\left(\int k\right) \cdot f` for a locally
+  integrable $`f`.
 
 ## References
 
-* E. M. Stein and G. Weiss, *Introduction to Fourier Analysis on Euclidean Spaces*,
+* E. M. Stein and G. Weiss, _Introduction to Fourier Analysis on Euclidean Spaces_,
   Chapter I, Theorem 1.25.
-* L. Grafakos, *Classical Fourier Analysis*, Section 2.1.
+* L. Grafakos, _Classical Fourier Analysis_, Section 2.1.
 -/
 
 public section
@@ -69,11 +76,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace
   {𝕜 V : Type*} [RCLike 𝕜] [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedSpace 𝕜 V]
   [CompleteSpace V]
 
-/-- **Approximate identities converge at Lebesgue points.** Let `k` be an essentially bounded,
-compactly supported real or complex kernel, and let `f` be integrable near `x`. If `x` is a
-Lebesgue point of `f` with value `v`, in the sense that `⨍_{ball x r} ‖f - v‖ → 0` as `r → 0⁺`,
-then the convolutions of `f` with the dilations `k_ε(y) = ε⁻ᵈ k(ε⁻¹ • y)` converge at `x` to
-`(∫ k) • v` as `ε → 0⁺`. -/
+/-- *Approximate identities converge at Lebesgue points.* Let {lean}`k` be an essentially bounded,
+compactly supported real or complex kernel, and let {lean}`f` be integrable near {lean}`x`. If
+{lean}`x` is a Lebesgue point of {lean}`f` with value {lean}`v`, in the sense that
+$`\frac{1}{\mu(\operatorname{ball}(x, r))} \int_{\operatorname{ball}(x, r)} \|f - v\| \, d\mu \to 0`
+as $`r \to 0^+`, then the convolutions of {lean}`f` with the dilations
+$`k_{\varepsilon}(y) = \varepsilon^{-d} k(\varepsilon^{-1} \cdot y)` converge at {lean}`x` to
+{lean}`(∫ y, k y ∂μ) • v` as $`\varepsilon \to 0^+`. -/
 theorem convolution_tendsto_right_of_tendsto_average_norm_sub (k : E → 𝕜)
     (hk : AEStronglyMeasurable k μ) (hk_supp : HasCompactSupport k) {K : ℝ}
     (hkK : ∀ᵐ y ∂μ, ‖k y‖ ≤ K) {f : E → V} {x : E} (hf : IntegrableAtFilter f (𝓝 x) μ) {v : V}
@@ -104,10 +113,11 @@ theorem convolution_tendsto_right_of_tendsto_average_norm_sub (k : E → 𝕜)
   simp_rw [convolution_def, lsmul_apply]
   exact tendsto_integral_comp_inv_smul_smul_of_tendsto_average_norm_sub k hk hk_supp hkK hg hv'
 
-/-- **Approximate identities converge almost everywhere.** Let `k` be an essentially bounded,
-compactly supported real or complex kernel and `f` a locally integrable function. Then for almost
-every `x`, the convolutions of `f` with the dilations `k_ε(y) = ε⁻ᵈ k(ε⁻¹ • y)` converge at `x`
-to `(∫ k) • f x` as `ε → 0⁺`. -/
+/-- *Approximate identities converge almost everywhere.* Let {lean}`k` be an essentially bounded,
+compactly supported real or complex kernel and {lean}`f` a locally integrable function. Then for
+almost every $`x`, the convolutions of {lean}`f` with the dilations
+$`k_{\varepsilon}(y) = \varepsilon^{-d} k(\varepsilon^{-1} \cdot y)` converge at $`x` to
+$`\left(\int k\right) \cdot f(x)` as $`\varepsilon \to 0^+`. -/
 theorem ae_convolution_tendsto_right_of_locallyIntegrable (k : E → 𝕜)
     (hk : AEStronglyMeasurable k μ) (hk_supp : HasCompactSupport k) {K : ℝ}
     (hkK : ∀ᵐ y ∂μ, ‖k y‖ ≤ K) {f : E → V} (hf : LocallyIntegrable f μ) :

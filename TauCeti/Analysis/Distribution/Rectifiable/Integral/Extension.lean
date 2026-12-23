@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Distribution.Rectifiable.Integral.Basic
 import TauCeti.Analysis.Distribution.CutoffPushforward
 
+set_option doc.verso true
+
 /-!
 # Extension by zero of compactly supported integral currents
 
@@ -16,13 +18,13 @@ The extension is integral, has the original support, and restricts to the given 
 Support preservation lets an integral competitor on a smaller open domain serve as a competitor
 on the larger domain, as needed to pass local mass minimality to smaller open domains.
 
-The extension is the identity case of `TestFunction.cutoffPullbackCLM`.
-`Distribution.dsupport_comp_cutoffPullbackCLM_subset` controls its support, while
-`ContinuousLinearMap.comp_cutoffPullbackCLM_comp_extDerivCLM` identifies its boundary as the same
-extension of the original boundary. Integer rectifiability follows from
-`Distribution.IsIntegerRectifiable.comp_cutoffPullbackCLM_id`, using
-`Distribution.ae_eq_zero_off_dsupport_frameCurrent` to restrict the frame multiplicity to the
-original support.
+The extension is the identity case of {name}`TestFunction.cutoffPullbackCLM`.
+{name}`Distribution.dsupport_comp_cutoffPullbackCLM_subset` controls its support, while
+{name}`ContinuousLinearMap.comp_cutoffPullbackCLM_comp_extDerivCLM` identifies its boundary as the
+same extension of the original boundary. Integer rectifiability follows from
+{name}`Distribution.IsIntegerRectifiable.comp_cutoffPullbackCLM_id`, using
+{name (scope := "TauCeti.Analysis.Distribution.Rectifiable.Mass")}`Distribution.ae_eq_zero_off_dsupport_frameCurrent`
+to restrict the frame multiplicity to the original support.
 -/
 
 public section

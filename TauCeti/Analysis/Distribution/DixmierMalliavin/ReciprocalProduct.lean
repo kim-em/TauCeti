@@ -11,6 +11,8 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 
+set_option doc.verso true
+
 /-!
 # The reciprocal quadratic product on the real line
 
@@ -36,7 +38,7 @@ open Filter MeasureTheory Set Topology
 
 namespace TauCeti.DixmierMalliavin
 
-/-- The real-axis reciprocal quadratic product with coefficient sequence `w`. -/
+/-- The real-axis reciprocal quadratic product with coefficient sequence {lean}`w`. -/
 public noncomputable def reciprocalQuadraticProduct (w : ℕ → ℝ) (x : ℝ) : ℝ :=
   (∏' j, (1 + w j * x ^ 2))⁻¹
 

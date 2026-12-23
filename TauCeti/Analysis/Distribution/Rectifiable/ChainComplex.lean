@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Distribution.Rectifiable.Integral.Basic
 public import Mathlib.Algebra.Homology.HomologicalComplexAbelian
 public import Mathlib.Algebra.Category.ModuleCat.Abelian
 
+set_option doc.verso true
+
 /-!
 # Supported and relative integral-current chains
 
@@ -16,7 +18,7 @@ In an open subset of a Euclidean space, compactly supported integral currents wi
 distributional support in a set form an integral chain complex. The relative complex
 is the quotient by the chains supported in the smaller set. The boundary is
 precomposition by the exterior derivative, in the convention of Federer and Fleming,
-*Normal and integral currents*.
+_Normal and integral currents_.
 -/
 
 public noncomputable section
@@ -31,7 +33,7 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
 
 variable (A K : Set V)
 
-/-- Compactly supported integral currents whose distributional support lies in `K`. -/
+/-- Compactly supported integral currents whose distributional support lies in {lean}`K`. -/
 def compactlySupportedIntegralCurrentsSupported (k : ℕ) :
     AddSubgroup (𝓓(Ω, V [⋀^Fin k]→L[ℝ] ℝ) →L[ℝ] ℝ) where
   carrier := {T | T ∈ compactlySupportedIntegralCurrents Ω k ∧ dsupport T ⊆ K}
@@ -87,7 +89,7 @@ theorem compactlySupportedIntegralCurrentsSupportedBoundary_apply_coe (k : ℕ)
   unfold compactlySupportedIntegralCurrentsSupportedBoundary
   rfl
 
-/-- The chain complex of compactly supported integral currents supported in `K`. -/
+/-- The chain complex of compactly supported integral currents supported in {lean}`K`. -/
 @[expose]
 def compactlySupportedIntegralCurrentChainComplex : ChainComplex (ModuleCat ℤ) ℕ :=
   ChainComplex.of
@@ -205,7 +207,7 @@ instance mono_compactlySupportedIntegralCurrentChainInclusion (hAK : A ⊆ K) :
   apply (ModuleCat.mono_iff_injective _).2
   exact compactlySupportedIntegralCurrentsSupportedInclusion_injective Ω A K hAK k
 
-/-- The quotient of currents supported in `K` by currents supported in `A`. -/
+/-- The quotient of currents supported in {lean}`K` by currents supported in {lean}`A`. -/
 abbrev relativeCompactlySupportedIntegralCurrentChainComplex (hAK : A ⊆ K) :
     ChainComplex (ModuleCat ℤ) ℕ :=
   cokernel (compactlySupportedIntegralCurrentChainInclusion Ω A K hAK)

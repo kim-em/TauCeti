@@ -7,60 +7,66 @@ module
 
 public import TauCeti.Analysis.Convex.MongeAmpere.Engulfing
 import Mathlib.MeasureTheory.Covering.Vitali
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Vitali covering lemma for sections of Monge–Ampère solutions
 
-Let `E` be a real inner product space of finite dimension `n` with an additive Haar measure
-`μ`, and let `u` be convex on an open set `Ω` with `λ μ ≤ MA_u ≤ Λ μ` on `Ω`, where `MA_u` is the
-Aleksandrov Monge–Ampère measure of `u` and `0 < λ`. Write
-`S(x, h) = {y ∈ Ω | u y < u x + ℓ (y - x) + h}` for the section of `u` at `x` with a supporting
-slope `ℓ` and height `h`, and `θ = 1 + C Λ / λ` for the engulfing constant of
-`TauCeti.exists_convexSection_subset_convexSection`.
+Let $`E` be a real inner product space of finite dimension $`n` with an additive Haar measure
+$`\mu`, and let $`u` be convex on an open set $`\Omega` with
+$`\lambda \mu \le \operatorname{MA}_u \le \Lambda \mu` on $`\Omega`, where $`\operatorname{MA}_u` is
+the Aleksandrov Monge–Ampère measure of $`u` and $`0 < \lambda`. Write
+$`S(x, h) = \{y \in \Omega \mid u(y) < u(x) + \ell(y - x) + h\}` for the section of $`u` at $`x`
+with a supporting slope $`\mathcal{l}` and height $`h`, and $`\theta = 1 + C \Lambda / \lambda` for
+the engulfing constant of {name}`TauCeti.exists_convexSection_subset_convexSection`.
 
 In Caffarelli's regularity theory, sections play the role of balls. This file proves the two
 properties of balls that a covering argument uses.
 
-* **Swallowing.** If two sections `S(x, h)` and `S(y, k)` meet and `h ≤ 2 k`, then
-  `S(x, h) ⊆ S(y, 2 θ² k)`. Applying the engulfing property at `x`, at `y` and at a common point
-  `z`, with a supporting slope at `z` given by `ConvexOn.exists_forall_add_inner_le`, gives
-  `S(x, h) ⊆ S(z, θ h) ⊆ S(z, 2 θ k) ⊆ S(y, 2 θ² k)`.
-* **Doubling.** For `K ≥ 1`, `μ(S(x, K h)) ≤ √(C K^n Λ / λ) μ(S(x, h))`, from the volume
-  estimates `λ μ(S(x, K h))² ≤ C (K h)^n` and `hⁿ ≤ C Λ μ(S(x, h))²`.
+* *Swallowing.* If two sections $`S(x, h)` and $`S(y, k)` meet and $`h \le 2 k`, then
+  $`S(x, h) \subseteq S(y, 2 \theta^2 k)`. Applying the engulfing property at $`x`, at $`y` and at a
+  common point $`z`, with a supporting slope at $`z` given by
+  {name}`ConvexOn.exists_forall_add_inner_le`, gives
+  $`S(x, h) \subseteq S(z, \theta h) \subseteq S(z, 2 \theta k) \subseteq S(y, 2 \theta^2 k)`.
+* *Doubling.* For $`K \ge 1`, $`\mu(S(x, K h)) \le \sqrt{C K^n \Lambda / \lambda}\, \mu(S(x, h))`,
+  from the volume estimates $`\lambda \mu(S(x, K h))^2 \le C (K h)^n` and
+  $`h^n \le C \Lambda \mu(S(x, h))^2`.
 
-Every application of engulfing needs a section of larger height whose closure lies inside `Ω`.
-This *localization* is a hypothesis here: all sections of height `H` centred in a set `D` are
-bounded with closure in `Ω`, and the sections of the family lie in `D`, with heights small
-compared with `H`. This is the situation of the interior theory of strictly convex solutions,
-whose sections of small height centred in a compact subset of `Ω` are compactly contained in
-`Ω`; that localization property is not proved here.
+Every application of engulfing needs a section of larger height whose closure lies inside $`\Omega`.
+This _localization_ is a hypothesis here: all sections of height $`H` centred in a set $`D` are
+bounded with closure in $`\Omega`, and the sections of the family lie in $`D`, with heights small
+compared with $`H`. This is the situation of the interior theory of strictly convex solutions,
+whose sections of small height centred in a compact subset of $`\Omega` are compactly contained in
+$`\Omega`; that localization property is not proved here.
 
-With the abstract Vitali lemma `Vitali.exists_disjoint_subfamily_covering_enlargement`,
-swallowing gives the **Vitali covering lemma for sections**: from every family of such sections
-one can extract a countable disjoint subfamily such that each section of the family lies in the
-`2 θ²`-enlargement of a section of the subfamily. With doubling, the union of the family then has
-measure at most a constant multiple, depending only on `E`, `μ` and `Λ / λ`, of the measure of
-the union of the disjoint subfamily.
+With the abstract Vitali lemma {name}`Vitali.exists_disjoint_subfamily_covering_enlargement`,
+swallowing gives the *Vitali covering lemma for sections*: from every family of such sections one
+can extract a countable disjoint subfamily such that each section of the family lies in the
+$`2 \theta^2`-enlargement of a section of the subfamily. With doubling, the union of the family then
+has measure at most a constant multiple, depending only on $`E`, $`\mu` and $`\Lambda / \lambda`, of
+the measure of the union of the disjoint subfamily.
 
 ## Main statements
 
-* `TauCeti.exists_convexSection_subset_convexSection_of_nonempty_inter` — intersecting sections
-  of comparable heights swallow each other;
-* `TauCeti.exists_measure_convexSection_le_sqrt_mul` — the doubling property of sections;
-* `TauCeti.exists_countable_pairwiseDisjoint_convexSection` — the Vitali covering lemma for
+* {forward}`TauCeti.exists_convexSection_subset_convexSection_of_nonempty_inter` — intersecting
+  sections of comparable heights swallow each other;
+* {forward}`TauCeti.exists_measure_convexSection_le_sqrt_mul` — the doubling property of sections;
+* {forward}`TauCeti.exists_countable_pairwiseDisjoint_convexSection` — the Vitali covering lemma for
   sections;
-* `TauCeti.exists_countable_pairwiseDisjoint_convexSection_measure_le` — its measure form.
+* {forward}`TauCeti.exists_countable_pairwiseDisjoint_convexSection_measure_le` — its measure form.
 
 ## References
 
-* L. A. Caffarelli, *Some regularity properties of solutions of Monge Ampère equation*, Comm.
+* L. A. Caffarelli, _Some regularity properties of solutions of Monge Ampère equation_, Comm.
   Pure Appl. Math. 44 (1991), 965–969.
-* L. A. Caffarelli, *Interior `W^{2,p}` estimates for solutions of the Monge–Ampère equation*,
+* L. A. Caffarelli, _Interior $`W^{2,p}` estimates for solutions of the Monge–Ampère equation_,
   Ann. of Math. 131 (1990), 135–150, for covering arguments with sections.
-* C. E. Gutiérrez, *The Monge–Ampère Equation*, 2nd ed., Progress in Nonlinear Differential
+* C. E. Gutiérrez, _The Monge–Ampère Equation_, 2nd ed., Progress in Nonlinear Differential
   Equations and Their Applications 89, Birkhäuser, 2016, §3.3 (engulfing) and the covering
-  lemmas for sections used in its `W^{2,p}` estimates.
-* A. Figalli, *The Monge–Ampère Equation and Its Applications*, Zurich Lectures in Advanced
+  lemmas for sections used in its $`W^{2,p}` estimates.
+* A. Figalli, _The Monge–Ampère Equation and Its Applications_, Zurich Lectures in Advanced
   Mathematics, EMS, 2017, Chapter 4.
 -/
 
@@ -77,7 +83,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E] (μ : Measure E) [μ.IsAddHaarMeasure]
 
 /-- Doubling of sections in dimension zero: a section of positive height is the whole space, and
-`λ ≤ Λ` because both bounds hold on `Ω = univ`, so the constant `1` works. -/
+$`\lambda \le \Lambda` because both bounds hold on {lean}`Ω = univ`, so the constant $`1` works. -/
 private theorem measure_convexSection_le_of_subsingleton [Subsingleton E] {Ω : Set E}
     [DecidablePred (· ∈ Ω)] {u : E → ℝ} {x : E} {ℓ : E →ₗ[ℝ] ℝ} {h : ℝ} {K lam Lam : ℝ≥0}
     (hx : x ∈ Ω) (hℓ : ∀ y ∈ Ω, u x + (ℓ y - ℓ x) ≤ u y) (hlam : 0 < lam)
@@ -106,11 +112,13 @@ private theorem measure_convexSection_le_of_subsingleton [Subsingleton E] {Ω : 
         simp only [finrank_zero_of_subsingleton, pow_zero, one_mul]
         exact_mod_cast NNReal.one_le_sqrt.2 ((one_le_div hlam).2 (ENNReal.coe_le_coe.1 hle))
 
-/-- **Doubling of sections.** There is a constant `C`, depending only on `E` and `μ`, with the
-following property. Let `u` be convex on an open set `Ω`, with `λ μ ≤ MA_u ≤ Λ μ` on `Ω` for the
-Monge–Ampère measure of `u` extended by `⊤` off `Ω` and `0 < λ`, let `ℓ` be a supporting slope of
-`u` at `x ∈ Ω`, and let `K ≥ 1`. If the section `S(x, K h)` is bounded with closure inside `Ω`,
-then `μ(S(x, K h)) ≤ √(C K^n Λ / λ) μ(S(x, h))`, where `n = finrank ℝ E`. -/
+/-- *Doubling of sections.* There is a constant $`C`, depending only on {lean}`E` and {lean}`μ`,
+with the following property. Let $`u` be convex on an open set $`\Omega`, with
+$`\lambda \mu \le \operatorname{MA}_u \le \Lambda \mu` on $`\Omega` for the Monge–Ampère measure of
+$`u` extended by $`\top` off $`\Omega` and $`0 < \lambda`, let $`\mathcal{l}` be a supporting slope
+of $`u` at $`x \in \Omega`, and let $`K \ge 1`. If the section $`S(x, K h)` is bounded with closure
+inside $`\Omega`, then $`\mu(S(x, K h)) \le \sqrt{C K^n \Lambda / \lambda}\, \mu(S(x, h))`, where
+$`n = \operatorname{finrank}(\mathbb{R}, E)`. -/
 theorem exists_measure_convexSection_le_sqrt_mul :
     ∃ C : ℝ≥0, ∀ (Ω : Set E) [DecidablePred (· ∈ Ω)] (u : E → ℝ) (x : E) (ℓ : E →ₗ[ℝ] ℝ)
       (h : ℝ) (K lam Lam : ℝ≥0), IsOpen Ω → ConvexOn ℝ Ω u → x ∈ Ω →
@@ -168,13 +176,15 @@ theorem exists_measure_convexSection_le_sqrt_mul :
             one_mul]
       _ ≤ _ := by gcongr
 
-/-- **Intersecting sections swallow each other.** There is a constant `C`, depending only on `E`
-and `μ`, with the following property. Let `u` be convex on an open set `Ω`, with
-`λ μ ≤ MA_u ≤ Λ μ` on `Ω` for the Monge–Ampère measure of `u` extended by `⊤` off `Ω` and
-`0 < λ`, and write `θ = 1 + C Λ / λ`. Suppose that every section of height `H` centred at a point
-of `D`, with any supporting slope, is bounded with closure inside `Ω`. Let `ℓ` and `m` be
-supporting slopes of `u` at `x, y ∈ Ω`, with `S(x, h) ⊆ D` and `y ∈ D`. If `S(x, h)` meets
-`S(y, k)`, `h ≤ 2 k` and `4 θ k ≤ H`, then `S(x, h) ⊆ S(y, 2 θ² k)`. -/
+/-- *Intersecting sections swallow each other.* There is a constant $`C`, depending only on
+{lean}`E` and {lean}`μ`, with the following property. Let $`u` be convex on an open set $`\Omega`,
+with $`\lambda \mu \le \operatorname{MA}_u \le \Lambda \mu` on $`\Omega` for the Monge–Ampère
+measure of $`u` extended by $`\top` off $`\Omega` and $`0 < \lambda`, and write
+$`\theta = 1 + C \Lambda / \lambda`. Suppose that every section of height $`H` centred at a point of
+$`D`, with any supporting slope, is bounded with closure inside $`\Omega`. Let $`\mathcal{l}` and
+$`m` be supporting slopes of $`u` at $`x, y \in \Omega`, with $`S(x, h) \subseteq D` and $`y \in D`.
+If $`S(x, h)` meets $`S(y, k)`, $`h \le 2 k` and $`4 \theta k \le H`, then
+$`S(x, h) \subseteq S(y, 2 \theta^2 k)`. -/
 theorem exists_convexSection_subset_convexSection_of_nonempty_inter :
     ∃ C : ℝ≥0, ∀ (Ω : Set E) [DecidablePred (· ∈ Ω)] (u : E → ℝ) (D : Set E) (H : ℝ)
       (lam Lam : ℝ≥0) (x y : E) (ℓ m : E →ₗ[ℝ] ℝ) (h k : ℝ), IsOpen Ω → ConvexOn ℝ Ω u →
@@ -223,15 +233,16 @@ theorem exists_convexSection_subset_convexSection_of_nonempty_inter :
   rw [show θ * (2 * θ * k) = 2 * θ ^ 2 * k by ring] at e₃
   exact e₁.trans ((convexSection_mono_height (by nlinarith)).trans e₃)
 
-/-- **The Vitali covering lemma for sections.** There is a constant `C`, depending only on `E`
-and `μ`, with the following property. Let `u` be convex on an open set `Ω`, with
-`λ μ ≤ MA_u ≤ Λ μ` on `Ω` for the Monge–Ampère measure of `u` extended by `⊤` off `Ω` and
-`0 < λ`, and write `θ = 1 + C Λ / λ`. Suppose that every section of height `H` centred at a point
-of `D`, with any supporting slope, is bounded with closure inside `Ω`. Consider a family of
-sections `S i = S(c i, h i)`, `i ∈ t`, with centres `c i ∈ Ω`, supporting slopes `ℓ i`, positive
-heights with `4 θ h i ≤ H`, and `S i ⊆ D`. Then there is a countable subfamily `s ⊆ t` of pairwise
-disjoint sections such that every `S i` with `i ∈ t` lies in `S(c j, 2 θ² h j)` for some
-`j ∈ s`. -/
+/-- *The Vitali covering lemma for sections.* There is a constant $`C`, depending only on {lean}`E`
+and {lean}`μ`, with the following property. Let $`u` be convex on an open set $`\Omega`, with
+$`\lambda \mu \le \operatorname{MA}_u \le \Lambda \mu` on $`\Omega` for the Monge–Ampère measure of
+$`u` extended by $`\top` off $`\Omega` and $`0 < \lambda`, and write
+$`\theta = 1 + C \Lambda / \lambda`. Suppose that every section of height $`H` centred at a point of
+$`D`, with any supporting slope, is bounded with closure inside $`\Omega`. Consider a family of
+sections $`S(i) = S(c(i), h(i))`, $`i \in t`, with centres $`c i \in \Omega`, supporting slopes
+$`\mathcal{l} i`, positive heights with $`4 \theta h i \le H`, and $`S i \subseteq D`. Then there is
+a countable subfamily $`s \subseteq t` of pairwise disjoint sections such that every $`S(i)` with
+$`i \in t` lies in $`S(c j, 2 \theta^2 h j)` for some $`j \in s`. -/
 theorem exists_countable_pairwiseDisjoint_convexSection :
     ∃ C : ℝ≥0, ∀ {ι : Type*} (Ω : Set E) [DecidablePred (· ∈ Ω)] (u : E → ℝ) (D : Set E) (H : ℝ)
       (lam Lam : ℝ≥0) (t : Set ι) (c : ι → E) (ℓ : ι → E →ₗ[ℝ] ℝ) (h : ι → ℝ), IsOpen Ω →
@@ -266,16 +277,19 @@ theorem exists_countable_pairwiseDisjoint_convexSection :
     (hc i hi) (hc j hjt) (hℓ i hi) (hℓ j hjt) (hSD i hi) (hSD j hjt (mem_convexSection_iff.2
       ⟨hc j hjt, by simpa using hh j hjt⟩)) hij hhij (hhH j hjt)⟩
 
-/-- **The Vitali covering lemma for sections, measure form.** There are constants `C` and `A`,
-depending only on `E` and `μ`, with the following property. Let `u` be convex on an open set `Ω`,
-with `λ μ ≤ MA_u ≤ Λ μ` on `Ω` for the Monge–Ampère measure of `u` extended by `⊤` off `Ω` and
-`0 < λ`, and write `θ = 1 + C Λ / λ`. Suppose that every section of height `H` centred at a point
-of `D`, with any supporting slope, is bounded with closure inside `Ω`. Consider a family of
-sections `S i = S(c i, h i)`, `i ∈ t`, with centres `c i ∈ Ω`, supporting slopes `ℓ i`, positive
-heights with `4 θ h i ≤ H` and `2 θ² h i ≤ H`, and `S i ⊆ D`. Then there is a countable subfamily
-`s ⊆ t` of pairwise disjoint sections whose union has measure at least a fixed fraction of the
-measure of the union of the whole family:
-`μ (⋃ i ∈ t, S i) ≤ √(A (2 θ²)ⁿ Λ / λ) μ (⋃ j ∈ s, S j)`, where `n = finrank ℝ E`. -/
+/-- *The Vitali covering lemma for sections, measure form.* There are constants $`C` and $`A`,
+depending only on {lean}`E` and {lean}`μ`, with the following property. Let $`u` be convex on an
+open set $`\Omega`, with $`\lambda \mu \le \operatorname{MA}_u \le \Lambda \mu` on $`\Omega` for the
+Monge–Ampère measure of $`u` extended by $`\top` off $`\Omega` and $`0 < \lambda`, and write
+$`\theta = 1 + C \Lambda / \lambda`. Suppose that every section of height $`H` centred at a point of
+$`D`, with any supporting slope, is bounded with closure inside $`\Omega`. Consider a family of
+sections $`S(i) = S(c(i), h(i))`, $`i \in t`, with centres $`c i \in \Omega`, supporting slopes
+$`\mathcal{l} i`, positive heights with $`4 \theta h i \le H` and $`2 \theta^2 h i \le H`, and
+$`S i \subseteq D`. Then there is a countable subfamily $`s \subseteq t` of pairwise disjoint
+sections whose union has measure at least a fixed fraction of the measure of the union of the whole
+family:
+$`\mu\left(\bigcup_{i \in t} S(i)\right) \le \sqrt{A (2 \theta^2)^n \Lambda / \lambda}\, \mu\left(\bigcup_{j \in s} S(j)\right)`,
+where $`n = \operatorname{finrank}(\mathbb{R}, E)`. -/
 theorem exists_countable_pairwiseDisjoint_convexSection_measure_le :
     ∃ C A : ℝ≥0, ∀ {ι : Type*} (Ω : Set E) [DecidablePred (· ∈ Ω)] (u : E → ℝ) (D : Set E)
       (H : ℝ) (lam Lam : ℝ≥0) (t : Set ι) (c : ι → E) (ℓ : ι → E →ₗ[ℝ] ℝ) (h : ι → ℝ),

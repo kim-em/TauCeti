@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Analysis.Convex.Polyhedron.Rational.Stratification.Basic
 
+set_option doc.verso true
+
 /-!
 # Common closed charts for semilinear partitions
 
@@ -16,13 +18,17 @@ in one piece of each original partition, and its closure lies in both parent
 closures. Thus closing charts commutes with refinement at the level needed to
 compare continuous extensions from the original domains.
 
-We apply `IsRationalSemilinear.exists_disjoint_intrinsicInteriors` to the
-intersections of parent pieces. Lower-dimensional cells and arbitrary real
-offsets are retained; no full-dimensionality or closedness is required.
+We apply
+{name (full := TauCeti.IsRationalSemilinear.exists_disjoint_intrinsicInteriors)}`IsRationalSemilinear.exists_disjoint_intrinsicInteriors`
+to the intersections of parent pieces. Lower-dimensional cells and arbitrary real offsets are
+retained; no full-dimensionality or closedness is required.
 
-Adapted from `Mei/Geometry/Convex/Polyhedron/Rational/Stratification/Refinement.lean` in
+Adapted from [Mei/Geometry/Convex/Polyhedron/Rational/Stratification/Refinement.lean][Refinement] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`a79c57178cc83666fc244ca6e6eeaa722e9b8bc7` (Apache 2.0).
+[a79c57178cc83666fc244ca6e6eeaa722e9b8bc7][Mei-a79c571] (Apache 2.0).
+
+[Refinement]: https://github.com/yuma-mizuno-lean/Mei/blob/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7/Mei/Geometry/Convex/Polyhedron/Rational/Stratification/Refinement.lean
+[Mei-a79c571]: https://github.com/yuma-mizuno-lean/Mei/tree/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7
 -/
 
 public section

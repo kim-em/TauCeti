@@ -13,58 +13,64 @@ import TauCeti.Geometry.MeasureTheory.Rectifiable.Subspace
 import TauCeti.Analysis.InnerProductSpace.Orthonormal.Alternating
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Function.SpecialFunctions.FrameSign
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integer-rectifiable currents
 
-A `k`-current `T` on an open subset `Ω` of a finite-dimensional real inner product space `V` is
-*integer-rectifiable* (`Distribution.IsIntegerRectifiable`) when it integrates test forms over a
-countably `k`-rectifiable set with an integer multiplicity, in the orientation of its approximate
-tangent planes:
+A $`k`-current $`T` on an open subset $`\Omega` of a finite-dimensional real inner product space
+$`V` is _integer-rectifiable_ ({forward}`Distribution.IsIntegerRectifiable`) when it integrates test
+forms over a countably $`k`-rectifiable set with an integer multiplicity, in the orientation of its
+approximate tangent planes:
 
-`T ω = ∫ θ(x) ω_x(τ(x)) dμHE[k](x)`
+$`T(\omega) = \int \theta(x)\, \omega_x(\tau(x))\, d\mu\mathrm{HE}[k](x)`
 
-(`Distribution.frameCurrent`), for a measurable integer multiplicity `θ : V → ℤ`, locally integrable
-on `Ω` for the normalized Hausdorff measure `μHE[k]`, whose support `{θ ≠ 0}` is countably
-`k`-rectifiable, and measurable orthonormal frames `τ` such that at almost every point of the
-support in `Ω` the plane spanned by `τ(x)` is an approximate tangent plane of the support: the part
-of the support outside every cone about that plane has density zero at `x`
-(`TauCeti.DensityZeroOutsideCones`). This is the class of Federer and Fleming, written `τ(M, θ, ξ)`
-by Simon, with orientation `ξ = τ₁ ∧ ⋯ ∧ τₖ`. Such a current has locally finite mass
-(`Distribution.IsIntegerRectifiable.hasLocallyFiniteMass`).
+({name}`Distribution.frameCurrent`), for a measurable integer multiplicity
+$`\theta : V \to \mathbb{Z}`, locally integrable on $`\Omega` for the normalized Hausdorff measure
+$`\mu\mathrm{HE}[k]`, whose support $`\{\theta \ne 0\}` is countably $`k`-rectifiable, and
+measurable orthonormal frames $`\tau` such that at almost every point of the support in $`\Omega`
+the plane spanned by $`\tau(x)` is an approximate tangent plane of the support: the part of the
+support outside every cone about that plane has density zero at $`x`
+({name}`TauCeti.DensityZeroOutsideCones`). This is the class of Federer and Fleming, written
+$`\tau(M, \theta, \xi)` by Simon, with orientation $`\xi = \tau_1 \land \cdots \land \tau_k`. Such a
+current has locally finite mass ({forward}`Distribution.IsIntegerRectifiable.hasLocallyFiniteMass`).
 
-The integer-rectifiable currents form an additive subgroup of the real `k`-currents on `Ω`
-(`Distribution.integerRectifiableCurrents`), although they are not a real vector space. The point
-is closure under addition. At almost every point where the supports of two such currents meet,
+The integer-rectifiable currents form an additive subgroup of the real $`k`-currents on $`\Omega`
+({forward}`Distribution.integerRectifiableCurrents`), although they are not a real vector space. The
+point is closure under addition. At almost every point where the supports of two such currents meet,
 their approximate tangent planes agree, since an approximate tangent plane of the union of the
 supports is one of each support, and approximate tangent planes are unique almost everywhere
-(`TauCeti.CountablyRectifiable.ae_densityZeroOutsideCones_union`, for sets of locally finite
-measure in `Ω`). There the two orthonormal frames span the same plane, so they differ by an
-orthogonal change of frame of determinant `±1`, and the sum is the frame current of the first frame
-with multiplicity `θ₁ ± θ₂`.
+({name}`TauCeti.CountablyRectifiable.ae_densityZeroOutsideCones_union`, for sets of locally finite
+measure in $`\Omega`). There the two orthonormal frames span the same plane, so they differ by an
+orthogonal change of frame of determinant $`\pm1`, and the sum is the frame current of the first
+frame with multiplicity $`\theta_1 \pm \theta_2`.
 
 The basic examples are carried by affine planes. An integer multiplicity vanishing off an affine
-plane `x₀ + span e` of an orthonormal family `e`, with the constant frame `e`, gives an
-integer-rectifiable current (`Distribution.isIntegerRectifiable_frameCurrent_of_sub_mem_span`): the
-plane is the approximate tangent plane at each point of the support. For example the integration
-current `[[Ω]]` of the open set in top degree is integer-rectifiable
-(`Distribution.isIntegerRectifiable_integrationCurrent`), with multiplicity one on `Ω` and a
-constant orthonormal frame.
+plane $`x_0 + \operatorname{span}(e)` of an orthonormal family $`e`, with the constant frame $`e`,
+gives an integer-rectifiable current
+({forward}`Distribution.isIntegerRectifiable_frameCurrent_of_sub_mem_span`): the plane is the
+approximate tangent plane at each point of the support. For example the integration current
+$`[[\Omega]]` of the open set in top degree is integer-rectifiable
+({forward}`Distribution.isIntegerRectifiable_integrationCurrent`), with multiplicity one on
+$`\Omega` and a constant orthonormal frame.
 
 ## Main declarations
 
-* `Distribution.IsIntegerRectifiable`: integer-rectifiable currents.
-* `Distribution.integerRectifiableCurrents`: their additive subgroup.
-* `Distribution.isIntegerRectifiable_frameCurrent_of_sub_mem_span`: currents carried by an affine
-  plane with a constant frame.
-* `Distribution.isIntegerRectifiable_integrationCurrent`: the integration current of an open set.
+* {forward}`Distribution.IsIntegerRectifiable`: integer-rectifiable currents.
+* {forward}`Distribution.integerRectifiableCurrents`: their additive subgroup.
+* {forward}`Distribution.isIntegerRectifiable_frameCurrent_of_sub_mem_span`: currents carried by an
+  affine plane with a constant frame.
+* {forward}`Distribution.isIntegerRectifiable_integrationCurrent`: the integration current of an
+  open set.
 
 ## References
 
-* H. Federer, *Geometric Measure Theory*, §4.1.24 and §4.1.28 (rectifiable currents).
-* H. Federer and W. H. Fleming, *Normal and integral currents*, Ann. of Math. **72** (1960),
+* H. Federer, _Geometric Measure Theory_, §4.1.24 and §4.1.28 (rectifiable currents).
+* H. Federer and W. H. Fleming, _Normal and integral currents_, Ann. of Math. *72* (1960),
   458–520.
-* L. Simon, *Introduction to Geometric Measure Theory*, Chapter 6, §3 (integer multiplicity
+* L. Simon, _Introduction to Geometric Measure Theory_, Chapter 6, §3 (integer multiplicity
   rectifiable currents).
 -/
 
@@ -82,12 +88,13 @@ open TauCeti
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   [MeasurableSpace V] [BorelSpace V] {Ω : Opens V} {n : ℕ∞} {k : ℕ}
 
-/-- A `k`-current on `Ω` is **integer-rectifiable** when it is the frame current
-`ω ↦ ∫ θ(x) ω_x(τ(x)) dμHE[k](x)` of a measurable integer multiplicity `θ`, locally integrable on
-`Ω`, whose support `{θ ≠ 0}` is countably `k`-rectifiable, with measurable frames `τ`, orthonormal
-on the support, such that at almost every point of the support in `Ω` the support has density zero
-outside every cone about the plane spanned by `τ(x)`: that plane is the approximate tangent plane
-of the support, oriented by the frame. -/
+/-- A {lean}`k`-current on {lean}`Ω` is *integer-rectifiable* when it is the frame current
+$`\omega \mapsto \int \theta(x)\, \omega_x(\tau(x))\, d\mu\mathrm{HE}[k](x)` of a measurable integer
+multiplicity $`\theta`, locally integrable on {lean}`Ω`, whose support $`\{\theta \ne 0\}` is
+countably {lean}`k`-rectifiable, with measurable frames $`\tau`, orthonormal on the support, such
+that at almost every point of the support in {lean}`Ω` the support has density zero outside every
+cone about the plane spanned by $`\tau(x)`: that plane is the approximate tangent plane of the
+support, oriented by the frame. -/
 def IsIntegerRectifiable (T : 𝓓^{n}(Ω, V [⋀^Fin k]→L[ℝ] ℝ) →L[ℝ] ℝ) : Prop :=
   ∃ (θ : V → ℤ) (τ : V → Fin k → V), Measurable θ ∧ Measurable τ ∧
     CountablyRectifiable k {x | θ x ≠ 0} ∧ LocallyIntegrableOn (fun x ↦ (θ x : ℝ)) Ω μHE[k] ∧
@@ -96,7 +103,7 @@ def IsIntegerRectifiable (T : 𝓓^{n}(Ω, V [⋀^Fin k]→L[ℝ] ℝ) →L[ℝ]
       DensityZeroOutsideCones k {x | θ x ≠ 0} x (Submodule.span ℝ (range (τ x)))) ∧
     T = frameCurrent (fun x ↦ (θ x : ℝ)) τ
 
-/-- Unfolding `Distribution.IsIntegerRectifiable` into its multiplicity and frame data. -/
+/-- Unfolding {name}`Distribution.IsIntegerRectifiable` into its multiplicity and frame data. -/
 theorem isIntegerRectifiable_iff {T : 𝓓^{n}(Ω, V [⋀^Fin k]→L[ℝ] ℝ) →L[ℝ] ℝ} :
     IsIntegerRectifiable T ↔ ∃ (θ : V → ℤ) (τ : V → Fin k → V), Measurable θ ∧ Measurable τ ∧
       CountablyRectifiable k {x | θ x ≠ 0} ∧ LocallyIntegrableOn (fun x ↦ (θ x : ℝ)) Ω μHE[k] ∧
@@ -150,8 +157,8 @@ theorem IsIntegerRectifiable.comp_monoCLM {T : 𝓓^{n}(Ω, V [⋀^Fin k]→L[�
   exact fun x hx ↦ hτo x (by exact_mod_cast hx)
 
 omit [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] in
-/-- A sum `θ₁ + ε θ₂` of locally integrable multiplicities with a measurable sign `ε` is locally
-integrable. -/
+/-- A sum $`\theta_1 + \varepsilon \theta_2` of locally integrable multiplicities with a measurable
+sign {lean}`ε` is locally integrable. -/
 private theorem locallyIntegrableOn_add_mul {θ₁ θ₂ ε : V → ℤ}
     (hθ₁ : LocallyIntegrableOn (fun x ↦ (θ₁ x : ℝ)) Ω μHE[k])
     (hθ₂ : LocallyIntegrableOn (fun x ↦ (θ₂ x : ℝ)) Ω μHE[k]) (hεm : Measurable ε)
@@ -165,9 +172,10 @@ private theorem locallyIntegrableOn_add_mul {θ₁ θ₂ ε : V → ℤ}
   simp
 
 omit [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] in
-/-- The pointwise identity behind the addition of frame currents: the multiplicity `θ₁ + e θ₂` on
-the frame equal to `τ₁` where `θ₁ ≠ 0` and to `τ₂` elsewhere pairs with a form as the sum of the two
-pairings, provided `τ₂` is `e` times that frame on the form where `θ₂ ≠ 0`. -/
+/-- The pointwise identity behind the addition of frame currents: the multiplicity
+$`\theta_1 + e \theta_2` on the frame equal to {lean}`τ₁` where $`\theta_1 \ne 0` and to {lean}`τ₂`
+elsewhere pairs with a form as the sum of the two pairings, provided {lean}`τ₂` is {lean}`e` times
+that frame on the form where $`\theta_2 \ne 0`. -/
 private theorem intCast_add_mul_mul_apply_ite {θ₁ θ₂ e : ℤ} {τ₁ τ₂ : Fin k → V}
     (ω : V [⋀^Fin k]→L[ℝ] ℝ) (h : θ₂ ≠ 0 → (e : ℝ) * ω (if θ₁ ≠ 0 then τ₁ else τ₂) = ω τ₂) :
     ((θ₁ + e * θ₂ : ℤ) : ℝ) * ω (if θ₁ ≠ 0 then τ₁ else τ₂) = θ₁ * ω τ₁ + θ₂ * ω τ₂ := by
@@ -181,10 +189,11 @@ private theorem intCast_add_mul_mul_apply_ite {θ₁ θ₂ e : ℤ} {τ₁ τ₂
     push_cast
     ring
 
-/-- **Integer-rectifiable currents are closed under addition.** At almost every common point of
-the two supports in `Ω`, the two frames span the same approximate tangent plane, so they differ by
-an orthogonal change of frame, of determinant `ε = ±1`; the sum is the frame current of the first
-frame on the first support and of the second frame elsewhere, with multiplicity `θ₁ + ε θ₂`. -/
+/-- *Integer-rectifiable currents are closed under addition.* At almost every common point of the
+two supports in {lean}`Ω`, the two frames span the same approximate tangent plane, so they differ by
+an orthogonal change of frame, of determinant $`\varepsilon = \pm1`; the sum is the frame current of
+the first frame on the first support and of the second frame elsewhere, with multiplicity
+$`\theta_1 + \varepsilon \theta_2`. -/
 theorem IsIntegerRectifiable.add {T₁ T₂ : 𝓓^{n}(Ω, V [⋀^Fin k]→L[ℝ] ℝ) →L[ℝ] ℝ}
     (h₁ : IsIntegerRectifiable T₁) (h₂ : IsIntegerRectifiable T₂) :
     IsIntegerRectifiable (T₁ + T₂) := by
@@ -242,8 +251,8 @@ theorem IsIntegerRectifiable.add {T₁ T₂ : 𝓓^{n}(Ω, V [⋀^Fin k]→L[ℝ
       exact intCast_add_mul_mul_apply_ite ω fun h2 ↦ hx hxΩ h2 ω
 
 variable (Ω n k) in
-/-- The **integer-rectifiable currents** of degree `k` on `Ω`, an additive subgroup of the real
-`k`-currents (`Distribution.IsIntegerRectifiable`). -/
+/-- The *integer-rectifiable currents* of degree {lean}`k` on {lean}`Ω`, an additive subgroup of the
+real {lean}`k`-currents ({name}`Distribution.IsIntegerRectifiable`). -/
 def integerRectifiableCurrents : AddSubgroup (𝓓^{n}(Ω, V [⋀^Fin k]→L[ℝ] ℝ) →L[ℝ] ℝ) where
   carrier := {T | IsIntegerRectifiable T}
   zero_mem' := isIntegerRectifiable_zero
@@ -269,11 +278,11 @@ theorem IsIntegerRectifiable.nsmul {T : 𝓓^{n}(Ω, V [⋀^Fin k]→L[ℝ] ℝ)
   mem_integerRectifiableCurrents.mp
     ((integerRectifiableCurrents Ω n k).nsmul_mem (mem_integerRectifiableCurrents.mpr hT) m)
 
-/-- **A current carried by an affine plane is integer-rectifiable.** If an integer multiplicity
-`θ`, measurable and locally integrable on `Ω`, vanishes off the affine plane `x₀ + span e` of an
-orthonormal family `e : Fin k → V`, then its frame current with the constant frame `e` is
-integer-rectifiable: the support lies in a `k`-dimensional affine plane, which is its approximate
-tangent plane at each of its points. -/
+/-- *A current carried by an affine plane is integer-rectifiable.* If an integer multiplicity
+{lean}`θ`, measurable and locally integrable on {lean}`Ω`, vanishes off the affine plane
+$`x_0 + \operatorname{span}(e)` of an orthonormal family {lean}`e : Fin k → V`, then its frame
+current with the constant frame {lean}`e` is integer-rectifiable: the support lies in a
+{lean}`k`-dimensional affine plane, which is its approximate tangent plane at each of its points. -/
 theorem isIntegerRectifiable_frameCurrent_of_sub_mem_span {θ : V → ℤ} {e : Fin k → V}
     (he : Orthonormal ℝ e) (x₀ : V) (hθm : Measurable θ)
     (hθ : LocallyIntegrableOn (fun x ↦ (θ x : ℝ)) Ω μHE[k])
@@ -291,10 +300,10 @@ theorem isIntegerRectifiable_frameCurrent_of_sub_mem_span {θ : V → ℤ} {e : 
     exact h.mono fun x hx ↦ ⟨x - x₀, hθe x hx, sub_add_cancel x x₀⟩
   · simpa using P.sub_mem (hθe z hz) (hθe x hx)
 
-/-- **The integration current of an open set is integer-rectifiable.** In top degree `m`, for an
-orthonormal basis `b`, the integration current `[[Ω]]` for the orientation of `b` is the frame
-current of the multiplicity one on `Ω` and the constant frame `b`; the approximate tangent plane is
-the whole space. -/
+/-- *The integration current of an open set is integer-rectifiable.* In top degree {lean}`m`, for an
+orthonormal basis {lean}`b`, the integration current $`[[\Omega]]` for the orientation of {lean}`b`
+is the frame current of the multiplicity one on {lean}`Ω` and the constant frame {lean}`b`; the
+approximate tangent plane is the whole space. -/
 theorem isIntegerRectifiable_integrationCurrent {m : ℕ} (b : OrthonormalBasis (Fin m) ℝ V) :
     IsIntegerRectifiable
       (b.toBasis.orientation.integrationCurrent Ω : 𝓓^{n}(Ω, V [⋀^Fin m]→L[ℝ] ℝ) →L[ℝ] ℝ) := by

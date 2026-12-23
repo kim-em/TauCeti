@@ -10,6 +10,8 @@ public import Mathlib.Analysis.Convex.Strong.InnerProductSpace
 import TauCeti.Analysis.Convex.Function.Uniform
 import Mathlib.Analysis.InnerProductSpace.Basic
 
+set_option doc.verso true
+
 /-!
 # Uniform and strong monotonicity of subgradients
 
@@ -19,7 +21,7 @@ For a quadratic modulus, this gives tangent paraboloids and strong monotonicity.
 For the inner product pairing and positive modulus, its inverse is Lipschitz. Applied to
 conjugate gradients, this gives the smoothness estimate dual to strong convexity.
 
-See R. T. Rockafellar, *Convex Analysis*, §26, and L. C. Evans, *Partial Differential
+See R. T. Rockafellar, _Convex Analysis_, §26, and L. C. Evans, *Partial Differential
 Equations*, 2nd ed., §3.3.3.
 -/
 
@@ -86,7 +88,7 @@ end TauCeti
 
 open TauCeti in
 /-- For positive strong convexity modulus, the inverse subgradient relation for the inner
-product is Lipschitz with constant `1 / θ`. -/
+product is Lipschitz with constant $`1 / \theta`. -/
 theorem StrongConvexOn.norm_sub_le_div_of_mem_subdifferential
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {H : E → ℝ} {θ : ℝ}
     (hH : StrongConvexOn univ θ H) (hθ : 0 < θ) {x y p q : E}

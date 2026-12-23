@@ -10,31 +10,38 @@ public import TauCeti.AlgebraicTopology.SimplicialComplex.Basic
 public import TauCeti.Analysis.Convex.SimplicialComplex.Restrict
 import Mathlib.Analysis.Convex.Combination
 import TauCeti.Analysis.Convex.Extreme
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing geometric simplicial complexes along common faces
 
-A family of geometric simplicial complexes `K i` in a module `E` glues to a single simplicial
-complex, `Geometry.SimplicialComplex.glue K h`, whose faces are the faces of all the `K i`, as soon
-as the convex hulls of a face of `K i` and a face of `K j` always meet inside the convex hull of
-their common vertices. Its underlying space is the union of the spaces `|K i|`, and if each `K i`
-is finite and the spaces `|K i|` form a locally finite family, its simplices form a locally finite
-family. More generally, a complex is locally finite when its simplices lie in a locally finite
-complex or in the cells of a locally finite family of convex sets, finitely many in each cell
-(`locallyFinite_convexHull_of_finite_restrict`).
+A family of geometric simplicial complexes $`K_i` in a module $`E` glues to a single simplicial
+complex, {forward}`Geometry.SimplicialComplex.glue` K h, whose faces are the faces of all the
+$`K_i`, as soon as the convex hulls of a face of $`K_i` and a face of $`K_j` always meet inside the
+convex hull of their common vertices. Its underlying space is the union of the spaces $`|K_i|`, and
+if each $`K_i` is finite and the spaces $`|K_i|` form a locally finite family, its simplices form a
+locally finite family. More generally, a complex is locally finite when its simplices lie in a
+locally finite complex or in the cells of a locally finite family of convex sets, finitely many in
+each cell
+({forward (full := Geometry.SimplicialComplex.locallyFinite_convexHull_of_finite_restrict)}`locallyFinite_convexHull_of_finite_restrict`).
 
-The compatibility condition is checked geometrically when the complexes triangulate sets which
-meet along common faces. Suppose every point of `|K i| ∩ |K j|` lies in a set `F` which is an
-extreme subset of both `|K i|` and `|K j|`, and such that every face of `K i` with all vertices in
-`F` is a face of `K j`; for instance, `K i` and `K j` restrict to the same subcomplex on `F`.
-Then a face of `K i` and a face of `K j` meet properly
-(`convexHull_inter_convexHull_subset_of_isExtreme`): the point of intersection is carried by
-faces with all vertices in `F`, which are then faces of `K j`. Gluing retains the triangulation
-of each piece on its convex subsets (`restrict_glue`). Two complexes `K` and `L` also meet
-properly as soon as `|K| ∩ |L|` is the underlying space of their common subcomplex `K ⊓ L`
-(`inter_convexHull_subset_convexHull_of_space_inter_subset`), since a point of a subcomplex lying
-in a simplex of the complex lies in a face of that simplex belonging to the subcomplex
-(`exists_subset_mem_faces_of_le`).
+The compatibility condition is checked geometrically when the complexes triangulate sets which meet
+along common faces. Suppose every point of $`|K i| \cap |K j|` lies in a set $`F` which is an
+extreme subset of both $`|K_i|` and $`|K_j|`, and such that every face of $`K_i` with all vertices
+in $`F` is a face of $`K_j`; for instance, $`K_i` and $`K_j` restrict to the same subcomplex on
+$`F`. Then a face of $`K_i` and a face of $`K_j` meet properly
+({forward (full := Geometry.SimplicialComplex.convexHull_inter_convexHull_subset_of_isExtreme)}`convexHull_inter_convexHull_subset_of_isExtreme`):
+the point of intersection is carried by faces with all vertices in $`F`, which are then faces of
+$`K_j`. Gluing retains the triangulation of each piece on its convex subsets
+({forward (full := Geometry.SimplicialComplex.restrict_glue)}`restrict_glue`). Two complexes $`K`
+and $`L` also meet properly as soon as $`|K| \cap |L|` is the underlying space of their common
+subcomplex $`K \sqcap L`
+({forward (full := Geometry.SimplicialComplex.inter_convexHull_subset_convexHull_of_space_inter_subset)}`inter_convexHull_subset_convexHull_of_space_inter_subset`),
+since a point of a subcomplex lying in a simplex of the complex lies in a face of that simplex
+belonging to the subcomplex
+({forward (full := Geometry.SimplicialComplex.exists_subset_mem_faces_of_le)}`exists_subset_mem_faces_of_le`).
 
 This is the common-face agreement and coverage step in subdividing a locally finite family of
 compact convex polytopes, meeting in common faces, into a single simplicial complex compatible
@@ -43,39 +50,42 @@ coning a triangulation of its boundary, and the pieces are glued.
 
 ## Main definitions
 
-* `Geometry.SimplicialComplex.glue`: the simplicial complex whose faces are the faces of a
+* {forward}`Geometry.SimplicialComplex.glue`: the simplicial complex whose faces are the faces of a
   family of pairwise compatible complexes.
-* `Geometry.SimplicialComplex.ofSimplices`: the simplicial complex whose faces are the faces of
-  a family of affinely independent simplices meeting pairwise in common faces, generated as
-  `TauCeti.PreAbstractSimplicialComplex.ofGenerators`.
+* {forward}`Geometry.SimplicialComplex.ofSimplices`: the simplicial complex whose faces are the
+  faces of a family of affinely independent simplices meeting pairwise in common faces, generated as
+  {name}`TauCeti.PreAbstractSimplicialComplex.ofGenerators`.
 
 ## Main results
 
-* `Geometry.SimplicialComplex.space_glue`: `|glue K h| = ⋃ i, |K i|`.
-* `Geometry.SimplicialComplex.space_ofSimplices`, `Geometry.SimplicialComplex.vertices_ofSimplices`:
-  the underlying space and the vertices of `ofSimplices σ indep inter` are the unions of the convex
-  hulls and of the vertex sets of the simplices `σ k`.
-* `Geometry.SimplicialComplex.glue_le_iff`: the glued complex is the least complex containing
-  every `K i`.
-* `Geometry.SimplicialComplex.ofSimplices_le_iff`: `ofSimplices σ indep inter` is the least
-  complex containing every nonempty simplex `σ k`.
-* `Geometry.SimplicialComplex.locallyFinite_convexHull_glue`: gluing a locally finite family of
-  finite complexes gives a locally finite complex.
-* `Geometry.SimplicialComplex.locallyFinite_convexHull_of_finite_restrict`: a complex whose
+* {forward}`Geometry.SimplicialComplex.space_glue`:
+  $`|\operatorname{glue}(K, h)| = \bigcup_i |K_i|`.
+* {forward}`Geometry.SimplicialComplex.space_ofSimplices`,
+  {forward}`Geometry.SimplicialComplex.vertices_ofSimplices`: the underlying space and the vertices
+  of {forward}`Geometry.SimplicialComplex.ofSimplices` σ indep inter are the unions of the convex
+  hulls and of the vertex sets of the simplices $`\sigma k`.
+* {forward}`Geometry.SimplicialComplex.glue_le_iff`: the glued complex is the least complex
+  containing every $`K_i`.
+* {forward}`Geometry.SimplicialComplex.ofSimplices_le_iff`:
+  {forward}`Geometry.SimplicialComplex.ofSimplices` σ indep inter is the least complex containing
+  every nonempty simplex $`\sigma k`.
+* {forward}`Geometry.SimplicialComplex.locallyFinite_convexHull_glue`: gluing a locally finite
+  family of finite complexes gives a locally finite complex.
+* {forward}`Geometry.SimplicialComplex.locallyFinite_convexHull_of_finite_restrict`: a complex whose
   simplices lie in a locally finite complex or in the cells of a locally finite family of convex
   sets, finitely many in each cell, is locally finite.
-* `Geometry.SimplicialComplex.exists_subset_mem_faces_of_le`: a point of a subcomplex lying in a
-  simplex of the complex lies in a face of that simplex belonging to the subcomplex.
-* `Geometry.SimplicialComplex.inter_convexHull_subset_convexHull_of_space_inter_subset`: two
-  complexes meeting in the underlying space of their common subcomplex have compatible faces.
-* `Geometry.SimplicialComplex.convexHull_inter_convexHull_subset_of_isExtreme`: complexes
+* {forward}`Geometry.SimplicialComplex.exists_subset_mem_faces_of_le`: a point of a subcomplex lying
+  in a simplex of the complex lies in a face of that simplex belonging to the subcomplex.
+* {forward}`Geometry.SimplicialComplex.inter_convexHull_subset_convexHull_of_space_inter_subset`:
+  two complexes meeting in the underlying space of their common subcomplex have compatible faces.
+* {forward}`Geometry.SimplicialComplex.convexHull_inter_convexHull_subset_of_isExtreme`: complexes
   agreeing on common extreme subsets covering the intersection of their spaces meet properly.
-* `Geometry.SimplicialComplex.restrict_glue`: gluing along common faces does not change the
+* {forward}`Geometry.SimplicialComplex.restrict_glue`: gluing along common faces does not change the
   restriction of each piece to its convex subsets.
 
 ## References
 
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Springer (1972),
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Springer (1972),
   Chapter 2 (simplicial complexes and subdivisions of cell complexes).
 -/
 
@@ -90,8 +100,8 @@ section OrderedRing
 variable {𝕜 E ι : Type*} [Ring 𝕜] [PartialOrder 𝕜] [AddCommGroup E] [Module 𝕜 E]
   {K : ι → SimplicialComplex 𝕜 E} {L : SimplicialComplex 𝕜 E} {s : Finset E} {x : E}
 
-/-- The simplicial complex whose faces are the faces of all the complexes `K i`, provided the
-convex hulls of a face of `K i` and a face of `K j` always meet inside the convex hull of their
+/-- The simplicial complex whose faces are the faces of all the complexes $`K_i`, provided the
+convex hulls of a face of $`K_i` and a face of $`K_j` always meet inside the convex hull of their
 common vertices. -/
 def glue (K : ι → SimplicialComplex 𝕜 E)
     (h : ∀ i j, ∀ ⦃s t : Finset E⦄, s ∈ (K i).faces → t ∈ (K j).faces →
@@ -117,7 +127,7 @@ theorem mem_glue_faces : s ∈ (glue K h).faces ↔ ∃ i, s ∈ (K i).faces :=
 theorem le_glue (i : ι) : K i ≤ glue K h :=
   fun _ hs => (mem_glue_faces h).2 ⟨i, hs⟩
 
-/-- The glued complex is the least simplicial complex containing every `K i`. -/
+/-- The glued complex is the least simplicial complex containing every $`K_i`. -/
 theorem glue_le_iff : glue K h ≤ L ↔ ∀ i, K i ≤ L :=
   ⟨fun hL i => (le_glue h i).trans hL, fun hL _ hs =>
     let ⟨i, hs⟩ := (mem_glue_faces h).1 hs
@@ -147,9 +157,9 @@ theorem locallyFinite_convexHull_glue [TopologicalSpace E] (hfin : ∀ i, (K i).
   obtain ⟨i, hi⟩ := (mem_glue_faces h).1 σ.property
   exact mem_biUnion (x := i) ⟨y, convexHull_subset_space hi hyσ, hyU⟩ hi
 
-/-- The faces of the pieces `L` and `T j` of a glued family meet compatibly, provided distinct
-pieces `T j`, `T k` meet inside `|L|` and a point of `|L|` carried by a face of a piece is carried
-by a subface which is a face of `L`. -/
+/-- The faces of the pieces {lean}`L` and $`T_j` of a glued family meet compatibly, provided
+distinct pieces $`T_j`, $`T_k` meet inside $`|L|` and a point of $`|L|` carried by a face of a piece
+is carried by a subface which is a face of {lean}`L`. -/
 theorem inter_convexHull_subset_convexHull_option {J : Type*} (L : SimplicialComplex 𝕜 E)
     (T : J → SimplicialComplex 𝕜 E) (C : J → Set E) (hT : ∀ j, (T j).space = C j)
     (hCC : Pairwise fun j k => C j ∩ C k ⊆ L.space)
@@ -181,8 +191,8 @@ theorem inter_convexHull_subset_convexHull_option {J : Type*} (L : SimplicialCom
   exact convexHull_mono (Set.inter_subset_inter (coe_subset.2 hss') (coe_subset.2 htt'))
     (L.inter_subset_convexHull hs' ht' ⟨hxs', hxt'⟩)
 
-/-- A point of a subcomplex `A` of `K` lying in a simplex `s` of `K` lies in the simplex of a
-face of `A` contained in `s`. -/
+/-- A point of a subcomplex {lean}`A` of {lean}`K` lying in a simplex {lean}`s` of {lean}`K` lies in
+the simplex of a face of {lean}`A` contained in {lean}`s`. -/
 theorem exists_subset_mem_faces_of_le {K A : SimplicialComplex 𝕜 E} {s : Finset E} (hAK : A ≤ K)
     (hs : s ∈ K.faces) (hxs : x ∈ convexHull 𝕜 (s : Set E)) (hxA : x ∈ A.space) :
     ∃ t ⊆ s, t ∈ A.faces ∧ x ∈ convexHull 𝕜 (t : Set E) := by
@@ -216,8 +226,8 @@ section LocallyFinite
 variable {𝕜 E ι : Type*} [Ring 𝕜] [PartialOrder 𝕜] [AddCommGroup E] [Module 𝕜 E]
   [TopologicalSpace E]
 
-/-- A complex whose simplices are those of a locally finite complex `L` or lie in the cells of a
-locally finite family of convex sets, with finitely many simplices in each cell, is locally
+/-- A complex whose simplices are those of a locally finite complex {lean}`L` or lie in the cells of
+a locally finite family of convex sets, with finitely many simplices in each cell, is locally
 finite. -/
 theorem locallyFinite_convexHull_of_finite_restrict {K L : SimplicialComplex 𝕜 E}
     {P : ι → Set E} (hPv : ∀ i, Convex 𝕜 (P i)) (hP : LocallyFinite P)
@@ -237,10 +247,10 @@ theorem locallyFinite_convexHull_of_finite_restrict {K L : SimplicialComplex �
   · exact .inr (Set.mem_biUnion (x := i) ⟨y, (hPv i).convexHull_subset_iff.2 hσi hyσ, hyV⟩
       (mem_restrict_faces.2 ⟨σ.property, hσi⟩))
 
-/-- The restriction of `K` to a cell `P k` has finitely many faces, if `P k` is compact, the cells
-are locally finite, the restriction of `L` to `P k` has finitely many faces, the restriction of
-`K` to every cell `P m` with `d m < n` has finitely many faces, and every face of `K` is a face of
-`L` or lies in such a cell. -/
+/-- The restriction of {lean}`K` to a cell {lean}`P k` has finitely many faces, if {lean}`P k` is
+compact, the cells are locally finite, the restriction of {lean}`L` to {lean}`P k` has finitely many
+faces, the restriction of {lean}`K` to every cell $`P_m` with $`d(m) < n` has finitely many faces,
+and every face of {lean}`K` is a face of {lean}`L` or lies in such a cell. -/
 theorem finite_faces_restrict_of_forall_lt {L K : SimplicialComplex 𝕜 E} {P : ι → Set E}
     (d : ι → ℕ) {n : ℕ} (k : ι) (hPc : IsCompact (P k)) (hPlf : LocallyFinite P)
     (hLfin : (L.restrict (P k)).faces.Finite)
@@ -267,10 +277,10 @@ section Extreme
 variable {𝕜 E ι : Type*} [Ring 𝕜] [PartialOrder 𝕜] [AddCommGroup E]
   [Module 𝕜 E] {K : ι → SimplicialComplex 𝕜 E} {s t : Finset E}
 
-/-- Two simplicial complexes `K` and `L` meet properly if every point of `|K| ∩ |L|` lies in a
-set `F` which is an extreme subset of both `|K|` and `|L|` and such that every face of `K` with
-all vertices in `F` is a face of `L`: the convex hulls of a face of `K` and a face of `L` then
-meet inside the convex hull of their common vertices. -/
+/-- Two simplicial complexes {lean}`K` and {lean}`L` meet properly if every point of $`|K| \cap |L|`
+lies in a set $`F` which is an extreme subset of both $`|K|` and $`|L|` and such that every face of
+{lean}`K` with all vertices in $`F` is a face of {lean}`L`: the convex hulls of a face of {lean}`K`
+and a face of {lean}`L` then meet inside the convex hull of their common vertices. -/
 theorem convexHull_inter_convexHull_subset_of_isExtreme {K L : SimplicialComplex 𝕜 E}
     (hKL : ∀ x ∈ K.space ∩ L.space, ∃ F, x ∈ F ∧ IsExtreme 𝕜 K.space F ∧
       IsExtreme 𝕜 L.space F ∧ K.restrict F ≤ L.restrict F)
@@ -284,10 +294,10 @@ theorem convexHull_inter_convexHull_subset_of_isExtreme {K L : SimplicialComplex
   exact convexHull_mono (inter_subset_inter (coe_subset.2 hss') (coe_subset.2 htt'))
     ((L.restrict F).inter_subset_convexHull (hKLF hs') ht' ⟨hxs', hxt'⟩)
 
-/-- Suppose that for any two distinct complexes `K i` and `K j` of a family, every point of
-`|K i| ∩ |K j|` lies in a common extreme subset `F` of `|K i|` and `|K j|` such that the faces of
-`K i` with all vertices in `F` are faces of `K j`. Then the faces of the family pairwise meet
-properly, so the family can be glued. -/
+/-- Suppose that for any two distinct complexes {lean}`K i` and {lean}`K j` of a family, every point
+of $`|K i| \cap |K j|` lies in a common extreme subset $`F` of $`|K_i|` and $`|K_j|` such that the
+faces of {lean}`K i` with all vertices in $`F` are faces of {lean}`K j`. Then the faces of the
+family pairwise meet properly, so the family can be glued. -/
 theorem inter_subset_convexHull_of_isExtreme
     (hK : Pairwise fun i j => ∀ x ∈ (K i).space ∩ (K j).space, ∃ F, x ∈ F ∧
       IsExtreme 𝕜 (K i).space F ∧ IsExtreme 𝕜 (K j).space F ∧
@@ -306,7 +316,7 @@ variable {𝕜 E ι : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRin
   [Module 𝕜 E] {K : ι → SimplicialComplex 𝕜 E}
 
 /-- Gluing a family of complexes along common extreme subsets of their spaces does not change
-the restriction of any piece `K i` to a convex subset of `|K i|`. In particular, prescribed
+the restriction of any piece {lean}`K i` to a convex subset of $`|K_i|`. In particular, prescribed
 triangulations of the faces of the pieces survive in the glued complex. -/
 theorem restrict_glue
     (hK : Pairwise fun i j => ∀ x ∈ (K i).space ∩ (K j).space, ∃ F, x ∈ F ∧
@@ -332,9 +342,9 @@ theorem restrict_glue
       (convexHull_subset_space hs) hxG⟩
   exact restrict_le (hG hsG)
 
-/-- The simplicial complex whose faces are the nonempty subsets of the simplices `σ k`, provided
-each `σ k` is affinely independent and the convex hulls of any two of them meet inside the convex
-hull of their common vertices. -/
+/-- The simplicial complex whose faces are the nonempty subsets of the simplices $`\sigma k`,
+provided each $`\sigma k` is affinely independent and the convex hulls of any two of them meet
+inside the convex hull of their common vertices. -/
 def ofSimplices (σ : ι → Finset E) (indep : ∀ k, AffineIndependent 𝕜 ((↑) : σ k → E))
     (inter : ∀ k l, convexHull 𝕜 ↑(σ k) ∩ convexHull 𝕜 ↑(σ l) ⊆
       convexHull 𝕜 ((σ k : Set E) ∩ σ l)) :
@@ -365,34 +375,35 @@ def ofSimplices (σ : ι → Finset E) (indep : ∀ k, AffineIndependent 𝕜 ((
     simp only [coe_inter, Set.mem_inter_iff] at hy
     exact ⟨hy.1.1, hy.2.1⟩
 
-/-- The faces of `ofSimplices σ indep inter` are the nonempty subsets of the simplices `σ k`. -/
+/-- The faces of {lean}`ofSimplices σ indep inter` are the nonempty subsets of the simplices
+$`\sigma k`. -/
 @[simp]
 theorem mem_ofSimplices_faces {σ : ι → Finset E} {indep} {inter} :
     s ∈ (ofSimplices (𝕜 := 𝕜) σ indep inter).faces ↔ s.Nonempty ∧ ∃ k, s ⊆ σ k :=
   TauCeti.PreAbstractSimplicialComplex.mem_ofGenerators.trans (by simp)
 
-/-- The face set of `ofSimplices σ indep inter` is the precomplex generated by the simplices
-`σ k`. -/
+/-- The face set of {lean}`ofSimplices σ indep inter` is the precomplex generated by the simplices
+$`\sigma k`. -/
 theorem toPreAbstractSimplicialComplex_ofSimplices {σ : ι → Finset E} {indep} {inter} :
     (ofSimplices (𝕜 := 𝕜) σ indep inter).toPreAbstractSimplicialComplex =
       TauCeti.PreAbstractSimplicialComplex.ofGenerators (range σ) :=
   (rfl)
 
-/-- Every nonempty simplex `σ k` is a face of `ofSimplices σ indep inter`. -/
+/-- Every nonempty simplex {lean}`σ k` is a face of {lean}`ofSimplices σ indep inter`. -/
 theorem mem_ofSimplices_faces_of_nonempty {σ : ι → Finset E} {indep} {inter} (k : ι)
     (hk : (σ k).Nonempty) : σ k ∈ (ofSimplices (𝕜 := 𝕜) σ indep inter).faces :=
   mem_ofSimplices_faces.2 ⟨hk, k, subset_rfl⟩
 
-/-- `ofSimplices σ indep inter` is the least simplicial complex containing every nonempty
-simplex `σ k`. -/
+/-- {lean}`ofSimplices σ indep inter` is the least simplicial complex containing every nonempty
+simplex $`\sigma k`. -/
 theorem ofSimplices_le_iff {σ : ι → Finset E} {indep} {inter} {L : SimplicialComplex 𝕜 E} :
     ofSimplices σ indep inter ≤ L ↔ ∀ k, (σ k).Nonempty → σ k ∈ L.faces := by
   refine ⟨fun hL k hk => hL (mem_ofSimplices_faces_of_nonempty k hk), fun hL s hs => ?_⟩
   obtain ⟨hs, k, hsk⟩ := mem_ofSimplices_faces.1 hs
   exact L.down_closed (hL k (hs.mono hsk)) hsk hs
 
-/-- The underlying space of `ofSimplices σ indep inter` is the union of the convex hulls of the
-simplices `σ k`. -/
+/-- The underlying space of {lean}`ofSimplices σ indep inter` is the union of the convex hulls of
+the simplices $`\sigma k`. -/
 @[simp]
 theorem space_ofSimplices {σ : ι → Finset E} {indep} {inter} :
     (ofSimplices (𝕜 := 𝕜) σ indep inter).space = ⋃ k, convexHull 𝕜 (σ k : Set E) := by
@@ -404,7 +415,8 @@ theorem space_ofSimplices {σ : ι → Finset E} {indep} {inter} :
   · rintro ⟨k, hx⟩
     exact ⟨σ k, ⟨by simpa using Set.nonempty_of_mem hx, k, subset_rfl⟩, hx⟩
 
-/-- The vertices of `ofSimplices σ indep inter` are the vertices of the simplices `σ k`. -/
+/-- The vertices of {lean}`ofSimplices σ indep inter` are the vertices of the simplices $`\sigma k`.
+-/
 @[simp]
 theorem vertices_ofSimplices {σ : ι → Finset E} {indep} {inter} :
     (ofSimplices (𝕜 := 𝕜) σ indep inter).vertices = ⋃ k, (σ k : Set E) := by

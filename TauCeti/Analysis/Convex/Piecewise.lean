@@ -7,20 +7,23 @@ module
 
 public import Mathlib.Analysis.Convex.Deriv
 import Mathlib.Analysis.Convex.Slope
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing convex functions at a point
 
-A real function which is convex on `(-∞, a]` and on `[a, ∞)` is convex on all of `ℝ` as soon as
-its left derivative at `a` is at most its right derivative there. This is the standard way to
-prove convexity of a function given by different formulas on the two sides of a point, for
-instance a function of `|x|`, and complements the monotone and antitone gluing lemmas of
-`Mathlib.Analysis.Convex.Piecewise`.
+A real function which is convex on $`(-\infty, a]` and on $`[a, \infty)` is convex on all of
+$`\mathbb{R}` as soon as its left derivative at $`a` is at most its right derivative there. This is
+the standard way to prove convexity of a function given by different formulas on the two sides of a
+point, for instance a function of $`|x|`, and complements the monotone and antitone gluing lemmas of
+{module -checked}`Mathlib.Analysis.Convex.Piecewise`.
 
 ## Main statements
 
-* `TauCeti.convexOn_univ_of_convexOn_Iic_Ici`: a function convex on both sides of `a` whose
-  one-sided derivatives at `a` satisfy `f'(a⁻) ≤ f'(a⁺)` is convex on `ℝ`.
+* {forward}`TauCeti.convexOn_univ_of_convexOn_Iic_Ici`: a function convex on both sides of $`a`
+  whose one-sided derivatives at $`a` satisfy $`f'(a^-) \le f'(a^+)` is convex on $`\mathbb{R}`.
 -/
 
 public section
@@ -29,9 +32,10 @@ namespace TauCeti
 
 open Set
 
-/-- Gluing convex functions: if `f : ℝ → ℝ` is convex on `(-∞, a]` and on `[a, ∞)`, and its
-derivative `m₁` at `a` within `(-∞, a]` is at most its derivative `m₂` at `a` within `[a, ∞)`,
-then `f` is convex on `ℝ`. -/
+/-- Gluing convex functions: if $`f : \mathbb{R} \to \mathbb{R}` is convex on $`(-\infty, a]` and on
+$`[a, \infty)`, and its derivative {lean}`m₁` at {lean}`a` within $`(-\infty, a]` is at most its
+derivative {lean}`m₂` at {lean}`a` within $`[a, \infty)`, then {lean}`f` is convex on $`\mathbb{R}`.
+-/
 theorem convexOn_univ_of_convexOn_Iic_Ici {f : ℝ → ℝ} {a m₁ m₂ : ℝ}
     (hl : ConvexOn ℝ (Iic a) f) (hr : ConvexOn ℝ (Ici a) f)
     (hl' : HasDerivWithinAt f m₁ (Iic a) a) (hr' : HasDerivWithinAt f m₂ (Ici a) a)

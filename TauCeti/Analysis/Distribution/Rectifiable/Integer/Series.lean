@@ -10,13 +10,16 @@ import TauCeti.MeasureTheory.Integral.IntegerSeries
 import TauCeti.Analysis.Distribution.Rectifiable.Mass
 import TauCeti.MeasureTheory.Function.Gluing
 import TauCeti.MeasureTheory.Function.SpecialFunctions.FrameSign
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Summable series of integer-rectifiable currents
 
-A series of integer-rectifiable currents of locally summable mass has an integer-rectifiable
-sum (`Distribution.IsIntegerRectifiable.of_hasSum_of_tsum_localMass_ne_top`). This reassembles a
-current from countably many integer-rectifiable pieces, such as the boundaries of the superlevel
+A series of integer-rectifiable currents of locally summable mass has an integer-rectifiable sum
+({forward}`Distribution.IsIntegerRectifiable.of_hasSum_of_tsum_localMass_ne_top`). This reassembles
+a current from countably many integer-rectifiable pieces, such as the boundaries of the superlevel
 sets of an integer-valued function of locally bounded variation.
 
 The union of the carriers has locally finite Hausdorff measure, and its approximate tangent
@@ -30,8 +33,8 @@ Adapted from Riccardo Brasca's top-degree current series argument in
 
 ## References
 
-* H. Federer, *Geometric Measure Theory*, §4.1.28 (representation of rectifiable currents).
-* L. Simon, *Introduction to Geometric Measure Theory*, Chapter 6, §3, Definition 3.1 and
+* H. Federer, _Geometric Measure Theory_, §4.1.28 (representation of rectifiable currents).
+* L. Simon, _Introduction to Geometric Measure Theory_, Chapter 6, §3, Definition 3.1 and
   Remark 3.2(3) (integer multiplicity and the mass formula).
 -/
 

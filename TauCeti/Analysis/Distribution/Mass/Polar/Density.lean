@@ -17,71 +17,85 @@ import TauCeti.Analysis.Distribution.TestFunction.Basic
 import TauCeti.Analysis.Distribution.TestFunction.Integral
 import TauCeti.MeasureTheory.Function.AEEqOfLIntegral.Basic
 import TauCeti.MeasureTheory.Integral.DualPairing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The polar decomposition of a current of locally finite mass
 
-Let `Ω` be an open set of a real normed space `E`, let `F` be a finite-dimensional real normed
-space and let `T : 𝓓(Ω, F) →L[ℝ] ℝ` have locally finite mass
-(`Distribution.HasLocallyFiniteMass`). With `E` finite-dimensional and `F = E [⋀^Fin k]→L[ℝ] ℝ`
-this is a `k`-current of locally finite mass. Then `T` is represented by integration against its
-mass measure `‖T‖ = Distribution.massMeasure T` with a density of dual norm one:
+Let $`\Omega` be an open set of a real normed space $`E`, let $`F` be a finite-dimensional real
+normed space and let $`T`, a continuous real-linear functional on $`\mathcal{D}(\Omega, F)`, have
+locally finite mass ({name}`Distribution.HasLocallyFiniteMass`). With $`E` finite-dimensional and
+$`F` the space of continuous alternating real $`k`-forms on $`E` this is a $`k`-current of locally
+finite mass. Then $`T` is represented by integration against its mass measure $`\|T\|`, given by
+{name}`Distribution.massMeasure` of $`T`, with a density of dual norm one:
 
-`T φ = ∫ τ(x) (φ x) d‖T‖(x)` for every `φ ∈ 𝓓(Ω, F)`, and `‖τ(x)‖ = 1` for `‖T‖`-almost every `x`.
+$`T(\varphi) = \int \tau(x)(\varphi(x)) \, d\|T\|(x)` for every
+$`\varphi \in \mathcal{D}(\Omega, F)`, and $`\|\tau(x)\| = 1` for $`\|T\|`-almost every $`x`.
 
-The **polar density** `τ = Distribution.polarDensity T` takes values in the native normed dual
-`StrongDual ℝ F` of the fibre, with its dual norm. For `F = E [⋀^Fin k]→L[ℝ] ℝ` over a
-finite-dimensional inner product space `E`, the norm on `F` is the comass and its dual norm is the
-mass norm of `k`-vectors, under `exteriorPower.formDualEquiv`; so `τ(x)` is Federer's orientation
-`vec T (x)` of the current, and the representation is `T = ‖T‖ ∧ vec T`. The density is unique
-`‖T‖`-almost everywhere (`Distribution.ae_eq_polarDensity`). The mass measure lives on the open
-domain `Ω` and need not be finite near its frontier, so the density is only locally integrable. The
-density is constructed for finite-dimensional `E`; the statements above hold for every `E`, since
-on an infinite-dimensional space every test function is zero and `‖T‖` is the zero measure
-(`Distribution.massMeasure_eq_zero_of_not_finiteDimensional`), so `τ = 0` represents `T`.
+The *polar density* $`\tau`, given by {forward}`Distribution.polarDensity` of $`T`, takes values in
+the native normed dual $`\operatorname{StrongDual}(\mathbb{R}, F)` of the fibre, with its dual norm.
+For $`F` the space of continuous alternating real $`k`-forms on $`E` over a finite-dimensional inner
+product space $`E`, the norm on $`F` is the comass and its dual norm is the mass norm of
+$`k`-vectors, under
+{name (scope := "TauCeti.Analysis.Normed.Module.Alternating.Dual")}`exteriorPower.formDualEquiv`; so
+$`\tau(x)` is Federer's orientation $`\operatorname{vec}(T, x)` of the current, and the
+representation is $`T = \|T\| \wedge \operatorname{vec}(T)`. The density is unique $`\|T\|`-almost
+everywhere ({forward}`Distribution.ae_eq_polarDensity`). The mass measure lives on the open domain
+$`\Omega` and need not be finite near its frontier, so the density is only locally integrable. The
+density is constructed for finite-dimensional $`E`; the statements above hold for every $`E`, since
+on an infinite-dimensional space every test function is zero and $`\|T\|` is the zero measure
+({name}`Distribution.massMeasure_eq_zero_of_not_finiteDimensional`), so $`\tau = 0` represents $`T`.
 
-For finite-dimensional `E` the measure is unique too: a measure `μ` finite on compact sets against
-which `T` is represented by a density of dual norm one `μ`-almost everywhere is `‖T‖`
-(`Distribution.massMeasure_eq_of_apply_eq_integral`). By the minimality of the mass measure
-`‖T‖ ≤ μ`; writing `‖T‖ = k μ`, the density of `μ` and `k` times the polar density both represent
-`T` against `μ`, so they agree `μ`-almost everywhere, and dual norm one forces `k = 1`.
+For finite-dimensional $`E` the measure is unique too: a measure $`\mu` finite on compact sets
+against which $`T` is represented by a density of dual norm one $`\mu`-almost everywhere is $`\|T\|`
+({forward}`Distribution.massMeasure_eq_of_apply_eq_integral`). By the minimality of the mass measure
+$`\|T\| \le \mu`; writing $`\|T\| = k \mu`, the density of $`\mu` and $`k` times the polar density
+both represent $`T` against $`\mu`, so they agree $`\mu`-almost everywhere, and dual norm one forces
+$`k = 1`.
 
-The proof assembles the scalar distributions `ψ ↦ T (ψ • bᵢ)` along a basis `b` of `F`. Each has
-order zero, so it is a difference of two regular measures
-(`Distribution.hasLocallyFiniteMass_iff_exists_regular`). With respect to a common reference
-measure `ρ`, which also dominates `‖T‖` (`MeasureTheory.Measure.exists_common_density_sub`),
-their densities form a dual-valued field `g` with `T φ = ∫ g(x) (φ x) dρ`. A test of norm at
-most one supported in an open `U` has `|T φ| ≤ ‖T‖(U)`, so the dual norm of `g` is at most the
-density of `‖T‖` with respect to `ρ` (`TauCeti.ae_enorm_le_of_forall_enorm_integral_apply_le`), and
-`τ = g / (d‖T‖/dρ)` has norm at most one. Testing the supremum that defines `‖T‖(U)` against this
-representation gives `‖T‖(U) ≤ ∫_U ‖τ‖ d‖T‖`, hence `‖τ‖ = 1`
-(`TauCeti.ae_eq_one_of_measure_le_setLIntegral`).
+The proof assembles the scalar distributions $`\psi \mapsto T (\psi \cdot b_i)` along a basis $`b`
+of $`F`. Each has order zero, so it is a difference of two regular measures
+({name}`Distribution.hasLocallyFiniteMass_iff_exists_regular`). With respect to a common reference
+measure $`\rho`, which also dominates $`\|T\|`
+({name}`MeasureTheory.Measure.exists_common_density_sub`), their densities form a dual-valued field
+$`g` with $`T(\varphi) = \int g(x)(\varphi(x)) \, d\rho`. A test of norm at most one supported in an
+open $`U` has $`|T \varphi| \le \|T\|(U)`, so the dual norm of $`g` is at most the density of
+$`\|T\|` with respect to $`\rho` ({name}`TauCeti.ae_enorm_le_of_forall_enorm_integral_apply_le`),
+and $`\tau = g / (d\|T\|/d\rho)` has norm at most one. Testing the supremum that defines $`\|T\|(U)`
+against this representation gives $`\|T\|(U) \le \int_U \|\tau\| d\|T\|`, hence $`\|\tau\| = 1`
+({name}`TauCeti.ae_eq_one_of_measure_le_setLIntegral`).
 
 ## Main declarations
 
-* `Distribution.polarDensity T`: the polar density `τ : Ω → StrongDual ℝ F` of `T` with respect to
-  its mass measure.
-* `Distribution.apply_eq_integral_polarDensity`: the representation `T φ = ∫ τ(x) (φ x) d‖T‖`.
-* `Distribution.ae_norm_polarDensity_eq_one`: `‖τ‖ = 1` at `‖T‖`-almost every point.
-* `Distribution.locallyIntegrable_polarDensity`: `τ` is locally integrable with respect to `‖T‖`.
-* `Distribution.integrable_polarDensity_apply`: the integrand `x ↦ τ(x) (φ x)` is integrable.
-* `Distribution.ae_eq_polarDensity`: a locally integrable dual-valued field representing `T`
-  against `‖T‖` is `τ` almost everywhere.
-* `Distribution.massMeasure_eq_of_apply_eq_integral`: a measure `μ` finite on compact sets against
-  which `T` is represented by a density of dual norm one `μ`-almost everywhere is the mass measure
-  of `T`.
-* `Distribution.ae_eq_polarDensity_of_apply_eq_integral`: the density of such a representation is
-  the polar density of `T` almost everywhere.
-* `Distribution.polarDensity_of_not_hasLocallyFiniteMass`: without locally finite mass the polar
-  density is `0` by convention.
+* {forward}`Distribution.polarDensity` $`T`: the polar density $`\tau`, a map from $`\Omega` to
+  $`\operatorname{StrongDual}(\mathbb{R}, F)`, of $`T` with respect to its mass measure.
+* {forward}`Distribution.apply_eq_integral_polarDensity`: the representation
+  $`T(\varphi) = \int \tau(x)(\varphi(x)) \, d\|T\|`.
+* {forward}`Distribution.ae_norm_polarDensity_eq_one`: $`\|\tau\| = 1` at $`\|T\|`-almost every
+  point.
+* {forward}`Distribution.locallyIntegrable_polarDensity`: $`\tau` is locally integrable with respect
+  to $`\|T\|`.
+* {forward}`Distribution.integrable_polarDensity_apply`: the integrand
+  $`x \mapsto \tau(x) (\varphi x)` is integrable.
+* {forward}`Distribution.ae_eq_polarDensity`: a locally integrable dual-valued field representing
+  $`T` against $`\|T\|` is $`\tau` almost everywhere.
+* {forward}`Distribution.massMeasure_eq_of_apply_eq_integral`: a measure $`\mu` finite on compact
+  sets against which $`T` is represented by a density of dual norm one $`\mu`-almost everywhere is
+  the mass measure of $`T`.
+* {forward}`Distribution.ae_eq_polarDensity_of_apply_eq_integral`: the density of such a
+  representation is the polar density of $`T` almost everywhere.
+* {forward}`Distribution.polarDensity_of_not_hasLocallyFiniteMass`: without locally finite mass the
+  polar density is $`0` by convention.
 
 ## References
 
-* H. Federer, *Geometric Measure Theory*, §4.1.5 and §4.1.7 (currents representable by
-  integration, `T = ‖T‖ ∧ vec T`).
-* L. C. Evans, R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, revised edition,
+* H. Federer, _Geometric Measure Theory_, §4.1.5 and §4.1.7 (currents representable by
+  integration, $`T = \|T\| \wedge \operatorname{vec}(T)`).
+* L. C. Evans, R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, revised edition,
   §1.8 (the Riesz representation theorem for vector-valued functionals and its polar density).
-* L. Simon, *Introduction to Geometric Measure Theory*, Chapter 6, §2.
+* L. Simon, _Introduction to Geometric Measure Theory_, Chapter 6, §2.
 -/
 
 public section
@@ -97,9 +111,9 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F] [NormedSpace ℝ F]
   [FiniteDimensional ℝ F] {Ω : Opens E} {T : 𝓓(Ω, F) →L[ℝ] ℝ}
 
-/-- A distribution of locally finite mass is represented by integration against a measurable
-field `g` of linear functionals, locally integrable with respect to a measure `ρ` that is finite on
-compact sets and dominates `‖T‖`. -/
+/-- A distribution of locally finite mass is represented by integration against a measurable field
+$`g` of linear functionals, locally integrable with respect to a measure $`\rho` that is finite on
+compact sets and dominates $`\|T\|`. -/
 private theorem exists_measurable_dual_density [FiniteDimensional ℝ E]
     (hT : HasLocallyFiniteMass T) :
     ∃ ρ : Measure Ω, IsFiniteMeasureOnCompacts ρ ∧ massMeasure T ≪ ρ ∧
@@ -148,7 +162,7 @@ private theorem exists_measurable_dual_density [FiniteDimensional ℝ E]
     integrable_finsetSum _ fun i _ => (hfK i K hK).smul_const (c i)
   exact ⟨ρ, hρ, hlam, g, hgm, hgint, hrep⟩
 
-/-- Existence of a density of dual norm at most one representing `T` against `‖T‖`. -/
+/-- Existence of a density of dual norm at most one representing {lean}`T` against $`\|T\|`. -/
 private theorem exists_le_one [FiniteDimensional ℝ E] (hT : HasLocallyFiniteMass T) :
     ∃ τ : Ω → StrongDual ℝ F, Measurable τ ∧ (∀ᵐ x ∂massMeasure T, ‖τ x‖ ≤ 1) ∧
       ∀ φ : 𝓓(Ω, F), T φ = ∫ x, τ x (φ x) ∂massMeasure T := by
@@ -173,7 +187,7 @@ private theorem exists_le_one [FiniteDimensional ℝ E] (hT : HasLocallyFiniteMa
   rw [← hx, smul_apply, smul_eq_mul]
 
 omit [FiniteDimensional ℝ F] in
-/-- A density of dual norm at most one representing `T` against `‖T‖` has norm one almost
+/-- A density of dual norm at most one representing {lean}`T` against $`\|T\|` has norm one almost
 everywhere. -/
 private theorem ae_norm_eq_one_of_le_one [FiniteDimensional ℝ E] (hT : HasLocallyFiniteMass T)
     {τ : Ω → StrongDual ℝ F} (hτ1 : ∀ᵐ x ∂massMeasure T, ‖τ x‖ ≤ 1)
@@ -217,14 +231,17 @@ private theorem exists_polarDensity (hT : HasLocallyFiniteMass T) :
   simp [TestFunction.eq_zero_of_not_finiteDimensional φ hE]
 
 open scoped Classical in
-/-- The **polar density** `τ` of a functional `T` on `F`-valued test functions on `Ω` with respect
-to its mass measure `‖T‖`: if `T` has locally finite mass, it is a measurable field
-`τ : Ω → StrongDual ℝ F` of dual norm one at `‖T‖`-almost every point
-(`Distribution.ae_norm_polarDensity_eq_one`) such that `T φ = ∫ τ(x) (φ x) d‖T‖` for every test
-`φ` (`Distribution.apply_eq_integral_polarDensity`). For a `k`-current, with
-`F = E [⋀^Fin k]→L[ℝ] ℝ`, it is the orientation `vec T` of `T`, read as a `k`-vector through
-`exteriorPower.formDualEquiv`. It is determined `‖T‖`-almost everywhere
-(`Distribution.ae_eq_polarDensity`). If no such field exists it is `0` by convention. -/
+/-- The *polar density* $`\tau` of a functional {lean}`T` on {lean}`F`-valued test functions on
+{lean}`Ω` with respect to its mass measure $`\|T\|`: if {lean}`T` has locally finite mass, it is a
+measurable field $`\tau`, a map from $`\Omega` to $`\operatorname{StrongDual}(\mathbb{R}, F)`, of
+dual norm one at $`\|T\|`-almost every point ({forward}`Distribution.ae_norm_polarDensity_eq_one`)
+such that $`T(\varphi) = \int \tau(x)(\varphi(x)) \, d\|T\|` for every test $`\varphi`
+({forward}`Distribution.apply_eq_integral_polarDensity`). For a $`k`-current, with $`F` the space of
+continuous alternating real $`k`-forms on $`E`, it is the orientation $`\operatorname{vec}(T)` of
+{lean}`T`, read as a $`k`-vector through
+{name (scope := "TauCeti.Analysis.Normed.Module.Alternating.Dual")}`exteriorPower.formDualEquiv`. It
+is determined $`\|T\|`-almost everywhere ({forward}`Distribution.ae_eq_polarDensity`). If no such
+field exists it is $`0` by convention. -/
 def polarDensity (T : 𝓓(Ω, F) →L[ℝ] ℝ) : Ω → StrongDual ℝ F :=
   if h : ∃ τ : Ω → StrongDual ℝ F, Measurable τ ∧ (∀ᵐ x ∂massMeasure T, ‖τ x‖ = 1) ∧
       ∀ φ : 𝓓(Ω, F), T φ = ∫ x, τ x (φ x) ∂massMeasure T then h.choose
@@ -239,7 +256,7 @@ theorem measurable_polarDensity : Measurable (polarDensity T) := by
   exacts [h.choose_spec.1, measurable_const]
 
 omit [FiniteDimensional ℝ F] in
-/-- The polar density of a functional without locally finite mass is `0`, by convention. -/
+/-- The polar density of a functional without locally finite mass is $`0`, by convention. -/
 @[simp]
 theorem polarDensity_of_not_hasLocallyFiniteMass (hT : ¬HasLocallyFiniteMass T) :
     polarDensity T = 0 := by
@@ -259,14 +276,14 @@ private theorem polarDensity_spec (hT : HasLocallyFiniteMass T) :
   rw [polarDensity, dite_eq_left (exists_polarDensity hT)]
   exact (exists_polarDensity hT).choose_spec.2
 
-/-- **The polar decomposition `T = τ ‖T‖`.** A functional `T` on test functions with locally
-finite mass is integration of `τ(x) (φ x)` against its mass measure, where `τ` is its polar
-density. -/
+/-- *The polar decomposition $`T = \tau \|T\|`.* A functional {lean}`T` on test functions with
+locally finite mass is integration of $`\tau(x) (\varphi x)` against its mass measure, where $`\tau`
+is its polar density. -/
 theorem apply_eq_integral_polarDensity (hT : HasLocallyFiniteMass T) (φ : 𝓓(Ω, F)) :
     T φ = ∫ x, polarDensity T x (φ x) ∂massMeasure T :=
   (polarDensity_spec hT).2 φ
 
-/-- The polar density of a functional of locally finite mass has dual norm one at `‖T‖`-almost
+/-- The polar density of a functional of locally finite mass has dual norm one at $`\|T\|`-almost
 every point. -/
 theorem ae_norm_polarDensity_eq_one (hT : HasLocallyFiniteMass T) :
     ∀ᵐ x ∂massMeasure T, ‖polarDensity T x‖ = 1 :=
@@ -285,15 +302,15 @@ theorem locallyIntegrable_polarDensity (hT : HasLocallyFiniteMass T) :
     measurable_polarDensity.aestronglyMeasurable (M := 1)
     (ae_restrict_of_ae ((ae_norm_polarDensity_eq_one hT).mono fun x hx => hx.le))
 
-/-- The pairing `x ↦ τ(x) (φ x)` of a test with the polar density is integrable with respect to
-the mass measure, for a functional of locally finite mass. -/
+/-- The pairing $`x \mapsto \tau(x) (\varphi x)` of a test with the polar density is integrable with
+respect to the mass measure, for a functional of locally finite mass. -/
 theorem integrable_polarDensity_apply (hT : HasLocallyFiniteMass T) (φ : 𝓓(Ω, F)) :
     Integrable (fun x : Ω => polarDensity T x (φ x)) (massMeasure T) :=
   φ.integrable_bilin_subtype (ContinuousLinearMap.apply ℝ ℝ) (locallyIntegrable_polarDensity hT)
 
-/-- **Uniqueness of the polar density.** A locally integrable field `τ : Ω → StrongDual ℝ F` with
-`T φ = ∫ τ(x) (φ x) d‖T‖` for every test `φ` agrees with the polar density of `T` at `‖T‖`-almost
-every point. -/
+/-- *Uniqueness of the polar density.* A locally integrable field {lean}`τ : Ω → StrongDual ℝ F`
+with $`T(\varphi) = \int \tau(x)(\varphi(x)) \, d\|T\|` for every test $`\varphi` agrees with the
+polar density of {lean}`T` at $`\|T\|`-almost every point. -/
 theorem ae_eq_polarDensity (hT : HasLocallyFiniteMass T) {τ : Ω → StrongDual ℝ F}
     (hτ : LocallyIntegrable τ (massMeasure T))
     (h : ∀ φ : 𝓓(Ω, F), T φ = ∫ x, τ x (φ x) ∂massMeasure T) :
@@ -334,9 +351,9 @@ private theorem hasLocallyFiniteMass_of_apply_eq_integral (hτ : ∀ᵐ x ∂μ,
   exact TauCeti.enorm_integral_apply_le_measure hτ hKc.measurableSet
     (f := fun x : Ω => φ x) (fun x hx => hφK (subset_tsupport _ hx)) fun x => hφ x
 
-/-- **Minimality of a unit density.** Let `τ` and `σ` be densities of dual norm one for measures
-`μ` and `m` on `Ω` finite on compact sets, with `m ≤ μ`, that give the same pairings with every
-test function. Then `m = μ`. -/
+/-- *Minimality of a unit density.* Let {lean}`τ` and {lean}`σ` be densities of dual norm one for
+measures {lean}`μ` and {lean}`m` on {lean}`Ω` finite on compact sets, with $`m \le \mu`, that give
+the same pairings with every test function. Then $`m = \mu`. -/
 private theorem eq_of_le_of_integral_apply_eq {m : Measure Ω} [IsFiniteMeasureOnCompacts m]
     {σ : Ω → StrongDual ℝ F} (hτm : AEStronglyMeasurable τ μ) (hτ : ∀ᵐ x ∂μ, ‖τ x‖ = 1)
     (hσm : Measurable σ) (hσ : ∀ᵐ x ∂m, ‖σ x‖ = 1) (hle : m ≤ μ)
@@ -382,10 +399,12 @@ private theorem eq_of_le_of_integral_apply_eq {m : Measure Ω} [IsFiniteMeasureO
     rwa [hx, hxn hk0, ENNReal.toReal_eq_one_iff] at hx1
   rw [← Measure.withDensity_rnDeriv_eq m μ hac, withDensity_congr_ae hk, withDensity_one]
 
-/-- **Uniqueness of the mass measure.** If `T` is represented as `T φ = ∫ τ(x) (φ x) dμ` by a
-measure `μ` finite on compact subsets of `Ω` and a `μ`-almost everywhere strongly measurable
-density `τ` of dual norm one at `μ`-almost every point, then `μ` is the mass measure of `T`. The
-density is then the polar density of `T` (`Distribution.ae_eq_polarDensity_of_apply_eq_integral`).
+/-- *Uniqueness of the mass measure.* If {lean}`T` is represented as
+$`T(\varphi) = \int \tau(x)(\varphi(x)) \, d\mu` by a measure {lean}`μ` finite on compact subsets of
+{lean}`Ω` and a {lean}`μ`-almost everywhere strongly measurable density {lean}`τ` of dual norm one
+at {lean}`μ`-almost every point, then {lean}`μ` is the mass measure of {lean}`T`. The density is
+then the polar density of {lean}`T`
+({forward}`Distribution.ae_eq_polarDensity_of_apply_eq_integral`).
 -/
 theorem massMeasure_eq_of_apply_eq_integral (hτm : AEStronglyMeasurable τ μ)
     (hτ : ∀ᵐ x ∂μ, ‖τ x‖ = 1) (h : ∀ φ : 𝓓(Ω, F), T φ = ∫ x, τ x (φ x) ∂μ) :
@@ -399,10 +418,11 @@ theorem massMeasure_eq_of_apply_eq_integral (hτm : AEStronglyMeasurable τ μ)
   rw [h φ]
   exact TauCeti.enorm_integral_apply_le_lintegral_enorm hτ1 fun x : Ω => φ x
 
-/-- **Uniqueness of the polar density.** If `T` is represented as `T φ = ∫ τ(x) (φ x) dμ` by a
-measure `μ` finite on compact subsets of `Ω` and a `μ`-almost everywhere strongly measurable
-density `τ` of dual norm one at `μ`-almost every point, then `τ` is the polar density of `T` at
-`μ`-almost every point. -/
+/-- *Uniqueness of the polar density.* If {lean}`T` is represented as
+$`T(\varphi) = \int \tau(x)(\varphi(x)) \, d\mu` by a measure {lean}`μ` finite on compact subsets of
+{lean}`Ω` and a {lean}`μ`-almost everywhere strongly measurable density {lean}`τ` of dual norm one
+at {lean}`μ`-almost every point, then {lean}`τ` is the polar density of {lean}`T` at
+{lean}`μ`-almost every point. -/
 theorem ae_eq_polarDensity_of_apply_eq_integral (hτm : AEStronglyMeasurable τ μ)
     (hτ : ∀ᵐ x ∂μ, ‖τ x‖ = 1) (h : ∀ φ : 𝓓(Ω, F), T φ = ∫ x, τ x (φ x) ∂μ) :
     τ =ᵐ[μ] polarDensity T := by

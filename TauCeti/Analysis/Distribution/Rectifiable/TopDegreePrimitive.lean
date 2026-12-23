@@ -10,6 +10,8 @@ public import TauCeti.Analysis.Distribution.Rectifiable.Integral.Basic
 public import TauCeti.Analysis.Distribution.TestFunction.Cone
 import TauCeti.Analysis.Distribution.Rectifiable.SimplexPushforward
 
+set_option doc.verso true
+
 /-!
 # Compactly supported top-degree primitives
 
@@ -21,7 +23,7 @@ it is integer rectifiable.
 
 ## References
 
-* H. Federer, *Geometric Measure Theory*, §§4.1.15, 4.1.30.
+* H. Federer, _Geometric Measure Theory_, §§4.1.15, 4.1.30.
 -/
 
 public noncomputable section

@@ -13,18 +13,21 @@ import TauCeti.Analysis.Convex.Exposed
 import Mathlib.Data.Fintype.Powerset
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Faces of polyhedra are determined by active inequalities
 
-A *face* of a convex polyhedron `P` is a nonempty exposed subset: the set of maximizers on `P` of
-a continuous linear functional which is bounded above on `P` and attains its supremum. A nonempty
-convex extreme subset of `P = {x | ∀ j, g j x ≤ 0}` is obtained by turning some of the defining
-inequalities into equalities (`IsExtreme.eq_setOf_active`). Consequently the convex extreme
-subsets of `P` coincide with its exposed subsets (`IsExtreme.isExposed_of_isConvexPolyhedron`),
-they are again convex polyhedra, exposed subsets of exposed subsets are exposed
-(`IsExposed.trans_of_isConvexPolyhedron`), and there are only finitely many of them
-(`TauCeti.IsConvexPolyhedron.finite_setOf_isExposed`).
+A _face_ of a convex polyhedron $`P` is a nonempty exposed subset: the set of maximizers on $`P` of
+a continuous linear functional which is bounded above on $`P` and attains its supremum. A nonempty
+convex extreme subset of $`P = \{x \mid \forall j,\ g(j, x) \le 0\}` is obtained by turning some of
+the defining inequalities into equalities ({forward}`IsExtreme.eq_setOf_active`). Consequently the
+convex extreme subsets of $`P` coincide with its exposed subsets
+({forward}`IsExtreme.isExposed_of_isConvexPolyhedron`), they are again convex polyhedra, exposed
+subsets of exposed subsets are exposed ({forward}`IsExposed.trans_of_isConvexPolyhedron`), and there
+are only finitely many of them ({forward}`TauCeti.IsConvexPolyhedron.finite_setOf_isExposed`).
 
 The arguments allow unbounded polyhedra, lineality and redundant inequalities. Mathlib's
 convention that the empty set is exposed is kept: faces in the sense of the previous paragraph
@@ -32,23 +35,29 @@ are the nonempty exposed subsets.
 
 ## Main results
 
-* `IsExtreme.eq_setOf_active`: a nonempty convex extreme subset of a polyhedron is cut out by
-  making finitely many of the defining inequalities equalities.
-* `TauCeti.isExposed_setOf_active`: conversely, every such set is exposed.
-* `IsExtreme.isExposed_of_isConvexPolyhedron`: convex extreme subsets of a polyhedron are
+* {forward}`IsExtreme.eq_setOf_active`: a nonempty convex extreme subset of a polyhedron is cut out
+  by making finitely many of the defining inequalities equalities.
+* {forward}`TauCeti.isExposed_setOf_active`: conversely, every such set is exposed.
+* {forward}`IsExtreme.isExposed_of_isConvexPolyhedron`: convex extreme subsets of a polyhedron are
   exposed.
-* `IsExtreme.isConvexPolyhedron`: convex extreme subsets of a polyhedron are polyhedra.
-* `IsExposed.trans_of_isConvexPolyhedron`: faces of faces of a polyhedron are faces.
-* `TauCeti.IsConvexPolyhedron.finite_setOf_isExposed`: a polyhedron has finitely many faces.
+* {forward}`IsExtreme.isConvexPolyhedron`: convex extreme subsets of a polyhedron are polyhedra.
+* {forward}`IsExposed.trans_of_isConvexPolyhedron`: faces of faces of a polyhedron are faces.
+* {forward}`TauCeti.IsConvexPolyhedron.finite_setOf_isExposed`: a polyhedron has finitely many
+  faces.
 
-Adapted from `Mei/Geometry/Convex/Polyhedron/Face.lean` in
-[yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei),
-commit `3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca` (Apache 2.0).
-The active-inequality separation lemma is adapted from
-`Mei/Geometry/Convex/Polyhedron/Face/Ridge.lean`, and the first segment parameter lemma from
-`Mei/Geometry/Convex/PolyhedralCochain/Stokes/Endpoint.lean`, both at commit
-`b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0, author Codex,
+Adapted from
+[Mei/Geometry/Convex/Polyhedron/Face.lean](https://github.com/yuma-mizuno-lean/Mei/blob/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca/Mei/Geometry/Convex/Polyhedron/Face.lean)
+in [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
+[3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca][Mei-3d2e9c8] (Apache 2.0). The active-inequality
+separation lemma is adapted from
+[Mei/Geometry/Convex/Polyhedron/Face/Ridge.lean](https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/Polyhedron/Face/Ridge.lean),
+and the first segment parameter lemma from
+[Mei/Geometry/Convex/PolyhedralCochain/Stokes/Endpoint.lean](https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/PolyhedralCochain/Stokes/Endpoint.lean),
+both at commit [b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0, author Codex,
 copyright 2026 Mei contributors).
+
+[Mei-3d2e9c8]: https://github.com/yuma-mizuno-lean/Mei/tree/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section
@@ -260,7 +269,7 @@ theorem TauCeti.IsConvexPolyhedron.finite_setOf_isExposed {P : Set V}
 /-- Making a finite set of the defining inequalities equalities exposes a subset. When the locus
 where every selected row vanishes is nonempty, the sum of the selected affine functions is
 maximized exactly there; when it is empty, the subset is the empty set, which satisfies
-`IsExposed` vacuously. -/
+{name}`IsExposed` vacuously. -/
 theorem TauCeti.isExposed_setOf_active (g : ι → (V →ᴬ[ℝ] ℝ)) (I : Finset ι) :
     IsExposed ℝ {x | ∀ j, g j x ≤ 0}
       {x | (∀ j, g j x ≤ 0) ∧ ∀ j ∈ I, g j x = 0} := by

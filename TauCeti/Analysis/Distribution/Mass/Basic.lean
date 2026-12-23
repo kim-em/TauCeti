@@ -11,60 +11,76 @@ public import Mathlib.Topology.Semicontinuity.Basic
 public import TauCeti.Analysis.Distribution.TestFunction.NormDuality
 import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 import TauCeti.Analysis.Distribution.TestFunction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mass of functionals on vector-valued test functions
 
-For a map `f : 𝓓^{n}(Ω, F) → V` from `F`-valued test functions on an open set `Ω` of a real
-normed space `E` to a real normed space `V`, the *mass* is the extended supremum
+For a map $`f : \mathcal{D}^n(\Omega, F) \to V` from $`F`-valued test functions on an open set
+$`\Omega` of a real normed space $`E` to a real normed space $`V`, the _mass_ is the extended
+supremum
 
-`mass f = ⨆ { ‖f φ‖ₑ | φ ∈ 𝓓^{n}(Ω, F), ‖φ x‖ ≤ 1 for all x }`,
+$`\operatorname{mass}(f) = \sup \{ \|f(\varphi)\|_e \mid \varphi \in \mathcal{D}^{n}(\Omega, F),\ \|\varphi(x)\| \le 1 \text{ for all } x \}`,
 
-and the *local mass* `localMass f U` takes the same supremum over the tests supported in `U`.
-With `F = E [⋀^Fin k]→L[ℝ] ℝ` and `V = ℝ`, a continuous linear `f` is a `k`-current on `Ω`, the
-pointwise norm of a test form is the `ContinuousAlternatingMap` operator norm, and `mass f` is the
-extended mass of the current with respect to this norm; it is often infinite. When `E` is an
-inner-product space the operator norm on forms is the comass, so `mass f` is then Federer's mass;
-this comparison is not proved in this file. A current has *locally finite mass* when it satisfies
-an order-zero bound on the tests supported in each compact subset of `Ω`.
+and the _local mass_ $`\operatorname{localMass}(f, U)` takes the same supremum over the tests
+supported in $`U`. With $`F` the space of continuous alternating $`k`-linear maps from $`E` to
+$`\mathbb{R}` and $`V = \mathbb{R}`, a continuous linear $`f` is a $`k`-current on $`\Omega`, the
+pointwise norm of a test form is the {name}`ContinuousAlternatingMap` operator norm, and
+$`\operatorname{mass}(f)` is the extended mass of the current with respect to this norm; it is often
+infinite. When $`E` is an inner-product space the operator norm on forms is the comass, so
+$`\operatorname{mass}(f)` is then Federer's mass; this comparison is not proved in this file. A
+current has _locally finite mass_ when it satisfies an order-zero bound on the tests supported in
+each compact subset of $`\Omega`.
 
 ## Main declarations
 
-* `Distribution.localMassWithComass`: local mass with a pointwise seminorm field, with
+* {forward}`Distribution.localMassWithComass`: local mass with a pointwise seminorm field, with
   monotonicity, subadditivity, homogeneity and weak lower semicontinuity.
-* `Distribution.mass`, `Distribution.localMass`: the extended mass and local mass for the
-  reference norm, recovered from `localMassWithComass` by `localMassWithComass_normSeminorm`.
-* `Distribution.enorm_apply_le_localMass_mul`: for linear `T`,
-  `‖T φ‖ₑ ≤ localMass T U * ‖φ‖_∞` when `φ` is supported in `U`.
-* `Distribution.localMass_comp_le_of_enorm_apply_le`,
-  `Distribution.HasLocallyFiniteMass.comp_of_norm_apply_le`: precomposition with a pointwise
-  bounded map of test functions (which does not enlarge supports).
-* `Distribution.mass_eq_zero_iff`: a linear map has mass zero exactly when it vanishes.
-* `Distribution.localMass_add_localMass_le`: for a real-valued linear map, the local masses on
-  disjoint sets add up to at most the local mass on their union, and
-  `Distribution.localMass_eq_iSup_ofReal_apply` drops the absolute value from its local mass.
-* `Distribution.mass_add_le`, `Distribution.mass_smul`: the triangle inequality and homogeneity.
-* `Distribution.lowerSemicontinuous_mass`: mass is lower semicontinuous for pointwise
-  (weak) convergence; `Distribution.mass_le_liminf` is the corresponding `liminf` bound.
-* `Distribution.mass_comp_monoCLM`: the mass of the restriction to an open `Ω' ⊆ Ω` is the local
-  mass on `Ω'`; `Distribution.localMass_comp_monoCLM` gives the local version.
-* `Distribution.HasLocallyFiniteMass.comp_monoCLM`: open restriction preserves local finiteness.
-* `Distribution.HasLocallyFiniteMass` and
-  `Distribution.hasLocallyFiniteMass_iff_localMass_ne_top`: local finiteness of mass by order-zero
-  bounds and its variational characterization.
-* `Distribution.exists_tendsto_of_mass_le`: a sequence of continuous linear maps with a common
-  finite mass bound which is Cauchy on each test has a continuous linear limit with the same bound.
-* `Distribution.HasLocallyFiniteMass.exists_nonneg_bound`: on a compact subset, an order-zero bound
-  with a nonnegative constant, tested against any pointwise bound on the test function.
-* `Distribution.mass_apply_apply`: the point evaluation `φ ↦ ℓ (φ x)` has mass `‖ℓ‖`; in particular
-  the degree-zero point current has mass one (`Distribution.mass_apply_finZero`).
-* `Distribution.mass_integral_apply`: integration against a locally integrable field `G` has mass
-  `∫_Ω ‖G‖`.
+* {forward}`Distribution.mass`, {forward}`Distribution.localMass`: the extended mass and local mass
+  for the reference norm, recovered from
+  {forward (full := Distribution.localMassWithComass)}`localMassWithComass` by
+  {forward (full := Distribution.localMassWithComass_normSeminorm)}`localMassWithComass_normSeminorm`.
+* {forward}`Distribution.enorm_apply_le_localMass_mul`: for linear $`T`,
+  $`\|T(\varphi)\|_e \le \operatorname{localMass}(T, U) \cdot \|\varphi\|_\infty` when $`\varphi` is
+  supported in $`U`.
+* {forward}`Distribution.localMass_comp_le_of_enorm_apply_le`,
+  {forward}`Distribution.HasLocallyFiniteMass.comp_of_norm_apply_le`: precomposition with a
+  pointwise bounded map of test functions (which does not enlarge supports).
+* {forward}`Distribution.mass_eq_zero_iff`: a linear map has mass zero exactly when it vanishes.
+* {forward}`Distribution.localMass_add_localMass_le`: for a real-valued linear map, the local masses
+  on disjoint sets add up to at most the local mass on their union, and
+  {forward}`Distribution.localMass_eq_iSup_ofReal_apply` drops the absolute value from its local
+  mass.
+* {forward}`Distribution.mass_add_le`, {forward}`Distribution.mass_smul`: the triangle inequality
+  and homogeneity.
+* {forward}`Distribution.lowerSemicontinuous_mass`: mass is lower semicontinuous for pointwise
+  (weak) convergence; {forward}`Distribution.mass_le_liminf` is the corresponding $`\liminf` bound.
+* {forward}`Distribution.mass_comp_monoCLM`: the mass of the restriction to an open
+  $`\Omega' \subseteq \Omega` is the local mass on $`\Omega'`;
+  {forward}`Distribution.localMass_comp_monoCLM` gives the local version.
+* {forward}`Distribution.HasLocallyFiniteMass.comp_monoCLM`: open restriction preserves local
+  finiteness.
+* {forward}`Distribution.HasLocallyFiniteMass` and
+  {forward}`Distribution.hasLocallyFiniteMass_iff_localMass_ne_top`: local finiteness of mass by
+  order-zero bounds and its variational characterization.
+* {forward}`Distribution.exists_tendsto_of_mass_le`: a sequence of continuous linear maps with a
+  common finite mass bound which is Cauchy on each test has a continuous linear limit with the same
+  bound.
+* {forward}`Distribution.HasLocallyFiniteMass.exists_nonneg_bound`: on a compact subset, an
+  order-zero bound with a nonnegative constant, tested against any pointwise bound on the test
+  function.
+* {forward}`Distribution.mass_apply_apply`: the point evaluation $`\varphi \mapsto \ell(\varphi(x))`
+  has mass $`\|\mathcal{l}\|`; in particular the degree-zero point current has mass one
+  ({forward}`Distribution.mass_apply_finZero`).
+* {forward}`Distribution.mass_integral_apply`: integration against a locally integrable field $`G`
+  has mass $`\int_{\Omega} \|G\|`.
 
 ## References
 
-* H. Federer, *Geometric Measure Theory*, §4.1.7 (the mass of a current).
-* L. Simon, *Introduction to Geometric Measure Theory*, Chapter 6, §2 (currents and their mass).
+* H. Federer, _Geometric Measure Theory_, §4.1.7 (the mass of a current).
+* L. Simon, _Introduction to Geometric Measure Theory_, Chapter 6, §2 (currents and their mass).
 -/
 
 public section
@@ -84,8 +100,8 @@ section VaryingComass
 
 local notation "Test" => 𝓓^{n}(Ω, F)
 
-/-- The supremum of `‖T φ‖ₑ` over `C^n` test functions supported in `U` with
-`p x (φ x) ≤ 1` for every `x ∈ U`. -/
+/-- The supremum of $`\|T(\varphi)\|_e` over $`C^n` test functions supported in {lean}`U` with
+$`p(x, \varphi(x)) \le 1` for every $`x \in U`. -/
 def localMassWithComass (p : E → Seminorm ℝ F) (T : Test → V)
     (U : Set E) : ℝ≥0∞ :=
   ⨆ (φ : Test) (_ : tsupport φ ⊆ U) (_ : ∀ x ∈ U, p x (φ x) ≤ 1), ‖T φ‖ₑ
@@ -174,15 +190,15 @@ end VaryingComass
 
 section Defs
 
-/-- The local mass of `f` on a set `U`: the supremum of `‖f φ‖ₑ` over the tests `φ` supported in
-`U` with `‖φ x‖ ≤ 1` everywhere. -/
+/-- The local mass of {lean}`f` on a set {lean}`U`: the supremum of $`\|f(\varphi)\|_e` over the
+tests $`\varphi` supported in {lean}`U` with $`\|\varphi x\| \le 1` everywhere. -/
 def localMass (f : 𝓓^{n}(Ω, F) → V) (U : Set E) : ℝ≥0∞ :=
   ⨆ (φ : 𝓓^{n}(Ω, F)) (_ : tsupport φ ⊆ U) (_ : ∀ x, ‖φ x‖ ≤ 1), ‖f φ‖ₑ
 
-/-- The (extended) mass of `f`: the supremum of `‖f φ‖ₑ` over the tests `φ` with `‖φ x‖ ≤ 1`
-everywhere. With `F` a space of alternating forms, this is the mass of the current with respect to
-the operator norm on forms (which is the comass when `E` is an inner-product space); it may be
-infinite. -/
+/-- The (extended) mass of {lean}`f`: the supremum of $`\|f(\varphi)\|_e` over the tests $`\varphi`
+with $`\|\varphi x\| \le 1` everywhere. With {lean}`F` a space of alternating forms, this is the
+mass of the current with respect to the operator norm on forms (which is the comass when {lean}`E`
+is an inner-product space); it may be infinite. -/
 def mass (f : 𝓓^{n}(Ω, F) → V) : ℝ≥0∞ :=
   ⨆ (φ : 𝓓^{n}(Ω, F)) (_ : ∀ x, ‖φ x‖ ≤ 1), ‖f φ‖ₑ
 
@@ -217,7 +233,7 @@ theorem mass_le_iff : mass f ≤ c ↔ ∀ φ : 𝓓^{n}(Ω, F), (∀ x, ‖φ x
       enorm_le_localMassWithComass hφ (fun x _ ↦ by
         simpa only [coe_normSeminorm] using hφp x)
 
-/-- The local mass on any set containing `Ω` is the mass. -/
+/-- The local mass on any set containing {lean}`Ω` is the mass. -/
 theorem localMass_eq_mass_of_subset (h : (Ω : Set E) ⊆ U) : localMass f U = mass f :=
   le_antisymm (localMass_le_iff.2 fun _ _ hφ => enorm_le_mass hφ)
     (mass_le_iff.2 fun φ hφ => enorm_le_localMass (φ.tsupport_subset.trans h) hφ)
@@ -303,8 +319,8 @@ section Linear
 
 variable [NormedSpace ℝ V] {𝓕 : Type*} [FunLike 𝓕 𝓓^{n}(Ω, F) V] [LinearMapClass 𝓕 ℝ 𝓓^{n}(Ω, F) V]
 
-/-- The mass bound: a linear map evaluated on a test supported in `U` is bounded by the local mass
-on `U` times the supremum norm of the test. -/
+/-- The mass bound: a linear map evaluated on a test supported in {lean}`U` is bounded by the local
+mass on {lean}`U` times the supremum norm of the test. -/
 theorem enorm_apply_le_localMass_mul (T : 𝓕) (hφU : tsupport φ ⊆ U) :
     ‖T φ‖ₑ ≤ localMass T U * ‖φ.toBoundedContinuousFunction‖ₑ := by
   set b := ‖φ.toBoundedContinuousFunction‖
@@ -327,16 +343,17 @@ theorem enorm_apply_le_localMass_mul (T : 𝓕) (hφU : tsupport φ ⊆ U) :
     _ = localMass T U * ‖φ.toBoundedContinuousFunction‖ₑ := by
         rw [mul_comm, Real.eNorm_of_nonneg hb.le, ← ofReal_norm]
 
-/-- The mass bound for a test bounded pointwise by `c` and supported in `U`. -/
+/-- The mass bound for a test bounded pointwise by {lean}`c` and supported in {lean}`U`. -/
 theorem enorm_apply_le_localMass_mul_of_forall_enorm_le (T : 𝓕) (hφU : tsupport φ ⊆ U)
     (hφc : ∀ x, ‖φ x‖ₑ ≤ c) : ‖T φ‖ₑ ≤ localMass T U * c := by
   refine (enorm_apply_le_localMass_mul T hφU).trans (mul_le_mul_right ?_ _)
   rw [BoundedContinuousFunction.eNorm_eq_iSup_eNorm]
   exact iSup_le hφc
 
-/-- **Order-zero operators and local mass.** If a map `L` of test functions does not enlarge
-supports and satisfies `‖L ψ x‖ₑ ≤ b x ‖ψ x‖ₑ` with `b ≤ c` on `U ∩ Ω`, then precomposition with
-`L` multiplies the local mass on `U` by at most `c`. -/
+/-- *Order-zero operators and local mass.* If a map {lean}`L` of test functions does not enlarge
+supports and satisfies $`\|L(\psi, x)\|_e \le b(x) \|\psi(x)\|_e` with $`b \le c` on
+$`U \cap \Omega`, then precomposition with {lean}`L` multiplies the local mass on {lean}`U` by at
+most {lean}`c`. -/
 theorem localMass_comp_le_of_enorm_apply_le {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     (T : 𝓕) {L : 𝓓^{n}(Ω, G) → 𝓓^{n}(Ω, F)} (hLs : ∀ ψ, tsupport (L ψ) ⊆ tsupport ψ)
     {b : E → ℝ≥0∞} (hL : ∀ ψ x, ‖L ψ x‖ₑ ≤ b x * ‖ψ x‖ₑ) (hbc : ∀ x ∈ U ∩ Ω, b x ≤ c) :
@@ -354,9 +371,9 @@ theorem enorm_apply_le_mass_mul (T : 𝓕) (φ : 𝓓^{n}(Ω, F)) :
     ‖T φ‖ₑ ≤ mass T * ‖φ.toBoundedContinuousFunction‖ₑ := by
   simpa using enorm_apply_le_localMass_mul T (subset_univ (tsupport φ))
 
-/-- **Mass of a precomposition with a sup-bounded map.** If `P` sends every test of sup norm at most
-one to a test of sup norm at most `c`, then `M(T ∘ P) ≤ c M(T)`. The map `P` need not be linear
-and may enlarge supports. -/
+/-- *Mass of a precomposition with a sup-bounded map.* If {lean}`P` sends every test of sup norm at
+most one to a test of sup norm at most {lean}`c`, then $`M(T \circ P) \le c M(T)`. The map {lean}`P`
+need not be linear and may enlarge supports. -/
 theorem mass_comp_le_of_norm_apply_le {E' G : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
     [NormedAddCommGroup G] [NormedSpace ℝ G] {Ω' : Opens E'} {m : ℕ∞} (T : 𝓕)
     {P : 𝓓^{m}(Ω', G) → 𝓓^{n}(Ω, F)} {c : ℝ} (hc : 0 ≤ c)
@@ -378,15 +395,15 @@ theorem norm_apply_le_of_mass_le (T : 𝓕) {C : ℝ≥0} (hT : mass T ≤ C)
   have h := (enorm_apply_le_mass_mul T φ).trans (mul_le_mul' hT le_rfl)
   simpa using ENNReal.toReal_mono (by finiteness) h
 
-/-- A mass bound by a multiple `c M` of a finite `M` controls each evaluation by
-`c M.toReal` times the supremum norm of the test. -/
+/-- A mass bound by a multiple {lean}`(c : ℝ≥0∞) * M` of a finite {lean}`M` controls each evaluation
+by {lean}`c * M.toReal` times the supremum norm of the test. -/
 theorem norm_apply_le_mul_toReal_mul_of_mass_le (T : 𝓕) {c : ℝ≥0} {M : ℝ≥0∞} (hM : M ≠ ⊤)
     (hT : mass T ≤ c * M) (φ : 𝓓^{n}(Ω, F)) :
     ‖T φ‖ ≤ c * M.toReal * ‖φ.toBoundedContinuousFunction‖ := by
   simpa [ENNReal.coe_toNNReal_eq_toReal] using norm_apply_le_of_mass_le T (C := c * M.toNNReal)
     (hT.trans_eq (by rw [ENNReal.coe_mul, ENNReal.coe_toNNReal hM])) φ
 
-/-- **Mass zero iff current zero.** -/
+/-- *Mass zero iff current zero.* -/
 theorem mass_eq_zero_iff (T : 𝓕) : mass T = 0 ↔ ⇑T = 0 := by
   refine ⟨fun h => funext fun φ => ?_, fun h => h ▸ mass_zero⟩
   simpa [h] using enorm_apply_le_mass_mul T φ
@@ -432,9 +449,9 @@ theorem localMass_add_localMass_le (T : 𝓕) (h : Disjoint U U') :
     _ ≤ localMass T (U ∪ U') := ENNReal.biSup_add_biSup_le' ⟨0, by simp, by simp⟩
         ⟨0, by simp, by simp⟩ key
 
-/-- For a real-valued linear map the absolute value in the local mass can be dropped: `-φ` is a
-test with the same support and bound as `φ`, so the local mass on `U` is the supremum of `T φ`
-over the tests `φ` supported in `U` with `‖φ x‖ ≤ 1`. -/
+/-- For a real-valued linear map the absolute value in the local mass can be dropped: $`-\varphi` is
+a test with the same support and bound as $`\varphi`, so the local mass on {lean}`U` is the supremum
+of $`T \varphi` over the tests $`\varphi` supported in {lean}`U` with $`\|\varphi x\| \le 1`. -/
 theorem localMass_eq_iSup_ofReal_apply (T : 𝓕) (U : Set E) :
     localMass T U = ⨆ (φ : 𝓓^{n}(Ω, F)) (_ : tsupport φ ⊆ U) (_ : ∀ x, ‖φ x‖ ≤ 1),
       ENNReal.ofReal (T φ) := by
@@ -455,20 +472,22 @@ end Real
 
 section Semicontinuity
 
-/-- **Weak lower semicontinuity of local mass.** On the space of maps `𝓓^{n}(Ω, F) → V` with the
-topology of pointwise convergence, the local mass on any set is lower semicontinuous. -/
+/-- *Weak lower semicontinuity of local mass.* On the space of maps
+$`\mathcal{D}^n(\Omega, F) \to V` with the topology of pointwise convergence, the local mass on any
+set is lower semicontinuous. -/
 theorem lowerSemicontinuous_localMass (U : Set E) :
     LowerSemicontinuous fun f : 𝓓^{n}(Ω, F) → V => localMass f U := by
   simpa only [localMassWithComass_normSeminorm] using
     lowerSemicontinuous_localMassWithComass (Ω := Ω) (n := n) (V := V)
       (fun _ ↦ normSeminorm ℝ F) U
 
-/-- **Weak lower semicontinuity of mass.** -/
+/-- *Weak lower semicontinuity of mass.* -/
 theorem lowerSemicontinuous_mass :
     LowerSemicontinuous fun f : 𝓓^{n}(Ω, F) → V => mass f := by
   simpa using lowerSemicontinuous_localMass (Ω := Ω) (n := n) (F := F) (V := V) univ
 
-/-- If `fᵢ φ → f φ` along `l` for every test `φ`, then `mass f ≤ liminf mass fᵢ`. -/
+/-- If $`f_i \varphi \to f \varphi` along {lean}`l` for every test $`\varphi`, then
+$`\operatorname{mass}(f) \le \liminf \operatorname{mass}(f_i)`. -/
 theorem mass_le_liminf {ι : Type*} {l : Filter ι} {fs : ι → 𝓓^{n}(Ω, F) → V}
     (h : ∀ φ, Tendsto (fun i => fs i φ) l (𝓝 (f φ))) :
     mass f ≤ liminf (fun i => mass (fs i)) l :=
@@ -480,8 +499,8 @@ end Semicontinuity
 
 section Restriction
 
-/-- **Restriction.** The mass of the restriction of `f` to tests on an open `Ω' ⊆ Ω` is the local
-mass of `f` on `Ω'`. -/
+/-- *Restriction.* The mass of the restriction of {lean}`f` to tests on an open
+$`\Omega' \subseteq \Omega` is the local mass of {lean}`f` on {lean}`Ω'`. -/
 theorem mass_comp_monoCLM {Ω' : Opens E} (h : Ω' ≤ Ω) :
     mass (f ∘ (TestFunction.monoCLM ℝ : 𝓓^{n}(Ω', F) →L[ℝ] 𝓓^{n}(Ω, F))) = localMass f Ω' := by
   set ι : 𝓓^{n}(Ω', F) →L[ℝ] 𝓓^{n}(Ω, F) := TestFunction.monoCLM ℝ
@@ -493,9 +512,9 @@ theorem mass_comp_monoCLM {Ω' : Opens E} (h : Ω' ≤ Ω) :
     obtain ⟨ψ, rfl⟩ := TestFunction.exists_monoCLM_eq_of_tsupport_subset ℝ h hφU
     simpa using enorm_le_mass (f := f ∘ ι) (φ := ψ) (by simpa [h] using hφ)
 
-/-- Precomposing with `TestFunction.monoCLM` does not increase mass. This covers restriction to an
-open subset `Ω' ≤ Ω` and restriction of the smoothness order (`n ≤ m`); otherwise `monoCLM` is
-zero and the composite is the constant map `f 0`. -/
+/-- Precomposing with {name}`TestFunction.monoCLM` does not increase mass. This covers restriction
+to an open subset $`\Omega' \le \Omega` and restriction of the smoothness order ($`n \le m`);
+otherwise {name}`monoCLM` is zero and the composite is the constant map {lean}`f 0`. -/
 theorem mass_comp_monoCLM_le {Ω' : Opens E} {m : ℕ∞} :
     mass (f ∘ (TestFunction.monoCLM ℝ : 𝓓^{m}(Ω', F) →L[ℝ] 𝓓^{n}(Ω, F))) ≤ mass f := by
   rw [mass_le_iff]
@@ -504,7 +523,7 @@ theorem mass_comp_monoCLM_le {Ω' : Opens E} {m : ℕ∞} :
   by_cases h : n ≤ m ∧ Ω' ≤ Ω <;> simp [TestFunction.monoCLM_apply, h, hψ]
 
 /-- The local mass of an open restriction is the local mass on the intersection with its domain.
-The testing set `U` need not be open or measurable. -/
+The testing set {lean}`U` need not be open or measurable. -/
 theorem localMass_comp_monoCLM {Ω' : Opens E} (f : 𝓓^{n}(Ω, F) → V) (h : Ω' ≤ Ω) (U : Set E) :
     localMass (f ∘ (TestFunction.monoCLM ℝ : 𝓓^{n}(Ω', F) →L[ℝ] 𝓓^{n}(Ω, F))) U =
       localMass f (U ∩ (Ω' : Set E)) := by
@@ -525,20 +544,21 @@ end Restriction
 
 section LocallyFinite
 
-/-- A map on test functions has *locally finite mass* if it satisfies an order-zero bound on the
-tests supported in each compact subset of `Ω`. -/
+/-- A map on test functions has _locally finite mass_ if it satisfies an order-zero bound on the
+tests supported in each compact subset of {lean}`Ω`. -/
 def HasLocallyFiniteMass (f : 𝓓^{n}(Ω, F) → V) : Prop :=
   ∀ K : Set E, IsCompact K → K ⊆ Ω → ∃ C : ℝ, 0 ≤ C ∧
     ∀ φ : 𝓓^{n}(Ω, F), tsupport φ ⊆ K → ‖f φ‖ ≤ C * ‖φ.toBoundedContinuousFunction‖
 
-/-- Unfolding `HasLocallyFiniteMass` into its order-zero bounds on compact subsets of `Ω`. -/
+/-- Unfolding {name}`HasLocallyFiniteMass` into its order-zero bounds on compact subsets of
+{lean}`Ω`. -/
 theorem hasLocallyFiniteMass_def :
     HasLocallyFiniteMass f ↔ ∀ K : Set E, IsCompact K → K ⊆ Ω → ∃ C : ℝ, 0 ≤ C ∧
       ∀ φ : 𝓓^{n}(Ω, F), tsupport φ ⊆ K → ‖f φ‖ ≤ C * ‖φ.toBoundedContinuousFunction‖ :=
   Iff.rfl
 
-/-- On a compact `K ⊆ Ω`, an order-zero bound can be taken with a nonnegative constant and tested
-against any pointwise bound on the test function. -/
+/-- On a compact $`K \subseteq \Omega`, an order-zero bound can be taken with a nonnegative constant
+and tested against any pointwise bound on the test function. -/
 theorem HasLocallyFiniteMass.exists_nonneg_bound (hf : HasLocallyFiniteMass f) {K : Set E}
     (hK : IsCompact K) (hKΩ : K ⊆ Ω) :
     ∃ C, 0 ≤ C ∧ ∀ φ : 𝓓^{n}(Ω, F), tsupport φ ⊆ K → ∀ c, (∀ x, ‖φ x‖ ≤ c) →
@@ -550,9 +570,9 @@ theorem HasLocallyFiniteMass.exists_nonneg_bound (hf : HasLocallyFiniteMass f) {
       simpa [TestFunction.coe_toBoundedContinuousFunction] using hc x
   exact (hC φ hφ).trans (mul_le_mul_of_nonneg_left hφc hC0)
 
-/-- Precomposing with `TestFunction.monoCLM` preserves locally finite mass: restricting to an open
-subset `Ω' ≤ Ω` (and possibly the smoothness order), or giving the constant map `f 0 = 0` when
-`monoCLM` is zero. -/
+/-- Precomposing with {name}`TestFunction.monoCLM` preserves locally finite mass: restricting to an
+open subset $`\Omega' \le \Omega` (and possibly the smoothness order), or giving the constant map
+{lean}`f 0 = 0` when {name}`monoCLM` is zero. -/
 theorem HasLocallyFiniteMass.comp_monoCLM {Ω' : Opens E} {m : ℕ∞} {f : 𝓓^{n}(Ω, F) → V}
     (hf : HasLocallyFiniteMass f) :
     HasLocallyFiniteMass
@@ -606,9 +626,9 @@ theorem HasLocallyFiniteMass.smul [NormedSpace ℝ V] (hf : HasLocallyFiniteMass
   rw [Pi.smul_apply, norm_smul, mul_assoc]
   exact mul_le_mul_of_nonneg_left (hfC φ hφ) (norm_nonneg a)
 
-/-- **Order-zero operators preserve local finiteness.** Precomposition with a map `L` of test
-functions that satisfies a pointwise bound `‖L ψ x‖ ≤ b x ‖ψ x‖` by a continuous weight `b`
-preserves locally finite mass. Such a map does not enlarge supports. -/
+/-- *Order-zero operators preserve local finiteness.* Precomposition with a map {lean}`L` of test
+functions that satisfies a pointwise bound $`\|L \psi x\| \le b x \|\psi x\|` by a continuous weight
+{lean}`b` preserves locally finite mass. Such a map does not enlarge supports. -/
 theorem HasLocallyFiniteMass.comp_of_norm_apply_le {G : Type*} [NormedAddCommGroup G]
     [NormedSpace ℝ G] {T : 𝓓^{n}(Ω, F) → V} (hT : HasLocallyFiniteMass T)
     {L : 𝓓^{n}(Ω, G) → 𝓓^{n}(Ω, F)} {b : E → ℝ} (hb : Continuous b)
@@ -643,8 +663,8 @@ theorem HasLocallyFiniteMass.comp_of_norm_apply_le {G : Type*} [NormedAddCommGro
 variable [NormedSpace ℝ V] {𝓕 : Type*} [FunLike 𝓕 𝓓^{n}(Ω, F) V]
   [LinearMapClass 𝓕 ℝ 𝓓^{n}(Ω, F) V]
 
-/-- **Variational characterization of local finiteness of mass.** A linear map on test functions
-has locally finite mass if and only if its local mass on every compact subset of `Ω` is finite. -/
+/-- *Variational characterization of local finiteness of mass.* A linear map on test functions has
+locally finite mass if and only if its local mass on every compact subset of {lean}`Ω` is finite. -/
 theorem hasLocallyFiniteMass_iff_localMass_ne_top (T : 𝓕) :
     HasLocallyFiniteMass T ↔ ∀ K : Set E, IsCompact K → K ⊆ Ω → localMass T K ≠ ⊤ := by
   refine ⟨fun hT K hK hKΩ => ?_, fun hT K hK hKΩ => ?_⟩
@@ -666,7 +686,7 @@ theorem hasLocallyFiniteMass_of_mass_ne_top (T : 𝓕) (hT : mass T ≠ ⊤) :
   (hasLocallyFiniteMass_iff_localMass_ne_top T).2 fun _ _ _ =>
     ne_top_of_le_ne_top hT localMass_le_mass
 
-/-- **Locally finite mass implies continuity.** A linear map on test functions with locally finite
+/-- *Locally finite mass implies continuity.* A linear map on test functions with locally finite
 mass is continuous for the test-function topology, so it is a distribution of order zero. -/
 theorem HasLocallyFiniteMass.continuous {L : 𝓓^{n}(Ω, F) →ₗ[ℝ] V}
     (hL : HasLocallyFiniteMass L) : Continuous L := by
@@ -685,9 +705,10 @@ theorem HasLocallyFiniteMass.continuous {L : 𝓓^{n}(Ω, F) →ₗ[ℝ] V}
   exact (ContDiffMapSupportedIn.withSeminorms ℝ E F n K).continuous_normedSpace_rng V LK
     ⟨{0}, ⟨C, hC0⟩, hLK⟩
 
-/-- **Limits under a mass bound.** If continuous linear maps `Sⱼ` on test functions have masses
-bounded by a finite constant `C` and `Sⱼ φ` is a Cauchy sequence for every test `φ`, then the
-pointwise limit is again a continuous linear map, and its mass is at most `C`. -/
+/-- *Limits under a mass bound.* If continuous linear maps $`S_j` on test functions have masses
+bounded by a finite constant {lean}`C` and $`S_j \varphi` is a Cauchy sequence for every test
+$`\varphi`, then the pointwise limit is again a continuous linear map, and its mass is at most
+{lean}`C`. -/
 theorem exists_tendsto_of_mass_le [CompleteSpace V] (S : ℕ → 𝓓^{n}(Ω, F) →L[ℝ] V)
     {C : ℝ≥0∞} (hC : C ≠ ⊤) (hS : ∀ j, mass (S j) ≤ C) (h : ∀ φ, CauchySeq fun j => S j φ) :
     ∃ S' : 𝓓^{n}(Ω, F) →L[ℝ] V, mass S' ≤ C ∧ ∀ φ, Tendsto (fun j => S j φ) atTop (𝓝 (S' φ)) := by
@@ -705,8 +726,8 @@ section Evaluation
 
 variable [FiniteDimensional ℝ E] [NormedSpace ℝ V]
 
-/-- **Point currents.** For `x ∈ Ω`, the evaluation `φ ↦ ℓ (φ x)` of a continuous linear map at
-the value of the test at `x` has mass `‖ℓ‖`. -/
+/-- *Point currents.* For $`x \in \Omega`, the evaluation $`\varphi \mapsto \ell(\varphi(x))` of a
+continuous linear map at the value of the test at {lean}`x` has mass $`\|\mathcal{l}\|`. -/
 theorem mass_apply_apply {x : E} (hx : x ∈ Ω) (ℓ : F →L[ℝ] V) :
     mass (fun φ : 𝓓^{n}(Ω, F) => ℓ (φ x)) = ‖ℓ‖ₑ := by
   refine le_antisymm (mass_le_iff.2 fun φ hφ => ?_) ?_
@@ -729,7 +750,8 @@ theorem mass_apply_apply {x : E} (hx : x ∈ Ω) (ℓ : F →L[ℝ] V) :
   rw [← ofReal_norm, ← ENNReal.ofReal_toReal hM.ne] at h
   simpa [φ, hux] using (ENNReal.ofReal_le_ofReal_iff ENNReal.toReal_nonneg).1 h
 
-/-- The degree-zero point current `ω ↦ ω x ![]` at a point of `Ω` has mass one. -/
+/-- The degree-zero point current {lean}`fun ω : 𝓓^{n}(Ω, E [⋀^Fin 0]→L[ℝ] ℝ) => ω x ![]` at a point
+of {lean}`Ω` has mass one. -/
 theorem mass_apply_finZero {x : E} (hx : x ∈ Ω) :
     mass (fun ω : 𝓓^{n}(Ω, E [⋀^Fin 0]→L[ℝ] ℝ) => ω x ![]) = 1 := by
   -- Evaluation at `![]` has norm one on degree-zero forms.
@@ -749,9 +771,9 @@ variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] {μ : Meas
   {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
   {G : E → H →L[ℝ] ℝ}
 
-/-- **Mass of an absolutely continuous current.** For any measure `μ`, integration against a
-field `G` of continuous linear functionals on a real Hilbert space, locally integrable on `Ω`, has
-mass `∫_Ω ‖G‖`; both sides may be infinite. -/
+/-- *Mass of an absolutely continuous current.* For any measure {lean}`μ`, integration against a
+field {lean}`G` of continuous linear functionals on a real Hilbert space, locally integrable on
+{lean}`Ω`, has mass $`\int_{\Omega} \|G\|`; both sides may be infinite. -/
 theorem mass_integral_apply (hG : LocallyIntegrableOn G Ω μ) :
     mass (fun φ : 𝓓(Ω, H) => ∫ x, G x (φ x) ∂μ) = ∫⁻ x in Ω, ‖G x‖ₑ ∂μ := by
   refine le_antisymm (mass_le_iff.2 fun φ hφ => φ.enorm_integral_apply_le_setLIntegral_enorm hφ G)

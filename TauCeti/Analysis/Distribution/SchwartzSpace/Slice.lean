@@ -7,33 +7,37 @@ module
 
 public import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
 public import TauCeti.Analysis.Calculus.IteratedFDeriv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinate slices of Schwartz functions
 
-Fixing the first variable of a Schwartz function on `P × E` gives a Schwartz function on `E`.
-The restriction is a continuous linear map `SchwartzMap.sliceRightCLM`, and its Schwartz
+Fixing the first variable of a Schwartz function on $`P \times E` gives a Schwartz function on $`E`.
+The restriction is a continuous linear map {forward}`SchwartzMap.sliceRightCLM`, and its Schwartz
 seminorms are bounded independently of the frozen variable. More strongly, each seminorm of
 the slice decays faster than any power of the norm of the frozen variable.
 
 These estimates allow one-dimensional Fourier and Poisson summation theorems to be applied
 coordinate by coordinate. To slice a function on a Euclidean space, first use
-`SchwartzMap.compCLMOfContinuousLinearEquiv` with a fixed splitting into a product of the frozen
-coordinates and the remaining coordinate. The bounds here are uniform in the frozen
+{name}`SchwartzMap.compCLMOfContinuousLinearEquiv` with a fixed splitting into a product of the
+frozen coordinates and the remaining coordinate. The bounds here are uniform in the frozen
 coordinates, including when either factor has dimension zero.
 
-The derivative calculation uses `ContDiffAt.iteratedFDeriv_prod_right`: the derivatives of a slice
-are restrictions of the total derivatives to directions in the second factor. The product norm
+The derivative calculation uses {name}`ContDiffAt.iteratedFDeriv_prod_right`: the derivatives of a
+slice are restrictions of the total derivatives to directions in the second factor. The product norm
 dominates both coordinate norms, which gives the mixed decay estimate without a loss of constants.
 
 ## Main declarations
 
-* `SchwartzMap.sliceRightCLM`: restriction to the second variable as a continuous linear map.
-* `SchwartzMap.seminorm_sliceRightCLM_le`: a bound uniform in the first variable.
-* `SchwartzMap.norm_pow_mul_seminorm_sliceRightCLM_le`: rapid decay of slice seminorms in the
-  first variable.
-* `SchwartzMap.exists_norm_le_mul_one_add_norm_snd_rpow_neg`: rapid decay in the second variable,
-  uniformly in the first.
+* {forward}`SchwartzMap.sliceRightCLM`: restriction to the second variable as a continuous linear
+  map.
+* {forward}`SchwartzMap.seminorm_sliceRightCLM_le`: a bound uniform in the first variable.
+* {forward}`SchwartzMap.norm_pow_mul_seminorm_sliceRightCLM_le`: rapid decay of slice seminorms in
+  the first variable.
+* {forward}`SchwartzMap.exists_norm_le_mul_one_add_norm_snd_rpow_neg`: rapid decay in the second
+  variable, uniformly in the first.
 -/
 
 public section

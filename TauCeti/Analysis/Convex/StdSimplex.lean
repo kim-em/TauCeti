@@ -21,51 +21,57 @@ import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The standard simplex as a join with its barycentre or a vertex
 
-Over a linearly ordered field `R`, the standard simplex, the set of weight vectors of
-`Convexity.StdSimplex R ι`, is the convex join of its relative boundary, the points with some
-vanishing coordinate, and its barycentre, the constant point `(card ι)⁻¹`. Along the segment from
-a boundary point to the barycentre, the position is recovered as `card ι` times the least
-coordinate. So the segments meet only at the barycentre, and every point of the simplex other than
-the barycentre lies on exactly one of them.
+Over a linearly ordered field $`R`, the standard simplex, the set of weight vectors of
+{name}`Convexity.StdSimplex` for $`R` and $`ι`, is the convex join of its relative boundary, the
+points with some vanishing coordinate, and its barycentre, the constant point
+$`(\operatorname{card} \iota)^{-1}`. Along the segment from a boundary point to the barycentre, the
+position is recovered as $`\operatorname{card} \iota` times the least coordinate. So the segments
+meet only at the barycentre, and every point of the simplex other than the barycentre lies on
+exactly one of them.
 
 This is pseudo-radial projection of a simplex from its barycentre onto its boundary. It identifies
 the cone on the boundary of a simplex, with apex at the barycentre, with the whole simplex; this is
 the local model of a closed vertex star whose link is a combinatorial sphere.
 
-Similarly, the standard simplex is the convex join of the facet opposite a vertex `i` with that
-vertex, the `i`-th coordinate recovering the position along each segment. This is the local model
+Similarly, the standard simplex is the convex join of the facet opposite a vertex $`i` with that
+vertex, the $`i`-th coordinate recovering the position along each segment. This is the local model
 of a closed vertex star whose link is a combinatorial ball.
 
-The faces of the standard simplex, the convex hulls of sets of vertices `Pi.single i 1`, are
-described in coordinates in `TauCeti.Analysis.Convex.StdSimplex.Faces`. Over `ℝ`, a point of one
-face is moved into its intersection with a second face by transferring the coordinates outside
-the intersection to a common vertex; the distance moved is at most `card ι` times the distance to
-any point of the second face. Disjoint faces are likewise separated by at least `(card ι)⁻¹`.
+The faces of the standard simplex, the convex hulls of sets of vertices {name}`Pi.single` $`i` $`1`,
+are described in coordinates in {module}`TauCeti.Analysis.Convex.StdSimplex.Faces`. Over
+$`\mathbb{R}`, a point of one face is moved into its intersection with a second face by transferring
+the coordinates outside the intersection to a common vertex; the distance moved is at most
+$`\operatorname{card} \iota` times the distance to any point of the second face. Disjoint faces are
+likewise separated by at least $`(\operatorname{card} \iota)^{-1}`.
 
 ## Main results
 
-* `Convexity.StdSimplex.norm_toLp_weights_le_one`: each weight vector has ℓᵖ norm at most one.
-* `TauCeti.norm_sub_le_one_of_mem_convexHull_pi_single`: points of faces of the standard
+* {forward}`Convexity.StdSimplex.norm_toLp_weights_le_one`: each weight vector has ℓᵖ norm at most
+  one.
+* {forward}`TauCeti.norm_sub_le_one_of_mem_convexHull_pi_single`: points of faces of the standard
   simplex are within distance one.
-* `TauCeti.exists_mem_convexHull_inter_norm_sub_le`: a point `x` of one coordinate face has a
-  point of its intersection with a second face within `card ι * ‖x - y‖`, for any `y` in the
-  second face.
-* `TauCeti.one_le_card_mul_norm_sub_of_disjoint`: disjoint coordinate faces are at distance at
-  least `(card ι)⁻¹`.
-* `TauCeti.card_mul_inf'_smul_add_smul_barycenter`: `card ι` times the least coordinate recovers
-  the parameter along a segment from a boundary point to the barycentre.
-* `TauCeti.convexJoin_boundary_stdSimplex_barycenter`: the standard simplex is the convex join of
-  its relative boundary with its barycentre.
-* `TauCeti.convexJoin_facet_stdSimplex_single`: the standard simplex is the convex join of a facet
-  with the opposite vertex.
+* {forward}`TauCeti.exists_mem_convexHull_inter_norm_sub_le`: a point $`x` of one coordinate face
+  has a point of its intersection with a second face within
+  $`\operatorname{card} \iota \cdot \|x - y\|`, for any $`y` in the second face.
+* {forward}`TauCeti.one_le_card_mul_norm_sub_of_disjoint`: disjoint coordinate faces are at distance
+  at least $`(\operatorname{card} \iota)^{-1}`.
+* {forward}`TauCeti.card_mul_inf'_smul_add_smul_barycenter`: $`\operatorname{card} \iota` times the
+  least coordinate recovers the parameter along a segment from a boundary point to the barycentre.
+* {forward}`TauCeti.convexJoin_boundary_stdSimplex_barycenter`: the standard simplex is the convex
+  join of its relative boundary with its barycentre.
+* {forward}`TauCeti.convexJoin_facet_stdSimplex_single`: the standard simplex is the convex join of
+  a facet with the opposite vertex.
 
 ## References
 
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Springer (1972),
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Springer (1972),
   Chapter 2, “Pseudo-Radial Projection”, pp. 20–21.
 -/
 
@@ -75,7 +81,7 @@ open Set Finset Convexity
 
 namespace Convexity.StdSimplex
 
-/-- The ℓᵖ norm of the weights of a standard simplex point is at most one for `1 ≤ p`. -/
+/-- The ℓᵖ norm of the weights of a standard simplex point is at most one for $`1 \le p`. -/
 theorem norm_toLp_weights_le_one {ι : Type*} [Fintype ι] {p : ENNReal} [Fact (1 ≤ p)]
     (t : StdSimplex ℝ ι) : ‖WithLp.toLp p (t.weights : ι → ℝ)‖ ≤ 1 := by
   classical
@@ -108,8 +114,9 @@ theorem norm_sub_le_one_of_mem_convexHull_pi_single {s t : Set ι} {x y : ι →
     (convexHull_pi_single_subset_range_toFun_comp_weights t hy)).trans
     (StdSimplex.diam_range_toFun_comp_weights_subset_closedBall ι)
 
-/-- For points `x` and `y` of the faces spanned by `s` and `t`, every coordinate of `x` outside
-`s ∩ t` is at most `‖x - y‖`: either it vanishes, or the corresponding coordinate of `y` does. -/
+/-- For points {lean}`x` and {lean}`y` of the faces spanned by {lean}`s` and {lean}`t`, every
+coordinate of {lean}`x` outside $`s \cap t` is at most $`\|x - y\|`: either it vanishes, or the
+corresponding coordinate of {lean}`y` does. -/
 theorem apply_le_norm_sub_of_notMem_inter {s t : Set ι} {x y : ι → ℝ}
     (hx : x ∈ convexHull ℝ ((fun i : ι => Pi.single i (1 : ℝ)) '' s))
     (hy : y ∈ convexHull ℝ ((fun i : ι => Pi.single i (1 : ℝ)) '' t)) {i : ι}
@@ -122,9 +129,9 @@ theorem apply_le_norm_sub_of_notMem_inter {s t : Set ι} {x y : ι → ℝ}
   · rw [hsupp i his]
     exact norm_nonneg _
 
-/-- Two intersecting coordinate faces admit a short route through their intersection.
-The point in the intersection is within `card ι * ‖x - y‖` of `x`, including at the boundary
-of either face. No positive-coordinate hypothesis is needed. -/
+/-- Two intersecting coordinate faces admit a short route through their intersection. The point in
+the intersection is within $`\operatorname{card} \iota \cdot \|x - y\|` of {lean}`x`, including at
+the boundary of either face. No positive-coordinate hypothesis is needed. -/
 theorem exists_mem_convexHull_inter_norm_sub_le {σ τ : Finset ι} {x y : ι → ℝ}
     (hx : x ∈ convexHull ℝ ((fun i : ι => Pi.single i (1 : ℝ)) '' (σ : Set ι)))
     (hy : y ∈ convexHull ℝ ((fun i : ι => Pi.single i (1 : ℝ)) '' (τ : Set ι)))
@@ -177,8 +184,9 @@ theorem one_le_card_mul_norm_sub_of_disjoint {σ τ : Finset ι} {x y : ι → �
 
 end Faces
 
-/-- Along the segment from a point `y` with nonnegative coordinates, one of them zero, to the
-barycentre of the standard simplex, `card ι` times the least coordinate is the parameter `t`. -/
+/-- Along the segment from a point {lean}`y` with nonnegative coordinates, one of them zero, to the
+barycentre of the standard simplex, $`\operatorname{card} \iota` times the least coordinate is the
+parameter {lean}`t`. -/
 theorem card_mul_inf'_smul_add_smul_barycenter [Field R] [LinearOrder R] [IsStrictOrderedRing R]
     [Nonempty ι] {y : ι → R} (hy : 0 ≤ y) {i : ι} (hi : y i = 0) {t : R} (ht : t ≤ 1) :
     (Fintype.card ι : R) * univ.inf' univ_nonempty
@@ -193,7 +201,7 @@ theorem card_mul_inf'_smul_add_smul_barycenter [Field R] [LinearOrder R] [IsStri
     simpa [StdSimplex.weights_barycenter_apply] using mul_nonneg (sub_nonneg.mpr ht) (hy j)
   rw [hinf, mul_left_comm, mul_inv_cancel₀ hc.ne', mul_one]
 
-/-- **Pseudo-radial decomposition of the standard simplex.** The standard simplex is the convex
+/-- *Pseudo-radial decomposition of the standard simplex.* The standard simplex is the convex
 join of its relative boundary, the points with some vanishing coordinate, with its barycentre. -/
 theorem convexJoin_boundary_stdSimplex_barycenter [Field R] [LinearOrder R] [IsStrictOrderedRing R]
     [Nontrivial ι] :
@@ -247,9 +255,10 @@ theorem convexJoin_boundary_stdSimplex_barycenter [Field R] [LinearOrder R] [IsS
     exact subset_convexJoin_right ⟨_, hj⟩ (mem_singleton _)
 
 omit [Fintype ι] in
-/-- **The standard simplex as a cone on a facet.** The standard simplex is the convex join of the
-facet opposite a vertex `i`, the points with vanishing `i`-th coordinate, with that vertex. Along
-the segment from a point of the facet to the vertex, the `i`-th coordinate is the parameter. -/
+/-- *The standard simplex as a cone on a facet.* The standard simplex is the convex join of the
+facet opposite a vertex {lean}`i`, the points with vanishing {lean}`i`-th coordinate, with that
+vertex. Along the segment from a point of the facet to the vertex, the {lean}`i`-th coordinate is
+the parameter. -/
 theorem convexJoin_facet_stdSimplex_single [Semifield R] [LinearOrder R] [IsStrictOrderedRing R]
     [Nontrivial ι] [DecidableEq ι] (i : ι) :
     convexJoin R {y ∈ range fun s : StdSimplex R ι => ⇑s.weights | y i = 0} {Pi.single i 1} =

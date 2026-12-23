@@ -12,57 +12,65 @@ import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
 import TauCeti.Analysis.Distribution.TestFunction.Basic
 import TauCeti.Analysis.Distribution.TestFunction.Compact
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing distributions and currents on an open cover
 
-Let `Ω` be an open subset of a real normed space `E`, covered by open sets
-`U i`. Suppose that for every `i` a continuous linear map `T i : 𝓓^{n}(U i, F) →L[ℝ] V` is given,
-with values in a locally convex space `V`, and that these maps are compatible: `T i` and `T j`
-agree on tests supported in `U i ∩ U j`. Then there is a unique continuous linear map
-`S : 𝓓^{n}(Ω, F) →L[ℝ] V` whose restriction to each `U i` is `T i`
-(`Distribution.existsUnique_gluing`). Restriction to an open subset is precomposition with the
-extension by zero `TestFunction.monoCLM`.
+Let $`\Omega` be an open subset of a real normed space $`E`, covered by open sets $`U(i)`. Suppose
+that for every $`i` a continuous linear map $`T(i)` from $`\mathcal{D}^{n}(U(i), F)` to $`V` is
+given, with values in a locally convex space $`V`, and that these maps are compatible: $`T(i)` and
+$`T(j)` agree on tests supported in $`U i \cap U j`. Then there is a unique continuous linear map
+$`S` from $`\mathcal{D}^{n}(\Omega, F)` to $`V` whose restriction to each $`U(i)` is $`T(i)`
+({forward}`Distribution.existsUnique_gluing`). Restriction to an open subset is precomposition with
+the extension by zero {name}`TestFunction.monoCLM`.
 
-With `F = ℝ` this glues distributions; with `F = E [⋀^Fin k]→L[ℝ] ℝ` and `V = ℝ` it glues
-`k`-currents. The cover is arbitrary: it need not be locally finite or countable.
+With $`F = \mathbb{R}` this glues distributions; with $`F` the space of continuous alternating
+$`k`-linear maps from $`E` to $`\mathbb{R}` (indexed by $`\operatorname{Fin}(k)`) and
+$`V = \mathbb{R}` it glues $`k`-currents. The cover is arbitrary: it need not be locally finite or
+countable.
 
-The glued map is `S φ = ∑ i ∈ s, T i (χ i • φ)` for finitely many smooth cutoffs `χ i`, supported in
-`U i`, whose sum is one on the support of `φ`
-(`IsCompact.exists_contDiff_tsupport_subset_finset_sum_eq_one`). Compatibility shows that this
-value does not depend on the cutoffs: for a second family `χ'`, both sums equal
-`∑ i, ∑ j, T (χ i • χ' j • φ)`. Using one family of cutoffs for all tests supported in a fixed
-compact set gives continuity for the LF topology. Uniqueness is the localization principle
-`AddMonoidHom.eq_zero_of_locally_vanishing`. On an infinite-dimensional space every test function
-is zero (`TestFunction.eq_zero_of_not_finiteDimensional`), and the glued map is zero.
+The glued map is $`S(\varphi) = \sum_{i \in s} T(i)(\chi(i) \cdot \varphi)` for finitely many smooth
+cutoffs $`\chi i`, supported in $`U(i)`, whose sum is one on the support of $`\varphi`
+({name}`IsCompact.exists_contDiff_tsupport_subset_finset_sum_eq_one`). Compatibility shows that this
+value does not depend on the cutoffs: for a second family $`\chi'`, both sums equal
+$`\sum_i \sum_j T(\chi(i) \cdot \chi'(j) \cdot \varphi)`. Using one family of cutoffs for all tests
+supported in a fixed compact set gives continuity for the LF topology. Uniqueness is the
+localization principle {name}`AddMonoidHom.eq_zero_of_locally_vanishing`. On an infinite-dimensional
+space every test function is zero ({name}`TestFunction.eq_zero_of_not_finiteDimensional`), and the
+glued map is zero.
 
-The same cutoffs glue integral representations: if `T φ = ∫ φ • f` for real tests supported in
-each member of an open cover of a set `W`, with one `f` locally integrable on `W`, then this holds
-for every real test supported in `W` (`Distribution.apply_eq_integral_of_locally`). The set `W`
-need not be open. Local continuous representatives agree on overlaps, since a continuous function
-on an open set is determined by its integrals against the tests supported there
-(`IsOpen.eqOn_of_integral_smul_eq`).
+The same cutoffs glue integral representations: if $`T(\varphi) = \int \varphi \cdot f` for real
+tests supported in each member of an open cover of a set $`W`, with one $`f` locally integrable on
+$`W`, then this holds for every real test supported in $`W`
+({forward}`Distribution.apply_eq_integral_of_locally`). The set $`W` need not be open. Local
+continuous representatives agree on overlaps, since a continuous function on an open set is
+determined by its integrals against the tests supported there
+({forward}`IsOpen.eqOn_of_integral_smul_eq`).
 
 ## Main declarations
 
-* `Distribution.eq_of_forall_comp_monoCLM_eq`: continuous linear maps on tests on `Ω` which agree
-  after restriction to every member of an open cover are equal.
-* `Distribution.eq_of_forall_restrictCLM_eq`: the same for distributions, through their
+* {forward}`Distribution.eq_of_forall_comp_monoCLM_eq`: continuous linear maps on tests on $`\Omega`
+  which agree after restriction to every member of an open cover are equal.
+* {forward}`Distribution.eq_of_forall_restrictCLM_eq`: the same for distributions, through their
   restrictions.
-* `Distribution.existsUnique_gluing`: compatible continuous linear maps on the members of an open
-  cover glue to a unique continuous linear map on the union.
-* `Distribution.existsUnique_gluing_of_isScalarTower`: the glued map of compatible `𝕜`-linear
-  maps is `𝕜`-linear, for instance complex linear on complex test functions.
-* `Distribution.continuous_of_forall_restrictCLM`: a map into the distributions on `Ω` is
-  continuous when its restrictions to the members of an open cover are.
-* `IsOpen.eqOn_of_integral_smul_eq`: two functions continuous on an open set with the same
+* {forward}`Distribution.existsUnique_gluing`: compatible continuous linear maps on the members of
+  an open cover glue to a unique continuous linear map on the union.
+* {forward}`Distribution.existsUnique_gluing_of_isScalarTower`: the glued map of compatible
+  $`\mathbb{k}`-linear maps is $`\mathbb{k}`-linear, for instance complex linear on complex test
+  functions.
+* {forward}`Distribution.continuous_of_forall_restrictCLM`: a map into the distributions on
+  $`\Omega` is continuous when its restrictions to the members of an open cover are.
+* {forward}`IsOpen.eqOn_of_integral_smul_eq`: two functions continuous on an open set with the same
   integrals against the tests supported there agree on it.
-* `Distribution.apply_eq_integral_of_locally`: local integral representations by one locally
-  integrable function glue.
+* {forward}`Distribution.apply_eq_integral_of_locally`: local integral representations by one
+  locally integrable function glue.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, §2.2 (Localization),
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, §2.2 (Localization),
   Theorem 2.2.4.
 -/
 
@@ -77,8 +85,8 @@ variable {E F V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [AddCommGroup V] [Module ℝ V] [TopologicalSpace V]
   {Ω : Opens E} {n : ℕ∞} {ι : Type*} {U : ι → Opens E} {T : ∀ i, 𝓓^{n}(U i, F) →L[ℝ] V}
 
-/-- Compatible local maps take the same value on tests on `U i` and `U j` that coincide as
-functions. -/
+/-- Compatible local maps take the same value on tests on {lean}`U i` and {lean}`U j` that coincide
+as functions. -/
 private theorem apply_eq_apply_of_coe_eq
     (hT : ∀ i j (φ : 𝓓^{n}(U i ⊓ U j, F)), T i (monoCLM ℝ φ) = T j (monoCLM ℝ φ))
     {i j : ι} {φ : 𝓓^{n}(U i, F)} {ψ : 𝓓^{n}(U j, F)} (h : ⇑φ = ⇑ψ) : T i φ = T j ψ := by
@@ -88,8 +96,8 @@ private theorem apply_eq_apply_of_coe_eq
   have hψ : monoCLM ℝ θ = ψ := TestFunction.ext fun x ↦ by simp [θ, h]
   rw [← hφ, ← hψ, hT]
 
-/-- The value `∑ i ∈ s, T i (χ i • φ)` does not depend on the family of cutoffs `χ i`, supported
-in `U i`, as long as they sum to one on the support of `φ`. -/
+/-- The value $`\sum_{i \in s} T(i)(\chi(i) \cdot \varphi)` does not depend on the family of cutoffs
+$`\chi i`, supported in $`U(i)`, as long as they sum to one on the support of {lean}`φ`. -/
 private theorem sum_cutoffCLM_eq
     (hT : ∀ i j (φ : 𝓓^{n}(U i ⊓ U j, F)), T i (monoCLM ℝ φ) = T j (monoCLM ℝ φ))
     {s s' : Finset ι} {χ χ' : ι → E → ℝ} (hχ : ∀ i, ContDiff ℝ n (χ i))
@@ -128,8 +136,8 @@ private theorem sum_cutoffCLM_eq
         refine Finset.sum_congr rfl fun j _ ↦ ?_
         rw [hsplit (hχ' j) (hχ'U j) (c := χ) (fun i ↦ hprod i j) (fun i ↦ hprodr i j) hs, map_sum]
 
-/-- **Locality.** Two continuous linear maps on tests on `Ω` are equal if their restrictions to
-every member of an open cover `U` of `Ω` are equal. -/
+/-- *Locality.* Two continuous linear maps on tests on {lean}`Ω` are equal if their restrictions to
+every member of an open cover {lean}`U` of {lean}`Ω` are equal. -/
 theorem eq_of_forall_comp_monoCLM_eq (hU : ⨆ i, U i = Ω) {S S' : 𝓓^{n}(Ω, F) →L[ℝ] V}
     (h : ∀ i, S ∘L (monoCLM ℝ : 𝓓^{n}(U i, F) →L[ℝ] 𝓓^{n}(Ω, F)) = S' ∘L monoCLM ℝ) :
     S = S' := by
@@ -144,8 +152,8 @@ theorem eq_of_forall_comp_monoCLM_eq (hU : ⨆ i, U i = Ω) {S S' : 𝓓^{n}(Ω,
     obtain ⟨ψ, rfl⟩ := exists_monoCLM_eq_of_tsupport_subset ℝ (hU ▸ le_iSup U i) hφ
     simpa [sub_eq_zero] using DFunLike.congr_fun (h i) ψ
 
-/-- **Locality of distributions.** Two distributions on `Ω` are equal if their restrictions to
-every member of an open cover `U` of `Ω` are equal. -/
+/-- *Locality of distributions.* Two distributions on {lean}`Ω` are equal if their restrictions to
+every member of an open cover {lean}`U` of {lean}`Ω` are equal. -/
 theorem eq_of_forall_restrictCLM_eq [IsTopologicalAddGroup V] [ContinuousSMul ℝ V]
     (hU : ⨆ i, U i = Ω) {T T' : 𝓓'^{n}(Ω, V)}
     (h : ∀ i, (restrictCLM T : 𝓓'^{n}(U i, V)) = restrictCLM T') : T = T' :=
@@ -155,9 +163,9 @@ theorem eq_of_forall_restrictCLM_eq [IsTopologicalAddGroup V] [ContinuousSMul �
 
 variable [IsTopologicalAddGroup V] [ContinuousSMul ℝ V] [LocallyConvexSpace ℝ V]
 
-/-- **Gluing of distributions and currents.** Let the open sets `U i` cover `Ω`. Continuous linear
-maps `T i` on tests on `U i` which agree on tests on every overlap `U i ⊓ U j` are the
-restrictions of a unique continuous linear map on tests on `Ω`. -/
+/-- *Gluing of distributions and currents.* Let the open sets $`U(i)` cover {lean}`Ω`. Continuous
+linear maps $`T(i)` on tests on $`U(i)` which agree on tests on every overlap $`U i \sqcap U j` are
+the restrictions of a unique continuous linear map on tests on {lean}`Ω`. -/
 theorem existsUnique_gluing (hU : ⨆ i, U i = Ω)
     (hT : ∀ i j (φ : 𝓓^{n}(U i ⊓ U j, F)), T i (monoCLM ℝ φ) = T j (monoCLM ℝ φ)) :
     ∃! S : 𝓓^{n}(Ω, F) →L[ℝ] V, ∀ i, S ∘L monoCLM ℝ = T i := by
@@ -217,9 +225,10 @@ theorem existsUnique_gluing (hU : ⨆ i, U i = Ω)
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [Algebra ℝ 𝕜] [NormedSpace 𝕜 F]
   [IsScalarTower ℝ 𝕜 F] [Module 𝕜 V] [IsScalarTower ℝ 𝕜 V] [ContinuousConstSMul 𝕜 V]
 
-/-- **Gluing of `𝕜`-linear maps.** Let the open sets `U i` cover `Ω`. Continuous `𝕜`-linear maps
-`L i` on tests on `U i` which agree on tests on every overlap `U i ⊓ U j` are the restrictions of a
-unique continuous `𝕜`-linear map on tests on `Ω`. -/
+/-- *Gluing of {lean}`𝕜`-linear maps.* Let the open sets $`U(i)` cover {lean}`Ω`. Continuous
+{lean}`𝕜`-linear maps $`L(i)` on tests on $`U(i)` which agree on tests on every overlap
+$`U i \sqcap U j` are the restrictions of a unique continuous {lean}`𝕜`-linear map on tests on
+{lean}`Ω`. -/
 theorem existsUnique_gluing_of_isScalarTower (hU : ⨆ i, U i = Ω)
     {L : ∀ i, 𝓓^{n}(U i, F) →L[𝕜] V}
     (hL : ∀ i j (φ : 𝓓^{n}(U i ⊓ U j, F)), L i (monoCLM 𝕜 φ) = L j (monoCLM 𝕜 φ)) :
@@ -261,12 +270,12 @@ open scoped Topology
 variable {W : Type*} [AddCommGroup W] [Module ℝ W] [TopologicalSpace W] [IsTopologicalAddGroup W]
   [ContinuousSMul ℝ W] [FiniteDimensional ℝ E]
 
-/-- **Continuity into distributions is local.** Let the open sets `U i` cover `Ω`. A map into the
-distributions on `Ω`, with their topology of uniform convergence on compact sets of tests, is
-continuous when its restrictions to all the `U i` are. On the tests supported in a compact set `K`,
-a distribution `T` is `∑ i, T|_{U i} (χ i •)` for finitely many smooth cutoffs `χ i` supported in
-`U i` and summing to one on `K`, and the right-hand side depends continuously on the
-restrictions. -/
+/-- *Continuity into distributions is local.* Let the open sets $`U(i)` cover {lean}`Ω`. A map into
+the distributions on {lean}`Ω`, with their topology of uniform convergence on compact sets of tests,
+is continuous when its restrictions to all the $`U(i)` are. On the tests supported in a compact set
+$`K`, a distribution $`T` is $`\sum_i T|_{U(i)}(\chi(i) \cdot\,)` for finitely many smooth cutoffs
+$`\chi i` supported in $`U(i)` and summing to one on $`K`, and the right-hand side depends
+continuously on the restrictions. -/
 theorem continuous_of_forall_restrictCLM {X : Type*} [TopologicalSpace X] (hU : ⨆ i, U i = Ω)
     {g : X → 𝓓'^{n}(Ω, W)}
     (hg : ∀ i, Continuous fun x ↦ (restrictCLM (g x) : 𝓓'^{n}(U i, W))) : Continuous g := by
@@ -320,9 +329,9 @@ open MeasureTheory Distribution
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] {Ω : Opens E} {μ : Measure E}
 
-/-- Two functions continuous on an open set `U ⊆ Ω` that give the same integral with respect to
-`μ` against every real test function supported in `U` agree on `U`, when `μ` is locally finite
-and charges every nonempty open set. -/
+/-- Two functions continuous on an open set $`U \subseteq \Omega` that give the same integral with
+respect to {lean}`μ` against every real test function supported in {lean}`U` agree on {lean}`U`,
+when {lean}`μ` is locally finite and charges every nonempty open set. -/
 theorem IsOpen.eqOn_of_integral_smul_eq [FiniteDimensional ℝ E] [CompleteSpace F]
     [IsLocallyFiniteMeasure μ] [μ.IsOpenPosMeasure] {U : Set E} (hU : IsOpen U)
     (hUΩ : U ⊆ Ω) {f g : E → F} (hf : ContinuousOn f U) (hg : ContinuousOn g U)
@@ -343,10 +352,11 @@ theorem IsOpen.eqOn_of_integral_smul_eq [FiniteDimensional ℝ E] [CompleteSpace
 namespace Distribution
 
 omit [BorelSpace E] in
-/-- **Integral representations glue.** If `f` is locally integrable on a set `W` and every point
-of `W` has an open neighbourhood on whose supported real test functions `T` is integration against
-`f` with respect to `μ`, then `T φ = ∫ φ • f ∂μ` for every real test function `φ` supported in
-`W`. The set `W` need not be open. -/
+/-- *Integral representations glue.* If {lean}`f` is locally integrable on a set {lean}`W` and every
+point of {lean}`W` has an open neighbourhood on whose supported real test functions {lean}`T` is
+integration against {lean}`f` with respect to {lean}`μ`, then
+$`T(\varphi) = \int \varphi \cdot f \, d\mu` for every real test function {lean}`φ` supported in
+{lean}`W`. The set {lean}`W` need not be open. -/
 theorem apply_eq_integral_of_locally [OpensMeasurableSpace E] {n : ℕ∞} {T : 𝓓'^{n}(Ω, F)}
     {W : Set E} {f : E → F} (hf : LocallyIntegrableOn f W μ)
     (h : ∀ x ∈ W, ∃ U : Set E, IsOpen U ∧ x ∈ U ∧

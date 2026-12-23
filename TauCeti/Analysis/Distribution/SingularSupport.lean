@@ -9,47 +9,51 @@ public import TauCeti.Analysis.Distribution.Gluing
 public import TauCeti.Analysis.Distribution.Support
 import TauCeti.Analysis.Calculus.ContDiff.Gluing
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The singular support of a distribution
 
-The *singular support* of a distribution `T` on an open set `Ω` consists of the points of `Ω`
-near which `T` is not a smooth function: `x ∉ singularSupport T` when there are an open
-neighbourhood `U` of `x` and a function `f` smooth on `U` with `T φ = ∫ φ • f` for every real test
-function `φ` supported in `U`. It is a relatively closed subset of `Ω` contained in the support of
-`T`.
+The _singular support_ of a distribution $`T` on an open set $`\Omega` consists of the points of
+$`\Omega` near which $`T` is not a smooth function: $`x \notin \operatorname{singularSupport}(T)`
+when there are an open neighbourhood $`U` of $`x` and a function $`f` smooth on $`U` with
+$`T(\varphi) = \int \varphi \cdot f` for every real test function $`\varphi` supported in $`U`. It
+is a relatively closed subset of $`\Omega` contained in the support of $`T`.
 
-Off its singular support, `T` is one smooth function: the local smooth representatives agree on
-overlaps, because a continuous function is determined by its integrals against test functions,
-and glue to a function smooth on `Ω \ singularSupport T`. In particular `T` has empty singular
-support exactly when it is a function smooth on `Ω`. This is the form in which regularity
-theorems, such as elliptic regularity, give smooth solutions.
+Off its singular support, $`T` is one smooth function: the local smooth representatives agree on
+overlaps, because a continuous function is determined by its integrals against test functions, and
+glue to a function smooth on $`\Omega \setminus \operatorname{singularSupport}(T)`. In particular
+$`T` has empty singular support exactly when it is a function smooth on $`\Omega`. This is the form
+in which regularity theorems, such as elliptic regularity, give smooth solutions.
 
 ## Main declarations
 
-* `Distribution.singularSupport`: the singular support of a distribution.
-* `Distribution.exists_isOpen_subset_diff_singularSupport`: off the singular support, `T` is a
-  smooth function on a neighbourhood that also avoids the singular support.
-* `Distribution.isOpen_diff_singularSupport`: the singular support is closed in `Ω`.
-* `Distribution.singularSupport_subset_dsupport`: it lies in the support.
-* `Distribution.singularSupport_ofFun_eq_empty`: a function smooth on `Ω` has empty singular
-  support.
-* `Distribution.singularSupport_add_subset`, `Distribution.singularSupport_sum_subset`: the
-  singular support of a sum lies in the union of the singular supports of the summands.
-* `Distribution.singularSupport_smul_subset`: scalar multiplication does not enlarge the singular
-  support.
-* `IsUnit.singularSupport_smul`, `Distribution.singularSupport_smul`: multiplication by a unit,
-  in particular by a nonzero scalar, preserves the singular support.
-* `Distribution.exists_contDiffOn_apply_eq_integral`: a distribution is a smooth function off its
+* {forward}`Distribution.singularSupport`: the singular support of a distribution.
+* {forward}`Distribution.exists_isOpen_subset_diff_singularSupport`: off the singular support, $`T`
+  is a smooth function on a neighbourhood that also avoids the singular support.
+* {forward}`Distribution.isOpen_diff_singularSupport`: the singular support is closed in $`\Omega`.
+* {forward}`Distribution.singularSupport_subset_dsupport`: it lies in the support.
+* {forward}`Distribution.singularSupport_ofFun_eq_empty`: a function smooth on $`\Omega` has empty
   singular support.
-* `Distribution.singularSupport_eq_empty_iff`: the singular support is empty exactly when the
-  distribution is a function smooth on `Ω`.
-* `Distribution.singularSupport_mapCLM_subset`: a continuous linear map of the values does not
-  enlarge the singular support.
+* {forward}`Distribution.singularSupport_add_subset`,
+  {forward}`Distribution.singularSupport_sum_subset`: the singular support of a sum lies in the
+  union of the singular supports of the summands.
+* {forward}`Distribution.singularSupport_smul_subset`: scalar multiplication does not enlarge the
+  singular support.
+* {forward}`IsUnit.singularSupport_smul`, {forward}`Distribution.singularSupport_smul`:
+  multiplication by a unit, in particular by a nonzero scalar, preserves the singular support.
+* {forward}`Distribution.exists_contDiffOn_apply_eq_integral`: a distribution is a smooth function
+  off its singular support.
+* {forward}`Distribution.singularSupport_eq_empty_iff`: the singular support is empty exactly when
+  the distribution is a function smooth on $`\Omega`.
+* {forward}`Distribution.singularSupport_mapCLM_subset`: a continuous linear map of the values does
+  not enlarge the singular support.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, §2.2.
 -/
 
@@ -65,9 +69,10 @@ namespace Distribution
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F] [NormedSpace ℝ F] {Ω : Opens E}
 
-/-- The **singular support** of a distribution `T` on `Ω`: the points `x ∈ Ω` having no open
-neighbourhood `U` on which `T` is a smooth function, that is, no function `f` smooth on `U` with
-`T φ = ∫ φ • f` for every real test function `φ` supported in `U`. -/
+/-- The *singular support* of a distribution {lean}`T` on {lean}`Ω`: the points $`x \in \Omega`
+having no open neighbourhood $`U` on which {lean}`T` is a smooth function, that is, no function $`f`
+smooth on $`U` with $`T(\varphi) = \int \varphi \cdot f` for every real test function $`\varphi`
+supported in $`U`. -/
 def singularSupport (T : 𝓓'(Ω, F)) : Set E :=
   {x | x ∈ Ω ∧ ¬ ∃ U : Set E, IsOpen U ∧ x ∈ U ∧ ∃ f : E → F, ContDiffOn ℝ ∞ f U ∧
     ∀ φ : 𝓓(Ω, ℝ), tsupport φ ⊆ U → T φ = ∫ y, φ y • f y}
@@ -78,19 +83,19 @@ theorem mem_singularSupport_iff {T : 𝓓'(Ω, F)} {x : E} :
       ContDiffOn ℝ ∞ f U ∧ ∀ φ : 𝓓(Ω, ℝ), tsupport φ ⊆ U → T φ = ∫ y, φ y • f y :=
   Iff.rfl
 
-/-- A point of `Ω` lies outside the singular support of `T` exactly when `T` is a smooth function
-on an open neighbourhood of it. -/
+/-- A point of {lean}`Ω` lies outside the singular support of {lean}`T` exactly when {lean}`T` is a
+smooth function on an open neighbourhood of it. -/
 theorem notMem_singularSupport_iff {T : 𝓓'(Ω, F)} {x : E} (hx : x ∈ Ω) :
     x ∉ T.singularSupport ↔ ∃ U : Set E, IsOpen U ∧ x ∈ U ∧ ∃ f : E → F,
       ContDiffOn ℝ ∞ f U ∧ ∀ φ : 𝓓(Ω, ℝ), tsupport φ ⊆ U → T φ = ∫ y, φ y • f y := by
   simp [hx]
 
-/-- The singular support lies in `Ω`. -/
+/-- The singular support lies in {lean}`Ω`. -/
 theorem singularSupport_subset (T : 𝓓'(Ω, F)) : T.singularSupport ⊆ Ω :=
   fun _ hx ↦ hx.1
 
-/-- A point of `Ω` outside the singular support of `T` has an open neighbourhood, itself outside
-the singular support, on which `T` is a smooth function. -/
+/-- A point of {lean}`Ω` outside the singular support of {lean}`T` has an open neighbourhood, itself
+outside the singular support, on which {lean}`T` is a smooth function. -/
 theorem exists_isOpen_subset_diff_singularSupport {T : 𝓓'(Ω, F)} {x : E}
     (hx : x ∈ (Ω : Set E) \ T.singularSupport) :
     ∃ U : Set E, IsOpen U ∧ x ∈ U ∧ U ⊆ (Ω : Set E) \ T.singularSupport ∧ ∃ f : E → F,
@@ -100,16 +105,16 @@ theorem exists_isOpen_subset_diff_singularSupport {T : 𝓓'(Ω, F)} {x : E}
     fun y hy ↦ ⟨hy.2, fun hys ↦ hys.2 ⟨U, hU, hy.1, f, hf, hT⟩⟩, f,
     hf.mono inter_subset_left, fun φ hφ ↦ hT φ (hφ.trans inter_subset_left)⟩
 
-/-- The singular support is closed in `Ω`: the points of `Ω` near which `T` is smooth form an
-open set. -/
+/-- The singular support is closed in {lean}`Ω`: the points of {lean}`Ω` near which {lean}`T` is
+smooth form an open set. -/
 theorem isOpen_diff_singularSupport (T : 𝓓'(Ω, F)) :
     IsOpen ((Ω : Set E) \ T.singularSupport) :=
   isOpen_iff_forall_mem_open.2 fun _ hx ↦
     let ⟨U, hU, hxU, hUW, _⟩ := exists_isOpen_subset_diff_singularSupport hx
     ⟨U, hUW, hU, hxU⟩
 
-/-- The singular support lies in the support: `T` is the zero function on the open set where it
-vanishes. -/
+/-- The singular support lies in the support: {lean}`T` is the zero function on the open set where
+it vanishes. -/
 theorem singularSupport_subset_dsupport (T : 𝓓'(Ω, F)) : T.singularSupport ⊆ dsupport T := by
   intro x hx
   by_contra hxT
@@ -122,7 +127,7 @@ theorem singularSupport_zero : (0 : 𝓓'(Ω, F)).singularSupport = ∅ := by
   refine subset_empty_iff.1 ((singularSupport_subset_dsupport 0).trans ?_)
   exact ((dsupport_eq_empty_iff _).2 rfl).subset
 
-/-- A function smooth on `Ω` has empty singular support. -/
+/-- A function smooth on {lean}`Ω` has empty singular support. -/
 theorem singularSupport_ofFun_eq_empty {f : E → F} (hf : ContDiffOn ℝ ∞ f Ω) :
     (ofFun Ω f volume ⊤).singularSupport = ∅ :=
   eq_empty_iff_forall_notMem.2 fun _ hx ↦ hx.2 ⟨Ω, Ω.isOpen, hx.1, f, hf, fun _ _ ↦
@@ -204,9 +209,10 @@ theorem singularSupport_sub_subset (S T : 𝓓'(Ω, F)) :
     (S - T).singularSupport ⊆ S.singularSupport ∪ T.singularSupport := by
   simpa [sub_eq_add_neg] using singularSupport_add_subset S (-T)
 
-/-- A continuous linear map of the values does not enlarge the singular support: where `T` is a
-smooth function `f` and `F` is complete, the distribution `A ∘ T` is the smooth function `A ∘ f`;
-if `F` is not complete, `T` and hence `A ∘ T` vanish there. -/
+/-- A continuous linear map of the values does not enlarge the singular support: where {lean}`T` is
+a smooth function $`f` and {lean}`F` is complete, the distribution $`A \circ T` is the smooth
+function $`A \circ f`; if {lean}`F` is not complete, {lean}`T` and hence $`A \circ T` vanish there.
+-/
 theorem singularSupport_mapCLM_subset {F' : Type*} [NormedAddCommGroup F'] [NormedSpace ℝ F']
     [CompleteSpace F'] (A : F →L[ℝ] F') (T : 𝓓'(Ω, F)) :
     (mapCLM A T).singularSupport ⊆ T.singularSupport := by
@@ -226,9 +232,10 @@ theorem singularSupport_mapCLM_subset {F' : Type*} [NormedAddCommGroup F'] [Norm
 
 section Gluing
 
-/-- **A distribution is a smooth function off its singular support.** There is one function `f`,
-smooth on `Ω \ singularSupport T`, such that `T φ = ∫ φ • f` for every real test function `φ`
-supported in `Ω \ singularSupport T`. -/
+/-- *A distribution is a smooth function off its singular support.* There is one function $`f`,
+smooth on $`\Omega \setminus \operatorname{singularSupport}(T)`, such that
+$`T(\varphi) = \int \varphi \cdot f` for every real test function $`\varphi` supported in
+$`\Omega \setminus \operatorname{singularSupport}(T)`. -/
 theorem exists_contDiffOn_apply_eq_integral (T : 𝓓'(Ω, F)) :
     ∃ f : E → F, ContDiffOn ℝ ∞ f ((Ω : Set E) \ T.singularSupport) ∧
       ∀ φ : 𝓓(Ω, ℝ), tsupport φ ⊆ (Ω : Set E) \ T.singularSupport → T φ = ∫ y, φ y • f y := by
@@ -261,7 +268,7 @@ theorem exists_contDiffOn_apply_eq_integral (T : 𝓓'(Ω, F)) :
   · have hyU := hψ (subset_tsupport _ hy)
     simp only [hg _ ⟨hUW _ hyU, hyU⟩]
 
-/-- A distribution has empty singular support exactly when it is a function smooth on `Ω`. -/
+/-- A distribution has empty singular support exactly when it is a function smooth on {lean}`Ω`. -/
 theorem singularSupport_eq_empty_iff {T : 𝓓'(Ω, F)} :
     T.singularSupport = ∅ ↔ ∃ f : E → F, ContDiffOn ℝ ∞ f Ω ∧ T = ofFun Ω f volume ⊤ := by
   refine ⟨fun h ↦ ?_, fun ⟨f, hf, hT⟩ ↦ hT ▸ singularSupport_ofFun_eq_empty hf⟩

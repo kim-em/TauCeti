@@ -14,15 +14,18 @@ import TauCeti.Analysis.Convex.Function.Topology
 import TauCeti.Analysis.Convex.StrictTangent
 import TauCeti.Analysis.Convex.Subgradient.Image
 
+set_option doc.verso true
+
 /-!
 # Supporting contacts under uniform perturbations
 
-For a strictly convex reference `v`, a sufficiently close perturbation `w` gives interior
-supporting contacts for `w - (1 - δ) v` at slopes `δ • Dv(z)` for every `z` in a compact
-subset of the domain. The gradient image of the contact set consequently has Haar measure at
-least `δ^n` times the measure of the reference gradient image on that compact subset.
+For a strictly convex reference $`v`, a sufficiently close perturbation $`w` gives interior
+supporting contacts for $`w - (1 - \delta) v` at slopes $`\delta \cdot Dv(z)` for every $`z` in a
+compact subset of the domain. The gradient image of the contact set consequently has Haar measure at
+least $`\delta^n` times the measure of the reference gradient image on that compact subset.
 
-The argument follows the [KLS formalization](https://github.com/human-ai-mathematics/kls-lean/blob/e60bc39b18ef691263c66e2dba8d64726f18060d/formalization/FunctionalInequalities/Analysis/Convex/ContactMeasure.lean#L993).
+The argument follows the [KLS
+formalization](https://github.com/human-ai-mathematics/kls-lean/blob/e60bc39b18ef691263c66e2dba8d64726f18060d/formalization/FunctionalInequalities/Analysis/Convex/ContactMeasure.lean#L993).
 -/
 
 public section
@@ -36,9 +39,9 @@ section NormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- If `w` is uniformly close to a strictly convex C¹ reference `v` on the compact closure
-of an open set, then `w - (1 - δ) v` has an interior supporting point with derivative
-`δ • Dv(z)` for each `z` in a fixed compact subset of the domain. -/
+/-- If $`w` is uniformly close to a strictly convex C¹ reference {lean}`v` on the compact closure
+of an open set, then $`w - (1 - \delta) v` has an interior supporting point with derivative
+$`\delta \cdot Dv(z)` for each $`z` in a fixed compact subset of the domain. -/
 theorem exists_mem_fderiv_sub_eq_smul_fderiv_and_supporting {S K : Set E} {v : E → ℝ}
     (hSo : IsOpen S) (hcl : IsCompact (closure S))
     (hvs : StrictConvexOn ℝ S v)
@@ -100,17 +103,19 @@ theorem exists_mem_fderiv_sub_eq_smul_fderiv_and_supporting {S K : Set E} {v : E
   refine ⟨x, hx, sub_eq_zero.mp hzero, fun y hy => ?_⟩
   simpa only [r, p, smul_apply, smul_eq_mul] using hsupp y hy
 
-/-- Points of `S` where the affine function of slope `fderiv ℝ u x` through `(x, u x)`
-supports the graph of `u` on the closure. This is a tangent support at differentiable points.
-At a nondifferentiable point, `fderiv ℝ u x = 0`, so membership means that `x ∈ S` and
-`x` minimizes `u` on `closure S`. In the supporting-gradient-image theorem below, the residual
-is differentiable on `S`, so every member has the tangent interpretation. -/
+/-- Points of {lean}`S` where the affine function of slope
+$`\operatorname{fderiv}(\mathbb{R}, u, x)` through $`(x, u(x))` supports the graph of {lean}`u` on
+the closure. This is a tangent support at differentiable points. At a nondifferentiable point,
+$`\operatorname{fderiv}(\mathbb{R}, u, x) = 0`, so membership means that $`x \in S` and $`x`
+minimizes {lean}`u` on {lean}`closure S`. In the supporting-gradient-image theorem below, the
+residual is differentiable on {lean}`S`, so every member has the tangent interpretation. -/
 def supportingTangentSet (S : Set E) (u : E → ℝ) : Set E :=
   {x ∈ S | ∀ y ∈ closure S, u x + fderiv ℝ u x (y - x) ≤ u y}
 
-/-- Membership means that the point lies in `S` and its affine support of slope `fderiv ℝ u x`
-lies below `u` on the closure. This is its tangent where `u` is differentiable; otherwise
-`fderiv ℝ u x = 0`, and the condition says that `x` minimizes `u` on `closure S`. -/
+/-- Membership means that the point lies in {lean}`S` and its affine support of slope
+{lean}`fderiv ℝ u x` lies below {lean}`u` on the closure. This is its tangent where {lean}`u` is
+differentiable; otherwise {lean}`fderiv ℝ u x = 0`, and the condition says that {lean}`x` minimizes
+{lean}`u` on {lean}`closure S`. -/
 @[simp] theorem mem_supportingTangentSet {S : Set E} {u : E → ℝ} {x : E} :
     x ∈ supportingTangentSet S u ↔
       x ∈ S ∧ ∀ y ∈ closure S, u x + fderiv ℝ u x (y - x) ≤ u y := by
@@ -121,8 +126,9 @@ end NormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- For `w` uniformly close to `v`, the Haar measure of the supporting gradient image of
-`w - (1 - δ) v` is at least `δ ^ finrank ℝ E` times the reference gradient image measure on `K`. -/
+/-- For $`w` uniformly close to {lean}`v`, the Haar measure of the supporting gradient image of
+$`w - (1 - \delta) v` is at least {lean}`δ ^ Module.finrank ℝ E` times the reference gradient image
+measure on {lean}`K`. -/
 theorem exists_ofReal_pow_mul_measure_image_gradient_le_measure_image_gradient_supportingTangentSet
     [MeasurableSpace E] [BorelSpace E] (μ : Measure E) [μ.IsAddHaarMeasure]
     {S K : Set E} {v : E → ℝ}

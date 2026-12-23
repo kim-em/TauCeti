@@ -11,25 +11,29 @@ import Mathlib.Analysis.SpecialFunctions.JapaneseBracket
 import Mathlib.MeasureTheory.Group.Integral
 import Mathlib.MeasureTheory.Measure.Haar.Unique
 import TauCeti.MeasureTheory.Integral.MaximalFunction.ApproximateIdentity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Schwartz kernels at Lebesgue points
 
-A Schwartz function `ψ` on a finite-dimensional real normed space is dominated by the radially
-nonincreasing integrable profile `y ↦ K (1 + ‖y‖) ^ (-(n + 1))`, where `n` is the dimension
-(`SchwartzMap.exists_antitoneOn_lintegral_ne_top_eNorm_le`). Its dilations therefore form an
-approximate identity at every Lebesgue point of an `Lᵖ` function, `1 ≤ p ≤ ∞`, in the strong
-form of a vanishing weighted oscillation:
+A Schwartz function $`\psi` on a finite-dimensional real normed space is dominated by the radially
+nonincreasing integrable profile $`y \mapsto K (1 + \|y\|)^{-(n + 1)}`, where $`n` is the dimension
+({forward}`SchwartzMap.exists_antitoneOn_lintegral_ne_top_eNorm_le`). Its dilations therefore form
+an approximate identity at every Lebesgue point of an $`L^p` function, $`1 \le p \le \infty`, in the
+strong form of a vanishing weighted oscillation:
 
-`∫ ‖ψ y‖ * ‖f (x + ε • y) - v‖ dy → 0` as `ε → 0⁺`
+$`\int \|\psi(y)\| \cdot \|f(x + \varepsilon \cdot y) - v\| \, dy \to 0` as $`\varepsilon \to 0^+`
 
-(`SchwartzMap.tendsto_integral_norm_mul_norm_comp_add_smul_sub`). The kernel need not have
-compact support. This controls Fourier packets `η ↦ ψ η • g (x + ε • η)` concentrating at a
-Lebesgue point `x` of a frequency symbol `g`, uniformly in the physical variable.
+({forward}`SchwartzMap.tendsto_integral_norm_mul_norm_comp_add_smul_sub`). The kernel need not have
+compact support. This controls Fourier packets
+$`\eta \mapsto \psi \eta \cdot g (x + \varepsilon \cdot \eta)` concentrating at a Lebesgue point
+$`x` of a frequency symbol $`g`, uniformly in the physical variable.
 
 ## References
 
-* E. M. Stein, *Singular Integrals and Differentiability Properties of Functions*, Chapter III,
+* E. M. Stein, _Singular Integrals and Differentiability Properties of Functions_, Chapter III,
   §2.2, Theorem 2.
 -/
 
@@ -43,8 +47,8 @@ namespace SchwartzMap
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- A Schwartz function has a radially nonincreasing majorant `y ↦ ρ ‖y‖` of finite integral
-against any additive Haar measure. -/
+/-- A Schwartz function has a radially nonincreasing majorant $`y \mapsto \rho \|y\|` of finite
+integral against any additive Haar measure. -/
 theorem exists_antitoneOn_lintegral_ne_top_eNorm_le (μ : Measure E) [μ.IsAddHaarMeasure]
     (ψ : 𝓢(E, F)) :
     ∃ ρ : ℝ → ℝ≥0∞, AntitoneOn ρ (Ici 0) ∧ ∫⁻ y, ρ ‖y‖ ∂μ ≠ ∞ ∧ ∀ y, ‖ψ y‖ₑ ≤ ρ ‖y‖ := by
@@ -68,10 +72,12 @@ theorem exists_antitoneOn_lintegral_ne_top_eNorm_le (μ : Measure E) [μ.IsAddHa
     norm_cast
     linarith
 
-/-- **Schwartz kernels at Lebesgue points.** If `f ∈ Lᵖ`, `1 ≤ p ≤ ∞`, and the mean oscillation
-`⨍_{B(x, r)} ‖f - v‖` tends to zero as `r → 0⁺`, then for every Schwartz function `ψ`
+/-- *Schwartz kernels at Lebesgue points.* If $`f \in L^p`, $`1 \le p \le \infty`, and the mean
+oscillation $`⨍_{B(x, r)} \|f - v\|` tends to zero as $`r \to 0^+`, then for every Schwartz function
+{lean}`ψ`
 
-`∫ ‖ψ y‖ * ‖f (x + ε • y) - v‖ dy → 0` as `ε → 0⁺`. -/
+$`\int \|\psi(y)\| \cdot \|f(x + \varepsilon \cdot y) - v\| \, dy \to 0` as $`\varepsilon \to 0^+`.
+-/
 theorem tendsto_integral_norm_mul_norm_comp_add_smul_sub (μ : Measure E) [μ.IsAddHaarMeasure]
     (ψ : 𝓢(E, F)) {G : Type*} [NormedAddCommGroup G] {p : ℝ≥0∞} (hp : 1 ≤ p) {f : E → G}
     (hf : MemLp f p μ) {x : E} {v : G}

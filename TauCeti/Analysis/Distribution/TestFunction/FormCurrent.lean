@@ -15,55 +15,63 @@ import TauCeti.Analysis.Calculus.DifferentialForm.Regularity
 import TauCeti.Analysis.Calculus.DifferentialForm.Wedge
 import TauCeti.Analysis.Normed.Module.Alternating.Wedge.ContinuousLinearMap
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The current of a locally integrable form
 
-Let `E` be a real vector space of finite dimension `j + l` with an orientation `o`, and let `Ω` be
-an open subset of `E`. A `j`-form `ω` on `E` that is locally integrable on `Ω` defines the
-`l`-current
+Let $`E` be a real vector space of finite dimension $`j + l` with an orientation $`o`, and let
+$`\Omega` be an open subset of $`E`. A $`j`-form $`\omega` on $`E` that is locally integrable on
+$`\Omega` defines the $`l`-current
 
-`[ω] ζ = ∫_Ω ω ∧ ζ`
+$`[\omega] \zeta = \int_{\Omega} \omega \land \zeta`
 
-on test `l`-forms `ζ` on `Ω` (`Orientation.formCurrent o Ω ω`). In coordinates, for any basis `b`
-of `E` with orientation `o`, `[ω] ζ = ∫ x, (ω x ∧ ζ x) b ∂b.addHaar`, the integral of the
-coefficient of the top form `ω ∧ ζ` against the Haar measure normalized by `b`
-(`Orientation.formCurrent_apply`). As for the integration current `[[Ω]]`, this does not depend on
-the basis. Local integrability may be checked against any additive Haar measure; if it fails, the
-current is defined to be zero. Continuity comes from Mathlib's
-`TestFunction.integralAgainstBilinCLM`, applied to the bilinear pairing
-`ContinuousAlternatingMap.wedgeApplyCLM`.
+on test $`l`-forms $`\zeta` on $`\Omega` ({forward}`Orientation.formCurrent` applied to $`o`,
+$`\Omega` and $`\omega`). In coordinates, for any basis $`b` of $`E` with orientation $`o`,
+$`[\omega](\zeta) = \int (\omega(x) \land \zeta(x))(b) \, d\operatorname{addHaar}_b(x)`, the
+integral of the coefficient of the top form $`\omega \land \zeta` against the Haar measure
+normalized by $`b` ({forward}`Orientation.formCurrent_apply`). As for the integration current
+$`[[\Omega]]`, this does not depend on the basis. Local integrability may be checked against any
+additive Haar measure; if it fails, the current is defined to be zero. Continuity comes from
+Mathlib's {name}`TestFunction.integralAgainstBilinCLM`, applied to the bilinear pairing
+{name}`ContinuousAlternatingMap.wedgeApplyCLM`.
 
-These are the currents represented by locally integrable forms, which are absolutely continuous
-with respect to Haar measure; the coefficients of `ω` need not be smooth. The current depends
-linearly on `ω` and only on the almost-everywhere class of `ω` on `Ω`. A typical example is the
-curvature current `(2π)⁻¹ ∫ i F_A ∧ ζ` of a unitary connection on a Hermitian line bundle, whose
-weak limits are studied through its mass. If `ω` is `C¹` on `Ω`, Stokes' theorem
-`∫ ω ∧ dη = (-1) ^ (j + 1) ∫ dω ∧ η` for `η` compactly supported in `Ω` says that the boundary of
-`[ω]` is `± [dω]` (`Orientation.formCurrent_comp_extDerivCLM`). In particular, if `ω` is also
-closed on `Ω`, its current has zero boundary
-(`Orientation.formCurrent_comp_extDerivCLM_of_extDeriv_eq_zero`).
+These are the currents represented by locally integrable forms, which are absolutely continuous with
+respect to Haar measure; the coefficients of $`\omega` need not be smooth. The current depends
+linearly on $`\omega` and only on the almost-everywhere class of $`\omega` on $`\Omega`. A typical
+example is the curvature current $`(2\pi)^{-1} \int i F_A \land \zeta` of a unitary connection on a
+Hermitian line bundle, whose weak limits are studied through its mass. If $`\omega` is $`C^1` on
+$`\Omega`, Stokes' theorem $`\int \omega \land d\eta = (-1)^{j + 1} \int d\omega \land \eta` for
+$`\eta` compactly supported in $`\Omega` says that the boundary of $`[\omega]` is $`\pm [d\omega]`
+({forward}`Orientation.formCurrent_comp_extDerivCLM`). In particular, if $`\omega` is also closed on
+$`\Omega`, its current has zero boundary
+({forward}`Orientation.formCurrent_comp_extDerivCLM_of_extDeriv_eq_zero`).
 
 ## Main declarations
 
-* `Orientation.formCurrent o Ω ω`: the current `ζ ↦ ∫_Ω ω ∧ ζ` of a locally integrable form `ω`.
-* `Orientation.formCurrent_apply_eq_signBasis_mul`, `Orientation.formCurrent_apply`: its
-  coordinate formula in an arbitrary basis and in a basis of orientation `o`.
-* `Orientation.formCurrent_of_not_locallyIntegrableOn`,
-  `Orientation.formCurrent_eq_zero_of_finrank_ne`: the current is zero when `ω` is not locally
-  integrable on `Ω`, or when `j + l` is not the dimension of `E`.
-* `Orientation.formCurrent_zero`, `Orientation.formCurrent_add`, `Orientation.formCurrent_smul`,
-  `Orientation.formCurrent_neg`: linearity in the form.
-* `Orientation.formCurrent_congr_ae`: forms that agree almost everywhere on `Ω` have the same
-  current.
-* `Orientation.formCurrent_comp_extDerivCLM`: Stokes' theorem `[ω] ∘ d = (-1) ^ (j + 1) [dω]` for
-  forms that are `C¹` on `Ω`.
-* `Orientation.formCurrent_comp_extDerivCLM_of_extDeriv_eq_zero`: forms closed on `Ω` give currents
-  with zero boundary.
+* {forward}`Orientation.formCurrent` (arguments $`o`, $`\Omega`, $`\omega`): the current
+  $`\zeta \mapsto \int_{\Omega} \omega \land \zeta` of a locally integrable form $`\omega`.
+* {forward}`Orientation.formCurrent_apply_eq_signBasis_mul`,
+  {forward}`Orientation.formCurrent_apply`: its coordinate formula in an arbitrary basis and in a
+  basis of orientation $`o`.
+* {forward}`Orientation.formCurrent_of_not_locallyIntegrableOn`,
+  {forward}`Orientation.formCurrent_eq_zero_of_finrank_ne`: the current is zero when $`\omega` is
+  not locally integrable on $`\Omega`, or when $`j + l` is not the dimension of $`E`.
+* {forward}`Orientation.formCurrent_zero`, {forward}`Orientation.formCurrent_add`,
+  {forward}`Orientation.formCurrent_smul`, {forward}`Orientation.formCurrent_neg`: linearity in the
+  form.
+* {forward}`Orientation.formCurrent_congr_ae`: forms that agree almost everywhere on $`\Omega` have
+  the same current.
+* {forward}`Orientation.formCurrent_comp_extDerivCLM`: Stokes' theorem
+  $`[\omega] \circ d = (-1)^{j + 1} [d\omega]` for forms that are $`C^1` on $`\Omega`.
+* {forward}`Orientation.formCurrent_comp_extDerivCLM_of_extDeriv_eq_zero`: forms closed on $`\Omega`
+  give currents with zero boundary.
 
 ## References
 
-* H. Federer, *Geometric Measure Theory*, §4.1.7 (currents represented by integration).
+* H. Federer, _Geometric Measure Theory_, §4.1.7 (currents represented by integration).
 -/
 
 public section
@@ -77,11 +85,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [MeasurableSpace E] [BorelSpace E] {Ω : Opens E} {j l : ℕ} {n : ℕ∞}
   {ω ω' : E → E [⋀^Fin j]→L[ℝ] ℝ}
 
-/-- The **current of a form** `[ω]`: for a `j`-form `ω` on an oriented real vector space `E` of
-dimension `j + l`, the continuous linear functional `ζ ↦ ∫_Ω ω ∧ ζ` on test `l`-forms on `Ω`. For
-any basis `b` of orientation `o` it is `ζ ↦ ∫ x, (ω x ∧ ζ x) b ∂b.addHaar`
-(`Orientation.formCurrent_apply`) when `ω` is locally integrable on `Ω`; otherwise it is zero. If
-`j + l` is not the dimension of `E`, it is zero. -/
+/-- The *current of a form* $`[\omega]`: for a {lean}`j`-form {lean}`ω` on an oriented real vector
+space {lean}`E` of dimension $`j + l`, the continuous linear functional
+$`\zeta \mapsto \int_{\Omega} \omega \land \zeta` on test {lean}`l`-forms on {lean}`Ω`. For any
+basis $`b` of orientation {lean}`o` it is
+$`\zeta \mapsto \int (\omega(x) \land \zeta(x))(b) \, d\operatorname{addHaar}_b(x)`
+({forward}`Orientation.formCurrent_apply`) when {lean}`ω` is locally integrable on {lean}`Ω`;
+otherwise it is zero. If $`j + l` is not the dimension of {lean}`E`, it is zero. -/
 noncomputable def formCurrent (o : Orientation ℝ E (Fin (j + l))) (Ω : Opens E)
     (ω : E → E [⋀^Fin j]→L[ℝ] ℝ) : 𝓓^{n}(Ω, E [⋀^Fin l]→L[ℝ] ℝ) →L[ℝ] ℝ :=
   if h : finrank ℝ E = j + l then
@@ -89,10 +99,11 @@ noncomputable def formCurrent (o : Orientation ℝ E (Fin (j + l))) (Ω : Opens 
     (o.signBasis b : ℝ) • integralAgainstBilinCLM (wedgeApplyCLM ⇑b) b.addHaar ω
   else 0
 
-/-- The current of a form `ω` that is locally integrable on `Ω`, evaluated on a test form `ζ` and
-computed in an arbitrary basis `b`: the integral of the coefficient `(ω x ∧ ζ x) b` against the
-Haar measure normalized by `b`, multiplied by the sign of `b` relative to `o`. Local integrability
-may be checked against any additive Haar measure `μ`. -/
+/-- The current of a form {lean}`ω` that is locally integrable on {lean}`Ω`, evaluated on a test
+form {lean}`ζ` and computed in an arbitrary basis {lean}`b`: the integral of the coefficient
+$`(\omega x \land \zeta x) b` against the Haar measure normalized by {lean}`b`, multiplied by the
+sign of {lean}`b` relative to {lean}`o`. Local integrability may be checked against any additive
+Haar measure {lean}`μ`. -/
 theorem formCurrent_apply_eq_signBasis_mul (o : Orientation ℝ E (Fin (j + l))) (Ω : Opens E)
     (b : Basis (Fin (j + l)) ℝ E) {μ : Measure E} [μ.IsAddHaarMeasure]
     (hω : LocallyIntegrableOn ω Ω μ) (ζ : 𝓓^{n}(Ω, E [⋀^Fin l]→L[ℝ] ℝ)) :
@@ -103,9 +114,9 @@ theorem formCurrent_apply_eq_signBasis_mul (o : Orientation ℝ E (Fin (j + l)))
   simp [formCurrent, h, b₀, integralAgainstBilinCLM_eq_integral
     (hω.of_isAddHaarMeasure b₀.addHaar), wedgeApplyCLM_apply]
 
-/-- The current of a form `ω` that is locally integrable on `Ω`, evaluated on a test form `ζ`, is
-the integral of the coefficient `(ω x ∧ ζ x) b` against the Haar measure normalized by `b`, for
-every basis `b` of the given orientation. -/
+/-- The current of a form {lean}`ω` that is locally integrable on {lean}`Ω`, evaluated on a test
+form {lean}`ζ`, is the integral of the coefficient $`(\omega x \land \zeta x) b` against the Haar
+measure normalized by {lean}`b`, for every basis {lean}`b` of the given orientation. -/
 theorem formCurrent_apply (o : Orientation ℝ E (Fin (j + l))) (Ω : Opens E)
     (b : Basis (Fin (j + l)) ℝ E) (hb : b.orientation = o) {μ : Measure E}
     [μ.IsAddHaarMeasure] (hω : LocallyIntegrableOn ω Ω μ) (ζ : 𝓓^{n}(Ω, E [⋀^Fin l]→L[ℝ] ℝ)) :
@@ -113,13 +124,13 @@ theorem formCurrent_apply (o : Orientation ℝ E (Fin (j + l))) (Ω : Opens E)
   subst hb
   simp [formCurrent_apply_eq_signBasis_mul _ Ω b hω]
 
-/-- The current of a form vanishes when `j + l` is not the dimension of the space. -/
+/-- The current of a form vanishes when $`j + l` is not the dimension of the space. -/
 theorem formCurrent_eq_zero_of_finrank_ne (o : Orientation ℝ E (Fin (j + l))) (Ω : Opens E)
     (ω : E → E [⋀^Fin j]→L[ℝ] ℝ) (h : finrank ℝ E ≠ j + l) :
     (o.formCurrent Ω ω : 𝓓^{n}(Ω, E [⋀^Fin l]→L[ℝ] ℝ) →L[ℝ] ℝ) = 0 := by
   simp [formCurrent, h]
 
-/-- The current of a form that is not locally integrable on `Ω` is zero. -/
+/-- The current of a form that is not locally integrable on {lean}`Ω` is zero. -/
 theorem formCurrent_of_not_locallyIntegrableOn (o : Orientation ℝ E (Fin (j + l)))
     (Ω : Opens E) {μ : Measure E} [μ.IsAddHaarMeasure] (hω : ¬LocallyIntegrableOn ω Ω μ) :
     (o.formCurrent Ω ω : 𝓓^{n}(Ω, E [⋀^Fin l]→L[ℝ] ℝ) →L[ℝ] ℝ) = 0 := by
@@ -144,7 +155,7 @@ theorem formCurrent_zero (o : Orientation ℝ E (Fin (j + l))) (Ω : Opens E) :
     simp [wedge_def]
   · exact formCurrent_eq_zero_of_finrank_ne o Ω 0 h
 
-/-- The current of a sum of forms that are locally integrable on `Ω` is the sum of their
+/-- The current of a sum of forms that are locally integrable on {lean}`Ω` is the sum of their
 currents. -/
 theorem formCurrent_add (o : Orientation ℝ E (Fin (j + l))) (Ω : Opens E) {μ : Measure E}
     [μ.IsAddHaarMeasure] (hω : LocallyIntegrableOn ω Ω μ) (hω' : LocallyIntegrableOn ω' Ω μ) :
@@ -196,7 +207,7 @@ theorem formCurrent_neg (o : Orientation ℝ E (Fin (j + l))) (Ω : Opens E)
   ext
   simp
 
-/-- Forms that agree almost everywhere on `Ω`, for some additive Haar measure, have the same
+/-- Forms that agree almost everywhere on {lean}`Ω`, for some additive Haar measure, have the same
 current. -/
 theorem formCurrent_congr_ae (o : Orientation ℝ E (Fin (j + l))) (Ω : Opens E) {μ : Measure E}
     [μ.IsAddHaarMeasure] (hωω' : ω =ᵐ[μ.restrict Ω] ω') :
@@ -221,10 +232,11 @@ theorem formCurrent_congr_ae (o : Orientation ℝ E (Fin (j + l))) (Ω : Opens E
         formCurrent_of_not_locallyIntegrableOn o Ω fun h' ↦ hω (h'.congr hb.symm)]
   · simp [formCurrent_eq_zero_of_finrank_ne o Ω _ h]
 
-/-- **Stokes' theorem for the current of a form.** The boundary of the current of a form `ω` that
-is `C¹` on `Ω` is, up to the sign `(-1) ^ (j + 1)`, the current of its exterior derivative:
-`[ω] (d η) = ∫ ω ∧ dη = (-1) ^ (j + 1) ∫ dω ∧ η` for every test form `η`. The current of the
-`(j + 1)`-form `dω` uses the orientation `o` with its index reassociated. -/
+/-- *Stokes' theorem for the current of a form.* The boundary of the current of a form {lean}`ω`
+that is $`C^1` on {lean}`Ω` is, up to the sign $`(-1)^{j + 1}`, the current of its exterior
+derivative: $`[\omega](d\eta) = \int \omega \land d\eta = (-1)^{j + 1} \int d\omega \land \eta` for
+every test form $`\eta`. The current of the $`(j + 1)`-form $`d\omega` uses the orientation
+{lean}`o` with its index reassociated. -/
 theorem formCurrent_comp_extDerivCLM {k : ℕ} (o : Orientation ℝ E (Fin (j + (k + 1))))
     (Ω : Opens E) (hω : ContDiffOn ℝ 1 ω Ω) :
     o.formCurrent Ω ω ∘L (extDerivCLM : 𝓓(Ω, E [⋀^Fin k]→L[ℝ] ℝ) →L[ℝ] _) =
@@ -287,8 +299,9 @@ theorem formCurrent_comp_extDerivCLM {k : ℕ} (o : Orientation ℝ E (Fin (j + 
   · have h' : finrank ℝ E ≠ j + 1 + k := by omega
     simp [formCurrent_eq_zero_of_finrank_ne o Ω ω h, formCurrent_eq_zero_of_finrank_ne _ Ω _ h']
 
-/-- **Stokes' theorem for the current of a closed form.** The current of a form `ω` that is `C¹`
-and closed on `Ω` has zero boundary: `[ω] (d η) = ∫ ω ∧ dη = 0` for every test form `η`. -/
+/-- *Stokes' theorem for the current of a closed form.* The current of a form {lean}`ω` that is
+$`C^1` and closed on {lean}`Ω` has zero boundary: $`[\omega](d\eta) = \int \omega \land d\eta = 0`
+for every test form $`\eta`. -/
 theorem formCurrent_comp_extDerivCLM_of_extDeriv_eq_zero {k : ℕ}
     (o : Orientation ℝ E (Fin (j + (k + 1)))) (Ω : Opens E) (hω : ContDiffOn ℝ 1 ω Ω)
     (hdω : Set.EqOn (extDeriv ω) 0 Ω) :

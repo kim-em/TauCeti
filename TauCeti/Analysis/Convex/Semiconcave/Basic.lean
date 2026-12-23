@@ -21,46 +21,56 @@ import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.Normed.Module.RCLike.Real
 import TauCeti.Analysis.Convex.Midpoint.Basic
 import TauCeti.Analysis.Convex.Strong
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semiconcave functions
 
-We use `StrongConcaveOn s (-C) u` for semiconcavity with constant `C` on a real normed space,
-and `StrongConvexOn s (-C) u` for semiconvexity. In a real inner product space semiconcavity
-is equivalent to concavity of `x ↦ u x - C / 2 * ‖x‖ ^ 2`, by `strongConcaveOn_iff_convex`.
+We use
+{lean}`∀ {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] (s : Set E) (C : ℝ) (u : E → ℝ), StrongConcaveOn s (-C) u = StrongConcaveOn s (-C) u`
+for semiconcavity with constant $`C` on a real normed space, and
+$`\operatorname{StrongConvexOn}(s, -C, u)` for semiconvexity. In a real inner product space
+semiconcavity is equivalent to concavity of $`x \mapsto u(x) - \frac{C}{2} \|x\|^2`, by
+{name}`strongConcaveOn_iff_convex`.
 
-A semiconcave function has second differences bounded by `C ‖z‖ ^ 2`. Conversely, a lower
+A semiconcave function has second differences bounded by $`C \|z\|^2`. Conversely, a lower
 semicontinuous function on a convex set whose second differences are so bounded is semiconcave
-with constant `C`. Both conditions concern one line at a time, and on the real line the bound says
-that `-(u - C / 2 ‖·‖ ^ 2)` is midpoint convex, which Jensen's theorem
-`TauCeti.convexOn_of_midpoint` upgrades to convexity.
+with constant $`C`. Both conditions concern one line at a time, and on the real line the bound says
+that $`-(u - C / 2 \|\cdot\|^2)` is midpoint convex, which Jensen's theorem
+{name}`TauCeti.convexOn_of_midpoint` upgrades to convexity.
 
 ## Main results
 
-* `StrongConcaveOn.sub_two_mul_add_le`: a semiconcave function with constant `C` satisfies
-  `u (x + z) - 2 u x + u (x - z) ≤ C ‖z‖ ^ 2` whenever `x ± z ∈ s`.
-* `TauCeti.strongConcaveOn_neg_iff_forall_sub_two_mul_add_le`: for lower semicontinuous `u` on a
-  convex subset of a real normed space, semiconcavity with constant `C` is equivalent to this
-  bound on second differences.
-* `TauCeti.not_strongConcaveOn_norm`: the norm is semiconcave on no neighbourhood of the origin.
-* `TauCeti.strongConcaveOn_univ_norm_sub_sq`: `x ↦ ‖x - a‖ ^ 2` is semiconcave with constant `2`.
-* `TauCeti.strongConcaveOn_univ_infDist_sq`: the squared distance to a nonempty set is semiconcave
-  with constant `2`.
-* `TauCeti.strongConcaveOn_univ_norm_sq_iff`: `‖x‖ ^ 2` is semiconcave with constant `C` exactly
-  when `2 ≤ C`.
-* `StrongConcaveOn.locallyLipschitzOn_interior`, `StrongConcaveOn.locallyLipschitzOn`: in finite
-  dimension, a semiconcave function is locally Lipschitz on the interior of its domain.
-* `TauCeti.strongConcaveOn_univ_min_neg_add_sq` and `TauCeti.not_differentiableAt_min_neg_add_sq`:
-  on `ℝ`, `min x (-x) + x ^ 2` is semiconcave with constant `2` and not differentiable at `0`.
+* {forward}`StrongConcaveOn.sub_two_mul_add_le`: a semiconcave function with constant $`C` satisfies
+  $`u (x + z) - 2 u x + u (x - z) \le C \|z\|^2` whenever $`x \pm z \in s`.
+* {forward}`TauCeti.strongConcaveOn_neg_iff_forall_sub_two_mul_add_le`: for lower semicontinuous
+  $`u` on a convex subset of a real normed space, semiconcavity with constant $`C` is equivalent to
+  this bound on second differences.
+* {forward}`TauCeti.not_strongConcaveOn_norm`: the norm is semiconcave on no neighbourhood of the
+  origin.
+* {forward}`TauCeti.strongConcaveOn_univ_norm_sub_sq`: $`x \mapsto \|x - a\|^2` is semiconcave with
+  constant $`2`.
+* {forward}`TauCeti.strongConcaveOn_univ_infDist_sq`: the squared distance to a nonempty set is
+  semiconcave with constant $`2`.
+* {forward}`TauCeti.strongConcaveOn_univ_norm_sq_iff`: $`\|x\|^2` is semiconcave with constant $`C`
+  exactly when $`2 \le C`.
+* {forward}`StrongConcaveOn.locallyLipschitzOn_interior`,
+  {forward}`StrongConcaveOn.locallyLipschitzOn`: in finite dimension, a semiconcave function is
+  locally Lipschitz on the interior of its domain.
+* {forward}`TauCeti.strongConcaveOn_univ_min_neg_add_sq` and
+  {forward}`TauCeti.not_differentiableAt_min_neg_add_sq`: on $`\mathbb{R}`, $`\min x (-x) + x^2` is
+  semiconcave with constant $`2` and not differentiable at $`0`.
 
 Algebraic closure properties (sums, nonnegative multiples, pointwise infima) and the second-order
-criterion for twice differentiable functions are in `TauCeti.Analysis.Convex.Strong`.
+criterion for twice differentiable functions are in {module}`TauCeti.Analysis.Convex.Strong`.
 The Fréchet superdifferential of a semiconcave function, its differentiability and Alexandrov's
-theorem for it are in `TauCeti.Analysis.Convex.Semiconcave.Superdifferential`.
+theorem for it are in {module -checked}`TauCeti.Analysis.Convex.Semiconcave.Superdifferential`.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §3.3.3.
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §3.3.3.
 * P. Cannarsa, C. Sinestrari, *Semiconcave Functions, Hamilton–Jacobi Equations, and Optimal
   Control*, Birkhäuser, 2004, Chapters 1 and 2.
 -/
@@ -79,7 +89,7 @@ section Normed
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {s : Set E} {u : E → ℝ}
 
-/-- A semiconcave function with constant `C` has second differences at most `C ‖z‖ ^ 2`. -/
+/-- A semiconcave function with constant {lean}`C` has second differences at most $`C \|z\|^2`. -/
 theorem _root_.StrongConcaveOn.sub_two_mul_add_le {C : ℝ} (hu : StrongConcaveOn s (-C) u)
     {x z : E} (h₁ : x + z ∈ s) (h₂ : x - z ∈ s) :
     u (x + z) - 2 * u x + u (x - z) ≤ C * ‖z‖ ^ 2 := by
@@ -90,9 +100,9 @@ theorem _root_.StrongConcaveOn.sub_two_mul_add_le {C : ℝ} (hu : StrongConcaveO
   simp only [hx, hz, norm_smul, Real.norm_two, smul_eq_mul] at h
   linear_combination 2 * h
 
-/-- The bound on second differences gives semiconcavity on the real line, where `‖·‖ ^ 2` satisfies
-the parallelogram law: the bound says that `-(f - C / 2 ‖·‖ ^ 2)` is midpoint convex, and
-`TauCeti.convexOn_of_midpoint`, Jensen's theorem, upgrades midpoint convexity. -/
+/-- The bound on second differences gives semiconcavity on the real line, where $`\|\cdot\|^2`
+satisfies the parallelogram law: the bound says that $`-(f - C / 2 \|\cdot\|^2)` is midpoint convex,
+and {name}`TauCeti.convexOn_of_midpoint`, Jensen's theorem, upgrades midpoint convexity. -/
 private theorem strongConcaveOn_neg_of_forall_sub_two_mul_add_le {T : Set ℝ} {f : ℝ → ℝ} {C : ℝ}
     (hT : Convex ℝ T) (hf : LowerSemicontinuousOn f T)
     (h : ∀ t r, t + r ∈ T → t - r ∈ T → f (t + r) - 2 * f t + f (t - r) ≤ C * ‖r‖ ^ 2) :
@@ -114,9 +124,9 @@ private theorem strongConcaveOn_neg_of_forall_sub_two_mul_add_le {T : Set ℝ} {
     simp only [Pi.neg_apply]
     linear_combination (1 / 2 : ℝ) * h' - C / 4 * hpar
 
-/-- **Second differences characterize semiconcavity.** On a convex subset of a real normed space,
-a lower semicontinuous function is semiconcave with constant `C` if and only if
-`u (x + z) - 2 u x + u (x - z) ≤ C ‖z‖ ^ 2` whenever `x ± z` lie in the set. -/
+/-- *Second differences characterize semiconcavity.* On a convex subset of a real normed space,
+a lower semicontinuous function is semiconcave with constant {lean}`C` if and only if
+$`u (x + z) - 2 u x + u (x - z) \le C \|z\|^2` whenever $`x \pm z` lie in the set. -/
 theorem strongConcaveOn_neg_iff_forall_sub_two_mul_add_le {C : ℝ} (hs : Convex ℝ s)
     (hu : LowerSemicontinuousOn u s) :
     StrongConcaveOn s (-C) u ↔
@@ -155,9 +165,10 @@ theorem strongConcaveOn_neg_iff_forall_sub_two_mul_add_le {C : ℝ} (hs : Convex
   rw [norm_sub_rev x y]
   linear_combination h'
 
-/-- **The norm is semiconcave on no neighbourhood of the origin**: for every set `s` containing a
-neighbourhood of `0` and every modulus `m`, the norm is not strongly concave on `s` with modulus
-`m`. Its second difference `2 * ‖z‖` at the origin is not `O(‖z‖ ^ 2)`. -/
+/-- *The norm is semiconcave on no neighbourhood of the origin*: for every set {lean}`s` containing
+a neighbourhood of $`0` and every modulus {lean}`m`, the norm is not strongly concave on {lean}`s`
+with modulus {lean}`m`. Its second difference $`2 \cdot \|z\|` at the origin is not $`O(\|z\|^2)`.
+-/
 theorem not_strongConcaveOn_norm [Nontrivial E] (hs : s ∈ 𝓝 (0 : E)) (m : ℝ) :
     ¬ StrongConcaveOn s m (‖·‖) := by
   intro hf
@@ -184,8 +195,8 @@ section InnerProductSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {m : ℝ}
 
-/-- The squared distance `x ↦ ‖x - a‖ ^ 2` to a point is semiconcave with constant `2`: subtracting
-`‖x‖ ^ 2` leaves the affine function `‖a‖ ^ 2 - 2 * ⟪x, a⟫`. -/
+/-- The squared distance $`x \mapsto \|x - a\|^2` to a point is semiconcave with constant $`2`:
+subtracting $`\|x\|^2` leaves the affine function $`\|a\|^2 - 2 \langle x, a \rangle`. -/
 theorem strongConcaveOn_univ_norm_sub_sq (a : E) :
     StrongConcaveOn univ (-2) fun x : E ↦ ‖x - a‖ ^ 2 := by
   rw [strongConcaveOn_iff_convex]
@@ -193,7 +204,7 @@ theorem strongConcaveOn_univ_norm_sub_sq (a : E) :
   simp only [smul_eq_mul, norm_sub_sq_real, inner_add_left, real_inner_smul_left]
   linear_combination ‖a‖ ^ 2 * hbc
 
-/-- **The squared distance to a nonempty set is semiconcave with constant `2`**: it is the
+/-- *The squared distance to a nonempty set is semiconcave with constant $`2`*: it is the
 pointwise infimum of the squared distances to the points of the set. -/
 theorem strongConcaveOn_univ_infDist_sq {K : Set E} (hK : K.Nonempty) :
     StrongConcaveOn univ (-2) fun x ↦ infDist x K ^ 2 := by
@@ -212,7 +223,7 @@ theorem strongConcaveOn_univ_infDist_sq {K : Set E} (hK : K.Nonempty) :
   exact uniformConcaveOn_ciInf (fun k : K ↦ strongConcaveOn_univ_norm_sub_sq (k : E))
     fun x _ ↦ hbdd x
 
-/-- `‖x‖ ^ 2` is semiconcave with constant `C` exactly when `2 ≤ C`: the constant `2` is the
+/-- $`\|x\|^2` is semiconcave with constant $`C` exactly when $`2 \le C`: the constant $`2` is the
 smallest one. -/
 theorem strongConcaveOn_univ_norm_sq_iff [Nontrivial E] :
     StrongConcaveOn univ m (fun x : E ↦ ‖x‖ ^ 2) ↔ m ≤ -2 := by
@@ -231,8 +242,8 @@ section FiniteDimensional
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {s : Set E} {u : E → ℝ} {m : ℝ}
 
-/-- A function with `StrongConcaveOn s m u` on a finite-dimensional real inner product space is
-locally Lipschitz on the interior of `s`. -/
+/-- A function with {lean}`StrongConcaveOn s m u` on a finite-dimensional real inner product space
+is locally Lipschitz on the interior of {lean}`s`. -/
 theorem _root_.StrongConcaveOn.locallyLipschitzOn_interior (hu : StrongConcaveOn s m u) :
     LocallyLipschitzOn (interior s) u := by
   have hv := (strongConcaveOn_iff_convex.1 hu).locallyLipschitzOn_interior
@@ -240,17 +251,17 @@ theorem _root_.StrongConcaveOn.locallyLipschitzOn_interior (hu : StrongConcaveOn
     (contDiff_const.mul (contDiff_norm_sq ℝ)).locallyLipschitz.locallyLipschitzOn
   simpa using hv.sub hq
 
-/-- A function with `StrongConcaveOn s m u` on an open subset `s` of a finite-dimensional real
-inner product space is locally Lipschitz on `s`. -/
+/-- A function with {lean}`StrongConcaveOn s m u` on an open subset {lean}`s` of a
+finite-dimensional real inner product space is locally Lipschitz on {lean}`s`. -/
 theorem _root_.StrongConcaveOn.locallyLipschitzOn (hu : StrongConcaveOn s m u) (hs : IsOpen s) :
     LocallyLipschitzOn s u := by
   simpa [hs.interior_eq] using hu.locallyLipschitzOn_interior
 
 end FiniteDimensional
 
-/-- On `ℝ`, `min x (-x) + x ^ 2` is semiconcave with constant `2`: it is the sum of the concave
-function `-|x|` and of `x ^ 2`. It is not differentiable at `0`
-(`TauCeti.not_differentiableAt_min_neg_add_sq`). -/
+/-- On $`\mathbb{R}`, $`\min x (-x) + x^2` is semiconcave with constant $`2`: it is the sum of the
+concave function $`-|x|` and of $`x^2`. It is not differentiable at $`0`
+({forward}`TauCeti.not_differentiableAt_min_neg_add_sq`). -/
 theorem strongConcaveOn_univ_min_neg_add_sq :
     StrongConcaveOn univ (-2) fun x : ℝ ↦ min x (-x) + x ^ 2 := by
   have h₁ : StrongConcaveOn univ 0 fun x : ℝ ↦ min x (-x) :=
@@ -261,8 +272,8 @@ theorem strongConcaveOn_univ_min_neg_add_sq :
     simpa using strongConcaveOn_univ_norm_sub_sq (0 : ℝ)
   simpa only [Pi.add_def, zero_add] using h₁.add h₂
 
-/-- On `ℝ`, `min x (-x) + x ^ 2` is not differentiable at `0`: a semiconcave function need not be
-differentiable. -/
+/-- On $`\mathbb{R}`, $`\min x (-x) + x^2` is not differentiable at $`0`: a semiconcave function
+need not be differentiable. -/
 theorem not_differentiableAt_min_neg_add_sq :
     ¬ DifferentiableAt ℝ (fun x : ℝ ↦ min x (-x) + x ^ 2) 0 := by
   intro h

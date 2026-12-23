@@ -11,56 +11,73 @@ public import TauCeti.Analysis.Distribution.Mass.Normal
 import Mathlib.Analysis.Calculus.FDeriv.Affine
 import TauCeti.Analysis.Calculus.DifferentialForm.Box
 import TauCeti.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The oriented current of a coordinate box
 
-For `a b : ℝᵖ` the coordinate box `[a, b] = ∏ᵢ [aᵢ, bᵢ]`, oriented by the standard basis
-`e₀, …, e_{p-1}` of `ℝᵖ = EuclideanSpace ℝ (Fin p)`, defines the `p`-current
+For $`a b : \mathbb{R}^p` the coordinate box $`[a, b] = \prod_i [a_i, b_i]`, oriented by the
+standard basis $`e_0, \ldots, e_{p-1}` of $`\mathbb{R}^p`, i.e.
+{forward_lean (ns := TauCeti)}`EuclideanSpace ℝ (Fin p)`, defines the $`p`-current
 
-`[[a, b]] ω = ∫_{[a, b]} ω(x)(e₀, …, e_{p-1}) dx`
+$`[[a, b]] \omega = \int_{[a, b]} \omega(x)(e_0, \ldots, e_{p-1}) dx`
 
-on test `p`-forms on any open set `Ω ⊆ ℝᵖ` (`TauCeti.boxCurrent`). The box is read in Euclidean
-space through `toLp 2`, so that forms carry the Euclidean comass norm; it need not lie in `Ω`,
-since test forms on `Ω` vanish off `Ω`. The current is supported in the box, and it is zero when
-`a ≤ b` fails, since the box is then empty. Translates and dilates of the unit cube `[0, 1]ᵖ` are
-boxes, so these are the oriented cubes of cubical grids.
+on test $`p`-forms on any open set $`\Omega \subseteq \mathbb{R}^p` ({forward}`TauCeti.boxCurrent`).
+The box is read in Euclidean space through $`\operatorname{toLp}(2)`, so that forms carry the
+Euclidean comass norm; it need not lie in $`\Omega`, since test forms on $`\Omega` vanish off
+$`\Omega`. The current is supported in the box, and it is zero when $`a \le b` fails, since the box
+is then empty. Translates and dilates of the unit cube $`[0, 1]^p` are boxes, so these are the
+oriented cubes of cubical grids.
 
-For `i : Fin (p + 1)` and `t : ℝ`, the affine map `TauCeti.boxFaceMap i t : ℝᵖ → ℝᵖ⁺¹` inserts `t`
-as the `i`-th coordinate. It is an injective affine map, hence a closed embedding, so the
-pushforward of currents along it is defined by pulling test forms back
-(`TestFunction.pullbackCLM`). It maps the box `[a ∘ i.succAbove, b ∘ i.succAbove]` onto the face
-`xᵢ = t` of `[a, b]` when `t` is `aᵢ` or `bᵢ`. Stokes' theorem on the box
-(`TauCeti.integral_extDeriv_toLp_Icc`) is then the **boundary formula** of the cubical boundary
-operator: for `a ≤ b` in `ℝᵖ⁺¹`,
+For {forward_lean (ns := TauCeti)}`(i : Fin (p + 1))` and $`t : \mathbb{R}`, the affine map
+{forward_lean (ns := TauCeti)}`boxFaceMap i t` from $`\mathbb{R}^p` to $`\mathbb{R}^{p+1}` inserts
+$`t` as the $`i`-th coordinate. It is an injective
+affine map, hence a closed embedding, so the pushforward of currents along it is defined by pulling
+test forms back ({name}`TestFunction.pullbackCLM`). It maps the box
+$`[a \circ \operatorname{succAbove}(i), b \circ \operatorname{succAbove}(i)]` onto the face
+$`x_i = t` of $`[a, b]` when $`t` is $`a_i` or $`b_i`. Stokes' theorem on the box
+({name}`TauCeti.integral_extDeriv_toLp_Icc`) is then the *boundary formula* of the cubical boundary
+operator: for $`a \le b` in $`\mathbb{R}^{p+1}`,
 
-`∂ [[a, b]] = ∑ᵢ (-1)ⁱ ((Fᵢ^{bᵢ})_# [[a ∘ i.succAbove, b ∘ i.succAbove]] -`
-`  (Fᵢ^{aᵢ})_# [[a ∘ i.succAbove, b ∘ i.succAbove]])`,
+$`\partial [[a, b]] = \sum_i (-1)^i ((F_i^{b_i})_\# [[a \circ \operatorname{succAbove}(i), b \circ \operatorname{succAbove}(i)]] -`
+$`(F_i^{a_i})_\# [[a \circ \operatorname{succAbove}(i), b \circ \operatorname{succAbove}(i)]])`,
 
-where `∂ T = T ∘ d` and `Fᵢ^t = boxFaceMap i t`. The mass satisfies `M([[a, b]]) ≤ vol([a, b])`,
-so `[[a, b]]` is a normal current. In dimension zero `[[a, b]]` is the Dirac current at the point.
+where $`\partial T = T \circ d` and $`F_i^t = \operatorname{boxFaceMap}(i, t)`. The mass satisfies
+$`M([[a, b]]) \le \operatorname{vol}([a, b])`, so $`[[a, b]]` is a normal current. In dimension zero
+$`[[a, b]]` is the Dirac current at the point.
 
 ## Main declarations
 
-* `TauCeti.boxFaceMap i t`: the affine map inserting `t` as the `i`-th coordinate.
-* `TauCeti.boxCurrent a b Ω`: the oriented current `[[a, b]]` on test `p`-forms on `Ω`.
-* `TauCeti.boxCurrent_apply`: `[[a, b]] ω = ∫_{[a, b]} ω(x)(e₀, …, e_{p-1}) dx`.
-* `TauCeti.boxCurrent_eq_zero_of_not_le`: `[[a, b]] = 0` unless `a ≤ b`.
-* `TauCeti.dsupport_boxCurrent_subset`: the support of `[[a, b]]` lies in the box.
-* `TauCeti.boxCurrent_extDerivCLM`, `TauCeti.boxCurrent_comp_extDerivCLM`: the boundary formula.
-* `TauCeti.mass_boxCurrent_le`: `M([[a, b]]) ≤ vol([a, b])`.
-* `TauCeti.isNormal_boxCurrent`: `[[a, b]]` is a normal current.
+* {forward_lean}`TauCeti.boxFaceMap i t`: the affine map inserting $`t` as the $`i`-th coordinate.
+* {forward_lean}`TauCeti.boxCurrent a b Ω`: the oriented current $`[[a, b]]` on test $`p`-forms on
+  $`\Omega`.
+* {forward}`TauCeti.boxCurrent_apply`:
+  $`[[a, b]] \omega = \int_{[a, b]} \omega(x)(e_0, \ldots, e_{p-1}) dx`.
+* {forward}`TauCeti.boxCurrent_eq_zero_of_not_le`: $`[[a, b]] = 0` unless $`a \le b`.
+* {forward}`TauCeti.dsupport_boxCurrent_subset`: the support of $`[[a, b]]` lies in the box.
+* {forward}`TauCeti.boxCurrent_extDerivCLM`, {forward}`TauCeti.boxCurrent_comp_extDerivCLM`: the
+  boundary formula.
+* {forward}`TauCeti.mass_boxCurrent_le`: $`M([[a, b]]) \le \operatorname{vol}([a, b])`.
+* {forward}`TauCeti.isNormal_boxCurrent`: $`[[a, b]]` is a normal current.
 
-The construction `boxCurrent` and its evaluation, support, restriction, mass and normality proofs
-are adapted from `simplexCurrent`, `simplexCurrent_apply`, `dsupport_simplexCurrent_subset`,
-`simplexCurrent_monoCLM`, `mass_simplexCurrent_le` and `isNormal_simplexCurrent` in
-`TauCeti.Analysis.Distribution.TestFunction.SimplexCurrent`.
+The construction {forward (full := TauCeti.boxCurrent)}`boxCurrent` and its evaluation, support,
+restriction, mass and normality proofs are adapted from
+{name (scope := "TauCeti.Analysis.Distribution.TestFunction.SimplexCurrent")}`TauCeti.simplexCurrent`,
+{name (scope := "TauCeti.Analysis.Distribution.TestFunction.SimplexCurrent")}`TauCeti.simplexCurrent_apply`,
+{name (scope := "TauCeti.Analysis.Distribution.TestFunction.SimplexCurrent")}`TauCeti.dsupport_simplexCurrent_subset`,
+{name (scope := "TauCeti.Analysis.Distribution.TestFunction.SimplexCurrent")}`TauCeti.simplexCurrent_monoCLM`,
+{name (scope := "TauCeti.Analysis.Distribution.TestFunction.SimplexCurrent")}`TauCeti.mass_simplexCurrent_le`
+and
+{name (scope := "TauCeti.Analysis.Distribution.TestFunction.SimplexCurrent")}`TauCeti.isNormal_simplexCurrent`
+in {module -checked}`TauCeti.Analysis.Distribution.TestFunction.SimplexCurrent`.
 
 ## References
 
-* H. Federer, *Geometric Measure Theory*, §4.1.8 (Cartesian products of currents and oriented
+* H. Federer, _Geometric Measure Theory_, §4.1.8 (Cartesian products of currents and oriented
   intervals) and §4.2 (deformation of currents onto cubical grids).
-* M. Spivak, *Calculus on Manifolds*, Chapter 4 (the boundary of the standard cube).
+* M. Spivak, _Calculus on Manifolds_, Chapter 4 (the boundary of the standard cube).
 -/
 
 public section
@@ -74,16 +91,18 @@ variable {p : ℕ} {n : ℕ∞}
 
 section FaceMap
 
-/-- The affine map `ℝᵖ → ℝᵖ⁺¹` inserting `t` as the `i`-th coordinate,
-`y ↦ (y₀, …, y_{i-1}, t, yᵢ, …, y_{p-1})` (`TauCeti.boxFaceMap_apply`). For `t = aᵢ` or `t = bᵢ`
-it maps the box `[a ∘ i.succAbove, b ∘ i.succAbove]` onto a face of the box `[a, b]`. -/
+/-- The affine map $`\mathbb{R}^p \to \mathbb{R}^{p+1}` inserting {lean}`t` as the {lean}`i`-th
+coordinate, $`y \mapsto (y_0, \ldots, y_{i-1}, t, y_i, \ldots, y_{p-1})`
+({forward}`TauCeti.boxFaceMap_apply`). For $`t = a_i` or $`t = b_i` it maps the box
+$`[a \circ \operatorname{succAbove}(i), b \circ \operatorname{succAbove}(i)]` onto a face of the box
+$`[a, b]`. -/
 noncomputable def boxFaceMap (i : Fin (p + 1)) (t : ℝ) :
     EuclideanSpace ℝ (Fin p) →ᴬ[ℝ] EuclideanSpace ℝ (Fin (p + 1)) :=
   ContinuousLinearMap.toContinuousAffineMap
       (LinearIsometry.piLpExtendByZero 2 ℝ ℝ i.succAboveEmb).toContinuousLinearMap +
     ContinuousAffineMap.const ℝ _ (EuclideanSpace.single i t)
 
-/-- `boxFaceMap i t` inserts `t` as the `i`-th coordinate. -/
+/-- {lean}`boxFaceMap i t` inserts {lean}`t` as the {lean}`i`-th coordinate. -/
 @[simp]
 theorem boxFaceMap_apply (i : Fin (p + 1)) (t : ℝ) (y : EuclideanSpace ℝ (Fin p)) :
     boxFaceMap i t y = toLp 2 (i.insertNth t (ofLp y)) := by
@@ -108,8 +127,8 @@ theorem linear_boxFaceMap_apply (i : Fin (p + 1)) (t : ℝ) (y : EuclideanSpace 
     (boxFaceMap i t).linear y = toLp 2 (i.insertNth 0 (ofLp y)) := by
   rw [← ContinuousAffineMap.coe_contLinear, contLinear_boxFaceMap_apply]
 
-/-- The linear part of `boxFaceMap i t` sends a vector on the `k`-th axis to the corresponding
-vector on the `i.succAbove k`-th axis. -/
+/-- The linear part of {lean}`boxFaceMap i t` sends a vector on the {lean}`k`-th axis to the
+corresponding vector on the {lean}`i.succAbove k`-th axis. -/
 theorem contLinear_boxFaceMap_single (i : Fin (p + 1)) (t : ℝ) (k : Fin p) (r : ℝ) :
     (boxFaceMap i t).contLinear (EuclideanSpace.single k r) =
       EuclideanSpace.single (i.succAbove k) r := by
@@ -165,8 +184,8 @@ theorem boxFaceMap_comp_boxFaceMap (i : Fin (p + 2)) (j : Fin (p + 1)) (t u : �
         (Fin.succAbove_succAbove_succAbove_predAbove i j m)
       simpa using h
 
-/-- Preimages of compact sets under `boxFaceMap i t` are compact, so it is proper from all of
-`ℝᵖ` and pulls test forms back to test forms. -/
+/-- Preimages of compact sets under {lean}`boxFaceMap i t` are compact, so it is proper from all of
+$`\mathbb{R}^p` and pulls test forms back to test forms. -/
 theorem isCompact_inter_preimage_boxFaceMap (i : Fin (p + 1)) (t : ℝ)
     {K : Set (EuclideanSpace ℝ (Fin (p + 1)))} (hK : IsCompact K) :
     IsCompact (((⊤ : Opens (EuclideanSpace ℝ (Fin p))) : Set (EuclideanSpace ℝ (Fin p))) ∩
@@ -175,10 +194,11 @@ theorem isCompact_inter_preimage_boxFaceMap (i : Fin (p + 1)) (t : ℝ)
 
 end FaceMap
 
-/-- The **oriented current of the coordinate box** `[[a, b]]`: the continuous linear functional
-`ω ↦ ∫_{[a, b]} ω(x)(e₀, …, e_{p-1}) dx` on test `p`-forms on an open set `Ω ⊆ ℝᵖ`, where `eᵢ` is
-the standard basis and the box `Icc a b` is read in Euclidean space through `toLp 2`
-(`TauCeti.boxCurrent_apply`). -/
+/-- The *oriented current of the coordinate box* $`[[a, b]]`: the continuous linear functional
+$`\omega \mapsto \int_{[a, b]} \omega(x)(e_0, \ldots, e_{p-1}) dx` on test {lean}`p`-forms on an
+open set $`\Omega \subseteq \mathbb{R}^p`, where $`e_i` is the standard basis and the box
+{lean}`Icc a b` is read in Euclidean space through {lean}`toLp 2`
+({forward}`TauCeti.boxCurrent_apply`). -/
 noncomputable def boxCurrent (a b : Fin p → ℝ) (Ω : Opens (EuclideanSpace ℝ (Fin p))) :
     𝓓^{n}(Ω, EuclideanSpace ℝ (Fin p) [⋀^Fin p]→L[ℝ] ℝ) →L[ℝ] ℝ :=
   integralAgainstBilinCLM
@@ -186,8 +206,8 @@ noncomputable def boxCurrent (a b : Fin p → ℝ) (Ω : Opens (EuclideanSpace �
       ContinuousAlternatingMap.apply ℝ _ ℝ fun i ↦ EuclideanSpace.single i 1)
     (volume.restrict (ofLp ⁻¹' Icc a b)) fun _ ↦ (1 : ℝ)
 
-/-- The current `[[a, b]]` integrates the coefficient of a test `p`-form on the standard basis
-over the box. -/
+/-- The current $`[[a, b]]` integrates the coefficient of a test {lean}`p`-form on the standard
+basis over the box. -/
 theorem boxCurrent_apply (a b : Fin p → ℝ) (Ω : Opens (EuclideanSpace ℝ (Fin p)))
     (ω : 𝓓^{n}(Ω, EuclideanSpace ℝ (Fin p) [⋀^Fin p]→L[ℝ] ℝ)) :
     boxCurrent a b Ω ω = ∫ x in Icc a b, ω (toLp 2 x) fun i ↦ EuclideanSpace.single i 1 := by
@@ -200,7 +220,7 @@ theorem boxCurrent_apply (a b : Fin p → ℝ) (Ω : Opens (EuclideanSpace ℝ (
     exact (MeasurableEquiv.toLp 2 (Fin p → ℝ)).symm.measurableEmbedding
   rw [← (PiLp.volume_preserving_ofLp (Fin p)).setIntegral_preimage_emb he]
 
-/-- The box `[a, b]` is empty unless `a ≤ b`, and then `[[a, b]] = 0`. -/
+/-- The box $`[a, b]` is empty unless $`a \le b`, and then $`[[a, b]] = 0`. -/
 @[simp]
 theorem boxCurrent_eq_zero_of_not_le {a b : Fin p → ℝ} (h : ¬a ≤ b)
     (Ω : Opens (EuclideanSpace ℝ (Fin p))) :
@@ -226,7 +246,7 @@ theorem boxCurrent_self (a : Fin (p + 1) → ℝ) (Ω : Opens (EuclideanSpace �
       𝓓^{n}(Ω, EuclideanSpace ℝ (Fin (p + 1)) [⋀^Fin (p + 1)]→L[ℝ] ℝ) →L[ℝ] ℝ) = 0 :=
   boxCurrent_eq_zero_of_le 0 le_rfl Ω
 
-/-- **Dimension zero**: `[[a, b]]` is the Dirac current at the point of `ℝ⁰`. -/
+/-- *Dimension zero*: $`[[a, b]]` is the Dirac current at the point of $`\mathbb{R}^0`. -/
 @[simp]
 theorem boxCurrent_apply_finZero (a b : Fin 0 → ℝ) (Ω : Opens (EuclideanSpace ℝ (Fin 0)))
     (ω : 𝓓^{n}(Ω, EuclideanSpace ℝ (Fin 0) [⋀^Fin 0]→L[ℝ] ℝ)) :
@@ -237,7 +257,7 @@ theorem boxCurrent_apply_finZero (a b : Fin 0 → ℝ) (Ω : Opens (EuclideanSpa
   simp only [Subsingleton.elim (_ : Fin 0 → EuclideanSpace ℝ (Fin 0)) ![]]
   exact congrArg (fun x ↦ ω x ![]) (Subsingleton.elim _ _)
 
-/-- The support of `[[a, b]]` lies in the box `[a, b]`. -/
+/-- The support of $`[[a, b]]` lies in the box $`[a, b]`. -/
 theorem dsupport_boxCurrent_subset (a b : Fin p → ℝ) (Ω : Opens (EuclideanSpace ℝ (Fin p))) :
     dsupport (boxCurrent a b Ω : 𝓓^{n}(Ω, EuclideanSpace ℝ (Fin p) [⋀^Fin p]→L[ℝ] ℝ) → ℝ) ⊆
       ofLp ⁻¹' Icc a b := by
@@ -262,8 +282,8 @@ theorem pullbackCLM_boxFaceMap_apply (i : Fin (p + 1)) (t : ℝ) {k : ℕ}
       (ω (boxFaceMap i t y)).compContinuousLinearMap (boxFaceMap i t).contLinear := by
   rw [pullbackCLM_apply_of_mem _ (by simp), ContinuousAffineMap.fderiv]
 
-/-- A test form pulled back along `boxFaceMap i t` is, on the standard basis of `ℝᵖ`, the form
-evaluated on the standard basis of `ℝᵖ⁺¹` without `eᵢ`. -/
+/-- A test form pulled back along {lean}`boxFaceMap i t` is, on the standard basis of
+$`\mathbb{R}^p`, the form evaluated on the standard basis of $`\mathbb{R}^{p+1}` without $`e_i`. -/
 theorem pullbackCLM_boxFaceMap_apply_single (i : Fin (p + 1)) (t : ℝ)
     {Ω : Opens (EuclideanSpace ℝ (Fin (p + 1)))}
     {hc : ContDiffOn ℝ (⊤ : ℕ∞) (boxFaceMap i t) (⊤ : Opens (EuclideanSpace ℝ (Fin p)))}
@@ -293,10 +313,10 @@ theorem mass_comp_pullbackCLM_boxFaceMap_le (i : Fin (p + 1)) (t : ℝ) {k : ℕ
 
 end Pullback
 
-/-- **The boundary of the box on a test form**: for `a ≤ b`, `[[a, b]] (d ω)` is the alternating
-sum over `i` of `[[a', b']] ((Fᵢ^{bᵢ})^* ω) - [[a', b']] ((Fᵢ^{aᵢ})^* ω)`, where
-`a' = a ∘ i.succAbove`, `b' = b ∘ i.succAbove` and `Fᵢ^t = boxFaceMap i t`. This is Stokes' theorem
-on the box for test forms. -/
+/-- *The boundary of the box on a test form*: for $`a \le b`, $`[[a, b]] (d \omega)` is the
+alternating sum over $`i` of $`[[a', b']]((F_i^{b_i})^* \omega) - [[a', b']]((F_i^{a_i})^* \omega)`,
+where $`a' = a \circ \operatorname{succAbove}(i)`, $`b' = b \circ \operatorname{succAbove}(i)` and
+$`F_i^t = \operatorname{boxFaceMap}(i, t)`. This is Stokes' theorem on the box for test forms. -/
 theorem boxCurrent_extDerivCLM {a b : Fin (p + 1) → ℝ} (hab : a ≤ b)
     (Ω : Opens (EuclideanSpace ℝ (Fin (p + 1))))
     (ω : 𝓓(Ω, EuclideanSpace ℝ (Fin (p + 1)) [⋀^Fin p]→L[ℝ] ℝ)) :
@@ -321,10 +341,11 @@ theorem boxCurrent_extDerivCLM {a b : Fin (p + 1) → ℝ} (hab : a ≤ b)
   simp only [boxCurrent_apply, pullbackCLM_boxFaceMap_apply_single, boxFaceMap_apply, smul_sub,
     integral_smul]
 
-/-- **The boundary of the box**: for `a ≤ b`,
-`∂ [[a, b]] = ∑ᵢ (-1)ⁱ ((Fᵢ^{bᵢ})_# [[a', b']] - (Fᵢ^{aᵢ})_# [[a', b']])`, where `∂ T = T ∘ d`,
-`a' = a ∘ i.succAbove`, `b' = b ∘ i.succAbove`, and `(Fᵢ^t)_# T = T ∘ (Fᵢ^t)^*` is the pushforward
-along the face map `Fᵢ^t = boxFaceMap i t`. -/
+/-- *The boundary of the box*: for $`a \le b`,
+$`\partial [[a, b]] = \sum_i (-1)^i ((F_i^{b_i})_\# [[a', b']] - (F_i^{a_i})_\# [[a', b']])`, where
+$`\partial T = T \circ d`, $`a' = a \circ \operatorname{succAbove}(i)`,
+$`b' = b \circ \operatorname{succAbove}(i)`, and $`(F_i^t)_\# T = T \circ (F_i^t)^*` is the
+pushforward along the face map $`F_i^t = \operatorname{boxFaceMap}(i, t)`. -/
 theorem boxCurrent_comp_extDerivCLM {a b : Fin (p + 1) → ℝ} (hab : a ≤ b)
     (Ω : Opens (EuclideanSpace ℝ (Fin (p + 1)))) :
     boxCurrent a b Ω ∘L extDerivCLM =
@@ -338,8 +359,8 @@ theorem boxCurrent_comp_extDerivCLM {a b : Fin (p + 1) → ℝ} (hab : a ≤ b)
   ext ω
   simp [boxCurrent_extDerivCLM hab]
 
-/-- `[[a, b]]` is compatible with restriction: on a test form extended by zero from a smaller open
-set `Ω'`, the current `[[a, b]]` on `Ω` is the current `[[a, b]]` on `Ω'`. -/
+/-- $`[[a, b]]` is compatible with restriction: on a test form extended by zero from a smaller open
+set {lean}`Ω'`, the current $`[[a, b]]` on {lean}`Ω` is the current $`[[a, b]]` on {lean}`Ω'`. -/
 @[simp]
 theorem boxCurrent_monoCLM (a b : Fin p → ℝ) {Ω Ω' : Opens (EuclideanSpace ℝ (Fin p))}
     (h : Ω' ≤ Ω) (ω : 𝓓^{n}(Ω', EuclideanSpace ℝ (Fin p) [⋀^Fin p]→L[ℝ] ℝ)) :
@@ -347,7 +368,7 @@ theorem boxCurrent_monoCLM (a b : Fin p → ℝ) {Ω Ω' : Opens (EuclideanSpace
       boxCurrent a b Ω' ω := by
   simp [boxCurrent_apply, monoCLM_apply, h]
 
-/-- **The mass of the box**: `M([[a, b]]) ≤ vol([a, b])`. -/
+/-- *The mass of the box*: $`M([[a, b]]) \le \operatorname{vol}([a, b])`. -/
 theorem mass_boxCurrent_le (a b : Fin p → ℝ) (Ω : Opens (EuclideanSpace ℝ (Fin p))) :
     mass (boxCurrent a b Ω : 𝓓^{n}(Ω, EuclideanSpace ℝ (Fin p) [⋀^Fin p]→L[ℝ] ℝ) → ℝ) ≤
       volume (Icc a b) := by
@@ -361,7 +382,7 @@ theorem mass_boxCurrent_le (a b : Fin p → ℝ) (Ω : Opens (EuclideanSpace ℝ
         exact ((ω (toLp 2 x)).le_opNorm _).trans (by simpa using hω (toLp 2 x))
     _ = volume (Icc a b) := by simp
 
-/-- **The box is a normal current**: `[[a, b]]` and its boundary have finite mass. -/
+/-- *The box is a normal current*: $`[[a, b]]` and its boundary have finite mass. -/
 theorem isNormal_boxCurrent (a b : Fin p → ℝ) (Ω : Opens (EuclideanSpace ℝ (Fin p))) :
     IsNormal (boxCurrent a b Ω :
       𝓓(Ω, EuclideanSpace ℝ (Fin p) [⋀^Fin p]→L[ℝ] ℝ) →L[ℝ] ℝ) := by

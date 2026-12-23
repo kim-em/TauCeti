@@ -12,22 +12,25 @@ import Mathlib.MeasureTheory.Measure.Haar.Unique
 import TauCeti.Analysis.Convolution.Young
 import TauCeti.MeasureTheory.Function.Holder
 import TauCeti.MeasureTheory.Function.Lp.Exhaustion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Limits of convolutions at infinity
 
-`MeasureTheory.tendsto_convolution_lsmul_atTop` gives the limit of the convolution of a
+{forward}`MeasureTheory.tendsto_convolution_lsmul_atTop` gives the limit of the convolution of a
 Lebesgue-integrable scalar kernel and an essentially bounded function with a limit at positive
-infinity. The convolution acts by `ContinuousLinearMap.lsmul`, and a kernel of mass one
+infinity. The convolution acts by {name}`ContinuousLinearMap.lsmul`, and a kernel of mass one
 preserves the limit. This applies to fixed-bandwidth smoothing, such as the squared-sinc
 smoothing of Delange's model.
 
-`MeasureTheory.MemLp.tendsto_convolution_cobounded` says that the convolution of `f ∈ Lᵖ` and
-`g ∈ Lᵠ`, for finite conjugate exponents, tends to zero at infinity. Up to a reflection this
-convolution pairs `f` with the translates of `g`, so translates escaping to infinity converge
-weakly to zero. Up to an error which is small in norm, both functions live on a fixed ball, and
-far away the translated ball misses the other one. The exponents must be finite: for `p = 1` and
-`q = ∞`, take `g` constant.
+{forward}`MeasureTheory.MemLp.tendsto_convolution_cobounded` says that the convolution of
+$`f \in L^p` and $`g \in L^q`, for finite conjugate exponents, tends to zero at infinity. Up to a
+reflection this convolution pairs $`f` with the translates of $`g`, so translates escaping to
+infinity converge weakly to zero. Up to an error which is small in norm, both functions live on a
+fixed ball, and far away the translated ball misses the other one. The exponents must be finite: for
+$`p = 1` and $`q = \infty`, take $`g` constant.
 -/
 
 public section
@@ -70,9 +73,10 @@ variable {𝕜 G E E' F : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGr
   {μ : Measure G} [μ.IsAddLeftInvariant] [μ.IsNegInvariant] {p q : ℝ≥0∞} [p.HolderConjugate q]
   (L : E →L[𝕜] E' →L[𝕜] F) {f : G → E} {g : G → E'}
 
-/-- For `‖x‖ > 2r`, the convolution `f ⋆[L] g` at `x` only sees `f` or `g` outside the ball of
-radius `r`: for every `t`, either `t` or `x - t` lies outside this ball. Hölder's inequality then
-bounds it by the errors of cutting `f` and `g` off to the ball. -/
+/-- For $`\|x\| > 2r`, the convolution {lean}`f ⋆[L, μ] g` at {lean}`x` only sees {lean}`f` or
+{lean}`g` outside the ball of radius {lean}`r`: for every $`t`, either $`t` or $`x - t` lies outside
+this ball. Hölder's inequality then bounds it by the errors of cutting {lean}`f` and {lean}`g` off
+to the ball. -/
 private theorem enorm_convolution_le_of_two_mul_lt_norm (hf : AEStronglyMeasurable f μ)
     (hg : AEStronglyMeasurable g μ) {r : ℝ} {x : G} (hx : 2 * r < ‖x‖) :
     ‖(f ⋆[L, μ] g) x‖ₑ ≤
@@ -108,9 +112,9 @@ private theorem enorm_convolution_le_of_two_mul_lt_norm (hf : AEStronglyMeasurab
       congrArg₂ (fun a b ↦ eLpNorm f' p μ * a + eLpNorm f p μ * b)
         (eLpNorm_comp_measurePreserving hg hmp) (eLpNorm_comp_measurePreserving hg' hmp)
 
-/-- **The convolution of `Lᵖ` and `Lᵠ` functions vanishes at infinity.** For finite conjugate
-exponents `p` and `q`, `f ∈ Lᵖ` and `g ∈ Lᵠ`, the convolution `f ⋆[L] g` tends to zero at
-infinity. -/
+/-- *The convolution of $`L^p` and $`L^q` functions vanishes at infinity.* For finite conjugate
+exponents {lean}`p` and {lean}`q`, $`f \in L^p` and $`g \in L^q`, the convolution
+{lean}`f ⋆[L, μ] g` tends to zero at infinity. -/
 theorem MemLp.tendsto_convolution_cobounded (hp : p ≠ ∞) (hq : q ≠ ∞) (hf : MemLp f p μ)
     (hg : MemLp g q μ) : Tendsto (f ⋆[L, μ] g) (Bornology.cobounded G) (𝓝 0) := by
   have hlim : Tendsto (fun k : ℕ ↦

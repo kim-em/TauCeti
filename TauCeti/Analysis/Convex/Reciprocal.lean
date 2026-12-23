@@ -13,21 +13,23 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import TauCeti.Analysis.Convex.SupportingChord
 import TauCeti.Analysis.Calculus.DerivativeTest
 
+set_option doc.verso true
+
 /-!
 # Concave functions with reciprocal symmetry
 
-For a function concave on a set containing `a < 1` and a neighborhood of `1`,
-reciprocal symmetry `w t = t ^ p * w t⁻¹` eventually to the left of `1` gives
-`p * w 1 ≤ 2 * slope w 1 a`. The exponent is arbitrary, and no differentiability
-of the concave function is assumed.
+For a function concave on a set containing $`a < 1` and a neighborhood of $`1`, reciprocal symmetry
+$`w(t) = t^p \cdot w(t^{-1})` eventually to the left of $`1` gives
+$`p \cdot w(1) \le 2 \cdot \operatorname{slope}(w, 1, a)`. The exponent is arbitrary, and no
+differentiability of the concave function is assumed.
 
 This is the secant estimate used in the scalar lower bound for martingale transform
 constants; the power-difference consequence is in
-`TauCeti.Analysis.SpecialFunctions.Pow.Burkholder`.
+the module TauCeti.Analysis.SpecialFunctions.Pow.Burkholder.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   §4.5, pp. 337–343.
 * D. L. Burkholder, *Boundary value problems and sharp inequalities for martingale
   transforms*, Ann. Probab. 12 (1984), §§14–15.
@@ -73,9 +75,9 @@ private lemma reciprocal_secant_gap_nonneg {w : ℝ → ℝ} {s : Set ℝ} {p a 
   dsimp [reciprocalSecantGap]
   linarith
 
-/-- If `w` is concave on `s`, `a ∈ s` with `a < 1`, and `1 ∈ interior s`, reciprocal
-symmetry eventually to the left of `1` gives `p * w 1 ≤ 2 * slope w 1 a`.
-The exponent is arbitrary, and differentiability of `w` is not required. -/
+/-- If {lean}`w` is concave on {lean}`s`, $`a \in s` with $`a < 1`, and {lean}`1 ∈ interior s`,
+reciprocal symmetry eventually to the left of $`1` gives {lean}`p * w 1 ≤ 2 * slope w 1 a`. The
+exponent is arbitrary, and differentiability of {lean}`w` is not required. -/
 theorem mul_le_two_mul_slope_of_reciprocal {w : ℝ → ℝ} {s : Set ℝ} {p a : ℝ}
     (hw : ConcaveOn ℝ s w) (ha_mem : a ∈ s) (h1 : 1 ∈ interior s)
     (hs : ∀ᶠ t in 𝓝[<] 1, w t = t ^ p * w t⁻¹) (ha : a < 1) :

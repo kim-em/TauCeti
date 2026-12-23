@@ -12,61 +12,68 @@ public import TauCeti.Analysis.Distribution.TemperedDistribution.Cutoff
 public import TauCeti.Analysis.Distribution.TestFunction.ChangeOfVariables
 import TauCeti.Analysis.Calculus.FDeriv.Equiv
 import TauCeti.MeasureTheory.Function.Jacobian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Distributions under smooth changes of variables
 
-Let `e` be a smooth open partial homeomorphism of a finite-dimensional real normed space `E` whose
-inverse is smooth as well, so `e` is a diffeomorphism from its source onto its target. Let `U` be an
-open subset of the source and `Ω` an open set containing `e '' U`. A distribution `T` on `Ω` pulls
-back along `e` to the distribution on `U`
+Let $`e` be a smooth open partial homeomorphism of a finite-dimensional real normed space $`E` whose
+inverse is smooth as well, so $`e` is a diffeomorphism from its source onto its target. Let $`U` be
+an open subset of the source and $`\Omega` an open set containing $`e '' U`. A distribution $`T` on
+$`\Omega` pulls back along $`e` to the distribution on $`U`
 
-`(e^* T) φ = T (e_* φ)`, where `(e_* φ) y = |det D e⁻¹ (y)| φ (e⁻¹ y)`
+$`(e^* T)(\varphi) = T(e_* \varphi)`, where
+$`(e_* \varphi)(y) = |\det D e^{-1}(y)| \, \varphi(e^{-1}(y))`
 
-is the pushforward of the test density `φ` (`TestFunction.pushforwardCLM`). This is the formula
-that makes pullback agree with composition on functions: on a locally integrable function `f`,
-`e^* f = f ∘ e` (`Distribution.compCLMOfOpenPartialHomeomorph_ofFun`). The point mass at `e x`
-pulls back to `|det D e (x)|⁻¹` times the point mass at `x`. Pulling back along a composite is the
-composite of the pullbacks, and pulling back along `e` and then along `e⁻¹` gives back the original
-distribution, in both orders; pullback commutes with restriction to
-smaller open sets and, for complex distributions, with the complex-linear extension to complex
-test functions. For a continuous linear automorphism it is
-`Distribution.compCLMOfContinuousLinearEquiv`.
+is the pushforward of the test density $`\varphi` ({name}`TestFunction.pushforwardCLM`). This is the
+formula that makes pullback agree with composition on functions: on a locally integrable function
+$`f`, $`e^* f = f \circ e` ({forward}`Distribution.compCLMOfOpenPartialHomeomorph_ofFun`). The point
+mass at $`e(x)` pulls back to $`|\det D e(x)|^{-1}` times the point mass at $`x`. Pulling back along
+a composite is the composite of the pullbacks, and pulling back along $`e` and then along $`e^{-1}`
+gives back the original distribution, in both orders; pullback commutes with restriction to smaller
+open sets and, for complex distributions, with the complex-linear extension to complex test
+functions. For a continuous linear automorphism it is
+{name}`Distribution.compCLMOfContinuousLinearEquiv`.
 
 Pullback along changes of variables is how operations on distributions are transported between
-coordinate charts: chart transitions of a manifold are such maps. Near a point, `e` agrees with a
-global bijection `Φ` of `E`, and there `e^* T` is the pullback `Φ^* (χ T)` of the tempered
-distribution `χ T` for a cutoff `χ` equal to `1` near the image
-(`Distribution.restrictCLM_compCLMOfOpenPartialHomeomorph_eq_toDistribution`), which reduces local
-regularity of pullbacks to global estimates for `TemperedDistribution.compCLM`.
+coordinate charts: chart transitions of a manifold are such maps. Near a point, $`e` agrees with a
+global bijection $`\Phi` of $`E`, and there $`e^* T` is the pullback $`\Phi^* (\chi T)` of the
+tempered distribution $`\chi T` for a cutoff $`\chi` equal to $`1` near the image
+({forward}`Distribution.restrictCLM_compCLMOfOpenPartialHomeomorph_eq_toDistribution`), which
+reduces local regularity of pullbacks to global estimates for {name}`TemperedDistribution.compCLM`.
 
 ## Main declarations
 
-* `Distribution.compCLMOfOpenPartialHomeomorph`: the pullback `T ↦ e^* T`, as a continuous linear
-  map `𝓓'(Ω, F) →L[ℝ] 𝓓'(U, F)`.
-* `Distribution.compCLMOfOpenPartialHomeomorph_ofFun`: `e^*` sends the distribution of a locally
-  integrable function `f` to that of `f ∘ e`, for any additive Haar measure.
-* `Distribution.compCLMOfOpenPartialHomeomorph_delta`: `e^* δ_{e x} = |det D e (x)|⁻¹ δ_x`.
-* `Distribution.compCLMOfOpenPartialHomeomorph_refl`: pulling back along the identity is
+* {forward}`Distribution.compCLMOfOpenPartialHomeomorph`: the pullback $`T \mapsto e^* T`, as a
+  continuous linear map $`\mathcal{D}'(\Omega, F) \to_{L[\mathbb{R}]} \mathcal{D}'(U, F)`.
+* {forward}`Distribution.compCLMOfOpenPartialHomeomorph_ofFun`: $`e^*` sends the distribution of a
+  locally integrable function $`f` to that of $`f \circ e`, for any additive Haar measure.
+* {forward}`Distribution.compCLMOfOpenPartialHomeomorph_delta`:
+  $`e^* \delta_{e(x)} = |\det D e(x)|^{-1} \delta_x`.
+* {forward}`Distribution.compCLMOfOpenPartialHomeomorph_refl`: pulling back along the identity is
   restriction.
-* `Distribution.dsupport_compCLMOfOpenPartialHomeomorph_inter_source_subset`: on the source of
-  `e`, the support of `e^* T` lies in the preimage of the support of `T`.
-* `Distribution.compCLMOfOpenPartialHomeomorph_trans`: pulling back along a composite is the
-  composite of the pullbacks.
-* `Distribution.compCLMOfOpenPartialHomeomorph_symm_apply_apply`,
-  `Distribution.compCLMOfOpenPartialHomeomorph_apply_symm_apply`: pulling back along `e` and `e⁻¹`
-  are inverse to each other.
-* `Distribution.restrictCLM_compCLMOfOpenPartialHomeomorph`: pullback commutes with restriction.
-* `Distribution.complexPairing_compCLMOfOpenPartialHomeomorph`: the complex-linear extension of
-  `e^* T` to complex test functions is computed by the same formula.
-* `Distribution.compCLMOfOpenPartialHomeomorph_eq_compCLMOfContinuousLinearEquiv`: along a
-  continuous linear automorphism, the pullback is `Distribution.compCLMOfContinuousLinearEquiv`.
-* `Distribution.restrictCLM_compCLMOfOpenPartialHomeomorph_eq_toDistribution`: near a point, the
-  pullback of a complex distribution is a tempered pullback of a cut-off.
+* {forward}`Distribution.dsupport_compCLMOfOpenPartialHomeomorph_inter_source_subset`: on the source
+  of $`e`, the support of $`e^* T` lies in the preimage of the support of $`T`.
+* {forward}`Distribution.compCLMOfOpenPartialHomeomorph_trans`: pulling back along a composite is
+  the composite of the pullbacks.
+* {forward}`Distribution.compCLMOfOpenPartialHomeomorph_symm_apply_apply`,
+  {forward}`Distribution.compCLMOfOpenPartialHomeomorph_apply_symm_apply`: pulling back along $`e`
+  and $`e^{-1}` are inverse to each other.
+* {forward}`Distribution.restrictCLM_compCLMOfOpenPartialHomeomorph`: pullback commutes with
+  restriction.
+* {forward}`Distribution.complexPairing_compCLMOfOpenPartialHomeomorph`: the complex-linear
+  extension of $`e^* T` to complex test functions is computed by the same formula.
+* {forward}`Distribution.compCLMOfOpenPartialHomeomorph_eq_compCLMOfContinuousLinearEquiv`: along a
+  continuous linear automorphism, the pullback is
+  {name}`Distribution.compCLMOfContinuousLinearEquiv`.
+* {forward}`Distribution.restrictCLM_compCLMOfOpenPartialHomeomorph_eq_toDistribution`: near a
+  point, the pullback of a complex distribution is a tempered pullback of a cut-off.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, §6.1, (6.1.1)–(6.1.2)
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, §6.1, (6.1.1)–(6.1.2)
   (pullback of distributions by diffeomorphisms).
 -/
 
@@ -87,12 +94,13 @@ section General
 variable {F : Type*} [AddCommGroup F] [Module ℝ F] [TopologicalSpace F] [IsTopologicalAddGroup F]
   [ContinuousSMul ℝ F]
 
-/-- The **pullback of a distribution along a smooth change of variables** `e`, a smooth open
-partial homeomorphism with smooth inverse, from an open subset `U` of its source to an open set `Ω`
-containing `e '' U`: a distribution `T` on `Ω` pulls back to the distribution
-`φ ↦ T (e_* φ)` on `U`, where `(e_* φ) y = |det D e⁻¹ (y)| φ (e⁻¹ y)` is the pushforward of test
-densities `TestFunction.pushforwardCLM`. On the distribution of a locally integrable function `f`
-it gives that of `f ∘ e` (`Distribution.compCLMOfOpenPartialHomeomorph_ofFun`). -/
+/-- The *pullback of a distribution along a smooth change of variables* {lean}`e`, a smooth open
+partial homeomorphism with smooth inverse, from an open subset {lean}`U` of its source to an open
+set {lean}`Ω` containing $`e '' U`: a distribution $`T` on {lean}`Ω` pulls back to the distribution
+$`\varphi \mapsto T(e_* \varphi)` on {lean}`U`, where
+$`(e_* \varphi)(y) = |\det D e^{-1}(y)| \, \varphi(e^{-1}(y))` is the pushforward of test densities
+{name}`TestFunction.pushforwardCLM`. On the distribution of a locally integrable function $`f` it
+gives that of $`f \circ e` ({forward}`Distribution.compCLMOfOpenPartialHomeomorph_ofFun`). -/
 def compCLMOfOpenPartialHomeomorph (e : OpenPartialHomeomorph E E)
     (he : ContDiffOn ℝ (⊤ : ℕ∞) e e.source) (he' : ContDiffOn ℝ (⊤ : ℕ∞) e.symm e.target)
     (hU : (U : Set E) ⊆ e.source) (hUΩ : MapsTo e U Ω) : 𝓓'(Ω, F) →L[ℝ] 𝓓'(U, F) :=
@@ -101,7 +109,8 @@ def compCLMOfOpenPartialHomeomorph (e : OpenPartialHomeomorph E E)
 variable {he : ContDiffOn ℝ (⊤ : ℕ∞) e e.source} {he' : ContDiffOn ℝ (⊤ : ℕ∞) e.symm e.target}
   {hU : (U : Set E) ⊆ e.source} {hUΩ : MapsTo e U Ω}
 
-/-- The pullback `e^* T` pairs a test function `φ` with `T` through `T (e_* φ)`. -/
+/-- The pullback $`e^* T` pairs a test function {lean}`φ` with {lean}`T` through $`T(e_* \varphi)`.
+-/
 @[simp]
 theorem compCLMOfOpenPartialHomeomorph_apply (T : 𝓓'(Ω, F)) (φ : 𝓓(U, ℝ)) :
     compCLMOfOpenPartialHomeomorph e he he' hU hUΩ T φ = T (pushforwardCLM e he he' hU hUΩ φ) :=
@@ -121,9 +130,9 @@ theorem compCLMOfOpenPartialHomeomorph_refl
   ext T φ
   rw [compCLMOfOpenPartialHomeomorph_apply, restrictCLM_apply, pushforwardCLM_refl]
 
-/-- On the source of `e`, the support of the pullback `e^* T` lies in the preimage of the support
-of `T`. Off the source, the values of `e` carry no information, so the intersection is needed at
-boundary points of `U` outside the source. -/
+/-- On the source of {lean}`e`, the support of the pullback $`e^* T` lies in the preimage of the
+support of {lean}`T`. Off the source, the values of {lean}`e` carry no information, so the
+intersection is needed at boundary points of {lean}`U` outside the source. -/
 theorem dsupport_compCLMOfOpenPartialHomeomorph_inter_source_subset (T : 𝓓'(Ω, F)) :
     dsupport (compCLMOfOpenPartialHomeomorph e he he' hU hUΩ T) ∩ e.source ⊆
       e ⁻¹' dsupport T := by
@@ -139,8 +148,8 @@ theorem dsupport_compCLMOfOpenPartialHomeomorph_inter_source_subset (T : 𝓓'(�
   rintro _ ⟨y, hy, rfl⟩
   exact (hφ hy).2
 
-/-- **Functoriality**: pulling back along the composite `e₁.trans e₂` is pulling back along `e₂`
-and then along `e₁`. -/
+/-- *Functoriality*: pulling back along the composite {lean}`e₁.trans e₂` is pulling back along
+{lean}`e₂` and then along {lean}`e₁`. -/
 theorem compCLMOfOpenPartialHomeomorph_trans {e₁ e₂ : OpenPartialHomeomorph E E}
     {he₁ : ContDiffOn ℝ (⊤ : ℕ∞) e₁ e₁.source} {he₁' : ContDiffOn ℝ (⊤ : ℕ∞) e₁.symm e₁.target}
     {he₂ : ContDiffOn ℝ (⊤ : ℕ∞) e₂ e₂.source} {he₂' : ContDiffOn ℝ (⊤ : ℕ∞) e₂.symm e₂.target}
@@ -157,7 +166,7 @@ theorem compCLMOfOpenPartialHomeomorph_trans {e₁ e₂ : OpenPartialHomeomorph 
     compCLMOfOpenPartialHomeomorph_apply,
     pushforwardCLM_trans (he := he) (he' := he') (hU' := hU') (hUΩ := hUΩ)]
 
-/-- Pulling back along `e` and then along `e⁻¹` gives back the original distribution. -/
+/-- Pulling back along {lean}`e` and then along $`e^{-1}` gives back the original distribution. -/
 @[simp]
 theorem compCLMOfOpenPartialHomeomorph_symm_apply_apply
     {he₁ : ContDiffOn ℝ (⊤ : ℕ∞) e.symm e.symm.source}
@@ -169,7 +178,7 @@ theorem compCLMOfOpenPartialHomeomorph_symm_apply_apply
   ext φ
   simp only [compCLMOfOpenPartialHomeomorph_apply, pushforwardCLM_pushforwardCLM_symm]
 
-/-- Pulling back along `e⁻¹` and then along `e` gives back the original distribution. -/
+/-- Pulling back along $`e^{-1}` and then along {lean}`e` gives back the original distribution. -/
 @[simp]
 theorem compCLMOfOpenPartialHomeomorph_apply_symm_apply
     {he₁ : ContDiffOn ℝ (⊤ : ℕ∞) e.symm e.symm.source}
@@ -181,8 +190,8 @@ theorem compCLMOfOpenPartialHomeomorph_apply_symm_apply
   ext φ
   simp only [compCLMOfOpenPartialHomeomorph_apply, pushforwardCLM_symm_pushforwardCLM]
 
-/-- Pullback commutes with restriction: restricting `e^* T` to an open `U' ≤ U` is pulling back
-the restriction of `T` to any open `Ω' ≤ Ω` containing `e '' U'`. -/
+/-- Pullback commutes with restriction: restricting $`e^* T` to an open $`U' \le U` is pulling back
+the restriction of {lean}`T` to any open $`\Omega' \le \Omega` containing $`e '' U'`. -/
 theorem restrictCLM_compCLMOfOpenPartialHomeomorph {U' Ω' : Opens E} (hU' : U' ≤ U)
     (hΩ' : Ω' ≤ Ω) {hU'' : (U' : Set E) ⊆ e.source} {hUΩ' : MapsTo e U' Ω'} (T : 𝓓'(Ω, F)) :
     (restrictCLM (compCLMOfOpenPartialHomeomorph e he he' hU hUΩ T) : 𝓓'(U', F)) =
@@ -191,8 +200,8 @@ theorem restrictCLM_compCLMOfOpenPartialHomeomorph {U' Ω' : Opens E} (hU' : U' 
   rw [restrictCLM_apply, compCLMOfOpenPartialHomeomorph_apply,
     compCLMOfOpenPartialHomeomorph_apply, restrictCLM_apply, monoCLM_pushforwardCLM hU' hΩ']
 
-/-- Along a continuous linear automorphism `L`, the pullback is
-`Distribution.compCLMOfContinuousLinearEquiv`. -/
+/-- Along a continuous linear automorphism {lean}`L`, the pullback is
+{name}`Distribution.compCLMOfContinuousLinearEquiv`. -/
 theorem compCLMOfOpenPartialHomeomorph_eq_compCLMOfContinuousLinearEquiv (L : E ≃L[ℝ] E)
     {hL : ContDiffOn ℝ (⊤ : ℕ∞) L.toHomeomorph.toOpenPartialHomeomorph
       L.toHomeomorph.toOpenPartialHomeomorph.source}
@@ -209,16 +218,16 @@ theorem compCLMOfOpenPartialHomeomorph_eq_compCLMOfContinuousLinearEquiv (L : E 
 
 end General
 
-/-- The pullback of the point mass at `e x`, for `x` in the source of `e`, is
-`|det D e (x)|⁻¹` times the point mass at `x`. -/
+/-- The pullback of the point mass at {lean}`e x`, for {lean}`x` in the source of {lean}`e`, is
+$`|\det D e(x)|^{-1}` times the point mass at {lean}`x`. -/
 theorem compCLMOfOpenPartialHomeomorph_delta {x : E} (hx : x ∈ e.source) :
     compCLMOfOpenPartialHomeomorph e he he' hU hUΩ (delta (e x) : 𝓓'(Ω, ℝ)) =
       |(fderiv ℝ e x).det|⁻¹ • (delta x : 𝓓'(U, ℝ)) := by
   ext φ
   simp [pushforwardCLM_apply_of_mem_source φ hx]
 
-/-- On the distribution of a function `f` locally integrable on `Ω`, the pullback along `e` is
-the distribution of `f ∘ e`, for any additive Haar measure. -/
+/-- On the distribution of a function {lean}`f` locally integrable on {lean}`Ω`, the pullback along
+{lean}`e` is the distribution of $`f \circ e`, for any additive Haar measure. -/
 theorem compCLMOfOpenPartialHomeomorph_ofFun [MeasurableSpace E] [BorelSpace E]
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] (μ : Measure E) [μ.IsAddHaarMeasure]
     {f : E → F} (hf : LocallyIntegrableOn f Ω μ) :
@@ -232,8 +241,8 @@ theorem compCLMOfOpenPartialHomeomorph_ofFun [MeasurableSpace E] [BorelSpace E]
   rw [compCLMOfOpenPartialHomeomorph_apply, ofFun_apply hf, ofFun_apply hfe,
     integral_pushforwardCLM_smul]
 
-/-- The complex-linear extension of the pullback `e^* T` of a complex distribution pairs a
-complex test function `φ` with `T` through `T (e_* φ)`. -/
+/-- The complex-linear extension of the pullback $`e^* T` of a complex distribution pairs a
+complex test function {lean}`φ` with {lean}`T` through $`T(e_* \varphi)`. -/
 theorem complexPairing_compCLMOfOpenPartialHomeomorph (T : 𝓓'(Ω, ℂ)) (φ : 𝓓(U, ℂ)) :
     (compCLMOfOpenPartialHomeomorph e he he' hU hUΩ T).complexPairing φ =
       T.complexPairing (pushforwardCLM e he he' hU hUΩ φ) := by
@@ -245,10 +254,10 @@ section Tempered
 variable {he : ContDiffOn ℝ (⊤ : ℕ∞) e e.source} {he' : ContDiffOn ℝ (⊤ : ℕ∞) e.symm e.target}
   {hU : (U : Set E) ⊆ e.source} {hUΩ : MapsTo e U Ω}
 
-/-- **Localized tempered comparison.** Let `Φ` be a bijection of `E` such that `Φ` and `Φ⁻¹` have
-temperate growth, and which agrees with `e` on an open set `N ⊆ U`. If the test function `χ` equals
-`1` on `e '' N`, then on `N` the pullback `e^* T` is the pullback `Φ^* (χ T)` of the tempered
-distribution `χ T`. -/
+/-- *Localized tempered comparison.* Let {lean}`Φ` be a bijection of {lean}`E` such that {lean}`Φ`
+and $`\Phi^{-1}` have temperate growth, and which agrees with {lean}`e` on an open set
+$`N \subseteq U`. If the test function {lean}`χ` equals $`1` on $`e '' N`, then on {lean}`N` the
+pullback $`e^* T` is the pullback $`\Phi^* (\chi T)` of the tempered distribution $`\chi T`. -/
 theorem restrictCLM_compCLMOfOpenPartialHomeomorph_eq_toDistribution {N : Opens E}
     (hNU : N ≤ U) {Φ : E ≃ E} (hΦ : (Φ : E → E).HasTemperateGrowth)
     (hΨ : (Φ.symm : E → E).HasTemperateGrowth) (hΦe : EqOn Φ e N) (T : 𝓓'(Ω, ℂ))

@@ -16,75 +16,84 @@ import TauCeti.Analysis.Distribution.Pushforward
 import TauCeti.Analysis.Distribution.TestFunction.LineDeriv
 import TauCeti.Analysis.Distribution.TestFunction.TopDegree
 import TauCeti.LinearAlgebra.Dimension.LinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The constancy theorem for normal currents in a coordinate plane
 
-For an injection `I : Fin k ↪ Fin n` and a point `x ∈ ℝⁿ`, the coordinate `k`-plane through `x`
-spanned by `e_{I 0}, …, e_{I (k-1)}` is parametrized by the isometric embedding
-`TauCeti.coordPlaneMap I x : ℝᵏ → ℝⁿ`. On an open set `U ⊆ ℝⁿ` its oriented current
-`TauCeti.coordPlaneCurrent I x U` integrates the coefficient `ω y (e_{I 0}, …, e_{I (k-1)})` of a
-test `k`-form over the part of the plane in `U`. It has locally finite mass, no boundary in `U`,
-and support in the plane.
+For an injection {forward_lean (ns := TauCeti)}`(I : Fin k ↪ Fin n)` and a point
+$`x \in \mathbb{R}^n`, the coordinate $`k`-plane through $`x` spanned by
+$`e_{I 0}, \ldots, e_{I (k-1)}` is parametrized by the isometric embedding
+{forward_lean (ns := TauCeti)}`coordPlaneMap I x` from $`\mathbb{R}^k` to $`\mathbb{R}^n`.
+On an open set $`U \subseteq \mathbb{R}^n` its oriented
+current {forward_lean}`TauCeti.coordPlaneCurrent I x U` integrates the coefficient
+$`\omega y (e_{I 0}, \ldots, e_{I (k-1)})` of a test $`k`-form over the part of the plane in $`U`.
+It has locally finite mass, no boundary in $`U`, and support in the plane.
 
-This file proves the **constancy theorem for currents supported in a plane**: a `(k + 1)`-current
-`T` on `U` of locally finite mass, with zero boundary in `U` and supported in `U` in the coordinate
-plane, is a unique real multiple of the current of the plane, provided the part of the plane in
-`U` is connected. Unlike the constancy theorem for top-degree currents
-(`Orientation.existsUnique_eq_smul_integrationCurrent_of_comp_extDerivCLM_eq_zero`), this needs the
-locally finite mass: in `ℝ²` the current `f dx + g dy ↦ ∫ ∂_y f (t, 0) dt` has zero boundary and is
-supported on the first axis, but it is not a multiple of the current of the axis.
+This file proves the *constancy theorem for currents supported in a plane*: a $`(k + 1)`-current
+$`T` on $`U` of locally finite mass, with zero boundary in $`U` and supported in $`U` in the
+coordinate plane, is a unique real multiple of the current of the plane, provided the part of the
+plane in $`U` is connected. Unlike the constancy theorem for top-degree currents
+({name (scope := "TauCeti.Analysis.Distribution.Constancy.Current")}`Orientation.existsUnique_eq_smul_integrationCurrent_of_comp_extDerivCLM_eq_zero`),
+this needs the locally finite mass: in $`\mathbb{R}^2` the current
+$`f\,dx + g\,dy \mapsto \int \partial_y f(t, 0)\,dt` has zero boundary and is supported on the first
+axis, but it is not a multiple of the current of the axis.
 
 The proof has two steps.
 
-* **Tangency.** If `T` and `∂T` have locally finite mass and `T` is supported in the plane, then
-  `T ω` only depends on the coefficients `ω y (e_{I 0}, …, e_{I k})` at the points `y` of the
-  support of `T` (`Distribution.HasLocallyFiniteMass.map_eq_map_of_forall_apply_single_eq`). For
-  each coordinate `m` normal to the plane, `T` is supported in the hyperplane `{y_m = x_m}`, so it
-  does not change when its test forms are pulled back by the projection killing `e_m`
-  (`Distribution.HasLocallyFiniteMass.map_postcompCLM_compContinuousLinearMapCLM_id_sub_smulRight`).
-  Once all normal coordinates are killed, a `(k + 1)`-form is its coefficient times the coordinate
-  form `dx^I` (`TauCeti.coordForm`), and a current of locally finite mass only sees the values of
-  a test form on its support (`Distribution.HasLocallyFiniteMass.map_eq_map_of_eqOn_dsupport`).
-* **Constancy.** The scalar distribution `g ↦ T (g dx^I)` is supported in the plane, so it can be
-  pushed forward to the plane along the affine projection `TauCeti.planeProj I x` onto the
-  coordinates indexed by `I` (`Distribution.pushforward`). For a direction `y` of the plane,
-  Cartan's formula `∂_y g dx^I = d (g ι_y dx^I) + ι_y d (g dx^I)`
-  (`TestFunction.extDerivCLM_postcompCLM_toSpanSingleton_curryLeft_add`), the boundary condition
-  and tangency show that the pushforward has vanishing derivatives. On the connected part of the
-  plane in `U` it is therefore integration against a constant `c`
-  (`Distribution.existsUnique_eq_ofFun_const_of_forall_lineDerivOp_eq_zero`), and tangency gives
-  `T = c • TauCeti.coordPlaneCurrent I x U`.
+* *Tangency.* If $`T` and $`\partial T` have locally finite mass and $`T` is supported in the plane,
+  then $`T \omega` only depends on the coefficients $`\omega y (e_{I 0}, \ldots, e_{I k})` at the
+  points $`y` of the support of $`T`
+  ({forward}`Distribution.HasLocallyFiniteMass.map_eq_map_of_forall_apply_single_eq`). For each
+  coordinate $`m` normal to the plane, $`T` is supported in the hyperplane $`\{y_m = x_m\}`, so it
+  does not change when its test forms are pulled back by the projection killing $`e_m`
+  ({name}`Distribution.HasLocallyFiniteMass.map_postcompCLM_compContinuousLinearMapCLM_id_sub_smulRight`).
+  Once all normal coordinates are killed, a $`(k + 1)`-form is its coefficient times the coordinate
+  form $`dx^I` ({name}`TauCeti.coordForm`), and a current of locally finite mass only sees the
+  values of a test form on its support
+  ({name}`Distribution.HasLocallyFiniteMass.map_eq_map_of_eqOn_dsupport`).
+* *Constancy.* The scalar distribution $`g \mapsto T(g\,dx^I)` is supported in the plane, so it can
+  be pushed forward to the plane along the affine projection {forward_lean}`TauCeti.planeProj I x`
+  onto the coordinates indexed by $`I` ({name}`Distribution.pushforward`). For a direction $`y` of
+  the plane, Cartan's formula $`\partial_y g\,dx^I = d(g\,\iota_y dx^I) + \iota_y d(g\,dx^I)`
+  ({name}`TestFunction.extDerivCLM_postcompCLM_toSpanSingleton_curryLeft_add`), the boundary
+  condition and tangency show that the pushforward has vanishing derivatives. On the connected part
+  of the plane in $`U` it is therefore integration against a constant $`c`
+  ({name}`Distribution.existsUnique_eq_ofFun_const_of_forall_lineDerivOp_eq_zero`), and tangency
+  gives $`T = c` times {forward_lean}`TauCeti.coordPlaneCurrent I x U`.
 
 The same tangency argument shows that such a current vanishes when the plane has dimension less
 than its degree: once all normal coordinates are killed, no nonzero form of that degree remains
-(`Distribution.HasLocallyFiniteMass.eq_zero_of_inter_dsupport_subset_coordPlane`).
+({forward}`Distribution.HasLocallyFiniteMass.eq_zero_of_inter_dsupport_subset_coordPlane`).
 
 In the deformation theorem of Federer and Fleming, this identifies a normal current supported in
-the `k`-skeleton of a cubical grid, with boundary in the `(k - 1)`-skeleton, near the interior of
-each `k`-face, as a real multiple of that face
-(`TauCeti.Analysis.Distribution.Constancy.CubicalGrid`).
+the $`k`-skeleton of a cubical grid, with boundary in the $`(k - 1)`-skeleton, near the interior of
+each $`k`-face, as a real multiple of that face
+({module -checked}`TauCeti.Analysis.Distribution.Constancy.CubicalGrid`).
 
 ## Main declarations
 
-* `TauCeti.coordPlaneCurrent I x U`: the oriented current of a coordinate plane, with its value
-  `TauCeti.coordPlaneCurrent_apply`, restriction `TauCeti.coordPlaneCurrent_monoCLM`, zero
-  boundary `TauCeti.coordPlaneCurrent_comp_extDerivCLM`,
-  support `TauCeti.dsupport_coordPlaneCurrent_subset`, locally finite mass
-  `TauCeti.hasLocallyFiniteMass_coordPlaneCurrent` and nonvanishing
-  `TauCeti.coordPlaneCurrent_ne_zero`.
-* `Distribution.HasLocallyFiniteMass.map_eq_map_of_forall_apply_single_eq`: normal currents in a
-  coordinate plane are tangent to it.
-* `Distribution.HasLocallyFiniteMass.eq_zero_of_inter_dsupport_subset_coordPlane`: normal currents
-  in a coordinate plane of dimension less than their degree vanish.
-* `TauCeti.existsUnique_eq_smul_coordPlaneCurrent_of_comp_extDerivCLM_eq_zero`: the constancy
-  theorem.
+* {forward_lean}`TauCeti.coordPlaneCurrent I x U`: the oriented current of a coordinate plane, with
+  its value {forward}`TauCeti.coordPlaneCurrent_apply`, restriction
+  {forward}`TauCeti.coordPlaneCurrent_monoCLM`, zero boundary
+  {forward}`TauCeti.coordPlaneCurrent_comp_extDerivCLM`, support
+  {forward}`TauCeti.dsupport_coordPlaneCurrent_subset`, locally finite mass
+  {forward}`TauCeti.hasLocallyFiniteMass_coordPlaneCurrent` and nonvanishing
+  {forward}`TauCeti.coordPlaneCurrent_ne_zero`.
+* {forward}`Distribution.HasLocallyFiniteMass.map_eq_map_of_forall_apply_single_eq`: normal currents
+  in a coordinate plane are tangent to it.
+* {forward}`Distribution.HasLocallyFiniteMass.eq_zero_of_inter_dsupport_subset_coordPlane`: normal
+  currents in a coordinate plane of dimension less than their degree vanish.
+* {forward}`TauCeti.existsUnique_eq_smul_coordPlaneCurrent_of_comp_extDerivCLM_eq_zero`: the
+  constancy theorem.
 
 ## References
 
-* H. Federer, *Geometric Measure Theory*, §4.1.31 (the constancy theorem for currents supported in
+* H. Federer, _Geometric Measure Theory_, §4.1.31 (the constancy theorem for currents supported in
   an affine subspace).
-* L. Simon, *Introduction to Geometric Measure Theory*, Chapter 6, §2 (the constancy theorem) and
+* L. Simon, _Introduction to Geometric Measure Theory_, Chapter 6, §2 (the constancy theorem) and
   §4 (the deformation theorem).
 -/
 
@@ -99,11 +108,13 @@ variable {k n : ℕ}
 
 section CoordPlaneCurrent
 
-/-- The **oriented current of a coordinate plane** in an open set `U ⊆ ℝⁿ`: the `k`-current on
-test `k`-forms on `U` integrating the coefficient of a form on `e_{I 0}, …, e_{I (k-1)}` over the
-plane `s ↦ x + ∑ⱼ sⱼ e_{I j}` (`TauCeti.coordPlaneCurrent_apply`). It is the pushforward along
-`TauCeti.coordPlaneMap I x` of the integration current of `ℝᵏ` with its standard orientation, so it
-is the integration current of the part of the plane in `U`, oriented by `e_{I 0}, …, e_{I (k-1)}`.
+/-- The *oriented current of a coordinate plane* in an open set $`U \subseteq \mathbb{R}^n`: the
+{lean}`k`-current on test {lean}`k`-forms on {lean}`U` integrating the coefficient of a form on
+$`e_{I 0}, \ldots, e_{I (k-1)}` over the plane $`s \mapsto x + \sum_j s_j e_{I j}`
+({forward}`TauCeti.coordPlaneCurrent_apply`). It is the pushforward along
+{lean}`TauCeti.coordPlaneMap I x` of the integration current of $`\mathbb{R}^k` with its standard
+orientation, so it is the integration current of the part of the plane in {lean}`U`, oriented by
+$`e_{I 0}, \ldots, e_{I (k-1)}`.
 -/
 noncomputable def coordPlaneCurrent (I : Fin k ↪ Fin n) (x : EuclideanSpace ℝ (Fin n))
     (U : Opens (EuclideanSpace ℝ (Fin n))) :
@@ -112,8 +123,8 @@ noncomputable def coordPlaneCurrent (I : Fin k ↪ Fin n) (x : EuclideanSpace �
     pullbackCLM (coordPlaneMap I x) (coordPlaneMap I x).contDiff.contDiffOn
       (fun _ hK _ ↦ isCompact_inter_preimage_coordPlaneMap I x hK)
 
-/-- The current of a coordinate plane is the pushforward of the integration current of `ℝᵏ`
-along `TauCeti.coordPlaneMap I x`. -/
+/-- The current of a coordinate plane is the pushforward of the integration current of
+$`\mathbb{R}^k` along {lean}`TauCeti.coordPlaneMap I x`. -/
 theorem coordPlaneCurrent_def (I : Fin k ↪ Fin n) (x : EuclideanSpace ℝ (Fin n))
     (U : Opens (EuclideanSpace ℝ (Fin n))) :
     coordPlaneCurrent I x U =
@@ -123,7 +134,7 @@ theorem coordPlaneCurrent_def (I : Fin k ↪ Fin n) (x : EuclideanSpace ℝ (Fin
   (rfl)
 
 /-- The current of a coordinate plane integrates the coefficient of a test form on
-`e_{I 0}, …, e_{I (k-1)}` over the plane. -/
+$`e_{I 0}, \ldots, e_{I (k-1)}` over the plane. -/
 theorem coordPlaneCurrent_apply (I : Fin k ↪ Fin n) (x : EuclideanSpace ℝ (Fin n))
     (U : Opens (EuclideanSpace ℝ (Fin n))) (ω : 𝓓(U, EuclideanSpace ℝ (Fin n) [⋀^Fin k]→L[ℝ] ℝ)) :
     coordPlaneCurrent I x U ω =
@@ -138,8 +149,8 @@ theorem coordPlaneCurrent_apply (I : Fin k ↪ Fin n) (x : EuclideanSpace ℝ (F
   simp only [Function.comp_def, EuclideanSpace.basisFun_apply, contLinear_coordPlaneMap_single]
 
 /-- The current of a coordinate plane is compatible with restriction: on a test form extended by
-zero from a smaller open set `U'`, the current of the plane in `U` is the current of the plane in
-`U'`. -/
+zero from a smaller open set {lean}`U'`, the current of the plane in {lean}`U` is the current of the
+plane in {lean}`U'`. -/
 @[simp]
 theorem coordPlaneCurrent_monoCLM (I : Fin k ↪ Fin n) (x : EuclideanSpace ℝ (Fin n))
     {U U' : Opens (EuclideanSpace ℝ (Fin n))} (h : U' ≤ U)
@@ -148,7 +159,7 @@ theorem coordPlaneCurrent_monoCLM (I : Fin k ↪ Fin n) (x : EuclideanSpace ℝ 
       coordPlaneCurrent I x U' ω := by
   simp [coordPlaneCurrent_apply, monoCLM_apply, h]
 
-/-- **The current of a coordinate plane has no boundary** in `U`. -/
+/-- *The current of a coordinate plane has no boundary* in {lean}`U`. -/
 @[simp]
 theorem coordPlaneCurrent_comp_extDerivCLM (I : Fin (k + 1) ↪ Fin n)
     (x : EuclideanSpace ℝ (Fin n)) (U : Opens (EuclideanSpace ℝ (Fin n))) :
@@ -176,7 +187,7 @@ end CoordPlaneCurrent
 
 section Tangency
 
-/-- The linear map zeroing the coordinates indexed by `S`. -/
+/-- The linear map zeroing the coordinates indexed by {lean}`S`. -/
 private noncomputable def zeroCoords (S : Finset (Fin n)) :
     EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n) :=
   .id ℝ _ - ∑ m ∈ S, (EuclideanSpace.proj m).smulRight (EuclideanSpace.single m (1 : ℝ))
@@ -208,8 +219,9 @@ private theorem contLinear_coordPlaneMap_comp_coordProj (I : Fin k ↪ Fin n)
       LinearIsometry.piLpExtendByZero_apply_eq_zero hi, Finset.mem_filter, Finset.mem_univ,
       hi, not_false_eq_true, and_self, ite_true]
 
-/-- Zeroing the coordinates normal to the plane spanned by `e_{I 0}, …, e_{I (k-1)}` turns a
-`k`-form into the multiple of `dx^I` by its coefficient on `e_{I 0}, …, e_{I (k-1)}`. -/
+/-- Zeroing the coordinates normal to the plane spanned by $`e_{I 0}, \ldots, e_{I (k-1)}` turns a
+{lean}`k`-form into the multiple of $`dx^I` by its coefficient on $`e_{I 0}, \ldots, e_{I (k-1)}`.
+-/
 private theorem compContinuousLinearMap_zeroCoords (I : Fin k ↪ Fin n)
     (α : EuclideanSpace ℝ (Fin n) [⋀^Fin k]→L[ℝ] ℝ) :
     α.compContinuousLinearMap (zeroCoords (Finset.univ.filter (· ∉ range I))) =
@@ -221,8 +233,9 @@ variable {I : Fin (k + 1) ↪ Fin n} {x : EuclideanSpace ℝ (Fin n)}
   {U : Opens (EuclideanSpace ℝ (Fin n))}
   {T : 𝓓(U, EuclideanSpace ℝ (Fin n) [⋀^Fin (k + 1)]→L[ℝ] ℝ) →L[ℝ] ℝ}
 
-/-- A normal current supported in the affine plane `{y | ∀ m ∈ S, y m = x m}` is unchanged when
-its test forms are pulled back by the map zeroing the coordinates in `S`. -/
+/-- A normal current supported in the affine plane
+{lean}`{y : EuclideanSpace ℝ (Fin n) | ∀ m ∈ S, y m = x m}` is unchanged when its test forms are
+pulled back by the map zeroing the coordinates in {lean}`S`. -/
 private theorem map_postcompCLM_zeroCoords (hT : HasLocallyFiniteMass T)
     (hdT : HasLocallyFiniteMass (T ∘L extDerivCLM)) {S : Finset (Fin n)}
     (hTS : (U : Set (EuclideanSpace ℝ (Fin n))) ∩ dsupport T ⊆ {y | ∀ m ∈ S, y m = x m})
@@ -252,10 +265,12 @@ private theorem map_postcompCLM_zeroCoords (hT : HasLocallyFiniteMass T)
     rw [hcomp, hT.map_postcompCLM_compContinuousLinearMapCLM_id_sub_smulRight hdT hTm,
       ih fun y hy m' hm' ↦ hTS hy m' (Finset.mem_insert_of_mem hm')]
 
-/-- **Normal currents in a coordinate plane are tangent to it.** Let `T` be a `(k + 1)`-current on
-`U ⊆ ℝⁿ` such that `T` and `∂T` have locally finite mass, supported in `U` in the coordinate plane
-through `x` spanned by `e_{I 0}, …, e_{I k}`. Then `T ω` only depends on the coefficients
-`ω y (e_{I 0}, …, e_{I k})` of `ω` at the points `y` of the support of `T` in `U`. -/
+/-- *Normal currents in a coordinate plane are tangent to it.* Let {lean}`T` be a $`(k + 1)`-current
+on $`U \subseteq \mathbb{R}^n` such that {lean}`T` and $`\partial T` have locally finite mass,
+supported in {lean}`U` in the coordinate plane through {lean}`x` spanned by
+$`e_{I 0}, \ldots, e_{I k}`. Then {lean}`T ω` only depends on the coefficients
+$`\omega y (e_{I 0}, \ldots, e_{I k})` of {lean}`ω` at the points $`y` of the support of {lean}`T`
+in {lean}`U`. -/
 theorem _root_.Distribution.HasLocallyFiniteMass.map_eq_map_of_forall_apply_single_eq
     (hT : HasLocallyFiniteMass T)
     (hdT : HasLocallyFiniteMass (T ∘L extDerivCLM))
@@ -275,8 +290,8 @@ theorem _root_.Distribution.HasLocallyFiniteMass.map_eq_map_of_forall_apply_sing
     ContinuousAlternatingMap.compContinuousLinearMapCLM_apply, compContinuousLinearMap_zeroCoords,
     h y hy]
 
-/-- Zeroing the coordinates in `S` kills every `(k + 1)`-form when fewer than `k + 1` coordinates
-remain: the range of the map has dimension at most `n - #S`. -/
+/-- Zeroing the coordinates in {lean}`S` kills every $`(k + 1)`-form when fewer than $`k + 1`
+coordinates remain: the range of the map has dimension at most {lean}`n - S.card`. -/
 private theorem compContinuousLinearMap_zeroCoords_eq_zero {S : Finset (Fin n)}
     (hS : n < k + 1 + S.card) (α : EuclideanSpace ℝ (Fin n) [⋀^Fin (k + 1)]→L[ℝ] ℝ) :
     α.compContinuousLinearMap (zeroCoords S) = 0 := by
@@ -292,10 +307,11 @@ private theorem compContinuousLinearMap_zeroCoords_eq_zero {S : Finset (Fin n)}
   rw [Fintype.card_fin] at h ⊢
   omega
 
-/-- **Normal currents in a coordinate plane of too small dimension vanish.** Let `T` be a
-`(k + 1)`-current on `U ⊆ ℝⁿ` such that `T` and `∂T` have locally finite mass, supported in `U` in
-the affine plane `{y | ∀ m ∈ S, y m = x m}`, of dimension `n - #S`. If `n - #S < k + 1`, then
-`T = 0`. -/
+/-- *Normal currents in a coordinate plane of too small dimension vanish.* Let {lean}`T` be a
+$`(k + 1)`-current on $`U \subseteq \mathbb{R}^n` such that {lean}`T` and $`\partial T` have locally
+finite mass, supported in {lean}`U` in the affine plane
+{lean}`{y : EuclideanSpace ℝ (Fin n) | ∀ m ∈ S, y m = x m}`, of dimension {lean}`n - S.card`. If
+{lean}`n - S.card < k + 1`, then $`T = 0`. -/
 theorem _root_.Distribution.HasLocallyFiniteMass.eq_zero_of_inter_dsupport_subset_coordPlane
     (hT : HasLocallyFiniteMass T) (hdT : HasLocallyFiniteMass (T ∘L extDerivCLM))
     {S : Finset (Fin n)}
@@ -311,7 +327,7 @@ end Tangency
 
 section Constancy
 
-/-- The current of a coordinate plane meeting `U` is nonzero. -/
+/-- The current of a coordinate plane meeting {lean}`U` is nonzero. -/
 theorem coordPlaneCurrent_ne_zero {I : Fin k ↪ Fin n} {x : EuclideanSpace ℝ (Fin n)}
     {U : Opens (EuclideanSpace ℝ (Fin n))} (hU : (coordPlaneMap I x ⁻¹' U).Nonempty) :
     coordPlaneCurrent I x U ≠ 0 := by
@@ -334,8 +350,9 @@ variable {I : Fin (k + 1) ↪ Fin n} {x : EuclideanSpace ℝ (Fin n)}
   {U : Opens (EuclideanSpace ℝ (Fin n))}
   {T : 𝓓(U, EuclideanSpace ℝ (Fin n) [⋀^Fin (k + 1)]→L[ℝ] ℝ) →L[ℝ] ℝ}
 
-/-- If `∂T = 0`, the coefficient distribution `g ↦ T (g dx^I)` of a current `T` of locally finite
-mass supported in the coordinate plane has vanishing derivatives along the plane. -/
+/-- If $`\partial T = 0`, the coefficient distribution $`g \mapsto T(g\,dx^I)` of a current
+{lean}`T` of locally finite mass supported in the coordinate plane has vanishing derivatives along
+the plane. -/
 private theorem map_postcompCLM_coordForm_lineDerivOp_eq_zero (hT : HasLocallyFiniteMass T)
     (hTI : (U : Set (EuclideanSpace ℝ (Fin n))) ∩ dsupport T ⊆ range (coordPlaneMap I x))
     (hb : T ∘L extDerivCLM = 0) (v : EuclideanSpace ℝ (Fin (k + 1))) (g : 𝓓(U, ℝ)) :
@@ -357,12 +374,12 @@ private theorem map_postcompCLM_coordForm_lineDerivOp_eq_zero (hT : HasLocallyFi
 
 /-! ### The coefficient distribution and its pushforward to the plane -/
 
-/-- The part of the coordinate plane in `U`, in the coordinates of the plane. -/
+/-- The part of the coordinate plane in {lean}`U`, in the coordinates of the plane. -/
 private noncomputable def planeOpens {k : ℕ} (I : Fin k ↪ Fin n) (x : EuclideanSpace ℝ (Fin n))
     (U : Opens (EuclideanSpace ℝ (Fin n))) : Opens (EuclideanSpace ℝ (Fin k)) :=
   ⟨coordPlaneMap I x ⁻¹' U, U.isOpen.preimage (coordPlaneMap I x).continuous⟩
 
-/-- The scalar coefficient distribution `g ↦ T (g dx^I)` of a current `T`. -/
+/-- The scalar coefficient distribution $`g \mapsto T(g\,dx^I)` of a current {lean}`T`. -/
 private noncomputable def coeffDistribution
     (T : 𝓓(U, EuclideanSpace ℝ (Fin n) [⋀^Fin (k + 1)]→L[ℝ] ℝ) →L[ℝ] ℝ) (I : Fin (k + 1) ↪ Fin n) :
     𝓓'(U, ℝ) :=
@@ -379,7 +396,8 @@ private theorem dsupport_coeffDistribution_subset : dsupport (coeffDistribution 
     (P := postcompCLM (ContinuousLinearMap.toSpanSingleton ℝ (coordForm I)))
     (tsupport_postcompCLM_subset _)
 
-/-- Over a set `K` of the plane, the support of `T` in `U` lies in the image of `K`. -/
+/-- Over a set {lean}`K` of the plane, the support of {lean}`T` in {lean}`U` lies in the image of
+{lean}`K`. -/
 private theorem inter_dsupport_inter_preimage_planeProj_subset
     (hTI : (U : Set (EuclideanSpace ℝ (Fin n))) ∩ dsupport T ⊆ range (coordPlaneMap I x))
     (K : Set (EuclideanSpace ℝ (Fin (k + 1)))) :
@@ -398,8 +416,8 @@ private theorem isProperOnSupport_coeffDistribution
         ⟨⟨hyU, dsupport_coeffDistribution_subset hyD⟩, hyK⟩,
     by rintro _ ⟨s, hs, rfl⟩; exact ⟨hKW hs, by simpa using hs⟩⟩
 
-/-- Every test function `φ` on the plane has an extension `g` to `U` agreeing with `φ` composed
-with the projection to the plane near the support of `T` in `U`. -/
+/-- Every test function {lean}`φ` on the plane has an extension $`g` to {lean}`U` agreeing with
+{lean}`φ` composed with the projection to the plane near the support of {lean}`T` in {lean}`U`. -/
 private theorem exists_eventuallyEq_comp_planeProj
     (hTI : (U : Set (EuclideanSpace ℝ (Fin n))) ∩ dsupport T ⊆ range (coordPlaneMap I x))
     (φ : 𝓓(planeOpens I x U, ℝ)) :
@@ -424,8 +442,8 @@ private theorem exists_eventuallyEq_comp_planeProj
   exact ⟨cutoffCompCLM χ _ (planeProj I x).contDiff.contDiffOn φ,
     fun y hy ↦ cutoffCompCLM_eventuallyEq hχ hy.1 hy⟩
 
-/-- If `∂T = 0`, the pushforward of the coefficient distribution of `T` to the plane has vanishing
-derivatives. -/
+/-- If $`\partial T = 0`, the pushforward of the coefficient distribution of {lean}`T` to the plane
+has vanishing derivatives. -/
 private theorem lineDerivOp_pushforward_coeffDistribution_eq_zero (hT : HasLocallyFiniteMass T)
     (hTI : (U : Set (EuclideanSpace ℝ (Fin n))) ∩ dsupport T ⊆ range (coordPlaneMap I x))
     (hb : T ∘L extDerivCLM = 0) (v : EuclideanSpace ℝ (Fin (k + 1))) :
@@ -450,8 +468,8 @@ private theorem lineDerivOp_pushforward_coeffDistribution_eq_zero (hT : HasLocal
     coeffDistribution_apply, map_postcompCLM_coordForm_lineDerivOp_eq_zero hT hTI hb]
   simp
 
-/-- If the pushforward of the coefficient distribution of `T` to the plane is integration against
-the constant `c`, then `T = c • [[x; I]]`. -/
+/-- If the pushforward of the coefficient distribution of {lean}`T` to the plane is integration
+against the constant {lean}`c`, then $`T = c \cdot [\![x; I]\!]`. -/
 private theorem eq_smul_coordPlaneCurrent_of_pushforward_eq (hT : HasLocallyFiniteMass T)
     (hdT : HasLocallyFiniteMass (T ∘L extDerivCLM))
     (hTI : (U : Set (EuclideanSpace ℝ (Fin n))) ∩ dsupport T ⊆ range (coordPlaneMap I x)) {c : ℝ}
@@ -493,10 +511,11 @@ private theorem eq_smul_coordPlaneCurrent_of_pushforward_eq (hT : HasLocallyFini
 
 /-! ### The constancy theorem -/
 
-/-- **The constancy theorem for normal currents in a coordinate plane.** Let `T` be a
-`(k + 1)`-current of locally finite mass on an open set `U ⊆ ℝⁿ` with zero boundary, `T ∘ d = 0`,
-supported in `U` in the coordinate plane through `x` spanned by `e_{I 0}, …, e_{I k}`. If the part
-of the plane in `U` is connected, then `T` is a unique real multiple of the current of the plane.
+/-- *The constancy theorem for normal currents in a coordinate plane.* Let {lean}`T` be a
+$`(k + 1)`-current of locally finite mass on an open set $`U \subseteq \mathbb{R}^n` with zero
+boundary, $`T \circ d = 0`, supported in {lean}`U` in the coordinate plane through {lean}`x` spanned
+by $`e_{I 0}, \ldots, e_{I k}`. If the part of the plane in {lean}`U` is connected, then {lean}`T`
+is a unique real multiple of the current of the plane.
 -/
 theorem existsUnique_eq_smul_coordPlaneCurrent_of_comp_extDerivCLM_eq_zero
     (hU : IsConnected (coordPlaneMap I x ⁻¹' U)) (hT : HasLocallyFiniteMass T)

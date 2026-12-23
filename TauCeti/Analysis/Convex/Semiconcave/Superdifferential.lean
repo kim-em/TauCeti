@@ -14,31 +14,37 @@ import TauCeti.Analysis.Calculus.FrechetSubdifferential.Differentiability
 import TauCeti.Analysis.Convex.Semiconcave.Basic
 import TauCeti.Analysis.Convex.Subdifferential.Nonempty
 import TauCeti.Analysis.InnerProductSpace.Calculus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Superdifferentials and regularity of semiconcave functions
 
-Semiconcavity with constant `C` on a convex set `s` of a real inner product space is
-`StrongConcaveOn s (-C) u`, as in `TauCeti.Analysis.Convex.Semiconcave.Basic`; every statement
-here is for an arbitrary modulus `m`, so it covers semiconcave (`m = -C`), concave (`m = 0`) and
-strongly concave (`m > 0`) functions at once. Such a `u` is `v - m / 2 * ‖·‖ ^ 2` with `v`
-concave, and the smooth correction shifts the Fréchet superdifferential `D⁺u(x)` by
-`m • ⟪x, ·⟫`. This transfers to `u` the first-order regularity of concave functions:
+Semiconcavity with constant $`C` on a convex set $`s` of a real inner product space is
+$`\operatorname{StrongConcaveOn}(s, -C, u)`, as in
+{module}`TauCeti.Analysis.Convex.Semiconcave.Basic`; every statement here is for an arbitrary
+modulus $`m`, so it covers semiconcave ($`m = -C`), concave ($`m = 0`) and strongly concave
+($`m > 0`) functions at once. Such a $`u` is $`v - m / 2 \cdot \|\cdot\|^2` with $`v` concave, and
+the smooth correction shifts the Fréchet superdifferential $`D^+u(x)` by
+$`m \langle x, \cdot \rangle`. This transfers to $`u` the first-order regularity of concave
+functions:
 
-* at a point `x ∈ s`, every `p ∈ D⁺u(x)` is the slope of a paraboloid
-  `y ↦ u x + p (y - x) - m / 2 * ‖y - x‖ ^ 2` lying above `u` on `s`, and when `s` is a
-  neighbourhood of `x` the slopes of such paraboloids are exactly the elements of `D⁺u(x)`;
-* `D⁺u(x)` is nonempty when `s` is a neighbourhood of `x` and `u` is continuous at `x`, and in
-  finite dimension that continuity is automatic (`StrongConcaveOn.locallyLipschitzOn_interior`);
-* in finite dimension, `u` is differentiable at a point of which `s` is a neighbourhood exactly
-  when `D⁺u(x)` has at most one element, by Rockafellar's criterion
-  `ConcaveOn.differentiableAt_iff_subsingleton_frechetSuperdifferential`;
-* the superdifferential is monotone up to the modulus: `m ‖x - y‖ ^ 2 ≤ (q - p) (x - y)` for
-  `x, y ∈ s`, `p ∈ D⁺u(x)` and `q ∈ D⁺u(y)`.
+* at a point $`x \in s`, every $`p \in D^+u(x)` is the slope of a paraboloid
+  $`y \mapsto u(x) + p(y - x) - m / 2 \cdot \|y - x\|^2` lying above $`u` on $`s`, and when $`s` is
+  a neighbourhood of $`x` the slopes of such paraboloids are exactly the elements of $`D^+u(x)`;
+* $`D^+u(x)` is nonempty when $`s` is a neighbourhood of $`x` and $`u` is continuous at $`x`, and in
+  finite dimension that continuity is automatic
+  ({name}`StrongConcaveOn.locallyLipschitzOn_interior`);
+* in finite dimension, $`u` is differentiable at a point of which $`s` is a neighbourhood exactly
+  when $`D^+u(x)` has at most one element, by Rockafellar's criterion
+  {name}`ConcaveOn.differentiableAt_iff_subsingleton_frechetSuperdifferential`;
+* the superdifferential is monotone up to the modulus: $`m \|x - y\|^2 \le (q - p) (x - y)` for
+  $`x, y \in s`, $`p \in D^+u(x)` and $`q \in D^+u(y)`.
 
-It also transfers Alexandrov's theorem `ConvexOn.ae_existsUnique_isPositive_isLittleO`: on a
-finite-dimensional space, a semiconcave function has, almost everywhere on `s`, a second-order
-Taylor expansion whose Hessian `A` satisfies `A ≤ C`.
+It also transfers Alexandrov's theorem {name}`ConvexOn.ae_existsUnique_isPositive_isLittleO`: on a
+finite-dimensional space, a semiconcave function has, almost everywhere on $`s`, a second-order
+Taylor expansion whose Hessian $`A` satisfies $`A \le C`.
 
 These are the properties through which semiconcavity enters the theory of Hamilton–Jacobi
 equations: in finite dimension a semiconcave function has a supergradient at every interior point
@@ -47,19 +53,19 @@ point it is differentiable there.
 
 ## Main results
 
-* `StrongConcaveOn.le_of_mem_frechetSuperdifferential`: for `x, y ∈ s` and `p ∈ D⁺u(x)`,
-  `u y ≤ u x + p (y - x) - m / 2 * ‖y - x‖ ^ 2`.
-* `StrongConcaveOn.mem_frechetSuperdifferential_iff`: if `s` is a neighbourhood of `x`, then
-  `p ∈ D⁺u(x)` exactly when this holds for every `y ∈ s`.
-* `StrongConcaveOn.nonempty_frechetSuperdifferential_of_continuousAt`: `D⁺u(x)` is nonempty if `s`
-  is a neighbourhood of `x` and `u` is continuous at `x`; and
-  `StrongConcaveOn.nonempty_frechetSuperdifferential`: in finite dimension it is nonempty at every
-  interior point of `s`.
-* `StrongConcaveOn.differentiableAt_iff_subsingleton_frechetSuperdifferential`: in finite
-  dimension, differentiability at an interior point of `s` is uniqueness of the supergradient.
-* `StrongConcaveOn.le_apply_sub_of_mem_frechetSuperdifferential`: the monotonicity inequality at
-  points of `s`.
-* `StrongConcaveOn.ae_existsUnique_isPositive_isLittleO`: Alexandrov's theorem in finite
+* {forward}`StrongConcaveOn.le_of_mem_frechetSuperdifferential`: for $`x, y \in s` and
+  $`p \in D^+u(x)`, $`u(y) \le u(x) + p(y - x) - m / 2 \cdot \|y - x\|^2`.
+* {forward}`StrongConcaveOn.mem_frechetSuperdifferential_iff`: if $`s` is a neighbourhood of $`x`,
+  then $`p \in D^+u(x)` exactly when this holds for every $`y \in s`.
+* {forward}`StrongConcaveOn.nonempty_frechetSuperdifferential_of_continuousAt`: $`D^+u(x)` is
+  nonempty if $`s` is a neighbourhood of $`x` and $`u` is continuous at $`x`; and
+  {forward}`StrongConcaveOn.nonempty_frechetSuperdifferential`: in finite dimension it is nonempty
+  at every interior point of $`s`.
+* {forward}`StrongConcaveOn.differentiableAt_iff_subsingleton_frechetSuperdifferential`: in finite
+  dimension, differentiability at an interior point of $`s` is uniqueness of the supergradient.
+* {forward}`StrongConcaveOn.le_apply_sub_of_mem_frechetSuperdifferential`: the monotonicity
+  inequality at points of $`s`.
+* {forward}`StrongConcaveOn.ae_existsUnique_isPositive_isLittleO`: Alexandrov's theorem in finite
   dimension.
 
 ## References
@@ -67,7 +73,7 @@ point it is differentiable there.
 * P. Cannarsa, C. Sinestrari, *Semiconcave Functions, Hamilton–Jacobi Equations, and Optimal
   Control*, Birkhäuser, 2004, Proposition 2.1.5 and §3.3 (Propositions 3.3.1 and 3.3.4,
   Theorem 2.3.1(d)).
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §3.3.3 and §10.1.
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §3.3.3 and §10.1.
 -/
 
 public section
@@ -82,15 +88,16 @@ section InnerProduct
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {s : Set E} {u : E → ℝ}
   {m : ℝ} {x y : E} {p q : E →L[ℝ] ℝ}
 
-/-- Adding `m / 2 * ‖·‖ ^ 2` shifts the superdifferential at `x` by `m • ⟪x, ·⟫`. -/
+/-- Adding $`m / 2 \cdot \|\cdot\|^2` shifts the superdifferential at {lean}`x` by
+$`m \langle x, \cdot \rangle`. -/
 private theorem mem_frechetSuperdifferential_iff_add_mul_norm_sq :
     p ∈ frechetSuperdifferential u x ↔
       p + m • innerSL ℝ x ∈ frechetSuperdifferential (fun y ↦ u y + m / 2 * ‖y‖ ^ 2) x := by
   rw [(hasFDerivAt_div_two_mul_norm_sq m x).mem_frechetSuperdifferential_add_iff,
     add_sub_cancel_right]
 
-/-- The paraboloid inequality for `u` is the supporting inequality for `u + m / 2 * ‖·‖ ^ 2` with
-the slope shifted by `m • ⟪x, ·⟫`. -/
+/-- The paraboloid inequality for {lean}`u` is the supporting inequality for
+$`u + m / 2 \cdot \|\cdot\|^2` with the slope shifted by $`m \langle x, \cdot \rangle`. -/
 private theorem le_add_sub_iff_add_mul_norm_sq_le (u : E → ℝ) (m : ℝ) (x y : E) (p : E →L[ℝ] ℝ) :
     u y ≤ u x + p (y - x) - m / 2 * ‖y - x‖ ^ 2 ↔
       u y + m / 2 * ‖y‖ ^ 2 ≤ u x + m / 2 * ‖x‖ ^ 2 + (p + m • innerSL ℝ x) (y - x) := by
@@ -102,10 +109,11 @@ private theorem le_add_sub_iff_add_mul_norm_sq_le (u : E → ℝ) (m : ℝ) (x y
   · linear_combination h' - m / 2 * h
   · linear_combination h' + m / 2 * h
 
-/-- **Supporting paraboloids of a semiconcave function.** If `u` satisfies `StrongConcaveOn s m u`,
-`x, y ∈ s` and `p ∈ D⁺u(x)`, then `u y ≤ u x + p (y - x) - m / 2 * ‖y - x‖ ^ 2`. No neighbourhood
-of `x` is needed: `x` may lie on the boundary of `s`. For a semiconcave function with constant `C`,
-that is `m = -C`, the paraboloid is `u x + p (y - x) + C / 2 * ‖y - x‖ ^ 2`. -/
+/-- *Supporting paraboloids of a semiconcave function.* If {lean}`u` satisfies
+{lean}`StrongConcaveOn s m u`, $`x, y \in s` and $`p \in D^+u(x)`, then
+{lean}`u y ≤ u x + p (y - x) - m / 2 * ‖y - x‖ ^ 2`. No neighbourhood of {lean}`x` is needed:
+{lean}`x` may lie on the boundary of {lean}`s`. For a semiconcave function with constant $`C`, that
+is $`m = -C`, the paraboloid is $`u(x) + p(y - x) + C / 2 \cdot \|y - x\|^2`. -/
 theorem _root_.StrongConcaveOn.le_of_mem_frechetSuperdifferential (hu : StrongConcaveOn s m u)
     (hx : x ∈ s) (hp : p ∈ frechetSuperdifferential u x) (hy : y ∈ s) :
     u y ≤ u x + p (y - x) - m / 2 * ‖y - x‖ ^ 2 :=
@@ -113,10 +121,11 @@ theorem _root_.StrongConcaveOn.le_of_mem_frechetSuperdifferential (hu : StrongCo
     (strongConcaveOn_iff_convex.1 hu).le_add_of_mem_frechetSuperdifferential hx
       (mem_frechetSuperdifferential_iff_add_mul_norm_sq.1 hp) hy
 
-/-- **Supergradients of a semiconcave function.** If `u` satisfies `StrongConcaveOn s m u` on a
-neighbourhood `s` of `x`, then `p ∈ D⁺u(x)` exactly when the paraboloid
-`y ↦ u x + p (y - x) - m / 2 * ‖y - x‖ ^ 2` lies above `u` on `s`. For a semiconcave function with
-constant `C`, that is `m = -C`, the paraboloid is `u x + p (y - x) + C / 2 * ‖y - x‖ ^ 2`. -/
+/-- *Supergradients of a semiconcave function.* If {lean}`u` satisfies {lean}`StrongConcaveOn s m u`
+on a neighbourhood {lean}`s` of {lean}`x`, then $`p \in D^+u(x)` exactly when the paraboloid
+$`y \mapsto u(x) + p(y - x) - m / 2 \cdot \|y - x\|^2` lies above {lean}`u` on {lean}`s`. For a
+semiconcave function with constant $`C`, that is $`m = -C`, the paraboloid is
+$`u(x) + p(y - x) + C / 2 \cdot \|y - x\|^2`. -/
 theorem _root_.StrongConcaveOn.mem_frechetSuperdifferential_iff (hu : StrongConcaveOn s m u)
     (hs : s ∈ 𝓝 x) :
     p ∈ frechetSuperdifferential u x ↔
@@ -125,10 +134,10 @@ theorem _root_.StrongConcaveOn.mem_frechetSuperdifferential_iff (hu : StrongConc
     (strongConcaveOn_iff_convex.1 hu).mem_frechetSuperdifferential_iff hs]
   exact forall₂_congr fun y _ ↦ (le_add_sub_iff_add_mul_norm_sq_le u m x y p).symm
 
-/-- The superdifferential of a function with `StrongConcaveOn s m u` is monotone up to the
-modulus: if `x, y ∈ s`, `p ∈ D⁺u(x)` and `q ∈ D⁺u(y)`, then
-`m * ‖x - y‖ ^ 2 ≤ q (x - y) - p (x - y)`. For a semiconcave function with constant `C` this is
-`(p - q) (x - y) ≤ C * ‖x - y‖ ^ 2`. -/
+/-- The superdifferential of a function with {lean}`StrongConcaveOn s m u` is monotone up to the
+modulus: if $`x, y \in s`, $`p \in D^+u(x)` and $`q \in D^+u(y)`, then
+{lean}`m * ‖x - y‖ ^ 2 ≤ q (x - y) - p (x - y)`. For a semiconcave function with constant $`C` this
+is $`(p - q)(x - y) \le C \|x - y\|^2`. -/
 theorem _root_.StrongConcaveOn.le_apply_sub_of_mem_frechetSuperdifferential
     (hu : StrongConcaveOn s m u) (hx : x ∈ s) (hy : y ∈ s)
     (hp : p ∈ frechetSuperdifferential u x) (hq : q ∈ frechetSuperdifferential u y) :
@@ -138,9 +147,9 @@ theorem _root_.StrongConcaveOn.le_apply_sub_of_mem_frechetSuperdifferential
   rw [← neg_sub x y, map_neg, norm_neg] at h₁
   linarith
 
-/-- A function with `StrongConcaveOn s m u` on a neighbourhood `s` of `x` has a supergradient at
-`x` if it is continuous at `x`. In finite dimension the continuity is automatic, see
-`StrongConcaveOn.nonempty_frechetSuperdifferential`. -/
+/-- A function with {lean}`StrongConcaveOn s m u` on a neighbourhood {lean}`s` of {lean}`x` has a
+supergradient at {lean}`x` if it is continuous at {lean}`x`. In finite dimension the continuity is
+automatic, see {forward}`StrongConcaveOn.nonempty_frechetSuperdifferential`. -/
 theorem _root_.StrongConcaveOn.nonempty_frechetSuperdifferential_of_continuousAt
     (hu : StrongConcaveOn s m u) (hs : s ∈ 𝓝 x) (hc : ContinuousAt u x) :
     (frechetSuperdifferential u x).Nonempty := by
@@ -150,8 +159,9 @@ theorem _root_.StrongConcaveOn.nonempty_frechetSuperdifferential_of_continuousAt
   rw [sub_add_cancel]
   exact (hv.mem_frechetSuperdifferential_iff hs).2 hℓ
 
-/-- The second-order remainder of `u` at `x` with Hessian `A` is minus that of
-`w = -(u + m / 2 * ‖·‖ ^ 2)` with Hessian `-m • id - A`, once the derivatives match. -/
+/-- The second-order remainder of {lean}`u` at {lean}`x` with Hessian {lean}`A` is minus that of
+$`w = -(u + m / 2 \cdot \|\cdot\|^2)` with Hessian $`-m \cdot id - A`, once the derivatives match.
+-/
 private theorem remainder_eq_neg {w : E → ℝ} (hw : ∀ y, w y = -(u y + m / 2 * ‖y‖ ^ 2))
     {g g' : E} (hg : ∀ h, ⟪g, h⟫_ℝ = -⟪g', h⟫_ℝ - m * ⟪x, h⟫_ℝ) (A : E →L[ℝ] E) (x' : E) :
     u x' - u x - ⟪g, x' - x⟫_ℝ - ⟪A (x' - x), x' - x⟫_ℝ / 2 =
@@ -170,18 +180,19 @@ section FiniteDimensional
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {s : Set E} {u : E → ℝ} {m : ℝ} {x : E}
 
-/-- A function with `StrongConcaveOn s m u` on a finite-dimensional real inner product space has a
-supergradient at every interior point of `s`. -/
+/-- A function with {lean}`StrongConcaveOn s m u` on a finite-dimensional real inner product space
+has a supergradient at every interior point of {lean}`s`. -/
 theorem _root_.StrongConcaveOn.nonempty_frechetSuperdifferential (hu : StrongConcaveOn s m u)
     (hs : s ∈ 𝓝 x) : (frechetSuperdifferential u x).Nonempty :=
   hu.nonempty_frechetSuperdifferential_of_continuousAt hs
     (hu.locallyLipschitzOn_interior.continuousOn.continuousAt (interior_mem_nhds.2 hs))
 
-/-- **Differentiability of semiconcave functions.** A function with `StrongConcaveOn s m u` on a
-neighbourhood `s` of `x` in a finite-dimensional real inner product space is differentiable at `x`
-exactly when it has at most one supergradient at `x`. Since `D⁺u(x)` is nonempty
-(`StrongConcaveOn.nonempty_frechetSuperdifferential`), this says that `u` is differentiable at
-`x` exactly when `D⁺u(x)` is a singleton, which is then `{fderiv ℝ u x}`. -/
+/-- *Differentiability of semiconcave functions.* A function with {lean}`StrongConcaveOn s m u` on a
+neighbourhood {lean}`s` of {lean}`x` in a finite-dimensional real inner product space is
+differentiable at {lean}`x` exactly when it has at most one supergradient at {lean}`x`. Since
+$`D^+u(x)` is nonempty ({name}`StrongConcaveOn.nonempty_frechetSuperdifferential`), this says that
+{lean}`u` is differentiable at {lean}`x` exactly when $`D^+u(x)` is a singleton, which is then
+{lean}`({fderiv ℝ u x} : Set (E →L[ℝ] ℝ))`. -/
 theorem _root_.StrongConcaveOn.differentiableAt_iff_subsingleton_frechetSuperdifferential
     (hu : StrongConcaveOn s m u) (hs : s ∈ 𝓝 x) :
     DifferentiableAt ℝ u x ↔ (frechetSuperdifferential u x).Subsingleton := by
@@ -199,12 +210,13 @@ theorem _root_.StrongConcaveOn.differentiableAt_iff_subsingleton_frechetSuperdif
 
 variable [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
 
-/-- **Alexandrov's theorem for semiconcave functions.** Let `u` satisfy `StrongConcaveOn s m u` on
-a set `s` of a finite-dimensional real inner product space with an additive Haar measure `μ`. At
-`μ`-almost every point `x` of `s`, `u` is differentiable and has a second-order Taylor expansion
-`u x' = u x + ⟪∇u x, x' - x⟫ + ⟪A (x' - x), x' - x⟫ / 2 + o(‖x' - x‖ ^ 2)` with `A ≤ -m`, that is
-with `-m • id - A` positive; `A` is the only operator with both properties. For a semiconcave
-function with constant `C` the bound is `A ≤ C`. -/
+/-- *Alexandrov's theorem for semiconcave functions.* Let {lean}`u` satisfy
+{lean}`StrongConcaveOn s m u` on a set {lean}`s` of a finite-dimensional real inner product space
+with an additive Haar measure {lean}`μ`. At {lean}`μ`-almost every point $`x` of {lean}`s`,
+{lean}`u` is differentiable and has a second-order Taylor expansion
+$`u(x') = u(x) + \langle \nabla u(x), x' - x \rangle + \langle A(x' - x), x' - x \rangle / 2 + o(\|x' - x\|^2)`
+with $`A \le -m`, that is with $`-m \cdot id - A` positive; $`A` is the only operator with both
+properties. For a semiconcave function with constant $`C` the bound is $`A \le C`. -/
 theorem _root_.StrongConcaveOn.ae_existsUnique_isPositive_isLittleO (hu : StrongConcaveOn s m u) :
     ∀ᵐ x ∂μ, x ∈ s → DifferentiableAt ℝ u x ∧ ∃! A : E →L[ℝ] E,
       (-m • ContinuousLinearMap.id ℝ E - A).IsPositive ∧

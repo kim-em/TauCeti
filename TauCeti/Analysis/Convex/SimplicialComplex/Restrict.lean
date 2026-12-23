@@ -12,51 +12,64 @@ public import Mathlib.Topology.Compactness.LocallyFinite
 import TauCeti.Analysis.Convex.Extreme
 import TauCeti.Analysis.Convex.Intrinsic
 import TauCeti.Analysis.Convex.SimplicialComplex.Carrier
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricting a geometric simplicial complex to a set
 
-For a geometric simplicial complex `K` and a set `B`, the faces of `K` all of whose vertices lie
-in `B` form a subcomplex `K.restrict B`. When `B` is convex, its underlying space lies in
-`|K| ∩ B`. The restriction to a singleton `{x}` covers `x` exactly when `x` is a vertex of `K`
-(`Geometry.SimplicialComplex.mem_space_restrict_singleton`).
+For a geometric simplicial complex $`K` and a set $`B`, the faces of $`K` all of whose vertices lie
+in $`B` form a subcomplex $`K` restricted to $`B` ({forward}`Geometry.SimplicialComplex.restrict`).
+When $`B` is convex, its underlying space lies in $`|K| \cap B`. The restriction to a singleton
+$`\{x\}` covers $`x` exactly when $`x` is a vertex of $`K`
+({forward}`Geometry.SimplicialComplex.mem_space_restrict_singleton`).
 
-When moreover `B` is an extreme subset of `|K|` (for instance a face of a convex polytope which
-`K` triangulates), the restriction triangulates exactly `|K| ∩ B`
-(`Geometry.SimplicialComplex.space_restrict_of_isExtreme`): the face of `K` carrying a point of
-`B` can be shrunk to a face with all its vertices in `B`. So a triangulation of a convex polytope
-induces a triangulation of each of its faces. This is what lets triangulations of polytopes
+When moreover $`B` is an extreme subset of $`|K|` (for instance a face of a convex polytope which
+$`K` triangulates), the restriction triangulates exactly $`|K| \cap B`
+({forward}`Geometry.SimplicialComplex.space_restrict_of_isExtreme`): the face of $`K` carrying a
+point of $`B` can be shrunk to a face with all its vertices in $`B`. So a triangulation of a convex
+polytope induces a triangulation of each of its faces. This is what lets triangulations of polytopes
 meeting along common faces be compared, and glued, face by face.
 
-For an arbitrary set `B`, the faces of `K` whose closed simplices lie in `B` form a subcomplex
-`K.restrictConvexHull B` whose underlying space always lies in `|K| ∩ B`. It is all of `|K| ∩ B`
-as soon as every simplex of `K` whose open simplex meets `B` lies in `B`
-(`Geometry.SimplicialComplex.space_restrictConvexHull`), as happens for the simplices of a complex
-lying in the underlying space of another one after cutting along its simplices.
+For an arbitrary set $`B`, the faces of $`K` whose closed simplices lie in $`B` form a subcomplex
+$`K` restricted to the simplices lying in $`B`
+({forward}`Geometry.SimplicialComplex.restrictConvexHull`) whose underlying space always lies in
+$`|K| \cap B`. It is all of $`|K| \cap B` as soon as every simplex of $`K` whose open simplex meets
+$`B` lies in $`B` ({forward}`Geometry.SimplicialComplex.space_restrictConvexHull`), as happens for
+the simplices of a complex lying in the underlying space of another one after cutting along its
+simplices.
 
-Both restrictions `K.restrict B` and `K.restrictConvexHull B` of a locally finite complex to a
-compact set `B` have finitely many faces (`Geometry.SimplicialComplex.finite_faces_restrict`,
-`Geometry.SimplicialComplex.finite_faces_restrictConvexHull`). In particular, a locally finite
-complex with compact underlying space has finitely many faces
-(`Geometry.SimplicialComplex.finite_faces_of_isCompact_space`).
+Both restrictions $`K` restricted to $`B` ({forward}`Geometry.SimplicialComplex.restrict`) and $`K`
+restricted to the simplices lying in $`B` ({forward}`Geometry.SimplicialComplex.restrictConvexHull`)
+of a locally finite complex to a compact set $`B` have finitely many faces
+({forward}`Geometry.SimplicialComplex.finite_faces_restrict`,
+{forward}`Geometry.SimplicialComplex.finite_faces_restrictConvexHull`). In particular, a locally
+finite complex with compact underlying space has finitely many faces
+({forward}`Geometry.SimplicialComplex.finite_faces_of_isCompact_space`).
 
 ## Main definitions
 
-* `Geometry.SimplicialComplex.restrict`: the subcomplex of the faces with all vertices in a set.
-* `Geometry.SimplicialComplex.restrictConvexHull`: the subcomplex of the faces whose closed
+* {forward}`Geometry.SimplicialComplex.restrict`: the subcomplex of the faces with all vertices in a
+  set.
+* {forward}`Geometry.SimplicialComplex.restrictConvexHull`: the subcomplex of the faces whose closed
   simplices lie in a set.
 
 ## Main results
 
-* `Geometry.SimplicialComplex.exists_subset_mem_restrict_faces`: a point of an extreme subset
-  `B` of `|K|` lies in the convex hull of a face of `K.restrict B`, which can be chosen inside any
-  given face of `K` whose convex hull contains the point.
-* `Geometry.SimplicialComplex.space_restrict_of_isExtreme`: `|K.restrict B| = |K| ∩ B` when `B`
-  is a convex extreme subset of `|K|`.
-* `Geometry.SimplicialComplex.le_restrictConvexHull_iff`: `K.restrictConvexHull B` is the largest
-  subcomplex of `K` whose underlying space lies in `B`.
-* `Geometry.SimplicialComplex.space_restrictConvexHull`: `|K.restrictConvexHull B| = |K| ∩ B`
-  when every simplex of `K` whose open simplex meets `B` lies in `B`.
+* {forward}`Geometry.SimplicialComplex.exists_subset_mem_restrict_faces`: a point of an extreme
+  subset $`B` of $`|K|` lies in the convex hull of a face of $`K` restricted to $`B`
+  ({forward}`Geometry.SimplicialComplex.restrict`), which can be chosen inside any given face of
+  $`K` whose convex hull contains the point.
+* {forward}`Geometry.SimplicialComplex.space_restrict_of_isExtreme`: the underlying space of $`K`
+  restricted to $`B` ({forward}`Geometry.SimplicialComplex.restrict`) is $`|K| \cap B` when $`B` is
+  a convex extreme subset of $`|K|`.
+* {forward}`Geometry.SimplicialComplex.le_restrictConvexHull_iff`: $`K` restricted to the simplices
+  lying in $`B` ({forward}`Geometry.SimplicialComplex.restrictConvexHull`) is the largest subcomplex
+  of $`K` whose underlying space lies in $`B`.
+* {forward}`Geometry.SimplicialComplex.space_restrictConvexHull`: the underlying space of
+  {forward}`Geometry.SimplicialComplex.restrictConvexHull` of $`K` and $`B` is $`|K| \cap B` when
+  every simplex of $`K` whose open simplex meets $`B` lies in $`B`.
 -/
 
 public section
@@ -70,7 +83,7 @@ section OrderedRing
 variable {𝕜 E : Type*} [Ring 𝕜] [PartialOrder 𝕜] [AddCommGroup E] [Module 𝕜 E]
   {K : SimplicialComplex 𝕜 E} {B C : Set E} {s : Finset E}
 
-/-- The subcomplex of `K` consisting of the faces all of whose vertices lie in `B`. -/
+/-- The subcomplex of {lean}`K` consisting of the faces all of whose vertices lie in {lean}`B`. -/
 def restrict (K : SimplicialComplex 𝕜 E) (B : Set E) : SimplicialComplex 𝕜 E where
   faces := {s | s ∈ K.faces ∧ (s : Set E) ⊆ B}
   isRelLowerSet_faces := by
@@ -80,8 +93,9 @@ def restrict (K : SimplicialComplex 𝕜 E) (B : Set E) : SimplicialComplex 𝕜
   indep hs := K.indep hs.1
   inter_subset_convexHull hs ht := K.inter_subset_convexHull hs.1 ht.1
 
-/-- The subcomplex of `K` consisting of the faces whose closed simplices lie in `B`. Unlike
-`K.restrict B`, its underlying space lies in `B` even when `B` is not convex. -/
+/-- The subcomplex of {lean}`K` consisting of the faces whose closed simplices lie in {lean}`B`.
+Unlike {lean}`K.restrict B`, its underlying space lies in {lean}`B` even when {lean}`B` is not
+convex. -/
 def restrictConvexHull (K : SimplicialComplex 𝕜 E) (B : Set E) : SimplicialComplex 𝕜 E where
   faces := {s | s ∈ K.faces ∧ convexHull 𝕜 (s : Set E) ⊆ B}
   isRelLowerSet_faces := by
@@ -117,7 +131,8 @@ theorem space_mono {L : SimplicialComplex 𝕜 E} (h : K ≤ L) : K.space ⊆ L.
 theorem space_restrict_subset_space : (K.restrict B).space ⊆ K.space :=
   space_mono restrict_le
 
-/-- The underlying space of the restriction of `K` to a convex set `B` lies in `|K| ∩ B`. -/
+/-- The underlying space of the restriction of {lean}`K` to a convex set {lean}`B` lies in
+$`|K| \cap B`. -/
 theorem space_restrict_subset (hB : Convex 𝕜 B) : (K.restrict B).space ⊆ K.space ∩ B := by
   intro x hx
   obtain ⟨s, hs, hxs⟩ := mem_space_iff.1 hx
@@ -151,14 +166,14 @@ theorem restrictConvexHull_restrictConvexHull :
   ext s
   simp [and_assoc]
 
-/-- The underlying space of `K.restrictConvexHull B` lies in `|K| ∩ B`. -/
+/-- The underlying space of {lean}`K.restrictConvexHull B` lies in $`|K| \cap B`. -/
 theorem space_restrictConvexHull_subset : (K.restrictConvexHull B).space ⊆ K.space ∩ B := by
   intro x hx
   obtain ⟨s, hs, hxs⟩ := mem_space_iff.1 hx
   exact ⟨convexHull_subset_space hs.1 hxs, hs.2 hxs⟩
 
-/-- `K.restrictConvexHull B` is the largest subcomplex of `K` whose underlying space lies in
-`B`. -/
+/-- {lean}`K.restrictConvexHull B` is the largest subcomplex of {lean}`K` whose underlying space
+lies in {lean}`B`. -/
 theorem le_restrictConvexHull_iff {A : SimplicialComplex 𝕜 E} :
     A ≤ K.restrictConvexHull B ↔ A ≤ K ∧ A.space ⊆ B :=
   ⟨fun h => ⟨h.trans restrictConvexHull_le,
@@ -177,8 +192,8 @@ theorem restrictConvexHull_eq_restrict (hB : Convex 𝕜 B) :
   ext s
   simp [hB.convexHull_subset_iff]
 
-/-- A point lies in the underlying space of the restriction of `K` to `{x}` exactly when it is a
-vertex of `K`. -/
+/-- A point lies in the underlying space of the restriction of {lean}`K` to $`\{x\}` exactly when it
+is a vertex of {lean}`K`. -/
 theorem mem_space_restrict_singleton {x : E} : x ∈ (K.restrict {x}).space ↔ x ∈ K.vertices := by
   refine ⟨fun h => ?_, fun h => mem_space_iff.2 ⟨{x}, mem_restrict_faces.2 ⟨h, by simp⟩,
     subset_convexHull 𝕜 _ (by simp)⟩⟩
@@ -224,8 +239,9 @@ section Extreme
 variable {𝕜 E : Type*} [Ring 𝕜] [PartialOrder 𝕜] [AddCommGroup E] [Module 𝕜 E]
   {K : SimplicialComplex 𝕜 E} {B : Set E} {s : Finset E} {x : E}
 
-/-- If `B` is an extreme subset of `|K|`, a point of `B` in the convex hull of a face `s` of `K`
-lies in the convex hull of a face of `K.restrict B` contained in `s`. -/
+/-- If {lean}`B` is an extreme subset of $`|K|`, a point of {lean}`B` in the convex hull of a face
+{lean}`s` of {lean}`K` lies in the convex hull of a face of {lean}`K.restrict B` contained in
+{lean}`s`. -/
 theorem exists_subset_mem_restrict_faces (hB : IsExtreme 𝕜 K.space B) (hs : s ∈ K.faces)
     (hxs : x ∈ convexHull 𝕜 (s : Set E)) (hxB : x ∈ B) :
     ∃ t ⊆ s, t ∈ (K.restrict B).faces ∧ x ∈ convexHull 𝕜 (t : Set E) := by
@@ -243,8 +259,9 @@ theorem exists_subset_mem_restrict_faces (hB : IsExtreme 𝕜 K.space B) (hs : s
   intro y hy
   exact (mem_filter.1 hy).2
 
-/-- The restriction of `K` to a convex extreme subset `B` of `|K|` triangulates `|K| ∩ B`. For
-instance, a triangulation of a convex polytope restricts to a triangulation of each face. -/
+/-- The restriction of {lean}`K` to a convex extreme subset {lean}`B` of $`|K|` triangulates
+$`|K| \cap B`. For instance, a triangulation of a convex polytope restricts to a triangulation of
+each face. -/
 theorem space_restrict_of_isExtreme (hB : IsExtreme 𝕜 K.space B) (hBc : Convex 𝕜 B) :
     (K.restrict B).space = K.space ∩ B := by
   refine (space_restrict_subset hBc).antisymm fun x ⟨hx, hxB⟩ => ?_
@@ -258,9 +275,9 @@ section Intrinsic
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- If a convex set `C` meets the simplicial complex `L` exactly in the subcomplex covering its
-intrinsic frontier, and its intrinsic interior avoids `|L|`, then the restriction of `L` to `C`
-has the intrinsic frontier of `C` as its space. -/
+/-- If a convex set {lean}`C` meets the simplicial complex {lean}`L` exactly in the subcomplex
+covering its intrinsic frontier, and its intrinsic interior avoids $`|L|`, then the restriction of
+{lean}`L` to {lean}`C` has the intrinsic frontier of {lean}`C` as its space. -/
 theorem space_restrict_eq_intrinsicFrontier {L : SimplicialComplex ℝ E} {C : Set E}
     (hCv : Convex ℝ C) (hfr : intrinsicFrontier ℝ C ⊆ (L.restrict C).space)
     (hint : Disjoint (intrinsicInterior ℝ C) L.space) :
@@ -268,8 +285,8 @@ theorem space_restrict_eq_intrinsicFrontier {L : SimplicialComplex ℝ E} {C : S
   exact ((space_restrict_subset hCv).trans fun _ ⟨hxL, hxC⟩ =>
     TauCeti.inter_subset_intrinsicFrontier_of_disjoint hint ⟨hxC, hxL⟩).antisymm hfr
 
-/-- If every simplex of `K` whose open simplex meets `B` lies in `B`, then the simplices of `K`
-lying in `B` triangulate `|K| ∩ B`. -/
+/-- If every simplex of {lean}`K` whose open simplex meets {lean}`B` lies in {lean}`B`, then the
+simplices of {lean}`K` lying in {lean}`B` triangulate $`|K| \cap B`. -/
 theorem space_restrictConvexHull {K : SimplicialComplex ℝ E} {B : Set E}
     (hKB : ∀ s ∈ K.faces, (intrinsicInterior ℝ (convexHull ℝ (s : Set E)) ∩ B).Nonempty →
       convexHull ℝ (s : Set E) ⊆ B) :
@@ -279,8 +296,8 @@ theorem space_restrictConvexHull {K : SimplicialComplex ℝ E} {B : Set E}
   obtain ⟨t, ht, -, hxt⟩ := exists_mem_faces_subset_mem_intrinsicInterior hs hxs
   exact mem_space_iff.2 ⟨t, ⟨ht, hKB t ht ⟨x, hxt, hxB⟩⟩, intrinsicInterior_subset hxt⟩
 
-/-- If every simplex of `K` whose open simplex meets a simplex of `L` lies in that simplex, then
-the simplices of `K` lying in `|L|` triangulate `|K| ∩ |L|`. -/
+/-- If every simplex of {lean}`K` whose open simplex meets a simplex of {lean}`L` lies in that
+simplex, then the simplices of {lean}`K` lying in $`|L|` triangulate $`|K| \cap |L|`. -/
 theorem space_restrictConvexHull_space {K L : SimplicialComplex ℝ E}
     (hKL : ∀ s ∈ K.faces, ∀ u ∈ L.faces,
       (intrinsicInterior ℝ (convexHull ℝ (s : Set E)) ∩ convexHull ℝ (u : Set E)).Nonempty →

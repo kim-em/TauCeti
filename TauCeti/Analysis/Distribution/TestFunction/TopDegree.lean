@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Distribution.TestFunction.Postcomp
 public import TauCeti.Analysis.Normed.Module.Alternating.TopDegree
 
+set_option doc.verso true
+
 /-!
 # Top-degree test forms and scalar tests
 
@@ -20,8 +22,8 @@ The basis-change and linear-pullback formulas record the signed determinant, not
 value. These coordinates let a functional on top-degree test forms be tested against scalar
 tests, as in the local constancy theorem for currents.
 
-The construction uses Mathlib's `TestFunction.postcompCLM` and
-`AlternatingMap.eq_smul_basis_det`. See Federer, *Geometric Measure Theory*, §4.1.7 for the
+The construction uses Mathlib's {name}`TestFunction.postcompCLM` and
+{name}`AlternatingMap.eq_smul_basis_det`. See Federer, _Geometric Measure Theory_, §4.1.7 for the
 scalar-test description of top-dimensional currents.
 -/
 

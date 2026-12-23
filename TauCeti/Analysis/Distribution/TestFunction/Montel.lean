@@ -13,45 +13,49 @@ import TauCeti.Analysis.Distribution.TestFunction.Frechet
 import TauCeti.Analysis.Distribution.ContDiffMapSupportedIn
 import TauCeti.Topology.ContinuousMap.Bounded.ArzelaAscoli
 import TauCeti.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth functions supported in a fixed compact set form a Montel space
 
-Let `K` be a compact subset of a real normed space `E` and `F` a finite-dimensional real normed
-space. This file proves that the space `𝓓_{K}(E, F)` of smooth functions `E → F` supported in `K`
-is a Montel space: every closed von Neumann bounded set is compact
-(`ContDiffMapSupportedIn.instMontelSpace`). Equivalently, every bounded set is relatively compact
-(`ContDiffMapSupportedIn.isCompact_closure_of_isVonNBounded`).
+Let $`K` be a compact subset of a real normed space $`E` and $`F` a finite-dimensional real normed
+space. This file proves that the space $`\mathcal{D}_K(E, F)` of smooth functions $`E \to F`
+supported in $`K` is a Montel space: every closed von Neumann bounded set is compact
+({forward}`ContDiffMapSupportedIn.instMontelSpace`). Equivalently, every bounded set is relatively
+compact ({forward}`ContDiffMapSupportedIn.isCompact_closure_of_isVonNBounded`).
 
 A set of such functions is bounded exactly when each of their derivatives is bounded uniformly
-(`ContDiffMapSupportedIn.isVonNBounded_iff`). For a bounded set, a bound on the derivatives of
-order `i + 1` makes the derivatives of order `i` uniformly Lipschitz, so the Arzelà–Ascoli theorem
-applies to them. Their supports lie in the compact set `K`, so their supremum norms are attained
-on `K`, where Arzelà–Ascoli applies (`IsCompact.totallyBounded_of_equicontinuousOn`). The
-topology of `𝓓_{K}(E, F)` is induced by the derivatives of all orders, so a bounded set is
+({name}`ContDiffMapSupportedIn.isVonNBounded_iff`). For a bounded set, a bound on the derivatives of
+order $`i + 1` makes the derivatives of order $`i` uniformly Lipschitz, so the Arzelà–Ascoli theorem
+applies to them. Their supports lie in the compact set $`K`, so their supremum norms are attained
+on $`K`, where Arzelà–Ascoli applies ({name}`IsCompact.totallyBounded_of_equicontinuousOn`). The
+topology of $`\mathcal{D}_K(E, F)` is induced by the derivatives of all orders, so a bounded set is
 totally bounded, and closed bounded sets are compact since the space is complete.
 
-When `E` is infinite-dimensional, `K` has empty interior, so `𝓓^{n}_{K}(E, F)` is zero
-(`ContDiffMapSupportedIn.eq_zero_of_not_finiteDimensional`) and the statements hold trivially.
+When $`E` is infinite-dimensional, $`K` has empty interior, so $`\mathcal{D}^n_K(E, F)` is zero
+({name}`ContDiffMapSupportedIn.eq_zero_of_not_finiteDimensional`) and the statements hold trivially.
 
-By Mathlib's `ContinuousLinearEquiv.toCompactConvergenceCLM`, the strong topology on the
-continuous linear maps out of `𝓓_{K}(E, F)` is therefore the topology of uniform convergence on
-compact sets. Thus estimates for distributions that hold uniformly on compact sets of test
-functions also hold uniformly on bounded sets of test functions supported in a fixed compact set.
+By Mathlib's {name}`ContinuousLinearEquiv.toCompactConvergenceCLM`, the strong topology on the
+continuous linear maps out of $`\mathcal{D}_K(E, F)` is therefore the topology of uniform
+convergence on compact sets. Thus estimates for distributions that hold uniformly on compact sets of
+test functions also hold uniformly on bounded sets of test functions supported in a fixed compact
+set.
 
 ## Main results
 
-* `ContDiffMapSupportedIn.totallyBounded_of_isVonNBounded`: bounded sets of `𝓓_{K}(E, F)` are
-  totally bounded.
-* `ContDiffMapSupportedIn.isCompact_closure_of_isVonNBounded`: bounded sets of `𝓓_{K}(E, F)` are
-  relatively compact.
-* `ContDiffMapSupportedIn.instMontelSpace`: `𝓓_{K}(E, F)` is a Montel space.
+* {forward}`ContDiffMapSupportedIn.totallyBounded_of_isVonNBounded`: bounded sets of
+  $`\mathcal{D}_K(E, F)` are totally bounded.
+* {forward}`ContDiffMapSupportedIn.isCompact_closure_of_isVonNBounded`: bounded sets of
+  $`\mathcal{D}_K(E, F)` are relatively compact.
+* {forward}`ContDiffMapSupportedIn.instMontelSpace`: $`\mathcal{D}_K(E, F)` is a Montel space.
 
 ## References
 
-* F. Trèves, *Topological Vector Spaces, Distributions and Kernels*, Academic Press, 1967,
+* F. Trèves, _Topological Vector Spaces, Distributions and Kernels_, Academic Press, 1967,
   Chapter 34 (Montel spaces, and Proposition 34.4 for spaces of smooth functions).
-* L. Schwartz, *Théorie des distributions*, Hermann, 1966, Chapter III, §2.
+* L. Schwartz, _Théorie des distributions_, Hermann, 1966, Chapter III, §2.
 -/
 
 public section
@@ -67,8 +71,8 @@ variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E
 
 variable [FiniteDimensional ℝ F]
 
-/-- **Bounded sets of smooth functions supported in `K` are totally bounded.** The derivatives of
-each order of the members of a bounded set are uniformly Lipschitz, being bounded at the next
+/-- *Bounded sets of smooth functions supported in {lean}`K` are totally bounded.* The derivatives
+of each order of the members of a bounded set are uniformly Lipschitz, being bounded at the next
 order, so the Arzelà–Ascoli theorem applies to each of them. -/
 theorem totallyBounded_of_isVonNBounded {s : Set 𝓓_{K}(E, F)} (hs : IsVonNBounded 𝕜 s) :
     TotallyBounded s := by
@@ -103,12 +107,12 @@ theorem totallyBounded_of_isVonNBounded {s : Set 𝓓_{K}(E, F)} (hs : IsVonNBou
   exact (totallyBounded_image_iff (isUniformEmbedding_pi_structureMapCLM 𝕜).isUniformInducing).1
     ((isCompact_univ_pi hc).totallyBounded.subset hsub)
 
-/-- Bounded sets of smooth functions supported in `K` are relatively compact. -/
+/-- Bounded sets of smooth functions supported in {lean}`K` are relatively compact. -/
 theorem isCompact_closure_of_isVonNBounded {s : Set 𝓓_{K}(E, F)} (hs : IsVonNBounded 𝕜 s) :
     IsCompact (closure s) :=
   (totallyBounded_of_isVonNBounded hs).closure.isCompact_of_isClosed isClosed_closure
 
-/-- **`𝓓_{K}(E, F)` is a Montel space**: its closed bounded sets are compact. -/
+/-- *$`\mathcal{D}_K(E, F)` is a Montel space*: its closed bounded sets are compact. -/
 instance instMontelSpace : MontelSpace 𝕜 𝓓_{K}(E, F) where
   heine_borel _ hsc hs := (totallyBounded_of_isVonNBounded hs).isCompact_of_isClosed hsc
 

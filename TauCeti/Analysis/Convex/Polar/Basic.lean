@@ -8,14 +8,16 @@ module
 public import Mathlib.Order.Concept
 public import Mathlib.Analysis.Convex.Topology
 
+set_option doc.verso true
+
 /-!
 # One-sided convex polars
 
-For a real bilinear pairing `B`, `convexPolar B C` consists of points `y` satisfying
-`B x y ≤ 1` for all `x ∈ C`, with no absolute value. Polars are convex and contain zero;
-they are closed when the pairing functionals are continuous. Adjoining zero, taking the
-convex hull, and, for a continuous pairing, taking the closure do not change the polar.
-The input need not satisfy `Convex ℝ C`.
+For a real bilinear pairing $`B`, $`\operatorname{convexPolar}(B, C)` consists of points $`y`
+satisfying $`B x y \le 1` for all $`x \in C`, with no absolute value. Polars are convex and contain
+zero; they are closed when the pairing functionals are continuous. Adjoining zero, taking the convex
+hull, and, for a continuous pairing, taking the closure do not change the polar. The input need not
+satisfy $`C` being {name}`Convex` over ℝ.
 -/
 
 public section
@@ -26,14 +28,15 @@ open Set
 
 variable {E F : Type*} [AddCommMonoid E] [Module ℝ E] [AddCommMonoid F] [Module ℝ F]
 
-/-- The one-sided polar of `C` under `B` consists of all `y` for which `B x y ≤ 1`
-for every `x ∈ C` (Borwein–Lewis, §4.1). -/
+/-- The one-sided polar of {lean}`C` under {lean}`B` consists of all $`y` for which $`B x y \le 1`
+for every $`x \in C` (Borwein–Lewis, §4.1). -/
 def convexPolar (B : E →ₗ[ℝ] F →ₗ[ℝ] ℝ) (C : Set E) : Set F :=
   upperPolar (fun x y ↦ B x y ≤ 1) C
 
 variable {B : E →ₗ[ℝ] F →ₗ[ℝ] ℝ} {C : Set E} {y : F}
 
-/-- Membership in `convexPolar B C` is the pointwise upper bound on the pairing over `C`. -/
+/-- Membership in {lean}`convexPolar B C` is the pointwise upper bound on the pairing over
+{lean}`C`. -/
 @[simp]
 theorem mem_convexPolar : y ∈ convexPolar B C ↔ ∀ x ∈ C, B x y ≤ 1 :=
   mem_upperPolar_iff

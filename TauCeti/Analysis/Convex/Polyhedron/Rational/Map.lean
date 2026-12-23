@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Convex.Polyhedron.Rational.Basic
 public import TauCeti.Geometry.Toric.Algebraic.IntegralAffine
 
+set_option doc.verso true
+
 /-!
 # Integral affine transport of rational-normal polyhedra
 
@@ -15,9 +17,12 @@ Integral affine equivalences preserve rational normals. Their translation vector
 may be arbitrary, so this result concerns rational-normal polyhedra with real
 offsets; it does not assert preservation of rational offsets.
 
-Adapted from `Mei/Geometry/Convex/Polyhedron/Rational/Map.lean` in
+Adapted from [Mei/Geometry/Convex/Polyhedron/Rational/Map.lean][Map] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei),
-commit `61509bfe75ce943898bc99cfa509fb40bb78c614` (Apache 2.0).
+commit [61509bfe75ce943898bc99cfa509fb40bb78c614][Mei-61509bf] (Apache 2.0).
+
+[Map]: https://github.com/yuma-mizuno-lean/Mei/blob/61509bfe75ce943898bc99cfa509fb40bb78c614/Mei/Geometry/Convex/Polyhedron/Rational/Map.lean
+[Mei-61509bf]: https://github.com/yuma-mizuno-lean/Mei/tree/61509bfe75ce943898bc99cfa509fb40bb78c614
 -/
 
 public section

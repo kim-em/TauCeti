@@ -10,44 +10,50 @@ public import Mathlib.Analysis.InnerProductSpace.Spectrum
 import TauCeti.Analysis.InnerProductSpace.CourantFischer.Basic
 import TauCeti.Analysis.InnerProductSpace.Positive.Basic
 import TauCeti.Analysis.Calculus.MeanValue.Coordinates
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monotonicity of spectral domains and spectral functions
 
-Let `Γ ⊆ ℝⁿ` be open with `Γ + Γ_n ⊆ Γ`, where `Γ_n` is the open positive orthant: adding a vector
-with positive coordinates to a point of `Γ` stays in `Γ`. Then `Γ` is upward closed for the
-componentwise order. If `f` is differentiable on `Γ` with nonnegative partial derivatives
-`∂_i f`, then `f` is monotone on `Γ`, and strictly monotone if the partial derivatives are
-positive: by the mean value theorem on the segment from `μ ≤ ν`, `f ν - f μ` is
-`Σ_i (ν - μ)_i ∂_i f(z) ≥ 0` at some point `z` of the segment.
+Let $`\Gamma \subseteq \mathbb{R}^n` be open with $`\Gamma + \Gamma_n \subseteq \Gamma`, where
+$`\Gamma_n` is the open positive orthant: adding a vector with positive coordinates to a point of
+$`\Gamma` stays in $`\Gamma`. Then $`\Gamma` is upward closed for the componentwise order. If $`f`
+is differentiable on $`\Gamma` with nonnegative partial derivatives $`\partial_i f`, then $`f` is
+monotone on $`\Gamma`, and strictly monotone if the partial derivatives are positive: by the mean
+value theorem on the segment from $`\mu \le \nu`, $`f \nu - f \mu` is
+$`\sum_i (\nu - \mu)_i \, \partial_i f(z) \ge 0` at some point $`z` of the segment.
 
-For symmetric operators `S ≤ T` in the Loewner order on a finite-dimensional inner product space,
-the decreasingly sorted eigenvalue vectors satisfy `λ(S) ≤ λ(T)` componentwise
-(`LinearMap.IsSymmetric.eigenvalue_mono`). So the spectral domain `{T | λ(T) ∈ Γ}` is upward
-closed, the spectral function `T ↦ f(λ(T))` is monotone, and it is strictly monotone when the
-partial derivatives of `f` are positive: if `λ(S) = λ(T)`, then `T - S ≥ 0` has trace zero, so
-`S = T` (`LinearMap.IsSymmetric.eq_of_re_inner_le_of_eigenvalues_eq`).
+For symmetric operators $`S \le T` in the Loewner order on a finite-dimensional inner product space,
+the decreasingly sorted eigenvalue vectors satisfy $`\lambda(S) \le \lambda(T)` componentwise
+({name}`LinearMap.IsSymmetric.eigenvalue_mono`). So the spectral domain
+$`\{T \mid \lambda(T) \in \Gamma\}` is upward closed, the spectral function
+$`T \mapsto f(\lambda(T))` is monotone, and it is strictly monotone when the partial derivatives of
+$`f` are positive: if $`\lambda(S) = \lambda(T)`, then $`T - S \ge 0` has trace zero, so $`S = T`
+({name}`LinearMap.IsSymmetric.eq_of_re_inner_le_of_eigenvalues_eq`).
 
-Convexity of `Γ` is not used, and `Γ` need not be symmetric for these statements. The results on
-`ℝⁿ` are stated for `ι → ℝ` with `ι` finite; upward closure holds for any index type `ι`.
+Convexity of $`\Gamma` is not used, and $`\Gamma` need not be symmetric for these statements. The
+results on $`\mathbb{R}^n` are stated for $`\iota \to \mathbb{R}` with $`\iota` finite; upward
+closure holds for any index type $`\iota`.
 
 ## Main results
 
-* `TauCeti.mem_of_le_of_forall_add_mem`: `Γ` is upward closed.
-* `TauCeti.le_of_le_of_forall_fderiv_single_nonneg`: `f μ ≤ f ν` for `μ ≤ ν`, `μ ∈ Γ`, when
-  every `∂_i f ≥ 0` on `Γ`.
-* `TauCeti.lt_of_le_of_ne_of_forall_fderiv_single_pos`: `f μ < f ν` for `μ ≤ ν`, `μ ≠ ν`, when
-  every `∂_i f > 0` on `Γ`.
-* `LinearMap.IsSymmetric.eigenvalues_mem_of_re_inner_le`: the spectral domain is upward closed in
-  the Loewner order.
-* `LinearMap.IsSymmetric.apply_eigenvalues_le_of_re_inner_le` and
-  `LinearMap.IsSymmetric.apply_eigenvalues_lt_of_re_inner_le_of_ne`: the spectral function is
-  monotone, and strictly monotone for positive partial derivatives.
+* {forward}`TauCeti.mem_of_le_of_forall_add_mem`: $`\Gamma` is upward closed.
+* {forward}`TauCeti.le_of_le_of_forall_fderiv_single_nonneg`: $`f \mu \le f \nu` for $`\mu \le \nu`,
+  $`\mu \in \Gamma`, when every $`\partial_i f \ge 0` on $`\Gamma`.
+* {forward}`TauCeti.lt_of_le_of_ne_of_forall_fderiv_single_pos`: $`f \mu < f \nu` for
+  $`\mu \le \nu`, $`\mu \ne \nu`, when every $`\partial_i f > 0` on $`\Gamma`.
+* {forward}`LinearMap.IsSymmetric.eigenvalues_mem_of_re_inner_le`: the spectral domain is upward
+  closed in the Loewner order.
+* {forward}`LinearMap.IsSymmetric.apply_eigenvalues_le_of_re_inner_le` and
+  {forward}`LinearMap.IsSymmetric.apply_eigenvalues_lt_of_re_inner_le_of_ne`: the spectral function
+  is monotone, and strictly monotone for positive partial derivatives.
 
 ## References
 
-* J. Spruck, *Geometric aspects of the theory of fully nonlinear elliptic equations*, in *Global
-  theory of minimal surfaces*, Clay Math. Proc. **2** (2005), 283–309, Theorem 1.4.
+* J. Spruck, _Geometric aspects of the theory of fully nonlinear elliptic equations_, in *Global
+  theory of minimal surfaces*, Clay Math. Proc. *2* (2005), 283–309, Theorem 1.4.
 -/
 
 public section
@@ -59,8 +65,9 @@ namespace TauCeti
 
 variable {ι : Type*} {Γ : Set (ι → ℝ)} {f : (ι → ℝ) → ℝ} {μ ν : ι → ℝ}
 
-/-- **Upward closure.** If `Γ ⊆ ℝ^ι` is open and adding a vector with positive coordinates to a
-point of `Γ` stays in `Γ`, then `Γ` is upward closed for the componentwise order. -/
+/-- *Upward closure.* If $`\Gamma \subseteq \mathbb{R}^{\iota}` is open and adding a vector with
+positive coordinates to a point of {lean}`Γ` stays in {lean}`Γ`, then {lean}`Γ` is upward closed for
+the componentwise order. -/
 theorem mem_of_le_of_forall_add_mem (hΓo : IsOpen Γ)
     (hΓ : ∀ μ ∈ Γ, ∀ d : ι → ℝ, (∀ i, 0 < d i) → μ + d ∈ Γ) (hμ : μ ∈ Γ) (hle : μ ≤ ν) :
     ν ∈ Γ := by
@@ -78,8 +85,10 @@ theorem mem_of_le_of_forall_add_mem (hΓo : IsOpen Γ)
     linarith [mem_Ioi.mp ht]
   rwa [sub_add_add_cancel, add_sub_cancel] at h
 
-/-- **Mean value theorem.** Let `Γ ⊆ ℝⁿ` be open with `Γ + Γ_n ⊆ Γ`, and let `f` be differentiable
-on `Γ`. If `μ ∈ Γ` and `μ ≤ ν`, then `f ν - f μ = Σ_i (ν i - μ i) ∂_i f(z)` for some `z ∈ Γ`. -/
+/-- *Mean value theorem.* Let $`\Gamma \subseteq \mathbb{R}^n` be open with
+$`\Gamma + \Gamma_n \subseteq \Gamma`, and let {lean}`f` be differentiable on {lean}`Γ`. If
+$`\mu \in \Gamma` and $`\mu \le \nu`, then
+$`f(\nu) - f(\mu) = \sum_i (\nu_i - \mu_i) \, \partial_i f(z)` for some $`z \in \Gamma`. -/
 private theorem exists_mem_sub_eq_sum_fderiv_single [Fintype ι] [DecidableEq ι] (hΓo : IsOpen Γ)
     (hΓ : ∀ μ ∈ Γ, ∀ d : ι → ℝ, (∀ i, 0 < d i) → μ + d ∈ Γ) (hf : DifferentiableOn ℝ f Γ)
     (hμ : μ ∈ Γ) (hle : μ ≤ ν) :
@@ -95,9 +104,10 @@ private theorem exists_mem_sub_eq_sum_fderiv_single [Fintype ι] [DecidableEq ι
     ((hf z (hsub hz)).differentiableAt (hΓo.mem_nhds (hsub hz))).hasFDerivAt.hasFDerivWithinAt
   exact ⟨z, hsub hz, by simpa only [mul_comm] using h⟩
 
-/-- **Monotonicity of `f`.** Let `Γ ⊆ ℝⁿ` be open with `Γ + Γ_n ⊆ Γ`, and let `f` be
-differentiable on `Γ` with nonnegative partial derivatives there. Then `f μ ≤ f ν` whenever
-`μ ∈ Γ` and `μ ≤ ν`. -/
+/-- *Monotonicity of {lean}`f`.* Let $`\Gamma \subseteq \mathbb{R}^n` be open with
+$`\Gamma + \Gamma_n \subseteq \Gamma`, and let {lean}`f` be differentiable on {lean}`Γ` with
+nonnegative partial derivatives there. Then {lean}`f μ ≤ f ν` whenever $`\mu \in \Gamma` and
+$`\mu \le \nu`. -/
 theorem le_of_le_of_forall_fderiv_single_nonneg [Finite ι] [DecidableEq ι] (hΓo : IsOpen Γ)
     (hΓ : ∀ μ ∈ Γ, ∀ d : ι → ℝ, (∀ i, 0 < d i) → μ + d ∈ Γ) (hf : DifferentiableOn ℝ f Γ)
     (hf' : ∀ μ ∈ Γ, ∀ i, 0 ≤ fderiv ℝ f μ (Pi.single i 1)) (hμ : μ ∈ Γ) (hle : μ ≤ ν) :
@@ -107,9 +117,10 @@ theorem le_of_le_of_forall_fderiv_single_nonneg [Finite ι] [DecidableEq ι] (h�
   rw [← sub_nonneg, h]
   exact Finset.sum_nonneg fun i _ ↦ mul_nonneg (sub_nonneg.mpr (hle i)) (hf' z hz i)
 
-/-- **Strict monotonicity of `f`.** Let `Γ ⊆ ℝⁿ` be open with `Γ + Γ_n ⊆ Γ`, and let `f` be
-differentiable on `Γ` with positive partial derivatives there. Then `f μ < f ν` whenever `μ ∈ Γ`,
-`μ ≤ ν` and `μ ≠ ν`. -/
+/-- *Strict monotonicity of {lean}`f`.* Let $`\Gamma \subseteq \mathbb{R}^n` be open with
+$`\Gamma + \Gamma_n \subseteq \Gamma`, and let {lean}`f` be differentiable on {lean}`Γ` with
+positive partial derivatives there. Then {lean}`f μ < f ν` whenever $`\mu \in \Gamma`,
+$`\mu \le \nu` and $`\mu \ne \nu`. -/
 theorem lt_of_le_of_ne_of_forall_fderiv_single_pos [Finite ι] [DecidableEq ι] (hΓo : IsOpen Γ)
     (hΓ : ∀ μ ∈ Γ, ∀ d : ι → ℝ, (∀ i, 0 < d i) → μ + d ∈ Γ) (hf : DifferentiableOn ℝ f Γ)
     (hf' : ∀ μ ∈ Γ, ∀ i, 0 < fderiv ℝ f μ (Pi.single i 1)) (hμ : μ ∈ Γ) (hle : μ ≤ ν)
@@ -131,17 +142,19 @@ variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpac
   [FiniteDimensional 𝕜 E] {S T : E →ₗ[𝕜] E} {n : ℕ} {Γ : Set (Fin n → ℝ)}
   {f : (Fin n → ℝ) → ℝ}
 
-/-- **Upward closure of spectral domains.** Let `Γ ⊆ ℝⁿ` be open with `Γ + Γ_n ⊆ Γ`. If `S ≤ T` in
-the Loewner order and the sorted eigenvalue vector `λ(S)` lies in `Γ`, then so does `λ(T)`. -/
+/-- *Upward closure of spectral domains.* Let $`\Gamma \subseteq \mathbb{R}^n` be open with
+$`\Gamma + \Gamma_n \subseteq \Gamma`. If $`S \le T` in the Loewner order and the sorted eigenvalue
+vector $`\lambda(S)` lies in {lean}`Γ`, then so does $`\lambda(T)`. -/
 theorem eigenvalues_mem_of_re_inner_le (hS : S.IsSymmetric) (hT : T.IsSymmetric)
     (hn : finrank 𝕜 E = n) (hST : ∀ x, RCLike.re ⟪S x, x⟫_𝕜 ≤ RCLike.re ⟪T x, x⟫_𝕜)
     (hΓo : IsOpen Γ) (hΓ : ∀ μ ∈ Γ, ∀ d : Fin n → ℝ, (∀ i, 0 < d i) → μ + d ∈ Γ)
     (hSΓ : hS.eigenvalues hn ∈ Γ) : hT.eigenvalues hn ∈ Γ :=
   mem_of_le_of_forall_add_mem hΓo hΓ hSΓ fun k ↦ eigenvalue_mono hS hT hn hST k
 
-/-- **Monotonicity of spectral functions.** Let `Γ ⊆ ℝⁿ` be open with `Γ + Γ_n ⊆ Γ`, and let `f`
-be differentiable on `Γ` with nonnegative partial derivatives there. If `S ≤ T` in the Loewner
-order and `λ(S) ∈ Γ`, then `f(λ(S)) ≤ f(λ(T))`. -/
+/-- *Monotonicity of spectral functions.* Let $`\Gamma \subseteq \mathbb{R}^n` be open with
+$`\Gamma + \Gamma_n \subseteq \Gamma`, and let {lean}`f` be differentiable on {lean}`Γ` with
+nonnegative partial derivatives there. If $`S \le T` in the Loewner order and
+$`\lambda(S) \in \Gamma`, then $`f(\lambda(S)) \le f(\lambda(T))`. -/
 theorem apply_eigenvalues_le_of_re_inner_le (hS : S.IsSymmetric) (hT : T.IsSymmetric)
     (hn : finrank 𝕜 E = n) (hST : ∀ x, RCLike.re ⟪S x, x⟫_𝕜 ≤ RCLike.re ⟪T x, x⟫_𝕜)
     (hΓo : IsOpen Γ) (hΓ : ∀ μ ∈ Γ, ∀ d : Fin n → ℝ, (∀ i, 0 < d i) → μ + d ∈ Γ)
@@ -149,9 +162,10 @@ theorem apply_eigenvalues_le_of_re_inner_le (hS : S.IsSymmetric) (hT : T.IsSymme
     (hSΓ : hS.eigenvalues hn ∈ Γ) : f (hS.eigenvalues hn) ≤ f (hT.eigenvalues hn) :=
   le_of_le_of_forall_fderiv_single_nonneg hΓo hΓ hf hf' hSΓ fun k ↦ eigenvalue_mono hS hT hn hST k
 
-/-- **Strict monotonicity of spectral functions.** Let `Γ ⊆ ℝⁿ` be open with `Γ + Γ_n ⊆ Γ`, and let
-`f` be differentiable on `Γ` with positive partial derivatives there. If `S ≤ T` in the Loewner
-order, `S ≠ T` and `λ(S) ∈ Γ`, then `f(λ(S)) < f(λ(T))`. -/
+/-- *Strict monotonicity of spectral functions.* Let $`\Gamma \subseteq \mathbb{R}^n` be open with
+$`\Gamma + \Gamma_n \subseteq \Gamma`, and let {lean}`f` be differentiable on {lean}`Γ` with
+positive partial derivatives there. If $`S \le T` in the Loewner order, $`S \ne T` and
+$`\lambda(S) \in \Gamma`, then $`f(\lambda(S)) < f(\lambda(T))`. -/
 theorem apply_eigenvalues_lt_of_re_inner_le_of_ne (hS : S.IsSymmetric) (hT : T.IsSymmetric)
     (hn : finrank 𝕜 E = n) (hST : ∀ x, RCLike.re ⟪S x, x⟫_𝕜 ≤ RCLike.re ⟪T x, x⟫_𝕜)
     (hne : S ≠ T) (hΓo : IsOpen Γ)

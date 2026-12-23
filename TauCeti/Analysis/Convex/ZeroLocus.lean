@@ -9,22 +9,30 @@ public import Mathlib.Analysis.Convex.Basic
 public import Mathlib.Basic.Real.Basic
 
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Common zero loci of affine functions on convex sets
 
 For a finite family of nonpositive affine functions on a nonempty convex set,
-`Convex.exists_mem_zero_iff_forall` finds a single point detecting which functions vanish on
-the whole set. This supplies the active-inequality classification of polyhedral faces.
-A segment between a strictly feasible point and a point violating one affine row
-crosses that row at zero, while the other rows remain strict.
+{forward}`Convex.exists_mem_zero_iff_forall` finds a single point detecting which functions vanish
+on the whole set. This supplies the active-inequality classification of polyhedral faces. A segment
+between a strictly feasible point and a point violating one affine row crosses that row at zero,
+while the other rows remain strict.
 
-Adapted from `Mei/Geometry/Convex/Polyhedron/Face.lean` in
-[yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei),
-commit `3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca` (Apache 2.0).
-The single-active crossing lemma is adapted from
-`Mei/Geometry/Convex/Polyhedron/Face/Facet.lean` at commit
-`7f1e4c7714fb020473694755ad8748c8f15d0e7f`, with the same copyright and author.
+Adapted from
+[Mei/Geometry/Convex/Polyhedron/Face.lean](https://github.com/yuma-mizuno-lean/Mei/blob/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca/Mei/Geometry/Convex/Polyhedron/Face.lean)
+in [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
+[3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca][Mei-3d2e9c8] (Apache 2.0). The single-active crossing
+lemma is adapted from
+[Mei/Geometry/Convex/Polyhedron/Face/Facet.lean](https://github.com/yuma-mizuno-lean/Mei/blob/7f1e4c7714fb020473694755ad8748c8f15d0e7f/Mei/Geometry/Convex/Polyhedron/Face/Facet.lean)
+at commit [7f1e4c7714fb020473694755ad8748c8f15d0e7f][Mei-7f1e4c7], with the same copyright and
+author.
+
+[Mei-3d2e9c8]: https://github.com/yuma-mizuno-lean/Mei/tree/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca
+[Mei-7f1e4c7]: https://github.com/yuma-mizuno-lean/Mei/tree/7f1e4c7714fb020473694755ad8748c8f15d0e7f
 -/
 
 public section
@@ -79,7 +87,7 @@ theorem Convex.exists_mem_zero_iff_forall {F : Set V} (hF : Convex ℝ F) (hne :
 
 namespace TauCeti
 
-/-- The segment from a strictly feasible point to a point violating just row `j` crosses that
+/-- The segment from a strictly feasible point to a point violating just row {lean}`j` crosses that
 row at zero while all the other rows remain strict. -/
 theorem exists_mem_openSegment_single_active (g : ι → (V →ᵃ[ℝ] ℝ)) (j : ι) {q x : V}
     (hq : ∀ l, g l q < 0) (hxj : 0 < g j x) (hx : ∀ l ≠ j, g l x ≤ 0) :

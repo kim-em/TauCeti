@@ -12,13 +12,14 @@ import TauCeti.Analysis.Distribution.TestFunction.Integral
 import TauCeti.MeasureTheory.Integral.CompactlySupported
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Primitive
 
+set_option doc.verso true
+
 /-!
 # Measures with vanishing derivative on an interval
 
-A measure finite on compact subsets of an interval whose integral against derivatives of
-supported tests vanishes agrees there with a constant multiple of Lebesgue measure.
-The proof follows
-`MeasureTheory.LocallyIntegrableOn.exists_ae_eq_const_Ioo_of_integral_deriv_smul_eq_zero`,
+A measure finite on compact subsets of an interval whose integral against derivatives of supported
+tests vanishes agrees there with a constant multiple of Lebesgue measure. The proof follows
+{name (scope := "TauCeti.Analysis.Distribution.DuBoisReymond")}`MeasureTheory.LocallyIntegrableOn.exists_ae_eq_const_Ioo_of_integral_deriv_smul_eq_zero`,
 using measure extensionality for the final step.
 -/
 

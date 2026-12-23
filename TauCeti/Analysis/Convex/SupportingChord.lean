@@ -9,31 +9,34 @@ public import Mathlib.Analysis.Convex.Function
 import Mathlib.Analysis.Convex.Slope
 import Mathlib.Data.Finset.Order
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chords of a convex function that support it at finitely many points
 
-A convex function `f` on a convex subset `s` of an ordered field need not have a supporting line
-at a point `m` of `s`: at an endpoint of `s` the one-sided slopes may be unbounded. The line
-through `(m, f m)` and a second point `(p, f p)` of the graph still lies below the graph at every
-point of `s` outside the open interval between `m` and `p`. Taking for `p` the nearest point of
-a finite set gives a line through `(m, f m)` below the graph at all points of that set.
+A convex function $`f` on a convex subset $`s` of an ordered field need not have a supporting line
+at a point $`m` of $`s`: at an endpoint of $`s` the one-sided slopes may be unbounded. The line
+through $`(m, f(m))` and a second point $`(p, f(p))` of the graph still lies below the graph at
+every point of $`s` outside the open interval between $`m` and $`p`. Taking for $`p` the nearest
+point of a finite set gives a line through $`(m, f(m))` below the graph at all points of that set.
 
 ## Main results
 
-* `ConvexOn.add_secant_mul_sub_le`: the chord through `m` and `p` lies below the graph outside
-  the open interval between them.
-* `ConvexOn.exists_forall_mem_add_mul_sub_le`: a line through `(m, f m)` below the graph at all
-  points of a finite subset of the domain.
+* {forward}`ConvexOn.add_secant_mul_sub_le`: the chord through $`m` and $`p` lies below the graph
+  outside the open interval between them.
+* {forward}`ConvexOn.exists_forall_mem_add_mul_sub_le`: a line through $`(m, f(m))` below the graph
+  at all points of a finite subset of the domain.
 -/
 
 public section
 
 variable {𝕜 : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] {s : Set 𝕜} {f : 𝕜 → 𝕜}
 
-/-- The chord of a convex function through the points over `m` and `p` lies below the graph at
-every point `y` of the domain that is not strictly between `m` and `p`: points on the side of `m`
-away from `p`, and points beyond `p`. -/
+/-- The chord of a convex function through the points over {lean}`m` and {lean}`p` lies below the
+graph at every point {lean}`y` of the domain that is not strictly between {lean}`m` and {lean}`p`:
+points on the side of {lean}`m` away from {lean}`p`, and points beyond {lean}`p`. -/
 theorem ConvexOn.add_secant_mul_sub_le (hf : ConvexOn 𝕜 s f) {m p y : 𝕜} (hm : m ∈ s)
     (hp : p ∈ s) (hy : y ∈ s) (hpm : p ≠ m) (hyp : y < m → y ≤ p) (hpy : m < y → p ≤ y) :
     f m + (f p - f m) / (p - m) * (y - m) ≤ f y := by
@@ -48,10 +51,11 @@ theorem ConvexOn.add_secant_mul_sub_le (hf : ConvexOn 𝕜 s f) {m p y : 𝕜} (
     rw [div_mul_cancel₀ _ (sub_ne_zero.2 h.ne')] at h₁
     linarith
 
-/-- For a convex function `f` on `s` and a finite set `t` of points of `s`, some line through
-`(m, f m)` lies below the graph of `f` at all points of `t`. The point `m` may be an endpoint of
-`s`, where no supporting line on all of `s` need exist; for `m` outside `s` the points of `t` lie
-on one side of `m` and every steep enough line will do. -/
+/-- For a convex function {lean}`f` on {lean}`s` and a finite set {lean}`t` of points of {lean}`s`,
+some line through {lean}`(m, f m)` lies below the graph of {lean}`f` at all points of {lean}`t`. The
+point {lean}`m` may be an endpoint of {lean}`s`, where no supporting line on all of {lean}`s` need
+exist; for {lean}`m` outside {lean}`s` the points of {lean}`t` lie on one side of {lean}`m` and
+every steep enough line will do. -/
 theorem ConvexOn.exists_forall_mem_add_mul_sub_le (hf : ConvexOn 𝕜 s f) (m : 𝕜) (t : Finset 𝕜)
     (ht : ∀ y ∈ t, y ∈ s) : ∃ c, ∀ y ∈ t, f m + c * (y - m) ≤ f y := by
   by_cases hr : (t.filter (m < ·)).Nonempty

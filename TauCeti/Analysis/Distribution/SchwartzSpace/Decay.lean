@@ -6,20 +6,24 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomial decay of Schwartz functions along a Peetre-type inequality
 
-A Schwartz function `f` satisfies `‖f y‖ ≤ C (1 + ‖y‖) ^ (-k)` for every `k`. In applications the
-point `y` is often a perturbation of another point `v`, for instance `y = x + ℓ` with `x` in a
-ball (summing over a lattice), or `y = a • z` with `a` in a compact set of dilations, and one wants
-the decay in terms of `v` instead. A Peetre-type inequality `1 + ‖v‖ ≤ A (1 + ‖y‖)` transfers the
-bound, at the cost of a factor `A ^ k`; the point `v` may live in any seminormed group.
+A Schwartz function $`f` satisfies $`\|f y\| \le C (1 + \|y\|)^{-k}` for every $`k`. In applications
+the point $`y` is often a perturbation of another point $`v`, for instance $`y = x + \mathcal{l}`
+with $`x` in a ball (summing over a lattice), or $`y = a \cdot z` with $`a` in a compact set of
+dilations, and one wants the decay in terms of $`v` instead. A Peetre-type inequality
+$`1 + \|v\| \le A (1 + \|y\|)` transfers the bound, at the cost of a factor $`A^k`; the point $`v`
+may live in any seminormed group.
 
 ## Main statements
 
-* `SchwartzMap.exists_norm_le_mul_one_add_norm_pow_inv`: there is `C ≥ 0` with
-  `‖f y‖ ≤ C A ^ k (1 + ‖v‖) ^ (-k)` whenever `1 + ‖v‖ ≤ A (1 + ‖y‖)`.
+* {forward}`SchwartzMap.exists_norm_le_mul_one_add_norm_pow_inv`: there is $`C \ge 0` with
+  $`\|f y\| \le C A^k (1 + \|v\|)^{-k}` whenever $`1 + \|v\| \le A (1 + \|y\|)`.
 -/
 
 public section
@@ -31,9 +35,9 @@ open scoped SchwartzMap
 variable {E F E' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
   [NormedSpace ℝ F] [SeminormedAddCommGroup E']
 
-/-- **Polynomial decay of a Schwartz function, transferred along a Peetre-type inequality.** For
-every `k` there is `C ≥ 0` such that `‖f y‖ ≤ C * A ^ k * (1 + ‖v‖)^(-k)` whenever
-`1 + ‖v‖ ≤ A * (1 + ‖y‖)`, for a point `v` of any seminormed group. -/
+/-- *Polynomial decay of a Schwartz function, transferred along a Peetre-type inequality.* For every
+{lean}`k` there is $`C \ge 0` such that $`\|f(y)\| \le C \cdot A^k \cdot (1 + \|v\|)^{-k}` whenever
+$`1 + \|v\| \le A \cdot (1 + \|y\|)`, for a point $`v` of any seminormed group. -/
 theorem exists_norm_le_mul_one_add_norm_pow_inv (f : 𝓢(E, F)) (k : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (A : ℝ) (y : E) (v : E'), 1 + ‖v‖ ≤ A * (1 + ‖y‖) →
       ‖f y‖ ≤ C * A ^ k * ((1 + ‖v‖) ^ k)⁻¹ := by

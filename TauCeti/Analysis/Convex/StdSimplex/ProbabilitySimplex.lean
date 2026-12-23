@@ -12,31 +12,35 @@ import Mathlib.Geometry.Convex.ConvexSpace.Barycenter
 import Mathlib.Topology.Algebra.Ring.Real
 import Mathlib.Topology.Order.Compact
 import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The probability simplex
 
-The probability simplex `TauCeti.simplex ι` is the set of weight vectors of
-`Convexity.StdSimplex ℝ ι` in `ι → ℝ`, the nonnegative vectors of sum `1`. Its points are the
-probability distributions, or mixed strategies, over `ι`.
+The probability simplex {forward_lean}`TauCeti.simplex ι` is the set of weight vectors of
+{forward_lean}`Convexity.StdSimplex ℝ ι` in $`\iota \to \mathbb{R}`, the nonnegative vectors of sum
+$`1`. Its points are the probability distributions, or mixed strategies, over $`\iota`.
 
 ## Main results
 
-* `TauCeti.mem_simplex_iff`: the simplex consists of the nonnegative vectors of sum `1`.
-* `TauCeti.convex_simplex`, `TauCeti.isCompact_simplex`: the simplex is convex, and compact over
-  a finite type.
-* `TauCeti.single_mem_simplex` and `TauCeti.const_inv_card_mem_simplex`: the pure strategies
-  and the uniform strategy lie in the simplex.
-* `TauCeti.prod_mem_simplex`: the product of mixed strategies is a distribution on the action
-  profiles.
-* `TauCeti.simplex_nonempty`, `TauCeti.nonempty_of_mem_simplex`: the simplex is nonempty exactly
-  when there is an action.
-* `TauCeti.normalizeWeights_mem_simplex`: dividing nonnegative weights by their nonzero
-  total puts them in the simplex; `TauCeti.normalizeWeights_mem_simplex_of_pos` is the case of
-  positive weights on a nonempty type.
-* `TauCeti.normalizeWeights_indicator_compl_mem_simplex`: deleting the actions of `S` from a
-  mixed strategy and renormalising gives a mixed strategy when less than all mass is deleted;
-  `TauCeti.ne_zero_of_normalizeWeights_ne_zero` shows that normalization creates no new support.
+* {forward}`TauCeti.mem_simplex_iff`: the simplex consists of the nonnegative vectors of sum $`1`.
+* {forward}`TauCeti.convex_simplex`, {forward}`TauCeti.isCompact_simplex`: the simplex is convex,
+  and compact over a finite type.
+* {forward}`TauCeti.single_mem_simplex` and {forward}`TauCeti.const_inv_card_mem_simplex`: the pure
+  strategies and the uniform strategy lie in the simplex.
+* {forward}`TauCeti.prod_mem_simplex`: the product of mixed strategies is a distribution on the
+  action profiles.
+* {forward}`TauCeti.simplex_nonempty`, {forward}`TauCeti.nonempty_of_mem_simplex`: the simplex is
+  nonempty exactly when there is an action.
+* {forward}`TauCeti.normalizeWeights_mem_simplex`: dividing nonnegative weights by their nonzero
+  total puts them in the simplex; {forward}`TauCeti.normalizeWeights_mem_simplex_of_pos` is the case
+  of positive weights on a nonempty type.
+* {forward}`TauCeti.normalizeWeights_indicator_compl_mem_simplex`: deleting the actions of $`S` from
+  a mixed strategy and renormalising gives a mixed strategy when less than all mass is deleted;
+  {forward}`TauCeti.ne_zero_of_normalizeWeights_ne_zero` shows that normalization creates no new
+  support.
 -/
 
 public section
@@ -48,16 +52,16 @@ namespace TauCeti
 variable {ι : Type*}
 
 variable (ι) in
-/-- The probability simplex in `ι → ℝ`, the weight vectors of `Convexity.StdSimplex ℝ ι`. Its
-points are the mixed strategies over the actions `ι`. -/
+/-- The probability simplex in $`\iota \to \mathbb{R}`, the weight vectors of
+{lean}`Convexity.StdSimplex ℝ ι`. Its points are the mixed strategies over the actions {lean}`ι`. -/
 def simplex : Set (ι → ℝ) :=
   Set.range fun p : StdSimplex ℝ ι ↦ ⇑p.weights
 
 variable (ι) in
-/-- The probability simplex is the set of weight vectors of `Convexity.StdSimplex ℝ ι`. -/
+/-- The probability simplex is the set of weight vectors of {lean}`Convexity.StdSimplex ℝ ι`. -/
 theorem simplex_def : simplex ι = Set.range fun p : StdSimplex ℝ ι ↦ ⇑p.weights := (rfl)
 
-/-- A vector is a mixed strategy exactly when its coordinates are nonnegative and sum to `1`. -/
+/-- A vector is a mixed strategy exactly when its coordinates are nonnegative and sum to $`1`. -/
 @[simp]
 theorem mem_simplex_iff [Fintype ι] {p : ι → ℝ} :
     p ∈ simplex ι ↔ (∀ i, 0 ≤ p i) ∧ ∑ i, p i = 1 :=
@@ -85,14 +89,15 @@ theorem normalizeWeights_mem_simplex_of_pos [Fintype ι] [Nonempty ι] {x : ι �
   normalizeWeights_mem_simplex (fun i ↦ (hx i).le)
     (Finset.sum_pos (fun i _ ↦ hx i) Finset.univ_nonempty).ne'
 
-/-- The mass retained outside `S` is one minus the mass deleted from a simplex point. -/
+/-- The mass retained outside {lean}`S` is one minus the mass deleted from a simplex point. -/
 theorem sum_indicator_compl_of_mem_simplex [Fintype ι] [DecidableEq ι] {p : ι → ℝ}
     (hp : p ∈ simplex ι) (S : Finset ι) :
     ∑ i, (↑(Sᶜ) : Set ι).indicator p i = 1 - ∑ i ∈ S, p i := by
   rw [sum_indicator_subset p (subset_univ _), compl_eq_univ_sdiff,
     sum_sdiff_eq_sub (subset_univ _), (mem_simplex_iff.1 hp).2]
 
-/-- Deleting `S` and renormalising gives a simplex point if the deleted mass is less than one. -/
+/-- Deleting {lean}`S` and renormalising gives a simplex point if the deleted mass is less than one.
+-/
 theorem normalizeWeights_indicator_compl_mem_simplex [Fintype ι] [DecidableEq ι] {p : ι → ℝ}
     (hp : p ∈ simplex ι) {S : Finset ι} (hS : ∑ i ∈ S, p i < 1) :
     normalizeWeights ((↑(Sᶜ) : Set ι).indicator p) ∈ simplex ι := by
@@ -107,7 +112,7 @@ theorem ne_zero_of_normalizeWeights_ne_zero [Fintype ι] {x : ι → ℝ} {i : �
   rw [normalizeWeights_apply] at h
   exact (div_ne_zero_iff.mp h).1
 
-/-- A nonzero weight after deletion and renormalisation was nonzero and outside `S`. -/
+/-- A nonzero weight after deletion and renormalisation was nonzero and outside {lean}`S`. -/
 theorem notMem_and_ne_zero_of_normalizeWeights_indicator_compl_ne_zero
     [Fintype ι] [DecidableEq ι] {p : ι → ℝ} {S : Finset ι} {i : ι}
     (h : normalizeWeights ((↑(Sᶜ) : Set ι).indicator p) i ≠ 0) : i ∉ S ∧ p i ≠ 0 := by
@@ -124,7 +129,7 @@ variable (ι) in
 theorem isCompact_simplex [Finite ι] : IsCompact (simplex ι) :=
   isCompact_range (StdSimplex.isEmbedding_toFun_comp_weights ℝ ι).continuous
 
-/-- The pure strategy playing `i` is a mixed strategy. -/
+/-- The pure strategy playing {lean}`i` is a mixed strategy. -/
 theorem single_mem_simplex [DecidableEq ι] (i : ι) : Pi.single i 1 ∈ simplex ι :=
   StdSimplex.pi_single_mem_range_toFun_comp_weights i
 

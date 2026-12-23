@@ -11,55 +11,63 @@ public import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Star-convex sets: dilates, germs and complements of closed half-subspaces
 
-The dilates of a set `s` star-convex about `0` increase with the factor: `p • s ⊆ q • s` for
-`0 ≤ p ≤ q` (`StarConvex.smul_mono`), and in particular for a convex set containing `0`
-(`Convex.smul_mono_of_zero_mem`). Thresholds defined by dilates, such as successive minima, are
-monotone because of this. A step `ε • w` that stays in a set star-convex at `p` may be shrunk to
-any smaller nonnegative step (`StarConvex.add_smul_mem_of_le`). A function continuous on a set
-star-convex about `a` is continuous along each segment `t ↦ a + t • (p - a)`, `t ∈ [0, 1]`
-(`StarConvex.continuousOn_comp_add_smul_sub`), and every segment from a point of the set towards
-the centre stays in the set (`StarConvex.add_smul_center_sub_mem`).
+The dilates of a set $`s` star-convex about $`0` increase with the factor:
+$`p \cdot s \subseteq q \cdot s` for $`0 \le p \le q` ({forward}`StarConvex.smul_mono`), and in
+particular for a convex set containing $`0` ({forward}`Convex.smul_mono_of_zero_mem`). Thresholds
+defined by dilates, such as successive minima, are monotone because of this. A step
+$`\varepsilon \cdot w` that stays in a set star-convex at $`p` may be shrunk to any smaller
+nonnegative step ({forward}`StarConvex.add_smul_mem_of_le`). A function continuous on a set
+star-convex about $`a` is continuous along each segment $`t \mapsto a + t \cdot (p - a)`,
+$`t \in [0, 1]` ({forward}`StarConvex.continuousOn_comp_add_smul_sub`), and every segment from a
+point of the set towards the centre stays in the set
+({forward}`StarConvex.add_smul_center_sub_mem`).
 
-For a subspace `W` of a vector space `E` over a linearly ordered field and a linear functional
-`φ` on `E`, the set `{x ∈ W | φ x ≤ 0}` is a closed half of `W`. Its complement in `E` is
-star-convex about any `v ∈ W` with `0 < φ v`
-(`TauCeti.starConvex_compl_setOf_mem_and_nonpos`): a segment from `v` that ends outside `W`
-leaves `W` at once, and one that ends in `W` stays where `φ` is positive. This is the
-subspace analogue of Mathlib's `starConvex_compl_Iic`. Every neighbourhood of `0` in a real
-topological vector space contains such a centre outside the closed half-subspace, a small
-positive multiple of any `v ∈ W` with `0 < φ v`
-(`TauCeti.exists_mem_starConvex_compl_setOf_mem_and_nonpos`).
+For a subspace $`W` of a vector space $`E` over a linearly ordered field and a linear functional
+$`\varphi` on $`E`, the set $`\{x \in W \mid \varphi(x) \le 0\}` is a closed half of $`W`. Its
+complement in $`E` is star-convex about any $`v \in W` with $`0 < \varphi v`
+({forward}`TauCeti.starConvex_compl_setOf_mem_and_nonpos`): a segment from $`v` that ends outside
+$`W` leaves $`W` at once, and one that ends in $`W` stays where $`\varphi` is positive. This is the
+subspace analogue of Mathlib's {name}`starConvex_compl_Iic`. Every neighbourhood of $`0` in a real
+topological vector space contains such a centre outside the closed half-subspace, a small positive
+multiple of any $`v \in W` with $`0 < \varphi v`
+({forward}`TauCeti.exists_mem_starConvex_compl_setOf_mem_and_nonpos`).
 
-Steps from the centre `c` of a star-convex set `S` only depend on `S` near `c`: if `S` contains
-`c + ε • w` for some `ε > 0` and agrees with `S'` near `c`, then `S'` contains `c + t • w` for all
-small `t > 0` (`StarConvex.eventually_add_smul_mem_of_eventuallyEq`), and likewise for two-sided
-steps `c ± t • w` (`StarConvex.exists_add_sub_smul_mem_of_eventuallyEq`). In particular, two sets
-`C` and `C'` closed under multiplication by nonnegative scalars whose translates `c +ᵥ C` and
-`c +ᵥ C'` agree near `c` are equal (`TauCeti.eq_of_vadd_eventuallyEq`). If a set `Δ` agrees with
-`c +ᵥ C` near `c`, then a small step `c + r • ν` lies in `Δ` exactly when `r • ν ∈ C`
-(`Filter.EventuallyEq.eventually_add_smul_mem_iff_smul_mem`).
+Steps from the centre $`c` of a star-convex set $`S` only depend on $`S` near $`c`: if $`S` contains
+$`c + \varepsilon \cdot w` for some $`\varepsilon > 0` and agrees with $`S'` near $`c`, then $`S'`
+contains $`c + t \cdot w` for all small $`t > 0`
+({forward}`StarConvex.eventually_add_smul_mem_of_eventuallyEq`), and likewise for two-sided steps
+$`c \pm t \cdot w` ({forward}`StarConvex.exists_add_sub_smul_mem_of_eventuallyEq`). In particular,
+two sets $`C` and $`C'` closed under multiplication by nonnegative scalars whose translates
+$`c +_v C` and $`c +_v C'` agree near $`c` are equal ({forward}`TauCeti.eq_of_vadd_eventuallyEq`).
+If a set $`\Delta` agrees with $`c +_v C` near $`c`, then a small step $`c + r \cdot \nu` lies in
+$`\Delta` exactly when $`r \cdot \nu \in C`
+({forward}`Filter.EventuallyEq.eventually_add_smul_mem_iff_smul_mem`).
 
-A convex set `Δ` which is a translated cone near each of two points looks the same near both when
-they lie on a segment that `Δ` extends beyond. Let `Δ` contain `v` and `a + δ • (a - v)` for some
-`δ > 0`, and agree with `a +ᵥ C` near `a` and with `s +ᵥ C'` near `s = v + t • (a - v)`,
-`0 < t ≤ 1`, for cones `C` and `C'`. Then `C = C'`
-(`Convex.eq_of_vadd_eventuallyEq_of_add_smul_sub_mem`), so the translate `(a - s) +ᵥ Δ` agrees
-with `Δ` near `a` (`Convex.vadd_eventuallyEq_of_vadd_eventuallyEq`). For a polytope this says that
-the tangent cone is constant along the relative interior of a face.
+A convex set $`\Delta` which is a translated cone near each of two points looks the same near both
+when they lie on a segment that $`\Delta` extends beyond. Let $`\Delta` contain $`v` and
+$`a + \delta \cdot (a - v)` for some $`\delta > 0`, and agree with $`a +_v C` near $`a` and with
+$`s +_v C'` near $`s = v + t \cdot (a - v)`, $`0 < t \le 1`, for cones $`C` and $`C'`. Then
+$`C = C'` ({forward}`Convex.eq_of_vadd_eventuallyEq_of_add_smul_sub_mem`), so the translate
+$`(a - s) +_v \Delta` agrees with $`\Delta` near $`a`
+({forward}`Convex.vadd_eventuallyEq_of_vadd_eventuallyEq`). For a polytope this says that the
+tangent cone is constant along the relative interior of a face.
 
-If a nonempty set `t` is star-convex about every point of `s`, then `s ⊆ t`
-(`Set.Nonempty.subset_of_forall_starConvex`). The points about which a set is star-convex form a
-convex set (`Set.convex_setOf_starConvex`).
+If a nonempty set $`t` is star-convex about every point of $`s`, then $`s \subseteq t`
+({forward}`Set.Nonempty.subset_of_forall_starConvex`). The points about which a set is star-convex
+form a convex set ({forward}`Set.convex_setOf_starConvex`).
 
 ## References
 
-`Convex.smul_mono_of_zero_mem` follows the lemma of the same name in the successive-minima
-proposal for Mathlib by Kevin H. Wilson, `Mathlib/Analysis/Convex/Basic.lean` at
-<https://github.com/khwilson/mathlib4/blob/8423d1c878e50d8504a230ffd9b6ec76ce6a08eb/Mathlib/Analysis/Convex/Basic.lean>
+{forward}`Convex.smul_mono_of_zero_mem` follows the lemma of the same name in the successive-minima
+proposal for Mathlib by Kevin H. Wilson, {module}`Mathlib.Analysis.Convex.Basic` at
+{url}`https://github.com/khwilson/mathlib4/blob/8423d1c878e50d8504a230ffd9b6ec76ce6a08eb/Mathlib/Analysis/Convex/Basic.lean`
 (Apache 2.0).
 -/
 
@@ -70,8 +78,8 @@ namespace TauCeti
 variable {𝕜 E : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] [AddCommGroup E]
   [Module 𝕜 E]
 
-/-- The complement of the closed half-subspace `{x ∈ W | φ x ≤ 0}` is star-convex about any
-`v ∈ W` with `0 < φ v`. -/
+/-- The complement of the closed half-subspace {lean}`{x ∈ W | φ x ≤ 0}` is star-convex about any
+$`v \in W` with {lean}`0 < φ v`. -/
 theorem starConvex_compl_setOf_mem_and_nonpos {W : Submodule 𝕜 E} {φ : E →ₗ[𝕜] 𝕜} {v : E}
     (hv : v ∈ W) (hφv : 0 < φ v) : StarConvex 𝕜 v {x | x ∈ W ∧ φ x ≤ 0}ᶜ := by
   rintro x hx a b ha hb hab ⟨hmem, hle⟩
@@ -86,9 +94,10 @@ theorem starConvex_compl_setOf_mem_and_nonpos {W : Submodule 𝕜 E} {φ : E →
     exact hx ⟨hxW, by nlinarith⟩
 
 open Topology in
-/-- A neighbourhood `K` of `0` in a real topological vector space contains a point `c` outside the
-closed half-subspace `{x ∈ W | φ x ≤ 0}` about which its complement is star-convex, as soon as
-`0 < φ v` for some `v ∈ W`: `K` is absorbent, so it contains a positive multiple of `v`. -/
+/-- A neighbourhood {lean}`K` of $`0` in a real topological vector space contains a point $`c`
+outside the closed half-subspace {lean}`{x ∈ W | φ x ≤ 0}` about which its complement is
+star-convex, as soon as {lean}`0 < φ v` for some $`v \in W`: {lean}`K` is absorbent, so it contains
+a positive multiple of {lean}`v`. -/
 theorem exists_mem_starConvex_compl_setOf_mem_and_nonpos {F : Type*} [AddCommGroup F]
     [Module ℝ F] [TopologicalSpace F] [ContinuousSMul ℝ F] {K : Set F} (hK : K ∈ 𝓝 (0 : F))
     {W : Submodule ℝ F} {φ : F →ₗ[ℝ] ℝ} {v : F} (hv : v ∈ W) (hφv : 0 < φ v) :
@@ -110,8 +119,8 @@ open scoped Pointwise
 variable {𝕜 E : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] [AddCommGroup E]
   [Module 𝕜 E] {s : Set E} {p q : 𝕜}
 
-/-- The dilates of a set star-convex about `0` increase with the factor: `p • s ⊆ q • s` whenever
-`0 ≤ p ≤ q`. -/
+/-- The dilates of a set star-convex about $`0` increase with the factor:
+$`p \cdot s \subseteq q \cdot s` whenever $`0 \le p \le q`. -/
 theorem StarConvex.smul_mono (hs : StarConvex 𝕜 0 s) (hp : 0 ≤ p) (hpq : p ≤ q) :
     p • s ⊆ q • s := by
   rintro _ ⟨x, hx, rfl⟩
@@ -122,14 +131,15 @@ theorem StarConvex.smul_mono (hs : StarConvex 𝕜 0 s) (hp : 0 ≤ p) (hpq : p 
     rw [Set.mem_smul_set_iff_inv_smul_mem₀ hq.ne', smul_smul]
     exact hs.smul_mem hx (mul_nonneg (inv_nonneg.2 hq.le) hp) ((inv_mul_le_one₀ hq).2 hpq)
 
-/-- The dilates of a convex set containing `0` increase with the factor: `p • s ⊆ q • s` whenever
-`0 ≤ p ≤ q`. -/
+/-- The dilates of a convex set containing $`0` increase with the factor:
+$`p \cdot s \subseteq q \cdot s` whenever $`0 \le p \le q`. -/
 theorem Convex.smul_mono_of_zero_mem (hs : Convex 𝕜 s) (h₀ : (0 : E) ∈ s) (hp : 0 ≤ p)
     (hpq : p ≤ q) : p • s ⊆ q • s :=
   (hs.starConvex h₀).smul_mono hp hpq
 
-/-- **Shrinking a step inside a star-convex set.** If a set `s` is star-convex at `p` and contains
-`p + η • w`, then it contains `p + ε • w` for every `ε ∈ [0, η]`. -/
+/-- *Shrinking a step inside a star-convex set.* If a set {lean}`s` is star-convex at {lean}`p` and
+contains $`p + \eta \cdot w`, then it contains $`p + \varepsilon \cdot w` for every
+$`\varepsilon \in [0, \eta]`. -/
 theorem StarConvex.add_smul_mem_of_le {p w : E} {ε η : 𝕜} (hs : StarConvex 𝕜 p s)
     (hw : p + η • w ∈ s) (hε : 0 ≤ ε) (hεη : ε ≤ η) : p + ε • w ∈ s := by
   obtain rfl | hη := (hε.trans hεη).eq_or_lt
@@ -140,9 +150,9 @@ theorem StarConvex.add_smul_mem_of_le {p w : E} {ε η : 𝕜} (hs : StarConvex 
 
 end Dilate
 
-/-- **Continuity along the segments of a star-convex set.** If `s` is star-convex about `a` and
-`G` is continuous on `s`, then for every `p ∈ s` the map `t ↦ G (a + t • (p - a))` is continuous
-on `[0, 1]`. -/
+/-- *Continuity along the segments of a star-convex set.* If {lean}`s` is star-convex about
+{lean}`a` and {lean}`G` is continuous on {lean}`s`, then for every $`p \in s` the map
+$`t \mapsto G (a + t \cdot (p - a))` is continuous on $`[0, 1]`. -/
 theorem StarConvex.continuousOn_comp_add_smul_sub {𝕜 E F : Type*} [Ring 𝕜] [PartialOrder 𝕜]
     [AddRightMono 𝕜] [TopologicalSpace 𝕜] [AddCommGroup E] [Module 𝕜 E] [TopologicalSpace E]
     [ContinuousAdd E] [ContinuousSMul 𝕜 E] [TopologicalSpace F] {s : Set E} {a p : E}
@@ -151,9 +161,9 @@ theorem StarConvex.continuousOn_comp_add_smul_sub {𝕜 E F : Type*} [Ring 𝕜]
   hG.comp (continuous_const.add (continuous_id.smul continuous_const)).continuousOn
     fun _ ht ↦ hs.add_smul_sub_mem hp ht.1 ht.2
 
-/-- **Segments towards a star centre.** If `s` is star-convex about `a` and `p ∈ s`, then
-`p + t • (a - p) ∈ s` for every `t ∈ [0, 1]`. This is `StarConvex.add_smul_sub_mem` with the
-segment run from `p` towards the centre. -/
+/-- *Segments towards a star centre.* If {lean}`s` is star-convex about {lean}`a` and $`p \in s`,
+then $`p + t \cdot (a - p) \in s` for every $`t \in [0, 1]`. This is
+{name}`StarConvex.add_smul_sub_mem` with the segment run from {lean}`p` towards the centre. -/
 theorem StarConvex.add_smul_center_sub_mem {𝕜 E : Type*} [Ring 𝕜] [PartialOrder 𝕜]
     [AddRightMono 𝕜] [AddCommGroup E] [Module 𝕜 E] {s : Set E} {a p : E}
     (hs : StarConvex 𝕜 a s) (hp : p ∈ s) {t : 𝕜} (ht₀ : 0 ≤ t) (ht₁ : t ≤ 1) :
@@ -162,15 +172,16 @@ theorem StarConvex.add_smul_center_sub_mem {𝕜 E : Type*} [Ring 𝕜] [Partial
   rw [segment_symm 𝕜, segment_eq_image']
   exact Set.mem_image_of_mem _ ⟨ht₀, ht₁⟩
 
-/-- If `t` is nonempty and star-convex about every point of `s`, then `s ⊆ t`. Nonemptiness is
-needed because the empty set is star-convex about every point. -/
+/-- If {lean}`t` is nonempty and star-convex about every point of {lean}`s`, then $`s \subseteq t`.
+Nonemptiness is needed because the empty set is star-convex about every point. -/
 theorem Set.Nonempty.subset_of_forall_starConvex {𝕜 E : Type*} [Semiring 𝕜] [PartialOrder 𝕜]
     [ZeroLEOneClass 𝕜] [AddCommMonoid E] [Module 𝕜 E] {s t : Set E} (ht : t.Nonempty)
     (h : ∀ y ∈ s, StarConvex 𝕜 y t) : s ⊆ t :=
   fun _ hy ↦ (h _ hy).mem ht
 
-/-- The points about which a set `t` is star-convex form a convex set: if `t` is star-convex about
-`y₁` and `y₂`, then it is star-convex about every point of the segment between them. -/
+/-- The points about which a set {lean}`t` is star-convex form a convex set: if {lean}`t` is
+star-convex about $`y_1` and $`y_2`, then it is star-convex about every point of the segment between
+them. -/
 theorem Set.convex_setOf_starConvex {𝕜 E : Type*} [Semifield 𝕜] [LinearOrder 𝕜]
     [IsOrderedRing 𝕜] [AddCommMonoid E] [Module 𝕜 E] (t : Set E) :
     Convex 𝕜 {y | StarConvex 𝕜 y t} := by
@@ -202,9 +213,10 @@ open scoped Pointwise
 variable {V : Type*} [AddCommGroup V] [Module ℝ V] [TopologicalSpace V] [ContinuousAdd V]
   [ContinuousSMul ℝ V] {S S' : Set V} {c w : V} {ε : ℝ}
 
-/-- **Steps from the centre of a star-convex set only depend on the set near the centre.** If `S`
-is star-convex at `c`, contains `c + ε • w` for some `ε > 0`, and agrees with `S'` near `c`, then
-`S'` contains `c + t • w` for all small enough `t > 0`. -/
+/-- *Steps from the centre of a star-convex set only depend on the set near the centre.* If
+{lean}`S` is star-convex at {lean}`c`, contains $`c + \varepsilon \cdot w` for some
+$`\varepsilon > 0`, and agrees with {lean}`S'` near {lean}`c`, then {lean}`S'` contains
+$`c + t \cdot w` for all small enough $`t > 0`. -/
 theorem StarConvex.eventually_add_smul_mem_of_eventuallyEq (hS : StarConvex ℝ c S)
     (hSS' : S =ᶠ[𝓝 c] S') (hε : 0 < ε) (hw : c + ε • w ∈ S) :
     ∀ᶠ t in 𝓝[>] (0 : ℝ), c + t • w ∈ S' := by
@@ -214,9 +226,10 @@ theorem StarConvex.eventually_add_smul_mem_of_eventuallyEq (hS : StarConvex ℝ 
   filter_upwards [hlim.eventually hSS'.mem_iff, Ioc_mem_nhdsGT hε] with t ht htε
   exact ht.1 (hS.add_smul_mem_of_le hw htε.1.le htε.2)
 
-/-- **Two-sided directions of a star-convex set only depend on the set near the centre.** If `S`
-is star-convex at `c` and contains `c + ε • w` and `c - ε • w` for some `ε > 0`, then any set
-`S'` agreeing with `S` near `c` contains `c + t • w` and `c - t • w` for some `t > 0`. -/
+/-- *Two-sided directions of a star-convex set only depend on the set near the centre.* If {lean}`S`
+is star-convex at {lean}`c` and contains $`c + \varepsilon \cdot w` and $`c - \varepsilon \cdot w`
+for some $`\varepsilon > 0`, then any set {lean}`S'` agreeing with {lean}`S` near {lean}`c` contains
+$`c + t \cdot w` and $`c - t \cdot w` for some $`t > 0`. -/
 theorem StarConvex.exists_add_sub_smul_mem_of_eventuallyEq (hS : StarConvex ℝ c S)
     (hSS' : S =ᶠ[𝓝 c] S') (hε : 0 < ε) (hp : c + ε • w ∈ S) (hm : c - ε • w ∈ S) :
     ∃ t : ℝ, 0 < t ∧ c + t • w ∈ S' ∧ c - t • w ∈ S' := by
@@ -228,10 +241,10 @@ theorem StarConvex.exists_add_sub_smul_mem_of_eventuallyEq (hS : StarConvex ℝ 
 
 namespace TauCeti
 
-/-- **Cones agreeing near their vertex are nested.** Let `C` and `C'` be sets closed under
-multiplication by nonnegative scalars. If the translates `c +ᵥ C` and `c +ᵥ C'` agree near `c`,
-then `C ⊆ C'`: a small positive multiple of a vector of `C` lies in `C'`, and so does the
-vector. -/
+/-- *Cones agreeing near their vertex are nested.* Let {lean}`C` and {lean}`C'` be sets closed under
+multiplication by nonnegative scalars. If the translates {lean}`c +ᵥ C` and {lean}`c +ᵥ C'` agree
+near {lean}`c`, then $`C \subseteq C'`: a small positive multiple of a vector of {lean}`C` lies in
+{lean}`C'`, and so does the vector. -/
 theorem subset_of_vadd_eventuallyEq {C C' : Set V} (hC : ∀ ν ∈ C, ∀ t : ℝ, 0 ≤ t → t • ν ∈ C)
     (hC' : ∀ ν ∈ C', ∀ t : ℝ, 0 ≤ t → t • ν ∈ C') (h : c +ᵥ C =ᶠ[𝓝 c] c +ᵥ C') : C ⊆ C' := by
   intro ν hν
@@ -250,18 +263,18 @@ theorem subset_of_vadd_eventuallyEq {C C' : Set V} (hC : ∀ ν ∈ C, ∀ t : �
   have htν : t • ν ∈ C' := Set.vadd_mem_vadd_set_iff.1 htC
   simpa [smul_smul, inv_mul_cancel₀ ht.ne'] using hC' _ htν t⁻¹ (inv_nonneg.2 ht.le)
 
-/-- **Cones agreeing near their vertex are equal.** Let `C` and `C'` be sets closed under
-multiplication by nonnegative scalars. If the translates `c +ᵥ C` and `c +ᵥ C'` agree near `c`,
-then `C = C'`. -/
+/-- *Cones agreeing near their vertex are equal.* Let {lean}`C` and {lean}`C'` be sets closed under
+multiplication by nonnegative scalars. If the translates {lean}`c +ᵥ C` and {lean}`c +ᵥ C'` agree
+near {lean}`c`, then $`C = C'`. -/
 theorem eq_of_vadd_eventuallyEq {C C' : Set V} (hC : ∀ ν ∈ C, ∀ t : ℝ, 0 ≤ t → t • ν ∈ C)
     (hC' : ∀ ν ∈ C', ∀ t : ℝ, 0 ≤ t → t • ν ∈ C') (h : c +ᵥ C =ᶠ[𝓝 c] c +ᵥ C') : C = C' :=
   (subset_of_vadd_eventuallyEq hC hC' h).antisymm (subset_of_vadd_eventuallyEq hC' hC h.symm)
 
 end TauCeti
 
-/-- **Small steps in a set agreeing with a translate near the base point.** If `Δ` agrees with the
-translate `c +ᵥ C` near `c`, then for all small `r` the step `c + r • ν` lies in `Δ` exactly when
-`r • ν ∈ C`. -/
+/-- *Small steps in a set agreeing with a translate near the base point.* If {lean}`Δ` agrees with
+the translate {lean}`c +ᵥ C` near {lean}`c`, then for all small $`r` the step $`c + r \cdot \nu`
+lies in {lean}`Δ` exactly when $`r \cdot \nu \in C`. -/
 theorem Filter.EventuallyEq.eventually_add_smul_mem_iff_smul_mem {Δ C : Set V}
     (h : Δ =ᶠ[𝓝 c] c +ᵥ C) (ν : V) : ∀ᶠ r in 𝓝 (0 : ℝ), c + r • ν ∈ Δ ↔ r • ν ∈ C := by
   have hlim : Tendsto (fun r : ℝ ↦ c + r • ν) (𝓝 0) (𝓝 c) :=
@@ -269,10 +282,11 @@ theorem Filter.EventuallyEq.eventually_add_smul_mem_iff_smul_mem {Δ C : Set V}
   filter_upwards [hlim.eventually h.mem_iff] with r hr
   rw [hr, ← vadd_eq_add, Set.vadd_mem_vadd_set_iff]
 
-/-- **Local cones of a convex set along a segment.** Let `Δ` be convex and contain `v` and a point
-`a + δ • (a - v)` beyond `a`, `δ > 0`. If near `a` the set `Δ` agrees with a translated cone
-`a +ᵥ C`, and near `v + t • (a - v)`, `0 < t ≤ 1`, with a translated cone `(v + t • (a - v)) +ᵥ C'`,
-where `C` and `C'` are closed under multiplication by nonnegative scalars, then `C = C'`. -/
+/-- *Local cones of a convex set along a segment.* Let {lean}`Δ` be convex and contain {lean}`v` and
+a point $`a + \delta \cdot (a - v)` beyond {lean}`a`, $`\delta > 0`. If near {lean}`a` the set
+{lean}`Δ` agrees with a translated cone {lean}`a +ᵥ C`, and near $`v + t \cdot (a - v)`,
+$`0 < t \le 1`, with a translated cone {lean}`(v + t • (a - v)) +ᵥ C'`, where {lean}`C` and
+{lean}`C'` are closed under multiplication by nonnegative scalars, then $`C = C'`. -/
 theorem Convex.eq_of_vadd_eventuallyEq_of_add_smul_sub_mem {Δ C C' : Set V} (hΔ : Convex ℝ Δ)
     {a v : V} (hv : v ∈ Δ) {δ : ℝ} (hδ : 0 < δ) (hw : a + δ • (a - v) ∈ Δ) {t : ℝ} (ht : 0 < t)
     (ht₁ : t ≤ 1) (hC : ∀ ν ∈ C, ∀ r : ℝ, 0 ≤ r → r • ν ∈ C)
@@ -324,11 +338,12 @@ theorem Convex.eq_of_vadd_eventuallyEq_of_add_smul_sub_mem {Δ C C' : Set V} (h�
     exact hcone hC (mul_pos hl₁ hr) (hra.1 (heq ▸ hmem))
   exact hCC'.antisymm hC'C
 
-/-- **Translating a locally conic convex set along a segment.** Let `Δ` be convex and contain `v`
-and a point `a + δ • (a - v)` beyond `a`, `δ > 0`. Suppose that near `a` the set `Δ` agrees with a
-translated cone `a +ᵥ C`, and near `s = v + t • (a - v)`, `0 < t ≤ 1`, with a translated cone
-`s +ᵥ C'`, where `C` and `C'` are closed under multiplication by nonnegative scalars. Then the
-translate `(a - s) +ᵥ Δ = (1 - t) • (a - v) +ᵥ Δ` agrees with `Δ` near `a`. -/
+/-- *Translating a locally conic convex set along a segment.* Let {lean}`Δ` be convex and contain
+{lean}`v` and a point $`a + \delta \cdot (a - v)` beyond {lean}`a`, $`\delta > 0`. Suppose that near
+{lean}`a` the set {lean}`Δ` agrees with a translated cone {lean}`a +ᵥ C`, and near
+$`s = v + t \cdot (a - v)`, $`0 < t \le 1`, with a translated cone $`s +_v C'`, where {lean}`C` and
+{lean}`C'` are closed under multiplication by nonnegative scalars. Then the translate
+$`(a - s) +_v \Delta =` {lean}`(1 - t) • (a - v) +ᵥ Δ` agrees with {lean}`Δ` near {lean}`a`. -/
 theorem Convex.vadd_eventuallyEq_of_vadd_eventuallyEq {Δ C C' : Set V} (hΔ : Convex ℝ Δ)
     {a v : V} (hv : v ∈ Δ) {δ : ℝ} (hδ : 0 < δ) (hw : a + δ • (a - v) ∈ Δ) {t : ℝ} (ht : 0 < t)
     (ht₁ : t ≤ 1) (hC : ∀ ν ∈ C, ∀ r : ℝ, 0 ≤ r → r • ν ∈ C)

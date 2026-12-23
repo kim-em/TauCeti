@@ -9,21 +9,23 @@ public import TauCeti.MeasureTheory.Integral.RieszMarkovKakutani.WeakStar
 public import Mathlib.Analysis.Convolution
 import Mathlib.Topology.ContinuousMap.CocompactMap
 
+set_option doc.verso true
+
 /-!
 # Convolution limits for bounded families of integrable kernels
 
-Eventually integrable, uniformly `L¹`-bounded scalar kernels have a limiting finite scalar measure
+Eventually integrable, uniformly $`L^1`-bounded scalar kernels have a limiting finite scalar measure
 along a common nontrivial refinement of the parameter filter. Convolving with any continuous
 function vanishing at infinity then converges pointwise to convolution with that measure. Both the
 test function and the spatial point may vary after the filter and measure have been chosen.
 
 This applies in particular to the kernels obtained by applying a bounded translation-invariant
-`L¹` operator to a contractive approximate identity. No invariance or regularity of the
+$`L^1` operator to a contractive approximate identity. No invariance or regularity of the
 reference measure is needed for the compactness assertion itself.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, Sections 5.2–5.3.
 -/
 
@@ -38,7 +40,7 @@ variable {G 𝕜 ι : Type*} [AddGroup G] [TopologicalSpace G] [IsTopologicalAdd
   [T2Space G] [LocallyCompactSpace G] [MeasurableSpace G] [BorelSpace G] [RCLike 𝕜]
 
 /-- A bounded family of eventually integrable kernels has a common limiting scalar measure for all
-convolutions with `C₀` functions, at every spatial point, retaining its `L¹` bound as a bound
+convolutions with $`C_0` functions, at every spatial point, retaining its $`L^1` bound as a bound
 on total variation. The refinement and the measure are independent of the test function
 and the spatial point. -/
 theorem exists_tendsto_convolution_of_integral_norm_le

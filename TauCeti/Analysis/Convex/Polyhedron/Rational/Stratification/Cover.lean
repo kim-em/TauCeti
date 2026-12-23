@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Analysis.Convex.Polyhedron.Rational.Stratification.Basic
 
+set_option doc.verso true
+
 /-!
 # Closed charts subordinate to finite semilinear covers
 
@@ -20,9 +22,12 @@ limits from the domain inside its chosen patch.
 The construction restricts the common sign-cell stratification of the domain
 and the cover. It retains boundary strata and arbitrary real offsets.
 
-Adapted from `Mei/Geometry/Convex/Polyhedron/Rational/Stratification/Cover.lean` in
+Adapted from [Mei/Geometry/Convex/Polyhedron/Rational/Stratification/Cover.lean][Cover] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`a79c57178cc83666fc244ca6e6eeaa722e9b8bc7` (Apache 2.0).
+[a79c57178cc83666fc244ca6e6eeaa722e9b8bc7][Mei-a79c571] (Apache 2.0).
+
+[Cover]: https://github.com/yuma-mizuno-lean/Mei/blob/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7/Mei/Geometry/Convex/Polyhedron/Rational/Stratification/Cover.lean
+[Mei-a79c571]: https://github.com/yuma-mizuno-lean/Mei/tree/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7
 -/
 
 public section

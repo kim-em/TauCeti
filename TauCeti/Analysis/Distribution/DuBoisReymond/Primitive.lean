@@ -11,29 +11,34 @@ import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import TauCeti.Analysis.Sobolev.WeakDeriv.Interval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak primitives on an interval
 
-Let `g` and `k` be integrable on `(a, b)`, with values in a real Banach space, and suppose that
-for every smooth compactly supported `χ` with `tsupport χ ⊆ (-∞, b)`
+Let $`g` and $`k` be integrable on $`(a, b)`, with values in a real Banach space, and suppose that
+for every smooth compactly supported $`\chi` with
+$`\operatorname{tsupport}(\chi) \subseteq (-\infty, b)`
 
-`∫_a^b (χ' g + χ k) + χ(a) c = 0`.
+$`\int_a^b (\chi' g + \chi k) + \chi(a) c = 0`.
 
-This is the weak form of `g' = k` with `g a = c`. Then `g t = c + ∫_a^t k` at almost every
-`t ∈ (a, b)` (`TauCeti.ae_eq_const_add_primitive`), and at every `t ∈ [a, b]` if `g` is continuous
-on `[a, b]` (`TauCeti.eq_const_add_primitive`).
+This is the weak form of $`g' = k` with $`g(a) = c`. Then $`g t = c + \int_a^t k` at almost every
+$`t \in (a, b)` ({forward}`TauCeti.ae_eq_const_add_primitive`), and at every $`t \in [a, b]` if $`g`
+is continuous on $`[a, b]` ({forward}`TauCeti.eq_const_add_primitive`).
 
-Tests supported in `(a, b)` make `k` the weak derivative of `g` on `(a, b)`, so `g` is almost
-everywhere a constant `c'` plus `∫_a^t k`
-(`TauCeti.HasWeakLineDerivOn.exists_ae_eq_add_intervalIntegral_left`). Integrating by parts
-against a bump equal to `1` at `a` and vanishing at `b`
-(`TauCeti.HasWeakLineDerivOn.integral_deriv_smul_eq_sub`) shows that `c' = c`.
+Tests supported in $`(a, b)` make $`k` the weak derivative of $`g` on $`(a, b)`, so $`g` is almost
+everywhere a constant $`c'` plus $`\int_a^t k`
+({name}`TauCeti.HasWeakLineDerivOn.exists_ae_eq_add_intervalIntegral_left`). Integrating by parts
+against a bump equal to $`1` at $`a` and vanishing at $`b`
+({name}`TauCeti.HasWeakLineDerivOn.integral_deriv_smul_eq_sub`) shows that $`c' = c`.
 
 ## Main declarations
 
-* `TauCeti.ae_eq_const_add_primitive`: identification of a weak primitive almost everywhere.
-* `TauCeti.eq_const_add_primitive`: identification at every time, for continuous `g`.
+* {forward}`TauCeti.ae_eq_const_add_primitive`: identification of a weak primitive almost
+  everywhere.
+* {forward}`TauCeti.eq_const_add_primitive`: identification at every time, for continuous $`g`.
 -/
 
 public section
@@ -45,9 +50,10 @@ namespace TauCeti
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F] {a b : ℝ}
 
-/-- **Identification of a weak primitive.** Let `g` and `k` be integrable on `(a, b)` and satisfy
-the time identity `∫_a^b (χ' g + χ k) + χ(a) c = 0` for every smooth `χ` with compact support in
-`(-∞, b)`. Then `g t = c + ∫_a^t k` for almost every `t ∈ (a, b)`. -/
+/-- *Identification of a weak primitive.* Let {lean}`g` and {lean}`k` be integrable on $`(a, b)` and
+satisfy the time identity $`\int_a^b (\chi' g + \chi k) + \chi(a) c = 0` for every smooth $`\chi`
+with compact support in $`(-\infty, b)`. Then $`g t = c + \int_a^t k` for almost every
+$`t \in (a, b)`. -/
 theorem ae_eq_const_add_primitive {g k : ℝ → F} {c : F} (hab : a < b)
     (hg : IntegrableOn g (Ioo a b)) (hk : IntegrableOn k (Ioo a b))
     (h : ∀ χ : ℝ → ℝ, ContDiff ℝ (⊤ : ℕ∞) χ → HasCompactSupport χ → tsupport χ ⊆ Iio b →
@@ -101,8 +107,8 @@ theorem ae_eq_const_add_primitive {g k : ℝ → F} {c : F} (hab : a < b)
   obtain rfl := h₀
   exact hc'
 
-/-- **Identification of a weak primitive, continuous version.** If moreover `g` is continuous on
-`[a, b]`, then `g t = c + ∫_a^t k` for every `t ∈ [a, b]`. -/
+/-- *Identification of a weak primitive, continuous version.* If moreover {lean}`g` is continuous on
+$`[a, b]`, then $`g t = c + \int_a^t k` for every $`t \in [a, b]`. -/
 theorem eq_const_add_primitive {g k : ℝ → F} {c : F} (hab : a < b) (hgc : ContinuousOn g (Icc a b))
     (hk : IntegrableOn k (Ioo a b))
     (h : ∀ χ : ℝ → ℝ, ContDiff ℝ (⊤ : ℕ∞) χ → HasCompactSupport χ → tsupport χ ⊆ Iio b →

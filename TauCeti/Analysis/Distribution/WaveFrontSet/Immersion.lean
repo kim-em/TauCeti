@@ -12,67 +12,77 @@ import TauCeti.Analysis.Distribution.WaveFrontSet.Localization
 import TauCeti.Analysis.Fourier.Inversion
 import TauCeti.Analysis.Normed.Module.Cone
 import TauCeti.Topology.Compactness.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The wave front set of a smooth density pushed forward along an immersion
 
-Let `Φ : E → E'` be smooth on an open set `Ω` of a finite-dimensional real inner product space,
-and let `χ` be a test function on `Ω`. Pushing the smooth density `χ dx` forward along `Φ` gives
-the distribution
+Let $`\Phi : E \to E'` be smooth on an open set $`\Omega` of a finite-dimensional real inner product
+space, and let $`\chi` be a test function on $`\Omega`. Pushing the smooth density $`\chi dx`
+forward along $`\Phi` gives the distribution
 
-`f ↦ ∫ χ x f (Φ x) dx`
+$`f \mapsto \int \chi(x) f(\Phi(x))\, dx`
 
-on an open set `Ω'` of `E'`, the pushforward `Φ_* (χ T)` of the constant function `T = 1`
-(`Distribution.cutoffPushforwardCLM`). When `Φ` is an immersion, injective on `supp χ`, this is a
-smooth density with weight `χ` on the immersed submanifold parametrized by `Φ`; for a constant map
-it is a multiple of a point mass. This file shows that its wave front set lies in the conormal set
-of `Φ` over `supp χ`, and that over a point `Φ x₀` with `χ x₀ ≠ 0`, `DΦ(x₀)` injective and no other
-preimage in `supp χ` it is exactly the conormal space of the image. The measure on the graph of a
-smooth map over a subspace, with a nowhere vanishing weight, is treated globally in
-`Distribution.waveFrontSet_smulLeftCLM_ofFun_one_map_graph`; here the immersion is arbitrary and
-the weight compactly supported, which is the form taken by a smooth density on a submanifold read
-in charts.
+on an open set $`\Omega'` of $`E'`, the pushforward $`\Phi_* (\chi T)` of the constant function
+$`T = 1` ({name}`Distribution.cutoffPushforwardCLM`). When $`\Phi` is an immersion, injective on
+$`\operatorname{supp}(\chi)`, this is a smooth density with weight $`\chi` on the immersed
+submanifold parametrized by $`\Phi`; for a constant map it is a multiple of a point mass. This file
+shows that its wave front set lies in the conormal set of $`\Phi` over $`\operatorname{supp}(\chi)`,
+and that over a point $`\Phi x_0` with $`\chi x_0 \ne 0`, $`D\Phi(x_0)` injective and no other
+preimage in $`\operatorname{supp}(\chi)` it is exactly the conormal space of the image. The measure
+on the graph of a smooth map over a subspace, with a nowhere vanishing weight, is treated globally
+in
+{name (scope := "TauCeti.Analysis.Distribution.WaveFrontSet.Graph")}`Distribution.waveFrontSet_smulLeftCLM_ofFun_one_map_graph`;
+here the immersion is arbitrary and the weight compactly supported, which is the form taken by a
+smooth density on a submanifold read in charts.
 
-* `Distribution.waveFrontSet_cutoffPushforwardCLM_ofFun_one_subset`: every covector `(y, η)` in the
-  wave front set lies over a point `x ∈ supp χ` with `Φ x = y` and `DΦ(x)ᵀ η = 0`. This is
-  Hörmander's bound for pushforwards (`Distribution.waveFrontSet_cutoffPushforwardCLM_subset`), as a
-  smooth function has empty wave front set.
-* `Distribution.mem_waveFrontSet_cutoffPushforwardCLM_ofFun_one`: conversely, if `χ x₀ ≠ 0`, the
-  derivative `DΦ(x₀)` is injective and no other point of `supp χ` is mapped to `Φ x₀`, then every
-  nonzero covector `η` with `DΦ(x₀)ᵀ η = 0` gives a covector `(Φ x₀, η)` of the wave front set.
-* `Distribution.mem_waveFrontSet_cutoffPushforwardCLM_ofFun_one_iff`: so over such a point the
-  wave front set is exactly the conormal space `{η ≠ 0 | DΦ(x₀)ᵀ η = 0}` of the image.
+* {forward}`Distribution.waveFrontSet_cutoffPushforwardCLM_ofFun_one_subset`: every covector
+  $`(y, \eta)` in the wave front set lies over a point $`x \in \operatorname{supp}(\chi)` with
+  $`\Phi x = y` and $`D\Phi(x)^T \eta = 0`. This is Hörmander's bound for pushforwards
+  ({name}`Distribution.waveFrontSet_cutoffPushforwardCLM_subset`), as a smooth function has empty
+  wave front set.
+* {forward}`Distribution.mem_waveFrontSet_cutoffPushforwardCLM_ofFun_one`: conversely, if
+  $`\chi x_0 \ne 0`, the derivative $`D\Phi(x_0)` is injective and no other point of
+  $`\operatorname{supp}(\chi)` is mapped to $`\Phi x_0`, then every nonzero covector $`\eta` with
+  $`D\Phi(x_0)^T \eta = 0` gives a covector $`(\Phi x_0, \eta)` of the wave front set.
+* {forward}`Distribution.mem_waveFrontSet_cutoffPushforwardCLM_ofFun_one_iff`: so over such a point
+  the wave front set is exactly the conormal space $`\{\eta \ne 0 \mid D\Phi(x_0)^T \eta = 0\}` of
+  the image.
 
-The hypothesis that `Φ x₀` has no other preimage in `supp χ` cannot be dropped, since two sheets
-through `Φ x₀` can cancel: on `Ω = ℝ \ {0}` the map `Φ x = (|x|, 0)` into `ℝ²` is an immersion,
-and for an odd weight `χ` the pushforward `f ↦ ∫ χ x f (|x|, 0) dx` is zero, although every
-`(0, η₂)` with `η₂ ≠ 0` is conormal to the image at `Φ x₀`.
+The hypothesis that $`\Phi x_0` has no other preimage in $`\operatorname{supp}(\chi)` cannot be
+dropped, since two sheets through $`\Phi x_0` can cancel: on $`\Omega = \mathbb{R} \setminus \{0\}`
+the map $`\Phi x = (|x|, 0)` into $`\mathbb{R}^2` is an immersion, and for an odd weight $`\chi` the
+pushforward $`f \mapsto \int \chi(x) f(|x|, 0)\, dx` is zero, although every $`(0, \eta_2)` with
+$`\eta_2 \ne 0` is conormal to the image at $`\Phi x_0`.
 
 ## The argument
 
-For a linear injective map `A` the lower bound
-(`Distribution.not_isMicrolocallySmoothAt_cutoffPushforwardCLM_continuousLinearMap_ofFun_one`) is a
-computation with the Fourier transform: the localized Fourier transform of `A_* (χ T)` with cutoff
-`f` at `η` is the Fourier transform of `χ (f ∘ A)` at `Aᵀ η`
-(`Distribution.localFourier_cutoffPushforwardCLM`). Along the frequencies
-`t η + w` with `Aᵀ η = 0` it does not depend on `t`, so rapid decay in a cone around `η` forces the
-Fourier transform of `χ (f ∘ A)` to vanish at every `Aᵀ w`, that is everywhere, since `Aᵀ` is
-surjective. Hence `χ (f ∘ A) = 0`, which fails at `x₀` when `χ x₀ ≠ 0` and `f (A x₀) ≠ 0`.
+For a linear injective map $`A` the lower bound
+({forward}`Distribution.not_isMicrolocallySmoothAt_cutoffPushforwardCLM_continuousLinearMap_ofFun_one`)
+is a computation with the Fourier transform: the localized Fourier transform of $`A_* (\chi T)` with
+cutoff $`f` at $`\eta` is the Fourier transform of $`\chi (f \circ A)` at $`A^T \eta`
+({name}`Distribution.localFourier_cutoffPushforwardCLM`). Along the frequencies $`t \eta + w` with
+$`A^T \eta = 0` it does not depend on $`t`, so rapid decay in a cone around $`\eta` forces the
+Fourier transform of $`\chi (f \circ A)` to vanish at every $`A^T w`, that is everywhere, since
+$`A^T` is surjective. Hence $`\chi (f \circ A) = 0`, which fails at $`x_0` when $`\chi x_0 \ne 0`
+and $`f(A x_0) \ne 0`.
 
-For a general immersion, let `A = DΦ(x₀)`. By the local normal form of an immersion
-(`ContDiffOn.exists_openPartialHomeomorph_comp_fderiv_eq`), `Φ = Θ ∘ A` for a smooth change of
-variables `Θ` near `A x₀` whose derivative there, and hence that of its inverse at `Φ x₀`, is the
-identity.
-Near `Φ x₀` the pushforward along `Θ⁻¹` of the distribution `Φ_* (χ T)`, cut off by a test
-function `κ` around `Φ x₀`, is the pushforward `A_* (χ (κ ∘ Φ) T)` along the linear map `A`: on the
-support of the integrand `Θ⁻¹ (Φ x) = A x`, because the points of `supp χ` mapped near `Φ x₀` lie
-near `x₀`. Pushforward along `Θ⁻¹` preserves microlocal smoothness at `(Φ x₀, η)`, carrying it to
-`(A x₀, η)` (`Distribution.IsMicrolocallySmoothAt.cutoffPushforwardCLM`), so the linear case
-applies.
+For a general immersion, let $`A = D\Phi(x_0)`. By the local normal form of an immersion
+({name}`ContDiffOn.exists_openPartialHomeomorph_comp_fderiv_eq`), $`\Phi = \Theta \circ A` for a
+smooth change of variables $`\Theta` near $`A x_0` whose derivative there, and hence that of its
+inverse at $`\Phi x_0`, is the identity. Near $`\Phi x_0` the pushforward along $`\Theta^{-1}` of
+the distribution $`\Phi_* (\chi T)`, cut off by a test function $`\kappa` around $`\Phi x_0`, is the
+pushforward $`A_* (\chi (\kappa \circ \Phi) T)` along the linear map $`A`: on the support of the
+integrand $`\Theta^{-1}(\Phi x) = A x`, because the points of $`\operatorname{supp}(\chi)` mapped
+near $`\Phi x_0` lie near $`x_0`. Pushforward along $`\Theta^{-1}` preserves microlocal smoothness
+at $`(\Phi x_0, \eta)`, carrying it to $`(A x_0, \eta)`
+({name}`Distribution.IsMicrolocallySmoothAt.cutoffPushforwardCLM`), so the linear case applies.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, Theorem 8.2.4 and Example 8.2.5 (a smooth density on a submanifold has the
   conormal bundle as wave front set) and Theorem 8.2.13 (the wave front set of a pushforward).
 -/
@@ -91,10 +101,10 @@ variable {E E' : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Finite
   [NormedAddCommGroup E'] [InnerProductSpace ℝ E'] [FiniteDimensional ℝ E']
   {Ω : Opens E} {Ω' : Opens E'} {χ : 𝓓(Ω, ℝ)}
 
-/-- **A smooth density on a subspace is singular in its conormal directions.** Let `A` be an
-injective linear map and `χ` a test function with `χ x₀ ≠ 0`. The pushforward `A_* (χ dx)` of the
-smooth density `χ dx` is not microlocally smooth at `(A x₀, η)` for any nonzero `η` with
-`Aᵀ η = 0`. -/
+/-- *A smooth density on a subspace is singular in its conormal directions.* Let {lean}`A` be an
+injective linear map and {lean}`χ` a test function with {lean}`χ x₀ ≠ 0`. The pushforward
+$`A_* (\chi\, dx)` of the smooth density $`\chi dx` is not microlocally smooth at {lean}`(A x₀, η)`
+for any nonzero {lean}`η` with $`A^T \eta = 0`. -/
 theorem not_isMicrolocallySmoothAt_cutoffPushforwardCLM_continuousLinearMap_ofFun_one
     {A : E →L[ℝ] E'} (hA : Injective A) {x₀ : E} (hχ : χ x₀ ≠ 0) {η : E'} (hη : η ≠ 0)
     (hAη : (A†) η = 0) :
@@ -129,9 +139,10 @@ theorem not_isMicrolocallySmoothAt_cutoffPushforwardCLM_continuousLinearMap_ofFu
   simp only [φ, cutoffCompCLM_apply, Pi.zero_apply, smul_eq_zero] at h0
   exact h0.elim hχ hf
 
-/-- **The wave front set of a pushed-forward smooth density lies in the conormal set.** Every
-covector `(y, η)` in the wave front set of the pushforward `Φ_* (χ dx)` of the smooth density
-`χ dx` lies over a point `x ∈ supp χ` with `Φ x = y` and `DΦ(x)ᵀ η = 0`. -/
+/-- *The wave front set of a pushed-forward smooth density lies in the conormal set.* Every covector
+$`(y, \eta)` in the wave front set of the pushforward $`\Phi_* (\chi\, dx)` of the smooth density
+$`\chi dx` lies over a point $`x \in \operatorname{supp}(\chi)` with $`\Phi x = y` and
+$`D\Phi(x)^T \eta = 0`. -/
 theorem waveFrontSet_cutoffPushforwardCLM_ofFun_one_subset {Φ : E → E'}
     (hΦ : ContDiffOn ℝ (⊤ : ℕ∞) Φ Ω) :
     (cutoffPushforwardCLM χ Φ hΦ (ofFun Ω (1 : E → ℂ) volume ⊤) : 𝓓'(Ω', ℂ)).waveFrontSet ⊆
@@ -144,11 +155,12 @@ theorem waveFrontSet_cutoffPushforwardCLM_ofFun_one_subset {Φ : E → E'}
   rw [h1] at h
   exact ⟨hy, hξ, x, hx.1, hxp, h.resolve_right (notMem_empty _)⟩
 
-/-- **A smooth density on an immersed submanifold is singular in its conormal directions.** Let
-`Φ` be smooth on `Ω` with injective derivative at `x₀`, let `χ x₀ ≠ 0`, and suppose that no other
-point of `supp χ` is mapped to `Φ x₀`. Then every nonzero covector `η` with `DΦ(x₀)ᵀ η = 0`, that is
-conormal to the image of `Φ` at `Φ x₀`, gives a covector `(Φ x₀, η)` of the wave front set of the
-pushforward `Φ_* (χ dx)` of the smooth density `χ dx`. -/
+/-- *A smooth density on an immersed submanifold is singular in its conormal directions.* Let
+{lean}`Φ` be smooth on {lean}`Ω` with injective derivative at {lean}`x₀`, let {lean}`χ x₀ ≠ 0`, and
+suppose that no other point of $`\operatorname{supp}(\chi)` is mapped to {lean}`Φ x₀`. Then every
+nonzero covector {lean}`η` with $`D\Phi(x_0)^T \eta = 0`, that is conormal to the image of {lean}`Φ`
+at {lean}`Φ x₀`, gives a covector {lean}`(Φ x₀, η)` of the wave front set of the pushforward
+$`\Phi_* (\chi\, dx)` of the smooth density $`\chi dx`. -/
 theorem mem_waveFrontSet_cutoffPushforwardCLM_ofFun_one {Φ : E → E'}
     (hΦ : ContDiffOn ℝ (⊤ : ℕ∞) Φ Ω) {x₀ : E} (hχ : χ x₀ ≠ 0) (hx₀ : Φ x₀ ∈ Ω')
     (hinj : Injective (fderiv ℝ Φ x₀)) (hfib : ∀ x ∈ tsupport χ, Φ x = Φ x₀ → x = x₀)
@@ -206,11 +218,12 @@ theorem mem_waveFrontSet_cutoffPushforwardCLM_ofFun_one {Φ : E → E'}
     hη₀ hsmooth
   simp [cutoffCompCLM_apply, hκy, hχ]
 
-/-- **The wave front set over a point of an immersed submanifold is its conormal space.** Let `Φ`
-be smooth on `Ω` with injective derivative at `x₀`, let `χ x₀ ≠ 0`, and suppose that no other
-point of `supp χ` is mapped to `Φ x₀ ∈ Ω'`. Then the covectors at `Φ x₀` in the wave front set of
-the pushforward `Φ_* (χ dx)` are exactly the nonzero `η` with `DΦ(x₀)ᵀ η = 0`, the covectors
-conormal to the image of `Φ`. -/
+/-- *The wave front set over a point of an immersed submanifold is its conormal space.* Let
+{lean}`Φ` be smooth on {lean}`Ω` with injective derivative at {lean}`x₀`, let {lean}`χ x₀ ≠ 0`, and
+suppose that no other point of $`\operatorname{supp}(\chi)` is mapped to {lean}`Φ x₀ ∈ Ω'`. Then the
+covectors at {lean}`Φ x₀` in the wave front set of the pushforward $`\Phi_* (\chi\, dx)` are exactly
+the nonzero {lean}`η` with $`D\Phi(x_0)^T \eta = 0`, the covectors conormal to the image of
+{lean}`Φ`. -/
 theorem mem_waveFrontSet_cutoffPushforwardCLM_ofFun_one_iff {Φ : E → E'}
     (hΦ : ContDiffOn ℝ (⊤ : ℕ∞) Φ Ω) {x₀ : E} (hχ : χ x₀ ≠ 0) (hx₀ : Φ x₀ ∈ Ω')
     (hinj : Injective (fderiv ℝ Φ x₀)) (hfib : ∀ x ∈ tsupport χ, Φ x = Φ x₀ → x = x₀)

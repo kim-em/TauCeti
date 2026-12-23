@@ -8,35 +8,41 @@ module
 public import Mathlib.Analysis.Distribution.FourierMultiplier
 public import Mathlib.MeasureTheory.Function.LpSeminorm.Defs
 import TauCeti.Analysis.Sobolev.DerivativeUnbounded
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The symbol `⟪ξ, m⟫` is not an `Lᵖ` Fourier multiplier
+# The symbol $`\langle \xi, m \rangle` is not an $`L^p` Fourier multiplier
 
-Let `E` be a finite-dimensional real inner product space and `m ≠ 0` a vector of `E`. The Fourier
-multiplier with the linear symbol `ξ ↦ ⟪ξ, m⟫` is, up to the factor `2πi`, the directional
-derivative `∂ₘ` (`SchwartzMap.lineDeriv_eq_fourierMultiplierCLM`). Since `∂ₘ` is unbounded in
-every `Lᵖ` seminorm (`TauCeti.not_exists_eLpNorm_fderiv_apply_le_const_mul_eLpNorm`), so is this
-multiplier: for no exponent `p ≠ 0`, including `p = 1` and `p = ∞`, is there a constant `C` with
+Let $`E` be a finite-dimensional real inner product space and $`m \ne 0` a vector of $`E`. The
+Fourier multiplier with the linear symbol $`\xi \mapsto \langle \xi, m \rangle` is, up to the factor
+$`2\pi i`, the directional derivative $`\partial_m`
+({name}`SchwartzMap.lineDeriv_eq_fourierMultiplierCLM`). Since $`\partial_m` is unbounded in every
+$`L^p` seminorm ({name}`TauCeti.not_exists_eLpNorm_fderiv_apply_le_const_mul_eLpNorm`), so is this
+multiplier: for no exponent $`p \ne 0`, including $`p = 1` and $`p = \infty`, is there a constant
+$`C` with
 
-`‖𝓕⁻ (⟪·, m⟫ • 𝓕 f)‖_p ≤ C ‖f‖_p`
+$`\|\mathcal{F}^{-1}(\langle \cdot, m \rangle \cdot \mathcal{F} f)\|_p \le C \|f\|_p`
 
-for every Schwartz function `f` (`SchwartzMap.not_exists_eLpNorm_fourierMultiplierCLM_inner_le`).
-On the real line the symbol is `m(ξ) = ξ`
-(`SchwartzMap.not_exists_eLpNorm_fourierMultiplierCLM_id_le`). This is consistent with the
-Mihlin–Hörmander multiplier theorem
-(`SchwartzMap.exists_eLpNorm_fourierMultiplierCLM_le_of_norm_iteratedFDeriv_le`), whose hypothesis
-of order zero asks the symbol to be bounded, which `⟪ξ, m⟫` is not.
+for every Schwartz function $`f`
+({forward}`SchwartzMap.not_exists_eLpNorm_fourierMultiplierCLM_inner_le`). On the real line the
+symbol is $`m(\xi) = \xi` ({forward}`SchwartzMap.not_exists_eLpNorm_fourierMultiplierCLM_id_le`).
+This is consistent with the Mihlin–Hörmander multiplier theorem
+({name (scope := "TauCeti.Analysis.Fourier.MihlinHormander")}`SchwartzMap.exists_eLpNorm_fourierMultiplierCLM_le_of_norm_iteratedFDeriv_le`),
+whose hypothesis of order zero asks the symbol to be bounded, which $`\langle \xi, m \rangle` is
+not.
 
 ## Main declarations
 
-* `SchwartzMap.not_exists_eLpNorm_fourierMultiplierCLM_inner_le`: the multiplier with symbol
-  `⟪ξ, m⟫`, `m ≠ 0`, is unbounded in every `Lᵖ` seminorm.
-* `SchwartzMap.not_exists_eLpNorm_fourierMultiplierCLM_id_le`: on `ℝ`, the multiplier with symbol
-  `ξ` is unbounded in every `Lᵖ` seminorm.
+* {forward}`SchwartzMap.not_exists_eLpNorm_fourierMultiplierCLM_inner_le`: the multiplier with
+  symbol $`\langle \xi, m \rangle`, $`m \ne 0`, is unbounded in every $`L^p` seminorm.
+* {forward}`SchwartzMap.not_exists_eLpNorm_fourierMultiplierCLM_id_le`: on $`\mathbb{R}`, the
+  multiplier with symbol $`\xi` is unbounded in every $`L^p` seminorm.
 
 ## References
 
-* L. Grafakos, *Classical Fourier Analysis*, 3rd ed., Section 2.5 and Theorem 6.2.7.
+* L. Grafakos, _Classical Fourier Analysis_, 3rd ed., Section 2.5 and Theorem 6.2.7.
 -/
 
 public section
@@ -50,9 +56,10 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E] (μ : Measure E) [μ.IsAddHaarMeasure]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [CompleteSpace F] [Nontrivial F]
 
-/-- **The linear symbol `⟪ξ, m⟫` is not an `Lᵖ` Fourier multiplier.** For `m ≠ 0` and every
-exponent `p ≠ 0`, including `p = ∞`, there is no constant `C` with
-`‖𝓕⁻ (⟪·, m⟫ • 𝓕 f)‖_p ≤ C ‖f‖_p` for every Schwartz function `f`. -/
+/-- *The linear symbol $`\langle \xi, m \rangle` is not an $`L^p` Fourier multiplier.* For
+$`m \ne 0` and every exponent $`p \ne 0`, including $`p = \infty`, there is no constant $`C` with
+$`\|\mathcal{F}^{-1}(\langle \cdot, m \rangle \cdot \mathcal{F} f)\|_p \le C \|f\|_p` for every
+Schwartz function $`f`. -/
 theorem not_exists_eLpNorm_fourierMultiplierCLM_inner_le {m : E} (hm : m ≠ 0) {p : ℝ≥0∞}
     (hp₀ : p ≠ 0) :
     ¬ ∃ C : ℝ≥0, ∀ f : 𝓢(E, F),
@@ -81,9 +88,10 @@ theorem not_exists_eLpNorm_fourierMultiplierCLM_inner_le {m : E} (hm : m ≠ 0) 
         rw [ENNReal.coe_mul]
         ring
 
-/-- **The symbol `ξ` is not an `Lᵖ` Fourier multiplier on `ℝ`.** For every exponent `p ≠ 0`,
-including `p = ∞`, there is no constant `C` with `‖𝓕⁻ (ξ • 𝓕 f)‖_p ≤ C ‖f‖_p` for every Schwartz
-function `f` on the real line. -/
+/-- *The symbol $`\xi` is not an $`L^p` Fourier multiplier on $`\mathbb{R}`.* For every exponent
+$`p \ne 0`, including $`p = \infty`, there is no constant $`C` with
+$`\|\mathcal{F}^- (\xi \cdot \mathcal{F} f)\|_p \le C \|f\|_p` for every Schwartz function $`f` on
+the real line. -/
 theorem not_exists_eLpNorm_fourierMultiplierCLM_id_le (μ : Measure ℝ) [μ.IsAddHaarMeasure]
     {p : ℝ≥0∞} (hp₀ : p ≠ 0) :
     ¬ ∃ C : ℝ≥0, ∀ f : 𝓢(ℝ, F),

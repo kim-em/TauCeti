@@ -12,6 +12,8 @@ public import Mathlib.Algebra.Group.EvenFunction
 import Mathlib.MeasureTheory.Group.Integral
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 
+set_option doc.verso true
+
 /-!
 # Integrable kernels preserve bounded Hölder estimates
 
@@ -19,8 +21,8 @@ Convolution with an integrable scalar kernel preserves both an almost-everywhere
 constant, multiplying each by the integral of the kernel norm. This applies to truncated planar
 Cauchy and Newtonian kernels, and to the normalized smoothing kernels used to pass their
 estimates from smooth to Hölder data. An even kernel with vanishing integral sees only the second
-differences `f (x + h) + f (x - h) - 2 f x` of the function it is convolved with, so a bound
-`H ‖h‖ ^ s` on them bounds the convolution by `H` times the `s`-th moment of the kernel; this is
+differences $`f(x + h) + f(x - h) - 2 f(x)` of the function it is convolved with, so a bound
+$`H \|h\|^s` on them bounds the convolution by $`H` times the $`s`-th moment of the kernel; this is
 how the Littlewood–Paley blocks of a function in the Zygmund class are estimated.
 -/
 
@@ -39,7 +41,7 @@ variable {E 𝕜 F : Type*} [Sub E] [MeasurableSpace E] {μ : Measure E}
   {K : E → 𝕜} {f : E → F} {M : ℝ}
 
 /-- An integrable scalar kernel multiplies an almost-everywhere bound on the translated function by
-its `L¹` norm. -/
+its $`L^1` norm. -/
 theorem norm_integral_kernel_smul_sub_le (hK : Integrable K μ) {w : E}
     (hM : ∀ᵐ z ∂μ, ‖f (w - z)‖ ≤ M) :
     ‖∫ z, K z • f (w - z) ∂μ‖ ≤ (∫ z, ‖K z‖ ∂μ) * M := by
@@ -91,10 +93,11 @@ theorem integrable_kernel_smul_sub (hK : Integrable K μ) (hf : Continuous f)
       exact mul_le_mul_of_nonneg_left (hM _) (norm_nonneg _)
 
 omit [OpensMeasurableSpace E] [SecondCountableTopologyEither E F] in
-/-- **Even kernels with vanishing integral see second differences.** Let `K` be an even integrable
-scalar kernel with `∫ K = 0` and finite `s`-th moment, and let the second differences of `f`
-satisfy `‖f (x + h) + f (x - h) - 2 f x‖ ≤ H ‖h‖ ^ s`. If `z ↦ K z • f (w - z)` is integrable,
-then `‖∫ K z • f (w - z) dz‖ ≤ H ∫ ‖z‖ ^ s ‖K z‖ dz`. -/
+/-- *Even kernels with vanishing integral see second differences.* Let {lean}`K` be an even
+integrable scalar kernel with {lean}`∫ z, K z ∂μ = 0` and finite {lean}`s`-th moment, and let the
+second differences of {lean}`f` satisfy $`\|f (x + h) + f (x - h) - 2 f x\| \le H \|h\|^s`. If
+$`z \mapsto K z \cdot f (w - z)` is integrable, then
+$`\left\|\int K(z) \cdot f(w - z)\,dz\right\| \le H \int \|z\|^s \|K(z)\|\,dz`. -/
 theorem norm_integral_kernel_smul_sub_le_of_norm_add_add_sub_two_nsmul_le [CompleteSpace F]
     [MeasurableNeg E] [μ.IsNegInvariant] (hK : Integrable K μ) (heven : Function.Even K)
     (hK0 : ∫ z, K z ∂μ = 0) {H s : ℝ}
@@ -132,7 +135,7 @@ theorem norm_integral_kernel_smul_sub_le_of_norm_add_add_sub_two_nsmul_le [Compl
   linarith [norm_nonneg (∫ z, K z • f (w - z) ∂μ)]
 
 /-- An integrable scalar kernel preserves a Hölder exponent and multiplies its constant by
-its `L¹` norm. No boundedness is needed: the Hölder condition makes any two translates of the
+its $`L^1` norm. No boundedness is needed: the Hölder condition makes any two translates of the
 integrand differ by an integrable function, so either every convolution integral is
 well-defined or none is, and then all of them vanish. -/
 theorem holderWith_integral_kernel_smul_sub (hK : Integrable K μ)

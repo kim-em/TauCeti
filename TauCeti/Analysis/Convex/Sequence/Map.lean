@@ -6,21 +6,25 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Convex.Sequence.Envelope
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changing the height scale of a convex sequence
 
-An ordered additive automorphism of the real heights preserves the
-lower-envelope universal property (`IsLowerConvexEnvelope.map`) and admissibility
-(`isAdmissible_map_iff`). It commutes with the total lower convex envelope
-(`lowerConvexEnvelope_map`), including the fallback on inadmissible sequences.
-The finite-edge, unit-increment and convexity transport lemmas are in
-`TauCeti.Analysis.Convex.Sequence.Basic`. These results allow a positive change
-of valuation scale without rebuilding the polygon.
+An ordered additive automorphism of the real heights preserves the lower-envelope universal property
+({forward (full := TauCeti.IsLowerConvexEnvelope.map)}`IsLowerConvexEnvelope.map`) and admissibility
+({forward (full := TauCeti.isAdmissible_map_iff)}`isAdmissible_map_iff`). It commutes with the total
+lower convex envelope
+({forward (full := TauCeti.lowerConvexEnvelope_map)}`lowerConvexEnvelope_map`), including the
+fallback on inadmissible sequences. The finite-edge, unit-increment and convexity transport lemmas
+are in {module}`TauCeti.Analysis.Convex.Sequence.Basic`. These results allow a positive change of
+valuation scale without rebuilding the polygon.
 
 ## References
 
-* N. Koblitz, *p-adic Numbers, p-adic Analysis, and Zeta-Functions*, Chapter IV §3.
+* N. Koblitz, _p-adic Numbers, p-adic Analysis, and Zeta-Functions_, Chapter IV §3.
 -/
 
 public section

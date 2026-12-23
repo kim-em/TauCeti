@@ -11,6 +11,9 @@ import TauCeti.LinearAlgebra.Matrix.Determinant.Basic
 import TauCeti.LinearAlgebra.Matrix.MulVec.Basic
 import TauCeti.LinearAlgebra.Matrix.NonnegSolution
 import TauCeti.Logic.Function.Extend
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hoffman–Kruskal theorem
@@ -18,7 +21,7 @@ import TauCeti.Logic.Function.Extend
 An integer matrix is totally unimodular exactly when, for every integer right-hand side,
 all vertices of its nonnegative inequality polyhedron have integer coordinates.
 The nonnegativity constraints are essential: an inequality polyhedron can have no vertices
-even when its constraint matrix has a minor of determinant different from `0`, `1`, and `-1`.
+even when its constraint matrix has a minor of determinant different from $`0`, $`1`, and $`-1`.
 
 The converse uses each nonsingular square minor to construct vertices supported on its
 columns. Translating a solution by an integer vector makes it nonnegative; rounding the
@@ -30,18 +33,18 @@ The vertex criterion and forward integrality theorem hold over any linearly orde
 
 ## Main results
 
-* `Matrix.isTotallyUnimodular_iff_forall_extremePoints`: the Hoffman–Kruskal equivalence.
-* `Matrix.IsTotallyUnimodular.integral_of_mem_extremePoints_nonneg`: its forward direction.
-* `Matrix.mem_extremePoints_nonneg_iff_forall_tight`: the nonnegative vertex criterion.
-* `Matrix.mem_extremePoints_nonneg_of_isUnit_det_submatrix`: vertices supported on a
+* {forward}`Matrix.isTotallyUnimodular_iff_forall_extremePoints`: the Hoffman–Kruskal equivalence.
+* {forward}`Matrix.IsTotallyUnimodular.integral_of_mem_extremePoints_nonneg`: its forward direction.
+* {forward}`Matrix.mem_extremePoints_nonneg_iff_forall_tight`: the nonnegative vertex criterion.
+* {forward}`Matrix.mem_extremePoints_nonneg_of_isUnit_det_submatrix`: vertices supported on a
   nonsingular minor whose rows are tight.
 
 ## References
 
-* A. Schrijver, *A Course in Combinatorial Optimization*, lecture notes, 2017,
+* A. Schrijver, _A Course in Combinatorial Optimization_, lecture notes, 2017,
   Corollary 8.2a, pp. 137–138.
-* A. J. Hoffman and J. B. Kruskal, *Integral boundary points of convex polyhedra*,
-  in *Linear Inequalities and Related Systems*, Princeton University Press, 1956, 223–246.
+* A. J. Hoffman and J. B. Kruskal, _Integral boundary points of convex polyhedra_,
+  in _Linear Inequalities and Related Systems_, Princeton University Press, 1956, 223–246.
 -/
 
 public section
@@ -160,7 +163,7 @@ private theorem isUnit_det_submatrix_of_integral_extremePoints {A : Matrix m n �
   isUnit_det_of_forall_nonneg_mulVec_eq_intCast fun _ hz _ hd =>
     integral_of_nonneg_solution_submatrix hA hf hg (isUnit_det_map_intCast hdet) hz hd
 
-/-- **The Hoffman–Kruskal theorem.** An integer matrix is totally unimodular if and only if
+/-- *The Hoffman–Kruskal theorem.* An integer matrix is totally unimodular if and only if
 every vertex of every nonnegative inequality polyhedron with that matrix and an integer
 right-hand side has integer coordinates. -/
 theorem isTotallyUnimodular_iff_forall_extremePoints (A : Matrix m n ℤ) :

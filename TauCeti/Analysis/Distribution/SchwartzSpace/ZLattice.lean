@@ -10,46 +10,55 @@ public import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
 public import TauCeti.Algebra.Module.ZLattice.Dual
 import TauCeti.Algebra.Module.ZLattice.Summable
 import TauCeti.Analysis.Distribution.SchwartzSpace.Decay
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Summing Schwartz functions over a lattice
 
-A Schwartz function decays faster than every power of `‖x‖`, while the power `‖x‖ ^ r` is
-summable over a discrete subgroup `L` of a finite-dimensional real normed space as soon as
-`r < -rank L` (Mathlib's `ZLattice.summable_norm_sub_rpow`). Comparing the two, every translate
-`ℓ ↦ f (v + ℓ)` of a Schwartz function is absolutely summable over `L`. By Peetre's inequality
-`1 + ‖ℓ‖ ≤ (1 + ‖x‖) (1 + ‖x + ℓ‖)` the domination is uniform for `x` in a ball, so the
-periodization `x ↦ ∑' ℓ : L, f (x + ℓ)` is continuous.
+A Schwartz function decays faster than every power of $`\|x\|`, while the power $`\|x\|^r` is
+summable over a discrete subgroup $`L` of a finite-dimensional real normed space as soon as
+$`r < -\operatorname{rank} L` (Mathlib's {name}`ZLattice.summable_norm_sub_rpow`). Comparing the
+two, every translate $`\mathcal{l} \mapsto f (v + \mathcal{l})` of a Schwartz function is absolutely
+summable over $`L`. By Peetre's inequality
+$`1 + \|\mathcal{l}\| \le (1 + \|x\|) (1 + \|x + \mathcal{l}\|)` the domination is uniform for $`x`
+in a ball, so the periodization $`x \mapsto \sum_{\mathcal{l} \in L} f(x + \mathcal{l})` is
+continuous.
 
 The summability of both sides and the continuity of the periodization are the analytic inputs
-to Poisson summation over a full lattice `L` in a finite-dimensional real inner product space,
+to Poisson summation over a full lattice $`L` in a finite-dimensional real inner product space,
 which is not proved here,
 
-`∑' ℓ : L, f (v + ℓ) = (covolume L)⁻¹ * ∑' m : L^∨, exp (2πi ⟪v, m⟫) • 𝓕 f m`,
+$`\sum_{\mathcal{l} \in L} f(v + \mathcal{l}) = \operatorname{covolume}(L)^{-1} \sum_{m \in L^\vee} \exp(2\pi i \langle v, m \rangle) \, \mathcal{F}(f)(m)`,
 
-for a Schwartz function `f`. The lattice side is summable by the comparison above, and the dual
+for a Schwartz function $`f`. The lattice side is summable by the comparison above, and the dual
 side because the Fourier transform of a Schwartz function is again a Schwartz function and the
-phases `exp (2πi ⟪v, m⟫)` have norm one. Both are recorded on their own, in absolute form and in
-the plain form for a complete codomain, so that each side can be manipulated on its own.
+phases $`\exp(2\pi i \langle v, m \rangle)` have norm one. Both are recorded on their own, in
+absolute form and in the plain form for a complete codomain, so that each side can be manipulated on
+its own.
 
 ## Main statements
 
-* `SchwartzMap.summable_norm_apply_sum_intCast_smul` gives absolute summability in
-  orthonormal coordinates using `ZLattice.summable_norm_poisson_left`.
-* `SchwartzMap.summable_norm_apply_intCast` specializes this to integer samples on `ℝ`.
-* `ZLattice.summable_norm_poisson_left`, `ZLattice.summable_poisson_left`: the translates of a
-  Schwartz function are (absolutely) summable over a discrete subgroup `L`.
-* `ZLattice.summable_one_add_norm_pow_mul_norm`: on `L`, a Schwartz function stays summable after
-  multiplication by any power of `1 + ‖ℓ‖`.
-* `ZLattice.exists_summable_forall_norm_poisson_left_le`: these translates are dominated by one
-  summable family, uniformly for `x` in a ball.
-* `ZLattice.continuous_tsum_poisson_left`: hence the periodization `x ↦ ∑' ℓ : L, f (x + ℓ)` is
-  continuous.
-* `ZLattice.summable_norm_poisson_right_smul`, `ZLattice.summable_poisson_right_smul`: the
-  Fourier transform of a Schwartz function, twisted by the phases `exp (2πi ⟪v, m⟫)`, is
-  (absolutely) summable over the dual `L^∨` of a full lattice `L`.
-* `ZLattice.summable_norm_poisson_right`, `ZLattice.summable_poisson_right`: the same for a
-  complex-valued Schwartz function, with the summand `𝓕 f m * exp (2πi ⟪v, m⟫)`.
+* {forward}`SchwartzMap.summable_norm_apply_sum_intCast_smul` gives absolute summability in
+  orthonormal coordinates using {forward}`ZLattice.summable_norm_poisson_left`.
+* {forward}`SchwartzMap.summable_norm_apply_intCast` specializes this to integer samples on
+  $`\mathbb{R}`.
+* {forward}`ZLattice.summable_norm_poisson_left`, {forward}`ZLattice.summable_poisson_left`: the
+  translates of a Schwartz function are (absolutely) summable over a discrete subgroup $`L`.
+* {forward}`ZLattice.summable_one_add_norm_pow_mul_norm`: on $`L`, a Schwartz function stays
+  summable after multiplication by any power of $`1 + \|\mathcal{l}\|`.
+* {forward}`ZLattice.exists_summable_forall_norm_poisson_left_le`: these translates are dominated by
+  one summable family, uniformly for $`x` in a ball.
+* {forward}`ZLattice.continuous_tsum_poisson_left`: hence the periodization
+  $`x \mapsto \sum_{\mathcal{l} \in L} f(x + \mathcal{l})` is continuous.
+* {forward}`ZLattice.summable_norm_poisson_right_smul`,
+  {forward}`ZLattice.summable_poisson_right_smul`: the Fourier transform of a Schwartz function,
+  twisted by the phases $`\exp(2\pi i \langle v, m \rangle)`, is (absolutely) summable over the dual
+  $`L^\vee` of a full lattice $`L`.
+* {forward}`ZLattice.summable_norm_poisson_right`, {forward}`ZLattice.summable_poisson_right`: the
+  same for a complex-valued Schwartz function, with the summand
+  $`\mathcal{F}(f)(m) \cdot \exp(2\pi i \langle v, m \rangle)`.
 -/
 
 public section
@@ -64,8 +73,8 @@ section Left
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] (L : Submodule ℤ E) [DiscreteTopology L]
 
-/-- The translates `ℓ ↦ f (v + ℓ)` of a Schwartz function are absolutely summable over a discrete
-subgroup `L` of a finite-dimensional real normed space. -/
+/-- The translates $`\mathcal{l} \mapsto f (v + \mathcal{l})` of a Schwartz function are absolutely
+summable over a discrete subgroup {lean}`L` of a finite-dimensional real normed space. -/
 theorem summable_norm_poisson_left (f : 𝓢(E, F)) (v : E) :
     Summable fun ℓ : L ↦ ‖f (v + ℓ)‖ := by
   obtain ⟨r, hr⟩ : ∃ r : ℝ, r < -finrank ℤ L := ⟨-finrank ℤ L - 1, by linarith⟩
@@ -78,23 +87,25 @@ theorem summable_norm_poisson_left (f : 𝓢(E, F)) (v : E) :
     ((f.isBigO_cocompact_rpow r).comp_tendsto ht).norm_left
   simp [add_comm]
 
-/-- The translates `ℓ ↦ f (v + ℓ)` of a Schwartz function with values in a Banach space are
-summable over a discrete subgroup `L` of a finite-dimensional real normed space. -/
+/-- The translates $`\mathcal{l} \mapsto f (v + \mathcal{l})` of a Schwartz function with values in
+a Banach space are summable over a discrete subgroup {lean}`L` of a finite-dimensional real normed
+space. -/
 theorem summable_poisson_left [CompleteSpace F] (f : 𝓢(E, F)) (v : E) :
     Summable fun ℓ : L ↦ f (v + ℓ) :=
   (summable_norm_poisson_left L f v).of_norm
 
-/-- On a discrete subgroup `L` of a finite-dimensional real normed space, a Schwartz function
-decays faster than every power of `1 + ‖ℓ‖`: the family `ℓ ↦ (1 + ‖ℓ‖) ^ k * ‖f ℓ‖` is summable
-for every `k`. -/
+/-- On a discrete subgroup {lean}`L` of a finite-dimensional real normed space, a Schwartz function
+decays faster than every power of $`1 + \|\mathcal{l}\|`: the family
+{lean}`fun ℓ : L ↦ (1 + ‖(ℓ : E)‖) ^ k * ‖f ℓ‖` is summable for every {lean}`k`. -/
 theorem summable_one_add_norm_pow_mul_norm (f : 𝓢(E, F)) (k : ℕ) :
     Summable fun ℓ : L ↦ (1 + ‖(ℓ : E)‖) ^ k * ‖f ℓ‖ :=
   summable_one_add_norm_pow_mul_norm_of_decay L (fun N ↦ ⟨_, fun y ↦ by
     simpa using f.one_add_le_sup_seminorm_apply (𝕜 := ℝ) (m := (N, 0)) (k := N) (n := 0)
       le_rfl le_rfl y⟩) k
 
-/-- The translates `ℓ ↦ f (x + ℓ)` of a Schwartz function are dominated, uniformly for `x` in a
-closed ball, by a single summable family over a discrete subgroup `L`. -/
+/-- The translates $`\mathcal{l} \mapsto f (x + \mathcal{l})` of a Schwartz function are dominated,
+uniformly for $`x` in a closed ball, by a single summable family over a discrete subgroup {lean}`L`.
+-/
 theorem exists_summable_forall_norm_poisson_left_le (f : 𝓢(E, F)) (R : ℝ) :
     ∃ u : L → ℝ, Summable u ∧
       ∀ ℓ : L, ∀ x ∈ Metric.closedBall (0 : E) R, ‖f (x + ℓ)‖ ≤ u ℓ := by
@@ -109,8 +120,8 @@ theorem exists_summable_forall_norm_poisson_left_le (f : 𝓢(E, F)) (R : ℝ) :
   rw [add_sub_cancel_left] at this
   nlinarith [norm_nonneg x, norm_nonneg (x + ℓ)]
 
-/-- The periodization `x ↦ ∑' ℓ : L, f (x + ℓ)` of a Schwartz function over a discrete subgroup
-`L` is continuous. -/
+/-- The periodization $`x \mapsto \sum_{\mathcal{l} \in L} f(x + \mathcal{l})` of a Schwartz
+function over a discrete subgroup {lean}`L` is continuous. -/
 theorem continuous_tsum_poisson_left [CompleteSpace F] (f : 𝓢(E, F)) :
     Continuous fun x : E ↦ ∑' ℓ : L, f (x + ℓ) := by
   refine continuous_iff_continuousAt.2 fun x₀ ↦ ?_
@@ -131,9 +142,9 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F] [NormedSpace ℂ F]
   (L : Submodule ℤ E) [DiscreteTopology L] [IsZLattice ℝ L]
 
-/-- The Fourier transform of a Schwartz function, twisted by the phases `exp (2πi ⟪v, m⟫)`, is
-absolutely summable over the dual `L^∨` of a full lattice `L`: the dual side of Poisson
-summation. -/
+/-- The Fourier transform of a Schwartz function, twisted by the phases
+$`\exp(2\pi i \langle v, m \rangle)`, is absolutely summable over the dual {lean}`L^∨` of a full
+lattice {lean}`L`: the dual side of Poisson summation. -/
 theorem summable_norm_poisson_right_smul (f : 𝓢(E, F)) (v : E) :
     Summable fun m : dual L ↦ ‖cexp (2 * π * I * ⟪v, (m : E)⟫) • 𝓕 (f : E → F) m‖ := by
   have hphase (m : dual L) : ‖cexp (2 * π * I * ⟪v, (m : E)⟫)‖ = 1 := by
@@ -143,20 +154,22 @@ theorem summable_norm_poisson_right_smul (f : 𝓢(E, F)) (v : E) :
     summable_norm_poisson_left (dual L) (𝓕 f) 0
 
 /-- The Fourier transform of a Schwartz function with values in a complex Banach space, twisted by
-the phases `exp (2πi ⟪v, m⟫)`, is summable over the dual `L^∨` of a full lattice `L`. -/
+the phases $`\exp(2\pi i \langle v, m \rangle)`, is summable over the dual {lean}`L^∨` of a full
+lattice {lean}`L`. -/
 theorem summable_poisson_right_smul [CompleteSpace F] (f : 𝓢(E, F)) (v : E) :
     Summable fun m : dual L ↦ cexp (2 * π * I * ⟪v, (m : E)⟫) • 𝓕 (f : E → F) m :=
   (summable_norm_poisson_right_smul L f v).of_norm
 
 /-- The Fourier transform of a complex-valued Schwartz function, times the phases
-`exp (2πi ⟪v, m⟫)`, is absolutely summable over the dual `L^∨` of a full lattice `L`. -/
+$`\exp(2\pi i \langle v, m \rangle)`, is absolutely summable over the dual {lean}`L^∨` of a full
+lattice {lean}`L`. -/
 theorem summable_norm_poisson_right (f : 𝓢(E, ℂ)) (v : E) :
     Summable fun m : dual L ↦ ‖𝓕 (f : E → ℂ) m * cexp (2 * π * I * ⟪v, (m : E)⟫)‖ :=
   (summable_norm_poisson_right_smul L f v).congr fun m ↦ by rw [smul_eq_mul, mul_comm]
 
 /-- The Fourier transform of a complex-valued Schwartz function, times the phases
-`exp (2πi ⟪v, m⟫)`, is summable over the dual `L^∨` of a full lattice `L`: the dual side of
-Poisson summation. -/
+$`\exp(2\pi i \langle v, m \rangle)`, is summable over the dual {lean}`L^∨` of a full lattice
+{lean}`L`: the dual side of Poisson summation. -/
 theorem summable_poisson_right (f : 𝓢(E, ℂ)) (v : E) :
     Summable fun m : dual L ↦ 𝓕 (f : E → ℂ) m * cexp (2 * π * I * ⟪v, (m : E)⟫) :=
   (summable_norm_poisson_right L f v).of_norm
@@ -169,8 +182,9 @@ section
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {ι : Type*} [Fintype ι]
 
-/-- A Schwartz function is absolutely summable over the points `∑ i, n i • o i`, `n ∈ ℤ^ι`, of the
-lattice spanned by an orthonormal basis `o`. -/
+/-- A Schwartz function is absolutely summable over the points
+{lean}`fun n : ι → ℤ ↦ ∑ i, (n i : ℝ) • o i`, $`n \in \mathbb{Z}^{\iota}`, of the lattice spanned by
+an orthonormal basis {lean}`o`. -/
 theorem SchwartzMap.summable_norm_apply_sum_intCast_smul {F : Type*}
     [NormedAddCommGroup F] [NormedSpace ℝ F]
     (f : 𝓢(E, F)) (o : OrthonormalBasis ι ℝ E) :
@@ -183,7 +197,7 @@ theorem SchwartzMap.summable_norm_apply_sum_intCast_smul {F : Type*}
 
 end
 
-/-- The integer samples of a Schwartz function on `ℝ` are absolutely summable. -/
+/-- The integer samples of a Schwartz function on $`\mathbb{R}` are absolutely summable. -/
 theorem SchwartzMap.summable_norm_apply_intCast {F : Type*}
     [NormedAddCommGroup F] [NormedSpace ℝ F] (f : 𝓢(ℝ, F)) :
     Summable fun n : ℤ ↦ ‖f (n : ℝ)‖ := by

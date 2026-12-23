@@ -8,26 +8,31 @@ module
 public import TauCeti.Analysis.Convex.Exposed
 public import TauCeti.Analysis.Convex.Sweep.Basic
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exposed faces of transverse sweeps
 
-For a sweep extending in the direction `-n`, every maximizer of a functional positive on
-`n` lies on the base. If the functional vanishes on `n`, its maximizers form the sweep of
+For a sweep extending in the direction $`-n`, every maximizer of a functional positive on
+$`n` lies on the base. If the functional vanishes on $`n`, its maximizers form the sweep of
 its base maximizers. A transverse sweep admits a height constant on the base, so any
 exposed base subset occurs in both ways.
 
-The exposed facets of a nonempty transverse sweep are the base itself and the sweeps of the
-exposed facets of the base. The equivalence `Set.sweepFacetsEquiv` indexes each facet exactly
-once, as needed when summing boundary contributions. The base can be unbounded and can have
-lineality.
+The exposed facets of a nonempty transverse sweep are the base itself and the sweeps of the exposed
+facets of the base. The equivalence {forward}`Set.sweepFacetsEquiv` indexes each facet exactly once,
+as needed when summing boundary contributions. The base can be unbounded and can have lineality.
 
 ## Attribution
 
-Adapted from `Mei/Geometry/Convex/Sweep/Face.lean` in
+Adapted from [Mei/Geometry/Convex/Sweep/Face.lean][Face] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0).
 Original copyright (c) 2026 Mei contributors. Original author: Codex.
+
+[Face]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/Sweep/Face.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section

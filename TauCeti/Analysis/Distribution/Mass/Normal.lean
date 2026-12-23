@@ -8,48 +8,57 @@ module
 public import TauCeti.Analysis.Distribution.Mass.SmulLeft
 public import TauCeti.Analysis.Distribution.Mass.Support
 public import TauCeti.Analysis.Distribution.TestFunction.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normal and locally normal currents
 
-Let `Ω` be an open set of a real normed space `E`. A `k`-current on `Ω` is a continuous linear map
-`T` on the test `k`-forms `𝓓(Ω, E [⋀^Fin k]→L[ℝ] F)`, and for `k = j + 1` its boundary is the
-`j`-current `∂T = T ∘ d`. The boundary of a `0`-current is zero. The current `T` is
+Let $`\Omega` be an open set of a real normed space $`E`. A $`k`-current on $`\Omega` is a
+continuous linear map $`T` on the test $`k`-forms $`\mathcal{D}(\Omega)` of smooth compactly
+supported functions on $`\Omega` valued in continuous alternating $`k`-linear maps from $`E` to
+$`F`, and for $`k = j + 1` its boundary is the $`j`-current $`\partial T = T \circ d`. The boundary
+of a $`0`-current is zero. The current $`T` is
 
-* *locally normal* (`Distribution.IsLocallyNormal`) if `T` and `∂T` both have locally finite
-  mass, that is, satisfy order-zero bounds on the tests supported in each compact subset of `Ω`;
-* *normal* (`Distribution.IsNormal`) if `T` and `∂T` both have finite mass.
+* _locally normal_ ({forward}`Distribution.IsLocallyNormal`) if $`T` and $`\partial T` both have
+  locally finite mass, that is, satisfy order-zero bounds on the tests supported in each compact
+  subset of $`\Omega`;
+* _normal_ ({forward}`Distribution.IsNormal`) if $`T` and $`\partial T` both have finite mass.
 
-Neither notion includes a support condition: unlike Federer's normal currents, a normal current
-here need not have compact support. A current whose support is a compact subset of `Ω` is normal
-exactly when it is locally normal, and multiplying a locally normal current by a test function
-gives a normal current with compact support. Locally normal currents form a real vector space
-stable under the boundary, restriction to open subsets, multiplication by smooth functions and
-pushforward along smooth maps proper from `Ω` to an open target set. Normal currents are stable
-under the same operations given bounds on the multiplier and its derivative, or on the derivative
-of the map; the mass bounds of `TauCeti.Analysis.Distribution.Mass.SmulLeft` and
-`TauCeti.Analysis.Distribution.TestFunction.Pullback` control the result.
+Neither notion includes a support condition: unlike Federer's normal currents, a normal current here
+need not have compact support. A current whose support is a compact subset of $`\Omega` is normal
+exactly when it is locally normal, and multiplying a locally normal current by a test function gives
+a normal current with compact support. Locally normal currents form a real vector space stable under
+the boundary, restriction to open subsets, multiplication by smooth functions and pushforward along
+smooth maps proper from $`\Omega` to an open target set. Normal currents are stable under the same
+operations given bounds on the multiplier and its derivative, or on the derivative of the map; the
+mass bounds of {module}`TauCeti.Analysis.Distribution.Mass.SmulLeft` and
+{module}`TauCeti.Analysis.Distribution.TestFunction.Pullback` control the result.
 
 ## Main declarations
 
-* `Distribution.IsLocallyNormal`, `Distribution.IsNormal`: locally normal and normal currents.
-* `Distribution.IsNormal.isLocallyNormal`: normal currents are locally normal.
-* `Distribution.isNormal_iff_isLocallyNormal_of_isCompact_dsupport`: for a current with compact
-  support in `Ω`, normality is local normality.
-* `Distribution.IsLocallyNormal.comp_extDerivCLM`, `Distribution.IsNormal.comp_extDerivCLM`: the
-  boundary of a (locally) normal current is (locally) normal.
-* `Distribution.IsLocallyNormal.comp_monoCLM`, `Distribution.IsLocallyNormal.comp_smulLeftCLM`,
-  `Distribution.IsLocallyNormal.comp_pullbackCLM`: restriction, smooth multiples and pushforward,
-  with the corresponding statements for `Distribution.IsNormal`.
-* `Distribution.IsLocallyNormal.isNormal_comp_smulLeftCLM`: a test function times a locally normal
-  current is normal.
-* `Distribution.isNormal_comp_evalCLM_comp_toBoundedContinuousFunctionCLM`: degree-zero point
-  currents are normal.
+* {forward}`Distribution.IsLocallyNormal`, {forward}`Distribution.IsNormal`: locally normal and
+  normal currents.
+* {forward}`Distribution.IsNormal.isLocallyNormal`: normal currents are locally normal.
+* {forward}`Distribution.isNormal_iff_isLocallyNormal_of_isCompact_dsupport`: for a current with
+  compact support in $`\Omega`, normality is local normality.
+* {forward}`Distribution.IsLocallyNormal.comp_extDerivCLM`,
+  {forward}`Distribution.IsNormal.comp_extDerivCLM`: the boundary of a (locally) normal current is
+  (locally) normal.
+* {forward}`Distribution.IsLocallyNormal.comp_monoCLM`,
+  {forward}`Distribution.IsLocallyNormal.comp_smulLeftCLM`,
+  {forward}`Distribution.IsLocallyNormal.comp_pullbackCLM`: restriction, smooth multiples and
+  pushforward, with the corresponding statements for {forward}`Distribution.IsNormal`.
+* {forward}`Distribution.IsLocallyNormal.isNormal_comp_smulLeftCLM`: a test function times a locally
+  normal current is normal.
+* {forward}`Distribution.isNormal_comp_evalCLM_comp_toBoundedContinuousFunctionCLM`: degree-zero
+  point currents are normal.
 
 ## References
 
-* H. Federer, *Geometric Measure Theory*, §4.1.7 (normal and locally normal currents).
-* L. Simon, *Introduction to Geometric Measure Theory*, Chapter 6, §2.
+* H. Federer, _Geometric Measure Theory_, §4.1.7 (normal and locally normal currents).
+* L. Simon, _Introduction to Geometric Measure Theory_, Chapter 6, §2.
 -/
 
 public section
@@ -67,16 +76,16 @@ variable {E F V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 section Defs
 
-/-- A current `T` on the test `k`-forms on `Ω` is *locally normal* if both `T` and its boundary
-`∂T = T ∘ d` have locally finite mass. The boundary of a `0`-current is zero, so in degree zero
-this is local finiteness of the mass of `T`. No support condition is imposed. -/
+/-- A current $`T` on the test {lean}`k`-forms on {lean}`Ω` is _locally normal_ if both $`T` and its
+boundary $`\partial T = T \circ d` have locally finite mass. The boundary of a $`0`-current is zero,
+so in degree zero this is local finiteness of the mass of $`T`. No support condition is imposed. -/
 def IsLocallyNormal : {k : ℕ} → (𝓓(Ω, E [⋀^Fin k]→L[ℝ] F) →L[ℝ] V) → Prop
   | 0, T => HasLocallyFiniteMass T
   | _ + 1, T => HasLocallyFiniteMass T ∧ HasLocallyFiniteMass (T ∘L extDerivCLM)
 
-/-- A current `T` on the test `k`-forms on `Ω` is *normal* if both `T` and its boundary
-`∂T = T ∘ d` have finite mass. The boundary of a `0`-current is zero, so in degree zero this is
-finiteness of the mass of `T`. No support condition is imposed. -/
+/-- A current $`T` on the test {lean}`k`-forms on {lean}`Ω` is _normal_ if both $`T` and its
+boundary $`\partial T = T \circ d` have finite mass. The boundary of a $`0`-current is zero, so in
+degree zero this is finiteness of the mass of $`T`. No support condition is imposed. -/
 def IsNormal : {k : ℕ} → (𝓓(Ω, E [⋀^Fin k]→L[ℝ] F) →L[ℝ] V) → Prop
   | 0, T => mass T ≠ ⊤
   | _ + 1, T => mass T ≠ ⊤ ∧ mass (T ∘L extDerivCLM) ≠ ⊤
@@ -87,7 +96,8 @@ theorem isLocallyNormal_finZero_iff {T : 𝓓(Ω, E [⋀^Fin 0]→L[ℝ] F) →L
     IsLocallyNormal T ↔ HasLocallyFiniteMass T :=
   Iff.rfl
 
-/-- In degree `k + 1`, local normality is local finiteness of the masses of `T` and `∂T`. -/
+/-- In degree $`k + 1`, local normality is local finiteness of the masses of {lean}`T` and
+$`\partial T`. -/
 theorem isLocallyNormal_succ_iff {T : 𝓓(Ω, E [⋀^Fin (k + 1)]→L[ℝ] F) →L[ℝ] V} :
     IsLocallyNormal T ↔ HasLocallyFiniteMass T ∧ HasLocallyFiniteMass (T ∘L extDerivCLM) :=
   Iff.rfl
@@ -98,7 +108,7 @@ theorem isNormal_finZero_iff {T : 𝓓(Ω, E [⋀^Fin 0]→L[ℝ] F) →L[ℝ] V
     IsNormal T ↔ mass T ≠ ⊤ :=
   Iff.rfl
 
-/-- In degree `k + 1`, normality is finiteness of the masses of `T` and `∂T`. -/
+/-- In degree $`k + 1`, normality is finiteness of the masses of {lean}`T` and $`\partial T`. -/
 theorem isNormal_succ_iff {T : 𝓓(Ω, E [⋀^Fin (k + 1)]→L[ℝ] F) →L[ℝ] V} :
     IsNormal T ↔ mass T ≠ ⊤ ∧ mass (T ∘L extDerivCLM) ≠ ⊤ :=
   Iff.rfl
@@ -191,7 +201,8 @@ section Boundary
 
 variable {T : 𝓓(Ω, E [⋀^Fin (k + 1)]→L[ℝ] F) →L[ℝ] V}
 
-/-- **The boundary of a locally normal current is locally normal**, since `∂ ∂ T = 0`. -/
+/-- *The boundary of a locally normal current is locally normal*, since $`\partial \partial T = 0`.
+-/
 theorem IsLocallyNormal.comp_extDerivCLM (hT : IsLocallyNormal T) :
     IsLocallyNormal (T ∘L extDerivCLM) := by
   cases k
@@ -200,7 +211,7 @@ theorem IsLocallyNormal.comp_extDerivCLM (hT : IsLocallyNormal T) :
     rw [comp_assoc, extDerivCLM_comp_extDerivCLM, comp_zero]
     simpa using hasLocallyFiniteMass_zero
 
-/-- **The boundary of a normal current is normal**, since `∂ ∂ T = 0`. -/
+/-- *The boundary of a normal current is normal*, since $`\partial \partial T = 0`. -/
 theorem IsNormal.comp_extDerivCLM (hT : IsNormal T) : IsNormal (T ∘L extDerivCLM) := by
   cases k
   · exact hT.2
@@ -214,8 +225,8 @@ section CompactSupport
 
 variable {T : 𝓓(Ω, E [⋀^Fin k]→L[ℝ] F) →L[ℝ] V}
 
-/-- **Compactly supported locally normal currents are normal.** If the support of a locally normal
-current is a compact subset of `Ω`, then the current and its boundary have finite mass. -/
+/-- *Compactly supported locally normal currents are normal.* If the support of a locally normal
+current is a compact subset of {lean}`Ω`, then the current and its boundary have finite mass. -/
 theorem IsLocallyNormal.isNormal (hT : IsLocallyNormal T) (hc : IsCompact (dsupport T))
     (hΩ : dsupport T ⊆ Ω) : IsNormal T := by
   cases k with
@@ -227,7 +238,7 @@ theorem IsLocallyNormal.isNormal (hT : IsLocallyNormal T) (hc : IsCompact (dsupp
     exact ⟨hT.1.mass_ne_top hc hΩ,
       hT.2.mass_ne_top (hc.of_isClosed_subset isClosed_dsupport hsub) (hsub.trans hΩ)⟩
 
-/-- For a current whose support is a compact subset of `Ω`, normality and local normality
+/-- For a current whose support is a compact subset of {lean}`Ω`, normality and local normality
 agree. -/
 theorem isNormal_iff_isLocallyNormal_of_isCompact_dsupport (hc : IsCompact (dsupport T))
     (hΩ : dsupport T ⊆ Ω) : IsNormal T ↔ IsLocallyNormal T :=
@@ -239,9 +250,9 @@ section Restriction
 
 variable {Ω' : Opens E} {T : 𝓓(Ω, E [⋀^Fin k]→L[ℝ] F) →L[ℝ] V}
 
-/-- **Restriction.** Precomposing a locally normal current with `monoCLM` is locally normal: for
-`Ω' ≤ Ω` this restricts `T` to `Ω'`, and otherwise `monoCLM` is zero (cf.
-`TestFunction.extDerivCLM_monoCLM`). -/
+/-- *Restriction.* Precomposing a locally normal current with {name}`monoCLM` is locally normal: for
+$`\Omega' \le \Omega` this restricts {lean}`T` to {lean}`Ω'`, and otherwise {name}`monoCLM` is zero
+(cf. {name}`TestFunction.extDerivCLM_monoCLM`). -/
 theorem IsLocallyNormal.comp_monoCLM (hT : IsLocallyNormal T) :
     IsLocallyNormal (T ∘L (monoCLM ℝ : 𝓓(Ω', E [⋀^Fin k]→L[ℝ] F) →L[ℝ] _)) := by
   cases k with
@@ -252,8 +263,9 @@ theorem IsLocallyNormal.comp_monoCLM (hT : IsLocallyNormal T) :
     rw [isLocallyNormal_succ_iff, comp_monoCLM_comp_extDerivCLM, coe_comp, coe_comp]
     exact ⟨hT.1.comp_monoCLM, hT.2.comp_monoCLM⟩
 
-/-- **Restriction.** Precomposing a normal current with `monoCLM` is normal: for `Ω' ≤ Ω` this
-restricts `T` to `Ω'`, and otherwise `monoCLM` is zero. -/
+/-- *Restriction.* Precomposing a normal current with {name}`monoCLM` is normal: for
+$`\Omega' \le \Omega` this restricts {lean}`T` to {lean}`Ω'`, and otherwise {name}`monoCLM` is zero.
+-/
 theorem IsNormal.comp_monoCLM (hT : IsNormal T) :
     IsNormal (T ∘L (monoCLM ℝ : 𝓓(Ω', E [⋀^Fin k]→L[ℝ] F) →L[ℝ] _)) := by
   cases k with
@@ -271,8 +283,8 @@ section SmulLeft
 
 variable {T : 𝓓(Ω, E [⋀^Fin k]→L[ℝ] F) →L[ℝ] V} {f : E → ℝ}
 
-/-- **Smooth multiples.** Multiplying a locally normal current by a smooth function gives a
-locally normal current; the boundary obeys `∂(fT) = f ∂T - T ⌞ df`. -/
+/-- *Smooth multiples.* Multiplying a locally normal current by a smooth function gives a
+locally normal current; the boundary obeys $`\partial(fT) = f\,\partial T - T \llcorner df`. -/
 theorem IsLocallyNormal.comp_smulLeftCLM (hT : IsLocallyNormal T) (hf : ContDiff ℝ (⊤ : ℕ∞) f) :
     IsLocallyNormal (T ∘L TestFunction.smulLeftCLM _ _ _ f) := by
   cases k with
@@ -283,8 +295,8 @@ theorem IsLocallyNormal.comp_smulLeftCLM (hT : IsLocallyNormal T) (hf : ContDiff
     rw [isLocallyNormal_succ_iff, coe_comp]
     exact ⟨hT.1.comp_smulLeftCLM hf, hT.1.comp_smulLeftCLM_comp_extDerivCLM hf hT.2⟩
 
-/-- **Smooth multiples.** Multiplying a normal current by a smooth function that is bounded on `Ω`
-with bounded derivative on `Ω` gives a normal current. -/
+/-- *Smooth multiples.* Multiplying a normal current by a smooth function that is bounded on
+{lean}`Ω` with bounded derivative on {lean}`Ω` gives a normal current. -/
 theorem IsNormal.comp_smulLeftCLM (hT : IsNormal T) (hf : ContDiff ℝ (⊤ : ℕ∞) f) {C C' : ℝ≥0}
     (hfC : ∀ x ∈ Ω, ‖f x‖ ≤ C) (hdfC : ∀ x ∈ Ω, ‖fderiv ℝ f x‖ ≤ C') :
     IsNormal (T ∘L TestFunction.smulLeftCLM _ _ _ f) := by
@@ -307,8 +319,9 @@ theorem IsNormal.comp_smulLeftCLM (hT : IsNormal T) (hf : ContDiff ℝ (⊤ : �
     exact ENNReal.add_ne_top.2 ⟨ENNReal.mul_ne_top ENNReal.coe_ne_top hT.2,
       ENNReal.mul_ne_top (ENNReal.mul_ne_top (by simp) ENNReal.coe_ne_top) hT.1⟩
 
-/-- **Cutoffs of locally normal currents are normal.** The product `χ T` of a locally normal
-current with a test function `χ` on `Ω` is a normal current supported in `tsupport χ`. -/
+/-- *Cutoffs of locally normal currents are normal.* The product $`\chi T` of a locally normal
+current with a test function {lean}`χ` on {lean}`Ω` is a normal current supported in
+{lean}`tsupport χ`. -/
 theorem IsLocallyNormal.isNormal_comp_smulLeftCLM (hT : IsLocallyNormal T) (χ : 𝓓(Ω, ℝ)) :
     IsNormal (T ∘L TestFunction.smulLeftCLM _ _ _ ⇑χ) := by
   have hsub : dsupport (T ∘L TestFunction.smulLeftCLM _ _ _ ⇑χ) ⊆ tsupport χ := by
@@ -327,8 +340,8 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] {Ω' : Opens 
   {hΦp : ∀ K : Set E', IsCompact K → K ⊆ Ω' → IsCompact ((Ω : Set E) ∩ Φ ⁻¹' K)}
   {T : 𝓓(Ω, E [⋀^Fin k]→L[ℝ] F) →L[ℝ] V}
 
-/-- **Pushforward.** The pushforward `Φ_# T = T ∘ Φ^*` of a locally normal current along a map
-smooth on `Ω` and proper from `Ω` to `Ω'` is locally normal. -/
+/-- *Pushforward.* The pushforward $`\Phi_\# T = T \circ \Phi^*` of a locally normal current along a
+map smooth on {lean}`Ω` and proper from {lean}`Ω` to {lean}`Ω'` is locally normal. -/
 theorem IsLocallyNormal.comp_pullbackCLM (hT : IsLocallyNormal T) :
     IsLocallyNormal (T ∘L pullbackCLM Φ hΦ hΦp) := by
   cases k with
@@ -339,8 +352,8 @@ theorem IsLocallyNormal.comp_pullbackCLM (hT : IsLocallyNormal T) :
     rw [isLocallyNormal_succ_iff, comp_pullbackCLM_comp_extDerivCLM, coe_comp, coe_comp]
     exact ⟨hT.1.comp_pullbackCLM, hT.2.comp_pullbackCLM⟩
 
-/-- **Pushforward.** If `‖DΦ‖ ≤ L` on `Ω`, the pushforward `Φ_# T = T ∘ Φ^*` of a normal current
-is normal. -/
+/-- *Pushforward.* If $`\|D\Phi\| \le L` on {lean}`Ω`, the pushforward $`\Phi_\# T = T \circ \Phi^*`
+of a normal current is normal. -/
 theorem IsNormal.comp_pullbackCLM (hT : IsNormal T) {L : ℝ≥0}
     (hL : ∀ x ∈ Ω, ‖fderiv ℝ Φ x‖ ≤ L) : IsNormal (T ∘L pullbackCLM Φ hΦ hΦp) := by
   have hM {j : ℕ} (S : 𝓓(Ω, E [⋀^Fin j]→L[ℝ] F) →L[ℝ] V) (hS : mass S ≠ ⊤) :
@@ -358,9 +371,10 @@ end Pushforward
 
 section Point
 
-/-- **Point currents are normal.** For `x ∈ E` and a continuous linear map `ℓ` on `0`-forms, the
-degree-zero point current `ω ↦ ℓ (ω x)` is normal: its mass is at most `‖ℓ‖`, with equality when
-`x ∈ Ω` and `E` is finite-dimensional (`Distribution.mass_apply_apply`). -/
+/-- *Point currents are normal.* For $`x \in E` and a continuous linear map {lean}`ℓ` on $`0`-forms,
+the degree-zero point current {lean}`fun ω : 𝓓(Ω, E [⋀^Fin 0]→L[ℝ] F) => ℓ (ω x)` is normal: its
+mass is at most $`\|\mathcal{l}\|`, with equality when $`x \in \Omega` and {lean}`E` is
+finite-dimensional ({name}`Distribution.mass_apply_apply`). -/
 theorem isNormal_comp_evalCLM_comp_toBoundedContinuousFunctionCLM
     (ℓ : (E [⋀^Fin 0]→L[ℝ] F) →L[ℝ] V) (x : E) :
     IsNormal (ℓ ∘L BoundedContinuousFunction.evalCLM ℝ x ∘L

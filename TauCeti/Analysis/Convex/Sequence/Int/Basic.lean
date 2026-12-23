@@ -7,28 +7,33 @@ module
 
 public import TauCeti.Analysis.Convex.Sequence.Supporting
 public import TauCeti.Logic.Function.Extend
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integer-indexed height sequences
 
-A two-sided height sequence `h : ℤ → WithTop ℝ` takes real values on an integer interval and
-the value infinity outside it. As for one-sided sequences, it is convex when its finite domain
-is order connected and its second differences are nonnegative wherever they are defined. The
-finite domain may now be unbounded in both directions, so a genuinely two-sided sequence has no
-first point, and no construction walking along the polygon from a first vertex applies to it.
+A two-sided height sequence $`h : \mathbb{Z} \to \operatorname{WithTop}(\mathbb{R})` takes real
+values on an integer interval and the value infinity outside it. As for one-sided sequences, it is
+convex when its finite domain is order connected and its second differences are nonnegative wherever
+they are defined. The finite domain may now be unbounded in both directions, so a genuinely
+two-sided sequence has no first point, and no construction walking along the polygon from a first
+vertex applies to it.
 
 Convexity is local, so a two-sided sequence is convex exactly when each of its one-sided tails
-`n ↦ h (k + n)`, for `k : ℤ`, is a convex height sequence on `ℕ`. This transfers the discrete
-geometry of one-sided sequences: the affine line through a finite edge lies below the whole
-sequence, least upper bounds of convex sequences are convex, and so every sequence with a real
-affine lower bound on all of `ℤ` has a greatest convex minorant, its lower convex envelope.
-Conversely, a sequence with a lower convex envelope is admissible, since a convex sequence is.
-The total function `intLowerConvexEnvelope a` takes the all-infinite fallback on inadmissible
-input; that fallback is not an envelope of the input.
+$`n \mapsto h (k + n)`, for $`k : \mathbb{Z}`, is a convex height sequence on $`\mathbb{N}`. This
+transfers the discrete geometry of one-sided sequences: the affine line through a finite edge lies
+below the whole sequence, least upper bounds of convex sequences are convex, and so every sequence
+with a real affine lower bound on all of $`\mathbb{Z}` has a greatest convex minorant, its lower
+convex envelope. Conversely, a sequence with a lower convex envelope is admissible, since a convex
+sequence is. The total function
+{forward_lean (ns := TauCeti.IsIntAdmissible)}`intLowerConvexEnvelope a` takes the all-infinite
+fallback on inadmissible input; that fallback is not an envelope of the input.
 
-Admissibility on `ℤ` is genuinely stronger than on each tail. The heights `-|n|` have no real
-affine lower bound on `ℤ`, although their restriction to `ℕ`, the affine heights `-n`, is
-convex; the heights `|n|` are convex on `ℤ`.
+Admissibility on $`\mathbb{Z}` is genuinely stronger than on each tail. The heights $`-|n|` have no
+real affine lower bound on $`\mathbb{Z}`, although their restriction to $`\mathbb{N}`, the affine
+heights $`-n`, is convex; the heights $`|n|` are convex on $`\mathbb{Z}`.
 
 Extending a one-sided sequence by infinity at the negative indices preserves and reflects
 convexity and admissibility, and commutes with taking lower convex envelopes and supporting
@@ -37,16 +42,16 @@ values by the corresponding affine term. Hence the envelope of a two-sided seque
 domain is bounded below is obtained from the one-sided construction for the tail starting at any
 lower bound.
 
-The supporting value `intSupportingValue a σ` is the extended-real infimum of the tilted heights
-`a n - σ n` over `n : ℤ`. A real intercept lies below it exactly when the corresponding affine
-line lies below the sequence, and an admissible sequence and its envelope have the same
-supporting values.
+The supporting value {forward_lean (ns := TauCeti.IsIntAdmissible)}`intSupportingValue a σ` is the
+extended-real infimum of the tilted heights $`a n - \sigma n` over $`n : \mathbb{Z}`. A real
+intercept lies below it exactly when the corresponding affine line lies below the sequence, and an
+admissible sequence and its envelope have the same supporting values.
 
 ## References
 
-* N. Koblitz, *p-adic Numbers, p-adic Analysis, and Zeta-Functions*, second edition,
+* N. Koblitz, _p-adic Numbers, p-adic Analysis, and Zeta-Functions_, second edition,
   Graduate Texts in Mathematics 58, Springer, 1984, Chapter IV §3.
-* M. Lazard, *Les zéros d'une fonction analytique d'une variable sur un corps valué complet*,
+* M. Lazard, _Les zéros d'une fonction analytique d'une variable sur un corps valué complet_,
   Publications Mathématiques de l'IHÉS 14 (1962), §1.
 -/
 
@@ -148,8 +153,8 @@ theorem IsIntConvexSeq.supportingLine_le (hh : IsIntConvexSeq h) {p : ℤ} (hp :
 /-! ### Admissibility -/
 
 /-- A two-sided height sequence is admissible if it has a real affine lower bound on all of
-`ℤ`. This is the existence condition for a lower convex envelope; the all-infinite sequence is
-admissible. -/
+$`\mathbb{Z}`. This is the existence condition for a lower convex envelope; the all-infinite
+sequence is admissible. -/
 def IsIntAdmissible (a : ℤ → WithTop ℝ) : Prop :=
   ∃ c m : ℝ, ∀ n : ℤ, ((c + m * n : ℝ) : WithTop ℝ) ≤ a n
 
@@ -259,8 +264,8 @@ theorem IsIntConvexSeq.of_isLUB {S : Set (ℤ → WithTop ℝ)} (hS : ∀ g ∈ 
   · rw [Set.image_image]
     exact isLUB_pi.mp hh (k + n)
 
-/-- `h` is the lower convex envelope of the two-sided sequence `a`: it is a convex minorant of
-`a` that dominates every convex minorant of `a`. -/
+/-- {lean}`h` is the lower convex envelope of the two-sided sequence {lean}`a`: it is a convex
+minorant of {lean}`a` that dominates every convex minorant of {lean}`a`. -/
 structure IsIntLowerConvexEnvelope (a h : ℤ → WithTop ℝ) : Prop where
   /-- The envelope is convex. -/
   isIntConvexSeq : IsIntConvexSeq h
@@ -307,7 +312,7 @@ theorem intLowerConvexEnvelope_of_not_isIntAdmissible (ha : ¬IsIntAdmissible a)
     intLowerConvexEnvelope a = ⊤ := by
   rw [intLowerConvexEnvelope, ite_eq_right ha]
 
-/-- An admissible two-sided sequence has `intLowerConvexEnvelope a` as its lower convex
+/-- An admissible two-sided sequence has {lean}`intLowerConvexEnvelope a` as its lower convex
 envelope. -/
 theorem isIntLowerConvexEnvelope_intLowerConvexEnvelope (ha : IsIntAdmissible a) :
     IsIntLowerConvexEnvelope a (intLowerConvexEnvelope a) := by
@@ -328,13 +333,14 @@ theorem exists_isIntLowerConvexEnvelope_iff :
   ⟨fun ⟨_, hh⟩ => hh.isIntAdmissible,
     fun ha => ⟨_, isIntLowerConvexEnvelope_intLowerConvexEnvelope ha⟩⟩
 
-/-- Any lower convex envelope of `a` is the total function `intLowerConvexEnvelope a`. -/
+/-- Any lower convex envelope of {lean}`a` is the total function {lean}`intLowerConvexEnvelope a`.
+-/
 theorem IsIntLowerConvexEnvelope.eq_intLowerConvexEnvelope (hh : IsIntLowerConvexEnvelope a h) :
     h = intLowerConvexEnvelope a :=
   hh.unique (isIntLowerConvexEnvelope_intLowerConvexEnvelope hh.isIntAdmissible)
 
 /-- For an admissible two-sided sequence, being its lower convex envelope is equality with
-`intLowerConvexEnvelope a`. -/
+{lean}`intLowerConvexEnvelope a`. -/
 theorem isIntLowerConvexEnvelope_iff_eq (ha : IsIntAdmissible a) :
     IsIntLowerConvexEnvelope a h ↔ h = intLowerConvexEnvelope a :=
   ⟨IsIntLowerConvexEnvelope.eq_intLowerConvexEnvelope,
@@ -358,8 +364,8 @@ theorem le_intLowerConvexEnvelope (hh : IsIntConvexSeq h) (hha : h ≤ a) :
   (isIntLowerConvexEnvelope_intLowerConvexEnvelope (hh.isIntAdmissible.mono hha)).greatest
     hh hha
 
-/-- For an admissible two-sided sequence `a`, a convex sequence lies below the envelope of `a`
-exactly when it lies below `a`. -/
+/-- For an admissible two-sided sequence {lean}`a`, a convex sequence lies below the envelope of
+{lean}`a` exactly when it lies below {lean}`a`. -/
 theorem le_intLowerConvexEnvelope_iff (ha : IsIntAdmissible a) (hh : IsIntConvexSeq h) :
     h ≤ intLowerConvexEnvelope a ↔ h ≤ a :=
   ⟨fun hle => hle.trans (intLowerConvexEnvelope_le ha), le_intLowerConvexEnvelope hh⟩
@@ -430,8 +436,9 @@ theorem intLowerConvexEnvelope_extend (a : ℕ → WithTop ℝ) :
     · lift n to ℕ using hn
       simp [Nat.cast_injective.extend_apply]
 
-/-- A two-sided sequence whose finite domain is bounded below by `k` has the envelope of its
-one-sided tail from `k`, placed back at the indices from `k` and extended by infinity below. -/
+/-- A two-sided sequence whose finite domain is bounded below by {lean}`k` has the envelope of its
+one-sided tail from {lean}`k`, placed back at the indices from {lean}`k` and extended by infinity
+below. -/
 theorem intLowerConvexEnvelope_eq_of_forall_lt {k : ℤ} (hk : ∀ n < k, a n = ⊤) (n : ℤ) :
     intLowerConvexEnvelope a n =
       Function.extend ((↑) : ℕ → ℤ) (lowerConvexEnvelope fun i : ℕ => a (k + i)) ⊤ (n - k) := by
@@ -449,9 +456,9 @@ theorem intLowerConvexEnvelope_eq_of_forall_lt {k : ℤ} (hk : ∀ n < k, a n = 
 
 /-! ### Supporting values -/
 
-/-- The infimum of the tilted heights of a two-sided sequence at slope `σ`, as an extended
-real. Missing heights contribute `⊤`; the value `⊥` means that no affine line of slope `σ` lies
-below the sequence. -/
+/-- The infimum of the tilted heights of a two-sided sequence at slope {lean}`σ`, as an extended
+real. Missing heights contribute {lean}`(⊤ : EReal)`; the value {lean}`(⊥ : EReal)` means that no
+affine line of slope {lean}`σ` lies below the sequence. -/
 noncomputable def intSupportingValue (a : ℤ → WithTop ℝ) (σ : ℝ) : EReal :=
   ⨅ n : ℤ, (a n).toEReal - ((σ * n : ℝ) : EReal)
 
@@ -491,12 +498,12 @@ theorem intSupportingValue_mono (hab : a ≤ b) (σ : ℝ) :
     intSupportingValue a σ ≤ intSupportingValue b σ :=
   iInf_mono fun n => EReal.sub_le_sub (WithTop.toEReal_le_toEReal_iff.mpr (hab n)) le_rfl
 
-/-- The empty two-sided sequence has supporting value `⊤` at every slope. -/
+/-- The empty two-sided sequence has supporting value {lean}`(⊤ : EReal)` at every slope. -/
 @[simp]
 theorem intSupportingValue_top (σ : ℝ) : intSupportingValue (⊤ : ℤ → WithTop ℝ) σ = ⊤ :=
   iInf_eq_top.mpr fun n => by rw [Pi.top_apply, WithTop.toEReal_top, EReal.top_sub_coe]
 
-/-- A supporting value equals `⊤` exactly when the two-sided sequence is empty. -/
+/-- A supporting value equals {lean}`(⊤ : EReal)` exactly when the two-sided sequence is empty. -/
 @[simp]
 theorem intSupportingValue_eq_top_iff {σ : ℝ} : intSupportingValue a σ = ⊤ ↔ a = ⊤ := by
   refine ⟨fun hs => funext fun n => ?_, by rintro rfl; exact intSupportingValue_top σ⟩
@@ -504,21 +511,21 @@ theorem intSupportingValue_eq_top_iff {σ : ℝ} : intSupportingValue a σ = ⊤
   rwa [hs, EReal.le_sub_iff_add_le (.inl (EReal.coe_ne_bot _)) (.inl (EReal.coe_ne_top _)),
     EReal.top_add_coe, top_le_iff, WithTop.toEReal_eq_top_iff] at hn
 
-/-- A supporting value is not `⊥` exactly when there is a real affine minorant with the
-specified slope. -/
+/-- A supporting value is not {lean}`(⊥ : EReal)` exactly when there is a real affine minorant with
+the specified slope. -/
 theorem intSupportingValue_ne_bot_iff {σ : ℝ} :
     intSupportingValue a σ ≠ ⊥ ↔ ∃ c : ℝ, ∀ n : ℤ, ((c + σ * n : ℝ) : WithTop ℝ) ≤ a n :=
   ⟨fun hs => ⟨_, coe_le_intSupportingValue_iff.mp (EReal.coe_toReal_le hs)⟩,
     fun ⟨c, hc⟩ => ne_bot_of_le_ne_bot (EReal.coe_ne_bot c) (coe_le_intSupportingValue_iff.mpr hc)⟩
 
-/-- The value `⊥` means that no real affine line of this slope lies below the two-sided
-sequence. -/
+/-- The value {lean}`(⊥ : EReal)` means that no real affine line of this slope lies below the
+two-sided sequence. -/
 theorem intSupportingValue_eq_bot_iff {σ : ℝ} :
     intSupportingValue a σ = ⊥ ↔ ∀ c : ℝ, ∃ n : ℤ, a n < ((c + σ * n : ℝ) : WithTop ℝ) := by
   rw [← not_iff_not]
   simp only [intSupportingValue_ne_bot_iff, not_forall, not_exists, not_lt]
 
-/-- Admissibility means that at least one slope has supporting value above `⊥`. -/
+/-- Admissibility means that at least one slope has supporting value above {lean}`(⊥ : EReal)`. -/
 theorem isIntAdmissible_iff_exists_intSupportingValue_ne_bot :
     IsIntAdmissible a ↔ ∃ σ : ℝ, intSupportingValue a σ ≠ ⊥ := by
   simp only [intSupportingValue_ne_bot_iff, isIntAdmissible_iff]
@@ -541,8 +548,8 @@ theorem intSupportingValue_intLowerConvexEnvelope (ha : IsIntAdmissible a) :
     intSupportingValue (intLowerConvexEnvelope a) = intSupportingValue a :=
   funext (isIntLowerConvexEnvelope_intLowerConvexEnvelope ha).intSupportingValue_eq
 
-/-- Translating the indices by `k` adds `σ * k` to the supporting value at slope `σ`. The
-statement includes both infinite supporting values. -/
+/-- Translating the indices by {lean}`k` adds $`\sigma \cdot k` to the supporting value at slope
+{lean}`σ`. The statement includes both infinite supporting values. -/
 theorem intSupportingValue_comp_add_right (a : ℤ → WithTop ℝ) (k : ℤ) (σ : ℝ) :
     intSupportingValue (fun n => a (n + k)) σ = intSupportingValue a σ + ((σ * k : ℝ) : EReal) := by
   have hterm (n : ℤ) : (a (n + k)).toEReal - ((σ * n : ℝ) : EReal) =
@@ -575,7 +582,7 @@ theorem intSupportingValue_extend (a : ℕ → WithTop ℝ) (σ : ℝ) :
     · lift n to ℕ using hn
       simpa [Nat.cast_injective.extend_apply] using supportingValue_le a σ n
 
-/-- The supporting values of a single point `(n, v)`. -/
+/-- The supporting values of a single point $`(n, v)`. -/
 @[simp]
 theorem intSupportingValue_update_top (n : ℤ) (v σ : ℝ) :
     intSupportingValue (Function.update (⊤ : ℤ → WithTop ℝ) n (v : WithTop ℝ)) σ =

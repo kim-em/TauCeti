@@ -8,29 +8,33 @@ module
 public import Mathlib.Topology.MetricSpace.Lipschitz
 public import TauCeti.Analysis.Convex.StdSimplex
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lipschitz estimates across coordinate faces of the standard simplex
 
 A union of closed coordinate faces of the standard simplex need not be convex, so the
-finite-closed-cover gluing of `TauCeti.Analysis.Convex.Lipschitz` does not apply to it. Still, a
-common Lipschitz bound on the faces gives a global bound for a map which takes one common value
-at the vertices (`TauCeti.lipschitzOnWith_biUnion_convexHull_pi_single`). The constant loses only
-a factor depending on the number of ambient vertices, independently of the number and sizes of
-the faces. This applies to interpolation errors: the interpolant and the original map agree at
-vertices. In particular, it allows error estimates to cross the original faces of a complex.
+finite-closed-cover gluing of {module -checked}`TauCeti.Analysis.Convex.Lipschitz` does not apply to
+it. Still, a common Lipschitz bound on the faces gives a global bound for a map which takes one
+common value at the vertices ({forward}`TauCeti.lipschitzOnWith_biUnion_convexHull_pi_single`). The
+constant loses only a factor depending on the number of ambient vertices, independently of the
+number and sizes of the faces. This applies to interpolation errors: the interpolant and the
+original map agree at vertices. In particular, it allows error estimates to cross the original faces
+of a complex.
 
 Points of intersecting faces are compared through a nearby point of the common face
-(`TauCeti.exists_mem_convexHull_inter_norm_sub_le`); points of disjoint faces are at least
-`(card ι)⁻¹` apart (`TauCeti.one_le_card_mul_norm_sub_of_disjoint`), so there the vertex value
-controls both images.
+({name}`TauCeti.exists_mem_convexHull_inter_norm_sub_le`); points of disjoint faces are at least
+$`(\operatorname{card} \iota)^{-1}` apart ({name}`TauCeti.one_le_card_mul_norm_sub_of_disjoint`), so
+there the vertex value controls both images.
 
 ## References
 
-* J. Munkres, *Elementary Differential Topology*, Chapter II, Section 9, for the use of
+* J. Munkres, _Elementary Differential Topology_, Chapter II, Section 9, for the use of
   piecewise derivative estimates in secant approximation, and Theorems 10.5–10.6 (smooth
   triangulations).
-* J. H. C. Whitehead, *On C¹-complexes*, Ann. of Math. 41 (1940), 809–824.
+* J. H. C. Whitehead, _On C¹-complexes_, Ann. of Math. 41 (1940), 809–824.
 -/
 
 public section

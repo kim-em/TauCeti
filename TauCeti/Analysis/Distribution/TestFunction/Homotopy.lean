@@ -15,77 +15,91 @@ import TauCeti.Analysis.Calculus.ContDiff.ContinuousAlternatingMap
 import TauCeti.Analysis.Calculus.FDeriv.Prod
 import TauCeti.Analysis.Distribution.TestFunction.PartitionOfUnity
 import TauCeti.Analysis.Normed.Module.Alternating.Curry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The homotopy formula for currents
 
-Let `Ω ⊆ E` and `Ω' ⊆ E'` be open subsets of real normed spaces and let `H : E × ℝ → E'` be a
-homotopy which is smooth near `Ω × [0, 1]` and *proper on `Ω × [0, 1]`*: the set
-`(Ω × [0, 1]) ∩ H ⁻¹' K` is compact for every compact `K ⊆ Ω'`. Its slices `Hₜ = H (·, t)`,
-`t ∈ [0, 1]`, are then smooth and proper from `Ω` to `Ω'`, so they push currents on `Ω` forward to
-currents on `Ω'` (`TestFunction.pullbackCLM`).
+Let $`\Omega \subseteq E` and $`\Omega' \subseteq E'` be open subsets of real normed spaces and let
+$`H : E \times \mathbb{R} \to E'` be a homotopy which is smooth near $`\Omega \times [0, 1]` and
+_proper on $`\Omega \times [0, 1]`_: the set $`(\Omega \times [0, 1]) \cap H^{-1}(K)` is compact for
+every compact $`K \subseteq \Omega'`. Its slices $`H_t = H (\cdot, t)`, $`t \in [0, 1]`, are then
+smooth and proper from $`\Omega` to $`\Omega'`, so they push currents on $`\Omega` forward to
+currents on $`\Omega'` ({name}`TestFunction.pullbackCLM`).
 
-The **homotopy operator** `TestFunction.homotopyPullbackCLM` sends a test `(k + 1)`-form `ω` on
-`Ω'` to the test `k`-form
+The *homotopy operator* {forward}`TestFunction.homotopyPullbackCLM` sends a test $`(k + 1)`-form
+$`\omega` on $`\Omega'` to the test $`k`-form
 
-`x ↦ ∫₀¹ (H^* ω)(x, t)(∂ₜ, ·) dt`
+$`x \mapsto \int_0^1 (H^* \omega)(x, t)(\partial_t, \cdot)\, dt`
 
-on `Ω`, the cylinder homotopy operator `TauCeti.cylinderHomotopy` of the pullback `H^* ω`
-(`TestFunction.homotopyPullbackCLM_apply_of_mem`). It is continuous for the LF topologies, so for
-a `k`-current `T` on `Ω` the composite `T ∘ homotopyPullbackCLM` is a `(k + 1)`-current on `Ω'`:
-the pushforward `H_# ([[0, 1]] × T)` of the product of `T` with the unit interval. The homotopy
-identity `K ∘ d = H₁^* - H₀^* - d ∘ K` on test forms gives the **homotopy formula**
+on $`\Omega`, the cylinder homotopy operator {name}`TauCeti.cylinderHomotopy` of the pullback
+$`H^* \omega` ({forward}`TestFunction.homotopyPullbackCLM_apply_of_mem`). It is continuous for the
+LF topologies, so for a $`k`-current $`T` on $`\Omega` the composite $`T` composed with
+{forward}`TestFunction.homotopyPullbackCLM` is a $`(k + 1)`-current on $`\Omega'`: the pushforward
+$`H_\# ([\![0, 1]\!] \times T)` of the product of $`T` with the unit interval. The homotopy identity
+$`K \circ d = H_1^* - H_0^* - d \circ K` on test forms gives the *homotopy formula*
 
-`∂ H_# ([[0, 1]] × T) + H_# ([[0, 1]] × ∂ T) = H₁# T - H₀# T`,
+$`\partial H_\# ([\![0, 1]\!] \times T) + H_\# ([\![0, 1]\!] \times \partial T) = H_{1\#} T - H_{0\#} T`,
 
-where `∂ T = T ∘ d`; in degree zero the second term is absent. If `‖∂ₜ H‖ ≤ A` and the spatial
-derivative of `H` has operator norm at most `L` on `Ω × [0, 1]`, then
-`M(H_# ([[0, 1]] × T)) ≤ A L ^ k M(T)`. A short homotopy therefore gives a small filling of
-`H₁# T - H₀# T - H_# ([[0, 1]] × ∂ T)`.
+where $`\partial T = T \circ d`; in degree zero the second term is absent. If
+$`\|\partial_t H\| \le A` and the spatial derivative of $`H` has operator norm at most $`L` on
+$`\Omega \times [0, 1]`, then $`M(H_\# ([\![0, 1]\!] \times T)) \le A L^k M(T)`. A short homotopy
+therefore gives a small filling of $`H_{1\#} T - H_{0\#} T - H_\# ([\![0, 1]\!] \times \partial T)`.
 
-No properness of `H` on all of `Ω × ℝ` is assumed, and `T` need not have compact support. In the
-construction, `H` is reparametrized in time by `Real.smoothTransition`, which makes it smooth on
-`Ω × ℝ` and proper on every slab `Ω × [c, d]`. The graph map `(x, t) ↦ (H (x, σ t), t)` is then
-proper from `Ω × ℝ` to `Ω' × ℝ`, and the pulled-back form is cut off in time by tensoring with a
-fixed test function `ψ` equal to one near `[0, 1]` (`TestFunction.prodSMulCLM`). The cylinder
-homotopy operator only sees the times `t ∈ [0, 1]`, where the cutoff is one, and the change of
-variables `s = σ t` removes the reparametrization.
+No properness of $`H` on all of $`\Omega \times \mathbb{R}` is assumed, and $`T` need not have
+compact support. In the construction, $`H` is reparametrized in time by
+{name}`Real.smoothTransition`, which makes it smooth on $`\Omega \times \mathbb{R}` and proper on
+every slab $`\Omega \times [c, d]`. The graph map $`(x, t) \mapsto (H(x, \sigma(t)), t)` is then
+proper from $`\Omega \times \mathbb{R}` to $`\Omega' \times \mathbb{R}`, and the pulled-back form is
+cut off in time by tensoring with a fixed test function $`\psi` equal to one near $`[0, 1]`
+({name}`TestFunction.prodSMulCLM`). The cylinder homotopy operator only sees the times
+$`t \in [0, 1]`, where the cutoff is one, and the change of variables $`s = \sigma t` removes the
+reparametrization.
 
-When `T` has compact support, properness is not needed. For a test function `χ` on `Ω`, the
-**homotopy operator with cutoff** `TestFunction.cutoffHomotopyPullbackCLM` sends `ω` to
-`x ↦ χ x • ∫₀¹ (H^* ω)(x, t)(∂ₜ, ·) dt`; it only needs `H` to be smooth near `Ω × [0, 1]`. At every
-point near which `χ` is equal to one it satisfies the same homotopy identity, with the pullbacks
-`Hₜ^*` replaced by the pullbacks with cutoff `χ Hₜ^*` of `TestFunction.cutoffPullbackCLM`. The
-corresponding statements for currents are in `TauCeti.Analysis.Distribution.CutoffPushforward`.
+When $`T` has compact support, properness is not needed. For a test function $`\chi` on $`\Omega`,
+the *homotopy operator with cutoff* {forward}`TestFunction.cutoffHomotopyPullbackCLM` sends
+$`\omega` to $`x \mapsto \chi(x) \cdot \int_0^1 (H^* \omega)(x, t)(\partial_t, \cdot)\, dt`; it only
+needs $`H` to be smooth near $`\Omega \times [0, 1]`. At every point near which $`\chi` is equal to
+one it satisfies the same homotopy identity, with the pullbacks $`H_t^*` replaced by the pullbacks
+with cutoff $`\chi H_t^*` of {name}`TestFunction.cutoffPullbackCLM`. The corresponding statements
+for currents are in {module -checked}`TauCeti.Analysis.Distribution.CutoffPushforward`.
 
 ## Main declarations
 
-* `TestFunction.homotopyPullbackCLM`: the homotopy operator `K = h ∘ H^*` on test forms.
-* `TestFunction.homotopyPullbackCLM_apply_of_mem`: on `Ω`, it is the cylinder homotopy operator of
-  the pullback `H^* ω`; `TestFunction.homotopyPullbackCLM_apply_of_notMem`: it vanishes off `Ω`.
-* `TestFunction.tsupport_homotopyPullbackCLM_subset`: its support lies over the points whose track
-  under `H` meets the support of the form.
-* `TestFunction.homotopyPullbackCLM_eq_cylinderHomotopyCLM_comp_pullbackCLM`: when `H` is proper
-  on an open set containing `Ω × [0, 1]`, `H_# ([[0, 1]] × T)` is the pushforward along `H` of the
-  product current `T ∘ TestFunction.cylinderHomotopyCLM`.
-* `TestFunction.homotopyPullbackCLM_comp_extDerivCLM`: `K ∘ d = H₁^* - H₀^* - d ∘ K`, and
-  `TestFunction.homotopyPullbackCLM_comp_extDerivCLM_finZero` in degree zero.
-* `ContinuousLinearMap.comp_homotopyPullbackCLM_comp_extDerivCLM`: the homotopy formula for
-  currents, and `ContinuousLinearMap.comp_homotopyPullbackCLM_comp_extDerivCLM_finZero` in degree
+* {forward}`TestFunction.homotopyPullbackCLM`: the homotopy operator $`K = h \circ H^*` on test
+  forms.
+* {forward}`TestFunction.homotopyPullbackCLM_apply_of_mem`: on $`\Omega`, it is the cylinder
+  homotopy operator of the pullback $`H^* \omega`;
+  {forward}`TestFunction.homotopyPullbackCLM_apply_of_notMem`: it vanishes off $`\Omega`.
+* {forward}`TestFunction.tsupport_homotopyPullbackCLM_subset`: its support lies over the points
+  whose track under $`H` meets the support of the form.
+* {forward}`TestFunction.homotopyPullbackCLM_eq_cylinderHomotopyCLM_comp_pullbackCLM`: when $`H` is
+  proper on an open set containing $`\Omega \times [0, 1]`, $`H_\# ([\![0, 1]\!] \times T)` is the
+  pushforward along $`H` of the product current $`T` composed with
+  {name}`TestFunction.cylinderHomotopyCLM`.
+* {forward}`TestFunction.homotopyPullbackCLM_comp_extDerivCLM`:
+  $`K \circ d = H_1^* - H_0^* - d \circ K`, and
+  {forward}`TestFunction.homotopyPullbackCLM_comp_extDerivCLM_finZero` in degree zero.
+* {forward}`ContinuousLinearMap.comp_homotopyPullbackCLM_comp_extDerivCLM`: the homotopy formula for
+  currents, and {forward}`ContinuousLinearMap.comp_homotopyPullbackCLM_comp_extDerivCLM_finZero` in
+  degree zero.
+* {forward}`Distribution.mass_comp_homotopyPullbackCLM_le`:
+  $`M(H_\# ([\![0, 1]\!] \times T)) \le A L^k M(T)`.
+* {forward}`TestFunction.cutoffHomotopyPullbackCLM`: the homotopy operator $`K_{\chi}` with cutoff
+  $`\chi`, with its values {forward}`TestFunction.cutoffHomotopyPullbackCLM_apply`, its support
+  {forward}`TestFunction.tsupport_cutoffHomotopyPullbackCLM_subset` and its pointwise bound
+  {forward}`TestFunction.norm_cutoffHomotopyPullbackCLM_apply_le`.
+* {forward}`TestFunction.cutoffHomotopyPullbackCLM_extDerivCLM_apply`:
+  $`K_{\chi} \circ d = \chi H_1^* - \chi H_0^* - d \circ K_{\chi}` at every point near which $`\chi`
+  is one, and {forward}`TestFunction.cutoffHomotopyPullbackCLM_extDerivCLM_apply_finZero` in degree
   zero.
-* `Distribution.mass_comp_homotopyPullbackCLM_le`: `M(H_# ([[0, 1]] × T)) ≤ A L ^ k M(T)`.
-* `TestFunction.cutoffHomotopyPullbackCLM`: the homotopy operator `K_χ` with cutoff `χ`, with its
-  values `TestFunction.cutoffHomotopyPullbackCLM_apply`, its support
-  `TestFunction.tsupport_cutoffHomotopyPullbackCLM_subset` and its pointwise bound
-  `TestFunction.norm_cutoffHomotopyPullbackCLM_apply_le`.
-* `TestFunction.cutoffHomotopyPullbackCLM_extDerivCLM_apply`: `K_χ ∘ d = χ H₁^* - χ H₀^* - d ∘ K_χ`
-  at every point near which `χ` is one, and
-  `TestFunction.cutoffHomotopyPullbackCLM_extDerivCLM_apply_finZero` in degree zero.
 
 ## References
 
-* H. Federer, *Geometric Measure Theory*, §4.1.9 (the homotopy formula and its mass estimate).
-* L. Simon, *Introduction to Geometric Measure Theory*, Chapter 6, §2 (the homotopy formula).
+* H. Federer, _Geometric Measure Theory_, §4.1.9 (the homotopy formula and its mass estimate).
+* L. Simon, _Introduction to Geometric Measure Theory_, Chapter 6, §2 (the homotopy formula).
 -/
 
 public section
@@ -105,11 +119,11 @@ variable {E E' F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 section Construction
 
-/-- The homotopy reparametrized in time by `Real.smoothTransition`, defined for all times. -/
+/-- The homotopy reparametrized in time by {name}`Real.smoothTransition`, defined for all times. -/
 private def reparam (H : E × ℝ → E') (p : E × ℝ) : E' :=
   H (p.1, Real.smoothTransition p.2)
 
-/-- The graph map `(x, t) ↦ (H (x, σ t), t)` of the reparametrized homotopy. -/
+/-- The graph map $`(x, t) \mapsto (H(x, \sigma(t)), t)` of the reparametrized homotopy. -/
 private def graph (H : E × ℝ → E') (p : E × ℝ) : E' × ℝ :=
   (reparam H p, p.2)
 
@@ -128,7 +142,8 @@ private theorem contDiffAt_reparam {p : E × ℝ} (hp : p.1 ∈ Ω) :
   (hH _ (mem_prod_smoothTransition hp p.2)).comp p
     (contDiffAt_fst.prodMk (Real.smoothTransition.contDiffAt.comp p contDiffAt_snd))
 
-/-- The derivative of the reparametrized homotopy: the time derivative is multiplied by `σ'`. -/
+/-- The derivative of the reparametrized homotopy: the time derivative is multiplied by $`\sigma'`.
+-/
 private theorem fderiv_reparam {p : E × ℝ} (hp : p.1 ∈ Ω) :
     fderiv ℝ (reparam H) p = (fderiv ℝ H (p.1, Real.smoothTransition p.2)).comp
       ((ContinuousLinearMap.fst ℝ E ℝ).prod
@@ -147,7 +162,7 @@ private theorem fderiv_graph {p : E × ℝ} (hp : p.1 ∈ Ω) :
     hasFDerivAt_snd |>.fderiv
 
 include hHp in
-/-- The graph map is proper from `Ω × ℝ` to `Ω' × ℝ`. -/
+/-- The graph map is proper from $`\Omega \times \mathbb{R}` to $`\Omega' \times \mathbb{R}`. -/
 private theorem isCompact_inter_preimage_graph (C : Set (E' × ℝ)) (hC : IsCompact C)
     (hCΩ' : C ⊆ Ω'.cylinder) : IsCompact ((Ω.cylinder : Set (E × ℝ)) ∩ graph H ⁻¹' C) := by
   -- The part of the cylinder over the times in `C` that `H (·, σ ·)` maps into the projection of
@@ -171,8 +186,9 @@ private theorem isCompact_inter_preimage_graph (C : Set (E' × ℝ)) (hC : IsCom
   exact hA.of_isClosed_subset (((contDiffOn_graph hH).continuousOn.mono
     hAcyl).preimage_isClosed_of_isClosed hA.isClosed hC.isClosed) inter_subset_left
 
-/-- The pullback of `ω` along the reparametrized homotopy, cut off in time by `timeCutoff`: the
-pullback along the graph map of the tensor product of `ω` with the cutoff. -/
+/-- The pullback of $`\omega` along the reparametrized homotopy, cut off in time by
+{name}`timeCutoff`: the pullback along the graph map of the tensor product of $`\omega` with the
+cutoff. -/
 private def cutoffPullback :
     𝓓(Ω', E' [⋀^Fin m]→L[ℝ] F) →L[ℝ] 𝓓(Ω.cylinder, (E × ℝ) [⋀^Fin m]→L[ℝ] F) :=
   pullbackCLM (graph H) (contDiffOn_graph hH) (isCompact_inter_preimage_graph hH hHp) ∘L
@@ -197,7 +213,7 @@ private theorem cutoffPullback_apply (ω : 𝓓(Ω', E' [⋀^Fin m]→L[ℝ] F))
   simp [graph, Function.comp_def]
 
 include hHp in
-/-- Near `{x} × [0, 1]` with `x ∈ Ω`, the cut-off pullback is the pullback along the
+/-- Near $`\{x\} \times [0, 1]` with $`x \in \Omega`, the cut-off pullback is the pullback along the
 reparametrized homotopy. -/
 private theorem cutoffPullback_eventuallyEq (ω : 𝓓(Ω', E' [⋀^Fin m]→L[ℝ] F)) {x : E} {t : ℝ}
     (hx : x ∈ Ω) (ht : t ∈ Icc (0 : ℝ) 1) :
@@ -211,11 +227,12 @@ private theorem cutoffPullback_eventuallyEq (ω : 𝓓(Ω', E' [⋀^Fin m]→L[�
 end Construction
 
 
-/-- The **homotopy operator** of a homotopy `H` that is smooth near `Ω × [0, 1]` and proper on
-`Ω × [0, 1]`: the continuous linear map sending a test `(k + 1)`-form `ω` on `Ω'` to the test
-`k`-form `x ↦ ∫₀¹ (H^* ω)(x, t)(∂ₜ, ·) dt` on `Ω`, see
-`TestFunction.homotopyPullbackCLM_apply_of_mem`. Precomposing a `k`-current `T` on `Ω` with it
-gives the pushforward `H_# ([[0, 1]] × T)`. -/
+/-- The *homotopy operator* of a homotopy {lean}`H` that is smooth near $`\Omega \times [0, 1]` and
+proper on $`\Omega \times [0, 1]`: the continuous linear map sending a test $`(k + 1)`-form
+$`\omega` on {lean}`Ω'` to the test {lean}`k`-form
+$`x \mapsto \int_0^1 (H^* \omega)(x, t)(\partial_t, \cdot)\, dt` on {lean}`Ω`, see
+{forward}`TestFunction.homotopyPullbackCLM_apply_of_mem`. Precomposing a {lean}`k`-current $`T` on
+{lean}`Ω` with it gives the pushforward $`H_\# ([\![0, 1]\!] \times T)`. -/
 def homotopyPullbackCLM (hH : ∀ p ∈ (Ω : Set E) ×ˢ Icc (0 : ℝ) 1, ContDiffAt ℝ (⊤ : ℕ∞) H p)
     (hHp : ∀ K : Set E', IsCompact K → K ⊆ Ω' →
       IsCompact (((Ω : Set E) ×ˢ Icc (0 : ℝ) 1) ∩ H ⁻¹' K)) :
@@ -232,9 +249,9 @@ private theorem homotopyPullbackCLM_eq (hW : ∀ p ∈ Ω.cylinder, p.2 ∈ Icc 
     homotopyPullbackCLM hH hHp ω = cylinderHomotopyCLM hW (cutoffPullback hH hHp ω) :=
   rfl
 
-/-- **Removing the reparametrization**: at `x ∈ Ω`, the cylinder homotopy operator of the pullback
-of a continuous form along the reparametrized homotopy is that of its pullback along `H`, by the
-change of variables `s = σ t`. -/
+/-- *Removing the reparametrization*: at $`x \in \Omega`, the cylinder homotopy operator of the
+pullback of a continuous form along the reparametrized homotopy is that of its pullback along
+{lean}`H`, by the change of variables $`s = \sigma t`. -/
 private theorem cylinderHomotopy_reparam
     (hH : ∀ p ∈ (Ω : Set E) ×ˢ Icc (0 : ℝ) 1, ContDiffAt ℝ (⊤ : ℕ∞) H p)
     {ω : E' → E' [⋀^Fin (k + 1)]→L[ℝ] F} (hω : Continuous ω) {x : E} (hx : x ∈ Ω) :
@@ -288,8 +305,8 @@ private theorem cylinderHomotopy_reparam
   simp only [σ, Function.comp_def, Real.smoothTransition.zero, Real.smoothTransition.one] at h
   exact h
 
-/-- On `Ω`, the homotopy operator is the cylinder homotopy operator of the pullback `H^* ω`:
-`x ↦ ∫₀¹ (H^* ω)(x, t)(∂ₜ, ·) dt`. -/
+/-- On {lean}`Ω`, the homotopy operator is the cylinder homotopy operator of the pullback
+$`H^* \omega`: $`x \mapsto \int_0^1 (H^* \omega)(x, t)(\partial_t, \cdot)\, dt`. -/
 @[simp]
 theorem homotopyPullbackCLM_apply_of_mem (ω : 𝓓(Ω', E' [⋀^Fin (k + 1)]→L[ℝ] F)) {x : E}
     (hx : x ∈ Ω) :
@@ -299,14 +316,14 @@ theorem homotopyPullbackCLM_apply_of_mem (ω : 𝓓(Ω', E' [⋀^Fin (k + 1)]→
     ← cylinderHomotopy_reparam hH ω.continuous hx]
   exact cylinderHomotopy_congr fun t ht ↦ (cutoffPullback_eventuallyEq hH hHp ω hx ht).eq_of_nhds
 
-/-- Off `Ω`, the homotopy operator vanishes. -/
+/-- Off {lean}`Ω`, the homotopy operator vanishes. -/
 @[simp]
 theorem homotopyPullbackCLM_apply_of_notMem (ω : 𝓓(Ω', E' [⋀^Fin (k + 1)]→L[ℝ] F)) {x : E}
     (hx : x ∉ Ω) : homotopyPullbackCLM hH hHp ω x = 0 :=
   image_eq_zero_of_notMem_tsupport fun h ↦ hx ((homotopyPullbackCLM hH hHp ω).tsupport_subset h)
 
-/-- The homotopy operator is supported in the points `x ∈ Ω` whose track `H (x, t)`,
-`t ∈ [0, 1]`, meets the support of the form. -/
+/-- The homotopy operator is supported in the points $`x \in \Omega` whose track $`H(x, t)`,
+$`t \in [0, 1]`, meets the support of the form. -/
 theorem tsupport_homotopyPullbackCLM_subset (ω : 𝓓(Ω', E' [⋀^Fin (k + 1)]→L[ℝ] F)) :
     tsupport (homotopyPullbackCLM hH hHp ω) ⊆
       Prod.fst '' (((Ω : Set E) ×ˢ Icc (0 : ℝ) 1) ∩ H ⁻¹' tsupport ω) := by
@@ -322,10 +339,11 @@ theorem tsupport_homotopyPullbackCLM_subset (ω : 𝓓(Ω', E' [⋀^Fin (k + 1)]
   ext _
   simp
 
-/-- **Agreement with the pushforward of the product current**: if `H` is smooth and proper on an
-open `W ⊇ Ω × [0, 1]` whose part over `[0, 1]` lies over `Ω`, then the homotopy operator is the
-cylinder homotopy operator on `W` composed with the pullback along `H`, so that
-`H_# ([[0, 1]] × T)` is the pushforward along `H` of the product current `T ∘ h`. -/
+/-- *Agreement with the pushforward of the product current*: if {lean}`H` is smooth and proper on an
+open $`W \supseteq \Omega \times [0, 1]` whose part over $`[0, 1]` lies over {lean}`Ω`, then the
+homotopy operator is the cylinder homotopy operator on {lean}`W` composed with the pullback along
+{lean}`H`, so that $`H_\# ([\![0, 1]\!] \times T)` is the pushforward along {lean}`H` of the product
+current $`T \circ h`. -/
 theorem homotopyPullbackCLM_eq_cylinderHomotopyCLM_comp_pullbackCLM {W : Opens (E × ℝ)}
     (hW : ∀ p ∈ W, p.2 ∈ Icc (0 : ℝ) 1 → p.1 ∈ Ω) (hΩW : (Ω : Set E) ×ˢ Icc (0 : ℝ) 1 ⊆ W)
     {hHW : ContDiffOn ℝ (⊤ : ℕ∞) H W}
@@ -341,7 +359,7 @@ theorem homotopyPullbackCLM_eq_cylinderHomotopyCLM_comp_pullbackCLM {W : Opens (
       image_eq_zero_of_notMem_tsupport fun h ↦ hx ((cylinderHomotopyCLM hW _).tsupport_subset h)]
 
 /-- At the end times, the slices of the cut-off pullback are the pullbacks along the slices of
-`H`. -/
+{lean}`H`. -/
 private theorem pullbackCLM_prodMk_left_cutoffPullback {t : ℝ} (ht : t = 0 ∨ t = 1)
     {hp : ∀ K : Set (E × ℝ), IsCompact K → K ⊆ Ω.cylinder →
       IsCompact ((Ω : Set E) ∩ (fun x ↦ (x, t)) ⁻¹' K)}
@@ -368,8 +386,8 @@ private theorem pullbackCLM_prodMk_left_cutoffPullback {t : ℝ} (ht : t = 0 ∨
     ext _
     simp
 
-/-- Along `Ω × [0, 1]`, where the cutoff is one, the cut-off pullback commutes with `d`; so the
-cylinder homotopy operator does not see the difference. -/
+/-- Along $`\Omega \times [0, 1]`, where the cutoff is one, the cut-off pullback commutes with $`d`;
+so the cylinder homotopy operator does not see the difference. -/
 private theorem cylinderHomotopyCLM_cutoffPullback_extDerivCLM
     (hW : ∀ p ∈ Ω.cylinder, p.2 ∈ Icc (0 : ℝ) 1 → p.1 ∈ Ω) (ω : 𝓓(Ω', E' [⋀^Fin m]→L[ℝ] F)) :
     cylinderHomotopyCLM hW (cutoffPullback hH hHp (extDerivCLM ω)) =
@@ -387,8 +405,9 @@ private theorem cylinderHomotopyCLM_cutoffPullback_extDerivCLM
   · rw [cutoffPullback_apply_of_notMem hHp _ hx, image_eq_zero_of_notMem_tsupport fun h ↦
       hx (Opens.mem_cylinder.1 ((extDerivCLM (cutoffPullback hH hHp ω)).tsupport_subset h))]
 
-/-- **The homotopy formula on test forms**: `K ∘ d = H₁^* - H₀^* - d ∘ K` on test `(k + 1)`-forms,
-where `K` is the homotopy operator and `Hₜ^*` is the pullback along the slice `Hₜ = H (·, t)`. -/
+/-- *The homotopy formula on test forms*: $`K \circ d = H_1^* - H_0^* - d \circ K` on test
+$`(k + 1)`-forms, where $`K` is the homotopy operator and $`H_t^*` is the pullback along the slice
+$`H_t = H (\cdot, t)`. -/
 theorem homotopyPullbackCLM_comp_extDerivCLM [CompleteSpace F] :
     (homotopyPullbackCLM hH hHp ∘L extDerivCLM :
         𝓓(Ω', E' [⋀^Fin (k + 1)]→L[ℝ] F) →L[ℝ] _) =
@@ -406,8 +425,8 @@ theorem homotopyPullbackCLM_comp_extDerivCLM [CompleteSpace F] :
   rw [hd, h, pullbackCLM_prodMk_left_cutoffPullback (Or.inr rfl),
     pullbackCLM_prodMk_left_cutoffPullback (Or.inl rfl)]
 
-/-- **The homotopy formula on test `0`-forms**: `K ∘ d = H₁^* - H₀^*`, where `K` is the homotopy
-operator and `Hₜ^*` is the pullback along the slice `Hₜ = H (·, t)`. -/
+/-- *The homotopy formula on test $`0`-forms*: $`K \circ d = H_1^* - H_0^*`, where $`K` is the
+homotopy operator and $`H_t^*` is the pullback along the slice $`H_t = H (\cdot, t)`. -/
 theorem homotopyPullbackCLM_comp_extDerivCLM_finZero [CompleteSpace F] :
     (homotopyPullbackCLM hH hHp ∘L extDerivCLM : 𝓓(Ω', E' [⋀^Fin 0]→L[ℝ] F) →L[ℝ] _) =
       pullbackCLM (fun x ↦ H (x, 1)) (contDiffOn_comp_prodMk_left hH ⟨zero_le_one, le_rfl⟩)
@@ -427,9 +446,9 @@ section Cutoff
 
 /-! ### The homotopy operator with a cutoff
 
-For a homotopy that is only smooth near `Ω × [0, 1]`, with no properness assumption, the pullback
-`H^* ω` is cut off in space by a test function `χ` on `Ω` before the cylinder homotopy operator
-is applied. -/
+For a homotopy that is only smooth near $`\Omega \times [0, 1]`, with no properness assumption, the
+pullback $`H^* \omega` is cut off in space by a test function $`\chi` on $`\Omega` before the
+cylinder homotopy operator is applied. -/
 
 variable {χ : 𝓓(Ω, ℝ)}
 
@@ -438,8 +457,8 @@ private theorem contDiffOn_reparam
     ContDiffOn ℝ (⊤ : ℕ∞) (reparam H) Ω.cylinder := fun _ hp ↦
   (contDiffAt_reparam hH (Opens.mem_cylinder.1 hp)).contDiffWithinAt
 
-/-- The pullback of `ω` along the reparametrized homotopy, cut off by `(x, t) ↦ χ x` in space and by
-`timeCutoff` in time. -/
+/-- The pullback of $`\omega` along the reparametrized homotopy, cut off by $`(x, t) \mapsto \chi x`
+in space and by {name}`timeCutoff` in time. -/
 private def cutoffReparamPullback (χ : 𝓓(Ω, ℝ))
     (hH : ∀ p ∈ (Ω : Set E) ×ˢ Icc (0 : ℝ) 1, ContDiffAt ℝ (⊤ : ℕ∞) H p) :
     𝓓(Ω', E' [⋀^Fin m]→L[ℝ] F) →L[ℝ] 𝓓(Ω.cylinder, (E × ℝ) [⋀^Fin m]→L[ℝ] F) :=
@@ -453,19 +472,23 @@ private theorem cutoffReparamPullback_apply (ω : 𝓓(Ω', E' [⋀^Fin m]→L[�
   rw [cutoffReparamPullback, cutoffPullbackCLM_apply, prodSMulCLM_apply, timeCutoff_eq_one ht,
     one_smul]
 
-/-- The **homotopy operator with a cutoff** `χ` of a homotopy `H` smooth near `Ω × [0, 1]`: the
-continuous linear map sending a test `(k + 1)`-form `ω` on `Ω'` to the test `k`-form
-`x ↦ χ x • ∫₀¹ (H^* ω)(x, t)(∂ₜ, ·) dt` on `Ω`, see `TestFunction.cutoffHomotopyPullbackCLM_apply`.
-It is supported in `tsupport χ`, so no properness of `H` is needed. For a `k`-current `T` on `Ω`
-whose support lies in the interior of `{χ = 1}`, `T ∘ cutoffHomotopyPullbackCLM χ hH` is the
-pushforward `H_# ([[0, 1]] × T)`. -/
+/-- The *homotopy operator with a cutoff* {lean}`χ` of a homotopy {lean}`H` smooth near
+$`\Omega \times [0, 1]`: the continuous linear map sending a test $`(k + 1)`-form $`\omega` on
+{lean}`Ω'` to the test {lean}`k`-form
+$`x \mapsto \chi(x) \cdot \int_0^1 (H^* \omega)(x, t)(\partial_t, \cdot)\, dt` on {lean}`Ω`, see
+{forward}`TestFunction.cutoffHomotopyPullbackCLM_apply`. It is supported in {lean}`tsupport χ`, so
+no properness of {lean}`H` is needed. For a {lean}`k`-current $`T` on {lean}`Ω` whose support lies
+in the interior of $`\{\chi = 1\}`, $`T` composed with
+{forward_lean}`cutoffHomotopyPullbackCLM χ hH` is the pushforward $`H_\# ([\![0, 1]\!] \times T)`.
+-/
 def cutoffHomotopyPullbackCLM (χ : 𝓓(Ω, ℝ))
     (hH : ∀ p ∈ (Ω : Set E) ×ˢ Icc (0 : ℝ) 1, ContDiffAt ℝ (⊤ : ℕ∞) H p) :
     𝓓(Ω', E' [⋀^Fin (k + 1)]→L[ℝ] F) →L[ℝ] 𝓓(Ω, E [⋀^Fin k]→L[ℝ] F) :=
   cylinderHomotopyCLM (fun _ hp _ ↦ Opens.mem_cylinder.1 hp) ∘L cutoffReparamPullback χ hH
 
-/-- The homotopy operator with a cutoff `χ` is `χ` times the cylinder homotopy operator of the
-pullback `H^* ω`: `x ↦ χ x • ∫₀¹ (H^* ω)(x, t)(∂ₜ, ·) dt`. -/
+/-- The homotopy operator with a cutoff {lean}`χ` is {lean}`χ` times the cylinder homotopy operator
+of the pullback $`H^* \omega`:
+$`x \mapsto \chi(x) \cdot \int_0^1 (H^* \omega)(x, t)(\partial_t, \cdot)\, dt`. -/
 @[simp]
 theorem cutoffHomotopyPullbackCLM_apply (ω : 𝓓(Ω', E' [⋀^Fin (k + 1)]→L[ℝ] F)) (x : E) :
     cutoffHomotopyPullbackCLM χ hH ω x =
@@ -478,8 +501,8 @@ theorem cutoffHomotopyPullbackCLM_apply (ω : 𝓓(Ω', E' [⋀^Fin (k + 1)]→L
     exact image_eq_zero_of_notMem_tsupport fun h ↦
       hx ((cutoffHomotopyPullbackCLM χ hH ω).tsupport_subset h)
 
-/-- The homotopy operator with a cutoff `χ` is supported in the points of `tsupport χ` whose track
-`H (x, t)`, `t ∈ [0, 1]`, meets the support of the form. -/
+/-- The homotopy operator with a cutoff {lean}`χ` is supported in the points of {lean}`tsupport χ`
+whose track $`H(x, t)`, $`t \in [0, 1]`, meets the support of the form. -/
 theorem tsupport_cutoffHomotopyPullbackCLM_subset (ω : 𝓓(Ω', E' [⋀^Fin (k + 1)]→L[ℝ] F)) :
     tsupport (cutoffHomotopyPullbackCLM χ hH ω) ⊆
       Prod.fst '' ((tsupport χ ×ˢ Icc (0 : ℝ) 1) ∩ H ⁻¹' tsupport ω) := by
@@ -498,9 +521,9 @@ theorem tsupport_cutoffHomotopyPullbackCLM_subset (ω : 𝓓(Ω', E' [⋀^Fin (k
   ext _
   simp
 
-/-- The pointwise norm of the homotopy operator with a cutoff is at most `|χ x| B A L ^ k`, if
-`‖ω‖ ≤ B` along the track `H (x, t)`, `‖∂ₜ H‖ ≤ A` and the spatial derivative of `H` has operator
-norm at most `L` along `{x} × [0, 1]`. -/
+/-- The pointwise norm of the homotopy operator with a cutoff is at most $`|\chi x| B A L^k`, if
+$`\|\omega\| \le B` along the track $`H(x, t)`, $`\|\partial_t H\| \le A` and the spatial derivative
+of {lean}`H` has operator norm at most {lean}`L` along $`\{x\} \times [0, 1]`. -/
 theorem norm_cutoffHomotopyPullbackCLM_apply_le {ω : 𝓓(Ω', E' [⋀^Fin (k + 1)]→L[ℝ] F)} {x : E}
     {A B L : ℝ} (hω : ∀ t ∈ Icc (0 : ℝ) 1, ‖ω (H (x, t))‖ ≤ B)
     (hA : ∀ t ∈ Icc (0 : ℝ) 1, ‖fderiv ℝ H (x, t) (0, 1)‖ ≤ A)
@@ -510,7 +533,7 @@ theorem norm_cutoffHomotopyPullbackCLM_apply_le {ω : 𝓓(Ω', E' [⋀^Fin (k +
   exact mul_le_mul_of_nonneg_left (norm_cylinderHomotopy_pullback_le hω hA hL) (abs_nonneg _)
 
 /-- At the end times, the slices of the cut-off reparametrized pullback are the pullbacks with
-cutoff `χ` along the slices of `H`. -/
+cutoff {lean}`χ` along the slices of {lean}`H`. -/
 private theorem pullbackCLM_prodMk_left_cutoffReparamPullback {t : ℝ} (ht : t = 0 ∨ t = 1)
     {hp : ∀ K : Set (E × ℝ), IsCompact K → K ⊆ Ω.cylinder →
       IsCompact ((Ω : Set E) ∩ (fun x ↦ (x, t)) ⁻¹' K)}
@@ -534,8 +557,9 @@ private theorem pullbackCLM_prodMk_left_cutoffReparamPullback {t : ℝ} (ht : t 
     ext v
     simp
 
-/-- At a point near which `χ` is one, the cut-off reparametrized pullback commutes with `d` along
-`{x} × [0, 1]`; so the cylinder homotopy operator does not see the difference at `x`. -/
+/-- At a point near which {lean}`χ` is one, the cut-off reparametrized pullback commutes with $`d`
+along $`\{x\} \times [0, 1]`; so the cylinder homotopy operator does not see the difference at
+{lean}`x`. -/
 private theorem cylinderHomotopyCLM_cutoffReparamPullback_extDerivCLM_apply
     (hW : ∀ p ∈ Ω.cylinder, p.2 ∈ Icc (0 : ℝ) 1 → p.1 ∈ Ω) (ω : 𝓓(Ω', E' [⋀^Fin m]→L[ℝ] F))
     {x : E} (hx : ∀ᶠ y in 𝓝 x, χ y = 1) :
@@ -550,10 +574,10 @@ private theorem cylinderHomotopyCLM_cutoffReparamPullback_extDerivCLM_apply
     rw [prodSMulCLM_apply, hp, hψ, smul_eq_mul, mul_one]
   exact (extDerivCLM_cutoffPullbackCLM_apply ω h).symm
 
-/-- **The homotopy formula where the cutoff is one**: at every point near which `χ` is equal to
-one, `K_χ (d ω) = χ H₁^* ω - χ H₀^* ω - d (K_χ ω)` for a test `(k + 1)`-form `ω`, where `K_χ` is the
-homotopy operator with cutoff `χ` and `χ Hₜ^*` is the pullback with cutoff along the slice
-`Hₜ = H (·, t)`. -/
+/-- *The homotopy formula where the cutoff is one*: at every point near which {lean}`χ` is equal to
+one, $`K_{\chi}(d \omega) = \chi H_1^* \omega - \chi H_0^* \omega - d(K_{\chi} \omega)` for a test
+$`(k + 1)`-form {lean}`ω`, where $`K_{\chi}` is the homotopy operator with cutoff {lean}`χ` and
+$`\chi H_t^*` is the pullback with cutoff along the slice $`H_t = H (\cdot, t)`. -/
 theorem cutoffHomotopyPullbackCLM_extDerivCLM_apply [CompleteSpace F]
     (ω : 𝓓(Ω', E' [⋀^Fin (k + 1)]→L[ℝ] F))
     {x : E} (hx : ∀ᶠ y in 𝓝 x, χ y = 1) :
@@ -573,8 +597,9 @@ theorem cutoffHomotopyPullbackCLM_extDerivCLM_apply [CompleteSpace F]
     pullbackCLM_prodMk_left_cutoffReparamPullback (Or.inl rfl), cutoffHomotopyPullbackCLM,
     ContinuousLinearMap.comp_apply]
 
-/-- **The homotopy formula on `0`-forms where the cutoff is one**: at every point near which `χ`
-is equal to one, `K_χ (d ω) = χ H₁^* ω - χ H₀^* ω` for a test `0`-form `ω`. -/
+/-- *The homotopy formula on $`0`-forms where the cutoff is one*: at every point near which
+{lean}`χ` is equal to one, $`K_{\chi}(d \omega) = \chi H_1^* \omega - \chi H_0^* \omega` for a test
+$`0`-form {lean}`ω`. -/
 theorem cutoffHomotopyPullbackCLM_extDerivCLM_apply_finZero [CompleteSpace F]
     (ω : 𝓓(Ω', E' [⋀^Fin 0]→L[ℝ] F)) {x : E} (hx : ∀ᶠ y in 𝓝 x, χ y = 1) :
     cutoffHomotopyPullbackCLM χ hH (extDerivCLM ω) x =
@@ -607,9 +632,10 @@ variable {E E' F G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {hHp : ∀ K : Set E', IsCompact K → K ⊆ Ω' →
     IsCompact (((Ω : Set E) ×ˢ Icc (0 : ℝ) 1) ∩ H ⁻¹' K)}
 
-/-- **The homotopy formula**: for a `(k + 1)`-current `T` on `Ω`,
-`∂ H_# ([[0, 1]] × T) = H₁# T - H₀# T - H_# ([[0, 1]] × ∂ T)`, where
-`H_# ([[0, 1]] × T) = T ∘ K` for the homotopy operator `K`, `Hₜ# T = T ∘ Hₜ^*` and `∂ T = T ∘ d`. -/
+/-- *The homotopy formula*: for a $`(k + 1)`-current {lean}`T` on {lean}`Ω`,
+$`\partial H_\# ([\![0, 1]\!] \times T) = H_{1\#} T - H_{0\#} T - H_\# ([\![0, 1]\!] \times \partial T)`,
+where $`H_\# ([\![0, 1]\!] \times T) = T \circ K` for the homotopy operator $`K`,
+$`H_{t\#} T = T \circ H_t^*` and $`\partial T = T \circ d`. -/
 theorem comp_homotopyPullbackCLM_comp_extDerivCLM
     (T : 𝓓(Ω, E [⋀^Fin (k + 1)]→L[ℝ] F) →L[ℝ] G) :
     (T ∘L homotopyPullbackCLM hH hHp) ∘L extDerivCLM =
@@ -620,9 +646,10 @@ theorem comp_homotopyPullbackCLM_comp_extDerivCLM
         (T ∘L extDerivCLM) ∘L homotopyPullbackCLM hH hHp := by
   rw [comp_assoc, homotopyPullbackCLM_comp_extDerivCLM, comp_sub, comp_sub, comp_assoc]
 
-/-- **The homotopy formula in degree zero**: for a `0`-current `T` on `Ω`,
-`∂ H_# ([[0, 1]] × T) = H₁# T - H₀# T`, where `H_# ([[0, 1]] × T) = T ∘ K` for the homotopy operator
-`K` and `Hₜ# T = T ∘ Hₜ^*`. -/
+/-- *The homotopy formula in degree zero*: for a $`0`-current {lean}`T` on {lean}`Ω`,
+$`\partial H_\# ([\![0, 1]\!] \times T) = H_{1\#} T - H_{0\#} T`, where
+$`H_\# ([\![0, 1]\!] \times T) = T \circ K` for the homotopy operator $`K` and
+$`H_{t\#} T = T \circ H_t^*`. -/
 theorem comp_homotopyPullbackCLM_comp_extDerivCLM_finZero
     (T : 𝓓(Ω, E [⋀^Fin 0]→L[ℝ] F) →L[ℝ] G) :
     (T ∘L homotopyPullbackCLM hH hHp) ∘L extDerivCLM =
@@ -647,9 +674,10 @@ variable {E E' F V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {hHp : ∀ K : Set E', IsCompact K → K ⊆ Ω' →
     IsCompact (((Ω : Set E) ×ˢ Icc (0 : ℝ) 1) ∩ H ⁻¹' K)}
 
-/-- **The mass of a homotopy current**: if `‖∂ₜ H‖ ≤ A` and the spatial derivative of `H` has
-operator norm at most `L` on `Ω × [0, 1]`, then `M(H_# ([[0, 1]] × T)) ≤ A L ^ k M(T)` for a
-`k`-current `T` on `Ω`, where `H_# ([[0, 1]] × T) = T ∘ K` for the homotopy operator `K`. -/
+/-- *The mass of a homotopy current*: if $`\|\partial_t H\| \le A` and the spatial derivative of
+{lean}`H` has operator norm at most {lean}`L` on $`\Omega \times [0, 1]`, then
+$`M(H_\# ([\![0, 1]\!] \times T)) \le A L^k M(T)` for a {lean}`k`-current {lean}`T` on {lean}`Ω`,
+where $`H_\# ([\![0, 1]\!] \times T) = T \circ K` for the homotopy operator $`K`. -/
 theorem mass_comp_homotopyPullbackCLM_le {𝓕 : Type*} [FunLike 𝓕 𝓓(Ω, E [⋀^Fin k]→L[ℝ] F) V]
     [LinearMapClass 𝓕 ℝ 𝓓(Ω, E [⋀^Fin k]→L[ℝ] F) V] (T : 𝓕) {A L : ℝ≥0}
     (hA : ∀ p ∈ (Ω : Set E) ×ˢ Icc (0 : ℝ) 1, ‖fderiv ℝ H p (0, 1)‖ ≤ A)

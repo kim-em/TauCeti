@@ -10,32 +10,36 @@ public import Mathlib.MeasureTheory.Measure.Haar.Basic
 import Mathlib.Analysis.SpecialFunctions.JapaneseBracket
 import Mathlib.MeasureTheory.Group.Integral
 import Mathlib.MeasureTheory.Measure.Haar.Unique
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rapid decay of a convolution on a set of frequencies
 
-Let `F` and `G` be functions on a finite-dimensional real normed space which grow at most
-polynomially and decay rapidly off sets `U₁` and `U₂`. The convolution
-`ζ ↦ ∫ F η G (ζ - η) dη` decays rapidly on every set `Γ` of frequencies `ζ` for which, whenever
-`η ∈ U₁`, the point `ζ - η` lies off `U₂` and is comparable to `ζ`, and whenever `ζ - η ∈ U₂`, the
-point `η` is comparable to `ζ`. Then for every `η` at least one of the two factors is evaluated
-where it decays, at a point comparable to `ζ`, or both factors decay.
+Let $`F` and $`G` be functions on a finite-dimensional real normed space which grow at most
+polynomially and decay rapidly off sets $`U_1` and $`U_2`. The convolution
+$`\zeta \mapsto \int F(\eta) G(\zeta - \eta) \, d\eta` decays rapidly on every set $`\Gamma` of
+frequencies $`\zeta` for which, whenever $`\eta \in U_1`, the point $`\zeta - \eta` lies off $`U_2`
+and is comparable to $`\zeta`, and whenever $`\zeta - \eta \in U_2`, the point $`\eta` is comparable
+to $`\zeta`. Then for every $`\eta` at least one of the two factors is evaluated where it decays, at
+a point comparable to $`\zeta`, or both factors decay.
 
 This is how the localized Fourier transform of a product of distributions, which is a convolution
 of the localized Fourier transforms of the factors, decays in a cone of frequencies outside the
-sums of the frequencies of the wave front sets of the factors. There `U₁` and `U₂` are conic
+sums of the frequencies of the wave front sets of the factors. There $`U_1` and $`U_2` are conic
 neighbourhoods of these frequencies.
 
 ## Main results
 
-* `TauCeti.exists_one_add_norm_pow_mul_norm_mul_le`: the pointwise bound on the weighted
-  integrand `F η G (ζ - η)`.
-* `TauCeti.exists_one_add_norm_pow_mul_norm_integral_mul_le`: rapid decay of the convolution on
-  `Γ`.
+* {forward}`TauCeti.exists_one_add_norm_pow_mul_norm_mul_le`: the pointwise bound on the weighted
+  integrand $`F \eta G (\zeta - \eta)`.
+* {forward}`TauCeti.exists_one_add_norm_pow_mul_norm_integral_mul_le`: rapid decay of the
+  convolution on $`\Gamma`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, proof of Theorem 8.2.10 (the decay of the convolution of the localized Fourier
   transforms of the factors).
 -/
@@ -48,9 +52,9 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E]
 
-/-- One factor of the convolution integrand decays at `u` and the other grows at most polynomially
-at `v`, where `u + v = ζ` and `c ‖ζ‖ ≤ ‖u‖`. Then `(1 + ‖ζ‖) ^ M X Y` is bounded by a multiple of
-`(1 + ‖u‖) ^ (-d)`. -/
+/-- One factor of the convolution integrand decays at {lean}`u` and the other grows at most
+polynomially at {lean}`v`, where $`u + v = \zeta` and $`c \|\zeta\| \le \|u\|`. Then
+$`(1 + \|\zeta\|)^M X Y` is bounded by a multiple of $`(1 + \|u\|)^{-d}`. -/
 private theorem one_add_norm_pow_mul_mul_mul_le {c : ℝ} (hc : 0 < c) (hc1 : c ≤ 1) {ζ u v : E}
     (huv : u + v = ζ) (hcu : c * ‖ζ‖ ≤ ‖u‖) {X Y B C : ℝ} {k M d : ℕ} (hX0 : 0 ≤ X)
     (hB : 0 ≤ B) (hY0 : 0 ≤ Y) (hY : Y ≤ B * (1 + ‖v‖) ^ k)
@@ -72,16 +76,16 @@ private theorem one_add_norm_pow_mul_mul_mul_le {c : ℝ} (hc : 0 < c) (hc1 : c 
         ring
     _ ≤ B * ((1 + c⁻¹) ^ k * c⁻¹ ^ M) * C := by gcongr
 
-/-- If `X b ≤ D` or `X a ≤ D`, then `X (a b) ≤ D (a + b)`. -/
+/-- If $`X b \le D` or $`X a \le D`, then {lean}`X * (a * b) ≤ D * (a + b)`. -/
 private theorem mul_mul_le_mul_add_of_le_or_le {X a b D : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b)
     (hD : 0 ≤ D) (h : X * b ≤ D ∨ X * a ≤ D) : X * (a * b) ≤ D * (a + b) := by
   rcases h with h | h
   · nlinarith [mul_le_mul_of_nonneg_right h ha, mul_nonneg hD hb]
   · nlinarith [mul_le_mul_of_nonneg_right h hb, mul_nonneg hD ha]
 
-/-- The pointwise bound behind `exists_one_add_norm_pow_mul_norm_integral_mul_le`: for `ζ ∈ Γ`,
-the integrand `F η G (ζ - η)`, weighted by `(1 + ‖ζ‖) ^ M`, is bounded by a multiple of
-`(1 + ‖η‖) ^ (-d) + (1 + ‖ζ - η‖) ^ (-d)`. -/
+/-- The pointwise bound behind {forward}`exists_one_add_norm_pow_mul_norm_integral_mul_le`: for
+$`\zeta \in \Gamma`, the integrand $`F \eta G (\zeta - \eta)`, weighted by $`(1 + \|\zeta\|)^M`, is
+bounded by a multiple of $`(1 + \|\eta\|)^{-d} + (1 + \|\zeta - \eta\|)^{-d}`. -/
 theorem exists_one_add_norm_pow_mul_norm_mul_le {F G : E → ℂ} {A B : ℝ} {k : ℕ}
     (hA : 0 ≤ A) (hB : 0 ≤ B) (hFk : ∀ η, ‖F η‖ ≤ A * (1 + ‖η‖) ^ k)
     (hGk : ∀ θ, ‖G θ‖ ≤ B * (1 + ‖θ‖) ^ k) {U₁ U₂ : Set E}
@@ -139,10 +143,11 @@ theorem exists_one_add_norm_pow_mul_norm_mul_le {F G : E → ℂ} {A B : ℝ} {k
 variable [NormedSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
   {μ : Measure E} [μ.IsAddHaarMeasure]
 
-/-- Rapid decay of the convolution `ζ ↦ ∫ F η G (ζ - η) dμ(η)` on a set `Γ` of frequencies, where
-`F` and `G` grow at most polynomially and decay rapidly off `U₁` and off `U₂`. For `ζ ∈ Γ`,
-whenever `η ∈ U₁`, so that `F η` need not be small, `ζ - η` lies off `U₂` and is comparable to `ζ`,
-and whenever `ζ - η ∈ U₂`, `η` is comparable to `ζ`. -/
+/-- Rapid decay of the convolution $`\zeta \mapsto \int F(\eta) G(\zeta - \eta) \, d\mu(\eta)` on a
+set {lean}`Γ` of frequencies, where {lean}`F` and {lean}`G` grow at most polynomially and decay
+rapidly off {lean}`U₁` and off {lean}`U₂`. For $`\zeta \in \Gamma`, whenever $`\eta \in U_1`, so
+that $`F \eta` need not be small, $`\zeta - \eta` lies off {lean}`U₂` and is comparable to $`\zeta`,
+and whenever $`\zeta - \eta \in U_2`, $`\eta` is comparable to $`\zeta`. -/
 theorem exists_one_add_norm_pow_mul_norm_integral_mul_le {F G : E → ℂ} {A B : ℝ} {k : ℕ}
     (hA : 0 ≤ A) (hB : 0 ≤ B) (hFk : ∀ η, ‖F η‖ ≤ A * (1 + ‖η‖) ^ k)
     (hGk : ∀ θ, ‖G θ‖ ≤ B * (1 + ‖θ‖) ^ k) {U₁ U₂ : Set E}

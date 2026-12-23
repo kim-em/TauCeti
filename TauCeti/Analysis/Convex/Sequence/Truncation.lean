@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Analysis.Convex.Sequence.Vertex
 
+set_option doc.verso true
+
 /-!
 # Restricting a lower convex envelope at contact points
 
@@ -27,8 +29,8 @@ the original finite domain or finiteness of the contact height is assumed.
 
 ## References
 
-* N. Koblitz, *p-adic Numbers, p-adic Analysis, and Zeta-Functions*, Chapter IV §3.
-* M. Lazard, *Les zéros d'une fonction analytique d'une variable sur un corps valué complet*,
+* N. Koblitz, _p-adic Numbers, p-adic Analysis, and Zeta-Functions_, Chapter IV §3.
+* M. Lazard, _Les zéros d'une fonction analytique d'une variable sur un corps valué complet_,
   Publications Mathématiques de l'IHÉS 14 (1962), §1.
 -/
 
@@ -69,7 +71,7 @@ theorem eqOn_lowerConvexEnvelope_truncate (hh : IsLowerConvexEnvelope a h) {p N 
   exact le_antisymm
     (by simpa only [ite_eq_left (Set.mem_Iic.mp hn)] using hh.greatest hcv hminor n) (hle n)
 
-/-- Truncating precisely at `p` preserves the entire prefix if and only if `p` is a
+/-- Truncating precisely at {lean}`p` preserves the entire prefix if and only if {lean}`p` is a
 contact point. This includes missing heights and empty polygons. -/
 @[simp]
 theorem eqOn_lowerConvexEnvelope_truncate_iff (hh : IsLowerConvexEnvelope a h) (p : ℕ) :

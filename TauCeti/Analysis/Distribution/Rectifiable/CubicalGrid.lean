@@ -9,62 +9,71 @@ public import TauCeti.Analysis.Distribution.Constancy.CubicalGrid
 public import TauCeti.Analysis.Distribution.Rectifiable.CoordPlane
 public import TauCeti.Analysis.Distribution.TestFunction.CubicalGrid
 import TauCeti.Algebra.Ring.NegOnePow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinate boxes and cubical grid chains are integral currents
 
-For an injection `I : Fin k ↪ Fin n`, a point `x ∈ ℝⁿ` and side lengths `r : Fin k → ℝ`, the
-oriented current `[[x; I, r]]` of the coordinate box `B = {x + ∑ⱼ sⱼ e_{I j} | 0 ≤ sⱼ ≤ rⱼ}`
-(`TauCeti.coordBoxCurrent`) integrates the coefficient `ω_y(e_{I 0}, …, e_{I (k-1)})` of a test
-`k`-form over `B` against the Euclidean Hausdorff measure `μHE[k]`
-(`TauCeti.coordBoxCurrent_apply_eq_setIntegral`), since the coordinate plane map is an isometry.
-So it is the frame current of the multiplicity `1_B` with the constant orthonormal frame
-`e_I = (e_{I 0}, …, e_{I (k-1)})` (`TauCeti.coordBoxCurrent_eq_frameCurrent`). The box lies in the
-affine plane `x + span e_I`, so this current is integer-rectifiable
-(`TauCeti.isIntegerRectifiable_coordBoxCurrent`).
+For an injection $`I : \operatorname{Fin}(k) \hookrightarrow \operatorname{Fin}(n)`, a point
+$`x \in \mathbb{R}^n` and side lengths $`r : \operatorname{Fin}(k) \to \mathbb{R}`, the oriented
+current $`[\![x; I, r]\!]` of the coordinate box
+$`B = \{x + \sum_j s_j e_{I j} \mid 0 \le s_j \le r_j\}` ({name}`TauCeti.coordBoxCurrent`)
+integrates the coefficient $`\omega_y(e_{I 0}, \ldots, e_{I (k-1)})` of a test $`k`-form over $`B`
+against the Euclidean Hausdorff measure $`\mu\mathrm{HE}[k]`
+({forward}`TauCeti.coordBoxCurrent_apply_eq_setIntegral`), since the coordinate plane map is an
+isometry. So it is the frame current of the multiplicity $`1_B` with the constant orthonormal frame
+$`e_I = (e_{I 0}, \ldots, e_{I (k-1)})` ({forward}`TauCeti.coordBoxCurrent_eq_frameCurrent`). The
+box lies in the affine plane $`x + \operatorname{span}(e_I)`, so this current is integer-rectifiable
+({forward}`TauCeti.isIntegerRectifiable_coordBoxCurrent`).
 
-By the cubical boundary formula `TauCeti.coordBoxCurrent_comp_extDerivCLM`, the boundary of a box
-with nonnegative sides is an integer combination of boxes of one dimension less, hence again
-integer-rectifiable; a box with a negative side is the zero current. So coordinate boxes are
-locally integral currents (`TauCeti.isLocallyIntegral_coordBoxCurrent`), and compactly supported
+By the cubical boundary formula {name}`TauCeti.coordBoxCurrent_comp_extDerivCLM`, the boundary of a
+box with nonnegative sides is an integer combination of boxes of one dimension less, hence again
+integer-rectifiable; a box with a negative side is the zero current. So coordinate boxes are locally
+integral currents ({forward}`TauCeti.isLocallyIntegral_coordBoxCurrent`), and compactly supported
 integral currents whenever the box lies in the open set
-(`TauCeti.isCompactlySupportedIntegralCurrent_coordBoxCurrent`).
+({forward}`TauCeti.isCompactlySupportedIntegralCurrent_coordBoxCurrent`).
 
-The integral cubical grid chains of side `ε` (`TauCeti.cubicalGridChains`), the integer combinations
-of grid cubes onto which the deformation theorem of Federer and Fleming pushes integral currents,
-are therefore locally integral currents (`TauCeti.cubicalGridChains_le_locallyIntegralCurrents`).
-Their supports are compact, so they are compactly supported integral currents as soon as their
-support lies in the open set
-(`TauCeti.isCompactlySupportedIntegralCurrent_of_mem_cubicalGridChains`), and always on all of
-`ℝⁿ` (`TauCeti.cubicalGridChains_top_le_compactlySupportedIntegralCurrents`).
+The integral cubical grid chains of side $`\varepsilon` ({name}`TauCeti.cubicalGridChains`), the
+integer combinations of grid cubes onto which the deformation theorem of Federer and Fleming pushes
+integral currents, are therefore locally integral currents
+({forward}`TauCeti.cubicalGridChains_le_locallyIntegralCurrents`). Their supports are compact, so
+they are compactly supported integral currents as soon as their support lies in the open set
+({forward}`TauCeti.isCompactlySupportedIntegralCurrent_of_mem_cubicalGridChains`), and always on all
+of $`\mathbb{R}^n` ({forward}`TauCeti.cubicalGridChains_top_le_compactlySupportedIntegralCurrents`).
 
 Conversely, by integral constancy in a coordinate plane
-(`Distribution.IsIntegerRectifiable.exists_eq_zsmul_coordPlaneCurrent`), a compactly supported
-integer-rectifiable `(k + 1)`-current on `ℝⁿ` whose boundary has locally finite mass, supported in
-the `(k + 1)`-skeleton of the grid with boundary in the `k`-skeleton, is an integral grid chain
-(`Distribution.IsIntegerRectifiable.mem_cubicalGridChains_of_dsupport_subset_gridSkeleton`). This
-is the integral form of the constancy theorem in the grid skeleton,
-`TauCeti.mem_span_gridCubeCurrent_of_dsupport_subset_gridSkeleton`.
+({name}`Distribution.IsIntegerRectifiable.exists_eq_zsmul_coordPlaneCurrent`), a compactly supported
+integer-rectifiable $`(k + 1)`-current on $`\mathbb{R}^n` whose boundary has locally finite mass,
+supported in the $`(k + 1)`-skeleton of the grid with boundary in the $`k`-skeleton, is an integral
+grid chain
+({forward}`Distribution.IsIntegerRectifiable.mem_cubicalGridChains_of_dsupport_subset_gridSkeleton`).
+This is the integral form of the constancy theorem in the grid skeleton,
+{name}`TauCeti.mem_span_gridCubeCurrent_of_dsupport_subset_gridSkeleton`.
 
 ## Main declarations
 
-* `TauCeti.coordBoxCurrent_apply_eq_setIntegral`, `TauCeti.coordBoxCurrent_eq_frameCurrent`: the
-  box current integrates over the box against `μHE[k]`, with multiplicity one and frame `e_I`.
-* `TauCeti.isIntegerRectifiable_coordBoxCurrent`, `TauCeti.isLocallyIntegral_coordBoxCurrent`,
-  `TauCeti.isCompactlySupportedIntegralCurrent_coordBoxCurrent`: integrality of boxes.
-* `TauCeti.isLocallyIntegral_gridCubeCurrent`,
-  `TauCeti.cubicalGridChains_le_locallyIntegralCurrents`,
-  `TauCeti.isCompactlySupportedIntegralCurrent_of_mem_cubicalGridChains`,
-  `TauCeti.cubicalGridChains_top_le_compactlySupportedIntegralCurrents`: integrality of grid
-  chains.
-* `Distribution.IsIntegerRectifiable.mem_cubicalGridChains_of_dsupport_subset_gridSkeleton`:
+* {forward}`TauCeti.coordBoxCurrent_apply_eq_setIntegral`,
+  {forward}`TauCeti.coordBoxCurrent_eq_frameCurrent`: the box current integrates over the box
+  against $`\mu\mathrm{HE}[k]`, with multiplicity one and frame $`e_I`.
+* {forward}`TauCeti.isIntegerRectifiable_coordBoxCurrent`,
+  {forward}`TauCeti.isLocallyIntegral_coordBoxCurrent`,
+  {forward}`TauCeti.isCompactlySupportedIntegralCurrent_coordBoxCurrent`: integrality of boxes.
+* {forward}`TauCeti.isLocallyIntegral_gridCubeCurrent`,
+  {forward}`TauCeti.cubicalGridChains_le_locallyIntegralCurrents`,
+  {forward}`TauCeti.isCompactlySupportedIntegralCurrent_of_mem_cubicalGridChains`,
+  {forward}`TauCeti.cubicalGridChains_top_le_compactlySupportedIntegralCurrents`: integrality of
+  grid chains.
+* {forward}`Distribution.IsIntegerRectifiable.mem_cubicalGridChains_of_dsupport_subset_gridSkeleton`:
   integral constancy in the grid skeleton.
 
 ## References
 
-* H. Federer, *Geometric Measure Theory*, §4.1.8 (oriented intervals and cubes), §4.1.24 (integral
-  currents) and §4.2.6–4.2.9 (the cubical subdivision of `ℝⁿ` and the deformation theorem).
-* L. Simon, *Introduction to Geometric Measure Theory*, Chapter 6, §4 (the deformation theorem).
+* H. Federer, _Geometric Measure Theory_, §4.1.8 (oriented intervals and cubes), §4.1.24 (integral
+  currents) and §4.2.6–4.2.9 (the cubical subdivision of $`\mathbb{R}^n` and the deformation
+  theorem).
+* L. Simon, _Introduction to Geometric Measure Theory_, Chapter 6, §4 (the deformation theorem).
 -/
 
 public section
@@ -81,7 +90,8 @@ variable {k n : ℕ}
 section CoordBox
 
 /-- The current of a coordinate box integrates the coefficient of a test form on
-`e_{I 0}, …, e_{I (k-1)}` over the box, against the Euclidean Hausdorff measure `μHE[k]`. -/
+$`e_{I 0}, \ldots, e_{I (k-1)}` over the box, against the Euclidean Hausdorff measure
+$`\mu\mathrm{HE}[k]`. -/
 theorem coordBoxCurrent_apply_eq_setIntegral (I : Fin k ↪ Fin n) (x : EuclideanSpace ℝ (Fin n))
     (r : Fin k → ℝ) (Ω : Opens (EuclideanSpace ℝ (Fin n)))
     (ω : 𝓓(Ω, EuclideanSpace ℝ (Fin n) [⋀^Fin k]→L[ℝ] ℝ)) :
@@ -102,7 +112,7 @@ theorem coordBoxCurrent_apply_eq_setIntegral (I : Fin k ↪ Fin n) (x : Euclidea
     (MeasurableEquiv.toLp 2 (Fin k → ℝ)).measurableEmbedding]
   simp [preimage_preimage]
 
-/-- The indicator function of a coordinate box is locally integrable for `μHE[k]`. -/
+/-- The indicator function of a coordinate box is locally integrable for $`\mu\mathrm{HE}[k]`. -/
 theorem locallyIntegrable_indicator_image_coordPlaneMap (I : Fin k ↪ Fin n)
     (x : EuclideanSpace ℝ (Fin n)) (r : Fin k → ℝ) :
     LocallyIntegrable ((coordPlaneMap I x '' (ofLp ⁻¹' Icc 0 r)).indicator
@@ -112,7 +122,7 @@ theorem locallyIntegrable_indicator_image_coordPlaneMap (I : Fin k ↪ Fin n)
   rwa [indicator_indicator, inter_eq_left.2 (image_subset_range _ _)] at h
 
 /-- The current of a coordinate box is the frame current of the box with multiplicity one and the
-constant frame `e_{I 0}, …, e_{I (k-1)}`. -/
+constant frame $`e_{I 0}, \ldots, e_{I (k-1)}`. -/
 theorem coordBoxCurrent_eq_frameCurrent (I : Fin k ↪ Fin n) (x : EuclideanSpace ℝ (Fin n))
     (r : Fin k → ℝ) (Ω : Opens (EuclideanSpace ℝ (Fin n))) :
     coordBoxCurrent I x r Ω =
@@ -125,9 +135,9 @@ theorem coordBoxCurrent_eq_frameCurrent (I : Fin k ↪ Fin n) (x : EuclideanSpac
     ((locallyIntegrable_indicator_image_coordPlaneMap I x r).locallyIntegrableOn _)
     measurable_const fun _ _ ↦ EuclideanSpace.orthonormal_single.comp _ I.injective]
 
-/-- **A coordinate box is an integer-rectifiable current**: it is the frame current of the
-multiplicity one on the box, which lies in the affine plane `x + span e_I`, with the constant
-frame `e_I`. -/
+/-- *A coordinate box is an integer-rectifiable current*: it is the frame current of the
+multiplicity one on the box, which lies in the affine plane $`x + \operatorname{span}(e_I)`, with
+the constant frame $`e_I`. -/
 theorem isIntegerRectifiable_coordBoxCurrent (I : Fin k ↪ Fin n) (x : EuclideanSpace ℝ (Fin n))
     (r : Fin k → ℝ) (Ω : Opens (EuclideanSpace ℝ (Fin n))) :
     IsIntegerRectifiable (coordBoxCurrent I x r Ω) := by
@@ -147,7 +157,7 @@ theorem isIntegerRectifiable_coordBoxCurrent (I : Fin k ↪ Fin n) (x : Euclidea
   rw [coordPlaneMap_sub_self]
   exact contLinear_coordPlaneMap_mem_span I x s
 
-/-- **A coordinate box is a locally integral current**: it is integer-rectifiable, and so is its
+/-- *A coordinate box is a locally integral current*: it is integer-rectifiable, and so is its
 boundary, an integer combination of boxes of one dimension less. -/
 theorem isLocallyIntegral_coordBoxCurrent (I : Fin k ↪ Fin n) (x : EuclideanSpace ℝ (Fin n))
     (r : Fin k → ℝ) (Ω : Opens (EuclideanSpace ℝ (Fin n))) :
@@ -172,7 +182,7 @@ theorem isLocallyIntegral_coordBoxCurrent (I : Fin k ↪ Fin n) (x : EuclideanSp
         ContinuousLinearMap.zero_comp]
       exact isIntegerRectifiable_zero
 
-/-- **A coordinate box in `Ω` is a compactly supported integral current.** -/
+/-- *A coordinate box in {lean}`Ω` is a compactly supported integral current.* -/
 theorem isCompactlySupportedIntegralCurrent_coordBoxCurrent (I : Fin k ↪ Fin n)
     (x : EuclideanSpace ℝ (Fin n)) (r : Fin k → ℝ) {Ω : Opens (EuclideanSpace ℝ (Fin n))}
     (hΩ : coordPlaneMap I x '' (ofLp ⁻¹' Icc 0 r) ⊆ Ω) :
@@ -191,7 +201,7 @@ theorem isLocallyIntegral_gridCubeCurrent (ε : ℝ) (I : Fin k ↪ Fin n) (z : 
   rw [gridCubeCurrent_def]
   exact isLocallyIntegral_coordBoxCurrent _ _ _ Ω
 
-/-- **Grid chains are locally integral currents.** -/
+/-- *Grid chains are locally integral currents.* -/
 theorem cubicalGridChains_le_locallyIntegralCurrents (ε : ℝ)
     (Ω : Opens (EuclideanSpace ℝ (Fin n))) (k : ℕ) :
     cubicalGridChains ε Ω k ≤ locallyIntegralCurrents Ω k := fun T hT ↦ by
@@ -205,7 +215,7 @@ theorem isLocallyIntegral_of_mem_cubicalGridChains {ε : ℝ} {Ω : Opens (Eucli
     (hT : T ∈ cubicalGridChains ε Ω k) : IsLocallyIntegral T :=
   mem_locallyIntegralCurrents.1 (cubicalGridChains_le_locallyIntegralCurrents ε Ω k hT)
 
-/-- **A grid chain supported in `Ω` is a compactly supported integral current.** -/
+/-- *A grid chain supported in {lean}`Ω` is a compactly supported integral current.* -/
 theorem isCompactlySupportedIntegralCurrent_of_mem_cubicalGridChains {ε : ℝ}
     {Ω : Opens (EuclideanSpace ℝ (Fin n))}
     {T : 𝓓(Ω, EuclideanSpace ℝ (Fin n) [⋀^Fin k]→L[ℝ] ℝ) →L[ℝ] ℝ}
@@ -214,7 +224,7 @@ theorem isCompactlySupportedIntegralCurrent_of_mem_cubicalGridChains {ε : ℝ}
   (isLocallyIntegral_of_mem_cubicalGridChains hT).isCompactlySupportedIntegralCurrent
     (isCompact_dsupport_of_mem_cubicalGridChains hT) hΩ
 
-/-- **The grid chains of `ℝⁿ` are compactly supported integral currents.** -/
+/-- *The grid chains of $`\mathbb{R}^n` are compactly supported integral currents.* -/
 theorem cubicalGridChains_top_le_compactlySupportedIntegralCurrents (ε : ℝ) (k : ℕ) :
     cubicalGridChains ε (⊤ : Opens (EuclideanSpace ℝ (Fin n))) k ≤
       compactlySupportedIntegralCurrents ⊤ k := fun _ hT ↦
@@ -231,10 +241,11 @@ open TauCeti
 
 variable {k n : ℕ}
 
-/-- **Integral constancy in the skeleton of a cubical grid.** Let `T` be a compactly supported
-integer-rectifiable `(k + 1)`-current on `ℝⁿ` whose boundary has locally finite mass, for instance
-a compactly supported integral current. If `T` is supported in the `(k + 1)`-skeleton and `∂T` in
-the `k`-skeleton of the cubical grid of side `ε > 0`, then `T` is an integral cubical grid chain. -/
+/-- *Integral constancy in the skeleton of a cubical grid.* Let {lean}`T` be a compactly supported
+integer-rectifiable $`(k + 1)`-current on $`\mathbb{R}^n` whose boundary has locally finite mass,
+for instance a compactly supported integral current. If {lean}`T` is supported in the
+$`(k + 1)`-skeleton and $`\partial T` in the {lean}`k`-skeleton of the cubical grid of side
+$`\varepsilon > 0`, then {lean}`T` is an integral cubical grid chain. -/
 theorem IsIntegerRectifiable.mem_cubicalGridChains_of_dsupport_subset_gridSkeleton
     {ε : ℝ} (hε : 0 < ε)
     {T : 𝓓((⊤ : Opens (EuclideanSpace ℝ (Fin n))),

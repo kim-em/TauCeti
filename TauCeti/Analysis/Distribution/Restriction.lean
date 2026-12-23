@@ -7,36 +7,44 @@ module
 
 public import TauCeti.Analysis.Distribution.SmulLeft
 import TauCeti.Analysis.Distribution.TestFunction.Postcomp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction of distributions to open subsets
 
-A test function on an open set `Ω' ⊆ Ω`, extended by zero, is a test function on `Ω`
-(`TestFunction.monoCLM`). Transposing, a distribution `T` on `Ω` restricts to the distribution
-`T|_{Ω'} : φ ↦ T φ` on `Ω'`. This file packages the restriction as a continuous linear map
-`Distribution.restrictCLM`, which, like `TestFunction.monoCLM`, is zero when `Ω'` is not contained
-in `Ω`. Restriction is what makes distributions a sheaf on open sets; the gluing half of the sheaf
-property is `Distribution.existsUnique_gluing`.
+A test function on an open set $`\Omega' \subseteq \Omega`, extended by zero, is a test function on
+$`\Omega` ({name}`TestFunction.monoCLM`). Transposing, a distribution $`T` on $`\Omega` restricts to
+the distribution $`T|_{\Omega'} : \varphi \mapsto T \varphi` on $`\Omega'`. This file packages the
+restriction as a continuous linear map {forward}`Distribution.restrictCLM`, which, like
+{name}`TestFunction.monoCLM`, is zero when $`\Omega'` is not contained in $`\Omega`. Restriction is
+what makes distributions a sheaf on open sets; the gluing half of the sheaf property is
+{name (scope := "TauCeti.Analysis.Distribution.Gluing")}`Distribution.existsUnique_gluing`.
 
 ## Main declarations
 
-* `Distribution.restrictCLM`: the restriction `T|_{Ω'}`, with `Distribution.restrictCLM_apply`.
-* `Distribution.restrictCLM_self`, `Distribution.restrictCLM_restrictCLM`: restriction to `Ω`
-  itself is the identity, and restrictions compose.
-* `Distribution.restrictCLM_smul`: restriction commutes with scalars acting on the values, such
-  as complex scalars on complex-valued distributions.
-* `Distribution.restrictCLM_smulLeftCLM`, `Distribution.restrictCLM_smulLeftCLMOfContDiffOn`,
-  `Distribution.mapCLM_restrictCLM`: restriction commutes with multiplication by smooth functions,
-  also by functions smooth on `Ω` only, and with continuous linear maps of the values.
-* `Distribution.restrictCLM_cutoffCLM_of_eqOn_one`: the distribution `φ ↦ T (g φ)` agrees with
-  `T` on an open set where `g = 1`.
-* `Distribution.complexPairing_restrictCLM`: the pairing of `T|_{Ω'}` with a complex test function.
-* `Distribution.exists_opens_le_mem_restrictCLM_eq_zero_of_notMem_dsupport`: a distribution
+* {forward}`Distribution.restrictCLM`: the restriction $`T|_{\Omega'}`, with
+  {forward}`Distribution.restrictCLM_apply`.
+* {forward}`Distribution.restrictCLM_self`, {forward}`Distribution.restrictCLM_restrictCLM`:
+  restriction to $`\Omega` itself is the identity, and restrictions compose.
+* {forward}`Distribution.restrictCLM_smul`: restriction commutes with scalars acting on the values,
+  such as complex scalars on complex-valued distributions.
+* {forward}`Distribution.restrictCLM_smulLeftCLM`,
+  {forward}`Distribution.restrictCLM_smulLeftCLMOfContDiffOn`,
+  {forward}`Distribution.mapCLM_restrictCLM`: restriction commutes with multiplication by smooth
+  functions, also by functions smooth on $`\Omega` only, and with continuous linear maps of the
+  values.
+* {forward}`Distribution.restrictCLM_cutoffCLM_of_eqOn_one`: the distribution
+  $`\varphi \mapsto T(g \varphi)` agrees with $`T` on an open set where $`g = 1`.
+* {forward}`Distribution.complexPairing_restrictCLM`: the pairing of $`T|_{\Omega'}` with a complex
+  test function.
+* {forward}`Distribution.exists_opens_le_mem_restrictCLM_eq_zero_of_notMem_dsupport`: a distribution
   restricts to zero on a neighbourhood of each point outside its support.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, §2.2.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, §2.2.
 -/
 
 public section
@@ -52,8 +60,9 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {Ω Ω' Ω'' :
   [AddCommGroup F] [Module ℝ F] [TopologicalSpace F] [IsTopologicalAddGroup F]
   [ContinuousSMul ℝ F]
 
-/-- The **restriction** `T|_{Ω'}` of a distribution `T` on `Ω` to an open set `Ω'`, defined by
-`T|_{Ω'} φ = T φ` for test functions `φ` on `Ω'` extended by zero. It is zero unless `Ω' ≤ Ω`. -/
+/-- The *restriction* $`T|_{\Omega'}` of a distribution $`T` on {lean}`Ω` to an open set {lean}`Ω'`,
+defined by $`T|_{\Omega'} \varphi = T \varphi` for test functions $`\varphi` on {lean}`Ω'` extended
+by zero. It is zero unless $`\Omega' \le \Omega`. -/
 def restrictCLM : 𝓓'^{n}(Ω, F) →L[ℝ] 𝓓'^{n}(Ω', F) :=
   (TestFunction.monoCLM ℝ : 𝓓^{n}(Ω', ℝ) →L[ℝ] 𝓓^{n}(Ω, ℝ)).precompCompactConvergenceCLM F
 
@@ -62,7 +71,7 @@ theorem restrictCLM_apply (T : 𝓓'^{n}(Ω, F)) (φ : 𝓓^{n}(Ω', ℝ)) :
     restrictCLM T φ = T (TestFunction.monoCLM ℝ φ) :=
   (rfl)
 
-/-- Restricting a distribution on `Ω` to `Ω` itself does nothing. -/
+/-- Restricting a distribution on {lean}`Ω` to {lean}`Ω` itself does nothing. -/
 @[simp]
 theorem restrictCLM_self (T : 𝓓'^{n}(Ω, F)) : (restrictCLM T : 𝓓'^{n}(Ω, F)) = T := by
   ext φ
@@ -71,7 +80,8 @@ theorem restrictCLM_self (T : 𝓓'^{n}(Ω, F)) : (restrictCLM T : 𝓓'^{n}(Ω,
   ext x
   simp
 
-/-- Restricting from `Ω` to `Ω'` and then to `Ω'' ≤ Ω'` is restricting from `Ω` to `Ω''`. -/
+/-- Restricting from {lean}`Ω` to {lean}`Ω'` and then to $`\Omega'' \le \Omega'` is restricting from
+{lean}`Ω` to {lean}`Ω''`. -/
 theorem restrictCLM_restrictCLM (h₁ : Ω'' ≤ Ω') (h₂ : Ω' ≤ Ω) (T : 𝓓'^{n}(Ω, F)) :
     (restrictCLM (restrictCLM T : 𝓓'^{n}(Ω', F)) : 𝓓'^{n}(Ω'', F)) = restrictCLM T := by
   ext φ
@@ -96,7 +106,8 @@ theorem restrictCLM_smulLeftCLM (g : E → ℝ) (T : 𝓓'^{n}(Ω, F)) :
   ext φ
   simp
 
-/-- Restriction to `Ω' ≤ Ω` commutes with multiplication by a function `C^n` on `Ω`. -/
+/-- Restriction to $`\Omega' \le \Omega` commutes with multiplication by a function $`C^n` on
+{lean}`Ω`. -/
 @[simp]
 theorem restrictCLM_smulLeftCLMOfContDiffOn [FiniteDimensional ℝ E] {g : E → ℝ}
     (hg : ContDiffOn ℝ n g Ω) (h : Ω' ≤ Ω) (T : 𝓓'^{n}(Ω, F)) :
@@ -105,9 +116,10 @@ theorem restrictCLM_smulLeftCLMOfContDiffOn [FiniteDimensional ℝ E] {g : E →
   ext φ
   simp [h]
 
-/-- If `g` is one on an open set `V ≤ Ω'`, the distribution `φ ↦ T (g φ)` on `Ω'`
-(`Distribution.cutoffCLM`) restricts to `V` as `T` does. For a test function `g` on `Ω` and
-`Ω' = ⊤`: the extension by zero of `g T` agrees with `T` on every open set where `g = 1`. -/
+/-- If {lean}`g` is one on an open set $`V \le \Omega'`, the distribution
+$`\varphi \mapsto T(g \varphi)` on {lean}`Ω'` ({name}`Distribution.cutoffCLM`) restricts to
+{lean}`V` as {lean}`T` does. For a test function {lean}`g` on {lean}`Ω` and $`\Omega' = \top`: the
+extension by zero of $`g T` agrees with {lean}`T` on every open set where $`g = 1`. -/
 theorem restrictCLM_cutoffCLM_of_eqOn_one {V : Opens E} {g : E → ℝ} (hg : ContDiff ℝ n g)
     (hgΩ : tsupport g ∩ Ω' ⊆ Ω) (hgV : EqOn g 1 V) (hVΩ' : V ≤ Ω') (T : 𝓓'^{n}(Ω, F)) :
     (restrictCLM (cutoffCLM hg hgΩ T) : 𝓓'^{n}(V, F)) = restrictCLM T := by
@@ -130,15 +142,15 @@ theorem mapCLM_restrictCLM {F' : Type*} [AddCommGroup F'] [Module ℝ F'] [Topol
   ext φ
   simp
 
-/-- The complex-linear extension of `T|_{Ω'}` pairs it with a complex test function `ψ` on `Ω'`
-as `T` with the extension of `ψ` by zero. -/
+/-- The complex-linear extension of $`T|_{\Omega'}` pairs it with a complex test function {lean}`ψ`
+on {lean}`Ω'` as {lean}`T` with the extension of {lean}`ψ` by zero. -/
 @[simp]
 theorem complexPairing_restrictCLM (T : 𝓓'^{n}(Ω, ℂ)) (ψ : 𝓓^{n}(Ω', ℂ)) :
     (restrictCLM T).complexPairing ψ = T.complexPairing (TestFunction.monoCLM ℝ ψ) := by
   simp [complexPairing_apply, TestFunction.postcompCLM_monoCLM]
 
-/-- A distribution restricts to zero on an open neighbourhood `Ω' ≤ Ω` of each point of `Ω`
-outside its support. -/
+/-- A distribution restricts to zero on an open neighbourhood $`\Omega' \le \Omega` of each point of
+{lean}`Ω` outside its support. -/
 theorem exists_opens_le_mem_restrictCLM_eq_zero_of_notMem_dsupport {T : 𝓓'^{n}(Ω, F)} {x : E}
     (hx : x ∈ Ω) (hxT : x ∉ dsupport T) :
     ∃ Ω' ≤ Ω, x ∈ Ω' ∧ (restrictCLM T : 𝓓'^{n}(Ω', F)) = 0 := by

@@ -8,22 +8,27 @@ module
 public import Mathlib.Analysis.Distribution.ContDiffMapSupportedIn
 import TauCeti.Analysis.Distribution.TestFunction.Frechet
 import TauCeti.Analysis.LocallyConvex.DominatedSeries
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Dominated convergence for series in `𝓓^n_K`
+# Dominated convergence for series in $`\mathcal{D}^n_K`
 
-Let `v m` be `C^n` functions supported in a compact set `K`, and let the coefficients `c x m`
-depend on a parameter `x`. If for every order `k` the products `‖c x m‖ N_k (v m)` of the
-coefficients with the `k`-th seminorms are dominated by a summable sequence `b k m`, uniformly in
-`x`, and each coefficient converges, then the series `∑ m, c x m • v m` converges in `𝓓^n_K`, and
-its sum converges to the sum of the limit series (`WithSeminorms.summable_smul_of_le` and
-`WithSeminorms.tendsto_tsum_smul_of_dominated` for `ContDiffMapSupportedIn.withSeminorms`).
+Let $`v(m)` be $`C^n` functions supported in a compact set $`K`, and let the coefficients $`c(x, m)`
+depend on a parameter $`x`. If for every order $`k` the products $`\|c x m\| N_k (v m)` of the
+coefficients with the $`k`-th seminorms are dominated by a summable sequence $`b(k, m)`, uniformly
+in $`x`, and each coefficient converges, then the series $`\sum_m c(x, m) \cdot v(m)` converges in
+$`\mathcal{D}^n_K`, and its sum converges to the sum of the limit series
+({name}`WithSeminorms.summable_smul_of_le` and {name}`WithSeminorms.tendsto_tsum_smul_of_dominated`
+for {name}`ContDiffMapSupportedIn.withSeminorms`).
 
 With the parameter in a topological space, this gives the continuity of such series
-(`ContDiffMapSupportedIn.continuous_tsum_smul_of_dominated`); with the coefficients tending to
-zero at infinity, it gives a compact set `{0} ∪ {∑ m, c x m • v m}` of `C^n` functions supported
-in `K` (`ContDiffMapSupportedIn.isCompact_insert_range_tsum_smul_of_dominated`), as used for the
-Fourier series of test functions with modulated cutoffs `v m`.
+({forward}`ContDiffMapSupportedIn.continuous_tsum_smul_of_dominated`); with the coefficients tending
+to zero at infinity, it gives a compact set $`\{0\} \cup \{\sum_m c(x, m) \cdot v(m)\}` of $`C^n`
+functions supported in $`K`
+({forward}`ContDiffMapSupportedIn.isCompact_insert_range_tsum_smul_of_dominated`), as used for the
+Fourier series of test functions with modulated cutoffs $`v(m)`.
 -/
 
 public section
@@ -37,9 +42,9 @@ variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E
   [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedSpace 𝕜 F] [SMulCommClass ℝ 𝕜 F]
   [CompleteSpace F] {n : ℕ∞} {K : TopologicalSpace.Compacts E}
 
-/-- **Continuity of dominated series.** If the products `‖c x m‖ N_k (v m)` are dominated by
-summable sequences `b k m`, uniformly in `x`, and each coefficient depends continuously on `x`,
-then so does `∑ m, c x m • v m`. -/
+/-- *Continuity of dominated series.* If the products $`\|c x m\| N_k (v m)` are dominated by
+summable sequences $`b(k, m)`, uniformly in $`x`, and each coefficient depends continuously on $`x`,
+then so does $`\sum_m c(x, m) \cdot v(m)`. -/
 theorem continuous_tsum_smul_of_dominated {X ι : Type*} [TopologicalSpace X]
     {v : ι → 𝓓^{n}_{K}(E, F)} {c : X → ι → 𝕜} {b : ℕ → ι → ℝ} (hb : ∀ k, Summable (b k))
     (hc : ∀ x k m, ‖c x m‖ * N[𝕜]_{K, n, k} (v m) ≤ b k m)
@@ -49,8 +54,8 @@ theorem continuous_tsum_smul_of_dominated {X ι : Type*} [TopologicalSpace X]
     (ContDiffMapSupportedIn.withSeminorms 𝕜 E F n K).tendsto_tsum_smul_of_dominated hb
       (Eventually.of_forall (hc ·)) fun m ↦ (hcont m).continuousAt
 
-/-- **Compactness of dominated series vanishing at infinity.** If moreover each coefficient
-tends to zero at infinity, then the sums `∑ m, c x m • v m` and `0` form a compact set. -/
+/-- *Compactness of dominated series vanishing at infinity.* If moreover each coefficient tends to
+zero at infinity, then the sums $`\sum_m c(x, m) \cdot v(m)` and $`0` form a compact set. -/
 theorem isCompact_insert_range_tsum_smul_of_dominated {X ι : Type*} [TopologicalSpace X]
     {v : ι → 𝓓^{n}_{K}(E, F)} {c : X → ι → 𝕜} {b : ℕ → ι → ℝ} (hb : ∀ k, Summable (b k))
     (hc : ∀ x k m, ‖c x m‖ * N[𝕜]_{K, n, k} (v m) ≤ b k m)

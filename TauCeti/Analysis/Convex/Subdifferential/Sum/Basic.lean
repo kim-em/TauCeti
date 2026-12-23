@@ -12,46 +12,52 @@ public import Mathlib.Topology.Instances.EReal.Lemmas
 
 import TauCeti.Analysis.Convex.EffectiveDomain.Basic
 import TauCeti.Analysis.Convex.FenchelRockafellar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The subdifferential of a sum and of a composition with a linear map
 
-Let `f : E → EReal` and `g : F → EReal` have convex real epigraphs on real topological vector
-spaces and let `A : E →L[ℝ] F`. Subgradients are taken for the evaluation pairings
-`(topDualPairing ℝ E).flip` and `(topDualPairing ℝ F).flip`. If `g` is continuous at a point
-`A x₀` with `f x₀ ≠ ⊤` and `g (A x₀) ≠ ⊤`, then at every `x`
-`∂(f + g ∘ A)(x) = ∂f(x) + {u ∘ A | u ∈ ∂g(A x)}`
-(`TauCeti.subdifferential_add_comp_of_continuousAt`). The case `A = id` is the
-Moreau–Rockafellar sum rule and the case `f = 0` is the chain rule for a continuous linear map.
+Let $`f : E \to \operatorname{EReal}` and $`g : F \to \operatorname{EReal}` have convex real
+epigraphs on real topological vector spaces and let $`A` be a continuous $`\mathbb{R}`-linear map
+from $`E` to $`F`. Subgradients are taken for the evaluation pairings of $`E` and $`F` with
+their continuous duals, the {name}`LinearMap.flip` of {name}`topDualPairing` over $`\mathbb{R}`. If
+$`g` is continuous at a point $`A x_0` with $`f x_0 \ne \top` and $`g(A x_0) \ne \top`, then at
+every $`x`
+$`\partial(f + g \circ A)(x) = \partial f(x) + \{u \circ A \mid u \in \partial g(A x)\}`
+({forward}`TauCeti.subdifferential_add_comp_of_continuousAt`). The case $`A = \operatorname{id}` is
+the Moreau–Rockafellar sum rule and the case $`f = 0` is the chain rule for a continuous linear map.
 
-The inclusion `⊇` needs no hypothesis and holds for every pairing. For `⊆`, let `ξ` be a
-subgradient of `f + g ∘ A` at `x`. Then `x` minimizes `(f - ξ) + g ∘ A`, the dual problem of
-Fenchel–Rockafellar duality has a solution `u`, and equality in the two Fenchel–Young
-inequalities shows `-(u ∘ A) ∈ ∂(f - ξ)(x)` and `u ∈ ∂g(A x)`, so `ξ = (ξ - u ∘ A) + u ∘ A`
-splits as required.
+The inclusion $`\supseteq` needs no hypothesis and holds for every pairing. For $`\subseteq`, let
+$`\xi` be a subgradient of $`f + g \circ A` at $`x`. Then $`x` minimizes $`(f - \xi) + g \circ A`,
+the dual problem of Fenchel–Rockafellar duality has a solution $`u`, and equality in the two
+Fenchel–Young inequalities shows $`-(u \circ A) \in \partial(f - \xi)(x)` and
+$`u \in \partial g(A x)`, so $`\xi = (\xi - u \circ A) + u \circ A` splits as required.
 
 ## Main results
 
-* `TauCeti.add_mem_subdifferential_add` and `TauCeti.subdifferential_add_subdifferential_subset`:
-  subgradients of the summands add to a subgradient of the sum, for every pairing and all
-  functions.
-* `TauCeti.mem_subdifferential_comp_of_forall_apply_eq` and
-  `TauCeti.comp_mem_subdifferential_comp`: a subgradient of `g` at `A x` pulls back to a
-  subgradient of `g ∘ A` at `x`; for a continuous linear map `A` the pullback is `u ↦ u ∘ A`.
-* `TauCeti.mem_subdifferential_comp_fst_add_comp_snd_iff`: the subgradients of
-  `(x, y) ↦ f x + g y` are the functionals whose restrictions to the two factors are subgradients
-  of `f` and of `g`.
-* `TauCeti.mem_subdifferential_zero_iff` and `TauCeti.subdifferential_zero_topDualPairing_flip`:
-  the subgradients of the zero function are the elements annihilated by the pairing; for the
-  evaluation pairing only `0`.
-* `TauCeti.mem_subdifferential_of_add_eq_neg_fenchelConjugate_sub`: a primal point and a dual
-  point with equal finite values satisfy the optimality conditions `-(u ∘ A) ∈ ∂f(x)` and
-  `u ∈ ∂g(A x)`.
-* `TauCeti.subdifferential_add_comp_of_continuousAt`: the rule for `f + g ∘ A`.
-* `TauCeti.subdifferential_add_of_continuousAt`: **the sum rule** under a continuity
+* {forward}`TauCeti.add_mem_subdifferential_add` and
+  {forward}`TauCeti.subdifferential_add_subdifferential_subset`: subgradients of the summands add to
+  a subgradient of the sum, for every pairing and all functions.
+* {forward}`TauCeti.mem_subdifferential_comp_of_forall_apply_eq` and
+  {forward}`TauCeti.comp_mem_subdifferential_comp`: a subgradient of $`g` at $`A x` pulls back to a
+  subgradient of $`g \circ A` at $`x`; for a continuous linear map $`A` the pullback is
+  $`u \mapsto u \circ A`.
+* {forward}`TauCeti.mem_subdifferential_comp_fst_add_comp_snd_iff`: the subgradients of
+  $`(x, y) \mapsto f x + g y` are the functionals whose restrictions to the two factors are
+  subgradients of $`f` and of $`g`.
+* {forward}`TauCeti.mem_subdifferential_zero_iff` and
+  {forward}`TauCeti.subdifferential_zero_topDualPairing_flip`: the subgradients of the zero function
+  are the elements annihilated by the pairing; for the evaluation pairing only $`0`.
+* {forward}`TauCeti.mem_subdifferential_of_add_eq_neg_fenchelConjugate_sub`: a primal point and a
+  dual point with equal finite values satisfy the optimality conditions
+  $`-(u \circ A) \in \partial f(x)` and $`u \in \partial g(A x)`.
+* {forward}`TauCeti.subdifferential_add_comp_of_continuousAt`: the rule for $`f + g \circ A`.
+* {forward}`TauCeti.subdifferential_add_of_continuousAt`: *the sum rule* under a continuity
   qualification.
-* `TauCeti.subdifferential_comp_of_continuousAt`: **the chain rule** for a continuous linear map
-  under a continuity qualification.
+* {forward}`TauCeti.subdifferential_comp_of_continuousAt`: *the chain rule* for a continuous linear
+  map under a continuity qualification.
 
 ## References
 
@@ -59,11 +65,12 @@ splits as required.
   Counterexamples*, Cambridge University Press, 2010, Theorem 4.1.19, p. 135.
 * H. H. Bauschke and P. L. Combettes, *Convex Analysis and Monotone Operator Theory in Hilbert
   Spaces*, 2nd ed., Springer, 2017, Corollary 16.48, p. 277.
-* J. M. Borwein and A. S. Lewis, *Convex Analysis and Nonlinear Optimization*, 2nd ed., Springer,
+* J. M. Borwein and A. S. Lewis, _Convex Analysis and Nonlinear Optimization_, 2nd ed., Springer,
   2006, Theorem 4.1.6 (the source of the proof by dual attainment).
 
-The proof of the sum rule is adapted from `CKMA/Analysis/Convex/Duality/Sum.lean` of
-B. Braams, `lean-CKMA` (<https://github.com/bjbraams/lean-CKMA>).
+The proof of the sum rule is adapted from
+[CKMA/Analysis/Convex/Duality/Sum.lean](https://github.com/bjbraams/lean-CKMA/blob/main/CKMA/Analysis/Convex/Duality/Sum.lean)
+of B. Braams, lean-CKMA ({url}`https://github.com/bjbraams/lean-CKMA`).
 -/
 
 public section
@@ -107,9 +114,10 @@ theorem mem_subdifferential_zero_iff :
   · simpa using h.2.2 (x + z)
   · simpa using h.2.2 (x - z)
 
-/-- A subgradient of `g` at `A x` gives a subgradient of `g ∘ A` at `x`, for an arbitrary map `A`:
-if `y` pairs with `z - x` as `y'` pairs with `A z - A x` for every `z`, and `y'` is a subgradient
-of `g` at `A x`, then `y` is a subgradient of `g ∘ A` at `x`. -/
+/-- A subgradient of {lean}`g` at {lean}`A x` gives a subgradient of $`g \circ A` at {lean}`x`, for
+an arbitrary map {lean}`A`: if {lean}`y` pairs with $`z - x` as {lean}`y'` pairs with $`A(z) - A(x)`
+for every $`z`, and {lean}`y'` is a subgradient of {lean}`g` at {lean}`A x`, then {lean}`y` is a
+subgradient of $`g \circ A` at {lean}`x`. -/
 theorem mem_subdifferential_comp_of_forall_apply_eq {E' F' : Type*} [AddCommGroup E']
     [Module ℝ E'] [AddCommMonoid F'] [Module ℝ F'] {B' : E' →ₗ[ℝ] F' →ₗ[ℝ] ℝ} {g : E' → EReal}
     {A : E → E'} {y' : F'} (hA : ∀ z, B (z - x) y = B' (A z - A x) y')
@@ -124,7 +132,7 @@ end Pairing
 variable {E F : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E]
   [AddCommGroup F] [Module ℝ F] [TopologicalSpace F]
 
-/-- For the evaluation pairing, the only subgradient of the zero function is `0`. -/
+/-- For the evaluation pairing, the only subgradient of the zero function is $`0`. -/
 @[simp]
 theorem subdifferential_zero_topDualPairing_flip (x : E) :
     subdifferential (topDualPairing ℝ E).flip (0 : E → EReal) x = {0} := by
@@ -132,8 +140,8 @@ theorem subdifferential_zero_topDualPairing_flip (x : E) :
   rw [mem_subdifferential_zero_iff, Set.mem_singleton_iff, ContinuousLinearMap.ext_iff]
   simp only [LinearMap.flip_apply, topDualPairing_apply, zero_apply]
 
-/-- For a continuous linear map `A`, a continuous linear subgradient `u` of `g` at `A x` gives the
-subgradient `u ∘ A` of `g ∘ A` at `x`, for all functions. -/
+/-- For a continuous linear map {lean}`A`, a continuous linear subgradient {lean}`u` of {lean}`g` at
+{lean}`A x` gives the subgradient $`u \circ A` of $`g \circ A` at {lean}`x`, for all functions. -/
 theorem comp_mem_subdifferential_comp {g : F → EReal} (A : E →L[ℝ] F) {x : E}
     {u : StrongDual ℝ F} (h : u ∈ subdifferential (topDualPairing ℝ F).flip g (A x)) :
     u.comp A ∈ subdifferential (topDualPairing ℝ E).flip (g ∘ A) x :=
@@ -141,9 +149,10 @@ theorem comp_mem_subdifferential_comp {g : F → EReal} (A : E →L[ℝ] F) {x :
     (fun z => by simp only [LinearMap.flip_apply, topDualPairing_apply,
       ContinuousLinearMap.comp_apply, LinearMap.sub_apply, map_sub]) h
 
-/-- **Subgradients of a separable sum.** A continuous linear functional `φ` on `E × F` is a
-subgradient of `(p ↦ f p.1 + g p.2)` at `(x, y)` exactly when its restrictions `φ ∘ inl` and
-`φ ∘ inr` to the two factors are subgradients of `f` at `x` and of `g` at `y`, for all
+/-- *Subgradients of a separable sum.* A continuous linear functional {lean}`φ` on $`E \times F` is
+a subgradient of {lean}`(fun p : E × F => f p.1 + g p.2)` at $`(x, y)` exactly when its restrictions
+{lean}`φ.comp (ContinuousLinearMap.inl ℝ E F)` and {lean}`φ.comp (ContinuousLinearMap.inr ℝ E F)` to
+the two factors are subgradients of {lean}`f` at {lean}`x` and of {lean}`g` at {lean}`y`, for all
 functions. -/
 theorem mem_subdifferential_comp_fst_add_comp_snd_iff {f : E → EReal} {g : F → EReal} {x : E}
     {y : F} {φ : StrongDual ℝ (E × F)} :
@@ -185,10 +194,10 @@ theorem mem_subdifferential_comp_fst_add_comp_snd_iff {f : E → EReal} {g : F �
     refine ContinuousLinearMap.ext fun p ↦ ?_
     simpa using (φ.comp_inl_add_comp_inr p).symm
 
-/-- **Optimality conditions from equal primal and dual values.** If the primal objective at `x`
-equals the dual objective at `u`, `f x + g (A x) = -f⋆(-(u ∘ A)) - g⋆(u)`, and this value is
-finite, then `-(u ∘ A)` is a subgradient of `f` at `x` and `u` is a subgradient of `g` at
-`A x`. -/
+/-- *Optimality conditions from equal primal and dual values.* If the primal objective at {lean}`x`
+equals the dual objective at {lean}`u`, $`f(x) + g(A(x)) = -f^\star(-(u \circ A)) - g^\star(u)`, and
+this value is finite, then $`-(u \circ A)` is a subgradient of {lean}`f` at {lean}`x` and {lean}`u`
+is a subgradient of {lean}`g` at {lean}`A x`. -/
 theorem mem_subdifferential_of_add_eq_neg_fenchelConjugate_sub {f : E → EReal} {g : F → EReal}
     {A : E →L[ℝ] F} {u : StrongDual ℝ F} {x : E}
     (h : f x + g (A x) = -fenchelConjugate (topDualPairing ℝ E).flip f (-(u.comp A)) -
@@ -224,11 +233,12 @@ theorem mem_subdifferential_of_add_eq_neg_fenchelConjugate_sub {f : E → EReal}
 
 variable [IsTopologicalAddGroup F] [ContinuousSMul ℝ F]
 
-/-- **The subdifferential of `f + g ∘ A` under a continuity qualification.** Let `f : E → EReal`
-and `g : F → EReal` have convex real epigraphs, and `A : E →L[ℝ] F`. If `f x₀ ≠ ⊤`,
-`g (A x₀) ≠ ⊤` and `g` is continuous at `A x₀`, then at every `x` the subgradients of
-`f + g ∘ A` are the sums of a subgradient of `f` at `x` and of `u ∘ A` for a subgradient `u` of
-`g` at `A x`. -/
+/-- *The subdifferential of $`f + g \circ A` under a continuity qualification.* Let
+{lean}`f : E → EReal` and {lean}`g : F → EReal` have convex real epigraphs, and
+{lean}`A : E →L[ℝ] F`. If {lean}`f x₀ ≠ ⊤`, {lean}`g (A x₀) ≠ ⊤` and {lean}`g` is continuous at
+{lean}`A x₀`, then at every {lean}`x` the subgradients of $`f + g \circ A` are the sums of a
+subgradient of {lean}`f` at {lean}`x` and of $`u \circ A` for a subgradient $`u` of {lean}`g` at
+{lean}`A x`. -/
 theorem subdifferential_add_comp_of_continuousAt {f : E → EReal} {g : F → EReal}
     (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2}) (hg : Convex ℝ {p : F × ℝ | g p.1 ≤ p.2})
     (A : E →L[ℝ] F) {x₀ : E} (hfx₀ : f x₀ ≠ ⊤) (hgx₀ : g (A x₀) ≠ ⊤)
@@ -267,10 +277,11 @@ theorem subdifferential_add_comp_of_continuousAt {f : E → EReal} {g : F → ER
   · rintro _ ⟨u, hu, _, ⟨v, hv, rfl⟩, rfl⟩
     exact add_mem_subdifferential_add _ hu (comp_mem_subdifferential_comp A hv)
 
-/-- **The chain rule for a continuous linear map under a continuity qualification.** Let
-`g : F → EReal` have convex real epigraph and `A : E →L[ℝ] F`. If `g` is continuous at a point
-`A x₀` with `g (A x₀) ≠ ⊤`, then at every `x` the subgradients of `g ∘ A` are the functionals
-`u ∘ A` for `u` a subgradient of `g` at `A x`. -/
+/-- *The chain rule for a continuous linear map under a continuity qualification.* Let
+{lean}`g : F → EReal` have convex real epigraph and {lean}`A : E →L[ℝ] F`. If {lean}`g` is
+continuous at a point {lean}`A x₀` with {lean}`g (A x₀) ≠ ⊤`, then at every {lean}`x` the
+subgradients of $`g \circ A` are the functionals $`u \circ A` for $`u` a subgradient of {lean}`g` at
+{lean}`A x`. -/
 theorem subdifferential_comp_of_continuousAt {g : F → EReal}
     (hg : Convex ℝ {p : F × ℝ | g p.1 ≤ p.2}) (A : E →L[ℝ] F) {x₀ : E} (hgx₀ : g (A x₀) ≠ ⊤)
     (hc : ContinuousAt g (A x₀)) (x : E) :
@@ -281,10 +292,11 @@ theorem subdifferential_comp_of_continuousAt {g : F → EReal}
     EReal.zero_ne_top hgx₀ hc x
   rwa [zero_add, subdifferential_zero_topDualPairing_flip, Set.singleton_zero, zero_add] at h
 
-/-- **The sum rule under a continuity qualification** (Moreau–Rockafellar). Let
-`f g : E → EReal` have convex real epigraphs on a real topological vector space. If `g` is
-continuous at a point `x₀` with `f x₀ ≠ ⊤` and `g x₀ ≠ ⊤`, then at every `x` the
-subdifferential of `f + g` is the sum of the subdifferentials of `f` and `g`. -/
+/-- *The sum rule under a continuity qualification* (Moreau–Rockafellar). Let {lean}`f` and
+{lean}`g` of type {lean}`E → EReal` have convex real epigraphs on a real topological vector space.
+If {lean}`g` is continuous at a point {lean}`x₀` with {lean}`f x₀ ≠ ⊤` and {lean}`g x₀ ≠ ⊤`, then at
+every {lean}`x` the subdifferential of $`f + g` is the sum of the subdifferentials of {lean}`f` and
+{lean}`g`. -/
 theorem subdifferential_add_of_continuousAt [IsTopologicalAddGroup E] [ContinuousSMul ℝ E]
     {f g : E → EReal} (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2})
     (hg : Convex ℝ {p : E × ℝ | g p.1 ≤ p.2}) {x₀ : E} (hfx₀ : f x₀ ≠ ⊤) (hgx₀ : g x₀ ≠ ⊤)

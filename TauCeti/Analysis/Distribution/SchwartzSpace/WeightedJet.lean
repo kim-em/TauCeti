@@ -9,27 +9,31 @@ public import Mathlib.Analysis.Distribution.SchwartzSpace.Deriv
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 import TauCeti.Analysis.Distribution.SchwartzSpace.Deriv
 import TauCeti.Analysis.InnerProductSpace.Orthonormal.Multilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finitely many Schwartz seminorms as the norm of a weighted jet
 
-Multiplication by the weight `‖x‖ ^ k` maps Schwartz functions continuously to bounded continuous
-functions, with norm at most the seminorm `p_{k,0}`
-(`SchwartzMap.normPowSMulToBCFCLM`, `SchwartzMap.norm_normPowSMulToBCFCLM_le`).
+Multiplication by the weight $`\|x\|^k` maps Schwartz functions continuously to bounded continuous
+functions, with norm at most the seminorm $`p_{k,0}`
+({forward}`SchwartzMap.normPowSMulToBCFCLM`, {forward}`SchwartzMap.norm_normPowSMulToBCFCLM_le`).
 
-On a finite-dimensional real inner product space, the **weighted jet** of the orders in a finite
-set `S` of pairs `(k, n)` collects the bounded continuous functions `x ↦ ‖x‖ ^ k D^n f (x) (e)`
-for `(k, n) ∈ S` and all tuples `e` of `n` vectors of the standard orthonormal basis
-(`SchwartzMap.weightedJetCLM`). It is a continuous linear map into a normed space, complete when
-`F` is, whose norm is comparable with the seminorms of the orders in `S`: each component is
-bounded by its seminorm (`SchwartzMap.norm_weightedJetCLM_apply_le`), and conversely each
-seminorm `p_{k,n}` with `(k, n) ∈ S` is at most `d ^ n` times the norm of the jet, `d` the
-dimension (`SchwartzMap.seminorm_le_mul_norm_weightedJetCLM`).
+On a finite-dimensional real inner product space, the *weighted jet* of the orders in a finite set
+$`S` of pairs $`(k, n)` collects the bounded continuous functions $`x \mapsto \|x\|^k D^n f (x) (e)`
+for $`(k, n) \in S` and all tuples $`e` of $`n` vectors of the standard orthonormal basis
+({forward}`SchwartzMap.weightedJetCLM`). It is a continuous linear map into a normed space, complete
+when $`F` is, whose norm is comparable with the seminorms of the orders in $`S`: each component is
+bounded by its seminorm ({forward}`SchwartzMap.norm_weightedJetCLM_apply_le`), and conversely each
+seminorm $`p_{k,n}` with $`(k, n) \in S` is at most $`d^n` times the norm of the jet, $`d` the
+dimension ({forward}`SchwartzMap.seminorm_le_mul_norm_weightedJetCLM`).
 
 A continuous linear map out of Schwartz space is bounded by finitely many seminorms, so it is
-bounded by the norm of a weighted jet, and Hahn–Banach factors each scalar functional of it
-through the jet. This passes the functional under Bochner integrals of Schwartz-valued paths whose
-jets are integrable, as in `TemperedDistribution.integral_smul_schwartzConvolution`.
+bounded by the norm of a weighted jet, and Hahn–Banach factors each scalar functional of it through
+the jet. This passes the functional under Bochner integrals of Schwartz-valued paths whose jets are
+integrable, as in
+{name (scope := "TauCeti.Analysis.Distribution.TemperedDistribution.Regularization")}`TemperedDistribution.integral_smul_schwartzConvolution`.
 -/
 
 public section
@@ -47,7 +51,7 @@ section Weight
 variable [NormedSpace ℝ E]
 
 variable (𝕜 E F) in
-/-- Multiplication by the weight `‖x‖ ^ k`, as a continuous linear map from Schwartz functions to
+/-- Multiplication by the weight $`\|x\|^k`, as a continuous linear map from Schwartz functions to
 bounded continuous functions. -/
 noncomputable def normPowSMulToBCFCLM (k : ℕ) : 𝓢(E, F) →L[𝕜] E →ᵇ F :=
   mkCLMtoNormedSpace (σ := RingHom.id 𝕜)
@@ -75,7 +79,7 @@ theorem normPowSMulToBCFCLM_apply (k : ℕ) (f : 𝓢(E, F)) (x : E) :
   -- definition, as in Mathlib's own evaluation lemmas for maps built with it.
   (rfl)
 
-/-- The weighted function `‖x‖ ^ k • f x` is bounded by the seminorm `p_{k,0}(f)`. -/
+/-- The weighted function $`\|x\|^k \cdot f x` is bounded by the seminorm $`p_{k,0}(f)`. -/
 theorem norm_normPowSMulToBCFCLM_le (k : ℕ) (f : 𝓢(E, F)) :
     ‖normPowSMulToBCFCLM 𝕜 E F k f‖ ≤ SchwartzMap.seminorm 𝕜 k 0 f := by
   refine (BoundedContinuousFunction.norm_le (apply_nonneg _ _)).2 fun x ↦ ?_
@@ -89,14 +93,14 @@ section Jet
 variable [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
 variable (E) in
-/-- Indices of the weighted jet of the orders in `S`: an order `(k, n) ∈ S` and a tuple of `n`
-indices of vectors of the standard orthonormal basis. -/
+/-- Indices of the weighted jet of the orders in {lean}`S`: an order $`(k, n) \in S` and a tuple of
+$`n` indices of vectors of the standard orthonormal basis. -/
 abbrev WeightedJetIndex (S : Finset (ℕ × ℕ)) :=
   Σ i : S, Fin (i : ℕ × ℕ).2 → Fin (Module.finrank ℝ E)
 
 variable (𝕜 E F) in
-/-- The weighted jet of the orders in `S`: the weighted derivatives `‖x‖ ^ k D^n f (x)` on tuples
-of vectors of the standard orthonormal basis, for `(k, n) ∈ S`, as bounded continuous
+/-- The weighted jet of the orders in {lean}`S`: the weighted derivatives $`\|x\|^k D^n f (x)` on
+tuples of vectors of the standard orthonormal basis, for $`(k, n) \in S`, as bounded continuous
 functions. -/
 noncomputable def weightedJetCLM (S : Finset (ℕ × ℕ)) :
     𝓢(E, F) →L[𝕜] (WeightedJetIndex E S → E →ᵇ F) :=
@@ -125,7 +129,8 @@ theorem norm_weightedJetCLM_apply_le (S : Finset (ℕ × ℕ)) (f : 𝓢(E, F))
   simpa using seminorm_iteratedLineDerivOp_le (fun l ↦ stdOrthonormalBasis ℝ E (ι.2 l)) f
     ι.1.val.1 0
 
-/-- Conversely, each seminorm of an order in `S` is bounded by the norm of the weighted jet. -/
+/-- Conversely, each seminorm of an order in {lean}`S` is bounded by the norm of the weighted jet.
+-/
 theorem seminorm_le_mul_norm_weightedJetCLM {S : Finset (ℕ × ℕ)} {i : ℕ × ℕ} (hi : i ∈ S)
     (f : 𝓢(E, F)) :
     SchwartzMap.seminorm 𝕜 i.1 i.2 f ≤

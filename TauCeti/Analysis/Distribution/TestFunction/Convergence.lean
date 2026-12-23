@@ -7,35 +7,40 @@ module
 
 public import Mathlib.Analysis.Distribution.TestFunction
 import Mathlib.Topology.UniformSpace.HeineCantor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convergence of test functions with a common compact support
 
-Mathlib's LF topology on the test functions `𝓓^{n}(Ω, F)` is the finest locally convex topology
-making every inclusion `𝓓^{n}_{K}(E, F) → 𝓓^{n}(Ω, F)` of the tests supported in a compact
-`K ⊆ Ω` continuous, and the topology of `𝓓^{n}_{K}(E, F)` is that of uniform convergence of all
-derivatives of order at most `n`. Consequently a family of test functions supported in one fixed
-compact subset of `Ω` converges as soon as each of its derivatives of order at most `n` converges
-uniformly. This is the usual way to prove convergence in `𝓓^{n}(Ω, F)` concretely, for instance for
-approximations by mollification or by truncated Fourier series. In particular a family of test
-functions depending jointly smoothly on a parameter, with a common compact support, depends
-continuously on the parameter.
+Mathlib's LF topology on the test functions $`\mathcal{D}^n(\Omega, F)` is the finest locally convex
+topology making every inclusion $`\mathcal{D}^n_K(E, F) \to \mathcal{D}^n(\Omega, F)` of the tests
+supported in a compact $`K \subseteq \Omega` continuous, and the topology of
+$`\mathcal{D}^n_K(E, F)` is that of uniform convergence of all derivatives of order at most $`n`.
+Consequently a family of test functions supported in one fixed compact subset of $`\Omega` converges
+as soon as each of its derivatives of order at most $`n` converges uniformly. This is the usual way
+to prove convergence in $`\mathcal{D}^n(\Omega, F)` concretely, for instance for approximations by
+mollification or by truncated Fourier series. In particular a family of test functions depending
+jointly smoothly on a parameter, with a common compact support, depends continuously on the
+parameter.
 
 ## Main declarations
 
-* `TestFunction.tendsto_of_tendstoUniformly_iteratedFDeriv`: test functions supported in a common
-  compact subset of `Ω` whose derivatives of order at most `n` converge uniformly converge in
-  `𝓓^{n}(Ω, F)`.
-* `ContDiffMapSupportedIn.continuous_of_continuous_iteratedFDeriv`,
-  `TestFunction.continuous_of_continuous_iteratedFDeriv`: a family of test functions supported in a
-  common compact set, whose derivatives of order at most `n` are jointly continuous in the
-  parameter and the point, is continuous.
-* `TestFunction.continuous_of_contDiff_uncurry`: in particular, so is a family of test functions
-  supported in a common compact subset of `Ω` and jointly `Cⁿ` in the parameter and the point.
+* {forward}`TestFunction.tendsto_of_tendstoUniformly_iteratedFDeriv`: test functions supported in a
+  common compact subset of $`\Omega` whose derivatives of order at most $`n` converge uniformly
+  converge in $`\mathcal{D}^n(\Omega, F)`.
+* {forward}`ContDiffMapSupportedIn.continuous_of_continuous_iteratedFDeriv`,
+  {forward}`TestFunction.continuous_of_continuous_iteratedFDeriv`: a family of test functions
+  supported in a common compact set, whose derivatives of order at most $`n` are jointly continuous
+  in the parameter and the point, is continuous.
+* {forward}`TestFunction.continuous_of_contDiff_uncurry`: in particular, so is a family of test
+  functions supported in a common compact subset of $`\Omega` and jointly $`C^n` in the parameter
+  and the point.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, §2.1 (the topology of
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, §2.1 (the topology of
   test functions).
 -/
 
@@ -49,10 +54,10 @@ namespace TestFunction
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {Ω : Opens E}
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {n : ℕ∞}
 
-/-- **Convergence of test functions with a common compact support.** If the test functions `φ i`
-on `Ω` are all supported in a fixed compact subset `K` of `Ω`, and for every order
-`k ≤ n` the `k`-th derivatives of the `φ i` converge uniformly to that of `ψ`, then `φ i → ψ` in
-the LF topology of `𝓓^{n}(Ω, F)`. -/
+/-- *Convergence of test functions with a common compact support.* If the test functions
+$`\varphi i` on {lean}`Ω` are all supported in a fixed compact subset {lean}`K` of {lean}`Ω`, and
+for every order $`k \le n` the $`k`-th derivatives of the $`\varphi i` converge uniformly to that of
+{lean}`ψ`, then $`\varphi i \to \psi` in the LF topology of $`\mathcal{D}^n(\Omega, F)`. -/
 theorem tendsto_of_tendstoUniformly_iteratedFDeriv {ι : Type*} {l : Filter ι}
     {φ : ι → 𝓓^{n}(Ω, F)} {ψ : 𝓓^{n}(Ω, F)} {K : Set E} (hK : IsCompact K)
     (hKΩ : K ⊆ Ω) (hφK : ∀ i, tsupport (φ i) ⊆ K)
@@ -96,10 +101,10 @@ theorem tendsto_of_tendstoUniformly_iteratedFDeriv {ι : Type*} {l : Filter ι}
     simp [ψK]
   rwa [hφ, hψ] at ht
 
-/-- **Continuity of families with continuous jets.** Let `φ y`, for `y` in a topological space
-`Y`, be `Cⁿ` functions supported in a compact set `K`. If for every order `k ≤ n` the `k`-th
-derivative `(y, x) ↦ D^k (φ y) x` is jointly continuous, then `y ↦ φ y` is continuous for the
-topology of `𝓓^{n}_{K}(E, F)`. -/
+/-- *Continuity of families with continuous jets.* Let $`\varphi y`, for $`y` in a topological space
+{lean}`Y`, be $`C^n` functions supported in a compact set {lean}`K`. If for every order $`k \le n`
+the $`k`-th derivative $`(y, x) \mapsto D^k(\varphi(y))(x)` is jointly continuous, then
+$`y \mapsto \varphi y` is continuous for the topology of $`\mathcal{D}^n_K(E, F)`. -/
 theorem _root_.ContDiffMapSupportedIn.continuous_of_continuous_iteratedFDeriv {Y : Type*}
     [TopologicalSpace Y] {K : Compacts E} {φ : Y → 𝓓^{n}_{K}(E, F)}
     (hφ : ∀ k : ℕ, (k : ℕ∞) ≤ n → Continuous fun p : Y × E ↦ iteratedFDeriv ℝ k (φ p.1) p.2) :
@@ -132,10 +137,11 @@ theorem _root_.ContDiffMapSupportedIn.continuous_of_continuous_iteratedFDeriv {Y
     ((φ y₀).contDiff.contDiffAt.of_le hk')]
   exact (hy x hx).le
 
-/-- **Continuity of families of test functions with continuous jets.** Let `φ y`, for `y` in a
-topological space `Y`, be test functions on `Ω` all supported in a fixed compact subset `K` of
-`Ω`. If for every order `k ≤ n` the `k`-th derivative `(y, x) ↦ D^k (φ y) x` is jointly
-continuous, then `y ↦ φ y` is continuous for the LF topology of `𝓓^{n}(Ω, F)`. -/
+/-- *Continuity of families of test functions with continuous jets.* Let $`\varphi y`, for $`y` in a
+topological space {lean}`Y`, be test functions on {lean}`Ω` all supported in a fixed compact subset
+{lean}`K` of {lean}`Ω`. If for every order $`k \le n` the $`k`-th derivative
+$`(y, x) \mapsto D^k(\varphi(y))(x)` is jointly continuous, then $`y \mapsto \varphi y` is
+continuous for the LF topology of $`\mathcal{D}^n(\Omega, F)`. -/
 theorem continuous_of_continuous_iteratedFDeriv {Y : Type*} [TopologicalSpace Y]
     {φ : Y → 𝓓^{n}(Ω, F)} {K : Set E} (hK : IsCompact K) (hKΩ : K ⊆ Ω)
     (hφK : ∀ y, tsupport (φ y) ⊆ K)
@@ -152,10 +158,10 @@ theorem continuous_of_continuous_iteratedFDeriv {Y : Type*} [TopologicalSpace Y]
   ext x
   simp [φK]
 
-/-- **Continuity of jointly smooth families of test functions.** Let `φ p`, for `p` in a real
-normed space `P`, be test functions on `Ω` all supported in a fixed compact subset `K` of `Ω`. If
-`(p, x) ↦ φ p x` is `Cⁿ` on `P × E`, then `p ↦ φ p` is continuous for the LF topology of
-`𝓓^{n}(Ω, F)`. -/
+/-- *Continuity of jointly smooth families of test functions.* Let $`\varphi p`, for $`p` in a real
+normed space {lean}`P`, be test functions on {lean}`Ω` all supported in a fixed compact subset
+{lean}`K` of {lean}`Ω`. If $`(p, x) \mapsto \varphi p x` is $`C^n` on $`P \times E`, then
+$`p \mapsto \varphi p` is continuous for the LF topology of $`\mathcal{D}^n(\Omega, F)`. -/
 theorem continuous_of_contDiff_uncurry {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
     {φ : P → 𝓓^{n}(Ω, F)} {K : Set E} (hK : IsCompact K) (hKΩ : K ⊆ Ω)
     (hφK : ∀ p, tsupport (φ p) ⊆ K) (hφ : ContDiff ℝ n fun q : P × E ↦ φ q.1 q.2) :

@@ -14,29 +14,37 @@ import TauCeti.Analysis.Distribution.TestFunction.FourierSeries
 import TauCeti.Analysis.Distribution.TestFunction.Frechet
 import TauCeti.Analysis.Distribution.TestFunction.LineDeriv
 import TauCeti.Analysis.Fourier.ChangeOfVariables
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Test functions cut off by a Fourier atom
 
-Multiplying a complex test function `φ` by the Fourier atom `e_η x = 𝐞 (-⟪x, η⟫)`
-(`TauCeti.fourierAtom`) gives the test function `φ e_η`, written
-`bilinLeftCLM (ContinuousLinearMap.mul ℝ ℂ) (TauCeti.contDiff_fourierAtom η) φ`. Pairing a
-distribution with it is the localized Fourier transform `Distribution.localFourier`. This file
-records the product rule for its directional derivatives,
+Multiplying a complex test function $`\varphi` by the Fourier atom
+$`e_{\eta}(x) = \mathbf{e}(-\langle x, \eta \rangle)` ({name}`TauCeti.fourierAtom`) gives the test
+function $`\varphi e_{\eta}`, written
+{forward_lean (ns := TestFunction)}`bilinLeftCLM (ContinuousLinearMap.mul ℝ ℂ) (TauCeti.contDiff_fourierAtom η) φ`.
+Pairing a
+distribution with it is the localized Fourier transform
+{name (scope := "TauCeti.Analysis.Distribution.WaveFrontSet.Basic")}`Distribution.localFourier`.
+This file records the product rule for its directional derivatives,
 
-`∂_v (φ e_η) = (∂_v φ) e_η - 2πi ⟪v, η⟫ φ e_η`,
+$`\partial_v (\varphi e_{\eta}) = (\partial_v \varphi) e_{\eta} - 2\pi i \langle v, \eta \rangle \varphi e_{\eta}`,
 
-and, viewing `φ e_η` as a Schwartz function, that modulation is translation in frequency:
-the Fourier transform of `φ e_η` is `𝓕 φ (· + η)`.
+and, viewing $`\varphi e_{\eta}` as a Schwartz function, that modulation is translation in
+frequency: the Fourier transform of $`\varphi e_{\eta}` is $`\mathcal{F} \varphi (\cdot + \eta)`.
 
 ## Main declarations
 
-* `TestFunction.lineDerivOp_bilinLeftCLM_fourierAtom`: the directional derivative of `φ e_η`.
-* `TestFunction.exists_forall_norm_iteratedFDeriv_bilinLeftCLM_fourierAtom_le`: the derivatives of
-  `φ e_η` grow at most polynomially in `η`.
-* `TestFunction.fourierAtomMulSchwartzMap`: `φ e_η` as a Schwartz function.
-* `TestFunction.fourier_fourierAtomMulSchwartzMap`, `TestFunction.fourier_bilinLeftCLM_fourierAtom`:
-  the Fourier transform of `φ e_η` is `𝓕 φ (· + η)`.
+* {forward}`TestFunction.lineDerivOp_bilinLeftCLM_fourierAtom`: the directional derivative of
+  $`\varphi e_{\eta}`.
+* {forward}`TestFunction.exists_forall_norm_iteratedFDeriv_bilinLeftCLM_fourierAtom_le`: the
+  derivatives of $`\varphi e_{\eta}` grow at most polynomially in $`\eta`.
+* {forward}`TestFunction.fourierAtomMulSchwartzMap`: $`\varphi e_{\eta}` as a Schwartz function.
+* {forward}`TestFunction.fourier_fourierAtomMulSchwartzMap`,
+  {forward}`TestFunction.fourier_bilinLeftCLM_fourierAtom`: the Fourier transform of
+  $`\varphi e_{\eta}` is $`\mathcal{F} \varphi (\cdot + \eta)`.
 -/
 
 public section
@@ -50,8 +58,10 @@ namespace TestFunction
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {Ω : Opens E}
 
-/-- **The product rule for a test function cut off by a Fourier atom.** For
-`e_η x = 𝐞 (-⟪x, η⟫)`, `∂_v (φ e_η) = (∂_v φ) e_η - 2πi ⟪v, η⟫ φ e_η`. -/
+/-- *The product rule for a test function cut off by a Fourier atom.* For
+$`e_{\eta}(x) = \mathbf{e}(-\langle x, \eta \rangle)`,
+$`\partial_v (\varphi e_{\eta}) = (\partial_v \varphi) e_{\eta} - 2\pi i \langle v, \eta \rangle \varphi e_{\eta}`.
+-/
 theorem lineDerivOp_bilinLeftCLM_fourierAtom (φ : 𝓓(Ω, ℂ)) (v η : E) :
     ∂_{v} (bilinLeftCLM (ContinuousLinearMap.mul ℝ ℂ) (TauCeti.contDiff_fourierAtom η) φ) =
       bilinLeftCLM (ContinuousLinearMap.mul ℝ ℂ) (TauCeti.contDiff_fourierAtom η) (∂_{v} φ) -
@@ -76,8 +86,8 @@ theorem lineDerivOp_bilinLeftCLM_fourierAtom (φ : 𝓓(Ω, ℂ)) (v η : E) :
   simp [TauCeti.fourierAtom_eq_fourierChar, -TauCeti.fourierAtom_apply, hL, real_inner_comm v η]
   ring
 
-/-- The derivatives of order at most `r` of the modulated cutoffs `g e_ζ` grow at most polynomially
-in the frequency `ζ`, with a constant independent of `ζ`. -/
+/-- The derivatives of order at most {lean}`r` of the modulated cutoffs $`g e_{\zeta}` grow at most
+polynomially in the frequency $`\zeta`, with a constant independent of $`\zeta`. -/
 theorem exists_forall_norm_iteratedFDeriv_bilinLeftCLM_fourierAtom_le (g : 𝓓(Ω, ℂ))
     (r : ℕ) : ∃ A : ℝ, 0 ≤ A ∧ ∀ ζ : E, ∀ i ≤ r, ∀ y, ‖iteratedFDeriv ℝ i
       (bilinLeftCLM (ContinuousLinearMap.mul ℝ ℂ) (TauCeti.contDiff_fourierAtom ζ) g) y‖ ≤
@@ -112,9 +122,10 @@ theorem exists_forall_norm_iteratedFDeriv_bilinLeftCLM_fourierAtom_le (g : 𝓓(
         gcongr
         · exact le_add_of_nonneg_right (by positivity)
 
-/-- The modulated cutoff `x ↦ φ x e_η x`, the product of `φ` with the Fourier atom
-`e_η x = 𝐞 (-⟪x, η⟫)` (`TauCeti.fourierAtom η`), as a Schwartz function. Pairing a distribution
-with it is the localized Fourier transform `Distribution.localFourier`. -/
+/-- The modulated cutoff $`x \mapsto \varphi x e_{\eta} x`, the product of {lean}`φ` with the
+Fourier atom $`e_{\eta}(x) = \mathbf{e}(-\langle x, \eta \rangle)` ({lean}`TauCeti.fourierAtom η`),
+as a Schwartz function. Pairing a distribution with it is the localized Fourier transform
+{name (scope := "TauCeti.Analysis.Distribution.WaveFrontSet.Basic")}`Distribution.localFourier`. -/
 def fourierAtomMulSchwartzMap (φ : 𝓓(Ω, ℂ)) (η : E) : 𝓢(E, ℂ) :=
   toSchwartzMapCLM ℂ (bilinLeftCLM (ContinuousLinearMap.mul ℝ ℂ) (TauCeti.contDiff_fourierAtom η) φ)
 
@@ -123,8 +134,8 @@ theorem fourierAtomMulSchwartzMap_apply (φ : 𝓓(Ω, ℂ)) (η x : E) :
     φ.fourierAtomMulSchwartzMap η x = φ x * TauCeti.fourierAtom η x := by
   simp [fourierAtomMulSchwartzMap, bilinLeftCLM_apply]
 
-/-- **Modulation is translation in frequency.** The Fourier transform of `φ e_η` is
-`ξ ↦ 𝓕 φ (ξ + η)`. -/
+/-- *Modulation is translation in frequency.* The Fourier transform of $`\varphi e_{\eta}` is
+$`\xi \mapsto \mathcal{F} \varphi (\xi + \eta)`. -/
 theorem fourier_fourierAtomMulSchwartzMap [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
     (φ : 𝓓(Ω, ℂ)) (η ξ : E) :
     𝓕 (φ.fourierAtomMulSchwartzMap η) ξ = 𝓕 (toSchwartzMapCLM ℂ φ) (ξ + η) := by
@@ -135,8 +146,8 @@ theorem fourier_fourierAtomMulSchwartzMap [FiniteDimensional ℝ E] [MeasurableS
   rw [SchwartzMap.fourier_coe, hmod, TauCeti.fourier_fourierChar_smul, sub_neg_eq_add,
     SchwartzMap.fourier_coe]
 
-/-- **Modulation is translation in frequency**, for the function underlying `φ e_η`: its Fourier
-transform is `ξ ↦ 𝓕 φ (ξ + η)`. -/
+/-- *Modulation is translation in frequency*, for the function underlying $`\varphi e_{\eta}`: its
+Fourier transform is $`\xi \mapsto \mathcal{F} \varphi (\xi + \eta)`. -/
 theorem fourier_bilinLeftCLM_fourierAtom [FiniteDimensional ℝ E] [MeasurableSpace E]
     [BorelSpace E] (φ : 𝓓(Ω, ℂ)) (η ξ : E) :
     𝓕 (bilinLeftCLM (ContinuousLinearMap.mul ℝ ℂ) (TauCeti.contDiff_fourierAtom η) φ : E → ℂ) ξ =

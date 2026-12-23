@@ -10,30 +10,34 @@ public import Mathlib.Analysis.Convex.Function
 import TauCeti.Analysis.Calculus.FDeriv.Pi.Basic
 import TauCeti.Analysis.Convex.Strong
 import TauCeti.LinearAlgebra.Pi.Swap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Partial derivatives of symmetric concave functions
 
-Let `Γ ⊆ ℝⁿ` be invariant under permutations of the coordinates and let `f : ℝⁿ → ℝ` be concave
-and symmetric on `Γ`. Comparing `f(μ)` with `f` at the transposition of two coordinates of
-`μ ∈ Γ` through the tangent inequality shows that the partial derivatives of `f` are ordered
-opposite to the coordinates: `∂ᵢ f(μ) ≤ ∂ⱼ f(μ)` whenever `μⱼ < μᵢ`. If `f` is symmetric on all of
-`ℝⁿ`, partial derivatives in tied coordinates agree as well, so at an antitone point `μ` the
-partial derivatives `k ↦ ∂ₖ f(μ)` are nondecreasing.
+Let $`\Gamma \subseteq \mathbb{R}^n` be invariant under permutations of the coordinates and let
+$`f : \mathbb{R}^n \to \mathbb{R}` be concave and symmetric on $`\Gamma`. Comparing $`f(\mu)` with
+$`f` at the transposition of two coordinates of $`\mu \in \Gamma` through the tangent inequality
+shows that the partial derivatives of $`f` are ordered opposite to the coordinates:
+$`\partial_i f(\mu) \le \partial_j f(\mu)` whenever $`\mu_j < \mu_i`. If $`f` is symmetric on all of
+$`\mathbb{R}^n`, partial derivatives in tied coordinates agree as well, so at an antitone point
+$`\mu` the partial derivatives $`k \mapsto \partial_k f(\mu)` are nondecreasing.
 
 This is the step of Spruck's proof of the concavity of spectral functions that orders the
-gradient of `f` at a sorted eigenvalue vector.
+gradient of $`f` at a sorted eigenvalue vector.
 
 ## Main results
 
-* `ConcaveOn.fderiv_apply_single_le_of_lt`: the partial derivatives of a symmetric concave
+* {forward}`ConcaveOn.fderiv_apply_single_le_of_lt`: the partial derivatives of a symmetric concave
   function are ordered opposite to the coordinates.
-* `ConcaveOn.monotone_fderiv_apply_single`: at an antitone point they are nondecreasing.
+* {forward}`ConcaveOn.monotone_fderiv_apply_single`: at an antitone point they are nondecreasing.
 
 ## References
 
-* J. Spruck, *Geometric aspects of the theory of fully nonlinear elliptic equations*, in *Global
-  theory of minimal surfaces*, Clay Math. Proc. **2** (2005), 283–309, Theorem 1.4.
+* J. Spruck, _Geometric aspects of the theory of fully nonlinear elliptic equations_, in *Global
+  theory of minimal surfaces*, Clay Math. Proc. *2* (2005), 283–309, Theorem 1.4.
 -/
 
 public section
@@ -42,10 +46,11 @@ open TauCeti
 
 variable {ι : Type*} [Finite ι] [DecidableEq ι] {Γ : Set (ι → ℝ)} {f : (ι → ℝ) → ℝ}
 
-/-- **Partial derivatives of a symmetric concave function are ordered opposite to the
-coordinates.** Let `Γ` be invariant under permutations of the coordinates and `f` concave and
-symmetric on `Γ`. If `μ ∈ Γ` and `μⱼ < μᵢ`, then `∂ᵢ f(μ) ≤ ∂ⱼ f(μ)`. Where `f` is not
-differentiable at `μ` both sides are `0`. -/
+/-- *Partial derivatives of a symmetric concave function are ordered opposite to the coordinates.*
+Let {lean}`Γ` be invariant under permutations of the coordinates and {lean}`f` concave and symmetric
+on {lean}`Γ`. If $`\mu \in \Gamma` and $`\mu_j < \mu_i`, then
+$`\partial_i f(\mu) \le \partial_j f(\mu)`. Where {lean}`f` is not differentiable at {lean}`μ` both
+sides are $`0`. -/
 theorem ConcaveOn.fderiv_apply_single_le_of_lt (hf : ConcaveOn ℝ Γ f)
     (hΓσ : ∀ σ : Equiv.Perm ι, ∀ μ ∈ Γ, μ ∘ σ ∈ Γ)
     (hfσ : ∀ σ : Equiv.Perm ι, ∀ μ ∈ Γ, f (μ ∘ σ) = f μ) {μ : ι → ℝ} (hμ : μ ∈ Γ)
@@ -63,10 +68,11 @@ theorem ConcaveOn.fderiv_apply_single_le_of_lt (hf : ConcaveOn ℝ Γ f)
   simp only [neg_apply, map_neg, map_smul, map_sub, smul_eq_mul] at ht
   nlinarith
 
-/-- **The partial derivatives of a symmetric concave function at an antitone point are
-nondecreasing.** Let `Γ ⊆ ℝⁿ` be invariant under permutations of the coordinates, and let `f` be
-symmetric on all of `ℝⁿ` and concave on `Γ`. If `μ ∈ Γ` is antitone, then `k ↦ ∂ₖ f(μ)` is
-monotone. Symmetry off `Γ` is needed for the coordinates where `μ` is tied. -/
+/-- *The partial derivatives of a symmetric concave function at an antitone point are
+nondecreasing.* Let $`\Gamma \subseteq \mathbb{R}^n` be invariant under permutations of the
+coordinates, and let {lean}`f` be symmetric on all of $`\mathbb{R}^n` and concave on {lean}`Γ`. If
+$`\mu \in \Gamma` is antitone, then $`k \mapsto \partial_k f(\mu)` is monotone. Symmetry off
+{lean}`Γ` is needed for the coordinates where {lean}`μ` is tied. -/
 theorem ConcaveOn.monotone_fderiv_apply_single [Preorder ι] (hf : ConcaveOn ℝ Γ f)
     (hΓσ : ∀ σ : Equiv.Perm ι, ∀ μ ∈ Γ, μ ∘ σ ∈ Γ)
     (hfσ : ∀ σ : Equiv.Perm ι, ∀ μ, f (μ ∘ σ) = f μ) {μ : ι → ℝ} (hμ : μ ∈ Γ)

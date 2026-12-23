@@ -7,31 +7,34 @@ module
 
 public import Mathlib.Analysis.Distribution.ContDiffMapSupportedIn
 import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic facts about functions supported in a compact set
 
-Elementary properties of the space `𝓓^{n}_{K}(E, F)` of `C^n` functions `E → F` supported in a
-compact set `K`.
+Elementary properties of the space $`\mathcal{D}^n_K(E, F)` of $`C^n` functions $`E \to F` supported
+in a compact set $`K`.
 
 ## Main results
 
-* `ContDiffMapSupportedIn.differentiable`: for `1 ≤ n`, the elements of `𝓓^{n}_{K}(E, F)` are
-  differentiable.
-* `ContDiffMapSupportedIn.eq_zero_of_not_finiteDimensional`: when `E` is infinite-dimensional,
-  `𝓓^{n}_{K}(E, F)` is zero.
-* `ContDiffMapSupportedIn.exists_eqOn_one_of_subset_interior`: any compact subset of the
-  interior of `K` admits a cutoff supported in `K` and equal to one on that subset.
-* `ContDiffMapSupportedIn.structureMapCLM_apply_eq_zero_of_notMem`: the structure maps, that is
-  the derivatives of `f ∈ 𝓓^{n}_{K}(E, F)`, vanish off `K`.
-* `ContDiffMapSupportedIn.isVonNBounded_iff`: bounded sets of `𝓓^{n}_{K}(E, F)` are those with
-  uniformly bounded derivatives of each order at most `n`.
-* `ContDiffMapSupportedIn.supSeminorm_eq_of_scalars`: the `C^k` seminorms over two nontrivially
-  normed fields acting on `F` compatibly with its real structure coincide.
-* `ContDiffMapSupportedIn.supSeminorm_postcompCLM_le`: postcomposition with `T` increases the
-  `C^k` seminorms at most by the factor `‖T‖`.
-* `ContDiffMapSupportedIn.supSeminorm_postcompCLM_le_of_norm_le_one`: in particular a map of norm
-  at most one, such as the real or imaginary part `ℂ →L[ℝ] ℝ`, does not increase them.
+* {forward}`ContDiffMapSupportedIn.differentiable`: for $`1 \le n`, the elements of
+  $`\mathcal{D}^n_K(E, F)` are differentiable.
+* {forward}`ContDiffMapSupportedIn.eq_zero_of_not_finiteDimensional`: when $`E` is
+  infinite-dimensional, $`\mathcal{D}^n_K(E, F)` is zero.
+* {forward}`ContDiffMapSupportedIn.exists_eqOn_one_of_subset_interior`: any compact subset of the
+  interior of $`K` admits a cutoff supported in $`K` and equal to one on that subset.
+* {forward}`ContDiffMapSupportedIn.structureMapCLM_apply_eq_zero_of_notMem`: the structure maps,
+  that is the derivatives of $`f \in \mathcal{D}^n_K(E, F)`, vanish off $`K`.
+* {forward}`ContDiffMapSupportedIn.isVonNBounded_iff`: bounded sets of $`\mathcal{D}^n_K(E, F)` are
+  those with uniformly bounded derivatives of each order at most $`n`.
+* {forward}`ContDiffMapSupportedIn.supSeminorm_eq_of_scalars`: the $`C^k` seminorms over two
+  nontrivially normed fields acting on $`F` compatibly with its real structure coincide.
+* {forward}`ContDiffMapSupportedIn.supSeminorm_postcompCLM_le`: postcomposition with $`T` increases
+  the $`C^k` seminorms at most by the factor $`\|T\|`.
+* {forward}`ContDiffMapSupportedIn.supSeminorm_postcompCLM_le_of_norm_le_one`: in particular a map
+  of norm at most one, such as the real or imaginary part {lean}`ℂ →L[ℝ] ℝ`, does not increase them.
 -/
 
 public section
@@ -44,20 +47,21 @@ namespace ContDiffMapSupportedIn
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
   [NormedSpace ℝ F] {n : ℕ∞} {K : Compacts E}
 
-/-- For `1 ≤ n`, a `C^n` function supported in `K` is differentiable. -/
+/-- For $`1 \le n`, a $`C^n` function supported in {lean}`K` is differentiable. -/
 protected theorem differentiable (hn : 1 ≤ n) (f : 𝓓^{n}_{K}(E, F)) : Differentiable ℝ f :=
   f.contDiff.differentiable (by exact_mod_cast (one_ne_zero.bot_lt.trans_le hn).ne')
 
-/-- When `E` is infinite-dimensional, every function in `𝓓^{n}_{K}(E, F)` is zero, since a
-nonzero continuous function with compact support forces finite dimension (Riesz,
-`HasCompactSupport.eq_zero_or_finiteDimensional`). -/
+/-- When {lean}`E` is infinite-dimensional, every function in $`\mathcal{D}^n_K(E, F)` is zero,
+since a nonzero continuous function with compact support forces finite dimension (Riesz,
+{name}`HasCompactSupport.eq_zero_or_finiteDimensional`). -/
 theorem eq_zero_of_not_finiteDimensional (hE : ¬FiniteDimensional ℝ E)
     (f : 𝓓^{n}_{K}(E, F)) : f = 0 :=
   DFunLike.coe_injective <|
     (f.hasCompactSupport.eq_zero_or_finiteDimensional ℝ f.continuous).resolve_right hE
 
-/-- A compact set `K` in the interior of a compact set `K'` has a `C^n` cutoff supported in `K'`
-and equal to one on `K`. In infinite dimension `K'` has empty interior (Riesz), so `K` is empty. -/
+/-- A compact set {lean}`K` in the interior of a compact set {lean}`K'` has a $`C^n` cutoff
+supported in {lean}`K'` and equal to one on {lean}`K`. In infinite dimension {lean}`K'` has empty
+interior (Riesz), so {lean}`K` is empty. -/
 theorem exists_eqOn_one_of_subset_interior [One F] {K' : Compacts E}
     (h : (K : Set E) ⊆ interior K') : ∃ χ : 𝓓^{n}_{K'}(E, F), Set.EqOn χ 1 K := by
   by_cases hE : FiniteDimensional ℝ E
@@ -74,7 +78,7 @@ theorem exists_eqOn_one_of_subset_interior [One F] {K' : Compacts E}
 
 variable (𝕜 : Type*) [NontriviallyNormedField 𝕜] [NormedSpace 𝕜 F] [SMulCommClass ℝ 𝕜 F]
 
-/-- The structure maps vanish off `K`. -/
+/-- The structure maps vanish off {lean}`K`. -/
 theorem structureMapCLM_apply_eq_zero_of_notMem (i : ℕ) (f : 𝓓^{n}_{K}(E, F)) {x : E}
     (hx : x ∉ K) : structureMapCLM 𝕜 n i f x = 0 := by
   rw [structureMapCLM_apply]
@@ -83,8 +87,8 @@ theorem structureMapCLM_apply_eq_zero_of_notMem (i : ℕ) (f : 𝓓^{n}_{K}(E, F
   · simp
 
 variable {𝕜} in
-/-- A set of functions in `𝓓^{n}_{K}(E, F)` is von Neumann bounded exactly when, for each order
-`i ≤ n`, their derivatives of order `i` are bounded uniformly. -/
+/-- A set of functions in $`\mathcal{D}^n_K(E, F)` is von Neumann bounded exactly when, for each
+order $`i \le n`, their derivatives of order $`i` are bounded uniformly. -/
 theorem isVonNBounded_iff {s : Set 𝓓^{n}_{K}(E, F)} :
     IsVonNBounded 𝕜 s ↔ ∀ i : ℕ, i ≤ n → ∃ R, ∀ f ∈ s, ∀ x, ‖iteratedFDeriv ℝ i f x‖ ≤ R := by
   rw [(ContDiffMapSupportedIn.withSeminorms 𝕜 E F n K).isVonNBounded_iff_seminorm_bounded]
@@ -99,9 +103,9 @@ theorem isVonNBounded_iff {s : Set 𝓓^{n}_{K}(E, F)} :
   · refine ⟨1, one_pos, fun f _ ↦ ?_⟩
     simp [ContDiffMapSupportedIn.seminorm_eq_bot_of_gt 𝕜 (not_le.1 hi)]
 
-/-- The `C^k` seminorms do not depend on the scalar field over which they are considered: they
-coincide for any two nontrivially normed fields `𝕜` and `𝕜'` acting on `F` by actions that commute
-with its real scalar action. -/
+/-- The $`C^k` seminorms do not depend on the scalar field over which they are considered: they
+coincide for any two nontrivially normed fields {lean}`𝕜` and {lean}`𝕜'` acting on {lean}`F` by
+actions that commute with its real scalar action. -/
 theorem supSeminorm_eq_of_scalars (𝕜' : Type*) [NontriviallyNormedField 𝕜'] [NormedSpace 𝕜' F]
     [SMulCommClass ℝ 𝕜' F] (k : ℕ) (f : 𝓓^{n}_{K}(E, F)) :
     ContDiffMapSupportedIn.supSeminorm 𝕜 E F n K k f =
@@ -114,7 +118,8 @@ section Postcomp
 variable {𝕜} {F' : Type*} [NormedAddCommGroup F'] [NormedSpace ℝ F'] [NormedSpace 𝕜 F']
   [SMulCommClass ℝ 𝕜 F']
 
-/-- The `C^k` seminorms grow at most by the factor `‖T‖` under postcomposition with `T`. -/
+/-- The $`C^k` seminorms grow at most by the factor $`\|T\|` under postcomposition with {lean}`T`.
+-/
 theorem supSeminorm_postcompCLM_le [LinearMap.CompatibleSMul F F' ℝ 𝕜] (T : F →L[𝕜] F')
     (k : ℕ) (f : 𝓓^{n}_{K}(E, F)) :
     ContDiffMapSupportedIn.supSeminorm 𝕜 E F' n K k (postcompCLM T f) ≤
@@ -122,10 +127,10 @@ theorem supSeminorm_postcompCLM_le [LinearMap.CompatibleSMul F F' ℝ 𝕜] (T :
   Seminorm.finset_sup_apply_le (by positivity) fun _ hi ↦ (seminorm_postcompLM_le 𝕜 T f).trans
     (by gcongr; exact Seminorm.le_finset_sup_apply hi)
 
-/-- Postcomposition with a continuous linear map of norm at most one, such as the real or
-imaginary part `ℂ →L[ℝ] ℝ`, does not increase the `C^k` seminorms. The seminorms of the argument
-may be taken over any nontrivially normed field `𝕜'` acting on `F` by an action that commutes with
-its real scalar action. -/
+/-- Postcomposition with a continuous linear map of norm at most one, such as the real or imaginary
+part {lean}`ℂ →L[ℝ] ℝ`, does not increase the $`C^k` seminorms. The seminorms of the argument may be
+taken over any nontrivially normed field {lean}`𝕜'` acting on {lean}`F` by an action that commutes
+with its real scalar action. -/
 theorem supSeminorm_postcompCLM_le_of_norm_le_one [LinearMap.CompatibleSMul F F' ℝ 𝕜]
     {𝕜' : Type*} [NontriviallyNormedField 𝕜'] [NormedSpace 𝕜' F] [SMulCommClass ℝ 𝕜' F]
     {T : F →L[𝕜] F'} (hT : ‖T‖ ≤ 1) (k : ℕ) (f : 𝓓^{n}_{K}(E, F)) :

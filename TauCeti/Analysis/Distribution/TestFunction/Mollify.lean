@@ -8,39 +8,44 @@ module
 public import TauCeti.Analysis.Calculus.BumpFunction.Normed
 public import TauCeti.Analysis.Distribution.TestFunction.Convolution
 public import TauCeti.Analysis.Distribution.TestFunction.TranslateAverage.Homotopy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mollification of test forms on the whole space
 
-Let `E` be a finite-dimensional real normed space with an additive Haar measure `μ`, and let
-`ρ` be a smooth bump function centred at `0`, normalized to `ρ̂ = ρ.normed μ` of integral one and
-supported in the closed ball of radius `r = ρ.rOut`. Mollification of test forms on `E`,
+Let $`E` be a finite-dimensional real normed space with an additive Haar measure $`\mu`, and let
+$`\rho` be a smooth bump function centred at $`0`, normalized to
+$`\hat{\rho} = \operatorname{normed}(\rho, \mu)` of integral one and supported in the closed ball of
+radius $`r` = {name}`ContDiffBump.rOut` of $`\rho`. Mollification of test forms on $`E`,
 
-`(M ω) x = ∫ ρ̂ y ω (x + y) dμ(y) = (ρ̂ ⋆ ω) x`,
+$`(M\omega)(x) = \int \hat{\rho}(y)\, \omega(x + y)\, d\mu(y) = (\hat{\rho} \star \omega)(x)`,
 
-is the mean of the translates of `ω` against the probability measure `ρ.normedMeasure μ` with
-density `ρ̂`, which is concentrated on `closedBall 0 r`. So it is the continuous linear map
-`TestFunction.translationMeanCLM` of that measure on the LF space of test forms
-(`TestFunction.mollifyCLM`). It commutes with the exterior derivative, does not increase sup norms,
-and converges to the identity as the bump shrinks.
+is the mean of the translates of $`\omega` against the probability measure $`\hat{\rho} \cdot \mu`
+with density $`\hat{\rho}`, which is concentrated on $`\operatorname{closedBall}(0, r)`. So it is
+the continuous linear map {name}`TestFunction.translationMeanCLM` of that measure on the LF space of
+test forms ({forward}`TestFunction.mollifyCLM`). It commutes with the exterior derivative, does not
+increase sup norms, and converges to the identity as the bump shrinks.
 
-The averaged straight-line homotopy operator `TestFunction.translationHomotopyCLM` of the same
-measure relates `M` to the identity, and precomposing currents with `M` mollifies currents, see
-`TauCeti.Analysis.Distribution.Flat.Mollify`.
+The averaged straight-line homotopy operator {name}`TestFunction.translationHomotopyCLM` of the same
+measure relates $`M` to the identity, and precomposing currents with $`M` mollifies currents, see
+{module -checked}`TauCeti.Analysis.Distribution.Flat.Mollify`.
 
 ## Main declarations
 
-* `TestFunction.mollifyCLM`: mollification of test functions on `E`, equal to the mean of
-  translates `TestFunction.mollifyCLM_eq_translationMeanCLM`, with
-  `TestFunction.mollifyCLM_apply_eq_integral` giving it as an average of translates and
-  `TestFunction.mollifyCLM_apply` identifying it with the convolution `ρ̂ ⋆ ω`.
-* `TestFunction.tsupport_mollifyCLM_subset`: the support of `M φ`.
-* `TestFunction.tendsto_mollifyCLM`: `M φ → φ` as the bump shrinks.
-* `TestFunction.extDerivCLM_comp_mollifyCLM`: `d ∘ M = M ∘ d`.
+* {forward}`TestFunction.mollifyCLM`: mollification of test functions on $`E`, equal to the mean of
+  translates {forward}`TestFunction.mollifyCLM_eq_translationMeanCLM`, with
+  {forward}`TestFunction.mollifyCLM_apply_eq_integral` giving it as an average of translates and
+  {forward}`TestFunction.mollifyCLM_apply` identifying it with the convolution
+  $`\hat{\rho} \star \omega`.
+* {forward}`TestFunction.tsupport_mollifyCLM_subset`: the support of $`M \varphi`.
+* {forward}`TestFunction.tendsto_mollifyCLM`: $`M \varphi \to \varphi` as the bump shrinks.
+* {forward}`TestFunction.extDerivCLM_comp_mollifyCLM`: $`d \circ M = M \circ d`.
 
 ## References
 
-* H. Federer, *Geometric Measure Theory*, §4.1 (regularization by convolution).
+* H. Federer, _Geometric Measure Theory_, §4.1 (regularization by convolution).
 -/
 
 public section
@@ -56,21 +61,26 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddComm
   [NormedSpace ℝ F] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] (μ : Measure E)
   [μ.IsAddHaarMeasure] (ρ : ContDiffBump (0 : E))
 
-/-- **Mollification** of test functions on `E` by the normalized bump `ρ̂ = ρ.normed μ`:
-`(M φ) x = ∫ ρ̂ y φ (x + y) dμ(y)`, which is the convolution `ρ̂ ⋆ φ`, see
-`TestFunction.mollifyCLM_apply`. It is the mean of the translates of `φ` against the probability
-measure `ρ.normedMeasure μ`. Precomposing a current with it mollifies the current. -/
+/-- *Mollification* of test functions on {lean}`E` by the normalized bump $`\hat{\rho}`, the
+normalization {name}`ContDiffBump.normed` of $`\rho` with respect to $`\mu`:
+$`(M\varphi)(x) = \int \hat{\rho}(y)\, \varphi(x + y)\, d\mu(y)`, which is the convolution
+$`\hat{\rho} \star \varphi`, see {forward}`TestFunction.mollifyCLM_apply`. It is the mean of the
+translates of $`\varphi` against the probability measure {lean}`ρ.normedMeasure μ`. Precomposing a
+current with it mollifies the current.
+-/
 def mollifyCLM : 𝓓((⊤ : Opens E), F) →L[ℝ] 𝓓((⊤ : Opens E), F) :=
   translationMeanCLM (ρ.normedMeasure μ) (ρ.ae_mem_closedBall_normedMeasure μ) (subset_univ _)
 
-/-- Mollification is the mean of translates against the probability measure with density `ρ̂`. -/
+/-- Mollification is the mean of translates against the probability measure with density
+$`\hat{\rho}`. -/
 theorem mollifyCLM_eq_translationMeanCLM :
     (mollifyCLM μ ρ : 𝓓((⊤ : Opens E), F) →L[ℝ] _) =
       translationMeanCLM (ρ.normedMeasure μ) (ρ.ae_mem_closedBall_normedMeasure μ)
         (subset_univ _) := by
   rw [mollifyCLM]
 
-/-- Mollification at a point, as the average of translates: `(M φ) x = ∫ ρ̂ y φ (x + y) dμ(y)`. -/
+/-- Mollification at a point, as the average of translates:
+$`(M\varphi)(x) = \int \hat{\rho}(y)\, \varphi(x + y)\, d\mu(y)`. -/
 theorem mollifyCLM_apply_eq_integral (φ : 𝓓((⊤ : Opens E), F)) (x : E) :
     mollifyCLM μ ρ φ x = ∫ y, ρ.normed μ y • φ (x + y) ∂μ := by
   rw [mollifyCLM, translationMeanCLM_apply, ρ.integral_normedMeasure]
@@ -81,19 +91,19 @@ theorem mollifyCLM_apply (φ : 𝓓((⊤ : Opens E), F)) (x : E) :
   rw [mollifyCLM_apply_eq_integral, convolution_def, ← integral_neg_eq_self]
   simp [ρ.normed_neg, sub_eq_add_neg]
 
-/-- On the whole space, mollification agrees with `TestFunction.mollify`. -/
+/-- On the whole space, mollification agrees with {name}`TestFunction.mollify`. -/
 theorem mollifyCLM_eq_mollify (φ : 𝓓((⊤ : Opens E), F)) :
     mollifyCLM μ ρ φ = mollify φ μ ρ (subset_univ _) := by
   ext x
   rw [mollifyCLM_apply, mollify_apply]
 
-/-- A bound `C` on the values of `φ` bounds its mollification. -/
+/-- A bound {lean}`C` on the values of {lean}`φ` bounds its mollification. -/
 theorem norm_mollifyCLM_apply_le (φ : 𝓓((⊤ : Opens E), F)) {C : ℝ} (hC : ∀ y, ‖φ y‖ ≤ C)
     (x : E) : ‖mollifyCLM μ ρ φ x‖ ≤ C := by
   rw [mollifyCLM_eq_translationMeanCLM]
   exact (norm_translationMeanCLM_apply_le φ hC x).trans_eq (by simp)
 
-/-- Mollification enlarges supports by at most `r = ρ.rOut`. -/
+/-- Mollification enlarges supports by at most $`r` = {name}`ContDiffBump.rOut` of $`\rho`. -/
 theorem tsupport_mollifyCLM_subset (φ : 𝓓((⊤ : Opens E), F)) :
     tsupport (mollifyCLM μ ρ φ) ⊆ tsupport φ + closedBall (0 : E) ρ.rOut :=
   tsupport_translationMeanCLM_subset φ
@@ -106,7 +116,7 @@ theorem tendsto_mollifyCLM {ι : Type*} {l : Filter ι} [CompleteSpace F]
   simp only [mollifyCLM_eq_mollify]
   exact tendsto_mollify φ μ hρ fun _ ↦ subset_univ _
 
-/-- **Mollification commutes with the exterior derivative**: `d ∘ M = M ∘ d`. -/
+/-- *Mollification commutes with the exterior derivative*: $`d \circ M = M \circ d`. -/
 theorem extDerivCLM_comp_mollifyCLM [CompleteSpace F] {m : ℕ} :
     (extDerivCLM ∘L mollifyCLM μ ρ : 𝓓((⊤ : Opens E), E [⋀^Fin m]→L[ℝ] F) →L[ℝ] _) =
       mollifyCLM μ ρ ∘L extDerivCLM := by

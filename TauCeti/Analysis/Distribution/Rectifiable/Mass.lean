@@ -11,41 +11,50 @@ import TauCeti.Analysis.Distribution.TestFunction.NormDuality
 import TauCeti.Analysis.InnerProductSpace.ExteriorPower.Basic
 -- Supplies the extended norm on the operator space `(V [⋀^Fin k]→L[ℝ] ℝ) →L[ℝ] ℝ`.
 import TauCeti.Analysis.Normed.Operator.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The mass of the current of an oriented set with multiplicity
 
-Let `V` be a finite-dimensional real inner product space, `Ω` an open subset, `θ : V → ℝ` a
-multiplicity locally integrable on `Ω` for `μHE[k]`, and `τ : V → Fin k → V` measurable
-orientation frames, orthonormal wherever `θ` does not vanish. The mass of the frame current
-`ω ↦ ∫ θ(x) ω_x(τ(x)) dμHE[k](x)` on an open set `U` is the integral of the absolute multiplicity
-over `U ∩ Ω`:
+Let $`V` be a finite-dimensional real inner product space, $`\Omega` an open subset,
+$`\theta : V \to \mathbb{R}` a multiplicity locally integrable on $`\Omega` for
+$`\mu\mathrm{HE}[k]`, and $`\tau : V \to \operatorname{Fin}(k) \to V` measurable orientation frames,
+orthonormal wherever $`\theta` does not vanish. The mass of the frame current
+$`\omega \mapsto \int \theta(x)\, \omega_x(\tau(x))\, d\mu\mathrm{HE}[k](x)` on an open set $`U` is
+the integral of the absolute multiplicity over $`U \cap \Omega`:
 
-`localMass (frameCurrent θ τ) U = ∫⁻ x in U ∩ Ω, |θ x| dμHE[k]`
+$`\operatorname{localMass}(\operatorname{frameCurrent}(\theta, \tau), U) = \int^{-}_{U \cap \Omega} |\theta(x)| \, d\mu\mathrm{HE}[k](x)`
 
-(`Distribution.localMass_frameCurrent`), and its mass is `∫_Ω |θ| dμHE[k]`
-(`Distribution.mass_frameCurrent`): the mass measure of `θ μHE[k] ∧ ξ` is `|θ| μHE[k]`.
+({forward}`Distribution.localMass_frameCurrent`), and its mass is
+$`\int_\Omega |\theta| \, d\mu\mathrm{HE}[k]` ({forward}`Distribution.mass_frameCurrent`): the mass
+measure of $`\theta\, \mu\mathrm{HE}[k] \wedge \xi` is $`|\theta|\, \mu\mathrm{HE}[k]`.
 
-The bound `≤` is `Distribution.localMass_frameCurrent_le`. For the reverse bound, the current is
-the integral of the field of functionals `G x : ω ↦ θ(x) ω(τ(x))` on forms, of norm `|θ(x)|`,
-and the norm is attained at the form `sign θ(x) ⟪τ₁(x) ∧ ⋯ ∧ τₖ(x), ·⟫` of comass one. The
-duality `MeasureTheory.LocallyIntegrableOn.exists_contDiff_lt_ofReal_integral_apply`, which
-holds for every measure, in particular for `μHE[k]`, which is not locally finite when
-`k < dim V`, then produces test forms supported in `U ∩ Ω` whose pairings approach
-`∫_{U ∩ Ω} |θ| dμHE[k]`.
+The bound $`\le` is {name}`Distribution.localMass_frameCurrent_le`. For the reverse bound, the
+current is the integral of the field of functionals
+$`G x : \omega \mapsto \theta(x) \omega(\tau(x))` on forms, of norm $`|\theta(x)|`, and the norm is
+attained at the form
+$`\operatorname{sign}\theta(x) \langle \tau_1(x) \wedge \cdots \wedge \tau_k(x), \cdot \rangle` of
+comass one. The duality
+{name}`MeasureTheory.LocallyIntegrableOn.exists_contDiff_lt_ofReal_integral_apply`, which holds for
+every measure, in particular for $`\mu\mathrm{HE}[k]`, which is not locally finite when
+$`k < \dim V`, then produces test forms supported in $`U \cap \Omega` whose pairings approach
+$`\int_{U \cap \Omega} |\theta| \, d\mu\mathrm{HE}[k]`.
 
 ## Main declarations
 
-* `Distribution.localMass_frameCurrent`: the local mass on an open set `U` is
-  `∫_{U ∩ Ω} |θ| dμHE[k]`.
-* `Distribution.mass_frameCurrent`: the mass is `∫_Ω |θ| dμHE[k]`.
-* `Distribution.ae_eq_zero_off_dsupport_frameCurrent`: the multiplicity vanishes almost
+* {forward}`Distribution.localMass_frameCurrent`: the local mass on an open set $`U` is
+  $`\int_{U \cap \Omega} |\theta| \, d\mu\mathrm{HE}[k]`.
+* {forward}`Distribution.mass_frameCurrent`: the mass is
+  $`\int_\Omega |\theta| \, d\mu\mathrm{HE}[k]`.
+* {forward}`Distribution.ae_eq_zero_off_dsupport_frameCurrent`: the multiplicity vanishes almost
   everywhere in the open domain outside the distributional support.
 
 ## References
 
-* L. Simon, *Introduction to Geometric Measure Theory*, Chapter 6, §3 (integer multiplicity
-  rectifiable currents `τ(M, θ, ξ)` and their mass).
+* L. Simon, _Introduction to Geometric Measure Theory_, Chapter 6, §3 (integer multiplicity
+  rectifiable currents $`\tau(M, \theta, \xi)` and their mass).
 -/
 
 public section
@@ -60,8 +69,8 @@ namespace Distribution
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   [MeasurableSpace V] [BorelSpace V] {Ω : Opens V} {n : ℕ∞} {k : ℕ}
 
-/-- The functional `ω ↦ θ(x) ω(τ(x))` on forms whose integral against `μHE[k]` is the frame
-current. -/
+/-- The functional $`\omega \mapsto \theta(x) \omega(\tau(x))` on forms whose integral against
+$`\mu\mathrm{HE}[k]` is the frame current. -/
 private def frameFunctional (θ : V → ℝ) (τ : V → Fin k → V) (x : V) :
     (V [⋀^Fin k]→L[ℝ] ℝ) →L[ℝ] ℝ :=
   formVectorPairing.flip (frameDensity θ τ x)
@@ -82,8 +91,9 @@ private theorem frameFunctional_eq_smul (θ : V → ℝ) (τ : V → Fin k → V
     frameFunctional θ τ x = θ x • formDualEquiv ℝ V k (ιMulti ℝ k (τ x)) := by
   rw [frameFunctional_eq_formDualEquiv, frameDensity_apply, map_smul]
 
-/-- The frame functional is locally integrable on `Ω`: it is the frame density composed with the
-continuous linear map `exteriorPower.formVectorPairing.flip`. -/
+/-- The frame functional is locally integrable on {lean}`Ω`: it is the frame density composed with
+the continuous linear map {name}`ContinuousLinearMap.flip` of
+{name}`exteriorPower.formVectorPairing`. -/
 private theorem locallyIntegrableOn_frameFunctional {θ : V → ℝ} {τ : V → Fin k → V}
     (hθ : LocallyIntegrableOn θ Ω μHE[k]) (hτ : Measurable τ)
     (hτo : ∀ x, θ x ≠ 0 → Orthonormal ℝ (τ x)) :
@@ -97,8 +107,9 @@ private theorem locallyIntegrableOn_frameFunctional {θ : V → ℝ} {τ : V →
   · rw [frameFunctional_eq_formDualEquiv]
     exact norm_formDualEquiv_le _
 
-/-- The form `sign θ(x) ⟪τ₁(x) ∧ ⋯ ∧ τₖ(x), ·⟫`, which attains the norm of the frame
-functional. -/
+/-- The form
+$`\operatorname{sign}\theta(x) \langle \tau_1(x) \wedge \cdots \wedge \tau_k(x), \cdot \rangle`,
+which attains the norm of the frame functional. -/
 private def frameNormingForm (θ : V → ℝ) (τ : V → Fin k → V) (x : V) : V [⋀^Fin k]→L[ℝ] ℝ :=
   |θ x|⁻¹ • TauCeti.alternatingFormEquiv V k (frameDensity θ τ x)
 
@@ -123,7 +134,7 @@ private theorem frameFunctional_frameNormingForm {θ : V → ℝ} {τ : V → Fi
   exact (sq_abs _).symm
 
 omit [MeasurableSpace V] [BorelSpace V] in
-/-- At an orthonormal frame, the frame functional has norm `|θ(x)|`. -/
+/-- At an orthonormal frame, the frame functional has norm $`|\theta(x)|`. -/
 private theorem norm_frameFunctional {θ : V → ℝ} {τ : V → Fin k → V} {x : V}
     (hx : θ x ≠ 0 → Orthonormal ℝ (τ x)) : ‖frameFunctional θ τ x‖ = |θ x| := by
   by_cases hθ : θ x = 0
@@ -141,9 +152,9 @@ private theorem norm_frameFunctional {θ : V → ℝ} {τ : V → Fin k → V} {
           mul_le_of_le_one_right (frameFunctional θ τ x).opNorm_nonneg
             (norm_frameNormingForm_le hx)
 
-/-- **The mass of a frame current.** For a multiplicity `θ` locally integrable on `Ω` and
-measurable frames `τ`, orthonormal where `θ` does not vanish, the local mass of the frame current
-on an open set `U` is `∫_{U ∩ Ω} |θ| dμHE[k]`. -/
+/-- *The mass of a frame current.* For a multiplicity {lean}`θ` locally integrable on {lean}`Ω` and
+measurable frames {lean}`τ`, orthonormal where {lean}`θ` does not vanish, the local mass of the
+frame current on an open set {lean}`U` is $`\int_{U \cap \Omega} |\theta| \, d\mu\mathrm{HE}[k]`. -/
 theorem localMass_frameCurrent {θ : V → ℝ} {τ : V → Fin k → V}
     (hθ : LocallyIntegrableOn θ Ω μHE[k]) (hτ : Measurable τ)
     (hτo : ∀ x, θ x ≠ 0 → Orthonormal ℝ (τ x)) {U : Set V} (hU : IsOpen U) :
@@ -178,8 +189,9 @@ theorem localMass_frameCurrent {θ : V → ℝ} {τ : V → Fin k → V}
   rw [← hΦ, ← Real.eNorm_eq_ofReal_abs]
   exact enorm_le_localMass (by simpa [Φ] using hψW.trans inter_subset_left) hψ1
 
-/-- **The mass of a frame current** is `∫_Ω |θ| dμHE[k]`, for a multiplicity `θ` locally
-integrable on `Ω` and measurable frames `τ`, orthonormal where `θ` does not vanish. -/
+/-- *The mass of a frame current* is $`\int_\Omega |\theta| \, d\mu\mathrm{HE}[k]`, for a
+multiplicity {lean}`θ` locally integrable on {lean}`Ω` and measurable frames {lean}`τ`, orthonormal
+where {lean}`θ` does not vanish. -/
 theorem mass_frameCurrent {θ : V → ℝ} {τ : V → Fin k → V}
     (hθ : LocallyIntegrableOn θ Ω μHE[k]) (hτ : Measurable τ)
     (hτo : ∀ x, θ x ≠ 0 → Orthonormal ℝ (τ x)) :

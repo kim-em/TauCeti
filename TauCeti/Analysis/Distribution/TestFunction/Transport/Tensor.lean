@@ -7,15 +7,18 @@ module
 
 public import TauCeti.Analysis.Distribution.TestFunction.LinearEquiv
 public import TauCeti.Analysis.Distribution.TestFunction.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transport of tensor products of test functions
 
 Transport of test functions along continuous linear equivalences
-(`ContinuousLinearEquiv.transportTestFunction`) is compatible with tensor products of
-complex test functions (`TestFunction.tensor`): transport along a product `e₁ × e₂` of continuous
-linear equivalences takes `φ ⊗ ψ` to the tensor product of the transports of `φ` along `e₁` and
-of `ψ` along `e₂`. This reduces statements about tensor products on open sets of
+({name}`ContinuousLinearEquiv.transportTestFunction`) is compatible with tensor products of
+complex test functions ({name}`TestFunction.tensor`): transport along a product
+$`e_1 \times e_2` of continuous linear equivalences takes $`\varphi \otimes \psi` to the tensor
+product of the transports of $`\varphi` along $`e_1` and of $`\psi` along $`e_2`. This reduces statements about tensor products on open sets of
 finite-dimensional spaces to linear coordinates.
 
 The result lives in its own file so that neither the transport file nor the product file has to
@@ -23,7 +26,7 @@ import the other.
 
 ## Main declarations
 
-* `ContinuousLinearEquiv.transportTestFunction_prodCongr_tensor`: transport along a product
+* {forward}`ContinuousLinearEquiv.transportTestFunction_prodCongr_tensor`: transport along a product
   of continuous linear equivalences takes tensor products of complex test functions to tensor
   products.
 -/
@@ -41,8 +44,9 @@ variable {𝕜 E E' D D' : Type*} [NontriviallyNormedField 𝕜] [Algebra ℝ �
   [NormedAddCommGroup D'] [NormedSpace ℝ D'] {n : ℕ∞} {V : Opens E} {Ω : Opens E'} {O : Opens D}
   {O' : Opens D'} {W : Opens (E × D)} {W' : Opens (E' × D')}
 
-/-- Transport along a product `e₁ × e₂` of continuous linear equivalences takes the tensor product
-`φ ⊗ ψ` to the tensor product of the transports of `φ` and `ψ`. -/
+/-- Transport along a product $`e_1 \times e_2` of continuous linear equivalences takes the tensor
+product $`\varphi \otimes \psi` to the tensor product of the transports of {lean}`φ` and {lean}`ψ`.
+-/
 theorem transportTestFunction_prodCongr_tensor (e₁ : E ≃L[ℝ] E') (e₂ : D ≃L[ℝ] D')
     (h₁ : MapsTo e₁ V Ω) (h₂ : MapsTo e₂ O O') (h : MapsTo (e₁.prodCongr e₂) W W')
     (hW : (V : Set E) ×ˢ (O : Set D) ⊆ W) (hW' : (Ω : Set E') ×ˢ (O' : Set D') ⊆ W')

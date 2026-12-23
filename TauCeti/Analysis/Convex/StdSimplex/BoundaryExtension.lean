@@ -10,56 +10,66 @@ public import TauCeti.Analysis.Convex.StdSimplex.Boundary
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import TauCeti.Algebra.Order.Field.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rational extension of boundary data into the standard simplex
 
-Let `Δ` be the standard simplex, the set of weight vectors of `Convexity.StdSimplex ℝ ι`, and
-`∂Δ` its relative boundary, the points of `Δ` with some vanishing coordinate
-(`TauCeti.stdSimplexBoundary`). Given a function `g` on `∂Δ` and a constant `α`, this file
-extends `g` to `Δ` by an explicit rational formula in the barycentric coordinates. On the open
-simplex the extension is the weighted average
+Let $`\Delta` be the standard simplex, the set of weight vectors of
+{forward_lean}`Convexity.StdSimplex ℝ ι`, and $`\partial\Delta` its relative boundary, the points of
+$`\Delta` with some vanishing coordinate ({name}`TauCeti.stdSimplexBoundary`). Given a function $`g`
+on $`\partial\Delta` and a constant $`\alpha`, this file extends $`g` to $`\Delta` by an explicit
+rational formula in the barycentric coordinates. On the open simplex the extension is the weighted
+average
 
-`(w_* * α + ∑ i, w i * g (p i x)) / (w_* + ∑ i, w i)`,
+$`\frac{w_* \alpha + \sum_i w_i \, g(p_i(x))}{w_* + \sum_i w_i}`,
 
-with weights `w i = ∏ j ≠ i, x j` and `w_* = ∏ j, x j`, where `p i` is the central projection
-from the vertex `i` onto the opposite facet (`TauCeti.stdSimplexFacetProjection`)
-(`TauCeti.stdSimplexExtension_eq_weights`). Dividing by `w_*` gives the equivalent form
-`(α + ∑ i, (x i)⁻¹ * g (p i x)) / (1 + ∑ i, (x i)⁻¹)`, which is used as the definition.
+with weights $`w_i = \prod_{j \ne i} x_j` and $`w_* = \prod_j x_j`, where $`p_i` is the central
+projection from the vertex $`i` onto the opposite facet
+({forward}`TauCeti.stdSimplexFacetProjection`) ({forward}`TauCeti.stdSimplexExtension_eq_weights`).
+Dividing by $`w_*` gives the equivalent form
+$`\frac{\alpha + \sum_i x_i^{-1} \, g(p_i(x))}{1 + \sum_i x_i^{-1}}`, which is used as the
+definition.
 
-Near a boundary point the facets through it carry the dominant weights, so the extension
-converges to the prescribed boundary value whenever `g` is continuous there within `∂Δ`, even if
-`g` is discontinuous elsewhere: away from that point only boundedness of `g` is needed. Since
-the weight of `α` is positive in the interior, the extension is strictly monotone in `α` there.
+Near a boundary point the facets through it carry the dominant weights, so the extension converges
+to the prescribed boundary value whenever $`g` is continuous there within $`\partial\Delta`, even if
+$`g` is discontinuous elsewhere: away from that point only boundedness of $`g` is needed. Since the
+weight of $`\alpha` is positive in the interior, the extension is strictly monotone in $`\alpha`
+there.
 
-The second part fills a gap `a ≤ b` over the simplex. Boundary heights `c` with `a ≤ c ≤ b` are
-normalized to `(c - a) / (b - a)`, extended, and rescaled to `a + (b - a) * E`
-(`TauCeti.stdSimplexGapExtension`). This recovers `c` on the boundary, lies strictly inside an
-open gap in the interior when `0 < α < 1`, and is continuous on the closed simplex provided `a`
-and `b` are continuous on the simplex, `c` is continuous on its relative boundary, and the gap
-collapses only on faces of codimension at least two. At a collapsed point the normalized
+The second part fills a gap $`a \le b` over the simplex. Boundary heights $`c` with $`a \le c \le b`
+are normalized to $`(c - a) / (b - a)`, extended, and rescaled to $`a + (b - a) \cdot E`
+({forward}`TauCeti.stdSimplexGapExtension`). This recovers $`c` on the boundary, lies strictly
+inside an open gap in the interior when $`0 < \alpha < 1`, and is continuous on the closed simplex
+provided $`a` and $`b` are continuous on the simplex, $`c` is continuous on its relative boundary,
+and the gap collapses only on faces of codimension at least two. At a collapsed point the normalized
 ratio may have no limit, but it is bounded and the width tends to zero.
 
 Such heights fill the gaps between consecutive section heights over a simplex when a cylindrical
 decomposition is lifted to a triangulation, as in J. Bochnak, M. Coste and M.-F. Roy,
-*Real Algebraic Geometry*, Springer (1998), §9.2. A zero-dimensional simplex is a single point
+_Real Algebraic Geometry_, Springer (1998), §9.2. A zero-dimensional simplex is a single point
 with empty boundary, so there are no boundary data to extend; the order and continuity results
-assume `Nontrivial ι`.
+assume {forward_lean}`Nontrivial ι`.
 
 ## Main results
 
-* `TauCeti.stdSimplexExtension_of_forall_pos`, `TauCeti.stdSimplexExtension_eq_weights`: the
-  interior formula, in reduced and in product-weight form; on the boundary the extension is the
-  prescribed function (`TauCeti.stdSimplexExtension_of_apply_eq_zero`).
-* `TauCeti.stdSimplexExtension_mem_Icc`, `TauCeti.stdSimplexExtension_lt_stdSimplexExtension`:
-  bounds, and strict interior monotonicity in the constant.
-* `TauCeti.continuousWithinAt_stdSimplexExtension_of_apply_eq_zero`: convergence to the
+* {forward}`TauCeti.stdSimplexExtension_of_forall_pos`,
+  {forward}`TauCeti.stdSimplexExtension_eq_weights`: the interior formula, in reduced and in
+  product-weight form; on the boundary the extension is the prescribed function
+  ({forward}`TauCeti.stdSimplexExtension_of_apply_eq_zero`).
+* {forward}`TauCeti.stdSimplexExtension_mem_Icc`,
+  {forward}`TauCeti.stdSimplexExtension_lt_stdSimplexExtension`: bounds, and strict interior
+  monotonicity in the constant.
+* {forward}`TauCeti.continuousWithinAt_stdSimplexExtension_of_apply_eq_zero`: convergence to the
   boundary value at a boundary point where bounded data are continuous.
-* `TauCeti.continuousOn_stdSimplexExtension`: continuous boundary data extend continuously.
-* `TauCeti.stdSimplexGapExtension_mem_Ioo`,
-  `TauCeti.stdSimplexGapExtension_lt_stdSimplexGapExtension`,
-  `TauCeti.continuousOn_stdSimplexGapExtension`: gap heights lie strictly inside an open gap, are
-  strictly ordered by their constants, and are continuous, also at collapsed boundary points.
+* {forward}`TauCeti.continuousOn_stdSimplexExtension`: continuous boundary data extend continuously.
+* {forward}`TauCeti.stdSimplexGapExtension_mem_Ioo`,
+  {forward}`TauCeti.stdSimplexGapExtension_lt_stdSimplexGapExtension`,
+  {forward}`TauCeti.continuousOn_stdSimplexGapExtension`: gap heights lie strictly inside an open
+  gap, are strictly ordered by their constants, and are continuous, also at collapsed boundary
+  points.
 -/
 
 public section
@@ -78,44 +88,46 @@ section FacetProjection
 
 variable [DecidableEq ι]
 
-/-- The central projection of the standard simplex from its vertex `i` onto the opposite facet
-`{y | y i = 0}`: the `i`-th coordinate is set to zero and the others are divided by `1 - x i`. -/
+/-- The central projection of the standard simplex from its vertex {lean}`i` onto the opposite facet
+{lean}`{y : ι → ℝ | y i = 0}`: the {lean}`i`-th coordinate is set to zero and the others are divided
+by {lean}`1 - x i`. -/
 def stdSimplexFacetProjection (i : ι) (x : ι → ℝ) : ι → ℝ :=
   (1 - x i)⁻¹ • (x - x i • Pi.single i 1)
 
-/-- The facet projection from `i` lands in the facet opposite `i`. -/
+/-- The facet projection from {lean}`i` lands in the facet opposite {lean}`i`. -/
 @[simp]
 theorem stdSimplexFacetProjection_apply_self (i : ι) (x : ι → ℝ) :
     stdSimplexFacetProjection i x i = 0 := by
   simp [stdSimplexFacetProjection]
 
-/-- The coordinates of the facet projection away from `i`. -/
+/-- The coordinates of the facet projection away from {lean}`i`. -/
 @[simp]
 theorem stdSimplexFacetProjection_apply_of_ne {i j : ι} (h : j ≠ i) (x : ι → ℝ) :
     stdSimplexFacetProjection i x j = x j / (1 - x i) := by
   simp [stdSimplexFacetProjection, h, div_eq_inv_mul]
 
-/-- A point of the facet opposite `i` is fixed by the projection from `i`. -/
+/-- A point of the facet opposite {lean}`i` is fixed by the projection from {lean}`i`. -/
 @[simp]
 theorem stdSimplexFacetProjection_of_apply_eq_zero {i : ι} {x : ι → ℝ} (h : x i = 0) :
     stdSimplexFacetProjection i x = x := by
   simp [stdSimplexFacetProjection, h]
 
-/-- Away from the hyperplane `x i = 1`, the point `x` is the affine combination of the vertex `i`
-and its facet projection from `i` with coefficients `x i` and `1 - x i`; for `0 ≤ x i < 1` this
-places `x` at parameter `x i` on the segment from its facet projection to the vertex `i`. -/
+/-- Away from the hyperplane {lean}`x i = 1`, the point {lean}`x` is the affine combination of the
+vertex {lean}`i` and its facet projection from {lean}`i` with coefficients {lean}`x i` and
+{lean}`1 - x i`; for $`0 \le x i < 1` this places {lean}`x` at parameter {lean}`x i` on the segment
+from its facet projection to the vertex {lean}`i`. -/
 theorem apply_smul_single_add_smul_stdSimplexFacetProjection {i : ι} {x : ι → ℝ} (h : x i ≠ 1) :
     x i • Pi.single i 1 + (1 - x i) • stdSimplexFacetProjection i x = x := by
   rw [stdSimplexFacetProjection, smul_smul, mul_inv_cancel₀ (sub_ne_zero.2 h.symm), one_smul,
     add_sub_cancel]
 
-/-- The facet projection from `i` keeps positive the coordinates other than `i`. -/
+/-- The facet projection from {lean}`i` keeps positive the coordinates other than {lean}`i`. -/
 theorem stdSimplexFacetProjection_apply_pos {i j : ι} (hj : j ≠ i) {x : ι → ℝ} (hxj : 0 < x j)
     (h : x i < 1) : 0 < stdSimplexFacetProjection i x j := by
   rw [stdSimplexFacetProjection_apply_of_ne hj]
   exact div_pos hxj (sub_pos.2 h)
 
-/-- The facet projection from `i` is continuous away from the hyperplane `x i = 1`. -/
+/-- The facet projection from {lean}`i` is continuous away from the hyperplane {lean}`x i = 1`. -/
 theorem continuousAt_stdSimplexFacetProjection {i : ι} {x : ι → ℝ} (h : x i ≠ 1) :
     ContinuousAt (stdSimplexFacetProjection i) x :=
   (((continuous_const.sub (continuous_apply i)).continuousAt).inv₀ (sub_ne_zero.2 h.symm)).smul
@@ -123,8 +135,8 @@ theorem continuousAt_stdSimplexFacetProjection {i : ι} {x : ι → ℝ} (h : x 
 
 variable [Finite ι]
 
-/-- The facet projection from `i` of a point of the simplex other than the vertex `i` lies in the
-simplex. -/
+/-- The facet projection from {lean}`i` of a point of the simplex other than the vertex {lean}`i`
+lies in the simplex. -/
 theorem stdSimplexFacetProjection_mem_range_weights {i : ι} {x : ι → ℝ}
     (hx : x ∈ range fun s : StdSimplex ℝ ι => ⇑s.weights) (h : x i < 1) :
     stdSimplexFacetProjection i x ∈ range fun s : StdSimplex ℝ ι => ⇑s.weights := by
@@ -147,8 +159,8 @@ theorem stdSimplexFacetProjection_mem_stdSimplexBoundary [Nontrivial ι] {x : ι
     (StdSimplex.apply_lt_one_of_mem_range_weights hx hj (h j)), i,
     stdSimplexFacetProjection_apply_self i x⟩
 
-/-- The facet projection from `i` maps every point of the standard simplex whose coordinates away
-from `i` are strictly positive into the open facet `openStdSimplexFacet ℝ i`. -/
+/-- The facet projection from {lean}`i` maps every point of the standard simplex whose coordinates
+away from {lean}`i` are strictly positive into the open facet {lean}`openStdSimplexFacet ℝ i`. -/
 theorem stdSimplexFacetProjection_mem_openStdSimplexFacet [Nontrivial ι] {i : ι} {x : ι → ℝ}
     (hx : x ∈ range fun s : StdSimplex ℝ ι => ⇑s.weights) (hpos : ∀ j ≠ i, 0 < x j) :
     stdSimplexFacetProjection i x ∈ openStdSimplexFacet ℝ i := by
@@ -166,9 +178,10 @@ variable [Fintype ι]
 
 variable [DecidableEq ι]
 
-/-- The extension of boundary data `g` into the standard simplex with interior constant `α`.
-On the open simplex it is the average of `α` and of the values of `g` at the facet projections
-of `x`, with weights `1` and `(x i)⁻¹`; elsewhere it is `g` itself. -/
+/-- The extension of boundary data {lean}`g` into the standard simplex with interior constant
+{lean}`α`. On the open simplex it is the average of {lean}`α` and of the values of {lean}`g` at the
+facet projections of {lean}`x`, with weights $`1` and $`(x i)^{-1}`; elsewhere it is {lean}`g`
+itself. -/
 def stdSimplexExtension (α : ℝ) (g : (ι → ℝ) → ℝ) (x : ι → ℝ) : ℝ :=
   if ∀ i, 0 < x i then
     (α + ∑ i, (x i)⁻¹ * g (stdSimplexFacetProjection i x)) / (1 + ∑ i, (x i)⁻¹)
@@ -192,8 +205,8 @@ theorem stdSimplexExtension_of_apply_eq_zero {i : ι} (h : x i = 0) :
     stdSimplexExtension α g x = g x :=
   stdSimplexExtension_of_not_forall_pos fun h' => (h' i).ne' h
 
-/-- The interior formula with the product weights `∏ j ≠ i, x j` of the facets and `∏ j, x j`
-of the constant. -/
+/-- The interior formula with the product weights $`\prod_{j \ne i} x_j` of the facets and
+{lean}`∏ j, x j` of the constant. -/
 theorem stdSimplexExtension_eq_weights (h : ∀ i, 0 < x i) :
     stdSimplexExtension α g x =
       ((∏ j, x j) * α + ∑ i, (∏ j ∈ univ.erase i, x j) * g (stdSimplexFacetProjection i x)) /
@@ -238,7 +251,7 @@ theorem stdSimplexExtension_lt_stdSimplexExtension [Nontrivial ι] {α₁ α₂ 
     mul_le_mul_of_nonneg_left (hg _ (stdSimplexFacetProjection_mem_stdSimplexBoundary hx h i))
       (inv_pos.2 (h i)).le) (one_add_sum_inv_pos fun i _ => (h i).le)
 
-/-- If the constant and the boundary data lie in `[m, M]`, so does the extension. -/
+/-- If the constant and the boundary data lie in $`[m, M]`, so does the extension. -/
 theorem stdSimplexExtension_mem_Icc [Nontrivial ι] {m M : ℝ} (hα : α ∈ Set.Icc m M)
     (hg : ∀ y ∈ stdSimplexBoundary ℝ ι, g y ∈ Set.Icc m M)
     (hx : x ∈ range fun s : StdSimplex ℝ ι => ⇑s.weights) :
@@ -249,8 +262,8 @@ theorem stdSimplexExtension_mem_Icc [Nontrivial ι] {m M : ℝ} (hα : α ∈ Se
   · simpa using stdSimplexExtension_le_stdSimplexExtension (g₂ := fun _ => M) hα.2
       (fun y hy => (hg y hy).2) hx
 
-/-- If the constant lies in `(m, M)` and the boundary data in `[m, M]`, the extension lies in
-`(m, M)` on the open simplex. -/
+/-- If the constant lies in $`(m, M)` and the boundary data in $`[m, M]`, the extension lies in
+$`(m, M)` on the open simplex. -/
 theorem stdSimplexExtension_mem_Ioo [Nontrivial ι] {m M : ℝ} (hα : α ∈ Set.Ioo m M)
     (hg : ∀ y ∈ stdSimplexBoundary ℝ ι, g y ∈ Set.Icc m M)
     (hx : x ∈ range fun s : StdSimplex ℝ ι => ⇑s.weights) (h : ∀ i, 0 < x i) :
@@ -263,9 +276,9 @@ theorem stdSimplexExtension_mem_Ioo [Nontrivial ι] {m M : ℝ} (hα : α ∈ Se
 
 /-! ### Continuity -/
 
-/-- On the open simplex, the extension is a value `L` plus the combination of `α - L` and of the
-deviations `g (p i x) - L` with weights `S⁻¹` and `(x i)⁻¹ * S⁻¹`, where `S` is the
-denominator. -/
+/-- On the open simplex, the extension is a value {lean}`L` plus the combination of $`\alpha - L`
+and of the deviations $`g(p_i(x)) - L` with weights $`S^{-1}` and $`x_i^{-1} S^{-1}`, where $`S` is
+the denominator. -/
 private theorem stdSimplexExtension_eq_add_sum (h : ∀ i, 0 < x i) (L : ℝ) :
     stdSimplexExtension α g x = L + ((α - L) * (1 + ∑ i, (x i)⁻¹)⁻¹ +
       ∑ i, (x i)⁻¹ * (1 + ∑ i, (x i)⁻¹)⁻¹ * (g (stdSimplexFacetProjection i x) - L)) := by
@@ -281,8 +294,8 @@ private theorem stdSimplexExtension_eq_add_sum (h : ∀ i, 0 < x i) (L : ℝ) :
   field_simp
   ring
 
-/-- Approaching a boundary point `x` through the open simplex, the extension tends to `g x` if
-`g` is bounded on the boundary and continuous at `x` within it. -/
+/-- Approaching a boundary point {lean}`x` through the open simplex, the extension tends to
+{lean}`g x` if {lean}`g` is bounded on the boundary and continuous at {lean}`x` within it. -/
 private theorem tendsto_stdSimplexExtension_of_apply_eq_zero [Nontrivial ι] {i₀ : ι}
     (hi₀ : x i₀ = 0) {C : ℝ} (hC : ∀ y ∈ stdSimplexBoundary ℝ ι, |g y| ≤ C)
     (hg : ContinuousWithinAt g (stdSimplexBoundary ℝ ι) x) :
@@ -331,7 +344,7 @@ private theorem tendsto_stdSimplexExtension_of_apply_eq_zero [Nontrivial ι] {i�
   simp only [mul_zero, sum_const_zero, add_zero] at hlim
   exact hlim.congr' (hU.mono fun y hy => (stdSimplexExtension_eq_add_sum hy.2 L).symm)
 
-/-- **Boundary limit.** At a boundary point where bounded boundary data `g` are continuous
+/-- *Boundary limit.* At a boundary point where bounded boundary data {lean}`g` are continuous
 within the boundary, the extension is continuous within the simplex: the facets through the
 point carry the dominant weights. -/
 theorem continuousWithinAt_stdSimplexExtension_of_apply_eq_zero [Nontrivial ι] {i₀ : ι}
@@ -352,7 +365,7 @@ theorem continuousWithinAt_stdSimplexExtension_of_apply_eq_zero [Nontrivial ι] 
   · rw [ContinuousWithinAt, hEx]
     exact tendsto_stdSimplexExtension_of_apply_eq_zero hi₀ hC hg
 
-/-- **Interior continuity.** At a point of the open simplex the extension is continuous within
+/-- *Interior continuity.* At a point of the open simplex the extension is continuous within
 the simplex if the boundary data are continuous, within the boundary, at its facet
 projections. -/
 theorem continuousWithinAt_stdSimplexExtension_of_forall_pos [Nontrivial ι]
@@ -379,7 +392,7 @@ theorem continuousWithinAt_stdSimplexExtension_of_forall_pos [Nontrivial ι]
     (continuousWithinAt_const.add (tendsto_finsetSum univ fun i _ => hinv i))
     (one_add_sum_inv_pos fun i _ => (h i).le).ne'
 
-/-- **Continuous extension.** Boundary data continuous on the relative boundary extend
+/-- *Continuous extension.* Boundary data continuous on the relative boundary extend
 continuously to the standard simplex. -/
 theorem continuousOn_stdSimplexExtension [Nontrivial ι]
     (hg : ContinuousOn g (stdSimplexBoundary ℝ ι)) :
@@ -395,15 +408,15 @@ theorem continuousOn_stdSimplexExtension [Nontrivial ι]
 
 /-! ### Heights in a gap -/
 
-/-- The height in the gap between `a` and `b` over the standard simplex extending boundary
-heights `c`: the normalized boundary ratio `(c - a) / (b - a)` is extended with interior
-constant `α` and rescaled to the gap. -/
+/-- The height in the gap between {lean}`a` and {lean}`b` over the standard simplex extending
+boundary heights {lean}`c`: the normalized boundary ratio $`(c - a) / (b - a)` is extended with
+interior constant {lean}`α` and rescaled to the gap. -/
 def stdSimplexGapExtension (a b c : (ι → ℝ) → ℝ) (α : ℝ) (x : ι → ℝ) : ℝ :=
   a x + (b x - a x) * stdSimplexExtension α (fun y => (c y - a y) / (b y - a y)) x
 
 variable {a b c : (ι → ℝ) → ℝ}
 
-/-- The gap height is `a + (b - a) * E` for the extension `E` of the normalized ratio. -/
+/-- The gap height is $`a + (b - a) \cdot E` for the extension $`E` of the normalized ratio. -/
 theorem stdSimplexGapExtension_def (x : ι → ℝ) :
     stdSimplexGapExtension a b c α x =
       a x + (b x - a x) * stdSimplexExtension α (fun y => (c y - a y) / (b y - a y)) x :=
@@ -419,7 +432,7 @@ theorem stdSimplexGapExtension_of_apply_eq_zero {i : ι} (h : x i = 0)
     exact (le_antisymm (hab ▸ hc.2) hc.1).symm
   · rw [mul_div_cancel₀ _ (sub_ne_zero.2 hab), add_sub_cancel]
 
-/-- For a constant in `[0, 1]`, the gap height lies in the gap. -/
+/-- For a constant in $`[0, 1]`, the gap height lies in the gap. -/
 theorem stdSimplexGapExtension_mem_Icc [Nontrivial ι] (hα : α ∈ Set.Icc 0 1)
     (hc : ∀ y ∈ stdSimplexBoundary ℝ ι, c y ∈ Set.Icc (a y) (b y))
     (hx : x ∈ range fun s : StdSimplex ℝ ι => ⇑s.weights) (hab : a x ≤ b x) :
@@ -428,7 +441,7 @@ theorem stdSimplexGapExtension_mem_Icc [Nontrivial ι] (hα : α ∈ Set.Icc 0 1
   rw [stdSimplexGapExtension_def]
   constructor <;> nlinarith [hE.1, hE.2]
 
-/-- For a constant in `(0, 1)`, the gap height lies strictly inside an open gap at each point of
+/-- For a constant in $`(0, 1)`, the gap height lies strictly inside an open gap at each point of
 the open simplex. -/
 theorem stdSimplexGapExtension_mem_Ioo [Nontrivial ι] (hα : α ∈ Set.Ioo 0 1)
     (hc : ∀ y ∈ stdSimplexBoundary ℝ ι, c y ∈ Set.Icc (a y) (b y))
@@ -460,10 +473,10 @@ theorem stdSimplexGapExtension_lt_stdSimplexGapExtension [Nontrivial ι] {c₁ c
     (stdSimplexExtension_lt_stdSimplexExtension hα (fun y hy => ?_) hx h) (sub_pos.2 hab))
   exact div_le_div_of_nonneg_right (sub_le_sub_right (hc y hy).2 _) (sub_nonneg.2 (hc y hy).1)
 
-/-- **Continuity of gap heights.** Let `a` and `b` be continuous on the simplex, and let the
-boundary heights `c` be continuous on the relative boundary and lie in the gap there. If on the
-relative boundary the gap collapses only on faces of codimension at least two, the gap height is
-continuous on the simplex; the gap may collapse anywhere in the open simplex. -/
+/-- *Continuity of gap heights.* Let {lean}`a` and {lean}`b` be continuous on the simplex, and let
+the boundary heights {lean}`c` be continuous on the relative boundary and lie in the gap there. If
+on the relative boundary the gap collapses only on faces of codimension at least two, the gap height
+is continuous on the simplex; the gap may collapse anywhere in the open simplex. -/
 theorem continuousOn_stdSimplexGapExtension [Nontrivial ι]
     (ha : ContinuousOn a (range fun s : StdSimplex ℝ ι => ⇑s.weights))
     (hb : ContinuousOn b (range fun s : StdSimplex ℝ ι => ⇑s.weights))

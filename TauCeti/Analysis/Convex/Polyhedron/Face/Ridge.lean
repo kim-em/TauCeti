@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Convex.Polyhedron.Facet
 import TauCeti.Analysis.Convex.Exposed
 import TauCeti.LinearAlgebra.Dual.Lemmas
 
+set_option doc.verso true
+
 /-!
 # Exposed facets at a polyhedral ridge
 
@@ -19,10 +21,13 @@ polyhedra and lineality.
 
 ## Attribution
 
-Adapted from the ridge construction in `Mei/Geometry/Convex/Polyhedron/Face/Ridge.lean`
+Adapted from the ridge construction in [Mei/Geometry/Convex/Polyhedron/Face/Ridge.lean][Ridge]
 in [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0).
 Original author: Codex. Original copyright: Mei contributors.
+
+[Ridge]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/Polyhedron/Face/Ridge.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section

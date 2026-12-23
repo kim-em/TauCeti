@@ -16,74 +16,77 @@ import TauCeti.Analysis.Convex.SubmoduleCover
 import TauCeti.LinearAlgebra.Matrix.Rank
 import TauCeti.Topology.Algebra.Module.Baire
 import TauCeti.Topology.Separation.Hausdorff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Largest lifts
 
-Let `M` be a matrix with rows indexed by a finite type `ι` and columns by `κ`, over a linearly
-ordered field. For a right-hand side `r : ι → 𝕜` the *fibre* `{x | M *ᵥ x ≤ r}` is a polyhedron.
-Every polyhedron `P = {(b, x) | M *ᵥ x + N *ᵥ b ≤ c}` with its projection `(b, x) ↦ b` arises this
-way, its fibre over `b` being the fibre of `M` over `r = c - N *ᵥ b`. The main results assume
-that `M *ᵥ u ≤ 0` forces `u = 0`: no fibre contains a ray, so the nonempty fibres are bounded.
-This is a condition on `M` alone.
+Let $`M` be a matrix with rows indexed by a finite type $`\iota` and columns by $`\kappa`, over a
+linearly ordered field. For a right-hand side $`r : \iota \to \mathbb{k}` the _fibre_
+$`\{x \mid M x \le r\}` is a polyhedron. Every polyhedron $`P = \{(b, x) \mid M x + N b \le c\}`
+with its projection $`(b, x) \mapsto b` arises this way, its fibre over $`b` being the fibre of $`M`
+over $`r = c - N b`. The main results assume that $`M u \le 0` forces $`u = 0`: no fibre contains a
+ray, so the nonempty fibres are bounded. This is a condition on $`M` alone.
 
-The *largest lift* of `r` for a linear objective `φ` (`Matrix.largestLift`) is the point of the
-fibre over `r` at which `x ↦ φ ⬝ᵥ x` is largest. This file shows that it is well defined and
-depends piecewise linearly on `r` when `φ` is generic.
+The _largest lift_ of $`r` for a linear objective $`\varphi` ({forward}`Matrix.largestLift`) is the
+point of the fibre over $`r` at which $`x \mapsto \varphi \cdot x` is largest. This file shows that
+it is well defined and depends piecewise linearly on $`r` when $`\varphi` is generic.
 
-* **Generic objectives.** A *fibre-edge direction* of `M` (`Matrix.IsEdgeDirection`) is a nonzero
-  vector `u` such that the rows of `M` vanishing at `u` cut out exactly the line through `u`; the
-  edges of all fibres point in these directions, and there are finitely many of them up to scaling.
-  An objective is *generic* (`Matrix.IsGenericObjective`) when it vanishes on none of them. The
-  real generic objectives are dense, since the others lie in finitely many hyperplanes
-  (`Matrix.dense_setOf_isGenericObjective`); so every nonempty open cone of admissible objectives
-  contains a generic one.
-* **Existence and uniqueness.** If the fibres are bounded, every point of a nonempty fibre is
-  dominated by a vertex, so the objective attains its maximum (`Matrix.exists_isMaxOn`, in
-  `TauCeti.Analysis.Convex.Polyhedron.LinearProgram`). At a maximiser the objective is a
-  nonnegative combination of the active rows (`Matrix.exists_nonneg_vecMul_eq_of_isMaxOn`), and for
-  a generic objective the rows used in such a combination have no common nonzero zero, so the
-  maximiser is unique (`Matrix.eq_of_isMaxOn_of_isGenericObjective`).
-* **Chambers and coefficients.** A *dual feasible basis* (`Matrix.IsDualFeasibleBasis`) is a
-  choice `e` of an invertible square block `M_e` of rows in which `φ` has nonnegative coefficients.
-  On its *chamber* (`Matrix.liftChamber`), the cone of right-hand sides for which the solution
-  `(M_e)⁻¹ *ᵥ (r ∘ e)` of the active system (`Matrix.basicLift`) lies in the fibre, this solution
-  is the largest lift (`Matrix.largestLift_eq_basicLift`). For a generic objective the chambers
-  cover every right-hand side with a nonempty fibre
-  (`Matrix.exists_isDualFeasibleBasis_mem_liftChamber`), and the linear pieces agree on the
-  chamber walls (`Matrix.basicLift_eq_of_mem_liftChamber`). Over `ℝ` the largest lift is
-  therefore piecewise affine on finitely many polyhedral chambers, hence continuous
-  (`Matrix.isPiecewiseAffineOn_largestLift`, `Matrix.continuousOn_largestLift`). It is
-  positively homogeneous in the right-hand side (`Matrix.largestLift_smul`).
-* **Integer pieces.** Parametrise the right-hand sides by `b ↦ T b`. Suppose that on a set of
+* *Generic objectives.* A _fibre-edge direction_ of $`M` ({forward}`Matrix.IsEdgeDirection`) is a
+  nonzero vector $`u` such that the rows of $`M` vanishing at $`u` cut out exactly the line through
+  $`u`; the edges of all fibres point in these directions, and there are finitely many of them up to
+  scaling. An objective is _generic_ ({forward}`Matrix.IsGenericObjective`) when it vanishes on none
+  of them. The real generic objectives are dense, since the others lie in finitely many hyperplanes
+  ({forward}`Matrix.dense_setOf_isGenericObjective`); so every nonempty open cone of admissible
+  objectives contains a generic one.
+* *Existence and uniqueness.* If the fibres are bounded, every point of a nonempty fibre is
+  dominated by a vertex, so the objective attains its maximum ({name}`Matrix.exists_isMaxOn`, in
+  {module}`TauCeti.Analysis.Convex.Polyhedron.LinearProgram`). At a maximiser the objective is a
+  nonnegative combination of the active rows ({name}`Matrix.exists_nonneg_vecMul_eq_of_isMaxOn`),
+  and for a generic objective the rows used in such a combination have no common nonzero zero, so
+  the maximiser is unique ({forward}`Matrix.eq_of_isMaxOn_of_isGenericObjective`).
+* *Chambers and coefficients.* A _dual feasible basis_ ({forward}`Matrix.IsDualFeasibleBasis`) is a
+  choice $`e` of an invertible square block $`M_e` of rows in which $`\varphi` has nonnegative
+  coefficients. On its _chamber_ ({forward}`Matrix.liftChamber`), the cone of right-hand sides for
+  which the solution $`(M_e)^{-1} (r \circ e)` of the active system ({forward}`Matrix.basicLift`)
+  lies in the fibre, this solution is the largest lift ({forward}`Matrix.largestLift_eq_basicLift`).
+  For a generic objective the chambers cover every right-hand side with a nonempty fibre
+  ({forward}`Matrix.exists_isDualFeasibleBasis_mem_liftChamber`), and the linear pieces agree on the
+  chamber walls ({forward}`Matrix.basicLift_eq_of_mem_liftChamber`). Over $`\mathbb{R}` the largest
+  lift is therefore piecewise affine on finitely many polyhedral chambers, hence continuous
+  ({forward}`Matrix.isPiecewiseAffineOn_largestLift`, {forward}`Matrix.continuousOn_largestLift`).
+  It is positively homogeneous in the right-hand side ({forward}`Matrix.largestLift_smul`).
+* *Integer pieces.* Parametrise the right-hand sides by $`b \mapsto T b`. Suppose that on a set of
   parameters, dense among those with nonempty fibre, the largest lift is given at each point by one
-  of finitely many integer matrices; in Knutson–Tao's proof of saturation these are the forest
-  lifts of the regular boundaries. Then so it is at every parameter with nonempty fibre, by
-  continuity (`Matrix.exists_largestLift_eq_of_subset_closure`), and integer parameters have
-  integer largest lifts (`Matrix.exists_largestLift_eq_intCast_mulVec`). Each chamber is convex
-  (`Matrix.convex_liftChamber`), and a convex set covered by finitely many submodules lies in one
-  of them, so the linear piece of each chamber is a single one of these matrices on the span of the
-  chamber (`Matrix.exists_eqOn_basicLift_comp`,
-  `Matrix.exists_eqOn_basicLift_comp_of_subset_closure`,
-  `Matrix.exists_eqOn_basicLift_comp_intCast`).
+  of finitely many integer matrices; in Knutson–Tao's proof of saturation these are the forest lifts
+  of the regular boundaries. Then so it is at every parameter with nonempty fibre, by continuity
+  ({forward}`Matrix.exists_largestLift_eq_of_subset_closure`), and integer parameters have integer
+  largest lifts ({forward}`Matrix.exists_largestLift_eq_intCast_mulVec`). Each chamber is convex
+  ({forward}`Matrix.convex_liftChamber`), and a convex set covered by finitely many submodules lies
+  in one of them, so the linear piece of each chamber is a single one of these matrices on the span
+  of the chamber ({forward}`Matrix.exists_eqOn_basicLift_comp`,
+  {forward}`Matrix.exists_eqOn_basicLift_comp_of_subset_closure`,
+  {forward}`Matrix.exists_eqOn_basicLift_comp_intCast`).
 
-The polyhedron `{(b, x) | 0 ≤ x ≤ b, x ≤ 1}` with the objective `x` has the largest lift
-`x = min b 1` over `b ≥ 0` (`Matrix.largestLift_eq_min_one`), with two linear pieces `b` and `1`
-agreeing at `b = 1`.
+The polyhedron $`\{(b, x) \mid 0 \le x \le b,\ x \le 1\}` with the objective $`x` has the largest
+lift {forward_lean}`x = min b 1` over $`b \ge 0` ({forward}`Matrix.largestLift_eq_min_one`), with
+two linear pieces $`b` and $`1` agreeing at $`b = 1`.
 
 ## Main definitions
 
-* `Matrix.IsEdgeDirection`, `Matrix.IsGenericObjective`: fibre-edge directions and generic
-  objectives.
-* `Matrix.largestLift`: the largest lift of a right-hand side.
-* `Matrix.IsDualFeasibleBasis`, `Matrix.basicLift`, `Matrix.liftChamber`: dual feasible bases,
-  the solution of their active system, and their chambers.
+* {forward}`Matrix.IsEdgeDirection`, {forward}`Matrix.IsGenericObjective`: fibre-edge directions and
+  generic objectives.
+* {forward}`Matrix.largestLift`: the largest lift of a right-hand side.
+* {forward}`Matrix.IsDualFeasibleBasis`, {forward}`Matrix.basicLift`, {forward}`Matrix.liftChamber`:
+  dual feasible bases, the solution of their active system, and their chambers.
 
 ## References
 
-* A. Knutson and T. Tao, *The honeycomb model of $\mathrm{GL}_n(\mathbb{C})$ tensor products I:
-  proof of the saturation conjecture*, J. Amer. Math. Soc. **12** (1999), 1055–1090, §§5–6.
-* A. Schrijver, *Theory of Linear and Integer Programming*, Wiley, 1986, Chapters 7, 8 and 11
+* A. Knutson and T. Tao, *The honeycomb model of $`\mathrm{GL}_n(\mathbb{C})` tensor products I:
+  proof of the saturation conjecture*, J. Amer. Math. Soc. *12* (1999), 1055–1090, §§5–6.
+* A. Schrijver, _Theory of Linear and Integer Programming_, Wiley, 1986, Chapters 7, 8 and 11
   (linear programming duality, vertices, and bases of the simplex method).
 -/
 
@@ -97,14 +100,14 @@ variable {ι κ 𝕜 : Type*} [Fintype κ] [Field 𝕜]
 
 /-! ### Fibre-edge directions and generic objectives -/
 
-/-- A *fibre-edge direction* of `M`: a nonzero vector `u` such that every vector annihilated by
-the rows of `M` that annihilate `u` is a multiple of `u`. The edges of the polyhedra
-`{x | M *ᵥ x ≤ r}` point in these directions. -/
+/-- A _fibre-edge direction_ of {lean}`M`: a nonzero vector {lean}`u` such that every vector
+annihilated by the rows of {lean}`M` that annihilate {lean}`u` is a multiple of {lean}`u`. The edges
+of the polyhedra $`\{x \mid M x \le r\}` point in these directions. -/
 def IsEdgeDirection (M : Matrix ι κ 𝕜) (u : κ → 𝕜) : Prop :=
   u ≠ 0 ∧ ∀ v : κ → 𝕜, (∀ i, (M *ᵥ u) i = 0 → (M *ᵥ v) i = 0) → ∃ t : 𝕜, v = t • u
 
-/-- An objective `φ` is *generic* for `M` when `x ↦ φ ⬝ᵥ x` vanishes on no fibre-edge direction
-of `M`. -/
+/-- An objective {lean}`φ` is _generic_ for {lean}`M` when $`x \mapsto \varphi \cdot x` vanishes on
+no fibre-edge direction of {lean}`M`. -/
 def IsGenericObjective (M : Matrix ι κ 𝕜) (φ : κ → 𝕜) : Prop :=
   ∀ u, M.IsEdgeDirection u → φ ⬝ᵥ u ≠ 0
 
@@ -118,17 +121,17 @@ theorem isGenericObjective_iff {φ : κ → 𝕜} :
     M.IsGenericObjective φ ↔ ∀ u, M.IsEdgeDirection u → φ ⬝ᵥ u ≠ 0 :=
   Iff.rfl
 
-/-- A nonzero vector vanishing at every row of `M` that vanishes at a fibre-edge direction `u` is a
-nonzero multiple of `u`. In particular a fibre-edge direction is determined up to scaling by the
-rows vanishing at it, so up to scaling there are finitely many. -/
+/-- A nonzero vector vanishing at every row of {lean}`M` that vanishes at a fibre-edge direction
+{lean}`u` is a nonzero multiple of {lean}`u`. In particular a fibre-edge direction is determined up
+to scaling by the rows vanishing at it, so up to scaling there are finitely many. -/
 theorem IsEdgeDirection.exists_ne_zero_and_eq_smul {u v : κ → 𝕜} (hu : M.IsEdgeDirection u)
     (hv : v ≠ 0) (huv : ∀ i, (M *ᵥ u) i = 0 → (M *ᵥ v) i = 0) :
     ∃ t : 𝕜, t ≠ 0 ∧ v = t • u := by
   obtain ⟨t, rfl⟩ := hu.2 v huv
   exact ⟨t, by rintro rfl; exact hv (zero_smul 𝕜 u), rfl⟩
 
-/-- **Edge directions exist.** If `M` has trivial kernel, then every set of rows of `M` with a
-common nonzero zero has a common zero which is a fibre-edge direction. -/
+/-- *Edge directions exist.* If {lean}`M` has trivial kernel, then every set of rows of {lean}`M`
+with a common nonzero zero has a common zero which is a fibre-edge direction. -/
 theorem exists_isEdgeDirection [Finite ι] (hM : ∀ v, M *ᵥ v = 0 → v = 0) {s : Set ι}
     {w : κ → 𝕜} (hw₀ : w ≠ 0) (hw : ∀ i ∈ s, (M *ᵥ w) i = 0) :
     ∃ u, M.IsEdgeDirection u ∧ ∀ i ∈ s, (M *ᵥ u) i = 0 := by
@@ -166,8 +169,8 @@ theorem exists_isEdgeDirection [Finite ι] (hM : ∀ v, M *ᵥ v = 0 → v = 0) 
     simp only [Finset.mem_filter, Finset.mem_univ, true_and] at this
     exact this (by rw [hMv']; ring)
 
-/-- If `φ = y ᵥ* M` for a generic objective `φ` of a matrix with trivial kernel, the rows of `M`
-on which `y` is nonzero have no common nonzero zero. -/
+/-- If {lean}`φ = y ᵥ* M` for a generic objective {lean}`φ` of a matrix with trivial kernel, the
+rows of {lean}`M` on which {lean}`y` is nonzero have no common nonzero zero. -/
 theorem IsGenericObjective.eq_zero_of_vecMul_eq [Fintype ι] (hM : ∀ v, M *ᵥ v = 0 → v = 0)
     {φ : κ → 𝕜} (hφ : M.IsGenericObjective φ) {y : ι → 𝕜} (hy : y ᵥ* M = φ) {w : κ → 𝕜}
     (hw : ∀ i, y i ≠ 0 → (M *ᵥ w) i = 0) : w = 0 := by
@@ -184,8 +187,9 @@ theorem IsGenericObjective.eq_zero_of_vecMul_eq [Fintype ι] (hM : ∀ v, M *ᵥ
 
 variable [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
 
-/-- **Uniqueness of the maximiser.** If `M` has trivial kernel and `φ` is a generic objective for
-`M`, then `x ↦ φ ⬝ᵥ x` attains its maximum over a fibre `{x | M *ᵥ x ≤ r}` at most once. -/
+/-- *Uniqueness of the maximiser.* If {lean}`M` has trivial kernel and {lean}`φ` is a generic
+objective for {lean}`M`, then $`x \mapsto \varphi \cdot x` attains its maximum over a fibre
+{lean}`{x | M *ᵥ x ≤ r}` at most once. -/
 theorem eq_of_isMaxOn_of_isGenericObjective [Finite ι] (hM : ∀ v, M *ᵥ v = 0 → v = 0)
     {φ : κ → 𝕜} (hφ : M.IsGenericObjective φ) {r : ι → 𝕜} {x z : κ → 𝕜} (hx : M *ᵥ x ≤ r)
     (hxmax : IsMaxOn (φ ⬝ᵥ ·) {x | M *ᵥ x ≤ r} x) (hz : M *ᵥ z ≤ r)
@@ -213,10 +217,10 @@ theorem eq_of_isMaxOn_of_isGenericObjective [Finite ι] (hM : ∀ v, M *ᵥ v = 
 /-! ### The largest lift -/
 
 open Classical in
-/-- The *largest lift* of the right-hand side `r` for the objective `φ`: a point of the fibre
-`{x | M *ᵥ x ≤ r}` at which `x ↦ φ ⬝ᵥ x` is largest, and `0` if there is none. If the fibres of `M`
-are bounded and `φ` is generic for `M`, it is the unique such point of every nonempty fibre
-(`Matrix.eq_largestLift_iff`). -/
+/-- The _largest lift_ of the right-hand side {lean}`r` for the objective {lean}`φ`: a point of the
+fibre {lean}`{x | M *ᵥ x ≤ r}` at which $`x \mapsto \varphi \cdot x` is largest, and $`0` if there
+is none. If the fibres of {lean}`M` are bounded and {lean}`φ` is generic for {lean}`M`, it is the
+unique such point of every nonempty fibre ({forward}`Matrix.eq_largestLift_iff`). -/
 noncomputable def largestLift (M : Matrix ι κ 𝕜) (φ : κ → 𝕜) (r : ι → 𝕜) : κ → 𝕜 :=
   if h : ∃ x, M *ᵥ x ≤ r ∧ IsMaxOn (φ ⬝ᵥ ·) {x | M *ᵥ x ≤ r} x then h.choose else 0
 
@@ -232,7 +236,7 @@ theorem largestLift_spec (h : ∃ x, M *ᵥ x ≤ r ∧ IsMaxOn (φ ⬝ᵥ ·) {
   exact h.choose_spec
 
 omit [IsStrictOrderedRing 𝕜] in
-/-- The largest lift of a right-hand side with empty fibre is `0`. -/
+/-- The largest lift of a right-hand side with empty fibre is $`0`. -/
 theorem largestLift_of_not_exists (h : ¬∃ x, M *ᵥ x ≤ r) : M.largestLift φ r = 0 := by
   unfold largestLift
   split_ifs with h'
@@ -240,14 +244,14 @@ theorem largestLift_of_not_exists (h : ¬∃ x, M *ᵥ x ≤ r) : M.largestLift 
     exact absurd ⟨x, hx⟩ h
   · rfl
 
-/-- If the fibres of `M` are bounded, the largest lift of a right-hand side with nonempty fibre lies
-in the fibre. -/
+/-- If the fibres of {lean}`M` are bounded, the largest lift of a right-hand side with nonempty
+fibre lies in the fibre. -/
 theorem mulVec_largestLift_le [Finite ι] (hM : ∀ u, M *ᵥ u ≤ 0 → u = 0) (hr : ∃ x, M *ᵥ x ≤ r) :
     M *ᵥ M.largestLift φ r ≤ r :=
   (largestLift_spec (exists_isMaxOn hM φ hr)).1
 
-/-- If the fibres of `M` are bounded, the objective attains its maximum over a nonempty fibre at the
-largest lift. -/
+/-- If the fibres of {lean}`M` are bounded, the objective attains its maximum over a nonempty fibre
+at the largest lift. -/
 theorem isMaxOn_largestLift [Finite ι] (hM : ∀ u, M *ᵥ u ≤ 0 → u = 0) (hr : ∃ x, M *ᵥ x ≤ r) :
     IsMaxOn (φ ⬝ᵥ ·) {x | M *ᵥ x ≤ r} (M.largestLift φ r) :=
   (largestLift_spec (exists_isMaxOn hM φ hr)).2
@@ -260,9 +264,9 @@ theorem largestLift_eq_of_isMaxOn [Finite ι] (hM : ∀ v, M *ᵥ v = 0 → v = 
   have h := largestLift_spec ⟨x, hx, hmax⟩
   eq_of_isMaxOn_of_isGenericObjective hM hφ h.1 h.2 hx hmax
 
-/-- **Characterization of the largest lift.** If the fibres of `M` are bounded and `φ` is generic
-for `M`, the largest lift of a right-hand side with nonempty fibre is the unique point of the fibre
-at which `x ↦ φ ⬝ᵥ x` is largest. -/
+/-- *Characterization of the largest lift.* If the fibres of {lean}`M` are bounded and {lean}`φ` is
+generic for {lean}`M`, the largest lift of a right-hand side with nonempty fibre is the unique point
+of the fibre at which $`x \mapsto \varphi \cdot x` is largest. -/
 theorem eq_largestLift_iff [Finite ι] (hM : ∀ u, M *ᵥ u ≤ 0 → u = 0)
     (hφ : M.IsGenericObjective φ) (hr : ∃ x, M *ᵥ x ≤ r) :
     x = M.largestLift φ r ↔ M *ᵥ x ≤ r ∧ IsMaxOn (φ ⬝ᵥ ·) {x | M *ᵥ x ≤ r} x := by
@@ -272,13 +276,13 @@ theorem eq_largestLift_iff [Finite ι] (hM : ∀ u, M *ᵥ u ≤ 0 → u = 0)
   exact ⟨mulVec_largestLift_le hM hr, isMaxOn_largestLift hM hr⟩
 
 omit [IsStrictOrderedRing 𝕜] in
-/-- If the fibres of `M` are bounded, the fibre over `0` is `{0}`, so the largest lift of `0` is
-`0`. -/
+/-- If the fibres of {lean}`M` are bounded, the fibre over $`0` is {lean}`({0} : Set (κ → 𝕜))`, so
+the largest lift of $`0` is $`0`. -/
 theorem largestLift_zero (hM : ∀ u, M *ᵥ u ≤ 0 → u = 0) : M.largestLift φ 0 = 0 :=
   hM _ (largestLift_spec ⟨0, by simp, isMaxOn_iff.2 fun z hz ↦ by simp [hM z hz]⟩).1
 
-/-- **Homogeneity.** If the fibres of `M` are bounded and `φ` is generic for `M`, the largest lift
-is positively homogeneous in the right-hand side. -/
+/-- *Homogeneity.* If the fibres of {lean}`M` are bounded and {lean}`φ` is generic for {lean}`M`,
+the largest lift is positively homogeneous in the right-hand side. -/
 theorem largestLift_smul [Finite ι] (hM : ∀ u, M *ᵥ u ≤ 0 → u = 0)
     (hφ : M.IsGenericObjective φ) {t : 𝕜} (ht : 0 < t) (r : ι → 𝕜) :
     M.largestLift φ (t • r) = t • M.largestLift φ r := by
@@ -303,9 +307,9 @@ theorem largestLift_smul [Finite ι] (hM : ∀ u, M *ᵥ u ≤ 0 → u = 0)
 
 variable [DecidableEq κ]
 
-/-- A *dual feasible basis* of `M` for the objective `φ`: a choice `e` of a row of `M` for every
-column index, such that the square block `M_e` of these rows is invertible and the coefficients
-`φ ᵥ* (M_e)⁻¹` of `φ` in its rows are nonnegative. -/
+/-- A _dual feasible basis_ of {lean}`M` for the objective {lean}`φ`: a choice {lean}`e` of a row of
+{lean}`M` for every column index, such that the square block $`M_e` of these rows is invertible and
+the coefficients $`\varphi (M_e)^{-1}` of {lean}`φ` in its rows are nonnegative. -/
 def IsDualFeasibleBasis (M : Matrix ι κ 𝕜) (φ : κ → 𝕜) (e : κ → ι) : Prop :=
   IsUnit (M.submatrix e id).det ∧ 0 ≤ φ ᵥ* (M.submatrix e id)⁻¹
 
@@ -314,8 +318,8 @@ theorem isDualFeasibleBasis_iff {e : κ → ι} : M.IsDualFeasibleBasis φ e ↔
     IsUnit (M.submatrix e id).det ∧ 0 ≤ φ ᵥ* (M.submatrix e id)⁻¹ :=
   Iff.rfl
 
-/-- The solution `(M_e)⁻¹ *ᵥ (r ∘ e)` of the active system `M_e x = r ∘ e` of the rows `e`, as a
-linear function of the right-hand side `r`. -/
+/-- The solution $`(M_e)^{-1} (r \circ e)` of the active system $`M_e x = r \circ e` of the rows
+{lean}`e`, as a linear function of the right-hand side $`r`. -/
 noncomputable def basicLift (M : Matrix ι κ 𝕜) (e : κ → ι) : (ι → 𝕜) →ₗ[𝕜] κ → 𝕜 :=
   (M.submatrix e id)⁻¹.mulVecLin ∘ₗ LinearMap.funLeft 𝕜 𝕜 e
 
@@ -326,14 +330,14 @@ theorem basicLift_apply (e : κ → ι) (r : ι → 𝕜) :
   (rfl)
 
 omit [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] [DecidableEq κ] in
-/-- Restricting `M` to the rows `e` restricts `M *ᵥ z` to them. -/
+/-- Restricting {lean}`M` to the rows {lean}`e` restricts {lean}`M *ᵥ z` to them. -/
 private theorem submatrix_id_mulVec (e : κ → ι) (z : κ → 𝕜) :
     M.submatrix e id *ᵥ z = (M *ᵥ z) ∘ e :=
   submatrix_mulVec_equiv M z e (Equiv.refl κ)
 
 omit [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] in
-/-- If the block `M_e` is invertible, the basic lift is the unique point at which the rows `e` are
-active. -/
+/-- If the block $`M_e` is invertible, the basic lift is the unique point at which the rows
+{lean}`e` are active. -/
 theorem basicLift_eq_iff {e : κ → ι} (he : IsUnit (M.submatrix e id).det) :
     M.basicLift e r = x ↔ ∀ k, (M *ᵥ x) (e k) = r (e k) := by
   rw [basicLift_apply]
@@ -348,7 +352,8 @@ theorem basicLift_eq_iff {e : κ → ι} (he : IsUnit (M.submatrix e id).det) :
       exact funext h
     rw [← h', mulVec_mulVec, nonsing_inv_mul _ he, one_mulVec]
 
-/-- The *chamber* of `e`: the right-hand sides `r` whose fibre contains the basic lift of `r`. -/
+/-- The _chamber_ of {lean}`e`: the right-hand sides $`r` whose fibre contains the basic lift of
+$`r`. -/
 def liftChamber (M : Matrix ι κ 𝕜) (e : κ → ι) : Set (ι → 𝕜) :=
   {r | M *ᵥ M.basicLift e r ≤ r}
 
@@ -374,9 +379,9 @@ theorem convex_liftChamber (e : κ → ι) : Convex 𝕜 (M.liftChamber e) :=
   fun _ hr _ hr' _ _ ha hb _ ↦ add_mem_liftChamber (smul_mem_liftChamber ha hr)
     (smul_mem_liftChamber hb hr')
 
-/-- **Weak duality for a basis.** For a dual feasible basis `e`, the objective is at most its value
-at the basic lift of `r` on every point of the fibre over `r`. On the chamber of `e`, where the
-basic lift lies in the fibre, it is therefore a maximiser. -/
+/-- *Weak duality for a basis.* For a dual feasible basis {lean}`e`, the objective is at most its
+value at the basic lift of {lean}`r` on every point of the fibre over {lean}`r`. On the chamber of
+{lean}`e`, where the basic lift lies in the fibre, it is therefore a maximiser. -/
 theorem isMaxOn_basicLift {e : κ → ι} (he : M.IsDualFeasibleBasis φ e) (r : ι → 𝕜) :
     IsMaxOn (φ ⬝ᵥ ·) {x | M *ᵥ x ≤ r} (M.basicLift e r) := by
   -- With `y = φ ᵥ* (M_e)⁻¹ ≥ 0`, every point `z` of the fibre has
@@ -391,14 +396,15 @@ theorem isMaxOn_basicLift {e : κ → ι} (he : M.IsDualFeasibleBasis φ e) (r :
   rw [submatrix_id_mulVec, submatrix_id_mulVec, Function.comp_apply, Function.comp_apply, hact k]
   exact hz (e k)
 
-/-- **Coefficient extraction.** For a generic objective of a matrix with trivial kernel and a dual
-feasible basis `e`, the largest lift agrees with the basic lift of `e` on the chamber of `e`. -/
+/-- *Coefficient extraction.* For a generic objective of a matrix with trivial kernel and a dual
+feasible basis {lean}`e`, the largest lift agrees with the basic lift of {lean}`e` on the chamber of
+{lean}`e`. -/
 theorem largestLift_eq_basicLift [Finite ι] (hM : ∀ v, M *ᵥ v = 0 → v = 0)
     (hφ : M.IsGenericObjective φ) {e : κ → ι} (he : M.IsDualFeasibleBasis φ e)
     (hr : r ∈ M.liftChamber e) : M.largestLift φ r = M.basicLift e r :=
   largestLift_eq_of_isMaxOn hM hφ hr (isMaxOn_basicLift he r)
 
-/-- **Agreement on chamber walls.** For a generic objective of a matrix with trivial kernel, the
+/-- *Agreement on chamber walls.* For a generic objective of a matrix with trivial kernel, the
 basic lifts of two dual feasible bases agree on the intersection of their chambers. -/
 theorem basicLift_eq_of_mem_liftChamber [Finite ι] (hM : ∀ v, M *ᵥ v = 0 → v = 0)
     (hφ : M.IsGenericObjective φ) {e e' : κ → ι} (he : M.IsDualFeasibleBasis φ e)
@@ -406,11 +412,12 @@ theorem basicLift_eq_of_mem_liftChamber [Finite ι] (hM : ∀ v, M *ᵥ v = 0 �
     (hr' : r ∈ M.liftChamber e') : M.basicLift e r = M.basicLift e' r := by
   rw [← largestLift_eq_basicLift hM hφ he hr, largestLift_eq_basicLift hM hφ he' hr']
 
-/-- **A chamber's piece is one of finitely many linear maps.** Let `M` have trivial kernel and `φ`
-be generic for `M`, and parametrise the right-hand sides linearly by `T`. Suppose that at every
-parameter `b` with `T b` in the chamber of a dual feasible basis `e`, the largest lift of `T b` is
-`N j b` for one of finitely many linear maps `N j`, the index depending on `b`. Then a single `N j`
-agrees with the linear piece `basicLift e ∘ T` on the span of all these parameters. -/
+/-- *A chamber's piece is one of finitely many linear maps.* Let {lean}`M` have trivial kernel and
+{lean}`φ` be generic for {lean}`M`, and parametrise the right-hand sides linearly by {lean}`T`.
+Suppose that at every parameter $`b` with $`T(b)` in the chamber of a dual feasible basis {lean}`e`,
+the largest lift of $`T(b)` is $`N(j)(b)` for one of finitely many linear maps $`N(j)`, the index
+depending on $`b`. Then a single $`N(j)` agrees with the linear piece {lean}`M.basicLift e ∘ T` on
+the span of all these parameters. -/
 theorem exists_eqOn_basicLift_comp [Finite ι] (hM : ∀ v, M *ᵥ v = 0 → v = 0)
     (hφ : M.IsGenericObjective φ) {e : κ → ι} (he : M.IsDualFeasibleBasis φ e) {E J : Type*}
     [AddCommGroup E] [Module 𝕜 E] [Finite J] {T : E →ₗ[𝕜] ι → 𝕜} {N : J → E →ₗ[𝕜] κ → 𝕜}
@@ -426,9 +433,9 @@ theorem exists_eqOn_basicLift_comp [Finite ι] (hM : ∀ v, M *ᵥ v = 0 → v =
     ⟨0, by simp⟩).1 hcover
   exact ⟨j, fun b hb ↦ Submodule.span_le.2 hj hb⟩
 
-/-- **The chambers cover.** For a generic objective `φ` of a matrix `M` with trivial kernel, every
-maximiser `x` of `φ` over a fibre is the basic lift of a dual feasible basis whose chamber contains
-the right-hand side. -/
+/-- *The chambers cover.* For a generic objective {lean}`φ` of a matrix {lean}`M` with trivial
+kernel, every maximiser {lean}`x` of {lean}`φ` over a fibre is the basic lift of a dual feasible
+basis whose chamber contains the right-hand side. -/
 theorem exists_isDualFeasibleBasis_mem_liftChamber [Finite ι] (hM : ∀ v, M *ᵥ v = 0 → v = 0)
     (hφ : M.IsGenericObjective φ) (hx : M *ᵥ x ≤ r)
     (hmax : IsMaxOn (φ ⬝ᵥ ·) {x | M *ᵥ x ≤ r} x) :
@@ -489,7 +496,7 @@ namespace Matrix
 
 variable {ι κ : Type*} [Finite ι] [Fintype κ] {M : Matrix ι κ ℝ} {φ : κ → ℝ}
 
-/-- The chamber of `e` is a convex polyhedron. -/
+/-- The chamber of {lean}`e` is a convex polyhedron. -/
 theorem isConvexPolyhedron_liftChamber [DecidableEq κ] (M : Matrix ι κ ℝ) (e : κ → ι) :
     TauCeti.IsConvexPolyhedron (M.liftChamber e) := by
   let g (i : ι) : (ι → ℝ) →ᴬ[ℝ] ℝ :=
@@ -499,10 +506,10 @@ theorem isConvexPolyhedron_liftChamber [DecidableEq κ] (M : Matrix ι κ ℝ) (
   ext r
   simp [g, Pi.le_def]
 
-/-- **The largest lift is piecewise linear.** If the fibres of a real matrix `M` are bounded and
-`φ` is generic for `M`, the largest lift is piecewise affine on the right-hand sides with nonempty
-fibre: it agrees with the linear basic lift of a dual feasible basis on each of the finitely many
-polyhedral chambers, which cover these right-hand sides. -/
+/-- *The largest lift is piecewise linear.* If the fibres of a real matrix {lean}`M` are bounded and
+{lean}`φ` is generic for {lean}`M`, the largest lift is piecewise affine on the right-hand sides
+with nonempty fibre: it agrees with the linear basic lift of a dual feasible basis on each of the
+finitely many polyhedral chambers, which cover these right-hand sides. -/
 theorem isPiecewiseAffineOn_largestLift (hM : ∀ u, M *ᵥ u ≤ 0 → u = 0)
     (hφ : M.IsGenericObjective φ) :
     TauCeti.IsPiecewiseAffineOn (M.largestLift φ) {r | ∃ x, M *ᵥ x ≤ r} := by
@@ -519,15 +526,15 @@ theorem isPiecewiseAffineOn_largestLift (hM : ∀ u, M *ᵥ u ≤ 0 → u = 0)
   · rintro ⟨e, he⟩ r ⟨-, hr⟩
     simp [largestLift_eq_basicLift hker hφ he hr]
 
-/-- If the fibres of a real matrix `M` are bounded and `φ` is generic for `M`, the largest lift is
-continuous on the right-hand sides with nonempty fibre. -/
+/-- If the fibres of a real matrix {lean}`M` are bounded and {lean}`φ` is generic for {lean}`M`, the
+largest lift is continuous on the right-hand sides with nonempty fibre. -/
 theorem continuousOn_largestLift (hM : ∀ u, M *ᵥ u ≤ 0 → u = 0) (hφ : M.IsGenericObjective φ) :
     ContinuousOn (M.largestLift φ) {r | ∃ x, M *ᵥ x ≤ r} :=
   (isPiecewiseAffineOn_largestLift hM hφ).continuousOn
 
-/-- **Generic objectives are dense.** For a real matrix `M`, the objectives that are generic for
-`M` form a dense set: the others lie in finitely many hyperplanes, one orthogonal to each
-fibre-edge direction of `M` up to scaling. -/
+/-- *Generic objectives are dense.* For a real matrix {lean}`M`, the objectives that are generic for
+{lean}`M` form a dense set: the others lie in finitely many hyperplanes, one orthogonal to each
+fibre-edge direction of {lean}`M` up to scaling. -/
 theorem dense_setOf_isGenericObjective (M : Matrix ι κ ℝ) :
     Dense {φ : κ → ℝ | M.IsGenericObjective φ} := by
   classical
@@ -551,11 +558,12 @@ theorem dense_setOf_isGenericObjective (M : Matrix ι κ ℝ) :
 
 /-! ### Integer pieces -/
 
-/-- **Largest lifts given pointwise by finitely many maps.** Let the fibres of a real matrix `M` be
-bounded and `φ` be generic for `M`, and parametrise the right-hand sides continuously by `T`. Let
-`S` be a set of parameters with nonempty fibre, dense among all of them. If at every `b ∈ S` the
-largest lift of `T b` is `N j b` for one of finitely many continuous maps `N j`, the index depending
-on `b`, then the same holds at every parameter with nonempty fibre. -/
+/-- *Largest lifts given pointwise by finitely many maps.* Let the fibres of a real matrix {lean}`M`
+be bounded and {lean}`φ` be generic for {lean}`M`, and parametrise the right-hand sides continuously
+by {lean}`T`. Let {lean}`S` be a set of parameters with nonempty fibre, dense among all of them. If
+at every $`b \in S` the largest lift of {lean}`T b` is $`N(j)(b)` for one of finitely many
+continuous maps $`N(j)`, the index depending on {lean}`b`, then the same holds at every parameter
+with nonempty fibre. -/
 theorem exists_largestLift_eq_of_subset_closure (hM : ∀ u, M *ᵥ u ≤ 0 → u = 0)
     (hφ : M.IsGenericObjective φ) {E J : Type*} [TopologicalSpace E] [Finite J] {T : E → ι → ℝ}
     (hT : Continuous T) {N : J → E → κ → ℝ} (hN : ∀ j, Continuous (N j)) {S : Set E}
@@ -566,11 +574,11 @@ theorem exists_largestLift_eq_of_subset_closure (hM : ∀ u, M *ᵥ u ≤ 0 → 
     ((continuousOn_largestLift hM hφ).comp hT.continuousOn fun _ h ↦ h)
     (fun j ↦ (hN j).continuousOn) hSK hKS hb
 
-/-- **Integer largest lifts.** Let the fibres of a real matrix `M` be bounded and `φ` be generic for
-`M`, and parametrise the right-hand sides continuously by `T`. Let `S` be a set of parameters with
-nonempty fibre, dense among all of them, at each of which the largest lift is given by one of
-finitely many integer matrices `A j`. Then at every integer parameter `b` with nonempty fibre the
-largest lift is the integer vector `A j *ᵥ b` for one of them. -/
+/-- *Integer largest lifts.* Let the fibres of a real matrix {lean}`M` be bounded and {lean}`φ` be
+generic for {lean}`M`, and parametrise the right-hand sides continuously by {lean}`T`. Let {lean}`S`
+be a set of parameters with nonempty fibre, dense among all of them, at each of which the largest
+lift is given by one of finitely many integer matrices $`A(j)`. Then at every integer parameter
+{lean}`b` with nonempty fibre the largest lift is the integer vector $`A(j) b` for one of them. -/
 theorem exists_largestLift_eq_intCast_mulVec (hM : ∀ u, M *ᵥ u ≤ 0 → u = 0)
     (hφ : M.IsGenericObjective φ) {β J : Type*} [Fintype β] [Finite J] {T : (β → ℝ) → ι → ℝ}
     (hT : Continuous T) {A : J → Matrix κ β ℤ} {S : Set (β → ℝ)}
@@ -583,12 +591,13 @@ theorem exists_largestLift_eq_intCast_mulVec (hM : ∀ u, M *ᵥ u ≤ 0 → u =
   refine ⟨j, hj.trans (funext fun k ↦ ?_)⟩
   simpa using ((Int.castRingHom ℝ).map_mulVec (A j) b k).symm
 
-/-- **Pieces of the largest lift given by finitely many linear maps.** Let the fibres of a real
-matrix `M` be bounded and `φ` be generic for `M`, and parametrise the right-hand sides linearly by
-`T` on a finite-dimensional space. Let `S` be a set of parameters with nonempty fibre, dense among
-all of them, at each of which the largest lift is given by one of finitely many linear maps `N j`.
-Then for every dual feasible basis `e`, the linear piece `basicLift e ∘ T` agrees with a single
-`N j` on the span of the parameters in the chamber of `e`. -/
+/-- *Pieces of the largest lift given by finitely many linear maps.* Let the fibres of a real matrix
+{lean}`M` be bounded and {lean}`φ` be generic for {lean}`M`, and parametrise the right-hand sides
+linearly by {lean}`T` on a finite-dimensional space. Let {lean}`S` be a set of parameters with
+nonempty fibre, dense among all of them, at each of which the largest lift is given by one of
+finitely many linear maps $`N(j)`. Then for every dual feasible basis {lean}`e`, the linear piece
+{lean}`M.basicLift e ∘ T` agrees with a single $`N(j)` on the span of the parameters in the chamber
+of {lean}`e`. -/
 theorem exists_eqOn_basicLift_comp_of_subset_closure (hM : ∀ u, M *ᵥ u ≤ 0 → u = 0)
     (hφ : M.IsGenericObjective φ) [DecidableEq κ] {e : κ → ι} (he : M.IsDualFeasibleBasis φ e)
     {E J : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E] [IsTopologicalAddGroup E]
@@ -600,12 +609,12 @@ theorem exists_eqOn_basicLift_comp_of_subset_closure (hM : ∀ u, M *ᵥ u ≤ 0
     exists_largestLift_eq_of_subset_closure hM hφ (LinearMap.continuous_of_finiteDimensional T)
       (fun j ↦ (N j).continuous_of_finiteDimensional) hS hSK hKS ⟨_, mem_liftChamber.1 hb⟩
 
-/-- **Integer pieces of the largest lift.** Let the fibres of a real matrix `M` be bounded and `φ`
-be generic for `M`, and parametrise the right-hand sides linearly by `T`. Let `S` be a set of
-parameters with nonempty fibre, dense among all of them, at each of which the largest lift is given
-by one of finitely many integer matrices `A j`. Then for every dual feasible basis `e`, the linear
-piece `basicLift e ∘ T` agrees with a single integer matrix `A j` on the span of the parameters in
-the chamber of `e`. -/
+/-- *Integer pieces of the largest lift.* Let the fibres of a real matrix {lean}`M` be bounded and
+{lean}`φ` be generic for {lean}`M`, and parametrise the right-hand sides linearly by {lean}`T`. Let
+{lean}`S` be a set of parameters with nonempty fibre, dense among all of them, at each of which the
+largest lift is given by one of finitely many integer matrices $`A(j)`. Then for every dual feasible
+basis {lean}`e`, the linear piece {lean}`M.basicLift e ∘ T` agrees with a single integer matrix
+$`A(j)` on the span of the parameters in the chamber of {lean}`e`. -/
 theorem exists_eqOn_basicLift_comp_intCast (hM : ∀ u, M *ᵥ u ≤ 0 → u = 0)
     (hφ : M.IsGenericObjective φ) [DecidableEq κ] {e : κ → ι} (he : M.IsDualFeasibleBasis φ e)
     {β J : Type*} [Fintype β] [Finite J] {T : (β → ℝ) →ₗ[ℝ] ι → ℝ} {A : J → Matrix κ β ℤ}
@@ -622,9 +631,9 @@ section Example
 
 variable {𝕜 : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
 
-/-- The polyhedron `{(b, x) | 0 ≤ x ≤ b, x ≤ 1}` with the objective `x` has the largest lift
-`x = min b 1` over every `b ≥ 0`. Its fibre over `b` is the fibre of the column `(-1, 1, 1)` over
-`(0, b, 1)`. -/
+/-- The polyhedron $`\{(b, x) \mid 0 \le x \le b,\ x \le 1\}` with the objective $`x` has the
+largest lift {forward_lean}`x = min b 1` over every $`b \ge 0`. Its fibre over {lean}`b` is the
+fibre of the column $`(-1, 1, 1)` over $`(0, b, 1)`. -/
 theorem largestLift_eq_min_one {b : 𝕜} (hb : 0 ≤ b) :
     (!![-1; 1; 1] : Matrix (Fin 3) (Fin 1) 𝕜).largestLift ![1] ![0, b, 1] = ![min b 1] := by
   set M : Matrix (Fin 3) (Fin 1) 𝕜 := !![-1; 1; 1]

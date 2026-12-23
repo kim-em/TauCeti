@@ -10,27 +10,32 @@ import Mathlib.Analysis.Calculus.FDeriv.Norm
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import TauCeti.Analysis.Normed.Group.CompactSupport
 import TauCeti.Topology.Algebra.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Radial test vector fields
 
-Let `E` be a finite-dimensional real inner product space of dimension `n`. For a smooth function
-`k : ℝ → ℝ` with compact support in `(0, ∞)`, the radial vector field `x ↦ k ‖x‖ • x` on `E`
-vanishes near the origin, so it is smooth and compactly supported, and it defines a test vector
-field on `E`. Its divergence is
+Let $`E` be a finite-dimensional real inner product space of dimension $`n`. For a smooth function
+$`k : \mathbb{R} \to \mathbb{R}` with compact support in $`(0, \infty)`, the radial vector field
+$`x \mapsto k \|x\| \cdot x` on $`E` vanishes near the origin, so it is smooth and compactly
+supported, and it defines a test vector field on $`E`. Its divergence is
 
-`div (k ‖x‖ • x) = n k ‖x‖ + ‖x‖ k' ‖x‖`.
+$`\operatorname{div}(k(\|x\|) \cdot x) = n\, k(\|x\|) + \|x\|\, k'(\|x\|)`.
 
-Testing the weak derivative of a radial function `x ↦ V ‖x‖` against such fields reduces it to a
-weak derivative of the profile `V` on `(0, ∞)`, as in
-`TauCeti.HasWeakFDerivOn.hasWeakLineDerivOn_Ioi_of_comp_norm`.
+Testing the weak derivative of a radial function $`x \mapsto V \|x\|` against such fields reduces it
+to a weak derivative of the profile $`V` on $`(0, \infty)`, as in
+{name (scope := "TauCeti.Analysis.Sobolev.WeakDeriv.Radial")}`TauCeti.HasWeakFDerivOn.hasWeakLineDerivOn_Ioi_of_comp_norm`.
 
 ## Main declarations
 
-* `ContDiff.comp_norm_smul_self`: the radial vector field `x ↦ k ‖x‖ • x` is smooth.
-* `TauCeti.radialTestField`: the radial test vector field `x ↦ k ‖x‖ • x` in `𝓓(⊤, E)`.
-* `TauCeti.coe_radialTestField`: as a function, it is `x ↦ k ‖x‖ • x`.
-* `TauCeti.divergenceCLM_radialTestField`: its divergence is `n k ‖x‖ + ‖x‖ k' ‖x‖`.
+* {forward}`ContDiff.comp_norm_smul_self`: the radial vector field $`x \mapsto k \|x\| \cdot x` is
+  smooth.
+* {forward}`TauCeti.radialTestField`: the radial test vector field $`x \mapsto k \|x\| \cdot x` in
+  $`\mathcal{D}(\top, E)`.
+* {forward}`TauCeti.coe_radialTestField`: as a function, it is $`x \mapsto k \|x\| \cdot x`.
+* {forward}`TauCeti.divergenceCLM_radialTestField`: its divergence is $`n k \|x\| + \|x\| k' \|x\|`.
 -/
 
 public section
@@ -42,16 +47,16 @@ open scoped Topology ContDiff Distributions
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {k : ℝ → ℝ}
 
-/-- The radial vector field `x ↦ k ‖x‖ • x` vanishes near the origin when the topological support
-of `k` lies in `(0, ∞)`. -/
+/-- The radial vector field $`x \mapsto k \|x\| \cdot x` vanishes near the origin when the
+topological support of {lean}`k` lies in $`(0, \infty)`. -/
 private theorem eventuallyEq_zero_comp_norm_smul_self (hk : tsupport k ⊆ Ioi 0) :
     (fun x : E ↦ k ‖x‖ • x) =ᶠ[𝓝 0] 0 := by
   filter_upwards [(continuous_norm.tendsto (0 : E)).eventually
     (TauCeti.eventuallyEq_zero_of_tsupport_subset_Ioi hk (le_of_eq norm_zero))] with x hx
   simp [hx]
 
-/-- The radial vector field `x ↦ k ‖x‖ • x` is smooth when `k` is smooth with topological support
-in `(0, ∞)`. -/
+/-- The radial vector field $`x \mapsto k \|x\| \cdot x` is smooth when {lean}`k` is smooth with
+topological support in $`(0, \infty)`. -/
 theorem ContDiff.comp_norm_smul_self (hk : ContDiff ℝ ∞ k) (hks : tsupport k ⊆ Ioi 0) :
     ContDiff ℝ ∞ fun x : E ↦ k ‖x‖ • x := by
   refine contDiff_iff_contDiffAt.2 fun x ↦ ?_
@@ -64,22 +69,22 @@ namespace TauCeti
 
 variable [FiniteDimensional ℝ E]
 
-/-- The radial test vector field `x ↦ k ‖x‖ • x` on `E`, for a smooth `k` with compact support
-in `(0, ∞)`. -/
+/-- The radial test vector field $`x \mapsto k \|x\| \cdot x` on {lean}`E`, for a smooth {lean}`k`
+with compact support in $`(0, \infty)`. -/
 def radialTestField (k : ℝ → ℝ) (hk : ContDiff ℝ ∞ k) (hkc : HasCompactSupport k)
     (hks : tsupport k ⊆ Ioi 0) : 𝓓((⊤ : Opens E), E) :=
   ⟨fun x ↦ k ‖x‖ • x, hk.comp_norm_smul_self hks, (hkc.comp_norm (E := E)).smul_right,
     subset_univ _⟩
 
-/-- The radial test vector field `radialTestField k _ _ _`, as a function, is
-`x ↦ k ‖x‖ • x`. -/
+/-- The radial test vector field {lean}`radialTestField (E := E) k _ _ _`, as a function, is
+$`x \mapsto k \|x\| \cdot x`. -/
 theorem coe_radialTestField {hk : ContDiff ℝ ∞ k} {hkc : HasCompactSupport k}
     {hks : tsupport k ⊆ Ioi 0} :
     ⇑(radialTestField k hk hkc hks) = fun x : E ↦ k ‖x‖ • x :=
   (rfl)
 
-/-- **The divergence of a radial vector field.** In a finite-dimensional real inner product space
-of dimension `n`, the divergence of `x ↦ k ‖x‖ • x` is `n k ‖x‖ + ‖x‖ k' ‖x‖`. -/
+/-- *The divergence of a radial vector field.* In a finite-dimensional real inner product space of
+dimension $`n`, the divergence of $`x \mapsto k \|x\| \cdot x` is $`n k \|x\| + \|x\| k' \|x\|`. -/
 theorem divergenceCLM_radialTestField {hk : ContDiff ℝ ∞ k}
     {hkc : HasCompactSupport k} {hks : tsupport k ⊆ Ioi 0} (x : E) :
     divergenceCLM (radialTestField k hk hkc hks) x =

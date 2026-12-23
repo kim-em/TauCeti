@@ -10,27 +10,31 @@ public import Mathlib.Basic.Real.Basic
 
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monotonicity of a convex perspective
 
-For a convex function vanishing at zero, the perspective `s ↦ s * Φ (P / s)` is
-nonincreasing on the positive half-line when `P ≥ 0`. This scalar comparison allows an
+For a convex function vanishing at zero, the perspective $`s \mapsto s \Phi(P / s)` is
+nonincreasing on the positive half-line when $`P \ge 0`. This scalar comparison allows an
 upper bound on a reciprocal-gradient integral to be substituted into a level-set Jensen
 inequality.
 
-For a convex function `L` on a real vector space, the action `s L (s⁻¹ v)` of crossing a
-displacement `v` in time `s` is subadditive along a constant velocity.
+For a convex function $`L` on a real vector space, the action $`s L(s^{-1} v)` of crossing a
+displacement $`v` in time $`s` is subadditive along a constant velocity.
 
 ## Main statements
 
-* `ConvexOn.antitoneOn_mul_map_div`: monotonicity of the perspective in its denominator.
-* `ConvexOn.add_mul_inv_smul_add_smul_le`: subadditivity of the action along a constant velocity.
+* {forward}`ConvexOn.antitoneOn_mul_map_div`: monotonicity of the perspective in its denominator.
+* {forward}`ConvexOn.add_mul_inv_smul_add_smul_le`: subadditivity of the action along a constant
+  velocity.
 
 ## References
 
 * G. Bianchi, R. J. Gardner, P. Gronchi, M. Kiderlen,
-  *The Pólya–Szegő inequality for smoothing rearrangements*, Theorem 5.8.
+  _The Pólya–Szegő inequality for smoothing rearrangements_, Theorem 5.8.
 -/
 
 public section
@@ -40,7 +44,7 @@ open Set
 namespace ConvexOn
 
 /-- The perspective of a convex function vanishing at zero is nonincreasing in its
-positive denominator, for a fixed nonnegative numerator. No monotonicity of `Φ` is needed. -/
+positive denominator, for a fixed nonnegative numerator. No monotonicity of {lean}`Φ` is needed. -/
 theorem antitoneOn_mul_map_div {Φ : ℝ → ℝ} (hΦ : ConvexOn ℝ (Ici 0) Φ)
     (hΦ0 : Φ 0 = 0) {P : ℝ} (hP : 0 ≤ P) :
     AntitoneOn (fun s : ℝ ↦ s * Φ (P / s)) (Ioi 0) := by
@@ -57,9 +61,11 @@ theorem antitoneOn_mul_map_div {Φ : ℝ → ℝ} (hΦ : ConvexOn ℝ (Ici 0) Φ
     t * Φ (P / t) ≤ t * (s / t * Φ (P / s)) := mul_le_mul_of_nonneg_left h ht.le
     _ = s * Φ (P / s) := by field_simp [ne_of_gt ht]
 
-/-- For a convex function `L`, the action `s L (s⁻¹ v)` of crossing a displacement `v` in time `s`
-is subadditive along a constant velocity: crossing `v + h w` in time `t + h` costs at most crossing
-`v` in time `t` and then moving at velocity `w` for time `h ≥ 0`. -/
+/-- For a convex function {lean}`L`, the action $`s L(s^{-1} v)` of crossing a displacement
+{lean}`v` in time $`s` is subadditive along a constant velocity: crossing {lean}`v + h • w` in time
+$`t + h` costs at most crossing {lean}`v` in time {lean}`t` and then moving at velocity {lean}`w`
+for time $`h \ge 0`.
+-/
 theorem add_mul_inv_smul_add_smul_le {E : Type*} [AddCommGroup E] [Module ℝ E] {L : E → ℝ}
     (hLc : ConvexOn ℝ univ L) {t h : ℝ} (ht : 0 < t) (hh : 0 ≤ h) (v w : E) :
     (t + h) * L ((t + h)⁻¹ • (v + h • w)) ≤ t * L (t⁻¹ • v) + h * L w := by

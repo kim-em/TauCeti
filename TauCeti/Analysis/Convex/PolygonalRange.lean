@@ -9,21 +9,24 @@ public import Mathlib.Analysis.Convex.Segment
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Topology.Compactification.OnePoint.Basic
 import TauCeti.Data.Fin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The range of a map from the projective line onto a closed polygonal chain
 
-A map from the projective line `OnePoint ℝ` into a real vector space, which agrees with a map `B`
-on the reals, sends `∞` to a vertex `V`, and whose restrictions to the intervals cut out by finitely
-many ordered points trace consecutive sides of a polygonal chain, has range exactly the union of
-the sides. The bounded intervals map onto the sides between consecutive vertices, and the two
-unbounded intervals onto the two sides at `V` with `V` omitted. Each inclusion needs only one
+A map from the projective line {lean}`OnePoint ℝ` into a real vector space, which agrees with a map
+$`B` on the reals, sends $`\infty` to a vertex $`V`, and whose restrictions to the intervals cut out
+by finitely many ordered points trace consecutive sides of a polygonal chain, has range exactly the
+union of the sides. The bounded intervals map onto the sides between consecutive vertices, and the
+two unbounded intervals onto the two sides at $`V` with $`V` omitted. Each inclusion needs only one
 direction of this description.
 
 ## Main results
 
-* `TauCeti.range_subset_union_segments`: the range lies in the union of the sides.
-* `TauCeti.union_segments_subset_range`: the union of the sides lies in the range.
+* {forward}`TauCeti.range_subset_union_segments`: the range lies in the union of the sides.
+* {forward}`TauCeti.union_segments_subset_range`: the union of the sides lies in the range.
 -/
 
 public section
@@ -33,10 +36,11 @@ open scoped OnePoint
 
 namespace TauCeti
 
-/-- Let `g` be a map from the projective line to a real vector space `E` with `g ∞ = V` that
-agrees with `B` on the reals.  If `B` carries each interval between consecutive `a i` into the side
-between consecutive vertices `P`, and the two unbounded intervals into the two sides at `V`, then
-the range of `g` lies in the union of the sides. -/
+/-- Let {lean}`g` be a map from the projective line to a real vector space {lean}`E` with
+$`g \infty = V` that agrees with {lean}`B` on the reals. If {lean}`B` carries each interval between
+consecutive $`a(i)` into the side between consecutive vertices {lean}`P`, and the two unbounded
+intervals into the two sides at {lean}`V`, then the range of {lean}`g` lies in the union of the
+sides. -/
 theorem range_subset_union_segments {E : Type*} [AddCommGroup E] [Module ℝ E] {n : ℕ}
     (a : Fin (n + 1) → ℝ) (g : OnePoint ℝ → E)
     (B : ℝ → E) (P : Fin (n + 1) → E) (V : E) (hinfty : g ∞ = V) (hcoe : ∀ x : ℝ, g x = B x)
@@ -67,10 +71,10 @@ theorem range_subset_union_segments {E : Type*} [AddCommGroup E] [Module ℝ E] 
           have himage : B x ∈ B '' Icc (a i.castSucc) (a i.succ) := ⟨x, hi, rfl⟩
           exact Or.inl (Or.inl (Set.mem_iUnion.mpr ⟨i, hbounded i himage⟩))
 
-/-- Let `g` and `B` be as in `range_subset_union_segments`. If each side between consecutive
-vertices lies in the image under `B` of the corresponding interval, and the two sides at `V`, with
-`V` omitted, lie in the images of the two unbounded intervals, then the union of the sides lies in
-the range of `g`, the vertex at infinity being `g ∞`. -/
+/-- Let {lean}`g` and {lean}`B` be as in {name}`range_subset_union_segments`. If each side between
+consecutive vertices lies in the image under {lean}`B` of the corresponding interval, and the two
+sides at {lean}`V`, with {lean}`V` omitted, lie in the images of the two unbounded intervals, then
+the union of the sides lies in the range of {lean}`g`, the vertex at infinity being $`g \infty`. -/
 theorem union_segments_subset_range {E : Type*} [AddCommGroup E] [Module ℝ E] {n : ℕ}
     (a : Fin (n + 1) → ℝ) (g : OnePoint ℝ → E)
     (B : ℝ → E) (P : Fin (n + 1) → E) (V : E) (hinfty : g ∞ = V) (hcoe : ∀ x : ℝ, g x = B x)

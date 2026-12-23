@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Analysis.Convex.Sequence.Int.Basic
 
+set_option doc.verso true
+
 /-!
 # Reconstruction of two-sided convex heights from supporting values
 
@@ -17,12 +19,15 @@ supremum of the supporting lines. This recovers a two-sided lower convex envelop
 from the supporting values of its input and characterises polygon comparison by
 comparison of supporting values, without choosing a first point or a vertex walk.
 
-The affine-minorant arguments extend those in `IsConvexSeq.exists_affine_minorant_eq`
-and `IsConvexSeq.coe_le_iff_exists_affine_minorant` to integer indices.
+The affine-minorant arguments extend those in
+{name (full := TauCeti.IsConvexSeq.exists_affine_minorant_eq)}`IsConvexSeq.exists_affine_minorant_eq`
+and
+{name (full := TauCeti.IsConvexSeq.coe_le_iff_exists_affine_minorant)}`IsConvexSeq.coe_le_iff_exists_affine_minorant`
+to integer indices.
 
 ## References
 
-* M. Lazard, *Les zéros d'une fonction analytique d'une variable sur un corps valué complet*,
+* M. Lazard, _Les zéros d'une fonction analytique d'une variable sur un corps valué complet_,
   Publications Mathématiques de l'IHÉS 14 (1962), §1.
 -/
 

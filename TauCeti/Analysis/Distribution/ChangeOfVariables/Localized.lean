@@ -11,43 +11,49 @@ public import TauCeti.Analysis.Distribution.TemperateGrowth
 import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
 import TauCeti.Analysis.Calculus.FDeriv.Equiv
 import TauCeti.Geometry.Manifold.Diffeomorph.Germ
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Localized changes of variables as finite sums of global ones
 
-Let `e` be a smooth open partial homeomorphism of a finite-dimensional real normed space `E` with
-smooth inverse, such as a transition map between two charts of a manifold, and let `θ` be a smooth
-function with compact support in the source of `e`. This file writes the localized pullback
-`u ↦ θ · (u ∘ e)`, extended by `0` off the source, as a finite sum `∑ᵢ φᵢ · (u ∘ Φᵢ)` of
-pullbacks along bijections `Φᵢ` of `E` that are smooth with bounded derivatives of every positive
-order, multiplied by Schwartz functions `φᵢ` (`TauCeti.exists_sum_smul_comp_eq_smul_comp`).
+Let $`e` be a smooth open partial homeomorphism of a finite-dimensional real normed space $`E` with
+smooth inverse, such as a transition map between two charts of a manifold, and let $`\theta` be a
+smooth function with compact support in the source of $`e`. This file writes the localized pullback
+$`u \mapsto \theta \cdot (u \circ e)`, extended by $`0` off the source, as a finite sum
+$`\sum_i \varphi_i \cdot (u \circ \Phi_i)` of pullbacks along bijections $`\Phi_i` of $`E` that are
+smooth with bounded derivatives of every positive order, multiplied by Schwartz functions
+$`\varphi_i` ({forward}`TauCeti.exists_sum_smul_comp_eq_smul_comp`).
 
 Pullbacks along such bijections and multiplication by Schwartz functions are bounded on the usual
-function spaces of `E` (Lebesgue, Schwartz, Sobolev and Besov spaces), so this reduces the
-boundedness of localized changes of variables on those spaces to the global mapping theorems:
-for every additive map `L` out of `𝓢(E, F)` into a seminormed group, if `‖L (u ∘ Φ)‖` and
-`‖L (φ · u)‖` are bounded by multiples of `‖L u‖` for all such `Φ` and all Schwartz functions `φ`,
-then so is `‖L (θ · (u ∘ e))‖` (`TauCeti.exists_norm_le_of_eq_smul_comp`).
+function spaces of $`E` (Lebesgue, Schwartz, Sobolev and Besov spaces), so this reduces the
+boundedness of localized changes of variables on those spaces to the global mapping theorems: for
+every additive map $`L` out of $`\mathcal{S}(E, F)` into a seminormed group, if
+$`\|L (u \circ \Phi)\|` and $`\|L (\varphi \cdot u)\|` are bounded by multiples of $`\|L u\|` for
+all such $`\Phi` and all Schwartz functions $`\varphi`, then so is
+$`\|L (\theta \cdot (u \circ e))\|` ({forward}`TauCeti.exists_norm_le_of_eq_smul_comp`).
 
 ## The argument
 
-Near each point of its source, `e` agrees with such a bijection
-(`TauCeti.exists_equiv_eventuallyEq_of_det_fderiv_ne_zero`). A finite partition of unity `χᵢ` on
-the support of `θ`, subordinate to the open sets where `e` agrees with bijections `Φᵢ`, gives
-`θ · (u ∘ e) = ∑ᵢ (θ χᵢ) · (u ∘ Φᵢ)`.
+Near each point of its source, $`e` agrees with such a bijection
+({name}`TauCeti.exists_equiv_eventuallyEq_of_det_fderiv_ne_zero`). A finite partition of unity
+$`\chi_i` on the support of $`\theta`, subordinate to the open sets where $`e` agrees with
+bijections $`\Phi_i`, gives
+$`\theta \cdot (u \circ e) = \sum_i (\theta \chi_i) \cdot (u \circ \Phi_i)`.
 
 ## Main results
 
-* `TauCeti.exists_sum_smul_comp_eq_smul_comp`: a localized change of variables as a finite sum of
-  global ones multiplied by Schwartz functions.
-* `TauCeti.exists_norm_le_of_eq_smul_comp`: localized changes of variables are bounded in every
-  norm in which global changes of variables and multiplication by Schwartz functions are.
+* {forward}`TauCeti.exists_sum_smul_comp_eq_smul_comp`: a localized change of variables as a finite
+  sum of global ones multiplied by Schwartz functions.
+* {forward}`TauCeti.exists_norm_le_of_eq_smul_comp`: localized changes of variables are bounded in
+  every norm in which global changes of variables and multiplication by Schwartz functions are.
 
 ## References
 
-* M. E. Taylor, *Partial Differential Equations I*, 2nd ed., Springer, 2011, Chapter 4, §1
-  (invariance of `H^s` under diffeomorphisms, and its localization).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Springer, 1985,
+* M. E. Taylor, _Partial Differential Equations I_, 2nd ed., Springer, 2011, Chapter 4, §1
+  (invariance of $`H^s` under diffeomorphisms, and its localization).
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Springer, 1985,
   Appendix B.1.
 -/
 
@@ -63,11 +69,12 @@ open scoped SchwartzMap ContDiff
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
 variable {F : Type*} [AddCommGroup F] [Module ℂ F] in
-/-- **Localized changes of variables as finite sums.** Let `e` be a smooth open partial
-homeomorphism of `E` with smooth inverse and `θ` a smooth function with compact support in the
-source of `e`. There are finitely many Schwartz functions `φ x` and bijections `Φ x` of `E` that
-are smooth with smooth inverses with bounded derivatives of every positive order, such that
-`θ · (u ∘ e)` is `∑ x, φ x · (u ∘ Φ x)` for every function `u`. -/
+/-- *Localized changes of variables as finite sums.* Let {lean}`e` be a smooth open partial
+homeomorphism of {lean}`E` with smooth inverse and {lean}`θ` a smooth function with compact support
+in the source of {lean}`e`. There are finitely many Schwartz functions $`\varphi x` and bijections
+$`\Phi x` of {lean}`E` that are smooth with smooth inverses with bounded derivatives of every
+positive order, such that $`\theta \cdot (u \circ e)` is
+$`\sum_x \varphi(x) \cdot (u \circ \Phi(x))` for every function $`u`. -/
 theorem exists_sum_smul_comp_eq_smul_comp {e : OpenPartialHomeomorph E E}
     (he : ContDiffOn ℝ ∞ e e.source) (he' : ContDiffOn ℝ ∞ e.symm e.target) {θ : E → ℝ}
     (hθ : ContDiff ℝ ∞ θ) (hθc : HasCompactSupport θ) (hθe : tsupport θ ⊆ e.source) :
@@ -111,13 +118,14 @@ section Norm
 variable {F X G : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [SeminormedAddCommGroup X]
   [FunLike G 𝓢(E, F) X] [AddMonoidHomClass G 𝓢(E, F) X]
 
-/-- **Localized changes of variables are bounded.** Let `L` be an additive map out of `𝓢(E, F)`
-into a seminormed group such that the pullback along every bijection `Φ` of `E` that is smooth
-with smooth inverse with bounded derivatives of every positive order, and multiplication by every
-complex Schwartz function, are bounded in `‖L ·‖`. Let `e` be a smooth open partial homeomorphism
-of `E` with smooth inverse and `θ` a smooth function with compact support in the source of `e`.
-Then `u ↦ θ · (u ∘ e)`, extended by `0` off the source, is bounded in `‖L ·‖`: there is a constant
-`C` with `‖L v‖ ≤ C ‖L u‖` whenever `v = θ · (u ∘ e)`. -/
+/-- *Localized changes of variables are bounded.* Let {lean}`L` be an additive map out of
+$`\mathcal{S}(E, F)` into a seminormed group such that the pullback along every bijection $`\Phi` of
+{lean}`E` that is smooth with smooth inverse with bounded derivatives of every positive order, and
+multiplication by every complex Schwartz function, are bounded in $`\|L \cdot\|`. Let {lean}`e` be a
+smooth open partial homeomorphism of {lean}`E` with smooth inverse and {lean}`θ` a smooth function
+with compact support in the source of {lean}`e`. Then $`u \mapsto \theta \cdot (u \circ e)`,
+extended by $`0` off the source, is bounded in $`\|L \cdot\|`: there is a constant $`C` with
+$`\|L v\| \le C \|L u\|` whenever $`v = \theta \cdot (u \circ e)`. -/
 theorem exists_norm_le_of_eq_smul_comp (L : G)
     (hcomp : ∀ (Φ : E ≃ E) (hΦ : (Φ : E → E).HasTemperateGrowth)
       (hΨ : (Φ.symm : E → E).HasTemperateGrowth),

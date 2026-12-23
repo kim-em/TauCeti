@@ -12,57 +12,64 @@ public import TauCeti.Analysis.Distribution.TemperateGrowth
 import TauCeti.Analysis.Calculus.IteratedFDeriv.FDerivApply
 import TauCeti.Analysis.Normed.Operator.Basic
 import TauCeti.Data.Fin.Tuple.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Directional differentiation and linear maps on Schwartz space
 
 Directional derivatives of a Schwartz function commute, since its second derivative is symmetric,
-and they commute with translation (`SchwartzMap.lineDerivOp_compSubConstCLM`) and with
+and they commute with translation ({forward}`SchwartzMap.lineDerivOp_compSubConstCLM`) and with
 multiplication by a constant from any normed field acting on the values, provided this action
-commutes with real scalar multiplication (`SchwartzMap.lineDerivOp_smul`).
-Near a point where a Schwartz function is constant, its line derivatives vanish
-(`SchwartzMap.lineDerivOp_eventuallyEq_zero`).
-For a Schwartz function valued in a finite `L^p` product, such as Euclidean space, taking a
-coordinate commutes with differentiation along any direction
-(`SchwartzMap.fderiv_apply_eq_lineDerivOp_apply`).
-On the plane `ℂ`, the Laplacian is the sum of the second derivatives along `1` and `I`.
-On `𝓢(ℝ, F)`, the `m`-th power of `SchwartzMap.derivCLM` is the `m`-th iterated derivative
-(`SchwartzMap.coe_derivCLM_pow`).
-A directional derivative raises the order of differentiation in the Schwartz seminorms by one,
-`p_{k,n}(∂_v f) ≤ ‖v‖ p_{k,n+1}(f)` (`SchwartzMap.seminorm_lineDerivOp_le`), and an iterated one
-`∂^{v} f` along `v : Fin m → V` raises it by `m` (`SchwartzMap.seminorm_iteratedLineDerivOp_le`).
+commutes with real scalar multiplication ({forward}`SchwartzMap.lineDerivOp_smul`). Near a point
+where a Schwartz function is constant, its line derivatives vanish
+({forward}`SchwartzMap.lineDerivOp_eventuallyEq_zero`). For a Schwartz function valued in a finite
+$`L^p` product, such as Euclidean space, taking a coordinate commutes with differentiation along any
+direction ({forward}`SchwartzMap.fderiv_apply_eq_lineDerivOp_apply`). On the plane $`\mathbb{C}`,
+the Laplacian is the sum of the second derivatives along $`1` and $`I`. On
+$`\mathcal{S}(\mathbb{R}, F)`, the $`m`-th power of {name}`SchwartzMap.derivCLM` is the $`m`-th
+iterated derivative ({forward}`SchwartzMap.coe_derivCLM_pow`). A directional derivative raises the
+order of differentiation in the Schwartz seminorms by one,
+$`p_{k,n}(\partial_v f) \le \|v\| \, p_{k,n+1}(f)` ({forward}`SchwartzMap.seminorm_lineDerivOp_le`),
+and an iterated one $`\partial^{v} f` along {forward_lean (ns := SchwartzMap)}`v : Fin m → V` raises
+it by $`m` ({forward}`SchwartzMap.seminorm_iteratedLineDerivOp_le`).
 
 Applying a continuous real- or complex-linear map to the values of a Schwartz function commutes
 with directional differentiation, and hence with the Laplacian. In particular, real and imaginary
 parts, and the embedding of real-valued functions into complex Schwartz space, commute with
 differentiation, and complex conjugation commutes with the Laplacian
-(`SchwartzMap.laplacian_conjCLM`).
+({forward}`SchwartzMap.laplacian_conjCLM`).
 
-Pairing with a function `g` of temperate growth through a continuous bilinear map `B` satisfies
-the Leibniz rule `∂_v B(f, g) = B(f, ∂_v g) + B(∂_v f, g)` (`SchwartzMap.lineDerivOp_bilinLeftCLM`).
-For multiplication by `g` it reads `∂_v (g f) = (∂_v g) f + g ∂_v f`, and for a continuous
-real-linear `L` with values in a normed field over `ℝ`, such as `ℝ` or `ℂ`, it reads
-`∂_v (L f) = L ∂_v f + L v f`, with iterate
-`∂_v^(k+1) (L f) = L ∂_v^(k+1) f + (k + 1) L v ∂_v^k f`; when `f` vanishes outside
-`closedBall 0 t`, this bounds at each point `x`
-`‖∂_v^(k+1) (L f) (x)‖ ≤ t ‖L‖ ‖∂_v^(k+1) f (x)‖ + (k + 1) ‖L‖ ‖v‖ ‖∂_v^k f (x)‖`
-(`SchwartzMap.norm_iterate_lineDerivOp_smulLeftCLM_clm_le_of_support_subset_closedBall`). On the
-Fourier side, multiplying a symbol by `2πi ⟪h, ξ⟫` differentiates its kernel along `h`, so these
-identities control the derivatives of the symbol of a differentiated kernel.
+Pairing with a function $`g` of temperate growth through a continuous bilinear map $`B` satisfies
+the Leibniz rule $`\partial_v B(f, g) = B(f, \partial_v g) + B(\partial_v f, g)`
+({forward}`SchwartzMap.lineDerivOp_bilinLeftCLM`). For multiplication by $`g` it reads
+$`\partial_v (g f) = (\partial_v g) f + g \, \partial_v f`, and for a continuous real-linear $`L`
+with values in a normed field over $`\mathbb{R}`, such as $`\mathbb{R}` or $`\mathbb{C}`, it reads
+$`\partial_v (L f) = L \, \partial_v f + L(v) f`, with iterate
+$`\partial_v^{k+1} (L f) = L \, \partial_v^{k+1} f + (k + 1) L(v) \, \partial_v^k f`; when $`f`
+vanishes outside $`\operatorname{closedBall}(0, t)`, this bounds at each point $`x`
+$`\|\partial_v^{k+1} (L f)(x)\| \le t \|L\| \|\partial_v^{k+1} f(x)\| + (k + 1) \|L\| \|v\| \|\partial_v^k f(x)\|`
+({forward}`SchwartzMap.norm_iterate_lineDerivOp_smulLeftCLM_clm_le_of_support_subset_closedBall`).
+On the Fourier side, multiplying a symbol by $`2\pi i \langle h, \xi \rangle` differentiates its
+kernel along $`h`, so these identities control the derivatives of the symbol of a differentiated
+kernel.
 
 The real or complex inner pairing satisfies directional integration by parts
-(`SchwartzMap.integral_inner_lineDerivOp_right_eq_neg_left`), with sign `(-1)^k` after
-transferring `k` derivatives (`SchwartzMap.integral_inner_iterate_lineDerivOp_right_eq`).
+({forward}`SchwartzMap.integral_inner_lineDerivOp_right_eq_neg_left`), with sign $`(-1)^k` after
+transferring $`k` derivatives ({forward}`SchwartzMap.integral_inner_iterate_lineDerivOp_right_eq`).
 Integrating by parts along an orthonormal basis gives Green's identity
-`∫ B(f, Δg) = -∑ᵢ ∫ B(∂_{bᵢ} f, ∂_{bᵢ} g)` for a continuous bilinear map `B`
-(`SchwartzMap.integral_bilinear_laplacian_right_eq_neg_sum`). For the inner product this reads
-`∫ ⟪f, Δf⟫ = -∑ᵢ ‖∂_{bᵢ} f‖₂²` (`SchwartzMap.integral_inner_laplacian_right_self_eq_neg_sum`),
-and for the shifted Laplacian `-Δ + c` it is the energy identity
-`∫ ⟪f, (-Δ + c) f⟫ = ∑ᵢ ‖∂_{bᵢ} f‖₂² + c ‖f‖₂²`
-(`SchwartzMap.integral_inner_neg_laplacian_add_smul_self`). Integrating by parts `k` times along
-directions `m : Fin k → E` moves the derivatives to the other side in reverse order, with the sign
-`(-1) ^ k`: `∫ L (∂^{m} f) g = (-1) ^ k ∫ L f (∂^{m ∘ rev} g)`
-(`SchwartzMap.integral_bilinear_iteratedLineDerivOp_left_eq_neg_one_pow_smul_right`).
+$`\int B(f, \Delta g) = -\sum_i \int B(\partial_{b_i} f, \partial_{b_i} g)` for a continuous
+bilinear map $`B` ({forward}`SchwartzMap.integral_bilinear_laplacian_right_eq_neg_sum`). For the
+inner product this reads $`\int \langle f, \Delta f \rangle = -\sum_i \|\partial_{b_i} f\|_2^2`
+({forward}`SchwartzMap.integral_inner_laplacian_right_self_eq_neg_sum`), and for the shifted
+Laplacian $`-\Delta + c` it is the energy identity
+$`\int \langle f, (-\Delta + c) f \rangle = \sum_i \|\partial_{b_i} f\|_2^2 + c \|f\|_2^2`
+({forward}`SchwartzMap.integral_inner_neg_laplacian_add_smul_self`). Integrating by parts $`k` times
+along directions {forward_lean (ns := SchwartzMap)}`m : Fin k → E` moves the derivatives to the
+other side in reverse order, with the sign $`(-1)^k`:
+$`\int L(\partial^{m} f, g) = (-1)^k \int L(f, \partial^{m \circ \operatorname{rev}} g)`
+({forward}`SchwartzMap.integral_bilinear_iteratedLineDerivOp_left_eq_neg_one_pow_smul_right`).
 -/
 
 public section
@@ -125,7 +132,7 @@ theorem laplacian_conjCLM {W : Type*} [NormedAddCommGroup W] [InnerProductSpace 
     simp
   rw [hc, hc, laplacian_postcompCLM (𝕜 := ℝ)]
 
-/-- **Directional derivatives of Schwartz functions commute.** -/
+/-- *Directional derivatives of Schwartz functions commute.* -/
 theorem lineDerivOp_comm (f : 𝓢(V, F)) (v w : V) : ∂_{v} (∂_{w} f) = ∂_{w} (∂_{v} f) := by
   ext x
   have hd : DifferentiableAt ℝ (fderiv ℝ (f : V → F)) x :=
@@ -144,8 +151,8 @@ theorem lineDerivOp_compSubConstCLM (f : 𝓢(V, F)) (a v : V) :
   rw [lineDerivOp_apply_eq_fderiv, funext (compSubConstCLM_apply f a), fderiv_comp_sub,
     compSubConstCLM_apply, lineDerivOp_apply_eq_fderiv]
 
-/-- The `m`-th power of the one-dimensional derivative on Schwartz space is the `m`-th iterated
-derivative. -/
+/-- The {lean}`m`-th power of the one-dimensional derivative on Schwartz space is the {lean}`m`-th
+iterated derivative. -/
 @[simp]
 theorem coe_derivCLM_pow (m : ℕ) (f : 𝓢(ℝ, F)) :
     ⇑((derivCLM 𝕜 F ^ m) f) = iteratedDeriv m f := by
@@ -162,7 +169,7 @@ section Seminorm
 variable [NormedField 𝕜] [NormedSpace 𝕜 F] [SMulCommClass ℝ 𝕜 F]
 
 /-- A directional derivative raises the order of differentiation of a Schwartz seminorm by one:
-`p_{k,n}(∂_v f) ≤ ‖v‖ p_{k,n+1}(f)`. -/
+$`p_{k,n}(\partial_v f) \le \|v\| \, p_{k,n+1}(f)`. -/
 theorem seminorm_lineDerivOp_le (v : V) (f : 𝓢(V, F)) (k n : ℕ) :
     SchwartzMap.seminorm 𝕜 k n (∂_{v} f) ≤ ‖v‖ * SchwartzMap.seminorm 𝕜 k (n + 1) f := by
   refine seminorm_le_bound 𝕜 k n _ (by positivity) fun x ↦ ?_
@@ -178,8 +185,9 @@ theorem seminorm_lineDerivOp_le (v : V) (f : 𝓢(V, F)) (k n : ℕ) :
         gcongr
         exact le_seminorm 𝕜 k (n + 1) f x
 
-/-- An iterated directional derivative along `v : Fin m → V` raises the order of
-differentiation of a Schwartz seminorm by `m`: `p_{k,n}(∂^{v} f) ≤ (∏ ‖vᵢ‖) p_{k,n+m}(f)`. -/
+/-- An iterated directional derivative along {lean}`v : Fin m → V` raises the order of
+differentiation of a Schwartz seminorm by {lean}`m`:
+$`p_{k,n}(\partial^{v} f) \le \left(\prod \|v_i\|\right) p_{k,n+m}(f)`. -/
 theorem seminorm_iteratedLineDerivOp_le {m : ℕ} (v : Fin m → V) (f : 𝓢(V, F)) (k n : ℕ) :
     SchwartzMap.seminorm 𝕜 k n (∂^{v} f) ≤
       (∏ i, ‖v i‖) * SchwartzMap.seminorm 𝕜 k (n + m) f := by
@@ -205,8 +213,9 @@ theorem lineDerivOp_eventuallyEq_zero {f : 𝓢(V, F)} {x : V} {c : F}
 
 open scoped ENNReal in
 /-- Taking a coordinate commutes with directional differentiation: for a Schwartz function with
-values in a finite `L^p` product (for instance Euclidean space), the derivative along `v` of its
-`i`-th coordinate is the `i`-th coordinate of its line derivative along `v`. -/
+values in a finite $`L^p` product (for instance Euclidean space), the derivative along {lean}`v` of
+its {lean}`i`-th coordinate is the {lean}`i`-th coordinate of its line derivative along {lean}`v`.
+-/
 @[simp]
 theorem fderiv_apply_eq_lineDerivOp_apply {ι : Type*} [Fintype ι] {p : ℝ≥0∞} [Fact (1 ≤ p)]
     {β : ι → Type*} [∀ i, NormedAddCommGroup (β i)] [∀ i, NormedSpace ℝ (β i)]
@@ -217,16 +226,17 @@ theorem fderiv_apply_eq_lineDerivOp_apply {ι : Type*} [Fintype ι] {p : ℝ≥0
     ContinuousLinearMap.comp_apply] using congr($hp v)
 
 open Laplacian in
-/-- **The Laplacian on the plane in coordinates**: `Δ f = ∂₁² f + ∂₂² f` for a Schwartz function
-`f` on `ℂ`, where `∂₁` and `∂₂` differentiate along `1` and `I`. -/
+/-- *The Laplacian on the plane in coordinates*: $`\Delta f = \partial_1^2 f + \partial_2^2 f` for a
+Schwartz function {lean}`f` on $`\mathbb{C}`, where $`\partial_1` and $`\partial_2` differentiate
+along $`1` and $`I`. -/
 theorem laplacian_eq_lineDerivOp_one_I (f : 𝓢(ℂ, F)) :
     Δ f = ∂_{(1 : ℂ)} (∂_{(1 : ℂ)} f) + ∂_{Complex.I} (∂_{Complex.I} f) := by
   simp [laplacian_eq_sum Complex.orthonormalBasisOneI, Fin.sum_univ_two]
 
-/-- Directional differentiation commutes with multiplication by a constant `c` from any normed
-field `R` acting on the values, provided this action commutes with real scalar multiplication
-(`SMulCommClass ℝ R F`). Mathlib's `LineDeriv.lineDerivOp_smul` covers only `RCLike` scalars on
-Schwartz space. -/
+/-- Directional differentiation commutes with multiplication by a constant {lean}`c` from any normed
+field {lean}`R` acting on the values, provided this action commutes with real scalar multiplication
+({lean}`SMulCommClass ℝ R F`). Mathlib's {name}`LineDeriv.lineDerivOp_smul` covers only
+{name}`RCLike` scalars on Schwartz space. -/
 @[simp]
 protected theorem lineDerivOp_smul {R : Type*} [NormedField R] [NormedSpace R F]
     [SMulCommClass ℝ R F] (f : 𝓢(V, F)) (c : R) (v : V) : ∂_{v} (c • f) = c • ∂_{v} f := by
@@ -235,8 +245,9 @@ protected theorem lineDerivOp_smul {R : Type*} [NormedField R] [NormedSpace R F]
 
 variable [NontriviallyNormedField 𝕜] [NormedAlgebra ℝ 𝕜] [NormedSpace 𝕜 F] [NormedSpace 𝕜 G]
 
-/-- **The Leibniz rule for a continuous bilinear map with a function of temperate growth**:
-`∂_v B(f, g) = B(f, ∂_v g) + B(∂_v f, g)`, where `∂_v g` is `x ↦ Dg(x) v`. -/
+/-- *The Leibniz rule for a continuous bilinear map with a function of temperate growth*:
+$`\partial_v B(f, g) = B(f, \partial_v g) + B(\partial_v f, g)`, where $`\partial_v g` is
+$`x \mapsto Dg(x) v`. -/
 theorem lineDerivOp_bilinLeftCLM {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedSpace 𝕜 E] (f : 𝓢(V, E)) (B : E →L[𝕜] F →L[𝕜] G) {g : V → F}
     (hg : g.HasTemperateGrowth) (v : V) :
@@ -251,8 +262,9 @@ theorem lineDerivOp_bilinLeftCLM {E : Type*} [NormedAddCommGroup E] [NormedSpace
     f.differentiableAt (hg.1.differentiable (by simp) x)]
   simp [lineDerivOp_apply_eq_fderiv]
 
-/-- **The Leibniz rule for multiplication by a function of temperate growth**:
-`∂_v (g f) = (∂_v g) f + g ∂_v f`, where `∂_v g` is `x ↦ Dg(x) v`. -/
+/-- *The Leibniz rule for multiplication by a function of temperate growth*:
+$`\partial_v (g f) = (\partial_v g) f + g \, \partial_v f`, where $`\partial_v g` is
+$`x \mapsto Dg(x) v`. -/
 theorem lineDerivOp_smulLeftCLM (f : 𝓢(V, F)) {g : V → 𝕜} (hg : g.HasTemperateGrowth) (v : V) :
     ∂_{v} (smulLeftCLM F g f) =
       smulLeftCLM F (fun x ↦ fderiv ℝ g x v) f + smulLeftCLM F g (∂_{v} f) := by
@@ -260,16 +272,17 @@ theorem lineDerivOp_smulLeftCLM (f : 𝓢(V, F)) {g : V → 𝕜} (hg : g.HasTem
     TauCeti.smulLeftCLM_eq_bilinLeftCLM (hg.fderiv_apply v),
     lineDerivOp_bilinLeftCLM]
 
-/-- **The Leibniz rule for multiplication by a linear function**:
-`∂_v (L f) = L ∂_v f + L v f` for a continuous real-linear map `L : V →L[ℝ] 𝕜`. -/
+/-- *The Leibniz rule for multiplication by a linear function*:
+$`\partial_v (L f) = L \, \partial_v f + L(v) f` for a continuous real-linear map
+{lean}`L : V →L[ℝ] 𝕜`. -/
 theorem lineDerivOp_smulLeftCLM_clm (f : 𝓢(V, F)) (L : V →L[ℝ] 𝕜) (v : V) :
     ∂_{v} (smulLeftCLM F L f) = smulLeftCLM F L (∂_{v} f) + L v • f := by
   rw [lineDerivOp_smulLeftCLM f L.hasTemperateGrowth, add_comm]
   simp
 
-/-- **The iterated Leibniz rule for multiplication by a linear function**:
-`∂_v^(k+1) (L f) = L ∂_v^(k+1) f + (k + 1) L v ∂_v^k f` for a continuous real-linear map
-`L : V →L[ℝ] 𝕜`. -/
+/-- *The iterated Leibniz rule for multiplication by a linear function*:
+$`\partial_v^{k+1} (L f) = L \, \partial_v^{k+1} f + (k + 1) L(v) \, \partial_v^k f` for a
+continuous real-linear map {lean}`L : V →L[ℝ] 𝕜`. -/
 theorem iterate_lineDerivOp_smulLeftCLM_clm (f : 𝓢(V, F)) (L : V →L[ℝ] 𝕜) (v : V) (k : ℕ) :
     (∂_{v})^[k + 1] (smulLeftCLM F L f) =
       smulLeftCLM F L ((∂_{v})^[k + 1] f) + ((k + 1) * L v) • (∂_{v})^[k] f := by
@@ -287,9 +300,10 @@ theorem iterate_lineDerivOp_smulLeftCLM_clm (f : 𝓢(V, F)) (L : V →L[ℝ] �
           push_cast
           ring
 
-/-- At each point `x`, for `f` supported in `Metric.closedBall 0 t`, the iterated Leibniz rule
-bounds the `(k + 1)`-st directional derivative of `L f` along `v` by
-`‖∂_v^(k+1) (L f) (x)‖ ≤ t * ‖L‖ * ‖∂_v^(k+1) f (x)‖ + (k + 1) * ‖L‖ * ‖v‖ * ‖∂_v^k f (x)‖`. -/
+/-- At each point {lean}`x`, for {lean}`f` supported in {lean}`Metric.closedBall 0 t`, the iterated
+Leibniz rule bounds the $`(k + 1)`-st directional derivative of $`L f` along {lean}`v` by
+$`\|\partial_v^{k+1} (L f)(x)\| \le t \|L\| \|\partial_v^{k+1} f(x)\| + (k + 1) \|L\| \|v\| \|\partial_v^k f(x)\|`.
+-/
 theorem norm_iterate_lineDerivOp_smulLeftCLM_clm_le_of_support_subset_closedBall (f : 𝓢(V, F))
     (L : V →L[ℝ] 𝕜) {t : ℝ} (hf : Function.support f ⊆ Metric.closedBall 0 t) (v : V) (k : ℕ)
     (x : V) :
@@ -345,8 +359,8 @@ theorem integral_inner_iterate_lineDerivOp_right_eq {𝕜 E H : Type*} [RCLike �
     ring
 
 open MeasureTheory LineDeriv Laplacian in
-/-- **Green's identity on Schwartz space**: for a continuous bilinear map `B` and an orthonormal
-basis `b`, `∫ B(f, Δg) = -∑ᵢ ∫ B(∂_{bᵢ} f, ∂_{bᵢ} g)`. -/
+/-- *Green's identity on Schwartz space*: for a continuous bilinear map {lean}`B` and an orthonormal
+basis {lean}`b`, $`\int B(f, \Delta g) = -\sum_i \int B(\partial_{b_i} f, \partial_{b_i} g)`. -/
 theorem integral_bilinear_laplacian_right_eq_neg_sum {E F₁ F₂ F₃ ι : Type*}
     [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E]
     [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure] [NormedAddCommGroup F₁]
@@ -362,9 +376,9 @@ theorem integral_bilinear_laplacian_right_eq_neg_sum {E F₁ F₂ F₃ ι : Type
     integral_bilinear_lineDerivOp_right_eq_neg_left f (∂_{b i} g) B (b i)
 
 open MeasureTheory LineDeriv in
-/-- **Iterated integration by parts on Schwartz space.** For a continuous bilinear map `L`,
-`∫ L (∂^{m} f) g = (-1) ^ k ∫ L f (∂^{m ∘ rev} g)`: the `k` derivatives move to `g` in reverse
-order, each with a minus sign. -/
+/-- *Iterated integration by parts on Schwartz space.* For a continuous bilinear map {lean}`L`,
+$`\int L(\partial^{m} f, g) = (-1)^k \int L(f, \partial^{m \circ \operatorname{rev}} g)`: the
+{lean}`k` derivatives move to {lean}`g` in reverse order, each with a minus sign. -/
 theorem integral_bilinear_iteratedLineDerivOp_left_eq_neg_one_pow_smul_right {E F₁ F₂ F₃ : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E]
     [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure] [NormedAddCommGroup F₁]
@@ -383,8 +397,9 @@ theorem integral_bilinear_iteratedLineDerivOp_left_eq_neg_one_pow_smul_right {E 
       Fin.init_comp_rev, Function.comp_apply, Fin.rev_last, pow_succ, mul_neg_one, neg_smul]
 
 open MeasureTheory LineDeriv Laplacian RealInnerProductSpace in
-/-- Green's identity for the `L²` pairing of a Schwartz function with its Laplacian: for an
-orthonormal basis `b`, `∫ ⟪f, Δf⟫ = -∑ᵢ ∫ ‖∂_{bᵢ} f‖²`. -/
+/-- Green's identity for the $`L^2` pairing of a Schwartz function with its Laplacian: for an
+orthonormal basis {lean}`b`,
+$`\int \langle f, \Delta f \rangle = -\sum_i \int \|\partial_{b_i} f\|^2`. -/
 theorem integral_inner_laplacian_right_self_eq_neg_sum {E F ι : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
     {μ : Measure E} [μ.IsAddHaarMeasure] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
@@ -396,8 +411,9 @@ theorem integral_inner_laplacian_right_self_eq_neg_sum {E F ι : Type*} [NormedA
   simpa only [real_inner_self_eq_norm_sq] using h
 
 open MeasureTheory LineDeriv Laplacian RealInnerProductSpace in
-/-- The **energy identity** for the shifted Laplacian `-Δ + c` on Schwartz space: for an
-orthonormal basis `b` and a scalar `c`, `∫ ⟪f, (-Δ + c) f⟫ = ∑ᵢ ∫ ‖∂_{bᵢ} f‖² + c ∫ ‖f‖²`. -/
+/-- The *energy identity* for the shifted Laplacian $`-\Delta + c` on Schwartz space: for an
+orthonormal basis {lean}`b` and a scalar {lean}`c`,
+$`\int \langle f, (-\Delta + c) f \rangle = \sum_i \int \|\partial_{b_i} f\|^2 + c \int \|f\|^2`. -/
 theorem integral_inner_neg_laplacian_add_smul_self {E F ι : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
     {μ : Measure E} [μ.IsAddHaarMeasure] [NormedAddCommGroup F] [InnerProductSpace ℝ F]

@@ -11,6 +11,8 @@ import TauCeti.Analysis.Convex.SimplicialComplex.Basic
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.LinearAlgebra.Dimension.Free
 
+set_option doc.verso true
+
 /-!
 # Finite common subdivisions in arbitrary real vector spaces
 

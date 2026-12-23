@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Convex.Polyhedron.Rational.LocallyClosed
 public import TauCeti.Analysis.Convex.Polyhedron.SignCell.Interior
 
+set_option doc.verso true
+
 /-!
 # Common stratifications of rational semilinear domains
 
@@ -22,15 +24,18 @@ A rational semilinear set also decomposes into disjoint relative interiors of
 finitely many closed rational-normal polyhedra contained in its closure. These
 closed charts retain boundary limits of points in the original set.
 
-This simultaneous construction is useful for endpoint domains of finitely many
-affine histories: the set of admitted history labels is constant on each stratum.
-It combines the individual arrangements supplied by
-`IsRationalSemilinear.exists_eq_biUnion_signCell`, using their dependent disjoint
-union as a common row index. Offsets remain arbitrary real numbers.
+This simultaneous construction is useful for endpoint domains of finitely many affine histories: the
+set of admitted history labels is constant on each stratum. It combines the individual arrangements
+supplied by
+{name (full := TauCeti.IsRationalSemilinear.exists_eq_biUnion_signCell)}`IsRationalSemilinear.exists_eq_biUnion_signCell`,
+using their dependent disjoint union as a common row index. Offsets remain arbitrary real numbers.
 
-Adapted from `Mei/Geometry/Convex/Polyhedron/Rational/Stratification.lean` in
+Adapted from [Mei/Geometry/Convex/Polyhedron/Rational/Stratification.lean][Stratification] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`a79c57178cc83666fc244ca6e6eeaa722e9b8bc7` (Apache 2.0).
+[a79c57178cc83666fc244ca6e6eeaa722e9b8bc7][Mei-a79c571] (Apache 2.0).
+
+[Stratification]: https://github.com/yuma-mizuno-lean/Mei/blob/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7/Mei/Geometry/Convex/Polyhedron/Rational/Stratification.lean
+[Mei-a79c571]: https://github.com/yuma-mizuno-lean/Mei/tree/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7
 -/
 
 public section

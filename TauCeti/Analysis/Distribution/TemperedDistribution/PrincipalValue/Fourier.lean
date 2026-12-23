@@ -10,45 +10,54 @@ public import TauCeti.MeasureTheory.Measure.TemperateGrowth
 import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 import TauCeti.MeasureTheory.Integral.Exp.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Fourier transforms of `1 / (x ± i0)` and `PV(1/x)`
+# The Fourier transforms of $`1 / (x \pm i_0)` and $`\operatorname{PV}(1/x)`
 
-With Mathlib's Fourier transform `𝓕 f(ξ) = ∫ e^{-2πi x ξ} f(x) dx`, the boundary values of
-`1 / z` on the real axis have the Fourier transforms
+With Mathlib's Fourier transform $`\mathcal{F} f(\xi) = \int e^{-2\pi i x \xi} f(x) \, dx`, the
+boundary values of $`1 / z` on the real axis have the Fourier transforms
 
-`𝓕 (1 / (x - i0)) = 2πi 1_{ξ < 0}`,   `𝓕 (1 / (x + i0)) = -2πi 1_{ξ > 0}`
+$`\mathcal{F}(1 / (x - i_0)) = 2\pi i \, 1_{\xi < 0}`,
+$`\mathcal{F}(1 / (x + i_0)) = -2\pi i \, 1_{\xi > 0}`
 
-(`TemperedDistribution.fourier_invSubI0` and `TemperedDistribution.fourier_invAddI0`), where
-`1_{ξ < 0}` and `1_{ξ > 0}` are the indicator functions of the two half-lines, that is, the
-tempered distributions of Lebesgue measure restricted to them. Averaging, the principal value has
-the Fourier transform `𝓕 PV(1/x) = -πi sign ξ` (`TemperedDistribution.fourier_principalValueInv`).
-Dually, the inverse Fourier transforms of these indicator functions are `(2πi)⁻¹ / (x - i0)` and
-`-(2πi)⁻¹ / (x + i0)` (`TemperedDistribution.fourierInv_toTemperedDistribution_restrict_Iio` and
-`TemperedDistribution.fourierInv_toTemperedDistribution_restrict_Ioi`). These are the
+({forward}`TemperedDistribution.fourier_invSubI0` and
+{forward}`TemperedDistribution.fourier_invAddI0`), where $`1_{\xi < 0}` and $`1_{\xi > 0}` are the
+indicator functions of the two half-lines, that is, the tempered distributions of Lebesgue measure
+restricted to them. Averaging, the principal value has the Fourier transform
+$`\mathcal{F} \operatorname{PV}(1/x) = -\pi i \operatorname{sign} \xi`
+({forward}`TemperedDistribution.fourier_principalValueInv`). Dually, the inverse Fourier transforms
+of these indicator functions are $`(2\pi i)^{-1} / (x - i_0)` and $`-(2\pi i)^{-1} / (x + i_0)`
+({forward}`TemperedDistribution.fourierInv_toTemperedDistribution_restrict_Iio` and
+{forward}`TemperedDistribution.fourierInv_toTemperedDistribution_restrict_Ioi`). These are the
 distributions with one-sided spectrum on the line: the positive- and negative-frequency parts of
-`δ`, which add up to `δ` by `TemperedDistribution.invAddI0_sub_invSubI0`.
+$`\delta`, which add up to $`\delta` by {name}`TemperedDistribution.invAddI0_sub_invSubI0`.
 
-The angular transform `F_p u(p) = ∫ e^{-ipx} u(x) dx` is `𝓕 u(p / 2π)`, and the half-lines are
-invariant under this rescaling, so the same formulas hold for `F_p` with `ξ` replaced by `p`.
+The angular transform $`F_p u(p) = \int e^{-ipx} u(x) \, dx` is $`\mathcal{F} u(p / 2\pi)`, and the
+half-lines are invariant under this rescaling, so the same formulas hold for $`F_p` with $`\xi`
+replaced by $`p`.
 
-The proof regularizes. For `ε > 0`,
+The proof regularizes. For $`\varepsilon > 0`,
 
-`1 / (x - iε) = 2πi ∫_{ξ < 0} e^{2π (ε + i x) ξ} dξ`
+$`1 / (x - i\varepsilon) = 2\pi i \int_{\xi < 0} e^{2\pi (\varepsilon + i x) \xi} \, d\xi`
 
-(`TauCeti.inv_ofReal_sub_ofReal_mul_I_eq_integral`), so by Fubini and Fourier inversion,
-`∫ 𝓕 g(x) / (x - iε) dx = 2πi ∫_{ξ < 0} e^{2πεξ} g(ξ) dξ` for every Schwartz function `g`
-(`TemperedDistribution.integral_fourier_mul_inv_sub_mul_I`): the Fourier transform of
-`1 / (x - iε)` is `2πi e^{2πεξ} 1_{ξ < 0}`. As `ε → 0⁺` the left side tends to
-`(1 / (x - i0)) (𝓕 g)` by the Sokhotski–Plemelj formula
-(`TemperedDistribution.tendsto_integral_mul_inv_sub_mul_I`) and the right side to
-`2πi ∫_{ξ < 0} g(ξ) dξ` by dominated convergence. The transform of `1 / (x + i0)` then follows from
-the jump `1 / (x + i0) - 1 / (x - i0) = -2πi δ` and `𝓕 δ = 1`.
+({name}`TauCeti.inv_ofReal_sub_ofReal_mul_I_eq_integral`), so by Fubini and Fourier inversion,
+$`\int \mathcal{F} g(x) / (x - i\varepsilon) \, dx = 2\pi i \int_{\xi < 0} e^{2\pi\varepsilon\xi} g(\xi) \, d\xi`
+for every Schwartz function $`g`
+({forward}`TemperedDistribution.integral_fourier_mul_inv_sub_mul_I`): the Fourier transform of
+$`1 / (x - i\varepsilon)` is $`2\pi i \, e^{2\pi\varepsilon\xi} 1_{\xi < 0}`. As
+$`\varepsilon \to 0^+` the left side tends to $`(1 / (x - i_0)) (\mathcal{F} g)` by the
+Sokhotski–Plemelj formula ({name}`TemperedDistribution.tendsto_integral_mul_inv_sub_mul_I`) and the
+right side to $`2\pi i \int_{\xi < 0} g(\xi) \, d\xi` by dominated convergence. The transform of
+$`1 / (x + i_0)` then follows from the jump $`1 / (x + i_0) - 1 / (x - i_0) = -2\pi i \, \delta` and
+$`\mathcal{F} \delta = 1`.
 
 ## References
 
-* I. M. Gel'fand, G. E. Shilov, *Generalized Functions, Volume 1*, Chapter II, §2.3.
-* R. E. Borcherds, A. Barnard, *Lectures on quantum field theory*, §6.
+* I. M. Gel'fand, G. E. Shilov, _Generalized Functions, Volume 1_, Chapter II, §2.3.
+* R. E. Borcherds, A. Barnard, _Lectures on quantum field theory_, §6.
 -/
 
 public section
@@ -60,7 +69,8 @@ open scoped SchwartzMap Real FourierTransform
 
 namespace TemperedDistribution
 
-/-- The kernel `𝓕 g(x) e^{2π (ε + i x) ξ}` is integrable on `ℝ × (-∞, 0)` for `ε > 0`. -/
+/-- The kernel $`\mathcal{F} g(x) e^{2\pi (\varepsilon + i x) \xi}` is integrable on
+$`\mathbb{R} \times (-\infty, 0)` for $`\varepsilon > 0`. -/
 private theorem integrable_fourier_mul_cexp (g : 𝓢(ℝ, ℂ)) {ε : ℝ} (hε : 0 < ε) :
     Integrable (Function.uncurry fun (x ξ : ℝ) ↦ 𝓕 g x * cexp (2 * π * (ε + x * I) * ξ))
       (volume.prod (volume.restrict (Iio 0))) := by
@@ -71,7 +81,7 @@ private theorem integrable_fourier_mul_cexp (g : 𝓢(ℝ, ℂ)) {ε : ℝ} (hε
   simp [Complex.norm_exp]
 
 /-- Fourier inversion against a damped exponential:
-`∫ 𝓕 g(x) e^{2π (ε + i x) ξ} dx = e^{2πεξ} g(ξ)`. -/
+$`\int \mathcal{F} g(x) e^{2\pi (\varepsilon + i x) \xi} \, dx = e^{2\pi\varepsilon\xi} g(\xi)`. -/
 private theorem integral_fourier_mul_cexp_eq (g : 𝓢(ℝ, ℂ)) (ε ξ : ℝ) :
     ∫ x : ℝ, 𝓕 g x * cexp (2 * π * (ε + x * I) * ξ) = (Real.exp (2 * π * ε * ξ) : ℂ) * g ξ := by
   have hinv : 𝓕⁻ (𝓕 (g : ℝ → ℂ)) ξ = g ξ := by
@@ -85,9 +95,11 @@ private theorem integral_fourier_mul_cexp_eq (g : 𝓢(ℝ, ℂ)) (ε ξ : ℝ) 
   push_cast
   ring
 
-/-- **The Fourier transform of `1 / (x - iε)`, pairing form.** For `ε > 0` and a Schwartz
-function `g`, `∫ 𝓕 g(x) / (x - iε) dx = 2πi ∫_{ξ < 0} e^{2πεξ} g(ξ) dξ`: the Fourier transform
-of `1 / (x - iε)` is `2πi e^{2πεξ} 1_{ξ < 0}`. -/
+/-- *The Fourier transform of $`1 / (x - i\varepsilon)`, pairing form.* For $`\varepsilon > 0` and a
+Schwartz function {lean}`g`,
+$`\int \mathcal{F} g(x) / (x - i\varepsilon) \, dx = 2\pi i \int_{\xi < 0} e^{2\pi\varepsilon\xi} g(\xi) \, d\xi`:
+the Fourier transform of $`1 / (x - i\varepsilon)` is
+$`2\pi i \, e^{2\pi\varepsilon\xi} 1_{\xi < 0}`. -/
 theorem integral_fourier_mul_inv_sub_mul_I (g : 𝓢(ℝ, ℂ)) {ε : ℝ} (hε : 0 < ε) :
     ∫ x : ℝ, 𝓕 g x * ((x : ℂ) - ε * I)⁻¹ =
       2 * π * I * ∫ ξ in Iio (0 : ℝ), (Real.exp (2 * π * ε * ξ) : ℂ) * g ξ := by
@@ -104,7 +116,9 @@ theorem integral_fourier_mul_inv_sub_mul_I (g : 𝓢(ℝ, ℂ)) {ε : ℝ} (hε 
         congr 1
         exact integral_congr_ae (.of_forall fun ξ ↦ integral_fourier_mul_cexp_eq g ε ξ)
 
-/-- As `ε → 0⁺`, `∫_{ξ < 0} e^{2πεξ} g(ξ) dξ → ∫_{ξ < 0} g(ξ) dξ`, by dominated convergence. -/
+/-- As $`\varepsilon \to 0^+`,
+$`\int_{\xi < 0} e^{2\pi\varepsilon\xi} g(\xi) \, d\xi \to \int_{\xi < 0} g(\xi) \, d\xi`, by
+dominated convergence. -/
 private theorem tendsto_setIntegral_Iio_exp_mul (g : 𝓢(ℝ, ℂ)) :
     Tendsto (fun ε : ℝ ↦ ∫ ξ in Iio (0 : ℝ), (Real.exp (2 * π * ε * ξ) : ℂ) * g ξ) (𝓝[>] 0)
       (𝓝 (∫ ξ in Iio (0 : ℝ), g ξ)) := by
@@ -119,8 +133,9 @@ private theorem tendsto_setIntegral_Iio_exp_mul (g : 𝓢(ℝ, ℂ)) :
   · have h : Continuous fun ε : ℝ ↦ (Real.exp (2 * π * ε * ξ) : ℂ) * g ξ := by fun_prop
     simpa using (h.tendsto 0).mono_left nhdsWithin_le_nhds
 
-/-- **The Fourier transform of `1 / (x - i0)`**: `𝓕 (1 / (x - i0)) = 2πi 1_{ξ < 0}`, where
-`1_{ξ < 0}` is the tempered distribution of Lebesgue measure on the negative half-line. -/
+/-- *The Fourier transform of $`1 / (x - i_0)`*:
+$`\mathcal{F}(1 / (x - i_0)) = 2\pi i \, 1_{\xi < 0}`, where $`1_{\xi < 0}` is the tempered
+distribution of Lebesgue measure on the negative half-line. -/
 theorem fourier_invSubI0 :
     𝓕 invSubI0 = (2 * π * I) • (volume.restrict (Iio (0 : ℝ))).toTemperedDistribution := by
   ext g
@@ -134,8 +149,9 @@ theorem fourier_invSubI0 :
   rw [fourier_apply, tendsto_nhds_unique hlim h]
   simp
 
-/-- **The Fourier transform of `1 / (x + i0)`**: `𝓕 (1 / (x + i0)) = -2πi 1_{ξ > 0}`, where
-`1_{ξ > 0}` is the tempered distribution of Lebesgue measure on the positive half-line. -/
+/-- *The Fourier transform of $`1 / (x + i_0)`*:
+$`\mathcal{F}(1 / (x + i_0)) = -2\pi i \, 1_{\xi > 0}`, where $`1_{\xi > 0}` is the tempered
+distribution of Lebesgue measure on the positive half-line. -/
 theorem fourier_invAddI0 :
     𝓕 invAddI0 = (-2 * π * I) • (volume.restrict (Ioi (0 : ℝ))).toTemperedDistribution := by
   have h := congrArg 𝓕 invAddI0_sub_invSubI0
@@ -150,7 +166,8 @@ theorem fourier_invAddI0 :
   simp only [add_apply, smul_apply, smul_eq_mul, Measure.toTemperedDistribution_apply]
   linear_combination (-2 * π * I) * hsplit.symm
 
-/-- **The Fourier transform of `PV(1/x)`**: `𝓕 PV(1/x) = πi (1_{ξ < 0} - 1_{ξ > 0}) = -πi sign ξ`.
+/-- *The Fourier transform of $`\operatorname{PV}(1/x)`*:
+$`\mathcal{F} \operatorname{PV}(1/x) = \pi i (1_{\xi < 0} - 1_{\xi > 0}) = -\pi i \operatorname{sign} \xi`.
 -/
 theorem fourier_principalValueInv :
     𝓕 principalValueInv = (π * I) • ((volume.restrict (Iio (0 : ℝ))).toTemperedDistribution -
@@ -163,16 +180,16 @@ theorem fourier_principalValueInv :
   simp only [add_apply, smul_apply, sub_apply, smul_eq_mul] at hg ⊢
   linear_combination -hg / 2
 
-/-- The inverse Fourier transform of the indicator function `1_{ξ < 0}` of the negative half-line is
-`(2πi)⁻¹ / (x - i0)`. -/
+/-- The inverse Fourier transform of the indicator function $`1_{\xi < 0}` of the negative half-line
+is $`(2\pi i)^{-1} / (x - i_0)`. -/
 theorem fourierInv_toTemperedDistribution_restrict_Iio :
     𝓕⁻ (volume.restrict (Iio (0 : ℝ))).toTemperedDistribution = (2 * π * I)⁻¹ • invSubI0 := by
   have h2πI : (2 * π * I : ℂ) ≠ 0 := by simp [Real.pi_ne_zero, I_ne_zero]
   rw [← FourierTransform.fourierInv_fourier_eq (F := 𝓢'(ℝ, ℂ)) ((2 * π * I)⁻¹ • invSubI0),
     FourierTransform.fourier_smul, fourier_invSubI0, smul_smul, inv_mul_cancel₀ h2πI, one_smul]
 
-/-- The inverse Fourier transform of the indicator function `1_{ξ > 0}` of the positive half-line is
-`-(2πi)⁻¹ / (x + i0)`. -/
+/-- The inverse Fourier transform of the indicator function $`1_{\xi > 0}` of the positive half-line
+is $`-(2\pi i)^{-1} / (x + i_0)`. -/
 theorem fourierInv_toTemperedDistribution_restrict_Ioi :
     𝓕⁻ (volume.restrict (Ioi (0 : ℝ))).toTemperedDistribution = -(2 * π * I)⁻¹ • invAddI0 := by
   have h2πI : (-2 * π * I : ℂ) ≠ 0 := by simp [Real.pi_ne_zero, I_ne_zero]

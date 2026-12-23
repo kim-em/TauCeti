@@ -7,23 +7,26 @@ module
 
 public import TauCeti.Analysis.Convex.Polyhedron.VertexBasis
 public import TauCeti.LinearAlgebra.Basis.NonnegRepr.Incidence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vertices of two translated dual chambers
 
-Intersect the closed dual chamber of `a` with the translate by `δ` of the closed dual
-chamber of `b`. A meeting point of faces whose normal spaces together span the primal
+Intersect the closed dual chamber of $`a` with the translate by $`\delta` of the closed dual
+chamber of $`b`. A meeting point of faces whose normal spaces together span the primal
 space is a vertex. At a simple vertex the active indices on each side give the unique
 such pair of faces, and their normal spaces are complementary.
 
-For a finite system of chambers, `Module.Basis.splittingFaces` lists the pairs of
+For a finite system of chambers, {forward}`Module.Basis.splittingFaces` lists the pairs of
 geometric faces in this construction, counting each pair just once regardless of
 how many chambers present either face. The reindexing in
-`Module.Basis.sum_splittingFaces` is the geometric step in determinant splitting.
+{forward}`Module.Basis.sum_splittingFaces` is the geometric step in determinant splitting.
 
 ## References
 
-* James Arthur, *An Introduction to the Trace Formula*, Clay Mathematics Proceedings 4
+* James Arthur, _An Introduction to the Trace Formula_, Clay Mathematics Proceedings 4
   (2005), §17, Lemma 17.6 and (17.14), pp. 100–101.
 -/
 
@@ -104,7 +107,7 @@ variable [CommRing 𝕜] [LE 𝕜] [AddCommMonoid E] [Module 𝕜 E]
 
 open scoped Classical in
 /-- Pairs of faces with complementary normal spaces meeting after the second face
-is translated by `δ`. The faces are stored in their original positions. -/
+is translated by {lean}`δ`. The faces are stored in their original positions. -/
 def splittingFaces : Finset (Set (Dual 𝕜 E) × Set (Dual 𝕜 E)) :=
   let S := Finset.univ.image (fun u : Σ p, Finset (J p) ↦ (b u.1).dualFace ↑(u.2ᶜ))
   (S ×ˢ S).filter fun z ↦ IsCompl (span 𝕜 z.1).dualCoannihilator (span 𝕜 z.2).dualCoannihilator ∧

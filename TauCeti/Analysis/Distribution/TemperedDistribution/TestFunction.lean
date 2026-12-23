@@ -14,6 +14,9 @@ import Mathlib.Analysis.Distribution.SchwartzSpace.CompactSupport
 import TauCeti.Analysis.Distribution.SchwartzSpace.Basic
 import TauCeti.Analysis.Distribution.TestFunction.LineDeriv
 import TauCeti.Analysis.Distribution.TestFunction.Postcomp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tempered distributions and test functions
@@ -25,36 +28,40 @@ On the Fourier side, they agree if they agree on the band-limited Schwartz funct
 Fourier transform has compact support, since these are the inverse Fourier transforms of the
 compactly supported ones.
 
-Since test functions are Schwartz functions (`TestFunction.toSchwartzMapCLM`), a tempered
-distribution `u` restricts to a distribution on every open set `Ω`, whose value on a real test
-function `φ` is `u φ` (`TemperedDistribution.toDistribution`). On `Ω = E` the restriction loses
-nothing (`TemperedDistribution.toDistribution_injective`), so `𝓢'(E, F)` is a space of
+Since test functions are Schwartz functions ({name}`TestFunction.toSchwartzMapCLM`), a tempered
+distribution $`u` restricts to a distribution on every open set $`\Omega`, whose value on a real
+test function $`\varphi` is $`u \varphi` ({forward}`TemperedDistribution.toDistribution`). On
+$`\Omega = E` the restriction loses nothing
+({forward}`TemperedDistribution.toDistribution_injective`), so $`\mathcal{S}'(E, F)` is a space of
 distributions, and the local notions defined for distributions on open sets, such as supports,
 singular supports and wave front sets, apply to tempered distributions through it.
 
-The density input is Mathlib's `SchwartzMap.dense_hasCompactSupport`.
+The density input is Mathlib's {name}`SchwartzMap.dense_hasCompactSupport`.
 
 ## Main declarations
 
-* `TemperedDistribution.ext_real`: tempered distributions are determined by their values on real
-  compactly supported Schwartz functions.
-* `TemperedDistribution.eq_zero_of_forall_hasCompactSupport_fourier`: dually, a tempered
+* {forward}`TemperedDistribution.ext_real`: tempered distributions are determined by their values on
+  real compactly supported Schwartz functions.
+* {forward}`TemperedDistribution.eq_zero_of_forall_hasCompactSupport_fourier`: dually, a tempered
   distribution vanishing on every Schwartz function whose Fourier transform has compact support is
   zero.
-* `TemperedDistribution.toDistribution`: the restriction of a tempered distribution to the test
-  functions on an open set, as a complex-linear map `𝓢'(E, F) →ₗ[ℂ] 𝓓'(Ω, F)`.
-* `TemperedDistribution.toDistribution_injective`: the restriction to all of `E` is injective.
-* `TemperedDistribution.restrictCLM_toDistribution`: restricting further to an open subset with
-  `Distribution.restrictCLM` gives the restriction to that subset.
-* `TemperedDistribution.dsupport_toDistribution_subset`: restriction does not enlarge the support.
-* `TemperedDistribution.toDistribution_lineDerivOp`,
-  `TemperedDistribution.toDistribution_toTemperedDistribution`: restriction commutes with
-  directional derivatives, and sends the tempered distribution of an `Lᵖ` function to its
+* {forward}`TemperedDistribution.toDistribution`: the restriction of a tempered distribution to the
+  test functions on an open set, as a complex-linear map from $`\mathcal{S}'(E, F)` to
+  $`\mathcal{D}'(\Omega, F)`.
+* {forward}`TemperedDistribution.toDistribution_injective`: the restriction to all of $`E` is
+  injective.
+* {forward}`TemperedDistribution.restrictCLM_toDistribution`: restricting further to an open subset
+  with {name}`Distribution.restrictCLM` gives the restriction to that subset.
+* {forward}`TemperedDistribution.dsupport_toDistribution_subset`: restriction does not enlarge the
+  support.
+* {forward}`TemperedDistribution.toDistribution_lineDerivOp`,
+  {forward}`TemperedDistribution.toDistribution_toTemperedDistribution`: restriction commutes with
+  directional derivatives, and sends the tempered distribution of an $`L^p` function to its
   distribution.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, Section 7.1.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, Section 7.1.
 -/
 
 public section
@@ -73,7 +80,7 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-- Real-valued compactly supported Schwartz functions determine a complex-linear tempered
 distribution with values in a Hausdorff complex module. The real functions are embedded in
-complex Schwartz space by `Complex.ofRealCLM`.
+complex Schwartz space by {name}`Complex.ofRealCLM`.
 -/
 theorem ext_real {u v : 𝓢'(E, F)}
     (h : ∀ φ : 𝓢(E, ℝ), HasCompactSupport φ →
@@ -97,7 +104,7 @@ open scoped FourierTransform
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F] [NormedSpace ℂ F]
 
-/-- **Band-limited Schwartz functions determine a tempered distribution.** A tempered distribution
+/-- *Band-limited Schwartz functions determine a tempered distribution.* A tempered distribution
 that vanishes on every Schwartz function whose Fourier transform has compact support is zero: its
 inverse Fourier transform vanishes on the compactly supported Schwartz functions. -/
 theorem eq_zero_of_forall_hasCompactSupport_fourier {u : 𝓢'(E, F)}
@@ -121,9 +128,9 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [ContinuousConstSMul ℂ F]
 
 variable (Ω : Opens E) in
-/-- **A tempered distribution is a distribution.** The restriction of a tempered distribution `u`
-to the real test functions on an open set `Ω`, embedded in complex Schwartz space: its value on a
-test function `φ` is `u φ` (`TemperedDistribution.toDistribution_apply`). -/
+/-- *A tempered distribution is a distribution.* The restriction of a tempered distribution $`u` to
+the real test functions on an open set {lean}`Ω`, embedded in complex Schwartz space: its value on a
+test function $`\varphi` is $`u \varphi` ({forward}`TemperedDistribution.toDistribution_apply`). -/
 def toDistribution : 𝓢'(E, F) →ₗ[ℂ] 𝓓'(Ω, F) where
   -- `𝓢'(E, F)` is `𝓢(E, ℂ) →L[ℂ] F` with the topology of pointwise convergence, a type synonym
   -- with the same underlying continuous linear maps.
@@ -132,24 +139,24 @@ def toDistribution : 𝓢'(E, F) →ₗ[ℂ] 𝓓'(Ω, F) where
   map_add' _ _ := (rfl)
   map_smul' _ _ := (rfl)
 
-/-- The value of the restriction of a tempered distribution `u` on a real test function `φ` is the
-value of `u` on `φ`, viewed as a complex Schwartz function. -/
+/-- The value of the restriction of a tempered distribution {lean}`u` on a real test function
+{lean}`φ` is the value of {lean}`u` on {lean}`φ`, viewed as a complex Schwartz function. -/
 @[simp]
 theorem toDistribution_apply {Ω : Opens E} (u : 𝓢'(E, F)) (φ : 𝓓(Ω, ℝ)) :
     toDistribution Ω u φ =
       u (TestFunction.toSchwartzMapCLM ℝ (TestFunction.postcompCLM Complex.ofRealCLM φ)) :=
   (rfl)
 
-/-- **Tempered distributions are distributions.** A tempered distribution is determined by its
-restriction to the test functions on all of `E`. -/
+/-- *Tempered distributions are distributions.* A tempered distribution is determined by its
+restriction to the test functions on all of {lean}`E`. -/
 theorem toDistribution_injective [FiniteDimensional ℝ E] [T2Space F] :
     Function.Injective (toDistribution (⊤ : Opens E) : 𝓢'(E, F) → 𝓓'(⊤, F)) := by
   intro u v h
   refine ext_real fun φ hφ ↦ ?_
   simpa using DFunLike.congr_fun h (φ.toTestFunction hφ (Set.subset_univ _))
 
-/-- Restricting a tempered distribution to `Ω` and then to an open subset `Ω'` is the restriction
-to `Ω'`. -/
+/-- Restricting a tempered distribution to {lean}`Ω` and then to an open subset {lean}`Ω'` is the
+restriction to {lean}`Ω'`. -/
 @[simp]
 theorem restrictCLM_toDistribution [ContinuousSMul ℝ F] {Ω Ω' : Opens E} (h : Ω' ≤ Ω)
     (u : 𝓢'(E, F)) :
@@ -160,7 +167,7 @@ theorem restrictCLM_toDistribution [ContinuousSMul ℝ F] {Ω Ω' : Opens E} (h 
   ext x
   simp [TestFunction.monoCLM_apply, h]
 
-/-- Restriction to `Ω` commutes with directional derivatives. -/
+/-- Restriction to {lean}`Ω` commutes with directional derivatives. -/
 @[simp]
 theorem toDistribution_lineDerivOp [ContinuousSMul ℝ F] {Ω : Opens E} (u : 𝓢'(E, F)) (v : E) :
     toDistribution Ω (∂_{v} u) = ∂_{v} (toDistribution Ω u) := by
@@ -169,8 +176,8 @@ theorem toDistribution_lineDerivOp [ContinuousSMul ℝ F] {Ω : Opens E} (u : �
     map_neg, ← TestFunction.toSchwartzMapCLM_lineDerivOp,
     TestFunction.lineDerivOp_eq_lineDerivCLM ℝ, TestFunction.lineDerivCLM_postcompCLM]
 
-/-- **Functions as distributions.** The restriction of the tempered distribution given by an `Lᵖ`
-function `f` is the distribution of `f` on `Ω`. -/
+/-- *Functions as distributions.* The restriction of the tempered distribution given by an $`L^p`
+function {lean}`f` is the distribution of {lean}`f` on {lean}`Ω`. -/
 @[simp]
 theorem toDistribution_toTemperedDistribution {G : Type*} [NormedAddCommGroup G]
     [NormedSpace ℂ G] [CompleteSpace G] [MeasurableSpace E] [BorelSpace E] {μ : Measure E}
@@ -182,8 +189,8 @@ theorem toDistribution_toTemperedDistribution {G : Type*} [NormedAddCommGroup G]
     Distribution.ofFun_apply (((Lp.memLp f).locallyIntegrable Fact.out).locallyIntegrableOn _)]
   simp [Complex.coe_smul]
 
-/-- The support of the restriction of a tempered distribution to `Ω` lies in the support of the
-tempered distribution. -/
+/-- The support of the restriction of a tempered distribution to {lean}`Ω` lies in the support of
+the tempered distribution. -/
 theorem dsupport_toDistribution_subset {Ω : Opens E} (u : 𝓢'(E, F)) :
     Distribution.dsupport (toDistribution Ω u) ⊆ Distribution.dsupport u := by
   intro x hx

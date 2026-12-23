@@ -12,27 +12,31 @@ import Mathlib.Data.Set.Finite.Lemmas
 import TauCeti.Analysis.Convex.Polyhedron.Extreme
 import TauCeti.Analysis.Convex.Polyhedron.IntegralVertex
 import TauCeti.Geometry.Convex.Cone.Farkas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Maximising a linear objective over `{x | M x ≤ r}`
+# Maximising a linear objective over $`\{x \mid M x \le r\}`
 
-Let `M` be a matrix with rows indexed by a finite type `ι` and columns by `κ`, over a linearly
-ordered field, and `r : ι → 𝕜`. This file proves the basic linear-programming facts about
-maximising `x ↦ φ ⬝ᵥ x` over the polyhedron `{x | M *ᵥ x ≤ r}`, the *fibre* of `M` over `r`, in
-matrix form.
+Let $`M` be a matrix with rows indexed by a finite type $`\iota` and columns by $`\kappa`, over a
+linearly ordered field, and $`r : \iota \to \mathbb{k}`. This file proves the basic
+linear-programming facts about maximising $`x \mapsto \varphi \cdot x` over the polyhedron
+$`\{x \mid M x \le r\}`, the _fibre_ of $`M` over $`r`, in matrix form.
 
-* **Feasible directions.** From a point of the fibre, a direction that does not increase any
+* *Feasible directions.* From a point of the fibre, a direction that does not increase any
   active row stays in the fibre for a short positive time
-  (`Matrix.exists_pos_mulVec_add_smul_le`).
-* **Optimality conditions.** At a maximiser, `φ` is a nonnegative combination of the active rows
-  (`Matrix.exists_nonneg_vecMul_eq_of_isMaxOn`), by the Farkas lemma.
-* **Vertices dominate.** If `M *ᵥ u ≤ 0` forces `u = 0`, so that no fibre contains a ray, every
-  point of a fibre is dominated by a vertex (`Matrix.exists_mem_extremePoints_dotProduct_le`), and
-  the objective attains its maximum over every nonempty fibre (`Matrix.exists_isMaxOn`).
+  ({forward}`Matrix.exists_pos_mulVec_add_smul_le`).
+* *Optimality conditions.* At a maximiser, $`\varphi` is a nonnegative combination of the active
+  rows ({forward}`Matrix.exists_nonneg_vecMul_eq_of_isMaxOn`), by the Farkas lemma.
+* *Vertices dominate.* If $`M u \le 0` forces $`u = 0`, so that no fibre contains a ray, every point
+  of a fibre is dominated by a vertex ({forward}`Matrix.exists_mem_extremePoints_dotProduct_le`),
+  and the objective attains its maximum over every nonempty fibre
+  ({forward}`Matrix.exists_isMaxOn`).
 
 ## References
 
-* A. Schrijver, *Theory of Linear and Integer Programming*, Wiley, 1986, Chapters 7 and 8
+* A. Schrijver, _Theory of Linear and Integer Programming_, Wiley, 1986, Chapters 7 and 8
   (linear programming duality and vertices).
 -/
 
@@ -45,7 +49,7 @@ namespace Matrix
 variable {ι κ 𝕜 : Type*} [Fintype κ] [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
   {M : Matrix ι κ 𝕜}
 
-/-- **Feasible directions.** Moving from a point of a fibre in a direction that does not increase
+/-- *Feasible directions.* Moving from a point of a fibre in a direction that does not increase
 any active row stays in the fibre for a short positive time. -/
 theorem exists_pos_mulVec_add_smul_le [Finite ι] {r : ι → 𝕜} {x u : κ → 𝕜}
     (hx : M *ᵥ x ≤ r) (hu : ∀ i, (M *ᵥ x) i = r i → (M *ᵥ u) i ≤ 0) :
@@ -61,9 +65,9 @@ theorem exists_pos_mulVec_add_smul_le [Finite ι] {r : ι → 𝕜} {x u : κ �
   rw [← setOf_mulVec_le_eq_polyhedron] at hmem
   exact hmem
 
-/-- **Optimality conditions.** If `x ↦ φ ⬝ᵥ x` attains its maximum over the fibre
-`{x | M *ᵥ x ≤ r}` at `x`, then `φ` is a nonnegative combination `y ᵥ* M` of the rows of `M`
-active at `x`. -/
+/-- *Optimality conditions.* If $`x \mapsto \varphi \cdot x` attains its maximum over the fibre
+{lean}`{x | M *ᵥ x ≤ r}` at {lean}`x`, then {lean}`φ` is a nonnegative combination $`y M` of the
+rows of {lean}`M` active at {lean}`x`. -/
 theorem exists_nonneg_vecMul_eq_of_isMaxOn [Fintype ι] {r : ι → 𝕜} {φ x : κ → 𝕜}
     (hx : M *ᵥ x ≤ r) (hmax : IsMaxOn (φ ⬝ᵥ ·) {x | M *ᵥ x ≤ r} x) :
     ∃ y : ι → 𝕜, 0 ≤ y ∧ (∀ i, y i ≠ 0 → (M *ᵥ x) i = r i) ∧ y ᵥ* M = φ := by
@@ -94,9 +98,9 @@ theorem exists_nonneg_vecMul_eq_of_isMaxOn [Fintype ι] {r : ι → 𝕜} {φ x 
     simp only [vecMul, dotProduct, M', of_apply]
     exact Finset.sum_congr rfl fun i _ ↦ by split_ifs <;> simp
 
-/-- One step towards a vertex. Let `v` be a common zero of the rows active at a point `z` of a
-fibre, along which some row increases. Moving from `z` along `v` up to the first row that becomes
-active stays in the fibre and leaves strictly fewer rows inactive. -/
+/-- One step towards a vertex. Let {lean}`v` be a common zero of the rows active at a point
+{lean}`z` of a fibre, along which some row increases. Moving from {lean}`z` along {lean}`v` up to
+the first row that becomes active stays in the fibre and leaves strictly fewer rows inactive. -/
 private theorem exists_add_smul_mem_card_lt [Fintype ι] {r : ι → 𝕜} {z v : κ → 𝕜}
     (hz : M *ᵥ z ≤ r) (hv : ∀ i, (M *ᵥ z) i = r i → (M *ᵥ v) i = 0) (hS : ∃ i, 0 < (M *ᵥ v) i) :
     ∃ t : 𝕜, 0 ≤ t ∧ M *ᵥ (z + t • v) ≤ r ∧
@@ -135,8 +139,9 @@ private theorem exists_add_smul_mem_card_lt [Fintype ι] {r : ι → 𝕜} {z v 
     simp only [Finset.mem_filter, Finset.mem_univ, true_and] at h₀
     exact h₀.ne hact₀
 
-/-- **Vertices dominate.** If the fibres of `M` are bounded, that is `M *ᵥ u ≤ 0` forces `u = 0`,
-then for every point `z` of a fibre some vertex `x` of the fibre has `φ ⬝ᵥ z ≤ φ ⬝ᵥ x`. -/
+/-- *Vertices dominate.* If the fibres of {lean}`M` are bounded, that is $`M u \le 0` forces
+$`u = 0`, then for every point {lean}`z` of a fibre some vertex $`x` of the fibre has
+$`\varphi \cdot z \le \varphi \cdot x`. -/
 theorem exists_mem_extremePoints_dotProduct_le [Finite ι] (hM : ∀ u, M *ᵥ u ≤ 0 → u = 0)
     (φ : κ → 𝕜) {r : ι → 𝕜} {z : κ → 𝕜} (hz : M *ᵥ z ≤ r) :
     ∃ x ∈ extremePoints 𝕜 {x | M *ᵥ x ≤ r}, φ ⬝ᵥ z ≤ φ ⬝ᵥ x := by
@@ -168,8 +173,8 @@ theorem exists_mem_extremePoints_dotProduct_le [Finite ι] (hM : ∀ u, M *ᵥ u
   rw [dotProduct_add, dotProduct_smul, smul_eq_mul]
   nlinarith
 
-/-- **Existence of a maximiser.** If the fibres of `M` are bounded, that is `M *ᵥ u ≤ 0` forces
-`u = 0`, then every linear objective attains its maximum over every nonempty fibre. -/
+/-- *Existence of a maximiser.* If the fibres of {lean}`M` are bounded, that is $`M u \le 0` forces
+$`u = 0`, then every linear objective attains its maximum over every nonempty fibre. -/
 theorem exists_isMaxOn [Finite ι] (hM : ∀ u, M *ᵥ u ≤ 0 → u = 0) (φ : κ → 𝕜) {r : ι → 𝕜}
     (hr : ∃ x, M *ᵥ x ≤ r) : ∃ x, M *ᵥ x ≤ r ∧ IsMaxOn (φ ⬝ᵥ ·) {x | M *ᵥ x ≤ r} x := by
   obtain ⟨z, hz⟩ := hr

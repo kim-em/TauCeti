@@ -11,13 +11,15 @@ import Mathlib.MeasureTheory.Measure.Haar.Unique
 import TauCeti.MeasureTheory.Function.Lp.BallAverage
 import TauCeti.MeasureTheory.Integral.Dilation
 
+set_option doc.verso true
+
 /-!
 # Pointwise decay of broad convolution kernels
 
-Convolution with the mass-preserving broad dilations of an essentially bounded, compactly
-supported kernel tends to zero at every point on Bochner `Lᵖ`, for `1 ≤ p < ∞`. The bound by
-an average of the norm over a growing ball includes the endpoint `p = 1`, where convergence
-in `L¹` need not hold. No cancellation of the kernel is required.
+Convolution with the mass-preserving broad dilations of an essentially bounded, compactly supported
+kernel tends to zero at every point on Bochner $`L^p`, for $`1 \le p < \infty`. The bound by an
+average of the norm over a growing ball includes the endpoint $`p = 1`, where convergence in $`L^1`
+need not hold. No cancellation of the kernel is required.
 -/
 
 public noncomputable section
@@ -34,7 +36,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace
   [NormedSpace 𝕜 V] [CompleteSpace V]
 
 /-- Convolution with broad mass-preserving dilations of a bounded compactly supported kernel
-vanishes at each point for every Bochner `Lᵖ` input with `1 ≤ p < ∞`. -/
+vanishes at each point for every Bochner $`L^p` input with $`1 \le p < \infty`. -/
 theorem tendsto_convolution_dilation_atTop (k : E → 𝕜)
     (hk : AEStronglyMeasurable k μ) (hkc : HasCompactSupport k) {K : ℝ}
     (hK : ∀ᵐ y ∂μ, ‖k y‖ ≤ K) {f : E → V} {p : ℝ≥0∞}

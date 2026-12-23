@@ -11,54 +11,58 @@ import Mathlib.Analysis.Calculus.AddTorsor.AffineMap
 import TauCeti.Analysis.Calculus.ContDiff.Bounds
 import TauCeti.Analysis.Calculus.ContDiff.Compact
 import TauCeti.Analysis.Calculus.FDeriv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flat distance between pushforwards along nearby maps
 
-Let `Ω ⊆ E` and `Ω' ⊆ E'` be open subsets of real normed spaces, and
-let `T` be a normal current on `Ω`. Given a test function `χ` equal to one near the support of
-`T`, maps `f` and `g` smooth on `Ω` push `T` forward to `f_# T = T ∘ (χ f^*)` and
-`g_# T = T ∘ (χ g^*)` (`TestFunction.cutoffPullbackCLM`). The
-straight-line homotopy `H (x, t) = AffineMap.lineMap (f x) (g x) t = f x + t • (g x - f x)` and the
+Let $`\Omega \subseteq E` and $`\Omega' \subseteq E'` be open subsets of real normed spaces, and let
+$`T` be a normal current on $`\Omega`. Given a test function $`\chi` equal to one near the support
+of $`T`, maps $`f` and $`g` smooth on $`\Omega` push $`T` forward to $`f_\# T = T \circ (\chi f^*)`
+and $`g_\# T = T \circ (\chi g^*)` ({name}`TestFunction.cutoffPullbackCLM`). The straight-line
+homotopy $`H(x, t) = \operatorname{lineMap}(f(x), g(x), t) = f(x) + t \cdot (g(x) - f(x))` and the
 homotopy formula for currents with compact support give the decomposition
 
-`g_# T - f_# T = H_# ([[0, 1]] × ∂ T) + ∂ H_# ([[0, 1]] × T)`
+$`g_\# T - f_\# T = H_\#([\![0, 1]\!] \times \partial T) + \partial H_\#([\![0, 1]\!] \times T)`
 
-into normal currents supported in the union of the segments from `f x` to `g x` over the support
-of `T`. If `‖g - f‖ ≤ A` and `‖Df‖, ‖Dg‖ ≤ L` on the support of `χ`, the mass estimate for homotopy
-currents bounds both pieces, so that for a `(k + 1)`-current
+into normal currents supported in the union of the segments from $`f(x)` to $`g(x)` over the support
+of $`T`. If $`\|g - f\| \le A` and $`\|Df\|, \|Dg\| \le L` on the support of $`\chi`, the mass
+estimate for homotopy currents bounds both pieces, so that for a $`(k + 1)`-current
 
-`F(g_# T - f_# T) ≤ A (L ^ (k + 1) M(T) + L ^ k M(∂ T))`,
+$`F(g_\# T - f_\# T) \le A (L^{k + 1} M(T) + L^k M(\partial T))`,
 
-where `F` is the real normal flat mass `ContinuousLinearMap.normalFlatMass`; for a `0`-current the
-bound is `A M(T)`. Consequently, if smooth maps `fᵢ` converge to `f` uniformly on the support of `χ`
-with uniformly bounded derivatives there, then `fᵢ# T → f# T` in flat mass, and hence on every
-test form.
+where $`F` is the real normal flat mass {name}`ContinuousLinearMap.normalFlatMass`; for a
+$`0`-current the bound is $`A M(T)`. Consequently, if smooth maps $`f_i` converge to $`f` uniformly
+on the support of $`\chi` with uniformly bounded derivatives there, then $`f_{i\#} T \to f_\# T` in
+flat mass, and hence on every test form.
 
-The estimate uses no geometry of the target: test forms on `Ω'` are smooth on all of `E'`, so the
-segments from `f x` to `g x` need not stay in `Ω'`. Here the target is a normed space; on a
-Riemannian manifold the segments would have to be replaced by short geodesics.
+The estimate uses no geometry of the target: test forms on $`\Omega'` are smooth on all of $`E'`, so
+the segments from $`f(x)` to $`g(x)` need not stay in $`\Omega'`. Here the target is a normed space;
+on a Riemannian manifold the segments would have to be replaced by short geodesics.
 
 ## Main declarations
 
-* `ContinuousLinearMap.exists_comp_cutoffPullbackCLM_sub_eq_add_comp_extDerivCLM`: the
-  decomposition `g_# T - f_# T = R + ∂ S` into normal currents with compact supports near the
-  segments from `f` to `g`, `M(R) ≤ A L ^ k M(∂ T)` and `M(S) ≤ A L ^ (k + 1) M(T)`, and
-  `ContinuousLinearMap.exists_comp_cutoffPullbackCLM_sub_finZero_eq_comp_extDerivCLM` in degree
+* {forward}`ContinuousLinearMap.exists_comp_cutoffPullbackCLM_sub_eq_add_comp_extDerivCLM`: the
+  decomposition $`g_\# T - f_\# T = R + \partial S` into normal currents with compact supports near
+  the segments from $`f` to $`g`, $`M(R) \le A L^k M(\partial T)` and $`M(S) \le A L^{k + 1} M(T)`,
+  and {forward}`ContinuousLinearMap.exists_comp_cutoffPullbackCLM_sub_finZero_eq_comp_extDerivCLM`
+  in degree zero.
+* {forward}`ContinuousLinearMap.normalFlatMass_comp_cutoffPullbackCLM_sub_le`: the flat estimate
+  $`F(g_\# T - f_\# T) \le A (L^{k + 1} M(T) + L^k M(\partial T))`, and
+  {forward}`ContinuousLinearMap.normalFlatMass_comp_cutoffPullbackCLM_sub_finZero_le` in degree
   zero.
-* `ContinuousLinearMap.normalFlatMass_comp_cutoffPullbackCLM_sub_le`: the flat estimate
-  `F(g_# T - f_# T) ≤ A (L ^ (k + 1) M(T) + L ^ k M(∂ T))`, and
-  `ContinuousLinearMap.normalFlatMass_comp_cutoffPullbackCLM_sub_finZero_le` in degree zero.
-* `ContinuousLinearMap.tendsto_normalFlatMass_comp_cutoffPullbackCLM_sub`: flat convergence of the
-  pushforwards along uniformly convergent maps with bounded derivatives.
-* `ContinuousLinearMap.tendsto_comp_cutoffPullbackCLM_apply`: the corresponding convergence on each
-  test form.
+* {forward}`ContinuousLinearMap.tendsto_normalFlatMass_comp_cutoffPullbackCLM_sub`: flat convergence
+  of the pushforwards along uniformly convergent maps with bounded derivatives.
+* {forward}`ContinuousLinearMap.tendsto_comp_cutoffPullbackCLM_apply`: the corresponding convergence
+  on each test form.
 
 ## References
 
-* H. Federer, *Geometric Measure Theory*, §4.1.9 (the homotopy formula and the affine homotopy)
+* H. Federer, _Geometric Measure Theory_, §4.1.9 (the homotopy formula and the affine homotopy)
   and §4.1.14 (the flat estimate for pushforwards along nearby maps).
-* L. Simon, *Introduction to Geometric Measure Theory*, Chapter 6, §2.
+* L. Simon, _Introduction to Geometric Measure Theory_, Chapter 6, §2.
 -/
 
 public section
@@ -76,8 +80,8 @@ variable {E E' F V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {k : ℕ} {χ : 𝓓(Ω, ℝ)} {f g : E → E'} {hf : ContDiffOn ℝ (⊤ : ℕ∞) f Ω}
   {hg : ContDiffOn ℝ (⊤ : ℕ∞) g Ω}
 
-/-- The straight-line homotopy `(x, t) ↦ AffineMap.lineMap (f x) (g x) t` from `f` to `g` is
-smooth near `Ω × [0, 1]`. -/
+/-- The straight-line homotopy {lean}`fun ((x, t) : E × ℝ) ↦ AffineMap.lineMap (f x) (g x) t` from
+{lean}`f` to {lean}`g` is smooth near $`\Omega \times [0, 1]`. -/
 private theorem contDiffAt_lineMap (hf : ContDiffOn ℝ (⊤ : ℕ∞) f Ω)
     (hg : ContDiffOn ℝ (⊤ : ℕ∞) g Ω) :
     ∀ p ∈ (Ω : Set E) ×ˢ Icc (0 : ℝ) 1,
@@ -85,8 +89,9 @@ private theorem contDiffAt_lineMap (hf : ContDiffOn ℝ (⊤ : ℕ∞) f Ω)
   fun p hp ↦ ContDiffAt.lineMap ((hf.contDiffAt (Ω.isOpen.mem_nhds hp.1)).comp p contDiffAt_fst)
     ((hg.contDiffAt (Ω.isOpen.mem_nhds hp.1)).comp p contDiffAt_fst) contDiffAt_snd
 
-/-- On `K × [0, 1]`, the time derivative of the straight-line homotopy is bounded by any bound for
-`‖g - f‖` on `K`, and its spatial derivative by any common bound for `Df` and `Dg` on `K`. -/
+/-- On $`K \times [0, 1]`, the time derivative of the straight-line homotopy is bounded by any bound
+for $`\|g - f\|` on {lean}`K`, and its spatial derivative by any common bound for $`Df` and $`Dg` on
+{lean}`K`. -/
 private theorem norm_fderiv_lineMap_le (hf : ContDiffOn ℝ (⊤ : ℕ∞) f Ω)
     (hg : ContDiffOn ℝ (⊤ : ℕ∞) g Ω) {K : Set E} (hKΩ : K ⊆ Ω) {A L : ℝ≥0}
     (hA : ∀ x ∈ K, ‖g x - f x‖ ≤ A) (hfL : ∀ x ∈ K, ‖fderiv ℝ f x‖ ≤ L)
@@ -105,15 +110,15 @@ private theorem norm_fderiv_lineMap_le (hf : ContDiffOn ℝ (⊤ : ℕ∞) f Ω)
     exact hA x hx
   · exact norm_fderiv_lineMap_comp_inl_le (hd hx).1 (hd hx).2 ht (hfL x hx) (hgL x hx)
 
-/-- The derivative of a map smooth on `Ω` is bounded on the compact support of `χ`. -/
+/-- The derivative of a map smooth on {lean}`Ω` is bounded on the compact support of {lean}`χ`. -/
 private theorem exists_norm_fderiv_le_of_contDiffOn (hf : ContDiffOn ℝ (⊤ : ℕ∞) f Ω) :
     ∃ M : ℝ≥0, ∀ x ∈ tsupport χ, ‖fderiv ℝ f x‖ ≤ M :=
   χ.hasCompactSupport.isCompact.exists_norm_fderiv_le (by simp) fun x hx ↦
     hf.contDiffAt (Ω.isOpen.mem_nhds (χ.tsupport_subset hx))
 
 omit [CompleteSpace F] in
-/-- A slice `x ↦ H (x, t)` of a homotopy that agrees with a map `Φ` has the same pullback with
-cutoff. -/
+/-- A slice $`x \mapsto H (x, t)` of a homotopy that agrees with a map {lean}`Φ` has the same
+pullback with cutoff. -/
 private theorem cutoffPullbackCLM_slice_eq {m : ℕ} {H : E × ℝ → E'} {t : ℝ} {Φ : E → E'}
     {hΦ : ContDiffOn ℝ (⊤ : ℕ∞) Φ Ω} (h : ∀ x, H (x, t) = Φ x)
     {hH : ContDiffOn ℝ (⊤ : ℕ∞) (fun x ↦ H (x, t)) Ω} :
@@ -123,8 +128,9 @@ private theorem cutoffPullbackCLM_slice_eq {m : ℕ} {H : E × ℝ → E'} {t : 
   rfl
 
 omit [CompleteSpace F] in
-/-- The support of a homotopy current `S ∘ K_ψ` of the straight-line homotopy is compact and lies in
-the union of the segments from `f x` to `g x` over any set `U` containing the support of `S`. -/
+/-- The support of a homotopy current $`S \circ K_{\psi}` of the straight-line homotopy is compact
+and lies in the union of the segments from $`f(x)` to $`g(x)` over any set {lean}`U` containing the
+support of {lean}`S`. -/
 private theorem isCompact_dsupport_comp_cutoffHomotopyPullbackCLM_lineMap {j : ℕ}
     (ψ : 𝓓(Ω, ℝ)) (S : 𝓓(Ω, E [⋀^Fin j]→L[ℝ] F) →L[ℝ] V) {U : Set E} (hSU : dsupport S ⊆ U) :
     IsCompact (dsupport (S ∘L (cutoffHomotopyPullbackCLM ψ (contDiffAt_lineMap hf hg) :
@@ -143,11 +149,12 @@ private theorem isCompact_dsupport_comp_cutoffHomotopyPullbackCLM_lineMap {j : �
   rintro _ ⟨⟨x, t⟩, ⟨⟨-, hx⟩, ht⟩, rfl⟩
   exact mem_biUnion (hSU hx) (segment_eq_image_lineMap ℝ (f x) (g x) ▸ mem_image_of_mem _ ht)
 
-/-- **The homotopy decomposition of pushforwards along nearby maps**: let `T` be a normal
-`(k + 1)`-current whose support lies in the interior of `{χ = 1}`. If `‖g - f‖ ≤ A` and
-`‖Df‖, ‖Dg‖ ≤ L` on the support of `χ`, then `g_# T - f_# T = R + ∂ S` for normal currents `R` and
-`S` with compact supports in the union of the segments from `f x` to `g x` over `x ∈ spt T`,
-`M(R) ≤ A L ^ k M(∂ T)` and `M(S) ≤ A L ^ (k + 1) M(T)`. Here `f_# T = T ∘ (χ f^*)`. -/
+/-- *The homotopy decomposition of pushforwards along nearby maps*: let {lean}`T` be a normal
+$`(k + 1)`-current whose support lies in the interior of $`\{\chi = 1\}`. If $`\|g - f\| \le A` and
+$`\|Df\|, \|Dg\| \le L` on the support of {lean}`χ`, then $`g_\# T - f_\# T = R + \partial S` for
+normal currents $`R` and $`S` with compact supports in the union of the segments from $`f(x)` to
+$`g(x)` over $`x \in \operatorname{spt}(T)`, $`M(R) \le A L^k M(\partial T)` and
+$`M(S) \le A L^{k + 1} M(T)`. Here $`f_\# T = T \circ (\chi f^*)`. -/
 theorem exists_comp_cutoffPullbackCLM_sub_eq_add_comp_extDerivCLM
     (T : 𝓓(Ω, E [⋀^Fin (k + 1)]→L[ℝ] F) →L[ℝ] V) (hT : IsNormal T)
     (hχ : ∀ᶠ x in 𝓝ˢ (dsupport T), χ x = 1) {A L : ℝ≥0}
@@ -183,11 +190,11 @@ theorem exists_comp_cutoffPullbackCLM_sub_eq_add_comp_extDerivCLM
       (t := 0) (hΦ := hf) fun x ↦ AffineMap.lineMap_apply_zero _ _]
   abel
 
-/-- **The homotopy decomposition of pushforwards of `0`-currents along nearby maps**: let `T` be a
-normal `0`-current whose support lies in the interior of `{χ = 1}`. If `‖g - f‖ ≤ A` on the support
-of `χ`, then `g_# T - f_# T = ∂ S` for a normal current `S` with compact support in the union of
-the segments from `f x` to `g x` over `x ∈ spt T` and `M(S) ≤ A M(T)`. Here
-`f_# T = T ∘ (χ f^*)`. -/
+/-- *The homotopy decomposition of pushforwards of $`0`-currents along nearby maps*: let {lean}`T`
+be a normal $`0`-current whose support lies in the interior of $`\{\chi = 1\}`. If
+$`\|g - f\| \le A` on the support of {lean}`χ`, then $`g_\# T - f_\# T = \partial S` for a normal
+current $`S` with compact support in the union of the segments from $`f(x)` to $`g(x)` over
+$`x \in \operatorname{spt}(T)` and $`M(S) \le A M(T)`. Here $`f_\# T = T \circ (\chi f^*)`. -/
 theorem exists_comp_cutoffPullbackCLM_sub_finZero_eq_comp_extDerivCLM
     (T : 𝓓(Ω, E [⋀^Fin 0]→L[ℝ] F) →L[ℝ] V) (hT : IsNormal T)
     (hχ : ∀ᶠ x in 𝓝ˢ (dsupport T), χ x = 1) {A : ℝ≥0}
@@ -221,11 +228,11 @@ theorem exists_comp_cutoffPullbackCLM_sub_finZero_eq_comp_extDerivCLM
     rw [← ContinuousLinearMap.coe_comp] at hS
     simpa using hS
 
-/-- **The flat estimate for pushforwards along nearby maps**: let `T` be a normal
-`(k + 1)`-current whose support lies in the interior of `{χ = 1}`. If `‖g - f‖ ≤ A` and
-`‖Df‖, ‖Dg‖ ≤ L` on the support of `χ`, then
-`F(g_# T - f_# T) ≤ A (L ^ (k + 1) M(T) + L ^ k M(∂ T))`, where `F` is the real normal flat mass
-and `f_# T = T ∘ (χ f^*)`. -/
+/-- *The flat estimate for pushforwards along nearby maps*: let {lean}`T` be a normal
+$`(k + 1)`-current whose support lies in the interior of $`\{\chi = 1\}`. If $`\|g - f\| \le A` and
+$`\|Df\|, \|Dg\| \le L` on the support of {lean}`χ`, then
+$`F(g_\# T - f_\# T) \le A (L^{k + 1} M(T) + L^k M(\partial T))`, where $`F` is the real normal flat
+mass and $`f_\# T = T \circ (\chi f^*)`. -/
 theorem normalFlatMass_comp_cutoffPullbackCLM_sub_le
     (T : 𝓓(Ω, E [⋀^Fin (k + 1)]→L[ℝ] ℝ) →L[ℝ] ℝ) (hT : IsNormal T)
     (hχ : ∀ᶠ x in 𝓝ˢ (dsupport T), χ x = 1) {A L : ℝ≥0}
@@ -241,10 +248,10 @@ theorem normalFlatMass_comp_cutoffPullbackCLM_sub_le
     _ ≤ A * L ^ k * mass (T ∘L extDerivCLM) + A * L ^ (k + 1) * mass T := add_le_add hRm hSm
     _ = A * (L ^ (k + 1) * mass T + L ^ k * mass (T ∘L extDerivCLM)) := by ring
 
-/-- **The flat estimate for pushforwards of `0`-currents along nearby maps**: let `T` be a normal
-`0`-current whose support lies in the interior of `{χ = 1}`. If `‖g - f‖ ≤ A` on the support of
-`χ`, then `F(g_# T - f_# T) ≤ A M(T)`, where `F` is the real normal flat mass and
-`f_# T = T ∘ (χ f^*)`. -/
+/-- *The flat estimate for pushforwards of $`0`-currents along nearby maps*: let {lean}`T` be a
+normal $`0`-current whose support lies in the interior of $`\{\chi = 1\}`. If $`\|g - f\| \le A` on
+the support of {lean}`χ`, then $`F(g_\# T - f_\# T) \le A M(T)`, where $`F` is the real normal flat
+mass and $`f_\# T = T \circ (\chi f^*)`. -/
 theorem normalFlatMass_comp_cutoffPullbackCLM_sub_finZero_le
     (T : 𝓓(Ω, E [⋀^Fin 0]→L[ℝ] ℝ) →L[ℝ] ℝ) (hT : IsNormal T)
     (hχ : ∀ᶠ x in 𝓝ˢ (dsupport T), χ x = 1) {A : ℝ≥0}
@@ -258,10 +265,11 @@ theorem normalFlatMass_comp_cutoffPullbackCLM_sub_finZero_le
     (by rw [heq, zero_add])).trans ?_
   simpa using hSm
 
-/-- **Flat convergence of pushforwards along uniformly convergent maps**: let `T` be a normal
-current whose support lies in the interior of `{χ = 1}`. If smooth maps `fᵢ` converge to `f`
-uniformly on the support of `χ`, and eventually `‖Dfᵢ‖ ≤ L` there, then
-`F(fᵢ# T - f_# T) → 0`, where `F` is the real normal flat mass and `f_# T = T ∘ (χ f^*)`. -/
+/-- *Flat convergence of pushforwards along uniformly convergent maps*: let {lean}`T` be a normal
+current whose support lies in the interior of $`\{\chi = 1\}`. If smooth maps $`f_i` converge to
+{lean}`f` uniformly on the support of {lean}`χ`, and eventually $`\|Df_i\| \le L` there, then
+$`F(f_{i\#} T - f_\# T) \to 0`, where $`F` is the real normal flat mass and
+$`f_\# T = T \circ (\chi f^*)`. -/
 theorem tendsto_normalFlatMass_comp_cutoffPullbackCLM_sub {ι : Type*} {l : Filter ι}
     {fs : ι → E → E'} {hfs : ∀ i, ContDiffOn ℝ (⊤ : ℕ∞) (fs i) Ω}
     (T : 𝓓(Ω, E [⋀^Fin k]→L[ℝ] ℝ) →L[ℝ] ℝ) (hT : IsNormal T)
@@ -298,9 +306,9 @@ theorem tendsto_normalFlatMass_comp_cutoffPullbackCLM_sub {ι : Type*} {l : Filt
   rw [← dist_eq_norm, dist_comm]
   exact (hi x hx).le
 
-/-- **Weak convergence of pushforwards along uniformly convergent maps**: under the hypotheses of
-`ContinuousLinearMap.tendsto_normalFlatMass_comp_cutoffPullbackCLM_sub`, `fᵢ# T (ω) → f_# T (ω)` for
-every test form `ω`. -/
+/-- *Weak convergence of pushforwards along uniformly convergent maps*: under the hypotheses of
+{name}`ContinuousLinearMap.tendsto_normalFlatMass_comp_cutoffPullbackCLM_sub`,
+$`f_{i\#} T(\omega) \to f_\# T(\omega)` for every test form {lean}`ω`. -/
 theorem tendsto_comp_cutoffPullbackCLM_apply {ι : Type*} {l : Filter ι}
     {fs : ι → E → E'} {hfs : ∀ i, ContDiffOn ℝ (⊤ : ℕ∞) (fs i) Ω}
     (T : 𝓓(Ω, E [⋀^Fin k]→L[ℝ] ℝ) →L[ℝ] ℝ) (hT : IsNormal T)

@@ -12,21 +12,23 @@ import Mathlib.Analysis.Calculus.Deriv.ZPow
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 import Mathlib.Analysis.SpecificLimits.Basic
 
+set_option doc.verso true
+
 /-!
 # The factorial-normalized Dirac derivative series diverges
 
-The formal series `∑ δ⁽ⁿ⁾/n!` does not converge as a series of distributions, even on an
-arbitrarily small open neighbourhood of zero. A compact smooth test equal near zero to
-`1 / (1 + 2*x)` evaluates its nth term to `2^n`. Its support can be kept inside
-`(-1/4, 1/4)`. Thus even pointwise convergence of the partial sums fails; in particular
-they do not converge in the native compact-convergence distribution topology.
+The formal series $`\sum_n \delta^{(n)}/n!` does not converge as a series of distributions, even on
+an arbitrarily small open neighbourhood of zero. A compact smooth test equal near zero to
+$`1 / (1 + 2\cdot x)` evaluates its nth term to $`2^n`. Its support can be kept inside
+$`(-1/4, 1/4)`. Thus even pointwise convergence of the partial sums fails; in particular they do not
+converge in the native compact-convergence distribution topology.
 
 This distinguishes formal infinite sums of point-supported derivatives from actual
 distributions. Only finite sums are automatically distributions.
 
 ## References
 
-* L. Schwartz, *Théorie des distributions*, Chapter III, §3 (convergence of distributions).
+* L. Schwartz, _Théorie des distributions_, Chapter III, §3 (convergence of distributions).
 -/
 
 public noncomputable section
@@ -36,8 +38,8 @@ open scoped ContDiff Distributions Topology
 
 namespace TauCeti
 
-/-- There is a compact smooth test, supported in `(-1/4, 1/4)`, whose germ at zero is
-`1 / (1 + 2*x)`. It can be chosen on any open neighbourhood of zero. -/
+/-- There is a compact smooth test, supported in $`(-1/4, 1/4)`, whose germ at zero is
+$`1 / (1 + 2\cdot x)`. It can be chosen on any open neighbourhood of zero. -/
 private theorem exists_testFunction_eventuallyEq_inv_one_add_two_mul {Ω : Opens ℝ} (hΩ : 0 ∈ Ω) :
     ∃ φ : 𝓓(Ω, ℝ), tsupport φ ⊆ Ioo (-(1 / 4)) (1 / 4) ∧
       (φ : ℝ → ℝ) =ᶠ[𝓝 0] fun x => (1 + 2 * x)⁻¹ := by
@@ -62,7 +64,7 @@ private theorem exists_testFunction_eventuallyEq_inv_one_add_two_mul {Ω : Opens
     simp [hφ, hψ, hx]
 
 /-- A single small-support test evaluates every factorial-normalized Dirac derivative to
-`2^n`. This is an obstruction to convergence that does not depend on the size of the domain. -/
+$`2^n`. This is an obstruction to convergence that does not depend on the size of the domain. -/
 theorem exists_testFunction_normalized_delta_derivative_eq_two_pow {Ω : Opens ℝ}
     (hΩ : 0 ∈ Ω) :
     ∃ φ : 𝓓(Ω, ℝ), tsupport φ ⊆ Ioo (-(1 / 4)) (1 / 4) ∧ ∀ n : ℕ,
@@ -90,7 +92,7 @@ theorem exists_testFunction_normalized_delta_derivative_eq_two_pow {Ω : Opens �
       linear_combination (n.factorial : ℝ)⁻¹ * n.factorial * 2 ^ n * hsign
     _ = 2 ^ n := by field_simp
 
-/-- The partial sums of `∑ δ⁽ⁿ⁾/n!` do not converge to any distribution on any open
+/-- The partial sums of $`\sum_n \delta^{(n)}/n!` do not converge to any distribution on any open
 neighbourhood of zero, with the native compact-convergence topology. -/
 theorem not_tendsto_sum_normalized_delta_derivative {Ω : Opens ℝ} (hΩ : 0 ∈ Ω)
     (T : 𝓓'(Ω, ℝ)) :

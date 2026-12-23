@@ -11,38 +11,42 @@ import Mathlib.Data.Set.Finite.Lemmas
 import Mathlib.Order.Interval.Set.Nat
 import Mathlib.Order.Interval.Set.OrdConnectedLinear
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite faces of convex height sequences
 
-A supporting line of slope `σ` lies below every height of a sequence. Its supporting face is
+A supporting line of slope $`\sigma` lies below every height of a sequence. Its supporting face is
 the set of indices where equality holds. A sequence with a finite nonempty domain, convex or
 not, touches a supporting line of every slope and has a least contact index with it. For a
 convex height sequence the contact set is order connected. Consequently, whenever it is finite
 and nonempty it has unique absolute endpoints and consists of every integer between them.
 
-The predicate `IsFiniteFace h σ l u` records these endpoints while leaving the supporting
-intercept implicit. The intercept is nevertheless unique, and equals the supporting value at
-`σ`. In particular, every nonempty convex height sequence with bounded finite domain has a
-finite face at every real slope. Without convexity, a sequence with only finitely many finite
-heights still has no supporting value `⊥`. A finite edge whose slope is strictly greater than
-`σ` also guarantees a finite face of slope `σ`, with both endpoints at or before that edge.
-For an infinite domain of finite heights, `IsConvexSeq.exists_isFiniteFace_iff_lt_iSup_unitSlope`
-identifies the slopes with a finite face as the open half-line below the supremum of the finite
-unit slopes in `EReal`. If this supremum is `⊤`, every real slope has a finite face.
-Finite unit slopes before a finite face are strictly less than its slope,
-on the face they equal its slope, and after it they are strictly greater. Consequently, on a
-domain with a first finite index, a finite face's left and right endpoints count the unit
-slopes respectively below and at most the face slope, and the unit edges of the face slope are
-exactly those inside the face, so their number is its width. If moreover `h 0 ≤ a`, the height
-at the number `N` of unit slopes at most `σ` is at most `a + σ N`. These absolute endpoints are the
-geometric interface later used to identify extremal coefficients and count slope multiplicities.
-A sequence lying above a line of slope `τ` meets every line of smaller slope only finitely often,
-which bounds the supporting faces of smaller slope.
+The predicate {forward_lean (ns := TauCeti.IsLowerConvexEnvelope)}`IsFiniteFace h σ l u` records
+these endpoints while leaving the supporting intercept implicit. The intercept is nevertheless
+unique, and equals the supporting value at $`\sigma`. In particular, every nonempty convex height
+sequence with bounded finite domain has a finite face at every real slope. Without convexity, a
+sequence with only finitely many finite heights still has no supporting value {lean}`(⊥ : EReal)`. A
+finite edge whose slope is strictly greater than $`\sigma` also guarantees a finite face of slope
+$`\sigma`, with both endpoints at or before that edge. For an infinite domain of finite heights,
+{forward (full := TauCeti.IsConvexSeq.exists_isFiniteFace_iff_lt_iSup_unitSlope)}`IsConvexSeq.exists_isFiniteFace_iff_lt_iSup_unitSlope`
+identifies the slopes with a finite face as the open half-line below the supremum of the finite unit
+slopes in {name}`EReal`. If this supremum is {lean}`(⊤ : EReal)`, every real slope has a finite
+face. Finite unit slopes before a finite face are strictly less than its slope, on the face they
+equal its slope, and after it they are strictly greater. Consequently, on a domain with a first
+finite index, a finite face's left and right endpoints count the unit slopes respectively below and
+at most the face slope, and the unit edges of the face slope are exactly those inside the face, so
+their number is its width. If moreover $`h 0 \le a`, the height at the number $`N` of unit slopes at
+most $`\sigma` is at most $`a + \sigma N`. These absolute endpoints are the geometric interface
+later used to identify extremal coefficients and count slope multiplicities. A sequence lying above
+a line of slope $`\tau` meets every line of smaller slope only finitely often, which bounds the
+supporting faces of smaller slope.
 
-When a supporting line meets the sequence at index `m`, the finite heights through `m`
+When a supporting line meets the sequence at index $`m`, the finite heights through $`m`
 compute the supporting value at all slopes at most that of the line
-(`TauCeti.IsSupportingLine.exists_finset_supportingValue_eq_inf'_of_mem_supportingFace`).
+({forward}`TauCeti.IsSupportingLine.exists_finset_supportingValue_eq_inf'_of_mem_supportingFace`).
 
 A supporting line of a point set also supports its lower convex envelope, and every contact
 point with the points is a contact point with the envelope. The envelope touches the line no
@@ -51,9 +55,9 @@ indices can differ: the envelope may follow a ray that the points approach only 
 
 ## References
 
-* N. Koblitz, *p-adic Numbers, p-adic Analysis, and Zeta-Functions*, second edition,
+* N. Koblitz, _p-adic Numbers, p-adic Analysis, and Zeta-Functions_, second edition,
   Graduate Texts in Mathematics 58, Springer, 1984, Chapter IV §§3–4.
-* M. Lazard, *Les zéros d'une fonction analytique d'une variable sur un corps valué complet*,
+* M. Lazard, _Les zéros d'une fonction analytique d'une variable sur un corps valué complet_,
   Publications Mathématiques de l'IHÉS 14 (1962), §1.
 -/
 
@@ -61,7 +65,7 @@ public section
 
 namespace TauCeti
 
-/-- A real affine line of slope `σ` and intercept `c` supports `h` from below. -/
+/-- A real affine line of slope {lean}`σ` and intercept {lean}`c` supports {lean}`h` from below. -/
 def IsSupportingLine (h : ℕ → WithTop ℝ) (σ c : ℝ) : Prop :=
   ∀ n : ℕ, (((c + σ * n : ℝ) : WithTop ℝ) ≤ h n)
 
@@ -133,8 +137,8 @@ def supportingFace (h : ℕ → WithTop ℝ) (σ c : ℝ) : Set ℕ :=
     n ∈ supportingFace h σ c ↔ h n = ((c + σ * n : ℝ) : WithTop ℝ) :=
   Iff.rfl
 
-/-- The intercept of a line of slope `σ` through a point of a height sequence bounds its
-supporting value of slope `σ`. The line need not be a supporting line. -/
+/-- The intercept of a line of slope {lean}`σ` through a point of a height sequence bounds its
+supporting value of slope {lean}`σ`. The line need not be a supporting line. -/
 theorem supportingValue_le_coe_of_mem_supportingFace {h : ℕ → WithTop ℝ} {σ c : ℝ} {n : ℕ}
     (hn : n ∈ supportingFace h σ c) : supportingValue h σ ≤ (c : EReal) := by
   refine (supportingValue_le h σ n).trans_eq ?_
@@ -149,8 +153,9 @@ theorem supportingValue_eq_coe_of_mem_supportingFace {h : ℕ → WithTop ℝ} {
     supportingValue h σ = (c : EReal) :=
   le_antisymm (supportingValue_le_coe_of_mem_supportingFace hn) (isSupportingLine_iff.mp hc)
 
-/-- If a supporting line of slope `τ` meets the height sequence at `m`, the finite heights
-at indices at most `m` compute the supporting value at every slope `σ ≤ τ`. -/
+/-- If a supporting line of slope {lean}`τ` meets the height sequence at {lean}`m`, the finite
+heights at indices at most {lean}`m` compute the supporting value at every slope $`\sigma \le \tau`.
+-/
 theorem IsSupportingLine.exists_finset_supportingValue_eq_inf'_of_mem_supportingFace
     {a : ℕ → WithTop ℝ} {τ c : ℝ} (hc : IsSupportingLine a τ c) {m : ℕ}
     (hm : m ∈ supportingFace a τ c) :
@@ -199,7 +204,8 @@ theorem exists_isSupportingLine_isLeast_supportingFace {h : ℕ → WithTop ℝ}
   rw [← WithTop.coe_untop₀_of_ne_top hn, WithTop.coe_le_coe]
   linarith [hmin n (hfinite.mem_toFinset.mpr hn)]
 
-/-- A height sequence with only finitely many finite heights has no supporting value `⊥`. -/
+/-- A height sequence with only finitely many finite heights has no supporting value
+{lean}`(⊥ : EReal)`. -/
 theorem supportingValue_ne_bot_of_finite {h : ℕ → WithTop ℝ} (hfin : {n | h n ≠ ⊤}.Finite)
     (σ : ℝ) : supportingValue h σ ≠ ⊥ := by
   rcases Set.eq_empty_or_nonempty {n | h n ≠ ⊤} with hemp | hne
@@ -237,8 +243,8 @@ theorem IsConvexSeq.ordConnected_supportingFace {h : ℕ → WithTop ℝ}
   rw [← WithTop.coe_untop₀_of_ne_top hj_top, WithTop.coe_eq_coe]
   exact le_antisymm hupper hlower
 
-/-- A finite face of slope `σ` has absolute endpoints `l ≤ u`, and the contact set of
-its supporting line is exactly the integer interval `[l, u]`. -/
+/-- A finite face of slope {lean}`σ` has absolute endpoints $`l \le u`, and the contact set of
+its supporting line is exactly the integer interval $`[l, u]`. -/
 def IsFiniteFace (h : ℕ → WithTop ℝ) (σ : ℝ) (l u : ℕ) : Prop :=
   l ≤ u ∧ ∃ c : ℝ,
     IsSupportingLine h σ c ∧ supportingFace h σ c = Set.Icc l u
@@ -305,9 +311,9 @@ theorem unique (hf : IsFiniteFace h σ l u) {l' u' : ℕ}
   subst d
   exact (Set.Icc_eq_Icc_iff hf.left_le_right).mp (hface.symm.trans hface')
 
-/-- If a convex sequence `g` lies above `h` and agrees with it at both endpoints of a finite
-face of `h`, then that is also a finite face of `g`. No new contacts appear outside its
-interval. -/
+/-- If a convex sequence {lean}`g` lies above {lean}`h` and agrees with it at both endpoints of a
+finite face of {lean}`h`, then that is also a finite face of {lean}`g`. No new contacts appear
+outside its interval. -/
 theorem of_le_of_eq_endpoints (hf : IsFiniteFace h σ l u) {g : ℕ → WithTop ℝ}
     (hg : IsConvexSeq g) (hhg : h ≤ g) (hl : g l = h l) (hu : g u = h u) :
     IsFiniteFace g σ l u := by
@@ -490,8 +496,8 @@ theorem right_eq_start_add_ncard_unitSlope_le (hf : IsFiniteFace h σ l u)
   rw [hset, Set.ncard_Ico_nat]
   omega
 
-/-- The finite unit edges of slope `σ` are exactly the unit edges inside the finite face of
-slope `σ`. -/
+/-- The finite unit edges of slope {lean}`σ` are exactly the unit edges inside the finite face of
+slope {lean}`σ`. -/
 theorem setOf_unitSlope_eq (hf : IsFiniteFace h σ l u) (hh : IsConvexSeq h) :
     {i | i ∈ finiteEdges h ∧ unitSlope h i = σ} = Set.Ico l u := by
   ext i
@@ -502,8 +508,8 @@ theorem setOf_unitSlope_eq (hf : IsFiniteFace h σ l u) (hh : IsConvexSeq h) :
     hh.ne_top_of_le_of_le hf.left_ne_top hf.right_ne_top (hli.trans (Nat.le_succ i)) hiu⟩,
     hf.unitSlope_eq hli hiu⟩
 
-/-- The number of finite unit edges of slope `σ` is the width `u - l` of the finite face of
-slope `σ`. -/
+/-- The number of finite unit edges of slope {lean}`σ` is the width $`u - l` of the finite face of
+slope {lean}`σ`. -/
 theorem ncard_setOf_unitSlope_eq (hf : IsFiniteFace h σ l u) (hh : IsConvexSeq h) :
     {i | i ∈ finiteEdges h ∧ unitSlope h i = σ}.ncard = u - l := by
   rw [hf.setOf_unitSlope_eq hh, Set.ncard_Ico_nat]
@@ -515,9 +521,10 @@ theorem finite_setOf_unitSlope_le (hf : IsFiniteFace h σ l u) (hh : IsConvexSeq
   (Set.finite_Iio u).subset fun _ hi ↦ Set.mem_Iio.mpr <| lt_of_not_ge fun hui ↦
     (hf.lt_unitSlope hh hi.1 hui).not_ge hi.2
 
-/-- **Slope counts lie under the line of slope `σ` through `(0, a)`.** If `h 0 ≤ a` and `h` has
-a finite face of slope `σ`, let `N` be the number of finite unit edges of slope at most `σ`. Then
-`h N ≤ a + σ N`: these edges are the first `N` edges, and their slopes are at most `σ`. -/
+/-- *Slope counts lie under the line of slope {lean}`σ` through $`(0, a)`.* If {lean}`h 0 ≤ a` and
+{lean}`h` has a finite face of slope {lean}`σ`, let $`N` be the number of finite unit edges of slope
+at most {lean}`σ`. Then $`h N \le a + \sigma N`: these edges are the first $`N` edges, and their
+slopes are at most {lean}`σ`. -/
 theorem apply_ncard_setOf_unitSlope_le_le (hf : IsFiniteFace h σ l u) (hh : IsConvexSeq h)
     {a : ℝ} (h0 : h 0 ≤ a) :
     h {i | i ∈ finiteEdges h ∧ unitSlope h i ≤ σ}.ncard ≤
@@ -603,8 +610,8 @@ theorem IsConvexSeq.exists_isFiniteFace_of_finiteDomain {h : ℕ → WithTop ℝ
   intro n
   simpa only [s, Set.mem_ofPred_eq, Set.mem_Icc] using Set.ext_iff.mp hseq n
 
-/-- Contact with a supporting line of slope `σ` occurs at or before any finite edge
-whose slope is strictly greater than `σ`. -/
+/-- Contact with a supporting line of slope {lean}`σ` occurs at or before any finite edge
+whose slope is strictly greater than {lean}`σ`. -/
 theorem IsConvexSeq.supportingFace_subset_Iic_of_lt_unitSlope {h : ℕ → WithTop ℝ}
     (hh : IsConvexSeq h) {σ c : ℝ} (hc : IsSupportingLine h σ c)
     {m : ℕ} (hm : m ∈ finiteEdges h) (hσ : σ < unitSlope h m) :
@@ -628,8 +635,8 @@ theorem IsConvexSeq.supportingFace_subset_Iic_of_lt_unitSlope {h : ℕ → WithT
   nlinarith [mul_pos (sub_pos.mpr hσ)
     (sub_pos.mpr (Nat.cast_lt.mpr hmn) : (0 : ℝ) < n - m)]
 
-/-- A finite edge of slope strictly greater than `σ` guarantees a finite nonempty face
-of slope `σ`. Its right endpoint, and hence also its left endpoint, is at most the edge
+/-- A finite edge of slope strictly greater than {lean}`σ` guarantees a finite nonempty face
+of slope {lean}`σ`. Its right endpoint, and hence also its left endpoint, is at most the edge
 index. The finite domain itself need not be bounded. -/
 theorem IsConvexSeq.exists_isFiniteFace_of_lt_unitSlope {h : ℕ → WithTop ℝ}
     (hh : IsConvexSeq h) {σ : ℝ} {m : ℕ} (hm : m ∈ finiteEdges h)
@@ -668,7 +675,7 @@ theorem IsConvexSeq.exists_isFiniteFace_of_lt_unitSlope {h : ℕ → WithTop ℝ
   exact hh.supportingFace_subset_Iic_of_lt_unitSlope hd hm hσ
     (hface.symm.subset ⟨hf.left_le_right, le_rfl⟩)
 
-/-- A slope strictly below the supremum of the finite unit slopes in `EReal` has a finite face
+/-- A slope strictly below the supremum of the finite unit slopes in {name}`EReal` has a finite face
 in a convex sequence, whether its domain of finite heights is bounded or not. -/
 theorem IsConvexSeq.exists_isFiniteFace_of_lt_iSup_unitSlope {h : ℕ → WithTop ℝ}
     (hh : IsConvexSeq h) {σ : ℝ}
@@ -680,8 +687,8 @@ theorem IsConvexSeq.exists_isFiniteFace_of_lt_iSup_unitSlope {h : ℕ → WithTo
   exact ⟨l, u, hf⟩
 
 /-- For a convex sequence with infinitely many finite heights, the slopes with a finite face
-are exactly those strictly below the supremum of the finite unit slopes in `EReal`.
-The supremum may be `⊤`. See Koblitz, Chapter IV §§3–4, and Lazard, §1. -/
+are exactly those strictly below the supremum of the finite unit slopes in {name}`EReal`.
+The supremum may be {lean}`(⊤ : EReal)`. See Koblitz, Chapter IV §§3–4, and Lazard, §1. -/
 theorem IsConvexSeq.exists_isFiniteFace_iff_lt_iSup_unitSlope {h : ℕ → WithTop ℝ}
     (hh : IsConvexSeq h) (hinf : {n | h n ≠ ⊤}.Infinite) {σ : ℝ} :
     (∃ l u, IsFiniteFace h σ l u) ↔ (σ : EReal) < ⨆ i : finiteEdges h, (unitSlope h i : EReal) := by
@@ -693,8 +700,9 @@ theorem IsConvexSeq.exists_isFiniteFace_iff_lt_iSup_unitSlope {h : ℕ → WithT
       hh.ne_top_of_le_of_le hf.right_ne_top hn (Nat.le_succ u) hun⟩
   exact lt_iSup_iff.mpr ⟨⟨u, hu⟩, EReal.coe_lt_coe_iff.mpr (hf.lt_unitSlope hh hu le_rfl)⟩
 
-/-- A height sequence lying above a line of slope `τ` meets every line of a smaller slope `σ` in
-only finitely many indices: at a contact index `n`, `c + σ n ≥ d + τ n`. No convexity is used. -/
+/-- A height sequence lying above a line of slope {lean}`τ` meets every line of a smaller slope
+{lean}`σ` in only finitely many indices: at a contact index $`n`, $`c + \sigma n \ge d + \tau n`. No
+convexity is used. -/
 theorem IsSupportingLine.finite_supportingFace {h : ℕ → WithTop ℝ} {τ d σ : ℝ}
     (hd : IsSupportingLine h τ d) (hστ : σ < τ) (c : ℝ) : (supportingFace h σ c).Finite := by
   refine (Set.finite_Iic ⌈(c - d) / (τ - σ)⌉₊).subset fun n hn ↦ ?_
@@ -723,8 +731,8 @@ theorem supportingFace_subset (hh : IsLowerConvexEnvelope a h) (hc : IsSupportin
   le_antisymm ((hh.le n).trans_eq hn)
     (hh.greatest (isConvexSeq_affine c σ) (isSupportingLine_iff_forall.mp hc) n)
 
-/-- If a lower convex envelope touches a supporting line of its point heights at `n`, then the
-point heights touch that line at some index at most `n`. The envelope may touch the line at
+/-- If a lower convex envelope touches a supporting line of its point heights at {lean}`n`, then the
+point heights touch that line at some index at most {lean}`n`. The envelope may touch the line at
 indices beyond every contact point, along a ray approached by the points only in the limit. -/
 theorem exists_le_mem_supportingFace (hh : IsLowerConvexEnvelope a h)
     (hc : IsSupportingLine a σ c) {n : ℕ} (hn : n ∈ supportingFace h σ c) :

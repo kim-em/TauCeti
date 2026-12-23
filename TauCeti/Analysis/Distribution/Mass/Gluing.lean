@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Distribution.Gluing
 public import TauCeti.Analysis.Distribution.Mass.Measure
 
+set_option doc.verso true
+
 /-!
 # Locality and gluing of locally finite mass
 
@@ -19,7 +21,7 @@ be uniform across its members.
 
 Compatible continuous linear maps of locally finite mass therefore glue uniquely to
 one of locally finite mass. Applied to alternating-form-valued tests, this is the
-gluing property for currents of locally finite mass. No finite *global* mass assertion
+gluing property for currents of locally finite mass. No finite _global_ mass assertion
 is made, even when all the members of the cover have finite mass.
 
 The quantitative input is the existing finite partition-of-unity mass estimate:
@@ -27,8 +29,8 @@ on a compact testing set, finitely many neighbourhoods with finite local mass su
 
 ## References
 
-* H. Federer, *Geometric Measure Theory*, §4.1.5 (locally representable currents).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, §2.2
+* H. Federer, _Geometric Measure Theory_, §4.1.5 (locally representable currents).
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, §2.2
   (localization and gluing of distributions).
 -/
 

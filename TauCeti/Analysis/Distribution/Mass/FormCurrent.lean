@@ -8,30 +8,36 @@ module
 public import TauCeti.Analysis.Distribution.Mass.Basic
 public import TauCeti.Analysis.Distribution.TestFunction.FormCurrent
 import Mathlib.MeasureTheory.Measure.Haar.Unique
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The mass of the current of a form
 
-Let `E` be an oriented real vector space of dimension `j + l` and `Ω` an open subset of `E`. The
-current `[ω] ζ = ∫_Ω ω ∧ ζ` of a `j`-form `ω` (`Orientation.formCurrent`) has mass controlled by
-the `L¹` norm of `ω`: for every additive Haar measure `μ` there is a constant `C`, depending only
-on `μ` and the degrees, with
+Let $`E` be an oriented real vector space of dimension $`j + l` and $`\Omega` an open subset of
+$`E`. The current $`[\omega] \zeta = \int_{\Omega} \omega \land \zeta` of a $`j`-form $`\omega`
+({name}`Orientation.formCurrent`) has mass controlled by the $`L^1` norm of $`\omega`: for every
+additive Haar measure $`\mu` there is a constant $`C`, depending only on $`\mu` and the degrees,
+with
 
-`localMass [ω] U ≤ C ∫_{Ω ∩ U} ‖ω‖ dμ`
+$`\operatorname{localMass}([\omega], U) \le C \int_{\Omega \cap U} \|\omega\| \, d\mu`
 
-for every form `ω` and every set `U` (`Orientation.exists_localMass_formCurrent_le`). In particular
-the current of a form that is locally integrable on `Ω` has locally finite mass
-(`Orientation.hasLocallyFiniteMass_formCurrent`). The pointwise norm is the operator norm of
-alternating maps, as in `Distribution.mass`. The constant comes from the bound
-`‖ω ∧ ζ‖ ≤ (j + l).choose j ‖ω‖ ‖ζ‖` and the comparison of `μ` with the Haar measure of a basis.
+for every form $`\omega` and every set $`U`
+({forward}`Orientation.exists_localMass_formCurrent_le`). In particular the current of a form that
+is locally integrable on $`\Omega` has locally finite mass
+({forward}`Orientation.hasLocallyFiniteMass_formCurrent`). The pointwise norm is the operator norm
+of alternating maps, as in {name}`Distribution.mass`. The constant comes from the bound
+$`\|\omega \land \zeta\| \le \binom{j + l}{j} \|\omega\| \|\zeta\|` and the comparison of $`\mu`
+with the Haar measure of a basis.
 
-A uniform bound on `∫_Ω ‖ω‖` for a family of forms therefore bounds the masses of their currents
-uniformly, which places them in a weakly compact set
-(`Distribution.isCompact_image_coe_mass_le`).
+A uniform bound on $`\int_{\Omega} \|\omega\|` for a family of forms therefore bounds the masses of
+their currents uniformly, which places them in a weakly compact set
+({name (scope := "TauCeti.Analysis.Distribution.Mass.Compactness")}`Distribution.isCompact_image_coe_mass_le`).
 
 ## References
 
-* H. Federer, *Geometric Measure Theory*, §4.1.7.
+* H. Federer, _Geometric Measure Theory_, §4.1.7.
 -/
 
 public section
@@ -44,9 +50,10 @@ open scoped Distributions ENNReal NNReal
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {j l : ℕ} {n : ℕ∞}
 
-/-- **Mass of the current of a form.** For an additive Haar measure `μ` there is a constant `C`
-with `localMass [ω] U ≤ C ∫_{Ω ∩ U} ‖ω‖ dμ` for every `j`-form `ω` and every set `U`, where
-`[ω] ζ = ∫_Ω ω ∧ ζ` is the current of `ω`. -/
+/-- *Mass of the current of a form.* For an additive Haar measure {lean}`μ` there is a constant $`C`
+with $`\operatorname{localMass}([\omega], U) \le C \int_{\Omega \cap U} \|\omega\| \, d\mu` for
+every {lean}`j`-form $`\omega` and every set $`U`, where
+$`[\omega] \zeta = \int_{\Omega} \omega \land \zeta` is the current of $`\omega`. -/
 theorem exists_localMass_formCurrent_le (o : Orientation ℝ E (Fin (j + l))) (Ω : Opens E)
     (μ : Measure E) [μ.IsAddHaarMeasure] :
     ∃ C : ℝ≥0, ∀ (ω : E → E [⋀^Fin j]→L[ℝ] ℝ) (U : Set E),
@@ -97,8 +104,9 @@ theorem exists_localMass_formCurrent_le (o : Orientation ℝ E (Fin (j + l))) (�
         push_cast
         ring
 
-/-- **Global mass of the current of a form.** For an additive Haar measure `μ` there is a constant
-`C` with `mass [ω] ≤ C ∫_Ω ‖ω‖ dμ` for every `j`-form `ω`. -/
+/-- *Global mass of the current of a form.* For an additive Haar measure {lean}`μ` there is a
+constant $`C` with $`\operatorname{mass}([\omega]) \le C \int_{\Omega} \|\omega\| \, d\mu` for every
+{lean}`j`-form $`\omega`. -/
 theorem exists_mass_formCurrent_le (o : Orientation ℝ E (Fin (j + l))) (Ω : Opens E)
     (μ : Measure E) [μ.IsAddHaarMeasure] :
     ∃ C : ℝ≥0, ∀ ω : E → E [⋀^Fin j]→L[ℝ] ℝ,
@@ -107,7 +115,7 @@ theorem exists_mass_formCurrent_le (o : Orientation ℝ E (Fin (j + l))) (Ω : O
   obtain ⟨C, hC⟩ := o.exists_localMass_formCurrent_le (n := n) Ω μ
   exact ⟨C, fun ω ↦ by simpa [localMass_univ] using hC ω Set.univ⟩
 
-/-- The current of a form that is locally integrable on `Ω` has **locally finite mass**. -/
+/-- The current of a form that is locally integrable on {lean}`Ω` has *locally finite mass*. -/
 theorem hasLocallyFiniteMass_formCurrent (o : Orientation ℝ E (Fin (j + l))) (Ω : Opens E)
     {μ : Measure E} [μ.IsAddHaarMeasure] {ω : E → E [⋀^Fin j]→L[ℝ] ℝ}
     (hω : LocallyIntegrableOn ω Ω μ) :

@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicTopology.Singular.Subdivision.AffineChain
 public import TauCeti.Analysis.Distribution.Flat.Simplex.Boundary
 import TauCeti.Analysis.Distribution.Flat.Simplex.Pushforward
 
+set_option doc.verso true
+
 /-!
 # Currents of affine chains in a coordinate simplex
 
@@ -18,8 +20,8 @@ affine chain. The boundary formula agrees with the alternating deletion of its v
 
 ## References
 
-* H. Federer, *Geometric Measure Theory*, §§4.1.8 and 4.1.14.
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Chapter 18, for simplex orientations.
+* H. Federer, _Geometric Measure Theory_, §§4.1.8 and 4.1.14.
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Chapter 18, for simplex orientations.
 -/
 
 public section

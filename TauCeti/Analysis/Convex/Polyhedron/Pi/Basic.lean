@@ -11,6 +11,8 @@ public import Mathlib.Analysis.Normed.Group.Real
 import Mathlib.Topology.Algebra.Ring.Real
 import Mathlib.Basic.Finite.Sum
 
+set_option doc.verso true
+
 /-!
 # Polyhedral boxes in finite coordinate spaces
 

@@ -18,69 +18,76 @@ import TauCeti.Analysis.Distribution.TestFunction.PartitionOfUnity
 import TauCeti.Analysis.Fourier.FourierCharDeriv
 import TauCeti.Analysis.Fourier.NonstationaryPhase.Directional
 import TauCeti.Analysis.Normed.Module.Cone
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The wave front set under smooth changes of variables
 
-Let `e` be a smooth change of variables of a finite-dimensional real inner product space `E`: a
-smooth open partial homeomorphism with smooth inverse. A complex distribution `T` on an open set
-`Ω` pulls back along `e` to the distribution `e^* T` on an open subset `U` of the source of `e`
-mapped into `Ω` (`Distribution.compCLMOfOpenPartialHomeomorph`). This file proves that the wave
-front set transforms as a subset of the cotangent bundle: covectors pull back by the transpose of
-the derivative,
+Let $`e` be a smooth change of variables of a finite-dimensional real inner product space $`E`: a
+smooth open partial homeomorphism with smooth inverse. A complex distribution $`T` on an open set
+$`\Omega` pulls back along $`e` to the distribution `e^* T` on an open subset $`U` of the source of
+$`e` mapped into $`\Omega` ({name}`Distribution.compCLMOfOpenPartialHomeomorph`). This file proves
+that the wave front set transforms as a subset of the cotangent bundle: covectors pull back by the
+transpose of the derivative,
 
-`(x, ξ) ∈ WF(e^* T) ↔ (e x, (De⁻¹(e x))ᵀ ξ) ∈ WF(T)` for `x ∈ U`
+`(x, ξ) ∈ WF(e^* T) ↔ (e x, (De⁻¹(e x))ᵀ ξ) ∈ WF(T)` for $`x \in U`
 
-(`Distribution.waveFrontSet_compCLMOfOpenPartialHomeomorph`), that is,
-`WF(e^* T) = {(x, De(x)ᵀ η) | x ∈ U, (e x, η) ∈ WF(T)}` (`TauCeti.covectorPullback`). This is the
-invariance of the wave front set under diffeomorphisms (Hörmander I, Theorem 8.2.4), which makes
-it a well-defined closed conic subset of the cotangent bundle of a manifold. For linear `e` it is
-`Distribution.waveFrontSet_compCLMOfContinuousLinearEquiv`.
+({forward}`Distribution.waveFrontSet_compCLMOfOpenPartialHomeomorph`), that is,
+`WF(e^* T) = {(x, De(x)ᵀ η) | x ∈ U, (e x, η) ∈ WF(T)}` ({name}`TauCeti.covectorPullback`). This is
+the invariance of the wave front set under diffeomorphisms (Hörmander I, Theorem 8.2.4), which makes
+it a well-defined closed conic subset of the cotangent bundle of a manifold. For linear $`e` it is
+{name}`Distribution.waveFrontSet_compCLMOfContinuousLinearEquiv`.
 
 ## The argument
 
-Let `T` be microlocally smooth at `(y₀, η₀)` with `y₀ = e x₀` and `η₀ = Bᵀ ξ₀`, where
-`B = De⁻¹(y₀)`. For a cutoff `φ` supported near `x₀`, the localized Fourier transform of `e^* T`
-at `ξ` pairs `T` with `ψ(y) 𝐞(-⟪e⁻¹ y, ξ⟫)`, where `ψ` is the pushforward of `φ`. Factoring out the
-linear part of the phase, this is the localized Fourier transform of `T` at `η = Bᵀ ξ` with the
-cutoff `G_ξ(y) = ψ(y) 𝐞(⟪y, Bᵀ ξ⟫ - ⟪e⁻¹ y, ξ⟫)`, which depends on `ξ`. Expanding `G_ξ` in a
-Fourier series on a compact set meeting none of its nonzero lattice translates
-(`Distribution.hasSum_localFourier_ofSupportedIn`) gives
+Let $`T` be microlocally smooth at $`(y_0, \eta_0)` with $`y_0 = e x_0` and $`\eta_0 = B^T \xi_0`,
+where `B = De⁻¹(y₀)`. For a cutoff $`\varphi` supported near $`x_0`, the localized Fourier transform
+of `e^* T` at $`\xi` pairs $`T` with `ψ(y) 𝐞(-⟪e⁻¹ y, ξ⟫)`, where $`\psi` is the pushforward of
+$`\varphi`. Factoring out the linear part of the phase, this is the localized Fourier transform of
+$`T` at $`\eta = B^T \xi` with the cutoff `G_ξ(y) = ψ(y) 𝐞(⟪y, Bᵀ ξ⟫ - ⟪e⁻¹ y, ξ⟫)`, which depends
+on $`\xi`. Expanding $`G_{\xi}` in a Fourier series on a compact set meeting none of its nonzero
+lattice translates ({name}`Distribution.hasSum_localFourier_ofSupportedIn`) gives
 
 `T (G_ξ e_η) = ∑ m, a_m(ξ) T (χ e_(η - m))`,  `a_m(ξ) = (covolume)⁻¹ 𝓕 G_ξ (m)`.
 
-The terms with `‖m‖ ≤ c ‖η‖` evaluate `T (χ e_ζ)` in the cone around `η₀` where it decays
-rapidly, and `|a_m(ξ)|` is bounded. For the others, the phase of `𝓕 G_ξ (m)` has derivative
-`‖m‖ + ⟪(B - De⁻¹(y)) w, ξ⟫` in the direction `w = -m / ‖m‖`, which is at least `‖m‖ / 2` once
-`De⁻¹` stays close to `B` on the support of `ψ`, so `𝓕 G_ξ (m)` decays faster than every power of
-`‖m‖` by non-stationary phase (`TauCeti.exists_norm_integral_mul_fourierChar_le`).
+The terms with $`\|m\| \le c \|\eta\|` evaluate `T (χ e_ζ)` in the cone around $`\eta_0` where it
+decays rapidly, and $`|a_m(\xi)|` is bounded. For the others, the phase of
+$`\mathcal{F} G_{\xi} (m)` has derivative `‖m‖ + ⟪(B - De⁻¹(y)) w, ξ⟫` in the direction
+$`w = -m / \|m\|`, which is at least $`\|m\| / 2` once `De⁻¹` stays close to $`B` on the support of
+$`\psi`, so $`\mathcal{F} G_{\xi} (m)` decays faster than every power of $`\|m\|` by non-stationary
+phase ({name}`TauCeti.exists_norm_integral_mul_fourierChar_le`).
 
 ## Main results
 
-* `Distribution.hasSum_localFourier_compCLMOfOpenPartialHomeomorph`: the localized Fourier
-  transform of `e^* T` as a lattice series of localized Fourier transforms of `T`, with the
+* {forward}`Distribution.hasSum_localFourier_compCLMOfOpenPartialHomeomorph`: the localized Fourier
+  transform of `e^* T` as a lattice series of localized Fourier transforms of $`T`, with the
   Fourier coefficients of `e_* (φ e_ξ)` as coefficients.
-* `Distribution.IsMicrolocallySmoothAt.compCLMOfOpenPartialHomeomorph`: if `T` is microlocally
-  smooth at `(e x, (De⁻¹(e x))ᵀ ξ)`, then `e^* T` is microlocally smooth at `(x, ξ)`.
-* `Distribution.isInvariantMicrolocalRegularity_isMicrolocallySmoothAt`: microlocal smoothness is
-  an invariant notion of microlocal regularity (`Distribution.IsInvariantMicrolocalRegularity`).
-* `Distribution.isMicrolocallySmoothAt_compCLMOfOpenPartialHomeomorph_iff`: the converse, for
-  `x ∈ U`, by pulling back along `e⁻¹` from `e '' U`.
-* `Distribution.waveFrontSet_compCLMOfOpenPartialHomeomorph`: the wave front set of `e^* T` is
-  the pullback `e^* WF(T)`.
-* `OpenPartialHomeomorph.mem_covectorPullback_iff`: for `U` in the source of `e`,
+* {forward}`Distribution.IsMicrolocallySmoothAt.compCLMOfOpenPartialHomeomorph`: if $`T` is
+  microlocally smooth at `(e x, (De⁻¹(e x))ᵀ ξ)`, then `e^* T` is microlocally smooth at
+  $`(x, \xi)`.
+* {forward}`Distribution.isInvariantMicrolocalRegularity_isMicrolocallySmoothAt`: microlocal
+  smoothness is an invariant notion of microlocal regularity
+  ({name}`Distribution.IsInvariantMicrolocalRegularity`).
+* {forward}`Distribution.isMicrolocallySmoothAt_compCLMOfOpenPartialHomeomorph_iff`: the converse,
+  for $`x \in U`, by pulling back along $`e^{-1}` from $`e '' U`.
+* {forward}`Distribution.waveFrontSet_compCLMOfOpenPartialHomeomorph`: the wave front set of `e^* T`
+  is the pullback `e^* WF(T)`.
+* {forward}`OpenPartialHomeomorph.mem_covectorPullback_iff`: for $`U` in the source of $`e`,
   `(x, ξ) ∈ e^* Γ ↔ x ∈ U ∧ (e x, (De⁻¹(e x))ᵀ ξ) ∈ Γ`.
-* `Distribution.waveFrontSet_compCLMOfOpenPartialHomeomorph_subset`: the pullback
-  `e^* Γ = {(x, De(x)ᵀ η) | x ∈ U, (e x, η) ∈ Γ}` (`TauCeti.covectorPullback`) of a set `Γ` of
-  covectors contains the wave front set of `e^* T` whenever `Γ` contains that of `T`.
-* `OpenPartialHomeomorph.ne_zero_of_mem_covectorPullback`,
-  `OpenPartialHomeomorph.isOpen_prod_compl_sdiff_covectorPullback`: like `Γ`, the cone `e^* Γ`
-  contains no zero covectors, and it is closed in `U × (E \ {0})` when `Γ` is closed in
-  `Ω × (E \ {0})`.
+* {forward}`Distribution.waveFrontSet_compCLMOfOpenPartialHomeomorph_subset`: the pullback
+  `e^* Γ = {(x, De(x)ᵀ η) | x ∈ U, (e x, η) ∈ Γ}` ({name}`TauCeti.covectorPullback`) of a set
+  $`\Gamma` of covectors contains the wave front set of `e^* T` whenever $`\Gamma` contains that of
+  $`T`.
+* {forward}`OpenPartialHomeomorph.ne_zero_of_mem_covectorPullback`,
+  {forward}`OpenPartialHomeomorph.isOpen_prod_compl_sdiff_covectorPullback`: like $`\Gamma`, the
+  cone `e^* Γ` contains no zero covectors, and it is closed in `U × (E \ {0})` when $`\Gamma` is
+  closed in `Ω × (E \ {0})`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, Theorem 8.2.4 and Theorem 7.7.1.
 -/
 
@@ -101,11 +108,12 @@ variable {e : OpenPartialHomeomorph E E} {U Ω : Opens E}
   {he : ContDiffOn ℝ (⊤ : ℕ∞) e e.source} {he' : ContDiffOn ℝ (⊤ : ℕ∞) e.symm e.target}
   {hU : (U : Set E) ⊆ e.source} {hUΩ : MapsTo e U Ω}
 
-/-- **The localized Fourier transform of a pullback as a lattice series.** Let `χ` be supported in
-a compact set `K ⊆ Ω` which meets none of its translates by nonzero vectors of a full lattice `L`,
-and equal to one at `e x` for every `x` in the support of the cutoff `φ`. Then the localized Fourier
-transform of `e^* T` with cutoff `φ` at `ξ` is a superposition of the localized Fourier transforms
-of `T` with cutoff `χ` at the frequencies `-m`, `m ∈ L^∨`:
+/-- *The localized Fourier transform of a pullback as a lattice series.* Let {lean}`χ` be supported
+in a compact set $`K \subseteq \Omega` which meets none of its translates by nonzero vectors of a
+full lattice {lean}`L`, and equal to one at `e x` for every $`x` in the support of the cutoff
+{lean}`φ`. Then the localized Fourier transform of `e^* T` with cutoff {lean}`φ` at {lean}`ξ` is a
+superposition of the localized Fourier transforms of {lean}`T` with cutoff {lean}`χ` at the
+frequencies $`-m`, `m ∈ L^∨`:
 
 `(e^* T)(φ e_ξ) = ∑ m, ((covolume L)⁻¹ ∫ φ(x) 𝐞(⟪e x, -m⟫ - ⟪x, ξ⟫) dx) T (χ e_(-m))`.
 
@@ -153,9 +161,9 @@ theorem hasSum_localFourier_compCLMOfOpenPartialHomeomorph [MeasurableSpace E] [
   rw [← h0]
   simpa only [hF, smul_eq_mul] using h
 
-/-- The localized Fourier transform of the pullback `e^* T` with cutoff `φ` at `ζ` is that of `T`
-at `Bᵀ ζ` with the cutoff `G = (e_* φ) 𝐞(⟪·, Bᵀ ζ⟫ - ⟪σ ·, ζ⟫)`, for any `σ` agreeing with `e⁻¹` on
-the support of the pushforward `e_* φ`. -/
+/-- The localized Fourier transform of the pullback `e^* T` with cutoff {lean}`φ` at {lean}`ζ` is
+that of {lean}`T` at $`B^T \zeta` with the cutoff `G = (e_* φ) 𝐞(⟪·, Bᵀ ζ⟫ - ⟪σ ·, ζ⟫)`, for any
+{lean}`σ` agreeing with $`e^{-1}` on the support of the pushforward `e_* φ`. -/
 private theorem localFourier_compCLMOfOpenPartialHomeomorph_eq (T : 𝓓'(Ω, ℂ)) (φ : 𝓓(U, ℂ))
     {σ : E → E} (hσ : ∀ y ∈ e.target, φ (e.symm y) ≠ 0 → σ y = e.symm y) {K : Compacts E}
     (hKΩ : (K : Set E) ⊆ Ω) (G : 𝓓_{K}(E, ℂ)) (B : E →L[ℝ] E) (ζ : E)
@@ -177,16 +185,17 @@ private theorem localFourier_compCLMOfOpenPartialHomeomorph_eq (T : 𝓓'(Ω, �
   · simp [pushforwardCLM_apply_of_notMem _ hy, hG]
 
 omit [FiniteDimensional ℝ E] in
-/-- **Decay of the localized Fourier transforms with phase-modulated cutoffs.** Let `T` have
-localized Fourier transforms decaying rapidly on a cone `Γ` for all cutoffs supported in `W`, and
-let `Γ'` have conic neighbourhoods of relative size `c ≤ 1 / 2` inside `Γ`. Let `ψ` be supported
-in a set `K₁` on which a smooth function `χ` supported in a compact set `K ⊆ W ∩ Ω` equals one,
-`K` meeting none of its nonzero translates by a lattice `L`. If `‖ζ‖ ≤ a ‖Bᵀ ζ‖` and `Dσ` stays
-within `c / (2 a)` of `B` on the support of `ψ`, then `T` with the cutoffs
-`G ζ = ψ 𝐞(⟪·, Bᵀ ζ⟫ - ⟪σ ·, ζ⟫)` has localized Fourier transform at `Bᵀ ζ` decaying rapidly in
-`Bᵀ ζ ∈ Γ'`. The Fourier series of `G ζ` on `K` is split into the frequencies `m` small
-compared with `Bᵀ ζ`, which stay in `Γ`, and the large ones, where `𝓕 (G ζ)` decays by
-non-stationary phase. -/
+/-- *Decay of the localized Fourier transforms with phase-modulated cutoffs.* Let {lean}`T` have
+localized Fourier transforms decaying rapidly on a cone {lean}`Γ` for all cutoffs supported in
+{lean}`W`, and let {lean}`Γ'` have conic neighbourhoods of relative size $`c \le 1 / 2` inside
+{lean}`Γ`. Let {lean}`ψ` be supported in a set {lean}`K₁` on which a smooth function {lean}`χ`
+supported in a compact set $`K \subseteq W \cap \Omega` equals one, {lean}`K` meeting none of its
+nonzero translates by a lattice {lean}`L`. If $`\|\zeta\| \le a \|B^T \zeta\|` and `Dσ` stays within
+`c / (2 a)` of {lean}`B` on the support of {lean}`ψ`, then {lean}`T` with the cutoffs
+`G ζ = ψ 𝐞(⟪·, Bᵀ ζ⟫ - ⟪σ ·, ζ⟫)` has localized Fourier transform at $`B^T \zeta` decaying rapidly
+in $`B^T \zeta \in \Gamma'`. The Fourier series of $`G \zeta` on {lean}`K` is split into the
+frequencies $`m` small compared with $`B^T \zeta`, which stay in {lean}`Γ`, and the large ones,
+where `𝓕 (G ζ)` decays by non-stationary phase. -/
 private theorem exists_one_add_norm_pow_mul_norm_localFourier_le [MeasurableSpace E]
     [BorelSpace E] [FiniteDimensional ℝ E] {T : 𝓓'(Ω, ℂ)} {W Γ Γ' : Set E}
     (hdecay : ∀ ψ : 𝓓(Ω, ℂ), tsupport ψ ⊆ W →
@@ -240,8 +249,8 @@ private theorem exists_one_add_norm_pow_mul_norm_localFourier_le [MeasurableSpac
   exact mul_le_mul_of_nonneg_left ((hC₂ ζ m hm0 hεm).trans (le_max_left _ _)) (norm_nonneg _)
 
 variable (e he he' hU hUΩ) in
-/-- **The wave front set of a pullback along a change of variables.** If `T` is microlocally
-smooth at `(e x, (De⁻¹(e x))ᵀ ξ)`, then its pullback `e^* T` is microlocally smooth at `(x, ξ)`
+/-- *The wave front set of a pullback along a change of variables.* If {lean}`T` is microlocally
+smooth at `(e x, (De⁻¹(e x))ᵀ ξ)`, then its pullback `e^* T` is microlocally smooth at $`(x, \xi)`
 (Hörmander I, Theorem 8.2.4). -/
 theorem IsMicrolocallySmoothAt.compCLMOfOpenPartialHomeomorph {T : 𝓓'(Ω, ℂ)} {x ξ : E}
     (hx : x ∈ U) (h : T.IsMicrolocallySmoothAt (e x) (((fderiv ℝ e.symm (e x))†) ξ)) :
@@ -331,8 +340,8 @@ theorem isInvariantMicrolocalRegularity_isMicrolocallySmoothAt :
   compCLMOfOpenPartialHomeomorph he he' hU hUΩ _ _ _ hx hT :=
     hT.compCLMOfOpenPartialHomeomorph _ he he' hU hUΩ hx
 
-/-- **The wave front set under a change of variables, pointwise.** For `x ∈ U`, the pullback
-`e^* T` is microlocally smooth at `(x, ξ)` exactly when `T` is microlocally smooth at
+/-- *The wave front set under a change of variables, pointwise.* For $`x \in U`, the pullback
+`e^* T` is microlocally smooth at $`(x, \xi)` exactly when {lean}`T` is microlocally smooth at
 `(e x, (De⁻¹(e x))ᵀ ξ)`. -/
 theorem isMicrolocallySmoothAt_compCLMOfOpenPartialHomeomorph_iff {T : 𝓓'(Ω, ℂ)} {x ξ : E}
     (hx : x ∈ U) :
@@ -348,9 +357,9 @@ namespace OpenPartialHomeomorph
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- Over a subset of the source of a change of variables `e`, the pullback `e^* Γ` consists of
-the `(x, ξ)` with `x ∈ U` and `(e x, (De⁻¹(e x))ᵀ ξ) ∈ Γ`: the covector `η` with `De(x)ᵀ η = ξ` is
-`(De⁻¹(e x))ᵀ ξ`. -/
+/-- Over a subset of the source of a change of variables {lean}`e`, the pullback `e^* Γ` consists of
+the $`(x, \xi)` with $`x \in U` and `(e x, (De⁻¹(e x))ᵀ ξ) ∈ Γ`: the covector $`\eta` with
+`De(x)ᵀ η = ξ` is `(De⁻¹(e x))ᵀ ξ`. -/
 theorem mem_covectorPullback_iff (e : OpenPartialHomeomorph E E)
     (he : ContDiffOn ℝ (⊤ : ℕ∞) e e.source) (he' : ContDiffOn ℝ (⊤ : ℕ∞) e.symm e.target)
     {U : Set E} (hU : U ⊆ e.source) {Γ : Set (E × E)} {p : E × E} :
@@ -362,8 +371,8 @@ theorem mem_covectorPullback_iff (e : OpenPartialHomeomorph E E)
   rwa [← hηp,
     e.adjoint_fderiv_symm_apply_adjoint_fderiv_apply_of_contDiffOn he he' (by simp) (hU hx) η]
 
-/-- The pullback `e^* Γ` along a change of variables of a set `Γ` of nonzero covectors contains no
-zero covectors, since the transposed derivative of `e` is injective. -/
+/-- The pullback `e^* Γ` along a change of variables of a set {lean}`Γ` of nonzero covectors
+contains no zero covectors, since the transposed derivative of {lean}`e` is injective. -/
 theorem ne_zero_of_mem_covectorPullback (e : OpenPartialHomeomorph E E)
     (he : ContDiffOn ℝ (⊤ : ℕ∞) e e.source) (he' : ContDiffOn ℝ (⊤ : ℕ∞) e.symm e.target)
     {U : Set E} (hU : U ⊆ e.source) {Γ : Set (E × E)} (hΓ0 : ∀ p ∈ Γ, p.2 ≠ 0) {p : E × E}
@@ -372,9 +381,9 @@ theorem ne_zero_of_mem_covectorPullback (e : OpenPartialHomeomorph E E)
     (e.adjoint_fderiv_symm_apply_adjoint_fderiv_apply_of_contDiffOn he he' (by simp) (hU hx)))
     hΓ0 hp
 
-/-- **The pullback of a closed cone is closed.** If `Γ` is closed in `Ω × (E \ {0})`, then the
-pullback `e^* Γ` along a change of variables is closed in `U × (E \ {0})`: over `U` it is the
-preimage of `Γ` under the continuous map `(x, ξ) ↦ (e x, De⁻¹(e x)ᵀ ξ)`. -/
+/-- *The pullback of a closed cone is closed.* If {lean}`Γ` is closed in `Ω × (E \ {0})`, then the
+pullback `e^* Γ` along a change of variables is closed in `U × (E \ {0})`: over {lean}`U` it is the
+preimage of {lean}`Γ` under the continuous map `(x, ξ) ↦ (e x, De⁻¹(e x)ᵀ ξ)`. -/
 theorem isOpen_prod_compl_sdiff_covectorPullback (e : OpenPartialHomeomorph E E)
     (he : ContDiffOn ℝ (⊤ : ℕ∞) e e.source) (he' : ContDiffOn ℝ (⊤ : ℕ∞) e.symm e.target)
     {U Ω : Set E} (hUo : IsOpen U) (hU : U ⊆ e.source) (hUΩ : MapsTo e U Ω) {Γ : Set (E × E)}
@@ -398,10 +407,10 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {he : ContDiffOn ℝ (⊤ : ℕ∞) e e.source} {he' : ContDiffOn ℝ (⊤ : ℕ∞) e.symm e.target}
   {hU : (U : Set E) ⊆ e.source} {hUΩ : MapsTo e U Ω}
 
-/-- **The wave front set under a change of variables** (Hörmander I, Theorem 8.2.4). The wave
-front set of the pullback `e^* T` is the pullback `e^* WF(T)` (`TauCeti.covectorPullback`): it
-consists of the `(x, ξ)` with `x ∈ U` and `(e x, (De⁻¹(e x))ᵀ ξ) ∈ WF(T)`
-(`OpenPartialHomeomorph.mem_covectorPullback_iff`), so covectors pull back by the transpose of
+/-- *The wave front set under a change of variables* (Hörmander I, Theorem 8.2.4). The wave
+front set of the pullback `e^* T` is the pullback `e^* WF(T)` ({name}`TauCeti.covectorPullback`): it
+consists of the $`(x, \xi)` with $`x \in U` and `(e x, (De⁻¹(e x))ᵀ ξ) ∈ WF(T)`
+({name}`OpenPartialHomeomorph.mem_covectorPullback_iff`), so covectors pull back by the transpose of
 the derivative. -/
 theorem waveFrontSet_compCLMOfOpenPartialHomeomorph (T : 𝓓'(Ω, ℂ)) :
     (compCLMOfOpenPartialHomeomorph e he he' hU hUΩ T).waveFrontSet =
@@ -412,8 +421,9 @@ theorem waveFrontSet_compCLMOfOpenPartialHomeomorph (T : 𝓓'(Ω, ℂ)) :
     (isInvariantMicrolocalRegularity_isMicrolocallySmoothAt.setOf_compCLMOfOpenPartialHomeomorph
       (hUΩ := hUΩ) T) (x, ξ)
 
-/-- If the wave front set of `T` lies in `Γ`, that of its pullback `e^* T` along a change of
-variables lies in `e^* Γ = {(x, De(x)ᵀ η) | x ∈ U, (e x, η) ∈ Γ}` (`TauCeti.covectorPullback`). -/
+/-- If the wave front set of {lean}`T` lies in {lean}`Γ`, that of its pullback `e^* T` along a
+change of variables lies in `e^* Γ = {(x, De(x)ᵀ η) | x ∈ U, (e x, η) ∈ Γ}`
+({name}`TauCeti.covectorPullback`). -/
 theorem waveFrontSet_compCLMOfOpenPartialHomeomorph_subset {T : 𝓓'(Ω, ℂ)} {Γ : Set (E × E)}
     (hT : T.waveFrontSet ⊆ Γ) :
     (compCLMOfOpenPartialHomeomorph e he he' hU hUΩ T).waveFrontSet ⊆

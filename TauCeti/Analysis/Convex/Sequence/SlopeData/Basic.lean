@@ -11,6 +11,9 @@ public import TauCeti.Algebra.BigOperators.Finset.PartialSum
 import Mathlib.Order.Interval.Set.Infinite
 import Mathlib.Order.Interval.Set.OrdConnectedLinear
 import Mathlib.Order.Interval.Finset.Nat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Slope presentations of convex height sequences
@@ -18,39 +21,47 @@ import Mathlib.Order.Interval.Finset.Nat
 A nonempty convex polygon is determined by its first point and the slopes of its unit
 edges. This file gives the two one-sided presentations of that kind.
 
-* `FiniteSlopeData Γ`: a starting index, an initial height, a horizontal length `d` and
-  nondecreasing slopes indexed by `Fin d`. Length zero is a singleton polygon; the empty
-  polygon has no presentation.
-* `InfiniteSlopeData Γ`: a starting index, an initial height and a nondecreasing sequence
-  of slopes indexed by `ℕ`, describing a polygon whose finite domain is a half-line.
+* {forward (full := TauCeti.FiniteSlopeData)}`FiniteSlopeData` over $`\Gamma`: a starting index,
+  an initial height, a horizontal length $`d` and nondecreasing slopes indexed by
+  {forward_lean}`Fin d`. Length zero is a singleton polygon; the empty polygon has no presentation.
+* {forward (full := TauCeti.InfiniteSlopeData)}`InfiniteSlopeData` over $`\Gamma`: a starting
+  index, an initial height and a nondecreasing sequence of slopes indexed by $`\mathbb{N}`,
+  describing a polygon whose finite domain is a half-line.
 
-The slopes and the initial height lie in a preordered additive commutative monoid `Γ`, such
-as `ℕ`, `ℚ` or `ℝ`, rather than in a type containing slope sentinels. The represented heights
-are cumulative sums on the finite domain and `⊤` outside it, so every actual edge has horizontal
-length one.
+The slopes and the initial height lie in a preordered additive commutative monoid $`\Gamma`, such as
+$`\mathbb{N}`, $`\mathbb{Q}` or $`\mathbb{R}`, rather than in a type containing slope sentinels. The
+represented heights are cumulative sums on the finite domain and $`\top` outside it, so every actual
+edge has horizontal length one.
 
 ## Main results
 
-* `FiniteSlopeData.heights_injective`, `InfiniteSlopeData.heights_injective`: slope data is
-  determined by the heights it represents.
-* `FiniteSlopeData.heights_map`, `InfiniteSlopeData.heights_map`: compatibility with
-  order-preserving additive maps of value monoids, such as `ℚ → ℝ`.
-* `FiniteSlopeData.isConvexSeq_heights`, `FiniteSlopeData.unitSlope_heights`: real slope
-  data represents a convex height sequence whose unit slopes are the given ones.
-* `FiniteSlopeData.ofIsConvexSeq`, `FiniteSlopeData.heights_ofIsConvexSeq`,
-  `FiniteSlopeData.ofIsConvexSeq_heights`: extraction of slope data from a convex height
-  sequence with a specified finite domain, and both round trips.
-* `FiniteSlopeData.exists_heights_eq_iff`: a height sequence has finite real slope data
-  exactly when it is convex with nonempty finite domain.
-* The corresponding `InfiniteSlopeData` statements, for convex height sequences with
-  infinite domain.
+* {forward (full := TauCeti.FiniteSlopeData.heights_injective)}`FiniteSlopeData.heights_injective`,
+  {forward (full := TauCeti.InfiniteSlopeData.heights_injective)}`InfiniteSlopeData.heights_injective`:
+  slope data is determined by the heights it represents.
+* {forward (full := TauCeti.FiniteSlopeData.heights_map)}`FiniteSlopeData.heights_map`,
+  {forward (full := TauCeti.InfiniteSlopeData.heights_map)}`InfiniteSlopeData.heights_map`:
+  compatibility with order-preserving additive maps of value monoids, such as
+  $`\mathbb{Q} \to \mathbb{R}`.
+* {forward (full := TauCeti.FiniteSlopeData.isConvexSeq_heights)}`FiniteSlopeData.isConvexSeq_heights`,
+  {forward (full := TauCeti.FiniteSlopeData.unitSlope_heights)}`FiniteSlopeData.unitSlope_heights`:
+  real slope data represents a convex height sequence whose unit slopes are the given ones.
+* {forward (full := TauCeti.FiniteSlopeData.ofIsConvexSeq)}`FiniteSlopeData.ofIsConvexSeq`,
+  {forward (full := TauCeti.FiniteSlopeData.heights_ofIsConvexSeq)}`FiniteSlopeData.heights_ofIsConvexSeq`,
+  {forward (full := TauCeti.FiniteSlopeData.ofIsConvexSeq_heights)}`FiniteSlopeData.ofIsConvexSeq_heights`:
+  extraction of slope data from a convex height sequence with a specified finite domain, and both
+  round trips.
+* {forward (full := TauCeti.FiniteSlopeData.exists_heights_eq_iff)}`FiniteSlopeData.exists_heights_eq_iff`:
+  a height sequence has finite real slope data exactly when it is convex with nonempty finite
+  domain.
+* The corresponding {forward (full := TauCeti.InfiniteSlopeData)}`InfiniteSlopeData` statements, for
+  convex height sequences with infinite domain.
 
 ## References
 
-* N. Koblitz, *p-adic Numbers, p-adic Analysis, and Zeta-Functions*, Chapter IV §3.
+* N. Koblitz, _p-adic Numbers, p-adic Analysis, and Zeta-Functions_, Chapter IV §3.
 * A cumulative-sum construction of heights from monotone slopes also appears in William
-  Coram's `PhD/Main/NewtonPolygons/OfSlopes.lean` at revision
-  `eefb3d91f34b27d0bc7822140fa85fecae029884`.
+  Coram's PhD/Main/NewtonPolygons/OfSlopes.lean at revision
+  eefb3d91f34b27d0bc7822140fa85fecae029884.
 -/
 
 public section
@@ -64,7 +75,8 @@ variable {Γ Γ' : Type*} [Preorder Γ] [Preorder Γ']
 /-! ### Finite slope data -/
 
 /-- The unit-slope presentation of a nonempty convex polygon with finite domain
-`[start, start + length]`. The edge from `start + i` to `start + i + 1` has slope `slope i`.
+$`[\operatorname{start}, \operatorname{start} + \operatorname{length}]`. The edge from
+$`\operatorname{start} + i` to $`\operatorname{start} + i + 1` has slope $`\operatorname{slope}(i)`.
 Length zero represents a singleton polygon and carries no slopes. -/
 structure FiniteSlopeData (Γ : Type*) [Preorder Γ] where
   /-- The first index of the finite domain. -/
@@ -73,7 +85,7 @@ structure FiniteSlopeData (Γ : Type*) [Preorder Γ] where
   initialHeight : Γ
   /-- The horizontal length of the polygon, which is also its number of unit edges. -/
   length : ℕ
-  /-- The slope of the `i`-th unit edge, counted from the left. -/
+  /-- The slope of the $`i`-th unit edge, counted from the left. -/
   slope : Fin length → Γ
   /-- Slopes are nondecreasing from left to right. -/
   monotone : Monotone slope
@@ -99,33 +111,36 @@ section AddCommMonoid
 variable [AddCommMonoid Γ] [AddCommMonoid Γ'] (d : FiniteSlopeData Γ)
 
 /-- The heights represented by finite slope data: cumulative slope sums on
-`[start, start + length]` and `⊤` elsewhere. -/
+$`[\operatorname{start}, \operatorname{start} + \operatorname{length}]` and $`\top` elsewhere. -/
 def heights (n : ℕ) : WithTop Γ :=
   if d.start ≤ n ∧ n ≤ d.start + d.length then
     ((d.initialHeight + prefixSum (n - d.start) d.slope : Γ) : WithTop Γ)
   else ⊤
 
-/-- The defining formula of `FiniteSlopeData.heights` at an arbitrary index. -/
+/-- The defining formula of {name}`FiniteSlopeData.heights` at an arbitrary index. -/
 theorem heights_def (n : ℕ) :
     d.heights n = if d.start ≤ n ∧ n ≤ d.start + d.length then
       ((d.initialHeight + prefixSum (n - d.start) d.slope : Γ) : WithTop Γ)
     else ⊤ := by
   rw [heights]
 
-/-- The represented heights are finite exactly on `[start, start + length]`. -/
+/-- The represented heights are finite exactly on
+$`[\operatorname{start}, \operatorname{start} + \operatorname{length}]`. -/
 theorem heights_ne_top_iff {n : ℕ} :
     d.heights n ≠ ⊤ ↔ d.start ≤ n ∧ n ≤ d.start + d.length := by
   unfold heights
   split_ifs with h <;> simp [h]
 
-/-- The represented heights are infinite exactly outside `[start, start + length]`. -/
+/-- The represented heights are infinite exactly outside
+$`[\operatorname{start}, \operatorname{start} + \operatorname{length}]`. -/
 @[simp]
 theorem heights_eq_top_iff {n : ℕ} :
     d.heights n = ⊤ ↔ n < d.start ∨ d.start + d.length < n := by
   rw [← not_iff_not, ← ne_eq, heights_ne_top_iff]
   omega
 
-/-- The finite domain of the represented heights is `[start, start + length]`. -/
+/-- The finite domain of the represented heights is
+$`[\operatorname{start}, \operatorname{start} + \operatorname{length}]`. -/
 theorem setOf_heights_ne_top :
     {n | d.heights n ≠ ⊤} = Set.Icc d.start (d.start + d.length) := by
   ext n
@@ -218,23 +233,24 @@ end FiniteSlopeData
 /-! ### Infinite slope data -/
 
 /-- The unit-slope presentation of a convex polygon whose finite domain is the half-line
-`[start, ∞)`. The edge from `start + i` to `start + i + 1` has slope `slope i`. A terminal
-ray is an eventually constant slope sequence; no slope is infinite. -/
+$`[\operatorname{start}, \infty)`. The edge from $`\operatorname{start} + i` to
+$`\operatorname{start} + i + 1` has slope $`\operatorname{slope}(i)`. A terminal ray is an
+eventually constant slope sequence; no slope is infinite. -/
 @[ext]
 structure InfiniteSlopeData (Γ : Type*) [Preorder Γ] where
   /-- The first index of the finite domain. -/
   start : ℕ
   /-- The height at the first index. -/
   initialHeight : Γ
-  /-- The slope of the `i`-th unit edge, counted from the left. -/
+  /-- The slope of the $`i`-th unit edge, counted from the left. -/
   slope : ℕ → Γ
   /-- Slopes are nondecreasing from left to right. -/
   monotone : Monotone slope
 
 namespace InfiniteSlopeData
 
-/-- Keep the anchor and first `n` unit slopes of an infinite slope presentation.
-For `n = 0` the truncation is the singleton at the anchor. -/
+/-- Keep the anchor and first {lean}`n` unit slopes of an infinite slope presentation.
+For $`n = 0` the truncation is the singleton at the anchor. -/
 def truncate (d : InfiniteSlopeData Γ) (n : ℕ) : FiniteSlopeData Γ where
   start := d.start
   initialHeight := d.initialHeight
@@ -262,31 +278,31 @@ section AddCommMonoid
 
 variable [AddCommMonoid Γ] [AddCommMonoid Γ'] (d : InfiniteSlopeData Γ)
 
-/-- The heights represented by infinite slope data: cumulative slope sums from `start`
-onwards and `⊤` before it. -/
+/-- The heights represented by infinite slope data: cumulative slope sums from {name}`start`
+onwards and $`\top` before it. -/
 def heights (n : ℕ) : WithTop Γ :=
   if d.start ≤ n then
     ((d.initialHeight + ∑ i ∈ range (n - d.start), d.slope i : Γ) : WithTop Γ)
   else ⊤
 
-/-- The defining formula of `InfiniteSlopeData.heights` at an arbitrary index. -/
+/-- The defining formula of {name}`InfiniteSlopeData.heights` at an arbitrary index. -/
 theorem heights_def (n : ℕ) :
     d.heights n = if d.start ≤ n then
       ((d.initialHeight + ∑ i ∈ range (n - d.start), d.slope i : Γ) : WithTop Γ)
     else ⊤ := by
   rw [heights]
 
-/-- The represented heights are finite exactly on `[start, ∞)`. -/
+/-- The represented heights are finite exactly on $`[\operatorname{start}, \infty)`. -/
 theorem heights_ne_top_iff {n : ℕ} : d.heights n ≠ ⊤ ↔ d.start ≤ n := by
   unfold heights
   split_ifs with h <;> simp [h]
 
-/-- The represented heights are infinite exactly before `start`. -/
+/-- The represented heights are infinite exactly before {name}`start`. -/
 @[simp]
 theorem heights_eq_top_iff {n : ℕ} : d.heights n = ⊤ ↔ n < d.start := by
   rw [← not_iff_not, ← ne_eq, heights_ne_top_iff, not_lt]
 
-/-- The finite domain of the represented heights is `[start, ∞)`. -/
+/-- The finite domain of the represented heights is $`[\operatorname{start}, \infty)`. -/
 theorem setOf_heights_ne_top : {n | d.heights n ≠ ⊤} = Set.Ici d.start := by
   ext n
   exact d.heights_ne_top_iff
@@ -398,7 +414,7 @@ theorem isConvexSeq_heights : IsConvexSeq d.heights := by
       _ ≤ d.slope ⟨b, hb⟩ := d.monotone (Fin.mk_le_mk.mpr (by omega))
       _ = unitSlope d.heights (d.start + b) := (d.unitSlope_heights ⟨b, hb⟩).symm
 
-/-- The finite slope data of a convex height sequence whose finite domain is `[l, l + k]`. -/
+/-- The finite slope data of a convex height sequence whose finite domain is $`[l, l + k]`. -/
 noncomputable def ofIsConvexSeq {h : ℕ → WithTop ℝ} (hh : IsConvexSeq h) {l k : ℕ}
     (hdom : ∀ n, h n ≠ ⊤ ↔ l ≤ n ∧ n ≤ l + k) : FiniteSlopeData ℝ where
   start := l
@@ -498,7 +514,7 @@ theorem isConvexSeq_heights : IsConvexSeq d.heights := by
     rw [unitSlope_heights, unitSlope_heights]
     exact d.monotone (by omega)
 
-/-- The infinite slope data of a convex height sequence whose finite domain is `[l, ∞)`. -/
+/-- The infinite slope data of a convex height sequence whose finite domain is $`[l, \infty)`. -/
 noncomputable def ofIsConvexSeq {h : ℕ → WithTop ℝ} (hh : IsConvexSeq h) {l : ℕ}
     (hdom : ∀ n, h n ≠ ⊤ ↔ l ≤ n) : InfiniteSlopeData ℝ where
   start := l

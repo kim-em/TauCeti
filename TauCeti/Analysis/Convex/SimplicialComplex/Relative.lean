@@ -9,6 +9,9 @@ public import TauCeti.Analysis.Convex.SimplicialComplex.Subdivision
 import TauCeti.Analysis.Convex.SimplicialComplex.Basic
 import TauCeti.Analysis.Convex.SimplicialComplex.Carrier
 import TauCeti.Analysis.Convex.Extreme
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending a subdivision of a subcomplex
@@ -18,17 +21,19 @@ subdivision of a subcomplex extends to a locally finite subdivision of the whole
 without changing the prescribed triangulation on the subcomplex.
 This is the relative subdivision theorem used to make triangulations agree on overlaps.
 
-The restriction of a subdivision to any original simplex triangulates that simplex.
-More generally, a subdivision induces a subdivision of every original subcomplex by retaining
-its whole closed simplices (`IsSubdivision.restrictConvexHull`). This restriction is available over
-an arbitrary ordered field, without topological or finite-dimensional assumptions.
+The restriction of a subdivision to any original simplex triangulates that simplex. More generally,
+a subdivision induces a subdivision of every original subcomplex by retaining its whole closed
+simplices
+({forward (full := Geometry.SimplicialComplex.IsSubdivision.restrictConvexHull)}`IsSubdivision.restrictConvexHull`).
+This restriction is available over an arbitrary ordered field, without topological or
+finite-dimensional assumptions.
 
 Consequently the prescribed triangulation meets each remaining simplex in a subcomplex
 of its boundary, and the cell-extension theorem applies to the remaining simplices.
 
-Reference: Rourke--Sanderson, *Introduction to Piecewise-Linear Topology*, Chapter 2,
+Reference: Rourke--Sanderson, _Introduction to Piecewise-Linear Topology_, Chapter 2,
 relative subdivisions of simplicial complexes. The construction uses the cell-coning
-extension in `TauCeti.Analysis.Convex.SimplicialComplex.Subdivision`.
+extension in {module}`TauCeti.Analysis.Convex.SimplicialComplex.Subdivision`.
 -/
 
 public section
@@ -120,8 +125,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable [FiniteDimensional ℝ E]
 
 omit [FiniteDimensional ℝ E] in
-/-- The intrinsic frontier of a simplex of `K` outside the subcomplex `A` is covered by the
-subcomplex together with the other simplices of `K` outside `A` that it contains. -/
+/-- The intrinsic frontier of a simplex of {lean}`K` outside the subcomplex {lean}`A` is covered by
+the subcomplex together with the other simplices of {lean}`K` outside {lean}`A` that it contains. -/
 private lemma intrinsicFrontier_subset_space_union (s : {s : K.faces // s.val ∉ A.faces}) :
     intrinsicFrontier ℝ (convexHull ℝ (s.val.val : Set E)) ⊆
       A.space ∪ ⋃ (t : {s : K.faces // s.val ∉ A.faces})

@@ -20,42 +20,47 @@ import TauCeti.Analysis.PDE.HeatKernel.TemperedDistribution
 import TauCeti.MeasureTheory.Function.Holder
 import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Function.Lp.Star
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The endpoint estimate for resonant products with a bounded factor
 
-Let `Δₖ` be the Littlewood–Paley blocks, let `g` be a bounded function with values in a complex
-Hilbert space, and let `a k ∈ L²` be scalar functions such that the products `a k · Δₖ J^t g` have
-frequencies at most `2^k R`. This file proves
+Let $`\Delta_k` be the Littlewood–Paley blocks, let $`g` be a bounded function with values in a
+complex Hilbert space, and let $`a k \in L^2` be scalar functions such that the products
+$`a k \cdot \Delta_k J^t g` have frequencies at most $`2^k R`. This file proves
 
-`‖∑ₖ a k · Δₖ J^t g‖₂ ≤ C ‖g‖_∞ (∑ₖ (2^{kt} ‖a k‖₂)²)^{1/2}`
+$`\|\sum_k a(k) \cdot \Delta_k J^t g\|_2 \le C \|g\|_\infty \left(\sum_k (2^{kt} \|a(k)\|_2)^2\right)^{1/2}`
 
-(`TemperedDistribution.exists_norm_sum_smul_littlewoodPaleyBlock_le`). In the resonant part of a
-product `f · J^t g`, the functions `a k` are sums of blocks of `f ∈ H^t` with indices near `k`, so
-this is the case of total regularity zero. The `L²` norms of the terms are then only
+({forward}`TemperedDistribution.exists_norm_sum_smul_littlewoodPaleyBlock_le`). In the resonant part
+of a product $`f \cdot J^t g`, the functions $`a(k)` are sums of blocks of $`f \in H^t` with indices
+near $`k`, so this is the case of total regularity zero. The $`L^2` norms of the terms are then only
 square-summable. Since the terms have frequencies in balls and not in annuli, they are not almost
-orthogonal either, and the estimate fails if `Δₖ J^t g` is replaced by arbitrary functions of size
-`2^{kt}` and frequency about `2^k`.
+orthogonal either, and the estimate fails if $`\Delta_k J^t g` is replaced by arbitrary functions of
+size $`2^{kt}` and frequency about $`2^k`.
 
 ## The proof
 
-The sum is paired with `f ∈ L²`. The `k`-th term has frequencies at most `2^k R`, so `f` can be
-replaced by its heat average `e^{4^{-k} Δ} f`, with errors that are square-summable in `k`
-(`TauCeti.sum_norm_fourierMultiplierCLM_sub_heatSemigroup_sq_le`). By the Cauchy–Schwarz inequality
-it remains to bound `∑ₖ 4^{-kt} ‖Δₖ J^t g · e^{4^{-k} Δ} f‖₂²` by `C ‖g‖_∞² ‖f‖₂²`. For `k ≥ 1` the
-block `Δₖ J^t g` is the convolution of `e^{(3/4) 4^{-k} Δ} g - e^{4^{-k} Δ} g` with a kernel at the
-scale `2^{-k}`. The weight `e^{4^{-k} Δ} f` can be moved inside this convolution
-(`MeasureTheory.eLpNorm_norm_mul_norm_convolution_le`), at the cost of its gradient. The gradients
-are square-summable by `TauCeti.sum_mul_eHomogeneousSobolevNorm_heatSemigroup_sq_le`, and the main
-term is bounded by the Carleson estimate for the heat flow,
-`TauCeti.sum_integral_norm_heatKernel_convolution_sq_mul_norm_sub_sq_le`.
+The sum is paired with $`f \in L^2`. The $`k`-th term has frequencies at most $`2^k R`, so $`f` can
+be replaced by its heat average $`e^{4^{-k} \Delta} f`, with errors that are square-summable in $`k`
+({name}`TauCeti.sum_norm_fourierMultiplierCLM_sub_heatSemigroup_sq_le`). By the Cauchy–Schwarz
+inequality it remains to bound $`\sum_k 4^{-kt} \|\Delta_k J^t g \cdot e^{4^{-k} \Delta} f\|_2^2` by
+$`C \|g\|_\infty^2 \|f\|_2^2`. For $`k \ge 1` the block $`\Delta_k J^t g` is the convolution of
+$`e^{(3/4) 4^{-k} \Delta} g - e^{4^{-k} \Delta} g` with a kernel at the scale $`2^{-k}`. The weight
+$`e^{4^{-k} \Delta} f` can be moved inside this convolution
+({name}`MeasureTheory.eLpNorm_norm_mul_norm_convolution_le`), at the cost of its gradient. The
+gradients are square-summable by
+{name}`TauCeti.sum_mul_eHomogeneousSobolevNorm_heatSemigroup_sq_le`, and the main term is bounded by
+the Carleson estimate for the heat flow,
+{name}`TauCeti.sum_integral_norm_heatKernel_convolution_sq_mul_norm_sub_sq_le`.
 
 ## References
 
-* R. R. Coifman and Y. Meyer, *Au delà des opérateurs pseudo-différentiels*, Astérisque **57**
+* R. R. Coifman and Y. Meyer, _Au delà des opérateurs pseudo-différentiels_, Astérisque *57*
   (1978).
-* T. Kato and G. Ponce, *Commutator estimates and the Euler and Navier–Stokes equations*, Comm.
-  Pure Appl. Math. **41** (1988), 891–907.
+* T. Kato and G. Ponce, _Commutator estimates and the Euler and Navier–Stokes equations_, Comm.
+  Pure Appl. Math. *41* (1988), 891–907.
 -/
 
 public section
@@ -71,8 +76,8 @@ namespace TemperedDistribution
 
 variable (φ : ContDiffBump (0 : E))
 
-/-- The symbol of the difference `e^{(3/4)Δ} - e^Δ` of two heat operators. It does not vanish away
-from the origin. -/
+/-- The symbol of the difference $`e^{(3/4)\Delta} - e^{\Delta}` of two heat operators. It does not
+vanish away from the origin. -/
 private noncomputable def heatDiffSymbol (ξ : E) : ℝ :=
   Real.exp (-(4 * π ^ 2 * (3 / 4) * ‖ξ‖ ^ 2)) - Real.exp (-(4 * π ^ 2 * ‖ξ‖ ^ 2))
 
@@ -82,8 +87,8 @@ private theorem heatDiffSymbol_pos {ξ : E} (hξ : ξ ≠ 0) : 0 < heatDiffSymbo
   exact sub_pos.2 (Real.exp_lt_exp.2 (by linarith))
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- The symbol `ψ₀` of a Littlewood–Paley piece is supported away from the origin, so its quotient
-by the symbol of `e^{(3/4)Δ} - e^Δ` is smooth. -/
+/-- The symbol $`\psi_0` of a Littlewood–Paley piece is supported away from the origin, so its
+quotient by the symbol of $`e^{(3/4)\Delta} - e^{\Delta}` is smooth. -/
 private theorem contDiff_littlewoodPaley_div_heatDiffSymbol :
     ContDiff ℝ ∞ fun ξ ↦ φ.littlewoodPaley 0 ξ / heatDiffSymbol ξ := by
   have hD : ContDiff ℝ ∞ (heatDiffSymbol : E → ℝ) := by
@@ -98,8 +103,8 @@ private theorem contDiff_littlewoodPaley_div_heatDiffSymbol :
     rw [image_eq_zero_of_notMem_tsupport hζ, zero_div]
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- The piece `ψₖ`, `k ≥ 1`, as a multiple of the symbol of
-`e^{(3/4) 4^{-k} Δ} - e^{4^{-k} Δ}`. -/
+/-- The piece $`\psi_k`, $`k \ge 1`, as a multiple of the symbol of
+$`e^{(3/4) 4^{-k} \Delta} - e^{4^{-k} \Delta}`. -/
 private theorem inhomogeneousLittlewoodPaley_eq_mul_heatDiffSymbol {k : ℕ} (hk : k ≠ 0) (ξ : E) :
     φ.inhomogeneousLittlewoodPaley k ξ =
       φ.littlewoodPaley 0 ((2 ^ k : ℝ)⁻¹ • ξ) / heatDiffSymbol ((2 ^ k : ℝ)⁻¹ • ξ) *
@@ -124,10 +129,10 @@ private theorem inhomogeneousLittlewoodPaley_eq_mul_heatDiffSymbol {k : ℕ} (hk
   · rw [div_mul_cancel₀ _ (heatDiffSymbol_pos h0).ne']
 
 omit [CompleteSpace H] in
-/-- **The blocks as multipliers of differences of heat averages.** For `k ≥ 1` the frequencies of
-`Δₖ` have size about `2^k`, where the symbol of `e^{(3/4) 4^{-k} Δ} - e^{4^{-k} Δ}` is bounded
-below. So `J^t Δₖ` factors through this difference, with a kernel of `L¹` norm `O(2^{kt})` and
-first moment `O(2^{k(t-1)})`. -/
+/-- *The blocks as multipliers of differences of heat averages.* For $`k \ge 1` the frequencies of
+$`\Delta_k` have size about $`2^k`, where the symbol of
+$`e^{(3/4) 4^{-k} \Delta} - e^{4^{-k} \Delta}` is bounded below. So $`J^t \Delta_k` factors through
+this difference, with a kernel of $`L^1` norm $`O(2^{kt})` and first moment $`O(2^{k(t-1)})`. -/
 private theorem exists_besselPotential_littlewoodPaleyBlock_eq_fourierMultiplierCLM_heat (t : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ k : ℕ, k ≠ 0 → ∃ σ : 𝓢(E, ℂ),
       (∀ u : 𝓢'(E, H), besselPotential E H t (littlewoodPaleyBlock H φ k u) =
@@ -166,14 +171,14 @@ private theorem exists_besselPotential_littlewoodPaleyBlock_eq_fourierMultiplier
   ring
 
 omit [InnerProductSpace ℂ H] [CompleteSpace H] in
-/-- The product of the norms of an `L²` function and an `L^∞` function is in `L²`. -/
+/-- The product of the norms of an $`L^2` function and an $`L^{\infty}` function is in $`L^2`. -/
 private theorem memLp_norm_mul_norm (v : Lp H 2 (volume : Measure E))
     (h : Lp H ⊤ (volume : Measure E)) : MemLp (fun x ↦ ‖v x‖ * ‖h x‖) 2 volume :=
   (Lp.memLp v).norm.mul (Lp.memLp h).norm
 
 omit [InnerProductSpace ℂ H] [CompleteSpace H] in
-/-- The product of the norms of an `L²` function and an `L^∞` function has `L²` norm at most the
-product of their norms. -/
+/-- The product of the norms of an $`L^2` function and an $`L^{\infty}` function has $`L^2` norm at
+most the product of their norms. -/
 private theorem toReal_eLpNorm_norm_mul_norm_le (v : Lp H 2 (volume : Measure E))
     (h : Lp H ⊤ (volume : Measure E)) :
     (eLpNorm (fun x ↦ ‖v x‖ * ‖h x‖) 2 volume).toReal ≤ ‖v‖ * ‖h‖ := by
@@ -186,8 +191,8 @@ private theorem toReal_eLpNorm_norm_mul_norm_le (v : Lp H 2 (volume : Measure E)
   refine (ENNReal.toReal_mono (by finiteness) hle).trans_eq ?_
   rw [ENNReal.toReal_mul, ENNReal.toReal_ofReal (norm_nonneg _), ← Lp.norm_def, mul_comm]
 
-/-- The translation differences of `v`, averaged against a kernel, cost the gradient of `v` times
-the first moment of the kernel. -/
+/-- The translation differences of {lean}`v`, averaged against a kernel, cost the gradient of
+{lean}`v` times the first moment of the kernel. -/
 private theorem lintegral_enorm_mul_eLpNorm_sub_le {κ : E → ℂ} {B : ℝ}
     (hκ₁ : Integrable fun z ↦ ‖z‖ * ‖κ z‖)
     (hB : ∫ z, ‖z‖ * ‖κ z‖ ≤ B) (v : Lp H 2 (volume : Measure E)) :
@@ -207,10 +212,10 @@ private theorem lintegral_enorm_mul_eLpNorm_sub_le {κ : E → ℂ} {B : ℝ}
         rw [← ofReal_integral_eq_lintegral_ofReal hκ₁ (.of_forall fun z ↦ by positivity)]
         gcongr
 
-/-- **A block against a slowly varying weight.** Let `k ≥ 1`, `g ∈ L^∞`, and let `J^t Δₖ g` be the
-function `b`. For a weight `v ∈ L²` with gradient in `L²`, the product `v b` is controlled by the
-product of `v` with the difference of heat averages of `g` at the scale `2^{-k}`, and by the
-gradient of `v`. -/
+/-- *A block against a slowly varying weight.* Let $`k \ge 1`, $`g \in L^{\infty}`, and let
+$`J^t \Delta_k g` be the function $`b`. For a weight $`v \in L^2` with gradient in $`L^2`, the
+product $`v b` is controlled by the product of $`v` with the difference of heat averages of $`g` at
+the scale $`2^{-k}`, and by the gradient of $`v`. -/
 private theorem exists_toReal_eLpNorm_norm_mul_norm_le (t : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ k : ℕ, k ≠ 0 → ∀ g b : Lp H ∞ (volume : Measure E),
       besselPotential E H t (littlewoodPaleyBlock H φ k (g : 𝓢'(E, H))) = b →
@@ -268,8 +273,8 @@ private theorem exists_toReal_eLpNorm_norm_mul_norm_le (t : ℝ) :
     sub_one_mul, Real.rpow_sub two_pos, Real.rpow_natCast, one_div_pow]
   ring
 
-/-- The gradients of the heat averages of `f` at the dyadic times are finite, with square sum at
-most `‖f‖²`. -/
+/-- The gradients of the heat averages of {lean}`f` at the dyadic times are finite, with square sum
+at most $`\|f\|^2`. -/
 private theorem eHomogeneousSobolevNorm_heatSemigroup_ne_top_and_sum_le
     (f : Lp H 2 (volume : Measure E)) :
     (∀ k : ℕ, Lp.eHomogeneousSobolevNorm
@@ -291,8 +296,8 @@ private theorem eHomogeneousSobolevNorm_heatSemigroup_ne_top_and_sum_le
     simpa only [ENNReal.toReal_mul, ENNReal.toReal_pow, toReal_eNorm,
       ENNReal.toReal_ofReal (by positivity : (0 : ℝ) ≤ (1 / 4) ^ _)] using h
 
-/-- `TauCeti.sum_integral_norm_heatKernel_convolution_sq_mul_norm_sub_sq_le` in terms of `L²`
-norms. -/
+/-- {name}`TauCeti.sum_integral_norm_heatKernel_convolution_sq_mul_norm_sub_sq_le` in terms of
+$`L^2` norms. -/
 private theorem sum_toReal_eLpNorm_heatKernel_sub_sq_le (g : Lp H ∞ (volume : Measure E))
     (f : Lp H 2 (volume : Measure E)) (n : ℕ) :
     ∑ k ∈ Finset.range n, (eLpNorm (fun x ↦
@@ -318,7 +323,7 @@ private theorem sum_toReal_eLpNorm_heatKernel_sub_sq_le (g : Lp H ∞ (volume : 
   simp only [Pi.mul_apply, Pi.sub_apply, hx, norm_mul, norm_norm, mul_pow]
   norm_num
 
-/-- The uniform bound `‖J^t Δₖ g‖_∞ ≤ C 2^{kt} ‖g‖_∞`. -/
+/-- The uniform bound $`\|J^t \Delta_k g\|_{\infty} \le C 2^{kt} \|g\|_{\infty}`. -/
 private theorem exists_norm_le_of_besselPotential_littlewoodPaleyBlock_eq (t : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (k : ℕ) (g b : Lp H ∞ (volume : Measure E)),
       besselPotential E H t (littlewoodPaleyBlock H φ k (g : 𝓢'(E, H))) = b →
@@ -335,8 +340,8 @@ private theorem exists_norm_le_of_besselPotential_littlewoodPaleyBlock_eq (t : �
         exact hun.trans (by gcongr; exact le_max_left _ _)
     _ = C₁ * max C₀ 0 * 2 ^ (t * k) * ‖g‖ := by ring
 
-/-- If `X k ≤ C (D k + 2 m 2^{-k} G k)` for `k ≥ 1`, then the square sum of `X` is controlled by
-`X 0`, by that of `D`, and by that of `2^{-k} G k`. -/
+/-- If $`X(k) \le C (D(k) + 2 m 2^{-k} G(k))` for $`k \ge 1`, then the square sum of {lean}`X` is
+controlled by {lean}`X 0`, by that of {lean}`D`, and by that of $`2^{-k} G k`. -/
 private theorem sum_sq_le_of_le {X D G : ℕ → ℝ} {C m B P Q : ℝ} {n : ℕ} (hX0 : ∀ k, 0 ≤ X k)
     (hX : ∀ k, k ≠ 0 → X k ≤ C * (D k + 2 * m * (1 / 2) ^ k * G k)) (hB : X 0 ^ 2 ≤ B)
     (hD : ∑ k ∈ Finset.range n, D k ^ 2 ≤ P)
@@ -374,9 +379,10 @@ private theorem sum_sq_le_of_le {X D G : ℕ → ℝ} {C m B P Q : ℝ} {n : ℕ
         · exact le_rfl
         · exact hB0
 
-/-- **The blocks of a bounded function against heat averages.** Let `g ∈ L^∞`, and let `J^t Δₖ g` be
-the functions `b k`. For `f ∈ L²` the products `2^{-kt} b k · e^{4^{-k} Δ} f` are square-summable in
-`L²`, with square sum at most a multiple of `‖g‖² ‖f‖²`. -/
+/-- *The blocks of a bounded function against heat averages.* Let $`g \in L^{\infty}`, and let
+$`J^t \Delta_k g` be the functions $`b(k)`. For $`f \in L^2` the products
+$`2^{-kt} b(k) \cdot e^{4^{-k} \Delta} f` are square-summable in $`L^2`, with square sum at most a
+multiple of $`\|g\|^2 \|f\|^2`. -/
 private theorem exists_sum_eLpNorm_heatSemigroup_mul_sq_le (t : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (g : Lp H ∞ (volume : Measure E)) (b : ℕ → Lp H ∞ (volume : Measure E)),
       (∀ k, besselPotential E H t (littlewoodPaleyBlock H φ k (g : 𝓢'(E, H))) = b k) →
@@ -417,8 +423,8 @@ private theorem exists_sum_eLpNorm_heatSemigroup_mul_sq_le (t : ℝ) :
   ring
 
 omit [CompleteSpace H] in
-/-- Hölder's inequality for the pairing of `a • b` with `v`, with the `L^∞` factor `b` kept together
-with `v`. -/
+/-- Hölder's inequality for the pairing of $`a \cdot b` with {lean}`v`, with the $`L^{\infty}`
+factor {lean}`b` kept together with {lean}`v`. -/
 private theorem norm_inner_smul_le (a : Lp ℂ 2 (volume : Measure E))
     (b : Lp H ∞ (volume : Measure E)) (v : Lp H 2 (volume : Measure E)) :
     ‖⟪(a • b : Lp H 2 (volume : Measure E)), v⟫_ℂ‖ ≤
@@ -436,8 +442,8 @@ private theorem norm_inner_smul_le (a : Lp ℂ 2 (volume : Measure E))
   simp [norm_smul]
   ring
 
-/-- A sequence of functions with frequencies at most `2^k R` pairs with `f ∈ L²` almost as with its
-heat averages: the errors are square-summable. -/
+/-- A sequence of functions with frequencies at most $`2^k R` pairs with $`f \in L^2` almost as with
+its heat averages: the errors are square-summable. -/
 private theorem exists_norm_inner_sub_heatSemigroup_le (R : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ f : Lp H 2 (volume : Measure E), ∃ Y : ℕ → ℝ,
       (∀ k, 0 ≤ Y k) ∧ (∀ k, ∀ w : Lp H 2 (volume : Measure E),
@@ -496,7 +502,7 @@ private theorem exists_norm_inner_sub_heatSemigroup_le (R : ℝ) :
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] [InnerProductSpace ℝ E]
   [NormedAddCommGroup E] [CompleteSpace H] in
-/-- The norm of a sum `W` of vectors `w k` is bounded by testing each of them against `W`. -/
+/-- The norm of a sum $`W` of vectors $`w(k)` is bounded by testing each of them against $`W`. -/
 private theorem norm_sum_le_of_norm_inner_le {w : ℕ → H} {A Z : ℕ → ℝ} {B : ℝ} {n : ℕ}
     (hB : 0 ≤ B) (hw : ∀ k < n, ‖⟪w k, ∑ i ∈ Finset.range n, w i⟫_ℂ‖ ≤ A k * Z k)
     (hZ : ∑ k ∈ Finset.range n, Z k ^ 2 ≤ (B * ‖∑ i ∈ Finset.range n, w i‖) ^ 2) :
@@ -518,15 +524,17 @@ private theorem norm_sum_le_of_norm_inner_le {w : ℕ → H} {A Z : ℕ → ℝ}
     positivity
   · exact le_of_mul_le_mul_right hWW hpos
 
-/-- **The endpoint estimate for resonant products.** Let `φ` be a bump function, `t` and `R` real.
-There is `C ≥ 0` with the following property. Let `g ∈ L^∞`, with values in a complex Hilbert
-space, and let the functions `b k ∈ L^∞` be the blocks `Δₖ J^t g`. Let `a k ∈ L²` be scalar
-functions such that the product `a k • b k` has frequencies at most `2^k R` for each `k < n`. Then
+/-- *The endpoint estimate for resonant products.* Let {lean}`φ` be a bump function, {lean}`t` and
+{lean}`R` real. There is $`C \ge 0` with the following property. Let $`g \in L^{\infty}`, with
+values in a complex Hilbert space, and let the functions $`b k \in L^{\infty}` be the blocks
+$`\Delta_k J^t g`. Let $`a k \in L^2` be scalar functions such that the product $`a k \cdot b k` has
+frequencies at most $`2^k R` for each $`k < n`. Then
 
-`‖∑_{k < n} a k • b k‖₂ ≤ C ‖g‖_∞ (∑_{k < n} (2^{kt} ‖a k‖₂)²)^{1/2}`.
+$`\|\sum_{k < n} a(k) \bullet b(k)\|_2 \le C \|g\|_\infty \left(\sum_{k < n} (2^{kt} \|a(k)\|_2)^2\right)^{1/2}`.
 
-The terms of the sum have `L²` norm `O(2^{kt} ‖a k‖₂)`, a sequence that is only square-summable, and
-their spectra are not separated. So the estimate uses the cancellation in the blocks of `g`. -/
+The terms of the sum have $`L^2` norm $`O(2^{kt} \|a(k)\|_2)`, a sequence that is only
+square-summable, and their spectra are not separated. So the estimate uses the cancellation in the
+blocks of $`g`. -/
 theorem exists_norm_sum_smul_littlewoodPaleyBlock_le (t R : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (g : Lp H ∞ (volume : Measure E)) (b : ℕ → Lp H ∞ (volume : Measure E)),
       (∀ k, littlewoodPaleyBlock H φ k (besselPotential E H t (g : 𝓢'(E, H))) = b k) →

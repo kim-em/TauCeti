@@ -12,14 +12,17 @@ import Mathlib.Tactic.Abel
 import Mathlib.Tactic.NoncommRing
 import TauCeti.Topology.Order.OrderClosed
 
+set_option doc.verso true
+
 /-!
 # Sections of convex functions
 
-A section of a function `u : E → 𝕜` on `Ω`, centered at `x` with slope `ℓ` and height `h`, is
-the set of `y ∈ Ω` with `u y < u x + ℓ (y - x) + h`. In an inner product space, taking
-`ℓ y = ⟪p, y⟫` gives the usual section with subgradient `p`; at a differentiability point
-one takes `ℓ = fderiv ℝ u x`. Keeping the slope as a linear functional allows changes of
-coordinates without choosing an inner product.
+A section of a function $`u : E \to \mathbb{k}` on $`\Omega`, centered at $`x` with slope
+$`\mathcal{l}` and height $`h`, is the set of $`y \in \Omega` with
+$`u y < u x + \mathcal{l} (y - x) + h`. In an inner product space, taking
+$`\mathcal{l}(y) = \langle p, y \rangle` gives the usual section with subgradient $`p`; at a
+differentiability point one takes $`\mathcal{l} = \operatorname{fderiv}(\mathbb{R}, u, x)`. Keeping
+the slope as a linear functional allows changes of coordinates without choosing an inner product.
 
 These sets are the domains on which local Monge–Ampère estimates are normalized. We prove
 convexity, openness, height nesting, contraction about the center, and invariance under adding
@@ -30,20 +33,20 @@ sections. Positive rescaling and linear coordinate changes give the exact unit-h
 normalization identity. A supporting slope is required for the nonpositive-height emptiness
 statement, but not for convexity or the normalization identities.
 
-Each statement assumes only the structure on the scalars `𝕜` that it uses. Most hold over a
-partially ordered ring; the emptiness criterion, openness, the closure bound and the frontier
-identity need a linear order, and the two statements that divide by a height or a chord length
-need a division ring or a field. Openness, the closure bound and the frontier identity ask only
-for an order-closed topology on `𝕜`, with no continuity of its addition; the continuity statement
-on the closure of a section assumes `ContinuousAdd 𝕜`. In the Monge–Ampère application `𝕜 = ℝ`.
-The function takes values in `𝕜` on its specified domain; no extension outside the domain is
-used. For an extended-real convex potential one can take its real representative on the
-interior of its effective domain.
+Each statement assumes only the structure on the scalars $`\mathbb{k}` that it uses. Most hold over
+a partially ordered ring; the emptiness criterion, openness, the closure bound and the frontier
+identity need a linear order, and the two statements that divide by a height or a chord length need
+a division ring or a field. Openness, the closure bound and the frontier identity ask only for an
+order-closed topology on $`\mathbb{k}`, with no continuity of its addition; the continuity statement
+on the closure of a section assumes the instance {name}`ContinuousAdd` on $`\mathbb{k}`. In the
+Monge–Ampère application $`\mathbb{k} = \mathbb{R}`. The function takes values in $`\mathbb{k}` on
+its specified domain; no extension outside the domain is used. For an extended-real convex potential
+one can take its real representative on the interior of its effective domain.
 
 ## References
 
-* C. E. Gutiérrez, *The Monge–Ampère Equation*, 2nd ed., Birkhäuser, 2016, §1.8.
-* A. Figalli, *The Monge–Ampère Equation and Its Applications*, EMS, 2017, Chapter 3.
+* C. E. Gutiérrez, _The Monge–Ampère Equation_, 2nd ed., Birkhäuser, 2016, §1.8.
+* A. Figalli, _The Monge–Ampère Equation and Its Applications_, EMS, 2017, Chapter 3.
 -/
 
 public section
@@ -57,7 +60,8 @@ section Semiring
 variable {𝕜 E F : Type*} [Semiring 𝕜] [LT 𝕜] [AddCommGroup E] [Module 𝕜 E]
   [AddCommGroup F] [Module 𝕜 F] {Ω : Set E} {u : E → 𝕜} {x y : E} {ℓ : E →ₗ[𝕜] 𝕜} {h : 𝕜}
 
-/-- The section of `u` on `Ω` at `x`, with slope `ℓ` and strict height `h`. -/
+/-- The section of {lean}`u` on {lean}`Ω` at {lean}`x`, with slope {lean}`ℓ` and strict height
+{lean}`h`. -/
 def convexSection (Ω : Set E) (u : E → 𝕜) (x : E) (ℓ : E →ₗ[𝕜] 𝕜) (h : 𝕜) : Set E :=
   {y ∈ Ω | u y < u x + ℓ (y - x) + h}
 
@@ -106,8 +110,8 @@ theorem convexSection_mono_height (hhk : h ≤ k) :
     convexSection Ω u x ℓ h ⊆ convexSection Ω u x ℓ k :=
   fun _ hy ↦ ⟨hy.1, hy.2.trans_le (by gcongr)⟩
 
-/-- A section of height at most `H` lies in the section of height `H`, so it inherits its
-boundedness and the inclusion of its closure in the domain. -/
+/-- A section of height at most {lean}`H` lies in the section of height {lean}`H`, so it inherits
+its boundedness and the inclusion of its closure in the domain. -/
 theorem isBounded_convexSection_and_closure_subset_of_le [TopologicalSpace E] [Bornology E]
     {H : 𝕜} (hhH : h ≤ H)
     (hH : Bornology.IsBounded (convexSection Ω u x ℓ H) ∧ closure (convexSection Ω u x ℓ H) ⊆ Ω) :
@@ -156,8 +160,9 @@ theorem convexSection_eq_sep_sub :
   ext y
   simp only [mem_convexSection_iff_lt_add, mem_ofPred_eq, Pi.sub_apply, sub_lt_iff_lt_add']
 
-/-- If `u y` lies above the plane through `(x, u x)` with slope `ℓ` (the supporting plane at `x`),
-then a section `convexSection Ω u x ℓ h` containing `y` has positive height `h`. -/
+/-- If {lean}`u y` lies above the plane through {lean}`(x, u x)` with slope {lean}`ℓ` (the
+supporting plane at {lean}`x`), then a section {lean}`convexSection Ω u x ℓ h` containing {lean}`y`
+has positive height {lean}`h`. -/
 theorem pos_of_mem_convexSection (hℓy : u x + (ℓ y - ℓ x) ≤ u y)
     (hy : y ∈ convexSection Ω u x ℓ h) : 0 < h := by
   have hb := hy.2
@@ -194,7 +199,8 @@ theorem convex_convexSection (hu : ConvexOn 𝕜 Ω u) : Convex 𝕜 (convexSect
   exact (hu.sub (ℓ.concaveOn hu.1)).convex_lt _
 
 /-- On a section of a convex function, adding a linear function and a constant to the potential
-keeps it convex. With `L = -ℓ` this subtracts the plane of the section from the potential. -/
+keeps it convex. With $`L = -\mathcal{l}` this subtracts the plane of the section from the
+potential. -/
 theorem convexOn_convexSection_add_linearMap (hu : ConvexOn 𝕜 Ω u) (L : E →ₗ[𝕜] 𝕜) (c : 𝕜) :
     ConvexOn 𝕜 (convexSection Ω u x ℓ h) fun y ↦ u y + L y + c :=
   ((hu.subset convexSection_subset (convex_convexSection hu)).add
@@ -258,8 +264,8 @@ theorem closure_convexSection_inter_subset (hu : ContinuousOn u Ω) (hℓ : Cont
     ((((hu.prodMk hℓ.continuousOn) y hyΩ).mono convexSection_subset).mem_closure hy
       fun _ hz ↦ (mem_convexSection_iff_lt_add.1 hz).2.le)
 
-/-- On an open domain of a continuous potential, at a frontier point of a section that lies in
-the domain, the potential equals the plane through `(x, u x)` with slope `ℓ`, raised by the
+/-- On an open domain of a continuous potential, at a frontier point of a section that lies in the
+domain, the potential equals the plane through {lean}`(x, u x)` with slope {lean}`ℓ`, raised by the
 height. -/
 theorem eq_of_mem_frontier_convexSection (hΩ : IsOpen Ω) (hu : ContinuousOn u Ω)
     (hℓ : Continuous ℓ) (hyΩ : y ∈ Ω) (hy : y ∈ frontier (convexSection Ω u x ℓ h)) :
@@ -279,7 +285,7 @@ variable {𝕜 E F : Type*} [DivisionRing 𝕜] [PartialOrder 𝕜] [IsOrderedAd
   {Ω : Set E} {u : E → 𝕜} {x : E} {ℓ : E →ₗ[𝕜] 𝕜} {h : 𝕜}
 
 /-- Subtracting the supporting plane, dividing by the positive height, and using coordinates
-`y = x + A z` turns a section into a section centered at zero, with zero slope and height one.
+$`y = x + A(z)` turns a section into a section centered at zero, with zero slope and height one.
 For a linear equivalence this is the section normalization used in local estimates. -/
 theorem convexSection_normalize (A : F →ₗ[𝕜] E) (hh : 0 < h) :
     convexSection ((fun z ↦ x + A z) ⁻¹' Ω)
@@ -297,11 +303,12 @@ section Field
 variable {𝕜 E : Type*} [Field 𝕜] [PartialOrder 𝕜] [IsOrderedAddMonoid 𝕜] [PosMulReflectLT 𝕜]
   [AddCommGroup E] [Module 𝕜 E] {Ω : Set E} {u : E → 𝕜} {x y : E} {ℓ : E →ₗ[𝕜] 𝕜} {h k : 𝕜}
 
-/-- **Engulfing along a chord.** Let `m` be a supporting slope at `y`, and let `y` lie above the
-plane through `x` with slope `ℓ`. If `z ∈ S(x, h)` and the chord from `z` through `y`, extended
-beyond `y` by `t > 0` times its length, ends in `S(x, k)`, then `z` lies in the section at `y`
-with slope `m` and height `h + k / t`. No convexity is needed: the supporting plane at `y` lies
-below the potential at the end of the chord. -/
+/-- *Engulfing along a chord.* Let {lean}`m` be a supporting slope at {lean}`y`, and let {lean}`y`
+lie above the plane through {lean}`x` with slope {lean}`ℓ`. If $`z \in S(x, h)` and the chord from
+{lean}`z` through {lean}`y`, extended beyond {lean}`y` by $`t > 0` times its length, ends in
+$`S(x, k)`, then {lean}`z` lies in the section at {lean}`y` with slope {lean}`m` and height
+$`h + k / t`. No convexity is needed: the supporting plane at {lean}`y` lies below the potential at
+the end of the chord. -/
 theorem mem_convexSection_of_add_smul_sub_mem {m : E →ₗ[𝕜] 𝕜} {z : E} {t : 𝕜}
     (hℓy : u x + (ℓ y - ℓ x) ≤ u y) (hm : ∀ p ∈ Ω, u y + (m p - m y) ≤ u p)
     (hz : z ∈ convexSection Ω u x ℓ h) (ht : 0 < t)

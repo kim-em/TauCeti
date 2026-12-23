@@ -7,71 +7,82 @@ module
 
 public import TauCeti.Analysis.Convex.InfLegendre
 public import TauCeti.Analysis.Convex.Sequence.Int.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real Newton polygons of coefficient data and their Legendre transforms
 
-Let `a : ℤ → WithTop ℝ` be coefficient data, for instance `a n = v(xₙ)` for the coefficients of a
-series `∑ₙ [xₙ] πⁿ` over a valued field, with `a n = ⊤` when `xₙ = 0`. Its *real Newton polygon*
-`realNewtonPolygon a : ℝ → EReal` is the supremum of the lines of nonpositive slope lying below
-the points `(n, a n)`,
+Let $`a` of type {lean}`ℤ → WithTop ℝ` be coefficient data, for instance $`a n = v(x_n)` for the
+coefficients of a series $`\sum_n [x_n] \pi^n` over a valued field, with $`a n = \top` when
+$`x_n = 0`. Its _real Newton polygon_
+{forward_lean (ns := TauCeti)}`(realNewtonPolygon a : ℝ → EReal)` is the supremum of the lines of
+nonpositive slope lying below the points $`(n, a(n))`,
 
-`realNewtonPolygon a x = ⨆_{r ≥ 0} (S(r) - r x)`, where `S(r) = infₙ (a n + r n)`,
+$`\operatorname{realNewtonPolygon}(a, x) = \sup_{r \ge 0} (S(r) - r x)`, where
+$`S(r) = \inf_n(a(n) + r(n))`,
 
-with `S(r) = intSupportingValue a (-r)`. It is decreasing, convex and lower semicontinuous, and
-lies below the right horizontal ray from each point. When some line of nonpositive slope lies
-below the points, for instance when the heights are bounded below, it is the greatest
-lower-semicontinuous convex decreasing minorant of the points that never takes the value `⊥`.
-It is then `⊤` at `x` exactly when every point `(n, a n)` with `n ≤ x` has infinite height, and
-it passes through every point `(k, a k)` whose left neighbours `n < k` all have infinite height.
+with $`S(r) = \operatorname{intSupportingValue}(a, -r)`. It is decreasing, convex and lower
+semicontinuous, and lies below the right horizontal ray from each point. When some line of
+nonpositive slope lies below the points, for instance when the heights are bounded below, it is the
+greatest lower-semicontinuous convex decreasing minorant of the points that never takes the value
+$`\bot`. It is then $`\top` at $`x` exactly when every point $`(n, a(n))` with $`n \le x` has
+infinite height, and it passes through every point $`(k, a(k))` whose left neighbours $`n < k` all
+have infinite height.
 
-The Legendre transform `TauCeti.infLegendre P r = inf_x (P x + r x)` of
-`TauCeti.Analysis.Convex.InfLegendre` reads the polygon at source slopes `r`, minus the geometric
-derivative. The transform of the real Newton polygon is the coefficient formula
-`infLegendre (realNewtonPolygon a) r = infₙ (a n + r n)` for `r ≥ 0`, and `⊥` for `r < 0`
-unless all heights are infinite. For the coefficients `a n = v(xₙ)` of `∑ₙ [xₙ] πⁿ` this formula
-is the Gauss valuation at radius `q ^ (-r)`, and at `r = 0` the coefficient infimum, which is
-different from the `π`-adic valuation.
+The Legendre transform {name}`TauCeti.infLegendre`,
+$`\operatorname{infLegendre}(P, r) = \inf_x (P(x) + r x)` of
+{module}`TauCeti.Analysis.Convex.InfLegendre` reads the polygon at source slopes $`r`, minus the
+geometric derivative. The transform of the real Newton polygon is the coefficient formula
+$`\operatorname{infLegendre}(\operatorname{realNewtonPolygon}(a), r) = \inf_n(a(n) + r(n))` for
+$`r \ge 0`, and $`\bot` for $`r < 0` unless all heights are infinite. For the coefficients
+$`a n = v(x_n)` of $`\sum_n [x_n] \pi^n` this formula is the Gauss valuation at radius $`q^{-r}`,
+and at $`r = 0` the coefficient infimum, which is different from the $`\pi`-adic valuation.
 
 Multiplying series adds their Gauss valuations, and the transform turns the infimal convolution
-`TauCeti.infConv` into addition. So when some line of nonpositive slope lies below the points of
-`c`, neither `a` nor `b` has all heights infinite, and the coefficient formulas of `c` are the sums
-of those of `a` and `b`, the real Newton polygon of `c` is the closure of the infimal convolution
-of the polygons of `a` and `b`: the source slopes of the two polygons are put together.
+{name}`TauCeti.infConv` into addition. So when some line of nonpositive slope lies below the points
+of $`c`, neither $`a` nor $`b` has all heights infinite, and the coefficient formulas of $`c` are
+the sums of those of $`a` and $`b`, the real Newton polygon of $`c` is the closure of the infimal
+convolution of the polygons of $`a` and $`b`: the source slopes of the two polygons are put
+together.
 
 ## Main definitions
 
-* `TauCeti.realNewtonPolygon a`: the real Newton polygon of `a : ℤ → WithTop ℝ`.
+* {forward_lean}`TauCeti.realNewtonPolygon a`: the real Newton polygon of
+  $`a : \mathbb{Z} \to \operatorname{WithTop}(\mathbb{R})`.
 
 ## Main results
 
-* `TauCeti.isGreatest_realNewtonPolygon`: when some line of nonpositive slope lies below the
-  points, the real Newton polygon is the greatest lower-semicontinuous convex decreasing
-  function that never takes the value `⊥` and lies below `a n` at every integer `n`.
-* `TauCeti.infLegendre_realNewtonPolygon`: its transform is `infₙ (a n + r n)` for `r ≥ 0`.
-* `TauCeti.infLegendre_realNewtonPolygon_of_neg`: its transform is `⊥` for `r < 0`.
-* `TauCeti.realNewtonPolygon_eq_top_iff`, `TauCeti.realNewtonPolygon_eq_of_forall_lt`: under
-  the same hypothesis it is `⊤` at `x` exactly when all heights at `n ≤ x` are infinite, and it
-  passes through every point `(k, a k)` whose heights at `n < k` are all infinite.
-* `TauCeti.infLegendre_infConv_realNewtonPolygon`: the transform of the infimal convolution of
-  two real Newton polygons, neither with all heights infinite, is the sum of the coefficient
-  formulas at every `r ≥ 0`.
-* `TauCeti.isGreatest_realNewtonPolygon_of_intSupportingValue_eq_add`: if some line of
-  nonpositive slope lies below the points of `c`, neither `a` nor `b` has all heights infinite,
-  and the coefficient formulas of `c` are the sums of those of `a` and `b`, the real Newton
-  polygon of `c` is the closure of the infimal convolution of the polygons of `a` and `b`.
-* `TauCeti.realNewtonPolygon_update_top`: a single point `(n, v)` has polygon `⊤` on `x < n`
-  and `v` on `x ≥ n`.
-* `TauCeti.realNewtonPolygon_linear`, `TauCeti.infLegendre_realNewtonPolygon_linear`: the two
-  points `(0, s)` and `(1, 0)` have polygon `s (1 - x)` on `[0, 1]` when `0 ≤ s`, and transform
-  `min s r`.
-* `TauCeti.infLegendre_infConv_realNewtonPolygon_linear`: the infimal convolution of the polygons
-  of two linear factors `(0, s), (1, 0)` and `(0, t), (1, 0)` has transform `min s r + min t r`;
-  when `0 ≤ s` and `0 ≤ t` these are the two slopes `s` and `t`.
+* {forward}`TauCeti.isGreatest_realNewtonPolygon`: when some line of nonpositive slope lies below
+  the points, the real Newton polygon is the greatest lower-semicontinuous convex decreasing
+  function that never takes the value $`\bot` and lies below $`a(n)` at every integer $`n`.
+* {forward}`TauCeti.infLegendre_realNewtonPolygon`: its transform is $`\inf_n(a(n) + r(n))` for
+  $`r \ge 0`.
+* {forward}`TauCeti.infLegendre_realNewtonPolygon_of_neg`: its transform is $`\bot` for $`r < 0`.
+* {forward}`TauCeti.realNewtonPolygon_eq_top_iff`,
+  {forward}`TauCeti.realNewtonPolygon_eq_of_forall_lt`: under the same hypothesis it is $`\top` at
+  $`x` exactly when all heights at $`n \le x` are infinite, and it passes through every point
+  $`(k, a(k))` whose heights at $`n < k` are all infinite.
+* {forward}`TauCeti.infLegendre_infConv_realNewtonPolygon`: the transform of the infimal convolution
+  of two real Newton polygons, neither with all heights infinite, is the sum of the coefficient
+  formulas at every $`r \ge 0`.
+* {forward}`TauCeti.isGreatest_realNewtonPolygon_of_intSupportingValue_eq_add`: if some line of
+  nonpositive slope lies below the points of $`c`, neither $`a` nor $`b` has all heights infinite,
+  and the coefficient formulas of $`c` are the sums of those of $`a` and $`b`, the real Newton
+  polygon of $`c` is the closure of the infimal convolution of the polygons of $`a` and $`b`.
+* {forward}`TauCeti.realNewtonPolygon_update_top`: a single point $`(n, v)` has polygon $`\top` on
+  $`x < n` and $`v` on $`x \ge n`.
+* {forward}`TauCeti.realNewtonPolygon_linear`,
+  {forward}`TauCeti.infLegendre_realNewtonPolygon_linear`: the two points $`(0, s)` and $`(1, 0)`
+  have polygon $`s(1 - x)` on $`[0, 1]` when $`0 \le s`, and transform $`\min(s, r)`.
+* {forward}`TauCeti.infLegendre_infConv_realNewtonPolygon_linear`: the infimal convolution of the
+  polygons of two linear factors $`(0, s), (1, 0)` and $`(0, t), (1, 0)` has transform
+  $`\min(s, r) + \min(t, r)`; when $`0 \le s` and $`0 \le t` these are the two slopes $`s` and $`t`.
 
 ## References
 
-* L. Fargues and J.-M. Fontaine, *Courbes et fibrés vectoriels en théorie de Hodge `p`-adique*,
+* L. Fargues and J.-M. Fontaine, _Courbes et fibrés vectoriels en théorie de Hodge $`p`-adique_,
   Astérisque 406 (2018), Chapter 1, for the Newton polygon of an element of the period ring and
   its Legendre transform (§§1.5.1–1.5.2 of the authors' copy of 16 April 2017).
 -/
@@ -90,24 +101,25 @@ variable {a : ℤ → WithTop ℝ} {x : ℝ}
 private theorem sub_coe_le_iff {s t : EReal} {y : ℝ} : s - (y : EReal) ≤ t ↔ s ≤ t + y :=
   EReal.sub_le_iff_le_add (.inl (EReal.coe_ne_bot _)) (.inl (EReal.coe_ne_top _))
 
-/-- Subtracting `-r y` adds `r y`. -/
+/-- Subtracting $`-r y` adds $`r y`. -/
 private theorem sub_coe_neg_mul (s : EReal) (r y : ℝ) :
     s - ((-r * y : ℝ) : EReal) = s + ((r * y : ℝ) : EReal) := by
   rw [neg_mul, EReal.coe_neg, sub_eq_add_neg, neg_neg]
 
-/-- A supporting value `S(r) ≠ ⊥` at a slope `-r ≤ 0` gives a real line of that slope below the
-points `(n, a n)`. -/
+/-- A supporting value $`S(r) \ne \bot` at a slope $`-r \le 0` gives a real line of that slope below
+the points $`(n, a(n))`. -/
 private theorem exists_coe_sub_mul_le (h : ∃ r, 0 ≤ r ∧ intSupportingValue a (-r) ≠ ⊥) :
     ∃ r c : ℝ, 0 ≤ r ∧ ∀ n : ℤ, ((c - r * n : ℝ) : WithTop ℝ) ≤ a n := by
   obtain ⟨r, hr, hS⟩ := h
   obtain ⟨c, hc⟩ := intSupportingValue_ne_bot_iff.1 hS
   exact ⟨r, c, hr, fun n => by simpa [sub_eq_add_neg] using hc n⟩
 
-/-- The real Newton polygon of coefficient data `a : ℤ → WithTop ℝ`: the supremum of the lines
-`x ↦ S(r) - r x` of nonpositive slope `-r` lying below the points `(n, a n)`, where
-`S(r) = infₙ (a n + r n)` is `intSupportingValue a (-r)`. When some line of nonpositive slope
-lies below the points, it is the greatest lower-semicontinuous convex decreasing minorant of these
-points that never takes the value `⊥` (`TauCeti.isGreatest_realNewtonPolygon`). -/
+/-- The real Newton polygon of coefficient data {lean}`a : ℤ → WithTop ℝ`: the supremum of the lines
+$`x \mapsto S(r) - r x` of nonpositive slope $`-r` lying below the points $`(n, a(n))`, where
+$`S(r) = \inf_n(a(n) + r(n))` is {forward_lean}`intSupportingValue a (-r)`. When some line of
+nonpositive slope lies below the points, it is the greatest lower-semicontinuous convex decreasing
+minorant of these points that never takes the value $`\bot`
+({forward}`TauCeti.isGreatest_realNewtonPolygon`). -/
 noncomputable def realNewtonPolygon (a : ℤ → WithTop ℝ) (x : ℝ) : EReal :=
   ⨆ (r : ℝ) (_ : 0 ≤ r), (intSupportingValue a (-r) - ((r * x : ℝ) : EReal))
 
@@ -115,13 +127,14 @@ theorem realNewtonPolygon_def (a : ℤ → WithTop ℝ) (x : ℝ) :
     realNewtonPolygon a x =
       ⨆ (r : ℝ) (_ : 0 ≤ r), (intSupportingValue a (-r) - ((r * x : ℝ) : EReal)) := (rfl)
 
-/-- Each supporting line `x ↦ S(r) - r x` with `r ≥ 0` lies below the real Newton polygon. -/
+/-- Each supporting line $`x \mapsto S(r) - r x` with $`r \ge 0` lies below the real Newton polygon.
+-/
 theorem intSupportingValue_sub_le_realNewtonPolygon {r : ℝ} (hr : 0 ≤ r) (x : ℝ) :
     intSupportingValue a (-r) - ((r * x : ℝ) : EReal) ≤ realNewtonPolygon a x :=
   le_iSup₂ (f := fun r (_ : 0 ≤ r) => intSupportingValue a (-r) - ((r * x : ℝ) : EReal)) r hr
 
-/-- A line `y ↦ c - r y` of nonpositive slope lying below every point `(n, a n)` lies below the
-real Newton polygon. -/
+/-- A line $`y \mapsto c - r y` of nonpositive slope lying below every point $`(n, a(n))` lies below
+the real Newton polygon. -/
 theorem coe_sub_le_realNewtonPolygon {c r : ℝ} (hr : 0 ≤ r)
     (h : ∀ n : ℤ, ((c - r * n : ℝ) : WithTop ℝ) ≤ a n) (x : ℝ) :
     ((c - r * x : ℝ) : EReal) ≤ realNewtonPolygon a x := by
@@ -130,7 +143,7 @@ theorem coe_sub_le_realNewtonPolygon {c r : ℝ} (hr : 0 ≤ r)
   rw [EReal.coe_sub]
   exact (EReal.sub_le_sub hc le_rfl).trans (intSupportingValue_sub_le_realNewtonPolygon hr x)
 
-/-- The real Newton polygon lies below the right horizontal ray from each point `(n, a n)`. -/
+/-- The real Newton polygon lies below the right horizontal ray from each point {lean}`(n, a n)`. -/
 theorem realNewtonPolygon_le_of_le {n : ℤ} (hn : (n : ℝ) ≤ x) :
     realNewtonPolygon a x ≤ (a n).toEReal := by
   refine iSup₂_le fun r hr => ?_
@@ -145,7 +158,7 @@ theorem realNewtonPolygon_le_of_le {n : ℤ} (hn : (n : ℝ) ≤ x) :
   refine hS.trans (EReal.coe_le_coe_iff.2 ?_)
   nlinarith
 
-/-- The real Newton polygon lies below every point `(n, a n)`. -/
+/-- The real Newton polygon lies below every point {lean}`(n, a n)`. -/
 theorem realNewtonPolygon_le (a : ℤ → WithTop ℝ) (n : ℤ) :
     realNewtonPolygon a n ≤ (a n).toEReal :=
   realNewtonPolygon_le_of_le le_rfl
@@ -159,7 +172,7 @@ theorem antitone_realNewtonPolygon (a : ℤ → WithTop ℝ) : Antitone (realNew
 theorem monotone_realNewtonPolygon : Monotone realNewtonPolygon :=
   fun _ _ hab _ => iSup₂_mono fun _ _ => EReal.sub_le_sub (intSupportingValue_mono hab _) le_rfl
 
-/-- Data with all heights infinite has the constant polygon `⊤`. -/
+/-- Data with all heights infinite has the constant polygon $`\top`. -/
 @[simp]
 theorem realNewtonPolygon_top : realNewtonPolygon (⊤ : ℤ → WithTop ℝ) = ⊤ := by
   funext x
@@ -169,7 +182,7 @@ theorem realNewtonPolygon_top : realNewtonPolygon (⊤ : ℤ → WithTop ℝ) = 
   rw [intSupportingValue_top, EReal.top_sub_coe]
 
 /-- The real Newton polygon is a Legendre–Fenchel conjugate for the multiplication pairing on
-`ℝ`: that of the function equal to `-S(-s)` at `s ≤ 0` and `⊤` at `s > 0`. -/
+$`\mathbb{R}`: that of the function equal to $`-S(-s)` at $`s \le 0` and $`\top` at $`s > 0`. -/
 private theorem realNewtonPolygon_eq_fenchelConjugate (a : ℤ → WithTop ℝ) :
     realNewtonPolygon a = fenchelConjugate (LinearMap.mul ℝ ℝ)
       (fun s => if s ≤ 0 then -intSupportingValue a s else ⊤) := by
@@ -200,8 +213,8 @@ theorem lowerSemicontinuous_realNewtonPolygon (a : ℤ → WithTop ℝ) :
   rw [realNewtonPolygon_eq_fenchelConjugate]
   exact lowerSemicontinuous_fenchelConjugate _ (fun s => continuous_const.mul continuous_id) _
 
-/-- The real Newton polygon avoids `⊥` exactly when some line of nonpositive slope lies below all
-the points; then it avoids `⊥` everywhere. -/
+/-- The real Newton polygon avoids $`\bot` exactly when some line of nonpositive slope lies below
+all the points; then it avoids $`\bot` everywhere. -/
 theorem realNewtonPolygon_ne_bot_iff :
     realNewtonPolygon a x ≠ ⊥ ↔ ∃ r, 0 ≤ r ∧ intSupportingValue a (-r) ≠ ⊥ := by
   refine ⟨fun h => ?_, fun ⟨r, hr, hS⟩ => ?_⟩
@@ -212,9 +225,8 @@ theorem realNewtonPolygon_ne_bot_iff :
     rw [sub_eq_add_neg, ← EReal.coe_neg]
     exact EReal.add_ne_bot_iff.2 ⟨hS, EReal.coe_ne_bot _⟩
 
-/-- Every lower-semicontinuous convex decreasing function that never takes the value `⊥` and lies
-below the points `(n, a n)` lies
-below the real Newton polygon. -/
+/-- Every lower-semicontinuous convex decreasing function that never takes the value $`\bot` and
+lies below the points $`(n, a(n))` lies below the real Newton polygon. -/
 theorem le_realNewtonPolygon {P : ℝ → EReal} (hP : Convex ℝ {p : ℝ × ℝ | P p.1 ≤ p.2})
     (hlsc : LowerSemicontinuous P) (hbot : ∀ x, P x ≠ ⊥) (hanti : Antitone P)
     (hle : ∀ n : ℤ, P n ≤ (a n).toEReal) : P ≤ realNewtonPolygon a := by
@@ -235,10 +247,10 @@ theorem le_realNewtonPolygon {P : ℝ → EReal} (hP : Convex ℝ {p : ℝ × �
   rw [sub_coe_neg_mul]
   exact add_le_add (hle m) le_rfl
 
-/-- **The real Newton polygon is the greatest minorant.** When some line of nonpositive slope lies
-below the points `(n, a n)`, for instance when the heights are bounded below, the real Newton
-polygon is the greatest lower-semicontinuous function with convex epigraph, never `⊥`, that is
-decreasing and lies below `a n` at every integer `n`. -/
+/-- *The real Newton polygon is the greatest minorant.* When some line of nonpositive slope lies
+below the points $`(n, a(n))`, for instance when the heights are bounded below, the real Newton
+polygon is the greatest lower-semicontinuous function with convex epigraph, never $`\bot`, that is
+decreasing and lies below $`a(n)` at every integer $`n`. -/
 theorem isGreatest_realNewtonPolygon (h : ∃ r, 0 ≤ r ∧ intSupportingValue a (-r) ≠ ⊥) :
     IsGreatest {P : ℝ → EReal | Convex ℝ {p : ℝ × ℝ | P p.1 ≤ p.2} ∧ LowerSemicontinuous P ∧
       (∀ x, P x ≠ ⊥) ∧ Antitone P ∧ ∀ n : ℤ, P n ≤ (a n).toEReal} (realNewtonPolygon a) :=
@@ -249,8 +261,8 @@ theorem isGreatest_realNewtonPolygon (h : ∃ r, 0 ≤ r ∧ intSupportingValue 
 
 /-! ### The Legendre transform of the real Newton polygon -/
 
-/-- **The Legendre transform of the real Newton polygon.** At every source slope `r ≥ 0` it is
-the coefficient formula `infₙ (a n + r n)`, the supporting value of the points at slope `-r`. -/
+/-- *The Legendre transform of the real Newton polygon.* At every source slope $`r \ge 0` it is the
+coefficient formula $`\inf_n(a(n) + r(n))`, the supporting value of the points at slope $`-r`. -/
 theorem infLegendre_realNewtonPolygon {r : ℝ} (hr : 0 ≤ r) :
     infLegendre (realNewtonPolygon a) r = intSupportingValue a (-r) := by
   refine le_antisymm (le_intSupportingValue_iff.2 fun n => ?_) (le_infLegendre_iff.2 fun y => ?_)
@@ -265,7 +277,7 @@ theorem exists_realNewtonPolygon_ne_top (ha : a ≠ ⊤) : ∃ x, realNewtonPoly
   obtain ⟨n, hn⟩ := Function.ne_iff.1 ha
   exact ⟨n, ne_top_of_le_ne_top (by simpa using hn) (realNewtonPolygon_le a n)⟩
 
-/-- At negative source slopes the Legendre transform of the real Newton polygon is `⊥`, unless
+/-- At negative source slopes the Legendre transform of the real Newton polygon is $`\bot`, unless
 all heights are infinite. -/
 theorem infLegendre_realNewtonPolygon_of_neg (ha : a ≠ ⊤) {r : ℝ} (hr : r < 0) :
     infLegendre (realNewtonPolygon a) r = ⊥ :=
@@ -278,21 +290,21 @@ section Product
 
 variable {b c : ℤ → WithTop ℝ}
 
-/-- **The product rule for real Newton polygons.** At every source slope `r ≥ 0` the transform of
-the infimal convolution of the polygons of `a` and `b`, neither with all heights infinite, is the
-sum `infₙ (a n + r n) + infₙ (b n + r n)` of their coefficient formulas. -/
+/-- *The product rule for real Newton polygons.* At every source slope $`r \ge 0` the transform of
+the infimal convolution of the polygons of {lean}`a` and {lean}`b`, neither with all heights
+infinite, is the sum $`\inf_n(a(n) + r(n)) + \inf_n(b(n) + r(n))` of their coefficient formulas. -/
 theorem infLegendre_infConv_realNewtonPolygon (ha : a ≠ ⊤) (hb : b ≠ ⊤) {r : ℝ} (hr : 0 ≤ r) :
     infLegendre (infConv (realNewtonPolygon a) (realNewtonPolygon b)) r =
       intSupportingValue a (-r) + intSupportingValue b (-r) := by
   rw [infLegendre_infConv (exists_realNewtonPolygon_ne_top ha) (exists_realNewtonPolygon_ne_top hb),
     infLegendre_realNewtonPolygon hr, infLegendre_realNewtonPolygon hr]
 
-/-- **The polygon of a product is the closed infimal convolution.** Let some line of nonpositive
-slope lie below the points of `c`, let neither `a` nor `b` have all heights infinite, and let the
-coefficient formula of `c` be the sum of those of `a` and `b` at every source slope `r ≥ 0`, as
-for the Gauss valuations of a product of series. Then the real Newton polygon of `c` is the
-greatest lower-semicontinuous function with convex epigraph, never `⊥`, lying below the infimal
-convolution of the polygons of `a` and `b`. -/
+/-- *The polygon of a product is the closed infimal convolution.* Let some line of nonpositive slope
+lie below the points of {lean}`c`, let neither {lean}`a` nor {lean}`b` have all heights infinite,
+and let the coefficient formula of {lean}`c` be the sum of those of {lean}`a` and {lean}`b` at every
+source slope $`r \ge 0`, as for the Gauss valuations of a product of series. Then the real Newton
+polygon of {lean}`c` is the greatest lower-semicontinuous function with convex epigraph, never
+$`\bot`, lying below the infimal convolution of the polygons of {lean}`a` and {lean}`b`. -/
 theorem isGreatest_realNewtonPolygon_of_intSupportingValue_eq_add
     (hc : ∃ r, 0 ≤ r ∧ intSupportingValue c (-r) ≠ ⊥) (ha : a ≠ ⊤) (hb : b ≠ ⊤)
     (h : ∀ r, 0 ≤ r →
@@ -319,8 +331,9 @@ end Product
 
 /-! ### Values at the left end -/
 
-/-- Given a line `c - r₀ n` with `r₀ ≥ 0` below the points and `x < m`, for every height `t` some
-line `t - r (y - x)` with `r ≥ 0` lies below every point `(n, a n)` with `n ≥ m`. -/
+/-- Given a line $`c - r_0 n` with $`r_0 \ge 0` below the points and $`x < m`, for every height
+{lean}`t` some line $`t - r(y - x)` with $`r \ge 0` lies below every point $`(n, a(n))` with
+$`n \ge m`. -/
 private theorem exists_coe_sub_le {r₀ c : ℝ} (hr₀ : 0 ≤ r₀)
     (hc : ∀ n : ℤ, ((c - r₀ * n : ℝ) : WithTop ℝ) ≤ a n) {m : ℤ} (hm : x < m) (t : ℝ) :
     ∃ r, 0 ≤ r ∧ ∀ n : ℤ, n < m ∨ ((t - r * (n - x) : ℝ) : WithTop ℝ) ≤ a n := by
@@ -334,9 +347,9 @@ private theorem exists_coe_sub_le {r₀ c : ℝ} (hr₀ : 0 ≤ r₀)
   have h₂ : r₀ ≤ r := le_max_left _ _
   nlinarith
 
-/-- When some line of nonpositive slope lies below the points and `x < m`, a height `t` lies
-below the real Newton polygon at `x` as soon as every line `t - r (n - x)` lies below the points
-`(n, a n)` with `n < m`. -/
+/-- When some line of nonpositive slope lies below the points and $`x < m`, a height {lean}`t` lies
+below the real Newton polygon at {lean}`x` as soon as every line $`t - r(n - x)` lies below the
+points $`(n, a(n))` with $`n < m`. -/
 private theorem coe_le_realNewtonPolygon (h : ∃ r, 0 ≤ r ∧ intSupportingValue a (-r) ≠ ⊥)
     {m : ℤ} (hm : x < m) {t : ℝ}
     (hleft : ∀ n < m, ∀ r : ℝ, ((t - r * (n - x) : ℝ) : WithTop ℝ) ≤ a n) :
@@ -347,8 +360,8 @@ private theorem coe_le_realNewtonPolygon (h : ∃ r, 0 ≤ r ∧ intSupportingVa
     (coe_sub_le_realNewtonPolygon (c := t + r * x) hr (fun n => ?_) x)
   exact (WithTop.coe_le_coe.2 (le_of_eq (by ring))).trans ((hline n).elim (hleft n · r) id)
 
-/-- When some line of nonpositive slope lies below the points, the real Newton polygon is `⊤`
-at `x` exactly when every point `(n, a n)` with `n ≤ x` has infinite height. -/
+/-- When some line of nonpositive slope lies below the points, the real Newton polygon is $`\top`
+at {lean}`x` exactly when every point $`(n, a(n))` with $`n \le x` has infinite height. -/
 theorem realNewtonPolygon_eq_top_iff (h : ∃ r, 0 ≤ r ∧ intSupportingValue a (-r) ≠ ⊥) :
     realNewtonPolygon a x = ⊤ ↔ ∀ n : ℤ, (n : ℝ) ≤ x → a n = ⊤ := by
   refine ⟨fun hx n hn => ?_, fun hfin => ?_⟩
@@ -359,8 +372,8 @@ theorem realNewtonPolygon_eq_top_iff (h : ∃ r, 0 ≤ r ∧ intSupportingValue 
   rw [hfin n (by exact_mod_cast Int.le_floor.1 (Int.lt_add_one_iff.1 hn))]
   exact le_top
 
-/-- When some line of nonpositive slope lies below the points and all heights left of `k` are
-infinite, the real Newton polygon passes through the point `(k, a k)`. -/
+/-- When some line of nonpositive slope lies below the points and all heights left of {lean}`k` are
+infinite, the real Newton polygon passes through the point {lean}`(k, a k)`. -/
 theorem realNewtonPolygon_eq_of_forall_lt (h : ∃ r, 0 ≤ r ∧ intSupportingValue a (-r) ≠ ⊥)
     {k : ℤ} (hk : ∀ n < k, a n = ⊤) : realNewtonPolygon a k = (a k).toEReal := by
   refine le_antisymm (realNewtonPolygon_le a k) ?_
@@ -381,8 +394,8 @@ theorem realNewtonPolygon_eq_of_forall_lt (h : ∃ r, 0 ≤ r ∧ intSupportingV
 
 /-! ### Examples -/
 
-/-- The real Newton polygon of a single point `(n, v)` is `⊤` left of `n` and the horizontal ray
-of height `v` from `n`. -/
+/-- The real Newton polygon of a single point $`(n, v)` is $`\top` left of {lean}`n` and the
+horizontal ray of height {lean}`v` from {lean}`n`. -/
 theorem realNewtonPolygon_update_top (n : ℤ) (v x : ℝ) :
     realNewtonPolygon (Function.update (⊤ : ℤ → WithTop ℝ) n (v : WithTop ℝ)) x =
       if x < n then ⊤ else (v : EReal) := by
@@ -394,8 +407,8 @@ theorem realNewtonPolygon_update_top (n : ℤ) (v x : ℝ) :
   · refine le_antisymm ((realNewtonPolygon_le_of_le (not_lt.1 hx)).trans (by simp)) ?_
     exact le_of_eq_of_le (by simp) (intSupportingValue_sub_le_realNewtonPolygon le_rfl x)
 
-/-- A line `c - r n` with `c ≤ s` and `c - r ≤ 0` lies below the coefficient data `(0, s)`,
-`(1, 0)` of a linear factor `π - [b]` with `v(b) = s`. -/
+/-- A line $`c - r n` with $`c \le s` and $`c - r \le 0` lies below the coefficient data $`(0, s)`,
+$`(1, 0)` of a linear factor $`\pi - [b]` with $`v(b) = s`. -/
 private theorem linear_data_le {s r c : ℝ} (h₀ : c ≤ s) (h₁ : c - r ≤ 0) (n : ℤ) :
     ((c - r * n : ℝ) : WithTop ℝ) ≤
       Function.update (Function.update (⊤ : ℤ → WithTop ℝ) 0 (s : WithTop ℝ)) 1 (0 : ℝ) n := by
@@ -408,8 +421,9 @@ private theorem linear_data_le {s r c : ℝ} (h₀ : c ≤ s) (h₁ : c - r ≤ 
   · rw [Function.update_of_ne h1, Function.update_of_ne h0]
     exact le_top
 
-/-- The real Newton polygon of the coefficient data `(0, s)`, `(1, 0)` of a linear factor
-`π - [b]` with `v(b) = s ≥ 0` is the segment `s (1 - x)` on `[0, 1]`, of source slope `s`. -/
+/-- The real Newton polygon of the coefficient data $`(0, s)`, $`(1, 0)` of a linear factor
+$`\pi - [b]` with $`v(b) = s \ge 0` is the segment $`s(1 - x)` on $`[0, 1]`, of source slope
+{lean}`s`. -/
 theorem realNewtonPolygon_linear {s : ℝ} (hs : 0 ≤ s) (hx : x ∈ Icc (0 : ℝ) 1) :
     realNewtonPolygon
         (Function.update (Function.update (⊤ : ℤ → WithTop ℝ) 0 (s : WithTop ℝ)) 1 (0 : ℝ)) x =
@@ -428,8 +442,8 @@ theorem realNewtonPolygon_linear {s : ℝ} (hs : 0 ≤ s) (hx : x ∈ Icc (0 : �
     (sub_nonneg.2 hx.2) hx.1 (by ring)
   simpa [mul_comm] using this
 
-/-- The Legendre transform of the real Newton polygon of a linear factor `π - [b]` with
-`v(b) = s` is `min s r` at every source slope `r ≥ 0`. -/
+/-- The Legendre transform of the real Newton polygon of a linear factor $`\pi - [b]` with
+$`v(b) = s` is {lean}`min s r` at every source slope $`r \ge 0`. -/
 theorem infLegendre_realNewtonPolygon_linear (s : ℝ) {r : ℝ} (hr : 0 ≤ r) :
     infLegendre (realNewtonPolygon
         (Function.update (Function.update (⊤ : ℤ → WithTop ℝ) 0 (s : WithTop ℝ)) 1 (0 : ℝ))) r =
@@ -442,9 +456,10 @@ theorem infLegendre_realNewtonPolygon_linear (s : ℝ) {r : ℝ} (hr : 0 ≤ r) 
   · exact (intSupportingValue_le _ _ 0).trans (le_of_eq (by simp))
   · exact (intSupportingValue_le _ _ 1).trans (le_of_eq (by simp [-WithTop.coe_zero]))
 
-/-- The infimal convolution of the real Newton polygons of two linear factors `π - [b₁]` and
-`π - [b₂]` with `v(b₁) = s` and `v(b₂) = t` has transform `min s r + min t r` at every source
-slope `r ≥ 0`. When `0 ≤ s` and `0 ≤ t`, this says that it has the two slopes `s` and `t`. -/
+/-- The infimal convolution of the real Newton polygons of two linear factors $`\pi - [b_1]` and
+$`\pi - [b_2]` with $`v(b_1) = s` and $`v(b_2) = t` has transform {lean}`min s r + min t r` at every
+source slope $`r \ge 0`. When $`0 \le s` and $`0 \le t`, this says that it has the two slopes
+{lean}`s` and {lean}`t`. -/
 theorem infLegendre_infConv_realNewtonPolygon_linear (s t : ℝ) {r : ℝ} (hr : 0 ≤ r) :
     infLegendre (infConv
         (realNewtonPolygon

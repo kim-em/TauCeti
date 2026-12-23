@@ -7,35 +7,39 @@ module
 
 public import TauCeti.Analysis.Convex.SimplicialComplex.Map
 public import TauCeti.Analysis.Convex.SimplicialComplex.Subdivision
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subdivisions under a simplexwise affine injection
 
-Let `f` be injective on the underlying space `|K|` of a geometric simplicial complex `K` and agree
-with an affine map on the convex hull of each face of `K`. Subdivisions correspond under `f`.
-A subdivision of `K` is carried to a subdivision of the image `K.map f`
-(`Geometry.SimplicialComplex.IsSubdivision.map`), since `f` is still affine on each of its faces
-(`Geometry.SimplicialComplex.simplexwise_affine_of_convexHull_subset`). Conversely every
-subdivision of the image is the image of exactly one subdivision of `K`
-(`Geometry.SimplicialComplex.IsSubdivision.existsUnique_isSubdivision_map_eq`): the inverse of `f`
-on `|K|` is again affine on every face of the image
-(`Geometry.SimplicialComplex.simplexwise_affine_of_leftInvOn`), and images under `f` of complexes
-inside `|K|` determine the complexes (`Geometry.SimplicialComplex.map_inj_of_injOn`). So a
-triangulation of the image polyhedron chosen in the target, for instance to fit it together with
-another polyhedron there, is pulled back to a subdivision of `K` on which `f` is still simplexwise
-affine.
+Let $`f` be injective on the underlying space $`|K|` of a geometric simplicial complex $`K` and
+agree with an affine map on the convex hull of each face of $`K`. Subdivisions correspond under
+$`f`. A subdivision of $`K` is carried to a subdivision of the image
+{name}`Geometry.SimplicialComplex.map` of $`K` under $`f`
+({forward}`Geometry.SimplicialComplex.IsSubdivision.map`), since $`f` is still affine on each of its
+faces ({name}`Geometry.SimplicialComplex.simplexwise_affine_of_convexHull_subset`). Conversely every
+subdivision of the image is the image of exactly one subdivision of $`K`
+({forward}`Geometry.SimplicialComplex.IsSubdivision.existsUnique_isSubdivision_map_eq`): the inverse
+of $`f` on $`|K|` is again affine on every face of the image
+({name}`Geometry.SimplicialComplex.simplexwise_affine_of_leftInvOn`), and images under $`f` of
+complexes inside $`|K|` determine the complexes
+({name}`Geometry.SimplicialComplex.map_inj_of_injOn`). So a triangulation of the image polyhedron
+chosen in the target, for instance to fit it together with another polyhedron there, is pulled back
+to a subdivision of $`K` on which $`f` is still simplexwise affine.
 
 ## Main results
 
-* `Geometry.SimplicialComplex.IsSubdivision.map`: images of subdivisions are subdivisions.
-* `Geometry.SimplicialComplex.IsSubdivision.existsUnique_isSubdivision_map_eq`: every subdivision
-  of the image of `K` is the image of a unique subdivision of `K`.
+* {forward}`Geometry.SimplicialComplex.IsSubdivision.map`: images of subdivisions are subdivisions.
+* {forward}`Geometry.SimplicialComplex.IsSubdivision.existsUnique_isSubdivision_map_eq`: every
+  subdivision of the image of $`K` is the image of a unique subdivision of $`K`.
 
 ## References
 
-* C. Rourke, B. Sanderson, *Introduction to Piecewise-Linear Topology*, Springer (1972),
+* C. Rourke, B. Sanderson, _Introduction to Piecewise-Linear Topology_, Springer (1972),
   Chapter 2 (simplicial maps and triangulations of polyhedra and of piecewise-linear maps).
-* J. Munkres, *Elementary Differential Topology*, Annals of Math. Studies 54 (1966), Chapter II,
+* J. Munkres, _Elementary Differential Topology_, Annals of Math. Studies 54 (1966), Chapter II,
   Theorems 10.5–10.6 (linear isomorphisms of subdivisions, fitting together embedded complexes).
 -/
 
@@ -50,8 +54,9 @@ variable {𝕜 E F : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing
   {hf : InjOn f K.space}
   {haff : ∀ s ∈ K.faces, ∃ g : E →ᵃ[𝕜] F, EqOn f g (convexHull 𝕜 (s : Set E))}
 
-/-- **Images of subdivisions are subdivisions.** If `K'` subdivides `K`, then the image of `K'`
-under a map injective on `|K|` and affine on every face of `K` subdivides the image of `K`. -/
+/-- *Images of subdivisions are subdivisions.* If {lean}`K'` subdivides {lean}`K`, then the image of
+{lean}`K'` under a map injective on $`|K|` and affine on every face of {lean}`K` subdivides the
+image of {lean}`K`. -/
 theorem IsSubdivision.map (h : K'.IsSubdivision K) :
     (K'.map f (hf.mono h.space_eq.le)
       (simplexwise_affine_of_convexHull_subset h.exists_convexHull_subset haff)).IsSubdivision
@@ -65,10 +70,10 @@ theorem IsSubdivision.map (h : K'.IsSubdivision K) :
   rw [← hst, coe_image, ← (hg.mono hss').image_convexHull, ← hg.image_convexHull]
   exact image_mono hss'
 
-/-- **Subdivisions of an image are images of subdivisions.** Let `f` be injective on `|K|` and
-affine on every face of `K`. Every subdivision `L` of the image of `K` under `f` is the image under
-`f` of a unique subdivision `K'` of `K`, namely of the image of `L` under the inverse of `f` on
-`|K|`. -/
+/-- *Subdivisions of an image are images of subdivisions.* Let {lean}`f` be injective on $`|K|` and
+affine on every face of {lean}`K`. Every subdivision {lean}`L` of the image of {lean}`K` under
+{lean}`f` is the image under {lean}`f` of a unique subdivision $`K'` of {lean}`K`, namely of the
+image of {lean}`L` under the inverse of {lean}`f` on $`|K|`. -/
 theorem IsSubdivision.existsUnique_isSubdivision_map_eq {L : SimplicialComplex 𝕜 F}
     (hL : L.IsSubdivision (K.map f hf haff)) :
     ∃! K' : SimplicialComplex 𝕜 E, ∃ hK' : K'.IsSubdivision K,

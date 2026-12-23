@@ -14,6 +14,8 @@ import TauCeti.Analysis.Calculus.BumpFunction.Semiconcavity
 import TauCeti.Analysis.Calculus.LineDeriv.Basic
 import TauCeti.Analysis.Convex.Strong
 
+set_option doc.verso true
+
 /-!
 # Smooth concave regularization of the minimum
 
@@ -39,11 +41,11 @@ open scoped Convolution ContDiff NNReal Topology
 
 namespace Real
 
-/-- Smooth absolute value obtained from an even probability kernel of radius `δ`. -/
+/-- Smooth absolute value obtained from an even probability kernel of radius {lean}`δ`. -/
 noncomputable def regularizedAbs (δ : ℝ) (hδ : 0 < δ) : ℝ → ℝ :=
   (ContDiffBump.shrinking (c := (0 : ℝ)) hδ 0).normed volume ⋆[lsmul ℝ ℝ, volume] Norm.norm
 
-/-- The regularized absolute value at `x` averages `|x - t|` against the normalized bump. -/
+/-- The regularized absolute value at {lean}`x` averages $`|x - t|` against the normalized bump. -/
 theorem regularizedAbs_apply (δ : ℝ) (hδ : 0 < δ) (x : ℝ) :
     regularizedAbs δ hδ x = ∫ t : ℝ,
       (ContDiffBump.shrinking (c := (0 : ℝ)) hδ 0).normed volume t * |x - t| := by
@@ -168,7 +170,7 @@ theorem one_add_deriv_regularizedAbs_div_two_nonneg (δ : ℝ) (hδ : 0 < δ) (x
   div_nonneg (by
     linarith only [(abs_le.mp (abs_deriv_regularizedAbs_le_one δ hδ x)).1]) zero_le_two
 
-/-- The second derivative of `regularizedAbs` is nonnegative. -/
+/-- The second derivative of {name}`regularizedAbs` is nonnegative. -/
 theorem deriv2_regularizedAbs_nonneg (δ : ℝ) (hδ : 0 < δ) (x : ℝ) :
     0 ≤ deriv (deriv (regularizedAbs δ hδ)) x := by
   have hm := (convexOn_regularizedAbs δ hδ).monotoneOn_deriv
@@ -177,7 +179,7 @@ theorem deriv2_regularizedAbs_nonneg (δ : ℝ) (hδ : 0 < δ) (x : ℝ) :
     fun x y hxy ↦ hm (mem_univ x) (mem_univ y) hxy
   exact hmono.deriv_nonneg
 
-/-- Smooth minimum with transition width `δ`, lying below the actual minimum. -/
+/-- Smooth minimum with transition width {lean}`δ`, lying below the actual minimum. -/
 noncomputable def regularizedMin (δ : ℝ) (hδ : 0 < δ) (x y : ℝ) : ℝ :=
   (x + y - regularizedAbs δ hδ (x - y)) / 2
 
@@ -318,8 +320,8 @@ theorem concaveOn_regularizedMin (δ : ℝ) (hδ : 0 < δ) :
   nlinarith
 
 
-/-- A smooth, concave, monotone lower approximation to the minimum of `n + 1` reals,
-within `n * δ / 2` of the minimum. Each step applies `regularizedMin` to the first input
+/-- A smooth, concave, monotone lower approximation to the minimum of $`n + 1` reals, within
+$`n \cdot \delta / 2` of the minimum. Each step applies {name}`regularizedMin` to the first input
 and the regularized minimum of the remaining inputs. -/
 noncomputable def finiteRegularizedMin (δ : ℝ) (hδ : 0 < δ) :
     (n : ℕ) → (Fin (n + 1) → ℝ) → ℝ
@@ -383,7 +385,7 @@ theorem sub_le_finiteRegularizedMin (δ : ℝ) (hδ : 0 < δ) (n : ℕ)
     simp only [finiteRegularizedMin_succ, Nat.cast_succ]
     linarith
 
-/-- The total lower error from the finite minimum is at most `n * δ / 2`. -/
+/-- The total lower error from the finite minimum is at most $`n \cdot \delta / 2`. -/
 theorem iInf_sub_le_finiteRegularizedMin (δ : ℝ) (hδ : 0 < δ) (n : ℕ)
     (f : Fin (n + 1) → ℝ) :
     (⨅ i, f i) - n * δ / 2 ≤ finiteRegularizedMin δ hδ n f :=
@@ -541,7 +543,7 @@ theorem fderiv_fderiv_finiteRegularizedMin_self_nonpos (δ : ℝ) (hδ : 0 < δ)
     (Eventually.of_forall fun x ↦ hd.differentiable (by simp) x)
     ((hd.fderiv_right (m := ∞) (by simp)).differentiable (by simp) f) v
 
-/-- An input more than `2 * n * δ` above the smooth minimum has zero weight. -/
+/-- An input more than $`2 \cdot n \cdot \delta` above the smooth minimum has zero weight. -/
 theorem finiteRegularizedMinWeight_eq_zero_of_value_gap
     (δ : ℝ) (hδ : 0 < δ) (n : ℕ) (f : Fin (n + 1) → ℝ) (i : Fin (n + 1))
     (hi : finiteRegularizedMin δ hδ n f + 2 * n * δ < f i) :
@@ -592,7 +594,7 @@ theorem hasDerivAt_finiteRegularizedMin_update
     |>.comp_hasDerivAt t (hasDerivAt_update f i t)
 
 /-- Replacing a coordinate leaves the finite regularized minimum unchanged if another input
-lies more than `2 * n * δ` below both its old and new values. -/
+lies more than $`2 \cdot n \cdot \delta` below both its old and new values. -/
 theorem finiteRegularizedMin_update_eq
     (δ : ℝ) (hδ : 0 < δ) (n : ℕ) (f : Fin (n + 1) → ℝ) (i j : Fin (n + 1))
     (hji : j ≠ i) (t : ℝ)

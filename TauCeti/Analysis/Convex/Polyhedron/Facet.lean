@@ -13,6 +13,8 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import Mathlib.Order.Minimal
 import TauCeti.LinearAlgebra.Dual.Lemmas
 
+set_option doc.verso true
+
 /-!
 # Facet presentations and relative frontiers
 
@@ -21,13 +23,13 @@ in which every row defines a genuine facet. Its relative frontier is therefore
 covered by facets. This identifies the geometric boundary used by signed facet
 sums, including for unbounded and lower-dimensional polyhedra with lineality.
 
-Adapted from `Mei/Geometry/Convex/Polyhedron/Face/Facet.lean` at
+Adapted from [Mei/Geometry/Convex/Polyhedron/Face/Facet.lean][Facet] at
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`7f1e4c7714fb020473694755ad8748c8f15d0e7f` (Apache 2.0).
+[7f1e4c7714fb020473694755ad8748c8f15d0e7f][Mei-7f1e4c7] (Apache 2.0).
 
-The construction uses `Convex.exists_mem_zero_iff_forall` to obtain simultaneous
-strict inequalities and `TauCeti.vectorSpan_active_eq` to identify each facet direction.
-Its relative dimension follows from `Module.Dual.finrank_ker_inf_add_one`.
+The construction uses {name}`Convex.exists_mem_zero_iff_forall` to obtain simultaneous
+strict inequalities and {name}`TauCeti.vectorSpan_active_eq` to identify each facet direction.
+Its relative dimension follows from {name}`Module.Dual.finrank_ker_inf_add_one`.
 The selected indices belong to the input family, so their original normal and offset data are
 preserved. The thinning and active-row witnesses need neither a topology nor finite dimension.
 The continuous irredundant presentation additionally retains exposedness, without finite
@@ -37,11 +39,15 @@ is the union of its nonempty exposed facets.
 
 Near a relative interior point of a facet, the polyhedron agrees locally in its affine span
 with a single closed half-space. This local description is adapted from
-`Mei/Geometry/Convex/Polyhedron/Face/Local.lean` at commit
-`b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
+the file Mei/Geometry/Convex/Polyhedron/Face/Local.lean of the Mei project at commit
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0).
 
 General proper-exposed boundary characterizations belong to
-`TauCeti.Analysis.Convex.Polyhedron.Boundary`.
+{module}`TauCeti.Analysis.Convex.Polyhedron.Boundary`.
+
+[Facet]: https://github.com/yuma-mizuno-lean/Mei/blob/7f1e4c7714fb020473694755ad8748c8f15d0e7f/Mei/Geometry/Convex/Polyhedron/Face/Facet.lean
+[Mei-7f1e4c7]: https://github.com/yuma-mizuno-lean/Mei/tree/7f1e4c7714fb020473694755ad8748c8f15d0e7f
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section
@@ -133,10 +139,11 @@ theorem single_active_of_exterior_witness [Finite ι] (g : ι → (V →ᵃ[ℝ]
   have hgq : g j q = 0 := by simpa [hpj] using hv
   exact (hqstrict j).ne hgq
 
-/-- A finite subfamily `S` of `f` still presents `P` within its affine span. Each `j ∈ S`
-has a point of `P` where `j` is active and every other retained row in `S` is strictly negative.
-The face direction is the row kernel within the parent direction, and `vectorSpan ℝ P`
-is not contained in `(f j).linear.ker`. -/
+/-- A finite subfamily $`S` of {lean}`f` still presents {lean}`P` within its affine span. Each
+$`j \in S` has a point of {lean}`P` where $`j` is active and every other retained row in $`S` is
+strictly negative. The face direction is the row kernel within the parent direction, and
+{lean}`vectorSpan ℝ P` is not contained in {name}`LinearMap.ker` of {name}`AffineMap.linear` of
+$`f(j)`. -/
 theorem exists_irredundant_affine_subfamily [Finite ι] (f : ι → (V →ᵃ[ℝ] ℝ))
     (hf : P = {x | x ∈ affineSpan ℝ P ∧ ∀ j, f j x ≤ 0}) :
     ∃ S : Finset ι, P = {x | x ∈ affineSpan ℝ P ∧ ∀ j ∈ S, f j x ≤ 0} ∧
@@ -149,10 +156,12 @@ theorem exists_irredundant_affine_subfamily [Finite ι] (f : ι → (V →ᵃ[�
 
 variable [TopologicalSpace V]
 
-/-- A finite subfamily `S` of `f` still presents `P` within its affine span. Each `j ∈ S`
-has an exposed active face and a witness `p ∈ P` where `f j p = 0` and every other selected row
-`l ∈ S` is strictly negative. Its face direction is `vectorSpan ℝ P ⊓ (f j).toAffineMap.linear.ker`,
-and the parent direction is not contained in `(f j).toAffineMap.linear.ker`. -/
+/-- A finite subfamily $`S` of {lean}`f` still presents {lean}`P` within its affine span. Each
+$`j \in S` has an exposed active face and a witness $`p \in P` where $`f(j)(p) = 0` and every other
+selected row $`l \in S` is strictly negative. Its face direction is
+$`\operatorname{vectorSpan}(\mathbb{R}, P) \sqcap \ker(\operatorname{linear}(f(j)))`, and the parent
+direction is not contained in {name}`LinearMap.ker` of {name}`AffineMap.linear` of
+{name}`ContinuousAffineMap.toAffineMap` of $`f(j)`. -/
 theorem exists_irredundant_subfamily [Finite ι] (f : ι → (V →ᴬ[ℝ] ℝ))
     (hf : P = {x | x ∈ affineSpan ℝ P ∧ ∀ j, f j x ≤ 0}) :
     ∃ S : Finset ι, P = {x | x ∈ affineSpan ℝ P ∧ ∀ j ∈ S, f j x ≤ 0} ∧

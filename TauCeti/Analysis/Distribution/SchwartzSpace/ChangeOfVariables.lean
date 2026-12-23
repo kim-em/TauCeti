@@ -16,57 +16,64 @@ import Mathlib.Analysis.LocallyConvex.SeparatingDual
 import TauCeti.Analysis.Distribution.SchwartzSpace.Deriv
 import TauCeti.MeasureTheory.Function.Jacobian.Equiv
 import TauCeti.Topology.Algebra.Module.Determinant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pushforward of Schwartz densities along a change of variables
 
-Let `φ : E ≃ E` be a bijection of a finite-dimensional real normed space such that `φ` and `φ⁻¹`
-both have temperate growth: they are smooth and all their derivatives grow at most polynomially.
-Examples are diffeomorphisms whose derivatives of positive order, and those of their inverses, are
-bounded, and polynomial automorphisms such as the shear `(x, y) ↦ (x, y + x³)` of `ℝ²`.
+Let $`\varphi : E \simeq E` be a bijection of a finite-dimensional real normed space such that
+$`\varphi` and $`\varphi^{-1}` both have temperate growth: they are smooth and all their derivatives
+grow at most polynomially. Examples are diffeomorphisms whose derivatives of positive order, and
+those of their inverses, are bounded, and polynomial automorphisms such as the shear
+$`(x, y) \mapsto (x, y + x^3)` of $`\mathbb{R}^2`.
 
-The **pushforward** of a Schwartz function `f`, regarded as a density, is
+The *pushforward* of a Schwartz function $`f`, regarded as a density, is
 
-`(φ_* f)(y) = |det Dφ⁻¹(y)| f(φ⁻¹ y)`.
+$`(\varphi_* f)(y) = |\det D\varphi^{-1}(y)|\, f(\varphi^{-1}(y))`.
 
-It is a continuous linear map of Schwartz space (`SchwartzMap.pushforwardCLM`): composition with
-`φ⁻¹` is Mathlib's `SchwartzMap.compCLM`, and the Jacobian factor has temperate growth. By the
-change of variables formula it is the transpose of composition with `φ`:
+It is a continuous linear map of Schwartz space ({forward}`SchwartzMap.pushforwardCLM`): composition
+with $`\varphi^{-1}` is Mathlib's {name}`SchwartzMap.compCLM`, and the Jacobian factor has temperate
+growth. By the change of variables formula it is the transpose of composition with $`\varphi`:
 
-`∫ (φ_* f)(y) • u(y) dμ(y) = ∫ f(x) • u(φ x) dμ(x)`
+$`\int (\varphi_* f)(y) \bullet u(y)\, d\mu(y) = \int f(x) \bullet u(\varphi(x))\, d\mu(x)`
 
-for every function `u` and every additive Haar measure `μ`
-(`SchwartzMap.integral_pushforwardCLM_smul`). This is how tempered distributions are pulled back
-along `φ`, by transposition.
+for every function $`u` and every additive Haar measure $`\mu`
+({forward}`SchwartzMap.integral_pushforwardCLM_smul`). This is how tempered distributions are pulled
+back along $`\varphi`, by transposition.
 
-The pushforward is functorial: `(χ ∘ φ)_* = χ_* ∘ φ_*` by the chain rule for the Jacobian
-determinant (`SchwartzMap.pushforwardCLM_trans`), and the identity pushes forward to the identity
-(`SchwartzMap.pushforwardCLM_refl`). The pushforward along a translation `x ↦ x + a` is the
-translation `f ↦ f (· - a)` (`SchwartzMap.pushforwardCLM_addRight`). Multiplication by `g ∘ φ`
-before the pushforward is multiplication by `g` after it
-(`SchwartzMap.pushforwardCLM_smulLeftCLM`), and continuous real-linear maps on the values commute
-with the pushforward
-(`SchwartzMap.pushforwardCLM_postcompCLM`).
+The pushforward is functorial: $`(\chi \circ \varphi)_* = \chi_* \circ \varphi_*` by the chain rule
+for the Jacobian determinant ({forward}`SchwartzMap.pushforwardCLM_trans`), and the identity pushes
+forward to the identity ({forward}`SchwartzMap.pushforwardCLM_refl`). The pushforward along a
+translation $`x \mapsto x + a` is the translation $`f \mapsto f (\cdot - a)`
+({forward}`SchwartzMap.pushforwardCLM_addRight`). Multiplication by $`g \circ \varphi` before the
+pushforward is multiplication by $`g` after it ({forward}`SchwartzMap.pushforwardCLM_smulLeftCLM`),
+and continuous real-linear maps on the values commute with the pushforward
+({forward}`SchwartzMap.pushforwardCLM_postcompCLM`).
 
-The pushforward of a derivative is a sum of derivatives of pushforwards: for a basis `b` of `E`,
+The pushforward of a derivative is a sum of derivatives of pushforwards: for a basis $`b` of $`E`,
 
-`φ_* (∂_v f) = ∑ᵢ ∂_{bᵢ} (φ_* (cᵢ f))`, where `Dφ(x) v = ∑ᵢ cᵢ(x) bᵢ`
+$`\varphi_*(\partial_v f) = \sum_i \partial_{b_i}(\varphi_*(c_i f))`, where
+$`D\varphi(x)\, v = \sum_i c_i(x)\, b_i`
 
-(`SchwartzMap.pushforwardCLM_lineDerivOp`). This is the transpose of the chain rule
-`∂_v (u ∘ φ)(x) = ∑ᵢ cᵢ(x) (∂_{bᵢ} u)(φ x)` (`SchwartzMap.lineDerivOp_compCLM_apply`), and it gives
-the chain rule for the pullback of tempered distributions. It is proved by pairing both sides with
-test functions and integrating by parts for scalar-valued `f`; the Jacobian factor of the
-pushforward is never differentiated. Vector-valued `f` reduce to the real-valued case by applying
-continuous linear functionals to the values.
+({forward}`SchwartzMap.pushforwardCLM_lineDerivOp`). This is the transpose of the chain rule
+$`\partial_v (u \circ \varphi)(x) = \sum_i c_i(x)\, (\partial_{b_i} u)(\varphi(x))`
+({forward}`SchwartzMap.lineDerivOp_compCLM_apply`), and it gives the chain rule for the pullback of
+tempered distributions. It is proved by pairing both sides with test functions and integrating by
+parts for scalar-valued $`f`; the Jacobian factor of the pushforward is never differentiated.
+Vector-valued $`f` reduce to the real-valued case by applying continuous linear functionals to the
+values.
 
-Composition with `φ` is also the transpose of the pushforward for the sesquilinear `L²` pairing,
-`∫ ⟪w ∘ φ, v⟫ dμ = ∫ ⟪w, φ_* v⟫ dμ` (`SchwartzMap.integral_inner_compCLM_eq`), an input of the
-Sobolev estimates for changes of variables in
-`TauCeti.Analysis.Sobolev.BesselPotential.ChangeOfVariables`.
+Composition with $`\varphi` is also the transpose of the pushforward for the sesquilinear $`L^2`
+pairing,
+$`\int \langle w \circ \varphi, v \rangle\, d\mu = \int \langle w, \varphi_* v \rangle\, d\mu`
+({forward}`SchwartzMap.integral_inner_compCLM_eq`), an input of the Sobolev estimates for changes of
+variables in {module -checked}`TauCeti.Analysis.Sobolev.BesselPotential.ChangeOfVariables`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, §6.1 and §7.1.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, §6.1 and §7.1.
 -/
 
 public noncomputable section
@@ -80,10 +87,11 @@ variable (𝕜 : Type*) {E F : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [Norm
   [FiniteDimensional ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedSpace 𝕜 F]
   {φ : E ≃ E}
 
-/-- The **pushforward of Schwartz densities** along a bijection `φ` such that `φ` and `φ⁻¹` have
-temperate growth: `(φ_* f)(y) = |det Dφ⁻¹(y)| f(φ⁻¹ y)`, as a continuous linear map of Schwartz
-space. It is the transpose of composition with `φ`
-(`SchwartzMap.integral_pushforwardCLM_smul`). -/
+/-- The *pushforward of Schwartz densities* along a bijection {lean}`φ` such that {lean}`φ` and
+$`\varphi^{-1}` have temperate growth:
+$`(\varphi_* f)(y) = |\det D\varphi^{-1}(y)|\, f(\varphi^{-1}(y))`, as a continuous linear map of
+Schwartz space. It is the transpose of composition with {lean}`φ`
+({forward}`SchwartzMap.integral_pushforwardCLM_smul`). -/
 def pushforwardCLM (φ : E ≃ E) (hφ : (φ : E → E).HasTemperateGrowth)
     (hψ : (φ.symm : E → E).HasTemperateGrowth) : 𝓢(E, F) →L[𝕜] 𝓢(E, F) :=
   smulLeftCLM F (fun y ↦ ((|(fderiv ℝ φ.symm y).det| : ℝ) : 𝕜)) ∘L
@@ -98,9 +106,10 @@ theorem pushforwardCLM_apply (hφ : (φ : E → E).HasTemperateGrowth)
       ((RCLike.hasTemperateGrowth_ofReal 𝕜).comp (hφ.abs_det_fderiv_symm hψ)), compCLM_apply,
     Function.comp_apply]
 
-/-- **The pushforward is the transpose of composition.** For every function `u` and every
-additive Haar measure `μ`, `∫ (φ_* f)(y) • u(y) dμ(y) = ∫ f(x) • u(φ x) dμ(x)`. No integrability
-is needed: both sides are the two sides of the change of variables formula. -/
+/-- *The pushforward is the transpose of composition.* For every function {lean}`u` and every
+additive Haar measure {lean}`μ`,
+$`\int (\varphi_* f)(y) \bullet u(y)\, d\mu(y) = \int f(x) \bullet u(\varphi(x))\, d\mu(x)`. No
+integrability is needed: both sides are the two sides of the change of variables formula. -/
 theorem integral_pushforwardCLM_smul {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     [NormedSpace 𝕜 G] [IsScalarTower ℝ 𝕜 G] [MeasurableSpace E] [BorelSpace E] (μ : Measure E)
     [μ.IsAddHaarMeasure] (hφ : (φ : E → E).HasTemperateGrowth)
@@ -114,9 +123,11 @@ theorem integral_pushforwardCLM_smul {G : Type*} [NormedAddCommGroup G] [NormedS
   rw [pushforwardCLM_apply, smul_assoc, RCLike.real_smul_eq_coe_smul (K := 𝕜)]
 
 open scoped InnerProductSpace in
-/-- **Composition with `φ` is the transpose of the pushforward of densities** for the `L²` pairing:
-`∫ ⟪w ∘ φ, v⟫ dμ = ∫ ⟪w, φ_* v⟫ dμ` for every additive Haar measure `μ`, where
-`(φ_* v)(y) = |det Dφ⁻¹(y)| v(φ⁻¹ y)`. -/
+/-- *Composition with {lean}`φ` is the transpose of the pushforward of densities* for the $`L^2`
+pairing:
+$`\int \langle w \circ \varphi, v \rangle\, d\mu = \int \langle w, \varphi_* v \rangle\, d\mu` for
+every additive Haar measure {lean}`μ`, where
+$`(\varphi_* v)(y) = |\det D\varphi^{-1}(y)|\, v(\varphi^{-1}(y))`. -/
 theorem integral_inner_compCLM_eq {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F]
     [MeasurableSpace E] [BorelSpace E] (μ : Measure E) [μ.IsAddHaarMeasure]
     (hφ : (φ : E → E).HasTemperateGrowth) (hψ : (φ.symm : E → E).HasTemperateGrowth)
@@ -129,8 +140,8 @@ theorem integral_inner_compCLM_eq {F : Type*} [NormedAddCommGroup F] [InnerProdu
   simp only [compCLM_apply, Function.comp_apply, pushforwardCLM_apply, inner_smul_right, hcv,
     RCLike.real_smul_eq_coe_mul (K := ℂ)]
 
-/-- **Functoriality of the pushforward**: `(χ ∘ φ)_* = χ_* ∘ φ_*`, by the chain rule for the
-Jacobian determinant. -/
+/-- *Functoriality of the pushforward*: $`(\chi \circ \varphi)_* = \chi_* \circ \varphi_*`, by the
+chain rule for the Jacobian determinant. -/
 theorem pushforwardCLM_trans {χ : E ≃ E} (hφ : (φ : E → E).HasTemperateGrowth)
     (hψ : (φ.symm : E → E).HasTemperateGrowth) (hχ : (χ : E → E).HasTemperateGrowth)
     (hχs : (χ.symm : E → E).HasTemperateGrowth) (h₁ : (φ.trans χ : E → E).HasTemperateGrowth)
@@ -152,8 +163,8 @@ theorem pushforwardCLM_refl (h₁ : (Equiv.refl E : E → E).HasTemperateGrowth)
   ext f y
   simp
 
-/-- **The pushforward along a translation is a translation**: pushing a Schwartz function `f`
-forward along `x ↦ x + a`, whose Jacobian determinant is one, gives `f (· - a)`. -/
+/-- *The pushforward along a translation is a translation*: pushing a Schwartz function {lean}`f`
+forward along $`x \mapsto x + a`, whose Jacobian determinant is one, gives $`f (\cdot - a)`. -/
 @[simp]
 theorem pushforwardCLM_addRight (a : E) (hφ : (Equiv.addRight a : E → E).HasTemperateGrowth)
     (hψ : ((Equiv.addRight a).symm : E → E).HasTemperateGrowth) (f : 𝓢(E, F)) :
@@ -165,8 +176,8 @@ theorem pushforwardCLM_addRight (a : E) (hφ : (Equiv.addRight a : E → E).HasT
     LinearMap.det_id]
   simp [sub_eq_add_neg]
 
-/-- Multiplying by `g ∘ φ` and then pushing forward along `φ` is pushing forward and then
-multiplying by `g`. -/
+/-- Multiplying by $`g \circ \varphi` and then pushing forward along {lean}`φ` is pushing forward
+and then multiplying by {lean}`g`. -/
 theorem pushforwardCLM_smulLeftCLM (hφ : (φ : E → E).HasTemperateGrowth)
     (hψ : (φ.symm : E → E).HasTemperateGrowth) {g : E → 𝕜} (hg : g.HasTemperateGrowth)
     (f : 𝓢(E, F)) :
@@ -192,8 +203,9 @@ section LineDeriv
 variable {ι : Type*} [Fintype ι]
 
 omit [FiniteDimensional ℝ E] in
-/-- **The chain rule for composition with `φ`.** If `Dφ(x) v = ∑ᵢ cᵢ(x) bᵢ` in a basis `b`, then
-`∂_v (u ∘ φ)(x) = ∑ᵢ cᵢ(x) (∂_{bᵢ} u)(φ x)`. -/
+/-- *The chain rule for composition with {lean}`φ`.* If $`D\varphi(x)\, v = \sum_i c_i(x)\, b_i` in
+a basis {lean}`b`, then
+$`\partial_v (u \circ \varphi)(x) = \sum_i c_i(x)\, (\partial_{b_i} u)(\varphi(x))`. -/
 theorem lineDerivOp_compCLM_apply [IsScalarTower ℝ 𝕜 F] (b : Module.Basis ι ℝ E)
     (hφ : (φ : E → E).HasTemperateGrowth) (hψ : (φ.symm : E → E).HasTemperateGrowth)
     (u : 𝓢(E, F)) (v x : E) :
@@ -208,8 +220,9 @@ theorem lineDerivOp_compCLM_apply [IsScalarTower ℝ 𝕜 F] (b : Module.Basis �
       simp only [map_sum, map_smul, RCLike.real_smul_eq_coe_smul (K := 𝕜),
         lineDerivOp_apply_eq_fderiv]
 
-/-- The pushforward formula for a derivative, paired with a Schwartz function `u`: both sides are
-`-∫ f x ∂_v (u ∘ φ)(x) dx` after the change of variables and integration by parts. -/
+/-- The pushforward formula for a derivative, paired with a Schwartz function {lean}`u`: both sides
+are $`-\int f(x)\, \partial_v (u \circ \varphi)(x)\, dx` after the change of variables and
+integration by parts. -/
 private theorem integral_pushforwardCLM_lineDerivOp_mul [MeasurableSpace E] [BorelSpace E]
     (μ : Measure E) [μ.IsAddHaarMeasure] (b : Module.Basis ι ℝ E)
     (hφ : (φ : E → E).HasTemperateGrowth) (hψ : (φ.symm : E → E).HasTemperateGrowth)
@@ -251,8 +264,8 @@ private theorem integral_pushforwardCLM_lineDerivOp_mul [MeasurableSpace E] [Bor
             u.continuous.aestronglyMeasurable (c := SchwartzMap.seminorm ℝ 0 0 u)
             (.of_forall fun x ↦ norm_le_seminorm ℝ _ _)
 
-/-- The scalar case of `SchwartzMap.pushforwardCLM_lineDerivOp`, proved by pairing with test
-functions. -/
+/-- The scalar case of {forward}`SchwartzMap.pushforwardCLM_lineDerivOp`, proved by pairing with
+test functions. -/
 private theorem pushforwardCLM_lineDerivOp_scalar (b : Module.Basis ι ℝ E)
     (hφ : (φ : E → E).HasTemperateGrowth) (hψ : (φ.symm : E → E).HasTemperateGrowth)
     (f : 𝓢(E, 𝕜)) (v : E) :
@@ -276,11 +289,13 @@ private theorem pushforwardCLM_lineDerivOp_scalar (b : Module.Basis ι ℝ E)
   ext x
   exact congrFun ((Continuous.ae_eq_iff_eq _ A.continuous B.continuous).1 hae) x
 
-/-- **The pushforward of a derivative.** If `Dφ(x) v = ∑ᵢ cᵢ(x) bᵢ` in a basis `b`, then
+/-- *The pushforward of a derivative.* If $`D\varphi(x)\, v = \sum_i c_i(x)\, b_i` in a basis
+{lean}`b`, then
 
-`φ_* (∂_v f) = ∑ᵢ ∂_{bᵢ} (φ_* (cᵢ f))`.
+$`\varphi_*(\partial_v f) = \sum_i \partial_{b_i}(\varphi_*(c_i f))`.
 
-This is the transpose of the chain rule `∂_v (u ∘ φ)(x) = ∑ᵢ cᵢ(x) (∂_{bᵢ} u)(φ x)`. -/
+This is the transpose of the chain rule
+$`\partial_v (u \circ \varphi)(x) = \sum_i c_i(x)\, (\partial_{b_i} u)(\varphi(x))`. -/
 theorem pushforwardCLM_lineDerivOp [IsScalarTower ℝ 𝕜 F] (b : Module.Basis ι ℝ E)
     (hφ : (φ : E → E).HasTemperateGrowth) (hψ : (φ.symm : E → E).HasTemperateGrowth)
     (f : 𝓢(E, F)) (v : E) :

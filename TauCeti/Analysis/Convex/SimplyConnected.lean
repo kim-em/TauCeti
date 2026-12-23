@@ -6,22 +6,27 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simple connectivity of convex sets
 
-Nonempty star-convex subsets of a topological additive commutative monoid equipped with a
-continuous `MulActionWithZero` of `ℝ` (in particular, any real topological vector space) are
+Nonempty star-convex subsets of a topological additive commutative monoid equipped with a continuous
+{name}`MulActionWithZero` of $`\mathbb{R}` (in particular, any real topological vector space) are
 simply connected. In particular, this applies to nonempty convex subsets.
 
-The straight-line contraction generalizes Mathlib's `StarConvex.contractibleSpace` (which assumes
-`AddCommGroup E` and `Module ℝ E`) by requiring only `AddCommMonoid E` and `MulActionWithZero ℝ E`,
-matching `Mathlib.Analysis.Convex.Segment`.
+The straight-line contraction generalizes Mathlib's
+{name (scope := "Mathlib.Analysis.Convex.Contractible")}`StarConvex.contractibleSpace` (which
+assumes {forward_lean}`AddCommGroup E` and a {name}`Module` structure over $`\mathbb{R}`) by
+requiring only {forward_lean}`AddCommMonoid E` and a {name}`MulActionWithZero` of $`\mathbb{R}`,
+matching {module}`Mathlib.Analysis.Convex.Segment`.
 
 ## Main declarations
 
-* `StarConvex.isSimplyConnected`: a nonempty star-convex subset is simply connected.
-* `Convex.isSimplyConnected`: a nonempty convex subset is simply connected.
+* {forward}`StarConvex.isSimplyConnected`: a nonempty star-convex subset is simply connected.
+* {forward}`Convex.isSimplyConnected`: a nonempty convex subset is simply connected.
 -/
 
 public section
@@ -30,7 +35,8 @@ variable {E : Type*} [AddCommMonoid E] [MulActionWithZero ℝ E] [TopologicalSpa
   [ContinuousAdd E] [ContinuousSMul ℝ E] {s : Set E}
 
 /-- A nonempty star-convex subset of a topological additive commutative monoid with a continuous
-`MulActionWithZero` of `ℝ` (in particular, a real topological vector space) is simply connected. -/
+{name}`MulActionWithZero` of $`\mathbb{R}` (in particular, a real topological vector space) is
+simply connected. -/
 protected theorem StarConvex.isSimplyConnected {x : E} (h : StarConvex ℝ x s) (hne : s.Nonempty) :
     IsSimplyConnected s := by
   obtain ⟨y, hy⟩ := hne
@@ -43,7 +49,8 @@ protected theorem StarConvex.isSimplyConnected {x : E} (h : StarConvex ℝ x s) 
   exact SimplyConnectedSpace.ofContractible s
 
 /-- A nonempty convex subset of a topological additive commutative monoid with a continuous
-`MulActionWithZero` of `ℝ` (in particular, a real topological vector space) is simply connected. -/
+{name}`MulActionWithZero` of $`\mathbb{R}` (in particular, a real topological vector space) is
+simply connected. -/
 protected theorem Convex.isSimplyConnected (hs : Convex ℝ s) (hne : s.Nonempty) :
     IsSimplyConnected s :=
   let ⟨_, hx⟩ := hne

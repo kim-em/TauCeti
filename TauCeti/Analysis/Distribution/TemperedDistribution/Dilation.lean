@@ -8,45 +8,54 @@ module
 public import Mathlib.Analysis.Distribution.TemperedDistribution
 public import TauCeti.Analysis.Distribution.SchwartzSpace.Dilation
 public import TauCeti.MeasureTheory.Measure.Haar.DistribChar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dilation action on tempered distributions
 
-Let `G` be a commutative group acting continuously and `ℝ`-linearly on a real normed space `E`,
-for instance the units of `ℝ` or `ℂ` acting on a normed space over it. Then `G` acts on Schwartz
-functions by `r(a) f (x) = f (a • x)` (`SchwartzMap.compSMulCLM`). The **contragredient action**
-on tempered distributions is the transpose of `r(a⁻¹)`,
+Let $`G` be a commutative group acting continuously and $`\mathbb{R}`-linearly on a real normed
+space $`E`, for instance the units of $`\mathbb{R}` or $`\mathbb{C}` acting on a normed space over
+it. Then $`G` acts on Schwartz functions by $`r(a) f (x) = f (a \cdot x)`
+({name}`SchwartzMap.compSMulCLM`). The *contragredient action* on tempered distributions is the
+transpose of $`r(a^{-1})`,
 
-`⟨r'(a) T, f⟩ = ⟨T, r(a⁻¹) f⟩`,
+$`\langle r'(a) T, f\rangle = \langle T, r(a^{-1}) f\rangle`,
 
-a homomorphism from `G` to the monoid of continuous linear endomorphisms of `𝓢'(E, F)`
-(`TemperedDistribution.contragredientSMul`). The inverse makes `r'` a homomorphism rather than an
-antihomomorphism, and is the normalization under which, for a quasi-character `ω` of `Fˣ`, the
-distribution `f ↦ ∫ f(x) ω(x) d^×x` satisfies `r'(a) T = ω(a) T`: these eigendistributions are
-the subject of Tate's local theory.
+a homomorphism from $`G` to the monoid of continuous linear endomorphisms of $`\mathcal{S}'(E, F)`
+({forward}`TemperedDistribution.contragredientSMul`). The inverse makes $`r'` a homomorphism rather
+than an antihomomorphism, and is the normalization under which, for a quasi-character $`\omega` of
+$`F^x`, the distribution $`f \mapsto \int f(x) \omega(x) \, d^\times x` satisfies
+$`r'(a) T = \omega(a) T`: these eigendistributions are the subject of Tate's local theory.
 
-The action fixes the Dirac distribution at the origin, and moves the Dirac distribution at `x` to
-the one at `a⁻¹ • x` (`TemperedDistribution.contragredientSMul_delta`). On the distribution defined
-by a Schwartz function `g` and an additive Haar measure it is the dilation `r(a) g`, multiplied by
-the factor `distribHaarChar E a` by which `a` scales Haar measure
-(`TemperedDistribution.contragredientSMul_toTemperedDistributionCLM`). Unlike the pullback
-`TemperedDistribution.compCLM`, which extends composition of functions with a change of variables
-and therefore carries the Jacobian, `r'` is the plain transpose.
+The action fixes the Dirac distribution at the origin, and moves the Dirac distribution at $`x` to
+the one at $`a^{-1} \cdot x` ({forward}`TemperedDistribution.contragredientSMul_delta`). On the
+distribution defined by a Schwartz function $`g` and an additive Haar measure it is the dilation
+$`r(a) g`, multiplied by the factor $`\operatorname{distribHaarChar}(E, a)` by which $`a` scales
+Haar measure ({forward}`TemperedDistribution.contragredientSMul_toTemperedDistributionCLM`). Unlike
+the pullback
+{name (scope := "TauCeti.Analysis.Distribution.TemperedDistribution.ChangeOfVariables")}`TemperedDistribution.compCLM`,
+which extends composition of functions with a change of variables and therefore carries the
+Jacobian, $`r'` is the plain transpose.
 
 ## Main definitions
 
-* `TemperedDistribution.contragredientSMul`: the action `⟨r'(a) T, f⟩ = ⟨T, r(a⁻¹) f⟩`.
+* {forward}`TemperedDistribution.contragredientSMul`: the action
+  $`\langle r'(a) T, f\rangle = \langle T, r(a^{-1}) f\rangle`.
 
 ## Main results
 
-* `TemperedDistribution.contragredientSMul_delta`: `r'(a) δₓ = δ_{a⁻¹ • x}`, so `r'(a) δ₀ = δ₀`.
-* `TemperedDistribution.contragredientSMul_toTemperedDistributionCLM`: on the distribution of a
-  Schwartz function `g`, `r'(a) g = |a| • r(a) g` with `|a| = distribHaarChar E a`.
+* {forward}`TemperedDistribution.contragredientSMul_delta`:
+  $`r'(a) \delta_x = \delta_{a^{-1} \cdot x}`, so $`r'(a) \delta_0 = \delta_0`.
+* {forward}`TemperedDistribution.contragredientSMul_toTemperedDistributionCLM`: on the distribution
+  of a Schwartz function $`g`, $`r'(a) g = |a| \cdot r(a) g` with
+  $`|a| = \operatorname{distribHaarChar}(E, a)`.
 
 ## References
 
-* J. Tate, *Fourier analysis in number fields and Hecke's zeta-functions*, §2.2.
-* S. S. Kudla, *Tate's thesis*, in *An introduction to the Langlands program*, §3.
+* J. Tate, _Fourier analysis in number fields and Hecke's zeta-functions_, §2.2.
+* S. S. Kudla, _Tate's thesis_, in _An introduction to the Langlands program_, §3.
 -/
 
 public noncomputable section
@@ -64,8 +73,9 @@ section TVS
 variable (F : Type*) [AddCommGroup F] [Module ℂ F] [TopologicalSpace F] [IsTopologicalAddGroup F]
   [ContinuousConstSMul ℂ F]
 
-/-- The **contragredient dilation action** of `G` on tempered distributions,
-`⟨r'(a) T, f⟩ = ⟨T, r(a⁻¹) f⟩`, where `r(a) f = f (a • ·)` is `SchwartzMap.compSMulCLM`. -/
+/-- The *contragredient dilation action* of {lean}`G` on tempered distributions,
+$`\langle r'(a) T, f\rangle = \langle T, r(a^{-1}) f\rangle`, where $`r(a) f = f (a \cdot \cdot)` is
+{name}`SchwartzMap.compSMulCLM`. -/
 def contragredientSMul : G →* (𝓢'(E, F) →L[ℂ] 𝓢'(E, F)) where
   toFun a := PointwiseConvergenceCLM.precomp F (SchwartzMap.compSMulCLM ℂ a⁻¹)
   -- Evaluating a precomposition on the type synonym `→Lₚₜ` is definitional; the
@@ -81,7 +91,8 @@ def contragredientSMul : G →* (𝓢'(E, F) →L[ℂ] 𝓢'(E, F)) where
 
 variable {F}
 
-/-- The contragredient action evaluates as `⟨r'(a) T, f⟩ = ⟨T, r(a⁻¹) f⟩`. -/
+/-- The contragredient action evaluates as
+$`\langle r'(a) T, f\rangle = \langle T, r(a^{-1}) f\rangle`. -/
 @[simp]
 theorem contragredientSMul_apply_apply (a : G) (T : 𝓢'(E, F)) (f : 𝓢(E, ℂ)) :
     contragredientSMul F a T f = T (SchwartzMap.compSMulCLM ℂ a⁻¹ f) :=
@@ -89,8 +100,8 @@ theorem contragredientSMul_apply_apply (a : G) (T : 𝓢'(E, F)) (f : 𝓢(E, �
 
 end TVS
 
-/-- The contragredient action moves the Dirac distribution at `x` to the one at `a⁻¹ • x`. In
-particular it fixes the Dirac distribution at the origin. -/
+/-- The contragredient action moves the Dirac distribution at {lean}`x` to the one at
+$`a^{-1} \cdot x`. In particular it fixes the Dirac distribution at the origin. -/
 @[simp]
 theorem contragredientSMul_delta (a : G) (x : E) :
     contragredientSMul ℂ a (delta x) = delta (a⁻¹ • x) := by
@@ -100,9 +111,9 @@ theorem contragredientSMul_delta (a : G) (x : E) :
 variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
 
-/-- On the tempered distribution `f ↦ ∫ f • g ∂μ` of a Schwartz function `g` and an additive Haar
-measure `μ`, the contragredient action is dilation of `g` times the module of `a`:
-`r'(a) g = distribHaarChar E a • r(a) g`. -/
+/-- On the tempered distribution $`f \mapsto \int f \cdot g \, d\mu` of a Schwartz function
+{lean}`g` and an additive Haar measure {lean}`μ`, the contragredient action is dilation of {lean}`g`
+times the module of {lean}`a`: $`r'(a) g = \operatorname{distribHaarChar}(E, a) \cdot r(a) g`. -/
 theorem contragredientSMul_toTemperedDistributionCLM (μ : Measure E) [μ.IsAddHaarMeasure]
     (a : G) (g : 𝓢(E, F)) :
     contragredientSMul F a (SchwartzMap.toTemperedDistributionCLM E F μ g) =

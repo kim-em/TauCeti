@@ -10,30 +10,34 @@ public import Mathlib.Topology.Algebra.Monoid.Defs
 public import Mathlib.Topology.Order.Compact
 public import TauCeti.Geometry.Convex.ConvexSpace.Defs
 import Mathlib.Topology.Algebra.Monoid
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The relative boundary and open part of the standard simplex
 
-The relative boundary `TauCeti.stdSimplexBoundary R ι` of the standard simplex consists of the
-weight vectors of `Convexity.StdSimplex R ι` with some vanishing coordinate. Every other point of
-the simplex has all coordinates positive (`TauCeti.openStdSimplex R ι`), while the points with a
-single coordinate `i` vanishing and all remaining coordinates positive form the `i`-th open facet
-`TauCeti.openStdSimplexFacet R i`. For finitely many vertices, over an ordered additive monoid with
-one, continuous addition, closed points and compact closed intervals, such as `ℝ`, the relative
-boundary is compact.
+The relative boundary {forward}`TauCeti.stdSimplexBoundary` (of $`R` and $`ι`) of the standard
+simplex consists of the weight vectors of {name}`Convexity.StdSimplex` (of $`R` and $`ι`) with some
+vanishing coordinate. Every other point of the simplex has all coordinates positive
+({forward}`TauCeti.openStdSimplex` of $`R` and $`ι`), while the points with a single coordinate
+$`i` vanishing and all remaining coordinates positive form the $`i`-th open facet
+{forward}`TauCeti.openStdSimplexFacet` of $`R` and $`i`. For finitely many vertices, over an ordered
+additive monoid with one, continuous addition, closed points and compact closed intervals, such as
+$`\mathbb{R}`, the relative boundary is compact.
 
 ## Main results
 
-* `TauCeti.stdSimplexBoundary`: the relative boundary of the standard simplex.
-* `TauCeti.mem_stdSimplexBoundary_or_forall_pos`: a point of the standard simplex lies on its
-  relative boundary or has all coordinates positive.
-* `TauCeti.isCompact_stdSimplexBoundary`: the relative boundary is compact.
-* `TauCeti.openStdSimplex`, `TauCeti.openStdSimplexFacet`: the open standard simplex (positive
-  weights) and its open facets (one vanishing coordinate, all others positive).
-* `TauCeti.mem_openStdSimplex_iff_sum_eq_one`: for finitely many coordinates, the open standard
-  simplex consists of the vectors with positive coordinates summing to one.
-* `TauCeti.isOpen_preimage_openStdSimplex`: for finitely many vertices, the points of the standard
-  simplex with positive weights form an open subset of it.
+* {forward}`TauCeti.stdSimplexBoundary`: the relative boundary of the standard simplex.
+* {forward}`TauCeti.mem_stdSimplexBoundary_or_forall_pos`: a point of the standard simplex lies on
+  its relative boundary or has all coordinates positive.
+* {forward}`TauCeti.isCompact_stdSimplexBoundary`: the relative boundary is compact.
+* {forward}`TauCeti.openStdSimplex`, {forward}`TauCeti.openStdSimplexFacet`: the open standard
+  simplex (positive weights) and its open facets (one vanishing coordinate, all others positive).
+* {forward}`TauCeti.mem_openStdSimplex_iff_sum_eq_one`: for finitely many coordinates, the open
+  standard simplex consists of the vectors with positive coordinates summing to one.
+* {forward}`TauCeti.isOpen_preimage_openStdSimplex`: for finitely many vertices, the points of the
+  standard simplex with positive weights form an open subset of it.
 -/
 
 public section
@@ -78,7 +82,8 @@ theorem mem_stdSimplexBoundary_or_forall_pos [PartialOrder R] [AddCommMonoid R] 
     h (mem_stdSimplexBoundary.mpr ⟨mem_range_self s, i, h0⟩)
 
 /-- The relative boundary of the standard simplex over an ordered additive monoid with one,
-continuous addition, closed points and compact closed intervals, such as `ℝ`, is compact. -/
+continuous addition, closed points and compact closed intervals, such as $`\mathbb{R}`, is compact.
+-/
 theorem isCompact_stdSimplexBoundary [Finite ι] [PartialOrder R] [AddCommMonoid R] [One R]
     [IsOrderedAddMonoid R] [TopologicalSpace R] [ContinuousAdd R] [CompactIccSpace R]
     [T1Space R] :
@@ -101,8 +106,8 @@ theorem isCompact_stdSimplexBoundary [Finite ι] [PartialOrder R] [AddCommMonoid
     exact ⟨⟨h0, h1⟩, hz⟩
 
 variable (R ι) in
-/-- The open standard simplex over `R` on index type `ι`: the weight vectors of
-`Convexity.StdSimplex R ι` with all coordinates strictly positive. -/
+/-- The open standard simplex over {lean}`R` on index type {lean}`ι`: the weight vectors of
+{lean}`Convexity.StdSimplex R ι` with all coordinates strictly positive. -/
 def openStdSimplex [Preorder R] [AddCommMonoid R] [One R] : Set (ι → R) :=
   {x ∈ range fun s : StdSimplex R ι => ⇑s.weights | ∀ i, 0 < x i}
 
@@ -118,22 +123,22 @@ theorem openStdSimplex_subset [Preorder R] [AddCommMonoid R] [One R] :
   fun _ hx => (mem_openStdSimplex_iff.mp hx).1
 
 /-- For finitely many coordinates, a vector lies in the open standard simplex if and only if its
-coordinates are positive and sum to one. For a finite index type, `simp` uses this form rather
-than the general `mem_openStdSimplex_iff`. -/
+coordinates are positive and sum to one. For a finite index type, {tactic}`simp` uses this form
+rather than the general {name}`mem_openStdSimplex_iff`. -/
 @[simp high]
 theorem mem_openStdSimplex_iff_sum_eq_one [Fintype ι] [Preorder R] [AddCommMonoid R] [One R]
     {x : ι → R} : x ∈ openStdSimplex R ι ↔ (∀ i, 0 < x i) ∧ ∑ i, x i = 1 := by
   rw [mem_openStdSimplex_iff, StdSimplex.mem_range_toFun_comp_weights_iff]
   exact ⟨fun ⟨⟨_, h1⟩, h⟩ => ⟨h, h1⟩, fun ⟨h, h1⟩ => ⟨⟨fun i => (h i).le, h1⟩, h⟩⟩
 
-/-- When `1 ≠ 0`, the open standard simplex on an empty index type is empty. -/
+/-- When $`1 \ne 0`, the open standard simplex on an empty index type is empty. -/
 @[simp]
 theorem openStdSimplex_of_isEmpty [Preorder R] [AddCommMonoid R] [One R] [NeZero (1 : R)]
     [IsEmpty ι] : openStdSimplex R ι = ∅ :=
   subset_empty_iff.1
     (openStdSimplex_subset.trans StdSimplex.range_toFun_comp_weights_of_isEmpty.subset)
 
-/-- On a one-element index type, when `0 < 1`, the open standard simplex consists of the single
+/-- On a one-element index type, when $`0 < 1`, the open standard simplex consists of the single
 constant-one weight vector. -/
 @[simp]
 theorem openStdSimplex_of_unique [PartialOrder R] [AddCommMonoid R] [One R] [ZeroLEOneClass R]
@@ -158,13 +163,13 @@ theorem isOpen_preimage_openStdSimplex [Finite ι] [Ring R] [LinearOrder R] [IsS
     isOpen_lt continuous_const (StdSimplex.continuous_weights_apply R i)
 
 variable (R) in
-/-- The `i`-th open facet of the standard simplex over `R`: the weight vectors of
-`Convexity.StdSimplex R ι` whose `i`-th coordinate vanishes and whose remaining coordinates are
-strictly positive. -/
+/-- The {lean}`i`-th open facet of the standard simplex over {lean}`R`: the weight vectors of
+{lean}`Convexity.StdSimplex R ι` whose {lean}`i`-th coordinate vanishes and whose remaining
+coordinates are strictly positive. -/
 def openStdSimplexFacet [Preorder R] [AddCommMonoid R] [One R] (i : ι) : Set (ι → R) :=
   {y ∈ range fun s : StdSimplex R ι => ⇑s.weights | y i = 0 ∧ ∀ j ≠ i, 0 < y j}
 
-/-- Membership in the `i`-th open facet of the standard simplex. -/
+/-- Membership in the {lean}`i`-th open facet of the standard simplex. -/
 @[simp]
 theorem mem_openStdSimplexFacet_iff [Preorder R] [AddCommMonoid R] [One R] {i : ι} {y : ι → R} :
     y ∈ openStdSimplexFacet R i ↔

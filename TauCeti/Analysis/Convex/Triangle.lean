@@ -10,6 +10,8 @@ import Mathlib.Analysis.Convex.Between
 public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
 import TauCeti.LinearAlgebra.Dimension.Submodule
 
+set_option doc.verso true
+
 /-!
 # Transversality from the edges of a triangle
 
@@ -18,10 +20,13 @@ unless the direction of the triangle complements the subspace. The quotient by t
 subspace reduces the noncomplementary case to the convex hull of three collinear
 points. The result also applies to degenerate triangles.
 
-This is the triangle-edge principle from `Mei/Geometry/Affine/Triangle/Transverse.lean`
+This is the triangle-edge principle from [Mei/Geometry/Affine/Triangle/Transverse.lean][Transverse]
 in [Mei](https://github.com/yuma-mizuno-lean/Mei) at commit
-`b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0).
 Original copyright (c) 2026 Mei contributors. Original author: Codex.
+
+[Transverse]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Affine/Triangle/Transverse.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section

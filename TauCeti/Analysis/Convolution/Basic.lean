@@ -13,135 +13,154 @@ import Mathlib.MeasureTheory.Group.Integral
 import Mathlib.MeasureTheory.Integral.Prod
 import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Group.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convolution existence and continuous linear maps
 
 An essentially bounded function convolves with an integrable function at every point of a
 measurable additive group with a measure invariant under left translations and negation
-(`MeasureTheory.convolutionExists_of_ae_norm_le_of_integrable` and
-`MeasureTheory.convolutionExists_of_integrable_of_ae_norm_le`). No topology on the group or
-sigma-finiteness of the measure is required. For Hölder conjugate exponents `p` and `q`, the
-convolution of `f ∈ Lᵖ` with `g ∈ L^q` is bounded. For two integrable fields and an
+({forward}`MeasureTheory.convolutionExists_of_ae_norm_le_of_integrable` and
+{forward}`MeasureTheory.convolutionExists_of_integrable_of_ae_norm_le`). No topology on the group or
+sigma-finiteness of the measure is required. For Hölder conjugate exponents $`p` and $`q`, the
+convolution of $`f \in L^p` with $`g \in L^q` is bounded. For two integrable fields and an
 essentially bounded function, convolution along compatible bilinear maps is associative at every
 point; this associativity statement requires only right-translation invariance and
 s-finiteness.
 
-A continuous linear map `L : F →L[𝕜] F'` between Banach spaces commutes with
-convolution against a scalar kernel `ρ : G → 𝕜`: `ρ ⋆ (L ∘ f) = L (ρ ⋆ f)` at every point where
-`ρ ⋆ f` exists (`ContinuousLinearMap.convolution_lsmul_comp_comm`). This is the convolution form
-of `ContinuousLinearMap.integral_comp_comm`. It lets a mollification be moved through a continuous
-linear map, for instance to mollify the image of a function in a dual space.
+A continuous linear map $`L` from $`F` to $`F'` between Banach spaces commutes with convolution
+against a scalar kernel $`\rho : G \to \mathbb{k}`: $`\rho \star (L \circ f) = L(\rho \star f)` at
+every point where $`\rho \star f` exists
+({forward}`ContinuousLinearMap.convolution_lsmul_comp_comm`). This is the convolution form of
+{name}`ContinuousLinearMap.integral_comp_comm`. It lets a mollification be moved through a
+continuous linear map, for instance to mollify the image of a function in a dual space.
 
-Mollification by a nonnegative real kernel `ρ` of integral `1` supported in `ball 0 R` preserves
-one-sided bounds: a lower (upper) bound on `g` over `ball x₀ R` is a lower (upper) bound on
-`(ρ ⋆ g) x₀`, and a bound on the norm of a vector-valued `f` over `ball x₀ R` bounds the norm of
-`(ρ ⋆ f) x₀`. So as the supports of the kernels shrink, the mollifications of a function lower
-(upper) semicontinuous at `x₀` eventually lie almost above (below) its value there, and the minimum
-(maximum) of the mollification and the function tends to that value.
+Mollification by a nonnegative real kernel $`\rho` of integral $`1` supported in
+$`\operatorname{ball}(0, R)` preserves one-sided bounds: a lower (upper) bound on $`g` over
+$`\operatorname{ball}(x_0, R)` is a lower (upper) bound on $`(\rho \star g)(x_0)`, and a bound on
+the norm of a vector-valued $`f` over $`\operatorname{ball}(x_0, R)` bounds the norm of
+$`(\rho \star f)(x_0)`. So as the supports of the kernels shrink, the mollifications of a function
+lower (upper) semicontinuous at $`x_0` eventually lie almost above (below) its value there, and the
+minimum (maximum) of the mollification and the function tends to that value.
 
-A convolution `(f ⋆ g) x` only sees `g` at the points `x - t` with `t` in the support of `f`, so
-`g` may be replaced by its indicator on any set containing them. Consequently, pairing a
-convolution `ρ ⋆ u` with a continuous compactly supported `ψ` only involves `u` on the compact set
-`tsupport ψ - tsupport ρ`, and Fubini moves the kernel outside:
-`∫ ψ (ρ ⋆ u) = ∫ ρ(t) (∫ ψ(x) u(x - t) dx) dt` for `u` locally integrable near that set.
-Swapping the factors, a locally integrable `K` convolved with an integrable compactly supported
-`g` pairs as `∫ ψ (K ⋆ g) = ∫ g(t) (∫ ψ(x) K(x - t) dx) dt`. For integrable `ρ` and `f`, the
-same exchange with the indicator of a measurable set `s` gives
-`∫_s (ρ ⋆ f) = ∫ ρ(t) (∫_s f (z - t) dz) dt`
-(`MeasureTheory.setIntegral_convolution_eq_integral_mul_setIntegral_comp_sub`).
-The integral of `f` over `ball x r` is the convolution of `f` with the indicator of `ball 0 r`, so
-the same identity exchanges ball integrals:
-`∫ φ(x) (∫_{ball x r} g) dx = ∫ g(t) (∫_{ball t r} φ) dt`.
+A convolution $`(f \star g)(x)` only sees $`g` at the points $`x - t` with $`t` in the support of
+$`f`, so $`g` may be replaced by its indicator on any set containing them. Consequently, pairing a
+convolution $`\rho \star u` with a continuous compactly supported $`\psi` only involves $`u` on the
+compact set $`\operatorname{tsupport}(\psi) - \operatorname{tsupport}(\rho)`, and Fubini moves the
+kernel outside:
+$`\int \psi \, (\rho \star u) = \int \rho(t) \left(\int \psi(x)\, u(x - t)\, dx\right) dt` for $`u`
+locally integrable near that set. Swapping the factors, a locally integrable $`K` convolved with an
+integrable compactly supported $`g` pairs as
+$`\int \psi \, (K \star g) = \int g(t) \left(\int \psi(x)\, K(x - t)\, dx\right) dt`. For integrable
+$`\rho` and $`f`, the same exchange with the indicator of a measurable set $`s` gives
+$`\int_s (\rho \star f) = \int \rho(t) \left(\int_s f(z - t)\, dz\right) dt`
+({forward}`MeasureTheory.setIntegral_convolution_eq_integral_mul_setIntegral_comp_sub`). The
+integral of $`f` over $`\operatorname{ball}(x, r)` is the convolution of $`f` with the indicator of
+$`\operatorname{ball}(0, r)`, so the same identity exchanges ball integrals:
+$`\int \varphi(x) \left(\int_{\operatorname{ball}(x, r)} g\right) dx = \int g(t) \left(\int_{\operatorname{ball}(t, r)} \varphi\right) dt`.
 
-Convolving an essentially bounded `g` with an integrable kernel `K` gives a function bounded
-everywhere by `‖K‖₁ ‖g‖_∞`, whose increments `(K ⋆ g) (x + h) - (K ⋆ g) x` are the convolutions of
-`g` with the increments of the kernel, hence bounded by `‖K (· + h) - K‖₁ ‖g‖_∞`. For a smooth
-kernel this makes `K ⋆ g` Lipschitz, with a constant controlled by the `L¹` norm of the
-derivative of `K`.
+Convolving an essentially bounded $`g` with an integrable kernel $`K` gives a function bounded
+everywhere by $`\|K\|_1 \|g\|_\infty`, whose increments $`(K \star g)(x + h) - (K \star g)(x)` are
+the convolutions of $`g` with the increments of the kernel, hence bounded by
+$`\|K(\cdot + h) - K\|_1 \|g\|_\infty`. For a smooth kernel this makes $`K \star g` Lipschitz, with
+a constant controlled by the $`L^1` norm of the derivative of $`K`.
 
-If a measure-preserving map `φ` carries `f` to `f₀`, the convolution `(f ⋆ g) p` may be integrated
-over the initial positions `x` instead of the current positions `φ x`:
-`(f ⋆ g) p = ∫ L (f₀ x) (g (p - φ x)) dμ(x)`.
+If a measure-preserving map $`\varphi` carries $`f` to $`f_0`, the convolution $`(f \star g)(p)` may
+be integrated over the initial positions $`x` instead of the current positions $`\varphi x`:
+$`(f \star g)(p) = \int L(f_0(x), g(p - \varphi(x)))\, d\mu(x)`.
 
-Against a kernel `f` of integral zero supported in `ball 0 R`, the constant `g x₀` convolves to
-zero, so `(f ⋆ g) x₀` is bounded by `‖L‖ (∫ ‖f‖)` times the oscillation of `g` on `ball x₀ R`.
+Against a kernel $`f` of integral zero supported in $`\operatorname{ball}(0, R)`, the constant
+$`g x_0` convolves to zero, so $`(f \star g)(x_0)` is bounded by $`\|L\| \left(\int \|f\|\right)`
+times the oscillation of $`g` on $`\operatorname{ball}(x_0, R)`.
 
-For a continuous compactly supported kernel `ψ` and a locally integrable `f`, writing
-`f x - (ψ ⋆ f) x` and `(ψ ⋆ f) x - (ψ ⋆ f) y` as single integrals bounds them by `ψ`-weighted
-integrals of increments of `f`; when `ψ` has integral `1`, is bounded by `M` and vanishes off
-`closedBall 0 t`, the first is at most `M` times the integral of `‖f x - f w‖ₑ` over
-`w ∈ closedBall x t`.
+For a continuous compactly supported kernel $`\psi` and a locally integrable $`f`, writing
+$`f(x) - (\psi \star f)(x)` and $`(\psi \star f)(x) - (\psi \star f)(y)` as single integrals bounds
+them by $`\psi`-weighted integrals of increments of $`f`; when $`\psi` has integral $`1`, is bounded
+by $`M` and vanishes off $`\operatorname{closedBall}(0, t)`, the first is at most $`M` times the
+integral of $`\|f(x) - f(w)\|_{e}` over $`w \in \operatorname{closedBall}(x, t)`.
 
 ## Main declarations
 
-* `MeasureTheory.convolutionExists_of_ae_norm_le_of_integrable`,
-  `MeasureTheory.convolutionExists_of_integrable_of_ae_norm_le`: existence of `f ⋆ g` when one
-  factor is integrable and the other essentially bounded.
-* `MeasureTheory.isBounded_range_convolution_of_memLp`: the convolution of `f ∈ Lᵖ` with
-  `g ∈ L^q`, for Hölder conjugate `p` and `q`, is bounded.
-* `MeasureTheory.convolution_comp_neg_apply_zero`,
-  `MeasureTheory.convolution_lsmul_comp_neg_apply_zero`: convolving with the reflection
-  `t ↦ f (-t)` and evaluating at `0` gives the pairing `∫ L (f t) (g t)`, and `∫ f • g` for
-  scalar `f`.
-* `MeasureTheory.norm_convolution_le_integral_norm_mul_norm`,
-  `MeasureTheory.norm_convolution_lsmul_le_integral_norm_mul_norm` and
-  `MeasureTheory.norm_convolution_lsmul_add_sub_le`: the sup bound (along a bilinear map and
-  along scalar multiplication) and the increment bound of the
-  convolution of an `L^∞` function with an integrable kernel.
-* `MeasureTheory.MeasurePreserving.convolution_eq_integral_comp`: if a measure-preserving map
-  `φ` carries `f` to `f₀`, then `(f ⋆ g) p = ∫ L (f₀ x) (g (p - φ x)) dμ(x)`.
-* `MeasureTheory.AEStronglyMeasurable.convolution_fst`: the convolution `(x, ω) ↦ (f ⋆ u(·, ω)) x`
-  in the first variable of a function on a product is almost everywhere strongly measurable.
-* `MeasureTheory.convolution_eq_zero_of_not_completeSpace`: without completeness of the target
-  every convolution is the zero function.
-* `MeasureTheory.ConvolutionExistsAt.distrib_sub`,
-  `MeasureTheory.ConvolutionExists.distrib_sub`: `f ⋆ (g - g') = f ⋆ g - f ⋆ g'`.
-* `MeasureTheory.convolution_comp_addEquiv`: `(f ∘ e) ⋆ (g ∘ e) = (f ⋆ g) ∘ e` for a
-  measure-preserving additive equivalence `e`.
-* `MeasureTheory.convolution_assoc_of_integrable_of_ae_norm_le`: pointwise associativity along
-  compatible bilinear maps for two integrable fields and an essentially bounded function.
-* `ContinuousLinearMap.convolution_lsmul_comp_comm`: `ρ ⋆ (L ∘ f) = L (ρ ⋆ f)`.
-* `MeasureTheory.le_convolution_lsmul_of_forall_le` and
-  `MeasureTheory.convolution_lsmul_le_of_forall_le`: one-sided bounds on a ball pass to the
+* {forward}`MeasureTheory.convolutionExists_of_ae_norm_le_of_integrable`,
+  {forward}`MeasureTheory.convolutionExists_of_integrable_of_ae_norm_le`: existence of $`f \star g`
+  when one factor is integrable and the other essentially bounded.
+* {forward}`MeasureTheory.isBounded_range_convolution_of_memLp`: the convolution of $`f \in L^p`
+  with $`g \in L^q`, for Hölder conjugate $`p` and $`q`, is bounded.
+* {forward}`MeasureTheory.convolution_comp_neg_apply_zero`,
+  {forward}`MeasureTheory.convolution_lsmul_comp_neg_apply_zero`: convolving with the reflection
+  $`t \mapsto f (-t)` and evaluating at $`0` gives the pairing $`\int L(f(t), g(t))`, and
+  $`\int f \cdot g` for scalar $`f`.
+* {forward}`MeasureTheory.norm_convolution_le_integral_norm_mul_norm`,
+  {forward}`MeasureTheory.norm_convolution_lsmul_le_integral_norm_mul_norm` and
+  {forward}`MeasureTheory.norm_convolution_lsmul_add_sub_le`: the sup bound (along a bilinear map
+  and along scalar multiplication) and the increment bound of the convolution of an $`L^{\infty}`
+  function with an integrable kernel.
+* {forward}`MeasureTheory.MeasurePreserving.convolution_eq_integral_comp`: if a measure-preserving
+  map $`\varphi` carries $`f` to $`f_0`, then
+  $`(f \star g)(p) = \int L(f_0(x), g(p - \varphi(x)))\, d\mu(x)`.
+* {forward}`MeasureTheory.AEStronglyMeasurable.convolution_fst`: the convolution
+  $`(x, \omega) \mapsto (f \star u(\cdot, \omega))(x)` in the first variable of a function on a
+  product is almost everywhere strongly measurable.
+* {forward}`MeasureTheory.convolution_eq_zero_of_not_completeSpace`: without completeness of the
+  target every convolution is the zero function.
+* {forward}`MeasureTheory.ConvolutionExistsAt.distrib_sub`,
+  {forward}`MeasureTheory.ConvolutionExists.distrib_sub`:
+  $`f \star (g - g') = f \star g - f \star g'`.
+* {forward}`MeasureTheory.convolution_comp_addEquiv`:
+  $`(f \circ e) \star (g \circ e) = (f \star g) \circ e` for a measure-preserving additive
+  equivalence $`e`.
+* {forward}`MeasureTheory.convolution_assoc_of_integrable_of_ae_norm_le`: pointwise associativity
+  along compatible bilinear maps for two integrable fields and an essentially bounded function.
+* {forward}`ContinuousLinearMap.convolution_lsmul_comp_comm`:
+  $`\rho \star (L \circ f) = L(\rho \star f)`.
+* {forward}`MeasureTheory.le_convolution_lsmul_of_forall_le` and
+  {forward}`MeasureTheory.convolution_lsmul_le_of_forall_le`: one-sided bounds on a ball pass to the
   mollification at its centre.
-* `MeasureTheory.le_convolution_lsmul_of_ae_le` and `MeasureTheory.convolution_lsmul_le_of_ae_le`:
-  the same bounds for a translation-invariant measure when they hold only almost everywhere on the
-  ball.
-* `MeasureTheory.norm_convolution_lsmul_le_of_forall_norm_le`: a norm bound on a ball passes to the
-  mollification at its centre.
-* `MeasureTheory.eventually_lt_convolution_lsmul_of_lowerSemicontinuousAt` and
-  `MeasureTheory.eventually_convolution_lsmul_lt_of_upperSemicontinuousAt`: mollification by
-  shrinking kernels at a point of lower (upper) semicontinuity.
-* `MeasureTheory.tendsto_min_convolution_lsmul_of_lowerSemicontinuousAt` and
-  `MeasureTheory.tendsto_max_convolution_lsmul_of_upperSemicontinuousAt`: the minimum (maximum) of
-  the mollification and the function converges to the value at a point of lower (upper)
+* {forward}`MeasureTheory.le_convolution_lsmul_of_ae_le` and
+  {forward}`MeasureTheory.convolution_lsmul_le_of_ae_le`: the same bounds for a
+  translation-invariant measure when they hold only almost everywhere on the ball.
+* {forward}`MeasureTheory.norm_convolution_lsmul_le_of_forall_norm_le`: a norm bound on a ball
+  passes to the mollification at its centre.
+* {forward}`MeasureTheory.eventually_lt_convolution_lsmul_of_lowerSemicontinuousAt` and
+  {forward}`MeasureTheory.eventually_convolution_lsmul_lt_of_upperSemicontinuousAt`: mollification
+  by shrinking kernels at a point of lower (upper) semicontinuity.
+* {forward}`MeasureTheory.tendsto_min_convolution_lsmul_of_lowerSemicontinuousAt` and
+  {forward}`MeasureTheory.tendsto_max_convolution_lsmul_of_upperSemicontinuousAt`: the minimum
+  (maximum) of the mollification and the function converges to the value at a point of lower (upper)
   semicontinuity.
-* `MeasureTheory.convolution_indicator_eq_of_forall_sub_mem`: replacing `g` by its indicator on a
-  set containing `x - support f` does not change `(f ⋆ g) x`.
-* `MeasureTheory.indicator_convolution_eq_of_forall_sub_mem` and
-  `MeasureTheory.convolutionExistsAt_indicator_iff_of_forall_sub_mem`: replacing `f` by its
-  indicator on a set containing every `t` with `x - t ∈ support g` changes neither `(f ⋆ g) x` nor
-  its existence.
-* `MeasureTheory.integral_mul_convolution_eq_integral_mul_integral_comp_sub`: the Fubini identity
-  `∫ ψ (ρ ⋆ u) = ∫ ρ(t) (∫ ψ(x) u(x - t) dx) dt` for compactly supported `ψ` and `ρ`.
-* `MeasureTheory.integral_mul_convolution_eq_integral_mul_integral_left_comp_sub`: the same
+* {forward}`MeasureTheory.convolution_indicator_eq_of_forall_sub_mem`: replacing $`g` by its
+  indicator on a set containing $`x - \operatorname{support}(f)` does not change $`(f \star g)(x)`.
+* {forward}`MeasureTheory.indicator_convolution_eq_of_forall_sub_mem` and
+  {forward}`MeasureTheory.convolutionExistsAt_indicator_iff_of_forall_sub_mem`: replacing $`f` by
+  its indicator on a set containing every $`t` with $`x - t \in \operatorname{support}(g)` changes
+  neither $`(f \star g)(x)` nor its existence.
+* {forward}`MeasureTheory.integral_mul_convolution_eq_integral_mul_integral_comp_sub`: the Fubini
+  identity
+  $`\int \psi \, (\rho \star u) = \int \rho(t) \left(\int \psi(x)\, u(x - t)\, dx\right) dt` for
+  compactly supported $`\psi` and $`\rho`.
+* {forward}`MeasureTheory.integral_mul_convolution_eq_integral_mul_integral_left_comp_sub`: the same
   identity with the pairing moved onto a locally integrable kernel,
-  `∫ ψ (K ⋆ g) = ∫ g(t) (∫ ψ(x) K(x - t) dx) dt`.
-* `MeasureTheory.setIntegral_ball_eq_convolution`: the integral over `ball x r` is the
-  convolution with the indicator of `ball 0 r`, evaluated at `x`.
-* `MeasureTheory.integral_mul_setIntegral_ball_eq`: the Fubini identity
-  `∫ φ(x) (∫_{ball x r} g) dx = ∫ g(t) (∫_{ball t r} φ) dt`.
-* `MeasureTheory.continuous_setIntegral_ball`, `MeasureTheory.hasCompactSupport_setIntegral_ball`
-  and `MeasureTheory.integrable_setIntegral_ball`: regularity of the ball integrals as a function
-  of the centre.
-* `MeasureTheory.norm_convolution_le_of_integral_eq_zero`: convolution with a kernel of integral
-  zero is bounded by the oscillation of the other factor.
-* `MeasureTheory.enorm_sub_convolution_lsmul_le` and
-  `MeasureTheory.enorm_sub_convolution_lsmul_le_mul_lintegral`: the distance from `f x` to
-  `(ψ ⋆ f) x` is bounded by a `ψ`-weighted integral of the increments `‖f x - f w‖ₑ`.
-* `MeasureTheory.enorm_convolution_lsmul_sub_convolution_lsmul_le`: the increments of `ψ ⋆ f` are
-  bounded by a `ψ`-weighted integral of the increments of the translates of `f`.
+  $`\int \psi \, (K \star g) = \int g(t) \left(\int \psi(x)\, K(x - t)\, dx\right) dt`.
+* {forward}`MeasureTheory.setIntegral_ball_eq_convolution`: the integral over
+  $`\operatorname{ball}(x, r)` is the convolution with the indicator of
+  $`\operatorname{ball}(0, r)`, evaluated at $`x`.
+* {forward}`MeasureTheory.integral_mul_setIntegral_ball_eq`: the Fubini identity
+  $`\int \varphi(x) \left(\int_{\operatorname{ball}(x, r)} g\right) dx = \int g(t) \left(\int_{\operatorname{ball}(t, r)} \varphi\right) dt`.
+* {forward}`MeasureTheory.continuous_setIntegral_ball`,
+  {forward}`MeasureTheory.hasCompactSupport_setIntegral_ball` and
+  {forward}`MeasureTheory.integrable_setIntegral_ball`: regularity of the ball integrals as a
+  function of the centre.
+* {forward}`MeasureTheory.norm_convolution_le_of_integral_eq_zero`: convolution with a kernel of
+  integral zero is bounded by the oscillation of the other factor.
+* {forward}`MeasureTheory.enorm_sub_convolution_lsmul_le` and
+  {forward}`MeasureTheory.enorm_sub_convolution_lsmul_le_mul_lintegral`: the distance from $`f(x)`
+  to $`(\psi \star f)(x)` is bounded by a $`\psi`-weighted integral of the increments
+  $`\|f(x) - f(w)\|_{e}`.
+* {forward}`MeasureTheory.enorm_convolution_lsmul_sub_convolution_lsmul_le`: the increments of
+  $`\psi \star f` are bounded by a $`\psi`-weighted integral of the increments of the translates of
+  $`f`.
 -/
 
 public section
@@ -159,8 +178,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [N
   [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] [NormedAddCommGroup F] [NormedSpace ℝ F]
   [NormedSpace 𝕜 F] [Sub G] [MeasurableSpace G] {μ : Measure G} {L : E →L[𝕜] E' →L[𝕜] F}
 
-/-- Without completeness of the target `F`, every Bochner integral valued in `F` is `0`, so every
-convolution valued in `F` is the zero function. -/
+/-- Without completeness of the target {lean}`F`, every Bochner integral valued in {lean}`F` is
+$`0`, so every convolution valued in {lean}`F` is the zero function. -/
 theorem convolution_eq_zero_of_not_completeSpace (hF : ¬ CompleteSpace F) :
     f ⋆[L, μ] g = 0 :=
   funext fun x => by simp [convolution_def, integral_of_not_completeSpace hF]
@@ -195,10 +214,11 @@ variable {𝕜 G' : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E]
   [NormedSpace 𝕜 F] [AddGroup G] [AddGroup G'] [MeasurableSpace G] [MeasurableSpace G']
   {μ : Measure G} {ν : Measure G'}
 
-/-- **Convolution commutes with measure-preserving additive equivalences.** If `e : G ≃+ G'`
-carries `μ` to `ν` and is a measurable embedding, then convolving the pullbacks of `f` and `g`
-along `e` is pulling back their convolution: `(f ∘ e) ⋆ (g ∘ e) = (f ⋆ g) ∘ e`. Linear isometries
-of finite-dimensional real inner product spaces are such maps for the volume measures. -/
+/-- *Convolution commutes with measure-preserving additive equivalences.* If {lean}`e : G ≃+ G'`
+carries {lean}`μ` to {lean}`ν` and is a measurable embedding, then convolving the pullbacks of
+{lean}`f` and {lean}`g` along {lean}`e` is pulling back their convolution:
+$`(f \circ e) \star (g \circ e) = (f \star g) \circ e`. Linear isometries of finite-dimensional real
+inner product spaces are such maps for the volume measures. -/
 theorem convolution_comp_addEquiv (L : E →L[𝕜] E' →L[𝕜] F) (e : G ≃+ G')
     (he : MeasurePreserving e μ ν) (he' : MeasurableEmbedding e) (f : G' → E) (g : G' → E') :
     (f ∘ e) ⋆[L, μ] (g ∘ e) = (f ⋆[L, ν] g) ∘ e := by
@@ -229,8 +249,9 @@ theorem convolutionExists_of_integrable_of_ae_norm_le (hf : Integrable f μ)
       L.integrable_of_bilin_of_bdd_right M hf (hg.comp_quasiMeasurePreserving hsub) (hsub.ae hgM)
 
 omit [MeasurableAdd G] in
-/-- If `p` and `q` are Hölder conjugate, the convolution `f ⋆[L, μ] g` of `f ∈ Lᵖ` with
-`g ∈ L^q` has bounded range. See `MeasureTheory.eNorm_convolution_le` for the pointwise bound. -/
+/-- If {lean}`p` and {lean}`q` are Hölder conjugate, the convolution {lean}`f ⋆[L, μ] g` of
+$`f \in L^p` with $`g \in L^q` has bounded range. See {name}`MeasureTheory.eNorm_convolution_le` for
+the pointwise bound. -/
 theorem isBounded_range_convolution_of_memLp [NormedSpace ℝ F] [MeasurableAdd₂ G]
     {p q : ENNReal} [p.HolderConjugate q] (hf : MemLp f p μ) (hg : MemLp g q μ) :
     Bornology.IsBounded (Set.range (f ⋆[L, μ] g)) := by
@@ -294,8 +315,8 @@ variable {𝕜 G F : Type*} [RCLike 𝕜] [AddGroup G] [MeasurableSpace G] [Meas
   [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedSpace 𝕜 F] {K : G → 𝕜}
 
 omit [NormedSpace ℝ F] in
-/-- **Convolving an `L^∞` function with an integrable kernel** along a bilinear map `L` gives a
-function bounded everywhere by `‖L‖ ‖f‖₁ ‖g‖_∞`. -/
+/-- *Convolving an $`L^{\infty}` function with an integrable kernel* along a bilinear map {lean}`L`
+gives a function bounded everywhere by $`\|L\| \|f\|_1 \|g\|_\infty`. -/
 theorem norm_convolution_le_integral_norm_mul_norm {E' F' : Type*} [NormedAddCommGroup E']
     [NormedSpace 𝕜 E'] [NormedAddCommGroup F'] [NormedSpace ℝ F'] [NormedSpace 𝕜 F']
     {f : G → E'} (L : E' →L[𝕜] F →L[𝕜] F') (hf : Integrable f μ) (g : Lp F ∞ μ) (x : G) :
@@ -307,16 +328,17 @@ theorem norm_convolution_le_integral_norm_mul_norm {E' F' : Type*} [NormedAddCom
   refine norm_integral_le_of_norm_le ((hf.norm.const_mul _).mul_const _) (hae.mono fun t ht ↦ ?_)
   exact (L.le_opNorm₂ _ _).trans (by gcongr)
 
-/-- **Convolving an `L^∞` function with an integrable kernel** gives a function bounded
-everywhere by `‖K‖₁ ‖g‖_∞`. Compare Mathlib's `MeasureTheory.eNorm_convolution_le`, the extended
-form for Hölder conjugate exponents. -/
+/-- *Convolving an $`L^{\infty}` function with an integrable kernel* gives a function bounded
+everywhere by $`\|K\|_1 \|g\|_\infty`. Compare Mathlib's {name}`MeasureTheory.eNorm_convolution_le`,
+the extended form for Hölder conjugate exponents. -/
 theorem norm_convolution_lsmul_le_integral_norm_mul_norm (hK : Integrable K μ) (g : Lp F ∞ μ)
     (x : G) : ‖(K ⋆[ContinuousLinearMap.lsmul 𝕜 𝕜, μ] (g : G → F)) x‖ ≤ (∫ y, ‖K y‖ ∂μ) * ‖g‖ :=
   (norm_convolution_le_integral_norm_mul_norm _ hK g x).trans
     (by grw [ContinuousLinearMap.opNorm_lsmul_le, one_mul])
 
-/-- **Increments of the convolution of an `L^∞` function** are controlled by the `L¹` modulus of
-continuity of the kernel: `‖(K ⋆ g) (x + h) - (K ⋆ g) x‖ ≤ ‖K (· + h) - K‖₁ ‖g‖_∞`. -/
+/-- *Increments of the convolution of an $`L^{\infty}` function* are controlled by the $`L^1`
+modulus of continuity of the kernel:
+$`\|(K \star g)(x + h) - (K \star g)(x)\| \le \|K(\cdot + h) - K\|_1 \|g\|_\infty`. -/
 theorem norm_convolution_lsmul_add_sub_le [μ.IsAddRightInvariant] (hK : Integrable K μ)
     (g : Lp F ∞ μ) (x h : G) :
     ‖(K ⋆[ContinuousLinearMap.lsmul 𝕜 𝕜, μ] (g : G → F)) (x + h) -
@@ -351,11 +373,11 @@ variable {𝕜 G E E' F : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGr
   [MeasurableNeg G] {μ : Measure G} [SFinite μ] [μ.IsAddRightInvariant]
   (L : E →L[𝕜] E' →L[𝕜] F)
 
-/-- **A convolution along a measure-preserving map.** Let `φ` preserve `μ` and carry `f` to `f₀`,
-in the sense that `f (φ x) = f₀ x` for almost every `x`. Then
-`(f ⋆ g) p = ∫ L (f₀ x) (g (p - φ x)) dμ(x)`: the integration variable `z` of the convolution is
-replaced by `φ x`. In fluid mechanics this writes the velocity of a transported vorticity in
-Lagrangian coordinates. -/
+/-- *A convolution along a measure-preserving map.* Let {lean}`φ` preserve {lean}`μ` and carry
+{lean}`f` to {lean}`f₀`, in the sense that $`f(\varphi(x)) = f_0(x)` for almost every $`x`. Then
+$`(f \star g)(p) = \int L(f_0(x), g(p - \varphi(x)))\, d\mu(x)`: the integration variable $`z` of
+the convolution is replaced by $`\varphi x`. In fluid mechanics this writes the velocity of a
+transported vorticity in Lagrangian coordinates. -/
 theorem MeasurePreserving.convolution_eq_integral_comp {f f₀ : G → E} {g : G → E'} {φ : G → G}
     (hφ : MeasurePreserving φ μ μ) (hf : AEStronglyMeasurable f μ)
     (hg : AEStronglyMeasurable g μ) (h : f ∘ φ =ᵐ[μ] f₀) (p : G) :
@@ -387,8 +409,9 @@ theorem ContinuousLinearMap.convolution_lsmul_comp_comm {𝕜 G F F' : Type*}
     AddMonoidHom.coe_toRealLinearMap, AddMonoidHom.coe_ofClass] using
     ((L : F →+ F').toRealLinearMap L.continuous).integral_comp_comm h.integrable
 
-/-- Convolution against a scalar kernel splits `f + L ∘ g` as `ρ ⋆ f + L (ρ ⋆ g)`, at every point
-where `ρ ⋆ f` and `ρ ⋆ g` exist. -/
+/-- Convolution against a scalar kernel splits $`f + L \circ g` as
+$`\rho \star f + L(\rho \star g)`, at every point where $`\rho \star f` and $`\rho \star g` exist.
+-/
 theorem ContinuousLinearMap.convolution_lsmul_add_comp_comm {𝕜 G F F' : Type*}
     [NontriviallyNormedField 𝕜] [AddGroup G] [MeasurableSpace G] {μ : Measure G}
     [NormedAddCommGroup F] [NormedSpace 𝕜 F] [NormedSpace ℝ F] [CompleteSpace F]
@@ -414,9 +437,10 @@ section OneSided
 variable {G : Type*} [SeminormedAddCommGroup G] [MeasurableSpace G] {μ : Measure G}
   {ρ g : G → ℝ} {x₀ : G} {R c : ℝ}
 
-/-- **Lower bounds survive mollification**, in the form used by the variants below. If `ρ` is a
-nonnegative kernel of integral `1` supported in `ball 0 R` and, for `μ`-almost every `y`,
-`c ≤ g (x₀ - y)` whenever `x₀ - y ∈ ball x₀ R`, then `c ≤ (ρ ⋆ g) x₀`. -/
+/-- *Lower bounds survive mollification*, in the form used by the variants below. If {lean}`ρ` is a
+nonnegative kernel of integral $`1` supported in {lean}`ball 0 R` and, for {lean}`μ`-almost every
+$`y`, $`c \le g (x_0 - y)` whenever $`x_0 - y \in \operatorname{ball}(x_0, R)`, then
+{lean}`c ≤ (ρ ⋆[lsmul ℝ ℝ, μ] g) x₀`. -/
 theorem le_convolution_lsmul_of_ae_le_sub (hρs : Function.support ρ ⊆ ball 0 R)
     (hρ0 : ∀ y, 0 ≤ ρ y) (hρ1 : ∫ y, ρ y ∂μ = 1) (hg : ConvolutionExistsAt ρ g x₀ (lsmul ℝ ℝ) μ)
     (h : ∀ᵐ y ∂μ, x₀ - y ∈ ball x₀ R → c ≤ g (x₀ - y)) : c ≤ (ρ ⋆[lsmul ℝ ℝ, μ] g) x₀ := by
@@ -431,9 +455,10 @@ theorem le_convolution_lsmul_of_ae_le_sub (hρs : Function.support ρ ⊆ ball 0
       rw [mem_ball_zero_iff] at hy'
       exact mul_le_mul_of_nonneg_left (hy (by simpa [dist_eq_norm] using hy')) (hρ0 y)
 
-/-- **Upper bounds survive mollification**, in the form used by the variants below. If `ρ` is a
-nonnegative kernel of integral `1` supported in `ball 0 R` and, for `μ`-almost every `y`,
-`g (x₀ - y) ≤ c` whenever `x₀ - y ∈ ball x₀ R`, then `(ρ ⋆ g) x₀ ≤ c`. -/
+/-- *Upper bounds survive mollification*, in the form used by the variants below. If {lean}`ρ` is a
+nonnegative kernel of integral $`1` supported in {lean}`ball 0 R` and, for {lean}`μ`-almost every
+$`y`, $`g (x_0 - y) \le c` whenever $`x_0 - y \in \operatorname{ball}(x_0, R)`, then
+{lean}`(ρ ⋆[lsmul ℝ ℝ, μ] g) x₀ ≤ c`. -/
 theorem convolution_lsmul_le_of_ae_sub_le (hρs : Function.support ρ ⊆ ball 0 R)
     (hρ0 : ∀ y, 0 ≤ ρ y) (hρ1 : ∫ y, ρ y ∂μ = 1) (hg : ConvolutionExistsAt ρ g x₀ (lsmul ℝ ℝ) μ)
     (h : ∀ᵐ y ∂μ, x₀ - y ∈ ball x₀ R → g (x₀ - y) ≤ c) : (ρ ⋆[lsmul ℝ ℝ, μ] g) x₀ ≤ c := by
@@ -444,23 +469,25 @@ theorem convolution_lsmul_le_of_ae_sub_le (hρs : Function.support ρ ⊆ ball 0
     (h.mono fun y hy hyb ↦ neg_le_neg (hy hyb))
   linarith
 
-/-- **Lower bounds survive mollification.** If `ρ` is a nonnegative kernel of integral `1`
-supported in `ball 0 R` and `c ≤ g` on `ball x₀ R`, then `c ≤ (ρ ⋆ g) x₀`. -/
+/-- *Lower bounds survive mollification.* If {lean}`ρ` is a nonnegative kernel of integral $`1`
+supported in {lean}`ball 0 R` and $`c \le g` on {lean}`ball x₀ R`, then
+{lean}`c ≤ (ρ ⋆[lsmul ℝ ℝ, μ] g) x₀`. -/
 theorem le_convolution_lsmul_of_forall_le (hρs : Function.support ρ ⊆ ball 0 R)
     (hρ0 : ∀ y, 0 ≤ ρ y) (hρ1 : ∫ y, ρ y ∂μ = 1) (hg : ConvolutionExistsAt ρ g x₀ (lsmul ℝ ℝ) μ)
     (h : ∀ y ∈ ball x₀ R, c ≤ g y) : c ≤ (ρ ⋆[lsmul ℝ ℝ, μ] g) x₀ :=
   le_convolution_lsmul_of_ae_le_sub hρs hρ0 hρ1 hg (ae_of_all _ fun y ↦ h (x₀ - y))
 
-/-- **Upper bounds survive mollification.** If `ρ` is a nonnegative kernel of integral `1`
-supported in `ball 0 R` and `g ≤ c` on `ball x₀ R`, then `(ρ ⋆ g) x₀ ≤ c`. -/
+/-- *Upper bounds survive mollification.* If {lean}`ρ` is a nonnegative kernel of integral $`1`
+supported in {lean}`ball 0 R` and $`g \le c` on {lean}`ball x₀ R`, then
+{lean}`(ρ ⋆[lsmul ℝ ℝ, μ] g) x₀ ≤ c`. -/
 theorem convolution_lsmul_le_of_forall_le (hρs : Function.support ρ ⊆ ball 0 R)
     (hρ0 : ∀ y, 0 ≤ ρ y) (hρ1 : ∫ y, ρ y ∂μ = 1) (hg : ConvolutionExistsAt ρ g x₀ (lsmul ℝ ℝ) μ)
     (h : ∀ y ∈ ball x₀ R, g y ≤ c) : (ρ ⋆[lsmul ℝ ℝ, μ] g) x₀ ≤ c :=
   convolution_lsmul_le_of_ae_sub_le hρs hρ0 hρ1 hg (ae_of_all _ fun y ↦ h (x₀ - y))
 
-/-- **Almost-everywhere lower bounds survive mollification.** If `ρ` is a nonnegative kernel of
-integral `1` supported in `ball 0 R` and `c ≤ g` almost everywhere on `ball x₀ R`, then
-`c ≤ (ρ ⋆ g) x₀`. -/
+/-- *Almost-everywhere lower bounds survive mollification.* If {lean}`ρ` is a nonnegative kernel of
+integral $`1` supported in {lean}`ball 0 R` and $`c \le g` almost everywhere on {lean}`ball x₀ R`,
+then {lean}`c ≤ (ρ ⋆[lsmul ℝ ℝ, μ] g) x₀`. -/
 theorem le_convolution_lsmul_of_ae_le [MeasurableAdd G] [MeasurableNeg G]
     [μ.IsAddLeftInvariant] [μ.IsNegInvariant] (hρs : Function.support ρ ⊆ ball 0 R)
     (hρ0 : ∀ y, 0 ≤ ρ y) (hρ1 : ∫ y, ρ y ∂μ = 1) (hg : ConvolutionExistsAt ρ g x₀ (lsmul ℝ ℝ) μ)
@@ -468,9 +495,9 @@ theorem le_convolution_lsmul_of_ae_le [MeasurableAdd G] [MeasurableNeg G]
   le_convolution_lsmul_of_ae_le_sub hρs hρ0 hρ1 hg
     ((μ.measurePreserving_sub_left x₀).quasiMeasurePreserving.ae h)
 
-/-- **Almost-everywhere upper bounds survive mollification.** If `ρ` is a nonnegative kernel of
-integral `1` supported in `ball 0 R` and `g ≤ c` almost everywhere on `ball x₀ R`, then
-`(ρ ⋆ g) x₀ ≤ c`. -/
+/-- *Almost-everywhere upper bounds survive mollification.* If {lean}`ρ` is a nonnegative kernel of
+integral $`1` supported in {lean}`ball 0 R` and $`g \le c` almost everywhere on {lean}`ball x₀ R`,
+then {lean}`(ρ ⋆[lsmul ℝ ℝ, μ] g) x₀ ≤ c`. -/
 theorem convolution_lsmul_le_of_ae_le [MeasurableAdd G] [MeasurableNeg G]
     [μ.IsAddLeftInvariant] [μ.IsNegInvariant] (hρs : Function.support ρ ⊆ ball 0 R)
     (hρ0 : ∀ y, 0 ≤ ρ y) (hρ1 : ∫ y, ρ y ∂μ = 1) (hg : ConvolutionExistsAt ρ g x₀ (lsmul ℝ ℝ) μ)
@@ -478,8 +505,9 @@ theorem convolution_lsmul_le_of_ae_le [MeasurableAdd G] [MeasurableNeg G]
   convolution_lsmul_le_of_ae_sub_le hρs hρ0 hρ1 hg
     ((μ.measurePreserving_sub_left x₀).quasiMeasurePreserving.ae h)
 
-/-- **Sup-norm bounds survive mollification.** If `ρ` is a nonnegative kernel of integral `1`
-supported in `ball 0 R` and `‖f‖ ≤ M` on `ball x₀ R`, then `‖(ρ ⋆ f) x₀‖ ≤ M`. -/
+/-- *Sup-norm bounds survive mollification.* If {lean}`ρ` is a nonnegative kernel of integral $`1`
+supported in {lean}`ball 0 R` and $`\|f\| \le M` on {lean}`ball x₀ R`, then
+{lean}`‖(ρ ⋆[lsmul ℝ ℝ, μ] f) x₀‖ ≤ M`. -/
 theorem norm_convolution_lsmul_le_of_forall_norm_le {E' : Type*} [NormedAddCommGroup E']
     [NormedSpace ℝ E'] {f : G → E'} {M : ℝ}
     (hρs : Function.support ρ ⊆ ball 0 R) (hρ0 : ∀ y, 0 ≤ ρ y) (hρ1 : ∫ y, ρ y ∂μ = 1)
@@ -499,9 +527,9 @@ theorem norm_convolution_lsmul_le_of_forall_norm_le {E' : Type*} [NormedAddCommG
 
 variable {ι : Type*} {l : Filter ι} {ρ : ι → G → ℝ}
 
-/-- **Mollification and lower semicontinuity.** Let `ρ i` be nonnegative kernels of integral `1`
-whose supports shrink to `0`. If `g` is lower semicontinuous at `x₀`, then every `c < g x₀` is
-eventually below `(ρ i ⋆ g) x₀`. -/
+/-- *Mollification and lower semicontinuity.* Let $`\rho i` be nonnegative kernels of integral $`1`
+whose supports shrink to $`0`. If {lean}`g` is lower semicontinuous at {lean}`x₀`, then every
+{lean}`c < g x₀` is eventually below $`(\rho(i) \star g)(x_0)`. -/
 theorem eventually_lt_convolution_lsmul_of_lowerSemicontinuousAt
     (hρ0 : ∀ᶠ i in l, ∀ y, 0 ≤ ρ i y) (hρ1 : ∀ᶠ i in l, ∫ y, ρ i y ∂μ = 1)
     (hρs : Tendsto (fun i ↦ Function.support (ρ i)) l (𝓝 0).smallSets)
@@ -514,9 +542,9 @@ theorem eventually_lt_convolution_lsmul_of_lowerSemicontinuousAt
     with i h0 h1 hgi hsi
   exact hcc'.trans_le (le_convolution_lsmul_of_forall_le hsi h0 h1 hgi fun y hy ↦ (hrs hy).le)
 
-/-- **Mollification and upper semicontinuity.** Let `ρ i` be nonnegative kernels of integral `1`
-whose supports shrink to `0`. If `g` is upper semicontinuous at `x₀`, then every `c > g x₀` is
-eventually above `(ρ i ⋆ g) x₀`. -/
+/-- *Mollification and upper semicontinuity.* Let $`\rho i` be nonnegative kernels of integral $`1`
+whose supports shrink to $`0`. If {lean}`g` is upper semicontinuous at {lean}`x₀`, then every
+{lean}`c > g x₀` is eventually above $`(\rho(i) \star g)(x_0)`. -/
 theorem eventually_convolution_lsmul_lt_of_upperSemicontinuousAt
     (hρ0 : ∀ᶠ i in l, ∀ y, 0 ≤ ρ i y) (hρ1 : ∀ᶠ i in l, ∫ y, ρ i y ∂μ = 1)
     (hρs : Tendsto (fun i ↦ Function.support (ρ i)) l (𝓝 0).smallSets)
@@ -529,9 +557,9 @@ theorem eventually_convolution_lsmul_lt_of_upperSemicontinuousAt
     with i h0 h1 hgi hsi
   exact (convolution_lsmul_le_of_forall_le hsi h0 h1 hgi fun y hy ↦ (hrs hy).le).trans_lt hcc'
 
-/-- **Mollification and lower semicontinuity, in the limit.** Let `ρ i` be nonnegative kernels of
-integral `1` whose supports shrink to `0`. If `g` is lower semicontinuous at `x₀`, then
-`min ((ρ i ⋆ g) x₀) (g x₀)` tends to `g x₀`. -/
+/-- *Mollification and lower semicontinuity, in the limit.* Let $`\rho i` be nonnegative kernels of
+integral $`1` whose supports shrink to $`0`. If {lean}`g` is lower semicontinuous at {lean}`x₀`,
+then $`\min((\rho(i) \star g)(x_0), g(x_0))` tends to {lean}`g x₀`. -/
 theorem tendsto_min_convolution_lsmul_of_lowerSemicontinuousAt
     (hρ0 : ∀ᶠ i in l, ∀ y, 0 ≤ ρ i y) (hρ1 : ∀ᶠ i in l, ∫ y, ρ i y ∂μ = 1)
     (hρs : Tendsto (fun i ↦ Function.support (ρ i)) l (𝓝 0).smallSets)
@@ -542,9 +570,9 @@ theorem tendsto_min_convolution_lsmul_of_lowerSemicontinuousAt
     hρs hg hgx hc).mono fun _ hi ↦ lt_min hi hc,
     fun _ hc ↦ .of_forall fun _ ↦ (min_le_right _ _).trans_lt hc⟩
 
-/-- **Mollification and upper semicontinuity, in the limit.** Let `ρ i` be nonnegative kernels of
-integral `1` whose supports shrink to `0`. If `g` is upper semicontinuous at `x₀`, then
-`max ((ρ i ⋆ g) x₀) (g x₀)` tends to `g x₀`. -/
+/-- *Mollification and upper semicontinuity, in the limit.* Let $`\rho i` be nonnegative kernels of
+integral $`1` whose supports shrink to $`0`. If {lean}`g` is upper semicontinuous at {lean}`x₀`,
+then $`\max((\rho(i) \star g)(x_0), g(x_0))` tends to {lean}`g x₀`. -/
 theorem tendsto_max_convolution_lsmul_of_upperSemicontinuousAt
     (hρ0 : ∀ᶠ i in l, ∀ y, 0 ≤ ρ i y) (hρ1 : ∀ᶠ i in l, ∫ y, ρ i y ∂μ = 1)
     (hρs : Tendsto (fun i ↦ Function.support (ρ i)) l (𝓝 0).smallSets)
@@ -563,8 +591,9 @@ variable {𝕜 G E E' F : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGr
   [NormedSpace 𝕜 E] [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] [NormedAddCommGroup F]
   [NormedSpace 𝕜 F] [NormedSpace ℝ F]
 
-/-- A convolution at `x` sees `g` only at the points `x - t` with `t` in the support of the
-kernel `f`, so `g` may be replaced by its indicator on any set containing all of them. -/
+/-- A convolution at {lean}`x` sees {lean}`g` only at the points $`x - t` with $`t` in the support
+of the kernel {lean}`f`, so {lean}`g` may be replaced by its indicator on any set containing all of
+them. -/
 theorem convolution_indicator_eq_of_forall_sub_mem [Sub G] [MeasurableSpace G] {μ : Measure G}
     (L : E →L[𝕜] E' →L[𝕜] F) {f : G → E} {g : G → E'} {s : Set G} {x : G}
     (h : ∀ t ∈ Function.support f, x - t ∈ s) :
@@ -580,9 +609,9 @@ section Indicator
 variable [Sub G] (L : E →L[𝕜] E' →L[𝕜] F) {K : G → E} {f : G → E'} {s : Set G} {x : G}
 
 omit [NormedSpace ℝ F] in
-/-- The integrand of a convolution at `x` sees the kernel `K` only at the points `t` with
-`x - t` in the support of `f`, so `K` may be replaced by its indicator on any set containing all
-of them. -/
+/-- The integrand of a convolution at {lean}`x` sees the kernel {lean}`K` only at the points $`t`
+with $`x - t` in the support of {lean}`f`, so {lean}`K` may be replaced by its indicator on any set
+containing all of them. -/
 private theorem indicator_convolution_integrand_eq (h : ∀ t, x - t ∈ Function.support f → t ∈ s) :
     (fun t ↦ L (s.indicator K t) (f (x - t))) = fun t ↦ L (K t) (f (x - t)) := by
   funext t
@@ -592,16 +621,18 @@ private theorem indicator_convolution_integrand_eq (h : ∀ t, x - t ∈ Functio
 
 variable [MeasurableSpace G] {μ : Measure G}
 
-/-- A convolution at `x` sees the kernel `K` only at the points `t` with `x - t` in the support of
-`f`, so `K` may be replaced by its indicator on any set containing all of them. -/
+/-- A convolution at {lean}`x` sees the kernel {lean}`K` only at the points $`t` with $`x - t` in
+the support of {lean}`f`, so {lean}`K` may be replaced by its indicator on any set containing all of
+them. -/
 theorem indicator_convolution_eq_of_forall_sub_mem
     (h : ∀ t, x - t ∈ Function.support f → t ∈ s) :
     (s.indicator K ⋆[L, μ] f) x = (K ⋆[L, μ] f) x := by
   simp only [convolution_def, indicator_convolution_integrand_eq L h]
 
 omit [NormedSpace ℝ F] in
-/-- The convolution of `K` and `f` exists at `x` exactly when that of the indicator of `K` on a set
-containing every `t` with `x - t` in the support of `f` does. -/
+/-- The convolution of {lean}`K` and {lean}`f` exists at {lean}`x` exactly when that of the
+indicator of {lean}`K` on a set containing every $`t` with $`x - t` in the support of {lean}`f`
+does. -/
 theorem convolutionExistsAt_indicator_iff_of_forall_sub_mem
     (h : ∀ t, x - t ∈ Function.support f → t ∈ s) :
     ConvolutionExistsAt (s.indicator K) f x L μ ↔ ConvolutionExistsAt K f x L μ := by
@@ -616,10 +647,10 @@ section Fubini
 variable {G : Type*} [NormedAddCommGroup G] [MeasurableSpace G] [BorelSpace G]
   [SecondCountableTopology G] {μ : Measure G}
 
-/-- **Pairing a convolution with a test function.** For a continuous compactly supported `ψ`, an
-integrable compactly supported kernel `ρ` and a function `u` locally integrable on a set `s`
-containing `tsupport ψ - tsupport ρ`, Fubini gives
-`∫ ψ (ρ ⋆ u) = ∫ ρ(t) (∫ ψ(x) u(x - t) dx) dt`. -/
+/-- *Pairing a convolution with a test function.* For a continuous compactly supported {lean}`ψ`, an
+integrable compactly supported kernel {lean}`ρ` and a function {lean}`u` locally integrable on a set
+{lean}`s` containing $`\operatorname{tsupport}(\psi) - \operatorname{tsupport}(\rho)`, Fubini gives
+$`\int \psi \, (\rho \star u) = \int \rho(t) \left(\int \psi(x)\, u(x - t)\, dx\right) dt`. -/
 theorem integral_mul_convolution_eq_integral_mul_integral_comp_sub [SFinite μ]
     [μ.IsAddRightInvariant] {ψ ρ u : G → ℝ} {s : Set G} (hψ : Continuous ψ)
     (hψc : HasCompactSupport ψ) (hρ : Integrable ρ μ) (hρc : HasCompactSupport ρ)
@@ -662,10 +693,10 @@ theorem integral_mul_convolution_eq_integral_mul_integral_comp_sub [SFinite μ]
         · simp [ht]
         rw [Set.indicator_of_mem (hmem hx ht), mul_left_comm]
 
-/-- **Pairing a convolution with a test function, kernel inside.** For a continuous compactly
-supported `ψ`, a locally integrable `K` and an integrable compactly supported `g`, Fubini gives
-`∫ ψ (K ⋆ g) = ∫ g(t) (∫ ψ(x) K(x - t) dx) dt`, so the pairing moves onto the locally integrable
-factor `K`. -/
+/-- *Pairing a convolution with a test function, kernel inside.* For a continuous compactly
+supported {lean}`ψ`, a locally integrable {lean}`K` and an integrable compactly supported {lean}`g`,
+Fubini gives $`\int \psi \, (K \star g) = \int g(t) \left(\int \psi(x)\, K(x - t)\, dx\right) dt`,
+so the pairing moves onto the locally integrable factor {lean}`K`. -/
 theorem integral_mul_convolution_eq_integral_mul_integral_left_comp_sub [SFinite μ]
     [μ.IsAddLeftInvariant] [μ.IsAddRightInvariant] [μ.IsNegInvariant] {ψ K g : G → ℝ}
     (hψ : Continuous ψ) (hψc : HasCompactSupport ψ) (hK : LocallyIntegrable K μ)
@@ -676,9 +707,9 @@ theorem integral_mul_convolution_eq_integral_mul_integral_left_comp_sub [SFinite
     (hK.locallyIntegrableOn Set.univ) fun _ _ _ _ ↦ Set.mem_univ _
 
 omit [BorelSpace G] [SecondCountableTopology G] in
-/-- The integrand of `ρ ⋆ f` against the indicator of a measurable set `s`, on the product `G × G`.
-Its integral over the first factor at `t` is `ρ t` times the integral of `z ↦ f (z - t)` over
-`s`. -/
+/-- The integrand of $`\rho \star f` against the indicator of a measurable set {lean}`s`, on the
+product $`G \times G`. Its integral over the first factor at {lean}`t` is {lean}`ρ t` times the
+integral of $`z \mapsto f (z - t)` over {lean}`s`. -/
 private lemma integral_indicator_prod_convolution_integrand {s : Set G} (hs : MeasurableSet s)
     (ρ f : G → ℝ) (t : G) :
     ∫ z, (s ×ˢ Set.univ).indicator (fun q : G × G ↦ ρ q.2 * f (q.1 - q.2)) (z, t) ∂μ =
@@ -689,8 +720,8 @@ private lemma integral_indicator_prod_convolution_integrand {s : Set G} (hs : Me
     by_cases hz : z ∈ s <;> simp [hz]
   rw [h, integral_indicator hs, integral_const_mul]
 
-/-- The integrand of `ρ ⋆ f` against the indicator of a measurable set is integrable on
-`G × G`. -/
+/-- The integrand of $`\rho \star f` against the indicator of a measurable set is integrable on
+$`G \times G`. -/
 private lemma integrable_indicator_prod_convolution_integrand [SFinite μ]
     [μ.IsAddRightInvariant] {ρ f : G → ℝ} (hρ : Integrable ρ μ) (hf : Integrable f μ) {s : Set G}
     (hs : MeasurableSet s) :
@@ -698,17 +729,18 @@ private lemma integrable_indicator_prod_convolution_integrand [SFinite μ]
   simpa only [lsmul_apply, smul_eq_mul] using (hρ.convolution_integrand (lsmul ℝ ℝ) hf).indicator
     (hs.prod MeasurableSet.univ)
 
-/-- For integrable `ρ` and `f` and a measurable set `s`, the function
-`t ↦ ρ t * ∫_s f (z - t) dz` is integrable. -/
+/-- For integrable {lean}`ρ` and {lean}`f` and a measurable set {lean}`s`, the function
+$`t \mapsto \rho(t) \int_s f(z - t)\, dz` is integrable. -/
 theorem integrable_mul_setIntegral_comp_sub [SFinite μ] [μ.IsAddRightInvariant] {ρ f : G → ℝ}
     (hρ : Integrable ρ μ) (hf : Integrable f μ) {s : Set G} (hs : MeasurableSet s) :
     Integrable (fun t ↦ ρ t * ∫ z in s, f (z - t) ∂μ) μ :=
   (integrable_indicator_prod_convolution_integrand hρ hf hs).integral_prod_right.congr
     (.of_forall (integral_indicator_prod_convolution_integrand hs ρ f))
 
-/-- **Integrating a convolution over a set.** For integrable `ρ` and `f` and a measurable set `s`,
-Fubini gives `∫_s (ρ ⋆ f) = ∫ ρ(t) (∫_s f (z - t) dz) dt`: integrating the convolution over `s`
-averages the integrals of the translates of `f` over `s`. -/
+/-- *Integrating a convolution over a set.* For integrable {lean}`ρ` and {lean}`f` and a measurable
+set {lean}`s`, Fubini gives
+$`\int_s (\rho \star f) = \int \rho(t) \left(\int_s f(z - t)\, dz\right) dt`: integrating the
+convolution over {lean}`s` averages the integrals of the translates of {lean}`f` over {lean}`s`. -/
 theorem setIntegral_convolution_eq_integral_mul_setIntegral_comp_sub [SFinite μ]
     [μ.IsAddRightInvariant] {ρ f : G → ℝ} (hρ : Integrable ρ μ) (hf : Integrable f μ) {s : Set G}
     (hs : MeasurableSet s) :
@@ -729,8 +761,8 @@ variable {G F : Type*} [NormedAddCommGroup G] [MeasurableSpace G] [BorelSpace G]
 
 open Set
 
-/-- The integral of `f` over `ball x r` is the convolution of `f` with the indicator of
-`ball 0 r`, evaluated at `x`. -/
+/-- The integral of {lean}`f` over {lean}`ball x r` is the convolution of {lean}`f` with the
+indicator of {lean}`ball 0 r`, evaluated at {lean}`x`. -/
 theorem setIntegral_ball_eq_convolution (f : G → F) (x : G) (r : ℝ) :
     ∫ y in ball x r, f y ∂μ =
       (f ⋆[(lsmul ℝ ℝ).flip, μ] (ball (0 : G) r).indicator fun _ ↦ (1 : ℝ)) x := by
@@ -744,9 +776,11 @@ theorem setIntegral_ball_eq_convolution (f : G → F) (x : G) (r : ℝ) :
       rwa [mem_ball_zero_iff, ← dist_eq_norm, dist_comm]
     simp [ht, ht']
 
-/-- **Exchanging ball integrals.** Pairing a continuous compactly supported `φ` with the ball
-integrals of an integrable compactly supported `g` is pairing `g` with the ball integrals of `φ`:
-`∫ φ(x) (∫_{ball x r} g) dx = ∫ g(t) (∫_{ball t r} φ) dt`. -/
+/-- *Exchanging ball integrals.* Pairing a continuous compactly supported {lean}`φ` with the ball
+integrals of an integrable compactly supported {lean}`g` is pairing {lean}`g` with the ball
+integrals of {lean}`φ`:
+$`\int \varphi(x) \left(\int_{\operatorname{ball}(x, r)} g\right) dx = \int g(t) \left(\int_{\operatorname{ball}(t, r)} \varphi\right) dt`.
+-/
 theorem integral_mul_setIntegral_ball_eq [SecondCountableTopology G] [IsLocallyFiniteMeasure μ]
     [μ.IsAddRightInvariant] {φ g : G → ℝ} (hφ : Continuous φ) (hφc : HasCompactSupport φ)
     (hg : Integrable g μ) (hgc : HasCompactSupport g) (r : ℝ) :
@@ -806,11 +840,12 @@ variable {𝕜 G E E' F : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpa
   [MeasurableSpace G] [BorelSpace G] [SecondCountableTopology G] {μ : Measure G}
   [μ.IsAddLeftInvariant] [SFinite μ]
 
-/-- **Convolution with a kernel of integral zero.** If `f` is integrable with `∫ f = 0` and
-supported in `ball 0 R`, and `g` stays within `w` of `g x₀` on `ball x₀ R`, then
-`‖(f ⋆ g) x₀‖ ≤ ‖L‖ (∫ ‖f‖) w`. Only the oscillation of `g` near `x₀` enters, not its size:
-applied to the derivatives of a mollifier, this bounds the derivatives of a mollification by the
-local oscillation of the mollified function. -/
+/-- *Convolution with a kernel of integral zero.* If {lean}`f` is integrable with
+{lean}`∫ t, f t ∂μ = 0` and supported in {lean}`ball 0 R`, and {lean}`g` stays within {lean}`w` of
+{lean}`g x₀` on {lean}`ball x₀ R`, then {lean}`‖(f ⋆[L, μ] g) x₀‖ ≤ (‖L‖ * ∫ t, ‖f t‖ ∂μ) * w`. Only
+the oscillation of {lean}`g` near {lean}`x₀` enters, not its size: applied to the derivatives of a
+mollifier, this bounds the derivatives of a mollification by the local oscillation of the mollified
+function. -/
 theorem norm_convolution_le_of_integral_eq_zero (L : E →L[𝕜] E' →L[𝕜] F) {f : G → E}
     {g : G → E'} {x₀ : G} {R w : ℝ} (hw : 0 ≤ w) (hif : Integrable f μ)
     (hf0 : ∫ t, f t ∂μ = 0) (hf : Function.support f ⊆ Metric.ball 0 R)
@@ -831,9 +866,10 @@ variable {G F : Type*} [NormedAddCommGroup G] [MeasurableSpace G] [BorelSpace G]
   [μ.IsAddLeftInvariant] [μ.IsNegInvariant] [NormedAddCommGroup F] [NormedSpace ℝ F]
   {ψ : G → ℝ} {f : G → F}
 
-/-- **Mollification moves a function by a weighted average of its increments.** If `ψ` is a
-continuous compactly supported kernel of integral `1` and `f` is locally integrable, then
-`‖f x - (ψ ⋆ f) x‖ₑ` is at most the `‖ψ (x - ·)‖ₑ`-weighted integral of `‖f x - f w‖ₑ`. -/
+/-- *Mollification moves a function by a weighted average of its increments.* If {lean}`ψ` is a
+continuous compactly supported kernel of integral $`1` and {lean}`f` is locally integrable, then
+{lean}`‖f x - (ψ ⋆[lsmul ℝ ℝ, μ] f) x‖ₑ` is at most the $`\|\psi(x - \cdot)\|_{e}`-weighted integral
+of $`\|f(x) - f(w)\|_{e}`. -/
 theorem enorm_sub_convolution_lsmul_le [CompleteSpace F] (hψ : Continuous ψ)
     (hψc : HasCompactSupport ψ) (hψ1 : ∫ x, ψ x ∂μ = 1) (hf : LocallyIntegrable f μ) (x : G) :
     ‖f x - (ψ ⋆[lsmul ℝ ℝ, μ] f) x‖ₑ ≤ ∫⁻ w, ‖ψ (x - w)‖ₑ * ‖f x - f w‖ₑ ∂μ := by
@@ -849,9 +885,9 @@ theorem enorm_sub_convolution_lsmul_le [CompleteSpace F] (hψ : Continuous ψ)
   refine (eNorm_integral_le_lintegral_eNorm _).trans (le_of_eq (lintegral_congr fun w ↦ ?_))
   rw [eNorm_smul]
 
-/-- **Increments of a mollification.** For a continuous compactly supported kernel `ψ` and a
-locally integrable `f`, the increments of `ψ ⋆ f` are bounded by the `‖ψ‖ₑ`-weighted integral of
-the increments of the translates of `f`. -/
+/-- *Increments of a mollification.* For a continuous compactly supported kernel {lean}`ψ` and a
+locally integrable {lean}`f`, the increments of $`\psi \star f` are bounded by the
+$`\|\psi\|_{e}`-weighted integral of the increments of the translates of {lean}`f`. -/
 theorem enorm_convolution_lsmul_sub_convolution_lsmul_le (hψ : Continuous ψ)
     (hψc : HasCompactSupport ψ) (hf : LocallyIntegrable f μ) (x y : G) :
     ‖(ψ ⋆[lsmul ℝ ℝ, μ] f) x - (ψ ⋆[lsmul ℝ ℝ, μ] f) y‖ₑ ≤
@@ -862,10 +898,10 @@ theorem enorm_convolution_lsmul_sub_convolution_lsmul_le (hψ : Continuous ψ)
   refine (eNorm_integral_le_lintegral_eNorm _).trans (le_of_eq (lintegral_congr fun z ↦ ?_))
   simp only [lsmul_apply, ← smul_sub, eNorm_smul]
 
-/-- **Mollification by a bounded kernel of small support.** If `ψ` is a continuous kernel of
-integral `1` with `‖ψ‖ ≤ M`, vanishing off `closedBall 0 t`, and `f` is locally integrable, then
-`‖f x - (ψ ⋆ f) x‖ₑ` is at most `M` times the integral of `‖f x - f w‖ₑ` over
-`w ∈ closedBall x t`. -/
+/-- *Mollification by a bounded kernel of small support.* If {lean}`ψ` is a continuous kernel of
+integral $`1` with $`\|\psi\| \le M`, vanishing off {lean}`closedBall 0 t`, and {lean}`f` is locally
+integrable, then {lean}`‖f x - (ψ ⋆[lsmul ℝ ℝ, μ] f) x‖ₑ` is at most {lean}`M` times the integral of
+$`\|f(x) - f(w)\|_{e}` over $`w \in \operatorname{closedBall}(x, t)`. -/
 theorem enorm_sub_convolution_lsmul_le_mul_lintegral [CompleteSpace F] (hψ : Continuous ψ)
     (hψc : HasCompactSupport ψ) (hψ1 : ∫ x, ψ x ∂μ = 1) {t : ℝ}
     (hψt : Function.support ψ ⊆ closedBall 0 t) {M : ℝ} (hψM : ∀ x, ‖ψ x‖ ≤ M)
@@ -894,16 +930,16 @@ variable {𝕜 G E E' F : Type*} [NontriviallyNormedField 𝕜] [AddGroup G] [Me
   [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   [NormedSpace ℝ F]
 
-/-- Convolving `g` with the reflection `t ↦ f (-t)` and evaluating at `0` gives the pairing
-`∫ L (f t) (g t)`. -/
+/-- Convolving {lean}`g` with the reflection $`t \mapsto f (-t)` and evaluating at $`0` gives the
+pairing $`\int L(f(t), g(t))`. -/
 theorem convolution_comp_neg_apply_zero (L : E →L[𝕜] E' →L[𝕜] F) (f : G → E) (g : G → E') :
     ((fun t ↦ f (-t)) ⋆[L, μ] g) 0 = ∫ t, L (f t) (g t) ∂μ := by
   rw [convolution_def]
   simp_rw [zero_sub]
   exact integral_neg_eq_self (fun t ↦ L (f t) (g t)) μ
 
-/-- Convolving `g` with the reflection `t ↦ f (-t)` of a scalar kernel and evaluating at `0`
-gives the pairing `∫ f • g`. -/
+/-- Convolving {lean}`g` with the reflection $`t \mapsto f (-t)` of a scalar kernel and evaluating
+at $`0` gives the pairing $`\int f \cdot g`. -/
 theorem convolution_lsmul_comp_neg_apply_zero (f : G → 𝕜) (g : G → F) :
     ((fun t ↦ f (-t)) ⋆[lsmul 𝕜 𝕜, μ] g) 0 = ∫ t, f t • g t ∂μ :=
   convolution_comp_neg_apply_zero _ f g
@@ -918,9 +954,9 @@ variable {𝕜 G Ω E E' F : Type*} [NontriviallyNormedField 𝕜] [NormedAddCom
   [MeasurableNeg G] [MeasurableSpace Ω] {μ : Measure G} [SFinite μ] [μ.IsAddRightInvariant]
   {P : Measure Ω} [SFinite P]
 
-/-- The convolution in the first variable, `(x, ω) ↦ (f ⋆ u(·, ω)) x`, of an almost everywhere
-strongly measurable function `u` on a product `μ.prod P` with an almost everywhere strongly
-measurable kernel `f` is almost everywhere strongly measurable. -/
+/-- The convolution in the first variable, $`(x, \omega) \mapsto (f \star u(\cdot, \omega))(x)`, of
+an almost everywhere strongly measurable function {lean}`u` on a product {lean}`μ.prod P` with an
+almost everywhere strongly measurable kernel {lean}`f` is almost everywhere strongly measurable. -/
 theorem AEStronglyMeasurable.convolution_fst (L : E →L[𝕜] E' →L[𝕜] F) {f : G → E}
     (hf : AEStronglyMeasurable f μ) {u : G × Ω → E'} (hu : AEStronglyMeasurable u (μ.prod P)) :
     AEStronglyMeasurable (fun z => (f ⋆[L, μ] fun x => u (x, z.2)) z.1) (μ.prod P) :=

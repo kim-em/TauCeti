@@ -18,81 +18,92 @@ import TauCeti.Analysis.Distribution.TestFunction.PartitionOfUnity
 import TauCeti.Analysis.Distribution.TestFunction.Postcomp
 import TauCeti.Analysis.Distribution.TestFunction.SmulLeft
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cut-off distributions as tempered distributions
 
-Let `T` be a complex distribution on an open subset `Ω` of a finite-dimensional real normed space
-`E`, and `φ` a complex test function on `Ω`. The product `φ T` is a compactly supported
-distribution, and it extends to the tempered distribution
+Let $`T` be a complex distribution on an open subset $`\Omega` of a finite-dimensional real normed
+space $`E`, and $`\varphi` a complex test function on $`\Omega`. The product $`\varphi T` is a
+compactly supported distribution, and it extends to the tempered distribution
 
-`Distribution.cutoffTempered T φ : ψ ↦ T (φ ψ)`
+$`\operatorname{cutoffTempered}(T, \varphi) : \psi \mapsto T(\varphi \psi)`
 
-on all of `E`: the product of `φ` with a Schwartz function `ψ` is a test function on `Ω`, and
-since `T` has finite order on the support of `φ`, the pairing `T (φ ψ)` is bounded by finitely
-many Schwartz seminorms of `ψ`. This is the passage from distributions on open sets to the
-Fourier analysis of tempered distributions, and in particular to Mathlib's Bessel-potential
-spaces `H^s`: `φ T ∈ H^s` is a statement about `Distribution.cutoffTempered T φ`.
+on all of $`E`: the product of $`\varphi` with a Schwartz function $`\psi` is a test function on
+$`\Omega`, and since $`T` has finite order on the support of $`\varphi`, the pairing
+$`T(\varphi \psi)` is bounded by finitely many Schwartz seminorms of $`\psi`. This is the passage
+from distributions on open sets to the Fourier analysis of tempered distributions, and in particular
+to Mathlib's Bessel-potential spaces $`H^s`: $`\varphi T \in H^s` is a statement about
+$`\operatorname{cutoffTempered}(T, \varphi)`.
 
 The extension is unique: a tempered distribution is determined by its values on real compactly
-supported Schwartz functions (`TemperedDistribution.ext_real`), on which it must be `T (φ ψ)`. It
-only depends on the cutoff near the support of `T`.
+supported Schwartz functions ({name}`TemperedDistribution.ext_real`), on which it must be
+$`T(\varphi \psi)`. It only depends on the cutoff near the support of $`T`.
 
-Cutting off commutes with the operations of differential operators up to derivatives of the
-cutoff: multiplication by a smooth function moves into the cutoff, derivatives obey the Leibniz
-rule `∂_v (φ T) = (∂_v φ) T + φ ∂_v T`, and where a second cutoff `χ` equals one, the derivatives
-of `χ T` are those of `T`. These identities let a differential operator acting on a distribution
-on `Ω` be replaced by one acting on the tempered distribution `χ T`.
+Cutting off commutes with the operations of differential operators up to derivatives of the cutoff:
+multiplication by a smooth function moves into the cutoff, derivatives obey the Leibniz rule
+$`\partial_v (\varphi T) = (\partial_v \varphi) T + \varphi \partial_v T`, and where a second cutoff
+$`\chi` equals one, the derivatives of $`\chi T` are those of $`T`. These identities let a
+differential operator acting on a distribution on $`\Omega` be replaced by one acting on the
+tempered distribution $`\chi T`.
 
 ## Main declarations
 
-* `Distribution.cutoffTempered T φ`: the tempered distribution `φ T`.
-* `Distribution.cutoffTempered_def`, `Distribution.cutoffTempered_apply`: its value `T (φ ψ)` on
-  a Schwartz function `ψ`.
-* `Distribution.eq_cutoffTempered_of_forall`: uniqueness of the extension.
-* `Distribution.cutoffTempered_apply_congr`: `φ T` only sees the values of a Schwartz function on
-  `tsupport φ`.
-* `Distribution.cutoffTempered_congr`: independence of the cutoff near the support of `T`.
-* `Distribution.cutoffTempered_zero`, `Distribution.cutoffTempered_add`,
-  `Distribution.cutoffTempered_smul`, `Distribution.cutoffTempered_sum`: `φ T` is linear in `T`.
-* `Distribution.cutoffTempered_mapCLM_conjCLE`: cutting off the complex conjugate of `T` by `φ`
-  is conjugating the cut-off of `T` by `conj ∘ φ`.
-* `Distribution.cutoffTempered_eq_zero_of_disjoint`: `φ T = 0` when `φ` vanishes near the support
-  of `T`.
-* `Distribution.cutoffTempered_induction`: a property of tempered distributions that holds for `0`
-  and is preserved by sums passes from the cut-off distributions `ψ T` with `ψ` supported near
-  each point of the support of `χ` to `χ T`.
-* `Distribution.cutoffTempered_smulLeftCLM`: `φ (g T) = (g φ) T` for a smooth real `g`.
-* `Distribution.cutoffTempered_restrictCLM`: cutting off the restriction of `T` to an open
-  `Ω' ≤ Ω` by `φ` is cutting off `T` by `φ` extended by zero.
-* `Distribution.lineDerivOp_cutoffTempered`: the Leibniz rule for `φ T`.
-* `Distribution.smulLeftCLM_cutoffTempered`,
-  `Distribution.smulLeftCLM_iteratedLineDerivOp_cutoffTempered`: if `χ = 1` on the support of
-  `φ`, then `φ (χ T) = φ T` and `φ ∂^m (χ T) = φ ∂^m T`.
-* `Distribution.sum_smulLeftCLM_iteratedLineDerivOp_cutoffTempered`: cutting off a finite sum of
-  iterated derivatives with smooth coefficients.
-* `Distribution.smulLeftCLM_cutoffTempered_of_eqOn_one`: if `g = 1` on the support of `φ`, then
-  `g (φ T) = φ T`.
-* `Distribution.smulLeftCLM_cutoffTempered_of_mul_eq`: if `g φ = χ`, then `g (φ T) = χ T`.
-* `Distribution.cutoffTempered_toDistribution`: for a tempered distribution `u`, restricted to `Ω`
-  by `TemperedDistribution.toDistribution`, the tempered distribution `φ u` is the product of `u`
-  with `φ`.
-* `Distribution.isVanishingOn_sub_toDistribution_cutoffTempered`: `χ T` agrees with `T` where
-  `χ = 1`.
-* `Distribution.restrictCLM_toDistribution_cutoffTempered`: on an open set where `χ = 1`, the
-  restriction of `χ T` to any larger open set, for instance to all of `E`, agrees with `T`.
-* `Distribution.exists_mem_nhds_forall_cutoffTempered_restrictCLM_iff`,
-  `Distribution.exists_mem_nhds_forall_cutoffTempered_iff_exists_ne_zero` and their companions:
-  the basic properties of the local predicate "`P (ψ T)` for every test function `ψ` supported
-  near `x`", for a property `P` of tempered distributions, from which local regularity on a scale
-  of function spaces is built.
-* `Distribution.cutoffTempered_ofFun_apply`, `Distribution.cutoffTempered_ofFun_eq`,
-  `Distribution.ae_eq_of_cutoffTempered_ofFun_eq`: for the distribution `T` of a locally
-  integrable function `f`, `φ T` is the tempered distribution of the function `φ f`.
+* $`\operatorname{cutoffTempered}(T, \varphi)`: the tempered distribution $`\varphi T`.
+* {forward}`Distribution.cutoffTempered_def`, {forward}`Distribution.cutoffTempered_apply`: its
+  value $`T(\varphi \psi)` on a Schwartz function $`\psi`.
+* {forward}`Distribution.eq_cutoffTempered_of_forall`: uniqueness of the extension.
+* {forward}`Distribution.cutoffTempered_apply_congr`: $`\varphi T` only sees the values of a
+  Schwartz function on $`\operatorname{tsupport}(\varphi)`.
+* {forward}`Distribution.cutoffTempered_congr`: independence of the cutoff near the support of $`T`.
+* {forward}`Distribution.cutoffTempered_zero`, {forward}`Distribution.cutoffTempered_add`,
+  {forward}`Distribution.cutoffTempered_smul`, {forward}`Distribution.cutoffTempered_sum`:
+  $`\varphi T` is linear in $`T`.
+* {forward}`Distribution.cutoffTempered_mapCLM_conjCLE`: cutting off the complex conjugate of $`T`
+  by $`\varphi` is conjugating the cut-off of $`T` by $`\operatorname{conj} \circ \varphi`.
+* {forward}`Distribution.cutoffTempered_eq_zero_of_disjoint`: $`\varphi T = 0` when $`\varphi`
+  vanishes near the support of $`T`.
+* {forward}`Distribution.cutoffTempered_induction`: a property of tempered distributions that holds
+  for $`0` and is preserved by sums passes from the cut-off distributions $`\psi T` with $`\psi`
+  supported near each point of the support of $`\chi` to $`\chi T`.
+* {forward}`Distribution.cutoffTempered_smulLeftCLM`: $`\varphi (g T) = (g \varphi) T` for a smooth
+  real $`g`.
+* {forward}`Distribution.cutoffTempered_restrictCLM`: cutting off the restriction of $`T` to an open
+  $`\Omega' \le \Omega` by $`\varphi` is cutting off $`T` by $`\varphi` extended by zero.
+* {forward}`Distribution.lineDerivOp_cutoffTempered`: the Leibniz rule for $`\varphi T`.
+* {forward}`Distribution.smulLeftCLM_cutoffTempered`,
+  {forward}`Distribution.smulLeftCLM_iteratedLineDerivOp_cutoffTempered`: if $`\chi = 1` on the
+  support of $`\varphi`, then $`\varphi (\chi T) = \varphi T` and
+  $`\varphi \partial^m (\chi T) = \varphi \partial^m T`.
+* {forward}`Distribution.sum_smulLeftCLM_iteratedLineDerivOp_cutoffTempered`: cutting off a finite
+  sum of iterated derivatives with smooth coefficients.
+* {forward}`Distribution.smulLeftCLM_cutoffTempered_of_eqOn_one`: if $`g = 1` on the support of
+  $`\varphi`, then $`g (\varphi T) = \varphi T`.
+* {forward}`Distribution.smulLeftCLM_cutoffTempered_of_mul_eq`: if $`g \varphi = \chi`, then
+  $`g (\varphi T) = \chi T`.
+* {forward}`Distribution.cutoffTempered_toDistribution`: for a tempered distribution $`u`,
+  restricted to $`\Omega` by {name}`TemperedDistribution.toDistribution`, the tempered distribution
+  $`\varphi u` is the product of $`u` with $`\varphi`.
+* {forward}`Distribution.isVanishingOn_sub_toDistribution_cutoffTempered`: $`\chi T` agrees with
+  $`T` where $`\chi = 1`.
+* {forward}`Distribution.restrictCLM_toDistribution_cutoffTempered`: on an open set where
+  $`\chi = 1`, the restriction of $`\chi T` to any larger open set, for instance to all of $`E`,
+  agrees with $`T`.
+* {forward}`Distribution.exists_mem_nhds_forall_cutoffTempered_restrictCLM_iff`,
+  {forward}`Distribution.exists_mem_nhds_forall_cutoffTempered_iff_exists_ne_zero` and their
+  companions: the basic properties of the local predicate "$`P(\psi T)` for every test function
+  $`\psi` supported near $`x`", for a property $`P` of tempered distributions, from which local
+  regularity on a scale of function spaces is built.
+* {forward}`Distribution.cutoffTempered_ofFun_apply`,
+  {forward}`Distribution.cutoffTempered_ofFun_eq`,
+  {forward}`Distribution.ae_eq_of_cutoffTempered_ofFun_eq`: for the distribution $`T` of a locally
+  integrable function $`f`, $`\varphi T` is the tempered distribution of the function $`\varphi f`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, §2.3 (the order of a
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, §2.3 (the order of a
   compactly supported distribution) and §7.1 (compactly supported distributions are tempered).
 -/
 
@@ -107,12 +118,12 @@ namespace Distribution
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {Ω : Opens E}
 
-/-! ### The tempered distribution `φ T` -/
+/-! ### The tempered distribution $`\varphi T` -/
 
 section Cutoff
 
-/-- Since `T` has finite order on the support of `φ`, the pairing `T (φ ψ)` is bounded by finitely
-many Schwartz seminorms of `ψ`. -/
+/-- Since {lean}`T` has finite order on the support of {lean}`φ`, the pairing $`T(\varphi \psi)` is
+bounded by finitely many Schwartz seminorms of $`\psi`. -/
 private theorem exists_norm_complexPairing_bilinLeftCLM_le (T : 𝓓'(Ω, ℂ)) (φ : 𝓓(Ω, ℂ)) :
     ∃ (s : Finset (ℕ × ℕ)) (C : ℝ), 0 ≤ C ∧ ∀ ψ : 𝓢(E, ℂ),
       ‖T.complexPairing (bilinLeftCLM (ContinuousLinearMap.mul ℂ ℂ) (ψ.smooth ⊤) φ)‖ ≤
@@ -141,9 +152,9 @@ private theorem exists_norm_complexPairing_bilinLeftCLM_le (T : 𝓓'(Ω, ℂ)) 
   exact (ContDiffMapSupportedIn.norm_iteratedFDeriv_apply_le_seminorm_top ℂ).trans
     (ContDiffMapSupportedIn.seminorm_bilinLeftCLM_mul_le φK (ψ.smooth ⊤) hψ hi)
 
-/-- **The tempered distribution `φ T`.** For a complex distribution `T` on `Ω` and a complex test
-function `φ` on `Ω`, the compactly supported distribution `φ T`, extended to the tempered
-distribution `ψ ↦ T (φ ψ)` on all of `E`. -/
+/-- *The tempered distribution $`\varphi T`.* For a complex distribution {lean}`T` on {lean}`Ω` and
+a complex test function {lean}`φ` on {lean}`Ω`, the compactly supported distribution $`\varphi T`,
+extended to the tempered distribution $`\psi \mapsto T(\varphi \psi)` on all of {lean}`E`. -/
 def cutoffTempered (T : 𝓓'(Ω, ℂ)) (φ : 𝓓(Ω, ℂ)) : 𝓢'(E, ℂ) :=
   ContinuousLinearMap.toPointwiseConvergenceCLM _ _ _ _ <|
     SchwartzMap.mkCLMtoNormedSpace (σ := RingHom.id ℂ)
@@ -160,8 +171,8 @@ def cutoffTempered (T : 𝓓'(Ω, ℂ)) (φ : 𝓓(Ω, ℂ)) : 𝓢'(E, ℂ) :=
         simp [mul_left_comm])
       (exists_norm_complexPairing_bilinLeftCLM_le T φ)
 
-/-- The defining equation of `Distribution.cutoffTempered`: the value of `φ T` on a Schwartz
-function `ψ` is `T` paired with the product `φ ψ`. -/
+/-- The defining equation of {name}`Distribution.cutoffTempered`: the value of $`\varphi T` on a
+Schwartz function {lean}`ψ` is {lean}`T` paired with the product $`\varphi \psi`. -/
 theorem cutoffTempered_def (T : 𝓓'(Ω, ℂ)) (φ : 𝓓(Ω, ℂ)) (ψ : 𝓢(E, ℂ)) :
     T.cutoffTempered φ ψ =
       T.complexPairing (bilinLeftCLM (ContinuousLinearMap.mul ℂ ℂ) (ψ.smooth ⊤) φ) :=
@@ -169,8 +180,8 @@ theorem cutoffTempered_def (T : 𝓓'(Ω, ℂ)) (φ : 𝓓(Ω, ℂ)) (ψ : 𝓢(
   -- definition, as in Mathlib's own evaluation lemmas for maps built with it.
   (rfl)
 
-/-- The value of `φ T` on a Schwartz function `ψ` is the pairing of `T` with any test function
-equal to `φ ψ`. -/
+/-- The value of $`\varphi T` on a Schwartz function {lean}`ψ` is the pairing of {lean}`T` with any
+test function equal to $`\varphi \psi`. -/
 theorem cutoffTempered_apply (T : 𝓓'(Ω, ℂ)) (φ : 𝓓(Ω, ℂ)) {ψ : 𝓢(E, ℂ)} {χ : 𝓓(Ω, ℂ)}
     (hχ : ∀ x, χ x = φ x * ψ x) : T.cutoffTempered φ ψ = T.complexPairing χ := by
   rw [cutoffTempered_def]
@@ -178,8 +189,8 @@ theorem cutoffTempered_apply (T : 𝓓'(Ω, ℂ)) (φ : 𝓓(Ω, ℂ)) {ψ : �
   ext x
   simp [hχ]
 
-/-- **Locality of the cut-off.** The tempered distribution `φ T` only depends on the values of a
-Schwartz function on `tsupport φ`. -/
+/-- *Locality of the cut-off.* The tempered distribution $`\varphi T` only depends on the values of
+a Schwartz function on {lean}`tsupport φ`. -/
 theorem cutoffTempered_apply_congr (T : 𝓓'(Ω, ℂ)) (φ : 𝓓(Ω, ℂ)) {ψ ψ' : 𝓢(E, ℂ)}
     (h : EqOn ψ ψ' (tsupport φ)) : T.cutoffTempered φ ψ = T.cutoffTempered φ ψ' := by
   rw [cutoffTempered_def, cutoffTempered_def]
@@ -190,8 +201,8 @@ theorem cutoffTempered_apply_congr (T : 𝓓'(Ω, ℂ)) (φ : 𝓓(Ω, ℂ)) {ψ
   · rw [h hx]
   · simp [image_eq_zero_of_notMem_tsupport hx]
 
-/-- **Uniqueness of the extension.** A tempered distribution which takes the value `T (φ ψ)` on
-every real compactly supported Schwartz function `ψ` is `φ T`. -/
+/-- *Uniqueness of the extension.* A tempered distribution which takes the value $`T(\varphi \psi)`
+on every real compactly supported Schwartz function $`\psi` is $`\varphi T`. -/
 theorem eq_cutoffTempered_of_forall [FiniteDimensional ℝ E] (T : 𝓓'(Ω, ℂ)) (φ : 𝓓(Ω, ℂ))
     {S : 𝓢'(E, ℂ)}
     (hS : ∀ (ψ : 𝓢(E, ℝ)) (χ : 𝓓(Ω, ℂ)), HasCompactSupport ψ → (∀ x, χ x = φ x * ψ x) →
@@ -201,8 +212,8 @@ theorem eq_cutoffTempered_of_forall [FiniteDimensional ℝ E] (T : 𝓓'(Ω, ℂ
     rw [hS ψ (bilinLeftCLM (ContinuousLinearMap.mul ℂ ℂ)
       ((ψ.postcompCLM Complex.ofRealCLM).smooth ⊤) φ) hψ fun x ↦ by simp, cutoffTempered_def]
 
-/-- **Cutoff independence.** The tempered distribution `φ T` only depends on the germ of `φ` along
-the support of `T`. -/
+/-- *Cutoff independence.* The tempered distribution $`\varphi T` only depends on the germ of
+{lean}`φ` along the support of {lean}`T`. -/
 theorem cutoffTempered_congr (T : 𝓓'(Ω, ℂ)) {φ φ' : 𝓓(Ω, ℂ)}
     (h : (φ : E → ℂ) =ᶠ[𝓝ˢ (dsupport T)] φ') : T.cutoffTempered φ = T.cutoffTempered φ' := by
   ext ψ
@@ -210,9 +221,10 @@ theorem cutoffTempered_congr (T : 𝓓'(Ω, ℂ)) {φ φ' : 𝓓(Ω, ℂ)}
   exact T.complexPairing_eq_of_eventuallyEq (h.mono fun x hx ↦ by
     simp only [bilinLeftCLM_apply, ContinuousLinearMap.mul_apply', hx])
 
-/-- **Cutting off a restriction.** For an open set `Ω'` and a test function `φ` on `Ω'`, the
-cut-off `φ T|_{Ω'}` of the restriction of `T` is the cut-off of `T` by `TestFunction.monoCLM φ`,
-which is `φ` extended by zero to `Ω` when `Ω' ≤ Ω`. -/
+/-- *Cutting off a restriction.* For an open set {lean}`Ω'` and a test function {lean}`φ` on
+{lean}`Ω'`, the cut-off $`\varphi T|_{\Omega'}` of the restriction of {lean}`T` is the cut-off of
+{lean}`T` by {lean}`(TestFunction.monoCLM ℝ φ : 𝓓(Ω, ℂ))`, which is {lean}`φ` extended by zero to
+{lean}`Ω` when $`\Omega' \le \Omega`. -/
 theorem cutoffTempered_restrictCLM {Ω' : Opens E} (T : 𝓓'(Ω, ℂ)) (φ : 𝓓(Ω', ℂ)) :
     (restrictCLM T : 𝓓'(Ω', ℂ)).cutoffTempered φ = T.cutoffTempered (monoCLM ℝ φ) := by
   ext ψ
@@ -221,14 +233,14 @@ theorem cutoffTempered_restrictCLM {Ω' : Opens E} (T : 𝓓'(Ω, ℂ)) (φ : �
   ext x
   by_cases h : Ω' ≤ Ω <;> simp [h, bilinLeftCLM_apply]
 
-/-- The tempered distribution `φ T` is additive in `T`. -/
+/-- The tempered distribution $`\varphi T` is additive in {lean}`T`. -/
 @[simp]
 theorem cutoffTempered_add (T S : 𝓓'(Ω, ℂ)) (φ : 𝓓(Ω, ℂ)) :
     (T + S).cutoffTempered φ = T.cutoffTempered φ + S.cutoffTempered φ := by
   ext ψ
   simp only [add_apply, cutoffTempered_def, complexPairing_add]
 
-/-- The tempered distribution `φ T` is complex-linear in `T`. -/
+/-- The tempered distribution $`\varphi T` is complex-linear in {lean}`T`. -/
 @[simp]
 theorem cutoffTempered_smul (c : ℂ) (T : 𝓓'(Ω, ℂ)) (φ : 𝓓(Ω, ℂ)) :
     (c • T).cutoffTempered φ = c • T.cutoffTempered φ := by
@@ -241,36 +253,38 @@ theorem cutoffTempered_zero (φ : 𝓓(Ω, ℂ)) : (0 : 𝓓'(Ω, ℂ)).cutoffTe
   ext ψ
   simp [cutoffTempered_def, complexPairing_apply]
 
-/-- The tempered distribution `φ T` is additive in `T` over finite sums. -/
+/-- The tempered distribution $`\varphi T` is additive in {lean}`T` over finite sums. -/
 @[simp]
 theorem cutoffTempered_sum {ι : Type*} (s : Finset ι) (T : ι → 𝓓'(Ω, ℂ)) (φ : 𝓓(Ω, ℂ)) :
     (∑ i ∈ s, T i).cutoffTempered φ = ∑ i ∈ s, (T i).cutoffTempered φ :=
   map_sum (AddMonoidHom.mk' (fun S : 𝓓'(Ω, ℂ) ↦ S.cutoffTempered φ)
     fun S S' ↦ cutoffTempered_add S S' φ) T s
 
-/-- The tempered distribution `φ T` is additive in the cutoff `φ`. -/
+/-- The tempered distribution $`\varphi T` is additive in the cutoff {lean}`φ`. -/
 @[simp]
 theorem cutoffTempered_add_cutoff (T : 𝓓'(Ω, ℂ)) (φ φ' : 𝓓(Ω, ℂ)) :
     T.cutoffTempered (φ + φ') = T.cutoffTempered φ + T.cutoffTempered φ' := by
   ext ψ
   simp only [add_apply, cutoffTempered_def, map_add]
 
-/-- The tempered distribution `φ T` is additive in the cutoff `φ`, over finite sums. -/
+/-- The tempered distribution $`\varphi T` is additive in the cutoff {lean}`φ`, over finite sums. -/
 @[simp]
 theorem cutoffTempered_sum_cutoff {ι : Type*} (T : 𝓓'(Ω, ℂ)) (s : Finset ι) (φ : ι → 𝓓(Ω, ℂ)) :
     T.cutoffTempered (∑ i ∈ s, φ i) = ∑ i ∈ s, T.cutoffTempered (φ i) :=
   map_sum (AddMonoidHom.mk' T.cutoffTempered T.cutoffTempered_add_cutoff) φ s
 
-/-- The tempered distribution `φ T` is complex-linear in the cutoff `φ`. -/
+/-- The tempered distribution $`\varphi T` is complex-linear in the cutoff {lean}`φ`. -/
 @[simp]
 theorem cutoffTempered_smul_cutoff (T : 𝓓'(Ω, ℂ)) (c : ℂ) (φ : 𝓓(Ω, ℂ)) :
     T.cutoffTempered (c • φ) = c • T.cutoffTempered φ := by
   ext ψ
   simp only [smul_apply, cutoffTempered_def, map_smul, smul_eq_mul]
 
-/-- **Conjugating a cut-off distribution.** Cutting off the complex conjugate of `T` by `φ` gives
-the complex conjugate `ψ ↦ conj (u (conj ψ))` of the tempered distribution `u` obtained by cutting
-off `T` by the conjugate test function `conj ∘ φ`. -/
+/-- *Conjugating a cut-off distribution.* Cutting off the complex conjugate of {lean}`T` by
+{lean}`φ` gives the complex conjugate
+$`\psi \mapsto \operatorname{conj}(u(\operatorname{conj}(\psi)))` of the tempered distribution $`u`
+obtained by cutting off {lean}`T` by the conjugate test function
+$`\operatorname{conj} \circ \varphi`. -/
 theorem cutoffTempered_mapCLM_conjCLE (T : 𝓓'(Ω, ℂ)) (φ : 𝓓(Ω, ℂ)) :
     (mapCLM conjCLE.toContinuousLinearMap T).cutoffTempered φ =
       TemperedDistribution.conjPostcompCLM (starL ℂ : ℂ ≃L⋆[ℂ] ℂ).toContinuousLinearMap
@@ -283,7 +297,7 @@ theorem cutoffTempered_mapCLM_conjCLE (T : 𝓓'(Ω, ℂ)) (φ : 𝓓(Ω, ℂ)) 
   ext x
   simp [bilinLeftCLM_apply]
 
-/-- The cut-off `φ T` vanishes when `φ` vanishes near the support of `T`. -/
+/-- The cut-off $`\varphi T` vanishes when {lean}`φ` vanishes near the support of {lean}`T`. -/
 theorem cutoffTempered_eq_zero_of_disjoint (T : 𝓓'(Ω, ℂ)) {φ : 𝓓(Ω, ℂ)}
     (h : Disjoint (tsupport φ) (dsupport T)) : T.cutoffTempered φ = 0 := by
   -- `φ` vanishes on the open set `(tsupport φ)ᶜ`, a neighbourhood of the support of `T`.
@@ -296,11 +310,11 @@ theorem cutoffTempered_eq_zero_of_disjoint (T : 𝓓'(Ω, ℂ)) {φ : 𝓓(Ω, �
   ext ψ
   simp [cutoffTempered_def]
 
-/-- **From local to global properties of cut-off distributions.** Let `P` be a property of
-tempered distributions that holds for `0` and is preserved by sums. If every point of the support
-of `χ` has a neighbourhood `U` such that `P (ψ T)` holds for every test function `ψ` supported in
-`U`, then `P (χ T)` holds: `χ` is a finite sum of test functions supported in such
-neighbourhoods. -/
+/-- *From local to global properties of cut-off distributions.* Let {lean}`P` be a property of
+tempered distributions that holds for $`0` and is preserved by sums. If every point of the support
+of {lean}`χ` has a neighbourhood $`U` such that $`P(\psi T)` holds for every test function $`\psi`
+supported in $`U`, then $`P(\chi T)` holds: {lean}`χ` is a finite sum of test functions supported in
+such neighbourhoods. -/
 theorem cutoffTempered_induction (P : 𝓢'(E, ℂ) → Prop) (zero : P 0)
     (add : ∀ u v, P u → P v → P (u + v)) {T : 𝓓'(Ω, ℂ)} {χ : 𝓓(Ω, ℂ)}
     (h : ∀ x ∈ tsupport χ, ∃ U ∈ 𝓝 x, ∀ ψ : 𝓓(Ω, ℂ), tsupport ψ ⊆ U → P (T.cutoffTempered ψ)) :
@@ -319,8 +333,8 @@ section Operations
 open LineDeriv
 open scoped LineDeriv
 
-/-- Multiplying `T` by a smooth real function `g` before cutting off by `φ` is cutting `T` off by
-the test function `g φ`. -/
+/-- Multiplying {lean}`T` by a smooth real function {lean}`g` before cutting off by {lean}`φ` is
+cutting {lean}`T` off by the test function $`g \varphi`. -/
 @[simp]
 theorem cutoffTempered_smulLeftCLM {g : E → ℝ} (hg : ContDiff ℝ ∞ g) (T : 𝓓'(Ω, ℂ))
     (φ : 𝓓(Ω, ℂ)) :
@@ -332,7 +346,8 @@ theorem cutoffTempered_smulLeftCLM {g : E → ℝ} (hg : ContDiff ℝ ∞ g) (T 
   ext x
   simp [hg, mul_assoc]
 
-/-- **The Leibniz rule for `φ T`**: `∂_v (φ T) = (∂_v φ) T + φ ∂_v T`. -/
+/-- *The Leibniz rule for $`\varphi T`*:
+$`\partial_v (\varphi T) = (\partial_v \varphi) T + \varphi \partial_v T`. -/
 theorem lineDerivOp_cutoffTempered (T : 𝓓'(Ω, ℂ)) (φ : 𝓓(Ω, ℂ)) (v : E) :
     ∂_{v} (T.cutoffTempered φ) = T.cutoffTempered (∂_{v} φ) + (∂_{v} T).cutoffTempered φ := by
   ext ψ
@@ -356,8 +371,8 @@ theorem lineDerivOp_cutoffTempered (T : 𝓓'(Ω, ℂ)) (φ : 𝓓(Ω, ℂ)) (v 
     map_neg]
   ring
 
-/-- **Changing the cutoff by a multiplier.** If a function `g` of temperate growth satisfies
-`g φ = χ`, then `g (φ T) = χ T`. -/
+/-- *Changing the cutoff by a multiplier.* If a function {lean}`g` of temperate growth satisfies
+$`g \varphi = \chi`, then $`g (\varphi T) = \chi T`. -/
 theorem smulLeftCLM_cutoffTempered_of_mul_eq (T : 𝓓'(Ω, ℂ)) {φ χ : 𝓓(Ω, ℂ)} {g : E → ℂ}
     (hg : g.HasTemperateGrowth) (h : ∀ x, g x * φ x = χ x) :
     TemperedDistribution.smulLeftCLM ℂ g (T.cutoffTempered φ) = T.cutoffTempered χ := by
@@ -369,8 +384,8 @@ theorem smulLeftCLM_cutoffTempered_of_mul_eq (T : 𝓓'(Ω, ℂ)) {φ χ : 𝓓(
     SchwartzMap.smulLeftCLM_apply_apply hg, smul_eq_mul, ← h x]
   ring
 
-/-- **Cutting off a cut-off distribution.** If `χ = 1` on the support of `φ`, then
-`φ (χ T) = φ T`. -/
+/-- *Cutting off a cut-off distribution.* If $`\chi = 1` on the support of {lean}`φ`, then
+$`\varphi (\chi T) = \varphi T`. -/
 theorem smulLeftCLM_cutoffTempered (T : 𝓓'(Ω, ℂ)) {χ φ : 𝓓(Ω, ℂ)}
     (h : ∀ x ∈ tsupport φ, χ x = 1) :
     TemperedDistribution.smulLeftCLM ℂ (φ : E → ℂ) (T.cutoffTempered χ) = T.cutoffTempered φ :=
@@ -380,8 +395,9 @@ theorem smulLeftCLM_cutoffTempered (T : 𝓓'(Ω, ℂ)) {χ φ : 𝓓(Ω, ℂ)}
       · rw [h x hx, mul_one]
       · simp [image_eq_zero_of_notMem_tsupport hx]
 
-/-- **Multiplying a cut-off distribution by a function equal to one on the cutoff.** If a function
-`g` of temperate growth equals `1` on the support of `φ`, then `g (φ T) = φ T`. -/
+/-- *Multiplying a cut-off distribution by a function equal to one on the cutoff.* If a function
+{lean}`g` of temperate growth equals $`1` on the support of {lean}`φ`, then
+$`g (\varphi T) = \varphi T`. -/
 theorem smulLeftCLM_cutoffTempered_of_eqOn_one (T : 𝓓'(Ω, ℂ)) (φ : 𝓓(Ω, ℂ)) {g : E → ℂ}
     (hg : g.HasTemperateGrowth) (h : EqOn g 1 (tsupport φ)) :
     TemperedDistribution.smulLeftCLM ℂ g (T.cutoffTempered φ) = T.cutoffTempered φ := by
@@ -390,8 +406,9 @@ theorem smulLeftCLM_cutoffTempered_of_eqOn_one (T : 𝓓'(Ω, ℂ)) (φ : 𝓓(�
   exact T.cutoffTempered_apply_congr φ fun x hx ↦ by
     rw [SchwartzMap.smulLeftCLM_apply_apply hg, h hx, Pi.one_apply, one_smul]
 
-/-- **Derivatives of a cut-off distribution where the cutoff is one.** If `χ = 1` on the support
-of `φ`, then cutting the derivative `∂^m (χ T)` off by `φ` gives `φ ∂^m T`. -/
+/-- *Derivatives of a cut-off distribution where the cutoff is one.* If $`\chi = 1` on the support
+of {lean}`φ`, then cutting the derivative $`\partial^m (\chi T)` off by {lean}`φ` gives
+$`\varphi \partial^m T`. -/
 theorem smulLeftCLM_iteratedLineDerivOp_cutoffTempered (T : 𝓓'(Ω, ℂ)) {χ φ : 𝓓(Ω, ℂ)}
     (h : ∀ x ∈ tsupport φ, χ x = 1) {k : ℕ} (m : Fin k → E) :
     TemperedDistribution.smulLeftCLM ℂ (φ : E → ℂ) (∂^{m} (T.cutoffTempered χ)) =
@@ -416,9 +433,9 @@ theorem smulLeftCLM_iteratedLineDerivOp_cutoffTempered (T : 𝓓'(Ω, ℂ)) {χ 
       lineDerivOp_cutoffTempered]
     abel
 
-/-- Cutting off a differential operator: if `χ = 1` on the support of `ψ`, the operator
-`∑ i ∈ t, c i (g i ψ) ∂^(m i)`, whose coefficients are cut off by `ψ`, applied to `χ T` is `ψ P T`
-for `P = ∑ i ∈ t, c i g i ∂^(m i)`. -/
+/-- Cutting off a differential operator: if $`\chi = 1` on the support of {lean}`ψ`, the operator
+$`\sum_{i \in t} c(i) (g(i) \psi) \partial^{m(i)}`, whose coefficients are cut off by {lean}`ψ`,
+applied to $`\chi T` is $`\psi P T` for $`P = \sum_{i \in t} c(i) g(i) \partial^{m(i)}`. -/
 theorem sum_smulLeftCLM_iteratedLineDerivOp_cutoffTempered {ι : Type*} {t : Finset ι} {c : ι → ℂ}
     {g : ι → E → ℝ} {k : ι → ℕ} {m : ∀ i, Fin (k i) → E} (hg : ∀ i, ContDiff ℝ ∞ (g i))
     (T : 𝓓'(Ω, ℂ))
@@ -444,8 +461,8 @@ end Operations
 
 section ToDistribution
 
-/-- The complex-linear extension of the restriction of a tempered distribution `u` to `Ω` is `u`
-itself on complex test functions. -/
+/-- The complex-linear extension of the restriction of a tempered distribution {lean}`u` to
+{lean}`Ω` is {lean}`u` itself on complex test functions. -/
 @[simp]
 theorem complexPairing_toDistribution (u : 𝓢'(E, ℂ)) (φ : 𝓓(Ω, ℂ)) :
     (TemperedDistribution.toDistribution Ω u).complexPairing φ = u (toSchwartzMapCLM ℝ φ) := by
@@ -456,9 +473,9 @@ theorem complexPairing_toDistribution (u : 𝓢'(E, ℂ)) (φ : 𝓓(Ω, ℂ)) :
   ext x
   simpa [postcompCLM_apply, mul_comm] using re_add_im (φ x)
 
-/-- **Cutting off a tempered distribution.** For a tempered distribution `u` restricted to `Ω`
-and a test function `φ` on `Ω`, the tempered distribution `φ u` of `Distribution.cutoffTempered`
-is the product of `u` with `φ`. -/
+/-- *Cutting off a tempered distribution.* For a tempered distribution {lean}`u` restricted to
+{lean}`Ω` and a test function {lean}`φ` on {lean}`Ω`, the tempered distribution $`\varphi u` of
+{name}`Distribution.cutoffTempered` is the product of {lean}`u` with {lean}`φ`. -/
 @[simp]
 theorem cutoffTempered_toDistribution (u : 𝓢'(E, ℂ)) (φ : 𝓓(Ω, ℂ)) :
     (TemperedDistribution.toDistribution Ω u).cutoffTempered φ =
@@ -470,9 +487,9 @@ theorem cutoffTempered_toDistribution (u : 𝓢'(E, ℂ)) (φ : 𝓓(Ω, ℂ)) :
   ext x
   simp [SchwartzMap.smulLeftCLM_apply_apply (φ.hasCompactSupport.hasTemperateGrowth φ.contDiff)]
 
-/-- **A distribution agrees with its cut-off where the cutoff is one.** If `χ = 1` on a set `V`,
-then `T` and the restriction to `Ω` of the tempered distribution `χ T` agree on the test functions
-supported in `V`. -/
+/-- *A distribution agrees with its cut-off where the cutoff is one.* If $`\chi = 1` on a set
+{lean}`V`, then {lean}`T` and the restriction to {lean}`Ω` of the tempered distribution $`\chi T`
+agree on the test functions supported in {lean}`V`. -/
 theorem isVanishingOn_sub_toDistribution_cutoffTempered (T : 𝓓'(Ω, ℂ)) {χ : 𝓓(Ω, ℂ)} {V : Set E}
     (hχ : ∀ x ∈ V, χ x = 1) :
     IsVanishingOn ⇑(T - TemperedDistribution.toDistribution Ω (T.cutoffTempered χ)) V := by
@@ -483,10 +500,10 @@ theorem isVanishingOn_sub_toDistribution_cutoffTempered (T : 𝓓'(Ω, ℂ)) {χ
   · simp [hχ x (hφ hx)]
   · simp [image_eq_zero_of_notMem_tsupport hx]
 
-/-- **A distribution agrees with its cut-off where the cutoff is one.** If `χ = 1` on an open set
-`B ≤ Ω`, then `T` and the tempered distribution `χ T`, restricted to any open set `Ω' ≥ B`, have
-the same restriction to `B`. For `Ω' = E` this extends `T` from a neighbourhood of a point to a
-distribution on all of `E`. -/
+/-- *A distribution agrees with its cut-off where the cutoff is one.* If $`\chi = 1` on an open set
+$`B \le \Omega`, then {lean}`T` and the tempered distribution $`\chi T`, restricted to any open set
+$`\Omega' \ge B`, have the same restriction to {lean}`B`. For $`\Omega' = E` this extends {lean}`T`
+from a neighbourhood of a point to a distribution on all of {lean}`E`. -/
 theorem restrictCLM_toDistribution_cutoffTempered (T : 𝓓'(Ω, ℂ)) {χ : 𝓓(Ω, ℂ)}
     {Ω' B : Opens E} (hBΩ : B ≤ Ω) (hBΩ' : B ≤ Ω') (hχ : ∀ x ∈ B, χ x = 1) :
     (restrictCLM (TemperedDistribution.toDistribution Ω' (T.cutoffTempered χ)) : 𝓓'(B, ℂ)) =
@@ -503,17 +520,19 @@ end ToDistribution
 
 /-! ### Local properties of cut-off distributions
 
-A property `P` of tempered distributions gives a local property of a distribution `T` on `Ω` at a
-point `x`: some neighbourhood `U ⊆ Ω` of `x` has `P (ψ T)` for every test function `ψ` supported
-in `U`. Local regularity on a scale of function spaces, such as `Distribution.IsLocallyMemBesovAt`,
+A property $`P` of tempered distributions gives a local property of a distribution $`T` on $`\Omega`
+at a point $`x`: some neighbourhood $`U \subseteq \Omega` of $`x` has $`P(\psi T)` for every test
+function $`\psi` supported in $`U`. Local regularity on a scale of function spaces, such as
+{name (scope := "TauCeti.Analysis.FunctionalSpaces.BesovSpace.Local")}`Distribution.IsLocallyMemBesovAt`,
 is of this form; the lemmas below state its basic properties once, under the closure properties of
-`P` that each of them needs. -/
+$`P` that each of them needs. -/
 
 section LocalProperty
 
 variable (P : 𝓢'(E, ℂ) → Prop) {T : 𝓓'(Ω, ℂ)} {x : E}
 
-/-- The points near which every cut-off distribution `ψ T` satisfies `P` form an open set. -/
+/-- The points near which every cut-off distribution $`\psi T` satisfies {lean}`P` form an open set.
+-/
 theorem isOpen_setOf_exists_mem_nhds_forall_cutoffTempered (T : 𝓓'(Ω, ℂ)) :
     IsOpen {x : E | ∃ U ∈ 𝓝 x, U ⊆ Ω ∧
       ∀ ψ : 𝓓(Ω, ℂ), tsupport ψ ⊆ U → P (T.cutoffTempered ψ)} := by
@@ -522,7 +541,8 @@ theorem isOpen_setOf_exists_mem_nhds_forall_cutoffTempered (T : 𝓓'(Ω, ℂ)) 
 
 variable {P}
 
-/-- Near `x`, the cut-off distributions `ψ T` satisfy any consequence `Q` of `P` they satisfy. -/
+/-- Near {lean}`x`, the cut-off distributions $`\psi T` satisfy any consequence {lean}`Q` of
+{lean}`P` they satisfy. -/
 theorem exists_mem_nhds_forall_cutoffTempered_mono {Q : 𝓢'(E, ℂ) → Prop}
     (h : ∃ U ∈ 𝓝 x, U ⊆ Ω ∧ ∀ ψ : 𝓓(Ω, ℂ), tsupport ψ ⊆ U → P (T.cutoffTempered ψ))
     (hPQ : ∀ u, P u → Q u) :
@@ -530,23 +550,23 @@ theorem exists_mem_nhds_forall_cutoffTempered_mono {Q : 𝓢'(E, ℂ) → Prop}
   let ⟨U, hU, hUΩ, hT⟩ := h
   ⟨U, hU, hUΩ, fun ψ hψ ↦ hPQ _ (hT ψ hψ)⟩
 
-/-- If `P 0` holds, every cut-off of the zero distribution satisfies `P` near each point of
-`Ω`. -/
+/-- If {lean}`P 0` holds, every cut-off of the zero distribution satisfies {lean}`P` near each point
+of {lean}`Ω`. -/
 theorem exists_mem_nhds_forall_cutoffTempered_zero (hP : P 0) (hx : x ∈ Ω) :
     ∃ U ∈ 𝓝 x, U ⊆ Ω ∧
       ∀ ψ : 𝓓(Ω, ℂ), tsupport ψ ⊆ U → P ((0 : 𝓓'(Ω, ℂ)).cutoffTempered ψ) :=
   ⟨Ω, Ω.isOpen.mem_nhds hx, subset_rfl, fun ψ _ ↦ by rwa [cutoffTempered_zero]⟩
 
-/-- If `P` is preserved by complex scalar multiplication, then so is the property that the
-cut-off distributions near `x` satisfy `P`. -/
+/-- If {lean}`P` is preserved by complex scalar multiplication, then so is the property that the
+cut-off distributions near {lean}`x` satisfy {lean}`P`. -/
 theorem exists_mem_nhds_forall_cutoffTempered_smul (hP : ∀ (c : ℂ) u, P u → P (c • u))
     (h : ∃ U ∈ 𝓝 x, U ⊆ Ω ∧ ∀ ψ : 𝓓(Ω, ℂ), tsupport ψ ⊆ U → P (T.cutoffTempered ψ)) (c : ℂ) :
     ∃ U ∈ 𝓝 x, U ⊆ Ω ∧ ∀ ψ : 𝓓(Ω, ℂ), tsupport ψ ⊆ U → P ((c • T).cutoffTempered ψ) :=
   let ⟨U, hU, hUΩ, hT⟩ := h
   ⟨U, hU, hUΩ, fun ψ hψ ↦ by rw [cutoffTempered_smul]; exact hP c _ (hT ψ hψ)⟩
 
-/-- If `P` is preserved by sums, then so is the property that the cut-off distributions near `x`
-satisfy `P`. -/
+/-- If {lean}`P` is preserved by sums, then so is the property that the cut-off distributions near
+{lean}`x` satisfy {lean}`P`. -/
 theorem exists_mem_nhds_forall_cutoffTempered_add (hP : ∀ u v, P u → P v → P (u + v))
     {S : 𝓓'(Ω, ℂ)}
     (hS : ∃ U ∈ 𝓝 x, U ⊆ Ω ∧ ∀ ψ : 𝓓(Ω, ℂ), tsupport ψ ⊆ U → P (S.cutoffTempered ψ))
@@ -558,8 +578,8 @@ theorem exists_mem_nhds_forall_cutoffTempered_add (hP : ∀ u v, P u → P v →
     rw [cutoffTempered_add]
     exact hP _ _ (hSU ψ (hψ.trans inter_subset_left)) (hTV ψ (hψ.trans inter_subset_right))⟩
 
-/-- At a point of an open subset `Ω' ≤ Ω`, the cut-off distributions of the restriction `T|_{Ω'}`
-satisfy `P` near `x` exactly when those of `T` do. -/
+/-- At a point of an open subset $`\Omega' \le \Omega`, the cut-off distributions of the restriction
+$`T|_{\Omega'}` satisfy {lean}`P` near {lean}`x` exactly when those of {lean}`T` do. -/
 theorem exists_mem_nhds_forall_cutoffTempered_restrictCLM_iff {Ω' : Opens E} (h : Ω' ≤ Ω)
     (hx : x ∈ Ω') :
     (∃ U ∈ 𝓝 x, U ⊆ Ω' ∧ ∀ ψ : 𝓓(Ω', ℂ), tsupport ψ ⊆ U →
@@ -576,8 +596,8 @@ theorem exists_mem_nhds_forall_cutoffTempered_restrictCLM_iff {Ω' : Opens E} (h
     rw [cutoffTempered_restrictCLM]
     exact hT _ (by rw [TestFunction.coe_monoCLM_of_le le_rfl h]; exact hψ.trans inter_subset_left)
 
-/-- If the cut-off distributions of `T` near `x` satisfy `P`, so do those of a smooth multiple
-`g T`. -/
+/-- If the cut-off distributions of {lean}`T` near {lean}`x` satisfy {lean}`P`, so do those of a
+smooth multiple $`g T`. -/
 theorem exists_mem_nhds_forall_cutoffTempered_smulLeftCLM
     (h : ∃ U ∈ 𝓝 x, U ⊆ Ω ∧ ∀ ψ : 𝓓(Ω, ℂ), tsupport ψ ⊆ U → P (T.cutoffTempered ψ))
     {g : E → ℝ} (hg : ContDiff ℝ ∞ g) :
@@ -589,9 +609,9 @@ theorem exists_mem_nhds_forall_cutoffTempered_smulLeftCLM
     exact hT _ ((TestFunction.tsupport_smulLeftCLM_subset _ ψ).trans
       (inter_subset_right.trans hψ))⟩
 
-/-- **Testing with one cutoff.** If `P` is preserved by multiplication with test functions, the
-cut-off distributions of `T` near `x` satisfy `P` exactly when `χ T` does for some test function
-`χ` equal to one near `x`. -/
+/-- *Testing with one cutoff.* If {lean}`P` is preserved by multiplication with test functions, the
+cut-off distributions of {lean}`T` near {lean}`x` satisfy {lean}`P` exactly when $`\chi T` does for
+some test function $`\chi` equal to one near {lean}`x`. -/
 theorem exists_mem_nhds_forall_cutoffTempered_iff_exists_eventually_eq_one
     [FiniteDimensional ℝ E]
     (hP : ∀ u (ψ : 𝓓(Ω, ℂ)), P u → P (TemperedDistribution.smulLeftCLM ℂ (ψ : E → ℂ) u)) :
@@ -609,9 +629,9 @@ theorem exists_mem_nhds_forall_cutoffTempered_iff_exists_eventually_eq_one
     rw [← smulLeftCLM_cutoffTempered T fun y hy ↦ (hψ hy).1]
     exact hP _ ψ hT
 
-/-- **Testing with one nonvanishing cutoff.** If `P` is preserved by multiplication with test
-functions, the cut-off distributions of `T` near `x` satisfy `P` exactly when `χ T` does for some
-test function `χ` with `χ x ≠ 0`. -/
+/-- *Testing with one nonvanishing cutoff.* If {lean}`P` is preserved by multiplication with test
+functions, the cut-off distributions of {lean}`T` near {lean}`x` satisfy {lean}`P` exactly when
+$`\chi T` does for some test function $`\chi` with $`\chi x \ne 0`. -/
 theorem exists_mem_nhds_forall_cutoffTempered_iff_exists_ne_zero
     [FiniteDimensional ℝ E]
     (hP : ∀ u (ψ : 𝓓(Ω, ℂ)), P u → P (TemperedDistribution.smulLeftCLM ℂ (ψ : E → ℂ) u)) :
@@ -626,9 +646,9 @@ theorem exists_mem_nhds_forall_cutoffTempered_iff_exists_ne_zero
     (h.hasCompactSupport.hasTemperateGrowth h.contDiff) hhχ]
   exact hP _ h hT
 
-/-- If `P` is preserved by multiplication with test functions, then where a smooth function `g`
-does not vanish, the cut-off distributions of the smooth multiple `g T` satisfy `P` near `x`
-exactly when those of `T` do. -/
+/-- If {lean}`P` is preserved by multiplication with test functions, then where a smooth function
+{lean}`g` does not vanish, the cut-off distributions of the smooth multiple $`g T` satisfy {lean}`P`
+near {lean}`x` exactly when those of {lean}`T` do. -/
 theorem exists_mem_nhds_forall_cutoffTempered_smulLeftCLM_iff [FiniteDimensional ℝ E]
     (hP : ∀ u (ψ : 𝓓(Ω, ℂ)), P u → P (TemperedDistribution.smulLeftCLM ℂ (ψ : E → ℂ) u))
     {g : E → ℝ} (hg : ContDiff ℝ ∞ g) (hx : g x ≠ 0) :
@@ -642,9 +662,9 @@ theorem exists_mem_nhds_forall_cutoffTempered_smulLeftCLM_iff [FiniteDimensional
     ⟨TestFunction.smulLeftCLM _ _ _ g χ, by simp [hg, hx, hχx], ?_⟩
   rwa [← cutoffTempered_smulLeftCLM hg]
 
-/-- If `P` holds for a tempered distribution `u` and is preserved by multiplication with test
-functions, then the cut-off distributions of `u`, as a distribution on `Ω`, satisfy `P` near every
-point of `Ω`. -/
+/-- If {lean}`P` holds for a tempered distribution {lean}`u` and is preserved by multiplication with
+test functions, then the cut-off distributions of {lean}`u`, as a distribution on {lean}`Ω`, satisfy
+{lean}`P` near every point of {lean}`Ω`. -/
 theorem exists_mem_nhds_forall_cutoffTempered_toDistribution
     (hP : ∀ u (ψ : 𝓓(Ω, ℂ)), P u → P (TemperedDistribution.smulLeftCLM ℂ (ψ : E → ℂ) u))
     {u : 𝓢'(E, ℂ)} (hu : P u) (hx : x ∈ Ω) :
@@ -654,8 +674,8 @@ theorem exists_mem_nhds_forall_cutoffTempered_toDistribution
     rw [cutoffTempered_toDistribution]
     exact hP u ψ hu⟩
 
-/-- If `P 0` holds, the cut-off distributions of `T` satisfy `P` near every point of `Ω` outside
-the support of `T`, since they vanish there. -/
+/-- If {lean}`P 0` holds, the cut-off distributions of {lean}`T` satisfy {lean}`P` near every point
+of {lean}`Ω` outside the support of {lean}`T`, since they vanish there. -/
 theorem exists_mem_nhds_forall_cutoffTempered_of_notMem_dsupport (hP : P 0) (hx : x ∈ Ω)
     (hxT : x ∉ dsupport T) :
     ∃ U ∈ 𝓝 x, U ⊆ Ω ∧ ∀ ψ : 𝓓(Ω, ℂ), tsupport ψ ⊆ U → P (T.cutoffTempered ψ) :=
@@ -664,8 +684,8 @@ theorem exists_mem_nhds_forall_cutoffTempered_of_notMem_dsupport (hP : P 0) (hx 
       rwa [cutoffTempered_eq_zero_of_disjoint T
         (Set.subset_compl_iff_disjoint_right.1 (hψ.trans inter_subset_right))]⟩
 
-/-- If `P` is preserved by complex conjugation of tempered distributions, then so is the property
-that the cut-off distributions near `x` satisfy `P`. -/
+/-- If {lean}`P` is preserved by complex conjugation of tempered distributions, then so is the
+property that the cut-off distributions near {lean}`x` satisfy {lean}`P`. -/
 theorem exists_mem_nhds_forall_cutoffTempered_mapCLM_conjCLE
     (hP : ∀ u, P u →
       P (TemperedDistribution.conjPostcompCLM (starL ℂ : ℂ ≃L⋆[ℂ] ℂ).toContinuousLinearMap u))
@@ -692,8 +712,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 variable {f : E → ℂ}
 
-/-- The cut-off `φ T` of the distribution `T` of a locally integrable function `f`, evaluated on a
-Schwartz function `ψ`, is the integral of `ψ φ f`. -/
+/-- The cut-off $`\varphi T` of the distribution $`T` of a locally integrable function {lean}`f`,
+evaluated on a Schwartz function {lean}`ψ`, is the integral of $`\psi \varphi f`. -/
 theorem cutoffTempered_ofFun_apply (hf : LocallyIntegrableOn f Ω) (φ : 𝓓(Ω, ℂ)) (ψ : 𝓢(E, ℂ)) :
     (ofFun Ω f volume ⊤).cutoffTempered φ ψ = ∫ x, ψ x * (φ x * f x) := by
   rw [cutoffTempered_def, complexPairing_ofFun hf]
@@ -704,8 +724,8 @@ theorem cutoffTempered_ofFun_apply (hf : LocallyIntegrableOn f Ω) (φ : 𝓓(Ω
 
 variable {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- The cut-off `φ T` of the distribution `T` of a locally integrable function `f` is the tempered
-distribution of any `Lᵖ` function agreeing almost everywhere with `φ f`. -/
+/-- The cut-off $`\varphi T` of the distribution $`T` of a locally integrable function {lean}`f` is
+the tempered distribution of any $`L^p` function agreeing almost everywhere with $`\varphi f`. -/
 theorem cutoffTempered_ofFun_eq (hf : LocallyIntegrableOn f Ω) (φ : 𝓓(Ω, ℂ))
     {g : Lp ℂ p (volume : Measure E)} (hg : g =ᵐ[volume] fun x ↦ φ x * f x) :
     (ofFun Ω f volume ⊤).cutoffTempered φ = (g : 𝓢'(E, ℂ)) := by
@@ -715,8 +735,8 @@ theorem cutoffTempered_ofFun_eq (hf : LocallyIntegrableOn f Ω) (φ : 𝓓(Ω, �
   filter_upwards [hg] with x hx
   rw [hx, smul_eq_mul]
 
-/-- An `Lᵖ` function whose tempered distribution is the cut-off `φ T` of the distribution `T` of a
-locally integrable function `f` agrees almost everywhere with `φ f`. -/
+/-- An $`L^p` function whose tempered distribution is the cut-off $`\varphi T` of the distribution
+$`T` of a locally integrable function {lean}`f` agrees almost everywhere with $`\varphi f`. -/
 theorem ae_eq_of_cutoffTempered_ofFun_eq (hf : LocallyIntegrableOn f Ω) (φ : 𝓓(Ω, ℂ))
     {g : Lp ℂ p (volume : Measure E)}
     (hg : (ofFun Ω f volume ⊤).cutoffTempered φ = (g : 𝓢'(E, ℂ))) :

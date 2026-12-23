@@ -7,33 +7,41 @@ module
 
 public import TauCeti.Analysis.Convex.Sequence.FiniteSlopeMultiset
 public import TauCeti.Analysis.Convex.Sequence.Minkowski.Face
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Minkowski sums of finite slope data
 
-The Minkowski sum of two nonempty convex polygons with finite domain is again such a polygon.
-This file transports `minkowskiSum` to the finite unit-slope presentation
-`FiniteSlopeData ℝ`. The first points add, the horizontal lengths add, and the finite slope
-multisets add. The last statement is the geometric input to the additivity of the slope
-multisets of Newton polygons of polynomials under multiplication.
+The Minkowski sum of two nonempty convex polygons with finite domain is again such a polygon. This
+file transports {forward (full := TauCeti.FiniteSlopeData.minkowskiSum)}`minkowskiSum` to the finite
+unit-slope presentation {forward_lean (ns := TauCeti.FiniteSlopeData)}`FiniteSlopeData ℝ`. The first
+points add, the horizontal lengths add, and the finite slope multisets add. The last statement is
+the geometric input to the additivity of the slope multisets of Newton polygons of polynomials under
+multiplication.
 
-The slope multiset is compared through face widths: at every real slope `σ` both polygons
-have a finite face, the face of the sum at `σ` is the sum of these faces, and the
-multiplicity of `σ` is the width of the face.
+The slope multiset is compared through face widths: at every real slope $`\sigma` both polygons
+have a finite face, the face of the sum at $`\sigma` is the sum of these faces, and the
+multiplicity of $`\sigma` is the width of the face.
 
 ## Main results
 
-* `FiniteSlopeData.minkowskiSum`: the slope data of the Minkowski sum of the represented
-  polygons, with `FiniteSlopeData.heights_minkowskiSum`.
-* `FiniteSlopeData.minkowskiSum_start`, `FiniteSlopeData.minkowskiSum_initialHeight`,
-  `FiniteSlopeData.minkowskiSum_length`: anchors and horizontal lengths add.
-* `FiniteSlopeData.slopeMultiset_minkowskiSum`: finite slope multisets add.
+* {forward (full := TauCeti.FiniteSlopeData.minkowskiSum)}`FiniteSlopeData.minkowskiSum`: the slope
+  data of the Minkowski sum of the represented polygons, with
+  {forward (full := TauCeti.FiniteSlopeData.heights_minkowskiSum)}`FiniteSlopeData.heights_minkowskiSum`.
+* {forward (full := TauCeti.FiniteSlopeData.minkowskiSum_start)}`FiniteSlopeData.minkowskiSum_start`,
+  {forward (full := TauCeti.FiniteSlopeData.minkowskiSum_initialHeight)}`FiniteSlopeData.minkowskiSum_initialHeight`,
+  {forward (full := TauCeti.FiniteSlopeData.minkowskiSum_length)}`FiniteSlopeData.minkowskiSum_length`:
+  anchors and horizontal lengths add.
+* {forward (full := TauCeti.FiniteSlopeData.slopeMultiset_minkowskiSum)}`FiniteSlopeData.slopeMultiset_minkowskiSum`:
+  finite slope multisets add.
 
 ## References
 
-* N. Koblitz, *p-adic Numbers, p-adic Analysis, and Zeta-Functions*, second edition,
+* N. Koblitz, _p-adic Numbers, p-adic Analysis, and Zeta-Functions_, second edition,
   Graduate Texts in Mathematics 58, Springer, 1984, Chapter IV §3.
-* M. Lazard, *Les zéros d'une fonction analytique d'une variable sur un corps valué complet*,
+* M. Lazard, _Les zéros d'une fonction analytique d'une variable sur un corps valué complet_,
   Publications Mathématiques de l'IHÉS 14 (1962), §1, Proposition 1.
 -/
 
@@ -46,7 +54,8 @@ namespace FiniteSlopeData
 variable (d₁ d₂ : FiniteSlopeData ℝ)
 
 /-- The Minkowski sum of two represented polygons is finite exactly on
-`[start₁ + start₂, start₁ + start₂ + (length₁ + length₂)]`. -/
+$`[\operatorname{start}_1 + \operatorname{start}_2, \operatorname{start}_1 + \operatorname{start}_2 + (\operatorname{length}_1 + \operatorname{length}_2)]`.
+-/
 private theorem minkowskiSum_heights_ne_top_iff {n : ℕ} :
     TauCeti.minkowskiSum d₁.heights d₂.heights n ≠ ⊤ ↔
       d₁.start + d₂.start ≤ n ∧ n ≤ d₁.start + d₂.start + (d₁.length + d₂.length) := by
@@ -58,8 +67,8 @@ private theorem minkowskiSum_heights_ne_top_iff {n : ℕ} :
     exact ⟨min (n - d₂.start) (d₁.start + d₁.length),
       n - min (n - d₂.start) (d₁.start + d₁.length), by omega, by omega, by omega⟩
 
-/-- The finite slope data of the Minkowski sum of the polygons represented by `d₁` and `d₂`.
-Its heights are the min-convolution of their heights. -/
+/-- The finite slope data of the Minkowski sum of the polygons represented by {lean}`d₁` and
+{lean}`d₂`. Its heights are the min-convolution of their heights. -/
 noncomputable def minkowskiSum : FiniteSlopeData ℝ :=
   ofIsConvexSeq (d₁.isConvexSeq_heights.minkowskiSum d₂.isConvexSeq_heights)
     fun _ ↦ minkowskiSum_heights_ne_top_iff d₁ d₂

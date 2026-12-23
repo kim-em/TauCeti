@@ -7,39 +7,45 @@ module
 
 public import TauCeti.Analysis.Convex.HardyLittlewoodPolya
 import Mathlib.Topology.Order.IntermediateValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak majorization
 
-Weak submajorization `x ≺_w y` (`TauCeti.WeaklyMajorizes`) asks that every largest sum of `k`
-coordinates of `x`, and the total of `x`, be at most the corresponding sum for `y`. This file
-gives three characterizations of it for real vectors. They all go through the stop-loss form
-`TauCeti.weaklyMajorizes_iff_forall_sum_max_sub_le`: `x ≺_w y` exactly when
-`∑ᵢ max (xᵢ - c) 0 ≤ ∑ᵢ max (yᵢ - c) 0` for every level `c`.
+Weak submajorization $`x \prec_w y` ({name}`TauCeti.WeaklyMajorizes`) asks that every largest sum of
+$`k` coordinates of $`x`, and the total of $`x`, be at most the corresponding sum for $`y`. This
+file gives three characterizations of it for real vectors. They all go through the stop-loss form
+{name}`TauCeti.weaklyMajorizes_iff_forall_sum_max_sub_le`: $`x \prec_w y` exactly when
+$`\sum_i \max(x_i - c, 0) \le \sum_i \max(y_i - c, 0)` for every level $`c`.
 
-* **Raising to a majorized vector.** `x ≺_w y` exactly when `x ≤ z ≺ y` for some `z`. A witness
-  is `zᵢ = max xᵢ c₀`, the coordinates of `x` raised to a water level `c₀` chosen so that the
-  totals of `z` and `y` agree.
-* **Tomić–Weyl.** `x ≺_w y` exactly when `∑ᵢ φ (xᵢ) ≤ ∑ᵢ φ (yᵢ)` for every monotone convex `φ`.
-* **Doubly substochastic matrices.** For nonnegative `x` and `y`, `x ≺_w y` exactly when
-  `x = P y` for a doubly substochastic matrix `P`: nonnegative entries, row and column sums at
-  most `1` (`TauCeti.doublySubstochastic`).
+* *Raising to a majorized vector.* $`x \prec_w y` exactly when $`x \le z \prec y` for some $`z`. A
+  witness is $`z_i = \max x_i c_0`, the coordinates of $`x` raised to a water level $`c_0` chosen so
+  that the totals of $`z` and $`y` agree.
+* *Tomić–Weyl.* $`x \prec_w y` exactly when $`\sum_i \varphi(x_i) \le \sum_i \varphi(y_i)` for every
+  monotone convex $`\varphi`.
+* *Doubly substochastic matrices.* For nonnegative $`x` and $`y`, $`x \prec_w y` exactly when
+  $`x = P y` for a doubly substochastic matrix $`P`: nonnegative entries, row and column sums at
+  most $`1` ({forward}`TauCeti.doublySubstochastic`).
 
 ## Main definitions
 
-* `TauCeti.doublySubstochastic`: the doubly substochastic real matrices.
+* {forward}`TauCeti.doublySubstochastic`: the doubly substochastic real matrices.
 
 ## Main results
 
-* `TauCeti.weaklyMajorizes_iff_exists_le_majorizes`: `x ≺_w y ↔ ∃ z, x ≤ z ∧ z ≺ y`.
-* `TauCeti.WeaklyMajorizes.sum_le_sum_of_convexOn`: the Tomić–Weyl inequality for `φ` convex and
-  monotone on a set containing the coordinates, with values in an ordered real module.
-  For antitone real tuples compared by prefix sums and real-valued functions on the whole
-  line, see also `TauCeti.sum_comp_le_of_prefixSum_le`.
-* `TauCeti.weaklyMajorizes_iff_forall_monotone_convexOn`: the Tomić–Weyl theorem.
-* `TauCeti.weaklyMajorizes_mulVec_of_mem_doublySubstochastic`: a nonnegative vector weakly
+* {forward}`TauCeti.weaklyMajorizes_iff_exists_le_majorizes`:
+  $`x \prec_w y \iff \exists z,\ x \le z \land z \prec y`.
+* {forward}`TauCeti.WeaklyMajorizes.sum_le_sum_of_convexOn`: the Tomić–Weyl inequality for
+  $`\varphi` convex and monotone on a set containing the coordinates, with values in an ordered real
+  module. For antitone real tuples compared by prefix sums and real-valued functions on the whole
+  line, see also
+  {name (scope := "TauCeti.Analysis.Convex.Majorization")}`TauCeti.sum_comp_le_of_prefixSum_le`.
+* {forward}`TauCeti.weaklyMajorizes_iff_forall_monotone_convexOn`: the Tomić–Weyl theorem.
+* {forward}`TauCeti.weaklyMajorizes_mulVec_of_mem_doublySubstochastic`: a nonnegative vector weakly
   majorizes its image under a doubly substochastic matrix.
-* `TauCeti.weaklyMajorizes_iff_exists_doublySubstochastic`: the matrix form.
+* {forward}`TauCeti.weaklyMajorizes_iff_exists_doublySubstochastic`: the matrix form.
 
 ## References
 
@@ -58,7 +64,7 @@ variable {ι : Type*} [Fintype ι]
 /-! ### Doubly substochastic matrices -/
 
 /-- The doubly substochastic real matrices: nonnegative entries, row and column sums at most
-`1`. -/
+$`1`. -/
 def doublySubstochastic (κ : Type*) [Fintype κ] : Set (Matrix κ κ ℝ) :=
   {P | (∀ i j, 0 ≤ P i j) ∧ (∀ i, ∑ j, P i j ≤ 1) ∧ ∀ j, ∑ i, P i j ≤ 1}
 
@@ -107,8 +113,8 @@ theorem doublyStochastic_subset_doublySubstochastic [DecidableEq ι] :
 
 /-! ### Raising to a majorized vector -/
 
-/-- Some water level `c₀` raises the total of `x` to that of `y`:
-`∑ᵢ max xᵢ c₀ = ∑ᵢ yᵢ` whenever `∑ᵢ xᵢ ≤ ∑ᵢ yᵢ`. -/
+/-- Some water level $`c_0` raises the total of {lean}`x` to that of {lean}`y`:
+$`\sum_i \max(x_i, c_0) = \sum_i y_i` whenever $`\sum_i x_i \le \sum_i y_i`. -/
 private theorem exists_sum_max_eq {x y : ι → ℝ} (h : ∑ i, x i ≤ ∑ i, y i) :
     ∃ c₀, ∑ i, max (x i) c₀ = ∑ i, y i := by
   set F := fun c ↦ ∑ i, max (x i) c
@@ -122,7 +128,8 @@ private theorem exists_sum_max_eq {x y : ι → ℝ} (h : ∑ i, x i ≤ ∑ i, 
     ⟨hFa ▸ h, hFb⟩
   exact ⟨c₀, hc₀⟩
 
-/-- **Raising to a majorized vector**: `x ≺_w y` exactly when `x ≤ z ≺ y` for some `z`. -/
+/-- *Raising to a majorized vector*: $`x \prec_w y` exactly when $`x \le z \prec y` for some $`z`.
+-/
 theorem weaklyMajorizes_iff_exists_le_majorizes (x y : ι → ℝ) :
     WeaklyMajorizes x y ↔ ∃ z, x ≤ z ∧ Majorizes z y := by
   refine ⟨fun h ↦ ?_, fun ⟨z, hxz, hzy⟩ ↦ hzy.weaklyMajorizes.mono_left hxz⟩
@@ -142,8 +149,9 @@ theorem weaklyMajorizes_iff_exists_le_majorizes (x y : ι → ℝ) :
 
 /-! ### The Tomić–Weyl theorem -/
 
-/-- **The Tomić–Weyl inequality on a convex set**: if `x ≺_w y` and `φ` is convex and monotone on
-a set `s` containing the coordinates of `x` and `y`, then `∑ᵢ φ (xᵢ) ≤ ∑ᵢ φ (yᵢ)`. -/
+/-- *The Tomić–Weyl inequality on a convex set*: if $`x \prec_w y` and {lean}`φ` is convex and
+monotone on a set {lean}`s` containing the coordinates of {lean}`x` and {lean}`y`, then
+$`\sum_i \varphi(x_i) \le \sum_i \varphi(y_i)`. -/
 theorem WeaklyMajorizes.sum_le_sum_of_convexOn {β : Type*} [AddCommGroup β] [PartialOrder β]
     [IsOrderedAddMonoid β] [Module ℝ β] [IsStrictOrderedModule ℝ β] {x y : ι → ℝ}
     (h : WeaklyMajorizes x y) {s : Set ℝ} {φ : ℝ → β} (hφ : ConvexOn ℝ s φ) (hmono : MonotoneOn φ s)
@@ -159,8 +167,9 @@ theorem WeaklyMajorizes.sum_le_sum_of_convexOn {β : Type*} [AddCommGroup β] [P
   exact (sum_le_sum fun i _ ↦ hmono (hx i) (hzs i) (hxz i)).trans
     (hzy.sum_le_sum_of_convexOn hφ hy)
 
-/-- **The Tomić–Weyl theorem**: `x ≺_w y` exactly when `∑ᵢ φ (xᵢ) ≤ ∑ᵢ φ (yᵢ)` for every monotone
-convex `φ : ℝ → ℝ`. -/
+/-- *The Tomić–Weyl theorem*: $`x \prec_w y` exactly when
+$`\sum_i \varphi(x_i) \le \sum_i \varphi(y_i)` for every monotone convex
+$`\varphi : \mathbb{R} \to \mathbb{R}`. -/
 theorem weaklyMajorizes_iff_forall_monotone_convexOn (x y : ι → ℝ) :
     WeaklyMajorizes x y ↔
       ∀ φ : ℝ → ℝ, Monotone φ → ConvexOn ℝ Set.univ φ → ∑ i, φ (x i) ≤ ∑ i, φ (y i) := by
@@ -208,8 +217,8 @@ theorem weaklyMajorizes_mulVec_of_mem_doublySubstochastic {P : Matrix ι ι ℝ}
           exact sub_le_sub_right (hswap y hy) _
       _ ≤ ∑ j, max (y j - c) 0 := sum_le_sum fun j _ ↦ le_max_left _ _
 
-/-- **Doubly substochastic matrices**: for nonnegative `x` and `y`, `x ≺_w y` exactly when
-`x = P y` for a doubly substochastic matrix `P`. -/
+/-- *Doubly substochastic matrices*: for nonnegative {lean}`x` and {lean}`y`, $`x \prec_w y` exactly
+when $`x = P y` for a doubly substochastic matrix $`P`. -/
 theorem weaklyMajorizes_iff_exists_doublySubstochastic {x y : ι → ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) :
     WeaklyMajorizes x y ↔ ∃ P ∈ doublySubstochastic ι, x = P *ᵥ y := by
   classical

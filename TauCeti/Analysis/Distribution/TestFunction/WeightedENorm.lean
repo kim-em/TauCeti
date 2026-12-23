@@ -7,39 +7,46 @@ module
 
 public import Mathlib.Analysis.Distribution.ContDiffMapSupportedIn
 public import Mathlib.Topology.Semicontinuity.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weighted extended norms of functions supported in a compact set
 
-For a weight `W : E → ℝ≥0∞` and an order `j`, the weighted extended norm of `f ∈ 𝓓^{n}_{K}(E, F)`
-is
+For a weight $`W : E \to \mathbb{R}\ge0\infty` and an order $`j`, the weighted extended norm of
+$`f \in \mathcal{D}^n_K(E, F)` is
 
-`f.weightedENorm W j = ⨆ x, W x * ‖∇ʲ f x‖ₑ`
+$`\operatorname{weightedENorm}(f, W, j) = \sup_x W(x) \cdot \|\nabla^j f(x)\|_e`
 
-(`ContDiffMapSupportedIn.weightedENorm`), read through Mathlib's structure maps, so that it is `0`
-when `j > n` (`ContDiffMapSupportedIn.weightedENorm_eq_zero_of_lt`). Weights may take the value
-`∞`: in `ℝ≥0∞`, `∞ * 0 = 0`. A weighted extended norm is a lower semicontinuous
-(`ContDiffMapSupportedIn.lowerSemicontinuous_weightedENorm`), subadditive and absolutely
-homogeneous function of `f`, possibly infinite, as a supremum of continuous functions. Unlike the
-best-constant seminorm `Seminorm.weightedSup`, which takes the junk value `⊥` on unbounded
-families, it keeps the value `∞`, as lower semicontinuous controls of a weighted synthesis must.
+({forward}`ContDiffMapSupportedIn.weightedENorm`), read through Mathlib's structure maps, so that it
+is $`0` when $`j > n` ({forward}`ContDiffMapSupportedIn.weightedENorm_eq_zero_of_lt`). Weights may
+take the value $`\infty`: in $`\mathbb{R}\ge0\infty`, $`\infty \cdot 0 = 0`. A weighted extended
+norm is a lower semicontinuous
+({forward}`ContDiffMapSupportedIn.lowerSemicontinuous_weightedENorm`), subadditive and absolutely
+homogeneous function of $`f`, possibly infinite, as a supremum of continuous functions. Unlike the
+best-constant seminorm
+{name (scope := "TauCeti.Analysis.Normed.Module.Seminorm.WeightedSup")}`Seminorm.weightedSup`, which
+takes the junk value $`\bot` on unbounded families, it keeps the value $`\infty`, as lower
+semicontinuous controls of a weighted synthesis must.
 
-For `j ≤ n`, finiteness of the weighted extended norm for a weight infinite at `x` forces the
-`j`-th derivative to vanish at `x`
-(`ContDiffMapSupportedIn.iteratedFDeriv_eq_zero_of_weightedENorm_ne_top`), and finiteness for the
-weight `ρ⁻ᵐ` makes it `O(ρᵐ)`
-(`ContDiffMapSupportedIn.eNorm_iteratedFDeriv_le_of_weightedENorm_inv_pow_le`).
+For $`j \le n`, finiteness of the weighted extended norm for a weight infinite at $`x` forces the
+$`j`-th derivative to vanish at $`x`
+({forward}`ContDiffMapSupportedIn.iteratedFDeriv_eq_zero_of_weightedENorm_ne_top`), and finiteness
+for the weight $`\rho^{-m}` makes it $`O(\rho^m)`
+({forward}`ContDiffMapSupportedIn.eNorm_iteratedFDeriv_le_of_weightedENorm_inv_pow_le`).
 
 ## Main definitions
 
-* `ContDiffMapSupportedIn.weightedENorm`: the weighted extended norm `⨆ x, W x * ‖∇ʲ f x‖ₑ`.
+* {forward}`ContDiffMapSupportedIn.weightedENorm`: the weighted extended norm
+  $`\sup_x W(x) \cdot \|\nabla^j f(x)\|_e`.
 
 ## Main results
 
-* `ContDiffMapSupportedIn.lowerSemicontinuous_weightedENorm`: weighted extended norms are lower
-  semicontinuous.
-* `ContDiffMapSupportedIn.weightedENorm_le_of_tsupport_subset`: a weight bounded on the support
-  bounds the weighted extended norm by a defining seminorm.
+* {forward}`ContDiffMapSupportedIn.lowerSemicontinuous_weightedENorm`: weighted extended norms are
+  lower semicontinuous.
+* {forward}`ContDiffMapSupportedIn.weightedENorm_le_of_tsupport_subset`: a weight bounded on the
+  support bounds the weighted extended norm by a defining seminorm.
 -/
 
 public section
@@ -52,10 +59,11 @@ namespace ContDiffMapSupportedIn
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
   [NormedSpace ℝ F] {n : ℕ∞} {K : Compacts E} {f g : 𝓓^{n}_{K}(E, F)} {W W' : E → ℝ≥0∞} {j : ℕ}
 
-/-- The **weighted extended norm** `⨆ x, W x * ‖∇ʲ f x‖ₑ` of the `j`-th derivative of
-`f ∈ 𝓓^{n}_{K}(E, F)` for a weight `W : E → ℝ≥0∞`. The derivative is read through Mathlib's
-structure map `ContDiffMapSupportedIn.structureMapCLM`, so that it is the iterated derivative when
-`j ≤ n` (`ContDiffMapSupportedIn.weightedENorm_eq_iSup`) and `0` otherwise. The weight may be
+/-- The *weighted extended norm* $`\sup_x W(x) \cdot \|\nabla^j f(x)\|_e` of the {lean}`j`-th
+derivative of $`f \in \mathcal{D}^n_K(E, F)` for a weight $`W : E \to \mathbb{R}\ge0\infty`. The
+derivative is read through Mathlib's structure map {name}`ContDiffMapSupportedIn.structureMapCLM`,
+so that it is the iterated derivative when $`j \le n`
+({forward}`ContDiffMapSupportedIn.weightedENorm_eq_iSup`) and $`0` otherwise. The weight may be
 infinite, where it forces the derivative to vanish. -/
 noncomputable def weightedENorm (f : 𝓓^{n}_{K}(E, F)) (W : E → ℝ≥0∞) (j : ℕ) : ℝ≥0∞ :=
   ⨆ x, W x * ‖structureMapCLM ℝ n j f x‖ₑ
@@ -63,24 +71,24 @@ noncomputable def weightedENorm (f : 𝓓^{n}_{K}(E, F)) (W : E → ℝ≥0∞) 
 theorem weightedENorm_def (f : 𝓓^{n}_{K}(E, F)) (W : E → ℝ≥0∞) (j : ℕ) :
     f.weightedENorm W j = ⨆ x, W x * ‖structureMapCLM ℝ n j f x‖ₑ := (rfl)
 
-/-- Up to the order `n`, the weighted extended norm is the weighted supremum of the iterated
+/-- Up to the order {lean}`n`, the weighted extended norm is the weighted supremum of the iterated
 derivative. -/
 theorem weightedENorm_eq_iSup (hj : j ≤ n) (f : 𝓓^{n}_{K}(E, F)) (W : E → ℝ≥0∞) :
     f.weightedENorm W j = ⨆ x, W x * ‖iteratedFDeriv ℝ j f x‖ₑ := by
   simp [weightedENorm_def, hj]
 
-/-- Above the order `n`, every weighted extended norm vanishes. -/
+/-- Above the order {lean}`n`, every weighted extended norm vanishes. -/
 theorem weightedENorm_eq_zero_of_lt (hj : n < j) (f : 𝓓^{n}_{K}(E, F)) (W : E → ℝ≥0∞) :
     f.weightedENorm W j = 0 := by
   simp [weightedENorm_def, not_le.2 hj, eNorm_zero (E := E [×j]→L[ℝ] F)]
 
-/-- The weighted extended norm bounds the weighted `j`-th derivative at every point. -/
+/-- The weighted extended norm bounds the weighted {lean}`j`-th derivative at every point. -/
 theorem mul_eNorm_iteratedFDeriv_le_weightedENorm (hj : j ≤ n) (f : 𝓓^{n}_{K}(E, F))
     (W : E → ℝ≥0∞) (x : E) : W x * ‖iteratedFDeriv ℝ j f x‖ₑ ≤ f.weightedENorm W j := by
   rw [weightedENorm_eq_iSup hj]
   exact le_iSup (fun x ↦ W x * ‖iteratedFDeriv ℝ j f x‖ₑ) x
 
-/-- The weighted extended norm is the least bound of the weighted `j`-th derivative. -/
+/-- The weighted extended norm is the least bound of the weighted {lean}`j`-th derivative. -/
 theorem weightedENorm_le_iff (hj : j ≤ n) {c : ℝ≥0∞} :
     f.weightedENorm W j ≤ c ↔ ∀ x, W x * ‖iteratedFDeriv ℝ j f x‖ₑ ≤ c := by
   rw [weightedENorm_eq_iSup hj, iSup_le_iff]
@@ -115,9 +123,9 @@ theorem weightedENorm_smul (r : ℝ) (f : 𝓓^{n}_{K}(E, F)) (W : E → ℝ≥0
   simp_rw [weightedENorm_def, ENNReal.mul_iSup, map_smul, FunLike.coe_smul,
     Pi.smul_apply, eNorm_smul, mul_left_comm]
 
-/-- **Weighted extended norms are lower semicontinuous** on `𝓓^{n}_{K}(E, F)`: each is the
-supremum over the points `x` and the natural numbers `N` of the continuous functions
-`f ↦ min (W x) N * ‖∇ʲ f x‖ₑ`. -/
+/-- *Weighted extended norms are lower semicontinuous* on $`\mathcal{D}^n_K(E, F)`: each is the
+supremum over the points {lean}`x` and the natural numbers $`N` of the continuous functions
+$`f \mapsto \min(W(x), N) \cdot \|\nabla^j f(x)\|_e`. -/
 theorem lowerSemicontinuous_weightedENorm (W : E → ℝ≥0∞) (j : ℕ) :
     LowerSemicontinuous fun f : 𝓓^{n}_{K}(E, F) ↦ f.weightedENorm W j := by
   have h (x : E) (t : ℝ≥0∞) : W x * t = ⨆ N : ℕ, min (W x) N * t := by
@@ -128,8 +136,8 @@ theorem lowerSemicontinuous_weightedENorm (W : E → ℝ≥0∞) (j : ℕ) :
   exact (ENNReal.continuous_const_mul (min_lt_of_right_lt (ENNReal.natCast_lt_top N)).ne).comp
     (continuous_eNorm.comp ((continuous_eval_const x).comp (structureMapCLM ℝ n j).continuous))
 
-/-- A function supported in a set `L` on which the weight is at most `C` has weighted extended norm
-at most `C` times its `j`-th defining seminorm. -/
+/-- A function supported in a set {lean}`L` on which the weight is at most {lean}`C` has weighted
+extended norm at most {lean}`C` times its {lean}`j`-th defining seminorm. -/
 theorem weightedENorm_le_of_tsupport_subset {L : Set E} (hf : tsupport f ⊆ L) {C : ℝ≥0}
     (hW : ∀ x ∈ L, W x ≤ C) (j : ℕ) :
     f.weightedENorm W j ≤ C * ENNReal.ofReal (ContDiffMapSupportedIn.seminorm ℝ E F n K j f) := by
@@ -146,8 +154,8 @@ theorem weightedENorm_le_of_tsupport_subset {L : Set E} (hf : tsupport f ⊆ L) 
       · simp [structureMapCLM_apply, hj]
     simp [hzero, eNorm_zero (E := E [×j]→L[ℝ] F)]
 
-/-- For `j ≤ n`, if the weighted extended norm is finite, the `j`-th derivative vanishes wherever
-the weight is infinite. -/
+/-- For $`j \le n`, if the weighted extended norm is finite, the {lean}`j`-th derivative vanishes
+wherever the weight is infinite. -/
 theorem iteratedFDeriv_eq_zero_of_weightedENorm_ne_top (hj : j ≤ n) (h : f.weightedENorm W j ≠ ∞)
     {x : E} (hx : W x = ∞) : iteratedFDeriv ℝ j f x = 0 := by
   have hle := mul_eNorm_iteratedFDeriv_le_weightedENorm hj f W x
@@ -159,8 +167,9 @@ theorem iteratedFDeriv_eq_zero_of_weightedENorm_ne_top (hj : j ≤ n) (h : f.wei
   rw [ENNReal.top_mul hne', top_le_iff] at hle
   exact h hle
 
-/-- A bound `B < ∞` on the weighted extended norm for the weight `ρ⁻ᵐ` makes the `j`-th derivative
-`O(ρᵐ)`: `‖∇ʲ f x‖ₑ ≤ B * ρ x ^ m` wherever `ρ x < ∞`. -/
+/-- A bound $`B < \infty` on the weighted extended norm for the weight $`\rho^{-m}` makes the
+{lean}`j`-th derivative $`O(\rho^m)`: $`\|\nabla^j f(x)\|_e \le B \cdot \rho(x)^m` wherever
+{lean}`ρ x < ∞`. -/
 theorem eNorm_iteratedFDeriv_le_of_weightedENorm_inv_pow_le (hj : j ≤ n) {ρ : E → ℝ≥0∞} {m : ℕ}
     {B : ℝ≥0∞} (h : f.weightedENorm (fun y ↦ (ρ y)⁻¹ ^ m) j ≤ B) (hB : B ≠ ∞) {x : E}
     (hx : ρ x ≠ ∞) : ‖iteratedFDeriv ℝ j f x‖ₑ ≤ B * ρ x ^ m := by

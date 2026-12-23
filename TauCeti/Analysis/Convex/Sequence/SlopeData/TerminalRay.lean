@@ -7,20 +7,23 @@ module
 
 public import TauCeti.Analysis.Convex.Sequence.SlopeData.Compressed
 public import Mathlib.Order.Filter.EventuallyConst
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalized slope data with a terminal ray
 
-`TerminalRaySlopeData` represents a finite compressed prefix followed by an infinite
-straight ray. Every prefix segment has positive finite length, and its slope is strictly
-less than the separately stored ray slope. Thus a final prefix segment collinear with the
-ray is absorbed into the ray. An empty prefix is allowed and represents a ray from the
-anchor, not an empty polygon or a singleton.
+{forward (full := TauCeti.TerminalRaySlopeData)}`TerminalRaySlopeData` represents a finite
+compressed prefix followed by an infinite straight ray. Every prefix segment has positive finite
+length, and its slope is strictly less than the separately stored ray slope. Thus a final prefix
+segment collinear with the ray is absorbed into the ray. An empty prefix is allowed and represents a
+ray from the anchor, not an empty polygon or a singleton.
 
-Expansion gives `InfiniteSlopeData`. Conversely every eventually constant nondecreasing
-unit-slope sequence has a unique normalized presentation of this form. Both round trips
-hold. For real slopes the represented heights are convex, and equality of heights
-determines the presentation. These constructions concern geometry only: no condition is
+Expansion gives {forward_lean (ns := TauCeti.InfiniteSlopeData)}`InfiniteSlopeData`. Conversely
+every eventually constant nondecreasing unit-slope sequence has a unique normalized presentation of
+this form. Both round trips hold. For real slopes the represented heights are convex, and equality
+of heights determines the presentation. These constructions concern geometry only: no condition is
 imposed on how often a coefficient sequence contacts the ray.
 
 The prefix compression uses the existing finite compressed slope data and Mathlib's
@@ -28,7 +31,7 @@ multiset/finitely-supported-function dictionary.
 
 ## References
 
-* N. Koblitz, *p-adic Numbers, p-adic Analysis, and Zeta-Functions*, Chapter IV §3.
+* N. Koblitz, _p-adic Numbers, p-adic Analysis, and Zeta-Functions_, Chapter IV §3.
 -/
 
 public section
@@ -170,7 +173,7 @@ theorem heights_eq_prefix {k : ℕ} (hk : k ≤ d.prefix.expand.length) :
     expand_truncate_length, FiniteCompressedSlopeData.heights_def, expand_start]
 
 /-- Beyond the join, each further step adds the ray slope to the endpoint height
-of the finite prefix. The offset `k` is relative to the join, not the anchor. -/
+of the finite prefix. The offset {lean}`k` is relative to the join, not the anchor. -/
 theorem heights_start_add_length_add (k : ℕ) :
     d.heights (d.prefix.start + d.prefix.expand.length + k) =
       d.prefix.heights (d.prefix.start + d.prefix.expand.length) +

@@ -13,67 +13,80 @@ import TauCeti.Analysis.Calculus.ContDiff.ContinuousAlternatingMap
 import TauCeti.Analysis.Calculus.DifferentialForm.Regularity
 import TauCeti.Analysis.Distribution.TestFunction.Postcomp
 import TauCeti.Topology.Algebra.Module.Alternating.TopDegree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullback of test forms and pushforward of currents
 
-Let `Ω ⊆ E` and `Ω' ⊆ E'` be open subsets of real normed spaces, and let `Φ : E → E'` be smooth
-on `Ω` and *proper from `Ω` to `Ω'`*: the set `Ω ∩ Φ ⁻¹' K` is compact for every compact
-`K ⊆ Ω'`. The pullback of a test `k`-form `ω` on `Ω'` is the test `k`-form on `Ω`
-`(Φ^* ω) x = ω (Φ x) ∘ (DΦ x, …, DΦ x)` for `x ∈ Ω`, extended by zero off `Ω`. Nothing is
-assumed about `Φ` off `Ω`, so `Φ` may be a chart transition or a smooth map defined only on `Ω`.
+Let $`\Omega \subseteq E` and $`\Omega' \subseteq E'` be open subsets of real normed spaces, and let
+$`\Phi : E \to E'` be smooth on $`\Omega` and _proper from $`\Omega` to $`\Omega'`_: the set
+{forward_lean}`Ω ∩ Φ ⁻¹' K` is compact for every compact $`K \subseteq \Omega'`. The pullback of a
+test $`k`-form $`\omega` on $`\Omega'` is the test $`k`-form on $`\Omega`
+$`(\Phi^* \omega)(x) = \omega(\Phi(x)) \circ (D\Phi(x), \ldots, D\Phi(x))` for $`x \in \Omega`,
+extended by zero off $`\Omega`. Nothing is assumed about $`\Phi` off $`\Omega`, so $`\Phi` may be a
+chart transition or a smooth map defined only on $`\Omega`.
 
-The pullback `TestFunction.pullbackCLM` is continuous for the LF topology of test functions. So
-the pushforward of a current `T` on `Ω` (a continuous linear functional on test forms) is the
-current `Φ_# T = T ∘ Φ^*` on `Ω'`. Pullback commutes with the exterior derivative, hence
-pushforward commutes with the boundary `∂T = T ∘ d`. A bound `‖DΦ‖ ≤ L` on `Ω` gives
-`M(Φ_# T) ≤ L ^ k M(T)`.
+The pullback {forward}`TestFunction.pullbackCLM` is continuous for the LF topology of test
+functions. So the pushforward of a current $`T` on $`\Omega` (a continuous linear functional on test
+forms) is the current $`\Phi_\# T = T \circ \Phi^*` on $`\Omega'`. Pullback commutes with the
+exterior derivative, hence pushforward commutes with the boundary $`\partial T = T \circ d`. A bound
+$`\|D\Phi\| \le L` on $`\Omega` gives $`M(\Phi_\# T) \le L^k M(T)`.
 
-Multiplying by a test function `χ` on `Ω` removes the need for properness: the pullback with a
-cutoff `χ Φ^* ω` is a test form supported in `tsupport χ` for every map `Φ` smooth on `Ω`. It is
-used to push forward currents whose support is compact, see
-`TauCeti.Analysis.Distribution.CutoffPushforward`.
+Multiplying by a test function $`\chi` on $`\Omega` removes the need for properness: the pullback
+with a cutoff $`\chi \Phi^* \omega` is a test form supported in $`\operatorname{tsupport}(\chi)` for
+every map $`\Phi` smooth on $`\Omega`. It is used to push forward currents whose support is compact,
+see {module -checked}`TauCeti.Analysis.Distribution.CutoffPushforward`.
 
 ## Main declarations
 
-* `TestFunction.pullbackCLM`: the pullback of test forms along a smooth map proper from `Ω` to
-  `Ω'`, as a continuous linear map.
-* `TestFunction.pullbackCLM_apply_of_mem`, `TestFunction.pullbackCLM_apply_of_notMem`: its values.
-* `TestFunction.tsupport_pullbackCLM_subset`: `supp Φ^* ω ⊆ Ω ∩ Φ ⁻¹' supp ω`.
-* `TestFunction.pullbackCLM_id`, `TestFunction.pullbackCLM_comp`: functoriality; the identity
-  map pulls back by extension by zero.
-* `TestFunction.extDerivCLM_pullbackCLM`: `d (Φ^* ω) = Φ^* (d ω)`.
-* `ContinuousLinearMap.comp_pullbackCLM_comp_extDerivCLM`: `∂ (Φ_# T) = Φ_# (∂ T)`.
-* `Distribution.mass_comp_pullbackCLM_le`: `M(Φ_# T) ≤ L ^ k M(T)` when `‖DΦ‖ ≤ L` on `Ω`.
-* `Distribution.HasLocallyFiniteMass.comp_pullbackCLM`: pushforward preserves locally finite
-  mass.
-* `TestFunction.cutoffPullbackCLM`: the pullback with a cutoff `ω ↦ χ Φ^* ω`, as a continuous
-  linear map, with its values `TestFunction.cutoffPullbackCLM_apply`.
-* `TestFunction.cutoffPullbackCLM_apply_eq_zero_of_finrank_range_lt`: it vanishes where `DΦ` has
-  rank less than the degree.
-* `TestFunction.extDerivCLM_cutoffPullbackCLM_apply`: `d (χ Φ^* ω) = χ Φ^* (d ω)` at every point
-  near which `χ = 1`.
-* `TestFunction.cutoffPullbackCLM_cutoffPullbackCLM`: composition of pullbacks with cutoffs.
-* `TestFunction.cutoffCompCLM`: the composition with a cutoff `f ↦ χ (f ∘ Φ)` of test functions,
-  the pullback with a cutoff of `0`-forms, with its values `TestFunction.cutoffCompCLM_apply`,
-  its composition laws `TestFunction.cutoffCompCLM_cutoffCompCLM` and
-  `TestFunction.cutoffCompCLM_cutoffCompCLM_of_eqOn`, and its commutation
-  `TestFunction.postcompCLM_cutoffCompCLM` with postcomposition, and
-  `TestFunction.cutoffCompCLM_eventuallyEq`: it agrees with `f ∘ Φ` where `χ` is one. It is used
-  to push forward distributions.
+* {forward}`TestFunction.pullbackCLM`: the pullback of test forms along a smooth map proper from
+  $`\Omega` to $`\Omega'`, as a continuous linear map.
+* {forward}`TestFunction.pullbackCLM_apply_of_mem`,
+  {forward}`TestFunction.pullbackCLM_apply_of_notMem`: its values.
+* {forward}`TestFunction.tsupport_pullbackCLM_subset`:
+  $`\operatorname{supp} \Phi^* \omega \subseteq \Omega \cap \Phi^{-1}(\operatorname{supp} \omega)`.
+* {forward}`TestFunction.pullbackCLM_id`, {forward}`TestFunction.pullbackCLM_comp`: functoriality;
+  the identity map pulls back by extension by zero.
+* {forward}`TestFunction.extDerivCLM_pullbackCLM`: $`d(\Phi^* \omega) = \Phi^*(d \omega)`.
+* {forward}`ContinuousLinearMap.comp_pullbackCLM_comp_extDerivCLM`:
+  $`\partial(\Phi_\# T) = \Phi_\#(\partial T)`.
+* {forward}`Distribution.mass_comp_pullbackCLM_le`: $`M(\Phi_\# T) \le L^k M(T)` when
+  $`\|D\Phi\| \le L` on $`\Omega`.
+* {forward}`Distribution.HasLocallyFiniteMass.comp_pullbackCLM`: pushforward preserves locally
+  finite mass.
+* {forward}`TestFunction.cutoffPullbackCLM`: the pullback with a cutoff
+  $`\omega \mapsto \chi \Phi^* \omega`, as a continuous linear map, with its values
+  {forward}`TestFunction.cutoffPullbackCLM_apply`.
+* {forward}`TestFunction.cutoffPullbackCLM_apply_eq_zero_of_finrank_range_lt`: it vanishes where
+  $`D\Phi` has rank less than the degree.
+* {forward}`TestFunction.extDerivCLM_cutoffPullbackCLM_apply`:
+  $`d(\chi \Phi^* \omega) = \chi \Phi^*(d \omega)` at every point near which $`\chi = 1`.
+* {forward}`TestFunction.cutoffPullbackCLM_cutoffPullbackCLM`: composition of pullbacks with
+  cutoffs.
+* {forward}`TestFunction.cutoffCompCLM`: the composition with a cutoff
+  $`f \mapsto \chi (f \circ \Phi)` of test functions, the pullback with a cutoff of $`0`-forms, with
+  its values {forward}`TestFunction.cutoffCompCLM_apply`, its composition laws
+  {forward}`TestFunction.cutoffCompCLM_cutoffCompCLM` and
+  {forward}`TestFunction.cutoffCompCLM_cutoffCompCLM_of_eqOn`, and its commutation
+  {forward}`TestFunction.postcompCLM_cutoffCompCLM` with postcomposition, and
+  {forward}`TestFunction.cutoffCompCLM_eventuallyEq`: it agrees with $`f \circ \Phi` where $`\chi`
+  is one. It is used to push forward distributions.
 
 ## Implementation notes
 
-Continuity is checked on each space of tests supported in a fixed compact `K ⊆ Ω'`, whose
-pullbacks are supported in the compact set `Ω ∩ Φ ⁻¹' K`. There the derivatives of `Φ^* ω` are
-bounded by those of `ω`, through the Leibniz bound `norm_iteratedFDerivWithin_clm_apply` and the
-Faà di Bruno bound `norm_iteratedFDerivWithin_comp_le`. The pointwise naturality of the exterior
-derivative is Mathlib's `extDeriv_pullback`.
+Continuity is checked on each space of tests supported in a fixed compact $`K \subseteq \Omega'`,
+whose pullbacks are supported in the compact set {forward_lean}`Ω ∩ Φ ⁻¹' K`. There the derivatives
+of $`\Phi^* \omega` are bounded by those of $`\omega`, through the Leibniz bound
+{name}`norm_iteratedFDerivWithin_clm_apply` and the Faà di Bruno bound
+{name}`norm_iteratedFDerivWithin_comp_le`. The pointwise naturality of the exterior derivative is
+Mathlib's {name}`extDeriv_pullback`.
 
 ## References
 
-* H. Federer, *Geometric Measure Theory*, §4.1.7 (the pushforward of a current).
-* L. Simon, *Introduction to Geometric Measure Theory*, Chapter 6, §2.
+* H. Federer, _Geometric Measure Theory_, §4.1.7 (the pushforward of a current).
+* L. Simon, _Introduction to Geometric Measure Theory_, Chapter 6, §2.
 -/
 
 public section
@@ -92,12 +105,13 @@ variable {E E' E'' F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 section Pointwise
 
-/-- The pointwise pullback of a `k`-form `ω` on `E'` along `Φ`, extended by zero off `Ω`. -/
+/-- The pointwise pullback of a {lean}`k`-form {lean}`ω` on {lean}`E'` along {lean}`Φ`, extended by
+zero off {lean}`Ω`. -/
 private def pullbackFun (Ω : Opens E) (Φ : E → E') (ω : E' → E' [⋀^Fin k]→L[ℝ] F) :
     E → E [⋀^Fin k]→L[ℝ] F :=
   (Ω : Set E).indicator fun x ↦ compContinuousLinearMapCLM (fderiv ℝ Φ x) (ω (Φ x))
 
-/-- On `Ω`, the pullback is given by the formula without extension by zero. -/
+/-- On {lean}`Ω`, the pullback is given by the formula without extension by zero. -/
 private theorem pullbackFun_eventuallyEq {ω : E' → E' [⋀^Fin k]→L[ℝ] F} {x : E} (hx : x ∈ Ω) :
     pullbackFun Ω Φ ω =ᶠ[𝓝 x] fun y ↦ compContinuousLinearMapCLM (fderiv ℝ Φ y) (ω (Φ y)) := by
   filter_upwards [Ω.isOpen.mem_nhds hx] with y hy
@@ -121,15 +135,15 @@ private theorem support_pullbackFun_subset (ω : E' → E' [⋀^Fin k]→L[ℝ] 
     simp [pullbackFun, hxΩ, h, -compContinuousLinearMapCLM_apply]
   · exact absurd (indicator_of_notMem hxΩ _) hx
 
-/-- The pointwise pullback of a smooth form is smooth at each point of `Ω`. -/
+/-- The pointwise pullback of a smooth form is smooth at each point of {lean}`Ω`. -/
 private theorem contDiffAt_pullbackFun (hΦ : ContDiffOn ℝ (⊤ : ℕ∞) Φ Ω)
     {ω : E' → E' [⋀^Fin k]→L[ℝ] F} (hω : ContDiff ℝ (⊤ : ℕ∞) ω) {x : E} (hx : x ∈ Ω) :
     ContDiffAt ℝ (⊤ : ℕ∞) (pullbackFun Ω Φ ω) x :=
   ((hΦ.contDiffAt (Ω.isOpen.mem_nhds hx)).of_le (by simp)).differentialForm_pullback
     hω.contDiffAt |>.congr_of_eventuallyEq (pullbackFun_eventuallyEq hx)
 
-/-- The pointwise pullback of a smooth form is smooth, provided that its support near `Ω` lies in
-a compact subset of `Ω`. -/
+/-- The pointwise pullback of a smooth form is smooth, provided that its support near {lean}`Ω` lies
+in a compact subset of {lean}`Ω`. -/
 private theorem contDiff_pullbackFun (hΦ : ContDiffOn ℝ (⊤ : ℕ∞) Φ Ω)
     {ω : E' → E' [⋀^Fin k]→L[ℝ] F} (hω : ContDiff ℝ (⊤ : ℕ∞) ω) {C : Set E} (hC : IsCompact C)
     (hCΩ : C ⊆ Ω) (hsupp : (Ω : Set E) ∩ Φ ⁻¹' Function.support ω ⊆ C) :
@@ -142,8 +156,8 @@ private theorem contDiff_pullbackFun (hΦ : ContDiffOn ℝ (⊤ : ℕ∞) Φ Ω)
     filter_upwards [hC.isClosed.isOpen_compl.mem_nhds fun h ↦ hx (hCΩ h)] with y hy
     exact Function.notMem_support.1 fun h ↦ hy (hsupp (support_pullbackFun_subset ω h))
 
-/-- On a compact subset of `Ω`, the `i`-th derivative of a pullback is bounded by a constant
-times a bound for the first `i` derivatives of the form. -/
+/-- On a compact subset of {lean}`Ω`, the {lean}`i`-th derivative of a pullback is bounded by a
+constant times a bound for the first {lean}`i` derivatives of the form. -/
 private theorem exists_norm_iteratedFDeriv_pullbackFun_le (hΦ : ContDiffOn ℝ (⊤ : ℕ∞) Φ Ω)
     {C : Set E} (hC : IsCompact C) (hCΩ : C ⊆ Ω) (i : ℕ) :
     ∃ A : ℝ, 0 ≤ A ∧ ∀ (ω : E' → E' [⋀^Fin k]→L[ℝ] F), ContDiff ℝ (⊤ : ℕ∞) ω → ∀ B : ℝ,
@@ -191,8 +205,8 @@ end Pointwise
 
 section SupportedIn
 
-/-- The pullback of tests supported in a compact `K ⊆ Ω'`, which are supported in the compact
-set `Ω ∩ Φ ⁻¹' K`. -/
+/-- The pullback of tests supported in a compact $`K \subseteq \Omega'`, which are supported in the
+compact set {forward_lean}`Ω ∩ Φ ⁻¹' K`. -/
 private def pullbackSupportedInCLM (hΦ : ContDiffOn ℝ (⊤ : ℕ∞) Φ Ω)
     (hΦp : ∀ K : Set E', IsCompact K → K ⊆ Ω' → IsCompact ((Ω : Set E) ∩ Φ ⁻¹' K))
     (K : Compacts E') (hK : (K : Set E') ⊆ Ω') :
@@ -223,11 +237,12 @@ private def pullbackSupportedInCLM (hΦ : ContDiffOn ℝ (⊤ : ℕ∞) Φ Ω)
 
 end SupportedIn
 
-/-- The **pullback** of test `k`-forms along a map `Φ` that is smooth on `Ω` and proper from `Ω`
-to `Ω'` (the set `Ω ∩ Φ ⁻¹' K` is compact for every compact `K ⊆ Ω'`), as a continuous linear
-map. On `Ω` it is `(Φ^* ω) x = ω (Φ x) ∘ (DΦ x, …, DΦ x)`, see
-`TestFunction.pullbackCLM_apply_of_mem`, and it vanishes off `Ω`. Precomposing a current on `Ω`
-with it gives the pushforward current on `Ω'`. -/
+/-- The *pullback* of test {lean}`k`-forms along a map {lean}`Φ` that is smooth on {lean}`Ω` and
+proper from {lean}`Ω` to {lean}`Ω'` (the set {forward_lean}`Ω ∩ Φ ⁻¹' K` is compact for every
+compact $`K \subseteq \Omega'`), as a continuous linear map. On {lean}`Ω` it is
+$`(\Phi^* \omega)(x) = \omega(\Phi(x)) \circ (D\Phi(x), \ldots, D\Phi(x))`, see
+{forward}`TestFunction.pullbackCLM_apply_of_mem`, and it vanishes off {lean}`Ω`. Precomposing a
+current on {lean}`Ω` with it gives the pushforward current on {lean}`Ω'`. -/
 def pullbackCLM (Φ : E → E') (hΦ : ContDiffOn ℝ (⊤ : ℕ∞) Φ Ω)
     (hΦp : ∀ K : Set E', IsCompact K → K ⊆ Ω' → IsCompact ((Ω : Set E) ∩ Φ ⁻¹' K)) :
     𝓓(Ω', E' [⋀^Fin k]→L[ℝ] F) →L[ℝ] 𝓓(Ω, E [⋀^Fin k]→L[ℝ] F) :=
@@ -248,19 +263,20 @@ def pullbackCLM (Φ : E → E') (hΦ : ContDiffOn ℝ (⊤ : ℕ∞) Φ Ω)
 variable {hΦ : ContDiffOn ℝ (⊤ : ℕ∞) Φ Ω}
   {hΦp : ∀ K : Set E', IsCompact K → K ⊆ Ω' → IsCompact ((Ω : Set E) ∩ Φ ⁻¹' K)}
 
-/-- The pullback of a test form is the pointwise pullback, extended by zero off `Ω`. -/
+/-- The pullback of a test form is the pointwise pullback, extended by zero off {lean}`Ω`. -/
 theorem coe_pullbackCLM (ω : 𝓓(Ω', E' [⋀^Fin k]→L[ℝ] F)) :
     ⇑(pullbackCLM Φ hΦ hΦp ω) =
       (Ω : Set E).indicator fun x ↦ (ω (Φ x)).compContinuousLinearMap (fderiv ℝ Φ x) :=
   (rfl)
 
-/-- On `Ω`, the pullback is `(Φ^* ω) x = ω (Φ x) ∘ (DΦ x, …, DΦ x)`. -/
+/-- On {lean}`Ω`, the pullback is
+$`(\Phi^* \omega)(x) = \omega(\Phi(x)) \circ (D\Phi(x), \ldots, D\Phi(x))`. -/
 @[simp]
 theorem pullbackCLM_apply_of_mem (ω : 𝓓(Ω', E' [⋀^Fin k]→L[ℝ] F)) {x : E} (hx : x ∈ Ω) :
     pullbackCLM Φ hΦ hΦp ω x = (ω (Φ x)).compContinuousLinearMap (fderiv ℝ Φ x) := by
   rw [coe_pullbackCLM, indicator_of_mem hx]
 
-/-- Off `Ω`, the pullback vanishes. -/
+/-- Off {lean}`Ω`, the pullback vanishes. -/
 @[simp]
 theorem pullbackCLM_apply_of_notMem (ω : 𝓓(Ω', E' [⋀^Fin k]→L[ℝ] F)) {x : E} (hx : x ∉ Ω) :
     pullbackCLM Φ hΦ hΦp ω x = 0 := by
@@ -273,7 +289,8 @@ theorem tsupport_pullbackCLM_subset (ω : 𝓓(Ω', E' [⋀^Fin k]→L[ℝ] F)) 
       (inter_subset_inter_right _ (preimage_mono (subset_tsupport _))))
     (hΦp _ ω.hasCompactSupport ω.tsupport_subset).isClosed
 
-/-- The pointwise norm of a pullback of a `k`-form is at most `‖ω (Φ x)‖ ‖DΦ x‖ ^ k`. -/
+/-- The pointwise norm of a pullback of a {lean}`k`-form is at most
+$`\|\omega(\Phi(x))\| \, \|D\Phi(x)\|^k`. -/
 theorem norm_pullbackCLM_apply_le (ω : 𝓓(Ω', E' [⋀^Fin k]→L[ℝ] F)) (x : E) :
     ‖pullbackCLM Φ hΦ hΦp ω x‖ ≤ ‖ω (Φ x)‖ * ‖fderiv ℝ Φ x‖ ^ k := by
   by_cases hx : x ∈ Ω
@@ -281,7 +298,8 @@ theorem norm_pullbackCLM_apply_le (ω : 𝓓(Ω', E' [⋀^Fin k]→L[ℝ] F)) (x
   · rw [pullbackCLM_apply_of_notMem ω hx, norm_zero]
     positivity
 
-/-- Pulling back along the identity of `E` from `Ω' ⊆ Ω` is extension by zero. -/
+/-- Pulling back along the identity of {lean}`E` from $`\Omega' \subseteq \Omega` is extension by
+zero. -/
 theorem pullbackCLM_id {Ω' : Opens E} (h : Ω' ≤ Ω)
     (hp : ∀ K : Set E, IsCompact K → K ⊆ Ω' → IsCompact ((Ω : Set E) ∩ id ⁻¹' K)) :
     (pullbackCLM id contDiffOn_id hp : 𝓓(Ω', E [⋀^Fin k]→L[ℝ] F) →L[ℝ] _) = monoCLM ℝ := by
@@ -291,7 +309,8 @@ theorem pullbackCLM_id {Ω' : Opens E} (h : Ω' ≤ Ω)
     simp [hx, h]
   · simp [hx, h, image_eq_zero_of_notMem_tsupport fun hx' ↦ hx (h (ω.tsupport_subset hx'))]
 
-/-- **Functoriality of pullback**: `(Ψ ∘ Φ)^* = Φ^* ∘ Ψ^*` when `Φ` maps `Ω` into `Ω'`. -/
+/-- *Functoriality of pullback*: $`(\Psi \circ \Phi)^* = \Phi^* \circ \Psi^*` when {lean}`Φ` maps
+{lean}`Ω` into {lean}`Ω'`. -/
 theorem pullbackCLM_comp {Ψ : E' → E''} (hΨ : ContDiffOn ℝ (⊤ : ℕ∞) Ψ Ω')
     (hΨp : ∀ K : Set E'', IsCompact K → K ⊆ Ω'' → IsCompact ((Ω' : Set E') ∩ Ψ ⁻¹' K))
     (hΨΦ : ContDiffOn ℝ (⊤ : ℕ∞) (Ψ ∘ Φ) Ω)
@@ -312,7 +331,7 @@ theorem pullbackCLM_comp {Ψ : E' → E''} (hΨ : ContDiffOn ℝ (⊤ : ℕ∞) 
     simp [Function.comp_def]
   · simp [hx]
 
-/-- **Naturality of the exterior derivative**: `d (Φ^* ω) = Φ^* (d ω)`. -/
+/-- *Naturality of the exterior derivative*: $`d(\Phi^* \omega) = \Phi^*(d \omega)`. -/
 theorem extDerivCLM_pullbackCLM (ω : 𝓓(Ω', E' [⋀^Fin k]→L[ℝ] F)) :
     extDerivCLM (pullbackCLM Φ hΦ hΦp ω) = pullbackCLM Φ hΦ hΦp (extDerivCLM ω) := by
   ext x : 1
@@ -326,7 +345,7 @@ theorem extDerivCLM_pullbackCLM (ω : 𝓓(Ω', E' [⋀^Fin k]→L[ℝ] F)) :
   · rw [pullbackCLM_apply_of_notMem _ hx, image_eq_zero_of_notMem_tsupport fun hx' ↦
       hx (inter_subset_left (tsupport_pullbackCLM_subset ω (tsupport_extDerivCLM_subset _ hx')))]
 
-/-- **Naturality of the exterior derivative**, as an identity of continuous linear maps. -/
+/-- *Naturality of the exterior derivative*, as an identity of continuous linear maps. -/
 theorem pullbackCLM_comp_extDerivCLM :
     (pullbackCLM Φ hΦ hΦp ∘L extDerivCLM : 𝓓(Ω', E' [⋀^Fin k]→L[ℝ] F) →L[ℝ] _) =
       extDerivCLM ∘L pullbackCLM Φ hΦ hΦp := by
@@ -337,10 +356,10 @@ section CutoffPullback
 
 /-! ### Pullback with a cutoff
 
-A test function `χ` on `Ω` localizes the pullback: `χ Φ^* ω` is supported in the compact set
-`tsupport χ` whatever `Φ` does, so no properness of `Φ` is needed. Precomposing a current on `Ω`
-with this map gives its pushforward along `Φ` when `χ = 1` on a neighborhood of the current's
-support. -/
+A test function $`\chi` on $`\Omega` localizes the pullback: $`\chi \Phi^* \omega` is supported in
+the compact set $`\operatorname{tsupport}(\chi)` whatever $`\Phi` does, so no properness of $`\Phi`
+is needed. Precomposing a current on $`\Omega` with this map gives its pushforward along $`\Phi`
+when $`\chi = 1` on a neighborhood of the current's support. -/
 
 /-- A cutoff pullback of a smooth form is smooth. -/
 private theorem contDiff_smul_pullbackFun (hΦ : ContDiffOn ℝ (⊤ : ℕ∞) Φ Ω) (χ : 𝓓(Ω, ℝ))
@@ -350,8 +369,8 @@ private theorem contDiff_smul_pullbackFun (hΦ : ContDiffOn ℝ (⊤ : ℕ∞) �
     (fun _ hx ↦ (contDiffAt_pullbackFun hΦ hω hx).contDiffWithinAt) Ω.isOpen
     χ.contDiff.contDiffOn χ.tsupport_subset
 
-/-- The `i`-th derivative of a cutoff pullback is bounded by a constant times a bound for the
-first `i` derivatives of the form. -/
+/-- The {lean}`i`-th derivative of a cutoff pullback is bounded by a constant times a bound for the
+first {lean}`i` derivatives of the form. -/
 private theorem exists_norm_iteratedFDeriv_smul_pullbackFun_le (hΦ : ContDiffOn ℝ (⊤ : ℕ∞) Φ Ω)
     (χ : 𝓓(Ω, ℝ)) (i : ℕ) :
     ∃ A : ℝ, 0 ≤ A ∧ ∀ (ω : E' → E' [⋀^Fin k]→L[ℝ] F), ContDiff ℝ (⊤ : ℕ∞) ω → ∀ B : ℝ,
@@ -389,8 +408,8 @@ private theorem exists_norm_iteratedFDeriv_smul_pullbackFun_le (hΦ : ContDiffOn
     rw [(hev.iteratedFDeriv ℝ i).eq_of_nhds, iteratedFDeriv_zero, Pi.zero_apply, norm_zero]
     exact mul_nonneg (Finset.sum_nonneg fun j _ ↦ mul_nonneg (by positivity) (hA _)) hB0
 
-/-- The cutoff pullback of tests supported in a compact `K ⊆ E'`, which are supported in the
-compact set `tsupport χ`. -/
+/-- The cutoff pullback of tests supported in a compact $`K \subseteq E'`, which are supported in
+the compact set {lean}`tsupport χ`. -/
 private def cutoffPullbackSupportedInCLM (χ : 𝓓(Ω, ℝ)) (hΦ : ContDiffOn ℝ (⊤ : ℕ∞) Φ Ω)
     (K : Compacts E') :
     𝓓_{K}(E', E' [⋀^Fin k]→L[ℝ] F) →L[ℝ]
@@ -414,13 +433,15 @@ private def cutoffPullbackSupportedInCLM (χ : 𝓓(Ω, ℝ)) (hΦ : ContDiffOn 
       exact (ContDiffMapSupportedIn.norm_iteratedFDeriv_apply_le_seminorm_top ℝ).trans
         (Seminorm.le_finset_sup_apply (Finset.mem_range.2 (Nat.lt_succ_of_le hj))) }
 
-/-- The **pullback with a cutoff** `ω ↦ χ Φ^* ω` of test `k`-forms on `Ω'` along a map `Φ` smooth
-on `Ω`, where `χ` is a test function on `Ω`: its value at `x` is
-`χ x • ω (Φ x) ∘ (DΦ x, …, DΦ x)` (`TestFunction.cutoffPullbackCLM_apply`). It is supported in
-`tsupport χ`, so `Φ` need not be proper, and nothing is assumed about where `Φ` maps `Ω`. For a
-current `T` on `Ω` whose support lies in the interior of `{χ = 1}`, `T ∘ (χ Φ^*)` is the
-pushforward of `T` along `Φ`; it does not depend on such `χ` and agrees with `T ∘ Φ^*` when `Φ` is
-proper (see `TauCeti.Analysis.Distribution.CutoffPushforward`). -/
+/-- The *pullback with a cutoff* $`\omega \mapsto \chi \Phi^* \omega` of test {lean}`k`-forms on
+{lean}`Ω'` along a map {lean}`Φ` smooth on {lean}`Ω`, where {lean}`χ` is a test function on
+{lean}`Ω`: its value at $`x` is $`\chi(x) \cdot \omega(\Phi(x)) \circ (D\Phi(x), \ldots, D\Phi(x))`
+({forward}`TestFunction.cutoffPullbackCLM_apply`). It is supported in {lean}`tsupport χ`, so
+{lean}`Φ` need not be proper, and nothing is assumed about where {lean}`Φ` maps {lean}`Ω`. For a
+current $`T` on {lean}`Ω` whose support lies in the interior of $`\{\chi = 1\}`,
+$`T \circ (\chi \Phi^*)` is the pushforward of $`T` along {lean}`Φ`; it does not depend on such
+{lean}`χ` and agrees with $`T \circ \Phi^*` when {lean}`Φ` is proper (see
+{module -checked}`TauCeti.Analysis.Distribution.CutoffPushforward`). -/
 def cutoffPullbackCLM (χ : 𝓓(Ω, ℝ)) (Φ : E → E') (hΦ : ContDiffOn ℝ (⊤ : ℕ∞) Φ Ω) :
     𝓓(Ω', E' [⋀^Fin k]→L[ℝ] F) →L[ℝ] 𝓓(Ω, E [⋀^Fin k]→L[ℝ] F) :=
   letI T (ω : 𝓓(Ω', E' [⋀^Fin k]→L[ℝ] F)) : 𝓓(Ω, E [⋀^Fin k]→L[ℝ] F) :=
@@ -432,7 +453,8 @@ def cutoffPullbackCLM (χ : 𝓓(Ω, ℝ)) (Φ : E → E') (hΦ : ContDiffOn ℝ
 
 variable {χ : 𝓓(Ω, ℝ)} {hΦ : ContDiffOn ℝ (⊤ : ℕ∞) Φ Ω}
 
-/-- The pullback with a cutoff is `x ↦ χ x • ω (Φ x) ∘ (DΦ x, …, DΦ x)`. -/
+/-- The pullback with a cutoff is
+$`x \mapsto \chi(x) \cdot \omega(\Phi(x)) \circ (D\Phi(x), \ldots, D\Phi(x))`. -/
 @[simp]
 theorem cutoffPullbackCLM_apply (ω : 𝓓(Ω', E' [⋀^Fin k]→L[ℝ] F)) (x : E) :
     cutoffPullbackCLM χ Φ hΦ ω x = χ x • (ω (Φ x)).compContinuousLinearMap (fderiv ℝ Φ x) := by
@@ -442,8 +464,8 @@ theorem cutoffPullbackCLM_apply (ω : 𝓓(Ω', E' [⋀^Fin k]→L[ℝ] F)) (x :
   · simp [pullbackFun, hx]
   · simp [image_eq_zero_of_notMem_tsupport fun h ↦ hx (χ.tsupport_subset h)]
 
-/-- The pullback with a cutoff of a test `k`-form vanishes at every point where the derivative of
-`Φ` has rank less than `k`. -/
+/-- The pullback with a cutoff of a test {lean}`k`-form vanishes at every point where the derivative
+of {lean}`Φ` has rank less than {lean}`k`. -/
 theorem cutoffPullbackCLM_apply_eq_zero_of_finrank_range_lt [FiniteDimensional ℝ E]
     (ω : 𝓓(Ω', E' [⋀^Fin k]→L[ℝ] F)) {x : E}
     (hx : Module.finrank ℝ (LinearMap.range (fderiv ℝ Φ x : E →ₗ[ℝ] E')) < k) :
@@ -463,16 +485,17 @@ theorem tsupport_cutoffPullbackCLM_subset (ω : 𝓓(Ω', E' [⋀^Fin k]→L[ℝ
   · ext v
     simp [h]
 
-/-- The pointwise norm of a pullback of a `k`-form with a cutoff is at most
-`|χ x| ‖ω (Φ x)‖ ‖DΦ x‖ ^ k`. -/
+/-- The pointwise norm of a pullback of a {lean}`k`-form with a cutoff is at most
+$`|\chi(x)| \, \|\omega(\Phi(x))\| \, \|D\Phi(x)\|^k`. -/
 theorem norm_cutoffPullbackCLM_apply_le (ω : 𝓓(Ω', E' [⋀^Fin k]→L[ℝ] F)) (x : E) :
     ‖cutoffPullbackCLM χ Φ hΦ ω x‖ ≤ |χ x| * (‖ω (Φ x)‖ * ‖fderiv ℝ Φ x‖ ^ k) := by
   rw [cutoffPullbackCLM_apply, norm_smul, Real.norm_eq_abs]
   gcongr
   simpa using norm_compContinuousLinearMap_le (ω (Φ x)) (fderiv ℝ Φ x)
 
-/-- **Naturality of the exterior derivative** where the cutoff is one:
-`d (χ Φ^* ω) = χ Φ^* (d ω)` near every point at which `χ` is eventually equal to one. -/
+/-- *Naturality of the exterior derivative* where the cutoff is one:
+$`d(\chi \Phi^* \omega) = \chi \Phi^*(d \omega)` near every point at which {lean}`χ` is eventually
+equal to one. -/
 theorem extDerivCLM_cutoffPullbackCLM_apply (ω : 𝓓(Ω', E' [⋀^Fin k]→L[ℝ] F)) {x : E}
     (hx : ∀ᶠ y in 𝓝 x, χ y = 1) :
     extDerivCLM (cutoffPullbackCLM χ Φ hΦ ω) x = cutoffPullbackCLM χ Φ hΦ (extDerivCLM ω) x := by
@@ -486,8 +509,9 @@ theorem extDerivCLM_cutoffPullbackCLM_apply (ω : 𝓓(Ω', E' [⋀^Fin k]→L[�
   exact extDeriv_pullback (ω.contDiff.differentiable (by simp) _)
     (hΦ.contDiffAt (Ω.isOpen.mem_nhds hxΩ)) (by simp)
 
-/-- **Composition of pullbacks with cutoffs**: `χ Φ^* (χ' Ψ^* ω) = (χ' ∘ Φ) χ (Ψ ∘ Φ)^* ω`. Where
-`Φ x ∉ Ω'` both sides vanish, since `χ'` is supported in `Ω'`. -/
+/-- *Composition of pullbacks with cutoffs*:
+$`\chi \Phi^*(\chi' \Psi^* \omega) = (\chi' \circ \Phi) \chi (\Psi \circ \Phi)^* \omega`. Where
+{lean}`Φ x ∉ Ω'` both sides vanish, since {lean}`χ'` is supported in {lean}`Ω'`. -/
 theorem cutoffPullbackCLM_cutoffPullbackCLM {Ψ : E' → E''} {χ' : 𝓓(Ω', ℝ)}
     {hΨ : ContDiffOn ℝ (⊤ : ℕ∞) Ψ Ω'} {hΨΦ : ContDiffOn ℝ (⊤ : ℕ∞) (Ψ ∘ Φ) Ω}
     (ω : 𝓓(Ω'', E'' [⋀^Fin k]→L[ℝ] F)) (x : E) :
@@ -510,10 +534,11 @@ theorem cutoffPullbackCLM_cutoffPullbackCLM {Ψ : E' → E''} {χ' : 𝓓(Ω', �
     simp [smul_smul, mul_comm, ContinuousLinearMap.coe_comp, Function.comp_assoc]
   · simp [image_eq_zero_of_notMem_tsupport hx]
 
-/-- The **composition with a cutoff** `f ↦ χ (f ∘ Φ)` of test functions on `Ω'` with a map `Φ`
-smooth on `Ω`, where `χ` is a test function on `Ω`: its value at `x` is `χ x • f (Φ x)`
-(`TestFunction.cutoffCompCLM_apply`). It is the pullback with a cutoff of test `0`-forms, read
-through the identification of `0`-forms with their values. -/
+/-- The *composition with a cutoff* $`f \mapsto \chi (f \circ \Phi)` of test functions on {lean}`Ω'`
+with a map {lean}`Φ` smooth on {lean}`Ω`, where {lean}`χ` is a test function on {lean}`Ω`: its value
+at $`x` is $`\chi(x) \cdot f(\Phi(x))` ({forward}`TestFunction.cutoffCompCLM_apply`). It is the
+pullback with a cutoff of test $`0`-forms, read through the identification of $`0`-forms with their
+values. -/
 def cutoffCompCLM (χ : 𝓓(Ω, ℝ)) (Φ : E → E') (hΦ : ContDiffOn ℝ (⊤ : ℕ∞) Φ Ω) :
     𝓓(Ω', F) →L[ℝ] 𝓓(Ω, F) :=
   (postcompCLE (Ω := Ω) (n := ⊤)
@@ -522,7 +547,7 @@ def cutoffCompCLM (χ : 𝓓(Ω, ℝ)) (Φ : E → E') (hΦ : ContDiffOn ℝ (�
     (postcompCLE (Ω := Ω') (n := ⊤)
       (constOfIsEmptyLIE ℝ E' F (Fin 0)).toContinuousLinearEquiv).toContinuousLinearMap
 
-/-- The composition with a cutoff is `x ↦ χ x • f (Φ x)`. -/
+/-- The composition with a cutoff is {lean}`fun x ↦ χ x • f (Φ x)`. -/
 @[simp]
 theorem cutoffCompCLM_apply (f : 𝓓(Ω', F)) (x : E) :
     cutoffCompCLM χ Φ hΦ f x = χ x • f (Φ x) := by
@@ -543,10 +568,11 @@ theorem postcompCLM_cutoffCompCLM {G : Type*} [NormedAddCommGroup G] [NormedSpac
   ext x
   simp
 
-/-- **Composition of compositions with cutoffs, up to agreement on the cutoffs**: composing with
-the cutoff `χ'` along `Ψ` and then with the cutoff `χ` along `Φ` only sees `Ψ ∘ Φ` on the part of
-`supp χ` that `Φ` maps into `supp χ'`, so it is composing with the cutoff `χ (χ' ∘ Φ)` along any map
-`B` smooth on `Ω` that agrees with `Ψ ∘ Φ` there. -/
+/-- *Composition of compositions with cutoffs, up to agreement on the cutoffs*: composing with the
+cutoff {lean}`χ'` along {lean}`Ψ` and then with the cutoff {lean}`χ` along {lean}`Φ` only sees
+$`\Psi \circ \Phi` on the part of $`\operatorname{supp}(\chi)` that {lean}`Φ` maps into
+$`\operatorname{supp}(\chi')`, so it is composing with the cutoff $`\chi (\chi' \circ \Phi)` along
+any map {lean}`B` smooth on {lean}`Ω` that agrees with $`\Psi \circ \Phi` there. -/
 theorem cutoffCompCLM_cutoffCompCLM_of_eqOn {Ψ : E' → E''} {χ' : 𝓓(Ω', ℝ)}
     {hΨ : ContDiffOn ℝ (⊤ : ℕ∞) Ψ Ω'} {B : E → E''} {hB : ContDiffOn ℝ (⊤ : ℕ∞) B Ω}
     (h : EqOn (Ψ ∘ Φ) B (tsupport χ ∩ Φ ⁻¹' tsupport χ')) (f : 𝓓(Ω'', F)) :
@@ -562,23 +588,24 @@ theorem cutoffCompCLM_cutoffCompCLM_of_eqOn {Ψ : E' → E''} {χ' : 𝓓(Ω', �
       · simp [image_eq_zero_of_notMem_tsupport hx]
     simp [smul_smul, h0]
 
-/-- **Composition of compositions with cutoffs**: composing with the cutoff `χ'` along `Ψ` and then
-with the cutoff `χ` along `Φ` is composing with the cutoff `χ (χ' ∘ Φ)` along `Ψ ∘ Φ`. -/
+/-- *Composition of compositions with cutoffs*: composing with the cutoff {lean}`χ'` along {lean}`Ψ`
+and then with the cutoff {lean}`χ` along {lean}`Φ` is composing with the cutoff
+$`\chi (\chi' \circ \Phi)` along $`\Psi \circ \Phi`. -/
 theorem cutoffCompCLM_cutoffCompCLM {Ψ : E' → E''} {χ' : 𝓓(Ω', ℝ)}
     {hΨ : ContDiffOn ℝ (⊤ : ℕ∞) Ψ Ω'} {hΨΦ : ContDiffOn ℝ (⊤ : ℕ∞) (Ψ ∘ Φ) Ω} (f : 𝓓(Ω'', F)) :
     cutoffCompCLM χ Φ hΦ (cutoffCompCLM χ' Ψ hΨ f) =
       cutoffCompCLM (cutoffCompCLM χ Φ hΦ χ') (Ψ ∘ Φ) hΨΦ f :=
   cutoffCompCLM_cutoffCompCLM_of_eqOn (fun _ _ ↦ rfl) f
 
-/-- The composition with a cutoff along the constant map at `y₀` is the multiple `f y₀ • χ` of the
-cutoff. -/
+/-- The composition with a cutoff along the constant map at {lean}`y₀` is the multiple
+{lean}`f y₀ • χ` of the cutoff. -/
 theorem cutoffCompCLM_const {y₀ : E'} {hc : ContDiffOn ℝ (⊤ : ℕ∞) (fun _ : E ↦ y₀) Ω}
     (f : 𝓓(Ω', ℝ)) : cutoffCompCLM χ (fun _ : E ↦ y₀) hc f = f y₀ • χ := by
   ext x
   simp [mul_comm]
 
-/-- A cutoff `χ` equal to one near `s ∩ Φ⁻¹(supp f)` makes `χ (f ∘ Φ)` agree with `f ∘ Φ` near
-every point of `s ∩ Ω`. -/
+/-- A cutoff {lean}`χ` equal to one near $`s \cap \Phi^{-1}(\operatorname{supp}(f))` makes
+$`\chi (f \circ \Phi)` agree with $`f \circ \Phi` near every point of $`s \cap \Omega`. -/
 theorem cutoffCompCLM_eventuallyEq {s : Set E} {f : 𝓓(Ω', F)}
     (hχ : ∀ᶠ x in 𝓝ˢ (s ∩ Φ ⁻¹' tsupport f), χ x = 1) {x : E} (hxΩ : x ∈ Ω) (hxs : x ∈ s) :
     (cutoffCompCLM χ Φ hΦ f : E → F) =ᶠ[𝓝 x] fun y ↦ f (Φ y) := by
@@ -606,8 +633,9 @@ variable {E E' F G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {Ω : Opens E} {Ω' : Opens E'} {Φ : E → E'} {k : ℕ} {hΦ : ContDiffOn ℝ (⊤ : ℕ∞) Φ Ω}
   {hΦp : ∀ K : Set E', IsCompact K → K ⊆ Ω' → IsCompact ((Ω : Set E) ∩ Φ ⁻¹' K)}
 
-/-- **Pushforward commutes with the boundary**: for a current `T` on `Ω`, the pushforward
-`Φ_# T = T ∘ Φ^*` satisfies `∂ (Φ_# T) = Φ_# (∂ T)`, where `∂ T = T ∘ d`. -/
+/-- *Pushforward commutes with the boundary*: for a current {lean}`T` on {lean}`Ω`, the pushforward
+$`\Phi_\# T = T \circ \Phi^*` satisfies $`\partial(\Phi_\# T) = \Phi_\#(\partial T)`, where
+$`\partial T = T \circ d`. -/
 theorem comp_pullbackCLM_comp_extDerivCLM (T : 𝓓(Ω, E [⋀^Fin (k + 1)]→L[ℝ] F) →L[ℝ] G) :
     (T ∘L pullbackCLM Φ hΦ hΦp) ∘L extDerivCLM = (T ∘L extDerivCLM) ∘L pullbackCLM Φ hΦ hΦp := by
   rw [comp_assoc, pullbackCLM_comp_extDerivCLM, comp_assoc]
@@ -626,8 +654,9 @@ variable {E E' F V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {𝓕 : Type*} [FunLike 𝓕 𝓓(Ω, E [⋀^Fin k]→L[ℝ] F) V]
   [LinearMapClass 𝓕 ℝ 𝓓(Ω, E [⋀^Fin k]→L[ℝ] F) V]
 
-/-- **The mass of a pushforward**: if `‖DΦ‖ ≤ L` on `Ω`, then the pushforward `T ∘ Φ^*` of a
-`k`-current `T` has mass at most `L ^ k` times the mass of `T`. -/
+/-- *The mass of a pushforward*: if $`\|D\Phi\| \le L` on {lean}`Ω`, then the pushforward
+$`T \circ \Phi^*` of a {lean}`k`-current {lean}`T` has mass at most $`L^k` times the mass of
+{lean}`T`. -/
 theorem mass_comp_pullbackCLM_le (T : 𝓕) {L : ℝ≥0} (hL : ∀ x ∈ Ω, ‖fderiv ℝ Φ x‖ ≤ L) :
     mass (T ∘ pullbackCLM Φ hΦ hΦp) ≤ (L : ℝ≥0∞) ^ k * mass T := by
   refine (mass_comp_le_of_norm_apply_le T (c := L ^ k) (by positivity) fun ω hω x ↦ ?_).trans_eq
@@ -641,10 +670,10 @@ theorem mass_comp_pullbackCLM_le (T : 𝓕) {L : ℝ≥0} (hL : ∀ x ∈ Ω, �
   · simp [hx]
 
 omit [NormedSpace ℝ V] in
-/-- **Pushforward preserves locally finite mass.** If a map `T` on test `k`-forms on `Ω` has
-locally finite mass, so does its pushforward `T ∘ Φ^*` on `Ω'`. On a compact `K ⊆ Ω'` its
-order-zero bound is that of `T` on the compact set `Ω ∩ Φ ⁻¹' K`, times a bound for `‖DΦ‖ ^ k`
-there. -/
+/-- *Pushforward preserves locally finite mass.* If a map {lean}`T` on test {lean}`k`-forms on
+{lean}`Ω` has locally finite mass, so does its pushforward $`T \circ \Phi^*` on {lean}`Ω'`. On a
+compact $`K \subseteq \Omega'` its order-zero bound is that of {lean}`T` on the compact set
+{forward_lean}`Ω ∩ Φ ⁻¹' K`, times a bound for $`\|D\Phi\|^k` there. -/
 theorem HasLocallyFiniteMass.comp_pullbackCLM {T : 𝓓(Ω, E [⋀^Fin k]→L[ℝ] F) → V}
     (hT : HasLocallyFiniteMass T) : HasLocallyFiniteMass (T ∘ pullbackCLM Φ hΦ hΦp) := by
   rw [hasLocallyFiniteMass_def] at hT ⊢

@@ -10,14 +10,17 @@ public import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Analysis.Convex.SimplicialComplex.AffineIndependentUnion
 import Mathlib.Analysis.Normed.Affine.Convex
 import TauCeti.AlgebraicTopology.SimplicialComplex.Simplex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simplicial neighbourhoods
 
 In a finite-dimensional real normed space, every neighbourhood of a point contains the space of a
 finite geometric simplicial complex which is itself a neighbourhood of the point
-(`Geometry.SimplicialComplex.exists_finite_space_mem_nhds_subset`). The complex consists of one
-full-dimensional simplex, containing the point in its interior, together with all of its faces.
+({forward}`Geometry.SimplicialComplex.exists_finite_space_mem_nhds_subset`). The complex consists of
+one full-dimensional simplex, containing the point in its interior, together with all of its faces.
 
 This is how local questions about piecewise-linear maps are reduced to finite simplicial
 complexes, where subdivision theorems apply.
@@ -31,8 +34,9 @@ namespace Geometry.SimplicialComplex
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- Every neighbourhood `U` of a point `x` in a finite-dimensional real normed space contains the
-space of a finite geometric simplicial complex which is a neighbourhood of `x`. -/
+/-- Every neighbourhood {lean}`U` of a point {lean}`x` in a finite-dimensional real normed space
+contains the space of a finite geometric simplicial complex which is a neighbourhood of {lean}`x`.
+-/
 theorem exists_finite_space_mem_nhds_subset {x : E} {U : Set E} (hU : U ∈ 𝓝 x) :
     ∃ K : SimplicialComplex ℝ E, K.faces.Finite ∧ K.space ∈ 𝓝 x ∧ K.space ⊆ U := by
   classical

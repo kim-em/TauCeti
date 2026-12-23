@@ -9,38 +9,48 @@ public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import Mathlib.Analysis.Convex.Function
 public import TauCeti.Analysis.Convex.Sequence.Basic
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Piecewise-affine interpolation of height sequences
 
-A real sequence `f : ℕ → ℝ` has a canonical piecewise-affine interpolation
-`linearInterpolate f : ℝ → ℝ`, affine on every interval `[n, n + 1]` and equal to `f n`
-at each natural number `n`. For a height sequence `h : ℕ → WithTop ℝ`, the real
-points whose floor and ceiling have finite height form `interpolationDomain h`, and the
-interpolation of its real heights is considered only there. When the finite domain is
-order connected, this is the real interval that it spans.
+A real sequence $`f : \mathbb{N} \to \mathbb{R}` has a canonical piecewise-affine interpolation
+{forward_lean (ns := TauCeti)}`(linearInterpolate f : ℝ → ℝ)`, affine on every interval
+$`[n, n + 1]` and equal to $`f(n)` at each natural number $`n`. For a height sequence
+{forward_lean (ns := TauCeti)}`(h : ℕ → WithTop ℝ)`, the real points whose floor and ceiling have
+finite height form {forward_lean (ns := TauCeti.IsConvexSeq)}`interpolationDomain h`, and the
+interpolation of its real heights is considered only there. When the finite domain is order
+connected, this is the real interval that it spans.
 
-The main theorem identifies discrete convexity with real convexity of this
-interpolation on that domain. This lets results about `ConvexOn` be imported for
-convex height sequences, while the discrete predicate `IsConvexSeq` remains the one
-used for coefficient arguments. In the convex case, the domain is the spanned real
-interval, not just the set of integer points. The interpolation is only one convex extension: for
-`h n = n ^ 2`, both it and `x ↦ x ^ 2` are convex functions on `[0, ∞)` extending the
-same heights, and `isConvexSeq_of_convexOn` accepts any such extension.
+The main theorem identifies discrete convexity with real convexity of this interpolation on that
+domain. This lets results about {name}`ConvexOn` be imported for convex height sequences, while the
+discrete predicate {forward_lean (ns := TauCeti.IsConvexSeq)}`IsConvexSeq` remains the one used for
+coefficient arguments. In the convex case, the domain is the spanned real interval, not just the set
+of integer points. The interpolation is only one convex extension: for $`h n = n^2`, both it and
+$`x \mapsto x^2` are convex functions on $`[0, \infty)` extending the same heights, and
+{forward (full := TauCeti.isConvexSeq_of_convexOn)}`isConvexSeq_of_convexOn` accepts any such
+extension.
 
 ## Main results
 
-* `linearInterpolate_natCast`: the interpolation recovers the sequence at integers.
-* `convex_interpolationDomain_iff`: the real domain is an interval exactly when the
-  finite domain of the heights is order connected.
-* `isConvexSeq_iff_convexOn_linearInterpolate`: a height sequence is convex exactly
-  when its interpolation is convex on `interpolationDomain h`, with the specialisations
-  `isConvexSeq_iff_convexOn_Icc` for finite domains (including singletons and the empty
-  domain) and `isConvexSeq_iff_convexOn_Ici` for half-lines.
-* `isConvexSeq_of_convexOn`: heights sampled from any convex function on a convex set
-  of reals form a convex height sequence.
-* `le_iff_linearInterpolate_le` and `eq_iff_linearInterpolate_eq`: interpolation
-  identifies the pointwise order and equality of height sequences.
+* {forward (full := TauCeti.linearInterpolate_natCast)}`linearInterpolate_natCast`: the
+  interpolation recovers the sequence at integers.
+* {forward (full := TauCeti.convex_interpolationDomain_iff)}`convex_interpolationDomain_iff`: the
+  real domain is an interval exactly when the finite domain of the heights is order connected.
+* {forward (full := TauCeti.isConvexSeq_iff_convexOn_linearInterpolate)}`isConvexSeq_iff_convexOn_linearInterpolate`:
+  a height sequence is convex exactly when its interpolation is convex on
+  {forward_lean (ns := TauCeti.IsConvexSeq)}`interpolationDomain h`, with the specialisations
+  {forward (full := TauCeti.isConvexSeq_iff_convexOn_Icc)}`isConvexSeq_iff_convexOn_Icc` for finite
+  domains (including singletons and the empty domain) and
+  {forward (full := TauCeti.isConvexSeq_iff_convexOn_Ici)}`isConvexSeq_iff_convexOn_Ici` for
+  half-lines.
+* {forward (full := TauCeti.isConvexSeq_of_convexOn)}`isConvexSeq_of_convexOn`: heights sampled from
+  any convex function on a convex set of reals form a convex height sequence.
+* {forward (full := TauCeti.le_iff_linearInterpolate_le)}`le_iff_linearInterpolate_le` and
+  {forward (full := TauCeti.eq_iff_linearInterpolate_eq)}`eq_iff_linearInterpolate_eq`:
+  interpolation identifies the pointwise order and equality of height sequences.
 -/
 
 public section
@@ -51,14 +61,15 @@ namespace TauCeti
 
 /-! ### Interpolation of real sequences -/
 
-/-- The piecewise-affine interpolation of a real sequence: on each interval `[n, n + 1]`
-it is the affine function through `(n, f n)` and `(n + 1, f (n + 1))`. At negative
-arguments it continues the first edge affinely, so only its values on `[0, ∞)` are
-determined by the graph of `f`. -/
+/-- The piecewise-affine interpolation of a real sequence: on each interval $`[n, n + 1]`
+it is the affine function through $`(n, f(n))` and $`(n + 1, f(n + 1))`. At negative
+arguments it continues the first edge affinely, so only its values on $`[0, \infty)` are
+determined by the graph of {lean}`f`. -/
 noncomputable def linearInterpolate (f : ℕ → ℝ) (x : ℝ) : ℝ :=
   f ⌊x⌋₊ + (x - ⌊x⌋₊) * (f (⌊x⌋₊ + 1) - f ⌊x⌋₊)
 
-/-- The interpolation at `x` is computed on the unit interval starting at `⌊x⌋₊`. -/
+/-- The interpolation at {lean}`x` is computed on the unit interval starting at
+$`\lfloor x\rfloor_+`. -/
 theorem linearInterpolate_def (f : ℕ → ℝ) (x : ℝ) :
     linearInterpolate f x = f ⌊x⌋₊ + (x - ⌊x⌋₊) * (f (⌊x⌋₊ + 1) - f ⌊x⌋₊) := (rfl)
 
@@ -67,7 +78,7 @@ theorem linearInterpolate_def (f : ℕ → ℝ) (x : ℝ) :
 theorem linearInterpolate_natCast (f : ℕ → ℝ) (n : ℕ) : linearInterpolate f n = f n := by
   simp [linearInterpolate_def]
 
-/-- On the closed unit interval `[n, n + 1]` the interpolation is the affine function
+/-- On the closed unit interval $`[n, n + 1]` the interpolation is the affine function
 through the two endpoint values, including at the right endpoint. -/
 theorem linearInterpolate_of_mem_Icc (f : ℕ → ℝ) {n : ℕ} {x : ℝ}
     (hx : x ∈ Icc (n : ℝ) (n + 1)) :
@@ -79,7 +90,7 @@ theorem linearInterpolate_of_mem_Icc (f : ℕ → ℝ) {n : ℕ} {x : ℝ}
     push_cast
     ring
 
-/-- The interpolation of an affine sequence is the same affine function on all of `ℝ`. -/
+/-- The interpolation of an affine sequence is the same affine function on all of $`\mathbb{R}`. -/
 @[simp]
 theorem linearInterpolate_affine (c m x : ℝ) :
     linearInterpolate (fun n => c + m * n) x = c + m * x := by
@@ -108,7 +119,7 @@ theorem linearInterpolate_mono {f g : ℕ → ℝ} (hfg : f ≤ g) {x : ℝ} (hx
   linearInterpolate_le_linearInterpolate hx (hfg _) (hfg _)
 
 /-- If the values at the floor and ceiling of a nonnegative argument are both within
-`r` of `c`, so is the interpolated value. -/
+{lean}`r` of {lean}`c`, so is the interpolated value. -/
 theorem abs_linearInterpolate_sub_le {f : ℕ → ℝ} {x c r : ℝ} (hx : 0 ≤ x)
     (hfloor : |f ⌊x⌋₊ - c| ≤ r) (hceil : |f ⌈x⌉₊ - c| ≤ r) :
     |linearInterpolate f x - c| ≤ r := by
@@ -123,7 +134,7 @@ theorem abs_linearInterpolate_sub_le {f : ℕ → ℝ} {x c r : ℝ} (hx : 0 ≤
 
 /-- The interpolation domain of a height sequence: the nonnegative reals whose floor and
 ceiling both carry finite heights. When the finite domain is order connected, this is the
-real interval that it spans; in particular, integer domains `[l, u]` and `[l, ∞)` give the
+real interval that it spans; in particular, integer domains $`[l, u]` and $`[l, \infty)` give the
 corresponding real intervals. -/
 def interpolationDomain (h : ℕ → WithTop ℝ) : Set ℝ :=
   {x | 0 ≤ x ∧ h ⌊x⌋₊ ≠ ⊤ ∧ h ⌈x⌉₊ ≠ ⊤}
@@ -147,8 +158,8 @@ theorem interpolationDomain_top : interpolationDomain (⊤ : ℕ → WithTop ℝ
   ext x
   simp [mem_interpolationDomain]
 
-/-- If the finite domain is the integer interval `[l, u]`, the interpolation domain is the
-real interval `[l, u]`. This includes the singleton `l = u` and the empty case `u < l`. -/
+/-- If the finite domain is the integer interval $`[l, u]`, the interpolation domain is the
+real interval $`[l, u]`. This includes the singleton $`l = u` and the empty case $`u < l`. -/
 theorem interpolationDomain_eq_Icc {l u : ℕ} (hdom : ∀ n, h n ≠ ⊤ ↔ l ≤ n ∧ n ≤ u) :
     interpolationDomain h = Icc (l : ℝ) u := by
   ext x
@@ -161,8 +172,8 @@ theorem interpolationDomain_eq_Icc {l u : ℕ} (hdom : ∀ n, h n ≠ ⊤ ↔ l 
       ⟨Nat.le_floor hl, (Nat.floor_le_ceil x).trans (Nat.ceil_le.2 hu)⟩,
       (Nat.le_floor hl).trans (Nat.floor_le_ceil x), Nat.ceil_le.2 hu⟩
 
-/-- If the finite domain is the integer half-line `[l, ∞)`, the interpolation domain is
-the real half-line `[l, ∞)`. -/
+/-- If the finite domain is the integer half-line $`[l, \infty)`, the interpolation domain is
+the real half-line $`[l, \infty)`. -/
 theorem interpolationDomain_eq_Ici {l : ℕ} (hdom : ∀ n, h n ≠ ⊤ ↔ l ≤ n) :
     interpolationDomain h = Ici (l : ℝ) := by
   ext x
@@ -295,8 +306,8 @@ theorem isConvexSeq_of_convexOn {s : Set ℝ} {F : ℝ → ℝ} (hF : ConvexOn �
   rw [e, smul_eq_mul, smul_eq_mul, hFh n hn, hFh _ hn₁, hFh _ hn₂] at hmid
   linarith
 
-/-- **Convexity through interpolation.** A height sequence is convex exactly when the
-piecewise-affine interpolation of its real heights is convex on `interpolationDomain h`.
+/-- *Convexity through interpolation.* A height sequence is convex exactly when the
+piecewise-affine interpolation of its real heights is convex on {lean}`interpolationDomain h`.
 For a convex height sequence this domain is the real interval spanned by its finite domain.
 The empty and singleton domains are included. -/
 theorem isConvexSeq_iff_convexOn_linearInterpolate :
@@ -305,7 +316,7 @@ theorem isConvexSeq_iff_convexOn_linearInterpolate :
   ⟨IsConvexSeq.convexOn_linearInterpolate, fun hF => isConvexSeq_of_convexOn hF
     (fun _ => natCast_mem_interpolationDomain.symm) fun n _ => linearInterpolate_natCast _ n⟩
 
-/-- A height sequence is convex exactly when some function on `interpolationDomain h` is
+/-- A height sequence is convex exactly when some function on {lean}`interpolationDomain h` is
 convex there and takes its heights at the integer points. For a convex height sequence,
 this domain is the real interval spanned by its finite domain. Such an extension is not
 unique; the interpolation is one choice. -/
@@ -316,15 +327,15 @@ theorem isConvexSeq_iff_exists_convexOn :
     fun ⟨_, hF, hFh⟩ => isConvexSeq_of_convexOn hF
       (fun _ => natCast_mem_interpolationDomain.symm) hFh⟩
 
-/-- Convexity for heights with finite domain the integer interval `[l, u]`, through
-convexity of the interpolation on the real interval `[l, u]`. This includes the
-singleton `l = u` and the empty domain `u < l`. -/
+/-- Convexity for heights with finite domain the integer interval $`[l, u]`, through
+convexity of the interpolation on the real interval $`[l, u]`. This includes the
+singleton $`l = u` and the empty domain $`u < l`. -/
 theorem isConvexSeq_iff_convexOn_Icc {l u : ℕ} (hdom : ∀ n, h n ≠ ⊤ ↔ l ≤ n ∧ n ≤ u) :
     IsConvexSeq h ↔ ConvexOn ℝ (Icc (l : ℝ) u) (linearInterpolate fun n => (h n).untop₀) := by
   rw [isConvexSeq_iff_convexOn_linearInterpolate, interpolationDomain_eq_Icc hdom]
 
-/-- Convexity for heights with finite domain the integer half-line `[l, ∞)`, through
-convexity of the interpolation on the real half-line `[l, ∞)`. -/
+/-- Convexity for heights with finite domain the integer half-line $`[l, \infty)`, through
+convexity of the interpolation on the real half-line $`[l, \infty)`. -/
 theorem isConvexSeq_iff_convexOn_Ici {l : ℕ} (hdom : ∀ n, h n ≠ ⊤ ↔ l ≤ n) :
     IsConvexSeq h ↔ ConvexOn ℝ (Ici (l : ℝ)) (linearInterpolate fun n => (h n).untop₀) := by
   rw [isConvexSeq_iff_convexOn_linearInterpolate, interpolationDomain_eq_Ici hdom]

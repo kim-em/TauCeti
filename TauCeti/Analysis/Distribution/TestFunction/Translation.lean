@@ -11,29 +11,34 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 public import TauCeti.Topology.Algebra.Support
 import TauCeti.Analysis.Calculus.ParametricIntegral.Basic
 import TauCeti.MeasureTheory.Constructions.UnitInterval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Translation of test functions
 
-This file translates a test function on an open set `V` in the opposite direction to a vector
-`h`, producing a test function on any open set `Ω` that contains `V + h`. The codomain may be
-any real normed space. This is the common test-function operation used to prove translation
-invariance of weak derivatives and distributional variation.
+This file translates a test function on an open set $`V` in the opposite direction to a vector $`h`,
+producing a test function on any open set $`\Omega` that contains $`V + h`. The codomain may be any
+real normed space. This is the common test-function operation used to prove translation invariance
+of weak derivatives and distributional variation.
 
 ## Main declarations
 
-* `TauCeti.translateTestFunction`: translate a test function while changing its domain.
-* `TauCeti.translateTestFunction_apply`: evaluation of a translated test function.
-* `TauCeti.fderiv_translateTestFunction`: Fréchet derivatives commute with translation.
-* `TauCeti.lineDeriv_translateTestFunction`: directional derivatives commute with translation.
-* `TauCeti.gradient_translateTestFunction`, `TauCeti.fderiv_gradient_translateTestFunction`: the
-  gradient and its derivative, the Hessian, commute with translation.
-* `TauCeti.exists_testFunction_eq_intervalIntegral`: segment averages of a test function are test
-  functions.
-* `TauCeti.reflectTranslateTestFunction`: the reflected translate `t ↦ ρ (y - t)` of a smooth
-  compactly supported function, as a test function on `Omega`.
-* `TauCeti.fderiv_reflectTranslateTestFunction`, `TauCeti.lineDeriv_reflectTranslateTestFunction`:
-  derivatives of the reflected translate.
+* {forward}`TauCeti.translateTestFunction`: translate a test function while changing its domain.
+* {forward}`TauCeti.translateTestFunction_apply`: evaluation of a translated test function.
+* {forward}`TauCeti.fderiv_translateTestFunction`: Fréchet derivatives commute with translation.
+* {forward}`TauCeti.lineDeriv_translateTestFunction`: directional derivatives commute with
+  translation.
+* {forward}`TauCeti.gradient_translateTestFunction`,
+  {forward}`TauCeti.fderiv_gradient_translateTestFunction`: the gradient and its derivative, the
+  Hessian, commute with translation.
+* {forward}`TauCeti.exists_testFunction_eq_intervalIntegral`: segment averages of a test function
+  are test functions.
+* {forward}`TauCeti.reflectTranslateTestFunction`: the reflected translate $`t \mapsto \rho (y - t)`
+  of a smooth compactly supported function, as a test function on $`\Omega`.
+* {forward}`TauCeti.fderiv_reflectTranslateTestFunction`,
+  {forward}`TauCeti.lineDeriv_reflectTranslateTestFunction`: derivatives of the reflected translate.
 -/
 
 public section
@@ -91,8 +96,9 @@ theorem lineDeriv_translateTestFunction (hVO : MapsTo (· + h) V Omega)
   congr 1
   abel
 
-/-- For `g ∈ 𝓓(V, F)`, the function `Φ y = ∫₀¹ g (y - t h) dt` is a test function on
-`Omega`, as soon as the segments `x + [0, 1] h` starting in `V` lie in `Omega`. -/
+/-- For $`g \in \mathcal{D}(V, F)`, the function $`\Phi(y) = \int_0^1 g(y - t h) \, dt` is a test
+function on {lean}`Omega`, as soon as the segments $`x + [0, 1] h` starting in {lean}`V` lie in
+{lean}`Omega`. -/
 theorem exists_testFunction_eq_intervalIntegral
     (hVO : ∀ t ∈ Icc (0 : ℝ) 1, MapsTo (· + t • h) V Omega) (g : 𝓓(V, F)) :
     ∃ Φ : 𝓓(Omega, F), ∀ y, Φ y = ∫ t in (0 : ℝ)..1, g (y - t • h) := by
@@ -124,9 +130,9 @@ theorem exists_testFunction_eq_intervalIntegral
   exact ⟨⟨Φ, hΦs, HasCompactSupport.intro hCc hΦC,
     (closure_minimal hsupp hCc.isClosed).trans hCO⟩, fun _ => rfl⟩
 
-/-- The reflected translate `t ↦ ρ (y - t)` of a smooth compactly supported function `ρ`, as a
-test function on `Omega`; this needs `y - t ∈ Omega` for every `t` in the support of `ρ`. Its
-pairing with a function `u` is the convolution `(ρ ⋆ u) y`. -/
+/-- The reflected translate $`t \mapsto \rho (y - t)` of a smooth compactly supported function
+{lean}`ρ`, as a test function on {lean}`Omega`; this needs $`y - t \in \Omega` for every $`t` in the
+support of {lean}`ρ`. Its pairing with a function $`u` is the convolution $`(\rho \star u)(y)`. -/
 def reflectTranslateTestFunction (ρ : E → F) (y : E)
     (hρ : ContDiff ℝ ∞ ρ) (hρc : HasCompactSupport ρ) (hy : ∀ t ∈ tsupport ρ, y - t ∈ Omega) :
     𝓓(Omega, F) :=
@@ -134,21 +140,23 @@ def reflectTranslateTestFunction (ρ : E → F) (y : E)
     hρc.comp_homeomorph _, fun t ht ↦ by
       simpa using hy _ (tsupport_comp_subset_preimage ρ (Homeomorph.subLeft y).continuous ht)⟩
 
-/-- The reflected translate of `ρ` about `y` takes the value `ρ (y - t)` at `t`. -/
+/-- The reflected translate of {lean}`ρ` about {lean}`y` takes the value {lean}`ρ (y - t)` at
+{lean}`t`. -/
 @[simp]
 theorem reflectTranslateTestFunction_apply (ρ : E → F) (y : E)
     (hρ : ContDiff ℝ ∞ ρ) (hρc : HasCompactSupport ρ) (hy : ∀ t ∈ tsupport ρ, y - t ∈ Omega)
     (t : E) : reflectTranslateTestFunction ρ y hρ hρc hy t = ρ (y - t) :=
   (rfl)
 
-/-- The reflected translate of `ρ` about `y` is the function `t ↦ ρ (y - t)`. -/
+/-- The reflected translate of {lean}`ρ` about {lean}`y` is the function $`t \mapsto \rho (y - t)`.
+-/
 theorem coe_reflectTranslateTestFunction (ρ : E → F) (y : E)
     (hρ : ContDiff ℝ ∞ ρ) (hρc : HasCompactSupport ρ) (hy : ∀ t ∈ tsupport ρ, y - t ∈ Omega) :
     ⇑(reflectTranslateTestFunction ρ y hρ hρc hy) = fun t ↦ ρ (y - t) :=
   (rfl)
 
-/-- The Fréchet derivative of the reflected translate `t ↦ ρ (y - t)` is
-`t ↦ -fderiv ℝ ρ (y - t)`. -/
+/-- The Fréchet derivative of the reflected translate $`t \mapsto \rho (y - t)` is
+{lean}`fun t ↦ -fderiv ℝ ρ (y - t)`. -/
 @[simp]
 theorem fderiv_reflectTranslateTestFunction (ρ : E → F) (y : E)
     (hρ : ContDiff ℝ ∞ ρ) (hρc : HasCompactSupport ρ) (hy : ∀ t ∈ tsupport ρ, y - t ∈ Omega)
@@ -158,8 +166,8 @@ theorem fderiv_reflectTranslateTestFunction (ρ : E → F) (y : E)
   simpa [Function.comp_def] using ((hρ.differentiable (by simp) (y - t)).hasFDerivAt.comp t
     ((hasFDerivAt_id t).const_sub y)).fderiv
 
-/-- The directional derivative of the reflected translate `t ↦ ρ (y - t)` in the direction `v`
-is `-fderiv ℝ ρ (y - t) v`. -/
+/-- The directional derivative of the reflected translate $`t \mapsto \rho (y - t)` in the direction
+{lean}`v` is {lean}`-fderiv ℝ ρ (y - t) v`. -/
 @[simp]
 theorem lineDeriv_reflectTranslateTestFunction (ρ : E → F) (y : E)
     (hρ : ContDiff ℝ ∞ ρ) (hρc : HasCompactSupport ρ) (hy : ∀ t ∈ tsupport ρ, y - t ∈ Omega)

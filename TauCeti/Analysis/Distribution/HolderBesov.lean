@@ -16,48 +16,58 @@ import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import TauCeti.Analysis.Distribution.TestFunction.Dilation
 import TauCeti.Analysis.Distribution.TestFunction.Translation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hölder–Besov distributions of negative regularity
 
-For `α < 0`, a distribution `ξ` on `ℝ^m` belongs to the local Hölder–Besov space `𝒞^α` if
-`|ξ(φ^λ_x)| ≤ C λ^α` for all test functions `φ` in the class `𝓑_r`, `r = ⌊-α⌋ + 1`, all scales
-`λ ∈ (0, 1]` and all `x` in a compact set, with `C` depending only on the compact set. Here
-`φ^λ_x (y) = λ^(-m) φ(λ⁻¹ (y - x))` is the rescaling of `φ` around `x`, and `𝓑_r` consists of the
-test functions supported in the closed unit ball whose derivatives up to order `r` are bounded
-by `1`. This is the scale of spaces in which the reconstruction theorem of regularity structures
-is formulated. It is defined here by local scaling bounds; the Besov spaces of
-`TauCeti/Analysis/FunctionalSpaces/BesovSpace` are defined by Littlewood–Paley blocks instead,
-and the two are not compared here.
+For $`\alpha < 0`, a distribution $`\xi` on $`\mathbb{R}^m` belongs to the local Hölder–Besov space
+$`\mathcal{C}^{\alpha}` if $`|\xi(\varphi^\lambda_x)| \le C \lambda^\alpha` for all test functions
+$`\varphi` in the class $`\mathcal{B}_r`, $`r = \lfloor-\alpha\rfloor + 1`, all scales
+$`\lambda \in (0, 1]` and all $`x` in a compact set, with $`C` depending only on the compact set.
+Here $`\varphi^\lambda_x(y) = \lambda^{-m} \varphi(\lambda^{-1}(y - x))` is the rescaling of
+$`\varphi` around $`x`, and $`\mathcal{B}_r` consists of the test functions supported in the closed
+unit ball whose derivatives up to order $`r` are bounded by $`1`. This is the scale of spaces in
+which the reconstruction theorem of regularity structures is formulated. It is defined here by local
+scaling bounds; the Besov spaces of the module TauCeti.Analysis.FunctionalSpaces.BesovSpace are
+defined by Littlewood–Paley blocks instead, and the two are not compared here.
 
 ## Main definitions
 
-* `TauCeti.testBall m r`: the class `𝓑_r` of test functions on `ℝ^m`.
-* `TauCeti.IsRescaled φ ψ x l`: `ψ` is the rescaling `φ^l_x` of `φ`.
-* `TauCeti.IsHolderBesov α ξ`: the distribution `ξ` on `ℝ^m` satisfies the bounds defining `𝒞^α`.
+* {forward_lean}`TauCeti.testBall m r`: the class $`\mathcal{B}_r` of test functions on
+  $`\mathbb{R}^m`.
+* {forward_lean}`TauCeti.IsRescaled φ ψ x l`: $`\psi` is the rescaling $`\varphi^l_x` of $`\varphi`.
+* {forward_lean}`TauCeti.IsHolderBesov α ξ`: the distribution $`\xi` on $`\mathbb{R}^m` satisfies
+  the bounds defining $`\mathcal{C}^{\alpha}`.
 
 ## Main results
 
-* `TauCeti.testBall_anti`, `TauCeti.zero_mem_testBall`: the classes `𝓑_r` decrease with `r` and
-  contain `0`.
-* `TauCeti.exists_isRescaled`, `TauCeti.IsRescaled.eq`: the rescaling exists and is unique.
-* `TauCeti.IsHolderBesov.mono`: `𝒞^α ⊆ 𝒞^β` for `β ≤ α`.
-* `TauCeti.isHolderBesov_delta_iff`: the Dirac mass at a point of `ℝ^m` belongs to `𝒞^α` exactly
-  when `α ≤ -m`.
-* `TauCeti.isHolderBesov_ofFun_of_abs_le`: a locally bounded function belongs to `𝒞^α`
-  for every `α ≤ 0`.
-* `TauCeti.IsRescaled.integral_eq`: rescaling at a positive scale preserves the integral.
-* `TauCeti.IsRescaled.abs_integral_mul_le`: `|∫ g φ^l_x| ≤ B vol(B₁)` if `|g| ≤ B` on the closed
-  ball of radius `l` around `x`.
-* `TauCeti.IsRescaled.abs_integral_mul_sub_le`,
-  `TauCeti.exists_forall_abs_integral_mul_sub_le_of_holderOnWith`: a locally `α`-Hölder function
-  `f` satisfies the scaling bound `|∫ (f - f x) φ^l_x| ≤ C l^α`, locally uniformly in `x`.
+* {forward}`TauCeti.testBall_anti`, {forward}`TauCeti.zero_mem_testBall`: the classes
+  $`\mathcal{B}_r` decrease with $`r` and contain $`0`.
+* {forward}`TauCeti.exists_isRescaled`, {forward}`TauCeti.IsRescaled.eq`: the rescaling exists and
+  is unique.
+* {forward}`TauCeti.IsHolderBesov.mono`: $`\mathcal{C}^{\alpha} \subseteq \mathcal{C}^{\beta}` for
+  $`\beta \le \alpha`.
+* {forward}`TauCeti.isHolderBesov_delta_iff`: the Dirac mass at a point of $`\mathbb{R}^m` belongs
+  to $`\mathcal{C}^{\alpha}` exactly when $`\alpha \le -m`.
+* {forward}`TauCeti.isHolderBesov_ofFun_of_abs_le`: a locally bounded function belongs to
+  $`\mathcal{C}^{\alpha}` for every $`\alpha \le 0`.
+* {forward}`TauCeti.IsRescaled.integral_eq`: rescaling at a positive scale preserves the integral.
+* {forward}`TauCeti.IsRescaled.abs_integral_mul_le`:
+  $`|\int g \varphi^l_x| \le B \operatorname{vol}(B_1)` if $`|g| \le B` on the closed ball of radius
+  $`l` around $`x`.
+* {forward}`TauCeti.IsRescaled.abs_integral_mul_sub_le`,
+  {forward}`TauCeti.exists_forall_abs_integral_mul_sub_le_of_holderOnWith`: a locally
+  $`\alpha`-Hölder function $`f` satisfies the scaling bound
+  $`|\int (f - f(x)) \varphi^l_x| \le C l^\alpha`, locally uniformly in $`x`.
 
 ## References
 
 * P. K. Friz and M. Hairer, *A Course on Rough Paths, with an Introduction to Regularity
-  Structures*, 2nd ed., Universitext, Springer, 2020, Chapter 13 (the class `𝓑_r` before
-  Definition 13.5, p. 249, and the spaces `𝒞^α` for `α < 0`, p. 253).
+  Structures*, 2nd ed., Universitext, Springer, 2020, Chapter 13 (the class $`\mathcal{B}_r` before
+  Definition 13.5, p. 249, and the spaces $`\mathcal{C}^{\alpha}` for $`\alpha < 0`, p. 253).
 -/
 
 public section
@@ -72,39 +82,39 @@ variable {m r : ℕ} {φ ψ : 𝓓((⊤ : Opens (EuclideanSpace ℝ (Fin m))), �
 
 /-! ### The test class -/
 
-/-- The class `𝓑_r` of test functions on `ℝ^m` supported in the closed unit ball whose iterated
-derivatives of order at most `r` have norm at most `1` everywhere. -/
+/-- The class $`\mathcal{B}_r` of test functions on $`\mathbb{R}^m` supported in the closed unit
+ball whose iterated derivatives of order at most {lean}`r` have norm at most $`1` everywhere. -/
 def testBall (m r : ℕ) : Set 𝓓((⊤ : Opens (EuclideanSpace ℝ (Fin m))), ℝ) :=
   {φ | tsupport φ ⊆ closedBall 0 1 ∧ ∀ k ≤ r, ∀ y, ‖iteratedFDeriv ℝ k φ y‖ ≤ 1}
 
-/-- Membership in the class `𝓑_r`, unfolded. -/
+/-- Membership in the class $`\mathcal{B}_r`, unfolded. -/
 theorem mem_testBall_iff :
     φ ∈ testBall m r ↔
       tsupport φ ⊆ closedBall 0 1 ∧ ∀ k ≤ r, ∀ y, ‖iteratedFDeriv ℝ k φ y‖ ≤ 1 :=
   Iff.rfl
 
-/-- The classes `𝓑_r` decrease as the number `r` of controlled derivatives grows. -/
+/-- The classes $`\mathcal{B}_r` decrease as the number $`r` of controlled derivatives grows. -/
 theorem testBall_anti (m : ℕ) : Antitone (testBall m) :=
   fun _ _ h _ hφ ↦ ⟨hφ.1, fun k hk ↦ hφ.2 k (hk.trans h)⟩
 
-/-- The zero test function belongs to every class `𝓑_r`. -/
+/-- The zero test function belongs to every class $`\mathcal{B}_r`. -/
 @[simp]
 theorem zero_mem_testBall (m r : ℕ) :
     (0 : 𝓓((⊤ : Opens (EuclideanSpace ℝ (Fin m))), ℝ)) ∈ testBall m r := by
   refine mem_testBall_iff.2 ⟨?_, fun k _ y ↦ ?_⟩ <;> simp [FunLike.coe_zero]
 
-/-- A test function in a class `𝓑_r` is bounded by `1`. -/
+/-- A test function in a class $`\mathcal{B}_r` is bounded by $`1`. -/
 theorem abs_apply_le_one_of_mem_testBall (hφ : φ ∈ testBall m r)
     (y : EuclideanSpace ℝ (Fin m)) : |φ y| ≤ 1 := by
   simpa using hφ.2 0 (Nat.zero_le r) y
 
-/-- A test function in a class `𝓑_r` vanishes outside the closed unit ball. -/
+/-- A test function in a class $`\mathcal{B}_r` vanishes outside the closed unit ball. -/
 theorem apply_eq_zero_of_mem_testBall (hφ : φ ∈ testBall m r) {y : EuclideanSpace ℝ (Fin m)}
     (hy : 1 < ‖y‖) : φ y = 0 :=
   image_eq_zero_of_notMem_tsupport fun h ↦ hy.not_ge (mem_closedBall_zero_iff.1 (hφ.1 h))
 
-/-- Every test function on `ℝ^m` supported in the closed unit ball has a positive multiple in the
-class `𝓑_r`: its derivatives up to order `r` are bounded. -/
+/-- Every test function on $`\mathbb{R}^m` supported in the closed unit ball has a positive multiple
+in the class $`\mathcal{B}_r`: its derivatives up to order {lean}`r` are bounded. -/
 theorem exists_pos_smul_mem_testBall (hφ : tsupport φ ⊆ closedBall 0 1) (r : ℕ) :
     ∃ c : ℝ, 0 < c ∧ c • φ ∈ testBall m r := by
   have hbound (k : ℕ) : ∃ C, ∀ y, ‖iteratedFDeriv ℝ k φ y‖ ≤ C :=
@@ -123,7 +133,8 @@ theorem exists_pos_smul_mem_testBall (hφ : tsupport φ ⊆ closedBall 0 1) (r :
         (inv_pos.2 hM).le, inv_mul_le_one₀ hM]
     exact ((hC k y).trans (le_abs_self _)).trans hk'
 
-/-- Every class `𝓑_r` on `ℝ^m` contains a test function that is positive at the origin. -/
+/-- Every class $`\mathcal{B}_r` on $`\mathbb{R}^m` contains a test function that is positive at the
+origin. -/
 theorem exists_mem_testBall_apply_zero_pos (m r : ℕ) : ∃ φ ∈ testBall m r, 0 < φ 0 := by
   let f : ContDiffBump (0 : EuclideanSpace ℝ (Fin m)) := ⟨2⁻¹, 1, by norm_num, by norm_num⟩
   let φ : 𝓓((⊤ : Opens (EuclideanSpace ℝ (Fin m))), ℝ) :=
@@ -135,8 +146,9 @@ theorem exists_mem_testBall_apply_zero_pos (m r : ℕ) : ∃ φ ∈ testBall m r
 
 /-! ### Rescaling -/
 
-/-- `IsRescaled φ ψ x l` states that `ψ` is the rescaling `φ^l_x` of the test function `φ` on
-`ℝ^m` around `x` at scale `l`: `ψ y = l ^ (-m) * φ (l⁻¹ • (y - x))` for all `y`. -/
+/-- {lean}`IsRescaled φ ψ x l` states that {lean}`ψ` is the rescaling $`\varphi^l_x` of the test
+function {lean}`φ` on $`\mathbb{R}^m` around {lean}`x` at scale {lean}`l`:
+$`\psi(y) = l^{-m} \cdot \varphi(l^{-1} \cdot (y - x))` for all $`y`. -/
 def IsRescaled (φ ψ : 𝓓((⊤ : Opens (EuclideanSpace ℝ (Fin m))), ℝ))
     (x : EuclideanSpace ℝ (Fin m)) (l : ℝ) : Prop :=
   ∀ y, ψ y = l ^ (-(m : ℝ)) * φ (l⁻¹ • (y - x))
@@ -167,12 +179,12 @@ theorem IsRescaled.smul (h : IsRescaled φ ψ x l) (c : ℝ) :
     IsRescaled (c • φ) (c • ψ) x l := fun y ↦ by
   simp only [smul_apply, smul_eq_mul, h y, mul_left_comm]
 
-/-- Every test function is its own rescaling around `0` at scale `1`. -/
+/-- Every test function is its own rescaling around $`0` at scale $`1`. -/
 theorem isRescaled_zero_one (φ : 𝓓((⊤ : Opens (EuclideanSpace ℝ (Fin m))), ℝ)) :
     IsRescaled φ φ 0 1 := fun y ↦ by simp
 
-/-- Every test function has a rescaling around every point at every scale. At scale `0` the
-formula gives the zero function, or `φ` itself when `m = 0`. -/
+/-- Every test function has a rescaling around every point at every scale. At scale $`0` the
+formula gives the zero function, or {lean}`φ` itself when $`m = 0`. -/
 theorem exists_isRescaled (φ : 𝓓((⊤ : Opens (EuclideanSpace ℝ (Fin m))), ℝ))
     (x : EuclideanSpace ℝ (Fin m)) (l : ℝ) : ∃ ψ, IsRescaled φ ψ x l := by
   rcases eq_or_ne l 0 with rfl | hl
@@ -187,14 +199,15 @@ theorem exists_isRescaled (φ : 𝓓((⊤ : Opens (EuclideanSpace ℝ (Fin m))),
     fun y ↦ ?_⟩
   rw [smul_apply, translateTestFunction_apply, dilateTestFunction_apply, smul_eq_mul]
 
-/-- The rescaling at scale `l ≥ 0` of a test function in a class `𝓑_r` is bounded by `l ^ (-m)`. -/
+/-- The rescaling at scale $`l \ge 0` of a test function in a class $`\mathcal{B}_r` is bounded by
+$`l^{-m}`. -/
 theorem IsRescaled.abs_apply_le (h : IsRescaled φ ψ x l) (hφ : φ ∈ testBall m r) (hl : 0 ≤ l)
     (y : EuclideanSpace ℝ (Fin m)) : |ψ y| ≤ l ^ (-(m : ℝ)) := by
   rw [h y, abs_mul, abs_of_nonneg (Real.rpow_nonneg hl _)]
   exact mul_le_of_le_one_right (Real.rpow_nonneg hl _) (abs_apply_le_one_of_mem_testBall hφ _)
 
-/-- The rescaling around `x` at scale `l ≥ 0` of a test function in a class `𝓑_r` vanishes
-outside the closed ball of radius `l` around `x`. -/
+/-- The rescaling around {lean}`x` at scale $`l \ge 0` of a test function in a class
+$`\mathcal{B}_r` vanishes outside the closed ball of radius {lean}`l` around {lean}`x`. -/
 theorem IsRescaled.apply_eq_zero (h : IsRescaled φ ψ x l) (hφ : φ ∈ testBall m r) (hl : 0 ≤ l)
     {y : EuclideanSpace ℝ (Fin m)} (hy : l < dist y x) : ψ y = 0 := by
   rcases hl.eq_or_lt with rfl | hl
@@ -214,9 +227,10 @@ theorem IsRescaled.integral_eq (h : IsRescaled φ ψ x l) (hl : 0 < l) :
     smul_eq_mul]
   simp [abs_of_pos (pow_pos hl m), Real.rpow_neg_natCast, hl.ne']
 
-/-- If `|g| ≤ B` on the closed ball of radius `l ≥ 0` around `x`, then the integral of `g`
-against a rescaling `φ^l_x` of a test function `φ` in a class `𝓑_r` is at most `B` times the
-volume of the unit ball. No measurability of `g` is needed. -/
+/-- If $`|g| \le B` on the closed ball of radius $`l \ge 0` around {lean}`x`, then the integral of
+{lean}`g` against a rescaling $`\varphi^l_x` of a test function {lean}`φ` in a class
+$`\mathcal{B}_r` is at most {lean}`B` times the volume of the unit ball. No measurability of
+{lean}`g` is needed. -/
 theorem IsRescaled.abs_integral_mul_le (h : IsRescaled φ ψ x l) (hφ : φ ∈ testBall m r)
     (hl : 0 ≤ l) {g : EuclideanSpace ℝ (Fin m) → ℝ} {B : ℝ}
     (hg : ∀ y ∈ closedBall x l, |g y| ≤ B) :
@@ -240,9 +254,10 @@ theorem IsRescaled.abs_integral_mul_le (h : IsRescaled φ ψ x l) (hφ : φ ∈ 
     _ ≤ B * volume.real (closedBall (0 : EuclideanSpace ℝ (Fin m)) 1) :=
         mul_le_of_le_one_left (mul_nonneg hB measureReal_nonneg) hpow
 
-/-- **Hölder functions satisfy the scaling bound.** If `f` is `α`-Hölder with constant `H` on
-the closed ball of radius `l ≥ 0` around `x`, then
-`|∫ φ^l_x (y) (f y - f x) dy| ≤ H vol(B₁) l ^ α` for every `φ` in a class `𝓑_r`. -/
+/-- *Hölder functions satisfy the scaling bound.* If {lean}`f` is {lean}`α`-Hölder with constant
+{lean}`H` on the closed ball of radius $`l \ge 0` around {lean}`x`, then
+$`|\int \varphi^l_x(y) (f(y) - f(x)) \, dy| \le H \operatorname{vol}(B_1) l^\alpha` for every
+{lean}`φ` in a class $`\mathcal{B}_r`. -/
 theorem IsRescaled.abs_integral_mul_sub_le (h : IsRescaled φ ψ x l) (hφ : φ ∈ testBall m r)
     (hl : 0 ≤ l) {f : EuclideanSpace ℝ (Fin m) → ℝ} {H α : ℝ≥0}
     (hf : HolderOnWith H α f (closedBall x l)) :
@@ -254,10 +269,10 @@ theorem IsRescaled.abs_integral_mul_sub_le (h : IsRescaled φ ψ x l) (hφ : φ 
   calc dist (f y) (f x) ≤ H * dist y x ^ (α : ℝ) := hf.dist_le hy (mem_closedBall_self hl)
     _ ≤ H * l ^ (α : ℝ) := by gcongr; exact mem_closedBall.1 hy
 
-/-- **Locally Hölder functions satisfy the scaling bound, locally uniformly.** If `f` is
-`α`-Hölder on every compact subset of `ℝ^m`, then for every compact `K` there is a constant `C`
-with `|∫ φ^l_x (y) (f y - f x) dy| ≤ C l ^ α` for all `x ∈ K`, all scales `l ∈ (0, 1]` and all
-`φ` in a class `𝓑_r`. -/
+/-- *Locally Hölder functions satisfy the scaling bound, locally uniformly.* If {lean}`f` is
+{lean}`α`-Hölder on every compact subset of $`\mathbb{R}^m`, then for every compact {lean}`K` there
+is a constant $`C` with $`|\int \varphi^l_x(y) (f(y) - f(x)) \, dy| \le C l^\alpha` for all
+$`x \in K`, all scales $`l \in (0, 1]` and all $`\varphi` in a class $`\mathcal{B}_r`. -/
 theorem exists_forall_abs_integral_mul_sub_le_of_holderOnWith
     {f : EuclideanSpace ℝ (Fin m) → ℝ} {α : ℝ≥0}
     (hf : ∀ K : Set (EuclideanSpace ℝ (Fin m)), IsCompact K → ∃ H : ℝ≥0, HolderOnWith H α f K)
@@ -272,10 +287,11 @@ theorem exists_forall_abs_integral_mul_sub_le_of_holderOnWith
 
 /-! ### The Hölder–Besov spaces -/
 
-/-- `IsHolderBesov α ξ` states that the distribution `ξ` on `ℝ^m` satisfies the bounds defining
-the local Hölder–Besov space `𝒞^α`, meant for `α < 0`: for every compact `K` there is `C` with
-`|ξ(φ^l_x)| ≤ C l ^ α` for all `x ∈ K`, all scales `l ∈ (0, 1]` and all `φ` in the class `𝓑_r`
-with `r = ⌊-α⌋₊ + 1`. -/
+/-- {lean}`IsHolderBesov α ξ` states that the distribution {lean}`ξ` on $`\mathbb{R}^m` satisfies
+the bounds defining the local Hölder–Besov space $`\mathcal{C}^{\alpha}`, meant for $`\alpha < 0`:
+for every compact $`K` there is $`C` with $`|\xi(\varphi^l_x)| \le C l^{\alpha}` for all $`x \in K`,
+all scales $`l \in (0, 1]` and all $`\varphi` in the class $`\mathcal{B}_r` with
+$`r = \lfloor-\alpha\rfloor_+ + 1`. -/
 def IsHolderBesov (α : ℝ) (ξ : 𝓓'((⊤ : Opens (EuclideanSpace ℝ (Fin m))), ℝ)) : Prop :=
   ∀ K : Set (EuclideanSpace ℝ (Fin m)), IsCompact K → ∃ C, ∀ x ∈ K, ∀ l ∈ Ioc (0 : ℝ) 1,
     ∀ φ ∈ testBall m (⌊-α⌋₊ + 1), ∀ ψ : 𝓓((⊤ : Opens (EuclideanSpace ℝ (Fin m))), ℝ),
@@ -283,7 +299,7 @@ def IsHolderBesov (α : ℝ) (ξ : 𝓓'((⊤ : Opens (EuclideanSpace ℝ (Fin m
 
 variable {α β : ℝ} {ξ : 𝓓'((⊤ : Opens (EuclideanSpace ℝ (Fin m))), ℝ)}
 
-/-- The bounds defining the Hölder–Besov space `𝒞^α`, unfolded. -/
+/-- The bounds defining the Hölder–Besov space $`\mathcal{C}^{\alpha}`, unfolded. -/
 theorem isHolderBesov_iff :
     IsHolderBesov α ξ ↔
       ∀ K : Set (EuclideanSpace ℝ (Fin m)), IsCompact K → ∃ C, ∀ x ∈ K, ∀ l ∈ Ioc (0 : ℝ) 1,
@@ -291,7 +307,8 @@ theorem isHolderBesov_iff :
           IsRescaled φ ψ x l → |ξ ψ| ≤ C * l ^ α :=
   Iff.rfl
 
-/-- The Hölder–Besov spaces decrease with the regularity: `𝒞^α ⊆ 𝒞^β` for `β ≤ α`. -/
+/-- The Hölder–Besov spaces decrease with the regularity:
+$`\mathcal{C}^{\alpha} \subseteq \mathcal{C}^{\beta}` for $`\beta \le \alpha`. -/
 theorem IsHolderBesov.mono (h : IsHolderBesov α ξ) (hβ : β ≤ α) : IsHolderBesov β ξ := by
   intro K hK
   obtain ⟨C, hC⟩ := h K hK
@@ -345,8 +362,9 @@ theorem IsHolderBesov.sub {η : 𝓓'((⊤ : Opens (EuclideanSpace ℝ (Fin m)))
     (hξ : IsHolderBesov α ξ) (hη : IsHolderBesov α η) : IsHolderBesov α (ξ - η) := by
   simpa [sub_eq_add_neg] using hξ.add hη.neg
 
-/-- The Dirac mass at a point of `ℝ^m` belongs to the Hölder–Besov space `𝒞^(-m)`:
-`δ_a(φ^l_x) = l ^ (-m) φ(l⁻¹ (a - x))` is bounded by `l ^ (-m)`. -/
+/-- The Dirac mass at a point of $`\mathbb{R}^m` belongs to the Hölder–Besov space
+$`\mathcal{C}^{-m}`: $`\delta_a(\varphi^l_x) = l^{-m} \varphi(l^{-1} (a - x))` is bounded by
+$`l^{-m}`. -/
 theorem isHolderBesov_delta (a : EuclideanSpace ℝ (Fin m)) :
     IsHolderBesov (-(m : ℝ))
       (Distribution.delta a : 𝓓'((⊤ : Opens (EuclideanSpace ℝ (Fin m))), ℝ)) :=
@@ -355,8 +373,8 @@ theorem isHolderBesov_delta (a : EuclideanSpace ℝ (Fin m)) :
     exact hψ.abs_apply_le hφ hl.1.le a⟩
 
 /-- A function bounded on every compact set defines a distribution in every Hölder–Besov space of
-regularity `α ≤ 0`. No measurability is assumed: the distribution of a function that is not locally
-integrable is zero. -/
+regularity $`\alpha \le 0`. No measurability is assumed: the distribution of a function that is not
+locally integrable is zero. -/
 theorem isHolderBesov_ofFun_of_abs_le {g : EuclideanSpace ℝ (Fin m) → ℝ}
     (hg : ∀ K : Set (EuclideanSpace ℝ (Fin m)), IsCompact K → ∃ B, ∀ y ∈ K, |g y| ≤ B)
     (hα : α ≤ 0) :
@@ -378,8 +396,8 @@ theorem isHolderBesov_ofFun_of_abs_le {g : EuclideanSpace ℝ (Fin m) → ℝ}
   · rw [abs_zero]
     exact mul_nonneg hB0 (Real.rpow_nonneg hl.1.le α)
 
-/-- The Dirac mass at a point of `ℝ^m` belongs to the Hölder–Besov space `𝒞^α` exactly when
-`α ≤ -m`. -/
+/-- The Dirac mass at a point of $`\mathbb{R}^m` belongs to the Hölder–Besov space
+$`\mathcal{C}^{\alpha}` exactly when $`\alpha \le -m`. -/
 theorem isHolderBesov_delta_iff (a : EuclideanSpace ℝ (Fin m)) :
     IsHolderBesov α (Distribution.delta a : 𝓓'((⊤ : Opens (EuclideanSpace ℝ (Fin m))), ℝ)) ↔
       α ≤ -(m : ℝ) := by

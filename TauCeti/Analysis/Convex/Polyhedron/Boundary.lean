@@ -9,6 +9,9 @@ public import TauCeti.Analysis.Convex.Exposed
 public import TauCeti.Analysis.Convex.Polyhedron.Basic
 public import TauCeti.LinearAlgebra.AffineSpace.Codimension
 import TauCeti.LinearAlgebra.AffineSpace.Span
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative interiors and boundaries of polyhedra
@@ -30,20 +33,28 @@ of codimension at least two.
 
 ## Main results
 
-* `TauCeti.mem_intrinsicInterior_iff_forall_lt`: relative interior of a presented polyhedron.
-* `TauCeti.intrinsicFrontier_eq_iUnion_active`: relative boundary of a presented polyhedron.
-* `TauCeti.IsConvexPolyhedron.exists_finite_intrinsicFrontier_cover`: the relative boundary is
-  covered by finitely many affine subspaces of smaller dimension.
-* `TauCeti.IsConvexPolyhedron.exists_finite_intrinsicFrontier_cover_codim_two`: for a polyhedron
-  of codimension one, the covering subspaces have codimension at least two.
+* {forward}`TauCeti.mem_intrinsicInterior_iff_forall_lt`: relative interior of a presented
+  polyhedron.
+* {forward}`TauCeti.intrinsicFrontier_eq_iUnion_active`: relative boundary of a presented
+  polyhedron.
+* {forward}`TauCeti.IsConvexPolyhedron.exists_finite_intrinsicFrontier_cover`: the relative boundary
+  is covered by finitely many affine subspaces of smaller dimension.
+* {forward}`TauCeti.IsConvexPolyhedron.exists_finite_intrinsicFrontier_cover_codim_two`: for a
+  polyhedron of codimension one, the covering subspaces have codimension at least two.
 
 ## Attribution
 
-Adapted from `Mei/Geometry/Convex/Polyhedron/Boundary.lean` and
-`Mei/Geometry/Convex/Polyhedron/Boundary/Codimension.lean` in Mei at commit
-`3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca`. Original copyright and author credit are retained.
+Adapted from [Mei/Geometry/Convex/Polyhedron/Boundary.lean][Boundary] and
+[Mei/Geometry/Convex/Polyhedron/Boundary/Codimension.lean][Codimension] in Mei at commit
+[3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca][Mei-3d2e9c8]. Original copyright and author credit are
+retained.
 
-Source: https://github.com/yuma-mizuno-lean/Mei/blob/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca/Mei/Geometry/Convex/Polyhedron/Boundary.lean
+Source:
+https://github.com/yuma-mizuno-lean/Mei/blob/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca/Mei/Geometry/Convex/Polyhedron/Boundary.lean
+
+[Boundary]: https://github.com/yuma-mizuno-lean/Mei/blob/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca/Mei/Geometry/Convex/Polyhedron/Boundary.lean
+[Codimension]: https://github.com/yuma-mizuno-lean/Mei/blob/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca/Mei/Geometry/Convex/Polyhedron/Boundary/Codimension.lean
+[Mei-3d2e9c8]: https://github.com/yuma-mizuno-lean/Mei/tree/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca
 -/
 
 public section

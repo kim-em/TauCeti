@@ -9,22 +9,25 @@ public import TauCeti.Analysis.Convex.SimplicialComplex.Subdivision
 import TauCeti.Analysis.Convex.Intrinsic
 import TauCeti.Analysis.Convex.OpenSimplex
 import TauCeti.Analysis.Convex.SimplicialComplex.Carrier
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subdividing a simplicial complex from the centroids of its simplices
 
-The *open simplex* of a simplex `s` of a geometric simplicial complex `K` is the intrinsic
-interior of its convex hull. It contains the centroid of `s`
-(`AffineIndependent.centroid_mem_intrinsicInterior_convexHull`), and distinct simplices of `K`
-have disjoint open simplices (`Geometry.SimplicialComplex.eq_of_mem_intrinsicInterior`).
+The _open simplex_ of a simplex $`s` of a geometric simplicial complex $`K` is the intrinsic
+interior of its convex hull. It contains the centroid of $`s`
+({name}`AffineIndependent.centroid_mem_intrinsicInterior_convexHull`), and distinct simplices of
+$`K` have disjoint open simplices ({name}`Geometry.SimplicialComplex.eq_of_mem_intrinsicInterior`).
 
-Coning every simplex of a locally finite complex `K` from its centroid, in order of increasing
-dimension, subdivides `K` (`Geometry.SimplicialComplex.exists_subdivision_centroid_mem`), as in the
-barycentric subdivision. The resulting complex `L` has the same support, triangulates every
-simplex of `K` by finitely many of its simplices and is again locally finite. Every simplex `t` of
-`L` is controlled by a simplex `s` of `K`: the centroid of `s` is a vertex of `t`, and the open
-simplex of `t` lies in the open simplex of `s`. In particular every vertex of `L` is the centroid of
-a simplex of `K`.
+Coning every simplex of a locally finite complex $`K` from its centroid, in order of increasing
+dimension, subdivides $`K` ({forward}`Geometry.SimplicialComplex.exists_subdivision_centroid_mem`),
+as in the barycentric subdivision. The resulting complex $`L` has the same support, triangulates
+every simplex of $`K` by finitely many of its simplices and is again locally finite. Every simplex
+$`t` of $`L` is controlled by a simplex $`s` of $`K`: the centroid of $`s` is a vertex of $`t`, and
+the open simplex of $`t` lies in the open simplex of $`s`. In particular every vertex of $`L` is the
+centroid of a simplex of $`K`.
 
 Such a subdivision is used in Łojasiewicz's triangulation of semianalytic sets, where a
 triangulation of the base is subdivided so that every subdivided open simplex lies in a single open
@@ -33,15 +36,15 @@ vertex.
 
 ## Main results
 
-* `Geometry.SimplicialComplex.exists_subdivision_centroid_mem`: a locally finite simplicial complex
-  has a locally finite subdivision each of whose simplices has as a vertex the centroid of a simplex
-  of the original complex whose open simplex contains its own.
+* {forward}`Geometry.SimplicialComplex.exists_subdivision_centroid_mem`: a locally finite simplicial
+  complex has a locally finite subdivision each of whose simplices has as a vertex the centroid of a
+  simplex of the original complex whose open simplex contains its own.
 
 ## References
 
-* S. Łojasiewicz, *Triangulation of semi-analytic sets*, Ann. Scuola Norm. Sup. Pisa (3) 18
+* S. Łojasiewicz, _Triangulation of semi-analytic sets_, Ann. Scuola Norm. Sup. Pisa (3) 18
   (1964), 449–474, §4 (the barycentric subdivision of the triangulated base).
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Springer (1972),
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Springer (1972),
   Chapter 2 (derived subdivisions).
 -/
 
@@ -53,11 +56,12 @@ namespace Geometry.SimplicialComplex
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- **Subdivision from the centroids.** A locally finite simplicial complex `K` has a locally
-finite subdivision `L`, obtained as in the barycentric subdivision by coning every simplex of `K`
-from its centroid. The complex `L` has the same support as `K` and triangulates every simplex of
-`K` by finitely many of its simplices. Every simplex `t` of `L` is controlled by a simplex `s` of
-`K`: the centroid of `s` is a vertex of `t`, and the open simplex of `t` lies in that of `s`. -/
+/-- *Subdivision from the centroids.* A locally finite simplicial complex {lean}`K` has a locally
+finite subdivision $`L`, obtained as in the barycentric subdivision by coning every simplex of
+{lean}`K` from its centroid. The complex $`L` has the same support as {lean}`K` and triangulates
+every simplex of {lean}`K` by finitely many of its simplices. Every simplex $`t` of $`L` is
+controlled by a simplex $`s` of {lean}`K`: the centroid of $`s` is a vertex of $`t`, and the open
+simplex of $`t` lies in that of $`s`. -/
 theorem exists_subdivision_centroid_mem (K : SimplicialComplex ℝ E)
     (hK : LocallyFinite fun s : K.faces => convexHull ℝ (s : Set E)) :
     ∃ L : SimplicialComplex ℝ E, L.space = K.space ∧

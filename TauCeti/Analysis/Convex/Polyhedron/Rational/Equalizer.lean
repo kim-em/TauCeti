@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Analysis.Convex.Polyhedron.Rational.Basic
 
+set_option doc.verso true
+
 /-!
 # Rational affine equalizers
 
@@ -14,9 +16,12 @@ The locus where two affine maps with rational linear parts agree is a closed
 rational-normal polyhedron. Real offsets and noninjective maps are allowed.
 These equalizers impose the matching equation in a pullback of semilinear families.
 
-Adapted from `Mei/Geometry/Convex/Polyhedron/Rational/Equalizer.lean` in
+Adapted from [Mei/Geometry/Convex/Polyhedron/Rational/Equalizer.lean][Equalizer] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca` (Apache 2.0).
+[3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca][Mei-3d2e9c8] (Apache 2.0).
+
+[Equalizer]: https://github.com/yuma-mizuno-lean/Mei/blob/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca/Mei/Geometry/Convex/Polyhedron/Rational/Equalizer.lean
+[Mei-3d2e9c8]: https://github.com/yuma-mizuno-lean/Mei/tree/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca
 -/
 
 public section

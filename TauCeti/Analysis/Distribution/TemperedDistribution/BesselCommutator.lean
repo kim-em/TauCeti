@@ -14,33 +14,37 @@ import TauCeti.Analysis.Distribution.TemperedDistribution.Convolution
 import TauCeti.Analysis.Distribution.TemperedDistribution.FourierMultiplier
 import TauCeti.Analysis.Distribution.TemperedDistribution.Lp
 import TauCeti.MeasureTheory.Function.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The commutator of a Bessel potential with a Lipschitz function at a fixed frequency
 
-The commutator of the Bessel potential `J^t` with multiplication by a Lipschitz function `a` is of
-order `t - 1`, one less than the order of `J^t`. This file proves it at frequencies of size `2^j`:
-if `u` and `a u` both have frequencies in an annulus `2^j α ≤ ‖ξ‖ ≤ 2^j β`, then for `1 ≤ p ≤ ∞`
+The commutator of the Bessel potential $`J^t` with multiplication by a Lipschitz function $`a` is of
+order $`t - 1`, one less than the order of $`J^t`. This file proves it at frequencies of size
+$`2^j`: if $`u` and $`a u` both have frequencies in an annulus
+$`2^j \alpha \le \|\xi\| \le 2^j \beta`, then for $`1 \le p \le \infty`
 
-`‖J^t (a u) - a J^t u‖_p ≤ C 2^{j(t-1)} K ‖u‖_p`,
+$`\|J^t (a u) - a J^t u\|_p \le C 2^{j(t-1)} K \|u\|_p`,
 
-where `K` is the Lipschitz constant of `a`
-(`TemperedDistribution.exists_norm_besselPotential_smul_sub_smul_le`). Compare
-`TemperedDistribution.exists_besselPotential_eq_and_norm_le_of_isVanishingOn`, the bound
-`‖J^t u‖_p ≤ C 2^{jt} ‖u‖_p`. The size of `a` does not enter the constant. Summed over the terms
-`S_{j-N} a · Δⱼ v` of a paraproduct, this is the part of the Kato–Ponce commutator estimate in
-which the derivative falls on `a`.
+where $`K` is the Lipschitz constant of $`a`
+({forward}`TemperedDistribution.exists_norm_besselPotential_smul_sub_smul_le`). Compare
+{name (scope := "TauCeti.Analysis.Distribution.TemperedDistribution.DyadicSymbol")}`TemperedDistribution.exists_besselPotential_eq_and_norm_le_of_isVanishingOn`,
+the bound $`\|J^t u\|_p \le C 2^{jt} \|u\|_p`. The size of $`a` does not enter the constant. Summed
+over the terms $`S_{j-N} a \cdot \Delta_j v` of a paraproduct, this is the part of the Kato–Ponce
+commutator estimate in which the derivative falls on $`a`.
 
-On both `u` and `a u`, `J^t` is convolution with the same kernel, that of the Bessel symbol cut off
-to frequencies of size `2^j`. The estimate is then the commutator estimate
-`TemperedDistribution.eLpNorm_sub_smul_le_of_fourierMultiplierCLM_eq`, and the first moment of the
-kernel is `O(2^{j(t-1)})`
-(`TauCeti.exists_schwartzMap_eq_comp_inv_smul_mul_one_add_norm_sq_rpow_and_integral_le`).
+On both $`u` and $`a u`, $`J^t` is convolution with the same kernel, that of the Bessel symbol cut
+off to frequencies of size $`2^j`. The estimate is then the commutator estimate
+{name}`TemperedDistribution.eLpNorm_sub_smul_le_of_fourierMultiplierCLM_eq`, and the first moment of
+the kernel is $`O(2^{j(t-1)})`
+({name}`TauCeti.exists_schwartzMap_eq_comp_inv_smul_mul_one_add_norm_sq_rpow_and_integral_le`).
 
 ## References
 
-* T. Kato and G. Ponce, *Commutator estimates and the Euler and Navier–Stokes equations*, Comm.
-  Pure Appl. Math. **41** (1988), 891–907.
+* T. Kato and G. Ponce, _Commutator estimates and the Euler and Navier–Stokes equations_, Comm.
+  Pure Appl. Math. *41* (1988), 891–907.
 * H. Bahouri, J.-Y. Chemin and R. Danchin, *Fourier Analysis and Nonlinear Partial Differential
   Equations*, Grundlehren der mathematischen Wissenschaften 343, Springer, 2011, Lemma 2.97.
 -/
@@ -56,8 +60,8 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
 namespace TemperedDistribution
 
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- The dilate by `R` of a function that is `1` near the annulus `α ≤ ‖ξ‖ ≤ β` is `1` near the
-annulus `R α ≤ ‖ξ‖ ≤ R β`. -/
+/-- The dilate by {lean}`R` of a function that is $`1` near the annulus
+$`\alpha \le \|\xi\| \le \beta` is $`1` near the annulus $`R \alpha \le \|\xi\| \le R \beta`. -/
 private theorem tsupport_comp_inv_smul_sub_one_subset [NormedSpace ℝ E] {θ : E → ℝ}
     {α β R : ℝ} (hα : 0 < α) (hR : 0 < R)
     (hθ : ∀ ξ, α / 2 ≤ ‖ξ‖ → ‖ξ‖ ≤ |β| + 1 → θ ξ = 1) :
@@ -78,8 +82,9 @@ private theorem tsupport_comp_inv_smul_sub_one_subset [NormedSpace ℝ E] {θ : 
       (mul_lt_mul_of_pos_left (by linarith [le_abs_self β]) hR)
 
 omit [CompleteSpace F] in
-/-- On functions with frequencies in the annulus `2^j α ≤ ‖ξ‖ ≤ 2^j β`, the Bessel potential `J^t`
-is the multiplier by a Schwartz symbol whose kernel has first moment `O(2^{j(t-1)})`. -/
+/-- On functions with frequencies in the annulus $`2^j \alpha \le \|\xi\| \le 2^j \beta`, the Bessel
+potential $`J^t` is the multiplier by a Schwartz symbol whose kernel has first moment
+$`O(2^{j(t-1)})`. -/
 private theorem exists_besselPotential_eq_fourierMultiplierCLM_and_integral_le (t : ℝ) {α : ℝ}
     (hα : 0 < α) (β : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ j : ℕ, ∃ σ : 𝓢(E, ℂ),
@@ -113,15 +118,16 @@ private theorem exists_besselPotential_eq_fourierMultiplierCLM_and_integral_le (
     exact funext fun ξ ↦ (hσ ξ).symm
   · rw [← Real.rpow_natCast_mul zero_le_two, mul_comm (j : ℝ)]
 
-/-- **The commutator of a Bessel potential with a Lipschitz function at frequencies of size
-`2^j`.** Let `t` and `β` be real and `α > 0`. There is `C ≥ 0` with the following property. Let
-`1 ≤ p ≤ ∞` and `j : ℕ`, let `a'` be a bounded function almost everywhere equal to a `K`-Lipschitz
-function `a`, and let `u ∈ Lᵖ`. If `u` and `a' u` both have frequencies in the annulus
-`2^j α ≤ ‖ξ‖ ≤ 2^j β`, and `J^t u` and `J^t (a' u)` are the `Lᵖ` functions `w` and `w'`, then
+/-- *The commutator of a Bessel potential with a Lipschitz function at frequencies of size $`2^j`.*
+Let {lean}`t` and {lean}`β` be real and $`\alpha > 0`. There is $`C \ge 0` with the following
+property. Let $`1 \le p \le \infty` and $`j : \mathbb{N}`, let $`a'` be a bounded function almost
+everywhere equal to a $`K`-Lipschitz function $`a`, and let $`u \in L^p`. If $`u` and $`a' u` both
+have frequencies in the annulus $`2^j \alpha \le \|\xi\| \le 2^j \beta`, and $`J^t u` and
+$`J^t (a' u)` are the $`L^p` functions $`w` and $`w'`, then
 
-`‖w' - a' w‖_p ≤ C 2^{j(t-1)} K ‖u‖_p`.
+$`\|w' - a' w\|_p \le C 2^{j(t-1)} K \|u\|_p`.
 
-The constant `C` depends neither on `p` and `j` nor on `a` and its size. -/
+The constant $`C` depends neither on $`p` and $`j` nor on $`a` and its size. -/
 theorem exists_norm_besselPotential_smul_sub_smul_le (t : ℝ) {α : ℝ} (hα : 0 < α) (β : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {p : ℝ≥0∞} [Fact (1 ≤ p)] (j : ℕ) {a : E → ℂ} {K : ℝ≥0},
       LipschitzWith K a → ∀ a' : Lp ℂ ∞ (volume : Measure E), a' =ᵐ[volume] a →

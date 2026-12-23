@@ -29,55 +29,62 @@ import TauCeti.Topology.Algebra.Module.FiniteDimension
 import TauCeti.Topology.Algebra.Monoid
 import TauCeti.Topology.Algebra.Support
 import TauCeti.Topology.MetricSpace.Thickening
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regularization of distributions
 
-For a distribution `T` on an open set `Ω` and a test function `ρ`, the **regularization**
-`T.translatePairing ρ` is the function `x ↦ T (ρ (· - x))`, defined at every `x` for which the
-translate `ρ (· - x)` is supported in `Ω`; it is the convolution of `T` with the reflection
-`ρ (- ·)` of `ρ`. This file shows that it is smooth on the open set of such `x`, with derivatives
-given by the distributional derivatives of `T`:
+For a distribution $`T` on an open set $`\Omega` and a test function $`\rho`, the *regularization*
+{forward_lean (ns := Distribution)}`translatePairing T ρ` is the function
+$`x \mapsto T (\rho (\cdot - x))`, defined at every $`x` for which the translate $`\rho (\cdot - x)`
+is supported in $`\Omega`; it is the convolution of $`T`
+with the reflection $`\rho (- \cdot)` of $`\rho`. This file shows that it is smooth on the open set
+of such $`x`, with derivatives given by the distributional derivatives of $`T`:
 
-`∂_v (x ↦ T (ρ (· - x))) = x ↦ (∂_v T) (ρ (· - x))`.
+$`\partial_v (x \mapsto T(\rho(\cdot - x))) = x \mapsto (\partial_v T)(\rho(\cdot - x))`.
 
-Consequently, if every distributional derivative of `T` vanishes, the regularization is constant
+Consequently, if every distributional derivative of $`T` vanishes, the regularization is constant
 on each preconnected open set of admissible translations. This is the regularization step in the
 classical proof that a distribution whose derivatives all vanish on a connected open set is a
 constant multiple of Lebesgue measure. The admissible translations form an open set by
-`IsCompact.isOpen_setOf_mapsTo_add`, since `ρ` has compact support.
+{name}`IsCompact.isOpen_setOf_mapsTo_add`, since $`\rho` has compact support.
 
-Integrating the regularization against an integrable compactly supported function `f` gives `T`
-applied to the convolution `f ⋆ ρ`, so regularizations recover `T` as the kernel `ρ` shrinks. This
-commutes `T` with an integral of test functions. On tests supported in a fixed compact set, `T` is
-bounded by finitely many derivatives, hence by the sup norm of a jet with values in a Banach space;
-by Hahn–Banach each scalar functional of `T` extends continuously to that space, where it commutes
-with the Bochner integral. The same argument passes `T` under any integral `∫ f y dμ` of test
-functions over a compact parameter space, supported in a common compact set and with jointly
-continuous derivatives, such as the Fourier integral `φ ∫ ψ η e_η dη` of modulated cutoffs.
+Integrating the regularization against an integrable compactly supported function $`f` gives $`T`
+applied to the convolution $`f \star \rho`, so regularizations recover $`T` as the kernel $`\rho`
+shrinks. This commutes $`T` with an integral of test functions. On tests supported in a fixed
+compact set, $`T` is bounded by finitely many derivatives, hence by the sup norm of a jet with
+values in a Banach space; by Hahn–Banach each scalar functional of $`T` extends continuously to that
+space, where it commutes with the Bochner integral. The same argument passes $`T` under any integral
+$`\int f(y) \, d\mu` of test functions over a compact parameter space, supported in a common compact
+set and with jointly continuous derivatives, such as the Fourier integral
+$`\varphi \int \psi(\eta) e_\eta \, d\eta` of modulated cutoffs.
 
 Differentiability rests on the finite order of a distribution on each compact set,
-`Distribution.exists_norm_apply_le` from `TauCeti.Analysis.Distribution.Order`: the first-order
-Taylor remainder of `x ↦ ρ (· - x)` is supported in a fixed compact set and all of its
-derivatives are `o(‖h‖)` uniformly, so its image under `T` is `o(‖h‖)` as well.
+{name}`Distribution.exists_norm_apply_le` from {module}`TauCeti.Analysis.Distribution.Order`: the
+first-order Taylor remainder of $`x \mapsto \rho (\cdot - x)` is supported in a fixed compact set
+and all of its derivatives are $`o(\|h\|)` uniformly, so its image under $`T` is $`o(\|h\|)` as
+well.
 
 ## Main declarations
 
-* `Distribution.translatePairing`: the regularization `x ↦ T (ρ (· - x))`.
-* `Distribution.fderiv_translatePairing_apply`: the derivative identity.
-* `Distribution.contDiffOn_translatePairing`: the regularization is smooth.
-* `Distribution.translatePairing_eq_of_lineDerivOp_eq_zero`: if all derivatives of `T` vanish,
-  the regularization is constant on preconnected open sets of admissible translations.
-* `Distribution.apply_eq_integral_smul_translatePairing`: pairing the regularization with an
-  integrable compactly supported `f` is `T` applied to the convolution `f ⋆ ρ`,
-  `T (f ⋆ ρ) = ∫ f y • T (ρ (· - y)) dy`.
-* `Distribution.apply_eq_integral_of_continuous_iteratedFDeriv`: `T (∫ f y dμ) = ∫ T (f y) dμ` for
-  a compact-parameter family of test functions with jointly continuous derivatives, and its
-  complex form `Distribution.complexPairing_eq_integral_of_continuous_iteratedFDeriv`.
+* {forward}`Distribution.translatePairing`: the regularization $`x \mapsto T (\rho (\cdot - x))`.
+* {forward}`Distribution.fderiv_translatePairing_apply`: the derivative identity.
+* {forward}`Distribution.contDiffOn_translatePairing`: the regularization is smooth.
+* {forward}`Distribution.translatePairing_eq_of_lineDerivOp_eq_zero`: if all derivatives of $`T`
+  vanish, the regularization is constant on preconnected open sets of admissible translations.
+* {forward}`Distribution.apply_eq_integral_smul_translatePairing`: pairing the regularization with
+  an integrable compactly supported $`f` is $`T` applied to the convolution $`f \star \rho`,
+  $`T(f \star \rho) = \int f(y) \cdot T(\rho(\cdot - y)) \, dy`.
+* {forward}`Distribution.apply_eq_integral_of_continuous_iteratedFDeriv`:
+  $`T\left(\int f(y) \, d\mu\right) = \int T(f(y)) \, d\mu` for a compact-parameter family of test
+  functions with jointly continuous derivatives, and its complex form
+  {forward}`Distribution.complexPairing_eq_integral_of_continuous_iteratedFDeriv`.
 
 ## References
 
-* [L. Hörmander, *The Analysis of Linear Partial Differential Operators I*][hormander2003],
+* {cite "hormander2003"}[L. Hörmander, _The Analysis of Linear Partial Differential Operators I_],
   §2.1 for the local order estimate and Theorem 4.1.1 for the smoothness of regularizations and
   their derivatives.
 -/
@@ -94,8 +101,8 @@ namespace Distribution
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] {Ω V : Opens E}
 
-/-- The translate `ρ (· - x)` of a test function, as a test function on `Ω` when it is supported
-there. -/
+/-- The translate $`\rho (\cdot - x)` of a test function, as a test function on {lean}`Ω` when it is
+supported there. -/
 private def translateOfMapsTo (ρ : 𝓓(V, ℝ)) {x : E} (h : MapsTo (· + x) (tsupport ρ) Ω) :
     𝓓(Ω, ℝ) :=
   TauCeti.translateTestFunction
@@ -107,16 +114,16 @@ private theorem translateOfMapsTo_apply (ρ : 𝓓(V, ℝ)) {x : E}
   rw [translateOfMapsTo, TauCeti.translateTestFunction_apply]
   exact congrFun coe_mk (y - x)
 
-/-- The regularization of a distribution `T` by a test function `ρ`: the function
-`x ↦ T (ρ (· - x))`. Its value at `x` is `T` applied to the translate of `ρ` by `x` when this
-translate is supported in `Ω`, and `0` otherwise. It is the convolution of `T` with the
-reflection `ρ (- ·)` of `ρ`. -/
+/-- The regularization of a distribution {lean}`T` by a test function {lean}`ρ`: the function
+$`x \mapsto T (\rho (\cdot - x))`. Its value at {lean}`x` is {lean}`T` applied to the translate of
+{lean}`ρ` by {lean}`x` when this translate is supported in {lean}`Ω`, and $`0` otherwise. It is the
+convolution of {lean}`T` with the reflection $`\rho (- \cdot)` of {lean}`ρ`. -/
 def translatePairing (T : 𝓓'(Ω, F)) (ρ : 𝓓(V, ℝ)) (x : E) : F :=
   open Classical in
   if h : MapsTo (· + x) (tsupport ρ) Ω then T (translateOfMapsTo ρ h) else 0
 
-/-- The regularization at `x` is `T` applied to any test function on `Ω` which is the translate
-of `ρ` by `x`. -/
+/-- The regularization at {lean}`x` is {lean}`T` applied to any test function on {lean}`Ω` which is
+the translate of {lean}`ρ` by {lean}`x`. -/
 theorem translatePairing_eq (T : 𝓓'(Ω, F)) {ρ : 𝓓(V, ℝ)} {x : E} {φ : 𝓓(Ω, ℝ)}
     (hφ : ∀ y, φ y = ρ (y - x)) : T.translatePairing ρ x = T φ := by
   have h : MapsTo (· + x) (tsupport ρ) Ω := by
@@ -129,7 +136,7 @@ theorem translatePairing_eq (T : 𝓓'(Ω, F)) {ρ : 𝓓(V, ℝ)} {x : E} {φ :
   ext y
   rw [translateOfMapsTo_apply, hφ]
 
-/-- The regularization vanishes where the translate of `ρ` is not supported in `Ω`. -/
+/-- The regularization vanishes where the translate of {lean}`ρ` is not supported in {lean}`Ω`. -/
 theorem translatePairing_eq_zero_of_not_mapsTo (T : 𝓓'(Ω, F)) {ρ : 𝓓(V, ℝ)} {x : E}
     (h : ¬MapsTo (· + x) (tsupport ρ) Ω) : T.translatePairing ρ x = 0 := by
   simp [translatePairing, h]
@@ -166,15 +173,15 @@ theorem translatePairing_smul {M : Type*} [Monoid M] [DistribMulAction M F] [SMu
   ext x
   by_cases h : MapsTo (· + x) (tsupport ρ) Ω <;> simp [translatePairing, h]
 
-/-- The translate `ρ (· - x)` has the translated topological support. -/
+/-- The translate $`\rho (\cdot - x)` has the translated topological support. -/
 private theorem tsupport_translateOfMapsTo (ρ : 𝓓(V, ℝ)) {x : E}
     (h : MapsTo (· + x) (tsupport ρ) Ω) :
     tsupport (translateOfMapsTo ρ h) = (· - x) ⁻¹' tsupport ρ := by
   rw [show (translateOfMapsTo ρ h : E → ℝ) = fun y => ρ (y - x) from
     funext (translateOfMapsTo_apply ρ h), TauCeti.tsupport_comp_sub_right]
 
-/-- Around an admissible translation `x`, a closed thickening of the support of `ρ (· - x)`
-still lies in `Ω`, so all nearby translations are admissible. -/
+/-- Around an admissible translation {lean}`x`, a closed thickening of the support of
+$`\rho (\cdot - x)` still lies in {lean}`Ω`, so all nearby translations are admissible. -/
 private theorem exists_cthickening_tsupport_translateOfMapsTo_subset (ρ : 𝓓(V, ℝ)) {x : E}
     (hx : MapsTo (· + x) (tsupport ρ) Ω) :
     ∃ δ > 0, cthickening δ (tsupport (translateOfMapsTo ρ hx)) ⊆ Ω ∧
@@ -187,8 +194,8 @@ private theorem exists_cthickening_tsupport_translateOfMapsTo_subset (ρ : 𝓓(
     simpa using hz
   · simpa [dist_eq_norm, ← add_assoc] using hh
 
-/-- The first-order Taylor remainder of the regularization at `x` in the direction `h` is `T`
-applied to the first-order Taylor remainder of the translates of `ρ`. -/
+/-- The first-order Taylor remainder of the regularization at {lean}`x` in the direction {lean}`h`
+is {lean}`T` applied to the first-order Taylor remainder of the translates of {lean}`ρ`. -/
 private theorem translatePairing_add_sub_sub_eq (T : 𝓓'(Ω, F)) (ρ : 𝓓(V, ℝ)) {x h : E}
     (hx : MapsTo (· + x) (tsupport ρ) Ω) (hxh : MapsTo (· + (x + h)) (tsupport ρ) Ω) :
     T.translatePairing ρ (x + h) - T.translatePairing ρ x - (∂_{h} T).translatePairing ρ x =
@@ -199,7 +206,7 @@ private theorem translatePairing_add_sub_sub_eq (T : 𝓓'(Ω, F)) (ρ : 𝓓(V,
   simp [sub_eq_add_neg]
 
 /-- The regularization is differentiable at every admissible translation, with derivative given
-by the regularizations of the distributional derivatives of `T`. -/
+by the regularizations of the distributional derivatives of {lean}`T`. -/
 private theorem exists_hasFDerivAt_translatePairing (T : 𝓓'(Ω, F)) (ρ : 𝓓(V, ℝ)) {x : E}
     (hx : MapsTo (· + x) (tsupport ρ) Ω) :
     ∃ L : E →L[ℝ] F, HasFDerivAt (T.translatePairing ρ) L x ∧
@@ -253,17 +260,17 @@ theorem differentiableAt_translatePairing (T : 𝓓'(Ω, F)) (ρ : 𝓓(V, ℝ))
   let ⟨_, hL, _⟩ := exists_hasFDerivAt_translatePairing T ρ hx
   hL.differentiableAt
 
-/-- **The derivative of a regularization.** At every admissible translation, the derivative of
-`x ↦ T (ρ (· - x))` in the direction `v` is the regularization of the distributional derivative
-`∂_{v} T`. -/
+/-- *The derivative of a regularization.* At every admissible translation, the derivative of
+$`x \mapsto T (\rho (\cdot - x))` in the direction {lean}`v` is the regularization of the
+distributional derivative {lean}`∂_{v} T`. -/
 theorem fderiv_translatePairing_apply (T : 𝓓'(Ω, F)) (ρ : 𝓓(V, ℝ)) {x : E}
     (hx : MapsTo (· + x) (tsupport ρ) Ω) (v : E) :
     fderiv ℝ (T.translatePairing ρ) x v = (∂_{v} T).translatePairing ρ x := by
   obtain ⟨L, hL, hLv⟩ := exists_hasFDerivAt_translatePairing T ρ hx
   rw [hL.fderiv, hLv]
 
-/-- **Regularizations are smooth.** The regularization `x ↦ T (ρ (· - x))` is smooth on the open
-set of translations for which `ρ (· - x)` is supported in `Ω`. -/
+/-- *Regularizations are smooth.* The regularization $`x \mapsto T (\rho (\cdot - x))` is smooth on
+the open set of translations for which $`\rho (\cdot - x)` is supported in {lean}`Ω`. -/
 theorem contDiffOn_translatePairing (T : 𝓓'(Ω, F)) (ρ : 𝓓(V, ℝ)) :
     ContDiffOn ℝ ∞ (T.translatePairing ρ) {x | MapsTo (· + x) (tsupport ρ) Ω} := by
   rcases ρ.hasCompactSupport.eq_zero_or_finiteDimensional ℝ ρ.contDiff.continuous with h | _
@@ -284,9 +291,10 @@ theorem contDiffOn_translatePairing (T : 𝓓'(Ω, F)) (ρ : 𝓓(V, ℝ)) :
     refine contDiffOn_clm_apply.2 fun v => (ih (∂_{v} T)).congr fun x hx => ?_
     exact fderiv_translatePairing_apply T ρ hx v
 
-/-- **Distributions with vanishing derivatives have locally constant regularizations.** If every
-directional derivative of `T` vanishes, then `x ↦ T (ρ (· - x))` is constant on every
-preconnected open set of translations for which `ρ (· - x)` is supported in `Ω`. -/
+/-- *Distributions with vanishing derivatives have locally constant regularizations.* If every
+directional derivative of {lean}`T` vanishes, then $`x \mapsto T (\rho (\cdot - x))` is constant on
+every preconnected open set of translations for which $`\rho (\cdot - x)` is supported in {lean}`Ω`.
+-/
 theorem translatePairing_eq_of_lineDerivOp_eq_zero {T : 𝓓'(Ω, F)}
     (hT : ∀ v : E, ∂_{v} T = 0) (ρ : 𝓓(V, ℝ)) {U : Set E} (hUo : IsOpen U)
     (hUc : IsPreconnected U) (hU : ∀ x ∈ U, MapsTo (· + x) (tsupport ρ) Ω) {x y : E}
@@ -306,11 +314,11 @@ open ContinuousLinearMap (lsmul)
 open scoped Convolution BoundedContinuousFunction Pointwise NNReal
 
 variable (E) in
-/-- Indices `(i, j)` of the values of an `i`-th derivative, `i ≤ N`, on the tuple of vectors of
-`Module.finBasis ℝ E` indexed by `j`. -/
+/-- Indices $`(i, j)` of the values of an $`i`-th derivative, $`i \le N`, on the tuple of vectors of
+the basis {name}`Module.finBasis` of $`E` indexed by $`j`. -/
 private abbrev JetIndex (N : ℕ) := Σ i : Fin (N + 1), Fin i → Fin (Module.finrank ℝ E)
 
-/-- The values of a family of multilinear maps of orders at most `N` on tuples of basis
+/-- The values of a family of multilinear maps of orders at most {lean}`N` on tuples of basis
 vectors. -/
 private noncomputable def basisEvalCLM (N : ℕ) :
     (Π i : Fin (N + 1), E [×i]→L[ℝ] ℝ) →L[ℝ] JetIndex E N → ℝ :=
@@ -331,8 +339,8 @@ private theorem exists_norm_le_mul_norm_basisEvalCLM (N : ℕ) :
     (LinearMap.ker_eq_bot.2 (basisEvalCLM_injective N))
   exact ⟨C, ZeroHomClass.bound_of_antilipschitz _ hC⟩
 
-/-- The values on tuples of basis vectors of the derivatives of order at most `N` of a smooth
-function supported in `K`, as one bounded continuous real-valued jet. -/
+/-- The values on tuples of basis vectors of the derivatives of order at most {lean}`N` of a smooth
+function supported in {lean}`K`, as one bounded continuous real-valued jet. -/
 private noncomputable def basisJetCLM (K : Compacts E) (N : ℕ) :
     𝓓_{K}(E, ℝ) →L[ℝ] E →ᵇ (JetIndex E N → ℝ) :=
   (basisEvalCLM N).compLeftContinuousBounded E ∘L
@@ -353,8 +361,8 @@ private theorem basisJetCLM_apply_apply (K : Compacts E) (N : ℕ) (χ : 𝓓_{K
   rw [basisJetCLM_apply]
   rfl
 
-/-- The derivatives of order at most `N` of a smooth function supported in `K` are bounded by the
-norm of its jet. -/
+/-- The derivatives of order at most {lean}`N` of a smooth function supported in {lean}`K` are
+bounded by the norm of its jet. -/
 private theorem exists_norm_iteratedFDeriv_le_mul_norm_basisJetCLM (K : Compacts E) (N : ℕ) :
     ∃ C : ℝ≥0, ∀ (χ : 𝓓_{K}(E, ℝ)), ∀ i ≤ N, ∀ x,
       ‖iteratedFDeriv ℝ i χ x‖ ≤ C * ‖basisJetCLM K N χ‖ := by
@@ -366,7 +374,7 @@ private theorem exists_norm_iteratedFDeriv_le_mul_norm_basisJetCLM (K : Compacts
     _ ≤ C * ‖basisJetCLM K N χ x‖ := by rw [basisJetCLM_apply]; exact hC _
     _ ≤ C * ‖basisJetCLM K N χ‖ := by gcongr; exact (basisJetCLM K N χ).norm_coe_le_norm x
 
-/-- The translates of the jet of a smooth function supported in `K` depend continuously on the
+/-- The translates of the jet of a smooth function supported in {lean}`K` depend continuously on the
 translation. -/
 private theorem continuous_basisJetCLM_compContinuous (K : Compacts E) (N : ℕ)
     (χ : 𝓓_{K}(E, ℝ)) :
@@ -385,8 +393,8 @@ private theorem continuous_basisJetCLM_compContinuous (K : Compacts E) (N : ℕ)
   refine (BoundedContinuousFunction.dist_le (half_pos hε).le).2 fun x => ?_
   exact (hδε (show dist (x - y') (x - y) < δ by rwa [dist_sub_left])).le
 
-/-- On tests supported in a compact `K ⊆ Ω`, a distribution is bounded by a constant multiple of
-the norm of a jet of finite order. -/
+/-- On tests supported in a compact $`K \subseteq \Omega`, a distribution is bounded by a constant
+multiple of the norm of a jet of finite order. -/
 private theorem exists_norm_apply_le_mul_norm_basisJetCLM (T : 𝓓'(Ω, F)) {K : Compacts E}
     (hKΩ : (K : Set E) ⊆ Ω) :
     ∃ (N : ℕ) (C : ℝ), 0 ≤ C ∧
@@ -398,7 +406,7 @@ private theorem exists_norm_apply_le_mul_norm_basisJetCLM (T : 𝓓'(Ω, F)) {K 
   exact hC _ (by simpa using χ.tsupport_subset) _ (by positivity) fun i hi x => by
     simpa using hC₀ χ i hi x
 
-/-- A scalar functional of a distribution, restricted to tests supported in `K` and bounded by
+/-- A scalar functional of a distribution, restricted to tests supported in {lean}`K` and bounded by
 the norm of their jets, is the composition of the jet with a continuous functional on the space of
 jets (Hahn–Banach). -/
 private theorem exists_continuousLinearMap_comp_basisJetCLM_eq (T : 𝓓'(Ω, F)) {K : Compacts E}
@@ -435,8 +443,8 @@ variable [CompleteSpace F] [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [
   [μ.IsAddLeftInvariant]
 
 omit [SFinite μ] [μ.IsAddLeftInvariant] in
-/-- The translates of a test function `ρ` have a jet which is a bounded continuous path in the
-space of jets, integrable against any integrable `f`. -/
+/-- The translates of a test function {lean}`ρ` have a jet which is a bounded continuous path in the
+space of jets, integrable against any integrable {lean}`f`. -/
 private theorem exists_translate_jet_path (ρ : 𝓓(V, ℝ)) {f : E → ℝ} (hf : Integrable f μ)
     (N : ℕ) :
     ∃ Θ : E → E →ᵇ (JetIndex E N → ℝ),
@@ -456,8 +464,8 @@ private theorem exists_translate_jet_path (ρ : 𝓓(V, ℝ)) {f : E → ℝ} (h
     (ae_of_all _ hΘb)
 
 omit [CompleteSpace F] [MeasurableSpace E] [BorelSpace E] in
-/-- The translate of `ρ` by a point of `tsupport f` is a test supported in `K` whose jet is the
-corresponding point of the path of jets. -/
+/-- The translate of {lean}`ρ` by a point of {lean}`tsupport f` is a test supported in {lean}`K`
+whose jet is the corresponding point of the path of jets. -/
 private theorem exists_basisJetCLM_eq_translate (T : 𝓓'(Ω, F)) (ρ : 𝓓(V, ℝ)) {f : E → ℝ}
     {K : Compacts E} (hKΩ : (K : Set E) ⊆ Ω) (hK : tsupport f + tsupport ρ ⊆ K) {N : ℕ}
     {Θ : E → E →ᵇ (JetIndex E N → ℝ)}
@@ -473,7 +481,8 @@ private theorem exists_basisJetCLM_eq_translate (T : 𝓓'(Ω, F)) (ρ : 𝓓(V,
   ext x k : 2
   rw [basisJetCLM_apply_apply, hΘ, hχ, iteratedFDeriv_comp_sub]
 
-/-- The path of jets of the translates of `ρ` integrates, against `f`, to the jet of `f ⋆ ρ`. -/
+/-- The path of jets of the translates of {lean}`ρ` integrates, against {lean}`f`, to the jet of
+$`f \star \rho`. -/
 private theorem integral_smul_eq_basisJetCLM (ρ : 𝓓(V, ℝ)) {f : E → ℝ} (hf : Integrable f μ)
     {K : Compacts E} {N : ℕ} {Θ : E → E →ᵇ (JetIndex E N → ℝ)}
     (hΘ : ∀ y x k, Θ y x k =
@@ -497,8 +506,9 @@ private theorem integral_smul_eq_basisJetCLM (ρ : 𝓓(V, ℝ)) {f : E → ℝ}
   simp [hΘ]
 
 omit [CompleteSpace F] [SFinite μ] [μ.IsAddLeftInvariant] in
-/-- The regularization of a distribution against an integrable compactly supported `f` is
-integrable, when the translates of `ρ` by the points of `tsupport f` are supported in `Ω`. -/
+/-- The regularization of a distribution against an integrable compactly supported {lean}`f` is
+integrable, when the translates of {lean}`ρ` by the points of {lean}`tsupport f` are supported in
+{lean}`Ω`. -/
 private theorem integrable_smul_translatePairing (T : 𝓓'(Ω, F)) (ρ : 𝓓(V, ℝ)) {f : E → ℝ}
     (hf : Integrable f μ) (hfc : HasCompactSupport f)
     (hfρ : ∀ y ∈ tsupport f, MapsTo (· + y) (tsupport ρ) Ω) :
@@ -509,14 +519,15 @@ private theorem integrable_smul_translatePairing (T : 𝓓'(Ω, F)) (ρ : 𝓓(V
     ).integrable_of_forall_notMem_eq_zero fun y hy => ?_
   simp [image_eq_zero_of_notMem_tsupport hy]
 
-/-- **A distribution passes under a convolution integral.** Let `ψ` be a test function which is
-the convolution `f ⋆ ρ`, `ψ x = ∫ f y * ρ (x - y) ∂μ(y)`, of an integrable compactly supported
-`f` with a test function `ρ` whose translates by the points of `tsupport f` are supported in `Ω`.
-Then `T ψ` is the integral of the regularization against `f`:
+/-- *A distribution passes under a convolution integral.* Let {lean}`ψ` be a test function which is
+the convolution $`f \star \rho`, $`\psi(x) = \int f(y) \rho(x - y) \, d\mu(y)`, of an integrable
+compactly supported {lean}`f` with a test function {lean}`ρ` whose translates by the points of
+{lean}`tsupport f` are supported in {lean}`Ω`. Then {lean}`T ψ` is the integral of the
+regularization against {lean}`f`:
 
-`T ψ = ∫ f y • T (ρ (· - y)) ∂μ(y)`.
+$`T(\psi) = \int f(y) \cdot T(\rho(\cdot - y)) \, d\mu(y)`.
 
-Pairing the regularization of `T` with a test function is therefore pairing `T` with a
+Pairing the regularization of {lean}`T` with a test function is therefore pairing {lean}`T` with a
 convolution, which is how regularizations recover a distribution as the kernel shrinks. -/
 theorem apply_eq_integral_smul_translatePairing (T : 𝓓'(Ω, F)) (ρ : 𝓓(V, ℝ)) {f : E → ℝ}
     (hf : Integrable f μ) (hfc : HasCompactSupport f)
@@ -573,7 +584,7 @@ open scoped BoundedContinuousFunction
 variable [CompleteSpace F] {Y : Type*} [TopologicalSpace Y] [CompactSpace Y] [MeasurableSpace Y]
   [OpensMeasurableSpace Y] {μ : Measure Y} [IsFiniteMeasure μ]
 
-/-- A family of smooth functions supported in `K` with jointly continuous derivatives has an
+/-- A family of smooth functions supported in {lean}`K` with jointly continuous derivatives has an
 integrable path of jets, which integrates to the jet of the integral of the family. -/
 private theorem integral_basisJetCLM_eq {K : Compacts E} (N : ℕ) {f : Y → 𝓓_{K}(E, ℝ)}
     (hf : ∀ k : ℕ, Continuous fun p : Y × E ↦ iteratedFDeriv ℝ k (f p.1) p.2)
@@ -602,12 +613,12 @@ private theorem integral_basisJetCLM_eq {K : Compacts E} (N : ℕ) {f : Y → �
   rw [← hL, basisJetCLM_apply_apply, hderiv, ContinuousMultilinearMap.integral_apply hki]
   exact integral_congr_ae (ae_of_all _ fun y ↦ by simp [basisJetCLM_apply_apply])
 
-/-- **A distribution passes under a compact-parameter integral.** Let `f y`, for `y` in a compact
-space `Y`, be test functions supported in a fixed compact `K ⊆ Ω` whose derivatives of every
-order are jointly continuous in `y` and the point. If the test function `ψ` is the integral
-`ψ x = ∫ f y x ∂μ` against a finite measure `μ`, then
+/-- *A distribution passes under a compact-parameter integral.* Let $`f(y)`, for $`y` in a compact
+space {lean}`Y`, be test functions supported in a fixed compact $`K \subseteq \Omega` whose
+derivatives of every order are jointly continuous in $`y` and the point. If the test function
+{lean}`ψ` is the integral {lean}`∀ x, ψ x = ∫ y, f y x ∂μ` against a finite measure {lean}`μ`, then
 
-`T ψ = ∫ T (f y) ∂μ`. -/
+{lean}`T ψ = ∫ y, T (f y) ∂μ`. -/
 theorem apply_eq_integral_of_continuous_iteratedFDeriv (T : 𝓓'(Ω, F)) {K : Compacts E}
     (hKΩ : (K : Set E) ⊆ Ω) {f : Y → 𝓓(Ω, ℝ)} (hfK : ∀ y, tsupport (f y) ⊆ K)
     (hf : ∀ k : ℕ, Continuous fun p : Y × E ↦ iteratedFDeriv ℝ k (f p.1) p.2)
@@ -650,12 +661,13 @@ theorem apply_eq_integral_of_continuous_iteratedFDeriv (T : 𝓓'(Ω, F)) {K : C
       rw [← g.integral_comp_comm hΘi]
       exact integral_congr_ae (ae_of_all _ fun y ↦ by simp only [hgjet, hfKΩ])
 
-/-- **The complex-linear extension passes under a compact-parameter integral.** Let `f y`, for `y`
-in a compact space `Y`, be complex test functions supported in a fixed compact `K ⊆ Ω` whose
-derivatives of every order are jointly continuous in `y` and the point. If the test function `ψ`
-is the integral `ψ x = ∫ f y x ∂μ` against a finite measure `μ`, then
+/-- *The complex-linear extension passes under a compact-parameter integral.* Let $`f(y)`, for $`y`
+in a compact space {lean}`Y`, be complex test functions supported in a fixed compact
+$`K \subseteq \Omega` whose derivatives of every order are jointly continuous in $`y` and the point.
+If the test function {lean}`ψ` is the integral {lean}`∀ x, ψ x = ∫ y, f y x ∂μ` against a finite
+measure {lean}`μ`, then
 
-`T ψ = ∫ T (f y) ∂μ`. -/
+$`T(\psi) = \int T(f(y)) \, d\mu`. -/
 theorem complexPairing_eq_integral_of_continuous_iteratedFDeriv (T : 𝓓'(Ω, ℂ))
     {K : Compacts E} (hKΩ : (K : Set E) ⊆ Ω) {f : Y → 𝓓(Ω, ℂ)} (hfK : ∀ y, tsupport (f y) ⊆ K)
     (hf : ∀ k : ℕ, Continuous fun p : Y × E ↦ iteratedFDeriv ℝ k (f p.1) p.2)
@@ -690,16 +702,17 @@ theorem complexPairing_eq_integral_of_continuous_iteratedFDeriv (T : 𝓓'(Ω, �
   simp only [complexPairing_apply]
 
 open scoped Pointwise in
-/-- **A distribution passes under an integral of translates.** Let `Ψ` be a continuous compactly
-supported function on `X` and `Φ : X → E` continuous on its support, such that the translates
-`ρ (· - Φ x)` of a test function `ρ` are supported in `Ω` for `x` in the support of `Ψ`. If the test
-function `ψ` is `ψ w = ∫ Ψ x ρ (w - Φ x) dν(x)`, then `T ψ` is the integral of the regularization
-`x ↦ T (ρ (· - x))` along `Φ` against `Ψ`:
+/-- *A distribution passes under an integral of translates.* Let {lean}`Ψ` be a continuous compactly
+supported function on {lean}`X` and $`\Phi : X \to E` continuous on its support, such that the
+translates $`\rho(\cdot - \Phi(x))` of a test function {lean}`ρ` are supported in {lean}`Ω` for $`x`
+in the support of {lean}`Ψ`. If the test function {lean}`ψ` is
+$`\psi(w) = \int \Psi(x) \rho(w - \Phi(x)) \, d\nu(x)`, then {lean}`T ψ` is the integral of the
+regularization $`x \mapsto T (\rho (\cdot - x))` along {lean}`Φ` against {lean}`Ψ`:
 
-`T ψ = ∫ Ψ x • T (ρ (· - Φ x)) dν(x)`.
+$`T(\psi) = \int \Psi(x) \cdot T(\rho(\cdot - \Phi(x))) \, d\nu(x)`.
 
-With `Φ = id` and a continuous `Ψ` this is the identity of
-`Distribution.apply_eq_integral_smul_translatePairing`. -/
+With $`\Phi = id` and a continuous {lean}`Ψ` this is the identity of
+{name}`Distribution.apply_eq_integral_smul_translatePairing`. -/
 theorem apply_eq_integral_smul_translatePairing_comp (T : 𝓓'(Ω, F)) (ρ : 𝓓(V, ℝ)) {X : Type*}
     [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurableSpace X] {ν : Measure X}
     [IsFiniteMeasureOnCompacts ν] {Ψ : X → ℝ} (hΨ : Continuous Ψ) (hΨc : HasCompactSupport Ψ)
@@ -776,12 +789,12 @@ variable {E F V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   {Y : Type*} [TopologicalSpace Y] [CompactSpace Y] [MeasurableSpace Y]
   [OpensMeasurableSpace Y] {μ : Measure Y} [IsFiniteMeasure μ]
 
-/-- **A continuous linear map on vector-valued tests passes under a compact-parameter integral.**
-Let `f y`, for `y` in a compact space `Y`, be test functions with values in a finite-dimensional
-space `F`, supported in a fixed compact `K ⊆ Ω`, whose derivatives of every order are jointly
-continuous in `y` and the point. If the test function `ψ` is the integral `ψ x = ∫ f y x ∂μ`
-against a finite measure `μ`, then `T ψ = ∫ T (f y) ∂μ`. With alternating forms as values, this
-applies to currents. -/
+/-- *A continuous linear map on vector-valued tests passes under a compact-parameter integral.* Let
+$`f(y)`, for $`y` in a compact space {lean}`Y`, be test functions with values in a
+finite-dimensional space {lean}`F`, supported in a fixed compact $`K \subseteq \Omega`, whose
+derivatives of every order are jointly continuous in $`y` and the point. If the test function
+{lean}`ψ` is the integral {lean}`∀ x, ψ x = ∫ y, f y x ∂μ` against a finite measure {lean}`μ`, then
+{lean}`T ψ = ∫ y, T (f y) ∂μ`. With alternating forms as values, this applies to currents. -/
 theorem apply_eq_integral_of_continuous_iteratedFDeriv (T : 𝓓(Ω, F) →L[ℝ] V)
     {K : Compacts E} (hKΩ : (K : Set E) ⊆ Ω) {f : Y → 𝓓(Ω, F)} (hfK : ∀ y, tsupport (f y) ⊆ K)
     (hf : ∀ k : ℕ, Continuous fun p : Y × E ↦ iteratedFDeriv ℝ k (f p.1) p.2)

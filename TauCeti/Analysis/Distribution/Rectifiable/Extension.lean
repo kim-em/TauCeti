@@ -10,6 +10,8 @@ import TauCeti.Analysis.Distribution.Rectifiable.Mass
 public import TauCeti.Analysis.Distribution.TestFunction.Pullback
 public import TauCeti.Analysis.Distribution.Support
 
+set_option doc.verso true
+
 /-!
 # Extension by zero of integer-rectifiable currents
 
@@ -17,8 +19,8 @@ A cutoff pullback along the identity extends an integer-rectifiable current to a
 set when the cutoff equals one on its support. This supplies the rectifiable part of extension
 by zero for integral currents, without imposing any condition on the boundary.
 
-The construction uses `TestFunction.cutoffPullbackCLM`. The multiplicity can be restricted to
-the support because `Distribution.ae_eq_zero_off_dsupport_frameCurrent` makes it vanish almost
+The construction uses {name}`TestFunction.cutoffPullbackCLM`. The multiplicity can be restricted to
+the support because {name}`Distribution.ae_eq_zero_off_dsupport_frameCurrent` makes it vanish almost
 everywhere elsewhere in the original domain.
 -/
 

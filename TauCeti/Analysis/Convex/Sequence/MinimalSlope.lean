@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Convex.Sequence.Truncation
 import Mathlib.Data.Set.Finite.Lemmas
 
+set_option doc.verso true
+
 /-!
 # The initial minimal slope of a lower convex envelope
 
@@ -27,9 +29,9 @@ for the first outgoing slope, so the construction can restart there.
 
 ## References
 
-* N. Koblitz, *p-adic Numbers, p-adic Analysis, and Zeta-Functions*, second edition,
+* N. Koblitz, _p-adic Numbers, p-adic Analysis, and Zeta-Functions_, second edition,
   Graduate Texts in Mathematics 58, Springer, 1984, Chapter IV §3.
-* M. Lazard, *Les zéros d'une fonction analytique d'une variable sur un corps valué complet*,
+* M. Lazard, _Les zéros d'une fonction analytique d'une variable sur un corps valué complet_,
   Publications Mathématiques de l'IHÉS 14 (1962), §1.
 -/
 
@@ -37,8 +39,8 @@ public section
 
 namespace TauCeti
 
-/-- The real slopes from the height at `p` to later finite heights. Use these as
-geometric secants only when `a p` is finite. Empty and singleton domains contribute
+/-- The real slopes from the height at {lean}`p` to later finite heights. Use these as
+geometric secants only when {lean}`a p` is finite. Empty and singleton domains contribute
 no slopes, and an infinite later height never contributes a slope. -/
 noncomputable def secantSlopes (a : ℕ → WithTop ℝ) (p : ℕ) : Set ℝ :=
   {σ | ∃ n, p < n ∧ a n ≠ ⊤ ∧ σ = ((a n).untop₀ - (a p).untop₀) / ((n : ℝ) - p)}

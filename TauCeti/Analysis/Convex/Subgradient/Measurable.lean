@@ -12,22 +12,25 @@ public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 import Mathlib.Analysis.Convex.Continuous
 import TauCeti.Analysis.Convex.Subgradient.Image
 import TauCeti.MeasureTheory.MeasurableSpace.Selection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Measurable selections of subgradients
 
-A real convex function on a finite-dimensional real inner product space with its Borel σ-algebra
-has a Borel measurable selection of subgradients
-(`ConvexOn.exists_measurable_forall_add_inner_le`). This is the Kuratowski–Ryll-Nardzewski
-selection theorem, in the form `IsClosed.exists_measurable_forall_mem`, applied to the closed graph
-of the subdifferential (`Continuous.isClosed_setOf_forall_add_inner_le`), whose fibres are nonempty
-(`ConvexOn.exists_forall_add_inner_le`). Such selections are used to build transport plans out of
-subgradients of convex functions.
+A real convex function on a finite-dimensional real inner product space with its Borel σ-algebra has
+a Borel measurable selection of subgradients
+({forward}`ConvexOn.exists_measurable_forall_add_inner_le`). This is the Kuratowski–Ryll-Nardzewski
+selection theorem, in the form {name}`IsClosed.exists_measurable_forall_mem`, applied to the closed
+graph of the subdifferential ({name}`Continuous.isClosed_setOf_forall_add_inner_le`), whose fibres
+are nonempty ({name}`ConvexOn.exists_forall_add_inner_le`). Such selections are used to build
+transport plans out of subgradients of convex functions.
 
 ## Main statements
 
-* `ConvexOn.exists_measurable_forall_add_inner_le` — a Borel measurable selection of subgradients
-  of a real convex function.
+* {forward}`ConvexOn.exists_measurable_forall_add_inner_le` — a Borel measurable selection of
+  subgradients of a real convex function.
 -/
 
 public section
@@ -39,9 +42,9 @@ open Set
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-- **Measurable subgradient selections.** A real convex function `u` on a finite-dimensional real
-inner product space with its Borel σ-algebra has a Borel measurable selection of subgradients: a
-measurable `T` with `u x + ⟪y - x, T x⟫ ≤ u y` for all `x` and `y`. -/
+/-- *Measurable subgradient selections.* A real convex function {lean}`u` on a finite-dimensional
+real inner product space with its Borel σ-algebra has a Borel measurable selection of subgradients:
+a measurable $`T` with $`u(x) + \langle y - x, T(x) \rangle \le u(y)` for all $`x` and $`y`. -/
 theorem _root_.ConvexOn.exists_measurable_forall_add_inner_le {u : E → ℝ}
     (hu : ConvexOn ℝ univ u) :
     ∃ T : E → E, Measurable T ∧ ∀ x y, u x + inner ℝ (y - x) (T x) ≤ u y :=

@@ -10,28 +10,34 @@ public import Mathlib.MeasureTheory.Function.LocallyIntegrable
 import Mathlib.MeasureTheory.Group.Integral
 import Mathlib.MeasureTheory.Integral.Prod
 import TauCeti.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convolution of an integrable function with a kernel bounded off a ball
 
-Let `K` be a locally integrable kernel on a proper normed group that is bounded off a ball, that
+Let $`K` be a locally integrable kernel on a proper normed group that is bounded off a ball, that
 is, the sum of an integrable and a bounded kernel. Typical examples are the kernels
-`‖x‖ ^ (1 - d)` of potential theory in dimension `d ≥ 1`, which need not be integrable. For an
-integrable `f` this file proves:
+$`\|x\|^{1 - d}` of potential theory in dimension $`d \ge 1`, which need not be integrable. For an
+integrable $`f` this file proves:
 
-* `MeasureTheory.Integrable.integrable_prod_smul_convolution_integrand`: for a bounded integrable
-  scalar function `φ`, the integrand `φ x • L (f y) (K (x - y))` of the pairing of `f ⋆ K` with
-  `φ` is integrable on the product, the hypothesis of Fubini's theorem;
-* `MeasureTheory.Integrable.ae_convolutionExistsAt_of_norm_le`: the convolution `f ⋆ K` exists
-  almost everywhere;
-* `MeasureTheory.Integrable.locallyIntegrable_convolution_of_norm_le`: it is locally integrable;
-* `MeasureTheory.Integrable.integral_smul_convolution_eq`: it is paired with a bounded integrable
-  scalar function `φ` by moving the integral onto the kernel,
-  `∫ φ • (f ⋆ K) = ∫ L (f y) (∫ φ x • K (x - y) dx) dy`.
+* {forward}`MeasureTheory.Integrable.integrable_prod_smul_convolution_integrand`: for a bounded
+  integrable scalar function $`\varphi`, the integrand $`\varphi(x) \cdot L(f(y))(K(x - y))` of the
+  pairing of $`f \star K` with $`\varphi` is integrable on the product, the hypothesis of Fubini's
+  theorem;
+* {forward}`MeasureTheory.Integrable.ae_convolutionExistsAt_of_norm_le`: the convolution
+  $`f \star K` exists almost everywhere;
+* {forward}`MeasureTheory.Integrable.locallyIntegrable_convolution_of_norm_le`: it is locally
+  integrable;
+* {forward}`MeasureTheory.Integrable.integral_smul_convolution_eq`: it is paired with a bounded
+  integrable scalar function $`\varphi` by moving the integral onto the kernel,
+  $`\int \varphi \cdot (f \star K) = \int L(f(y))\left(\int \varphi(x) \cdot K(x - y)\,dx\right) dy`.
 
-Convolution with a continuous compactly supported scalar kernel `ρ` also preserves closed linear
-constraints: if a locally integrable `f` takes values almost everywhere in a closed submodule `C`,
-then `ρ ⋆ f` takes values in `C` everywhere (`HasCompactSupport.convolution_mem_of_ae_mem`).
+Convolution with a continuous compactly supported scalar kernel $`\rho` also preserves closed linear
+constraints: if a locally integrable $`f` takes values almost everywhere in a closed submodule $`C`,
+then $`\rho \star f` takes values in $`C` everywhere
+({forward}`HasCompactSupport.convolution_mem_of_ae_mem`).
 -/
 
 public section
@@ -46,9 +52,9 @@ variable {G V F H : Type*} [NormedAddCommGroup G] [ProperSpace G] [MeasurableSpa
   [NormedAddCommGroup V] [NormedAddCommGroup F] [NormedAddCommGroup H]
   {K : G → V} {f : G → F} {φ : G → ℝ} {R c M : ℝ}
 
-/-- Let the kernel `K` be locally integrable and bounded off a ball. The integrals of
-`‖φ x‖ ‖K (x - y)‖` in `x`, for a bounded integrable `φ`, converge and are bounded uniformly in
-the pole `y`. -/
+/-- Let the kernel {lean}`K` be locally integrable and bounded off a ball. The integrals of
+$`\|\varphi x\| \|K (x - y)\|` in $`x`, for a bounded integrable {lean}`φ`, converge and are bounded
+uniformly in the pole $`y`. -/
 theorem LocallyIntegrable.exists_forall_integral_norm_mul_norm_sub_le
     (hK : LocallyIntegrable K μ) (hKc : ∀ x, R ≤ ‖x‖ → ‖K x‖ ≤ c) (hφ : Integrable φ μ)
     (hφM : ∀ x, ‖φ x‖ ≤ M) :
@@ -82,9 +88,11 @@ theorem LocallyIntegrable.exists_forall_integral_norm_mul_norm_sub_le
 
 variable [NormedSpace ℝ V] [NormedSpace ℝ F] [NormedSpace ℝ H] (L : F →L[ℝ] V →L[ℝ] H)
 
-/-- **Integrability on the product for the convolution with a kernel bounded off a ball.** For an
-integrable `f` and a bounded integrable scalar function `φ`, the integrand
-`φ x • L (f y) (K (x - y))` of the pairing of `f ⋆ K` with `φ` is integrable on the product. -/
+/-- *Integrability on the product for the convolution with a kernel bounded off a ball.* For an
+integrable {lean}`f` and a bounded integrable scalar function {lean}`φ`, the integrand
+$`\varphi(x) \cdot L(f(y))(K(x - y))` of the pairing of $`f \star K` with {lean}`φ` is integrable on
+the product.
+-/
 theorem Integrable.integrable_prod_smul_convolution_integrand (hf : Integrable f μ)
     (hK : LocallyIntegrable K μ) (hKc : ∀ x, R ≤ ‖x‖ → ‖K x‖ ≤ c) (hφ : Integrable φ μ)
     (hφM : ∀ x, ‖φ x‖ ≤ M) :
@@ -116,9 +124,9 @@ theorem Integrable.integrable_prod_smul_convolution_integrand (hf : Integrable f
         exact (hC y).2
     _ = ‖L‖ * C * ‖f y‖ := by ring
 
-/-- **Fubini for the convolution with a kernel bounded off a ball.** For an integrable `f` and a
-bounded integrable scalar function `φ`, the pairing of `f ⋆ K` with `φ` is obtained by pairing
-the translates of the kernel with `φ`. -/
+/-- *Fubini for the convolution with a kernel bounded off a ball.* For an integrable {lean}`f` and a
+bounded integrable scalar function {lean}`φ`, the pairing of $`f \star K` with {lean}`φ` is obtained
+by pairing the translates of the kernel with {lean}`φ`. -/
 theorem Integrable.integral_smul_convolution_eq [CompleteSpace V] (hf : Integrable f μ)
     (hK : LocallyIntegrable K μ) (hKc : ∀ x, R ≤ ‖x‖ → ‖K x‖ ≤ c) (hφ : Integrable φ μ)
     (hφM : ∀ x, ‖φ x‖ ≤ M) :
@@ -139,8 +147,8 @@ theorem Integrable.integral_smul_convolution_eq [CompleteSpace V] (hf : Integrab
     _ = ∫ y, L (f y) (∫ x, φ x • K (x - y) ∂μ) ∂μ := by
         simp only [← ContinuousLinearMap.integral_comp_comm _ (hint _), map_smul]
 
-/-- **The convolution of an integrable function with a kernel that is locally integrable and
-bounded off a ball is locally integrable.** -/
+/-- *The convolution of an integrable function with a kernel that is locally integrable and
+bounded off a ball is locally integrable.* -/
 theorem Integrable.locallyIntegrable_convolution_of_norm_le (hf : Integrable f μ)
     (hK : LocallyIntegrable K μ) (hKc : ∀ x, R ≤ ‖x‖ → ‖K x‖ ≤ c) :
     LocallyIntegrable (f ⋆[L, μ] K) μ := by
@@ -152,8 +160,8 @@ theorem Integrable.locallyIntegrable_convolution_of_norm_le (hf : Integrable f �
   refine (h.integrableOn (s := k)).congr_fun (fun x hx ↦ ?_) hk.measurableSet
   simp [hx, convolution_def]
 
-/-- **The convolution of an integrable function with a kernel that is locally integrable and
-bounded off a ball exists almost everywhere.** -/
+/-- *The convolution of an integrable function with a kernel that is locally integrable and
+bounded off a ball exists almost everywhere.* -/
 theorem Integrable.ae_convolutionExistsAt_of_norm_le (hf : Integrable f μ)
     (hK : LocallyIntegrable K μ) (hKc : ∀ x, R ≤ ‖x‖ → ‖K x‖ ≤ c) :
     ∀ᵐ x ∂μ, ConvolutionExistsAt f K x L μ := by
@@ -171,9 +179,9 @@ theorem Integrable.ae_convolutionExistsAt_of_norm_le (hf : Integrable f μ)
 end MeasureTheory
 
 open MeasureTheory ContinuousLinearMap in
-/-- **Convolution preserves a closed linear constraint.** If a locally integrable function `f` takes
-values almost everywhere in a closed submodule `C`, then so does its convolution `ρ ⋆ f` with a
-continuous compactly supported scalar kernel `ρ`, at every point. -/
+/-- *Convolution preserves a closed linear constraint.* If a locally integrable function {lean}`f`
+takes values almost everywhere in a closed submodule {lean}`C`, then so does its convolution
+$`\rho \star f` with a continuous compactly supported scalar kernel {lean}`ρ`, at every point. -/
 theorem HasCompactSupport.convolution_mem_of_ae_mem {G F : Type*} [NormedAddCommGroup G]
     [MeasurableSpace G] [BorelSpace G] [SecondCountableTopology G] {μ : Measure G} [SFinite μ]
     [μ.IsAddLeftInvariant] [μ.IsNegInvariant] [NormedAddCommGroup F] [NormedSpace ℝ F]

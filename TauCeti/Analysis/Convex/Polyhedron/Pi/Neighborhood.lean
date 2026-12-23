@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Analysis.Convex.Polyhedron.Pi.Basic
 
+set_option doc.verso true
+
 /-!
 # Polyhedral neighbourhoods in real coordinate products
 

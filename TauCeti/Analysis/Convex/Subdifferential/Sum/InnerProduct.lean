@@ -13,32 +13,37 @@ import TauCeti.Analysis.Convex.EffectiveDomain.Basic
 import TauCeti.Analysis.Convex.Function.Basic
 import TauCeti.Analysis.Convex.Subdifferential.InnerProduct
 import TauCeti.Analysis.Convex.Subdifferential.Nonempty
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The sum rule for the inner product pairing
 
-On a real Hilbert space `E` the subdifferential `subdifferential (innerₗ E) f x ⊆ E` for the
-inner product is carried by the Riesz isomorphism onto the subdifferential for the evaluation
-pairing, so the Moreau–Rockafellar sum rule `TauCeti.subdifferential_add_of_continuousAt`
-transfers to it. On a finite-dimensional space every real function convex on all of `E` is
-continuous, so the continuity qualification always holds there: the subdifferential of a finite
-sum of such functions is the sum of their subdifferentials, and the subdifferential of `c * g`
-is `c • ∂g` for every `c ≥ 0`. For `c > 0` the latter holds for every pairing and every real
-function (`TauCeti.subdifferential_coe_const_mul`).
+On a real Hilbert space $`E` the subdifferential $`\partial f(x) \subseteq E` for the inner
+product is carried by the Riesz isomorphism onto the subdifferential for the evaluation pairing, so
+the Moreau–Rockafellar sum rule {name}`TauCeti.subdifferential_add_of_continuousAt` transfers to it.
+On a finite-dimensional space every real function convex on all of $`E` is continuous, so the
+continuity qualification always holds there: the subdifferential of a finite sum of such functions
+is the sum of their subdifferentials, and the subdifferential of $`c \cdot g` is
+$`c \cdot \partial g` for every $`c \ge 0`. For $`c > 0` the latter holds for every pairing and
+every real function ({name}`TauCeti.subdifferential_coe_const_mul`).
 
 ## Main results
 
-* `TauCeti.subdifferential_innerₗ_add_of_continuousAt`: **the sum rule** for the inner product
-  pairing on a real Hilbert space, under a continuity qualification.
-* `TauCeti.subdifferential_innerₗ_coe_const_mul`: `∂(c * g)(x) = c • ∂g(x)` for `c ≥ 0` and `g`
-  convex on a finite-dimensional space.
-* `TauCeti.subdifferential_innerₗ_coe_finsetSum`: on a finite-dimensional space,
-  `∂(∑ i ∈ s, g i)(x) = ∑ i ∈ s, ∂(g i)(x)` for real functions `g i` convex on all of `E`.
+* {forward}`TauCeti.subdifferential_innerₗ_add_of_continuousAt`: *the sum rule* for the inner
+  product pairing on a real Hilbert space, under a continuity qualification.
+* {forward}`TauCeti.subdifferential_innerₗ_coe_const_mul`:
+  $`\partial(c \cdot g)(x) = c \cdot \partial g(x)` for $`c \ge 0` and $`g` convex on a
+  finite-dimensional space.
+* {forward}`TauCeti.subdifferential_innerₗ_coe_finsetSum`: on a finite-dimensional space,
+  $`\partial\left(\sum_{i \in s} g_i\right)(x) = \sum_{i \in s} \partial g_i(x)` for real functions
+  $`g_i` convex on all of $`E`.
 
 ## References
 
-* R. T. Rockafellar, *Convex Analysis*, Princeton University Press, 1970, Theorem 23.8 (the sum
-  rule in `ℝⁿ`) and Theorem 10.1 (convex functions are continuous).
+* R. T. Rockafellar, _Convex Analysis_, Princeton University Press, 1970, Theorem 23.8 (the sum
+  rule in $`\mathbb{R}^n`) and Theorem 10.1 (convex functions are continuous).
 -/
 
 public section
@@ -48,10 +53,11 @@ namespace TauCeti
 open Set InnerProductSpace
 open scoped Pointwise RealInnerProductSpace
 
-/-- **The sum rule for the inner product pairing** (Moreau–Rockafellar). Let `f g : E → EReal`
-have convex real epigraphs on a real Hilbert space. If `g` is continuous at a point `x₀` with
-`f x₀ ≠ ⊤` and `g x₀ ≠ ⊤`, then at every `x` the subgradients of `f + g` for the inner product are
-the sums of those of `f` and of `g`. -/
+/-- *The sum rule for the inner product pairing* (Moreau–Rockafellar). Let
+$`f, g : E \to \operatorname{EReal}` have convex real epigraphs on a real Hilbert space. If
+{lean}`g` is continuous at a point {lean}`x₀` with {lean}`f x₀ ≠ ⊤` and {lean}`g x₀ ≠ ⊤`, then at
+every {lean}`x` the subgradients of $`f + g` for the inner product are the sums of those of
+{lean}`f` and of {lean}`g`. -/
 theorem subdifferential_innerₗ_add_of_continuousAt {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [CompleteSpace E] {f g : E → EReal}
     (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2}) (hg : Convex ℝ {p : E × ℝ | g p.1 ≤ p.2}) {x₀ : E}
@@ -65,9 +71,10 @@ theorem subdifferential_innerₗ_add_of_continuousAt {E : Type*} [NormedAddCommG
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- On a finite-dimensional space, for a real function `g` convex on all of `E` and `c ≥ 0`, the
-subgradients of `c * g` at `x` for the inner product are the `c`-multiples of those of `g`. For
-`c = 0` both sides are `{0}`, since `g` has a subgradient at `x`. -/
+/-- On a finite-dimensional space, for a real function {lean}`g` convex on all of {lean}`E` and
+$`c \ge 0`, the subgradients of $`c \cdot g` at {lean}`x` for the inner product are the
+{lean}`c`-multiples of those of {lean}`g`. For $`c = 0` both sides are $`\{0\}`, since {lean}`g` has
+a subgradient at {lean}`x`. -/
 theorem subdifferential_innerₗ_coe_const_mul {c : ℝ} (hc : 0 ≤ c) {g : E → ℝ}
     (hg : ConvexOn ℝ univ g) (x : E) :
     subdifferential (innerₗ E) (fun z => ((c * g z : ℝ) : EReal)) x =
@@ -81,9 +88,9 @@ theorem subdifferential_innerₗ_coe_const_mul {c : ℝ} (hc : 0 ≤ c) {g : E �
   simp only [zero_mul, EReal.coe_zero, zero_smul_set hne.of_image]
   rw [← Pi.zero_def, subdifferential_innerₗ_zero, singleton_zero]
 
-/-- **The sum rule for finitely many real convex functions** on a finite-dimensional space: for
-real functions `g i` convex on all of `E`, the subgradients of `∑ i ∈ s, g i` at `x` for the inner
-product are the sums of subgradients of the `g i` at `x`. -/
+/-- *The sum rule for finitely many real convex functions* on a finite-dimensional space: for real
+functions $`g_i` convex on all of {lean}`E`, the subgradients of {lean}`∑ i ∈ s, g i` at {lean}`x`
+for the inner product are the sums of subgradients of the $`g_i` at {lean}`x`. -/
 theorem subdifferential_innerₗ_coe_finsetSum {ι : Type*} (s : Finset ι) {g : ι → E → ℝ}
     (hg : ∀ i ∈ s, ConvexOn ℝ univ (g i)) (x : E) :
     subdifferential (innerₗ E) (fun z => ((∑ i ∈ s, g i z : ℝ) : EReal)) x =

@@ -9,6 +9,9 @@ public import TauCeti.Analysis.Convex.ClusterSet
 public import TauCeti.Topology.Algebra.Polynomial.Basic
 public import TauCeti.Topology.Algebra.Polynomial.Root.Extension
 public import Mathlib.Topology.Algebra.MvPolynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extension of bounded roots over convex bases
@@ -20,14 +23,14 @@ The extension continues to solve the polynomial equation and retains any closed 
 bound on the original section. This is the root-extension step used to lift a base
 triangulation through cylindrical sections.
 
-`Polynomial.exists_continuousOn_closure_eqOn_root` applies this to a polynomial whose
+{forward}`Polynomial.exists_continuousOn_closure_eqOn_root` applies this to a polynomial whose
 coefficients are multivariate polynomials in the base coordinates. Its nonvanishing
 hypothesis concerns the entire specialized polynomial, not its discriminant: repeated
 boundary roots are allowed, but an identically zero specialization is not.
 
 ## References
 
-* Bochnak, Coste and Roy, *Real Algebraic Geometry*, §9.2.
+* Bochnak, Coste and Roy, _Real Algebraic Geometry_, §9.2.
 -/
 
 public section

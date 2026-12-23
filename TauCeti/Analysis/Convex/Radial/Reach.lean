@@ -7,28 +7,30 @@ module
 
 public import TauCeti.Analysis.Convex.Intrinsic
 
+set_option doc.verso true
+
 /-!
 # Radial reach of a convex set
 
-From an intrinsic interior point `c` of a closed bounded convex set `C`, each unit direction
-in its affine span meets `C` in a closed segment. The endpoint parameter
-`compactConvexRadialReach C c u` is defined geometrically as a supremum. It is positive,
-attained, and continuous in `u`, and equals the inverse of the gauge of the translated set
-in the affine direction. In particular, it is a finite real number, not an extended length.
+From an intrinsic interior point $`c` of a closed bounded convex set $`C`, each unit direction in
+its affine span meets $`C` in a closed segment. The endpoint parameter
+$`\operatorname{compactConvexRadialReach}(C, c, u)` is defined geometrically as a supremum. It is
+positive, attained, and continuous in $`u`, and equals the inverse of the gauge of the translated
+set in the affine direction. In particular, it is a finite real number, not an extended length.
 
-The homeomorphism `TauCeti.convexClosedBallHomeomorph` sends `t • u` to
-`c + (t * compactConvexRadialReach C c u) • u`. It takes the unit sphere precisely to the
-intrinsic frontier, including when the affine span has dimension zero: both boundaries are
-then empty. These comparisons specify the geometry of the disk model used to transport the
-fixed-point property to compact convex sets. Closedness and boundedness suffice; compactness
-and finite dimension are not needed for these radial comparisons.
+The homeomorphism {name}`TauCeti.convexClosedBallHomeomorph` sends $`t \cdot u` to
+$`c + (t \cdot \operatorname{compactConvexRadialReach}(C, c, u)) \cdot u`. It takes the unit sphere
+precisely to the intrinsic frontier, including when the affine span has dimension zero: both
+boundaries are then empty. These comparisons specify the geometry of the disk model used to
+transport the fixed-point property to compact convex sets. Closedness and boundedness suffice;
+compactness and finite dimension are not needed for these radial comparisons.
 
-The proofs use Mathlib's `gauge_pos`, `continuous_gauge` and gauge sublevel/frontier
+The proofs use Mathlib's {name}`gauge_pos`, {name}`continuous_gauge` and gauge sublevel/frontier
 characterizations, and the gauge-rescaling homeomorphism of Yury Kudryashov.
 
 ## References
 
-* R. Schneider, *Convex Bodies: The Brunn–Minkowski Theory*, Section 1.7.
+* R. Schneider, _Convex Bodies: The Brunn–Minkowski Theory_, Section 1.7.
 -/
 
 public section
@@ -43,8 +45,9 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (C : Set E) (c : E)
 
-/-- The last nonnegative parameter of the ray from `c` in unit direction `u` that lies in `C`.
-For a closed bounded convex set and an intrinsic interior center it is positive and attained. -/
+/-- The last nonnegative parameter of the ray from {lean}`c` in unit direction {lean}`u` that lies
+in {lean}`C`. For a closed bounded convex set and an intrinsic interior center it is positive and
+attained. -/
 def compactConvexRadialReach
     (u : sphere (0 : (affineSpan ℝ C).direction) 1) : ℝ :=
   sSup {t : ℝ | 0 ≤ t ∧ c + t • (u.val : E) ∈ C}
@@ -121,7 +124,7 @@ theorem add_compactConvexRadialReach_smul_mem
     (compactConvexRadialReach_pos hconv hcl hb hc u).le).2 le_rfl
 
 /-- Radial reach varies continuously on the unit sphere of the affine direction, even if
-`C` has empty ambient interior. -/
+{lean}`C` has empty ambient interior. -/
 theorem continuous_compactConvexRadialReach :
     Continuous (compactConvexRadialReach C c) := by
   have heq : compactConvexRadialReach C c = fun u ↦

@@ -9,37 +9,43 @@ public import Mathlib.Analysis.Convex.StrictConvexSpace
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.Convex.Mul
 import Mathlib.Analysis.Convex.SpecificFunctions.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convexity of powers of the norm, and the strict triangle inequality for series
 
-In every real seminormed space, the `q`-th power of the norm is a convex function for every exponent
-`1 ≤ q`, as the composition of the convex norm with the convex nondecreasing function `t ↦ t ^ q`
-on `[0, ∞)`. In particular, for `0 ≤ a` every quadratic `x ↦ (a / 2) ‖x‖² + c` is convex.
+In every real seminormed space, the $`q`-th power of the norm is a convex function for every
+exponent $`1 \le q`, as the composition of the convex norm with the convex nondecreasing function
+$`t \mapsto t^q` on $`[0, \infty)`. In particular, for $`0 \le a` every quadratic
+$`x \mapsto (a / 2) \|x\|^2 + c` is convex.
 
-In a strictly convex real normed space, the `q`-th power of the norm is a strictly convex function
-for every exponent `1 < q`. Both kinds of strictness are needed: strict convexity of `t ↦ t ^ q` on
-`[0, ∞)` separates points of different norms, and strict convexity of the space separates distinct
-points of equal norm. The exponent `q = 1` is excluded, since the norm itself is affine along every
-ray.
+In a strictly convex real normed space, the $`q`-th power of the norm is a strictly convex function
+for every exponent $`1 < q`. Both kinds of strictness are needed: strict convexity of
+$`t \mapsto t^q` on $`[0, \infty)` separates points of different norms, and strict convexity of the
+space separates distinct points of equal norm. The exponent $`q = 1` is excluded, since the norm
+itself is affine along every ray.
 
-This is the pointwise input for strict convexity of the spaces `Lᵖ(μ; E)` with `1 < p < ∞`
-(`MeasureTheory.Lp.strictConvexSpace`).
+This is the pointwise input for strict convexity of the spaces $`L^p(\mu; E)` with $`1 < p < \infty`
+({name (scope := "TauCeti.MeasureTheory.Function.Lp.StrictConvex")}`MeasureTheory.Lp.strictConvexSpace`).
 
 In a strictly convex real normed space the triangle inequality for a series with summable norms is
 strict as soon as two of its terms do not lie on a common ray.
 
 ## Main statements
 
-* `TauCeti.convexOn_norm_rpow` — `x ↦ ‖x‖ ^ q` is convex on a real seminormed space, for `1 ≤ q`.
-* `TauCeti.convexOn_mul_norm_sq_add` — `x ↦ (a / 2) ‖x‖² + c` is convex on every convex set, for
-  `0 ≤ a`.
-* `TauCeti.strictConvexOn_norm_rpow` — `x ↦ ‖x‖ ^ q` is strictly convex on a strictly convex real
-  normed space, for `1 < q`.
-* `TauCeti.strictConvexOn_mul_norm_sq_add` — `x ↦ (a / 2) ‖x‖² + c` is strictly convex on every
-  convex set in a strictly convex real normed space, for `0 < a`.
-* `TauCeti.norm_tsum_lt_tsum_norm_of_not_sameRay` — `‖∑' i, f i‖ < ∑' i, ‖f i‖` in a strictly
-  convex real normed space when the norms are summable and two terms are not on a common ray.
+* {forward}`TauCeti.convexOn_norm_rpow` — $`x \mapsto \|x\|^q` is convex on a real seminormed space,
+  for $`1 \le q`.
+* {forward}`TauCeti.convexOn_mul_norm_sq_add` — $`x \mapsto (a / 2) \|x\|^2 + c` is convex on every
+  convex set, for $`0 \le a`.
+* {forward}`TauCeti.strictConvexOn_norm_rpow` — $`x \mapsto \|x\|^q` is strictly convex on a
+  strictly convex real normed space, for $`1 < q`.
+* {forward}`TauCeti.strictConvexOn_mul_norm_sq_add` — $`x \mapsto (a / 2) \|x\|^2 + c` is strictly
+  convex on every convex set in a strictly convex real normed space, for $`0 < a`.
+* {forward}`TauCeti.norm_tsum_lt_tsum_norm_of_not_sameRay` —
+  $`\left\|\sum_i f(i)\right\| < \sum_i \|f(i)\|` in a strictly convex real normed space when the
+  norms are summable and two terms are not on a common ray.
 -/
 
 public section
@@ -52,8 +58,8 @@ section Seminormed
 
 variable {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- **Convexity of powers of the norm.** In a real seminormed space, the function `x ↦ ‖x‖ ^ q` is
-convex for every exponent `1 ≤ q`. -/
+/-- *Convexity of powers of the norm.* In a real seminormed space, the function $`x \mapsto \|x\|^q`
+is convex for every exponent $`1 \le q`. -/
 theorem convexOn_norm_rpow {q : ℝ} (hq : 1 ≤ q) : ConvexOn ℝ univ fun x : E ↦ ‖x‖ ^ q := by
   refine ⟨convex_univ, fun x _ y _ a b ha hb hab ↦ ?_⟩
   have hle := convexOn_univ_norm.2 (mem_univ x) (mem_univ y) ha hb hab
@@ -64,8 +70,8 @@ theorem convexOn_norm_rpow {q : ℝ} (hq : 1 ≤ q) : ConvexOn ℝ univ fun x : 
         simpa only [smul_eq_mul] using
           (convexOn_rpow hq).2 (mem_Ici.2 (norm_nonneg x)) (mem_Ici.2 (norm_nonneg y)) ha hb hab
 
-/-- For `0 ≤ a`, the quadratic `x ↦ (a / 2) ‖x‖² + c` is convex on every convex set in a real
-seminormed space. -/
+/-- For $`0 \le a`, the quadratic $`x \mapsto (a / 2) \|x\|^2 + c` is convex on every convex set in
+a real seminormed space. -/
 theorem convexOn_mul_norm_sq_add {s : Set E} (hs : Convex ℝ s) {a : ℝ} (ha : 0 ≤ a) (c : ℝ) :
     ConvexOn ℝ s fun x : E ↦ a / 2 * ‖x‖ ^ 2 + c :=
   (((convexOn_norm hs).pow (fun _ _ ↦ norm_nonneg _) 2).smul
@@ -75,8 +81,8 @@ end Seminormed
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [StrictConvexSpace ℝ E]
 
-/-- **Strict convexity of powers of the norm.** In a strictly convex real normed space, the
-function `x ↦ ‖x‖ ^ q` is strictly convex for every exponent `1 < q`. -/
+/-- *Strict convexity of powers of the norm.* In a strictly convex real normed space, the
+function $`x \mapsto \|x\|^q` is strictly convex for every exponent $`1 < q`. -/
 theorem strictConvexOn_norm_rpow {q : ℝ} (hq : 1 < q) :
     StrictConvexOn ℝ univ fun x : E ↦ ‖x‖ ^ q := by
   refine ⟨convex_univ, fun x _ y _ hxy a b ha hb hab ↦ ?_⟩
@@ -98,8 +104,8 @@ theorem strictConvexOn_norm_rpow {q : ℝ} (hq : 1 < q) :
     calc ‖a • x + b • y‖ ^ q < ‖x‖ ^ q := Real.rpow_lt_rpow (norm_nonneg _) hlt hq0
       _ = a * ‖x‖ ^ q + b * ‖y‖ ^ q := by rw [← hn, ← add_mul, hab, one_mul]
 
-/-- For `0 < a`, the quadratic `x ↦ (a / 2) ‖x‖² + c` is strictly convex on every convex set in a
-strictly convex real normed space. -/
+/-- For $`0 < a`, the quadratic $`x \mapsto (a / 2) \|x\|^2 + c` is strictly convex on every convex
+set in a strictly convex real normed space. -/
 theorem strictConvexOn_mul_norm_sq_add {s : Set E} (hs : Convex ℝ s) {a : ℝ} (ha : 0 < a)
     (c : ℝ) : StrictConvexOn ℝ s fun x : E ↦ a / 2 * ‖x‖ ^ 2 + c := by
   have h := (strictConvexOn_norm_rpow (E := E) one_lt_two).subset (subset_univ s) hs
@@ -108,9 +114,9 @@ theorem strictConvexOn_mul_norm_sq_add {s : Set E} (hs : Convex ℝ s) {a : ℝ}
   simp only [Real.rpow_two, smul_eq_mul] at key ⊢
   linarith
 
-/-- **Strict triangle inequality for series.** In a strictly convex real normed space, if the
-norms of a family `f` are summable and two of its terms `f i`, `f j` do not lie on a common ray,
-then the norm of the sum is strictly smaller than the sum of the norms. -/
+/-- *Strict triangle inequality for series.* In a strictly convex real normed space, if the norms of
+a family {lean}`f` are summable and two of its terms {lean}`f i`, {lean}`f j` do not lie on a common
+ray, then the norm of the sum is strictly smaller than the sum of the norms. -/
 theorem norm_tsum_lt_tsum_norm_of_not_sameRay {ι : Type*} {f : ι → E}
     (hf : Summable fun i ↦ ‖f i‖) {i j : ι} (hij : ¬SameRay ℝ (f i) (f j)) :
     ‖∑' k, f k‖ < ∑' k, ‖f k‖ := by

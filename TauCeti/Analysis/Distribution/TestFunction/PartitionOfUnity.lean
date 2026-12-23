@@ -10,62 +10,67 @@ public import TauCeti.Analysis.Distribution.TestFunction.Basic
 import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
 import TauCeti.Analysis.Calculus.ContDiff.Cutoff
 import TauCeti.Analysis.Distribution.TestFunction.Postcomp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite localization of test functions
 
 A test function is a finite sum of tests subordinate to any open cover of its support
-(`TestFunction.exists_sum_subordinate`). For a finite cover with a distinguished open set `Z`,
-one can separate the piece supported in `Z`
-(`TestFunction.exists_add_sum_eq_of_tsupport_subset_biUnion_union`). Consequently, an additive
-map on test functions that vanishes locally vanishes globally, even without continuity
-(`AddMonoidHom.eq_zero_of_locally_vanishing`).
+({forward}`TestFunction.exists_sum_subordinate`). For a finite cover with a distinguished open set
+$`Z`, one can separate the piece supported in $`Z`
+({forward}`TestFunction.exists_add_sum_eq_of_tsupport_subset_biUnion_union`). Consequently, an
+additive map on test functions that vanishes locally vanishes globally, even without continuity
+({forward}`AddMonoidHom.eq_zero_of_locally_vanishing`).
 
 ## Choosing cutoffs
 
-Given a neighbourhood `W` of the support of a test `φ`, one can choose a cutoff equal to one
-near its support whose own support still has `W` as a neighbourhood
-(`TestFunction.exists_cutoff_of_mem_nhdsSet_tsupport`). Two tests on `Ω` of possibly different
-orders have a common cutoff of any order equal to one near the union of their supports
-(`TestFunction.exists_eventually_eq_one_nhdsSet_tsupport_union`). A family of tests on different
-open sets admits a family of cutoffs equal to one on the respective supports
-(`TestFunction.exists_forall_eq_one_of_mem_tsupport`). Iterating, it admits nested families of
-cutoffs, each equal to one near the support of the previous one
-(`TestFunction.exists_nested_cutoffs`). These results hold in infinite dimension because every
-test function is then zero (`TestFunction.eq_zero_of_not_finiteDimensional`).
+Given a neighbourhood $`W` of the support of a test $`\varphi`, one can choose a cutoff equal to one
+near its support whose own support still has $`W` as a neighbourhood
+({forward}`TestFunction.exists_cutoff_of_mem_nhdsSet_tsupport`). Two tests on $`\Omega` of possibly
+different orders have a common cutoff of any order equal to one near the union of their supports
+({forward}`TestFunction.exists_eventually_eq_one_nhdsSet_tsupport_union`). A family of tests on
+different open sets admits a family of cutoffs equal to one on the respective supports
+({forward}`TestFunction.exists_forall_eq_one_of_mem_tsupport`). Iterating, it admits nested families
+of cutoffs, each equal to one near the support of the previous one
+({forward}`TestFunction.exists_nested_cutoffs`). These results hold in infinite dimension because
+every test function is then zero ({name}`TestFunction.eq_zero_of_not_finiteDimensional`).
 
-In finite dimension, let `K ⊆ Ω` be compact and `W` any neighbourhood of `K`. The following
-constructions give tests on `Ω` supported in `W`, even when `W` extends outside `Ω`.
+In finite dimension, let $`K \subseteq \Omega` be compact and $`W` any neighbourhood of $`K`. The
+following constructions give tests on $`\Omega` supported in $`W`, even when $`W` extends outside
+$`\Omega`.
 
-* `TestFunction.exists_cutoff_tsupport_subset` gives a real cutoff with values in `[0, 1]` equal
-  to one near `K`. For values in a normed real space with `1`, use
-  `TestFunction.exists_eventually_eq_one_tsupport_subset`.
-* For a singleton, `TestFunction.exists_tsupport_subset_apply_eq` prescribes the value at the
-  point. `TestFunction.exists_eqOn_one_tsupport_subset` gives an open neighbourhood of the point
-  on which the cutoff is one.
+* {forward}`TestFunction.exists_cutoff_tsupport_subset` gives a real cutoff with values in $`[0, 1]`
+  equal to one near $`K`. For values in a normed real space with $`1`, use
+  {forward}`TestFunction.exists_eventually_eq_one_tsupport_subset`.
+* For a singleton, {forward}`TestFunction.exists_tsupport_subset_apply_eq` prescribes the value at
+  the point. {forward}`TestFunction.exists_eqOn_one_tsupport_subset` gives an open neighbourhood of
+  the point on which the cutoff is one.
 
 ## Dividing and multiplying tests
 
-If `φ` is nonzero and `C^n` at each point of the closed support of a test `ψ`, there is a test
-`g` of the same order with `ψ = φ g` pointwise
-(`TestFunction.exists_eq_mul_of_tsupport_subset_support`). The proof takes `g = ψ / φ`.
-This quotient vanishes locally off the support of `ψ`, so no regularity of `φ` is needed there
-(`ContDiff.mul_inv_of_forall_notMem_tsupport`). If `φ` is
-itself a test function and `φ x ≠ 0`, applying this to a cutoff supported where `φ` is nonzero
-gives a test-function multiple of `φ` equal to one near `x`
-(`TestFunction.exists_eventually_eq_one_and_mul_eq`).
+If $`\varphi` is nonzero and $`C^n` at each point of the closed support of a test $`\psi`, there is
+a test $`g` of the same order with $`\psi = \varphi g` pointwise
+({forward}`TestFunction.exists_eq_mul_of_tsupport_subset_support`). The proof takes
+$`g = \psi / \varphi`. This quotient vanishes locally off the support of $`\psi`, so no regularity
+of $`\varphi` is needed there ({name}`ContDiff.mul_inv_of_forall_notMem_tsupport`). If $`\varphi` is
+itself a test function and $`\varphi x \ne 0`, applying this to a cutoff supported where $`\varphi`
+is nonzero gives a test-function multiple of $`\varphi` equal to one near $`x`
+({forward}`TestFunction.exists_eventually_eq_one_and_mul_eq`).
 
-Multiplication by a `C^n` scalar function `χ : E → 𝕜` whose closed support meets `Ω` only inside
-an open set `U` sends tests on `Ω` to tests on `U`. This is `TestFunction.cutoffCLM`, a continuous
-`𝕜`-linear map `𝓓^{n}(Ω, F) →L[𝕜] 𝓓^{n}(U, F)` for the LF topologies. It is used to glue
+Multiplication by a $`C^n` scalar function $`\chi : E \to \mathbb{k}` whose closed support meets
+$`\Omega` only inside an open set $`U` sends tests on $`\Omega` to tests on $`U`. This is
+{forward}`TestFunction.cutoffCLM`, a continuous $`\mathbb{k}`-linear map from
+$`\mathcal{D}^{n}(\Omega, F)` to $`\mathcal{D}^{n}(U, F)` for the LF topologies. It is used to glue
 distributions and currents defined on the members of an open cover.
 
 The decomposition multiplies by a finite smooth partition of unity on the compact support
-(`IsCompact.exists_contDiff_tsupport_subset_finset_sum_eq_one`, built from Mathlib's
-`SmoothPartitionOfUnity.exists_isSubordinate`), and the cutoff packages
-`IsCompact.exists_contDiff_cutoff` as a test function. This is the partition-of-unity localization
-of distributions described in Hörmander, *The Analysis of Linear Partial Differential Operators I*,
-§2.2 (Localization).
+({name}`IsCompact.exists_contDiff_tsupport_subset_finset_sum_eq_one`, built from Mathlib's
+{name (scope := "Mathlib.Geometry.Manifold.PartitionOfUnity")}`SmoothPartitionOfUnity.exists_isSubordinate`),
+and the cutoff packages {name}`IsCompact.exists_contDiff_cutoff` as a test function. This is the
+partition-of-unity localization of distributions described in Hörmander, _The Analysis of Linear
+Partial Differential Operators I_, §2.2 (Localization).
 -/
 
 public section
@@ -82,9 +87,10 @@ variable {𝕜 E F : Type*} [NormedField 𝕜] [NormedAlgebra ℝ 𝕜]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedSpace 𝕜 F]
   {Ω U : Opens E} {n : ℕ∞} {χ : E → 𝕜}
 
-/-- Multiplication `φ ↦ χ φ` by a `C^n` function `χ` whose topological support meets `Ω` only
-inside `U`, as a continuous `𝕜`-linear map from tests on `Ω` to tests on `U`. When `U = Ω`,
-this agrees with Mathlib's `TestFunction.smulLeftCLM`. -/
+/-- Multiplication $`\varphi \mapsto \chi \varphi` by a $`C^n` function {lean}`χ` whose topological
+support meets {lean}`Ω` only inside {lean}`U`, as a continuous {lean}`𝕜`-linear map from tests on
+{lean}`Ω` to tests on {lean}`U`. When $`U = \Omega`, this agrees with Mathlib's
+{name}`TestFunction.smulLeftCLM`. -/
 noncomputable def cutoffCLM (hχ : ContDiff ℝ n χ) (hχU : tsupport χ ∩ Ω ⊆ U) :
     𝓓^{n}(Ω, F) →L[𝕜] 𝓓^{n}(U, F) :=
   letI : NontriviallyNormedField 𝕜 :=
@@ -176,9 +182,9 @@ theorem exists_sum_subordinate (φ : 𝓓^{n}(Ω, F)) {ι : Type*} (U : ι → S
     simpa [ψ, norm_smul, abs_of_nonneg (hχ0 i x)] using
       mul_le_of_le_one_left (norm_nonneg (φ x)) hle
 
-/-- A test function supported in `(⋃ i ∈ t, U i) ∪ Z`, for finitely many open sets `U i` and an
-open set `Z`, is the sum of a test function supported in `Z` and test functions supported in the
-`U i`. -/
+/-- A test function supported in {lean}`(⋃ i ∈ t, U i) ∪ Z`, for finitely many open sets $`U(i)` and
+an open set {lean}`Z`, is the sum of a test function supported in {lean}`Z` and test functions
+supported in the $`U(i)`. -/
 theorem exists_add_sum_eq_of_tsupport_subset_biUnion_union (φ : 𝓓^{n}(Ω, F)) {ι : Type*}
     {t : Finset ι} {U : ι → Set E} (hU : ∀ i ∈ t, IsOpen (U i)) {Z : Set E} (hZ : IsOpen Z)
     (hφ : tsupport φ ⊆ (⋃ i ∈ t, U i) ∪ Z) :
@@ -211,8 +217,9 @@ section FiniteDimensional
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] {Ω : Opens E} {n : ℕ∞}
 
-/-- A compact subset `K` of the domain has a test function with values in `[0, 1]`, equal to one
-on a neighbourhood of `K`, whose topological support lies in a given neighbourhood `W` of `K`. -/
+/-- A compact subset {lean}`K` of the domain has a test function with values in $`[0, 1]`, equal to
+one on a neighbourhood of {lean}`K`, whose topological support lies in a given neighbourhood
+{lean}`W` of {lean}`K`. -/
 theorem exists_cutoff_tsupport_subset {K W : Set E} (hK : IsCompact K) (hKW : W ∈ 𝓝ˢ K)
     (hKΩ : K ⊆ Ω) :
     ∃ χ : 𝓓^{n}(Ω, ℝ), (∀ x, χ x ∈ Icc 0 1) ∧ (∀ᶠ x in 𝓝ˢ K, χ x = 1) ∧ tsupport χ ⊆ W := by
@@ -223,9 +230,9 @@ theorem exists_cutoff_tsupport_subset {K W : Set E} (hK : IsCompact K) (hKW : W 
   exact ⟨fun x ↦ hχ01 ⟨x, rfl⟩, subset_interior_iff_mem_nhdsSet.1 hχ1,
     hχW.trans (inter_subset_left.trans interior_subset)⟩
 
-/-- A compact subset `K` of the domain has a test function valued in any normed real vector space
-with `1`, equal to one on a neighbourhood of `K`, whose topological support lies in a given
-neighbourhood `W` of `K`. -/
+/-- A compact subset {lean}`K` of the domain has a test function valued in any normed real vector
+space with $`1`, equal to one on a neighbourhood of {lean}`K`, whose topological support lies in a
+given neighbourhood {lean}`W` of {lean}`K`. -/
 theorem exists_eventually_eq_one_tsupport_subset {𝕜 : Type*} [NormedAddCommGroup 𝕜]
     [NormedSpace ℝ 𝕜] [One 𝕜] {K W : Set E} (hK : IsCompact K) (hKW : W ∈ 𝓝ˢ K) (hKΩ : K ⊆ Ω) :
     ∃ χ : 𝓓^{n}(Ω, 𝕜), (∀ᶠ x in 𝓝ˢ K, χ x = 1) ∧ tsupport χ ⊆ W := by
@@ -234,7 +241,7 @@ theorem exists_eventually_eq_one_tsupport_subset {𝕜 : Type*} [NormedAddCommGr
   exact ⟨postcompCLM L χ, hχ1.mono fun x hx ↦ by simp [L, hx],
     (tsupport_postcompCLM_subset L χ).trans hχW⟩
 
-/-- Every compact subset of the domain has a test function with values in `[0, 1]` that is equal
+/-- Every compact subset of the domain has a test function with values in $`[0, 1]` that is equal
 to one on a neighbourhood of it. -/
 theorem exists_eventually_eq_one {K : Set E} (hK : IsCompact K) (hKΩ : K ⊆ Ω) :
     ∃ χ : 𝓓^{n}(Ω, ℝ), (∀ᶠ x in 𝓝ˢ K, χ x = 1) ∧ ∀ x, χ x ∈ Icc 0 1 := by
@@ -247,8 +254,8 @@ theorem exists_eventually_eq_one_nhds {x : E} (hx : x ∈ Ω) :
   (exists_eventually_eq_one isCompact_singleton (singleton_subset_iff.2 hx)).imp fun _ h ↦ by
     simpa only [nhdsSet_singleton] using h.1
 
-/-- Every point `x` of the domain has a test function equal to one on an open neighbourhood
-`B ≤ Ω` of `x`. -/
+/-- Every point {lean}`x` of the domain has a test function equal to one on an open neighbourhood
+$`B \le \Omega` of {lean}`x`. -/
 theorem exists_opens_le_forall_eq_one {x : E} (hx : x ∈ Ω) :
     ∃ (χ : 𝓓^{n}(Ω, ℝ)) (B : Opens E), B ≤ Ω ∧ x ∈ B ∧ ∀ y ∈ B, χ y = 1 := by
   obtain ⟨χ, hχ⟩ := exists_eventually_eq_one_nhds (n := n) hx
@@ -265,8 +272,8 @@ theorem exists_tsupport_subset_apply_eq {x : E} {s : Set E} (hs : s ∈ 𝓝 x) 
   exact ⟨postcompCLM L χ, (tsupport_postcompCLM_subset L χ).trans hχs,
     by simp [L, hχ.self_of_nhdsSet x rfl]⟩
 
-/-- Every point `x` of the domain has a test function equal to one on an open neighbourhood of `x`
-and supported in a given neighbourhood of `x`. -/
+/-- Every point {lean}`x` of the domain has a test function equal to one on an open neighbourhood of
+{lean}`x` and supported in a given neighbourhood of {lean}`x`. -/
 theorem exists_eqOn_one_tsupport_subset {𝕜 : Type*} [NormedAddCommGroup 𝕜] [NormedSpace ℝ 𝕜]
     [One 𝕜] {x : E} {U : Set E} (hU : U ∈ 𝓝 x) (hx : x ∈ Ω) :
     ∃ χ : 𝓓^{n}(Ω, 𝕜), ∃ V, IsOpen V ∧ x ∈ V ∧ EqOn χ 1 V ∧ tsupport χ ⊆ U := by
@@ -317,9 +324,9 @@ section SupportCutoffs
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] {Ω : Opens E} {n : ℕ∞}
 
-/-- A test function `φ` has a real cutoff of any order, equal to one near its support and
-taking values in `[0, 1]`. Any given neighbourhood `W` of the support of `φ` can be kept as a
-neighbourhood of the support of the cutoff, so cutoffs can be nested. -/
+/-- A test function {lean}`φ` has a real cutoff of any order, equal to one near its support and
+taking values in $`[0, 1]`. Any given neighbourhood {lean}`W` of the support of {lean}`φ` can be
+kept as a neighbourhood of the support of the cutoff, so cutoffs can be nested. -/
 theorem exists_cutoff_of_mem_nhdsSet_tsupport {m : ℕ∞} (φ : 𝓓^{m}(Ω, F)) {W : Set E}
     (hW : W ∈ 𝓝ˢ (tsupport φ)) :
     ∃ χ : 𝓓^{n}(Ω, ℝ), (∀ x, χ x ∈ Icc 0 1) ∧ (∀ᶠ x in 𝓝ˢ (tsupport φ), χ x = 1) ∧
@@ -331,8 +338,8 @@ theorem exists_cutoff_of_mem_nhdsSet_tsupport {m : ℕ∞} (φ : 𝓓^{m}(Ω, F)
     exact ⟨χ, hχ01, hχ1, subset_interior_iff_mem_nhdsSet.1 hχW⟩
   · exact ⟨0, by simp [eq_zero_of_not_finiteDimensional φ hE]⟩
 
-/-- Two test functions of arbitrary orders on `Ω` have a common cutoff of any order equal to one
-on a neighbourhood of the union of their supports. -/
+/-- Two test functions of arbitrary orders on {lean}`Ω` have a common cutoff of any order equal to
+one on a neighbourhood of the union of their supports. -/
 theorem exists_eventually_eq_one_nhdsSet_tsupport_union {G : Type*} [NormedAddCommGroup G]
     [NormedSpace ℝ G] {m₁ m₂ : ℕ∞} (φ : 𝓓^{m₁}(Ω, F)) (ψ : 𝓓^{m₂}(Ω, G)) :
     ∃ χ : 𝓓^{n}(Ω, ℝ), ∀ᶠ x in 𝓝ˢ (tsupport φ ∪ tsupport ψ), χ x = 1 := by
@@ -343,8 +350,8 @@ theorem exists_eventually_eq_one_nhdsSet_tsupport_union {G : Type*} [NormedAddCo
   · exact ⟨0, by
       simp [eq_zero_of_not_finiteDimensional φ hE, eq_zero_of_not_finiteDimensional ψ hE]⟩
 
-/-- A family of test functions `ψᵢ` on open sets `Ωᵢ` has cutoff test functions `χᵢ` on `Ωᵢ` equal
-to one on the supports of the `ψᵢ`. -/
+/-- A family of test functions $`\psi_i` on open sets $`\Omega_i` has cutoff test functions
+$`\chi_i` on $`\Omega_i` equal to one on the supports of the $`\psi_i`. -/
 theorem exists_forall_eq_one_of_mem_tsupport {ι : Type*} {Ω : ι → Opens E} {m : ℕ∞}
     (ψ : ∀ i, 𝓓^{m}(Ω i, F)) :
     ∃ χ : ∀ i, 𝓓^{n}(Ω i, ℝ), ∀ i, ∀ y ∈ tsupport (ψ i), χ i y = 1 := by
@@ -352,9 +359,10 @@ theorem exists_forall_eq_one_of_mem_tsupport {ι : Type*} {Ω : ι → Opens E} 
     (ψ i).exists_cutoff_of_mem_nhdsSet_tsupport (n := n) Filter.univ_mem
   exact ⟨χ, fun i ↦ (hχ i).self_of_nhdsSet⟩
 
-/-- A family of test functions `φᵢ` on open sets `Ωᵢ` has nested cutoff test functions on `Ωᵢ`:
-`ψᵢ` equal to one near the support of `φᵢ`, `ψ₁ᵢ` equal to one near the support of `ψᵢ`, and
-`θᵢ` equal to one on the support of `ψ₁ᵢ`. -/
+/-- A family of test functions $`\varphi_i` on open sets $`\Omega_i` has nested cutoff test
+functions on $`\Omega_i`: $`\psi_i` equal to one near the support of $`\varphi_i`, $`\psi_{1i}`
+equal to one near the support of $`\psi_i`, and $`\theta_i` equal to one on the support of
+$`\psi_{1i}`. -/
 theorem exists_nested_cutoffs {ι : Type*} {Ω : ι → Opens E} {m : ℕ∞} (φ : ∀ i, 𝓓^{m}(Ω i, F)) :
     ∃ ψ ψ₁ θ : ∀ i, 𝓓^{n}(Ω i, ℝ), (∀ i, ∀ᶠ y in 𝓝ˢ (tsupport (φ i)), ψ i y = 1) ∧
       (∀ i, ∀ᶠ y in 𝓝ˢ (tsupport (ψ i)), ψ₁ i y = 1) ∧ ∀ i, ∀ y ∈ tsupport (ψ₁ i), θ i y = 1 := by
@@ -364,8 +372,8 @@ theorem exists_nested_cutoffs {ι : Type*} {Ω : ι → Opens E} {m : ℕ∞} (�
   obtain ⟨θ, hθ⟩ := exists_forall_eq_one_of_mem_tsupport (n := n) ψ₁
   exact ⟨ψ, ψ₁, θ, hψ, hψ₁, hθ⟩
 
-/-- A test function `ψ` is a test-function multiple of any function `φ` that is nonzero and
-`C^n` at each point of the closed support of `ψ`. -/
+/-- A test function {lean}`ψ` is a test-function multiple of any function {lean}`φ` that is nonzero
+and $`C^n` at each point of the closed support of {lean}`ψ`. -/
 theorem exists_eq_mul_of_tsupport_subset_support {𝕜 : Type*} [NormedField 𝕜] [NormedAlgebra ℝ 𝕜]
     {φ : E → 𝕜} {ψ : 𝓓^{n}(Ω, 𝕜)} (hφ : ∀ y ∈ tsupport ψ, ContDiffAt ℝ n φ y)
     (h : tsupport ψ ⊆ Function.support φ) :
@@ -377,7 +385,8 @@ theorem exists_eq_mul_of_tsupport_subset_support {𝕜 : Type*} [NormedField �
     (mul_div_cancel_of_imp' (a := ψ y) (b := φ y) fun hy ↦
       image_eq_zero_of_notMem_tsupport (hzero y hy)).symm
 
-/-- A test function `χ` nonzero at `x` has a test-function multiple equal to one near `x`. -/
+/-- A test function {lean}`χ` nonzero at {lean}`x` has a test-function multiple equal to one near
+{lean}`x`. -/
 theorem exists_eventually_eq_one_and_mul_eq {𝕜 : Type*} [NormedField 𝕜] [NormedAlgebra ℝ 𝕜]
     {χ : 𝓓^{n}(Ω, 𝕜)} {x : E} (hχx : χ x ≠ 0) :
     ∃ ρ h : 𝓓^{n}(Ω, 𝕜), (∀ᶠ y in 𝓝 x, ρ y = 1) ∧ ∀ y, h y * χ y = ρ y := by

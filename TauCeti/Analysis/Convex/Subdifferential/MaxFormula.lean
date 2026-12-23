@@ -16,48 +16,56 @@ import TauCeti.Analysis.Convex.LocalUpperBound
 import TauCeti.Analysis.Convex.Subdifferential.Nonempty
 import TauCeti.Topology.Algebra.Module.AddSMul
 import TauCeti.Topology.Instances.EReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The max formula
 
-Let `f : E → EReal` have convex real epigraph on a real topological vector space `E` (addition and
-scalar multiplication continuous), and let `f x ≠ ⊥` and `f` be bounded above by a real number near
-`x`, for instance because `f` is finite and continuous at `x`. Then the directional derivative
-`d ↦ dirDeriv f x d` is a real-valued sublinear function bounded above near `0`, and for every
-direction `d` it is the largest value `u d` over the continuous linear subgradients `u` of `f` at
-`x`: the *max formula*. The supremum is attained by a Hahn–Banach extension of
-`t • d ↦ t * dirDeriv f x d` dominated by `dirDeriv f x`.
+Let {forward_lean (ns := TauCeti)}`f : E → EReal` have convex real epigraph on a real topological
+vector space $`E` (addition and scalar multiplication continuous), and let $`f x \ne \bot` and $`f`
+be bounded above by a real number near $`x`, for instance because $`f` is finite and continuous at
+$`x`. Then the directional derivative $`d \mapsto \operatorname{dirDeriv}(f, x, d)` is a real-valued
+sublinear function bounded above near $`0`, and for every direction $`d` it is the largest value
+$`u(d)` over the continuous linear subgradients $`u` of $`f` at $`x`: the _max formula_. The
+supremum is attained by a Hahn–Banach extension of
+$`t \cdot d \mapsto t \cdot \operatorname{dirDeriv}(f, x, d)` dominated by
+{forward_lean (ns := TauCeti)}`dirDeriv f x`.
 
-In finite dimension a convex function is bounded above by a real number near every interior point
-of its effective domain, so the max formula holds at every such point where `f` is not `⊥`. On a
-finite-dimensional inner product space it is restated for the inner product, through the
-correspondence of `TauCeti.Analysis.Convex.Subdifferential.InnerProduct` between the subgradients
-for the evaluation pairing and those for `innerₗ E`.
+In finite dimension a convex function is bounded above by a real number near every interior point of
+its effective domain, so the max formula holds at every such point where $`f` is not
+{lean}`(⊥ : EReal)`. On a finite-dimensional inner product space it is restated for the inner
+product, through the correspondence of
+{module}`TauCeti.Analysis.Convex.Subdifferential.InnerProduct` between the subgradients for the
+evaluation pairing and those for {name}`innerₗ` on $`E`.
 
 ## Main results
 
-* `TauCeti.dirDeriv_ne_top_of_eventually_le`: if `f` is bounded above near `x` and `f x ≠ ⊥`,
-  no directional derivative at `x` is `⊤`.
-* `Convex.dirDeriv_ne_bot_of_eventually_le`: if a convex `f` is bounded above near `x` and
-  `f x ≠ ⊥`, no directional derivative at `x` is `⊥`.
-* `Convex.dirDeriv_eq_bot_of_eventually_le_of_eq_bot`: if a convex `f` is bounded above near `x`
-  and `f x = ⊥`, every directional derivative at `x` is `⊥`.
-* `Convex.dirDeriv_add_le_of_eventually_le`: if a convex `f` is bounded above near `x`, its
-  directional derivative at `x` is subadditive in the direction.
-* `TauCeti.isGreatest_dirDeriv_of_eventually_le`: the max formula under a local upper bound.
-* `TauCeti.isGreatest_dirDeriv`: the max formula at a point of continuity where `f` is finite.
-* `TauCeti.isGreatest_dirDeriv_of_mem_interior`: the max formula at an interior point of the
-  domain in finite dimension, for the evaluation pairing.
-* `TauCeti.isGreatest_dirDeriv_innerₗ_of_mem_interior`: the max formula at an interior point of
-  the domain in finite dimension, for the inner product.
+* {forward}`TauCeti.dirDeriv_ne_top_of_eventually_le`: if $`f` is bounded above near $`x` and
+  $`f x \ne \bot`, no directional derivative at $`x` is {lean}`(⊤ : EReal)`.
+* {forward}`Convex.dirDeriv_ne_bot_of_eventually_le`: if a convex $`f` is bounded above near $`x`
+  and $`f x \ne \bot`, no directional derivative at $`x` is {lean}`(⊥ : EReal)`.
+* {forward}`Convex.dirDeriv_eq_bot_of_eventually_le_of_eq_bot`: if a convex $`f` is bounded above
+  near $`x` and $`f x = \bot`, every directional derivative at $`x` is {lean}`(⊥ : EReal)`.
+* {forward}`Convex.dirDeriv_add_le_of_eventually_le`: if a convex $`f` is bounded above near $`x`,
+  its directional derivative at $`x` is subadditive in the direction.
+* {forward}`TauCeti.isGreatest_dirDeriv_of_eventually_le`: the max formula under a local upper
+  bound.
+* {forward}`TauCeti.isGreatest_dirDeriv`: the max formula at a point of continuity where $`f` is
+  finite.
+* {forward}`TauCeti.isGreatest_dirDeriv_of_mem_interior`: the max formula at an interior point of
+  the domain in finite dimension, for the evaluation pairing.
+* {forward}`TauCeti.isGreatest_dirDeriv_innerₗ_of_mem_interior`: the max formula at an interior
+  point of the domain in finite dimension, for the inner product.
 
 ## References
 
-* J. M. Borwein and J. D. Vanderwerff, *Convex Functions*, Cambridge University Press, 2010,
+* J. M. Borwein and J. D. Vanderwerff, _Convex Functions_, Cambridge University Press, 2010,
   Theorem 4.1.10, p. 131.
 * H. H. Bauschke and P. L. Combettes, *Convex Analysis and Monotone Operator Theory in Hilbert
   Spaces*, 2nd ed., Springer, 2017, Theorem 17.18, p. 296.
-* J. M. Borwein and A. S. Lewis, *Convex Analysis and Nonlinear Optimization*, 2nd ed.,
+* J. M. Borwein and A. S. Lewis, _Convex Analysis and Nonlinear Optimization_, 2nd ed.,
   Springer, 2006, Theorem 3.1.8, p. 36.
 -/
 
@@ -69,8 +77,8 @@ namespace TauCeti
 
 variable {E : Type*} {f : E → EReal} {x : E}
 
-/-- If `f` is bounded above by a real number near `x` and `f x ≠ ⊥`, then no directional
-derivative of `f` at `x` is `⊤`. No convexity is needed. -/
+/-- If {lean}`f` is bounded above by a real number near {lean}`x` and {lean}`f x ≠ ⊥`, then no
+directional derivative of {lean}`f` at {lean}`x` is {lean}`(⊤ : EReal)`. No convexity is needed. -/
 theorem dirDeriv_ne_top_of_eventually_le [AddZeroClass E] [SMulWithZero ℝ E] [TopologicalSpace E]
     [SeparatelyContinuousAdd E] [ContinuousSMul ℝ E] (hxb : f x ≠ ⊥) {M : ℝ}
     (hM : ∀ᶠ y in 𝓝 x, f y ≤ M) (d : E) : dirDeriv f x d ≠ ⊤ := by
@@ -89,21 +97,22 @@ section TopologicalVectorSpace
 variable [AddCommGroup E] [Module ℝ E] [TopologicalSpace E] [ContinuousAdd E] [ContinuousSMul ℝ E]
 
 /-- A real vector space with continuous addition and scalar multiplication is a topological
-additive group: negation is scalar multiplication by `-1`. -/
+additive group: negation is scalar multiplication by $`-1`. -/
 local instance : IsTopologicalAddGroup E := { toContinuousNeg := .of_continuousConstSMul ℝ E }
 
-/-- If a function with convex real epigraph is bounded above by a real number near `x` and
-`f x ≠ ⊥`, no directional derivative at `x` is `⊥`: each is at least `u d` for a continuous linear
-subgradient `u`. -/
+/-- If a function with convex real epigraph is bounded above by a real number near {lean}`x` and
+{lean}`f x ≠ ⊥`, no directional derivative at {lean}`x` is {lean}`(⊥ : EReal)`: each is at least
+$`u(d)` for a continuous linear subgradient $`u`. -/
 theorem _root_.Convex.dirDeriv_ne_bot_of_eventually_le (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2})
     (hxb : f x ≠ ⊥) {M : ℝ} (hM : ∀ᶠ y in 𝓝 x, f y ≤ M) (d : E) : dirDeriv f x d ≠ ⊥ := by
   obtain ⟨u, hu⟩ := nonempty_subdifferential_of_eventually_le hf hxb hM
   exact ne_bot_of_le_ne_bot (EReal.coe_ne_bot _)
     ((mem_subdifferential_iff_forall_le_dirDeriv _).1 hu d)
 
-/-- If a function with convex real epigraph is bounded above by a real number near `x` and takes
-the value `⊥` at `x`, every directional derivative at `x` is `⊥`: the function is `⊥` at the
-midpoint of `x` and any nearby point. -/
+/-- If a function with convex real epigraph is bounded above by a real number near {lean}`x` and
+takes the value {lean}`(⊥ : EReal)` at {lean}`x`, every directional derivative at {lean}`x` is
+{lean}`(⊥ : EReal)`: the function is {lean}`(⊥ : EReal)` at the midpoint of {lean}`x` and any nearby
+point. -/
 theorem _root_.Convex.dirDeriv_eq_bot_of_eventually_le_of_eq_bot
     (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2}) {M : ℝ} (hM : ∀ᶠ y in 𝓝 x, f y ≤ M)
     (hxb : f x = ⊥) (d : E) : dirDeriv f x d = ⊥ := by
@@ -117,9 +126,9 @@ theorem _root_.Convex.dirDeriv_eq_bot_of_eventually_le_of_eq_bot
   refine le_bot_iff.1 ((dirDeriv_le (half_pos ht)).trans_eq ?_)
   rw [hmid, hxb, EReal.bot_sub, EReal.coe_mul_bot_of_pos (inv_pos.2 (half_pos ht))]
 
-/-- If a function with convex real epigraph is bounded above by a real number near `x`, its
-directional derivative at `x` is subadditive in the direction:
-`dirDeriv f x (d + e) ≤ dirDeriv f x d + dirDeriv f x e`. -/
+/-- If a function with convex real epigraph is bounded above by a real number near {lean}`x`, its
+directional derivative at {lean}`x` is subadditive in the direction:
+{lean}`dirDeriv f x (d + e) ≤ dirDeriv f x d + dirDeriv f x e`. -/
 theorem _root_.Convex.dirDeriv_add_le_of_eventually_le (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2})
     {M : ℝ} (hM : ∀ᶠ y in 𝓝 x, f y ≤ M) (d e : E) :
     dirDeriv f x (d + e) ≤ dirDeriv f x d + dirDeriv f x e := by
@@ -162,10 +171,11 @@ theorem _root_.Convex.dirDeriv_add_le_of_eventually_le (hf : Convex ℝ {p : E �
           (2 * t)⁻¹ * ((f (x + (2 * t) • e)).toReal - r) := by
         ring
 
-/-- **The max formula under a local upper bound.** Let `f : E → EReal` have convex real epigraph
-on a real topological vector space, with `f x ≠ ⊥` and `f` bounded above by a real number near
-`x`. Then for every direction `d`, the directional derivative `dirDeriv f x d` is the greatest
-value of `u d` over the continuous linear subgradients `u` of `f` at `x`. -/
+/-- *The max formula under a local upper bound.* Let {lean}`f : E → EReal` have convex real epigraph
+on a real topological vector space, with {lean}`f x ≠ ⊥` and {lean}`f` bounded above by a real
+number near {lean}`x`. Then for every direction {lean}`d`, the directional derivative
+{lean}`dirDeriv f x d` is the greatest value of $`u(d)` over the continuous linear subgradients $`u`
+of {lean}`f` at {lean}`x`. -/
 theorem isGreatest_dirDeriv_of_eventually_le (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2})
     (hxb : f x ≠ ⊥) {M : ℝ} (hM : ∀ᶠ y in 𝓝 x, f y ≤ M) (d : E) :
     IsGreatest ((fun u : StrongDual ℝ E => (u d : EReal)) ''
@@ -199,10 +209,11 @@ theorem isGreatest_dirDeriv_of_eventually_le (hf : Convex ℝ {p : E × ℝ | f 
     simpa only [LinearMap.flip_apply, topDualPairing_apply] using
       (mem_subdifferential_iff_forall_le_dirDeriv _).1 hw d
 
-/-- **The max formula.** Let `f : E → EReal` have convex real epigraph on a real topological
-vector space, and let `f` be finite and continuous at `x`. Then for every direction `d`, the
-directional derivative `dirDeriv f x d` is the greatest value of `u d` over the continuous linear
-subgradients `u` of `f` at `x`; in particular the subdifferential is nonempty. -/
+/-- *The max formula.* Let {lean}`f : E → EReal` have convex real epigraph on a real topological
+vector space, and let {lean}`f` be finite and continuous at {lean}`x`. Then for every direction
+{lean}`d`, the directional derivative {lean}`dirDeriv f x d` is the greatest value of $`u(d)` over
+the continuous linear subgradients $`u` of {lean}`f` at {lean}`x`; in particular the subdifferential
+is nonempty. -/
 theorem isGreatest_dirDeriv (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2}) (hxb : f x ≠ ⊥)
     (hx : f x ≠ ⊤) (hc : ContinuousAt f x) (d : E) :
     IsGreatest ((fun u : StrongDual ℝ E => (u d : EReal)) ''
@@ -216,11 +227,11 @@ section Normed
 
 variable [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- **The max formula at an interior point of the domain.** Let `f : E → EReal` have convex real
-epigraph on a finite-dimensional real normed space, and let `x` be an interior point of its
-effective domain with `f x ≠ ⊥`. Then for every direction `d`, the directional derivative
-`dirDeriv f x d` is the greatest value of `u d` over the continuous linear subgradients `u` of `f`
-at `x`; in particular the subdifferential is nonempty. -/
+/-- *The max formula at an interior point of the domain.* Let {lean}`f : E → EReal` have convex real
+epigraph on a finite-dimensional real normed space, and let {lean}`x` be an interior point of its
+effective domain with {lean}`f x ≠ ⊥`. Then for every direction {lean}`d`, the directional
+derivative {lean}`dirDeriv f x d` is the greatest value of $`u(d)` over the continuous linear
+subgradients $`u` of {lean}`f` at {lean}`x`; in particular the subdifferential is nonempty. -/
 theorem isGreatest_dirDeriv_of_mem_interior (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2})
     (hxb : f x ≠ ⊥) (hx : x ∈ interior {x | f x ≠ ⊤}) (d : E) :
     IsGreatest ((fun u : StrongDual ℝ E => (u d : EReal)) ''
@@ -236,11 +247,12 @@ open InnerProductSpace RealInnerProductSpace
 
 variable [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- **The max formula at an interior point of the domain, for the inner product.** Let
-`f : E → EReal` have convex real epigraph on a finite-dimensional real inner product space, and let
-`x` be an interior point of its effective domain with `f x ≠ ⊥`. Then for every direction `d`, the
-directional derivative `dirDeriv f x d` is the greatest value of `⟪d, y⟫` over the subgradients `y`
-of `f` at `x` for the inner product. -/
+/-- *The max formula at an interior point of the domain, for the inner product.* Let
+{lean}`f : E → EReal` have convex real epigraph on a finite-dimensional real inner product space,
+and let {lean}`x` be an interior point of its effective domain with {lean}`f x ≠ ⊥`. Then for every
+direction {lean}`d`, the directional derivative {lean}`dirDeriv f x d` is the greatest value of
+$`\langle d, y \rangle` over the subgradients $`y` of {lean}`f` at {lean}`x` for the inner product.
+-/
 theorem isGreatest_dirDeriv_innerₗ_of_mem_interior (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2})
     (hxb : f x ≠ ⊥) (hx : x ∈ interior {x | f x ≠ ⊤}) (d : E) :
     IsGreatest ((fun y : E => (⟪d, y⟫ : EReal)) '' subdifferential (innerₗ E) f x)

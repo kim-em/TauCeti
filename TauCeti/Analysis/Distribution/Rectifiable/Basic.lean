@@ -14,61 +14,69 @@ import TauCeti.Analysis.InnerProductSpace.ExteriorPower.Basic
 import TauCeti.Analysis.InnerProductSpace.Orthonormal.Alternating
 import TauCeti.Analysis.InnerProductSpace.Orthonormal.Family
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Currents of oriented sets with multiplicity
 
-Let `V` be a finite-dimensional real inner product space with its normalized `k`-dimensional
-Hausdorff measure `μHE[k]`, and let `Ω` be an open subset of `V`. A *multiplicity* `θ : V → ℝ`
-and a field of *orientation frames* `τ : V → Fin k → V`, orthonormal wherever `θ` does not vanish,
-define the `k`-current on `Ω`
+Let $`V` be a finite-dimensional real inner product space with its normalized $`k`-dimensional
+Hausdorff measure $`\mu\mathrm{HE}[k]`, and let $`\Omega` be an open subset of $`V`. A
+_multiplicity_ $`\theta : V \to \mathbb{R}` and a field of _orientation frames_
+$`\tau : V \to \operatorname{Fin}(k) \to V`, orthonormal wherever $`\theta` does not vanish, define
+the $`k`-current on $`\Omega`
 
-`frameCurrent θ τ ω = ∫ θ(x) ω_x(τ(x)) dμHE[k](x)`
+$`\operatorname{frameCurrent}(\theta, \tau, \omega) = \int \theta(x)\, \omega_x(\tau(x))\, d\mu\mathrm{HE}[k](x)`
 
-(`Distribution.frameCurrent`), integrating a test `k`-form over the set where `θ ≠ 0`, weighted by
-`θ`, in the orientation of the frames. When the set where `θ ≠ 0` is countably `k`-rectifiable, `θ`
-is integer-valued and the frames span its approximate tangent planes, these are the
-integer-rectifiable currents of Federer and Fleming
-(`TauCeti.Analysis.Distribution.Rectifiable.Integer.Basic`). Pairing with a frame is the evaluation
-of forms at the simple unit `k`-vector
-`τ₁ ∧ ⋯ ∧ τₖ`, so this is the current `θ μHE[k] ∧ ξ` with orientation `ξ = τ₁ ∧ ⋯ ∧ τₖ`.
+({forward}`Distribution.frameCurrent`), integrating a test $`k`-form over the set where
+$`\theta \ne 0`, weighted by $`\theta`, in the orientation of the frames. When the set where
+$`\theta \ne 0` is countably $`k`-rectifiable, $`\theta` is integer-valued and the frames span its
+approximate tangent planes, these are the integer-rectifiable currents of Federer and Fleming
+({module -checked}`TauCeti.Analysis.Distribution.Rectifiable.Integer.Basic`). Pairing with a frame
+is the evaluation of forms at the simple unit $`k`-vector $`\tau_1 \land \cdots \land \tau_k`, so
+this is the current $`\theta\, \mu\mathrm{HE}[k] \land \xi` with orientation
+$`\xi = \tau_1 \land \cdots \land \tau_k`.
 
-The current is the integral of the field of `k`-vectors `x ↦ θ(x) τ₁(x) ∧ ⋯ ∧ τₖ(x)` against
-`μHE[k]`, paired with forms by `exteriorPower.formVectorPairing`, through Mathlib's
-`TestFunction.integralAgainstBilinCLM`; it is defined to be zero when this field is not locally
-integrable on `Ω`. It is so when `θ` is locally integrable on `Ω` and the
-frames are measurable (`Distribution.frameCurrent_apply`), since a form of norm at most one takes
-values of absolute value at most one on orthonormal frames.
+The current is the integral of the field of $`k`-vectors
+$`x \mapsto \theta(x) \tau_1(x) \land \cdots \land \tau_k(x)` against $`\mu\mathrm{HE}[k]`, paired
+with forms by {name}`exteriorPower.formVectorPairing`, through Mathlib's
+{name}`TestFunction.integralAgainstBilinCLM`; it is defined to be zero when this field is not
+locally integrable on $`\Omega`. It is so when $`\theta` is locally integrable on $`\Omega` and the
+frames are measurable ({forward}`Distribution.frameCurrent_apply`), since a form of norm at most one
+takes values of absolute value at most one on orthonormal frames.
 
-The current only depends on the pointwise products `θ(x) ω_x(τ(x))` on `Ω`, up to null sets
-(`Distribution.frameCurrent_eq_of_ae`). In particular it is additive in the multiplicity
-(`Distribution.frameCurrent_eq_add_of_ae`), changes sign with it
-(`Distribution.frameCurrent_neg`), and a change of orthonormal frame within the same plane
-multiplies the multiplicity by the determinant `±1` of the change
-(`Distribution.frameCurrent_eq_det_inner_mul`): the frames enter only through the orientations of
-the planes they span. Its local mass on a set `U` is at most `∫_U |θ| dμHE[k]`
-(`Distribution.localMass_frameCurrent_le`), so the current has locally finite mass
-(`Distribution.hasLocallyFiniteMass_frameCurrent`).
+The current only depends on the pointwise products $`\theta(x) \omega_x(\tau(x))` on $`\Omega`, up
+to null sets ({forward}`Distribution.frameCurrent_eq_of_ae`). In particular it is additive in the
+multiplicity ({forward}`Distribution.frameCurrent_eq_add_of_ae`), changes sign with it
+({forward}`Distribution.frameCurrent_neg`), and a change of orthonormal frame within the same plane
+multiplies the multiplicity by the determinant $`\pm1` of the change
+({forward}`Distribution.frameCurrent_eq_det_inner_mul`): the frames enter only through the
+orientations of the planes they span. Its local mass on a set $`U` is at most
+$`\int_U |\theta| \, d\mu\mathrm{HE}[k]` ({forward}`Distribution.localMass_frameCurrent_le`), so the
+current has locally finite mass ({forward}`Distribution.hasLocallyFiniteMass_frameCurrent`).
 
 ## Main declarations
 
-* `Distribution.frameCurrent θ τ`: the current `ω ↦ ∫ θ(x) ω_x(τ(x)) dμHE[k](x)`.
-* `Distribution.frameCurrent_apply`: its value on a test form, for locally integrable `θ`.
-* `Distribution.frameCurrent_indicator_one_apply`: for multiplicity one on a set, the integral of
-  the form over the set.
-* `Distribution.frameCurrent_eq_of_ae`: data with almost everywhere equal pairings have the same
-  current.
-* `Distribution.frameCurrent_eq_add_of_ae`, `Distribution.frameCurrent_neg`: linearity in the
-  multiplicity.
-* `Distribution.frameCurrent_eq_det_inner_mul`: changing the frames within the same planes.
-* `Distribution.localMass_frameCurrent_le`, `Distribution.hasLocallyFiniteMass_frameCurrent`: the
-  mass bound.
+* $`\operatorname{frameCurrent}(\theta, \tau)`: the current
+  $`\omega \mapsto \int \theta(x)\, \omega_x(\tau(x))\, d\mu\mathrm{HE}[k](x)`.
+* {forward}`Distribution.frameCurrent_apply`: its value on a test form, for locally integrable
+  $`\theta`.
+* {forward}`Distribution.frameCurrent_indicator_one_apply`: for multiplicity one on a set, the
+  integral of the form over the set.
+* {forward}`Distribution.frameCurrent_eq_of_ae`: data with almost everywhere equal pairings have the
+  same current.
+* {forward}`Distribution.frameCurrent_eq_add_of_ae`, {forward}`Distribution.frameCurrent_neg`:
+  linearity in the multiplicity.
+* {forward}`Distribution.frameCurrent_eq_det_inner_mul`: changing the frames within the same planes.
+* {forward}`Distribution.localMass_frameCurrent_le`,
+  {forward}`Distribution.hasLocallyFiniteMass_frameCurrent`: the mass bound.
 
 ## References
 
-* H. Federer, *Geometric Measure Theory*, §4.1.28 (rectifiable currents).
-* L. Simon, *Introduction to Geometric Measure Theory*, Chapter 6, §3 (integer multiplicity
-  rectifiable currents `τ(M, θ, ξ)`).
+* H. Federer, _Geometric Measure Theory_, §4.1.28 (rectifiable currents).
+* L. Simon, _Introduction to Geometric Measure Theory_, Chapter 6, §3 (integer multiplicity
+  rectifiable currents $`\tau(M, \theta, \xi)`).
 -/
 
 public section
@@ -83,8 +91,8 @@ namespace Distribution
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   [MeasurableSpace V] [BorelSpace V] {Ω : Opens V} {n : ℕ∞} {k : ℕ}
 
-/-- The field of `k`-vectors whose integral against `μHE[k]` is the frame current: at `x` it is
-`θ(x) τ₁(x) ∧ ⋯ ∧ τₖ(x)`. -/
+/-- The field of {lean}`k`-vectors whose integral against $`\mu\mathrm{HE}[k]` is the frame current:
+at {lean}`x` it is $`\theta(x) \tau_1(x) \land \cdots \land \tau_k(x)`. -/
 def frameDensity (θ : V → ℝ) (τ : V → Fin k → V) (x : V) : ⋀[ℝ]^k V :=
   θ x • ιMulti ℝ k (τ x)
 
@@ -93,16 +101,18 @@ theorem frameDensity_apply (θ : V → ℝ) (τ : V → Fin k → V) (x : V) :
     frameDensity θ τ x = θ x • ιMulti ℝ k (τ x) :=
   (rfl)
 
-/-- The **current of an oriented set with multiplicity**: the `k`-current on `Ω` sending a test
-`k`-form `ω` to `∫ θ(x) ω_x(τ(x)) dμHE[k](x)`, for a multiplicity `θ` and orientation frames `τ`.
-It is zero by convention when the field of `k`-vectors `x ↦ θ(x) τ₁(x) ∧ ⋯ ∧ τₖ(x)` is not locally
-integrable on `Ω`; for locally integrable `θ` and measurable orthonormal frames, see
-`Distribution.frameCurrent_apply`. -/
+/-- The *current of an oriented set with multiplicity*: the {lean}`k`-current on {lean}`Ω` sending a
+test {lean}`k`-form $`\omega` to $`\int \theta(x)\, \omega_x(\tau(x))\, d\mu\mathrm{HE}[k](x)`, for
+a multiplicity {lean}`θ` and orientation frames {lean}`τ`. It is zero by convention when the field
+of {lean}`k`-vectors $`x \mapsto \theta(x) \tau_1(x) \land \cdots \land \tau_k(x)` is not locally
+integrable on {lean}`Ω`; for locally integrable {lean}`θ` and measurable orthonormal frames, see
+{forward}`Distribution.frameCurrent_apply`. -/
 def frameCurrent (θ : V → ℝ) (τ : V → Fin k → V) : 𝓓^{n}(Ω, V [⋀^Fin k]→L[ℝ] ℝ) →L[ℝ] ℝ :=
   integralAgainstBilinCLM formVectorPairing μHE[k] (frameDensity θ τ)
 
-/-- The frame current is the integral of the frame density against `μHE[k]`, paired with forms by
-`exteriorPower.formVectorPairing`; it is zero when the density is not locally integrable on `Ω`. -/
+/-- The frame current is the integral of the frame density against $`\mu\mathrm{HE}[k]`, paired with
+forms by {name}`exteriorPower.formVectorPairing`; it is zero when the density is not locally
+integrable on {lean}`Ω`. -/
 theorem frameCurrent_def (θ : V → ℝ) (τ : V → Fin k → V) :
     (frameCurrent θ τ : 𝓓^{n}(Ω, V [⋀^Fin k]→L[ℝ] ℝ) →L[ℝ] ℝ) =
       integralAgainstBilinCLM formVectorPairing μHE[k] (frameDensity θ τ) :=
@@ -115,7 +125,7 @@ theorem formVectorPairing_frameDensity (θ : V → ℝ) (τ : V → Fin k → V)
   simp [frameDensity]
 
 omit [MeasurableSpace V] [BorelSpace V] in
-/-- At an orthonormal frame the wedge has norm one, so the density has norm at most `|θ|`. -/
+/-- At an orthonormal frame the wedge has norm one, so the density has norm at most $`|\theta|`. -/
 theorem norm_frameDensity_le {θ : V → ℝ} {τ : V → Fin k → V} {x : V}
     (hx : θ x ≠ 0 → Orthonormal ℝ (τ x)) : ‖frameDensity θ τ x‖ ≤ ‖θ x‖ := by
   by_cases hθ : θ x = 0
@@ -123,7 +133,7 @@ theorem norm_frameDensity_le {θ : V → ℝ} {τ : V → Fin k → V} {x : V}
   · simp [frameDensity, norm_smul, (hx hθ).norm_ιMulti]
 
 omit [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] in
-/-- At an orthonormal frame, `|θ(x) φ(τ(x))| ≤ |θ(x)| ‖φ‖`. -/
+/-- At an orthonormal frame, $`|\theta(x) \varphi(\tau(x))| \le |\theta(x)| \|\varphi\|`. -/
 private theorem norm_mul_apply_le {θ : V → ℝ} {τ : V → Fin k → V} {x : V}
     (hx : θ x ≠ 0 → Orthonormal ℝ (τ x)) (φ : V [⋀^Fin k]→L[ℝ] ℝ) :
     ‖θ x * φ (τ x)‖ ≤ ‖θ x‖ * ‖φ‖ := by
@@ -133,9 +143,9 @@ private theorem norm_mul_apply_le {θ : V → ℝ} {τ : V → Fin k → V} {x :
   gcongr
   simpa [(hx hθ).1] using φ.le_opNorm (τ x)
 
-/-- For a multiplicity locally integrable on `Ω` and measurable frames, orthonormal where the
-multiplicity does not vanish, the field of `k`-vectors defining the frame current is locally
-integrable on `Ω`. -/
+/-- For a multiplicity locally integrable on {lean}`Ω` and measurable frames, orthonormal where the
+multiplicity does not vanish, the field of {lean}`k`-vectors defining the frame current is locally
+integrable on {lean}`Ω`. -/
 theorem locallyIntegrableOn_frameDensity {θ : V → ℝ} {τ : V → Fin k → V}
     (hθ : LocallyIntegrableOn θ Ω μHE[k]) (hτ : Measurable τ)
     (hτo : ∀ x, θ x ≠ 0 → Orthonormal ℝ (τ x)) :
@@ -146,8 +156,8 @@ theorem locallyIntegrableOn_frameDensity {θ : V → ℝ} {τ : V → Fin k → 
   exact (exteriorPower.ιMulti ℝ k (M := V)).toMultilinearMap.continuous_of_finiteDimensional
     |>.comp_aestronglyMeasurable hτ.aestronglyMeasurable
 
-/-- The value of the frame current on a test form, for a multiplicity locally integrable on `Ω`
-and measurable frames, orthonormal where the multiplicity does not vanish. -/
+/-- The value of the frame current on a test form, for a multiplicity locally integrable on
+{lean}`Ω` and measurable frames, orthonormal where the multiplicity does not vanish. -/
 theorem frameCurrent_apply {θ : V → ℝ} {τ : V → Fin k → V} (hθ : LocallyIntegrableOn θ Ω μHE[k])
     (hτ : Measurable τ) (hτo : ∀ x, θ x ≠ 0 → Orthonormal ℝ (τ x))
     (ω : 𝓓^{n}(Ω, V [⋀^Fin k]→L[ℝ] ℝ)) :
@@ -155,8 +165,9 @@ theorem frameCurrent_apply {θ : V → ℝ} {τ : V → Fin k → V} (hθ : Loca
   simp [frameCurrent, integralAgainstBilinCLM_eq_integral
     (locallyIntegrableOn_frameDensity hθ hτ hτo)]
 
-/-- The frame current of the multiplicity one on a measurable set `S` integrates a test form over
-`S`: its value on `ω` is `∫_S ω_x(τ(x)) dμHE[k](x)`, for measurable frames orthonormal on `S`. -/
+/-- The frame current of the multiplicity one on a measurable set {lean}`S` integrates a test form
+over {lean}`S`: its value on {lean}`ω` is $`\int_S \omega_x(\tau(x))\, d\mu\mathrm{HE}[k](x)`, for
+measurable frames orthonormal on {lean}`S`. -/
 theorem frameCurrent_indicator_one_apply {S : Set V} (hS : MeasurableSet S)
     (hSi : LocallyIntegrableOn (S.indicator (1 : V → ℝ)) Ω μHE[k]) {τ : V → Fin k → V}
     (hτ : Measurable τ) (hτo : ∀ x ∈ S, Orthonormal ℝ (τ x))
@@ -176,9 +187,9 @@ theorem integrable_frameCurrent_integrand {θ : V → ℝ} {τ : V → Fin k →
   simpa using ω.integrable_bilin formVectorPairing
     (locallyIntegrableOn_frameDensity hθ hτ hτo)
 
-/-- **Additivity in the multiplicity.** If the pairing of `(θ, τ)` is almost everywhere on `Ω` the
-sum of the pairings of `(θ₁, τ₁)` and `(θ₂, τ₂)`, the frame current of `(θ, τ)` is the sum of the
-other two. -/
+/-- *Additivity in the multiplicity.* If the pairing of $`(\theta, \tau)` is almost everywhere on
+{lean}`Ω` the sum of the pairings of $`(\theta_1, \tau_1)` and $`(\theta_2, \tau_2)`, the frame
+current of $`(\theta, \tau)` is the sum of the other two. -/
 theorem frameCurrent_eq_add_of_ae {θ θ₁ θ₂ : V → ℝ} {τ τ₁ τ₂ : V → Fin k → V}
     (hθ : LocallyIntegrableOn θ Ω μHE[k]) (hτ : Measurable τ)
     (hτo : ∀ x, θ x ≠ 0 → Orthonormal ℝ (τ x)) (hθ₁ : LocallyIntegrableOn θ₁ Ω μHE[k])
@@ -255,9 +266,9 @@ theorem frameCurrent_smul (θ : V → ℝ) (τ : V → Fin k → V) (a : ℝ) :
       simpa only [hd, locallyIntegrableOn_smul_iff, ha, false_or] using h
     simp [frameCurrent, integralAgainstBilinCLM_eq_zero h, integralAgainstBilinCLM_eq_zero h']
 
-/-- **The frame current depends only on the pairings on `Ω`.** If the pairings
-`θ(x) ω(τ(x))` and `θ'(x) ω(τ'(x))` agree for almost every `x ∈ Ω` and every form `ω`, the two
-frame currents agree. -/
+/-- *The frame current depends only on the pairings on {lean}`Ω`.* If the pairings
+$`\theta(x) \omega(\tau(x))` and $`\theta'(x) \omega(\tau'(x))` agree for almost every
+$`x \in \Omega` and every form $`\omega`, the two frame currents agree. -/
 theorem frameCurrent_eq_of_ae {θ θ' : V → ℝ} {τ τ' : V → Fin k → V}
     (hθ : LocallyIntegrableOn θ Ω μHE[k]) (hτ : Measurable τ)
     (hτo : ∀ x, θ x ≠ 0 → Orthonormal ℝ (τ x)) (hθ' : LocallyIntegrableOn θ' Ω μHE[k])
@@ -268,11 +279,12 @@ theorem frameCurrent_eq_of_ae {θ θ' : V → ℝ} {τ τ' : V → Fin k → V}
     locallyIntegrableOn_zero hτ' (fun _ h ↦ absurd rfl h)
     (h.mono fun x hx hxΩ ω ↦ by simp [hx hxΩ ω])
 
-/-- **Change of frame within the same planes.** If, wherever `θ` does not vanish, the orthonormal
-frame `τ' x` lies in the plane spanned by the orthonormal frame `τ x`, the frame current of
-`(θ, τ')` is that of `(det (⟪τ i, τ' j⟫) θ, τ)`. The determinant is `±1`
-(`Orthonormal.det_inner_eq_one_or_eq_neg_one`), so the current only depends on the orientations of
-the planes spanned by the frames. -/
+/-- *Change of frame within the same planes.* If, wherever {lean}`θ` does not vanish, the
+orthonormal frame $`\tau' x` lies in the plane spanned by the orthonormal frame $`\tau x`, the frame
+current of $`(\theta, \tau')` is that of
+$`(\det(\langle \tau(i), \tau'(j) \rangle)\, \theta, \tau)`. The determinant is $`\pm1`
+({name}`Orthonormal.det_inner_eq_one_or_eq_neg_one`), so the current only depends on the
+orientations of the planes spanned by the frames. -/
 theorem frameCurrent_eq_det_inner_mul {θ : V → ℝ} {τ τ' : V → Fin k → V}
     (hθ : LocallyIntegrableOn θ Ω μHE[k]) (hτ : Measurable τ)
     (hτo : ∀ x, θ x ≠ 0 → Orthonormal ℝ (τ x)) (hτ' : Measurable τ')
@@ -297,8 +309,9 @@ theorem frameCurrent_eq_det_inner_mul {θ : V → ℝ} {τ τ' : V → Fin k →
     rw [hω]
     ring
 
-/-- **The mass bound.** The local mass of the frame current on a set `U` is at most
-`∫_U |θ| dμHE[k]`, whenever the frames are orthonormal where `θ` does not vanish. -/
+/-- *The mass bound.* The local mass of the frame current on a set {lean}`U` is at most
+$`\int_U |\theta| \, d\mu\mathrm{HE}[k]`, whenever the frames are orthonormal where {lean}`θ` does
+not vanish. -/
 theorem localMass_frameCurrent_le {θ : V → ℝ} {τ : V → Fin k → V}
     (hτo : ∀ x, θ x ≠ 0 → Orthonormal ℝ (τ x)) (U : Set V) :
     localMass (frameCurrent θ τ : 𝓓^{n}(Ω, V [⋀^Fin k]→L[ℝ] ℝ) →L[ℝ] ℝ) U ≤
@@ -314,7 +327,7 @@ theorem localMass_frameCurrent_le {θ : V → ℝ} {τ : V → Fin k → V}
     · simp [image_eq_zero_of_notMem_tsupport fun hmem ↦ hx (hφU hmem)]
   · simp [frameCurrent, integralAgainstBilinCLM_eq_zero h]
 
-/-- **Locally finite mass.** For a multiplicity locally integrable on `Ω` and frames orthonormal
+/-- *Locally finite mass.* For a multiplicity locally integrable on {lean}`Ω` and frames orthonormal
 where it does not vanish, the frame current has locally finite mass. -/
 theorem hasLocallyFiniteMass_frameCurrent {θ : V → ℝ} {τ : V → Fin k → V}
     (hθ : LocallyIntegrableOn θ Ω μHE[k]) (hτo : ∀ x, θ x ≠ 0 → Orthonormal ℝ (τ x)) :

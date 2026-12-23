@@ -13,61 +13,66 @@ public import TauCeti.Algebra.BigOperators.Finset.PartialSum
 import Mathlib.Algebra.Order.Rearrangement
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import TauCeti.Analysis.Convex.Majorization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The convex hull of the permutation orbit of a vector
 
-For a vector `w : ι → R`, its *permutation orbit* is the set of rearrangements `w ∘ σ` of its
-coordinates, and the convex hull of this orbit is the permutohedron of `w`. This file records
-facts about this convex hull.
+For a vector $`w : \iota \to R`, its _permutation orbit_ is the set of rearrangements
+$`w \circ \sigma` of its coordinates, and the convex hull of this orbit is the permutohedron of
+$`w`. This file records facts about this convex hull.
 
 By Birkhoff's theorem every doubly stochastic matrix is a convex combination of permutation
-matrices, so the images `M *ᵥ w` of `w` under the doubly stochastic matrices `M` are exactly the
-convex hull of the permutation orbit of `w`. This is how the diagonal of a symmetric operator in an
+matrices, so the images $`M w` of $`w` under the doubly stochastic matrices $`M` are exactly the
+convex hull of the permutation orbit of $`w`. This is how the diagonal of a symmetric operator in an
 orthonormal basis enters the permutohedron of its spectrum.
 
-If the coordinates of `w : ι → ℝ` are pairwise at distance at least `γ ≥ 0`, then every point `c`
-of the convex hull of its permutation orbit satisfies the displacement estimate
+If the coordinates of $`w : \iota \to \mathbb{R}` are pairwise at distance at least $`\gamma \ge 0`,
+then every point $`c` of the convex hull of its permutation orbit satisfies the displacement
+estimate
 
-`(γ / √2) ‖w - c‖ ≤ ⟪w - c, w⟫`,
+$`(\gamma / \sqrt{2}) \|w - c\| \le \langle w - c, w \rangle`,
 
-with the Euclidean norm and inner product written as sums. For a single rearrangement `c = w ∘ σ`
-the right-hand side is `‖w - w ∘ σ‖² / 2`, and a nontrivial rearrangement moves at least two
-coordinates, each by at least `γ`, so `‖w - w ∘ σ‖ ≥ √2 γ`. The left side of the estimate is
-convex in `c` and the right side is affine, so the points where it holds form a convex set, and
-the estimate passes to the convex hull. The estimate is the convexity input to Davis's lower
-bound on the change of the eigenvalues of a symmetric operator.
+with the Euclidean norm and inner product written as sums. For a single rearrangement
+$`c = w \circ \sigma` the right-hand side is $`\|w - w \circ \sigma\|^2 / 2`, and a nontrivial
+rearrangement moves at least two coordinates, each by at least $`\gamma`, so
+$`\|w - w \circ \sigma\| \ge \sqrt{2} \gamma`. The left side of the estimate is convex in $`c` and
+the right side is affine, so the points where it holds form a convex set, and the estimate passes to
+the convex hull. The estimate is the convexity input to Davis's lower bound on the change of the
+eigenvalues of a symmetric operator.
 
-For real `w` listed in decreasing order, Rado's theorem identifies the convex hull with the
-tuples majorized by `w`: those whose decreasing rearrangement has prefix sums at most those of `w`
-and whose total sum is that of `w`. One direction is the rearrangement inequality. For the other,
+For real $`w` listed in decreasing order, Rado's theorem identifies the convex hull with the
+tuples majorized by $`w`: those whose decreasing rearrangement has prefix sums at most those of $`w`
+and whose total sum is that of $`w`. One direction is the rearrangement inequality. For the other,
 the convex hull is closed under Robin Hood transfers, each being a convex combination of a point
 and its image under a transposition, so the transfer closure theorem applies.
 
 ## Main results
 
-* `Matrix.mulVec_mem_convexHull_range_comp_perm`: if `M` is doubly stochastic, then `M *ᵥ w` lies
-  in the convex hull of the permutation orbit of `w`.
-* `Matrix.image_mulVec_doublyStochastic`: the images of `w` under the doubly stochastic matrices
-  are exactly the convex hull of the permutation orbit of `w`.
-* `Equiv.comp_mem_convexHull_range_comp_perm_iff`: reindexing along an equivalence carries the
-  convex hull of the permutation orbit of `w` onto that of the reindexed vector.
-* `Equiv.Perm.comp_perm_mem_convexHull_range_comp_perm_iff`: the convex hull of a permutation
-  orbit is permutation invariant.
-* `TauCeti.mul_sqrt_sum_sq_sub_le_sum_sub_mul_of_mem_convexHull`: the separated-coordinate
-  displacement estimate `(γ / √2) ‖w - c‖ ≤ ⟪w - c, w⟫`.
-* `TauCeti.mem_convexHull_range_comp_perm_iff`,
-  `TauCeti.mem_convexHull_range_comp_perm_iff_of_antitone`: Rado's theorem, the convex hull of
-  the permutation orbit of a decreasing `w` consists of the tuples majorized by `w`.
+* {forward}`Matrix.mulVec_mem_convexHull_range_comp_perm`: if $`M` is doubly stochastic, then
+  $`M w` lies in the convex hull of the permutation orbit of $`w`.
+* {forward}`Matrix.image_mulVec_doublyStochastic`: the images of $`w` under the doubly stochastic
+  matrices are exactly the convex hull of the permutation orbit of $`w`.
+* {forward}`Equiv.comp_mem_convexHull_range_comp_perm_iff`: reindexing along an equivalence carries
+  the convex hull of the permutation orbit of $`w` onto that of the reindexed vector.
+* {forward}`Equiv.Perm.comp_perm_mem_convexHull_range_comp_perm_iff`: the convex hull of a
+  permutation orbit is permutation invariant.
+* {forward}`TauCeti.mul_sqrt_sum_sq_sub_le_sum_sub_mul_of_mem_convexHull`: the separated-coordinate
+  displacement estimate $`(\gamma / \sqrt{2}) \|w - c\| \le \langle w - c, w \rangle`.
+* {forward}`TauCeti.mem_convexHull_range_comp_perm_iff`,
+  {forward}`TauCeti.mem_convexHull_range_comp_perm_iff_of_antitone`: Rado's theorem, the convex hull
+  of the permutation orbit of a decreasing $`w` consists of the tuples majorized by $`w`.
 
 ## References
 
-* C. Davis, *The rotation of eigenvectors by a perturbation*, J. Math. Anal. Appl. **6** (1963),
+* C. Davis, _The rotation of eigenvectors by a perturbation_, J. Math. Anal. Appl. *6* (1963),
   159–173; the displacement estimate serves the eigenvalue-change bound of Theorem 4.1.
 * A. W. Marshall, I. Olkin, B. C. Arnold, *Inequalities: Theory of Majorization and Its
   Applications*, 2nd ed., Springer (2011), Chapter 2 (doubly stochastic matrices and Birkhoff's
   theorem).
-* R. Rado, *An inequality*, J. London Math. Soc. **27** (1952), 1–6.
+* R. Rado, _An inequality_, J. London Math. Soc. *27* (1952), 1–6.
 -/
 
 public section
@@ -79,9 +84,9 @@ section Birkhoff
 variable {R ι : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R] [Fintype ι]
   [DecidableEq ι]
 
-/-- **Doubly stochastic images of a vector form its permutohedron.** The images `M *ᵥ w` of `w`
-under the doubly stochastic matrices `M` are exactly the convex hull of the rearrangements
-`w ∘ σ` of `w`. -/
+/-- *Doubly stochastic images of a vector form its permutohedron.* The images $`M w` of {lean}`w`
+under the doubly stochastic matrices $`M` are exactly the convex hull of the rearrangements
+$`w \circ \sigma` of {lean}`w`. -/
 theorem Matrix.image_mulVec_doublyStochastic (w : ι → R) :
     (fun M : Matrix ι ι R ↦ M *ᵥ w) '' doublyStochastic R ι =
       convexHull R (Set.range fun σ : Equiv.Perm ι ↦ w ∘ σ) := by
@@ -93,8 +98,8 @@ theorem Matrix.image_mulVec_doublyStochastic (w : ι → R) :
     ext; simp [permMatrix_mulVec, eq_comm]
   rw [doublyStochastic_eq_convexHull_permMatrix, hlin.image_convexHull, himage]
 
-/-- **Doubly stochastic images lie in the permutohedron.** If `M` is doubly stochastic, then
-`M *ᵥ w` lies in the convex hull of the rearrangements `w ∘ σ` of `w`. -/
+/-- *Doubly stochastic images lie in the permutohedron.* If {lean}`M` is doubly stochastic, then
+{lean}`M *ᵥ w` lies in the convex hull of the rearrangements $`w \circ \sigma` of {lean}`w`. -/
 theorem Matrix.mulVec_mem_convexHull_range_comp_perm {M : Matrix ι ι R}
     (hM : M ∈ doublyStochastic R ι) (w : ι → R) :
     M *ᵥ w ∈ convexHull R (Set.range fun σ : Equiv.Perm ι ↦ w ∘ σ) :=
@@ -102,8 +107,8 @@ theorem Matrix.mulVec_mem_convexHull_range_comp_perm {M : Matrix ι ι R}
 
 end Birkhoff
 
-/-- Precomposition with an equivalence `f : κ ≃ ι` maps the convex hull of the permutation orbit
-of `w` into that of `w ∘ f`. -/
+/-- Precomposition with an equivalence $`f : \kappa \simeq \iota` maps the convex hull of the
+permutation orbit of {lean}`w` into that of $`w \circ f`. -/
 private theorem comp_mem_convexHull_range_comp_perm {R ι κ : Type*} [Semiring R]
     [PartialOrder R] {w x : ι → R} (f : κ ≃ ι)
     (hx : x ∈ convexHull R (Set.range fun σ : Equiv.Perm ι ↦ w ∘ σ)) :
@@ -116,8 +121,9 @@ private theorem comp_mem_convexHull_range_comp_perm {R ι κ : Type*} [Semiring 
   rw [← LinearMap.image_convexHull]
   exact ⟨x, hx, rfl⟩
 
-/-- Reindexing along an equivalence `f : κ ≃ ι` carries the convex hull of the permutation orbit
-of `w` onto that of `w ∘ f`: `x ∘ f` lies in the latter exactly when `x` lies in the former. -/
+/-- Reindexing along an equivalence $`f : \kappa \simeq \iota` carries the convex hull of the
+permutation orbit of {lean}`w` onto that of $`w \circ f`: $`x \circ f` lies in the latter exactly
+when {lean}`x` lies in the former. -/
 @[simp]
 theorem Equiv.comp_mem_convexHull_range_comp_perm_iff {R ι κ : Type*} [Semiring R]
     [PartialOrder R] {w x : ι → R} (f : κ ≃ ι) :
@@ -126,8 +132,8 @@ theorem Equiv.comp_mem_convexHull_range_comp_perm_iff {R ι κ : Type*} [Semirin
   refine ⟨fun h ↦ ?_, comp_mem_convexHull_range_comp_perm f⟩
   simpa [Function.comp_assoc] using comp_mem_convexHull_range_comp_perm f.symm h
 
-/-- The convex hull of the permutation orbit of `w` is invariant under permutations of the
-coordinates: `x ∘ τ` lies in it exactly when `x` does. -/
+/-- The convex hull of the permutation orbit of {lean}`w` is invariant under permutations of the
+coordinates: $`x \circ \tau` lies in it exactly when {lean}`x` does. -/
 @[simp]
 theorem Equiv.Perm.comp_perm_mem_convexHull_range_comp_perm_iff {R ι : Type*} [Semiring R]
     [PartialOrder R] {w x : ι → R} (τ : Equiv.Perm ι) :
@@ -149,8 +155,9 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι]
 
-/-- For a single rearrangement `w ∘ σ` of a vector `w` with `γ`-separated coordinates, the
-displacement estimate `(γ / √2) ‖w - w ∘ σ‖ ≤ ⟪w - w ∘ σ, w⟫`. -/
+/-- For a single rearrangement $`w \circ \sigma` of a vector {lean}`w` with {lean}`γ`-separated
+coordinates, the displacement estimate
+$`(\gamma / \sqrt{2}) \|w - w \circ \sigma\| \le \langle w - w \circ \sigma, w \rangle`. -/
 private theorem mul_sqrt_sum_sq_sub_comp_le {w : ι → ℝ} {γ : ℝ} (hγ : 0 ≤ γ)
     (hw : Pairwise fun i j ↦ γ ≤ |w i - w j|) (σ : Equiv.Perm ι) :
     γ / √2 * √(∑ i, (w i - w (σ i)) ^ 2) ≤ ∑ i, (w i - w (σ i)) * w i := by
@@ -187,10 +194,11 @@ private theorem mul_sqrt_sum_sq_sub_comp_le {w : ι → ℝ} {γ : ℝ} (hγ : 0
   rw [mul_pow, div_pow, div_pow, Real.sq_sqrt zero_le_two, Real.sq_sqrt hQ0]
   nlinarith [mul_le_mul_of_nonneg_left h2 hQ0]
 
-/-- **Separated-coordinate displacement estimate.** Let `γ ≥ 0` and let the coordinates of
-`w : ι → ℝ` be pairwise at distance at least `γ`. If `c` lies in the convex hull of the
-rearrangements `w ∘ σ` of `w`, then `(γ / √2) ‖w - c‖ ≤ ⟪w - c, w⟫` for the Euclidean norm and
-inner product. -/
+/-- *Separated-coordinate displacement estimate.* Let $`\gamma \ge 0` and let the coordinates of
+$`w : \iota \to \mathbb{R}` be pairwise at distance at least {lean}`γ`. If {lean}`c` lies in the
+convex hull of the rearrangements $`w \circ \sigma` of {lean}`w`, then
+$`(\gamma / \sqrt{2}) \|w - c\| \le \langle w - c, w \rangle` for the Euclidean norm and inner
+product. -/
 theorem mul_sqrt_sum_sq_sub_le_sum_sub_mul_of_mem_convexHull {w c : ι → ℝ} {γ : ℝ}
     (hγ : 0 ≤ γ) (hw : Pairwise fun i j ↦ γ ≤ |w i - w j|)
     (hc : c ∈ convexHull ℝ (Set.range fun σ : Equiv.Perm ι ↦ w ∘ σ)) :
@@ -231,7 +239,8 @@ section Majorization
 
 variable {R : Type*} {n : ℕ}
 
-/-- Every point of the convex hull of the permutation orbit of `w` has the total sum of `w`. -/
+/-- Every point of the convex hull of the permutation orbit of {lean}`w` has the total sum of
+{lean}`w`. -/
 theorem sum_eq_of_mem_convexHull_range_comp_perm [Semiring R] [PartialOrder R] {w x : ι → R}
     (hx : x ∈ convexHull R (Set.range fun σ : Equiv.Perm ι ↦ w ∘ σ)) :
     ∑ i, x i = ∑ i, w i := by
@@ -242,8 +251,8 @@ theorem sum_eq_of_mem_convexHull_range_comp_perm [Semiring R] [PartialOrder R] {
     simp only [Set.mem_ofPred_eq] at hx hy ⊢
     simp [sum_add_distrib, ← mul_sum, hx, hy, ← add_mul, hab]
 
-/-- For antitone `w`, every point of the convex hull of the permutation orbit of `w` has prefix
-sums bounded by those of `w`. -/
+/-- For antitone {lean}`w`, every point of the convex hull of the permutation orbit of {lean}`w` has
+prefix sums bounded by those of {lean}`w`. -/
 theorem prefixSum_le_of_mem_convexHull_range_comp_perm [Semiring R] [LinearOrder R]
     [IsStrictOrderedRing R] [ExistsAddOfLE R] {w x : Fin n → R} (hw : Antitone w)
     (hx : x ∈ convexHull R (Set.range fun σ : Equiv.Perm (Fin n) ↦ w ∘ σ)) (k : ℕ) :
@@ -266,9 +275,10 @@ theorem prefixSum_le_of_mem_convexHull_range_comp_perm [Semiring R] [LinearOrder
           gcongr
       _ = prefixSum k w := by rw [← add_mul, hab, one_mul]
 
-/-- **Rado's theorem** for antitone tuples. For antitone `w` and `x`, the tuple `x` lies in the
-convex hull of the permutation orbit of `w` exactly when `x` is majorized by `w`: every prefix
-sum of `x` is at most the corresponding prefix sum of `w`, and the total sums agree. -/
+/-- *Rado's theorem* for antitone tuples. For antitone {lean}`w` and {lean}`x`, the tuple {lean}`x`
+lies in the convex hull of the permutation orbit of {lean}`w` exactly when {lean}`x` is majorized by
+{lean}`w`: every prefix sum of {lean}`x` is at most the corresponding prefix sum of {lean}`w`, and
+the total sums agree. -/
 theorem mem_convexHull_range_comp_perm_iff_of_antitone {w x : Fin n → ℝ} (hw : Antitone w)
     (hx : Antitone x) :
     x ∈ convexHull ℝ (Set.range fun σ : Equiv.Perm (Fin n) ↦ w ∘ σ) ↔
@@ -280,9 +290,10 @@ theorem mem_convexHull_range_comp_perm_iff_of_antitone {w x : Fin n → ℝ} (hw
   exact (convex_convexHull ℝ _).robinHood_mem hy
     ((Equiv.Perm.comp_perm_mem_convexHull_range_comp_perm_iff _).2 hy) hδ hδ'
 
-/-- **Rado's theorem.** For antitone `w`, a tuple `x` lies in the convex hull of the permutation
-orbit of `w` exactly when `x` is majorized by `w`: the prefix sums of the decreasing
-rearrangement of `x` are at most those of `w`, and the total sums agree. -/
+/-- *Rado's theorem.* For antitone {lean}`w`, a tuple {lean}`x` lies in the convex hull of the
+permutation orbit of {lean}`w` exactly when {lean}`x` is majorized by {lean}`w`: the prefix sums of
+the decreasing rearrangement of {lean}`x` are at most those of {lean}`w`, and the total sums agree.
+-/
 theorem mem_convexHull_range_comp_perm_iff {w x : Fin n → ℝ} (hw : Antitone w) :
     x ∈ convexHull ℝ (Set.range fun σ : Equiv.Perm (Fin n) ↦ w ∘ σ) ↔
       (∀ k, prefixSum k (x ∘ Tuple.sortDesc x) ≤ prefixSum k w) ∧ ∑ i, x i = ∑ i, w i := by

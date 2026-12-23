@@ -10,30 +10,31 @@ public import TauCeti.Analysis.Convex.Sequence.Envelope
 public import TauCeti.Data.EReal.Operations
 public import Mathlib.Analysis.Asymptotics.LinearGrowth
 
+set_option doc.verso true
+
 /-!
 # Asymptotic slopes of convex envelopes
 
 For an admissible height sequence whose finite domain is infinite, the lower limit of height
 divided by index equals the supremum of the finite unit slopes of its lower convex envelope.
 This is the geometric relation between coefficient growth and limiting Newton slopes.
-The supremum is taken in `EReal`, so unbounded slopes are included. At positive indices,
+The supremum is taken in {name}`EReal`, so unbounded slopes are included. At positive indices,
 missing heights remain infinite under division, and the value at index zero does not affect
 the limit.
 
-The key observation is that every slope strictly below the lower limit admits an affine
-minorant: a bound on the tail can be extended over the finitely many earlier heights by
-lowering the intercept. Conversely, an affine minorant bounds the lower limit from below.
-The envelope therefore preserves this lower limit. For a convex sequence on a half-line,
-height divided by index actually converges to its supremum of finite slopes. In particular, a
-nonnegative sequence vanishing at `0` with nonpositive lower linear growth has the horizontal ray
-`0` as its envelope. The growth API is Mathlib’s `LinearGrowth.linearGrowthInf`; no second growth
-invariant is defined.
+The key observation is that every slope strictly below the lower limit admits an affine minorant: a
+bound on the tail can be extended over the finitely many earlier heights by lowering the intercept.
+Conversely, an affine minorant bounds the lower limit from below. The envelope therefore preserves
+this lower limit. For a convex sequence on a half-line, height divided by index actually converges
+to its supremum of finite slopes. In particular, a nonnegative sequence vanishing at $`0` with
+nonpositive lower linear growth has the horizontal ray $`0` as its envelope. The growth API is
+Mathlib’s {name}`LinearGrowth.linearGrowthInf`; no second growth invariant is defined.
 
 ## References
 
-* N. Koblitz, *p-adic Numbers, p-adic Analysis, and Zeta-Functions*, second edition,
+* N. Koblitz, _p-adic Numbers, p-adic Analysis, and Zeta-Functions_, second edition,
   Chapter IV §§3–4.
-* M. Lazard, *Les zéros d'une fonction analytique d'une variable sur un corps valué complet*,
+* M. Lazard, _Les zéros d'une fonction analytique d'une variable sur un corps valué complet_,
   Publications Mathématiques de l'IHÉS 14 (1962), §1.
 -/
 
@@ -95,7 +96,7 @@ theorem exists_affine_le_of_lt_linearGrowthInf
   simpa only [WithTop.toEReal_coe, EReal.coe_mul, EReal.coe_natCast] using hn
 
 /-- A height sequence is admissible exactly when its lower linear growth is not negative
-infinity. Thus a vertical sequence is precisely one with lower linear growth `⊥`. -/
+infinity. Thus a vertical sequence is precisely one with lower linear growth {lean}`(⊥ : EReal)`. -/
 theorem isAdmissible_iff_bot_lt_linearGrowthInf :
     IsAdmissible a ↔ ⊥ < linearGrowthInf (fun n => (a n).toEReal) := by
   constructor
@@ -176,10 +177,10 @@ theorem linearGrowthInf_eq_iSup_unitSlope_lowerConvexEnvelope (ha : IsAdmissible
   exact (hh.isConvexSeq.tendsto_div_iSup_unitSlope
     (hinf.mono fun n hn => ne_top_of_le_ne_top hn (hh.le n))).liminf_eq
 
-/-- A nonnegative height sequence that vanishes at `0` and has nonpositive lower linear growth
+/-- A nonnegative height sequence that vanishes at $`0` and has nonpositive lower linear growth
 has the identically zero sequence as its lower convex envelope: an infinite horizontal ray. A
-convex minorant that is at most `0` at `0` and positive at `n` grows at least linearly with slope
-`g n / n` beyond `n`, which the growth bound forbids. -/
+convex minorant that is at most $`0` at $`0` and positive at $`n` grows at least linearly with slope
+$`g(n) / n` beyond $`n`, which the growth bound forbids. -/
 theorem isLowerConvexEnvelope_zero_of_linearGrowthInf_nonpos (h0 : a 0 = 0) (hnonneg : 0 ≤ a)
     (hgrowth : linearGrowthInf (fun n => (a n).toEReal) ≤ 0) :
     IsLowerConvexEnvelope a 0 := by

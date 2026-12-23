@@ -13,57 +13,69 @@ import TauCeti.Analysis.Calculus.IteratedFDeriv.Prod
 import TauCeti.Analysis.Distribution.TestFunction.Convergence
 import TauCeti.Analysis.Distribution.TestFunction.LineDeriv
 import TauCeti.Topology.Algebra.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor products and slices of test functions
 
-Let `Ω ⊆ E` and `O ⊆ D` be open subsets of real normed spaces and let `ψ` be a real test function
-on `O`. For a test function `φ` on `Ω`, the function `(x, t) ↦ ψ t • φ x` is a test function on
-`Ω × O`, supported in `tsupport φ ×ˢ tsupport ψ`. For fixed `ψ` this tensor product is continuous
-for the LF topologies (`TestFunction.prodSMulCLM`), with values in the test functions on any open
-set containing `Ω ×ˢ O`.
+Let $`\Omega \subseteq E` and $`O \subseteq D` be open subsets of real normed spaces and let $`\psi`
+be a real test function on $`O`. For a test function $`\varphi` on $`\Omega`, the function
+$`(x, t) \mapsto \psi t \cdot \varphi x` is a test function on $`\Omega \times O`, supported in
+$`\operatorname{tsupport}(\varphi) \times \operatorname{tsupport}(\psi)`. For fixed $`\psi` this
+tensor product is continuous for the LF topologies ({forward}`TestFunction.prodSMulCLM`), with
+values in the test functions on any open set containing {forward_lean}`Ω ×ˢ O`.
 
-Tensoring with a fixed profile in an extra variable turns tests on `Ω` into tests on a product
+Tensoring with a fixed profile in an extra variable turns tests on $`\Omega` into tests on a product
 without enlarging their support in the first factor. Composed with a pullback along a map of the
-form `(x, t) ↦ (Φ (x, t), t)`, it cuts off the pullback of a test form along a map `Φ` that is
-proper only on bounded slabs `Ω × [c, d]`.
+form $`(x, t) \mapsto (\Phi (x, t), t)`, it cuts off the pullback of a test form along a map $`\Phi`
+that is proper only on bounded slabs $`\Omega \times [c, d]`.
 
-Conversely, a test function `φ` on an open set `V ⊆ E × D` has slices `y ↦ φ (x, y)`, which are
-test functions on every open set `O ⊆ D` containing the second projection of `V`
-(`TestFunction.sliceRight`). Pairing the slices with a distribution on `O` is the first step of
-the tensor product of distributions.
+Conversely, a test function $`\varphi` on an open set $`V \subseteq E \times D` has slices
+$`y \mapsto \varphi (x, y)`, which are test functions on every open set $`O \subseteq D` containing
+the second projection of $`V` ({forward}`TestFunction.sliceRight`). Pairing the slices with a
+distribution on $`O` is the first step of the tensor product of distributions.
 
-For complex smooth functions `φ` supported in a compact set `K₁ ⊆ E` and `ψ` supported in a
-compact set `K₂ ⊆ D`, the tensor product `(x, y) ↦ φ x * ψ y` is a smooth function supported in
-`K₁ ×ˢ K₂` (`ContDiffMapSupportedIn.tensor`), bilinear in `φ` and `ψ`. Likewise, for complex test
-functions `φ` on `Ω` and `ψ` on `O` it is a test function on any open set containing `Ω ×ˢ O`
-(`TestFunction.tensor`). These are the tensor products of test functions against which Schwartz
-kernels are tested. On an open subset `W` of the `L^p` product `WithLp p (E × D)`, test functions
-`φ` on `Ω` and `ψ` on `O` supported close enough to a point of `W` have the product test function
-`(x, y) ↦ φ x * ψ y` on `W` (`TestFunction.exists_nhds_prod_cutoff`).
+For complex smooth functions $`\varphi` supported in a compact set $`K_1 \subseteq E` and $`\psi`
+supported in a compact set $`K_2 \subseteq D`, the tensor product
+$`(x, y) \mapsto \varphi(x) \cdot \psi(y)` is a smooth function supported in
+{forward_lean}`K₁ ×ˢ K₂` ({forward}`ContDiffMapSupportedIn.tensor`), bilinear in $`\varphi` and
+$`\psi`. Likewise, for complex test functions $`\varphi` on $`\Omega` and $`\psi` on $`O` it is a
+test function on any open set containing {forward_lean}`Ω ×ˢ O` ({forward}`TestFunction.tensor`).
+These are the tensor products of test functions against which Schwartz kernels are tested. On an
+open subset $`W` of the $`L^p` product {forward_lean}`WithLp p (E × D)`, test functions $`\varphi`
+on $`\Omega` and $`\psi` on $`O` supported close enough to a point of $`W` have the product test
+function $`(x, y) \mapsto \varphi(x) \cdot \psi(y)` on $`W`
+({forward}`TestFunction.exists_nhds_prod_cutoff`).
 
 ## Main declarations
 
-* `TestFunction.prodSMulCLM`: the continuous linear map `φ ↦ ((x, t) ↦ ψ t • φ x)`.
-* `TestFunction.prodSMulCLM_apply`: its values.
-* `TestFunction.tsupport_prodSMulCLM_subset`: its support lies in `tsupport φ ×ˢ tsupport ψ`.
-* `TestFunction.prodSMulCLM_add`, `TestFunction.prodSMulCLM_smul`: its linearity in `ψ`.
-* `TestFunction.lineDerivOp_prodSMulCLM`: the product rule for its directional derivatives.
-* `TestFunction.sliceRight`: the slice `y ↦ φ (x, y)` of a test function on a product, with its
-  support `TestFunction.tsupport_sliceRight_subset`, derivative bound
-  `TestFunction.norm_iteratedFDeriv_sliceRight_le`, derivatives
-  `TestFunction.sliceRight_lineDerivOp_zero_prod`, Laplacian
-  `TestFunction.laplacianCLM_sliceRight` and continuity in `x`
-  (`TestFunction.continuous_sliceRight`).
-* `TestFunction.tensor`: the tensor product `(x, y) ↦ φ x * ψ y` of complex test functions on
-  `Ω` and `O`, with `TestFunction.tensor_apply`, its support `TestFunction.tsupport_tensor_subset`
-  and its bilinearity. `TestFunction.postcompCLM_ofRealCLM_prodSMulCLM`: on real test functions it
-  is the complexification of `TestFunction.prodSMulCLM`.
-* `TestFunction.exists_nhds_prod_cutoff`: products of test functions supported near a point
-  of an open subset of `WithLp p (E × D)` are test functions on it.
-* `ContDiffMapSupportedIn.tensor`: the tensor product `(x, y) ↦ φ x * ψ y` of complex smooth
-  functions `φ`, `ψ` supported in compact sets `K₁`, `K₂`, supported in `K₁ ×ˢ K₂`, with
-  `ContDiffMapSupportedIn.tensor_apply` and its bilinearity.
+* {forward}`TestFunction.prodSMulCLM`: the continuous linear map
+  $`\varphi \mapsto ((x, t) \mapsto \psi t \cdot \varphi x)`.
+* {forward}`TestFunction.prodSMulCLM_apply`: its values.
+* {forward}`TestFunction.tsupport_prodSMulCLM_subset`: its support lies in
+  $`\operatorname{tsupport}(\varphi) \times \operatorname{tsupport}(\psi)`.
+* {forward}`TestFunction.prodSMulCLM_add`, {forward}`TestFunction.prodSMulCLM_smul`: its linearity
+  in $`\psi`.
+* {forward}`TestFunction.lineDerivOp_prodSMulCLM`: the product rule for its directional derivatives.
+* {forward}`TestFunction.sliceRight`: the slice $`y \mapsto \varphi (x, y)` of a test function on a
+  product, with its support {forward}`TestFunction.tsupport_sliceRight_subset`, derivative bound
+  {forward}`TestFunction.norm_iteratedFDeriv_sliceRight_le`, derivatives
+  {forward}`TestFunction.sliceRight_lineDerivOp_zero_prod`, Laplacian
+  {forward}`TestFunction.laplacianCLM_sliceRight` and continuity in $`x`
+  ({forward}`TestFunction.continuous_sliceRight`).
+* {forward}`TestFunction.tensor`: the tensor product $`(x, y) \mapsto \varphi(x) \cdot \psi(y)` of
+  complex test functions on $`\Omega` and $`O`, with {forward}`TestFunction.tensor_apply`, its
+  support {forward}`TestFunction.tsupport_tensor_subset` and its bilinearity.
+  {forward}`TestFunction.postcompCLM_ofRealCLM_prodSMulCLM`: on real test functions it is the
+  complexification of {forward}`TestFunction.prodSMulCLM`.
+* {forward}`TestFunction.exists_nhds_prod_cutoff`: products of test functions supported near a point
+  of an open subset of {forward_lean}`WithLp p (E × D)` are test functions on it.
+* {forward}`ContDiffMapSupportedIn.tensor`: the tensor product
+  $`(x, y) \mapsto \varphi(x) \cdot \psi(y)` of complex smooth functions $`\varphi`, $`\psi`
+  supported in compact sets $`K_1`, $`K_2`, supported in {forward_lean}`K₁ ×ˢ K₂`, with
+  {forward}`ContDiffMapSupportedIn.tensor_apply` and its bilinearity.
 -/
 
 public section
@@ -79,8 +91,8 @@ variable {E D F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup D] [NormedSpace ℝ D] [NormedAddCommGroup F] [NormedSpace ℝ F]
   {Ω : Opens E} {O : Opens D} {V : Opens (E × D)}
 
-/-- The tensor product with `ψ` of tests supported in a compact `K`, which is supported in
-`K ×ˢ tsupport ψ`. -/
+/-- The tensor product with {lean}`ψ` of tests supported in a compact {lean}`K`, which is supported
+in {lean}`K ×ˢ tsupport ψ`. -/
 private def prodSMulSupportedInCLM (ψ : 𝓓(O, ℝ)) (K : Compacts E) :
     𝓓_{K}(E, F) →L[ℝ]
       𝓓_{⟨(K : Set E) ×ˢ tsupport ψ, K.isCompact.prod ψ.hasCompactSupport⟩}(E × D, F) :=
@@ -112,9 +124,9 @@ private def prodSMulSupportedInCLM (ψ : 𝓓(O, ℝ)) (K : Compacts E) :
         ((ContDiffMapSupportedIn.norm_iteratedFDeriv_apply_le_seminorm_top ℝ).trans
           (Seminorm.le_finset_sup_apply (Finset.mem_range.2 (by omega)))) }
 
-/-- The **tensor product with a fixed test function** `ψ` on `O ⊆ D`: the continuous linear map
-sending a test function `φ` on `Ω` to the test function `(x, t) ↦ ψ t • φ x` on any open
-`V ⊇ Ω ×ˢ O`. -/
+/-- The *tensor product with a fixed test function* {lean}`ψ` on $`O \subseteq D`: the continuous
+linear map sending a test function $`\varphi` on {lean}`Ω` to the test function
+$`(x, t) \mapsto \psi t \cdot \varphi x` on any open {forward_lean}`V ⊇ Ω ×ˢ O`. -/
 def prodSMulCLM (ψ : 𝓓(O, ℝ)) (hV : (Ω : Set E) ×ˢ (O : Set D) ⊆ V) :
     𝓓(Ω, F) →L[ℝ] 𝓓(V, F) :=
   letI T (φ : 𝓓(Ω, F)) : 𝓓(V, F) :=
@@ -130,32 +142,33 @@ def prodSMulCLM (ψ : 𝓓(O, ℝ)) (hV : (Ω : Set E) ×ˢ (O : Set D) ⊆ V) :
 
 variable {ψ : 𝓓(O, ℝ)} {hV : (Ω : Set E) ×ˢ (O : Set D) ⊆ V}
 
-/-- The tensor product of `φ` with `ψ` is `(x, t) ↦ ψ t • φ x`. -/
+/-- The tensor product of {lean}`φ` with {lean}`ψ` is $`(x, t) \mapsto \psi t \cdot \varphi x`. -/
 @[simp]
 theorem prodSMulCLM_apply (φ : 𝓓(Ω, F)) (p : E × D) :
     prodSMulCLM ψ hV φ p = ψ p.2 • φ p.1 :=
   (rfl)
 
-/-- The tensor product of `φ` with `ψ` is supported in `tsupport φ ×ˢ tsupport ψ`. -/
+/-- The tensor product of {lean}`φ` with {lean}`ψ` is supported in {lean}`tsupport φ ×ˢ tsupport ψ`.
+-/
 theorem tsupport_prodSMulCLM_subset (φ : 𝓓(Ω, F)) :
     tsupport (prodSMulCLM ψ hV φ) ⊆ tsupport φ ×ˢ tsupport ψ :=
   tsupport_snd_smul_fst_subset _ _
 
-/-- The tensor product is additive in the fixed factor `ψ`. -/
+/-- The tensor product is additive in the fixed factor {lean}`ψ`. -/
 theorem prodSMulCLM_add (ψ ψ' : 𝓓(O, ℝ)) :
     prodSMulCLM (F := F) (ψ + ψ') hV = prodSMulCLM ψ hV + prodSMulCLM ψ' hV := by
   ext φ p
   simp [add_smul]
 
-/-- The tensor product is homogeneous in the fixed factor `ψ`. -/
+/-- The tensor product is homogeneous in the fixed factor {lean}`ψ`. -/
 theorem prodSMulCLM_smul (c : ℝ) (ψ : 𝓓(O, ℝ)) :
     prodSMulCLM (F := F) (c • ψ) hV = c • prodSMulCLM ψ hV := by
   ext φ p
   simp [mul_smul]
 
-/-- **Product rule for `TestFunction.prodSMulCLM`.** Differentiating the tensor product
-`p ↦ ψ p.2 • φ p.1` in direction `v : E × D` differentiates both factors:
-`∂_{v} (prodSMulCLM ψ hV φ) = prodSMulCLM ψ hV (∂_{v.1} φ) + prodSMulCLM (∂_{v.2} ψ) hV φ`. -/
+/-- *Product rule for {name}`TestFunction.prodSMulCLM`.* Differentiating the tensor product
+{lean}`fun p : E × D ↦ ψ p.2 • φ p.1` in direction $`v : E \times D` differentiates both factors:
+{lean}`∂_{v} (prodSMulCLM ψ hV φ) = prodSMulCLM ψ hV (∂_{v.1} φ) + prodSMulCLM (∂_{v.2} ψ) hV φ`. -/
 theorem lineDerivOp_prodSMulCLM (φ : 𝓓(Ω, F)) (v : E × D) :
     ∂_{v} (prodSMulCLM ψ hV φ) =
       prodSMulCLM ψ hV (∂_{v.1} φ) + prodSMulCLM (∂_{v.2} ψ) hV φ := by
@@ -174,8 +187,9 @@ theorem lineDerivOp_prodSMulCLM (φ : 𝓓(Ω, F)) (v : E × D) :
 variable {hO : MapsTo Prod.snd (V : Set (E × D)) O}
 
 variable (hO) in
-/-- The **slice** `y ↦ φ (x, y)` of a test function `φ` on `V ⊆ E × D` at a point `x : E`, as a
-test function on an open set `O ⊆ D` containing the second projection of `V`. -/
+/-- The *slice* $`y \mapsto \varphi (x, y)` of a test function {lean}`φ` on
+$`V \subseteq E \times D` at a point $`x : E`, as a test function on an open set $`O \subseteq D`
+containing the second projection of {lean}`V`. -/
 def sliceRight (φ : 𝓓(V, F)) (x : E) : 𝓓(O, F) :=
   ⟨fun y ↦ φ (x, y), φ.contDiff.comp (contDiff_const.prodMk contDiff_id),
     (φ.hasCompactSupport.image continuous_snd).of_isClosed_subset (isClosed_tsupport _)
@@ -184,23 +198,23 @@ def sliceRight (φ : 𝓓(V, F)) (x : E) : 𝓓(O, F) :=
     (tsupport_comp_subset_preimage (f := fun y ↦ (x, y)) φ (by fun_prop)).trans
       fun y hy ↦ hO (φ.tsupport_subset hy)⟩
 
-/-- The slice of `φ` at `x` is `y ↦ φ (x, y)`. -/
+/-- The slice of {lean}`φ` at {lean}`x` is $`y \mapsto \varphi (x, y)`. -/
 @[simp]
 theorem sliceRight_apply (φ : 𝓓(V, F)) (x : E) (y : D) : sliceRight hO φ x y = φ (x, y) :=
   (rfl)
 
-/-- The slice of `φ` at `x` is supported in the slice `{y | (x, y) ∈ tsupport φ}` of the support
-of `φ`. -/
+/-- The slice of {lean}`φ` at {lean}`x` is supported in the slice {lean}`{y | (x, y) ∈ tsupport φ}`
+of the support of {lean}`φ`. -/
 theorem tsupport_sliceRight_subset (φ : 𝓓(V, F)) (x : E) :
     tsupport (sliceRight hO φ x) ⊆ Prod.mk x ⁻¹' tsupport φ :=
   tsupport_comp_subset_preimage (f := fun y ↦ (x, y)) φ (by fun_prop)
 
-/-- Every slice of `φ` is supported in the second projection of the support of `φ`. -/
+/-- Every slice of {lean}`φ` is supported in the second projection of the support of {lean}`φ`. -/
 theorem tsupport_sliceRight_subset_image_snd (φ : 𝓓(V, F)) (x : E) :
     tsupport (sliceRight hO φ x) ⊆ Prod.snd '' tsupport φ :=
   (tsupport_sliceRight_subset φ x).trans fun y hy ↦ ⟨(x, y), hy, rfl⟩
 
-/-- The slice of `φ` at a point outside the first projection of its support vanishes. -/
+/-- The slice of {lean}`φ` at a point outside the first projection of its support vanishes. -/
 theorem sliceRight_eq_zero {φ : 𝓓(V, F)} {x : E} (hx : x ∉ Prod.fst '' tsupport φ) :
     sliceRight hO φ x = 0 := by
   ext y
@@ -222,20 +236,20 @@ theorem sliceRight_smul (c : ℝ) (φ : 𝓓(V, F)) (x : E) :
   (rfl)
 
 /-- The derivatives of a slice are bounded by those of the test function:
-`‖Dⁱ (y ↦ φ (x, y)) y‖ ≤ ‖Dⁱ φ (x, y)‖`. -/
+$`\|D^i (y \mapsto \varphi (x, y)) y\| \le \|D^i \varphi (x, y)\|`. -/
 theorem norm_iteratedFDeriv_sliceRight_le (φ : 𝓓(V, F)) (i : ℕ) (x : E) (y : D) :
     ‖iteratedFDeriv ℝ i (sliceRight hO φ x) y‖ ≤ ‖iteratedFDeriv ℝ i φ (x, y)‖ :=
   φ.contDiff.contDiffAt.norm_iteratedFDeriv_prod_right_le i (mod_cast le_top)
 
 /-- The slices of a test function on a product depend continuously on the slicing point, for the
-LF topology of the test functions on `O`. -/
+LF topology of the test functions on {lean}`O`. -/
 theorem continuous_sliceRight (φ : 𝓓(V, F)) : Continuous (sliceRight hO φ) :=
   continuous_of_contDiff_uncurry (φ.hasCompactSupport.isCompact.image continuous_snd)
     (fun _ ⟨_, hp, hpy⟩ ↦ hpy ▸ hO (φ.tsupport_subset hp))
     (tsupport_sliceRight_subset_image_snd φ) (by simpa only [sliceRight_apply] using φ.contDiff)
 
 /-- Differentiating in the second variable commutes with taking slices:
-`∂_{(0, w)} φ (x, ·) = ∂_{w} (φ (x, ·))`. -/
+$`\partial_{(0, w)} \varphi(x, \cdot) = \partial_{w} (\varphi(x, \cdot))`. -/
 theorem sliceRight_lineDerivOp_zero_prod (φ : 𝓓(V, F)) (w : D) (x : E) :
     sliceRight hO (∂_{((0, w) : E × D)} φ) x = ∂_{w} (sliceRight hO φ x) := by
   ext y
@@ -246,16 +260,18 @@ theorem sliceRight_lineDerivOp_zero_prod (φ : 𝓓(V, F)) (w : D) (x : E) :
   simp
 
 /-- The slice of a tensor product of real test functions is a multiple of the second factor:
-`(y ↦ ψ y φ x) = φ x • ψ`. -/
+$`(y \mapsto \psi y \varphi x) = \varphi x \cdot \psi`. -/
 theorem sliceRight_prodSMulCLM (ψ : 𝓓(O, ℝ)) (hV : (Ω : Set E) ×ˢ (O : Set D) ⊆ V)
     (φ : 𝓓(Ω, ℝ)) (x : E) : sliceRight hO (prodSMulCLM ψ hV φ) x = φ x • ψ := by
   ext y
   simp [mul_comm]
 
-/-- Around a point `z` of an open set `W ⊆ WithLp p (E × D)` there are neighbourhoods `B₁` of
-`z.fst` and `B₂` of `z.snd` such that test functions `φ` on `Ω` supported in `B₁` and `ψ` on `O`
-supported in `B₂` have a product test function `χ (x, y) = φ x * ψ y` on `W`, supported in the
-product of their supports. -/
+/-- Around a point {lean}`z` of an open set {lean}`W` ⊆ {lean}`WithLp p (E × D)` there are
+neighbourhoods $`B_1` of {lean}`z.fst` and $`B_2` of {lean}`z.snd` such that test functions
+$`\varphi` on {lean}`Ω` supported in $`B_1` and $`\psi` on {lean}`O` supported in $`B_2` have a
+product test function $`\chi(x, y) = \varphi(x) \cdot \psi(y)` on {lean}`W`, supported in the
+product of their supports.
+-/
 theorem exists_nhds_prod_cutoff {p : ℝ≥0∞} [Fact (1 ≤ p)] {W : Opens (WithLp p (E × D))}
     {z : WithLp p (E × D)} (hz : z ∈ W) :
     ∃ B₁ ∈ 𝓝 z.fst, ∃ B₂ ∈ 𝓝 z.snd, ∀ (φ : 𝓓(Ω, ℂ)) (ψ : 𝓓(O, ℂ)), tsupport φ ⊆ B₁ →
@@ -286,8 +302,9 @@ section Tensor
 
 variable {n : ℕ∞}
 
-/-- The tensor product `(x, y) ↦ φ x * ψ y` of complex test functions `φ` on `Ω` and `ψ` on `O`,
-a test function on every open set `V` containing `Ω ×ˢ O`. -/
+/-- The tensor product $`(x, y) \mapsto \varphi(x) \cdot \psi(y)` of complex test functions
+{lean}`φ` on {lean}`Ω` and {lean}`ψ` on {lean}`O`, a test function on every open set {lean}`V`
+containing {forward_lean}`Ω ×ˢ O`. -/
 def tensor (φ : 𝓓^{n}(Ω, ℂ)) (ψ : 𝓓^{n}(O, ℂ)) (hV : (Ω : Set E) ×ˢ (O : Set D) ⊆ V) :
     𝓓^{n}(V, ℂ) :=
   have h : tsupport (fun p : E × D ↦ φ p.1 * ψ p.2) ⊆ tsupport φ ×ˢ tsupport ψ := by
@@ -303,7 +320,7 @@ theorem tensor_apply (φ : 𝓓^{n}(Ω, ℂ)) (ψ : 𝓓^{n}(O, ℂ)) (p : E × 
     φ.tensor ψ hV p = φ p.1 * ψ p.2 :=
   (rfl)
 
-/-- The tensor product `φ ⊗ ψ` is supported in `tsupport φ ×ˢ tsupport ψ`. -/
+/-- The tensor product $`\varphi \otimes \psi` is supported in {lean}`tsupport φ ×ˢ tsupport ψ`. -/
 theorem tsupport_tensor_subset (φ : 𝓓^{n}(Ω, ℂ)) (ψ : 𝓓^{n}(O, ℂ)) :
     tsupport (φ.tensor ψ hV) ⊆ tsupport φ ×ˢ tsupport ψ := by
   simpa only [smul_eq_mul, mul_comm (ψ _), ← tensor_apply hV] using
@@ -329,8 +346,8 @@ theorem tensor_smul_right (c : ℂ) (φ : 𝓓^{n}(Ω, ℂ)) (ψ : 𝓓^{n}(O, �
   ext p
   simp [mul_left_comm]
 
-/-- The complexification of the tensor product `(x, y) ↦ ψ y • φ x` of real test functions is the
-tensor product of their complexifications. -/
+/-- The complexification of the tensor product $`(x, y) \mapsto \psi y \cdot \varphi x` of real test
+functions is the tensor product of their complexifications. -/
 theorem postcompCLM_ofRealCLM_prodSMulCLM (ψ : 𝓓(O, ℝ)) (φ : 𝓓(Ω, ℝ)) :
     postcompCLM (𝕜 := ℝ) Complex.ofRealCLM (prodSMulCLM ψ hV φ) =
       (postcompCLM (𝕜 := ℝ) Complex.ofRealCLM φ).tensor
@@ -349,7 +366,9 @@ variable {E D F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCo
   {O : Opens D} {V : Opens (E × D)} {hO : MapsTo Prod.snd (V : Set (E × D)) O}
 
 /-- The Laplacian of a slice is the slice of the Laplacian in the second variable: for an
-orthonormal basis `b` of `D`, `Δ (φ (x, ·)) = (∑ᵢ ∂_{(0, b i)} ∂_{(0, b i)} φ) (x, ·)`. -/
+orthonormal basis {lean}`b` of {lean}`D`,
+$`\Delta (\varphi(x, \cdot)) = \left(\sum_i \partial_{(0, b(i))} \partial_{(0, b(i))} \varphi\right)(x, \cdot)`.
+-/
 theorem laplacianCLM_sliceRight {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ D)
     (φ : 𝓓(V, F)) (x : E) :
     laplacianCLM ℝ D 𝓓(O, F) (sliceRight hO φ x) =
@@ -365,8 +384,9 @@ namespace ContDiffMapSupportedIn
 variable {E D : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup D]
   [NormedSpace ℝ D] {K₁ : Compacts E} {K₂ : Compacts D}
 
-/-- The tensor product `(x, y) ↦ φ x * ψ y` of smooth functions `φ` supported in `K₁` and `ψ`
-supported in `K₂`, a smooth function supported in `K₁ ×ˢ K₂`. -/
+/-- The tensor product $`(x, y) \mapsto \varphi(x) \cdot \psi(y)` of smooth functions {lean}`φ`
+supported in {lean}`K₁` and {lean}`ψ` supported in {lean}`K₂`, a smooth function supported in
+{lean}`K₁ ×ˢ K₂`. -/
 def tensor (φ : 𝓓_{K₁}(E, ℂ)) (ψ : 𝓓_{K₂}(D, ℂ)) : 𝓓_{K₁ ×ˢ K₂}(E × D, ℂ) :=
   .of_support_subset ((φ.contDiff.comp contDiff_fst).mul (ψ.contDiff.comp contDiff_snd))
     fun _ hp ↦ ⟨φ.support_subset (left_ne_zero_of_mul hp),

@@ -9,30 +9,38 @@ public import TauCeti.Analysis.Convex.Sequence.Face
 public import TauCeti.Analysis.Convex.Sequence.SlopeData.Basic
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Data.List.Sort
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite slope multisets
 
-The finite slopes of a convex height sequence are the slopes of all of its unit edges,
-counted with multiplicity. This file packages that invariant on `FiniteSlopeData`, the
-canonical presentation of a nonempty convex height sequence with finite domain.
+The finite slopes of a convex height sequence are the slopes of all of its unit edges, counted with
+multiplicity. This file packages that invariant on
+{forward_lean (ns := TauCeti.FiniteSlopeData)}`FiniteSlopeData`, the canonical presentation of a
+nonempty convex height sequence with finite domain.
 
 The multiset has cardinality equal to the horizontal length of the polygon. Its sum is the
-difference between the endpoint heights. The multiplicity of a real slope `σ` is the width of
-the finite face of slope `σ`, so a singleton face contributes multiplicity zero.
+difference between the endpoint heights. The multiplicity of a real slope $`\sigma` is the width of
+the finite face of slope $`\sigma`, so a singleton face contributes multiplicity zero.
 
 ## Main results
 
-* `FiniteSlopeData.slopeMultiset`: the multiset of unit slopes.
-* `FiniteSlopeData.count_slopeMultiset`: multiplicities count unit edges of a given slope.
-* `FiniteSlopeData.card_slopeMultiset`: its cardinality is the horizontal length.
-* `FiniteSlopeData.sum_slopeMultiset`: its sum is the total height change.
-* `FiniteSlopeData.count_slopeMultiset_of_isFiniteFace`: the multiplicity of a slope is the
-  width of the finite face of that slope.
+* {forward (full := TauCeti.FiniteSlopeData.slopeMultiset)}`FiniteSlopeData.slopeMultiset`: the
+  multiset of unit slopes.
+* {forward (full := TauCeti.FiniteSlopeData.count_slopeMultiset)}`FiniteSlopeData.count_slopeMultiset`:
+  multiplicities count unit edges of a given slope.
+* {forward (full := TauCeti.FiniteSlopeData.card_slopeMultiset)}`FiniteSlopeData.card_slopeMultiset`:
+  its cardinality is the horizontal length.
+* {forward (full := TauCeti.FiniteSlopeData.sum_slopeMultiset)}`FiniteSlopeData.sum_slopeMultiset`:
+  its sum is the total height change.
+* {forward (full := TauCeti.FiniteSlopeData.count_slopeMultiset_of_isFiniteFace)}`FiniteSlopeData.count_slopeMultiset_of_isFiniteFace`:
+  the multiplicity of a slope is the width of the finite face of that slope.
 
 ## References
 
-* N. Koblitz, *p-adic Numbers, p-adic Analysis, and Zeta-Functions*, Chapter IV §3.
+* N. Koblitz, _p-adic Numbers, p-adic Analysis, and Zeta-Functions_, Chapter IV §3.
 -/
 
 public section
@@ -47,8 +55,9 @@ variable {Γ : Type*} [Preorder Γ]
 
 /-- The multiset of the slopes of the unit edges of finite slope data.
 
-Each `i : Fin length` contributes one copy of `slope i`, so repeated slopes retain their
-multiplicity. In particular, slope data of length zero has the empty slope multiset. -/
+Each $`i` in {lean}`Fin d.length` contributes one copy of $`\operatorname{slope}(i)`, so repeated
+slopes retain their multiplicity. In particular, slope data of length zero has the empty slope
+multiset. -/
 def slopeMultiset (d : FiniteSlopeData Γ) : Multiset Γ :=
   List.ofFn d.slope
 
@@ -137,8 +146,8 @@ theorem exists_isFiniteFace_heights (d : FiniteSlopeData ℝ) (σ : ℝ) :
   d.isConvexSeq_heights.exists_isFiniteFace_of_finiteDomain_eq_Icc
     (Nat.le_add_right _ _) (fun _ ↦ d.heights_ne_top_iff) σ
 
-/-- The multiplicity of a real slope `σ` in the slope multiset is the width `u - l` of the
-finite face of slope `σ`. The endpoints `l` and `u` are absolute indices. -/
+/-- The multiplicity of a real slope {lean}`σ` in the slope multiset is the width $`u - l` of the
+finite face of slope {lean}`σ`. The endpoints {lean}`l` and {lean}`u` are absolute indices. -/
 theorem count_slopeMultiset_of_isFiniteFace (d : FiniteSlopeData ℝ) {σ : ℝ} {l u : ℕ}
     (hf : IsFiniteFace d.heights σ l u) : d.slopeMultiset.count σ = u - l := by
   classical

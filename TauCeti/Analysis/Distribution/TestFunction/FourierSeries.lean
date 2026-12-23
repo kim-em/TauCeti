@@ -14,34 +14,40 @@ import TauCeti.Algebra.Module.ZLattice.Scaling
 import TauCeti.Algebra.Module.ZLattice.Summable
 import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
 import TauCeti.Analysis.PositiveDefinite.FourierAtom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fourier series of test functions supported in a small compact set
 
-Let `L` be a full lattice in a finite-dimensional real inner product space `E`, with dual lattice
-`L^∨`, and let `K` be a compact set that meets none of its translates `K + ℓ` by nonzero lattice
-vectors; for the lattice `pℤⁿ` in `ℝⁿ`, any closed coordinate box of side smaller than `p` will
-do. A smooth function `φ` supported in `K` agrees on `K` with its `L`-periodization, whose Fourier
-series is given by Poisson summation: the coefficient of the character `x ↦ exp (2πi ⟪x, m⟫)`,
-`m ∈ L^∨`, is `(covolume L)⁻¹ 𝓕 φ (m)`. Multiplying by a cutoff `χ`, also supported in `K` and
-equal to one on the support of `φ`, turns this periodic expansion into an expansion of `φ` itself
-in the *modulated cutoffs* `χ.modulate m : x ↦ exp (2πi ⟪x, m⟫) χ x`, which are again smooth
-functions supported in `K`:
+Let $`L` be a full lattice in a finite-dimensional real inner product space $`E`, with dual lattice
+$`L^\vee`, and let $`K` be a compact set that meets none of its translates $`K + \mathcal{l}` by
+nonzero lattice vectors; for the lattice $`p\mathbb{Z}^n` in $`\mathbb{R}^n`, any closed coordinate
+box of side smaller than $`p` will do. A smooth function $`\varphi` supported in $`K` agrees on $`K`
+with its $`L`-periodization, whose Fourier series is given by Poisson summation: the coefficient of
+the character $`x \mapsto \exp(2\pi i \langle x, m\rangle)`, $`m \in L^\vee`, is
+$`(\operatorname{covolume}(L))^{-1} \mathcal{F} \varphi (m)`. Multiplying by a cutoff $`\chi`, also
+supported in $`K` and equal to one on the support of $`\varphi`, turns this periodic expansion into
+an expansion of $`\varphi` itself in the _modulated cutoffs_
+$`\operatorname{modulate}(\chi, m) : x \mapsto \exp(2\pi i \langle x, m\rangle)\, \chi(x)`, which
+are again smooth functions supported in $`K`:
 
-`φ = ∑ m : L^∨, ((covolume L)⁻¹ 𝓕 φ (m)) • χ.modulate m`.
+$`\varphi = \sum_{m \in L^\vee} \left((\operatorname{covolume}(L))^{-1} \mathcal{F} \varphi (m)\right) \cdot \operatorname{modulate}(\chi, m)`.
 
-The series converges in the topology of `𝓓_{K}(E, ℂ)`, that is, uniformly together with every
-derivative (`ContDiffMapSupportedIn.hasSum_fourier_smul_modulate`). The two estimates behind
-this are of independent use:
+The series converges in the topology of $`\mathcal{D}_K(E, \mathbb{C})`, that is, uniformly together
+with every derivative ({forward}`ContDiffMapSupportedIn.hasSum_fourier_smul_modulate`). The two
+estimates behind this are of independent use:
 
 * each derivative of a modulated cutoff grows at most polynomially in the frequency,
-  `N_k (χ.modulate w) ≤ (sup_{i ≤ k} N_i χ) (1 + 2π ‖w‖) ^ k`
-  (`ContDiffMapSupportedIn.seminorm_modulate_le`), so every continuous seminorm, for instance
-  `ψ ↦ ‖T ψ‖` for a continuous linear map `T` to a normed space, grows polynomially along the
-  modulated cutoffs, uniformly over the cutoffs with bounded derivatives
-  (`ContDiffMapSupportedIn.exists_seminorm_modulate_le`);
-* the coefficients `𝓕 φ (m)` decay faster than every power of `‖m‖`, since `𝓕 φ` is a Schwartz
-  function (`ContDiffMapSupportedIn.summable_one_add_norm_pow_mul_norm_fourier`).
+  $`N_k(\operatorname{modulate}(\chi, w)) \le \left(\sup_{i \le k} N_i(\chi)\right) (1 + 2\pi \|w\|)^k`
+  ({forward}`ContDiffMapSupportedIn.seminorm_modulate_le`), so every continuous seminorm, for
+  instance $`\psi \mapsto \|T \psi\|` for a continuous linear map $`T` to a normed space, grows
+  polynomially along the modulated cutoffs, uniformly over the cutoffs with bounded derivatives
+  ({forward}`ContDiffMapSupportedIn.exists_seminorm_modulate_le`);
+* the coefficients $`\mathcal{F} \varphi (m)` decay faster than every power of $`\|m\|`, since
+  $`\mathcal{F} \varphi` is a Schwartz function
+  ({forward}`ContDiffMapSupportedIn.summable_one_add_norm_pow_mul_norm_fourier`).
 
 Expansions of this kind are the first step of the Fourier-series proof of the Schwartz kernel
 theorem: a continuous linear map on test functions is determined by its values on the
@@ -50,38 +56,39 @@ the resulting double series converge.
 
 ## Main definitions
 
-* `ContDiffMapSupportedIn.modulate`: the modulation `x ↦ exp (2πi ⟪x, w⟫) • χ x` of a function
-  `χ` supported in `K` by the character of frequency `w`.
-* `ContDiffMapSupportedIn.modulateCLM`: modulation by a fixed frequency, as a continuous linear
-  map.
-* `TestFunction.toSupportedInTSupport`: a test function `χ` on an open set, as a function
-  supported in the compact set `tsupport χ`, whose modulations are the modulated cutoffs of
-  Fourier series with cutoff `χ`.
+* {forward}`ContDiffMapSupportedIn.modulate`: the modulation
+  $`x \mapsto \exp(2\pi i \langle x, w\rangle) \cdot \chi(x)` of a function $`\chi` supported in
+  $`K` by the character of frequency $`w`.
+* {forward}`ContDiffMapSupportedIn.modulateCLM`: modulation by a fixed frequency, as a continuous
+  linear map.
+* {forward}`TestFunction.toSupportedInTSupport`: a test function $`\chi` on an open set, as a
+  function supported in the compact set $`\operatorname{tsupport}(\chi)`, whose modulations are the
+  modulated cutoffs of Fourier series with cutoff $`\chi`.
 
 ## Main results
 
-* `ContDiffMapSupportedIn.seminorm_modulate_le`: the polynomial bound on the derivatives of a
-  modulated cutoff; `ContDiffMapSupportedIn.seminorm_modulate_le_of_norm_le` bounds them by
-  `C (1 + t) ^ k` when the frequency has norm at most `t`.
-* `ContDiffMapSupportedIn.exists_seminorm_modulate_le`: a continuous seminorm grows at most
+* {forward}`ContDiffMapSupportedIn.seminorm_modulate_le`: the polynomial bound on the derivatives of
+  a modulated cutoff; {forward}`ContDiffMapSupportedIn.seminorm_modulate_le_of_norm_le` bounds them
+  by $`C (1 + t)^k` when the frequency has norm at most $`t`.
+* {forward}`ContDiffMapSupportedIn.exists_seminorm_modulate_le`: a continuous seminorm grows at most
   polynomially along modulated cutoffs, with a degree independent of the cutoff and a constant
   proportional to a sup norm of finitely many of its derivatives.
-* `ContDiffMapSupportedIn.summable_one_add_norm_pow_mul_norm_fourier`: the Fourier transform of a
-  smooth function supported in `K` decays rapidly along a lattice;
-  `ContDiffMapSupportedIn.exists_tsum_one_add_norm_pow_mul_norm_fourier_le` bounds the weighted
-  sums by a sup norm of finitely many derivatives.
-* `ContDiffMapSupportedIn.hasSum_fourier_smul_modulate`: the Fourier expansion of a smooth
-  function supported in `K`, converging in `𝓓_{K}(E, ℂ)`.
-* `ContDiffMapSupportedIn.exists_compacts_cutoff_lattice`: around every point there are a compact
-  set `K` inside a given neighbourhood, a smooth function supported in `K` equal to one near the
-  point, and a full lattice none of whose nonzero translates of `K` meet `K`: the data of the
-  Fourier expansions above.
+* {forward}`ContDiffMapSupportedIn.summable_one_add_norm_pow_mul_norm_fourier`: the Fourier
+  transform of a smooth function supported in $`K` decays rapidly along a lattice;
+  {forward}`ContDiffMapSupportedIn.exists_tsum_one_add_norm_pow_mul_norm_fourier_le` bounds the
+  weighted sums by a sup norm of finitely many derivatives.
+* {forward}`ContDiffMapSupportedIn.hasSum_fourier_smul_modulate`: the Fourier expansion of a smooth
+  function supported in $`K`, converging in $`\mathcal{D}_K(E, \mathbb{C})`.
+* {forward}`ContDiffMapSupportedIn.exists_compacts_cutoff_lattice`: around every point there are a
+  compact set $`K` inside a given neighbourhood, a smooth function supported in $`K` equal to one
+  near the point, and a full lattice none of whose nonzero translates of $`K` meet $`K`: the data of
+  the Fourier expansions above.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, proof of Theorem 5.2.1.
-* F. Trèves, *Topological Vector Spaces, Distributions and Kernels*, Academic Press, 1967,
+* F. Trèves, _Topological Vector Spaces, Distributions and Kernels_, Academic Press, 1967,
   Chapter 51.
 -/
 
@@ -99,7 +106,8 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 /-! ### The phase of a character -/
 
-/-- The phase `x ↦ 2πi ⟪x, w⟫` of the character of frequency `w`, as a real-linear map. -/
+/-- The phase $`x \mapsto 2\pi i \langle x, w\rangle` of the character of frequency {lean}`w`, as a
+real-linear map. -/
 private def phase (w : E) : E →L[ℝ] ℂ :=
   (2 * π * I) • (ofRealCLM.comp (innerSL ℝ w))
 
@@ -109,8 +117,8 @@ private theorem phase_apply (w x : E) : phase w x = 2 * π * I * ⟪x, w⟫ := b
 private theorem contDiff_exp_phase (w : E) : ContDiff ℝ ∞ fun x ↦ cexp (phase w x) :=
   (phase w).contDiff.cexp
 
-/-- Every derivative of the character `x ↦ exp (2πi ⟪x, w⟫)` of frequency `w` has norm at most
-`(2π ‖w‖) ^ k`. -/
+/-- Every derivative of the character $`x \mapsto \exp(2\pi i \langle x, w\rangle)` of frequency
+{lean}`w` has norm at most $`(2\pi \|w\|)^k`. -/
 private theorem norm_iteratedFDeriv_exp_phase_le (w x : E) (k : ℕ) :
     ‖iteratedFDeriv ℝ k (fun y ↦ cexp (phase w y)) x‖ ≤ (2 * π * ‖w‖) ^ k := by
   have h : (fun y ↦ cexp (phase w y)) = TauCeti.fourierAtom (-w) := by
@@ -121,7 +129,7 @@ private theorem norm_iteratedFDeriv_exp_phase_le (w x : E) (k : ℕ) :
   rw [h, ← norm_neg w]
   exact TauCeti.norm_iteratedFDeriv_fourierAtom_le (-w) x k
 
-/-- `(1 + 2π a) ^ k ≤ (2π) ^ k (1 + a) ^ k` for `a ≥ 0`, since `2π ≥ 1`. -/
+/-- $`(1 + 2\pi a)^k \le (2\pi)^k (1 + a)^k` for $`a \ge 0`, since $`2\pi \ge 1`. -/
 private theorem one_add_two_pi_mul_pow_le {a : ℝ} (ha : 0 ≤ a) (k : ℕ) :
     (1 + 2 * π * a) ^ k ≤ (2 * π) ^ k * (1 + a) ^ k := by
   rw [← mul_pow]
@@ -130,14 +138,16 @@ private theorem one_add_two_pi_mul_pow_le {a : ℝ} (ha : 0 ≤ a) (k : ℕ) :
 
 /-! ### Modulated cutoffs -/
 
-/-- Modulation `χ ↦ (x ↦ exp (2πi ⟪x, w⟫) • χ x)` by the character of frequency `w`, as a
-continuous `ℂ`-linear map on `𝓓^{n}_{K}(E, F)`. -/
+/-- Modulation $`\chi \mapsto (x \mapsto \exp(2\pi i \langle x, w\rangle) \cdot \chi(x))` by the
+character of frequency {lean}`w`, as a continuous $`\mathbb{C}`-linear map on
+$`\mathcal{D}^n_K(E, F)`. -/
 def modulateCLM (w : E) : 𝓓^{n}_{K}(E, F) →L[ℂ] 𝓓^{n}_{K}(E, F) :=
   bilinLeftCLM (ContinuousLinearMap.lsmul ℂ ℂ).flip
     ((contDiff_exp_phase w).of_le (mod_cast le_top))
 
-/-- The modulation `x ↦ exp (2πi ⟪x, w⟫) • χ x` of `χ` by the character of frequency `w`. It is
-supported in the same compact set as `χ` and has the same regularity. -/
+/-- The modulation $`x \mapsto \exp(2\pi i \langle x, w\rangle) \cdot \chi(x)` of {lean}`χ` by the
+character of frequency {lean}`w`. It is supported in the same compact set as {lean}`χ` and has the
+same regularity. -/
 def modulate (χ : 𝓓^{n}_{K}(E, F)) (w : E) : 𝓓^{n}_{K}(E, F) :=
   modulateCLM w χ
 
@@ -174,7 +184,7 @@ theorem modulate_zero (χ : 𝓓^{n}_{K}(E, F)) : χ.modulate 0 = χ := by
   ext x
   simp
 
-/-- Modulating by `w` and then by `w'` is modulating by `w + w'`. -/
+/-- Modulating by {lean}`w` and then by {lean}`w'` is modulating by $`w + w'`. -/
 @[simp]
 theorem modulate_modulate (χ : 𝓓^{n}_{K}(E, F)) (w w' : E) :
     (χ.modulate w).modulate w' = χ.modulate (w + w') := by
@@ -184,8 +194,9 @@ theorem modulate_modulate (χ : 𝓓^{n}_{K}(E, F)) (w w' : E) :
   push_cast
   ring
 
-/-- The `k`-th derivatives of a modulated cutoff grow at most polynomially in the frequency:
-`N_k (χ.modulate w) ≤ (sup_{i ≤ k} N_i χ) (1 + 2π ‖w‖) ^ k`. -/
+/-- The {lean}`k`-th derivatives of a modulated cutoff grow at most polynomially in the frequency:
+$`N_k(\operatorname{modulate}(\chi, w)) \le \left(\sup_{i \le k} N_i(\chi)\right) (1 + 2\pi \|w\|)^k`.
+-/
 theorem seminorm_modulate_le (χ : 𝓓_{K}(E, F)) (w : E) (k : ℕ) :
     N[ℂ]_{K, k} (χ.modulate w) ≤
       ContDiffMapSupportedIn.supSeminorm ℂ E F ⊤ K k χ * (1 + 2 * π * ‖w‖) ^ k := by
@@ -213,9 +224,9 @@ theorem seminorm_modulate_le (χ : 𝓓_{K}(E, F)) (w : E) (k : ℕ) :
         refine Finset.sum_congr rfl fun i _ ↦ ?_
         ring
 
-/-- The `k`-th derivatives of a modulated cutoff with frequency of norm at most `t` are bounded
-by `(sup_{i ≤ k} N_i χ) (1 + 2π) ^ k (1 + t) ^ k`, a form of `seminorm_modulate_le` that
-separates the constant from the power of `1 + t`. -/
+/-- The {lean}`k`-th derivatives of a modulated cutoff with frequency of norm at most {lean}`t` are
+bounded by $`(\sup_{i \le k} N_i \chi) (1 + 2\pi)^k (1 + t)^k`, a form of
+{name}`seminorm_modulate_le` that separates the constant from the power of $`1 + t`. -/
 theorem seminorm_modulate_le_of_norm_le (χ : 𝓓_{K}(E, F)) {w : E} {t : ℝ} (hw : ‖w‖ ≤ t)
     (k : ℕ) :
     N[ℂ]_{K, k} (χ.modulate w) ≤
@@ -227,12 +238,13 @@ theorem seminorm_modulate_le_of_norm_le (χ : 𝓓_{K}(E, F)) {w : E} {t : ℝ} 
         nlinarith [Real.pi_pos, norm_nonneg w]
     _ = _ := by rw [mul_pow, mul_assoc]
 
-/-- Every continuous seminorm `q` on `𝓓_{K}(E, F)` grows at most polynomially along the
-modulated cutoffs `χ.modulate w`, with a degree and a constant independent of the cutoff: there are
-`k` and `C` such that `q (χ.modulate w) ≤ C (sup_{i ≤ k} N_i χ) (1 + ‖w‖) ^ k` for every `χ` and
-every frequency `w`. Applied to `ψ ↦ ‖T ψ‖`, this bounds the images of modulated cutoffs under a
-continuous linear map `T` to a normed space, uniformly over the cutoffs with bounded derivatives
-of order at most `k`. -/
+/-- Every continuous seminorm {lean}`q` on $`\mathcal{D}_K(E, F)` grows at most polynomially along
+the modulated cutoffs $`\operatorname{modulate}(\chi, w)`, with a degree and a constant independent
+of the cutoff: there are $`k` and $`C` such that
+$`q(\operatorname{modulate}(\chi, w)) \le C \left(\sup_{i \le k} N_i(\chi)\right) (1 + \|w\|)^k` for
+every $`\chi` and every frequency $`w`. Applied to $`\psi \mapsto \|T \psi\|`, this bounds the
+images of modulated cutoffs under a continuous linear map $`T` to a normed space, uniformly over the
+cutoffs with bounded derivatives of order at most $`k`. -/
 theorem exists_seminorm_modulate_le (q : Seminorm ℂ 𝓓_{K}(E, F)) (hq : Continuous q) :
     ∃ (k : ℕ) (C : ℝ), ∀ (χ : 𝓓_{K}(E, F)) (w : E),
       q (χ.modulate w) ≤ C * ContDiffMapSupportedIn.supSeminorm ℂ E F ⊤ K k χ * (1 + ‖w‖) ^ k := by
@@ -265,9 +277,9 @@ theorem exists_seminorm_modulate_le (q : Seminorm ℂ 𝓓_{K}(E, F)) (hq : Cont
 
 variable (L : Submodule ℤ E)
 
-/-- A smooth function `φ` supported in a compact set `K` that meets none of its nonzero lattice
-translates is recovered from its `L`-periodization by multiplying with a cutoff `χ` equal to one
-on the support of `φ`. -/
+/-- A smooth function {lean}`φ` supported in a compact set {lean}`K` that meets none of its nonzero
+lattice translates is recovered from its {lean}`L`-periodization by multiplying with a cutoff
+{lean}`χ` equal to one on the support of {lean}`φ`. -/
 private theorem mul_tsum_add_eq (φ χ : 𝓓_{K}(E, ℂ))
     (hK : ∀ x ∈ K, ∀ ℓ : L, x + ℓ ∈ K → ℓ = 0) (hχ : EqOn χ 1 (support φ)) (x : E) :
     χ x * ∑' ℓ : L, φ (x + ℓ) = φ x := by
@@ -278,10 +290,11 @@ private theorem mul_tsum_add_eq (φ χ : 𝓓_{K}(E, ℂ))
     · simp [hχ hφ]
   · simp [χ.zero_on_compl hx, φ.zero_on_compl hx]
 
-/-- Around every point `x` there are a compact set `K` inside a given neighbourhood `U` of `x`, a
-smaller neighbourhood `K₁` of `x`, a smooth function supported in `K` equal to one on `K₁`, and a
-full lattice none of whose nonzero translates of `K` meet `K`: the data of a Fourier expansion
-(`hasSum_fourier_smul_modulate`) of the functions supported in `K₁`. -/
+/-- Around every point {lean}`x` there are a compact set $`K` inside a given neighbourhood {lean}`U`
+of {lean}`x`, a smaller neighbourhood $`K_1` of {lean}`x`, a smooth function supported in $`K` equal
+to one on $`K_1`, and a full lattice none of whose nonzero translates of $`K` meet $`K`: the data of
+a Fourier expansion ({forward}`hasSum_fourier_smul_modulate`) of the functions supported in $`K_1`.
+-/
 theorem exists_compacts_cutoff_lattice [FiniteDimensional ℝ E] {x : E} {U : Set E} (hU : U ∈ 𝓝 x) :
     ∃ (K : Compacts E) (K₁ : Set E), (K : Set E) ⊆ U ∧ K₁ ∈ 𝓝 x ∧ K₁ ⊆ K ∧
       (∃ χ : 𝓓_{K}(E, ℂ), ∀ y ∈ K₁, χ y = 1) ∧ ∃ (L : Submodule ℤ E) (_ : DiscreteTopology L)
@@ -300,7 +313,7 @@ theorem exists_compacts_cutoff_lattice [FiniteDimensional ℝ E] {x : E} {U : Se
 variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] [DiscreteTopology L]
   [IsZLattice ℝ L]
 
-/-- The Fourier expansion of `φ` in the modulated cutoffs holds pointwise. -/
+/-- The Fourier expansion of {lean}`φ` in the modulated cutoffs holds pointwise. -/
 private theorem hasSum_fourier_smul_modulate_apply (φ χ : 𝓓_{K}(E, ℂ))
     (hK : ∀ x ∈ K, ∀ ℓ : L, x + ℓ ∈ K → ℓ = 0) (hχ : EqOn χ 1 (support φ)) (x : E) :
     HasSum (fun m : ZLattice.dual L ↦
@@ -320,9 +333,11 @@ private theorem hasSum_fourier_smul_modulate_apply (φ χ : 𝓓_{K}(E, ℂ))
   simp only [FunLike.coe_smul, Pi.smul_apply, modulate_apply, smul_eq_mul]
   ring
 
-/-- **Rapid decay of the Fourier transform along a lattice.** The Fourier transform of a smooth
-function `φ` supported in `K` decays faster than every power along a discrete subgroup `Λ`: the
-family `ℓ ↦ (1 + ‖ℓ‖) ^ k ‖𝓕 φ ℓ‖` is summable for every `k`. -/
+/-- *Rapid decay of the Fourier transform along a lattice.* The Fourier transform of a smooth
+function {lean}`φ` supported in {lean}`K` decays faster than every power along a discrete subgroup
+{lean}`Λ`: the family
+$`\mathcal{l} \mapsto (1 + \|\mathcal{l}\|)^k \|\mathcal{F} \varphi \mathcal{l}\|` is summable for
+every {lean}`k`. -/
 theorem summable_one_add_norm_pow_mul_norm_fourier (Λ : Submodule ℤ E) [DiscreteTopology Λ]
     (φ : 𝓓_{K}(E, ℂ)) (k : ℕ) :
     Summable fun ℓ : Λ ↦ (1 + ‖(ℓ : E)‖) ^ k * ‖𝓕 (φ : E → ℂ) ℓ‖ := by
@@ -332,11 +347,12 @@ theorem summable_one_add_norm_pow_mul_norm_fourier (Λ : Submodule ℤ E) [Discr
   have hdecay := ZLattice.summable_one_add_norm_pow_mul_norm Λ (𝓕 g) k
   rwa [SchwartzMap.fourier_coe, hg] at hdecay
 
-/-- **Uniform rapid decay of the Fourier transform along a lattice.** For a discrete subgroup `Λ`
-and a degree `j`, the sums `∑ ℓ : Λ, (1 + ‖ℓ‖) ^ j ‖𝓕 φ ℓ‖` of the smooth functions `φ`
-supported in `K` are bounded by a constant times a sup norm of finitely many derivatives of `φ`.
-In particular they are bounded uniformly over the functions supported in `K` whose derivatives of
-order at most `r` are bounded. -/
+/-- *Uniform rapid decay of the Fourier transform along a lattice.* For a discrete subgroup
+{lean}`Λ` and a degree {lean}`j`, the sums
+$`\sum_{\ell \in \Lambda} (1 + \|\ell\|)^j \, \|\mathcal{F} \varphi (\ell)\|` of the smooth
+functions $`\varphi` supported in {lean}`K` are bounded by a constant times a sup norm of finitely
+many derivatives of $`\varphi`. In particular they are bounded uniformly over the functions
+supported in {lean}`K` whose derivatives of order at most $`r` are bounded. -/
 theorem exists_tsum_one_add_norm_pow_mul_norm_fourier_le (Λ : Submodule ℤ E) [DiscreteTopology Λ]
     (j : ℕ) : ∃ (r : ℕ) (C : ℝ), 0 ≤ C ∧ ∀ φ : 𝓓_{K}(E, ℂ),
       ∑' ℓ : Λ, (1 + ‖(ℓ : E)‖) ^ j * ‖𝓕 (φ : E → ℂ) ℓ‖ ≤
@@ -392,7 +408,7 @@ theorem exists_tsum_one_add_norm_pow_mul_norm_fourier_le (Λ : Submodule ℤ E) 
   calc (1 + ‖(ℓ : E)‖) ^ (j + d) * ‖𝓕 (φ : E → ℂ) ℓ‖ ≤ 2 ^ N * (C₁ * (R₁ ^ A * S)) := hpt ℓ
     _ = 2 ^ N * (C₁ * R₁ ^ A) * S := by ring
 
-/-- The `k`-th seminorm bound for the terms of the Fourier expansion is summable. -/
+/-- The {lean}`k`-th seminorm bound for the terms of the Fourier expansion is summable. -/
 private theorem summable_norm_fourier_mul (φ χ : 𝓓_{K}(E, ℂ)) (k : ℕ) :
     Summable fun m : ZLattice.dual L ↦ ‖(ZLattice.covolume L : ℂ)⁻¹ * 𝓕 (φ : E → ℂ) m‖ *
       (ContDiffMapSupportedIn.supSeminorm ℂ E ℂ ⊤ K k χ * (1 + 2 * π * ‖(m : E)‖) ^ k) := by
@@ -412,15 +428,17 @@ private theorem summable_norm_fourier_mul (φ χ : 𝓓_{K}(E, ℂ)) (k : ℕ) :
           (2 * π) ^ k * ((1 + ‖(m : E)‖) ^ k * ‖𝓕 (φ : E → ℂ) m‖) := by
         ring
 
-/-- **Fourier expansion of a test function on a small compact set.** Let `L` be a full lattice
-and `K` a compact set meeting none of its translates by nonzero vectors of `L`. A smooth function
-`φ` supported in `K` is the sum, in the topology of `𝓓_{K}(E, ℂ)`, of its Fourier series in the
-modulated cutoffs `χ.modulate m`, `m ∈ L^∨`, for any `χ` supported in `K` and equal to one on the
-support of `φ`:
+/-- *Fourier expansion of a test function on a small compact set.* Let {lean}`L` be a full lattice
+and {lean}`K` a compact set meeting none of its translates by nonzero vectors of {lean}`L`. A smooth
+function {lean}`φ` supported in {lean}`K` is the sum, in the topology of
+$`\mathcal{D}_K(E, \mathbb{C})`, of its Fourier series in the modulated cutoffs {lean}`χ.modulate`
+applied to $`m`, $`m \in L^\vee`, for any {lean}`χ` supported in {lean}`K` and equal to one on the
+support of {lean}`φ`:
 
-`φ = ∑ m : L^∨, ((covolume L)⁻¹ 𝓕 φ (m)) • χ.modulate m`.
+$`\varphi = \sum_{m \in L^\vee} \left((\operatorname{covolume}(L))^{-1} \mathcal{F} \varphi (m)\right) \cdot \operatorname{modulate}(\chi, m)`.
 
-Convergence in `𝓓_{K}(E, ℂ)` means uniform convergence together with all derivatives. -/
+Convergence in $`\mathcal{D}_K(E, \mathbb{C})` means uniform convergence together with all
+derivatives. -/
 theorem hasSum_fourier_smul_modulate (φ χ : 𝓓_{K}(E, ℂ))
     (hK : ∀ x ∈ K, ∀ ℓ : L, x + ℓ ∈ K → ℓ = 0) (hχ : EqOn χ 1 (support φ)) :
     HasSum (fun m : ZLattice.dual L ↦
@@ -464,9 +482,10 @@ namespace TestFunction
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
   [NormedSpace ℝ F] {Ω : Opens E} {n : ℕ∞}
 
-/-- A test function `χ` on `Ω`, as a `C^n` function supported in the compact set `tsupport χ`.
-Its modulations `χ.toSupportedInTSupport.modulate w` are the modulated cutoffs of the Fourier
-series with cutoff `χ`. -/
+/-- A test function {lean}`χ` on {lean}`Ω`, as a $`C^n` function supported in the compact set
+{lean}`tsupport χ`. Its modulations
+$`\operatorname{modulate}(\operatorname{toSupportedInTSupport}(\chi), w)` are the modulated cutoffs
+of the Fourier series with cutoff {lean}`χ`. -/
 def toSupportedInTSupport (χ : 𝓓^{n}(Ω, F)) :
     𝓓^{n}_{⟨tsupport χ, χ.hasCompactSupport.isCompact⟩}(E, F) :=
   .of_support_subset χ.contDiff (subset_tsupport _)

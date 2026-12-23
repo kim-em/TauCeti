@@ -10,69 +10,74 @@ public import TauCeti.Analysis.Distribution.Mass.Normal
 import TauCeti.Algebra.Group.ZMultiples
 import TauCeti.Algebra.Order.Group.ZMultiples
 import TauCeti.Data.Finset.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Constancy in the skeleta of a cubical grid
 
-For a side length `ε > 0`, the **`j`-skeleton** of the cubical grid of side `ε` in `ℝⁿ` is the set
-of points at least `n - j` of whose coordinates are multiples of `ε` (`TauCeti.gridSkeleton`, in
-`TauCeti.Analysis.Distribution.TestFunction.CubicalGrid`). It contains every closed grid cube of
-dimension `j` (`TauCeti.dsupport_gridCubeCurrent_subset_gridSkeleton`).
+For a side length $`\varepsilon > 0`, the *$`j`-skeleton* of the cubical grid of side $`\varepsilon`
+in $`\mathbb{R}^n` is the set of points at least $`n - j` of whose coordinates are multiples of
+$`\varepsilon` ({name}`TauCeti.gridSkeleton`, in
+{module}`TauCeti.Analysis.Distribution.TestFunction.CubicalGrid`). It contains every closed grid
+cube of dimension $`j` ({name}`TauCeti.dsupport_gridCubeCurrent_subset_gridSkeleton`).
 
 This file proves the last step of the deformation theorem of Federer and Fleming: a normal current
-pushed into the skeleton of a grid is a polyhedral chain of the grid. Precisely, let `T` be a
-compactly supported `(k + 1)`-current on `ℝⁿ` such that `T` and `∂T` have locally finite mass,
-with `T` supported in the `(k + 1)`-skeleton and `∂T` in the `k`-skeleton. Then `T` is a real
-combination of grid cubes of dimension `k + 1`
-(`TauCeti.mem_span_gridCubeCurrent_of_dsupport_subset_gridSkeleton`). If `T` is moreover
-integer-rectifiable, the coefficients are integers and `T` is an integral cubical grid chain
-(`Distribution.IsIntegerRectifiable.mem_cubicalGridChains_of_dsupport_subset_gridSkeleton` in
-`TauCeti.Analysis.Distribution.Rectifiable.CubicalGrid`).
+pushed into the skeleton of a grid is a polyhedral chain of the grid. Precisely, let $`T` be a
+compactly supported $`(k + 1)`-current on $`\mathbb{R}^n` such that $`T` and $`\partial T` have
+locally finite mass, with $`T` supported in the $`(k + 1)`-skeleton and $`\partial T` in the
+$`k`-skeleton. Then $`T` is a real combination of grid cubes of dimension $`k + 1`
+({forward}`TauCeti.mem_span_gridCubeCurrent_of_dsupport_subset_gridSkeleton`). If $`T` is moreover
+integer-rectifiable, the coefficients are integers and $`T` is an integral cubical grid chain
+({name (scope := "TauCeti.Analysis.Distribution.Rectifiable.CubicalGrid")}`Distribution.IsIntegerRectifiable.mem_cubicalGridChains_of_dsupport_subset_gridSkeleton`
+in {module -checked}`TauCeti.Analysis.Distribution.Rectifiable.CubicalGrid`).
 
 The proof has two ingredients.
 
-* **Vanishing below the degree.** A `(k + 1)`-current `T` such that `T` and `∂T` have locally
-  finite mass, supported in the `j`-skeleton with `j ≤ k`, is zero
-  (`Distribution.IsLocallyNormal.eq_zero_of_inter_dsupport_subset_gridSkeleton`). Let `y` be a
-  point of the `j`-skeleton whose multiples of `ε` among its coordinates are exactly the
-  coordinates in `S`, with `#S = n - j`, so that `y` lies in no lower skeleton. Near `y`, the
-  `j`-skeleton lies in the affine plane `{y' | ∀ m ∈ S, y' m = y m}`, of dimension
-  `n - #S = j < k + 1`, so `T` vanishes there
-  (`Distribution.HasLocallyFiniteMass.eq_zero_of_inter_dsupport_subset_coordPlane`). Hence every
-  point of the support has more than `n - j` coordinates in `εℤ`, which pushes the support of `T`
-  down one skeleton at a time until it is empty.
-* **Constancy on the faces.** The open set `TauCeti.gridFaceOpens ε I z` around the relative
-  interior of the grid cube with corner `εz` spanned by `e_{I 0}, …, e_{I k}` meets the
-  `(k + 1)`-skeleton only in that relative interior and misses the `k`-skeleton. There `T` has
-  zero boundary and is supported in a coordinate plane, so by the constancy theorem in a plane
-  (`TauCeti.existsUnique_eq_smul_coordPlaneCurrent_of_comp_extDerivCLM_eq_zero`) it is a multiple
-  `c • [[P]]` of the current of the plane, which agrees there with the grid cube. Subtracting the
-  finitely many cubes `c • Q` meeting the support of `T` leaves a current supported in the
-  `k`-skeleton, which vanishes by the first step
-  (`TauCeti.exists_finset_eq_sum_smul_gridCubeCurrent`).
+* *Vanishing below the degree.* A $`(k + 1)`-current $`T` such that $`T` and $`\partial T` have
+  locally finite mass, supported in the $`j`-skeleton with $`j \le k`, is zero
+  ({forward}`Distribution.IsLocallyNormal.eq_zero_of_inter_dsupport_subset_gridSkeleton`). Let $`y`
+  be a point of the $`j`-skeleton whose multiples of $`\varepsilon` among its coordinates are
+  exactly the coordinates in $`S`, with $`\#S = n - j`, so that $`y` lies in no lower skeleton. Near
+  $`y`, the $`j`-skeleton lies in the affine plane $`\{y' \mid \forall m \in S, y'(m) = y(m)\}`, of
+  dimension $`n - \#S = j < k + 1`, so $`T` vanishes there
+  ({name}`Distribution.HasLocallyFiniteMass.eq_zero_of_inter_dsupport_subset_coordPlane`). Hence
+  every point of the support has more than $`n - j` coordinates in $`\varepsilon\mathbb{Z}`, which
+  pushes the support of $`T` down one skeleton at a time until it is empty.
+* *Constancy on the faces.* The open set {forward_lean}`TauCeti.gridFaceOpens ε I z` around the
+  relative interior of the grid cube with corner $`\varepsilon z` spanned by
+  $`e_{I 0}, \ldots, e_{I k}` meets the $`(k + 1)`-skeleton only in that relative interior and
+  misses the $`k`-skeleton. There $`T` has zero boundary and is supported in a coordinate plane, so
+  by the constancy theorem in a plane
+  ({name}`TauCeti.existsUnique_eq_smul_coordPlaneCurrent_of_comp_extDerivCLM_eq_zero`) it is a
+  multiple $`c \cdot [[P]]` of the current of the plane, which agrees there with the grid cube.
+  Subtracting the finitely many cubes $`c \cdot Q` meeting the support of $`T` leaves a current
+  supported in the $`k`-skeleton, which vanishes by the first step
+  ({forward}`TauCeti.exists_finset_eq_sum_smul_gridCubeCurrent`).
 
 ## Main declarations
 
-* `Distribution.IsLocallyNormal.eq_zero_of_inter_dsupport_subset_gridSkeleton`: a locally normal
-  `(k + 1)`-current supported in the `j`-skeleton, `j ≤ k`, is zero.
-* `TauCeti.gridFaceOpens ε I z`: the open neighbourhood of the relative interior of a grid cube,
-  with `TauCeti.gridFaceOpens_inter_gridSkeleton_subset` and
-  `TauCeti.disjoint_gridFaceOpens_gridSkeleton`.
-* `TauCeti.gridCubeCurrent_comp_monoCLM_gridFaceOpens`,
-  `TauCeti.gridCubeCurrent_comp_monoCLM_gridFaceOpens_eq_zero_of_ne`: on the neighbourhood of its
-  face a grid cube is the current of its plane, and every other grid cube of the same dimension is
-  zero there.
-* `TauCeti.exists_finset_eq_sum_smul_gridCubeCurrent`: a compactly supported locally normal current
-  in the `(k + 1)`-skeleton is the combination of grid cubes with its local coefficients on the
-  faces.
-* `TauCeti.mem_span_gridCubeCurrent_of_dsupport_subset_gridSkeleton`: **constancy in the grid
-  skeleton**.
+* {forward}`Distribution.IsLocallyNormal.eq_zero_of_inter_dsupport_subset_gridSkeleton`: a locally
+  normal $`(k + 1)`-current supported in the $`j`-skeleton, $`j \le k`, is zero.
+* {forward_lean}`TauCeti.gridFaceOpens ε I z`: the open neighbourhood of the relative interior of a
+  grid cube, with {forward}`TauCeti.gridFaceOpens_inter_gridSkeleton_subset` and
+  {forward}`TauCeti.disjoint_gridFaceOpens_gridSkeleton`.
+* {forward}`TauCeti.gridCubeCurrent_comp_monoCLM_gridFaceOpens`,
+  {forward}`TauCeti.gridCubeCurrent_comp_monoCLM_gridFaceOpens_eq_zero_of_ne`: on the neighbourhood
+  of its face a grid cube is the current of its plane, and every other grid cube of the same
+  dimension is zero there.
+* {forward}`TauCeti.exists_finset_eq_sum_smul_gridCubeCurrent`: a compactly supported locally normal
+  current in the $`(k + 1)`-skeleton is the combination of grid cubes with its local coefficients on
+  the faces.
+* {forward}`TauCeti.mem_span_gridCubeCurrent_of_dsupport_subset_gridSkeleton`: *constancy in the
+  grid skeleton*.
 
 ## References
 
-* H. Federer, *Geometric Measure Theory*, 4.1.31 (constancy) and 4.2.6–4.2.9 (the cubical
-  subdivision of `ℝⁿ` and the deformation theorem).
-* L. Simon, *Introduction to Geometric Measure Theory*, Chapter 6, §4 (the deformation theorem).
+* H. Federer, _Geometric Measure Theory_, 4.1.31 (constancy) and 4.2.6–4.2.9 (the cubical
+  subdivision of $`\mathbb{R}^n` and the deformation theorem).
+* L. Simon, _Introduction to Geometric Measure Theory_, Chapter 6, §4 (the deformation theorem).
 -/
 
 public section
@@ -89,8 +94,9 @@ section Vanishing
 variable {Ω : Opens (EuclideanSpace ℝ (Fin n))}
   {T : 𝓓(Ω, EuclideanSpace ℝ (Fin n) [⋀^Fin (k + 1)]→L[ℝ] ℝ) →L[ℝ] ℝ}
 
-/-- Near a point `y` of the support of a locally normal `(k + 1)`-current in the `j`-skeleton,
-`j ≤ k`, more than `n - j` coordinates of `y` are multiples of `ε`. -/
+/-- Near a point {lean}`y` of the support of a locally normal $`(k + 1)`-current in the
+{lean}`j`-skeleton, $`j \le k`, more than $`n - j` coordinates of {lean}`y` are multiples of
+{lean}`ε`. -/
 private theorem exists_lt_card_of_mem_inter_dsupport (hT : IsLocallyNormal T) (hε : 0 < ε)
     {j : ℕ} (hj : j ≤ k)
     (hTj : (Ω : Set (EuclideanSpace ℝ (Fin n))) ∩ dsupport T ⊆ gridSkeleton ε j)
@@ -121,9 +127,10 @@ private theorem exists_lt_card_of_mem_inter_dsupport (hT : IsLocallyNormal T) (h
     hsupp (by omega)
   exact notMem_dsupport_of_comp_monoCLM_eq_zero hUΩ hzero ⟨hyV, hy.1⟩ hy.2
 
-/-- **Locally normal currents in a low skeleton vanish.** A `(k + 1)`-current `T` on `Ω ⊆ ℝⁿ` such
-that `T` and `∂T` have locally finite mass, supported in `Ω` in the `j`-skeleton of the cubical
-grid of side `ε > 0` for some `j ≤ k`, is zero. -/
+/-- *Locally normal currents in a low skeleton vanish.* A $`(k + 1)`-current {lean}`T` on
+$`\Omega \subseteq \mathbb{R}^n` such that {lean}`T` and $`\partial T` have locally finite mass,
+supported in {lean}`Ω` in the {lean}`j`-skeleton of the cubical grid of side $`\varepsilon > 0` for
+some $`j \le k`, is zero. -/
 theorem _root_.Distribution.IsLocallyNormal.eq_zero_of_inter_dsupport_subset_gridSkeleton
     (hT : IsLocallyNormal T) (hε : 0 < ε) {j : ℕ} (hj : j ≤ k)
     (hTj : (Ω : Set (EuclideanSpace ℝ (Fin n))) ∩ dsupport T ⊆ gridSkeleton ε j) : T = 0 := by
@@ -147,12 +154,13 @@ end Vanishing
 
 section Face
 
-/-- The **open neighbourhood of a grid face**: for the grid cube with corner `εz` spanned by
-`e_{I 0}, …, e_{I (k-1)}`, the points `y` with `εz_{I j} < y_{I j} < εz_{I j} + ε` for every `j`
-and `|y_m - εz_m| < ε / 2` for every other coordinate `m`. For `ε > 0` it contains the relative
-interior of the cube, meets the `k`-skeleton only in the plane of the cube
-(`TauCeti.gridFaceOpens_inter_gridSkeleton_subset`) and misses the lower skeleta
-(`TauCeti.disjoint_gridFaceOpens_gridSkeleton`). -/
+/-- The *open neighbourhood of a grid face*: for the grid cube with corner $`\varepsilon z` spanned
+by $`e_{I 0}, \ldots, e_{I (k-1)}`, the points $`y` with
+$`\varepsilon z_{I j} < y_{I j} < \varepsilon z_{I j} + \varepsilon` for every $`j` and
+$`|y_m - \varepsilon z_m| < \varepsilon / 2` for every other coordinate $`m`. For $`\varepsilon > 0`
+it contains the relative interior of the cube, meets the {lean}`k`-skeleton only in the plane of the
+cube ({forward}`TauCeti.gridFaceOpens_inter_gridSkeleton_subset`) and misses the lower skeleta
+({forward}`TauCeti.disjoint_gridFaceOpens_gridSkeleton`). -/
 def gridFaceOpens (ε : ℝ) (I : Fin k ↪ Fin n) (z : Fin n → ℤ) :
     Opens (EuclideanSpace ℝ (Fin n)) where
   carrier := {y | (∀ j, y (I j) ∈ Ioo (ε * z (I j)) (ε * z (I j) + ε)) ∧
@@ -169,8 +177,8 @@ theorem mem_gridFaceOpens {I : Fin k ↪ Fin n} {z : Fin n → ℤ} {y : Euclide
       ∀ m ∉ range I, |y m - ε * z m| < ε / 2 :=
   Iff.rfl
 
-/-- A coordinate of a point of `gridFaceOpens ε I z` is within `ε` of the corresponding coordinate
-of the corner `εz`. -/
+/-- A coordinate of a point of {lean}`gridFaceOpens ε I z` is within {lean}`ε` of the corresponding
+coordinate of the corner $`\varepsilon z`. -/
 private theorem abs_sub_lt_of_mem_gridFaceOpens (hε : 0 < ε) {I : Fin k ↪ Fin n}
     {z : Fin n → ℤ} {y : EuclideanSpace ℝ (Fin n)} (hy : y ∈ gridFaceOpens ε I z) (m : Fin n) :
     |y m - ε * z m| < ε := by
@@ -180,7 +188,8 @@ private theorem abs_sub_lt_of_mem_gridFaceOpens (hε : 0 < ε) {I : Fin k ↪ Fi
     exact abs_sub_lt_iff.2 ⟨by linarith [h.2], by linarith [h.1]⟩
   · linarith [hy.2 m hm]
 
-/-- In `gridFaceOpens ε I z`, only coordinates off the directions `I` can be multiples of `ε`. -/
+/-- In {lean}`gridFaceOpens ε I z`, only coordinates off the directions {lean}`I` can be multiples
+of {lean}`ε`. -/
 private theorem subset_compl_map_univ_of_mem_gridFaceOpens (hε : 0 < ε) {I : Fin k ↪ Fin n}
     {z : Fin n → ℤ} {y : EuclideanSpace ℝ (Fin n)} (hy : y ∈ gridFaceOpens ε I z)
     {S : Finset (Fin n)} (hS : ∀ i ∈ S, y i ∈ AddSubgroup.zmultiples ε) :
@@ -191,7 +200,8 @@ private theorem subset_compl_map_univ_of_mem_gridFaceOpens (hε : 0 < ε) {I : F
   exact notMem_zmultiples_of_mem_Ioo hε (AddSubgroup.mul_intCast_mem_zmultiples ε _) (hy.1 j)
     (hS _ hi)
 
-/-- The part of the coordinate plane of a grid cube in `gridFaceOpens ε I z` is the open cube. -/
+/-- The part of the coordinate plane of a grid cube in {lean}`gridFaceOpens ε I z` is the open cube.
+-/
 theorem preimage_coordPlaneMap_gridFaceOpens (hε : 0 < ε) (I : Fin k ↪ Fin n) (z : Fin n → ℤ) :
     coordPlaneMap I (toLp 2 fun m ↦ ε * z m) ⁻¹' gridFaceOpens ε I z =
       ofLp ⁻¹' univ.pi fun _ ↦ Ioo 0 ε := by
@@ -204,7 +214,7 @@ theorem preimage_coordPlaneMap_gridFaceOpens (hε : 0 < ε) (I : Fin k ↪ Fin n
     rw [coordPlaneMap_apply_of_notMem_range hm, PiLp.toLp_apply, sub_self, abs_zero]
     exact half_pos hε
 
-/-- The part of the coordinate plane of a grid cube in `gridFaceOpens ε I z` is connected. -/
+/-- The part of the coordinate plane of a grid cube in {lean}`gridFaceOpens ε I z` is connected. -/
 theorem isConnected_preimage_coordPlaneMap_gridFaceOpens (hε : 0 < ε) (I : Fin k ↪ Fin n)
     (z : Fin n → ℤ) :
     IsConnected (coordPlaneMap I (toLp 2 fun m ↦ ε * z m) ⁻¹' gridFaceOpens ε I z) := by
@@ -212,7 +222,8 @@ theorem isConnected_preimage_coordPlaneMap_gridFaceOpens (hε : 0 < ε) (I : Fin
   exact (PiLp.homeomorph 2 _).isConnected_preimage.2
     (isConnected_univ_pi.2 fun _ ↦ isConnected_Ioo hε)
 
-/-- `gridFaceOpens ε I z` meets the `k`-skeleton only in the coordinate plane of the grid cube. -/
+/-- {lean}`gridFaceOpens ε I z` meets the {lean}`k`-skeleton only in the coordinate plane of the
+grid cube. -/
 theorem gridFaceOpens_inter_gridSkeleton_subset (hε : 0 < ε) (I : Fin k ↪ Fin n)
     (z : Fin n → ℤ) :
     (gridFaceOpens ε I z : Set (EuclideanSpace ℝ (Fin n))) ∩ gridSkeleton ε k ⊆
@@ -232,7 +243,7 @@ theorem gridFaceOpens_inter_gridSkeleton_subset (hε : 0 < ε) (I : Fin k ↪ Fi
     exact (eq_of_mem_zmultiples_of_abs_sub_lt hε (hSy m hmS)
       (AddSubgroup.mul_intCast_mem_zmultiples ε (z m)) (by linarith [hy.2 m hm])).symm
 
-/-- `gridFaceOpens ε I z` misses the skeleta of dimension less than `k`. -/
+/-- {lean}`gridFaceOpens ε I z` misses the skeleta of dimension less than {lean}`k`. -/
 theorem disjoint_gridFaceOpens_gridSkeleton (hε : 0 < ε) (I : Fin k ↪ Fin n) (z : Fin n → ℤ)
     {j : ℕ} (hj : j < k) :
     Disjoint (gridFaceOpens ε I z : Set (EuclideanSpace ℝ (Fin n))) (gridSkeleton ε j) := by
@@ -243,8 +254,8 @@ theorem disjoint_gridFaceOpens_gridSkeleton (hε : 0 < ε) (I : Fin k ↪ Fin n)
   simp only [card_compl_map_univ, Fintype.card_fin] at this
   omega
 
-/-- Every point of the `(k + 1)`-skeleton outside the `k`-skeleton lies in the neighbourhood
-`gridFaceOpens ε I z` of a grid face with increasing `I`. -/
+/-- Every point of the $`(k + 1)`-skeleton outside the {lean}`k`-skeleton lies in the neighbourhood
+{forward_lean}`gridFaceOpens ε I z` of a grid face with increasing $`I`. -/
 private theorem exists_mem_gridFaceOpens (hε : 0 < ε) {y : EuclideanSpace ℝ (Fin n)}
     (hy : y ∈ gridSkeleton ε (k + 1)) (hyk : y ∉ gridSkeleton ε k) :
     ∃ I : Fin (k + 1) ↪ Fin n, StrictMono I ∧ ∃ z : Fin n → ℤ, y ∈ gridFaceOpens ε I z := by
@@ -281,7 +292,7 @@ private theorem exists_mem_gridFaceOpens (hε : 0 < ε) {y : EuclideanSpace ℝ 
       abs_zero]
     exact half_pos hε
 
-/-- **On the neighbourhood of its face, a grid cube is the current of its coordinate plane.** -/
+/-- *On the neighbourhood of its face, a grid cube is the current of its coordinate plane.* -/
 theorem gridCubeCurrent_comp_monoCLM_gridFaceOpens (I : Fin k ↪ Fin n) (z : Fin n → ℤ)
     {Ω : Opens (EuclideanSpace ℝ (Fin n))} (h : gridFaceOpens ε I z ≤ Ω) :
     gridCubeCurrent ε I z Ω ∘L
@@ -311,9 +322,9 @@ theorem gridCubeCurrent_comp_monoCLM_gridFaceOpens (I : Fin k ↪ Fin n) (z : Fi
     ← (PiLp.volume_preserving_toLp (Fin k)).integral_comp
       (MeasurableEquiv.toLp 2 (Fin k → ℝ)).measurableEmbedding]
 
-/-- For increasing `I` and `I'` and `(I', z') ≠ (I, z)`, the face neighbourhood
-`gridFaceOpens ε I z` misses the closed grid cube with corner `εz'` spanned by the directions
-`I'`. -/
+/-- For increasing {lean}`I` and {lean}`I'` and $`(I', z') \ne (I, z)`, the face neighbourhood
+{lean}`gridFaceOpens ε I z` misses the closed grid cube with corner $`\varepsilon z'` spanned by the
+directions {lean}`I'`. -/
 private theorem disjoint_gridFaceOpens_image_coordPlaneMap (hε : 0 < ε) {I I' : Fin k ↪ Fin n}
     (hI : StrictMono I) (hI' : StrictMono I') {z z' : Fin n → ℤ} (hne : (I', z') ≠ (I, z)) :
     Disjoint (gridFaceOpens ε I z : Set (EuclideanSpace ℝ (Fin n)))
@@ -361,9 +372,9 @@ private theorem disjoint_gridFaceOpens_image_coordPlaneMap (hε : 0 < ε) {I I' 
       (AddSubgroup.mul_intCast_mem_zmultiples ε (z m)) (by linarith)
     exact_mod_cast mul_left_cancel₀ hε.ne' h₂
 
-/-- **Distinct grid cubes are zero on each other's face neighbourhoods.** For increasing `I` and
-`I'` and `(I', z') ≠ (I, z)`, the grid cube with corner `εz'` spanned by the directions `I'` is zero
-on `gridFaceOpens ε I z`. -/
+/-- *Distinct grid cubes are zero on each other's face neighbourhoods.* For increasing {lean}`I` and
+{lean}`I'` and $`(I', z') \ne (I, z)`, the grid cube with corner $`\varepsilon z'` spanned by the
+directions {lean}`I'` is zero on {lean}`gridFaceOpens ε I z`. -/
 theorem gridCubeCurrent_comp_monoCLM_gridFaceOpens_eq_zero_of_ne (hε : 0 < ε)
     {I I' : Fin k ↪ Fin n} (hI : StrictMono I) (hI' : StrictMono I') {z z' : Fin n → ℤ}
     (hne : (I', z') ≠ (I, z))
@@ -376,8 +387,8 @@ theorem gridCubeCurrent_comp_monoCLM_gridFaceOpens_eq_zero_of_ne (hε : 0 < ε)
 
 variable {Ω : Opens (EuclideanSpace ℝ (Fin n))}
 
-/-- On `gridFaceOpens ε I z`, a current supported in the `k`-skeleton is supported in the
-coordinate plane of the grid cube. -/
+/-- On {lean}`gridFaceOpens ε I z`, a current supported in the {lean}`k`-skeleton is supported in
+the coordinate plane of the grid cube. -/
 theorem gridFaceOpens_inter_dsupport_comp_monoCLM_subset (hε : 0 < ε)
     {T : 𝓓(Ω, EuclideanSpace ℝ (Fin n) [⋀^Fin k]→L[ℝ] ℝ) →L[ℝ] ℝ}
     (hTs : (Ω : Set (EuclideanSpace ℝ (Fin n))) ∩ dsupport T ⊆ gridSkeleton ε k)
@@ -389,8 +400,8 @@ theorem gridFaceOpens_inter_dsupport_comp_monoCLM_subset (hε : 0 < ε)
   gridFaceOpens_inter_gridSkeleton_subset hε I z
     ⟨hy.1, hTs ⟨h hy.1, dsupport_comp_monoCLM_subset _ hy.2⟩⟩
 
-/-- On `gridFaceOpens ε I z`, a `(k + 1)`-current whose boundary is supported in the `k`-skeleton
-has no boundary. -/
+/-- On {lean}`gridFaceOpens ε I z`, a $`(k + 1)`-current whose boundary is supported in the
+{lean}`k`-skeleton has no boundary. -/
 theorem comp_monoCLM_gridFaceOpens_comp_extDerivCLM_eq_zero (hε : 0 < ε)
     {T : 𝓓(Ω, EuclideanSpace ℝ (Fin n) [⋀^Fin (k + 1)]→L[ℝ] ℝ) →L[ℝ] ℝ}
     (hdTs : (Ω : Set (EuclideanSpace ℝ (Fin n))) ∩ dsupport (T ∘L extDerivCLM) ⊆ gridSkeleton ε k)
@@ -410,7 +421,8 @@ section Constancy
 variable {T : 𝓓((⊤ : Opens (EuclideanSpace ℝ (Fin n))),
   EuclideanSpace ℝ (Fin n) [⋀^Fin (k + 1)]→L[ℝ] ℝ) →L[ℝ] ℝ}
 
-/-- A point of `gridFaceOpens ε I z` in a closed ball `closedBall 0 R` bounds the corner `z`. -/
+/-- A point of {lean}`gridFaceOpens ε I z` in a closed ball $`\operatorname{closedBall}(0, R)`
+bounds the corner {lean}`z`. -/
 private theorem mem_Icc_of_mem_gridFaceOpens (hε : 0 < ε) {R : ℝ} {I : Fin k ↪ Fin n}
     {z : Fin n → ℤ} {y : EuclideanSpace ℝ (Fin n)} (hy : y ∈ gridFaceOpens ε I z)
     (hyR : y ∈ Metric.closedBall 0 R) :
@@ -435,7 +447,8 @@ private theorem mem_Icc_of_mem_gridFaceOpens (hε : 0 < ε) {R : ℝ} {I : Fin k
   rw [Finset.mem_Icc]
   omega
 
-/-- A finite combination of grid cubes of dimension `k` is supported in the `k`-skeleton. -/
+/-- A finite combination of grid cubes of dimension {lean}`k` is supported in the
+{lean}`k`-skeleton. -/
 private theorem dsupport_sum_smul_gridCubeCurrent_subset {Ω : Opens (EuclideanSpace ℝ (Fin n))}
     (s : Finset ((Fin k ↪ Fin n) × (Fin n → ℤ))) (c : (Fin k ↪ Fin n) × (Fin n → ℤ) → ℝ) :
     dsupport ((∑ F ∈ s, c F • gridCubeCurrent ε F.1 F.2 Ω :
@@ -451,9 +464,9 @@ private theorem dsupport_sum_smul_gridCubeCurrent_subset {Ω : Opens (EuclideanS
     exact (dsupport_smul_subset _ _).trans
       (dsupport_gridCubeCurrent_subset_gridSkeleton ε F.1 F.2 Ω)
 
-/-- A `(k + 1)`-current on `ℝⁿ` supported in the `(k + 1)`-skeleton, whose restriction to every
-face neighbourhood `gridFaceOpens ε I z` with increasing `I` vanishes, is supported in the
-`k`-skeleton. -/
+/-- A $`(k + 1)`-current on $`\mathbb{R}^n` supported in the $`(k + 1)`-skeleton, whose restriction
+to every face neighbourhood {forward_lean}`gridFaceOpens ε I z` with increasing $`I` vanishes, is
+supported in the {lean}`k`-skeleton. -/
 private theorem dsupport_subset_gridSkeleton_of_forall_comp_monoCLM_eq_zero (hε : 0 < ε)
     (hTs : dsupport T ⊆ gridSkeleton ε (k + 1))
     (h : ∀ F : (Fin (k + 1) ↪ Fin n) × (Fin n → ℤ), StrictMono F.1 →
@@ -465,12 +478,12 @@ private theorem dsupport_subset_gridSkeleton_of_forall_comp_monoCLM_eq_zero (hε
   obtain ⟨I, hI, z, hyU⟩ := exists_mem_gridFaceOpens hε (hTs hy) hyk
   exact notMem_dsupport_of_comp_monoCLM_eq_zero le_top (h (I, z) hI) hyU hy
 
-/-- **A current in the grid skeleton is the combination of grid cubes with its local
-coefficients.** Let `T` be a compactly supported `(k + 1)`-current on `ℝⁿ` such that `T` and `∂T`
-have locally finite mass, supported in the `(k + 1)`-skeleton of the grid of side `ε > 0`. If on
-the face neighbourhood `gridFaceOpens ε I z` of every grid cube with increasing `I`, `T` is the
-multiple `c (I, z)` of the current of the plane of the cube, then `T` is the finite combination
-`∑ c (I, z) • Q(I, z)` of these grid cubes. -/
+/-- *A current in the grid skeleton is the combination of grid cubes with its local coefficients.*
+Let {lean}`T` be a compactly supported $`(k + 1)`-current on $`\mathbb{R}^n` such that {lean}`T` and
+$`\partial T` have locally finite mass, supported in the $`(k + 1)`-skeleton of the grid of side
+$`\varepsilon > 0`. If on the face neighbourhood {forward_lean}`gridFaceOpens ε I z` of every grid
+cube with increasing $`I`, {lean}`T` is the multiple $`c(I, z)` of the current of the plane of the
+cube, then {lean}`T` is the finite combination $`\sum c(I, z) \cdot Q(I, z)` of these grid cubes. -/
 theorem exists_finset_eq_sum_smul_gridCubeCurrent (hε : 0 < ε) (hT : IsLocallyNormal T)
     (hTc : IsCompact (dsupport T)) (hTs : dsupport T ⊆ gridSkeleton ε (k + 1))
     (c : (Fin (k + 1) ↪ Fin n) × (Fin n → ℤ) → ℝ)
@@ -529,10 +542,11 @@ theorem exists_finset_eq_sum_smul_gridCubeCurrent (hε : 0 < ε) (hT : IsLocally
     (inter_subset_right.trans (dsupport_subset_gridSkeleton_of_forall_comp_monoCLM_eq_zero hε hTPs
       hloc)))
 
-/-- **Constancy in the skeleton of a cubical grid.** Let `T` be a compactly supported
-`(k + 1)`-current on `ℝⁿ` such that `T` and `∂T` have locally finite mass. If `T` is supported in
-the `(k + 1)`-skeleton and `∂T` in the `k`-skeleton of the cubical grid of side `ε > 0`, then `T`
-is a real linear combination of grid cubes of dimension `k + 1`. -/
+/-- *Constancy in the skeleton of a cubical grid.* Let {lean}`T` be a compactly supported
+$`(k + 1)`-current on $`\mathbb{R}^n` such that {lean}`T` and $`\partial T` have locally finite
+mass. If {lean}`T` is supported in the $`(k + 1)`-skeleton and $`\partial T` in the
+{lean}`k`-skeleton of the cubical grid of side $`\varepsilon > 0`, then {lean}`T` is a real linear
+combination of grid cubes of dimension $`k + 1`. -/
 theorem mem_span_gridCubeCurrent_of_dsupport_subset_gridSkeleton (hε : 0 < ε)
     (hT : IsLocallyNormal T) (hTc : IsCompact (dsupport T))
     (hTs : dsupport T ⊆ gridSkeleton ε (k + 1))

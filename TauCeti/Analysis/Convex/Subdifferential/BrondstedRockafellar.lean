@@ -10,29 +10,35 @@ import TauCeti.Analysis.Convex.EffectiveDomain.Basic
 import TauCeti.Analysis.Convex.Subdifferential.Sum.Basic
 import TauCeti.Topology.Instances.EReal
 import TauCeti.Topology.MetricSpace.Ekeland
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Brøndsted–Rockafellar theorem
 
-The **Brøndsted–Rockafellar theorem** says that `ε`-subgradients
-(`TauCeti.epsSubdifferential`) are close to subgradients: for a convex, lower semicontinuous `f`
-on a complete seminormed real space (for instance a real Banach space), an `ε`-subgradient `y₀`
-at `x₀` and `r > 0`, there are `x` with `‖x - x₀‖ ≤ r` and a subgradient `y ∈ ∂f(x)` with
-`‖y - y₀‖ ≤ ε / r`. Combined with the existence of `ε`-subgradients for positive `ε` at every
-point of the effective domain, this gives the density of the points where `f` has a subgradient
-in the effective domain when `f` never takes the value `⊥`.
+The *Brøndsted–Rockafellar theorem* says that $`\varepsilon`-subgradients
+({name}`TauCeti.epsSubdifferential`) are close to subgradients: for a convex, lower semicontinuous
+$`f` on a complete seminormed real space (for instance a real Banach space), an
+$`\varepsilon`-subgradient $`y_0` at $`x_0` and $`r > 0`, there are $`x` with $`\|x - x_0\| \le r`
+and a subgradient $`y \in \partial f(x)` with $`\|y - y_0\| \le \varepsilon / r`. Combined with the
+existence of $`\varepsilon`-subgradients for positive $`\varepsilon` at every point of the effective
+domain, this gives the density of the points where $`f` has a subgradient in the effective domain
+when $`f` never takes the value {lean}`(⊥ : EReal)`.
 
-The proof applies Ekeland's variational principle to `f - y₀`, whose `ε`-minimizer is `x₀`, with
-weight `ε / r`. The resulting point `x` minimizes `f - y₀ + (ε / r) ‖· - x‖`, and the sum rule
-for subdifferentials, applicable because the norm is continuous, splits `0` into a subgradient
-`y` of `f` at `x` and a subgradient of `-y₀ + (ε / r) ‖· - x‖`, which forces `‖y - y₀‖ ≤ ε / r`.
+The proof applies Ekeland's variational principle to $`f - y_0`, whose $`\varepsilon`-minimizer is
+$`x_0`, with weight $`\varepsilon / r`. The resulting point $`x` minimizes
+$`f - y_0 + (\varepsilon / r) \|\cdot - x\|`, and the sum rule for subdifferentials, applicable
+because the norm is continuous, splits $`0` into a subgradient $`y` of $`f` at $`x` and a
+subgradient of $`-y_0 + (\varepsilon / r) \|\cdot - x\|`, which forces
+$`\|y - y_0\| \le \varepsilon / r`.
 
 ## Main results
 
-* `Convex.exists_mem_subdifferential_norm_sub_le`: a minimizer of `f - y₀ + c ‖· - z‖` carries a
-  subgradient of `f` within `c` of `y₀`.
-* `Convex.exists_mem_subdifferential_near`: the Brøndsted–Rockafellar theorem.
-* `Convex.setOf_ne_top_subset_closure_setOf_subdifferential_nonempty`: density of the
+* {forward}`Convex.exists_mem_subdifferential_norm_sub_le`: a minimizer of
+  $`f - y_0 + c \|\cdot - z\|` carries a subgradient of $`f` within $`c` of $`y_0`.
+* {forward}`Convex.exists_mem_subdifferential_near`: the Brøndsted–Rockafellar theorem.
+* {forward}`Convex.setOf_ne_top_subset_closure_setOf_subdifferential_nonempty`: density of the
   subdifferential domain in the effective domain.
 
 ## References
@@ -40,7 +46,7 @@ for subdifferentials, applicable because the norm is continuous, splits `0` into
 * J. M. Borwein and J. D. Vanderwerff, *Convex Functions: Constructions, Characterizations and
   Counterexamples*, Encyclopedia of Mathematics and its Applications 109, Cambridge University
   Press, 2010, Theorem 4.3.2, p. 162.
-* A. Brøndsted and R. T. Rockafellar, *On the subdifferentiability of convex functions*,
+* A. Brøndsted and R. T. Rockafellar, _On the subdifferentiability of convex functions_,
   Proc. Amer. Math. Soc. 16 (1965), 605–611.
 -/
 
@@ -52,8 +58,8 @@ namespace TauCeti
 
 variable {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- If `z` minimizes `f - y₀ + c ‖· - z‖` for a convex `f` finite at `z` and `c ≥ 0`, then `f` has
-a subgradient `y` at `z` with `‖y - y₀‖ ≤ c`. -/
+/-- If {lean}`z` minimizes $`f - y_0 + c \|\cdot - z\|` for a convex {lean}`f` finite at {lean}`z`
+and $`c \ge 0`, then {lean}`f` has a subgradient $`y` at {lean}`z` with $`\|y - y_0\| \le c`. -/
 theorem _root_.Convex.exists_mem_subdifferential_norm_sub_le {f : E → EReal}
     (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2}) {z : E} (hbot : f z ≠ ⊥) (htop : f z ≠ ⊤)
     {y₀ : StrongDual ℝ E} {c : ℝ} (hc : 0 ≤ c)
@@ -83,10 +89,11 @@ theorem _root_.Convex.exists_mem_subdifferential_norm_sub_le {f : E → EReal}
   rw [sub_apply, Real.norm_eq_abs, abs_le]
   constructor <;> linarith
 
-/-- **The Brøndsted–Rockafellar theorem.** Let `f` be a convex, lower semicontinuous function on
-a complete seminormed real space, such as a real Banach space, and let `y₀` be an
-`ε`-subgradient of `f` at `x₀`. For every `r > 0` there are a point `x` with `‖x - x₀‖ ≤ r` and a
-subgradient `y` of `f` at `x` with `‖y - y₀‖ ≤ ε / r`. -/
+/-- *The Brøndsted–Rockafellar theorem.* Let {lean}`f` be a convex, lower semicontinuous function on
+a complete seminormed real space, such as a real Banach space, and let {lean}`y₀` be an
+{lean}`ε`-subgradient of {lean}`f` at {lean}`x₀`. For every $`r > 0` there are a point $`x` with
+$`\|x - x_0\| \le r` and a subgradient $`y` of {lean}`f` at $`x` with
+$`\|y - y_0\| \le \varepsilon / r`. -/
 theorem _root_.Convex.exists_mem_subdifferential_near [CompleteSpace E] {f : E → EReal}
     (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2}) (hlsc : LowerSemicontinuous f) {ε r : ℝ}
     (hr : 0 < r) {x₀ : E}
@@ -123,7 +130,7 @@ theorem _root_.Convex.exists_mem_subdifferential_near [CompleteSpace E] {f : E �
 
 /-- The domain of the subdifferential of a lower semicontinuous convex function on a complete
 seminormed real space, such as a real Banach space, is dense in its effective domain, provided
-the function never takes the value `⊥`. -/
+the function never takes the value {lean}`(⊥ : EReal)`. -/
 theorem _root_.Convex.setOf_ne_top_subset_closure_setOf_subdifferential_nonempty
     [CompleteSpace E] {f : E → EReal} (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2})
     (hlsc : LowerSemicontinuous f) (hbot : ∀ x, f x ≠ ⊥) :

@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Convex.Polyhedron.SignCell.Basic
 public import TauCeti.Analysis.Convex.Polyhedron.Face
 
+set_option doc.verso true
+
 /-!
 # Faces of affine arrangements
 
@@ -18,9 +20,12 @@ finite family of closures of realized sign cells is closed under nonempty
 convex extreme subsets. These are statements about continuous real affine rows;
 no rationality assumption or bundled polyhedral-complex structure is introduced.
 
-Adapted from `Mei/Geometry/Convex/Polyhedron/SignCell/Face.lean` at commit
-`bf3986029ff4d3eb4025d4067489511b0724374e` of
+Adapted from [Mei/Geometry/Convex/Polyhedron/SignCell/Face.lean][Face] at commit
+[bf3986029ff4d3eb4025d4067489511b0724374e][Mei-bf39860] of
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei) (Apache 2.0).
+
+[Face]: https://github.com/yuma-mizuno-lean/Mei/blob/bf3986029ff4d3eb4025d4067489511b0724374e/Mei/Geometry/Convex/Polyhedron/SignCell/Face.lean
+[Mei-bf39860]: https://github.com/yuma-mizuno-lean/Mei/tree/bf3986029ff4d3eb4025d4067489511b0724374e
 -/
 
 public section

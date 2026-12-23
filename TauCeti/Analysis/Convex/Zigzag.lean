@@ -7,21 +7,25 @@ module
 
 public import Mathlib.Analysis.Convex.Jensen
 public import Mathlib.Analysis.Normed.Field.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Zigzag concavity and finite mean-zero increments
 
 A function of two vector variables is zigzag-concave when its restriction to every affine
-slice `(x + z, y + c • z)`, for a scalar `c` of norm one, is real-concave. This is the
+slice $`(x + z, y + c \cdot z)`, for a scalar $`c` of norm one, is real-concave. This is the
 concavity used in Burkholder certificates for martingale transform inequalities.
 
-`zigzagConcave_iff_sum_le` characterizes this property by Jensen's inequality for every finite
-mean-zero increment with arbitrary probability weights. In particular, the weights need not
-be dyadic. No regularity of the function is needed for this finite characterization.
+{forward (full := TauCeti.zigzagConcave_iff_sum_le)}`zigzagConcave_iff_sum_le` characterizes this
+property by Jensen's inequality for every finite mean-zero increment with arbitrary probability
+weights. In particular, the weights need not be dyadic. No regularity of the function is needed for
+this finite characterization.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   §4.5, pp. 329–332.
 -/
 
@@ -34,8 +38,8 @@ open Set
 
 variable {𝕂 E : Type*} [NormedField 𝕂] [AddCommGroup E] [Module ℝ E] [Module 𝕂 E] {U : E → E → ℝ}
 
-/-- A function is zigzag-concave if `z ↦ U (x + z) (y + c • z)` is real-concave for every
-base point `(x, y)` and every scalar `c` of norm one. -/
+/-- A function is zigzag-concave if $`z \mapsto U (x + z) (y + c \cdot z)` is real-concave for every
+base point $`(x, y)` and every scalar $`c` of norm one. -/
 def ZigzagConcave (𝕂 : Type*) [NormedField 𝕂] [Module 𝕂 E] (U : E → E → ℝ) : Prop :=
   ∀ (x y : E) (c : 𝕂), ‖c‖ = 1 → ConcaveOn ℝ univ (fun z ↦ U (x + z) (y + c • z))
 
@@ -76,9 +80,9 @@ theorem zigzagConcave_of_two_point (hU : ∀ (x y z₁ z₂ : E) (c : 𝕂) (a b
   have h := hU (x + m) (y + c • m) (z₁ - m) (z₂ - m) c a b hc ha hb hab hm
   simpa only [smul_sub, add_sub_cancel_left, add_add_sub_cancel, smul_eq_mul] using h
 
-/-- Zigzag concavity is equivalent to Jensen's inequality for finite mean-zero increments.
-It suffices to test the finite types `Fin n`; the forward implication also applies to an
-arbitrary finite subset through `ZigzagConcave.sum_le`. -/
+/-- Zigzag concavity is equivalent to Jensen's inequality for finite mean-zero increments. It
+suffices to test the finite types {forward_lean}`Fin n`; the forward implication also applies to an
+arbitrary finite subset through {name}`ZigzagConcave.sum_le`. -/
 theorem zigzagConcave_iff_sum_le : ZigzagConcave 𝕂 U ↔
     ∀ (n : ℕ) (w : Fin n → ℝ) (z : Fin n → E), (∀ i, 0 ≤ w i) →
       ∑ i, w i = 1 → ∑ i, w i • z i = 0 → ∀ (x y : E) (c : 𝕂), ‖c‖ = 1 →

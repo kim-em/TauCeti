@@ -14,29 +14,32 @@ import TauCeti.Analysis.Convex.OpenSimplex
 import TauCeti.Analysis.Convex.SimplicialComplex.Map
 import TauCeti.Analysis.Convex.SimplicialComplex.Restrict
 import TauCeti.Analysis.Convex.SimplicialComplex.Subdivision
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Triangulations of the line with prescribed vertices
 
-A set `S` of points of the real line which meets every compact set in finitely many points need not
+A set $`S` of points of the real line which meets every compact set in finitely many points need not
 itself be the vertex set of a triangulation of the line (it may be empty, or bounded), but it is
-contained in the vertex set of a locally finite one: enumerate the points of `S`, together with the
-integers, increasingly by `ℤ`, take them as the vertices and the closed intervals between
+contained in the vertex set of a locally finite one: enumerate the points of $`S`, together with the
+integers, increasingly by $`\mathbb{Z}`, take them as the vertices and the closed intervals between
 consecutive points as the edges, and assemble these cells with the relative subdivision lemma
-`Geometry.SimplicialComplex.exists_subdivision`. The same holds in every finite-dimensional real
-normed space of dimension at most one
-(`TauCeti.exists_simplicialComplex_space_eq_univ_subset_vertices`); in dimension zero the single
-point is the only vertex.
+{name}`Geometry.SimplicialComplex.exists_subdivision`. The same holds in every finite-dimensional
+real normed space of dimension at most one
+({forward}`TauCeti.exists_simplicialComplex_space_eq_univ_subset_vertices`); in dimension zero the
+single point is the only vertex.
 
-With the vertices chosen to contain the frontier of a set `B`, every open simplex of such a
-triangulation lies inside or outside `B`
-(`Geometry.SimplicialComplex.intrinsicInterior_subset_or_subset_compl_of_frontier_subset_vertices`).
+With the vertices chosen to contain the frontier of a set $`B`, every open simplex of such a
+triangulation lies inside or outside $`B`
+({name (scope := "TauCeti.Analysis.Convex.SimplicialComplex.Carrier")}`Geometry.SimplicialComplex.intrinsicInterior_subset_or_subset_compl_of_frontier_subset_vertices`).
 This is how the subsets of the line with discrete frontier, such as its semianalytic subsets, are
 triangulated compatibly.
 
 ## Main results
 
-* `TauCeti.exists_simplicialComplex_space_eq_univ_subset_vertices`: a real normed space of
+* {forward}`TauCeti.exists_simplicialComplex_space_eq_univ_subset_vertices`: a real normed space of
   dimension at most one has a locally finite triangulation whose vertices contain any prescribed
   set meeting every compact set in finitely many points.
 -/
@@ -55,7 +58,7 @@ section Cells
 
 variable {p : ℤ → ℝ}
 
-/-- The cells of the triangulation of the line with vertices `p k`: the points `p k` and the
+/-- The cells of the triangulation of the line with vertices $`p(k)`: the points $`p(k)` and the
 closed intervals between consecutive points. -/
 private def lineCell (p : ℤ → ℝ) : ℤ ⊕ ℤ → Set ℝ :=
   Sum.elim (fun k => {p k}) fun k => Icc (p k) (p (k + 1))
@@ -130,8 +133,8 @@ private theorem iUnion_lineCell (hp : StrictMono p) (habove : ∀ x, ∃ k, x < 
   exact mem_iUnion.2 ⟨.inr k, hk, not_lt.1 fun h => (lt_add_one k).not_ge (hkmax _ h.le)⟩
 
 /-- The real line has a locally finite triangulation whose vertices are the terms of a strictly
-increasing sequence `p : ℤ → ℝ` unbounded in both directions, with an edge between consecutive
-terms. -/
+increasing sequence $`p : \mathbb{Z} \to \mathbb{R}` unbounded in both directions, with an edge
+between consecutive terms. -/
 private theorem exists_simplicialComplex_real_of_strictMono (hp : StrictMono p)
     (habove : ∀ x, ∃ k, x < p k) (hbelow : ∀ x, ∃ k, p k < x) :
     ∃ K : SimplicialComplex ℝ ℝ, K.space = univ ∧
@@ -192,10 +195,10 @@ private theorem exists_simplicialComplex_real {S : Set ℝ}
       rw [hk]; push_cast; linarith [Int.floor_le x])
   exact ⟨K, hKs, hKlf, fun x hx => hKv ((hTp (.inl hx)).imp fun _ => id)⟩
 
-/-- **Triangulations of the line with prescribed vertices.** A real normed space `E` of dimension
-at most one has a locally finite triangulation, a geometric simplicial complex with underlying
-space `E`, whose vertices contain any prescribed set `S` meeting every compact set in finitely many
-points. -/
+/-- *Triangulations of the line with prescribed vertices.* A real normed space {lean}`E` of
+dimension at most one has a locally finite triangulation, a geometric simplicial complex with
+underlying space {lean}`E`, whose vertices contain any prescribed set {lean}`S` meeting every
+compact set in finitely many points. -/
 theorem exists_simplicialComplex_space_eq_univ_subset_vertices [FiniteDimensional ℝ E]
     (hE : Module.finrank ℝ E ≤ 1) {S : Set E} (hS : ∀ C, IsCompact C → (S ∩ C).Finite) :
     ∃ K : SimplicialComplex ℝ E, K.space = univ ∧

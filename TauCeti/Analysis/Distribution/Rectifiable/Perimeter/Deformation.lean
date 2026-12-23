@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Distribution.Rectifiable.Perimeter.Basic
 public import TauCeti.Analysis.Distribution.TestFunction.Pullback
 import TauCeti.MeasureTheory.Function.Jacobian.Alternating
 
+set_option doc.verso true
+
 /-!
 # Smooth deformations of set currents
 
@@ -16,12 +18,13 @@ An injective smooth change of variables with constant Jacobian sign pushes the s
 the signed current of the image set. Boundary naturality transports local perimeter finiteness.
 Two sets that agree outside a closed set give a difference current supported in that closed set.
 
-Adapted from Riccardo Brasca's [ColdingMinicozziTheory set-current deformation formalization](https://github.com/riccardobrasca/ColdingMinicozziTheory/blob/2d05acdf3f642e2aa54e39dde1ed7c5d79ede90b/ForTauCeti/Analysis/Distribution/Rectifiable/PerimeterDeformation.lean),
+Adapted from Riccardo Brasca's [ColdingMinicozziTheory set-current deformation
+formalization](https://github.com/riccardobrasca/ColdingMinicozziTheory/blob/2d05acdf3f642e2aa54e39dde1ed7c5d79ede90b/ForTauCeti/Analysis/Distribution/Rectifiable/PerimeterDeformation.lean),
 with the change-of-variables hypotheses localized to the source set.
 
 ## References
 
-* F. Maggi, *Sets of Finite Perimeter and Geometric Variational Problems*, §17.1.
+* F. Maggi, _Sets of Finite Perimeter and Geometric Variational Problems_, §17.1.
 -/
 
 public section
@@ -51,7 +54,7 @@ variable {Φ : E → E} (hΦ : ContDiffOn ℝ (⊤ : ℕ∞) Φ Ω)
 
 include hinj himage hDet in
 /-- The pushforward of the top-dimensional set current by an injective smooth map with
-constant Jacobian sign `ε` is `ε` times the top-dimensional current of the image set. -/
+constant Jacobian sign {lean}`ε` is {lean}`ε` times the top-dimensional current of the image set. -/
 theorem massRestrict_integrationCurrent_comp_pullbackCLM :
     (massRestrict (o.integrationCurrent Ω) (hA.preimage measurable_subtypeVal) ∘L
       TestFunction.pullbackCLM Φ hΦ hΦp : 𝒞[Ω',k + 1]) =
@@ -85,7 +88,7 @@ theorem massRestrict_integrationCurrent_comp_pullbackCLM :
 
 include hinj himage hDet in
 /-- The pushforward of the oriented boundary is the boundary of the image set current,
-multiplied by the constant Jacobian sign `ε`. -/
+multiplied by the constant Jacobian sign {lean}`ε`. -/
 theorem massRestrict_integrationCurrent_comp_extDerivCLM_comp_pullbackCLM :
     ((massRestrict (o.integrationCurrent Ω) (hA.preimage measurable_subtypeVal) ∘L
       (extDerivCLM : 𝓓(Ω, E [⋀^Fin k]→L[ℝ] ℝ) →L[ℝ] _)) ∘L

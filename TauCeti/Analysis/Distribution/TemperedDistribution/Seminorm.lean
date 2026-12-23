@@ -7,20 +7,24 @@ module
 
 public import Mathlib.Analysis.Distribution.TemperedDistribution
 import TauCeti.Analysis.Distribution.SchwartzSpace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tempered distributions are bounded by finitely many Schwartz seminorms
 
-A tempered distribution `T` with values in a normed space is continuous on Schwartz space, so it
-is bounded by a constant times a finite sum of the Schwartz seminorms
-`p_{k,n}(f) = sup ‖x‖ ^ k ‖D^n f(x)‖`. In particular `T` has finite order: there is an `N` such
-that `T (g i) → 0` along every family of Schwartz functions `g i` whose seminorms `p_{k,n}` with
-`n ≤ N` all tend to zero.
+A tempered distribution $`T` with values in a normed space is continuous on Schwartz space, so it is
+bounded by a constant times a finite sum of the Schwartz seminorms
+$`p_{k,n}(f) = \sup \|x\|^k \|D^n f(x)\|`. In particular $`T` has finite order: there is an $`N`
+such that $`T(g(i)) \to 0` along every family of Schwartz functions $`g(i)` whose seminorms
+$`p_{k,n}` with $`n \le N` all tend to zero.
 
 ## Main declarations
 
-* `TemperedDistribution.exists_norm_le_sum_seminorm`: `‖T f‖ ≤ c ∑_{(k, n) ∈ S} p_{k,n}(f)`.
-* `TemperedDistribution.exists_tendsto_zero_of_tendsto_seminorm`: `T` has finite order.
+* {forward}`TemperedDistribution.exists_norm_le_sum_seminorm`:
+  $`\|T f\| \le c \sum_{(k, n) \in S} p_{k,n}(f)`.
+* {forward}`TemperedDistribution.exists_tendsto_zero_of_tendsto_seminorm`: $`T` has finite order.
 -/
 
 public section
@@ -33,9 +37,9 @@ namespace TemperedDistribution
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℂ F]
 
-/-- **Tempered distributions are bounded by finitely many Schwartz seminorms.** For a tempered
-distribution `T` there are a finite set `S` of pairs `(k, n)` and a constant `c ≥ 0` with
-`‖T f‖ ≤ c ∑_{(k, n) ∈ S} p_{k,n}(f)` for every Schwartz function `f`. -/
+/-- *Tempered distributions are bounded by finitely many Schwartz seminorms.* For a tempered
+distribution {lean}`T` there are a finite set $`S` of pairs $`(k, n)` and a constant $`c \ge 0` with
+$`\|T f\| \le c \sum_{(k, n) \in S} p_{k,n}(f)` for every Schwartz function $`f`. -/
 theorem exists_norm_le_sum_seminorm (T : 𝓢'(E, F)) :
     ∃ (S : Finset (ℕ × ℕ)) (c : ℝ), 0 ≤ c ∧
       ∀ f : 𝓢(E, ℂ), ‖T f‖ ≤ c * ∑ i ∈ S, SchwartzMap.seminorm ℂ i.1 i.2 f := by
@@ -45,9 +49,9 @@ theorem exists_norm_le_sum_seminorm (T : 𝓢'(E, F)) :
   exact ⟨S, c, c.val_nonneg, fun f ↦
     (hc f).trans_eq (by simp [schwartzSeminormFamily, NNReal.smul_def])⟩
 
-/-- **Tempered distributions have finite order.** For a tempered distribution `T` there is an `N`
-such that `T (g i) → 0` along every family of Schwartz functions `g i` whose seminorms
-`p_{k,n}(g i)` with `n ≤ N` all tend to zero. -/
+/-- *Tempered distributions have finite order.* For a tempered distribution {lean}`T` there is an
+$`N` such that $`T(g(i)) \to 0` along every family of Schwartz functions $`g(i)` whose seminorms
+$`p_{k,n}(g i)` with $`n \le N` all tend to zero. -/
 theorem exists_tendsto_zero_of_tendsto_seminorm (T : 𝓢'(E, F)) :
     ∃ N : ℕ, ∀ {ι : Type*} {l : Filter ι} {g : ι → 𝓢(E, ℂ)},
       (∀ k n, n ≤ N → Tendsto (fun i ↦ SchwartzMap.seminorm ℝ k n (g i)) l (𝓝 0)) →

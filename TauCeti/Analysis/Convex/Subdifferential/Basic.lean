@@ -8,77 +8,88 @@ module
 public import TauCeti.Analysis.Convex.Conjugate.Basic
 public import TauCeti.Analysis.Convex.MonotoneSet
 public import Mathlib.Analysis.Asymptotics.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The subdifferential and conjugate-subgradient reciprocity
 
-Let `E` and `F` be real vector spaces paired by `B : E →ₗ[ℝ] F →ₗ[ℝ] ℝ`, written
-`⟪x, y⟫ = B x y`, and let `f : E → EReal`. A point `y : F` is a *subgradient* of `f` at `x` when
-`f x` is finite and the affine function `x' ↦ f x + ⟪x' - x, y⟫` lies below `f` everywhere; the
-set of subgradients is the *subdifferential* `∂f(x)`. It is empty wherever `f` is infinite.
+Let $`E` and $`F` be real vector spaces paired by $`B`, an $`\mathbb{R}`-linear map from $`E` to the
+$`\mathbb{R}`-linear maps from $`F` to $`\mathbb{R}`, written $`\langle x, y\rangle = B(x, y)`, and
+let $`f : E \to \operatorname{EReal}`. A point $`y : F` is a _subgradient_ of $`f` at $`x` when
+$`f(x)` is finite and the affine function $`x' \mapsto f(x) + \langle x' - x, y\rangle` lies below
+$`f` everywhere; the set of subgradients is the _subdifferential_ $`\partial f(x)`. It is empty
+wherever $`f` is infinite.
 
-The subdifferential is characterised by equality in the Fenchel–Young inequality: `y ∈ ∂f(x)`
-exactly when `f x + f⋆ y = ⟪x, y⟫`, where `f⋆` is the Legendre–Fenchel conjugate of
-`TauCeti.Analysis.Convex.Conjugate.Basic`. Equivalently, `x` maximises `x' ↦ ⟪x', y⟫ - f x'`.
-Since the equality is symmetric in `(f, x)` and `(f⋆, y)` up to the biconjugate, it gives the
-*conjugate-subgradient reciprocity*: `y ∈ ∂f(x)` implies `x ∈ ∂f⋆(y)` (for the transposed
-pairing), and the converse holds at every point where `f⋆⋆ x = f x`, which is in particular the
-case whenever `∂f(x)` is nonempty. Almost nothing here needs `f` convex: the subdifferential of
-an arbitrary extended-real function is defined by the same inequality, it is a closed convex
-subset of `F` for any topology in which the functionals `B x` are continuous, and it is monotone.
-Convexity of `f` enters only to make the set of points at which a fixed `y` is a subgradient
-convex.
+The subdifferential is characterised by equality in the Fenchel–Young inequality:
+$`y \in \partial f(x)` exactly when $`f(x) + f^\star(y) = \langle x, y\rangle`, where $`f^\star` is
+the Legendre–Fenchel conjugate of {module}`TauCeti.Analysis.Convex.Conjugate.Basic`. Equivalently,
+$`x` maximises $`x' \mapsto \langle x', y\rangle - f(x')`. Since the equality is symmetric in
+$`(f, x)` and $`(f^\star, y)` up to the biconjugate, it gives the _conjugate-subgradient
+reciprocity_: $`y \in \partial f(x)` implies $`x \in \partial f^\star(y)` (for the transposed
+pairing), and the converse holds at every point where $`f^{\star\star}(x) = f(x)`, which is in
+particular the case whenever $`\partial f(x)` is nonempty. Almost nothing here needs $`f` convex:
+the subdifferential of an arbitrary extended-real function is defined by the same inequality, it is
+a closed convex subset of $`F` for any topology in which the functionals $`B(x)` are continuous, and
+it is monotone. Convexity of $`f` enters only to make the set of points at which a fixed $`y` is a
+subgradient convex.
 
 ## Main definitions
 
-* `TauCeti.subdifferential B f x` — the set of `y : F` with `f x` finite and
-  `f x + B (x' - x) y ≤ f x'` for every `x'`.
-* `TauCeti.subgradientImage B f s` — the subgradient image `⋃ x ∈ s, ∂f(x)` of a set `s`.
+* {forward}`TauCeti.subdifferential` applied to $`B`, $`f` and $`x` — the set of $`y : F` with
+  $`f(x)` finite and $`f x + B (x' - x) y \le f x'` for every $`x'`.
+* {forward}`TauCeti.subgradientImage` applied to $`B`, $`f` and $`s` — the subgradient image
+  $`\bigcup x \in s, \partial f(x)` of a set $`s`.
 
 ## Main statements
 
-* `TauCeti.add_legendreTransformToReal_eq_inner_iff_mem_subdifferential` is the Fenchel–Young
-  equality in the real representative, and `IsMaxOn.legendreTransformToReal_eq` computes that
-  representative at a maximizer of the tilted objective.
+* {forward}`TauCeti.add_legendreTransformToReal_eq_inner_iff_mem_subdifferential` is the
+  Fenchel–Young equality in the real representative, and
+  {forward}`IsMaxOn.legendreTransformToReal_eq` computes that representative at a maximizer of the
+  tilted objective.
 
-* `TauCeti.mem_subdifferential_iff_forall_sub_le` — a subgradient at `x` is a `y` for which `x`
-  maximises `x' ↦ B x' y - f x'`, and `TauCeti.mem_subdifferential_iff_add_fenchelConjugate_eq` —
-  **the Fenchel–Young equality characterisation** `y ∈ ∂f(x) ↔ f x + f⋆ y = B x y`;
-* `TauCeti.mem_subdifferential_coe_iff` — for a real-valued `f` the finiteness condition is
-  automatic and membership is the subgradient inequality, and
-  `TauCeti.mem_subdifferential_iff_forall_toReal_add_le` is the same statement between real
-  representatives for an `f` that is never `⊥`, whose forward direction is
-  `TauCeti.toReal_add_le_toReal_of_mem_subdifferential`;
-* `TauCeti.subdifferential_coe_const_mul` — `∂(c * g)(x) = c • ∂g(x)` for `c > 0` and a real
-  function `g`, for every pairing;
-* `TauCeti.mem_subdifferential_ite_iff` — for a real function extended by `⊤` off `Ω`, a
-  subgradient at a point of `Ω` is a `y` satisfying the subgradient inequality on `Ω`;
-* `TauCeti.mem_subdifferential_add_affine_iff` and `TauCeti.subgradientImage_add_affine` —
-  adding the affine function `z ↦ B z q + c` translates subdifferentials and subgradient images
-  by `q`, and `TauCeti.convex_epigraph_add_affine_iff` — it preserves convexity of the real
-  epigraph;
-* `TauCeti.apply_le_apply_of_mem_subdifferential` — the subdifferential is monotone, and
-  `TauCeti.isMonotoneSet_subdifferential` — its graph is a monotone set;
-* `StrictConvexOn.eq_of_mem_subdifferential` — a strictly convex function has disjoint
+* {forward}`TauCeti.mem_subdifferential_iff_forall_sub_le` — a subgradient at $`x` is a $`y` for
+  which $`x` maximises $`x' \mapsto B x' y - f x'`, and
+  {forward}`TauCeti.mem_subdifferential_iff_add_fenchelConjugate_eq` — *the Fenchel–Young equality
+  characterisation* $`y \in \partial f(x) \iff f(x) + f^\star(y) = B(x, y)`;
+* {forward}`TauCeti.mem_subdifferential_coe_iff` — for a real-valued $`f` the finiteness condition
+  is automatic and membership is the subgradient inequality, and
+  {forward}`TauCeti.mem_subdifferential_iff_forall_toReal_add_le` is the same statement between real
+  representatives for an $`f` that is never {lean}`(⊥ : EReal)`, whose forward direction is
+  {forward}`TauCeti.toReal_add_le_toReal_of_mem_subdifferential`;
+* {forward}`TauCeti.subdifferential_coe_const_mul` —
+  $`\partial(c \cdot g)(x) = c \cdot \partial g(x)` for $`c > 0` and a real function $`g`, for every
+  pairing;
+* {forward}`TauCeti.mem_subdifferential_ite_iff` — for a real function extended by
+  {lean}`(⊤ : EReal)` off $`\Omega`, a subgradient at a point of $`\Omega` is a $`y` satisfying the
+  subgradient inequality on $`\Omega`;
+* {forward}`TauCeti.mem_subdifferential_add_affine_iff` and
+  {forward}`TauCeti.subgradientImage_add_affine` — adding the affine function $`z \mapsto B z q + c`
+  translates subdifferentials and subgradient images by $`q`, and
+  {forward}`TauCeti.convex_epigraph_add_affine_iff` — it preserves convexity of the real epigraph;
+* {forward}`TauCeti.apply_le_apply_of_mem_subdifferential` — the subdifferential is monotone, and
+  {forward}`TauCeti.isMonotoneSet_subdifferential` — its graph is a monotone set;
+* {forward}`StrictConvexOn.eq_of_mem_subdifferential` — a strictly convex function has disjoint
   subdifferentials at distinct points;
-* `TauCeti.convex_subdifferential` and `TauCeti.isClosed_subdifferential` — the subdifferential
-  is convex, and closed for a topology making every `B x` continuous;
-* `TauCeti.convex_setOf_mem_subdifferential` — for a convex `f`, the points at which a fixed `y`
-  is a subgradient form a convex set;
-* `TauCeti.mem_subdifferential_fenchelConjugate_of_mem_subdifferential` — **conjugate-subgradient
-  reciprocity**: `y ∈ ∂f(x)` implies `x ∈ ∂f⋆(y)`;
-* `TauCeti.fenchelConjugate_flip_fenchelConjugate_eq_of_mem_subdifferential` — `f⋆⋆ x = f x`
-  wherever `f` has a subgradient;
-* `TauCeti.mem_subdifferential_fenchelConjugate_iff` — where `f⋆⋆ x = f x`, the two subgradient
-  relations are equivalent;
-* `TauCeti.mem_subdifferential_fenchelConjugate_flip_of_le` — a subgradient `y` of `f` at `x` is
-  a subgradient of `g⋆` for every `g ≥ f⋆` agreeing with `f⋆` at `y`.
+* {forward}`TauCeti.convex_subdifferential` and {forward}`TauCeti.isClosed_subdifferential` — the
+  subdifferential is convex, and closed for a topology making every $`B(x)` continuous;
+* {forward}`TauCeti.convex_setOf_mem_subdifferential` — for a convex $`f`, the points at which a
+  fixed $`y` is a subgradient form a convex set;
+* {forward}`TauCeti.mem_subdifferential_fenchelConjugate_of_mem_subdifferential` —
+  *conjugate-subgradient reciprocity*: $`y \in \partial f(x)` implies $`x \in \partial f^\star(y)`;
+* {forward}`TauCeti.fenchelConjugate_flip_fenchelConjugate_eq_of_mem_subdifferential` —
+  $`f^{\star\star}(x) = f(x)` wherever $`f` has a subgradient;
+* {forward}`TauCeti.mem_subdifferential_fenchelConjugate_iff` — where $`f^{\star\star}(x) = f(x)`,
+  the two subgradient relations are equivalent;
+* {forward}`TauCeti.mem_subdifferential_fenchelConjugate_flip_of_le` — a subgradient $`y` of $`f` at
+  $`x` is a subgradient of $`g^\star` for every $`g \ge f^\star` agreeing with $`f^\star` at $`y`.
 
 ## References
 
-* R. T. Rockafellar, *Convex Analysis*, Princeton Mathematical Series 28, 1970, §23, in
+* R. T. Rockafellar, _Convex Analysis_, Princeton Mathematical Series 28, 1970, §23, in
   particular Theorem 23.5 and Corollary 23.5.1.
-* I. Ekeland and R. Témam, *Convex Analysis and Variational Problems*, Classics in Applied
+* I. Ekeland and R. Témam, _Convex Analysis and Variational Problems_, Classics in Applied
   Mathematics 28, SIAM 1999, Chapter I, §5.
 -/
 
@@ -92,9 +103,9 @@ section
 
 variable {E F : Type*} [AddCommGroup E] [Module ℝ E] [AddCommMonoid F] [Module ℝ F]
 
-/-- The subdifferential of `f : E → EReal` at `x` with respect to the pairing `B`: the set of
-`y : F` such that `f x` is finite and `f x + B (x' - x) y ≤ f x'` for every `x'`. It is empty
-wherever `f` takes an infinite value. -/
+/-- The subdifferential of {lean}`f : E → EReal` at {lean}`x` with respect to the pairing {lean}`B`:
+the set of $`y : F` such that {lean}`f x` is finite and $`f x + B (x' - x) y \le f x'` for every
+$`x'`. It is empty wherever {lean}`f` takes an infinite value. -/
 def subdifferential (B : E →ₗ[ℝ] F →ₗ[ℝ] ℝ) (f : E → EReal) (x : E) : Set F :=
   {y | f x ≠ ⊥ ∧ f x ≠ ⊤ ∧ ∀ x', f x + (B (x' - x) y : EReal) ≤ f x'}
 
@@ -107,11 +118,13 @@ theorem mem_subdifferential_iff :
       f x ≠ ⊥ ∧ f x ≠ ⊤ ∧ ∀ x', f x + (B (x' - x) y : EReal) ≤ f x' :=
   Iff.rfl
 
-/-- A function has a subgradient at `x` only if it does not take the value `⊥` there. -/
+/-- A function has a subgradient at {lean}`x` only if it does not take the value {lean}`(⊥ : EReal)`
+there. -/
 theorem ne_bot_of_mem_subdifferential (h : y ∈ subdifferential B f x) : f x ≠ ⊥ :=
   h.1
 
-/-- A function has a subgradient at `x` only if it does not take the value `⊤` there. -/
+/-- A function has a subgradient at {lean}`x` only if it does not take the value {lean}`(⊤ : EReal)`
+there. -/
 theorem ne_top_of_mem_subdifferential (h : y ∈ subdifferential B f x) : f x ≠ ⊤ :=
   h.2.1
 
@@ -120,8 +133,8 @@ theorem add_le_of_mem_subdifferential (h : y ∈ subdifferential B f x) (x' : E)
     f x + (B (x' - x) y : EReal) ≤ f x' :=
   h.2.2 x'
 
-/-- A function with a subgradient somewhere never takes the value `⊥`: the affine minorant
-through the subgradient is real everywhere. -/
+/-- A function with a subgradient somewhere never takes the value {lean}`(⊥ : EReal)`: the affine
+minorant through the subgradient is real everywhere. -/
 theorem apply_ne_bot_of_mem_subdifferential (h : y ∈ subdifferential B f x) (x' : E) :
     f x' ≠ ⊥ := by
   intro hx'
@@ -129,15 +142,16 @@ theorem apply_ne_bot_of_mem_subdifferential (h : y ∈ subdifferential B f x) (x
   rw [hx', le_bot_iff, EReal.add_eq_bot_iff] at h'
   exact h'.elim (ne_bot_of_mem_subdifferential B h) (EReal.coe_ne_bot _)
 
-/-- The subdifferential is empty where the function takes the value `⊥`. -/
+/-- The subdifferential is empty where the function takes the value {lean}`(⊥ : EReal)`. -/
 theorem subdifferential_eq_empty_of_eq_bot (h : f x = ⊥) : subdifferential B f x = ∅ :=
   Set.eq_empty_of_forall_notMem fun _ hy => ne_bot_of_mem_subdifferential B hy h
 
-/-- The subdifferential is empty where the function takes the value `⊤`. -/
+/-- The subdifferential is empty where the function takes the value {lean}`(⊤ : EReal)`. -/
 theorem subdifferential_eq_empty_of_eq_top (h : f x = ⊤) : subdifferential B f x = ∅ :=
   Set.eq_empty_of_forall_notMem fun _ hy => ne_top_of_mem_subdifferential B hy h
 
-/-- For a real-valued function, a subgradient is a `y` satisfying the subgradient inequality. -/
+/-- For a real-valued function, a subgradient is a {lean}`y` satisfying the subgradient inequality.
+-/
 -- Not `@[simp]`: `mem_subdifferential_iff` already rewrites the left-hand side, so this lemma
 -- fails the `simpNF` linter.
 theorem mem_subdifferential_coe_iff (f : E → ℝ) :
@@ -155,8 +169,8 @@ theorem mem_subdifferential_coe_iff_isMinOn_sub (f : E → ℝ) :
   constructor <;> intro h z <;> have := h z <;> linarith
 
 open scoped Pointwise in
-/-- For `c > 0` the subgradients of `c * g` at `x`, for any pairing, are the `c`-multiples of the
-subgradients of `g` at `x`. -/
+/-- For $`c > 0` the subgradients of $`c \cdot g` at {lean}`x`, for any pairing, are the
+{lean}`c`-multiples of the subgradients of {lean}`g` at {lean}`x`. -/
 theorem subdifferential_coe_const_mul {c : ℝ} (hc : 0 < c) (g : E → ℝ) (x : E) :
     subdifferential B (fun z => ((c * g z : ℝ) : EReal)) x =
       c • subdifferential B (fun z => (g z : EReal)) x := by
@@ -168,8 +182,9 @@ theorem subdifferential_coe_const_mul {c : ℝ} (hc : 0 < c) (g : E → ℝ) (x 
     rw [map_smul, smul_eq_mul, mul_add, mul_inv_cancel_left₀ hc.ne']
   rw [← h, mul_le_mul_iff_right₀ hc]
 
-/-- For a real function `u` extended by `⊤` off `Ω`, a subgradient at a point `x ∈ Ω` is a `y`
-satisfying the subgradient inequality `u x + B (x' - x) y ≤ u x'` at every `x' ∈ Ω`. -/
+/-- For a real function {lean}`u` extended by {lean}`(⊤ : EReal)` off {lean}`Ω`, a subgradient at a
+point $`x \in \Omega` is a {lean}`y` satisfying the subgradient inequality
+$`u x + B (x' - x) y \le u x'` at every $`x' \in \Omega`. -/
 -- Not `@[simp]`: `mem_subdifferential_iff` already rewrites the left-hand side.
 theorem mem_subdifferential_ite_iff {Ω : Set E} [DecidablePred (· ∈ Ω)] {u : E → ℝ}
     (hx : x ∈ Ω) :
@@ -184,9 +199,9 @@ theorem mem_subdifferential_ite_iff {Ω : Set E} [DecidablePred (· ∈ Ω)] {u 
   · simpa only [hx', ite_true, ← EReal.coe_add, EReal.coe_le_coe_iff] using h x' hx'
   · simp [hx']
 
-/-- If `f` never takes the value `⊥` and is finite at `x`, then `y` is a subgradient at `x` exactly
-when the subgradient inequality holds between real representatives at every point of the
-effective domain. -/
+/-- If {lean}`f` never takes the value {lean}`(⊥ : EReal)` and is finite at {lean}`x`, then
+{lean}`y` is a subgradient at {lean}`x` exactly when the subgradient inequality holds between real
+representatives at every point of the effective domain. -/
 theorem mem_subdifferential_iff_forall_toReal_add_le (hbot : ∀ x', f x' ≠ ⊥) (hx : f x ≠ ⊤) :
     y ∈ subdifferential B f x ↔
       ∀ x', f x' ≠ ⊤ → (f x).toReal + B (x' - x) y ≤ (f x').toReal := by
@@ -201,16 +216,16 @@ theorem mem_subdifferential_iff_forall_toReal_add_le (hbot : ∀ x', f x' ≠ �
     exact le_top
   exact (key x' hx').2 (h x' hx')
 
-/-- The subgradient inequality between real representatives: if `y ∈ ∂f(x)` and `f x'` is finite,
-then `(f x).toReal + B (x' - x) y ≤ (f x').toReal`. -/
+/-- The subgradient inequality between real representatives: if $`y \in \partial f(x)` and
+{lean}`f x'` is finite, then {lean}`(f x).toReal + B (x' - x) y ≤ (f x').toReal`. -/
 theorem toReal_add_le_toReal_of_mem_subdifferential (h : y ∈ subdifferential B f x) {x' : E}
     (hx' : f x' ≠ ⊤) : (f x).toReal + B (x' - x) y ≤ (f x').toReal :=
   (mem_subdifferential_iff_forall_toReal_add_le B (apply_ne_bot_of_mem_subdifferential B h)
     (ne_top_of_mem_subdifferential B h)).1 h x' hx'
 
-/-- **Subgradients are monotone.** If `y₁ ∈ ∂f(x₁)` and `y₂ ∈ ∂f(x₂)`, then
-`B (x₂ - x₁) y₁ ≤ B (x₂ - x₁) y₂`; for the inner product this is the monotonicity
-`⟪x₂ - x₁, y₂ - y₁⟫ ≥ 0` of the subdifferential. -/
+/-- *Subgradients are monotone.* If $`y_1 \in \partial f(x_1)` and $`y_2 \in \partial f(x_2)`, then
+{lean}`B (x₂ - x₁) y₁ ≤ B (x₂ - x₁) y₂`; for the inner product this is the monotonicity
+$`\langle x_2 - x_1, y_2 - y_1\rangle \ge 0` of the subdifferential. -/
 theorem apply_le_apply_of_mem_subdifferential {x₁ x₂ : E} {y₁ y₂ : F}
     (h₁ : y₁ ∈ subdifferential B f x₁) (h₂ : y₂ ∈ subdifferential B f x₂) :
     B (x₂ - x₁) y₁ ≤ B (x₂ - x₁) y₂ := by
@@ -222,8 +237,8 @@ theorem apply_le_apply_of_mem_subdifferential {x₁ x₂ : E} {y₁ y₂ : F}
   rw [← neg_sub x₂ x₁, map_neg, LinearMap.neg_apply] at e₂
   linarith
 
-/-- The graph `{(x, y) | y ∈ ∂f(x)}` of the subdifferential of any extended-real function is a
-monotone set for the pairing `B`. -/
+/-- The graph $`\{(x, y) \mid y \in \partial f(x)\}` of the subdifferential of any extended-real
+function is a monotone set for the pairing {lean}`B`. -/
 theorem isMonotoneSet_subdifferential {F : Type*} [AddCommGroup F] [Module ℝ F]
     (B : E →ₗ[ℝ] F →ₗ[ℝ] ℝ) (f : E → EReal) :
     IsMonotoneSet B {p : E × F | p.2 ∈ subdifferential B f p.1} :=
@@ -231,9 +246,9 @@ theorem isMonotoneSet_subdifferential {F : Type*} [AddCommGroup F] [Module ℝ F
     rw [map_sub (B (p.1 - q.1)), sub_nonneg]
     exact apply_le_apply_of_mem_subdifferential B hq hp
 
-/-- **Strict convexity separates subdifferentials.** If `f` is strictly convex on `s`, two points
-of `s` at which `f` has a common subgradient coincide: the subdifferentials of `f` at distinct
-points of `s` are disjoint. -/
+/-- *Strict convexity separates subdifferentials.* If {lean}`f` is strictly convex on {lean}`s`, two
+points of {lean}`s` at which {lean}`f` has a common subgradient coincide: the subdifferentials of
+{lean}`f` at distinct points of {lean}`s` are disjoint. -/
 theorem _root_.StrictConvexOn.eq_of_mem_subdifferential {s : Set E} {f : E → ℝ}
     (hf : StrictConvexOn ℝ s f) {x₁ x₂ : E} (hx₁ : x₁ ∈ s) (hx₂ : x₂ ∈ s)
     (h₁ : y ∈ subdifferential B (fun x => (f x : EReal)) x₁)
@@ -249,8 +264,9 @@ theorem _root_.StrictConvexOn.eq_of_mem_subdifferential {s : Set E} {f : E → �
 
 /-! ### Subgradient images -/
 
-/-- The *subgradient image* `∂f(s) = ⋃ x ∈ s, ∂f(x)` of a set `s` with respect to the pairing
-`B`: the set of all subgradients of `f` at points of `s`. -/
+/-- The _subgradient image_ $`\partial f(s) = \bigcup x \in s, \partial f(x)` of a set {lean}`s`
+with respect to the pairing {lean}`B`: the set of all subgradients of {lean}`f` at points of
+{lean}`s`. -/
 def subgradientImage (f : E → EReal) (s : Set E) : Set F :=
   ⋃ x ∈ s, subdifferential B f x
 
@@ -290,8 +306,8 @@ theorem subgradientImage_iUnion {ι : Sort*} (s : ι → Set E) :
 
 /-! ### Subgradients and the conjugate -/
 
-/-- When `f x = r` is real, `y` is a subgradient at `x` exactly when `x` maximises
-`x' ↦ B x' y - f x'`, whose value at `x` is `B x y - r`. -/
+/-- When {lean}`f x = r` is real, {lean}`y` is a subgradient at {lean}`x` exactly when {lean}`x`
+maximises $`x' \mapsto B x' y - f x'`, whose value at {lean}`x` is {lean}`B x y - r`. -/
 theorem mem_subdifferential_iff_forall_sub_le (hr : f x = r) :
     y ∈ subdifferential B f x ↔
       ∀ x', (B x' y : EReal) - f x' ≤ ((B x y - r : ℝ) : EReal) := by
@@ -303,7 +319,7 @@ theorem mem_subdifferential_iff_forall_sub_le (hr : f x = r) :
   rw [h]
 
 /-- At a subgradient, the conjugate is given by the Fenchel–Young equality
-`f⋆ y = B x y - f x`. -/
+$`f^\star(y) = B(x, y) - f(x)`. -/
 theorem fenchelConjugate_eq_of_mem_subdifferential (h : y ∈ subdifferential B f x) :
     fenchelConjugate B f y = (B x y : EReal) - f x := by
   obtain ⟨r, hr⟩ : ∃ r : ℝ, f x = r :=
@@ -321,8 +337,9 @@ theorem _root_.IsMinOn.fenchelConjugate_coe_eq {h : E → ℝ} {A : E →ₗ[ℝ
   exact fenchelConjugate_eq_of_mem_subdifferential A
     ((mem_subdifferential_coe_iff_isMinOn_sub A h).2 hx)
 
-/-- **The Fenchel–Young equality characterisation of subgradients**: `y ∈ ∂f(x)` exactly when
-`f x + f⋆ y = B x y`. The equality forces both `f x` and `f⋆ y` to be finite. -/
+/-- *The Fenchel–Young equality characterisation of subgradients*: $`y \in \partial f(x)` exactly
+when $`f(x) + f^\star(y) = B(x, y)`. The equality forces both {lean}`f x` and $`f^\star(y)` to be
+finite. -/
 theorem mem_subdifferential_iff_add_fenchelConjugate_eq :
     y ∈ subdifferential B f x ↔ f x + fenchelConjugate B f y = (B x y : EReal) := by
   constructor
@@ -350,7 +367,7 @@ theorem mem_subdifferential_iff_add_fenchelConjugate_eq :
     exact (mem_subdifferential_iff_forall_sub_le B hr).2 fun x' =>
       hF ▸ sub_le_fenchelConjugate B f x' y
 
-/-- On the subdifferential graph, `f⋆ y` is finite. -/
+/-- On the subdifferential graph, $`f^\star(y)` is finite. -/
 theorem fenchelConjugate_ne_top_of_mem_subdifferential (h : y ∈ subdifferential B f x) :
     fenchelConjugate B f y ≠ ⊤ := by
   rw [fenchelConjugate_eq_of_mem_subdifferential B h,
@@ -358,8 +375,9 @@ theorem fenchelConjugate_ne_top_of_mem_subdifferential (h : y ∈ subdifferentia
     ← EReal.coe_sub]
   exact EReal.coe_ne_top _
 
-/-- On the subdifferential graph, the Fenchel–Young equality holds between the real
-representatives of `f x` and `f⋆ y`: `(f x).toReal + (f⋆ y).toReal = B x y`. -/
+/-- On the subdifferential graph, the Fenchel–Young equality holds between the real representatives
+of {lean}`f x` and $`f^\star(y)`:
+$`\operatorname{toReal}(f(x)) + \operatorname{toReal}(f^\star(y)) = B(x, y)`. -/
 theorem toReal_add_toReal_fenchelConjugate_eq_of_mem_subdifferential
     (h : y ∈ subdifferential B f x) :
     (f x).toReal + (fenchelConjugate B f y).toReal = B x y := by
@@ -371,8 +389,8 @@ theorem toReal_add_toReal_fenchelConjugate_eq_of_mem_subdifferential
 
 /-! ### Convexity and closedness -/
 
-/-- Where `f x = r` is real, the subdifferential is the intersection over `x'` of the affine
-constraints `r + B (x' - x) y ≤ f x'`. -/
+/-- Where {lean}`f x = r` is real, the subdifferential is the intersection over $`x'` of the affine
+constraints $`r + B (x' - x) y \le f x'`. -/
 theorem subdifferential_eq_iInter (hr : f x = r) :
     subdifferential B f x = ⋂ x', {y | ((r + B (x' - x) y : ℝ) : EReal) ≤ f x'} := by
   ext y
@@ -402,8 +420,8 @@ theorem convex_subdifferential (f : E → EReal) (x : E) : Convex ℝ (subdiffer
     simp only [le_top, Set.ofPred_true]
     exact convex_univ
 
-/-- For a convex `f`, the set of points at which `y` is a subgradient is convex: it is the set
-of minimisers of the convex function `x ↦ f x - B x y`. -/
+/-- For a convex {lean}`f`, the set of points at which {lean}`y` is a subgradient is convex: it is
+the set of minimisers of the convex function $`x \mapsto f x - B x y`. -/
 theorem convex_setOf_mem_subdifferential (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2}) (y : F) :
     Convex ℝ {x | y ∈ subdifferential B f x} := by
   intro x₁ h₁ x₂ h₂ a b ha hb hab
@@ -434,8 +452,8 @@ theorem convex_setOf_mem_subdifferential (hf : Convex ℝ {p : E × ℝ | f p.1 
   rw [hlin]
   nlinarith [mul_le_mul_of_nonneg_left e₁ ha, mul_le_mul_of_nonneg_left e₂ hb]
 
-/-- The subdifferential is closed for every topology on `F` in which each functional `B x` is
-continuous: it is an intersection of closed half-spaces, or empty. -/
+/-- The subdifferential is closed for every topology on {lean}`F` in which each functional
+{lean}`B x` is continuous: it is an intersection of closed half-spaces, or empty. -/
 theorem isClosed_subdifferential [TopologicalSpace F] (hB : ∀ x, Continuous (B x))
     (f : E → EReal) (x : E) : IsClosed (subdifferential B f x) := by
   rcases eq_or_ne (f x) ⊥ with hbot | hbot
@@ -458,7 +476,8 @@ variable {E F : Type*} [AddCommGroup E] [Module ℝ E] [AddCommGroup F] [Module 
 
 /-! ### Adding an affine function -/
 
-/-- Adding the affine function `z ↦ B z q + c` to `f` translates its subdifferential by `q`. -/
+/-- Adding the affine function $`z \mapsto B z q + c` to {lean}`f` translates its subdifferential by
+{lean}`q`. -/
 -- Not `@[simp]`: `mem_subdifferential_iff` already rewrites the left-hand side.
 theorem mem_subdifferential_add_affine_iff (q : F) (c : ℝ) :
     y ∈ subdifferential B (fun z => f z + ((B z q + c : ℝ) : EReal)) x ↔
@@ -480,16 +499,16 @@ theorem mem_subdifferential_add_affine_iff (q : F) (c : ℝ) :
     simp only [map_sub, LinearMap.sub_apply]
     constructor <;> intro h <;> linarith
 
-/-- Adding the affine function `z ↦ B z q + c` to `f` translates its subgradient images by `q`;
-the right-hand side is written as a preimage under `y ↦ y - q`. -/
+/-- Adding the affine function $`z \mapsto B z q + c` to {lean}`f` translates its subgradient images
+by {lean}`q`; the right-hand side is written as a preimage under $`y \mapsto y - q`. -/
 theorem subgradientImage_add_affine (q : F) (c : ℝ) (s : Set E) :
     subgradientImage B (fun z => f z + ((B z q + c : ℝ) : EReal)) s =
       (· - q) ⁻¹' subgradientImage B f s := by
   ext y
   simp only [mem_subgradientImage_iff, Set.mem_preimage, mem_subdifferential_add_affine_iff]
 
-/-- Adding the affine function `z ↦ B z q + c` to `f` preserves convexity of the real epigraph,
-in both directions. -/
+/-- Adding the affine function $`z \mapsto B z q + c` to {lean}`f` preserves convexity of the real
+epigraph, in both directions. -/
 theorem convex_epigraph_add_affine_iff (q : F) (c : ℝ) :
     Convex ℝ {p : E × ℝ | f p.1 + ((B p.1 q + c : ℝ) : EReal) ≤ p.2} ↔
       Convex ℝ {p : E × ℝ | f p.1 ≤ p.2} := by
@@ -518,8 +537,9 @@ theorem convex_epigraph_add_affine_iff (q : F) (c : ℝ) :
 
 /-! ### Conjugate-subgradient reciprocity -/
 
-/-- **Conjugate-subgradient reciprocity.** If `y` is a subgradient of `f` at `x`, then `x` is a
-subgradient of the conjugate `f⋆` at `y`, for the transposed pairing. -/
+/-- *Conjugate-subgradient reciprocity.* If {lean}`y` is a subgradient of {lean}`f` at {lean}`x`,
+then {lean}`x` is a subgradient of the conjugate $`f^\star` at {lean}`y`, for the transposed
+pairing. -/
 theorem mem_subdifferential_fenchelConjugate_of_mem_subdifferential
     (h : y ∈ subdifferential B f x) :
     x ∈ subdifferential B.flip (fenchelConjugate B f) y := by
@@ -537,7 +557,7 @@ theorem mem_subdifferential_fenchelConjugate_of_mem_subdifferential
         rw [add_comm, ← mem_subdifferential_iff_add_fenchelConjugate_eq]
         exact h
 
-/-- Wherever `f` has a subgradient, `f` agrees with its biconjugate. -/
+/-- Wherever {lean}`f` has a subgradient, {lean}`f` agrees with its biconjugate. -/
 theorem fenchelConjugate_flip_fenchelConjugate_eq_of_mem_subdifferential
     (h : y ∈ subdifferential B f x) :
     fenchelConjugate B.flip (fenchelConjugate B f) x = f x := by
@@ -555,9 +575,9 @@ theorem fenchelConjugate_flip_fenchelConjugate_eq_of_mem_subdifferential
     _ = (t : EReal) + f x - t := by rw [h₂]
     _ = f x := EReal.add_sub_cancel_left
 
-/-- **Conjugate-subgradient reciprocity**, both ways: at a point where `f` agrees with its
-biconjugate, `x` is a subgradient of `f⋆` at `y` exactly when `y` is a subgradient of `f` at
-`x`. -/
+/-- *Conjugate-subgradient reciprocity*, both ways: at a point where {lean}`f` agrees with its
+biconjugate, {lean}`x` is a subgradient of $`f^\star` at {lean}`y` exactly when {lean}`y` is a
+subgradient of {lean}`f` at {lean}`x`. -/
 theorem mem_subdifferential_fenchelConjugate_iff
     (hx : fenchelConjugate B.flip (fenchelConjugate B f) x = f x) :
     x ∈ subdifferential B.flip (fenchelConjugate B f) y ↔ y ∈ subdifferential B f x := by
@@ -571,12 +591,14 @@ section
 variable {E F : Type*} [AddCommGroup E] [Module ℝ E] [AddCommMonoid F] [Module ℝ F]
   (B : E →ₗ[ℝ] F →ₗ[ℝ] ℝ) {f : E → EReal} {x : E} {y : F}
 
-/-- **Subgradients survive raising the conjugate away from them.** Let `g ≥ f⋆` agree with `f⋆`
-at `y`. If `y ∈ ∂f(x)`, then `y` is also a subgradient at `x` of the conjugate `g⋆` (for the
-transposed pairing), which lies below `f` and agrees with `f` at `x`. Taking `g = f⋆` on a set
-`K ∋ y` and `g = ⊤` off it gives a function below `f` that keeps the slope `y`; on a Hilbert space
-with `K` closed and convex, all its slopes lie in `K`
-(`TauCeti.subdifferential_fenchelConjugate_subset_of_eq_top`). -/
+/-- *Subgradients survive raising the conjugate away from them.* Let $`g \ge f^\star` agree with
+$`f^\star` at {lean}`y`. If $`y \in \partial f(x)`, then {lean}`y` is also a subgradient at
+{lean}`x` of the conjugate $`g^\star` (for the transposed pairing), which lies below {lean}`f` and
+agrees with {lean}`f` at {lean}`x`. Taking $`g = f^\star` on a set $`K \ni y` and $`g = \top` off it
+gives a function below {lean}`f` that keeps the slope {lean}`y`; on a Hilbert space with $`K` closed
+and convex, all its slopes lie in $`K`
+({name (scope := "TauCeti.Analysis.Convex.FenchelMoreau")}`TauCeti.subdifferential_fenchelConjugate_subset_of_eq_top`).
+-/
 theorem mem_subdifferential_fenchelConjugate_flip_of_le {g : F → EReal}
     (hg : fenchelConjugate B f ≤ g) (hgy : g y ≤ fenchelConjugate B f y)
     (h : y ∈ subdifferential B f x) :
@@ -628,12 +650,12 @@ variable {E F : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E] [Add
   [Module ℝ F] {B : E →ₗ[ℝ] F →ₗ[ℝ] ℝ} {f : E → EReal} {x : E}
 
 variable (B) in
-/-- The filter of pairs `(x', y')`, with `y'` a subgradient of `f : E → EReal` at `x'` for the
-pairing `B`, as `x'` tends to `x`: the restriction of `comap Prod.fst (𝓝 x) = 𝓝 x ×ˢ ⊤` to the
-graph of the subdifferential. Asymptotic statements about the subdifferential near `x`, such as its
-first-order expansion
-`(fun p ↦ p.2 - y - A (p.1 - x)) =o[subdifferentialNhds B f x] fun p ↦ p.1 - x`,
-are `Asymptotics` statements along this filter. -/
+/-- The filter of pairs $`(x', y')`, with $`y'` a subgradient of {lean}`f : E → EReal` at $`x'` for
+the pairing {lean}`B`, as $`x'` tends to {lean}`x`: the restriction of
+{lean}`comap Prod.fst (𝓝 x) = 𝓝 x ×ˢ ⊤` to the graph of the subdifferential. Asymptotic statements
+about the subdifferential near {lean}`x`, such as its first-order expansion
+$`p_2 - y - A(p_1 - x) = o(p_1 - x)` along {lean}`subdifferentialNhds B f x`, are
+{name}`Asymptotics.IsLittleO` statements along this filter. -/
 def subdifferentialNhds (f : E → EReal) (x : E) : Filter (E × F) :=
   comap Prod.fst (𝓝 x) ⊓ 𝓟 {p | p.2 ∈ subdifferential B f p.1}
 
@@ -659,8 +681,9 @@ theorem eventually_mem_subdifferentialNhds :
     ∀ᶠ p in subdifferentialNhds B f x, p.2 ∈ subdifferential B f p.1 :=
   mem_inf_of_right (mem_principal_self _)
 
-/-- A map `h` tends to `subdifferentialNhds B f x` along `l` exactly when its first coordinate
-tends to `x` and its second coordinate is eventually a subgradient of `f` at the first. -/
+/-- A map {lean}`h` tends to {lean}`subdifferentialNhds B f x` along {lean}`l` exactly when its
+first coordinate tends to {lean}`x` and its second coordinate is eventually a subgradient of
+{lean}`f` at the first. -/
 theorem tendsto_subdifferentialNhds_iff {α : Type*} {l : Filter α} {h : α → E × F} :
     Tendsto h l (subdifferentialNhds B f x) ↔
       Tendsto (fun a => (h a).1) l (𝓝 x) ∧ ∀ᶠ a in l, (h a).2 ∈ subdifferential B f (h a).1 := by
@@ -670,8 +693,8 @@ theorem tendsto_subdifferentialNhds_iff {α : Type*} {l : Filter α} {h : α →
 theorem tendsto_fst_subdifferentialNhds : Tendsto Prod.fst (subdifferentialNhds B f x) (𝓝 x) :=
   (tendsto_subdifferentialNhds_iff.1 tendsto_id).1
 
-/-- If `u` tends to `x` along `l` and `g a` is eventually a subgradient of `f` at `u a`, then
-`a ↦ (u a, g a)` tends to `subdifferentialNhds B f x`. -/
+/-- If {lean}`u` tends to {lean}`x` along {lean}`l` and $`g(a)` is eventually a subgradient of
+{lean}`f` at $`u(a)`, then $`a \mapsto (u a, g a)` tends to {lean}`subdifferentialNhds B f x`. -/
 theorem tendsto_subdifferentialNhds {α : Type*} {l : Filter α} {u : α → E} {g : α → F}
     (hu : Tendsto u l (𝓝 x)) (hg : ∀ᶠ a in l, g a ∈ subdifferential B f (u a)) :
     Tendsto (fun a => (u a, g a)) l (subdifferentialNhds B f x) :=
@@ -687,9 +710,10 @@ open scoped Topology
 variable {E F G : Type*} [SeminormedAddCommGroup E] [Module ℝ E] [AddCommMonoid F] [Module ℝ F]
   [SeminormedAddCommGroup G] {B : E →ₗ[ℝ] F →ₗ[ℝ] ℝ} {f : E → EReal} {x : E}
 
-/-- A function `g` of the pairs `(x', y')` is `o(‖x' - x‖)` along `subdifferentialNhds B f x`
-exactly when, for every `ε > 0`, every subgradient `y'` of `f` at every point `x'` close enough to
-`x` satisfies `‖g (x', y')‖ ≤ ε * ‖x' - x‖`. -/
+/-- A function {lean}`g` of the pairs $`(x', y')` is $`o(\|x' - x\|)` along
+{lean}`subdifferentialNhds B f x` exactly when, for every $`\varepsilon > 0`, every subgradient
+$`y'` of {lean}`f` at every point $`x'` close enough to {lean}`x` satisfies
+$`\|g(x', y')\| \le \varepsilon \|x' - x\|`. -/
 theorem isLittleO_subdifferentialNhds_iff {g : E × F → G} :
     g =o[subdifferentialNhds B f x] (fun p => p.1 - x) ↔
       ∀ ε > 0, ∀ᶠ x' in 𝓝 x, ∀ y' ∈ subdifferential B f x', ‖g (x', y')‖ ≤ ε * ‖x' - x‖ := by

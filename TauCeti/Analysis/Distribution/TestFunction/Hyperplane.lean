@@ -13,21 +13,24 @@ import Mathlib.Analysis.Calculus.LineDeriv.Basic
 import TauCeti.Analysis.Distribution.TestFunction.Basic
 import TauCeti.Analysis.Distribution.TestFunction.LineDeriv
 import TauCeti.Analysis.Normed.Module.LipschitzHyperplane
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Test vector fields vanishing normally on a hyperplane
 
-A test vector field whose normal component `f ∘ χ` vanishes on a hyperplane `{f = a}` has normal
-component `O (|f - a|)`: `StrongDual.exists_abs_apply_le_mul_abs_sub`.
+A test vector field whose normal component $`f \circ \chi` vanishes on a hyperplane $`\{f = a\}` has
+normal component $`O(|f - a|)`: {forward}`StrongDual.exists_abs_apply_le_mul_abs_sub`.
 
-Given a hyperplane `{f = c}`, a test vector field `φ` extends its normal component off the
-hyperplane in a fixed direction `w` with `f w = 1`, by a smooth cutoff
-(`StrongDual.exists_coe_eq_cutoff_normal_field`); the extension is divergence-free above the
-hyperplane up to the cutoff (`StrongDual.divergenceCLM_cutoff_normal_field`). Two admissible test
-vector fields are interpolated across the hyperplane by the smooth transition
-(`StrongDual.exists_interpolation_divergence`), with an error term which is uniformly bounded when
-the normal component of their difference vanishes on the hyperplane
-(`StrongDual.exists_abs_deriv_smoothTransition_mul_le_indicator`).
+Given a hyperplane $`\{f = c\}`, a test vector field $`\varphi` extends its normal component off the
+hyperplane in a fixed direction $`w` with $`f(w) = 1`, by a smooth cutoff
+({forward}`StrongDual.exists_coe_eq_cutoff_normal_field`); the extension is divergence-free above
+the hyperplane up to the cutoff ({forward}`StrongDual.divergenceCLM_cutoff_normal_field`). Two
+admissible test vector fields are interpolated across the hyperplane by the smooth transition
+({forward}`StrongDual.exists_interpolation_divergence`), with an error term which is uniformly
+bounded when the normal component of their difference vanishes on the hyperplane
+({forward}`StrongDual.exists_abs_deriv_smoothTransition_mul_le_indicator`).
 -/
 
 public section
@@ -37,8 +40,8 @@ open scoped Distributions Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- A test vector field whose normal component `f ∘ χ` vanishes on the hyperplane `{f = a}` has
-normal component `O (|f - a|)`. -/
+/-- A test vector field whose normal component $`f \circ \chi` vanishes on the hyperplane
+$`\{f = a\}` has normal component $`O(|f - a|)`. -/
 theorem StrongDual.exists_abs_apply_le_mul_abs_sub (f : StrongDual ℝ E) (a : ℝ) {Ω : Opens E}
     {χ : 𝓓(Ω, E)} (hχ : ∀ x, f x = a → f (χ x) = 0) : ∃ C, ∀ x, |f (χ x)| ≤ C * |f x - a| := by
   by_cases hf : f = 0
@@ -52,9 +55,9 @@ theorem StrongDual.exists_abs_apply_le_mul_abs_sub (f : StrongDual ℝ E) (a : �
   exact ⟨L * ‖v‖, fun x => by
     simpa using hL.norm_le_mul_abs_sub_of_eq_zero (f := f) hv hχ x⟩
 
-/-- The cutoff field `x ↦ η (f x) · f (φ (x - (f x - c) • w)) • w` used to extend the normal
-component of `φ` off the hyperplane `{f = c}` is a test vector field, where `w` is any vector
-and `η` is a smooth cutoff equal to one on `[c, c + n]`. -/
+/-- The cutoff field $`x \mapsto \eta(f(x)) \cdot f(\varphi(x - (f(x) - c) \cdot w)) \cdot w` used
+to extend the normal component of {lean}`φ` off the hyperplane $`\{f = c\}` is a test vector field,
+where {lean}`w` is any vector and $`\eta` is a smooth cutoff equal to one on $`[c, c + n]`. -/
 theorem StrongDual.exists_coe_eq_cutoff_normal_field
     (f : StrongDual ℝ E) (c : ℝ) (w : E)
     (φ : 𝓓(⊤, E)) (n : ℕ) : ∃ ψ : 𝓓(⊤, E), ⇑ψ = fun x =>
@@ -75,8 +78,8 @@ theorem StrongDual.exists_coe_eq_cutoff_normal_field
 
 
 variable [FiniteDimensional ℝ E] in
-/-- Above the hyperplane `{f = c}`, the divergence of the cutoff field of
-`StrongDual.exists_coe_eq_cutoff_normal_field` only sees the upper cutoff. -/
+/-- Above the hyperplane $`\{f = c\}`, the divergence of the cutoff field of
+{name}`StrongDual.exists_coe_eq_cutoff_normal_field` only sees the upper cutoff. -/
 theorem StrongDual.divergenceCLM_cutoff_normal_field
     (f : StrongDual ℝ E) (c : ℝ) {w : E}
     (hw : f w = 1) (φ : 𝓓(⊤, E)) (n : ℕ) {ψ : 𝓓(⊤, E)} (hψ : ⇑ψ = fun x =>
@@ -111,9 +114,9 @@ theorem StrongDual.divergenceCLM_cutoff_normal_field
   rw [divergenceCLM_apply, hloc.fderiv_eq, trace_fderiv_smul_const hhd,
     ← hhd.lineDeriv_eq_fderiv, lineDeriv, hline, hd.deriv]
 
-/-- The error term `ψ₀' ((n + 1) (f - a)) (n + 1) f (χ)` of the interpolation of two test vector
-fields is dominated, uniformly in `n`, by a constant on the support of `χ`, when the normal
-component of `χ` vanishes on the hyperplane `{f = a}`. -/
+/-- The error term $`\psi_0' ((n + 1) (f - a)) (n + 1) f (\chi)` of the interpolation of two test
+vector fields is dominated, uniformly in $`n`, by a constant on the support of {lean}`χ`, when the
+normal component of {lean}`χ` vanishes on the hyperplane $`\{f = a\}`. -/
 theorem StrongDual.exists_abs_deriv_smoothTransition_mul_le_indicator
     (f : StrongDual ℝ E) (a : ℝ)
     {Ω : Opens E} {χ : 𝓓(Ω, E)} (hχ : ∀ x, f x = a → f (χ x) = 0) :
@@ -132,9 +135,12 @@ theorem StrongDual.exists_abs_deriv_smoothTransition_mul_le_indicator
   · simp [image_eq_zero_of_notMem_tsupport hx, hx]
 
 variable [FiniteDimensional ℝ E] in
-/-- Interpolating two admissible test vector fields `φ` and `ψ` across the hyperplane `{f = a}` by
-`Φₙ = φ + σₙ (ψ - φ)`, where `σₙ = ψ₀ ((n + 1) (f - a))` for the smooth transition `ψ₀`, gives
-admissible test vector fields, with divergence `div φ + σₙ div (ψ - φ) + σₙ' f (ψ - φ)`. -/
+/-- Interpolating two admissible test vector fields {lean}`φ` and {lean}`ψ` across the hyperplane
+$`\{f = a\}` by $`\Phi_n = \varphi + \sigma_n (\psi - \varphi)`, where
+$`\sigma_n = \psi_0 ((n + 1) (f - a))` for the smooth transition $`\psi_0`, gives admissible test
+vector fields, with divergence
+$`\operatorname{div} \varphi + \sigma_n \operatorname{div}(\psi - \varphi) + \sigma_n' f(\psi - \varphi)`.
+-/
 theorem StrongDual.exists_interpolation_divergence
     (f : StrongDual ℝ E) (a : ℝ) {Ω : Opens E}
     {φ ψ : 𝓓(Ω, E)} (hφ : ∀ x, ‖φ x‖ ≤ 1) (hψ : ∀ x, ‖ψ x‖ ≤ 1) :

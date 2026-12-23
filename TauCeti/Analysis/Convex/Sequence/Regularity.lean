@@ -9,6 +9,9 @@ public import TauCeti.Analysis.Convex.Sequence.Face
 public import Mathlib.Analysis.Convex.Continuous
 public import Mathlib.Topology.Order.Lattice
 public import Mathlib.Topology.Algebra.Ring.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regularity of supporting values
@@ -19,21 +22,20 @@ and is a lower interval of slopes. No convexity assumption on the heights is nee
 The real supporting value is continuous on the interior of this slope domain.
 For the empty sequence, the real supporting value is the constant zero function.
 
-For a nonempty finite point set, the supporting value is the minimum of finitely many
-real affine functions on the whole slope line. For a convex height sequence, a finite
-edge `[m, m+1]` gives the finite set of finite-height indices `n ≤ m`, which computes
-every supporting value at slopes strictly below `unitSlope h m`, with no bounded-domain
-assumption. Consequently the real supporting value is continuous there. The same finite
-set works on every compact slope interval below that edge; no assertion is made at a
-limiting terminal-ray slope.
+For a nonempty finite point set, the supporting value is the minimum of finitely many real affine
+functions on the whole slope line. For a convex height sequence, a finite edge $`[m, m+1]` gives the
+finite set of finite-height indices $`n \le m`, which computes every supporting value at slopes
+strictly below {forward_lean (ns := TauCeti.IsConvexSeq)}`unitSlope h m`, with no bounded-domain
+assumption. Consequently the real supporting value is continuous there. The same finite set works on
+every compact slope interval below that edge; no assertion is made at a limiting terminal-ray slope.
 These finite reductions are useful for identifying active coefficients and for local
 piecewise-affine descriptions of Newton polygons.
 
 ## References
 
-* N. Koblitz, *p-adic Numbers, p-adic Analysis, and Zeta-Functions*, second edition,
+* N. Koblitz, _p-adic Numbers, p-adic Analysis, and Zeta-Functions_, second edition,
   Chapter IV §3.
-* M. Lazard, *Les zéros d'une fonction analytique d'une variable sur un corps valué complet*,
+* M. Lazard, _Les zéros d'une fonction analytique d'une variable sur un corps valué complet_,
   Publications Mathématiques de l'IHÉS 14 (1962), §1.
 -/
 

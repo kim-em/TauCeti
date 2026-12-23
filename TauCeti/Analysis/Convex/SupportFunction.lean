@@ -9,69 +9,84 @@ public import TauCeti.Analysis.Convex.FenchelMoreau
 public import TauCeti.Analysis.Convex.NormalCone
 public import TauCeti.Analysis.InnerProductSpace.Continuous
 import Mathlib.Algebra.Order.Group.Pointwise.CompleteLattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Support functions
 
-Let `E` and `F` be real vector spaces paired by a bilinear form `B : E →ₗ[ℝ] F →ₗ[ℝ] ℝ`. The
-*support function* of a set `C ⊆ E` is the extended-real function
+Let $`E` and $`F` be real vector spaces paired by a bilinear form
+$`B : E \to_{\mathbb{R}} F \to_{\mathbb{R}} \mathbb{R}`. The _support function_ of a set
+$`C \subseteq E` is the extended-real function
 
-`σ_C y = ⨆ x ∈ C, B x y`
+$`\sigma_C(y) = \sup_{x \in C} B(x, y)`
 
-on `F` (`TauCeti.supportFunction`). It is `⊥` exactly when `C` is empty, and is not `⊤` exactly
-when the pairing values in direction `y` are bounded above (`TauCeti.supportFunction_ne_top_iff`).
-It is the Legendre–Fenchel conjugate of the indicator `ι_C` of `C`
-(`TauCeti.fenchelConjugate_constraintIndicator`), so it is convex, and lower semicontinuous
-whenever each functional `B x` is continuous; it is subadditive and positively homogeneous; and it
-does not see the difference between `C` and its convex hull, nor, when each functional `B · y` is
-continuous, its closed convex hull (`TauCeti.supportFunction_closure_convexHull`).
+on $`F` ({forward}`TauCeti.supportFunction`). It is {lean}`(⊥ : EReal)` exactly when $`C` is empty,
+and is not {lean}`(⊤ : EReal)` exactly when the pairing values in direction $`y` are bounded above
+({forward}`TauCeti.supportFunction_ne_top_iff`). It is the Legendre–Fenchel conjugate of the
+indicator $`\iota_C` of $`C` ({forward}`TauCeti.fenchelConjugate_constraintIndicator`), so it is
+convex, and lower semicontinuous whenever each functional $`B(x)` is continuous; it is subadditive
+and positively homogeneous; and it does not see the difference between $`C` and its convex hull,
+nor, when each functional $`B \cdot y` is continuous, its closed convex hull
+({forward}`TauCeti.supportFunction_closure_convexHull`).
 
-When `E` is locally convex, `B` represents every continuous linear functional on `E` and each
-functional `B · y` is continuous, the Fenchel–Moreau theorem identifies the conjugate of `σ_C`
-with the indicator of the closed convex hull of `C`
-(`TauCeti.fenchelConjugate_flip_supportFunction`). Hence the support function determines the
-closed convex hull: a point lies in `closure (convexHull ℝ C)` exactly when `B x y ≤ σ_C y` for
-every `y` (`TauCeti.mem_closure_convexHull_iff_forall_le_supportFunction`), and two sets have the
+When $`E` is locally convex, $`B` represents every continuous linear functional on $`E` and each
+functional $`B \cdot y` is continuous, the Fenchel–Moreau theorem identifies the conjugate of
+$`\sigma_C` with the indicator of the closed convex hull of $`C`
+({forward}`TauCeti.fenchelConjugate_flip_supportFunction`). Hence the support function determines
+the closed convex hull: a point lies in
+$`\operatorname{closure}(\operatorname{convexHull}(\mathbb{R}, C))` exactly when
+$`B x y \le \sigma_C y` for every $`y`
+({forward}`TauCeti.mem_closure_convexHull_iff_forall_le_supportFunction`), and two sets have the
 same support function exactly when their closed convex hulls agree
-(`TauCeti.supportFunction_eq_supportFunction_iff`). The inner product pairing of a real Hilbert
-space satisfies these hypotheses (`TauCeti.fenchelConjugate_innerₗ_supportFunction_innerₗ`,
-`TauCeti.mem_closure_convexHull_iff_forall_inner_le_supportFunction`). Under the conventions of
-`EReal` both identities hold for empty `C`, where `σ_C = ⊥` and its conjugate is `⊤`.
+({forward}`TauCeti.supportFunction_eq_supportFunction_iff`). The inner product pairing of a real
+Hilbert space satisfies these hypotheses
+({forward}`TauCeti.fenchelConjugate_innerₗ_supportFunction_innerₗ`,
+{forward}`TauCeti.mem_closure_convexHull_iff_forall_inner_le_supportFunction`). Under the
+conventions of {name}`EReal` both identities hold for empty $`C`, where $`\sigma_C = \bot` and its
+conjugate is {lean}`(⊤ : EReal)`.
 
 ## Main declarations
 
-* `TauCeti.supportFunction B C`: the support function of `C` for the pairing `B`.
-* `TauCeti.fenchelConjugate_constraintIndicator`: `ι_C⋆ = σ_C` for any pairing.
-* `TauCeti.supportFunction_add_le` and `TauCeti.supportFunction_smul`: sublinearity.
-* `TauCeti.convex_epigraph_supportFunction` and `TauCeti.lowerSemicontinuous_supportFunction`.
-* `TauCeti.supportFunction_closure_convexHull`: `σ` of the closed convex hull of `C` is `σ_C`.
-* `TauCeti.fenchelConjugate_flip_supportFunction`: for a pairing representing the continuous
-  dual, `σ_C⋆` is the indicator of the closed convex hull of `C`;
-  `TauCeti.fenchelConjugate_innerₗ_supportFunction_innerₗ` is the Hilbert space case.
-* `TauCeti.mem_closure_convexHull_iff_forall_le_supportFunction` and
-  `TauCeti.supportFunction_eq_supportFunction_iff`: the support function determines the closed
-  convex hull; `TauCeti.mem_closure_convexHull_iff_forall_inner_le_supportFunction` is the
-  Hilbert space case of the former.
+* {forward}`TauCeti.supportFunction` applied to $`B` and $`C`: the support function of $`C` for the
+  pairing $`B`.
+* {forward}`TauCeti.fenchelConjugate_constraintIndicator`: $`\iota_C^\star = \sigma_C` for any
+  pairing.
+* {forward}`TauCeti.supportFunction_add_le` and {forward}`TauCeti.supportFunction_smul`:
+  sublinearity.
+* {forward}`TauCeti.convex_epigraph_supportFunction` and
+  {forward}`TauCeti.lowerSemicontinuous_supportFunction`.
+* {forward}`TauCeti.supportFunction_closure_convexHull`: $`\sigma` of the closed convex hull of $`C`
+  is $`\sigma_C`.
+* {forward}`TauCeti.fenchelConjugate_flip_supportFunction`: for a pairing representing the
+  continuous dual, $`\sigma_C^\star` is the indicator of the closed convex hull of $`C`;
+  {forward}`TauCeti.fenchelConjugate_innerₗ_supportFunction_innerₗ` is the Hilbert space case.
+* {forward}`TauCeti.mem_closure_convexHull_iff_forall_le_supportFunction` and
+  {forward}`TauCeti.supportFunction_eq_supportFunction_iff`: the support function determines the
+  closed convex hull; {forward}`TauCeti.mem_closure_convexHull_iff_forall_inner_le_supportFunction`
+  is the Hilbert space case of the former.
 
-* `Set.realSupportFunction`: the real supremum of inner products in a given direction
-  (`Set.realSupportFunction_eq_sSup`); it is invariant under convex hull and closure
-  (`Set.realSupportFunction_convexHull`, `Set.realSupportFunction_closure`), is attained on
-  nonempty compact sets (`IsCompact.isGreatest_realSupportFunction`), is nonnegatively
-  homogeneous in the direction (`Set.realSupportFunction_smul_right`), and satisfies the
-  closed-ball estimate `Set.abs_realSupportFunction_sub_le_of_subset_closedBall`, so it is
-  continuous for bounded sets (`Set.continuous_realSupportFunction`). It transforms under
-  linear isometries by `Set.realSupportFunction_image_linearIsometryEquiv`, and the support
-  function of a closed ball is `Set.realSupportFunction_closedBall`. The support function of a
-  pair of points and of a segment is the larger of the two endpoint values
-  (`Set.realSupportFunction_pair`, `Set.realSupportFunction_segment`).
+* {forward}`Set.realSupportFunction`: the real supremum of inner products in a given direction
+  ({forward}`Set.realSupportFunction_eq_sSup`); it is invariant under convex hull and closure
+  ({forward}`Set.realSupportFunction_convexHull`, {forward}`Set.realSupportFunction_closure`), is
+  attained on nonempty compact sets ({forward}`IsCompact.isGreatest_realSupportFunction`), is
+  nonnegatively homogeneous in the direction ({forward}`Set.realSupportFunction_smul_right`), and
+  satisfies the closed-ball estimate
+  {forward}`Set.abs_realSupportFunction_sub_le_of_subset_closedBall`, so it is continuous for
+  bounded sets ({forward}`Set.continuous_realSupportFunction`). It transforms under linear
+  isometries by {forward}`Set.realSupportFunction_image_linearIsometryEquiv`, and the support
+  function of a closed ball is {forward}`Set.realSupportFunction_closedBall`. The support function
+  of a pair of points and of a segment is the larger of the two endpoint values
+  ({forward}`Set.realSupportFunction_pair`, {forward}`Set.realSupportFunction_segment`).
 
 ## References
 
-* R. Schneider, *Convex Bodies: The Brunn–Minkowski Theory*, §1.7.
+* R. Schneider, _Convex Bodies: The Brunn–Minkowski Theory_, §1.7.
 
 * H. H. Bauschke and P. L. Combettes, *Convex Analysis and Monotone Operator Theory in Hilbert
   Spaces*, 2nd ed., CMS Books in Mathematics, Springer 2017, Example 13.3(i), p. 221.
-* J. M. Borwein and A. S. Lewis, *Convex Analysis and Nonlinear Optimization*, 2nd ed., CMS Books
+* J. M. Borwein and A. S. Lewis, _Convex Analysis and Nonlinear Optimization_, 2nd ed., CMS Books
   in Mathematics, Springer 2006, Corollary 4.2.3, p. 77.
 -/
 
@@ -88,8 +103,9 @@ section Pairing
 
 variable {E F : Type*} [AddCommMonoid E] [Module ℝ E] [AddCommMonoid F] [Module ℝ F]
 
-/-- The support function `y ↦ ⨆ x ∈ C, B x y` of a set `C ⊆ E` for the pairing `B`. It is `⊥` when
-`C` is empty and `⊤` where `B · y` is unbounded above on `C`. -/
+/-- The support function {lean}`fun y ↦ ⨆ x ∈ C, (B x y : EReal)` of a set $`C \subseteq E` for the
+pairing {lean}`B`. It is {lean}`(⊥ : EReal)` when {lean}`C` is empty and {lean}`(⊤ : EReal)` where
+$`B \cdot y` is unbounded above on {lean}`C`. -/
 def supportFunction (B : E →ₗ[ℝ] F →ₗ[ℝ] ℝ) (C : Set E) (y : F) : EReal :=
   ⨆ x ∈ C, (B x y : EReal)
 
@@ -99,16 +115,16 @@ variable (B : E →ₗ[ℝ] F →ₗ[ℝ] ℝ) {C D : Set E} {x : E} {y : F} {a 
 theorem supportFunction_apply (C : Set E) (y : F) :
     supportFunction B C y = ⨆ x ∈ C, (B x y : EReal) := (rfl)
 
-/-- Every point of `C` bounds the support function from below. -/
+/-- Every point of {lean}`C` bounds the support function from below. -/
 theorem le_supportFunction (hx : x ∈ C) (y : F) : (B x y : EReal) ≤ supportFunction B C y :=
   le_iSup₂_of_le x hx le_rfl
 
-/-- An upper bound for the support function is an upper bound for the pairing on `C`. -/
+/-- An upper bound for the support function is an upper bound for the pairing on {lean}`C`. -/
 theorem supportFunction_le_iff : supportFunction B C y ≤ a ↔ ∀ x ∈ C, (B x y : EReal) ≤ a :=
   iSup₂_le_iff
 
-/-- The support function is not `⊤` exactly when the pairing values on `C` in direction `y`
-are bounded above. -/
+/-- The support function is not {lean}`(⊤ : EReal)` exactly when the pairing values on {lean}`C` in
+direction {lean}`y` are bounded above. -/
 @[simp] theorem supportFunction_ne_top_iff :
     supportFunction B C y ≠ ⊤ ↔ BddAbove ((fun x ↦ B x y) '' C) := by
   have hbound (a : ℝ) :
@@ -121,21 +137,21 @@ are bounded above. -/
   · rintro ⟨a, ha⟩
     exact ne_top_of_le_ne_top (EReal.coe_ne_top a) ((hbound a).mpr ha)
 
-/-- The support function of the empty set is `⊥`. -/
+/-- The support function of the empty set is {lean}`(⊥ : EReal)`. -/
 @[simp]
 theorem supportFunction_empty (y : F) : supportFunction B ∅ y = ⊥ := by
   simp [supportFunction_apply]
 
-/-- The support function takes the value `⊥` exactly at empty sets. -/
+/-- The support function takes the value {lean}`(⊥ : EReal)` exactly at empty sets. -/
 @[simp]
 theorem supportFunction_eq_bot_iff : supportFunction B C y = ⊥ ↔ C = ∅ := by
   simp [supportFunction_apply, eq_empty_iff_forall_notMem]
 
-/-- The support function of a nonempty set is never `⊥`. -/
+/-- The support function of a nonempty set is never {lean}`(⊥ : EReal)`. -/
 theorem supportFunction_ne_bot (hC : C.Nonempty) (y : F) : supportFunction B C y ≠ ⊥ := by
   simpa using hC.ne_empty
 
-/-- The support function of a singleton `{x}` is `B x`. -/
+/-- The support function of a singleton {lean}`({x} : Set E)` is {lean}`B x`. -/
 @[simp]
 theorem supportFunction_singleton (x : E) (y : F) : supportFunction B {x} y = B x y := by
   simp [supportFunction_apply]
@@ -151,8 +167,8 @@ theorem supportFunction_union (C D : Set E) (y : F) :
 theorem supportFunction_mono (h : C ⊆ D) : supportFunction B C ≤ supportFunction B D :=
   fun _ ↦ biSup_mono h
 
-/-- **Indicator–support duality**: the conjugate of the indicator of `C` is the support function
-of `C`. -/
+/-- *Indicator–support duality*: the conjugate of the indicator of {lean}`C` is the support function
+of {lean}`C`. -/
 @[simp]
 theorem fenchelConjugate_constraintIndicator (C : Set E) :
     fenchelConjugate B (constraintIndicator C) = supportFunction B C := by
@@ -184,14 +200,14 @@ theorem convex_epigraph_supportFunction (C : Set E) :
   rw [← fenchelConjugate_constraintIndicator]
   exact convex_epigraph_fenchelConjugate B _
 
-/-- A support function is lower semicontinuous for every topology on `F` in which each functional
-`B x` is continuous. -/
+/-- A support function is lower semicontinuous for every topology on {lean}`F` in which each
+functional $`B(x)` is continuous. -/
 theorem lowerSemicontinuous_supportFunction [TopologicalSpace F] (hB : ∀ x, Continuous (B x))
     (C : Set E) : LowerSemicontinuous (supportFunction B C) := by
   rw [← fenchelConjugate_constraintIndicator]
   exact lowerSemicontinuous_fenchelConjugate B hB _
 
-/-- The support function of the convex hull of `C` is the support function of `C`. -/
+/-- The support function of the convex hull of {lean}`C` is the support function of {lean}`C`. -/
 @[simp]
 theorem supportFunction_convexHull (C : Set E) :
     supportFunction B (convexHull ℝ C) = supportFunction B C := by
@@ -203,8 +219,8 @@ theorem supportFunction_convexHull (C : Set E) :
     ⟨fun _ _ _ hs _ hr ↦ (EReal.coe_le_coe_iff.2 hr.2).trans hs⟩
   exact convexHull_min (fun x hx ↦ le_supportFunction B hx y) (hI.linear_preimage (B.flip y)) hx
 
-/-- The support function of the closure of `C` is the support function of `C`, when every
-functional `B · y` is continuous. -/
+/-- The support function of the closure of {lean}`C` is the support function of {lean}`C`, when
+every functional $`B \cdot y` is continuous. -/
 theorem supportFunction_closure [TopologicalSpace E] (hB : ∀ y, Continuous fun x ↦ B x y)
     (C : Set E) : supportFunction B (closure C) = supportFunction B C := by
   refine le_antisymm (fun y ↦ (supportFunction_le_iff B).2 fun x hx ↦ ?_)
@@ -212,8 +228,8 @@ theorem supportFunction_closure [TopologicalSpace E] (hB : ∀ y, Continuous fun
   exact closure_minimal (fun x hx ↦ le_supportFunction B hx y)
     (isClosed_Iic.preimage (continuous_coe_real_ereal.comp (hB y))) hx
 
-/-- The support function of the closed convex hull of `C` is the support function of `C`, when
-every functional `B · y` is continuous. -/
+/-- The support function of the closed convex hull of {lean}`C` is the support function of
+{lean}`C`, when every functional $`B \cdot y` is continuous. -/
 @[simp]
 theorem supportFunction_closure_convexHull [TopologicalSpace E]
     (hB : ∀ y, Continuous fun x ↦ B x y) (C : Set E) :
@@ -228,9 +244,10 @@ variable {E F : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E] [IsT
   [ContinuousSMul ℝ E] [LocallyConvexSpace ℝ E] [AddCommGroup F] [Module ℝ F]
   {B : E →ₗ[ℝ] F →ₗ[ℝ] ℝ}
 
-/-- **Support–indicator duality**: for a pairing `B` that represents every continuous linear
-functional on the locally convex space `E` and makes every functional `B · y` continuous, the
-conjugate of the support function of `C` is the indicator of the closed convex hull of `C`. -/
+/-- *Support–indicator duality*: for a pairing {lean}`B` that represents every continuous linear
+functional on the locally convex space {lean}`E` and makes every functional $`B \cdot y` continuous,
+the conjugate of the support function of {lean}`C` is the indicator of the closed convex hull of
+{lean}`C`. -/
 theorem fenchelConjugate_flip_supportFunction (hB : ∀ ℓ : E →L[ℝ] ℝ, ∃ y, ∀ x, B x y = ℓ x)
     (hBc : ∀ y, Continuous fun x ↦ B x y) (C : Set E) :
     fenchelConjugate B.flip (supportFunction B C) =
@@ -240,9 +257,9 @@ theorem fenchelConjugate_flip_supportFunction (hB : ∀ ℓ : E →L[ℝ] ℝ, �
     (convex_epigraph_constraintIndicator (convex_convexHull ℝ C).closure)
     (lowerSemicontinuous_constraintIndicator isClosed_closure) (constraintIndicator_ne_bot _)
 
-/-- For a pairing `B` that represents every continuous linear functional on the locally convex
-space `E` and makes every functional `B · y` continuous, a point lies in the closed convex hull of
-`C` exactly when it satisfies every inequality `B x y ≤ σ_C y`. -/
+/-- For a pairing {lean}`B` that represents every continuous linear functional on the locally convex
+space {lean}`E` and makes every functional $`B \cdot y` continuous, a point lies in the closed
+convex hull of {lean}`C` exactly when it satisfies every inequality $`B x y \le \sigma_C y`. -/
 theorem mem_closure_convexHull_iff_forall_le_supportFunction
     (hB : ∀ ℓ : E →L[ℝ] ℝ, ∃ y, ∀ x, B x y = ℓ x) (hBc : ∀ y, Continuous fun x ↦ B x y)
     {C : Set E} {x : E} :
@@ -251,9 +268,9 @@ theorem mem_closure_convexHull_iff_forall_le_supportFunction
     fenchelConjugate_le_iff]
   simp only [LinearMap.flip_apply, EReal.sub_nonpos]
 
-/-- For a pairing `B` that represents every continuous linear functional on the locally convex
-space `E` and makes every functional `B · y` continuous, two sets have the same support function
-exactly when they have the same closed convex hull. -/
+/-- For a pairing {lean}`B` that represents every continuous linear functional on the locally convex
+space {lean}`E` and makes every functional $`B \cdot y` continuous, two sets have the same support
+function exactly when they have the same closed convex hull. -/
 theorem supportFunction_eq_supportFunction_iff (hB : ∀ ℓ : E →L[ℝ] ℝ, ∃ y, ∀ x, B x y = ℓ x)
     (hBc : ∀ y, Continuous fun x ↦ B x y) {C D : Set E} :
     supportFunction B C = supportFunction B D ↔
@@ -269,8 +286,8 @@ section Hilbert
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
 
-/-- **Support–indicator duality** on a real Hilbert space: the conjugate of the support function
-of `C` is the indicator of the closed convex hull of `C`. -/
+/-- *Support–indicator duality* on a real Hilbert space: the conjugate of the support function
+of {lean}`C` is the indicator of the closed convex hull of {lean}`C`. -/
 @[simp]
 theorem fenchelConjugate_innerₗ_supportFunction_innerₗ (C : Set H) :
     fenchelConjugate (innerₗ H) (supportFunction (innerₗ H) C) =
@@ -278,8 +295,8 @@ theorem fenchelConjugate_innerₗ_supportFunction_innerₗ (C : Set H) :
   rw [← fenchelConjugate_flip_supportFunction exists_innerₗ_eq continuous_innerₗ_apply_left,
     flip_innerₗ]
 
-/-- On a real Hilbert space, a point lies in the closed convex hull of `C` exactly when it satisfies
-every inequality `⟪x, y⟫ ≤ σ_C y`. -/
+/-- On a real Hilbert space, a point lies in the closed convex hull of {lean}`C` exactly when it
+satisfies every inequality $`\langle x, y\rangle \le \sigma_C(y)`. -/
 theorem mem_closure_convexHull_iff_forall_inner_le_supportFunction {C : Set H} {x : H} :
     x ∈ closure (convexHull ℝ C) ↔ ∀ y, (⟪x, y⟫ : EReal) ≤ supportFunction (innerₗ H) C y := by
   simpa only [innerₗ_apply_apply] using mem_closure_convexHull_iff_forall_le_supportFunction
@@ -298,12 +315,13 @@ open TauCeti (supportFunction le_supportFunction supportFunction_le_iff supportF
 
 variable {E : Type*} [SeminormedAddCommGroup E] [InnerProductSpace ℝ E] {K : Set E}
 
-/-- The real support function is the `EReal.toReal` of the extended-real support function for
+/-- The real support function is the {name}`EReal.toReal` of the extended-real support function for
 the inner product pairing. It is zero where the extended-real value is infinite. -/
 def realSupportFunction (K : Set E) (u : E) : ℝ :=
   (supportFunction (innerₗ E) K u).toReal
 
-/-- The defining formula for `realSupportFunction` in terms of `TauCeti.supportFunction`. -/
+/-- The defining formula for {name}`realSupportFunction` in terms of
+{name}`TauCeti.supportFunction`. -/
 theorem realSupportFunction_def (K : Set E) (u : E) :
     realSupportFunction K u = (supportFunction (innerₗ E) K u).toReal := (rfl)
 
@@ -362,7 +380,7 @@ theorem realSupportFunction_mono {L : Set E} {u : E} (hK : K.Nonempty) (hKL : K 
     le_realSupportFunction (hKL hx) hL
 
 /-- The real support function is the real supremum of the inner product values in direction
-`u`. Both sides are zero for an empty or unbounded-above image. -/
+{lean}`u`. Both sides are zero for an empty or unbounded-above image. -/
 theorem realSupportFunction_eq_sSup (K : Set E) (u : E) :
     realSupportFunction K u = sSup ((fun x ↦ ⟪x, u⟫) '' K) := by
   obtain rfl | hK := K.eq_empty_or_nonempty
@@ -429,8 +447,8 @@ theorem realSupportFunction_smul_right (K : Set E) {c : ℝ} (hc : 0 ≤ c) (u :
 @[simp] theorem realSupportFunction_zero_right (K : Set E) : realSupportFunction K 0 = 0 := by
   simpa only [zero_smul, zero_mul] using realSupportFunction_smul_right K le_rfl (0 : E)
 
-/-- A set contained in the closed ball of nonnegative radius `R` about zero has a real
-support function with Lipschitz bound `R`. This includes the empty set, whose support
+/-- A set contained in the closed ball of nonnegative radius {lean}`R` about zero has a real
+support function with Lipschitz bound {lean}`R`. This includes the empty set, whose support
 function is zero. -/
 theorem abs_realSupportFunction_sub_le_of_subset_closedBall {R : ℝ}
     (hK : K ⊆ Metric.closedBall (0 : E) R) (hR : 0 ≤ R) (u v : E) :
@@ -466,15 +484,15 @@ theorem continuous_realSupportFunction (hK : Bornology.IsBounded K) :
   rw [Real.dist_eq, dist_eq_norm, Real.coe_toNNReal _ (le_max_right _ _)]
   exact abs_realSupportFunction_sub_le_of_subset_closedBall hR' (le_max_right _ _) u v
 
-/-- The real support function of the image of a set under a linear isometric equivalence `f` is
-the support function of the set, read in the direction `f.symm u`. -/
+/-- The real support function of the image of a set under a linear isometric equivalence {lean}`f`
+is the support function of the set, read in the direction {lean}`f.symm u`. -/
 theorem realSupportFunction_image_linearIsometryEquiv {F : Type*} [SeminormedAddCommGroup F]
     [InnerProductSpace ℝ F] (f : E ≃ₗᵢ[ℝ] F) (K : Set E) (u : F) :
     realSupportFunction (f '' K) u = realSupportFunction K (f.symm u) := by
   simp only [realSupportFunction_eq_sSup, image_image, f.inner_map_eq_flip]
 
-/-- The real support function of the closed ball of center `c` and radius `r ≥ 0` is
-`u ↦ ⟪c, u⟫ + r ‖u‖`. -/
+/-- The real support function of the closed ball of center {lean}`c` and radius $`r \ge 0` is
+{lean}`fun u ↦ ⟪c, u⟫ + r * ‖u‖`. -/
 theorem realSupportFunction_closedBall (c u : E) {r : ℝ} (hr : 0 ≤ r) :
     realSupportFunction (Metric.closedBall c r) u = ⟪c, u⟫ + r * ‖u‖ := by
   have hb : BddAbove ((fun x ↦ ⟪x, u⟫) '' Metric.closedBall c r) :=
@@ -503,7 +521,7 @@ direction. -/
     realSupportFunction {x, y} u = max ⟪x, u⟫ ⟪y, u⟫ := by
   rw [realSupportFunction_eq_sSup, image_pair, sSup_pair]
 
-/-- The real support function of the segment `[x, y]` is the larger of the inner products of its
+/-- The real support function of the segment $`[x, y]` is the larger of the inner products of its
 endpoints with the direction. -/
 @[simp] theorem realSupportFunction_segment (x y u : E) :
     realSupportFunction (segment ℝ x y) u = max ⟪x, u⟫ ⟪y, u⟫ := by

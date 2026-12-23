@@ -13,47 +13,51 @@ import Mathlib.Analysis.Calculus.BumpFunction.Convolution
 import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 import Mathlib.Analysis.Calculus.ContDiff.Convolution
 import TauCeti.Analysis.Calculus.BumpFunction.Convolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Uniform approximation of continuous and `C¹` functions by test functions
+# Uniform approximation of continuous and $`C^1` functions by test functions
 
-Let `Ω` be an open set of a finite-dimensional real normed space `E`. Mollifying a continuous
-function supported in a compact set `K` by normalized bumps of small radius gives test functions
-on `Ω` supported in a fixed closed thickening of `K` that converge to it uniformly, as long as that
-thickening lies in `Ω`. For a `C¹` function the derivatives of the mollifications are the
-mollifications of its derivative (Mathlib's `HasCompactSupport.hasFDerivAt_convolution_right`), so
-they converge uniformly as well. Shrinking the mollifications by a factor close to `1` keeps them
-below any bound `‖f‖ ≤ ρ` by a function `ρ` that is bounded below by a positive constant near
-each point of the support.
+Let $`\Omega` be an open set of a finite-dimensional real normed space $`E`. Mollifying a continuous
+function supported in a compact set $`K` by normalized bumps of small radius gives test functions on
+$`\Omega` supported in a fixed closed thickening of $`K` that converge to it uniformly, as long as
+that thickening lies in $`\Omega`. For a $`C^1` function the derivatives of the mollifications are
+the mollifications of its derivative (Mathlib's
+{name}`HasCompactSupport.hasFDerivAt_convolution_right`), so they converge uniformly as well.
+Shrinking the mollifications by a factor close to $`1` keeps them below any bound $`\|f\| \le \rho`
+by a function $`\rho` that is bounded below by a positive constant near each point of the support.
 The construction follows Mathlib's
-`MeasureTheory.LocallyIntegrable.exists_contDiff_dist_le_of_forall_mem_ball_dist_le` and
-`UniformContinuous.exists_contDiff_dist_le` (in
-`Mathlib.Analysis.Calculus.BumpFunction.SmoothApprox`), with added control of the support; the
-error estimate is Mathlib's `ContDiffBump.dist_normed_convolution_le`.
+{name (scope := "Mathlib.Analysis.Calculus.BumpFunction.SmoothApprox")}`MeasureTheory.LocallyIntegrable.exists_contDiff_dist_le_of_forall_mem_ball_dist_le`
+and
+{name (scope := "Mathlib.Analysis.Calculus.BumpFunction.SmoothApprox")}`UniformContinuous.exists_contDiff_dist_le`
+(in {module -checked}`Mathlib.Analysis.Calculus.BumpFunction.SmoothApprox`), with added control of
+the support; the error estimate is Mathlib's {name}`ContDiffBump.dist_normed_convolution_le`.
 
 ## Main results
 
-* `MeasureTheory.LocallyIntegrable.exists_testFunction_eq_normed_convolution`: the mollification
-  of a locally integrable function supported in a compact set `K` by a normalized bump of outer
-  radius at most `δ` is a test function on `Ω` supported in `cthickening δ K`, if that thickening
-  lies in `Ω`.
-* `Continuous.exists_testFunction_dist_le`: a continuous function supported in a compact set `K`
-  is uniformly approximated by test functions supported in any closed thickening of `K` that lies
-  in `Ω`.
-* `CompactlySupportedContinuousMap.exists_isCompact_forall_exists_testFunction_dist_le`: a
-  compactly supported continuous function on the subspace `Ω` is uniformly approximated by test
-  functions supported in one compact subset of `Ω`.
-* `ContDiff.exists_testFunction_dist_le_and_dist_fderiv_le`: a `C¹` function supported in a
-  compact set `K` is approximated in the same way, uniformly together with its derivative.
-* `ContDiff.exists_testFunction_norm_le_and_dist_le_and_dist_fderiv_le`: the approximations can
-  moreover be chosen to respect a pointwise bound `‖f x‖ ≤ ρ x` by a function `ρ` that is
-  bounded below by a positive constant near each point of the support.
-* `TestFunction.exists_isCompact_forall_exists_dist_le`: a test function of class `C^n` is a
-  uniform limit of smooth test functions supported in a fixed compact subset of `Ω`.
+* {forward}`MeasureTheory.LocallyIntegrable.exists_testFunction_eq_normed_convolution`: the
+  mollification of a locally integrable function supported in a compact set $`K` by a normalized
+  bump of outer radius at most $`\delta` is a test function on $`\Omega` supported in
+  $`\operatorname{cthickening}(\delta, K)`, if that thickening lies in $`\Omega`.
+* {forward}`Continuous.exists_testFunction_dist_le`: a continuous function supported in a compact
+  set $`K` is uniformly approximated by test functions supported in any closed thickening of $`K`
+  that lies in $`\Omega`.
+* {forward}`CompactlySupportedContinuousMap.exists_isCompact_forall_exists_testFunction_dist_le`: a
+  compactly supported continuous function on the subspace $`\Omega` is uniformly approximated by
+  test functions supported in one compact subset of $`\Omega`.
+* {forward}`ContDiff.exists_testFunction_dist_le_and_dist_fderiv_le`: a $`C^1` function supported in
+  a compact set $`K` is approximated in the same way, uniformly together with its derivative.
+* {forward}`ContDiff.exists_testFunction_norm_le_and_dist_le_and_dist_fderiv_le`: the approximations
+  can moreover be chosen to respect a pointwise bound $`\|f x\| \le \rho x` by a function $`\rho`
+  that is bounded below by a positive constant near each point of the support.
+* {forward}`TestFunction.exists_isCompact_forall_exists_dist_le`: a test function of class $`C^n` is
+  a uniform limit of smooth test functions supported in a fixed compact subset of $`\Omega`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, Chapter I
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, Chapter I
   (regularization by convolution).
 -/
 
@@ -66,9 +70,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {Ω : Opens E} {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
 
 omit [CompleteSpace F] in
-/-- Mollifying a locally integrable function supported in a compact set `K` by a normalized bump of
-outer radius at most `δ` gives a test function on `Ω` supported in `cthickening δ K`, as long as
-that thickening lies in `Ω`. -/
+/-- Mollifying a locally integrable function supported in a compact set {lean}`K` by a normalized
+bump of outer radius at most {lean}`δ` gives a test function on {lean}`Ω` supported in
+{lean}`cthickening δ K`, as long as that thickening lies in {lean}`Ω`. -/
 theorem MeasureTheory.LocallyIntegrable.exists_testFunction_eq_normed_convolution
     [HasContDiffBump E] [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
     {f : E → F}
@@ -84,9 +88,10 @@ theorem MeasureTheory.LocallyIntegrable.exists_testFunction_eq_normed_convolutio
   exact ⟨⟨g, ρ.hasCompactSupport_normed.contDiff_convolution_left _ ρ.contDiff_normed hf,
       hK.cthickening.of_isClosed_subset (isClosed_tsupport _) hgs, hgs.trans hKΩ⟩, rfl, hgs⟩
 
-/-- A continuous function supported in a compact set `K` is uniformly approximated by test
-functions on `Ω`, as long as a closed thickening `cthickening δ K` lies in `Ω`: for every `ε > 0`
-there is a test function on `Ω`, supported in `cthickening δ K`, within `ε` of `f` everywhere. -/
+/-- A continuous function supported in a compact set {lean}`K` is uniformly approximated by test
+functions on {lean}`Ω`, as long as a closed thickening {lean}`cthickening δ K` lies in {lean}`Ω`:
+for every $`\varepsilon > 0` there is a test function on {lean}`Ω`, supported in
+{lean}`cthickening δ K`, within {lean}`ε` of {lean}`f` everywhere. -/
 theorem Continuous.exists_testFunction_dist_le {f : E → F} (hf : Continuous f) {K : Set E}
     (hK : IsCompact K) (hfK : tsupport f ⊆ K) {δ : ℝ} (hδ : 0 < δ)
     (hKΩ : cthickening δ K ⊆ Ω) {ε : ℝ} (hε : 0 < ε) :
@@ -106,10 +111,11 @@ theorem Continuous.exists_testFunction_dist_le {f : E → F} (hf : Continuous f)
   exact ρ.dist_normed_convolution_le hf.aestronglyMeasurable fun y hy =>
     (hfη ((mem_ball.mp hy).trans_le (min_le_left _ _))).le
 
-/-- A compactly supported continuous function on the subspace `Ω` is a uniform limit of test
-functions on `Ω` supported in one compact subset of `Ω`: there is a compact `K ⊆ Ω` containing the
-support of `f` such that for every `ε > 0` some test function supported in `K` is within `ε` of `f`
-at every point of `Ω`. -/
+/-- A compactly supported continuous function on the subspace {lean}`Ω` is a uniform limit of test
+functions on {lean}`Ω` supported in one compact subset of {lean}`Ω`: there is a compact
+$`K \subseteq \Omega` containing the support of {lean}`f` such that for every $`\varepsilon > 0`
+some test function supported in $`K` is within $`\varepsilon` of {lean}`f` at every point of
+{lean}`Ω`. -/
 theorem CompactlySupportedContinuousMap.exists_isCompact_forall_exists_testFunction_dist_le
     (f : C_c(Ω, F)) :
     ∃ K : Set E, IsCompact K ∧ K ⊆ Ω ∧ (↑) '' tsupport f ⊆ K ∧
@@ -127,10 +133,11 @@ theorem CompactlySupportedContinuousMap.exists_isCompact_forall_exists_testFunct
   simpa [Subtype.val_injective.extend_apply] using hφ x
 
 omit [FiniteDimensional ℝ E] in
-/-- A `C¹` function supported in a compact set `K` is approximated by test functions on `Ω`
-uniformly together with its derivative, as long as a closed thickening `cthickening δ K` lies in
-`Ω`: for every `ε > 0` there is a test function on `Ω`, supported in `cthickening δ K`, within `ε`
-of `f` everywhere and whose derivative is within `ε` of `fderiv ℝ f` everywhere. -/
+/-- A $`C^1` function supported in a compact set {lean}`K` is approximated by test functions on
+{lean}`Ω` uniformly together with its derivative, as long as a closed thickening
+{lean}`cthickening δ K` lies in {lean}`Ω`: for every $`\varepsilon > 0` there is a test function on
+{lean}`Ω`, supported in {lean}`cthickening δ K`, within {lean}`ε` of {lean}`f` everywhere and whose
+derivative is within {lean}`ε` of {lean}`fderiv ℝ f` everywhere. -/
 theorem ContDiff.exists_testFunction_dist_le_and_dist_fderiv_le {f : E → F}
     (hf : ContDiff ℝ 1 f) {K : Set E} (hK : IsCompact K) (hfK : tsupport f ⊆ K) {δ : ℝ}
     (hδ : 0 < δ) (hKΩ : cthickening δ K ⊆ Ω) {ε : ℝ} (hε : 0 < ε) :
@@ -176,8 +183,8 @@ theorem ContDiff.exists_testFunction_dist_le_and_dist_fderiv_le {f : E → F}
       (hDfη ((mem_ball.mp hy).trans_le ((min_le_left _ _).trans (min_le_right _ _)))).le
 
 omit [CompleteSpace F] in
-/-- If `‖a - b‖ ≤ η` and `‖b‖ ≤ R`, shrinking `a` by the factor `(1 + η / m)⁻¹` keeps it within
-`η (1 + R / m)` of `b`. -/
+/-- If $`\|a - b\| \le \eta` and $`\|b\| \le R`, shrinking {lean}`a` by the factor
+$`(1 + \eta / m)^{-1}` keeps it within $`\eta (1 + R / m)` of {lean}`b`. -/
 private theorem norm_inv_one_add_div_smul_sub_le {G : Type*} [NormedAddCommGroup G]
     [NormedSpace ℝ G] {a b : G} {η m R : ℝ} (hη : 0 ≤ η) (hm : 0 < m)
     (hab : ‖a - b‖ ≤ η) (hb : ‖b‖ ≤ R) :
@@ -199,8 +206,9 @@ private theorem norm_inv_one_add_div_smul_sub_le {G : Type*} [NormedAddCommGroup
     _ = η * (1 + R / m) := by ring
 
 omit [FiniteDimensional ℝ E] in
-/-- The case of `ContDiff.exists_testFunction_norm_le_and_dist_le_and_dist_fderiv_le` where `ρ` is
-bounded below on `cthickening δ (tsupport f)` by a positive constant `m`. -/
+/-- The case of {forward}`ContDiff.exists_testFunction_norm_le_and_dist_le_and_dist_fderiv_le` where
+{lean}`ρ` is bounded below on {lean}`cthickening δ (tsupport f)` by a positive constant {lean}`m`.
+-/
 private theorem exists_testFunction_norm_le_of_forall_le {f : E → F}
     (hf : ContDiff ℝ 1 f) (hfc : HasCompactSupport f) {δ : ℝ} (hδ : 0 < δ)
     (hΩ : cthickening δ (tsupport f) ⊆ Ω) {ρ : E → ℝ} {m : ℝ} (hm : 0 < m)
@@ -247,12 +255,13 @@ private theorem exists_testFunction_norm_le_of_forall_le {f : E → F}
       ((hR₁ x).trans ((le_max_right _ _).trans (le_max_left _ _)))
 
 omit [FiniteDimensional ℝ E] in
-/-- A compactly supported `C¹` function `f` bounded in norm by a function `ρ` is approximated by
-test functions obeying the same bound, uniformly together with its derivative, as long as a closed
-thickening `cthickening δ (tsupport f)` of its support lies in `Ω` and `ρ` is bounded below by a
-positive constant near every point of the support of `f`: for every `ε > 0` there is a test
-function `φ` on `Ω`, supported in `cthickening δ (tsupport f)`, with `‖φ x‖ ≤ ρ x` everywhere,
-within `ε` of `f` everywhere and whose derivative is within `ε` of `fderiv ℝ f` everywhere. -/
+/-- A compactly supported $`C^1` function {lean}`f` bounded in norm by a function {lean}`ρ` is
+approximated by test functions obeying the same bound, uniformly together with its derivative, as
+long as a closed thickening {lean}`cthickening δ (tsupport f)` of its support lies in {lean}`Ω` and
+{lean}`ρ` is bounded below by a positive constant near every point of the support of {lean}`f`: for
+every $`\varepsilon > 0` there is a test function $`\varphi` on {lean}`Ω`, supported in
+{lean}`cthickening δ (tsupport f)`, with $`\|\varphi x\| \le \rho x` everywhere, within {lean}`ε` of
+{lean}`f` everywhere and whose derivative is within {lean}`ε` of {lean}`fderiv ℝ f` everywhere. -/
 theorem ContDiff.exists_testFunction_norm_le_and_dist_le_and_dist_fderiv_le {f : E → F}
     (hf : ContDiff ℝ 1 f) (hfc : HasCompactSupport f) {δ : ℝ} (hδ : 0 < δ)
     (hΩ : cthickening δ (tsupport f) ⊆ Ω) {ρ : E → ℝ}
@@ -282,10 +291,10 @@ theorem ContDiff.exists_testFunction_norm_le_and_dist_le_and_dist_fderiv_le {f :
     (fun x hx => interior_subset (hδ'U hx).1) hfρ hε
   exact ⟨φ, hφK.trans hLK, hφ⟩
 
-/-- A test function `φ` of class `C^n` on `Ω` is a uniform limit of smooth test functions supported
-in a fixed compact subset of `Ω`: there is a compact `K ⊆ Ω` containing the support of `φ` such
-that for every `ε > 0` some smooth test function supported in `K` is within `ε` of `φ`
-everywhere. -/
+/-- A test function {lean}`φ` of class $`C^n` on {lean}`Ω` is a uniform limit of smooth test
+functions supported in a fixed compact subset of {lean}`Ω`: there is a compact $`K \subseteq \Omega`
+containing the support of {lean}`φ` such that for every $`\varepsilon > 0` some smooth test function
+supported in $`K` is within $`\varepsilon` of {lean}`φ` everywhere. -/
 theorem TestFunction.exists_isCompact_forall_exists_dist_le {n : ℕ∞} (φ : 𝓓^{n}(Ω, F)) :
     ∃ K : Set E, IsCompact K ∧ K ⊆ Ω ∧ tsupport φ ⊆ K ∧ ∀ ε : ℝ, 0 < ε →
       ∃ ψ : 𝓓(Ω, F), tsupport ψ ⊆ K ∧ ∀ x, dist (ψ x) (φ x) ≤ ε := by

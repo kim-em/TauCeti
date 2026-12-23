@@ -10,18 +10,20 @@ public import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic.Linarith
 
+set_option doc.verso true
+
 /-!
 # Sections of the half squared norm
 
-For `u(y) = ‖y‖² / 2` and the supporting slope `ℓ(y) = ⟪x, y⟫`, the section on `Ω`
-at `x` of height `h` is exactly `Ω ∩ ball x (√(2h))`. The identity includes nonpositive
-heights: both sides are empty. It verifies the strict boundary and the factor of two in the
-section convention, even in a seminormed inner product space. No finite-dimensionality or
-completeness assumption is needed.
+For $`u(y) = \|y\|^2 / 2` and the supporting slope $`\ell(y) = \langle x, y \rangle`, the section on
+$`\Omega` at $`x` of height $`h` is exactly $`\Omega \cap \operatorname{ball}(x, \sqrt{2h})`. The
+identity includes nonpositive heights: both sides are empty. It verifies the strict boundary and the
+factor of two in the section convention, even in a seminormed inner product space. No
+finite-dimensionality or completeness assumption is needed.
 
 ## References
 
-* C. E. Gutiérrez, *The Monge–Ampère Equation*, 2nd ed., Birkhäuser, 2016, §1.8.
+* C. E. Gutiérrez, _The Monge–Ampère Equation_, 2nd ed., Birkhäuser, 2016, §1.8.
 -/
 
 public section

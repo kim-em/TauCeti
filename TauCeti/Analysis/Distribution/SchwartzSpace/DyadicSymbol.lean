@@ -8,33 +8,37 @@ module
 public import TauCeti.Analysis.Distribution.SchwartzSpace.BandLimited
 import TauCeti.Analysis.Normed.Module.Ball
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kernels of dyadic pieces of symbols
 
-A smooth function `g` with the symbol estimates `‖D^i g ξ‖ ≤ C_i (1 + ‖ξ‖ ^ 2) ^ ((m - i) / 2)` of
-order `m`, such as the Bessel weight `(1 + ‖ξ‖ ^ 2) ^ (m / 2)`, behaves like the constant `R ^ m` on
-frequencies with `1 + ‖ξ‖ ^ 2 ≍ R ^ 2`. This file makes that precise at the level of convolution
-kernels.
+A smooth function $`g` with the symbol estimates
+$`\|D^i g \xi\| \le C_i (1 + \|\xi\|^2)^{(m - i) / 2}` of order $`m`, such as the Bessel weight
+$`(1 + \|\xi\|^2)^{m / 2}`, behaves like the constant $`R^m` on frequencies with
+$`1 + \|\xi\|^2 \asymp R^2`. This file makes that precise at the level of convolution kernels.
 
-* `TauCeti.exists_integral_norm_fourierInv_cutoff_smul_le`: let `χ` be a smooth cutoff supported
-  where `1 + ‖ξ‖ ^ 2 ≍ R ^ 2`, with `‖D^k χ‖ ≤ B_k R ^ (-k)`, and let `g` satisfy the symbol
-  estimates of order `m` with constant `W`. Then the kernel of the dyadic piece `χ g` has `L¹` norm
-  at most `C W R ^ m`, with `C` independent of `g`, `W`, `R` and `χ`. By
-  `TauCeti.exists_norm_iteratedFDeriv_cutoff_smul_le` the product is a band-limited symbol at
-  scale `R` with constant `O(W R ^ m)`, and the scale-invariant `L¹` bound
-  `SchwartzMap.exists_integral_norm_fourierInv_le_of_support_subset` applies.
-* `TauCeti.exists_integral_norm_fourierInv_cutoff_smul_le_of_finiteDimensional`: the same bound,
-  with the same uniformity, for `g` valued in a finite-dimensional complex normed space, such as a
-  space of operators between finite-dimensional spaces. It follows from the previous bound by
-  expanding `g` in a basis.
+* {forward}`TauCeti.exists_integral_norm_fourierInv_cutoff_smul_le`: let $`\chi` be a smooth cutoff
+  supported where $`1 + \|\xi\|^2 \asymp R^2`, with $`\|D^k \chi\| \le B_k R^{-k}`, and let $`g`
+  satisfy the symbol estimates of order $`m` with constant $`W`. Then the kernel of the dyadic piece
+  $`\chi g` has $`L^1` norm at most $`C W R^m`, with $`C` independent of $`g`, $`W`, $`R` and
+  $`\chi`. By {name}`TauCeti.exists_norm_iteratedFDeriv_cutoff_smul_le` the product is a
+  band-limited symbol at scale $`R` with constant $`O(W R^m)`, and the scale-invariant $`L^1` bound
+  {name}`SchwartzMap.exists_integral_norm_fourierInv_le_of_support_subset` applies.
+* {forward}`TauCeti.exists_integral_norm_fourierInv_cutoff_smul_le_of_finiteDimensional`: the same
+  bound, with the same uniformity, for $`g` valued in a finite-dimensional complex normed space,
+  such as a space of operators between finite-dimensional spaces. It follows from the previous bound
+  by expanding $`g` in a basis.
 
-These kernel bounds are what make a Fourier multiplier by a symbol of order `m` act on the
-Littlewood–Paley blocks `Δⱼ` like multiplication by `2^{jm}`, uniformly in `1 ≤ p ≤ ∞`.
+These kernel bounds are what make a Fourier multiplier by a symbol of order $`m` act on the
+Littlewood–Paley blocks $`\Delta_j` like multiplication by $`2^{jm}`, uniformly in
+$`1 \le p \le \infty`.
 
 ## References
 
-* J. Bergh and J. Löfström, *Interpolation Spaces: An Introduction*, Lemma 6.2.1.
+* J. Bergh and J. Löfström, _Interpolation Spaces: An Introduction_, Lemma 6.2.1.
 * H. Bahouri, J.-Y. Chemin and R. Danchin, *Fourier Analysis and Nonlinear Partial Differential
   Equations*, Lemma 2.2.
 -/
@@ -49,16 +53,17 @@ variable {E H : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
 
 namespace TauCeti
 
-/-- **Kernels of dyadic pieces of symbols.** Let `2N > n = dim E`, `m` real, `a > 0`, `b` and
-`B : ℕ → ℝ`. There is a constant `C` with the following property. Let `g` be a smooth function,
-valued in a complex inner product space, with the symbol estimates
-`‖D^i g ξ‖ ≤ W (1 + ‖ξ‖ ^ 2) ^ ((m - i) / 2)` of order `m` for `i ≤ N`. Let `R > 0` and let `χ` be a
-smooth real function such that `a R ^ 2 ≤ 1 + ‖ξ‖ ^ 2 ≤ b R ^ 2` on the support of `χ` and
-`‖D^k χ‖ ≤ B k / R ^ k` for `k ≤ N`. Then the kernel of the dyadic piece `χ g` satisfies
+/-- *Kernels of dyadic pieces of symbols.* Let $`2N > n = \dim E`, {lean}`m` real, $`a > 0`,
+{lean}`b` and $`B : \mathbb{N} \to \mathbb{R}`. There is a constant $`C` with the following
+property. Let $`g` be a smooth function, valued in a complex inner product space, with the symbol
+estimates $`\|D^i g \xi\| \le W (1 + \|\xi\|^2)^{(m - i) / 2}` of order {lean}`m` for $`i \le N`.
+Let $`R > 0` and let $`\chi` be a smooth real function such that
+$`a R^2 \le 1 + \|\xi\|^2 \le b R^2` on the support of $`\chi` and $`\|D^k \chi\| \le B k / R^k` for
+$`k \le N`. Then the kernel of the dyadic piece $`\chi g` satisfies
 
-`∫ ‖𝓕⁻ (χ g) x‖ dx ≤ C W R ^ m`.
+$`\int \|\mathcal{F}^{-1}(\chi g)(x)\| \, dx \le C W R^m`.
 
-The constant `C` depends neither on `g` nor on `W`. -/
+The constant $`C` depends neither on $`g` nor on $`W`. -/
 theorem exists_integral_norm_fourierInv_cutoff_smul_le (m : ℝ) {N : ℕ}
     (hN : finrank ℝ E < 2 * N) {a b : ℝ} (ha : 0 < a) (B : ℕ → ℝ) :
     ∃ C, ∀ (g : E → H) (W : ℝ), ContDiff ℝ ∞ g →
@@ -113,13 +118,14 @@ theorem exists_integral_norm_fourierInv_cutoff_smul_le (m : ℝ) {N : ℕ}
   rw [SchwartzMap.fourierInv_coe, hσ] at hint
   exact hint.trans_eq (by ring)
 
-/-- **Kernels of dyadic pieces of symbols with finite-dimensional values.** The bound of
-`TauCeti.exists_integral_norm_fourierInv_cutoff_smul_le` for a symbol `g` with values in a
-finite-dimensional complex normed space `G`, such as a space of operators between
-finite-dimensional spaces: there is a constant `C` with `∫ ‖𝓕⁻ (χ g) x‖ dx ≤ C W R ^ m`. The
-constant depends on `E`, `G`, `m`, `N`, `a`, `b` and `B`, but not on the symbol `g`, its bound
-`W`, the scale `R` or the cutoff `χ`. It follows from the scalar case by expanding `g` in a basis
-of `G`. -/
+/-- *Kernels of dyadic pieces of symbols with finite-dimensional values.* The bound of
+{name}`TauCeti.exists_integral_norm_fourierInv_cutoff_smul_le` for a symbol $`g` with values in a
+finite-dimensional complex normed space {lean}`G`, such as a space of operators between
+finite-dimensional spaces: there is a constant $`C` with
+$`\int \|\mathcal{F}^{-1}(\chi g)(x)\| \, dx \le C W R^m`. The constant depends on {lean}`E`,
+{lean}`G`, {lean}`m`, {lean}`N`, {lean}`a`, {lean}`b` and {lean}`B`, but not on the symbol $`g`, its
+bound $`W`, the scale $`R` or the cutoff $`\chi`. It follows from the scalar case by expanding $`g`
+in a basis of {lean}`G`. -/
 theorem exists_integral_norm_fourierInv_cutoff_smul_le_of_finiteDimensional {G : Type*}
     [NormedAddCommGroup G] [NormedSpace ℂ G] [FiniteDimensional ℂ G] (m : ℝ) {N : ℕ}
     (hN : finrank ℝ E < 2 * N) {a b : ℝ} (ha : 0 < a) (B : ℕ → ℝ) :

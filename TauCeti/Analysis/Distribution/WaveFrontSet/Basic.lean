@@ -21,92 +21,100 @@ import TauCeti.Analysis.Fourier.Inversion
 import TauCeti.Analysis.InnerProductSpace.Adjoint
 import TauCeti.Analysis.Normed.Module.Cone
 import TauCeti.MeasureTheory.Constructions.BorelSpace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The wave front set of a distribution
 
-Let `Ω` be an open subset of a finite-dimensional real inner product space `E` and
-`T : 𝓓'(Ω, ℂ)` a complex distribution. Cutting `T` off by a test function `φ` gives a compactly
-supported distribution `φ T`, whose Fourier transform is the function `η ↦ T (φ e_η)`, where
-`e_η x = 𝐞 (-⟪x, η⟫)` is the character of Mathlib's Fourier transform. This file works directly
-with that function, `Distribution.localFourier T φ`, defined through the complex-linear extension
-`Distribution.complexPairing` of `T` to complex test functions.
+Let $`\Omega` be an open subset of a finite-dimensional real inner product space $`E` and
+$`T : \mathcal{D}'(\Omega, \mathbb{C})` a complex distribution. Cutting $`T` off by a test function
+$`\varphi` gives a compactly supported distribution $`\varphi T`, whose Fourier transform is the
+function `η ↦ T (φ e_η)`, where `e_η x = 𝐞 (-⟪x, η⟫)` is the character of Mathlib's Fourier
+transform. This file works directly with that function, `Distribution.localFourier T φ`, defined
+through the complex-linear extension {name}`Distribution.complexPairing` of $`T` to complex test
+functions.
 
-A distribution is smooth near `x` exactly when such localized Fourier transforms decay rapidly in
-every direction. The **wave front set** records the directions in which this fails: `T` is
-*microlocally smooth* at `(x, ξ)` if some test function `φ` with `φ x ≠ 0` has localized Fourier
-transform rapidly decreasing in an open cone containing `ξ`, and the wave front set
-`Distribution.waveFrontSet T` consists of the `(x, ξ)` with `x ∈ Ω` and `ξ ≠ 0` at which `T` is
-not microlocally smooth.
+A distribution is smooth near $`x` exactly when such localized Fourier transforms decay rapidly in
+every direction. The *wave front set* records the directions in which this fails: $`T` is
+_microlocally smooth_ at $`(x, \xi)` if some test function $`\varphi` with $`\varphi x \ne 0` has
+localized Fourier transform rapidly decreasing in an open cone containing $`\xi`, and the wave front
+set `Distribution.waveFrontSet T` consists of the $`(x, \xi)` with $`x \in \Omega` and $`\xi \ne 0`
+at which $`T` is not microlocally smooth.
 
 ## Main declarations
 
-* `Distribution.localFourier T φ`: the Fourier transform `η ↦ T (φ e_η)` of `φ T`; it is
-  continuous (`Distribution.continuous_localFourier`) and converges uniformly on compact sets of
-  frequencies when `T` converges in `𝓓'(Ω, ℂ)` (`Distribution.tendstoUniformlyOn_localFourier`).
-* `Distribution.IsMicrolocallySmoothAt T x ξ`: microlocal smoothness at `(x, ξ)`.
+* `Distribution.localFourier T φ`: the Fourier transform `η ↦ T (φ e_η)` of $`\varphi T`; it is
+  continuous ({forward}`Distribution.continuous_localFourier`) and converges uniformly on compact
+  sets of frequencies when $`T` converges in $`\mathcal{D}'(\Omega, \mathbb{C})`
+  ({forward}`Distribution.tendstoUniformlyOn_localFourier`).
+* `Distribution.IsMicrolocallySmoothAt T x ξ`: microlocal smoothness at $`(x, \xi)`.
 * `Distribution.waveFrontSet T`: the wave front set.
 
 ## Main results
 
-* `Distribution.isOpen_setOf_isMicrolocallySmoothAt`, `Distribution.isOpen_diff_waveFrontSet`:
-  the wave front set is closed in `Ω × (E \ {0})`.
-* `Distribution.isClosed_insert_zero_image_snd_waveFrontSet_inter`: the frequencies of the wave
-  front set over a compact set, together with `0`, form a closed set.
-* `Distribution.eventually_forall_mem_waveFrontSet_imp_mem`: the frequencies of the wave front
-  set at points near `x` stay in any open neighbourhood of those at `x` with conic complement.
-* `Distribution.smul_mem_waveFrontSet_iff`: it is conic in the frequency variable.
-* `Distribution.waveFrontSet_subset_dsupport`: it lies over the support of `T`.
-* `Distribution.localFourier_eq_of_complexPairing_eq`: multiplication operators commute with
-  modulation of the cutoff by the Fourier atom.
-* `Distribution.localFourier_smulLeftCLM`, `Distribution.localFourier_smulLeftCLMOfContDiffOn`,
-  `Distribution.localFourier_restrictCLM`: the localized Fourier transforms of a smooth multiple,
-  also by a function smooth on `Ω` only, and of a restriction, as localized Fourier transforms of
-  `T` with modified cutoffs.
-* `Distribution.waveFrontSet_smul`, `Distribution.waveFrontSet_conj`: nonzero scalar multiples
-  have the same wave front set, and complex conjugation reflects the frequencies.
-* `Distribution.isMicrolocallySmoothAt_neg_iff_of_mapCLM_conj_eq`: a real distribution is
-  microlocally smooth at `(x, -ξ)` exactly when it is at `(x, ξ)`.
-* `Distribution.localFourier_eq_fourier`: where `T` is a locally integrable function `f`, the
-  localized Fourier transform is the Fourier transform of `φ f`.
-* `Distribution.isMicrolocallySmoothAt_of_apply_eq_integral`: there is no wave front set over an
-  open set on which `T` is a smooth function; in particular
-  `Distribution.waveFrontSet_ofFun_eq_empty` for a function smooth on `Ω`.
-* `Distribution.waveFrontSet_delta`: the point mass at `x₀ ∈ Ω` has wave front set
+* {forward}`Distribution.isOpen_setOf_isMicrolocallySmoothAt`,
+  {forward}`Distribution.isOpen_diff_waveFrontSet`: the wave front set is closed in `Ω × (E \ {0})`.
+* {forward}`Distribution.isClosed_insert_zero_image_snd_waveFrontSet_inter`: the frequencies of the
+  wave front set over a compact set, together with $`0`, form a closed set.
+* {forward}`Distribution.eventually_forall_mem_waveFrontSet_imp_mem`: the frequencies of the wave
+  front set at points near $`x` stay in any open neighbourhood of those at $`x` with conic
+  complement.
+* {forward}`Distribution.smul_mem_waveFrontSet_iff`: it is conic in the frequency variable.
+* {forward}`Distribution.waveFrontSet_subset_dsupport`: it lies over the support of $`T`.
+* {forward}`Distribution.localFourier_eq_of_complexPairing_eq`: multiplication operators commute
+  with modulation of the cutoff by the Fourier atom.
+* {forward}`Distribution.localFourier_smulLeftCLM`,
+  {forward}`Distribution.localFourier_smulLeftCLMOfContDiffOn`,
+  {forward}`Distribution.localFourier_restrictCLM`: the localized Fourier transforms of a smooth
+  multiple, also by a function smooth on $`\Omega` only, and of a restriction, as localized Fourier
+  transforms of $`T` with modified cutoffs.
+* {forward}`Distribution.waveFrontSet_smul`, {forward}`Distribution.waveFrontSet_conj`: nonzero
+  scalar multiples have the same wave front set, and complex conjugation reflects the frequencies.
+* {forward}`Distribution.isMicrolocallySmoothAt_neg_iff_of_mapCLM_conj_eq`: a real distribution is
+  microlocally smooth at $`(x, -\xi)` exactly when it is at $`(x, \xi)`.
+* {forward}`Distribution.localFourier_eq_fourier`: where $`T` is a locally integrable function $`f`,
+  the localized Fourier transform is the Fourier transform of $`\varphi f`.
+* {forward}`Distribution.isMicrolocallySmoothAt_of_apply_eq_integral`: there is no wave front set
+  over an open set on which $`T` is a smooth function; in particular
+  {forward}`Distribution.waveFrontSet_ofFun_eq_empty` for a function smooth on $`\Omega`.
+* {forward}`Distribution.waveFrontSet_delta`: the point mass at $`x_0 \in \Omega` has wave front set
   `{x₀} × (E \ {0})`.
-* `Distribution.waveFrontSet_ofFun_one_map_subtype`: the surface measure of a subspace `V`, that
-  is, Lebesgue measure of `V` pushed forward to `E`, has wave front set `(Ω ∩ V) × (Vᗮ \ {0})`,
-  the conormal set of `V`. Its localized Fourier transform is computed by
-  `Distribution.localFourier_ofFun_one_map_subtype` as a Fourier transform on `V`.
-* `Distribution.waveFrontSet_ofFun_one_map_of_injective`: an additive Haar measure pushed forward
-  along an injective linear map `L` has wave front set the conormal set of `range L`. By uniqueness
-  of Haar measure it is a positive multiple of the surface measure of `range L`; this is how a
-  measure on a submanifold reads in charts in which the submanifold is a linear subspace.
-* `Distribution.waveFrontSet_transportCLM`: the wave front set is invariant under linear changes
-  of coordinates, with covectors transforming by the transpose. If a linear isomorphism
-  `e : E' ≃L[ℝ] E` between possibly different spaces identifies `Ω'` with `Ω`, then `(x, ξ)` lies
-  in the wave front set of the transport `e^* T = φ ↦ T (φ ∘ e⁻¹)` exactly when
-  `(e x, (e⁻¹)ᵀ ξ)` lies in that of `T`. The underlying identity
-  `Distribution.localFourier_transportCLM` moves localized Fourier transforms. For a linear
-  isometry `L`, `(L⁻¹)ᵀ = L`; a typical use is the swap of the factors of a Euclidean product.
-* `Distribution.waveFrontSet_compCLMOfContinuousLinearEquiv`: the same for the pullback along a
-  linear automorphism of `E`, a nonzero multiple of the transport; its localized Fourier
+* {forward}`Distribution.waveFrontSet_ofFun_one_map_subtype`: the surface measure of a subspace
+  $`V`, that is, Lebesgue measure of $`V` pushed forward to $`E`, has wave front set
+  `(Ω ∩ V) × (Vᗮ \ {0})`, the conormal set of $`V`. Its localized Fourier transform is computed by
+  {forward}`Distribution.localFourier_ofFun_one_map_subtype` as a Fourier transform on $`V`.
+* {forward}`Distribution.waveFrontSet_ofFun_one_map_of_injective`: an additive Haar measure pushed
+  forward along an injective linear map $`L` has wave front set the conormal set of `range L`. By
+  uniqueness of Haar measure it is a positive multiple of the surface measure of `range L`; this is
+  how a measure on a submanifold reads in charts in which the submanifold is a linear subspace.
+* {forward}`Distribution.waveFrontSet_transportCLM`: the wave front set is invariant under linear
+  changes of coordinates, with covectors transforming by the transpose. If a linear isomorphism
+  `e : E' ≃L[ℝ] E` between possibly different spaces identifies $`\Omega'` with $`\Omega`, then
+  $`(x, \xi)` lies in the wave front set of the transport `e^* T = φ ↦ T (φ ∘ e⁻¹)` exactly when
+  $`(e x, (e^{-1})^T \xi)` lies in that of $`T`. The underlying identity
+  {forward}`Distribution.localFourier_transportCLM` moves localized Fourier transforms. For a linear
+  isometry $`L`, $`(L^{-1})^T = L`; a typical use is the swap of the factors of a Euclidean product.
+* {forward}`Distribution.waveFrontSet_compCLMOfContinuousLinearEquiv`: the same for the pullback
+  along a linear automorphism of $`E`, a nonzero multiple of the transport; its localized Fourier
   transforms are rescaled by `|det e|⁻¹`
-  (`Distribution.localFourier_compCLMOfContinuousLinearEquiv`).
+  ({forward}`Distribution.localFourier_compCLMOfContinuousLinearEquiv`).
 
 ## Implementation notes
 
-The cutoffs `φ` are complex test functions, as in Hörmander's definition. Rapid decay on a set
-`Γ` means a bound `(1 + ‖η‖) ^ N * ‖localFourier T φ η‖ ≤ C` on `Γ` for every `N`, and an open
-cone is an open set closed under multiplication by positive reals. The complex conjugate of `T`
-is `mapCLM conjCLE T`, and the complex point mass at `x₀` is `mapCLM ofRealCLM (delta x₀)`.
+The cutoffs $`\varphi` are complex test functions, as in Hörmander's definition. Rapid decay on a
+set $`\Gamma` means a bound `(1 + ‖η‖) ^ N * ‖localFourier T φ η‖ ≤ C` on $`\Gamma` for every $`N`,
+and an open cone is an open set closed under multiplication by positive reals. The complex conjugate
+of $`T` is `mapCLM conjCLE T`, and the complex point mass at $`x_0` is
+`mapCLM ofRealCLM (delta x₀)`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, §8.1,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, §8.1,
   Definition 8.1.2, and §8.2, Theorem 8.2.4 (the wave front set of a pullback, here along a
   linear change of coordinates).
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI*, Lecture I, §7.
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_, Lecture I, §7.
 -/
 
 public section
@@ -120,21 +128,21 @@ namespace Distribution
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {Ω : Opens E}
 
-/-- The **localized Fourier transform** `η ↦ T (φ e_η)` of a complex distribution `T` on `Ω`, cut
-off by a complex test function `φ`, where `e_η x = 𝐞 (-⟪x, η⟫)`. It is the Fourier transform of
-the compactly supported distribution `φ T`. -/
+/-- The *localized Fourier transform* `η ↦ T (φ e_η)` of a complex distribution {lean}`T` on
+{lean}`Ω`, cut off by a complex test function {lean}`φ`, where `e_η x = 𝐞 (-⟪x, η⟫)`. It is the
+Fourier transform of the compactly supported distribution $`\varphi T`. -/
 def localFourier (T : 𝓓'(Ω, ℂ)) (φ : 𝓓(Ω, ℂ)) (η : E) : ℂ :=
   T.complexPairing
     (bilinLeftCLM (ContinuousLinearMap.mul ℝ ℂ) (TauCeti.contDiff_fourierAtom η) φ)
 
-/-- The defining equation of `Distribution.localFourier`: `T` paired with the product of `φ` and
-the Fourier atom `e_η`. -/
+/-- The defining equation of {name}`Distribution.localFourier`: {lean}`T` paired with the product of
+{lean}`φ` and the Fourier atom $`e_{\eta}`. -/
 theorem localFourier_def (T : 𝓓'(Ω, ℂ)) (φ : 𝓓(Ω, ℂ)) (η : E) :
     T.localFourier φ η = T.complexPairing
       (bilinLeftCLM (ContinuousLinearMap.mul ℝ ℂ) (TauCeti.contDiff_fourierAtom η) φ) := by
   rw [localFourier]
 
-/-- The localized Fourier transform at `η` pairs `T` with any test function equal to
+/-- The localized Fourier transform at {lean}`η` pairs {lean}`T` with any test function equal to
 `x ↦ φ x * 𝐞 (-⟪x, η⟫)`. -/
 theorem localFourier_eq (T : 𝓓'(Ω, ℂ)) (φ : 𝓓(Ω, ℂ)) {η : E} {ψ : 𝓓(Ω, ℂ)}
     (hψ : ∀ x, ψ x = φ x * 𝐞 (-⟪x, η⟫)) : T.localFourier φ η = T.complexPairing ψ := by
@@ -210,13 +218,15 @@ theorem localFourier_sum_cutoff {ι : Type*} (T : 𝓓'(Ω, ℂ)) (s : Finset ι
   map_sum (AddMonoidHom.mk' (fun ψ ↦ T.localFourier ψ η)
     fun ψ ψ' ↦ localFourier_add_cutoff T ψ ψ' η) φ s
 
-/-- At the zero frequency the localized Fourier transform is the pairing `T φ` with the cutoff. -/
+/-- At the zero frequency the localized Fourier transform is the pairing $`T \varphi` with the
+cutoff. -/
 @[simp]
 theorem localFourier_at_zero (T : 𝓓'(Ω, ℂ)) (φ : 𝓓(Ω, ℂ)) :
     T.localFourier φ 0 = T.complexPairing φ :=
   localFourier_eq T φ fun x ↦ by simp
 
-/-- Modulating a cutoff by Fourier atoms `η ↦ φ e_η` depends continuously on the frequency. -/
+/-- Modulating a cutoff by Fourier atoms $`\eta \mapsto \varphi e_{\eta}` depends continuously on
+the frequency. -/
 private theorem continuous_bilinLeftCLM_fourierAtom (φ : 𝓓(Ω, ℂ)) :
     Continuous fun η : E ↦
       bilinLeftCLM (ContinuousLinearMap.mul ℝ ℂ) (TauCeti.contDiff_fourierAtom η) φ := by
@@ -232,8 +242,8 @@ theorem continuous_localFourier (T : 𝓓'(Ω, ℂ)) (φ : 𝓓(Ω, ℂ)) :
     Continuous (T.localFourier φ) :=
   T.complexPairing.continuous.comp (continuous_bilinLeftCLM_fourierAtom φ)
 
-/-- Convergence of distributions in `𝓓'(Ω, ℂ)` gives uniform convergence of localized Fourier
-transforms on compact sets of frequencies. -/
+/-- Convergence of distributions in $`\mathcal{D}'(\Omega, \mathbb{C})` gives uniform convergence of
+localized Fourier transforms on compact sets of frequencies. -/
 theorem tendstoUniformlyOn_localFourier {α : Type*} {l : Filter α} {f : α → 𝓓'(Ω, ℂ)}
     {T : 𝓓'(Ω, ℂ)} (h : Tendsto f l (𝓝 T)) (φ : 𝓓(Ω, ℂ)) {K : Set E} (hK : IsCompact K) :
     TendstoUniformlyOn (fun a η ↦ (f a).localFourier φ η) (T.localFourier φ) l K := by
@@ -252,9 +262,10 @@ theorem tendstoUniformlyOn_localFourier {α : Type*} {l : Filter α} {f : α →
   · simp [ψ, localFourier_def, complexPairing_apply]
   · simp [ψ, localFourier_def, complexPairing_apply]
 
-/-- If `S` pairs with each complex test function `ψ` as `T` with `P ψ`, where `P` acts as
-multiplication by `g`, then the localized Fourier transform of `S` with cutoff `φ` is that of `T`
-with cutoff `P φ`: multiplication by `g` commutes with modulation by the Fourier atom. -/
+/-- If {lean}`S` pairs with each complex test function $`\psi` as {lean}`T` with $`P \psi`, where
+{lean}`P` acts as multiplication by {lean}`g`, then the localized Fourier transform of {lean}`S`
+with cutoff {lean}`φ` is that of {lean}`T` with cutoff {lean}`P φ`: multiplication by {lean}`g`
+commutes with modulation by the Fourier atom. -/
 theorem localFourier_eq_of_complexPairing_eq {S T : 𝓓'(Ω, ℂ)} {P : 𝓓(Ω, ℂ) → 𝓓(Ω, ℂ)}
     {g : E → ℝ} (hS : ∀ ψ, S.complexPairing ψ = T.complexPairing (P ψ))
     (hP : ∀ ψ x, P ψ x = g x • ψ x) (φ : 𝓓(Ω, ℂ)) (η : E) :
@@ -264,8 +275,8 @@ theorem localFourier_eq_of_complexPairing_eq {S T : 𝓓'(Ω, ℂ)} {P : 𝓓(Ω
   ext x
   simp [bilinLeftCLM_apply, hP, mul_assoc]
 
-/-- The localized Fourier transform of a smooth multiple `g T` with cutoff `φ` is that of `T` with
-cutoff `g φ`. -/
+/-- The localized Fourier transform of a smooth multiple `g T` with cutoff {lean}`φ` is that of
+{lean}`T` with cutoff $`g \varphi`. -/
 @[simp]
 theorem localFourier_smulLeftCLM (T : 𝓓'(Ω, ℂ)) {g : E → ℝ} (hg : ContDiff ℝ ∞ g)
     (φ : 𝓓(Ω, ℂ)) (η : E) :
@@ -274,8 +285,8 @@ theorem localFourier_smulLeftCLM (T : 𝓓'(Ω, ℂ)) {g : E → ℝ} (hg : Cont
   localFourier_eq_of_complexPairing_eq (complexPairing_smulLeftCLM hg T)
     (TestFunction.smulLeftCLM_apply_apply hg) φ η
 
-/-- The localized Fourier transform of a multiple `g T`, for `g` smooth on `Ω` only, with cutoff
-`φ` is that of `T` with cutoff `g φ`. -/
+/-- The localized Fourier transform of a multiple `g T`, for {lean}`g` smooth on {lean}`Ω` only,
+with cutoff {lean}`φ` is that of {lean}`T` with cutoff $`g \varphi`. -/
 @[simp]
 theorem localFourier_smulLeftCLMOfContDiffOn [FiniteDimensional ℝ E] (T : 𝓓'(Ω, ℂ)) {g : E → ℝ}
     (hg : ContDiffOn ℝ ∞ g Ω) (φ : 𝓓(Ω, ℂ)) (η : E) :
@@ -284,8 +295,8 @@ theorem localFourier_smulLeftCLMOfContDiffOn [FiniteDimensional ℝ E] (T : 𝓓
   localFourier_eq_of_complexPairing_eq (complexPairing_smulLeftCLMOfContDiffOn hg T)
     (TestFunction.smulLeftCLMOfContDiffOn_apply hg) φ η
 
-/-- Modulating the cutoff by the Fourier atom `e_ζ` shifts the localized Fourier transform by `ζ`:
-`T ((φ e_ζ) e_η) = T (φ e_(ζ + η))`. -/
+/-- Modulating the cutoff by the Fourier atom $`e_{\zeta}` shifts the localized Fourier transform by
+{lean}`ζ`: $`T ((\varphi e_{\zeta}) e_{\eta}) = T (\varphi e_{\zeta + \eta})`. -/
 @[simp]
 theorem localFourier_bilinLeftCLM_fourierAtom (T : 𝓓'(Ω, ℂ)) (φ : 𝓓(Ω, ℂ)) (ζ η : E) :
     T.localFourier (bilinLeftCLM (ContinuousLinearMap.mul ℝ ℂ) (TauCeti.contDiff_fourierAtom ζ)
@@ -296,8 +307,8 @@ theorem localFourier_bilinLeftCLM_fourierAtom (T : 𝓓'(Ω, ℂ)) (φ : 𝓓(Ω
   simp only [bilinLeftCLM_apply, ContinuousLinearMap.mul_apply', TauCeti.fourierAtom_add_left]
   ring
 
-/-- The localized Fourier transform of a restriction `T|_{Ω'}` with cutoff `φ` is that of `T`
-with cutoff `φ` extended by zero. -/
+/-- The localized Fourier transform of a restriction $`T|_{\Omega'}` with cutoff {lean}`φ` is that
+of {lean}`T` with cutoff {lean}`φ` extended by zero. -/
 @[simp]
 theorem localFourier_restrictCLM {Ω' : Opens E} (T : 𝓓'(Ω, ℂ)) (φ : 𝓓(Ω', ℂ)) (η : E) :
     (restrictCLM T : 𝓓'(Ω', ℂ)).localFourier φ η =
@@ -307,15 +318,15 @@ theorem localFourier_restrictCLM {Ω' : Opens E} (T : 𝓓'(Ω, ℂ)) (φ : 𝓓
   ext x
   by_cases h : Ω' ≤ Ω <;> simp [h, bilinLeftCLM_apply]
 
-/-- A complex distribution `T` is **microlocally smooth** at `(x, ξ)` if some complex test
-function `φ` with `φ x ≠ 0` has localized Fourier transform `localFourier T φ` rapidly
-decreasing in an open cone `Γ` containing `ξ`. -/
+/-- A complex distribution {lean}`T` is *microlocally smooth* at $`(x, \xi)` if some complex test
+function $`\varphi` with $`\varphi x \ne 0` has localized Fourier transform `localFourier T φ`
+rapidly decreasing in an open cone $`\Gamma` containing {lean}`ξ`. -/
 def IsMicrolocallySmoothAt (T : 𝓓'(Ω, ℂ)) (x ξ : E) : Prop :=
   ∃ φ : 𝓓(Ω, ℂ), φ x ≠ 0 ∧ ∃ Γ : Set E, IsOpen Γ ∧ ξ ∈ Γ ∧
     (∀ t : ℝ, 0 < t → ∀ η ∈ Γ, t • η ∈ Γ) ∧
     ∀ N : ℕ, ∃ C, ∀ η ∈ Γ, (1 + ‖η‖) ^ N * ‖T.localFourier φ η‖ ≤ C
 
-/-- Unfolds `IsMicrolocallySmoothAt` into its cutoff, cone and decay witnesses. -/
+/-- Unfolds {name}`IsMicrolocallySmoothAt` into its cutoff, cone and decay witnesses. -/
 theorem isMicrolocallySmoothAt_iff {T : 𝓓'(Ω, ℂ)} {x ξ : E} :
     T.IsMicrolocallySmoothAt x ξ ↔
       ∃ φ : 𝓓(Ω, ℂ), φ x ≠ 0 ∧ ∃ Γ : Set E, IsOpen Γ ∧ ξ ∈ Γ ∧
@@ -323,8 +334,8 @@ theorem isMicrolocallySmoothAt_iff {T : 𝓓'(Ω, ℂ)} {x ξ : E} :
         ∀ N : ℕ, ∃ C, ∀ η ∈ Γ, (1 + ‖η‖) ^ N * ‖T.localFourier φ η‖ ≤ C :=
   Iff.rfl
 
-/-- The **wave front set** of a complex distribution `T` on `Ω`: the pairs `(x, ξ)` with `x ∈ Ω`
-and `ξ ≠ 0` at which `T` is not microlocally smooth. -/
+/-- The *wave front set* of a complex distribution {lean}`T` on {lean}`Ω`: the pairs $`(x, \xi)`
+with $`x \in \Omega` and $`\xi \ne 0` at which {lean}`T` is not microlocally smooth. -/
 def waveFrontSet (T : 𝓓'(Ω, ℂ)) : Set (E × E) :=
   {p | p.1 ∈ Ω ∧ p.2 ≠ 0 ∧ ¬ T.IsMicrolocallySmoothAt p.1 p.2}
 
@@ -333,15 +344,15 @@ theorem mem_waveFrontSet_iff {T : 𝓓'(Ω, ℂ)} {x ξ : E} :
     (x, ξ) ∈ T.waveFrontSet ↔ x ∈ Ω ∧ ξ ≠ 0 ∧ ¬ T.IsMicrolocallySmoothAt x ξ :=
   Iff.rfl
 
-/-- A distribution is microlocally smooth at every point `(x, ξ)` of `Ω × (E \ {0})` outside its
+/-- A distribution is microlocally smooth at every point $`(x, \xi)` of `Ω × (E \ {0})` outside its
 wave front set. -/
 theorem isMicrolocallySmoothAt_of_notMem_waveFrontSet {T : 𝓓'(Ω, ℂ)} {x ξ : E} (hx : x ∈ Ω)
     (hξ : ξ ≠ 0) (h : (x, ξ) ∉ T.waveFrontSet) : T.IsMicrolocallySmoothAt x ξ :=
   not_not.1 fun hs => h ⟨hx, hξ, hs⟩
 
-/-- Microlocal smoothness passes to a distribution with a smaller wave front set: if
-`WF(S) ⊆ WF(T)` and `T` is microlocally smooth at `(x, ξ)` with `x ∈ Ω` and `ξ ≠ 0`, then so is
-`S`. -/
+/-- Microlocal smoothness passes to a distribution with a smaller wave front set: if `WF(S) ⊆ WF(T)`
+and {lean}`T` is microlocally smooth at $`(x, \xi)` with $`x \in \Omega` and $`\xi \ne 0`, then so
+is {lean}`S`. -/
 theorem IsMicrolocallySmoothAt.of_waveFrontSet_subset {S T : 𝓓'(Ω, ℂ)} {x ξ : E}
     (hST : S.waveFrontSet ⊆ T.waveFrontSet) (hx : x ∈ Ω) (hξ : ξ ≠ 0)
     (h : T.IsMicrolocallySmoothAt x ξ) : S.IsMicrolocallySmoothAt x ξ :=
@@ -387,8 +398,9 @@ theorem isOpen_diff_waveFrontSet (T : 𝓓'(Ω, ℂ)) :
   rw [h]
   exact (Ω.isOpen.prod isOpen_compl_singleton).inter T.isOpen_setOf_isMicrolocallySmoothAt
 
-/-- The frequencies of the wave front set of `T` over a compact set `K ⊆ Ω`, together with `0`,
-form a closed set: microlocal smoothness is an open condition, and `K` is compact. -/
+/-- The frequencies of the wave front set of {lean}`T` over a compact set $`K \subseteq \Omega`,
+together with $`0`, form a closed set: microlocal smoothness is an open condition, and {lean}`K` is
+compact. -/
 theorem isClosed_insert_zero_image_snd_waveFrontSet_inter {K : Set E} (hK : IsCompact K)
     (hKΩ : K ⊆ Ω) (T : 𝓓'(Ω, ℂ)) :
     IsClosed (insert 0 (Prod.snd '' (T.waveFrontSet ∩ K ×ˢ univ))) := by
@@ -412,7 +424,7 @@ theorem isClosed_insert_zero_image_snd_waveFrontSet_inter {K : Set E} (hK : IsCo
 
 /-! ### Scalar multiples and conjugation -/
 
-/-- A scalar multiple of `T` is microlocally smooth wherever `T` is. -/
+/-- A scalar multiple of {lean}`T` is microlocally smooth wherever {lean}`T` is. -/
 theorem IsMicrolocallySmoothAt.smul {T : 𝓓'(Ω, ℂ)} {x ξ : E} (h : T.IsMicrolocallySmoothAt x ξ)
     (c : ℂ) : (c • T).IsMicrolocallySmoothAt x ξ := by
   obtain ⟨φ, hφ, Γ, hΓ, hξ, hcone, hdecay⟩ := h
@@ -422,31 +434,31 @@ theorem IsMicrolocallySmoothAt.smul {T : 𝓓'(Ω, ℂ)} {x ξ : E} (h : T.IsMic
   rw [localFourier_smul, norm_mul, mul_left_comm]
   exact mul_le_mul_of_nonneg_left (hC η hη) (norm_nonneg c)
 
-/-- A real multiple of `T` is microlocally smooth wherever `T` is: `IsMicrolocallySmoothAt.smul`
-for the real scalar action on complex distributions. -/
+/-- A real multiple of {lean}`T` is microlocally smooth wherever {lean}`T` is:
+{name}`IsMicrolocallySmoothAt.smul` for the real scalar action on complex distributions. -/
 theorem IsMicrolocallySmoothAt.real_smul {T : 𝓓'(Ω, ℂ)} {x ξ : E}
     (h : T.IsMicrolocallySmoothAt x ξ) (r : ℝ) : (r • T).IsMicrolocallySmoothAt x ξ :=
   Complex.coe_smul r T ▸ h.smul (r : ℂ)
 
-/-- A nonzero scalar multiple of `T` is microlocally smooth exactly where `T` is. -/
+/-- A nonzero scalar multiple of {lean}`T` is microlocally smooth exactly where {lean}`T` is. -/
 theorem isMicrolocallySmoothAt_smul_iff_of_ne_zero {T : 𝓓'(Ω, ℂ)} {x ξ : E} {c : ℂ}
     (hc : c ≠ 0) : (c • T).IsMicrolocallySmoothAt x ξ ↔ T.IsMicrolocallySmoothAt x ξ := by
   refine ⟨fun h => ?_, fun h => h.smul c⟩
   simpa [smul_smul, inv_mul_cancel₀ hc] using h.smul c⁻¹
 
-/-- A scalar multiple of `T` has wave front set contained in that of `T`. -/
+/-- A scalar multiple of {lean}`T` has wave front set contained in that of {lean}`T`. -/
 theorem waveFrontSet_smul_subset (c : ℂ) (T : 𝓓'(Ω, ℂ)) :
     (c • T).waveFrontSet ⊆ T.waveFrontSet :=
   fun _ ⟨hx, hξ, hT⟩ => ⟨hx, hξ, fun h => hT (h.smul c)⟩
 
-/-- A nonzero scalar multiple of `T` has the same wave front set as `T`. -/
+/-- A nonzero scalar multiple of {lean}`T` has the same wave front set as {lean}`T`. -/
 @[simp]
 theorem waveFrontSet_smul {c : ℂ} (hc : c ≠ 0) (T : 𝓓'(Ω, ℂ)) :
     (c • T).waveFrontSet = T.waveFrontSet := by
   refine (waveFrontSet_smul_subset c T).antisymm ?_
   simpa [smul_smul, inv_mul_cancel₀ hc] using waveFrontSet_smul_subset c⁻¹ (c • T)
 
-/-- The negative of `T` has the same wave front set as `T`. -/
+/-- The negative of {lean}`T` has the same wave front set as {lean}`T`. -/
 @[simp]
 theorem waveFrontSet_neg (T : 𝓓'(Ω, ℂ)) : (-T).waveFrontSet = T.waveFrontSet := by
   rw [← neg_one_smul ℂ T, waveFrontSet_smul (neg_ne_zero.2 one_ne_zero)]
@@ -474,8 +486,8 @@ theorem localFourier_conj (T : 𝓓'(Ω, ℂ)) (φ : 𝓓(Ω, ℂ)) (η : E) :
       TauCeti.fourierAtom_eq_fourierChar, inner_neg_right, neg_neg]
     rw [← Circle.coe_inv_eq_conj, ← AddChar.map_neg_eq_inv, neg_neg]
 
-/-- The complex conjugate of `T` is microlocally smooth at `(x, ξ)` exactly when `T` is
-microlocally smooth at `(x, -ξ)`. -/
+/-- The complex conjugate of {lean}`T` is microlocally smooth at $`(x, \xi)` exactly when {lean}`T`
+is microlocally smooth at $`(x, -\xi)`. -/
 theorem isMicrolocallySmoothAt_conj_iff {T : 𝓓'(Ω, ℂ)} {x ξ : E} :
     (mapCLM conjCLE.toContinuousLinearMap T).IsMicrolocallySmoothAt x ξ ↔
       T.IsMicrolocallySmoothAt x (-ξ) := by
@@ -499,8 +511,8 @@ theorem waveFrontSet_conj (T : 𝓓'(Ω, ℂ)) :
   ext ⟨x, ξ⟩
   simp [isMicrolocallySmoothAt_conj_iff]
 
-/-- A real distribution, one fixed by complex conjugation, is microlocally smooth at `(x, -ξ)`
-exactly when it is microlocally smooth at `(x, ξ)`. -/
+/-- A real distribution, one fixed by complex conjugation, is microlocally smooth at $`(x, -\xi)`
+exactly when it is microlocally smooth at $`(x, \xi)`. -/
 theorem isMicrolocallySmoothAt_neg_iff_of_mapCLM_conj_eq {T : 𝓓'(Ω, ℂ)}
     (hT : mapCLM conjCLE.toContinuousLinearMap T = T) {x ξ : E} :
     T.IsMicrolocallySmoothAt x (-ξ) ↔ T.IsMicrolocallySmoothAt x ξ := by
@@ -509,15 +521,15 @@ theorem isMicrolocallySmoothAt_neg_iff_of_mapCLM_conj_eq {T : 𝓓'(Ω, ℂ)}
 
 /-! ### Support, smooth functions and point masses -/
 
-/-- A distribution whose localized Fourier transform, for a cutoff not vanishing at `x`, decays
-rapidly on all of `E` is microlocally smooth at `x` in every direction. -/
+/-- A distribution whose localized Fourier transform, for a cutoff not vanishing at {lean}`x`,
+decays rapidly on all of {lean}`E` is microlocally smooth at {lean}`x` in every direction. -/
 theorem isMicrolocallySmoothAt_of_forall_decay {T : 𝓓'(Ω, ℂ)} {x : E} {φ : 𝓓(Ω, ℂ)}
     (hφ : φ x ≠ 0) (h : ∀ N : ℕ, ∃ C, ∀ η, (1 + ‖η‖) ^ N * ‖T.localFourier φ η‖ ≤ C) (ξ : E) :
     T.IsMicrolocallySmoothAt x ξ :=
   ⟨φ, hφ, univ, isOpen_univ, mem_univ ξ, fun _ _ _ _ => mem_univ _,
     fun N => (h N).imp fun _ hC η _ => hC η⟩
 
-/-- The localized Fourier transform of the complex point mass at `x₀`. -/
+/-- The localized Fourier transform of the complex point mass at {lean}`x₀`. -/
 @[simp]
 theorem localFourier_delta (x₀ : E) (φ : 𝓓(Ω, ℂ)) (η : E) :
     (mapCLM ofRealCLM (delta x₀ : 𝓓'(Ω, ℝ))).localFourier φ η = φ x₀ * 𝐞 (-⟪x₀, η⟫) := by
@@ -527,10 +539,10 @@ section FiniteDimensional
 
 variable [FiniteDimensional ℝ E]
 
-/-- **The wave front set is upper semicontinuous in the base point.** If the frequencies of the
-wave front set of `T` at a point `x ∈ Ω` lie in an open set `U` whose complement is closed under
-multiplication by positive reals, then so do the frequencies of the wave front set of `T` at every
-point near `x`. -/
+/-- *The wave front set is upper semicontinuous in the base point.* If the frequencies of the wave
+front set of {lean}`T` at a point $`x \in \Omega` lie in an open set {lean}`U` whose complement is
+closed under multiplication by positive reals, then so do the frequencies of the wave front set of
+{lean}`T` at every point near {lean}`x`. -/
 theorem eventually_forall_mem_waveFrontSet_imp_mem {T : 𝓓'(Ω, ℂ)} {x : E} (hx : x ∈ Ω)
     {U : Set E} (hU : IsOpen U) (hcU : ∀ t : ℝ, 0 < t → ∀ ξ ∈ Uᶜ, t • ξ ∈ Uᶜ)
     (h : ∀ ξ, (x, ξ) ∈ T.waveFrontSet → ξ ∈ U) :
@@ -579,7 +591,7 @@ theorem localFourier_eq_zero_of_isVanishingOn {T : 𝓓'(Ω, ℂ)} {U : Set E}
     exact fun h0 ↦ hx (by simp [postcompCLM_apply, bilinLeftCLM_apply, h0])
   rw [localFourier_def, complexPairing_apply, h _ (hsupp _), h _ (hsupp _), mul_zero, add_zero]
 
-/-- A distribution is microlocally smooth in every direction at a point of `Ω` outside its
+/-- A distribution is microlocally smooth in every direction at a point of {lean}`Ω` outside its
 support. -/
 theorem isMicrolocallySmoothAt_of_notMem_dsupport {T : 𝓓'(Ω, ℂ)} {x : E} (hx : x ∈ Ω)
     (hxT : x ∉ dsupport T) (ξ : E) : T.IsMicrolocallySmoothAt x ξ := by
@@ -590,7 +602,7 @@ theorem isMicrolocallySmoothAt_of_notMem_dsupport {T : 𝓓'(Ω, ℂ)} {x : E} (
   simp [localFourier_eq_zero_of_disjoint_dsupport
     (disjoint_left.2 fun _ hy => hφ hy : Disjoint (tsupport φ) (dsupport T)) η]
 
-/-- The zero distribution is microlocally smooth in every direction at every point of `Ω`. -/
+/-- The zero distribution is microlocally smooth in every direction at every point of {lean}`Ω`. -/
 theorem isMicrolocallySmoothAt_zero {x : E} (hx : x ∈ Ω) (ξ : E) :
     (0 : 𝓓'(Ω, ℂ)).IsMicrolocallySmoothAt x ξ :=
   isMicrolocallySmoothAt_of_notMem_dsupport hx (by simp) ξ
@@ -602,8 +614,8 @@ theorem waveFrontSet_subset_dsupport (T : 𝓓'(Ω, ℂ)) :
   exact ⟨by_contra fun hxT => hT (isMicrolocallySmoothAt_of_notMem_dsupport hx hxT ξ), trivial⟩
 
 omit [FiniteDimensional ℝ E] in
-/-- Near a point of the support of `T` there are complex cutoffs `φ` with `T φ ≠ 0`, that is, with
-localized Fourier transform nonzero at the zero frequency. -/
+/-- Near a point of the support of {lean}`T` there are complex cutoffs $`\varphi` with
+$`T \varphi \ne 0`, that is, with localized Fourier transform nonzero at the zero frequency. -/
 theorem exists_tsupport_subset_localFourier_at_zero_ne_zero {T : 𝓓'(Ω, ℂ)} {x : E}
     (hx : x ∈ dsupport T) {U : Set E} (hU : U ∈ 𝓝 x) :
     ∃ φ : 𝓓(Ω, ℂ), tsupport φ ⊆ U ∧ T.localFourier φ 0 ≠ 0 := by
@@ -619,8 +631,8 @@ theorem waveFrontSet_zero : (0 : 𝓓'(Ω, ℂ)).waveFrontSet = ∅ := by
   refine subset_empty_iff.1 ((waveFrontSet_subset_dsupport 0).trans ?_)
   rw [h, empty_prod]
 
-/-- The point mass at `x₀ ∈ Ω` has wave front set `{x₀} × (E \ {0})`: it is singular at `x₀` in
-every direction. -/
+/-- The point mass at $`x_0 \in \Omega` has wave front set `{x₀} × (E \ {0})`: it is singular at
+{lean}`x₀` in every direction. -/
 theorem waveFrontSet_delta {x₀ : E} (hx₀ : x₀ ∈ Ω) :
     (mapCLM ofRealCLM (delta x₀ : 𝓓'(Ω, ℝ))).waveFrontSet = {x₀} ×ˢ {0}ᶜ := by
   ext ⟨x, ξ⟩
@@ -650,9 +662,10 @@ theorem waveFrontSet_delta {x₀ : E} (hx₀ : x₀ ∈ Ω) :
 
 variable [MeasurableSpace E] [BorelSpace E]
 
-/-- If `T` coincides on a set `U` with a locally integrable function `f`, in the sense that
-`T φ = ∫ φ • f` for every real test function `φ` supported in `U`, then for a cutoff `φ` supported
-in `U` the localized Fourier transform of `T` is the Fourier transform of `φ f`. -/
+/-- If {lean}`T` coincides on a set {lean}`U` with a locally integrable function {lean}`f`, in the
+sense that `T φ = ∫ φ • f` for every real test function {lean}`φ` supported in {lean}`U`, then for a
+cutoff {lean}`φ` supported in {lean}`U` the localized Fourier transform of {lean}`T` is the Fourier
+transform of $`\varphi f`. -/
 theorem localFourier_eq_fourier {T : 𝓓'(Ω, ℂ)} {U : Set E} {f : E → ℂ}
     (hf : MeasureTheory.LocallyIntegrableOn f U)
     (hT : ∀ φ : 𝓓(Ω, ℝ), tsupport φ ⊆ U → T φ = ∫ y, φ y • f y) {φ : 𝓓(Ω, ℂ)}
@@ -666,16 +679,17 @@ theorem localFourier_eq_fourier {T : 𝓓'(Ω, ℂ)} {U : Set E} {f : E → ℂ}
     TauCeti.fourierAtom_eq_fourierChar]
   exact MeasureTheory.integral_congr_ae (Eventually.of_forall fun y => by ring)
 
-/-- For a locally integrable function `f` on `Ω`, the localized Fourier transform of `f` cut off by
-`φ` is the Fourier transform of `φ f`. -/
+/-- For a locally integrable function {lean}`f` on {lean}`Ω`, the localized Fourier transform of
+{lean}`f` cut off by {lean}`φ` is the Fourier transform of $`\varphi f`. -/
 theorem localFourier_ofFun {f : E → ℂ} (hf : MeasureTheory.LocallyIntegrableOn f Ω)
     (φ : 𝓓(Ω, ℂ)) (η : E) :
     (ofFun Ω f MeasureTheory.volume ⊤).localFourier φ η = 𝓕 (fun x => φ x * f x) η :=
   localFourier_eq_fourier hf (fun _ _ => ofFun_apply hf) φ.tsupport_subset η
 
-/-- **Microlocal smoothness over the smooth part.** If `T` coincides on an open set `U` with a
-function `f` smooth on `U`, in the sense that `T φ = ∫ φ • f` for every real test function `φ`
-supported in `U`, then `T` is microlocally smooth at every point of `U ∩ Ω` in every direction. -/
+/-- *Microlocal smoothness over the smooth part.* If {lean}`T` coincides on an open set {lean}`U`
+with a function {lean}`f` smooth on {lean}`U`, in the sense that `T φ = ∫ φ • f` for every real test
+function $`\varphi` supported in {lean}`U`, then {lean}`T` is microlocally smooth at every point of
+$`U \cap \Omega` in every direction. -/
 theorem isMicrolocallySmoothAt_of_apply_eq_integral {T : 𝓓'(Ω, ℂ)} {U : Set E} (hU : IsOpen U)
     {f : E → ℂ} (hf : ContDiffOn ℝ ∞ f U)
     (hT : ∀ φ : 𝓓(Ω, ℝ), tsupport φ ⊆ U → T φ = ∫ y, φ y • f y) {x : E} (hxU : x ∈ U)
@@ -695,13 +709,14 @@ theorem isMicrolocallySmoothAt_of_apply_eq_integral {T : 𝓓'(Ω, ℂ)} {U : Se
     hφU] using TauCeti.exists_one_add_norm_pow_mul_norm_fourier_le hg
       φ.hasCompactSupport.mul_right N
 
-/-- A function smooth on `Ω` is microlocally smooth at every point of `Ω` in every direction. -/
+/-- A function smooth on {lean}`Ω` is microlocally smooth at every point of {lean}`Ω` in every
+direction. -/
 theorem isMicrolocallySmoothAt_ofFun {f : E → ℂ} (hf : ContDiffOn ℝ ∞ f Ω) {x : E}
     (hx : x ∈ Ω) (ξ : E) : (ofFun Ω f MeasureTheory.volume ⊤).IsMicrolocallySmoothAt x ξ :=
   isMicrolocallySmoothAt_of_apply_eq_integral Ω.isOpen hf
     (fun _ _ => ofFun_apply (hf.continuousOn.locallyIntegrableOn Ω.isOpen.measurableSet)) hx hx ξ
 
-/-- A function smooth on `Ω` has empty wave front set. -/
+/-- A function smooth on {lean}`Ω` has empty wave front set. -/
 theorem waveFrontSet_ofFun_eq_empty {f : E → ℂ} (hf : ContDiffOn ℝ ∞ f Ω) :
     (ofFun Ω f MeasureTheory.volume ⊤).waveFrontSet = ∅ :=
   eq_empty_iff_forall_notMem.2 fun _ ⟨hx, _, h⟩ => h (isMicrolocallySmoothAt_ofFun hf hx _)
@@ -709,16 +724,17 @@ theorem waveFrontSet_ofFun_eq_empty {f : E → ℂ} (hf : ContDiffOn ℝ ∞ f �
 /-! ### The surface measure of a subspace -/
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- The restriction of a test function on `Ω` to a subspace `V` is smooth and compactly
+/-- The restriction of a test function on {lean}`Ω` to a subspace {lean}`V` is smooth and compactly
 supported. -/
 private theorem contDiff_and_hasCompactSupport_restrict (V : Submodule ℝ E) (φ : 𝓓(Ω, ℂ)) :
     ContDiff ℝ ∞ (fun v : V => φ v) ∧ HasCompactSupport (fun v : V => φ v) :=
   ⟨φ.contDiff.comp V.subtypeL.contDiff, φ.hasCompactSupport.comp_isClosedEmbedding
     (V.isClosedEmbedding_subtype V.isClosed_of_finiteDimensional)⟩
 
-/-- The localized Fourier transform of the surface measure of a subspace `V`, that is, Lebesgue
-measure of `V` pushed forward to `E`, is the Fourier transform on `V` of the restriction of the
-cutoff to `V`, evaluated at the orthogonal projection of the frequency onto `V`. -/
+/-- The localized Fourier transform of the surface measure of a subspace {lean}`V`, that is,
+Lebesgue measure of {lean}`V` pushed forward to {lean}`E`, is the Fourier transform on {lean}`V` of
+the restriction of the cutoff to {lean}`V`, evaluated at the orthogonal projection of the frequency
+onto {lean}`V`. -/
 @[simp]
 theorem localFourier_ofFun_one_map_subtype (V : Submodule ℝ E) (φ : 𝓓(Ω, ℂ)) (η : E) :
     (ofFun Ω 1 (MeasureTheory.volume.map ((↑) : V → E)) ⊤).localFourier φ η =
@@ -737,7 +753,8 @@ theorem localFourier_ofFun_one_map_subtype (V : Submodule ℝ E) (φ : 𝓓(Ω, 
   simp [bilinLeftCLM_apply, TauCeti.fourierAtom_eq_fourierChar, -TauCeti.fourierAtom_apply,
     Circle.smul_def, mul_comm]
 
-/-- Away from `V` the surface measure of `V` is microlocally smooth in every direction. -/
+/-- Away from {lean}`V` the surface measure of {lean}`V` is microlocally smooth in every direction.
+-/
 private theorem isMicrolocallySmoothAt_ofFun_one_map_subtype_of_notMem (V : Submodule ℝ E)
     {x : E} (hx : x ∈ Ω) (hxV : x ∉ V) (ξ : E) :
     (ofFun Ω 1 (MeasureTheory.volume.map ((↑) : V → E)) ⊤).IsMicrolocallySmoothAt x ξ := by
@@ -749,9 +766,10 @@ private theorem isMicrolocallySmoothAt_ofFun_one_map_subtype_of_notMem (V : Subm
   exact isMicrolocallySmoothAt_of_forall_decay (φ := φ) (by simp [hφx])
     (fun N => ⟨0, fun η => by simp [hg, Real.fourier_eq]⟩) ξ
 
-/-- At a frequency `ξ` which is not orthogonal to `V`, the surface measure of `V` is microlocally
-smooth: its localized Fourier transform decays rapidly in the open cone of frequencies `η` with
-`‖P ξ‖ ‖η‖ < 2 ‖ξ‖ ‖P η‖`, where `P` is the orthogonal projection onto `V`. -/
+/-- At a frequency {lean}`ξ` which is not orthogonal to {lean}`V`, the surface measure of {lean}`V`
+is microlocally smooth: its localized Fourier transform decays rapidly in the open cone of
+frequencies $`\eta` with $`\|P \xi\| \|\eta\| < 2 \|\xi\| \|P \eta\|`, where $`P` is the orthogonal
+projection onto {lean}`V`. -/
 private theorem isMicrolocallySmoothAt_ofFun_one_map_subtype_of_notMem_orthogonal
     (V : Submodule ℝ E) {x ξ : E} (hx : x ∈ Ω) (hξ : ξ ∉ Vᗮ) :
     (ofFun Ω 1 (MeasureTheory.volume.map ((↑) : V → E)) ⊤).IsMicrolocallySmoothAt x ξ := by
@@ -784,10 +802,11 @@ private theorem isMicrolocallySmoothAt_ofFun_one_map_subtype_of_notMem_orthogona
           rw [mul_pow]; ring
       _ ≤ (1 + b) ^ N * C := by gcongr; exact hC _
 
-/-- At a point of `V` the surface measure of `V` is not microlocally smooth in any nonzero
-direction `ξ ∈ Vᗮ`: every open cone around `ξ` contains the frequencies `t • ξ + w` for `w ∈ V`
-and `t` large, at which the localized Fourier transform takes the value `𝓕 (φ|_V) w`
-independently of `t`, so rapid decay forces `φ|_V = 0`. -/
+/-- At a point of {lean}`V` the surface measure of {lean}`V` is not microlocally smooth in any
+nonzero direction {lean}`ξ ∈ Vᗮ`: every open cone around {lean}`ξ` contains the frequencies
+$`t \cdot \xi + w` for $`w \in V` and $`t` large, at which the localized Fourier transform takes the
+value $`\mathcal{F} (\varphi|_V) w` independently of $`t`, so rapid decay forces $`\varphi|_V = 0`.
+-/
 private theorem not_isMicrolocallySmoothAt_ofFun_one_map_subtype (V : Submodule ℝ E) {x ξ : E}
     (hxV : x ∈ V) (hξ : ξ ∈ Vᗮ) (hξ0 : ξ ≠ 0) :
     ¬ (ofFun Ω 1 (MeasureTheory.volume.map ((↑) : V → E)) ⊤).IsMicrolocallySmoothAt x ξ := by
@@ -807,11 +826,12 @@ private theorem not_isMicrolocallySmoothAt_ofFun_one_map_subtype (V : Submodule 
   exact hφ (congrFun (hg.1.continuous.eq_zero_of_fourier_eq_zero
     (hg.1.continuous.integrable_of_hasCompactSupport hg.2) hF) ⟨x, hxV⟩)
 
-/-- **The wave front set of the surface measure of a subspace is its conormal set.** The surface
-measure of a subspace `V`, that is, Lebesgue measure of `V` pushed forward to `E`, is singular
-exactly at the points of `V` in `Ω`, and there exactly in the nonzero directions orthogonal to
-`V`. For `V = ⊤` the measure is Lebesgue measure and the wave front set is empty; for `V = ⊥` it
-is the point mass at the origin, singular in every direction. -/
+/-- *The wave front set of the surface measure of a subspace is its conormal set.* The surface
+measure of a subspace {lean}`V`, that is, Lebesgue measure of {lean}`V` pushed forward to {lean}`E`,
+is singular exactly at the points of {lean}`V` in {lean}`Ω`, and there exactly in the nonzero
+directions orthogonal to {lean}`V`. For $`V = \top` the measure is Lebesgue measure and the wave
+front set is empty; for $`V = \bot` it is the point mass at the origin, singular in every direction.
+-/
 theorem waveFrontSet_ofFun_one_map_subtype (V : Submodule ℝ E) :
     (ofFun Ω 1 (MeasureTheory.volume.map ((↑) : V → E)) ⊤).waveFrontSet =
       ((Ω : Set E) ∩ V) ×ˢ ((Vᗮ : Set E) \ {0}) := by
@@ -835,10 +855,10 @@ open scoped NNReal
 variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimensional ℝ E']
   [MeasurableSpace E'] [BorelSpace E']
 
-/-- **The wave front set of a Haar measure carried by a subspace.** For an injective continuous
-linear map `L : E' → E` and an additive Haar measure `μ` on `E'`, the measure `L_* μ` is singular
-exactly at the points `L u` in `Ω`, and there exactly in the nonzero directions orthogonal to the
-range of `L`. -/
+/-- *The wave front set of a Haar measure carried by a subspace.* For an injective continuous linear
+map $`L : E' \to E` and an additive Haar measure {lean}`μ` on {lean}`E'`, the measure `L_* μ` is
+singular exactly at the points `L u` in {lean}`Ω`, and there exactly in the nonzero directions
+orthogonal to the range of {lean}`L`. -/
 theorem waveFrontSet_ofFun_one_map_of_injective (μ : Measure E') [μ.IsAddHaarMeasure]
     {L : E' →L[ℝ] E} (hL : Function.Injective L) (Ω : Opens E) :
     (ofFun Ω (1 : E → ℂ) (μ.map L) ⊤).waveFrontSet =
@@ -892,9 +912,10 @@ section Transport
 variable {E' : Type*} [NormedAddCommGroup E'] [InnerProductSpace ℝ E'] [CompleteSpace E]
   [CompleteSpace E'] {Ω' : Opens E'}
 
-/-- **Localized Fourier transforms under transport.** The localized Fourier transform of the
-transport `e^* T = φ ↦ T (φ ∘ e⁻¹)` along `e : E' ≃L[ℝ] E` with cutoff `φ`, at the frequency `η`,
-is that of `T` with the transported cutoff `φ ∘ e⁻¹`, at the frequency `(e⁻¹)ᵀ η`. -/
+/-- *Localized Fourier transforms under transport.* The localized Fourier transform of the transport
+`e^* T = φ ↦ T (φ ∘ e⁻¹)` along {lean}`e : E' ≃L[ℝ] E` with cutoff {lean}`φ`, at the frequency
+{lean}`η`, is that of {lean}`T` with the transported cutoff $`\varphi \circ e^{-1}`, at the
+frequency $`(e^{-1})^T \eta`. -/
 theorem localFourier_transportCLM (e : E' ≃L[ℝ] E) (h : MapsTo e Ω' Ω) (T : 𝓓'(Ω, ℂ))
     (φ : 𝓓(Ω', ℂ)) (η : E') :
     (transportCLM e h T).localFourier φ η =
@@ -904,8 +925,9 @@ theorem localFourier_transportCLM (e : E' ≃L[ℝ] E) (h : MapsTo e Ω' Ω) (T 
   simp [bilinLeftCLM_apply, TauCeti.fourierAtom_eq_fourierChar, -TauCeti.fourierAtom_apply,
     ContinuousLinearMap.adjoint_inner_right]
 
-/-- If `T` is microlocally smooth at `(e x, (e⁻¹)ᵀ ξ)`, then its transport along `e` is
-microlocally smooth at `(x, ξ)`. Here `e` identifies `Ω'` with `Ω`. -/
+/-- If {lean}`T` is microlocally smooth at $`(e x, (e^{-1})^T \xi)`, then its transport along
+{lean}`e` is microlocally smooth at $`(x, \xi)`. Here {lean}`e` identifies {lean}`Ω'` with
+{lean}`Ω`. -/
 theorem IsMicrolocallySmoothAt.transportCLM {T : 𝓓'(Ω, ℂ)} {x ξ : E'} (e : E' ≃L[ℝ] E)
     (h : MapsTo e Ω' Ω) (h' : MapsTo e.symm Ω Ω')
     (hT : T.IsMicrolocallySmoothAt (e x) (((e.symm : E →L[ℝ] E')†) ξ)) :
@@ -938,9 +960,9 @@ theorem IsMicrolocallySmoothAt.transportCLM {T : 𝓓'(Ω, ℂ)} {x ξ : E'} (e 
         gcongr
         exact hC (A η) hη
 
-/-- **Microlocal smoothness under transport.** When `e : E' ≃L[ℝ] E` identifies `Ω'` with `Ω`,
-the transport `e^* T` is microlocally smooth at `(x, ξ)` exactly when `T` is microlocally smooth
-at `(e x, (e⁻¹)ᵀ ξ)`. -/
+/-- *Microlocal smoothness under transport.* When {lean}`e : E' ≃L[ℝ] E` identifies {lean}`Ω'` with
+{lean}`Ω`, the transport `e^* T` is microlocally smooth at $`(x, \xi)` exactly when {lean}`T` is
+microlocally smooth at $`(e x, (e^{-1})^T \xi)`. -/
 theorem isMicrolocallySmoothAt_transportCLM_iff {T : 𝓓'(Ω, ℂ)} {x ξ : E'} (e : E' ≃L[ℝ] E)
     (h : MapsTo e Ω' Ω) (h' : MapsTo e.symm Ω Ω') :
     (transportCLM e h T).IsMicrolocallySmoothAt x ξ ↔
@@ -954,12 +976,12 @@ theorem isMicrolocallySmoothAt_transportCLM_iff {T : 𝓓'(Ω, ℂ)} {x ξ : E'}
   have hT'' := hT'.transportCLM e.symm h' (by simpa using h)
   rwa [transportCLM_symm_transportCLM] at hT''
 
-/-- **The wave front set under transport.** When `e : E' ≃L[ℝ] E` identifies `Ω'` with `Ω`, the
-wave front set of the transport `e^* T` consists of the `(x, ξ)` with `(e x, (e⁻¹)ᵀ ξ)` in the
-wave front set of `T`: positions move by `e⁻¹` and covectors by the transpose `eᵀ`. For a linear
-isometry `L`, the transpose inverse `(L⁻¹)ᵀ` is `L` itself
-(`LinearIsometryEquiv.adjoint_toContinuousLinearEquiv_symm`), so positions and covectors both
-move by `L⁻¹`. -/
+/-- *The wave front set under transport.* When {lean}`e : E' ≃L[ℝ] E` identifies {lean}`Ω'` with
+{lean}`Ω`, the wave front set of the transport `e^* T` consists of the $`(x, \xi)` with
+$`(e x, (e^{-1})^T \xi)` in the wave front set of {lean}`T`: positions move by $`e^{-1}` and
+covectors by the transpose $`e^T`. For a linear isometry $`L`, the transpose inverse $`(L^{-1})^T`
+is $`L` itself ({name}`LinearIsometryEquiv.adjoint_toContinuousLinearEquiv_symm`), so positions and
+covectors both move by $`L^{-1}`. -/
 theorem waveFrontSet_transportCLM (e : E' ≃L[ℝ] E) (h : MapsTo e Ω' Ω)
     (h' : MapsTo e.symm Ω Ω') (T : 𝓓'(Ω, ℂ)) :
     (transportCLM e h T).waveFrontSet =
@@ -976,13 +998,13 @@ end Transport
 
 variable {V : Opens E}
 
-/-- The Jacobian factor `|det e|⁻¹` of an automorphism `e` is nonzero. -/
+/-- The Jacobian factor `|det e|⁻¹` of an automorphism {lean}`e` is nonzero. -/
 private theorem ofReal_abs_det_inv_ne_zero (e : E ≃L[ℝ] E) :
     ((|LinearMap.det (e : E →ₗ[ℝ] E)|⁻¹ : ℝ) : ℂ) ≠ 0 := by
   simpa using LinearEquiv.isUnit_det' e.toLinearEquiv |>.ne_zero
 
-/-- The pullback of a complex-valued distribution along an automorphism `e` is the transport
-along `e`, scaled by the complex number `|det e|⁻¹`. -/
+/-- The pullback of a complex-valued distribution along an automorphism {lean}`e` is the transport
+along {lean}`e`, scaled by the complex number `|det e|⁻¹`. -/
 private theorem compCLMOfContinuousLinearEquiv_apply_eq_smul_transportCLM (e : E ≃L[ℝ] E)
     (hVO : MapsTo e V Ω) (T : 𝓓'(Ω, ℂ)) :
     compCLMOfContinuousLinearEquiv e hVO T =
@@ -992,9 +1014,10 @@ private theorem compCLMOfContinuousLinearEquiv_apply_eq_smul_transportCLM (e : E
 
 variable [FiniteDimensional ℝ E]
 
-/-- **Localized Fourier transforms under a linear change of coordinates.** The localized Fourier
-transform of the pullback `e^* T` with cutoff `φ`, at the frequency `η`, is `|det e|⁻¹` times that
-of `T` with the transported cutoff `φ ∘ e⁻¹`, at the frequency `(e⁻¹)ᵀ η`. -/
+/-- *Localized Fourier transforms under a linear change of coordinates.* The localized Fourier
+transform of the pullback `e^* T` with cutoff {lean}`φ`, at the frequency {lean}`η`, is `|det e|⁻¹`
+times that of {lean}`T` with the transported cutoff $`\varphi \circ e^{-1}`, at the frequency
+$`(e^{-1})^T \eta`. -/
 theorem localFourier_compCLMOfContinuousLinearEquiv (e : E ≃L[ℝ] E) (hVO : MapsTo e V Ω)
     (T : 𝓓'(Ω, ℂ)) (φ : 𝓓(V, ℂ)) (η : E) :
     (compCLMOfContinuousLinearEquiv e hVO T).localFourier φ η =
@@ -1003,8 +1026,9 @@ theorem localFourier_compCLMOfContinuousLinearEquiv (e : E ≃L[ℝ] E) (hVO : M
   rw [compCLMOfContinuousLinearEquiv_apply_eq_smul_transportCLM, localFourier_smul,
     localFourier_transportCLM]
 
-/-- If `T` is microlocally smooth at `(e x, (e⁻¹)ᵀ ξ)`, then its pullback along `e` is
-microlocally smooth at `(x, ξ)`. Here `e` identifies `V` with `Ω`. -/
+/-- If {lean}`T` is microlocally smooth at $`(e x, (e^{-1})^T \xi)`, then its pullback along
+{lean}`e` is microlocally smooth at $`(x, \xi)`. Here {lean}`e` identifies {lean}`V` with {lean}`Ω`.
+-/
 theorem IsMicrolocallySmoothAt.compCLMOfContinuousLinearEquiv {T : 𝓓'(Ω, ℂ)} {x ξ : E}
     (e : E ≃L[ℝ] E) (hVO : MapsTo e V Ω) (hOV : MapsTo e.symm Ω V)
     (h : T.IsMicrolocallySmoothAt (e x) (((e.symm : E →L[ℝ] E)†) ξ)) :
@@ -1013,9 +1037,9 @@ theorem IsMicrolocallySmoothAt.compCLMOfContinuousLinearEquiv {T : 𝓓'(Ω, ℂ
   rw [compCLMOfContinuousLinearEquiv_apply_eq_smul_transportCLM]
   exact (h.transportCLM e hVO hOV).smul _
 
-/-- **Microlocal smoothness under a linear change of coordinates.** When `e` identifies `V` with
-`Ω`, the pullback `e^* T` is microlocally smooth at `(x, ξ)` exactly when `T` is microlocally
-smooth at `(e x, (e⁻¹)ᵀ ξ)`. -/
+/-- *Microlocal smoothness under a linear change of coordinates.* When {lean}`e` identifies
+{lean}`V` with {lean}`Ω`, the pullback `e^* T` is microlocally smooth at $`(x, \xi)` exactly when
+{lean}`T` is microlocally smooth at $`(e x, (e^{-1})^T \xi)`. -/
 theorem isMicrolocallySmoothAt_compCLMOfContinuousLinearEquiv_iff {T : 𝓓'(Ω, ℂ)} {x ξ : E}
     (e : E ≃L[ℝ] E) (hVO : MapsTo e V Ω) (hOV : MapsTo e.symm Ω V) :
     (compCLMOfContinuousLinearEquiv e hVO T).IsMicrolocallySmoothAt x ξ ↔
@@ -1025,10 +1049,10 @@ theorem isMicrolocallySmoothAt_compCLMOfContinuousLinearEquiv_iff {T : 𝓓'(Ω,
     isMicrolocallySmoothAt_smul_iff_of_ne_zero (ofReal_abs_det_inv_ne_zero e),
     isMicrolocallySmoothAt_transportCLM_iff e hVO hOV]
 
-/-- **The wave front set under a linear change of coordinates.** When `e` identifies `V` with
-`Ω`, the wave front set of the pullback `e^* T` consists of the `(x, ξ)` with
-`(e x, (e⁻¹)ᵀ ξ)` in the wave front set of `T`: positions move by `e⁻¹` and covectors by the
-transpose `eᵀ`. -/
+/-- *The wave front set under a linear change of coordinates.* When {lean}`e` identifies {lean}`V`
+with {lean}`Ω`, the wave front set of the pullback `e^* T` consists of the $`(x, \xi)` with
+$`(e x, (e^{-1})^T \xi)` in the wave front set of {lean}`T`: positions move by $`e^{-1}` and
+covectors by the transpose $`e^T`. -/
 theorem waveFrontSet_compCLMOfContinuousLinearEquiv (e : E ≃L[ℝ] E) (hVO : MapsTo e V Ω)
     (hOV : MapsTo e.symm Ω V) (T : 𝓓'(Ω, ℂ)) :
     (compCLMOfContinuousLinearEquiv e hVO T).waveFrontSet =

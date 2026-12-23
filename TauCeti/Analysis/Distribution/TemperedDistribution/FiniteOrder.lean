@@ -11,43 +11,50 @@ import TauCeti.Analysis.Distribution.TemperedDistribution.Seminorm
 import TauCeti.Analysis.Sobolev.BesselPotential.Embedding.Schwartz
 import TauCeti.Analysis.Sobolev.BesselPotential.Multiplication
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tempered distributions have finite weighted Sobolev order
 
-A tempered distribution `u` is continuous on Schwartz space, so it is bounded by finitely many of
-the seminorms `sup ‖x‖ ^ k ‖D^l φ(x)‖`. Multiplying by a negative power
-`⟨x⟩ ^ (-2K) = (1 + ‖x‖ ^ 2) ^ (-K)` of the Japanese bracket absorbs the polynomial factors, and the
-Sobolev embedding `H^t ⊆ C^l`, `t > l + n / 2`, bounds the remaining derivatives by `‖φ‖_{H^t}`.
-So `⟨x⟩ ^ (-2K) u` is bounded on Schwartz functions in the `H^t` norm, and a functional bounded in
-this way lies in `H^{-t}` (`TemperedDistribution.memSobolev_neg_of_norm_le`, from the duality of
-`H^t` and `H^{-t}`). Hence every scalar
-tempered distribution is `(1 + ‖x‖ ^ 2) ^ K` times an element of a Sobolev space, and its product
-with a Schwartz function has finite Sobolev order.
+A tempered distribution $`u` is continuous on Schwartz space, so it is bounded by finitely many of
+the seminorms $`\sup \|x\|^k \|D^l \varphi(x)\|`. Multiplying by a negative power
+$`\langle x\rangle^{-2K} = (1 + \|x\|^2)^{-K}` of the Japanese bracket absorbs the polynomial
+factors, and the Sobolev embedding $`H^t \subseteq C^l`, $`t > l + n / 2`, bounds the remaining
+derivatives by $`\|\varphi\|_{H^t}`. So $`\langle x\rangle^{-2K} u` is bounded on Schwartz functions
+in the $`H^t` norm, and a functional bounded in this way lies in $`H^{-t}`
+({name}`TemperedDistribution.memSobolev_neg_of_norm_le`, from the duality of $`H^t` and $`H^{-t}`).
+Hence every scalar tempered distribution is $`(1 + \|x\|^2)^K` times an element of a Sobolev space,
+and its product with a Schwartz function has finite Sobolev order.
 
-This is the tempered counterpart of `Distribution.exists_memSobolev_cutoffTempered` for
-distributions on open sets. It reduces statements about arbitrary tempered distributions to
+This is the tempered counterpart of
+{name (scope := "TauCeti.Analysis.Distribution.WaveFrontSet.Sobolev.Tempered")}`Distribution.exists_memSobolev_cutoffTempered`
+for distributions on open sets. It reduces statements about arbitrary tempered distributions to
 statements on Sobolev spaces, for instance the regularizing property of smoothing pseudodifferential
-operators (`TauCeti.Symbol.IsSmoothing.memSobolev_quantizeTempered`).
+operators
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Smoothing")}`TauCeti.Symbol.IsSmoothing.memSobolev_quantizeTempered`).
 
 ## Main declarations
 
-* `SchwartzMap.exists_seminorm_smulLeftCLM_one_add_norm_sq_rpow_neg_le`: for `k ≤ 2K` and
-  `t > l + n / 2`, the Schwartz seminorm `sup ‖x‖ ^ k ‖D^l (⟨x⟩ ^ (-2K) φ)‖` is at most
-  `C ‖φ‖_{H^t}`.
-* `TemperedDistribution.exists_memSobolev_smulLeftCLM_one_add_norm_sq_rpow_neg`: every scalar
-  tempered distribution lies in some `H^s` after multiplication by some `(1 + ‖x‖ ^ 2) ^ (-K)`.
-* `TemperedDistribution.exists_memSobolev_eq_smulLeftCLM_one_add_norm_sq_pow`: equivalently, every
-  scalar tempered distribution is `(1 + ‖x‖ ^ 2) ^ K` times an element of some `H^s`.
-* `TemperedDistribution.exists_memSobolev_smulLeftCLM`: `ψ u` has finite Sobolev order for every
-  Schwartz function `ψ`.
+* {forward}`SchwartzMap.exists_seminorm_smulLeftCLM_one_add_norm_sq_rpow_neg_le`: for $`k \le 2K`
+  and $`t > l + n / 2`, the Schwartz seminorm
+  $`\sup \|x\|^k \|D^l (\langle x\rangle^{-2K} \varphi)\|` is at most $`C \|\varphi\|_{H^t}`.
+* {forward}`TemperedDistribution.exists_memSobolev_smulLeftCLM_one_add_norm_sq_rpow_neg`: every
+  scalar tempered distribution lies in some $`H^s` after multiplication by some
+  $`(1 + \|x\|^2)^{-K}`.
+* {forward}`TemperedDistribution.exists_memSobolev_eq_smulLeftCLM_one_add_norm_sq_pow`:
+  equivalently, every scalar tempered distribution is $`(1 + \|x\|^2)^K` times an element of some
+  $`H^s`.
+* {forward}`TemperedDistribution.exists_memSobolev_smulLeftCLM`: $`\psi u` has finite Sobolev order
+  for every Schwartz function $`\psi`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, 2nd ed., Springer,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, 2nd ed., Springer,
   1990, §7.1 (tempered distributions are bounded by finitely many Schwartz seminorms).
-* G. B. Folland, *Real Analysis: Modern Techniques and Their Applications*, 2nd ed., Wiley, 1999,
-  §9.3 (Sobolev spaces `H_s` and the duality of `H_s` and `H_{-s}`).
+* G. B. Folland, _Real Analysis: Modern Techniques and Their Applications_, 2nd ed., Wiley, 1999,
+  §9.3 (Sobolev spaces $`H_s` and the duality of $`H_s` and $`H_{-s}`).
 -/
 
 public section
@@ -63,7 +70,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 namespace TemperedDistribution
 
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- The weight `⟨x⟩ ^ (-2K) = (1 + ‖x‖ ^ 2) ^ (-K)` as a complex function. -/
+/-- The weight $`\langle x\rangle^{-2K} = (1 + \|x\|^2)^{-K}` as a complex function. -/
 private theorem weight_eq (K : ℕ) :
     (fun x : E ↦ (((1 + ‖x‖ ^ 2) ^ (-(K : ℝ)) : ℝ) : ℂ)) =
       fun x : E ↦ (((1 + ‖x‖ ^ 2) ^ (-(2 * K : ℝ) / 2) : ℝ) : ℂ) := by
@@ -72,7 +79,7 @@ private theorem weight_eq (K : ℕ) :
   ring
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- The weight `⟨x⟩ ^ (-2K) = (1 + ‖x‖ ^ 2) ^ (-K)` has temperate growth. -/
+/-- The weight $`\langle x\rangle^{-2K} = (1 + \|x\|^2)^{-K}` has temperate growth. -/
 private theorem hasTemperateGrowth_weight (K : ℕ) :
     (fun x : E ↦ (((1 + ‖x‖ ^ 2) ^ (-(K : ℝ)) : ℝ) : ℂ)).HasTemperateGrowth := by
   rw [weight_eq K]
@@ -83,10 +90,10 @@ end TemperedDistribution
 namespace SchwartzMap
 
 open TemperedDistribution in
-/-- **Weighted Schwartz seminorms are controlled by Sobolev norms.** For `k ≤ 2K`, the seminorm
-`sup ‖x‖ ^ k ‖D^l (⟨x⟩ ^ (-2K) φ)‖` is at most a constant times `‖φ‖_{H^t}` once
-`t > l + n / 2`: the weight absorbs the polynomial factor, and the Sobolev embedding bounds the
-derivatives of `φ` of order at most `l`. -/
+/-- *Weighted Schwartz seminorms are controlled by Sobolev norms.* For $`k \le 2K`, the seminorm
+$`\sup \|x\|^k \|D^l (\langle x\rangle^{-2K} \varphi)\|` is at most a constant times
+$`\|\varphi\|_{H^t}` once $`t > l + n / 2`: the weight absorbs the polynomial factor, and the
+Sobolev embedding bounds the derivatives of $`\varphi` of order at most {lean}`l`. -/
 theorem exists_seminorm_smulLeftCLM_one_add_norm_sq_rpow_neg_le (K : ℕ) {k l : ℕ}
     (hk : k ≤ 2 * K) {t : ℝ} (ht : Module.finrank ℝ E < 2 * (t - l)) :
     ∃ C, ∀ φ : 𝓢(E, ℂ), SchwartzMap.seminorm ℂ k l
@@ -127,10 +134,10 @@ end SchwartzMap
 
 namespace TemperedDistribution
 
-/-- **Tempered distributions have finite weighted Sobolev order.** Every scalar tempered
-distribution `u` becomes an element of a Sobolev space `H^s` after multiplication by a negative
-power `⟨x⟩ ^ (-2K) = (1 + ‖x‖ ^ 2) ^ (-K)` of the Japanese bracket. Equivalently,
-`u = (1 + ‖x‖ ^ 2) ^ K v` with `v ∈ H^s`. -/
+/-- *Tempered distributions have finite weighted Sobolev order.* Every scalar tempered distribution
+{lean}`u` becomes an element of a Sobolev space $`H^s` after multiplication by a negative power
+$`\langle x\rangle^{-2K} = (1 + \|x\|^2)^{-K}` of the Japanese bracket. Equivalently,
+$`u = (1 + \|x\|^2)^K v` with $`v \in H^s`. -/
 theorem exists_memSobolev_smulLeftCLM_one_add_norm_sq_rpow_neg (u : 𝓢'(E, ℂ)) :
     ∃ (K : ℕ) (s : ℝ), (smulLeftCLM ℂ (fun x : E ↦ (((1 + ‖x‖ ^ 2) ^ (-(K : ℝ)) : ℝ) : ℂ))
       u).MemSobolev s 2 := by
@@ -161,8 +168,8 @@ theorem exists_memSobolev_smulLeftCLM_one_add_norm_sq_rpow_neg (u : 𝓢'(E, ℂ
   rw [mul_assoc, Finset.sum_mul]
   exact mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun i hi ↦ hC i hi φ) hc
 
-/-- **Structure of tempered distributions.** Every scalar tempered distribution `u` is
-`(1 + ‖x‖ ^ 2) ^ K` times a tempered distribution of finite Sobolev order. -/
+/-- *Structure of tempered distributions.* Every scalar tempered distribution {lean}`u` is
+$`(1 + \|x\|^2)^K` times a tempered distribution of finite Sobolev order. -/
 theorem exists_memSobolev_eq_smulLeftCLM_one_add_norm_sq_pow (u : 𝓢'(E, ℂ)) :
     ∃ (K : ℕ) (s : ℝ) (v : 𝓢'(E, ℂ)), v.MemSobolev s 2 ∧
       u = smulLeftCLM ℂ (fun x : E ↦ (((1 + ‖x‖ ^ 2) ^ K : ℝ) : ℂ)) v := by
@@ -177,8 +184,8 @@ theorem exists_memSobolev_eq_smulLeftCLM_one_add_norm_sq_pow (u : 𝓢'(E, ℂ))
   rw [smulLeftCLM_smulLeftCLM_apply (hasTemperateGrowth_weight K) (by fun_prop), hwp,
     smulLeftCLM_const, one_smul]
 
-/-- **Local finite Sobolev order.** For every scalar tempered distribution `u` and Schwartz function
-`ψ`, the product `ψ u` lies in some Sobolev space `H^s`. -/
+/-- *Local finite Sobolev order.* For every scalar tempered distribution {lean}`u` and Schwartz
+function {lean}`ψ`, the product $`\psi u` lies in some Sobolev space $`H^s`. -/
 theorem exists_memSobolev_smulLeftCLM (u : 𝓢'(E, ℂ)) (ψ : 𝓢(E, ℂ)) :
     ∃ s : ℝ, (smulLeftCLM ℂ (ψ : E → ℂ) u).MemSobolev s 2 := by
   obtain ⟨K, s, v, hv, rfl⟩ := exists_memSobolev_eq_smulLeftCLM_one_add_norm_sq_pow u

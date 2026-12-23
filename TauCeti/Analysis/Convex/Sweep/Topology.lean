@@ -12,6 +12,8 @@ public import Mathlib.Topology.Homeomorph.Defs
 public import Mathlib.Topology.Algebra.ContinuousAffineMap
 public import Mathlib.Analysis.Convex.Intrinsic
 
+set_option doc.verso true
+
 /-!
 # A transverse sweep is a topological prism
 
@@ -25,10 +27,13 @@ Recovering the base point also sends relative interior points of the sweep to
 relative interior points of the base. Thus transverse sweeping preserves
 disjoint relative interiors, as needed for subdivisions.
 
-Adapted from `Mei/Geometry/Convex/Sweep/Topology.lean` in
+Adapted from [Mei/Geometry/Convex/Sweep/Topology.lean][Topology] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`a79c57178cc83666fc244ca6e6eeaa722e9b8bc7`, released under Apache 2.0.
+[a79c57178cc83666fc244ca6e6eeaa722e9b8bc7][Mei-a79c571], released under Apache 2.0.
 Original copyright (c) 2026 Mei contributors; original author: Codex.
+
+[Topology]: https://github.com/yuma-mizuno-lean/Mei/blob/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7/Mei/Geometry/Convex/Sweep/Topology.lean
+[Mei-a79c571]: https://github.com/yuma-mizuno-lean/Mei/tree/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7
 -/
 
 public section
@@ -39,7 +44,7 @@ variable {V : Type*} [AddCommGroup V] [Module ℝ V] [TopologicalSpace V]
   [IsTopologicalAddGroup V] [ContinuousSMul ℝ V] {P : Set V} {n : V}
 
 /-- The affine projection recovering the base point of a transverse sweep.
-When `f n = 1`, its image lies in the hyperplane `f x = c`. -/
+When {lean}`f n = 1`, its image lies in the hyperplane {lean}`{x : V | f x = c}`. -/
 def sweepProjection (f : V →L[ℝ] ℝ) (c : ℝ) (n : V) : V →ᴬ[ℝ] V :=
   (ContinuousLinearMap.id ℝ V - f.smulRight n).toContinuousAffineMap +
     ContinuousAffineMap.const ℝ V (c • n)
@@ -66,8 +71,8 @@ theorem sweepProjection_inv_smul_apply (x : V) :
   module
 
 omit [IsTopologicalAddGroup V] [ContinuousSMul ℝ V] in
-/-- Moving a point of the face backward along a transverse direction by `s` makes the
-crossing parameter `-s`. -/
+/-- Moving a point of the face backward along a transverse direction by {lean}`s` makes the
+crossing parameter $`-s`. -/
 @[simp↓]
 theorem sub_div_sub_smul_eq_neg (hw : ν w ≠ 0) {y : V} (hy : ν y = b) (s : ℝ) :
     (ν (y - s • w) - b) / ν w = -s := by
@@ -75,7 +80,7 @@ theorem sub_div_sub_smul_eq_neg (hw : ν w ≠ 0) {y : V} (hy : ν y = b) (s : �
   field_simp
   ring
 
-/-- Moving a point of the face backward along `w` and projecting returns the point. -/
+/-- Moving a point of the face backward along {lean}`w` and projecting returns the point. -/
 @[simp↓]
 theorem sweepProjection_inv_smul_sub_smul (hw : ν w ≠ 0) {y : V} (hy : ν y = b) (s : ℝ) :
     sweepProjection ν b ((ν w)⁻¹ • w) (y - s • w) = y := by

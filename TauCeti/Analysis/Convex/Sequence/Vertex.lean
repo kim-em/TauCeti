@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Convex.Sequence.Face
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Contact at vertices of a lower convex envelope
@@ -18,10 +21,10 @@ introduce geometric vertices, and a missing coefficient cannot be a vertex. The 
 of every finite face, including a singleton, are original points as well, whether they are
 interior vertices or boundaries of the finite domain.
 
-The stronger local characterization `IsLowerConvexEnvelope.eq_min_of_finite_neighbors`
-says that each interior height is the minimum of its coefficient height and the
-average of its two neighboring heights. All results allow unbounded finite domains
-and infinite coefficient heights.
+The stronger local characterization
+{forward (full := TauCeti.IsLowerConvexEnvelope.eq_min_of_finite_neighbors)}`IsLowerConvexEnvelope.eq_min_of_finite_neighbors`
+says that each interior height is the minimum of its coefficient height and the average of its two
+neighboring heights. All results allow unbounded finite domains and infinite coefficient heights.
 -/
 
 public section

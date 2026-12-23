@@ -10,23 +10,28 @@ public import TauCeti.Analysis.Convex.Sequence.SlopeData.Basic
 import Mathlib.Data.Int.Interval
 import Mathlib.Order.Interval.Set.Infinite
 import Mathlib.Order.Interval.Set.OrdConnectedLinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integer-anchored slope presentations
 
-A convex height sequence on `ℤ` whose finite domain is bounded below can be described
-by its first point and its nondecreasing unit slopes. `IntFiniteSlopeData` describes a
-nonempty finite interval; `IntInfiniteSlopeData` describes a half-line. The initial
-abscissa may be negative. A finite presentation of length zero is a singleton, and
-neither presentation represents the empty polygon or a domain unbounded below.
+A convex height sequence on $`\mathbb{Z}` whose finite domain is bounded below can be described by
+its first point and its nondecreasing unit slopes.
+{forward (full := TauCeti.IntFiniteSlopeData)}`IntFiniteSlopeData` describes a nonempty finite
+interval; {forward (full := TauCeti.IntInfiniteSlopeData)}`IntInfiniteSlopeData` describes a
+half-line. The initial abscissa may be negative. A finite presentation of length zero is a
+singleton, and neither presentation represents the empty polygon or a domain unbounded below.
 
 Heights are obtained by extending the cumulative-sum construction of
-`FiniteSlopeData` and `InfiniteSlopeData` by infinity and translating its anchor. Over
-the reals they are convex.
-Extraction from a convex sequence with the specified domain and reconstruction are
-inverse operations; `exists_heights_eq_iff` characterises the possible domains. These
-presentations therefore describe the geometry independently
-of any coefficient sequence producing it.
+{forward_lean (ns := TauCeti.IntFiniteSlopeData)}`FiniteSlopeData` and
+{forward_lean (ns := TauCeti.IntFiniteSlopeData)}`InfiniteSlopeData` by infinity and translating its
+anchor. Over the reals they are convex. Extraction from a convex sequence with the specified domain
+and reconstruction are inverse operations;
+{forward_lean (ns := TauCeti.IntFiniteSlopeData)}`exists_heights_eq_iff` characterises the possible
+domains. These presentations therefore describe the geometry independently of any coefficient
+sequence producing it.
 -/
 
 public section
@@ -133,7 +138,7 @@ theorem heights_start_add (n : ℕ) : d.heights (d.start + n) = d.toFiniteSlopeD
 theorem heights_eq_top_of_lt {n : ℤ} (hn : n < d.start) : d.heights n = ⊤ :=
   Function.extend_natCast_of_neg _ _ (sub_neg.mpr hn)
 
-/-- The finite domain is exactly the interval from `start` to `start + length`. -/
+/-- The finite domain is exactly the interval from {name}`start` to {lean}`d.start + d.length`. -/
 theorem heights_ne_top_iff {n : ℤ} :
     d.heights n ≠ ⊤ ↔ d.start ≤ n ∧ n ≤ d.start + d.length := by
   refine Function.extend_natCast_sub_induction d.toFiniteSlopeData.heights ⊤ d.start n
@@ -233,7 +238,7 @@ theorem isIntConvexSeq_heights (d : IntFiniteSlopeData ℝ) : IsIntConvexSeq d.h
   exact (isIntConvexSeq_extend_iff.mpr
     d.toFiniteSlopeData.isConvexSeq_heights).comp_add_right (-d.start)
 
-/-- Extract finite slopes from a convex integer-indexed sequence on `[l,l+k]`. -/
+/-- Extract finite slopes from a convex integer-indexed sequence on $`[l,l+k]`. -/
 noncomputable def ofIsIntConvexSeq {h : ℤ → WithTop ℝ} (hh : IsIntConvexSeq h)
     {l : ℤ} {k : ℕ}
     (hdom : ∀ n, h n ≠ ⊤ ↔ l ≤ n ∧ n ≤ l + k) : IntFiniteSlopeData ℝ :=
@@ -483,7 +488,7 @@ theorem isIntConvexSeq_heights (d : IntInfiniteSlopeData ℝ) : IsIntConvexSeq d
   exact (isIntConvexSeq_extend_iff.mpr
     d.toInfiniteSlopeData.isConvexSeq_heights).comp_add_right (-d.start)
 
-/-- Extract unit slopes from a convex integer-indexed sequence on `[l,∞)`. -/
+/-- Extract unit slopes from a convex integer-indexed sequence on $`[l,\infty)`. -/
 noncomputable def ofIsIntConvexSeq {h : ℤ → WithTop ℝ} (hh : IsIntConvexSeq h) {l : ℤ}
     (hdom : ∀ n, h n ≠ ⊤ ↔ l ≤ n) : IntInfiniteSlopeData ℝ :=
   let d := InfiniteSlopeData.ofIsConvexSeq (hh.isConvexSeq l)

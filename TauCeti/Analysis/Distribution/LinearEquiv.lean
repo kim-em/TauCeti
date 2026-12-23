@@ -10,25 +10,29 @@ public import TauCeti.Analysis.Distribution.Restriction
 public import TauCeti.Analysis.Distribution.TestFunction.LinearEquiv
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Integral.Bochner.Affine
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Distributions under linear changes of variables
 
-Let `e` be a continuous linear automorphism of a real normed space `E`, and let `V`, `Ω` be open
-sets with `e '' V ⊆ Ω`. A distribution `T` on `Ω` pulls back along `e` to the distribution
+Let $`e` be a continuous linear automorphism of a real normed space $`E`, and let $`V`, $`\Omega` be
+open sets with $`e '' V \subseteq \Omega`. A distribution $`T` on $`\Omega` pulls back along $`e` to
+the distribution
 
-`(e^* T) φ = |det e|⁻¹ T (φ ∘ e⁻¹)`
+$`(e^* T)(\varphi) = |\det e|^{-1} T(\varphi \circ e^{-1})`
 
-on `V`. The factor `|det e|⁻¹` is the Jacobian of the change of variables `y = e x`, so on a
-locally integrable function `f` the pullback is the function `f ∘ e`
-(`Distribution.compCLMOfContinuousLinearEquiv_ofFun`), and the point mass at `y` pulls back to
-`|det e|⁻¹` times the point mass at `e⁻¹ y`. Pulling back along `e` and then along `e⁻¹` gives
-back `T`, and pulling back along a composite is the composite of the pullbacks.
+on $`V`. The factor $`|\det e|^{-1}` is the Jacobian of the change of variables $`y = e(x)`, so on a
+locally integrable function $`f` the pullback is the function $`f \circ e`
+({forward}`Distribution.compCLMOfContinuousLinearEquiv_ofFun`), and the point mass at $`y` pulls
+back to $`|\det e|^{-1}` times the point mass at $`e^{-1} y`. Pulling back along $`e` and then along
+$`e^{-1}` gives back $`T`, and pulling back along a composite is the composite of the pullbacks.
 
-Transport along a continuous linear equivalence `e : E' ≃L[ℝ] E` between different spaces pairs
-a test function `φ` with `T` through `T (φ ∘ e⁻¹)`; the pullback above is `|det e|⁻¹` times it.
-It moves a distribution to another carrier, for instance from `E × D` to the Euclidean product
-`WithLp 2 (E × D)`.
+Transport along a continuous linear equivalence $`e` from $`E'` to $`E` (over $`\mathbb{R}`) between
+different spaces pairs a test function $`\varphi` with $`T` through $`T (\varphi \circ e^{-1})`; the
+pullback above is $`|\det e|^{-1}` times it. It moves a distribution to another carrier, for
+instance from $`E \times D` to the Euclidean product {forward_lean}`WithLp 2 (E × D)`.
 
 Linear changes of variables are the first case of the coordinate invariance of operations on
 distributions: they rescale localized Fourier transforms, which is how the wave front set
@@ -36,29 +40,35 @@ transforms under them.
 
 ## Main declarations
 
-* `Distribution.compCLMOfContinuousLinearEquiv e hVO`: the pullback `T ↦ e^* T`, as a continuous
-  linear map `𝓓'^{n}(Ω, F) →L[ℝ] 𝓓'^{n}(V, F)` preserving the order `n`.
-* `Distribution.compCLMOfContinuousLinearEquiv_ofFun`: `e^*` sends the distribution of a locally
-  integrable function `f` to that of `f ∘ e`, for any additive Haar measure.
-* `Distribution.compCLMOfContinuousLinearEquiv_delta`: `e^* δ_y = |det e|⁻¹ δ_{e⁻¹ y}`.
-* `Distribution.compCLMOfContinuousLinearEquiv_trans`,
-  `Distribution.compCLMOfContinuousLinearEquiv_symm_apply_apply`: functoriality.
-* `Distribution.mapCLM_compCLMOfContinuousLinearEquiv`: the pullback commutes with continuous
-  linear maps of the values.
-* `Distribution.complexPairing_compCLMOfContinuousLinearEquiv`: the complex-linear extension of
-  `e^* T` to complex test functions is computed by the same formula.
-* `Distribution.transportCLM e h`: for a continuous linear equivalence `e : E' ≃L[ℝ] E` between
-  possibly different spaces, the transport `T ↦ (φ ↦ T (φ ∘ e⁻¹))` without Jacobian factor, with
-  its support `Distribution.dsupport_transportCLM_subset` and its complex-linear extension
-  `Distribution.complexPairing_transportCLM`, and functoriality
-  `Distribution.transportCLM_trans`, `Distribution.transportCLM_symm_transportCLM`,
-  `Distribution.transportCLM_transportCLM_symm`, and its compatibility with restriction
-  `Distribution.restrictCLM_transportCLM`, with scalars acting on the values
-  `Distribution.transportCLM_smul`, and with maps of values `Distribution.mapCLM_transportCLM`.
+* {forward}`Distribution.compCLMOfContinuousLinearEquiv` applied to $`e` and a proof $`hVO` that
+  $`e` maps $`V` into $`\Omega`: the pullback $`T \mapsto e^* T`, as a continuous linear map (over
+  $`\mathbb{R}`) from $`\mathcal{D}'^{n}(\Omega, F)` to $`\mathcal{D}'^{n}(V, F)` preserving the
+  order $`n`.
+* {forward}`Distribution.compCLMOfContinuousLinearEquiv_ofFun`: $`e^*` sends the distribution of a
+  locally integrable function $`f` to that of $`f \circ e`, for any additive Haar measure.
+* {forward}`Distribution.compCLMOfContinuousLinearEquiv_delta`:
+  $`e^* \delta_y = |\det e|^{-1} \delta_{e^{-1}(y)}`.
+* {forward}`Distribution.compCLMOfContinuousLinearEquiv_trans`,
+  {forward}`Distribution.compCLMOfContinuousLinearEquiv_symm_apply_apply`: functoriality.
+* {forward}`Distribution.mapCLM_compCLMOfContinuousLinearEquiv`: the pullback commutes with
+  continuous linear maps of the values.
+* {forward}`Distribution.complexPairing_compCLMOfContinuousLinearEquiv`: the complex-linear
+  extension of $`e^* T` to complex test functions is computed by the same formula.
+* {forward}`Distribution.transportCLM` applied to $`e` and $`h`: for a continuous linear equivalence
+  $`e` from $`E'` to $`E` (over $`\mathbb{R}`) between possibly different spaces, the transport
+  $`T \mapsto (\varphi \mapsto T (\varphi \circ e^{-1}))` without Jacobian factor, with its support
+  {forward}`Distribution.dsupport_transportCLM_subset` and its complex-linear extension
+  {forward}`Distribution.complexPairing_transportCLM`, and functoriality
+  {forward}`Distribution.transportCLM_trans`,
+  {forward}`Distribution.transportCLM_symm_transportCLM`,
+  {forward}`Distribution.transportCLM_transportCLM_symm`, and its compatibility with restriction
+  {forward}`Distribution.restrictCLM_transportCLM`, with scalars acting on the values
+  {forward}`Distribution.transportCLM_smul`, and with maps of values
+  {forward}`Distribution.mapCLM_transportCLM`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, §6.1 (pullback of
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, §6.1 (pullback of
   distributions by diffeomorphisms; here the diffeomorphism is linear).
 -/
 
@@ -78,16 +88,18 @@ section General
 variable {F : Type*} [AddCommGroup F] [Module ℝ F] [TopologicalSpace F] [IsTopologicalAddGroup F]
   [ContinuousSMul ℝ F]
 
-/-- The **pullback of a distribution along a linear change of variables**: for a continuous linear
-automorphism `e` of `E` mapping `V` into `Ω`, a distribution `T` on `Ω` pulls back to the
-distribution `φ ↦ |det e|⁻¹ T (φ ∘ e⁻¹)` on `V`. On the distribution of a locally integrable
-function `f` it gives that of `f ∘ e` (`Distribution.compCLMOfContinuousLinearEquiv_ofFun`). -/
+/-- The *pullback of a distribution along a linear change of variables*: for a continuous linear
+automorphism {lean}`e` of {lean}`E` mapping {lean}`V` into {lean}`Ω`, a distribution $`T` on
+{lean}`Ω` pulls back to the distribution $`\varphi \mapsto |\det e|^{-1} T(\varphi \circ e^{-1})` on
+{lean}`V`. On the distribution of a locally integrable function $`f` it gives that of $`f \circ e`
+({forward}`Distribution.compCLMOfContinuousLinearEquiv_ofFun`). -/
 def compCLMOfContinuousLinearEquiv (e : E ≃L[ℝ] E) (hVO : MapsTo e V Ω) :
     𝓓'^{n}(Ω, F) →L[ℝ] 𝓓'^{n}(V, F) :=
   |LinearMap.det (e : E →ₗ[ℝ] E)|⁻¹ •
     (e.transportTestFunction ℝ hVO).precompCompactConvergenceCLM F
 
-/-- The pullback `e^* T` pairs a test function `φ` with `T` through `|det e|⁻¹ T (φ ∘ e⁻¹)`. -/
+/-- The pullback $`e^* T` pairs a test function {lean}`φ` with {lean}`T` through
+$`|\det e|^{-1} T(\varphi \circ e^{-1})`. -/
 @[simp]
 theorem compCLMOfContinuousLinearEquiv_apply (e : E ≃L[ℝ] E) (hVO : MapsTo e V Ω)
     (T : 𝓓'^{n}(Ω, F)) (φ : 𝓓^{n}(V, ℝ)) :
@@ -95,8 +107,9 @@ theorem compCLMOfContinuousLinearEquiv_apply (e : E ≃L[ℝ] E) (hVO : MapsTo e
       |LinearMap.det (e : E →ₗ[ℝ] E)|⁻¹ • T (e.transportTestFunction ℝ hVO φ) :=
   (rfl)
 
-/-- Pulling back along a composite of linear changes of variables is the composite of the
-pullbacks. The hypothesis `h` on the composite follows from `h₁` and `h₂` as `h₂.comp h₁`. -/
+/-- Pulling back along a composite of linear changes of variables is the composite of the pullbacks.
+The hypothesis {lean}`h` on the composite follows from {lean}`h₁` and {lean}`h₂` as
+{lean}`h₂.comp h₁`. -/
 theorem compCLMOfContinuousLinearEquiv_trans (e₁ e₂ : E ≃L[ℝ] E) (h₁ : MapsTo e₁ W V)
     (h₂ : MapsTo e₂ V Ω) (h : MapsTo (e₁.trans e₂) W Ω) (T : 𝓓'^{n}(Ω, F)) :
     compCLMOfContinuousLinearEquiv (e₁.trans e₂) h T =
@@ -109,7 +122,7 @@ theorem compCLMOfContinuousLinearEquiv_trans (e₁ e₂ : E ≃L[ℝ] E) (h₁ :
     ContinuousLinearEquiv.transportTestFunction_trans e₁ e₂ h₁ h₂ h, hdet, abs_mul, mul_inv,
     smul_smul, mul_comm]
 
-/-- Pulling back along `e` and then along `e⁻¹` gives back the original distribution. -/
+/-- Pulling back along {lean}`e` and then along $`e^{-1}` gives back the original distribution. -/
 @[simp]
 theorem compCLMOfContinuousLinearEquiv_symm_apply_apply (e : E ≃L[ℝ] E) (hVO : MapsTo e V Ω)
     (hOV : MapsTo e.symm Ω V) (T : 𝓓'^{n}(Ω, F)) :
@@ -122,7 +135,7 @@ theorem compCLMOfContinuousLinearEquiv_symm_apply_apply (e : E ≃L[ℝ] E) (hVO
     ContinuousLinearEquiv.transportTestFunction_transportTestFunction_symm, smul_smul, hdet,
     one_smul]
 
-/-- The pullback `e^* T` commutes with applying a continuous linear map to the values. -/
+/-- The pullback $`e^* T` commutes with applying a continuous linear map to the values. -/
 @[simp]
 theorem mapCLM_compCLMOfContinuousLinearEquiv {F' : Type*} [AddCommGroup F'] [Module ℝ F']
     [TopologicalSpace F'] [IsTopologicalAddGroup F'] [ContinuousSMul ℝ F'] (A : F →L[ℝ] F')
@@ -134,16 +147,16 @@ theorem mapCLM_compCLMOfContinuousLinearEquiv {F' : Type*} [AddCommGroup F'] [Mo
 
 end General
 
-/-- The pullback of the point mass at `y` along `e` is `|det e|⁻¹` times the point mass at
-`e⁻¹ y`. -/
+/-- The pullback of the point mass at {lean}`y` along {lean}`e` is $`|\det e|^{-1}` times the point
+mass at {lean}`e⁻¹ y`. -/
 theorem compCLMOfContinuousLinearEquiv_delta (e : E ≃L[ℝ] E) (hVO : MapsTo e V Ω) (y : E) :
     compCLMOfContinuousLinearEquiv e hVO (delta y : 𝓓'^{n}(Ω, ℝ)) =
       |LinearMap.det (e : E →ₗ[ℝ] E)|⁻¹ • (delta (e.symm y) : 𝓓'^{n}(V, ℝ)) := by
   ext φ
   simp
 
-/-- On the distribution of a function `f` locally integrable on `Ω`, the pullback along `e` is
-the distribution of `f ∘ e`, for any additive Haar measure. -/
+/-- On the distribution of a function {lean}`f` locally integrable on {lean}`Ω`, the pullback along
+{lean}`e` is the distribution of $`f \circ e`, for any additive Haar measure. -/
 theorem compCLMOfContinuousLinearEquiv_ofFun [MeasurableSpace E] [BorelSpace E]
     [FiniteDimensional ℝ E] {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (e : E ≃L[ℝ] E) (hVO : MapsTo e V Ω) (μ : Measure E) [μ.IsAddHaarMeasure] {f : E → F}
@@ -159,8 +172,8 @@ theorem compCLMOfContinuousLinearEquiv_ofFun [MeasurableSpace E] [BorelSpace E]
   rw [hcov]
   simp only [ContinuousLinearEquiv.transportTestFunction_apply]
 
-/-- The complex-linear extension of the pullback `e^* T` of a complex distribution pairs a
-complex test function `φ` with `T` through `|det e|⁻¹ T (φ ∘ e⁻¹)`. -/
+/-- The complex-linear extension of the pullback $`e^* T` of a complex distribution pairs a
+complex test function {lean}`φ` with {lean}`T` through $`|\det e|^{-1} T(\varphi \circ e^{-1})`. -/
 theorem complexPairing_compCLMOfContinuousLinearEquiv (e : E ≃L[ℝ] E) (hVO : MapsTo e V Ω)
     (T : 𝓓'(Ω, ℂ)) (φ : 𝓓(V, ℂ)) :
     (compCLMOfContinuousLinearEquiv e hVO T).complexPairing φ =
@@ -178,26 +191,31 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] {Ω' : Opens 
   {F : Type*} [AddCommGroup F] [Module ℝ F] [TopologicalSpace F] [IsTopologicalAddGroup F]
   [ContinuousSMul ℝ F]
 
-/-- The **transport of a distribution along a continuous linear equivalence** `e : E' ≃L[ℝ] E`
-between possibly different spaces: a distribution `T` on `V` gives the distribution
-`φ ↦ T (φ ∘ e⁻¹)` on any open set `Ω'` of `E'` with `e '' Ω' ⊆ V`. It is the transpose of the
-transport of test functions `ContinuousLinearEquiv.transportTestFunction`, and carries no Jacobian
-factor: for an automorphism `e` of `E`, the pullback `compCLMOfContinuousLinearEquiv e` is
-`|det e|⁻¹` times it (`Distribution.compCLMOfContinuousLinearEquiv_eq_smul_transportCLM`).
-Transport along `WithLp.prodContinuousLinearEquiv` moves a distribution on `E × D` to the
-Euclidean product `WithLp 2 (E × D)`, where an inner product pairs positions with frequencies. -/
+/-- The *transport of a distribution along a continuous linear equivalence* {lean}`e : E' ≃L[ℝ] E`
+between possibly different spaces: a distribution $`T` on {lean}`V` gives the distribution
+$`\varphi \mapsto T (\varphi \circ e^{-1})` on any open set {lean}`Ω'` of {lean}`E'` with
+$`e '' \Omega' \subseteq V`. It is the transpose of the transport of test functions
+{name}`ContinuousLinearEquiv.transportTestFunction`, and carries no Jacobian factor: for an
+automorphism {lean}`e` of {lean}`E`, the pullback
+{name}`Distribution.compCLMOfContinuousLinearEquiv` along $`e` is $`|\det e|^{-1}` times it
+({forward}`Distribution.compCLMOfContinuousLinearEquiv_eq_smul_transportCLM`). Transport along
+{name}`WithLp.prodContinuousLinearEquiv` moves a distribution on $`E \times D` to the Euclidean
+product {forward_lean}`WithLp 2 (E × D)`, where an inner product pairs positions with frequencies.
+-/
 def transportCLM (e : E' ≃L[ℝ] E) (h : MapsTo e Ω' V) :
     𝓓'^{n}(V, F) →L[ℝ] 𝓓'^{n}(Ω', F) :=
   (e.transportTestFunction ℝ h).precompCompactConvergenceCLM F
 
-/-- The transport of `T` along `e` pairs a test function `φ` with `T` through `T (φ ∘ e⁻¹)`. -/
+/-- The transport of {lean}`T` along {lean}`e` pairs a test function {lean}`φ` with {lean}`T`
+through $`T (\varphi \circ e^{-1})`. -/
 @[simp]
 theorem transportCLM_apply (e : E' ≃L[ℝ] E) (h : MapsTo e Ω' V) (T : 𝓓'^{n}(V, F))
     (φ : 𝓓^{n}(Ω', ℝ)) : transportCLM e h T φ = T (e.transportTestFunction ℝ h φ) :=
   (rfl)
 
-/-- Transporting along a composite of continuous linear equivalences is transporting along each
-in turn. The hypothesis `h` on the composite follows from `h₁` and `h₂` as `h₂.comp h₁`. -/
+/-- Transporting along a composite of continuous linear equivalences is transporting along each in
+turn. The hypothesis {lean}`h` on the composite follows from {lean}`h₁` and {lean}`h₂` as
+{lean}`h₂.comp h₁`. -/
 theorem transportCLM_trans {E'' : Type*} [NormedAddCommGroup E''] [NormedSpace ℝ E'']
     {Ω'' : Opens E''} (e₁ : E'' ≃L[ℝ] E') (e₂ : E' ≃L[ℝ] E) (h₁ : MapsTo e₁ Ω'' Ω')
     (h₂ : MapsTo e₂ Ω' V) (h : MapsTo (e₁.trans e₂) Ω'' V) (T : 𝓓'^{n}(V, F)) :
@@ -205,7 +223,7 @@ theorem transportCLM_trans {E'' : Type*} [NormedAddCommGroup E''] [NormedSpace �
   ext φ
   simp only [transportCLM_apply, ContinuousLinearEquiv.transportTestFunction_trans e₁ e₂ h₁ h₂ h]
 
-/-- Transporting along `e` and then along `e⁻¹` gives back the original distribution. -/
+/-- Transporting along {lean}`e` and then along $`e^{-1}` gives back the original distribution. -/
 @[simp]
 theorem transportCLM_symm_transportCLM (e : E' ≃L[ℝ] E) (h : MapsTo e Ω' V)
     (h' : MapsTo e.symm V Ω') (T : 𝓓'^{n}(V, F)) :
@@ -213,7 +231,7 @@ theorem transportCLM_symm_transportCLM (e : E' ≃L[ℝ] E) (h : MapsTo e Ω' V)
   ext φ
   simp
 
-/-- Transporting along `e⁻¹` and then along `e` gives back the original distribution. -/
+/-- Transporting along $`e^{-1}` and then along {lean}`e` gives back the original distribution. -/
 @[simp]
 theorem transportCLM_transportCLM_symm (e : E' ≃L[ℝ] E) (h : MapsTo e Ω' V)
     (h' : MapsTo e.symm V Ω') (T : 𝓓'^{n}(Ω', F)) :
@@ -224,16 +242,16 @@ theorem transportCLM_transportCLM_symm (e : E' ≃L[ℝ] E) (h : MapsTo e Ω' V)
   ext y
   simp
 
-/-- The pullback along an automorphism `e` of `E` is `|det e|⁻¹` times the transport along
-`e`. -/
+/-- The pullback along an automorphism {lean}`e` of {lean}`E` is $`|\det e|^{-1}` times the
+transport along {lean}`e`. -/
 theorem compCLMOfContinuousLinearEquiv_eq_smul_transportCLM (e : E ≃L[ℝ] E)
     (hVO : MapsTo e V Ω) :
     (compCLMOfContinuousLinearEquiv e hVO : 𝓓'^{n}(Ω, F) →L[ℝ] 𝓓'^{n}(V, F)) =
       |LinearMap.det (e : E →ₗ[ℝ] E)|⁻¹ • transportCLM e hVO :=
   (rfl)
 
-/-- **Support of a transported distribution.** The support of the transport of `T` along `e`
-lies in `e⁻¹ '' supp T`. -/
+/-- *Support of a transported distribution.* The support of the transport of {lean}`T` along
+{lean}`e` lies in $`e^{-1}(\operatorname{supp} T)`. -/
 theorem dsupport_transportCLM_subset (e : E' ≃L[ℝ] E) (h : MapsTo e Ω' V) (T : 𝓓'^{n}(V, F)) :
     dsupport (transportCLM e h T) ⊆ e ⁻¹' dsupport T := by
   intro x hx
@@ -251,16 +269,18 @@ theorem dsupport_transportCLM_subset (e : E' ≃L[ℝ] E) (h : MapsTo e Ω' V) (
   exact (tsupport_comp_subset_preimage φ e.symm.continuous).trans fun y hy ↦ by
     simpa using hφ hy
 
-/-- The complex-linear extension of the transport of a complex distribution `T` along `e` pairs a
-complex test function `φ` with `T` through `T (φ ∘ e⁻¹)`. -/
+/-- The complex-linear extension of the transport of a complex distribution {lean}`T` along
+{lean}`e` pairs a complex test function {lean}`φ` with {lean}`T` through
+$`T (\varphi \circ e^{-1})`. -/
 theorem complexPairing_transportCLM (e : E' ≃L[ℝ] E) (h : MapsTo e Ω' V) (T : 𝓓'(V, ℂ))
     (φ : 𝓓(Ω', ℂ)) :
     (transportCLM e h T).complexPairing φ = T.complexPairing (e.transportTestFunction ℝ h φ) := by
   simp only [complexPairing_apply, transportCLM_apply,
     ContinuousLinearEquiv.transportTestFunction_postcompCLM]
 
-/-- Transport commutes with restriction: restricting the transport of `T` to an open set `Ω''` of
-`Ω'` is transporting the restriction of `T` to any open set `V'` of `V` with `e '' Ω'' ⊆ V'`. -/
+/-- Transport commutes with restriction: restricting the transport of {lean}`T` to an open set
+{lean}`Ω''` of {lean}`Ω'` is transporting the restriction of {lean}`T` to any open set {lean}`V'` of
+{lean}`V` with $`e '' \Omega'' \subseteq V'`. -/
 theorem restrictCLM_transportCLM {Ω'' : Opens E'} {V' : Opens E} (e : E' ≃L[ℝ] E)
     (h : MapsTo e Ω' V) (h' : MapsTo e Ω'' V') (hΩ'' : Ω'' ≤ Ω') (hV' : V' ≤ V)
     (T : 𝓓'^{n}(V, F)) :
@@ -280,7 +300,7 @@ theorem transportCLM_smul {𝕜 : Type*} [Monoid 𝕜] [DistribMulAction 𝕜 F]
   ext φ
   simp
 
-/-- Transport commutes with applying a continuous linear map `A` to the values. -/
+/-- Transport commutes with applying a continuous linear map {lean}`A` to the values. -/
 @[simp]
 theorem mapCLM_transportCLM {F' : Type*} [AddCommGroup F'] [Module ℝ F'] [TopologicalSpace F']
     [IsTopologicalAddGroup F'] [ContinuousSMul ℝ F'] (A : F →L[ℝ] F') (e : E' ≃L[ℝ] E)

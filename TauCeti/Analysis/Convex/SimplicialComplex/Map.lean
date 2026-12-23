@@ -11,62 +11,71 @@ public import Mathlib.Topology.LocallyFinite
 public import TauCeti.Analysis.Convex.Combination
 import TauCeti.AlgebraicTopology.SimplicialComplex.Basic
 import TauCeti.LinearAlgebra.AffineSpace.AffineMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The image of a geometric simplicial complex under a simplexwise affine injection
 
-Let `K` be a geometric simplicial complex in a vector space `E` over a linearly ordered field, and
-let `f : E → F` be a map into another vector space which is injective on the underlying space `|K|`
-and agrees with an affine map on each face of `K`. Then the images `f '' s` of the faces `s` of `K`
-are again the faces of a geometric simplicial complex `K.map f hf haff` in `F`, whose underlying
-space is `f '' |K|` (`Geometry.SimplicialComplex.space_map`) and whose vertices are the images of
-the vertices of `K` (`Geometry.SimplicialComplex.vertices_map`).
+Let $`K` be a geometric simplicial complex in a vector space $`E` over a linearly ordered field, and
+let $`f : E \to F` be a map into another vector space which is injective on the underlying space
+$`|K|` and agrees with an affine map on each face of $`K`. Then the images $`f '' s` of the faces
+$`s` of $`K` are again the faces of a geometric simplicial complex
+{forward}`Geometry.SimplicialComplex.map` of $`K` built from $`f`, $`hf` and $`haff` in $`F`, whose
+underlying space is $`f '' |K|` ({forward}`Geometry.SimplicialComplex.space_map`) and whose vertices
+are the images of the vertices of $`K` ({forward}`Geometry.SimplicialComplex.vertices_map`).
 
-The affine maps may differ from face to face, so `f` need only be piecewise affine: this is the
+The affine maps may differ from face to face, so $`f` need only be piecewise affine: this is the
 situation of a piecewise-linear map after its source has been subdivided so that it is affine on
-every simplex. The image complex is then a triangulation of the image polyhedron, and `f` carries
-each face of `K` onto a face of it, bijectively on vertices. Such triangulated images are how a
+every simplex. The image complex is then a triangulation of the image polyhedron, and $`f` carries
+each face of $`K` onto a face of it, bijectively on vertices. Such triangulated images are how a
 polyhedron triangulated in one piecewise-linear chart is transported to another, the step in
 triangulating a piecewise-linear manifold chart by chart.
 
-Two facts make the images of faces into a complex. An affine map injective on the convex hull of
-an affinely independent family keeps it affinely independent
-(`AffineIndependent.map_of_injOn_convexHull`), so the image of a face is again a simplex. And the
-image of the convex hull of a face is the convex hull of its image (`Set.EqOn.image_convexHull`),
-so since `f` is injective on `|K|` the convex hulls of two image faces meet in the image of the
-intersection of the convex hulls of the faces, which is the convex hull of their common face.
+Two facts make the images of faces into a complex. An affine map injective on the convex hull of an
+affinely independent family keeps it affinely independent
+({name}`AffineIndependent.map_of_injOn_convexHull`), so the image of a face is again a simplex. And
+the image of the convex hull of a face is the convex hull of its image
+({name}`Set.EqOn.image_convexHull`), so since $`f` is injective on $`|K|` the convex hulls of two
+image faces meet in the image of the intersection of the convex hulls of the faces, which is the
+convex hull of their common face.
 
-The map can be undone on the image. The inverse of `f` on `|K|` is again affine on every face of
+The map can be undone on the image. The inverse of $`f` on $`|K|` is again affine on every face of
 the image, because an affine map injective on the convex hull of a face has an affine left inverse
-on its affine span (`AffineMap.exists_leftInvOn_of_injOn`), and it carries the image of `K` back to
-`K` (`Geometry.SimplicialComplex.map_invFunOn_map`). Images under `f` also determine complexes on
-the union of whose vertex sets `f` is injective (`Geometry.SimplicialComplex.map_inj_of_injOn`). The
-correspondence of subdivisions this yields is in
-`TauCeti.Analysis.Convex.SimplicialComplex.Subdivision.Map`.
+on its affine span ({name}`AffineMap.exists_leftInvOn_of_injOn`), and it carries the image of $`K`
+back to $`K` ({forward}`Geometry.SimplicialComplex.map_invFunOn_map`). Images under $`f` also
+determine complexes on the union of whose vertex sets $`f` is injective
+({forward}`Geometry.SimplicialComplex.map_inj_of_injOn`). The correspondence of subdivisions this
+yields is in {module -checked}`TauCeti.Analysis.Convex.SimplicialComplex.Subdivision.Map`.
 
 ## Main definitions
 
-* `Geometry.SimplicialComplex.map`: the image of `K` under a map injective on `|K|` and affine on
-  every face.
+* {forward}`Geometry.SimplicialComplex.map`: the image of $`K` under a map injective on $`|K|` and
+  affine on every face.
 
 ## Main results
 
-* `Geometry.SimplicialComplex.mem_map_faces`, `Geometry.SimplicialComplex.faces_map`: the faces of
-  the image are the images of the faces.
-* `Geometry.SimplicialComplex.space_map`: the image complex triangulates `f '' |K|`.
-* `Geometry.SimplicialComplex.vertices_map`: its vertices are the images of the vertices of `K`.
-* `Geometry.SimplicialComplex.finite_faces_map_iff`: the image has finitely many faces exactly
-  when `K` has.
-* `Geometry.SimplicialComplex.locallyFinite_map`: the image of a locally finite complex under a
-  homeomorphism is locally finite.
-* `Geometry.SimplicialComplex.map_id`, `Geometry.SimplicialComplex.map_map`: functoriality.
-* `Geometry.SimplicialComplex.map_map_of_leftInvOn`, `Geometry.SimplicialComplex.map_invFunOn_map`:
-  a left inverse of `f` on `|K|` carries the image of `K` back to `K`.
-* `Geometry.SimplicialComplex.map_inj_of_injOn`: cancellation of images.
+* {forward}`Geometry.SimplicialComplex.mem_map_faces`,
+  {forward}`Geometry.SimplicialComplex.faces_map`: the faces of the image are the images of the
+  faces.
+* {forward}`Geometry.SimplicialComplex.space_map`: the image complex triangulates $`f '' |K|`.
+* {forward}`Geometry.SimplicialComplex.vertices_map`: its vertices are the images of the vertices of
+  $`K`.
+* {forward}`Geometry.SimplicialComplex.finite_faces_map_iff`: the image has finitely many faces
+  exactly when $`K` has.
+* {forward}`Geometry.SimplicialComplex.locallyFinite_map`: the image of a locally finite complex
+  under a homeomorphism is locally finite.
+* {forward}`Geometry.SimplicialComplex.map_id`, {forward}`Geometry.SimplicialComplex.map_map`:
+  functoriality.
+* {forward}`Geometry.SimplicialComplex.map_map_of_leftInvOn`,
+  {forward}`Geometry.SimplicialComplex.map_invFunOn_map`: a left inverse of $`f` on $`|K|` carries
+  the image of $`K` back to $`K`.
+* {forward}`Geometry.SimplicialComplex.map_inj_of_injOn`: cancellation of images.
 
 ## References
 
-* C. Rourke, B. Sanderson, *Introduction to Piecewise-Linear Topology*, Springer (1972),
+* C. Rourke, B. Sanderson, _Introduction to Piecewise-Linear Topology_, Springer (1972),
   Chapter 2 (simplicial maps and triangulations of polyhedra and of piecewise-linear maps).
 -/
 
@@ -81,10 +90,10 @@ variable {𝕜 E F G : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRi
   {K : SimplicialComplex 𝕜 E} {f : E → F} {s : Finset E} {t : Finset F}
 
 open scoped Classical in
-/-- The image of a geometric simplicial complex `K` under a map `f` which is injective on the
-underlying space of `K` and agrees with an affine map on the convex hull of each face of `K`: its
-faces are the images of the faces of `K`, as in the image `PreAbstractSimplicialComplex.map` of the
-underlying abstract complex. -/
+/-- The image of a geometric simplicial complex {lean}`K` under a map {lean}`f` which is injective
+on the underlying space of {lean}`K` and agrees with an affine map on the convex hull of each face
+of {lean}`K`: its faces are the images of the faces of {lean}`K`, as in the image
+{name}`PreAbstractSimplicialComplex.map` of the underlying abstract complex. -/
 noncomputable def map (K : SimplicialComplex 𝕜 E) (f : E → F) (hf : InjOn f K.space)
     (haff : ∀ s ∈ K.faces, ∃ g : E →ᵃ[𝕜] F, EqOn f g (convexHull 𝕜 (s : Set E))) :
     SimplicialComplex 𝕜 F where
@@ -113,17 +122,17 @@ noncomputable def map (K : SimplicialComplex 𝕜 E) (f : E → F) (hf : InjOn f
 variable {hf : InjOn f K.space}
   {haff : ∀ s ∈ K.faces, ∃ g : E →ᵃ[𝕜] F, EqOn f g (convexHull 𝕜 (s : Set E))}
 
-/-- The faces of the image of `K` are the images of the faces of `K`. -/
+/-- The faces of the image of {lean}`K` are the images of the faces of {lean}`K`. -/
 @[simp]
 theorem mem_map_faces : t ∈ (K.map f hf haff).faces ↔ ∃ s ∈ K.faces, f '' (s : Set E) = t :=
   exists_congr fun _ => and_congr_right fun _ => by classical rw [← coe_inj, coe_image]
 
-/-- The image of a face of `K` is a face of the image of `K`. -/
+/-- The image of a face of {lean}`K` is a face of the image of {lean}`K`. -/
 theorem image_mem_map_faces [DecidableEq F] (hs : s ∈ K.faces) :
     s.image f ∈ (K.map f hf haff).faces :=
   mem_map_faces.2 ⟨s, hs, coe_image.symm⟩
 
-/-- The face set of the image of `K` is the direct image of the face set of `K`. -/
+/-- The face set of the image of {lean}`K` is the direct image of the face set of {lean}`K`. -/
 theorem faces_map [DecidableEq F] :
     (K.map f hf haff).faces = (fun s : Finset E => s.image f) '' K.faces := by
   ext t
@@ -136,7 +145,7 @@ theorem toPreAbstractSimplicialComplex_map [DecidableEq F] :
   apply PreAbstractSimplicialComplex.ext
   rw [faces_map, PreAbstractSimplicialComplex.faces_map]
 
-/-- The image of `K` triangulates the image of the underlying space of `K`. -/
+/-- The image of {lean}`K` triangulates the image of the underlying space of {lean}`K`. -/
 @[simp]
 theorem space_map : (K.map f hf haff).space = f '' K.space := by
   ext y
@@ -154,7 +163,7 @@ theorem space_map : (K.map f hf haff).space = f '' K.space := by
     rw [coe_image, ← hg.image_convexHull]
     exact mem_image_of_mem f hx
 
-/-- The vertices of the image of `K` are the images of the vertices of `K`. -/
+/-- The vertices of the image of {lean}`K` are the images of the vertices of {lean}`K`. -/
 @[simp]
 theorem vertices_map : (K.map f hf haff).vertices = f '' K.vertices := by
   ext y
@@ -168,8 +177,8 @@ theorem vertices_map : (K.map f hf haff).vertices = f '' K.vertices := by
     hf (K.subset_space hs hx') (K.subset_space hs hx) ((hmem hx').trans (hmem hx).symm)⟩
   exact ⟨x, hsx ▸ hs, hmem hx⟩
 
-/-- The image of `K` has finitely many faces exactly when `K` has, since `f` is injective on
-the vertices of `K`. -/
+/-- The image of {lean}`K` has finitely many faces exactly when {lean}`K` has, since {lean}`f` is
+injective on the vertices of {lean}`K`. -/
 @[simp]
 theorem finite_faces_map_iff : (K.map f hf haff).faces.Finite ↔ K.faces.Finite := by
   classical
@@ -177,10 +186,10 @@ theorem finite_faces_map_iff : (K.map f hf haff).faces.Finite ↔ K.faces.Finite
   exact PreAbstractSimplicialComplex.finite_faces_map_iff_of_injOn f
     (hf.mono fun v hv => K.subset_space hv (Finset.mem_singleton_self v))
 
-/-- **Local finiteness is preserved by homeomorphisms.** If the convex hulls of the faces of `K`
-form a locally finite family, so do those of its image under a homeomorphism `e` (injective on
-`|K|` and affine on every face): the convex hull of an image face is the image of the convex hull
-of the face, and preimages under the continuous map `e.symm` keep local finiteness. -/
+/-- *Local finiteness is preserved by homeomorphisms.* If the convex hulls of the faces of {lean}`K`
+form a locally finite family, so do those of its image under a homeomorphism {lean}`e` (injective on
+$`|K|` and affine on every face): the convex hull of an image face is the image of the convex hull
+of the face, and preimages under the continuous map {lean}`e.symm` keep local finiteness. -/
 theorem locallyFinite_map [TopologicalSpace E] [TopologicalSpace F] (e : E ≃ₜ F)
     {hf : InjOn e K.space}
     {haff : ∀ s ∈ K.faces, ∃ g : E →ᵃ[𝕜] F, EqOn e g (convexHull 𝕜 (s : Set E))}
@@ -197,7 +206,7 @@ theorem locallyFinite_map [TopologicalSpace E] [TopologicalSpace F] (e : E ≃�
   · obtain ⟨g, hg⟩ := haff s.val s.property
     rw [Function.comp_apply, coe_image, ← hg.image_convexHull, e.preimage_symm]
 
-/-- Two maps which agree on the underlying space of `K` have the same image complex. -/
+/-- Two maps which agree on the underlying space of {lean}`K` have the same image complex. -/
 theorem map_congr {f' : E → F} (h : EqOn f f' K.space) {hf' : InjOn f' K.space}
     {haff' : ∀ s ∈ K.faces, ∃ g : E →ᵃ[𝕜] F, EqOn f' g (convexHull 𝕜 (s : Set E))} :
     K.map f hf haff = K.map f' hf' haff' := by
@@ -206,7 +215,7 @@ theorem map_congr {f' : E → F} (h : EqOn f f' K.space) {hf' : InjOn f' K.space
   refine exists_congr fun s => and_congr_right fun hs => ?_
   rw [(h.mono (K.subset_space hs)).image_eq]
 
-/-- The image of `K` under the identity is `K`. -/
+/-- The image of {lean}`K` under the identity is {lean}`K`. -/
 @[simp]
 theorem map_id {hf : InjOn id K.space}
     {haff : ∀ s ∈ K.faces, ∃ g : E →ᵃ[𝕜] E, EqOn id g (convexHull 𝕜 (s : Set E))} :
@@ -214,8 +223,8 @@ theorem map_id {hf : InjOn id K.space}
   ext t
   simp only [mem_map_faces, image_id, coe_inj, exists_eq_right]
 
-/-- Taking images is functorial: the image under `f₂` of the image of `K` under `f` is the image of
-`K` under `f₂ ∘ f`. -/
+/-- Taking images is functorial: the image under {lean}`f₂` of the image of {lean}`K` under
+{lean}`f` is the image of {lean}`K` under $`f_2 \circ f`. -/
 theorem map_map {f₂ : F → G} {hf₂ : InjOn f₂ (K.map f hf haff).space}
     {haff₂ : ∀ t ∈ (K.map f hf haff).faces, ∃ g : F →ᵃ[𝕜] G, EqOn f₂ g (convexHull 𝕜 (t : Set F))}
     {hf₂₁ : InjOn (f₂ ∘ f) K.space}
@@ -228,7 +237,8 @@ theorem map_map {f₂ : F → G} {hf₂ : InjOn f₂ (K.map f hf haff).space}
   classical
   exact ⟨s.image f, ⟨s, hs, coe_image.symm⟩, by rw [coe_image, ← image_comp, hsu]⟩
 
-/-- A left inverse of `f` on `|K|` agrees with an affine map on each face of the image of `K`. -/
+/-- A left inverse of {lean}`f` on $`|K|` agrees with an affine map on each face of the image of
+{lean}`K`. -/
 theorem simplexwise_affine_of_leftInvOn {f₂ : F → E} (h : LeftInvOn f₂ f K.space) :
     ∀ t ∈ (K.map f hf haff).faces,
       ∃ g : F →ᵃ[𝕜] E, EqOn f₂ g (convexHull 𝕜 (t : Set F)) := by
@@ -245,7 +255,7 @@ theorem simplexwise_affine_of_leftInvOn {f₂ : F → E} (h : LeftInvOn f₂ f K
   rw [h (convexHull_subset_space hs hx), hg hx,
     hg' (convexHull_subset_affineSpan _ hx)]
 
-/-- Mapping by `f` and then by a left inverse of `f` on `|K|` gives back `K`. -/
+/-- Mapping by {lean}`f` and then by a left inverse of {lean}`f` on $`|K|` gives back {lean}`K`. -/
 theorem map_map_of_leftInvOn {f₂ : F → E} (h : LeftInvOn f₂ f K.space) :
     (K.map f hf haff).map f₂ (by rw [space_map]; exact h.rightInvOn_image.injOn)
       (simplexwise_affine_of_leftInvOn h) = K := by
@@ -254,8 +264,8 @@ theorem map_map_of_leftInvOn {f₂ : F → E} (h : LeftInvOn f₂ f K.space) :
     map_congr h.eqOn (hf' := injOn_id _) (haff' := fun _ _ => ⟨AffineMap.id 𝕜 E, fun _ _ => rfl⟩),
     map_id]
 
-/-- **Cancellation of images.** Two complexes on the union of whose vertex sets `f` is injective
-have the same image under `f` exactly when they are equal. -/
+/-- *Cancellation of images.* Two complexes on the union of whose vertex sets {lean}`f` is injective
+have the same image under {lean}`f` exactly when they are equal. -/
 theorem map_inj_of_injOn {K₁ K₂ : SimplicialComplex 𝕜 E}
     (hf : InjOn f (K₁.vertices ∪ K₂.vertices))
     {hf₁ : InjOn f K₁.space}
@@ -271,13 +281,14 @@ theorem map_inj_of_injOn {K₁ K₂ : SimplicialComplex 𝕜 E}
   ext s
   exact iff_of_eq (congrArg (s ∈ ·.faces) heq)
 
-/-- The inverse of `f` on `|K|` is injective on the underlying space of the image of `K`. -/
+/-- The inverse of {lean}`f` on $`|K|` is injective on the underlying space of the image of
+{lean}`K`. -/
 theorem injOn_invFunOn_space_map :
     InjOn (Function.invFunOn f K.space) (K.map f hf haff).space := by
   rw [space_map]
   exact Function.invFunOn_injOn_image f K.space
 
-/-- The inverse of `f` on `|K|` carries the image of `K` back to `K`. -/
+/-- The inverse of {lean}`f` on $`|K|` carries the image of {lean}`K` back to {lean}`K`. -/
 @[simp]
 theorem map_invFunOn_map :
     (K.map f hf haff).map (Function.invFunOn f K.space) injOn_invFunOn_space_map

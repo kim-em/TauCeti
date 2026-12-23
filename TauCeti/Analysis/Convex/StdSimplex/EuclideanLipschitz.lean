@@ -10,6 +10,8 @@ public import Mathlib.Geometry.Convex.ConvexSpace.Defs
 import Mathlib.LinearAlgebra.Finsupp.Pi
 public import TauCeti.Geometry.Convex.ConvexSpace.Topology
 
+set_option doc.verso true
+
 /-!
 # Lipschitz bounds in Euclidean barycentric coordinates
 

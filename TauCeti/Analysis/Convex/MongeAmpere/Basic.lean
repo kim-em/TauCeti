@@ -123,8 +123,9 @@ bounded below by `Convex.ofReal_dist_mul_pow_mul_addHaar_ball_le`.
 
 ## References
 
-* A. D. Aleksandrov, *Dirichlet's problem for the equation Det ‖z_{ij}‖ = φ(z₁, …, zₙ, z, x₁, …,
-  xₙ). I*, Vestnik Leningrad. Univ. Ser. Mat. Meh. Astr. 13 (1958), 5–24.
+* A. D. Aleksandrov, _Dirichlet's problem for the equation
+  $`\operatorname{Det} \|z_{ij}\| = \varphi(z_1, \ldots, z_n, z, x_1, \ldots, x_n)`. I_,
+  Vestnik Leningrad. Univ. Ser. Mat. Meh. Astr. 13 (1958), 5–24.
 * C. E. Gutiérrez, _The Monge–Ampère Equation_, 2nd ed., Progress in Nonlinear Differential
   Equations and Their Applications 89, Birkhäuser, 2016, §1.1, in particular Theorem 1.1.13, and
   §1.4 for the Aleksandrov maximum principle.
@@ -585,7 +586,7 @@ theorem mongeAmpereMeasure_ite_toReal_eq_restrict {U : Set E} [DecidablePred (·
   simpa only [hf_eq] using
     mongeAmpereMeasure_ite_eq_restrict μ hU hUc hUf (convexOn_toReal hf hbot)
 
-/-! ### Change of variables along the gradient -/
+/-! # Change of variables along the gradient -/
 
 section Smooth
 
@@ -752,7 +753,7 @@ theorem mongeAmpereMeasure_ite_eq_withDensity_det {Ω : Set E} [DecidablePred (�
 
 end Smooth
 
-/-! ### The Aleksandrov maximum principle -/
+/-! # The Aleksandrov maximum principle -/
 
 section MaximumPrinciple
 

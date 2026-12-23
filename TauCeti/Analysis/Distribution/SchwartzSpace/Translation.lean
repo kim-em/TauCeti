@@ -9,39 +9,44 @@ public import TauCeti.Analysis.Distribution.SchwartzSpace.Basic
 public import TauCeti.Analysis.Distribution.SchwartzSpace.Deriv
 import Mathlib.Analysis.Calculus.MeanValue
 import TauCeti.Analysis.Calculus.IteratedFDeriv.FDerivApply
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Seminorm estimates for translates of Schwartz functions
 
-This file bounds the Schwartz seminorms `p_{k,n}(f) = sup ‖x‖ ^ k ‖D^n f(x)‖` of the functions
-obtained from a Schwartz function `f` by translating it, complementing the bounds for
-directional derivatives in `TauCeti.Analysis.Distribution.SchwartzSpace.Deriv`
-(`SchwartzMap.seminorm_lineDerivOp_le`).
+This file bounds the Schwartz seminorms $`p_{k,n}(f) = \sup \|x\|^k \|D^n f(x)\|` of the functions
+obtained from a Schwartz function $`f` by translating it, complementing the bounds for
+directional derivatives in {module}`TauCeti.Analysis.Distribution.SchwartzSpace.Deriv`
+({name}`SchwartzMap.seminorm_lineDerivOp_le`).
 
-* The reflected translate `y ↦ f (x - y)` grows polynomially in the translation,
-  `p_{k,n}(f (x - ·)) ≤ 2 ^ k (p_{k,n}(f) + ‖x‖ ^ k p_{0,n}(f))`.
-* The first-order Taylor remainder of the translation, `f (· - h) - f + ∂_h f`, is quadratic in
-  `h`: `p_{k,n}` of it is at most `‖h‖ ^ 2 2 ^ k (p_{k,n+2}(f) + ‖h‖ ^ k p_{0,n+2}(f))`.
+* The reflected translate $`y \mapsto f (x - y)` grows polynomially in the translation,
+  $`p_{k,n}(f (x - \cdot)) \le 2^k (p_{k,n}(f) + \|x\|^k p_{0,n}(f))`.
+* The first-order Taylor remainder of the translation, $`f(\cdot - h) - f + \partial_h f`, is
+  quadratic in $`h`: $`p_{k,n}` of it is at most
+  $`\|h\|^2 2^k (p_{k,n+2}(f) + \|h\|^k p_{0,n+2}(f))`.
 
-Since a continuous linear map out of Schwartz space is bounded by finitely many seminorms, the
-last estimate makes its composite with translation differentiable, with the derivative along `v`
-given by applying the map to `-∂_v f`. This is how the convolution `x ↦ u (g (x - ·))` of a
-tempered distribution `u` with a Schwartz function `g` is shown to be smooth of temperate growth
-(`TemperedDistribution.schwartzConvolution`).
+Since a continuous linear map out of Schwartz space is bounded by finitely many seminorms, the last
+estimate makes its composite with translation differentiable, with the derivative along $`v` given
+by applying the map to $`-\partial_v f`. This is how the convolution $`x \mapsto u (g (x - \cdot))`
+of a tempered distribution $`u` with a Schwartz function $`g` is shown to be smooth of temperate
+growth
+({name (scope := "TauCeti.Analysis.Distribution.TemperedDistribution.Regularization")}`TemperedDistribution.schwartzConvolution`).
 
-The same two estimates show that `f (· - h) - f` tends to `0` in every seminorm as `h → 0`:
+The same two estimates show that $`f (\cdot - h) - f` tends to $`0` in every seminorm as $`h \to 0`:
 translation is continuous on Schwartz space.
 
 ## Main declarations
 
-* `SchwartzMap.seminorm_reflectTranslateCLM_le`: the bound for reflected translates.
-* `SchwartzMap.norm_iteratedFDeriv_compSubConstCLM_sub_add_lineDerivOp_le`,
-  `SchwartzMap.seminorm_compSubConstCLM_sub_add_lineDerivOp_le`: the pointwise and seminorm bounds
-  for the Taylor remainder of translation.
-* `SchwartzMap.continuous_compSubConstCLM`: translation is continuous on Schwartz space.
-* `SchwartzMap.lineDerivOp_reflectTranslateCLM`,
-  `SchwartzMap.compSubConstCLM_reflectTranslateCLM`: directional derivatives and translates of
-  reflected translates.
+* {forward}`SchwartzMap.seminorm_reflectTranslateCLM_le`: the bound for reflected translates.
+* {forward}`SchwartzMap.norm_iteratedFDeriv_compSubConstCLM_sub_add_lineDerivOp_le`,
+  {forward}`SchwartzMap.seminorm_compSubConstCLM_sub_add_lineDerivOp_le`: the pointwise and seminorm
+  bounds for the Taylor remainder of translation.
+* {forward}`SchwartzMap.continuous_compSubConstCLM`: translation is continuous on Schwartz space.
+* {forward}`SchwartzMap.lineDerivOp_reflectTranslateCLM`,
+  {forward}`SchwartzMap.compSubConstCLM_reflectTranslateCLM`: directional derivatives and translates
+  of reflected translates.
 -/
 
 public section
@@ -58,8 +63,8 @@ section Translate
 
 variable [RCLike 𝕜] [NormedSpace 𝕜 F]
 
-/-- Differentiating the reflected translate `y ↦ f (x - y)` along `v` reflects and translates
-`-∂_v f`. -/
+/-- Differentiating the reflected translate $`y \mapsto f (x - y)` along {lean}`v` reflects and
+translates $`-\partial_v f`. -/
 theorem lineDerivOp_reflectTranslateCLM (x v : E) (f : 𝓢(E, F)) :
     ∂_{v} (reflectTranslateCLM 𝕜 x f) = -reflectTranslateCLM 𝕜 x (∂_{v} f) := by
   ext y
@@ -71,17 +76,17 @@ theorem lineDerivOp_reflectTranslateCLM (x v : E) (f : 𝓢(E, F)) :
   rw [lineDerivOp_apply_eq_fderiv, hfun, hd.fderiv]
   simp [lineDerivOp_apply_eq_fderiv]
 
-/-- Translating the reflected translate `y ↦ f (x - y)` by `h` gives the reflected translate
-`y ↦ f (x + h - y)`. -/
+/-- Translating the reflected translate $`y \mapsto f (x - y)` by {lean}`h` gives the reflected
+translate $`y \mapsto f (x + h - y)`. -/
 @[simp]
 theorem compSubConstCLM_reflectTranslateCLM (x h : E) (f : 𝓢(E, F)) :
     (reflectTranslateCLM 𝕜 x f).compSubConstCLM 𝕜 h = reflectTranslateCLM 𝕜 (x + h) f := by
   ext y
   simp [sub_sub_eq_add_sub]
 
-/-- **Pointwise Taylor estimate for translation.** If `‖D^{n+2} f‖ ≤ B` on the closed ball of
-radius `‖h‖` about `y`, then the `n`-th derivative at `y` of the first-order Taylor remainder
-`f (· - h) - f + ∂_h f` has norm at most `B ‖h‖ ^ 2`. -/
+/-- *Pointwise Taylor estimate for translation.* If $`\|D^{n+2} f\| \le B` on the closed ball of
+radius $`\|h\|` about {lean}`y`, then the {lean}`n`-th derivative at {lean}`y` of the first-order
+Taylor remainder $`f(\cdot - h) - f + \partial_h f` has norm at most $`B \|h\|^2`. -/
 theorem norm_iteratedFDeriv_compSubConstCLM_sub_add_lineDerivOp_le (f : 𝓢(E, F)) (h y : E)
     {n : ℕ} {B : ℝ} (hB : ∀ w ∈ closedBall y ‖h‖, ‖iteratedFDeriv ℝ (n + 2) f w‖ ≤ B) :
     ‖iteratedFDeriv ℝ n (f.compSubConstCLM 𝕜 h - f + ∂_{h} f) y‖ ≤ B * ‖h‖ ^ 2 := by
@@ -131,8 +136,8 @@ section Seminorm
 
 variable [SMulCommClass ℝ 𝕜 F]
 
-/-- The reflected translate `y ↦ f (x - y)` of a Schwartz function grows polynomially in `x`:
-`p_{k,n}(f (x - ·)) ≤ 2 ^ k (p_{k,n}(f) + ‖x‖ ^ k p_{0,n}(f))`. -/
+/-- The reflected translate $`y \mapsto f (x - y)` of a Schwartz function grows polynomially in
+{lean}`x`: $`p_{k,n}(f (x - \cdot)) \le 2^k (p_{k,n}(f) + \|x\|^k p_{0,n}(f))`. -/
 theorem seminorm_reflectTranslateCLM_le (x : E) (f : 𝓢(E, F)) (k n : ℕ) :
     SchwartzMap.seminorm 𝕜 k n (reflectTranslateCLM 𝕜 x f) ≤
       2 ^ k * (SchwartzMap.seminorm 𝕜 k n f + ‖x‖ ^ k * SchwartzMap.seminorm 𝕜 0 n f) := by
@@ -165,9 +170,9 @@ theorem seminorm_reflectTranslateCLM_le (x : E) (f : 𝓢(E, F)) (k n : ℕ) :
         · exact le_seminorm 𝕜 k n f (x - y)
         · exact norm_iteratedFDeriv_le_seminorm 𝕜 f n (x - y)
 
-/-- **The Taylor remainder of translation is quadratic.** The first-order Taylor remainder
-`f (· - h) - f + ∂_h f` of the translates of a Schwartz function satisfies
-`p_{k,n} ≤ ‖h‖ ^ 2 2 ^ k (p_{k,n+2}(f) + ‖h‖ ^ k p_{0,n+2}(f))`. -/
+/-- *The Taylor remainder of translation is quadratic.* The first-order Taylor remainder
+$`f(\cdot - h) - f + \partial_h f` of the translates of a Schwartz function satisfies
+$`p_{k,n} \le \|h\|^2 2^k (p_{k,n+2}(f) + \|h\|^k p_{0,n+2}(f))`. -/
 theorem seminorm_compSubConstCLM_sub_add_lineDerivOp_le (f : 𝓢(E, F)) (h : E) (k n : ℕ) :
     SchwartzMap.seminorm 𝕜 k n (f.compSubConstCLM 𝕜 h - f + ∂_{h} f) ≤
       ‖h‖ ^ 2 * (2 ^ k * (SchwartzMap.seminorm 𝕜 k (n + 2) f +
@@ -208,8 +213,9 @@ theorem seminorm_compSubConstCLM_sub_add_lineDerivOp_le (f : 𝓢(E, F)) (h : E)
     _ = ‖h‖ ^ 2 * A := by field_simp
 
 open Filter Topology in
-/-- The translates `f (· - h)` tend to `f` in the Schwartz topology as `h → 0`: `f (· - h) - f`
-is the Taylor remainder minus `∂_h f`, and both have seminorms that are `O(‖h‖)`. -/
+/-- The translates $`f (\cdot - h)` tend to {lean}`f` in the Schwartz topology as $`h \to 0`:
+$`f (\cdot - h) - f` is the Taylor remainder minus $`\partial_h f`, and both have seminorms that are
+$`O(\|h\|)`. -/
 private theorem tendsto_compSubConstCLM_zero (f : 𝓢(E, F)) :
     Tendsto (fun h : E ↦ f.compSubConstCLM 𝕜 h) (𝓝 0) (𝓝 f) := by
   rw [(schwartz_withSeminorms 𝕜 E F).tendsto_nhds _ f]
@@ -229,8 +235,8 @@ private theorem tendsto_compSubConstCLM_zero (f : 𝓢(E, F)) :
     (seminorm_compSubConstCLM_sub_add_lineDerivOp_le f h k n) (seminorm_lineDerivOp_le h f k n))
 
 open Filter Topology in
-/-- **Translation is continuous on Schwartz space.** For a Schwartz function `f`, the map
-`a ↦ f (· - a)` is continuous into the Schwartz space. -/
+/-- *Translation is continuous on Schwartz space.* For a Schwartz function {lean}`f`, the map
+$`a \mapsto f (\cdot - a)` is continuous into the Schwartz space. -/
 theorem continuous_compSubConstCLM (f : 𝓢(E, F)) :
     Continuous fun a : E ↦ f.compSubConstCLM 𝕜 a := by
   refine continuous_iff_continuousAt.2 fun a ↦ ?_

@@ -12,48 +12,54 @@ import TauCeti.Analysis.Distribution.Regularization
 import TauCeti.Analysis.Distribution.TestFunction.Convolution
 import TauCeti.Analysis.Distribution.TestFunction.Integral
 import TauCeti.Analysis.Distribution.TestFunction.LineDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Constancy of distributions with vanishing derivatives
 
-Let `Ω` be a connected nonempty open subset of a finite-dimensional real normed space `E` and let
-`μ` be an additive Haar measure on `E`. A Banach-valued distribution on `Ω` all of whose
-directional derivatives vanish is integration against a unique constant with respect to `μ`.
-No order-zero or finite-mass assumption is made. Conversely, integration against a constant has
-vanishing derivatives, so this characterizes the constant distributions. The corresponding
+Let $`\Omega` be a connected nonempty open subset of a finite-dimensional real normed space $`E` and
+let $`\mu` be an additive Haar measure on $`E`. A Banach-valued distribution on $`\Omega` all of
+whose directional derivatives vanish is integration against a unique constant with respect to
+$`\mu`. No order-zero or finite-mass assumption is made. Conversely, integration against a constant
+has vanishing derivatives, so this characterizes the constant distributions. The corresponding
 statement for finite-dimensional vector-valued tests identifies a functional annihilating all
-derivatives of tests with integration against one fixed continuous linear map; with tests valued
-in alternating forms, this is the coordinate form of the constancy theorem for currents. The
-hypothesis quantifies over all directions; by linearity of `v ↦ ∂_v T` it amounts to the vanishing
-of the coordinate derivatives along any basis. On the real line,
-`TauCeti.Analysis.Distribution.Constancy.Line` states the result for the derivative `∂_1`; its
-local statement has an elementary proof by primitives.
+derivatives of tests with integration against one fixed continuous linear map; with tests valued in
+alternating forms, this is the coordinate form of the constancy theorem for currents. The hypothesis
+quantifies over all directions; by linearity of $`v \mapsto \partial_v T` it amounts to the
+vanishing of the coordinate derivatives along any basis. On the real line,
+{module -checked}`TauCeti.Analysis.Distribution.Constancy.Line` states the result for the derivative
+$`\partial_1`; its local statement has an elementary proof by primitives.
 
-The proof is by regularization. On a ball `B(x, r)` with `B(x, 2r) ⊆ Ω`, let `ρ` be a normalized
-bump of radius at most `r`. Since the derivatives of `T` vanish, its regularization
-`y ↦ T (ρ (· - y))` is constant on `B(x, r)`
-(`Distribution.translatePairing_eq_of_lineDerivOp_eq_zero`), and pairing it with a test `φ`
-supported in `B(x, r)` gives `T (ρ ⋆ φ)` (`Distribution.apply_eq_integral_smul_translatePairing`).
-Hence `T (ρ ⋆ φ) = (∫ φ) • T (ρ ⋆ χ)` for a test `χ` of integral one. As the radius of `ρ` tends to
-zero, the mollifications converge in the test-function topology (`TestFunction.tendsto_mollify`),
-so `T φ = (∫ φ) • T χ`. These local constants glue on the connected domain
-(`Distribution.existsUnique_eq_ofFun_const_of_locally`).
+The proof is by regularization. On a ball $`B(x, r)` with $`B(x, 2r) \subseteq \Omega`, let $`\rho`
+be a normalized bump of radius at most $`r`. Since the derivatives of $`T` vanish, its
+regularization $`y \mapsto T (\rho (\cdot - y))` is constant on $`B(x, r)`
+({name}`Distribution.translatePairing_eq_of_lineDerivOp_eq_zero`), and pairing it with a test
+$`\varphi` supported in $`B(x, r)` gives $`T(\rho \star \varphi)`
+({name}`Distribution.apply_eq_integral_smul_translatePairing`). Hence
+$`T(\rho \star \varphi) = \left(\int \varphi\right) \cdot T(\rho \star \chi)` for a test $`\chi` of
+integral one. As the radius of $`\rho` tends to zero, the mollifications converge in the
+test-function topology ({name}`TestFunction.tendsto_mollify`), so
+$`T(\varphi) = \left(\int \varphi\right) \cdot T(\chi)`. These local constants glue on the connected
+domain ({name}`Distribution.existsUnique_eq_ofFun_const_of_locally`).
 
 ## Main declarations
 
-* `Distribution.existsUnique_eq_ofFun_const_of_forall_lineDerivOp_eq_zero`: a distribution with
-  vanishing derivatives on a connected nonempty open set is integration against a unique
+* {forward}`Distribution.existsUnique_eq_ofFun_const_of_forall_lineDerivOp_eq_zero`: a distribution
+  with vanishing derivatives on a connected nonempty open set is integration against a unique
   constant.
-* `Distribution.lineDerivOp_ofFun_const`: integration against a constant has vanishing
-  derivatives; `Distribution.forall_lineDerivOp_eq_zero_iff` is the resulting characterization.
-* `Distribution.existsUnique_sub_eq_ofFun_const_of_forall_lineDerivOp_eq`: two distributions with
-  the same derivatives differ by integration against a unique constant.
-* `TestFunction.existsUnique_eq_integralAgainstBilinCLM_of_forall_lineDeriv_eq_zero`: the version
-  for functionals on finite-dimensional vector-valued tests.
+* {forward}`Distribution.lineDerivOp_ofFun_const`: integration against a constant has vanishing
+  derivatives; {forward}`Distribution.forall_lineDerivOp_eq_zero_iff` is the resulting
+  characterization.
+* {forward}`Distribution.existsUnique_sub_eq_ofFun_const_of_forall_lineDerivOp_eq`: two
+  distributions with the same derivatives differ by integration against a unique constant.
+* {forward}`TestFunction.existsUnique_eq_integralAgainstBilinCLM_of_forall_lineDeriv_eq_zero`: the
+  version for functionals on finite-dimensional vector-valued tests.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, §3.1 (distributions
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, §3.1 (distributions
   with vanishing derivatives) and §4.1 (regularization).
 -/
 
@@ -69,9 +75,9 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
   {Ω : Opens E}
 
-/-- For a bump `ρ` whose closed ball of radius `ρ.rOut` translates `ball x r` into `Ω`, pairing a
-distribution with vanishing derivatives with a mollification of `ψ` gives the integral of `ψ` times
-the constant value of the regularization on `ball x r`. -/
+/-- For a bump {lean}`ρ` whose closed ball of radius {lean}`ρ.rOut` translates {lean}`ball x r` into
+{lean}`Ω`, pairing a distribution with vanishing derivatives with a mollification of {lean}`ψ` gives
+the integral of {lean}`ψ` times the constant value of the regularization on {lean}`ball x r`. -/
 private theorem apply_mollify_eq_integral_smul_translatePairing (μ : Measure E)
     [μ.IsAddHaarMeasure] {T : 𝓓'(Ω, F)} (hT : ∀ v : E, ∂_{v} T = 0) {x : E} {r : ℝ}
     {ρ : ContDiffBump (0 : E)} (hρr : closedBall (0 : E) ρ.rOut + ball x r ⊆ (Ω : Set E))
@@ -97,8 +103,8 @@ private theorem apply_mollify_eq_integral_smul_translatePairing (μ : Measure E)
       (convex_ball x r).isPreconnected hU hy (mem_ball_self (pos_of_mem_ball hy))]
   · simp [image_eq_zero_of_notMem_tsupport fun h => hy (hψ h)]
 
-/-- On a ball whose double lies in `Ω`, a distribution with vanishing derivatives evaluates a test
-by its integral and its value on any integral-one test supported in that ball. -/
+/-- On a ball whose double lies in {lean}`Ω`, a distribution with vanishing derivatives evaluates a
+test by its integral and its value on any integral-one test supported in that ball. -/
 private theorem apply_eq_integral_smul_of_forall_lineDerivOp_eq_zero (μ : Measure E)
     [μ.IsAddHaarMeasure] {T : 𝓓'(Ω, F)} (hT : ∀ v : E, ∂_{v} T = 0) {x : E} {r : ℝ}
     (hr : ball x (2 * r) ⊆ Ω) {χ : 𝓓(Ω, ℝ)} (hχ : tsupport χ ⊆ ball x r)
@@ -138,9 +144,9 @@ private theorem apply_eq_integral_smul_of_forall_lineDerivOp_eq_zero (μ : Measu
         (hmoll n hχ).trans (by rw [hχint, one_smul])
   exact tendsto_nhds_unique hTφ (hTχ.const_smul _)
 
-/-- **Constancy of distributions.** A Banach-valued distribution on a connected nonempty open
+/-- *Constancy of distributions.* A Banach-valued distribution on a connected nonempty open
 subset of a finite-dimensional real normed space whose directional derivatives all vanish is
-integration against a unique constant, for any additive Haar measure `μ`. -/
+integration against a unique constant, for any additive Haar measure {lean}`μ`. -/
 theorem existsUnique_eq_ofFun_const_of_forall_lineDerivOp_eq_zero (T : 𝓓'(Ω, F))
     (μ : Measure E) [μ.IsAddHaarMeasure] (hΩ : IsConnected (Ω : Set E))
     (hT : ∀ v : E, ∂_{v} T = 0) :
@@ -204,7 +210,7 @@ variable {E F V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 
 /-- A functional on finite-dimensional vector-valued tests on a connected nonempty open domain
 that annihilates all their directional derivatives is integration against a unique fixed linear
-map, for any additive Haar measure `μ`. -/
+map, for any additive Haar measure {lean}`μ`. -/
 theorem existsUnique_eq_integralAgainstBilinCLM_of_forall_lineDeriv_eq_zero
     (T : 𝓓(Ω, F) →L_c[ℝ] V) (μ : Measure E) [μ.IsAddHaarMeasure] (hΩ : IsConnected (Ω : Set E))
     (hT : ∀ (v : E) (φ : 𝓓(Ω, F)), T (∂_{v} φ) = 0) :

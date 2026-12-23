@@ -16,91 +16,100 @@ import TauCeti.Analysis.Convex.Separation
 import Mathlib.Topology.MetricSpace.Thickening
 import Mathlib.Analysis.Convex.Continuous
 import TauCeti.Analysis.Convex.Subdifferential.Intrinsic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactness of subgradient images of convex functions
 
-Let `E` be a finite-dimensional real inner product space and let `f : E → EReal` be convex
-(convex real epigraph, never `⊥`), with `D` the interior of its effective domain `{x | f x ≠ ⊤}`.
-Since `f` is continuous on `D`, its subgradients for the inner product are bounded over every
-compact `K ⊆ D`, and the graph of the subdifferential over a closed `K ⊆ D` is closed. More
-generally, closedness of this graph only needs finiteness and continuity of the real representative
-on `K`. Hence
-the subgradient image `∂f(K) = ⋃ x ∈ K, ∂f(x)` of a compact subset of `D` is compact. Since `f`
-has a subgradient at every point of `D`
-(`TauCeti.nonempty_subdifferential_of_mem_intrinsicInterior`), a real function convex on an open
-set has a supporting hyperplane at each point.
-Combining local nonemptiness of the subdifferential with continuity of local subgradient selections
-at single-valued points yields Rockafellar's differentiability criterion
-(`TauCeti.differentiableAt_toReal_iff_subsingleton_subdifferential`): at `x ∈ D`, the real
-representative `(f ·).toReal` is differentiable at `x` precisely when `∂f(x)` is a subsingleton.
+Let $`E` be a finite-dimensional real inner product space and let
+{forward_lean (ns := TauCeti)}`(f : E → EReal)` be convex (convex real epigraph, never
+{lean}`(⊥ : EReal)`), with $`D` the interior of its effective domain $`\{x \mid f(x) \ne \top\}`.
+Since $`f` is continuous on $`D`, its subgradients for the inner product are bounded over every
+compact $`K \subseteq D`, and the graph of the subdifferential over a closed $`K \subseteq D` is
+closed. More generally, closedness of this graph only needs finiteness and continuity of the real
+representative on $`K`. Hence the subgradient image
+$`\partial f(K) = \bigcup x \in K, \partial f(x)` of a compact subset of $`D` is compact. Since $`f`
+has a subgradient at every point of $`D`
+({name}`TauCeti.nonempty_subdifferential_of_mem_intrinsicInterior`), a real function convex on an
+open set has a supporting hyperplane at each point. Combining local nonemptiness of the
+subdifferential with continuity of local subgradient selections at single-valued points yields
+Rockafellar's differentiability criterion
+({forward}`TauCeti.differentiableAt_toReal_iff_subsingleton_subdifferential`): at $`x \in D`, the
+real representative $`x \mapsto \operatorname{toReal}(f(x))` is differentiable at $`x` precisely
+when $`\partial f(x)` is a subsingleton.
 
-For a real function `u` continuous on the compact closure of a set `Ω`, every slope of an affine
-function through a point of the graph over `Ω` that lies below `u` on the frontier of `Ω` is a
-supporting slope on the closure at some point of `Ω`. The argument works for continuous linear
-functionals on a real normed space; the inner-product form is a specialization.
-Consequently, if `w ≤ u` on the frontier
-of `Ω`, the subgradients of `w` relative to `Ω` at points where `u < w`, and their small
-perturbations, are subgradients of `u` relative to `Ω`: this is the comparison step behind the
-comparison principle for the Monge–Ampère equation.
+For a real function $`u` continuous on the compact closure of a set $`\Omega`, every slope of an
+affine function through a point of the graph over $`\Omega` that lies below $`u` on the frontier of
+$`\Omega` is a supporting slope on the closure at some point of $`\Omega`. The argument works for
+continuous linear functionals on a real normed space; the inner-product form is a specialization.
+Consequently, if $`w \le u` on the frontier of $`\Omega`, the subgradients of $`w` relative to
+$`\Omega` at points where $`u < w`, and their small perturbations, are subgradients of $`u` relative
+to $`\Omega`: this is the comparison step behind the comparison principle for the Monge–Ampère
+equation.
 
-The set of pairs `(x, p)` with `p` a subgradient of a continuous real function at `x` is closed.
+The set of pairs $`(x, p)` with $`p` a subgradient of a continuous real function at $`x` is closed.
 
-In a seminormed real inner product space, if real functions `F k` converge to `u` locally
-uniformly on an open set `Ω`, with `u` continuous on `Ω`, their subgradients relative to `Ω` at
-points of a compact `K ⊆ Ω` are eventually bounded. If the space is proper, every open
-neighbourhood of the subgradient image of `K` under `u` eventually contains that of `K` under `F k`.
+In a seminormed real inner product space, if real functions $`F(k)` converge to $`u` locally
+uniformly on an open set $`\Omega`, with $`u` continuous on $`\Omega`, their subgradients relative
+to $`\Omega` at points of a compact $`K \subseteq \Omega` are eventually bounded. If the space is
+proper, every open neighbourhood of the subgradient image of $`K` under $`u` eventually contains
+that of $`K` under $`F(k)`.
 
 ## Main statements
 
-* `TauCeti.mul_norm_le_of_forall_add_inner_le` — a subgradient of `u` at `x` relative to `Ω` is
-  bounded in terms of a bound for `|u|` on a ball about `x` inside `Ω`;
-* `TauCeti.exists_norm_le_of_mem_subdifferential` — the subgradients of `f` are bounded over
-  compact subsets of `D`;
-* `ConvexOn.exists_norm_le_of_forall_add_inner_le` — the supporting slopes of a real convex
+* {forward}`TauCeti.mul_norm_le_of_forall_add_inner_le` — a subgradient of $`u` at $`x` relative to
+  $`\Omega` is bounded in terms of a bound for $`|u|` on a ball about $`x` inside $`\Omega`;
+* {forward}`TauCeti.exists_norm_le_of_mem_subdifferential` — the subgradients of $`f` are bounded
+  over compact subsets of $`D`;
+* {forward}`ConvexOn.exists_norm_le_of_forall_add_inner_le` — the supporting slopes of a real convex
   function are uniformly bounded on compact subsets of the interior of its domain;
-* `TauCeti.isClosed_setOf_mem_subdifferential` — the graph of the subdifferential over a closed
-  set on which the function is finite and its real representative is continuous is closed;
-* `TauCeti.isCompact_setOf_mem_subdifferential` and `TauCeti.isCompact_subgradientImage` — the
-  graph of the subdifferential over a compact subset of `D`, and the subgradient image of such a
-  set, are compact;
-* `TauCeti.continuousAt_of_subsingleton_subdifferential` — any local selection of subgradients is
-  continuous at an interior point of the effective domain where the subdifferential is a
+* {forward}`TauCeti.isClosed_setOf_mem_subdifferential` — the graph of the subdifferential over a
+  closed set on which the function is finite and its real representative is continuous is closed;
+* {forward}`TauCeti.isCompact_setOf_mem_subdifferential` and
+  {forward}`TauCeti.isCompact_subgradientImage` — the graph of the subdifferential over a compact
+  subset of $`D`, and the subgradient image of such a set, are compact;
+* {forward}`TauCeti.continuousAt_of_subsingleton_subdifferential` — any local selection of
+  subgradients is continuous at an interior point of the effective domain where the subdifferential
+  is a subsingleton;
+* {forward}`TauCeti.eventually_nonempty_subdifferential` — the subdifferential is nonempty at every
+  point near a point around which $`f` is finite;
+* {forward}`TauCeti.differentiableAt_toReal_iff_subsingleton_subdifferential` — *Rockafellar's
+  differentiability criterion*: on $`D`, $`x \mapsto \operatorname{toReal}(f(x))` is differentiable
+  at $`x` if and only if $`\partial f(x)` (the subdifferential with respect to {name}`innerₗ`) is a
   subsingleton;
-* `TauCeti.eventually_nonempty_subdifferential` — the subdifferential is nonempty at every point
-  near a point around which `f` is finite;
-* `TauCeti.differentiableAt_toReal_iff_subsingleton_subdifferential` — **Rockafellar's
-  differentiability criterion**: on `D`, `(f ·).toReal` is differentiable at `x` if and only if
-  `(subdifferential (innerₗ E) f x).Subsingleton`;
-* `TauCeti.nonempty_subdifferential_of_tendsto` — a limit point of a sequence with uniformly
-  bounded subgradients has a subgradient if the function is lower semicontinuous and finite there;
-* `TauCeti.interior_nonempty_of_forall_norm_le_of_mem_subdifferential` — a nonempty effective
-  domain has nonempty interior when all subgradients are bounded;
-* `TauCeti.ne_top_of_forall_norm_le_of_mem_subdifferential` — a lower semicontinuous `f` with
-  bounded subgradients and nonempty effective domain is finite everywhere;
-* `ConvexOn.exists_forall_add_inner_le` — a real function convex on an open set has a subgradient
-  relative to that set at each of its points;
-* `TauCeti.exists_forall_add_apply_le_of_forall_frontier` — continuous-linear-functional slopes
-  below the boundary values support the function on the closure at an interior-domain point;
-* `TauCeti.exists_forall_add_inner_le_of_forall_frontier` — slopes of affine functions through a
-  point of the graph that lie below the boundary values are subgradients at points of `Ω`;
-* `TauCeti.exists_forall_add_inner_add_le_of_forall_frontier_le` — if `w ≤ u` on the frontier of
-  `Ω`, small perturbations of a subgradient of `w` at a point where `u < w` are subgradients of
-  `u` at points of `Ω`;
-* `Continuous.isClosed_setOf_forall_add_inner_le` — the subgradient graph of a continuous real
-  function is closed;
-* `TauCeti.inner_eq_of_forall_add_inner_le` — a function increasing by `c * t` along `t • v` has
-  subgradients with component `c` along `v`;
-* `TauCeti.exists_eventually_norm_le_of_tendstoLocallyUniformlyOn` — subgradients of a locally
-  uniformly convergent family are eventually bounded over compact sets;
-* `TauCeti.eventually_biUnion_subset_of_tendstoLocallyUniformlyOn` — upper semicontinuity of
-  subgradient images under locally uniform convergence.
+* {forward}`TauCeti.nonempty_subdifferential_of_tendsto` — a limit point of a sequence with
+  uniformly bounded subgradients has a subgradient if the function is lower semicontinuous and
+  finite there;
+* {forward}`TauCeti.interior_nonempty_of_forall_norm_le_of_mem_subdifferential` — a nonempty
+  effective domain has nonempty interior when all subgradients are bounded;
+* {forward}`TauCeti.ne_top_of_forall_norm_le_of_mem_subdifferential` — a lower semicontinuous $`f`
+  with bounded subgradients and nonempty effective domain is finite everywhere;
+* {forward}`ConvexOn.exists_forall_add_inner_le` — a real function convex on an open set has a
+  subgradient relative to that set at each of its points;
+* {forward}`TauCeti.exists_forall_add_apply_le_of_forall_frontier` — continuous-linear-functional
+  slopes below the boundary values support the function on the closure at an interior-domain point;
+* {forward}`TauCeti.exists_forall_add_inner_le_of_forall_frontier` — slopes of affine functions
+  through a point of the graph that lie below the boundary values are subgradients at points of
+  $`\Omega`;
+* {forward}`TauCeti.exists_forall_add_inner_add_le_of_forall_frontier_le` — if $`w \le u` on the
+  frontier of $`\Omega`, small perturbations of a subgradient of $`w` at a point where $`u < w` are
+  subgradients of $`u` at points of $`\Omega`;
+* {forward}`Continuous.isClosed_setOf_forall_add_inner_le` — the subgradient graph of a continuous
+  real function is closed;
+* {forward}`TauCeti.inner_eq_of_forall_add_inner_le` — a function increasing by $`c \cdot t` along
+  $`t \cdot v` has subgradients with component $`c` along $`v`;
+* {forward}`TauCeti.exists_eventually_norm_le_of_tendstoLocallyUniformlyOn` — subgradients of a
+  locally uniformly convergent family are eventually bounded over compact sets;
+* {forward}`TauCeti.eventually_biUnion_subset_of_tendstoLocallyUniformlyOn` — upper semicontinuity
+  of subgradient images under locally uniform convergence.
 
 ## References
 
-* R. T. Rockafellar, *Convex Analysis*, Princeton Mathematical Series 28, 1970, Theorems 24.7 and
+* R. T. Rockafellar, _Convex Analysis_, Princeton Mathematical Series 28, 1970, Theorems 24.7 and
   25.1.
-* C. E. Gutiérrez, *The Monge–Ampère Equation*, 2nd ed., Progress in Nonlinear Differential
+* C. E. Gutiérrez, _The Monge–Ampère Equation_, 2nd ed., Progress in Nonlinear Differential
   Equations and Their Applications 89, Birkhäuser, 2016, §§1.1–1.2.
 -/
 
@@ -114,9 +123,10 @@ section Seminormed
 
 variable {E : Type*} [SeminormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- **Subgradients are bounded by the size of the function.** If `y` is a subgradient of `u`
-relative to `Ω` at `x`, the closed ball of radius `δ ≥ 0` about `x` lies in `Ω`, and `|u| ≤ M` on
-that ball, then `δ * ‖y‖ ≤ 2 * M`. -/
+/-- *Subgradients are bounded by the size of the function.* If {lean}`y` is a subgradient of
+{lean}`u` relative to {lean}`Ω` at {lean}`x`, the closed ball of radius $`\delta \ge 0` about
+{lean}`x` lies in {lean}`Ω`, and $`|u| \le M` on that ball, then
+$`\delta \cdot \|y\| \le 2 \cdot M`. -/
 theorem mul_norm_le_of_forall_add_inner_le {Ω : Set E} {u : E → ℝ} {x y : E} {δ M : ℝ}
     (hδ : 0 ≤ δ) (hΩ : closedBall x δ ⊆ Ω) (hM : ∀ z ∈ closedBall x δ, |u z| ≤ M)
     (hy : ∀ x' ∈ Ω, u x + inner ℝ (x' - x) y ≤ u x') : δ * ‖y‖ ≤ 2 * M := by
@@ -136,8 +146,9 @@ theorem mul_norm_le_of_forall_add_inner_le {Ω : Set E} {u : E → ℝ} {x y : E
   rw [hinner] at h
   linarith [(abs_le.1 (hM x' hx')).2]
 
-/-- The graph of the subdifferential of `f : E → EReal`, never `⊥`, over a closed set `K` is
-closed if `f` is finite on `K` and its real representative is continuous there. -/
+/-- The graph of the subdifferential of {lean}`f : E → EReal`, never {lean}`(⊥ : EReal)`, over a
+closed set {lean}`K` is closed if {lean}`f` is finite on {lean}`K` and its real representative is
+continuous there. -/
 theorem isClosed_setOf_mem_subdifferential {f : E → EReal} (hbot : ∀ x, f x ≠ ⊥)
     {K : Set E} (hK : IsClosed K) (hKf : K ⊆ {x | f x ≠ ⊤})
     (hf : ContinuousOn (fun x => (f x).toReal) K) :
@@ -162,8 +173,8 @@ theorem isClosed_setOf_mem_subdifferential {f : E → EReal} (hbot : ∀ x, f x 
   simp only [innerₗ_apply_apply]
   exact ((continuous_const.sub continuous_fst).inner continuous_snd).continuousOn
 
-/-- **The subgradient graph is closed.** For a continuous real function `u`, the set of pairs
-`(x, p)` with `p` a subgradient of `u` at `x` is closed. -/
+/-- *The subgradient graph is closed.* For a continuous real function {lean}`u`, the set of pairs
+$`(x, p)` with $`p` a subgradient of {lean}`u` at $`x` is closed. -/
 theorem _root_.Continuous.isClosed_setOf_forall_add_inner_le {u : E → ℝ} (hu : Continuous u) :
     IsClosed {q : E × E | ∀ y, u q.1 + inner ℝ (y - q.1) q.2 ≤ u y} := by
   simp only [ofPred_forall]
@@ -171,8 +182,8 @@ theorem _root_.Continuous.isClosed_setOf_forall_add_inner_le {u : E → ℝ} (hu
     ((hu.comp continuous_fst).add ((continuous_const.sub continuous_fst).inner continuous_snd))
     continuous_const
 
-/-- If `φ` increases by `c * t` along `t • v`, every subgradient of `φ` has component `c`
-along `v`. -/
+/-- If {lean}`φ` increases by $`c \cdot t` along $`t \cdot v`, every subgradient of {lean}`φ` has
+component {lean}`c` along {lean}`v`. -/
 theorem inner_eq_of_forall_add_inner_le {φ : E → ℝ} {x v p : E} {c : ℝ}
     (hφ : ∀ t : ℝ, φ (x + t • v) = φ x + c * t) (hp : ∀ y, φ x + inner ℝ (y - x) p ≤ φ y) :
     inner ℝ p v = c := by
@@ -189,9 +200,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {f : E → EReal} (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2}) (hbot : ∀ x, f x ≠ ⊥)
 include hf hbot
 
-/-- **Subgradients of a convex function are locally bounded.** The subgradients of a convex
-`f : E → EReal` on a finite-dimensional real inner product space are bounded over a compact
-subset `K` of the interior of the effective domain. -/
+/-- *Subgradients of a convex function are locally bounded.* The subgradients of a convex
+{lean}`f : E → EReal` on a finite-dimensional real inner product space are bounded over a compact
+subset {lean}`K` of the interior of the effective domain. -/
 theorem exists_norm_le_of_mem_subdifferential {K : Set E} (hK : IsCompact K)
     (hKD : K ⊆ interior {x | f x ≠ ⊤}) :
     ∃ R, ∀ x ∈ K, ∀ y ∈ subdifferential (innerₗ E) f x, ‖y‖ ≤ R := by
@@ -208,8 +219,8 @@ theorem exists_norm_le_of_mem_subdifferential {K : Set E} (hK : IsCompact K)
   simpa only [innerₗ_apply_apply, mem_ofPred_eq] using
     (mem_subdifferential_iff_forall_toReal_add_le _ hbot (ne_top_of_mem_subdifferential _ hy)).1 hy
 
-/-- The graph of the subdifferential of a convex `f : E → EReal` over a compact subset `K` of the
-interior of the effective domain is compact. -/
+/-- The graph of the subdifferential of a convex {lean}`f : E → EReal` over a compact subset
+{lean}`K` of the interior of the effective domain is compact. -/
 theorem isCompact_setOf_mem_subdifferential {K : Set E} (hK : IsCompact K)
     (hKD : K ⊆ interior {x | f x ≠ ⊤}) :
     IsCompact {z : E × E | z.1 ∈ K ∧ z.2 ∈ subdifferential (innerₗ E) f z.1} := by
@@ -245,7 +256,7 @@ theorem continuousAt_of_subsingleton_subdifferential {x : E} (hx : x ∈ interio
     exact Prod.ext rfl (hsub hy hT.self_of_nhds)
   exact continuous_snd.continuousAt.tendsto.comp hpair
 
-/-- **Subgradient images of compact sets are compact.** For a convex `f : E → EReal` on a
+/-- *Subgradient images of compact sets are compact.* For a convex {lean}`f : E → EReal` on a
 finite-dimensional real inner product space, the subgradient image of a compact subset of the
 interior of the effective domain is compact. -/
 theorem isCompact_subgradientImage {K : Set E} (hK : IsCompact K)
@@ -256,8 +267,8 @@ theorem isCompact_subgradientImage {K : Set E} (hK : IsCompact K)
   simp
 
 open scoped Topology in
-/-- If a convex `f : E → EReal` is finite at every point near `x`, then it has a subgradient at
-every point near `x`. -/
+/-- If a convex {lean}`f : E → EReal` is finite at every point near {lean}`x`, then it has a
+subgradient at every point near {lean}`x`. -/
 theorem eventually_nonempty_subdifferential {x : E} (hdom : ∀ᶠ x' in 𝓝 x, f x' ≠ ⊤) :
     ∀ᶠ x' in 𝓝 x, (subdifferential (innerₗ E) f x').Nonempty :=
   Filter.eventually_of_mem (isOpen_interior.mem_nhds (mem_interior_iff_mem_nhds.2 hdom))
@@ -265,11 +276,12 @@ theorem eventually_nonempty_subdifferential {x : E} (hdom : ∀ᶠ x' in 𝓝 x,
       (interior_subset_intrinsicInterior hx')
 
 open scoped Topology in
-/-- **Rockafellar's differentiability criterion** (Rockafellar, *Convex Analysis*, Theorem 25.1).
-Let `f : E → EReal` have convex real epigraph and never take the value `⊥` on a finite-dimensional
-real inner product space `E`. At an interior point `x` of `{x | f x ≠ ⊤}`, the real representative
-`x' ↦ (f x').toReal` is differentiable at `x` if and only if the subdifferential
-`subdifferential (innerₗ E) f x` contains at most one element. -/
+/-- *Rockafellar's differentiability criterion* (Rockafellar, _Convex Analysis_, Theorem 25.1). Let
+{lean}`f : E → EReal` have convex real epigraph and never take the value {lean}`(⊥ : EReal)` on a
+finite-dimensional real inner product space {lean}`E`. At an interior point {lean}`x` of
+{lean}`{x | f x ≠ ⊤}`, the real representative {lean}`fun x' => (f x').toReal` is differentiable at
+{lean}`x` if and only if the subdifferential {lean}`subdifferential (innerₗ E) f x` contains at most
+one element. -/
 theorem differentiableAt_toReal_iff_subsingleton_subdifferential {x : E}
     (hx : x ∈ interior {x | f x ≠ ⊤}) :
     DifferentiableAt ℝ (fun x' => (f x').toReal) x ↔
@@ -288,8 +300,9 @@ theorem differentiableAt_toReal_iff_subsingleton_subdifferential {x : E}
 
 omit hf in
 open Filter Topology RealInnerProductSpace in
-/-- If `f` is lower semicontinuous and finite at `z`, and the points of a sequence converging to
-`z` admit uniformly bounded subgradients, then `f` has a subgradient at `z`. -/
+/-- If {lean}`f` is lower semicontinuous and finite at {lean}`z`, and the points of a sequence
+converging to {lean}`z` admit uniformly bounded subgradients, then {lean}`f` has a subgradient at
+{lean}`z`. -/
 theorem nonempty_subdifferential_of_tendsto (hlsc : LowerSemicontinuous f) {z : E}
     (hz : f z ≠ ⊤) {y q : ℕ → E} (hy : Tendsto y atTop (𝓝 z))
     (hq : ∀ n, q n ∈ subdifferential (innerₗ E) f (y n)) {R : ℝ} (hR : ∀ n, ‖q n‖ ≤ R) :
@@ -318,8 +331,8 @@ theorem nonempty_subdifferential_of_tendsto (hlsc : LowerSemicontinuous f) {z : 
 
 open Topology RealInnerProductSpace in
 omit [FiniteDimensional ℝ E] hf in
-/-- Adding nonnegative multiples of a nonzero outer normal of the effective domain at `z` to a
-subgradient at `z` gives unbounded subgradients. -/
+/-- Adding nonnegative multiples of a nonzero outer normal of the effective domain at {lean}`z` to a
+subgradient at {lean}`z` gives unbounded subgradients. -/
 private lemma false_of_mem_subdifferential_of_inner_sub_nonpos {z q₀ v : E} {R : ℝ}
     (hq₀ : q₀ ∈ subdifferential (innerₗ E) f z)
     (hR : ∀ x, ∀ y ∈ subdifferential (innerₗ E) f x, ‖y‖ ≤ R) (hv0 : v ≠ 0)
@@ -342,8 +355,8 @@ private lemma false_of_mem_subdifferential_of_inner_sub_nonpos {z q₀ v : E} {R
   linarith [hR z _ hsub]
 
 open Topology RealInnerProductSpace in
-/-- A convex extended-real function that never takes `⊥`, has nonempty effective domain, and has
-uniformly bounded subgradients has an effective domain with nonempty interior. -/
+/-- A convex extended-real function that never takes {lean}`(⊥ : EReal)`, has nonempty effective
+domain, and has uniformly bounded subgradients has an effective domain with nonempty interior. -/
 theorem interior_nonempty_of_forall_norm_le_of_mem_subdifferential
     (hS : {x | f x ≠ ⊤}.Nonempty) {R : ℝ}
     (hR : ∀ x, ∀ y ∈ subdifferential (innerₗ E) f x, ‖y‖ ≤ R) :
@@ -357,9 +370,10 @@ theorem interior_nonempty_of_forall_norm_le_of_mem_subdifferential
   exact false_of_mem_subdifferential_of_inner_sub_nonpos hbot hq hR hv0 hv
 
 open Topology RealInnerProductSpace in
-/-- **Convex functions with bounded subgradients are finite.** Let `f : E → EReal`, never `⊥`, have
-convex real epigraph, be lower semicontinuous, and have a nonempty effective domain. If all its
-subgradients have norm at most `R`, then `f` is finite everywhere. -/
+/-- *Convex functions with bounded subgradients are finite.* Let {lean}`f : E → EReal`, never
+{lean}`(⊥ : EReal)`, have convex real epigraph, be lower semicontinuous, and have a nonempty
+effective domain. If all its subgradients have norm at most {lean}`R`, then {lean}`f` is finite
+everywhere. -/
 theorem ne_top_of_forall_norm_le_of_mem_subdifferential (hlsc : LowerSemicontinuous f)
     (hS : {x | f x ≠ ⊤}.Nonempty) {R : ℝ}
     (hR : ∀ x, ∀ y ∈ subdifferential (innerₗ E) f x, ‖y‖ ≤ R) (x : E) : f x ≠ ⊤ := by
@@ -409,8 +423,8 @@ section OpenDomain
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- The slopes supporting a convex function on `Ω` are uniformly bounded on every compact
-subset of the interior of `Ω`. -/
+/-- The slopes supporting a convex function on {lean}`Ω` are uniformly bounded on every compact
+subset of the interior of {lean}`Ω`. -/
 theorem _root_.ConvexOn.exists_norm_le_of_forall_add_inner_le {Ω K : Set E} {u : E → ℝ}
     (hu : ConvexOn ℝ Ω u) (hK : IsCompact K) (hKΩ : K ⊆ interior Ω) :
     ∃ L : ℝ, ∀ z ∈ K, ∀ q : E, (∀ y ∈ Ω, u z + inner ℝ (y - z) q ≤ u y) → ‖q‖ ≤ L := by
@@ -422,9 +436,10 @@ theorem _root_.ConvexOn.exists_norm_le_of_forall_add_inner_le {Ω K : Set E} {u 
   apply (mem_subdifferential_ite_iff (innerₗ E) (interior_subset (hKΩ hz))).2
   simpa only [innerₗ_apply_apply] using hq
 
-/-- **Supporting hyperplanes of convex functions.** A real function convex on an open subset `Ω`
-of a finite-dimensional real inner product space has a subgradient relative to `Ω` at every point
-`x ∈ Ω`: some `p` satisfies `u x + ⟪y - x, p⟫ ≤ u y` for every `y ∈ Ω`. -/
+/-- *Supporting hyperplanes of convex functions.* A real function convex on an open subset {lean}`Ω`
+of a finite-dimensional real inner product space has a subgradient relative to {lean}`Ω` at every
+point $`x \in \Omega`: some $`p` satisfies $`u(x) + \langle y - x, p\rangle \le u(y)` for every
+$`y \in \Omega`. -/
 theorem _root_.ConvexOn.exists_forall_add_inner_le {Ω : Set E} {u : E → ℝ} (hΩ : IsOpen Ω)
     (hu : ConvexOn ℝ Ω u) {x : E} (hx : x ∈ Ω) :
     ∃ p : E, ∀ y ∈ Ω, u x + inner ℝ (y - x) p ≤ u y := by
@@ -439,7 +454,7 @@ end OpenDomain
 
 section CompactClosure
 
-/-- A slope of an affine function through a graph point over the domain that lies below `u` on
+/-- A slope of an affine function through a graph point over the domain that lies below {lean}`u` on
 the frontier is a supporting slope on the closure at some point of the domain. -/
 theorem exists_forall_add_apply_le_of_forall_frontier
     {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E] {S : Set E} {u : E → ℝ}
@@ -464,11 +479,11 @@ theorem exists_forall_add_apply_le_of_forall_frontier
 
 variable {E : Type*} [SeminormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- **Slopes below the boundary values are subgradients.** Let `Ω` have compact closure, let `u`
-be continuous on its closure, and let `x₀ ∈ Ω`. If the affine function
-`x ↦ u x₀ + ⟪x - x₀, p⟫` lies below `u`
-on the frontier of `Ω`, then `p` is a subgradient of `u` relative to `Ω` at some point `x₁ ∈ Ω`:
-`u x₁ + ⟪x - x₁, p⟫ ≤ u x` for every `x ∈ Ω`. -/
+/-- *Slopes below the boundary values are subgradients.* Let {lean}`Ω` have compact closure, let
+{lean}`u` be continuous on its closure, and let $`x_0 \in \Omega`. If the affine function
+{lean}`fun x => u x₀ + inner ℝ (x - x₀) p` lies below {lean}`u` on the frontier of {lean}`Ω`, then
+{lean}`p` is a subgradient of {lean}`u` relative to {lean}`Ω` at some point $`x_1 \in \Omega`:
+$`u(x_1) + \langle x - x_1, p\rangle \le u(x)` for every $`x \in \Omega`. -/
 theorem exists_forall_add_inner_le_of_forall_frontier {Ω : Set E} {u : E → ℝ}
     (hΩ : IsCompact (closure Ω)) (hu : ContinuousOn u (closure Ω)) {x₀ : E} (hx₀ : x₀ ∈ Ω)
     {p : E} (hp : ∀ x ∈ frontier Ω, u x₀ + inner ℝ (x - x₀) p ≤ u x) :
@@ -479,12 +494,13 @@ theorem exists_forall_add_inner_le_of_forall_frontier {Ω : Set E} {u : E → �
   refine ⟨x, hx, fun y hy => ?_⟩
   simpa only [innerSL_apply_apply, real_inner_comm p (y - x)] using h y (subset_closure hy)
 
-/-- **Supporting slopes of a function lying above at `x₀` and below on the frontier.** Let `Ω` have
-compact closure, let `u` and `w` be continuous on its closure with `w ≤ u` on the frontier of `Ω`,
-and let `p` be a subgradient of `w` relative to `Ω` at `x₀ ∈ Ω`. Then for every `q` with
-`‖q‖ * diam Ω ≤ w x₀ - u x₀`, the slope `p + q` is a subgradient of `u` relative to `Ω` at some
-point `x₁ ∈ Ω`. For `q = 0` this says that the subgradients of `w` at points where `u ≤ w` are
-subgradients of `u`. -/
+/-- *Supporting slopes of a function lying above at {lean}`x₀` and below on the frontier.* Let
+{lean}`Ω` have compact closure, let {lean}`u` and {lean}`w` be continuous on its closure with
+$`w \le u` on the frontier of {lean}`Ω`, and let {lean}`p` be a subgradient of {lean}`w` relative to
+{lean}`Ω` at $`x_0 \in \Omega`. Then for every {lean}`q` with {lean}`‖q‖ * diam Ω ≤ w x₀ - u x₀`,
+the slope $`p + q` is a subgradient of {lean}`u` relative to {lean}`Ω` at some point
+$`x_1 \in \Omega`. For $`q = 0` this says that the subgradients of {lean}`w` at points where
+$`u \le w` are subgradients of {lean}`u`. -/
 theorem exists_forall_add_inner_add_le_of_forall_frontier_le {Ω : Set E}
     {u w : E → ℝ} (hΩ : IsCompact (closure Ω)) (hu : ContinuousOn u (closure Ω))
     (hw : ContinuousOn w (closure Ω)) (hfr : ∀ x ∈ frontier Ω, w x ≤ u x) {x₀ : E}
@@ -511,9 +527,10 @@ section Seminormed
 variable {E : Type*} [SeminormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 open scoped Topology in
-/-- **Subgradients are eventually locally bounded.** Let `F k → u` locally uniformly on an open
-set `Ω`, with `u` continuous on `Ω`, and let `K ⊆ Ω` be compact. Then the subgradients of `F k`
-relative to `Ω` at points of `K` are eventually bounded, uniformly in `k`. -/
+/-- *Subgradients are eventually locally bounded.* Let $`F k \to u` locally uniformly on an open set
+{lean}`Ω`, with {lean}`u` continuous on {lean}`Ω`, and let $`K \subseteq \Omega` be compact. Then
+the subgradients of $`F(k)` relative to {lean}`Ω` at points of {lean}`K` are eventually bounded,
+uniformly in $`k`. -/
 theorem exists_eventually_norm_le_of_tendstoLocallyUniformlyOn {ι : Type*} {l : Filter ι}
     {F : ι → E → ℝ} {u : E → ℝ} {Ω : Set E} (hΩ : IsOpen Ω) (hu : ContinuousOn u Ω)
     (hFu : TendstoLocallyUniformlyOn F u l Ω) {K : Set E} (hK : IsCompact K) (hKΩ : K ⊆ Ω) :
@@ -559,10 +576,11 @@ section Proper
 
 variable {E : Type*} [SeminormedAddCommGroup E] [InnerProductSpace ℝ E] [ProperSpace E]
 
-/-- **Upper semicontinuity of subgradient images.** Let `F k → u` locally uniformly on an open
-set `Ω`, with `u` continuous on `Ω`, and let `K ⊆ Ω` be compact. Then every open set `V`
-containing the subgradients of `u` relative to `Ω` at points of `K` eventually contains the
-subgradients of `F k` relative to `Ω` at points of `K`. -/
+/-- *Upper semicontinuity of subgradient images.* Let $`F k \to u` locally uniformly on an open set
+{lean}`Ω`, with {lean}`u` continuous on {lean}`Ω`, and let $`K \subseteq \Omega` be compact. Then
+every open set {lean}`V` containing the subgradients of {lean}`u` relative to {lean}`Ω` at points of
+{lean}`K` eventually contains the subgradients of $`F(k)` relative to {lean}`Ω` at points of
+{lean}`K`. -/
 theorem eventually_biUnion_subset_of_tendstoLocallyUniformlyOn {ι : Type*} {l : Filter ι}
     {F : ι → E → ℝ} {u : E → ℝ} {Ω : Set E} (hΩ : IsOpen Ω) (hu : ContinuousOn u Ω)
     (hFu : TendstoLocallyUniformlyOn F u l Ω) {K : Set E} (hK : IsCompact K) (hKΩ : K ⊆ Ω)

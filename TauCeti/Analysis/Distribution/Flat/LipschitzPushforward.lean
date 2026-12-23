@@ -10,67 +10,76 @@ public import TauCeti.Analysis.Distribution.Mass.Normal
 import TauCeti.Analysis.Calculus.BumpFunction.FiniteDimension
 import TauCeti.Analysis.Calculus.BumpFunction.SmoothApprox.Basic
 import TauCeti.Analysis.Distribution.Flat.Pushforward
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pushforward of normal currents along Lipschitz maps
 
-Let `Ω` be an open subset of a finite-dimensional real normed space `E`, and let `T` be a real
-normal current on `Ω` (a current of finite mass with boundary of finite mass) whose support is a
-compact subset of `Ω`. Along a map `f` smooth on `Ω` with values in a finite-dimensional real
-normed space `E'`, the pushforward is `f_# T = T ∘ (χ f^*)` for a test function `χ` equal to one
-near the support (`TauCeti.Analysis.Distribution.CutoffPushforward`). This file extends it to maps
-which are only Lipschitz near the support.
+Let $`\Omega` be an open subset of a finite-dimensional real normed space $`E`, and let $`T` be a
+real normal current on $`\Omega` (a current of finite mass with boundary of finite mass) whose
+support is a compact subset of $`\Omega`. Along a map $`f` smooth on $`\Omega` with values in a
+finite-dimensional real normed space $`E'`, the pushforward is $`f_{\#} T = T \circ (\chi f^*)` for
+a test function $`\chi` equal to one near the support
+({module}`TauCeti.Analysis.Distribution.CutoffPushforward`). This file extends it to maps which are
+only Lipschitz near the support.
 
-The key estimate is the homotopy estimate `Distribution.norm_map_cutoffPullbackCLM_sub_le`: if `f`
-and `g` are smooth on `Ω` with `‖g - f‖ ≤ ε` and `‖Df‖, ‖Dg‖ ≤ L` on the support of a normal
-`(k + 1)`-current `T`, then
+The key estimate is the homotopy estimate {forward}`Distribution.norm_map_cutoffPullbackCLM_sub_le`:
+if $`f` and $`g` are smooth on $`\Omega` with $`\|g - f\| \le \varepsilon` and
+$`\|Df\|, \|Dg\| \le L` on the support of a normal $`(k + 1)`-current $`T`, then
 
-`|g_# T (ω) - f_# T (ω)| ≤ ε (L ^ (k + 1) M(T) sup ‖dω‖ + L ^ k M(∂T) sup ‖ω‖)`,
+$`|g_{\#} T(\omega) - f_{\#} T(\omega)| \le \varepsilon (L^{k+1} M(T) \sup \|d\omega\| + L^k M(\partial T) \sup \|\omega\|)`,
 
-with the degree-zero version `Distribution.norm_map_cutoffPullbackCLM_sub_le_finZero`. It comes from
-the homotopy decomposition `g_# T - f_# T = R + ∂ S` for the straight-line homotopy
-`(1 - t) f + t g` (`ContinuousLinearMap.exists_comp_cutoffPullbackCLM_sub_eq_add_comp_extDerivCLM`),
-whose mass bounds need the hypotheses on the support of the cutoff. As the maps are smooth, the
-hypotheses on the support of `T` hold up to any `η > 0` on a neighbourhood of it; cutting off
-there and letting `η → 0`, they are only needed on the support. Given a cutoff equal to one near
-the support, this estimate works in arbitrary real normed spaces.
+with the degree-zero version {forward}`Distribution.norm_map_cutoffPullbackCLM_sub_le_finZero`. It
+comes from the homotopy decomposition $`g_{\#} T - f_{\#} T = R + \partial S` for the straight-line
+homotopy $`(1 - t) f + t g`
+({name}`ContinuousLinearMap.exists_comp_cutoffPullbackCLM_sub_eq_add_comp_extDerivCLM`), whose mass
+bounds need the hypotheses on the support of the cutoff. As the maps are smooth, the hypotheses on
+the support of $`T` hold up to any $`\eta > 0` on a neighbourhood of it; cutting off there and
+letting $`\eta \to 0`, they are only needed on the support. Given a cutoff equal to one near the
+support, this estimate works in arbitrary real normed spaces.
 
-Consequently, if maps `gⱼ` smooth on `Ω` converge uniformly on the support to `f`, with uniformly
-bounded derivatives there, then `gⱼ# T (ω)` converges for every test form `ω`, to a limit which
-does not depend on the sequence. This limit is the current `Distribution.lipschitzPushforward T f`
-(`Distribution.tendsto_lipschitzPushforward`). If `f` is `L`-Lipschitz on a neighbourhood of the
-support, such sequences exist with derivatives bounded by `L` on the support
-(`LipschitzOnWith.exists_contDiff_dist_lt_norm_fderiv_le`), and
+Consequently, if maps $`g_j` smooth on $`\Omega` converge uniformly on the support to $`f`, with
+uniformly bounded derivatives there, then $`g_{j\#} T(\omega)` converges for every test form
+$`\omega`, to a limit which does not depend on the sequence. This limit is the current
+{forward}`Distribution.lipschitzPushforward` applied to $`T` and $`f`
+({forward}`Distribution.tendsto_lipschitzPushforward`). If $`f` is $`L`-Lipschitz on a neighbourhood
+of the support, such sequences exist with derivatives bounded by $`L` on the support
+({name}`LipschitzOnWith.exists_contDiff_dist_lt_norm_fderiv_le`), and
 
-* `Distribution.mass_lipschitzPushforward_le`: `M(f_# T) ≤ L ^ k M(T)`;
-* `Distribution.lipschitzPushforward_comp_extDerivCLM`: `∂ (f_# T) = f_# (∂ T)`;
-* `Distribution.dsupport_lipschitzPushforward_subset`: `spt (f_# T) ⊆ f (spt T)`;
-* `Distribution.isNormal_lipschitzPushforward`: `f_# T` is normal;
-* `Distribution.lipschitzPushforward_lipschitzPushforward`: `g_# (f_# T) = (g ∘ f)_# T`.
+* {forward}`Distribution.mass_lipschitzPushforward_le`: $`M(f_{\#} T) \le L^k M(T)`;
+* {forward}`Distribution.lipschitzPushforward_comp_extDerivCLM`:
+  $`\partial (f_{\#} T) = f_{\#} (\partial T)`;
+* {forward}`Distribution.dsupport_lipschitzPushforward_subset`:
+  $`\operatorname{spt}(f_{\#} T) \subseteq f(\operatorname{spt}(T))`;
+* {forward}`Distribution.isNormal_lipschitzPushforward`: $`f_{\#} T` is normal;
+* {forward}`Distribution.lipschitzPushforward_lipschitzPushforward`:
+  $`g_{\#} (f_{\#} T) = (g \circ f)_{\#} T`.
 
-Along maps smooth on `Ω` it is the smooth pushforward
-(`Distribution.lipschitzPushforward_eq_comp_cutoffPullbackCLM`), and it only depends on the values
-of the map on the support of `T` (`Distribution.lipschitzPushforward_congr`). It is linear in `T`
-(`Distribution.lipschitzPushforward_zero`, `Distribution.lipschitzPushforward_smul` and, for
-currents with compact supports near which the map is Lipschitz,
-`Distribution.lipschitzPushforward_add`).
+Along maps smooth on $`\Omega` it is the smooth pushforward
+({forward}`Distribution.lipschitzPushforward_eq_comp_cutoffPullbackCLM`), and it only depends on the
+values of the map on the support of $`T` ({forward}`Distribution.lipschitzPushforward_congr`). It is
+linear in $`T` ({forward}`Distribution.lipschitzPushforward_zero`,
+{forward}`Distribution.lipschitzPushforward_smul` and, for currents with compact supports near which
+the map is Lipschitz, {forward}`Distribution.lipschitzPushforward_add`).
 
-Maps which are only defined and smooth on a neighbourhood of the support, such as coordinate
-changes between charts near a compact set, agree near the support with globally smooth maps of
-compact support. So the homotopy estimate holds for them with the pushforward `f_# T`
-(`Distribution.norm_lipschitzPushforward_sub_le`,
-`Distribution.norm_lipschitzPushforward_sub_le_finZero`), and the support of the pushforward
-along a map of class `C¹` near the support lies in the image of the support
-(`Distribution.dsupport_lipschitzPushforward_subset_of_contDiffOn`).
+Maps which are only defined and smooth on a neighbourhood of the support, such as coordinate changes
+between charts near a compact set, agree near the support with globally smooth maps of compact
+support. So the homotopy estimate holds for them with the pushforward $`f_{\#} T`
+({forward}`Distribution.norm_lipschitzPushforward_sub_le`,
+{forward}`Distribution.norm_lipschitzPushforward_sub_le_finZero`), and the support of the
+pushforward along a map of class $`C^1` near the support lies in the image of the support
+({forward}`Distribution.dsupport_lipschitzPushforward_subset_of_contDiffOn`).
 
 Currents here are real valued, as the bounds go through the mass measure. Flat convergence of the
 approximating pushforwards and pushforwards of currents without compact support are not treated.
 
 ## References
 
-* H. Federer, *Geometric Measure Theory*, §4.1.9 (the homotopy formula and its estimate) and
+* H. Federer, _Geometric Measure Theory_, §4.1.9 (the homotopy formula and its estimate) and
   §4.1.14 (pushforward along Lipschitz maps by smooth approximation).
-* L. Simon, *Introduction to Geometric Measure Theory*, Chapter 6, §2 (the homotopy formula).
+* L. Simon, _Introduction to Geometric Measure Theory_, Chapter 6, §2 (the homotopy formula).
 -/
 
 public section
@@ -91,9 +100,9 @@ section Estimate
 variable [CompleteSpace F]
 
 omit [CompleteSpace F] in
-/-- Given a cutoff `χ` equal to one near the compact support of `T` in `Ω`, and a function `u`
-continuous on `Ω` with `u < η` on the support, there is a cutoff `ψ` equal to `χ` near the support
-with `u < η` on the support of `ψ`. -/
+/-- Given a cutoff {lean}`χ` equal to one near the compact support of {lean}`T` in {lean}`Ω`, and a
+function {lean}`u` continuous on {lean}`Ω` with $`u < \eta` on the support, there is a cutoff
+$`\psi` equal to {lean}`χ` near the support with $`u < \eta` on the support of $`\psi`. -/
 private theorem exists_cutoff_forall_mem_tsupport_lt {T : 𝓓(Ω, E [⋀^Fin m]→L[ℝ] F) →L[ℝ] ℝ}
     {χ : 𝓓(Ω, ℝ)} (hχ : ∀ᶠ x in 𝓝ˢ (dsupport T), χ x = 1) {u : E → ℝ} (hu : ContinuousOn u Ω)
     {η : ℝ} (hη : ∀ x ∈ dsupport T, u x < η) :
@@ -104,12 +113,13 @@ private theorem exists_cutoff_forall_mem_tsupport_lt {T : 𝓓(Ω, E [⋀^Fin m]
     ((hu.isOpen_inter_preimage Ω.isOpen isOpen_Iio).mem_nhdsSet.2 fun x hx ↦ ⟨hKΩ hx, hη x hx⟩)
   exact ⟨ψ, hψ, hχψ, fun x hx ↦ (hψu hx).2⟩
 
-/-- **The homotopy estimate for pushforwards**: let `T` be a normal `(k + 1)`-current whose
-support is a compact subset of `Ω`, and let `f` and `g` be smooth on `Ω`. If `‖g - f‖ ≤ ε` and
-`‖Df‖, ‖Dg‖ ≤ L` on the support of `T`, then the pushforwards `T ∘ (χ f^*)` and `T ∘ (χ g^*)`
-satisfy
+/-- *The homotopy estimate for pushforwards*: let {lean}`T` be a normal $`(k + 1)`-current whose
+support is a compact subset of {lean}`Ω`, and let {lean}`f` and {lean}`g` be smooth on {lean}`Ω`. If
+$`\|g - f\| \le \varepsilon` and $`\|Df\|, \|Dg\| \le L` on the support of {lean}`T`, then the
+pushforwards $`T \circ (\chi f^*)` and $`T \circ (\chi g^*)` satisfy
 
-`|g_# T (ω) - f_# T (ω)| ≤ ε (L ^ (k + 1) M(T) sup ‖dω‖ + L ^ k M(∂T) sup ‖ω‖)`. -/
+$`|g_{\#} T(\omega) - f_{\#} T(\omega)| \le \varepsilon (L^{k+1} M(T) \sup \|d\omega\| + L^k M(\partial T) \sup \|\omega\|)`.
+-/
 theorem norm_map_cutoffPullbackCLM_sub_le {T : 𝓓(Ω, E [⋀^Fin (k + 1)]→L[ℝ] F) →L[ℝ] ℝ}
     (hT : IsNormal T) {χ : 𝓓(Ω, ℝ)} (hχ : ∀ᶠ x in 𝓝ˢ (dsupport T), χ x = 1)
     (hf : ContDiffOn ℝ (⊤ : ℕ∞) f Ω) (hg : ContDiffOn ℝ (⊤ : ℕ∞) g Ω) {ε L : ℝ≥0}
@@ -165,10 +175,11 @@ theorem norm_map_cutoffPullbackCLM_sub_le {T : 𝓓(Ω, E [⋀^Fin (k + 1)]→L[
           (norm_apply_le_mul_toReal_mul_of_mass_le S hT.mass_ne_top (by simpa using hS) _)
     _ = _ := by push_cast [hη']; ring
 
-/-- **The homotopy estimate for pushforwards in degree zero**: let `T` be a `0`-current of finite
-mass whose support is a compact subset of `Ω`, and let `f` and `g` be smooth on `Ω`. If
-`‖g - f‖ ≤ ε` on the support of `T`, then the pushforwards satisfy
-`|g_# T (ω) - f_# T (ω)| ≤ ε M(T) sup ‖dω‖`. No derivative bound is needed. -/
+/-- *The homotopy estimate for pushforwards in degree zero*: let {lean}`T` be a $`0`-current of
+finite mass whose support is a compact subset of {lean}`Ω`, and let {lean}`f` and {lean}`g` be
+smooth on {lean}`Ω`. If $`\|g - f\| \le \varepsilon` on the support of {lean}`T`, then the
+pushforwards satisfy $`|g_{\#} T(\omega) - f_{\#} T(\omega)| \le \varepsilon M(T) \sup \|d\omega\|`.
+No derivative bound is needed. -/
 theorem norm_map_cutoffPullbackCLM_sub_le_finZero {T : 𝓓(Ω, E [⋀^Fin 0]→L[ℝ] F) →L[ℝ] ℝ}
     (hT : mass T ≠ ⊤) {χ : 𝓓(Ω, ℝ)} (hχ : ∀ᶠ x in 𝓝ˢ (dsupport T), χ x = 1)
     (hf : ContDiffOn ℝ (⊤ : ℕ∞) f Ω) (hg : ContDiffOn ℝ (⊤ : ℕ∞) g Ω) {ε : ℝ≥0}
@@ -205,9 +216,9 @@ section Pushforward
 
 variable [CompleteSpace F] {T : 𝓓(Ω, E [⋀^Fin k]→L[ℝ] F) →L[ℝ] ℝ}
 
-/-- The homotopy estimate in every degree: the difference of two pushforwards of a normal
-current is bounded by `ε C`, where `ε` bounds the distance of the maps on the support and `C`
-depends only on `T`, `ω` and a common bound for the derivatives on the support. -/
+/-- The homotopy estimate in every degree: the difference of two pushforwards of a normal current is
+bounded by $`\varepsilon C`, where $`\varepsilon` bounds the distance of the maps on the support and
+$`C` depends only on {lean}`T`, {lean}`ω` and a common bound for the derivatives on the support. -/
 private theorem exists_norm_map_cutoffPullbackCLM_sub_le (hT : IsNormal T) {χ : 𝓓(Ω, ℝ)}
     (hχ : ∀ᶠ x in 𝓝ˢ (dsupport T), χ x = 1) (L : ℝ≥0)
     (ω : 𝓓(Ω', E' [⋀^Fin k]→L[ℝ] F)) :
@@ -224,9 +235,9 @@ private theorem exists_norm_map_cutoffPullbackCLM_sub_le (hT : IsNormal T) {χ :
     exact ⟨_, fun f g hf hg ε hε hfL hgL ↦
       norm_map_cutoffPullbackCLM_sub_le hT hχ hf hg hε hfL hgL ω⟩
 
-/-- The homotopy estimate as a modulus of continuity: for every `e > 0` there is `δ > 0` such
-that pushforwards along maps `δ`-close on the support, with derivatives bounded by `L` there,
-differ by less than `e` on `ω`. -/
+/-- The homotopy estimate as a modulus of continuity: for every $`e > 0` there is $`\delta > 0` such
+that pushforwards along maps $`\delta`-close on the support, with derivatives bounded by {lean}`L`
+there, differ by less than {lean}`e` on {lean}`ω`. -/
 private theorem exists_norm_map_cutoffPullbackCLM_sub_lt (hT : IsNormal T) {χ : 𝓓(Ω, ℝ)}
     (hχ : ∀ᶠ x in 𝓝ˢ (dsupport T), χ x = 1) (L : ℝ≥0)
     (ω : 𝓓(Ω', E' [⋀^Fin k]→L[ℝ] F)) {e : ℝ} (he : 0 < e) :
@@ -281,16 +292,16 @@ private theorem cauchySeq_map_cutoffPullbackCLM (hT : IsNormal T) {χ : 𝓓(Ω,
   exact hδe (g N) (g n) (hg N) (hg n) hnN (hgL N) (hgL n)
 
 omit [CompleteSpace F] in
-/-- `T` is normal with compact support in `Ω`, and `f` is the uniform limit on the support of maps
-smooth on `Ω` whose derivatives are uniformly bounded on the support. -/
+/-- {lean}`T` is normal with compact support in {lean}`Ω`, and {lean}`f` is the uniform limit on the
+support of maps smooth on {lean}`Ω` whose derivatives are uniformly bounded on the support. -/
 private def IsApproximable (T : 𝓓(Ω, E [⋀^Fin k]→L[ℝ] F) →L[ℝ] ℝ) (f : E → E') : Prop :=
   IsNormal T ∧ (∃ χ : 𝓓(Ω, ℝ), ∀ᶠ x in 𝓝ˢ (dsupport T), χ x = 1) ∧
     ∃ g : ℕ → E → E', (∀ j, ContDiffOn ℝ (⊤ : ℕ∞) (g j) Ω) ∧
       TendstoUniformlyOn g f atTop (dsupport T) ∧
       ∃ L : ℝ≥0, ∀ j, ∀ x ∈ dsupport T, ‖fderiv ℝ (g j) x‖ ≤ L
 
-/-- Given one sequence of smooth approximations of `f` on the support of `T`, there is a single
-current which is the weak limit of the pushforwards along every such sequence. -/
+/-- Given one sequence of smooth approximations of {lean}`f` on the support of {lean}`T`, there is a
+single current which is the weak limit of the pushforwards along every such sequence. -/
 private theorem IsApproximable.exists_forall_tendsto (h : IsApproximable T f) :
     ∃ S : 𝓓(Ω', E' [⋀^Fin k]→L[ℝ] F) →L[ℝ] ℝ, ∀ χ : 𝓓(Ω, ℝ),
       (∀ᶠ x in 𝓝ˢ (dsupport T), χ x = 1) → ∀ (g : ℕ → E → E')
@@ -319,28 +330,29 @@ private theorem IsApproximable.exists_forall_tendsto (h : IsApproximable T f) :
   simpa using hdiff.add (hS ω)
 
 open Classical in
-/-- The **pushforward `f_# T` of a normal current `T` along a Lipschitz map `f`**.
+/-- The *pushforward $`f_{\#} T` of a normal current {lean}`T` along a Lipschitz map {lean}`f`*.
 
-Let `T` be a normal current whose support is a compact subset of `Ω`. If `f` is the uniform limit
-on the support of `T` of maps `gⱼ`, smooth on `Ω`, whose derivatives are uniformly bounded on the
-support, then `f_# T` is the limit on each test form of the smooth pushforwards
-`gⱼ# T = T ∘ (χ gⱼ^*)`, for any test function `χ` equal to one near the support
-(`Distribution.tendsto_lipschitzPushforward`); the limit does not depend on the sequence. Such
-sequences exist when `f` is Lipschitz on a neighbourhood of the support, and `f_# T` is the smooth
-pushforward when `f` is smooth on `Ω`
-(`Distribution.lipschitzPushforward_eq_comp_cutoffPullbackCLM`). If `T` is not normal with compact
-support in `Ω`, or `f` has no such approximations, it is `0`
-(`Distribution.lipschitzPushforward_of_not_isNormal`,
-`Distribution.lipschitzPushforward_of_not_isCompact_and_subset` and
-`Distribution.lipschitzPushforward_of_not_exists`). -/
+Let {lean}`T` be a normal current whose support is a compact subset of {lean}`Ω`. If {lean}`f` is
+the uniform limit on the support of {lean}`T` of maps $`g_j`, smooth on {lean}`Ω`, whose derivatives
+are uniformly bounded on the support, then $`f_{\#} T` is the limit on each test form of the smooth
+pushforwards $`g_{j\#} T = T \circ (\chi g_j^*)`, for any test function $`\chi` equal to one near
+the support ({forward}`Distribution.tendsto_lipschitzPushforward`); the limit does not depend on the
+sequence. Such sequences exist when {lean}`f` is Lipschitz on a neighbourhood of the support, and
+$`f_{\#} T` is the smooth pushforward when {lean}`f` is smooth on {lean}`Ω`
+({forward}`Distribution.lipschitzPushforward_eq_comp_cutoffPullbackCLM`). If {lean}`T` is not normal
+with compact support in {lean}`Ω`, or {lean}`f` has no such approximations, it is $`0`
+({forward}`Distribution.lipschitzPushforward_of_not_isNormal`,
+{forward}`Distribution.lipschitzPushforward_of_not_isCompact_and_subset` and
+{forward}`Distribution.lipschitzPushforward_of_not_exists`). -/
 def lipschitzPushforward (T : 𝓓(Ω, E [⋀^Fin k]→L[ℝ] F) →L[ℝ] ℝ) (f : E → E') :
     𝓓(Ω', E' [⋀^Fin k]→L[ℝ] F) →L[ℝ] ℝ :=
   if h : IsApproximable T f then Classical.choose h.exists_forall_tendsto else 0
 
-/-- **The Lipschitz pushforward is the limit of smooth pushforwards**: if smooth maps `gⱼ` converge
-to `f` uniformly on the support of a normal current `T`, with uniformly bounded derivatives there,
-then `gⱼ# T (ω) → f_# T (ω)` for every test form `ω`, where `gⱼ# T = T ∘ (χ gⱼ^*)` for any test
-function `χ` equal to one near the support. -/
+/-- *The Lipschitz pushforward is the limit of smooth pushforwards*: if smooth maps $`g_j` converge
+to {lean}`f` uniformly on the support of a normal current {lean}`T`, with uniformly bounded
+derivatives there, then $`g_{j\#} T(\omega) \to f_{\#} T(\omega)` for every test form {lean}`ω`,
+where $`g_{j\#} T = T \circ (\chi g_j^*)` for any test function {lean}`χ` equal to one near the
+support. -/
 theorem tendsto_lipschitzPushforward (hT : IsNormal T) {χ : 𝓓(Ω, ℝ)}
     (hχ : ∀ᶠ x in 𝓝ˢ (dsupport T), χ x = 1) {g : ℕ → E → E'}
     (hg : ∀ j, ContDiffOn ℝ (⊤ : ℕ∞) (g j) Ω) (hgf : TendstoUniformlyOn g f atTop (dsupport T))
@@ -352,8 +364,8 @@ theorem tendsto_lipschitzPushforward (hT : IsNormal T) {χ : 𝓓(Ω, ℝ)}
   rw [lipschitzPushforward, dite_eq_left h]
   exact Classical.choose_spec h.exists_forall_tendsto χ hχ g hg hgf L hgL ω
 
-/-- The pushforward is zero when `f` is not the uniform limit on the support of `T` of maps smooth
-on `Ω` whose derivatives are uniformly bounded on the support. -/
+/-- The pushforward is zero when {lean}`f` is not the uniform limit on the support of {lean}`T` of
+maps smooth on {lean}`Ω` whose derivatives are uniformly bounded on the support. -/
 theorem lipschitzPushforward_of_not_exists
     (h : ¬∃ g : ℕ → E → E', (∀ j, ContDiffOn ℝ (⊤ : ℕ∞) (g j) Ω) ∧
       TendstoUniformlyOn g f atTop (dsupport T) ∧
@@ -366,16 +378,16 @@ theorem lipschitzPushforward_of_not_isNormal (hT : ¬IsNormal T) :
     (lipschitzPushforward T f : 𝓓(Ω', E' [⋀^Fin k]→L[ℝ] F) →L[ℝ] ℝ) = 0 := by
   rw [lipschitzPushforward, dite_eq_right fun hf ↦ hT hf.1]
 
-/-- The pushforward is zero unless `dsupport T` is a compact subset of `Ω`. -/
+/-- The pushforward is zero unless {lean}`dsupport T` is a compact subset of {lean}`Ω`. -/
 theorem lipschitzPushforward_of_not_isCompact_and_subset
     (h : ¬(IsCompact (dsupport T) ∧ dsupport T ⊆ Ω)) :
     (lipschitzPushforward T f : 𝓓(Ω', E' [⋀^Fin k]→L[ℝ] F) →L[ℝ] ℝ) = 0 := by
   rw [lipschitzPushforward, dite_eq_right fun ⟨_, ⟨_, hχ⟩, _⟩ ↦
     h (isCompact_dsupport_and_subset_of_eventually_eq_one hχ)]
 
-/-- **Agreement with the smooth pushforward**: along a map smooth on `Ω`, the pushforward of a
-normal current with compact support in `Ω` is `T ∘ (χ f^*)`, for any `χ` equal to one near the
-support. -/
+/-- *Agreement with the smooth pushforward*: along a map smooth on {lean}`Ω`, the pushforward of a
+normal current with compact support in {lean}`Ω` is $`T \circ (\chi f^*)`, for any {lean}`χ` equal
+to one near the support. -/
 theorem lipschitzPushforward_eq_comp_cutoffPullbackCLM (hT : IsNormal T) {χ : 𝓓(Ω, ℝ)}
     (hχ : ∀ᶠ x in 𝓝ˢ (dsupport T), χ x = 1) (hf : ContDiffOn ℝ (⊤ : ℕ∞) f Ω) :
     (lipschitzPushforward T f : 𝓓(Ω', E' [⋀^Fin k]→L[ℝ] F) →L[ℝ] ℝ) =
@@ -391,8 +403,8 @@ theorem lipschitzPushforward_eq_comp_cutoffPullbackCLM (hT : IsNormal T) {χ : �
     (L := C.toNNReal) (fun _ x hx ↦ (hC x hx).trans (Real.le_coe_toNNReal C)) ω)
     tendsto_const_nhds
 
-/-- **Locality**: the pushforward of `T` only depends on the values of the map on the support of
-`T`. -/
+/-- *Locality*: the pushforward of {lean}`T` only depends on the values of the map on the support of
+{lean}`T`. -/
 theorem lipschitzPushforward_congr {f' : E → E'} (h : EqOn f f' (dsupport T)) :
     (lipschitzPushforward T f : 𝓓(Ω', E' [⋀^Fin k]→L[ℝ] F) →L[ℝ] ℝ) =
       lipschitzPushforward T f' := by
@@ -433,12 +445,13 @@ private theorem exists_contDiff_eventuallyEq_and_lipschitzPushforward_eq (hT : I
   rw [lipschitzPushforward_congr fun x hx ↦ (hff' x hx).self_of_nhds.symm,
     lipschitzPushforward_eq_comp_cutoffPullbackCLM hT hχ hf'.contDiffOn]
 
-/-- **The homotopy estimate for maps smooth near the support**: let `T` be a normal
-`(k + 1)`-current whose support is a compact subset of `Ω`, and let `f` and `g` be smooth on a
-neighbourhood `U` of the support, which need not contain `Ω`. If `‖g - f‖ ≤ ε` and
-`‖Df‖, ‖Dg‖ ≤ L` on the support of `T`, then
+/-- *The homotopy estimate for maps smooth near the support*: let {lean}`T` be a normal
+$`(k + 1)`-current whose support is a compact subset of {lean}`Ω`, and let {lean}`f` and {lean}`g`
+be smooth on a neighbourhood {lean}`U` of the support, which need not contain {lean}`Ω`. If
+$`\|g - f\| \le \varepsilon` and $`\|Df\|, \|Dg\| \le L` on the support of {lean}`T`, then
 
-`|g_# T (ω) - f_# T (ω)| ≤ ε (L ^ (k + 1) M(T) sup ‖dω‖ + L ^ k M(∂T) sup ‖ω‖)`. -/
+$`|g_{\#} T(\omega) - f_{\#} T(\omega)| \le \varepsilon (L^{k+1} M(T) \sup \|d\omega\| + L^k M(\partial T) \sup \|\omega\|)`.
+-/
 theorem norm_lipschitzPushforward_sub_le {T : 𝓓(Ω, E [⋀^Fin (k + 1)]→L[ℝ] F) →L[ℝ] ℝ}
     (hT : IsNormal T) (hKc : IsCompact (dsupport T)) (hKΩ : dsupport T ⊆ Ω) {U : Set E}
     (hU : U ∈ 𝓝ˢ (dsupport T)) (hf : ContDiffOn ℝ (⊤ : ℕ∞) f U)
@@ -466,10 +479,12 @@ theorem norm_lipschitzPushforward_sub_le {T : 𝓓(Ω, E [⋀^Fin (k + 1)]→L[�
   · rw [(hgg' x hx).fderiv_eq]
     exact hgL x hx
 
-/-- **The homotopy estimate in degree zero for maps smooth near the support**: let `T` be a
-current of finite mass whose support is a compact subset of `Ω`, and let `f` and `g` be smooth on
-a neighbourhood of the support. If `‖g - f‖ ≤ ε` on the support of `T`, then
-`|g_# T (ω) - f_# T (ω)| ≤ ε M(T) sup ‖dω‖`. No derivative bound is needed. -/
+/-- *The homotopy estimate in degree zero for maps smooth near the support*: let {lean}`T` be a
+current of finite mass whose support is a compact subset of {lean}`Ω`, and let {lean}`f` and
+{lean}`g` be smooth on a neighbourhood of the support. If $`\|g - f\| \le \varepsilon` on the
+support of {lean}`T`, then
+$`|g_{\#} T(\omega) - f_{\#} T(\omega)| \le \varepsilon M(T) \sup \|d\omega\|`. No derivative bound
+is needed. -/
 theorem norm_lipschitzPushforward_sub_le_finZero {T : 𝓓(Ω, E [⋀^Fin 0]→L[ℝ] F) →L[ℝ] ℝ}
     (hT : IsNormal T) (hKc : IsCompact (dsupport T)) (hKΩ : dsupport T ⊆ Ω) {U : Set E}
     (hU : U ∈ 𝓝ˢ (dsupport T)) (hf : ContDiffOn ℝ (⊤ : ℕ∞) f U)
@@ -530,7 +545,7 @@ theorem lipschitzPushforward_smul (c : ℝ) :
 
 variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ E'] {U : Set E} {L : ℝ≥0}
 
-/-- The pushforward is additive, for normal currents with compact supports in `Ω` and a map
+/-- The pushforward is additive, for normal currents with compact supports in {lean}`Ω` and a map
 Lipschitz on a neighbourhood of both supports. -/
 theorem lipschitzPushforward_add {S : 𝓓(Ω, E [⋀^Fin k]→L[ℝ] F) →L[ℝ] ℝ} (hT : IsNormal T)
     (hS : IsNormal S) (hTc : IsCompact (dsupport T)) (hSc : IsCompact (dsupport S))
@@ -598,8 +613,9 @@ private theorem exists_cutoff_seq_contDiff (hKc : IsCompact (dsupport T))
   obtain ⟨g, hg, hgf, hgL⟩ := hf.exists_seq_contDiff_tendstoUniformlyOn hKc hU
   exact ⟨χ, hχ, g, fun j ↦ (hg j).contDiffOn, hgf, hgL⟩
 
-/-- **The mass of a Lipschitz pushforward**: if `f` is `L`-Lipschitz on a neighbourhood of the
-support of a normal current `T` with compact support in `Ω`, then `M(f_# T) ≤ L ^ k M(T)`. -/
+/-- *The mass of a Lipschitz pushforward*: if {lean}`f` is {lean}`L`-Lipschitz on a neighbourhood of
+the support of a normal current {lean}`T` with compact support in {lean}`Ω`, then
+$`M(f_{\#} T) \le L^k M(T)`. -/
 theorem mass_lipschitzPushforward_le (hT : IsNormal T) (hKc : IsCompact (dsupport T))
     (hKΩ : dsupport T ⊆ Ω) (hf : LipschitzOnWith L f U) (hU : U ∈ 𝓝ˢ (dsupport T)) :
     mass (lipschitzPushforward T f : 𝓓(Ω', E' [⋀^Fin k]→L[ℝ] F) →L[ℝ] ℝ) ≤ L ^ k * mass T := by
@@ -612,9 +628,9 @@ theorem mass_lipschitzPushforward_le (hT : IsNormal T) (hKc : IsCompact (dsuppor
       mass_comp_cutoffPullbackCLM_le_of_forall_mem_dsupport hTf
         (fun x hx ↦ by simp [hχ.self_of_nhdsSet x hx]) (hgL j)))
 
-/-- **The pushforward commutes with the boundary**: `∂ (f_# T) = f_# (∂ T)` for a normal
-`(k + 1)`-current `T` with compact support in `Ω` and a map `f` Lipschitz on a neighbourhood of
-the support. -/
+/-- *The pushforward commutes with the boundary*: $`\partial (f_{\#} T) = f_{\#} (\partial T)` for a
+normal $`(k + 1)`-current {lean}`T` with compact support in {lean}`Ω` and a map {lean}`f` Lipschitz
+on a neighbourhood of the support. -/
 theorem lipschitzPushforward_comp_extDerivCLM {T : 𝓓(Ω, E [⋀^Fin (k + 1)]→L[ℝ] F) →L[ℝ] ℝ}
     (hT : IsNormal T) (hKc : IsCompact (dsupport T)) (hKΩ : dsupport T ⊆ Ω)
     (hf : LipschitzOnWith L f U) (hU : U ∈ 𝓝ˢ (dsupport T)) :
@@ -630,8 +646,8 @@ theorem lipschitzPushforward_comp_extDerivCLM {T : 𝓓(Ω, E [⋀^Fin (k + 1)]�
   exact (congr($(ContinuousLinearMap.comp_cutoffPullbackCLM_comp_extDerivCLM (hΦ := hg j) T hχ)
     ω)).symm
 
-/-- **The support of a Lipschitz pushforward** lies in the image of the support:
-`spt (f_# T) ⊆ f (spt T)`. -/
+/-- *The support of a Lipschitz pushforward* lies in the image of the support:
+$`\operatorname{spt}(f_{\#} T) \subseteq f(\operatorname{spt}(T))`. -/
 theorem dsupport_lipschitzPushforward_subset (hT : IsNormal T) (hKc : IsCompact (dsupport T))
     (hKΩ : dsupport T ⊆ Ω) (hf : LipschitzOnWith L f U) (hU : U ∈ 𝓝ˢ (dsupport T)) :
     dsupport (lipschitzPushforward T f : 𝓓(Ω', E' [⋀^Fin k]→L[ℝ] F) →L[ℝ] ℝ) ⊆
@@ -656,9 +672,9 @@ theorem dsupport_lipschitzPushforward_subset (hT : IsNormal T) (hKc : IsCompact 
   have h := (hvan.disjoint_dsupport hfK.isClosed.isOpen_compl).subset_compl_left
   rwa [compl_compl] at h
 
-/-- **The support of the pushforward along a map `C¹` near the support** lies in the image of the
-support: `spt (f_# T) ⊆ f (spt T)`, for `f` of class `C¹` on a neighbourhood of the compact support
-of `T`. -/
+/-- *The support of the pushforward along a map $`C^1` near the support* lies in the image of the
+support: $`\operatorname{spt}(f_{\#} T) \subseteq f(\operatorname{spt}(T))`, for {lean}`f` of class
+$`C^1` on a neighbourhood of the compact support of {lean}`T`. -/
 theorem dsupport_lipschitzPushforward_subset_of_contDiffOn (hT : IsNormal T)
     (hKc : IsCompact (dsupport T)) (hKΩ : dsupport T ⊆ Ω) (hU : U ∈ 𝓝ˢ (dsupport T))
     (hf : ContDiffOn ℝ 1 f U) :
@@ -673,7 +689,7 @@ theorem dsupport_lipschitzPushforward_subset_of_contDiffOn (hT : IsNormal T)
   rw [lipschitzPushforward_congr hEq, image_congr hEq]
   exact dsupport_lipschitzPushforward_subset hT hKc hKΩ (hC.lipschitzOnWith (s := univ)) univ_mem
 
-/-- **Lipschitz pushforwards of normal currents are normal**, when the map is Lipschitz on a
+/-- *Lipschitz pushforwards of normal currents are normal*, when the map is Lipschitz on a
 neighbourhood of the compact support. -/
 theorem isNormal_lipschitzPushforward (hT : IsNormal T) (hKc : IsCompact (dsupport T))
     (hKΩ : dsupport T ⊆ Ω) (hf : LipschitzOnWith L f U) (hU : U ∈ 𝓝ˢ (dsupport T)) :
@@ -694,7 +710,7 @@ theorem isNormal_lipschitzPushforward (hT : IsNormal T) (hKc : IsCompact (dsuppo
 
 omit [CompleteSpace F] in
 /-- Smooth approximations of a map which is Lipschitz near the support and sends it into the
-interior of `K'`, which all send the support into `K'`, and a cutoff. -/
+interior of {lean}`K'`, which all send the support into {lean}`K'`, and a cutoff. -/
 private theorem exists_cutoff_seq_contDiff_mapsTo (hKc : IsCompact (dsupport T))
     (hKΩ : dsupport T ⊆ Ω) (hf : LipschitzOnWith L f U) (hU : U ∈ 𝓝ˢ (dsupport T)) {K' : Set E'}
     (hfK' : f '' dsupport T ⊆ interior K') :
@@ -712,10 +728,11 @@ private theorem exists_cutoff_seq_contDiff_mapsTo (hKc : IsCompact (dsupport T))
       ⟨f x, mem_image_of_mem f hx, by rw [dist_comm]; exact hN _ (Nat.le_add_left N j) x hx⟩))⟩
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ E'] in
-/-- If `fⱼ → f` on the support of `T` and `gᵢ → g` on a set `K'` containing every `fⱼ (spt T)`,
-with bounded derivatives, and the diagonal composites `gⱼ ∘ fⱼ` converge to `g ∘ f` on the support,
-then `gᵢ# (f_# T) → (g ∘ f)_# T` on each test form. The homotopy estimate makes the convergence of
-`(gᵢ ∘ fⱼ)# T` to `gᵢ# (f_# T)` uniform in `i`. -/
+/-- If $`f_j \to f` on the support of {lean}`T` and $`g_i \to g` on a set {lean}`K'` containing
+every $`f_j(\operatorname{spt}(T))`, with bounded derivatives, and the diagonal composites
+$`g_j \circ f_j` converge to $`g \circ f` on the support, then
+$`g_{i\#} (f_{\#} T) \to (g \circ f)_{\#} T` on each test form. The homotopy estimate makes the
+convergence of $`(g_i \circ f_j)_{\#} T` to $`g_{i\#} (f_{\#} T)` uniform in $`i`. -/
 private theorem tendsto_lipschitzPushforward_comp {E'' : Type*} [NormedAddCommGroup E'']
     [NormedSpace ℝ E''] {Ω'' : Opens E''} {g : E' → E''} {L' : ℝ≥0} (hT : IsNormal T)
     {χ : 𝓓(Ω, ℝ)} (hχ : ∀ᶠ x in 𝓝ˢ (dsupport T), χ x = 1) {fs : ℕ → E → E'}
@@ -762,9 +779,10 @@ private theorem tendsto_lipschitzPushforward_comp {E'' : Type*} [NormedAddCommGr
   rw [dist_eq_norm]
   linarith
 
-/-- **Functoriality of the Lipschitz pushforward**: `g_# (f_# T) = (g ∘ f)_# T` for a normal
-current `T` with compact support in `Ω`, a map `f` Lipschitz on a neighbourhood of the support
-mapping it into `Ω'`, and a map `g` Lipschitz on a neighbourhood of the image of the support. -/
+/-- *Functoriality of the Lipschitz pushforward*: $`g_{\#} (f_{\#} T) = (g \circ f)_{\#} T` for a
+normal current {lean}`T` with compact support in {lean}`Ω`, a map {lean}`f` Lipschitz on a
+neighbourhood of the support mapping it into {lean}`Ω'`, and a map {lean}`g` Lipschitz on a
+neighbourhood of the image of the support. -/
 theorem lipschitzPushforward_lipschitzPushforward {E'' : Type*} [NormedAddCommGroup E'']
     [NormedSpace ℝ E''] [FiniteDimensional ℝ E''] {Ω'' : Opens E''} {g : E' → E''} {V : Set E'}
     {L' : ℝ≥0} (hT : IsNormal T) (hKc : IsCompact (dsupport T)) (hKΩ : dsupport T ⊆ Ω)

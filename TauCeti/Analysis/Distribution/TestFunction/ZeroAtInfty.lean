@@ -7,18 +7,22 @@ module
 
 public import Mathlib.Analysis.Distribution.TestFunction
 public import Mathlib.Topology.ContinuousMap.ZeroAtInfty
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Test functions as continuous functions vanishing at infinity
 
-A test function has compact support, so it vanishes at infinity. This file bundles the inclusion
-of `𝓓^{n}(Ω, F)` into the space `C₀(E, F)` of continuous functions vanishing at infinity as a
-continuous linear map. It is the `C₀` counterpart of Mathlib's
-`TestFunction.toBoundedContinuousFunctionCLM`, through which its continuity is proved.
+A test function has compact support, so it vanishes at infinity. This file bundles the inclusion of
+$`\mathcal{D}^n(\Omega, F)` into the space $`C_0(E, F)` of continuous functions vanishing at
+infinity as a continuous linear map. It is the $`C_0` counterpart of Mathlib's
+{name}`TestFunction.toBoundedContinuousFunctionCLM`, through which its continuity is proved.
 
 ## Main declarations
 
-* `TestFunction.toZeroAtInftyCLM`: the inclusion `𝓓^{n}(Ω, F) →L[𝕜] C₀(E, F)`.
+* {forward}`TestFunction.toZeroAtInftyCLM`: the inclusion a continuous $`\Bbbk`-linear map from
+  $`\mathcal{D}^{n}(\Omega, F)` to $`C_0(E, F)`.
 -/
 
 public section
@@ -33,8 +37,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedSpace 𝕜 F] {n : ℕ∞}
 
 variable (𝕜) in
-/-- The inclusion of the space `𝓓^{n}(Ω, F)` into the space `C₀(E, F)` of continuous functions
-vanishing at infinity, as a continuous `𝕜`-linear map. -/
+/-- The inclusion of the space $`\mathcal{D}^n(\Omega, F)` into the space $`C_0(E, F)` of continuous
+functions vanishing at infinity, as a continuous {lean}`𝕜`-linear map. -/
 noncomputable def toZeroAtInftyCLM [Algebra ℝ 𝕜] [IsScalarTower ℝ 𝕜 F] :
     𝓓^{n}(Ω, F) →L[𝕜] C₀(E, F) :=
   TestFunction.mkCLM 𝕜 (fun f => ⟨⟨f, f.continuous⟩, f.hasCompactSupport.is_zero_at_infty⟩)
@@ -43,7 +47,7 @@ noncomputable def toZeroAtInftyCLM [Algebra ℝ 𝕜] [IsScalarTower ℝ 𝕜 F]
       ZeroAtInftyContinuousMap.isometry_toBCF.isUniformInducing.isInducing.continuous_iff.2
         ((toBoundedContinuousFunctionCLM 𝕜).continuous.comp (continuous_ofSupportedIn K_sub_Ω))
 
-/-- The inclusion into `C₀(E, F)` does not change the underlying function. -/
+/-- The inclusion into $`C_0(E, F)` does not change the underlying function. -/
 @[simp]
 theorem coe_toZeroAtInftyCLM [Algebra ℝ 𝕜] [IsScalarTower ℝ 𝕜 F] (f : 𝓓^{n}(Ω, F)) :
     ⇑(toZeroAtInftyCLM 𝕜 f) = f :=

@@ -13,64 +13,75 @@ import TauCeti.Analysis.Complex.NormSq
 import TauCeti.Analysis.Distribution.TemperedDistribution.SmulLeft
 import TauCeti.MeasureTheory.Integral.OddSymmetric
 import TauCeti.Probability.Distributions.Cauchy.ApproximateIdentity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The principal value of `1 / x` and the boundary values `1 / (x ± i0)`
+# The principal value of $`1 / x` and the boundary values $`1 / (x \pm i_0)`
 
-This file constructs the tempered distribution `PV(1/x)` on the real line
-(`TemperedDistribution.principalValueInv`) and the two boundary values of `1 / z` on the real
-axis,
+This file constructs the tempered distribution $`\operatorname{PV}(1/x)` on the real line
+({forward}`TemperedDistribution.principalValueInv`) and the two boundary values of $`1 / z` on the
+real axis,
 
-`1 / (x + i0) = PV(1/x) - iπ δ`,   `1 / (x - i0) = PV(1/x) + iπ δ`
+$`1 / (x + i0) = \operatorname{PV}(1/x) - i\pi \delta`,
+$`1 / (x - i0) = \operatorname{PV}(1/x) + i\pi \delta`
 
-(`TemperedDistribution.invAddI0` and `TemperedDistribution.invSubI0`). These are the elementary
-singular distributions behind the Feynman and causal prescriptions of propagators: `1 / (x ± i0)`
-is the limit of the smooth functions `1 / (x ± iε)` as `ε → 0⁺`.
+({forward}`TemperedDistribution.invAddI0` and {forward}`TemperedDistribution.invSubI0`). These are
+the elementary singular distributions behind the Feynman and causal prescriptions of propagators:
+$`1 / (x \pm i_0)` is the limit of the smooth functions $`1 / (x \pm i\varepsilon)` as
+$`\varepsilon \to 0^+`.
 
-The principal value is defined on a Schwartz function `f` by the absolutely convergent integral
+The principal value is defined on a Schwartz function $`f` by the absolutely convergent integral
 
-`PV(1/x) f = ∫_{x > 0} (f(x) - f(-x)) / x dx`
+$`\operatorname{PV}(1/x) f = \int_{x > 0} (f(x) - f(-x)) / x \, dx`
 
-(`TemperedDistribution.principalValueInv_apply`). The integrand is bounded by
-`2 (‖f'‖_∞ + ‖x f‖_∞) / (1 + x²)`, by the mean value theorem near `0` and by the decay of `f` far
-away, which makes `PV(1/x)` continuous on Schwartz space. It is the limit of the symmetric
-truncations, `∫_{|x| > ε} f(x) / x dx → PV(1/x) f`
-(`TemperedDistribution.tendsto_setIntegral_div_principalValueInv`).
+({forward}`TemperedDistribution.principalValueInv_apply`). The integrand is bounded by
+$`2 (\|f'\|_{\infty} + \|x f\|_{\infty}) / (1 + x^2)`, by the mean value theorem near $`0` and by
+the decay of $`f` far away, which makes $`\operatorname{PV}(1/x)` continuous on Schwartz space. It
+is the limit of the symmetric truncations,
+$`\int_{|x| > \varepsilon} f(x) / x \, dx \to \operatorname{PV}(1/x) f`
+({forward}`TemperedDistribution.tendsto_setIntegral_div_principalValueInv`).
 
-The **Sokhotski–Plemelj formula** identifies the limits of `1 / (x ± iε)`. Split
+The *Sokhotski–Plemelj formula* identifies the limits of $`1 / (x \pm i\varepsilon)`. Split
 
-`1 / (x ± iε) = x / (x² + ε²) ∓ i ε / (x² + ε²)`.
+$`1 / (x \pm i\varepsilon) = x / (x^2 + \varepsilon^2) \mp i \varepsilon / (x^2 + \varepsilon^2)`.
 
-The first kernel is odd and bounded by `1 / |x|`, so dominated convergence gives `PV(1/x)` in the
-limit. The second is `π` times the Cauchy density of scale `ε`, an approximate identity, so it
-gives `π δ`. Hence `∫ f(x) / (x ± iε) dx → (PV(1/x) ∓ iπ δ) f` for each Schwartz function `f`
-(`TemperedDistribution.tendsto_integral_mul_inv_add_mul_I` and
-`TemperedDistribution.tendsto_integral_mul_inv_sub_mul_I`), which is the convergence of the
-tempered distributions of the functions `1 / (x ± iε)` in the topology of pointwise convergence
-of `𝓢'(ℝ, ℂ)` (`TemperedDistribution.tendsto_toTemperedDistribution_inv_add_mul_I` and
-`TemperedDistribution.tendsto_toTemperedDistribution_inv_sub_mul_I`).
+The first kernel is odd and bounded by $`1 / |x|`, so dominated convergence gives
+$`\operatorname{PV}(1/x)` in the limit. The second is $`\pi` times the Cauchy density of scale
+$`\varepsilon`, an approximate identity, so it gives $`\pi \delta`. Hence
+$`\int f(x) / (x \pm i\varepsilon) \, dx \to (\operatorname{PV}(1/x) \mp i\pi \delta) f` for each
+Schwartz function $`f` ({forward}`TemperedDistribution.tendsto_integral_mul_inv_add_mul_I` and
+{forward}`TemperedDistribution.tendsto_integral_mul_inv_sub_mul_I`), which is the convergence of the
+tempered distributions of the functions $`1 / (x \pm i\varepsilon)` in the topology of pointwise
+convergence of $`\mathcal{S}'(\mathbb{R}, \mathbb{C})`
+({forward}`TemperedDistribution.tendsto_toTemperedDistribution_inv_add_mul_I` and
+{forward}`TemperedDistribution.tendsto_toTemperedDistribution_inv_sub_mul_I`).
 
-All three distributions solve the division problem `x u = 1`
-(`TemperedDistribution.smulLeftCLM_principalValueInv`, `TemperedDistribution.smulLeftCLM_invAddI0`
-and `TemperedDistribution.smulLeftCLM_invSubI0`); they differ by multiples of `δ`, the solutions
-of `x u = 0`.
+All three distributions solve the division problem $`x u = 1`
+({forward}`TemperedDistribution.smulLeftCLM_principalValueInv`,
+{forward}`TemperedDistribution.smulLeftCLM_invAddI0` and
+{forward}`TemperedDistribution.smulLeftCLM_invSubI0`); they differ by multiples of $`\delta`, the
+solutions of $`x u = 0`.
 
 ## Main declarations
 
-* `TemperedDistribution.principalValueInv`: the tempered distribution `PV(1/x)`.
-* `TemperedDistribution.invAddI0`, `TemperedDistribution.invSubI0`: the boundary values
-  `1 / (x + i0)` and `1 / (x - i0)`.
-* `TemperedDistribution.tendsto_setIntegral_div_principalValueInv`: `PV(1/x)` as the limit of
-  symmetric truncations.
-* `TemperedDistribution.tendsto_toTemperedDistribution_inv_add_mul_I`,
-  `TemperedDistribution.tendsto_toTemperedDistribution_inv_sub_mul_I`: the Sokhotski–Plemelj
-  formula `1 / (x ± iε) → PV(1/x) ∓ iπ δ` in `𝓢'(ℝ, ℂ)`.
+* {forward}`TemperedDistribution.principalValueInv`: the tempered distribution
+  $`\operatorname{PV}(1/x)`.
+* {forward}`TemperedDistribution.invAddI0`, {forward}`TemperedDistribution.invSubI0`: the boundary
+  values $`1 / (x + i_0)` and $`1 / (x - i_0)`.
+* {forward}`TemperedDistribution.tendsto_setIntegral_div_principalValueInv`:
+  $`\operatorname{PV}(1/x)` as the limit of symmetric truncations.
+* {forward}`TemperedDistribution.tendsto_toTemperedDistribution_inv_add_mul_I`,
+  {forward}`TemperedDistribution.tendsto_toTemperedDistribution_inv_sub_mul_I`: the
+  Sokhotski–Plemelj formula $`1 / (x \pm i\varepsilon) \to \operatorname{PV}(1/x) \mp i\pi \delta`
+  in $`\mathcal{S}'(\mathbb{R}, \mathbb{C})`.
 
 ## References
 
-* I. M. Gel'fand, G. E. Shilov, *Generalized Functions, Volume 1*, Chapter I, §1.3 and §2.3.
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, §3.2.
-* R. E. Borcherds, A. Barnard, *Lectures on quantum field theory*, §6.
+* I. M. Gel'fand, G. E. Shilov, _Generalized Functions, Volume 1_, Chapter I, §1.3 and §2.3.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, §3.2.
+* R. E. Borcherds, A. Barnard, _Lectures on quantum field theory_, §6.
 -/
 
 public section
@@ -87,7 +98,7 @@ namespace SchwartzMap
 variable (f : 𝓢(ℝ, ℂ))
 
 /-- The mean value theorem bounds the odd difference of a Schwartz function near the origin:
-`‖f x - f (-x)‖ ≤ 2 |x| ‖f'‖_∞`. -/
+$`\|f x - f (-x)\| \le 2 |x| \|f'\|_{\infty}`. -/
 private theorem norm_sub_comp_neg_le_seminorm_zero_one (x : ℝ) :
     ‖f x - f (-x)‖ ≤ 2 * |x| * SchwartzMap.seminorm ℂ 0 1 f := by
   have hderiv : ∀ y ∈ (univ : Set ℝ), ‖deriv f y‖ ≤ SchwartzMap.seminorm ℂ 0 1 f := fun y _ ↦ by
@@ -98,7 +109,7 @@ private theorem norm_sub_comp_neg_le_seminorm_zero_one (x : ℝ) :
   linarith
 
 /-- The decay of a Schwartz function bounds its odd difference away from the origin:
-`‖f x - f (-x)‖ |x| ≤ 2 ‖x f‖_∞`. -/
+$`\|f x - f (-x)\| |x| \le 2 \|x f\|_{\infty}`. -/
 private theorem norm_sub_comp_neg_mul_abs_le_seminorm_one_zero (x : ℝ) :
     ‖f x - f (-x)‖ * |x| ≤ 2 * SchwartzMap.seminorm ℂ 1 0 f := by
   have h₁ := SchwartzMap.norm_pow_mul_le_seminorm ℂ f 1 x
@@ -109,7 +120,7 @@ private theorem norm_sub_comp_neg_mul_abs_le_seminorm_one_zero (x : ℝ) :
     _ ≤ 2 * SchwartzMap.seminorm ℂ 1 0 f := by linarith
 
 /-- The integrand of the principal value is dominated by an integrable function:
-`‖(f x - f (-x)) / x‖ ≤ 2 (‖f'‖_∞ + ‖x f‖_∞) / (1 + x²)` for `x ≠ 0`. -/
+$`\|(f x - f (-x)) / x\| \le 2 (\|f'\|_{\infty} + \|x f\|_{\infty}) / (1 + x^2)` for $`x \ne 0`. -/
 private theorem norm_sub_comp_neg_div_le (x : ℝ) :
     ‖(f x - f (-x)) / x‖ ≤
       2 * (SchwartzMap.seminorm ℂ 0 1 f + SchwartzMap.seminorm ℂ 1 0 f) * (1 + x ^ 2)⁻¹ := by
@@ -131,7 +142,8 @@ private theorem continuousOn_sub_comp_neg_div :
   ((f.continuous.sub (f.continuous.comp continuous_neg)).continuousOn).div
     continuous_ofReal.continuousOn fun _ hx ↦ ofReal_ne_zero.2 (ne_of_gt hx)
 
-/-- The integrand `(f x - f (-x)) / x` of the principal value is integrable on `(0, ∞)`. -/
+/-- The integrand {lean}`fun x : ℝ ↦ (f x - f (-x)) / x` of the principal value is integrable on
+$`(0, \infty)`. -/
 theorem integrableOn_sub_comp_neg_div :
     IntegrableOn (fun x : ℝ ↦ (f x - f (-x)) / x) (Ioi 0) := by
   refine Integrable.mono' (integrable_inv_one_add_sq.const_mul
@@ -156,10 +168,11 @@ namespace TemperedDistribution
 
 open SchwartzMap
 
-/-! ### The principal value `PV(1/x)` -/
+/-! ### The principal value $`\operatorname{PV}(1/x)` -/
 
-/-- **The principal value `PV(1/x)`**, the tempered distribution
-`f ↦ lim_{ε → 0⁺} ∫_{|x| > ε} f(x) / x dx = ∫_{x > 0} (f(x) - f(-x)) / x dx`. -/
+/-- *The principal value $`\operatorname{PV}(1/x)`*, the tempered distribution
+$`f \mapsto \lim_{\varepsilon \to 0^+} \int_{|x| > \varepsilon} f(x) / x dx = \int_{x > 0} (f(x) - f(-x)) / x dx`.
+-/
 def principalValueInv : 𝓢'(ℝ, ℂ) :=
   ContinuousLinearMap.toPointwiseConvergenceCLM _ _ _ _ <|
     SchwartzMap.mkCLMtoNormedSpace (σ := RingHom.id ℂ)
@@ -185,18 +198,20 @@ def principalValueInv : 𝓢'(ℝ, ℂ) :=
         refine (norm_integral_sub_comp_neg_div_le f).trans ?_
         nlinarith [Real.pi_pos]⟩
 
-/-- The value of `PV(1/x)` on a Schwartz function `f` is `∫_{x > 0} (f(x) - f(-x)) / x dx`. -/
+/-- The value of $`\operatorname{PV}(1/x)` on a Schwartz function {lean}`f` is
+$`\int_{x > 0} (f(x) - f(-x)) / x dx`. -/
 theorem principalValueInv_apply (f : 𝓢(ℝ, ℂ)) :
     principalValueInv f = ∫ x in Ioi 0, (f x - f (-x)) / x :=
   -- `SchwartzMap.mkCLMtoNormedSpace` has no evaluation lemma; it evaluates by definition.
   (rfl)
 
-/-- `PV(1/x)` vanishes on even Schwartz functions. -/
+/-- $`\operatorname{PV}(1/x)` vanishes on even Schwartz functions. -/
 theorem principalValueInv_apply_eq_zero_of_even {f : 𝓢(ℝ, ℂ)} (hf : ∀ x, f (-x) = f x) :
     principalValueInv f = 0 := by
   simp [principalValueInv_apply, hf]
 
-/-- On an odd Schwartz function `f`, `PV(1/x) f = 2 ∫_{x > 0} f(x) / x dx`. -/
+/-- On an odd Schwartz function {lean}`f`,
+$`\operatorname{PV}(1/x) f = 2 \int_{x > 0} f(x) / x \, dx`. -/
 theorem principalValueInv_apply_of_odd {f : 𝓢(ℝ, ℂ)} (hf : ∀ x, f (-x) = -f x) :
     principalValueInv f = 2 * ∫ x in Ioi 0, f x / x := by
   rw [principalValueInv_apply, ← integral_const_mul]
@@ -206,8 +221,10 @@ theorem principalValueInv_apply_of_odd {f : 𝓢(ℝ, ℂ)} (hf : ∀ x, f (-x) 
 
 /-! ### Integrals against odd kernels -/
 
-/-- If odd kernels `k ε`, bounded on `(0, ∞)` by `1 / x`, converge to `1 / x` at every `x > 0`,
-then `∫_{x > 0} (f(x) - f(-x)) k ε (x) dx` converges to `PV(1/x) f`. -/
+/-- If odd kernels $`k \varepsilon`, bounded on $`(0, \infty)` by $`1 / x`, converge to $`1 / x` at
+every $`x > 0`, then $`\int_{x > 0} (f(x) - f(-x)) k \varepsilon (x) dx` converges to
+$`\operatorname{PV}(1/x) f`.
+-/
 private theorem tendsto_setIntegral_Ioi_mul_principalValueInv (f : 𝓢(ℝ, ℂ)) {l : Filter ℝ}
     [l.IsCountablyGenerated] {k : ℝ → ℝ → ℂ}
     (hmeas : ∀ᶠ ε in l, AEStronglyMeasurable (k ε) (volume.restrict (Ioi 0)))
@@ -231,8 +248,9 @@ private theorem tendsto_setIntegral_Ioi_mul_principalValueInv (f : 𝓢(ℝ, ℂ
 
 /-! ### Symmetric truncations -/
 
-/-- **`PV(1/x)` as a limit of symmetric truncations.** For a Schwartz function `f`,
-`∫_{|x| > ε} f(x) / x dx → PV(1/x) f` as `ε → 0⁺`. -/
+/-- *$`\operatorname{PV}(1/x)` as a limit of symmetric truncations.* For a Schwartz function
+{lean}`f`, $`\int_{|x| > \varepsilon} f(x) / x \, dx \to \operatorname{PV}(1/x) f` as
+$`\varepsilon \to 0^+`. -/
 theorem tendsto_setIntegral_div_principalValueInv (f : 𝓢(ℝ, ℂ)) :
     Tendsto (fun ε : ℝ ↦ ∫ x in {x : ℝ | ε < |x|}, f x / x) (𝓝[>] 0)
       (𝓝 (principalValueInv f)) := by
@@ -274,12 +292,14 @@ theorem tendsto_setIntegral_div_principalValueInv (f : 𝓢(ℝ, ℂ)) :
 
 /-! ### The Sokhotski–Plemelj formula -/
 
-/-- The conjugate Poisson kernel `x / (x² + ε²)` is continuous for `ε > 0`. -/
+/-- The conjugate Poisson kernel $`x / (x^2 + \varepsilon^2)` is continuous for $`\varepsilon > 0`.
+-/
 private theorem continuous_conjugatePoisson {ε : ℝ} (hε : 0 < ε) :
     Continuous fun x : ℝ ↦ ((x / (x ^ 2 + ε ^ 2) : ℝ) : ℂ) :=
   continuous_ofReal.comp (continuous_id.div (by fun_prop) fun x ↦ by positivity)
 
-/-- The conjugate Poisson kernel `x / (x² + ε²)` times a Schwartz function is integrable. -/
+/-- The conjugate Poisson kernel $`x / (x^2 + \varepsilon^2)` times a Schwartz function is
+integrable. -/
 private theorem integrable_mul_conjugatePoisson (f : 𝓢(ℝ, ℂ)) {ε : ℝ} (hε : 0 < ε) :
     Integrable fun x : ℝ ↦ f x * (x / (x ^ 2 + ε ^ 2) : ℝ) := by
   refine f.integrable.mul_bdd (c := ε⁻¹) (continuous_conjugatePoisson hε).aestronglyMeasurable
@@ -288,7 +308,8 @@ private theorem integrable_mul_conjugatePoisson (f : 𝓢(ℝ, ℂ)) {ε : ℝ} 
   field_simp
   nlinarith [sq_nonneg (|x| - ε), sq_abs x]
 
-/-- The Poisson kernel `ε / (x² + ε²)` times a Schwartz function is integrable. -/
+/-- The Poisson kernel $`\varepsilon / (x^2 + \varepsilon^2)` times a Schwartz function is
+integrable. -/
 private theorem integrable_mul_poisson (f : 𝓢(ℝ, ℂ)) {ε : ℝ} (hε : 0 < ε) :
     Integrable fun x : ℝ ↦ f x * (ε / (x ^ 2 + ε ^ 2) : ℝ) := by
   refine f.integrable.mul_bdd (c := ε⁻¹) (continuous_ofReal.comp (continuous_const.div
@@ -297,8 +318,9 @@ private theorem integrable_mul_poisson (f : 𝓢(ℝ, ℂ)) {ε : ℝ} (hε : 0 
   field_simp
   nlinarith [sq_nonneg x]
 
-/-- The conjugate Poisson kernel `x / (x² + ε²)`, the real part of `1 / (x ± iε)`, integrates a
-Schwartz function to `PV(1/x) f` in the limit `ε → 0⁺`. -/
+/-- The conjugate Poisson kernel $`x / (x^2 + \varepsilon^2)`, the real part of
+$`1 / (x \pm i\varepsilon)`, integrates a Schwartz function to $`\operatorname{PV}(1/x) f` in the
+limit $`\varepsilon \to 0^+`. -/
 private theorem tendsto_integral_mul_conjugatePoisson (f : 𝓢(ℝ, ℂ)) :
     Tendsto (fun ε : ℝ ↦ ∫ x, f x * (x / (x ^ 2 + ε ^ 2) : ℝ)) (𝓝[>] 0)
       (𝓝 (principalValueInv f)) := by
@@ -322,17 +344,19 @@ private theorem tendsto_integral_mul_conjugatePoisson (f : 𝓢(ℝ, ℂ)) :
     (integrable_mul_conjugatePoisson f hε)).symm
   simp only [neg_sq, neg_div, ofReal_neg]
 
-/-- The Poisson kernel `ε / (x² + ε²)`, minus the imaginary part of `1 / (x + iε)`, integrates a
-Schwartz function to `π f(0)` in the limit `ε → 0⁺`: it is `π` times the Cauchy density of scale
-`ε`, an approximate identity. -/
+/-- The Poisson kernel $`\varepsilon / (x^2 + \varepsilon^2)`, minus the imaginary part of
+$`1 / (x + i\varepsilon)`, integrates a Schwartz function to $`\pi f(0)` in the limit
+$`\varepsilon \to 0^+`: it is $`\pi` times the Cauchy density of scale $`\varepsilon`, an
+approximate identity. -/
 private theorem tendsto_integral_mul_poisson (f : 𝓢(ℝ, ℂ)) :
     Tendsto (fun ε : ℝ ↦ ∫ x, f x * (ε / (x ^ 2 + ε ^ 2) : ℝ)) (𝓝[>] 0) (𝓝 (π * f 0)) := by
   simpa only [sub_zero, real_smul, mul_comm (f _)] using
     TauCeti.Probability.tendsto_integral_div_sub_sq_add_sq_smul f.integrable (x := 0)
       f.continuous.continuousAt
 
-/-- **The Sokhotski–Plemelj formula, pairing form, for `1 / (x + i0)`.** For a Schwartz function
-`f`, `∫ f(x) / (x + iε) dx → PV(1/x) f - iπ f(0)` as `ε → 0⁺`. -/
+/-- *The Sokhotski–Plemelj formula, pairing form, for $`1 / (x + i_0)`.* For a Schwartz function
+{lean}`f`, $`\int f(x) / (x + i\varepsilon) \, dx \to \operatorname{PV}(1/x) f - i\pi f(0)` as
+$`\varepsilon \to 0^+`. -/
 theorem tendsto_integral_mul_inv_add_mul_I (f : 𝓢(ℝ, ℂ)) :
     Tendsto (fun ε : ℝ ↦ ∫ x : ℝ, f x * ((x : ℂ) + ε * I)⁻¹) (𝓝[>] 0)
       (𝓝 (principalValueInv f - π * I * f 0)) := by
@@ -348,8 +372,9 @@ theorem tendsto_integral_mul_inv_add_mul_I (f : 𝓢(ℝ, ℂ)) :
   rw [inv_ofReal_add_ofReal_mul_I]
   ring
 
-/-- **The Sokhotski–Plemelj formula, pairing form, for `1 / (x - i0)`.** For a Schwartz function
-`f`, `∫ f(x) / (x - iε) dx → PV(1/x) f + iπ f(0)` as `ε → 0⁺`. -/
+/-- *The Sokhotski–Plemelj formula, pairing form, for $`1 / (x - i_0)`.* For a Schwartz function
+{lean}`f`, $`\int f(x) / (x - i\varepsilon) \, dx \to \operatorname{PV}(1/x) f + i\pi f(0)` as
+$`\varepsilon \to 0^+`. -/
 theorem tendsto_integral_mul_inv_sub_mul_I (f : 𝓢(ℝ, ℂ)) :
     Tendsto (fun ε : ℝ ↦ ∫ x : ℝ, f x * ((x : ℂ) - ε * I)⁻¹) (𝓝[>] 0)
       (𝓝 (principalValueInv f + π * I * f 0)) := by
@@ -365,57 +390,63 @@ theorem tendsto_integral_mul_inv_sub_mul_I (f : 𝓢(ℝ, ℂ)) :
   rw [inv_ofReal_sub_ofReal_mul_I]
   ring
 
-/-! ### The boundary values `1 / (x ± i0)` -/
+/-! ### The boundary values $`1 / (x \pm i_0)` -/
 
 open Function
 
-/-- **The boundary value `1 / (x + i0) = PV(1/x) - iπ δ`**, the limit of the functions
-`1 / (x + iε)` as `ε → 0⁺` (`TemperedDistribution.tendsto_toTemperedDistribution_inv_add_mul_I`).
+/-- *The boundary value $`1 / (x + i0) = \operatorname{PV}(1/x) - i\pi \delta`*, the limit of the
+functions $`1 / (x + i\varepsilon)` as $`\varepsilon \to 0^+`
+({forward}`TemperedDistribution.tendsto_toTemperedDistribution_inv_add_mul_I`).
 -/
 def invAddI0 : 𝓢'(ℝ, ℂ) :=
   principalValueInv - (π * I) • delta 0
 
-/-- **The boundary value `1 / (x - i0) = PV(1/x) + iπ δ`**, the limit of the functions
-`1 / (x - iε)` as `ε → 0⁺` (`TemperedDistribution.tendsto_toTemperedDistribution_inv_sub_mul_I`).
+/-- *The boundary value $`1 / (x - i0) = \operatorname{PV}(1/x) + i\pi \delta`*, the limit of the
+functions $`1 / (x - i\varepsilon)` as $`\varepsilon \to 0^+`
+({forward}`TemperedDistribution.tendsto_toTemperedDistribution_inv_sub_mul_I`).
 -/
 def invSubI0 : 𝓢'(ℝ, ℂ) :=
   principalValueInv + (π * I) • delta 0
 
-/-- `1 / (x + i0) = PV(1/x) - iπ δ` as tempered distributions. -/
+/-- $`1 / (x + i0) = \operatorname{PV}(1/x) - i\pi \delta` as tempered distributions. -/
 theorem invAddI0_def : invAddI0 = principalValueInv - (π * I) • delta 0 :=
   (rfl)
 
-/-- `1 / (x - i0) = PV(1/x) + iπ δ` as tempered distributions. -/
+/-- $`1 / (x - i0) = \operatorname{PV}(1/x) + i\pi \delta` as tempered distributions. -/
 theorem invSubI0_def : invSubI0 = principalValueInv + (π * I) • delta 0 :=
   (rfl)
 
-/-- The value of `1 / (x + i0)` on a Schwartz function `f` is `PV(1/x) f - iπ f(0)`. -/
+/-- The value of $`1 / (x + i_0)` on a Schwartz function {lean}`f` is
+$`\operatorname{PV}(1/x) f - i\pi f(0)`. -/
 @[simp]
 theorem invAddI0_apply (f : 𝓢(ℝ, ℂ)) : invAddI0 f = principalValueInv f - π * I * f 0 := by
   simp [invAddI0_def]
 
-/-- The value of `1 / (x - i0)` on a Schwartz function `f` is `PV(1/x) f + iπ f(0)`. -/
+/-- The value of $`1 / (x - i_0)` on a Schwartz function {lean}`f` is
+$`\operatorname{PV}(1/x) f + i\pi f(0)`. -/
 @[simp]
 theorem invSubI0_apply (f : 𝓢(ℝ, ℂ)) : invSubI0 f = principalValueInv f + π * I * f 0 := by
   simp [invSubI0_def]
 
-/-- The jump of the boundary values of `1 / z` across the real axis:
-`1 / (x + i0) - 1 / (x - i0) = -2πi δ`. -/
+/-- The jump of the boundary values of $`1 / z` across the real axis:
+$`1 / (x + i0) - 1 / (x - i0) = -2\pi i \delta`. -/
 theorem invAddI0_sub_invSubI0 : invAddI0 - invSubI0 = (-2 * π * I) • delta 0 := by
   ext f
   simp
   ring
 
-/-- The average of the boundary values of `1 / z` is the principal value:
-`1 / (x + i0) + 1 / (x - i0) = 2 PV(1/x)`. -/
+/-- The average of the boundary values of $`1 / z` is the principal value:
+$`1 / (x + i0) + 1 / (x - i0) = 2 \operatorname{PV}(1/x)`. -/
 theorem invAddI0_add_invSubI0 : invAddI0 + invSubI0 = (2 : ℂ) • principalValueInv := by
   ext f
   simp
   ring
 
-/-- **The Sokhotski–Plemelj formula for `1 / (x + i0)`.** The tempered distributions of the
-functions `1 / (x + iε)` converge to `1 / (x + i0) = PV(1/x) - iπ δ` as `ε → 0⁺` (the filter
-`atBot` on `Ioi 0`), in the topology of pointwise convergence of `𝓢'(ℝ, ℂ)`. -/
+/-- *The Sokhotski–Plemelj formula for $`1 / (x + i_0)`.* The tempered distributions of the
+functions $`1 / (x + i\varepsilon)` converge to
+$`1 / (x + i0) = \operatorname{PV}(1/x) - i\pi \delta` as $`\varepsilon \to 0^+` (the filter
+{name}`atBot` on {lean}`Ioi 0`), in the topology of pointwise convergence of
+$`\mathcal{S}'(\mathbb{R}, \mathbb{C})`. -/
 theorem tendsto_toTemperedDistribution_inv_add_mul_I :
     Tendsto (fun ε : Ioi (0 : ℝ) ↦
         (hasTemperateGrowth_inv_add_mul_I (ne_of_gt ε.property)).toTemperedDistribution volume)
@@ -426,9 +457,11 @@ theorem tendsto_toTemperedDistribution_inv_add_mul_I :
   rw [invAddI0_apply]
   simpa [Function.comp_def] using h
 
-/-- **The Sokhotski–Plemelj formula for `1 / (x - i0)`.** The tempered distributions of the
-functions `1 / (x - iε)` converge to `1 / (x - i0) = PV(1/x) + iπ δ` as `ε → 0⁺` (the filter
-`atBot` on `Ioi 0`), in the topology of pointwise convergence of `𝓢'(ℝ, ℂ)`. -/
+/-- *The Sokhotski–Plemelj formula for $`1 / (x - i_0)`.* The tempered distributions of the
+functions $`1 / (x - i\varepsilon)` converge to
+$`1 / (x - i0) = \operatorname{PV}(1/x) + i\pi \delta` as $`\varepsilon \to 0^+` (the filter
+{name}`atBot` on {lean}`Ioi 0`), in the topology of pointwise convergence of
+$`\mathcal{S}'(\mathbb{R}, \mathbb{C})`. -/
 theorem tendsto_toTemperedDistribution_inv_sub_mul_I :
     Tendsto (fun ε : Ioi (0 : ℝ) ↦
         (hasTemperateGrowth_inv_sub_mul_I (ne_of_gt ε.property)).toTemperedDistribution volume)
@@ -439,9 +472,9 @@ theorem tendsto_toTemperedDistribution_inv_sub_mul_I :
   rw [invSubI0_apply]
   simpa [Function.comp_def] using h
 
-/-! ### The division problem `x u = 1` -/
+/-! ### The division problem $`x u = 1` -/
 
-/-- `PV(1/x)` solves the division problem: `x · PV(1/x) = 1`. -/
+/-- $`\operatorname{PV}(1/x)` solves the division problem: $`x \cdot \operatorname{PV}(1/x) = 1`. -/
 theorem smulLeftCLM_principalValueInv :
     smulLeftCLM ℂ (fun x : ℝ ↦ (x : ℂ)) principalValueInv = volume.toTemperedDistribution := by
   ext f
@@ -455,7 +488,7 @@ theorem smulLeftCLM_principalValueInv :
   field_simp
   ring
 
-/-- `1 / (x + i0)` solves the division problem: `x · 1 / (x + i0) = 1`. -/
+/-- $`1 / (x + i_0)` solves the division problem: $`x \cdot 1 / (x + i_0) = 1`. -/
 theorem smulLeftCLM_invAddI0 :
     smulLeftCLM ℂ (fun x : ℝ ↦ (x : ℂ)) invAddI0 = volume.toTemperedDistribution := by
   rw [invAddI0_def, map_sub, map_smul, smulLeftCLM_principalValueInv,
@@ -463,7 +496,7 @@ theorem smulLeftCLM_invAddI0 :
   ext f
   simp
 
-/-- `1 / (x - i0)` solves the division problem: `x · 1 / (x - i0) = 1`. -/
+/-- $`1 / (x - i_0)` solves the division problem: $`x \cdot 1 / (x - i_0) = 1`. -/
 theorem smulLeftCLM_invSubI0 :
     smulLeftCLM ℂ (fun x : ℝ ↦ (x : ℂ)) invSubI0 = volume.toTemperedDistribution := by
   rw [invSubI0_def, map_add, map_smul, smulLeftCLM_principalValueInv,

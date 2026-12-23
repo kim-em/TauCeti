@@ -12,34 +12,37 @@ public import TauCeti.Analysis.Distribution.TestFunction.ExtDeriv
 public import TauCeti.Analysis.Distribution.TestFunction.IntegrationCurrent
 public import TauCeti.Analysis.InnerProductSpace.HodgeStar.AlternatingForm
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Perimeter as the boundary mass of the integration current
 
 This file identifies the boundary mass of the integration current restricted to a measurable
 set in an oriented Euclidean space with its De Giorgi perimeter. It uses the volume-form
-contraction isometry from `TauCeti.Analysis.InnerProductSpace.HodgeStar.AlternatingForm`
+contraction isometry from {module}`TauCeti.Analysis.InnerProductSpace.HodgeStar.AlternatingForm`
 and the exterior-derivative/divergence identity from
-`TauCeti.Analysis.Distribution.TestFunction.ExtDeriv` to compare the test forms defining
+{module}`TauCeti.Analysis.Distribution.TestFunction.ExtDeriv` to compare the test forms defining
 boundary mass with the test vector fields defining perimeter.
 
 ## Main results
 
-* `Orientation.mass_massRestrict_integrationCurrent_comp_extDerivCLM_eq_perimeter`:
+* {forward}`Orientation.mass_massRestrict_integrationCurrent_comp_extDerivCLM_eq_perimeter`:
   the boundary mass of the set current is its perimeter relative to the ambient open set.
-* `Orientation.localMass_massRestrict_integrationCurrent_comp_extDerivCLM_eq_perimeter`:
+* {forward}`Orientation.localMass_massRestrict_integrationCurrent_comp_extDerivCLM_eq_perimeter`:
   the local boundary mass on an open subset of the ambient open set is the perimeter there.
-* `Orientation.hasLocallyFiniteMass_massRestrict_integrationCurrent_comp_extDerivCLM_iff`:
+* {forward}`Orientation.hasLocallyFiniteMass_massRestrict_integrationCurrent_comp_extDerivCLM_iff`:
   the set current has locally finite boundary mass exactly when the set has locally finite
   perimeter in the ambient open set.
-* `Orientation.massMeasure_massRestrict_integrationCurrent_comp_extDerivCLM_eq_variationMeasure`:
-  the boundary mass measure equals the variation measure of the indicator on the ambient
-  open set. Both measures are zero by convention when locally finite perimeter fails there.
+* {forward}`Orientation.massMeasure_massRestrict_integrationCurrent_comp_extDerivCLM_eq_variationMeasure`:
+  the boundary mass measure equals the variation measure of the indicator on the ambient open set.
+  Both measures are zero by convention when locally finite perimeter fails there.
 
 ## References
 
-* H. Federer, *Geometric Measure Theory*, §§4.1.7 and 4.5.6.
-* F. Maggi, *Sets of Finite Perimeter and Geometric Variational Problems*, §12.1.
+* H. Federer, _Geometric Measure Theory_, §§4.1.7 and 4.5.6.
+* F. Maggi, _Sets of Finite Perimeter and Geometric Variational Problems_, §12.1.
 -/
 
 public noncomputable section
@@ -109,8 +112,8 @@ theorem massRestrict_integrationCurrent_comp_extDerivCLM_apply_curryLeft (hA : M
     (Fact.out : finrank ℝ E = k + 1).le, o.massRestrict_integrationCurrent_apply hA b hb,
     o.volumeFormL_apply_orthonormal b hb]
 
-/-- The mass of the boundary of the top-dimensional integration current restricted to `A` is
-the perimeter of `A` relative to the open set `Ω`. Either side may be infinite. -/
+/-- The mass of the boundary of the top-dimensional integration current restricted to {lean}`A` is
+the perimeter of {lean}`A` relative to the open set {lean}`Ω`. Either side may be infinite. -/
 @[simp]
 theorem mass_massRestrict_integrationCurrent_comp_extDerivCLM_eq_perimeter (hA : MeasurableSet A) :
     mass (massRestrict (o.integrationCurrent Ω) (hA.preimage measurable_subtypeVal) ∘L
@@ -180,9 +183,9 @@ theorem hasLocallyFiniteMass_massRestrict_integrationCurrent_comp_extDerivCLM_if
     exact ne_top_of_le_ne_top hUfin
       ((localMass_mono (f := T) (subset_inter hKΩ hKU)).trans hle)
 
-/-- The boundary current's mass measure is the variation measure of the indicator. Both are
-measures on `Ω` and are zero by convention when `A` fails to have locally finite perimeter
-in `Ω`. -/
+/-- The boundary current's mass measure is the variation measure of the indicator. Both are measures
+on {lean}`Ω` and are zero by convention when {lean}`A` fails to have locally finite perimeter in
+{lean}`Ω`. -/
 @[simp]
 theorem massMeasure_massRestrict_integrationCurrent_comp_extDerivCLM_eq_variationMeasure
     (hA : MeasurableSet A) :

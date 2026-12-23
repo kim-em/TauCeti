@@ -14,60 +14,71 @@ import Mathlib.MeasureTheory.Function.L2Space
 import TauCeti.Analysis.Distribution.Support
 import TauCeti.Analysis.Distribution.TestFunction.Basic
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pairing vector-valued distributions with vector-valued test functions
 
-Let `V` be a finite-dimensional complex inner product space. A distribution `T : 𝓓'(Ω, V)` is
-defined on *real* test functions. For a `V`-valued test function `g` it has the sesquilinear
-pairing
+Let $`V` be a finite-dimensional complex inner product space. A distribution
+$`T : \mathcal{D}'(\Omega, V)` is defined on _real_ test functions. For a $`V`-valued test function
+$`g` it has the sesquilinear pairing
 
-`⟪g, T⟫ = ∫ ⟪g x, T x⟫ dx`
+$`\langle g, T\rangle = \int \langle g(x), T(x)\rangle \, dx`
 
-(`Distribution.innerPairing T g`), conjugate-linear in `g` and complex-linear in `T`. In an
-orthonormal basis `(eᵢ)` of `V` it is `∑ᵢ ⟪eᵢ, T⟫ (conj ⟪eᵢ, g⟫)`, the sum of the complex-linear
-extensions (`Distribution.complexPairing`) of the scalar components `⟪eᵢ, T⟫` applied to the
-conjugated components of `g`. The definition uses the basis `stdOrthonormalBasis ℂ V`, but the
-pairing does not depend on it: it is additive in `g` and on the test functions `φ • v`, with `φ`
-real, it is
+({forward}`Distribution.innerPairing` applied to $`T` and $`g`), conjugate-linear in $`g` and
+complex-linear in $`T`. In an orthonormal basis $`(e_i)` of $`V` it is
+$`\sum_i \langle e_i, T\rangle(\operatorname{conj}(\langle e_i, g\rangle))`, the sum of the
+complex-linear extensions ({name}`Distribution.complexPairing`) of the scalar components
+$`\langle e_i, T\rangle` applied to the conjugated components of $`g`. The definition uses the basis
+$`\operatorname{stdOrthonormalBasis}(\mathbb{C}, V)`, but the pairing does not depend on it: it is
+additive in $`g` and on the test functions $`\varphi \cdot v`, with $`\varphi` real, it is
 
-`⟪φ • v, T⟫ = ⟪v, T φ⟫`
+$`\langle \varphi \cdot v, T\rangle = \langle v, T(\varphi)\rangle`
 
-(`Distribution.innerPairing_postcompCLM_toSpanSingleton`). Every `V`-valued test function is a
-finite sum of such test functions, its components in a real basis of `V` times the basis vectors,
-so for every real basis `(bᵢ)` of `V` the pairing is `∑ᵢ ⟪bᵢ, T (bᵢ* ∘ g)⟫`
-(`Distribution.innerPairing_eq_sum_basis`). For `V = ℂ` it is the complex-linear extension of `T`
-applied to `conj g` (`Distribution.innerPairing_eq_complexPairing`), and on the distribution of a
-locally integrable function `f` it is `∫ ⟪g x, f x⟫ dx` (`Distribution.innerPairing_ofFun`). It
-only depends on the values of `g` near the support of `T`
-(`Distribution.innerPairing_eq_zero_of_disjoint`).
+({forward}`Distribution.innerPairing_postcompCLM_toSpanSingleton`). Every $`V`-valued test function
+is a finite sum of such test functions, its components in a real basis of $`V` times the basis
+vectors, so for every real basis $`(b_i)` of $`V` the pairing is
+$`\sum_i \langle b_i, T(b_i^* \circ g)\rangle` ({forward}`Distribution.innerPairing_eq_sum_basis`).
+For $`V = \mathbb{C}` it is the complex-linear extension of $`T` applied to
+$`\operatorname{conj}(g)` ({forward}`Distribution.innerPairing_eq_complexPairing`), and on the
+distribution of a locally integrable function $`f` it is $`\int \langle g(x), f(x)\rangle \, dx`
+({forward}`Distribution.innerPairing_ofFun`). It only depends on the values of $`g` near the support
+of $`T` ({forward}`Distribution.innerPairing_eq_zero_of_disjoint`).
 
-This is the pairing through which an operator on vector-valued test functions acts on
-vector-valued distributions by transposition, for instance a pseudodifferential operator with a
-matrix-valued symbol: `⟪w, Op(a) T (φ)⟫ = ⟪Op(a)* (φ • w), T⟫`. For a continuous real-linear map
-`h` into `V`-valued test functions, the pairings `φ ↦ ⟪h φ, T⟫` form a distribution that depends
-continuously on `T` (`Distribution.innerPairingCLM`); conversely a complex-valued distribution
-`T` and a vector `w` give the vector-valued distribution `φ ↦ T φ • w`
-(`Distribution.smulRightCLM`).
+This is the pairing through which an operator on vector-valued test functions acts on vector-valued
+distributions by transposition, for instance a pseudodifferential operator with a matrix-valued
+symbol:
+$`\langle w, \operatorname{Op}(a) T(\varphi)\rangle = \langle \operatorname{Op}(a)^* (\varphi \cdot w), T\rangle`.
+For a continuous real-linear map $`h` into $`V`-valued test functions, the pairings
+$`\varphi \mapsto \langle h(\varphi), T\rangle` form a distribution that depends continuously on
+$`T` ({forward}`Distribution.innerPairingCLM`); conversely a complex-valued distribution $`T` and a
+vector $`w` give the vector-valued distribution $`\varphi \mapsto T \varphi \cdot w`
+({forward}`Distribution.smulRightCLM`).
 
 ## Main declarations
 
-* `Distribution.innerPairing`: the pairing `⟪g, T⟫` of a `V`-valued distribution with a `V`-valued
-  test function.
-* `Distribution.innerPairingCLM`: for a continuous real-linear map `h` into `V`-valued test
-  functions, the distribution `φ ↦ ⟪h φ, T⟫`, as a continuous complex-linear function of `T`.
-* `Distribution.smulRightCLM`: the distribution `φ ↦ T φ • w` of a complex-valued distribution
-  `T`, as a continuous complex-linear function of `T`.
-* `Distribution.innerPairing_postcompCLM_toSpanSingleton`: its value on `φ • v`, and
-  `Distribution.innerPairing_eq_sum_basis`: its formula in an arbitrary real basis of `V`.
-* `Distribution.innerPairing_mapCLM`: a complex-linear map `K` of the values moves to the test
-  function as its adjoint, `⟪g, K ∘ T⟫ = ⟪K† ∘ g, T⟫`.
-* `Distribution.innerPairing_smulLeftCLM`: multiplication by a smooth real function `h` moves to
-  the test function, `⟪g, h T⟫ = ⟪h g, T⟫`.
-* `Distribution.innerPairing_eq_complexPairing`: for `V = ℂ` it is `T.complexPairing (conj g)`.
-* `Distribution.innerPairing_ofFun`: on a locally integrable function it is an integral.
-* `Distribution.innerPairing_eq_zero_of_disjoint`: it vanishes on test functions supported away
-  from the support of `T`.
+* {forward}`Distribution.innerPairing`: the pairing $`\langle g, T\rangle` of a $`V`-valued
+  distribution with a $`V`-valued test function.
+* {forward}`Distribution.innerPairingCLM`: for a continuous real-linear map $`h` into $`V`-valued
+  test functions, the distribution $`\varphi \mapsto \langle h(\varphi), T\rangle`, as a continuous
+  complex-linear function of $`T`.
+* {forward}`Distribution.smulRightCLM`: the distribution $`\varphi \mapsto T \varphi \cdot w` of a
+  complex-valued distribution $`T`, as a continuous complex-linear function of $`T`.
+* {forward}`Distribution.innerPairing_postcompCLM_toSpanSingleton`: its value on $`\varphi \cdot v`,
+  and {forward}`Distribution.innerPairing_eq_sum_basis`: its formula in an arbitrary real basis of
+  $`V`.
+* {forward}`Distribution.innerPairing_mapCLM`: a complex-linear map $`K` of the values moves to the
+  test function as its adjoint,
+  $`\langle g, K \circ T\rangle = \langle K^\dagger \circ g, T\rangle`.
+* {forward}`Distribution.innerPairing_smulLeftCLM`: multiplication by a smooth real function $`h`
+  moves to the test function, $`\langle g, h T\rangle = \langle h g, T\rangle`.
+* {forward}`Distribution.innerPairing_eq_complexPairing`: for $`V = \mathbb{C}` it is
+  {name}`Distribution.complexPairing` of $`T` applied to $`\operatorname{conj}(g)`.
+* {forward}`Distribution.innerPairing_ofFun`: on a locally integrable function it is an integral.
+* {forward}`Distribution.innerPairing_eq_zero_of_disjoint`: it vanishes on test functions supported
+  away from the support of $`T`.
 -/
 
 public section
@@ -82,7 +93,8 @@ namespace Distribution
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {Ω : Opens E} {n : ℕ∞}
   {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [FiniteDimensional ℂ V]
 
-/-- The real-linear functional `v ↦ ⟪v, e⟫`, the conjugate of the coordinate `⟪e, v⟫`. -/
+/-- The real-linear functional $`v \mapsto \langle v, e\rangle`, the conjugate of the coordinate
+$`\langle e, v\rangle`. -/
 private def conjInner (e : V) : V →L[ℝ] ℂ :=
   conjCLE.toContinuousLinearMap ∘L (innerSL ℂ e).restrictScalars ℝ
 
@@ -90,7 +102,8 @@ omit [FiniteDimensional ℂ V] in
 private theorem conjInner_apply (e v : V) : conjInner e v = ⟪v, e⟫_ℂ := by
   simp [conjInner, inner_conj_symm]
 
-/-- The component `⟪e, T⟫` of a `V`-valued distribution, a complex-valued distribution. -/
+/-- The component $`\langle e, T\rangle` of a {lean}`V`-valued distribution, a complex-valued
+distribution. -/
 private abbrev innerComponent (e : V) (T : 𝓓'^{n}(Ω, V)) : 𝓓'^{n}(Ω, ℂ) :=
   mapCLM ((innerSL ℂ e).restrictScalars ℝ) T
 
@@ -99,12 +112,14 @@ private theorem innerComponent_apply (e : V) (T : 𝓓'^{n}(Ω, V)) (φ : 𝓓^{
     innerComponent e T φ = ⟪e, T φ⟫_ℂ := by
   simp [innerComponent]
 
-/-- The **pairing** `⟪g, T⟫ = ∫ ⟪g x, T x⟫ dx` of a distribution `T` with values in a
-finite-dimensional complex inner product space `V` with a `V`-valued test function `g`. It is
-defined as `∑ᵢ ⟪eᵢ, T⟫ (conj ⟪eᵢ, g⟫)` in the orthonormal basis `stdOrthonormalBasis ℂ V`, where
-the scalar distributions `⟪eᵢ, T⟫` act on complex test functions by `Distribution.complexPairing`;
-it does not depend on the basis, see `Distribution.innerPairing_postcompCLM_toSpanSingleton`. It is
-conjugate-linear in `g` and complex-linear in `T`. -/
+/-- The *pairing* $`\langle g, T\rangle = \int \langle g(x), T(x)\rangle \, dx` of a distribution
+{lean}`T` with values in a finite-dimensional complex inner product space {lean}`V` with a
+{lean}`V`-valued test function {lean}`g`. It is defined as
+$`\sum_i \langle e_i, T\rangle(\operatorname{conj}(\langle e_i, g\rangle))` in the orthonormal basis
+{lean}`stdOrthonormalBasis ℂ V`, where the scalar distributions $`\langle e_i, T\rangle` act on
+complex test functions by {name}`Distribution.complexPairing`; it does not depend on the basis, see
+{forward}`Distribution.innerPairing_postcompCLM_toSpanSingleton`. It is conjugate-linear in
+{lean}`g` and complex-linear in {lean}`T`. -/
 def innerPairing (T : 𝓓'^{n}(Ω, V)) (g : 𝓓^{n}(Ω, V)) : ℂ :=
   ∑ i, (innerComponent (stdOrthonormalBasis ℂ V i) T).complexPairing
     (postcompCLM (𝕜 := ℝ) (conjInner (stdOrthonormalBasis ℂ V i)) g)
@@ -185,10 +200,11 @@ theorem continuous_innerPairing (T : 𝓓'^{n}(Ω, V)) : Continuous T.innerPairi
   continuous_finsetSum _ fun _ _ ↦ (ContinuousLinearMap.continuous _).comp
     (postcompCLM (𝕜 := ℝ) _).continuous
 
-/-- **The pairing on `φ • v`.** For a real test function `φ` and a vector `v`, the pairing of `T`
-with the test function `x ↦ φ x • v` is `⟪v, T φ⟫`. Since every `V`-valued test function is a
-finite sum of such test functions and of their multiples by `i`, this and the conjugate linearity
-determine the pairing; in particular it does not depend on the basis used to define it. -/
+/-- *The pairing on $`\varphi \cdot v`.* For a real test function {lean}`φ` and a vector {lean}`v`,
+the pairing of {lean}`T` with the test function $`x \mapsto \varphi x \cdot v` is
+$`\langle v, T(\varphi)\rangle`. Since every {lean}`V`-valued test function is a finite sum of such
+test functions and of their multiples by $`i`, this and the conjugate linearity determine the
+pairing; in particular it does not depend on the basis used to define it. -/
 @[simp]
 theorem innerPairing_postcompCLM_toSpanSingleton (T : 𝓓'^{n}(Ω, V)) (v : V)
     (φ : 𝓓^{n}(Ω, ℝ)) :
@@ -203,18 +219,20 @@ theorem innerPairing_postcompCLM_toSpanSingleton (T : 𝓓'^{n}(Ω, V)) (v : V)
     smul_eq_mul]
   exact (stdOrthonormalBasis ℂ V).sum_inner_mul_inner v (T φ)
 
-/-- **The pairing in a basis.** For every real basis `(bᵢ)` of `V`, the pairing of `T` with `g` is
-`∑ᵢ ⟪bᵢ, T (bᵢ* ∘ g)⟫`, where `bᵢ* ∘ g` are the real components of `g`. In particular the pairing
-does not depend on the orthonormal basis used to define it. -/
+/-- *The pairing in a basis.* For every real basis $`(b_i)` of {lean}`V`, the pairing of {lean}`T`
+with {lean}`g` is $`\sum_i \langle b_i, T(b_i^* \circ g)\rangle`, where $`b_i^* \circ g` are the
+real components of {lean}`g`. In particular the pairing does not depend on the orthonormal basis
+used to define it. -/
 theorem innerPairing_eq_sum_basis {ι : Type*} [Fintype ι] (b : Module.Basis ι ℝ V)
     (T : 𝓓'^{n}(Ω, V)) (g : 𝓓^{n}(Ω, V)) :
     T.innerPairing g = ∑ i, ⟪b i, T (postcompCLM (b.coord i).toContinuousLinearMap g)⟫_ℂ := by
   conv_lhs => rw [← sum_postcompCLM_toSpanSingleton_coord b g]
   simp only [innerPairing_sum_right, innerPairing_postcompCLM_toSpanSingleton]
 
-/-- **Maps of the values move to the test function as their adjoints.** For a complex-linear map
-`K : V →L[ℂ] V'` between finite-dimensional complex inner product spaces, the pairing of the
-`V'`-valued distribution `K ∘ T` with `g` is the pairing of `T` with `K† ∘ g`. -/
+/-- *Maps of the values move to the test function as their adjoints.* For a complex-linear map
+{lean}`K : V →L[ℂ] V'` between finite-dimensional complex inner product spaces, the pairing of the
+{lean}`V'`-valued distribution $`K \circ T` with {lean}`g` is the pairing of {lean}`T` with
+$`K^\dagger \circ g`. -/
 theorem innerPairing_mapCLM {V' : Type*} [NormedAddCommGroup V'] [InnerProductSpace ℂ V']
     [FiniteDimensional ℂ V'] (K : V →L[ℂ] V') (T : 𝓓'^{n}(Ω, V)) (g : 𝓓^{n}(Ω, V')) :
     (mapCLM (K.restrictScalars ℝ) T).innerPairing g =
@@ -232,8 +250,9 @@ theorem innerPairing_mapCLM {V' : Type*} [NormedAddCommGroup V'] [InnerProductSp
   simp only [innerPairing_sum_right, map_sum, hK, innerPairing_postcompCLM_toSpanSingleton,
     mapCLM_apply, ContinuousLinearMap.coe_restrictScalars', ContinuousLinearMap.adjoint_inner_left]
 
-/-- **Multiplication by a smooth function moves to the test function.** For a real `C^n` function
-`h`, the pairing of the product `h T` with `g` is the pairing of `T` with `h g`. -/
+/-- *Multiplication by a smooth function moves to the test function.* For a real $`C^n` function
+{lean}`h`, the pairing of the product $`h T` with {lean}`g` is the pairing of {lean}`T` with $`h g`.
+-/
 theorem innerPairing_smulLeftCLM {h : E → ℝ} (hh : ContDiff ℝ n h) (T : 𝓓'^{n}(Ω, V))
     (g : 𝓓^{n}(Ω, V)) :
     (smulLeftCLM Ω V n h T).innerPairing g =
@@ -246,8 +265,8 @@ theorem innerPairing_smulLeftCLM {h : E → ℝ} (hh : ContDiff ℝ n h) (T : �
   ext x
   simp [hh]
 
-/-- For complex-valued distributions the pairing is the complex-linear extension of `T` applied to
-the conjugate of the test function. -/
+/-- For complex-valued distributions the pairing is the complex-linear extension of {lean}`T`
+applied to the conjugate of the test function. -/
 theorem innerPairing_eq_complexPairing (T : 𝓓'^{n}(Ω, ℂ)) (g : 𝓓^{n}(Ω, ℂ)) :
     T.innerPairing g =
       T.complexPairing (postcompCLM (𝕜 := ℝ) conjCLE.toContinuousLinearMap g) := by
@@ -273,8 +292,8 @@ theorem innerPairing_eq_complexPairing (T : 𝓓'^{n}(Ω, ℂ)) (g : 𝓓^{n}(Ω
     innerPairing_postcompCLM_toSpanSingleton, conj_I, smul_eq_mul]
   simp [RCLike.inner_apply, sub_eq_add_neg]
 
-/-- The distribution `φ ↦ ⟪h φ, T⟫` as a continuous real-linear function of `T`, assembled from the
-real and imaginary parts of the components of `h φ`. -/
+/-- The distribution $`\varphi \mapsto \langle h(\varphi), T\rangle` as a continuous real-linear
+function of $`T`, assembled from the real and imaginary parts of the components of $`h \varphi`. -/
 private def innerPairingRealCLM (h : 𝓓^{n}(Ω, ℝ) →L[ℝ] 𝓓^{n}(Ω, V)) :
     𝓓'^{n}(Ω, V) →L[ℝ] 𝓓'^{n}(Ω, ℂ) :=
   ∑ i, (mapCLM ((innerSL ℂ (stdOrthonormalBasis ℂ V i)).restrictScalars ℝ) ∘L
@@ -293,9 +312,10 @@ private theorem innerPairingRealCLM_apply (h : 𝓓^{n}(Ω, ℝ) →L[ℝ] 𝓓^
   -- match.
   rfl
 
-/-- **The distribution `φ ↦ ⟪h φ, T⟫`.** For a continuous real-linear map `h` from real to
-`V`-valued test functions, the pairings `φ ↦ ⟪h φ, T⟫` of `T` form a complex-valued distribution,
-which depends continuously and complex-linearly on `T` (`Distribution.innerPairingCLM_apply`).
+/-- *The distribution $`\varphi \mapsto \langle h(\varphi), T\rangle`.* For a continuous real-linear
+map {lean}`h` from real to {lean}`V`-valued test functions, the pairings
+$`\varphi \mapsto \langle h(\varphi), T\rangle` of $`T` form a complex-valued distribution, which
+depends continuously and complex-linearly on $`T` ({forward}`Distribution.innerPairingCLM_apply`).
 This is how operators defined on distributions by transposition are assembled. -/
 def innerPairingCLM (h : 𝓓^{n}(Ω, ℝ) →L[ℝ] 𝓓^{n}(Ω, V)) : 𝓓'^{n}(Ω, V) →L[ℂ] 𝓓'^{n}(Ω, ℂ) where
   toFun := innerPairingRealCLM h
@@ -314,11 +334,12 @@ section smulRightCLM
 
 variable {W : Type*} [NormedAddCommGroup W] [NormedSpace ℂ W]
 
-/-- **The distribution `φ ↦ T φ • w`.** For a vector `w`, a complex-valued distribution `T` gives
-the `W`-valued distribution `φ ↦ T φ • w`, which depends continuously and complex-linearly on `T`.
-It is `Distribution.mapCLM` of `ContinuousLinearMap.toSpanSingleton ℂ w`, which Mathlib bundles only
-as a real-linear map. Together with `Distribution.innerPairingCLM` it assembles operators defined on
-vector-valued distributions by transposition from their coordinates. -/
+/-- *The distribution $`\varphi \mapsto T \varphi \cdot w`.* For a vector {lean}`w`, a
+complex-valued distribution $`T` gives the {lean}`W`-valued distribution
+$`\varphi \mapsto T \varphi \cdot w`, which depends continuously and complex-linearly on $`T`. It is
+{name}`Distribution.mapCLM` of {lean}`ContinuousLinearMap.toSpanSingleton ℂ w`, which Mathlib
+bundles only as a real-linear map. Together with {name}`Distribution.innerPairingCLM` it assembles
+operators defined on vector-valued distributions by transposition from their coordinates. -/
 def smulRightCLM (w : W) : 𝓓'^{n}(Ω, ℂ) →L[ℂ] 𝓓'^{n}(Ω, W) where
   toFun := mapCLM ((ContinuousLinearMap.toSpanSingleton ℂ w).restrictScalars ℝ)
   map_add' := map_add _
@@ -334,8 +355,9 @@ theorem smulRightCLM_apply (w : W) (T : 𝓓'^{n}(Ω, ℂ)) (φ : 𝓓^{n}(Ω, �
 
 end smulRightCLM
 
-/-- **The pairing with a function.** On the distribution of a function `f` locally integrable on
-`Ω`, the pairing with a test function `g` is `∫ ⟪g x, f x⟫ dμ(x)`. -/
+/-- *The pairing with a function.* On the distribution of a function {lean}`f` locally integrable on
+{lean}`Ω`, the pairing with a test function {lean}`g` is
+$`\int \langle g(x), f(x)\rangle \, d\mu(x)`. -/
 theorem innerPairing_ofFun [MeasurableSpace E] [OpensMeasurableSpace E] {f : E → V} {μ : Measure E}
     (hf : LocallyIntegrableOn f Ω μ) (g : 𝓓^{n}(Ω, V)) :
     (ofFun Ω f μ n).innerPairing g = ∫ x, ⟪g x, f x⟫_ℂ ∂μ := by
@@ -364,8 +386,8 @@ theorem innerPairing_ofFun [MeasurableSpace E] [OpensMeasurableSpace E] {f : E �
   simp only [postcompCLM_apply, Function.comp_apply, conjInner_apply]
   exact b.sum_inner_mul_inner (g x) (f x)
 
-/-- **The pairing only sees the support of `T`.** If the support of the test function `g` is
-disjoint from the support of `T`, the pairing vanishes. -/
+/-- *The pairing only sees the support of {lean}`T`.* If the support of the test function {lean}`g`
+is disjoint from the support of {lean}`T`, the pairing vanishes. -/
 theorem innerPairing_eq_zero_of_disjoint (T : 𝓓'^{n}(Ω, V)) {g : 𝓓^{n}(Ω, V)}
     (h : Disjoint (tsupport g) (dsupport T)) : T.innerPairing g = 0 := by
   refine Finset.sum_eq_zero fun i _ ↦ ?_

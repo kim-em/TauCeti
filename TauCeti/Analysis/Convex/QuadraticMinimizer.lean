@@ -10,17 +10,22 @@ public import Mathlib.LinearAlgebra.QuadraticForm.Basic
 public import Mathlib.Order.Filter.Extr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniqueness of the minimum point of a positive definite quadratic map on a convex set
 
-Over a linearly ordered field `𝕜`, a positive definite quadratic map `Q : W → 𝕜` has at most one
-minimum point on a convex set (`QuadraticMap.PosDef.subsingleton_isMinOn`). No norm or topology is
-involved: at the midpoint `m` of two minimum points `a` and `b`, the parallelogram identity gives
-`Q m = (Q a + Q b) / 2 - Q (a - b) / 4`.
+Over a linearly ordered field $`\mathbb{k}`, a positive definite quadratic map
+$`Q : W \to \mathbb{k}` has at most one minimum point on a convex set
+({forward}`QuadraticMap.PosDef.subsingleton_isMinOn`). No norm or topology is involved: at the
+midpoint $`m` of two minimum points $`a` and $`b`, the parallelogram identity gives
+$`Q(m) = (Q(a) + Q(b)) / 2 - Q(a - b) / 4`.
 
-For a torus moment map `μ` and the norm square `ν ↦ ⟨ν, K ν⟩` on `𝔤*`, this makes the closest
-point to the origin of a convex hull of fixed-point values unique.
+For a torus moment map $`\mu` and the norm square $`\nu \mapsto \langle\nu, K \nu\rangle` on
+$`\mathfrak{g}^*`, this makes the closest point to the origin of a convex hull of fixed-point values
+unique.
 -/
 
 public section
@@ -29,10 +34,10 @@ open Set
 
 namespace QuadraticMap.PosDef
 
-/-- **A positive definite quadratic map has at most one minimum point on a convex set.** For a
-positive definite quadratic map `Q : W → 𝕜` over a linearly ordered field and a convex set
-`C ⊆ W`, `Q` has at most one minimum point on `C`: at the midpoint `m` of two minimum points `a`
-and `b`, `Q m = (Q a + Q b) / 2 - Q (a - b) / 4`. -/
+/-- *A positive definite quadratic map has at most one minimum point on a convex set.* For a
+positive definite quadratic map $`Q : W \to \mathbb{k}` over a linearly ordered field and a convex
+set $`C \subseteq W`, {lean}`Q` has at most one minimum point on {lean}`C`: at the midpoint $`m` of
+two minimum points $`a` and $`b`, $`Q(m) = (Q(a) + Q(b)) / 2 - Q(a - b) / 4`. -/
 theorem subsingleton_isMinOn {𝕜 W : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
     [AddCommGroup W] [Module 𝕜 W] {Q : QuadraticMap 𝕜 W 𝕜} (hQ : Q.PosDef) {C : Set W}
     (hC : Convex 𝕜 C) : {a ∈ C | IsMinOn Q C a}.Subsingleton := by

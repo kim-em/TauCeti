@@ -17,70 +17,77 @@ import TauCeti.Analysis.Convex.NormalCone
 import TauCeti.Analysis.Convex.Subdifferential.Sum.Basic
 import TauCeti.Analysis.InnerProductSpace.Adjoint.Functional
 import TauCeti.Analysis.Normed.Module.Annihilator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The subdifferential sum and chain rules under the relative-interior qualification
 
-Let `E` be a finite-dimensional real normed space and let `f g : E → EReal` have convex real
-epigraphs. If the relative interiors `intrinsicInterior ℝ` of their effective domains
-`{x | f x ≠ ⊤}` and `{x | g x ≠ ⊤}` meet, then `∂(f + g)(x) = ∂f(x) + ∂g(x)` at every `x`, both
-for the evaluation pairing with `StrongDual ℝ E` and, on an inner product space, for the inner
-product. No lower semicontinuity is needed, and no hypothesis on the value `⊥`: if `f` takes the
-value `⊥` somewhere, then so does `f + g`, so `∂f` and `∂(f + g)` are empty at every point and
-both sides are empty (likewise for `g`).
+Let $`E` be a finite-dimensional real normed space and let $`f, g : E \to \operatorname{EReal}` have
+convex real epigraphs. If the relative interiors $`\operatorname{intrinsicInterior}(\mathbb{R})` of
+their effective domains $`\{x \mid f(x) \ne \top\}` and $`\{x \mid g(x) \ne \top\}` meet, then
+$`\partial(f + g)(x) = \partial f(x) + \partial g(x)` at every $`x`, both for the evaluation pairing
+with the {name}`StrongDual` of $`E` over $`\mathbb{R}` and, on an inner product space, for the inner
+product. No lower semicontinuity is needed, and no hypothesis on the value $`\bot`: if $`f` takes
+the value $`\bot` somewhere, then so does $`f + g`, so $`\partial f` and $`\partial(f + g)` are
+empty at every point and both sides are empty (likewise for $`g`).
 
-The inclusion `⊇` holds for all functions (`TauCeti.subdifferential_add_subdifferential_subset`).
-For `⊆` the relative-interior rule is reduced to the continuity rule
-`TauCeti.subdifferential_add_of_continuousAt`. Fix `x` in both domains and a point `x₀` of both
-relative interiors, let `V_f` and `V_g` be the directions of the affine spans of the domains, and
-fix continuous linear projections `P_f`, `P_g` onto them. The functions
-`F y = f (x + P_f (y - x))` and `G y = g (x + P_g (y - x))` are convex, agree with `f` and `g` on
-`x + V_f` and `x + V_g`, and are continuous at `x₀`, since a convex function is continuous,
-relative to the affine span of its domain, on the relative interior. As `f` is `⊤` off `x + V_f`
-and `g` off `x + V_g`, `f + g` is the sum of `F + G` and the indicator of `x + (V_f ⊓ V_g)`. Two
-applications of the continuity rule split a subgradient of `f + g` at `x` into subgradients of
-`F`, of `G` and of the indicator; the last vanishes on `V_f ⊓ V_g`, hence is a sum of functionals
-vanishing on `V_f` and on `V_g`, which are absorbed into the subgradients of `F` and `G` to give
-subgradients of `f` and `g`.
+The inclusion $`\supseteq` holds for all functions
+({name}`TauCeti.subdifferential_add_subdifferential_subset`). For $`\subseteq` the relative-interior
+rule is reduced to the continuity rule {name}`TauCeti.subdifferential_add_of_continuousAt`. Fix $`x`
+in both domains and a point $`x_0` of both relative interiors, let $`V_f` and $`V_g` be the
+directions of the affine spans of the domains, and fix continuous linear projections $`P_f`, $`P_g`
+onto them. The functions $`F y = f (x + P_f (y - x))` and $`G y = g (x + P_g (y - x))` are convex,
+agree with $`f` and $`g` on $`x + V_f` and $`x + V_g`, and are continuous at $`x_0`, since a convex
+function is continuous, relative to the affine span of its domain, on the relative interior. As $`f`
+is $`\top` off $`x + V_f` and $`g` off $`x + V_g`, $`f + g` is the sum of $`F + G` and the indicator
+of $`x + (V_f \sqcap V_g)`. Two applications of the continuity rule split a subgradient of $`f + g`
+at $`x` into subgradients of $`F`, of $`G` and of the indicator; the last vanishes on
+$`V_f \sqcap V_g`, hence is a sum of functionals vanishing on $`V_f` and on $`V_g`, which are
+absorbed into the subgradients of $`F` and $`G` to give subgradients of $`f` and $`g`.
 
-For a continuous linear map `A : E →L[ℝ] F` between finite-dimensional real normed spaces, the
-same qualification for the pair `f`, `g ∘ A`, a point `x₀` of the relative interior of the domain
-of `f` with `A x₀` in the relative interior of the domain of `g`, gives
-`∂(f + g ∘ A)(x) = ∂f(x) + {u ∘ A | u ∈ ∂g(A x)}`; with `f = 0` this is the chain rule
-`∂(g ∘ A)(x) = {u ∘ A | u ∈ ∂g(A x)}` when the range of `A` meets the relative interior of the
-domain of `g`. On inner product spaces `u ∘ A` becomes the adjoint `A† u`. Again there is no
-hypothesis on the value `⊥`: a function with convex real epigraph that takes the value `⊥` is `⊥`
-on the relative interior of its domain, so then `f + g ∘ A` takes the value `⊥` at `x₀`. The
-rule is the sum rule on `E × F` for the indicator of the graph of `A` and the separable function
-`(y, z) ↦ f y + g z`: the graph is a subspace, so it is its own relative interior, and the
-relative interior of the product of the domains is the product of their relative interiors. A
-subgradient `ξ` of `f + g ∘ A` at `x` gives the subgradient `ξ ∘ Prod.fst` of their sum at
-`(x, A x)`, the sum rule splits it into a functional vanishing on the graph and a subgradient of
-the separable function, and evaluating on the graph gives `ξ = ξ₁ + u ∘ A` with `ξ₁ ∈ ∂f(x)` and
-`u ∈ ∂g(A x)`.
+For a continuous linear map $`A` from $`E` to $`F` between finite-dimensional real normed spaces,
+the same qualification for the pair $`f`, $`g \circ A`, a point $`x_0` of the relative interior of
+the domain of $`f` with $`A x_0` in the relative interior of the domain of $`g`, gives
+$`\partial(f + g \circ A)(x) = \partial f(x) + \{u \circ A \mid u \in \partial g(A(x))\}`; with
+$`f = 0` this is the chain rule
+$`\partial(g \circ A)(x) = \{u \circ A \mid u \in \partial g(A(x))\}` when the range of $`A` meets
+the relative interior of the domain of $`g`. On inner product spaces $`u \circ A` becomes the
+adjoint $`A^\dagger(u)`. Again there is no hypothesis on the value $`\bot`: a function with convex
+real epigraph that takes the value $`\bot` is $`\bot` on the relative interior of its domain, so
+then $`f + g \circ A` takes the value $`\bot` at $`x_0`. The rule is the sum rule on $`E \times F`
+for the indicator of the graph of $`A` and the separable function $`(y, z) \mapsto f y + g z`: the
+graph is a subspace, so it is its own relative interior, and the relative interior of the product of
+the domains is the product of their relative interiors. A subgradient $`\xi` of $`f + g \circ A` at
+$`x` gives the subgradient {forward_lean}`ξ ∘ Prod.fst` of their sum at $`(x, A(x))`, the sum rule
+splits it into a functional vanishing on the graph and a subgradient of the separable function, and
+evaluating on the graph gives $`\xi = \xi_1 + u \circ A` with $`\xi_1 \in \partial f(x)` and
+$`u \in \partial g(A x)`.
 
 ## Main results
 
-* `TauCeti.subdifferential_topDualPairing_flip_add_of_intrinsicInterior`: the sum rule for the
-  evaluation pairing.
-* `TauCeti.subdifferential_add_of_intrinsicInterior`: the sum rule for the inner product.
-* `TauCeti.subdifferential_topDualPairing_flip_add_comp_of_intrinsicInterior` and
-  `TauCeti.subdifferential_add_comp_of_intrinsicInterior`: the rule for `f + g ∘ A`.
-* `TauCeti.subdifferential_topDualPairing_flip_comp_of_intrinsicInterior` and
-  `TauCeti.subdifferential_comp_of_intrinsicInterior`: the chain rule for a linear map.
+* {forward}`TauCeti.subdifferential_topDualPairing_flip_add_of_intrinsicInterior`: the sum rule for
+  the evaluation pairing.
+* {forward}`TauCeti.subdifferential_add_of_intrinsicInterior`: the sum rule for the inner product.
+* {forward}`TauCeti.subdifferential_topDualPairing_flip_add_comp_of_intrinsicInterior` and
+  {forward}`TauCeti.subdifferential_add_comp_of_intrinsicInterior`: the rule for $`f + g \circ A`.
+* {forward}`TauCeti.subdifferential_topDualPairing_flip_comp_of_intrinsicInterior` and
+  {forward}`TauCeti.subdifferential_comp_of_intrinsicInterior`: the chain rule for a linear map.
 
 ## References
 
-* J.-B. Hiriart-Urruty and C. Lemaréchal, *Convex Analysis and Minimization Algorithms II*,
+* J.-B. Hiriart-Urruty and C. Lemaréchal, _Convex Analysis and Minimization Algorithms II_,
   Grundlehren 306, Springer, 1993, Chapter X, Theorem 2.3.2, p. 62 (stated for the conjugate of a
   sum, from which the rule follows by Fenchel–Young).
-* J.-B. Hiriart-Urruty and C. Lemaréchal, *Convex Analysis and Minimization Algorithms II*,
+* J.-B. Hiriart-Urruty and C. Lemaréchal, _Convex Analysis and Minimization Algorithms II_,
   Grundlehren 306, Springer, 1993, Chapter X, Theorem 2.2.3, p. 58 (stated for the conjugate of
-  `g ∘ A`).
-* R. T. Rockafellar, *Convex Analysis*, Princeton University Press, 1970, Theorems 23.8 and 23.9.
+  $`g \circ A`).
+* R. T. Rockafellar, _Convex Analysis_, Princeton University Press, 1970, Theorems 23.8 and 23.9.
 
-The proof is adapted from `CKMA/Analysis/Convex/Duality/SumIntrinsic.lean` of B. Braams,
-`lean-CKMA` (<https://github.com/bjbraams/lean-CKMA>).
+The proof is adapted from
+[CKMA/Analysis/Convex/Duality/SumIntrinsic.lean](https://github.com/bjbraams/lean-CKMA/blob/main/CKMA/Analysis/Convex/Duality/SumIntrinsic.lean)
+of B. Braams, lean-CKMA ({url}`https://github.com/bjbraams/lean-CKMA`).
 -/
 
 public section
@@ -94,8 +101,9 @@ section Normed
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- If `f` is `⊤` off `x + V` and `A` fixes `x + V` pointwise, then a subgradient of `f ∘ A` at
-`x` plus a functional vanishing on `V` is a subgradient of `f` at `x`. -/
+/-- If {lean}`f` is $`\top` off $`x + V` and {lean}`A` fixes $`x + V` pointwise, then a subgradient
+of $`f \circ A` at {lean}`x` plus a functional vanishing on {lean}`V` is a subgradient of {lean}`f`
+at {lean}`x`. -/
 private lemma add_mem_subdifferential_of_comp {f : E → EReal} {x : E} {V : Submodule ℝ E}
     (hV : ∀ y, f y ≠ ⊤ → y - x ∈ V) {A : E → E} (hA : ∀ y, y - x ∈ V → A y = y)
     {α ν : StrongDual ℝ E} (hα : α ∈ subdifferential (topDualPairing ℝ E).flip (f ∘ A) x)
@@ -115,8 +123,9 @@ private lemma add_mem_subdifferential_of_comp {f : E → EReal} {x : E} {V : Sub
     hν _ hyV, add_zero] at h ⊢
   exact h
 
-/-- If `F` and `G` never take the value `⊥` and agree with `f` and `g` on `x + V` and `x + W`, and
-`f` and `g` are `⊤` off these, then `f + g` is `F + G` plus the indicator of `x + (V ⊓ W)`. -/
+/-- If {lean}`F` and {lean}`G` never take the value $`\bot` and agree with {lean}`f` and {lean}`g`
+on $`x + V` and $`x + W`, and {lean}`f` and {lean}`g` are $`\top` off these, then $`f + g` is
+$`F + G` plus the indicator of $`x + (V \sqcap W)`. -/
 private lemma add_eq_constraintIndicator_add {f g F G : E → EReal} {x : E} {V W : Submodule ℝ E}
     (hFb : ∀ y, F y ≠ ⊥) (hGb : ∀ y, G y ≠ ⊥)
     (hV : ∀ y, f y ≠ ⊤ → y - x ∈ V) (hW : ∀ y, g y ≠ ⊤ → y - x ∈ W)
@@ -135,7 +144,7 @@ private lemma add_eq_constraintIndicator_add {f g F G : E → EReal} {x : E} {V 
   · rw [not_imp_comm.1 (hV y) hyf, EReal.top_add_of_ne_bot (hbg y)]
   · rw [not_imp_comm.1 (hW y) hyg, EReal.add_top_of_ne_bot (hbf y)]
 
-/-- The affine retraction along `p` fixes `x + V`, where `V` is the direction of the
+/-- The affine retraction along {lean}`p` fixes $`x + V`, where $`V` is the direction of the
 affine span of the effective domain. -/
 private lemma localization_eq {f : E → EReal} {x y : E}
     (p : E →L[ℝ] (affineSpan ℝ {y | f y ≠ ⊤}).direction)
@@ -229,10 +238,10 @@ private lemma mem_add_subdifferential_of_intrinsicInterior {f g : E → EReal}
     add_mem_subdifferential_of_comp hVg (fun y hy ↦ localization_eq pg hpg hy) hα₂ hνg,
     (add_add_add_comm _ _ _ _).trans (add_comm _ _)⟩
 
-/-- **The sum rule under the relative-interior qualification**, for the evaluation pairing. Let
-`f g : E → EReal` have convex real epigraphs on a finite-dimensional real normed space. If the
-relative interiors of their effective domains meet, then at every `x` the subdifferential of
-`f + g` is the sum of the subdifferentials of `f` and `g`. -/
+/-- *The sum rule under the relative-interior qualification*, for the evaluation pairing. Let
+$`f, g : E \to \operatorname{EReal}` have convex real epigraphs on a finite-dimensional real normed
+space. If the relative interiors of their effective domains meet, then at every {lean}`x` the
+subdifferential of $`f + g` is the sum of the subdifferentials of {lean}`f` and {lean}`g`. -/
 theorem subdifferential_topDualPairing_flip_add_of_intrinsicInterior {f g : E → EReal}
     (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2}) (hg : Convex ℝ {p : E × ℝ | g p.1 ≤ p.2})
     (hri : (intrinsicInterior ℝ {x | f x ≠ ⊤} ∩ intrinsicInterior ℝ {x | g x ≠ ⊤}).Nonempty)
@@ -258,8 +267,8 @@ section Comp
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
 
-/-- The nontrivial inclusion of the rule for `f + g ∘ A` when `f` and `g` never take the value
-`⊥`. -/
+/-- The nontrivial inclusion of the rule for $`f + g \circ A` when {lean}`f` and {lean}`g` never
+take the value $`\bot`. -/
 private lemma mem_add_comp_subdifferential_of_intrinsicInterior {f : E → EReal} {g : F → EReal}
     (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2}) (hg : Convex ℝ {p : F × ℝ | g p.1 ≤ p.2})
     (hbf : ∀ x, f x ≠ ⊥) (hbg : ∀ y, g y ≠ ⊥) (A : E →L[ℝ] F) {x₀ : E}
@@ -319,12 +328,13 @@ private lemma mem_add_comp_subdifferential_of_intrinsicInterior {f : E → EReal
   rw [hνG, zero_add] at hz
   simpa [← hz] using φ.comp_inl_add_comp_inr (z, A z)
 
-/-- **The subdifferential of `f + g ∘ A` under the relative-interior qualification**, for the
-evaluation pairing. Let `f : E → EReal` and `g : F → EReal` have convex real epigraphs on
-finite-dimensional real normed spaces and let `A : E →L[ℝ] F`. If some `x₀` in the relative
-interior of the effective domain of `f` has `A x₀` in the relative interior of the effective
-domain of `g`, then at every `x` the subgradients of `f + g ∘ A` are the sums of a subgradient of
-`f` at `x` and of `u ∘ A` for a subgradient `u` of `g` at `A x`. -/
+/-- *The subdifferential of $`f + g \circ A` under the relative-interior qualification*, for the
+evaluation pairing. Let {lean}`f : E → EReal` and {lean}`g : F → EReal` have convex real epigraphs
+on finite-dimensional real normed spaces and let {lean}`A : E →L[ℝ] F`. If some $`x_0` in the
+relative interior of the effective domain of {lean}`f` has $`A x_0` in the relative interior of the
+effective domain of {lean}`g`, then at every {lean}`x` the subgradients of $`f + g \circ A` are the
+sums of a subgradient of {lean}`f` at {lean}`x` and of $`u \circ A` for a subgradient $`u` of
+{lean}`g` at {lean}`A x`. -/
 theorem subdifferential_topDualPairing_flip_add_comp_of_intrinsicInterior {f : E → EReal}
     {g : F → EReal} (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2})
     (hg : Convex ℝ {p : F × ℝ | g p.1 ≤ p.2}) (A : E →L[ℝ] F)
@@ -346,11 +356,11 @@ theorem subdifferential_topDualPairing_flip_add_comp_of_intrinsicInterior {f : E
   · rintro _ ⟨u, hu, _, ⟨v, hv, rfl⟩, rfl⟩
     exact add_mem_subdifferential_add _ hu (comp_mem_subdifferential_comp A hv)
 
-/-- **The chain rule for a linear map under the relative-interior qualification**, for the
-evaluation pairing. Let `g : F → EReal` have convex real epigraph on a finite-dimensional real
-normed space and let `A : E →L[ℝ] F`. If the range of `A` meets the relative interior of the
-effective domain of `g`, then at every `x` the subgradients of `g ∘ A` are the functionals `u ∘ A`
-for `u` a subgradient of `g` at `A x`. -/
+/-- *The chain rule for a linear map under the relative-interior qualification*, for the evaluation
+pairing. Let {lean}`g : F → EReal` have convex real epigraph on a finite-dimensional real normed
+space and let {lean}`A : E →L[ℝ] F`. If the range of {lean}`A` meets the relative interior of the
+effective domain of {lean}`g`, then at every {lean}`x` the subgradients of $`g \circ A` are the
+functionals $`u \circ A` for $`u` a subgradient of {lean}`g` at {lean}`A x`. -/
 theorem subdifferential_topDualPairing_flip_comp_of_intrinsicInterior {g : F → EReal}
     (hg : Convex ℝ {p : F × ℝ | g p.1 ≤ p.2}) (A : E →L[ℝ] F)
     (hri : ∃ x₀, A x₀ ∈ intrinsicInterior ℝ {y | g y ≠ ⊤}) (x : E) :
@@ -370,10 +380,11 @@ open InnerProductSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- **The sum rule under the relative-interior qualification.** Let `f g : E → EReal` have convex
-real epigraphs on a finite-dimensional real inner product space. If the relative interiors of
-their effective domains meet, then at every `x` the subdifferential of `f + g` for the inner
-product is the sum of the subdifferentials of `f` and `g`. -/
+/-- *The sum rule under the relative-interior qualification.* Let
+$`f, g : E \to \operatorname{EReal}` have convex real epigraphs on a finite-dimensional real inner
+product space. If the relative interiors of their effective domains meet, then at every {lean}`x`
+the subdifferential of $`f + g` for the inner product is the sum of the subdifferentials of
+{lean}`f` and {lean}`g`. -/
 theorem subdifferential_add_of_intrinsicInterior {f g : E → EReal}
     (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2}) (hg : Convex ℝ {p : E × ℝ | g p.1 ≤ p.2})
     (hri : (intrinsicInterior ℝ {x | f x ≠ ⊤} ∩ intrinsicInterior ℝ {x | g x ≠ ⊤}).Nonempty)
@@ -395,12 +406,13 @@ open InnerProductSpace
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
 
-/-- **The subdifferential of `f + g ∘ A` under the relative-interior qualification.** Let
-`f : E → EReal` and `g : F → EReal` have convex real epigraphs on finite-dimensional real inner
-product spaces and let `A : E →L[ℝ] F`. If some `x₀` in the relative interior of the effective
-domain of `f` has `A x₀` in the relative interior of the effective domain of `g`, then at every
-`x` the subdifferential of `f + g ∘ A` for the inner product is the sum of the subdifferential of
-`f` at `x` and the image under the adjoint of `A` of the subdifferential of `g` at `A x`. -/
+/-- *The subdifferential of $`f + g \circ A` under the relative-interior qualification.* Let
+{lean}`f : E → EReal` and {lean}`g : F → EReal` have convex real epigraphs on finite-dimensional
+real inner product spaces and let {lean}`A : E →L[ℝ] F`. If some $`x_0` in the relative interior of
+the effective domain of {lean}`f` has $`A x_0` in the relative interior of the effective domain of
+{lean}`g`, then at every {lean}`x` the subdifferential of $`f + g \circ A` for the inner product is
+the sum of the subdifferential of {lean}`f` at {lean}`x` and the image under the adjoint of
+{lean}`A` of the subdifferential of {lean}`g` at {lean}`A x`. -/
 theorem subdifferential_add_comp_of_intrinsicInterior {f : E → EReal} {g : F → EReal}
     (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2}) (hg : Convex ℝ {p : F × ℝ | g p.1 ≤ p.2})
     (A : E →L[ℝ] F)
@@ -417,11 +429,12 @@ theorem subdifferential_add_comp_of_intrinsicInterior {f : E → EReal} {g : F �
   refine (toDual ℝ E).injective.image_injective ?_
   rwa [image_add, image_image]
 
-/-- **The chain rule for a linear map under the relative-interior qualification.** Let
-`g : F → EReal` have convex real epigraph on a finite-dimensional real inner product space and let
-`A : E →L[ℝ] F`. If the range of `A` meets the relative interior of the effective domain of `g`,
-then at every `x` the subdifferential of `g ∘ A` for the inner product is the image under the
-adjoint of `A` of the subdifferential of `g` at `A x`. -/
+/-- *The chain rule for a linear map under the relative-interior qualification.* Let
+{lean}`g : F → EReal` have convex real epigraph on a finite-dimensional real inner product space and
+let {lean}`A : E →L[ℝ] F`. If the range of {lean}`A` meets the relative interior of the effective
+domain of {lean}`g`, then at every {lean}`x` the subdifferential of $`g \circ A` for the inner
+product is the image under the adjoint of {lean}`A` of the subdifferential of {lean}`g` at
+{lean}`A x`. -/
 theorem subdifferential_comp_of_intrinsicInterior {g : F → EReal}
     (hg : Convex ℝ {p : F × ℝ | g p.1 ≤ p.2}) (A : E →L[ℝ] F)
     (hri : ∃ x₀, A x₀ ∈ intrinsicInterior ℝ {y | g y ≠ ⊤}) (x : E) :

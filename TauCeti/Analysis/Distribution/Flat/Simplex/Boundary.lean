@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Distribution.Flat.LipschitzPushforward
 public import TauCeti.Analysis.Distribution.TestFunction.SimplexCurrent
 
+set_option doc.verso true
+
 /-!
 # Boundary of the Lipschitz pushforward of a simplex
 

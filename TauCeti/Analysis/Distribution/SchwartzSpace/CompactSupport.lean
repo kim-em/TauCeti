@@ -8,18 +8,22 @@ module
 public import Mathlib.Analysis.Distribution.SchwartzSpace.CompactSupport
 import TauCeti.Analysis.Distribution.SchwartzSpace.Basic
 import TauCeti.Topology.Algebra.Module.Span
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Density of real compactly supported Schwartz functions
 
-On a finite-dimensional real normed space `X`, the real compactly supported Schwartz functions,
-read as complex ones through `Complex.ofRealCLM`, span a dense complex subspace of `𝓢(X, ℂ)`
-(`SchwartzMap.dense_span_ofReal_hasCompactSupport`). This combines Mathlib's
-`SchwartzMap.dense_hasCompactSupport` for real functions with the decomposition of a complex
-Schwartz function into its real and imaginary parts (`SchwartzMap.postcompCLM_re_add_I_smul_im`).
+On a finite-dimensional real normed space $`X`, the real compactly supported Schwartz functions,
+read as complex ones through {name}`Complex.ofRealCLM`, span a dense complex subspace of
+$`\mathcal{S}(X, \mathbb{C})` ({forward}`SchwartzMap.dense_span_ofReal_hasCompactSupport`). This
+combines Mathlib's {name}`SchwartzMap.dense_hasCompactSupport` for real functions with the
+decomposition of a complex Schwartz function into its real and imaginary parts
+({name}`SchwartzMap.postcompCLM_re_add_I_smul_im`).
 
-So to show that a complex subspace of `𝓢(X, ℂ)` is dense, it is enough to approximate the real
-compactly supported Schwartz functions, for instance by real test functions.
+So to show that a complex subspace of $`\mathcal{S}(X, \mathbb{C})` is dense, it is enough to
+approximate the real compactly supported Schwartz functions, for instance by real test functions.
 -/
 
 public section
@@ -30,9 +34,9 @@ namespace SchwartzMap
 
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
 
-/-- **Density of real compactly supported Schwartz functions.** On a finite-dimensional real
-normed space `X`, the real compactly supported Schwartz functions, read as complex ones, span a
-dense complex subspace of `𝓢(X, ℂ)`. -/
+/-- *Density of real compactly supported Schwartz functions.* On a finite-dimensional real normed
+space {lean}`X`, the real compactly supported Schwartz functions, read as complex ones, span a dense
+complex subspace of $`\mathcal{S}(X, \mathbb{C})`. -/
 theorem dense_span_ofReal_hasCompactSupport :
     Dense (Submodule.span ℂ (postcompCLM Complex.ofRealCLM ''
       {g : 𝓢(X, ℝ) | HasCompactSupport g}) : Set 𝓢(X, ℂ)) := by

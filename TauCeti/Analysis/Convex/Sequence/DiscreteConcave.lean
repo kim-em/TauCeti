@@ -8,21 +8,25 @@ module
 public import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chords of discretely concave sequences
 
-A sequence `a : ℕ → K` in a linearly ordered commutative ring is discretely concave on
-`[0, r]` when `a j + a (j + 2) ≤ 2 a (j + 1)` for `j + 2 ≤ r`, that is, when its increments
-`a (j + 1) - a j` decrease. This file proves the chord inequalities of such sequences: the
+A sequence $`a : \mathbb{N} \to K` in a linearly ordered commutative ring is discretely concave on
+$`[0, r]` when $`a j + a (j + 2) \le 2 a (j + 1)` for $`j + 2 \le r`, that is, when its increments
+$`a(j + 1) - a(j)` decrease. This file proves the chord inequalities of such sequences: the
 slope of a chord decreases when either endpoint moves to the right.
 
 ## Main results
 
-* `TauCeti.mul_sub_le_mul_sub_of_add_le_two_mul`: for `p < q < m ≤ r`, the slope over `[q, m]`
-  is at most the slope over `[p, q]`, in the form `(q - p) (a m - a q) ≤ (m - q) (a q - a p)`.
-* `TauCeti.div_sub_le_div_sub_of_add_le_two_mul`: in a linearly ordered field, the slope over
-  `[s, r]` is at most the slope over `[l, k]` when `l ≤ s`, `l < k ≤ r` and `s < r`.
+* {forward}`TauCeti.mul_sub_le_mul_sub_of_add_le_two_mul`: for $`p < q < m \le r`, the slope over
+  $`[q, m]` is at most the slope over $`[p, q]`, in the form
+  $`(q - p) (a m - a q) \le (m - q) (a q - a p)`.
+* {forward}`TauCeti.div_sub_le_div_sub_of_add_le_two_mul`: in a linearly ordered field, the slope
+  over $`[s, r]` is at most the slope over $`[l, k]` when $`l \le s`, $`l < k \le r` and $`s < r`.
 -/
 
 public section
@@ -33,8 +37,8 @@ section OrderedRing
 
 variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
-/-- Three chords of a concave sequence: if `a_j + a_{j+2} ≤ 2 a_{j+1}` for `j + 2 ≤ r`, then for
-`p < q < m ≤ r` the slope over `[q, m]` is at most the slope over `[p, q]`. -/
+/-- Three chords of a concave sequence: if $`a_j + a_{j+2} \le 2 a_{j+1}` for $`j + 2 \le r`, then
+for $`p < q < m \le r` the slope over $`[q, m]` is at most the slope over $`[p, q]`. -/
 theorem mul_sub_le_mul_sub_of_add_le_two_mul {a : ℕ → K} {r : ℕ}
     (ha : ∀ j, j + 2 ≤ r → a j + a (j + 2) ≤ 2 * a (j + 1)) {p q m : ℕ} (hpq : p < q)
     (hqm : q < m) (hmr : m ≤ r) :
@@ -85,8 +89,9 @@ section Field
 
 variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 
-/-- A sequence `a` with `a_j + a_{j+2} ≤ 2 a_{j+1}` for `j + 2 ≤ r` is concave on `[0, r]`: the
-slope of the chord over `[s, r]` is at most the slope over `[l, k]` when `l ≤ s` and `k ≤ r`. -/
+/-- A sequence {lean}`a` with $`a_j + a_{j+2} \le 2 a_{j+1}` for $`j + 2 \le r` is concave on
+$`[0, r]`: the slope of the chord over $`[s, r]` is at most the slope over $`[l, k]` when $`l \le s`
+and $`k \le r`. -/
 theorem div_sub_le_div_sub_of_add_le_two_mul {a : ℕ → K} {r : ℕ}
     (ha : ∀ j, j + 2 ≤ r → a j + a (j + 2) ≤ 2 * a (j + 1)) {s k l : ℕ} (hsr : s < r)
     (hlk : l < k) (hkr : k ≤ r) (hls : l ≤ s) :

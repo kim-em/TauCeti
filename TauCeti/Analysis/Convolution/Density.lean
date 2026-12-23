@@ -7,30 +7,34 @@ module
 
 public import TauCeti.Analysis.Convolution.Basic
 public import Mathlib.MeasureTheory.Measure.WithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convolution of real densities
 
 Mathlib describes convolution densities using the lower Lebesgue integral of
-`ℝ≥0∞`-valued functions.  For nonnegative real functions whose Bochner convolution exists,
-this file identifies that density with the `ENNReal.ofReal` lift of the ordinary real
-convolution.  It then packages the corresponding convolution identity for measures presented
-by real densities.
+$`\mathbb{R}\ge0\infty`-valued functions. For nonnegative real functions whose Bochner convolution
+exists, this file identifies that density with the {name}`ENNReal.ofReal` lift of the ordinary real
+convolution. It then packages the corresponding convolution identity for measures presented by real
+densities.
 
 These bridges allow pointwise analytic properties of the ordinary convolution, such as
 continuity and strict positivity, to be combined with measure-level convolution identities.
 
 ## Main results
 
-* `MeasureTheory.lconvolution_ofReal_eq_ofReal_convolution` identifies the lower-integral and
-  Bochner convolutions of nonnegative real functions.
-* `MeasureTheory.lconvolution_ofReal_apply_eq_ofReal_convolution` is the pointwise version when
-  the Bochner convolution exists only at the chosen point.
-* `MeasureTheory.conv_withDensity_ofReal_eq_withDensity_convolution` computes the convolution of
-  two measures presented by nonnegative real densities.
-* `Measurable.lintegral_sub_left` gives measurability of the one-sided convolution density.
-* `MeasureTheory.conv_withDensity_eq_withDensity_lintegral`: convolving any s-finite measure `ν`
-  with `μ.withDensity k` gives the density `x ↦ ∫⁻ y, k (x - y) ∂ν` with respect to `μ`.
+* {forward}`MeasureTheory.lconvolution_ofReal_eq_ofReal_convolution` identifies the lower-integral
+  and Bochner convolutions of nonnegative real functions.
+* {forward}`MeasureTheory.lconvolution_ofReal_apply_eq_ofReal_convolution` is the pointwise version
+  when the Bochner convolution exists only at the chosen point.
+* {forward}`MeasureTheory.conv_withDensity_ofReal_eq_withDensity_convolution` computes the
+  convolution of two measures presented by nonnegative real densities.
+* {forward}`Measurable.lintegral_sub_left` gives measurability of the one-sided convolution density.
+* {forward}`MeasureTheory.conv_withDensity_eq_withDensity_lintegral`: convolving any s-finite
+  measure $`\nu` with $`\mu.\operatorname{withDensity}(k)` gives the density
+  $`x \mapsto \int^{-} k(x - y)\, d\nu(y)` with respect to $`\mu`.
 -/
 
 public section
@@ -43,7 +47,8 @@ namespace MeasureTheory
 variable {G : Type*} [AddCommGroup G] [MeasurableSpace G] {μ : Measure G} {f g : G → ℝ}
 
 /-- At a point where the Bochner convolution of two nonnegative real functions exists, the
-lower-integral convolution of their `ENNReal.ofReal` lifts is its `ENNReal.ofReal` lift. -/
+lower-integral convolution of their {name}`ENNReal.ofReal` lifts is its {name}`ENNReal.ofReal` lift.
+-/
 theorem lconvolution_ofReal_apply_eq_ofReal_convolution (hf0 : 0 ≤ f) (hg0 : 0 ≤ g)
     (x : G) (hfg : ConvolutionExistsAt f g x (mul ℝ ℝ) μ) :
     ((fun y ↦ ENNReal.ofReal (f y)) ⋆ₗ[μ] (fun y ↦ ENNReal.ofReal (g y))) x =
@@ -55,7 +60,7 @@ theorem lconvolution_ofReal_apply_eq_ofReal_convolution (hf0 : 0 ≤ f) (hg0 : 0
   rw [← ENNReal.ofReal_mul (hf0 y)]
   simp only [mul_apply', sub_eq_add_neg, add_comm x]
 
-/-- The lower-integral convolution of the `ENNReal.ofReal` lifts of two nonnegative real
+/-- The lower-integral convolution of the {name}`ENNReal.ofReal` lifts of two nonnegative real
 functions is the lift of their Bochner convolution, provided the latter exists everywhere. -/
 theorem lconvolution_ofReal_eq_ofReal_convolution (hf0 : 0 ≤ f) (hg0 : 0 ≤ g)
     (hfg : ConvolutionExists f g (mul ℝ ℝ) μ) :
@@ -79,15 +84,16 @@ theorem conv_withDensity_ofReal_eq_withDensity_convolution (hf : Measurable f)
   filter_upwards [hfg] with x hx
   exact lconvolution_ofReal_apply_eq_ofReal_convolution hf0 hg0 x hx
 
-/-- Integrating a measurable kernel `k (x - y)` against an s-finite measure in `y` gives a
-measurable function of `x`. -/
+/-- Integrating a measurable kernel $`k(x - y)` against an s-finite measure in $`y` gives a
+measurable function of $`x`. -/
 theorem _root_.Measurable.lintegral_sub_left {E : Type*} [MeasurableSpace E] [Sub E]
     [MeasurableSub₂ E] {ν : Measure E} [SFinite ν] {k : E → ℝ≥0∞} (hk : Measurable k) :
     Measurable fun x ↦ ∫⁻ y, k (x - y) ∂ν :=
   (hk.comp measurable_sub).lintegral_prod_right'
 
-/-- Convolving an s-finite measure `ν` with `μ.withDensity k`, for a left invariant `μ`, gives the
-measure with density `x ↦ ∫⁻ y, k (x - y) ∂ν` with respect to `μ`; `ν` need not have a density. -/
+/-- Convolving an s-finite measure {lean}`ν` with {lean}`μ.withDensity k`, for a left invariant
+{lean}`μ`, gives the measure with density $`x \mapsto \int^{-} k(x - y)\, d\nu(y)` with respect to
+{lean}`μ`; {lean}`ν` need not have a density. -/
 theorem conv_withDensity_eq_withDensity_lintegral (ν : Measure G) [SFinite ν] {k : G → ℝ≥0∞}
     (hk : Measurable k) :
     ν ∗ μ.withDensity k = μ.withDensity fun x ↦ ∫⁻ y, k (x - y) ∂ν := by

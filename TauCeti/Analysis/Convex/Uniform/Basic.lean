@@ -11,47 +11,55 @@ public import Mathlib.Analysis.Normed.Module.DoubleDual
 import TauCeti.Analysis.Normed.Module.DoubleDual
 import TauCeti.Analysis.Normed.Module.Dual.Goldstine
 import TauCeti.Analysis.Normed.Module.Dual.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Milman–Pettis theorem
 
-The **Milman–Pettis theorem** says that every uniformly convex Banach space is reflexive: the
-canonical map `NormedSpace.inclusionInDoubleDual 𝕜 E` into the continuous bidual is surjective,
-over either real or complex scalars. Uniform convexity concerns the underlying real normed space.
+The *Milman–Pettis theorem* says that every uniformly convex Banach space is reflexive: the
+canonical map {name}`NormedSpace.inclusionInDoubleDual` for $`𝕜` and $`E` into the continuous bidual
+is surjective, over either real or complex scalars. Uniform convexity concerns the underlying real
+normed space.
 
-Without any completeness assumption, every point `φ` of the bidual of a uniformly convex space
-lies within any prescribed `ε > 0` of the canonical image of a point of norm at most `‖φ‖`, so
-the canonical image is norm dense in the bidual. For a Banach space this image is also norm
-closed, because the canonical map is an isometry, and so the canonical map is onto.
+Without any completeness assumption, every point $`\varphi` of the bidual of a uniformly convex
+space lies within any prescribed $`\varepsilon > 0` of the canonical image of a point of norm at
+most $`\|\varphi\|`, so the canonical image is norm dense in the bidual. For a Banach space this
+image is also norm closed, because the canonical map is an isometry, and so the canonical map is
+onto.
 
 Uniform convexity passes to every subspace with the induced norm, so the Milman–Pettis theorem
 applies to every closed subspace of a uniformly convex Banach space. Inner-product spaces over
-`ℝ` or `ℂ` are uniformly convex, so every complete inner-product space is reflexive.
+$`\mathbb{R}` or $`\mathbb{C}` are uniformly convex, so every complete inner-product space is
+reflexive.
 
 ## Main results
 
-* `StrongDual.exists_norm_le_norm_sub_inclusionInDoubleDual_le_of_uniformConvexSpace`: the
+* {forward}`StrongDual.exists_norm_le_norm_sub_inclusionInDoubleDual_le_of_uniformConvexSpace`: the
   quantitative approximation of a bidual point by the canonical image.
-* `TauCeti.denseRange_inclusionInDoubleDual_of_uniformConvexSpace`: the canonical image of a
-  uniformly convex space is norm dense in its bidual.
-* `TauCeti.surjective_inclusionInDoubleDual_of_uniformConvexSpace`: the Milman–Pettis theorem.
-* `TauCeti.surjective_inclusionInDoubleDual_of_innerProductSpace`: a complete inner-product space
-  is reflexive.
-* `Submodule.uniformConvexSpace`: a subspace of a uniformly convex space is uniformly convex.
-* `InnerProductSpace.uniformConvexSpace`: an inner product space over `ℝ` or `ℂ` is uniformly
+* {forward}`TauCeti.denseRange_inclusionInDoubleDual_of_uniformConvexSpace`: the canonical image of
+  a uniformly convex space is norm dense in its bidual.
+* {forward}`TauCeti.surjective_inclusionInDoubleDual_of_uniformConvexSpace`: the Milman–Pettis
+  theorem.
+* {forward}`TauCeti.surjective_inclusionInDoubleDual_of_innerProductSpace`: a complete inner-product
+  space is reflexive.
+* {forward}`Submodule.uniformConvexSpace`: a subspace of a uniformly convex space is uniformly
   convex.
+* {forward}`InnerProductSpace.uniformConvexSpace`: an inner product space over $`\mathbb{R}` or
+  $`\mathbb{C}` is uniformly convex.
 
 ## Implementation notes
 
 The density statement follows Ringrose's argument from Goldstine's theorem
-(`NormedSpace.closure_image_inclusionInDoubleDualWeak_closedBall`): on a weak-star open slice
-where `φ` is large on a nearly norming functional, uniform convexity confines the canonical image
-of a ball to a norm ball of radius `ε`, which is weak-star closed.
+({name}`NormedSpace.closure_image_inclusionInDoubleDualWeak_closedBall`): on a weak-star open slice
+where $`\varphi` is large on a nearly norming functional, uniform convexity confines the canonical
+image of a ball to a norm ball of radius $`\varepsilon`, which is weak-star closed.
 
 ## References
 
-* R. E. Megginson, *An Introduction to Banach Space Theory*, Theorem 5.2.15.
-* J. R. Ringrose, *A note on uniformly convex spaces*, J. London Math. Soc. 34 (1959), 92.
+* R. E. Megginson, _An Introduction to Banach Space Theory_, Theorem 5.2.15.
+* J. R. Ringrose, _A note on uniformly convex spaces_, J. London Math. Soc. 34 (1959), 92.
 -/
 
 public section
@@ -73,8 +81,9 @@ instance uniformConvexSpace (s : Submodule R E) : UniformConvexSpace s where
 
 end Submodule
 
-/-- An inner product space over `ℝ` or `ℂ` is uniformly convex, as its underlying real inner
-product space is. This is not an instance, since `𝕜` cannot be inferred from the goal. -/
+/-- An inner product space over $`\mathbb{R}` or $`\mathbb{C}` is uniformly convex, as its
+underlying real inner product space is. This is not an instance, since {lean}`𝕜` cannot be inferred
+from the goal. -/
 theorem InnerProductSpace.uniformConvexSpace (𝕜 : Type*) {F : Type*} [RCLike 𝕜]
     [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] : UniformConvexSpace F := by
   let := InnerProductSpace.rclikeToReal 𝕜 F
@@ -85,8 +94,9 @@ variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜
 
 namespace StrongDual
 
-/-- In a uniformly convex space, every point `φ` of the bidual lies within any prescribed `ε > 0`
-of the canonical image of a point of norm at most `‖φ‖`. No completeness is assumed. -/
+/-- In a uniformly convex space, every point {lean}`φ` of the bidual lies within any prescribed
+$`\varepsilon > 0` of the canonical image of a point of norm at most $`\|\varphi\|`. No completeness
+is assumed. -/
 theorem exists_norm_le_norm_sub_inclusionInDoubleDual_le_of_uniformConvexSpace
     (φ : StrongDual 𝕜 (StrongDual 𝕜 E)) {ε : ℝ} (hε : 0 < ε) :
     ∃ x : E, ‖x‖ ≤ ‖φ‖ ∧ ‖φ - inclusionInDoubleDual 𝕜 E x‖ ≤ ε := by
@@ -150,7 +160,7 @@ theorem denseRange_inclusionInDoubleDual_of_uniformConvexSpace :
     φ.exists_norm_le_norm_sub_inclusionInDoubleDual_le_of_uniformConvexSpace (half_pos hε)
   exact ⟨x, by rw [dist_eq_norm (E := StrongDual 𝕜 (StrongDual 𝕜 E))]; linarith⟩
 
-/-- **Milman–Pettis theorem.** A uniformly convex Banach space is reflexive: its canonical map
+/-- *Milman–Pettis theorem.* A uniformly convex Banach space is reflexive: its canonical map
 into the continuous bidual is surjective. -/
 theorem surjective_inclusionInDoubleDual_of_uniformConvexSpace [CompleteSpace E] :
     Surjective (inclusionInDoubleDual 𝕜 E) := by
@@ -158,8 +168,9 @@ theorem surjective_inclusionInDoubleDual_of_uniformConvexSpace [CompleteSpace E]
   exact denseRange_inclusionInDoubleDual_of_uniformConvexSpace.closure_range
 
 omit [UniformConvexSpace E] in
-/-- A complete inner-product space over `ℝ` or `ℂ` is reflexive: its canonical map into the
-continuous bidual is surjective. It is uniformly convex, so the Milman–Pettis theorem applies. -/
+/-- A complete inner-product space over $`\mathbb{R}` or $`\mathbb{C}` is reflexive: its canonical
+map into the continuous bidual is surjective. It is uniformly convex, so the Milman–Pettis theorem
+applies. -/
 theorem surjective_inclusionInDoubleDual_of_innerProductSpace {F : Type*} [NormedAddCommGroup F]
     [InnerProductSpace 𝕜 F] [CompleteSpace F] :
     Surjective (inclusionInDoubleDual 𝕜 F) := by

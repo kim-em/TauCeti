@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Convex.Polyhedron.Extreme
 public import Mathlib.Analysis.Calculus.TangentCone.Real
 
+set_option doc.verso true
+
 /-!
 # Tangent cones of finite polyhedra
 
@@ -16,12 +18,13 @@ At a point of a polyhedron cut out by finitely many continuous linear inequaliti
 Locally, the polyhedron itself agrees with the translate of this cone: inactive constraints remain
 strict near the point. This supplies local corner models without a full-dimensionality assumption.
 
-The scalar restriction in `posTangentConeAt` matters: `tangentConeAt ℝ` also allows negative
-rescalings and would not describe the inward directions at a boundary point.
+The scalar restriction in {name}`posTangentConeAt` matters:
+$`\operatorname{tangentConeAt}(\mathbb{R})` also allows negative rescalings and would not describe
+the inward directions at a boundary point.
 
 ## References
 
-* R. T. Rockafellar, *Convex Analysis*, Princeton University Press, 1970, Section 23
+* R. T. Rockafellar, _Convex Analysis_, Princeton University Press, 1970, Section 23
   (tangent cones and feasible directions of polyhedra).
 -/
 

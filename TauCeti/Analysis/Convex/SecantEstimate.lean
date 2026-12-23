@@ -18,58 +18,62 @@ import Mathlib.Geometry.Convex.ConvexSpace.CompactSpaceStdSimplex
 import Mathlib.Topology.UniformSpace.HeineCantor
 import TauCeti.Analysis.Convex.StdSimplex.Faces
 import TauCeti.Analysis.Normed.Group.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The secant estimate on a simplex
 
-Let `F : V → E` be differentiable within a convex set, with derivative within `ε` of a fixed
-linear map `A` at every point of the set, and let `p` be finitely many points of the set at mutual
-distance at most `d`. The *secant map* of `F` on the simplex spanned by `p` is the linear map of
-barycentric coordinates `Fintype.linearCombination ℝ (fun b => F (p b))`, which agrees with `F` at
-the vertices. This file proves that, on every direction `v` of the simplex (every coefficient
-vector with sum zero), it differs from `A` applied to the corresponding combination of the points
-by at most `ε * d * ∑ b, |v b|`. On the standard simplex itself (the points `Pi.single a 1`, at
-mutual distance at most one) this says that a lower bound `c * ∑ a, |v a| ≤ ‖A v‖` on the
-directions passes to the secant map, weakened by `ε`. Such a lower bound with `c > 0` exists
-whenever `A` is injective on the directions, uniformly for a continuous family of such maps over a
-compact set.
+Let $`F : V \to E` be differentiable within a convex set, with derivative within $`\varepsilon` of a
+fixed linear map $`A` at every point of the set, and let $`p` be finitely many points of the set at
+mutual distance at most $`d`. The _secant map_ of $`F` on the simplex spanned by $`p` is the linear
+map of barycentric coordinates $`v \mapsto \sum_b v(b) \cdot F(p(b))` (the map
+{name}`Fintype.linearCombination` over $`\mathbb{R}` of the values $`F(p(b))`), which agrees with
+$`F` at the vertices. This file proves that, on every direction $`v` of the simplex (every
+coefficient vector with sum zero), it differs from $`A` applied to the corresponding combination of
+the points by at most $`\varepsilon \cdot d \cdot \sum_b |v(b)|`. On the standard simplex itself
+(the points {name}`Pi.single` $`a` $`1`, at mutual distance at most one) this says that a lower
+bound $`c \cdot \sum_a |v(a)| \le \|A(v)\|` on the directions passes to the secant map, weakened by
+$`\varepsilon`. Such a lower bound with $`c > 0` exists whenever $`A` is injective on the
+directions, uniformly for a continuous family of such maps over a compact set.
 
 The derivative of a map within the standard simplex is only determined on the directions of the
-simplex. A `C¹` map within the simplex nevertheless has a derivative within the simplex which
+simplex. A $`C^1` map within the simplex nevertheless has a derivative within the simplex which
 depends continuously on the point. Combining this with the estimates above gives the uniform
-non-degeneracy of secant maps: if `F` has a continuous derivative within the standard simplex
-which is injective on the directions, then for every `t > 0` there is `δ > 0` such that the secant
-map of `F` on every simplex of size `d < δ` in the standard simplex which is `t`-fat at scale `d`
-is injective on the directions.
+non-degeneracy of secant maps: if $`F` has a continuous derivative within the standard simplex which
+is injective on the directions, then for every $`t > 0` there is $`\delta > 0` such that the secant
+map of $`F` on every simplex of size $`d < \delta` in the standard simplex which is $`t`-fat at
+scale $`d` is injective on the directions.
 
 These estimates are how Whitehead and Munkres show that the secant map of a smooth triangulation
 on a fine subdivision is again non-degenerate.
 
 ## Main results
 
-* `Convex.norm_linearCombination_sub_le`: the secant estimate on a simplex in a convex set.
-* `IsCompact.exists_pos_norm_linearCombination_sub_le`: uniform first-order approximation on
-  small fat simplices, with error relative to the norm of the geometric direction.
-* `TauCeti.norm_linearCombination_sub_le`: the secant estimate on the standard simplex.
-* `TauCeti.mul_sum_abs_le_norm_linearCombination`: the secant map inherits a lower bound on the
-  directions of the simplex from the nearby linear map.
-* `IsCompact.exists_pos_mul_sum_abs_le_norm`: a continuous family of linear maps injective on the
-  directions of the simplex has such a lower bound, uniformly over a compact set.
-* `ContinuousLinearMap.exists_pos_mul_sum_abs_le_norm`: the case of a single linear map.
-* `ContinuousLinearMap.eventually_forall_apply_ne`: for such a map, approximate solutions of
-  `A v = u` on the directions of the simplex avoid any coordinate value that exact ones avoid.
-* `ContinuousLinearMap.norm_apply_inv_smul_sub_le`: rescaling a first-order estimate.
-* `HasFDerivWithinAt.apply_eq_of_sum_eq_zero`: derivatives within the standard simplex agree on
-  its directions.
-* `ContDiffOn.exists_continuousOn_hasFDerivWithinAt_stdSimplex`: a `C¹` map within the standard
-  simplex has a continuous derivative within it.
-* `TauCeti.exists_pos_forall_eq_zero_of_linearCombination_eq_zero`: uniform non-degeneracy of
-  secant maps on small fat simplices.
+* {forward}`Convex.norm_linearCombination_sub_le`: the secant estimate on a simplex in a convex set.
+* {forward}`IsCompact.exists_pos_norm_linearCombination_sub_le`: uniform first-order approximation
+  on small fat simplices, with error relative to the norm of the geometric direction.
+* {forward}`TauCeti.norm_linearCombination_sub_le`: the secant estimate on the standard simplex.
+* {forward}`TauCeti.mul_sum_abs_le_norm_linearCombination`: the secant map inherits a lower bound on
+  the directions of the simplex from the nearby linear map.
+* {forward}`IsCompact.exists_pos_mul_sum_abs_le_norm`: a continuous family of linear maps injective
+  on the directions of the simplex has such a lower bound, uniformly over a compact set.
+* {forward}`ContinuousLinearMap.exists_pos_mul_sum_abs_le_norm`: the case of a single linear map.
+* {forward}`ContinuousLinearMap.eventually_forall_apply_ne`: for such a map, approximate solutions
+  of $`A(v) = u` on the directions of the simplex avoid any coordinate value that exact ones avoid.
+* {forward}`ContinuousLinearMap.norm_apply_inv_smul_sub_le`: rescaling a first-order estimate.
+* {forward}`HasFDerivWithinAt.apply_eq_of_sum_eq_zero`: derivatives within the standard simplex
+  agree on its directions.
+* {forward}`ContDiffOn.exists_continuousOn_hasFDerivWithinAt_stdSimplex`: a $`C^1` map within the
+  standard simplex has a continuous derivative within it.
+* {forward}`TauCeti.exists_pos_forall_eq_zero_of_linearCombination_eq_zero`: uniform non-degeneracy
+  of secant maps on small fat simplices.
 
 ## References
 
-* J. H. C. Whitehead, *On C¹-complexes*, Ann. of Math. 41 (1940), 809–824.
-* J. Munkres, *Elementary Differential Topology*, Annals of Math. Studies 54 (1966), Chapter II,
+* J. H. C. Whitehead, _On C¹-complexes_, Ann. of Math. 41 (1940), 809–824.
+* J. Munkres, _Elementary Differential Topology_, Annals of Math. Studies 54 (1966), Chapter II,
   Section 9 (secant approximations).
 -/
 
@@ -78,11 +82,11 @@ public section
 open Set
 open scoped Topology
 
-/-- **The secant estimate.** Let `F` be differentiable within a convex set `s`, with derivative
-within `ε` of a linear map `A` everywhere on `s`, and let `p` be finitely many points of `s` at
-mutual distance at most `d`. Then the combination of the values of `F` at these points, with
-coefficients `v` summing to zero, differs from `A` applied to the same combination of the points
-by at most `ε * d * ∑ b, |v b|`. -/
+/-- *The secant estimate.* Let {lean}`F` be differentiable within a convex set {lean}`s`, with
+derivative within {lean}`ε` of a linear map {lean}`A` everywhere on {lean}`s`, and let {lean}`p` be
+finitely many points of {lean}`s` at mutual distance at most {lean}`d`. Then the combination of the
+values of {lean}`F` at these points, with coefficients {lean}`v` summing to zero, differs from
+{lean}`A` applied to the same combination of the points by at most {lean}`ε * d * ∑ b, |v b|`. -/
 theorem Convex.norm_linearCombination_sub_le {V E β : Type*} [NormedAddCommGroup V]
     [NormedSpace ℝ V] [NormedAddCommGroup E] [NormedSpace ℝ E] [Fintype β] {s : Set V}
     {F : V → E} {F' : V → V →L[ℝ] E} {A : V →L[ℝ] E} {ε d : ℝ}
@@ -157,9 +161,10 @@ theorem IsCompact.exists_pos_norm_linearCombination_sub_le
       _ ≤ ε * ‖Fintype.linearCombination ℝ p v‖ :=
         mul_le_mul_of_nonneg_left (hfat v hv) hε.le)
 
-/-- A continuous family of linear maps, each injective on the directions of the simplex, is
-bounded below on them uniformly over a compact set of parameters: there is `c > 0` with
-`c * ∑ a, |v a| ≤ ‖A y v‖` for every `y ∈ s` and every vector `v` with coordinate sum zero. -/
+/-- A continuous family of linear maps, each injective on the directions of the simplex, is bounded
+below on them uniformly over a compact set of parameters: there is $`c > 0` with
+$`c \cdot \sum_a |v(a)| \le \|A(y)(v)\|` for every $`y \in s` and every vector $`v` with coordinate
+sum zero. -/
 theorem IsCompact.exists_pos_mul_sum_abs_le_norm {X α E : Type*} [TopologicalSpace X] [Fintype α]
     [NormedAddCommGroup E] [NormedSpace ℝ E] {s : Set X} (hs : IsCompact s)
     {A : X → (α → ℝ) →L[ℝ] E} (hA : ContinuousOn A s)
@@ -199,10 +204,10 @@ namespace TauCeti
 
 variable {α : Type*} [Fintype α] {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- **The secant estimate on the standard simplex.** Let `F` be differentiable within the standard
-simplex with derivative within `ε` of a linear map `A` everywhere on it. Then the linear map of
-barycentric coordinates that agrees with `F` at the vertices differs from `A` by at most
-`ε * ∑ a, |v a|` on every direction `v` of the simplex. -/
+/-- *The secant estimate on the standard simplex.* Let {lean}`F` be differentiable within the
+standard simplex with derivative within {lean}`ε` of a linear map {lean}`A` everywhere on it. Then
+the linear map of barycentric coordinates that agrees with {lean}`F` at the vertices differs from
+{lean}`A` by at most {lean}`ε * ∑ a, |v a|` on every direction {lean}`v` of the simplex. -/
 theorem norm_linearCombination_sub_le [DecidableEq α] {F : (α → ℝ) → E}
     {F' : (α → ℝ) → (α → ℝ) →L[ℝ] E} {A : (α → ℝ) →L[ℝ] E} {ε : ℝ}
     (hF : ∀ y ∈ range fun t : Convexity.StdSimplex ℝ α => ⇑t.weights,
@@ -226,8 +231,9 @@ theorem norm_linearCombination_sub_le [DecidableEq α] {F : (α → ℝ) → E}
     exact (pi_eq_sum_univ' v).symm
   rwa [hv', mul_one] at h
 
-/-- A lower bound `c * ∑ a, |v a| ≤ ‖A v‖` at a direction `v` of the simplex passes, weakened by
-`ε`, to the secant map of a map whose derivative is within `ε` of `A` on the simplex. -/
+/-- A lower bound {lean}`c * ∑ a, |v a| ≤ ‖A v‖` at a direction {lean}`v` of the simplex passes,
+weakened by {lean}`ε`, to the secant map of a map whose derivative is within {lean}`ε` of {lean}`A`
+on the simplex. -/
 theorem mul_sum_abs_le_norm_linearCombination [DecidableEq α] {F : (α → ℝ) → E}
     {F' : (α → ℝ) → (α → ℝ) →L[ℝ] E} {A : (α → ℝ) →L[ℝ] E} {ε c : ℝ}
     (hF : ∀ y ∈ range fun t : Convexity.StdSimplex ℝ α => ⇑t.weights,
@@ -247,8 +253,9 @@ namespace ContinuousLinearMap
 
 variable {α : Type*} [Fintype α] {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- A linear map which is injective on the directions of the simplex is bounded below on them:
-there is `c > 0` with `c * ∑ a, |v a| ≤ ‖A v‖` for every vector `v` with coordinate sum zero. -/
+/-- A linear map which is injective on the directions of the simplex is bounded below on them: there
+is $`c > 0` with $`c \cdot \sum_a |v(a)| \le \|A(v)\|` for every vector $`v` with coordinate sum
+zero. -/
 theorem exists_pos_mul_sum_abs_le_norm (A : (α → ℝ) →L[ℝ] E)
     (hA : ∀ v : α → ℝ, ∑ a, v a = 0 → A v = 0 → v = 0) :
     ∃ c > 0, ∀ v : α → ℝ, ∑ a, v a = 0 → c * ∑ a, |v a| ≤ ‖A v‖ := by
@@ -256,10 +263,11 @@ theorem exists_pos_mul_sum_abs_le_norm (A : (α → ℝ) →L[ℝ] E)
     (continuousOn_const (c := A) (s := {()})) fun _ _ => hA
   exact ⟨c, hc, h () rfl⟩
 
-/-- Approximate solutions on the directions of the simplex stay near exact ones. Let `A` be
-injective on the directions of the simplex, the vectors with coordinate sum zero, and let `l` be
-a value which is not the `i`-th coordinate of a direction `v` with `A v = u`. Then for all small
-`ε > 0`, no direction `v` with `‖A v - u‖ ≤ ε * ‖v‖ + ε` has `i`-th coordinate `l`. -/
+/-- Approximate solutions on the directions of the simplex stay near exact ones. Let {lean}`A` be
+injective on the directions of the simplex, the vectors with coordinate sum zero, and let {lean}`l`
+be a value which is not the {lean}`i`-th coordinate of a direction $`v` with $`A(v) = u`. Then for
+all small $`\varepsilon > 0`, no direction $`v` with
+$`\|A(v) - u\| \le \varepsilon \cdot \|v\| + \varepsilon` has {lean}`i`-th coordinate {lean}`l`. -/
 theorem eventually_forall_apply_ne (A : (α → ℝ) →L[ℝ] E)
     (hA : ∀ v : α → ℝ, ∑ a, v a = 0 → A v = 0 → v = 0) {u : E} (i : α) {l : ℝ}
     (hl : ∀ v : α → ℝ, ∑ a, v a = 0 → A v = u → v i ≠ l) :
@@ -291,11 +299,12 @@ theorem eventually_forall_apply_ne (A : (α → ℝ) →L[ℝ] E)
   have hm' := hmK v ⟨⟨hv, hvi⟩, mem_closedBall_zero_iff.2 hvR⟩
   nlinarith [mul_le_mul_of_nonneg_left hvR hεc.1.le]
 
-/-- **Rescaling a first-order estimate.** If `g` is within `ε * ‖v‖` of `A v` and within `ε * t`
-of `t • u` for some `t > 0`, then `A` maps the rescaled vector `t⁻¹ • v` to within
-`ε * ‖t⁻¹ • v‖ + ε` of `u`. Typically `g` is the increment of a map between two points at
-distance proportional to `t`, `v` the corresponding increment of the argument and `A` its
-derivative. -/
+/-- *Rescaling a first-order estimate.* If {lean}`g` is within $`\varepsilon \cdot \|v\|` of
+{lean}`A v` and within $`\varepsilon \cdot t` of $`t \cdot u` for some $`t > 0`, then {lean}`A` maps
+the rescaled vector $`t^{-1} \cdot v` to within
+$`\varepsilon \cdot \|t^{-1} \cdot v\| + \varepsilon` of {lean}`u`. Typically {lean}`g` is the
+increment of a map between two points at distance proportional to {lean}`t`, {lean}`v` the
+corresponding increment of the argument and {lean}`A` its derivative. -/
 theorem norm_apply_inv_smul_sub_le {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     (A : V →L[ℝ] E) {v : V} {g u : E} {t ε : ℝ} (ht : 0 < t) (hv : ‖g - A v‖ ≤ ε * ‖v‖)
     (hu : ‖g - t • u‖ ≤ ε * t) :
@@ -342,10 +351,10 @@ theorem HasFDerivWithinAt.apply_eq_of_sum_eq_zero {F : (α → ℝ) → E} {f₁
   rw [hv']
   simp only [map_sum, map_smul, hedge]
 
-/-- **Continuous derivatives within the standard simplex.** A `C¹` map within the standard simplex
+/-- *Continuous derivatives within the standard simplex.* A $`C^1` map within the standard simplex
 has a derivative within the simplex at every point of the simplex which depends continuously on
 the point. Such derivatives are only determined on the directions of the simplex, so this is a
-choice of derivative, not a statement about `fderivWithin`. -/
+choice of derivative, not a statement about {name}`fderivWithin`. -/
 theorem ContDiffOn.exists_continuousOn_hasFDerivWithinAt_stdSimplex {F : (α → ℝ) → E}
     (hF : ContDiffOn ℝ 1 F (range fun t : Convexity.StdSimplex ℝ α => ⇑t.weights)) :
     ∃ F' : (α → ℝ) → (α → ℝ) →L[ℝ] E,
@@ -401,13 +410,14 @@ namespace TauCeti
 
 variable {α : Type*} [Fintype α] {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- **Uniform non-degeneracy of secant maps.** Let `F` have a derivative `F'` within the standard
-simplex which is continuous on the simplex and injective on its directions. For every `t > 0`
-there is `δ > 0` with the following property. Let `p` be finitely many points of the simplex at
-mutual distance at most `d`, where `0 < d < δ`, which are `t`-fat at scale `d`: every combination
-of them with coefficients `v` summing to zero has norm at least `t * d * ∑ b, |v b|`. Then the
-secant map of `F` on the simplex spanned by `p`, the linear map of barycentric coordinates sending
-the vertices to the values `F (p b)`, is injective on the directions. -/
+/-- *Uniform non-degeneracy of secant maps.* Let {lean}`F` have a derivative {lean}`F'` within the
+standard simplex which is continuous on the simplex and injective on its directions. For every
+$`t > 0` there is $`\delta > 0` with the following property. Let $`p` be finitely many points of the
+simplex at mutual distance at most $`d`, where $`0 < d < \delta`, which are {lean}`t`-fat at scale
+$`d`: every combination of them with coefficients $`v` summing to zero has norm at least
+$`t \cdot d \cdot \sum_b |v(b)|`. Then the secant map of {lean}`F` on the simplex spanned by $`p`,
+the linear map of barycentric coordinates sending the vertices to the values $`F(p(b))`, is
+injective on the directions. -/
 theorem exists_pos_forall_eq_zero_of_linearCombination_eq_zero {F : (α → ℝ) → E}
     {F' : (α → ℝ) → (α → ℝ) →L[ℝ] E}
     (hF : ∀ y ∈ range fun t : Convexity.StdSimplex ℝ α => ⇑t.weights,

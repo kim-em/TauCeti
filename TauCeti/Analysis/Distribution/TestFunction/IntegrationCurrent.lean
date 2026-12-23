@@ -10,62 +10,77 @@ public import TauCeti.Analysis.Distribution.TestFunction.Pullback
 public import TauCeti.MeasureTheory.Integral.Bochner.Alternating
 import TauCeti.Analysis.Calculus.DifferentialForm.Integral
 import TauCeti.MeasureTheory.Function.Jacobian.Alternating
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The oriented integration current of a Euclidean open set
 
-Let `E` be a real vector space of finite dimension `m` with an orientation `o`, and let `Ω` be an
-open subset of `E`. The *integration current* `[[Ω]]` of `Ω` is the top-degree current
-`ω ↦ ∫_Ω ω`, a continuous linear functional on the test `m`-forms
-`𝓓^{n}(Ω, E [⋀^Fin m]→L[ℝ] ℝ)`. In coordinates, for any basis `b` of `E` with orientation `o`,
-`[[Ω]] ω = ∫ x, ω x b ∂b.addHaar`, the integral of the coefficient of `ω` in the basis `b` against
-the Haar measure normalized by `b`. This does not depend on the choice of `b`: the factor
-`b.det b'` by which the coefficient changes and the factor `|b.det b'|⁻¹` by which the measure
-changes cancel for bases of the same orientation (`Module.Basis.integral_signed_apply_eq`). No
-inner product or choice of measure on `E` is needed to define `[[Ω]]`; only the Borel structure
-enters. Continuity comes from Mathlib's `TestFunction.integralAgainstBilinCLM`.
+Let $`E` be a real vector space of finite dimension $`m` with an orientation $`o`, and let $`\Omega`
+be an open subset of $`E`. The _integration current_ $`[[\Omega]]` of $`\Omega` is the top-degree
+current $`\omega \mapsto \int_{\Omega} \omega`, a continuous linear functional on the test
+$`m`-forms
+$`\mathcal{D}^{n}(\Omega, E [\textstyle\bigwedge^{\mathrm{Fin}\, m}]\to_L[\mathbb{R}]\, \mathbb{R})`.
+In coordinates, for any basis $`b` of $`E` with orientation $`o`,
+$`[[\Omega]]\,\omega = \int \omega(x)(b)\, d\mu_b(x)`, the integral of the
+coefficient of $`\omega` in the basis $`b` against the Haar measure normalized by $`b`. This does
+not depend on the choice of $`b`: the factor $`\det_b(b')` ({name}`Module.Basis.det` of $`b` applied
+to $`b'`) by which the coefficient changes and the factor $`|\det_b(b')|^{-1}` by which the measure
+changes cancel for bases of the same orientation ({name}`Module.Basis.integral_signed_apply_eq`). No
+inner product or choice of measure on $`E` is needed to define $`[[\Omega]]`; only the Borel
+structure enters. Continuity comes from Mathlib's {name}`TestFunction.integralAgainstBilinCLM`.
 
 This is the comparison current of the constancy theorem: on a connected open set, a top-degree
-current with zero boundary is a constant multiple of `[[Ω]]`. Here we prove that `[[Ω]]` itself
-has zero boundary, `[[Ω]] (d ω) = 0`, which is Stokes' theorem for compactly supported forms on
-an open set; that reversing the orientation negates it; that it is compatible with extending test
-forms by zero from a smaller open set; and its normalizations in degree zero and on inner
-product spaces.
+current with zero boundary is a constant multiple of $`[[\Omega]]`. Here we prove that $`[[\Omega]]`
+itself has zero boundary, $`[[\Omega]] (d \omega) = 0`, which is Stokes' theorem for compactly
+supported forms on an open set; that reversing the orientation negates it; that it is compatible
+with extending test forms by zero from a smaller open set; and its normalizations in degree zero and
+on inner product spaces.
 
-The integration current is natural under changes of coordinates. If `Φ : E → E` is smooth on `Ω`,
-maps `Ω` injectively onto `Ω'`, and is proper from `Ω` to `Ω'`, then the pushforward
-`Φ_# [[Ω]] = [[Ω]] ∘ Φ^*` along the pullback of test forms `TestFunction.pullbackCLM` is `[[Ω']]`
-when the Jacobian determinant of `Φ` is nonnegative on `Ω`, and `-[[Ω']]` when it is nonpositive.
-This is the change of variables formula `∫_Ω Φ^* ω = ± ∫_{Ω'} ω` for compactly supported top-degree
-forms. The Jacobian may vanish at some points, as for `x ↦ x ^ 3`. On a preconnected `Ω` on which
-the Jacobian does not vanish, its sign is constant, so `Φ_# [[Ω]] = ± [[Ω']]`. The maps are
-self-maps of `E`, as are the transition maps between charts with values in a model space.
+The integration current is natural under changes of coordinates. If $`\Phi : E \to E` is smooth on
+$`\Omega`, maps $`\Omega` injectively onto $`\Omega'`, and is proper from $`\Omega` to $`\Omega'`,
+then the pushforward $`\Phi_\# [[\Omega]] = [[\Omega]] \circ \Phi^*` along the pullback of test
+forms {name}`TestFunction.pullbackCLM` is $`[[\Omega']]` when the Jacobian determinant of $`\Phi` is
+nonnegative on $`\Omega`, and $`-[[\Omega']]` when it is nonpositive. This is the change of
+variables formula $`\int_\Omega \Phi^* \omega = \pm \int_{\Omega'} \omega` for compactly supported
+top-degree forms. The Jacobian may vanish at some points, as for $`x \mapsto x^3`. On a preconnected
+$`\Omega` on which the Jacobian does not vanish, its sign is constant, so
+$`\Phi_\# [[\Omega]] = \pm [[\Omega']]`. The maps are self-maps of $`E`, as are the transition maps
+between charts with values in a model space.
 
 ## Main declarations
 
-* `Orientation.integrationCurrent o Ω`: the oriented integration current `[[Ω]]`.
-* `Orientation.integrationCurrent_apply`: `[[Ω]] ω = ∫ x, ω x b ∂b.addHaar` for every basis `b` of
-  orientation `o`; `Orientation.integrationCurrent_apply_eq_signBasis_mul` computes it in an
-  arbitrary basis.
-* `Orientation.integrationCurrent_apply_eq_integral_volume`: on an inner product space,
-  `[[Ω]] ω = ∫ x, ω x b` against the volume for every positively oriented orthonormal basis `b`.
-* `Orientation.integrationCurrent_neg`: `[[Ω]]` changes sign with the orientation.
-* `Orientation.integrationCurrent_comp_extDerivCLM`: `[[Ω]]` has zero boundary, `[[Ω]] ∘ d = 0`.
-* `Orientation.integrationCurrent_monoCLM`: restriction to a smaller open set.
-* `Orientation.integrationCurrent_positiveOrientation_apply`: in dimension zero, the positively
-  oriented point is the Dirac current at the origin.
-* `Orientation.integrationCurrent_pullbackCLM`: change of variables, `[[Ω]] (Φ^* ω) = ε [[Ω']] ω`
-  when the Jacobian determinant of `Φ` has the sign `ε = ±1` on `Ω`;
-  `Orientation.integrationCurrent_pullbackCLM_of_nonneg` and
-  `Orientation.integrationCurrent_pullbackCLM_of_nonpos` are the two cases.
-* `Orientation.integrationCurrent_comp_pullbackCLM`: the pushforward `Φ_# [[Ω]]` is `ε [[Ω']]`.
-* `Orientation.exists_integrationCurrent_comp_pullbackCLM_eq_smul`: on a preconnected `Ω` with
-  nonvanishing Jacobian, `Φ_# [[Ω]] = ± [[Ω']]`.
+* {forward}`Orientation.integrationCurrent`: the oriented integration current $`[[\Omega]]` of
+  $`\Omega` for the orientation $`o`.
+* {forward}`Orientation.integrationCurrent_apply`:
+  $`[[\Omega]]\,\omega = \int \omega(x)(b)\, d\mu_b(x)`, where $`\mu_b` is the Haar measure
+  {name}`Module.Basis.addHaar` of $`b` for every basis $`b` of orientation $`o`;
+  {forward}`Orientation.integrationCurrent_apply_eq_signBasis_mul` computes it in an arbitrary
+  basis.
+* {forward}`Orientation.integrationCurrent_apply_eq_integral_volume`: on an inner product space,
+  $`[[\Omega]]\,\omega = \int \omega(x)(b)\, dx` against the volume for every positively oriented
+  orthonormal basis $`b`.
+* {forward}`Orientation.integrationCurrent_neg`: $`[[\Omega]]` changes sign with the orientation.
+* {forward}`Orientation.integrationCurrent_comp_extDerivCLM`: $`[[\Omega]]` has zero boundary,
+  $`[[\Omega]] \circ d = 0`.
+* {forward}`Orientation.integrationCurrent_monoCLM`: restriction to a smaller open set.
+* {forward}`Orientation.integrationCurrent_positiveOrientation_apply`: in dimension zero, the
+  positively oriented point is the Dirac current at the origin.
+* {forward}`Orientation.integrationCurrent_pullbackCLM`: change of variables,
+  $`[[\Omega]](\Phi^* \omega) = \varepsilon\, [[\Omega']]\,\omega` when the Jacobian determinant of
+  $`\Phi` has the sign $`\varepsilon = \pm1` on $`\Omega`;
+  {forward}`Orientation.integrationCurrent_pullbackCLM_of_nonneg` and
+  {forward}`Orientation.integrationCurrent_pullbackCLM_of_nonpos` are the two cases.
+* {forward}`Orientation.integrationCurrent_comp_pullbackCLM`: the pushforward $`\Phi_\# [[\Omega]]`
+  is $`\varepsilon [[\Omega']]`.
+* {forward}`Orientation.exists_integrationCurrent_comp_pullbackCLM_eq_smul`: on a preconnected
+  $`\Omega` with nonvanishing Jacobian, $`\Phi_\# [[\Omega]] = \pm [[\Omega']]`.
 
 ## References
 
-* H. Federer, *Geometric Measure Theory*, §4.1.7.
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Chapter 16 (including the
+* H. Federer, _Geometric Measure Theory_, §4.1.7.
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Chapter 16 (including the
   diffeomorphism invariance of the integral of a form).
 -/
 
@@ -79,10 +94,12 @@ open scoped Distributions
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {Ω Ω' : Opens E} {m : ℕ} {n : ℕ∞}
 
-/-- The **oriented integration current** `[[Ω]]` of an open set `Ω` of an oriented real vector
-space `E` of dimension `m`: the continuous linear functional `ω ↦ ∫_Ω ω` on test `m`-forms on `Ω`.
-For any basis `b` of orientation `o` it is `ω ↦ ∫ x, ω x b ∂b.addHaar`
-(`Orientation.integrationCurrent_apply`). If `m` is not the dimension of `E`, it is zero. -/
+/-- The *oriented integration current* $`[[\Omega]]` of an open set {lean}`Ω` of an oriented real
+vector space {lean}`E` of dimension {lean}`m`: the continuous linear functional
+$`\omega \mapsto \int_{\Omega} \omega` on test {lean}`m`-forms on {lean}`Ω`. For any basis $`b` of
+orientation {lean}`o` it is $`\omega \mapsto \int \omega(x)(b)\, d\mu_b(x)`
+({forward}`Orientation.integrationCurrent_apply`). If {lean}`m` is not the dimension of {lean}`E`,
+it is zero. -/
 noncomputable def integrationCurrent (o : Orientation ℝ E (Fin m)) (Ω : Opens E) :
     𝓓^{n}(Ω, E [⋀^Fin m]→L[ℝ] ℝ) →L[ℝ] ℝ :=
   if h : finrank ℝ E = m then
@@ -93,9 +110,10 @@ noncomputable def integrationCurrent (o : Orientation ℝ E (Fin m)) (Ω : Opens
         b.addHaar (fun _ ↦ (1 : ℝ))
   else 0
 
-/-- The integration current `[[Ω]]` evaluated on a test top form `ω`, computed in an arbitrary
-basis `b`: it is the integral of the coefficient `ω x b` against the Haar measure normalized by
-`b`, multiplied by the sign `o.signBasis b` of `b` relative to the orientation `o`. -/
+/-- The integration current $`[[\Omega]]` evaluated on a test top form {lean}`ω`, computed in an
+arbitrary basis {lean}`b`: it is the integral of the coefficient $`\omega x b` against the Haar
+measure normalized by {lean}`b`, multiplied by the sign {lean}`o.signBasis b` of {lean}`b` relative
+to the orientation {lean}`o`. -/
 theorem integrationCurrent_apply_eq_signBasis_mul (o : Orientation ℝ E (Fin m)) (Ω : Opens E)
     (b : Basis (Fin m) ℝ E) (ω : 𝓓^{n}(Ω, E [⋀^Fin m]→L[ℝ] ℝ)) :
     o.integrationCurrent Ω ω = (o.signBasis b : ℝ) * ∫ x, ω x b ∂b.addHaar := by
@@ -105,18 +123,18 @@ theorem integrationCurrent_apply_eq_signBasis_mul (o : Orientation ℝ E (Fin m)
     integralAgainstBilinCLM_eq_integral ((locallyIntegrable_const (1 : ℝ)).locallyIntegrableOn _)]
   simp
 
-/-- The integration current `[[Ω]]` evaluated on a test top form `ω` is the integral of the
-coefficient `ω x b` against the Haar measure normalized by `b`, for every basis `b` of the given
-orientation. -/
+/-- The integration current $`[[\Omega]]` evaluated on a test top form {lean}`ω` is the integral of
+the coefficient $`\omega x b` against the Haar measure normalized by {lean}`b`, for every basis
+{lean}`b` of the given orientation. -/
 theorem integrationCurrent_apply (o : Orientation ℝ E (Fin m)) (Ω : Opens E)
     (b : Basis (Fin m) ℝ E) (hb : b.orientation = o) (ω : 𝓓^{n}(Ω, E [⋀^Fin m]→L[ℝ] ℝ)) :
     o.integrationCurrent Ω ω = ∫ x, ω x b ∂b.addHaar := by
   subst hb
   simp [integrationCurrent_apply_eq_signBasis_mul _ Ω b]
 
-/-- On a finite-dimensional inner product space, the integration current `[[Ω]]` evaluated on a
-test top form `ω` is the integral of `ω x b` against the volume, for every orthonormal basis `b` of
-the given orientation. -/
+/-- On a finite-dimensional inner product space, the integration current $`[[\Omega]]` evaluated on
+a test top form {lean}`ω` is the integral of $`\omega x b` against the volume, for every orthonormal
+basis {lean}`b` of the given orientation. -/
 theorem integrationCurrent_apply_eq_integral_volume {F : Type*} [NormedAddCommGroup F]
     [InnerProductSpace ℝ F] [FiniteDimensional ℝ F] [MeasurableSpace F] [BorelSpace F]
     {Ω : Opens F} (o : Orientation ℝ F (Fin m)) (b : OrthonormalBasis (Fin m) ℝ F)
@@ -130,7 +148,7 @@ theorem integrationCurrent_eq_zero_of_finrank_ne (o : Orientation ℝ E (Fin m))
     (o.integrationCurrent Ω : 𝓓^{n}(Ω, E [⋀^Fin m]→L[ℝ] ℝ) →L[ℝ] ℝ) = 0 := by
   simp [integrationCurrent, h]
 
-/-- **Orientation reversal**: the integration current of the opposite orientation is the negative
+/-- *Orientation reversal*: the integration current of the opposite orientation is the negative
 of the integration current. -/
 @[simp]
 theorem integrationCurrent_neg (o : Orientation ℝ E (Fin m)) (Ω : Opens E) :
@@ -142,7 +160,7 @@ theorem integrationCurrent_neg (o : Orientation ℝ E (Fin m)) (Ω : Opens E) :
     simp [integrationCurrent_apply_eq_signBasis_mul _ Ω b]
   · simp [integrationCurrent_eq_zero_of_finrank_ne _ Ω h]
 
-/-- **Stokes' theorem for test forms**: the integration current annihilates every exact test
+/-- *Stokes' theorem for test forms*: the integration current annihilates every exact test
 form. -/
 @[simp]
 theorem integrationCurrent_extDerivCLM {k : ℕ} (o : Orientation ℝ E (Fin (k + 1)))
@@ -156,7 +174,7 @@ theorem integrationCurrent_extDerivCLM {k : ℕ} (o : Orientation ℝ E (Fin (k 
       mul_zero]
   · simp [integrationCurrent_eq_zero_of_finrank_ne o Ω h]
 
-/-- The integration current has **zero boundary**: `[[Ω]] ∘ d = 0`. -/
+/-- The integration current has *zero boundary*: $`[[\Omega]] \circ d = 0`. -/
 theorem integrationCurrent_comp_extDerivCLM {k : ℕ} (o : Orientation ℝ E (Fin (k + 1)))
     (Ω : Opens E) :
     o.integrationCurrent Ω ∘L (extDerivCLM : 𝓓(Ω, E [⋀^Fin k]→L[ℝ] ℝ) →L[ℝ] _) = 0 := by
@@ -164,7 +182,7 @@ theorem integrationCurrent_comp_extDerivCLM {k : ℕ} (o : Orientation ℝ E (Fi
   simp
 
 /-- The integration current is compatible with restriction: on a test form extended by zero from
-a smaller open set `Ω'`, the integration current of `Ω` is that of `Ω'`. -/
+a smaller open set {lean}`Ω'`, the integration current of {lean}`Ω` is that of {lean}`Ω'`. -/
 @[simp]
 theorem integrationCurrent_monoCLM (o : Orientation ℝ E (Fin m)) (h : Ω' ≤ Ω)
     (ω : 𝓓^{n}(Ω', E [⋀^Fin m]→L[ℝ] ℝ)) :
@@ -177,7 +195,7 @@ theorem integrationCurrent_monoCLM (o : Orientation ℝ E (Fin m)) (h : Ω' ≤ 
     simp [monoCLM_apply, h]
   · simp [integrationCurrent_eq_zero_of_finrank_ne o _ hm]
 
-/-- **Degree zero**: on a zero-dimensional space, the integration current of the positive
+/-- *Degree zero*: on a zero-dimensional space, the integration current of the positive
 orientation is the Dirac current at the origin. -/
 theorem integrationCurrent_positiveOrientation_apply [Subsingleton E] (Ω : Opens E)
     (ω : 𝓓^{n}(Ω, E [⋀^Fin 0]→L[ℝ] ℝ)) :
@@ -191,9 +209,10 @@ section Pullback
 variable {Φ : E → E} {hΦ : ContDiffOn ℝ (⊤ : ℕ∞) Φ Ω}
   {hΦp : ∀ K : Set E, IsCompact K → K ⊆ Ω' → IsCompact ((Ω : Set E) ∩ Φ ⁻¹' K)}
 
-/-- **Change of variables for the integration current**: if `Φ` maps `Ω` injectively onto `Ω'`
-and its Jacobian determinant has the sign `ε = ±1` on `Ω` (it may vanish), then
-`[[Ω]] (Φ^* ω) = ε [[Ω']] ω` for every test top form `ω` on `Ω'`. -/
+/-- *Change of variables for the integration current*: if {lean}`Φ` maps {lean}`Ω` injectively onto
+{lean}`Ω'` and its Jacobian determinant has the sign $`\varepsilon = \pm1` on {lean}`Ω` (it may
+vanish), then $`[[\Omega]](\Phi^* \omega) = \varepsilon\, [[\Omega']]\,\omega` for every test top
+form {lean}`ω` on {lean}`Ω'`. -/
 theorem integrationCurrent_pullbackCLM (o : Orientation ℝ E (Fin m)) (hinj : Set.InjOn Φ Ω)
     (himage : Φ '' Ω = Ω') (ε : ℤˣ)
     (hε : ∀ x ∈ Ω, (fderiv ℝ Φ x).det = ε * |(fderiv ℝ Φ x).det|)
@@ -231,9 +250,9 @@ theorem integrationCurrent_pullbackCLM (o : Orientation ℝ E (Fin m)) (hinj : S
   linear_combination -(o.signBasis b : ℝ) * (∫ x in Ω,
     (ω (Φ x)).compContinuousLinearMap (fderiv ℝ Φ x) b ∂b.addHaar) * hεε
 
-/-- **Diffeomorphism invariance of the integration current**: if `Φ` maps `Ω` injectively onto
-`Ω'` and its Jacobian determinant has the sign `ε = ±1` on `Ω`, then the pushforward
-`Φ_# [[Ω]] = [[Ω]] ∘ Φ^*` is `ε [[Ω']]`. -/
+/-- *Diffeomorphism invariance of the integration current*: if {lean}`Φ` maps {lean}`Ω` injectively
+onto {lean}`Ω'` and its Jacobian determinant has the sign $`\varepsilon = \pm1` on {lean}`Ω`, then
+the pushforward $`\Phi_\# [[\Omega]] = [[\Omega]] \circ \Phi^*` is $`\varepsilon [[\Omega']]`. -/
 theorem integrationCurrent_comp_pullbackCLM (o : Orientation ℝ E (Fin m))
     (hinj : Set.InjOn Φ Ω) (himage : Φ '' Ω = Ω') (ε : ℤˣ)
     (hε : ∀ x ∈ Ω, (fderiv ℝ Φ x).det = ε * |(fderiv ℝ Φ x).det|) :
@@ -241,8 +260,9 @@ theorem integrationCurrent_comp_pullbackCLM (o : Orientation ℝ E (Fin m))
   ext ω
   exact integrationCurrent_pullbackCLM o hinj himage ε hε ω
 
-/-- **Change of variables, orientation-preserving case**: if `Φ` maps `Ω` injectively onto `Ω'`
-with nonnegative Jacobian determinant, then `[[Ω]] (Φ^* ω) = [[Ω']] ω`. -/
+/-- *Change of variables, orientation-preserving case*: if {lean}`Φ` maps {lean}`Ω` injectively onto
+{lean}`Ω'` with nonnegative Jacobian determinant, then
+$`[[\Omega]](\Phi^* \omega) = [[\Omega']]\,\omega`. -/
 theorem integrationCurrent_pullbackCLM_of_nonneg (o : Orientation ℝ E (Fin m))
     (hinj : Set.InjOn Φ Ω) (himage : Φ '' Ω = Ω') (hdet : ∀ x ∈ Ω, 0 ≤ (fderiv ℝ Φ x).det)
     (ω : 𝓓(Ω', E [⋀^Fin m]→L[ℝ] ℝ)) :
@@ -250,8 +270,9 @@ theorem integrationCurrent_pullbackCLM_of_nonneg (o : Orientation ℝ E (Fin m))
   simpa using integrationCurrent_pullbackCLM o hinj himage 1
     (fun x hx ↦ by simp [abs_of_nonneg (hdet x hx)]) ω
 
-/-- **Change of variables, orientation-reversing case**: if `Φ` maps `Ω` injectively onto `Ω'`
-with nonpositive Jacobian determinant, then `[[Ω]] (Φ^* ω) = -[[Ω']] ω`. -/
+/-- *Change of variables, orientation-reversing case*: if {lean}`Φ` maps {lean}`Ω` injectively onto
+{lean}`Ω'` with nonpositive Jacobian determinant, then
+$`[[\Omega]](\Phi^* \omega) = -[[\Omega']]\,\omega`. -/
 theorem integrationCurrent_pullbackCLM_of_nonpos (o : Orientation ℝ E (Fin m))
     (hinj : Set.InjOn Φ Ω) (himage : Φ '' Ω = Ω') (hdet : ∀ x ∈ Ω, (fderiv ℝ Φ x).det ≤ 0)
     (ω : 𝓓(Ω', E [⋀^Fin m]→L[ℝ] ℝ)) :
@@ -259,9 +280,9 @@ theorem integrationCurrent_pullbackCLM_of_nonpos (o : Orientation ℝ E (Fin m))
   simpa using integrationCurrent_pullbackCLM o hinj himage (-1)
     (fun x hx ↦ by simp [abs_of_nonpos (hdet x hx)]) ω
 
-/-- **Diffeomorphism invariance on a preconnected domain**: if `Φ` maps a preconnected `Ω`
-injectively onto `Ω'` and its Jacobian determinant does not vanish on `Ω`, then the pushforward
-`Φ_# [[Ω]]` is `[[Ω']]` or `-[[Ω']]`. -/
+/-- *Diffeomorphism invariance on a preconnected domain*: if {lean}`Φ` maps a preconnected {lean}`Ω`
+injectively onto {lean}`Ω'` and its Jacobian determinant does not vanish on {lean}`Ω`, then the
+pushforward $`\Phi_\# [[\Omega]]` is $`[[\Omega']]` or $`-[[\Omega']]`. -/
 theorem exists_integrationCurrent_comp_pullbackCLM_eq_smul (o : Orientation ℝ E (Fin m))
     (hΩ : IsPreconnected (Ω : Set E)) (hinj : Set.InjOn Φ Ω) (himage : Φ '' Ω = Ω')
     (hdet : ∀ x ∈ Ω, (fderiv ℝ Φ x).det ≠ 0) :

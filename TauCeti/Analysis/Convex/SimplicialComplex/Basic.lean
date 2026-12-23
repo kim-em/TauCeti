@@ -8,15 +8,18 @@ module
 public import Mathlib.Analysis.Convex.SimplicialComplex.Basic
 public import Mathlib.Analysis.Convex.Topology
 public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vertices and underlying spaces of geometric simplicial complexes
 
 Points of faces are vertices, and the vertex set is monotone under inclusion of complexes. If every
-point of a set `A` in the underlying space is a vertex, as for a full lattice triangulation and its
-lattice, a face with vertices in `A` contains no other points of `A`
-(`Geometry.SimplicialComplex.convexHull_inter_eq_of_inter_subset_vertices`). The underlying space
-is compact for a finite face set, and closed when its closed simplices form a locally finite
+point of a set $`A` in the underlying space is a vertex, as for a full lattice triangulation and its
+lattice, a face with vertices in $`A` contains no other points of $`A`
+({forward}`Geometry.SimplicialComplex.convexHull_inter_eq_of_inter_subset_vertices`). The underlying
+space is compact for a finite face set, and closed when its closed simplices form a locally finite
 family.
 -/
 
@@ -36,9 +39,9 @@ theorem mem_vertices_of_mem_faces {s : Finset E} (hs : s ∈ K.faces) {x : E} (h
 theorem vertices_mono {L : SimplicialComplex 𝕜 E} (h : K ≤ L) : K.vertices ⊆ L.vertices :=
   fun _ hx => h hx
 
-/-- If every point of a set `A` in the underlying space of a complex is a vertex, then a face with
-vertices in `A` contains no points of `A` but its vertices. For a full lattice triangulation, `A`
-is the lattice. Other vertices of the complex need not lie in `A`. -/
+/-- If every point of a set {lean}`A` in the underlying space of a complex is a vertex, then a face
+with vertices in {lean}`A` contains no points of {lean}`A` but its vertices. For a full lattice
+triangulation, {lean}`A` is the lattice. Other vertices of the complex need not lie in {lean}`A`. -/
 theorem convexHull_inter_eq_of_inter_subset_vertices {A : Set E} (hK : K.space ∩ A ⊆ K.vertices)
     {s : Finset E} (hs : s ∈ K.faces) (hsA : (s : Set E) ⊆ A) :
     convexHull 𝕜 (s : Set E) ∩ A = s :=

@@ -8,19 +8,23 @@ module
 public import Mathlib.Analysis.Complex.OperatorNorm
 public import TauCeti.Analysis.Distribution.TestFunction.Postcomp
 import TauCeti.Analysis.Distribution.ContDiffMapSupportedIn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complexifying bilinear maps on test functions
 
-A real-bilinear map `B` on real test functions on open sets `Ω₁` and `Ω₂`, with values in a
-complex vector space, extends to a complex-bilinear map on complex ones,
-`(φ, ψ) ↦ B (Re φ) (Re ψ) - B (Im φ) (Im ψ) + i (B (Re φ) (Im ψ) + B (Im φ) (Re ψ))`
-(`LinearMap.complexifyTestFunction`). On real test functions it is `B` again
-(`LinearMap.complexifyTestFunction_postcompCLM_ofRealCLM`), it is the only complex-bilinear map
-with this property (`LinearMap.eq_complexifyTestFunction`), and it is real-linear in `B`. A bound
-of `B` on functions supported in compact sets by a product of `C^k` seminorms gives one of the
-extension, with an extra factor `4` (`LinearMap.norm_complexifyTestFunction_ofSupportedIn_le`).
-This is how kernel theorems stated for complex test functions apply to real ones.
+A real-bilinear map $`B` on real test functions on open sets $`\Omega_1` and $`\Omega_2`, with
+values in a complex vector space, extends to a complex-bilinear map on complex ones,
+$`(\varphi, \psi) \mapsto B(\operatorname{Re} \varphi, \operatorname{Re} \psi) - B(\operatorname{Im} \varphi, \operatorname{Im} \psi) + i \left(B(\operatorname{Re} \varphi, \operatorname{Im} \psi) + B(\operatorname{Im} \varphi, \operatorname{Re} \psi)\right)`
+({forward}`LinearMap.complexifyTestFunction`). On real test functions it is $`B` again
+({forward}`LinearMap.complexifyTestFunction_postcompCLM_ofRealCLM`), it is the only complex-bilinear
+map with this property ({forward}`LinearMap.eq_complexifyTestFunction`), and it is real-linear in
+$`B`. A bound of $`B` on functions supported in compact sets by a product of $`C^k` seminorms gives
+one of the extension, with an extra factor $`4`
+({forward}`LinearMap.norm_complexifyTestFunction_ofSupportedIn_le`). This is how kernel theorems
+stated for complex test functions apply to real ones.
 -/
 
 public section
@@ -40,8 +44,8 @@ section Module
 variable {F : Type*} [AddCommGroup F] [Module ℝ F] [Module ℂ F] [IsScalarTower ℝ ℂ F]
 
 /-- The complex-bilinear extension
-`(φ, ψ) ↦ B (Re φ) (Re ψ) - B (Im φ) (Im ψ) + i (B (Re φ) (Im ψ) + B (Im φ) (Re ψ))` of a
-real-bilinear map on real test functions to complex ones. -/
+$`(\varphi, \psi) \mapsto B(\operatorname{Re} \varphi, \operatorname{Re} \psi) - B(\operatorname{Im} \varphi, \operatorname{Im} \psi) + i \left(B(\operatorname{Re} \varphi, \operatorname{Im} \psi) + B(\operatorname{Im} \varphi, \operatorname{Re} \psi)\right)`
+of a real-bilinear map on real test functions to complex ones. -/
 def complexifyTestFunction (B : 𝓓^{n₁}(Ω₁, ℝ) →ₗ[ℝ] 𝓓^{n₂}(Ω₂, ℝ) →ₗ[ℝ] F) :
     𝓓^{n₁}(Ω₁, ℂ) →ₗ[ℂ] 𝓓^{n₂}(Ω₂, ℂ) →ₗ[ℂ] F :=
   LinearMap.mk₂ ℂ (fun φ ψ ↦
@@ -72,7 +76,7 @@ theorem complexifyTestFunction_apply (B : 𝓓^{n₁}(Ω₁, ℝ) →ₗ[ℝ] �
         B (postcompCLM (𝕜 := ℝ) imCLM φ) (postcompCLM (𝕜 := ℝ) reCLM ψ)) := by
   simp only [complexifyTestFunction, mk₂_apply]
 
-/-- On real test functions, the complex-bilinear extension of `B` is `B`. -/
+/-- On real test functions, the complex-bilinear extension of {lean}`B` is {lean}`B`. -/
 @[simp]
 theorem complexifyTestFunction_postcompCLM_ofRealCLM
     (B : 𝓓^{n₁}(Ω₁, ℝ) →ₗ[ℝ] 𝓓^{n₂}(Ω₂, ℝ) →ₗ[ℝ] F) (φ : 𝓓^{n₁}(Ω₁, ℝ)) (ψ : 𝓓^{n₂}(Ω₂, ℝ)) :
@@ -80,8 +84,8 @@ theorem complexifyTestFunction_postcompCLM_ofRealCLM
       (postcompCLM (𝕜 := ℝ) ofRealCLM ψ) = B φ ψ := by
   simp [complexifyTestFunction_apply]
 
-/-- The complex-bilinear extension of `B` is the only complex-bilinear map which agrees with `B`
-on real test functions. -/
+/-- The complex-bilinear extension of {lean}`B` is the only complex-bilinear map which agrees with
+{lean}`B` on real test functions. -/
 theorem eq_complexifyTestFunction {B : 𝓓^{n₁}(Ω₁, ℝ) →ₗ[ℝ] 𝓓^{n₂}(Ω₂, ℝ) →ₗ[ℝ] F}
     {C : 𝓓^{n₁}(Ω₁, ℂ) →ₗ[ℂ] 𝓓^{n₂}(Ω₂, ℂ) →ₗ[ℂ] F}
     (hC : ∀ φ ψ, C (postcompCLM (𝕜 := ℝ) ofRealCLM φ) (postcompCLM (𝕜 := ℝ) ofRealCLM ψ) =
@@ -96,7 +100,7 @@ theorem eq_complexifyTestFunction {B : 𝓓^{n₁}(Ω₁, ℝ) →ₗ[ℝ] 𝓓^
     smul_add, smul_smul, I_mul_I, neg_smul]
   module
 
-/-- The complex-bilinear extension is additive in `B`. -/
+/-- The complex-bilinear extension is additive in {lean}`B`. -/
 @[simp]
 theorem complexifyTestFunction_add (B B' : 𝓓^{n₁}(Ω₁, ℝ) →ₗ[ℝ] 𝓓^{n₂}(Ω₂, ℝ) →ₗ[ℝ] F) :
     complexifyTestFunction (B + B') = complexifyTestFunction B + complexifyTestFunction B' := by
@@ -104,7 +108,7 @@ theorem complexifyTestFunction_add (B B' : 𝓓^{n₁}(Ω₁, ℝ) →ₗ[ℝ] �
   simp only [complexifyTestFunction_apply, LinearMap.add_apply]
   module
 
-/-- The complex-bilinear extension commutes with real scalar multiplication of `B`. -/
+/-- The complex-bilinear extension commutes with real scalar multiplication of {lean}`B`. -/
 @[simp]
 theorem complexifyTestFunction_smul (c : ℝ) (B : 𝓓^{n₁}(Ω₁, ℝ) →ₗ[ℝ] 𝓓^{n₂}(Ω₂, ℝ) →ₗ[ℝ] F) :
     complexifyTestFunction (c • B) = (c : ℂ) • complexifyTestFunction B := by
@@ -115,8 +119,9 @@ theorem complexifyTestFunction_smul (c : ℝ) (B : 𝓓^{n₁}(Ω₁, ℝ) →�
 
 end Module
 
-/-- A bound of `B` on functions supported in compact sets `K₁ ⊆ Ω₁` and `K₂ ⊆ Ω₂` by a product of
-`C^k` seminorms gives one of its complex-bilinear extension. -/
+/-- A bound of {lean}`B` on functions supported in compact sets $`K_1 \subseteq \Omega_1` and
+$`K_2 \subseteq \Omega_2` by a product of $`C^k` seminorms gives one of its complex-bilinear
+extension. -/
 theorem norm_complexifyTestFunction_ofSupportedIn_le {F : Type*} [SeminormedAddCommGroup F]
     [NormedSpace ℝ F] [NormedSpace ℂ F] [IsScalarTower ℝ ℂ F]
     {B : 𝓓^{n₁}(Ω₁, ℝ) →ₗ[ℝ] 𝓓^{n₂}(Ω₂, ℝ) →ₗ[ℝ] F} {K₁ : Compacts E} {K₂ : Compacts D}

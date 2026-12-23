@@ -10,66 +10,80 @@ public import Mathlib.Analysis.Fourier.Convolution
 import TauCeti.Analysis.Convolution.Basic
 import TauCeti.Analysis.Convolution.Young
 import TauCeti.Analysis.Distribution.SchwartzSpace.Fourier
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convolution and the Fourier transform on Schwartz space
 
-For a Schwartz symbol `σ : 𝓢(E, ℂ)`, the Fourier multiplier `φ ↦ 𝓕⁻ (σ • 𝓕 φ)` on Schwartz
-functions (Mathlib's `SchwartzMap.fourierMultiplierCLM`) is convolution with the Schwartz function
-`𝓕⁻ σ`:
+For a Schwartz symbol $`\sigma : \mathcal{S}(E, \mathbb{C})`, the Fourier multiplier
+$`\varphi \mapsto \mathcal{F}^- (\sigma \cdot \mathcal{F} \varphi)` on Schwartz functions (Mathlib's
+{name}`SchwartzMap.fourierMultiplierCLM`) is convolution with the Schwartz function
+$`\mathcal{F}^- \sigma`:
 
-`𝓕⁻ (σ • 𝓕 φ) x = ∫ 𝓕⁻ σ (x - y) • φ y`.
+$`\mathcal{F}^-(\sigma \cdot \mathcal{F} \varphi)(x) = \int \mathcal{F}^- \sigma(x - y) \cdot \varphi(y)`.
 
-This is the convolution theorem `SchwartzMap.fourier_convolution` read backwards. It identifies
-the kernel of a multiplier whose symbol is smooth and rapidly decreasing, which is the form taken
-by the truncated symbols in the Littlewood–Paley proof of the Mihlin–Hörmander multiplier theorem.
-By Young's inequality (`MeasureTheory.eLpNorm_convolution_le`), such a multiplier is bounded in
-every `Lᵖ` norm, `1 ≤ p ≤ ∞`, by the `L¹` norm of its kernel: `‖T_σ φ‖_p ≤ ‖𝓕⁻ σ‖₁ ‖φ‖_p`.
+This is the convolution theorem {name}`SchwartzMap.fourier_convolution` read backwards. It
+identifies the kernel of a multiplier whose symbol is smooth and rapidly decreasing, which is the
+form taken by the truncated symbols in the Littlewood–Paley proof of the Mihlin–Hörmander multiplier
+theorem. By Young's inequality ({name}`MeasureTheory.eLpNorm_convolution_le`), such a multiplier is
+bounded in every $`L^p` norm, $`1 \le p \le \infty`, by the $`L^1` norm of its kernel:
+$`\|T_\sigma \varphi\|_p \le \|\mathcal{F}^- \sigma\|_1 \|\varphi\|_p`.
 
 Dually, the Fourier transform turns pointwise products into convolutions: for Schwartz functions
-`f`, `g` and a continuous bilinear map `B`,
+$`f`, $`g` and a continuous bilinear map $`B`,
 
-`𝓕 (B (f ·) (g ·)) ξ = ∫ B (𝓕 f t) (𝓕 g (ξ - t)) dt`.
+$`\mathcal{F}(B(f(\cdot), g(\cdot)))(\xi) = \int B(\mathcal{F} f(t), \mathcal{F} g(\xi - t)) \, dt`.
 
-This follows from the inverse convolution theorem `𝓕⁻ (f ⋆ g) = 𝓕⁻ f · 𝓕⁻ g`, which in turn is
-Mathlib's `Real.fourier_bilin_convolution_eq` composed with the reflection `ξ ↦ -ξ`. It is the
-starting point of the estimates for multiplication operators on Sobolev spaces.
+This follows from the inverse convolution theorem
+$`\mathcal{F}^-(f \star g) = \mathcal{F}^- f \cdot \mathcal{F}^- g`, which in turn is Mathlib's
+{name}`Real.fourier_bilin_convolution_eq` composed with the reflection $`\xi \mapsto -\xi`. It is
+the starting point of the estimates for multiplication operators on Sobolev spaces.
 
 ## Main declarations
 
-* `SchwartzMap.fourierMultiplierCLM_eq_convolution`: the multiplier with symbol `σ` is
-  `SchwartzMap.convolution` with `𝓕⁻ σ`.
-* `SchwartzMap.fourierMultiplierCLM_apply_eq_integral`: the same, pointwise, as an integral.
-* `SchwartzMap.fourier_smulLeftCLM_fourierInv_apply`: the convolution theorem
-  `𝓕 (𝓕 K • 𝓕⁻ φ) y = ∫ x, K (x - y) * φ x` for an integrable kernel `K` and a test function `φ`.
-* `SchwartzMap.eLpNorm_fourierMultiplierCLM_le`: the `Lᵖ` bound `‖T_σ φ‖_p ≤ ‖𝓕⁻ σ‖₁ ‖φ‖_p`.
-* `SchwartzMap.fourier_convolution_fourierInv_apply`: the Fourier transform of the convolution of
-  `𝓕⁻ σ` with `f` is the bilinear multiplier `ξ ↦ B (σ ξ) (𝓕 f ξ)`.
-* `SchwartzMap.norm_fourierInv_bilin_fourier_apply_le`: the pointwise bound
-  `‖𝓕⁻ (B (σ ·) (𝓕 f ·)) x‖ ≤ ‖B‖ ‖𝓕⁻ σ‖₁ sup ‖f‖` for a bilinear multiplier with a Schwartz
-  symbol, such as an operator-valued one, and
-  `SchwartzMap.norm_integral_fourierChar_smul_bilin_fourier_le`: the same bound
-  `‖𝓕⁻ ρ‖₁ ‖B‖ ‖𝓕⁻ σ‖₁ sup ‖f‖` for the multiplier composed with the scalar multiplier `ρ`, written
-  as a single Fourier integral.
-* `SchwartzMap.integrable_sub_smul`: for a Schwartz function `f` and `u ∈ Lᵖ`, `1 ≤ p ≤ ∞`, the
-  convolution integral `∫ f (x - y) • u y` converges absolutely at every `x`.
-* `SchwartzMap.fourierInv_convolution`: the inverse Fourier transform of a convolution is the
-  pairing of the inverse Fourier transforms.
-* `SchwartzMap.lineDerivOp_convolution`, `SchwartzMap.iteratedLineDerivOp_convolution`: directional
-  derivatives of a convolution fall on the first factor.
-* `SchwartzMap.integral_iteratedFDeriv_compSubConstCLM_apply`: the derivatives of a convolution
-  integrate those of the translates of the first factor against the second.
-* `SchwartzMap.fourier_pairing`, `SchwartzMap.fourier_pairing_apply`: the Fourier transform of a
-  pointwise product is the convolution of the Fourier transforms.
-* `SchwartzMap.fourier_smulLeftCLM_apply`: the same for the product with a scalar Schwartz
-  function, `𝓕 (φ • f) ξ = ∫ 𝓕 φ t • 𝓕 f (ξ - t) dt`.
-* `SchwartzMap.fourier_smulLeftCLM_fourierMultiplierCLM_sub_apply`: the Fourier transform of the
-  commutator `φ J f - J (φ f)` of a Fourier multiplier `J` with symbol `g` and multiplication by
-  `φ` is `ξ ↦ ∫ 𝓕 φ (ξ - y) (g y - g ξ) 𝓕 f y dy`.
+* {forward}`SchwartzMap.fourierMultiplierCLM_eq_convolution`: the multiplier with symbol $`\sigma`
+  is {name}`SchwartzMap.convolution` with $`\mathcal{F}^- \sigma`.
+* {forward}`SchwartzMap.fourierMultiplierCLM_apply_eq_integral`: the same, pointwise, as an
+  integral.
+* {forward}`SchwartzMap.fourier_smulLeftCLM_fourierInv_apply`: the convolution theorem
+  $`\mathcal{F}(\mathcal{F} K \cdot \mathcal{F}^- \varphi)(y) = \int K(x - y) \varphi(x) \, dx` for
+  an integrable kernel $`K` and a test function $`\varphi`.
+* {forward}`SchwartzMap.eLpNorm_fourierMultiplierCLM_le`: the $`L^p` bound
+  $`\|T_\sigma \varphi\|_p \le \|\mathcal{F}^- \sigma\|_1 \|\varphi\|_p`.
+* {forward}`SchwartzMap.fourier_convolution_fourierInv_apply`: the Fourier transform of the
+  convolution of $`\mathcal{F}^- \sigma` with $`f` is the bilinear multiplier
+  $`\xi \mapsto B(\sigma(\xi), \mathcal{F} f(\xi))`.
+* {forward}`SchwartzMap.norm_fourierInv_bilin_fourier_apply_le`: the pointwise bound
+  $`\|\mathcal{F}^-(B(\sigma(\cdot), \mathcal{F} f(\cdot)))(x)\| \le \|B\| \|\mathcal{F}^- \sigma\|_1 \sup \|f\|`
+  for a bilinear multiplier with a Schwartz symbol, such as an operator-valued one, and
+  {forward}`SchwartzMap.norm_integral_fourierChar_smul_bilin_fourier_le`: the same bound
+  $`\|\mathcal{F}^- \rho\|_1 \|B\| \|\mathcal{F}^- \sigma\|_1 \sup \|f\|` for the multiplier
+  composed with the scalar multiplier $`\rho`, written as a single Fourier integral.
+* {forward}`SchwartzMap.integrable_sub_smul`: for a Schwartz function $`f` and $`u \in L^p`,
+  $`1 \le p \le \infty`, the convolution integral $`\int f(x - y) \cdot u(y)` converges absolutely
+  at every $`x`.
+* {forward}`SchwartzMap.fourierInv_convolution`: the inverse Fourier transform of a convolution is
+  the pairing of the inverse Fourier transforms.
+* {forward}`SchwartzMap.lineDerivOp_convolution`,
+  {forward}`SchwartzMap.iteratedLineDerivOp_convolution`: directional derivatives of a convolution
+  fall on the first factor.
+* {forward}`SchwartzMap.integral_iteratedFDeriv_compSubConstCLM_apply`: the derivatives of a
+  convolution integrate those of the translates of the first factor against the second.
+* {forward}`SchwartzMap.fourier_pairing`, {forward}`SchwartzMap.fourier_pairing_apply`: the Fourier
+  transform of a pointwise product is the convolution of the Fourier transforms.
+* {forward}`SchwartzMap.fourier_smulLeftCLM_apply`: the same for the product with a scalar Schwartz
+  function,
+  $`\mathcal{F}(\varphi \cdot f)(\xi) = \int \mathcal{F} \varphi(t) \cdot \mathcal{F} f(\xi - t) \, dt`.
+* {forward}`SchwartzMap.fourier_smulLeftCLM_fourierMultiplierCLM_sub_apply`: the Fourier transform
+  of the commutator $`\varphi J f - J(\varphi f)` of a Fourier multiplier $`J` with symbol $`g` and
+  multiplication by $`\varphi` is
+  $`\xi \mapsto \int \mathcal{F} \varphi(\xi - y) (g(y) - g(\xi)) \mathcal{F} f(y) \, dy`.
 
 ## References
 
-* L. Grafakos, *Classical Fourier Analysis*, 3rd ed., Sections 2.2 and 2.5.
+* L. Grafakos, _Classical Fourier Analysis_, 3rd ed., Sections 2.2 and 2.5.
 -/
 
 public section
@@ -88,28 +102,28 @@ section NotCompleteSpace
 variable {F₁ F₂ F₃ : Type*} [NormedAddCommGroup F₁] [NormedSpace ℂ F₁]
   [NormedAddCommGroup F₂] [NormedSpace ℂ F₂] [NormedAddCommGroup F₃] [NormedSpace ℂ F₃]
 
-/-- Into a space which is not complete, the convolution of Schwartz functions is `0`, as the
+/-- Into a space which is not complete, the convolution of Schwartz functions is $`0`, as the
 inverse Fourier transform defining it is. -/
 theorem convolution_eq_zero_of_not_completeSpace_target (B : F₁ →L[ℂ] F₂ →L[ℂ] F₃)
     (hF₃ : ¬CompleteSpace F₃) (f : 𝓢(E, F₁)) (g : 𝓢(E, F₂)) : convolution B f g = 0 := by
   simp [convolution, fourierInv_eq_zero_of_not_completeSpace hF₃]
 
 /-- If the first factor takes values in a space which is not complete, the convolution of Schwartz
-functions is `0`, as the Fourier transform of that factor is. -/
+functions is $`0`, as the Fourier transform of that factor is. -/
 theorem convolution_eq_zero_of_not_completeSpace_left (B : F₁ →L[ℂ] F₂ →L[ℂ] F₃)
     (hF₁ : ¬CompleteSpace F₁) (f : 𝓢(E, F₁)) (g : 𝓢(E, F₂)) : convolution B f g = 0 := by
   simp [convolution, fourier_eq_zero_of_not_completeSpace hF₁]
 
 /-- If the second factor takes values in a space which is not complete, the convolution of
-Schwartz functions is `0`, as the Fourier transform of that factor is. -/
+Schwartz functions is $`0`, as the Fourier transform of that factor is. -/
 theorem convolution_eq_zero_of_not_completeSpace_right (B : F₁ →L[ℂ] F₂ →L[ℂ] F₃)
     (hF₂ : ¬CompleteSpace F₂) (f : 𝓢(E, F₁)) (g : 𝓢(E, F₂)) : convolution B f g = 0 := by
   simp [convolution, fourier_eq_zero_of_not_completeSpace hF₂]
 
 end NotCompleteSpace
 
-/-- On Schwartz functions, the multiplier with a Schwartz symbol `σ` is convolution with the
-Schwartz function `𝓕⁻ σ`. -/
+/-- On Schwartz functions, the multiplier with a Schwartz symbol {lean}`σ` is convolution with the
+Schwartz function $`\mathcal{F}^- \sigma`. -/
 theorem fourierMultiplierCLM_eq_convolution (σ : 𝓢(E, ℂ)) :
     fourierMultiplierCLM F σ = convolution (lsmul ℂ ℂ) (𝓕⁻ σ) := by
   ext1 φ
@@ -123,8 +137,9 @@ theorem fourierMultiplierCLM_eq_convolution (σ : 𝓢(E, ℂ)) :
   · simp [fourierMultiplierCLM_apply, fourier_eq_zero_of_not_completeSpace hF,
       convolution_eq_zero_of_not_completeSpace_target _ hF]
 
-/-- The multiplier with a Schwartz symbol `σ` on Schwartz functions, as an integral against the
-kernel `𝓕⁻ σ`: `T_σ φ x = ∫ 𝓕⁻ σ (x - y) • φ y`. -/
+/-- The multiplier with a Schwartz symbol {lean}`σ` on Schwartz functions, as an integral against
+the kernel $`\mathcal{F}^- \sigma`:
+$`T_\sigma \varphi(x) = \int \mathcal{F}^- \sigma(x - y) \cdot \varphi(y)`. -/
 theorem fourierMultiplierCLM_apply_eq_integral (σ : 𝓢(E, ℂ)) (φ : 𝓢(E, F)) (x : E) :
     fourierMultiplierCLM F σ φ x = ∫ y, 𝓕⁻ σ (x - y) • φ y := by
   by_cases hF : CompleteSpace F
@@ -133,9 +148,9 @@ theorem fourierMultiplierCLM_apply_eq_integral (σ : 𝓢(E, ℂ)) (φ : 𝓢(E,
   · simp [fourierMultiplierCLM_apply, fourier_eq_zero_of_not_completeSpace hF,
       integral_of_not_completeSpace hF]
 
-/-- **The convolution theorem against a test function.** If the symbol `g` of temperate growth is
-the Fourier transform of an integrable kernel `K`, then for every test function `φ`,
-`𝓕 (g • 𝓕⁻ φ) y = ∫ x, K (x - y) * φ x`. -/
+/-- *The convolution theorem against a test function.* If the symbol {lean}`g` of temperate growth
+is the Fourier transform of an integrable kernel {lean}`K`, then for every test function {lean}`φ`,
+$`\mathcal{F}(g \cdot \mathcal{F}^- \varphi)(y) = \int K(x - y) \varphi(x) \, dx`. -/
 theorem fourier_smulLeftCLM_fourierInv_apply {K : E → ℂ} (hK : Integrable K) {g : E → ℂ}
     (hg : g.HasTemperateGrowth) (hgK : 𝓕 K = g) (φ : 𝓢(E, ℂ)) (y : E) :
     𝓕 (smulLeftCLM ℂ g (𝓕⁻ φ)) y = ∫ x, K (x - y) * φ x := by
@@ -163,8 +178,9 @@ theorem fourier_smulLeftCLM_fourierInv_apply {K : E → ℂ} (hK : Integrable K)
         rw [← integral_sub_right_eq_self (fun z ↦ K z * φ (y + z)) y]
         simp only [add_sub_cancel]
 
-/-- **`Lᵖ` bound for a multiplier with Schwartz symbol.** For `1 ≤ p ≤ ∞` the multiplier with a
-Schwartz symbol `σ` satisfies `‖T_σ φ‖_p ≤ ‖𝓕⁻ σ‖₁ ‖φ‖_p` on Schwartz functions. -/
+/-- *$`L^p` bound for a multiplier with Schwartz symbol.* For $`1 \le p \le \infty` the multiplier
+with a Schwartz symbol {lean}`σ` satisfies
+$`\|T_\sigma \varphi\|_p \le \|\mathcal{F}^- \sigma\|_1 \|\varphi\|_p` on Schwartz functions. -/
 theorem eLpNorm_fourierMultiplierCLM_le (σ : 𝓢(E, ℂ)) (φ : 𝓢(E, F))
     {p : ℝ≥0∞} (hp : 1 ≤ p) :
     eLpNorm (fourierMultiplierCLM F σ φ) p ≤ eLpNorm (𝓕⁻ (σ : E → ℂ)) 1 * eLpNorm φ p := by
@@ -179,8 +195,8 @@ theorem eLpNorm_fourierMultiplierCLM_le (σ : 𝓢(E, ℂ)) (φ : 𝓢(E, F))
     φ.continuous.aestronglyMeasurable hp).trans ?_
   grw [opENorm_lsmul_le, one_mul]
 
-/-- The convolution integral of an `Lᵖ` function, `1 ≤ p ≤ ∞`, against a Schwartz function
-converges absolutely at every point. -/
+/-- The convolution integral of an $`L^p` function, $`1 \le p \le \infty`, against a Schwartz
+function converges absolutely at every point. -/
 theorem integrable_sub_smul {𝕜 V G : Type*} [NormedField 𝕜] [NormedSpace ℝ 𝕜]
     [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V] [MeasurableSpace V]
     [BorelSpace V] [NormedAddCommGroup G] [NormedSpace 𝕜 G] {μ : Measure V} [μ.IsAddHaarMeasure]
@@ -220,17 +236,17 @@ theorem fourierInv_convolution [CompleteSpace F₃] (B : F₁ →L[ℂ] F₂ →
   ext ξ
   rw [fourierInv_convolution_apply, pairing_apply_apply]
 
-/-- The Fourier transform of the convolution of `𝓕⁻ σ` with `f` is the bilinear multiplier
-`ξ ↦ B (σ ξ) (𝓕 f ξ)`. -/
+/-- The Fourier transform of the convolution of $`\mathcal{F}^- \sigma` with {lean}`f` is the
+bilinear multiplier $`\xi \mapsto B(\sigma(\xi), \mathcal{F} f(\xi))`. -/
 theorem fourier_convolution_fourierInv_apply [CompleteSpace F₁] [CompleteSpace F₃]
     (B : F₁ →L[ℂ] F₂ →L[ℂ] F₃) (σ : 𝓢(E, F₁)) (f : 𝓢(E, F₂)) (ξ : E) :
     𝓕 (convolution B (𝓕⁻ σ) f) ξ = B (σ ξ) (𝓕 f ξ) := by
   rw [fourier_convolution, fourier_fourierInv_eq, pairing_apply_apply]
 
-/-- **Pointwise bound for a multiplier with a Schwartz symbol.** For a continuous bilinear map `B`,
-a Schwartz symbol `σ` and a Schwartz function `f` bounded by `M`, the function
-`𝓕⁻ (B (σ ·) (𝓕 f ·))`, which is the convolution of `𝓕⁻ σ` with `f`, is bounded by
-`‖B‖ ‖𝓕⁻ σ‖₁ M`. -/
+/-- *Pointwise bound for a multiplier with a Schwartz symbol.* For a continuous bilinear map
+{lean}`B`, a Schwartz symbol {lean}`σ` and a Schwartz function {lean}`f` bounded by {lean}`M`, the
+function $`\mathcal{F}^- (B (\sigma \cdot) (\mathcal{F} f \cdot))`, which is the convolution of
+$`\mathcal{F}^- \sigma` with {lean}`f`, is bounded by $`\|B\| \|\mathcal{F}^- \sigma\|_1 M`. -/
 theorem norm_fourierInv_bilin_fourier_apply_le [CompleteSpace F₁] (B : F₁ →L[ℂ] F₂ →L[ℂ] F₃)
     (σ : 𝓢(E, F₁)) (f : 𝓢(E, F₂)) {M : ℝ} (hf : ∀ y, ‖f y‖ ≤ M) (x : E) :
     ‖𝓕⁻ (fun ξ ↦ B (σ ξ) (𝓕 f ξ)) x‖ ≤ ‖B‖ * (∫ y, ‖𝓕⁻ σ y‖) * M := by
@@ -255,12 +271,14 @@ theorem norm_fourierInv_bilin_fourier_apply_le [CompleteSpace F₁] (B : F₁ �
   refine (norm_convolution_le_integral_norm_mul_norm B (𝓕⁻ σ).integrable (f.toLp ⊤) x).trans ?_
   gcongr
 
-/-- **Pointwise bound for a modulated multiplier.** For a scalar Schwartz function `ρ`, a
-continuous bilinear map `B`, a Schwartz symbol `σ` and a Schwartz function `f` bounded by `M`,
+/-- *Pointwise bound for a modulated multiplier.* For a scalar Schwartz function {lean}`ρ`, a
+continuous bilinear map {lean}`B`, a Schwartz symbol {lean}`σ` and a Schwartz function {lean}`f`
+bounded by {lean}`M`,
 
-`‖∫ 𝐞 ⟪ξ, x⟫ ρ(ξ) B (σ ξ) (𝓕 f ξ) dξ‖ ≤ ‖𝓕⁻ ρ‖₁ ‖B‖ ‖𝓕⁻ σ‖₁ M`:
+$`\left\|\int \mathbf{e}(\langle \xi, x \rangle) \rho(\xi) B(\sigma(\xi), \mathcal{F} f(\xi)) \, d\xi\right\| \le \|\mathcal{F}^- \rho\|_1 \|B\| \|\mathcal{F}^- \sigma\|_1 M`:
 
-the integral is the convolution of `𝓕⁻ ρ` with the convolution of `𝓕⁻ σ` with `f`. -/
+the integral is the convolution of $`\mathcal{F}^- \rho` with the convolution of
+$`\mathcal{F}^- \sigma` with {lean}`f`. -/
 theorem norm_integral_fourierChar_smul_bilin_fourier_le [CompleteSpace F₁]
     (ρ : 𝓢(E, ℂ)) (B : F₁ →L[ℂ] F₂ →L[ℂ] F₃) (σ : 𝓢(E, F₁)) (f : 𝓢(E, F₂)) {M : ℝ}
     (hf : ∀ y, ‖f y‖ ≤ M) (x : E) :
@@ -291,9 +309,9 @@ theorem norm_integral_fourierChar_smul_bilin_fourier_le [CompleteSpace F₁]
   rw [mul_assoc]
   exact mul_le_of_le_one_left h0 opNorm_lsmul_le
 
-/-- **The Fourier transform of a product is the convolution of the Fourier transforms.** For
-Schwartz functions `f`, `g` and a continuous bilinear map `B`, the Fourier transform of the
-pointwise product `x ↦ B (f x) (g x)` is the convolution of `𝓕 f` and `𝓕 g`. -/
+/-- *The Fourier transform of a product is the convolution of the Fourier transforms.* For Schwartz
+functions {lean}`f`, {lean}`g` and a continuous bilinear map {lean}`B`, the Fourier transform of the
+pointwise product $`x \mapsto B(f(x), g(x))` is the convolution of {lean}`𝓕 f` and {lean}`𝓕 g`. -/
 theorem fourier_pairing [CompleteSpace F₁] [CompleteSpace F₂] (B : F₁ →L[ℂ] F₂ →L[ℂ] F₃)
     (f : 𝓢(E, F₁)) (g : 𝓢(E, F₂)) :
     𝓕 (pairing B f g) = convolution B (𝓕 f) (𝓕 g) := by
@@ -307,7 +325,8 @@ theorem fourier_pairing [CompleteSpace F₁] [CompleteSpace F₂] (B : F₁ →L
       fourier_eq_zero_of_not_completeSpace hF]
 
 /-- The Fourier transform of a pointwise product of Schwartz functions, as an integral:
-`𝓕 (B (f ·) (g ·)) ξ = ∫ t, B (𝓕 f t) (𝓕 g (ξ - t))`. -/
+$`\mathcal{F}(B(f(\cdot), g(\cdot)))(\xi) = \int B(\mathcal{F} f(t), \mathcal{F} g(\xi - t)) \, dt`.
+-/
 theorem fourier_pairing_apply [CompleteSpace F₁] [CompleteSpace F₂] (B : F₁ →L[ℂ] F₂ →L[ℂ] F₃)
     (f : 𝓢(E, F₁)) (g : 𝓢(E, F₂)) (ξ : E) :
     𝓕 (pairing B f g) ξ = ∫ t, B (𝓕 f t) (𝓕 g (ξ - t)) := by
@@ -315,8 +334,10 @@ theorem fourier_pairing_apply [CompleteSpace F₁] [CompleteSpace F₂] (B : F�
   · rw [fourier_pairing, convolution_apply, MeasureTheory.convolution_def]
   · simp [fourier_eq_zero_of_not_completeSpace hF, integral_of_not_completeSpace hF]
 
-/-- The Fourier transform of the product of a Schwartz function `f` by a scalar Schwartz function
-`φ` is the convolution `𝓕 (φ • f) ξ = ∫ t, 𝓕 φ t • 𝓕 f (ξ - t)`. -/
+/-- The Fourier transform of the product of a Schwartz function {lean}`f` by a scalar Schwartz
+function {lean}`φ` is the convolution
+$`\mathcal{F}(\varphi \cdot f)(\xi) = \int \mathcal{F} \varphi(t) \cdot \mathcal{F} f(\xi - t) \, dt`.
+-/
 theorem fourier_smulLeftCLM_apply (φ : 𝓢(E, ℂ)) (f : 𝓢(E, F)) (ξ : E) :
     𝓕 (smulLeftCLM F (φ : E → ℂ) f) ξ = ∫ t, 𝓕 φ t • 𝓕 f (ξ - t) := by
   by_cases hF : CompleteSpace F
@@ -327,19 +348,22 @@ theorem fourier_smulLeftCLM_apply (φ : 𝓢(E, ℂ)) (f : 𝓢(E, F)) (ξ : E) 
     simp only [lsmul_apply]
   · simp [fourier_eq_zero_of_not_completeSpace hF]
 
-/-- The convolution formula `SchwartzMap.fourier_smulLeftCLM_apply` with the frequency of `f` as
-the integration variable: `𝓕 (φ • f) ξ = ∫ y, 𝓕 φ (ξ - y) • 𝓕 f y`. -/
+/-- The convolution formula {name}`SchwartzMap.fourier_smulLeftCLM_apply` with the frequency of
+{lean}`f` as the integration variable:
+$`\mathcal{F}(\varphi \cdot f)(\xi) = \int \mathcal{F} \varphi(\xi - y) \cdot \mathcal{F} f(y) \, dy`.
+-/
 theorem fourier_smulLeftCLM_apply_eq_integral_sub (φ : 𝓢(E, ℂ)) (f : 𝓢(E, F)) (ξ : E) :
     𝓕 (smulLeftCLM F (φ : E → ℂ) f) ξ = ∫ y, 𝓕 φ (ξ - y) • 𝓕 f y := by
   rw [fourier_smulLeftCLM_apply,
     ← integral_sub_left_eq_self (fun y ↦ 𝓕 φ (ξ - y) • 𝓕 f y) volume ξ]
   simp only [sub_sub_cancel]
 
-/-- **The Fourier transform of a commutator with multiplication.** For a Fourier multiplier `J`
-with symbol `g` of temperate growth and a scalar Schwartz function `φ`, the commutator
-`φ J f - J (φ f)` has Fourier transform
+/-- *The Fourier transform of a commutator with multiplication.* For a Fourier multiplier $`J`
+with symbol {lean}`g` of temperate growth and a scalar Schwartz function {lean}`φ`, the commutator
+$`\varphi J f - J(\varphi f)` has Fourier transform
 
-`𝓕 (φ J f - J (φ f)) ξ = ∫ 𝓕 φ (ξ - y) (g y - g ξ) 𝓕 f y dy`. -/
+$`\mathcal{F}(\varphi J f - J(\varphi f))(\xi) = \int \mathcal{F} \varphi(\xi - y) (g(y) - g(\xi)) \mathcal{F} f(y) \, dy`.
+-/
 theorem fourier_smulLeftCLM_fourierMultiplierCLM_sub_apply (φ : 𝓢(E, ℂ)) {g : E → ℂ}
     (hg : g.HasTemperateGrowth) (f : 𝓢(E, F)) (ξ : E) :
     𝓕 (smulLeftCLM F (φ : E → ℂ) (fourierMultiplierCLM F g f) -
@@ -358,8 +382,8 @@ theorem fourier_smulLeftCLM_fourierMultiplierCLM_sub_apply (φ : 𝓢(E, ℂ)) {
 
 open LineDeriv in
 /-- A directional derivative of a convolution of Schwartz functions falls on the first factor:
-`∂_v (f ⋆[B] g) = (∂_v f) ⋆[B] g`. Both sides have inverse Fourier transform
-`-2πi ⟪ξ, v⟫ B (𝓕⁻ f ξ) (𝓕⁻ g ξ)`. -/
+$`\partial_v (f \star_B g) = (\partial_v f) \star_B g`. Both sides have inverse Fourier transform
+$`-2\pi i \langle \xi, v \rangle B(\mathcal{F}^- f(\xi), \mathcal{F}^- g(\xi))`. -/
 @[simp]
 theorem lineDerivOp_convolution (B : F₁ →L[ℂ] F₂ →L[ℂ] F₃) (f : 𝓢(E, F₁)) (g : 𝓢(E, F₂))
     (v : E) : ∂_{v} (convolution B f g) = convolution B (∂_{v} f) g := by
@@ -373,7 +397,7 @@ theorem lineDerivOp_convolution (B : F₁ →L[ℂ] F₂ →L[ℂ] F₃) (f : �
 
 open LineDeriv in
 /-- Iterated directional derivatives of a convolution of Schwartz functions fall on the first
-factor: `∂^{v} (f ⋆[B] g) = (∂^{v} f) ⋆[B] g`. -/
+factor: $`\partial^{v} (f \star_B g) = (\partial^{v} f) \star_B g`. -/
 @[simp]
 theorem iteratedLineDerivOp_convolution (B : F₁ →L[ℂ] F₂ →L[ℂ] F₃) (f : 𝓢(E, F₁))
     (g : 𝓢(E, F₂)) {n : ℕ} (v : Fin n → E) :
@@ -383,8 +407,8 @@ theorem iteratedLineDerivOp_convolution (B : F₁ →L[ℂ] F₂ →L[ℂ] F₃)
   | succ n ih => simp [iteratedLineDerivOp_succ_left, ih, lineDerivOp_convolution]
 
 /-- The iterated derivatives of a convolution of Schwartz functions integrate those of the
-translates `f (· - x)` of the first factor against the second:
-`∫ B (D^n (f (· - x)) (y) v) (g x) dx = D^n (f ⋆[B] g) (y) v`. -/
+translates $`f (\cdot - x)` of the first factor against the second:
+$`\int B(D^n (f(\cdot - x))(y)(v), g(x)) \, dx = D^n (f \star_B g)(y)(v)`. -/
 theorem integral_iteratedFDeriv_compSubConstCLM_apply [CompleteSpace F₁]
     [CompleteSpace F₂] [CompleteSpace F₃] (B : F₁ →L[ℂ] F₂ →L[ℂ] F₃) (f : 𝓢(E, F₁))
     (g : 𝓢(E, F₂)) {n : ℕ} (v : Fin n → E) (y : E) :

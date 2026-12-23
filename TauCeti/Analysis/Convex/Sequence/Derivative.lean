@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Convex.Sequence.Face
 public import Mathlib.Analysis.Calculus.Deriv.Add
 public import Mathlib.Analysis.Calculus.Deriv.Mul
 
+set_option doc.verso true
+
 /-!
 # Supporting values near a finite face
 
@@ -25,9 +27,9 @@ terminal face. A singleton face has the same derivative on both sides.
 
 ## References
 
-* N. Koblitz, *p-adic Numbers, p-adic Analysis, and Zeta-Functions*, second edition,
+* N. Koblitz, _p-adic Numbers, p-adic Analysis, and Zeta-Functions_, second edition,
   Chapter IV §3.
-* M. Lazard, *Les zéros d'une fonction analytique d'une variable sur un corps valué complet*,
+* M. Lazard, _Les zéros d'une fonction analytique d'une variable sur un corps valué complet_,
   Publications Mathématiques de l'IHÉS 14 (1962), §1.
 -/
 
@@ -141,8 +143,8 @@ theorem differentiableAt_supportingValue_toReal_iff (hf : IsFiniteFace h σ l u)
     exact (hf.hasDerivAt_supportingValue_toReal hh).differentiableAt
 
 /-- The endpoints of a finite face are determined by the supporting values near its slope: if
-two convex height sequences have the same supporting values near `σ`, their finite faces of
-slope `σ` have the same endpoints. -/
+two convex height sequences have the same supporting values near {lean}`σ`, their finite faces of
+slope {lean}`σ` have the same endpoints. -/
 theorem eq_of_eventuallyEq_supportingValue {h' : ℕ → WithTop ℝ} {l' u' : ℕ}
     (hf : IsFiniteFace h σ l u) (hh : IsConvexSeq h) (hf' : IsFiniteFace h' σ l' u')
     (hh' : IsConvexSeq h') (heq : supportingValue h' =ᶠ[𝓝 σ] supportingValue h) :

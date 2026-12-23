@@ -10,19 +10,23 @@ public import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
 import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
 import Mathlib.MeasureTheory.Group.Prod
 import TauCeti.MeasureTheory.Integral.MinkowskiIntegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convolutions multiplied by a pointwise weight
 
-Let `κ` be a scalar kernel, `h` a function bounded by `M` and `v` a function used as a weight. If
-`v` varies slowly at the scale of `κ`, the weight can be moved inside the convolution `κ ⋆ h`. The
-cost is measured by the translation differences of `v`: for `1 ≤ p < ∞`,
+Let $`\kappa` be a scalar kernel, $`h` a function bounded by $`M` and $`v` a function used as a
+weight. If $`v` varies slowly at the scale of $`\kappa`, the weight can be moved inside the
+convolution $`\kappa \star h`. The cost is measured by the translation differences of $`v`: for
+$`1 \le p < \infty`,
 
-`‖v (κ ⋆ h)‖_p ≤ ‖κ‖₁ ‖v h‖_p + M ∫ |κ(z)| ‖v(· - z) - v‖_p dz`
+$`\|v (\kappa \star h)\|_p \le \|\kappa\|_1 \|v h\|_p + M \int |\kappa(z)| \, \|v(\cdot - z) - v\|_p \, dz`
 
-(`MeasureTheory.eLpNorm_norm_mul_norm_convolution_le`). The size of `v` enters only through the
-product `v h`. The proof is Minkowski's integral inequality and the triangle inequality
-`‖v(x)‖ ≤ ‖v(x - z)‖ + ‖v(x - z) - v(x)‖`.
+({forward}`MeasureTheory.eLpNorm_norm_mul_norm_convolution_le`). The size of $`v` enters only
+through the product $`v h`. The proof is Minkowski's integral inequality and the triangle inequality
+$`\|v(x)\| \le \|v(x - z)\| + \|v(x - z) - v(x)\|`.
 -/
 
 public section
@@ -38,8 +42,8 @@ variable {𝕜 G F H : Type*} [NontriviallyNormedField 𝕜] [MeasurableSpace G]
   {κ : G → 𝕜} {h : G → H} {v : G → F} {M : ℝ}
 
 omit [MeasurableNeg G] [SFinite μ] [NormedSpace ℝ H] in
-/-- Moving the weight `v` from `x` to `x - z` in the product with a translate of a function `h`
-bounded by `M`. -/
+/-- Moving the weight {lean}`v` from $`x` to $`x - z` in the product with a translate of a function
+{lean}`h` bounded by {lean}`M`. -/
 private theorem eLpNorm_norm_mul_norm_comp_sub_le (hh : AEStronglyMeasurable h μ) (hM0 : 0 ≤ M)
     (hM : ∀ᵐ y ∂μ, ‖h y‖ ≤ M) (hv : AEStronglyMeasurable v μ) {p : ℝ≥0∞} (hp : 1 ≤ p) (z : G) :
     eLpNorm (fun x ↦ ‖v x‖ * ‖h (x - z)‖) p μ ≤ eLpNorm (fun x ↦ ‖v x‖ * ‖h x‖) p μ +
@@ -64,9 +68,10 @@ private theorem eLpNorm_norm_mul_norm_comp_sub_le (hh : AEStronglyMeasurable h �
   rw [h₃, ← Real.eNorm_of_nonneg hM0, ← eLpNorm_norm (fun x ↦ v (x - z) - v x) (hvz.sub hv)]
   exact congrArg _ (eLpNorm_const_smul M (fun x ↦ ‖v (x - z) - v x‖) p μ)
 
-/-- **A convolution with a bounded function, multiplied by a pointwise weight.** If `‖h‖ ≤ M`
-almost everywhere, then for `1 ≤ p < ∞`,
-`‖v (κ ⋆ h)‖_p ≤ ‖κ‖₁ ‖v h‖_p + M ∫ |κ(z)| ‖v(· - z) - v‖_p dz`. -/
+/-- *A convolution with a bounded function, multiplied by a pointwise weight.* If $`\|h\| \le M`
+almost everywhere, then for $`1 \le p < \infty`,
+$`\|v (\kappa \star h)\|_p \le \|\kappa\|_1 \|v h\|_p + M \int |\kappa(z)| \, \|v(\cdot - z) - v\|_p \, dz`.
+-/
 theorem eLpNorm_norm_mul_norm_convolution_le (hκ : AEStronglyMeasurable κ μ)
     (hh : AEStronglyMeasurable h μ) (hM : ∀ᵐ y ∂μ, ‖h y‖ ≤ M) (hv : AEStronglyMeasurable v μ)
     {p : ℝ≥0∞} (hp : 1 ≤ p) (hp' : p ≠ ∞) :

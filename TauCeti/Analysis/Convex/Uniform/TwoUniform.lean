@@ -11,53 +11,59 @@ public import TauCeti.Analysis.Convex.Uniform.Modulus
 public import TauCeti.Analysis.Convex.Uniform.Smoothness
 public import TauCeti.Analysis.Normed.Module.Dual.Basic
 import TauCeti.Analysis.Normed.Module.DualitySet
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Two-uniform convexity and smoothness
 
-A seminormed group `E` is *two-uniformly convex with constant `c`* if
-`‖x‖ ^ 2 + c * ‖y‖ ^ 2 ≤ (‖x + y‖ ^ 2 + ‖x - y‖ ^ 2) / 2` for all `x` and `y`, and
-*two-uniformly smooth with constant `c`* if the reverse inequality
-`(‖x + y‖ ^ 2 + ‖x - y‖ ^ 2) / 2 ≤ ‖x‖ ^ 2 + c * ‖y‖ ^ 2` holds for all `x` and `y`. By the
-parallelogram law, inner product spaces have both properties with constant `1`. These are the
-sharp convexity and smoothness inequalities of Ball, Carlen and Lieb: `Lᵖ` spaces and the
-Schatten classes are two-uniformly convex with constant `p - 1` for `1 < p ≤ 2`, and
-two-uniformly smooth with constant `p - 1` for `2 ≤ p < ∞`.
+A seminormed group $`E` is _two-uniformly convex with constant $`c`_ if
+$`\|x\|^2 + c \cdot \|y\|^2 \le (\|x + y\|^2 + \|x - y\|^2) / 2` for all $`x` and $`y`, and
+_two-uniformly smooth with constant $`c`_ if the reverse inequality
+$`(\|x + y\|^2 + \|x - y\|^2) / 2 \le \|x\|^2 + c \cdot \|y\|^2` holds for all $`x` and $`y`. By the
+parallelogram law, inner product spaces have both properties with constant $`1`. These are the
+sharp convexity and smoothness inequalities of Ball, Carlen and Lieb: $`L^p` spaces and the
+Schatten classes are two-uniformly convex with constant $`p - 1` for $`1 < p \le 2`, and
+two-uniformly smooth with constant $`p - 1` for $`2 \le p < \infty`.
 
 This file derives from the two inequalities the quadratic bounds on the moduli of convexity and
 smoothness, and proves that the two notions are dual to each other.
 
-* Two-uniform convexity with constant `c` bounds the modulus of convexity below by
-  `1 - √(1 - c ε ^ 2 / 4)` for `0 ≤ ε`, hence by `c ε ^ 2 / 8` when moreover `c ≤ 1` and
-  `ε ≤ 2`; for `0 < c` the real normed space is then uniformly convex.
-* Two-uniform smoothness with constant `0 ≤ c` bounds the modulus of smoothness above by
-  `√(1 + c t ^ 2) - 1`, hence by `c t ^ 2 / 2`; so `ρ(t) / t → 0` as `t → 0⁺` for every
+* Two-uniform convexity with constant $`c` bounds the modulus of convexity below by
+  $`1 - \sqrt{1 - c \varepsilon^2 / 4}` for $`0 \le \varepsilon`, hence by $`c \varepsilon^2 / 8`
+  when moreover $`c \le 1` and $`\varepsilon \le 2`; for $`0 < c` the real normed space is then
+  uniformly convex.
+* Two-uniform smoothness with constant $`0 \le c` bounds the modulus of smoothness above by
+  $`\sqrt{1 + c t^2} - 1`, hence by $`c t^2 / 2`; so $`\rho(t) / t \to 0` as $`t \to 0^+` for every
   two-uniformly smooth space: it is uniformly smooth.
-* Duality: for `0 < c`, a normed space over `ℝ` or `ℂ` is two-uniformly convex with constant `c`
-  exactly when its dual is two-uniformly smooth with constant `c⁻¹`, and two-uniformly smooth
-  with constant `c` exactly when its dual is two-uniformly convex with constant `c⁻¹`. Through
-  the duality `(Lᵖ)* = Lᵖ'`, the convexity inequality for an exponent `1 < p ≤ 2` thus gives the
-  smoothness inequality for the dual exponent `p'`, with constant `(p - 1)⁻¹ = p' - 1`.
+* Duality: for $`0 < c`, a normed space over $`\mathbb{R}` or $`\mathbb{C}` is two-uniformly convex
+  with constant $`c` exactly when its dual is two-uniformly smooth with constant $`c^{-1}`, and
+  two-uniformly smooth with constant $`c` exactly when its dual is two-uniformly convex with
+  constant $`c^{-1}`. Through the duality $`(L^p)^* = L^{p'}`, the convexity inequality for an
+  exponent $`1 < p \le 2` thus gives the smoothness inequality for the dual exponent $`p'`, with
+  constant $`(p - 1)^{-1} = p' - 1`.
 
 ## Main declarations
 
-* `TauCeti.IsTwoUniformlyConvex`, `TauCeti.IsTwoUniformlySmooth`: the two inequalities.
-* `TauCeti.isTwoUniformlyConvex_one_of_innerProductSpace`,
-  `TauCeti.isTwoUniformlySmooth_one_of_innerProductSpace`: inner product spaces.
-* `TauCeti.IsTwoUniformlyConvex.mul_sq_div_eight_le_modulusOfConvexity`,
-  `TauCeti.IsTwoUniformlyConvex.uniformConvexSpace`: the quadratic modulus of convexity and
+* {forward}`TauCeti.IsTwoUniformlyConvex`, {forward}`TauCeti.IsTwoUniformlySmooth`: the two
+  inequalities.
+* {forward}`TauCeti.isTwoUniformlyConvex_one_of_innerProductSpace`,
+  {forward}`TauCeti.isTwoUniformlySmooth_one_of_innerProductSpace`: inner product spaces.
+* {forward}`TauCeti.IsTwoUniformlyConvex.mul_sq_div_eight_le_modulusOfConvexity`,
+  {forward}`TauCeti.IsTwoUniformlyConvex.uniformConvexSpace`: the quadratic modulus of convexity and
   uniform convexity.
-* `TauCeti.IsTwoUniformlySmooth.modulusOfSmoothness_le_mul_sq_div_two`,
-  `TauCeti.IsTwoUniformlySmooth.tendsto_modulusOfSmoothness_div`: the quadratic modulus of
+* {forward}`TauCeti.IsTwoUniformlySmooth.modulusOfSmoothness_le_mul_sq_div_two`,
+  {forward}`TauCeti.IsTwoUniformlySmooth.tendsto_modulusOfSmoothness_div`: the quadratic modulus of
   smoothness and uniform smoothness.
-* `TauCeti.isTwoUniformlySmooth_strongDual_iff`, `TauCeti.isTwoUniformlyConvex_strongDual_iff`:
-  duality.
+* {forward}`TauCeti.isTwoUniformlySmooth_strongDual_iff`,
+  {forward}`TauCeti.isTwoUniformlyConvex_strongDual_iff`: duality.
 
 ## References
 
 * K. Ball, E. A. Carlen and E. H. Lieb, *Sharp uniform convexity and smoothness inequalities for
   trace norms*, Invent. Math. 115 (1994), 463–482.
-* J. Lindenstrauss and L. Tzafriri, *Classical Banach Spaces II*, Springer, 1979, §1.e.
+* J. Lindenstrauss and L. Tzafriri, _Classical Banach Spaces II_, Springer, 1979, §1.e.
 -/
 
 public section
@@ -70,15 +76,16 @@ section Defs
 
 variable (E : Type*) [SeminormedAddCommGroup E] (c : ℝ)
 
-/-- `E` is *two-uniformly convex with constant `c`*:
-`‖x‖ ^ 2 + c * ‖y‖ ^ 2 ≤ (‖x + y‖ ^ 2 + ‖x - y‖ ^ 2) / 2` for all `x` and `y`. Inner product spaces
-satisfy it with `c = 1`, and `Lᵖ` spaces with `c = p - 1` for `1 < p ≤ 2`. -/
+/-- {lean}`E` is _two-uniformly convex with constant {lean}`c`_:
+$`\|x\|^2 + c \cdot \|y\|^2 \le (\|x + y\|^2 + \|x - y\|^2) / 2` for all $`x` and $`y`. Inner
+product spaces satisfy it with $`c = 1`, and $`L^p` spaces with $`c = p - 1` for $`1 < p \le 2`. -/
 def IsTwoUniformlyConvex : Prop :=
   ∀ x y : E, ‖x‖ ^ 2 + c * ‖y‖ ^ 2 ≤ (‖x + y‖ ^ 2 + ‖x - y‖ ^ 2) / 2
 
-/-- `E` is *two-uniformly smooth with constant `c`*:
-`(‖x + y‖ ^ 2 + ‖x - y‖ ^ 2) / 2 ≤ ‖x‖ ^ 2 + c * ‖y‖ ^ 2` for all `x` and `y`. Inner product spaces
-satisfy it with `c = 1`, and `Lᵖ` spaces with `c = p - 1` for `2 ≤ p < ∞`. -/
+/-- {lean}`E` is _two-uniformly smooth with constant {lean}`c`_:
+$`(\|x + y\|^2 + \|x - y\|^2) / 2 \le \|x\|^2 + c \cdot \|y\|^2` for all $`x` and $`y`. Inner
+product spaces satisfy it with $`c = 1`, and $`L^p` spaces with $`c = p - 1` for
+$`2 \le p < \infty`. -/
 def IsTwoUniformlySmooth : Prop :=
   ∀ x y : E, (‖x + y‖ ^ 2 + ‖x - y‖ ^ 2) / 2 ≤ ‖x‖ ^ 2 + c * ‖y‖ ^ 2
 
@@ -119,14 +126,14 @@ section InnerProductSpace
 variable (𝕜 : Type*) {E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 
 include 𝕜 in
-/-- An inner product space is two-uniformly convex with constant `1`. -/
+/-- An inner product space is two-uniformly convex with constant $`1`. -/
 theorem isTwoUniformlyConvex_one_of_innerProductSpace : IsTwoUniformlyConvex E 1 := fun x y ↦ by
   have := parallelogram_law_with_norm 𝕜 x y
   simp only [sq]
   linarith
 
 include 𝕜 in
-/-- An inner product space is two-uniformly smooth with constant `1`. -/
+/-- An inner product space is two-uniformly smooth with constant $`1`. -/
 theorem isTwoUniformlySmooth_one_of_innerProductSpace : IsTwoUniformlySmooth E 1 := fun x y ↦ by
   have := parallelogram_law_with_norm 𝕜 x y
   simp only [sq]
@@ -138,9 +145,10 @@ section Moduli
 
 variable {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E] {c : ℝ}
 
-/-- Two-uniform convexity with constant `c` bounds the modulus of convexity below:
-`1 - √(1 - c ε ^ 2 / 4) ≤ δ(ε)` for `0 ≤ ε`. For inner product spaces, where `c = 1`, this is the
-exact value of the modulus at `ε ≤ 2` in dimension at least two. -/
+/-- Two-uniform convexity with constant {lean}`c` bounds the modulus of convexity below:
+$`1 - \sqrt{1 - c \varepsilon^2 / 4} \le \delta(\varepsilon)` for $`0 \le \varepsilon`. For inner
+product spaces, where $`c = 1`, this is the exact value of the modulus at $`\varepsilon \le 2` in
+dimension at least two. -/
 theorem IsTwoUniformlyConvex.one_sub_sqrt_le_modulusOfConvexity (h : IsTwoUniformlyConvex E c)
     {ε : ℝ} (hε : 0 ≤ ε) : 1 - √(1 - c * ε ^ 2 / 4) ≤ modulusOfConvexity E ε := by
   rcases lt_or_ge c 0 with hc | hc
@@ -163,8 +171,8 @@ theorem IsTwoUniformlyConvex.one_sub_sqrt_le_modulusOfConvexity (h : IsTwoUnifor
   rw [abs_of_nonneg (by positivity)] at this
   linarith
 
-/-- **Quadratic modulus of convexity.** Two-uniform convexity with constant `c ≤ 1` gives
-`c ε ^ 2 / 8 ≤ δ(ε)` for `0 ≤ ε ≤ 2`. -/
+/-- *Quadratic modulus of convexity.* Two-uniform convexity with constant $`c \le 1` gives
+$`c \varepsilon^2 / 8 \le \delta(\varepsilon)` for $`0 \le \varepsilon \le 2`. -/
 theorem IsTwoUniformlyConvex.mul_sq_div_eight_le_modulusOfConvexity
     (h : IsTwoUniformlyConvex E c) (hc : c ≤ 1) {ε : ℝ} (hε₀ : 0 ≤ ε) (hε₂ : ε ≤ 2) :
     c * ε ^ 2 / 8 ≤ modulusOfConvexity E ε := by
@@ -185,8 +193,8 @@ theorem IsTwoUniformlyConvex.uniformConvexSpace (h : IsTwoUniformlyConvex E c) (
       nlinarith [mul_pos hc (pow_pos hε 2)]
     linarith
 
-/-- Two-uniform smoothness with constant `0 ≤ c` bounds the modulus of smoothness above:
-`ρ(t) ≤ √(1 + c t ^ 2) - 1`. -/
+/-- Two-uniform smoothness with constant $`0 \le c` bounds the modulus of smoothness above:
+$`\rho(t) \le \sqrt{1 + c t^2} - 1`. -/
 theorem IsTwoUniformlySmooth.modulusOfSmoothness_le_sqrt_sub_one (h : IsTwoUniformlySmooth E c)
     (hc : 0 ≤ c) (t : ℝ) : modulusOfSmoothness E t ≤ √(1 + c * t ^ 2) - 1 := by
   have h₁ : 1 ≤ √(1 + c * t ^ 2) := (Real.le_sqrt' one_pos).2 (by nlinarith [sq_nonneg t])
@@ -199,15 +207,15 @@ theorem IsTwoUniformlySmooth.modulusOfSmoothness_le_sqrt_sub_one (h : IsTwoUnifo
   rw [abs_of_nonneg (by positivity)] at this
   linarith
 
-/-- **Quadratic modulus of smoothness.** Two-uniform smoothness with constant `0 ≤ c` gives
-`ρ(t) ≤ c t ^ 2 / 2`. -/
+/-- *Quadratic modulus of smoothness.* Two-uniform smoothness with constant $`0 \le c` gives
+$`\rho(t) \le c t^2 / 2`. -/
 theorem IsTwoUniformlySmooth.modulusOfSmoothness_le_mul_sq_div_two (h : IsTwoUniformlySmooth E c)
     (hc : 0 ≤ c) (t : ℝ) : modulusOfSmoothness E t ≤ c * t ^ 2 / 2 := by
   refine (h.modulusOfSmoothness_le_sqrt_sub_one hc t).trans ?_
   have := Real.sqrt_one_add_le (x := c * t ^ 2) (by linarith [mul_nonneg hc (sq_nonneg t)])
   linarith
 
-/-- **Uniform smoothness.** In a two-uniformly smooth space, `ρ(t) / t → 0` as `t → 0⁺`. -/
+/-- *Uniform smoothness.* In a two-uniformly smooth space, $`\rho(t) / t \to 0` as $`t \to 0^+`. -/
 theorem IsTwoUniformlySmooth.tendsto_modulusOfSmoothness_div (h : IsTwoUniformlySmooth E c) :
     Tendsto (fun t ↦ modulusOfSmoothness E t / t) (𝓝[>] 0) (𝓝 0) := by
   -- A larger constant is allowed, so we may assume `0 ≤ c`.
@@ -235,8 +243,8 @@ private theorem re_apply_add_add_re_apply_sub (f g : StrongDual 𝕜 E) (x y : E
   ring
 
 variable (𝕜) in
-/-- The dual of a two-uniformly convex space with constant `0 < c` is two-uniformly smooth with
-constant `c⁻¹`. -/
+/-- The dual of a two-uniformly convex space with constant $`0 < c` is two-uniformly smooth with
+constant $`c^{-1}`. -/
 theorem IsTwoUniformlyConvex.isTwoUniformlySmooth_strongDual (h : IsTwoUniformlyConvex E c)
     (hc : 0 < c) : IsTwoUniformlySmooth (StrongDual 𝕜 E) c⁻¹ := by
   intro f g
@@ -261,8 +269,8 @@ theorem IsTwoUniformlyConvex.isTwoUniformlySmooth_strongDual (h : IsTwoUniformly
   linarith
 
 variable (𝕜) in
-/-- The dual of a two-uniformly smooth space with constant `0 < c` is two-uniformly convex with
-constant `c⁻¹`. -/
+/-- The dual of a two-uniformly smooth space with constant $`0 < c` is two-uniformly convex with
+constant $`c^{-1}`. -/
 theorem IsTwoUniformlySmooth.isTwoUniformlyConvex_strongDual (h : IsTwoUniformlySmooth E c)
     (hc : 0 < c) : IsTwoUniformlyConvex (StrongDual 𝕜 E) c⁻¹ := by
   intro f g
@@ -282,9 +290,9 @@ theorem IsTwoUniformlySmooth.isTwoUniformlyConvex_strongDual (h : IsTwoUniformly
   rw [inv_mul_eq_div]
   linarith
 
-/-- **Duality of two-uniform convexity and smoothness.** For `0 < c`, the dual of `E` is
-two-uniformly smooth with constant `c⁻¹` exactly when `E` is two-uniformly convex with
-constant `c`. -/
+/-- *Duality of two-uniform convexity and smoothness.* For $`0 < c`, the dual of {lean}`E` is
+two-uniformly smooth with constant $`c^{-1}` exactly when {lean}`E` is two-uniformly convex with
+constant {lean}`c`. -/
 theorem isTwoUniformlySmooth_strongDual_iff (hc : 0 < c) :
     IsTwoUniformlySmooth (StrongDual 𝕜 E) c⁻¹ ↔ IsTwoUniformlyConvex E c := by
   refine ⟨fun h x y ↦ ?_, fun h ↦ h.isTwoUniformlySmooth_strongDual 𝕜 hc⟩
@@ -298,9 +306,9 @@ theorem isTwoUniformlySmooth_strongDual_iff (hc : 0 < c) :
   rw [div_one] at hf h₁ h₂
   linarith
 
-/-- **Duality of two-uniform smoothness and convexity.** For `0 < c`, the dual of `E` is
-two-uniformly convex with constant `c⁻¹` exactly when `E` is two-uniformly smooth with
-constant `c`. -/
+/-- *Duality of two-uniform smoothness and convexity.* For $`0 < c`, the dual of {lean}`E` is
+two-uniformly convex with constant $`c^{-1}` exactly when {lean}`E` is two-uniformly smooth with
+constant {lean}`c`. -/
 theorem isTwoUniformlyConvex_strongDual_iff (hc : 0 < c) :
     IsTwoUniformlyConvex (StrongDual 𝕜 E) c⁻¹ ↔ IsTwoUniformlySmooth E c := by
   refine ⟨fun h x y ↦ ?_, fun h ↦ h.isTwoUniformlyConvex_strongDual 𝕜 hc⟩

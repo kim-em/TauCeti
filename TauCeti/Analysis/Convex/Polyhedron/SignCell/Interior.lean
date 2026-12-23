@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Convex.Polyhedron.SignCell.Basic
 public import TauCeti.Analysis.Convex.Intrinsic
 
+set_option doc.verso true
+
 /-!
 # Relative interiors of arrangement cells
 
@@ -17,13 +19,16 @@ constant sign on the relative interior, including rows vanishing identically.
 This allows constructions defined by signs to descend from points to closed
 arrangement cells, even when the cells have lineality or redundant equations.
 
-The proof uses `TauCeti.eq_zero_of_nonneg_of_mem_intrinsicInterior` to rule out
-additional active rows, and Mathlib's `AffineMap.eqOn_affineSpan` to retain
+The proof uses {name}`TauCeti.eq_zero_of_nonneg_of_mem_intrinsicInterior` to rule out
+additional active rows, and Mathlib's {name}`AffineMap.eqOn_affineSpan` to retain
 the equality rows in a relative neighborhood.
 
-Adapted from `Mei/Geometry/Convex/Polyhedron/SignCell/Interior.lean` in
+Adapted from [Mei/Geometry/Convex/Polyhedron/SignCell/Interior.lean][Interior] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`a79c57178cc83666fc244ca6e6eeaa722e9b8bc7` (Apache 2.0).
+[a79c57178cc83666fc244ca6e6eeaa722e9b8bc7][Mei-a79c571] (Apache 2.0).
+
+[Interior]: https://github.com/yuma-mizuno-lean/Mei/blob/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7/Mei/Geometry/Convex/Polyhedron/SignCell/Interior.lean
+[Mei-a79c571]: https://github.com/yuma-mizuno-lean/Mei/tree/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7
 -/
 
 public section

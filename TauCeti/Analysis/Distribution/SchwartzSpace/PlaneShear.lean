@@ -7,21 +7,26 @@ module
 
 public import Mathlib.Analysis.Distribution.SchwartzSpace.Deriv
 public import TauCeti.Analysis.Calculus.PlaneShear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Shears of the plane on Schwartz space
 
-For `g : ℝ → ℝ` of temperate growth the shear `φ(x, y) = (x, y + g x)` of `TauCeti.planeShear` has
-temperate growth, and so does its inverse, the shear along `-g`. Precomposition with it is therefore
-a continuous linear map on Schwartz space (`TauCeti.compPlaneShearCLM`), with the chain rule
-`∂_v (u ∘ φ) = (∂_v u) ∘ φ + g'(x) v₀ (∂_y u) ∘ φ` (`TauCeti.lineDerivOp_compPlaneShearCLM_apply`).
+For $`g : \mathbb{R} \to \mathbb{R}` of temperate growth the shear $`\varphi(x, y) = (x, y + g x)`
+of {name}`TauCeti.planeShear` has temperate growth, and so does its inverse, the shear along $`-g`.
+Precomposition with it is therefore a continuous linear map on Schwartz space
+({forward}`TauCeti.compPlaneShearCLM`), with the chain rule
+$`\partial_v (u \circ \varphi) = (\partial_v u) \circ \varphi + g'(x)\, v_0\, (\partial_y u) \circ \varphi`
+({forward}`TauCeti.lineDerivOp_compPlaneShearCLM_apply`).
 
 ## Main declarations
 
-* `TauCeti.hasTemperateGrowth_planeShear`: the shear along `g` of temperate growth has temperate
-  growth.
-* `TauCeti.compPlaneShearCLM`: precomposition with the shear on Schwartz functions.
-* `TauCeti.lineDerivOp_compPlaneShearCLM_apply`: its chain rule.
+* {forward}`TauCeti.hasTemperateGrowth_planeShear`: the shear along $`g` of temperate growth has
+  temperate growth.
+* {forward}`TauCeti.compPlaneShearCLM`: precomposition with the shear on Schwartz functions.
+* {forward}`TauCeti.lineDerivOp_compPlaneShearCLM_apply`: its chain rule.
 -/
 
 public section
@@ -42,8 +47,8 @@ theorem hasTemperateGrowth_planeShear (hg : g.HasTemperateGrowth) :
   rw [funext (planeShear_def g)]
   fun_prop
 
-/-- For `g` of temperate growth, a point is bounded polynomially in terms of its image under the
-shear: `‖p‖ ≤ C (1 + ‖planeShear g p‖) ^ k`. -/
+/-- For {lean}`g` of temperate growth, a point is bounded polynomially in terms of its image under
+the shear: $`\|p\| \le C (1 + \|\operatorname{planeShear}(g, p)\|)^k`. -/
 theorem exists_norm_le_mul_one_add_norm_planeShear_pow (hg : g.HasTemperateGrowth) :
     ∃ (k : ℕ) (C : ℝ), ∀ p, ‖p‖ ≤ C * (1 + ‖planeShear g p‖) ^ k := by
   obtain ⟨k, C, hC⟩ := (hasTemperateGrowth_planeShear hg.neg).2 0
@@ -52,8 +57,8 @@ theorem exists_norm_le_mul_one_add_norm_planeShear_pow (hg : g.HasTemperateGrowt
 variable (𝕜 : Type*) [RCLike 𝕜] {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   [NormedSpace 𝕜 F]
 
-/-- **Precomposition with the shear** `(x, y) ↦ (x, y + g x)` on Schwartz functions, for `g` of
-temperate growth. -/
+/-- *Precomposition with the shear* $`(x, y) \mapsto (x, y + g x)` on Schwartz functions, for
+{lean}`g` of temperate growth. -/
 def compPlaneShearCLM (g : ℝ → ℝ) (hg : g.HasTemperateGrowth) :
     𝓢(EuclideanSpace ℝ (Fin 2), F) →L[𝕜] 𝓢(EuclideanSpace ℝ (Fin 2), F) :=
   SchwartzMap.compCLM 𝕜 (hasTemperateGrowth_planeShear hg)
@@ -85,7 +90,9 @@ theorem compPlaneShearCLM_comp_compPlaneShearCLM {g₁ g₂ : ℝ → ℝ} (hg�
   ext u p
   simp
 
-/-- **The chain rule for the shear**: `∂_v (u ∘ φ) = (∂_v u) ∘ φ + g'(x) v₀ (∂_y u) ∘ φ`. -/
+/-- *The chain rule for the shear*:
+$`\partial_v (u \circ \varphi) = (\partial_v u) \circ \varphi + g'(x)\, v_0\, (\partial_y u) \circ \varphi`.
+-/
 theorem lineDerivOp_compPlaneShearCLM_apply (hg : g.HasTemperateGrowth)
     (u : 𝓢(EuclideanSpace ℝ (Fin 2), F)) (v p : EuclideanSpace ℝ (Fin 2)) :
     ∂_{v} (compPlaneShearCLM 𝕜 g hg u) p =

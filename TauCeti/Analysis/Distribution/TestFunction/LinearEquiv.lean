@@ -10,16 +10,20 @@ public import TauCeti.Analysis.Distribution.TestFunction.Divergence
 import Mathlib.Analysis.Calculus.FDeriv.Equiv
 import TauCeti.Analysis.Calculus.IteratedFDeriv.CompContinuousLinearEquiv
 import TauCeti.Analysis.InnerProductSpace.Laplacian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transport of test functions along continuous linear equivalences
 
-A continuous linear equivalence `e : E ≃L[ℝ] E'` carries a test function `φ` on an open set `V`
-of `E` to the test function `φ ∘ e.symm` on any open set `Ω` of `E'` containing `e '' V`. This
-transport is continuous for the LF topologies, so precomposing with it transports distributions
-along `e`. Its derivative is the derivative of `φ` precomposed with `e.symm`. A test vector field
-is transported by also applying `e` to its values, `y ↦ e (φ (e.symm y))`; its divergence is then
-the transported divergence of `φ`, because the trace is invariant under conjugation.
+A continuous linear equivalence $`e` from $`E` to $`E'` carries a test function $`\varphi` on an
+open set $`V` of $`E` to the test function $`\varphi \circ e^{-1}` on any open set $`\Omega` of
+$`E'` containing $`e '' V`. This transport is continuous for the LF topologies, so precomposing with
+it transports distributions along $`e`. Its derivative is the derivative of $`\varphi` precomposed
+with $`e^{-1}`. A test vector field is transported by also applying $`e` to its values,
+$`y \mapsto e(\varphi(e^{-1}(y)))`; its divergence is then the transported divergence of $`\varphi`,
+because the trace is invariant under conjugation.
 
 These formulas transport the test-field pairings that define distributional derivatives,
 variation and perimeter along linear changes of variables, in particular along rotations and
@@ -27,37 +31,44 @@ reflections.
 
 ## Main declarations
 
-* `ContinuousLinearEquiv.transportSupportedIn`: transport of tests supported in a compact `K` to
-  tests supported in `e '' K`, as a continuous `𝕜`-linear map.
-* `ContinuousLinearEquiv.transportTestFunction`: transport of test functions along a continuous
-  linear equivalence, changing their domain, as a continuous `𝕜`-linear map.
-* `ContinuousLinearEquiv.transportTestFunction_apply`: evaluation of a transported test function.
-* `ContinuousLinearEquiv.transportTestFunction_trans`,
-  `ContinuousLinearEquiv.transportTestFunction_transportTestFunction_symm`: functoriality.
-* `ContinuousLinearEquiv.transportTestFunction_postcompCLM`: transport commutes with
+* {forward}`ContinuousLinearEquiv.transportSupportedIn`: transport of tests supported in a compact
+  $`K` to tests supported in $`e '' K`, as a continuous $`\mathbb{k}`-linear map.
+* {forward}`ContinuousLinearEquiv.transportTestFunction`: transport of test functions along a
+  continuous linear equivalence, changing their domain, as a continuous $`\mathbb{k}`-linear map.
+* {forward}`ContinuousLinearEquiv.transportTestFunction_apply`: evaluation of a transported test
+  function.
+* {forward}`ContinuousLinearEquiv.transportTestFunction_trans`,
+  {forward}`ContinuousLinearEquiv.transportTestFunction_transportTestFunction_symm`: functoriality.
+* {forward}`ContinuousLinearEquiv.transportTestFunction_postcompCLM`: transport commutes with
   postcomposition by a continuous linear map.
-* `ContinuousLinearEquiv.fderiv_transportTestFunction`,
-  `ContinuousLinearEquiv.lineDeriv_transportTestFunction`: the Fréchet and line derivatives of a
-  transported test function, and `ContinuousLinearEquiv.inner_gradient_transportTestFunction`
-  pairs its gradient with a direction.
-* `ContinuousLinearEquiv.lineDerivOp_transportTestFunction`: the derivative operator `∂_v` of a
-  transported test function is the transported derivative in the direction `e.symm v`.
-* `LinearIsometryEquiv.laplacian_transportTestFunction`: the Laplacian of a test function
+* {forward}`ContinuousLinearEquiv.fderiv_transportTestFunction`,
+  {forward}`ContinuousLinearEquiv.lineDeriv_transportTestFunction`: the Fréchet and line derivatives
+  of a transported test function, and
+  {forward}`ContinuousLinearEquiv.inner_gradient_transportTestFunction` pairs its gradient with a
+  direction.
+* {forward}`ContinuousLinearEquiv.lineDerivOp_transportTestFunction`: the derivative operator
+  $`\partial_v` of a transported test function is the transported derivative in the direction
+  $`e^{-1}(v)`.
+* {forward}`LinearIsometryEquiv.laplacian_transportTestFunction`: the Laplacian of a test function
   transported along a linear isometry equivalence.
-* `ContinuousLinearEquiv.divergenceCLM_postcompCLM_transportTestFunction`: the divergence of a
-  transported test vector field is the transported divergence.
-* `TestFunction.compConj`: a test function on a conjugation-invariant open set of `ℂ` composed
-  with complex conjugation, an involution (`TestFunction.compConj_compConj`), with its derivatives
-  `TestFunction.fderiv_compConj` and `TestFunction.lineDeriv_compConj` and its Laplacian
-  `TestFunction.laplacian_compConj`.
+* {forward}`ContinuousLinearEquiv.divergenceCLM_postcompCLM_transportTestFunction`: the divergence
+  of a transported test vector field is the transported divergence.
+* {forward}`TestFunction.compConj`: a test function on a conjugation-invariant open set of
+  $`\mathbb{C}` composed with complex conjugation, an involution
+  ({forward}`TestFunction.compConj_compConj`), with its derivatives
+  {forward}`TestFunction.fderiv_compConj` and {forward}`TestFunction.lineDeriv_compConj` and its
+  Laplacian {forward}`TestFunction.laplacian_compConj`.
 
 ## Implementation notes
 
-Both transports work at every order of smoothness `n`, and are linear over any scalar field `𝕜`
-acting on the values compatibly with `ℝ`, such as `ℝ` itself or `ℂ` for complex test functions.
-Continuity of `transportTestFunction` is checked on each space of tests supported in a fixed
-compact `K ⊆ V`, whose transports are supported in `e '' K` (`transportSupportedIn`); there the
-`i`-th derivative of `φ ∘ e.symm` is bounded by `‖e.symm‖ ^ i` times that of `φ`.
+Both transports work at every order of smoothness $`n`, and are linear over any scalar field
+$`\mathbb{k}` acting on the values compatibly with $`\mathbb{R}`, such as $`\mathbb{R}` itself or
+$`\mathbb{C}` for complex test functions. Continuity of
+{forward (full := ContinuousLinearEquiv.transportTestFunction)}`transportTestFunction` is checked on
+each space of tests supported in a fixed compact $`K \subseteq V`, whose transports are supported in
+$`e '' K` ({forward (full := ContinuousLinearEquiv.transportSupportedIn)}`transportSupportedIn`);
+there the $`i`-th derivative of $`\varphi \circ e^{-1}` is bounded by $`\|e^{-1}\|^i` times that of
+$`\varphi`.
 -/
 
 public section
@@ -78,9 +89,9 @@ section SupportedIn
 variable [SMulCommClass ℝ 𝕜 F]
 
 variable (𝕜) in
-/-- Transport along `e` of tests supported in a compact `K`, which are supported in `e '' K`, as a
-continuous `𝕜`-linear map. Its `i`-th seminorm is at most `‖e.symm‖ ^ i` times that of the
-original test. -/
+/-- Transport along {lean}`e` of tests supported in a compact {lean}`K`, which are supported in
+$`e '' K`, as a continuous {lean}`𝕜`-linear map. Its $`i`-th seminorm is at most $`\|e^{-1}\|^i`
+times that of the original test. -/
 def transportSupportedIn (e : E ≃L[ℝ] E') (K : Compacts E) :
     𝓓^{n}_{K}(E, F) →L[𝕜] 𝓓^{n}_{K.map e e.continuous}(E', F) :=
   letI P : 𝓓^{n}_{K}(E, F) →ₗ[𝕜] 𝓓^{n}_{K.map e e.continuous}(E', F) :=
@@ -100,7 +111,7 @@ def transportSupportedIn (e : E ≃L[ℝ] E') (K : Compacts E) :
       exact (e.symm.norm_iteratedFDeriv_comp_right_le φ y i).trans <| mul_le_mul_of_nonneg_left
         (ContDiffMapSupportedIn.norm_iteratedFDeriv_apply_le_seminorm 𝕜 hi) (by positivity) }
 
-/-- A transported test supported in `K` is evaluated at the inversely transported point. -/
+/-- A transported test supported in {lean}`K` is evaluated at the inversely transported point. -/
 @[simp]
 theorem transportSupportedIn_apply (e : E ≃L[ℝ] E') (K : Compacts E) (φ : 𝓓^{n}_{K}(E, F))
     (y : E') : transportSupportedIn 𝕜 e K φ y = φ (e.symm y) :=
@@ -111,9 +122,9 @@ end SupportedIn
 variable [Algebra ℝ 𝕜] [IsScalarTower ℝ 𝕜 F]
 
 variable (𝕜) in
-/-- Transport test functions on `V` along a continuous linear equivalence `e`, regarding the
-result `φ ∘ e.symm` as a test function on an open set `Ω` containing `e '' V`. This is a
-continuous `𝕜`-linear map for the LF topologies. -/
+/-- Transport test functions on {lean}`V` along a continuous linear equivalence {lean}`e`, regarding
+the result $`\varphi \circ e^{-1}` as a test function on an open set {lean}`Ω` containing $`e '' V`.
+This is a continuous {lean}`𝕜`-linear map for the LF topologies. -/
 def transportTestFunction (e : E ≃L[ℝ] E') (hVO : MapsTo e V Ω) :
     𝓓^{n}(V, F) →L[𝕜] 𝓓^{n}(Ω, F) :=
   letI T (φ : 𝓓^{n}(V, F)) : 𝓓^{n}(Ω, F) :=
@@ -150,7 +161,8 @@ theorem transportTestFunction_trans {E'' : Type*} [NormedAddCommGroup E''] [Norm
   ext y
   simp
 
-/-- Transporting along `e.symm` and then along `e` gives back the original test function. -/
+/-- Transporting along {lean}`e.symm` and then along {lean}`e` gives back the original test
+function. -/
 @[simp]
 theorem transportTestFunction_transportTestFunction_symm (e : E ≃L[ℝ] E') (hVO : MapsTo e V Ω)
     (hOV : MapsTo e.symm Ω V) (φ : 𝓓^{n}(Ω, F)) :
@@ -168,7 +180,7 @@ theorem transportTestFunction_postcompCLM {G : Type*} [NormedAddCommGroup G] [No
   simp
 
 /-- The Fréchet derivative of a transported test function is the transported derivative,
-precomposed with `e.symm`. -/
+precomposed with {lean}`e.symm`. -/
 @[simp]
 theorem fderiv_transportTestFunction (e : E ≃L[ℝ] E') (hVO : MapsTo e V Ω) (φ : 𝓓^{n}(V, F))
     (y : E') :
@@ -187,8 +199,8 @@ theorem inner_gradient_transportTestFunction
       ⟪e.symm v, ∇ (φ : H → ℝ) (e.symm y)⟫_ℝ := by
   simp [inner_gradient_right]
 
-/-- The line derivative of a transported test function at `y` in the direction `v` is that of the
-original test function at `e.symm y` in the direction `e.symm v`. -/
+/-- The line derivative of a transported test function at {lean}`y` in the direction {lean}`v` is
+that of the original test function at {lean}`e.symm y` in the direction {lean}`e.symm v`. -/
 @[simp]
 theorem lineDeriv_transportTestFunction (e : E ≃L[ℝ] E') (hVO : MapsTo e V Ω)
     (φ : 𝓓^{n}(V, F)) (y v : E') :
@@ -196,8 +208,8 @@ theorem lineDeriv_transportTestFunction (e : E ≃L[ℝ] E') (hVO : MapsTo e V �
       lineDeriv ℝ (φ : E → F) (e.symm y) (e.symm v) := by
   simp only [lineDeriv, transportTestFunction_apply, map_add, map_smul]
 
-/-- The derivative in the direction `v` of a test function transported along `e` is the
-transported derivative of the original test function in the direction `e.symm v`. -/
+/-- The derivative in the direction {lean}`v` of a test function transported along {lean}`e` is the
+transported derivative of the original test function in the direction {lean}`e.symm v`. -/
 @[simp]
 theorem lineDerivOp_transportTestFunction (e : E ≃L[ℝ] E') (hVO : MapsTo e V Ω) (φ : 𝓓(V, F))
     (v : E') :
@@ -205,8 +217,8 @@ theorem lineDerivOp_transportTestFunction (e : E ≃L[ℝ] E') (hVO : MapsTo e V
   ext y
   simp [lineDerivOp_apply]
 
-/-- The divergence of a transported test vector field `y ↦ e (φ (e.symm y))` is the transported
-divergence of `φ`. -/
+/-- The divergence of a transported test vector field $`y \mapsto e(\varphi(e^{-1}(y)))` is the
+transported divergence of {lean}`φ`. -/
 @[simp]
 theorem divergenceCLM_postcompCLM_transportTestFunction [FiniteDimensional ℝ E]
     [FiniteDimensional ℝ E'] (e : E ≃L[ℝ] E') (hVO : MapsTo e V Ω) (φ : 𝓓(V, E)) :
@@ -230,8 +242,9 @@ variable {E E' F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Fini
   [NormedAddCommGroup E'] [InnerProductSpace ℝ E'] [FiniteDimensional ℝ E']
   [NormedAddCommGroup F] [NormedSpace ℝ F] {V : Opens E} {Ω : Opens E'} {n : ℕ∞}
 
-/-- The Laplacian of a test function transported along a linear isometry equivalence `e` is the
-transported Laplacian: at `y` it is the Laplacian of the original test function at `e.symm y`. -/
+/-- The Laplacian of a test function transported along a linear isometry equivalence {lean}`e` is
+the transported Laplacian: at {lean}`y` it is the Laplacian of the original test function at
+{lean}`e.symm y`. -/
 @[simp]
 theorem laplacian_transportTestFunction (e : E ≃ₗᵢ[ℝ] E')
     (hVO : MapsTo (e.toContinuousLinearEquiv : E → E') V Ω) (φ : 𝓓^{n}(V, F)) (y : E') :
@@ -257,12 +270,13 @@ private theorem mapsTo_conjLIE (hΩ : MapsTo (starRingEnd ℂ) Ω Ω) :
   rw [LinearIsometryEquiv.coe_toContinuousLinearEquiv, conjLIE_apply]
   exact hΩ hz
 
-/-- Precompose test functions on a conjugation-invariant open set `Ω ⊆ ℂ` with complex
-conjugation, `φ ↦ φ ∘ conj`: the transport along `conj`, which is its own inverse. -/
+/-- Precompose test functions on a conjugation-invariant open set $`\Omega \subseteq \mathbb{C}`
+with complex conjugation, $`\varphi \mapsto \varphi \circ \operatorname{conj}`: the transport along
+{lean}`(conj : ℂ →+* ℂ)`, which is its own inverse. -/
 def compConj (hΩ : MapsTo (starRingEnd ℂ) Ω Ω) : 𝓓^{n}(Ω, F) →L[ℝ] 𝓓^{n}(Ω, F) :=
   conjLIE.toContinuousLinearEquiv.transportTestFunction ℝ (mapsTo_conjLIE hΩ)
 
-/-- The test function `φ ∘ conj` is evaluated at the conjugate point. -/
+/-- The test function {lean}`φ ∘ conj` is evaluated at the conjugate point. -/
 @[simp]
 theorem compConj_apply (hΩ : MapsTo (starRingEnd ℂ) Ω Ω) (φ : 𝓓^{n}(Ω, F)) (z : ℂ) :
     compConj hΩ φ z = φ (conj z) := by
@@ -277,13 +291,15 @@ theorem compConj_compConj (hΩ : MapsTo (starRingEnd ℂ) Ω Ω) (φ : 𝓓^{n}(
   ext z
   simp
 
-/-- Precomposition with `conj` commutes with postcomposition by a continuous linear map. -/
+/-- Precomposition with {lean}`(conj : ℂ →+* ℂ)` commutes with postcomposition by a continuous
+linear map. -/
 theorem compConj_postcompCLM {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     (hΩ : MapsTo (starRingEnd ℂ) Ω Ω) (L : F →L[ℝ] G) (φ : 𝓓^{n}(Ω, F)) :
     compConj hΩ (postcompCLM L φ) = postcompCLM L (compConj hΩ φ) :=
   ContinuousLinearEquiv.transportTestFunction_postcompCLM _ _ L φ
 
-/-- The derivative of `φ ∘ conj` at `z` is that of `φ` at `conj z`, precomposed with `conj`. -/
+/-- The derivative of {lean}`φ ∘ conj` at {lean}`z` is that of {lean}`φ` at {lean}`conj z`,
+precomposed with {lean}`(conj : ℂ →+* ℂ)`. -/
 @[simp]
 theorem fderiv_compConj (hΩ : MapsTo (starRingEnd ℂ) Ω Ω) (φ : 𝓓^{n}(Ω, F)) (z : ℂ) :
     fderiv ℝ (compConj hΩ φ : ℂ → F) z =
@@ -294,15 +310,15 @@ theorem fderiv_compConj (hΩ : MapsTo (starRingEnd ℂ) Ω Ω) (φ : 𝓓^{n}(Ω
     LinearIsometryEquiv.coe_symm_toContinuousLinearEquiv, conjLIE_symm, conjLIE_apply,
     conjCLE_apply]
 
-/-- The derivative of `φ ∘ conj` at `z` in the direction `v` is that of `φ` at `conj z` in the
-direction `conj v`. -/
+/-- The derivative of {lean}`φ ∘ conj` at {lean}`z` in the direction {lean}`v` is that of {lean}`φ`
+at {lean}`conj z` in the direction {lean}`conj v`. -/
 theorem fderiv_compConj_apply (hΩ : MapsTo (starRingEnd ℂ) Ω Ω) (φ : 𝓓^{n}(Ω, F)) (z v : ℂ) :
     fderiv ℝ (compConj hΩ φ : ℂ → F) z v = fderiv ℝ (φ : ℂ → F) (conj z) (conj v) := by
   rw [fderiv_compConj, ContinuousLinearMap.comp_apply, ContinuousLinearEquiv.coe_coe,
     conjCLE_apply]
 
-/-- The line derivative of `φ ∘ conj` at `z` in the direction `v` is that of `φ` at `conj z` in
-the direction `conj v`. -/
+/-- The line derivative of {lean}`φ ∘ conj` at {lean}`z` in the direction {lean}`v` is that of
+{lean}`φ` at {lean}`conj z` in the direction {lean}`conj v`. -/
 @[simp]
 theorem lineDeriv_compConj (hΩ : MapsTo (starRingEnd ℂ) Ω Ω) (φ : 𝓓^{n}(Ω, F)) (z v : ℂ) :
     lineDeriv ℝ (compConj hΩ φ : ℂ → F) z v = lineDeriv ℝ (φ : ℂ → F) (conj z) (conj v) := by
@@ -310,7 +326,7 @@ theorem lineDeriv_compConj (hΩ : MapsTo (starRingEnd ℂ) Ω Ω) (φ : 𝓓^{n}
     LinearIsometryEquiv.coe_symm_toContinuousLinearEquiv, conjLIE_symm, conjLIE_apply,
     conjLIE_apply]
 
-/-- The Laplacian of `φ ∘ conj` at `z` is that of `φ` at `conj z`. -/
+/-- The Laplacian of {lean}`φ ∘ conj` at {lean}`z` is that of {lean}`φ` at {lean}`conj z`. -/
 @[simp]
 theorem laplacian_compConj (hΩ : MapsTo (starRingEnd ℂ) Ω Ω) (φ : 𝓓^{n}(Ω, F)) (z : ℂ) :
     Δ (compConj hΩ φ : ℂ → F) z = Δ (φ : ℂ → F) (conj z) := by

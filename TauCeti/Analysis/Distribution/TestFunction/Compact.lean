@@ -9,34 +9,38 @@ public import Mathlib.Analysis.Distribution.TestFunction
 import Mathlib.Analysis.LocallyConvex.WithSeminorms
 import Mathlib.Topology.ContinuousMap.Bounded.Normed
 import TauCeti.Analysis.Distribution.TestFunction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compact sets of test functions
 
-A compact set `Q` of test functions on an open set `Ω` of a real normed space has its supports in
-one compact subset of `Ω`
-(`TestFunction.exists_compacts_forall_tsupport_subset_of_isCompact`): the space of test functions
-is a *regular* inductive limit of the spaces `𝓓_K` of smooth functions supported in compact sets
-`K ⊆ Ω`, as far as compact sets are concerned.
+A compact set $`Q` of test functions on an open set $`\Omega` of a real normed space has its
+supports in one compact subset of $`\Omega`
+({forward}`TestFunction.exists_compacts_forall_tsupport_subset_of_isCompact`): the space of test
+functions is a _regular_ inductive limit of the spaces $`\mathcal{D}_K` of smooth functions
+supported in compact sets $`K \subseteq \Omega`, as far as compact sets are concerned.
 
-This is what makes the topology of `𝓓'(Ω)`, the uniform convergence on compact sets of test
-functions, accessible to estimates in a fixed compact set: to control a distribution uniformly on
-`Q`, it is enough to control it on test functions supported in one compact set.
+This is what makes the topology of $`\mathcal{D}'(\Omega)`, the uniform convergence on compact sets
+of test functions, accessible to estimates in a fixed compact set: to control a distribution
+uniformly on $`Q`, it is enough to control it on test functions supported in one compact set.
 
 ## Implementation notes
 
-If the supports are in no compact subset of `Ω`, choose a compact exhaustion `K₀ ⊆ K₁ ⊆ ⋯` of `Ω`,
-and for each `k` a test function `fₖ ∈ Q` and a point `xₖ ∉ Kₖ` with `fₖ xₖ ≠ 0`. A test function
-`g` is supported in some `Kₙ`, so `g xₖ = 0` for `k ≥ n`, and the map
-`g ↦ (k ↦ (k / ‖fₖ xₖ‖) • g xₖ)` takes values in the bounded sequences. On each `𝓓_K` only finitely
-many of its coordinates are nonzero, so it is continuous by the universal property of the topology
-of test functions. It is unbounded on `Q`, since the `k`-th coordinate of its value at `fₖ` has
-norm `k`, which contradicts the compactness of `Q`.
+If the supports are in no compact subset of $`\Omega`, choose a compact exhaustion
+$`K_0 \subseteq K_1 \subseteq \cdots` of $`\Omega`, and for each $`k` a test function $`f_k \in Q`
+and a point $`x_k \notin K_k` with $`f_k x_k \ne 0`. A test function $`g` is supported in some
+$`K_n`, so $`g x_k = 0` for $`k \ge n`, and the map
+$`g \mapsto (k \mapsto (k / \|f_k x_k\|) \cdot g x_k)` takes values in the bounded sequences. On
+each $`\mathcal{D}_K` only finitely many of its coordinates are nonzero, so it is continuous by the
+universal property of the topology of test functions. It is unbounded on $`Q`, since the $`k`-th
+coordinate of its value at $`f_k` has norm $`k`, which contradicts the compactness of $`Q`.
 
 ## References
 
-* L. Schwartz, *Théorie des distributions*, Hermann, 1966, Chapter III, §1, Théorème I.
-* F. Trèves, *Topological Vector Spaces, Distributions and Kernels*, Academic Press, 1967,
+* L. Schwartz, _Théorie des distributions_, Hermann, 1966, Chapter III, §1, Théorème I.
+* F. Trèves, _Topological Vector Spaces, Distributions and Kernels_, Academic Press, 1967,
   Chapter 14 (strict inductive limits) and Proposition 14.6.
 -/
 
@@ -50,8 +54,8 @@ namespace TestFunction
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
   [NormedSpace ℝ F] {Ω : Opens E} {n : ℕ∞}
 
-/-- The sequence `k ↦ c k • g (x k)` for a test function `g` and points `x k` that eventually
-leave every compact set over which `g` is supported, as a bounded sequence. -/
+/-- The sequence {lean}`fun k ↦ c k • g (x k)` for a test function {lean}`g` and points $`x(k)` that
+eventually leave every compact set over which {lean}`g` is supported, as a bounded sequence. -/
 private noncomputable def evalSeq {x : ℕ → E} (c : ℕ → ℝ)
     (hx : ∀ K : Compacts E, (K : Set E) ⊆ Ω → ∃ N, ∀ k ≥ N, x k ∉ K) (g : 𝓓^{n}(Ω, F)) :
     ℕ →ᵇ F :=
@@ -72,7 +76,7 @@ private theorem evalSeq_apply {x : ℕ → E} (c : ℕ → ℝ)
     evalSeq c hx g k = c k • g (x k) :=
   rfl
 
-/-- `TestFunction.evalSeq` as a linear map. -/
+/-- {name}`TestFunction.evalSeq` as a linear map. -/
 private noncomputable def evalSeqLM {x : ℕ → E} (c : ℕ → ℝ)
     (hx : ∀ K : Compacts E, (K : Set E) ⊆ Ω → ∃ N, ∀ k ≥ N, x k ∉ K) :
     𝓓^{n}(Ω, F) →ₗ[ℝ] ℕ →ᵇ F where
@@ -86,9 +90,9 @@ private theorem evalSeqLM_apply {x : ℕ → E} (c : ℕ → ℝ)
     evalSeqLM c hx g k = c k • g (x k) :=
   rfl
 
-/-- `TestFunction.evalSeq` is continuous: on test functions supported in a compact set `K`, only
-the finitely many coordinates `k` with `x k ∈ K` can be nonzero, and each is a multiple of an
-evaluation. -/
+/-- {name}`TestFunction.evalSeq` is continuous: on test functions supported in a compact set $`K`,
+only the finitely many coordinates $`k` with $`x k \in K` can be nonzero, and each is a multiple of
+an evaluation. -/
 private theorem continuous_evalSeqLM {x : ℕ → E} (c : ℕ → ℝ)
     (hx : ∀ K : Compacts E, (K : Set E) ⊆ Ω → ∃ N, ∀ k ≥ N, x k ∉ K) :
     Continuous (evalSeqLM (n := n) (F := F) c hx) := by
@@ -116,9 +120,9 @@ private theorem continuous_evalSeqLM {x : ℕ → E} (c : ℕ → ℝ)
       positivity
   simpa only [A, LinearMap.coe_comp, ContinuousLinearMap.coe_coe, coe_ofSupportedInCLM] using hA
 
-/-- **Compact sets of test functions are supported in a common compact set.** For a compact set
-`Q` of test functions on `Ω`, there is a compact set `K ⊆ Ω` containing the support of every
-member of `Q`. -/
+/-- *Compact sets of test functions are supported in a common compact set.* For a compact set
+{lean}`Q` of test functions on {lean}`Ω`, there is a compact set $`K \subseteq \Omega` containing
+the support of every member of {lean}`Q`. -/
 theorem exists_compacts_forall_tsupport_subset_of_isCompact {Q : Set 𝓓^{n}(Ω, F)}
     (hQ : IsCompact Q) : ∃ K : Compacts E, (K : Set E) ⊆ Ω ∧ ∀ f ∈ Q, tsupport f ⊆ K := by
   -- On an infinite-dimensional space every test function is zero.

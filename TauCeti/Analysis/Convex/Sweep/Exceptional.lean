@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Convex.Sweep.Basic
 public import TauCeti.LinearAlgebra.AffineSpace.Generic
 
+set_option doc.verso true
+
 /-!
 # Affine exceptions from sweeps
 
@@ -19,9 +21,12 @@ An exceptional arrangement of such spans can encode different permitted directio
 for different bases. A generic point has its full line in each specified direction
 disjoint from the corresponding original affine span.
 
-Adapted from `Mei/Geometry/Convex/Sweep/Exceptional.lean` in
+Adapted from [Mei/Geometry/Convex/Sweep/Exceptional.lean][Exceptional] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`bf3986029ff4d3eb4025d4067489511b0724374e` (Apache 2.0).
+[bf3986029ff4d3eb4025d4067489511b0724374e][Mei-bf39860] (Apache 2.0).
+
+[Exceptional]: https://github.com/yuma-mizuno-lean/Mei/blob/bf3986029ff4d3eb4025d4067489511b0724374e/Mei/Geometry/Convex/Sweep/Exceptional.lean
+[Mei-bf39860]: https://github.com/yuma-mizuno-lean/Mei/tree/bf3986029ff4d3eb4025d4067489511b0724374e
 -/
 
 public section

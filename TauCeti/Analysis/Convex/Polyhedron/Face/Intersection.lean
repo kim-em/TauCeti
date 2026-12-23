@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Convex.Polyhedron.Face
 import Mathlib.Data.Finset.Sum
 
+set_option doc.verso true
+
 /-!
 # Faces of intersections of polyhedra
 
@@ -17,8 +19,8 @@ polyhedra. This decomposition supports closure under taking faces when
 constructing common refinements of polyhedral complexes. No finite-dimensionality,
 boundedness, or salience is assumed.
 
-Adapted from `Mei/Geometry/Convex/Polyhedron/Face/Intersection.lean` at
-Mei commit `7f1e4c7714fb020473694755ad8748c8f15d0e7f` (Apache 2.0).
+Adapted from Mei/Geometry/Convex/Polyhedron/Face/Intersection.lean at
+Mei commit 7f1e4c7714fb020473694755ad8748c8f15d0e7f (Apache 2.0).
 -/
 
 public section

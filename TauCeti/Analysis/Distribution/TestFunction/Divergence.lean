@@ -15,54 +15,68 @@ import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 public import TauCeti.Analysis.Distribution.TestFunction.LineDeriv
 public import TauCeti.Analysis.Distribution.TestFunction.Prod
 import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The divergence of a test vector field
 
-For an open set `Ω` of a finite-dimensional real normed space `E`, a test vector field
-`φ ∈ 𝓓(Ω, E)` has divergence `div φ = tr (Dφ)`, which is again a test function on `Ω`. This file
-packages the divergence as a continuous linear map `𝓓(Ω, E) →L[ℝ] 𝓓(Ω, ℝ)`, in the style of
-Mathlib's `TestFunction.fderivCLM`, and expands it in the coordinates of any finite basis.
-The kernel of this map is the submodule of solenoidal test vector fields.
+For an open set $`\Omega` of a finite-dimensional real normed space $`E`, a test vector field
+$`\varphi \in \mathcal{D}(\Omega, E)` has divergence
+$`\operatorname{div} \varphi = \operatorname{tr}(D\varphi)`, which is again a test function on
+$`\Omega`. This file packages the divergence as a continuous linear map
+$`\mathcal{D}(\Omega, E) \to \mathcal{D}(\Omega, \mathbb{R})` (continuous and $`\mathbb{R}`-linear),
+in the style of Mathlib's {name}`TestFunction.fderivCLM`, and expands it in the coordinates of any
+finite basis. The kernel of this map is the submodule of solenoidal test vector fields.
 
 The divergence of test vector fields is the operator dual to the distributional gradient: the
 total variation of a function and the perimeter of a set are suprema of the pairings
-`∫ u div φ` over test vector fields `φ` with `‖φ‖ ≤ 1`.
+$`\int u \operatorname{div} \varphi` over test vector fields $`\varphi` with $`\|\varphi\| \le 1`.
 
 ## Main declarations
 
-* `TestFunction.divergenceCLM`: the divergence `𝓓(Ω, E) →L[ℝ] 𝓓(Ω, ℝ)`.
-* `TestFunction.divergenceCLM_apply`: pointwise, it is the trace of the Fréchet derivative.
-* `TestFunction.solenoidalSubmodule`: the kernel of `divergenceCLM` on test vector fields.
-* `TestFunction.mem_solenoidalSubmodule_iff`: membership means that the bundled divergence vanishes.
-* `TestFunction.divergenceCLM_monoCLM`: the divergence commutes with extending a test vector
-  field from `Ω'` to a larger open set `Ω`.
-* `TestFunction.divergenceCLM_postcompCLM_toSpanSingleton`: the divergence of the vector field
-  `φ v` is the directional derivative `∂_v φ`.
-* `TestFunction.divergenceCLM_apply_eq_deriv`: on the real line, the divergence of a test
+* {forward}`TestFunction.divergenceCLM`: the divergence
+  $`\mathcal{D}(\Omega, E) \to \mathcal{D}(\Omega, \mathbb{R})` (continuous and
+  $`\mathbb{R}`-linear).
+* {forward}`TestFunction.divergenceCLM_apply`: pointwise, it is the trace of the Fréchet derivative.
+* {forward}`TestFunction.solenoidalSubmodule`: the kernel of
+  {forward (full := TestFunction.divergenceCLM)}`divergenceCLM` on test vector fields.
+* {forward}`TestFunction.mem_solenoidalSubmodule_iff`: membership means that the bundled divergence
+  vanishes.
+* {forward}`TestFunction.divergenceCLM_monoCLM`: the divergence commutes with extending a test
+  vector field from $`\Omega'` to a larger open set $`\Omega`.
+* {forward}`TestFunction.divergenceCLM_postcompCLM_toSpanSingleton`: the divergence of the vector
+  field $`\varphi v` is the directional derivative $`\partial_v \varphi`.
+* {forward}`TestFunction.divergenceCLM_apply_eq_deriv`: on the real line, the divergence of a test
   function is its derivative.
-* `TestFunction.divergenceCLM_lineTestFunction`: the divergence of the restriction of a scalar
-  test function to a line is its directional derivative along the line.
-* `TestFunction.divergenceCLM_apply_eq_sum`: in a basis `b`, it is the sum of the derivatives of
-  the coordinate functions `b.repr (φ ·) i` in the directions `b i`.
-* `TestFunction.divergenceCLM_apply_eq_sum_inner`: in an orthonormal basis `b` of an inner product
-  space, it is `∑ i, ⟪b i, ∂_{b i} φ⟫`.
-* `TestFunction.sliceRight_lineDerivOp_prod_zero_mem_solenoidalSubmodule`: if the slices
-  `y ↦ Φ (x, y)` of a test field on a product are divergence-free, so are those of `∂_{(v, 0)} Φ`.
-* `TauCeti.divergenceCLM_translateTestFunction`: the divergence of a translated test vector field
-  is the translate of its divergence.
-* `TauCeti.integral_divergenceCLM_mul_congr_ae`: the pairing `∫ u div φ` only depends on `u`
-  almost everywhere on `Ω`.
-* `TauCeti.smulTestField`: a `Cⁿ` scalar test function times a vector field of class `Cⁿ` on `Ω`.
-* `TauCeti.divergenceCLM_smulTestField`: the divergence product rule for this test field.
-* `TauCeti.trace_fderiv_eq_sum_fderiv_apply_single`: on `EuclideanSpace ℝ ι`, the divergence
-  `tr (D f)` is the sum `∑ⱼ ∂ⱼ fⱼ` of the coordinate derivatives.
-* `TauCeti.trace_fderiv_exp_neg_smul`: the weighted divergence
-  `div (e^{−W} φ) = (div φ − DW φ) e^{−W}`.
-* `TauCeti.exists_testFunction_sum_smul_comp_add`: weighting translates of a test vector field
-  `φ` by nonnegative smooth functions `ζ k` compactly supported in `Ω` with sum at most one gives
-  a test vector field `∑ k, ζ k φ(· + τ k)` on `Ω`, of norm at most one when `‖φ‖ ≤ 1`, whose
-  divergence is given by the Leibniz rule.
+* {forward}`TestFunction.divergenceCLM_lineTestFunction`: the divergence of the restriction of a
+  scalar test function to a line is its directional derivative along the line.
+* {forward}`TestFunction.divergenceCLM_apply_eq_sum`: in a basis $`b`, it is the sum of the
+  derivatives of the coordinate functions $`\operatorname{repr}(b)(\varphi(\cdot))(i)` in the
+  directions $`b(i)`.
+* {forward}`TestFunction.divergenceCLM_apply_eq_sum_inner`: in an orthonormal basis $`b` of an inner
+  product space, it is $`\sum_i \langle b(i), \partial_{b(i)} \varphi \rangle`.
+* {forward}`TestFunction.sliceRight_lineDerivOp_prod_zero_mem_solenoidalSubmodule`: if the slices
+  $`y \mapsto \Phi (x, y)` of a test field on a product are divergence-free, so are those of
+  $`\partial_{(v, 0)} \Phi`.
+* {forward}`TauCeti.divergenceCLM_translateTestFunction`: the divergence of a translated test vector
+  field is the translate of its divergence.
+* {forward}`TauCeti.integral_divergenceCLM_mul_congr_ae`: the pairing
+  $`\int u \operatorname{div} \varphi` only depends on $`u` almost everywhere on $`\Omega`.
+* {forward}`TauCeti.smulTestField`: a $`C^n` scalar test function times a vector field of class
+  $`C^n` on $`\Omega`.
+* {forward}`TauCeti.divergenceCLM_smulTestField`: the divergence product rule for this test field.
+* {forward}`TauCeti.trace_fderiv_eq_sum_fderiv_apply_single`: on {forward_lean}`EuclideanSpace ℝ ι`,
+  the divergence $`\operatorname{tr}(D(f))` is the sum $`\sum_j \partial_j f_j` of the coordinate
+  derivatives.
+* {forward}`TauCeti.trace_fderiv_exp_neg_smul`: the weighted divergence
+  $`\operatorname{div}(e^{-W} \varphi) = (\operatorname{div} \varphi - DW\,\varphi) e^{-W}`.
+* {forward}`TauCeti.exists_testFunction_sum_smul_comp_add`: weighting translates of a test vector
+  field $`\varphi` by nonnegative smooth functions $`\zeta k` compactly supported in $`\Omega` with
+  sum at most one gives a test vector field $`\sum_k \zeta k\, \varphi(\cdot + \tau k)` on
+  $`\Omega`, of norm at most one when $`\|\varphi\| \le 1`, whose divergence is given by the Leibniz
+  rule.
 -/
 
 public section
@@ -75,9 +89,10 @@ open scoped ContDiff Distributions
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {Ω Ω' : Opens E}
 
-/-- The **divergence** `div φ = tr (Dφ)` of a test vector field `φ ∈ 𝓓(Ω, E)`, as a continuous
-linear map into the scalar test functions `𝓓(Ω, ℝ)`. It is the composite of the Fréchet
-derivative `TestFunction.fderivCLM` with the trace `TauCeti.traceCLM`. -/
+/-- The *divergence* $`\operatorname{div} \varphi = \operatorname{tr}(D\varphi)` of a test vector
+field $`\varphi \in \mathcal{D}(\Omega, E)`, as a continuous linear map into the scalar test
+functions $`\mathcal{D}(\Omega, \mathbb{R})`. It is the composite of the Fréchet derivative
+{name}`TestFunction.fderivCLM` with the trace {name}`TauCeti.traceCLM`. -/
 noncomputable def divergenceCLM : 𝓓(Ω, E) →L[ℝ] 𝓓(Ω, ℝ) :=
   postcompCLM (TauCeti.traceCLM ℝ E) ∘L fderivCLM ℝ ⊤ ⊤
 
@@ -97,16 +112,16 @@ theorem divergenceCLM_apply (φ : 𝓓(Ω, E)) (x : E) :
     divergenceCLM φ x = LinearMap.trace ℝ E (fderiv ℝ (φ : E → E) x : E →ₗ[ℝ] E) := by
   simp [divergenceCLM]
 
-/-- The divergence of a test vector field extended from `Ω'` to a larger open set `Ω` is the
-divergence of the original field. -/
+/-- The divergence of a test vector field extended from {lean}`Ω'` to a larger open set {lean}`Ω` is
+the divergence of the original field. -/
 @[simp]
 theorem divergenceCLM_monoCLM (h : Ω' ≤ Ω) (φ : 𝓓(Ω', E)) :
     (divergenceCLM (monoCLM ℝ φ : 𝓓(Ω, E)) : E → ℝ) = divergenceCLM φ := by
   ext x
   simp [monoCLM_apply, h]
 
-/-- The divergence of the test vector field `φ v`, for a scalar test function `φ` and a fixed
-vector `v`, is the directional derivative `∂_v φ`. -/
+/-- The divergence of the test vector field {lean}`φ v`, for a scalar test function {lean}`φ` and a
+fixed vector {lean}`v`, is the directional derivative $`\partial_v \varphi`. -/
 @[simp]
 theorem divergenceCLM_postcompCLM_toSpanSingleton (φ : 𝓓(Ω, ℝ)) (v : E) :
     divergenceCLM (postcompCLM (ContinuousLinearMap.toSpanSingleton ℝ v) φ) = ∂_{v} φ := by
@@ -128,15 +143,17 @@ theorem divergenceCLM_apply_eq_deriv {Ω : Opens ℝ} (φ : 𝓓(Ω, ℝ)) (x : 
   conv_lhs => rw [← hφ]
   rw [divergenceCLM_postcompCLM_toSpanSingleton, lineDerivOp_one_apply_eq_deriv]
 
-/-- The divergence of the restriction of a scalar test function `ψ` to a line is the derivative
-`∂_e ψ` along it. -/
+/-- The divergence of the restriction of a scalar test function {lean}`ψ` to a line is the
+derivative $`\partial_e \psi` along it. -/
 @[simp high]
 theorem divergenceCLM_lineTestFunction {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {Ω : Opens E} (ψ : 𝓓(Ω, ℝ)) (y e : E) (he : e ≠ 0) (t : ℝ) :
     divergenceCLM (ψ.lineTestFunction y e he) t = ∂_{e} ψ (y + t • e) := by
   rw [divergenceCLM_apply_eq_deriv, lineDerivOp_apply, deriv_lineTestFunction]
 
-/-- **The divergence in a basis**: `div φ = ∑ i, ∂_{b i} (b.repr (φ ·) i)`. -/
+/-- *The divergence in a basis*:
+$`\operatorname{div} \varphi = \sum_i \partial_{b(i)} (\operatorname{repr}(b)(\varphi(\cdot))(i))`.
+-/
 theorem divergenceCLM_apply_eq_sum {ι : Type*} [Fintype ι] (b : Module.Basis ι ℝ E)
     (φ : 𝓓(Ω, E)) (x : E) :
     divergenceCLM φ x = ∑ i, lineDeriv ℝ (fun y => b.repr (φ y) i) x (b i) := by
@@ -151,7 +168,8 @@ theorem divergenceCLM_apply_eq_sum {ι : Type*} [Fintype ι] (b : Module.Basis �
   simp [LinearMap.toMatrix_apply]
 
 open scoped InnerProductSpace in
-/-- **The divergence in an orthonormal basis**: `div φ = ∑ i, ⟪b i, ∂_{b i} φ⟫`. -/
+/-- *The divergence in an orthonormal basis*:
+$`\operatorname{div} \varphi = \sum_i \langle b(i), \partial_{b(i)} \varphi \rangle`. -/
 theorem divergenceCLM_apply_eq_sum_inner {H : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℝ H] [FiniteDimensional ℝ H] {U : Opens H} {ι : Type*} [Fintype ι]
     (b : OrthonormalBasis ι ℝ H) (φ : 𝓓(U, H)) (x : H) :
@@ -168,9 +186,9 @@ variable {X H : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddComm
   [InnerProductSpace ℝ H] [FiniteDimensional ℝ H] {W : Opens (X × H)} {U : Opens H}
   {hU : Set.MapsTo Prod.snd (W : Set (X × H)) U}
 
-/-- If every slice `y ↦ Φ (x, y)` of a test field `Φ` on `W ⊆ X × H` is divergence-free, then so is
-every slice of its derivative `∂_{(v, 0)} Φ` along the first factor: mixed partial derivatives
-commute. -/
+/-- If every slice $`y \mapsto \Phi (x, y)` of a test field {lean}`Φ` on $`W \subseteq X \times H`
+is divergence-free, then so is every slice of its derivative $`\partial_{(v, 0)} \Phi` along the
+first factor: mixed partial derivatives commute. -/
 theorem sliceRight_lineDerivOp_prod_zero_mem_solenoidalSubmodule {Φ : 𝓓(W, H)}
     (hΦ : ∀ x, sliceRight hU Φ x ∈ solenoidalSubmodule U) (v x : X) :
     sliceRight hU (∂_{((v, 0) : X × H)} Φ) x ∈ solenoidalSubmodule U := by
@@ -209,8 +227,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {Ω V : Opens E} {h : E}
 
 omit [FiniteDimensional ℝ E] in
-/-- The test vector field `φ b`, for a `Cⁿ` test function `φ` and a vector field `b` of class
-`Cⁿ` on `Ω`. -/
+/-- The test vector field $`\varphi b`, for a $`C^n` test function {lean}`φ` and a vector field
+{lean}`b` of class $`C^n` on {lean}`Ω`. -/
 noncomputable def smulTestField {n : ℕ∞} {b : E → E} (hb : ContDiffOn ℝ n b Ω)
     (φ : 𝓓^{n}(Ω, ℝ)) : 𝓓^{n}(Ω, E) :=
   ⟨fun x ↦ φ x • b x, hb.contDiff_smul_of_tsupport_subset Ω.isOpen φ.contDiff.contDiffOn
@@ -218,7 +236,7 @@ noncomputable def smulTestField {n : ℕ∞} {b : E → E} (hb : ContDiffOn ℝ 
     (tsupport_smul_subset_left _ _).trans φ.tsupport_subset⟩
 
 omit [FiniteDimensional ℝ E] in
-/-- The test field `φ b` evaluated at a point. -/
+/-- The test field $`\varphi b` evaluated at a point. -/
 @[simp]
 theorem smulTestField_apply {n : ℕ∞} {b : E → E} (hb : ContDiffOn ℝ n b Ω)
     (φ : 𝓓^{n}(Ω, ℝ))
@@ -226,7 +244,7 @@ theorem smulTestField_apply {n : ℕ∞} {b : E → E} (hb : ContDiffOn ℝ n b 
   (rfl)
 
 omit [FiniteDimensional ℝ E] in
-/-- The test field `φ b`, as a function. -/
+/-- The test field $`\varphi b`, as a function. -/
 @[simp]
 theorem coe_smulTestField {n : ℕ∞} {b : E → E} (hb : ContDiffOn ℝ n b Ω)
     (φ : 𝓓^{n}(Ω, ℝ)) : ⇑(smulTestField hb φ) = fun x ↦ φ x • b x :=
@@ -240,9 +258,9 @@ theorem divergenceCLM_translateTestFunction (hVO : MapsTo (· + h) V Ω) (φ : �
   ext y
   simp only [divergenceCLM_apply, fderiv_translateTestFunction, translateTestFunction_apply]
 
-/-- **The divergence in Euclidean coordinates**: the trace of the derivative of a map
-`f : ℝⁿ → ℝⁿ` is `∑ⱼ ∂ⱼ fⱼ`, the sum of the derivatives of its coordinates in the coordinate
-directions. -/
+/-- *The divergence in Euclidean coordinates*: the trace of the derivative of a map
+$`f : \mathbb{R}^n \to \mathbb{R}^n` is $`\sum_j \partial_j f_j`, the sum of the derivatives of its
+coordinates in the coordinate directions. -/
 theorem trace_fderiv_eq_sum_fderiv_apply_single {ι : Type*} [Fintype ι] [DecidableEq ι]
     {f : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {x : EuclideanSpace ℝ ι}
     (hf : DifferentiableAt ℝ f x) :
@@ -256,7 +274,8 @@ theorem trace_fderiv_eq_sum_fderiv_apply_single {ι : Type*} [Fintype ι] [Decid
   simp [EuclideanSpace.inner_single_left]
 
 open scoped Gradient InnerProductSpace in
-/-- On `Ω`, the divergence of `φ b` is `φ div b + ⟪∇φ, b⟫`. -/
+/-- On {lean}`Ω`, the divergence of $`\varphi b` is
+$`\varphi \operatorname{div} b + \langle \nabla\varphi, b \rangle`. -/
 theorem divergenceCLM_smulTestField {F : Type*} [NormedAddCommGroup F]
     [InnerProductSpace ℝ F] [FiniteDimensional ℝ F] {Ω : Opens F} {b : F → F}
     (hb : ContDiffOn ℝ ∞ b Ω) (φ : 𝓓(Ω, ℝ))
@@ -269,8 +288,9 @@ theorem divergenceCLM_smulTestField {F : Type*} [NormedAddCommGroup F]
       ((hb.contDiffAt (Ω.isOpen.mem_nhds hx)).differentiableAt (by simp)), gradient,
     InnerProductSpace.toDual_symm_apply]
 
-/-- **The weighted divergence.** For a differentiable weight `W` and vector field `X`,
-`div (e^{−W} X) = (div X − DW X) e^{−W}`, where `div = tr ∘ D`. -/
+/-- *The weighted divergence.* For a differentiable weight {lean}`W` and vector field {lean}`X`,
+$`\operatorname{div}(e^{-W} X) = (\operatorname{div} X - DW\,X) e^{-W}`, where
+$`\operatorname{div} = \operatorname{tr} \circ D`. -/
 theorem trace_fderiv_exp_neg_smul {W : E → ℝ} {X : E → E} {x : E}
     (hW : DifferentiableAt ℝ W x) (hX : DifferentiableAt ℝ X x) :
     LinearMap.trace ℝ E (fderiv ℝ (fun y => Real.exp (-W y) • X y) x : E →ₗ[ℝ] E) =
@@ -281,11 +301,13 @@ theorem trace_fderiv_exp_neg_smul {W : E → ℝ} {X : E → E} {x : E}
   simp only [_root_.smul_apply, _root_.neg_apply, smul_eq_mul]
   ring
 
-/-- Let `ζ k`, for `k ∈ s`, be nonnegative smooth functions compactly supported in `Ω` whose sum
-is at most one, and `φ` a test vector field on `Ω` with `‖φ‖ ≤ 1`. For any vectors `τ k`, the
-field `∑ k ∈ s, ζ k φ(· + τ k)` is a test vector field on `Ω` of norm at most one, whose
-divergence is given by the Leibniz rule `div (ζ φ) = ζ div φ + Dζ φ`. The translates
-`φ(· + τ k)` need not be supported in `Ω`: the weights `ζ k` cut them off. -/
+/-- Let $`\zeta k`, for $`k \in s`, be nonnegative smooth functions compactly supported in {lean}`Ω`
+whose sum is at most one, and {lean}`φ` a test vector field on {lean}`Ω` with $`\|\varphi\| \le 1`.
+For any vectors $`\tau k`, the field $`\sum_{k \in s} \zeta k\, \varphi(\cdot + \tau k)` is a test
+vector field on {lean}`Ω` of norm at most one, whose divergence is given by the Leibniz rule
+$`\operatorname{div}(\zeta \varphi) = \zeta \operatorname{div} \varphi + D\zeta\, \varphi`. The
+translates $`\varphi(\cdot + \tau k)` need not be supported in {lean}`Ω`: the weights $`\zeta k` cut
+them off. -/
 theorem exists_testFunction_sum_smul_comp_add {ι : Type*} {s : Finset ι} {ζ : ι → E → ℝ}
     (hζ : ∀ k ∈ s, ContDiff ℝ ∞ (ζ k) ∧ HasCompactSupport (ζ k) ∧ tsupport (ζ k) ⊆ Ω)
     (hζ0 : ∀ k ∈ s, ∀ x, 0 ≤ ζ k x) (hζ1 : ∀ x, ∑ k ∈ s, ζ k x ≤ 1)
@@ -326,8 +348,9 @@ theorem exists_testFunction_sum_smul_comp_add {ι : Type*} {s : Finset ι} {ζ :
     refine Finset.sum_congr rfl fun k hk => ?_
     rw [trace_fderiv_smul (hζd k hk) (hd k), fderiv_comp_add_right, divergenceCLM_apply]
 
-/-- The pairing `∫ u div φ` of `u` with a test vector field `φ` on `Ω` only depends on `u` almost
-everywhere on `Ω`, since `div φ` vanishes off `Ω`. -/
+/-- The pairing $`\int u \operatorname{div} \varphi` of {lean}`u` with a test vector field {lean}`φ`
+on {lean}`Ω` only depends on {lean}`u` almost everywhere on {lean}`Ω`, since
+$`\operatorname{div}(\varphi)` vanishes off {lean}`Ω`. -/
 theorem integral_divergenceCLM_mul_congr_ae [MeasurableSpace E] {μ : MeasureTheory.Measure E}
     {u v : E → ℝ} (huv : u =ᵐ[μ.restrict Ω] v) (φ : 𝓓(Ω, E)) :
     ∫ x, divergenceCLM φ x * u x ∂μ = ∫ x, divergenceCLM φ x * v x ∂μ := by

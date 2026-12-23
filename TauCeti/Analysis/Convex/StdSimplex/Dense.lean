@@ -12,23 +12,26 @@ import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Algebra.Order.Floor.Semifield
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Density of rational points in the standard simplex
 
-The points with coordinates `k i / ∑ j, k j`, for positive natural numbers `k i`, lie in the open
-standard simplex, and every point of the standard simplex, boundary points included, is a limit
-of such points. An explicit approximating sequence is obtained by rounding positive multiples of
-each coordinate upward and then normalizing their sum.
+The points with coordinates $`k(i) / \sum_{j} k(j)`, for positive natural numbers $`k(i)`, lie in
+the open standard simplex, and every point of the standard simplex, boundary points included, is a
+limit of such points. An explicit approximating sequence is obtained by rounding positive multiples
+of each coordinate upward and then normalizing their sum.
 
 ## Main results
 
-* `TauCeti.natCast_div_sum_mem_openStdSimplex`: for positive integers `k i`, the point
-  `(k i / ∑ j, k j)ᵢ` lies in the open standard simplex.
-* `TauCeti.stdSimplex_subset_closure_natCast_div_sum`: these points are dense in the standard
-  simplex.
-* `TauCeti.openStdSimplex_subset_closure_natCast_div_sum`: in particular they are dense in the
-  open standard simplex.
+* {forward}`TauCeti.natCast_div_sum_mem_openStdSimplex`: for positive integers $`k(i)`, the point
+  $`\left(k(i) / \sum_{j} k(j)\right)_i` lies in the open standard simplex.
+* {forward}`TauCeti.stdSimplex_subset_closure_natCast_div_sum`: these points are dense in the
+  standard simplex.
+* {forward}`TauCeti.openStdSimplex_subset_closure_natCast_div_sum`: in particular they are dense in
+  the open standard simplex.
 -/
 
 public section
@@ -38,7 +41,8 @@ open scoped Topology
 
 namespace TauCeti
 
-/-- For positive integers `k i`, the point `(k i / ∑ j, k j)ᵢ` lies in the open simplex. -/
+/-- For positive integers $`k(i)`, the point $`\left(k(i) / \sum_{j} k(j)\right)_i` lies in the open
+simplex. -/
 theorem natCast_div_sum_mem_openStdSimplex {R ι : Type*} [Semifield R] [LinearOrder R]
     [IsStrictOrderedRing R] [Fintype ι] [Nonempty ι] {k : ι → ℕ} (hk : ∀ i, 0 < k i) :
     (fun i ↦ (k i : R) / (∑ j, k j : ℕ)) ∈ openStdSimplex R ι := by
@@ -47,9 +51,9 @@ theorem natCast_div_sum_mem_openStdSimplex {R ι : Type*} [Semifield R] [LinearO
   refine mem_openStdSimplex_iff_sum_eq_one.2 ⟨fun i ↦ div_pos (Nat.cast_pos.2 (hk i)) hN, ?_⟩
   rw [← sum_div, ← Nat.cast_sum, div_self hN.ne']
 
-/-- **The rational points with positive numerators are dense in the standard simplex**: every
-weight vector of `Convexity.StdSimplex ℝ ι`, boundary points included, is a limit of points
-`(k i / ∑ j, k j)ᵢ` with positive integers `k i`. -/
+/-- *The rational points with positive numerators are dense in the standard simplex*: every
+weight vector of {lean}`Convexity.StdSimplex ℝ ι`, boundary points included, is a limit of points
+$`\left(k(i) / \sum_{j} k(j)\right)_i` with positive integers $`k(i)`. -/
 theorem stdSimplex_subset_closure_natCast_div_sum (ι : Type*) [Fintype ι] :
     (Set.range fun s : Convexity.StdSimplex ℝ ι ↦ ⇑s.weights) ⊆
       closure {p : ι → ℝ | ∃ k : ι → ℕ, (∀ i, 0 < k i) ∧
@@ -81,8 +85,9 @@ theorem stdSimplex_subset_closure_natCast_div_sum (ι : Type*) [Fintype ι] :
   exact mem_closure_of_tendsto hx
     (Eventually.of_forall fun n : ℕ ↦ ⟨fun i ↦ ⌊p i * n⌋₊ + 1, fun i ↦ Nat.succ_pos _, rfl⟩)
 
-/-- **The rational points with positive numerators are dense in the open simplex**: every point
-of the open simplex is a limit of points `(k i / ∑ j, k j)ᵢ` with positive integers `k i`. -/
+/-- *The rational points with positive numerators are dense in the open simplex*: every point of the
+open simplex is a limit of points $`\left(k(i) / \sum_{j} k(j)\right)_i` with positive integers
+$`k(i)`. -/
 theorem openStdSimplex_subset_closure_natCast_div_sum (ι : Type*) [Fintype ι] :
     openStdSimplex ℝ ι ⊆ closure {p : ι → ℝ | ∃ k : ι → ℕ, (∀ i, 0 < k i) ∧
       p = fun i ↦ (k i : ℝ) / (∑ j, k j : ℕ)} :=

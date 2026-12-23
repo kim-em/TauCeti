@@ -15,59 +15,69 @@ import TauCeti.MeasureTheory.Integral.Prod.Basic
 import TauCeti.MeasureTheory.Measure.Haar.Disintegration
 import Mathlib.MeasureTheory.Measure.Haar.Unique
 import Mathlib.Analysis.LocallyConvex.HahnBanach
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integration of test functions over the fibres of a submersion
 
-Let `Ω ⊆ E` and `Ω' ⊆ E'` be open subsets of finite-dimensional real normed spaces with additive
-Haar measures `μ` and `ν`, and let `f : E → E'` be smooth on `Ω`, map `Ω` into `Ω'`, and have
-surjective derivative at every point of `Ω`. A test function `φ` on `Ω`, read as a density, pushes
-forward along `f` to a test function `f_♯ φ` on `Ω'`, its integral over the fibres of `f`:
+Let $`\Omega \subseteq E` and $`\Omega' \subseteq E'` be open subsets of finite-dimensional real
+normed spaces with additive Haar measures $`\mu` and $`\nu`, and let $`f : E \to E'` be smooth on
+$`\Omega`, map $`\Omega` into $`\Omega'`, and have surjective derivative at every point of
+$`\Omega`. A test function $`\varphi` on $`\Omega`, read as a density, pushes forward along $`f` to
+a test function $`f_\sharp \varphi` on $`\Omega'`, its integral over the fibres of $`f`:
 
-`∫ y, (f_♯ φ) y • g y ∂ν = ∫ x, φ x • g (f x) ∂μ`
+$`\int (f_\sharp \varphi)(y)\, g(y)\, d\nu(y) = \int \varphi(x)\, g(f(x))\, d\mu(x)`
 
-for every `g` continuous on `Ω'` (`TestFunction.integral_fiberIntegralCLM_smul`). In other words
-`f_♯ φ` is the density with respect to `ν` of the image under `f` of the measure `φ μ`. This
-property determines `f_♯ φ` (`TestFunction.eq_fiberIntegralCLM_iff`), and `f_♯` is a continuous
-linear map `𝓓(Ω, ℝ) →L[ℝ] 𝓓(Ω', ℝ)` (`TestFunction.fiberIntegralCLM`), supported in
-`f '' supp φ` (`TestFunction.tsupport_fiberIntegralCLM_subset`). Its transpose pulls distributions
-back along `f`, see `TauCeti.Analysis.Distribution.Submersion`.
+for every $`g` continuous on $`\Omega'` ({forward}`TestFunction.integral_fiberIntegralCLM_smul`). In
+other words $`f_\sharp \varphi` is the density with respect to $`\nu` of the image under $`f` of the
+measure $`\varphi \mu`. This property determines $`f_\sharp \varphi`
+({forward}`TestFunction.eq_fiberIntegralCLM_iff`), and $`f_\sharp` is a continuous linear map from
+$`\mathcal{D}(\Omega, \mathbb{R})` to $`\mathcal{D}(\Omega', \mathbb{R})`
+({forward}`TestFunction.fiberIntegralCLM`), supported in $`f '' \operatorname{supp}(\varphi)`
+({forward}`TestFunction.tsupport_fiberIntegralCLM_subset`). Its transpose pulls distributions back
+along $`f`, see {module -checked}`TauCeti.Analysis.Distribution.Submersion`.
 
-When `f` is a diffeomorphism and `ν = μ`, the fibres are points, and `f_♯` is the pushforward of
-test densities `TestFunction.pushforwardCLM` of a change of variables. In general the fibres are
-submanifolds, and the absence of critical points is what makes `f_♯ φ` smooth: at a critical value
-the image measure of `φ μ` need not have a smooth density.
+When $`f` is a diffeomorphism and $`\nu = \mu`, the fibres are points, and $`f_\sharp` is the
+pushforward of test densities {name}`TestFunction.pushforwardCLM` of a change of variables. In
+general the fibres are submanifolds, and the absence of critical points is what makes
+$`f_\sharp \varphi` smooth: at a critical value the image measure of $`\varphi \mu` need not have a
+smooth density.
 
-Since the defining identity determines `f_♯ φ`, fibre integration only depends on `f` on `Ω`
-(`TestFunction.fiberIntegralCLM_congr`), it is compatible with shrinking `Ω`
-(`TestFunction.fiberIntegralCLM_monoCLM`), and it is functorial: `(g ∘ f)_♯ = g_♯ ∘ f_♯`
-(`TestFunction.fiberIntegralCLM_comp`). It satisfies the projection formula
-`f_♯ ((g ∘ f) φ) = g f_♯ φ` for `g` smooth on `Ω'`
-(`TestFunction.fiberIntegralCLM_smulLeftCLMOfContDiffOn`), and it is multiplicative on products:
-the fibre integral of `φ ⊗ ψ` along `k₁ × k₂` is `k₁_♯ φ ⊗ k₂_♯ ψ`
-(`TestFunction.fiberIntegralCLM_prodMap_prodSMulCLM`). Along a projection, it integrates over the
-other factor: `fst_♯ φ (x) = ∫ φ (x, y) dy` (`TestFunction.fiberIntegralCLM_fst_apply`, and
-`TestFunction.fiberIntegralCLM_apply_eq_integral_of_measurePreserving` after an identification
-with a product).
+Since the defining identity determines $`f_\sharp \varphi`, fibre integration only depends on $`f`
+on $`\Omega` ({forward}`TestFunction.fiberIntegralCLM_congr`), it is compatible with shrinking
+$`\Omega` ({forward}`TestFunction.fiberIntegralCLM_monoCLM`), and it is functorial:
+$`(g \circ f)_\sharp = g_\sharp \circ f_\sharp` ({forward}`TestFunction.fiberIntegralCLM_comp`). It
+satisfies the projection formula $`f_\sharp((g \circ f)\varphi) = g\, f_\sharp \varphi` for $`g`
+smooth on $`\Omega'` ({forward}`TestFunction.fiberIntegralCLM_smulLeftCLMOfContDiffOn`), and it is
+multiplicative on products: the fibre integral of $`\varphi \otimes \psi` along $`k_1 \times k_2` is
+$`{k_1}_\sharp \varphi \otimes {k_2}_\sharp \psi`
+({forward}`TestFunction.fiberIntegralCLM_prodMap_prodSMulCLM`). Along a projection, it integrates
+over the other factor: $`\operatorname{fst}_\sharp \varphi(x) = \int \varphi(x, y)\, dy`
+({forward}`TestFunction.fiberIntegralCLM_fst_apply`, and
+{forward}`TestFunction.fiberIntegralCLM_apply_eq_integral_of_measurePreserving` after an
+identification with a product).
 
 ## Construction
 
-For a surjective linear map `A`, choose a linear equivalence `L : E ≃ E' × ker A` whose first
-component is `A` (`ContinuousLinearMap.linearCoord`, with linear section
-`ContinuousLinearMap.linearSection` of `A`). Then `A_♯ ψ` is, up to the constant
-`ContinuousLinearMap.linearScale` comparing `μ` with the image of the product measure
-(`ContinuousLinearMap.map_linearCoord`), the partial integral `y ↦ ∫ k, ψ (L⁻¹ (y, k)) dk` over
-the second factor; it is a test function by `Distribution.partialPairing`, and the defining
-identity is Fubini's theorem. Near a point `a` of `Ω`, the local normal form of a submersion
-(`ContDiffOn.exists_openPartialHomeomorph_eqOn_fderiv_comp`) writes `f = Df(a) ∘ Θ` for a
-diffeomorphism `Θ`, so `f_♯ = Df(a)_♯ ∘ Θ_*` on tests supported near `a`. These local maps satisfy
-the same defining identity, which determines a continuous function by the fundamental lemma of the
-calculus of variations, so they agree on overlaps and glue to `f_♯`
-(`Distribution.existsUnique_gluing`).
+For a surjective linear map $`A`, choose a linear equivalence $`L : E \simeq E' \times \ker A` whose
+first component is $`A` ({name}`ContinuousLinearMap.linearCoord`, with linear section
+{name}`ContinuousLinearMap.linearSection` of $`A`). Then $`A_\sharp \psi` is, up to the constant
+{name}`ContinuousLinearMap.linearScale` comparing $`\mu` with the image of the product measure
+({name}`ContinuousLinearMap.map_linearCoord`), the partial integral
+$`y \mapsto \int \psi(L^{-1}(y, k))\, dk` over the second factor; it is a test function by
+{name}`Distribution.partialPairing`, and the defining identity is Fubini's theorem. Near a point
+$`a` of $`\Omega`, the local normal form of a submersion
+({name}`ContDiffOn.exists_openPartialHomeomorph_eqOn_fderiv_comp`) writes $`f = Df(a) \circ \Theta`
+for a diffeomorphism $`\Theta`, so $`f_\sharp = Df(a)_\sharp \circ \Theta_*` on tests supported near
+$`a`. These local maps satisfy the same defining identity, which determines a continuous function by
+the fundamental lemma of the calculus of variations, so they agree on overlaps and glue to
+$`f_\sharp` ({name}`Distribution.existsUnique_gluing`).
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, §6.1 (Theorem 6.1.2).
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, §6.1 (Theorem 6.1.2).
 -/
 
 public section
@@ -91,7 +101,7 @@ variable {A : E →L[ℝ] E'} (hA : Function.Surjective A)
 
 variable (W : Opens E)
 
-/-- The open set `L(W)` of `E' × ker A`. -/
+/-- The open set $`L(W)` of $`E' \times \ker A`. -/
 private def linearCoordImage : Opens (E' × (A : E →ₗ[ℝ] E').ker) :=
   ⟨(A.linearCoord hA).symm ⁻¹' W, W.isOpen.preimage (A.linearCoord hA).symm.continuous⟩
 
@@ -112,7 +122,8 @@ variable [MeasurableSpace E] [BorelSpace E] [MeasurableSpace E'] [BorelSpace E']
   {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] [CompleteSpace G]
   (μ : Measure E) [μ.IsAddHaarMeasure] (ν : Measure E') [ν.IsAddHaarMeasure]
 
-/-- Fibre integration along a surjective linear map `A`: `y ↦ c ∫ k, ψ (L⁻¹ (y, k)) dk`. -/
+/-- Fibre integration along a surjective linear map {lean}`A`:
+$`y \mapsto c \int \psi(L^{-1}(y, k))\, dk`. -/
 private def linearFiberIntegral : 𝓓(W, ℝ) →L[ℝ] 𝓓(Ω', ℝ) :=
   (A.linearScale hA μ ν : ℝ) •
     (Distribution.ofFun ⊤ (fun _ ↦ (1 : ℝ)) Measure.addHaar ⊤).partialPairing
@@ -168,8 +179,8 @@ variable {f : E → E'} (hf : ContDiffOn ℝ ∞ f Ω) (hfΩ : MapsTo f Ω Ω')
   (hsurj : ∀ x ∈ Ω, Function.Surjective (fderiv ℝ f x))
 
 include hf hsurj in
-/-- A submersion is, near each point `a` of `Ω`, its derivative at `a` after a change of
-variables. -/
+/-- A submersion is, near each point {lean}`a` of {lean}`Ω`, its derivative at {lean}`a` after a
+change of variables. -/
 private theorem exists_chart (a : Ω) :
     ∃ Θ : OpenPartialHomeomorph E E, (a : E) ∈ Θ.source ∧ Θ.source ⊆ Ω ∧
       ContDiffOn ℝ ∞ Θ Θ.source ∧ ContDiffOn ℝ ∞ Θ.symm Θ.target ∧
@@ -177,7 +188,7 @@ private theorem exists_chart (a : Ω) :
   hf.exists_openPartialHomeomorph_eqOn_fderiv_comp Ω.isOpen a.property (by simp)
     (LinearMap.range_eq_top.2 (hsurj a a.property)) (.of_finiteDimensional _)
 
-/-- The chart at `a` of `exists_chart`. -/
+/-- The chart at {lean}`a` of {name}`exists_chart`. -/
 private def chart (a : Ω) : OpenPartialHomeomorph E E :=
   (exists_chart hf hsurj a).choose
 
@@ -199,11 +210,11 @@ private theorem eqOn_chart (a : Ω) :
     EqOn f (fderiv ℝ f a ∘ chart hf hsurj a) (chart hf hsurj a).source :=
   (exists_chart hf hsurj a).choose_spec.2.2.2.2
 
-/-- The source of the chart at `a`, as an open set. -/
+/-- The source of the chart at {lean}`a`, as an open set. -/
 private def chartSource (a : Ω) : Opens E :=
   ⟨(chart hf hsurj a).source, (chart hf hsurj a).open_source⟩
 
-/-- The open set `Df(a)⁻¹(Ω')`, into which the chart at `a` maps its source. -/
+/-- The open set $`Df(a)^{-1}(\Omega')`, into which the chart at {lean}`a` maps its source. -/
 private def chartTarget (a : Ω) : Opens E :=
   ⟨fderiv ℝ f a ⁻¹' Ω', Ω'.isOpen.preimage (fderiv ℝ f a).continuous⟩
 
@@ -230,8 +241,8 @@ variable [MeasurableSpace E'] [OpensMeasurableSpace E'] (ν : Measure E')
   [IsFiniteMeasureOnCompacts ν] [ν.IsOpenPosMeasure]
 
 omit [FiniteDimensional ℝ E'] in
-/-- `TestFunction.ext_of_forall_integral_smul_eq` for real-valued tests, with the integrands in
-the order `ψ y • g y` of the defining identity of fibre integration. -/
+/-- {name}`TestFunction.ext_of_forall_integral_smul_eq` for real-valued tests, with the integrands
+in the order $`\psi y \cdot g y` of the defining identity of fibre integration. -/
 private theorem ext_of_forall_integral_smul_contDiff_eq {ψ₁ ψ₂ : 𝓓(Ω', ℝ)}
     (h : ∀ g : E' → ℝ, ContDiff ℝ ∞ g → HasCompactSupport g → tsupport g ⊆ Ω' →
       ∫ y, ψ₁ y • g y ∂ν = ∫ y, ψ₂ y • g y ∂ν) :
@@ -239,8 +250,8 @@ private theorem ext_of_forall_integral_smul_contDiff_eq {ψ₁ ψ₂ : 𝓓(Ω',
   ext_of_forall_integral_smul_eq (μ := ν) fun g hg hgc hgΩ ↦ by
     simpa only [smul_eq_mul, mul_comm (g _)] using h g hg hgc hgΩ
 
-/-- `IsOpen.eqOn_zero_of_integral_contDiff_smul_eq_zero` for real-valued functions, with the
-integrands in the order `d y • g y` of the defining identity of fibre integration. -/
+/-- {name}`IsOpen.eqOn_zero_of_integral_contDiff_smul_eq_zero` for real-valued functions, with the
+integrands in the order $`d y \cdot g y` of the defining identity of fibre integration. -/
 private theorem eqOn_zero_of_integral_smul_contDiff_eq_zero {U : Set E'} (hU : IsOpen U)
     {d : E' → ℝ} (hd : ContinuousOn d U)
     (h : ∀ g : E' → ℝ, ContDiff ℝ ∞ g → HasCompactSupport g → tsupport g ⊆ U →
@@ -257,8 +268,8 @@ variable [MeasurableSpace E] [BorelSpace E] [MeasurableSpace E'] [BorelSpace E']
 variable {f : E → E'} (hf : ContDiffOn ℝ ∞ f Ω) (hfΩ : MapsTo f Ω Ω')
   (hsurj : ∀ x ∈ Ω, Function.Surjective (fderiv ℝ f x))
 
-/-- Fibre integration of tests supported in the source of the chart at `a`: the pushforward along
-the chart followed by fibre integration along `Df(a)`. -/
+/-- Fibre integration of tests supported in the source of the chart at {lean}`a`: the pushforward
+along the chart followed by fibre integration along $`Df(a)`. -/
 private def localFiberIntegral (a : Ω) : 𝓓(chartSource hf hsurj a, ℝ) →L[ℝ] 𝓓(Ω', ℝ) :=
   linearFiberIntegral (hsurj a a.property) (W := chartTarget (f := f) (Ω' := Ω') a) (fun _ hx ↦ hx)
       μ ν ∘L
@@ -299,12 +310,13 @@ private theorem existsUnique_fiberIntegral :
     (localFiberIntegral_monoCLM μ ν hf hfΩ hsurj)
 
 variable (f) in
-/-- **Fibre integration along a submersion.** For `f` smooth on `Ω`, mapping `Ω` into `Ω'`, with
-surjective derivative at every point of `Ω`, the continuous linear map sending a test function `φ`
-on `Ω` to the test function `f_♯ φ` on `Ω'` with
-`∫ y, (f_♯ φ) y • g y ∂ν = ∫ x, φ x • g (f x) ∂μ` for every `g` continuous on `Ω'`
-(`TestFunction.integral_fiberIntegralCLM_smul`, `TestFunction.eq_fiberIntegralCLM_iff`): the
-density with respect to `ν` of the image under `f` of the measure `φ μ`. -/
+/-- *Fibre integration along a submersion.* For {lean}`f` smooth on {lean}`Ω`, mapping {lean}`Ω`
+into {lean}`Ω'`, with surjective derivative at every point of {lean}`Ω`, the continuous linear map
+sending a test function $`\varphi` on {lean}`Ω` to the test function $`f_\sharp \varphi` on
+{lean}`Ω'` with $`\int (f_\sharp \varphi)(y)\, g(y)\, d\nu(y) = \int \varphi(x)\, g(f(x))\, d\mu(x)`
+for every $`g` continuous on {lean}`Ω'` ({forward}`TestFunction.integral_fiberIntegralCLM_smul`,
+{forward}`TestFunction.eq_fiberIntegralCLM_iff`): the density with respect to {lean}`ν` of the image
+under {lean}`f` of the measure $`\varphi \mu`. -/
 def fiberIntegralCLM : 𝓓(Ω, ℝ) →L[ℝ] 𝓓(Ω', ℝ) :=
   (existsUnique_fiberIntegral μ ν hf hfΩ hsurj).exists.choose
 
@@ -312,8 +324,8 @@ private theorem fiberIntegralCLM_comp_monoCLM (a : Ω) :
     fiberIntegralCLM μ ν f hf hfΩ hsurj ∘L monoCLM ℝ = localFiberIntegral μ ν hf hfΩ hsurj a :=
   (existsUnique_fiberIntegral μ ν hf hfΩ hsurj).exists.choose_spec a
 
-/-- **The defining identity of fibre integration**: integrating against `f_♯ φ` is integrating
-against `φ` after composing with `f`. -/
+/-- *The defining identity of fibre integration*: integrating against $`f_\sharp \varphi` is
+integrating against {lean}`φ` after composing with {lean}`f`. -/
 theorem integral_fiberIntegralCLM_smul {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     [CompleteSpace G] (φ : 𝓓(Ω, ℝ)) {g : E' → G} (hg : ContinuousOn g Ω') :
     ∫ y, fiberIntegralCLM μ ν f hf hfΩ hsurj φ y • g y ∂ν = ∫ x, φ x • g (f x) ∂μ := by
@@ -336,9 +348,9 @@ theorem integral_fiberIntegralCLM_smul {G : Type*} [NormedAddCommGroup G] [Norme
   rwa [integralAgainstBilinCLM_eq_integral (hg.locallyIntegrableOn Ω'.isOpen.measurableSet),
     integralAgainstBilinCLM_eq_integral (hgf.locallyIntegrableOn Ω.isOpen.measurableSet)] at this
 
-/-- **Characterization of fibre integration**: `f_♯ φ` is the only test function on `Ω'` whose
-integrals against smooth functions compactly supported in `Ω'` are those of `φ` composed with
-`f`. -/
+/-- *Characterization of fibre integration*: $`f_\sharp \varphi` is the only test function on
+{lean}`Ω'` whose integrals against smooth functions compactly supported in {lean}`Ω'` are those of
+{lean}`φ` composed with {lean}`f`. -/
 theorem eq_fiberIntegralCLM_iff {φ : 𝓓(Ω, ℝ)} {ψ : 𝓓(Ω', ℝ)} :
     ψ = fiberIntegralCLM μ ν f hf hfΩ hsurj φ ↔
       ∀ g : E' → ℝ, ContDiff ℝ ∞ g → HasCompactSupport g → tsupport g ⊆ Ω' →
@@ -349,7 +361,8 @@ theorem eq_fiberIntegralCLM_iff {φ : 𝓓(Ω, ℝ)} {ψ : 𝓓(Ω', ℝ)} :
   · rw [h g hg hgc hgΩ, integral_fiberIntegralCLM_smul μ ν hf hfΩ hsurj φ
       hg.continuous.continuousOn]
 
-/-- The fibre integral of `φ` is supported in the image under `f` of the support of `φ`. -/
+/-- The fibre integral of {lean}`φ` is supported in the image under {lean}`f` of the support of
+{lean}`φ`. -/
 theorem tsupport_fiberIntegralCLM_subset (φ : 𝓓(Ω, ℝ)) :
     tsupport (fiberIntegralCLM μ ν f hf hfΩ hsurj φ) ⊆ f '' tsupport φ := by
   have hK : IsCompact (f '' tsupport φ) :=
@@ -368,8 +381,8 @@ theorem tsupport_fiberIntegralCLM_subset (φ : 𝓓(Ω, ℝ)) :
   rw [h0]
   exact integral_zero E ℝ
 
-/-- Along a change of variables `e`, fibre integration with respect to one Haar measure is the
-pushforward of test densities `TestFunction.pushforwardCLM`. -/
+/-- Along a change of variables {lean}`e`, fibre integration with respect to one Haar measure is the
+pushforward of test densities {name}`TestFunction.pushforwardCLM`. -/
 theorem fiberIntegralCLM_eq_pushforwardCLM {e : OpenPartialHomeomorph E E}
     (he : ContDiffOn ℝ (⊤ : ℕ∞) e e.source) (he' : ContDiffOn ℝ (⊤ : ℕ∞) e.symm e.target)
     {Ω₁ Ω₂ : Opens E} (hΩ₁ : (Ω₁ : Set E) ⊆ e.source) (hΩ₁₂ : MapsTo e Ω₁ Ω₂)
@@ -379,7 +392,7 @@ theorem fiberIntegralCLM_eq_pushforwardCLM {e : OpenPartialHomeomorph E E}
   refine ((eq_fiberIntegralCLM_iff μ μ _ _ _).2 fun g _ _ _ ↦ ?_).symm
   exact integral_pushforwardCLM_smul μ φ g
 
-/-- Fibre integration only depends on the values of the submersion on `Ω`. -/
+/-- Fibre integration only depends on the values of the submersion on {lean}`Ω`. -/
 theorem fiberIntegralCLM_congr {f₂ : E → E'} (h : EqOn f f₂ Ω)
     {hf₂ : ContDiffOn ℝ ∞ f₂ Ω} {hf₂Ω : MapsTo f₂ Ω Ω'}
     {hsurj₂ : ∀ x ∈ Ω, Function.Surjective (fderiv ℝ f₂ x)} :
@@ -392,8 +405,8 @@ theorem fiberIntegralCLM_congr {f₂ : E → E'} (h : EqOn f f₂ Ω)
   · simp only [h hx]
   · simp [image_eq_zero_of_notMem_tsupport fun h ↦ hx (φ.tsupport_subset h)]
 
-/-- **Restriction of fibre integration**: on tests supported in an open set `U ≤ Ω`, fibre
-integration along `f` on `U` is fibre integration along `f` on `Ω`. -/
+/-- *Restriction of fibre integration*: on tests supported in an open set $`U \le \Omega`, fibre
+integration along {lean}`f` on {lean}`U` is fibre integration along {lean}`f` on {lean}`Ω`. -/
 @[simp]
 theorem fiberIntegralCLM_monoCLM {U : Opens E} (hU : U ≤ Ω) (φ : 𝓓(U, ℝ)) :
     fiberIntegralCLM μ ν f hf hfΩ hsurj (monoCLM ℝ φ) =
@@ -402,8 +415,8 @@ theorem fiberIntegralCLM_monoCLM {U : Opens E} (hU : U ≤ Ω) (φ : 𝓓(U, ℝ
   rw [integral_fiberIntegralCLM_smul μ ν _ _ _ φ hg.continuous.continuousOn]
   simp [monoCLM_apply, hU]
 
-/-- **Fibre integration is functorial**: integrating over the fibres of `f` and then over those of
-`g` is integrating over the fibres of `g ∘ f`. -/
+/-- *Fibre integration is functorial*: integrating over the fibres of {lean}`f` and then over those
+of {lean}`g` is integrating over the fibres of $`g \circ f`. -/
 theorem fiberIntegralCLM_comp {E'' : Type*} [NormedAddCommGroup E''] [NormedSpace ℝ E'']
     [FiniteDimensional ℝ E''] [MeasurableSpace E''] [BorelSpace E''] (ρ : Measure E'')
     [ρ.IsAddHaarMeasure] {Ω'' : Opens E''} {g : E' → E''} (hg : ContDiffOn ℝ ∞ g Ω')
@@ -419,8 +432,8 @@ theorem fiberIntegralCLM_comp {E'' : Type*} [NormedAddCommGroup E''] [NormedSpac
   exact integral_fiberIntegralCLM_smul μ ν hf hfΩ hsurj φ
     (hu.continuous.comp_continuousOn hg.continuousOn)
 
-/-- **The projection formula**: integrating `(g ∘ f) φ` over the fibres of `f` is multiplying the
-fibre integral of `φ` by `g`, for `g` smooth on `Ω'`. -/
+/-- *The projection formula*: integrating $`(g \circ f) \varphi` over the fibres of {lean}`f` is
+multiplying the fibre integral of {lean}`φ` by {lean}`g`, for {lean}`g` smooth on {lean}`Ω'`. -/
 theorem fiberIntegralCLM_smulLeftCLMOfContDiffOn {g : E' → ℝ} (hg : ContDiffOn ℝ ∞ g Ω')
     (φ : 𝓓(Ω, ℝ)) :
     fiberIntegralCLM μ ν f hf hfΩ hsurj (smulLeftCLMOfContDiffOn (hg.comp hf hfΩ) φ) =
@@ -443,10 +456,12 @@ private theorem integrable_ofReal_mul {X : Type*} [NormedAddCommGroup X] [Normed
       ((Complex.continuous_ofReal.comp g.continuous).continuousOn.mul (hk.mono hK)))
 
 include hf hfΩ hsurj in
-/-- **Fibre integrals of complex test functions.** A complex test function `φ` on `Ω` has a fibre
-integral along `f`: a complex test function `ψ` on `Ω'`, supported in `f '' supp φ`, with
-`∫ y, ψ y * h y ∂ν = ∫ x, φ x * h (f x) ∂μ` for every complex function `h` continuous on `Ω'`.
-It is the fibre integral of the real part of `φ` plus `i` times that of the imaginary part. -/
+/-- *Fibre integrals of complex test functions.* A complex test function {lean}`φ` on {lean}`Ω` has
+a fibre integral along {lean}`f`: a complex test function $`\psi` on {lean}`Ω'`, supported in
+$`f '' \operatorname{supp}(\varphi)`, with
+$`\int \psi(y)\, h(y)\, d\nu(y) = \int \varphi(x)\, h(f(x))\, d\mu(x)` for every complex function
+$`h` continuous on {lean}`Ω'`. It is the fibre integral of the real part of {lean}`φ` plus $`i`
+times that of the imaginary part. -/
 theorem exists_integral_mul_eq_integral_mul_comp (φ : 𝓓(Ω, ℂ)) :
     ∃ ψ : 𝓓(Ω', ℂ), tsupport ψ ⊆ f '' tsupport φ ∧ ∀ h : E' → ℂ, ContinuousOn h Ω' →
       ∫ y, ψ y * h y ∂ν = ∫ x, φ x * h (f x) ∂μ := by
@@ -497,14 +512,15 @@ theorem exists_integral_mul_eq_integral_mul_comp (φ : 𝓓(Ω, ℂ)) :
     rw [integral_add (hint' ψr) ((hint' ψi).const_mul _), integral_const_mul, hpart, hpart,
       integral_add (hint φr) ((hint φi).const_mul _), integral_const_mul]
 
-/-- **The fibre integral of a product along `(x, z) ↦ Φ x + z`.** Let `e` identify `E` with
-`X × E'`, carrying `μ` to `μX.prod ν`, and let `f` be `v ↦ Φ x + z` on `Ω` for `e v = (x, z)`. If a
-test function `Θ` on `Ω` is the product `Ψ x σ z`, then its fibre integral along `f` is
+/-- *The fibre integral of a product along $`(x, z) \mapsto \Phi x + z`.* Let {lean}`e` identify
+{lean}`E` with $`X \times E'`, carrying {lean}`μ` to {lean}`μX.prod ν`, and let {lean}`f` be
+$`v \mapsto \Phi x + z` on {lean}`Ω` for $`e(v) = (x, z)`. If a test function {lean}`Θ` on {lean}`Ω`
+is the product $`\Psi x \sigma z`, then its fibre integral along {lean}`f` is
 
-`f_♯ Θ (w) = ∫ Ψ x σ (w - Φ x) dμX(x)`.
+$`f_\sharp \Theta(w) = \int \Psi(x)\, \sigma(w - \Phi(x))\, d\mu_X(x)`.
 
-The map `Φ` need not be a submersion, so the right side is in general not the mollification of a
-test function on `E'`. -/
+The map {lean}`Φ` need not be a submersion, so the right side is in general not the mollification of
+a test function on {lean}`E'`. -/
 theorem fiberIntegralCLM_apply_eq_integral {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     [FiniteDimensional ℝ X] [MeasurableSpace X] [BorelSpace X] {μX : Measure X}
     [μX.IsAddHaarMeasure] (e : E ≃ᵐ X × E') (he : MeasurePreserving e μ (μX.prod ν))
@@ -599,8 +615,10 @@ variable {E₀ D₀ E D : Type*} [NormedAddCommGroup E₀] [NormedSpace ℝ E₀
   [BorelSpace D] {Ω₀ : Opens E₀} {O₀ : Opens D₀} {Ω : Opens E} {O : Opens D}
   {V₀ : Opens (E₀ × D₀)} {V : Opens (E × D)} {k₁ : E₀ → E} {k₂ : D₀ → D}
 
-/-- **Fibre integrals of tensor products.** Integrating `(x, y) ↦ φ x ψ y` over the fibres of
-`k₁ × k₂`, with the product measures, gives `(x', y') ↦ (k₁_♯ φ) x' (k₂_♯ ψ) y'`. -/
+/-- *Fibre integrals of tensor products.* Integrating $`(x, y) \mapsto \varphi x \psi y` over the
+fibres of $`k_1 \times k_2`, with the product measures, gives
+$`(x', y') \mapsto ({k_1}_\sharp \varphi)(x')\, ({k_2}_\sharp \psi)(y')`.
+-/
 theorem TestFunction.fiberIntegralCLM_prodMap_prodSMulCLM
     (μ₁ : Measure E₀) [μ₁.IsAddHaarMeasure] (μ₂ : Measure D₀) [μ₂.IsAddHaarMeasure]
     (ν₁ : Measure E) [ν₁.IsAddHaarMeasure] (ν₂ : Measure D) [ν₂.IsAddHaarMeasure]
@@ -682,11 +700,12 @@ variable {E₁ E D : Type*} [NormedAddCommGroup E₁] [NormedSpace ℝ E₁] [Fi
   [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup D]
   [NormedSpace ℝ D] [FiniteDimensional ℝ D] [MeasurableSpace D] [BorelSpace D]
 
-/-- **Fibre integrals along a projection.** Let `e` identify `E₁` with `E × D`, carrying `μ₁` to
-`μ.prod ν`, and let `f` be the first coordinate of `e` on `Ω₁`. Then the fibre integral of a test
-function `φ` along `f` integrates `φ` over the second coordinate:
+/-- *Fibre integrals along a projection.* Let {lean}`e` identify {lean}`E₁` with $`E \times D`,
+carrying {lean}`μ₁` to {lean}`μ.prod ν`, and let {lean}`f` be the first coordinate of {lean}`e` on
+{lean}`Ω₁`. Then the fibre integral of a test function {lean}`φ` along {lean}`f` integrates
+{lean}`φ` over the second coordinate:
 
-`f_♯ φ (x) = ∫ y, φ (e⁻¹ (x, y)) ∂ν`. -/
+$`f_\sharp \varphi(x) = \int \varphi(e^{-1}(x, y))\, d\nu(y)`. -/
 theorem TestFunction.fiberIntegralCLM_apply_eq_integral_of_measurePreserving {Ω₁ : Opens E₁}
     {Ω : Opens E} {f : E₁ → E} (μ₁ : Measure E₁) [μ₁.IsAddHaarMeasure] (μ : Measure E)
     [μ.IsAddHaarMeasure] (ν : Measure D) [ν.IsAddHaarMeasure] (hf : ContDiffOn ℝ ∞ f Ω₁)
@@ -728,9 +747,9 @@ theorem TestFunction.fiberIntegralCLM_apply_eq_integral_of_measurePreserving {Ω
         refine integral_congr_ae (Eventually.of_forall fun x ↦ ?_)
         simp only [h, smul_eq_mul, ← integral_const_mul, mul_comm]
 
-/-- **Fibre integrals along the first projection.** The fibre integral of a test function `φ` on
-`V ⊆ E × D` along `(x, y) ↦ x`, for the product measure `μ.prod ν`, is
-`x ↦ ∫ y, φ (x, y) ∂ν`. -/
+/-- *Fibre integrals along the first projection.* The fibre integral of a test function {lean}`φ` on
+$`V \subseteq E \times D` along $`(x, y) \mapsto x`, for the product measure {lean}`μ.prod ν`, is
+{lean}`fun x ↦ ∫ y, φ (x, y) ∂ν`. -/
 @[simp]
 theorem TestFunction.fiberIntegralCLM_fst_apply {V : Opens (E × D)} {Ω : Opens E}
     (μ : Measure E) [μ.IsAddHaarMeasure] (ν : Measure D) [ν.IsAddHaarMeasure]
@@ -740,9 +759,9 @@ theorem TestFunction.fiberIntegralCLM_fst_apply {V : Opens (E × D)} {Ω : Opens
   fiberIntegralCLM_apply_eq_integral_of_measurePreserving _ μ ν hf hfΩ hsurj (Homeomorph.refl _)
     (MeasurePreserving.id _) (fun _ _ ↦ rfl) φ x
 
-/-- **Fibre integrals along the second projection.** The fibre integral of a test function `φ` on
-`V ⊆ E × D` along `(x, y) ↦ y`, for the product measure `μ.prod ν`, is
-`y ↦ ∫ x, φ (x, y) ∂μ`. -/
+/-- *Fibre integrals along the second projection.* The fibre integral of a test function {lean}`φ`
+on $`V \subseteq E \times D` along $`(x, y) \mapsto y`, for the product measure {lean}`μ.prod ν`, is
+{lean}`fun y ↦ ∫ x, φ (x, y) ∂μ`. -/
 @[simp]
 theorem TestFunction.fiberIntegralCLM_snd_apply {V : Opens (E × D)} {O : Opens D}
     (μ : Measure E) [μ.IsAddHaarMeasure] (ν : Measure D) [ν.IsAddHaarMeasure]

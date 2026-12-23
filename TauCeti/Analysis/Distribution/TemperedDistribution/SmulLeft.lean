@@ -10,38 +10,42 @@ public import Mathlib.Analysis.Distribution.TemperedDistribution
 import TauCeti.Analysis.Distribution.SchwartzSpace.Basic
 import TauCeti.Analysis.Distribution.SchwartzSpace.Deriv
 import TauCeti.Analysis.Distribution.TemperateGrowth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplication of tempered distributions by functions of temperate growth
 
-Mathlib's `TemperedDistribution.smulLeftCLM F g` multiplies a tempered distribution by a function
-`g` of temperate growth, through its action `u ↦ g • u` on test functions. This file records that
-on the tempered distribution of a Schwartz function `f`, taken against any measure of temperate
-growth, it is the tempered distribution of the pointwise product `g • f`, so that it extends
-Mathlib's `SchwartzMap.smulLeftCLM`. Mathlib proves the corresponding statement for `g` of
-temperate growth lying in `Lᵖ`, acting on `L^q` functions with Hölder exponents
-(`MeasureTheory.Lp.toTemperedDistribution_smul_eq`).
+Mathlib's {name}`TemperedDistribution.smulLeftCLM` applied to $`F` and $`g` multiplies a tempered
+distribution by a function $`g` of temperate growth, through its action $`u \mapsto g \cdot u` on
+test functions. This file records that on the tempered distribution of a Schwartz function $`f`,
+taken against any measure of temperate growth, it is the tempered distribution of the pointwise
+product $`g \cdot f`, so that it extends Mathlib's {name}`SchwartzMap.smulLeftCLM`. Mathlib proves
+the corresponding statement for $`g` of temperate growth lying in $`L^p`, acting on $`L^q` functions
+with Hölder exponents ({name}`MeasureTheory.Lp.toTemperedDistribution_smul_eq`).
 
 Directional derivatives of such products obey the Leibniz rule
-`∂_v (g f) = (∂_v g) f + g ∂_v f`, where `∂_v g` is the classical derivative `x ↦ Dg(x) v`, again
-a function of temperate growth. By duality this is the Leibniz rule for Schwartz functions
-(`SchwartzMap.lineDerivOp_smulLeftCLM`).
+$`\partial_v (g f) = (\partial_v g) f + g \partial_v f`, where $`\partial_v g` is the classical
+derivative $`x \mapsto Dg(x) v`, again a function of temperate growth. By duality this is the
+Leibniz rule for Schwartz functions ({name}`SchwartzMap.lineDerivOp_smulLeftCLM`).
 
 ## Main results
 
-* `TemperedDistribution.smulLeftCLM_eq_zero_of_not_hasTemperateGrowth`: for a symbol without
-  temperate growth, `smulLeftCLM` is the junk value `0`.
-* `TemperedDistribution.dsupport_sub_smulLeftCLM_subset`: multiplication by a function equal to
-  `1` on an open set does not change a tempered distribution there.
-* `TemperedDistribution.smulLeftCLM_toTemperedDistributionCLM_eq`: multiplication by `g` on
-  tempered distributions extends multiplication by `g` on Schwartz functions.
-* `TemperedDistribution.lineDerivOp_smulLeftCLM`: the Leibniz rule for the product of a tempered
-  distribution with a function of temperate growth.
-* `TemperedDistribution.lineDerivOp_smulLeftCLM_schwartzMap`: the Leibniz rule for a Schwartz
-  multiplier, with its derivative written as the Schwartz function `∂_v φ`.
-* `TemperedDistribution.smulLeftCLM_delta`: multiplication of the Dirac mass by a function of
-  temperate growth, `g • δ_ξ = g(ξ) δ_ξ`.
-* `TemperedDistribution.delta_ne_zero`: the Dirac mass `δ_ξ` is nonzero.
+* {forward}`TemperedDistribution.smulLeftCLM_eq_zero_of_not_hasTemperateGrowth`: for a symbol
+  without temperate growth, {forward_lean (ns := TemperedDistribution)}`smulLeftCLM` is the junk
+  value $`0`.
+* {forward}`TemperedDistribution.dsupport_sub_smulLeftCLM_subset`: multiplication by a function
+  equal to $`1` on an open set does not change a tempered distribution there.
+* {forward}`TemperedDistribution.smulLeftCLM_toTemperedDistributionCLM_eq`: multiplication by $`g`
+  on tempered distributions extends multiplication by $`g` on Schwartz functions.
+* {forward}`TemperedDistribution.lineDerivOp_smulLeftCLM`: the Leibniz rule for the product of a
+  tempered distribution with a function of temperate growth.
+* {forward}`TemperedDistribution.lineDerivOp_smulLeftCLM_schwartzMap`: the Leibniz rule for a
+  Schwartz multiplier, with its derivative written as the Schwartz function $`\partial_v \varphi`.
+* {forward}`TemperedDistribution.smulLeftCLM_delta`: multiplication of the Dirac mass by a function
+  of temperate growth, $`g \cdot \delta_{\xi} = g(\xi) \delta_{\xi}`.
+* {forward}`TemperedDistribution.delta_ne_zero`: the Dirac mass $`\delta_{\xi}` is nonzero.
 -/
 
 public section
@@ -56,8 +60,8 @@ section TVS
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [AddCommGroup F] [Module ℂ F]
   [TopologicalSpace F] [IsTopologicalAddGroup F] [ContinuousConstSMul ℂ F]
 
-/-- Multiplication by a function without temperate growth is the junk value `0`, because
-`SchwartzMap.smulLeftCLM` is `0` for such a function. -/
+/-- Multiplication by a function without temperate growth is the junk value $`0`, because
+{name}`SchwartzMap.smulLeftCLM` is $`0` for such a function. -/
 @[simp]
 theorem smulLeftCLM_eq_zero_of_not_hasTemperateGrowth {g : E → ℂ}
     (hg : ¬ g.HasTemperateGrowth) : smulLeftCLM F g = 0 := by
@@ -65,9 +69,9 @@ theorem smulLeftCLM_eq_zero_of_not_hasTemperateGrowth {g : E → ℂ}
   ext f'
   simp [hg]
 
-/-- **Multiplication by a function equal to `1` on an open set.** If `g` has temperate growth
-and `g = 1` on an open set `O`, then `u - g u` vanishes on `O`, for every tempered distribution
-`u`. -/
+/-- *Multiplication by a function equal to $`1` on an open set.* If {lean}`g` has temperate growth
+and $`g = 1` on an open set {lean}`O`, then $`u - g u` vanishes on {lean}`O`, for every tempered
+distribution {lean}`u`. -/
 theorem dsupport_sub_smulLeftCLM_subset (u : 𝓢'(E, F)) {g : E → ℂ} (hg : g.HasTemperateGrowth)
     {O : Set E} (hO : IsOpen O) (hgO : ∀ x ∈ O, g x = 1) :
     Distribution.dsupport (u - smulLeftCLM F g u) ⊆ Oᶜ := by
@@ -89,17 +93,18 @@ section Deriv
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
   [NormedSpace ℂ F]
 
-/-- **The Leibniz rule for tempered distributions**: for `g` of temperate growth,
-`∂_v (g f) = (∂_v g) f + g ∂_v f`, where `∂_v g` is the classical derivative `x ↦ Dg(x) v`. -/
+/-- *The Leibniz rule for tempered distributions*: for {lean}`g` of temperate growth,
+$`\partial_v (g f) = (\partial_v g) f + g \partial_v f`, where $`\partial_v g` is the classical
+derivative $`x \mapsto Dg(x) v`. -/
 theorem lineDerivOp_smulLeftCLM {g : E → ℂ} (hg : g.HasTemperateGrowth) (f : 𝓢'(E, F)) (v : E) :
     ∂_{v} (smulLeftCLM F g f) =
       smulLeftCLM F (fun x ↦ fderiv ℝ g x v) f + smulLeftCLM F g (∂_{v} f) := by
   ext u
   simp [SchwartzMap.lineDerivOp_smulLeftCLM _ hg, ← map_add]
 
-/-- **The Leibniz rule for a Schwartz multiplier**: for a Schwartz function `φ`,
-`∂_v (φ f) = (∂_v φ) f + φ ∂_v f`, with `∂_v φ` the line derivative of `φ` as a Schwartz
-function. -/
+/-- *The Leibniz rule for a Schwartz multiplier*: for a Schwartz function {lean}`φ`,
+$`\partial_v (\varphi f) = (\partial_v \varphi) f + \varphi \partial_v f`, with
+$`\partial_v \varphi` the line derivative of {lean}`φ` as a Schwartz function. -/
 theorem lineDerivOp_smulLeftCLM_schwartzMap (φ : 𝓢(E, ℂ)) (f : 𝓢'(E, F)) (v : E) :
     ∂_{v} (smulLeftCLM F (φ : E → ℂ) f) =
       smulLeftCLM F ((∂_{v} φ : 𝓢(E, ℂ)) : E → ℂ) f + smulLeftCLM F (φ : E → ℂ) (∂_{v} f) := by
@@ -112,16 +117,16 @@ section Delta
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- Multiplying the Dirac mass at `ξ` by a function `g` of temperate growth multiplies it by the
-value `g ξ`. -/
+/-- Multiplying the Dirac mass at {lean}`ξ` by a function {lean}`g` of temperate growth multiplies
+it by the value {lean}`g ξ`. -/
 @[simp]
 theorem smulLeftCLM_delta {g : E → ℂ} (hg : g.HasTemperateGrowth) (ξ : E) :
     smulLeftCLM ℂ g (delta ξ) = g ξ • delta ξ := by
   ext f
   simp [SchwartzMap.smulLeftCLM_apply_apply hg]
 
-/-- **The Dirac mass is nonzero.** The distribution `δ_ξ` does not vanish on a compactly supported
-test function equal to `1` at `ξ`. -/
+/-- *The Dirac mass is nonzero.* The distribution $`\delta_{\xi}` does not vanish on a compactly
+supported test function equal to $`1` at {lean}`ξ`. -/
 theorem delta_ne_zero [FiniteDimensional ℝ E] (ξ : E) : delta ξ ≠ 0 := by
   intro h
   let φ : ContDiffBump ξ := ⟨1, 2, one_pos, one_lt_two⟩
@@ -144,7 +149,7 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpa
 
 /-- Multiplication by a function on tempered distributions extends the pointwise multiplication of
 Schwartz functions, for the embedding of Schwartz functions against any measure of temperate
-growth. (If `g` is not of temperate growth, both multiplications are zero.) -/
+growth. (If {lean}`g` is not of temperate growth, both multiplications are zero.) -/
 theorem smulLeftCLM_toTemperedDistributionCLM_eq {μ : Measure E} [μ.HasTemperateGrowth]
     {g : E → ℂ} (f : 𝓢(E, F)) :
     smulLeftCLM F g (SchwartzMap.toTemperedDistributionCLM E F μ f) =

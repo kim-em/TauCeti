@@ -13,44 +13,51 @@ import TauCeti.Analysis.Convex.Function.Minimizer
 import TauCeti.Analysis.Convex.Function.Uniform
 import TauCeti.Topology.Order.IsLUB
 import TauCeti.Topology.Semicontinuity.Sequences
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Minimizers of strongly convex extended-real functions
 
-Let `f : H → EReal` be a function on a real inner product space that never takes the value `⊥`
-and for which `f - μ/2 ‖·‖²` has a convex real epigraph,
-`{(x, r) | f x - μ/2 ‖x‖² ≤ r}`. On its effective domain `{x | f x ≠ ⊤}` the real function
-`x ↦ (f x).toReal` is then `μ`-strongly convex in Mathlib's sense (`StrongConvexOn`), and the
-facts about real strongly convex functions transfer to `f`:
+Let $`f : H \to \operatorname{EReal}` be a function on a real inner product space that never takes
+the value {lean}`(⊥ : EReal)` and for which $`f - \frac{\mu}{2} \|\cdot\|^2` has a convex real
+epigraph, $`\{(x, r) \mid f(x) - \frac{\mu}{2} \|x\|^2 \le r\}`. On its effective domain
+$`\{x \mid f(x) \ne \top\}` the real function $`x \mapsto f(x)` composed with {name}`EReal.toReal`
+is then $`\mu`-strongly convex in Mathlib's sense ({name}`StrongConvexOn`), and the facts about real
+strongly convex functions transfer to $`f`:
 
-* every subgradient `y ∈ ∂f(x)` supports a paraboloid,
-  `f x + ⟪x' - x, y⟫ + μ/2 ‖x' - x‖² ≤ f x'`;
-* the subdifferential is `μ`-strongly monotone,
-  `μ ‖x₁ - x₂‖² ≤ ⟪x₁ - x₂, y₁ - y₂⟫`;
-* a minimizer `z` of `f` gives quadratic growth, `f z + μ/2 ‖x - z‖² ≤ f x`, so minimizers are
-  unique when `μ > 0`;
-* on a Hilbert space, if `f` is lower semicontinuous and `μ > 0`, a minimizer exists: a
+* every subgradient $`y \in \partial f(x)` supports a paraboloid,
+  $`f(x) + \langle x' - x, y \rangle + \frac{\mu}{2} \|x' - x\|^2 \le f(x')`;
+* the subdifferential is $`\mu`-strongly monotone,
+  $`\mu \|x_1 - x_2\|^2 \le \langle x_1 - x_2, y_1 - y_2 \rangle`;
+* a minimizer $`z` of $`f` gives quadratic growth, $`f(z) + \frac{\mu}{2} \|x - z\|^2 \le f(x)`, so
+  minimizers are unique when $`\mu > 0`;
+* on a Hilbert space, if $`f` is lower semicontinuous and $`\mu > 0`, a minimizer exists: a
   minimizing sequence is Cauchy by strong convexity, and lower semicontinuity places its limit at
   the bottom.
 
-Of these, only the strong convexity of the real representative takes `f ≠ ⊥` as a hypothesis: a
-subgradient, or a minimizer at which `f ≠ ⊥`, forces `f` to avoid `⊥` everywhere, and a point where
-`f = ⊥` is a minimizer. Uniqueness of the minimizer needs `f` to be proper, since the constants `⊥`
-and `⊤` are minimized everywhere.
+Of these, only the strong convexity of the real representative takes $`f \ne \bot` as a hypothesis:
+a subgradient, or a minimizer at which $`f \ne \bot`, forces $`f` to avoid {lean}`(⊥ : EReal)`
+everywhere, and a point where $`f = \bot` is a minimizer. Uniqueness of the minimizer needs $`f` to
+be proper, since the constants {lean}`(⊥ : EReal)` and {lean}`(⊤ : EReal)` are minimized everywhere.
 
 ## Main results
 
-* `TauCeti.strongConvexOn_toReal`: the real representative is strongly convex on the domain.
-* `TauCeti.strongConvex_add_inner_add_le_of_mem_subdifferential`: the supporting paraboloid.
-* `TauCeti.strongConvex_le_inner_sub_of_mem_subdifferential`: strong monotonicity.
-* `TauCeti.strongConvex_add_le_of_forall_le`: quadratic growth at a minimizer.
-* `TauCeti.strongConvex_exists_forall_le`: existence of a minimizer on a Hilbert space.
-* `TauCeti.strongConvex_minimizer_spec`: existence and uniqueness of the minimizer, quadratic
-  growth and strong monotonicity.
-* `TauCeti.convex_epigraph_add_half_sq_norm_sub_sub`: adding `‖· - z‖² / 2` to a function with
-  convex real epigraph gives a `1`-strongly convex function.
-* `TauCeti.sub_mem_subdifferential_of_forall_le`: a minimizer `x` of `f + ‖· - z‖² / 2` at which
-  `f` is finite, the proximal point of `z`, has `z - x ∈ ∂f(x)`.
+* {forward}`TauCeti.strongConvexOn_toReal`: the real representative is strongly convex on the
+  domain.
+* {forward}`TauCeti.strongConvex_add_inner_add_le_of_mem_subdifferential`: the supporting
+  paraboloid.
+* {forward}`TauCeti.strongConvex_le_inner_sub_of_mem_subdifferential`: strong monotonicity.
+* {forward}`TauCeti.strongConvex_add_le_of_forall_le`: quadratic growth at a minimizer.
+* {forward}`TauCeti.strongConvex_exists_forall_le`: existence of a minimizer on a Hilbert space.
+* {forward}`TauCeti.strongConvex_minimizer_spec`: existence and uniqueness of the minimizer,
+  quadratic growth and strong monotonicity.
+* {forward}`TauCeti.convex_epigraph_add_half_sq_norm_sub_sub`: adding $`\|\cdot - z\|^2 / 2` to a
+  function with convex real epigraph gives a $`1`-strongly convex function.
+* {forward}`TauCeti.sub_mem_subdifferential_of_forall_le`: a minimizer $`x` of
+  $`f + \|\cdot - z\|^2 / 2` at which $`f` is finite, the proximal point of $`z`, has
+  $`z - x \in \partial f(x)`.
 
 ## References
 
@@ -67,8 +74,9 @@ namespace TauCeti
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] {f : H → EReal} {μ : ℝ}
 
-/-- If `f` never takes the value `⊥` and `f - μ/2 ‖·‖²` has a convex real epigraph, then the real
-representative `x ↦ (f x).toReal` is `μ`-strongly convex on the effective domain of `f`. -/
+/-- If {lean}`f` never takes the value {lean}`(⊥ : EReal)` and $`f - \frac{\mu}{2} \|\cdot\|^2` has
+a convex real epigraph, then the real representative {lean}`fun x ↦ (f x).toReal` is
+{lean}`μ`-strongly convex on the effective domain of {lean}`f`. -/
 theorem strongConvexOn_toReal (hbot : ∀ x, f x ≠ ⊥)
     (hconv : Convex ℝ {p : H × ℝ | f p.1 - ((μ / 2 * ‖p.1‖ ^ 2 : ℝ) : EReal) ≤ p.2}) :
     StrongConvexOn {x | f x ≠ ⊤} μ fun x ↦ (f x).toReal := by
@@ -111,10 +119,10 @@ private theorem toReal_add_inner_add_le {x y x' : H}
   rw [inner_sub_left]
   linarith
 
-/-- **A subgradient of a strongly convex function supports a paraboloid**: if
-`f - μ/2 ‖·‖²` has a convex real epigraph and `y ∈ ∂f(x)`, then
-`f x + ⟪x' - x, y⟫ + μ/2 ‖x' - x‖² ≤ f x'` for every `x'`. The subgradient already forces `f` to
-avoid `⊥`. -/
+/-- *A subgradient of a strongly convex function supports a paraboloid*: if
+$`f - \frac{\mu}{2} \|\cdot\|^2` has a convex real epigraph and $`y \in \partial f(x)`, then
+$`f(x) + \langle x' - x, y \rangle + \frac{\mu}{2} \|x' - x\|^2 \le f(x')` for every {lean}`x'`. The
+subgradient already forces {lean}`f` to avoid {lean}`(⊥ : EReal)`. -/
 theorem strongConvex_add_inner_add_le_of_mem_subdifferential {x y : H}
     (hy : y ∈ subdifferential (innerₗ H) f x) (x' : H) :
     f x + ((⟪x' - x, y⟫ + μ / 2 * ‖x' - x‖ ^ 2 : ℝ) : EReal) ≤ f x' := by
@@ -126,8 +134,10 @@ theorem strongConvex_add_inner_add_le_of_mem_subdifferential {x y : H}
     ← EReal.coe_toReal hx' (hbot x'), ← EReal.coe_add, EReal.coe_le_coe_iff, ← add_assoc]
   exact toReal_add_inner_add_le hconv hy hx'
 
-/-- **Strong monotonicity of the subdifferential**: if `f - μ/2 ‖·‖²` has a convex real epigraph,
-then `μ ‖x₁ - x₂‖² ≤ ⟪x₁ - x₂, y₁ - y₂⟫` for `y₁ ∈ ∂f(x₁)` and `y₂ ∈ ∂f(x₂)`. -/
+/-- *Strong monotonicity of the subdifferential*: if $`f - \frac{\mu}{2} \|\cdot\|^2` has a convex
+real epigraph, then $`\mu \|x_1 - x_2\|^2 \le \langle x_1 - x_2, y_1 - y_2 \rangle` for
+$`y_1 \in \partial f(x_1)` and $`y_2 \in \partial f(x_2)`.
+-/
 theorem strongConvex_le_inner_sub_of_mem_subdifferential {x₁ x₂ y₁ y₂ : H}
     (hy₁ : y₁ ∈ subdifferential (innerₗ H) f x₁) (hy₂ : y₂ ∈ subdifferential (innerₗ H) f x₂) :
     μ * ‖x₁ - x₂‖ ^ 2 ≤ ⟪x₁ - x₂, y₁ - y₂⟫ := by
@@ -137,8 +147,9 @@ theorem strongConvex_le_inner_sub_of_mem_subdifferential {x₁ x₂ y₁ y₂ : 
   rw [inner_sub_right]
   linarith
 
-/-- **Quadratic growth at a minimizer**: if `f - μ/2 ‖·‖²` has a convex real epigraph and `z` is
-a minimizer of `f`, then `f z + μ/2 ‖x - z‖² ≤ f x` for every `x`. -/
+/-- *Quadratic growth at a minimizer*: if $`f - \frac{\mu}{2} \|\cdot\|^2` has a convex real
+epigraph and {lean}`z` is a minimizer of {lean}`f`, then
+$`f(z) + \frac{\mu}{2} \|x - z\|^2 \le f(x)` for every {lean}`x`. -/
 theorem strongConvex_add_le_of_forall_le {z : H} (hmin : ∀ x, f z ≤ f x) (x : H) :
     f z + ((μ / 2 * ‖x - z‖ ^ 2 : ℝ) : EReal) ≤ f x := by
   -- If the minimum is `⊥` there is nothing to prove; otherwise `f` never takes the value `⊥`.
@@ -157,8 +168,8 @@ theorem strongConvex_add_le_of_forall_le {z : H} (hmin : ∀ x, f z ≤ f x) (x 
     EReal.coe_le_coe_iff, norm_sub_rev]
   linarith
 
-/-- A lower semicontinuous function `f` with `f - μ/2 ‖·‖²` of convex real epigraph attains its
-infimum on a Hilbert space when `μ > 0`. -/
+/-- A lower semicontinuous function {lean}`f` with $`f - \frac{\mu}{2} \|\cdot\|^2` of convex real
+epigraph attains its infimum on a Hilbert space when $`\mu > 0`. -/
 theorem strongConvex_exists_forall_le [CompleteSpace H] (hlsc : LowerSemicontinuous f)
     (hμ : 0 < μ) : ∃ z, ∀ x, f z ≤ f x := by
   -- A point where `f = ⊥` is a minimizer, and so is every point if `f ≡ ⊤`.
@@ -204,11 +215,11 @@ theorem strongConvex_exists_forall_le [CompleteSpace H] (hlsc : LowerSemicontinu
 
 end StrongConvex
 
-/-- **Minimizers of strongly convex functions.** Let `f` be a proper lower semicontinuous
-function on a real Hilbert space, never `⊥`, with `f - μ/2 ‖·‖²` of convex real epigraph for some
-`μ > 0`. Then `f` has a unique minimizer `z`, it grows quadratically away from it,
-`f z + μ/2 ‖x - z‖² ≤ f x`, and its subdifferential is `μ`-strongly monotone,
-`μ ‖x₁ - x₂‖² ≤ ⟪x₁ - x₂, y₁ - y₂⟫`. -/
+/-- *Minimizers of strongly convex functions.* Let {lean}`f` be a proper lower semicontinuous
+function on a real Hilbert space, never {lean}`(⊥ : EReal)`, with $`f - \frac{\mu}{2} \|\cdot\|^2`
+of convex real epigraph for some $`\mu > 0`. Then {lean}`f` has a unique minimizer $`z`, it grows
+quadratically away from it, $`f(z) + \frac{\mu}{2} \|x - z\|^2 \le f(x)`, and its subdifferential is
+{lean}`μ`-strongly monotone, $`\mu \|x_1 - x_2\|^2 \le \langle x_1 - x_2, y_1 - y_2 \rangle`. -/
 theorem strongConvex_minimizer_spec [CompleteSpace H] (hbot : ∀ x, f x ≠ ⊥)
     (hconv : Convex ℝ {p : H × ℝ | f p.1 - ((μ / 2 * ‖p.1‖ ^ 2 : ℝ) : EReal) ≤ p.2})
     (hdom : ∃ x, f x ≠ ⊤) (hlsc : LowerSemicontinuous f) (hμ : 0 < μ) :
@@ -235,9 +246,9 @@ theorem strongConvex_minimizer_spec [CompleteSpace H] (hbot : ∀ x, f x ≠ ⊥
 
 /-! ### Proximal points -/
 
-/-- If `f : H → EReal` has a convex real epigraph, then for every `z : H` the function
-`g = f + ‖· - z‖² / 2` is `1`-strongly convex in the sense that `g - ‖·‖² / 2` has a convex real
-epigraph. -/
+/-- If {lean}`f : H → EReal` has a convex real epigraph, then for every $`z : H` the function
+$`g = f + \|\cdot - z\|^2 / 2` is $`1`-strongly convex in the sense that $`g - \|\cdot\|^2 / 2` has
+a convex real epigraph. -/
 theorem convex_epigraph_add_half_sq_norm_sub_sub (hf : Convex ℝ {p : H × ℝ | f p.1 ≤ p.2})
     (z : H) :
     Convex ℝ {p : H × ℝ | f p.1 + ((‖p.1 - z‖ ^ 2 / 2 : ℝ) : EReal) -
@@ -252,8 +263,9 @@ theorem convex_epigraph_add_half_sq_norm_sub_sub (hf : Convex ℝ {p : H × ℝ 
   simp only [h]
   exact (convex_epigraph_add_affine_iff (innerₗ H) (-z) _).2 hf
 
-/-- **The proximal point is a subgradient step.** If `f` has a convex real epigraph and `x`, at
-which `f` is finite, minimizes `f + ‖· - z‖² / 2`, then `z - x` is a subgradient of `f` at `x`. -/
+/-- *The proximal point is a subgradient step.* If {lean}`f` has a convex real epigraph and
+{lean}`x`, at which {lean}`f` is finite, minimizes $`f + \|\cdot - z\|^2 / 2`, then $`z - x` is a
+subgradient of {lean}`f` at {lean}`x`. -/
 theorem sub_mem_subdifferential_of_forall_le (hf : Convex ℝ {p : H × ℝ | f p.1 ≤ p.2})
     {x z : H} (hxb : f x ≠ ⊥) (hxt : f x ≠ ⊤)
     (hmin : ∀ w, f x + ((‖x - z‖ ^ 2 / 2 : ℝ) : EReal) ≤ f w + ((‖w - z‖ ^ 2 / 2 : ℝ) : EReal)) :

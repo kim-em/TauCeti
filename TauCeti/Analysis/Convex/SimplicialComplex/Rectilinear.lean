@@ -11,44 +11,50 @@ public import TauCeti.Analysis.Convex.SimplicialComplex.Restrict
 import TauCeti.Analysis.Convex.SimplicialComplex.Carrier
 import TauCeti.Data.Set.Prod
 import TauCeti.Analysis.Convex.SimplicialComplex.Subdivision
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Triangulating rectilinear cells over a simplicial complex
 
-Let `K` be a geometric simplicial complex in a finite-dimensional real normed space `E`. A
-*section* over a face `s` of `K` is a continuous affine function `a : E → ℝ`, considered on the
-simplex `convexHull ℝ s` only; it is recorded as the pair `(s, a)`. Given a family `S` of sections,
-the *rectilinear cells* of `S` (`TauCeti.rectilinearCells S`) are the convex polytopes in `E × ℝ`
+Let $`K` be a geometric simplicial complex in a finite-dimensional real normed space $`E`. A
+_section_ over a face $`s` of $`K` is a continuous affine function $`a : E \to \mathbb{R}`,
+considered on the simplex $`\operatorname{convexHull}(\mathbb{R}, s)` only; it is recorded as the
+pair $`(s, a)`. Given a family $`S` of sections, the _rectilinear cells_ of $`S`
+($`\operatorname{rectilinearCells}(S)`) are the convex polytopes in $`E \times \mathbb{R}`
 
-* the graphs `(convexHull ℝ s).graphOn a` of the sections `(s, a) ∈ S`
-  (`TauCeti.rectilinearGraphs S`), and
-* the closed bands `TauCeti.closedRegionBetween a b (convexHull ℝ s)` between two sections over
-  the same face which are *consecutive*: `a ≤ b` on `s`, `a < b` somewhere on `s`, and every
-  section over `s` between `a` and `b` agrees with one of them on `s`
-  (`TauCeti.IsConsecutiveSections`, `TauCeti.rectilinearBands S`).
+* the graphs $`\operatorname{graphOn}(\operatorname{convexHull}(\mathbb{R}, s), a)` of the sections
+  $`(s, a) \in S` ({name}`TauCeti.rectilinearGraphs` of $`S`), and
+* the closed bands
+  $`\operatorname{closedRegionBetween}(a, b, \operatorname{convexHull}(\mathbb{R}, s))` between two
+  sections over the same face which are _consecutive_: $`a \le b` on $`s`, $`a < b` somewhere on
+  $`s`, and every section over $`s` between $`a` and $`b` agrees with one of them on $`s`
+  ({forward}`TauCeti.IsConsecutiveSections`, {name}`TauCeti.rectilinearBands` of $`S`).
 
 These are the rectilinear cells of Łojasiewicz's triangulation of semianalytic sets, obtained by
 replacing the graphs of a prismatic family over a base triangulation by the affine functions with
-the same heights at the vertices. Suppose that the faces of a section graph are again section
-graphs (`(s, a) ∈ S` and `t ⊆ s` give `(t, a) ∈ S`), that the sections over each face are totally
-ordered on its vertices (`TauCeti.IsTotalOnVertices`), that the section graphs form a locally
-finite family and that `K` is locally finite. Then the rectilinear cells have a simplicial
-subdivision: a locally finite complex `L` in `E × ℝ` with `|L| = ⋃₀ rectilinearCells S`,
-triangulating every cell by finitely many of its simplices
-(`TauCeti.exists_subdivision_rectilinearCells`). If the sections over every face are
-unbounded above and below, the cells cover the whole cylinder `|K| × ℝ`
-(`TauCeti.sUnion_rectilinearCells`).
+the same heights at the vertices. Suppose that the faces of a section graph are again section graphs
+($`(s, a) \in S` and $`t \subseteq s` give $`(t, a) \in S`), that the sections over each face are
+totally ordered on its vertices ({forward}`TauCeti.IsTotalOnVertices`), that the section graphs form
+a locally finite family and that $`K` is locally finite. Then the rectilinear cells have a
+simplicial subdivision: a locally finite complex $`L` in $`E \times \mathbb{R}` with
+$`|L| = \bigcup \operatorname{rectilinearCells}(S)`, triangulating every cell by finitely many of
+its simplices ({forward}`TauCeti.exists_subdivision_rectilinearCells`). If the sections over every
+face are unbounded above and below, the cells cover the whole cylinder $`|K| \times \mathbb{R}`
+({forward}`TauCeti.sUnion_rectilinearCells`).
 
 The proof checks the hypotheses of the subdivision of a locally finite family of compact convex
-cells (`Geometry.SimplicialComplex.exists_subdivision`).
+cells ({name}`Geometry.SimplicialComplex.exists_subdivision`).
 
 * The intrinsic interior of a graph or a band lies over the open simplex of its base face
-  (`ContinuousAffineMap.intrinsicInterior_graphOn`, `TauCeti.intrinsicInterior_closedRegionBetween`)
-  and open simplices of distinct faces are disjoint. Over a single open simplex an affine
-  inequality `a ≤ b` between ordered sections is strict unless `a = b` on the whole face
-  (`TauCeti.eq_zero_of_nonneg_of_mem_intrinsicInterior`), so distinct cells have disjoint
-  intrinsic interiors: two bands between consecutive sections over a face coincide or lie one
-  above the other.
+  ({name}`ContinuousAffineMap.intrinsicInterior_graphOn`,
+  {name}`TauCeti.intrinsicInterior_closedRegionBetween`) and open simplices of distinct faces are
+  disjoint. Over a single open simplex an affine inequality $`a \le b` between ordered sections is
+  strict unless $`a = b` on the whole face
+  ({name}`TauCeti.eq_zero_of_nonneg_of_mem_intrinsicInterior`), so distinct cells have disjoint
+  intrinsic interiors: two bands between consecutive sections over a face coincide or lie one above
+  the other.
 * A point of a band between ordered sections lies in the intrinsic interior of a smaller cell:
   over the face carrying its base point, the finitely many sections between the two bounds have a
   largest value below the point and a smallest value above it. Those two sections are consecutive,
@@ -60,7 +66,7 @@ cells (`Geometry.SimplicialComplex.exists_subdivision`).
 
 ## References
 
-* S. Łojasiewicz, *Triangulation of semi-analytic sets*, Ann. Scuola Norm. Sup. Pisa (3) **18**
+* S. Łojasiewicz, _Triangulation of semi-analytic sets_, Ann. Scuola Norm. Sup. Pisa (3) *18*
   (1964), 449–474, §2, Lemma 15, and §4.
 -/
 
@@ -72,36 +78,37 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- The sections over each face of a family `S` are totally ordered on the vertices of the face:
-for `(s, a), (s, b) ∈ S`, either `a ≤ b` or `b ≤ a` on `s`. -/
+/-- The sections over each face of a family {lean}`S` are totally ordered on the vertices of the
+face: for $`(s, a), (s, b) \in S`, either $`a \le b` or $`b \le a` on $`s`. -/
 def IsTotalOnVertices (S : Set (Finset E × (E →ᴬ[ℝ] ℝ))) : Prop :=
   ∀ s a b, (s, a) ∈ S → (s, b) ∈ S → (∀ x ∈ s, a x ≤ b x) ∨ ∀ x ∈ s, b x ≤ a x
 
-/-- Two sections `a, b` over a face `s` are consecutive in the family `S`: `a ≤ b` on `s`, with
-`a < b` somewhere on `s`, and every section of `S` over `s` between `a` and `b` agrees on `s` with
-one of them. -/
+/-- Two sections $`a, b` over a face {lean}`s` are consecutive in the family {lean}`S`: $`a \le b`
+on {lean}`s`, with $`a < b` somewhere on {lean}`s`, and every section of {lean}`S` over {lean}`s`
+between {lean}`a` and {lean}`b` agrees on {lean}`s` with one of them. -/
 structure IsConsecutiveSections (S : Set (Finset E × (E →ᴬ[ℝ] ℝ))) (s : Finset E)
     (a b : E →ᴬ[ℝ] ℝ) : Prop where
   /-- The lower section lies below the upper one on the vertices. -/
   le : ∀ x ∈ s, a x ≤ b x
   /-- The lower section lies strictly below the upper one at some vertex. -/
   exists_lt : ∃ x ∈ s, a x < b x
-  /-- Every section over `s` between the two agrees on `s` with one of them. -/
+  /-- Every section over {lean}`s` between the two agrees on {lean}`s` with one of them. -/
   eq_or_eq : ∀ c, (s, c) ∈ S → (∀ x ∈ s, a x ≤ c x) → (∀ x ∈ s, c x ≤ b x) →
     (∀ x ∈ s, c x = a x) ∨ ∀ x ∈ s, c x = b x
 
-/-- The graph cells of a family of sections `S`: the graphs of the affine functions `a` over the
-simplices `convexHull ℝ s`, for `(s, a) ∈ S`. -/
+/-- The graph cells of a family of sections {lean}`S`: the graphs of the affine functions $`a` over
+the simplices $`\operatorname{convexHull}(\mathbb{R}, s)`, for $`(s, a) \in S`. -/
 def rectilinearGraphs (S : Set (Finset E × (E →ᴬ[ℝ] ℝ))) : Set (Set (E × ℝ)) :=
   (fun p ↦ (convexHull ℝ (p.1 : Set E)).graphOn p.2) '' S
 
-/-- The band cells of a family of sections `S`: the closed bands over `convexHull ℝ s` between
-two sections `(s, a), (s, b) ∈ S` which are consecutive over `s`. -/
+/-- The band cells of a family of sections {lean}`S`: the closed bands over
+$`\operatorname{convexHull}(\mathbb{R}, s)` between two sections $`(s, a), (s, b) \in S` which are
+consecutive over $`s`. -/
 def rectilinearBands (S : Set (Finset E × (E →ᴬ[ℝ] ℝ))) : Set (Set (E × ℝ)) :=
   {C | ∃ s a b, (s, a) ∈ S ∧ (s, b) ∈ S ∧ IsConsecutiveSections S s a b ∧
     closedRegionBetween a b (convexHull ℝ (s : Set E)) = C}
 
-/-- The rectilinear cells of a family of sections `S`: its graph cells and its band cells. -/
+/-- The rectilinear cells of a family of sections {lean}`S`: its graph cells and its band cells. -/
 def rectilinearCells (S : Set (Finset E × (E →ᴬ[ℝ] ℝ))) : Set (Set (E × ℝ)) :=
   rectilinearGraphs S ∪ rectilinearBands S
 
@@ -257,7 +264,7 @@ private theorem notMem_intrinsicInterior_band (hS : ∀ p ∈ S, p.1 ∈ K.faces
   rw [← hz.2] at h₁ h₂
   exact not_lt_of_lt hSle ha hb hab hc (intrinsicInterior_subset hz.1) h₁ h₂
 
-/-- **Distinct cells have disjoint intrinsic interiors.** -/
+/-- *Distinct cells have disjoint intrinsic interiors.* -/
 private theorem eq_of_mem_intrinsicInterior_rectilinearCells (hS : ∀ p ∈ S, p.1 ∈ K.faces)
     (hSle : IsTotalOnVertices S)
     {D : Set (E × ℝ)} (hC : C ∈ rectilinearCells S) (hD : D ∈ rectilinearCells S) {z : E × ℝ}
@@ -307,8 +314,9 @@ private theorem finite_image_apply
       mem_closedRegionBetween.2 ⟨hx, le_of_forall_le_of_mem_convexHull hc.2.1 hx,
         le_of_forall_le_of_mem_convexHull hc.2.2 hx⟩⟩, mem_graphOn.2 ⟨hx, rfl⟩⟩
 
-/-- A point above the interior of a face `t ⊆ s` that lies on the graph of a section over `t`
-between two sections over `s` is in the intrinsic interior of a cell contained in the band. -/
+/-- A point above the interior of a face $`t \subseteq s` that lies on the graph of a section over
+{lean}`t` between two sections over {lean}`s` is in the intrinsic interior of a cell contained in
+the band. -/
 private theorem exists_mem_rectilinearCells_of_graph {s t : Finset E} {a b c : E →ᴬ[ℝ] ℝ} {x : E}
     {y : ℝ} (hts : t ⊆ s)
     (hc : (t, c) ∈ S) (hac : ∀ v ∈ t, a v ≤ c v) (hcb : ∀ v ∈ t, c v ≤ b v)
@@ -321,7 +329,7 @@ private theorem exists_mem_rectilinearCells_of_graph {s t : Finset E} {a b c : E
   · rw [← closedRegionBetween_self]
     exact closedRegionBetween_convexHull_subset_of_le (d := c) (Finset.coe_subset.2 hts) hac hcb
 
-/-- **Covering a band by smaller cells.** Every point of the closed band between two ordered
+/-- *Covering a band by smaller cells.* Every point of the closed band between two ordered
 sections over a face lies in the intrinsic interior of a cell contained in that band. -/
 private theorem exists_mem_intrinsicInterior (hS : ∀ p ∈ S, p.1 ∈ K.faces)
     (hSface : ∀ p ∈ S, ∀ t ⊆ p.1, t.Nonempty → (t, p.2) ∈ S)
@@ -380,8 +388,8 @@ private theorem exists_mem_intrinsicInterior (hS : ∀ p ∈ S, p.1 ∈ K.faces)
     ⟨x, hxt', h₀.trans h₁⟩]
   exact ⟨hxt, h₀, h₁⟩
 
-/-- **Covering by the cells.** If the sections over every face are unbounded above and below, the
-rectilinear cells cover the cylinder `|K| × ℝ`. -/
+/-- *Covering by the cells.* If the sections over every face are unbounded above and below, the
+rectilinear cells cover the cylinder $`|K| \times \mathbb{R}`. -/
 theorem sUnion_rectilinearCells (hS : ∀ p ∈ S, p.1 ∈ K.faces)
     (hSface : ∀ p ∈ S, ∀ t ⊆ p.1, t.Nonempty → (t, p.2) ∈ S)
     (hSle : IsTotalOnVertices S)
@@ -409,9 +417,9 @@ theorem sUnion_rectilinearCells (hS : ∀ p ∈ S, p.1 ∈ K.faces)
       (mem_closedRegionBetween.2 ⟨hxs, hay', hyb'⟩)
     exact ⟨D, hD, intrinsicInterior_subset hzD⟩
 
-/-- Over a face, at most one band between consecutive sections meets a box `B ×ˢ Icc l r` over a
-convex set `B` while both of its bounding graphs miss it: two such bands would be ordered, and the
-upper section of the lower band would cross the box. -/
+/-- Over a face, at most one band between consecutive sections meets a box {lean}`B ×ˢ Icc l r` over
+a convex set {lean}`B` while both of its bounding graphs miss it: two such bands would be ordered,
+and the upper section of the lower band would cross the box. -/
 private theorem band_eq_of_not_nonempty (hSle : IsTotalOnVertices S) {s : Finset E}
     {a₁ b₁ a₂ b₂ : E →ᴬ[ℝ] ℝ} {B : Set E} (hB : Convex ℝ B) {l r : ℝ}
     (ha₁ : (s, a₁) ∈ S) (hb₁ : (s, b₁) ∈ S) (h₁ : IsConsecutiveSections S s a₁ b₁)
@@ -460,7 +468,7 @@ private theorem band_eq_of_graphOn_eq (hS : ∀ p ∈ S, p.1 ∈ K.faces) (hSle 
 
 /-! ### Constant sections at integer heights -/
 
-/-- The constant sections at integer heights over the faces of `K`. -/
+/-- The constant sections at integer heights over the faces of {lean}`K`. -/
 private abbrev integerSections (K : SimplicialComplex ℝ E) : Set (Finset E × (E →ᴬ[ℝ] ℝ)) :=
   {p | p.1 ∈ K.faces ∧ ∃ n : ℤ, p.2 = ContinuousAffineMap.const ℝ E (n : ℝ)}
 
@@ -492,8 +500,8 @@ private theorem locallyFinite_rectilinearGraphs_integerSections
   obtain ⟨hx, rfl⟩ : x ∈ convexHull ℝ (s : Set E) ∧ y = n := by simpa using hxy
   exact ⟨(⟨s, hs⟩, n), ⟨⟨x, hx, hxV⟩, hy⟩, rfl⟩
 
-/-- Each prism `convexHull ℝ s ×ˢ Icc n (n + 1)` over a face is the band between the consecutive
-constant sections at heights `n` and `n + 1`. -/
+/-- Each prism $`\operatorname{convexHull}(\mathbb{R}, s) \times \operatorname{Icc}(n, n + 1)` over
+a face is the band between the consecutive constant sections at heights {lean}`n` and $`n + 1`. -/
 private theorem prod_Icc_mem_rectilinearCells {s : Finset E} (hs : s ∈ K.faces) (n : ℤ) :
     convexHull ℝ (s : Set E) ×ˢ Icc (n : ℝ) (n + 1) ∈ rectilinearCells (integerSections K) := by
   obtain ⟨v, hv⟩ := K.nonempty_of_mem_faces hs
@@ -509,7 +517,7 @@ private theorem prod_Icc_mem_rectilinearCells {s : Finset E} (hs : s ∈ K.faces
   · exact .inr fun _ _ ↦ rfl
 
 /-- Every cell of the constant sections at integer heights lies in a prism
-`convexHull ℝ s ×ˢ Icc n (n + 1)` over a face. -/
+$`\operatorname{convexHull}(\mathbb{R}, s) \times \operatorname{Icc}(n, n + 1)` over a face. -/
 private theorem exists_subset_prod_Icc (hC : C ∈ rectilinearCells (integerSections K)) :
     ∃ s ∈ K.faces, ∃ n : ℤ, C ⊆ convexHull ℝ (s : Set E) ×ˢ Icc (n : ℝ) (n + 1) := by
   rcases hC with ⟨⟨s, a⟩, ⟨hs, n, hn⟩, rfl⟩ |
@@ -540,7 +548,7 @@ section FiniteDimensional
 
 variable [FiniteDimensional ℝ E]
 
-/-- **Local finiteness of the cells.** Near a point `z`, take a compact box around it. Only finitely
+/-- *Local finiteness of the cells.* Near a point $`z`, take a compact box around it. Only finitely
 many section graphs meet it, and a band meeting it either has a bounding graph meeting it, which
 determines the band, or crosses it; over each of the finitely many faces whose simplex meets the
 base of the box at most one band crosses it. -/
@@ -602,18 +610,18 @@ private theorem locallyFinite_rectilinearCells
   · exact .inl ⟨hD, hDU⟩
   · exact .inr ⟨hD, hDU⟩
 
-/-- **Łojasiewicz's Lemma 15: triangulating the rectilinear cells.** Let `K` be a locally finite
-simplicial complex in a finite-dimensional real normed space `E`, and let `S` be a family of
-sections over the faces of `K` such that
+/-- *Łojasiewicz's Lemma 15: triangulating the rectilinear cells.* Let {lean}`K` be a locally finite
+simplicial complex in a finite-dimensional real normed space {lean}`E`, and let {lean}`S` be a
+family of sections over the faces of {lean}`K` such that
 
-* every face of a section graph is a section graph: if `(s, a) ∈ S` and `t ⊆ s` is nonempty, then
-  `(t, a) ∈ S`;
+* every face of a section graph is a section graph: if $`(s, a) \in S` and $`t \subseteq s` is
+  nonempty, then $`(t, a) \in S`;
 * the sections over each face are totally ordered on its vertices; and
 * the section graphs form a locally finite family.
 
-Then there is a locally finite simplicial complex `L` in `E × ℝ` whose underlying space is the
-union of the rectilinear cells, which triangulates every cell by finitely many of its simplices,
-and each of whose simplices lies in a cell. -/
+Then there is a locally finite simplicial complex $`L` in $`E \times \mathbb{R}` whose underlying
+space is the union of the rectilinear cells, which triangulates every cell by finitely many of its
+simplices, and each of whose simplices lies in a cell. -/
 theorem exists_subdivision_rectilinearCells
     (hK : LocallyFinite fun s : K.faces ↦ convexHull ℝ (s : Set E))
     (hS : ∀ p ∈ S, p.1 ∈ K.faces)
@@ -652,12 +660,14 @@ theorem exists_subdivision_rectilinearCells
   obtain ⟨C, -, htC⟩ := hLf t ht
   exact ⟨C, C.property, htC⟩
 
-/-- **Triangulating a cylinder over a simplicial complex.** For a locally finite simplicial complex
-`K` in a finite-dimensional real normed space `E`, the cylinder `|K| × ℝ` has a locally finite
-triangulation which triangulates every prism `convexHull ℝ s ×ˢ Icc n (n + 1)`, for a face `s` of
-`K` and an integer `n`, by finitely many of its simplices, and each of whose simplices lies in such
-a prism. These prisms are the band cells of the constant sections at integer heights; the
-remaining cells are the slices `convexHull ℝ s ×ˢ {n}` they contain. -/
+/-- *Triangulating a cylinder over a simplicial complex.* For a locally finite simplicial complex
+{lean}`K` in a finite-dimensional real normed space {lean}`E`, the cylinder $`|K| \times \mathbb{R}`
+has a locally finite triangulation which triangulates every prism
+$`\operatorname{convexHull}(\mathbb{R}, s) \times \operatorname{Icc}(n, n + 1)`, for a face $`s` of
+{lean}`K` and an integer $`n`, by finitely many of its simplices, and each of whose simplices lies
+in such a prism. These prisms are the band cells of the constant sections at integer heights; the
+remaining cells are the slices $`\operatorname{convexHull}(\mathbb{R}, s) \times \{n\}` they
+contain. -/
 theorem exists_simplicialComplex_space_eq_prod_univ
     (hK : LocallyFinite fun s : K.faces ↦ convexHull ℝ (s : Set E)) :
     ∃ L : SimplicialComplex ℝ (E × ℝ), L.space = K.space ×ˢ univ ∧

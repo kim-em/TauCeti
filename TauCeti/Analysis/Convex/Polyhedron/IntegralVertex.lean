@@ -19,47 +19,53 @@ import TauCeti.LinearAlgebra.Matrix.Determinant.Basic
 import TauCeti.LinearAlgebra.Matrix.Determinant.TotallyUnimodular
 import TauCeti.LinearAlgebra.Matrix.MulVec.Basic
 import TauCeti.LinearAlgebra.Matrix.Rank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral vertices of polyhedra of totally unimodular matrices
 
-For a matrix `A` with rows indexed by `m` and columns by `n`, both finite, and a vector `b`, this
-file studies the vertices of the polyhedron `{x | A x ≤ b}` in `n → 𝕜`, that is its extreme
-points (`Set.extremePoints`). A row `i` is *tight* at a point `z` when `(A z) i = b i`.
+For a matrix $`A` with rows indexed by $`m` and columns by $`n`, both finite, and a vector $`b`,
+this file studies the vertices of the polyhedron $`\{x \mid A x \le b\}` in $`n \to \mathbb{k}`,
+that is its extreme points ({name}`Set.extremePoints`). A row $`i` is _tight_ at a point $`z` when
+$`(A z)(i) = b(i)`.
 
-* **Vertex criterion.** A point `z` of the polyhedron is a vertex exactly when the only vector
-  annihilated by every row tight at `z` is `0`: the tight rows have rank `|n|`. This is the
-  matrix form of `TauCeti.mem_extremePoints_polyhedron_iff`.
-* **Integrality of vertices.** If `A` is an integer matrix which is totally unimodular
-  (`Matrix.IsTotallyUnimodular`: every square submatrix has determinant `0`, `1` or `-1`) and `b`
-  is an integer vector, every vertex of `{x | A x ≤ b}` has integer coordinates. By the criterion,
-  `|n|` of the rows tight at a vertex `z` form a nonsingular square submatrix `B`, whose
-  determinant is then `±1` (`Matrix.IsTotallyUnimodular.isUnit_det_submatrix`); `z` solves
-  `B z = b'` for the corresponding part `b'` of `b`, so by Cramer's rule
-  (`Matrix.map_intCast_mulVec_eq_intCast_iff`) `z = B⁻¹ b'` is an integer vector.
-* **Integral optima.** If moreover a linear function `x ↦ c ⬝ᵥ x` attains its maximum over the
-  real polyhedron, it attains it at an integer point. Cutting the polyhedron down by the box
-  `⌊x₀⌋ ≤ x ≤ ⌈x₀⌉` around a maximiser `x₀` gives a compact polyhedron, still cut out by a totally
-  unimodular matrix (`Matrix.IsTotallyUnimodular.fromRows_unitlike`) and an integer vector, on
-  which the linear function is maximised at a vertex (`IsCompact.exists_mem_extremePoints_isMaxOn`),
-  an integer point.
+* *Vertex criterion.* A point $`z` of the polyhedron is a vertex exactly when the only vector
+  annihilated by every row tight at $`z` is $`0`: the tight rows have rank $`|n|`. This is the
+  matrix form of {name}`TauCeti.mem_extremePoints_polyhedron_iff`.
+* *Integrality of vertices.* If $`A` is an integer matrix which is totally unimodular
+  ({name}`Matrix.IsTotallyUnimodular`: every square submatrix has determinant $`0`, $`1` or $`-1`)
+  and $`b` is an integer vector, every vertex of $`\{x \mid A x \le b\}` has integer coordinates. By
+  the criterion, $`|n|` of the rows tight at a vertex $`z` form a nonsingular square submatrix $`B`,
+  whose determinant is then $`\pm1` ({name}`Matrix.IsTotallyUnimodular.isUnit_det_submatrix`); $`z`
+  solves $`B z = b'` for the corresponding part $`b'` of $`b`, so by Cramer's rule
+  ({name}`Matrix.map_intCast_mulVec_eq_intCast_iff`) $`z = B^{-1} b'` is an integer vector.
+* *Integral optima.* If moreover a linear function $`x \mapsto c \cdot x` attains its maximum over
+  the real polyhedron, it attains it at an integer point. Cutting the polyhedron down by the box
+  $`\lfloor x_0\rfloor \le x \le \lceil x_0\rceil` around a maximiser $`x_0` gives a compact
+  polyhedron, still cut out by a totally unimodular matrix
+  ({name}`Matrix.IsTotallyUnimodular.fromRows_unitlike`) and an integer vector, on which the linear
+  function is maximised at a vertex ({name}`IsCompact.exists_mem_extremePoints_isMaxOn`), an integer
+  point.
 
-Without total unimodularity the vertices may be fractional: for the rows `x₁ + x₂ ≤ 1`,
-`x₁ - x₂ ≤ 0`, `-x₁ ≤ 0`, `-x₂ ≤ 0`, whose first two form a submatrix of determinant `-2`, the
-point `(1/2, 1/2)` is a vertex. Integrality of `b` is needed too: `x ≤ 1/2` has the vertex `1/2`.
+Without total unimodularity the vertices may be fractional: for the rows $`x_1 + x_2 \le 1`,
+$`x_1 - x_2 \le 0`, $`-x_1 \le 0`, $`-x_2 \le 0`, whose first two form a submatrix of determinant
+$`-2`, the point $`(1/2, 1/2)` is a vertex. Integrality of $`b` is needed too: $`x \le 1/2` has the
+vertex $`1/2`.
 
 ## Main results
 
-* `Matrix.mem_extremePoints_iff_forall_tight`: the vertex criterion.
-* `Matrix.IsTotallyUnimodular.integral_of_mem_extremePoints`: integrality of vertices.
-* `Matrix.IsTotallyUnimodular.exists_integral_isMaxOn`: integral optima.
+* {forward}`Matrix.mem_extremePoints_iff_forall_tight`: the vertex criterion.
+* {forward}`Matrix.IsTotallyUnimodular.integral_of_mem_extremePoints`: integrality of vertices.
+* {forward}`Matrix.IsTotallyUnimodular.exists_integral_isMaxOn`: integral optima.
 
 ## References
 
-* A. Schrijver, *A Course in Combinatorial Optimization*, lecture notes, 2017, Theorem 2.2
+* A. Schrijver, _A Course in Combinatorial Optimization_, lecture notes, 2017, Theorem 2.2
   (the vertex criterion), Theorem 8.1 (integrality of vertices) and Corollary 8.1a (integral
   optima).
-* A. J. Hoffman and J. B. Kruskal, *Integral boundary points of convex polyhedra*, in *Linear
+* A. J. Hoffman and J. B. Kruskal, _Integral boundary points of convex polyhedra_, in *Linear
   Inequalities and Related Systems*, Annals of Mathematics Studies 38, Princeton University Press,
   1956, 223–246.
 -/
@@ -77,15 +83,16 @@ section Field
 variable [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
 
 omit [Finite m] in
-/-- The set `{x | A x ≤ b}` is the polyhedron cut out by the half-spaces `-b i ≤ -(A x) i`. -/
+/-- The set $`\{x \mid A x \le b\}` is the polyhedron cut out by the half-spaces
+$`-b i \le -(A x) i`. -/
 theorem setOf_mulVec_le_eq_polyhedron (A : Matrix m n 𝕜) (b : m → 𝕜) :
     {x | A *ᵥ x ≤ b} = TauCeti.polyhedron (fun i ↦ -(LinearMap.proj i ∘ₗ A.mulVecLin)) (-b) := by
   ext x
   simp [Pi.le_def]
 
-/-- **Vertices of `{x | A x ≤ b}`.** A point `z` with `A z ≤ b` is a vertex of the polyhedron
-`{x | A x ≤ b}` exactly when the only vector `c` with `(A c) i = 0` for every row `i` tight at `z`
-is `c = 0`. -/
+/-- *Vertices of $`\{x \mid A x \le b\}`.* A point {lean}`z` with $`A z \le b` is a vertex of the
+polyhedron $`\{x \mid A x \le b\}` exactly when the only vector $`c` with $`(A c)(i) = 0` for every
+row $`i` tight at {lean}`z` is $`c = 0`. -/
 theorem mem_extremePoints_iff_forall_tight {A : Matrix m n 𝕜} {b : m → 𝕜} {z : n → 𝕜}
     (hz : A *ᵥ z ≤ b) :
     z ∈ extremePoints 𝕜 {x | A *ᵥ x ≤ b} ↔
@@ -93,9 +100,9 @@ theorem mem_extremePoints_iff_forall_tight {A : Matrix m n 𝕜} {b : m → 𝕜
   rw [setOf_mulVec_le_eq_polyhedron, TauCeti.mem_extremePoints_polyhedron_iff]
   simp [← setOf_mulVec_le_eq_polyhedron, hz]
 
-/-- **Integrality of vertices.** If `A` is a totally unimodular integer matrix and `b` an integer
-vector, every vertex of the polyhedron `{x | A x ≤ b}` over a linearly ordered field has integer
-coordinates. -/
+/-- *Integrality of vertices.* If {lean}`A` is a totally unimodular integer matrix and {lean}`b` an
+integer vector, every vertex of the polyhedron $`\{x \mid A x \le b\}` over a linearly ordered field
+has integer coordinates. -/
 theorem IsTotallyUnimodular.integral_of_mem_extremePoints {A : Matrix m n ℤ}
     (hA : A.IsTotallyUnimodular) {b : m → ℤ} {z : n → 𝕜}
     (hz : z ∈ extremePoints 𝕜 {x | A.map ((↑) : ℤ → 𝕜) *ᵥ x ≤ fun i => (b i : 𝕜)}) :
@@ -131,10 +138,10 @@ theorem IsTotallyUnimodular.integral_of_mem_extremePoints {A : Matrix m n ℤ}
 
 end Field
 
-/-- **Integral optima.** Let `A` be a totally unimodular integer matrix and `b` an integer vector.
-If the linear function `x ↦ c ⬝ᵥ x` attains its maximum over the real polyhedron
-`{x | A x ≤ b}` at some point `x₀` of it, then it also attains it at a point of the polyhedron
-with integer coordinates. -/
+/-- *Integral optima.* Let {lean}`A` be a totally unimodular integer matrix and {lean}`b` an integer
+vector. If the linear function $`x \mapsto c \cdot x` attains its maximum over the real polyhedron
+$`\{x \mid A x \le b\}` at some point {lean}`x₀` of it, then it also attains it at a point of the
+polyhedron with integer coordinates. -/
 theorem IsTotallyUnimodular.exists_integral_isMaxOn {A : Matrix m n ℤ}
     (hA : A.IsTotallyUnimodular) {b : m → ℤ} {c : n → ℝ} {x₀ : n → ℝ}
     (hx₀ : x₀ ∈ {x | A.map ((↑) : ℤ → ℝ) *ᵥ x ≤ fun i => (b i : ℝ)})

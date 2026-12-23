@@ -12,33 +12,40 @@ import TauCeti.Analysis.InnerProductSpace.Orthonormal.Family
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import Mathlib.MeasureTheory.Function.SpecialFunctions.Inner
 import TauCeti.Analysis.Matrix.MeasurableSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral constancy in top degree
 
-Let `V` be a real inner product space of dimension `k + 1`, `o` an orientation and `Ω ⊆ V` a
-connected open set. The constancy theorem
-(`Orientation.existsUnique_eq_smul_integrationCurrent_of_comp_extDerivCLM_eq_zero`) says that a
-top-degree current `T` on `Ω` with `∂T = 0` is `c • [[Ω]]` for a unique real `c`. If `T` is moreover
-integer-rectifiable, in particular if it is locally integral, then `c` is an integer.
+Let $`V` be a real inner product space of dimension $`k + 1`, $`o` an orientation and
+$`\Omega \subseteq V` a connected open set. The constancy theorem
+({name}`Orientation.existsUnique_eq_smul_integrationCurrent_of_comp_extDerivCLM_eq_zero`) says that
+a top-degree current $`T` on $`\Omega` with $`\partial T = 0` is $`c \cdot [[\Omega]]` for a unique
+real $`c`. If $`T` is moreover integer-rectifiable, in particular if it is locally integral, then
+$`c` is an integer.
 
-Write `T ω = ∫ θ(x) ω_x(τ(x)) dx` with integer multiplicity `θ` and orthonormal frames `τ`, and fix
-an orthonormal basis `b` with orientation `o`. Since `τ(x)` and `b` are orthonormal bases of the
-same space, `ω_x(τ(x)) = d(x) ω_x(b)` with `d(x) = det ⟪b_i, τ(x)_j⟫ = ±1`. Testing against the
-forms `g • det_b` for scalar tests `g` gives `∫ g (θ d - c) = 0` for every test `g` on `Ω`, so
-`θ d = c` almost everywhere on `Ω`; as `Ω` has positive measure, `c = ±θ(x)` at some point.
+Write $`T(\omega) = \int \theta(x) \, \omega_x(\tau(x)) \, dx` with integer multiplicity $`\theta`
+and orthonormal frames $`\tau`, and fix an orthonormal basis $`b` with orientation $`o`. Since
+$`\tau(x)` and $`b` are orthonormal bases of the same space, $`\omega_x(\tau(x)) = d(x) \omega_x(b)`
+with $`d(x) = \det \langle b_i, \tau(x)_j \rangle = \pm 1`. Testing against the forms
+$`g \cdot \det_b` for scalar tests $`g` gives $`\int g (\theta d - c) = 0` for every test $`g` on
+$`\Omega`, so $`\theta d = c` almost everywhere on $`\Omega`; as $`\Omega` has positive measure,
+$`c = \pm\theta(x)` at some point.
 
 ## Main results
 
-* `Distribution.IsIntegerRectifiable.exists_eq_zsmul_integrationCurrent`: an integer-rectifiable
-  top-degree current with zero boundary on a connected open set is an integer multiple of `[[Ω]]`.
-* `Distribution.IsLocallyIntegral.exists_eq_zsmul_integrationCurrent`: the same for locally
+* {forward}`Distribution.IsIntegerRectifiable.exists_eq_zsmul_integrationCurrent`: an
+  integer-rectifiable top-degree current with zero boundary on a connected open set is an integer
+  multiple of $`[[\Omega]]`.
+* {forward}`Distribution.IsLocallyIntegral.exists_eq_zsmul_integrationCurrent`: the same for locally
   integral currents.
 
 ## References
 
-* H. Federer, *Geometric Measure Theory*, 4.1.31.
-* L. Simon, *Introduction to Geometric Measure Theory*, Chapter 6, §2.
+* H. Federer, _Geometric Measure Theory_, 4.1.31.
+* L. Simon, _Introduction to Geometric Measure Theory_, Chapter 6, §2.
 -/
 
 public section
@@ -55,8 +62,8 @@ open TauCeti
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   [MeasurableSpace V] [BorelSpace V] {Ω : Opens V} {k : ℕ}
 
-/-- If `d θ = c` almost everywhere on a nonempty open set, where `θ` is integer-valued and `d = ±1`
-wherever `θ ≠ 0`, then `c` is an integer. -/
+/-- If $`d \theta = c` almost everywhere on a nonempty open set, where {lean}`θ` is integer-valued
+and $`d = \pm1` wherever $`\theta \ne 0`, then {lean}`c` is an integer. -/
 private theorem exists_int_of_ae_mul_sub_eq_zero (hΩ : (Ω : Set V).Nonempty) {θ : V → ℤ}
     {d : V → ℝ} (hd : ∀ x, θ x ≠ 0 → d x = 1 ∨ d x = -1) {c : ℝ}
     (hzero : ∀ᵐ x ∂volume, x ∈ (Ω : Set V) → d x * θ x - c = 0) : ∃ n : ℤ, c = n := by
@@ -72,8 +79,8 @@ private theorem exists_int_of_ae_mul_sub_eq_zero (hΩ : (Ω : Set V).Nonempty) {
     · exact ⟨θ x, by simp [← hfx, h1]⟩
     · exact ⟨-θ x, by simp [← hfx, h1]⟩
 
-/-- If the frame current of an integer multiplicity in top degree is a real multiple `c` of the
-integration current on a nonempty open set, then `c` is an integer. -/
+/-- If the frame current of an integer multiplicity in top degree is a real multiple {lean}`c` of
+the integration current on a nonempty open set, then {lean}`c` is an integer. -/
 private theorem exists_int_eq_of_frameCurrent_eq_smul (b : OrthonormalBasis (Fin (k + 1)) ℝ V)
     (hΩ : (Ω : Set V).Nonempty) {θ : V → ℤ} {τ : V → Fin (k + 1) → V} (hτ : Measurable τ)
     (hθ : LocallyIntegrableOn (fun x ↦ (θ x : ℝ)) Ω μHE[k + 1])
@@ -120,9 +127,9 @@ private theorem exists_int_eq_of_frameCurrent_eq_smul (b : OrthonormalBasis (Fin
           rw [integral_sub hint1 (hint2.const_mul c), integral_const_mul, h1, sub_self]
   exact exists_int_of_ae_mul_sub_eq_zero hΩ hd hzero
 
-/-- **Integral constancy in top degree.** On a connected open subset `Ω` of a real inner product
-space of dimension `k + 1`, an integer-rectifiable top-degree current with zero boundary is an
-integer multiple of the integration current `[[Ω]]` (for any orientation `o`). -/
+/-- *Integral constancy in top degree.* On a connected open subset {lean}`Ω` of a real inner product
+space of dimension $`k + 1`, an integer-rectifiable top-degree current with zero boundary is an
+integer multiple of the integration current $`[[\Omega]]` (for any orientation {lean}`o`). -/
 theorem IsIntegerRectifiable.exists_eq_zsmul_integrationCurrent
     (o : Orientation ℝ V (Fin (k + 1))) (hV : finrank ℝ V = k + 1)
     (hΩ : IsConnected (Ω : Set V)) {T : 𝓓(Ω, V [⋀^Fin (k + 1)]→L[ℝ] ℝ) →L[ℝ] ℝ}
@@ -138,9 +145,9 @@ theorem IsIntegerRectifiable.exists_eq_zsmul_integrationCurrent
   obtain ⟨n, rfl⟩ := exists_int_eq_of_frameCurrent_eq_smul b hΩ.nonempty hτ hθ hτo hc
   exact ⟨n, hc.trans (Int.cast_smul_eq_zsmul ℝ n (b.toBasis.orientation.integrationCurrent Ω))⟩
 
-/-- **Integral constancy for locally integral currents in top degree.** On a connected open subset
-`Ω` of a real inner product space of dimension `k + 1`, a locally integral top-degree current with
-zero boundary is an integer multiple of `[[Ω]]` (for any orientation `o`). -/
+/-- *Integral constancy for locally integral currents in top degree.* On a connected open subset
+{lean}`Ω` of a real inner product space of dimension $`k + 1`, a locally integral top-degree current
+with zero boundary is an integer multiple of $`[[\Omega]]` (for any orientation {lean}`o`). -/
 theorem IsLocallyIntegral.exists_eq_zsmul_integrationCurrent
     (o : Orientation ℝ V (Fin (k + 1))) (hV : finrank ℝ V = k + 1)
     (hΩ : IsConnected (Ω : Set V)) {T : 𝓓(Ω, V [⋀^Fin (k + 1)]→L[ℝ] ℝ) →L[ℝ] ℝ}

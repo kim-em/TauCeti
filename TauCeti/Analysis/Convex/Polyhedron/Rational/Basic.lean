@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Toric.Algebraic.RationalFunctional
 public import TauCeti.Analysis.Convex.Polyhedron.Basic
 
+set_option doc.verso true
+
 /-!
 # Rational-normal affine polyhedra
 
@@ -18,9 +20,12 @@ of presentations is asserted. Rational offsets are a separate condition.
 These carriers serve as affine cells of polyhedral decompositions: intersection
 and rational affine pullback retain the finite rational-normal presentation.
 
-Adapted from `Mei/Geometry/Convex/Polyhedron/Rational.lean` in
+Adapted from [Mei/Geometry/Convex/Polyhedron/Rational.lean][Rational] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei),
-commit `61509bfe75ce943898bc99cfa509fb40bb78c614` (Apache 2.0).
+commit [61509bfe75ce943898bc99cfa509fb40bb78c614][Mei-61509bf] (Apache 2.0).
+
+[Rational]: https://github.com/yuma-mizuno-lean/Mei/blob/61509bfe75ce943898bc99cfa509fb40bb78c614/Mei/Geometry/Convex/Polyhedron/Rational.lean
+[Mei-61509bf]: https://github.com/yuma-mizuno-lean/Mei/tree/61509bfe75ce943898bc99cfa509fb40bb78c614
 -/
 
 public section
@@ -335,8 +340,8 @@ theorem isRationalPolyhedron_setOf_forall {h : Toric.IsIntegralLattice i}
     exact RationalAffinePolyhedron.mem_carrier_ofFinite hg,
     (RationalAffinePolyhedron.hasRationalOffsets_ofFinite_iff hg).mpr ho⟩
 
-/-- A closed half-space `{x | ℓ x ≤ b}` bounded by a hyperplane with rational normal is a
-rational-normal polyhedron, for any real offset `b`. -/
+/-- A closed half-space {lean}`{x | ℓ x ≤ b}` bounded by a hyperplane with rational normal is a
+rational-normal polyhedron, for any real offset {lean}`b`. -/
 theorem isRationalNormalPolyhedron_setOf_le {h : TauCeti.Toric.IsIntegralLattice i}
     (ℓ : V →L[ℝ] ℝ) (hℓ : Toric.IsRationalFunctional h ℓ.toLinearMap) (b : ℝ) :
     IsRationalNormalPolyhedron h {x | ℓ x ≤ b} := by

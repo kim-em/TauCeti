@@ -6,26 +6,30 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous families of Schwartz functions
 
-A family `G : X → 𝓢(E, F)` that is continuous into the Schwartz space is jointly continuous as a
-function of the parameter and the point, and is uniformly rapidly decreasing over a compact set of
-parameters: every Schwartz seminorm is continuous on the Schwartz space, so the weighted bounds
-`(1 + ‖y‖) ^ k ‖D^n f y‖ ≤ C` hold uniformly over the family. This is the domination that
-integrals of time-dependent Schwartz data need, for instance Duhamel integrals with a forcing term
-continuous into the Schwartz space.
+A family $`G : X \to \mathcal{S}(E, F)` that is continuous into the Schwartz space is jointly
+continuous as a function of the parameter and the point, and is uniformly rapidly decreasing over a
+compact set of parameters: every Schwartz seminorm is continuous on the Schwartz space, so the
+weighted bounds $`(1 + \|y\|)^k \|D^n f y\| \le C` hold uniformly over the family. This is the
+domination that integrals of time-dependent Schwartz data need, for instance Duhamel integrals with
+a forcing term continuous into the Schwartz space.
 
 ## Main statements
 
-* `SchwartzMap.instContinuousEval`: evaluation `𝓢(E, F) × E → F` is jointly continuous, so
-  `(x, y) ↦ G x y` is continuous for a continuous family `G`.
-* `IsCompact.exists_one_add_norm_pow_mul_norm_iteratedFDeriv_le_of_continuousOn`: for a family
-  `G` of Schwartz functions continuous on a compact set `K`, there is `C` with
-  `(1 + ‖y‖) ^ k ‖D^n (G x) y‖ ≤ C` for all `x ∈ K` and all `y`.
-* `IsCompact.exists_pow_mul_norm_le_of_continuousOn`: the same decay in the weighted form
-  `‖y‖ ^ n ‖G x y‖ ≤ C (1 + ‖y‖) ^ (-k)`, which turns into domination by an integrable function.
+* {forward}`SchwartzMap.instContinuousEval`: evaluation $`\mathcal{S}(E, F) \times E \to F` is
+  jointly continuous, so $`(x, y) \mapsto G x y` is continuous for a continuous family $`G`.
+* {forward}`IsCompact.exists_one_add_norm_pow_mul_norm_iteratedFDeriv_le_of_continuousOn`: for a
+  family $`G` of Schwartz functions continuous on a compact set $`K`, there is $`C` with
+  $`(1 + \|y\|)^k \|D^n (G x) y\| \le C` for all $`x \in K` and all $`y`.
+* {forward}`IsCompact.exists_pow_mul_norm_le_of_continuousOn`: the same decay in the weighted form
+  $`\|y\|^n \|G x y\| \le C (1 + \|y\|)^{-k}`, which turns into domination by an integrable
+  function.
 -/
 
 public section
@@ -40,9 +44,9 @@ continuous inclusion into bounded continuous functions. -/
 instance SchwartzMap.instContinuousEval : ContinuousEval 𝓢(E, F) E F :=
   ContinuousEval.of_continuous_forget (SchwartzMap.toBoundedContinuousFunctionCLM ℝ E F).continuous
 
-/-- **Uniform decay of a continuous family of Schwartz functions.** If `G` is continuous on a
-compact set `K`, then for all `k` and `n` there is `C` with `(1 + ‖y‖) ^ k ‖D^n (G x) y‖ ≤ C` for
-every `x ∈ K` and every `y`. -/
+/-- *Uniform decay of a continuous family of Schwartz functions.* If {lean}`G` is continuous on a
+compact set {lean}`K`, then for all {lean}`k` and {lean}`n` there is $`C` with
+$`(1 + \|y\|)^k \|D^n (G x) y\| \le C` for every $`x \in K` and every $`y`. -/
 theorem IsCompact.exists_one_add_norm_pow_mul_norm_iteratedFDeriv_le_of_continuousOn
     {K : Set X} (hK : IsCompact K) {G : X → 𝓢(E, F)} (hG : ContinuousOn G K) (k n : ℕ) :
     ∃ C, ∀ x ∈ K, ∀ y, (1 + ‖y‖) ^ k * ‖iteratedFDeriv ℝ n (G x) y‖ ≤ C := by
@@ -68,9 +72,9 @@ theorem IsCompact.exists_one_add_norm_pow_mul_norm_iteratedFDeriv_le_of_continuo
         gcongr
         exact (Real.le_norm_self _).trans (hC x hx)
 
-/-- **Uniform decay of a continuous family of Schwartz functions, weighted form.** If `G` is
-continuous on a compact set `K`, then for all `n` and `k` there is `C ≥ 0` with
-`‖y‖ ^ n ‖G x y‖ ≤ C (1 + ‖y‖) ^ (-k)` for every `x ∈ K` and every `y`. -/
+/-- *Uniform decay of a continuous family of Schwartz functions, weighted form.* If {lean}`G` is
+continuous on a compact set {lean}`K`, then for all {lean}`n` and {lean}`k` there is $`C \ge 0` with
+$`\|y\|^n \|G x y\| \le C (1 + \|y\|)^{-k}` for every $`x \in K` and every $`y`. -/
 theorem IsCompact.exists_pow_mul_norm_le_of_continuousOn {K : Set X} (hK : IsCompact K)
     {G : X → 𝓢(E, F)} (hG : ContinuousOn G K) (n k : ℕ) :
     ∃ C, 0 ≤ C ∧ ∀ x ∈ K, ∀ y, ‖y‖ ^ n * ‖G x y‖ ≤ C * (1 + ‖y‖) ^ (-(k : ℝ)) := by

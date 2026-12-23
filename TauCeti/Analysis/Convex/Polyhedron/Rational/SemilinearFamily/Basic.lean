@@ -6,16 +6,19 @@ Authors: Claude
 module
 
 public import TauCeti.Analysis.Convex.Polyhedron.Rational.PiecewiseAffine
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite semilinear families and finite branches
 
 A finite semilinear family is a finite collection of charts. Each chart has a rational
-semilinear domain in a real vector space `V` with an integral lattice and an evaluation map
-to a real vector space `W` with its own integral lattice. The evaluation is piecewise
+semilinear domain in a real vector space $`V` with an integral lattice and an evaluation map
+to a real vector space $`W` with its own integral lattice. The evaluation is piecewise
 affine: finitely many rational semilinear pieces cover the domain, and on each piece the
 evaluation is an affine map whose linear part is rational and whose offset is unrestricted.
-Charts need not be proper and fibers need not be finite. The fiber over a point of `W`
+Charts need not be proper and fibers need not be finite. The fiber over a point of $`W`
 records the chart together with
 the preimage point, so overlapping images in different charts are not identified.
 
@@ -29,26 +32,36 @@ fibers.
 
 ## Main definitions
 
-* `FiniteSemilinearFamily`: finitely many charts with rational piecewise-affine evaluation.
-* `FiniteSemilinearFamily.Fiber`: the fiber over a point, indexed by chart and preimage.
-* `FiniteSemilinearFamily.IsFiniteBranch`: every chart is a finite branch.
+* {forward (full := TauCeti.FiniteSemilinearFamily)}`FiniteSemilinearFamily`: finitely many charts
+  with rational piecewise-affine evaluation.
+* {forward (full := TauCeti.FiniteSemilinearFamily.Fiber)}`FiniteSemilinearFamily.Fiber`: the fiber
+  over a point, indexed by chart and preimage.
+* {forward (full := TauCeti.FiniteSemilinearFamily.IsFiniteBranch)}`FiniteSemilinearFamily.IsFiniteBranch`:
+  every chart is a finite branch.
 
 ## Main results
 
-* `FiniteSemilinearFamily.sum`, `FiniteSemilinearFamily.restrict` and
-  `FiniteSemilinearFamily.postcomp`: disjoint union, restriction by chartwise cuts whose
-  intersections with their chart domains are rational semilinear, and post-composition
-  with an affine map with rational linear part, with their
-  fibers (`fiberSumEquiv`, `fiberRestrictEquiv`, `fiberPostcompEquiv`).
-* `FiniteSemilinearFamily.isFiniteBranch_sum_iff`, `FiniteSemilinearFamily.IsFiniteBranch.restrict`:
-  finite branches are stable under disjoint union and chartwise restriction when each
-  cut intersects its own chart domain in a rational semilinear set.
-* `FiniteSemilinearFamily.IsFiniteBranch.finite_fiber`: a family of finite branches has finite
-  fibers.
+* {forward (full := TauCeti.FiniteSemilinearFamily.sum)}`FiniteSemilinearFamily.sum`,
+  {forward (full := TauCeti.FiniteSemilinearFamily.restrict)}`FiniteSemilinearFamily.restrict` and
+  {forward (full := TauCeti.FiniteSemilinearFamily.postcomp)}`FiniteSemilinearFamily.postcomp`:
+  disjoint union, restriction by chartwise cuts whose intersections with their chart domains are
+  rational semilinear, and post-composition with an affine map with rational linear part, with their
+  fibers ({forward (full := TauCeti.FiniteSemilinearFamily.fiberSumEquiv)}`fiberSumEquiv`,
+  {forward (full := TauCeti.FiniteSemilinearFamily.fiberRestrictEquiv)}`fiberRestrictEquiv`,
+  {forward (full := TauCeti.FiniteSemilinearFamily.fiberPostcompEquiv)}`fiberPostcompEquiv`).
+* {forward (full := TauCeti.FiniteSemilinearFamily.isFiniteBranch_sum_iff)}`FiniteSemilinearFamily.isFiniteBranch_sum_iff`,
+  {forward (full := TauCeti.FiniteSemilinearFamily.IsFiniteBranch.restrict)}`FiniteSemilinearFamily.IsFiniteBranch.restrict`:
+  finite branches are stable under disjoint union and chartwise restriction when each cut intersects
+  its own chart domain in a rational semilinear set.
+* {forward (full := TauCeti.FiniteSemilinearFamily.IsFiniteBranch.finite_fiber)}`FiniteSemilinearFamily.IsFiniteBranch.finite_fiber`:
+  a family of finite branches has finite fibers.
 
-Adapted from `Mei/Geometry/Convex/Polyhedron/Rational/SemilinearFamily/Basic.lean` in
+Adapted from [Mei/Geometry/Convex/Polyhedron/Rational/SemilinearFamily/Basic.lean][Basic] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`bf3986029ff4d3eb4025d4067489511b0724374e` (Apache 2.0).
+[bf3986029ff4d3eb4025d4067489511b0724374e][Mei-bf39860] (Apache 2.0).
+
+[Basic]: https://github.com/yuma-mizuno-lean/Mei/blob/bf3986029ff4d3eb4025d4067489511b0724374e/Mei/Geometry/Convex/Polyhedron/Rational/SemilinearFamily/Basic.lean
+[Mei-bf39860]: https://github.com/yuma-mizuno-lean/Mei/tree/bf3986029ff4d3eb4025d4067489511b0724374e
 -/
 
 public section
@@ -66,7 +79,7 @@ variable {N V N' W N'' X : Type*} [AddCommGroup N] [NormedAddCommGroup V] [Norme
 
 variable (h h') in
 /-- A finite semilinear family: finitely many charts, each with a rational semilinear domain
-in `V` and a rational piecewise-affine evaluation map on that domain to `W`. -/
+in {lean}`V` and a rational piecewise-affine evaluation map on that domain to {lean}`W`. -/
 structure FiniteSemilinearFamily (ι : Type*) [Finite ι] where
   /-- The domain of each chart. -/
   domain : ι → Set V
@@ -92,8 +105,8 @@ theorem ext {F G : FiniteSemilinearFamily h h' ι} (hd : ∀ c, F.domain c = G.d
   obtain rfl : e = e' := funext fun c => funext fun x => he c x.val x.property x.property
   rfl
 
-/-- The fiber of a family over `w`: a chart together with a point of its domain evaluating to
-`w`. Points of different charts are never identified. -/
+/-- The fiber of a family over {lean}`w`: a chart together with a point of its domain evaluating to
+{lean}`w`. Points of different charts are never identified. -/
 structure Fiber (w : W) where
   /-- The chart label of the preimage. -/
   chart : ι
@@ -114,8 +127,8 @@ theorem Fiber.ext {w : W} {x y : F.Fiber w} (hc : x.chart = y.chart)
   obtain rfl := Subtype.ext hp
   rfl
 
-/-- The family fiber over `w` is the disjoint union, indexed by chart label, of the
-fibers of the chart evaluations over `w`. -/
+/-- The family fiber over {lean}`w` is the disjoint union, indexed by chart label, of the
+fibers of the chart evaluations over {lean}`w`. -/
 def fiberSigmaEquiv (w : W) : F.Fiber w ≃ Σ c, {x : F.domain c // F.eval c x = w} where
   toFun x := ⟨x.chart, x.point, x.eval_eq⟩
   invFun x := ⟨x.1, x.2.val, x.2.property⟩
@@ -353,13 +366,14 @@ theorem enatCard_fiber_sum (w : W) :
     ENat.card ((F.sum G).Fiber w) = ENat.card (F.Fiber w) + ENat.card (G.Fiber w) := by
   rw [ENat.card_congr (F.fiberSumEquiv G w), ENat.card_sum]
 
-/-- The union fiber over `w` is finite when both input fibers over that same `w` are finite. -/
+/-- The union fiber over {lean}`w` is finite when both input fibers over that same {lean}`w` are
+finite. -/
 instance (w : W) [Finite (F.Fiber w)] [Finite (G.Fiber w)] :
     Finite ((F.sum G).Fiber w) :=
   Finite.of_equiv _ (F.fiberSumEquiv G w).symm
 
-/-- Natural-number fiber counts add when both fibers over `w` are finite.
-For the unrestricted count, including infinite fibers, see `enatCard_fiber_sum`. -/
+/-- Natural-number fiber counts add when both fibers over {lean}`w` are finite.
+For the unrestricted count, including infinite fibers, see {name}`enatCard_fiber_sum`. -/
 theorem natCard_fiber_sum (w : W) [Finite (F.Fiber w)] [Finite (G.Fiber w)] :
     Nat.card ((F.sum G).Fiber w) = Nat.card (F.Fiber w) + Nat.card (G.Fiber w) := by
   rw [Nat.card_congr (F.fiberSumEquiv G w), Nat.card_sum]
@@ -413,8 +427,9 @@ theorem restrict_restrict (P Q : ι → Set V)
   intro c x hx _hy
   simp only [restrict_eval, Set.domRestrict₂_def]
 
-/-- A restricted fiber retains exactly the original points `p` whose ambient point
-belongs to the cut `P p.chart` assigned to their own chart. -/
+/-- A restricted fiber retains exactly the original points $`p` whose ambient point belongs to the
+cut {lean}`P` at the chart {name}`TauCeti.FiniteSemilinearFamily.Fiber.chart` of $`p` assigned to
+their own chart. -/
 def fiberRestrictEquiv (P : ι → Set V)
     (hP : ∀ c, IsRationalSemilinear h (F.domain c ∩ P c)) (w : W) :
     (F.restrict P hP).Fiber w ≃ {p : F.Fiber w // (p.point : V) ∈ P p.chart} where
@@ -471,7 +486,8 @@ theorem fiberRestrictEquiv_symm_apply_point (P : ι → Set V)
     (z : {p : F.Fiber w // (p.point : V) ∈ P p.chart}) :
     (((F.fiberRestrictEquiv P hP w).symm z).point : V) = z.val.point := (rfl)
 
-/-- The restricted fiber over `w` is finite if the original fiber over that `w` is finite. -/
+/-- The restricted fiber over {lean}`w` is finite if the original fiber over that {lean}`w` is
+finite. -/
 instance (P : ι → Set V) (hP : ∀ c, IsRationalSemilinear h (F.domain c ∩ P c))
     (w : W) [Finite (F.Fiber w)] :
     Finite ((F.restrict P hP).Fiber w) :=
@@ -532,8 +548,8 @@ theorem postcomp_postcomp {N₄ Y : Type*} [AddCommGroup N₄] [AddCommGroup Y]
   intro c x hx _hy
   simp only [postcomp_eval]
 
-/-- The fiber of a post-composition over `w'` is the disjoint union of the original fibers
-indexed by the intermediate values in `φ ⁻¹' {w'}`. -/
+/-- The fiber of a post-composition over {lean}`w'` is the disjoint union of the original fibers
+indexed by the intermediate values in {lean}`φ ⁻¹' {w'}`. -/
 def fiberPostcompEquiv (φ : W →ᵃ[ℝ] X) (hφ : TauCeti.Toric.IsRationalLinearMap h' h'' φ.linear)
     (w' : X) : (F.postcomp φ hφ).Fiber w' ≃ Σ w : {w : W // φ w = w'}, F.Fiber w where
   toFun z := ⟨⟨F.eval z.chart z.point, z.eval_eq⟩, z.chart, z.point, rfl⟩

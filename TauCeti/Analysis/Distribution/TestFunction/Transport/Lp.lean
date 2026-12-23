@@ -7,24 +7,30 @@ module
 
 public import TauCeti.Analysis.Distribution.TestFunction.LinearEquiv
 public import TauCeti.Analysis.Distribution.TestFunction.Lp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `Lᵖ` classes of transported test functions
+# $`L^p` classes of transported test functions
 
-Transport of test functions along a continuous linear equivalence `e : E ≃L[ℝ] E'`
-(`ContinuousLinearEquiv.transportTestFunction`, `φ ↦ φ ∘ e.symm`) commutes, when `e.symm`
-preserves the measures, with taking `Lᵖ` classes (`TestFunction.ambientToLp`), where it becomes
-composition with `e.symm` on `Lᵖ` (`MeasureTheory.Lp.compMeasurePreserving`). For example
-the reflection `ξ ↦ ξ(-·)` of test functions on the line is the transport along `-1`, which
+Transport of test functions along a continuous linear equivalence $`e` from $`E` to $`E'`
+(continuous and $`\mathbb{R}`-linear) ({name}`ContinuousLinearEquiv.transportTestFunction`,
+$`\varphi \mapsto \varphi \circ e^{-1}`) commutes, when {name}`ContinuousLinearEquiv.symm` of $`e`
+preserves the measures, with taking $`L^p` classes ({name}`TestFunction.ambientToLp`), where it
+becomes composition with {name}`ContinuousLinearEquiv.symm` of $`e` on $`L^p`
+({name}`MeasureTheory.Lp.compMeasurePreserving`). For example the reflection
+$`\xi \mapsto \xi(-\cdot)` of test functions on the line is the transport along $`-1`, which
 preserves Lebesgue measure.
 
-This result lives in its own file so that the transport file does not have to import the `Lᵖ`
+This result lives in its own file so that the transport file does not have to import the $`L^p`
 theory of test functions.
 
 ## Main declarations
 
-* `ContinuousLinearEquiv.ambientToLp_transportTestFunction`: the `Lᵖ` class of a transported test
-  function is the `Lᵖ` class of the original composed with `e.symm`.
+* {forward}`ContinuousLinearEquiv.ambientToLp_transportTestFunction`: the $`L^p` class of a
+  transported test function is the $`L^p` class of the original composed with
+  {name}`ContinuousLinearEquiv.symm` of $`e`.
 -/
 
 public section
@@ -38,9 +44,9 @@ variable {𝕜 E E' F : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGrou
   [NormedAddCommGroup E'] [NormedSpace ℝ E'] [NormedAddCommGroup F] [NormedSpace ℝ F]
   [NormedSpace 𝕜 F] [Algebra ℝ 𝕜] [IsScalarTower ℝ 𝕜 F] {V : Opens E} {Ω : Opens E'} {n : ℕ∞}
 
-/-- If `e.symm` carries the measure `μ'` on `E'` to the measure `μ` on `E`, the `Lᵖ(μ')` class of
-a test function transported along `e` is the `Lᵖ(μ)` class of the original test function composed
-with `e.symm`. -/
+/-- If {lean}`e.symm` carries the measure {lean}`μ'` on {lean}`E'` to the measure {lean}`μ` on
+{lean}`E`, the $`L^p(\mu')` class of a test function transported along {lean}`e` is the $`L^p(\mu)`
+class of the original test function composed with {lean}`e.symm`. -/
 theorem ambientToLp_transportTestFunction [MeasurableSpace E] [BorelSpace E] [MeasurableSpace E']
     [BorelSpace E'] {p : ℝ≥0∞} [Fact (1 ≤ p)] {μ : Measure E} {μ' : Measure E'}
     [IsFiniteMeasureOnCompacts μ] [IsFiniteMeasureOnCompacts μ'] (e : E ≃L[ℝ] E')

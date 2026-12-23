@@ -11,91 +11,103 @@ public import TauCeti.Analysis.Distribution.TestFunction.PartitionOfUnity
 public import TauCeti.Analysis.Distribution.TestFunction.SmulLeft
 import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
 import TauCeti.Analysis.Calculus.DifferentialForm.Const
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Localization of distributions and the augmentation
 
-Let `Ω` be an open subset of a real normed space `E`. Mathlib's `dsupport T`
-of a map `T` on test functions is the complement of the union of the open sets on which `T`
+Let $`\Omega` be an open subset of a real normed space $`E`. Mathlib's $`\operatorname{dsupport}(T)`
+of a map $`T` on test functions is the complement of the union of the open sets on which $`T`
 vanishes. For an additive map on test functions, such as a distribution or a current, the
-*localization principle* says that `T` vanishes on that union, so on the complement of its
-support. Consequently `T φ` depends only on the germ of `φ` along `dsupport T`, `T` vanishes
-exactly when its support is empty, and the support of a sum lies in the union of the supports.
+_localization principle_ says that $`T` vanishes on that union, so on the complement of its support.
+Consequently $`T \varphi` depends only on the germ of $`\varphi` along
+$`\operatorname{dsupport}(T)`, $`T` vanishes exactly when its support is empty, and the support of a
+sum lies in the union of the supports.
 
-When `E` is finite-dimensional and `dsupport T` is a compact subset of `Ω`, a test `χ` equal to one
-near `dsupport T` exists (`Distribution.exists_eventually_eq_one_nhdsSet_dsupport_iff`), and
-`T (χ • c)` is independent of that cutoff for every vector `c`. This value is the *augmentation*
-`augmentation T c`: the pairing of a compactly supported distribution with the constant function
-`c`. For degree-zero currents and `c` the unit `0`-form it is the augmentation of the current, the
-total coefficient of a finite sum of point masses. No constant test function is inserted into the
-domain of `T`: when no such cutoff exists, for instance when the support of `T` is not a compact
-subset of `Ω`, `augmentation T c` is the junk value zero. On an infinite-dimensional space every
-test function is zero, so every augmentation is zero. The augmentation of an additive map is
-additive in `c`, and that of a linear map is homogeneous in `c`. The augmentation is homogeneous in
-the map, and on maps whose supports are compact subsets of `Ω` it is also additive in the map. When
-`E` is finite-dimensional it sends the point evaluation `φ ↦ ℓ (φ x)` to `ℓ c`. It vanishes on the
-boundary `T ∘ d` of a current, because the exterior derivative of a cutoff equal to one vanishes
-near the support.
+When $`E` is finite-dimensional and $`\operatorname{dsupport}(T)` is a compact subset of $`\Omega`,
+a test $`\chi` equal to one near $`\operatorname{dsupport}(T)` exists
+({forward}`Distribution.exists_eventually_eq_one_nhdsSet_dsupport_iff`), and $`T (\chi \cdot c)` is
+independent of that cutoff for every vector $`c`. This value is the _augmentation_
+$`\operatorname{augmentation}(T, c)`: the pairing of a compactly supported distribution with the
+constant function $`c`. For degree-zero currents and $`c` the unit $`0`-form it is the augmentation
+of the current, the total coefficient of a finite sum of point masses. No constant test function is
+inserted into the domain of $`T`: when no such cutoff exists, for instance when the support of $`T`
+is not a compact subset of $`\Omega`, $`\operatorname{augmentation}(T, c)` is the junk value zero.
+On an infinite-dimensional space every test function is zero, so every augmentation is zero. The
+augmentation of an additive map is additive in $`c`, and that of a linear map is homogeneous in
+$`c`. The augmentation is homogeneous in the map, and on maps whose supports are compact subsets of
+$`\Omega` it is also additive in the map. When $`E` is finite-dimensional it sends the point
+evaluation $`\varphi \mapsto \ell(\varphi(x))` to $`\mathcal{l} c`. It vanishes on the boundary
+$`T \circ d` of a current, because the exterior derivative of a cutoff equal to one vanishes near
+the support.
 
 ## Main declarations
 
-* `Distribution.IsVanishingOn.zero`, `Distribution.IsVanishingOn.neg`,
-  `Distribution.IsVanishingOn.add`, `Distribution.IsVanishingOn.sub`,
-  `Distribution.IsVanishingOn.smul`: maps vanishing on a set form a subspace.
-* `Distribution.dsupport_zero`, `Distribution.dsupport_neg`, `Distribution.dsupport_smul_subset`,
-  `Distribution.dsupport_smul_of_ne_zero`: support under zero, negation, and scalar multiplication.
-* `Distribution.isVanishingOn_of_forall_inter`: an additive map on test functions vanishes on an
-  open set if it vanishes on its intersections with an open cover of `Ω`.
-* `Distribution.isVanishingOn_compl_dsupport`: an additive map on test functions vanishes on the
-  complement of its support; `Distribution.isVanishingOn_iff_disjoint_dsupport` is the resulting
-  characterization of the open sets on which it vanishes.
-* `Distribution.dsupport_comp_subset_of_disjoint`: the support of `T ∘ P` lies in a closed set `S`
-  when `P` takes tests supported off `S` to tests supported off the support of `T`.
-* `Distribution.map_eq_map_of_eventuallyEq`: tests that agree near the support have equal values;
-  by `Distribution.map_eq_map_of_forall_eventuallyEq` it suffices that they agree near each point
-  of the support in `Ω`.
-* `Distribution.dsupport_eq_empty_iff`, `Distribution.eq_zero_of_dsupport_subset_empty`: an
-  additive map on test functions vanishes when and only when its support is empty.
-* `Distribution.dsupport_comp_subset_of_tsupport_subset`: precomposing with an operator that does
-  not enlarge supports shrinks the support.
-* `Distribution.dsupport_comp_subset_inter_of_tsupport_subset`,
-  `Distribution.dsupport_comp_smulLeftCLM_subset`,
-  `Distribution.dsupport_comp_smulLeftCLMOfContDiffOn_subset`,
-  `Distribution.dsupport_comp_cutoffCLM_subset`,
-  `Distribution.dsupport_comp_monoCLM_subset`,
-  `Distribution.isCompact_dsupport_and_subset_of_eventually_eq_one`,
-  `Distribution.exists_eventually_eq_one_nhdsSet_dsupport_iff`,
-  `Distribution.isCompact_dsupport_apply_apply`,
-  `Distribution.isCompact_dsupport_comp_evalCLM_comp_toBoundedContinuousFunctionCLM`: support under
-  smooth multiples and cutoffs, open/regularity restriction, existence of a test cutoff equal to
-  one near the support, and compactness of point-evaluation support.
-* `Distribution.comp_monoCLM_eq_zero_of_disjoint`,
-  `Distribution.notMem_dsupport_of_comp_monoCLM_eq_zero`: a continuous linear map on test
+* {forward}`Distribution.IsVanishingOn.zero`, {forward}`Distribution.IsVanishingOn.neg`,
+  {forward}`Distribution.IsVanishingOn.add`, {forward}`Distribution.IsVanishingOn.sub`,
+  {forward}`Distribution.IsVanishingOn.smul`: maps vanishing on a set form a subspace.
+* {forward}`Distribution.dsupport_zero`, {forward}`Distribution.dsupport_neg`,
+  {forward}`Distribution.dsupport_smul_subset`, {forward}`Distribution.dsupport_smul_of_ne_zero`:
+  support under zero, negation, and scalar multiplication.
+* {forward}`Distribution.isVanishingOn_of_forall_inter`: an additive map on test functions vanishes
+  on an open set if it vanishes on its intersections with an open cover of $`\Omega`.
+* {forward}`Distribution.isVanishingOn_compl_dsupport`: an additive map on test functions vanishes
+  on the complement of its support; {forward}`Distribution.isVanishingOn_iff_disjoint_dsupport` is
+  the resulting characterization of the open sets on which it vanishes.
+* {forward}`Distribution.dsupport_comp_subset_of_disjoint`: the support of $`T \circ P` lies in a
+  closed set $`S` when $`P` takes tests supported off $`S` to tests supported off the support of
+  $`T`.
+* {forward}`Distribution.map_eq_map_of_eventuallyEq`: tests that agree near the support have equal
+  values; by {forward}`Distribution.map_eq_map_of_forall_eventuallyEq` it suffices that they agree
+  near each point of the support in $`\Omega`.
+* {forward}`Distribution.dsupport_eq_empty_iff`,
+  {forward}`Distribution.eq_zero_of_dsupport_subset_empty`: an additive map on test functions
+  vanishes when and only when its support is empty.
+* {forward}`Distribution.dsupport_comp_subset_of_tsupport_subset`: precomposing with an operator
+  that does not enlarge supports shrinks the support.
+* {forward}`Distribution.dsupport_comp_subset_inter_of_tsupport_subset`,
+  {forward}`Distribution.dsupport_comp_smulLeftCLM_subset`,
+  {forward}`Distribution.dsupport_comp_smulLeftCLMOfContDiffOn_subset`,
+  {forward}`Distribution.dsupport_comp_cutoffCLM_subset`,
+  {forward}`Distribution.dsupport_comp_monoCLM_subset`,
+  {forward}`Distribution.isCompact_dsupport_and_subset_of_eventually_eq_one`,
+  {forward}`Distribution.exists_eventually_eq_one_nhdsSet_dsupport_iff`,
+  {forward}`Distribution.isCompact_dsupport_apply_apply`,
+  {forward}`Distribution.isCompact_dsupport_comp_evalCLM_comp_toBoundedContinuousFunctionCLM`:
+  support under smooth multiples and cutoffs, open/regularity restriction, existence of a test
+  cutoff equal to one near the support, and compactness of point-evaluation support.
+* {forward}`Distribution.comp_monoCLM_eq_zero_of_disjoint`,
+  {forward}`Distribution.notMem_dsupport_of_comp_monoCLM_eq_zero`: a continuous linear map on test
   functions restricts to zero on an open set disjoint from its support, and is not supported on an
   open set to which it restricts as zero.
-* `Distribution.exists_cutoff_abs_le_one`: a cutoff equal to one near the support of `T` can be
-  replaced by one with `|ψ| ≤ 1` and the same germ, supported in any neighbourhood of that support.
-* `Distribution.augmentation`: the pairing `T (χ • c)` with a cutoff `χ` equal to one near the
-  support; `Distribution.augmentation_eq` is its independence of the cutoff.
-* `Distribution.augmentation_eq_zero_of_not_finiteDimensional`: on an infinite-dimensional `E`
-  every augmentation is zero.
-* `Distribution.augmentation_comp_extDerivCLM`,
-  `Distribution.not_exists_comp_extDerivCLM_eq_of_augmentation_ne_zero`,
-  `Distribution.not_exists_comp_extDerivCLM_eq_comp_evalCLM`: the augmentation of a boundary is
-  zero, obstructing compactly supported fillings of currents with nonzero augmentation (in
-  particular, for finite-dimensional `E`, nonzero point currents).
-* `Distribution.dsupport_ofFun_subset_tsupport`: the distribution of a function is supported in
-  the closed support of the function, and `Distribution.ae_eq_zero_of_notMem_dsupport_ofFun`: for
-  finite-dimensional `E`, a locally integrable function vanishes almost everywhere on the part of
-  `Ω` outside the support of its distribution.
-* `Distribution.subset_dsupport_ofFun_const`: for finite-dimensional `E`, a nonzero constant
-  function is supported on all of `Ω`.
+* {forward}`Distribution.exists_cutoff_abs_le_one`: a cutoff equal to one near the support of $`T`
+  can be replaced by one with $`|\psi| \le 1` and the same germ, supported in any neighbourhood of
+  that support.
+* {forward}`Distribution.augmentation`: the pairing $`T (\chi \cdot c)` with a cutoff $`\chi` equal
+  to one near the support; {forward}`Distribution.augmentation_eq` is its independence of the
+  cutoff.
+* {forward}`Distribution.augmentation_eq_zero_of_not_finiteDimensional`: on an infinite-dimensional
+  $`E` every augmentation is zero.
+* {forward}`Distribution.augmentation_comp_extDerivCLM`,
+  {forward}`Distribution.not_exists_comp_extDerivCLM_eq_of_augmentation_ne_zero`,
+  {forward}`Distribution.not_exists_comp_extDerivCLM_eq_comp_evalCLM`: the augmentation of a
+  boundary is zero, obstructing compactly supported fillings of currents with nonzero augmentation
+  (in particular, for finite-dimensional $`E`, nonzero point currents).
+* {forward}`Distribution.dsupport_ofFun_subset_tsupport`: the distribution of a function is
+  supported in the closed support of the function, and
+  {forward}`Distribution.ae_eq_zero_of_notMem_dsupport_ofFun`: for finite-dimensional $`E`, a
+  locally integrable function vanishes almost everywhere on the part of $`\Omega` outside the
+  support of its distribution.
+* {forward}`Distribution.subset_dsupport_ofFun_const`: for finite-dimensional $`E`, a nonzero
+  constant function is supported on all of $`\Omega`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, §2.2 (localization and
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, §2.2 (localization and
   support) and §2.3 (distributions with compact support).
-* H. Federer, *Geometric Measure Theory*, §4.1.7 (support of a current).
+* H. Federer, _Geometric Measure Theory_, §4.1.7 (support of a current).
 -/
 
 public section
@@ -168,14 +180,14 @@ theorem dsupport_apply_apply_subset [AddZeroClass V] {x : E} (ℓ : F →+ V) :
   refine ⟨{x}ᶜ, fun φ hφ ↦ ?_, isOpen_compl_singleton, hy⟩
   simp [image_eq_zero_of_notMem_tsupport fun h ↦ hφ h rfl]
 
-/-- The distributional support of a point evaluation `φ ↦ ℓ (φ x)` followed by an additive map is
-compact. -/
+/-- The distributional support of a point evaluation $`\varphi \mapsto \ell(\varphi(x))` followed by
+an additive map is compact. -/
 theorem isCompact_dsupport_apply_apply [AddZeroClass V] (x : E) (ℓ : F →+ V) :
     IsCompact (dsupport (fun φ : 𝓓^{n}(Ω, F) ↦ ℓ (φ x))) :=
   isCompact_singleton.of_isClosed_subset isClosed_dsupport (dsupport_apply_apply_subset ℓ)
 
-/-- The support of a continuous linear point evaluation `φ ↦ ℓ (φ x)` on test functions lies in
-`{x}`. -/
+/-- The support of a continuous linear point evaluation $`\varphi \mapsto \ell(\varphi(x))` on test
+functions lies in {lean}`({x} : Set E)`. -/
 theorem dsupport_comp_evalCLM_comp_toBoundedContinuousFunctionCLM_subset
     [TopologicalSpace V] [AddCommMonoid V] [Module ℝ V] (x : E) (ℓ : F →L[ℝ] V) :
     dsupport (ℓ ∘L BoundedContinuousFunction.evalCLM ℝ x ∘L
@@ -188,8 +200,8 @@ theorem dsupport_comp_evalCLM_comp_toBoundedContinuousFunctionCLM_subset
   rw [h]
   exact dsupport_apply_apply_subset ℓ.toAddMonoidHom
 
-/-- The distributional support of a continuous linear point evaluation `φ ↦ ℓ (φ x)` on test
-functions is compact. -/
+/-- The distributional support of a continuous linear point evaluation
+$`\varphi \mapsto \ell(\varphi(x))` on test functions is compact. -/
 theorem isCompact_dsupport_comp_evalCLM_comp_toBoundedContinuousFunctionCLM
     [TopologicalSpace V] [AddCommMonoid V] [Module ℝ V] (x : E) (ℓ : F →L[ℝ] V) :
     IsCompact (dsupport (ℓ ∘L BoundedContinuousFunction.evalCLM ℝ x ∘L
@@ -202,7 +214,7 @@ section Localization
 variable [AddCommMonoid V] [FunLike 𝓕 𝓓^{n}(Ω, F) V] [AddMonoidHomClass 𝓕 𝓓^{n}(Ω, F) V] (T : 𝓕)
   {𝓖 : Type*} [FunLike 𝓖 𝓓^{n}(Ω, F) V] [AddMonoidHomClass 𝓖 𝓓^{n}(Ω, F) V]
 
-/-- **Localization principle.** An additive map on test functions that vanishes on each member of
+/-- *Localization principle.* An additive map on test functions that vanishes on each member of
 a family of open sets vanishes on their union. -/
 theorem isVanishingOn_iUnion {ι : Type*} {U : ι → Set E} (hU : ∀ i, IsOpen (U i))
     (hT : ∀ i, IsVanishingOn T (U i)) : IsVanishingOn T (⋃ i, U i) := by
@@ -218,8 +230,9 @@ theorem isVanishingOn_sUnion {S : Set (Set E)} (hS : ∀ s ∈ S, IsOpen s ∧ I
   rw [sUnion_eq_iUnion]
   exact isVanishingOn_iUnion T (fun s ↦ (hS s s.property).1) fun s ↦ (hS s s.property).2
 
-/-- **Localization principle, cover form.** An additive map on test functions vanishes on an open
-set `W` if it vanishes on `U x ∩ W` for open sets `U x` containing the points `x` of `Ω`. -/
+/-- *Localization principle, cover form.* An additive map on test functions vanishes on an open set
+{lean}`W` if it vanishes on $`U x \cap W` for open sets $`U(x)` containing the points $`x` of
+{lean}`Ω`. -/
 theorem isVanishingOn_of_forall_inter {U : Ω → Set E} (hU : ∀ x, IsOpen (U x))
     (hxU : ∀ x, (x : E) ∈ U x) {W : Set E} (hW : IsOpen W) (hT : ∀ x, IsVanishingOn T (U x ∩ W)) :
     IsVanishingOn T W := fun φ hφ ↦
@@ -244,9 +257,9 @@ theorem map_eq_zero_of_disjoint_dsupport {φ : 𝓓^{n}(Ω, F)}
     (h : Disjoint (tsupport φ) (dsupport T)) : T φ = 0 :=
   isVanishingOn_compl_dsupport T φ h.subset_compl_right
 
-/-- **The support of a composition**: if `P` takes every test function on `Ω'` supported off a
-closed set `S` to a test function supported off the support of `T`, then the support of `T ∘ P`
-lies in `S`. -/
+/-- *The support of a composition*: if {lean}`P` takes every test function on {lean}`Ω'` supported
+off a closed set {lean}`S` to a test function supported off the support of {lean}`T`, then the
+support of $`T \circ P` lies in {lean}`S`. -/
 theorem dsupport_comp_subset_of_disjoint {E' G : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
     [NormedAddCommGroup G] [NormedSpace ℝ G] {Ω' : Opens E'} {m : ℕ∞}
     {P : 𝓓^{m}(Ω', G) → 𝓓^{n}(Ω, F)} {S : Set E'} (hS : IsClosed S)
@@ -264,7 +277,7 @@ theorem dsupport_eq_empty_iff : dsupport T = ∅ ↔ ⇑T = 0 :=
     fun h ↦ univ_disjoint.1 <|
       (isVanishingOn_iff_disjoint_dsupport T isOpen_univ).1 fun φ _ ↦ congrFun h φ⟩
 
-/-- An additive map on test functions whose support lies in `∅` is zero. -/
+/-- An additive map on test functions whose support lies in {lean}`(∅ : Set E)` is zero. -/
 theorem eq_zero_of_dsupport_subset_empty {T : 𝓕} [Zero 𝓕] [IsZeroApply 𝓕]
     (hT : dsupport T ⊆ ∅) : T = 0 :=
   DFunLike.coe_injective (((dsupport_eq_empty_iff T).1 (subset_empty_iff.1 hT)).trans
@@ -303,9 +316,9 @@ theorem map_eq_map_of_eventuallyEq {φ ψ : 𝓓^{n}(Ω, F)}
   have hx' : φ x = ψ x := hφψ hxU
   simp [hx']
 
-/-- The value of an additive map on test functions on `Ω` depends only on the germs of the test
-at the points of its support that lie in `Ω`: near the other points of the support every test
-function on `Ω` vanishes. -/
+/-- The value of an additive map on test functions on {lean}`Ω` depends only on the germs of the
+test at the points of its support that lie in {lean}`Ω`: near the other points of the support every
+test function on {lean}`Ω` vanishes. -/
 theorem map_eq_map_of_forall_eventuallyEq {φ ψ : 𝓓^{n}(Ω, F)}
     (h : ∀ x ∈ (Ω : Set E) ∩ dsupport T, (φ : E → F) =ᶠ[𝓝 x] ψ) : T φ = T ψ := by
   refine map_eq_map_of_eventuallyEq T (eventually_nhdsSet_iff_forall.2 fun x hx ↦ ?_)
@@ -321,10 +334,10 @@ section SmoothMultiple
 
 variable [Zero V] [FunLike 𝓕 𝓓^{n}(Ω, F) V] [ZeroHomClass 𝓕 𝓓^{n}(Ω, F) V] (T : 𝓕)
 
-/-- The support of `T ∘ P`, for a map `P` of test functions on `Ω'` to test functions on `Ω` that
-sends each test function to one supported both in a closed set `S` and in its own support, lies
-both in `S` and in the support of `T`. Multiplication of test functions by `g` is such a map, with
-`S` the support of `g`. -/
+/-- The support of $`T \circ P`, for a map {lean}`P` of test functions on {lean}`Ω'` to test
+functions on {lean}`Ω` that sends each test function to one supported both in a closed set {lean}`S`
+and in its own support, lies both in {lean}`S` and in the support of {lean}`T`. Multiplication of
+test functions by $`g` is such a map, with {lean}`S` the support of $`g`. -/
 theorem dsupport_comp_subset_inter_of_tsupport_subset {Ω' : Opens E} {S : Set E} (hS : IsClosed S)
     {P : 𝓓^{n}(Ω', F) → 𝓓^{n}(Ω, F)} (hP : ∀ φ, tsupport (P φ) ⊆ S ∩ tsupport φ) :
     dsupport (T ∘ P) ⊆ S ∩ dsupport T := by
@@ -338,26 +351,27 @@ theorem dsupport_comp_subset_inter_of_tsupport_subset {Ω' : Opens E} {S : Set E
     exact (notMem_dsupport_iff x).2
       ⟨s, fun φ hφ ↦ hT _ (((hP φ).trans inter_subset_right).trans hφ), hs, hxs⟩
 
-/-- The support of a multiple `T ∘ (g ·)` of a map on test functions lies both in the support of
-`g` and in the support of `T`. In particular, multiplying by a test function `g` produces a
-compactly supported map. -/
+/-- The support of a multiple $`T \circ (g \cdot)` of a map on test functions lies both in the
+support of {lean}`g` and in the support of {lean}`T`. In particular, multiplying by a test function
+{lean}`g` produces a compactly supported map. -/
 theorem dsupport_comp_smulLeftCLM_subset (g : E → ℝ) :
     dsupport (T ∘ TestFunction.smulLeftCLM Ω F n g) ⊆ tsupport g ∩ dsupport T :=
   dsupport_comp_subset_inter_of_tsupport_subset T (isClosed_tsupport g)
     (TestFunction.tsupport_smulLeftCLM_subset g)
 
-/-- The support of `T ∘ (g ·)`, for a function `g` that is `C^n` on `Ω` only, lies both in the
-support of `g` and in the support of `T`. -/
+/-- The support of $`T \circ (g \cdot)`, for a function {lean}`g` that is $`C^n` on {lean}`Ω` only,
+lies both in the support of {lean}`g` and in the support of {lean}`T`. -/
 theorem dsupport_comp_smulLeftCLMOfContDiffOn_subset [FiniteDimensional ℝ E] {g : E → ℝ}
     (hg : ContDiffOn ℝ n g Ω) :
     dsupport (T ∘ TestFunction.smulLeftCLMOfContDiffOn hg) ⊆ tsupport g ∩ dsupport T :=
   dsupport_comp_subset_inter_of_tsupport_subset T (isClosed_tsupport g)
     (TestFunction.tsupport_smulLeftCLMOfContDiffOn_subset hg)
 
-/-- The support of `T ∘ (χ ·)`, where multiplication by `χ` sends tests on `Ω'` to tests on `Ω`
-(`TestFunction.cutoffCLM`), lies both in the support of `χ` and in the support of `T`. For a test
-function `χ` on `Ω` and `Ω' = ⊤`, the map `T ∘ (χ ·)` is the extension by zero of `χ T` from `Ω`
-to the whole space. -/
+/-- The support of $`T \circ (\chi \cdot)`, where multiplication by {lean}`χ` sends tests on
+{lean}`Ω'` to tests on {lean}`Ω` ({name}`TestFunction.cutoffCLM`), lies both in the support of
+{lean}`χ` and in the support of {lean}`T`. For a test function {lean}`χ` on {lean}`Ω` and
+$`\Omega' = \top`, the map $`T \circ (\chi \cdot)` is the extension by zero of $`\chi T` from
+{lean}`Ω` to the whole space. -/
 theorem dsupport_comp_cutoffCLM_subset {Ω' : Opens E} {χ : E → ℝ} (hχ : ContDiff ℝ n χ)
     (hχΩ : tsupport χ ∩ Ω' ⊆ Ω) :
     dsupport (T ∘ TestFunction.cutoffCLM (F := F) hχ hχΩ) ⊆ tsupport χ ∩ dsupport T :=
@@ -365,7 +379,9 @@ theorem dsupport_comp_cutoffCLM_subset {Ω' : Opens E} {χ : E → ℝ} (hχ : C
     (TestFunction.tsupport_cutoffCLM_subset hχ hχΩ)
 
 /-- Composing a map on test functions with a map that fixes zero does not enlarge its support. In
-particular `dsupport (mapCLM A T) ⊆ dsupport T` for a distribution `T`. -/
+particular
+$`\operatorname{dsupport}(\operatorname{mapCLM}(A, T)) \subseteq \operatorname{dsupport}(T)` for a
+distribution $`T`. -/
 theorem dsupport_comp_subset {W : Type*} [Zero W] (f : 𝓓^{n}(Ω, F) → V) {g : V → W}
     (hg : g 0 = 0) : dsupport (g ∘ f) ⊆ dsupport f :=
   sInter_subset_sInter fun _ hs ↦ ⟨fun φ hφ ↦ by simp [hs.1 φ hφ, hg], hs.2⟩
@@ -376,8 +392,8 @@ section Cutoff
 
 variable [Zero V]
 
-/-- If a test function equals `1` on a neighbourhood of `dsupport f`, then `dsupport f` is a
-compact subset of `Ω`. -/
+/-- If a test function equals $`1` on a neighbourhood of {lean}`dsupport f`, then {lean}`dsupport f`
+is a compact subset of {lean}`Ω`. -/
 theorem isCompact_dsupport_and_subset_of_eventually_eq_one {β : Type*} [Zero β] [FunLike 𝓕 E β]
     {f : 𝓕 → V} {χ : 𝓓^{n}(Ω, ℝ)} (hχ : ∀ᶠ x in 𝓝ˢ (dsupport f), χ x = 1) :
     IsCompact (dsupport f) ∧ dsupport f ⊆ Ω := by
@@ -386,9 +402,9 @@ theorem isCompact_dsupport_and_subset_of_eventually_eq_one {β : Type*} [Zero β
   exact ⟨χ.hasCompactSupport.of_isClosed_subset isClosed_dsupport hsub,
     hsub.trans χ.tsupport_subset⟩
 
-/-- A cutoff `χ` equal to one near the support of `T` can be replaced by a cutoff `ψ` with
-`|ψ| ≤ 1` and the same germ there. Its support lies both in the support of `χ` and in any
-prescribed neighbourhood `W` of the support of `T`. -/
+/-- A cutoff {lean}`χ` equal to one near the support of {lean}`T` can be replaced by a cutoff
+$`\psi` with $`|\psi| \le 1` and the same germ there. Its support lies both in the support of
+{lean}`χ` and in any prescribed neighbourhood {lean}`W` of the support of {lean}`T`. -/
 theorem exists_cutoff_abs_le_one {β : Type*} [Zero β] [FunLike 𝓕 E β] {T : 𝓕 → V}
     {χ : 𝓓^{n}(Ω, ℝ)} (hχ : ∀ᶠ x in 𝓝ˢ (dsupport T), χ x = 1)
     {W : Set E} (hW : W ∈ 𝓝ˢ (dsupport T)) :
@@ -451,10 +467,11 @@ section Augmentation
 variable [Zero V]
 
 open Classical in
-/-- The **augmentation** of a map `f` on test functions at a vector `c`: the value `f (χ • c)`,
-where `χ` is a test function equal to one on a neighbourhood of the support of `f`. For an additive
-map it does not depend on the choice of `χ` (`Distribution.augmentation_eq`), and such a `χ`
-exists when the support is a compact subset of `Ω`. It is zero when no such `χ` exists. -/
+/-- The *augmentation* of a map {lean}`f` on test functions at a vector {lean}`c`: the value
+$`f (\chi \cdot c)`, where $`\chi` is a test function equal to one on a neighbourhood of the support
+of {lean}`f`. For an additive map it does not depend on the choice of $`\chi`
+({forward}`Distribution.augmentation_eq`), and such a $`\chi` exists when the support is a compact
+subset of {lean}`Ω`. It is zero when no such $`\chi` exists. -/
 noncomputable def augmentation (f : 𝓓^{n}(Ω, F) → V) (c : F) : V :=
   if h : ∃ χ : 𝓓^{n}(Ω, ℝ), ∀ᶠ x in 𝓝ˢ (dsupport f), χ x = 1 then
     f (TestFunction.postcompCLM (toSpanSingleton ℝ c) h.choose)
@@ -482,8 +499,8 @@ theorem augmentation_eq_zero_of_not_finiteDimensional (hE : ¬FiniteDimensional 
     exact (congrArg f (TestFunction.eq_zero_of_not_finiteDimensional _ hE)).trans (hs 0 (by simp))
   · rfl
 
-/-- A test function on `Ω` equals `1` on a neighbourhood of `dsupport f` if and only if
-`dsupport f` is a compact subset of `Ω`. -/
+/-- A test function on {lean}`Ω` equals $`1` on a neighbourhood of {lean}`dsupport f` if and only if
+{lean}`dsupport f` is a compact subset of {lean}`Ω`. -/
 theorem exists_eventually_eq_one_nhdsSet_dsupport_iff [FiniteDimensional ℝ E]
     {β : Type*} [Zero β] [FunLike 𝓕 E β] {f : 𝓕 → V} :
     (∃ χ : 𝓓^{n}(Ω, ℝ), ∀ᶠ x in 𝓝ˢ (dsupport f), χ x = 1) ↔
@@ -492,8 +509,8 @@ theorem exists_eventually_eq_one_nhdsSet_dsupport_iff [FiniteDimensional ℝ E]
     fun ⟨hc, hΩ⟩ ↦
       let ⟨χ, hχ, _⟩ := TestFunction.exists_eventually_eq_one hc hΩ; ⟨χ, hχ⟩⟩
 
-/-- Precomposing a map on test functions with `TestFunction.monoCLM` shrinks its distributional
-support. -/
+/-- Precomposing a map on test functions with {name}`TestFunction.monoCLM` shrinks its
+distributional support. -/
 theorem dsupport_comp_monoCLM_subset {Ω' : Opens E} {m : ℕ∞} (f : 𝓓^{n}(Ω, F) → V) :
     dsupport (f ∘ (TestFunction.monoCLM ℝ : 𝓓^{m}(Ω', F) →L[ℝ] 𝓓^{n}(Ω, F))) ⊆ dsupport f := by
   refine compl_subset_compl.1 fun x hx ↦ ?_
@@ -513,7 +530,7 @@ theorem dsupport_comp_subset_of_tsupport_subset {G : Type*} [NormedAddCommGroup 
   obtain ⟨s, hf, hs, hxs⟩ := (notMem_dsupport_iff x).1 hx
   exact (notMem_dsupport_iff x).2 ⟨s, fun φ hφ ↦ hf (P φ) ((hP φ).trans hφ), hs, hxs⟩
 
-/-- The support of a boundary `T ∘ d` lies in the support of `T`. -/
+/-- The support of a boundary $`T \circ d` lies in the support of $`T`. -/
 theorem dsupport_comp_extDerivCLM_subset {k : ℕ} (f : 𝓓(Ω, E [⋀^Fin (k + 1)]→L[ℝ] F) → V) :
     dsupport (f ∘ TestFunction.extDerivCLM (k := k)) ⊆ dsupport f :=
   dsupport_comp_subset_of_tsupport_subset f TestFunction.tsupport_extDerivCLM_subset
@@ -525,8 +542,8 @@ section Restriction
 variable [AddCommMonoid V] [Module ℝ V] [TopologicalSpace V] {T : 𝓓^{n}(Ω, F) →L[ℝ] V}
   {U : Opens E}
 
-/-- The restriction of a continuous linear map on test functions to an open set `U ≤ Ω` disjoint
-from its support vanishes. -/
+/-- The restriction of a continuous linear map on test functions to an open set $`U \le \Omega`
+disjoint from its support vanishes. -/
 theorem comp_monoCLM_eq_zero_of_disjoint (hU : U ≤ Ω) (h : Disjoint (U : Set E) (dsupport T)) :
     T ∘L (TestFunction.monoCLM ℝ : 𝓓^{n}(U, F) →L[ℝ] 𝓓^{n}(Ω, F)) = 0 := by
   ext φ
@@ -535,8 +552,8 @@ theorem comp_monoCLM_eq_zero_of_disjoint (hU : U ≤ Ω) (h : Disjoint (U : Set 
   rw [TestFunction.coe_monoCLM_of_le le_rfl hU]
   exact φ.tsupport_subset
 
-/-- A continuous linear map on test functions whose restriction to an open neighbourhood `U ≤ Ω`
-of `x` vanishes is not supported at `x`. -/
+/-- A continuous linear map on test functions whose restriction to an open neighbourhood
+$`U \le \Omega` of {lean}`x` vanishes is not supported at {lean}`x`. -/
 theorem notMem_dsupport_of_comp_monoCLM_eq_zero (hU : U ≤ Ω)
     (hT : T ∘L (TestFunction.monoCLM ℝ : 𝓓^{n}(U, F) →L[ℝ] 𝓓^{n}(Ω, F)) = 0) {x : E}
     (hx : x ∈ U) : x ∉ dsupport T := by
@@ -591,8 +608,9 @@ section AugmentationGroup
 variable [AddCommGroup V] [FunLike 𝓕 𝓓^{n}(Ω, F) V] [AddMonoidHomClass 𝓕 𝓓^{n}(Ω, F) V] (T : 𝓕)
   {𝓖 : Type*} [FunLike 𝓖 𝓓^{n}(Ω, F) V] [AddMonoidHomClass 𝓖 𝓓^{n}(Ω, F) V]
 
-/-- **Independence of the cutoff.** The augmentation of an additive map on test functions is its
-value on `χ • c` for any test function `χ` equal to one on a neighbourhood of its support. -/
+/-- *Independence of the cutoff.* The augmentation of an additive map on test functions is its value
+on $`\chi \cdot c` for any test function {lean}`χ` equal to one on a neighbourhood of its support.
+-/
 theorem augmentation_eq {χ : 𝓓^{n}(Ω, ℝ)} (hχ : ∀ᶠ x in 𝓝ˢ (dsupport T), χ x = 1) (c : F) :
     augmentation T c = T (TestFunction.postcompCLM (toSpanSingleton ℝ c) χ) := by
   have h : ∃ χ : 𝓓^{n}(Ω, ℝ), ∀ᶠ x in 𝓝ˢ (dsupport T), χ x = 1 := ⟨χ, hχ⟩
@@ -601,7 +619,8 @@ theorem augmentation_eq {χ : 𝓓^{n}(Ω, ℝ)} (hχ : ∀ᶠ x in 𝓝ˢ (dsup
   filter_upwards [h.choose_spec, hχ] with x h₁ h₂
   simp [h₁, h₂]
 
-/-- The augmentation is additive on additive maps whose supports are compact subsets of `Ω`. -/
+/-- The augmentation is additive on additive maps whose supports are compact subsets of {lean}`Ω`.
+-/
 theorem augmentation_add (S : 𝓖) (hT : IsCompact (dsupport T)) (hTΩ : dsupport T ⊆ Ω)
     (hS : IsCompact (dsupport S)) (hSΩ : dsupport S ⊆ Ω) (c : F) :
     augmentation (⇑T + ⇑S) c = augmentation T c + augmentation S c := by
@@ -645,9 +664,9 @@ theorem augmentation_sub (S : 𝓖) (hT : IsCompact (dsupport T)) (hTΩ : dsuppo
 
 variable [FiniteDimensional ℝ E]
 
-/-- **The augmentation of a point evaluation.** For `x ∈ Ω` and an additive map `ℓ`, the
-evaluation `φ ↦ ℓ (φ x)` has augmentation `ℓ c` at `c`. For the degree-zero point current and the
-unit `0`-form it is one. -/
+/-- *The augmentation of a point evaluation.* For $`x \in \Omega` and an additive map {lean}`ℓ`, the
+evaluation $`\varphi \mapsto \ell(\varphi(x))` has augmentation {lean}`ℓ c` at {lean}`c`. For the
+degree-zero point current and the unit $`0`-form it is one. -/
 theorem augmentation_apply_apply {x : E} (hx : x ∈ Ω) (ℓ : F →+ V) (c : F) :
     augmentation (fun φ : 𝓓^{n}(Ω, F) ↦ ℓ (φ x)) c = ℓ c := by
   let A : 𝓓^{n}(Ω, F) →+ V :=
@@ -658,8 +677,8 @@ theorem augmentation_apply_apply {x : E} (hx : x ∈ Ω) (ℓ : F →+ V) (c : F
   have hχx : χ x = 1 := hχ.self_of_nhdsSet x rfl
   exact (augmentation_eq A (hχ.filter_mono (nhdsSet_mono hA)) c).trans (by simp [A, hχx])
 
-/-- For `x ∈ Ω` and a continuous linear map `ℓ`, the point evaluation `φ ↦ ℓ (φ x)` has
-augmentation `ℓ c` at `c`. -/
+/-- For $`x \in \Omega` and a continuous linear map {lean}`ℓ`, the point evaluation
+$`\varphi \mapsto \ell(\varphi(x))` has augmentation {lean}`ℓ c` at {lean}`c`. -/
 theorem augmentation_comp_evalCLM_comp_toBoundedContinuousFunctionCLM
     [TopologicalSpace V] [Module ℝ V] {x : E} (hx : x ∈ Ω) (ℓ : F →L[ℝ] V) (c : F) :
     augmentation (ℓ ∘L BoundedContinuousFunction.evalCLM ℝ x ∘L
@@ -672,7 +691,7 @@ theorem augmentation_comp_evalCLM_comp_toBoundedContinuousFunctionCLM
   rw [h]
   simpa using augmentation_apply_apply hx ℓ.toAddMonoidHom c
 
-/-- The Dirac distribution at a point of `Ω` has augmentation `c` at `c`. -/
+/-- The Dirac distribution at a point of {lean}`Ω` has augmentation {lean}`c` at {lean}`c`. -/
 @[simp]
 theorem augmentation_delta {x : E} (hx : x ∈ Ω) (c : ℝ) :
     augmentation (delta x : 𝓓'^{n}(Ω, ℝ)) c = c := by
@@ -705,9 +724,9 @@ section Boundary
 variable [AddCommGroup V] {k : ℕ} [FunLike 𝓕 𝓓(Ω, E [⋀^Fin (k + 1)]→L[ℝ] F) V]
   [AddMonoidHomClass 𝓕 𝓓(Ω, E [⋀^Fin (k + 1)]→L[ℝ] F) V] (T : 𝓕)
 
-/-- **The augmentation of a boundary vanishes.** If the support of `T` is a compact subset of `Ω`,
-then the boundary `T ∘ d` has augmentation zero at every constant `k`-form: the exterior derivative
-of a cutoff equal to one near the support vanishes there. -/
+/-- *The augmentation of a boundary vanishes.* If the support of {lean}`T` is a compact subset of
+{lean}`Ω`, then the boundary $`T \circ d` has augmentation zero at every constant {lean}`k`-form:
+the exterior derivative of a cutoff equal to one near the support vanishes there. -/
 theorem augmentation_comp_extDerivCLM (hT : IsCompact (dsupport T)) (hTΩ : dsupport T ⊆ Ω)
     (c : E [⋀^Fin k]→L[ℝ] F) : augmentation (T ∘ TestFunction.extDerivCLM) c = 0 := by
   by_cases hE : FiniteDimensional ℝ E
@@ -737,10 +756,11 @@ section Obstruction
 
 variable [TopologicalSpace V] [AddCommGroup V] [Module ℝ V] {k : ℕ}
 
-/-- **Augmentation obstruction to compactly supported filling.** A `k`-current `T` whose
-augmentation is nonzero at some constant `k`-form cannot equal `Q ∘L extDerivCLM` for any
-`(k + 1)`-current `Q` with compact support in `Ω` (in particular at `k = 0`, where the ordinary
-boundary `∂₀ T` of every `0`-current is zero). -/
+/-- *Augmentation obstruction to compactly supported filling.* A {lean}`k`-current {lean}`T` whose
+augmentation is nonzero at some constant {lean}`k`-form cannot equal $`Q` composed with
+{name (full := TestFunction.extDerivCLM)}`extDerivCLM` for any $`(k + 1)`-current $`Q` with compact
+support in {lean}`Ω` (in particular at $`k = 0`, where the ordinary boundary $`\partial_0 T` of
+every $`0`-current is zero). -/
 theorem not_exists_comp_extDerivCLM_eq_of_augmentation_ne_zero
     {T : 𝓓(Ω, E [⋀^Fin k]→L[ℝ] F) →L[ℝ] V}
     {c : E [⋀^Fin k]→L[ℝ] F} (haug : augmentation T c ≠ 0) :
@@ -749,8 +769,9 @@ theorem not_exists_comp_extDerivCLM_eq_of_augmentation_ne_zero
   rintro ⟨Q, hQc, hQΩ, rfl⟩
   exact haug (augmentation_comp_extDerivCLM Q hQc hQΩ c)
 
-/-- A single point `k`-current `ω ↦ ℓ (ω p)` at `p ∈ Ω` with `ℓ ≠ 0` has nonzero augmentation and
-therefore admits no compactly supported `(k + 1)`-current filling on `Ω`. -/
+/-- A single point {lean}`k`-current {lean}`fun ω : 𝓓(Ω, E [⋀^Fin k]→L[ℝ] F) ↦ ℓ (ω p)` at
+$`p \in \Omega` with $`\mathcal{l} \ne 0` has nonzero augmentation and therefore admits no compactly
+supported $`(k + 1)`-current filling on {lean}`Ω`. -/
 theorem not_exists_comp_extDerivCLM_eq_comp_evalCLM [FiniteDimensional ℝ E] {p : E} (hp : p ∈ Ω)
     {ℓ : (E [⋀^Fin k]→L[ℝ] F) →L[ℝ] V} (hℓ : ℓ ≠ 0) :
     ¬∃ Q : 𝓓(Ω, E [⋀^Fin (k + 1)]→L[ℝ] F) →L[ℝ] V,
@@ -791,8 +812,8 @@ end OpensMeasurableSpace
 
 variable [FiniteDimensional ℝ E] [BorelSpace E] [CompleteSpace F] {μ : Measure E}
 
-/-- A function locally integrable on `Ω` vanishes almost everywhere on the part of `Ω` outside
-the support of its distribution. -/
+/-- A function locally integrable on {lean}`Ω` vanishes almost everywhere on the part of {lean}`Ω`
+outside the support of its distribution. -/
 theorem ae_eq_zero_of_notMem_dsupport_ofFun {f : E → F} (hf : LocallyIntegrableOn f Ω μ) :
     ∀ᵐ x ∂μ, x ∈ Ω → x ∉ dsupport (ofFun Ω f μ n) → f x = 0 := by
   have hU : IsOpen ((Ω : Set E) ∩ (dsupport (ofFun Ω f μ n))ᶜ) :=
@@ -811,8 +832,8 @@ theorem ae_eq_zero_of_notMem_dsupport_ofFun {f : E → F} (hf : LocallyIntegrabl
 
 variable [IsOpenPosMeasure μ] [IsFiniteMeasureOnCompacts μ]
 
-/-- A nonzero constant function is a distribution supported everywhere on `Ω`: near every point
-of `Ω` some nonnegative bump has nonzero pairing with it. -/
+/-- A nonzero constant function is a distribution supported everywhere on {lean}`Ω`: near every
+point of {lean}`Ω` some nonnegative bump has nonzero pairing with it. -/
 theorem subset_dsupport_ofFun_const {c : F} (hc : c ≠ 0) :
     (Ω : Set E) ⊆ dsupport (ofFun Ω (fun _ ↦ c) μ n) := by
   intro x hx

@@ -9,41 +9,50 @@ public import TauCeti.Analysis.Distribution.Mass.Measure
 public import TauCeti.Analysis.Distribution.TestFunction.IntegrationCurrent
 import TauCeti.Analysis.Distribution.TestFunction.TopDegree
 import TauCeti.Analysis.InnerProductSpace.Comass
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The mass of the oriented integration current
 
-Let `E` be a finite-dimensional real inner product space of dimension `m` with an orientation `o`,
-and let `Ω` be an open subset of `E`. The integration current `[[Ω]] = o.integrationCurrent Ω`
-integrates test `m`-forms over `Ω`. On an inner product space the pointwise norm of a form used
-by `Distribution.mass` is the comass, and the comass of a top-degree form is the absolute value of
-its coefficient in an orthonormal basis
-(`ContinuousAlternatingMap.norm_eq_norm_apply_orthonormalBasis`). This file shows that the mass
-of `[[Ω]]` is the volume of `Ω` and that its mass measure is the volume measure on `Ω`. This is
-the Euclidean model of the comparison between the mass measure of a top-dimensional integration
-current and the Riemannian volume.
+Let $`E` be a finite-dimensional real inner product space of dimension $`m` with an orientation
+$`o`, and let $`\Omega` be an open subset of $`E`. The integration current
+$`[[\Omega]] = \operatorname{integrationCurrent}_o(\Omega)` integrates test $`m`-forms over
+$`\Omega`. On an inner product space the pointwise norm of a form used by {name}`Distribution.mass`
+is the comass, and the comass of a top-degree form is the absolute value of its coefficient in an
+orthonormal basis ({name}`ContinuousAlternatingMap.norm_eq_norm_apply_orthonormalBasis`). This file
+shows that the mass of $`[[\Omega]]` is the volume of $`\Omega` and that its mass measure is the
+volume measure on $`\Omega`. This is the Euclidean model of the comparison between the mass measure
+of a top-dimensional integration current and the Riemannian volume.
 
-The upper bounds `|[[Ω]] ω| ≤ ∫ ‖ω‖` and `localMass [[Ω]] U ≤ vol(U)`, and hence locally finite
-mass, hold for every `m`: when `m` is not the dimension of `E` the current is zero. The equalities
-for the mass, the local mass and the mass measure assume `finrank ℝ E = m`. None of the results
-depends on the orientation `o` or on the regularity `n` of the test forms. The local mass equality
-is stated for open `U`. The mass measure lives on the subtype `Ω`, the domain of the test forms,
-and is the restriction `volume.comap (↑)` of the volume of `E` to `Ω`.
+The upper bounds $`|[[\Omega]](\omega)| \le \int \|\omega\|` and
+$`\operatorname{localMass}([[\Omega]], U) \le \operatorname{vol}(U)`, and hence locally finite mass,
+hold for every $`m`: when $`m` is not the dimension of $`E` the current is zero. The equalities for
+the mass, the local mass and the mass measure assume $`\operatorname{finrank}(\mathbb{R}, E) = m`.
+None of the results depends on the orientation $`o` or on the regularity $`n` of the test forms. The
+local mass equality is stated for open $`U`. The mass measure lives on the subtype $`\Omega`, the
+domain of the test forms, and is the restriction
+$`\operatorname{comap}((\uparrow), \operatorname{volume})` of the volume of $`E` to $`\Omega`.
 
 ## Main declarations
 
-* `Orientation.enorm_integrationCurrent_apply_le_lintegral_enorm`: `|[[Ω]] ω| ≤ ∫ ‖ω‖`.
-* `Orientation.localMass_integrationCurrent_le`: the local mass on any set is at most its volume.
-* `Orientation.hasLocallyFiniteMass_integrationCurrent`: `[[Ω]]` has locally finite mass.
-* `Orientation.mass_integrationCurrent`: `M([[Ω]])` is the volume of `Ω`.
-* `Orientation.localMass_integrationCurrent`: the local mass on an open `U` is the volume of
-  `Ω ∩ U`.
-* `Orientation.massMeasure_integrationCurrent`: `‖[[Ω]]‖` is the volume measure on `Ω`.
+* {forward}`Orientation.enorm_integrationCurrent_apply_le_lintegral_enorm`:
+  $`|[[\Omega]](\omega)| \le \int \|\omega\|`.
+* {forward}`Orientation.localMass_integrationCurrent_le`: the local mass on any set is at most its
+  volume.
+* {forward}`Orientation.hasLocallyFiniteMass_integrationCurrent`: $`[[\Omega]]` has locally finite
+  mass.
+* {forward}`Orientation.mass_integrationCurrent`: $`M([[\Omega]])` is the volume of $`\Omega`.
+* {forward}`Orientation.localMass_integrationCurrent`: the local mass on an open $`U` is the volume
+  of $`\Omega \cap U`.
+* {forward}`Orientation.massMeasure_integrationCurrent`: $`\|[[\Omega]]\|` is the volume measure on
+  $`\Omega`.
 
 ## References
 
-* H. Federer, *Geometric Measure Theory*, §4.1.7 (the mass of a current) and §1.8.1 (comass).
-* L. Simon, *Introduction to Geometric Measure Theory*, Chapter 6, §2.
+* H. Federer, _Geometric Measure Theory_, §4.1.7 (the mass of a current) and §1.8.1 (comass).
+* L. Simon, _Introduction to Geometric Measure Theory_, Chapter 6, §2.
 -/
 
 public section
@@ -58,8 +67,8 @@ open scoped Distributions ENNReal
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {Ω : Opens E} {m : ℕ} {n : ℕ∞}
 
-/-- The integration current, evaluated in an orthonormal basis `b`: up to the sign of `b`, it is
-the volume integral of the coefficient of the test form in `b`. -/
+/-- The integration current, evaluated in an orthonormal basis {lean}`b`: up to the sign of
+{lean}`b`, it is the volume integral of the coefficient of the test form in {lean}`b`. -/
 private theorem enorm_integrationCurrent_apply_eq (o : Orientation ℝ E (Fin m))
     (b : OrthonormalBasis (Fin m) ℝ E) (ω : 𝓓^{n}(Ω, E [⋀^Fin m]→L[ℝ] ℝ)) :
     ‖o.integrationCurrent Ω ω‖ₑ = ‖∫ x, ω x b‖ₑ := by
@@ -67,7 +76,7 @@ private theorem enorm_integrationCurrent_apply_eq (o : Orientation ℝ E (Fin m)
     b.coe_toBasis]
   rcases Int.units_eq_one_or (o.signBasis b.toBasis) with h | h <;> simp [h]
 
-/-- **Domination by the comass**: `|[[Ω]] ω| ≤ ∫ ‖ω‖` against the volume. -/
+/-- *Domination by the comass*: $`|[[\Omega]](\omega)| \le \int \|\omega\|` against the volume. -/
 theorem enorm_integrationCurrent_apply_le_lintegral_enorm (o : Orientation ℝ E (Fin m))
     (ω : 𝓓^{n}(Ω, E [⋀^Fin m]→L[ℝ] ℝ)) : ‖o.integrationCurrent Ω ω‖ₑ ≤ ∫⁻ x, ‖ω x‖ₑ := by
   by_cases hm : finrank ℝ E = m
@@ -77,7 +86,8 @@ theorem enorm_integrationCurrent_apply_le_lintegral_enorm (o : Orientation ℝ E
     rw [← ofReal_norm, ← ofReal_norm, (ω x).norm_eq_norm_apply_orthonormalBasis b]
   · simp [integrationCurrent_eq_zero_of_finrank_ne o Ω hm]
 
-/-- The local mass of the integration current on any set `U` is at most the volume of `U`. -/
+/-- The local mass of the integration current on any set {lean}`U` is at most the volume of
+{lean}`U`. -/
 theorem localMass_integrationCurrent_le (o : Orientation ℝ E (Fin m)) (Ω : Opens E) (U : Set E) :
     localMass (o.integrationCurrent Ω : 𝓓^{n}(Ω, E [⋀^Fin m]→L[ℝ] ℝ) →L[ℝ] ℝ) U ≤ volume U := by
   refine localMass_le_iff.2 fun ω hωU hω =>
@@ -89,15 +99,15 @@ theorem localMass_integrationCurrent_le (o : Orientation ℝ E (Fin m)) (Ω : Op
     _ = volume (tsupport ω) := lintegral_indicator_one (isClosed_tsupport _).measurableSet
     _ ≤ volume U := measure_mono hωU
 
-/-- The integration current has **locally finite mass**. -/
+/-- The integration current has *locally finite mass*. -/
 theorem hasLocallyFiniteMass_integrationCurrent (o : Orientation ℝ E (Fin m)) (Ω : Opens E) :
     HasLocallyFiniteMass
       (o.integrationCurrent Ω : 𝓓^{n}(Ω, E [⋀^Fin m]→L[ℝ] ℝ) →L[ℝ] ℝ) :=
   (hasLocallyFiniteMass_iff_localMass_ne_top _).2 fun K hK _ =>
     ((o.localMass_integrationCurrent_le Ω K).trans_lt hK.measure_lt_top).ne
 
-/-- **The mass of the integration current** of an open set `Ω` of an oriented inner product space
-is the volume of `Ω`; both may be infinite. -/
+/-- *The mass of the integration current* of an open set {lean}`Ω` of an oriented inner product
+space is the volume of {lean}`Ω`; both may be infinite. -/
 @[simp]
 theorem mass_integrationCurrent (o : Orientation ℝ E (Fin m)) (hm : finrank ℝ E = m)
     (Ω : Opens E) :
@@ -124,7 +134,8 @@ theorem mass_integrationCurrent (o : Orientation ℝ E (Fin m)) (hm : finrank �
     _ = ‖o.integrationCurrent Ω ω‖ₑ := (enorm_integrationCurrent_apply_eq o b ω).symm
     _ ≤ _ := enorm_le_mass hω
 
-/-- **The local mass of the integration current** on an open set `U` is the volume of `Ω ∩ U`. -/
+/-- *The local mass of the integration current* on an open set {lean}`U` is the volume of
+$`\Omega \cap U`. -/
 @[simp]
 theorem localMass_integrationCurrent (o : Orientation ℝ E (Fin m)) (hm : finrank ℝ E = m)
     (Ω : Opens E) {U : Set E} (hU : IsOpen U) :
@@ -144,7 +155,7 @@ theorem localMass_integrationCurrent (o : Orientation ℝ E (Fin m)) (hm : finra
   rw [hU', ← mass_comp_monoCLM (inf_le_left : Ω' ≤ Ω), hT, o.mass_integrationCurrent hm]
   simp
 
-/-- **The mass measure of the integration current** is the volume measure on `Ω`. -/
+/-- *The mass measure of the integration current* is the volume measure on {lean}`Ω`. -/
 @[simp]
 theorem massMeasure_integrationCurrent (o : Orientation ℝ E (Fin m)) (hm : finrank ℝ E = m)
     (Ω : Opens E) :

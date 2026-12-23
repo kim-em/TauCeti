@@ -6,20 +6,23 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Distribution.Mass.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local mass with a varying comass
 
-The construction `Distribution.localMassWithComass` and its basic API are defined in
-`TauCeti.Analysis.Distribution.Mass.Basic`. Here pointwise multiplicative comparisons of
+The construction {name}`Distribution.localMassWithComass` and its basic API are defined in
+{module}`TauCeti.Analysis.Distribution.Mass.Basic`. Here pointwise multiplicative comparisons of
 comasses yield reverse multiplicative comparisons of their local masses. For alternating
 forms, a change-of-frame bound for the pulled-back operator norm can supply the pointwise
-comparison needed by `Distribution.localMassWithComass_le_mul`.
+comparison needed by {forward}`Distribution.localMassWithComass_le_mul`.
 
 ## References
 
-* H. Federer, *Geometric Measure Theory*, §4.1.7 (mass and lower semicontinuity).
-* L. Simon, *Introduction to Geometric Measure Theory*, Chapter 6, §2 (currents and their mass).
+* H. Federer, _Geometric Measure Theory_, §4.1.7 (mass and lower semicontinuity).
+* L. Simon, _Introduction to Geometric Measure Theory_, Chapter 6, §2 (currents and their mass).
 -/
 
 public section
@@ -37,8 +40,8 @@ local notation "Test" => 𝓓^{n}(Ω, F)
 
 variable {p q : E → Seminorm ℝ F} {U : Set E}
 
-/-- If the `q`-comass is at most `c` times the `p`-comass, the mass dual to `p` is at most
-`c` times the mass dual to `q`. -/
+/-- If the {lean}`q`-comass is at most {lean}`c` times the {lean}`p`-comass, the mass dual to
+{lean}`p` is at most {lean}`c` times the mass dual to {lean}`q`. -/
 theorem localMassWithComass_le_mul [NormedSpace ℝ V]
     {𝓕 : Type*} [FunLike 𝓕 Test V] [LinearMapClass 𝓕 ℝ Test V]
     {c : ℝ≥0} (hc : 0 < c) (L : 𝓕)

@@ -15,6 +15,9 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import TauCeti.Order.Interval.Set.OrdConnected
 import TauCeti.Order.Interval.Set.Piecewise
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convex height sequences
@@ -24,23 +27,21 @@ outside it. Convexity means that its real increments on consecutive finite
 heights are nondecreasing. The finite domain may be empty, a singleton, a bounded
 interval, or a half-line; infinity never supplies a genuine edge slope.
 
-This file proves supporting-line and chord inequalities, including existence of
-affine minorants through finite heights and separation at infinite heights. It
-recovers heights from an anchor and consecutive increments, and characterises convexity by second
-differences. In particular a real sequence with nonnegative second differences on `[0, k]` lies
-below its chord from `0` to `k` (`TauCeti.natCast_mul_le_of_two_mul_le_add`). A sequence is
-admissible when it has a real affine lower bound,
-which is equivalent to having a convex minorant; a pointwise minimum is admissible exactly when
-both sequences are. Convexity and admissibility are
-invariant under adding a real affine function, that is, under height translation
-and shear, under scaling the heights by a nonnegative real factor, and under translating the
-indices. Reflecting the indices in `N` preserves
-convexity; it discards the heights beyond `N`. These results provide the discrete
-geometry used to construct lower convex envelopes without any coefficient data.
+This file proves supporting-line and chord inequalities, including existence of affine minorants
+through finite heights and separation at infinite heights. It recovers heights from an anchor and
+consecutive increments, and characterises convexity by second differences. In particular a real
+sequence with nonnegative second differences on $`[0, k]` lies below its chord from $`0` to $`k`
+({forward}`TauCeti.natCast_mul_le_of_two_mul_le_add`). A sequence is admissible when it has a real
+affine lower bound, which is equivalent to having a convex minorant; a pointwise minimum is
+admissible exactly when both sequences are. Convexity and admissibility are invariant under adding a
+real affine function, that is, under height translation and shear, under scaling the heights by a
+nonnegative real factor, and under translating the indices. Reflecting the indices in $`N` preserves
+convexity; it discards the heights beyond $`N`. These results provide the discrete geometry used to
+construct lower convex envelopes without any coefficient data.
 
 The supporting-line and chord arguments are adapted from William Coram's
-`PhD/TauCeti/Code/NewtonPolygons/ConvexSeq.lean` at revision
-`eefb3d91f34b27d0bc7822140fa85fecae029884`,
+PhD/TauCeti/Code/NewtonPolygons/ConvexSeq.lean at revision
+eefb3d91f34b27d0bc7822140fa85fecae029884,
 using real increments on finite edges rather than extended-valued slope sentinels.
 -/
 
@@ -60,13 +61,13 @@ def finiteEdges (h : ℕ → WithTop ℝ) : Set ℕ :=
     n ∈ finiteEdges h ↔ h n ≠ ⊤ ∧ h (n + 1) ≠ ⊤ := Iff.rfl
 
 /-- The real increment between consecutive heights. This quantity is used as an
-edge slope only when both `h n` and `h (n + 1)` are finite. The default value used
+edge slope only when both {lean}`h n` and {lean}`h (n + 1)` are finite. The default value used
 at infinity has no geometric meaning. -/
 noncomputable def unitSlope (h : ℕ → WithTop ℝ) (n : ℕ) : ℝ :=
   (h (n + 1)).untop₀ - (h n).untop₀
 
 /-- The increment is the difference of the real endpoint heights, with zero
-used for an infinite endpoint. Use it geometrically only on `finiteEdges h`. -/
+used for an infinite endpoint. Use it geometrically only on {lean}`finiteEdges h`. -/
 theorem unitSlope_def (h : ℕ → WithTop ℝ) (n : ℕ) :
     unitSlope h n = (h (n + 1)).untop₀ - (h n).untop₀ := (rfl)
 
@@ -179,7 +180,7 @@ theorem IsAdmissible.mono {a b : ℕ → WithTop ℝ} (hb : IsAdmissible b) (hba
   let ⟨c, m, hcm⟩ := hb
   ⟨c, m, fun n => (hcm n).trans (hba n)⟩
 
-/-- The pointwise minimum of two admissible sequences is admissible: on `ℕ`, the smaller
+/-- The pointwise minimum of two admissible sequences is admissible: on $`\mathbb{N}`, the smaller
 intercept and the smaller slope give a common real affine lower bound. -/
 theorem IsAdmissible.inf {a b : ℕ → WithTop ℝ} (ha : IsAdmissible a) (hb : IsAdmissible b) :
     IsAdmissible (a ⊓ b) := by
@@ -219,9 +220,10 @@ theorem ne_top_of_le_of_le {i j k : ℕ} (hi : h i ≠ ⊤) (hk : h k ≠ ⊤)
     (hij : i ≤ j) (hjk : j ≤ k) : h j ≠ ⊤ :=
   hh.ordConnected.out hi hk ⟨hij, hjk⟩
 
-/-- Every later secant is bounded below by the slope of an edge `m, m + 1` that precedes it.
-Finiteness at `i` follows from that at `m` and `j`, and the edge is finite when `i < j`. For
-`i = j` the inequality is the trivial `0 ≤ 0`, with no finiteness of `h (m + 1)` needed. -/
+/-- Every later secant is bounded below by the slope of an edge $`m, m + 1` that precedes it.
+Finiteness at {lean}`i` follows from that at {lean}`m` and {lean}`j`, and the edge is finite when
+$`i < j`. For $`i = j` the inequality is the trivial $`0 \le 0`, with no finiteness of
+{lean}`h (m + 1)` needed. -/
 theorem mul_slope_le_sub {i j m : ℕ} (hj : h j ≠ ⊤)
     (hm : h m ≠ ⊤) (hij : i ≤ j) (hmi : m ≤ i) :
     ((j - i : ℕ) : ℝ) * unitSlope h m ≤ (h j).untop₀ - (h i).untop₀ := by
@@ -240,9 +242,9 @@ theorem mul_slope_le_sub {i j m : ℕ} (hj : h j ≠ ⊤)
   rw [sum_Ico_sub (fun n => (h n).untop₀) hlt.le] at hs
   simpa only [sum_const, Nat.card_Ico, nsmul_eq_mul, unitSlope] using hs
 
-/-- Every earlier secant is bounded above by the slope of an edge `m, m + 1` that follows its
-last edge. The edge is finite when `i < j`, and for `i = j` the inequality is the trivial
-`0 ≤ 0`. -/
+/-- Every earlier secant is bounded above by the slope of an edge $`m, m + 1` that follows its
+last edge. The edge is finite when $`i < j`, and for $`i = j` the inequality is the trivial
+$`0 \le 0`. -/
 theorem sub_le_mul_slope {i j m : ℕ} (hi : h i ≠ ⊤) (hm' : h (m + 1) ≠ ⊤)
     (hij : i ≤ j) (hjm : j ≤ m + 1) :
     (h j).untop₀ - (h i).untop₀ ≤ ((j - i : ℕ) : ℝ) * unitSlope h m := by
@@ -319,8 +321,8 @@ theorem eq_affine_of_affine_le {i j k : ℕ} {c m : ℝ} (hi : h i = ((c + m * i
   linarith
 
 /-- Moving two indices one step towards each other does not increase the sum of their
-heights: for `i ≤ k`, the inner pair `i + 1, k + 1` has sum at most that of the outer pair
-`i, k + 2`. If either outer height is infinite, the bound is trivial. -/
+heights: for $`i \le k`, the inner pair $`i + 1, k + 1` has sum at most that of the outer pair
+$`i, k + 2`. If either outer height is infinite, the bound is trivial. -/
 theorem succ_add_succ_le_add {i k : ℕ} (hik : i ≤ k) :
     h (i + 1) + h (k + 1) ≤ h i + h (k + 2) := by
   by_cases hi : h i = ⊤
@@ -480,9 +482,10 @@ theorem update_of_le {n : ℕ} {y : ℝ}
 
 end IsConvexSeq
 
-/-- A real sequence which is midpoint convex on `[0, k]`, `2 d j ≤ d (j - 1) + d (j + 1)` for
-`0 < j < k`, satisfies the chord inequality from `0` to `k`: `k d j ≤ (k - j) d 0 + j d k` for
-`j ≤ k`. This is `TauCeti.IsConvexSeq.chord_inequality` for the restriction of `d` to `[0, k]`. -/
+/-- A real sequence which is midpoint convex on $`[0, k]`, $`2 d j \le d (j - 1) + d (j + 1)` for
+$`0 < j < k`, satisfies the chord inequality from $`0` to {lean}`k`:
+$`k d j \le (k - j) d 0 + j d k` for $`j \le k`. This is
+{name}`TauCeti.IsConvexSeq.chord_inequality` for the restriction of {lean}`d` to $`[0, k]`. -/
 theorem natCast_mul_le_of_two_mul_le_add {d : ℕ → ℝ} {k : ℕ}
     (h : ∀ j, 0 < j → j < k → 2 * d j ≤ d (j - 1) + d (j + 1)) {j : ℕ} (hj : j ≤ k) :
     (k : ℝ) * d j ≤ (k - j) * d 0 + j * d k := by
@@ -587,7 +590,7 @@ theorem exists_convexSeq_le_iff {a : ℕ → WithTop ℝ} :
   · rintro ⟨c, m, hcm⟩
     exact ⟨_, isConvexSeq_affine c m, hcm⟩
 
-/-! ### Changes of height scale -/
+/-! ## Changes of height scale -/
 
 section HeightScale
 
@@ -634,15 +637,15 @@ end HeightScale
 
 /-! ### Affine covariance -/
 
-/-- Adding the affine function with parameters `-c` and `-m` undoes adding the one with
-parameters `c` and `m`. -/
+/-- Adding the affine function with parameters $`-c` and $`-m` undoes adding the one with
+parameters {lean}`c` and {lean}`m`. -/
 theorem _root_.WithTop.add_affine_add_neg_affine (u : WithTop ℝ) (c m : ℝ) (n : ℕ) :
     u + ((c + m * n : ℝ) : WithTop ℝ) + ((-c + -m * n : ℝ) : WithTop ℝ) = u := by
   rw [show -c + -m * n = -(c + m * n) by ring, WithTop.LinearOrderedAddCommGroup.coe_neg]
   exact LinearOrderedAddCommGroupWithTop.add_neg_cancel_right_of_ne_top WithTop.coe_ne_top _
 
-/-- Adding a real affine function preserves convexity. With `m = 0` this is a height
-translation; with `c = 0` it is a shear. -/
+/-- Adding a real affine function preserves convexity. With $`m = 0` this is a height
+translation; with $`c = 0` it is a shear. -/
 theorem IsConvexSeq.add_affine {h : ℕ → WithTop ℝ} (hh : IsConvexSeq h) (c m : ℝ) :
     IsConvexSeq fun n => h n + ((c + m * n : ℝ) : WithTop ℝ) := by
   have key : ∀ n, h n ≠ ⊤ →
@@ -660,7 +663,7 @@ theorem IsConvexSeq.add_affine {h : ℕ → WithTop ℝ} (hh : IsConvexSeq h) (c
   linarith
 
 /-- Adding a real affine function does not change convexity. The affine function is written
-with its coercions pushed outward, which is the `simp` normal form. -/
+with its coercions pushed outward, which is the {tactic}`simp` normal form. -/
 @[simp]
 theorem isConvexSeq_add_affine_iff {h : ℕ → WithTop ℝ} (c m : ℝ) :
     (IsConvexSeq fun n => h n + ((c : WithTop ℝ) + m * n)) ↔ IsConvexSeq h := by
@@ -680,7 +683,7 @@ theorem IsAdmissible.add_affine {a : ℕ → WithTop ℝ} (ha : IsAdmissible a) 
     _ ≤ a n + ((c + m * n : ℝ) : WithTop ℝ) := add_le_add_left (hcm n) _
 
 /-- Adding a real affine function does not change admissibility. The affine function is
-written with its coercions pushed outward, which is the `simp` normal form. -/
+written with its coercions pushed outward, which is the {tactic}`simp` normal form. -/
 @[simp]
 theorem isAdmissible_add_affine_iff {a : ℕ → WithTop ℝ} (c m : ℝ) :
     (IsAdmissible fun n => a n + ((c : WithTop ℝ) + m * n)) ↔ IsAdmissible a := by
@@ -694,8 +697,8 @@ theorem finiteEdges_add_affine (h : ℕ → WithTop ℝ) (c m : ℝ) :
   ext n
   simp only [mem_finiteEdges, ne_eq, WithTop.add_eq_top, WithTop.coe_ne_top, or_false]
 
-/-- Adding the real affine function with slope `m` adds `m` to the slope of every finite unit
-edge. -/
+/-- Adding the real affine function with slope {lean}`m` adds {lean}`m` to the slope of every finite
+unit edge. -/
 theorem unitSlope_add_affine {h : ℕ → WithTop ℝ} {n : ℕ} (hn : n ∈ finiteEdges h) (c m : ℝ) :
     unitSlope (fun n => h n + ((c + m * n : ℝ) : WithTop ℝ)) n = unitSlope h n + m := by
   simp only [unitSlope_def, WithTop.untop₀_add hn.1 WithTop.coe_ne_top,
@@ -727,7 +730,7 @@ theorem IsAdmissible.map_mul {a : ℕ → WithTop ℝ} (ha : IsAdmissible a) {c 
 
 /-! ### Translation of indices -/
 
-/-- Dropping the first `k` heights preserves convexity. -/
+/-- Dropping the first {lean}`k` heights preserves convexity. -/
 theorem IsConvexSeq.comp_add_right {h : ℕ → WithTop ℝ} (hh : IsConvexSeq h) (k : ℕ) :
     IsConvexSeq fun n => h (n + k) := by
   refine isConvexSeq_iff_two_mul_le.mpr ⟨⟨fun i hi j hj l hl => ?_⟩, fun n hn hn₂ => ?_⟩
@@ -738,7 +741,7 @@ theorem IsConvexSeq.comp_add_right {h : ℕ → WithTop ℝ} (hh : IsConvexSeq h
     rw [e₁, e₂]
     exact (isConvexSeq_iff_two_mul_le.mp hh).2 (n + k) hn hn₂
 
-/-- Shifting heights `k` places to the right, with infinite heights at the first `k`
+/-- Shifting heights {lean}`k` places to the right, with infinite heights at the first {lean}`k`
 indices, does not change convexity. -/
 theorem isConvexSeq_shift_iff {h : ℕ → WithTop ℝ} (k : ℕ) :
     (IsConvexSeq fun n => if k ≤ n then h (n - k) else ⊤) ↔ IsConvexSeq h := by
@@ -758,7 +761,7 @@ theorem isConvexSeq_shift_iff {h : ℕ → WithTop ℝ} (k : ℕ) :
     simpa [hkn, show k ≤ n + 1 by omega, show k ≤ n + 2 by omega, e₁, e₂] using
       (isConvexSeq_iff_two_mul_le.mp hh).2 (n - k) hn hn₂
 
-/-- Shifting a sequence `k` places to the right, with infinite heights at the first `k`
+/-- Shifting a sequence {lean}`k` places to the right, with infinite heights at the first {lean}`k`
 indices, does not change admissibility. -/
 theorem isAdmissible_shift_iff {a : ℕ → WithTop ℝ} (k : ℕ) :
     IsAdmissible (fun n => if k ≤ n then a (n - k) else ⊤) ↔ IsAdmissible a := by
@@ -770,8 +773,8 @@ theorem isAdmissible_shift_iff {a : ℕ → WithTop ℝ} (k : ℕ) :
     split_ifs
     exacts [hga _, le_rfl]
 
-/-- Shifting heights `k` places to the right, with infinite heights at the first `k` indices,
-shifts the finite unit edges `k` places to the right. -/
+/-- Shifting heights {lean}`k` places to the right, with infinite heights at the first {lean}`k`
+indices, shifts the finite unit edges {lean}`k` places to the right. -/
 theorem finiteEdges_shift (h : ℕ → WithTop ℝ) (k : ℕ) :
     finiteEdges (fun n => if k ≤ n then h (n - k) else ⊤) = (· + k) '' finiteEdges h := by
   ext n
@@ -787,8 +790,8 @@ theorem finiteEdges_shift (h : ℕ → WithTop ℝ) (k : ℕ) :
     simpa [show m + k + 1 - k = m + 1 by omega, show k ≤ m + k + 1 by omega] using
       And.intro h₀ h₁
 
-/-- Shifting heights `k` places to the right, with infinite heights at the first `k` indices,
-moves every unit slope `k` places to the right. -/
+/-- Shifting heights {lean}`k` places to the right, with infinite heights at the first {lean}`k`
+indices, moves every unit slope {lean}`k` places to the right. -/
 @[simp]
 theorem unitSlope_shift (h : ℕ → WithTop ℝ) (k n : ℕ) :
     unitSlope (fun n => if k ≤ n then h (n - k) else ⊤) (n + k) = unitSlope h n := by
@@ -796,8 +799,8 @@ theorem unitSlope_shift (h : ℕ → WithTop ℝ) (k n : ℕ) :
 
 /-! ### Reflection of indices -/
 
-/-- Reflecting heights in `N`, with infinite heights beyond `N`, preserves convexity. The heights
-of `h` beyond `N` are discarded. -/
+/-- Reflecting heights in {lean}`N`, with infinite heights beyond {lean}`N`, preserves convexity.
+The heights of {lean}`h` beyond {lean}`N` are discarded. -/
 theorem IsConvexSeq.reflect {h : ℕ → WithTop ℝ} (hh : IsConvexSeq h) (N : ℕ) :
     IsConvexSeq fun n => if n ≤ N then h (N - n) else ⊤ := by
   have hmem {n : ℕ} : (if n ≤ N then h (N - n) else ⊤) ≠ ⊤ ↔ n ≤ N ∧ h (N - n) ≠ ⊤ := by
@@ -816,9 +819,9 @@ theorem IsConvexSeq.reflect {h : ℕ → WithTop ℝ} (hh : IsConvexSeq h) (N : 
     simp only [show n ≤ N by omega, show n + 1 ≤ N by omega, hn₂N, ite_true, e₀, e₁]
     linarith
 
-/-- Reflecting heights in `N`, with infinite heights beyond `N`, reverses the finite unit edges
-ending at most at `N`: the edge `[m, m + 1]` moves to `[N - 1 - m, N - m]`. The edges of `h`
-beyond `N` are discarded. -/
+/-- Reflecting heights in {lean}`N`, with infinite heights beyond {lean}`N`, reverses the finite
+unit edges ending at most at {lean}`N`: the edge $`[m, m + 1]` moves to $`[N - 1 - m, N - m]`. The
+edges of {lean}`h` beyond {lean}`N` are discarded. -/
 theorem finiteEdges_reflect (h : ℕ → WithTop ℝ) (N : ℕ) :
     finiteEdges (fun n => if n ≤ N then h (N - n) else ⊤) =
       (N - 1 - ·) '' (finiteEdges h ∩ Set.Iio N) := by
@@ -837,7 +840,7 @@ theorem finiteEdges_reflect (h : ℕ → WithTop ℝ) (N : ℕ) :
       show N - (N - 1 - m) = m + 1 by omega, show N - (N - 1 - m + 1) = m by omega]
     exact ⟨h₁, h₀⟩
 
-/-- Reflecting heights in `N` negates the unit slopes and reverses their order. -/
+/-- Reflecting heights in {lean}`N` negates the unit slopes and reverses their order. -/
 @[simp]
 theorem unitSlope_reflect (h : ℕ → WithTop ℝ) {N n : ℕ} (hn : n < N) :
     unitSlope (fun n => if n ≤ N then h (N - n) else ⊤) n = -unitSlope h (N - 1 - n) := by

@@ -18,85 +18,94 @@ import Mathlib.Analysis.LocallyConvex.Separation
 import Mathlib.Analysis.Normed.Affine.AddTorsorBases
 import TauCeti.Analysis.Convex.Intrinsic
 import TauCeti.Topology.Algebra.Affine.Span
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Separation of points from open convex sets and supporting hyperplanes
 
-In a real Hilbert space, a point outside a nonempty open convex set `W` is strictly separated from
-`W` by a continuous linear functional (`geometric_hahn_banach_open_point`). By the Riesz
-representation, such a functional is a positive multiple of the height `x ↦ ⟪u, x⟫` along a unit
-vector `u`. Hence a point which, along every unit vector, is at most as high as some point of `W`
-lies in `W`.
+In a real Hilbert space, a point outside a nonempty open convex set $`W` is strictly separated from
+$`W` by a continuous linear functional ({name}`geometric_hahn_banach_open_point`). By the Riesz
+representation, such a functional is a positive multiple of the height
+$`x \mapsto \langle u, x\rangle` along a unit vector $`u`. Hence a point which, along every unit
+vector, is at most as high as some point of $`W` lies in $`W`.
 
-In finite dimension, every point `x ∉ interior C` outside the interior of a nonempty convex set
-`C` admits a hyperplane through `x` with `C` on one side
-(`Convex.exists_ne_zero_forall_closure_inner_sub_nonpos`); at a frontier point this is a
-supporting hyperplane (Rockafellar's Theorem 11.6). When `interior C` is nonempty this comes from
-separating `x` from `interior C`, and when `interior C` is empty `affineSpan ℝ C` is a proper
+In finite dimension, every point $`x \notin \operatorname{interior}(C)` outside the interior of a
+nonempty convex set $`C` admits a hyperplane through $`x` with $`C` on one side
+({forward}`Convex.exists_ne_zero_forall_closure_inner_sub_nonpos`); at a frontier point this is a
+supporting hyperplane (Rockafellar's Theorem 11.6). When $`\operatorname{interior}(C)` is nonempty
+this comes from separating $`x` from $`\operatorname{interior}(C)`, and when
+$`\operatorname{interior}(C)` is empty $`\operatorname{affineSpan}(\mathbb{R}, C)` is a proper
 closed affine subspace whose orthogonal complement supplies a nonzero normal, along which every
-point of `closure C` has the same height. The same holds with a nonzero continuous linear
-functional in place of a nonzero normal in any finite-dimensional real Hausdorff topological
-vector space (`Convex.exists_strongDual_ne_zero_forall_le_of_notMem_interior`), by a Euclidean
-model.
+point of $`\operatorname{closure}(C)` has the same height. The same holds with a nonzero continuous
+linear functional in place of a nonzero normal in any finite-dimensional real Hausdorff topological
+vector space ({forward}`Convex.exists_strongDual_ne_zero_forall_le_of_notMem_interior`), by a
+Euclidean model.
 
-A point `x` outside the intrinsic interior of a nonempty convex set `C` even admits a
-*nontrivial* such hyperplane, one that does not contain `C`: it separates `{x}` and `C` properly
-(`Convex.exists_forall_inner_le_and_exists_inner_lt_of_notMem_intrinsicInterior`; Rockafellar's
-Theorem 11.3 for `{x}` and `C`, and his Theorem 11.6, a nontrivial supporting hyperplane, for
-`x ∈ C`). A point outside `closure C` is strictly separated from `closure C`. For `x ∈ closure C`,
-inside the direction `V` of the affine span of `C`, the translate `C - x` is a convex set with `0`
-on its frontier, so the previous result gives a nonzero normal `y ∈ V`; a normal in `V` which is
-constant on `C` would be orthogonal to all of `V`, hence zero. The same holds with continuous
-linear functionals in place of inner products in any finite-dimensional real Hausdorff
-topological vector space
-(`Convex.exists_strongDual_forall_le_and_exists_lt_of_notMem_intrinsicInterior`), by a Euclidean
-model.
-Such a functional cuts out a proper exposed face of `C` through a point `x ∈ C`, which is how
-relative-frontier points reduce the dimension in the Minkowski–Carathéodory theorem.
+A point $`x` outside the intrinsic interior of a nonempty convex set $`C` even admits a _nontrivial_
+such hyperplane, one that does not contain $`C`: it separates $`\{x\}` and $`C` properly
+({forward}`Convex.exists_forall_inner_le_and_exists_inner_lt_of_notMem_intrinsicInterior`;
+Rockafellar's Theorem 11.3 for $`\{x\}` and $`C`, and his Theorem 11.6, a nontrivial supporting
+hyperplane, for $`x \in C`). A point outside $`\operatorname{closure}(C)` is strictly separated from
+$`\operatorname{closure}(C)`. For $`x \in \operatorname{closure}(C)`, inside the direction $`V` of
+the affine span of $`C`, the translate $`C - x` is a convex set with $`0` on its frontier, so the
+previous result gives a nonzero normal $`y \in V`; a normal in $`V` which is constant on $`C` would
+be orthogonal to all of $`V`, hence zero. The same holds with continuous linear functionals in place
+of inner products in any finite-dimensional real Hausdorff topological vector space
+({forward}`Convex.exists_strongDual_forall_le_and_exists_lt_of_notMem_intrinsicInterior`), by a
+Euclidean model. Such a functional cuts out a proper exposed face of $`C` through a point
+$`x \in C`, which is how relative-frontier points reduce the dimension in the Minkowski–Carathéodory
+theorem.
 
 ## Main results
 
-* `Convex.subset_of_forall_exists_inner_le`: if along every unit vector each point of a set `U` is
-  at most as high as some point of a nonempty open convex set `W`, then `U` is contained in `W`.
-* `Convex.exists_ne_zero_forall_closure_inner_sub_nonpos`: at every point `x` outside the interior
-  of a nonempty convex set `C` in a finite-dimensional real inner product space, there is a nonzero
-  vector `y` with `⟪z - x, y⟫ ≤ 0` for all `z ∈ closure C`.
-* `Convex.exists_forall_inner_le_and_exists_inner_lt_of_notMem_intrinsicInterior`: at every point
-  `x` outside the intrinsic interior of a nonempty convex set `C` in a finite-dimensional real
-  inner product space, there is a `y` with `⟪c, y⟫ ≤ ⟪x, y⟫` for all `c ∈ C`, strictly for some
-  `c ∈ C`.
-* `Convex.exists_strongDual_forall_le_and_exists_lt_of_notMem_intrinsicInterior`: the same with a
-  continuous linear functional, in a finite-dimensional real Hausdorff topological vector space.
-* `Convex.exists_strongDual_ne_zero_forall_le_of_notMem_interior`: at every point `x` outside the
-  interior of a nonempty convex set `C` in a finite-dimensional real Hausdorff topological vector
-  space, some nonzero continuous linear functional `l` has `l c ≤ l x` for all `c ∈ C`.
-* `TauCeti.exists_finset_subset_forall_exists_mul_norm_le_inner_sub`: finitely many points of a
-  set `A` in a finite-dimensional real inner product space surround an interior point `t` of the
-  convex hull of `A` uniformly: in every direction `η` one of them lies at height at least
-  `κ * ‖η‖` above `t`, for a fixed `κ > 0`.
-* `Convex.exists_nonneg_weights_of_forall_exists_nonneg`: a theorem of the alternative
-  (Fan–Glicksberg–Hoffman). If a nonempty convex set of vectors `κ → ℝ`, `κ` finite, contains no
-  vector with all coordinates negative, then nonnegative weights, not all zero, have nonnegative
-  weighted sum on the set.
-* `Convex.exists_pos_weights_of_isUpperSet`: a closed convex upper set of vectors `ι → ℝ`, `ι`
-  finite, that is bounded below is strictly separated from each point outside it by a functional
-  with positive coefficients.
+* {forward}`Convex.subset_of_forall_exists_inner_le`: if along every unit vector each point of a set
+  $`U` is at most as high as some point of a nonempty open convex set $`W`, then $`U` is contained
+  in $`W`.
+* {forward}`Convex.exists_ne_zero_forall_closure_inner_sub_nonpos`: at every point $`x` outside the
+  interior of a nonempty convex set $`C` in a finite-dimensional real inner product space, there is
+  a nonzero vector $`y` with $`\langle z - x, y\rangle \le 0` for all
+  $`z \in \operatorname{closure}(C)`.
+* {forward}`Convex.exists_forall_inner_le_and_exists_inner_lt_of_notMem_intrinsicInterior`: at every
+  point $`x` outside the intrinsic interior of a nonempty convex set $`C` in a finite-dimensional
+  real inner product space, there is a $`y` with $`\langle c, y\rangle \le \langle x, y\rangle` for
+  all $`c \in C`, strictly for some $`c \in C`.
+* {forward}`Convex.exists_strongDual_forall_le_and_exists_lt_of_notMem_intrinsicInterior`: the same
+  with a continuous linear functional, in a finite-dimensional real Hausdorff topological vector
+  space.
+* {forward}`Convex.exists_strongDual_ne_zero_forall_le_of_notMem_interior`: at every point $`x`
+  outside the interior of a nonempty convex set $`C` in a finite-dimensional real Hausdorff
+  topological vector space, some nonzero continuous linear functional $`l` has $`l c \le l x` for
+  all $`c \in C`.
+* {forward}`TauCeti.exists_finset_subset_forall_exists_mul_norm_le_inner_sub`: finitely many points
+  of a set $`A` in a finite-dimensional real inner product space surround an interior point $`t` of
+  the convex hull of $`A` uniformly: in every direction $`\eta` one of them lies at height at least
+  $`\kappa \cdot \|\eta\|` above $`t`, for a fixed $`\kappa > 0`.
+* {forward}`Convex.exists_nonneg_weights_of_forall_exists_nonneg`: a theorem of the alternative
+  (Fan–Glicksberg–Hoffman). If a nonempty convex set of vectors $`\kappa \to \mathbb{R}`, $`\kappa`
+  finite, contains no vector with all coordinates negative, then nonnegative weights, not all zero,
+  have nonnegative weighted sum on the set.
+* {forward}`Convex.exists_pos_weights_of_isUpperSet`: a closed convex upper set of vectors
+  $`\iota \to \mathbb{R}`, $`\iota` finite, that is bounded below is strictly separated from each
+  point outside it by a functional with positive coefficients.
 
 ## References
 
-* R. T. Rockafellar, *Convex Analysis*, Princeton Mathematical Series 28, 1970, Theorems 11.3
+* R. T. Rockafellar, _Convex Analysis_, Princeton Mathematical Series 28, 1970, Theorems 11.3
   and 11.6.
 * J. M. Borwein and J. D. Vanderwerff, *Convex Functions: Constructions, Characterizations and
   Counterexamples*, Cambridge University Press, 2010, Theorem 2.4.7.
-* K. Fan, I. Glicksberg and A. J. Hoffman, *Systems of inequalities involving convex functions*,
-  Proc. Amer. Math. Soc. **8** (1957), 617–622.
+* K. Fan, I. Glicksberg and A. J. Hoffman, _Systems of inequalities involving convex functions_,
+  Proc. Amer. Math. Soc. *8* (1957), 617–622.
 
-`TauCeti.exists_finset_subset_forall_exists_mul_norm_le_inner_sub` is adapted from
-`CKSD/Inference/ExponentialFamilyMLE.lean` in the lean-CKSD project,
+{forward}`TauCeti.exists_finset_subset_forall_exists_mul_norm_le_inner_sub` is adapted from the file
+CKSD/Inference/ExponentialFamilyMLE.lean in the lean-CKSD project,
 https://github.com/bjbraams/lean-CKSD.
-`Convex.exists_nonneg_weights_of_forall_exists_nonneg` is adapted from the separation step
-(`exists_nonneg_separator`) of `CKMA/Analysis/Convex/Duality/KKT.lean` of B. Braams, `lean-CKMA`
-(<https://github.com/bjbraams/lean-CKMA>).
+{forward}`Convex.exists_nonneg_weights_of_forall_exists_nonneg` is adapted from the separation step
+(the source's nonnegative-separator lemma) of the file CKMA/Analysis/Convex/Duality/KKT.lean of B.
+Braams, [lean-CKMA](https://github.com/bjbraams/lean-CKMA)
+({url}`https://github.com/bjbraams/lean-CKMA`).
 -/
 
 public section
@@ -104,10 +113,11 @@ public section
 open Set
 open scoped RealInnerProductSpace
 
-/-- **Containment in an open convex set from directional heights.** If along every unit vector `u`
-each point `x ∈ U` is at most as high as some point `a` of a nonempty open convex set `W`, that
-is `⟪u, x⟫ ≤ ⟪u, a⟫`, then `U ⊆ W`: a point outside `W` is strictly separated from it by a
-continuous linear functional, which is a positive multiple of the height along a unit vector. -/
+/-- *Containment in an open convex set from directional heights.* If along every unit vector $`u`
+each point $`x \in U` is at most as high as some point {lean}`a` of a nonempty open convex set
+{lean}`W`, that is $`\langle u, x\rangle \le \langle u, a\rangle`, then $`U \subseteq W`: a point
+outside {lean}`W` is strictly separated from it by a continuous linear functional, which is a
+positive multiple of the height along a unit vector. -/
 theorem Convex.subset_of_forall_exists_inner_le {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [CompleteSpace E] {U W : Set E} (hW : Convex ℝ W) (hWo : IsOpen W)
     (hWn : W.Nonempty) (hUW : ∀ u : E, ‖u‖ = 1 → ∀ x ∈ U, ∃ a ∈ W, ⟪u, x⟫ ≤ ⟪u, a⟫) :
@@ -126,12 +136,12 @@ theorem Convex.subset_of_forall_exists_inner_le {E : Type*} [NormedAddCommGroup 
     mul_le_mul_iff_of_pos_left (by simpa using hw), ← hfw, ← hfw] at hax
   exact (hf a ha).not_ge hax
 
-/-- **A hyperplane through a point outside the interior with `C` on one side** (a supporting
-hyperplane at frontier points: Rockafellar, *Convex Analysis*, Theorem 11.6). Let `C` be a
-nonempty convex set in a finite-dimensional real inner product space `E`. At every point
-`x ∉ interior C` there is a nonzero vector `y` such that `⟪z - x, y⟫ ≤ 0` for all `z ∈ closure C`;
-at a frontier point of `C` this is a supporting hyperplane. No nonemptiness of `interior C` is
-required. -/
+/-- *A hyperplane through a point outside the interior with {lean}`C` on one side* (a supporting
+hyperplane at frontier points: Rockafellar, _Convex Analysis_, Theorem 11.6). Let {lean}`C` be a
+nonempty convex set in a finite-dimensional real inner product space {lean}`E`. At every point
+{lean}`x ∉ interior C` there is a nonzero vector $`y` such that $`\langle z - x, y\rangle \le 0` for
+all $`z \in \operatorname{closure}(C)`; at a frontier point of {lean}`C` this is a supporting
+hyperplane. No nonemptiness of {lean}`interior C` is required. -/
 theorem Convex.exists_ne_zero_forall_closure_inner_sub_nonpos {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] {C : Set E} (hC : Convex ℝ C)
     (hCne : C.Nonempty) {x : E} (hx : x ∉ interior C) :
@@ -169,12 +179,13 @@ theorem Convex.exists_ne_zero_forall_closure_inner_sub_nonpos {E : Type*} [Norme
       LinearIsometryEquiv.apply_symm_apply, map_sub, sub_nonpos]
     exact hcl_le z hz
 
-/-- **Proper separation of a point off the relative interior** (Rockafellar, *Convex Analysis*,
-Theorem 11.3 for `{x}` and `C`; a nontrivial supporting hyperplane for `x ∈ C`, Rockafellar,
-Theorem 11.6, and Borwein–Vanderwerff, Theorem 2.4.7). At a point `x` outside the intrinsic
-interior of a nonempty convex set `C` in a finite-dimensional real inner product space, there is a
-vector `y` with `⟪c, y⟫ ≤ ⟪x, y⟫` for all `c ∈ C` and `⟪c, y⟫ < ⟪x, y⟫` for some `c ∈ C`: the
-hyperplane through `x` with normal `y` has `C` on one side and does not contain `C`. -/
+/-- *Proper separation of a point off the relative interior* (Rockafellar, _Convex Analysis_,
+Theorem 11.3 for $`\{x\}` and {lean}`C`; a nontrivial supporting hyperplane for $`x \in C`,
+Rockafellar, Theorem 11.6, and Borwein–Vanderwerff, Theorem 2.4.7). At a point {lean}`x` outside the
+intrinsic interior of a nonempty convex set {lean}`C` in a finite-dimensional real inner product
+space, there is a vector $`y` with $`\langle c, y\rangle \le \langle x, y\rangle` for all $`c \in C`
+and $`\langle c, y\rangle < \langle x, y\rangle` for some $`c \in C`: the hyperplane through
+{lean}`x` with normal $`y` has {lean}`C` on one side and does not contain {lean}`C`. -/
 theorem Convex.exists_forall_inner_le_and_exists_inner_lt_of_notMem_intrinsicInterior {E : Type*}
     [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] {C : Set E}
     (hC : Convex ℝ C) (hCne : C.Nonempty) {x : E} (hxi : x ∉ intrinsicInterior ℝ C) :
@@ -218,10 +229,10 @@ theorem Convex.exists_forall_inner_le_and_exists_inner_lt_of_notMem_intrinsicInt
     vectorSpan_eq_span_vsub_set_right ℝ hc₀ ▸ direction_affineSpan ℝ C ▸ w.property
   exact hw0 (Subtype.ext (inner_self_eq_zero.1 (hker hwV)))
 
-/-- **Proper separation of a point off the relative interior, by a continuous linear
-functional.** At a point `x` outside the intrinsic interior of a nonempty convex set `C` in a
-finite-dimensional real Hausdorff topological vector space, some continuous linear functional `l`
-has `l c ≤ l x` for all `c ∈ C` and `l c < l x` for some `c ∈ C`. -/
+/-- *Proper separation of a point off the relative interior, by a continuous linear functional.* At
+a point {lean}`x` outside the intrinsic interior of a nonempty convex set {lean}`C` in a
+finite-dimensional real Hausdorff topological vector space, some continuous linear functional $`l`
+has $`l c \le l x` for all $`c \in C` and $`l(c) < l(x)` for some $`c \in C`. -/
 theorem Convex.exists_strongDual_forall_le_and_exists_lt_of_notMem_intrinsicInterior {V : Type*}
     [AddCommGroup V] [Module ℝ V] [TopologicalSpace V] [IsTopologicalAddGroup V]
     [ContinuousSMul ℝ V] [T2Space V] [FiniteDimensional ℝ V] {C : Set V}
@@ -241,10 +252,10 @@ theorem Convex.exists_strongDual_forall_le_and_exists_lt_of_notMem_intrinsicInte
   · simpa [real_inner_comm] using hle _ (mem_image_of_mem e hc')
   · simpa [real_inner_comm] using hlt
 
-/-- **A hyperplane through a point off the interior, by a continuous linear functional.** At a
-point `x` outside the interior of a nonempty convex set `C` in a finite-dimensional real Hausdorff
-topological vector space, some nonzero continuous linear functional `l` has `l c ≤ l x` for all
-`c ∈ C`. -/
+/-- *A hyperplane through a point off the interior, by a continuous linear functional.* At a point
+{lean}`x` outside the interior of a nonempty convex set {lean}`C` in a finite-dimensional real
+Hausdorff topological vector space, some nonzero continuous linear functional $`l` has
+$`l c \le l x` for all $`c \in C`. -/
 theorem Convex.exists_strongDual_ne_zero_forall_le_of_notMem_interior {V : Type*}
     [AddCommGroup V] [Module ℝ V] [TopologicalSpace V] [IsTopologicalAddGroup V]
     [ContinuousSMul ℝ V] [T2Space V] [FiniteDimensional ℝ V] {C : Set V}
@@ -266,10 +277,11 @@ theorem Convex.exists_strongDual_ne_zero_forall_le_of_notMem_interior {V : Type*
     simp only [inner_sub_left, sub_nonpos] at this
     simpa [real_inner_comm] using this
 
-/-- **Finitely many points of a set surround an interior point of its convex hull.** If `t` lies
-in the interior of the convex hull of a set `A` in a finite-dimensional real inner product space,
-then there are a finite set `F ⊆ A` and `κ > 0` such that in every direction `η` some `y ∈ F` lies
-at height at least `κ * ‖η‖` above `t`, that is `κ * ‖η‖ ≤ ⟪η, y - t⟫`. -/
+/-- *Finitely many points of a set surround an interior point of its convex hull.* If {lean}`t` lies
+in the interior of the convex hull of a set {lean}`A` in a finite-dimensional real inner product
+space, then there are a finite set $`F \subseteq A` and $`\kappa > 0` such that in every direction
+$`\eta` some $`y \in F` lies at height at least $`\kappa \cdot \|\eta\|` above {lean}`t`, that is
+$`\kappa \cdot \|\eta\| \le \langle \eta, y - t\rangle`. -/
 theorem TauCeti.exists_finset_subset_forall_exists_mul_norm_le_inner_sub {E : Type*}
     [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] {A : Set E} {t : E}
     (ht : t ∈ interior (convexHull ℝ A)) :
@@ -333,10 +345,14 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 /-- A nonempty convex set and a nonempty convex subset of its affine span disjoint from
 its relative interior admit a weak separation by a functional nonconstant on the first set.
 
-Adapted from `Mei/Analysis/Convex/Separation.lean` in
+Adapted from [Mei/Analysis/Convex/Separation.lean][Separation] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
-Original copyright (c) 2026 Mei contributors. Original author: Codex. -/
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0).
+Original copyright (c) 2026 Mei contributors. Original author: Codex.
+
+[Separation]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Analysis/Convex/Separation.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
+-/
 theorem exists_separating_of_disjoint_intrinsicInterior (hP : Convex ℝ P)
     (hQ : Convex ℝ Q) (hneP : P.Nonempty) (hneQ : Q.Nonempty)
     (hPQ : Q ⊆ affineSpan ℝ P) (hdisj : Disjoint (intrinsicInterior ℝ P) Q) :
@@ -396,9 +412,10 @@ theorem exists_separating_of_disjoint_intrinsicInterior (hP : Convex ℝ P)
 
 end Convex
 
-/-- **A theorem of the alternative for convex sets** (Fan–Glicksberg–Hoffman). If a nonempty
-convex set `S` of vectors `κ → ℝ`, with `κ` finite, contains no vector whose coordinates are all
-negative, then some weights `w j ≥ 0`, not all zero, make `∑ j, w j * p j` nonnegative on `S`. -/
+/-- *A theorem of the alternative for convex sets* (Fan–Glicksberg–Hoffman). If a nonempty convex
+set {lean}`S` of vectors $`\kappa \to \mathbb{R}`, with {lean}`κ` finite, contains no vector whose
+coordinates are all negative, then some weights $`w j \ge 0`, not all zero, make
+$`\sum_j w(j) \cdot p(j)` nonnegative on {lean}`S`. -/
 theorem Convex.exists_nonneg_weights_of_forall_exists_nonneg {κ : Type*} [Fintype κ]
     {S : Set (κ → ℝ)} (hS : Convex ℝ S) (hne : S.Nonempty) (hN : ∀ p ∈ S, ∃ j, 0 ≤ p j) :
     ∃ w : κ → ℝ, (∀ j, 0 ≤ w j) ∧ 0 < ∑ j, w j ∧ ∀ p ∈ S, 0 ≤ ∑ j, w j * p j := by
@@ -443,10 +460,10 @@ theorem Convex.exists_nonneg_weights_of_forall_exists_nonneg {κ : Type*} [Finty
     exact lt_irrefl c h
   exact ⟨w, hw, hσ, fun p hp => hc.trans ((hφ p) ▸ hSφ p hp)⟩
 
-/-- **Separation by positive weights.** A closed convex upper set `U` of vectors `ι → ℝ`, with `ι`
-finite, that is bounded below is strictly separated from every point `p ∉ U` by a functional with
-positive coefficients: some weights `w i > 0` and `c` have `∑ i, w i * p i < c ≤ ∑ i, w i * v i`
-for all `v ∈ U`. -/
+/-- *Separation by positive weights.* A closed convex upper set {lean}`U` of vectors
+$`\iota \to \mathbb{R}`, with {lean}`ι` finite, that is bounded below is strictly separated from
+every point $`p \notin U` by a functional with positive coefficients: some weights $`w(i) > 0` and
+$`c` have $`\sum_i w(i) \cdot p(i) < c \le \sum_i w(i) \cdot v(i)` for all $`v \in U`. -/
 theorem Convex.exists_pos_weights_of_isUpperSet {ι : Type*} [Fintype ι] {U : Set (ι → ℝ)}
     (hU : Convex ℝ U) (hUc : IsClosed U) (hUu : IsUpperSet U) (hUb : BddBelow U) {p : ι → ℝ}
     (hp : p ∉ U) :

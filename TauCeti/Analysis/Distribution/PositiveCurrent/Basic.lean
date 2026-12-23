@@ -14,82 +14,93 @@ import TauCeti.Analysis.Distribution.TestFunction.PartitionOfUnity
 import TauCeti.Analysis.Distribution.TestFunction.SmulLeft
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Integral.Bochner.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Positive currents of bidimension `(1,1)` and their weak limits
+# Positive currents of bidimension $`(1,1)` and their weak limits
 
-Let `Ω` be an open subset of a real normed space `E` and `J` a field of almost complex structures
-on `E`, `J x` acting on the tangent space at `x`. A current `T` on test two-forms on `Ω` is
-**positive** for `J` (`Distribution.IsPositiveCurrent J T`) when `T ζ ≥ 0` for every test two-form
-`ζ` that is nonnegative on the complex lines of `J`, `ζ x (v, J x v) ≥ 0` for all `x ∈ Ω` and all
-`v`. The current of integration over a `J`-holomorphic curve is positive, and so is the current
-`ζ ↦ ∫ Θ ∧ ζ` of a field `Θ` of positive `(1,1)`-forms. This file develops the properties of
-positive currents that the passage from approximately positive smooth currents to their weak
-limits uses.
+Let $`\Omega` be an open subset of a real normed space $`E` and $`J` a field of almost complex
+structures on $`E`, $`J(x)` acting on the tangent space at $`x`. A current $`T` on test two-forms on
+$`\Omega` is *positive* for $`J` ({forward}`Distribution.IsPositiveCurrent` applied to $`J` and
+$`T`) when $`T \zeta \ge 0` for every test two-form $`\zeta` that is nonnegative on the complex
+lines of $`J`, $`\zeta(x)(v, J(x)(v)) \ge 0` for all $`x \in \Omega` and all $`v`. The current of
+integration over a $`J`-holomorphic curve is positive, and so is the current
+$`\zeta \mapsto \int \Theta \wedge \zeta` of a field $`\Theta` of positive $`(1,1)`-forms. This file
+develops the properties of positive currents that the passage from approximately positive smooth
+currents to their weak limits uses.
 
-**Weak limits.** Positivity is a closed condition for pointwise convergence on test forms
-(`Distribution.isClosed_setOf_isPositiveCurrent`), so weak cluster points of positive currents are
-positive (`Distribution.IsPositiveCurrent.of_mapClusterPt`).
+*Weak limits.* Positivity is a closed condition for pointwise convergence on test forms
+({forward}`Distribution.isClosed_setOf_isPositiveCurrent`), so weak cluster points of positive
+currents are positive ({forward}`Distribution.IsPositiveCurrent.of_mapClusterPt`).
 
-**Mass control.** A positive current is controlled by its pairing with a taming form. If a test
-two-form `θ` is nonnegative on complex lines over `Ω`, and on a set `U` satisfies
-`θ x (v, J x v) ≥ c₀ ‖v‖²` with `‖J x v‖ ≤ K ‖v‖`, then for every test two-form `φ` supported in
-`U` with `‖φ x‖ ≤ 1` the forms `(K / c₀) θ ± φ` are nonnegative on complex lines, so
-`|T φ| ≤ (K / c₀) T θ`; that is, the local mass of `T` on `U` is at most `(K / c₀) T θ`
-(`Distribution.IsPositiveCurrent.localMass_le`). For a smooth form that tames `J` uniformly on
-compact subsets of `Ω`, multiplying it by cutoffs gives such test forms, and a positive current has
-locally finite mass (`Distribution.IsPositiveCurrent.hasLocallyFiniteMass`): positive currents are
-of order zero.
+*Mass control.* A positive current is controlled by its pairing with a taming form. If a test
+two-form $`\theta` is nonnegative on complex lines over $`\Omega`, and on a set $`U` satisfies
+$`\theta(x)(v, J(x)(v)) \ge c_0 \|v\|^2` with $`\|J x v\| \le K \|v\|`, then for every test two-form
+$`\varphi` supported in $`U` with $`\|\varphi x\| \le 1` the forms $`(K / c_0) \theta \pm \varphi`
+are nonnegative on complex lines, so $`|T \varphi| \le (K / c_0) T \theta`; that is, the local mass
+of $`T` on $`U` is at most $`(K / c_0) T \theta`
+({forward}`Distribution.IsPositiveCurrent.localMass_le`). For a smooth form that tames $`J`
+uniformly on compact subsets of $`\Omega`, multiplying it by cutoffs gives such test forms, and a
+positive current has locally finite mass
+({forward}`Distribution.IsPositiveCurrent.hasLocallyFiniteMass`): positive currents are of order
+zero.
 
-**Approximately positive currents.** On an oriented four-dimensional inner product space, the
-current `[Θ] ζ = ∫ Θ ∧ ζ` of a two-form `Θ` (`Orientation.formCurrent`) pairs with `ζ` through the
-two-vectors representing them: in a positively oriented orthonormal basis,
-`(Θ ∧ ζ)(b) = ⟪ξ_ζ, ⋆ξ_Θ⟫` (`Orientation.wedge_apply_orthonormalBasis_eq_inner`). The two-vector
-`⋆ξ_Θ x` is the pointwise density of the current, and `[Θ]` is positive when it lies in the cone of
-complex lines of `J x` (`TauCeti.AlmostComplexStructure.complexLineCone`). For a test form `ζ`
-nonnegative on complex lines, `⟪ξ_ζ, η⟫ ≥ -‖ξ_ζ‖ dist(η, cone)`
-(`TauCeti.AlmostComplexStructure.neg_mul_infDist_complexLineCone_le_inner`), so `[Θ] ζ` is bounded
-below by `-sup ‖ξ_ζ‖` times the **cone defect** `∫ dist(⋆ξ_Θ, cone(J))` over the support of `ζ`
-(`Distribution.ofReal_neg_formCurrent_apply_le`). Hence a weak cluster point of currents `[Θᵢ]`
-whose cone defect on each compact subset of `Ω` tends to zero is positive
-(`Distribution.isPositiveCurrent_of_mapClusterPt_formCurrent`). No orthogonality of `J` is needed,
-which matters for limits whose structure, such as the normal linearization of an almost complex
-structure along a curve, is not orthogonal for the metric in use. When every `J x` has a
-positively oriented unitary frame, the cone of complex lines is the cone of positive
-`(1,1)`-forms and the Hodge star preserves it, so the cone defect may be measured on `ξ_Θ` itself
-(`Distribution.isPositiveCurrent_of_mapClusterPt_formCurrent_of_positiveCone`). In particular the
-current of a field of positive `(1,1)`-forms is positive
-(`Distribution.isPositiveCurrent_formCurrent_of_mem_positiveCone`).
+*Approximately positive currents.* On an oriented four-dimensional inner product space, the current
+$`[\Theta] \zeta = \int \Theta \wedge \zeta` of a two-form $`\Theta`
+({name}`Orientation.formCurrent`) pairs with $`\zeta` through the two-vectors representing them: in
+a positively oriented orthonormal basis,
+$`(\Theta \wedge \zeta)(b) = \langle \xi_{\zeta}, \star\xi_{\Theta} \rangle`
+({name}`Orientation.wedge_apply_orthonormalBasis_eq_inner`). The two-vector $`\star\xi_{\Theta}(x)`
+is the pointwise density of the current, and $`[\Theta]` is positive when it lies in the cone of
+complex lines of $`J(x)` ({name}`TauCeti.AlmostComplexStructure.complexLineCone`). For a test form
+$`\zeta` nonnegative on complex lines,
+$`\langle \xi_{\zeta}, \eta \rangle \ge -\|\xi_{\zeta}\| \operatorname{dist}(\eta, \operatorname{cone})`
+({name}`TauCeti.AlmostComplexStructure.neg_mul_infDist_complexLineCone_le_inner`), so
+$`[\Theta] \zeta` is bounded below by $`-\sup \|\xi_{\zeta}\|` times the *cone defect*
+$`\int \operatorname{dist}(\star\xi_{\Theta}, \operatorname{cone}(J))` over the support of $`\zeta`
+({forward}`Distribution.ofReal_neg_formCurrent_apply_le`). Hence a weak cluster point of currents
+$`[\Theta_i]` whose cone defect on each compact subset of $`\Omega` tends to zero is positive
+({forward}`Distribution.isPositiveCurrent_of_mapClusterPt_formCurrent`). No orthogonality of $`J` is
+needed, which matters for limits whose structure, such as the normal linearization of an almost
+complex structure along a curve, is not orthogonal for the metric in use. When every $`J(x)` has a
+positively oriented unitary frame, the cone of complex lines is the cone of positive $`(1,1)`-forms
+and the Hodge star preserves it, so the cone defect may be measured on $`\xi_{\Theta}` itself
+({forward}`Distribution.isPositiveCurrent_of_mapClusterPt_formCurrent_of_positiveCone`). In
+particular the current of a field of positive $`(1,1)`-forms is positive
+({forward}`Distribution.isPositiveCurrent_formCurrent_of_mem_positiveCone`).
 
 The cone-defect hypothesis has the form of Taubes's estimate for the cutoff currents of
 large-parameter Seiberg–Witten solutions, whose integrated distance to the positive cone is
-`O(r^(-1/2))` (`TauCeti.SeibergWitten.integral_infDist_positiveCone_le`).
+$`O(r^{-1/2})`
+({name (scope := "TauCeti.Analysis.PDE.SeibergWitten.ConeDefect")}`TauCeti.SeibergWitten.integral_infDist_positiveCone_le`).
 
 ## Main definitions
 
-* `Distribution.IsPositiveCurrent J T`: `T` is nonnegative on the test two-forms that are
-  nonnegative on the complex lines of `J`.
+* {forward}`Distribution.IsPositiveCurrent` applied to $`J` and $`T`: $`T` is nonnegative on the
+  test two-forms that are nonnegative on the complex lines of $`J`.
 
 ## Main results
 
-* `Distribution.isClosed_setOf_isPositiveCurrent`, `Distribution.IsPositiveCurrent.of_mapClusterPt`:
-  positivity passes to weak limits.
-* `Distribution.IsPositiveCurrent.localMass_le`,
-  `Distribution.IsPositiveCurrent.hasLocallyFiniteMass`: mass control by a taming form.
-* `Distribution.ofReal_neg_formCurrent_apply_le`: the current of a form is bounded below on
+* {forward}`Distribution.isClosed_setOf_isPositiveCurrent`,
+  {forward}`Distribution.IsPositiveCurrent.of_mapClusterPt`: positivity passes to weak limits.
+* {forward}`Distribution.IsPositiveCurrent.localMass_le`,
+  {forward}`Distribution.IsPositiveCurrent.hasLocallyFiniteMass`: mass control by a taming form.
+* {forward}`Distribution.ofReal_neg_formCurrent_apply_le`: the current of a form is bounded below on
   test forms nonnegative on complex lines by its cone defect.
-* `Distribution.isPositiveCurrent_of_mapClusterPt_formCurrent`: weak limits of currents of forms
-  with vanishing cone defect are positive.
-* `Distribution.isPositiveCurrent_of_mapClusterPt_formCurrent_of_positiveCone`,
-  `Distribution.isPositiveCurrent_formCurrent_of_mem_positiveCone`: the same for orthogonal `J`,
-  with the cone of positive `(1,1)`-forms.
+* {forward}`Distribution.isPositiveCurrent_of_mapClusterPt_formCurrent`: weak limits of currents of
+  forms with vanishing cone defect are positive.
+* {forward}`Distribution.isPositiveCurrent_of_mapClusterPt_formCurrent_of_positiveCone`,
+  {forward}`Distribution.isPositiveCurrent_formCurrent_of_mem_positiveCone`: the same for orthogonal
+  $`J`, with the cone of positive $`(1,1)`-forms.
 
 ## References
 
-* J.-P. Demailly, *Complex Analytic and Differential Geometry*, Chapter III, §1 (positive forms
+* J.-P. Demailly, _Complex Analytic and Differential Geometry_, Chapter III, §1 (positive forms
   and positive currents, and their order zero).
-* H. Federer, *Geometric Measure Theory*, §4.1.7.
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* H. Federer, _Geometric Measure Theory_, §4.1.7.
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
 -/
 
@@ -109,10 +120,11 @@ section Positive
 variable [NormedSpace ℝ E] {J : E → AlmostComplexStructure E}
 
 variable (J) in
-/-- A current `T` on test two-forms on `Ω` is **positive** for a field `J` of almost complex
-structures when `T ζ ≥ 0` for every test two-form `ζ` that is nonnegative on the complex lines of
-`J`: `ζ x (v, J x v) ≥ 0` for every `x ∈ Ω` and every `v`. These are the positive currents of
-bidimension `(1,1)`; the current of integration over a `J`-holomorphic curve is one. -/
+/-- A current {lean}`T` on test two-forms on {lean}`Ω` is *positive* for a field {lean}`J` of almost
+complex structures when $`T \zeta \ge 0` for every test two-form $`\zeta` that is nonnegative on the
+complex lines of {lean}`J`: $`\zeta(x)(v, J(x)(v)) \ge 0` for every $`x \in \Omega` and every $`v`.
+These are the positive currents of bidimension $`(1,1)`; the current of integration over a
+{lean}`J`-holomorphic curve is one. -/
 def IsPositiveCurrent (T : 𝓓^{n}(Ω, E [⋀^Fin 2]→L[ℝ] ℝ) → ℝ) : Prop :=
   ∀ ζ : 𝓓^{n}(Ω, E [⋀^Fin 2]→L[ℝ] ℝ), (∀ x ∈ Ω, ∀ v, 0 ≤ ζ x ![v, J x v]) → 0 ≤ T ζ
 
@@ -146,7 +158,7 @@ theorem IsPositiveCurrent.smul (hT : IsPositiveCurrent J T) {c : ℝ} (hc : 0 �
   isPositiveCurrent_iff.2 fun _ hζ ↦ mul_nonneg hc (hT.apply_nonneg hζ)
 
 variable (J) in
-/-- **Positivity is a closed condition** for pointwise convergence on test forms, the weak
+/-- *Positivity is a closed condition* for pointwise convergence on test forms, the weak
 topology of currents. -/
 theorem isClosed_setOf_isPositiveCurrent :
     IsClosed {T : 𝓓^{n}(Ω, E [⋀^Fin 2]→L[ℝ] ℝ) → ℝ | IsPositiveCurrent J T} := by
@@ -154,7 +166,7 @@ theorem isClosed_setOf_isPositiveCurrent :
   exact isClosed_iInter fun ζ ↦ isClosed_iInter fun _ ↦
     isClosed_le continuous_const (continuous_apply ζ)
 
-/-- **Weak limits of positive currents are positive**: a cluster point, for pointwise convergence
+/-- *Weak limits of positive currents are positive*: a cluster point, for pointwise convergence
 on test forms, of a family of currents that are eventually positive is positive. -/
 theorem IsPositiveCurrent.of_mapClusterPt {ι : Type*} {l : Filter ι}
     {u : ι → 𝓓^{n}(Ω, E [⋀^Fin 2]→L[ℝ] ℝ) → ℝ} (hT : MapClusterPt T l u)
@@ -171,10 +183,11 @@ variable [NormedSpace ℝ E] {J : E → AlmostComplexStructure E} {𝓕 : Type*}
   [FunLike 𝓕 𝓓^{n}(Ω, E [⋀^Fin 2]→L[ℝ] ℝ) ℝ] [LinearMapClass 𝓕 ℝ 𝓓^{n}(Ω, E [⋀^Fin 2]→L[ℝ] ℝ) ℝ]
   {T : 𝓕}
 
-/-- **The mass of a positive current is controlled by its pairing with a taming form.** Let `θ` be
-a test two-form that is nonnegative on the complex lines of `J` over `Ω` and tames `J` on a set
-`U`: `θ x (v, J x v) ≥ c₀ ‖v‖²` with `c₀ > 0`, and `‖J x v‖ ≤ K ‖v‖` with `K ≥ 0`, for `x ∈ U`.
-Then the local mass of a positive current `T` on `U` is at most `(K / c₀) T θ`. -/
+/-- *The mass of a positive current is controlled by its pairing with a taming form.* Let {lean}`θ`
+be a test two-form that is nonnegative on the complex lines of {lean}`J` over {lean}`Ω` and tames
+{lean}`J` on a set {lean}`U`: $`\theta(x)(v, J(x)(v)) \ge c_0 \|v\|^2` with $`c_0 > 0`, and
+$`\|J x v\| \le K \|v\|` with $`K \ge 0`, for $`x \in U`. Then the local mass of a positive current
+{lean}`T` on {lean}`U` is at most $`(K / c_0) T \theta`. -/
 theorem IsPositiveCurrent.localMass_le (hT : IsPositiveCurrent J T) {U : Set E}
     {θ : 𝓓^{n}(Ω, E [⋀^Fin 2]→L[ℝ] ℝ)} {c₀ K : ℝ} (hc₀ : 0 < c₀) (hK : 0 ≤ K)
     (hθ : ∀ x ∈ Ω, ∀ v, 0 ≤ θ x ![v, J x v])
@@ -207,10 +220,11 @@ theorem IsPositiveCurrent.localMass_le (hT : IsPositiveCurrent J T) {U : Set E}
   rw [Real.eNorm_eq_ofReal_abs]
   exact ENNReal.ofReal_le_ofReal (abs_le.2 ⟨by linarith, by linarith⟩)
 
-/-- **Positive currents have locally finite mass.** Let `θ` be a `C^n` two-form that is nonnegative
-on the complex lines of `J` over `Ω` and tames `J` uniformly on each compact subset `K` of `Ω`:
-`θ x (v, J x v) ≥ c₀ ‖v‖²` with `c₀ > 0`, and `‖J x v‖ ≤ C ‖v‖`, for `x ∈ K`. Then every positive
-current has locally finite mass: positive currents are of order zero. -/
+/-- *Positive currents have locally finite mass.* Let {lean}`θ` be a $`C^n` two-form that is
+nonnegative on the complex lines of {lean}`J` over {lean}`Ω` and tames {lean}`J` uniformly on each
+compact subset {lean}`K` of {lean}`Ω`: $`\theta(x)(v, J(x)(v)) \ge c_0 \|v\|^2` with $`c_0 > 0`, and
+$`\|J x v\| \le C \|v\|`, for $`x \in K`. Then every positive current has locally finite mass:
+positive currents are of order zero. -/
 theorem IsPositiveCurrent.hasLocallyFiniteMass [FiniteDimensional ℝ E]
     (hT : IsPositiveCurrent J T) {θ : E → E [⋀^Fin 2]→L[ℝ] ℝ} (hθ : ContDiff ℝ n θ)
     (hθ₀ : ∀ x ∈ Ω, ∀ v, 0 ≤ θ x ![v, J x v])
@@ -245,9 +259,11 @@ variable [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [Fact (finrank ℝ 
   {o : Orientation ℝ E (Fin 4)} (hkl : 2 + 2 = finrank ℝ E)
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- The pointwise bound behind the positivity of limits: for a test two-form `ζ` nonnegative on
-the complex lines of `J`, the coefficient of `Θ ∧ ζ` in a positively oriented orthonormal basis is
-at least `-‖ξ_ζ‖ dist(⋆ξ_Θ, cone)`, where `ξ` denotes the two-vector representing a form. -/
+/-- The pointwise bound behind the positivity of limits: for a test two-form {lean}`ζ` nonnegative
+on the complex lines of $`J`, the coefficient of $`\Theta \land \zeta` in a positively oriented
+orthonormal basis is at least
+$`-\|\xi_{\zeta}\| \operatorname{dist}(\star\xi_{\Theta}, \operatorname{cone})`, where $`\xi`
+denotes the two-vector representing a form. -/
 private theorem neg_mul_infDist_le_wedge (b : OrthonormalBasis (Fin 4) ℝ E)
     (hb : b.toBasis.orientation = o) {I : AlmostComplexStructure E}
     {ζ Θ : E [⋀^Fin 2]→L[ℝ] ℝ} (hζ : ∀ v, 0 ≤ ζ ![v, I v]) :
@@ -263,14 +279,16 @@ private theorem neg_mul_infDist_le_wedge (b : OrthonormalBasis (Fin 4) ℝ E)
   exact AlmostComplexStructure.neg_mul_infDist_complexLineCone_le_inner
     (fun v ↦ by rw [inner_alternatingFormEquiv_symm_ιMulti]; exact hζ v) _
 
-/-- **A current with small cone defect is almost positive.** On an oriented four-dimensional inner
-product space, let `Θ` be a two-form locally integrable on `Ω` and `ζ` a test two-form that is
-nonnegative on the complex lines of `J` over `Ω`, whose representing two-vectors have norm at most
-`M`. Then the current `[Θ] ζ = ∫ Θ ∧ ζ` is at least `-M` times the cone defect of `Θ` over the
-support of `ζ`, the integral of the distance from the density two-vector `⋆ξ_(Θ x)` to the cone of
-complex lines of `J x`:
+/-- *A current with small cone defect is almost positive.* On an oriented four-dimensional inner
+product space, let {lean}`Θ` be a two-form locally integrable on {lean}`Ω` and {lean}`ζ` a test
+two-form that is nonnegative on the complex lines of {lean}`J` over {lean}`Ω`, whose representing
+two-vectors have norm at most {lean}`M`. Then the current
+$`[\Theta] \zeta = \int \Theta \wedge \zeta` is at least $`-M` times the cone defect of {lean}`Θ`
+over the support of {lean}`ζ`, the integral of the distance from the density two-vector
+$`\star\xi_{\Theta(x)}` to the cone of complex lines of $`J(x)`:
 
-`ENNReal.ofReal (-[Θ] ζ) ≤ M ∫_(supp ζ) dist(⋆ξ_Θ, cone(J))`. -/
+$`\operatorname{ofReal}(-[\Theta] \zeta) \le M \int_{\operatorname{supp} \zeta} \operatorname{dist}(\star\xi_{\Theta}, \operatorname{cone}(J))`.
+-/
 theorem ofReal_neg_formCurrent_apply_le {Θ : E → E [⋀^Fin 2]→L[ℝ] ℝ}
     (hΘ : LocallyIntegrableOn Θ Ω) {ζ : 𝓓^{n}(Ω, E [⋀^Fin 2]→L[ℝ] ℝ)}
     (hζ : ∀ x ∈ Ω, ∀ v, 0 ≤ ζ x ![v, J x v]) {M : ℝ}
@@ -307,13 +325,14 @@ theorem ofReal_neg_formCurrent_apply_le {Θ : E → E [⋀^Fin 2]→L[ℝ] ℝ}
         rw [lintegral_indicator (ζ.hasCompactSupport.isCompact.isClosed.measurableSet),
           lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
 
-/-- **Weak limits of currents with vanishing cone defect are positive.** On an oriented
-four-dimensional inner product space, let `Θᵢ` be two-forms, locally integrable on `Ω`, whose
-currents `[Θᵢ] ζ = ∫ Θᵢ ∧ ζ` have the weak cluster point `T` along `l`. Suppose that the cone
-defect of `Θᵢ` for `J`, the integral over each compact `K ⊆ Ω` of the distance from the density
-two-vector `⋆ξ_(Θᵢ x)` to the cone of complex lines of `J x`, tends to zero along `l`, for some
-additive Haar measure `μ`. Then `T` is a positive current. The structures `J x` need not be
-orthogonal. -/
+/-- *Weak limits of currents with vanishing cone defect are positive.* On an oriented
+four-dimensional inner product space, let $`\Theta_i` be two-forms, locally integrable on {lean}`Ω`,
+whose currents $`[\Theta_i] \zeta = \int \Theta_i \wedge \zeta` have the weak cluster point
+{lean}`T` along {lean}`l`. Suppose that the cone defect of $`\Theta_i` for {lean}`J`, the integral
+over each compact $`K \subseteq \Omega` of the distance from the density two-vector
+$`\star\xi_{\Theta_i(x)}` to the cone of complex lines of $`J(x)`, tends to zero along {lean}`l`,
+for some additive Haar measure {lean}`μ`. Then {lean}`T` is a positive current. The structures
+$`J(x)` need not be orthogonal. -/
 theorem isPositiveCurrent_of_mapClusterPt_formCurrent {ι : Type*} {l : Filter ι}
     {Θ : ι → E → E [⋀^Fin 2]→L[ℝ] ℝ} {T : 𝓓^{n}(Ω, E [⋀^Fin 2]→L[ℝ] ℝ) → ℝ}
     (μ : Measure E) [μ.IsAddHaarMeasure] (hΘ : ∀ᶠ i in l, LocallyIntegrableOn (Θ i) Ω μ)
@@ -350,12 +369,12 @@ theorem isPositiveCurrent_of_mapClusterPt_formCurrent {ι : Type*} {l : Filter �
   have hmem : -ε ≤ T ζ := hclosed.mem_of_mapClusterPt hT hev
   linarith
 
-/-- **Weak limits of currents with vanishing cone defect are positive, for orthogonal `J`.** If
-every `J x`, `x ∈ Ω`, has a positively oriented unitary frame, the cone of complex lines of `J x`
-is its cone of positive `(1,1)`-forms, which the Hodge star preserves. So the conclusion of
-`Distribution.isPositiveCurrent_of_mapClusterPt_formCurrent` holds when the integrated distance
-from the two-vectors `ξ_(Θᵢ x)` representing `Θᵢ` to the positive cone of `J x` tends to zero on
-each compact subset of `Ω`. -/
+/-- *Weak limits of currents with vanishing cone defect are positive, for orthogonal {lean}`J`.* If
+every $`J(x)`, $`x \in \Omega`, has a positively oriented unitary frame, the cone of complex lines
+of $`J(x)` is its cone of positive $`(1,1)`-forms, which the Hodge star preserves. So the conclusion
+of {name}`Distribution.isPositiveCurrent_of_mapClusterPt_formCurrent` holds when the integrated
+distance from the two-vectors $`\xi_{\Theta_i x}` representing $`\Theta_i` to the positive cone of
+$`J(x)` tends to zero on each compact subset of {lean}`Ω`. -/
 theorem isPositiveCurrent_of_mapClusterPt_formCurrent_of_positiveCone {ι : Type*} {l : Filter ι}
     {Θ : ι → E → E [⋀^Fin 2]→L[ℝ] ℝ} {T : 𝓓^{n}(Ω, E [⋀^Fin 2]→L[ℝ] ℝ) → ℝ}
     (hJ : ∀ x ∈ Ω, ∃ e : OrthonormalBasis (Fin 4) ℝ E,
@@ -376,10 +395,10 @@ theorem isPositiveCurrent_of_mapClusterPt_formCurrent_of_positiveCone {ι : Type
       (AlmostComplexStructure.inner_apply_apply_of_orthonormalBasis h₀ h₂),
     AlmostComplexStructure.infDist_hodgeStar_positiveCone h₀ h₂ hkl he]
 
-/-- **The current of a field of positive `(1,1)`-forms is positive.** If every `J x`, `x ∈ Ω`,
-has a positively oriented unitary frame and the two-form `Θ`, locally integrable on `Ω`, is
-represented at each point of `Ω` by a positive `(1,1)`-form of `J x`, then its current
-`ζ ↦ ∫ Θ ∧ ζ` is positive. -/
+/-- *The current of a field of positive $`(1,1)`-forms is positive.* If every $`J(x)`,
+$`x \in \Omega`, has a positively oriented unitary frame and the two-form {lean}`Θ`, locally
+integrable on {lean}`Ω`, is represented at each point of {lean}`Ω` by a positive $`(1,1)`-form of
+$`J(x)`, then its current $`\zeta \mapsto \int \Theta \wedge \zeta` is positive. -/
 theorem isPositiveCurrent_formCurrent_of_mem_positiveCone {Θ : E → E [⋀^Fin 2]→L[ℝ] ℝ}
     (hJ : ∀ x ∈ Ω, ∃ e : OrthonormalBasis (Fin 4) ℝ E,
       J x (e 0) = e 1 ∧ J x (e 2) = e 3 ∧ e.toBasis.orientation = o)

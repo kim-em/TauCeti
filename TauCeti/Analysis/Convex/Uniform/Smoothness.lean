@@ -8,43 +8,49 @@ module
 public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Analysis.Normed.Operator.LinearIsometry
 import Mathlib.Analysis.Normed.Module.RCLike.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The modulus of smoothness
 
-The modulus of smoothness of a real seminormed space `E` is
-`ρ_E(t) = sup {(‖x + t • y‖ + ‖x - t • y‖) / 2 - 1 : ‖x‖ = ‖y‖ = 1}`,
-the largest average excess of the norm at the two points `x ± t • y`, for a unit vector `x` and a
-unit direction `y`. It is the companion of the modulus of convexity
-`TauCeti.modulusOfConvexity`: a space is *uniformly smooth* when `ρ_E(t) / t → 0` as `t → 0⁺`, and
-a bound `ρ_E(t) ≤ C t ^ q` expresses smoothness of power type `q`, as a bound
-`δ_E(ε) ≥ C ε ^ q` on the modulus of convexity expresses convexity of power type `q`. In the zero
-space there is no unit vector, and the modulus is zero by convention.
+The modulus of smoothness of a real seminormed space $`E` is
+$`\rho_E(t) = \sup \{(\|x + t \cdot y\| + \|x - t \cdot y\|) / 2 - 1 : \|x\| = \|y\| = 1\}`, the
+largest average excess of the norm at the two points $`x \pm t \cdot y`, for a unit vector $`x` and
+a unit direction $`y`. It is the companion of the modulus of convexity
+{name (scope := "TauCeti.Analysis.Convex.Uniform.Modulus")}`TauCeti.modulusOfConvexity`: a space is
+_uniformly smooth_ when $`\rho_E(t) / t \to 0` as $`t \to 0^+`, and a bound $`\rho_E(t) \le C t^q`
+expresses smoothness of power type $`q`, as a bound $`\delta_E(\varepsilon) \ge C \varepsilon^q` on
+the modulus of convexity expresses convexity of power type $`q`. In the zero space there is no unit
+vector, and the modulus is zero by convention.
 
-`modulusOfSmoothness_le_iff` characterizes upper bounds without unfolding the supremum, and in a
-space with nonzero seminorm `modulusOfSmoothness_eq_sSup` drops the conventional value. Each
-average excess is nonnegative by the triangle inequality, so the modulus is nonnegative; it is
-even in `t`, vanishes at `0`, is at most `|t|`, and is monotone on `[0, ∞)`. Passing to a space
-containing an isometric linear copy can only increase the modulus, and linearly isometric spaces
-have the same modulus.
+{forward (full := TauCeti.modulusOfSmoothness_le_iff)}`modulusOfSmoothness_le_iff` characterizes
+upper bounds without unfolding the supremum, and in a space with nonzero seminorm
+{forward (full := TauCeti.modulusOfSmoothness_eq_sSup)}`modulusOfSmoothness_eq_sSup` drops the
+conventional value. Each average excess is nonnegative by the triangle inequality, so the modulus is
+nonnegative; it is even in $`t`, vanishes at $`0`, is at most $`|t|`, and is monotone on
+$`[0, \infty)`. Passing to a space containing an isometric linear copy can only increase the
+modulus, and linearly isometric spaces have the same modulus.
 
 ## Main declarations
 
-* `TauCeti.modulusOfSmoothness`: the modulus of smoothness `ρ_E(t)`.
-* `TauCeti.modulusOfSmoothness_eq_sSup`: the plain supremum in a space with nonzero seminorm.
-* `TauCeti.modulusOfSmoothness_le_iff`, `TauCeti.le_modulusOfSmoothness`: its upper and lower
-  bounds.
-* `TauCeti.modulusOfSmoothness_neg`, `TauCeti.modulusOfSmoothness_zero`,
-  `TauCeti.modulusOfSmoothness_le_abs`, `TauCeti.monotoneOn_modulusOfSmoothness`: evenness, the
-  value at zero, the trivial bound, and monotonicity.
-* `LinearIsometry.modulusOfSmoothness_le`, `LinearIsometryEquiv.modulusOfSmoothness_eq`:
-  comparison along linear isometries.
+* {forward}`TauCeti.modulusOfSmoothness`: the modulus of smoothness $`\rho_E(t)`.
+* {forward}`TauCeti.modulusOfSmoothness_eq_sSup`: the plain supremum in a space with nonzero
+  seminorm.
+* {forward}`TauCeti.modulusOfSmoothness_le_iff`, {forward}`TauCeti.le_modulusOfSmoothness`: its
+  upper and lower bounds.
+* {forward}`TauCeti.modulusOfSmoothness_neg`, {forward}`TauCeti.modulusOfSmoothness_zero`,
+  {forward}`TauCeti.modulusOfSmoothness_le_abs`, {forward}`TauCeti.monotoneOn_modulusOfSmoothness`:
+  evenness, the value at zero, the trivial bound, and monotonicity.
+* {forward}`LinearIsometry.modulusOfSmoothness_le`,
+  {forward}`LinearIsometryEquiv.modulusOfSmoothness_eq`: comparison along linear isometries.
 
 ## References
 
-* J. Lindenstrauss, *On the modulus of smoothness and divergent series in Banach spaces*,
+* J. Lindenstrauss, _On the modulus of smoothness and divergent series in Banach spaces_,
   Michigan Math. J. 10 (1963), 241–252.
-* J. Lindenstrauss and L. Tzafriri, *Classical Banach Spaces II*, Springer, 1979,
+* J. Lindenstrauss and L. Tzafriri, _Classical Banach Spaces II_, Springer, 1979,
   Definition 1.e.1.
 -/
 
@@ -56,9 +62,9 @@ namespace TauCeti
 
 variable (E : Type*) [SeminormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- The modulus of smoothness `ρ_E(t)`: the supremum of the average excess
-`(‖x + t • y‖ + ‖x - t • y‖) / 2 - 1` over unit vectors `x` and `y`, with value zero if there is
-no unit vector. -/
+/-- The modulus of smoothness $`\rho_E(t)`: the supremum of the average excess
+$`(\|x + t \cdot y\| + \|x - t \cdot y\|) / 2 - 1` over unit vectors $`x` and $`y`, with value zero
+if there is no unit vector. -/
 noncomputable def modulusOfSmoothness (t : ℝ) : ℝ :=
   sSup (insert 0 {r | ∃ x y : E, ‖x‖ = 1 ∧ ‖y‖ = 1 ∧
     r = (‖x + t • y‖ + ‖x - t • y‖) / 2 - 1})
@@ -111,7 +117,7 @@ theorem le_modulusOfSmoothness {t : ℝ} {x y : E} (hx : ‖x‖ = 1) (hy : ‖y
 theorem modulusOfSmoothness_nonneg (t : ℝ) : 0 ≤ modulusOfSmoothness E t :=
   le_csSup (smoothness_bddAbove E t) (mem_insert _ _)
 
-/-- The modulus of smoothness at `t` is at most `|t|`. -/
+/-- The modulus of smoothness at {lean}`t` is at most $`|t|`. -/
 theorem modulusOfSmoothness_le_abs (t : ℝ) : modulusOfSmoothness E t ≤ |t| :=
   csSup_le (insert_nonempty _ _) (smoothness_mem_upperBounds E t)
 
@@ -148,7 +154,7 @@ theorem modulusOfSmoothness_neg (t : ℝ) : modulusOfSmoothness E (-t) = modulus
 theorem modulusOfSmoothness_zero : modulusOfSmoothness E 0 = 0 :=
   le_antisymm (by simpa using modulusOfSmoothness_le_abs E 0) (modulusOfSmoothness_nonneg E 0)
 
-/-- In the zero space, the modulus of smoothness is zero at every `t`. -/
+/-- In the zero space, the modulus of smoothness is zero at every {lean}`t`. -/
 @[simp]
 theorem modulusOfSmoothness_eq_zero_of_subsingleton [Subsingleton E] (t : ℝ) :
     modulusOfSmoothness E t = 0 := by
@@ -156,7 +162,7 @@ theorem modulusOfSmoothness_eq_zero_of_subsingleton [Subsingleton E] (t : ℝ) :
     (modulusOfSmoothness_nonneg E t)
   simp [Subsingleton.elim y 0] at hy
 
-/-- The modulus of smoothness is monotone on `[0, ∞)`. -/
+/-- The modulus of smoothness is monotone on $`[0, \infty)`. -/
 theorem monotoneOn_modulusOfSmoothness : MonotoneOn (modulusOfSmoothness E) (Ici 0) := by
   intro s hs t _ hst
   obtain h0 | ht := ((mem_Ici.1 hs).trans hst).eq_or_lt

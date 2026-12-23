@@ -9,53 +9,67 @@ public import TauCeti.Analysis.Distribution.SchwartzKernel.Basic
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
 import TauCeti.Analysis.Distribution.TestFunction.Basic
 import TauCeti.Analysis.Distribution.TestFunction.TensorDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Schwartz kernel theorem with finite-rank coefficients
 
-Let `Ω ⊆ E` and `O ⊆ D` be open sets of finite-dimensional real normed spaces, `W` a
-finite-dimensional real normed space and `F` a real Banach space. An operator from the `W`-valued
-test functions on `O` to the `F`-valued distributions on `Ω` has a kernel with values in
-`W →L[ℝ] F`: on trivial bundles with fibres `W` and `F` over open subsets of finite-dimensional
-spaces, this is the kernel theorem with coefficients in the bundle `F ⊠ W*`, the local form of the
-Schwartz kernel theorem on vector bundles.
+Let $`\Omega \subseteq E` and $`O \subseteq D` be open sets of finite-dimensional real normed
+spaces, $`W` a finite-dimensional real normed space and $`F` a real Banach space. An operator from
+the $`W`-valued test functions on $`O` to the $`F`-valued distributions on $`\Omega` has a kernel
+with values in continuous $`\mathbb{R}`-linear maps from $`W` to $`F`: on trivial bundles with
+fibres $`W` and $`F` over open subsets of finite-dimensional spaces, this is the kernel theorem with
+coefficients in the bundle $`F \boxtimes W^*`, the local form of the Schwartz kernel theorem on
+vector bundles.
 
-A distribution `K` on an open set `V ⊇ Ω ×ˢ O` with values in `W →L[ℝ] F` defines the operator
-`Distribution.vectorKernelOperator hV K : 𝓓(O, W) →ₗ[ℝ] 𝓓'(Ω, F)`. On the test function
-`g • w : y ↦ g y • w`, for a real test function `g` and a vector `w ∈ W`, it is
+A distribution $`K` on an open set {forward_lean}`V ⊇ Ω ×ˢ O` with values in continuous
+$`\mathbb{R}`-linear maps from $`W` to $`F` defines the operator
+{forward}`Distribution.vectorKernelOperator`, applied to the inclusion
+$`\Omega \times O \subseteq V` and $`K`, a linear map
+$`\mathcal{D}(O, W) \to \mathcal{D}'(\Omega, F)`. On the test function
+$`g \cdot w : y \mapsto g y \cdot w`, for a real test function $`g` and a vector $`w \in W`, it is
 
-`⟨vectorKernelOperator hV K (g • w), φ⟩ = K (φ ⊗ g) w`
+$`\langle \operatorname{vectorKernelOperator}(hV, K)(g \cdot w), \varphi\rangle = K(\varphi \otimes g)(w)`
 
-(`Distribution.vectorKernelOperator_postcompCLM_toSpanSingleton`), where
-`(φ ⊗ g)(x, y) = g y • φ x` is `TestFunction.prodSMulCLM g hV φ`. Every `W`-valued test function
-is a finite sum of such products (`TestFunction.sum_postcompCLM_toSpanSingleton_coord`), so this
-determines the operator; in coordinates in any basis `b` of `W` it reads
-`⟨vectorKernelOperator hV K ψ, φ⟩ = ∑ i, K (φ ⊗ (b.coord i ∘ ψ)) (b i)`
-(`Distribution.vectorKernelOperator_apply_eq_sum`). The operator determines `K` when
-`V = Ω ×ˢ O` (`Distribution.vectorKernelOperator_injective`).
+({forward}`Distribution.vectorKernelOperator_postcompCLM_toSpanSingleton`), where
+$`(\varphi \otimes g)(x, y) = g y \cdot \varphi x` is {name}`TestFunction.prodSMulCLM` applied
+to $`g`, the inclusion and $`\varphi`. Every
+$`W`-valued test function is a finite sum of such products
+({name}`TestFunction.sum_postcompCLM_toSpanSingleton_coord`), so this determines the operator; in
+coordinates in any basis $`b` of $`W` it reads
+$`\langle \operatorname{vectorKernelOperator}(hV, K)(\psi), \varphi\rangle = \sum_i K(\varphi \otimes (\operatorname{coord}_{b,i} \circ \psi))(b(i))`
+({forward}`Distribution.vectorKernelOperator_apply_eq_sum`). The operator determines $`K` when
+{forward_lean}`V = Ω ×ˢ O` ({forward}`Distribution.vectorKernelOperator_injective`).
 
-**The Schwartz kernel theorem** (`LinearMap.existsUnique_vectorKernelOperator_eq`): a linear map
-`A : 𝓓(O, W) → 𝓓'(Ω, F)` which is continuous for the weak topology of distributions is
-`vectorKernelOperator hV K` for exactly one `K ∈ 𝓓'(Ω × O, W →L[ℝ] F)`. Its kernel is the kernel,
-supplied by the scalar theorem `LinearMap.existsUnique_kernelOperator_eq` with values in the
-Banach space `W →L[ℝ] F`, of the operator `g ↦ (w ↦ A (g • w))` on real test functions.
+*The Schwartz kernel theorem* ({forward}`LinearMap.existsUnique_vectorKernelOperator_eq`): a linear
+map $`A : \mathcal{D}(O, W) \to \mathcal{D}'(\Omega, F)` which is continuous for the weak topology
+of distributions is {forward}`Distribution.vectorKernelOperator` applied to hV and $`K` for exactly
+one distribution $`K` on $`\Omega \times O` with values in continuous $`\mathbb{R}`-linear maps from
+$`W` to $`F`. Its kernel is the kernel, supplied by the scalar theorem
+{name}`LinearMap.existsUnique_kernelOperator_eq` with values in the Banach space continuous
+$`\mathbb{R}`-linear maps from $`W` to $`F`, of the operator $`g \mapsto (w \mapsto A (g \cdot w))`
+on real test functions.
 
 ## Main declarations
 
-* `Distribution.vectorKernelOperator`: the operator `𝓓(O, W) → 𝓓'(Ω, F)` with kernel `K`.
-* `Distribution.vectorKernelOperator_postcompCLM_toSpanSingleton`,
-  `Distribution.vectorKernelOperator_apply_eq_sum`: its values.
-* `Distribution.continuous_vectorKernelOperator_apply`: it is weakly continuous.
-* `Distribution.vectorKernelOperator_injective`: it determines its kernel.
-* `LinearMap.existsUnique_vectorKernelOperator_eq`,
-  `ContinuousLinearMap.existsUnique_vectorKernelOperator_eq`: the Schwartz kernel theorem for
-  weakly continuous and for continuous linear maps `𝓓(O, W) → 𝓓'(Ω, F)`.
-* `LinearMap.exists_vectorKernelOperator_eq_iff`: the operators with a kernel are exactly the
-  weakly continuous ones.
+* {forward}`Distribution.vectorKernelOperator`: the operator
+  $`\mathcal{D}(O, W) \to \mathcal{D}'(\Omega, F)` with kernel $`K`.
+* {forward}`Distribution.vectorKernelOperator_postcompCLM_toSpanSingleton`,
+  {forward}`Distribution.vectorKernelOperator_apply_eq_sum`: its values.
+* {forward}`Distribution.continuous_vectorKernelOperator_apply`: it is weakly continuous.
+* {forward}`Distribution.vectorKernelOperator_injective`: it determines its kernel.
+* {forward}`LinearMap.existsUnique_vectorKernelOperator_eq`,
+  {forward}`ContinuousLinearMap.existsUnique_vectorKernelOperator_eq`: the Schwartz kernel theorem
+  for weakly continuous and for continuous linear maps
+  $`\mathcal{D}(O, W) \to \mathcal{D}'(\Omega, F)`.
+* {forward}`LinearMap.exists_vectorKernelOperator_eq_iff`: the operators with a kernel are exactly
+  the weakly continuous ones.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, Theorem 5.2.1 (the Schwartz kernel theorem).
 -/
 
@@ -73,20 +87,21 @@ variable {E D : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddComm
   {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimensional ℝ W]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- The **operator with `W →L[ℝ] F`-valued Schwartz kernel** `K`: a distribution `K` on an open set
-`V ⊇ Ω ×ˢ O` with values in `W →L[ℝ] F` defines a linear map `𝓓(O, W) → 𝓓'(Ω, F)`. It sends the
-test function `y ↦ g y • w` to the distribution `φ ↦ K (φ ⊗ g) w`
-(`Distribution.vectorKernelOperator_postcompCLM_toSpanSingleton`); it is defined through the
-coordinates in `Module.finBasis ℝ W`, and in any basis it is given by
-`Distribution.vectorKernelOperator_apply_eq_sum`. It is linear in `K`. -/
+/-- The *operator with {lean}`W →L[ℝ] F`-valued Schwartz kernel* $`K`: a distribution $`K` on an
+open set {forward_lean}`V ⊇ Ω ×ˢ O` with values in {lean}`W →L[ℝ] F` defines a linear map
+$`\mathcal{D}(O, W) \to \mathcal{D}'(\Omega, F)`. It sends the test function
+$`y \mapsto g y \cdot w` to the distribution $`\varphi \mapsto K (\varphi \otimes g) w`
+({forward}`Distribution.vectorKernelOperator_postcompCLM_toSpanSingleton`); it is defined through
+the coordinates in {lean}`Module.finBasis ℝ W`, and in any basis it is given by
+{forward}`Distribution.vectorKernelOperator_apply_eq_sum`. It is linear in $`K`. -/
 def vectorKernelOperator (hV : (Ω : Set E) ×ˢ (O : Set D) ⊆ V) :
     𝓓'(V, W →L[ℝ] F) →ₗ[ℝ] 𝓓(O, W) →ₗ[ℝ] 𝓓'(Ω, F) :=
   ∑ i, ((kernelOperator hV).comp
       (mapCLM (ContinuousLinearMap.apply ℝ F (Module.finBasis ℝ W i))).toLinearMap).compl₂
     (postcompCLM (((Module.finBasis ℝ W).coord i).toContinuousLinearMap)).toLinearMap
 
-/-- The operator with kernel `K` pairs the test function `y ↦ g y • w` with `φ` to
-`K (φ ⊗ g) w`. -/
+/-- The operator with kernel {lean}`K` pairs the test function $`y \mapsto g y \cdot w` with
+{lean}`φ` to $`K (\varphi \otimes g) w`. -/
 @[simp]
 theorem vectorKernelOperator_postcompCLM_toSpanSingleton
     (hV : (Ω : Set E) ×ˢ (O : Set D) ⊆ V) (K : 𝓓'(V, W →L[ℝ] F)) (g : 𝓓(O, ℝ)) (w : W)
@@ -98,8 +113,9 @@ theorem vectorKernelOperator_postcompCLM_toSpanSingleton
   conv_rhs => rw [← (Module.finBasis ℝ W).sum_repr w, map_sum]
   simp [vectorKernelOperator]
 
-/-- **The operator with kernel `K` in coordinates.** For any basis `b` of `W`, the operator with
-kernel `K` pairs `ψ` with `φ` to `∑ i, K (φ ⊗ (b.coord i ∘ ψ)) (b i)`. -/
+/-- *The operator with kernel {lean}`K` in coordinates.* For any basis {lean}`b` of {lean}`W`, the
+operator with kernel {lean}`K` pairs {lean}`ψ` with {lean}`φ` to
+$`\sum_i K(\varphi \otimes (\operatorname{coord}_{b,i} \circ \psi))(b(i))`. -/
 theorem vectorKernelOperator_apply_eq_sum {ι : Type*} [Fintype ι] (b : Module.Basis ι ℝ W)
     (hV : (Ω : Set E) ×ˢ (O : Set D) ⊆ V) (K : 𝓓'(V, W →L[ℝ] F)) (ψ : 𝓓(O, W))
     (φ : 𝓓(Ω, ℝ)) :
@@ -108,8 +124,8 @@ theorem vectorKernelOperator_apply_eq_sum {ι : Type*} [Fintype ι] (b : Module.
   conv_lhs => rw [← sum_postcompCLM_toSpanSingleton_coord b ψ]
   simp
 
-/-- The operator with kernel `K` is continuous for the weak topology of distributions:
-`ψ ↦ ⟨vectorKernelOperator hV K ψ, φ⟩` is continuous for every test function `φ`. -/
+/-- The operator with kernel {lean}`K` is continuous for the weak topology of distributions:
+{lean}`fun ψ ↦ vectorKernelOperator hV K ψ φ` is continuous for every test function {lean}`φ`. -/
 theorem continuous_vectorKernelOperator_apply (hV : (Ω : Set E) ×ˢ (O : Set D) ⊆ V)
     (K : 𝓓'(V, W →L[ℝ] F)) (φ : 𝓓(Ω, ℝ)) :
     Continuous fun ψ ↦ vectorKernelOperator hV K ψ φ := by
@@ -118,7 +134,8 @@ theorem continuous_vectorKernelOperator_apply (hV : (Ω : Set E) ×ˢ (O : Set D
   exact (ContinuousLinearMap.apply ℝ F _).continuous.comp <| K.continuous.comp <|
     (continuous_prodSMulCLM_apply hV φ).comp (postcompCLM _).continuous
 
-/-- A distribution on `Ω ×ˢ O` with values in `W →L[ℝ] F` is determined by its operator. -/
+/-- A distribution on {forward_lean}`Ω ×ˢ O` with values in {lean}`W →L[ℝ] F` is determined by its
+operator. -/
 theorem vectorKernelOperator_injective (hV : (V : Set (E × D)) = (Ω : Set E) ×ˢ (O : Set D)) :
     Function.Injective (vectorKernelOperator (W := W) (F := F) hV.symm.subset) := fun K K' h ↦
   kernelOperator_injective hV <| by
@@ -137,13 +154,16 @@ variable {E D : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimensional ℝ W]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
 
-/-- **The Schwartz kernel theorem with finite-rank coefficients.** Let `Ω ⊆ E` and `O ⊆ D` be
-open sets of finite-dimensional real normed spaces, `W` a finite-dimensional real normed space and
-`F` a real Banach space, and let `A : 𝓓(O, W) → 𝓓'(Ω, F)` be a linear map which is continuous for
-the weak topology of distributions: `ψ ↦ ⟨A ψ, φ⟩` is continuous for every test function `φ` on
-`Ω`. Then there is a unique distribution `K` on `V = Ω × O` with values in `W →L[ℝ] F` such that
-`A = vectorKernelOperator hV K`, that is, `⟨A (g • w), φ⟩ = K (φ ⊗ g) w` for real test functions
-`φ` and `g` and vectors `w ∈ W`. -/
+/-- *The Schwartz kernel theorem with finite-rank coefficients.* Let $`\Omega \subseteq E` and
+$`O \subseteq D` be open sets of finite-dimensional real normed spaces, {lean}`W` a
+finite-dimensional real normed space and {lean}`F` a real Banach space, and let
+$`A : \mathcal{D}(O, W) \to \mathcal{D}'(\Omega, F)` be a linear map which is continuous for the
+weak topology of distributions: $`\psi \mapsto \langle A \psi, \varphi\rangle` is continuous for
+every test function $`\varphi` on {lean}`Ω`. Then there is a unique distribution $`K` on
+$`V = \Omega \times O` with values in {lean}`W →L[ℝ] F` such that
+$`A = \operatorname{vectorKernelOperator}(hV, K)`, that is,
+$`\langle A (g \cdot w), \varphi\rangle = K (\varphi \otimes g) w` for real test functions
+$`\varphi` and $`g` and vectors $`w \in W`. -/
 theorem existsUnique_vectorKernelOperator_eq (A : 𝓓(O, W) →ₗ[ℝ] 𝓓'(Ω, F))
     (hA : ∀ φ, Continuous fun ψ ↦ A ψ φ)
     (hV : (V : Set (E × D)) = (Ω : Set E) ×ˢ (O : Set D)) :
@@ -172,8 +192,9 @@ theorem existsUnique_vectorKernelOperator_eq (A : 𝓓(O, W) →ₗ[ℝ] 𝓓'(�
     simp only [← kernelOperator_apply, hK, hB, map_sum, sum_apply]
   exact ⟨K, hKA, fun K' hK' ↦ vectorKernelOperator_injective hV (hK'.trans hKA.symm)⟩
 
-/-- **The operators with a `W →L[ℝ] F`-valued Schwartz kernel** are exactly the linear maps
-`𝓓(O, W) → 𝓓'(Ω, F)` that are continuous for the weak topology of distributions. -/
+/-- *The operators with a {lean}`W →L[ℝ] F`-valued Schwartz kernel* are exactly the linear maps
+$`\mathcal{D}(O, W) \to \mathcal{D}'(\Omega, F)` that are continuous for the weak topology of
+distributions. -/
 theorem exists_vectorKernelOperator_eq_iff (A : 𝓓(O, W) →ₗ[ℝ] 𝓓'(Ω, F))
     (hV : (V : Set (E × D)) = (Ω : Set E) ×ˢ (O : Set D)) :
     (∃ K : 𝓓'(V, W →L[ℝ] F), vectorKernelOperator hV.symm.subset K = A) ↔
@@ -194,10 +215,11 @@ variable {E D : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimensional ℝ W]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
 
-/-- **The Schwartz kernel theorem with finite-rank coefficients, for continuous operators.** Every
-continuous linear map `A : 𝓓(O, W) → 𝓓'(Ω, F)`, for the topology of compact convergence on
-distributions, is the operator `vectorKernelOperator hV K` of a unique distribution `K` on
-`V = Ω × O` with values in `W →L[ℝ] F`. -/
+/-- *The Schwartz kernel theorem with finite-rank coefficients, for continuous operators.* Every
+continuous linear map $`A : \mathcal{D}(O, W) \to \mathcal{D}'(\Omega, F)`, for the topology of
+compact convergence on distributions, is the operator {forward}`Distribution.vectorKernelOperator`
+applied to hV and $`K` of a unique distribution $`K` on $`V = \Omega \times O` with values in
+{lean}`W →L[ℝ] F`. -/
 theorem existsUnique_vectorKernelOperator_eq (A : 𝓓(O, W) →L[ℝ] 𝓓'(Ω, F))
     (hV : (V : Set (E × D)) = (Ω : Set E) ×ˢ (O : Set D)) :
     ∃! K : 𝓓'(V, W →L[ℝ] F), vectorKernelOperator hV.symm.subset K = A :=

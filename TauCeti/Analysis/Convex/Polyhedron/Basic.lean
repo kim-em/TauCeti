@@ -9,12 +9,15 @@ public import Mathlib.Analysis.Convex.Basic
 public import Mathlib.Topology.Algebra.ContinuousAffineMap
 public import Mathlib.Topology.Algebra.Ring.Real
 public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convex polyhedra
 
-A *convex polyhedron* in a real topological vector space is the solution set of finitely many
-non-strict affine inequalities `g i x ≤ 0`, the `g i` being continuous affine functionals. This
+A _convex polyhedron_ in a real topological vector space is the solution set of finitely many
+non-strict affine inequalities $`g i x \le 0`, the $`g(i)` being continuous affine functionals. This
 file introduces that predicate and the three closure properties a piecewise-linear calculus needs:
 a convex polyhedron is closed and convex, a finite intersection of convex polyhedra is one, and
 the preimage of one under a continuous affine map is one.
@@ -27,26 +30,27 @@ Near each of its points a convex polyhedron is a translate of a polyhedral cone,
 inequalities that are equalities at the point. This is what makes the germ of a piecewise-affine
 map at a point conical.
 
-The name is deliberately *not* `IsPolyhedron`. In piecewise-linear topology a polyhedron is a
+The name is deliberately _not_ {lit}`IsPolyhedron`. In piecewise-linear topology a polyhedron is a
 much weaker notion — a subset that is locally a cone, so a locally finite union of simplices,
-which need not be convex. The convex sets defined here are the *cells* out of which such a
+which need not be convex. The convex sets defined here are the _cells_ out of which such a
 polyhedron is assembled.
 
 ## Main definitions
 
-* `TauCeti.IsConvexPolyhedron`: the solution set of finitely many non-strict affine inequalities.
+* {forward}`TauCeti.IsConvexPolyhedron`: the solution set of finitely many non-strict affine
+  inequalities.
 
 ## Main results
 
-* `TauCeti.isConvexPolyhedron_setOf_forall`: the defining form, with the inequalities indexed by
-  an arbitrary finite type rather than by `Fin n`.
-* `TauCeti.IsConvexPolyhedron.isClosed` and `TauCeti.IsConvexPolyhedron.convex`: a convex
-  polyhedron is closed and convex, which is what its name claims.
-* `TauCeti.IsConvexPolyhedron.inter`: an intersection of two convex polyhedra is one.
-* `TauCeti.IsConvexPolyhedron.preimage`: the preimage of a convex polyhedron under a continuous
-  affine map is one.
-* `TauCeti.IsConvexPolyhedron.exists_cone`: near each of its points, a convex polyhedron is the
-  translate of a polyhedral cone.
+* {forward}`TauCeti.isConvexPolyhedron_setOf_forall`: the defining form, with the inequalities
+  indexed by an arbitrary finite type rather than by {forward_lean}`Fin n`.
+* {forward}`TauCeti.IsConvexPolyhedron.isClosed` and {forward}`TauCeti.IsConvexPolyhedron.convex`: a
+  convex polyhedron is closed and convex, which is what its name claims.
+* {forward}`TauCeti.IsConvexPolyhedron.inter`: an intersection of two convex polyhedra is one.
+* {forward}`TauCeti.IsConvexPolyhedron.preimage`: the preimage of a convex polyhedron under a
+  continuous affine map is one.
+* {forward}`TauCeti.IsConvexPolyhedron.exists_cone`: near each of its points, a convex polyhedron is
+  the translate of a polyhedral cone.
 -/
 
 public section
@@ -58,7 +62,7 @@ namespace TauCeti
 variable {E F : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E]
   [AddCommGroup F] [Module ℝ F] [TopologicalSpace F] {s t : Set E}
 
-/-- A *convex polyhedron* is the solution set of finitely many non-strict affine inequalities,
+/-- A _convex polyhedron_ is the solution set of finitely many non-strict affine inequalities,
 the inequalities being given by continuous affine functionals. -/
 def IsConvexPolyhedron (s : Set E) : Prop :=
   ∃ (n : ℕ) (g : Fin n → (E →ᴬ[ℝ] ℝ)), s = {x | ∀ i, g i x ≤ 0}
@@ -80,7 +84,7 @@ theorem isConvexPolyhedron_setOf_forall {ι : Type*} [Finite ι] (g : ι → (E 
 theorem isConvexPolyhedron_setOf_le (g : E →ᴬ[ℝ] ℝ) : IsConvexPolyhedron {x : E | g x ≤ 0} :=
   ⟨1, fun _ => g, by ext x; simp⟩
 
-/-- A non-strict inequality `g x ≤ h x` between two continuous affine functionals cuts out a
+/-- A non-strict inequality $`g x \le h x` between two continuous affine functionals cuts out a
 convex polyhedron. -/
 theorem isConvexPolyhedron_setOf_apply_le_apply (g h : E →ᴬ[ℝ] ℝ) :
     IsConvexPolyhedron {x : E | g x ≤ h x} :=
@@ -90,14 +94,14 @@ theorem isConvexPolyhedron_setOf_apply_le_apply (g h : E →ᴬ[ℝ] ℝ) :
 theorem isConvexPolyhedron_univ : IsConvexPolyhedron (univ : Set E) :=
   ⟨0, Fin.elim0, by ext x; simp⟩
 
-/-- A convex polyhedron is closed, being an intersection of preimages of `Set.Iic 0` under
+/-- A convex polyhedron is closed, being an intersection of preimages of {lean}`Set.Iic 0` under
 continuous maps. -/
 theorem IsConvexPolyhedron.isClosed (h : IsConvexPolyhedron s) : IsClosed s := by
   obtain ⟨n, g, rfl⟩ := h
   rw [ofPred_forall]
   exact isClosed_iInter fun i => isClosed_le (g i).continuous continuous_const
 
-/-- A convex polyhedron is convex, being an intersection of preimages of `Set.Iic 0` under
+/-- A convex polyhedron is convex, being an intersection of preimages of {lean}`Set.Iic 0` under
 affine maps. -/
 theorem IsConvexPolyhedron.convex (h : IsConvexPolyhedron s) : Convex ℝ s := by
   obtain ⟨n, g, rfl⟩ := h
@@ -119,11 +123,12 @@ theorem IsConvexPolyhedron.preimage {u : Set F} (hu : IsConvexPolyhedron u) (A :
   obtain ⟨n, g, rfl⟩ := hu
   exact ⟨n, fun i => (g i).comp A, by ext x; simp⟩
 
-/-- **A convex polyhedron is a cone near each of its points.** For a point `x` of a convex
-polyhedron `s` there is a convex polyhedron `K` which is a cone (closed under multiplication by
-nonnegative scalars) such that `s` lies in the translate `x + K`, and agrees with it near `x`.
-The cone is cut out by the linear parts of the inequalities of `s` that are equalities at `x`;
-the other inequalities are strict at `x`, so they still hold near `x`. -/
+/-- *A convex polyhedron is a cone near each of its points.* For a point {lean}`x` of a convex
+polyhedron {lean}`s` there is a convex polyhedron $`K` which is a cone (closed under multiplication
+by nonnegative scalars) such that {lean}`s` lies in the translate $`x + K`, and agrees with it near
+{lean}`x`. The cone is cut out by the linear parts of the inequalities of {lean}`s` that are
+equalities at {lean}`x`; the other inequalities are strict at {lean}`x`, so they still hold near
+{lean}`x`. -/
 theorem IsConvexPolyhedron.exists_cone [IsTopologicalAddGroup E] {x : E}
     (hs : IsConvexPolyhedron s) (hx : x ∈ s) :
     ∃ K : Set E, IsConvexPolyhedron K ∧ (∀ c : ℝ, 0 ≤ c → ∀ v ∈ K, c • v ∈ K) ∧

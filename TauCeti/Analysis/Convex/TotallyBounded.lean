@@ -11,14 +11,17 @@ import Mathlib.Analysis.LocallyConvex.WithSeminorms
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Topology.MetricSpace.Pseudo.Basic
 import TauCeti.Analysis.Normed.Group.NullSequence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Totally bounded sets lie in the closed convex hull of a null sequence
 
-Grothendieck's compactness lemma: a subset `s` of a real seminormed space is totally bounded if
-and only if there is a sequence `x : ℕ → E` tending to `0` whose range has `s` inside the closure
-of its convex hull. In particular every relatively norm-compact set, being totally bounded, lies
-in the closed convex hull of a null sequence. This is the reduction from compact sets to null
+Grothendieck's compactness lemma: a subset $`s` of a real seminormed space is totally bounded if and
+only if there is a sequence $`x : \mathbb{N} \to E` tending to $`0` whose range has $`s` inside the
+closure of its convex hull. In particular every relatively norm-compact set, being totally bounded,
+lies in the closed convex hull of a null sequence. This is the reduction from compact sets to null
 sequences used in Grothendieck's characterization of the approximation property by compact
 operators.
 
@@ -27,18 +30,18 @@ underlying real space: convexity is real convexity.
 
 ## Main statements
 
-* `TotallyBounded.exists_tendsto_zero_subset_closure_convexHull`: a totally bounded set lies in
-  the closed convex hull of the range of a sequence tending to `0`.
-* `TauCeti.totallyBounded_iff_exists_tendsto_zero_subset_closure_convexHull`: the converse also
-  holds, so this characterizes totally bounded sets.
+* {forward}`TotallyBounded.exists_tendsto_zero_subset_closure_convexHull`: a totally bounded set
+  lies in the closed convex hull of the range of a sequence tending to $`0`.
+* {forward}`TauCeti.totallyBounded_iff_exists_tendsto_zero_subset_closure_convexHull`: the converse
+  also holds, so this characterizes totally bounded sets.
 
 ## References
 
-* A. Grothendieck, *Produits tensoriels topologiques et espaces nucléaires*, Mem. Amer. Math.
-  Soc. **16** (1955).
-* R. E. Megginson, *An Introduction to Banach Space Theory*, §3.4 (the lemma preceding
+* A. Grothendieck, _Produits tensoriels topologiques et espaces nucléaires_, Mem. Amer. Math.
+  Soc. *16* (1955).
+* R. E. Megginson, _An Introduction to Banach Space Theory_, §3.4 (the lemma preceding
   Grothendieck's approximation property theorem 3.4.32).
-* J. Lindenstrauss and L. Tzafriri, *Classical Banach Spaces I*, §1.e.
+* J. Lindenstrauss and L. Tzafriri, _Classical Banach Spaces I_, §1.e.
 -/
 
 public section
@@ -48,9 +51,10 @@ open scoped Pointwise
 
 variable {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E] {s : Set E}
 
-/-- A convex set containing `0` contains `c n` for every `n` once it contains `2 • c 0` and the
-rescaled increments `2 ^ (k + 2) • (c (k + 1) - c k)`: `c n` is the sub-convex combination of
-these with weights `(1 / 2) ^ (k + 1)`, the missing weight `(1 / 2) ^ (n + 1)` lying on `0`. -/
+/-- A convex set containing $`0` contains {lean}`c n` for every {lean}`n` once it contains
+{lean}`2 • c 0` and the rescaled increments $`2^{k + 2} \cdot (c (k + 1) - c k)`: {lean}`c n` is the
+sub-convex combination of these with weights $`(1 / 2)^{k + 1}`, the missing weight
+$`(1 / 2)^{n + 1}` lying on $`0`. -/
 private lemma Convex.mem_of_two_pow_smul_sub_mem {C : Set E} (hC : Convex ℝ C) (hC0 : 0 ∈ C)
     {c : ℕ → E} (h0 : (2 : ℝ) • c 0 ∈ C) (hsucc : ∀ k, (2 : ℝ) ^ (k + 2) • (c (k + 1) - c k) ∈ C)
     (n : ℕ) : c n ∈ C := by
@@ -81,8 +85,8 @@ private lemma Convex.mem_of_two_pow_smul_sub_mem {C : Set E} (hC : Convex ℝ C)
   rw [← hzc]
   exact hC.smul_mem_of_zero_mem hC0 hz (hweight n)
 
-/-- If `y` is within `(1 / 4) ^ (k + 1)` of `a` and within `(1 / 4) ^ k` of `b`, then the rescaled
-increment `2 ^ (k + 2) • (a - b)` has norm at most `8 * (1 / 2) ^ k`. -/
+/-- If {lean}`y` is within $`(1 / 4)^{k + 1}` of {lean}`a` and within $`(1 / 4)^k` of {lean}`b`,
+then the rescaled increment $`2^{k + 2} \cdot (a - b)` has norm at most $`8 \cdot (1 / 2)^k`. -/
 private lemma norm_two_pow_smul_sub_le {a b y : E} {k : ℕ} (ha : dist y a < (1 / 4 : ℝ) ^ (k + 1))
     (hb : dist y b < (1 / 4 : ℝ) ^ k) : ‖(2 : ℝ) ^ (k + 2) • (a - b)‖ ≤ 8 * (1 / 2 : ℝ) ^ k := by
   have h4 : (1 / 4 : ℝ) ^ (k + 1) ≤ (1 / 4) ^ k :=
@@ -98,8 +102,8 @@ private lemma norm_two_pow_smul_sub_le {a b y : E} {k : ℕ} (ha : dist y a < (1
   rw [norm_smul, Real.norm_of_nonneg (by positivity), ← hpow]
   gcongr
 
-/-- **Grothendieck's compactness lemma.** A totally bounded subset of a real seminormed space lies
-in the closed convex hull of the range of a sequence tending to `0`. -/
+/-- *Grothendieck's compactness lemma.* A totally bounded subset of a real seminormed space lies
+in the closed convex hull of the range of a sequence tending to $`0`. -/
 theorem TotallyBounded.exists_tendsto_zero_subset_closure_convexHull (hs : TotallyBounded s) :
     ∃ x : ℕ → E, Tendsto x atTop (𝓝 0) ∧ s ⊆ _root_.closure (convexHull ℝ (range x)) := by
   -- Approximate each `y ∈ s` by points `c k y` of a finite `(1/4)^k`-net `N k` of `s`.
@@ -144,7 +148,7 @@ theorem TotallyBounded.exists_tendsto_zero_subset_closure_convexHull (hs : Total
 namespace TauCeti
 
 /-- A subset of a real seminormed space is totally bounded if and only if it lies in the closed
-convex hull of the range of a sequence tending to `0`. -/
+convex hull of the range of a sequence tending to $`0`. -/
 theorem totallyBounded_iff_exists_tendsto_zero_subset_closure_convexHull :
     TotallyBounded s ↔
       ∃ x : ℕ → E, Tendsto x atTop (𝓝 0) ∧ s ⊆ closure (convexHull ℝ (range x)) := by

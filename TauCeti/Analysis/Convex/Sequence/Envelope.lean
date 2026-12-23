@@ -11,54 +11,70 @@ import Mathlib.Order.Bounds.Image
 public import Mathlib.Order.ConditionallyCompleteLattice.Basic
 public import TauCeti.Analysis.Convex.Sequence.Basic
 import TauCeti.Algebra.Order.WithTop.Untop0
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lower convex envelopes of height sequences
 
-Suprema of convex height sequences are convex, so every height sequence `a` with a
+Suprema of convex height sequences are convex, so every height sequence $`a` with a
 real affine lower bound has a greatest convex minorant, its lower convex envelope.
 Newton polygons are the lower convex envelopes of coefficient valuations; this file
 contains the construction-independent geometry, with no coefficient data.
 
-The predicate `IsLowerConvexEnvelope a h` says that `h` is convex, lies below `a`, and
-dominates every convex minorant of `a`. It determines `h` uniquely, and it is satisfied
-by some `h` exactly when `a` is admissible. The total function `lowerConvexEnvelope a`
-is the pointwise supremum of the convex minorants when `a` is admissible, and the
-all-infinite sequence otherwise. That fallback is not an envelope of the inadmissible
-input: geometric conclusions about `lowerConvexEnvelope a` assume `IsAdmissible a`.
+The predicate {forward_lean (ns := TauCeti.IsLowerConvexEnvelope)}`IsLowerConvexEnvelope a h` says
+that $`h` is convex, lies below $`a`, and dominates every convex minorant of $`a`. It determines
+$`h` uniquely, and it is satisfied by some $`h` exactly when $`a` is admissible. The total function
+{forward_lean (ns := TauCeti.IsLowerConvexEnvelope)}`lowerConvexEnvelope a` is the pointwise
+supremum of the convex minorants when $`a` is admissible, and the all-infinite sequence otherwise.
+That fallback is not an envelope of the inadmissible input: geometric conclusions about
+{forward_lean (ns := TauCeti.IsLowerConvexEnvelope)}`lowerConvexEnvelope a` assume
+{forward_lean (ns := TauCeti.IsLowerConvexEnvelope)}`IsAdmissible a`.
 
 ## Main results
 
-* `IsConvexSeq.of_isLUB`: a least upper bound of a family of convex height sequences
-  is convex; `IsConvexSeq.sup` and `IsConvexSeq.iSup` are the binary and
-  indexed cases.
-* `isLowerConvexEnvelope_lowerConvexEnvelope`: an admissible sequence has
-  `lowerConvexEnvelope a` as its lower convex envelope.
-* `exists_isLowerConvexEnvelope_iff`: a lower convex envelope exists exactly for
-  admissible sequences.
-* `le_lowerConvexEnvelope_iff`: a convex sequence lies below the envelope of `a` exactly
-  when it lies below `a`.
-* `lowerConvexEnvelope_mono` and `lowerConvexEnvelope_idem`: the envelope is monotone
-  on admissible inputs and idempotent.
-* `lowerConvexEnvelope_inf_lowerConvexEnvelope`: the envelope of the pointwise minimum of two
-  admissible sequences depends only on their envelopes.
-* `lowerConvexEnvelope_ne_top_iff`: the finite domain of an admissible envelope is the
-  integer convex hull of the finite indices of the sequence.
-* `lowerConvexEnvelope_eq_of_forall_lt` and `lowerConvexEnvelope_eq_of_forall_gt`: the
-  envelope passes through the first point and, when there is one, the last point.
-* `lowerConvexEnvelope_add_affine`: adding a real affine function to the sequence adds it
-  to the envelope; `lowerConvexEnvelope_const_add` allows an infinite constant, and
-  `lowerConvexEnvelope_add_nsmul` states the shear by a finite slope.
-* `lowerConvexEnvelope_map_mul`: scaling the sequence by a positive real factor scales the
-  envelope by the same factor.
-* `lowerConvexEnvelope_shift`: shifting the sequence to the right, with infinite heights
-  at the vacated indices, shifts the envelope in the same way.
-* `lowerConvexEnvelope_reflect`: reflecting points that are infinite beyond `N` in the index
-  `N` reflects their envelope in the same way.
+* {forward (full := TauCeti.IsConvexSeq.of_isLUB)}`IsConvexSeq.of_isLUB`: a least upper bound of a
+  family of convex height sequences is convex;
+  {forward (full := TauCeti.IsConvexSeq.sup)}`IsConvexSeq.sup` and
+  {forward (full := TauCeti.IsConvexSeq.iSup)}`IsConvexSeq.iSup` are the binary and indexed cases.
+* {forward (full := TauCeti.isLowerConvexEnvelope_lowerConvexEnvelope)}`isLowerConvexEnvelope_lowerConvexEnvelope`:
+  an admissible sequence has
+  {forward_lean (ns := TauCeti.IsLowerConvexEnvelope)}`lowerConvexEnvelope a` as its lower convex
+  envelope.
+* {forward (full := TauCeti.exists_isLowerConvexEnvelope_iff)}`exists_isLowerConvexEnvelope_iff`: a
+  lower convex envelope exists exactly for admissible sequences.
+* {forward (full := TauCeti.le_lowerConvexEnvelope_iff)}`le_lowerConvexEnvelope_iff`: a convex
+  sequence lies below the envelope of $`a` exactly when it lies below $`a`.
+* {forward (full := TauCeti.lowerConvexEnvelope_mono)}`lowerConvexEnvelope_mono` and
+  {forward (full := TauCeti.lowerConvexEnvelope_idem)}`lowerConvexEnvelope_idem`: the envelope is
+  monotone on admissible inputs and idempotent.
+* {forward (full := TauCeti.lowerConvexEnvelope_inf_lowerConvexEnvelope)}`lowerConvexEnvelope_inf_lowerConvexEnvelope`:
+  the envelope of the pointwise minimum of two admissible sequences depends only on their envelopes.
+* {forward (full := TauCeti.lowerConvexEnvelope_ne_top_iff)}`lowerConvexEnvelope_ne_top_iff`: the
+  finite domain of an admissible envelope is the integer convex hull of the finite indices of the
+  sequence.
+* {forward (full := TauCeti.lowerConvexEnvelope_eq_of_forall_lt)}`lowerConvexEnvelope_eq_of_forall_lt`
+  and
+  {forward (full := TauCeti.lowerConvexEnvelope_eq_of_forall_gt)}`lowerConvexEnvelope_eq_of_forall_gt`:
+  the envelope passes through the first point and, when there is one, the last point.
+* {forward (full := TauCeti.lowerConvexEnvelope_add_affine)}`lowerConvexEnvelope_add_affine`: adding
+  a real affine function to the sequence adds it to the envelope;
+  {forward (full := TauCeti.lowerConvexEnvelope_const_add)}`lowerConvexEnvelope_const_add` allows an
+  infinite constant, and
+  {forward (full := TauCeti.lowerConvexEnvelope_add_nsmul)}`lowerConvexEnvelope_add_nsmul` states
+  the shear by a finite slope.
+* {forward (full := TauCeti.lowerConvexEnvelope_map_mul)}`lowerConvexEnvelope_map_mul`: scaling the
+  sequence by a positive real factor scales the envelope by the same factor.
+* {forward (full := TauCeti.lowerConvexEnvelope_shift)}`lowerConvexEnvelope_shift`: shifting the
+  sequence to the right, with infinite heights at the vacated indices, shifts the envelope in the
+  same way.
+* {forward (full := TauCeti.lowerConvexEnvelope_reflect)}`lowerConvexEnvelope_reflect`: reflecting
+  points that are infinite beyond $`N` in the index $`N` reflects their envelope in the same way.
 
 ## References
 
-* N. Koblitz, *p-adic Numbers, p-adic Analysis, and Zeta-Functions*, second edition,
+* N. Koblitz, _p-adic Numbers, p-adic Analysis, and Zeta-Functions_, second edition,
   Graduate Texts in Mathematics 58, Springer, 1984, Chapter IV §3.
 -/
 
@@ -108,7 +124,8 @@ theorem sup {g h : ℕ → WithTop ℝ} (hg : IsConvexSeq g) (hh : IsConvexSeq h
   of_isLUB (by simp [hg, hh]) isLUB_pair
 
 /-- The pointwise supremum of a family of convex height sequences is convex. For the empty family
-the supremum is the junk value `sSup ∅ = 0` of `WithTop ℝ`, the constant sequence `0`. -/
+the supremum is the junk value {lean}`sSup ∅ = 0` of {lean}`WithTop ℝ`, the constant sequence $`0`.
+-/
 theorem iSup {ι : Sort*} {g : ι → ℕ → WithTop ℝ}
     (hg : ∀ i, IsConvexSeq (g i)) : IsConvexSeq fun n => ⨆ i, g i n := by
   rcases isEmpty_or_nonempty ι with hι | hι
@@ -126,8 +143,8 @@ end IsConvexSeq
 
 /-! ### Lower convex envelopes -/
 
-/-- `h` is the lower convex envelope of `a`: it is a convex minorant of `a` that
-dominates every convex minorant of `a`. -/
+/-- {lean}`h` is the lower convex envelope of {lean}`a`: it is a convex minorant of {lean}`a` that
+dominates every convex minorant of {lean}`a`. -/
 structure IsLowerConvexEnvelope (a h : ℕ → WithTop ℝ) : Prop where
   /-- The envelope is convex. -/
   isConvexSeq : IsConvexSeq h
@@ -193,7 +210,7 @@ theorem isAdmissible_of_lowerConvexEnvelope_ne_top {n : ℕ}
   by_contra ha
   exact hn (congrFun (lowerConvexEnvelope_of_not_isAdmissible ha) n)
 
-/-- An admissible sequence has `lowerConvexEnvelope a` as its lower convex envelope. -/
+/-- An admissible sequence has {lean}`lowerConvexEnvelope a` as its lower convex envelope. -/
 theorem isLowerConvexEnvelope_lowerConvexEnvelope (ha : IsAdmissible a) :
     IsLowerConvexEnvelope a (lowerConvexEnvelope a) := by
   have hlub : IsLUB {g : ℕ → WithTop ℝ | IsConvexSeq g ∧ g ≤ a} (lowerConvexEnvelope a) :=
@@ -207,13 +224,13 @@ theorem exists_isLowerConvexEnvelope_iff :
     (∃ h, IsLowerConvexEnvelope a h) ↔ IsAdmissible a :=
   ⟨fun ⟨_, hh⟩ => hh.isAdmissible, fun ha => ⟨_, isLowerConvexEnvelope_lowerConvexEnvelope ha⟩⟩
 
-/-- Any lower convex envelope of `a` is the total function `lowerConvexEnvelope a`. -/
+/-- Any lower convex envelope of {lean}`a` is the total function {lean}`lowerConvexEnvelope a`. -/
 theorem IsLowerConvexEnvelope.eq_lowerConvexEnvelope (hh : IsLowerConvexEnvelope a h) :
     h = lowerConvexEnvelope a :=
   hh.unique (isLowerConvexEnvelope_lowerConvexEnvelope hh.isAdmissible)
 
 /-- For an admissible sequence, being its lower convex envelope is equality with
-`lowerConvexEnvelope a`. -/
+{lean}`lowerConvexEnvelope a`. -/
 theorem isLowerConvexEnvelope_iff_eq (ha : IsAdmissible a) :
     IsLowerConvexEnvelope a h ↔ h = lowerConvexEnvelope a :=
   ⟨IsLowerConvexEnvelope.eq_lowerConvexEnvelope,
@@ -236,8 +253,8 @@ theorem le_lowerConvexEnvelope (hh : IsConvexSeq h) (hha : h ≤ a) :
     h ≤ lowerConvexEnvelope a :=
   (isLowerConvexEnvelope_lowerConvexEnvelope (hh.isAdmissible.mono hha)).greatest hh hha
 
-/-- For an admissible sequence `a`, a convex sequence lies below the envelope of `a`
-exactly when it lies below `a`. -/
+/-- For an admissible sequence {lean}`a`, a convex sequence lies below the envelope of {lean}`a`
+exactly when it lies below {lean}`a`. -/
 theorem le_lowerConvexEnvelope_iff (ha : IsAdmissible a) (hh : IsConvexSeq h) :
     h ≤ lowerConvexEnvelope a ↔ h ≤ a :=
   ⟨fun hle => hle.trans (lowerConvexEnvelope_le ha), le_lowerConvexEnvelope hh⟩
@@ -258,17 +275,18 @@ theorem lowerConvexEnvelope_idem (a : ℕ → WithTop ℝ) :
     lowerConvexEnvelope (lowerConvexEnvelope a) = lowerConvexEnvelope a :=
   (isConvexSeq_lowerConvexEnvelope a).lowerConvexEnvelope_eq
 
-/-- The envelope is monotone on admissible inputs: a lower admissible bound `b ≤ a`, not
-necessarily convex, has envelope below that of `a`. -/
+/-- The envelope is monotone on admissible inputs: a lower admissible bound $`b \le a`, not
+necessarily convex, has envelope below that of {lean}`a`. -/
 theorem lowerConvexEnvelope_mono (hb : IsAdmissible b) (hba : b ≤ a) :
     lowerConvexEnvelope b ≤ lowerConvexEnvelope a :=
   le_lowerConvexEnvelope (isConvexSeq_lowerConvexEnvelope b)
     ((lowerConvexEnvelope_le hb).trans hba)
 
-/-- For admissible `a` and `b`, the envelope of the pointwise minimum of their envelopes is the
-envelope of `a ⊓ b`. So the greatest convex minorant of `a ⊓ b` depends only on the envelopes of
-`a` and `b`, and by `le_lowerConvexEnvelope` it lies above every common convex minorant of the
-two envelopes. The pointwise minimum of two envelopes need not itself be convex. -/
+/-- For admissible {lean}`a` and {lean}`b`, the envelope of the pointwise minimum of their envelopes
+is the envelope of $`a \sqcap b`. So the greatest convex minorant of $`a \sqcap b` depends only on
+the envelopes of {lean}`a` and {lean}`b`, and by {name}`le_lowerConvexEnvelope` it lies above every
+common convex minorant of the two envelopes. The pointwise minimum of two envelopes need not itself
+be convex. -/
 theorem lowerConvexEnvelope_inf_lowerConvexEnvelope (ha : IsAdmissible a) (hb : IsAdmissible b) :
     lowerConvexEnvelope (lowerConvexEnvelope a ⊓ lowerConvexEnvelope b) =
       lowerConvexEnvelope (a ⊓ b) :=
@@ -282,8 +300,8 @@ theorem lowerConvexEnvelope_inf_lowerConvexEnvelope (ha : IsAdmissible a) (hb : 
 
 /-! ### Finite domain and endpoints -/
 
-/-- If `a` is infinite off an order-connected set `s`, the envelope is infinite off `s`
-as well. -/
+/-- If {lean}`a` is infinite off an order-connected set {lean}`s`, the envelope is infinite off
+{lean}`s` as well. -/
 private theorem lowerConvexEnvelope_eq_top_of_notMem {s : Set ℕ} (hs : s.OrdConnected)
     (hoff : ∀ k ∉ s, a k = ⊤) {n : ℕ} (hn : n ∉ s) : lowerConvexEnvelope a n = ⊤ := by
   by_cases ha : IsAdmissible a
@@ -296,13 +314,13 @@ private theorem lowerConvexEnvelope_eq_top_of_notMem {s : Set ℕ} (hs : s.OrdCo
     · simp [hk, hoff k hk]
   · simp [lowerConvexEnvelope_of_not_isAdmissible ha]
 
-/-- The envelope is infinite at `n` if every point at or before `n` is infinite. -/
+/-- The envelope is infinite at {lean}`n` if every point at or before {lean}`n` is infinite. -/
 theorem lowerConvexEnvelope_eq_top_of_forall_le {n : ℕ} (hn : ∀ i ≤ n, a i = ⊤) :
     lowerConvexEnvelope a n = ⊤ :=
   lowerConvexEnvelope_eq_top_of_notMem Set.ordConnected_Ioi
     (fun k hk => hn k (not_lt.mp hk)) (lt_irrefl n)
 
-/-- The envelope is infinite at `n` if every point at or after `n` is infinite. -/
+/-- The envelope is infinite at {lean}`n` if every point at or after {lean}`n` is infinite. -/
 theorem lowerConvexEnvelope_eq_top_of_forall_ge {n : ℕ} (hn : ∀ k, n ≤ k → a k = ⊤) :
     lowerConvexEnvelope a n = ⊤ :=
   lowerConvexEnvelope_eq_top_of_notMem Set.ordConnected_Iio
@@ -326,8 +344,9 @@ theorem lowerConvexEnvelope_ne_top_iff (ha : IsAdmissible a) {n : ℕ} :
     exact (isConvexSeq_lowerConvexEnvelope a).ne_top_of_le_of_le
       (ne_top_of_le_ne_top hi (hle i)) (ne_top_of_le_ne_top hk (hle k)) hin hnk
 
-/-- If an affine line through `(p, a p)` lies below `a` on an order-connected set `s`
-containing `p`, and `a` is infinite off `s`, then the envelope agrees with `a` at `p`. -/
+/-- If an affine line through {lean}`(p, a p)` lies below {lean}`a` on an order-connected set
+{lean}`s` containing {lean}`p`, and {lean}`a` is infinite off {lean}`s`, then the envelope agrees
+with {lean}`a` at {lean}`p`. -/
 private theorem lowerConvexEnvelope_eq_of_affine_le {s : Set ℕ} (hs : s.OrdConnected)
     {p : ℕ} (hps : p ∈ s) (hoff : ∀ n ∉ s, a n = ⊤) {c m : ℝ}
     (hline : ∀ n ∈ s, ((c + m * n : ℝ) : WithTop ℝ) ≤ a n)
@@ -343,7 +362,7 @@ private theorem lowerConvexEnvelope_eq_of_affine_le {s : Set ℕ} (hs : s.OrdCon
   simpa [hps, hp] using le_lowerConvexEnvelope hcv hga p
 
 /-- An admissible envelope passes through the first point of the sequence: if every point
-before `p` is infinite, the envelope agrees with the sequence at `p`. -/
+before {lean}`p` is infinite, the envelope agrees with the sequence at {lean}`p`. -/
 theorem lowerConvexEnvelope_eq_of_forall_lt (ha : IsAdmissible a) {p : ℕ}
     (hp : ∀ n < p, a n = ⊤) : lowerConvexEnvelope a p = a p := by
   by_cases hap : a p = ⊤
@@ -371,7 +390,7 @@ theorem lowerConvexEnvelope_eq_of_forall_lt (ha : IsAdmissible a) {p : ℕ}
     nlinarith
 
 /-- The envelope passes through the last point of the sequence, when there is one: if
-every point after `p` is infinite, the envelope agrees with the sequence at `p`. Such a
+every point after {lean}`p` is infinite, the envelope agrees with the sequence at {lean}`p`. Such a
 sequence has only finitely many finite points, so it is automatically admissible. -/
 theorem lowerConvexEnvelope_eq_of_forall_gt {p : ℕ}
     (hp : ∀ n, p < n → a n = ⊤) : lowerConvexEnvelope a p = a p := by
@@ -418,8 +437,8 @@ theorem IsLowerConvexEnvelope.add_affine (hh : IsLowerConvexEnvelope a h) (c m :
   rwa [hcancel] at hle
 
 /-- Adding a real affine function to a sequence adds it to the envelope. This holds for
-inadmissible sequences too, where both sides are the all-infinite fallback. With `m = 0`
-it is a height translation; with `c = 0` it is a shear. -/
+inadmissible sequences too, where both sides are the all-infinite fallback. With $`m = 0`
+it is a height translation; with $`c = 0` it is a shear. -/
 theorem lowerConvexEnvelope_add_affine (a : ℕ → WithTop ℝ) (c m : ℝ) :
     lowerConvexEnvelope (fun n => a n + ((c + m * n : ℝ) : WithTop ℝ)) =
       fun n => lowerConvexEnvelope a n + ((c + m * n : ℝ) : WithTop ℝ) := by
@@ -442,9 +461,9 @@ theorem lowerConvexEnvelope_const_add (t : WithTop ℝ) (a : ℕ → WithTop ℝ
   | coe r =>
     simpa [add_comm] using lowerConvexEnvelope_add_affine a r 0
 
-/-- Adding the shear `n ↦ n • t` of a finite slope `t` to a sequence adds it to the envelope.
-The finiteness hypothesis is needed: `n • ⊤` is `0` at `n = 0` and `⊤` elsewhere, which is
-not affine. -/
+/-- Adding the shear $`n \mapsto n \cdot t` of a finite slope {lean}`t` to a sequence adds it to the
+envelope. The finiteness hypothesis is needed: $`n \cdot \top` is $`0` at $`n = 0` and $`\top`
+elsewhere, which is not affine. -/
 theorem lowerConvexEnvelope_add_nsmul (a : ℕ → WithTop ℝ) {t : WithTop ℝ} (ht : t ≠ ⊤) :
     lowerConvexEnvelope (fun n => a n + n • t) = fun n => lowerConvexEnvelope a n + n • t := by
   lift t to ℝ using ht with m
@@ -486,7 +505,7 @@ theorem lowerConvexEnvelope_map_mul (a : ℕ → WithTop ℝ) {c : ℝ} (hc : 0 
 
 /-! ### Translation of indices -/
 
-/-- Shifting the points `k` places to the right, with infinite heights at the first `k`
+/-- Shifting the points {lean}`k` places to the right, with infinite heights at the first {lean}`k`
 indices, shifts their lower convex envelope in the same way. -/
 theorem IsLowerConvexEnvelope.shift (hh : IsLowerConvexEnvelope a h) (k : ℕ) :
     IsLowerConvexEnvelope (fun n => if k ≤ n then a (n - k) else ⊤)
@@ -502,7 +521,7 @@ theorem IsLowerConvexEnvelope.shift (hh : IsLowerConvexEnvelope a h) (k : ℕ) :
     · simpa [Nat.sub_add_cancel hkn] using hle (n - k)
     · exact le_top
 
-/-- Shifting a sequence `k` places to the right, with infinite heights at the first `k`
+/-- Shifting a sequence {lean}`k` places to the right, with infinite heights at the first {lean}`k`
 indices, shifts its lower convex envelope in the same way. This holds for inadmissible
 sequences too, where both sides are the all-infinite fallback. -/
 theorem lowerConvexEnvelope_shift (a : ℕ → WithTop ℝ) (k : ℕ) :
@@ -519,9 +538,9 @@ theorem lowerConvexEnvelope_shift (a : ℕ → WithTop ℝ) (k : ℕ) :
 
 /-! ### Reflection of indices -/
 
-/-- Reflecting points in `N`, when they are infinite beyond `N`, reflects their lower convex
-envelope in the same way. The hypothesis is needed, since reflection discards the points beyond
-`N`, which may affect the envelope on `[0, N]`. -/
+/-- Reflecting points in {lean}`N`, when they are infinite beyond {lean}`N`, reflects their lower
+convex envelope in the same way. The hypothesis is needed, since reflection discards the points
+beyond {lean}`N`, which may affect the envelope on $`[0, N]`. -/
 theorem IsLowerConvexEnvelope.reflect (hh : IsLowerConvexEnvelope a h) {N : ℕ}
     (ha : ∀ n, N < n → a n = ⊤) :
     IsLowerConvexEnvelope (fun n => if n ≤ N then a (N - n) else ⊤)
@@ -541,8 +560,8 @@ theorem IsLowerConvexEnvelope.reflect (hh : IsLowerConvexEnvelope a h) {N : ℕ}
     · simpa [Nat.sub_sub_self hn] using hle (N - n)
     · exact le_top
 
-/-- Reflecting points in `N`, when they are infinite beyond `N`, reflects their lower convex
-envelope in the same way. -/
+/-- Reflecting points in {lean}`N`, when they are infinite beyond {lean}`N`, reflects their lower
+convex envelope in the same way. -/
 theorem lowerConvexEnvelope_reflect {N : ℕ} (ha : ∀ n, N < n → a n = ⊤) :
     lowerConvexEnvelope (fun n => if n ≤ N then a (N - n) else ⊤) =
       fun n => if n ≤ N then lowerConvexEnvelope a (N - n) else ⊤ :=

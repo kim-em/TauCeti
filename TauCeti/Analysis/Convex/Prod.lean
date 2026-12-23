@@ -6,18 +6,23 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.Convex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fibers of convex subsets of products
 
-For a convex set `s ⊆ V × W`, each fiber `Prod.mk v ⁻¹' s` is convex, and a convex combination
-of two fibers, formed by pointwise Minkowski operations, lies in the fiber over the
-corresponding convex combination of base points. The second inclusion is the set-level input
-for Brunn's concavity principle, which compares fiber volumes by the Brunn–Minkowski inequality.
+For a convex set $`s \subseteq V \times W`, each fiber {forward_lean}`Prod.mk v ⁻¹' s` is convex,
+and a convex combination of two fibers, formed by pointwise Minkowski operations, lies in the fiber
+over the corresponding convex combination of base points. The second inclusion is the set-level
+input for Brunn's concavity principle, which compares fiber volumes by the Brunn–Minkowski
+inequality.
 
-A strip `|u.1| < a` of a product `𝕜 × W` is convex (`TauCeti.convex_setOf_abs_fst_lt`). Convexity
-transfers between subsets of `V × 𝕜` that correspond under a nonzero rescaling of the height
-coordinate (`TauCeti.convex_of_height_scale`).
+A strip $`|u_1| < a` of a product $`\mathbb{k} \times W` is convex
+({forward}`TauCeti.convex_setOf_abs_fst_lt`). Convexity transfers between subsets of
+$`V \times \mathbb{k}` that correspond under a nonzero rescaling of the height coordinate
+({forward}`TauCeti.convex_of_height_scale`).
 -/
 
 public section
@@ -45,15 +50,15 @@ theorem Convex.smul_preimage_prodMk_add_smul_preimage_prodMk_subset [SMul 𝕜 V
 
 namespace TauCeti
 
-/-- A strip `|u.1| < a` of a product `𝕜 × W` is convex. -/
+/-- A strip $`|u_1| < a` of a product $`\mathbb{k} \times W` is convex. -/
 theorem convex_setOf_abs_fst_lt {𝕜 W : Type*} [Ring 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
     [AddCommMonoid W] [SMul 𝕜 W] (a : 𝕜) : Convex 𝕜 {u : 𝕜 × W | |u.1| < a} := by
   have : {u : 𝕜 × W | |u.1| < a} = Ioo (-a) a ×ˢ univ := by
     ext v; simp [abs_lt]
   exact this ▸ (convex_Ioo (-a) a).prod convex_univ
 
-/-- Rescaling the height coordinate by a nonzero scalar `r` transfers convexity from a subset of
-`V × 𝕜` to any subset that corresponds to it under that rescaling. -/
+/-- Rescaling the height coordinate by a nonzero scalar {lean}`r` transfers convexity from a subset
+of $`V \times \mathbb{k}` to any subset that corresponds to it under that rescaling. -/
 theorem convex_of_height_scale {𝕜 V : Type*} [Semifield 𝕜] [PartialOrder 𝕜] [AddCommMonoid V]
     [SMul 𝕜 V] {s t : Set (V × 𝕜)} {r : 𝕜} (hr : r ≠ 0) (hst : ∀ x τ, (x, τ) ∈ s ↔ (x, r * τ) ∈ t)
     (h : Convex 𝕜 s) : Convex 𝕜 t := by

@@ -9,41 +9,48 @@ public import TauCeti.Analysis.Distribution.SchwartzSpace.Fourier
 public import TauCeti.Analysis.Distribution.SchwartzSpace.Deriv
 public import TauCeti.Analysis.Normed.Module.Complexification
 import TauCeti.Analysis.Distribution.TemperateGrowth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The resolvent of the Laplacian on Schwartz space
 
-For `c > 0` the shifted Laplacian `-Δ + c` is a bijection of Schwartz space. With Mathlib's
-normalization of the Fourier transform, `𝓕 (Δ f) ξ = -(2π)² ‖ξ‖² 𝓕 f ξ`, so `-Δ + c` is the Fourier
-multiplier with symbol `(2π)² ‖ξ‖² + c`. This symbol is bounded below by `c`, and its reciprocal
-`((2π)² ‖ξ‖² + c)⁻¹` has temperate growth, so the Fourier multiplier with the reciprocal symbol is
-a continuous inverse of `-Δ + c` on Schwartz functions with values in a complex Banach space.
+For $`c > 0` the shifted Laplacian $`-\Delta + c` is a bijection of Schwartz space. With Mathlib's
+normalization of the Fourier transform,
+$`\mathcal{F}(\Delta f)(\xi) = -(2\pi)^2 \|\xi\|^2 \mathcal{F} f(\xi)`, so $`-\Delta + c` is the
+Fourier multiplier with symbol $`(2\pi)^2 \|\xi\|^2 + c`. This symbol is bounded below by $`c`, and
+its reciprocal $`((2\pi)^2 \|\xi\|^2 + c)^{-1}` has temperate growth, so the Fourier multiplier with
+the reciprocal symbol is a continuous inverse of $`-\Delta + c` on Schwartz functions with values in
+a complex Banach space.
 
-For Schwartz functions with values in a real Banach space `G`, the Fourier transform is not
+For Schwartz functions with values in a real Banach space $`G`, the Fourier transform is not
 available directly, since it takes values in a complex space. We embed the values in the
-complexification `TauCeti.Complexification G`, apply the complex inverse, and take real parts.
-Since the Laplacian commutes with these real-linear maps, the result is a continuous real-linear
-inverse `SchwartzMap.laplacianResolvent c` of `-Δ + c` on `𝓢(E, G)`, which is the resolvent
-`(c - Δ)⁻¹` of the Laplacian at `c`.
+complexification {forward_lean}`TauCeti.Complexification G`, apply the complex inverse, and take
+real parts. Since the Laplacian commutes with these real-linear maps, the result is a continuous
+real-linear inverse {forward}`SchwartzMap.laplacianResolvent` at $`c` of $`-\Delta + c` on
+$`\mathcal{S}(E, G)`, which is the resolvent $`(c - \Delta)^{-1}` of the Laplacian at $`c`.
 
-Inverting `-Δ + c` is the basic step in inverting constant-coefficient first-order operators `L`
-satisfying a Weitzenböck identity `L* L = L L* = -Δ + c`: then `L⁻¹ = L* (-Δ + c)⁻¹`.
+Inverting $`-\Delta + c` is the basic step in inverting constant-coefficient first-order operators
+$`L` satisfying a Weitzenböck identity $`L^* L = L L^* = -\Delta + c`: then
+$`L^{-1} = L^* (-\Delta + c)^{-1}`.
 
 ## Main declarations
 
-* `TauCeti.hasTemperateGrowth_inv_mul_norm_sq_add`: the symbol `(a ‖ξ‖² + c)⁻¹`, for `a ≥ 0` and
-  `c > 0`, has temperate growth.
-* `SchwartzMap.neg_laplacian_fourierMultiplierCLM_add_smul` and
-  `SchwartzMap.fourierMultiplierCLM_neg_laplacian_add_smul`: the Fourier multiplier with symbol
-  `((2π)² ‖ξ‖² + c)⁻¹` is a two-sided inverse of `-Δ + c` on complex Schwartz space.
-* `SchwartzMap.laplacianResolvent c`: the inverse of `-Δ + c` on Schwartz functions with values in
-  a real Banach space, characterized by
-  `SchwartzMap.neg_laplacian_laplacianResolvent_add_smul` and
-  `SchwartzMap.laplacianResolvent_neg_laplacian_add_smul`.
+* {forward}`TauCeti.hasTemperateGrowth_inv_mul_norm_sq_add`: the symbol $`(a \|\xi\|^2 + c)^{-1}`,
+  for $`a \ge 0` and $`c > 0`, has temperate growth.
+* {forward}`SchwartzMap.neg_laplacian_fourierMultiplierCLM_add_smul` and
+  {forward}`SchwartzMap.fourierMultiplierCLM_neg_laplacian_add_smul`: the Fourier multiplier with
+  symbol $`((2\pi)^2 \|\xi\|^2 + c)^{-1}` is a two-sided inverse of $`-\Delta + c` on complex
+  Schwartz space.
+* {forward}`SchwartzMap.laplacianResolvent` at $`c`: the inverse of $`-\Delta + c` on Schwartz
+  functions with values in a real Banach space, characterized by
+  {forward}`SchwartzMap.neg_laplacian_laplacianResolvent_add_smul` and
+  {forward}`SchwartzMap.laplacianResolvent_neg_laplacian_add_smul`.
 
 ## References
 
-* M. Taylor, *Partial Differential Equations I*, Chapter 3, §1 (the Fourier transform on Schwartz
+* M. Taylor, _Partial Differential Equations I_, Chapter 3, §1 (the Fourier transform on Schwartz
   space and constant-coefficient operators).
 -/
 
@@ -55,8 +62,8 @@ open scoped SchwartzMap Laplacian Real
 
 namespace TauCeti
 
-/-- The symbol `ξ ↦ (a ‖ξ‖² + c)⁻¹`, for `a ≥ 0` and `c > 0`, has temperate growth. It is a
-rescaling of the Bessel potential `(1 + ‖ξ‖²)⁻¹`. -/
+/-- The symbol $`\xi \mapsto (a \|\xi\|^2 + c)^{-1}`, for $`a \ge 0` and $`c > 0`, has temperate
+growth. It is a rescaling of the Bessel potential $`(1 + \|\xi\|^2)^{-1}`. -/
 theorem hasTemperateGrowth_inv_mul_norm_sq_add {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] {a c : ℝ} (ha : 0 ≤ a) (hc : 0 < c) :
     (fun ξ : E ↦ (a * ‖ξ‖ ^ 2 + c)⁻¹).HasTemperateGrowth := by
@@ -76,7 +83,8 @@ variable {𝕜 F : Type*} [RCLike 𝕜] [NormedAddCommGroup F] [NormedSpace ℂ 
 
 variable [CompleteSpace F]
 
-/-- The Fourier multiplier with symbol `((2π)² ‖ξ‖² + c)⁻¹` is a right inverse of `-Δ + c`. -/
+/-- The Fourier multiplier with symbol $`((2\pi)^2 \|\xi\|^2 + c)^{-1}` is a right inverse of
+$`-\Delta + c`. -/
 @[simp]
 theorem neg_laplacian_fourierMultiplierCLM_add_smul {c : ℝ} (hc : 0 < c) (f : 𝓢(E, F)) :
     -Δ (fourierMultiplierCLM F (fun ξ : E ↦ ((2 * π) ^ 2 * ‖ξ‖ ^ 2 + c)⁻¹) f) +
@@ -101,7 +109,8 @@ theorem neg_laplacian_fourierMultiplierCLM_add_smul {c : ℝ} (hc : 0 < c) (f : 
   simpa [laplacian_eq_fourierMultiplierCLM, fourierMultiplierCLM_fourierMultiplierCLM_apply hn hg]
     using congr($hop f)
 
-/-- The Fourier multiplier with symbol `((2π)² ‖ξ‖² + c)⁻¹` is a left inverse of `-Δ + c`. -/
+/-- The Fourier multiplier with symbol $`((2\pi)^2 \|\xi\|^2 + c)^{-1}` is a left inverse of
+$`-\Delta + c`. -/
 @[simp]
 theorem fourierMultiplierCLM_neg_laplacian_add_smul {c : ℝ} (hc : 0 < c) (f : 𝓢(E, F)) :
     fourierMultiplierCLM F (fun ξ : E ↦ ((2 * π) ^ 2 * ‖ξ‖ ^ 2 + c)⁻¹) (-Δ f + c • f) = f := by
@@ -116,12 +125,12 @@ open TauCeti.Complexification
 
 variable {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
 
-/-- The **resolvent of the Laplacian** `(c - Δ)⁻¹` on Schwartz functions with values in a real
-Banach space `G`. For `c > 0` it is the two-sided inverse of `-Δ + c`
-(`neg_laplacian_laplacianResolvent_add_smul` and `laplacianResolvent_neg_laplacian_add_smul`). It
-is the real part of the Fourier multiplier with symbol `((2π)² ‖ξ‖² + c)⁻¹`, applied to the
-complexification `TauCeti.Complexification G` of the values. For `c ≤ 0` the value is not
-meaningful. -/
+/-- The *resolvent of the Laplacian* $`(c - \Delta)^{-1}` on Schwartz functions with values in a
+real Banach space {lean}`G`. For $`c > 0` it is the two-sided inverse of $`-\Delta + c`
+({forward}`neg_laplacian_laplacianResolvent_add_smul` and
+{forward}`laplacianResolvent_neg_laplacian_add_smul`). It is the real part of the Fourier multiplier
+with symbol $`((2\pi)^2 \|\xi\|^2 + c)^{-1}`, applied to the complexification
+{lean}`TauCeti.Complexification G` of the values. For $`c \le 0` the value is not meaningful. -/
 def laplacianResolvent (c : ℝ) : 𝓢(E, G) →L[ℝ] 𝓢(E, G) :=
   postcompCLM (reCLM G) ∘L
     fourierMultiplierCLM (TauCeti.Complexification G)
@@ -137,7 +146,7 @@ private theorem laplacianResolvent_apply (c : ℝ) (f : 𝓢(E, G)) :
 
 variable [CompleteSpace G]
 
-/-- The resolvent of the Laplacian is a right inverse of `-Δ + c`, for `c > 0`. -/
+/-- The resolvent of the Laplacian is a right inverse of $`-\Delta + c`, for $`c > 0`. -/
 @[simp]
 theorem neg_laplacian_laplacianResolvent_add_smul {c : ℝ} (hc : 0 < c) (f : 𝓢(E, G)) :
     -Δ (laplacianResolvent c f) + c • laplacianResolvent c f = f := by
@@ -159,7 +168,7 @@ theorem laplacianResolvent_laplacian {c : ℝ} (f : 𝓢(E, G)) :
   have hreal := congrArg (postcompCLM (reCLM G)) hcomplex
   simpa only [laplacianResolvent_apply, SchwartzMap.laplacian_postcompCLM] using hreal
 
-/-- The resolvent of the Laplacian is a left inverse of `-Δ + c`, for `c > 0`. -/
+/-- The resolvent of the Laplacian is a left inverse of $`-\Delta + c`, for $`c > 0`. -/
 @[simp]
 theorem laplacianResolvent_neg_laplacian_add_smul {c : ℝ} (hc : 0 < c) (f : 𝓢(E, G)) :
     laplacianResolvent c (-Δ f + c • f) = f := by
@@ -169,7 +178,7 @@ theorem laplacianResolvent_neg_laplacian_add_smul {c : ℝ} (hc : 0 < c) (f : �
 end Real
 
 /-- On complex-valued Schwartz space, the real resolvent is the Fourier multiplier with
-symbol `((2π)² ‖ξ‖² + c)⁻¹`. -/
+symbol $`((2\pi)^2 \|\xi\|^2 + c)^{-1}`. -/
 theorem laplacianResolvent_eq_fourierMultiplierCLM
     {G : Type*} [NormedAddCommGroup G] [NormedSpace ℂ G] [CompleteSpace G]
     {c : ℝ} (hc : 0 < c) (f : 𝓢(E, G)) :

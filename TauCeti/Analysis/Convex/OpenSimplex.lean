@@ -16,74 +16,82 @@ import TauCeti.Analysis.Normed.Affine.AddTorsor.Bases
 import TauCeti.Data.Fin.Tuple.Basic
 import TauCeti.LinearAlgebra.AffineSpace.Simplex.Basic
 import TauCeti.Topology.Algebra.Affine.Segment
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Open simplices
 
-The *open simplex* spanned by an affinely independent finite family `p` of points of a real
-normed space is the intrinsic interior of its convex hull. This file
-identifies it with the set of affine combinations of `p` with all weights positive
-(`AffineIndependent.mem_intrinsicInterior_convexHull_iff`) — equivalently, the image of the open
-standard simplex `TauCeti.openStdSimplex ℝ ι` under `w ↦ ∑ i, w i • p i`
-(`AffineIndependent.intrinsicInterior_convexHull_eq_image_sum_smul`) — and shows that a proper face
-misses it: a point of the open simplex lying in the convex hull of `p '' s` forces `s` to contain
-every index (`AffineIndependent.eq_univ_of_mem_intrinsicInterior_convexHull`). For two distinct
-points the open simplex is the open segment between them
-(`TauCeti.intrinsicInterior_segment`), so the intrinsic interior of a nondegenerate closed interval
-of `ℝ` is the open interval (`TauCeti.intrinsicInterior_Icc`). A point of a simplex outside the
-faces opposite its vertices lies in its open simplex
-(`Affine.Simplex.mem_intrinsicInterior_convexHull_of_notMem_faceOpposite`); for three points this
-says a point of the filled triangle off its three edges lies in its relative interior
-(`TauCeti.mem_intrinsicInterior_convexHull_triple_of_notMem_edges`). The centroid of the
-family lies in its open simplex (`AffineIndependent.centroid_mem_intrinsicInterior_convexHull`),
-and its continuous affine barycentric coordinates assemble into a global affine map
-`E →ᵃ[ℝ] (ι → ℝ)` mapping the closed and open simplices into the closed and open standard simplices
-(`AffineIndependent.exists_affineMap_barycentricCoord`).
+The _open simplex_ spanned by an affinely independent finite family $`p` of points of a real normed
+space is the intrinsic interior of its convex hull. This file identifies it with the set of affine
+combinations of $`p` with all weights positive
+({forward}`AffineIndependent.mem_intrinsicInterior_convexHull_iff`) — equivalently, the image of the
+open standard simplex {forward_lean}`TauCeti.openStdSimplex ℝ ι` under
+$`w \mapsto \sum_i w(i) \cdot p(i)`
+({forward}`AffineIndependent.intrinsicInterior_convexHull_eq_image_sum_smul`) — and shows that a
+proper face misses it: a point of the open simplex lying in the convex hull of $`p '' s` forces $`s`
+to contain every index ({forward}`AffineIndependent.eq_univ_of_mem_intrinsicInterior_convexHull`).
+For two distinct points the open simplex is the open segment between them
+({forward}`TauCeti.intrinsicInterior_segment`), so the intrinsic interior of a nondegenerate closed
+interval of $`\mathbb{R}` is the open interval ({forward}`TauCeti.intrinsicInterior_Icc`). A point
+of a simplex outside the faces opposite its vertices lies in its open simplex
+({forward}`Affine.Simplex.mem_intrinsicInterior_convexHull_of_notMem_faceOpposite`); for three
+points this says a point of the filled triangle off its three edges lies in its relative interior
+({forward}`TauCeti.mem_intrinsicInterior_convexHull_triple_of_notMem_edges`). The centroid of the
+family lies in its open simplex
+({forward}`AffineIndependent.centroid_mem_intrinsicInterior_convexHull`), and its continuous affine
+barycentric coordinates assemble into a global affine map from $`E` to $`\iota \to \mathbb{R}`
+mapping the closed and open simplices into the closed and open standard simplices
+({forward}`AffineIndependent.exists_affineMap_barycentricCoord`).
 
-For the standard simplex in `ι → ℝ`, this identifies the intrinsic interior of the face spanned by
-a set `t` of coordinate vertices `Pi.single i 1` with the points of that face whose coordinates in
-`t` are strictly positive (`TauCeti.intrinsicInterior_convexHull_pi_single`), and in particular
-identifies the intrinsic interior of the standard simplex with `TauCeti.openStdSimplex ℝ ι` and the
-intrinsic interior of each facet opposite a vertex `i` with `TauCeti.openStdSimplexFacet ℝ i`
-(`TauCeti.intrinsicInterior_range_toFun_comp_weights`,
-`TauCeti.intrinsicInterior_facet_range_toFun_comp_weights`).
+For the standard simplex in $`\iota \to \mathbb{R}`, this identifies the intrinsic interior of the
+face spanned by a set $`t` of coordinate vertices {name}`Pi.single` $`i` $`1` with the points of
+that face whose coordinates in $`t` are strictly positive
+({forward}`TauCeti.intrinsicInterior_convexHull_pi_single`), and in particular identifies the
+intrinsic interior of the standard simplex with {forward_lean}`TauCeti.openStdSimplex ℝ ι` and the
+intrinsic interior of each facet opposite a vertex $`i` with
+{forward_lean}`TauCeti.openStdSimplexFacet ℝ i`
+({forward}`TauCeti.intrinsicInterior_range_toFun_comp_weights`,
+{forward}`TauCeti.intrinsicInterior_facet_range_toFun_comp_weights`).
 
-So the open simplices of the faces of a simplex partition it, which is what makes the open
-simplices of a geometric simplicial complex disjoint
-(`Geometry.SimplicialComplex.eq_of_mem_intrinsicInterior`).
+So the open simplices of the faces of a simplex partition it, which is what makes the open simplices
+of a geometric simplicial complex disjoint
+({name (scope := "TauCeti.Analysis.Convex.SimplicialComplex.Carrier")}`Geometry.SimplicialComplex.eq_of_mem_intrinsicInterior`).
 
-The proofs read the weights through continuous barycentric coordinates: continuous affine
-functions on the whole space which read off the weight of each point of `p` in every affine
-combination (`AffineIndependent.exists_continuousAffineMap_apply_affineCombination`). The ambient
-space need not be finite-dimensional.
+The proofs read the weights through continuous barycentric coordinates: continuous affine functions
+on the whole space which read off the weight of each point of $`p` in every affine combination
+({name}`AffineIndependent.exists_continuousAffineMap_apply_affineCombination`). The ambient space
+need not be finite-dimensional.
 
 ## Main results
 
-* `AffineIndependent.mem_intrinsicInterior_convexHull_iff`,
-  `AffineIndependent.intrinsicInterior_convexHull_eq_image_sum_smul`: the intrinsic interior of the
-  convex hull of an affinely independent finite family consists of its affine combinations with
-  positive weights, i.e., the image of `TauCeti.openStdSimplex ℝ ι` under `w ↦ ∑ i, w i • p i`.
-* `AffineIndependent.centroid_mem_intrinsicInterior_convexHull`: the centroid of a simplex lies
-  in its intrinsic interior.
-* `TauCeti.intrinsicInterior_segment`, `TauCeti.intrinsicInterior_Icc`: the open simplex spanned
-  by two distinct points is the open segment between them.
-* `AffineIndependent.eq_univ_of_mem_intrinsicInterior_convexHull`: a proper face of a simplex
-  misses its intrinsic interior.
-* `Affine.Simplex.mem_intrinsicInterior_convexHull_of_notMem_faceOpposite`,
-  `TauCeti.mem_intrinsicInterior_convexHull_triple_of_notMem_edges`: a point of a simplex off its
-  facets, or of a filled triangle off its edges, lies in the open simplex.
-* `AffineIndependent.exists_affineMap_barycentricCoord`: global affine barycentric coordinate map
-  inverting `w ↦ ∑ i, w i • p i` on closed and open simplices.
-* `TauCeti.intrinsicInterior_convexHull_pi_single`,
-  `TauCeti.intrinsicInterior_range_toFun_comp_weights`,
-  `TauCeti.intrinsicInterior_facet_range_toFun_comp_weights`: coordinate descriptions of the
-  intrinsic interiors of coordinate faces, the standard simplex, and its facets.
+* {forward}`AffineIndependent.mem_intrinsicInterior_convexHull_iff`,
+  {forward}`AffineIndependent.intrinsicInterior_convexHull_eq_image_sum_smul`: the intrinsic
+  interior of the convex hull of an affinely independent finite family consists of its affine
+  combinations with positive weights, i.e., the image of {forward_lean}`TauCeti.openStdSimplex ℝ ι`
+  under $`w \mapsto \sum_i w(i) \cdot p(i)`.
+* {forward}`AffineIndependent.centroid_mem_intrinsicInterior_convexHull`: the centroid of a simplex
+  lies in its intrinsic interior.
+* {forward}`TauCeti.intrinsicInterior_segment`, {forward}`TauCeti.intrinsicInterior_Icc`: the open
+  simplex spanned by two distinct points is the open segment between them.
+* {forward}`AffineIndependent.eq_univ_of_mem_intrinsicInterior_convexHull`: a proper face of a
+  simplex misses its intrinsic interior.
+* {forward}`Affine.Simplex.mem_intrinsicInterior_convexHull_of_notMem_faceOpposite`,
+  {forward}`TauCeti.mem_intrinsicInterior_convexHull_triple_of_notMem_edges`: a point of a simplex
+  off its facets, or of a filled triangle off its edges, lies in the open simplex.
+* {forward}`AffineIndependent.exists_affineMap_barycentricCoord`: global affine barycentric
+  coordinate map inverting $`w \mapsto \sum_i w(i) \cdot p(i)` on closed and open simplices.
+* {forward}`TauCeti.intrinsicInterior_convexHull_pi_single`,
+  {forward}`TauCeti.intrinsicInterior_range_toFun_comp_weights`,
+  {forward}`TauCeti.intrinsicInterior_facet_range_toFun_comp_weights`: coordinate descriptions of
+  the intrinsic interiors of coordinate faces, the standard simplex, and its facets.
 
 ## References
 
-* R. T. Rockafellar, *Convex Analysis*, Princeton (1970), Theorem 6.9 (the relative interior of a
+* R. T. Rockafellar, _Convex Analysis_, Princeton (1970), Theorem 6.9 (the relative interior of a
   convex hull).
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Springer (1972),
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Springer (1972),
   Chapter 2 (open simplices).
 -/
 
@@ -95,7 +103,7 @@ section AffineIndependent
 
 variable {ι E : Type*} [Fintype ι] [NormedAddCommGroup E] [NormedSpace ℝ E] {p : ι → E}
 
-/-- **The open simplex.** A point lies in the intrinsic interior of the convex hull of an affinely
+/-- *The open simplex.* A point lies in the intrinsic interior of the convex hull of an affinely
 independent finite family exactly when it is an affine combination of the family with all weights
 positive. -/
 theorem AffineIndependent.mem_intrinsicInterior_convexHull_iff (hp : AffineIndependent ℝ p)
@@ -136,8 +144,8 @@ theorem AffineIndependent.mem_intrinsicInterior_convexHull_iff (hp : AffineIndep
     obtain ⟨v, hv, rfl⟩ := eq_affineCombination_of_mem_affineSpan_of_fintype hyA
     exact affineCombination_mem_convexHull (fun i _ => (hf v hv i ▸ hy i).le) hv
 
-/-- The barycentric combination map `w ↦ ∑ i, w i • p i` maps the open standard simplex onto the
-open simplex `intrinsicInterior ℝ (convexHull ℝ (range p))`. -/
+/-- The barycentric combination map $`w \mapsto \sum_i w(i) \cdot p(i)` maps the open standard
+simplex onto the open simplex {lean}`intrinsicInterior ℝ (convexHull ℝ (range p))`. -/
 theorem AffineIndependent.intrinsicInterior_convexHull_eq_image_sum_smul
     (hp : AffineIndependent ℝ p) :
     intrinsicInterior ℝ (convexHull ℝ (range p)) =
@@ -165,9 +173,9 @@ theorem AffineIndependent.centroid_mem_intrinsicInterior_convexHull [Nonempty ι
     rfl⟩
 
 omit [Fintype ι] in
-/-- **A proper face misses the open simplex.** If a point of the intrinsic interior of the convex
+/-- *A proper face misses the open simplex.* If a point of the intrinsic interior of the convex
 hull of an affinely independent finite family lies in the convex hull of the points indexed by
-`s`, then `s` contains every index. -/
+{lean}`s`, then {lean}`s` contains every index. -/
 theorem AffineIndependent.eq_univ_of_mem_intrinsicInterior_convexHull [Finite ι]
     (hp : AffineIndependent ℝ p) {x : E} (hx : x ∈ intrinsicInterior ℝ (convexHull ℝ (range p)))
     {s : Set ι} (hs : x ∈ convexHull ℝ (p '' s)) : s = univ := by
@@ -181,11 +189,12 @@ theorem AffineIndependent.eq_univ_of_mem_intrinsicInterior_convexHull [Finite ι
       ((convex_singleton 0).affine_preimage (f i).toAffineMap)
   simpa [hf w hw₁ i] using hsub hs
 
-/-- **Global affine barycentric coordinates.** For any affinely independent finite family
-`p : ι → E` in a real normed space, there exists a global affine map `B : E →ᵃ[ℝ] (ι → ℝ)` which
-inverts `w ↦ ∑ i, w i • p i` on `{w | ∑ i, w i = 1}`, maps `convexHull ℝ (range p)` into the
-closed standard simplex as a right inverse to `w ↦ ∑ i, w i • p i`, and maps
-`intrinsicInterior ℝ (convexHull ℝ (range p))` into `TauCeti.openStdSimplex ℝ ι`. -/
+/-- *Global affine barycentric coordinates.* For any affinely independent finite family
+$`p : \iota \to E` in a real normed space, there exists a global affine map $`B` of type
+{lean}`E →ᵃ[ℝ] (ι → ℝ)` which inverts $`w \mapsto \sum_i w(i) \cdot p(i)` on
+{lean}`{w : ι → ℝ | ∑ i, w i = 1}`, maps {lean}`convexHull ℝ (range p)` into the closed standard
+simplex as a right inverse to $`w \mapsto \sum_i w(i) \cdot p(i)`, and maps
+{lean}`intrinsicInterior ℝ (convexHull ℝ (range p))` into {lean}`TauCeti.openStdSimplex ℝ ι`. -/
 theorem AffineIndependent.exists_affineMap_barycentricCoord (hp : AffineIndependent ℝ p) :
     ∃ B : E →ᵃ[ℝ] (ι → ℝ),
       (∀ w : ι → ℝ, ∑ i, w i = 1 → B (∑ i, w i • p i) = w) ∧
@@ -242,9 +251,9 @@ namespace TauCeti
 
 variable {ι : Type*} [Finite ι] [DecidableEq ι]
 
-/-- **Open coordinate faces of the standard simplex.** The intrinsic interior of the face spanned
-by a set `t` of coordinate vertices `Pi.single i 1` consists of the points of that face whose
-coordinates in `t` are strictly positive. -/
+/-- *Open coordinate faces of the standard simplex.* The intrinsic interior of the face spanned by a
+set {lean}`t` of coordinate vertices {name}`Pi.single` $`i` $`1` consists of the points of that face
+whose coordinates in {lean}`t` are strictly positive. -/
 theorem intrinsicInterior_convexHull_pi_single (t : Set ι) :
     intrinsicInterior ℝ (convexHull ℝ ((fun i : ι => (Pi.single i 1 : ι → ℝ)) '' t)) =
       {x ∈ convexHull ℝ ((fun i : ι => (Pi.single i 1 : ι → ℝ)) '' t) | ∀ i ∈ t, 0 < x i} := by
@@ -279,7 +288,7 @@ theorem intrinsicInterior_convexHull_pi_single (t : Set ι) :
       by_contra fun hit => hxi (by simp [hzero i hit]), ← pi_eq_sum_univ']
 
 omit [DecidableEq ι] in
-/-- The intrinsic interior of the standard simplex is `TauCeti.openStdSimplex ℝ ι`. -/
+/-- The intrinsic interior of the standard simplex is {lean}`TauCeti.openStdSimplex ℝ ι`. -/
 theorem intrinsicInterior_range_toFun_comp_weights :
     intrinsicInterior ℝ (range fun s : StdSimplex ℝ ι => ⇑s.weights) = openStdSimplex ℝ ι := by
   classical
@@ -288,8 +297,8 @@ theorem intrinsicInterior_range_toFun_comp_weights :
   simp [image_univ, convexHull_range_pi_single]
 
 omit [DecidableEq ι] in
-/-- The intrinsic interior of the facet of the standard simplex opposite `i` is
-`TauCeti.openStdSimplexFacet ℝ i`. -/
+/-- The intrinsic interior of the facet of the standard simplex opposite {lean}`i` is
+{lean}`TauCeti.openStdSimplexFacet ℝ i`. -/
 theorem intrinsicInterior_facet_range_toFun_comp_weights (i : ι) :
     intrinsicInterior ℝ {y ∈ range fun s : StdSimplex ℝ ι => ⇑s.weights | y i = 0} =
       openStdSimplexFacet ℝ i := by
@@ -303,7 +312,7 @@ section Segment
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- **The open segment is an open simplex.** The intrinsic interior of the segment between two
+/-- *The open segment is an open simplex.* The intrinsic interior of the segment between two
 distinct points is the open segment between them. -/
 theorem intrinsicInterior_segment {x y : E} (hxy : x ≠ y) :
     intrinsicInterior ℝ (segment ℝ x y) = openSegment ℝ x y := by
@@ -322,7 +331,8 @@ theorem intrinsicInterior_segment {x y : E} (hxy : x ≠ y) :
     rw [Finset.affineCombination_eq_linear_combination _ _ _ hw₁]
     simp [Fin.sum_univ_two]
 
-/-- The intrinsic interior of a nondegenerate closed interval of `ℝ` is the open interval. -/
+/-- The intrinsic interior of a nondegenerate closed interval of $`\mathbb{R}` is the open interval.
+-/
 theorem intrinsicInterior_Icc {a b : ℝ} (hab : a < b) :
     intrinsicInterior ℝ (Icc a b) = Ioo a b := by
   rw [← segment_eq_Icc hab.le, intrinsicInterior_segment hab.ne, openSegment_eq_Ioo hab]

@@ -7,63 +7,71 @@ module
 
 public import Mathlib.Topology.EMetricSpace.Lipschitz
 public import TauCeti.Analysis.Convex.Gauge.Translate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Radial projection onto the frontier of a convex body
 
-Let `K` be a convex subset of a real normed space `E` and `p` an interior point of `K`. The
-**radial projection** of `K` from `p` sends a point `x ≠ p` to the point where the ray from `p`
-through `x` leaves `K`:
+Let $`K` be a convex subset of a real normed space $`E` and $`p` an interior point of $`K`. The
+*radial projection* of $`K` from $`p` sends a point $`x \ne p` to the point where the ray from $`p`
+through $`x` leaves $`K`:
 
-`ψ x = p + (g (x - p))⁻¹ • (x - p)`,
+$`\psi x = p + (g (x - p))^{-1} \cdot (x - p)`,
 
-where `g` is the gauge of `K` centred at `p`, `g v = gauge {v | p + v ∈ K} v`
-(`TauCeti.frontierRadialProjection`). When `K` is bounded, `ψ` maps `E ∖ {p}` to the frontier
-of `K` (`TauCeti.frontierRadialProjection_mem_frontier`). When `K` is moreover convex, `ψ` fixes
-that frontier pointwise (`TauCeti.frontierRadialProjection_eq_self_of_mem_frontier`), and it is
-continuous away from `p`.
+where $`g` is the gauge of $`K` centred at $`p`,
+$`g(v) = \operatorname{gauge}(\{v \mid p + v \in K\}, v)`
+({forward}`TauCeti.frontierRadialProjection`). When $`K` is bounded, $`\psi` maps
+$`E \setminus \{p\}` to the frontier of $`K`
+({forward}`TauCeti.frontierRadialProjection_mem_frontier`). When $`K` is moreover convex, $`\psi`
+fixes that frontier pointwise ({forward}`TauCeti.frontierRadialProjection_eq_self_of_mem_frontier`),
+and it is continuous away from $`p`.
 
-The Lipschitz constant of the projection blows up only at its centre, at the rate `1 / ‖x - p‖`.
-Suppose that `ball p ρ ⊆ K ⊆ closedBall p R` with `ρ > 0`. The gauge is then `ρ⁻¹`-Lipschitz,
-and every value `ψ x` lies in `closedBall p R`. Writing `ψ x - ψ y` as
-`a (u - v) + a (g v - g u) (b v)` with `u = x - p`, `v = y - p`, `a = (g u)⁻¹`, `b = (g v)⁻¹`
-gives the bound
+The Lipschitz constant of the projection blows up only at its centre, at the rate $`1 / \|x - p\|`.
+Suppose that $`\operatorname{ball}(p, \rho) \subseteq K \subseteq \operatorname{closedBall}(p, R)`
+with $`\rho > 0`. The gauge is then $`\rho^{-1}`-Lipschitz, and every value $`\psi x` lies in
+$`\operatorname{closedBall}(p, R)`. Writing $`\psi x - \psi y` as $`a(u - v) + a(g(v) - g(u))(b v)`
+with $`u = x - p`, $`v = y - p`, $`a = (g u)^{-1}`, $`b = (g v)^{-1}` gives the bound
 
-`‖ψ x - ψ y‖ ≤ R / r * (1 + R / ρ) * ‖x - y‖`
+$`\|\psi x - \psi y\| \le R / r \cdot (1 + R / \rho) \cdot \|x - y\|`
 
-for `x, y` outside `ball p r` (`TauCeti.lipschitzOnWith_frontierRadialProjection`). Hence near a
-point `x` the projection is Lipschitz with constant `2 R (1 + R / ρ) / ‖x - p‖`
-(`TauCeti.lipschitzOnWith_frontierRadialProjection_ball`).
+for $`x, y` outside $`\operatorname{ball}(p, r)`
+({forward}`TauCeti.lipschitzOnWith_frontierRadialProjection`). Hence near a point $`x` the
+projection is Lipschitz with constant $`2 R (1 + R / \rho) / \|x - p\|`
+({forward}`TauCeti.lipschitzOnWith_frontierRadialProjection_ball`).
 
 In the deformation theorem of Federer and Fleming, a current is pushed from each cube of a grid to
-the boundary of the cube by a radial projection from a randomly shifted centre. The local
-Lipschitz constant above is what enters the mass of the pushed current, through an integral of
-`‖x - p‖ ^ (-k)` against the mass measure of a `k`-current. In dimension `n > k` that kernel is
-integrable in the centre `p`, and the average over the centre is controlled by
-`TauCeti.lintegral_setLIntegral_enorm_sub_rpow_le`.
+the boundary of the cube by a radial projection from a randomly shifted centre. The local Lipschitz
+constant above is what enters the mass of the pushed current, through an integral of
+$`\|x - p\|^{-k}` against the mass measure of a $`k`-current. In dimension $`n > k` that kernel is
+integrable in the centre $`p`, and the average over the centre is controlled by
+{name (scope := "TauCeti.MeasureTheory.Integral.NormRpow")}`TauCeti.lintegral_setLIntegral_enorm_sub_rpow_le`.
 
 ## Main declarations
 
-* `TauCeti.frontierRadialProjection K p`: the radial projection of `K` from `p`.
-* `TauCeti.frontierRadialProjection_sub`, `TauCeti.gauge_frontierRadialProjection_sub`: the
-  displacement `ψ x - p` from the centre, and its gauge, which is one off the centre.
-* `TauCeti.frontierRadialProjection_mem_frontier`,
-  `TauCeti.frontierRadialProjection_eq_self_of_mem_frontier`: it is a retraction of `E ∖ {p}`
-  onto the frontier of a bounded convex neighbourhood of `p`.
-* `TauCeti.frontierRadialProjection_frontierRadialProjection`: it is idempotent.
-* `TauCeti.norm_frontierRadialProjection_sub_le`: its values lie in `closedBall p R` when `K`
-  does.
-* `TauCeti.continuousOn_frontierRadialProjection`: it is continuous away from `p`.
-* `TauCeti.lipschitzOnWith_frontierRadialProjection`,
-  `TauCeti.lipschitzOnWith_frontierRadialProjection_ball`: the Lipschitz bounds away from `p`,
-  and `TauCeti.locallyLipschitzOn_frontierRadialProjection`: it is locally Lipschitz away from
-  `p`.
+* {forward}`TauCeti.frontierRadialProjection` applied to $`K` and $`p`: the radial projection of
+  $`K` from $`p`.
+* {forward}`TauCeti.frontierRadialProjection_sub`,
+  {forward}`TauCeti.gauge_frontierRadialProjection_sub`: the displacement $`\psi x - p` from the
+  centre, and its gauge, which is one off the centre.
+* {forward}`TauCeti.frontierRadialProjection_mem_frontier`,
+  {forward}`TauCeti.frontierRadialProjection_eq_self_of_mem_frontier`: it is a retraction of
+  $`E \setminus \{p\}` onto the frontier of a bounded convex neighbourhood of $`p`.
+* {forward}`TauCeti.frontierRadialProjection_frontierRadialProjection`: it is idempotent.
+* {forward}`TauCeti.norm_frontierRadialProjection_sub_le`: its values lie in
+  $`\operatorname{closedBall}(p, R)` when $`K` does.
+* {forward}`TauCeti.continuousOn_frontierRadialProjection`: it is continuous away from $`p`.
+* {forward}`TauCeti.lipschitzOnWith_frontierRadialProjection`,
+  {forward}`TauCeti.lipschitzOnWith_frontierRadialProjection_ball`: the Lipschitz bounds away from
+  $`p`, and {forward}`TauCeti.locallyLipschitzOn_frontierRadialProjection`: it is locally Lipschitz
+  away from $`p`.
 
 ## References
 
-* H. Federer, *Geometric Measure Theory*, §4.2.7 (radial projection of a cube from a point and
+* H. Federer, _Geometric Measure Theory_, §4.2.7 (radial projection of a cube from a point and
   the averaging of its Lipschitz constant).
-* L. Simon, *Introduction to Geometric Measure Theory*, Chapter 6, §4 (proof of the deformation
+* L. Simon, _Introduction to Geometric Measure Theory_, Chapter 6, §4 (proof of the deformation
   theorem).
 -/
 
@@ -76,10 +84,11 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {K : Set E} {p x : E}
   {ρ R r : ℝ}
 
-/-- The **radial projection** of `K` from `p`: the point `p + (g (x - p))⁻¹ • (x - p)`, where `g`
-is the gauge of `K` centred at `p`. For a bounded convex neighbourhood `K` of `p` and `x ≠ p` it is
-the point where the ray from `p` through `x` leaves `K`
-(`TauCeti.frontierRadialProjection_mem_frontier`). It sends `p` to itself. -/
+/-- The *radial projection* of {lean}`K` from {lean}`p`: the point
+$`p + (g (x - p))^{-1} \cdot (x - p)`, where $`g` is the gauge of {lean}`K` centred at {lean}`p`.
+For a bounded convex neighbourhood {lean}`K` of {lean}`p` and $`x \ne p` it is the point where the
+ray from {lean}`p` through {lean}`x` leaves {lean}`K`
+({forward}`TauCeti.frontierRadialProjection_mem_frontier`). It sends {lean}`p` to itself. -/
 noncomputable def frontierRadialProjection (K : Set E) (p x : E) : E :=
   p + (gauge ((p + ·) ⁻¹' K) (x - p))⁻¹ • (x - p)
 
@@ -92,18 +101,19 @@ theorem frontierRadialProjection_self (K : Set E) (p : E) :
     frontierRadialProjection K p p = p := by
   simp [frontierRadialProjection]
 
-/-- The displacement of the radial projection of `K` from `p` from its centre. -/
+/-- The displacement of the radial projection of {lean}`K` from {lean}`p` from its centre. -/
 theorem frontierRadialProjection_sub (K : Set E) (p x : E) :
     frontierRadialProjection K p x - p = (gauge ((p + ·) ⁻¹' K) (x - p))⁻¹ • (x - p) :=
   add_sub_cancel_left _ _
 
-/-- The gauge of a bounded neighbourhood `K` of `p`, centred at `p`, is positive off `p`. -/
+/-- The gauge of a bounded neighbourhood {lean}`K` of {lean}`p`, centred at {lean}`p`, is positive
+off {lean}`p`. -/
 private theorem gauge_sub_pos (hp : K ∈ 𝓝 p) (hb : Bornology.IsBounded K) (hx : x ≠ p) :
     0 < gauge ((p + ·) ⁻¹' K) (x - p) :=
   (gauge_preimage_add_sub_pos_iff hp ((NormedSpace.isVonNBounded_iff ℝ).2 hb)).2 hx
 
-/-- For a bounded neighbourhood `K` of `p`, the radial projection of `K` from `p` has gauge one,
-centred at `p`, at every `x ≠ p`. -/
+/-- For a bounded neighbourhood {lean}`K` of {lean}`p`, the radial projection of {lean}`K` from
+{lean}`p` has gauge one, centred at {lean}`p`, at every $`x \ne p`. -/
 theorem gauge_frontierRadialProjection_sub (hp : K ∈ 𝓝 p) (hb : Bornology.IsBounded K)
     (hx : x ≠ p) : gauge ((p + ·) ⁻¹' K) (frontierRadialProjection K p x - p) = 1 := by
   have hg := gauge_sub_pos hp hb hx
@@ -112,8 +122,8 @@ theorem gauge_frontierRadialProjection_sub (hp : K ∈ 𝓝 p) (hb : Bornology.I
 
 /-! ### Retraction onto the frontier -/
 
-/-- For a bounded neighbourhood `K` of `p`, the radial projection sends every `x ≠ p` to the
-frontier of `K`. No convexity is needed. -/
+/-- For a bounded neighbourhood {lean}`K` of {lean}`p`, the radial projection sends every $`x \ne p`
+to the frontier of {lean}`K`. No convexity is needed. -/
 theorem frontierRadialProjection_mem_frontier (hp : K ∈ 𝓝 p) (hb : Bornology.IsBounded K)
     (hx : x ≠ p) : frontierRadialProjection K p x ∈ frontier K := by
   -- The point `p + (g (x - p))⁻¹ • (x - p)` is a limit of points of `K` on the ray, and it is not
@@ -157,8 +167,8 @@ theorem frontierRadialProjection_frontierRadialProjection (hK : Convex ℝ K) (h
   · exact frontierRadialProjection_eq_self_of_mem_frontier hK hp
       (frontierRadialProjection_mem_frontier hp hb hx)
 
-/-- If `K ⊆ closedBall p R`, the radial projection of `K` from an interior point `p` takes values
-in `closedBall p R`. -/
+/-- If {lean}`K ⊆ closedBall p R`, the radial projection of {lean}`K` from an interior point
+{lean}`p` takes values in {lean}`closedBall p R`. -/
 theorem norm_frontierRadialProjection_sub_le (hp : K ∈ 𝓝 p)
     (hR : K ⊆ closedBall p R) (x : E) : ‖frontierRadialProjection K p x - p‖ ≤ R := by
   rw [← dist_eq_norm, ← mem_closedBall]
@@ -167,8 +177,8 @@ theorem norm_frontierRadialProjection_sub_le (hp : K ∈ 𝓝 p)
   · exact closure_minimal hR isClosed_closedBall <| frontier_subset_closure <|
       frontierRadialProjection_mem_frontier hp (isBounded_closedBall.subset hR) hx
 
-/-- The radial projection of a bounded convex neighbourhood of `p` is continuous away from
-`p`. -/
+/-- The radial projection of a bounded convex neighbourhood of {lean}`p` is continuous away from
+{lean}`p`. -/
 theorem continuousOn_frontierRadialProjection (hK : Convex ℝ K) (hp : K ∈ 𝓝 p)
     (hb : Bornology.IsBounded K) : ContinuousOn (frontierRadialProjection K p) {p}ᶜ := by
   have hg : Continuous (gauge ((p + ·) ⁻¹' K)) :=
@@ -178,9 +188,10 @@ theorem continuousOn_frontierRadialProjection (hK : Convex ℝ K) (hp : K ∈ �
 
 /-! ### Lipschitz bounds away from the centre -/
 
-/-- **The Lipschitz bound of the radial projection.** If `ball p ρ ⊆ K ⊆ closedBall p R` for a
-convex `K` and `ρ > 0`, the radial projection of `K` from `p` is
-`R / r * (1 + R / ρ)`-Lipschitz outside `ball p r`, for every `r > 0`. -/
+/-- *The Lipschitz bound of the radial projection.* If
+$`\operatorname{ball}(p, \rho) \subseteq K \subseteq \operatorname{closedBall}(p, R)` for a convex
+{lean}`K` and $`\rho > 0`, the radial projection of {lean}`K` from {lean}`p` is
+$`R / r \cdot (1 + R / \rho)`-Lipschitz outside {lean}`ball p r`, for every $`r > 0`. -/
 theorem lipschitzOnWith_frontierRadialProjection (hK : Convex ℝ K) (hρ : 0 < ρ)
     (hball : ball p ρ ⊆ K) (hR : K ⊆ closedBall p R) (hr : 0 < r) :
     LipschitzOnWith (Real.toNNReal (R / r * (1 + R / ρ))) (frontierRadialProjection K p)
@@ -234,9 +245,11 @@ theorem lipschitzOnWith_frontierRadialProjection (hK : Convex ℝ K) (hρ : 0 < 
         exact (div_le_div_of_nonneg_right (hfar x hx) hR0).trans
           (le_gauge_preimage_add_of_subset_closedBall hp hR)
 
-/-- **The local Lipschitz bound of the radial projection.** If `ball p ρ ⊆ K ⊆ closedBall p R` for
-a convex `K` and `ρ > 0`, then near every `x ≠ p`, on `ball x (‖x - p‖ / 2)`, the radial projection
-of `K` from `p` is Lipschitz with constant `2 R (1 + R / ρ) / ‖x - p‖`. -/
+/-- *The local Lipschitz bound of the radial projection.* If
+$`\operatorname{ball}(p, \rho) \subseteq K \subseteq \operatorname{closedBall}(p, R)` for a convex
+{lean}`K` and $`\rho > 0`, then near every $`x \ne p`, on {lean}`ball x (‖x - p‖ / 2)`, the radial
+projection of {lean}`K` from {lean}`p` is Lipschitz with constant $`2 R (1 + R / \rho) / \|x - p\|`.
+-/
 theorem lipschitzOnWith_frontierRadialProjection_ball (hK : Convex ℝ K) (hρ : 0 < ρ)
     (hball : ball p ρ ⊆ K) (hR : K ⊆ closedBall p R) (hx : x ≠ p) :
     LipschitzOnWith (Real.toNNReal (2 * R * (1 + R / ρ) / ‖x - p‖)) (frontierRadialProjection K p)
@@ -250,8 +263,8 @@ theorem lipschitzOnWith_frontierRadialProjection_ball (hK : Convex ℝ K) (hρ :
   convert h using 3
   field_simp
 
-/-- The radial projection of a bounded convex neighbourhood of `p` is locally Lipschitz away from
-`p`. -/
+/-- The radial projection of a bounded convex neighbourhood of {lean}`p` is locally Lipschitz away
+from {lean}`p`. -/
 theorem locallyLipschitzOn_frontierRadialProjection (hK : Convex ℝ K) (hp : K ∈ 𝓝 p)
     (hb : Bornology.IsBounded K) : LocallyLipschitzOn {p}ᶜ (frontierRadialProjection K p) := by
   obtain ⟨ρ, hρ, hball⟩ := Metric.mem_nhds_iff.1 hp

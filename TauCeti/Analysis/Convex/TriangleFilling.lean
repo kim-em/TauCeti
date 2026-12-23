@@ -10,6 +10,8 @@ public import TauCeti.Analysis.Convex.Join
 
 import TauCeti.LinearAlgebra.AffineSpace.Codimension
 
+set_option doc.verso true
+
 /-!
 # Generic triangular fillings
 
@@ -19,10 +21,15 @@ three and meet the codimension-two sets only in complementary affine planes. A b
 tangent to a codimension-two set cannot give a complementary plane and its filling misses the
 set entirely. The avoidance hypothesis only concerns the sets themselves.
 
-Adapted from `Mei/Geometry/Affine/Triangle/{Filling,Transverse}.lean` in
-[Mei](https://github.com/yuma-mizuno-lean/Mei) at commit
-`b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
-Original copyright (c) 2026 Mei contributors. Original author: Codex.
+Adapted from
+[Mei/Geometry/Affine/Triangle/Filling.lean](https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Affine/Triangle/Filling.lean)
+and
+[Mei/Geometry/Affine/Triangle/Transverse.lean](https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Affine/Triangle/Transverse.lean)
+in [Mei](https://github.com/yuma-mizuno-lean/Mei) at commit
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0). Original copyright (c) 2026
+Mei contributors. Original author: Codex.
+
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section

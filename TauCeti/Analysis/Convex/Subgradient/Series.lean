@@ -13,17 +13,20 @@ public import Mathlib.Topology.Algebra.InfiniteSum.Defs
 import TauCeti.Analysis.Convex.Differentiability
 import TauCeti.Analysis.Convex.Function.Topology
 import TauCeti.Analysis.Convex.Subgradient.Image
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subgradients of series of convex functions
 
-A summable series `∑' i, c i * F i` of real convex functions with nonnegative weights on a
+A summable series $`\sum_{i} c(i) \cdot F(i)` of real convex functions with nonnegative weights on a
 finite-dimensional real inner product space is not differentiable at a point where some term with
-positive weight has two distinct subgradients (`TauCeti.not_differentiableAt_tsum_mul`).
+positive weight has two distinct subgradients ({forward}`TauCeti.not_differentiableAt_tsum_mul`).
 
 ## Main statements
 
-* `TauCeti.not_differentiableAt_tsum_mul` — a summable series of convex functions with
+* {forward}`TauCeti.not_differentiableAt_tsum_mul` — a summable series of convex functions with
   nonnegative weights is not differentiable where a term with positive weight has two distinct
   subgradients.
 -/
@@ -36,9 +39,9 @@ open Set
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- A summable series `∑' i, c i * F i` of real convex functions with nonnegative weights is not
-differentiable at a point `x` where some term `F j` with `c j > 0` has two distinct
-subgradients. -/
+/-- A summable series $`\sum_{i} c(i) \cdot F(i)` of real convex functions with nonnegative weights
+is not differentiable at a point {lean}`x` where some term {lean}`F j` with {lean}`c j > 0` has two
+distinct subgradients. -/
 theorem not_differentiableAt_tsum_mul {ι : Type*} {F : ι → E → ℝ} {c : ι → ℝ}
     (hF : ∀ i, ConvexOn ℝ univ (F i)) (hc : ∀ i, 0 ≤ c i)
     (hsum : ∀ x, Summable fun i => c i * F i x) {j : ι} (hcj : 0 < c j) {x p q : E}

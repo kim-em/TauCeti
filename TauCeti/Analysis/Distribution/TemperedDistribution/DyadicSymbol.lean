@@ -13,57 +13,65 @@ import TauCeti.Analysis.Distribution.TemperedDistribution.Lp
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Deriv
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.Data.Nat.Interval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Fourier multipliers of order `m` on Littlewood–Paley blocks
+# Fourier multipliers of order $`m` on Littlewood–Paley blocks
 
-A Fourier multiplier `g(D) = 𝓕⁻ g 𝓕` whose symbol satisfies the symbol estimates
-`‖D^i g ξ‖ ≤ C_i (1 + ‖ξ‖ ^ 2) ^ ((m - i) / 2)` of order `m` acts on a function whose Fourier
-transform lives at frequencies `‖ξ‖ ~ R` essentially as multiplication by `R ^ m`. The main example
-is the Bessel potential `J^s = 𝓕⁻ (1 + ‖ξ‖ ^ 2) ^ (s / 2) 𝓕` of order `s`. This file makes that
+A Fourier multiplier $`g(D) = \mathcal{F}^- g \mathcal{F}` whose symbol satisfies the symbol
+estimates $`\|D^i g \xi\| \le C_i (1 + \|\xi\|^2)^{(m - i) / 2}` of order $`m` acts on a function
+whose Fourier transform lives at frequencies $`\|\xi\| \sim R` essentially as multiplication by
+$`R^m`. The main example is the Bessel potential
+$`J^s = \mathcal{F}^- (1 + \|\xi\|^2)^{s / 2} \mathcal{F}` of order $`s`. This file makes that
 precise at the level of convolution kernels, and deduces the localized estimates
 
-`‖g(D) Δⱼ u‖_p ≤ C 2^{jm} ‖Δⱼ u‖_p`, `1 ≤ p ≤ ∞`,
+$`\|g(D) \Delta_j u\|_p \le C 2^{jm} \|\Delta_j u\|_p`, $`1 \le p \le \infty`,
 
-for the inhomogeneous Littlewood–Paley blocks `Δⱼ` with a constant independent of `j` and `p`. These
-estimates compare the Bessel-potential spaces `H^{s,p}` with the Besov spaces `B^s_{p,q}`, whose
-norms are weighted sequence norms of the `‖Δⱼ u‖_p`, and they make `g(D)` lower the Besov
-smoothness by `m`.
+for the inhomogeneous Littlewood–Paley blocks $`\Delta_j` with a constant independent of $`j` and
+$`p`. These estimates compare the Bessel-potential spaces $`H^{s,p}` with the Besov spaces
+$`B^s_{p,q}`, whose norms are weighted sequence norms of the $`\|\Delta_j u\|_p`, and they make
+$`g(D)` lower the Besov smoothness by $`m`.
 
-* `ContDiffBump.exists_mul_inhomogeneousLittlewoodPaley_eq`: the symbol-level statement. There is
-  `C` such that for every `j` some Schwartz function `σⱼ` agrees with `g` on the support of the
-  piece `ψⱼ`, `σⱼ ψⱼ = g ψⱼ`, with `‖𝓕⁻ σⱼ‖₁ ≤ C W 2^{jm}`; for the Bessel symbol this is
-  `ContDiffBump.exists_mul_inhomogeneousLittlewoodPaley_eq_one_add_norm_sq_rpow_mul`. Being a
-  statement about symbols, it also applies to Fourier series, where the symbols are sampled at the
+* {forward}`ContDiffBump.exists_mul_inhomogeneousLittlewoodPaley_eq`: the symbol-level statement.
+  There is $`C` such that for every $`j` some Schwartz function $`\sigma_j` agrees with $`g` on the
+  support of the piece $`\psi_j`, $`\sigma_j \psi_j = g \psi_j`, with
+  $`\|\mathcal{F}^- \sigma_j\|_1 \le C W 2^{jm}`; for the Bessel symbol this is
+  {forward}`ContDiffBump.exists_mul_inhomogeneousLittlewoodPaley_eq_one_add_norm_sq_rpow_mul`. Being
+  a statement about symbols, it also applies to Fourier series, where the symbols are sampled at the
   integer points.
-* `TemperedDistribution.exists_fourierMultiplierCLM_compL_littlewoodPaleyBlock_eq`: there is `C`
-  such that for every `j` the operator `g(D) Δⱼ` factors as `T_{σⱼ} Δⱼ`, where `T_{σⱼ}` is the
-  Fourier multiplier by a Schwartz symbol `σⱼ` whose kernel satisfies `‖𝓕⁻ σⱼ‖₁ ≤ C W 2^{jm}`
-  when `W` is a constant in the symbol estimates of `g` of order at most `dim E + 1`; `C` depends
-  neither on `g` nor on `W`. The
-  symbol is `σⱼ = Ψⱼ g` for the enlarged cutoff `Ψⱼ` (`ContDiffBump.enlargedLittlewoodPaley`),
-  which equals `1` on the support of the piece `ψⱼ`. The kernel bound is
-  `TauCeti.exists_integral_norm_fourierInv_cutoff_smul_le` applied at the scale `R = 2^j`.
-* `TemperedDistribution.exists_fourierMultiplierCLM_littlewoodPaleyBlock_eq_and_norm_le`: the
-  localized estimates themselves. A Fourier multiplier with Schwartz symbol `σ` is the convolution
-  with `𝓕⁻ σ`, so Young's inequality bounds it on every `Lᵖ` by `‖𝓕⁻ σ‖₁`; applied to `Δⱼ u`, the
-  factorization gives `‖g(D) Δⱼ u‖_p ≤ C W 2^{jm} ‖Δⱼ u‖_p` whenever `Δⱼ u` is an `Lᵖ` function.
-  Summing over the finite window `[j + 1 - L, j + L)` gives the corresponding `Lᵖ` estimate on
-  enlarged Littlewood–Paley blocks
-  (`TemperedDistribution.exists_fourierMultiplierCLM_enlargedLittlewoodPaleyBlock_eq_and_norm_le`).
-* `TemperedDistribution.exists_besselPotential_compL_littlewoodPaleyBlock_eq`,
-  `TemperedDistribution.exists_besselPotential_littlewoodPaleyBlock_eq_and_norm_le`, and
-  `TemperedDistribution.exists_besselPotential_enlargedLittlewoodPaleyBlock_eq_and_norm_le`: the
-  corresponding statements for the Bessel potential `J^s`, whose symbol is of order `s`
-  (`TauCeti.exists_norm_iteratedFDeriv_ofReal_one_add_norm_sq_rpow_half_le`).
-* `TemperedDistribution.exists_besselPotential_eq_and_norm_le_of_isVanishingOn`: the same estimate
-  `‖J^s v‖_p ≤ C 2^{js} ‖v‖_p` for any `v ∈ Lᵖ` whose Fourier transform lives in a dyadic annulus
-  `2^j a ≤ ‖ξ‖ ≤ 2^j b` (in the ball of radius `b` when `j = 0`). Such a `v` is the sum of
-  boundedly many of its blocks, of index near `j`, so this follows from the block estimate.
+* {forward}`TemperedDistribution.exists_fourierMultiplierCLM_compL_littlewoodPaleyBlock_eq`: there
+  is $`C` such that for every $`j` the operator $`g(D) \Delta_j` factors as
+  $`T_{\sigma_j} \Delta_j`, where $`T_{\sigma_j}` is the Fourier multiplier by a Schwartz symbol
+  $`\sigma_j` whose kernel satisfies $`\|\mathcal{F}^- \sigma_j\|_1 \le C W 2^{jm}` when $`W` is a
+  constant in the symbol estimates of $`g` of order at most $`\dim E + 1`; $`C` depends neither on
+  $`g` nor on $`W`. The symbol is $`\sigma_j = \Psi_j g` for the enlarged cutoff $`\Psi_j`
+  ({name}`ContDiffBump.enlargedLittlewoodPaley`), which equals $`1` on the support of the piece
+  $`\psi_j`. The kernel bound is {name}`TauCeti.exists_integral_norm_fourierInv_cutoff_smul_le`
+  applied at the scale $`R = 2^j`.
+* {forward}`TemperedDistribution.exists_fourierMultiplierCLM_littlewoodPaleyBlock_eq_and_norm_le`:
+  the localized estimates themselves. A Fourier multiplier with Schwartz symbol $`\sigma` is the
+  convolution with $`\mathcal{F}^- \sigma`, so Young's inequality bounds it on every $`L^p` by
+  $`\|\mathcal{F}^- \sigma\|_1`; applied to $`\Delta_j u`, the factorization gives
+  $`\|g(D) \Delta_j u\|_p \le C W 2^{jm} \|\Delta_j u\|_p` whenever $`\Delta_j u` is an $`L^p`
+  function. Summing over the finite window $`[j + 1 - L, j + L)` gives the corresponding $`L^p`
+  estimate on enlarged Littlewood–Paley blocks
+  ({forward}`TemperedDistribution.exists_fourierMultiplierCLM_enlargedLittlewoodPaleyBlock_eq_and_norm_le`).
+* {forward}`TemperedDistribution.exists_besselPotential_compL_littlewoodPaleyBlock_eq`,
+  {forward}`TemperedDistribution.exists_besselPotential_littlewoodPaleyBlock_eq_and_norm_le`, and
+  {forward}`TemperedDistribution.exists_besselPotential_enlargedLittlewoodPaleyBlock_eq_and_norm_le`:
+  the corresponding statements for the Bessel potential $`J^s`, whose symbol is of order $`s`
+  ({name}`TauCeti.exists_norm_iteratedFDeriv_ofReal_one_add_norm_sq_rpow_half_le`).
+* {forward}`TemperedDistribution.exists_besselPotential_eq_and_norm_le_of_isVanishingOn`: the same
+  estimate $`\|J^s v\|_p \le C 2^{js} \|v\|_p` for any $`v \in L^p` whose Fourier transform lives in
+  a dyadic annulus $`2^j a \le \|\xi\| \le 2^j b` (in the ball of radius $`b` when $`j = 0`). Such a
+  $`v` is the sum of boundedly many of its blocks, of index near $`j`, so this follows from the
+  block estimate.
 
 ## References
 
-* J. Bergh and J. Löfström, *Interpolation Spaces: An Introduction*, Lemma 6.2.1.
+* J. Bergh and J. Löfström, _Interpolation Spaces: An Introduction_, Lemma 6.2.1.
 * H. Bahouri, J.-Y. Chemin and R. Danchin, *Fourier Analysis and Nonlinear Partial Differential
   Equations*, Lemma 2.2 and Proposition 2.78.
 -/
@@ -77,8 +85,9 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F]
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- The symbol `(1 + ‖ξ‖ ^ 2) ^ (s / 2)` of the Bessel potential of order `s` has temperate growth
-and the symbol estimates of order `s` up to order `finrank ℝ E + 1`, with a common constant. -/
+/-- The symbol $`(1 + \|\xi\|^2)^{s / 2}` of the Bessel potential of order {lean}`s` has temperate
+growth and the symbol estimates of order {lean}`s` up to order {lean}`finrank ℝ E + 1`, with a
+common constant. -/
 private theorem hasTemperateGrowth_and_exists_norm_iteratedFDeriv_besselSymbol_le (s : ℝ) :
     (fun ξ : E ↦ (((1 + ‖ξ‖ ^ 2) ^ (s / 2) : ℝ) : ℂ)).HasTemperateGrowth ∧
       ∃ W, ∀ i ≤ finrank ℝ E + 1, ∀ ξ : E,
@@ -92,16 +101,16 @@ namespace ContDiffBump
 
 variable (φ : ContDiffBump (0 : E))
 
-/-- **Symbols on the Littlewood–Paley pieces.** For every real `m` there is a constant `C` with the
-following property. Let `g` be a smooth function with the symbol estimates
-`‖D^i g ξ‖ ≤ W (1 + ‖ξ‖ ^ 2) ^ ((m - i) / 2)` of order `m` for `i ≤ n + 1`, where `n = dim E`. For
-every `j` there is a Schwartz function `σⱼ` that agrees with `g` on the support of the piece `ψⱼ`,
-`σⱼ ψⱼ = g ψⱼ`, and whose kernel satisfies
+/-- *Symbols on the Littlewood–Paley pieces.* For every real {lean}`m` there is a constant $`C` with
+the following property. Let $`g` be a smooth function with the symbol estimates
+$`\|D^i g \xi\| \le W (1 + \|\xi\|^2)^{(m - i) / 2}` of order {lean}`m` for $`i \le n + 1`, where
+$`n = \dim E`. For every $`j` there is a Schwartz function $`\sigma_j` that agrees with $`g` on the
+support of the piece $`\psi_j`, $`\sigma_j \psi_j = g \psi_j`, and whose kernel satisfies
 
-`∫ ‖𝓕⁻ σⱼ x‖ dx ≤ C W 2^{jm}`.
+$`\int \|\mathcal{F}^- \sigma_j(x)\| \, dx \le C W 2^{jm}`.
 
-The symbol is `σⱼ = Ψⱼ g` for the enlarged cutoff `Ψⱼ` (`ContDiffBump.enlargedLittlewoodPaley`),
-which equals `1` on the support of `ψⱼ`. -/
+The symbol is $`\sigma_j = \Psi_j g` for the enlarged cutoff $`\Psi_j`
+({name}`ContDiffBump.enlargedLittlewoodPaley`), which equals $`1` on the support of $`\psi_j`. -/
 theorem exists_mul_inhomogeneousLittlewoodPaley_eq (m : ℝ) :
     ∃ C, ∀ {g : E → ℂ} {W : ℝ}, ContDiff ℝ ∞ g →
       (∀ i ≤ finrank ℝ E + 1, ∀ ξ,
@@ -132,12 +141,12 @@ theorem exists_mul_inhomogeneousLittlewoodPaley_eq (m : ℝ) :
   · rw [hσ]
     exact hC g W hg hgW (2 ^ j) χ (by positivity) hχ (hab j) fun k _ ξ ↦ hB k j ξ
 
-/-- **The Bessel symbol on the Littlewood–Paley pieces.** For every real `s` there is a constant `C`
-such that for every `j` some Schwartz function `σⱼ` agrees with the symbol `(1 + ‖ξ‖ ^ 2) ^ (s / 2)`
-of the Bessel potential `J^s` on the support of the piece `ψⱼ`,
-`σⱼ ψⱼ = (1 + ‖ξ‖ ^ 2) ^ (s / 2) ψⱼ`, and has kernel bounded by
+/-- *The Bessel symbol on the Littlewood–Paley pieces.* For every real {lean}`s` there is a constant
+$`C` such that for every $`j` some Schwartz function $`\sigma_j` agrees with the symbol
+$`(1 + \|\xi\|^2)^{s / 2}` of the Bessel potential $`J^s` on the support of the piece $`\psi_j`,
+$`\sigma_j \psi_j = (1 + \|\xi\|^2)^{s / 2} \psi_j`, and has kernel bounded by
 
-`∫ ‖𝓕⁻ σⱼ x‖ dx ≤ C 2^{js}`. -/
+$`\int \|\mathcal{F}^- \sigma_j(x)\| \, dx \le C 2^{js}`. -/
 theorem exists_mul_inhomogeneousLittlewoodPaley_eq_one_add_norm_sq_rpow_mul (s : ℝ) :
     ∃ C, ∀ j : ℕ, ∃ σ : 𝓢(E, ℂ),
       (∀ ξ, σ ξ * φ.inhomogeneousLittlewoodPaley j ξ =
@@ -153,16 +162,18 @@ namespace TemperedDistribution
 
 variable [NormedSpace ℂ F] (φ : ContDiffBump (0 : E))
 
-/-- **Fourier multipliers on Littlewood–Paley blocks.** For every real `m` there is a constant `C`
-with the following property. Let `g` be a function of temperate growth with the symbol estimates
-`‖D^i g ξ‖ ≤ W (1 + ‖ξ‖ ^ 2) ^ ((m - i) / 2)` of order `m` for `i ≤ n + 1`, where `n = dim E`. For
-every `j` the Fourier multiplier `g(D)`, applied after the Littlewood–Paley block `Δⱼ`, is the
-Fourier multiplier by a Schwartz symbol `σⱼ` applied after `Δⱼ`, where the kernel of `σⱼ` satisfies
+/-- *Fourier multipliers on Littlewood–Paley blocks.* For every real {lean}`m` there is a constant
+$`C` with the following property. Let $`g` be a function of temperate growth with the symbol
+estimates $`\|D^i g \xi\| \le W (1 + \|\xi\|^2)^{(m - i) / 2}` of order {lean}`m` for
+$`i \le n + 1`, where $`n = \dim E`. For every $`j` the Fourier multiplier $`g(D)`, applied after
+the Littlewood–Paley block $`\Delta_j`, is the Fourier multiplier by a Schwartz symbol $`\sigma_j`
+applied after $`\Delta_j`, where the kernel of $`\sigma_j` satisfies
 
-`∫ ‖𝓕⁻ σⱼ x‖ dx ≤ C W 2^{jm}`.
+$`\int \|\mathcal{F}^- \sigma_j(x)\| \, dx \le C W 2^{jm}`.
 
-The symbol `σⱼ` is `g` cut off to the frequencies of `Δⱼ` by the enlarged cutoff `Ψⱼ`, and the
-factorization `g(D) Δⱼ = T_{σⱼ} Δⱼ` holds because `Ψⱼ ψⱼ = ψⱼ`. -/
+The symbol $`\sigma_j` is $`g` cut off to the frequencies of $`\Delta_j` by the enlarged cutoff
+$`\Psi_j`, and the factorization $`g(D) \Delta_j = T_{\sigma_j} \Delta_j` holds because
+$`\Psi_j \psi_j = \psi_j`. -/
 theorem exists_fourierMultiplierCLM_compL_littlewoodPaleyBlock_eq (m : ℝ) :
     ∃ C, ∀ {g : E → ℂ} {W : ℝ}, g.HasTemperateGrowth →
       (∀ i ≤ finrank ℝ E + 1, ∀ ξ,
@@ -186,13 +197,14 @@ theorem exists_fourierMultiplierCLM_compL_littlewoodPaleyBlock_eq (m : ℝ) :
   simp only [Pi.mul_apply]
   linear_combination -(hσ ξ)
 
-/-- **Fourier multipliers of Littlewood–Paley blocks in `Lᵖ`.** For every real `m` there is a
-constant `C ≥ 0`, depending only on `m` and `φ`, with the following property. Let `g` be a function
-of temperate growth with the symbol estimates `‖D^i g ξ‖ ≤ W (1 + ‖ξ‖ ^ 2) ^ ((m - i) / 2)` of
-order `m` for `i ≤ n + 1`, where `n = dim E`, and let `1 ≤ p ≤ ∞`. If the block `Δⱼ u` of a
-tempered distribution `u` is an `Lᵖ` function `f`, then `g(D) Δⱼ u` is an `Lᵖ` function `h` with
+/-- *Fourier multipliers of Littlewood–Paley blocks in $`L^p`.* For every real {lean}`m` there is a
+constant $`C \ge 0`, depending only on {lean}`m` and {lean}`φ`, with the following property. Let
+$`g` be a function of temperate growth with the symbol estimates
+$`\|D^i g \xi\| \le W (1 + \|\xi\|^2)^{(m - i) / 2}` of order {lean}`m` for $`i \le n + 1`, where
+$`n = \dim E`, and let $`1 \le p \le \infty`. If the block $`\Delta_j u` of a tempered distribution
+$`u` is an $`L^p` function $`f`, then $`g(D) \Delta_j u` is an $`L^p` function $`h` with
 
-`‖h‖_p ≤ C W 2^{jm} ‖f‖_p`. -/
+$`\|h\|_p \le C W 2^{jm} \|f\|_p`. -/
 theorem exists_fourierMultiplierCLM_littlewoodPaleyBlock_eq_and_norm_le [CompleteSpace F]
     (m : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {g : E → ℂ} {W : ℝ}, g.HasTemperateGrowth →
@@ -219,14 +231,14 @@ theorem exists_fourierMultiplierCLM_littlewoodPaleyBlock_eq_and_norm_le [Complet
         gcongr
         exact hσC.trans (by gcongr; exact le_max_left _ _)
 
-/-- **Fourier multipliers of enlarged Littlewood–Paley blocks in `Lᵖ`.** For every width `L` and
-every real `m` there is a constant `C ≥ 0`, depending only on `m`, `φ`, and `L`, with the following
-property. Let `g` be a function of temperate growth with the symbol estimates
-`‖D^i g ξ‖ ≤ W (1 + ‖ξ‖ ^ 2) ^ ((m - i) / 2)` of order `m` for `i ≤ n + 1`, where `n = dim E`. For
-every `1 ≤ p ≤ ∞`, every `j`, and every `f ∈ Lᵖ`, the distribution `g(D) Δ'ⱼ f` is an `Lᵖ`
-function `h` with
+/-- *Fourier multipliers of enlarged Littlewood–Paley blocks in $`L^p`.* For every width {lean}`L`
+and every real {lean}`m` there is a constant $`C \ge 0`, depending only on {lean}`m`, {lean}`φ`, and
+{lean}`L`, with the following property. Let $`g` be a function of temperate growth with the symbol
+estimates $`\|D^i g \xi\| \le W (1 + \|\xi\|^2)^{(m - i) / 2}` of order {lean}`m` for
+$`i \le n + 1`, where $`n = \dim E`. For every $`1 \le p \le \infty`, every $`j`, and every
+$`f \in L^p`, the distribution $`g(D) \Delta'_j f` is an $`L^p` function $`h` with
 
-`‖h‖_p ≤ C W 2^{jm} ‖f‖_p`. -/
+$`\|h\|_p \le C W 2^{jm} \|f\|_p`. -/
 theorem exists_fourierMultiplierCLM_enlargedLittlewoodPaleyBlock_eq_and_norm_le [CompleteSpace F]
     (L : ℕ) (m : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {g : E → ℂ} {W : ℝ}, g.HasTemperateGrowth →
@@ -270,11 +282,12 @@ theorem exists_fourierMultiplierCLM_enlargedLittlewoodPaleyBlock_eq_and_norm_le 
             (Nat.sub_le_sub_right (Nat.le_add_right j 1) L)
       _ = 2 * L * K * W * 2 ^ (m * j) * ‖f‖ := by ring
 
-/-- **Bessel potentials on Littlewood–Paley blocks.** There is a constant `C` such that for every
-`j` the Bessel potential `J^s` of order `s`, applied after the Littlewood–Paley block `Δⱼ`, is the
-Fourier multiplier by a Schwartz symbol `σⱼ` applied after `Δⱼ`, where the kernel of `σⱼ` satisfies
+/-- *Bessel potentials on Littlewood–Paley blocks.* There is a constant $`C` such that for every
+$`j` the Bessel potential $`J^s` of order {lean}`s`, applied after the Littlewood–Paley block
+$`\Delta_j`, is the Fourier multiplier by a Schwartz symbol $`\sigma_j` applied after $`\Delta_j`,
+where the kernel of $`\sigma_j` satisfies
 
-`∫ ‖𝓕⁻ σⱼ x‖ dx ≤ C 2^{js}`. -/
+$`\int \|\mathcal{F}^- \sigma_j(x)\| \, dx \le C 2^{js}`. -/
 theorem exists_besselPotential_compL_littlewoodPaleyBlock_eq (s : ℝ) :
     ∃ C, ∀ j : ℕ, ∃ σ : 𝓢(E, ℂ),
       besselPotential E F s ∘L littlewoodPaleyBlock F φ j =
@@ -284,12 +297,12 @@ theorem exists_besselPotential_compL_littlewoodPaleyBlock_eq (s : ℝ) :
   obtain ⟨hg, W, hW⟩ := hasTemperateGrowth_and_exists_norm_iteratedFDeriv_besselSymbol_le (E := E) s
   exact ⟨C * W, hC hg hW⟩
 
-/-- **Bessel potentials of Littlewood–Paley blocks in `Lᵖ`.** There is a constant `C ≥ 0`,
-depending only on `s` and `φ`, such that for every `1 ≤ p ≤ ∞` and every `j`: if the block
-`Δⱼ u` of a tempered distribution `u` is an `Lᵖ` function `f`, then `J^s Δⱼ u` is an `Lᵖ`
-function `g` with
+/-- *Bessel potentials of Littlewood–Paley blocks in $`L^p`.* There is a constant $`C \ge 0`,
+depending only on {lean}`s` and {lean}`φ`, such that for every $`1 \le p \le \infty` and every $`j`:
+if the block $`\Delta_j u` of a tempered distribution $`u` is an $`L^p` function $`f`, then
+$`J^s \Delta_j u` is an $`L^p` function $`g` with
 
-`‖g‖_p ≤ C 2^{js} ‖f‖_p`. -/
+$`\|g\|_p \le C 2^{js} \|f\|_p`. -/
 theorem exists_besselPotential_littlewoodPaleyBlock_eq_and_norm_le [CompleteSpace F] (s : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {p : ℝ≥0∞} [Fact (1 ≤ p)] (j : ℕ) (u : 𝓢'(E, F))
       (f : Lp F p (volume : Measure E)), littlewoodPaleyBlock F φ j u = f →
@@ -303,11 +316,12 @@ theorem exists_besselPotential_littlewoodPaleyBlock_eq_and_norm_le [CompleteSpac
     TauCeti.nonneg_of_forall_norm_le_mul_one_add_norm_sq_rpow (hW 0 (Nat.zero_le _))
   exact ⟨C * W, by positivity, hC hg hW⟩
 
-/-- **Bessel potentials of enlarged Littlewood–Paley blocks in `Lᵖ`.** For every width `L`, there
-is a constant `C ≥ 0`, depending only on `s`, `φ`, and `L`, such that for every `1 ≤ p ≤ ∞`, every
-`j`, and every `f ∈ Lᵖ`, the distribution `J^s Δ'ⱼ f` is an `Lᵖ` function `g` with
+/-- *Bessel potentials of enlarged Littlewood–Paley blocks in $`L^p`.* For every width {lean}`L`,
+there is a constant $`C \ge 0`, depending only on {lean}`s`, {lean}`φ`, and {lean}`L`, such that for
+every $`1 \le p \le \infty`, every $`j`, and every $`f \in L^p`, the distribution $`J^s \Delta'_j f`
+is an $`L^p` function $`g` with
 
-`‖g‖_p ≤ C 2^{js} ‖f‖_p`. -/
+$`\|g\|_p \le C 2^{js} \|f\|_p`. -/
 theorem exists_besselPotential_enlargedLittlewoodPaleyBlock_eq_and_norm_le [CompleteSpace F]
     (L : ℕ) (s : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {p : ℝ≥0∞} [Fact (1 ≤ p)] (j : ℕ) (f : Lp F p (volume : Measure E)),
@@ -322,13 +336,13 @@ theorem exists_besselPotential_enlargedLittlewoodPaleyBlock_eq_and_norm_le [Comp
   exact ⟨C * W, by positivity, hC hg hW⟩
 
 open Distribution in
-/-- **Bessel potentials on a dyadic annulus.** For `t : ℝ`, `a > 0` and every `b` there is a
-constant `C ≥ 0`, depending only on `t`, `a` and `b`, with the following property. Let
-`1 ≤ p ≤ ∞` and let `v ∈ Lᵖ` have Fourier transform vanishing outside the closed ball of radius
-`2^j b` and, when `j > 0`, on the open ball of radius `2^j a`. Then `J^t v` is an `Lᵖ` function
-`g` with
+/-- *Bessel potentials on a dyadic annulus.* For $`t : \mathbb{R}`, $`a > 0` and every {lean}`b`
+there is a constant $`C \ge 0`, depending only on {lean}`t`, {lean}`a` and {lean}`b`, with the
+following property. Let $`1 \le p \le \infty` and let $`v \in L^p` have Fourier transform vanishing
+outside the closed ball of radius $`2^j b` and, when $`j > 0`, on the open ball of radius $`2^j a`.
+Then $`J^t v` is an $`L^p` function $`g` with
 
-`‖g‖_p ≤ C 2^{jt} ‖v‖_p`. -/
+$`\|g\|_p \le C 2^{jt} \|v\|_p`. -/
 theorem exists_besselPotential_eq_and_norm_le_of_isVanishingOn [CompleteSpace F] (t : ℝ) {a : ℝ}
     (ha : 0 < a) (b : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {p : ℝ≥0∞} [Fact (1 ≤ p)] (j : ℕ) (v : Lp F p (volume : Measure E)),

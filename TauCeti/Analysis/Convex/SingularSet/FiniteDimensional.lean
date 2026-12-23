@@ -11,66 +11,81 @@ public import TauCeti.Analysis.Convex.SingularSet
 public import TauCeti.Analysis.InnerProductSpace.OrthogonalLine.HausdorffDimension
 import TauCeti.Analysis.Convex.Separation
 import TauCeti.Analysis.Convex.Subgradient.Image
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Singular sets and effective-domain frontiers of convex functions in finite dimension
 
-Let `E` be a finite-dimensional real inner product space and let `f : E → EReal` have convex real
-epigraph and never take the value `⊥`. By Rockafellar's differentiability criterion
-(`TauCeti.differentiableAt_toReal_iff_subsingleton_subdifferential` in
-`TauCeti.Analysis.Convex.Subgradient.Image`), at an interior point `x` of the effective domain
-`D = {x | f x ≠ ⊤}`, the real representative `x' ↦ (f x').toReal` is differentiable at `x`
-precisely when the subdifferential `∂f(x)` for the inner product contains at most one vector.
+Let $`E` be a finite-dimensional real inner product space and let $`f : E \to \operatorname{EReal}`
+have convex real epigraph and never take the value {lean}`(⊥ : EReal)`. By Rockafellar's
+differentiability criterion
+({name}`TauCeti.differentiableAt_toReal_iff_subsingleton_subdifferential` in
+{module}`TauCeti.Analysis.Convex.Subgradient.Image`), at an interior point $`x` of the effective
+domain $`D = \{x \mid f(x) \ne \top\}`, the real representative
+$`x' \mapsto \operatorname{toReal}(f(x'))` is differentiable at $`x` precisely when the
+subdifferential $`\partial f(x)` for the inner product contains at most one vector.
 
-Points where `∂f(x)` is not a subsingleton have two subgradients differing along some vector `v` of
-an orthonormal basis of `E`. Applying
-`TauCeti.exists_lipschitzWith_graphs_cover_subdifferential_inner_ne` along each basis direction
-covers the multivalued locus of any `f : E → EReal`, convex or not, by countably many closed
-globally Lipschitz graphs `range (fun w : (ℝ ∙ v)ᗮ => (w : E) + g w • v)` over hyperplanes
-orthogonal to unit vectors
-(`OrthonormalBasis.exists_lipschitzWith_graphs_cover_not_subsingleton_subdifferential` and
-`TauCeti.exists_lipschitzWith_graphs_cover_not_subsingleton_subdifferential`).
+Points where $`\partial f(x)` is not a subsingleton have two subgradients differing along some
+vector $`v` of an orthonormal basis of $`E`. Applying
+{name}`TauCeti.exists_lipschitzWith_graphs_cover_subdifferential_inner_ne` along each basis
+direction covers the multivalued locus of any $`f : E \to \operatorname{EReal}`, convex or not, by
+countably many closed globally Lipschitz graphs
+$`\operatorname{range}(w \in (\mathbb{R} \cdot v)^{\perp} \mapsto w + g(w) \cdot v)` over
+hyperplanes orthogonal to unit vectors
+({forward}`OrthonormalBasis.exists_lipschitzWith_graphs_cover_not_subsingleton_subdifferential` and
+{forward}`TauCeti.exists_lipschitzWith_graphs_cover_not_subsingleton_subdifferential`).
 
-Applying this to the indicator `δ` of the closure of a convex set `C ⊆ E` covers `frontier C` by
-closed Lipschitz graphs over hyperplanes (`Convex.exists_lipschitzWith_graphs_cover_frontier`):
-every frontier point carries the zero subgradient of `δ` together with a nonzero outward normal
-given by `Convex.exists_ne_zero_forall_closure_inner_sub_nonpos`. Since a Lipschitz graph over
-`(ℝ ∙ v)ᗮ` (`‖v‖ = 1`) has `dimH + 1 ≤ finrank ℝ E` (`TauCeti.dimH_range_add_smul_add_one_le`),
-transferring along a continuous linear equivalence to `EuclideanSpace ℝ (Fin (finrank ℝ E))` shows
-that in any finite-dimensional real normed space `E`, `dimH (frontier C) ≤ finrank ℝ E - 1`
-(`Convex.dimH_frontier_le`) and every measure vanishing on measurable sets with
-`dimH A + 1 ≤ finrank ℝ E` or `dimH A ≤ finrank ℝ E - 1`—strengthening `Convex.addHaar_frontier`—
-sees `f` finite on a neighbourhood and differentiable almost everywhere on `{x | f x ≠ ⊤}`.
+Applying this to the indicator $`\delta` of the closure of a convex set $`C \subseteq E` covers
+$`\operatorname{frontier}(C)` by closed Lipschitz graphs over hyperplanes
+({forward}`Convex.exists_lipschitzWith_graphs_cover_frontier`): every frontier point carries the
+zero subgradient of $`\delta` together with a nonzero outward normal given by
+{name}`Convex.exists_ne_zero_forall_closure_inner_sub_nonpos`. Since a Lipschitz graph over
+$`(\mathbb{R} \cdot v)^{\perp}` ($`\|v\| = 1`) has
+$`\operatorname{dimH} + 1 \le \operatorname{finrank}(\mathbb{R}, E)`
+({name}`TauCeti.dimH_range_add_smul_add_one_le`), transferring along a continuous linear equivalence
+to
+$`\operatorname{EuclideanSpace}(\mathbb{R}, \operatorname{Fin}(\operatorname{finrank}(\mathbb{R}, E)))`
+shows that in any finite-dimensional real normed space $`E`,
+$`\operatorname{dimH}(\operatorname{frontier}(C)) \le \operatorname{finrank}(\mathbb{R}, E) - 1`
+({forward}`Convex.dimH_frontier_le`) and every measure vanishing on measurable sets with
+$`\operatorname{dimH}(A) + 1 \le \operatorname{finrank}(\mathbb{R}, E)` or
+$`\operatorname{dimH}(A) \le \operatorname{finrank}(\mathbb{R}, E) - 1`—strengthening
+{name (scope := "Mathlib.Analysis.Convex.Measure")}`Convex.addHaar_frontier`— sees $`f` finite on a
+neighbourhood and differentiable almost everywhere on $`\{x \mid f(x) \ne \top\}`.
 
 ## Main statements
 
-* `OrthonormalBasis.exists_lipschitzWith_graphs_cover_not_subsingleton_subdifferential`,
-  `TauCeti.exists_lipschitzWith_graphs_cover_not_subsingleton_subdifferential`, and
-  `TauCeti.ae_subsingleton_subdifferential_of_null_lipschitz_graphs` — points where `∂f(x)` has at
-  least two elements lie in countably many closed Lipschitz graphs over hyperplanes;
-* `Convex.frontier_subset_not_subsingleton_subdifferential_indicator` — the indicator of the closure
-  of a convex set has two subgradients at each frontier point;
-* `Convex.exists_lipschitzWith_graphs_cover_frontier` and
-  `Convex.measure_frontier_eq_zero_of_null_lipschitz_graphs` — the frontier of a convex set in a
-  finite-dimensional real inner product space is covered by countably many closed Lipschitz graphs
-  over hyperplanes;
-* `Convex.dimH_frontier_le` and `Convex.dimH_sdiff_interior_le` — the frontier and non-interior
-  points `C \ interior C` of a convex set in any finite-dimensional real normed space have
-  Hausdorff dimension at most `finrank ℝ E - 1`;
-* `TauCeti.ae_eventually_ne_top_and_differentiableAt_toReal_of_null_lipschitz_graphs`,
-  `TauCeti.ae_eventually_ne_top_and_differentiableAt_toReal_of_dimH_add_one_le`, and
-  `TauCeti.ae_eventually_ne_top_and_differentiableAt_toReal_of_dimH_le` — almost-everywhere
-  interiority and differentiability on `{x | f x ≠ ⊤}` for measures vanishing on Lipschitz
-  hypersurface graphs or small sets.
+* {forward}`OrthonormalBasis.exists_lipschitzWith_graphs_cover_not_subsingleton_subdifferential`,
+  {forward}`TauCeti.exists_lipschitzWith_graphs_cover_not_subsingleton_subdifferential`, and
+  {forward}`TauCeti.ae_subsingleton_subdifferential_of_null_lipschitz_graphs` — points where
+  $`\partial f(x)` has at least two elements lie in countably many closed Lipschitz graphs over
+  hyperplanes;
+* {forward}`Convex.frontier_subset_not_subsingleton_subdifferential_indicator` — the indicator of
+  the closure of a convex set has two subgradients at each frontier point;
+* {forward}`Convex.exists_lipschitzWith_graphs_cover_frontier` and
+  {forward}`Convex.measure_frontier_eq_zero_of_null_lipschitz_graphs` — the frontier of a convex set
+  in a finite-dimensional real inner product space is covered by countably many closed Lipschitz
+  graphs over hyperplanes;
+* {forward}`Convex.dimH_frontier_le` and {forward}`Convex.dimH_sdiff_interior_le` — the frontier and
+  non-interior points $`C \setminus \operatorname{interior}(C)` of a convex set in any
+  finite-dimensional real normed space have Hausdorff dimension at most
+  $`\operatorname{finrank}(\mathbb{R}, E) - 1`;
+* {forward}`TauCeti.ae_eventually_ne_top_and_differentiableAt_toReal_of_null_lipschitz_graphs`,
+  {forward}`TauCeti.ae_eventually_ne_top_and_differentiableAt_toReal_of_dimH_add_one_le`, and
+  {forward}`TauCeti.ae_eventually_ne_top_and_differentiableAt_toReal_of_dimH_le` — almost-everywhere
+  interiority and differentiability on $`\{x \mid f(x) \ne \top\}` for measures vanishing on
+  Lipschitz hypersurface graphs or small sets.
 
 ## References
 
-* R. T. Rockafellar, *Convex Analysis*, Princeton Mathematical Series 28, 1970, Theorem 25.1.
+* R. T. Rockafellar, _Convex Analysis_, Princeton Mathematical Series 28, 1970, Theorem 25.1.
 * L. Zajíček, *On the differentiation of convex functions in finite and infinite dimensional
   spaces*, Czechoslovak Mathematical Journal 29 (1979), 340–348.
-* C. Villani, *Topics in Optimal Transportation*, Graduate Studies in Mathematics 58, 2003,
+* C. Villani, _Topics in Optimal Transportation_, Graduate Studies in Mathematics 58, 2003,
   Theorem 2.12(ii) and §2.4.
-* M. Agueh and G. Carlier, *Barycenters in the Wasserstein space*, SIAM J. Math. Anal. 43 (2011),
+* M. Agueh and G. Carlier, _Barycenters in the Wasserstein space_, SIAM J. Math. Anal. 43 (2011),
   904–924, §3.1, Definition 3.2.
 -/
 
@@ -87,8 +102,9 @@ section HyperplaneGraphs
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- Given a finite orthonormal basis `b` of `E`, the points where `f : E → EReal` has at least two
-subgradients are covered by countably many globally Lipschitz graphs over `(ℝ ∙ b k)ᗮ`. -/
+/-- Given a finite orthonormal basis {lean}`b` of {lean}`E`, the points where {lean}`f : E → EReal`
+has at least two subgradients are covered by countably many globally Lipschitz graphs over
+$`(\mathbb{R} \cdot b(k))^{\perp}`. -/
 theorem _root_.OrthonormalBasis.exists_lipschitzWith_graphs_cover_not_subsingleton_subdifferential
     {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ E) (f : E → EReal) :
     ∃ (K : ι × (ℚ × ℚ × ℕ) → ℝ≥0)
@@ -113,10 +129,10 @@ theorem _root_.OrthonormalBasis.exists_lipschitzWith_graphs_cover_not_subsinglet
   obtain ⟨i, hi⟩ := hcover k x y₁ y₂ hy₁ hy₂ hk
   exact mem_iUnion.mpr ⟨(k, i), hi⟩
 
-/-- On a finite-dimensional real inner product space `E`, the points where `f : E → EReal` has at
-least two subgradients for the inner product are covered by countably many globally Lipschitz
-graphs over hyperplanes orthogonal to unit vectors. No convexity or measurability of `f` is
-needed. -/
+/-- On a finite-dimensional real inner product space {lean}`E`, the points where
+{lean}`f : E → EReal` has at least two subgradients for the inner product are covered by countably
+many globally Lipschitz graphs over hyperplanes orthogonal to unit vectors. No convexity or
+measurability of {lean}`f` is needed. -/
 theorem exists_lipschitzWith_graphs_cover_not_subsingleton_subdifferential
     [FiniteDimensional ℝ E] (f : E → EReal) :
     ∃ (v : Fin (finrank ℝ E) → E)
@@ -141,9 +157,9 @@ section InnerProduct
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
 open Classical in
-/-- Every frontier point of a convex set `C` in a finite-dimensional real inner product space has at
-least two subgradients (`0` and a nonzero normal) for the `{0, ⊤}`-valued indicator of
-`closure C`. -/
+/-- Every frontier point of a convex set {lean}`C` in a finite-dimensional real inner product space
+has at least two subgradients ($`0` and a nonzero normal) for the $`\{0, \top\}`-valued indicator of
+{lean}`closure C`. -/
 theorem _root_.Convex.frontier_subset_not_subsingleton_subdifferential_indicator
     {C : Set E} (hC : Convex ℝ C) :
     frontier C ⊆
@@ -157,8 +173,9 @@ theorem _root_.Convex.frontier_subset_not_subsingleton_subdifferential_indicator
       simpa only [Pi.zero_apply, zero_add, innerₗ_apply_apply] using hy z hz
   · exact (mem_subdifferential_ite_iff (innerₗ E) (u := 0) hx.1).2 fun _ _ => by simp
 
-/-- The frontier of any convex set in a finite-dimensional real inner product space `E` is covered
-by countably many closed globally Lipschitz graphs over hyperplanes orthogonal to unit vectors. -/
+/-- The frontier of any convex set in a finite-dimensional real inner product space {lean}`E` is
+covered by countably many closed globally Lipschitz graphs over hyperplanes orthogonal to unit
+vectors. -/
 theorem _root_.Convex.exists_lipschitzWith_graphs_cover_frontier {C : Set E} (hC : Convex ℝ C) :
     ∃ (v : Fin (finrank ℝ E) → E)
       (K : Fin (finrank ℝ E) × (ℚ × ℚ × ℕ) → ℝ≥0)
@@ -181,8 +198,9 @@ section Normed
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- **Hausdorff dimension of the frontier of a convex set.** In a finite-dimensional real normed
-space `E`, the frontier of any convex set has Hausdorff dimension at most `finrank ℝ E - 1`. -/
+/-- *Hausdorff dimension of the frontier of a convex set.* In a finite-dimensional real normed space
+{lean}`E`, the frontier of any convex set has Hausdorff dimension at most {lean}`finrank ℝ E - 1`.
+-/
 theorem _root_.Convex.dimH_frontier_le {C : Set E} (hC : Convex ℝ C) :
     dimH (frontier C) ≤ ((finrank ℝ E - 1 : ℕ) : ℝ≥0∞) := by
   let e : E ≃L[ℝ] EuclideanSpace ℝ (Fin (finrank ℝ E)) :=
@@ -195,8 +213,9 @@ theorem _root_.Convex.dimH_frontier_le {C : Set E} (hC : Convex ℝ C) :
   refine iSup_le fun p => ?_
   simpa only [finrank_euclideanSpace_fin] using dimH_range_add_smul_le (hv p.1) (hg p)
 
-/-- In a finite-dimensional real normed space `E`, the non-interior points `C \ interior C` of any
-convex set `C` have Hausdorff dimension at most `finrank ℝ E - 1`. -/
+/-- In a finite-dimensional real normed space {lean}`E`, the non-interior points
+{lean}`C \ interior C` of any convex set {lean}`C` have Hausdorff dimension at most
+{lean}`finrank ℝ E - 1`. -/
 theorem _root_.Convex.dimH_sdiff_interior_le {C : Set E} (hC : Convex ℝ C) :
     dimH (C \ interior C) ≤ ((finrank ℝ E - 1 : ℕ) : ℝ≥0∞) :=
   (dimH_mono (sdiff_subset_sdiff_left subset_closure)).trans hC.dimH_frontier_le
@@ -212,8 +231,8 @@ section InnerProduct
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
 /-- Under a measure vanishing on every globally Lipschitz graph over the orthogonal complement of a
-unit vector, the subdifferential of any `f : E → EReal` has at most one element almost everywhere.
-Neither convexity nor measurability of `f` is needed. -/
+unit vector, the subdifferential of any {lean}`f : E → EReal` has at most one element almost
+everywhere. Neither convexity nor measurability of {lean}`f` is needed. -/
 theorem ae_subsingleton_subdifferential_of_null_lipschitz_graphs
     [MeasurableSpace E] (f : E → EReal) {μ : Measure E}
     (hμ : ∀ (v : E), ‖v‖ = 1 → ∀ (K : ℝ≥0) (g : (ℝ ∙ v)ᗮ → ℝ), LipschitzWith K g →
@@ -232,7 +251,7 @@ theorem ae_subsingleton_subdifferential_of_null_lipschitz_graphs
 
 /-- The frontier of any convex set in a finite-dimensional real inner product space has measure zero
 for every measure vanishing on globally Lipschitz graphs over hyperplanes, strengthening
-`Convex.addHaar_frontier`. -/
+{name (scope := "Mathlib.Analysis.Convex.Measure")}`Convex.addHaar_frontier`. -/
 theorem _root_.Convex.measure_frontier_eq_zero_of_null_lipschitz_graphs
     [MeasurableSpace E] {C : Set E} (hC : Convex ℝ C) {μ : Measure E}
     (hμ : ∀ (v : E), ‖v‖ = 1 → ∀ (K : ℝ≥0) (g : (ℝ ∙ v)ᗮ → ℝ), LipschitzWith K g →
@@ -256,12 +275,13 @@ theorem _root_.Convex.ae_mem_interior_of_null_lipschitz_graphs
   (interior_ae_eq_of_null_frontier
     (hC.measure_frontier_eq_zero_of_null_lipschitz_graphs hμ)).symm.subset
 
-/-- **Almost-everywhere differentiability of convex functions under measures vanishing on Lipschitz
-hypersurfaces.** Let `f : E → EReal` have convex real epigraph and never take the value `⊥` on a
-finite-dimensional real inner product space `E`, and let `μ` be any measure on `E` that gives mass
-`0` to every globally Lipschitz graph over the orthogonal complement of a unit vector. Then at
-`μ`-almost every point `x` of `{x | f x ≠ ⊤}`, `f` is finite on a neighbourhood of `x` and its real
-representative is differentiable at `x`. -/
+/-- *Almost-everywhere differentiability of convex functions under measures vanishing on Lipschitz
+hypersurfaces.* Let {lean}`f : E → EReal` have convex real epigraph and never take the value
+{lean}`(⊥ : EReal)` on a finite-dimensional real inner product space {lean}`E`, and let {lean}`μ` be
+any measure on {lean}`E` that gives mass $`0` to every globally Lipschitz graph over the orthogonal
+complement of a unit vector. Then at {lean}`μ`-almost every point $`x` of {lean}`{x | f x ≠ ⊤}`,
+{lean}`f` is finite on a neighbourhood of $`x` and its real representative is differentiable at
+$`x`. -/
 theorem ae_eventually_ne_top_and_differentiableAt_toReal_of_null_lipschitz_graphs
     [MeasurableSpace E] {f : E → EReal} {μ : Measure E}
     (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2}) (hbot : ∀ x, f x ≠ ⊥)
@@ -280,10 +300,11 @@ section Normed
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- **Almost-everywhere differentiability of convex functions under measures vanishing on measurable
-sets with `dimH A + 1 ≤ finrank ℝ E`.** Unlike `dimH A ≤ finrank ℝ E - 1`, the hypothesis `hμ` on a
-finite-dimensional real normed space `E` remains satisfiable by nonzero measures when
-`finrank ℝ E = 0` (where `dimH A + 1 ≤ 0` is unsatisfiable). -/
+/-- *Almost-everywhere differentiability of convex functions under measures vanishing on measurable
+sets with $`\operatorname{dimH}(A) + 1 \le \operatorname{finrank}(\mathbb{R}, E)`.* Unlike
+$`\operatorname{dimH}(A) \le \operatorname{finrank}(\mathbb{R}, E) - 1`, the hypothesis {lean}`hμ`
+on a finite-dimensional real normed space {lean}`E` remains satisfiable by nonzero measures when
+{lean}`finrank ℝ E = 0` (where $`\operatorname{dimH}(A) + 1 \le 0` is unsatisfiable). -/
 theorem ae_eventually_ne_top_and_differentiableAt_toReal_of_dimH_add_one_le
     [MeasurableSpace E] [OpensMeasurableSpace E] {f : E → EReal} {μ : Measure E}
     (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2}) (hbot : ∀ x, f x ≠ ⊥)
@@ -313,8 +334,9 @@ theorem ae_eventually_ne_top_and_differentiableAt_toReal_of_dimH_add_one_le
       e.continuous.continuousAt.eventually hdom
   · simpa only [Function.comp_def, e.symm_apply_apply] using hd.comp x e.differentiableAt
 
-/-- **Almost-everywhere differentiability of convex functions under measures vanishing on small
-measurable sets (`dimH A ≤ finrank ℝ E - 1` on a finite-dimensional real normed space `E`).** -/
+/-- *Almost-everywhere differentiability of convex functions under measures vanishing on small
+measurable sets ($`\operatorname{dimH}(A) \le \operatorname{finrank}(\mathbb{R}, E) - 1` on a
+finite-dimensional real normed space {lean}`E`).* -/
 theorem ae_eventually_ne_top_and_differentiableAt_toReal_of_dimH_le
     [MeasurableSpace E] [OpensMeasurableSpace E] {f : E → EReal} {μ : Measure E}
     (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2}) (hbot : ∀ x, f x ≠ ⊥)

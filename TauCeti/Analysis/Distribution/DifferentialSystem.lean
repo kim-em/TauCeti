@@ -7,41 +7,49 @@ module
 
 public import TauCeti.Analysis.Distribution.WaveFrontSet.DifferentialOperator
 public import TauCeti.Geometry.Manifold.DifferentialOperator.PrincipalSymbol.Adjugate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elliptic regularity for square systems of differential operators from the scalar case
 
-Let `E` be a finite-dimensional real inner product space and `D i j`, for `i j` in a finite type
-`ι`, differential operators of order at most `m` on `C^∞(E)`, in Grothendieck's sense
-(`TauCeti.differentialOperators`). For distributions `S i` on an open set `Ω ⊆ E`, let
-`R j : φ ↦ ∑ i, S i (D i j φ)` be their transposes. This file deduces elliptic regularity for such
-a square system from elliptic regularity for single operators, on any scale of regularity
-(`Distribution.of_forall_mem_differentialOperators_of_scalar`).
+Let $`E` be a finite-dimensional real inner product space and $`D(i, j)`, for $`i, j` in a finite
+type $`\iota`, differential operators of order at most $`m` on $`C^{\infty}(E)`, in Grothendieck's
+sense ({name}`TauCeti.differentialOperators`). For distributions $`S(i)` on an open set
+$`\Omega \subseteq E`, let $`R(j) : \varphi \mapsto \sum_i S(i)(D(i, j)(\varphi))` be their
+transposes. This file deduces elliptic regularity for such a square system from elliptic regularity
+for single operators, on any scale of regularity
+({forward}`Distribution.of_forall_mem_differentialOperators_of_scalar`).
 
-The scale is a family of predicates `A t` on the distributions on `Ω`, indexed by the order
-`t ∈ ℝ`, for instance being microlocally `H^t` at a point and direction, or being `B^t_{p,q}` near
-a point. It must decrease in `t`, contain `0`, and be closed under sums and negation; a
-differential operator of order at most `M` must map `A t` to `A (t - M)` by transposition; and a
-differential operator of order at most `M` whose principal symbol does not vanish at a point `x`
-and at every covector of a set `N` must improve `A t` to `A (t + M)` by transposition. Then, if the
-matrix of principal symbols `σ(D i j)(x, ⟪ξ, ·⟫)` is invertible at every `ξ ∈ N`, every `R j`
-lies in `A s` and every `S i` lies in some `A t`, every `S i` lies in `A (s + m)`.
+The scale is a family of predicates $`A(t)` on the distributions on $`\Omega`, indexed by the order
+$`t \in \mathbb{R}`, for instance being microlocally $`H^t` at a point and direction, or being
+$`B^t_{p,q}` near a point. It must decrease in $`t`, contain $`0`, and be closed under sums and
+negation; a differential operator of order at most $`M` must map $`A(t)` to $`A(t - M)` by
+transposition; and a differential operator of order at most $`M` whose principal symbol does not
+vanish at a point $`x` and at every covector of a set $`N` must improve $`A(t)` to $`A(t + M)` by
+transposition. Then, if the matrix of principal symbols
+$`\sigma(D(i, j))(x, \langle \xi, \cdot \rangle)` is invertible at every $`\xi \in N`, every $`R(j)`
+lies in $`A(s)` and every $`S(i)` lies in some $`A(t)`, every $`S(i)` lies in $`A(s + m)`.
 
 Ellipticity of a system is the invertibility of its matrix of principal symbols, not the
 nonvanishing of its entries, so the scalar statement does not apply entry by entry. The cofactors
-`C j k` of the system, of order at most `c = (card ι - 1) m`, have the adjugate of the principal
-symbol matrix as their principal symbols (`TauCeti.exists_smoothPrincipalSymbol_eq_adjugate`). So
-`G i k = ∑ j, D i j ∘ C j k` has order at most `m + c`, with principal symbol `det σ(D)` for
-`i = k` and `0` otherwise (`TauCeti.smoothPrincipalSymbol_sum_comp_of_eq_adjugate`). The
-transposes `P i k : φ ↦ S i (G i k φ)` and `Q j k : φ ↦ R j (C j k φ)` satisfy
-`∑ i, P i k = ∑ j, Q j k`. If every `S i` lies in `A t`, the off-diagonal `P i k` gain one order,
-as `G i k` has order at most `m + c - 1`, so `P k k` lies in `A (min (s - c) (t + 1 - m - c))`, and
-the scalar statement for the elliptic `G k k` puts `S k` in `A (min (s + m) (t + 1))`. Starting from
-a common order of the `S i`, finitely many such steps reach `s + m`.
+$`C(j, k)` of the system, of order at most $`c = (\operatorname{card} \iota - 1) m`, have the
+adjugate of the principal symbol matrix as their principal symbols
+({name}`TauCeti.exists_smoothPrincipalSymbol_eq_adjugate`). So
+$`G(i, k) = \sum_j D(i, j) \circ C(j, k)` has order at most $`m + c`, with principal symbol
+$`\det \sigma(D)` for $`i = k` and $`0` otherwise
+({name}`TauCeti.smoothPrincipalSymbol_sum_comp_of_eq_adjugate`). The transposes
+$`P(i, k) : \varphi \mapsto S(i)(G(i, k)(\varphi))` and
+$`Q(j, k) : \varphi \mapsto R(j)(C(j, k)(\varphi))` satisfy $`\sum_i P(i, k) = \sum_j Q(j, k)`. If
+every $`S(i)` lies in $`A(t)`, the off-diagonal $`P(i, k)` gain one order, as $`G(i, k)` has order
+at most $`m + c - 1`, so $`P(k, k)` lies in $`A(\min(s - c, t + 1 - m - c))`, and the scalar
+statement for the elliptic $`G(k, k)` puts $`S(k)` in $`A(\min(s + m, t + 1))`. Starting from a
+common order of the $`S(i)`, finitely many such steps reach $`s + m`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, Theorem 8.3.1 (microlocal elliptic regularity).
 -/
 
@@ -58,8 +66,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {Ω : Opens E} {A : ℝ → 𝓓'(Ω, ℂ) → Prop}
 
 omit [FiniteDimensional ℝ E] in
-/-- **Bootstrapping regularity.** If finitely many distributions `S i` each lie in some `A t`, and
-whenever they all lie in `A t` they all lie in `A (min a (t + 1))`, then they all lie in `A a`. -/
+/-- *Bootstrapping regularity.* If finitely many distributions {lean}`S i` each lie in some $`A(t)`,
+and whenever they all lie in $`A(t)` they all lie in $`A(\min(a, t + 1))`, then they all lie in
+{lean}`A a`. -/
 private theorem of_forall_min_add_one (hmono : ∀ {t t' : ℝ} {T : 𝓓'(Ω, ℂ)}, A t T → t' ≤ t → A t' T)
     {ι : Type*} [Finite ι] {S : ι → 𝓓'(Ω, ℂ)} (hS : ∀ i, ∃ t, A t (S i)) {a : ℝ}
     (hstep : ∀ t : ℝ, (∀ i, A t (S i)) → ∀ i, A (min a (t + 1)) (S i)) (i : ι) : A a (S i) := by
@@ -75,10 +84,10 @@ private theorem of_forall_min_add_one (hmono : ∀ {t t' : ℝ} {T : 𝓓'(Ω, �
       exact min_le_min (by linarith) (by push_cast; linarith)
   exact hmono (hind ⌈a - b⌉₊ i) (le_min le_rfl (by linarith [Nat.le_ceil (a - b)]))
 
-/-- **Operators of vanishing principal symbol gain one order.** If a differential operator `G` of
-order at most `M` has vanishing principal symbol at every covector, then the transpose
-`P : φ ↦ T (G φ)` lies in `A (t + 1 - M)` whenever `T` lies in `A t`: for `M ≥ 1` the operator has
-order at most `M - 1`, and for `M = 0` it is zero. -/
+/-- *Operators of vanishing principal symbol gain one order.* If a differential operator {lean}`G`
+of order at most {lean}`M` has vanishing principal symbol at every covector, then the transpose
+$`P : \varphi \mapsto T(G(\varphi))` lies in {lean}`A (t + 1 - M)` whenever {lean}`T` lies in
+{lean}`A t`: for $`M \ge 1` the operator has order at most $`M - 1`, and for $`M = 0` it is zero. -/
 private theorem add_one_sub_of_forall_smoothPrincipalSymbol_eq_zero (hzero : ∀ t, A t 0)
     (hmap : ∀ {G : C^∞⟮𝓘(ℝ, E), E; ℝ⟯ →ₗ[ℝ] C^∞⟮𝓘(ℝ, E), E; ℝ⟯} {M : ℕ},
       G ∈ TauCeti.differentialOperators ℝ C^∞⟮𝓘(ℝ, E), E; ℝ⟯ C^∞⟮𝓘(ℝ, E), E; ℝ⟯
@@ -113,9 +122,10 @@ private theorem add_one_sub_of_forall_smoothPrincipalSymbol_eq_zero (hzero : ∀
     push_cast
     ring
 
-/-- Transposition by a matrix product of differential operators: if `R j` is the transpose
-`φ ↦ ∑ i, S i (D i j φ)`, `Q j` the transpose `φ ↦ R j (C j φ)` and `P i` the transpose
-`φ ↦ S i (∑ j, D i j (C j φ))`, then `∑ j, Q j = ∑ i, P i`. -/
+/-- Transposition by a matrix product of differential operators: if $`R(j)` is the transpose
+$`\varphi \mapsto \sum_i S(i)(D(i, j)(\varphi))`, $`Q(j)` the transpose
+$`\varphi \mapsto R(j)(C(j)(\varphi))` and $`P(i)` the transpose
+$`\varphi \mapsto S(i)(\sum_j D(i, j)(C(j)(\varphi)))`, then {lean}`∑ j, Q j = ∑ i, P i`. -/
 private theorem sum_eq_sum_of_forall_apply_eq_sum {ι : Type*} [Fintype ι]
     {D C : ι → ι → C^∞⟮𝓘(ℝ, E), E; ℝ⟯ →ₗ[ℝ] C^∞⟮𝓘(ℝ, E), E; ℝ⟯} {r r' : ℕ}
     (hD : ∀ i j, D i j ∈ TauCeti.differentialOperators ℝ C^∞⟮𝓘(ℝ, E), E; ℝ⟯ C^∞⟮𝓘(ℝ, E), E; ℝ⟯
@@ -150,15 +160,17 @@ private theorem sum_eq_sum_of_forall_apply_eq_sum {ι : Type*} [Fintype ι]
   refine Finset.sum_congr rfl fun i _ ↦ ?_
   rw [← map_sum, hwu]
 
-/-- **Elliptic regularity for square systems of differential operators, from the scalar case.**
-Let `A t`, for `t ∈ ℝ`, be predicates on the distributions on `Ω`, decreasing in `t`, containing
-`0` and closed under sums and negation. Suppose that a differential operator `G` of order at most
-`M` on `C^∞(E)`, in Grothendieck's sense, maps `A t` to `A (t - M)` by transposition, and improves
-`A t` to `A (t + M)` by transposition if its principal symbol `σ(G)(x, ⟪ξ, ·⟫)` vanishes at no
-`ξ ∈ N`. Let `D i j`, for `i j` in a finite type `ι`, be differential operators of order at most
-`m` on `C^∞(E)` whose matrix of principal symbols `σ(D i j)(x, ⟪ξ, ·⟫)` is invertible at every
-`ξ ∈ N`. If `R j` is the transpose `φ ↦ ∑ i, S i (D i j φ)` of distributions `S i` on `Ω`, every
-`R j` lies in `A s` and every `S i` lies in some `A t`, then every `S i` lies in `A (s + m)`. -/
+/-- *Elliptic regularity for square systems of differential operators, from the scalar case.* Let
+$`A(t)`, for $`t \in \mathbb{R}`, be predicates on the distributions on {lean}`Ω`, decreasing in
+$`t`, containing $`0` and closed under sums and negation. Suppose that a differential operator $`G`
+of order at most $`M` on $`C^{\infty}(E)`, in Grothendieck's sense, maps $`A(t)` to $`A(t - M)` by
+transposition, and improves $`A(t)` to $`A(t + M)` by transposition if its principal symbol
+$`\sigma(G)(x, \langle \xi, \cdot \rangle)` vanishes at no $`\xi \in N`. Let $`D(i, j)`, for $`i, j`
+in a finite type {lean}`ι`, be differential operators of order at most {lean}`m` on $`C^{\infty}(E)`
+whose matrix of principal symbols $`\sigma(D(i, j))(x, \langle \xi, \cdot \rangle)` is invertible at
+every $`\xi \in N`. If $`R(j)` is the transpose $`\varphi \mapsto \sum_i S(i)(D(i, j)(\varphi))` of
+distributions {lean}`S i` on {lean}`Ω`, every $`R(j)` lies in {lean}`A s` and every {lean}`S i` lies
+in some $`A(t)`, then every {lean}`S i` lies in {lean}`A (s + m)`. -/
 theorem of_forall_mem_differentialOperators_of_scalar {x : E} {N : Set E}
     (hmono : ∀ {t t' : ℝ} {T : 𝓓'(Ω, ℂ)}, A t T → t' ≤ t → A t' T) (hzero : ∀ t, A t 0)
     (hadd : ∀ {t : ℝ} {T T' : 𝓓'(Ω, ℂ)}, A t T → A t T' → A t (T + T'))

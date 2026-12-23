@@ -15,56 +15,64 @@ import TauCeti.Analysis.Calculus.LineDeriv.IntegrationByParts
 import TauCeti.Analysis.Convolution.Derivative
 import TauCeti.MeasureTheory.Function.Lp.Translation
 import TauCeti.MeasureTheory.Integral.MinkowskiIntegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The derivative of a convolution and the oscillation of a function
 
-Let `ρ` be a compactly supported `C¹` kernel and `f` a locally integrable function. The integral
-of the derivative of `ρ` vanishes, so a constant may be subtracted from `f` in
+Let $`\rho` be a compactly supported $`C^1` kernel and $`f` a locally integrable function. The
+integral of the derivative of $`\rho` vanishes, so a constant may be subtracted from $`f` in
 
-`D(ρ ⋆ f)(x) = ∫ Dρ(t) f(x - t) dt`.
+$`D(\rho \star f)(x) = \int D\rho(t) f(x - t)\, dt`.
 
-Hence the derivative at `x` is bounded by the oscillation of `f` around `x` at the scale of the
-support of `ρ` (`HasCompactSupport.norm_fderiv_convolution_left_le_of_dist_le`). This bounds the
-derivative of the mollification of a function which is neither bounded nor Lipschitz, if it has a
-modulus of continuity. For example, the convolution of `ρ` with a log-Lipschitz map `f` is
-Lipschitz, with a constant that depends only on `ρ` and on the constant of `f`
-(`TauCeti.LogLipschitzWith.lipschitzWith_convolution_left`).
+Hence the derivative at $`x` is bounded by the oscillation of $`f` around $`x` at the scale of the
+support of $`\rho` ({forward}`HasCompactSupport.norm_fderiv_convolution_left_le_of_dist_le`). This
+bounds the derivative of the mollification of a function which is neither bounded nor Lipschitz, if
+it has a modulus of continuity. For example, the convolution of $`\rho` with a log-Lipschitz map
+$`f` is Lipschitz, with a constant that depends only on $`\rho` and on the constant of $`f`
+({forward}`TauCeti.LogLipschitzWith.lipschitzWith_convolution_left`).
 
 The same subtraction bounds the error of a convolution itself. For a continuous compactly supported
-kernel `k` and a bilinear map `L`,
+kernel $`k` and a bilinear map $`L`,
 
-`(k ⋆ f)(x) - L (∫ k) (f x) = ∫ L (k t) (f (x - t) - f x) dt`
+$`(k \star f)(x) - L(\int k)(f(x)) = \int L(k(t))(f(x - t) - f(x))\, dt`
 
-(`HasCompactSupport.convolution_sub_eq_integral`), so this error is at most
-`C ∫ ‖k t‖ ‖f (x - t) - f x‖ dt` when `‖L a b‖ ≤ C ‖a‖ ‖b‖`
-(`HasCompactSupport.eNorm_convolution_sub_le_lintegral`). Here and below the norms are extended
-norms and the integrals are lower Lebesgue integrals in `ℝ≥0∞`; local integrability of `f` alone
-does not make these bounds finite. The bound on `D(ρ ⋆ f)(x)` above is the case `k = Dρ` of this
-estimate. Minkowski's integral inequality turns the pointwise bound into the `Lᵖ` bound
+({forward}`HasCompactSupport.convolution_sub_eq_integral`), so this error is at most
+$`C \int \|k(t)\| \|f(x - t) - f(x)\|\, dt` when $`\|L a b\| \le C \|a\| \|b\|`
+({forward}`HasCompactSupport.eNorm_convolution_sub_le_lintegral`). Here and below the norms are
+extended norms and the integrals are lower Lebesgue integrals in $`\mathbb{R}\ge0\infty`; local
+integrability of $`f` alone does not make these bounds finite. The bound on $`D(\rho \star f)(x)`
+above is the case $`k = D\rho` of this estimate. Minkowski's integral inequality turns the pointwise
+bound into the $`L^p` bound
 
-`‖k ⋆ f - L (∫ k) f‖ₚ ≤ C ∫ ‖k t‖ ‖f (· + t) - f‖ₚ dt`
+$`\|k \star f - L(\int k) f\|_p \le C \int \|k(t)\| \|f(\cdot + t) - f\|_p\, dt`
 
-for `1 ≤ p < ∞` (`HasCompactSupport.eLpNorm_convolution_sub_le_lintegral`), an inequality between
-the `eLpNorm` extended seminorm and a lower Lebesgue integral, either of which may be infinite.
-For a normalized mollifier, `∫ k = 1`, this controls the mollification error by the `Lᵖ` modulus
-of continuity of `f`. For the derivative of a mollifier, `∫ k = 0`, it controls the derivative of
-the mollification by the same modulus
-(`HasCompactSupport.eLpNorm_fderiv_convolution_left_le_lintegral`).
+for $`1 \le p < \infty` ({forward}`HasCompactSupport.eLpNorm_convolution_sub_le_lintegral`), an
+inequality between the {name}`MeasureTheory.eLpNorm` extended seminorm and a lower Lebesgue
+integral, either of which may be infinite. For a normalized mollifier, $`\int k = 1`, this controls
+the mollification error by the $`L^p` modulus of continuity of $`f`. For the derivative of a
+mollifier, $`\int k = 0`, it controls the derivative of the mollification by the same modulus
+({forward}`HasCompactSupport.eLpNorm_fderiv_convolution_left_le_lintegral`).
 
 ## Implementation notes
 
-The bilinear map `L` enters through a constant `C` with `‖L a b‖ ≤ C ‖a‖ ‖b‖` rather than through
-its operator norm `‖L‖`. For the derivative of a mollifier `L` is
-`(lsmul ℝ ℝ).precompL E : (E →L[ℝ] ℝ) →L[ℝ] F →L[ℝ] E →L[ℝ] F`. With all of pinned Mathlib
-imported, instance search fails to synthesize `Norm` (and `SeminormedAddCommGroup`) on this
+The bilinear map $`L` enters through a constant $`C` with $`\|L a b\| \le C \|a\| \|b\|` rather than
+through its operator norm $`\|L\|`. For the derivative of a mollifier $`L` is
+{name}`ContinuousLinearMap.precompL` (at $`E`) of the scalar multiplication
+{name}`ContinuousLinearMap.lsmul` over $`\mathbb{R}`, a map
+$`(E \to_{L[\mathbb{R}]} \mathbb{R}) \to_{L[\mathbb{R}]} F \to_{L[\mathbb{R}]} E \to_{L[\mathbb{R}]} F`.
+With all of pinned Mathlib imported,
+instance search fails to synthesize {name}`Norm` (and {name}`SeminormedAddCommGroup`) on this
 three-fold nested space of continuous linear maps, as it does already for
-`ℝ →L[ℝ] ℝ →L[ℝ] ℝ →L[ℝ] ℝ`. So `‖L‖` cannot be written there, and Mathlib's `norm_precompL_le`
-cannot be applied to this `L`. The hypothesis is discharged directly with `C = 1` instead.
+{lean}`ℝ →L[ℝ] ℝ →L[ℝ] ℝ →L[ℝ] ℝ`. So $`\|L\|` cannot be written there, and Mathlib's
+{name (full := ContinuousLinearMap.norm_precompL_le)}`norm_precompL_le` cannot be applied to this
+$`L`. The hypothesis is discharged directly with $`C = 1` instead.
 
 ## References
 
-* E. M. Stein, *Singular Integrals and Differentiability Properties of Functions*, Princeton,
+* E. M. Stein, _Singular Integrals and Differentiability Properties of Functions_, Princeton,
   1970, §A.1 (Minkowski's integral inequality).
 -/
 
@@ -78,8 +86,8 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F] {ρ : E → ℝ} {f : E → F}
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] [CompleteSpace F] in
-/-- The bilinear map `(a, b) ↦ (v ↦ a v • b)`, through which the derivative of a kernel acts in
-a convolution, satisfies `‖a v • b‖ ≤ ‖a‖ ‖b‖ ‖v‖`. -/
+/-- The bilinear map $`(a, b) \mapsto (v \mapsto a v \cdot b)`, through which the derivative of a
+kernel acts in a convolution, satisfies $`\|a v \cdot b\| \le \|a\| \|b\| \|v\|`. -/
 private theorem norm_precompL_lsmul_apply_le (a : E →L[ℝ] ℝ) (b : F) :
     ‖(lsmul ℝ ℝ : ℝ →L[ℝ] F →L[ℝ] F).precompL E a b‖ ≤ (1 : ℝ≥0) * ‖a‖ * ‖b‖ := by
   have h : (lsmul ℝ ℝ : ℝ →L[ℝ] F →L[ℝ] F).precompL E a b = a.smulRight b := by
@@ -94,9 +102,9 @@ variable {G H : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] [CompleteSpace
   [NormedAddCommGroup H] [NormedSpace ℝ H] [CompleteSpace H] {k : E → G}
 
 omit [CompleteSpace F] in
-/-- **The error of a convolution as an integral of increments.** For a continuous compactly
-supported kernel `k`, a continuous bilinear map `L` and a locally integrable `f`,
-`(k ⋆ f)(x) - L (∫ k) (f x) = ∫ L (k t) (f (x - t) - f x) dt`. -/
+/-- *The error of a convolution as an integral of increments.* For a continuous compactly
+supported kernel {lean}`k`, a continuous bilinear map {lean}`L` and a locally integrable {lean}`f`,
+$`(k \star f)(x) - L(\int k)(f(x)) = \int L(k(t))(f(x - t) - f(x))\, dt`. -/
 theorem HasCompactSupport.convolution_sub_eq_integral (hkc : HasCompactSupport k)
     (hk : Continuous k) (L : G →L[ℝ] F →L[ℝ] H) (hf : LocallyIntegrable f μ) (x : E) :
     (k ⋆[L, μ] f) x - L (∫ t, k t ∂μ) (f x) = ∫ t, L (k t) (f (x - t) - f x) ∂μ := by
@@ -109,9 +117,10 @@ theorem HasCompactSupport.convolution_sub_eq_integral (hkc : HasCompactSupport k
   simp only [map_sub]
 
 omit [CompleteSpace F] in
-/-- **The error of a convolution is bounded by the oscillation.** For a continuous compactly
-supported kernel `k`, a continuous bilinear map `L` with `‖L a b‖ ≤ C ‖a‖ ‖b‖` and a locally
-integrable `f`, `‖(k ⋆ f)(x) - L (∫ k) (f x)‖ ≤ C ∫ ‖k t‖ ‖f (x - t) - f x‖ dt`. -/
+/-- *The error of a convolution is bounded by the oscillation.* For a continuous compactly supported
+kernel {lean}`k`, a continuous bilinear map {lean}`L` with $`\|L a b\| \le C \|a\| \|b\|` and a
+locally integrable {lean}`f`,
+$`\|(k \star f)(x) - L(\int k)(f(x))\| \le C \int \|k(t)\| \|f(x - t) - f(x)\|\, dt`. -/
 theorem HasCompactSupport.eNorm_convolution_sub_le_lintegral (hkc : HasCompactSupport k)
     (hk : Continuous k) {L : G →L[ℝ] F →L[ℝ] H} {C : ℝ≥0} (hL : ∀ a b, ‖L a b‖ ≤ C * ‖a‖ * ‖b‖)
     (hf : LocallyIntegrable f μ) (x : E) :
@@ -124,13 +133,13 @@ theorem HasCompactSupport.eNorm_convolution_sub_le_lintegral (hkc : HasCompactSu
     ENNReal.ofReal_coe_nnreal, ofReal_norm, ofReal_norm, ofReal_norm, mul_assoc] at h
 
 omit [CompleteSpace F] in
-/-- **The `Lᵖ` error of a convolution is bounded by the `Lᵖ` modulus of continuity.** For a
-continuous compactly supported kernel `k`, a continuous bilinear map `L` with
-`‖L a b‖ ≤ C ‖a‖ ‖b‖`, a locally integrable `f` and `1 ≤ p < ∞`,
-`‖k ⋆ f - L (∫ k) f‖ₚ ≤ C ∫ ‖k t‖ ‖f (· + t) - f‖ₚ dt`. The left side is the `eLpNorm` extended
-seminorm and the right side a lower Lebesgue integral; both may be infinite, since local
-integrability of `f` alone does not make the translation increments `f (· + t) - f` lie in
-`Lᵖ`. -/
+/-- *The $`L^p` error of a convolution is bounded by the $`L^p` modulus of continuity.* For a
+continuous compactly supported kernel {lean}`k`, a continuous bilinear map {lean}`L` with
+$`\|L a b\| \le C \|a\| \|b\|`, a locally integrable {lean}`f` and $`1 \le p < \infty`,
+$`\|k \star f - L(\int k) f\|_p \le C \int \|k(t)\| \|f(\cdot + t) - f\|_p\, dt`. The left side is
+the {name}`eLpNorm` extended seminorm and the right side a lower Lebesgue integral; both may be
+infinite, since local integrability of {lean}`f` alone does not make the translation increments
+$`f (\cdot + t) - f` lie in $`L^p`. -/
 theorem HasCompactSupport.eLpNorm_convolution_sub_le_lintegral (hkc : HasCompactSupport k)
     (hk : Continuous k) {L : G →L[ℝ] F →L[ℝ] H} {C : ℝ≥0} (hL : ∀ a b, ‖L a b‖ ≤ C * ‖a‖ * ‖b‖)
     (hf : LocallyIntegrable f μ) {p : ℝ≥0∞} (hp : 1 ≤ p) (hp_top : p ≠ ∞) :
@@ -160,11 +169,11 @@ theorem HasCompactSupport.eLpNorm_convolution_sub_le_lintegral (hkc : HasCompact
     ((L (k t)).continuous.comp_aestronglyMeasurable hm) (.of_forall fun x ↦ hL _ _) p).trans_eq ?_
   rw [htr, ENNReal.ofReal_mul C.coe_nonneg, ENNReal.ofReal_coe_nnreal, ofReal_norm, mul_assoc]
 
-/-- **The derivative of a mollification is bounded by the `Lᵖ` modulus of continuity.** For a
-compactly supported `C¹` kernel `ρ`, a locally integrable `f` and `1 ≤ p < ∞`,
-`‖D(ρ ⋆ f)‖ₚ ≤ ∫ ‖Dρ(t)‖ ‖f (· + t) - f‖ₚ dt`. As in
-`HasCompactSupport.eLpNorm_convolution_sub_le_lintegral`, this is an inequality between an
-`eLpNorm` extended seminorm and a lower Lebesgue integral, and both sides may be infinite. -/
+/-- *The derivative of a mollification is bounded by the $`L^p` modulus of continuity.* For a
+compactly supported $`C^1` kernel {lean}`ρ`, a locally integrable {lean}`f` and $`1 \le p < \infty`,
+$`\|D(\rho \star f)\|_p \le \int \|D\rho(t)\| \|f(\cdot + t) - f\|_p\, dt`. As in
+{name}`HasCompactSupport.eLpNorm_convolution_sub_le_lintegral`, this is an inequality between an
+{name}`eLpNorm` extended seminorm and a lower Lebesgue integral, and both sides may be infinite. -/
 theorem HasCompactSupport.eLpNorm_fderiv_convolution_left_le_lintegral (hρc : HasCompactSupport ρ)
     (hρ : ContDiff ℝ 1 ρ) (hf : LocallyIntegrable f μ) {p : ℝ≥0∞} (hp : 1 ≤ p) (hp_top : p ≠ ∞) :
     eLpNorm (fderiv ℝ (ρ ⋆[lsmul ℝ ℝ, μ] f)) p μ ≤
@@ -183,9 +192,10 @@ theorem HasCompactSupport.eLpNorm_fderiv_convolution_left_le_lintegral (hρc : H
 
 end Translation
 
-/-- **The derivative of a convolution is bounded by the oscillation.** Let `ρ` be a compactly
-supported `C¹` kernel and `f` a locally integrable function. If `f (x - t)` is within `M` of `f x`
-for every `t` in the support of `ρ`, then `‖D(ρ ⋆ f)(x)‖ ≤ M ∫ ‖Dρ‖`. -/
+/-- *The derivative of a convolution is bounded by the oscillation.* Let {lean}`ρ` be a compactly
+supported $`C^1` kernel and {lean}`f` a locally integrable function. If $`f(x - t)` is within
+{lean}`M` of {lean}`f x` for every $`t` in the support of {lean}`ρ`, then
+$`\|D(\rho \star f)(x)\| \le M \int \|D\rho\|`. -/
 theorem HasCompactSupport.norm_fderiv_convolution_left_le_of_dist_le
     (hρc : HasCompactSupport ρ) (hρ : ContDiff ℝ 1 ρ) (hf : LocallyIntegrable f μ) {x : E}
     {M : ℝ} (hM : ∀ t ∈ tsupport ρ, dist (f (x - t)) (f x) ≤ M) :
@@ -216,9 +226,11 @@ theorem HasCompactSupport.norm_fderiv_convolution_left_le_of_dist_le
   · rw [fderiv_of_notMem_tsupport ℝ ht, ← ofReal_norm, norm_zero, ENNReal.ofReal_zero, zero_mul,
       mul_zero]
 
-/-- **The convolution of a log-Lipschitz map with a compactly supported `C¹` kernel is
-Lipschitz.** If the support of `ρ` lies in the closed ball of radius `R` around `0` and `f` is
-log-Lipschitz with constant `C`, then `ρ ⋆ f` is Lipschitz with constant `C (R + 1) ∫ ‖Dρ‖`. -/
+/-- *The convolution of a log-Lipschitz map with a compactly supported $`C^1` kernel is Lipschitz.*
+If the support of {lean}`ρ` lies in the closed ball of radius {lean}`R` around $`0` and {lean}`f` is
+log-Lipschitz with constant {lean}`C`, then $`\rho \star f` is Lipschitz with constant
+$`C (R + 1) \int \|D\rho\|`.
+-/
 theorem TauCeti.LogLipschitzWith.lipschitzWith_convolution_left {C : ℝ≥0}
     (hf : LogLipschitzWith C f) (hρc : HasCompactSupport ρ) (hρ : ContDiff ℝ 1 ρ) {R : ℝ}
     (hR : ∀ t ∈ tsupport ρ, ‖t‖ ≤ R) :

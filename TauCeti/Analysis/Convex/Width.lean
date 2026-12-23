@@ -7,42 +7,49 @@ module
 
 public import TauCeti.Analysis.Convex.SupportFunction
 import TauCeti.Topology.EMetricSpace.Bounded
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The width function of a set
 
-For a set `K` in a real inner product space `E`, the *width* of `K` in the direction `u` is
+For a set $`K` in a real inner product space $`E`, the _width_ of $`K` in the direction $`u` is
 
-`w_K(u) = h_K(u) + h_K(-u)`,
+$`w_K(u) = h_K(u) + h_K(-u)`,
 
-where `h_K = Set.realSupportFunction K` is the real support function (`Set.widthFunction`). It is
-`sSup ⟪K, u⟫ - sInf ⟪K, u⟫` (`Set.widthFunction_eq_sSup_sub_sInf`), so for a nonempty bounded
-`K` and a unit vector `u` it is the diameter of the orthogonal projection of `K` on the line `ℝ u`,
-the distance between the two hyperplanes orthogonal to `u` supporting the closed convex hull
-of `K`.
+where $`h_K`, i.e. {name}`Set.realSupportFunction` applied to $`K` is the real support function
+({forward}`Set.widthFunction`). It is $`\sup \langle K, u\rangle - \inf \langle K, u\rangle`
+({forward}`Set.widthFunction_eq_sSup_sub_sInf`), so for a nonempty bounded $`K` and a unit vector
+$`u` it is the diameter of the orthogonal projection of $`K` on the line $`\mathbb{R} u`, the
+distance between the two hyperplanes orthogonal to $`u` supporting the closed convex hull of $`K`.
 
-For bounded sets the width is the support function of the difference body `K - K`
-(`Set.widthFunction_eq_realSupportFunction_sub`), so it is nonnegative, even, additive under
-Minkowski sums, positively homogeneous in the set, monotone, invariant under translations and
-equivariant under linear isometries. It is bounded by `diam K * ‖u‖`, and the diameter of a
-compact set in a nontrivial space is its greatest width in a unit direction
-(`IsCompact.isGreatest_widthFunction_sphere`). Averaging the width over the unit sphere gives
-the mean width.
+For bounded sets the width is the support function of the difference body $`K - K`
+({forward}`Set.widthFunction_eq_realSupportFunction_sub`), so it is nonnegative, even, additive
+under Minkowski sums, positively homogeneous in the set, monotone, invariant under translations and
+equivariant under linear isometries. It is bounded by $`\operatorname{diam} K \cdot \|u\|`, and the
+diameter of a compact set in a nontrivial space is its greatest width in a unit direction
+({forward}`IsCompact.isGreatest_widthFunction_sphere`). Averaging the width over the unit sphere
+gives the mean width.
 
 ## Main declarations
 
-* `Set.widthFunction K u`: the width `h_K(u) + h_K(-u)` of `K` in direction `u`.
-* `Set.widthFunction_eq_realSupportFunction_sub`: `w_K = h_{K - K}` for bounded `K`.
-* `Set.widthFunction_nonneg`, `Set.widthFunction_add`, `Set.widthFunction_smul`,
-  `Set.widthFunction_mono`, `Set.widthFunction_vadd`,
-  `Set.widthFunction_image_linearIsometryEquiv`: the calculus of widths.
-* `Set.widthFunction_le_diam_mul_norm` and `IsCompact.isGreatest_widthFunction_sphere`: the
-  diameter of a compact set is its greatest width over the unit sphere.
-* `Set.widthFunction_segment`: the segment `[x, y]` has width `|⟪x - y, u⟫|` in direction `u`.
+* {forward}`Set.widthFunction` applied to $`K` and $`u`: the width $`h_K(u) + h_K(-u)` of $`K` in
+  direction $`u`.
+* {forward}`Set.widthFunction_eq_realSupportFunction_sub`: $`w_K = h_{K - K}` for bounded $`K`.
+* {forward}`Set.widthFunction_nonneg`, {forward}`Set.widthFunction_add`,
+  {forward}`Set.widthFunction_smul`, {forward}`Set.widthFunction_mono`,
+  {forward}`Set.widthFunction_vadd`, {forward}`Set.widthFunction_image_linearIsometryEquiv`: the
+  calculus of widths.
+* {forward}`Set.widthFunction_le_diam_mul_norm` and
+  {forward}`IsCompact.isGreatest_widthFunction_sphere`: the diameter of a compact set is its
+  greatest width over the unit sphere.
+* {forward}`Set.widthFunction_segment`: the segment $`[x, y]` has width $`|\langle x - y, u\rangle|`
+  in direction $`u`.
 
 ## References
 
-* R. Schneider, *Convex Bodies: The Brunn–Minkowski Theory*, 2nd ed., Cambridge University
+* R. Schneider, _Convex Bodies: The Brunn–Minkowski Theory_, 2nd ed., Cambridge University
   Press, 2014, §1.7 (support and width functions).
 -/
 
@@ -57,9 +64,10 @@ namespace Set
 
 variable {E : Type*} [SeminormedAddCommGroup E] [InnerProductSpace ℝ E] {K L : Set E}
 
-/-- The width `h_K(u) + h_K(-u)` of a set `K` in the direction `u`, where `h_K` is the real
-support function. For a unit vector `u` and a nonempty bounded `K` it is the distance between the
-two hyperplanes orthogonal to `u` supporting the closed convex hull of `K`. -/
+/-- The width $`h_K(u) + h_K(-u)` of a set {lean}`K` in the direction {lean}`u`, where $`h_K` is the
+real support function. For a unit vector {lean}`u` and a nonempty bounded {lean}`K` it is the
+distance between the two hyperplanes orthogonal to {lean}`u` supporting the closed convex hull of
+{lean}`K`. -/
 def widthFunction (K : Set E) (u : E) : ℝ :=
   realSupportFunction K u + realSupportFunction K (-u)
 
@@ -92,8 +100,9 @@ theorem widthFunction_def (K : Set E) (u : E) :
   funext u
   simp only [widthFunction_def, realSupportFunction_closure]
 
-/-- The width is the supremum minus the infimum of the inner products with `u` on `K`. Both
-sides use the conventions of `sSup` and `sInf` on `ℝ` for empty or unbounded images. -/
+/-- The width is the supremum minus the infimum of the inner products with {lean}`u` on {lean}`K`.
+Both sides use the conventions of {name}`sSup` and {name}`sInf` on $`\mathbb{R}` for empty or
+unbounded images. -/
 theorem widthFunction_eq_sSup_sub_sInf (K : Set E) (u : E) :
     widthFunction K u = sSup ((fun x ↦ ⟪x, u⟫) '' K) - sInf ((fun x ↦ ⟪x, u⟫) '' K) := by
   rw [widthFunction_def, realSupportFunction_eq_sSup, realSupportFunction_eq_sSup, sub_eq_add_neg,
@@ -127,7 +136,7 @@ theorem widthFunction_add (hK : K.Nonempty) (hL : L.Nonempty) (hKb : IsBounded K
     (hKb.image_inner _).bddAbove (hLb.image_inner _).bddAbove]
   ring
 
-/-- Scaling a set by `c ≥ 0` scales its width by `c`. -/
+/-- Scaling a set by $`c \ge 0` scales its width by {lean}`c`. -/
 theorem widthFunction_smul (K : Set E) (u : E) {c : ℝ} (hc : 0 ≤ c) :
     widthFunction (c • K) u = c * widthFunction K u := by
   simp only [widthFunction_def, realSupportFunction_smul _ _ hc, mul_add]
@@ -143,14 +152,14 @@ theorem widthFunction_vadd (hK : IsBounded K) (a u : E) :
   rw [hvadd, widthFunction_add (singleton_nonempty a) hne isBounded_singleton hK,
     widthFunction_singleton, zero_add]
 
-/-- The width of the image of a set under a linear isometric equivalence `f` is the width of the
-set in the direction `f.symm u`. -/
+/-- The width of the image of a set under a linear isometric equivalence {lean}`f` is the width of
+the set in the direction {lean}`f.symm u`. -/
 theorem widthFunction_image_linearIsometryEquiv {F : Type*} [SeminormedAddCommGroup F]
     [InnerProductSpace ℝ F] (f : E ≃ₗᵢ[ℝ] F) (K : Set E) (u : F) :
     widthFunction (f '' K) u = widthFunction K (f.symm u) := by
   simp only [widthFunction_def, realSupportFunction_image_linearIsometryEquiv, map_neg]
 
-/-- The width of a bounded set is the support function of its difference body `K - K`. -/
+/-- The width of a bounded set is the support function of its difference body $`K - K`. -/
 theorem widthFunction_eq_realSupportFunction_sub (hKb : IsBounded K) (u : E) :
     widthFunction K u = realSupportFunction (K - K) u := by
   obtain rfl | hK := K.eq_empty_or_nonempty
@@ -159,7 +168,7 @@ theorem widthFunction_eq_realSupportFunction_sub (hKb : IsBounded K) (u : E) :
     (hKb.image_inner u).bddAbove (hKb.neg.image_inner u).bddAbove,
     realSupportFunction_neg, widthFunction_def]
 
-/-- The width of a bounded set in the direction `u` is at most its diameter times `‖u‖`. -/
+/-- The width of a bounded set in the direction {lean}`u` is at most its diameter times $`\|u\|`. -/
 theorem widthFunction_le_diam_mul_norm (hK : IsBounded K) (u : E) :
     widthFunction K u ≤ diam K * ‖u‖ := by
   obtain rfl | hne := K.eq_empty_or_nonempty
@@ -176,7 +185,7 @@ theorem widthFunction_le_diam_mul_norm (hK : IsBounded K) (u : E) :
   rw [inner_neg_right]
   linarith
 
-/-- The width of the segment `[x, y]` in the direction `u` is `|⟪x - y, u⟫|`. -/
+/-- The width of the segment $`[x, y]` in the direction {lean}`u` is {lean}`|⟪x - y, u⟫|`. -/
 @[simp] theorem widthFunction_segment (x y u : E) :
     widthFunction (segment ℝ x y) u = |⟪x - y, u⟫| := by
   have h (a b : ℝ) : max a b + max (-a) (-b) = |a - b| := by
@@ -192,7 +201,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {K : Set E
 
 open Set
 
-/-- **The diameter is the greatest width.** In a nontrivial real inner product space, the
+/-- *The diameter is the greatest width.* In a nontrivial real inner product space, the
 diameter of a compact set is the greatest value of its width function on the unit sphere. -/
 theorem isGreatest_widthFunction_sphere [Nontrivial E] (hK : IsCompact K) :
     IsGreatest (widthFunction K '' sphere (0 : E) 1) (diam K) := by

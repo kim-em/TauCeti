@@ -13,32 +13,35 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 import Mathlib.MeasureTheory.Measure.Haar.Unique
 import TauCeti.Analysis.Convolution.Young
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Peetre
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Convolution with the Bessel weight `(1 + ‖ξ‖ ^ 2) ^ (s / 2)`
+# Convolution with the Bessel weight $`(1 + \|\xi\|^2)^{s / 2}`
 
-Write `⟨ξ⟩ = (1 + ‖ξ‖ ^ 2) ^ (1 / 2)`. For `0 ≤ s`, the functions `v ∈ L¹` with
-`⟨ξ⟩ ^ s v ∈ L²` are closed under convolution
-(`TauCeti.memLp_one_add_norm_sq_rpow_mul_convolution`), with the bound
+Write $`\langle\xi\rangle = (1 + \|\xi\|^2)^{1 / 2}`. For $`0 \le s`, the functions $`v \in L^1`
+with $`\langle\xi\rangle^s v \in L^2` are closed under convolution
+({forward}`TauCeti.memLp_one_add_norm_sq_rpow_mul_convolution`), with the bound
 
-`‖⟨·⟩ ^ s (v₁ ⋆ v₂)‖₂ ≤ 2 ^ s (‖v₂‖₁ ‖⟨·⟩ ^ s v₁‖₂ + ‖v₁‖₁ ‖⟨·⟩ ^ s v₂‖₂)`
+$`\|\langle\cdot\rangle^s (v_1 \star v_2)\|_2 \le 2^s (\|v_2\|_1 \|\langle\cdot\rangle^s v_1\|_2 + \|v_1\|_1 \|\langle\cdot\rangle^s v_2\|_2)`
 
-(`TauCeti.eLpNorm_one_add_norm_sq_rpow_mul_convolution_le`). Peetre's inequality
-`⟨ξ⟩ ^ s ≤ 2 ^ s (⟨η⟩ ^ s + ⟨ξ - η⟩ ^ s)` (`TauCeti.one_add_norm_add_sq_rpow_le`) gives the
-pointwise bound
+({forward}`TauCeti.eLpNorm_one_add_norm_sq_rpow_mul_convolution_le`). Peetre's inequality
+$`\langle\xi\rangle^s \le 2^s (\langle\eta\rangle^s + \langle\xi - \eta\rangle^s)`
+({name}`TauCeti.one_add_norm_add_sq_rpow_le`) gives the pointwise bound
 
-`⟨ξ⟩ ^ s |v₁ ⋆ v₂| ≤ 2 ^ s (|v₂| ⋆ (⟨·⟩ ^ s |v₁|) + |v₁| ⋆ (⟨·⟩ ^ s |v₂|))`
+$`\langle\xi\rangle^s |v_1 \star v_2| \le 2^s (|v_2| \star (\langle\cdot\rangle^s |v_1|) + |v_1| \star (\langle\cdot\rangle^s |v_2|))`
 
-(`TauCeti.enorm_one_add_norm_sq_rpow_mul_convolution_le`), and each convolution on the right is
-that of an `L¹` function with an `L²` function, which lies in `L²` by Young's inequality
-(`MeasureTheory.eLpNorm_lconvolution_le`).
+({forward}`TauCeti.enorm_one_add_norm_sq_rpow_mul_convolution_le`), and each convolution on the
+right is that of an $`L^1` function with an $`L^2` function, which lies in $`L^2` by Young's
+inequality ({name}`MeasureTheory.eLpNorm_lconvolution_le`).
 
-This is the Fourier-side estimate behind the algebra property of the Sobolev spaces `H^s(ℝⁿ)`,
-`s > n / 2`.
+This is the Fourier-side estimate behind the algebra property of the Sobolev spaces
+$`H^s(\mathbb{R}^n)`, $`s > n / 2`.
 
 ## References
 
-* M. E. Taylor, *Partial Differential Equations III: Nonlinear Equations*, 2nd ed., Applied
+* M. E. Taylor, _Partial Differential Equations III: Nonlinear Equations_, 2nd ed., Applied
   Mathematical Sciences 117, Springer, 2011, Chapter 13, proof of Proposition 3.7.
 -/
 
@@ -55,14 +58,14 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpa
 namespace TauCeti
 
 omit [MeasurableSpace E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [BorelSpace E] in
-/-- The norm of the complexified Bessel weight `(1 + ‖x‖ ^ 2) ^ (s / 2)`. -/
+/-- The norm of the complexified Bessel weight $`(1 + \|x\|^2)^{s / 2}`. -/
 @[simp]
 theorem enorm_one_add_norm_sq_rpow (s : ℝ) (x : E) :
     ‖(((1 + ‖x‖ ^ 2) ^ (s / 2) : ℝ) : ℂ)‖ₑ = ENNReal.ofReal ((1 + ‖x‖ ^ 2) ^ (s / 2)) := by
   rw [← ofReal_norm, Complex.norm_real, Real.norm_of_nonneg (by positivity)]
 
 /-- The pointwise form of the weighted convolution estimate: Peetre's inequality splits the
-weight `(1 + ‖x‖ ^ 2) ^ (s / 2)` of `f ⋆ g` at `x` between the two factors. -/
+weight $`(1 + \|x\|^2)^{s / 2}` of {lean}`f ⋆[mul ℂ ℂ] g` at {lean}`x` between the two factors. -/
 theorem enorm_one_add_norm_sq_rpow_mul_convolution_le {s : ℝ} (hs : 0 ≤ s)
     {f g : E → ℂ} (hwf : AEStronglyMeasurable (fun x => (((1 + ‖x‖ ^ 2) ^ (s / 2) : ℝ) : ℂ) * f x))
     (hg : AEStronglyMeasurable g) (x : E) :
@@ -111,9 +114,9 @@ theorem enorm_one_add_norm_sq_rpow_mul_convolution_le {s : ℝ} (hs : 0 ≤ s)
         hcomm, lconvolution_def]
       simp only [neg_add_eq_sub, c]
 
-/-- **The weighted convolution estimate.** For `0 ≤ s`, the weight
-`w(ξ) = (1 + ‖ξ‖ ^ 2) ^ (s / 2)` satisfies
-`‖w (f ⋆ g)‖₂ ≤ 2 ^ s (‖g‖₁ ‖w f‖₂ + ‖f‖₁ ‖w g‖₂)`. -/
+/-- *The weighted convolution estimate.* For $`0 \le s`, the weight
+$`w(\xi) = (1 + \|\xi\|^2)^{s / 2}` satisfies
+$`\|w (f \star g)\|_2 \le 2^s (\|g\|_1 \|w f\|_2 + \|f\|_1 \|w g\|_2)`. -/
 theorem eLpNorm_one_add_norm_sq_rpow_mul_convolution_le {s : ℝ} (hs : 0 ≤ s) {f g : E → ℂ}
     (hf : AEStronglyMeasurable f) (hg : AEStronglyMeasurable g) :
     eLpNorm (fun x => (((1 + ‖x‖ ^ 2) ^ (s / 2) : ℝ) : ℂ) * (f ⋆[mul ℂ ℂ] g) x) 2 ≤
@@ -153,9 +156,9 @@ theorem eLpNorm_one_add_norm_sq_rpow_mul_convolution_le {s : ℝ} (hs : 0 ≤ s)
         · exact eLpNorm_lconvolution_le le_rfl one_le_two h12 hg.eNorm hwf.eNorm
         · exact eLpNorm_lconvolution_le le_rfl one_le_two h12 hf.eNorm hwg.eNorm
 
-/-- For `0 ≤ s`, if `f` and `g` are integrable and `(1 + ‖ξ‖ ^ 2) ^ (s / 2) f` and
-`(1 + ‖ξ‖ ^ 2) ^ (s / 2) g` are square integrable, then so is
-`(1 + ‖ξ‖ ^ 2) ^ (s / 2) (f ⋆ g)`. -/
+/-- For $`0 \le s`, if {lean}`f` and {lean}`g` are integrable and $`(1 + \|\xi\|^2)^{s / 2} f` and
+$`(1 + \|\xi\|^2)^{s / 2} g` are square integrable, then so is
+$`(1 + \|\xi\|^2)^{s / 2} (f \star g)`. -/
 theorem memLp_one_add_norm_sq_rpow_mul_convolution {s : ℝ} (hs : 0 ≤ s) {f g : E → ℂ}
     (hf : Integrable f) (hg : Integrable g)
     (hwf : MemLp (fun x => (((1 + ‖x‖ ^ 2) ^ (s / 2) : ℝ) : ℂ) * f x) 2)

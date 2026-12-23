@@ -8,34 +8,40 @@ module
 public import Mathlib.Analysis.Convex.Slope
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Topology.Instances.EReal.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The recession constant of a function on the half-line
 
-The *recession constant* of `U : ℝ → ℝ` is the asymptotic slope `U'(∞) = lim_{s → ∞} U(s) / s`,
-an extended real. It measures how `U` grows at infinity, and it is the coefficient that the internal
-energy `∫ U(ρ) dm` of a measure assigns to its part singular with respect to the reference measure
-`m`: concentrating mass `M` on an `m`-null set costs `U'(∞) M`.
+The _recession constant_ of $`U : \mathbb{R} \to \mathbb{R}` is the asymptotic slope
+$`U'(\infty) = \lim_{s \to \infty} U(s) / s`, an extended real. It measures how $`U` grows at
+infinity, and it is the coefficient that the internal energy $`\int U(\rho) \, dm` of a measure
+assigns to its part singular with respect to the reference measure $`m`: concentrating mass $`M` on
+an $`m`-null set costs $`U'(\infty) M`.
 
-The constant is defined as an upper limit (`TauCeti.recessionConstant`), so it exists for every
-function. For `U` convex on `[0, ∞)` the slopes `(U s - U 0) / s` are monotone, so `U(s) / s`
-genuinely converges to it (`ConvexOn.tendsto_div_recessionConstant`).
+The constant is defined as an upper limit ({forward}`TauCeti.recessionConstant`), so it exists for
+every function. For $`U` convex on $`[0, \infty)` the slopes $`(U(s) - U(0)) / s` are monotone, so
+$`U(s) / s` genuinely converges to it ({forward}`ConvexOn.tendsto_div_recessionConstant`).
 
 ## Main definitions
 
-* `TauCeti.recessionConstant U`: the upper limit of `U(s) / s` as `s → ∞`, in `EReal`.
+* {forward_lean}`TauCeti.recessionConstant U`: the upper limit of $`U(s) / s` as $`s \to \infty`, in
+  {name}`EReal`.
 
 ## Main results
 
-* `ConvexOn.tendsto_div_recessionConstant`: for `U` convex on `[0, ∞)`, `U(s) / s` tends to the
-  recession constant.
-* `TauCeti.recessionConstant_mul_log`: the recession constant of `r ↦ r log r` is `⊤`.
+* {forward}`ConvexOn.tendsto_div_recessionConstant`: for $`U` convex on $`[0, \infty)`, $`U(s) / s`
+  tends to the recession constant.
+* {forward}`TauCeti.recessionConstant_mul_log`: the recession constant of $`r \mapsto r \log r` is
+  {lean}`(⊤ : EReal)`.
 
 ## References
 
 * L. Ambrosio, N. Gigli, G. Savaré, *Gradient Flows in Metric Spaces and in the Space of
   Probability Measures*, 2nd ed., Birkhäuser 2008, §9.3.
-* C. Villani, *Optimal Transport: Old and New*, Springer 2009, Chapter 17.
+* C. Villani, _Optimal Transport: Old and New_, Springer 2009, Chapter 17.
 -/
 
 public section
@@ -47,24 +53,27 @@ open scoped Topology
 
 namespace TauCeti
 
-/-- The *recession constant* `U'(∞) = lim_{s → ∞} U(s) / s` of a function `U : ℝ → ℝ`, as an
-extended real. It is defined as the upper limit of `U(s) / s`, so it exists for every `U`; for `U`
-convex on `[0, ∞)` it is a genuine limit (`ConvexOn.tendsto_div_recessionConstant`). -/
+/-- The _recession constant_ $`U'(\infty) = \lim_{s \to \infty} U(s) / s` of a function
+$`U : \mathbb{R} \to \mathbb{R}`, as an extended real. It is defined as the upper limit of
+$`U(s) / s`, so it exists for every {lean}`U`; for {lean}`U` convex on $`[0, \infty)` it is a
+genuine limit ({forward}`ConvexOn.tendsto_div_recessionConstant`). -/
 def recessionConstant (U : ℝ → ℝ) : EReal :=
   limsup (fun s : ℝ ↦ ((U s / s : ℝ) : EReal)) atTop
 
-/-- The defining formula of the recession constant, as the upper limit of `U(s) / s`. -/
+/-- The defining formula of the recession constant, as the upper limit of $`U(s) / s`. -/
 theorem recessionConstant_def (U : ℝ → ℝ) :
     recessionConstant U = limsup (fun s : ℝ ↦ ((U s / s : ℝ) : EReal)) atTop :=
   (rfl)
 
-/-- If `U(s) / s` tends to `L` as `s → ∞`, then `L` is the recession constant of `U`. -/
+/-- If $`U(s) / s` tends to {lean}`L` as $`s \to \infty`, then {lean}`L` is the recession constant
+of {lean}`U`. -/
 theorem recessionConstant_eq_of_tendsto {U : ℝ → ℝ} {L : EReal}
     (h : Tendsto (fun s : ℝ ↦ ((U s / s : ℝ) : EReal)) atTop (𝓝 L)) :
     recessionConstant U = L :=
   h.limsup_eq
 
-/-- The recession constant of `r ↦ r log r` is `⊤`: its slopes `log s` are unbounded. -/
+/-- The recession constant of $`r \mapsto r \log r` is {lean}`(⊤ : EReal)`: its slopes $`\log s` are
+unbounded. -/
 theorem recessionConstant_mul_log : recessionConstant (fun r ↦ r * Real.log r) = ⊤ := by
   refine recessionConstant_eq_of_tendsto <|
     (EReal.tendsto_coe_atTop.comp Real.tendsto_log_atTop).congr' ?_
@@ -75,7 +84,8 @@ end TauCeti
 
 open TauCeti
 
-/-- For `U` convex on `[0, ∞)`, `U(s) / s` tends to the recession constant of `U` as `s → ∞`. -/
+/-- For {lean}`U` convex on $`[0, \infty)`, $`U(s) / s` tends to the recession constant of {lean}`U`
+as $`s \to \infty`. -/
 theorem ConvexOn.tendsto_div_recessionConstant {U : ℝ → ℝ} (hU : ConvexOn ℝ (Ici 0) U) :
     Tendsto (fun s : ℝ ↦ ((U s / s : ℝ) : EReal)) atTop (𝓝 (recessionConstant U)) := by
   -- The secant slope from `0`, read off at times `≥ 1` so that it is monotone on all of `ℝ`.

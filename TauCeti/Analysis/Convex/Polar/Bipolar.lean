@@ -8,6 +8,9 @@ module
 public import TauCeti.Analysis.Convex.Polar.Basic
 public import TauCeti.Analysis.Convex.FenchelMoreau
 public import Mathlib.Analysis.LocallyConvex.WeakSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The one-sided bipolar theorem
@@ -16,17 +19,18 @@ The bipolar for a real bilinear pairing representing the continuous dual is the 
 hull after adjoining zero. This is the one-sided version of the bipolar theorem: no absolute
 value occurs in the polar inequality. In particular, no symmetry of the original set is needed.
 
-`convexPolar_flip_convexPolar` treats a locally convex space paired with any vector space that
-represents its continuous linear functionals. The Hilbert-space specialization is
-`convexPolar_innerₗ_convexPolar_innerₗ`. The fixed points of the bipolar operation are exactly
-the closed convex sets containing zero.
+{forward (full := TauCeti.convexPolar_flip_convexPolar)}`convexPolar_flip_convexPolar` treats a
+locally convex space paired with any vector space that represents its continuous linear functionals.
+The Hilbert-space specialization is
+{forward (full := TauCeti.convexPolar_innerₗ_convexPolar_innerₗ)}`convexPolar_innerₗ_convexPolar_innerₗ`.
+The fixed points of the bipolar operation are exactly the closed convex sets containing zero.
 
 Adjoining zero matters even for nonempty closed convex sets. The result also holds for the
 empty set, whose bipolar is the singleton consisting of zero in a Hausdorff space.
 
 ## References
 
-* J. M. Borwein and A. S. Lewis, *Convex Analysis and Nonlinear Optimization*, 2nd ed.,
+* J. M. Borwein and A. S. Lewis, _Convex Analysis and Nonlinear Optimization_, 2nd ed.,
   Springer, 2006, Theorem 4.1.5, p. 67.
 -/
 
@@ -62,9 +66,9 @@ theorem exists_mem_convexPolar_lt
   · simpa only [map_smul, smul_eq_mul, hy, ← div_eq_inv_mul] using
       (one_lt_div hrpos).2 hrx
 
-/-- **The one-sided bipolar theorem.** For a continuous pairing representing the continuous
+/-- *The one-sided bipolar theorem.* For a continuous pairing representing the continuous
 dual of a real locally convex space, the bipolar is the closed convex hull with zero adjoined.
-No closedness, convexity, nonemptiness or symmetry of `C` is assumed. -/
+No closedness, convexity, nonemptiness or symmetry of {lean}`C` is assumed. -/
 theorem convexPolar_flip_convexPolar
     (hB : ∀ ℓ : E →L[ℝ] ℝ, ∃ y, ∀ x, B x y = ℓ x)
     (hBc : ∀ y, Continuous fun x ↦ B x y) (C : Set E) :
@@ -127,7 +131,7 @@ section Hilbert
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
 
-/-- **The one-sided bipolar theorem in a real Hilbert space.** The bipolar of any set is its
+/-- *The one-sided bipolar theorem in a real Hilbert space.* The bipolar of any set is its
 closed convex hull after adjoining zero. -/
 theorem convexPolar_innerₗ_convexPolar_innerₗ (C : Set H) :
     convexPolar (innerₗ H) (convexPolar (innerₗ H) C) =

@@ -13,6 +13,8 @@ import TauCeti.Analysis.Calculus.BumpFunction.SmoothApprox.FDeriv
 import TauCeti.Analysis.Calculus.FDeriv.ConvexMeasure
 public import TauCeti.MeasureTheory.Function.AreaFormula.Multiplicity
 
+set_option doc.verso true
+
 /-!
 # Evaluation and Jacobian mass bound for Lipschitz simplex currents
 
@@ -24,7 +26,7 @@ image of the simplex.
 
 ## References
 
-* H. Federer, *Geometric Measure Theory*, §§3.2.3 and 4.1.14.
+* H. Federer, _Geometric Measure Theory_, §§3.2.3 and 4.1.14.
 -/
 
 public section

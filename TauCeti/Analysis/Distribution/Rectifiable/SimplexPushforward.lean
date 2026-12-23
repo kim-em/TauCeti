@@ -12,6 +12,9 @@ import TauCeti.Topology.Algebra.Module.Alternating.TopDegree
 import TauCeti.Analysis.Distribution.Rectifiable.CubicalGrid
 import TauCeti.Analysis.Distribution.Flat.Simplex.Boundary
 import TauCeti.MeasureTheory.Integral.FullSimplex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrality of Lipschitz simplex currents in low and top dimension
@@ -20,26 +23,26 @@ For a Lipschitz map in equal Euclidean dimensions, the signed area formula ident
 the simplex current with a frame current in the fixed oriented orthonormal basis.
 The integer weight counts the positive regular preimages minus the negative regular
 preimages. This is the equal-dimensional case of the pushforward construction of
-Federer and Fleming, *Normal and integral currents*.
+Federer and Fleming, _Normal and integral currents_.
 
 In degree zero the pushforward is the point current at the image of the parameter point, and on
 the Euclidean line an edge together with its two point faces is integral.
 
 ## Main results
 
-* `Distribution.lipschitzPushforward_simplexCurrent_top_eq_frameCurrent`: the pushforward of the
-  top-dimensional parameter simplex along a map Lipschitz on it is the frame current of its signed
-  fibre count.
-* `Distribution.isIntegerRectifiable_lipschitzPushforward_simplexCurrent_top`: such a pushforward
-  is integer rectifiable.
-* `Distribution.lipschitzPushforward_simplexCurrent_zero_eq_coordBoxCurrent`: a degree-zero
+* {forward}`Distribution.lipschitzPushforward_simplexCurrent_top_eq_frameCurrent`: the pushforward
+  of the top-dimensional parameter simplex along a map Lipschitz on it is the frame current of its
+  signed fibre count.
+* {forward}`Distribution.isIntegerRectifiable_lipschitzPushforward_simplexCurrent_top`: such a
+  pushforward is integer rectifiable.
+* {forward}`Distribution.lipschitzPushforward_simplexCurrent_zero_eq_coordBoxCurrent`: a degree-zero
   pushforward is the point current at the image point.
-* `Distribution.isIntegerRectifiable_lipschitzPushforward_simplexCurrent_zero`: it is integer
-  rectifiable.
-* `Distribution.isLocallyIntegral_lipschitzPushforward_simplexCurrent_one`: a Lipschitz edge in a
-  Euclidean line is locally integral.
-* `Distribution.isCompactlySupportedIntegralCurrent_lipschitzPushforward_simplexCurrent_one`: such
-  an edge is a compactly supported integral current when its image lies in the target open set.
+* {forward}`Distribution.isIntegerRectifiable_lipschitzPushforward_simplexCurrent_zero`: it is
+  integer rectifiable.
+* {forward}`Distribution.isLocallyIntegral_lipschitzPushforward_simplexCurrent_one`: a Lipschitz
+  edge in a Euclidean line is locally integral.
+* {forward}`Distribution.isCompactlySupportedIntegralCurrent_lipschitzPushforward_simplexCurrent_one`:
+  such an edge is a compactly supported integral current when its image lies in the target open set.
 -/
 
 public noncomputable section
@@ -55,8 +58,8 @@ variable {p : ℕ} {Ω : Opens (EuclideanSpace ℝ (Fin p))}
 local notation "E" => EuclideanSpace ℝ (Fin p)
 
 /-- The frame-current formula of
-`Distribution.lipschitzPushforward_simplexCurrent_top_eq_frameCurrent` for a globally Lipschitz
-map. -/
+{forward}`Distribution.lipschitzPushforward_simplexCurrent_top_eq_frameCurrent` for a globally
+Lipschitz map. -/
 private theorem lipschitzPushforward_simplexCurrent_top_eq_frameCurrent_of_lipschitzWith
     (hf : LipschitzWith K f) :
     (lipschitzPushforward (simplexCurrent p ⊤) f : 𝓓(Ω, E [⋀^Fin p]→L[ℝ] ℝ) →L[ℝ] ℝ) =
@@ -95,7 +98,7 @@ private theorem lipschitzPushforward_simplexCurrent_top_eq_frameCurrent_of_lipsc
       isOpen_univ (subset_univ _) hvol.ne (hg.comp hf.continuous).aestronglyMeasurable
       (ae_of_all _ fun x ↦ hB (f x)))
 
-/-- **Signed multiplicity of a top-dimensional Lipschitz simplex.** For a map in equal Euclidean
+/-- *Signed multiplicity of a top-dimensional Lipschitz simplex.* For a map in equal Euclidean
 dimensions that is Lipschitz on the parameter simplex, the pushforward of the oriented parameter
 simplex is the frame current, in the standard oriented orthonormal basis, of the signed fibre count
 of the simplex: the number of positive regular preimages in the simplex minus the number of negative

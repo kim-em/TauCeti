@@ -10,55 +10,67 @@ public import Mathlib.Analysis.Fourier.LpSpace
 import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
 import TauCeti.Analysis.Distribution.SchwartzSpace.Deriv
 import TauCeti.Analysis.Distribution.TemperedDistribution.Lp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Directional derivatives of tempered distributions
 
 Mathlib defines the directional derivative of a tempered distribution by duality,
-`(∂_m f) u = f (-∂_m u)`. Since directional derivatives of Schwartz functions commute
-(`SchwartzMap.lineDerivOp_comm`), so do those of tempered distributions. On the plane `ℂ` the
-Laplacian of a tempered distribution is then `∂₁² f + ∂₂² f`, with `∂₁` and `∂₂` the derivatives
-along `1` and `I`, as for Schwartz functions (`SchwartzMap.laplacian_eq_lineDerivOp_one_I`). These
-are the identities needed to compute compositions of constant-coefficient first-order operators
-on tempered distributions. Directional differentiation of the tempered distribution given by a
-Schwartz function also commutes with a continuous real-linear map applied to its values, and its
-iterated directional derivatives are those of the Schwartz function.
+$`(\partial_m f)(u) = f(-\partial_m u)`. Since directional derivatives of Schwartz functions commute
+({name}`SchwartzMap.lineDerivOp_comm`), so do those of tempered distributions. On the plane
+$`\mathbb{C}` the Laplacian of a tempered distribution is then $`\partial_1^2 f + \partial_2^2 f`,
+with $`\partial_1` and $`\partial_2` the derivatives along $`1` and $`I`, as for Schwartz functions
+({name}`SchwartzMap.laplacian_eq_lineDerivOp_one_I`). These are the identities needed to compute
+compositions of constant-coefficient first-order operators on tempered distributions. Directional
+differentiation of the tempered distribution given by a Schwartz function also commutes with a
+continuous real-linear map applied to its values, and its iterated directional derivatives are those
+of the Schwartz function.
 
 ## Main results
 
-* `TemperedDistribution.iteratedLineDerivOp_apply_apply`: `(∂^m f) u = (-1)^n f (∂^(m ∘ rev) u)`,
-  so iterated derivatives transfer to the Schwartz function in reverse order.
-* `TemperedDistribution.iteratedLineDerivOp_delta_apply`:
-  `(∂^m δ_x) f = (-1) ^ n D^n f(x) (m ∘ rev)`.
-* `TemperedDistribution.lineDerivOp_comm`: `∂_v ∂_w f = ∂_w ∂_v f`.
-* `TemperedDistribution.laplacian_eq_lineDerivOp_one_I`: `Δ f = ∂₁² f + ∂₂² f` on `ℂ`.
-* `TemperedDistribution.laplacian_eq_sum_lineDerivOp_sub_of_sum_lineDerivOp_eq_zero`:
-  `Δ Tⱼ = ∑ₖ ∂ₖ (∂ₖ Tⱼ - ∂ⱼ Tₖ)` for the components of a divergence-free field.
-* `TemperedDistribution.lineDerivOp_toTemperedDistributionCLM_postcompCLM`:
-  `∂_v (L ∘ f) = L ∘ ∂_v f` for a Schwartz function `f` viewed as a tempered distribution.
-* `TemperedDistribution.iteratedLineDerivOp_toTemperedDistributionCLM_eq`: iterated directional
-  derivatives of a Schwartz function viewed as a tempered distribution.
+* {forward}`TemperedDistribution.iteratedLineDerivOp_apply_apply`:
+  $`(\partial^m f)(u) = (-1)^n f(\partial^{m \circ \operatorname{rev}} u)`, so iterated derivatives
+  transfer to the Schwartz function in reverse order.
+* {forward}`TemperedDistribution.iteratedLineDerivOp_delta_apply`:
+  $`(\partial^m \delta_x)(f) = (-1)^n D^n f(x)(m \circ \operatorname{rev})`.
+* {forward}`TemperedDistribution.lineDerivOp_comm`:
+  $`\partial_v \partial_w f = \partial_w \partial_v f`.
+* {forward}`TemperedDistribution.laplacian_eq_lineDerivOp_one_I`:
+  $`\Delta f = \partial_1^2 f + \partial_2^2 f` on $`\mathbb{C}`.
+* {forward}`TemperedDistribution.laplacian_eq_sum_lineDerivOp_sub_of_sum_lineDerivOp_eq_zero`:
+  $`\Delta T_j = \sum_k \partial_k (\partial_k T_j - \partial_j T_k)` for the components of a
+  divergence-free field.
+* {forward}`TemperedDistribution.lineDerivOp_toTemperedDistributionCLM_postcompCLM`:
+  $`\partial_v (L \circ f) = L \circ \partial_v f` for a Schwartz function $`f` viewed as a tempered
+  distribution.
+* {forward}`TemperedDistribution.iteratedLineDerivOp_toTemperedDistributionCLM_eq`: iterated
+  directional derivatives of a Schwartz function viewed as a tempered distribution.
 
-For a real `Lᵖ` function `u`, the directional derivative `∂_v u` of its complexified tempered
-distribution pairs with a real Schwartz function `φ` as `-∫ ∂_v φ u`, the usual definition of a weak
-derivative.
+For a real $`L^p` function $`u`, the directional derivative $`\partial_v u` of its complexified
+tempered distribution pairs with a real Schwartz function $`\varphi` as
+$`-\int \partial_v \varphi \, u`, the usual definition of a weak derivative.
 
-* `MeasureTheory.Lp.lineDerivOp_toTemperedDistribution_ofRealCLM_compLp_apply_postcompCLM`:
-  `(∂_v u) φ = -∫ ∂_v φ u` for real `u ∈ Lᵖ` and real Schwartz `φ`.
-* `MeasureTheory.Lp.iteratedLineDerivOp_toTemperedDistribution_apply_postcompCLM`:
-  `(∂^v u) φ = (-1)ⁿ ∫ ∂^{v ∘ rev} φ • u` for `u ∈ Lᵖ` and real Schwartz `φ`.
+* {forward}`MeasureTheory.Lp.lineDerivOp_toTemperedDistribution_ofRealCLM_compLp_apply_postcompCLM`:
+  $`(\partial_v u)(\varphi) = -\int \partial_v \varphi \, u` for real $`u \in L^p` and real Schwartz
+  $`\varphi`.
+* {forward}`MeasureTheory.Lp.iteratedLineDerivOp_toTemperedDistribution_apply_postcompCLM`:
+  $`(\partial^v u)(\varphi) = (-1)^n \int \partial^{v \circ \operatorname{rev}} \varphi \bullet u`
+  for $`u \in L^p` and real Schwartz $`\varphi`.
 
-On the Fourier side a directional derivative is multiplication by `2πi ⟪ξ, v⟫`
-(`TemperedDistribution.fourier_lineDerivOp_eq`). For `L²` functions, whose Fourier transforms are
-again `L²` functions, this becomes an identity of functions almost everywhere
-(`MeasureTheory.Lp.fourier_ae_eq_of_lineDerivOp_eq`, applied to
-`MeasureTheory.Lp.fourier_toTemperedDistribution_eq`). Its use is to turn a constant-coefficient
-differential equation satisfied by `L²` functions in the sense of distributions into an algebraic
-relation between their Fourier transforms.
+On the Fourier side a directional derivative is multiplication by $`2\pi i \langle \xi, v \rangle`
+({name}`TemperedDistribution.fourier_lineDerivOp_eq`). For $`L^2` functions, whose Fourier
+transforms are again $`L^2` functions, this becomes an identity of functions almost everywhere
+({name (scope := "TauCeti.Analysis.Fourier.LpSpace")}`MeasureTheory.Lp.fourier_ae_eq_of_lineDerivOp_eq`,
+applied to {name}`MeasureTheory.Lp.fourier_toTemperedDistribution_eq`). Its use is to turn a
+constant-coefficient differential equation satisfied by $`L^2` functions in the sense of
+distributions into an algebraic relation between their Fourier transforms.
 
-* `MeasureTheory.Lp.sum_smul_coeFn_fourier_of_sum_lineDerivOp_eq`: if
-  `∑ⱼ ∂_{aⱼ} fⱼ = ∑ⱼ ∂_{bⱼ} gⱼ` for `fⱼ, gⱼ ∈ L²`, then
-  `∑ⱼ ⟪ξ, aⱼ⟫ 𝓕 fⱼ (ξ) = ∑ⱼ ⟪ξ, bⱼ⟫ 𝓕 gⱼ (ξ)` for almost every `ξ`.
+* {forward}`MeasureTheory.Lp.sum_smul_coeFn_fourier_of_sum_lineDerivOp_eq`: if
+  $`\sum_j \partial_{a_j} f_j = \sum_j \partial_{b_j} g_j` for $`f_j, g_j \in L^2`, then
+  $`\sum_j \langle \xi, a_j \rangle \mathcal{F} f_j(\xi) = \sum_j \langle \xi, b_j \rangle \mathcal{F} g_j(\xi)`
+  for almost every $`\xi`.
 -/
 
 public section
@@ -69,7 +81,7 @@ open MeasureTheory SchwartzMap
 open scoped SchwartzMap LineDeriv Laplacian
 
 /-- Repeated directional differentiation of a tempered distribution transfers to the Schwartz
-function in reverse order with sign `(-1)^n`. -/
+function in reverse order with sign $`(-1)^n`. -/
 @[simp]
 theorem iteratedLineDerivOp_apply_apply {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [AddCommGroup F] [Module ℂ F] [TopologicalSpace F] [IsTopologicalAddGroup F]
@@ -82,8 +94,9 @@ theorem iteratedLineDerivOp_apply_apply {E F : Type*} [NormedAddCommGroup E] [No
       LineDeriv.iteratedLineDerivOp_succ_right, pow_succ, mul_smul]
     simp [Fin.init_def, Fin.tail_def, Function.comp_def, Fin.rev_castSucc]
 
-/-- The iterated derivative `∂^m δ_x` of the Dirac distribution at `x` evaluates the iterated
-derivative of a Schwartz function at `x` on the reversed tuple, with sign `(-1) ^ n`. -/
+/-- The iterated derivative $`\partial^m \delta_x` of the Dirac distribution at {lean}`x` evaluates
+the iterated derivative of a Schwartz function at {lean}`x` on the reversed tuple, with sign
+$`(-1)^n`. -/
 theorem iteratedLineDerivOp_delta_apply {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (x : E) {n : ℕ} (m : Fin n → E) (f : 𝓢(E, ℂ)) :
     (∂^{m} (delta x)) f = (-1) ^ n * iteratedFDeriv ℝ n f x (m ∘ Fin.rev) := by
@@ -93,20 +106,21 @@ theorem iteratedLineDerivOp_delta_apply {E : Type*} [NormedAddCommGroup E] [Norm
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
   [NormedSpace ℂ F]
 
-/-- **Directional derivatives of tempered distributions commute.** -/
+/-- *Directional derivatives of tempered distributions commute.* -/
 theorem lineDerivOp_comm (f : 𝓢'(E, F)) (v w : E) : ∂_{v} (∂_{w} f) = ∂_{w} (∂_{v} f) := by
   ext u
   simp [SchwartzMap.lineDerivOp_comm u]
 
-/-- **The Laplacian on the plane in coordinates**: `Δ f = ∂₁² f + ∂₂² f` for a tempered
-distribution `f` on `ℂ`, where `∂₁` and `∂₂` differentiate along `1` and `I`. -/
+/-- *The Laplacian on the plane in coordinates*: $`\Delta f = \partial_1^2 f + \partial_2^2 f` for a
+tempered distribution {lean}`f` on $`\mathbb{C}`, where $`\partial_1` and $`\partial_2`
+differentiate along $`1` and $`I`. -/
 theorem laplacian_eq_lineDerivOp_one_I (f : 𝓢'(ℂ, F)) :
     Δ f = ∂_{(1 : ℂ)} (∂_{(1 : ℂ)} f) + ∂_{Complex.I} (∂_{Complex.I} f) := by
   simp [laplacian_eq_sum Complex.orthonormalBasisOneI, Fin.sum_univ_two]
 
-/-- **The Laplacian of a divergence-free field is the divergence of its vorticity.** If the
-components `Tᵢ` of a field in an orthonormal basis `b` satisfy `∑ᵢ ∂_{bᵢ} Tᵢ = 0`, then
-`Δ Tⱼ = ∑ₖ ∂_{bₖ} (∂_{bₖ} Tⱼ - ∂_{bⱼ} Tₖ)`. -/
+/-- *The Laplacian of a divergence-free field is the divergence of its vorticity.* If the components
+$`T_i` of a field in an orthonormal basis {lean}`b` satisfy $`\sum_i \partial_{b_i} T_i = 0`, then
+$`\Delta T_j = \sum_k \partial_{b_k} (\partial_{b_k} T_j - \partial_{b_j} T_k)`. -/
 theorem laplacian_eq_sum_lineDerivOp_sub_of_sum_lineDerivOp_eq_zero {E ι : Type*}
     [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [Fintype ι]
     (b : OrthonormalBasis ι ℝ E) {T : ι → 𝓢'(E, F)} (hT : ∑ i, ∂_{b i} (T i) = 0) (j : ι) :
@@ -144,9 +158,10 @@ namespace MeasureTheory.Lp
 open SchwartzMap
 open scoped SchwartzMap LineDeriv FourierTransform InnerProductSpace ContDiff
 
-/-- The iterated derivative along `v : Fin n → E` of the tempered distribution of an `Lᵖ` function
-`u`, evaluated at a real Schwartz function `φ`, is `(-1)ⁿ ∫ ∂^{v ∘ rev} φ • u`: the pairing in
-the definition of an iterated weak derivative. -/
+/-- The iterated derivative along {lean}`v : Fin n → E` of the tempered distribution of an $`L^p`
+function {lean}`u`, evaluated at a real Schwartz function {lean}`φ`, is
+$`(-1)^n \int \partial^{v \circ \operatorname{rev}} \varphi \bullet u`: the pairing in the
+definition of an iterated weak derivative. -/
 theorem iteratedLineDerivOp_toTemperedDistribution_apply_postcompCLM {E F : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E]
     [NormedAddCommGroup F] [NormedSpace ℂ F] [CompleteSpace F] {μ : Measure E}
@@ -164,8 +179,9 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
   [CompleteSpace F]
 
 omit [FiniteDimensional ℝ E] in
-/-- The derivative in the direction `v` of the complex tempered distribution of a real `Lᵖ`
-function `u`, evaluated at a real Schwartz function `φ`, is `-∫ ∂_v φ u`. -/
+/-- The derivative in the direction {lean}`v` of the complex tempered distribution of a real $`L^p`
+function {lean}`u`, evaluated at a real Schwartz function {lean}`φ`, is
+$`-\int \partial_v \varphi \, u`. -/
 theorem lineDerivOp_toTemperedDistribution_ofRealCLM_compLp_apply_postcompCLM {μ : Measure E}
     [μ.HasTemperateGrowth] {p : ENNReal} [Fact (1 ≤ p)] (u : Lp ℝ p μ) (v : E) (φ : 𝓢(E, ℝ)) :
     (∂_{v} ((Complex.ofRealCLM.compLp u : Lp ℂ p μ) : 𝓢'(E, ℂ))) (φ.postcompCLM Complex.ofRealCLM) =
@@ -174,8 +190,8 @@ theorem lineDerivOp_toTemperedDistribution_ofRealCLM_compLp_apply_postcompCLM {�
     toTemperedDistribution_ofRealCLM_compLp_apply_postcompCLM]
   simp only [SchwartzMap.lineDerivOp_apply]
 
-/-- Pairing an `L²` function `f` with `∂_v` of the Fourier transform of a Schwartz function `φ`
-is pairing `𝓕 f` with `-2πi ⟪·, v⟫ φ`. -/
+/-- Pairing an $`L^2` function {lean}`f` with $`\partial_v` of the Fourier transform of a Schwartz
+function {lean}`φ` is pairing {lean}`𝓕 f` with $`-2\pi i \langle \cdot, v \rangle \varphi`. -/
 private theorem toTemperedDistribution_lineDerivOp_fourier (f : Lp F 2 (volume : Measure E))
     (v : E) (φ : 𝓢(E, ℂ)) :
     (f : 𝓢'(E, F)) (∂_{v} (𝓕 φ)) =
@@ -188,9 +204,11 @@ private theorem toTemperedDistribution_lineDerivOp_fourier (f : Lp F 2 (volume :
   congr 1
   ring
 
-/-- **Fourier transform of an identity between sums of derivatives.** If
-`∑ⱼ ∂_{aⱼ} fⱼ = ∑ⱼ ∂_{bⱼ} gⱼ` as tempered distributions, with `fⱼ, gⱼ ∈ L²`, then
-`∑ⱼ ⟪ξ, aⱼ⟫ 𝓕 fⱼ (ξ) = ∑ⱼ ⟪ξ, bⱼ⟫ 𝓕 gⱼ (ξ)` for almost every `ξ`. -/
+/-- *Fourier transform of an identity between sums of derivatives.* If
+$`\sum_j \partial_{a_j} f_j = \sum_j \partial_{b_j} g_j` as tempered distributions, with
+$`f_j, g_j \in L^2`, then
+$`\sum_j \langle \xi, a_j \rangle \mathcal{F} f_j(\xi) = \sum_j \langle \xi, b_j \rangle \mathcal{F} g_j(\xi)`
+for almost every $`\xi`. -/
 theorem sum_smul_coeFn_fourier_of_sum_lineDerivOp_eq {ι : Type*} [Fintype ι]
     {f g : ι → Lp F 2 (volume : Measure E)} {a b : ι → E}
     (h : ∑ j, ∂_{a j} (f j : 𝓢'(E, F)) = ∑ j, ∂_{b j} (g j : 𝓢'(E, F))) :

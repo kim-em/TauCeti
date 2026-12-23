@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Distribution.Mass.Measure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction of the mass measure to open subsets
@@ -16,19 +19,19 @@ inclusion, or, equivalently, a map back followed by measure restriction. In part
 Borel subsets of the smaller domain have the same mass before and after restriction.
 
 The local mass comparison and preservation of locally finite mass are provided by
-`TauCeti.Analysis.Distribution.Mass.Basic`. The measure comparison here is for real-linear
-functionals, as is the construction of `Distribution.massMeasure`.
+{module}`TauCeti.Analysis.Distribution.Mass.Basic`. The measure comparison here is for real-linear
+functionals, as is the construction of {name}`Distribution.massMeasure`.
 These identities let local measure representations of currents be compared on overlapping
 open sets, without asserting finiteness at the frontier of the smaller domain.
 
 ## Main declarations
 
-* `Distribution.massMeasure_comp_monoCLM`: the mass measure commutes with open restriction.
-* `Distribution.map_massMeasure_comp_monoCLM`: the same identity on the original domain.
+* {forward}`Distribution.massMeasure_comp_monoCLM`: the mass measure commutes with open restriction.
+* {forward}`Distribution.map_massMeasure_comp_monoCLM`: the same identity on the original domain.
 
 ## References
 
-* H. Federer, *Geometric Measure Theory*, §4.1.7 (localization of the mass of a current).
+* H. Federer, _Geometric Measure Theory_, §4.1.7 (localization of the mass of a current).
 -/
 
 public section
@@ -45,7 +48,7 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable [MeasurableSpace E] [BorelSpace E] {T : 𝓓^{n}(Ω, F) →ₗ[ℝ] ℝ}
 
 /-- The mass measure of an open restriction is the comap of the original mass measure along
-the inclusion of open domains. No finiteness near the frontier of `Ω'` is assumed. -/
+the inclusion of open domains. No finiteness near the frontier of {lean}`Ω'` is assumed. -/
 theorem massMeasure_comp_monoCLM (hT : HasLocallyFiniteMass T) (h : Ω' ≤ Ω) :
     massMeasure (T.comp (TestFunction.monoCLM (n₁ := n) ℝ).toLinearMap) =
       (massMeasure T).comap (Set.inclusion h) := by

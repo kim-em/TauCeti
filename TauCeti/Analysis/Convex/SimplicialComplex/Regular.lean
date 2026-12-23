@@ -10,46 +10,51 @@ public import TauCeti.Analysis.Convex.SimplicialComplex.Map
 public import TauCeti.Geometry.Convex.Polytope.LowerFace
 import TauCeti.Analysis.Convex.SimplicialComplex.Basic
 import TauCeti.LinearAlgebra.AffineSpace.AffineMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regular simplicial complexes
 
-A geometric simplicial complex is *regular* (or coherent) when for some heights all its faces are
-lower faces (`Set.IsLowerFace`) of its lifted vertex set.
+A geometric simplicial complex is _regular_ (or coherent) when for some heights all its faces are
+lower faces ({name}`Set.IsLowerFace`) of its lifted vertex set.
 
-When `A` is finite and every lower face is affinely independent, the nonempty lower faces are the
-faces of a regular simplicial complex, whose underlying space is the convex hull of `A`. Its
-vertices are the points `a` of `A` for which `{a}` is a lower face, which need not be all of `A`.
-The heights can be chosen so that every lower face is affinely independent and every singleton
-`{a}` with `a ∈ A` is a lower face
-(`Set.Finite.exists_forall_isLowerFace_singleton_and_forall_affineIndependent`). So every finite
-set in a vector space over an ordered field is the vertex set of a regular triangulation of its
-convex hull.
+When $`A` is finite and every lower face is affinely independent, the nonempty lower faces are the
+faces of a regular simplicial complex, whose underlying space is the convex hull of $`A`. Its
+vertices are the points $`a` of $`A` for which $`\{a\}` is a lower face, which need not be all of
+$`A`. The heights can be chosen so that every lower face is affinely independent and every singleton
+$`\{a\}` with $`a \in A` is a lower face
+({name}`Set.Finite.exists_forall_isLowerFace_singleton_and_forall_affineIndependent`). So every
+finite set in a vector space over an ordered field is the vertex set of a regular triangulation of
+its convex hull.
 
 ## Main definitions
 
-* `Geometry.SimplicialComplex.IsRegular K`: the faces of `K` are lower faces of the vertex set of
-  `K` for some heights.
-* `Geometry.SimplicialComplex.ofHeights`: the complex of the nonempty lower faces of a finite set,
-  for heights whose lower faces are affinely independent.
+* {forward}`Geometry.SimplicialComplex.IsRegular` $`K`: the faces of $`K` are lower faces of the
+  vertex set of $`K` for some heights.
+* {forward}`Geometry.SimplicialComplex.ofHeights`: the complex of the nonempty lower faces of a
+  finite set, for heights whose lower faces are affinely independent.
 
 ## Main statements
 
-* `Geometry.SimplicialComplex.IsRegular.map`: the image of a regular complex under an affine map
-  injective on the affine span of its vertices is regular.
-* `Geometry.SimplicialComplex.ofHeights_congr`: `ofHeights` depends only on the heights of the
-  points of the given set.
-* `Geometry.SimplicialComplex.space_ofHeights`: the underlying space of `ofHeights` is the convex
-  hull of the given set.
-* `Set.Finite.exists_isRegular_vertices_eq`: every finite set is the vertex set of a regular
-  triangulation of its convex hull.
+* {forward}`Geometry.SimplicialComplex.IsRegular.map`: the image of a regular complex under an
+  affine map injective on the affine span of its vertices is regular.
+* {forward}`Geometry.SimplicialComplex.ofHeights_congr`:
+  {forward (full := Geometry.SimplicialComplex.ofHeights)}`ofHeights` depends only on the heights of
+  the points of the given set.
+* {forward}`Geometry.SimplicialComplex.space_ofHeights`: the underlying space of
+  {forward (full := Geometry.SimplicialComplex.ofHeights)}`ofHeights` is the convex hull of the
+  given set.
+* {forward}`Set.Finite.exists_isRegular_vertices_eq`: every finite set is the vertex set of a
+  regular triangulation of its convex hull.
 
 ## References
 
 * C. Haase, A. Paffenholz, L. C. Piechnik, F. Santos, *Existence of unimodular triangulations -
   positive results*, Mem. Amer. Math. Soc. 270 (2021), no. 1321; arXiv:1405.1687v3, §1.1 for
   regular subdivisions and Lemma 2.1 for full regular triangulations, there obtained by pulling.
-* J. A. De Loera, J. Rambau, F. Santos, *Triangulations*, Springer (2010), Chapter 2.
+* J. A. De Loera, J. Rambau, F. Santos, _Triangulations_, Springer (2010), Chapter 2.
 -/
 
 public section
@@ -88,7 +93,7 @@ theorem IsRegular.map {F : Type*} [AddCommGroup F] [Module 𝕜 F] {K : Simplici
   rw [vertices_map]
   exact (hω s hs).image (hr.mono (subset_affineSpan 𝕜 _))
 
-/-- The nonempty lower faces of a finite set `A`, for heights whose lower faces are affinely
+/-- The nonempty lower faces of a finite set {lean}`A`, for heights whose lower faces are affinely
 independent, form a geometric simplicial complex. -/
 def ofHeights (hA : A.Finite) (ω : E → 𝕜)
     (hω : ∀ s, A.IsLowerFace ω s → AffineIndependent 𝕜 ((↑) : s → E)) :
@@ -100,35 +105,36 @@ def ofHeights (hA : A.Finite) (ω : E → 𝕜)
 
 variable {hA : A.Finite} {hω : ∀ s, A.IsLowerFace ω s → AffineIndependent 𝕜 ((↑) : s → E)}
 
-/-- The faces of `ofHeights` are the nonempty lower faces. -/
+/-- The faces of {name}`ofHeights` are the nonempty lower faces. -/
 @[simp]
 theorem mem_faces_ofHeights {s : Finset E} :
     s ∈ (ofHeights hA ω hω).faces ↔ s.Nonempty ∧ A.IsLowerFace ω s := Iff.rfl
 
-/-- The complex `ofHeights` depends only on the heights of the points of the given set. -/
+/-- The complex {name}`ofHeights` depends only on the heights of the points of the given set. -/
 theorem ofHeights_congr (h : Set.EqOn ω ω' A)
     {hω' : ∀ s, A.IsLowerFace ω' s → AffineIndependent 𝕜 ((↑) : s → E)} :
     ofHeights hA ω hω = ofHeights hA ω' hω' := by
   ext s
   simp only [mem_faces_ofHeights, h.isLowerFace_iff]
 
-/-- The vertices of `ofHeights` are the points `x` for which `{x}` is a lower face. -/
+/-- The vertices of {name}`ofHeights` are the points {lean}`x` for which {lean}`({x} : Set E)` is a
+lower face. -/
 @[simp]
 theorem mem_vertices_ofHeights {x : E} :
     x ∈ (ofHeights hA ω hω).vertices ↔ A.IsLowerFace ω {x} := by
   simp [mem_vertices]
 
-/-- The vertices of `ofHeights` are points of the given set. -/
+/-- The vertices of {name}`ofHeights` are points of the given set. -/
 theorem vertices_ofHeights_subset : (ofHeights hA ω hω).vertices ⊆ A := fun _ hx =>
   (mem_vertices_ofHeights.1 hx).subset (by simp)
 
-/-- The complex `ofHeights` has finitely many faces. -/
+/-- The complex {name}`ofHeights` has finitely many faces. -/
 @[simp]
 theorem finite_faces_ofHeights : (ofHeights hA ω hω).faces.Finite :=
   hA.toFinset.powerset.finite_toSet.subset fun _ hs => Finset.mem_coe.2 <|
     Finset.mem_powerset.2 fun _ hx => hA.mem_toFinset.2 ((mem_faces_ofHeights.1 hs).2.subset hx)
 
-/-- The underlying space of `ofHeights` is the convex hull of the given set. -/
+/-- The underlying space of {name}`ofHeights` is the convex hull of the given set. -/
 @[simp]
 theorem space_ofHeights : (ofHeights hA ω hω).space = convexHull 𝕜 A := by
   refine Set.Subset.antisymm (fun x hx => ?_) fun x hx => ?_
@@ -138,7 +144,7 @@ theorem space_ofHeights : (ofHeights hA ω hω).space = convexHull 𝕜 A := by
     exact mem_space_iff.2 ⟨s, mem_faces_ofHeights.2
       ⟨by simpa using convexHull_nonempty_iff.1 ⟨x, hxs⟩, hs⟩, hxs⟩
 
-/-- The complex `ofHeights` is regular. -/
+/-- The complex {name}`ofHeights` is regular. -/
 @[simp]
 theorem isRegular_ofHeights : (ofHeights hA ω hω).IsRegular :=
   ⟨ω, fun _ hs => (mem_faces_ofHeights.1 hs).2.mono vertices_ofHeights_subset fun _ hx =>

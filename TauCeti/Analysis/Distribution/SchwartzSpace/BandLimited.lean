@@ -13,57 +13,64 @@ import TauCeti.Analysis.Normed.Operator.Basic
 import TauCeti.Analysis.SpecificLimits.DyadicSum
 import TauCeti.MeasureTheory.Function.LpSeminorm.Support
 import TauCeti.MeasureTheory.Integral.CalderonZygmund.TranslationTail
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kernels of band-limited symbols and Hörmander's condition
 
-Let `V` be a finite-dimensional real inner product space of dimension `n`, `b` an orthonormal
-basis of `V`, and `2N > n`. Call a Schwartz function `σ` on `V`, with values in a complex Hilbert
-space, *adapted to the scale `t > 0` with constant `A`* if it vanishes outside `closedBall 0 t`
-and its derivatives of order `k ≤ N` along `b` are bounded by `A t ^ (-k)`. A smooth symbol `m`
-satisfying the Mihlin conditions `‖∂^α m(ξ)‖ ≤ A ‖ξ‖ ^ (-|α|)`, cut off by a Littlewood–Paley
-partition of unity to the annulus `‖ξ‖ ~ 2 ^ j`, gives such a piece at a scale comparable to
-`2 ^ j`, with constant a fixed multiple of `A`.
+Let $`V` be a finite-dimensional real inner product space of dimension $`n`, $`b` an orthonormal
+basis of $`V`, and $`2N > n`. Call a Schwartz function $`\sigma` on $`V`, with values in a complex
+Hilbert space, _adapted to the scale $`t > 0` with constant $`A`_ if it vanishes outside
+$`\operatorname{closedBall}(0, t)` and its derivatives of order $`k \le N` along $`b` are bounded by
+$`A t^{-k}`. A smooth symbol $`m` satisfying the Mihlin conditions
+$`\|\partial^\alpha m(\xi)\| \le A \|\xi\|^{-|\alpha|}`, cut off by a Littlewood–Paley partition of
+unity to the annulus $`\|\xi\| \sim 2^j`, gives such a piece at a scale comparable to $`2^j`, with
+constant a fixed multiple of $`A`.
 
-The estimates of `SchwartzMap.exists_setIntegral_norm_fourierInv_le` and
-`SchwartzMap.exists_integral_norm_fourierInv_le` then become scale-invariant bounds on the kernel
-`𝓕⁻ σ`, with constants independent of `σ`, `t` and `A`:
+The estimates of {name}`SchwartzMap.exists_setIntegral_norm_fourierInv_le` and
+{name}`SchwartzMap.exists_integral_norm_fourierInv_le` then become scale-invariant bounds on the
+kernel $`\mathcal{F}^- \sigma`, with constants independent of $`\sigma`, $`t` and $`A`:
 
-* the tail bound `∫_{‖x‖ > R} ‖𝓕⁻ σ x‖ dx ≤ C A (t R) ^ (n/2 - N)`;
-* the `L¹` bound `∫ ‖𝓕⁻ σ x‖ dx ≤ C A`, which only needs the derivatives of orders `0` and `N`;
-* the smoothness bound `∫ ‖𝓕⁻ σ (x + h) - 𝓕⁻ σ x‖ dx ≤ C A t ‖h‖`. Translating the kernel by
-  `h` is controlled by the symbol `⟪h, ξ⟫ σ ξ`, whose derivatives the Leibniz rule
-  `SchwartzMap.iterate_lineDerivOp_smulLeftCLM_clm` bounds.
+* the tail bound $`\int_{\|x\| > R} \|\mathcal{F}^{-} \sigma(x)\| \, dx \le C A (t R)^{n/2 - N}`;
+* the $`L^1` bound $`\int \|\mathcal{F}^{-} \sigma(x)\| \, dx \le C A`, which only needs the
+  derivatives of orders $`0` and $`N`;
+* the smoothness bound
+  $`\int \|\mathcal{F}^{-} \sigma(x + h) - \mathcal{F}^{-} \sigma(x)\| \, dx \le C A t \|h\|`.
+  Translating the kernel by $`h` is controlled by the symbol $`\langle h, \xi \rangle \sigma(\xi)`,
+  whose derivatives the Leibniz rule {name}`SchwartzMap.iterate_lineDerivOp_smulLeftCLM_clm` bounds.
 
-For pieces `σ j` adapted to the dyadic scales `2 ^ j`, `j ∈ s`, the smoothness bound is the
-better one when `2 ^ j ‖h‖ ≤ 1` and the tail bound when `2 ^ j ‖h‖ > 1`. Summing the better of the
-two over `j` (`TauCeti.sum_min_zpow_mul_rpow_neg_le`) gives **Hörmander's condition**
+For pieces $`\sigma j` adapted to the dyadic scales $`2^j`, $`j \in s`, the smoothness bound is the
+better one when $`2^j \|h\| \le 1` and the tail bound when $`2^j \|h\| > 1`. Summing the better of
+the two over $`j` ({name}`TauCeti.sum_min_zpow_mul_rpow_neg_le`) gives *Hörmander's condition*
 
-`∫_{‖x‖ > 2 ‖h‖} ‖K (x - h) - K x‖ dx ≤ C A` for `K = 𝓕⁻ (∑ j ∈ s, σ j)`,
+$`\int_{\|x\| > 2 \|h\|} \|K (x - h) - K x\| dx \le C A` for
+$`K = \mathcal{F}^{-}\left(\sum_{j \in s} \sigma(j)\right)`,
 
-with `C` independent of the finite set `s` and of `h`. This is the kernel estimate in the proof
+with $`C` independent of the finite set $`s` and of $`h`. This is the kernel estimate in the proof
 of the Mihlin–Hörmander multiplier theorem: the finite partial sums of the Littlewood–Paley pieces
 of a Mihlin symbol have kernels satisfying Hörmander's condition uniformly in the partial sum.
 
 ## Main declarations
 
-* `SchwartzMap.norm_toLp_two_le_of_support_subset_closedBall`: the `L²` norm of a bounded
+* {forward}`SchwartzMap.norm_toLp_two_le_of_support_subset_closedBall`: the $`L^2` norm of a bounded
   Schwartz function vanishing outside a ball.
-* `SchwartzMap.exists_setIntegral_norm_fourierInv_le_of_support_subset`: the tail bound.
-* `SchwartzMap.exists_integral_norm_fourierInv_le_of_support_subset`: the `L¹` bound.
-* `SchwartzMap.exists_integral_norm_fourierInv_add_sub_le_of_support_subset`: the smoothness
-  bound.
-* `SchwartzMap.exists_setIntegral_norm_fourierInv_sub_sub_le_of_support_subset`: Hörmander's
-  condition for one band-limited piece, the better of the smoothness and tail bounds.
-* `SchwartzMap.exists_setIntegral_norm_fourierInv_sum_sub_sub_le`: Hörmander's condition for
-  dyadic sums.
+* {forward}`SchwartzMap.exists_setIntegral_norm_fourierInv_le_of_support_subset`: the tail bound.
+* {forward}`SchwartzMap.exists_integral_norm_fourierInv_le_of_support_subset`: the $`L^1` bound.
+* {forward}`SchwartzMap.exists_integral_norm_fourierInv_add_sub_le_of_support_subset`: the
+  smoothness bound.
+* {forward}`SchwartzMap.exists_setIntegral_norm_fourierInv_sub_sub_le_of_support_subset`:
+  Hörmander's condition for one band-limited piece, the better of the smoothness and tail bounds.
+* {forward}`SchwartzMap.exists_setIntegral_norm_fourierInv_sum_sub_sub_le`: Hörmander's condition
+  for dyadic sums.
 
 ## References
 
-* L. Grafakos, *Classical Fourier Analysis*, 3rd ed., Section 6.2 (proof of Theorem 6.2.7).
-* E. M. Stein, *Singular Integrals and Differentiability Properties of Functions*, Chapter IV,
+* L. Grafakos, _Classical Fourier Analysis_, 3rd ed., Section 6.2 (proof of Theorem 6.2.7).
+* E. M. Stein, _Singular Integrals and Differentiability Properties of Functions_, Chapter IV,
   §3.
-* L. Hörmander, *Estimates for translation invariant operators in Lᵖ spaces*, Acta Math. **104**
+* L. Hörmander, _Estimates for translation invariant operators in Lᵖ spaces_, Acta Math. *104*
   (1960), 93–140.
 -/
 
@@ -81,8 +88,8 @@ section Real
 
 variable [NormedAddCommGroup H] [NormedSpace ℝ H]
 
-/-- A Schwartz function bounded by `M` and vanishing outside `closedBall 0 t` has `L²` norm at
-most `M √|B(0, 1)| t ^ (n/2)`. -/
+/-- A Schwartz function bounded by {lean}`M` and vanishing outside {lean}`closedBall 0 t` has $`L^2`
+norm at most $`M \sqrt{|}B(0, 1)| t^{n/2}`. -/
 theorem norm_toLp_two_le_of_support_subset_closedBall (f : 𝓢(V, H)) {t M : ℝ} (ht : 0 ≤ t)
     (hf : support f ⊆ closedBall 0 t) (hfM : ∀ ξ, ‖f ξ‖ ≤ M) :
     ‖f.toLp 2‖ ≤ M * √(volume.real (ball (0 : V) 1)) * t ^ ((finrank ℝ V : ℝ) / 2) := by
@@ -103,9 +110,9 @@ theorem norm_toLp_two_le_of_support_subset_closedBall (f : 𝓢(V, H)) {t M : �
     Real.sqrt_eq_rpow, one_div, div_eq_mul_inv]
   ring
 
-/-- If the `k`-th derivatives of `f` along an orthonormal basis `b` are bounded by `M` and `f`
-vanishes outside `closedBall 0 t`, the root of the sum of their squared `L²` norms is at most
-`√#ι M √|B(0, 1)| t ^ (n/2)`. -/
+/-- If the {lean}`k`-th derivatives of {lean}`f` along an orthonormal basis {lean}`b` are bounded by
+{lean}`M` and {lean}`f` vanishes outside {lean}`closedBall 0 t`, the root of the sum of their
+squared $`L^2` norms is at most $`\sqrt{\#\iota} \, M \sqrt{|B(0, 1)|} \, t^{n/2}`. -/
 private theorem sqrt_sum_norm_toLp_iterate_lineDerivOp_sq_le {ι : Type*} [Fintype ι]
     (b : OrthonormalBasis ι ℝ V) (f : 𝓢(V, H)) (k : ℕ) {t M : ℝ} (ht : 0 ≤ t) (hM : 0 ≤ M)
     (hf : tsupport f ⊆ closedBall 0 t) (hfM : ∀ i ξ, ‖(∂_{b i})^[k] f ξ‖ ≤ M) :
@@ -120,8 +127,9 @@ private theorem sqrt_sum_norm_toLp_iterate_lineDerivOp_sq_le {ι : Type*} [Finty
     pow_le_pow_left₀ (norm_nonneg _) (hB i) 2).trans_eq ?_)
   rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
 
-/-- If `σ` is bounded by `M` and vanishes outside `closedBall 0 t`, then multiplying it by a
-continuous linear functional `L` gives `L²` norm at most `t ‖L‖ M √|B(0, 1)| t ^ (n/2)`. -/
+/-- If {lean}`σ` is bounded by {lean}`M` and vanishes outside {lean}`closedBall 0 t`, then
+multiplying it by a continuous linear functional {lean}`L` gives $`L^2` norm at most
+$`t \|L\| M \sqrt{|}B(0, 1)| t^{n/2}`. -/
 private theorem norm_toLp_smulLeftCLM_clm_le (σ : 𝓢(V, H)) {t M : ℝ} (ht : 0 ≤ t)
     (hσ : tsupport σ ⊆ closedBall 0 t) (hσM : ∀ ξ, ‖σ ξ‖ ≤ M) (L : V →L[ℝ] ℝ) :
     ‖(smulLeftCLM H L σ).toLp 2‖ ≤
@@ -134,10 +142,10 @@ private theorem norm_toLp_smulLeftCLM_clm_le (σ : 𝓢(V, H)) {t M : ℝ} (ht :
   gcongr
   exact hσM ξ
 
-/-- If `σ` vanishes outside `closedBall 0 t` and its derivatives of orders `k` and `k + 1` along
-the orthonormal basis `b` are bounded by `A t ^ (-k)` and `A t ^ (-(k + 1))`, then the
-`(k + 1)`-st derivatives of `L σ` along `b` have root sum of squared `L²` norms at most
-`√#ι (k + 2) ‖L‖ A t ^ (-k) √|B(0, 1)| t ^ (n/2)`. -/
+/-- If {lean}`σ` vanishes outside {lean}`closedBall 0 t` and its derivatives of orders {lean}`k` and
+$`k + 1` along the orthonormal basis {lean}`b` are bounded by $`A t^{-k}` and $`A t^{-(k + 1)}`,
+then the $`(k + 1)`-st derivatives of $`L \sigma` along {lean}`b` have root sum of squared $`L^2`
+norms at most $`\sqrt{\#\iota} \, (k + 2) \|L\| A t^{-k} \sqrt{|B(0, 1)|} \, t^{n/2}`. -/
 private theorem sqrt_sum_norm_toLp_iterate_lineDerivOp_smulLeftCLM_clm_sq_le {ι : Type*}
     [Fintype ι] (b : OrthonormalBasis ι ℝ V) (σ : 𝓢(V, H)) {t A : ℝ} (ht : 0 < t) (hA : 0 ≤ A)
     (hσ : tsupport σ ⊆ closedBall 0 t) (L : V →L[ℝ] ℝ) (k : ℕ)
@@ -167,12 +175,13 @@ section Hilbert
 
 variable [NormedAddCommGroup H] [InnerProductSpace ℂ H]
 
-/-- **The tail of the kernel of a band-limited symbol.** Let `b` be an orthonormal basis of the
-`n`-dimensional space `V` and `2N > n`. There is a constant `C ≥ 0` such that, whenever a
-Schwartz function `σ` vanishes outside `closedBall 0 t` and its `N`-th derivatives along `b` are
-bounded by `A t ^ (-N)`,
+/-- *The tail of the kernel of a band-limited symbol.* Let {lean}`b` be an orthonormal basis of the
+$`n`-dimensional space {lean}`V` and $`2N > n`. There is a constant $`C \ge 0` such that, whenever a
+Schwartz function $`\sigma` vanishes outside {forward_lean}`closedBall 0 t` and its {lean}`N`-th
+derivatives along {lean}`b` are bounded by $`A t^{-N}`,
 
-`∫_{‖x‖ > R} ‖𝓕⁻ σ x‖ dx ≤ C A (t R) ^ (n/2 - N)` for every `R > 0`. -/
+$`\int_{\|x\| > R} \|\mathcal{F}^{-} \sigma(x)\| \, dx \le C A (t R)^{n/2 - N}` for every $`R > 0`.
+-/
 theorem exists_setIntegral_norm_fourierInv_le_of_support_subset {ι : Type*} [Fintype ι]
     (b : OrthonormalBasis ι ℝ V) {N : ℕ} (hN : finrank ℝ V < 2 * N) :
     ∃ C, 0 ≤ C ∧ ∀ (σ : 𝓢(V, H)) {t A : ℝ}, 0 < t → support σ ⊆ closedBall 0 t →
@@ -205,12 +214,12 @@ theorem exists_setIntegral_norm_fourierInv_le_of_support_subset {ι : Type*} [Fi
   rw [Real.mul_rpow ht.le hR.le, hte]
   ring
 
-/-- **The `L¹` norm of the kernel of a band-limited symbol.** Let `b` be an orthonormal basis of
-the `n`-dimensional space `V` and `2N > n`. There is a constant `C ≥ 0` such that, whenever a
-Schwartz function `σ` vanishes outside `closedBall 0 t`, is bounded by `A` and its `N`-th
-derivatives along `b` are bounded by `A t ^ (-N)`,
+/-- *The $`L^1` norm of the kernel of a band-limited symbol.* Let {lean}`b` be an orthonormal basis
+of the $`n`-dimensional space {lean}`V` and $`2N > n`. There is a constant $`C \ge 0` such that,
+whenever a Schwartz function $`\sigma` vanishes outside {forward_lean}`closedBall 0 t`, is bounded
+by $`A` and its {lean}`N`-th derivatives along {lean}`b` are bounded by $`A t^{-N}`,
 
-`∫ ‖𝓕⁻ σ x‖ dx ≤ C A`. -/
+$`\int \|\mathcal{F}^{-} \sigma(x)\| \, dx \le C A`. -/
 theorem exists_integral_norm_fourierInv_le_of_support_subset {ι : Type*} [Fintype ι]
     (b : OrthonormalBasis ι ℝ V) {N : ℕ} (hN : finrank ℝ V < 2 * N) :
     ∃ C, 0 ≤ C ∧ ∀ (σ : 𝓢(V, H)) {t A : ℝ}, 0 < t → support σ ⊆ closedBall 0 t →
@@ -237,12 +246,13 @@ theorem exists_integral_norm_fourierInv_le_of_support_subset {ι : Type*} [Finty
   refine le_of_eq ?_
   field_simp
 
-/-- **The smoothness of the kernel of a band-limited symbol.** Let `b` be an orthonormal basis of
-the `n`-dimensional space `V` and `2N > n`. There is a constant `C ≥ 0` such that, whenever a
-Schwartz function `σ` vanishes outside `closedBall 0 t` and its derivatives of order `k ≤ N` along
-`b` are bounded by `A t ^ (-k)`,
+/-- *The smoothness of the kernel of a band-limited symbol.* Let {lean}`b` be an orthonormal basis
+of the $`n`-dimensional space {lean}`V` and $`2N > n`. There is a constant $`C \ge 0` such that,
+whenever a Schwartz function $`\sigma` vanishes outside {forward_lean}`closedBall 0 t` and its
+derivatives of order $`k \le N` along {lean}`b` are bounded by $`A t^{-k}`,
 
-`∫ ‖𝓕⁻ σ (x + h) - 𝓕⁻ σ x‖ dx ≤ C A t ‖h‖` for every `h`. -/
+$`\int \|\mathcal{F}^{-} \sigma(x + h) - \mathcal{F}^{-} \sigma(x)\| \, dx \le C A t \|h\|` for
+every $`h`. -/
 theorem exists_integral_norm_fourierInv_add_sub_le_of_support_subset {ι : Type*} [Fintype ι]
     (b : OrthonormalBasis ι ℝ V) {N : ℕ} (hN : finrank ℝ V < 2 * N) :
     ∃ C, 0 ≤ C ∧ ∀ (σ : 𝓢(V, H)) {t A : ℝ}, 0 < t → support σ ⊆ closedBall 0 t →
@@ -289,15 +299,15 @@ theorem exists_integral_norm_fourierInv_add_sub_le_of_support_subset {ι : Type*
   field_simp
   ring
 
-/-- **Hörmander's condition for the kernel of a band-limited symbol.** Let `b` be an orthonormal
-basis of the `n`-dimensional space `V` and `2N > n`. There is a constant `C ≥ 0` such that, whenever
-a Schwartz function `σ` vanishes outside `closedBall 0 t` and its derivatives of order `k ≤ N`
-along `b` are bounded by `A t ^ (-k)`,
+/-- *Hörmander's condition for the kernel of a band-limited symbol.* Let {lean}`b` be an orthonormal
+basis of the $`n`-dimensional space {lean}`V` and $`2N > n`. There is a constant $`C \ge 0` such
+that, whenever a Schwartz function $`\sigma` vanishes outside {forward_lean}`closedBall 0 t` and its
+derivatives of order $`k \le N` along {lean}`b` are bounded by $`A t^{-k}`,
 
-`∫_{‖x‖ > 2 ‖h‖} ‖𝓕⁻ σ (x - h) - 𝓕⁻ σ x‖ dx ≤ C A min (t ‖h‖, (t ‖h‖) ^ (n/2 - N))`
+$`\int_{\|x\| > 2 \|h\|} \|\mathcal{F}^- \sigma (x - h) - \mathcal{F}^- \sigma x\| dx \le C A \min (t \|h\|, (t \|h\|)^{n/2 - N})`
 
-for every `h`: the smoothness bound is the better one when `t ‖h‖ ≤ 1`, the tail bound when
-`t ‖h‖ > 1`. -/
+for every $`h`: the smoothness bound is the better one when $`t \|h\| \le 1`, the tail bound when
+$`t \|h\| > 1`. -/
 theorem exists_setIntegral_norm_fourierInv_sub_sub_le_of_support_subset {ι : Type*} [Fintype ι]
     (b : OrthonormalBasis ι ℝ V) {N : ℕ} (hN : finrank ℝ V < 2 * N) :
     ∃ C, 0 ≤ C ∧ ∀ (σ : 𝓢(V, H)) {t A : ℝ}, 0 < t → support σ ⊆ closedBall 0 t →
@@ -348,13 +358,15 @@ theorem exists_setIntegral_norm_fourierInv_sub_sub_le_of_support_subset {ι : Ty
           gcongr
           exact le_max_left _ _
 
-/-- **Hörmander's condition for dyadic sums of band-limited symbols.** Let `b` be an orthonormal
-basis of the `n`-dimensional space `V` and `2N > n`. There is a constant `C ≥ 0` with the following
-property. Let `σ j` be Schwartz functions, for `j` in a finite set `s ⊆ ℤ`, such that `σ j`
-vanishes outside `closedBall 0 (2 ^ j)` and its derivatives of order `k ≤ N` along `b` are bounded
-by `A 2 ^ (-j k)`. Then the kernel `K = 𝓕⁻ (∑ j ∈ s, σ j)` satisfies
+/-- *Hörmander's condition for dyadic sums of band-limited symbols.* Let {lean}`b` be an orthonormal
+basis of the $`n`-dimensional space {lean}`V` and $`2N > n`. There is a constant $`C \ge 0` with the
+following property. Let $`\sigma j` be Schwartz functions, for $`j` in a finite set
+$`s \subseteq \mathbb{Z}`, such that $`\sigma j` vanishes outside
+{forward_lean}`closedBall 0 (2 ^ j)` and its derivatives of order $`k \le N` along {lean}`b` are
+bounded by $`A 2^{-j k}`. Then the kernel
+$`K = \mathcal{F}^{-}\left(\sum_{j \in s} \sigma(j)\right)` satisfies
 
-`∫_{‖x‖ > 2 ‖h‖} ‖K (x - h) - K x‖ dx ≤ C A` for every `h`. -/
+$`\int_{\|x\| > 2 \|h\|} \|K (x - h) - K x\| dx \le C A` for every $`h`. -/
 theorem exists_setIntegral_norm_fourierInv_sum_sub_sub_le {ι : Type*} [Fintype ι]
     (b : OrthonormalBasis ι ℝ V) {N : ℕ} (hN : finrank ℝ V < 2 * N) :
     ∃ C, 0 ≤ C ∧ ∀ (σ : ℤ → 𝓢(V, H)) (s : Finset ℤ) {A : ℝ}, 0 ≤ A →

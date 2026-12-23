@@ -8,11 +8,14 @@ module
 public import TauCeti.Analysis.Distribution.Flat.Basic
 public import Mathlib.Analysis.Normed.Module.Completion
 
+set_option doc.verso true
+
 /-!
 # Completion of real normal currents in flat norm
 
-`TauCeti.FlatNormedCurrent Ω k` is the space of real normal currents, with norm given by
-`ContinuousLinearMap.normalFlatMass`. Its wrapper keeps this norm topology distinct from the
+{forward}`TauCeti.FlatNormedCurrent` applied to an open set $`\Omega` and a degree $`k` is the
+space of real normal $`k`-currents on $`\Omega`, with norm given by
+{name}`ContinuousLinearMap.normalFlatMass`. Its wrapper keeps this norm topology distinct from the
 compact-convergence topology on distributions. Neither compact support nor integrality is imposed.
 
 The native completion carries a contractive boundary and continuous evaluation at each smooth
@@ -22,8 +25,8 @@ of the comparison, or identify finite-mass elements of the completion with integ
 
 ## References
 
-* H. Federer, *Geometric Measure Theory*, §4.1.12 (real flat chains).
-* L. Simon, *Introduction to Geometric Measure Theory*, Chapter 6, §2.
+* H. Federer, _Geometric Measure Theory_, §4.1.12 (real flat chains).
+* L. Simon, _Introduction to Geometric Measure Theory_, Chapter 6, §2.
 -/
 
 public section
@@ -132,7 +135,7 @@ def evalCLM (ω : 𝓓(Ω, E [⋀^Fin k]→L[ℝ] ℝ)) : FlatNormedCurrent Ω k
 theorem evalCLM_apply (ω : 𝓓(Ω, E [⋀^Fin k]→L[ℝ] ℝ)) (T : FlatNormedCurrent Ω k) :
     evalCLM ω T = T.toCurrent ω := (rfl)
 
-/-- Boundary is a contraction in flat norm. Defined only from positive degrees `k + 1`;
+/-- Boundary is a contraction in flat norm. Defined only from positive degrees $`k + 1`;
 degree-zero currents get no boundary map, since there are no negative-degree currents. -/
 def boundaryCLM : FlatNormedCurrent Ω (k + 1) →L[ℝ] FlatNormedCurrent Ω k :=
   ({ toFun := fun T => ofCurrent (T.toCurrent ∘L extDerivCLM) T.isNormal.comp_extDerivCLM

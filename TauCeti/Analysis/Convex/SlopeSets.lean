@@ -13,24 +13,29 @@ public import Mathlib.Topology.MetricSpace.HausdorffDistance
 import Mathlib.Analysis.InnerProductSpace.Dual
 import Mathlib.Analysis.LocallyConvex.Separation
 import TauCeti.Topology.MetricSpace.HausdorffDistance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Slopes of affine functions that are nonpositive on a set
 
-For a point `x₀` and a height `a ≤ 0`, the admissible slopes on a set `s` are the vectors `p` with
-`a + ⟪x - x₀, p⟫ ≤ 0` for all `x ∈ s`, that is, those for which the affine function through
-`(x₀, a)` with slope `p` is nonpositive on `s`. This file shows that the admissible slopes on a set
-form a convex set, that for `s` inside the closure of a bounded set `Ω` containing `x₀` every slope
-of norm below `-a / diam Ω` is admissible, and that for an open convex set `Ω` with a point of the
-complement and `s ⊆ closure Ω` there is an admissible slope of norm `-a / dist (x₀, Ωᶜ)`.
+For a point $`x_0` and a height $`a \le 0`, the admissible slopes on a set $`s` are the vectors $`p`
+with $`a + \langle x - x_0, p \rangle \le 0` for all $`x \in s`, that is, those for which the affine
+function through $`(x_0, a)` with slope $`p` is nonpositive on $`s`. This file shows that the
+admissible slopes on a set form a convex set, that for $`s` inside the closure of a bounded set
+$`\Omega` containing $`x_0` every slope of norm below $`-a / \operatorname{diam} \Omega` is
+admissible, and that for an open convex set $`\Omega` with a point of the complement and
+$`s \subseteq \operatorname{closure}(\Omega)` there is an admissible slope of norm
+$`-a / \operatorname{dist} (x_0, \Omega^c)`.
 
 ## Main results
 
-* `TauCeti.convex_setOf_forall_add_inner_le`: the slopes which are nonpositive on a set form a
-  convex set.
-* `TauCeti.ball_subset_setOf_forall_add_inner_le`: a ball of admissible slopes.
-* `TauCeti.exists_mem_setOf_forall_add_inner_le_dist_eq`: an admissible slope of norm
-  `-a / dist (x₀, Ωᶜ)`.
+* {forward}`TauCeti.convex_setOf_forall_add_inner_le`: the slopes which are nonpositive on a set
+  form a convex set.
+* {forward}`TauCeti.ball_subset_setOf_forall_add_inner_le`: a ball of admissible slopes.
+* {forward}`TauCeti.exists_mem_setOf_forall_add_inner_le_dist_eq`: an admissible slope of norm
+  $`-a / \operatorname{dist} (x_0, \Omega^c)`.
 -/
 
 public section
@@ -42,7 +47,8 @@ open Set Metric
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {Ω s : Set E} {a : ℝ} {x₀ : E}
 
-/-- The set of slopes `p` with `a + ⟪x - x₀, p⟫ ≤ 0` for all `x` in a set `s` is convex. -/
+/-- The set of slopes $`p` with $`a + \langle x - x_0, p \rangle \le 0` for all {lean}`x` in a set
+{lean}`s` is convex. -/
 theorem convex_setOf_forall_add_inner_le (s : Set E) (a : ℝ) (x₀ : E) :
     Convex ℝ {p : E | ∀ x ∈ s, a + inner ℝ (x - x₀) p ≤ 0} := by
   have : {p : E | ∀ x ∈ s, a + inner ℝ (x - x₀) p ≤ 0} =
@@ -52,8 +58,9 @@ theorem convex_setOf_forall_add_inner_le (s : Set E) (a : ℝ) (x₀ : E) :
   rw [this]
   exact convex_iInter₂ fun x _ ↦ convex_halfSpace_le (innerₛₗ ℝ (x - x₀)).isLinear _
 
-/-- For a bounded set `Ω` containing `x₀`, a set `s ⊆ closure Ω` and a height `a`, every slope of
-norm below `-a / diam Ω` makes the affine function through `(x₀, a)` nonpositive on `s`. -/
+/-- For a bounded set {lean}`Ω` containing {lean}`x₀`, a set {lean}`s ⊆ closure Ω` and a height
+{lean}`a`, every slope of norm below $`-a / \operatorname{diam} \Omega` makes the affine function
+through $`(x_0, a)` nonpositive on {lean}`s`. -/
 theorem ball_subset_setOf_forall_add_inner_le (hΩ : Bornology.IsBounded Ω) (hx₀ : x₀ ∈ Ω)
     (hs : s ⊆ closure Ω) :
     ball (0 : E) (-a / diam Ω) ⊆ {p : E | ∀ x ∈ s, a + inner ℝ (x - x₀) p ≤ 0} := by
@@ -72,8 +79,10 @@ theorem ball_subset_setOf_forall_add_inner_le (hΩ : Bornology.IsBounded Ω) (hx
   rw [mul_div_cancel₀ _ hD.ne'] at this
   linarith
 
-/-- If `Ω` is open and convex with `x₀ ∈ Ω`, the complement of `Ω` is nonempty, `s ⊆ closure Ω` and
-`a ≤ 0`, there is a slope `q` of norm `-a / dist(x₀, Ωᶜ)` with `a + ⟪x - x₀, q⟫ ≤ 0` on `s`. -/
+/-- If {lean}`Ω` is open and convex with $`x_0 \in \Omega`, the complement of {lean}`Ω` is nonempty,
+{lean}`s ⊆ closure Ω` and $`a \le 0`, there is a slope $`q` of norm
+$`-a / \operatorname{dist}(x_0, \Omega^c)` with $`a + \langle x - x_0, q \rangle \le 0` on
+{lean}`s`. -/
 theorem exists_mem_setOf_forall_add_inner_le_dist_eq [FiniteDimensional ℝ E]
     (hΩo : IsOpen Ω) (hconv : Convex ℝ Ω) (hx₀ : x₀ ∈ Ω) (hs : s ⊆ closure Ω) (hh : 0 ≤ -a)
     (hΩc : Ωᶜ.Nonempty) :

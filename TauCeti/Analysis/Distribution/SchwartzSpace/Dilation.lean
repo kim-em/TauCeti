@@ -9,50 +9,59 @@ public import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Tactic.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dilation of Schwartz functions by a commutative group
 
-Let `G` be a commutative group acting continuously and `ℝ`-linearly on a real normed space `E`,
-for instance the units of `ℝ` or `ℂ` acting on a normed space over it. An element `a ∈ G` acts on
-Schwartz functions on `E` by dilation of the variable,
+Let $`G` be a commutative group acting continuously and $`\mathbb{R}`-linearly on a real normed
+space $`E`, for instance the units of $`\mathbb{R}` or $`\mathbb{C}` acting on a normed space over
+it. An element $`a \in G` acts on Schwartz functions on $`E` by dilation of the variable,
 
-`r(a) f (x) = f (a • x)`,
+$`r(a) f (x) = f (a \cdot x)`,
 
-and this is a continuous linear map of Schwartz space (`SchwartzMap.compSMulCLM`). Since `G` is
-commutative, `r(a b) = r(a) ∘ r(b)`, so `r` is a homomorphism from `G` to the monoid of
-continuous linear endomorphisms of `𝓢(E, F)`: a group action of `G` on Schwartz space by
-continuous linear automorphisms. For `G = Fˣ` and `E = F = ℝ` or `ℂ` this is the action
-`r(a) f (x) = f (x a)` of `Fˣ` on the Schwartz–Bruhat space of an archimedean local field `F` in
-Tate's thesis, which underlies the eigendistributions of Tate's local theory. Its transpose acts
-on tempered distributions (`TemperedDistribution.contragredientSMul`).
+and this is a continuous linear map of Schwartz space ({forward}`SchwartzMap.compSMulCLM`). Since
+$`G` is commutative, $`r(a b) = r(a) \circ r(b)`, so $`r` is a homomorphism from $`G` to the monoid
+of continuous linear endomorphisms of $`\mathcal{S}(E, F)`: a group action of $`G` on Schwartz space
+by continuous linear automorphisms. For $`G = F^x` and $`E = F = \mathbb{R}` or $`\mathbb{C}` this
+is the action $`r(a) f(x) = f(x a)` of $`F^x` on the Schwartz–Bruhat space of an archimedean local
+field $`F` in Tate's thesis, which underlies the eigendistributions of Tate's local theory. Its
+transpose acts on tempered distributions
+({name (scope := "TauCeti.Analysis.Distribution.TemperedDistribution.Dilation")}`TemperedDistribution.contragredientSMul`).
 
-Dilation depends continuously on the scale: as `c → c₀ ≠ 0`, `f (c • ·) → f (c₀ • ·)` in the
-topology of Schwartz space (`SchwartzMap.tendsto_dilate`). Near `c = 1` the seminorms of
-`f (c • ·) - f` are bounded by `|cⁿ - 1|` and `|c - 1|` times seminorms of `f`
-(`SchwartzMap.seminorm_dilate_sub_le`): the `n`-th derivative of `f (c • ·)` is `cⁿ` times that of
-`f` at `c • x`, and the mean value inequality along the segment from `x` to `c • x`, all of whose
-points have norm at least `‖x‖ / 2`, compares it with the derivative at `x` at the cost of one
-more derivative and one more power of `‖x‖`. Since a test function whose support lies in a closed
-ball is the limit of dilates supported in the open ball, this is how a tempered distribution that
-vanishes on an open ball is seen to vanish on the closed ball.
+Dilation depends continuously on the scale: as $`c \to c_0 \ne 0`,
+$`f (c \cdot \cdot) \to f (c_0 \cdot \cdot)` in the topology of Schwartz space
+({forward}`SchwartzMap.tendsto_dilate`). Near $`c = 1` the seminorms of $`f (c \cdot \cdot) - f` are
+bounded by $`|c^n - 1|` and $`|c - 1|` times seminorms of $`f`
+({forward}`SchwartzMap.seminorm_dilate_sub_le`): the $`n`-th derivative of $`f (c \cdot \cdot)` is
+$`c^n` times that of $`f` at $`c \cdot x`, and the mean value inequality along the segment from $`x`
+to $`c \cdot x`, all of whose points have norm at least $`\|x\| / 2`, compares it with the
+derivative at $`x` at the cost of one more derivative and one more power of $`\|x\|`. Since a test
+function whose support lies in a closed ball is the limit of dilates supported in the open ball,
+this is how a tempered distribution that vanishes on an open ball is seen to vanish on the closed
+ball.
 
 ## Main definitions
 
-* `SchwartzMap.compSMulCLM`: the action `r(a) f = f (a • ·)` of `G` on `𝓢(E, F)`.
-* `SchwartzMap.dilate`: the specialization of this action to nonzero real scalars.
+* {forward}`SchwartzMap.compSMulCLM`: the action $`r(a) f = f (a \cdot \cdot)` of $`G` on
+  $`\mathcal{S}(E, F)`.
+* {forward}`SchwartzMap.dilate`: the specialization of this action to nonzero real scalars.
 
 ## Main results
 
-* `SchwartzMap.exists_comp_const_sub_smul`: affine changes `x ↦ t - c • x` for `c ≠ 0`.
-* `SchwartzMap.iteratedFDeriv_dilate`: the iterated derivatives of a dilate.
-* `SchwartzMap.seminorm_dilate_sub_le`: the seminorms of `f (c • ·) - f` for `|c - 1| ≤ 1 / 2`.
-* `SchwartzMap.tendsto_dilate`: continuity of dilation in the scale.
+* {forward}`SchwartzMap.exists_comp_const_sub_smul`: affine changes $`x \mapsto t - c \cdot x` for
+  $`c \ne 0`.
+* {forward}`SchwartzMap.iteratedFDeriv_dilate`: the iterated derivatives of a dilate.
+* {forward}`SchwartzMap.seminorm_dilate_sub_le`: the seminorms of $`f (c \cdot \cdot) - f` for
+  $`|c - 1| \le 1 / 2`.
+* {forward}`SchwartzMap.tendsto_dilate`: continuity of dilation in the scale.
 
 ## References
 
-* J. Tate, *Fourier analysis in number fields and Hecke's zeta-functions*, §2.2.
-* S. S. Kudla, *Tate's thesis*, in *An introduction to the Langlands program*, §3.
+* J. Tate, _Fourier analysis in number fields and Hecke's zeta-functions_, §2.2.
+* S. S. Kudla, _Tate's thesis_, in _An introduction to the Langlands program_, §3.
 -/
 
 public noncomputable section
@@ -67,9 +76,9 @@ variable (𝕜' : Type*) {G E F : Type*} [CommGroup G] [NormedAddCommGroup E] [N
   [DistribMulAction G E] [ContinuousConstSMul G E] [SMulCommClass G ℝ E]
   [RCLike 𝕜'] [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedSpace 𝕜' F]
 
-/-- The **dilation action** of a commutative group `G` on Schwartz functions,
-`r(a) f (x) = f (a • x)`, as a homomorphism from `G` to the monoid of continuous linear
-endomorphisms of `𝓢(E, F)`. -/
+/-- The *dilation action* of a commutative group {lean}`G` on Schwartz functions,
+$`r(a) f (x) = f (a \cdot x)`, as a homomorphism from {lean}`G` to the monoid of continuous linear
+endomorphisms of $`\mathcal{S}(E, F)`. -/
 def compSMulCLM : G →* (𝓢(E, F) →L[𝕜'] 𝓢(E, F)) where
   toFun a := compCLMOfContinuousLinearEquiv 𝕜' (ContinuousLinearEquiv.smulLeft a : E ≃L[ℝ] E)
   map_one' := by
@@ -82,7 +91,7 @@ def compSMulCLM : G →* (𝓢(E, F) →L[𝕜'] 𝓢(E, F)) where
       ContinuousLinearEquiv.smulLeft_apply_apply, mul_apply_eq_comp, mul_comm a b,
       mul_smul]
 
-/-- The dilation action evaluates as `r(a) f (x) = f (a • x)`. -/
+/-- The dilation action evaluates as $`r(a) f (x) = f (a \cdot x)`. -/
 @[simp]
 theorem compSMulCLM_apply (a : G) (f : 𝓢(E, F)) (x : E) :
     compSMulCLM 𝕜' a f x = f (a • x) :=
@@ -106,7 +115,8 @@ theorem dilate_apply (f : 𝓢(E, F)) {c : ℝ} (hc : c ≠ 0) (x : E) : f.dilat
 theorem coe_dilate (f : 𝓢(E, F)) {c : ℝ} (hc : c ≠ 0) : (f.dilate hc : E → F) = fun x ↦ f (c • x) :=
   funext (f.dilate_apply hc)
 
-/-- Precomposing a Schwartz function by `x ↦ t - c • x` preserves rapid decay for `c ≠ 0`. -/
+/-- Precomposing a Schwartz function by $`x \mapsto t - c \cdot x` preserves rapid decay for
+$`c \ne 0`. -/
 theorem exists_comp_const_sub_smul (f : 𝓢(E, F)) {c : ℝ} (hc : c ≠ 0) (t : E) :
     ∃ g : 𝓢(E, F), ∀ x, g x = f (t - c • x) := by
   refine ⟨(compSubConstCLM ℝ (-t) f).dilate (neg_ne_zero.mpr hc), fun x ↦ ?_⟩
@@ -114,7 +124,7 @@ theorem exists_comp_const_sub_smul (f : 𝓢(E, F)) {c : ℝ} (hc : c ≠ 0) (t 
   apply congrArg f
   module
 
-/-- Dilation by `1` fixes every Schwartz function. -/
+/-- Dilation by $`1` fixes every Schwartz function. -/
 @[simp]
 theorem dilate_one (f : 𝓢(E, F)) : f.dilate (c := 1) one_ne_zero = f := by
   ext x
@@ -127,14 +137,14 @@ theorem dilate_dilate (f : 𝓢(E, F)) {c d : ℝ} (hc : c ≠ 0) (hd : d ≠ 0)
   ext x
   simp only [dilate_apply, mul_smul]
 
-/-- The iterated derivatives of a dilate: the `n`-th derivative of `f (c • ·)` at `x` is `cⁿ` times
-the `n`-th derivative of `f` at `c • x`. -/
+/-- The iterated derivatives of a dilate: the {lean}`n`-th derivative of $`f (c \cdot \cdot)` at
+{lean}`x` is $`c^n` times the {lean}`n`-th derivative of {lean}`f` at $`c \cdot x`. -/
 theorem iteratedFDeriv_dilate (f : 𝓢(E, F)) (n : ℕ) {c : ℝ} (hc : c ≠ 0) (x : E) :
     iteratedFDeriv ℝ n (f.dilate hc) x = c ^ n • iteratedFDeriv ℝ n f (c • x) := by
   rw [coe_dilate, iteratedFDeriv_comp_const_smul c (f.smooth n)]
 
-/-- For `|c - 1| ≤ 1 / 2`, the points of the segment from `x` to `c • x` have norm at least
-`‖x‖ / 2`. -/
+/-- For $`|c - 1| \le 1 / 2`, the points of the segment from {lean}`x` to $`c \cdot x` have norm at
+least $`\|x\| / 2`. -/
 private theorem norm_le_two_mul_norm_of_mem_segment {x y : E} {c : ℝ} (hc : |c - 1| ≤ 1 / 2)
     (hy : y ∈ segment ℝ x (c • x)) : ‖x‖ ≤ 2 * ‖y‖ := by
   obtain ⟨a, b, ha, hb, hab, rfl⟩ := hy
@@ -145,8 +155,9 @@ private theorem norm_le_two_mul_norm_of_mem_segment {x y : E} {c : ℝ} (hc : |c
   rw [abs_of_pos (by linarith)]
   nlinarith [norm_nonneg x]
 
-/-- **The mean value step.** For `|c - 1| ≤ 1 / 2`, the `n`-th derivatives of `f` at `c • x` and at
-`x` differ, weighted by `‖x‖ᵏ`, by at most `2ᵏ⁺¹ |c - 1| ‖f‖_{k+1,n+1}`. -/
+/-- *The mean value step.* For $`|c - 1| \le 1 / 2`, the {lean}`n`-th derivatives of {lean}`f` at
+$`c \cdot x` and at {lean}`x` differ, weighted by $`\|x\|^k`, by at most
+$`2^{k+1} |c - 1| \|f\|_{k+1,n+1}`. -/
 private theorem norm_iteratedFDeriv_smul_sub_le (f : 𝓢(E, F)) (k n : ℕ) {c : ℝ}
     (hc₁ : |c - 1| ≤ 1 / 2) (x : E) :
     ‖x‖ ^ k * ‖iteratedFDeriv ℝ n f (c • x) - iteratedFDeriv ℝ n f x‖ ≤
@@ -181,9 +192,10 @@ private theorem norm_iteratedFDeriv_smul_sub_le (f : 𝓢(E, F)) (k n : ℕ) {c 
         field_simp
         ring
 
-/-- **Dilations close to the identity.** For `|c - 1| ≤ 1 / 2`, the seminorms of `f (c • ·) - f`
-are bounded by `|cⁿ - 1|` and `|c - 1|` times seminorms of `f`:
-`‖f (c • ·) - f‖_{k,n} ≤ 2ᵏ |cⁿ - 1| ‖f‖_{k,n} + 2ᵏ⁺¹ |c - 1| ‖f‖_{k+1,n+1}`. -/
+/-- *Dilations close to the identity.* For $`|c - 1| \le 1 / 2`, the seminorms of
+$`f (c \cdot \cdot) - f` are bounded by $`|c^n - 1|` and $`|c - 1|` times seminorms of {lean}`f`:
+$`\|f (c \cdot \cdot) - f\|_{k,n} \le 2^k |c^n - 1| \|f\|_{k,n} + 2^{k+1} |c - 1| \|f\|_{k+1,n+1}`.
+-/
 theorem seminorm_dilate_sub_le (f : 𝓢(E, F)) (k n : ℕ) {c : ℝ} (hc : c ≠ 0)
     (hc₁ : |c - 1| ≤ 1 / 2) :
     SchwartzMap.seminorm ℝ k n (f.dilate hc - f) ≤
@@ -218,8 +230,8 @@ theorem seminorm_dilate_sub_le (f : 𝓢(E, F)) (k n : ℕ) {c : ℝ} (hc : c �
         exact norm_add_le _ _
     _ ≤ _ := add_le_add h₁ h₂
 
-/-- **Dilation is continuous in the scale.** If `c a → c₀ ≠ 0` along a filter, then
-`f (c a • ·) → f (c₀ • ·)` in Schwartz space. -/
+/-- *Dilation is continuous in the scale.* If $`c a \to c_0 \ne 0` along a filter, then
+$`f(c(a) \cdot \cdot) \to f(c_0 \cdot \cdot)` in Schwartz space. -/
 theorem tendsto_dilate (f : 𝓢(E, F)) {α : Type*} {l : Filter α} {c : α → ℝ}
     (hc : ∀ a, c a ≠ 0) {c₀ : ℝ} (hc₀ : c₀ ≠ 0) (h : Tendsto c l (𝓝 c₀)) :
     Tendsto (fun a ↦ f.dilate (hc a)) l (𝓝 (f.dilate hc₀)) := by

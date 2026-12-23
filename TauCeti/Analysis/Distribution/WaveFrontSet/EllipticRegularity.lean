@@ -16,40 +16,44 @@ import TauCeti.Analysis.Calculus.IteratedFDeriv.Reciprocal
 import TauCeti.Analysis.Calculus.ContDiff.Matrix
 import TauCeti.Analysis.Calculus.ContDiff.Bounds
 import TauCeti.Analysis.Normed.Module.Cone
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Microlocal elliptic regularity for differential operators
 
 Let `P = ∑ i ∈ s, c i a i ∂^(m i)` be a linear differential operator with smooth real coefficient
 functions `a i`, complex constants `c i` and iterated directional derivatives `∂^(m i)` of orders
-`k i ≤ M`; writing a smooth complex coefficient as `u + i v`, this covers every operator with
-smooth complex coefficients. Its principal symbol of order `M` at `x`, in the geometric convention
-without factors of `i`, is the homogeneous polynomial
+$`k i \le M`; writing a smooth complex coefficient as `u + i v`, this covers every operator with
+smooth complex coefficients. Its principal symbol of order $`M` at $`x`, in the geometric convention
+without factors of $`i`, is the homogeneous polynomial
 
 `σ_M(P)(x, ξ) = ∑ i ∈ s with k i = M, c i a i(x) ∏ₗ ⟪m i l, ξ⟫`,
 
-that is, `TauCeti.principalSymbol`: `TauCeti.constCoeffPrincipalSymbol` of the coefficients
-`c i a i(x)` frozen at `x`. Its *characteristic set* `Char(P)` (`TauCeti.characteristicSet`)
-consists of the points `(x, ξ)` with `ξ ≠ 0` and `σ_M(P)(x, ξ) = 0`; for constant coefficients
-this is `TauCeti.constCoeffCharacteristicSet`. This file proves
-**microlocal elliptic regularity**: at a noncharacteristic covector, `T` is as regular as `P T`,
+that is, {forward}`TauCeti.principalSymbol`: {forward}`TauCeti.constCoeffPrincipalSymbol` of the
+coefficients `c i a i(x)` frozen at $`x`. Its _characteristic set_ `Char(P)`
+({forward}`TauCeti.characteristicSet`) consists of the points $`(x, \xi)` with $`\xi \ne 0` and
+$`\sigma_M(P)(x, \xi) = 0`; for constant coefficients this is
+{forward}`TauCeti.constCoeffCharacteristicSet`. This file proves *microlocal elliptic regularity*:
+at a noncharacteristic covector, $`T` is as regular as `P T`,
 
 `WF(T) ⊆ WF(P T) ∪ Char(P)`
 
-(`Distribution.waveFrontSet_subset_waveFrontSet_sum_smul_smulLeftCLM_iteratedLineDerivOp_union`).
+({forward}`Distribution.waveFrontSet_subset_waveFrontSet_sum_smul_smulLeftCLM_iteratedLineDerivOp_union`).
 Together with the reverse microlocality `WF(P T) ⊆ WF(T)` of differential operators
-(`Distribution.waveFrontSet_sum_smul_smulLeftCLM_iteratedLineDerivOp_subset`), an operator
-elliptic at every point of `Ω` satisfies `WF(P T) = WF(T)`, and hence has the same singular
-support: `P T` is smooth on an open set exactly when `T` is. In particular such an operator is
-hypoelliptic, and every distributional solution of `P T = 0` is a function smooth on `Ω`. The
+({name}`Distribution.waveFrontSet_sum_smul_smulLeftCLM_iteratedLineDerivOp_subset`), an operator
+elliptic at every point of $`\Omega` satisfies `WF(P T) = WF(T)`, and hence has the same singular
+support: `P T` is smooth on an open set exactly when $`T` is. In particular such an operator is
+hypoelliptic, and every distributional solution of `P T = 0` is a function smooth on $`\Omega`. The
 constant-coefficient statements are the special case `a i = 1`, and the Laplacian is the basic
-example (`Distribution.waveFrontSet_laplacianCLM`), for which this is Weyl's lemma.
+example ({forward}`Distribution.waveFrontSet_laplacianCLM`), for which this is Weyl's lemma.
 
-The same holds for square systems `(P T) j = ∑ i, ∑ a ∈ s, c i j a g i j a ∂^(m a) (T i)` acting
-on finitely many distributions `T i`: if the matrix of the principal symbols of the entries is
-invertible at `(x, ξ)` and every `(P T) j` is microlocally smooth there, so is every `T i`
-(`Distribution.IsMicrolocallySmoothAt.of_sum_sum_smul_smulLeftCLM_iteratedLineDerivOp`). This is
-the form needed for operators between vector bundles, which are systems in local frames.
+The same holds for square systems `(P T) j = ∑ i, ∑ a ∈ s, c i j a g i j a ∂^(m a) (T i)` acting on
+finitely many distributions `T i`: if the matrix of the principal symbols of the entries is
+invertible at $`(x, \xi)` and every `(P T) j` is microlocally smooth there, so is every `T i`
+({forward}`Distribution.IsMicrolocallySmoothAt.of_sum_sum_smul_smulLeftCLM_iteratedLineDerivOp`).
+This is the form needed for operators between vector bundles, which are systems in local frames.
 Ellipticity of a system is invertibility of its principal symbol matrix, not nonvanishing of its
 entries, so the scalar statement cannot be applied entry by entry; the scalar statement is the
 system with one component.
@@ -59,85 +63,89 @@ system with one component.
 Write `L(T, ψ)(η) = T (ψ e_η)` for the localized Fourier transform, and
 `p(y, η) = ∑ a ∈ s, c a g a(y) ∏ₗ 2πi ⟪m a l, η⟫` for the full symbol of a scalar operator in the
 frequency variable of Mathlib's Fourier transform. Moving the derivatives onto the cutoff,
-`L(∂_v T, ψ) = 2πi ⟪v, η⟫ L(T, ψ) - L(T, ∂_v ψ)` and `L(g T, ψ) = L(T, g ψ)`, gives
+`L(∂_v T, ψ) = 2πi ⟪v, η⟫ L(T, ψ) - L(T, ∂_v ψ)` and $`L(g T, \psi) = L(T, g \psi)`, gives
 
 `L(T, p(·, η) Ψ)(η) = L(P T, Ψ)(η) - ∑ a ∈ s, c a D_a(η)`,
 
-where each error `D_a` only involves `L(T, ∂^β (g a Ψ))` for derivatives of `g a Ψ`, with one
-power of `η` less than `p`. For a system, let `A(y, η)` be the matrix of the terms of order `M`
-of the full symbols of the entries, `(2πi) ^ M` times the principal symbol matrix. Near a
-noncharacteristic `(x, ξ)`, `|det A(y, η)| ≥ c (1 + ‖η‖) ^ (M r)`, with `r` the number of
-components, for `y` near `x` and `η` in an open cone `Γ` around `ξ` outside a ball: the
-determinant of the principal symbol matrix is homogeneous of degree `M r`
-(`TauCeti.exists_nhds_cone_le_norm_of_continuous_of_homogeneous`). To estimate `L(T q, φ)(η)`
-for a cutoff `φ`, apply the identity to the frequency-dependent cutoffs `Ψ j = (A⁻¹) j q φ`
-(Hörmander I, proof of Theorem 8.3.1), obtained by multiplying `φ` by an entry of the adjugate of
-`A` and dividing by its determinant, so that `∑ j, A i j Ψ j = δ_iq φ`
-(`TestFunction.exists_sum_mul_eq_ite_of_forall_det_ne_zero`). Their derivatives are
-`O((1 + ‖η‖) ^ (-M))`, and the terms of order less than `M` of the full symbols become errors one
-power of `η` smaller. Since the cutoffs depend on `η`, every estimate is made uniform over the
-cutoffs supported in a fixed compact set with bounded derivatives of some order: the polynomial
-growth of the localized Fourier transform (`Distribution.exists_forall_norm_localFourier_le`) and
-the rapid decay of `L((P T) j, Ψ)` on `Γ`
-(`IsMicrolocallySmoothAt.exists_nhds_cone_forall_one_add_norm_pow_mul_norm_localFourier_le`, on one
-cone for all `j` by `exists_nhds_cone_forall_forall_one_add_norm_pow_mul_norm_localFourier_le`).
-If every `L(T i, φ)` is `O(B (1 + ‖η‖) ^ (k - d))` on `Γ` for the cutoffs `φ` whose derivatives
-are bounded by `B`, the identity shows that it is `O(B (1 + ‖η‖) ^ (k - d - 1))`, and induction on
-`d` gives rapid decay on `Γ`.
+where each error $`D_a` only involves `L(T, ∂^β (g a Ψ))` for derivatives of $`g a \Psi`, with one
+power of $`\eta` less than $`p`. For a system, let $`A(y, \eta)` be the matrix of the terms of order
+$`M` of the full symbols of the entries, `(2πi) ^ M` times the principal symbol matrix. Near a
+noncharacteristic $`(x, \xi)`, $`|\det A(y, \eta)| \ge c (1 + \|\eta\|)^{M r}`, with $`r` the number
+of components, for $`y` near $`x` and $`\eta` in an open cone $`\Gamma` around $`\xi` outside a
+ball: the determinant of the principal symbol matrix is homogeneous of degree `M r`
+({name}`TauCeti.exists_nhds_cone_le_norm_of_continuous_of_homogeneous`). To estimate
+$`L(T q, \varphi)(\eta)` for a cutoff $`\varphi`, apply the identity to the frequency-dependent
+cutoffs $`\Psi j = (A^{-1}) j q \varphi` (Hörmander I, proof of Theorem 8.3.1), obtained by
+multiplying $`\varphi` by an entry of the adjugate of $`A` and dividing by its determinant, so that
+`∑ j, A i j Ψ j = δ_iq φ` ({name}`TestFunction.exists_sum_mul_eq_ite_of_forall_det_ne_zero`). Their
+derivatives are $`O((1 + \|\eta\|)^{-M})`, and the terms of order less than $`M` of the full symbols
+become errors one power of $`\eta` smaller. Since the cutoffs depend on $`\eta`, every estimate is
+made uniform over the cutoffs supported in a fixed compact set with bounded derivatives of some
+order: the polynomial growth of the localized Fourier transform
+({name}`Distribution.exists_forall_norm_localFourier_le`) and the rapid decay of $`L((P T) j, \Psi)`
+on $`\Gamma`
+({name (full := Distribution.IsMicrolocallySmoothAt.exists_nhds_cone_forall_one_add_norm_pow_mul_norm_localFourier_le)}`IsMicrolocallySmoothAt.exists_nhds_cone_forall_one_add_norm_pow_mul_norm_localFourier_le`,
+on one cone for all $`j` by
+{name (full := Distribution.exists_nhds_cone_forall_forall_one_add_norm_pow_mul_norm_localFourier_le)}`exists_nhds_cone_forall_forall_one_add_norm_pow_mul_norm_localFourier_le`).
+If every $`L(T i, \varphi)` is $`O(B (1 + \|\eta\|)^{k - d})` on $`\Gamma` for the cutoffs
+$`\varphi` whose derivatives are bounded by $`B`, the identity shows that it is
+$`O(B (1 + \|\eta\|)^{k - d - 1})`, and induction on $`d` gives rapid decay on $`\Gamma`.
 
 ## Main definitions
 
-* `TauCeti.constCoeffPrincipalSymbol s c m M`: the principal symbol `σ_M(P)` of order `M` of a
-  constant-coefficient operator.
+* `TauCeti.constCoeffPrincipalSymbol s c m M`: the principal symbol $`\sigma_M(P)` of order $`M` of
+  a constant-coefficient operator.
 * `TauCeti.constCoeffCharacteristicSet s c m M`: its characteristic set `Char(P)`.
 * `TauCeti.principalSymbol s b m M x`: the principal symbol of `P = ∑ i ∈ s, b i ∂^(m i)` with the
-  coefficient functions `b i` frozen at `x`.
+  coefficient functions `b i` frozen at $`x`.
 * `TauCeti.characteristicSet s b m M`: its characteristic set `Char(P)`.
 
 ## Main results
 
-* `TauCeti.eventually_forall_constCoeffPrincipalSymbol_ne_zero`: for coefficients depending
+* {forward}`TauCeti.eventually_forall_constCoeffPrincipalSymbol_ne_zero`: for coefficients depending
   continuously on a point, ellipticity at a point holds at all nearby points.
-* `TauCeti.constCoeffPrincipalSymbol_laplacian`: the principal symbol of the Laplacian is
-  `‖ξ‖ ^ 2`.
-* `TauCeti.exists_nhds_cone_le_norm_principalSymbol`: a principal symbol with
-  continuous coefficients that does not vanish at `(x, ξ)` is bounded below by `c₀ ‖η‖ ^ M` for
-  `y` near `x` and `η` in an open cone around `ξ`.
-* `TauCeti.exists_mul_one_add_norm_pow_le_norm_sum_mul_prod`: on such a cone the full symbol
-  `∑ i ∈ s, b i y ∏ₗ 2πi ⟪m i l, η⟫`, lower-order terms included, is bounded below by a multiple
-  of `(1 + ‖η‖) ^ M` outside a ball.
-* `Distribution.IsMicrolocallySmoothAt.of_sum_sum_smul_smulLeftCLM_iteratedLineDerivOp` and
+* {forward}`TauCeti.constCoeffPrincipalSymbol_laplacian`: the principal symbol of the Laplacian is
+  $`\|\xi\|^2`.
+* {forward}`TauCeti.exists_nhds_cone_le_norm_principalSymbol`: a principal symbol with continuous
+  coefficients that does not vanish at $`(x, \xi)` is bounded below by $`c_0 \|\eta\|^M` for $`y`
+  near $`x` and $`\eta` in an open cone around $`\xi`.
+* {forward}`TauCeti.exists_mul_one_add_norm_pow_le_norm_sum_mul_prod`: on such a cone the full
+  symbol `∑ i ∈ s, b i y ∏ₗ 2πi ⟪m i l, η⟫`, lower-order terms included, is bounded below by a
+  multiple of $`(1 + \|\eta\|)^M` outside a ball.
+* {forward}`Distribution.IsMicrolocallySmoothAt.of_sum_sum_smul_smulLeftCLM_iteratedLineDerivOp` and
   its wave front set form
-  `waveFrontSet_subset_iUnion_waveFrontSet_sum_sum_smul_smulLeftCLM_iteratedLineDerivOp_union`:
+  {forward (full := Distribution.waveFrontSet_subset_iUnion_waveFrontSet_sum_sum_smul_smulLeftCLM_iteratedLineDerivOp_union)}`waveFrontSet_subset_iUnion_waveFrontSet_sum_sum_smul_smulLeftCLM_iteratedLineDerivOp_union`:
   microlocal elliptic regularity for square systems with invertible principal symbol matrix.
-* `Distribution.IsMicrolocallySmoothAt.of_sum_smul_smulLeftCLM_iteratedLineDerivOp`: if `P T` is
-  microlocally smooth at `(x, ξ)` and `σ_M(P)(x, ξ) ≠ 0`, then `T` is microlocally smooth there.
-* `Distribution.waveFrontSet_subset_waveFrontSet_sum_smul_smulLeftCLM_iteratedLineDerivOp_union`:
+* {forward}`Distribution.IsMicrolocallySmoothAt.of_sum_smul_smulLeftCLM_iteratedLineDerivOp`: if
+  `P T` is microlocally smooth at $`(x, \xi)` and $`\sigma_M(P)(x, \xi) \ne 0`, then $`T` is
+  microlocally smooth there.
+* {forward}`Distribution.waveFrontSet_subset_waveFrontSet_sum_smul_smulLeftCLM_iteratedLineDerivOp_union`:
   `WF(T) ⊆ WF(P T) ∪ Char(P)`.
-* `Distribution.waveFrontSet_sum_smul_smulLeftCLM_iteratedLineDerivOp_of_forall_ne_zero`,
-  `Distribution.singularSupport_sum_smul_smulLeftCLM_iteratedLineDerivOp_of_forall_ne_zero`: an
-  elliptic operator preserves the wave front set and the singular support.
-* `Distribution.IsMicrolocallySmoothAt.of_sum_smul_iteratedLineDerivOp`,
-  `Distribution.waveFrontSet_subset_waveFrontSet_sum_smul_iteratedLineDerivOp_union`,
-  `Distribution.waveFrontSet_sum_smul_iteratedLineDerivOp_of_forall_ne_zero`,
-  `Distribution.singularSupport_sum_smul_iteratedLineDerivOp_of_forall_ne_zero`: the same for
-  constant coefficients.
-* `Distribution.waveFrontSet_laplacianCLM`, `Distribution.singularSupport_laplacianCLM`:
-  `WF(Δ T) = WF(T)` and `singsupp(Δ T) = singsupp(T)` for the Laplacian
+* {forward}`Distribution.waveFrontSet_sum_smul_smulLeftCLM_iteratedLineDerivOp_of_forall_ne_zero`,
+  {forward}`Distribution.singularSupport_sum_smul_smulLeftCLM_iteratedLineDerivOp_of_forall_ne_zero`:
+  an elliptic operator preserves the wave front set and the singular support.
+* {forward}`Distribution.IsMicrolocallySmoothAt.of_sum_smul_iteratedLineDerivOp`,
+  {forward}`Distribution.waveFrontSet_subset_waveFrontSet_sum_smul_iteratedLineDerivOp_union`,
+  {forward}`Distribution.waveFrontSet_sum_smul_iteratedLineDerivOp_of_forall_ne_zero`,
+  {forward}`Distribution.singularSupport_sum_smul_iteratedLineDerivOp_of_forall_ne_zero`: the same
+  for constant coefficients.
+* {forward}`Distribution.waveFrontSet_laplacianCLM`,
+  {forward}`Distribution.singularSupport_laplacianCLM`: `WF(Δ T) = WF(T)` and
+  $`\operatorname{singsupp}(\Delta(T)) = \operatorname{singsupp}(T)` for the Laplacian
   `Δ = LineDeriv.laplacianCLM ℝ E 𝓓'(Ω, ℂ)`.
-* `Distribution.exists_contDiffOn_eq_ofFun_of_sum_smul_smulLeftCLM_iteratedLineDerivOp_eq_ofFun`:
-  elliptic operators are hypoelliptic: if `P T` is a function smooth on `Ω`, so is `T`.
-* `Distribution.exists_contDiffOn_eq_ofFun_of_sum_smul_smulLeftCLM_iteratedLineDerivOp_eq_zero`,
-  `Distribution.exists_contDiffOn_eq_ofFun_of_sum_smul_iteratedLineDerivOp_eq_zero`: every
+* {forward}`Distribution.exists_contDiffOn_eq_ofFun_of_sum_smul_smulLeftCLM_iteratedLineDerivOp_eq_ofFun`:
+  elliptic operators are hypoelliptic: if `P T` is a function smooth on $`\Omega`, so is $`T`.
+* {forward}`Distribution.exists_contDiffOn_eq_ofFun_of_sum_smul_smulLeftCLM_iteratedLineDerivOp_eq_zero`,
+  {forward}`Distribution.exists_contDiffOn_eq_ofFun_of_sum_smul_iteratedLineDerivOp_eq_zero`: every
   distributional solution of `P T = 0` is a smooth function.
-* `Distribution.exists_contDiffOn_eq_ofFun_of_laplacianCLM_eq_zero`: Weyl's lemma for
-  distributions, `Δ T = 0` makes `T` a smooth function.
+* {forward}`Distribution.exists_contDiffOn_eq_ofFun_of_laplacianCLM_eq_zero`: Weyl's lemma for
+  distributions, $`\Delta T = 0` makes $`T` a smooth function.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, Theorem 8.3.1.
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI*, Lecture I, §7.
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_, Lecture I, §7.
 -/
 
 public section
@@ -153,17 +161,17 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 /-! ### The principal symbol and the characteristic set -/
 
-/-- The **principal symbol** of order `M` of the constant-coefficient operator
-`P = ∑ i ∈ s, c i ∂^(m i)`, in the geometric convention without factors of `i`:
-`σ_M(P)(ξ) = ∑ i ∈ s with k i = M, c i ∏ₗ ⟪m i l, ξ⟫`. Only the terms of order exactly `M`
+/-- The *principal symbol* of order {lean}`M` of the constant-coefficient operator
+`P = ∑ i ∈ s, c i ∂^(m i)`, in the geometric convention without factors of $`i`:
+`σ_M(P)(ξ) = ∑ i ∈ s with k i = M, c i ∏ₗ ⟪m i l, ξ⟫`. Only the terms of order exactly {lean}`M`
 contribute. -/
 def constCoeffPrincipalSymbol {ι : Type*} (s : Finset ι) (c : ι → ℂ) {k : ι → ℕ}
     (m : ∀ i, Fin (k i) → E) (M : ℕ) (ξ : E) : ℂ :=
   ∑ i ∈ s with k i = M, c i * ∏ l, (⟪m i l, ξ⟫ : ℂ)
 
-/-- The **characteristic set** of the constant-coefficient operator `P = ∑ i ∈ s, c i ∂^(m i)`
-of order `M`: the points `(x, ξ)` with `ξ ≠ 0` at which the principal symbol
-`constCoeffPrincipalSymbol s c m M` vanishes. -/
+/-- The *characteristic set* of the constant-coefficient operator `P = ∑ i ∈ s, c i ∂^(m i)`
+of order {lean}`M`: the points $`(x, \xi)` with $`\xi \ne 0` at which the principal symbol
+{lean}`constCoeffPrincipalSymbol s c m M` vanishes. -/
 def constCoeffCharacteristicSet {ι : Type*} (s : Finset ι) (c : ι → ℂ) {k : ι → ℕ}
     (m : ∀ i, Fin (k i) → E) (M : ℕ) : Set (E × E) :=
   {p | p.2 ≠ 0 ∧ constCoeffPrincipalSymbol s c m M p.2 = 0}
@@ -188,7 +196,7 @@ theorem mem_constCoeffCharacteristicSet_iff {ι : Type*} {s : Finset ι} {c : ι
   Iff.rfl
 
 /-- The characteristic set is empty exactly when the operator is elliptic: its principal symbol
-vanishes at no `ξ ≠ 0`. -/
+vanishes at no $`\xi \ne 0`. -/
 theorem constCoeffCharacteristicSet_eq_empty_iff {ι : Type*} {s : Finset ι}
     {c : ι → ℂ} {k : ι → ℕ} {m : ∀ i, Fin (k i) → E} {M : ℕ} :
     constCoeffCharacteristicSet s c m M = ∅ ↔
@@ -197,7 +205,7 @@ theorem constCoeffCharacteristicSet_eq_empty_iff {ι : Type*} {s : Finset ι}
     not_and, ne_eq]
   exact ⟨fun h ξ ↦ h 0 ξ, fun h _ ξ ↦ h ξ⟩
 
-/-- The principal symbol is homogeneous of degree `M`. -/
+/-- The principal symbol is homogeneous of degree {lean}`M`. -/
 theorem constCoeffPrincipalSymbol_smul {ι : Type*} (s : Finset ι) (c : ι → ℂ) {k : ι → ℕ}
     (m : ∀ i, Fin (k i) → E) (M : ℕ) (t : ℝ) (η : E) :
     constCoeffPrincipalSymbol s c m M (t • η) =
@@ -219,15 +227,17 @@ theorem smul_mem_constCoeffCharacteristicSet_iff {ι : Type*} {s : Finset ι} {c
       (x, ξ) ∈ constCoeffCharacteristicSet s c m M := by
   simp [constCoeffPrincipalSymbol_smul, ht]
 
-/-- The **principal symbol** of order `M` at `x` of the operator `P = ∑ i ∈ s, b i ∂^(m i)` with
-coefficient functions `b i`: the principal symbol of the constant-coefficient operator with the
-coefficients frozen at `x`, `σ_M(P)(x, ξ) = ∑ i ∈ s with k i = M, b i x ∏ₗ ⟪m i l, ξ⟫`. -/
+/-- The *principal symbol* of order {lean}`M` at {lean}`x` of the operator
+`P = ∑ i ∈ s, b i ∂^(m i)` with coefficient functions `b i`: the principal symbol of the
+constant-coefficient operator with the coefficients frozen at {lean}`x`,
+`σ_M(P)(x, ξ) = ∑ i ∈ s with k i = M, b i x ∏ₗ ⟪m i l, ξ⟫`. -/
 def principalSymbol {ι : Type*} (s : Finset ι) (b : ι → E → ℂ) {k : ι → ℕ}
     (m : ∀ i, Fin (k i) → E) (M : ℕ) (x ξ : E) : ℂ :=
   constCoeffPrincipalSymbol s (fun i ↦ b i x) m M ξ
 
-/-- The **characteristic set** `Char(P)` of the operator `P = ∑ i ∈ s, b i ∂^(m i)` of order `M`:
-the points `(x, ξ)` with `ξ ≠ 0` at which the principal symbol `principalSymbol s b m M x` vanishes.
+/-- The *characteristic set* `Char(P)` of the operator `P = ∑ i ∈ s, b i ∂^(m i)` of order
+{lean}`M`: the points $`(x, \xi)` with $`\xi \ne 0` at which the principal symbol
+`principalSymbol s b m M x` vanishes.
 -/
 def characteristicSet {ι : Type*} (s : Finset ι) (b : ι → E → ℂ) {k : ι → ℕ}
     (m : ∀ i, Fin (k i) → E) (M : ℕ) : Set (E × E) :=
@@ -247,13 +257,13 @@ theorem continuous_principalSymbol {ι : Type*} (s : Finset ι) {b : ι → E �
   simp only [principalSymbol, constCoeffPrincipalSymbol]
   fun_prop
 
-/-- The principal symbol is homogeneous of degree `M` in the frequency variable. -/
+/-- The principal symbol is homogeneous of degree {lean}`M` in the frequency variable. -/
 theorem principalSymbol_smul {ι : Type*} (s : Finset ι) (b : ι → E → ℂ) {k : ι → ℕ}
     (m : ∀ i, Fin (k i) → E) (M : ℕ) (x : E) (t : ℝ) (η : E) :
     principalSymbol s b m M x (t • η) = (t : ℂ) ^ M * principalSymbol s b m M x η :=
   constCoeffPrincipalSymbol_smul s _ m M t η
 
-/-- With constant coefficients, the principal symbol is `constCoeffPrincipalSymbol`. -/
+/-- With constant coefficients, the principal symbol is {name}`constCoeffPrincipalSymbol`. -/
 @[simp]
 theorem principalSymbol_const {ι : Type*} (s : Finset ι) (c : ι → ℂ) {k : ι → ℕ}
     (m : ∀ i, Fin (k i) → E) (M : ℕ) (x ξ : E) :
@@ -267,13 +277,13 @@ theorem mem_characteristicSet_iff {ι : Type*} {s : Finset ι} {b : ι → E →
   Iff.rfl
 
 /-- The characteristic set is empty exactly when the operator is elliptic: its principal symbol
-with the coefficients frozen at any point vanishes at no `ξ ≠ 0`. -/
+with the coefficients frozen at any point vanishes at no $`\xi \ne 0`. -/
 theorem characteristicSet_eq_empty_iff {ι : Type*} {s : Finset ι} {b : ι → E → ℂ}
     {k : ι → ℕ} {m : ∀ i, Fin (k i) → E} {M : ℕ} :
     characteristicSet s b m M = ∅ ↔ ∀ x ξ : E, ξ ≠ 0 → principalSymbol s b m M x ξ ≠ 0 := by
   simp only [eq_empty_iff_forall_notMem, mem_characteristicSet_iff, Prod.forall, not_and, ne_eq]
 
-/-- With constant coefficients, the characteristic set is `constCoeffCharacteristicSet`. -/
+/-- With constant coefficients, the characteristic set is {name}`constCoeffCharacteristicSet`. -/
 @[simp]
 theorem characteristicSet_const {ι : Type*} (s : Finset ι) (c : ι → ℂ) {k : ι → ℕ}
     (m : ∀ i, Fin (k i) → E) (M : ℕ) :
@@ -286,11 +296,11 @@ theorem smul_mem_characteristicSet_iff {ι : Type*} {s : Finset ι} {b : ι → 
     (x, t • ξ) ∈ characteristicSet s b m M ↔ (x, ξ) ∈ characteristicSet s b m M := by
   simp [principalSymbol_smul, ht]
 
-/-- **An elliptic cone, uniformly near a point.** Let the coefficients `b i` of a differential
+/-- *An elliptic cone, uniformly near a point.* Let the coefficients `b i` of a differential
 operator depend continuously on the position. If the principal symbol with the coefficients frozen
-at `x` does not vanish at `ξ`, then there are a neighbourhood `U` of `x`, an open cone `Γ` around
-`ξ` and `c₀ > 0` such that, for every `y ∈ U`, the principal symbol with the coefficients frozen at
-`y` is bounded below by `c₀ ‖η‖ ^ M` on `Γ`. -/
+at {lean}`x` does not vanish at {lean}`ξ`, then there are a neighbourhood $`U` of {lean}`x`, an open
+cone $`\Gamma` around {lean}`ξ` and $`c_0 > 0` such that, for every $`y \in U`, the principal symbol
+with the coefficients frozen at $`y` is bounded below by $`c_0 \|\eta\|^M` on $`\Gamma`. -/
 theorem exists_nhds_cone_le_norm_principalSymbol {ι : Type*} {s : Finset ι}
     {b : ι → E → ℂ} (hb : ∀ i, Continuous (b i)) {k : ι → ℕ} {m : ∀ i, Fin (k i) → E} {M : ℕ}
     {x ξ : E} (hξ : principalSymbol s b m M x ξ ≠ 0) :
@@ -300,8 +310,8 @@ theorem exists_nhds_cone_le_norm_principalSymbol {ι : Type*} {s : Finset ι}
     (f := fun p ↦ principalSymbol s b m M p.1 p.2) (continuous_principalSymbol s hb m M)
     (fun y η t _ ↦ principalSymbol_smul s b m M y t η) hξ
 
-/-- **An elliptic cone.** If the principal symbol does not vanish at `ξ`, then it is bounded
-below by `c₀ ‖η‖ ^ M` on an open cone around `ξ`, for some `c₀ > 0`. -/
+/-- *An elliptic cone.* If the principal symbol does not vanish at {lean}`ξ`, then it is bounded
+below by $`c_0 \|\eta\|^M` on an open cone around {lean}`ξ`, for some $`c_0 > 0`. -/
 theorem exists_cone_le_norm_constCoeffPrincipalSymbol {ι : Type*} {s : Finset ι} {c : ι → ℂ}
     {k : ι → ℕ} {m : ∀ i, Fin (k i) → E} {M : ℕ} {ξ : E}
     (hξ : constCoeffPrincipalSymbol s c m M ξ ≠ 0) :
@@ -312,9 +322,9 @@ theorem exists_cone_le_norm_constCoeffPrincipalSymbol {ι : Type*} {s : Finset �
       (fun _ ↦ continuous_const) (x := 0) hξ
   exact ⟨Γ, hΓ, hξΓ, hcone, c₀, hc₀, fun η hη ↦ h 0 (mem_of_mem_nhds hU) η hη⟩
 
-/-- **Ellipticity is an open condition.** For coefficients `c x` depending continuously on a
-parameter `x` at `x₀`, if the principal symbol with coefficients `c x₀` vanishes at no `ξ ≠ 0`,
-then the same holds for all `x` near `x₀`. -/
+/-- *Ellipticity is an open condition.* For coefficients `c x` depending continuously on a parameter
+$`x` at {lean}`x₀`, if the principal symbol with coefficients {lean}`c x₀` vanishes at no
+$`\xi \ne 0`, then the same holds for all $`x` near {lean}`x₀`. -/
 theorem eventually_forall_constCoeffPrincipalSymbol_ne_zero [FiniteDimensional ℝ E]
     {X : Type*} [TopologicalSpace X] {ι : Type*} {s : Finset ι} {c : X → ι → ℂ} {x₀ : X}
     (hc : ∀ i ∈ s, ContinuousAt (fun x ↦ c x i) x₀) {k : ι → ℕ} {m : ∀ i, Fin (k i) → E} {M : ℕ}
@@ -341,8 +351,8 @@ theorem eventually_forall_constCoeffPrincipalSymbol_ne_zero [FiniteDimensional �
   rw [hξ', constCoeffPrincipalSymbol_smul]
   exact mul_ne_zero (pow_ne_zero _ (ofReal_ne_zero.2 hn)) (hx _ hu)
 
-/-- **The principal symbol of the Laplacian.** For an orthonormal basis `b`, the principal symbol
-of `∑ i, ∂_{b i} ∂_{b i}` is `∑ i, ⟪b i, ξ⟫ ^ 2 = ‖ξ‖ ^ 2`. -/
+/-- *The principal symbol of the Laplacian.* For an orthonormal basis {lean}`b`, the principal
+symbol of `∑ i, ∂_{b i} ∂_{b i}` is {lean}`∑ i, ⟪b i, ξ⟫ ^ 2 = ‖ξ‖ ^ 2`. -/
 theorem constCoeffPrincipalSymbol_laplacian {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ E)
     (ξ : E) :
     constCoeffPrincipalSymbol Finset.univ (fun _ ↦ 1) (fun i ↦ ![b i, b i]) 2 ξ =
@@ -378,9 +388,9 @@ private theorem norm_prod_two_pi_I_inner_le {r : ℕ} (m : Fin r → E) (η : E)
   rw [← ofReal_prod, norm_real]
   simpa using TauCeti.norm_prod_inner_le (𝕜 := ℝ) Finset.univ m η
 
-/-- **The terms of lower order.** If all orders are at most `M` and the coefficients are bounded
-by `A`, the terms of the full symbol of order less than `M` are `O(‖η‖ ^ (M - 1))` for
-`‖η‖ ≥ 1`. -/
+/-- *The terms of lower order.* If all orders are at most {lean}`M` and the coefficients are bounded
+by {lean}`A`, the terms of the full symbol of order less than {lean}`M` are $`O(\|\eta\|^{M - 1})`
+for $`\|\eta\| \ge 1`. -/
 private theorem norm_sum_filter_ne_mul_le {ι : Type*} {s : Finset ι} {b : ι → ℂ} {A : ℝ}
     (hA : ∀ i ∈ s, ‖b i‖ ≤ A) {k : ι → ℕ} {m : ∀ i, Fin (k i) → E} {M : ℕ}
     (hk : ∀ i ∈ s, k i ≤ M) {η : E} (h1 : 1 ≤ ‖η‖) :
@@ -406,11 +416,12 @@ private theorem norm_sum_filter_ne_mul_le {ι : Type*} {s : Finset ι} {b : ι �
         mul_le_mul_of_nonneg_left (pow_le_pow_right₀ h1 hki)
           (mul_nonneg ((norm_nonneg _).trans (hA i hi'.1)) (by positivity))
 
-/-- **The full symbol is elliptic at large frequencies.** Let all orders be at most `M`, let the
-coefficients `b i y` be bounded by `A` for `y ∈ U`, and let the principal symbol with the
-coefficients frozen at every `y ∈ U` be bounded below by `c₀ ‖η‖ ^ M` on `Γ`. Then the full symbol
-`p (y, η) = ∑ i ∈ s, b i y ∏ₗ 2πi ⟪m i l, η⟫` is bounded below by a multiple of `(1 + ‖η‖) ^ M`
-for `y ∈ U` and `η ∈ Γ` outside a ball: the terms of lower order are smaller by a factor `‖η‖`. -/
+/-- *The full symbol is elliptic at large frequencies.* Let all orders be at most {lean}`M`, let the
+coefficients `b i y` be bounded by {lean}`A` for $`y \in U`, and let the principal symbol with the
+coefficients frozen at every $`y \in U` be bounded below by $`c_0 \|\eta\|^M` on {lean}`Γ`. Then the
+full symbol `p (y, η) = ∑ i ∈ s, b i y ∏ₗ 2πi ⟪m i l, η⟫` is bounded below by a multiple of
+$`(1 + \|\eta\|)^M` for $`y \in U` and $`\eta \in \Gamma` outside a ball: the terms of lower order
+are smaller by a factor $`\|\eta\|`. -/
 theorem _root_.TauCeti.exists_mul_one_add_norm_pow_le_norm_sum_mul_prod {ι : Type*}
     {s : Finset ι} {b : ι → E → ℂ} {k : ι → ℕ} {m : ∀ i, Fin (k i) → E} {M : ℕ}
     (hk : ∀ i ∈ s, k i ≤ M) {U Γ : Set E} {A c₀ : ℝ} (hc₀ : 0 < c₀)
@@ -463,9 +474,9 @@ theorem _root_.TauCeti.exists_mul_one_add_norm_pow_le_norm_sum_mul_prod {ι : Ty
         rw [sub_le_iff_le_add]
         exact htop'.trans (norm_le_add_norm_add _ _)
 
-/-- **The derivatives of the full symbol in the position.** For smooth coefficients and orders at
-most `M`, the derivatives of order at most `n` of `y ↦ p (y, η)` are `O((1 + ‖η‖) ^ M)` on a
-compact set, uniformly in `η`. -/
+/-- *The derivatives of the full symbol in the position.* For smooth coefficients and orders at most
+{lean}`M`, the derivatives of order at most {lean}`n` of $`y \mapsto p (y, \eta)` are
+$`O((1 + \|\eta\|)^M)` on a compact set, uniformly in $`\eta`. -/
 private theorem exists_norm_iteratedFDeriv_symbol_le {ι : Type*} {s : Finset ι} {b : ι → E → ℂ}
     (hb : ∀ i, ContDiff ℝ ∞ (b i)) {k : ι → ℕ} {m : ∀ i, Fin (k i) → E} {M : ℕ}
     (hk : ∀ i ∈ s, k i ≤ M) {K : Set E} (hK : IsCompact K) (n : ℕ) :
@@ -495,11 +506,12 @@ private theorem exists_norm_iteratedFDeriv_symbol_le {ι : Type*} {s : Finset ι
 
 /-! ### Transfer of decay through derivatives -/
 
-/-- **Each derivative costs one order of decay.** Suppose that, for the cutoffs `φ` supported in
-`U` whose derivatives of order at most `ρ` are bounded by `B`, the localized Fourier transforms of
-`T` are `O(B (1 + ‖η‖) ^ k / (1 + ‖η‖) ^ j)` on `Γ`, uniformly in `φ`. Then those of `∂^m T`, for
-`r` directions `m`, are `O(B (1 + ‖η‖) ^ (k + r) / (1 + ‖η‖) ^ j)` for the cutoffs whose derivatives
-of order at most `ρ + r` are bounded by `B`. -/
+/-- *Each derivative costs one order of decay.* Suppose that, for the cutoffs $`\varphi` supported
+in {lean}`U` whose derivatives of order at most {lean}`ρ` are bounded by $`B`, the localized Fourier
+transforms of {lean}`T` are $`O(B (1 + \|\eta\|)^k / (1 + \|\eta\|)^j)` on {lean}`Γ`, uniformly in
+$`\varphi`. Then those of `∂^m T`, for {lean}`r` directions {lean}`m`, are
+$`O(B (1 + \|\eta\|)^{k + r} / (1 + \|\eta\|)^j)` for the cutoffs whose derivatives of order at most
+$`\rho + r` are bounded by $`B`. -/
 private theorem exists_localFourier_iteratedLineDerivOp_le {T : 𝓓'(Ω, ℂ)} {U Γ : Set E}
     {j k ρ : ℕ} {C : ℝ} (hC : 0 ≤ C) (hT : ∀ φ : 𝓓(Ω, ℂ), tsupport φ ⊆ U → ∀ B : ℝ,
       (∀ i ≤ ρ, ∀ y, ‖iteratedFDeriv ℝ i φ y‖ ≤ B) →
@@ -529,11 +541,11 @@ private theorem exists_localFourier_iteratedLineDerivOp_le {T : 𝓓'(Ω, ℂ)} 
             mul_le_mul_of_nonneg_left (pow_le_pow_right₀ hw (Nat.le_succ _)) (by positivity)
       _ = (2 * π + 1) * ‖m 0‖ * C₁ * B * (1 + ‖η‖) ^ (k + (r + 1)) := by ring
 
-/-- **The symbol of an iterated derivative.** Under the hypothesis of
-`exists_localFourier_iteratedLineDerivOp_le`, the localized Fourier transform of `∂^m T` is its
-symbol `∏ₗ 2πi ⟪m l, η⟫` times that of `T`, up to an error decaying one order faster than the
-bound on `∂^m T`, uniformly over the cutoffs whose derivatives of order at most `ρ + r` are
-bounded by `B`. -/
+/-- *The symbol of an iterated derivative.* Under the hypothesis of
+{name}`exists_localFourier_iteratedLineDerivOp_le`, the localized Fourier transform of `∂^m T` is
+its symbol `∏ₗ 2πi ⟪m l, η⟫` times that of {lean}`T`, up to an error decaying one order faster than
+the bound on `∂^m T`, uniformly over the cutoffs whose derivatives of order at most $`\rho + r` are
+bounded by $`B`. -/
 private theorem exists_localFourier_iteratedLineDerivOp_sub_le {T : 𝓓'(Ω, ℂ)} {U Γ : Set E}
     {j k ρ : ℕ} {C : ℝ} (hC : 0 ≤ C) (hT : ∀ φ : 𝓓(Ω, ℂ), tsupport φ ⊆ U → ∀ B : ℝ,
       (∀ i ≤ ρ, ∀ y, ‖iteratedFDeriv ℝ i φ y‖ ≤ B) →
@@ -578,20 +590,21 @@ private theorem exists_localFourier_iteratedLineDerivOp_sub_le {T : 𝓓'(Ω, �
 
 /-! ### The regularity induction -/
 
-/-- The terms of order `M` of the full symbol matrix of the system
-`(P T) j = ∑ i, ∑ a ∈ s, c i j a g i j a ∂^(m a) (T i)` at `y`, in the frequency `η` of the
-localized Fourier transform: `(2πi) ^ M` times its principal symbol matrix. -/
+/-- The terms of order {lean}`M` of the full symbol matrix of the system
+`(P T) j = ∑ i, ∑ a ∈ s, c i j a g i j a ∂^(m a) (T i)` at {lean}`y`, in the frequency {lean}`η` of
+the localized Fourier transform: `(2πi) ^ M` times its principal symbol matrix. -/
 private def topSymbolMatrix {ι τ : Type*} (s : Finset τ) (c : ι → ι → τ → ℂ)
     (g : ι → ι → τ → E → ℝ) {k : τ → ℕ} (m : ∀ a, Fin (k a) → E) (M : ℕ) (y η : E) :
     Matrix ι ι ℂ :=
   Matrix.of fun i j ↦ ∑ a ∈ s with k a = M, (c i j a * g i j a y) *
     ∏ l, (2 * π * I * ⟪m a l, η⟫ : ℂ)
 
-/-- **The symbol identity for systems.** Let `Ψ j` be cutoffs with
-`∑ j, A y i j Ψ j y = δ_iq φ y` for the matrix `A` of the terms of order `M` of the full symbol of
-the system `(P T) j = ∑ i, ∑ a ∈ s, c i j a g i j a ∂^(m a) (T i)` at the frequency `η`. Moving the
-derivatives onto the cutoffs writes `L(T q, φ)(η)` as `∑ j, L((P T) j, Ψ j)(η)` minus the errors of
-`exists_localFourier_iteratedLineDerivOp_sub_le` and the terms of order less than `M`. -/
+/-- *The symbol identity for systems.* Let $`\Psi j` be cutoffs with `∑ j, A y i j Ψ j y = δ_iq φ y`
+for the matrix $`A` of the terms of order {lean}`M` of the full symbol of the system
+`(P T) j = ∑ i, ∑ a ∈ s, c i j a g i j a ∂^(m a) (T i)` at the frequency {lean}`η`. Moving the
+derivatives onto the cutoffs writes $`L(T q, \varphi)(\eta)` as `∑ j, L((P T) j, Ψ j)(η)` minus the
+errors of {name}`exists_localFourier_iteratedLineDerivOp_sub_le` and the terms of order less than
+{lean}`M`. -/
 private theorem localFourier_eq_sum_sub_sum_sub_sum {ι τ : Type*} [Fintype ι] [DecidableEq ι]
     (s : Finset τ) (c : ι → ι → τ → ℂ) {g : ι → ι → τ → E → ℝ}
     (hg : ∀ i j a, ContDiff ℝ ∞ (g i j a)) {k : τ → ℕ} (m : ∀ a, Fin (k a) → E) (M : ℕ)
@@ -642,13 +655,14 @@ private theorem localFourier_eq_sum_sub_sum_sub_sum {ι τ : Type*} [Fintype ι]
   simp only [pr, Lt, mul_sub, Finset.sum_sub_distrib, ne_eq, mul_assoc]
   ring
 
-/-- **Dividing cutoffs by the principal symbol matrix of an elliptic system.** Let the
-determinant of the matrix `A y η` of the terms of order `M` of the full symbol of a system be
-bounded below by `c' (1 + ‖η‖) ^ (M card ι)` for `y` in an open set `W` containing a compact set
-`K` and for `η ∈ Γ` with `R ≤ ‖η‖`. Then every cutoff `φ` supported in `K` is
-`∑ j, A i j Ψ j = δ_iq φ` for cutoffs `Ψ j` supported in `K` whose derivatives of order at most `n`
-are bounded by `Z B / (1 + ‖η‖) ^ M` when those of `φ` are bounded by `B`, with `Z` independent of
-`φ`, `B` and `η`. -/
+/-- *Dividing cutoffs by the principal symbol matrix of an elliptic system.* Let the determinant of
+the matrix $`A y \eta` of the terms of order {lean}`M` of the full symbol of a system be bounded
+below by $`c' (1 + \|\eta\|)^{M \operatorname{card} \iota}` for $`y` in an open set {lean}`W`
+containing a compact set {lean}`K` and for $`\eta \in \Gamma` with $`R \le \|\eta\|`. Then every
+cutoff $`\varphi` supported in {lean}`K` is `∑ j, A i j Ψ j = δ_iq φ` for cutoffs $`\Psi j`
+supported in {lean}`K` whose derivatives of order at most {lean}`n` are bounded by
+$`Z B / (1 + \|\eta\|)^M` when those of $`\varphi` are bounded by $`B`, with $`Z` independent of
+$`\varphi`, $`B` and $`\eta`. -/
 private theorem exists_forall_exists_sum_topSymbolMatrix_mul_eq_ite {ι τ : Type*} [Fintype ι]
     [DecidableEq ι] {s : Finset τ} {c : ι → ι → τ → ℂ} {g : ι → ι → τ → E → ℝ}
     (hg : ∀ i j a, ContDiff ℝ ∞ (g i j a)) {k : τ → ℕ} {m : ∀ a, Fin (k a) → E} {M : ℕ}
@@ -714,7 +728,8 @@ private theorem exists_forall_exists_sum_topSymbolMatrix_mul_eq_ite {ι τ : Typ
   field_simp
 
 omit [InnerProductSpace ℝ E] in
-/-- In the regularity induction, frequencies of norm less than `R` cost only the factor `1 + R`. -/
+/-- In the regularity induction, frequencies of norm less than {lean}`R` cost only the factor
+$`1 + R`. -/
 private theorem one_add_norm_pow_succ_mul_le {η : E} {R : ℝ} (hηR : ‖η‖ < R) {j k₀ : ℕ}
     {z : ℂ} {Y : ℝ} (hz : (1 + ‖η‖) ^ j * ‖z‖ ≤ Y * (1 + ‖η‖) ^ k₀) :
     (1 + ‖η‖) ^ (j + 1) * ‖z‖ ≤ (1 + R) * Y * (1 + ‖η‖) ^ k₀ := by
@@ -724,14 +739,15 @@ private theorem one_add_norm_pow_succ_mul_le {η : E} {R : ℝ} (hηR : ‖η‖
     _ = (1 + R) * Y * (1 + ‖η‖) ^ k₀ := by ring
 
 omit [InnerProductSpace ℝ E] in
-/-- A bound `w ‖∑ x ∈ u, f x‖ ≤ ∑ x ∈ u, b x` from termwise bounds `w ‖f x‖ ≤ b x`, for `w ≥ 0`. -/
+/-- A bound `w ‖∑ x ∈ u, f x‖ ≤ ∑ x ∈ u, b x` from termwise bounds $`w \|f x\| \le b x`, for
+$`w \ge 0`. -/
 private theorem mul_norm_sum_le_of_le {α : Type*} {u : Finset α} {f : α → ℂ} {b : α → ℝ} {w : ℝ}
     (hw : 0 ≤ w) (h : ∀ x ∈ u, w * ‖f x‖ ≤ b x) : w * ‖∑ x ∈ u, f x‖ ≤ ∑ x ∈ u, b x :=
   (mul_le_mul_of_nonneg_left (norm_sum_le _ _) hw).trans
     ((Finset.mul_sum _ _ _).trans_le (Finset.sum_le_sum h))
 
-/-- **A term of lower order gains one power.** If `(1 + ‖η‖) ^ d ‖L‖ ≤ C' (1 + ‖η‖) ^ k₀`, then
-the term `c ∏ₗ 2πi ⟪m l, η⟫ L` of order `k < M` satisfies
+/-- *A term of lower order gains one power.* If $`(1 + \|\eta\|)^d \|L\| \le C' (1 + \|\eta\|)^k_0`,
+then the term `c ∏ₗ 2πi ⟪m l, η⟫ L` of order $`k < M` satisfies
 `(1 + ‖η‖) ^ (d + 1) ‖c ∏ₗ 2πi ⟪m l, η⟫ L‖ ≤ ‖c‖ (2π) ^ k ∏ₗ ‖m l‖ C' (1 + ‖η‖) ^ (k₀ + M)`. -/
 private theorem one_add_norm_pow_succ_mul_norm_mul_prod_mul_le {k M d k₀ : ℕ} (hkM : k + 1 ≤ M)
     (c : ℂ) (m : Fin k → E) {η : E} {L : ℂ} {C' : ℝ} (hC' : 0 ≤ C')
@@ -752,8 +768,8 @@ private theorem one_add_norm_pow_succ_mul_norm_mul_prod_mul_le {k M d k₀ : ℕ
 
 omit [InnerProductSpace ℝ E] in
 /-- The arithmetic of the symbol identity for systems at large frequencies: bounds on the three
-groups of terms of `X - Y - Y'` in terms of `D` with `D w ^ M = Z B` give the bound
-`Z (r CP + G' (S₁ + S₂)) B w ^ k₀` on `w ^ (d + 1) ‖X - Y - Y'‖`. -/
+groups of terms of $`X - Y - Y'` in terms of {lean}`D` with $`D w^M = Z B` give the bound
+`Z (r CP + G' (S₁ + S₂)) B w ^ k₀` on $`w^{d + 1} \|X - Y - Y'\|`. -/
 private theorem mul_norm_sub_sub_le {X Y Y' : ℂ} {w : ℝ} (hw : 1 ≤ w) {d k₀ M : ℕ}
     {r CP S₁ S₂ G' D Z B : ℝ} (hr : 0 ≤ r) (hCP : 0 ≤ CP) (hD0 : 0 ≤ D) (hD : D * w ^ M = Z * B)
     (hX : w ^ (d + 1) * ‖X‖ ≤ r * (CP * D))
@@ -775,15 +791,16 @@ private theorem mul_norm_sub_sub_le {X Y Y' : ℂ} {w : ℝ} (hw : 1 ≤ w) {d k
         rw [pow_add]
         linear_combination (r * CP + G' * (S₁ + S₂)) * w ^ k₀ * hD
 
-/-- **The regularity step at large frequencies.** Let the cutoffs `Ψ j`, supported in `K`, satisfy
-`∑ j, A i j Ψ j = δ_iq φ` for the matrix `A` of the terms of order `M` of the full symbol of the
-system at the frequency `η ∈ Γ`, with derivatives of order at most `n` bounded by
-`Z B / (1 + ‖η‖) ^ M`. Suppose that the localized Fourier transforms of every `(P T) j` are
-`O(B' / (1 + ‖η‖) ^ (d + 1))` and those of every `T i` are `O(B' (1 + ‖η‖) ^ k₀ / (1 + ‖η‖) ^ d)` on
-`Γ` for the cutoffs supported in `K` with derivatives bounded by `B'`, and that the errors of
-`exists_localFourier_iteratedLineDerivOp_sub_le` are bounded accordingly. Then
-`L(T q, φ)` is `O(B (1 + ‖η‖) ^ k₀ / (1 + ‖η‖) ^ (d + 1))`, by the symbol identity
-`localFourier_eq_sum_sub_sum_sub_sum`. -/
+/-- *The regularity step at large frequencies.* Let the cutoffs $`\Psi j`, supported in {lean}`K`,
+satisfy `∑ j, A i j Ψ j = δ_iq φ` for the matrix $`A` of the terms of order {lean}`M` of the full
+symbol of the system at the frequency $`\eta \in \Gamma`, with derivatives of order at most
+{lean}`n` bounded by $`Z B / (1 + \|\eta\|)^M`. Suppose that the localized Fourier transforms of
+every `(P T) j` are $`O(B' / (1 + \|\eta\|)^{d + 1})` and those of every `T i` are
+$`O(B' (1 + \|\eta\|)^k_0 / (1 + \|\eta\|)^d)` on {lean}`Γ` for the cutoffs supported in {lean}`K`
+with derivatives bounded by $`B'`, and that the errors of
+{name}`exists_localFourier_iteratedLineDerivOp_sub_le` are bounded accordingly. Then
+$`L(T q, \varphi)` is $`O(B (1 + \|\eta\|)^k_0 / (1 + \|\eta\|)^{d + 1})`, by the symbol identity
+{name}`localFourier_eq_sum_sub_sum_sub_sum`. -/
 private theorem one_add_norm_pow_succ_mul_norm_localFourier_le {ι τ : Type*} [Fintype ι]
     [DecidableEq ι] {s : Finset τ} {c : ι → ι → τ → ℂ} {g : ι → ι → τ → E → ℝ}
     (hg : ∀ i j a, ContDiff ℝ ∞ (g i j a)) {k : τ → ℕ} {m : ∀ a, Fin (k a) → E} {M : ℕ}
@@ -854,18 +871,19 @@ private theorem one_add_norm_pow_succ_mul_norm_localFourier_le {ι τ : Type*} [
       exact Finset.sum_congr rfl fun _ _ ↦ Finset.sum_congr rfl fun _ _ ↦
         Finset.sum_congr rfl fun _ _ ↦ by ring))
 
-/-- **One step of the regularity induction for systems.** Let the system
-`(P T) j = ∑ i, ∑ a ∈ s, c i j a g i j a ∂^(m a) (T i)` have orders at most `M`, and suppose that
-on an open set `W ⊇ K` the determinant of the matrix of the terms of order `M` of its full symbol
-is bounded below by `c' (1 + ‖η‖) ^ (M card ι)` for `η ∈ Γ` outside a ball, and that the localized
-Fourier transforms of every `(P T) j` decay rapidly on `Γ`, uniformly over the cutoffs supported in
-the compact set `K` with bounded derivatives. If those of every `T i` are
-`O(B (1 + ‖η‖) ^ k₀ / (1 + ‖η‖) ^ d)` on `Γ`, uniformly over the cutoffs supported in `K` whose
-derivatives of order at most `ρ` are bounded by `B`, then they are
-`O(B (1 + ‖η‖) ^ k₀ / (1 + ‖η‖) ^ (d + 1))` for the cutoffs whose derivatives of some larger
-order `ρ'` are bounded by `B`. At large frequencies, divide the cutoff by the principal symbol
-matrix (`exists_forall_exists_sum_topSymbolMatrix_mul_eq_ite`) and apply
-`one_add_norm_pow_succ_mul_norm_localFourier_le`. -/
+/-- *One step of the regularity induction for systems.* Let the system
+`(P T) j = ∑ i, ∑ a ∈ s, c i j a g i j a ∂^(m a) (T i)` have orders at most {lean}`M`, and suppose
+that on an open set $`W \supseteq K` the determinant of the matrix of the terms of order {lean}`M`
+of its full symbol is bounded below by $`c' (1 + \|\eta\|)^{M \operatorname{card} \iota}` for
+$`\eta \in \Gamma` outside a ball, and that the localized Fourier transforms of every `(P T) j`
+decay rapidly on {lean}`Γ`, uniformly over the cutoffs supported in the compact set {lean}`K` with
+bounded derivatives. If those of every `T i` are $`O(B (1 + \|\eta\|)^k_0 / (1 + \|\eta\|)^d)` on
+{lean}`Γ`, uniformly over the cutoffs supported in {lean}`K` whose derivatives of order at most
+{lean}`ρ` are bounded by $`B`, then they are $`O(B (1 + \|\eta\|)^k_0 / (1 + \|\eta\|)^{d + 1})` for
+the cutoffs whose derivatives of some larger order $`\rho'` are bounded by $`B`. At large
+frequencies, divide the cutoff by the principal symbol matrix
+({name}`exists_forall_exists_sum_topSymbolMatrix_mul_eq_ite`) and apply
+{name}`one_add_norm_pow_succ_mul_norm_localFourier_le`. -/
 private theorem exists_localFourier_le_succ {ι τ : Type*} [Fintype ι] [DecidableEq ι]
     {s : Finset τ} {c : ι → ι → τ → ℂ} {g : ι → ι → τ → E → ℝ}
     (hg : ∀ i j a, ContDiff ℝ ∞ (g i j a)) {k : τ → ℕ} {m : ∀ a, Fin (k a) → E} {M : ℕ}
@@ -918,10 +936,11 @@ private theorem exists_localFourier_le_succ {ι τ : Type*} [Fintype ι] [Decida
 variable [FiniteDimensional ℝ E]
 
 omit [FiniteDimensional ℝ E] in
-/-- **An elliptic cone for a system.** If the matrix of the principal symbols of the entries of a
-system, with the coefficients frozen at `x`, is invertible at `ξ`, then for `y` near `x` and `η` in
-an open cone around `ξ` with `1 ≤ ‖η‖`, the determinant of the matrix of the terms of order `M` of
-the full symbol is bounded below by a multiple of `(1 + ‖η‖) ^ (M card ι)`. -/
+/-- *An elliptic cone for a system.* If the matrix of the principal symbols of the entries of a
+system, with the coefficients frozen at {lean}`x`, is invertible at {lean}`ξ`, then for $`y` near
+{lean}`x` and $`\eta` in an open cone around {lean}`ξ` with $`1 \le \|\eta\|`, the determinant of
+the matrix of the terms of order {lean}`M` of the full symbol is bounded below by a multiple of
+$`(1 + \|\eta\|)^{M \operatorname{card} \iota}`. -/
 private theorem exists_nhds_cone_le_norm_det_topSymbolMatrix {ι τ : Type*} [Fintype ι]
     [DecidableEq ι] {s : Finset τ} {c : ι → ι → τ → ℂ} {g : ι → ι → τ → E → ℝ}
     (hg : ∀ i j a, Continuous (g i j a)) {k : τ → ℕ} {m : ∀ a, Fin (k a) → E} {M : ℕ} {x ξ : E}
@@ -965,13 +984,14 @@ private theorem exists_nhds_cone_le_norm_det_topSymbolMatrix {ι τ : Type*} [Fi
     _ = (2 * π) ^ N * (c₀ * ‖η‖ ^ N) := by field_simp
     _ ≤ (2 * π) ^ N * ‖(σ (y, η)).det‖ := by gcongr; exact hell y hy η hη
 
-/-- **Microlocal elliptic regularity for systems of differential operators** (Hörmander I,
-Theorem 8.3.1; Taylor, Lecture I, §7). Let `P` be the square system
+/-- *Microlocal elliptic regularity for systems of differential operators* (Hörmander I, Theorem
+8.3.1; Taylor, Lecture I, §7). Let $`P` be the square system
 `(P T) j = ∑ i, ∑ a ∈ s, c i j a g i j a ∂^(m a) (T i)` with smooth real coefficients `g i j a`,
-complex constants `c i j a` and orders `k a ≤ M`, and let `ξ` be noncharacteristic for `P` at `x`:
-the matrix of the principal symbols of its entries with the coefficients frozen at `x`,
-`principalSymbol s (fun a y ↦ c i j a * g i j a y) m M x ξ`, is invertible. If every component
-`(P T) j` is microlocally smooth at `(x, ξ)`, then so is every component `T i`. -/
+complex constants `c i j a` and orders $`k a \le M`, and let {lean}`ξ` be noncharacteristic for $`P`
+at {lean}`x`: the matrix of the principal symbols of its entries with the coefficients frozen at
+{lean}`x`, `principalSymbol s (fun a y ↦ c i j a * g i j a y) m M x ξ`, is invertible. If every
+component `(P T) j` is microlocally smooth at $`(x, \xi)`, then so is every component {lean}`T i`.
+-/
 theorem IsMicrolocallySmoothAt.of_sum_sum_smul_smulLeftCLM_iteratedLineDerivOp {ι τ : Type*}
     [Fintype ι] [DecidableEq ι] {s : Finset τ} {c : ι → ι → τ → ℂ} {g : ι → ι → τ → E → ℝ}
     (hg : ∀ i j a, ContDiff ℝ ∞ (g i j a)) {k : τ → ℕ} {m : ∀ a, Fin (k a) → E} {M : ℕ}
@@ -1031,11 +1051,11 @@ theorem IsMicrolocallySmoothAt.of_sum_sum_smul_smulLeftCLM_iteratedLineDerivOp {
     _ ≤ C * B * (1 + ‖η‖) ^ k₀ := h i φ hφK B hB η hη
     _ = (1 + ‖η‖) ^ k₀ * (C * B) := mul_comm _ _
 
-/-- **Microlocal elliptic regularity for systems of differential operators**: for the square
-system `(P T) j = ∑ i, ∑ a ∈ s, c i j a g i j a ∂^(m a) (T i)` with smooth real coefficients and
-orders `k a ≤ M`, every component satisfies `WF(T i) ⊆ (⋃ j, WF((P T) j)) ∪ Char(P)`, where
-`Char(P)` is the set of `(x, ξ)` with `ξ ≠ 0` at which the matrix of the principal symbols of the
-entries, with the coefficients frozen at `x`, is not invertible. -/
+/-- *Microlocal elliptic regularity for systems of differential operators*: for the square system
+`(P T) j = ∑ i, ∑ a ∈ s, c i j a g i j a ∂^(m a) (T i)` with smooth real coefficients and orders
+$`k a \le M`, every component satisfies `WF(T i) ⊆ (⋃ j, WF((P T) j)) ∪ Char(P)`, where `Char(P)` is
+the set of $`(x, \xi)` with $`\xi \ne 0` at which the matrix of the principal symbols of the
+entries, with the coefficients frozen at $`x`, is not invertible. -/
 theorem waveFrontSet_subset_iUnion_waveFrontSet_sum_sum_smul_smulLeftCLM_iteratedLineDerivOp_union
     {ι τ : Type*} [Fintype ι] [DecidableEq ι] (s : Finset τ) (c : ι → ι → τ → ℂ)
     {g : ι → ι → τ → E → ℝ} (hg : ∀ i j a, ContDiff ℝ ∞ (g i j a)) {k : τ → ℕ}
@@ -1052,12 +1072,14 @@ theorem waveFrontSet_subset_iUnion_waveFrontSet_sum_sum_smul_smulLeftCLM_iterate
   exact hT (IsMicrolocallySmoothAt.of_sum_sum_smul_smulLeftCLM_iteratedLineDerivOp hg hk
     (fun j ↦ h.1 j hx hξ) (h.2 hξ) i)
 
-/-- **Microlocal elliptic regularity for differential operators** (Hörmander I, Theorem 8.3.1).
-Let `P = ∑ i ∈ s, c i a i ∂^(m i)` have smooth real coefficients `a i`, complex constants `c i` and
-orders `k i ≤ M`, and let `ξ` be noncharacteristic for `P` at `x`: the principal symbol with the
-coefficients frozen at `x`, `principalSymbol s (fun i y ↦ c i * a i y) m M x`, does not vanish at
-`ξ`. If `P T` is microlocally smooth at `(x, ξ)`, then so is `T`. This is the system
-`IsMicrolocallySmoothAt.of_sum_sum_smul_smulLeftCLM_iteratedLineDerivOp` with one component. -/
+/-- *Microlocal elliptic regularity for differential operators* (Hörmander I, Theorem 8.3.1). Let
+`P = ∑ i ∈ s, c i a i ∂^(m i)` have smooth real coefficients `a i`, complex constants `c i` and
+orders $`k i \le M`, and let {lean}`ξ` be noncharacteristic for $`P` at {lean}`x`: the principal
+symbol with the coefficients frozen at {lean}`x`,
+{lean}`principalSymbol s (fun i y ↦ c i * a i y) m M x`, does not vanish at {lean}`ξ`. If `P T` is
+microlocally smooth at $`(x, \xi)`, then so is {lean}`T`. This is the system
+{name}`IsMicrolocallySmoothAt.of_sum_sum_smul_smulLeftCLM_iteratedLineDerivOp` with one component.
+-/
 theorem IsMicrolocallySmoothAt.of_sum_smul_smulLeftCLM_iteratedLineDerivOp {ι : Type*}
     {s : Finset ι} {c : ι → ℂ} {a : ι → E → ℝ} (ha : ∀ i, ContDiff ℝ ∞ (a i)) {k : ι → ℕ}
     {m : ∀ i, Fin (k i) → E} {M : ℕ} (hk : ∀ i ∈ s, k i ≤ M) {T : 𝓓'(Ω, ℂ)} {x ξ : E}
@@ -1069,10 +1091,10 @@ theorem IsMicrolocallySmoothAt.of_sum_smul_smulLeftCLM_iteratedLineDerivOp {ι :
     (c := fun _ _ ↦ c) (fun _ _ ↦ ha) hk (T := fun _ ↦ T) (fun _ ↦ by simpa using hP)
     (by simpa using hξ) ()
 
-/-- **Microlocal elliptic regularity for differential operators**: `WF(T) ⊆ WF(P T) ∪ Char(P)` for
-`P = ∑ i ∈ s, c i a i ∂^(m i)` with smooth real coefficients `a i` and orders `k i ≤ M`, where
-`Char(P) = characteristicSet s (fun i y ↦ c i * a i y) m M` is the set of `(x, ξ)` with `ξ ≠ 0` at
-which the principal symbol with the coefficients frozen at `x` vanishes. -/
+/-- *Microlocal elliptic regularity for differential operators*: `WF(T) ⊆ WF(P T) ∪ Char(P)` for
+`P = ∑ i ∈ s, c i a i ∂^(m i)` with smooth real coefficients `a i` and orders $`k i \le M`, where
+`Char(P) = characteristicSet s (fun i y ↦ c i * a i y) m M` is the set of $`(x, \xi)` with
+$`\xi \ne 0` at which the principal symbol with the coefficients frozen at $`x` vanishes. -/
 theorem waveFrontSet_subset_waveFrontSet_sum_smul_smulLeftCLM_iteratedLineDerivOp_union
     {ι : Type*} (s : Finset ι) (c : ι → ℂ) {a : ι → E → ℝ} (ha : ∀ i, ContDiff ℝ ∞ (a i))
     {k : ι → ℕ} (m : ∀ i, Fin (k i) → E) {M : ℕ} (hk : ∀ i ∈ s, k i ≤ M) (T : 𝓓'(Ω, ℂ)) :
@@ -1085,9 +1107,9 @@ theorem waveFrontSet_subset_waveFrontSet_sum_smul_smulLeftCLM_iteratedLineDerivO
   exact hT (IsMicrolocallySmoothAt.of_sum_smul_smulLeftCLM_iteratedLineDerivOp ha hk
     (by simpa [hx, hξ] using h.1) fun h0 ↦ h.2 ⟨hξ, h0⟩)
 
-/-- **An elliptic differential operator preserves the wave front set.** If the principal symbol
-of `P = ∑ i ∈ s, c i a i ∂^(m i)` of order `M`, with the coefficients frozen at any point of `Ω`,
-vanishes at no `ξ ≠ 0`, then `WF(P T) = WF(T)`. -/
+/-- *An elliptic differential operator preserves the wave front set.* If the principal symbol of
+`P = ∑ i ∈ s, c i a i ∂^(m i)` of order {lean}`M`, with the coefficients frozen at any point of
+{lean}`Ω`, vanishes at no $`\xi \ne 0`, then `WF(P T) = WF(T)`. -/
 theorem waveFrontSet_sum_smul_smulLeftCLM_iteratedLineDerivOp_of_forall_ne_zero {ι : Type*}
     (s : Finset ι) (c : ι → ℂ) {a : ι → E → ℝ} (ha : ∀ i, ContDiff ℝ ∞ (a i)) {k : ι → ℕ}
     (m : ∀ i, Fin (k i) → E) {M : ℕ} (hk : ∀ i ∈ s, k i ≤ M)
@@ -1100,10 +1122,10 @@ theorem waveFrontSet_sum_smul_smulLeftCLM_iteratedLineDerivOp_of_forall_ne_zero 
     m hk T hp).resolve_right ?_
   exact fun h ↦ hσ p.1 (waveFrontSet_subset T hp).1 p.2 h.1 h.2
 
-/-- **Elliptic regularity for differential operators.** If the principal symbol of
-`P = ∑ i ∈ s, c i a i ∂^(m i)` of order `M`, with the coefficients frozen at any point of `Ω`,
-vanishes at no `ξ ≠ 0`, then `P T` and `T` have the same singular support: `T` is a smooth function
-near every point near which `P T` is. -/
+/-- *Elliptic regularity for differential operators.* If the principal symbol of
+`P = ∑ i ∈ s, c i a i ∂^(m i)` of order {lean}`M`, with the coefficients frozen at any point of
+{lean}`Ω`, vanishes at no $`\xi \ne 0`, then `P T` and {lean}`T` have the same singular support:
+{lean}`T` is a smooth function near every point near which `P T` is. -/
 theorem singularSupport_sum_smul_smulLeftCLM_iteratedLineDerivOp_of_forall_ne_zero
     [MeasurableSpace E] [BorelSpace E] {ι : Type*} (s : Finset ι) (c : ι → ℂ) {a : ι → E → ℝ}
     (ha : ∀ i, ContDiff ℝ ∞ (a i)) {k : ι → ℕ} (m : ∀ i, Fin (k i) → E) {M : ℕ}
@@ -1114,10 +1136,10 @@ theorem singularSupport_sum_smul_smulLeftCLM_iteratedLineDerivOp_of_forall_ne_ze
   rw [← fst_image_waveFrontSet, ← fst_image_waveFrontSet,
     waveFrontSet_sum_smul_smulLeftCLM_iteratedLineDerivOp_of_forall_ne_zero s c ha m hk hσ]
 
-/-- **Microlocal elliptic regularity for constant-coefficient operators** (Hörmander I,
-Theorem 8.3.1). Let `P = ∑ i ∈ s, c i ∂^(m i)` have orders `k i ≤ M`, and let `ξ` be
-noncharacteristic for `P`: the principal symbol `constCoeffPrincipalSymbol s c m M` does not
-vanish at `ξ`. If `P T` is microlocally smooth at `(x, ξ)`, then so is `T`. -/
+/-- *Microlocal elliptic regularity for constant-coefficient operators* (Hörmander I,
+Theorem 8.3.1). Let `P = ∑ i ∈ s, c i ∂^(m i)` have orders $`k i \le M`, and let {lean}`ξ` be
+noncharacteristic for $`P`: the principal symbol {lean}`constCoeffPrincipalSymbol s c m M` does not
+vanish at {lean}`ξ`. If `P T` is microlocally smooth at $`(x, \xi)`, then so is {lean}`T`. -/
 theorem IsMicrolocallySmoothAt.of_sum_smul_iteratedLineDerivOp {ι : Type*} {s : Finset ι}
     {c : ι → ℂ} {k : ι → ℕ} {m : ∀ i, Fin (k i) → E} {M : ℕ} (hk : ∀ i ∈ s, k i ≤ M)
     {T : 𝓓'(Ω, ℂ)} {x ξ : E} (hP : (∑ i ∈ s, c i • ∂^{m i} T).IsMicrolocallySmoothAt x ξ)
@@ -1126,10 +1148,10 @@ theorem IsMicrolocallySmoothAt.of_sum_smul_iteratedLineDerivOp {ι : Type*} {s :
   IsMicrolocallySmoothAt.of_sum_smul_smulLeftCLM_iteratedLineDerivOp (a := fun _ _ ↦ 1)
     (fun _ ↦ contDiff_const) hk (by simpa using hP) (by simpa using hξ)
 
-/-- **Microlocal elliptic regularity for constant-coefficient operators**:
-`WF(T) ⊆ WF(P T) ∪ Char(P)` for `P = ∑ i ∈ s, c i ∂^(m i)` with orders `k i ≤ M`, where
-`Char(P) = constCoeffCharacteristicSet s c m M` is the set of `(x, ξ)` with `ξ ≠ 0` at which the
-principal symbol vanishes. -/
+/-- *Microlocal elliptic regularity for constant-coefficient operators*: `WF(T) ⊆ WF(P T) ∪ Char(P)`
+for `P = ∑ i ∈ s, c i ∂^(m i)` with orders $`k i \le M`, where
+`Char(P) = constCoeffCharacteristicSet s c m M` is the set of $`(x, \xi)` with $`\xi \ne 0` at which
+the principal symbol vanishes. -/
 theorem waveFrontSet_subset_waveFrontSet_sum_smul_iteratedLineDerivOp_union {ι : Type*}
     (s : Finset ι) (c : ι → ℂ) {k : ι → ℕ} (m : ∀ i, Fin (k i) → E) {M : ℕ} (hk : ∀ i ∈ s, k i ≤ M)
     (T : 𝓓'(Ω, ℂ)) :
@@ -1138,8 +1160,8 @@ theorem waveFrontSet_subset_waveFrontSet_sum_smul_iteratedLineDerivOp_union {ι 
   simpa using waveFrontSet_subset_waveFrontSet_sum_smul_smulLeftCLM_iteratedLineDerivOp_union s c
     (a := fun _ _ ↦ 1) (fun _ ↦ contDiff_const) m hk T
 
-/-- **An elliptic constant-coefficient operator preserves the wave front set.** If the principal
-symbol of `P = ∑ i ∈ s, c i ∂^(m i)` of order `M` vanishes at no `ξ ≠ 0`, then
+/-- *An elliptic constant-coefficient operator preserves the wave front set.* If the principal
+symbol of `P = ∑ i ∈ s, c i ∂^(m i)` of order {lean}`M` vanishes at no $`\xi \ne 0`, then
 `WF(P T) = WF(T)`. -/
 theorem waveFrontSet_sum_smul_iteratedLineDerivOp_of_forall_ne_zero {ι : Type*} (s : Finset ι)
     (c : ι → ℂ) {k : ι → ℕ} (m : ∀ i, Fin (k i) → E) {M : ℕ} (hk : ∀ i ∈ s, k i ≤ M)
@@ -1149,9 +1171,10 @@ theorem waveFrontSet_sum_smul_iteratedLineDerivOp_of_forall_ne_zero {ι : Type*}
   simpa using waveFrontSet_sum_smul_smulLeftCLM_iteratedLineDerivOp_of_forall_ne_zero s c
     (a := fun _ _ ↦ 1) (fun _ ↦ contDiff_const) m hk (fun _ _ ξ hξ ↦ by simpa using hσ ξ hξ) T
 
-/-- **Elliptic regularity for constant-coefficient operators.** If the principal symbol of
-`P = ∑ i ∈ s, c i ∂^(m i)` of order `M` vanishes at no `ξ ≠ 0`, then `P T` and `T` have the same
-singular support: `T` is a smooth function near every point near which `P T` is. -/
+/-- *Elliptic regularity for constant-coefficient operators.* If the principal symbol of
+`P = ∑ i ∈ s, c i ∂^(m i)` of order {lean}`M` vanishes at no $`\xi \ne 0`, then `P T` and {lean}`T`
+have the same singular support: {lean}`T` is a smooth function near every point near which `P T` is.
+-/
 theorem singularSupport_sum_smul_iteratedLineDerivOp_of_forall_ne_zero [MeasurableSpace E]
     [BorelSpace E] {ι : Type*} (s : Finset ι) (c : ι → ℂ) {k : ι → ℕ} (m : ∀ i, Fin (k i) → E)
     {M : ℕ} (hk : ∀ i ∈ s, k i ≤ M)
@@ -1161,10 +1184,10 @@ theorem singularSupport_sum_smul_iteratedLineDerivOp_of_forall_ne_zero [Measurab
   simpa using singularSupport_sum_smul_smulLeftCLM_iteratedLineDerivOp_of_forall_ne_zero s c
     (a := fun _ _ ↦ 1) (fun _ ↦ contDiff_const) m hk (fun _ _ ξ hξ ↦ by simpa using hσ ξ hξ) T
 
-/-- **The Laplacian preserves the wave front set.** The Laplacian
+/-- *The Laplacian preserves the wave front set.* The Laplacian
 `Δ = LineDeriv.laplacianCLM ℝ E 𝓓'(Ω, ℂ)`, which is `∑ i, ∂_{b i} ∂_{b i}` for any orthonormal
-basis `b`, satisfies `WF(Δ T) = WF(T)`: its principal symbol `∑ i, ⟪b i, ξ⟫ ^ 2 = ‖ξ‖ ^ 2`
-vanishes only at `ξ = 0`. -/
+basis $`b`, satisfies `WF(Δ T) = WF(T)`: its principal symbol `∑ i, ⟪b i, ξ⟫ ^ 2 = ‖ξ‖ ^ 2`
+vanishes only at $`\xi = 0`. -/
 @[simp]
 theorem waveFrontSet_laplacianCLM (T : 𝓓'(Ω, ℂ)) :
     (laplacianCLM ℝ E 𝓓'(Ω, ℂ) T).waveFrontSet = T.waveFrontSet := by
@@ -1175,7 +1198,8 @@ theorem waveFrontSet_laplacianCLM (T : 𝓓'(Ω, ℂ)) :
   rw [constCoeffPrincipalSymbol_laplacian]
   exact_mod_cast (pow_pos (norm_pos_iff.2 hξ) 2).ne'
 
-/-- **Elliptic regularity for the Laplacian.** `Δ T` and `T` have the same singular support. -/
+/-- *Elliptic regularity for the Laplacian.* $`\Delta T` and {lean}`T` have the same singular
+support. -/
 @[simp]
 theorem singularSupport_laplacianCLM [MeasurableSpace E] [BorelSpace E] (T : 𝓓'(Ω, ℂ)) :
     (laplacianCLM ℝ E 𝓓'(Ω, ℂ) T).singularSupport = T.singularSupport := by
@@ -1183,9 +1207,10 @@ theorem singularSupport_laplacianCLM [MeasurableSpace E] [BorelSpace E] (T : �
 
 /-! ### Smoothness of solutions -/
 
-/-- **Elliptic differential operators are hypoelliptic.** If the principal symbol of
-`P = ∑ i ∈ s, c i a i ∂^(m i)` of order `M`, with the coefficients frozen at any point of `Ω`,
-vanishes at no `ξ ≠ 0`, and `P T` is a function smooth on `Ω`, then so is `T`. -/
+/-- *Elliptic differential operators are hypoelliptic.* If the principal symbol of
+`P = ∑ i ∈ s, c i a i ∂^(m i)` of order {lean}`M`, with the coefficients frozen at any point of
+{lean}`Ω`, vanishes at no $`\xi \ne 0`, and `P T` is a function smooth on {lean}`Ω`, then so is
+{lean}`T`. -/
 theorem exists_contDiffOn_eq_ofFun_of_sum_smul_smulLeftCLM_iteratedLineDerivOp_eq_ofFun
     [MeasurableSpace E] [BorelSpace E] {ι : Type*} (s : Finset ι) (c : ι → ℂ) {a : ι → E → ℝ}
     (ha : ∀ i, ContDiff ℝ ∞ (a i)) {k : ι → ℕ} (m : ∀ i, Fin (k i) → E) {M : ℕ}
@@ -1199,10 +1224,10 @@ theorem exists_contDiffOn_eq_ofFun_of_sum_smul_smulLeftCLM_iteratedLineDerivOp_e
     hT]
   exact singularSupport_ofFun_eq_empty hg
 
-/-- **Solutions of elliptic equations are smooth.** If the principal symbol of
-`P = ∑ i ∈ s, c i a i ∂^(m i)` of order `M`, with the coefficients frozen at any point of `Ω`,
-vanishes at no `ξ ≠ 0`, then every distributional solution of `P T = 0` is a function smooth
-on `Ω`. -/
+/-- *Solutions of elliptic equations are smooth.* If the principal symbol of
+`P = ∑ i ∈ s, c i a i ∂^(m i)` of order {lean}`M`, with the coefficients frozen at any point of
+{lean}`Ω`, vanishes at no $`\xi \ne 0`, then every distributional solution of `P T = 0` is a
+function smooth on {lean}`Ω`. -/
 theorem exists_contDiffOn_eq_ofFun_of_sum_smul_smulLeftCLM_iteratedLineDerivOp_eq_zero
     [MeasurableSpace E] [BorelSpace E] {ι : Type*} (s : Finset ι) (c : ι → ℂ) {a : ι → E → ℝ}
     (ha : ∀ i, ContDiff ℝ ∞ (a i)) {k : ι → ℕ} (m : ∀ i, Fin (k i) → E) {M : ℕ}
@@ -1213,9 +1238,9 @@ theorem exists_contDiffOn_eq_ofFun_of_sum_smul_smulLeftCLM_iteratedLineDerivOp_e
   exists_contDiffOn_eq_ofFun_of_sum_smul_smulLeftCLM_iteratedLineDerivOp_eq_ofFun s c ha m hk hσ
     contDiffOn_const (hT.trans ofFun_zero.symm)
 
-/-- **Solutions of elliptic constant-coefficient equations are smooth.** If the principal symbol
-of `P = ∑ i ∈ s, c i ∂^(m i)` of order `M` vanishes at no `ξ ≠ 0`, then every distributional
-solution of `P T = 0` is a function smooth on `Ω`. -/
+/-- *Solutions of elliptic constant-coefficient equations are smooth.* If the principal symbol of
+`P = ∑ i ∈ s, c i ∂^(m i)` of order {lean}`M` vanishes at no $`\xi \ne 0`, then every distributional
+solution of `P T = 0` is a function smooth on {lean}`Ω`. -/
 theorem exists_contDiffOn_eq_ofFun_of_sum_smul_iteratedLineDerivOp_eq_zero [MeasurableSpace E]
     [BorelSpace E] {ι : Type*} (s : Finset ι) (c : ι → ℂ) {k : ι → ℕ} (m : ∀ i, Fin (k i) → E)
     {M : ℕ} (hk : ∀ i ∈ s, k i ≤ M)
@@ -1226,8 +1251,8 @@ theorem exists_contDiffOn_eq_ofFun_of_sum_smul_iteratedLineDerivOp_eq_zero [Meas
     ← singularSupport_sum_smul_iteratedLineDerivOp_of_forall_ne_zero s c m hk hσ, hT,
     singularSupport_zero]
 
-/-- **Weyl's lemma for distributions.** Every distribution `T` with `Δ T = 0` on `Ω` is a function
-smooth on `Ω`. -/
+/-- *Weyl's lemma for distributions.* Every distribution {lean}`T` with $`\Delta T = 0` on {lean}`Ω`
+is a function smooth on {lean}`Ω`. -/
 theorem exists_contDiffOn_eq_ofFun_of_laplacianCLM_eq_zero [MeasurableSpace E] [BorelSpace E]
     {T : 𝓓'(Ω, ℂ)} (hT : laplacianCLM ℝ E 𝓓'(Ω, ℂ) T = 0) :
     ∃ f : E → ℂ, ContDiffOn ℝ ∞ f Ω ∧ T = ofFun Ω f MeasureTheory.volume ⊤ := by

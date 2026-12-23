@@ -7,19 +7,22 @@ module
 
 public import TauCeti.Analysis.Convex.Polyhedron.Rational.LocallyClosed
 import TauCeti.Logic.Function.Fiber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Piecewise-affine maps with rational linear parts
 
-Finite covers describe maps that agree piecewise with affine maps whose linear parts
-are rational for the specified lattices. The offsets can be arbitrary real vectors.
-For finite branches, the covers use locally closed rational-normal polyhedra, and each
-representative is injective on its own piece. Injectivity on finitely many pieces gives finite
-fibers even on nonclosed domains; see `IsFiniteBranchOn.finite_fiber`.
+Finite covers describe maps that agree piecewise with affine maps whose linear parts are rational
+for the specified lattices. The offsets can be arbitrary real vectors. For finite branches, the
+covers use locally closed rational-normal polyhedra, and each representative is injective on its own
+piece. Injectivity on finitely many pieces gives finite fibers even on nonclosed domains; see
+{forward (full := TauCeti.IsFiniteBranchOn.finite_fiber)}`IsFiniteBranchOn.finite_fiber`.
 
 The predicates and their operations are adapted from
-`Mei/Geometry/Convex/Polyhedron/Rational/SemilinearFamily/Basic.lean`
-at `bf3986029ff4d3eb4025d4067489511b0724374e` (Apache 2.0).
+Mei/Geometry/Convex/Polyhedron/Rational/SemilinearFamily/Basic.lean
+at commit bf3986029ff4d3eb4025d4067489511b0724374e (Apache 2.0).
 -/
 
 public section
@@ -35,17 +38,17 @@ variable {N V N' W N'' X : Type*} [AddCommGroup N] [NormedAddCommGroup V] [Norme
   {h : TauCeti.Toric.IsIntegralLattice i} {h' : TauCeti.Toric.IsIntegralLattice i'}
   {h'' : TauCeti.Toric.IsIntegralLattice i''}
 
-/-- A map `f` on `D` is piecewise affine with rational linear parts: finitely many rational
-semilinear pieces cover `D`, and on each piece `f` is an affine map, with arbitrary real
-offset, whose linear part is rational for the two lattices. -/
+/-- A map {lean}`f` on {lean}`D` is piecewise affine with rational linear parts: finitely many
+rational semilinear pieces cover {lean}`D`, and on each piece {lean}`f` is an affine map, with
+arbitrary real offset, whose linear part is rational for the two lattices. -/
 def IsRationalPiecewiseAffine (h : TauCeti.Toric.IsIntegralLattice i)
     (h' : TauCeti.Toric.IsIntegralLattice i') (D : Set V) (f : D → W) : Prop :=
   ∃ (κ : Type) (_ : Finite κ) (S : κ → Set V) (g : κ → (V →ᵃ[ℝ] W)),
     (⋃ k, S k) = D ∧ ∀ k, IsRationalSemilinear h (S k) ∧
       TauCeti.Toric.IsRationalLinearMap h h' (g k).linear ∧ ∀ x : D, x.val ∈ S k → f x = g k x
 
-/-- A map `f` on `D` is a finite branch: finitely many locally closed rational-normal
-polyhedra cover `D`, and on each of them `f` agrees with an affine map, with rational
+/-- A map {lean}`f` on {lean}`D` is a finite branch: finitely many locally closed rational-normal
+polyhedra cover {lean}`D`, and on each of them {lean}`f` agrees with an affine map, with rational
 linear part, that is injective on the polyhedron. The domain need not be closed. -/
 def IsFiniteBranchOn (h : TauCeti.Toric.IsIntegralLattice i)
     (h' : TauCeti.Toric.IsIntegralLattice i') (D : Set V) (f : D → W) : Prop :=

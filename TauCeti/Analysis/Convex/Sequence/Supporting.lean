@@ -8,14 +8,16 @@ module
 public import TauCeti.Analysis.Convex.Sequence.Envelope
 public import TauCeti.Data.EReal.Operations
 
+set_option doc.verso true
+
 /-!
 # Supporting values of height sequences
 
-The supporting value of a height sequence at slope `σ` is the infimum of its
-heights after subtracting `σ * n`. When finite, it is the greatest real intercept
-of an affine line of slope `σ` below the sequence. Its values lie in `EReal`: the empty
-sequence has supporting value `⊤`, while a tilted sequence unbounded below has
-value `⊥`. Thus supporting values are defined even when no convex envelope exists.
+The supporting value of a height sequence at slope $`\sigma` is the infimum of its
+heights after subtracting $`\sigma \cdot n`. When finite, it is the greatest real intercept
+of an affine line of slope $`\sigma` below the sequence. Its values lie in {name}`EReal`: the empty
+sequence has supporting value {lean}`(⊤ : EReal)`, while a tilted sequence unbounded below has
+value {lean}`(⊥ : EReal)`. Thus supporting values are defined even when no convex envelope exists.
 
 The affine-minorant characterization shows that an admissible sequence and its
 lower convex envelope have identical supporting values. Translation and shear
@@ -24,14 +26,14 @@ supporting values. Convex heights, including infinite heights outside their fini
 domain, are reconstructed as the supremum of their supporting lines. Consequently a convex
 height sequence lies below another sequence exactly when its supporting values do.
 
-The inclusion `WithTop.toEReal` regards heights in `WithTop ℝ` as extended reals
+The inclusion {name}`WithTop.toEReal` regards heights in {lean}`WithTop ℝ` as extended reals
 without installing a new coercion.
 
 ## References
 
-* N. Koblitz, *p-adic Numbers, p-adic Analysis, and Zeta-Functions*, second edition,
+* N. Koblitz, _p-adic Numbers, p-adic Analysis, and Zeta-Functions_, second edition,
   Graduate Texts in Mathematics 58, Springer, 1984, Chapter IV §3.
-* K. S. Kedlaya, [*Newton polygons*](https://kskedlaya.org/18.787/newton-poly.pdf),
+* K. S. Kedlaya, [_Newton polygons_](https://kskedlaya.org/18.787/newton-poly.pdf),
   MIT 18.787, fall 2007, §§1–3. Kedlaya plots coefficient points at negative
   indices; our convention uses positive indices, so the geometric slope has the
   opposite sign.
@@ -41,9 +43,9 @@ public section
 
 namespace TauCeti
 
-/-- The infimum of the tilted heights at slope `σ`. The inclusion `WithTop.toEReal`
-regards a height in `WithTop ℝ` as an extended real, so missing heights contribute
-`⊤` and no individual height contributes `⊥`. -/
+/-- The infimum of the tilted heights at slope {lean}`σ`. The inclusion {name}`WithTop.toEReal`
+regards a height in {lean}`WithTop ℝ` as an extended real, so missing heights contribute
+{lean}`(⊤ : EReal)` and no individual height contributes {lean}`(⊥ : EReal)`. -/
 noncomputable def supportingValue (a : ℕ → WithTop ℝ) (σ : ℝ) : EReal :=
   ⨅ n : ℕ, (a n).toEReal - ((σ * n : ℝ) : EReal)
 
@@ -104,13 +106,13 @@ theorem supportingValue_antitone (a : ℕ → WithTop ℝ) : Antitone (supportin
   exact iInf_mono fun n => EReal.sub_le_sub le_rfl
     (EReal.coe_le_coe (mul_le_mul_of_nonneg_right hστ (Nat.cast_nonneg n)))
 
-/-- The empty point sequence has supporting value `⊤` at every slope. -/
+/-- The empty point sequence has supporting value {lean}`(⊤ : EReal)` at every slope. -/
 @[simp]
 theorem supportingValue_top (σ : ℝ) : supportingValue (⊤ : ℕ → WithTop ℝ) σ = ⊤ := by
   exact iInf_eq_top.mpr fun n => by
     rw [Pi.top_apply, WithTop.toEReal_top, EReal.top_sub_coe]
 
-/-- A supporting value equals `⊤` exactly when the point sequence is empty. -/
+/-- A supporting value equals {lean}`(⊤ : EReal)` exactly when the point sequence is empty. -/
 @[simp]
 theorem supportingValue_eq_top_iff : supportingValue a σ = ⊤ ↔ a = ⊤ := by
   constructor
@@ -125,14 +127,14 @@ theorem supportingValue_eq_top_iff : supportingValue a σ = ⊤ ↔ a = ⊤ := b
   · rintro rfl
     exact supportingValue_top σ
 
-/-- A nonempty sequence has supporting value strictly below `⊤`, even when the
-infimum is `⊥`. -/
+/-- A nonempty sequence has supporting value strictly below {lean}`(⊤ : EReal)`, even when the
+infimum is {lean}`(⊥ : EReal)`. -/
 theorem supportingValue_lt_top_iff :
     supportingValue a σ < ⊤ ↔ ∃ n, a n ≠ ⊤ := by
   rw [lt_top_iff_ne_top, ne_eq, supportingValue_eq_top_iff]
   simp only [funext_iff, Pi.top_apply, not_forall]
 
-/-- A supporting value is not `⊥` exactly when there is a real affine minorant
+/-- A supporting value is not {lean}`(⊥ : EReal)` exactly when there is a real affine minorant
 with the specified slope. -/
 theorem supportingValue_ne_bot_iff :
     supportingValue a σ ≠ ⊥ ↔
@@ -144,7 +146,7 @@ theorem supportingValue_ne_bot_iff :
   · rintro ⟨c, hc⟩
     exact ne_bot_of_le_ne_bot (EReal.coe_ne_bot c) (coe_le_supportingValue_iff.mpr hc)
 
-/-- The value `⊥` means that the tilted heights are unbounded below, equivalently
+/-- The value {lean}`(⊥ : EReal)` means that the tilted heights are unbounded below, equivalently
 that no real affine line of this slope lies below the sequence. -/
 theorem supportingValue_eq_bot_iff :
     supportingValue a σ = ⊥ ↔
@@ -152,7 +154,7 @@ theorem supportingValue_eq_bot_iff :
   rw [← not_iff_not]
   simp only [supportingValue_ne_bot_iff, not_forall, not_exists, not_lt]
 
-/-- Admissibility means that at least one slope has supporting value above `⊥`. -/
+/-- Admissibility means that at least one slope has supporting value above {lean}`(⊥ : EReal)`. -/
 theorem isAdmissible_iff_exists_supportingValue_ne_bot :
     IsAdmissible a ↔ ∃ σ : ℝ, supportingValue a σ ≠ ⊥ := by
   simp only [supportingValue_ne_bot_iff, isAdmissible_iff]

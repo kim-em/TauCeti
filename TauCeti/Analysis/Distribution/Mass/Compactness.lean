@@ -10,6 +10,9 @@ public import TauCeti.Analysis.Distribution.Support
 import Mathlib.Analysis.Normed.Module.HahnBanach
 import TauCeti.Analysis.Normed.Operator.Extend
 import Mathlib.Analysis.Normed.Module.WeakDual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak compactness under a mass bound
@@ -26,15 +29,15 @@ compact dual ball. Extensions are not canonical and no extension is chosen as
 part of the current's data. Closed support constraints and a uniform boundary mass
 bound give closed subsets of this compact set. In particular, a family of closed currents of
 bounded mass has weak cluster points, and they are closed currents of the same mass bound
-(`Distribution.exists_mapClusterPt_of_mass_le_of_comp_extDerivCLM_eq_zero`). No support
+({forward}`Distribution.exists_mapClusterPt_of_mass_le_of_comp_extDerivCLM_eq_zero`). No support
 confinement is needed for test-evaluation compactness: mass may escape to infinity in a weak
 limit. Neither sequential compactness nor preservation of integer multiplicities is asserted here.
 
 ## References
 
-* H. Federer, *Geometric Measure Theory*, §4.1.7 (mass and weak convergence).
-* The formal compactness input is Mathlib's `WeakDual.isCompact_closedBall`;
-  extension uses `exists_extension_norm_eq`.
+* H. Federer, _Geometric Measure Theory_, §4.1.7 (mass and weak convergence).
+* The formal compactness input is Mathlib's {name}`WeakDual.isCompact_closedBall`;
+  extension uses {name}`exists_extension_norm_eq`.
 -/
 
 public section
@@ -80,7 +83,7 @@ theorem mass_le_iff_exists_extension {𝓕 : Type*} [FunLike 𝓕 𝓓^{n}(Ω, F
     simpa only [ofReal_norm, ENNReal.ofReal_coe_nnreal] using ENNReal.ofReal_le_ofReal h
 
 /-- The evaluation functions of real continuous linear functionals with mass at most
-`C` form a compact subset of the product of copies of `ℝ` indexed by test functions.
+{lean}`C` form a compact subset of the product of copies of $`\mathbb{R}` indexed by test functions.
 No support confinement is needed for this weak (test-evaluation) compactness. -/
 theorem isCompact_image_coe_mass_le (C : ℝ≥0) :
     IsCompact ((fun T : 𝓓^{n}(Ω, F) →L[ℝ] ℝ => (T : 𝓓^{n}(Ω, F) → ℝ)) ''
@@ -102,8 +105,8 @@ theorem isCompact_image_coe_mass_le (C : ℝ≥0) :
     exact (mass_le_iff_exists_extension _ C).2 ⟨L.toStrongDual, by simpa using hL, fun _ => rfl⟩
 
 /-- The evaluation functions of real continuous linear functionals with mass at most
-`C` and distributional support in a closed set `K` form a compact set in the product
-topology. The closed set `K` need not be compact. -/
+{lean}`C` and distributional support in a closed set {lean}`K` form a compact set in the product
+topology. The closed set {lean}`K` need not be compact. -/
 theorem isCompact_image_coe_mass_le_dsupport_subset (C : ℝ≥0) {K : Set E}
     (hK : IsClosed K) :
     IsCompact ((fun T : 𝓓^{n}(Ω, F) →L[ℝ] ℝ => (T : 𝓓^{n}(Ω, F) → ℝ)) ''
@@ -125,7 +128,7 @@ theorem isCompact_image_coe_mass_le_dsupport_subset (C : ℝ≥0) {K : Set E}
 /-- Real currents with uniformly bounded mass and boundary mass and a common closed
 support constraint form a weakly compact set of evaluation functions. This does
 not assert integral rectifiability of a limit. In degree zero use
-`isCompact_image_coe_mass_le_dsupport_subset`, since the boundary is zero. -/
+{name}`isCompact_image_coe_mass_le_dsupport_subset`, since the boundary is zero. -/
 theorem isCompact_image_coe_mass_le_comp_extDerivCLM_le_dsupport_subset
     (k : ℕ) (C C' : ℝ≥0) {K : Set E} (hK : IsClosed K) :
     IsCompact ((fun T : 𝓓(Ω, E [⋀^Fin (k + 1)]→L[ℝ] F) →L[ℝ] ℝ =>
@@ -143,9 +146,9 @@ theorem isCompact_image_coe_mass_le_comp_extDerivCLM_le_dsupport_subset
   simpa only [preimage_ofPred_eq, inter_ofPred_eq_sep, mem_ofPred_eq, coe_comp,
     ← and_assoc, and_right_comm] using hcompact
 
-/-- **Weak compactness of mass-bounded closed currents.** The evaluation functions of the real
-`(k + 1)`-currents of mass at most `C` that vanish on exact test forms form a compact set in the
-product topology. -/
+/-- *Weak compactness of mass-bounded closed currents.* The evaluation functions of the real
+$`(k + 1)`-currents of mass at most {lean}`C` that vanish on exact test forms form a compact set in
+the product topology. -/
 theorem isCompact_image_coe_mass_le_comp_extDerivCLM_eq_zero (k : ℕ) (C : ℝ≥0) :
     IsCompact ((fun T : 𝓓(Ω, E [⋀^Fin (k + 1)]→L[ℝ] F) →L[ℝ] ℝ =>
       (T : 𝓓(Ω, E [⋀^Fin (k + 1)]→L[ℝ] F) → ℝ)) ''
@@ -157,9 +160,9 @@ theorem isCompact_image_coe_mass_le_comp_extDerivCLM_eq_zero (k : ℕ) (C : ℝ�
   simp only [mem_ofPred_eq, ENNReal.coe_zero, nonpos_iff_eq_zero, mass_eq_zero_iff,
     subset_univ, and_true, ContinuousLinearMap.ext_iff, funext_iff, zero_apply, Pi.zero_apply]
 
-/-- **Closed weak limits of mass-bounded closed currents.** A weak cluster point, for convergence
-on each test form, of real `(k + 1)`-currents that are eventually closed and of mass at most `C` is
-a closed current of mass at most `C`. -/
+/-- *Closed weak limits of mass-bounded closed currents.* A weak cluster point, for convergence on
+each test form, of real $`(k + 1)`-currents that are eventually closed and of mass at most {lean}`C`
+is a closed current of mass at most {lean}`C`. -/
 theorem exists_mass_le_comp_extDerivCLM_eq_zero_of_mapClusterPt {k : ℕ} {ι : Type*}
     {f : Filter ι} {T : ι → 𝓓(Ω, E [⋀^Fin (k + 1)]→L[ℝ] F) →L[ℝ] ℝ} {C : ℝ≥0}
     (hT : ∀ᶠ i in f, mass (T i) ≤ C)
@@ -172,9 +175,9 @@ theorem exists_mass_le_comp_extDerivCLM_eq_zero_of_mapClusterPt {k : ℕ} {ι : 
       (hT.and hdT |>.mono fun i hi ↦ ⟨T i, hi, rfl⟩)
   exact ⟨T₀, rfl, hT₀, hdT₀⟩
 
-/-- **Weak limits of mass-bounded closed currents.** A family of real `(k + 1)`-currents that are
-eventually closed and of mass at most `C`, along a nontrivial filter, has a weak cluster point, for
-convergence on each test form, which is a closed current of mass at most `C`. -/
+/-- *Weak limits of mass-bounded closed currents.* A family of real $`(k + 1)`-currents that are
+eventually closed and of mass at most {lean}`C`, along a nontrivial filter, has a weak cluster
+point, for convergence on each test form, which is a closed current of mass at most {lean}`C`. -/
 theorem exists_mapClusterPt_of_mass_le_of_comp_extDerivCLM_eq_zero {k : ℕ} {ι : Type*}
     {f : Filter ι} [f.NeBot] {T : ι → 𝓓(Ω, E [⋀^Fin (k + 1)]→L[ℝ] F) →L[ℝ] ℝ} {C : ℝ≥0}
     (hT : ∀ᶠ i in f, mass (T i) ≤ C) (hdT : ∀ᶠ i in f, T i ∘L TestFunction.extDerivCLM = 0) :

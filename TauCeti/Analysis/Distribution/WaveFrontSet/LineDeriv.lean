@@ -9,6 +9,9 @@ public import TauCeti.Analysis.Distribution.WaveFrontSet.Localization
 import TauCeti.Analysis.Distribution.TestFunction.FourierAtom
 import TauCeti.Analysis.Distribution.TestFunction.LineDeriv
 import TauCeti.Analysis.Distribution.TestFunction.PartitionOfUnity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The wave front set under differentiation and differential operators
@@ -16,40 +19,40 @@ import TauCeti.Analysis.Distribution.TestFunction.PartitionOfUnity
 This file proves that the wave front set of a complex distribution does not grow under
 differentiation: `WF(∂_v T) ⊆ WF(T)`, and hence `WF(∂^m T) ⊆ WF(T)` for iterated derivatives.
 
-Combining this with the sum rule `Distribution.waveFrontSet_add_subset` and the smooth
-multiplication rule `Distribution.waveFrontSet_smulLeftCLM_subset`, a differential operator
-`P = ∑ c_α a_α ∂^α` with smooth real coefficients `a_α` and complex constants `c_α`, which covers
-every operator with smooth complex coefficients, satisfies `WF(P T) ⊆ WF(T)`
-(`Distribution.waveFrontSet_sum_smul_smulLeftCLM_iteratedLineDerivOp_subset`). This is the
-microlocality of differential operators, the first case of that of pseudodifferential
-operators.
+Combining this with the sum rule {name}`Distribution.waveFrontSet_add_subset` and the smooth
+multiplication rule {name}`Distribution.waveFrontSet_smulLeftCLM_subset`, a differential operator
+`P = ∑ c_α a_α ∂^α` with smooth real coefficients $`a_{\alpha}` and complex constants $`c_{\alpha}`,
+which covers every operator with smooth complex coefficients, satisfies `WF(P T) ⊆ WF(T)`
+({forward}`Distribution.waveFrontSet_sum_smul_smulLeftCLM_iteratedLineDerivOp_subset`). This is the
+microlocality of differential operators, the first case of that of pseudodifferential operators.
 
-The proof goes through the localized Fourier transform `η ↦ T (φ e_η)`, where
-`e_η x = 𝐞 (-⟪x, η⟫)`. The product rule `TestFunction.lineDerivOp_bilinLeftCLM_fourierAtom` gives
+The proof goes through the localized Fourier transform `η ↦ T (φ e_η)`, where `e_η x = 𝐞 (-⟪x, η⟫)`.
+The product rule {name}`TestFunction.lineDerivOp_bilinLeftCLM_fourierAtom` gives
 
 `(∂_v T) (φ e_η) = 2πi ⟪v, η⟫ T (φ e_η) - T ((∂_v φ) e_η)`
 
-(`Distribution.localFourier_lineDerivOp`), and the polynomial factor `⟪v, η⟫` is absorbed by
-rapid decay of every order.
+({forward}`Distribution.localFourier_lineDerivOp`), and the polynomial factor `⟪v, η⟫` is absorbed
+by rapid decay of every order.
 
 ## Main results
 
-* `Distribution.localFourier_lineDerivOp`: the localized Fourier transform of a derivative.
-* `Distribution.one_add_norm_pow_mul_norm_localFourier_lineDerivOp_le`: its decay estimate.
-* `Distribution.IsMicrolocallySmoothAt.lineDerivOp`,
-  `Distribution.IsMicrolocallySmoothAt.iteratedLineDerivOp`,
-  `Distribution.waveFrontSet_lineDerivOp_subset`,
-  `Distribution.waveFrontSet_iteratedLineDerivOp_subset`: the wave front set of a derivative.
-* `Distribution.waveFrontSet_sum_smul_smulLeftCLM_iteratedLineDerivOp_subset`: differential
+* {forward}`Distribution.localFourier_lineDerivOp`: the localized Fourier transform of a derivative.
+* {forward}`Distribution.one_add_norm_pow_mul_norm_localFourier_lineDerivOp_le`: its decay estimate.
+* {forward}`Distribution.IsMicrolocallySmoothAt.lineDerivOp`,
+  {forward}`Distribution.IsMicrolocallySmoothAt.iteratedLineDerivOp`,
+  {forward}`Distribution.waveFrontSet_lineDerivOp_subset`,
+  {forward}`Distribution.waveFrontSet_iteratedLineDerivOp_subset`: the wave front set of a
+  derivative.
+* {forward}`Distribution.waveFrontSet_sum_smul_smulLeftCLM_iteratedLineDerivOp_subset`: differential
   operators with smooth coefficients do not enlarge the wave front set.
-* `Distribution.waveFrontSet_sum_smul_iteratedLineDerivOp_subset`: the same for constant
+* {forward}`Distribution.waveFrontSet_sum_smul_iteratedLineDerivOp_subset`: the same for constant
   coefficients.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, §8.1.
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI*, Lecture I, §7.
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_, Lecture I, §7.
 -/
 
 public section
@@ -63,7 +66,7 @@ namespace Distribution
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {Ω : Opens E}
 
-/-- **The localized Fourier transform of a derivative.** By the product rule
+/-- *The localized Fourier transform of a derivative.* By the product rule
 `∂_v (φ e_η) = (∂_v φ) e_η - 2πi ⟪v, η⟫ φ e_η`,
 
 `(∂_v T) (φ e_η) = 2πi ⟪v, η⟫ T (φ e_η) - T ((∂_v φ) e_η)`. -/
@@ -76,8 +79,8 @@ theorem localFourier_lineDerivOp (T : 𝓓'(Ω, ℂ)) (v : E) (φ : 𝓓(Ω, ℂ
   ring
 
 /-- The factor `2πi ⟪v, η⟫` of the localized Fourier transform of a derivative `∂_v T`
-(`Distribution.localFourier_lineDerivOp`) is bounded by `2π ‖v‖ (1 + ‖η‖)`, so it costs one order
-of decay. -/
+({name}`Distribution.localFourier_lineDerivOp`) is bounded by $`2\pi \|v\| (1 + \|\eta\|)`, so it
+costs one order of decay. -/
 theorem _root_.TauCeti.norm_two_pi_I_mul_inner_le (v η : E) :
     ‖(2 * π * I * ⟪v, η⟫ : ℂ)‖ ≤ 2 * π * ‖v‖ * (1 + ‖η‖) := by
   calc ‖(2 * π * I * ⟪v, η⟫ : ℂ)‖ = 2 * π * |⟪v, η⟫| := by
@@ -88,11 +91,11 @@ theorem _root_.TauCeti.norm_two_pi_I_mul_inner_le (v η : E) :
           (mul_le_mul_of_nonneg_left (le_add_of_nonneg_left zero_le_one) (norm_nonneg v))
     _ = 2 * π * ‖v‖ * (1 + ‖η‖) := by ring
 
-/-- **The decay estimate for the localized Fourier transform of a derivative.** By
-`Distribution.localFourier_lineDerivOp`, the factor `2πi ⟪v, η⟫` costs one order of decay:
+/-- *The decay estimate for the localized Fourier transform of a derivative.* By
+{name}`Distribution.localFourier_lineDerivOp`, the factor `2πi ⟪v, η⟫` costs one order of decay:
 
-`(1 + ‖η‖)^N ‖(∂_v T) (φ e_η)‖ ≤
-  2π ‖v‖ (1 + ‖η‖)^(N+1) ‖T (φ e_η)‖ + (1 + ‖η‖)^N ‖T ((∂_v φ) e_η)‖`. -/
+`(1 + ‖η‖)^N ‖(∂_v T) (φ e_η)‖ ≤ 2π ‖v‖ (1 + ‖η‖)^(N+1) ‖T (φ e_η)‖ + (1 + ‖η‖)^N ‖T ((∂_v φ) e_η)‖`.
+-/
 theorem one_add_norm_pow_mul_norm_localFourier_lineDerivOp_le (T : 𝓓'(Ω, ℂ)) (v : E)
     (φ : 𝓓(Ω, ℂ)) (N : ℕ) (η : E) :
     (1 + ‖η‖) ^ N * ‖(∂_{v} T).localFourier φ η‖ ≤
@@ -117,7 +120,7 @@ variable [FiniteDimensional ℝ E] {T : 𝓓'(Ω, ℂ)} {x ξ : E}
 
 /-! ### Differentiation -/
 
-/-- A derivative `∂_v T` of a distribution microlocally smooth at `(x, ξ)` is microlocally smooth
+/-- A derivative `∂_v T` of a distribution microlocally smooth at $`(x, \xi)` is microlocally smooth
 there. -/
 theorem IsMicrolocallySmoothAt.lineDerivOp (hT : T.IsMicrolocallySmoothAt x ξ) (v : E) :
     (∂_{v} T).IsMicrolocallySmoothAt x ξ := by
@@ -135,7 +138,7 @@ theorem IsMicrolocallySmoothAt.lineDerivOp (hT : T.IsMicrolocallySmoothAt x ξ) 
   gcongr
   exacts [hC₁ η hη, hC₂ η hη]
 
-/-- An iterated derivative `∂^{m} T` of a distribution microlocally smooth at `(x, ξ)` is
+/-- An iterated derivative {lean}`∂^{m} T` of a distribution microlocally smooth at $`(x, \xi)` is
 microlocally smooth there. -/
 theorem IsMicrolocallySmoothAt.iteratedLineDerivOp (hT : T.IsMicrolocallySmoothAt x ξ) {n : ℕ}
     (m : Fin n → E) : (∂^{m} T).IsMicrolocallySmoothAt x ξ := by
@@ -145,14 +148,14 @@ theorem IsMicrolocallySmoothAt.iteratedLineDerivOp (hT : T.IsMicrolocallySmoothA
     rw [iteratedLineDerivOp_succ_left]
     exact (ih _).lineDerivOp _
 
-/-- **The wave front set of a derivative** lies in the wave front set of the distribution. -/
+/-- *The wave front set of a derivative* lies in the wave front set of the distribution. -/
 theorem waveFrontSet_lineDerivOp_subset (T : 𝓓'(Ω, ℂ)) (v : E) :
     (∂_{v} T).waveFrontSet ⊆ T.waveFrontSet := by
   rintro ⟨x, ξ⟩ hp
   obtain ⟨hx, hξ, hvT⟩ := mem_waveFrontSet_iff.1 hp
   exact mem_waveFrontSet_iff.2 ⟨hx, hξ, fun hT ↦ hvT (hT.lineDerivOp v)⟩
 
-/-- The wave front set of an iterated derivative `∂^m T` lies in the wave front set of `T`. -/
+/-- The wave front set of an iterated derivative `∂^m T` lies in the wave front set of {lean}`T`. -/
 theorem waveFrontSet_iteratedLineDerivOp_subset (T : 𝓓'(Ω, ℂ)) {n : ℕ} (m : Fin n → E) :
     (∂^{m} T).waveFrontSet ⊆ T.waveFrontSet := by
   induction n with
@@ -161,7 +164,7 @@ theorem waveFrontSet_iteratedLineDerivOp_subset (T : 𝓓'(Ω, ℂ)) {n : ℕ} (
     rw [iteratedLineDerivOp_succ_left]
     exact (waveFrontSet_lineDerivOp_subset _ _).trans (ih _)
 
-/-- **Differential operators do not enlarge the wave front set** (Hörmander I, §8.1). For
+/-- *Differential operators do not enlarge the wave front set* (Hörmander I, §8.1). For
 finitely many smooth real coefficients `a i`, complex constants `c i` and iterated directions
 `m i`, the operator `P T = ∑ i ∈ s, c i • a i ∂^(m i) T` satisfies `WF(P T) ⊆ WF(T)`. Writing a
 smooth complex coefficient as `u + i v`, this covers every linear differential operator with
@@ -174,7 +177,7 @@ theorem waveFrontSet_sum_smul_smulLeftCLM_iteratedLineDerivOp_subset {ι : Type*
     (waveFrontSet_smul_subset _ _).trans <| (waveFrontSet_smulLeftCLM_subset _ (ha i)).trans <|
       inter_subset_left.trans (waveFrontSet_iteratedLineDerivOp_subset T (m i))
 
-/-- **Constant-coefficient differential operators do not enlarge the wave front set**: for
+/-- *Constant-coefficient differential operators do not enlarge the wave front set*: for
 `P T = ∑ i ∈ s, c i • ∂^(m i) T`, `WF(P T) ⊆ WF(T)`. -/
 theorem waveFrontSet_sum_smul_iteratedLineDerivOp_subset {ι : Type*} (s : Finset ι)
     (c : ι → ℂ) {k : ι → ℕ} (m : ∀ i, Fin (k i) → E) (T : 𝓓'(Ω, ℂ)) :

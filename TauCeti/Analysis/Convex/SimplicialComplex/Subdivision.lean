@@ -10,73 +10,78 @@ public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import TauCeti.Analysis.Convex.SimplicialComplex.Glue
 import TauCeti.Analysis.Convex.Intrinsic
 import TauCeti.Analysis.Convex.SimplicialComplex.Cone
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simplicial subdivision of a family of compact convex cells
 
-Let `(P i)` be a locally finite family of nonempty compact convex sets (*cells*) in a
+Let $`(P(i))` be a locally finite family of nonempty compact convex sets (_cells_) in a
 finite-dimensional real normed space, with pairwise disjoint intrinsic interiors, such that the
 intrinsic frontier of each cell is covered by the other cells contained in it. For instance, the
 cells may be compact convex polytopes, each proper face of which is a finite union of
 lower-dimensional cells of the family. Such a family has a simplicial subdivision: a geometric
-simplicial complex `K` with `|K| = ⋃ i, P i` in which every cell is triangulated by finitely many
-simplices of `K` and every simplex of `K` lies in a cell
-(`Geometry.SimplicialComplex.exists_subdivision`). The complex is locally finite, by the
-criterion `Geometry.SimplicialComplex.locallyFinite_convexHull_of_finite_restrict`.
+simplicial complex $`K` with $`|K| = \bigcup i, P i` in which every cell is triangulated by finitely
+many simplices of $`K` and every simplex of $`K` lies in a cell
+({forward}`Geometry.SimplicialComplex.exists_subdivision`). The complex is locally finite, by the
+criterion {name}`Geometry.SimplicialComplex.locallyFinite_convexHull_of_finite_restrict`.
 
-The subdivision may be required to use a prescribed point `p i` of the intrinsic interior of each
-cell `P i` as a vertex: every simplex of `K` then lies in a cell `P i` and has `p i` as a vertex.
-Taking the cells to be the simplices of a simplicial complex and `p` their centroids subdivides
-the complex from the centroids of its simplices, as in the barycentric subdivision.
+The subdivision may be required to use a prescribed point $`p(i)` of the intrinsic interior of each
+cell $`P(i)` as a vertex: every simplex of $`K` then lies in a cell $`P(i)` and has $`p(i)` as a
+vertex. Taking the cells to be the simplices of a simplicial complex and $`p` their centroids
+subdivides the complex from the centroids of its simplices, as in the barycentric subdivision.
 
-The file also defines the subdivision relation between complexes: `K'` is a subdivision of `K`
-(`Geometry.SimplicialComplex.IsSubdivision K' K`) when both have the same underlying space and
-every simplex of `K'` lies in a simplex of `K`. It is reflexive and transitive.
+The file also defines the subdivision relation between complexes: $`K'` is a subdivision of $`K`
+({forward}`Geometry.SimplicialComplex.IsSubdivision` $`K'` $`K`) when both have the same underlying
+space and every simplex of $`K'` lies in a simplex of $`K`. It is reflexive and transitive.
 
-The construction retains a prescribed triangulation `L` of part of the frontiers of the cells
-(`Geometry.SimplicialComplex.exists_subdivision_extending`): it suffices that `L` meets every cell
-in a finite subcomplex, avoids the intrinsic interiors of the cells, and covers whatever part of
-the frontier of a cell the smaller cells do not. The resulting `K` contains `L` and adds no
-simplex with all its vertices in `|L|`.
+The construction retains a prescribed triangulation $`L` of part of the frontiers of the cells
+({forward}`Geometry.SimplicialComplex.exists_subdivision_extending`): it suffices that $`L` meets
+every cell in a finite subcomplex, avoids the intrinsic interiors of the cells, and covers whatever
+part of the frontier of a cell the smaller cells do not. The resulting $`K` contains $`L` and adds
+no simplex with all its vertices in $`|L|`.
 
-The proof is by induction on the dimension of the cells. A cell contained in the frontier of
-another one has strictly smaller dimension
-(`TauCeti.finrank_vectorSpan_lt_of_disjoint_intrinsicInterior`).
-Once the cells of dimension `< n` are triangulated, the frontier of each `n`-dimensional cell is a
-subcomplex, and each such cell is triangulated by coning its frontier to its prescribed point.
-These cones are glued to the complex built so far
-(`Geometry.SimplicialComplex.exists_extension_of_intrinsicFrontier_subset_space`); two distinct
-`n`-dimensional cells meet only inside `|L|` and smaller cells, so the cones meet properly.
+The proof is by induction on the dimension of the cells. A cell contained in the frontier of another
+one has strictly smaller dimension
+({name}`TauCeti.finrank_vectorSpan_lt_of_disjoint_intrinsicInterior`). Once the cells of dimension
+$`< n` are triangulated, the frontier of each $`n`-dimensional cell is a subcomplex, and each such
+cell is triangulated by coning its frontier to its prescribed point. These cones are glued to the
+complex built so far
+({forward}`Geometry.SimplicialComplex.exists_extension_of_intrinsicFrontier_subset_space`); two
+distinct $`n`-dimensional cells meet only inside $`|L|` and smaller cells, so the cones meet
+properly.
 
-The hypotheses imply that two cells meet in a union of points of `|L|` and of cells contained in
-both of them (`TauCeti.mem_intrinsicInterior_or_of_mem`); for two distinct cells of the same
+The hypotheses imply that two cells meet in a union of points of $`|L|` and of cells contained in
+both of them ({name}`TauCeti.mem_intrinsicInterior_or_of_mem`); for two distinct cells of the same
 dimension these common cells are smaller. So this need not be assumed.
 
 ## Main definitions
 
-* `Geometry.SimplicialComplex.IsSubdivision K' K`: `K'` is a subdivision of `K`, with the same
-  underlying space and each simplex of `K'` lying in a simplex of `K`.
+* {forward}`Geometry.SimplicialComplex.IsSubdivision` $`K'` $`K`: $`K'` is a subdivision of $`K`,
+  with the same underlying space and each simplex of $`K'` lying in a simplex of $`K`.
 
 ## Main results
 
-* `Geometry.SimplicialComplex.simplexwise_affine_of_convexHull_subset`: affineness on each simplex
-  passes to complexes whose simplices lie in the original simplices.
-* `Geometry.SimplicialComplex.exists_extension_of_intrinsicFrontier_subset_space`: a complex `L`
-  extends over a family of compact convex cells attached to `L` along subcomplexes covering their
-  intrinsic frontiers, by coning each cell to a prescribed point.
-* `Geometry.SimplicialComplex.isSubdivision_of_cells`: a complex whose faces lie in finitely many
-  convex cells covering `K`, each inside a simplex of `K`, is a finite subdivision of `K`.
-* `Geometry.SimplicialComplex.exists_subdivision_extending`: the relative subdivision of a family
-  of compact convex cells, extending a prescribed triangulation `L`.
-* `Geometry.SimplicialComplex.exists_subdivision`: a locally finite simplicial subdivision of a
-  locally finite family of compact convex cells.
+* {forward}`Geometry.SimplicialComplex.simplexwise_affine_of_convexHull_subset`: affineness on each
+  simplex passes to complexes whose simplices lie in the original simplices.
+* {forward}`Geometry.SimplicialComplex.exists_extension_of_intrinsicFrontier_subset_space`: a
+  complex $`L` extends over a family of compact convex cells attached to $`L` along subcomplexes
+  covering their intrinsic frontiers, by coning each cell to a prescribed point.
+* {forward}`Geometry.SimplicialComplex.isSubdivision_of_cells`: a complex whose faces lie in
+  finitely many convex cells covering $`K`, each inside a simplex of $`K`, is a finite subdivision
+  of $`K`.
+* {forward}`Geometry.SimplicialComplex.exists_subdivision_extending`: the relative subdivision of a
+  family of compact convex cells, extending a prescribed triangulation $`L`.
+* {forward}`Geometry.SimplicialComplex.exists_subdivision`: a locally finite simplicial subdivision
+  of a locally finite family of compact convex cells.
 
 ## References
 
-* S. Łojasiewicz, *Triangulation of semi-analytic sets*, Ann. Scuola Norm. Sup. Pisa (3) 18
+* S. Łojasiewicz, _Triangulation of semi-analytic sets_, Ann. Scuola Norm. Sup. Pisa (3) 18
   (1964), 449–474 (the simplicial subdivision of the rectilinear cells in the proof of the
   triangulation theorem).
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Springer (1972),
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Springer (1972),
   Chapter 2 (cell complexes and their simplicial subdivisions).
 -/
 
@@ -91,8 +96,8 @@ section IsSubdivision
 variable {𝕜 E : Type*} [Ring 𝕜] [PartialOrder 𝕜] [AddCommGroup E] [Module 𝕜 E]
   {K K' K'' : SimplicialComplex 𝕜 E}
 
-/-- A geometric simplicial complex `K'` is a **subdivision** of `K` when both have the same
-underlying space and every simplex of `K'` lies in a simplex of `K`. -/
+/-- A geometric simplicial complex {lean}`K'` is a *subdivision* of {lean}`K` when both have the
+same underlying space and every simplex of {lean}`K'` lies in a simplex of {lean}`K`. -/
 structure IsSubdivision (K' K : SimplicialComplex 𝕜 E) : Prop where
   /-- The two complexes have the same underlying space. -/
   space_eq : K'.space = K.space
@@ -105,7 +110,7 @@ structure IsSubdivision (K' K : SimplicialComplex 𝕜 E) : Prop where
 theorem IsSubdivision.refl (K : SimplicialComplex 𝕜 E) : K.IsSubdivision K :=
   ⟨rfl, fun s hs => ⟨s, hs, subset_rfl⟩⟩
 
-/-- A subdivision of a subdivision of `K` is a subdivision of `K`. -/
+/-- A subdivision of a subdivision of {lean}`K` is a subdivision of {lean}`K`. -/
 theorem IsSubdivision.trans (h' : K''.IsSubdivision K') (h : K'.IsSubdivision K) :
     K''.IsSubdivision K := by
   refine ⟨h'.space_eq.trans h.space_eq, fun s hs => ?_⟩
@@ -113,8 +118,8 @@ theorem IsSubdivision.trans (h' : K''.IsSubdivision K') (h : K'.IsSubdivision K)
   obtain ⟨u, hu, htu⟩ := h.exists_convexHull_subset ht
   exact ⟨u, hu, hst.trans htu⟩
 
-/-- A map affine on each face of `K` is affine on each face of a complex whose simplices lie in
-simplices of `K`. -/
+/-- A map affine on each face of {lean}`K` is affine on each face of a complex whose simplices lie
+in simplices of {lean}`K`. -/
 theorem simplexwise_affine_of_convexHull_subset {F : Type*} [AddCommGroup F] [Module 𝕜 F]
     {f : E → F}
     (h : ∀ ⦃s⦄, s ∈ K'.faces → ∃ t ∈ K.faces,
@@ -124,11 +129,11 @@ theorem simplexwise_affine_of_convexHull_subset {F : Type*} [AddCommGroup F] [Mo
   obtain ⟨t, ht, hst⟩ := h hs
   exact (haff t ht).imp fun _ hg => hg.mono hst
 
-/-- **A complex whose faces lie in finitely many convex cells subdivides the covered complex.**
-Let finitely many convex cells `P p`, each inside a simplex `σ p` of `K`, cover `K`, and let a
-complex `M` with space the union of the cells have finitely many faces on each cell, each face
-inside a cell. Then `M` is a finite subdivision of `K`, and the convex hull of each face of `M`
-lies in a cell. -/
+/-- *A complex whose faces lie in finitely many convex cells subdivides the covered complex.* Let
+finitely many convex cells $`P(p)`, each inside a simplex $`\sigma p` of {lean}`K`, cover {lean}`K`,
+and let a complex {lean}`M` with space the union of the cells have finitely many faces on each cell,
+each face inside a cell. Then {lean}`M` is a finite subdivision of {lean}`K`, and the convex hull of
+each face of {lean}`M` lies in a cell. -/
 theorem isSubdivision_of_cells {J : Type*} [Finite J] {P : J → Set E}
     {σ : J → Finset E} {M : SimplicialComplex 𝕜 E} (hσ : ∀ p, σ p ∈ K.faces)
     (hPσ : ∀ p, P p ⊆ convexHull 𝕜 (σ p : Set E)) (hPv : ∀ p, Convex 𝕜 (P p))
@@ -158,14 +163,14 @@ end IsSubdivision
 variable {E ι J : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
 omit [FiniteDimensional ℝ E] in
-/-- **Attaching compact convex cells to a simplicial complex.** Let `C j` be compact convex sets
-with prescribed points `p j` of their intrinsic interiors, whose intrinsic interiors avoid `|L|`,
-each meeting `L` in a subcomplex covering its intrinsic frontier, and any two of which meet only
-inside `|L|`. Then `L` extends to a complex `K` with `|K| = |L| ∪ ⋃ j, C j`. Every simplex of `K`
-is a simplex of `L` or lies in a single `C j` and has `p j` as a vertex; each `C j` is
-triangulated by the simplices of `K` it contains, finitely many when `L` has finitely many
-simplices in `C j`; and `K` has the same simplices as `L` with all their vertices in any set
-avoiding the intrinsic interiors of the cells. -/
+/-- *Attaching compact convex cells to a simplicial complex.* Let $`C(j)` be compact convex sets
+with prescribed points $`p(j)` of their intrinsic interiors, whose intrinsic interiors avoid $`|L|`,
+each meeting {lean}`L` in a subcomplex covering its intrinsic frontier, and any two of which meet
+only inside $`|L|`. Then {lean}`L` extends to a complex $`K` with $`|K| = |L| \cup \bigcup j, C j`.
+Every simplex of $`K` is a simplex of {lean}`L` or lies in a single $`C(j)` and has $`p(j)` as a
+vertex; each $`C(j)` is triangulated by the simplices of $`K` it contains, finitely many when
+{lean}`L` has finitely many simplices in $`C(j)`; and $`K` has the same simplices as {lean}`L` with
+all their vertices in any set avoiding the intrinsic interiors of the cells. -/
 theorem exists_extension_of_intrinsicFrontier_subset_space (L : SimplicialComplex ℝ E)
     (C : J → Set E) (hCc : ∀ j, IsCompact (C j)) (hCv : ∀ j, Convex ℝ (C j))
     (p : J → E) (hp : ∀ j, p j ∈ intrinsicInterior ℝ (C j))
@@ -233,8 +238,8 @@ section Cells
 
 variable {P : ι → Set E}
 
-/-- The inductive step of `exists_subdivision_extending`: a subdivision of the cells of
-dimension `< n` extends to one of the cells of dimension `≤ n`. -/
+/-- The inductive step of {forward}`exists_subdivision_extending`: a subdivision of the cells of
+dimension $`< n` extends to one of the cells of dimension $`\le n`. -/
 private theorem exists_subdivision_lt_succ {L K : SimplicialComplex ℝ E}
     (hPc : ∀ i, IsCompact (P i)) (hPv : ∀ i, Convex ℝ (P i)) {p : ι → E}
     (hp : ∀ i, p i ∈ intrinsicInterior ℝ (P i))
@@ -311,14 +316,16 @@ private theorem exists_subdivision_lt_succ {L K : SimplicialComplex ℝ E}
 
 end Cells
 
-/-- **Relative simplicial subdivision of a family of compact convex cells.** Let `P i` be a
-locally finite family of compact convex sets with pairwise disjoint intrinsic interiors, with
-prescribed points `p i` of their intrinsic interiors, and let `L` be a simplicial complex meeting
-every cell in a finite subcomplex and avoiding the intrinsic interiors of all cells. Suppose the
-intrinsic frontier of each cell is covered by `|L|` and the other cells contained in it. Then
-there is a simplicial complex `K` with `|K| = |L| ∪ ⋃ i, P i` which contains `L`, has no other
-simplex with all its vertices in `|L|`, triangulates every cell by finitely many of its simplices,
-and each of whose simplices outside `L` lies in a single cell `P i` and has `p i` as a vertex. -/
+/-- *Relative simplicial subdivision of a family of compact convex cells.* Let $`P(i)` be a locally
+finite family of compact convex sets with pairwise disjoint intrinsic interiors, with prescribed
+points $`p(i)` of their intrinsic interiors, and let {lean}`L` be a simplicial complex meeting every
+cell in a finite subcomplex and avoiding the intrinsic interiors of all cells. Suppose the intrinsic
+frontier of each cell is covered by $`|L|` and the other cells contained in it. Then there is a
+simplicial complex $`K` with $`|K| = |L| \cup \bigcup i, P i` which contains {lean}`L`, has no other
+simplex with all its vertices in $`|L|`, triangulates every cell by finitely many of its simplices,
+and each of whose simplices outside {lean}`L` lies in a single cell $`P(i)` and has $`p(i)` as a
+vertex.
+-/
 theorem exists_subdivision_extending (L : SimplicialComplex ℝ E) (P : ι → Set E)
     (hPc : ∀ i, IsCompact (P i)) (hPv : ∀ i, Convex ℝ (P i)) (p : ι → E)
     (hp : ∀ i, p i ∈ intrinsicInterior ℝ (P i))
@@ -355,13 +362,13 @@ theorem exists_subdivision_extending (L : SimplicialComplex ℝ E) (P : ι → S
   rw [hKs]
   simp only [hδE, iUnion_true]
 
-/-- **Simplicial subdivision of a family of compact convex cells.** Let `P i` be a locally finite
+/-- *Simplicial subdivision of a family of compact convex cells.* Let $`P(i)` be a locally finite
 family of compact convex sets with pairwise disjoint intrinsic interiors, such that the intrinsic
 frontier of each cell is covered by the other cells contained in it; for instance, compact convex
-polytopes each proper face of which is a union of lower-dimensional cells of the family. Let `p i`
-be a point of the intrinsic interior of `P i`. Then there is a locally finite simplicial complex
-`K` with `|K| = ⋃ i, P i` which triangulates every cell by finitely many of its simplices, and each
-simplex of which lies in a single cell `P i` and has `p i` as a vertex. -/
+polytopes each proper face of which is a union of lower-dimensional cells of the family. Let $`p(i)`
+be a point of the intrinsic interior of $`P(i)`. Then there is a locally finite simplicial complex
+$`K` with $`|K| = \bigcup i, P i` which triangulates every cell by finitely many of its simplices,
+and each simplex of which lies in a single cell $`P(i)` and has $`p(i)` as a vertex. -/
 theorem exists_subdivision (P : ι → Set E) (hPc : ∀ i, IsCompact (P i))
     (hPv : ∀ i, Convex ℝ (P i)) (p : ι → E) (hp : ∀ i, p i ∈ intrinsicInterior ℝ (P i))
     (hPlf : LocallyFinite P)

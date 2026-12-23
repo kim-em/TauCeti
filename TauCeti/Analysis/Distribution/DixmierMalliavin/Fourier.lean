@@ -8,18 +8,20 @@ module
 public import Mathlib.Analysis.Fourier.FourierTransformDeriv
 public import TauCeti.Analysis.Distribution.DixmierMalliavin.ReciprocalProduct
 
+set_option doc.verso true
+
 /-!
 # Smooth inverse Fourier transform of the reciprocal quadratic product
 
 The polynomial moment bounds give smoothness of the inverse Fourier transform of
-`reciprocalQuadraticProduct`.
+{name}`TauCeti.DixmierMalliavin.reciprocalQuadraticProduct`.
 
 ## References
 
 * J. Dixmier and P. Malliavin, *Factorisations de fonctions et de vecteurs indéfiniment
   différentiables*, Bull. Sci. Math. (2) 102 (1978), 307–330, §2.2 and Lemma 2.5.
-* [English translation, *Factorizations of infinitely differentiable functions and smooth
-  vectors*](https://faculty.gvsu.edu/alayontf/notes/dixmier_malliavin.pdf), §2.2 and Lemma 2.5.
+* [English translation, _Factorizations of infinitely differentiable functions and smooth
+  vectors_](https://faculty.gvsu.edu/alayontf/notes/dixmier_malliavin.pdf), §2.2 and Lemma 2.5.
 -/
 
 open scoped ContDiff FourierTransform Real

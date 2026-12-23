@@ -9,45 +9,53 @@ public import TauCeti.Analysis.Distribution.TemperedDistribution.Cutoff
 import TauCeti.Analysis.Distribution.Support
 import TauCeti.Analysis.Distribution.TestFunction.LineDeriv
 import TauCeti.Analysis.Distribution.TestFunction.PartitionOfUnity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactly supported distributions as tempered distributions
 
-Let `T : 𝓓'(Ω, ℂ)` be a complex distribution whose support is a compact subset of the open set
-`Ω`. For a complex test function `χ` on `Ω` equal to one on a neighbourhood of the support of `T`,
-the tempered distribution `Distribution.cutoffTempered T χ : f ↦ T (χ f)` does not depend on `χ`
-(`Distribution.cutoffTempered_congr`). This file names it without reference to a cutoff:
-`Distribution.toTemperedDistribution T` is the **tempered extension** of `T`, and
-`Distribution.toTemperedDistribution_eq_cutoffTempered` evaluates it with any such cutoff.
+Let $`T : \mathcal{D}'(\Omega, \mathbb{C})` be a complex distribution whose support is a compact
+subset of the open set $`\Omega`. For a complex test function $`\chi` on $`\Omega` equal to one on a
+neighbourhood of the support of $`T`, the tempered distribution
+{name}`Distribution.cutoffTempered` $`T` $`\chi`, which sends $`f` to $`T(\chi f)`, does not depend
+on $`\chi`
+({name}`Distribution.cutoffTempered_congr`). This file names it without reference to a cutoff:
+{forward}`Distribution.toTemperedDistribution` $`T` is the *tempered extension* of $`T`, and
+{forward}`Distribution.toTemperedDistribution_eq_cutoffTempered` evaluates it with any such cutoff.
 
-The tempered extension restricts to `T` on `Ω`
-(`Distribution.toDistribution_toTemperedDistribution`) and vanishes on Schwartz functions
-vanishing near the support of `T` (`Distribution.toTemperedDistribution_apply_eq_zero`), and it
-is the only tempered distribution with these two properties
-(`Distribution.eq_toTemperedDistribution`). On the whole space it is the unique tempered
-distribution restricting to `T`
-(`Distribution.toTemperedDistribution_eq_iff_toDistribution_top_eq`). The extension is linear on
-distributions with compact support in `Ω`, and commutes with derivatives.
+The tempered extension restricts to $`T` on $`\Omega`
+({forward}`Distribution.toDistribution_toTemperedDistribution`) and vanishes on Schwartz functions
+vanishing near the support of $`T` ({forward}`Distribution.toTemperedDistribution_apply_eq_zero`),
+and it is the only tempered distribution with these two properties
+({forward}`Distribution.eq_toTemperedDistribution`). On the whole space it is the unique tempered
+distribution restricting to $`T`
+({forward}`Distribution.toTemperedDistribution_eq_iff_toDistribution_top_eq`). The extension is
+linear on distributions with compact support in $`\Omega`, and commutes with derivatives.
 
 ## Main declarations
 
-* `Distribution.toTemperedDistribution`: the tempered extension of a compactly supported
+* {forward}`Distribution.toTemperedDistribution`: the tempered extension of a compactly supported
   distribution.
-* `Distribution.toTemperedDistribution_eq_cutoffTempered`: independence of the cutoff.
-* `Distribution.toTemperedDistribution_apply_eq_of_eventuallyEq`,
-  `Distribution.toTemperedDistribution_apply_eq_zero`: the extension only sees the germ of a
-  Schwartz function along the support of `T`.
-* `Distribution.toDistribution_toTemperedDistribution`: the extension restricts to `T`.
-* `Distribution.eq_toTemperedDistribution`,
-  `Distribution.toTemperedDistribution_eq_iff_toDistribution_top_eq`: uniqueness.
-* `Distribution.toTemperedDistribution_zero`, `Distribution.toTemperedDistribution_add`,
-  `Distribution.toTemperedDistribution_smul`, `Distribution.toTemperedDistribution_neg`,
-  `Distribution.toTemperedDistribution_sub`, `Distribution.toTemperedDistribution_lineDerivOp`:
-  linearity of the tempered extension and compatibility with derivatives.
+* {forward}`Distribution.toTemperedDistribution_eq_cutoffTempered`: independence of the cutoff.
+* {forward}`Distribution.toTemperedDistribution_apply_eq_of_eventuallyEq`,
+  {forward}`Distribution.toTemperedDistribution_apply_eq_zero`: the extension only sees the germ of
+  a Schwartz function along the support of $`T`.
+* {forward}`Distribution.toDistribution_toTemperedDistribution`: the extension restricts to $`T`.
+* {forward}`Distribution.eq_toTemperedDistribution`,
+  {forward}`Distribution.toTemperedDistribution_eq_iff_toDistribution_top_eq`: uniqueness.
+* {forward}`Distribution.toTemperedDistribution_zero`,
+  {forward}`Distribution.toTemperedDistribution_add`,
+  {forward}`Distribution.toTemperedDistribution_smul`,
+  {forward}`Distribution.toTemperedDistribution_neg`,
+  {forward}`Distribution.toTemperedDistribution_sub`,
+  {forward}`Distribution.toTemperedDistribution_lineDerivOp`: linearity of the tempered extension
+  and compatibility with derivatives.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, §2.3 and §7.1.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, §2.3 and §7.1.
 -/
 
 public section
@@ -62,33 +70,34 @@ namespace Distribution
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {Ω : Opens E}
 
 open Classical in
-/-- The **tempered extension** of a complex distribution `T` with compact support in `Ω`: the
-tempered distribution `χ T : f ↦ T (χ f)` of `Distribution.cutoffTempered`, for a test function
-`χ` equal to one on a neighbourhood of the support of `T`. It does not depend on `χ`
-(`Distribution.toTemperedDistribution_eq_cutoffTempered`), and it restricts to `T` on `Ω`
-(`Distribution.toDistribution_toTemperedDistribution`). It is zero if no such `χ` exists
-(`Distribution.toTemperedDistribution_of_not_exists`), which does not happen when `E` is
-finite-dimensional and the support is a compact subset of `Ω`. -/
+/-- The *tempered extension* of a complex distribution {lean}`T` with compact support in {lean}`Ω`:
+the tempered distribution $`\chi T : f \mapsto T(\chi f)` of {name}`Distribution.cutoffTempered`,
+for a test function $`\chi` equal to one on a neighbourhood of the support of {lean}`T`. It does not
+depend on $`\chi` ({forward}`Distribution.toTemperedDistribution_eq_cutoffTempered`), and it
+restricts to {lean}`T` on {lean}`Ω` ({forward}`Distribution.toDistribution_toTemperedDistribution`).
+It is zero if no such $`\chi` exists ({forward}`Distribution.toTemperedDistribution_of_not_exists`),
+which does not happen when {lean}`E` is finite-dimensional and the support is a compact subset of
+{lean}`Ω`. -/
 def toTemperedDistribution (T : 𝓓'(Ω, ℂ)) : 𝓢'(E, ℂ) :=
   if h : ∃ χ : 𝓓(Ω, ℂ), ∀ᶠ x in 𝓝ˢ (dsupport T), χ x = 1 then T.cutoffTempered h.choose else 0
 
-/-- **Independence of the cutoff.** The tempered extension of `T` is `χ T` for every test function
-`χ` equal to one on a neighbourhood of the support of `T`. -/
+/-- *Independence of the cutoff.* The tempered extension of {lean}`T` is $`\chi T` for every test
+function {lean}`χ` equal to one on a neighbourhood of the support of {lean}`T`. -/
 theorem toTemperedDistribution_eq_cutoffTempered (T : 𝓓'(Ω, ℂ)) {χ : 𝓓(Ω, ℂ)}
     (hχ : ∀ᶠ x in 𝓝ˢ (dsupport T), χ x = 1) : T.toTemperedDistribution = T.cutoffTempered χ := by
   have h : ∃ χ : 𝓓(Ω, ℂ), ∀ᶠ x in 𝓝ˢ (dsupport T), χ x = 1 := ⟨χ, hχ⟩
   rw [toTemperedDistribution, dite_eq_left h]
   exact T.cutoffTempered_congr ((h.choose_spec.and hχ).mono fun x hx ↦ hx.1.trans hx.2.symm)
 
-/-- The tempered extension of `T` is zero when no test function on `Ω` is equal to one on a
-neighbourhood of the support of `T`. -/
+/-- The tempered extension of {lean}`T` is zero when no test function on {lean}`Ω` is equal to one
+on a neighbourhood of the support of {lean}`T`. -/
 @[simp]
 theorem toTemperedDistribution_of_not_exists (T : 𝓓'(Ω, ℂ))
     (h : ¬∃ χ : 𝓓(Ω, ℂ), ∀ᶠ x in 𝓝ˢ (dsupport T), χ x = 1) : T.toTemperedDistribution = 0 :=
   dite_eq_right h
 
-/-- The tempered extension of `T` depends only on the germ of the Schwartz function along the
-support of `T`. -/
+/-- The tempered extension of {lean}`T` depends only on the germ of the Schwartz function along the
+support of {lean}`T`. -/
 theorem toTemperedDistribution_apply_eq_of_eventuallyEq (T : 𝓓'(Ω, ℂ)) {f g : 𝓢(E, ℂ)}
     (h : (f : E → ℂ) =ᶠ[𝓝ˢ (dsupport T)] g) :
     T.toTemperedDistribution f = T.toTemperedDistribution g := by
@@ -100,8 +109,8 @@ theorem toTemperedDistribution_apply_eq_of_eventuallyEq (T : 𝓓'(Ω, ℂ)) {f 
     simp only [TestFunction.bilinLeftCLM_apply, ContinuousLinearMap.mul_apply', hx]
   · rw [toTemperedDistribution_of_not_exists T hT, zero_apply, zero_apply]
 
-/-- The tempered extension of `T` vanishes on every Schwartz function vanishing near the support
-of `T`. -/
+/-- The tempered extension of {lean}`T` vanishes on every Schwartz function vanishing near the
+support of {lean}`T`. -/
 theorem toTemperedDistribution_apply_eq_zero (T : 𝓓'(Ω, ℂ)) {f : 𝓢(E, ℂ)}
     (hf : ∀ᶠ x in 𝓝ˢ (dsupport T), f x = 0) : T.toTemperedDistribution f = 0 := by
   rw [toTemperedDistribution_apply_eq_of_eventuallyEq T (g := 0) hf, map_zero]
@@ -137,7 +146,7 @@ theorem toTemperedDistribution_neg (T : 𝓓'(Ω, ℂ)) :
 
 variable [FiniteDimensional ℝ E]
 
-/-- The tempered extension is additive on distributions with compact support in `Ω`. -/
+/-- The tempered extension is additive on distributions with compact support in {lean}`Ω`. -/
 theorem toTemperedDistribution_add (S T : 𝓓'(Ω, ℂ)) (hS : IsCompact (dsupport S))
     (hSΩ : dsupport S ⊆ Ω) (hT : IsCompact (dsupport T)) (hTΩ : dsupport T ⊆ Ω) :
     (S + T).toTemperedDistribution = S.toTemperedDistribution + T.toTemperedDistribution := by
@@ -149,7 +158,7 @@ theorem toTemperedDistribution_add (S T : 𝓓'(Ω, ℂ)) (hS : IsCompact (dsupp
     toTemperedDistribution_eq_cutoffTempered T (hχ.filter_mono (nhdsSet_mono subset_union_right)),
     cutoffTempered_add]
 
-/-- The tempered extension is subtractive on distributions with compact support in `Ω`. -/
+/-- The tempered extension is subtractive on distributions with compact support in {lean}`Ω`. -/
 theorem toTemperedDistribution_sub (S T : 𝓓'(Ω, ℂ)) (hS : IsCompact (dsupport S))
     (hSΩ : dsupport S ⊆ Ω) (hT : IsCompact (dsupport T)) (hTΩ : dsupport T ⊆ Ω) :
     (S - T).toTemperedDistribution = S.toTemperedDistribution - T.toTemperedDistribution := by
@@ -157,8 +166,8 @@ theorem toTemperedDistribution_sub (S T : 𝓓'(Ω, ℂ)) (hS : IsCompact (dsupp
   rw [sub_eq_add_neg, toTemperedDistribution_add S (-T) hS hSΩ (hnT ▸ hT) (hnT ▸ hTΩ),
     toTemperedDistribution_neg, ← sub_eq_add_neg]
 
-/-- The tempered extension of a distribution with compact support in `Ω` commutes with directional
-derivatives. -/
+/-- The tempered extension of a distribution with compact support in {lean}`Ω` commutes with
+directional derivatives. -/
 theorem toTemperedDistribution_lineDerivOp (T : 𝓓'(Ω, ℂ)) (hT : IsCompact (dsupport T))
     (hTΩ : dsupport T ⊆ Ω) (v : E) :
     (∂_{v} T).toTemperedDistribution = ∂_{v} T.toTemperedDistribution := by
@@ -178,7 +187,7 @@ theorem toTemperedDistribution_lineDerivOp (T : 𝓓'(Ω, ℂ)) (hT : IsCompact 
     toTemperedDistribution_eq_cutoffTempered T hχ, lineDerivOp_cutoffTempered,
     cutoffTempered_congr T hχ', h0, zero_add]
 
-/-- **The tempered extension restricts to `T`.** -/
+/-- *The tempered extension restricts to {lean}`T`.* -/
 @[simp]
 theorem toDistribution_toTemperedDistribution (T : 𝓓'(Ω, ℂ)) (hT : IsCompact (dsupport T))
     (hTΩ : dsupport T ⊆ Ω) :
@@ -192,9 +201,9 @@ theorem toDistribution_toTemperedDistribution (T : 𝓓'(Ω, ℂ)) (hT : IsCompa
   filter_upwards [hχ] with x hx
   simp [hx]
 
-/-- **Uniqueness of the tempered extension.** A tempered distribution whose restriction to `Ω` is
-`T` and which vanishes on every Schwartz function vanishing near the support of `T` is the
-tempered extension of `T`. -/
+/-- *Uniqueness of the tempered extension.* A tempered distribution whose restriction to {lean}`Ω`
+is {lean}`T` and which vanishes on every Schwartz function vanishing near the support of {lean}`T`
+is the tempered extension of {lean}`T`. -/
 theorem eq_toTemperedDistribution (T : 𝓓'(Ω, ℂ)) (hT : IsCompact (dsupport T))
     (hTΩ : dsupport T ⊆ Ω) {u : 𝓢'(E, ℂ)} (hu : TemperedDistribution.toDistribution Ω u = T)
     (hu₀ : ∀ f : 𝓢(E, ℂ), (∀ᶠ x in 𝓝ˢ (dsupport T), f x = 0) → u f = 0) :
@@ -211,8 +220,8 @@ theorem eq_toTemperedDistribution (T : 𝓓'(Ω, ℂ)) (hT : IsCompact (dsupport
   filter_upwards [hχ] with x hx
   simp [g, hx]
 
-/-- On the whole space, the tempered extension of a compactly supported distribution `T` is the
-unique tempered distribution whose restriction is `T`. -/
+/-- On the whole space, the tempered extension of a compactly supported distribution {lean}`T` is
+the unique tempered distribution whose restriction is {lean}`T`. -/
 theorem toTemperedDistribution_eq_iff_toDistribution_top_eq (T : 𝓓'((⊤ : Opens E), ℂ))
     (hT : IsCompact (dsupport T)) (u : 𝓢'(E, ℂ)) :
     T.toTemperedDistribution = u ↔ TemperedDistribution.toDistribution ⊤ u = T := by

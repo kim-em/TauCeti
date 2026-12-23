@@ -13,69 +13,79 @@ public import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import TauCeti.Analysis.Calculus.DifferentialForm.Basic
 import TauCeti.Analysis.Normed.Module.Alternating.Uncurry.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Means of translates of test forms and their homotopy operator
 
-Let `ν` be a finite measure on a finite-dimensional real normed space `E`, concentrated on the
-closed ball of radius `r` about `0`, and let `U`, `Ω` be open sets of `E` with
-`U + closedBall 0 r ⊆ Ω`. The **mean of the translates** of a test function `φ` on `U` against `ν`
-is the test function
+Let $`\nu` be a finite measure on a finite-dimensional real normed space $`E`, concentrated on the
+closed ball of radius $`r` about $`0`, and let $`U`, $`\Omega` be open sets of $`E` with
+$`U + \operatorname{closedBall}(0, r) \subseteq \Omega`. The *mean of the translates* of a test
+function $`\varphi` on $`U` against $`\nu` is the test function
 
-`M φ = x ↦ ∫ φ (x + v) dν(v)`
+$`M \varphi = x \mapsto \int \varphi(x + v) \, d\nu(v)`
 
-on `Ω` (`TestFunction.translationMeanCLM`). For `ν` with a smooth density `ρ` this is the
-convolution of `φ` with the reflection of `ρ`, and for a normalized bump on the whole space it is
-the mollification `TestFunction.mollifyCLM`; for `ν` the Dirac mass at `h` it is the translate
-`x ↦ φ (x + h)`. The mean commutes with the exterior derivative of test forms.
+on $`\Omega` ({forward}`TestFunction.translationMeanCLM`). For $`\nu` with a smooth density $`\rho`
+this is the convolution of $`\varphi` with the reflection of $`\rho`, and for a normalized bump on
+the whole space it is the mollification
+{name (scope := "TauCeti.Analysis.Distribution.TestFunction.Mollify")}`TestFunction.mollifyCLM`; for
+$`\nu` the Dirac mass at $`h` it is the translate $`x \mapsto \varphi (x + h)`. The mean commutes
+with the exterior derivative of test forms.
 
-The **averaged homotopy operator** sends a test `(k + 1)`-form `ω` on `U` to the test `k`-form
+The *averaged homotopy operator* sends a test $`(k + 1)`-form $`\omega` on $`U` to the test
+$`k`-form
 
-`K ω = x ↦ ∫ ω(x + t v)(v, ·) d(ν × dt)(v, t)`
+$`K \omega = x \mapsto \int \omega(x + t v)(v, \cdot) \, d(\nu \times dt)(v, t)`
 
-on `Ω`, the integral being over `E × [0, 1]` (`TestFunction.translationHomotopyCLM`): the average
-over `v` of the homotopy operators `ω ↦ x ↦ ∫₀¹ ω(x + t v)(v, ·) dt` of the straight-line
-homotopies `(x, t) ↦ x + t v` from the identity to the translation by `v`. It satisfies the
-homotopy identity
+on $`\Omega`, the integral being over $`E \times [0, 1]`
+({forward}`TestFunction.translationHomotopyCLM`): the average over $`v` of the homotopy operators
+$`\omega \mapsto x \mapsto \int_0^1 \omega(x + t v)(v, \cdot) \, dt` of the straight-line homotopies
+$`(x, t) \mapsto x + t v` from the identity to the translation by $`v`. It satisfies the homotopy
+identity
 
-`K (d ω) + d (K ω) = M ω - ν(E) ω`,
+$`K(d \omega) + d(K \omega) = M \omega - \nu(E) \omega`,
 
-with `K (d f) = M f - ν(E) f` in degree zero. Pointwise this is the constant-coefficient Cartan
-formula `d ι_v + ι_v d = ∂_v` integrated along the segments `t ↦ x + t v`, then averaged against
-`ν`. Since `‖K ω‖ ≤ r ν(E) sup ‖ω‖`, the identity says that `M` differs from `ν(E)` times the
-identity by a boundary plus a term of size at most `r`. Composing with a current gives the
-**homotopy formula** for the averaged current `T ∘ M`:
+with $`K(d f) = M f - \nu(E) f` in degree zero. Pointwise this is the constant-coefficient Cartan
+formula $`d \iota_v + \iota_v d = \partial_v` integrated along the segments $`t \mapsto x + t v`,
+then averaged against $`\nu`. Since $`\|K \omega\| \le r \nu(E) \sup \|\omega\|`, the identity says
+that $`M` differs from $`\nu(E)` times the identity by a boundary plus a term of size at most $`r`.
+Composing with a current gives the *homotopy formula* for the averaged current $`T \circ M`:
 
-`∂ (T ∘ K) + (∂ T) ∘ K = T ∘ M - ν(E) T`,
+$`\partial (T \circ K) + (\partial T) \circ K = T \circ M - \nu(E) T`,
 
-where `∂ T = T ∘ d`, together with the mass bounds `M(T ∘ M) ≤ ν(E) M(T)` and
-`M(T ∘ K) ≤ r ν(E) M(T)`. These are the ingredients of the flat approximation of normal currents
-by their regularizations.
+where $`\partial T = T \circ d`, together with the mass bounds $`M(T \circ M) \le \nu(E) M(T)` and
+$`M(T \circ K) \le r \nu(E) M(T)`. These are the ingredients of the flat approximation of normal
+currents by their regularizations.
 
 ## Main declarations
 
-* `TestFunction.translationMeanCLM`: the mean of translates, with values
-  `TestFunction.translationMeanCLM_apply`, support `TestFunction.tsupport_translationMeanCLM_subset`
-  and sup bound `TestFunction.norm_translationMeanCLM_apply_le`.
-* `TestFunction.extDerivCLM_translationMeanCLM`: the mean commutes with the exterior derivative.
-* `TestFunction.translationHomotopyCLM`: the averaged homotopy operator, with values
-  `TestFunction.translationHomotopyCLM_apply`, support
-  `TestFunction.tsupport_translationHomotopyCLM_subset` and sup bound
-  `TestFunction.norm_translationHomotopyCLM_apply_le`.
-* `TestFunction.translationHomotopyCLM_extDerivCLM_add_extDerivCLM_translationHomotopyCLM`,
-  `TestFunction.translationHomotopyCLM_extDerivCLM_finZero`: the homotopy identity.
-* `ContinuousLinearMap.comp_translationMeanCLM_comp_extDerivCLM`: `∂ (T ∘ M) = (∂ T) ∘ M`.
-* `ContinuousLinearMap.comp_translationHomotopyCLM_comp_extDerivCLM`,
-  `ContinuousLinearMap.comp_translationHomotopyCLM_comp_extDerivCLM_finZero`: the homotopy
+* {forward}`TestFunction.translationMeanCLM`: the mean of translates, with values
+  {forward}`TestFunction.translationMeanCLM_apply`, support
+  {forward}`TestFunction.tsupport_translationMeanCLM_subset` and sup bound
+  {forward}`TestFunction.norm_translationMeanCLM_apply_le`.
+* {forward}`TestFunction.extDerivCLM_translationMeanCLM`: the mean commutes with the exterior
+  derivative.
+* {forward}`TestFunction.translationHomotopyCLM`: the averaged homotopy operator, with values
+  {forward}`TestFunction.translationHomotopyCLM_apply`, support
+  {forward}`TestFunction.tsupport_translationHomotopyCLM_subset` and sup bound
+  {forward}`TestFunction.norm_translationHomotopyCLM_apply_le`.
+* {forward}`TestFunction.translationHomotopyCLM_extDerivCLM_add_extDerivCLM_translationHomotopyCLM`,
+  {forward}`TestFunction.translationHomotopyCLM_extDerivCLM_finZero`: the homotopy identity.
+* {forward}`ContinuousLinearMap.comp_translationMeanCLM_comp_extDerivCLM`:
+  $`\partial (T \circ M) = (\partial T) \circ M`.
+* {forward}`ContinuousLinearMap.comp_translationHomotopyCLM_comp_extDerivCLM`,
+  {forward}`ContinuousLinearMap.comp_translationHomotopyCLM_comp_extDerivCLM_finZero`: the homotopy
   formula for currents.
-* `Distribution.mass_comp_translationMeanCLM_le`,
-  `Distribution.mass_comp_translationHomotopyCLM_le`: the mass bounds.
+* {forward}`Distribution.mass_comp_translationMeanCLM_le`,
+  {forward}`Distribution.mass_comp_translationHomotopyCLM_le`: the mass bounds.
 
 ## References
 
-* H. Federer, *Geometric Measure Theory*, §4.1.2 and §4.1.18 (regularization of currents by
+* H. Federer, _Geometric Measure Theory_, §4.1.2 and §4.1.18 (regularization of currents by
   convolution, and the homotopy relating a current to its regularizations).
-* L. Simon, *Introduction to Geometric Measure Theory*, Chapter 6, §2 (the homotopy formula).
+* L. Simon, _Introduction to Geometric Measure Theory_, Chapter 6, §2 (the homotopy formula).
 -/
 
 public section
@@ -93,9 +103,10 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
 
 section Mean
 
-/-- The **mean of the translates** of test functions against a finite measure `ν` concentrated
-on `closedBall 0 r`: the continuous linear map sending a test function `φ` on `U` to the test
-function `x ↦ ∫ φ (x + v) dν(v)` on `Ω`, where `U + closedBall 0 r ⊆ Ω`. -/
+/-- The *mean of the translates* of test functions against a finite measure {lean}`ν` concentrated
+on {lean}`closedBall 0 r`: the continuous linear map sending a test function $`\varphi` on {lean}`U`
+to the test function $`x \mapsto \int \varphi(x + v) \, d\nu(v)` on {lean}`Ω`, where
+{forward_lean}`U + closedBall 0 r ⊆ Ω`. -/
 def translationMeanCLM (ν : Measure E) [IsFiniteMeasure ν]
     (hν : ∀ᵐ v ∂ν, v ∈ closedBall (0 : E) r)
     (hUΩ : (U : Set E) + closedBall (0 : E) r ⊆ (Ω : Set E)) : 𝓓(U, F) →L[ℝ] 𝓓(Ω, F) :=
@@ -106,7 +117,7 @@ def translationMeanCLM (ν : Measure E) [IsFiniteMeasure ν]
 variable {hν : ∀ᵐ v ∂ν, v ∈ closedBall (0 : E) r}
   {hUΩ : (U : Set E) + closedBall (0 : E) r ⊆ (Ω : Set E)}
 
-/-- The mean of the translates of a test function is `x ↦ ∫ φ (x + v) dν(v)`. -/
+/-- The mean of the translates of a test function is $`x \mapsto \int \varphi(x + v) \, d\nu(v)`. -/
 @[simp]
 theorem translationMeanCLM_apply (φ : 𝓓(U, F)) (x : E) :
     translationMeanCLM ν hν hUΩ φ x = ∫ v, φ (x + v) ∂ν := by
@@ -119,12 +130,14 @@ theorem coe_translationMeanCLM (φ : 𝓓(U, F)) :
       translationAverage ν (fun _ ↦ ContinuousLinearMap.id ℝ F) id φ :=
   coe_translationAverageCLM ..
 
-/-- The mean of the translates of a test function is supported in `tsupport φ + closedBall 0 r`. -/
+/-- The mean of the translates of a test function is supported in
+{lean}`tsupport φ + closedBall 0 r`. -/
 theorem tsupport_translationMeanCLM_subset (φ : 𝓓(U, F)) :
     tsupport (translationMeanCLM ν hν hUΩ φ) ⊆ tsupport φ + closedBall (0 : E) r :=
   tsupport_translationAverageCLM_subset ..
 
-/-- A bound `C` on the values of `φ` bounds the mean of its translates by `C ν(E)`. -/
+/-- A bound {lean}`C` on the values of {lean}`φ` bounds the mean of its translates by $`C \nu(E)`.
+-/
 theorem norm_translationMeanCLM_apply_le (φ : 𝓓(U, F)) {C : ℝ} (hC : ∀ y, ‖φ y‖ ≤ C) (x : E) :
     ‖translationMeanCLM ν hν hUΩ φ x‖ ≤ C * ν.real univ := by
   rw [coe_translationMeanCLM]
@@ -133,7 +146,7 @@ theorem norm_translationMeanCLM_apply_le (φ : 𝓓(U, F)) {C : ℝ} (hC : ∀ y
 
 variable [CompleteSpace F]
 
-/-- **The mean of translates commutes with the exterior derivative**: `d (M ω) = M (d ω)`. -/
+/-- *The mean of translates commutes with the exterior derivative*: $`d(M \omega) = M(d \omega)`. -/
 theorem extDerivCLM_translationMeanCLM (ω : 𝓓(U, E [⋀^Fin k]→L[ℝ] F)) :
     extDerivCLM (translationMeanCLM ν hν hUΩ ω) = translationMeanCLM ν hν hUΩ (extDerivCLM ω) := by
   ext x : 1
@@ -152,7 +165,8 @@ end Mean
 section Homotopy
 
 omit [FiniteDimensional ℝ E] [BorelSpace E] [IsFiniteMeasure ν] in
-/-- The interior products with the vectors `v` of the support of `ν` are bounded by `r`. -/
+/-- The interior products with the vectors $`v` of the support of {lean}`ν` are bounded by
+{lean}`r`. -/
 private theorem ae_norm_curryLeftFlipL_le (hν : ∀ᵐ v ∂ν, v ∈ closedBall (0 : E) r) :
     ∀ᵐ p ∂(ν.prod (volume.restrict (Icc (0 : ℝ) 1))),
       ‖curryLeftFlipL (𝕜 := ℝ) (E := E) (F := F) (n := k) p.1‖ ≤ r :=
@@ -160,8 +174,8 @@ private theorem ae_norm_curryLeftFlipL_le (hν : ∀ᵐ v ∂ν, v ∈ closedBal
     (norm_curryLeftFlipL_apply_le p.1).trans (by simpa using hp)
 
 omit [FiniteDimensional ℝ E] [BorelSpace E] [IsFiniteMeasure ν] in
-/-- For `t ∈ [0, 1]` and `v` in the support of `ν`, the displacement `t v` lies in
-`closedBall 0 r`. -/
+/-- For $`t \in [0, 1]` and $`v` in the support of {lean}`ν`, the displacement $`t v` lies in
+{lean}`closedBall 0 r`. -/
 private theorem ae_smul_mem_closedBall (hν : ∀ᵐ v ∂ν, v ∈ closedBall (0 : E) r) :
     ∀ᵐ p ∂(ν.prod (volume.restrict (Icc (0 : ℝ) 1))), p.2 • p.1 ∈ closedBall (0 : E) r := by
   filter_upwards [Measure.quasiMeasurePreserving_fst.ae hν,
@@ -178,12 +192,13 @@ private theorem aestronglyMeasurable_curryLeftFlipL :
       (ν.prod (volume.restrict (Icc (0 : ℝ) 1))) :=
   (ContinuousLinearMap.continuous _).comp_aestronglyMeasurable measurable_fst.aestronglyMeasurable
 
-/-- The **averaged homotopy operator** on test forms: the continuous linear map sending a test
-`(k + 1)`-form `ω` on `U` to the test `k`-form `x ↦ ∫ ω(x + t v)(v, ·) d(ν × dt)(v, t)` on `Ω`, the
-integral being over `E × [0, 1]`, for a finite measure `ν` concentrated on `closedBall 0 r` and
-`U + closedBall 0 r ⊆ Ω`. It is the average against `ν` of the homotopy operators
-`ω ↦ x ↦ ∫₀¹ ω(x + t v)(v, ·) dt` of the straight-line homotopies from the identity to the
-translations by `v`. -/
+/-- The *averaged homotopy operator* on test forms: the continuous linear map sending a test
+$`(k + 1)`-form $`\omega` on {lean}`U` to the test {lean}`k`-form
+$`x \mapsto \int \omega(x + t v)(v, \cdot) \, d(\nu \times dt)(v, t)` on {lean}`Ω`, the integral
+being over $`E \times [0, 1]`, for a finite measure {lean}`ν` concentrated on {lean}`closedBall 0 r`
+and {forward_lean}`U + closedBall 0 r ⊆ Ω`. It is the average against {lean}`ν` of the homotopy
+operators $`\omega \mapsto x \mapsto \int_0^1 \omega(x + t v)(v, \cdot) \, dt` of the straight-line
+homotopies from the identity to the translations by $`v`. -/
 def translationHomotopyCLM (ν : Measure E) [IsFiniteMeasure ν]
     (hν : ∀ᵐ v ∂ν, v ∈ closedBall (0 : E) r)
     (hUΩ : (U : Set E) + closedBall (0 : E) r ⊆ (Ω : Set E)) :
@@ -194,28 +209,29 @@ def translationHomotopyCLM (ν : Measure E) [IsFiniteMeasure ν]
 variable {hν : ∀ᵐ v ∂ν, v ∈ closedBall (0 : E) r}
   {hUΩ : (U : Set E) + closedBall (0 : E) r ⊆ (Ω : Set E)}
 
-/-- The averaged homotopy operator is `x ↦ ∫ ω(x + t v)(v, ·) d(ν × dt)(v, t)` over
-`E × [0, 1]`. -/
+/-- The averaged homotopy operator is
+$`x \mapsto \int \omega(x + t v)(v, \cdot) \, d(\nu \times dt)(v, t)` over $`E \times [0, 1]`. -/
 @[simp]
 theorem translationHomotopyCLM_apply (ω : 𝓓(U, E [⋀^Fin (k + 1)]→L[ℝ] F)) (x : E) :
     translationHomotopyCLM ν hν hUΩ ω x =
       ∫ p, (ω (x + p.2 • p.1)).curryLeft p.1 ∂(ν.prod (volume.restrict (Icc (0 : ℝ) 1))) := by
   simp [translationHomotopyCLM]
 
-/-- The averaged homotopy of a test form is supported in `tsupport ω + closedBall 0 r`. -/
+/-- The averaged homotopy of a test form is supported in {lean}`tsupport ω + closedBall 0 r`. -/
 theorem tsupport_translationHomotopyCLM_subset (ω : 𝓓(U, E [⋀^Fin (k + 1)]→L[ℝ] F)) :
     tsupport (translationHomotopyCLM ν hν hUΩ ω) ⊆ tsupport ω + closedBall (0 : E) r :=
   tsupport_translationAverageCLM_subset ..
 
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [BorelSpace E]
   [IsFiniteMeasure ν] in
-/-- The product of `ν` with the Lebesgue measure on `[0, 1]` has the total mass of `ν`. -/
+/-- The product of {lean}`ν` with the Lebesgue measure on $`[0, 1]` has the total mass of {lean}`ν`.
+-/
 private theorem measureReal_prod_Icc_univ :
     (ν.prod (volume.restrict (Icc (0 : ℝ) 1))).real univ = ν.real univ := by
   simp [Measure.real, ← univ_prod_univ, Measure.prod_prod]
 
-/-- **The sup bound for the averaged homotopy**: a bound `C` on the values of a test form `ω`
-bounds `K ω` by `r C ν(E)`. -/
+/-- *The sup bound for the averaged homotopy*: a bound {lean}`C` on the values of a test form
+{lean}`ω` bounds $`K \omega` by $`r C \nu(E)`. -/
 theorem norm_translationHomotopyCLM_apply_le {ω : 𝓓(U, E [⋀^Fin (k + 1)]→L[ℝ] F)} {C : ℝ}
     (hω : ∀ y, ‖ω y‖ ≤ C) (x : E) :
     ‖translationHomotopyCLM ν hν hUΩ ω x‖ ≤ r * C * ν.real univ := by
@@ -224,8 +240,9 @@ theorem norm_translationHomotopyCLM_apply_le {ω : 𝓓(U, E [⋀^Fin (k + 1)]�
     norm_translationAverage_le (s := fun p : E × ℝ ↦ p.2 • p.1)
       (ae_norm_curryLeftFlipL_le (F := F) (k := k) hν) hω x
 
-/-- **Averaged fundamental theorem of calculus**: integrating the derivatives `Dφ (x + t v) v`
-over `t ∈ [0, 1]` and against `ν` gives `∫ φ (x + v) dν(v) - ν(E) φ x`. -/
+/-- *Averaged fundamental theorem of calculus*: integrating the derivatives $`D\varphi(x + t v)(v)`
+over $`t \in [0, 1]` and against {lean}`ν` gives
+$`\int \varphi(x + v) \, d\nu(v) - \nu(E) \varphi(x)`. -/
 private theorem integral_fderiv_apply_eq {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     [CompleteSpace G] (hν : ∀ᵐ v ∂ν, v ∈ closedBall (0 : E) r) (φ : 𝓓(U, G)) (x : E) :
     ∫ p, fderiv ℝ φ (x + p.2 • p.1) p.1 ∂(ν.prod (volume.restrict (Icc (0 : ℝ) 1))) =
@@ -266,8 +283,9 @@ private theorem hasFDerivAt_translationHomotopyCLM (ω : 𝓓(U, E [⋀^Fin (k +
   hasFDerivAt_translationAverageCLM hUΩ ω x
 
 omit [FiniteDimensional ℝ E] [BorelSpace E] in
-/-- `ν(E)` times the extension of `φ` to `Ω` is `ν(E) φ` pointwise. If `U ⊄ Ω`, the extension is
-zero, but then `closedBall 0 r` is empty and `ν = 0`. -/
+/-- $`\nu(E)` times the extension of {lean}`φ` to {lean}`Ω` is $`\nu(E) \varphi` pointwise. If
+$`U \not\subseteq \Omega`, the extension is zero, but then {lean}`closedBall 0 r` is empty and
+$`\nu = 0`. -/
 private theorem measureReal_univ_smul_monoCLM_apply {G : Type*} [NormedAddCommGroup G]
     [NormedSpace ℝ G] (hν : ∀ᵐ v ∂ν, v ∈ closedBall (0 : E) r)
     (hUΩ : (U : Set E) + closedBall (0 : E) r ⊆ (Ω : Set E)) (φ : 𝓓(U, G)) (x : E) :
@@ -281,9 +299,9 @@ private theorem measureReal_univ_smul_monoCLM_apply {G : Type*} [NormedAddCommGr
 
 variable [CompleteSpace F]
 
-/-- **The homotopy identity for the mean of translates**: `K (d ω) + d (K ω) = M ω - ν(E) ω` for
-test `(k + 1)`-forms `ω`, where `M` is the mean of translates against `ν` and `K` the averaged
-homotopy operator. -/
+/-- *The homotopy identity for the mean of translates*:
+$`K(d \omega) + d(K \omega) = M \omega - \nu(E) \omega` for test $`(k + 1)`-forms {lean}`ω`, where
+$`M` is the mean of translates against {lean}`ν` and $`K` the averaged homotopy operator. -/
 theorem translationHomotopyCLM_extDerivCLM_add_extDerivCLM_translationHomotopyCLM
     (ω : 𝓓(U, E [⋀^Fin (k + 1)]→L[ℝ] F)) :
     translationHomotopyCLM ν hν hUΩ (extDerivCLM ω) +
@@ -318,7 +336,7 @@ theorem translationHomotopyCLM_extDerivCLM_add_extDerivCLM_translationHomotopyCL
   exact (add_comm _ _).trans
     (alternatizeUncurryFin_curryLeft_comp_add_curryLeft (fderiv ℝ ω (x + p.2 • p.1)) p.1)
 
-/-- **The homotopy identity in degree zero**: `K (d f) = M f - ν(E) f` for test `0`-forms `f`. -/
+/-- *The homotopy identity in degree zero*: $`K(d f) = M f - \nu(E) f` for test $`0`-forms $`f`. -/
 theorem translationHomotopyCLM_extDerivCLM_finZero (ω : 𝓓(U, E [⋀^Fin 0]→L[ℝ] F)) :
     translationHomotopyCLM ν hν hUΩ (extDerivCLM ω) =
       translationMeanCLM ν hν hUΩ ω - ν.real univ • monoCLM ℝ ω := by
@@ -345,8 +363,8 @@ variable {E F G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   {hUΩ : (U : Set E) + closedBall (0 : E) r ⊆ (Ω : Set E)}
 
 omit [IsTopologicalAddGroup G] [ContinuousConstSMul ℝ G] in
-/-- **The boundary of the mean of translates of a current** is the mean of translates of its
-boundary: `∂ (T ∘ M) = (∂ T) ∘ M`. -/
+/-- *The boundary of the mean of translates of a current* is the mean of translates of its
+boundary: $`\partial (T \circ M) = (\partial T) \circ M`. -/
 theorem comp_translationMeanCLM_comp_extDerivCLM
     (T : 𝓓(Ω, E [⋀^Fin (k + 1)]→L[ℝ] F) →L[ℝ] G) :
     (T ∘L translationMeanCLM ν hν hUΩ) ∘L extDerivCLM =
@@ -354,9 +372,10 @@ theorem comp_translationMeanCLM_comp_extDerivCLM
   ext ω
   simp [extDerivCLM_translationMeanCLM]
 
-/-- **The homotopy formula for the mean of translates of a current**: for a `(k + 1)`-current `T`
-on `Ω`, with `M` the mean of translates against `ν` and `K` the averaged homotopy operator,
-`∂ (T ∘ K) + (∂ T) ∘ K = T ∘ M - ν(E) T` as currents on `U`, where `∂ S = S ∘ d`. -/
+/-- *The homotopy formula for the mean of translates of a current*: for a $`(k + 1)`-current
+{lean}`T` on {lean}`Ω`, with $`M` the mean of translates against {lean}`ν` and $`K` the averaged
+homotopy operator, $`\partial (T \circ K) + (\partial T) \circ K = T \circ M - \nu(E) T` as currents
+on {lean}`U`, where $`\partial S = S \circ d`. -/
 theorem comp_translationHomotopyCLM_comp_extDerivCLM
     (T : 𝓓(Ω, E [⋀^Fin (k + 1)]→L[ℝ] F) →L[ℝ] G) :
     (T ∘L translationHomotopyCLM ν hν hUΩ) ∘L extDerivCLM +
@@ -368,8 +387,8 @@ theorem comp_translationHomotopyCLM_comp_extDerivCLM
   rw [← map_add, translationHomotopyCLM_extDerivCLM_add_extDerivCLM_translationHomotopyCLM,
     map_sub, map_smul]
 
-/-- **The homotopy formula for the mean of translates in degree zero**: for a `0`-current `T` on
-`Ω`, `∂ (T ∘ K) = T ∘ M - ν(E) T` as `0`-currents on `U`. -/
+/-- *The homotopy formula for the mean of translates in degree zero*: for a $`0`-current {lean}`T`
+on {lean}`Ω`, $`\partial (T \circ K) = T \circ M - \nu(E) T` as $`0`-currents on {lean}`U`. -/
 theorem comp_translationHomotopyCLM_comp_extDerivCLM_finZero
     (T : 𝓓(Ω, E [⋀^Fin 0]→L[ℝ] F) →L[ℝ] G) :
     (T ∘L translationHomotopyCLM ν hν hUΩ) ∘L extDerivCLM =
@@ -392,7 +411,7 @@ variable {E F V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   {U Ω : Opens E} {k : ℕ} {hν : ∀ᵐ v ∂ν, v ∈ closedBall (0 : E) r}
   {hUΩ : (U : Set E) + closedBall (0 : E) r ⊆ (Ω : Set E)}
 
-/-- **The mass of the mean of translates of a current**: `M(T ∘ M) ≤ ν(E) M(T)`. -/
+/-- *The mass of the mean of translates of a current*: $`M(T \circ M) \le \nu(E) M(T)`. -/
 theorem mass_comp_translationMeanCLM_le {𝓕 : Type*} [FunLike 𝓕 𝓓(Ω, F) V]
     [LinearMapClass 𝓕 ℝ 𝓓(Ω, F) V] (T : 𝓕) :
     mass (T ∘ translationMeanCLM (F := F) ν hν hUΩ) ≤ ν univ * mass T := by
@@ -400,8 +419,8 @@ theorem mass_comp_translationMeanCLM_le {𝓕 : Type*} [FunLike 𝓕 𝓓(Ω, F)
     (by rw [ofReal_measureReal (measure_ne_top ν univ)])
   simpa using norm_translationMeanCLM_apply_le (hν := hν) (hUΩ := hUΩ) φ hφ x
 
-/-- **The mass of the averaged homotopy of a current**: `M(T ∘ K) ≤ r ν(E) M(T)`, for the averaged
-homotopy operator `K` of a measure `ν` concentrated on `closedBall 0 r`. -/
+/-- *The mass of the averaged homotopy of a current*: $`M(T \circ K) \le r \nu(E) M(T)`, for the
+averaged homotopy operator $`K` of a measure {lean}`ν` concentrated on {lean}`closedBall 0 r`. -/
 theorem mass_comp_translationHomotopyCLM_le {𝓕 : Type*}
     [FunLike 𝓕 𝓓(Ω, E [⋀^Fin k]→L[ℝ] F) V] [LinearMapClass 𝓕 ℝ 𝓓(Ω, E [⋀^Fin k]→L[ℝ] F) V]
     (T : 𝓕) :

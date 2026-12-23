@@ -11,38 +11,42 @@ public import Mathlib.Topology.Algebra.InfiniteSum.Real
 import Mathlib.Analysis.Normed.Group.InfiniteSum
 import TauCeti.Analysis.SpecificLimits.HalfPowSucc
 import TauCeti.Topology.Algebra.InfiniteSum.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simons' inequality
 
-Let `x n : β → ℝ` be a sequence of real functions, uniformly bounded on a set `s : Set β`. A
-*σ-convex combination* of the sequence is a pointwise series `∑' n, w n * x n`, where the
-weights `w n` are nonnegative and sum to one. **Simons' inequality** says that if every
-σ-convex combination attains its supremum on `s`, then
-`inf_w sup_b ∑' n, w n * x n b ≤ sup_b limsup_n x n b`,
-the infimum being over all σ-convex combinations.
+Let $`x n : \beta \to \mathbb{R}` be a sequence of real functions, uniformly bounded on a set
+$`s \subseteq \beta`. A _σ-convex combination_ of the sequence is a pointwise series
+$`\sum_n w(n) \cdot x(n)`, where the weights $`w(n)` are nonnegative and sum to one. *Simons'
+inequality* says that if every σ-convex combination attains its supremum on $`s`, then
+$`\inf_w \sup_b \sum_n w(n) \cdot x(n, b) \le \sup_b \limsup_n x(n, b)`, the infimum being over all
+σ-convex combinations.
 
-We state it in the form used for James's theorem: if every σ-convex combination attains its
-supremum on `s` and that supremum is at least `c`, then for every `ε > 0` there is a point
-`b ∈ s` with `c - ε < x n b` for infinitely many `n`
-(`TauCeti.exists_frequently_sub_lt_of_isMaxOn_tsum`).
+We state it in the form used for James's theorem: if every σ-convex combination attains its supremum
+on $`s` and that supremum is at least $`c`, then for every $`\varepsilon > 0` there is a point
+$`b \in s` with $`c - \varepsilon < x n b` for infinitely many $`n`
+({forward}`TauCeti.exists_frequently_sub_lt_of_isMaxOn_tsum`).
 
 ## Proof
 
-Write `λᵢ = 2⁻⁽ⁱ⁺¹⁾`, so that the weights `λₙ, λₙ₊₁, …` of the tail have total mass `μₙ = 2⁻ⁿ`.
-Recursively choose σ-convex weights `νₙ` supported on `[n, ∞)` such that, with
-`sₙ = ∑ i < n, λᵢ νᵢ`, the supremum of the combination `sₙ + μₙ νₙ` is within `δₙ` of its
-infimum over all such tail weights. Let `ζ = ∑ λᵢ νᵢ` and let `b` be a point where the combination
-`ζ` attains its supremum. Writing `yᵢ` for the value at `b` of the combination `νᵢ` and
-`Tₙ = ∑ i ≥ n, λᵢ yᵢ`, comparing `ζ` with the near-minimizing `sₙ + μₙ νₙ` gives
-`μₙ yₙ ≤ Tₙ + δₙ`. Since `Tₙ₊₁ = Tₙ - λₙ yₙ`, the normalized tails `Tₙ / μₙ` almost do not
-decrease, and the first one, the value of `ζ` at `b`, is at least `c`. A tail average of the
-values `x m b`, `m ≥ n`, close to `c` for every `n` forces `x m b` to be close to `c` for
-infinitely many `m`.
+Write $`\lambda_i = 2^{-(i+1)}`, so that the weights $`\lambda_n, \lambda_{n+1}, \ldots` of the tail
+have total mass $`\mu_n = 2^{-n}`. Recursively choose σ-convex weights $`\nu_n` supported on
+$`[n, \infty)` such that, with $`s_n = \sum_{i < n} \lambda_i \nu_i`, the supremum of the
+combination $`s_n + \mu_n \nu_n` is within $`\delta_n` of its infimum over all such tail weights.
+Let $`\zeta = \sum_i \lambda_i \nu_i` and let $`b` be a point where the combination $`\zeta` attains
+its supremum. Writing $`y_i` for the value at $`b` of the combination $`\nu_i` and
+$`T_n = \sum_{i \ge n} \lambda_i y_i`, comparing $`\zeta` with the near-minimizing
+$`s_n + \mu_n \nu_n` gives $`\mu_n y_n \le T_n + \delta_n`. Since $`T_{n+1} = T_n - \lambda_n y_n`,
+the normalized tails $`T_n / \mu_n` almost do not decrease, and the first one, the value of $`\zeta`
+at $`b`, is at least $`c`. A tail average of the values $`x(m, b)`, $`m \ge n`, close to $`c` for
+every $`n` forces $`x(m, b)` to be close to $`c` for infinitely many $`m`.
 
 ## References
 
-* S. Simons, *A convergence theorem with boundary*, Pacific J. Math. **40** (1972), 703–708.
+* S. Simons, _A convergence theorem with boundary_, Pacific J. Math. *40* (1972), 703–708.
 -/
 
 public section
@@ -53,7 +57,7 @@ namespace TauCeti
 
 variable {β : Type*} {x : ℕ → β → ℝ} {M : ℝ}
 
-/-- The σ-convex weights supported on `[n, ∞)`. -/
+/-- The σ-convex weights supported on $`[n, \infty)`. -/
 private def tailWeights (n : ℕ) : Set (ℕ → ℝ) :=
   {w | (∀ m, 0 ≤ w m) ∧ (∀ m < n, w m = 0) ∧ HasSum w 1}
 
@@ -63,19 +67,19 @@ private lemma single_mem_tailWeights (n : ℕ) : Pi.single n 1 ∈ tailWeights n
     split_ifs <;> norm_num
   · simp [hm.ne]
 
-/-- The value at `b` of the combination with weights `w`. -/
+/-- The value at {lean}`b` of the combination with weights {lean}`w`. -/
 private noncomputable def comb (x : ℕ → β → ℝ) (w : ℕ → ℝ) (b : β) : ℝ :=
   ∑' m, w m * x m b
 
-/-- The supremum over `β` of the combination with weights `w`. -/
+/-- The supremum over {lean}`β` of the combination with weights {lean}`w`. -/
 private noncomputable def supComb (x : ℕ → β → ℝ) (w : ℕ → ℝ) : ℝ :=
   ⨆ b, comb x w b
 
-/-- The partial mixture `∑ i < n, 2⁻⁽ⁱ⁺¹⁾ ν i` of a sequence of weights. -/
+/-- The partial mixture $`\sum_{i < n} 2^{-(i+1)} \nu(i)` of a sequence of weights. -/
 private noncomputable def partialMix (ν : ℕ → ℕ → ℝ) (n : ℕ) : ℕ → ℝ :=
   fun m ↦ ∑ i ∈ range n, (1 / 2) ^ (i + 1) * ν i m
 
-/-- The mixture `∑ i, 2⁻⁽ⁱ⁺¹⁾ ν (i + n)` of the weights from index `n` on. -/
+/-- The mixture $`\sum_i 2^{-(i+1)} \nu(i + n)` of the weights from index {lean}`n` on. -/
 private noncomputable def tailMix (ν : ℕ → ℕ → ℝ) (n : ℕ) : ℕ → ℝ :=
   fun m ↦ ∑' i, (1 / 2) ^ (i + 1) * ν (i + n) m
 
@@ -99,7 +103,8 @@ private lemma half_pow_add_succ (i n : ℕ) :
     (1 / 2 : ℝ) ^ (i + n + 1) = (1 / 2) ^ n * (1 / 2) ^ (i + 1) := by
   ring
 
-/-- The full mixture `tailMix ν 0` splits into the partial mixture and the scaled tail mixture. -/
+/-- The full mixture {lean}`tailMix ν 0` splits into the partial mixture and the scaled tail
+mixture. -/
 private lemma partialMix_add_smul_tailMix {ν : ℕ → ℕ → ℝ} (hν : ∀ n, ν n ∈ tailWeights n)
     (n : ℕ) :
     partialMix ν n + (1 / 2 : ℝ) ^ n • tailMix ν n = tailMix ν 0 := by
@@ -160,8 +165,8 @@ private lemma comb_mix {a : ℕ → ℝ} {A : ℝ} (ha0 : ∀ i, 0 ≤ a i) (ha 
         simp only [f, comb, mul_assoc]
         exact ((hν i).summable.mul_of_abs_le (hM · b)).tsum_mul_left (a i)
 
-/-- For nonnegative summable weights `s`, some tail weights `ν` make the supremum of `s + μ • ν`
-minimal up to `δ`. -/
+/-- For nonnegative summable weights {lean}`s`, some tail weights $`\nu` make the supremum of
+$`s + \mu \cdot \nu` minimal up to {lean}`δ`. -/
 private lemma exists_supComb_le_add [Nonempty β] (n : ℕ) {μ δ : ℝ} (hμ : 0 ≤ μ) (hδ : 0 < δ)
     (s : ℕ → ℝ) : ∃ ν ∈ tailWeights n, (∀ m, 0 ≤ s m) → Summable s →
       ∀ ν' ∈ tailWeights n, supComb x (s + μ • ν) ≤ supComb x (s + μ • ν') + δ := by
@@ -191,8 +196,8 @@ private lemma exists_supComb_le_add [Nonempty β] (n : ℕ) {μ δ : ℝ} (hμ :
   simp only [f] at hν this
   linarith
 
-/-- A sequence of tail weights `ν n`, each nearly minimizing, up to `δ n`, the supremum of the
-combination `partialMix ν n + 2⁻ⁿ • ν n`. -/
+/-- A sequence of tail weights $`\nu n`, each nearly minimizing, up to $`\delta n`, the supremum of
+the combination $`\operatorname{partialMix}(\nu, n) + 2^{-n} \cdot \nu(n)`. -/
 private lemma exists_seq_tailWeights [Nonempty β] {δ : ℕ → ℝ} (hδ : ∀ n, 0 < δ n) :
     ∃ ν : ℕ → ℕ → ℝ, (∀ n, ν n ∈ tailWeights n) ∧ ∀ n, ∀ ν' ∈ tailWeights n,
       supComb x (partialMix ν n + (1 / 2 : ℝ) ^ n • ν n) ≤
@@ -232,8 +237,8 @@ private lemma comb_partialMix {ν : ℕ → ℕ → ℝ} (hν : ∀ n, ν n ∈ 
     ((hν i).2.2.summable.mul_of_abs_le (hM · b)).mul_left _]
   exact sum_congr rfl fun i _ ↦ ((hν i).2.2.summable.mul_of_abs_le (hM · b)).tsum_mul_left _
 
-/-- A value of a combination with tail weights from `i` on exceeding `a` forces a value
-`x m b`, `m ≥ i`, exceeding `a`. -/
+/-- A value of a combination with tail weights from {lean}`i` on exceeding {lean}`a` forces a value
+$`x(m, b)`, $`m \ge i`, exceeding {lean}`a`. -/
 private lemma exists_le_lt_of_lt_comb {ν : ℕ → ℕ → ℝ} (hν : ∀ n, ν n ∈ tailWeights n)
     {i : ℕ} {a : ℝ} {b : β} (h : a < comb x (ν i) b) :
     ∃ m ≥ i, a < x m b := by
@@ -250,8 +255,9 @@ private lemma exists_le_lt_of_lt_comb {ν : ℕ → ℕ → ℝ} (hν : ∀ n, �
 
 end Bounded
 
-/-- The real-sequence core of Simons' inequality. Let `Tₙ = ∑ i ≥ n, 2⁻⁽ⁱ⁺¹⁾ yᵢ`. If `c ≤ T₀`
-and `2⁻ⁿ yₙ ≤ Tₙ + ε 4⁻ⁿ / 4` for all `n`, then `c - ε < yᵢ` for infinitely many `i`. -/
+/-- The real-sequence core of Simons' inequality. Let $`T_n = \sum_{i \ge n} 2^{-(i+1)} y_i`. If
+$`c \le T_0` and $`2^{-n} y_n \le T_n + \varepsilon 4^{-n} / 4` for all $`n`, then
+$`c - \varepsilon < y_i` for infinitely many $`i`. -/
 private lemma frequently_sub_lt_of_le_tsum {y : ℕ → ℝ} {c ε : ℝ} (hε : 0 < ε)
     (hy : Summable fun i ↦ (1 / 2 : ℝ) ^ (i + 1) * y i)
     (h₀ : c ≤ ∑' i, (1 / 2 : ℝ) ^ (i + 1) * y i)
@@ -293,7 +299,7 @@ private lemma frequently_sub_lt_of_le_tsum {y : ℕ → ℝ} {c ε : ℝ} (hε :
   have h₃ : 0 < ((1 / 2 : ℝ) ^ N) ^ 2 * ε := by positivity
   nlinarith
 
-/-- Simons' inequality on the whole of `β`. -/
+/-- Simons' inequality on the whole of {lean}`β`. -/
 private lemma exists_frequently_sub_lt_of_isMaxOn_univ_tsum {x : ℕ → β → ℝ} {M c ε : ℝ}
     (hM : ∀ n b, |x n b| ≤ M)
     (hmax : ∀ w : ℕ → ℝ, (∀ n, 0 ≤ w n) → HasSum w 1 →
@@ -339,12 +345,13 @@ private lemma exists_frequently_sub_lt_of_isMaxOn_univ_tsum {x : ℕ → β → 
   obtain ⟨m, hmi, hm⟩ := exists_le_lt_of_lt_comb hM hν hi
   exact ⟨m, hiN.trans hmi, hm⟩
 
-/-- **Simons' inequality.** Let `x n` be a sequence of real functions on `β`, uniformly bounded on
-a set `s`. Suppose that every σ-convex combination `∑' n, w n * x n` (with `w n ≥ 0` and
-`∑ w n = 1`) attains its supremum on `s`, and that this supremum is at least `c`. Then for every
-`ε > 0` there is a point `b ∈ s` with `c - ε < x n b` for infinitely many `n`. In other words,
-`sup_{b ∈ s} limsup_n x n b` is at least the infimum over σ-convex combinations of their suprema
-on `s`. -/
+/-- *Simons' inequality.* Let $`x(n)` be a sequence of real functions on {lean}`β`, uniformly
+bounded on a set {lean}`s`. Suppose that every σ-convex combination $`\sum_n w(n) \cdot x(n)` (with
+$`w n \ge 0` and $`\sum_n w(n) = 1`) attains its supremum on {lean}`s`, and that this supremum is at
+least {lean}`c`. Then for every $`\varepsilon > 0` there is a point $`b \in s` with
+$`c - \varepsilon < x n b` for infinitely many $`n`. In other words,
+$`\sup_{b \in s} \limsup_n x n b` is at least the infimum over σ-convex combinations of their
+suprema on {lean}`s`. -/
 theorem exists_frequently_sub_lt_of_isMaxOn_tsum {s : Set β} {x : ℕ → β → ℝ} {M c ε : ℝ}
     (hM : ∀ n, ∀ b ∈ s, |x n b| ≤ M)
     (hmax : ∀ w : ℕ → ℝ, (∀ n, 0 ≤ w n) → HasSum w 1 →

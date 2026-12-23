@@ -7,14 +7,17 @@ module
 
 public import Mathlib.Geometry.Convex.ConvexSpace.Defs
 public import Mathlib.Topology.MetricSpace.HausdorffDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hausdorff dimension of the standard simplex
 
-The weight vectors of `Convexity.StdSimplex ℝ ι`, for a nonempty finite type `ι`, lie in the
-affine hyperplane `∑ v = 1` of `ι → ℝ`, whose Hausdorff dimension is `card ι - 1`. So the standard
-simplex has Hausdorff dimension below `card ι`
-(`Convexity.StdSimplex.dimH_range_weights_lt_card`).
+The weight vectors of {forward_lean}`Convexity.StdSimplex ℝ ι`, for a nonempty finite type $`\iota`,
+lie in the affine hyperplane $`\sum v = 1` of $`\iota \to \mathbb{R}`, whose Hausdorff dimension is
+$`\operatorname{card} \iota - 1`. So the standard simplex has Hausdorff dimension below
+$`\operatorname{card} \iota` ({forward}`Convexity.StdSimplex.dimH_range_weights_lt_card`).
 -/
 
 public section
@@ -23,8 +26,8 @@ open Set Module
 
 namespace Convexity.StdSimplex
 
-/-- The weight vectors of the standard simplex on a nonempty finite type `ι`, as a subset of
-`ι → ℝ`, have Hausdorff dimension below `card ι`. -/
+/-- The weight vectors of the standard simplex on a nonempty finite type {lean}`ι`, as a subset of
+$`\iota \to \mathbb{R}`, have Hausdorff dimension below $`\operatorname{card} \iota`. -/
 theorem dimH_range_weights_lt_card {ι : Type*} [Fintype ι] [Nonempty ι] :
     dimH (range fun t : StdSimplex ℝ ι ↦ ⇑t.weights) < Fintype.card ι := by
   classical

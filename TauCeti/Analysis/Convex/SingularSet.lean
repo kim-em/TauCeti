@@ -9,36 +9,39 @@ public import Mathlib.Analysis.InnerProductSpace.Orthogonal
 public import Mathlib.MeasureTheory.Measure.Basic
 public import TauCeti.Analysis.Convex.Subdifferential.Basic
 import TauCeti.Analysis.InnerProductSpace.LinearIsometry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lipschitz graphs covering multivalued subgradients
 
-For a function on `E × ℝ`, consider points admitting two continuous subgradients with different
-vertical components. These points lie in a countable union of globally Lipschitz graphs over
-`E`. No convexity or regularity assumption on the function is needed: the monotonicity of its
-subdifferential suffices. In finite dimensions, applying this result in each coordinate direction
-is the geometric ingredient for differentiability outside countably many Lipschitz hypersurfaces.
+For a function on $`E \times \mathbb{R}`, consider points admitting two continuous subgradients with
+different vertical components. These points lie in a countable union of globally Lipschitz graphs
+over $`E`. No convexity or regularity assumption on the function is needed: the monotonicity of its
+subdifferential suffices. In finite dimensions, applying this result in each coordinate direction is
+the geometric ingredient for differentiability outside countably many Lipschitz hypersurfaces.
 
-The quantitative step separates the vertical components by `b - a > 0` and bounds the norms of
-the subgradients by `M`. On such a slice, the height is `2 * M / (b - a)`-Lipschitz. Rational
+The quantitative step separates the vertical components by $`b - a > 0` and bounds the norms of the
+subgradients by $`M`. On such a slice, the height is $`2 \cdot M / (b - a)`-Lipschitz. Rational
 separations and natural norm bounds give the countable cover. Mathlib's McShane extension
-`LipschitzOnWith.extend_real` extends the slice heights to all of `E`. Consequently, a measure
-vanishing on every Lipschitz graph sees at most one vertical subgradient component almost
+{name}`LipschitzOnWith.extend_real` extends the slice heights to all of $`E`. Consequently, a
+measure vanishing on every Lipschitz graph sees at most one vertical subgradient component almost
 everywhere.
 
-In an arbitrary real inner product space, splitting orthogonally along `(ℝ ∙ v)ᗮ` and a unit vector
-`v` via `TauCeti.orthogonalLineEquiv` reduces directional subgradient separation to the vertical
-case: points admitting two subgradients with different inner products along `v` lie in a countable
-union of globally Lipschitz graphs over `(ℝ ∙ v)ᗮ`
-(`TauCeti.exists_lipschitzWith_graphs_cover_subdifferential_inner_ne`), without assuming convexity
-or finite dimensionality.
+In an arbitrary real inner product space, splitting orthogonally along $`(\mathbb{R} \cdot v)^\perp`
+and a unit vector $`v` via {name}`TauCeti.orthogonalLineEquiv` reduces directional subgradient
+separation to the vertical case: points admitting two subgradients with different inner products
+along $`v` lie in a countable union of globally Lipschitz graphs over $`(\mathbb{R} \cdot v)^\perp`
+({forward}`TauCeti.exists_lipschitzWith_graphs_cover_subdifferential_inner_ne`), without assuming
+convexity or finite dimensionality.
 
 ## References
 
 * L. Zajíček, *On the differentiation of convex functions in finite and infinite dimensional
   spaces*, Czechoslovak Mathematical Journal 29 (1979), 340–348, for the stronger covering of
   singular sets by differences of convex hypersurfaces.
-* C. Villani, *Topics in Optimal Transportation*, §2.4, for the use of Lipschitz hypersurface
+* C. Villani, _Topics in Optimal Transportation_, §2.4, for the use of Lipschitz hypersurface
   coverings in transport with sources not charging hypersurfaces.
 -/
 
@@ -55,8 +58,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {f : E × ℝ → EReal}
 
 /-- Separating the vertical components of bounded subgradients controls differences of heights.
-The subgradient at the lower point has vertical component at least `b`, and that at the higher
-point has vertical component at most `a`. -/
+The subgradient at the lower point has vertical component at least {lean}`b`, and that at the higher
+point has vertical component at most {lean}`a`. -/
 private theorem sub_mul_le_norm_fst_sub_of_mem_subdifferential
     {x y : E × ℝ} {α β : (E × ℝ) →L[ℝ] ℝ} {a b M : ℝ}
     (hα : α ∈ subdifferential (topDualPairing ℝ (E × ℝ)).flip f x)
@@ -106,7 +109,7 @@ private theorem mul_abs_sub_le_norm_fst_sub_of_mem_subdifferential
 
 /-- A set on which bounded subgradients have uniformly separated vertical components lies on a
 globally Lipschitz graph. The bound is quantitative and does not require a finite-dimensional
-base or a convexity assumption on `f`. -/
+base or a convexity assumption on {lean}`f`. -/
 theorem exists_lipschitzWith_graph_of_subdifferential_separation
     {s : Set (E × ℝ)} {a b : ℝ} (hab : a < b) (M : ℝ≥0)
     (hs : ∀ x ∈ s, ∃ α β : (E × ℝ) →L[ℝ] ℝ,
@@ -187,8 +190,8 @@ theorem exists_lipschitzWith_graphs_cover_subdifferential_vertical_ne
   · exact hcover x β α hβ hα h
 
 /-- A measure vanishing on every Lipschitz graph sees no ambiguity in the vertical component of
-subgradients almost everywhere. No measurability assumption on `f` or finiteness of the measure
-is needed. -/
+subgradients almost everywhere. No measurability assumption on {lean}`f` or finiteness of the
+measure is needed. -/
 theorem ae_subdifferential_vertical_eq_of_null_lipschitz_graphs
     [MeasurableSpace (E × ℝ)] (f : E × ℝ → EReal) {μ : MeasureTheory.Measure (E × ℝ)}
     (hμ : ∀ (K : ℝ≥0) (g : E → ℝ), LipschitzWith K g → μ {x | x.2 = g x.1} = 0) :
@@ -209,9 +212,9 @@ section InnerProduct
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- Points where `f : E → EReal` admits two subgradients with different inner products along a unit
-vector `v` are covered by countably many globally Lipschitz graphs over `(ℝ ∙ v)ᗮ`. Neither
-convexity of `f` nor finite dimensionality of `E` is needed. -/
+/-- Points where {lean}`f : E → EReal` admits two subgradients with different inner products along a
+unit vector {lean}`v` are covered by countably many globally Lipschitz graphs over {lean}`(ℝ ∙ v)ᗮ`.
+Neither convexity of {lean}`f` nor finite dimensionality of {lean}`E` is needed. -/
 theorem exists_lipschitzWith_graphs_cover_subdifferential_inner_ne (f : E → EReal)
     {v : E} (hv : ‖v‖ = 1) :
     ∃ (K : ℚ × ℚ × ℕ → ℝ≥0) (g : (ℚ × ℚ × ℕ) → (ℝ ∙ v)ᗮ → ℝ),

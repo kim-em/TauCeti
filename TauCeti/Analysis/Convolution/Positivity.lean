@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Convolution.Basic
 public import TauCeti.Analysis.Convex.Topology
 
+set_option doc.verso true
+
 /-!
 # Strict positivity of convolutions
 
@@ -22,13 +24,14 @@ and interval supports, without having to prove strict positivity of the factors 
 The geometric step uses that the nonzero sets of continuous functions are open and dense in
 their topological supports.
 
-Finiteness of the integral is retained explicitly. For an integrable factor and a bounded
-continuous factor, the existing
-`MeasureTheory.convolutionExists_of_integrable_of_ae_norm_le` establishes finiteness everywhere,
-and `BddAbove.continuous_convolution_right_of_integrable` establishes continuity.
+Finiteness of the integral is retained explicitly. For an integrable factor and a bounded continuous
+factor, the existing {name}`MeasureTheory.convolutionExists_of_integrable_of_ae_norm_le` establishes
+finiteness everywhere, and {name}`BddAbove.continuous_convolution_right_of_integrable` establishes
+continuity.
 
-The positivity argument uses Mathlib's `integral_pos_of_integrable_nonneg_nonzero`; the
-support geometry uses `IsOpen.add_closure` and `IsOpen.closure_add`.
+The positivity argument uses Mathlib's
+{name}`MeasureTheory.integral_pos_of_integrable_nonneg_ne_zero`;
+the support geometry uses {name}`IsOpen.add_closure` and {name}`IsOpen.closure_add`.
 -/
 
 public section
@@ -70,8 +73,8 @@ variable {E : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E]
 /-- For continuous nonnegative functions with convex topological supports, a finite convolution
 integral is strictly positive exactly in the interior of the sum of those supports.
 
-For functions on `ℝ`, this applies to all interval supports, including unbounded intervals.
-It does not assume that either factor is positive throughout its support interior. -/
+For functions on $`\mathbb{R}`, this applies to all interval supports, including unbounded
+intervals. It does not assume that either factor is positive throughout its support interior. -/
 theorem convolution_pos_iff_mem_interior_add_tsupport (hf : Continuous f) (hg : Continuous g)
     (hf0 : 0 ≤ f) (hg0 : 0 ≤ g) (hfs : Convex ℝ (tsupport f))
     (hgs : Convex ℝ (tsupport g)) (hfg : ConvolutionExistsAt f g x (mul ℝ ℝ) μ) :

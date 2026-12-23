@@ -10,31 +10,35 @@ public import TauCeti.Analysis.Convex.Subdifferential.Basic
 public import TauCeti.MeasureTheory.OptimalTransport.CTransform.Rockafellar
 import TauCeti.Analysis.Convex.Subdifferential.Strong.ConvexMinimizer
 import TauCeti.Analysis.InnerProductSpace.Minty
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rockafellar's maximal monotonicity theorems
 
-The graph `{(x, y) | y ∈ ∂f(x)}` of the subdifferential of any extended-real function is a
-monotone set for every pairing (`TauCeti.isMonotoneSet_subdifferential`). On a real Hilbert space
-`H`, with the inner product as pairing, the graph of the subdifferential of a proper lower
-semicontinuous convex function `f : H → EReal` is maximal monotone; this is **Rockafellar's
-maximal monotonicity theorem**. Following Minty, it suffices that every `z : H` splits as
-`z = x + y` with `y ∈ ∂f(x)`, and `x` is the minimizer of the strongly convex function
-`f + ‖· - z‖² / 2`, its proximal point, at which `z - x ∈ ∂f(x)`
-(`TauCeti.sub_mem_subdifferential_of_forall_le`).
+The graph $`\{(x, y) \mid y \in \partial f(x)\}` of the subdifferential of any extended-real
+function is a monotone set for every pairing ({name}`TauCeti.isMonotoneSet_subdifferential`). On a
+real Hilbert space $`H`, with the inner product as pairing, the graph of the subdifferential of a
+proper lower semicontinuous convex function $`f : H \to \overline{\mathbb{R}}` is maximal monotone;
+this is *Rockafellar's maximal monotonicity theorem*. Following Minty, it suffices that every
+$`z : H` splits as $`z = x + y` with $`y \in \partial f(x)`, and $`x` is the minimizer of the
+strongly convex function $`f + \|\cdot - z\|^2 / 2`, its proximal point, at which
+$`z - x \in \partial f(x)` ({name}`TauCeti.sub_mem_subdifferential_of_forall_le`).
 
-**Rockafellar's cyclic monotonicity theorem** identifies the maximal cyclically monotone sets
-`Γ ⊆ H × H` with the graphs of the subdifferentials of proper lower semicontinuous convex
-functions. A cyclically monotone set lies in the subdifferential graph of a Legendre–Fenchel
-conjugate (`TauCeti.IsCyclicallyMonotone.exists_fenchelConjugate_subset_subdifferential`), which
-is again cyclically monotone; conversely the subdifferential graph of a proper closed convex
-function is maximal even among monotone sets.
+*Rockafellar's cyclic monotonicity theorem* identifies the maximal cyclically monotone sets
+$`\Gamma \subseteq H \times H` with the graphs of the subdifferentials of proper lower
+semicontinuous convex functions. A cyclically monotone set lies in the subdifferential graph of a
+Legendre–Fenchel conjugate
+({name}`TauCeti.IsCyclicallyMonotone.exists_fenchelConjugate_subset_subdifferential`), which is
+again cyclically monotone; conversely the subdifferential graph of a proper closed convex function
+is maximal even among monotone sets.
 
 ## Main results
 
-* `TauCeti.maximal_isMonotoneSet_subdifferential`: **Rockafellar's maximal monotonicity
-  theorem**.
-* `TauCeti.maximal_isCyclicallyMonotone_iff`: **Rockafellar's cyclic monotonicity theorem**.
+* {forward}`TauCeti.maximal_isMonotoneSet_subdifferential`: *Rockafellar's maximal monotonicity
+  theorem*.
+* {forward}`TauCeti.maximal_isCyclicallyMonotone_iff`: *Rockafellar's cyclic monotonicity theorem*.
 
 ## References
 
@@ -43,7 +47,7 @@ function is maximal even among monotone sets.
   22.18, p. 389, and Proposition 22.14, p. 388.
 * J. M. Borwein and J. D. Vanderwerff, *Convex Functions: Constructions, Characterizations and
   Counterexamples*, Cambridge University Press, 2010, Theorem 6.1.5, p. 278.
-* R. T. Rockafellar, On the maximal monotonicity of subdifferential mappings, *Pacific J. Math.*
+* R. T. Rockafellar, On the maximal monotonicity of subdifferential mappings, _Pacific J. Math._
   33 (1970), 209–216.
 -/
 
@@ -57,7 +61,7 @@ namespace TauCeti
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
   {f : H → EReal}
 
-/-- **Rockafellar's maximal monotonicity theorem.** On a real Hilbert space, the graph of the
+/-- *Rockafellar's maximal monotonicity theorem.* On a real Hilbert space, the graph of the
 subdifferential of a proper lower semicontinuous function with convex real epigraph is a maximal
 monotone set for the inner product. -/
 theorem maximal_isMonotoneSet_subdifferential (hf : Convex ℝ {p : H × ℝ | f p.1 ≤ p.2})
@@ -79,9 +83,10 @@ theorem maximal_isMonotoneSet_subdifferential (hf : Convex ℝ {p : H × ℝ | f
     exact hx₀ this
   exact ⟨x, sub_mem_subdifferential_of_forall_le hf (hbot x) hxt hx⟩
 
-/-- **Rockafellar's cyclic monotonicity theorem.** On a real Hilbert space, a set `Γ ⊆ H × H` is
-maximal among the cyclically monotone sets for the inner product exactly when it is the graph of
-the subdifferential of a proper lower semicontinuous function with convex real epigraph. -/
+/-- *Rockafellar's cyclic monotonicity theorem.* On a real Hilbert space, a set
+$`\Gamma \subseteq H \times H` is maximal among the cyclically monotone sets for the inner product
+exactly when it is the graph of the subdifferential of a proper lower semicontinuous function with
+convex real epigraph. -/
 theorem maximal_isCyclicallyMonotone_iff (Γ : Set (H × H)) :
     Maximal (IsCyclicallyMonotone (pairingCost (innerₗ H))) Γ ↔
       ∃ f : H → EReal, Convex ℝ {p : H × ℝ | f p.1 ≤ p.2} ∧ (∀ x, f x ≠ ⊥) ∧

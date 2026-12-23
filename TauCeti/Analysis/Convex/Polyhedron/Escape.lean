@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Convex.Polyhedron.Basic
 public import TauCeti.Analysis.Convex.Recession.Basic
 import Mathlib.Topology.Order.Compact
 
+set_option doc.verso true
+
 /-!
 # Escape from a convex polyhedron
 
@@ -16,10 +18,13 @@ Outside the recession cone, some defining inequality strictly increases along th
 translation direction. Far translates of a compact set therefore miss the polyhedron
 uniformly. This also applies to unbounded polyhedra and polyhedra with lineality.
 
-Adapted from `Mei/Geometry/Convex/Polyhedron/Escape.lean` in
+Adapted from [Mei/Geometry/Convex/Polyhedron/Escape.lean][Escape] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei) at
-`b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache-2.0).
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache-2.0).
 Original copyright (c) 2026 Mei contributors.
+
+[Escape]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/Polyhedron/Escape.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section

@@ -9,42 +9,49 @@ public import TauCeti.Analysis.Distribution.Mass.Extension
 public import TauCeti.Analysis.Distribution.Rectifiable.Mass
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Measure.Subtype
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The mass measure and Borel restrictions of the current of an oriented set
 
-Let `V` be a finite-dimensional real inner product space, `Ω` an open subset, `θ : V → ℝ` a
-multiplicity locally integrable on `Ω` for `μHE[k]`, and `τ : V → Fin k → V` measurable orientation
-frames, orthonormal wherever `θ` does not vanish, with frame current
-`T = Distribution.frameCurrent θ τ`.
+Let $`V` be a finite-dimensional real inner product space, $`\Omega` an open subset,
+$`\theta : V \to \mathbb{R}` a multiplicity locally integrable on $`\Omega` for
+$`\mu\mathrm{HE}[k]`, and $`\tau : V \to \operatorname{Fin}(k) \to V` measurable orientation frames,
+orthonormal wherever $`\theta` does not vanish, with frame current $`T` equal to
+{name}`Distribution.frameCurrent` applied to $`\theta` and $`\tau`.
 
-The **mass measure** of `T` is `|θ| μHE[k]` on `Ω` (`Distribution.massMeasure_frameCurrent`): as a
-measure on `Ω`, `‖T‖ = ((μHE[k]).withDensity |θ|).comap (↑)`. This measure is locally finite since
-`θ` is locally integrable
-(`MeasureTheory.LocallyIntegrableOn.isLocallyFiniteMeasure_comap_withDensity`), hence outer
-regular, and it has the value
-`∫_{U ∩ Ω} |θ| dμHE[k]` on `Ω ∩ U` for every open `U`, which is the local mass of `T` on `U`
-(`Distribution.localMass_frameCurrent`); the mass measure is the only outer regular measure with
-these values (`Distribution.eq_massMeasure_of_preimage_coe`).
+The *mass measure* of $`T` is $`|\theta| \, \mu\mathrm{HE}[k]` on $`\Omega`
+({forward}`Distribution.massMeasure_frameCurrent`): as a measure on $`\Omega`, $`\|T\|` is the
+pullback ({name}`MeasureTheory.Measure.comap`) along the inclusion $`\Omega \to V` of the measure
+with density $`|\theta|` ({name}`MeasureTheory.Measure.withDensity`) with respect to
+$`\mu\mathrm{HE}[k]`. This measure is locally finite since $`\theta` is locally integrable
+({name}`MeasureTheory.LocallyIntegrableOn.isLocallyFiniteMeasure_comap_withDensity`), hence outer
+regular, and it has the value $`\int_{U \cap \Omega} |\theta| \, d\mu\mathrm{HE}[k]` on
+$`\Omega \cap U` for every open $`U`, which is the local mass of $`T` on $`U`
+({name}`Distribution.localMass_frameCurrent`); the mass measure is the only outer regular measure
+with these values ({name}`Distribution.eq_massMeasure_of_preimage_coe`).
 
-The **Borel restriction** of `T` to a Borel set `A` is the frame current of the multiplicity
-`1_A θ` (`Distribution.massRestrict_frameCurrent`); in Simon's notation,
-`τ(M, θ, ξ) ⌞ A = τ(M ∩ A, θ, ξ)`. The current `R` of `1_A θ` has mass measure `‖T‖ ⌞ A`, the
-current `R'` of `1_{Aᶜ} θ` has mass measure `‖T‖ ⌞ Aᶜ`, and `T = R + R'`; such a splitting
-identifies `R` as `T ⌞ A` (`Distribution.massRestrict_eq_of_massMeasure_eq`).
+The *Borel restriction* of $`T` to a Borel set $`A` is the frame current of the multiplicity
+$`1_A \theta` ({forward}`Distribution.massRestrict_frameCurrent`); in Simon's notation,
+$`\tau(M, \theta, \xi) \llcorner A = \tau(M \cap A, \theta, \xi)`. The current $`R` of $`1_A \theta`
+has mass measure $`\|T\| \llcorner A`, the current $`R'` of $`1_{A^c} \theta` has mass measure
+$`\|T\| \llcorner A^c`, and $`T = R + R'`; such a splitting identifies $`R` as $`T \llcorner A`
+({name}`Distribution.massRestrict_eq_of_massMeasure_eq`).
 
 ## Main declarations
 
-* `Distribution.massMeasure_frameCurrent`: `‖T‖ = |θ| μHE[k]` on `Ω`, and
-  `Distribution.massMeasure_frameCurrent_indicator`: the current of `1_A θ` has mass measure
-  `‖T‖ ⌞ A`.
-* `Distribution.massRestrict_frameCurrent`: the Borel restriction of `T` to `A` is the frame
-  current of `1_A θ`.
+* {forward}`Distribution.massMeasure_frameCurrent`: $`\|T\| = |\theta| \, \mu\mathrm{HE}[k]` on
+  $`\Omega`, and {forward}`Distribution.massMeasure_frameCurrent_indicator`: the current of
+  $`1_A \theta` has mass measure $`\|T\| \llcorner A`.
+* {forward}`Distribution.massRestrict_frameCurrent`: the Borel restriction of $`T` to $`A` is the
+  frame current of $`1_A \theta`.
 
 ## References
 
-* L. Simon, *Introduction to Geometric Measure Theory*, Chapter 6, §3 (integer multiplicity
-  rectifiable currents `τ(M, θ, ξ)` and their mass).
+* L. Simon, _Introduction to Geometric Measure Theory_, Chapter 6, §3 (integer multiplicity
+  rectifiable currents $`\tau(M, \theta, \xi)` and their mass).
 -/
 
 public section
@@ -60,8 +67,9 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
   [MeasurableSpace V] [BorelSpace V] {Ω : Opens V} {n : ℕ∞} {k : ℕ} {θ : V → ℝ}
   {τ : V → Fin k → V}
 
-/-- **The mass measure of a frame current** is `|θ| μHE[k]` on `Ω`, for a multiplicity `θ`
-locally integrable on `Ω` and measurable frames `τ`, orthonormal where `θ` does not vanish. -/
+/-- *The mass measure of a frame current* is $`|\theta| \, \mu\mathrm{HE}[k]` on {lean}`Ω`, for a
+multiplicity {lean}`θ` locally integrable on {lean}`Ω` and measurable frames {lean}`τ`, orthonormal
+where {lean}`θ` does not vanish. -/
 theorem massMeasure_frameCurrent (hθ : LocallyIntegrableOn θ Ω μHE[k]) (hτ : Measurable τ)
     (hτo : ∀ x, θ x ≠ 0 → Orthonormal ℝ (τ x)) :
     massMeasure (frameCurrent θ τ : 𝓓^{n}(Ω, V [⋀^Fin k]→L[ℝ] ℝ) →L[ℝ] ℝ) =
@@ -144,8 +152,8 @@ private theorem orthonormal_of_indicator_ne_zero (hτo : ∀ x, θ x ≠ 0 → O
   · exact hτo x (by simpa [hxA] using hx)
   · simp [hxA] at hx
 
-/-- The mass measure of the frame current of `1_A θ` is the mass measure of the frame current of
-`θ` restricted to `A`. -/
+/-- The mass measure of the frame current of $`1_A \theta` is the mass measure of the frame current
+of {lean}`θ` restricted to {lean}`A`. -/
 theorem massMeasure_frameCurrent_indicator (hθ : LocallyIntegrableOn θ Ω μHE[k])
     (hτ : Measurable τ) (hτo : ∀ x, θ x ≠ 0 → Orthonormal ℝ (τ x)) {A : Set V}
     (hA : MeasurableSet A) :
@@ -160,9 +168,10 @@ theorem massMeasure_frameCurrent_indicator (hθ : LocallyIntegrableOn θ Ω μHE
   rw [withDensity_indicator hA, ← restrict_withDensity hA]
   exact (MeasurableEmbedding.subtypeVal Ω.isOpen.measurableSet).comap_restrict _ _
 
-/-- **Borel restriction of a frame current.** For a multiplicity `θ` locally integrable on `Ω`,
-measurable frames `τ`, orthonormal where `θ` does not vanish, and a measurable set `A`, the
-restriction `T ⌞ A` of the frame current `T` of `(θ, τ)` is the frame current of `(1_A θ, τ)`. -/
+/-- *Borel restriction of a frame current.* For a multiplicity {lean}`θ` locally integrable on
+{lean}`Ω`, measurable frames {lean}`τ`, orthonormal where {lean}`θ` does not vanish, and a
+measurable set {lean}`A`, the restriction $`T \llcorner A` of the frame current $`T` of
+$`(\theta, \tau)` is the frame current of $`(1_A \theta, \tau)`. -/
 theorem massRestrict_frameCurrent (hθ : LocallyIntegrableOn θ Ω μHE[k]) (hτ : Measurable τ)
     (hτo : ∀ x, θ x ≠ 0 → Orthonormal ℝ (τ x)) {A : Set V} (hA : MeasurableSet A) :
     massRestrict (frameCurrent θ τ : 𝓓^{n}(Ω, V [⋀^Fin k]→L[ℝ] ℝ) →L[ℝ] ℝ)

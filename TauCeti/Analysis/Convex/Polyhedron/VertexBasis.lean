@@ -9,19 +9,22 @@ public import TauCeti.Analysis.Convex.Polyhedron.Extreme
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 import TauCeti.LinearAlgebra.Basis.IndexEquiv
 import Mathlib.Algebra.Module.Submodule.Union
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pairing the endpoints of bounded edges of a simple polyhedron
 
-Consider the inequalities `d i ≤ x (v i)` on a dual space. At a vertex where the active
+Consider the inequalities $`d(i) \le x(v(i))` on a dual space. At a vertex where the active
 normals are independent, they form a basis. Its coordinate forms are the outgoing edge
 directions. When all vertices are simple, following one of these directions either gives
 a ray or brings us to a second vertex, where exactly one active constraint has changed.
-`TauCeti.exists_dual_forall_linearIndepOn_activeSet` ensures simplicity simultaneously
+{forward}`TauCeti.exists_dual_forall_linearIndepOn_activeSet` ensures simplicity simultaneously
 for all pairwise intersections of a finite family of simplicial cones after translating
 the second cone in each pair by the same generic form.
 
-`TauCeti.exists_involutive_edgeReversal` pairs the two ends of each bounded edge and fixes
+{forward}`TauCeti.exists_involutive_edgeReversal` pairs the two ends of each bounded edge and fixes
 the rays. It records the basis exchange, including the sign of the new coordinate, for use
 in sums over vertices. No boundedness, lattice or integrality hypothesis is needed.
 -/
@@ -84,7 +87,7 @@ variable {𝕜 E ι : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRin
 local notation "𝒜" => activeSet (Dual.eval 𝕜 E ∘ v) d
 local notation "𝒱" => extremePoints 𝕜 (polyhedron (Dual.eval 𝕜 E ∘ v) d)
 
-/-- At a simple vertex of the polyhedron `d i ≤ x (v i)`, the active normals form a basis. -/
+/-- At a simple vertex of the polyhedron $`d(i) \le x(v(i))`, the active normals form a basis. -/
 def dualVertexBasis (x : 𝒱) (h : LinearIndepOn 𝕜 v (𝒜 x)) : Basis (𝒜 x) 𝕜 E :=
   Basis.mk h (by
     apply top_le_iff.mpr
@@ -255,7 +258,7 @@ private theorem EdgeStep.unique {u w z : 𝓕} (hw : EdgeStep h u w) (hz : EdgeS
   have hn : edgeDir h u (v (e i)) < 0 := hz.2
   simp [hkeep i hi, hi] at hn
 
-/-- **Edge reversal for simple polyhedra.** A flag marks the active constraint to leave
+/-- *Edge reversal for simple polyhedra.* A flag marks the active constraint to leave
 at a vertex. A ray has nonnegative derivative on every normal and is fixed. Otherwise the
 other end of the edge is reached at positive time. The marked constraint there is the one
 that replaces the old one, with strictly negative derivative along the original direction. -/

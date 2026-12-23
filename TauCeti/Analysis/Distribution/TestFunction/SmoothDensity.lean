@@ -9,11 +9,13 @@ public import Mathlib.Analysis.Distribution.TestFunction
 import TauCeti.Analysis.Distribution.TestFunction.Banach
 import TauCeti.Analysis.Distribution.TestFunction.PartitionOfUnity
 
+set_option doc.verso true
+
 /-!
 # Density of tests of higher regularity
 
-On any open subset of a real normed space, the inclusion from `C^{n₁}` tests to `C^{n₂}` tests
-has dense range when `n₂ ≤ n₁` and the values lie in a Banach space. In infinite dimension both
+On any open subset of a real normed space, the inclusion from $`C^{n_1}` tests to $`C^{n_2}` tests
+has dense range when $`n_2 \le n_1` and the values lie in a Banach space. In infinite dimension both
 test spaces are zero. Consequently, a continuous linear map to a Hausdorff topological module
 is determined by its values on smooth tests.
 -/
@@ -74,8 +76,8 @@ end TestFunction
 
 namespace Distribution
 
-/-- Continuous linear maps on `C^{n₂}` test functions agree if they agree on the images
-of all `C^{n₁}` test functions under the regularity inclusion, for `n₂ ≤ n₁`. -/
+/-- Continuous linear maps on $`C^{n_2}` test functions agree if they agree on the images
+of all $`C^{n_1}` test functions under the regularity inclusion, for $`n_2 \le n_1`. -/
 theorem ext_of_monoCLM
     {E F G 𝕜 : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
@@ -87,8 +89,8 @@ theorem ext_of_monoCLM
   exact (TestFunction.denseRange_monoCLM 𝕜 hn).equalizer T₁.continuous T₂.continuous
     (funext h)
 
-/-- A continuous linear map on `C^{n₂}` test functions is zero if it vanishes on the images
-of all `C^{n₁}` test functions under the regularity inclusion, for `n₂ ≤ n₁`. -/
+/-- A continuous linear map on $`C^{n_2}` test functions is zero if it vanishes on the images
+of all $`C^{n_1}` test functions under the regularity inclusion, for $`n_2 \le n_1`. -/
 theorem eq_zero_of_forall_monoCLM_apply_eq_zero
     {E F G 𝕜 : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]

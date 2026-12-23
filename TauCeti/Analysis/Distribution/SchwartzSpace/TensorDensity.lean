@@ -11,35 +11,39 @@ import TauCeti.Analysis.Distribution.SchwartzSpace.LinearEquiv
 import TauCeti.Analysis.Distribution.TestFunction.Schwartz
 import TauCeti.Analysis.Distribution.TestFunction.TensorDensity
 import TauCeti.Topology.Algebra.Module.Span
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Density of tensor products of Schwartz functions
 
-Let `D` and `E` be finite-dimensional real normed spaces. The tensor products
-`(t, x) ↦ ψ t * u x` of complex Schwartz functions `ψ` on `D` and `u` on `E`
-(`SchwartzMap.prodSMul`) span a dense subspace of `𝓢(D × E, ℂ)`. It is enough to let `ψ` and
-`u` run through sets whose spans are dense. Iterating, for a finite type `ι` the products
-`v ↦ ∏ᵢ φ i (v i)` (`SchwartzMap.piProd`) span a dense subspace of `𝓢(ι → E, ℂ)`.
+Let $`D` and $`E` be finite-dimensional real normed spaces. The tensor products
+$`(t, x) \mapsto \psi(t) \cdot u(x)` of complex Schwartz functions $`\psi` on $`D` and $`u` on $`E`
+({name}`SchwartzMap.prodSMul`) span a dense subspace of $`\mathcal{S}(D \times E, \mathbb{C})`. It
+is enough to let $`\psi` and $`u` run through sets whose spans are dense. Iterating, for a finite
+type $`\iota` the products $`v \mapsto \prod_i \varphi(i)(v(i))` ({name}`SchwartzMap.piProd`) span a
+dense subspace of $`\mathcal{S}(\iota \to E, \mathbb{C})`.
 
-Consequently a continuous linear map on `𝓢(D × E, ℂ)`, for instance a tempered distribution, is
-determined by its values on the tensor products.
+Consequently a continuous linear map on $`\mathcal{S}(D \times E, \mathbb{C})`, for instance a
+tempered distribution, is determined by its values on the tensor products.
 
 ## Main declarations
 
-* `SchwartzMap.dense_span_prodSMul`: the tensor products `ψ ⊗ u` span a dense subspace of
-  `𝓢(D × E, ℂ)`.
-* `SchwartzMap.dense_span_image2_prodSMul`: the same with `ψ` and `u` restricted to sets with
-  dense spans.
-* `SchwartzMap.dense_span_range_piProd`: the products `∏ᵢ φ i (v i)` span a dense subspace of
-  `𝓢(ι → E, ℂ)`.
-* `SchwartzMap.ext_prodSMul`: a continuous linear map on `𝓢(D × E, ℂ)` is determined by its
-  values on tensor products.
+* {forward}`SchwartzMap.dense_span_prodSMul`: the tensor products $`\psi \otimes u` span a dense
+  subspace of $`\mathcal{S}(D \times E, \mathbb{C})`.
+* {forward}`SchwartzMap.dense_span_image2_prodSMul`: the same with $`\psi` and $`u` restricted to
+  sets with dense spans.
+* {forward}`SchwartzMap.dense_span_range_piProd`: the products $`\prod_i \varphi(i)(v(i))` span a
+  dense subspace of $`\mathcal{S}(\iota \to E, \mathbb{C})`.
+* {forward}`SchwartzMap.ext_prodSMul`: a continuous linear map on
+  $`\mathcal{S}(D \times E, \mathbb{C})` is determined by its values on tensor products.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, §5.1 and §7.1.
-* F. Trèves, *Topological Vector Spaces, Distributions and Kernels*, Chapter 51
-  (`𝓢(ℝᵐ) ⊗̂ 𝓢(ℝⁿ) = 𝓢(ℝᵐ⁺ⁿ)`).
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, §5.1 and §7.1.
+* F. Trèves, _Topological Vector Spaces, Distributions and Kernels_, Chapter 51
+  ($`\mathcal{S}(\mathbb{R}^m) \mathbin{\hat{\otimes}} \mathcal{S}(\mathbb{R}^n) = \mathcal{S}(\mathbb{R}^{m+n})`).
 -/
 
 public section
@@ -54,7 +58,8 @@ namespace SchwartzMap
 variable {D E : Type*} [NormedAddCommGroup D] [NormedSpace ℝ D] [FiniteDimensional ℝ D]
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- A real test function on an open subset of `X`, read as a complex Schwartz function on `X`. -/
+/-- A real test function on an open subset of {lean}`X`, read as a complex Schwartz function on
+{lean}`X`. -/
 private def realTestFunction {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] (Ω : Opens X) :
     𝓓(Ω, ℝ) →L[ℝ] 𝓢(X, ℂ) :=
   (postcompCLM Complex.ofRealCLM).comp (TestFunction.toSchwartzMapCLM ℝ)
@@ -64,9 +69,9 @@ private theorem realTestFunction_apply {X : Type*} [NormedAddCommGroup X] [Norme
     (Ω : Opens X) (φ : 𝓓(Ω, ℝ)) (x : X) : realTestFunction Ω φ x = φ x := by
   simp [realTestFunction]
 
-/-- **Density of tensor products of Schwartz functions.** For finite-dimensional real normed
-spaces `D` and `E`, the tensor products `(t, x) ↦ ψ t * u x` of complex Schwartz functions span a
-dense subspace of `𝓢(D × E, ℂ)`. -/
+/-- *Density of tensor products of Schwartz functions.* For finite-dimensional real normed spaces
+{lean}`D` and {lean}`E`, the tensor products $`(t, x) \mapsto \psi(t) \cdot u(x)` of complex
+Schwartz functions span a dense subspace of $`\mathcal{S}(D \times E, \mathbb{C})`. -/
 theorem dense_span_prodSMul :
     Dense (Submodule.span ℂ (range fun p : 𝓢(D, ℂ) × 𝓢(E, ℂ) ↦ prodSMul p.1 p.2) :
       Set 𝓢(D × E, ℂ)) := by
@@ -94,9 +99,10 @@ theorem dense_span_prodSMul :
   rw [SetLike.mem_coe, hgR]
   exact key _
 
-/-- **Density of tensor products, with restricted factors.** If the spans of `A ⊆ 𝓢(D, ℂ)` and of
-`B ⊆ 𝓢(E, ℂ)` are dense, then the tensor products `ψ ⊗ u` with `ψ ∈ A` and `u ∈ B` span a dense
-subspace of `𝓢(D × E, ℂ)`. -/
+/-- *Density of tensor products, with restricted factors.* If the spans of
+$`A \subseteq \mathcal{S}(D, \mathbb{C})` and of $`B \subseteq \mathcal{S}(E, \mathbb{C})` are
+dense, then the tensor products $`\psi \otimes u` with $`\psi \in A` and $`u \in B` span a dense
+subspace of $`\mathcal{S}(D \times E, \mathbb{C})`. -/
 theorem dense_span_image2_prodSMul {A : Set 𝓢(D, ℂ)} {B : Set 𝓢(E, ℂ)}
     (hA : Dense (Submodule.span ℂ A : Set 𝓢(D, ℂ)))
     (hB : Dense (Submodule.span ℂ B : Set 𝓢(E, ℂ))) :
@@ -122,17 +128,18 @@ theorem dense_span_image2_prodSMul {A : Set 𝓢(D, ℂ)} {B : Set 𝓢(E, ℂ)}
   rintro _ ⟨p, rfl⟩
   exact h₂ p.1 p.2
 
-/-- **Uniqueness on tensor products.** A continuous linear map on `𝓢(D × E, ℂ)`, with values in a
-Hausdorff space, is determined by its values on the tensor products `ψ ⊗ u`. -/
+/-- *Uniqueness on tensor products.* A continuous linear map on
+$`\mathcal{S}(D \times E, \mathbb{C})`, with values in a Hausdorff space, is determined by its
+values on the tensor products $`\psi \otimes u`. -/
 theorem ext_prodSMul {G : Type*} [AddCommMonoid G] [Module ℂ G] [TopologicalSpace G] [T2Space G]
     {T₁ T₂ : 𝓢(D × E, ℂ) →L[ℂ] G}
     (h : ∀ (ψ : 𝓢(D, ℂ)) (u : 𝓢(E, ℂ)), T₁ (prodSMul ψ u) = T₂ (prodSMul ψ u)) : T₁ = T₂ :=
   ContinuousLinearMap.ext_on dense_span_prodSMul <| by rintro _ ⟨p, rfl⟩; exact h p.1 p.2
 
 variable (E) in
-/-- **Density of products over a finite type.** For a finite type `ι`, the products
-`v ↦ ∏ᵢ φ i (v i)` of complex Schwartz functions on `E` span a dense subspace of
-`𝓢(ι → E, ℂ)`. -/
+/-- *Density of products over a finite type.* For a finite type {lean}`ι`, the products
+$`v \mapsto \prod_i \varphi(i)(v(i))` of complex Schwartz functions on {lean}`E` span a dense
+subspace of $`\mathcal{S}(\iota \to E, \mathbb{C})`. -/
 theorem dense_span_range_piProd (ι : Type*) [Fintype ι] :
     Dense (Submodule.span ℂ (range (piProd : (ι → 𝓢(E, ℂ)) → 𝓢(ι → E, ℂ))) :
       Set 𝓢(ι → E, ℂ)) := by

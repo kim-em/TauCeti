@@ -10,34 +10,38 @@ public import TauCeti.Analysis.Distribution.TestFunction.SegmentCurrent
 import Mathlib.Analysis.Normed.Module.HahnBanach
 import TauCeti.Analysis.Convex.Topology
 import TauCeti.Analysis.Distribution.TestFunction.PartitionOfUnity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The mass of the oriented segment current
 
-Let `Ω` be an open set of a real normed space `E`. The oriented segment current `[[p, q]]`
-(`Distribution.segmentCurrent`) integrates test `1`-forms along the segment from `p` to `q`. The
-pointwise norm of a `1`-form used by `Distribution.mass` is its operator norm, which is the dual
-norm of `E`. This file shows that the mass of `[[p, q]]` is at most the length `‖q - p‖` of the
-segment, with equality when `E` is finite-dimensional and the closed segment lies in `Ω`, and that
-`[[p, q]]` is a normal current: its boundary `δ_q - δ_p` has mass at most `2`.
+Let $`\Omega` be an open set of a real normed space $`E`. The oriented segment current $`[[p, q]]`
+({name}`Distribution.segmentCurrent`) integrates test $`1`-forms along the segment from $`p` to
+$`q`. The pointwise norm of a $`1`-form used by {name}`Distribution.mass` is its operator norm,
+which is the dual norm of $`E`. This file shows that the mass of $`[[p, q]]` is at most the length
+$`\|q - p\|` of the segment, with equality when $`E` is finite-dimensional and the closed segment
+lies in $`\Omega`, and that $`[[p, q]]` is a normal current: its boundary $`\delta_q - \delta_p` has
+mass at most $`2`.
 
 The equality is the simplest case of the comparison between the mass of a current carried by a
 smooth curve and the length of the curve. It needs no inner product: the extremal test form is a
-cutoff equal to one near the segment times a norming functional of `q - p`, given by the
-Hahn–Banach theorem. When the segment leaves `Ω`, the mass is in general smaller, since only the
-part of the segment inside `Ω` is tested.
+cutoff equal to one near the segment times a norming functional of $`q - p`, given by the
+Hahn–Banach theorem. When the segment leaves $`\Omega`, the mass is in general smaller, since only
+the part of the segment inside $`\Omega` is tested.
 
 ## Main declarations
 
-* `Distribution.mass_segmentCurrent_le`: `M([[p, q]]) ≤ ‖q - p‖`.
-* `Distribution.mass_segmentCurrent`: `M([[p, q]]) = ‖q - p‖` when `E` is finite-dimensional and
-  `[p, q] ⊆ Ω`.
-* `Distribution.mass_segmentCurrent_comp_extDerivCLM_le`: `M(∂[[p, q]]) ≤ 2`.
-* `Distribution.isNormal_segmentCurrent`: `[[p, q]]` is a normal current.
+* {forward}`Distribution.mass_segmentCurrent_le`: $`M([[p, q]]) \le \|q - p\|`.
+* {forward}`Distribution.mass_segmentCurrent`: $`M([[p, q]]) = \|q - p\|` when $`E` is
+  finite-dimensional and $`[p, q] \subseteq \Omega`.
+* {forward}`Distribution.mass_segmentCurrent_comp_extDerivCLM_le`: $`M(\partial[[p, q]]) \le 2`.
+* {forward}`Distribution.isNormal_segmentCurrent`: $`[[p, q]]` is a normal current.
 
 ## References
 
-* H. Federer, *Geometric Measure Theory*, §4.1.7 (mass and normal currents) and §4.1.8
+* H. Federer, _Geometric Measure Theory_, §4.1.7 (mass and normal currents) and §4.1.8
   (oriented simplexes).
 -/
 
@@ -52,15 +56,16 @@ namespace Distribution
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {Ω : Opens E} {n : ℕ∞}
 
-/-- The mass of the segment current `[[p, q]]` is at most the length `‖q - p‖` of the segment. -/
+/-- The mass of the segment current $`[[p, q]]` is at most the length $`\|q - p\|` of the segment.
+-/
 theorem mass_segmentCurrent_le (p q : E) :
     mass (segmentCurrent p q : 𝓓^{n}(Ω, E [⋀^Fin 1]→L[ℝ] ℝ) →L[ℝ] ℝ) ≤ ‖q - p‖ₑ := by
   refine mass_le_iff.2 fun ω hω => ?_
   rw [← ofReal_norm, ← ofReal_norm]
   exact ENNReal.ofReal_le_ofReal <| (norm_segmentCurrent_apply_le p q ω hω).trans_eq (one_mul _)
 
-/-- **The mass of a segment current is its length.** When `E` is finite-dimensional and the closed
-segment `[p, q]` lies in `Ω`, `M([[p, q]]) = ‖q - p‖`. -/
+/-- *The mass of a segment current is its length.* When {lean}`E` is finite-dimensional and the
+closed segment $`[p, q]` lies in {lean}`Ω`, $`M([[p, q]]) = \|q - p\|`. -/
 theorem mass_segmentCurrent [FiniteDimensional ℝ E] {p q : E} (h : segment ℝ p q ⊆ Ω) :
     mass (segmentCurrent p q : 𝓓^{n}(Ω, E [⋀^Fin 1]→L[ℝ] ℝ) →L[ℝ] ℝ) = ‖q - p‖ₑ := by
   refine le_antisymm (mass_segmentCurrent_le p q) ?_
@@ -85,7 +90,8 @@ theorem mass_segmentCurrent [FiniteDimensional ℝ E] {p q : E} (h : segment ℝ
   have := enorm_le_mass (f := (segmentCurrent p q : 𝓓^{n}(Ω, E [⋀^Fin 1]→L[ℝ] ℝ) →L[ℝ] ℝ)) hω
   rwa [hval, Real.eNorm_of_nonneg (norm_nonneg _), ofReal_norm] at this
 
-/-- The boundary `∂[[p, q]] = δ_q - δ_p` of a segment current has mass at most `2`. -/
+/-- The boundary $`\partial[[p, q]] = \delta_q - \delta_p` of a segment current has mass at most
+$`2`. -/
 theorem mass_segmentCurrent_comp_extDerivCLM_le (p q : E) :
     mass (segmentCurrent p q ∘L extDerivCLM : 𝓓(Ω, E [⋀^Fin 0]→L[ℝ] ℝ) →L[ℝ] ℝ) ≤ 2 := by
   refine mass_le_iff.2 fun g hg => ?_
@@ -98,7 +104,8 @@ theorem mass_segmentCurrent_comp_extDerivCLM_le (p q : E) :
   exact ENNReal.ofReal_le_ofReal <|
     (norm_sub_le _ _).trans (by linarith [hev q, hev p])
 
-/-- **Segment currents are normal**: `[[p, q]]` and its boundary `δ_q - δ_p` have finite mass. -/
+/-- *Segment currents are normal*: $`[[p, q]]` and its boundary $`\delta_q - \delta_p` have finite
+mass. -/
 theorem isNormal_segmentCurrent (p q : E) :
     IsNormal (segmentCurrent p q : 𝓓(Ω, E [⋀^Fin 1]→L[ℝ] ℝ) →L[ℝ] ℝ) :=
   isNormal_succ_iff.2 ⟨ne_top_of_le_ne_top eNorm_ne_top (mass_segmentCurrent_le p q),

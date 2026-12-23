@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Analysis.Convex.Polyhedron.Face
 public import TauCeti.Analysis.Convex.Polyhedron.Rational.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rational presentations of polyhedral faces
@@ -15,16 +18,19 @@ Making selected inequalities of a rational-normal presentation active retains th
 and adds their negatives at the selected indices, which keeps the linear parts rational. This also
 preserves rational offsets when they are present.
 
-The active-constraint classification of convex extreme subsets
-(`IsExtreme.eq_setOf_active`) therefore gives actual rational presentations of all faces of a
-rational-normal polyhedron (`IsExtreme.isRationalNormalPolyhedron`), and of a rational polyhedron
-(`IsExtreme.isRationalPolyhedron`). The argument does not assume that an independently chosen
-exposing functional is rational. Arbitrary real offsets, unbounded polyhedra and lineality are
-allowed.
+The active-constraint classification of convex extreme subsets ({name}`IsExtreme.eq_setOf_active`)
+therefore gives actual rational presentations of all faces of a rational-normal polyhedron
+({forward}`IsExtreme.isRationalNormalPolyhedron`), and of a rational polyhedron
+({forward}`IsExtreme.isRationalPolyhedron`). The argument does not assume that an independently
+chosen exposing functional is rational. Arbitrary real offsets, unbounded polyhedra and lineality
+are allowed.
 
-Adapted from `Mei/Geometry/Convex/Polyhedron/Rational/Face.lean` in
+Adapted from [Mei/Geometry/Convex/Polyhedron/Rational/Face.lean][Face] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei),
-commit `3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca` (Apache 2.0).
+commit [3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca][Mei-3d2e9c8] (Apache 2.0).
+
+[Face]: https://github.com/yuma-mizuno-lean/Mei/blob/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca/Mei/Geometry/Convex/Polyhedron/Rational/Face.lean
+[Mei-3d2e9c8]: https://github.com/yuma-mizuno-lean/Mei/tree/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca
 -/
 
 public section

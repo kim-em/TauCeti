@@ -23,101 +23,111 @@ import TauCeti.Analysis.Calculus.ContDiff.Bounds
 import TauCeti.Analysis.Calculus.ContDiff.FaaDiBruno
 import TauCeti.Analysis.Calculus.FDeriv.Equiv
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Peetre
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivatives of functions of temperate growth
 
 A smooth function whose iterated derivatives are all bounded — or even only those of positive order,
-by the mean value theorem — has temperate growth. Typical examples
-are smooth functions which outside a ball agree with a homogeneous function of degree at most `0`,
-and diffeomorphisms whose derivatives of positive order are bounded.
-So does a smooth function satisfying symbol estimates
-`‖D^k f(x)‖ ≤ C_k (1 + ‖x‖ ^ 2) ^ ((m - k) / 2)` of some real order `m`, and the rescaled
-Bessel potential `x ↦ (1 + ‖c • x‖ ^ 2) ^ r`, together with its multiples
-`x ↦ (a ‖x‖ ^ 2 + c) ^ r` for `0 ≤ a` and `0 < c`. On a real inner product space, so does the
-logarithm `x ↦ log (1 + ‖x‖ ^ 2)` of the squared Japanese bracket, which enters the complex powers
-of the Japanese bracket. So does the exponential `y ↦ exp(i ⟪y, ξ⟫)` of an angular frequency
-`ξ`, which therefore defines a tempered distribution.
-On the real line, so do the functions `x ↦ 1 / (x ± iε)` for `ε ≠ 0`, products of the
-coordinate `x ∓ iε` with `(x² + ε²)⁻¹`.
+by the mean value theorem — has temperate growth. Typical examples are smooth functions which
+outside a ball agree with a homogeneous function of degree at most $`0`, and diffeomorphisms whose
+derivatives of positive order are bounded. So does a smooth function satisfying symbol estimates
+$`\|D^k f(x)\| \le C_k (1 + \|x\|^2)^{(m - k) / 2}` of some real order $`m`, and the rescaled Bessel
+potential $`x \mapsto (1 + \|c \cdot x\|^2)^r`, together with its multiples
+$`x \mapsto (a \|x\|^2 + c)^r` for $`0 \le a` and $`0 < c`. On a real inner product space, so does
+the logarithm $`x \mapsto \log (1 + \|x\|^2)` of the squared Japanese bracket, which enters the
+complex powers of the Japanese bracket. So does the exponential
+$`y \mapsto \exp(i \langle y, \xi \rangle)` of an angular frequency $`\xi`, which therefore defines
+a tempered distribution. On the real line, so do the functions $`x \mapsto 1 / (x \pm i\varepsilon)`
+for $`\varepsilon \ne 0`, products of the coordinate $`x \mp i\varepsilon` with
+$`(x^2 + \varepsilon^2)^{-1}`.
 
-The derivative `Df` of a function `f` of temperate growth has temperate growth, since the iterated
-derivatives of `Df` are those of `f` shifted by one order. So does each directional derivative
-`x ↦ Df(x) v`. These are the coefficients that appear when the Leibniz rule is applied to the
-product of a Schwartz function or a tempered distribution with `f`. Applying a fixed continuous
-linear map `L` to the values, for instance taking coordinates of a matrix-valued `f`, also
+The derivative $`Df` of a function $`f` of temperate growth has temperate growth, since the iterated
+derivatives of $`Df` are those of $`f` shifted by one order. So does each directional derivative
+$`x \mapsto Df(x) v`. These are the coefficients that appear when the Leibniz rule is applied to the
+product of a Schwartz function or a tempered distribution with $`f`. Applying a fixed continuous
+linear map $`L` to the values, for instance taking coordinates of a matrix-valued $`f`, also
 preserves temperate growth.
 
 On a finite-dimensional space the determinant is a polynomial in the matrix entries, so it has
-temperate growth, and so does the Jacobian determinant `x ↦ det Df(x)`. The absolute value of a
-real function of temperate growth without zeros has temperate growth: on the connected space `E`
-the function has constant sign. These give the Jacobian factor `|det Dφ⁻¹|` of a change of
-variables `φ` of Schwartz functions.
+temperate growth, and so does the Jacobian determinant $`x \mapsto \det Df(x)`. The absolute value
+of a real function of temperate growth without zeros has temperate growth: on the connected space
+$`E` the function has constant sign. These give the Jacobian factor $`|\det D\varphi^{-1}|` of a
+change of variables $`\varphi` of Schwartz functions.
 
-When the derivatives of positive order of `φ⁻¹` are bounded, so are all derivatives of the
-Jacobian factor `|det Dφ⁻¹|`. This is an input of the Sobolev estimates for changes of variables
-in `TauCeti.Analysis.Sobolev.BesselPotential.ChangeOfVariables`.
+When the derivatives of positive order of $`\varphi^{-1}` are bounded, so are all derivatives of the
+Jacobian factor $`|\det D\varphi^{-1}|`. This is an input of the Sobolev estimates for changes of
+variables in {module -checked}`TauCeti.Analysis.Sobolev.BesselPotential.ChangeOfVariables`.
 
-If `g ∘ f = id` and `g` has temperate growth, then `‖x‖` is
-bounded by a polynomial in `‖f x‖`, the growth condition of Mathlib's `SchwartzMap.compCLM`.
+If $`g \circ f = id` and $`g` has temperate growth, then $`\|x\|` is bounded by a polynomial in
+$`\|f x\|`, the growth condition of Mathlib's
+{name (scope := "Mathlib.Analysis.Distribution.SchwartzSpace.Basic")}`SchwartzMap.compCLM`.
 
 A smooth map between arbitrary real normed spaces that is affine outside a compact set has
 uniformly bounded derivatives of every positive order and temperate growth. Its order-zero values
 need not be bounded. A measure of temperate growth is finite on compact sets, and on a
-finite-dimensional space it integrates a positive weight `w ≤ 1` such that `w` and `1 / w` both
+finite-dimensional space it integrates a positive weight $`w \le 1` such that $`w` and $`1 / w` both
 have temperate growth.
 
 ## Main results
 
-* `ContDiff.exists_bound_iteratedFDeriv_pos_and_hasTemperateGrowth_of_eqOn_affine`:
+* {forward}`ContDiff.exists_bound_iteratedFDeriv_pos_and_hasTemperateGrowth_of_eqOn_affine`:
   smooth maps affine outside a compact set have bounded positive derivatives and temperate growth.
 
-* `Function.HasTemperateGrowth.of_norm_iteratedFDeriv_le`: bounded derivatives give temperate
+* {forward}`Function.HasTemperateGrowth.of_norm_iteratedFDeriv_le`: bounded derivatives give
+  temperate growth.
+* {forward}`Function.HasTemperateGrowth.of_norm_iteratedFDeriv_le_of_pos`: bounded positive-order
+  derivatives give temperate growth.
+* {forward}`Function.HasTemperateGrowth.of_norm_iteratedFDeriv_le_one_add_norm_sq_rpow`: symbol
+  estimates give temperate growth.
+* {forward}`TauCeti.hasTemperateGrowth_ofReal_one_add_norm_sq_rpow`: the complex-valued Bessel
+  potential $`x \mapsto (1 + \|x\|^2)^r` has temperate growth.
+* {forward}`Function.hasTemperateGrowth_one_add_norm_smul_sq_rpow`,
+  {forward}`Function.hasTemperateGrowth_one_add_norm_sub_sq_rpow`: rescaled and translated Bessel
+  potentials have temperate growth.
+* {forward}`TauCeti.hasTemperateGrowth_mul_norm_sq_add_rpow`: so does $`x \mapsto (a \|x\|^2 + c)^r`
+  for $`0 \le a` and $`0 < c`.
+* {forward}`Function.hasTemperateGrowth_log_one_add_norm_sq`: $`x \mapsto \log (1 + \|x\|^2)` has
+  temperate growth.
+* {forward}`Function.hasTemperateGrowth_norm_sub_pow`: $`y \mapsto \|x - y\|^{2N}` has temperate
   growth.
-* `Function.HasTemperateGrowth.of_norm_iteratedFDeriv_le_of_pos`: bounded positive-order derivatives
-  give temperate growth.
-* `Function.HasTemperateGrowth.of_norm_iteratedFDeriv_le_one_add_norm_sq_rpow`: symbol estimates
-  give temperate growth.
-* `TauCeti.hasTemperateGrowth_ofReal_one_add_norm_sq_rpow`: the complex-valued Bessel potential
-  `x ↦ (1 + ‖x‖ ^ 2) ^ r` has temperate growth.
-* `Function.hasTemperateGrowth_one_add_norm_smul_sq_rpow`,
-  `Function.hasTemperateGrowth_one_add_norm_sub_sq_rpow`: rescaled and translated Bessel potentials
-  have temperate growth.
-* `TauCeti.hasTemperateGrowth_mul_norm_sq_add_rpow`: so does `x ↦ (a ‖x‖ ^ 2 + c) ^ r` for
-  `0 ≤ a` and `0 < c`.
-* `Function.hasTemperateGrowth_log_one_add_norm_sq`: `x ↦ log (1 + ‖x‖ ^ 2)` has temperate growth.
-* `Function.hasTemperateGrowth_norm_sub_pow`: `y ↦ ‖x - y‖ ^ (2N)` has temperate growth.
-* `Function.hasTemperateGrowth_inv_add_mul_I`, `Function.hasTemperateGrowth_inv_sub_mul_I`:
-  `x ↦ 1 / (x ± iε)` on the real line has temperate growth for `ε ≠ 0`.
-* `Function.HasTemperateGrowth.fderiv`: `Df` has temperate growth.
-* `Function.HasTemperateGrowth.fderiv_apply`: `x ↦ Df(x) v` has temperate growth.
-* `Function.HasTemperateGrowth.continuousLinearMap_comp`: `L ∘ f` has temperate growth for a
-  continuous linear map `L`.
-* `Function.HasTemperateGrowth.basis_repr`: the coordinates of `f` in a finite basis have temperate
-  growth.
-* `Function.HasTemperateGrowth.basis_repr_fderiv_apply`: so do the coordinates of `Df(x) v` in a
-  basis.
-* `Function.HasTemperateGrowth.prod`: finite products of functions of temperate growth.
-* `Function.HasTemperateGrowth.mvPolynomial_eval`: a polynomial expression in functions of
+* {forward}`Function.hasTemperateGrowth_inv_add_mul_I`,
+  {forward}`Function.hasTemperateGrowth_inv_sub_mul_I`: $`x \mapsto 1 / (x \pm i\varepsilon)` on the
+  real line has temperate growth for $`\varepsilon \ne 0`.
+* {forward}`Function.HasTemperateGrowth.fderiv`: $`Df` has temperate growth.
+* {forward}`Function.HasTemperateGrowth.fderiv_apply`: $`x \mapsto Df(x) v` has temperate growth.
+* {forward}`Function.HasTemperateGrowth.continuousLinearMap_comp`: $`L \circ f` has temperate growth
+  for a continuous linear map $`L`.
+* {forward}`Function.HasTemperateGrowth.basis_repr`: the coordinates of $`f` in a finite basis have
+  temperate growth.
+* {forward}`Function.HasTemperateGrowth.basis_repr_fderiv_apply`: so do the coordinates of
+  $`Df(x) v` in a basis.
+* {forward}`Function.HasTemperateGrowth.prod`: finite products of functions of temperate growth.
+* {forward}`Function.HasTemperateGrowth.mvPolynomial_eval`: a polynomial expression in functions of
   temperate growth has temperate growth.
-* `Function.HasTemperateGrowth.mvPolynomial_eval_basis_repr`: so does a polynomial in the
+* {forward}`Function.HasTemperateGrowth.mvPolynomial_eval_basis_repr`: so does a polynomial in the
   coordinates of a finite basis.
-* `ContinuousLinearEquiv.hasTemperateGrowth_comp_iff`: precomposing with a continuous linear
-  equivalence preserves and reflects temperate growth.
-* `ContinuousLinearMap.hasTemperateGrowth_det`, `Function.HasTemperateGrowth.det_fderiv`: the
-  determinant and the Jacobian determinant have temperate growth.
-* `Function.HasTemperateGrowth.abs`: `|f|` has temperate growth if `f` has no zeros.
-* `Function.HasTemperateGrowth.abs_det_fderiv_symm`: the Jacobian factor `|det Dφ⁻¹|` of a
-  bijection `φ` such that `φ` and `φ⁻¹` have temperate growth.
-* `Function.HasTemperateGrowth.exists_norm_iteratedFDeriv_abs_det_fderiv_symm_le`: the Jacobian
-  factor `|det Dφ⁻¹|` has a bounded derivative of order `n` when those of `φ⁻¹` of orders `1` to
-  `n + 1` are bounded.
-* `Function.HasTemperateGrowth.exists_norm_le_of_leftInverse`: a polynomial lower bound for
-  `‖f x‖` from a left inverse of temperate growth.
-* `MeasureTheory.Measure.HasTemperateGrowth.isFiniteMeasureOnCompacts`: a measure of temperate
-  growth is finite on compact sets.
-* `MeasureTheory.Measure.HasTemperateGrowth.exists_integrable_hasTemperateGrowth`: a measure of
-  temperate growth integrates a positive weight `w ≤ 1` with `w` and `1 / w` of temperate growth.
+* {forward}`ContinuousLinearEquiv.hasTemperateGrowth_comp_iff`: precomposing with a continuous
+  linear equivalence preserves and reflects temperate growth.
+* {forward}`ContinuousLinearMap.hasTemperateGrowth_det`,
+  {forward}`Function.HasTemperateGrowth.det_fderiv`: the determinant and the Jacobian determinant
+  have temperate growth.
+* {forward}`Function.HasTemperateGrowth.abs`: $`|f|` has temperate growth if $`f` has no zeros.
+* {forward}`Function.HasTemperateGrowth.abs_det_fderiv_symm`: the Jacobian factor
+  $`|\det D\varphi^{-1}|` of a bijection $`\varphi` such that $`\varphi` and $`\varphi^{-1}` have
+  temperate growth.
+* {forward}`Function.HasTemperateGrowth.exists_norm_iteratedFDeriv_abs_det_fderiv_symm_le`: the
+  Jacobian factor $`|\det D\varphi^{-1}|` has a bounded derivative of order $`n` when those of
+  $`\varphi^{-1}` of orders $`1` to $`n + 1` are bounded.
+* {forward}`Function.HasTemperateGrowth.exists_norm_le_of_leftInverse`: a polynomial lower bound for
+  $`\|f x\|` from a left inverse of temperate growth.
+* {forward}`MeasureTheory.Measure.HasTemperateGrowth.isFiniteMeasureOnCompacts`: a measure of
+  temperate growth is finite on compact sets.
+* {forward}`MeasureTheory.Measure.HasTemperateGrowth.exists_integrable_hasTemperateGrowth`: a
+  measure of temperate growth integrates a positive weight $`w \le 1` with $`w` and $`1 / w` of
+  temperate growth.
 -/
 
 public section
@@ -189,7 +199,7 @@ theorem of_norm_iteratedFDeriv_le (hf : ContDiff ℝ ∞ f)
   ⟨hf, fun n ↦ ⟨0, (hbd n).imp fun C hC x ↦ by simpa using hC x⟩⟩
 
 /-- A smooth function whose iterated derivatives of all positive orders are bounded has temperate
-growth: the mean value theorem bounds `‖f x‖` linearly by `‖f 0‖ + C₁ ‖x‖`. -/
+growth: the mean value theorem bounds $`\|f x\|` linearly by $`\|f 0\| + C_1 \|x\|`. -/
 theorem of_norm_iteratedFDeriv_le_of_pos (hf : ContDiff ℝ ∞ f)
     (hbd : ∀ n : ℕ, 1 ≤ n → ∃ C, ∀ x, ‖iteratedFDeriv ℝ n f x‖ ≤ C) : f.HasTemperateGrowth := by
   refine ⟨hf, fun n ↦ ?_⟩
@@ -210,8 +220,8 @@ theorem of_norm_iteratedFDeriv_le_of_pos (hf : ContDiff ℝ ∞ f)
   · obtain ⟨C, hC⟩ := hbd (n + 1) (by omega)
     exact ⟨0, C, fun x ↦ by simpa using hC x⟩
 
-/-- **Symbol estimates give temperate growth.** A smooth function whose `k`-th derivative is
-bounded by `C_k (1 + ‖x‖²) ^ ((m - k) / 2)` for every `k` has temperate growth. -/
+/-- *Symbol estimates give temperate growth.* A smooth function whose $`k`-th derivative is
+bounded by $`C_k (1 + \|x\|^2)^{(m - k) / 2}` for every $`k` has temperate growth. -/
 theorem of_norm_iteratedFDeriv_le_one_add_norm_sq_rpow {m : ℝ} (hf : ContDiff ℝ ∞ f)
     (hbound : ∀ k : ℕ, ∃ C, ∀ x, ‖iteratedFDeriv ℝ k f x‖ ≤ C * (1 + ‖x‖ ^ 2) ^ ((m - k) / 2)) :
     f.HasTemperateGrowth := by
@@ -236,23 +246,23 @@ theorem fderiv (hf : f.HasTemperateGrowth) : (fderiv ℝ f).HasTemperateGrowth :
   obtain ⟨k, C, h⟩ := hf.2 (n + 1)
   exact ⟨k, C, fun x ↦ by simpa only [norm_iteratedFDeriv_fderiv] using h x⟩
 
-/-- A directional derivative `x ↦ Df(x) v` of a function of temperate growth has temperate
+/-- A directional derivative $`x \mapsto Df(x) v` of a function of temperate growth has temperate
 growth. -/
 theorem fderiv_apply (hf : f.HasTemperateGrowth) (v : E) :
     (fun x ↦ _root_.fderiv ℝ f x v).HasTemperateGrowth :=
   (ContinuousLinearMap.apply ℝ F v).hasTemperateGrowth.comp hf.fderiv
 
-/-- Applying a fixed continuous linear map `L` to the values of a function of temperate growth gives
-a function of temperate growth. The map `L` may be linear over a normed `ℝ`-algebra `𝕜`, such
-as `ℂ`. -/
+/-- Applying a fixed continuous linear map {lean}`L` to the values of a function of temperate growth
+gives a function of temperate growth. The map {lean}`L` may be linear over a normed
+$`\mathbb{R}`-algebra {lean}`𝕜`, such as $`\mathbb{C}`. -/
 theorem continuousLinearMap_comp {𝕜 G : Type*} [NontriviallyNormedField 𝕜] [NormedAlgebra ℝ 𝕜]
     [NormedSpace 𝕜 F] [IsScalarTower ℝ 𝕜 F] [NormedAddCommGroup G] [NormedSpace ℝ G]
     [NormedSpace 𝕜 G] [IsScalarTower ℝ 𝕜 G] (L : F →L[𝕜] G) (hf : f.HasTemperateGrowth) :
     (L ∘ f).HasTemperateGrowth :=
   (L.restrictScalars ℝ).hasTemperateGrowth.comp hf
 
-/-- The coordinates `x ↦ b.repr (f x) i` of a function of temperate growth in a finite basis `b`
-have temperate growth. -/
+/-- The coordinates {lean}`fun x ↦ b.repr (f x) i` of a function of temperate growth in a finite
+basis {lean}`b` have temperate growth. -/
 theorem basis_repr {𝕜 ι : Type*} [NontriviallyNormedField 𝕜] [NormedAlgebra ℝ 𝕜] [CompleteSpace 𝕜]
     [Finite ι] [NormedSpace 𝕜 F] [IsScalarTower ℝ 𝕜 F]
     (hf : f.HasTemperateGrowth) (b : Module.Basis ι 𝕜 F) (i : ι) :
@@ -260,9 +270,9 @@ theorem basis_repr {𝕜 ι : Type*} [NontriviallyNormedField 𝕜] [NormedAlgeb
   have := b.finiteDimensional_of_finite
   exact hf.continuousLinearMap_comp (LinearMap.toContinuousLinearMap (b.coord i))
 
-/-- The coordinates in a basis `b` of the directional derivative `x ↦ Df(x) v` of a function `f` of
-temperate growth have temperate growth. These are the coefficients of the chain rule for
-composition with `f`. -/
+/-- The coordinates in a basis {lean}`b` of the directional derivative $`x \mapsto Df(x) v` of a
+function {lean}`f` of temperate growth have temperate growth. These are the coefficients of the
+chain rule for composition with {lean}`f`. -/
 theorem basis_repr_fderiv_apply {𝕜 ι : Type*} [RCLike 𝕜] [Finite ι]
     (hf : f.HasTemperateGrowth) (b : Module.Basis ι ℝ F) (v : E) (i : ι) :
     (fun x ↦ ((b.repr (_root_.fderiv ℝ f x v) i : ℝ) : 𝕜)).HasTemperateGrowth :=
@@ -279,9 +289,9 @@ theorem prod {ι R : Type*} [NormedCommRing R] [NormedAlgebra ℝ R] {f : ι →
     simp only [Finset.prod_insert ha]
     exact (hf a (by simp)).mul (ih fun i hi ↦ hf i (by simp [hi]))
 
-/-- **Polynomials in functions of temperate growth have temperate growth.** If each `f i` has
-temperate growth, so does `x ↦ P(f₁ x, …, fₙ x)` for every polynomial `P` with coefficients in the
-target algebra. -/
+/-- *Polynomials in functions of temperate growth have temperate growth.* If each $`f_i` has
+temperate growth, so does $`x \mapsto P(f_1 x, \ldots, f_n x)` for every polynomial {lean}`P` with
+coefficients in the target algebra. -/
 theorem mvPolynomial_eval {ι R : Type*} [NormedCommRing R] [NormedAlgebra ℝ R] {f : ι → E → R}
     (hf : ∀ i, (f i).HasTemperateGrowth) (P : MvPolynomial ι R) :
     (fun x ↦ MvPolynomial.eval (fun i ↦ f i x) P).HasTemperateGrowth := by
@@ -296,22 +306,23 @@ theorem mvPolynomial_eval {ι R : Type*} [NormedCommRing R] [NormedAlgebra ℝ R
     simp only [map_mul, MvPolynomial.eval_X]
     exact hp.fun_mul (hf i)
 
-/-- A polynomial `x ↦ P(b.repr x)` in the coordinates of a finite basis `b` has temperate
-growth. -/
+/-- A polynomial $`x \mapsto P(\operatorname{repr}_b(x))` in the coordinates of a finite basis
+{lean}`b` has temperate growth. -/
 theorem mvPolynomial_eval_basis_repr {𝕜 ι : Type*} [RCLike 𝕜] [Finite ι]
     (b : Module.Basis ι ℝ E) (P : MvPolynomial ι 𝕜) :
     (fun x ↦ MvPolynomial.eval (fun i ↦ (b.repr x i : 𝕜)) P).HasTemperateGrowth :=
   mvPolynomial_eval (fun i ↦ (RCLike.ofRealCLM (K := 𝕜)).hasTemperateGrowth.comp
     (HasTemperateGrowth.id.basis_repr b i)) P
 
-/-- If `g ∘ f = id` with `g` of temperate growth, then `‖x‖` is bounded by a polynomial in
-`‖f x‖`. -/
+/-- If $`g \circ f = id` with {lean}`g` of temperate growth, then $`\|x\|` is bounded by a
+polynomial in $`\|f x\|`. -/
 theorem exists_norm_le_of_leftInverse {g : F → E} (hg : g.HasTemperateGrowth)
     (h : LeftInverse g f) : ∃ (k : ℕ) (C : ℝ), ∀ x, ‖x‖ ≤ C * (1 + ‖f x‖) ^ k := by
   obtain ⟨k, C, hC⟩ := hg.2 0
   exact ⟨k, C, fun x ↦ by simpa [h x] using hC (f x)⟩
 
-/-- A continuous real function without zeros on `E` has the constant sign of its value at `0`. -/
+/-- A continuous real function without zeros on {lean}`E` has the constant sign of its value at
+$`0`. -/
 private theorem abs_eq_sign_mul {f : E → ℝ} (hf : Continuous f) (h0 : ∀ x, f x ≠ 0) (x : E) :
     |f x| = (SignType.sign (f 0) : ℝ) * f x := by
   rw [← sign_mul_self, isPreconnected_univ.sign_eq_of_continuousOn hf.continuousOn
@@ -352,16 +363,17 @@ theorem ContinuousLinearMap.hasTemperateGrowth_det {E : Type*} [NormedAddCommGro
   exact Function.HasTemperateGrowth.sum fun σ _ ↦
     (Function.HasTemperateGrowth.const _).fun_mul (hprod σ)
 
-/-- The Jacobian determinant `x ↦ det Df(x)` of a function of temperate growth on a
+/-- The Jacobian determinant $`x \mapsto \det Df(x)` of a function of temperate growth on a
 finite-dimensional space has temperate growth. -/
 theorem Function.HasTemperateGrowth.det_fderiv {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] {f : E → E} (hf : f.HasTemperateGrowth) :
     (fun x ↦ (_root_.fderiv ℝ f x).det).HasTemperateGrowth :=
   ContinuousLinearMap.hasTemperateGrowth_det.comp hf.fderiv
 
-/-- For a bijection `φ` of a finite-dimensional space such that `φ` and `φ⁻¹` have temperate
-growth, the Jacobian factor `y ↦ |det Dφ⁻¹(y)|` of the change of variables has temperate growth:
-`det Dφ⁻¹(y)` has no zeros, being the reciprocal of `det Dφ(φ⁻¹ y)`. -/
+/-- For a bijection {lean}`φ` of a finite-dimensional space such that {lean}`φ` and $`\varphi^{-1}`
+have temperate growth, the Jacobian factor $`y \mapsto |\det D\varphi^{-1}(y)|` of the change of
+variables has temperate growth: $`\det D\varphi^{-1}(y)` has no zeros, being the reciprocal of
+$`\det D\varphi(\varphi^{-1}(y))`. -/
 theorem Function.HasTemperateGrowth.abs_det_fderiv_symm {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] {φ : E ≃ E} (hφ : (φ : E → E).HasTemperateGrowth)
     (hψ : (φ.symm : E → E).HasTemperateGrowth) :
@@ -369,8 +381,9 @@ theorem Function.HasTemperateGrowth.abs_det_fderiv_symm {E : Type*} [NormedAddCo
   hψ.det_fderiv.abs fun y ↦ φ.det_fderiv_symm_ne_zero (hφ.1.differentiable (by simp) _)
     (hψ.1.differentiable (by simp) y)
 
-/-- If `φ` and `φ⁻¹` have temperate growth and the derivatives of `φ⁻¹` of orders `1` to `n + 1`
-are bounded, then the derivative of order `n` of the Jacobian factor `|det Dφ⁻¹|` is bounded. -/
+/-- If {lean}`φ` and $`\varphi^{-1}` have temperate growth and the derivatives of $`\varphi^{-1}` of
+orders $`1` to $`n + 1` are bounded, then the derivative of order {lean}`n` of the Jacobian factor
+$`|\det D\varphi^{-1}|` is bounded. -/
 theorem Function.HasTemperateGrowth.exists_norm_iteratedFDeriv_abs_det_fderiv_symm_le
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] {φ : E ≃ E}
     (hφ : (φ : E → E).HasTemperateGrowth) (hψ : (φ.symm : E → E).HasTemperateGrowth) (n : ℕ)
@@ -403,24 +416,24 @@ namespace Function
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 
-/-- The rescaled Bessel potential `x ↦ (1 + ‖c • x‖ ^ 2) ^ r` has temperate growth. -/
+/-- The rescaled Bessel potential $`x \mapsto (1 + \|c \cdot x\|^2)^r` has temperate growth. -/
 @[fun_prop]
 theorem hasTemperateGrowth_one_add_norm_smul_sq_rpow (c r : ℝ) :
     (fun x : H ↦ (1 + ‖c • x‖ ^ 2) ^ r).HasTemperateGrowth :=
   (hasTemperateGrowth_one_add_norm_sq_rpow H r).comp (by fun_prop)
 
-/-- The complex-valued Bessel potential `x ↦ (1 + ‖x‖ ^ 2) ^ r` has temperate growth. -/
+/-- The complex-valued Bessel potential $`x \mapsto (1 + \|x\|^2)^r` has temperate growth. -/
 theorem _root_.TauCeti.hasTemperateGrowth_ofReal_one_add_norm_sq_rpow (r : ℝ) :
     (fun x : H ↦ (((1 + ‖x‖ ^ 2) ^ r : ℝ) : ℂ)).HasTemperateGrowth :=
   _root_.Complex.hasTemperateGrowth_ofReal.comp (hasTemperateGrowth_one_add_norm_sq_rpow H r)
 
-/-- The translated Bessel potential `y ↦ (1 + ‖x - y‖ ^ 2) ^ r` has temperate growth. -/
+/-- The translated Bessel potential $`y \mapsto (1 + \|x - y\|^2)^r` has temperate growth. -/
 theorem hasTemperateGrowth_one_add_norm_sub_sq_rpow (x : H) (r : ℝ) :
     (fun y : H ↦ (1 + ‖x - y‖ ^ 2) ^ r).HasTemperateGrowth :=
   (hasTemperateGrowth_one_add_norm_sq_rpow H r).comp (by fun_prop)
 
-/-- For `0 ≤ a` and `0 < c`, the function `x ↦ (a ‖x‖ ^ 2 + c) ^ r` has temperate growth: it is
-`c ^ r (1 + ‖√(a / c) • x‖ ^ 2) ^ r`, a multiple of a rescaled Bessel potential. -/
+/-- For $`0 \le a` and $`0 < c`, the function $`x \mapsto (a \|x\|^2 + c)^r` has temperate growth:
+it is $`c^r (1 + \|\sqrt{a / c} \cdot x\|^2)^r`, a multiple of a rescaled Bessel potential. -/
 theorem _root_.TauCeti.hasTemperateGrowth_mul_norm_sq_add_rpow {a c : ℝ} (ha : 0 ≤ a) (hc : 0 < c)
     (r : ℝ) :
     (fun x : H ↦ (a * ‖x‖ ^ 2 + c) ^ r).HasTemperateGrowth := by
@@ -435,8 +448,8 @@ theorem _root_.TauCeti.hasTemperateGrowth_mul_norm_sq_add_rpow {a c : ℝ} (ha :
   rw [h]
   fun_prop
 
-/-- On a real inner product space `H`, the logarithm `x ↦ log (1 + ‖x‖ ^ 2)` of the squared
-Japanese bracket has temperate growth. -/
+/-- On a real inner product space {lean}`H`, the logarithm $`x \mapsto \log (1 + \|x\|^2)` of the
+squared Japanese bracket has temperate growth. -/
 @[fun_prop]
 theorem hasTemperateGrowth_log_one_add_norm_sq :
     (fun x : H ↦ Real.log (1 + ‖x‖ ^ 2)).HasTemperateGrowth := by
@@ -461,13 +474,15 @@ theorem hasTemperateGrowth_log_one_add_norm_sq :
     have := Real.log_le_sub_one_of_pos (by linarith : (0 : ℝ) < 1 + ‖x‖ ^ 2)
     nlinarith [norm_nonneg x]
 
-/-- The exponential `y ↦ exp(i ⟪y, ξ⟫)` of angular frequency `ξ` has temperate growth. -/
+/-- The exponential $`y \mapsto \exp(i \langle y, \xi \rangle)` of angular frequency {lean}`ξ` has
+temperate growth. -/
 @[fun_prop]
 theorem hasTemperateGrowth_exp_inner_mul_I (ξ : H) :
     (fun y : H ↦ Complex.exp (inner ℝ y ξ * Complex.I)).HasTemperateGrowth :=
   Complex.hasTemperateGrowth_exp_mul_I.comp (by fun_prop)
 
-/-- For `ε ≠ 0`, the function `1 / (x + iε)` on the real line has temperate growth. -/
+/-- For $`\varepsilon \ne 0`, the function $`1 / (x + i\varepsilon)` on the real line has temperate
+growth. -/
 theorem hasTemperateGrowth_inv_add_mul_I {ε : ℝ} (hε : ε ≠ 0) :
     (fun x : ℝ ↦ ((x : ℂ) + ε * Complex.I)⁻¹).HasTemperateGrowth := by
   have h := (_root_.Complex.hasTemperateGrowth_ofReal.sub (.const (ε * Complex.I))).mul
@@ -481,12 +496,13 @@ theorem hasTemperateGrowth_inv_add_mul_I {ε : ℝ} (hε : ε ≠ 0) :
   rw [Complex.inv_def, Complex.normSq_add_mul_I]
   simp [sub_eq_add_neg]
 
-/-- For `ε ≠ 0`, the function `1 / (x - iε)` on the real line has temperate growth. -/
+/-- For $`\varepsilon \ne 0`, the function $`1 / (x - i\varepsilon)` on the real line has temperate
+growth. -/
 theorem hasTemperateGrowth_inv_sub_mul_I {ε : ℝ} (hε : ε ≠ 0) :
     (fun x : ℝ ↦ ((x : ℂ) - ε * Complex.I)⁻¹).HasTemperateGrowth := by
   simpa [sub_eq_add_neg] using hasTemperateGrowth_inv_add_mul_I (neg_ne_zero.2 hε)
 
-/-- An even power `y ↦ ‖x - y‖ ^ (2N)` of the distance to a point has temperate growth. -/
+/-- An even power $`y \mapsto \|x - y\|^{2N}` of the distance to a point has temperate growth. -/
 theorem hasTemperateGrowth_norm_sub_pow (x : H) (N : ℕ) :
     (fun y : H ↦ ‖x - y‖ ^ (2 * N)).HasTemperateGrowth := by
   have h : (fun y : H ↦ ‖x - y‖ ^ (2 * N)) = ((fun z : H ↦ ‖z‖ ^ 2) ∘ fun y ↦ x - y) ^ N := by
@@ -499,7 +515,7 @@ end Function
 
 open MeasureTheory
 
-/-- A measure of temperate growth is finite on compact sets: `(1 + ‖x‖) ^ (-n)` is integrable and
+/-- A measure of temperate growth is finite on compact sets: $`(1 + \|x\|)^{-n}` is integrable and
 bounded below by a positive constant on any bounded set. -/
 theorem MeasureTheory.Measure.HasTemperateGrowth.isFiniteMeasureOnCompacts
     {E : Type*} [NormedAddCommGroup E] [MeasurableSpace E] (μ : Measure E)
@@ -513,12 +529,12 @@ theorem MeasureTheory.Measure.HasTemperateGrowth.isFiniteMeasureOnCompacts
   rw [Set.mem_ofPred_eq, Real.norm_of_nonneg (by positivity)]
   exact Real.rpow_le_rpow_of_nonpos (by positivity) (by linarith) (by simp)
 
-/-- **A weight of temperate growth.** A measure `μ` of temperate growth on a finite-dimensional
-space integrates a function `w` with `0 < w ≤ 1` such that both `w` and `1 / w` have temperate
-growth. Multiplication by `w` and by `1 / w` therefore maps Schwartz functions to Schwartz
-functions, and the measure `w μ` is finite, with `‖w g‖_{L¹(μ)} = ‖g‖_{L¹(w μ)}`. One such
-weight is `w x = (1 + ‖e x‖ ^ 2) ^ (-n)` for a linear isomorphism `e` onto a Euclidean space and
-`n` large. -/
+/-- *A weight of temperate growth.* A measure {lean}`μ` of temperate growth on a finite-dimensional
+space integrates a function $`w` with $`0 < w \le 1` such that both $`w` and $`1 / w` have temperate
+growth. Multiplication by $`w` and by $`1 / w` therefore maps Schwartz functions to Schwartz
+functions, and the measure $`w \mu` is finite, with $`\|w g\|_{L^1(\mu)} = \|g\|_{L^1(w \mu)}`. One
+such weight is $`w x = (1 + \|e x\|^2)^{-n}` for a linear isomorphism $`e` onto a Euclidean space
+and $`n` large. -/
 theorem MeasureTheory.Measure.HasTemperateGrowth.exists_integrable_hasTemperateGrowth
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [MeasurableSpace E] [BorelSpace E] (μ : Measure E) [μ.HasTemperateGrowth] :

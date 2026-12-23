@@ -8,24 +8,27 @@ module
 public import Mathlib.Analysis.Convex.Uniform.Space
 public import Mathlib.Analysis.Normed.Operator.LinearIsometry
 import Mathlib.Analysis.Normed.Module.RCLike.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The modulus of convexity
 
 The modulus of convexity measures the uniform deficit in the triangle inequality for
-points of the closed unit ball separated by at least `ε`. We use
-`1 - ‖x + y‖ / 2`, which agrees with the usual midpoint deficit in a real normed space.
+points of the closed unit ball separated by at least $`\varepsilon`. We use
+$`1 - \|x + y\| / 2`, which agrees with the usual midpoint deficit in a real normed space.
 The infimum is capped at one: thus the modulus is one when no admissible pair exists,
-including for `ε > 2` and, in the zero space, for every positive `ε`.
+including for $`\varepsilon > 2` and, in the zero space, for every positive $`\varepsilon`.
 
-`le_modulusOfConvexity_iff` characterizes lower bounds without unfolding the infimum.
-For real normed spaces, positivity at every positive separation is equivalent to
-`UniformConvexSpace`. Linear isometric embeddings can only decrease the modulus when
-passing to the ambient space; isometric equivalences preserve it.
+{forward (full := TauCeti.le_modulusOfConvexity_iff)}`le_modulusOfConvexity_iff` characterizes lower
+bounds without unfolding the infimum. For real normed spaces, positivity at every positive
+separation is equivalent to {name}`UniformConvexSpace`. Linear isometric embeddings can only
+decrease the modulus when passing to the ambient space; isometric equivalences preserve it.
 
 ## References
 
-* R. E. Megginson, *An Introduction to Banach Space Theory*, §5.2.
+* R. E. Megginson, _An Introduction to Banach Space Theory_, §5.2.
 -/
 
 public section
@@ -37,7 +40,7 @@ namespace TauCeti
 variable (E : Type*) [SeminormedAddCommGroup E]
 
 /-- The closed-unit-ball modulus of convexity, with value one if there is no pair
-at distance at least `ε`. -/
+at distance at least {lean}`ε`. -/
 noncomputable def modulusOfConvexity (ε : ℝ) : ℝ :=
   sInf (insert 1 {d | ∃ x y : E, ‖x‖ ≤ 1 ∧ ‖y‖ ≤ 1 ∧ ε ≤ ‖x - y‖ ∧
     d = 1 - ‖x + y‖ / 2})

@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Convex.Polyhedron.Face
 import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
 
+set_option doc.verso true
+
 /-!
 # Directions of finite intersections of affine halfspaces
 
@@ -18,18 +20,20 @@ arbitrary offsets, unboundedness and lineality. At a point with a prescribed set
 active inequalities, the direction of the active face is the common kernel of
 those rows restricted to the ambient affine subspace.
 
-The argument uses `Convex.exists_mem_zero_iff_forall` to choose a point with
+The argument uses {name}`Convex.exists_mem_zero_iff_forall` to choose a point with
 exactly the universally active constraints, and
-`TauCeti.exists_pos_lineMap_neg_forall_le` to move a short distance in any
+{name}`TauCeti.exists_pos_lineMap_neg_forall_le` to move a short distance in any
 vector annihilated by those constraints.
 
 ## Attribution
 
-Adapted from `Mei/Geometry/Convex/Polyhedron/Direction.lean` in
+Adapted from [Mei/Geometry/Convex/Polyhedron/Direction.lean][Direction] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`9cf969cdee9748087aae45dbf4888a130890655c` (Apache 2.0).
+[9cf969cdee9748087aae45dbf4888a130890655c][Mei-9cf969c] (Apache 2.0).
 Original author: Codex; original copyright: Mei contributors.
 
+[Direction]: https://github.com/yuma-mizuno-lean/Mei/blob/9cf969cdee9748087aae45dbf4888a130890655c/Mei/Geometry/Convex/Polyhedron/Direction.lean
+[Mei-9cf969c]: https://github.com/yuma-mizuno-lean/Mei/tree/9cf969cdee9748087aae45dbf4888a130890655c
 -/
 
 public section
@@ -40,7 +44,7 @@ open Set AffineSubspace AffineMap
 
 variable {V ι : Type*} [AddCommGroup V] [Module ℝ V] [Finite ι]
 
-/-- At a point where precisely the rows in `I` are active, the direction of the
+/-- At a point where precisely the rows in {lean}`I` are active, the direction of the
 active face is their common kernel inside the ambient affine subspace. -/
 theorem vectorSpan_setOf_active_eq (g : ι → (V →ᵃ[ℝ] ℝ)) (A : AffineSubspace ℝ V)
     (I : Set ι) {p : V} (hp : p ∈ A) (hpI : ∀ l ∈ I, g l p = 0)

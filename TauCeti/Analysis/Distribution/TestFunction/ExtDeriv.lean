@@ -12,51 +12,61 @@ public import TauCeti.Analysis.Distribution.TestFunction.Divergence
 import TauCeti.Analysis.Calculus.DifferentialForm.Basic
 import TauCeti.Analysis.Normed.Module.Alternating.Uncurry.Fin
 import TauCeti.Topology.Algebra.Module.Alternating.TopDegree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The exterior derivative of test forms
 
-For an open set `Ω` of a real normed space `E`, a *test `k`-form* on `Ω` with coefficients in
-`F` is a test function `ω ∈ 𝓓(Ω, E [⋀^Fin k]→L[ℝ] F)`: a smooth compactly supported `k`-form whose
-support lies in `Ω`. This file packages Mathlib's exterior derivative `extDeriv` of differential
-forms on normed spaces as a continuous linear map between test forms, in the style of Mathlib's
-`TestFunction.fderivCLM`.
+For an open set $`\Omega` of a real normed space $`E`, a _test $`k`-form_ on $`\Omega` with
+coefficients in $`F` is a test function $`\omega \in \mathcal{D}(\Omega, \cdot)` with values in the
+continuous alternating $`k`-linear maps from $`E` to $`F`: a smooth compactly supported $`k`-form
+whose support lies in $`\Omega`. This file packages Mathlib's exterior derivative {name}`extDeriv`
+of differential forms on normed spaces as a continuous linear map between test forms, in the style
+of Mathlib's {name}`TestFunction.fderivCLM`.
 
-Test forms are the Euclidean chart model of the test forms acted on by currents: a `k`-current
-on `Ω` is a continuous linear functional `T` on test `k`-forms, and its boundary is the transpose
-`∂T = T ∘ d` of this exterior derivative. The identity `d ∘ d = 0` gives `∂ ∘ ∂ = 0`.
+Test forms are the Euclidean chart model of the test forms acted on by currents: a $`k`-current on
+$`\Omega` is a continuous linear functional $`T` on test $`k`-forms, and its boundary is the
+transpose $`\partial T = T \circ d` of this exterior derivative. The identity $`d \circ d = 0` gives
+$`\partial \circ \partial = 0`.
 
-For a constant form `α`, a vector `y` and a scalar test function `g`, Cartan's formula reads
-`d (g • ι_y α) + ι_y d (g • α) = ∂_y g • α`, where `ι_y α` is the interior product. In degree
-`k + 1 ≥ dim E` the second term vanishes, so `g • ι_y α` has exterior derivative `∂_y g • α`.
-Consequently, if a continuous linear functional `T` on test `(k + 1)`-forms, `k + 1 ≥ dim E`,
-annihilates every exact test form, then the scalar distribution `g ↦ T (g • α)` has vanishing
-distributional derivatives in every direction. This is the step that
-reduces the constancy theorem for top-degree currents without boundary to the constancy of scalar
-distributions whose derivatives all vanish.
+For a constant form $`\alpha`, a vector $`y` and a scalar test function $`g`, Cartan's formula reads
+$`d(g \cdot \iota_y \alpha) + \iota_y d(g \cdot \alpha) = \partial_y g \cdot \alpha`, where
+$`\iota_y \alpha` is the interior product. In degree $`k + 1 \ge \dim E` the second term vanishes,
+so $`g \cdot \iota_y \alpha` has exterior derivative $`\partial_y g \cdot \alpha`. Consequently, if
+a continuous linear functional $`T` on test $`(k + 1)`-forms, $`k + 1 \ge \dim E`, annihilates every
+exact test form, then the scalar distribution $`g \mapsto T (g \cdot \alpha)` has vanishing
+distributional derivatives in every direction. This is the step that reduces the constancy theorem
+for top-degree currents without boundary to the constancy of scalar distributions whose derivatives
+all vanish.
 
 ## Main declarations
 
-* `TestFunction.extDerivCLM`: the exterior derivative `𝓓(Ω, Λᵏ) →L[ℝ] 𝓓(Ω, Λᵏ⁺¹)`.
-* `TestFunction.extDerivCLM_apply`: pointwise, it is Mathlib's `extDeriv`.
-* `TestFunction.extDerivCLM_extDerivCLM`: `d (d ω) = 0`.
-* `TestFunction.extDerivCLM_monoCLM`: the exterior derivative commutes with extending a test form
-  from `Ω'` to a larger open set `Ω`.
-* `ContinuousLinearMap.comp_monoCLM_comp_extDerivCLM`: restricting a current to an open subset
-  commutes with the boundary.
-* `TestFunction.extDerivCLM_postcompCLM_toSpanSingleton_curryLeft_add`: Cartan's formula
-  `d (g • ι_y α) + ι_y d (g • α) = ∂_y g • α` for a constant form `α`.
-* `TestFunction.extDerivCLM_postcompCLM_toSpanSingleton_curryLeft`: the top-degree formula
-  `d (g • ι_y α) = ∂_y g • α`.
-* `TestFunction.extDerivCLM_postcompCLM_curryLeft_eq_divergence`: the identity
-  `d (ι_φ α) = div φ • α` for a test vector field `φ` and a constant top-degree form `α`.
-* `TestFunction.map_postcompCLM_toSpanSingleton_lineDerivOp_eq_zero`: a functional on top-degree
-  test forms annihilating exact forms induces scalar distributions with vanishing derivatives.
+* {forward}`TestFunction.extDerivCLM`: the exterior derivative as a continuous $`\mathbb{R}`-linear
+  map from $`\mathcal{D}(\Omega, \Lambda^k)` to $`\mathcal{D}(\Omega, \Lambda^{k+1})`.
+* {forward}`TestFunction.extDerivCLM_apply`: pointwise, it is Mathlib's {name}`extDeriv`.
+* {forward}`TestFunction.extDerivCLM_extDerivCLM`: $`d(d(\omega)) = 0`.
+* {forward}`TestFunction.extDerivCLM_monoCLM`: the exterior derivative commutes with extending a
+  test form from $`\Omega'` to a larger open set $`\Omega`.
+* {forward}`ContinuousLinearMap.comp_monoCLM_comp_extDerivCLM`: restricting a current to an open
+  subset commutes with the boundary.
+* {forward}`TestFunction.extDerivCLM_postcompCLM_toSpanSingleton_curryLeft_add`: Cartan's formula
+  $`d(g \cdot \iota_y \alpha) + \iota_y d(g \cdot \alpha) = \partial_y g \cdot \alpha` for a
+  constant form $`\alpha`.
+* {forward}`TestFunction.extDerivCLM_postcompCLM_toSpanSingleton_curryLeft`: the top-degree formula
+  $`d(g \cdot \iota_y \alpha) = \partial_y g \cdot \alpha`.
+* {forward}`TestFunction.extDerivCLM_postcompCLM_curryLeft_eq_divergence`: the identity
+  $`d(\iota_{\varphi}(\alpha)) = \operatorname{div}(\varphi) \cdot \alpha` for a test vector field
+  $`\varphi` and a constant top-degree form $`\alpha`.
+* {forward}`TestFunction.map_postcompCLM_toSpanSingleton_lineDerivOp_eq_zero`: a functional on
+  top-degree test forms annihilating exact forms induces scalar distributions with vanishing
+  derivatives.
 
 ## References
 
-* H. Federer, *Geometric Measure Theory*, §4.1.7.
-* L. Simon, *Introduction to Geometric Measure Theory*, Chapter 6, §1.
+* H. Federer, _Geometric Measure Theory_, §4.1.7.
+* L. Simon, _Introduction to Geometric Measure Theory_, Chapter 6, §1.
 -/
 
 public section
@@ -69,10 +79,10 @@ open scoped Distributions
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] {Ω Ω' : Opens E} {k : ℕ}
 
-/-- The **exterior derivative** of test `k`-forms on `Ω` with coefficients in `F`, as a
-continuous linear map into the test `(k + 1)`-forms. It is the alternatization
-`ContinuousAlternatingMap.alternatizeUncurryFinCLM` of the Fréchet derivative
-`TestFunction.fderivCLM`, so pointwise it is Mathlib's `extDeriv`. -/
+/-- The *exterior derivative* of test {lean}`k`-forms on {lean}`Ω` with coefficients in {lean}`F`,
+as a continuous linear map into the test $`(k + 1)`-forms. It is the alternatization
+{name}`ContinuousAlternatingMap.alternatizeUncurryFinCLM` of the Fréchet derivative
+{name}`TestFunction.fderivCLM`, so pointwise it is Mathlib's {name}`extDeriv`. -/
 noncomputable def extDerivCLM :
     𝓓(Ω, E [⋀^Fin k]→L[ℝ] F) →L[ℝ] 𝓓(Ω, E [⋀^Fin (k + 1)]→L[ℝ] F) :=
   postcompCLM (alternatizeUncurryFinCLM ℝ E F) ∘L fderivCLM ℝ ⊤ ⊤
@@ -90,7 +100,7 @@ theorem coe_extDerivCLM (ω : 𝓓(Ω, E [⋀^Fin k]→L[ℝ] F)) :
     (extDerivCLM ω : E → E [⋀^Fin (k + 1)]→L[ℝ] F) = extDeriv (ω : E → E [⋀^Fin k]→L[ℝ] F) :=
   funext (extDerivCLM_apply ω)
 
-/-- **`d ∘ d = 0`** on test forms. -/
+/-- *$`d \circ d = 0`* on test forms. -/
 @[simp]
 theorem extDerivCLM_extDerivCLM (ω : 𝓓(Ω, E [⋀^Fin k]→L[ℝ] F)) :
     extDerivCLM (extDerivCLM ω) = 0 := by
@@ -98,7 +108,7 @@ theorem extDerivCLM_extDerivCLM (ω : 𝓓(Ω, E [⋀^Fin k]→L[ℝ] F)) :
   rw [extDerivCLM_apply, coe_extDerivCLM, extDeriv_extDeriv ω.contDiff (by simp)]
   simp
 
-/-- **`d ∘ d = 0`** on test forms, as an identity of continuous linear maps. -/
+/-- *$`d \circ d = 0`* on test forms, as an identity of continuous linear maps. -/
 @[simp]
 theorem extDerivCLM_comp_extDerivCLM :
     (extDerivCLM ∘L extDerivCLM :
@@ -112,9 +122,9 @@ theorem tsupport_extDerivCLM_subset (ω : 𝓓(Ω, E [⋀^Fin k]→L[ℝ] F)) :
   rw [coe_extDerivCLM]
   exact TauCeti.tsupport_extDeriv_subset
 
-/-- The exterior derivative of a test form extended from `Ω'` to a larger open set `Ω` is the
-extension of its exterior derivative. If `Ω' ⊄ Ω` both sides are `0`, since `monoCLM` is then the
-zero map. -/
+/-- The exterior derivative of a test form extended from {lean}`Ω'` to a larger open set {lean}`Ω`
+is the extension of its exterior derivative. If $`\Omega' \not\subseteq \Omega` both sides are $`0`,
+since {name}`monoCLM` is then the zero map. -/
 @[simp]
 theorem extDerivCLM_monoCLM (ω : 𝓓(Ω', E [⋀^Fin k]→L[ℝ] F)) :
     extDerivCLM (monoCLM ℝ ω : 𝓓(Ω, E [⋀^Fin k]→L[ℝ] F)) =
@@ -125,8 +135,8 @@ theorem extDerivCLM_monoCLM (ω : 𝓓(Ω', E [⋀^Fin k]→L[ℝ] F)) :
   · have H : ¬ ((⊤ : ℕ∞) ≤ ⊤ ∧ Ω' ≤ Ω) := fun hh ↦ h hh.2
     simp [monoCLM_eq_zero H]
 
-/-- In degree zero, the exterior derivative of the `0`-form with values `f` is the `1`-form
-`Df`. -/
+/-- In degree zero, the exterior derivative of the $`0`-form with values {lean}`f` is the $`1`-form
+$`Df`. -/
 theorem extDerivCLM_postcompCLM_constOfIsEmptyLIE (f : 𝓓(Ω, F)) :
     extDerivCLM (postcompCLM (constOfIsEmptyLIE ℝ E F (Fin 0) : F →L[ℝ] E [⋀^Fin 0]→L[ℝ] F) f) =
       postcompCLM
@@ -137,10 +147,11 @@ theorem extDerivCLM_postcompCLM_constOfIsEmptyLIE (f : 𝓓(Ω, F)) :
   simp only [extDerivCLM_apply, postcompCLM_apply, fderivCLM_apply]
   exact extDeriv_constOfIsEmpty (f : E → F) x
 
-/-- **Cartan's formula for a constant form times a scalar test.** For a constant `(k + 1)`-form
-`α`, a vector `y` and a scalar test function `g`,
-`d (g • ι_y α) + ι_y d (g • α) = ∂_y g • α`. Here `ι_y α = α.curryLeft y` is the interior product,
-and the left side is the Lie derivative of `g • α` along the constant vector field `y`. -/
+/-- *Cartan's formula for a constant form times a scalar test.* For a constant $`(k + 1)`-form
+{lean}`α`, a vector {lean}`y` and a scalar test function {lean}`g`,
+$`d(g \cdot \iota_y \alpha) + \iota_y d(g \cdot \alpha) = \partial_y g \cdot \alpha`. Here the
+interior product $`\iota_y \alpha` is {lean}`α.curryLeft y`, and the left side is the Lie
+derivative of $`g \cdot \alpha` along the constant vector field {lean}`y`. -/
 theorem extDerivCLM_postcompCLM_toSpanSingleton_curryLeft_add (α : E [⋀^Fin (k + 1)]→L[ℝ] F)
     (y : E) (g : 𝓓(Ω, ℝ)) :
     extDerivCLM (postcompCLM (ContinuousLinearMap.toSpanSingleton ℝ (α.curryLeft y)) g) +
@@ -169,9 +180,10 @@ theorem extDerivCLM_postcompCLM_toSpanSingleton_curryLeft_add (α : E [⋀^Fin (
   rw [hd, hd, hcartan]
   simp [lineDerivOp_eq_lineDerivCLM ℝ, hg.lineDeriv_eq_fderiv]
 
-/-- **The exterior derivative in top degree.** If `dim E ≤ k + 1`, then for a constant
-`(k + 1)`-form `α`, a vector `y` and a scalar test function `g`, the test `k`-form `g • ι_y α`
-has exterior derivative `∂_y g • α`. Here `ι_y α = α.curryLeft y` is the interior product. -/
+/-- *The exterior derivative in top degree.* If $`\dim E \le k + 1`, then for a constant
+$`(k + 1)`-form {lean}`α`, a vector {lean}`y` and a scalar test function {lean}`g`, the test
+{lean}`k`-form $`g \cdot \iota_y \alpha` has exterior derivative $`\partial_y g \cdot \alpha`.
+Here the interior product $`\iota_y \alpha` is {lean}`α.curryLeft y`. -/
 theorem extDerivCLM_postcompCLM_toSpanSingleton_curryLeft [FiniteDimensional ℝ E]
     (hk : Module.finrank ℝ E ≤ k + 1) (α : E [⋀^Fin (k + 1)]→L[ℝ] F) (y : E) (g : 𝓓(Ω, ℝ)) :
     extDerivCLM (postcompCLM (ContinuousLinearMap.toSpanSingleton ℝ (α.curryLeft y)) g) =
@@ -205,10 +217,11 @@ theorem extDerivCLM_postcompCLM_curryLeft_eq_divergence [FiniteDimensional ℝ E
   simp only [_root_.map_sum, hι, extDerivCLM_postcompCLM_toSpanSingleton_curryLeft hk,
     divergenceCLM_postcompCLM_toSpanSingleton]
 
-/-- A continuous linear functional `T` on test `(k + 1)`-forms, `dim E ≤ k + 1`, that annihilates
-every exact test form (that is, a top-degree current with zero boundary `T ∘ d = 0`) annihilates
-`∂_y g • α` for every constant `(k + 1)`-form `α`, vector `y` and scalar test function `g`. Thus
-the scalar distribution `g ↦ T (g • α)` has vanishing distributional derivatives. -/
+/-- A continuous linear functional {lean}`T` on test $`(k + 1)`-forms, $`\dim E \le k + 1`, that
+annihilates every exact test form (that is, a top-degree current with zero boundary
+$`T \circ d = 0`) annihilates $`\partial_y g \cdot \alpha` for every constant $`(k + 1)`-form
+{lean}`α`, vector {lean}`y` and scalar test function {lean}`g`. Thus the scalar distribution
+$`g \mapsto T (g \cdot \alpha)` has vanishing distributional derivatives. -/
 theorem map_postcompCLM_toSpanSingleton_lineDerivOp_eq_zero [FiniteDimensional ℝ E]
     {G : Type*} [AddCommGroup G] [Module ℝ G] [TopologicalSpace G]
     {T : 𝓓(Ω, E [⋀^Fin (k + 1)]→L[ℝ] F) →L[ℝ] G} (hT : T ∘L extDerivCLM = 0)
@@ -228,9 +241,10 @@ variable {E F G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [AddCommGroup G] [Module ℝ G] [TopologicalSpace G]
   {Ω Ω' : Opens E} {k : ℕ}
 
-/-- **Restriction commutes with the boundary**: for a current `T` on `Ω` and an open subset
-`Ω' ⊆ Ω`, the boundary of the restriction `T ∘ monoCLM` of `T` to `Ω'` is the restriction of the
-boundary `∂ T = T ∘ d`. -/
+/-- *Restriction commutes with the boundary*: for a current {lean}`T` on {lean}`Ω` and an open
+subset $`\Omega' \subseteq \Omega`, the boundary of the restriction
+{lean}`T ∘L (monoCLM ℝ : 𝓓(Ω', E [⋀^Fin (k + 1)]→L[ℝ] F) →L[ℝ] _)` of {lean}`T` to {lean}`Ω'` is the
+restriction of the boundary $`\partial T = T \circ d`. -/
 theorem comp_monoCLM_comp_extDerivCLM
     (T : 𝓓(Ω, E [⋀^Fin (k + 1)]→L[ℝ] F) →L[ℝ] G) :
     (T ∘L (monoCLM ℝ : 𝓓(Ω', E [⋀^Fin (k + 1)]→L[ℝ] F) →L[ℝ] _)) ∘L extDerivCLM =

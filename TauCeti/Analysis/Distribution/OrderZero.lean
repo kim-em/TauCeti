@@ -15,61 +15,68 @@ import TauCeti.Analysis.Distribution.TestFunction.Integral
 import TauCeti.Analysis.Distribution.TestFunction.PartitionOfUnity
 import TauCeti.MeasureTheory.Integral.RieszMarkovKakutani.Signed
 import TauCeti.Topology.ContinuousMap.CompactlySupported
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Distributions of order zero and positive distributions are Radon measures
 
-Let `Ω` be an open set of a real normed space `E`; the substantive case is finite-dimensional `E`,
-since in infinite dimensions every test function is zero and the statements below hold trivially.
-A linear functional `T` on the test functions `𝓓(Ω, ℝ)` has **order zero** (it satisfies
-`Distribution.HasLocallyFiniteMass`) if on each compact `K ⊆ Ω` it is bounded in the sup
-norm: `|T φ| ≤ C_K ‖φ‖_∞` for the test functions `φ` supported in `K`. Such a functional is the
-difference of two regular measures on `Ω`: `T φ = ∫ φ dν₁ - ∫ φ dν₂`, and conversely such a
-difference has order zero (`Distribution.hasLocallyFiniteMass_iff_exists_regular`). The measures
-are finite on compact subsets of `Ω` but need not be finite. The bound is the defining estimate of
-a distribution of order zero, so the theorem is stated for any linear functional on `𝓓(Ω, ℝ)`
-(a `LinearMapClass`), with distributions `T : 𝓓'(Ω, ℝ)` as the main case; continuity is not
-used.
+Let $`\Omega` be an open set of a real normed space $`E`; the substantive case is finite-dimensional
+$`E`, since in infinite dimensions every test function is zero and the statements below hold
+trivially. A linear functional $`T` on the test functions $`\mathcal{D}(\Omega, \mathbb{R})` has
+*order zero* (it satisfies {name}`Distribution.HasLocallyFiniteMass`) if on each compact
+$`K \subseteq \Omega` it is bounded in the sup norm: $`|T \varphi| \le C_K \|\varphi\|_{\infty}` for
+the test functions $`\varphi` supported in $`K`. Such a functional is the difference of two regular
+measures on $`\Omega`: $`T \varphi = \int \varphi \, d\nu_1 - \int \varphi \, d\nu_2`, and
+conversely such a difference has order zero
+({forward}`Distribution.hasLocallyFiniteMass_iff_exists_regular`). The measures are finite on
+compact subsets of $`\Omega` but need not be finite. The bound is the defining estimate of a
+distribution of order zero, so the theorem is stated for any linear functional on
+$`\mathcal{D}(\Omega, \mathbb{R})` (a {name}`LinearMapClass`), with distributions
+$`T : \mathcal{D}'(\Omega, \mathbb{R})` as the main case; continuity is not used.
 
 This is how a derivative of locally finite total variation becomes a measure: the distributional
 derivatives of a function of locally bounded variation have order zero.
 
-For finite-dimensional `E`, the proof extends `T` to compactly supported continuous functions on
-`Ω`. Mollifying a continuous function with compact support in `Ω` by bumps of small radius gives
-test functions supported in a fixed compact subset of `Ω` that converge to it uniformly
-(`Continuous.exists_testFunction_dist_le`), and the sup-norm bound makes the values of `T` along
-such a sequence converge, to a limit independent of the sequence. The extension is a linear
-functional on `C_c(Ω, ℝ)` that is bounded on order intervals, so the Riesz–Markov–Kakutani theorem
-for order-bounded functionals (`TauCeti.RealRMK.forall_bddAbove_image_Icc_iff_exists_regular`)
-represents it by two regular measures.
+For finite-dimensional $`E`, the proof extends $`T` to compactly supported continuous functions on
+$`\Omega`. Mollifying a continuous function with compact support in $`\Omega` by bumps of small
+radius gives test functions supported in a fixed compact subset of $`\Omega` that converge to it
+uniformly ({name}`Continuous.exists_testFunction_dist_le`), and the sup-norm bound makes the values
+of $`T` along such a sequence converge, to a limit independent of the sequence. The extension is a
+linear functional on $`C_c(\Omega, \mathbb{R})` that is bounded on order intervals, so the
+Riesz–Markov–Kakutani theorem for order-bounded functionals
+({name}`TauCeti.RealRMK.forall_bddAbove_image_Icc_iff_exists_regular`) represents it by two regular
+measures.
 
 The converse uses the sup-norm bound for integrals of test functions
-(`TestFunction.norm_integral_le_measureReal_mul_norm`).
+({name}`TestFunction.norm_integral_le_measureReal_mul_norm`).
 
-A **positive** functional, one that is nonnegative on nonnegative test functions, has order zero:
-on a compact `K ⊆ Ω`, `|T φ| ≤ T χ ‖φ‖_∞` for a cutoff `χ` equal to one on `K`. Its extension to
-`C_c(Ω, ℝ)` is again positive, so Mathlib's Riesz–Markov–Kakutani theorem for positive
-functionals (`RealRMK.integral_rieszMeasure`) represents it by a single regular measure. This is
-how the distributional Laplacian of a subharmonic function becomes a measure.
+A *positive* functional, one that is nonnegative on nonnegative test functions, has order zero: on a
+compact $`K \subseteq \Omega`, $`|T \varphi| \le T \chi \|\varphi\|_{\infty}` for a cutoff $`\chi`
+equal to one on $`K`. Its extension to $`C_c(\Omega, \mathbb{R})` is again positive, so Mathlib's
+Riesz–Markov–Kakutani theorem for positive functionals ({name}`RealRMK.integral_rieszMeasure`)
+represents it by a single regular measure. This is how the distributional Laplacian of a subharmonic
+function becomes a measure.
 
 ## Main results
 
-* `Distribution.hasLocallyFiniteMass_iff_exists_regular`: a linear functional on the test
-  functions has order zero (`Distribution.HasLocallyFiniteMass`) if and only if it is the
-  difference of the integrals against two regular measures on `Ω`. No finite-dimensionality of `E`
-  is assumed.
-* `Distribution.hasLocallyFiniteMass_of_forall_nonneg`: a positive linear functional on the test
-  functions has order zero.
-* `Distribution.forall_nonneg_iff_exists_regular`: a linear functional on the test functions is
-  positive if and only if it is the integral against a regular measure on `Ω`.
-* `MeasureTheory.Measure.ext_of_integral_eq_on_testFunction`: over a finite-dimensional space, a
-  regular measure on `Ω` is determined by its integrals of test functions.
+* {forward}`Distribution.hasLocallyFiniteMass_iff_exists_regular`: a linear functional on the test
+  functions has order zero ({name}`Distribution.HasLocallyFiniteMass`) if and only if it is the
+  difference of the integrals against two regular measures on $`\Omega`. No finite-dimensionality of
+  $`E` is assumed.
+* {forward}`Distribution.hasLocallyFiniteMass_of_forall_nonneg`: a positive linear functional on the
+  test functions has order zero.
+* {forward}`Distribution.forall_nonneg_iff_exists_regular`: a linear functional on the test
+  functions is positive if and only if it is the integral against a regular measure on $`\Omega`.
+* {forward}`MeasureTheory.Measure.ext_of_integral_eq_on_testFunction`: over a finite-dimensional
+  space, a regular measure on $`\Omega` is determined by its integrals of test functions.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, §2.1 (distributions
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, §2.1 (distributions
   of order zero are measures; Theorem 2.1.7, positive distributions are positive measures).
-* L. C. Evans, R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, revised edition,
+* L. C. Evans, R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, revised edition,
   §1.8 (the Riesz representation theorem) and §5.1 (its use for functions of bounded
   variation).
 -/
@@ -93,8 +100,9 @@ private lemma isCompact_image_tsupport (f : C_c(Ω, ℝ)) :
 
 variable [NormedSpace ℝ E] {𝓕 : Type*} [FunLike 𝓕 𝓓(Ω, ℝ) ℝ]
 
-/-- `φ` is a sequence of test functions, supported in a common compact subset of `Ω`, that
-approximates the extension by zero of `f` uniformly, with error at most `ε n` at step `n`. -/
+/-- {lean}`φ` is a sequence of test functions, supported in a common compact subset of {lean}`Ω`,
+that approximates the extension by zero of {lean}`f` uniformly, with error at most $`\varepsilon n`
+at step $`n`. -/
 private def IsApprox (f : C_c(Ω, ℝ)) (φ : ℕ → 𝓓(Ω, ℝ)) (ε : ℕ → ℝ) : Prop :=
   (∃ K, IsCompact K ∧ K ⊆ Ω ∧ ∀ n, tsupport (φ n) ⊆ K) ∧
     ∀ n x, |φ n x - f.extendZero Ω.isOpenEmbedding' x| ≤ ε n
@@ -130,8 +138,8 @@ private lemma IsApprox.smul {f : C_c(Ω, ℝ)} {φ : ℕ → 𝓓(Ω, ℝ)} {ε 
 variable [LinearMapClass 𝓕 ℝ 𝓓(Ω, ℝ) ℝ] {T : 𝓕} (hT : HasLocallyFiniteMass (T : 𝓓(Ω, ℝ) → ℝ))
 include hT
 
-/-- Two approximating sequences of the same function have values under `T` that are close, up to
-a constant times the sum of their errors. -/
+/-- Two approximating sequences of the same function have values under {lean}`T` that are close, up
+to a constant times the sum of their errors. -/
 private lemma IsApprox.exists_abs_sub_le {f : C_c(Ω, ℝ)} {φ ψ : ℕ → 𝓓(Ω, ℝ)} {ε ε' : ℕ → ℝ}
     (hφ : IsApprox f φ ε) (hψ : IsApprox f ψ ε') :
     ∃ C, 0 ≤ C ∧ ∀ m n, |T (φ m) - T (ψ n)| ≤ C * (ε m + ε' n) := by
@@ -150,9 +158,9 @@ private lemma IsApprox.exists_abs_sub_le {f : C_c(Ω, ℝ)} {φ ψ : ℕ → �
 variable [FiniteDimensional ℝ E]
 
 omit hT in
-/-- Every compactly supported continuous function on `Ω` has an approximating sequence with
-errors `1 / (n + 1)`, supported in any closed thickening inside `Ω` of a compact set containing
-its support. -/
+/-- Every compactly supported continuous function on {lean}`Ω` has an approximating sequence with
+errors $`1 / (n + 1)`, supported in any closed thickening inside {lean}`Ω` of a compact set
+containing its support. -/
 private lemma exists_isApprox_of_subset (f : C_c(Ω, ℝ)) {K : Set E} (hK : IsCompact K)
     (hfK : ((↑) : Ω → E) '' tsupport f ⊆ K) {δ : ℝ} (hδ : 0 < δ) (hKΩ : cthickening δ K ⊆ Ω) :
     ∃ φ : ℕ → 𝓓(Ω, ℝ), (∀ n, tsupport (φ n) ⊆ cthickening δ K) ∧
@@ -177,13 +185,13 @@ private lemma exists_isApprox (f : C_c(Ω, ℝ)) :
     positivity
 
 omit hT in
-/-- The extension of `T` to a compactly supported continuous function `f` on `Ω`: the limit of
-the values of `T` along a chosen approximating sequence of `f`. -/
+/-- The extension of {lean}`T` to a compactly supported continuous function {lean}`f` on {lean}`Ω`:
+the limit of the values of {lean}`T` along a chosen approximating sequence of {lean}`f`. -/
 private def extend (T : 𝓕) (f : C_c(Ω, ℝ)) : ℝ :=
   limUnder atTop fun n => T ((exists_isApprox f).choose n)
 
-/-- Along every approximating sequence of `f` with errors tending to zero, the values of `T`
-converge to the extension of `T` at `f`. -/
+/-- Along every approximating sequence of {lean}`f` with errors tending to zero, the values of
+{lean}`T` converge to the extension of {lean}`T` at {lean}`f`. -/
 private lemma IsApprox.tendsto_extend {f : C_c(Ω, ℝ)} {φ : ℕ → 𝓓(Ω, ℝ)} {ε : ℕ → ℝ}
     (hφ : IsApprox f φ ε) (hε : Tendsto ε atTop (𝓝 0)) :
     Tendsto (fun n => T (φ n)) atTop (𝓝 (extend T f)) := by
@@ -206,7 +214,7 @@ private lemma IsApprox.tendsto_extend {f : C_c(Ω, ℝ)} {φ : ℕ → 𝓓(Ω, 
       (by simpa using (hε.add tendsto_one_div_add_atTop_nhds_zero_nat).const_mul C)
   simpa using hsub.add hlim
 
-/-- The extension of `T` as a linear functional on `C_c(Ω, ℝ)`. -/
+/-- The extension of {lean}`T` as a linear functional on $`C_c(\Omega, \mathbb{R})`. -/
 private def extendₗ : C_c(Ω, ℝ) →ₗ[ℝ] ℝ where
   toFun := extend T
   map_add' f g := by
@@ -232,9 +240,9 @@ private lemma extendₗ_toCompactlySupportedContinuousMap (φ : 𝓓(Ω, ℝ)) :
     ((isApprox_toCompactlySupportedContinuousMap φ).tendsto_extend hT tendsto_const_nhds)
     tendsto_const_nhds
 
-/-- On a compact `K ⊆ Ω`, the extension of `T` keeps an order-zero bound: for the compactly
-supported continuous functions `g` supported in `K`, `|extendₗ hT g|` is at most a constant times
-any pointwise bound on `g`. -/
+/-- On a compact $`K \subseteq \Omega`, the extension of {lean}`T` keeps an order-zero bound: for
+the compactly supported continuous functions $`g` supported in {lean}`K`, the absolute value of
+{lean}`extendₗ hT` at $`g` is at most a constant times any pointwise bound on $`g`. -/
 private lemma exists_bound_extendₗ {K : Set E} (hK : IsCompact K) (hKΩ : K ⊆ Ω) :
     ∃ C, ∀ g : C_c(Ω, ℝ), ((↑) : Ω → E) '' tsupport g ⊆ K → ∀ c,
       (∀ x, |g.extendZero Ω.isOpenEmbedding' x| ≤ c) → |extendₗ hT g| ≤ C * c := by
@@ -249,7 +257,7 @@ private lemma exists_bound_extendₗ {K : Set E} (hK : IsCompact K) (hKΩ : K �
   rw [Real.norm_eq_abs]
   linarith [abs_sub_abs_le_abs_sub (φ n x) (g.extendZero Ω.isOpenEmbedding' x), hφ.2 n x, hc x]
 
-/-- The extension of `T` is bounded above on every order interval `[0, f]`. -/
+/-- The extension of {lean}`T` is bounded above on every order interval $`[0, f]`. -/
 private lemma bddAbove_extendₗ_image_Icc (f : C_c(Ω, ℝ)) :
     BddAbove (extendₗ hT '' Icc 0 f) := by
   obtain ⟨C, hC⟩ := exists_bound_extendₗ hT (isCompact_image_tsupport f)
@@ -272,14 +280,15 @@ private lemma bddAbove_extendₗ_image_Icc (f : C_c(Ω, ℝ)) :
 /-! ### The Radon representation -/
 
 omit hT [FiniteDimensional ℝ E] in
-/-- **A distribution of order zero is a signed Radon measure.** A linear functional `T` on the
-test functions of `Ω` has locally finite mass (`Distribution.HasLocallyFiniteMass`: it is bounded
-on each compact `K ⊆ Ω` in the sup norm, `|T φ| ≤ C_K ‖φ‖_∞` for the test functions `φ` supported
-in `K`) if and only if there are regular measures `ν₁` and `ν₂`
-on `Ω` with `T φ = ∫ φ dν₁ - ∫ φ dν₂` for every test function `φ`. The measures are finite on
-compact subsets of `Ω` but need not be finite. The bound is the defining estimate of a
-distribution of order zero, so `T` need not be assumed continuous; the main case is a distribution
-`T : 𝓓'(Ω, ℝ)`. -/
+/-- *A distribution of order zero is a signed Radon measure.* A linear functional {lean}`T` on the
+test functions of {lean}`Ω` has locally finite mass ({name}`Distribution.HasLocallyFiniteMass`: it
+is bounded on each compact $`K \subseteq \Omega` in the sup norm,
+$`|T \varphi| \le C_K \|\varphi\|_{\infty}` for the test functions $`\varphi` supported in $`K`) if
+and only if there are regular measures $`\nu_1` and $`\nu_2` on {lean}`Ω` with
+$`T \varphi = \int \varphi \, d\nu_1 - \int \varphi \, d\nu_2` for every test function $`\varphi`.
+The measures are finite on compact subsets of {lean}`Ω` but need not be finite. The bound is the
+defining estimate of a distribution of order zero, so {lean}`T` need not be assumed continuous; the
+main case is a distribution $`T : \mathcal{D}'(\Omega, \mathbb{R})`. -/
 theorem hasLocallyFiniteMass_iff_exists_regular [MeasurableSpace E] [BorelSpace E]
     (T : 𝓕) :
     HasLocallyFiniteMass (T : 𝓓(Ω, ℝ) → ℝ) ↔
@@ -322,7 +331,7 @@ namespace Distribution
 variable [NormedSpace ℝ E] {𝓕 : Type*} [FunLike 𝓕 𝓓(Ω, ℝ) ℝ]
   [LinearMapClass 𝓕 ℝ 𝓓(Ω, ℝ) ℝ] {T : 𝓕}
 
-/-- **Positive distributions have order zero.** A linear functional on the test functions of `Ω`
+/-- *Positive distributions have order zero.* A linear functional on the test functions of {lean}`Ω`
 that is nonnegative on nonnegative test functions has locally finite mass. -/
 theorem hasLocallyFiniteMass_of_forall_nonneg (hT : ∀ φ : 𝓓(Ω, ℝ), (∀ x, 0 ≤ φ x) → 0 ≤ T φ) :
     HasLocallyFiniteMass (T : 𝓓(Ω, ℝ) → ℝ) := by
@@ -371,8 +380,8 @@ private lemma IsApprox.tendsto_integral [MeasurableSpace E] [BorelSpace E] {f : 
   exact tendsto_iff_norm_sub_tendsto_zero.2 <| squeeze_zero_norm' (Eventually.of_forall fun n =>
     by simpa using hbound n) (by simpa using hε.mul_const (ν.real S))
 
-/-- **Regular measures are determined by their integrals against test functions.** Two regular
-measures on an open subset `Ω` of a finite-dimensional space that give every test function the
+/-- *Regular measures are determined by their integrals against test functions.* Two regular
+measures on an open subset {lean}`Ω` of a finite-dimensional space that give every test function the
 same integral are equal. -/
 theorem _root_.MeasureTheory.Measure.ext_of_integral_eq_on_testFunction [FiniteDimensional ℝ E]
     [MeasurableSpace E] [BorelSpace E] {ν₁ ν₂ : Measure Ω} [ν₁.Regular] [ν₂.Regular]
@@ -417,12 +426,13 @@ private lemma extendₗ_nonneg [FiniteDimensional ℝ E] (hT : HasLocallyFiniteM
     simpa using (hφ.tendsto_extend hT h₀).add (h₀.mul_const (T χ))
   exact ge_of_tendsto hlim (Eventually.of_forall hnonneg)
 
-/-- **Positive distributions are positive Radon measures.** A linear functional `T` on the test
-functions of `Ω` is nonnegative on nonnegative test functions if and only if there is a regular
-measure `ν` on `Ω` with `T φ = ∫ φ dν` for every test function `φ`. The measure is finite on
-compact subsets of `Ω` but need not be finite. Over a finite-dimensional space it is unique
-(`MeasureTheory.Measure.ext_of_integral_eq_on_testFunction`). Neither continuity of `T` nor
-finite-dimensionality of `E` is assumed. -/
+/-- *Positive distributions are positive Radon measures.* A linear functional {lean}`T` on the test
+functions of {lean}`Ω` is nonnegative on nonnegative test functions if and only if there is a
+regular measure $`\nu` on {lean}`Ω` with $`T \varphi = \int \varphi \, d\nu` for every test function
+$`\varphi`. The measure is finite on compact subsets of {lean}`Ω` but need not be finite. Over a
+finite-dimensional space it is unique
+({name}`MeasureTheory.Measure.ext_of_integral_eq_on_testFunction`). Neither continuity of {lean}`T`
+nor finite-dimensionality of {lean}`E` is assumed. -/
 theorem forall_nonneg_iff_exists_regular [MeasurableSpace E] [BorelSpace E] (T : 𝓕) :
     (∀ φ : 𝓓(Ω, ℝ), (∀ x, 0 ≤ φ x) → 0 ≤ T φ) ↔
       ∃ ν : Measure Ω, ν.Regular ∧ ∀ φ : 𝓓(Ω, ℝ), T φ = ∫ x, φ x ∂ν := by

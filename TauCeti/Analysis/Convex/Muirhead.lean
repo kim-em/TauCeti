@@ -16,43 +16,54 @@ import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 import TauCeti.Analysis.Convex.Function.Basic
 import TauCeti.Analysis.Convex.HardyLittlewoodPolya
 import TauCeti.Analysis.SpecialFunctions.Pow.Asymptotics
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Muirhead's theorem
 
-For real exponent vectors `α β : ι → ℝ` on a finite index type, the *Muirhead symmetric sum*
-`muirheadSum α x = ∑_σ ∏ᵢ x (σ i) ^ α i` runs over all permutations `σ` of `ι`. Muirhead's
-theorem with its converse states that `α ≺ β` (`TauCeti.Majorizes α β`) exactly when
-`muirheadSum α x ≤ muirheadSum β x` for every `x` with positive coordinates.
+For real exponent vectors $`\alpha \beta : \iota \to \mathbb{R}` on a finite index type, the
+_Muirhead symmetric sum_
+$`\operatorname{muirheadSum}(\alpha, x) = \sum_\sigma \prod_i x(\sigma(i))^{\alpha(i)}` runs over
+all permutations $`\sigma` of $`\iota`. Muirhead's theorem with its converse states that
+$`\alpha \prec \beta` ({forward_lean (ns := TauCeti)}`Majorizes α β`) exactly when
+$`\operatorname{muirheadSum}(\alpha, x) \le \operatorname{muirheadSum}(\beta, x)` for every $`x`
+with positive coordinates.
 
 The exponents are real here; the sources state nonnegative exponents, and the same proof works
-because `x` is positive.
+because $`x` is positive.
 
-* For positive `x`, each term is `exp (∑ i, α i * log (x (σ i)))`, the exponential of a linear
-  form in `α`, so `α ↦ muirheadSum α x` is convex (`TauCeti.convexOn_muirheadSum`). It is also
-  invariant under permutations of `α`. By Rado's theorem
-  (`TauCeti.mem_convexHull_range_comp_perm_iff_majorizes`) a vector `α ≺ β` lies in the convex
-  hull of the rearrangements of `β`, and a convex function is bounded on that hull by its values
-  at the rearrangements, which all equal `muirheadSum β x`.
-* Conversely, the constant vectors `x = (t, ..., t)` give `t ^ ∑ α ≤ t ^ ∑ β` for every `t > 0`,
-  so the totals agree. For a set `S` of `k` indices on which `α` has its largest sum of `k`
-  coordinates, the vector `x` equal to `t ≥ 1` on `S` and to `1` elsewhere gives
-  `t ^ maxSubsetSum k α ≤ (card ι)! * t ^ maxSubsetSum k β`, so `maxSubsetSum k α ≤
-  maxSubsetSum k β`.
+* For positive $`x`, each term is $`\exp\left(\sum_i \alpha(i) \log(x(\sigma(i)))\right)`, the
+  exponential of a linear form in $`\alpha`, so
+  $`\alpha \mapsto \operatorname{muirheadSum}(\alpha, x)` is convex
+  ({forward}`TauCeti.convexOn_muirheadSum`). It is also invariant under permutations of $`\alpha`.
+  By Rado's theorem ({name}`TauCeti.mem_convexHull_range_comp_perm_iff_majorizes`) a vector
+  $`\alpha \prec \beta` lies in the convex hull of the rearrangements of $`\beta`, and a convex
+  function is bounded on that hull by its values at the rearrangements, which all equal
+  $`\operatorname{muirheadSum}(\beta, x)`.
+* Conversely, the constant vectors $`x = (t, \ldots, t)` give $`t^{\sum \alpha} \le t^{\sum \beta}`
+  for every $`t > 0`, so the totals agree. For a set $`S` of $`k` indices on which $`\alpha` has its
+  largest sum of $`k` coordinates, the vector $`x` equal to $`t \ge 1` on $`S` and to $`1` elsewhere
+  gives
+  $`t^{\operatorname{maxSubsetSum}(k, \alpha)} \le (\operatorname{card} \iota)! \cdot t^{\operatorname{maxSubsetSum}(k, \beta)}`,
+  so $`\operatorname{maxSubsetSum}(k, \alpha) \le \operatorname{maxSubsetSum}(k, \beta)`.
 
 ## Main definitions
 
-* `TauCeti.muirheadSum α x`: the Muirhead symmetric sum `∑_σ ∏ᵢ x (σ i) ^ α i`.
+* {forward_lean (ns := TauCeti)}`muirheadSum α x`: the Muirhead symmetric sum
+  $`\sum_\sigma \prod_i x(\sigma(i))^{\alpha(i)}`.
 
 ## Main statements
 
-* `TauCeti.convexOn_muirheadSum`: for positive `x`, the Muirhead sum is convex in the exponent.
-* `TauCeti.Majorizes.muirheadSum_le`: Muirhead's inequality.
-* `TauCeti.majorizes_iff_forall_muirheadSum_le`: Muirhead's theorem, with its converse.
+* {forward}`TauCeti.convexOn_muirheadSum`: for positive $`x`, the Muirhead sum is convex in the
+  exponent.
+* {forward}`TauCeti.Majorizes.muirheadSum_le`: Muirhead's inequality.
+* {forward}`TauCeti.majorizes_iff_forall_muirheadSum_le`: Muirhead's theorem, with its converse.
 
 ## References
 
-* G. H. Hardy, J. E. Littlewood, G. Pólya, *Inequalities*, Thm 45, p. 45.
+* G. H. Hardy, J. E. Littlewood, G. Pólya, _Inequalities_, Thm 45, p. 45.
 * A. W. Marshall, I. Olkin, B. C. Arnold, *Inequalities: Theory of Majorization and Its
   Applications*, 4.B.5, p. 159, and 3.G.2.e, p. 125.
 -/
@@ -65,18 +76,19 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- The Muirhead symmetric sum `∑_σ ∏ᵢ x_{σ i} ^ αᵢ`. For a vector `x` with a coordinate `x i ≤ 0`
-the terms take the values of `Real.rpow`. The convexity and majorization theorems below assume
-positive coordinates; the zero-exponent and permutation identities hold for every `x`. -/
+/-- The Muirhead symmetric sum $`\sum_\sigma \prod_i x_{\sigma(i)}^{\alpha_i}`. For a vector
+{lean}`x` with a coordinate $`x i \le 0` the terms take the values of {name}`Real.rpow`. The
+convexity and majorization theorems below assume positive coordinates; the zero-exponent and
+permutation identities hold for every {lean}`x`. -/
 noncomputable def muirheadSum (α x : ι → ℝ) : ℝ :=
   ∑ σ : Equiv.Perm ι, ∏ i, x (σ i) ^ α i
 
-/-- The defining formula of `muirheadSum`. -/
+/-- The defining formula of {name}`muirheadSum`. -/
 theorem muirheadSum_def (α x : ι → ℝ) :
     muirheadSum α x = ∑ σ : Equiv.Perm ι, ∏ i, x (σ i) ^ α i := by
   rw [muirheadSum]
 
-/-- The Muirhead sum is the permanent of the matrix with entries `x j ^ α i`. -/
+/-- The Muirhead sum is the permanent of the matrix with entries $`x j^{\alpha} i`. -/
 theorem muirheadSum_eq_permanent (α x : ι → ℝ) :
     muirheadSum α x = Matrix.permanent (Matrix.of fun j i ↦ x j ^ α i) := by
   simp [muirheadSum_def, Matrix.permanent]
@@ -111,7 +123,8 @@ theorem muirheadSum_const_right (α : ι → ℝ) {t : ℝ} (ht : 0 < t) :
     muirheadSum α (fun _ ↦ t) = (Fintype.card ι).factorial * t ^ ∑ i, α i := by
   simp [muirheadSum_def, ← rpow_sum_of_pos ht, Fintype.card_perm]
 
-/-- For a positive vector `x`, the Muirhead sum `α ↦ muirheadSum α x` is convex. -/
+/-- For a positive vector {lean}`x`, the Muirhead sum
+$`\alpha \mapsto \operatorname{muirheadSum}(\alpha, x)` is convex. -/
 theorem convexOn_muirheadSum {x : ι → ℝ} (hx : ∀ i, 0 < x i) :
     ConvexOn ℝ Set.univ fun α ↦ muirheadSum α x := by
   have hterm (σ : Equiv.Perm ι) : ConvexOn ℝ Set.univ fun α : ι → ℝ ↦ ∏ i, x (σ i) ^ α i := by
@@ -120,16 +133,16 @@ theorem convexOn_muirheadSum {x : ι → ℝ} (hx : ∀ i, 0 < x i) :
     simp [Fintype.linearCombination_apply, exp_sum, rpow_def_of_pos (hx _), mul_comm]
   simpa only [muirheadSum_def] using convexOn_sum convex_univ fun σ _ ↦ hterm σ
 
-/-- **Muirhead's inequality.** If `α ≺ β`, then `muirheadSum α x ≤ muirheadSum β x` for every
-vector `x` with positive coordinates. -/
+/-- *Muirhead's inequality.* If $`\alpha \prec \beta`, then
+{lean}`muirheadSum α x ≤ muirheadSum β x` for every vector {lean}`x` with positive coordinates. -/
 theorem Majorizes.muirheadSum_le {α β : ι → ℝ} (h : Majorizes α β) {x : ι → ℝ}
     (hx : ∀ i, 0 < x i) : muirheadSum α x ≤ muirheadSum β x := by
   obtain ⟨_, ⟨τ, rfl⟩, hle⟩ := (convexOn_muirheadSum hx).exists_ge_of_mem_convexHull
     (Set.subset_univ _) ((mem_convexHull_range_comp_perm_iff_majorizes α β).2 h)
   simpa using hle
 
-/-- If the Muirhead sums of `α` and `β` compare at every positive vector, then the totals of
-`α` and `β` agree. -/
+/-- If the Muirhead sums of {lean}`α` and {lean}`β` compare at every positive vector, then the
+totals of {lean}`α` and {lean}`β` agree. -/
 private theorem sum_eq_of_forall_muirheadSum_le {α β : ι → ℝ}
     (h : ∀ x : ι → ℝ, (∀ i, 0 < x i) → muirheadSum α x ≤ muirheadSum β x) :
     ∑ i, α i = ∑ i, β i := by
@@ -141,8 +154,8 @@ private theorem sum_eq_of_forall_muirheadSum_le {α β : ι → ℝ}
   exact le_antisymm (le_of_forall_rpow_le_mul_rpow fun n ↦ hpow (by positivity))
     (le_of_forall_mem_Ioc_rpow_le_mul_rpow one_pos fun t ht ↦ hpow ht.1)
 
-/-- If the Muirhead sums of `α` and `β` compare at every positive vector, then every largest
-sum of `k` coordinates of `α` is at most that of `β`. -/
+/-- If the Muirhead sums of {lean}`α` and {lean}`β` compare at every positive vector, then every
+largest sum of {lean}`k` coordinates of {lean}`α` is at most that of {lean}`β`. -/
 private theorem maxSubsetSum_le_of_forall_muirheadSum_le {α β : ι → ℝ}
     (h : ∀ x : ι → ℝ, (∀ i, 0 < x i) → muirheadSum α x ≤ muirheadSum β x)
     (k : Fin (Fintype.card ι)) : maxSubsetSum k α ≤ maxSubsetSum k β := by
@@ -172,8 +185,9 @@ private theorem maxSubsetSum_le_of_forall_muirheadSum_le {α β : ι → ℝ}
     _ = (Fintype.card ι).factorial * t ^ maxSubsetSum k β := by
         simp [Fintype.card_perm]
 
-/-- **Muirhead's theorem**, with its converse: `α ≺ β` exactly when
-`muirheadSum α x ≤ muirheadSum β x` for every vector `x` with positive coordinates. -/
+/-- *Muirhead's theorem*, with its converse: $`\alpha \prec \beta` exactly when
+$`\operatorname{muirheadSum}(\alpha, x) \le \operatorname{muirheadSum}(\beta, x)` for every vector
+$`x` with positive coordinates. -/
 theorem majorizes_iff_forall_muirheadSum_le (α β : ι → ℝ) :
     Majorizes α β ↔ ∀ x : ι → ℝ, (∀ i, 0 < x i) → muirheadSum α x ≤ muirheadSum β x :=
   ⟨fun h _ hx ↦ h.muirheadSum_le hx, fun h ↦

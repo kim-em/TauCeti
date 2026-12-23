@@ -10,60 +10,65 @@ public import TauCeti.Analysis.Normed.Module.Ball.Retraction
 public import TauCeti.Analysis.Normed.Operator.Compact.Nonlinear
 import TauCeti.Analysis.Convex.PartitionOfUnity
 import Mathlib.Topology.EMetricSpace.Paracompact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Schauder's fixed-point theorem
 
-**Schauder's fixed-point theorem**: let `C` be a nonempty closed convex subset of a real normed
-space and let `f` be a continuous self-map of `C` whose image `f '' C` has compact closure. Then
-`f` has a fixed point (`TauCeti.schauderFixedPoint_closedConvex_continuousOn`). Neither
-boundedness of `C` nor completeness of the space is needed: the closure of the image does the
-work of both. In particular every continuous self-map of a nonempty compact convex set has a
-fixed point (`TauCeti.schauderFixedPoint_compactConvex`), whatever the dimension of the ambient
-space.
+*Schauder's fixed-point theorem*: let $`C` be a nonempty closed convex subset of a real normed space
+and let $`f` be a continuous self-map of $`C` whose image $`f '' C` has compact closure. Then $`f`
+has a fixed point ({forward}`TauCeti.schauderFixedPoint_closedConvex_continuousOn`). Neither
+boundedness of $`C` nor completeness of the space is needed: the closure of the image does the work
+of both. In particular every continuous self-map of a nonempty compact convex set has a fixed point
+({forward}`TauCeti.schauderFixedPoint_compactConvex`), whatever the dimension of the ambient space.
 
-The proof is Schauder's. Let `K` be the compact closure of `f '' C`; it lies in `C` because `C`
-is closed. For `ε > 0`, a partition of unity on `K` subordinate to a finite cover by `ε`-balls
-gives a continuous map `P : K → E` into the convex hull `D` of finitely many points of `K` with
-`dist (P y) y ≤ ε` (`ContinuousMap.exists_partitionOfUnity_dist_finsum_smul_le`). The set `D` is a
-compact convex subset of `C` lying in a finite-dimensional subspace, and `P ∘ f` maps it into
-itself, so Brouwer's theorem (`TauCeti.brouwerFixedPoint_compactConvex_finiteSpan`) gives an
-`ε`-approximate fixed point of `f` (`TauCeti.exists_dist_le_of_isCompact_closure_image`). These
-approximations are nonlinear convex combinations; no approximation property of the space is
-used. Compactness of `K` extracts a convergent subsequence of approximate fixed points, whose
-limit is a fixed point.
+The proof is Schauder's. Let $`K` be the compact closure of $`f '' C`; it lies in $`C` because $`C`
+is closed. For $`\varepsilon > 0`, a partition of unity on $`K` subordinate to a finite cover by
+$`\varepsilon`-balls gives a continuous map $`P : K \to E` into the convex hull $`D` of finitely
+many points of $`K` with $`\operatorname{dist}(P(y), y) \le \varepsilon`
+({name}`ContinuousMap.exists_partitionOfUnity_dist_finsum_smul_le`). The set $`D` is a compact
+convex subset of $`C` lying in a finite-dimensional subspace, and $`P \circ f` maps it into itself,
+so Brouwer's theorem ({name}`TauCeti.brouwerFixedPoint_compactConvex_finiteSpan`) gives an
+$`\varepsilon`-approximate fixed point of $`f`
+({forward}`TauCeti.exists_dist_le_of_isCompact_closure_image`). These approximations are nonlinear
+convex combinations; no approximation property of the space is used. Compactness of $`K` extracts a
+convergent subsequence of approximate fixed points, whose limit is a fixed point.
 
-The **Leray–Schauder** form replaces the invariance of a set by a condition on the boundary of a
-ball: if `T` is continuous on the closed ball of radius `R > 0` with relatively compact image,
-and no `u` with `‖u‖ = R` solves `u = θ • T u` for `0 < θ < 1`, then `T` has a fixed point in
-the ball (`TauCeti.leraySchauderFixedPoint_closedBall`). The proof applies Schauder's theorem to
-`T` followed by the radial retraction onto the ball. **Schaefer's theorem** is the a priori
-estimate form used for nonlinear elliptic equations: a continuous map sending bounded sets to
-relatively compact sets, whose solutions of `u = θ • T u`, `0 < θ < 1`, form a bounded set, has
-a fixed point (`TauCeti.schaeferFixedPoint`). When the whole range of `T` is relatively compact,
-the solutions of `u = θ • T u` with `θ` in a compact set of parameters form a compact set
-(`TauCeti.isCompact_setOf_eq_smul`).
+The *Leray–Schauder* form replaces the invariance of a set by a condition on the boundary of a ball:
+if $`T` is continuous on the closed ball of radius $`R > 0` with relatively compact image, and no
+$`u` with $`\|u\| = R` solves $`u = \theta \cdot T u` for $`0 < \theta < 1`, then $`T` has a fixed
+point in the ball ({forward}`TauCeti.leraySchauderFixedPoint_closedBall`). The proof applies
+Schauder's theorem to $`T` followed by the radial retraction onto the ball. *Schaefer's theorem* is
+the a priori estimate form used for nonlinear elliptic equations: a continuous map sending bounded
+sets to relatively compact sets, whose solutions of $`u = \theta \cdot T u`, $`0 < \theta < 1`, form
+a bounded set, has a fixed point ({forward}`TauCeti.schaeferFixedPoint`). When the whole range of
+$`T` is relatively compact, the solutions of $`u = \theta \cdot T u` with $`\theta` in a compact set
+of parameters form a compact set ({forward}`TauCeti.isCompact_setOf_eq_smul`).
 
 ## Main results
 
-* `TauCeti.exists_dist_le_of_isCompact_closure_image`: approximate fixed points.
-* `TauCeti.schauderFixedPoint_closedConvex_continuousOn`: Schauder's theorem for a function of
-  the ambient space.
-* `TauCeti.schauderFixedPoint_closedConvex`: Schauder's theorem for a bundled self-map.
-* `TauCeti.schauderFixedPoint_compactConvex`: Schauder's theorem for compact convex sets.
-* `TauCeti.exists_sum_smul_apply_apply_eq_self`: if `g` maps a closed convex set `C` into a
-  compact set covered by the preimages of the interior of `C` under finitely many maps `f i`,
-  then some `x ∈ C` is a convex combination of the points `f i (g x)`.
-* `TauCeti.leraySchauderFixedPoint_closedBall`: the Leray–Schauder boundary condition on a ball.
-* `TauCeti.schaeferFixedPoint`: Schaefer's a priori bound form.
-* `TauCeti.isCompact_setOf_eq_smul`: compactness of the solutions of `u = θ • T u` over a compact
-  set of parameters `θ`, for `T` with relatively compact range.
+* {forward}`TauCeti.exists_dist_le_of_isCompact_closure_image`: approximate fixed points.
+* {forward}`TauCeti.schauderFixedPoint_closedConvex_continuousOn`: Schauder's theorem for a function
+  of the ambient space.
+* {forward}`TauCeti.schauderFixedPoint_closedConvex`: Schauder's theorem for a bundled self-map.
+* {forward}`TauCeti.schauderFixedPoint_compactConvex`: Schauder's theorem for compact convex sets.
+* {forward}`TauCeti.exists_sum_smul_apply_apply_eq_self`: if $`g` maps a closed convex set $`C` into
+  a compact set covered by the preimages of the interior of $`C` under finitely many maps $`f(i)`,
+  then some $`x \in C` is a convex combination of the points $`f(i, g(x))`.
+* {forward}`TauCeti.leraySchauderFixedPoint_closedBall`: the Leray–Schauder boundary condition on a
+  ball.
+* {forward}`TauCeti.schaeferFixedPoint`: Schaefer's a priori bound form.
+* {forward}`TauCeti.isCompact_setOf_eq_smul`: compactness of the solutions of
+  $`u = \theta \cdot T u` over a compact set of parameters $`\theta`, for $`T` with relatively
+  compact range.
 
 ## References
 
-* J. Schauder, *Der Fixpunktsatz in Funktionalräumen*, Studia Math. 2 (1930), 171–180.
-* H. Schaefer, *Über die Methode der a priori-Schranken*, Math. Ann. 129 (1955), 415–416.
-* D. Gilbarg and N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* J. Schauder, _Der Fixpunktsatz in Funktionalräumen_, Studia Math. 2 (1930), 171–180.
+* H. Schaefer, _Über die Methode der a priori-Schranken_, Math. Ann. 129 (1955), 415–416.
+* D. Gilbarg and N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorems 11.1 and 11.3 and Corollary 11.2.
 -/
 
@@ -75,9 +80,9 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {C : Set E}
 
-/-- **Approximate fixed points**: a continuous self-map `f` of a nonempty closed convex set `C`
-in a real normed space, whose image has compact closure, moves some point of `C` by at most `ε`,
-for every `ε > 0`. -/
+/-- *Approximate fixed points*: a continuous self-map {lean}`f` of a nonempty closed convex set
+{lean}`C` in a real normed space, whose image has compact closure, moves some point of {lean}`C` by
+at most {lean}`ε`, for every $`\varepsilon > 0`. -/
 theorem exists_dist_le_of_isCompact_closure_image (hC : IsClosed C) (hconv : Convex ℝ C)
     (hne : C.Nonempty) {f : E → E} (hf : ContinuousOn f C) (hfC : MapsTo f C C)
     (hK : IsCompact (closure (f '' C))) {ε : ℝ} (hε : 0 < ε) :
@@ -115,8 +120,8 @@ theorem exists_dist_le_of_isCompact_closure_image (hC : IsClosed C) (hconv : Con
   calc dist (f x) x = dist (f x) (P (hDK.restrict f D K x)) := by rw [hx']
     _ ≤ ε := (dist_comm _ _).trans_le (hρ _)
 
-/-- **Schauder's fixed-point theorem**: a continuous self-map `f` of a nonempty closed convex set
-`C` in a real normed space, whose image has compact closure, has a fixed point. -/
+/-- *Schauder's fixed-point theorem*: a continuous self-map {lean}`f` of a nonempty closed convex
+set {lean}`C` in a real normed space, whose image has compact closure, has a fixed point. -/
 theorem schauderFixedPoint_closedConvex_continuousOn (hC : IsClosed C) (hconv : Convex ℝ C)
     (hne : C.Nonempty) {f : E → E} (hf : ContinuousOn f C) (hfC : MapsTo f C C)
     (hK : IsCompact (closure (f '' C))) : ∃ x ∈ C, IsFixedPt f x := by
@@ -133,8 +138,9 @@ theorem schauderFixedPoint_closedConvex_continuousOn (hC : IsClosed C) (hconv : 
     (tendsto_nhdsWithin_iff.2 ⟨hxlim, Eventually.of_forall fun n ↦ hxC (φ n)⟩)
   exact ⟨y, hyC, tendsto_nhds_unique hfy hlim⟩
 
-/-- **Schauder's fixed-point theorem**: a continuous self-map of a nonempty closed convex set `C`
-in a real normed space, whose range has compact closure in the space, has a fixed point. -/
+/-- *Schauder's fixed-point theorem*: a continuous self-map of a nonempty closed convex set
+{lean}`C` in a real normed space, whose range has compact closure in the space, has a fixed point.
+-/
 theorem schauderFixedPoint_closedConvex (hC : IsClosed C) (hconv : Convex ℝ C)
     (hne : C.Nonempty) (f : C(C, C)) (hK : IsCompact (closure (range fun x ↦ (f x : E)))) :
     ∃ x, IsFixedPt f x := by
@@ -153,19 +159,20 @@ theorem schauderFixedPoint_closedConvex (hC : IsClosed C) (hconv : Convex ℝ C)
     schauderFixedPoint_closedConvex_continuousOn hC hconv hne hgc hgC (himage ▸ hK)
   exact ⟨⟨x, hx⟩, Subtype.ext ((hg ⟨x, hx⟩).symm.trans hfx)⟩
 
-/-- **Schauder's fixed-point theorem for compact convex sets**: every continuous self-map of a
+/-- *Schauder's fixed-point theorem for compact convex sets*: every continuous self-map of a
 nonempty compact convex subset of a real normed space has a fixed point. Unlike
-`TauCeti.brouwerFixedPoint_compactConvex_finiteSpan`, the set need not lie in a
+{name}`TauCeti.brouwerFixedPoint_compactConvex_finiteSpan`, the set need not lie in a
 finite-dimensional subspace. -/
 theorem schauderFixedPoint_compactConvex (hC : IsCompact C) (hconv : Convex ℝ C)
     (hne : C.Nonempty) (f : C(C, C)) : ∃ x, IsFixedPt f x :=
   schauderFixedPoint_closedConvex hC.isClosed hconv hne f <| hC.of_isClosed_subset
     isClosed_closure (closure_minimal (range_subset_iff.2 fun x ↦ (f x).property) hC.isClosed)
 
-/-- **Convex-combination fixed points**: let `g` map a nonempty closed convex set `C`
-continuously into a compact set `S`, and let `f i` be finitely many continuous maps such that each
-point of `S` is sent into the interior of `C` by some `f i`. Then some `x ∈ C` is a convex
-combination of the points `f i (g x)`. This is the fixed-point step of Lomonosov's lemma. -/
+/-- *Convex-combination fixed points*: let {lean}`g` map a nonempty closed convex set {lean}`C`
+continuously into a compact set {lean}`S`, and let $`f(i)` be finitely many continuous maps such
+that each point of {lean}`S` is sent into the interior of {lean}`C` by some $`f(i)`. Then some
+$`x \in C` is a convex combination of the points $`f(i, g(x))`. This is the fixed-point step of
+Lomonosov's lemma. -/
 theorem exists_sum_smul_apply_apply_eq_self {ι : Type*} [Fintype ι] (hC : IsClosed C)
     (hconv : Convex ℝ C) (hne : C.Nonempty) {f : ι → E → E} (hf : ∀ i, Continuous (f i))
     {g : E → E} (hg : ContinuousOn g C) {S : Set E} (hS : IsCompact S) (hgS : MapsTo g C S)
@@ -197,9 +204,10 @@ theorem exists_sum_smul_apply_apply_eq_self {ι : Type*} [Fintype ι] (hC : IsCl
   · rw [← finsum_eq_sum_of_fintype]
     exact hfix
 
-/-- **The Leray–Schauder fixed-point theorem** on a ball: let `T` be continuous on the closed
-ball of radius `R > 0` about the origin, with image of compact closure. If no `u` with
-`‖u‖ = R` solves `u = θ • T u` for `0 < θ < 1`, then `T` has a fixed point in the ball. -/
+/-- *The Leray–Schauder fixed-point theorem* on a ball: let {lean}`T` be continuous on the closed
+ball of radius $`R > 0` about the origin, with image of compact closure. If no $`u` with
+$`\|u\| = R` solves $`u = \theta \cdot T u` for $`0 < \theta < 1`, then {lean}`T` has a fixed point
+in the ball. -/
 theorem leraySchauderFixedPoint_closedBall {R : ℝ} (hR : 0 < R) {T : E → E}
     (hT : ContinuousOn T (closedBall 0 R)) (hK : IsCompact (closure (T '' closedBall 0 R)))
     (hbd : ∀ u, ‖u‖ = R → ∀ θ ∈ Ioo (0 : ℝ) 1, u ≠ θ • T u) :
@@ -229,10 +237,10 @@ theorem leraySchauderFixedPoint_closedBall {R : ℝ} (hR : 0 < R) {T : E → E}
     rw [← hRv, norm_radialRetraction hR.le, min_eq_right hTv.le]
   exact absurd hv' (hbd v hnorm _ ⟨div_pos hR hpos, (div_lt_one hpos).2 hTv⟩)
 
-/-- **Schaefer's fixed-point theorem**: a compact map `T` of a real normed space (continuous,
-sending bounded sets to sets with compact closure; `TauCeti.IsCompactMap`) has a fixed point,
-provided the solutions `u` of `u = θ • T u` with `0 < θ < 1` form a bounded set. The classical
-a priori bound over `0 ≤ θ ≤ 1` implies this hypothesis. -/
+/-- *Schaefer's fixed-point theorem*: a compact map {lean}`T` of a real normed space (continuous,
+sending bounded sets to sets with compact closure; {name}`TauCeti.IsCompactMap`) has a fixed point,
+provided the solutions $`u` of $`u = \theta \cdot T u` with $`0 < \theta < 1` form a bounded set.
+The classical a priori bound over $`0 \le \theta \le 1` implies this hypothesis. -/
 theorem schaeferFixedPoint {T : E → E} (hT : IsCompactMap T)
     (hbd : Bornology.IsBounded {u | ∃ θ ∈ Ioo (0 : ℝ) 1, u = θ • T u}) :
     ∃ u, IsFixedPt T u := by
@@ -245,10 +253,10 @@ theorem schaeferFixedPoint {T : E → E} (hT : IsCompactMap T)
       linarith [le_max_left R₀ 0]
   exact ⟨u, hu⟩
 
-/-- **Compactness of the deformed fixed points**: let `T` be a continuous map of a real normed
-space with relatively compact range. For every compact set `s` of parameters, the solutions `u`
-of `u = θ • T u` with `θ ∈ s` form a compact set. For `s = Icc 0 1` this gives the a priori bound
-of Schaefer's theorem (`TauCeti.schaeferFixedPoint`). -/
+/-- *Compactness of the deformed fixed points*: let {lean}`T` be a continuous map of a real normed
+space with relatively compact range. For every compact set {lean}`s` of parameters, the solutions
+$`u` of $`u = \theta \cdot T u` with $`\theta \in s` form a compact set. For {lean}`s = Icc 0 1`
+this gives the a priori bound of Schaefer's theorem ({name}`TauCeti.schaeferFixedPoint`). -/
 theorem isCompact_setOf_eq_smul {T : E → E} (hT : Continuous T)
     (hK : IsCompact (closure (range T))) {s : Set ℝ} (hs : IsCompact s) :
     IsCompact {u | ∃ θ ∈ s, u = θ • T u} := by

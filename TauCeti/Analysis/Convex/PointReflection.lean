@@ -6,31 +6,39 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.Convex.StrictConvexBetween
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Point reflections and the exterior sphere condition for a ball
 
-The point reflection of `c` through `ξ` is `Equiv.pointReflection ξ c = 2 ξ - c`; in particular
-the reflection of the origin through `ξ` is `2 ξ` (`Equiv.pointReflection_zero_right`).
+The point reflection of $`c` through $`\xi` is
+{lean}`∀ {V : Type} [AddCommGroup V] [Module ℝ V] (ξ c : V), Equiv.pointReflection ξ c = (2 : ℝ) • ξ - c`;
+in particular the reflection of the origin through $`\xi` is $`2 \xi`
+({forward}`Equiv.pointReflection_zero_right`).
 
-In a metric affine space over a strictly convex real normed space (for instance a real inner
-product space), a ball `ball c r` satisfies the **exterior sphere condition** at each point
-`ξ ∈ sphere c r`, with the pole `2 ξ - c`: the closed ball of radius `r` about this pole meets the
-closed ball `closedBall c r` only at `ξ`. Mathlib's `dist_left_pointReflection` puts `ξ` at
-distance `dist ξ c` from the pole, and every other point of `closedBall c r` is strictly farther
-from it.
+In a metric affine space over a strictly convex real normed space (for instance a real inner product
+space), a ball $`\operatorname{ball}(c, r)` satisfies the *exterior sphere condition* at each point
+$`\xi \in \operatorname{sphere}(c, r)`, with the pole $`2 \xi - c`: the closed ball of radius $`r`
+about this pole meets the closed ball $`\operatorname{closedBall}(c, r)` only at $`\xi`. Mathlib's
+{name}`dist_left_pointReflection` puts $`\xi` at distance $`\operatorname{dist} \xi c` from the
+pole, and every other point of $`\operatorname{closedBall}(c, r)` is strictly farther from it.
 
 ## Main declarations
 
-* `Equiv.pointReflection_zero_right`: the reflection of `0` through `ξ` is `2 • ξ`.
-* `TauCeti.lt_dist_pointReflection`: every point `x ≠ ξ` with `dist x c ≤ dist ξ c` is farther
-  than `dist ξ c` from `Equiv.pointReflection ξ c`.
-* `TauCeti.dist_lt_dist_pointReflection`: for `ξ ∈ sphere c r`, every point `x ≠ ξ` of
-  `closure (ball c r)` is farther from `Equiv.pointReflection ξ c` than `ξ` is.
+* {forward}`Equiv.pointReflection_zero_right`: the reflection of $`0` through $`\xi` is
+  $`2 \cdot \xi`.
+* {forward}`TauCeti.lt_dist_pointReflection`: every point $`x \ne \xi` with
+  $`\operatorname{dist} x c \le \operatorname{dist} \xi c` is farther than
+  $`\operatorname{dist} \xi c` from $`\operatorname{pointReflection}(\xi, c)`.
+* {forward}`TauCeti.dist_lt_dist_pointReflection`: for $`\xi \in \operatorname{sphere}(c, r)`, every
+  point $`x \ne \xi` of $`\operatorname{closure}(\operatorname{ball}(c, r))` is farther from
+  $`\operatorname{pointReflection}(\xi, c)` than $`\xi` is.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Section 2.8 (the exterior sphere condition).
 -/
 
@@ -38,7 +46,7 @@ public section
 
 open Metric
 
-/-- The reflection of the origin through `x` is `2 • x`. -/
+/-- The reflection of the origin through {lean}`x` is $`2 \cdot x`. -/
 theorem Equiv.pointReflection_zero_right {R G : Type*} [Semiring R] [AddCommGroup G] [Module R G]
     (x : G) : Equiv.pointReflection x (0 : G) = (2 : R) • x := by
   rw [Equiv.pointReflection_apply, vsub_eq_sub, vadd_eq_add, sub_zero, two_smul]
@@ -48,11 +56,12 @@ namespace TauCeti
 variable {V P : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [StrictConvexSpace ℝ V]
   [MetricSpace P] [NormedAddTorsor V P] {c ξ x : P}
 
-/-- **The exterior sphere condition for a ball.** Every point `x ≠ ξ` at distance at most
-`dist ξ c` from `c` is farther than `dist ξ c` from the reflection `2 ξ - c` of `c` through `ξ`.
-Indeed, `c` is at distance `2 dist ξ c` from the reflection, so by the triangle inequality `x`
-is at distance at least `dist ξ c` from it, and equality would make `x` the midpoint `ξ` of `c`
-and the reflection, by strict convexity. -/
+/-- *The exterior sphere condition for a ball.* Every point $`x \ne \xi` at distance at most
+{lean}`dist ξ c` from {lean}`c` is farther than {lean}`dist ξ c` from the reflection $`2 \xi - c` of
+{lean}`c` through {lean}`ξ`. Indeed, {lean}`c` is at distance $`2 \operatorname{dist} \xi c` from
+the reflection, so by the triangle inequality {lean}`x` is at distance at least {lean}`dist ξ c`
+from it, and equality would make {lean}`x` the midpoint {lean}`ξ` of {lean}`c` and the reflection,
+by strict convexity. -/
 theorem lt_dist_pointReflection (hx : dist x c ≤ dist ξ c) (hxξ : x ≠ ξ) :
     dist ξ c < dist x (Equiv.pointReflection ξ c) := by
   have hcp : dist c (Equiv.pointReflection ξ c) = 2 * dist ξ c := by
@@ -66,9 +75,9 @@ theorem lt_dist_pointReflection (hx : dist x c ≤ dist ξ c) (hxξ : x ≠ ξ) 
   · rw [hcp]
     linarith
 
-/-- **The exterior sphere condition for a ball**, in the form taken by the exterior sphere
-barriers: for `ξ` on `sphere c r`, every point `x ≠ ξ` of `closure (ball c r)` is farther from
-the reflection `2 ξ - c` of `c` through `ξ` than `ξ` is. -/
+/-- *The exterior sphere condition for a ball*, in the form taken by the exterior sphere barriers:
+for {lean}`ξ` on {lean}`sphere c r`, every point $`x \ne \xi` of {lean}`closure (ball c r)` is
+farther from the reflection $`2 \xi - c` of {lean}`c` through {lean}`ξ` than {lean}`ξ` is. -/
 theorem dist_lt_dist_pointReflection {r : ℝ} (hξ : ξ ∈ sphere c r) :
     ∀ x ∈ closure (ball c r), x ≠ ξ →
       dist ξ (Equiv.pointReflection ξ c) < dist x (Equiv.pointReflection ξ c) := by

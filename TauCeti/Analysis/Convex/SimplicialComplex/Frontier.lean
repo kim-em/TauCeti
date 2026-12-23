@@ -10,6 +10,8 @@ import TauCeti.Analysis.Convex.SimplicialComplex.Basic
 import TauCeti.Analysis.Convex.Intrinsic
 import TauCeti.Analysis.Normed.Affine.Frontier
 
+set_option doc.verso true
+
 /-!
 # The frontier of a finite geometric simplicial complex
 
@@ -19,13 +21,13 @@ of its ambient interior, the frontier is covered by the faces of ambient codimen
 This applies in particular to finite conforming triangulations by full-dimensional simplices.
 
 The arguments use the open-simplex carrier
-`Geometry.SimplicialComplex.existsUnique_mem_intrinsicInterior` and the density of frontier
+{name}`Geometry.SimplicialComplex.existsUnique_mem_intrinsicInterior` and the density of frontier
 points outside affine sets of codimension at least two
-(`TauCeti.frontier_subset_closure_sdiff_iUnion_of_finrank`).
+({name}`TauCeti.frontier_subset_closure_sdiff_iUnion_of_finrank`).
 
 ## References
 
-* C. P. Rourke and B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Springer,
+* C. P. Rourke and B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Springer,
   1972, Chapter 2, for the open simplices of a geometric simplicial complex.
 -/
 

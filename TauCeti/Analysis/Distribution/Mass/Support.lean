@@ -9,6 +9,9 @@ public import TauCeti.Analysis.Distribution.Mass.Measure
 public import TauCeti.Analysis.Distribution.Support
 public import Mathlib.MeasureTheory.Measure.Support
 import TauCeti.Analysis.Distribution.TestFunction.SmulLeft
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Support and finiteness of mass
@@ -17,11 +20,11 @@ For a real-linear functional of locally finite mass, the support of its mass mea
 open domain is exactly its distributional support intersected with that domain. In particular,
 the complement of the distributional support is mass-null, and a test supported in a mass-null
 set has zero evaluation. Hence only the values of a test on the support matter for the mass
-bound: a test bounded by `c` on the support is evaluated to at most `c` times the mass. The
+bound: a test bounded by $`c` on the support is evaluated to at most $`c` times the mass. The
 comparison is on the open domain: the ambient distributional support may also contain frontier
 points, where the mass measure need not be locally finite. A real functional of locally finite
 mass therefore only sees the values of a test at the points of its support in the domain
-(`Distribution.HasLocallyFiniteMass.map_eq_map_of_eqOn_dsupport`), whereas an arbitrary
+({forward}`Distribution.HasLocallyFiniteMass.map_eq_map_of_eqOn_dsupport`), whereas an arbitrary
 distribution sees the germ of the test along its support.
 
 A linear functional with compact distributional support contained in its domain has finite
@@ -32,8 +35,8 @@ without enlarging their supremum norm. Local finiteness alone does not imply fin
 
 ## References
 
-* H. Federer, *Geometric Measure Theory*, §4.1.7 (support and mass of currents).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, §2.3
+* H. Federer, _Geometric Measure Theory_, §4.1.7 (support and mass of currents).
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, §2.3
   (distributions with compact support).
 -/
 
@@ -164,9 +167,9 @@ theorem map_eq_zero_of_massMeasure_tsupport_eq_zero (hT : HasLocallyFiniteMass T
     simp [image_eq_zero_of_notMem_tsupport hx]
   simpa [hzero] using enorm_apply_le_lintegral_massMeasure hT φ
 
-/-- **The mass bound on the support**: a test bounded by `c` at the points of the support of `T`
-has evaluation at most `c` times the mass of `T`. Values of the test off the support do not
-matter, since the mass measure does not charge the complement of the support. -/
+/-- *The mass bound on the support*: a test bounded by {lean}`c` at the points of the support of
+{lean}`T` has evaluation at most {lean}`c` times the mass of {lean}`T`. Values of the test off the
+support do not matter, since the mass measure does not charge the complement of the support. -/
 theorem enorm_apply_le_mul_mass_of_forall_mem_dsupport (hT : HasLocallyFiniteMass T)
     {φ : 𝓓^{n}(Ω, F)} {c : ℝ≥0∞} (hφ : ∀ x ∈ dsupport T, ‖φ x‖ₑ ≤ c) : ‖T φ‖ₑ ≤ c * mass T := by
   calc ‖T φ‖ₑ ≤ ∫⁻ x, ‖φ x‖ₑ ∂massMeasure T := enorm_apply_le_lintegral_massMeasure hT φ
@@ -183,9 +186,9 @@ section Locality
 
 variable {𝓕 : Type*} [FunLike 𝓕 𝓓^{n}(Ω, F) ℝ] [LinearMapClass 𝓕 ℝ 𝓓^{n}(Ω, F) ℝ] {T : 𝓕}
 
-/-- **A functional of locally finite mass only sees the values of a test on its support**: two
-tests agreeing at every point of the distributional support in `Ω` have the same value. Unlike the
-locality of an arbitrary distribution (`Distribution.map_eq_map_of_forall_eventuallyEq`), no
+/-- *A functional of locally finite mass only sees the values of a test on its support*: two tests
+agreeing at every point of the distributional support in {lean}`Ω` have the same value. Unlike the
+locality of an arbitrary distribution ({name}`Distribution.map_eq_map_of_forall_eventuallyEq`), no
 agreement near the support is required. -/
 theorem HasLocallyFiniteMass.map_eq_map_of_eqOn_dsupport (hT : HasLocallyFiniteMass T)
     {φ ψ : 𝓓^{n}(Ω, F)} (h : EqOn φ ψ ((Ω : Set E) ∩ dsupport T)) : T φ = T ψ := by

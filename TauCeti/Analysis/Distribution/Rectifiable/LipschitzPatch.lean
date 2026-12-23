@@ -16,44 +16,48 @@ import TauCeti.Analysis.Holder.Jet.Bounds
 import TauCeti.Geometry.MeasureTheory.Rectifiable.Tangent.Plane
 import TauCeti.MeasureTheory.Function.AreaFormula.Integral
 import TauCeti.MeasureTheory.Function.AreaFormula.Lipschitz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integer-rectifiable currents of bi-Lipschitz patches
 
-A map `f : ℝᵏ → V`, Lipschitz on all of `ℝᵏ` and antilipschitz on a measurable parameter set
-`s`, in any codimension, defines an integer-rectifiable `k`-current acting on a
-test form `ω` by the pullback integral `∫ x in s, ω (f x) (Df(x) e₁, …, Df(x) eₖ)`. The current
-constructed is the frame current of the indicator of the image of the regular part of `s`, where
-`f` is differentiable with nonzero Jacobian, against a measurable orthonormal frame oriented by
-the derivative of `f`.
+A map $`f : \mathbb{R}^k \to V`, Lipschitz on all of $`\mathbb{R}^k` and antilipschitz on a
+measurable parameter set $`s`, in any codimension, defines an integer-rectifiable $`k`-current
+acting on a test form $`\omega` by the pullback integral
+$`\int_{s} \omega(f(x))(Df(x)\, e_1, \ldots, Df(x)\, e_k)\, dx`. The current constructed is the
+frame current of the indicator of the image of the regular part of $`s`, where $`f` is
+differentiable with nonzero Jacobian, against a measurable orthonormal frame oriented by the
+derivative of $`f`.
 
-The construction first treats regular patches, those differentiable with injective derivative
-at every point of `s`. There the derivative orients the image: normalized Gram–Schmidt gives a
+The construction first treats regular patches, those differentiable with injective derivative at
+every point of $`s`. There the derivative orients the image: normalized Gram–Schmidt gives a
 measurable orthonormal frame on the image, with its orientation fixed by the derivative wedge
-(`TauCeti.exists_measurable_oriented_frame_of_continuousOn`), and the area formula transfers
-the integral of a test form on that frame to the parametrizing domain. The general patch,
-globally Lipschitz and antilipschitz on `s`, needs no differentiability or injective-derivative
-hypothesis: restricting to the points where the Jacobian is nonzero reduces it to a regular
-patch, and the discarded points contribute nothing to the pullback integral.
-The current of a regular patch has mass measure `μHE[k]` restricted to `f '' s` on `Ω`.
-A map that is C¹ near a compact set, injective with injective derivative
-on the set, is bi-Lipschitz there and hence gives such a current.
+({name}`TauCeti.exists_measurable_oriented_frame_of_continuousOn`), and the area formula transfers
+the integral of a test form on that frame to the parametrizing domain. The general patch, globally
+Lipschitz and antilipschitz on $`s`, needs no differentiability or injective-derivative hypothesis:
+restricting to the points where the Jacobian is nonzero reduces it to a regular patch, and the
+discarded points contribute nothing to the pullback integral. The current of a regular patch has
+mass measure $`\mu\mathrm{HE}[k]` restricted to $`f '' s` on $`\Omega`. A map that is C¹ near a
+compact set, injective with injective derivative on the set, is bi-Lipschitz there and hence gives
+such a current.
 
 ## Main results
 
-* `Distribution.exists_isIntegerRectifiable_massMeasure_of_bilipschitz_of_injective_fderiv`:
+* {forward}`Distribution.exists_isIntegerRectifiable_massMeasure_of_bilipschitz_of_injective_fderiv`:
   a regular bi-Lipschitz patch defines an integer-rectifiable current acting by the pullback
   integral, with mass measure the normalized Hausdorff measure of the image in the open domain.
-* `Distribution.exists_isIntegerRectifiable_of_bilipschitz`: an integer-rectifiable current
-  acting by the pullback integral for any `f` Lipschitz on all of `ℝᵏ` and antilipschitz on a
-  measurable `s`.
-* `Distribution.exists_isIntegerRectifiable_massMeasure_of_contDiffOn`: a compact injective
+* {forward}`Distribution.exists_isIntegerRectifiable_of_bilipschitz`: an integer-rectifiable current
+  acting by the pullback integral for any $`f` Lipschitz on all of $`\mathbb{R}^k` and antilipschitz
+  on a measurable $`s`.
+* {forward}`Distribution.exists_isIntegerRectifiable_massMeasure_of_contDiffOn`: a compact injective
   regular C¹ patch defines a current with the same mass-measure identity on any open domain.
 
 ## References
 
-* H. Federer, *Geometric Measure Theory*, §§3.2.3, 4.1.24.
-* L. Simon, *Introduction to Geometric Measure Theory*, Chapter 6, §3.
+* H. Federer, _Geometric Measure Theory_, §§3.2.3, 4.1.24.
+* L. Simon, _Introduction to Geometric Measure Theory_, Chapter 6, §3.
 -/
 
 public section
@@ -123,7 +127,7 @@ theorem exists_isIntegerRectifiable_massMeasure_of_bilipschitz_of_injective_fder
     simp only [finrank_euclideanSpace_fin] at ha
     exact ha.trans (setIntegral_congr_fun hs fun x hx ↦ ((hτ x hx).2 (ω (f x))).symm)
 
-/-- For `f` Lipschitz on all of `ℝᵏ` and antilipschitz on a measurable `s`,
+/-- For {lean}`f` Lipschitz on all of $`\mathbb{R}^k` and antilipschitz on a measurable {lean}`s`,
 integration over the patch gives an integer-rectifiable current. The derivative is used almost
 everywhere, as in the area formula. -/
 theorem exists_isIntegerRectifiable_of_bilipschitz {Ω : Opens V} {f : D → V} {s : Set D}

@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Distribution.Mass.Basic
 public import TauCeti.Analysis.Distribution.Support
 import TauCeti.Analysis.Distribution.TestFunction.PartitionOfUnity
 
+set_option doc.verso true
+
 /-!
 # Mass bounds for augmentation and point-current minimization
 
@@ -19,7 +21,7 @@ current on a finite-dimensional space the bound is sharp: its mass is the absolu
 coefficient, and adding a compactly supported boundary cannot decrease that mass. On an
 infinite-dimensional space every test form is zero, so every functional, in particular every
 point current, has mass and augmentation zero
-(`Distribution.augmentation_eq_zero_of_not_finiteDimensional`).
+({name}`Distribution.augmentation_eq_zero_of_not_finiteDimensional`).
 
 These statements use the existing Euclidean test-form model, including its actual exterior
 derivative. They apply to real-linear functionals, so in particular to currents, without a
@@ -33,7 +35,7 @@ perturbation.
 
 ## References
 
-* H. Federer, *Geometric Measure Theory*, §4.1.7 (mass and boundary of currents).
+* H. Federer, _Geometric Measure Theory_, §4.1.7 (mass and boundary of currents).
 -/
 
 public section

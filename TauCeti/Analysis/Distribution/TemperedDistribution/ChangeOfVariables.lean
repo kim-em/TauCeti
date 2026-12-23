@@ -13,57 +13,79 @@ import TauCeti.Analysis.Calculus.FDeriv.Equiv
 import TauCeti.Analysis.Distribution.TemperedDistribution.SmulLeft
 import TauCeti.MeasureTheory.Function.Jacobian
 import TauCeti.Topology.Compactness.SigmaCompact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullback of tempered distributions along a change of variables
 
-Let `φ : E ≃ E` be a bijection of a finite-dimensional real normed space such that `φ` and `φ⁻¹`
-both have temperate growth, for instance a diffeomorphism whose derivatives of positive order, and
-those of its inverse, are bounded. A tempered distribution `T` pulls back along `φ` to
+Let $`\varphi : E \simeq E` be a bijection of a finite-dimensional real normed space such that
+$`\varphi` and $`\varphi^{-1}` both have temperate growth, for instance a diffeomorphism whose
+derivatives of positive order, and those of its inverse, are bounded. A tempered distribution $`T`
+pulls back along $`\varphi` to
 
-`(φ^* T) f = T (φ_* f)`,
+$`(\varphi^* T)(f) = T(\varphi_* f)`,
 
-where `(φ_* f)(y) = |det Dφ⁻¹(y)| f(φ⁻¹ y)` is the pushforward of Schwartz densities
-`SchwartzMap.pushforwardCLM`. This is `TemperedDistribution.compCLM φ`, a continuous linear map
-`𝓢'(E, F) →L[ℂ] 𝓢'(E, F)`. The Jacobian factor makes it extend composition with `φ`: for a Schwartz
-function, or a function of temperate growth, `u`, the pullback of the distribution of `u` is the
-distribution of `u ∘ φ`, for every additive Haar measure (`compCLM_toTemperedDistributionCLM`,
-`compCLM_toTemperedDistribution`). The point mass at `φ x` pulls back to `|det Dφ(x)|⁻¹` times the
-point mass at `x` (`compCLM_delta`).
+where $`(\varphi_* f)(y) = |\det D\varphi^{-1}(y)| \, f(\varphi^{-1}(y))` is the pushforward of
+Schwartz densities {name}`SchwartzMap.pushforwardCLM`. This is
+{forward}`TemperedDistribution.compCLM` applied to $`\varphi`, a continuous linear map of
+$`\mathbb{C}`-vector spaces from $`\mathcal{S}'(E, F)` to itself. The
+Jacobian factor makes it extend composition with $`\varphi`: for a Schwartz function, or a function
+of temperate growth, $`u`, the pullback of the distribution of $`u` is the distribution of
+$`u \circ \varphi`, for every additive Haar measure
+({forward (full := TemperedDistribution.compCLM_toTemperedDistributionCLM)}`compCLM_toTemperedDistributionCLM`,
+{forward (full := TemperedDistribution.compCLM_toTemperedDistribution)}`compCLM_toTemperedDistribution`).
+The point mass at $`\varphi x` pulls back to $`|\det D\varphi(x)|^{-1}` times the point mass at $`x`
+({forward (full := TemperedDistribution.compCLM_delta)}`compCLM_delta`).
 
-The pullback is contravariantly functorial, `(χ ∘ φ)^* = φ^* ∘ χ^*` (`compCLM_trans`), so pulling
-back along `φ⁻¹` inverts it (`compCLM_symm_compCLM`, `compCLM_compCLM_symm`). It turns
-multiplication by `g` into multiplication by `g ∘ φ` (`compCLM_smulLeftCLM`). It satisfies the
-chain rule: if `Dφ(x) v = ∑ᵢ cᵢ(x) bᵢ` in a basis `b`, then
-`∂_v (φ^* T) = ∑ᵢ cᵢ φ^* (∂_{bᵢ} T)` (`lineDerivOp_compCLM`), and conversely
-`φ^* (∂_v T) = ∑ᵢ (dᵢ ∘ φ) ∂_{bᵢ} (φ^* T)` for the coordinates `dᵢ` of `Dφ⁻¹ v`
-(`compCLM_lineDerivOp`). With the Leibniz rule this moves the derivative off `T`:
-`g φ^* (∂_v T) = ∑ᵢ (∂_{bᵢ} ((dᵢ ∘ φ) g φ^* T) - ∂_{bᵢ} ((dᵢ ∘ φ) g) φ^* T)`
-(`smulLeftCLM_compCLM_lineDerivOp`, and `compCLM_lineDerivOp_eq_sum_sub` for `g = 1`).
+The pullback is contravariantly functorial, $`(\chi \circ \varphi)^* = \varphi^* \circ \chi^*`
+({forward (full := TemperedDistribution.compCLM_trans)}`compCLM_trans`), so pulling back along
+$`\varphi^{-1}` inverts it
+({forward (full := TemperedDistribution.compCLM_symm_compCLM)}`compCLM_symm_compCLM`,
+{forward (full := TemperedDistribution.compCLM_compCLM_symm)}`compCLM_compCLM_symm`). It turns
+multiplication by $`g` into multiplication by $`g \circ \varphi`
+({forward (full := TemperedDistribution.compCLM_smulLeftCLM)}`compCLM_smulLeftCLM`). It satisfies
+the chain rule: if $`D\varphi(x) v = \sum_i c_i(x) b_i` in a basis $`b`, then
+$`\partial_v (\varphi^* T) = \sum_i c_i \, \varphi^* (\partial_{b_i} T)`
+({forward (full := TemperedDistribution.lineDerivOp_compCLM)}`lineDerivOp_compCLM`), and conversely
+$`\varphi^* (\partial_v T) = \sum_i (d_i \circ \varphi) \, \partial_{b_i} (\varphi^* T)` for the
+coordinates $`d_i` of $`D\varphi^{-1} v`
+({forward (full := TemperedDistribution.compCLM_lineDerivOp)}`compCLM_lineDerivOp`). With the
+Leibniz rule this moves the derivative off $`T`:
+$`g \, \varphi^* (\partial_v T) = \sum_i \left(\partial_{b_i} ((d_i \circ \varphi) \, g \, \varphi^* T) - \partial_{b_i} ((d_i \circ \varphi) \, g) \, \varphi^* T\right)`
+({forward (full := TemperedDistribution.smulLeftCLM_compCLM_lineDerivOp)}`smulLeftCLM_compCLM_lineDerivOp`,
+and
+{forward (full := TemperedDistribution.compCLM_lineDerivOp_eq_sum_sub)}`compCLM_lineDerivOp_eq_sum_sub`
+for $`g = 1`).
 
-If `φ` pushes `μ` forward to at most a finite multiple of `μ`, the pullback of the distribution of
-`u ∈ Lᵖ(μ)` is that of the `Lᵖ` precomposition `Lp.compOfMapLeSmul`
-(`compCLM_toTemperedDistribution_eq_compOfMapLeSmul`), which for measure-preserving `φ` is
-`Lp.compMeasurePreserving` (`compCLM_toTemperedDistribution_eq_compMeasurePreserving`). If the
-Jacobian of `φ` is bounded below, `c ≤ |det Dφ|` with `c > 0`, the pullback maps every `Lᵖ` space
-to itself, with norm at most `c^{-1/p}` (`exists_compCLM_toTemperedDistribution_eq_and_norm_le`).
+If $`\varphi` pushes $`\mu` forward to at most a finite multiple of $`\mu`, the pullback of the
+distribution of $`u \in L^p(\mu)` is that of the $`L^p` precomposition
+{name (full := MeasureTheory.Lp.compOfMapLeSmul)}`Lp.compOfMapLeSmul`
+({forward (full := TemperedDistribution.compCLM_toTemperedDistribution_eq_compOfMapLeSmul)}`compCLM_toTemperedDistribution_eq_compOfMapLeSmul`),
+which for measure-preserving $`\varphi` is
+{name (full := MeasureTheory.Lp.compMeasurePreserving)}`Lp.compMeasurePreserving`
+({forward (full := TemperedDistribution.compCLM_toTemperedDistribution_eq_compMeasurePreserving)}`compCLM_toTemperedDistribution_eq_compMeasurePreserving`).
+If the Jacobian of $`\varphi` is bounded below, $`c \le |\det D\varphi|` with $`c > 0`, the pullback
+maps every $`L^p` space to itself, with norm at most $`c^{-1/p}`
+({forward (full := TemperedDistribution.exists_compCLM_toTemperedDistribution_eq_and_norm_le)}`exists_compCLM_toTemperedDistribution_eq_and_norm_le`).
 
-Translates of a Schwartz function escape to infinity: as `a` leaves every compact set, the
-distribution of `u (· - a)` tends to `0` in `𝓢'`
-(`SchwartzMap.tendsto_toTemperedDistributionCLM_compSubConstCLM`), although translation does not
-change its `Lᵖ` norms. The pullback along the translation `x ↦ x + a` is the translate
-`T (· + a)`, which acts on test functions by `T (· + a) f = T (f (· - a))`
-(`compCLM_addRight_apply_apply`).
+Translates of a Schwartz function escape to infinity: as $`a` leaves every compact set, the
+distribution of $`u (\cdot - a)` tends to $`0` in $`\mathcal{S}'`
+({forward}`SchwartzMap.tendsto_toTemperedDistributionCLM_compSubConstCLM`), although translation
+does not change its $`L^p` norms. The pullback along the translation $`x \mapsto x + a` is the
+translate $`T (\cdot + a)`, which acts on test functions by $`T (\cdot + a) f = T (f (\cdot - a))`
+({forward (full := TemperedDistribution.compCLM_addRight_apply_apply)}`compCLM_addRight_apply_apply`).
 
-This is the global change of variables on `𝓢'` against which the Bessel-potential spaces `H^s` and
-Besov spaces `B^s_{p, q}`, which are subspaces of `𝓢'`, are compared under diffeomorphisms of `E`.
-It needs no bound on the derivatives beyond temperate growth: the shear `(x, y) ↦ (x, y + x³)` of
-`ℝ²` and its inverse are polynomial, with unbounded derivatives, and they pull back tempered
-distributions.
+This is the global change of variables on $`\mathcal{S}'` against which the Bessel-potential spaces
+$`H^s` and Besov spaces $`B^s_{p, q}`, which are subspaces of $`\mathcal{S}'`, are compared under
+diffeomorphisms of $`E`. It needs no bound on the derivatives beyond temperate growth: the shear
+$`(x, y) \mapsto (x, y + x^3)` of $`\mathbb{R}^2` and its inverse are polynomial, with unbounded
+derivatives, and they pull back tempered distributions.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, §6.1 and §7.1.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, §6.1 and §7.1.
 -/
 
 public noncomputable section
@@ -82,10 +104,11 @@ variable [AddCommGroup F] [Module ℂ F] [TopologicalSpace F] [IsTopologicalAddG
   [ContinuousConstSMul ℂ F]
 
 variable (F) in
-/-- The **pullback of tempered distributions** along a bijection `φ` such that `φ` and `φ⁻¹` have
-temperate growth: `(φ^* T) f = T (φ_* f)`, the transpose of the pushforward of Schwartz densities
-`(φ_* f)(y) = |det Dφ⁻¹(y)| f(φ⁻¹ y)`. On functions it is composition with `φ`
-(`TemperedDistribution.compCLM_toTemperedDistribution`). -/
+/-- The *pullback of tempered distributions* along a bijection {lean}`φ` such that {lean}`φ` and
+$`\varphi^{-1}` have temperate growth: $`(\varphi^* T)(f) = T(\varphi_* f)`, the transpose of the
+pushforward of Schwartz densities
+$`(\varphi_* f)(y) = |\det D\varphi^{-1}(y)| \, f(\varphi^{-1}(y))`. On functions it is composition
+with {lean}`φ` ({forward}`TemperedDistribution.compCLM_toTemperedDistribution`). -/
 def compCLM (φ : E ≃ E) (hφ : (φ : E → E).HasTemperateGrowth)
     (hψ : (φ.symm : E → E).HasTemperateGrowth) : 𝓢'(E, F) →L[ℂ] 𝓢'(E, F) :=
   PointwiseConvergenceCLM.precomp _ (SchwartzMap.pushforwardCLM ℂ φ hφ hψ)
@@ -97,15 +120,15 @@ theorem compCLM_apply_apply (hφ : (φ : E → E).HasTemperateGrowth)
     compCLM F φ hφ hψ T f = T (SchwartzMap.pushforwardCLM ℂ φ hφ hψ f) :=
   (rfl)
 
-/-- The pullback along a translation `x ↦ x + a` is the translate `T (· + a)`, which acts on test
-functions by `T (· + a) f = T (f (· - a))`. -/
+/-- The pullback along a translation $`x \mapsto x + a` is the translate $`T (\cdot + a)`, which
+acts on test functions by $`T (\cdot + a) f = T (f (\cdot - a))`. -/
 theorem compCLM_addRight_apply_apply (a : E)
     (hφ : (Equiv.addRight a : E → E).HasTemperateGrowth)
     (hψ : ((Equiv.addRight a).symm : E → E).HasTemperateGrowth) (T : 𝓢'(E, F)) (f : 𝓢(E, ℂ)) :
     compCLM F (Equiv.addRight a) hφ hψ T f = T (f.compSubConstCLM ℂ a) := by
   rw [compCLM_apply_apply, SchwartzMap.pushforwardCLM_addRight]
 
-/-- **Functoriality of the pullback**: `(χ ∘ φ)^* = φ^* ∘ χ^*`. -/
+/-- *Functoriality of the pullback*: $`(\chi \circ \varphi)^* = \varphi^* \circ \chi^*`. -/
 theorem compCLM_trans {χ : E ≃ E} (hφ : (φ : E → E).HasTemperateGrowth)
     (hψ : (φ.symm : E → E).HasTemperateGrowth) (hχ : (χ : E → E).HasTemperateGrowth)
     (hχs : (χ.symm : E → E).HasTemperateGrowth) (h₁ : (φ.trans χ : E → E).HasTemperateGrowth)
@@ -122,7 +145,7 @@ theorem compCLM_refl (h₁ : (Equiv.refl E : E → E).HasTemperateGrowth)
   ext T f
   simp
 
-/-- Pulling back along `φ` and then along `φ⁻¹` gives back the distribution. -/
+/-- Pulling back along {lean}`φ` and then along $`\varphi^{-1}` gives back the distribution. -/
 @[simp]
 theorem compCLM_symm_compCLM (hφ : (φ : E → E).HasTemperateGrowth)
     (hψ : (φ.symm : E → E).HasTemperateGrowth) (hφ' : (φ.symm.symm : E → E).HasTemperateGrowth)
@@ -132,7 +155,7 @@ theorem compCLM_symm_compCLM (hφ : (φ : E → E).HasTemperateGrowth)
     (by simpa using Function.HasTemperateGrowth.id (E := E))]
   simp only [Equiv.symm_trans_self, compCLM_refl, ContinuousLinearMap.id_apply]
 
-/-- Pulling back along `φ⁻¹` and then along `φ` gives back the distribution. -/
+/-- Pulling back along $`\varphi^{-1}` and then along {lean}`φ` gives back the distribution. -/
 @[simp]
 theorem compCLM_compCLM_symm (hφ : (φ : E → E).HasTemperateGrowth)
     (hψ : (φ.symm : E → E).HasTemperateGrowth) (hφ' : (φ.symm.symm : E → E).HasTemperateGrowth)
@@ -142,8 +165,8 @@ theorem compCLM_compCLM_symm (hφ : (φ : E → E).HasTemperateGrowth)
     (by simpa using Function.HasTemperateGrowth.id (E := E))]
   simp only [Equiv.self_trans_symm, compCLM_refl, ContinuousLinearMap.id_apply]
 
-/-- The pullback of `g T` is `(g ∘ φ) φ^* T`. If `g` does not have temperate growth, then neither
-does `g ∘ φ`, and both sides are the junk value `0`. -/
+/-- The pullback of $`g T` is $`(g \circ \varphi) \, \varphi^* T`. If {lean}`g` does not have
+temperate growth, then neither does $`g \circ \varphi`, and both sides are the junk value $`0`. -/
 theorem compCLM_smulLeftCLM (hφ : (φ : E → E).HasTemperateGrowth)
     (hψ : (φ.symm : E → E).HasTemperateGrowth) {g : E → ℂ} (T : 𝓢'(E, F)) :
     compCLM F φ hφ hψ (smulLeftCLM F g T) = smulLeftCLM F (g ∘ φ) (compCLM F φ hφ hψ T) := by
@@ -156,8 +179,8 @@ theorem compCLM_smulLeftCLM (hφ : (φ : E → E).HasTemperateGrowth)
 
 variable {ι : Type*} [Fintype ι]
 
-/-- **The chain rule for the pullback.** If `Dφ(x) v = ∑ᵢ cᵢ(x) bᵢ` in a basis `b`, then
-`∂_v (φ^* T) = ∑ᵢ cᵢ φ^* (∂_{bᵢ} T)`. -/
+/-- *The chain rule for the pullback.* If $`D\varphi(x) v = \sum_i c_i(x) b_i` in a basis {lean}`b`,
+then $`\partial_v (\varphi^* T) = \sum_i c_i \, \varphi^* (\partial_{b_i} T)`. -/
 theorem lineDerivOp_compCLM (b : Module.Basis ι ℝ E) (hφ : (φ : E → E).HasTemperateGrowth)
     (hψ : (φ.symm : E → E).HasTemperateGrowth) (T : 𝓢'(E, F)) (v : E) :
     ∂_{v} (compCLM F φ hφ hψ T) = ∑ i, smulLeftCLM F (fun x ↦ ((b.repr (fderiv ℝ φ x v) i : ℝ) : ℂ))
@@ -165,9 +188,9 @@ theorem lineDerivOp_compCLM (b : Module.Basis ι ℝ E) (hφ : (φ : E → E).Ha
   ext g
   simp [SchwartzMap.pushforwardCLM_lineDerivOp ℂ b hφ hψ g v, map_sum]
 
-/-- **The pullback of a derivative.** If `Dφ⁻¹(φ x) v = ∑ᵢ dᵢ(x) bᵢ` in a basis `b`, then
-`φ^* (∂_v T) = ∑ᵢ dᵢ ∂_{bᵢ} (φ^* T)`. This is the chain rule `lineDerivOp_compCLM` for `φ⁻¹`,
-pulled back along `φ`. -/
+/-- *The pullback of a derivative.* If $`D\varphi^{-1}(\varphi(x)) v = \sum_i d_i(x) b_i` in a basis
+{lean}`b`, then $`\varphi^* (\partial_v T) = \sum_i d_i \, \partial_{b_i} (\varphi^* T)`. This is
+the chain rule {name}`lineDerivOp_compCLM` for $`\varphi^{-1}`, pulled back along {lean}`φ`. -/
 theorem compCLM_lineDerivOp (b : Module.Basis ι ℝ E) (hφ : (φ : E → E).HasTemperateGrowth)
     (hψ : (φ.symm : E → E).HasTemperateGrowth) (T : 𝓢'(E, F)) (v : E) :
     compCLM F φ hφ hψ (∂_{v} T) = ∑ i,
@@ -184,10 +207,11 @@ section Leibniz
 
 variable [NormedAddCommGroup F] [NormedSpace ℂ F] {ι : Type*} [Fintype ι]
 
-/-- **The pullback of a derivative, moved off the distribution.** If
-`Dφ⁻¹(φ x) v = ∑ᵢ dᵢ(x) bᵢ` in a basis `b`, then by the chain rule and the Leibniz rule
-`g φ^* (∂_v T) = ∑ᵢ (∂_{bᵢ} (dᵢ g φ^* T) - ∂_{bᵢ} (dᵢ g) φ^* T)` for every `g` of temperate
-growth. -/
+/-- *The pullback of a derivative, moved off the distribution.* If
+$`D\varphi^{-1}(\varphi(x)) v = \sum_i d_i(x) b_i` in a basis {lean}`b`, then by the chain rule and
+the Leibniz rule
+$`g \, \varphi^* (\partial_v T) = \sum_i \left(\partial_{b_i} (d_i \, g \, \varphi^* T) - \partial_{b_i} (d_i \, g) \, \varphi^* T\right)`
+for every {lean}`g` of temperate growth. -/
 theorem smulLeftCLM_compCLM_lineDerivOp (b : Module.Basis ι ℝ E)
     (hφ : (φ : E → E).HasTemperateGrowth) (hψ : (φ.symm : E → E).HasTemperateGrowth) {g : E → ℂ}
     (hg : g.HasTemperateGrowth) (T : 𝓢'(E, F)) (v : E) :
@@ -205,9 +229,11 @@ theorem smulLeftCLM_compCLM_lineDerivOp (b : Module.Basis ι ℝ E)
   rw [smulLeftCLM_smulLeftCLM_apply hd hg, lineDerivOp_smulLeftCLM (hd.mul hg)]
   abel
 
-/-- **The pullback of a derivative, moved off the distribution**: the case `g = 1` of
-`smulLeftCLM_compCLM_lineDerivOp`. If `Dφ⁻¹(φ x) v = ∑ᵢ dᵢ(x) bᵢ` in a basis `b`, then
-`φ^* (∂_v T) = ∑ᵢ (∂_{bᵢ} (dᵢ φ^* T) - (∂_{bᵢ} dᵢ) φ^* T)`. -/
+/-- *The pullback of a derivative, moved off the distribution*: the case $`g = 1` of
+{name}`smulLeftCLM_compCLM_lineDerivOp`. If $`D\varphi^{-1}(\varphi(x)) v = \sum_i d_i(x) b_i` in a
+basis {lean}`b`, then
+$`\varphi^* (\partial_v T) = \sum_i \left(\partial_{b_i} (d_i \, \varphi^* T) - (\partial_{b_i} d_i) \, \varphi^* T\right)`.
+-/
 theorem compCLM_lineDerivOp_eq_sum_sub (b : Module.Basis ι ℝ E)
     (hφ : (φ : E → E).HasTemperateGrowth) (hψ : (φ.symm : E → E).HasTemperateGrowth)
     (T : 𝓢'(E, F)) (v : E) :
@@ -230,8 +256,8 @@ section Normed
 variable [NormedAddCommGroup F] [NormedSpace ℂ F] [MeasurableSpace E] [BorelSpace E]
   (μ : Measure E) [μ.IsAddHaarMeasure]
 
-/-- The pullback of the distribution of a Schwartz function `u` is the distribution of `u ∘ φ`,
-for every additive Haar measure. -/
+/-- The pullback of the distribution of a Schwartz function {lean}`u` is the distribution of
+$`u \circ \varphi`, for every additive Haar measure. -/
 @[simp]
 theorem compCLM_toTemperedDistributionCLM (hφ : (φ : E → E).HasTemperateGrowth)
     (hψ : (φ.symm : E → E).HasTemperateGrowth) (u : 𝓢(E, F)) :
@@ -242,8 +268,8 @@ theorem compCLM_toTemperedDistributionCLM (hφ : (φ : E → E).HasTemperateGrow
   simp only [compCLM_apply_apply, SchwartzMap.toTemperedDistributionCLM_apply_apply,
     SchwartzMap.integral_pushforwardCLM_smul, SchwartzMap.compCLM_apply, Function.comp_apply]
 
-/-- The pullback of the distribution of a function `u` of temperate growth is the distribution
-of `u ∘ φ`, for every additive Haar measure. -/
+/-- The pullback of the distribution of a function {lean}`u` of temperate growth is the distribution
+of $`u \circ \varphi`, for every additive Haar measure. -/
 @[simp]
 theorem compCLM_toTemperedDistribution (hφ : (φ : E → E).HasTemperateGrowth)
     (hψ : (φ.symm : E → E).HasTemperateGrowth) {u : E → F} (hu : u.HasTemperateGrowth) :
@@ -254,9 +280,9 @@ theorem compCLM_toTemperedDistribution (hφ : (φ : E → E).HasTemperateGrowth)
 
 open Filter Topology in
 omit [μ.IsAddHaarMeasure] in
-/-- **Translates of a Schwartz function tend to `0` as tempered distributions**: as `a` leaves
-every compact set, `∫ f (x) • u (x - a) dμ → 0` for every Schwartz test function `f`, for every
-measure `μ` of temperate growth. -/
+/-- *Translates of a Schwartz function tend to $`0` as tempered distributions*: as $`a` leaves every
+compact set, $`\int f(x) \cdot u(x - a) \, d\mu \to 0` for every Schwartz test function $`f`, for
+every measure {lean}`μ` of temperate growth. -/
 theorem _root_.SchwartzMap.tendsto_toTemperedDistributionCLM_compSubConstCLM
     [μ.HasTemperateGrowth] (u : 𝓢(E, F)) :
     Tendsto (fun a : E ↦ SchwartzMap.toTemperedDistributionCLM E F μ (u.compSubConstCLM ℂ a))
@@ -281,9 +307,9 @@ theorem _root_.SchwartzMap.tendsto_toTemperedDistributionCLM_compSubConstCLM
   simpa using h
 
 open scoped ENNReal in
-/-- If `φ` pushes `μ` forward to at most `C • μ` with `C < ∞`, pulling back the distribution of
-`u ∈ Lᵖ(μ)` along `φ` gives the distribution of the `Lᵖ` precomposition `Lp.compOfMapLeSmul`, for
-every `1 ≤ p ≤ ∞`. -/
+/-- If {lean}`φ` pushes {lean}`μ` forward to at most $`C \cdot \mu` with $`C < \infty`, pulling back
+the distribution of $`u \in L^p(\mu)` along {lean}`φ` gives the distribution of the $`L^p`
+precomposition {name}`Lp.compOfMapLeSmul`, for every $`1 \le p \le \infty`. -/
 theorem compCLM_toTemperedDistribution_eq_compOfMapLeSmul [CompleteSpace F] {p : ℝ≥0∞}
     [Fact (1 ≤ p)] {C : ℝ≥0∞} (hφ : (φ : E → E).HasTemperateGrowth)
     (hψ : (φ.symm : E → E).HasTemperateGrowth) (hC : C ≠ ∞) (hmap : μ.map φ ≤ C • μ)
@@ -299,8 +325,9 @@ theorem compCLM_toTemperedDistribution_eq_compOfMapLeSmul [CompleteSpace F] {p :
   rw [hx, Function.comp_apply]
 
 open scoped ENNReal in
-/-- If `φ` preserves `μ`, pulling back the distribution of `u ∈ Lᵖ(μ)` along `φ` gives the
-distribution of the `Lᵖ` precomposition `Lp.compMeasurePreserving`, for every `1 ≤ p ≤ ∞`. -/
+/-- If {lean}`φ` preserves {lean}`μ`, pulling back the distribution of $`u \in L^p(\mu)` along
+{lean}`φ` gives the distribution of the $`L^p` precomposition {name}`Lp.compMeasurePreserving`, for
+every $`1 \le p \le \infty`. -/
 theorem compCLM_toTemperedDistribution_eq_compMeasurePreserving [CompleteSpace F] {p : ℝ≥0∞}
     [Fact (1 ≤ p)] (hφ : (φ : E → E).HasTemperateGrowth)
     (hψ : (φ.symm : E → E).HasTemperateGrowth) (hm : MeasurePreserving φ μ μ) (u : Lp F p μ) :
@@ -315,9 +342,9 @@ theorem compCLM_toTemperedDistribution_eq_compMeasurePreserving [CompleteSpace F
   rw [h₁, h₂]
 
 open scoped ENNReal in
-/-- **The pullback on `Lᵖ`.** If `c ≤ |det Dφ|` everywhere, with `c > 0`, the pullback of the
-distribution of `f ∈ Lᵖ(μ)` is the distribution of `f ∘ φ ∈ Lᵖ(μ)`, of norm at most
-`c^{-1/p} ‖f‖_p`. -/
+/-- *The pullback on $`L^p`.* If $`c \le |\det D\varphi|` everywhere, with $`c > 0`, the pullback of
+the distribution of $`f \in L^p(\mu)` is the distribution of $`f \circ \varphi \in L^p(\mu)`, of
+norm at most $`c^{-1/p} \|f\|_p`. -/
 theorem exists_compCLM_toTemperedDistribution_eq_and_norm_le [CompleteSpace F] {p : ℝ≥0∞}
     [Fact (1 ≤ p)] (hφ : (φ : E → E).HasTemperateGrowth) (hψ : (φ.symm : E → E).HasTemperateGrowth)
     {c : ℝ} (hc : 0 < c) (hdet : ∀ x, c ≤ |(fderiv ℝ φ x).det|) (f : Lp F p μ) :
@@ -343,7 +370,9 @@ theorem exists_compCLM_toTemperedDistribution_eq_and_norm_le [CompleteSpace F] {
 
 end Normed
 
-/-- The point mass at `φ x` pulls back to `|det Dφ(x)|⁻¹` times the point mass at `x`. -/
+/-- The point mass at {lean}`φ x` pulls back to $`|\det D\varphi(x)|^{-1}` times the point mass at
+{lean}`x`.
+-/
 theorem compCLM_delta (hφ : (φ : E → E).HasTemperateGrowth)
     (hψ : (φ.symm : E → E).HasTemperateGrowth) (x : E) :
     compCLM ℂ φ hφ hψ (delta (φ x)) = ((|(fderiv ℝ φ x).det|⁻¹ : ℝ) : ℂ) • delta x := by

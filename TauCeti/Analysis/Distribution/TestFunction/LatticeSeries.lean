@@ -9,27 +9,32 @@ public import TauCeti.Analysis.Distribution.TestFunction.FourierSeries
 import TauCeti.Algebra.Module.ZLattice.Summable
 import TauCeti.Algebra.Order.Ring.Basic
 import TauCeti.Analysis.Distribution.TestFunction.DominatedSeries
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weighted lattice series of modulated cutoffs
 
-Let `χ` be a smooth function supported in a compact set `K` and `Λ` a discrete subgroup of `E`.
-The derivatives of the modulated cutoffs `χ.modulate m` grow at most polynomially in `m`
-(`ContDiffMapSupportedIn.seminorm_modulate_le`), so a series `∑ m, c m • χ.modulate m` over `Λ`
-converges in `𝓓_K` as soon as its coefficients decay faster than every power of `1 + ‖m‖`.
+Let $`\chi` be a smooth function supported in a compact set $`K` and $`\Lambda` a discrete subgroup
+of $`E`. The derivatives of the modulated cutoffs {name}`ContDiffMapSupportedIn.modulate` χ m grow
+at most polynomially in $`m` ({name}`ContDiffMapSupportedIn.seminorm_modulate_le`), so a series
+$`\sum_m c(m) \cdot \operatorname{modulate}(\chi, m)` over $`\Lambda` converges in $`\mathcal{D}_K`
+as soon as its coefficients decay faster than every power of $`1 + \|m\|`.
 
-This file treats coefficients `a x m` depending on a parameter `x` with a weight `w x ≥ 0`, which
-decay faster than every power of `1 + w x + ‖m‖`, uniformly in `x`. Weighted by `(1 + w x) ^ N`,
-their products with the seminorms of the modulated cutoffs are still dominated by summable
-sequences, uniformly in `x`
-(`ContDiffMapSupportedIn.exists_summable_one_add_pow_mul_norm_mul_seminorm_modulate_le`). If the
-parameter lies in a topological space, the coefficients depend continuously on it and the weight
-tends to infinity at infinity, then the weighted series together with `0` form a compact set of
-`𝓓_K` (`ContDiffMapSupportedIn.isCompact_insert_range_tsum_one_add_pow_mul_smul_modulate`).
+This file treats coefficients $`a(x, m)` depending on a parameter $`x` with a weight $`w x \ge 0`,
+which decay faster than every power of $`1 + w x + \|m\|`, uniformly in $`x`. Weighted by
+$`(1 + w x)^N`, their products with the seminorms of the modulated cutoffs are still dominated by
+summable sequences, uniformly in $`x`
+({forward}`ContDiffMapSupportedIn.exists_summable_one_add_pow_mul_norm_mul_seminorm_modulate_le`).
+If the parameter lies in a topological space, the coefficients depend continuously on it and the
+weight tends to infinity at infinity, then the weighted series together with $`0` form a compact set
+of $`\mathcal{D}_K`
+({forward}`ContDiffMapSupportedIn.isCompact_insert_range_tsum_one_add_pow_mul_smul_modulate`).
 
 These are the compactness arguments behind the continuity of pullbacks in the normal topology of
-Hörmander's spaces `𝓓'_Γ`: there `a x m` are the coefficients of a lattice series of a localized
-Fourier transform, the parameter `x` is a frequency and `w x` is its norm.
+Hörmander's spaces $`\mathcal{D}'_{\Gamma}`: there $`a(x, m)` are the coefficients of a lattice
+series of a localized Fourier transform, the parameter $`x` is a frequency and $`w(x)` is its norm.
 -/
 
 public section
@@ -45,10 +50,11 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
   [NormedAddCommGroup F] [NormedSpace ℂ F] {K : Compacts E} (Λ : Submodule ℤ E)
   [DiscreteTopology Λ]
 
-/-- **Domination of weighted lattice series of modulated cutoffs.** If the coefficients `a x m`
-decay faster than every power of `1 + w x + ‖m‖`, uniformly in `x`, then the products of the
-weighted coefficients `(1 + w x) ^ N a x m` with the seminorms of the modulated cutoffs
-`χ.modulate m` are dominated by nonnegative summable sequences, uniformly in `x`. -/
+/-- *Domination of weighted lattice series of modulated cutoffs.* If the coefficients $`a(x, m)`
+decay faster than every power of $`1 + w x + \|m\|`, uniformly in $`x`, then the products of the
+weighted coefficients $`(1 + w x)^N a x m` with the seminorms of the modulated cutoffs
+{name}`ContDiffMapSupportedIn.modulate` χ m are dominated by nonnegative summable sequences,
+uniformly in $`x`. -/
 theorem exists_summable_one_add_pow_mul_norm_mul_seminorm_modulate_le {X : Type*} {w : X → ℝ}
     (hw : ∀ x, 0 ≤ w x) {a : X → Λ → ℂ}
     (ha : ∀ M : ℕ, ∃ C, ∀ x (m : Λ), (1 + w x + ‖(m : E)‖) ^ M * ‖a x m‖ ≤ C) (χ : 𝓓_{K}(E, F))
@@ -88,11 +94,12 @@ theorem exists_summable_one_add_pow_mul_norm_mul_seminorm_modulate_le {X : Type*
 
 variable [CompleteSpace F]
 
-/-- **Weighted lattice series of modulated cutoffs form a compact set.** If moreover the
-coefficients `a x m` depend continuously on a parameter `x` of a topological space and the
-continuous weight `w x` tends to infinity at infinity, then the series
-`∑ m, ((1 + w x) ^ N a x m) • χ.modulate m` depend continuously on `x` and tend to zero at
-infinity, so that together with `0` they form a compact set of `𝓓_K`. -/
+/-- *Weighted lattice series of modulated cutoffs form a compact set.* If moreover the coefficients
+$`a(x, m)` depend continuously on a parameter $`x` of a topological space and the continuous weight
+$`w(x)` tends to infinity at infinity, then the series
+{lean}`fun x ↦ ∑' m : Λ, ((((1 + w x) ^ N : ℝ) : ℂ) * a x m) • χ.modulate (m : E)` depend
+continuously on $`x` and tend to zero at infinity, so that together with $`0` they form a compact
+set of $`\mathcal{D}_K`. -/
 theorem isCompact_insert_range_tsum_one_add_pow_mul_smul_modulate {X : Type*} [TopologicalSpace X]
     {w : X → ℝ} (hw : ∀ x, 0 ≤ w x) (hwc : Continuous w) (hwt : Tendsto w (cocompact X) atTop)
     {a : X → Λ → ℂ} (hac : ∀ m, Continuous fun x ↦ a x m)

@@ -9,51 +9,56 @@ public import TauCeti.Analysis.Convex.Polyhedron.Extreme
 
 import TauCeti.LinearAlgebra.Dual.Lemmas
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Irredundant presentations of a polyhedron
 
-Let `P = {x | c j ≤ f j x for every j}` be the polyhedron cut out by a finite family of linear
-functionals `f : ι → Module.Dual 𝕜 E` and constants `c : ι → 𝕜`, over a linearly ordered field
-(`TauCeti.polyhedron f c`). The presentation `(f, c)` is *irredundant* when every constraint `j`
-is the only active one at some point of `P`, so that each constraint contributes a facet of `P`
-and no facet is listed twice.
+Let $`P = \{x \mid c(j) \le f(j)(x) \text{ for every } j\}` be the polyhedron cut out by a finite
+family of linear functionals $`f`, a map from $`\iota` to {name}`Module.Dual` $`\mathbb{k}` $`E` and
+constants $`c : \iota \to \mathbb{k}`, over a linearly ordered field ({forward}`TauCeti.polyhedron`
+of $`f` and $`c`). The presentation $`(f, c)` is _irredundant_ when every constraint $`j` is the
+only active one at some point of $`P`, so that each constraint contributes a facet of $`P` and no
+facet is listed twice.
 
-The main result is that an irredundant presentation with nonzero functionals is determined by
-the polyhedron up to relabelling the constraints and rescaling each of them by a positive
-factor (`TauCeti.polyhedron_eq_iff_exists_equiv`): if `(g, d)` is another such presentation,
-indexed by `κ`, then `P = polyhedron g d` exactly when there are a bijection `e : ι ≃ κ` and
-positive scalars `r j` with `g (e j) = r j • f j` and `d (e j) = r j * c j`. This is how a
-polytope recovers its inward facet normals and support constants from its shape.
+The main result is that an irredundant presentation with nonzero functionals is determined by the
+polyhedron up to relabelling the constraints and rescaling each of them by a positive factor
+({forward}`TauCeti.polyhedron_eq_iff_exists_equiv`): if $`(g, d)` is another such presentation,
+indexed by $`\kappa`, then $`P = \operatorname{polyhedron}(g, d)` exactly when there are a bijection
+$`e : \iota \simeq \kappa` and positive scalars $`r(j)` with $`g(e(j)) = r(j) \cdot f(j)` and
+$`d(e(j)) = r(j) \cdot c(j)`. This is how a polytope recovers its inward facet normals and support
+constants from its shape.
 
-The proof is local. Near a point `x` of `P` only the constraints active at `x` matter: moving
-from `x` in direction `w` stays in `P` for small positive times exactly when `0 ≤ f j w` for every
-constraint `j` active at `x` (`TauCeti.exists_pos_add_smul_mem_polyhedron_iff`). At a point where
-only `j` is active, the directions entering `P` therefore form the half-space `{w | 0 ≤ f j w}`.
-Every constraint `k` of `(g, d)` active there is nonnegative on this half-space, hence a
-nonnegative multiple of `f j` (`Module.Dual.apply_eq_mul_apply_of_nonneg`), and since the
-half-space is proper one of these multiples is positive
-(`TauCeti.exists_pos_smul_eq_of_activeSet_eq_singleton`). Two constraints that are positive
-multiples of each other are active at the same points, so irredundancy of both presentations
-makes the matching a bijection.
+The proof is local. Near a point $`x` of $`P` only the constraints active at $`x` matter: moving
+from $`x` in direction $`w` stays in $`P` for small positive times exactly when $`0 \le f j w` for
+every constraint $`j` active at $`x` ({forward}`TauCeti.exists_pos_add_smul_mem_polyhedron_iff`). At
+a point where only $`j` is active, the directions entering $`P` therefore form the half-space
+$`\{w \mid 0 \le f(j)(w)\}`. Every constraint $`k` of $`(g, d)` active there is nonnegative on this
+half-space, hence a nonnegative multiple of $`f(j)`
+({name}`Module.Dual.apply_eq_mul_apply_of_nonneg`), and since the half-space is proper one of these
+multiples is positive ({forward}`TauCeti.exists_pos_smul_eq_of_activeSet_eq_singleton`). Two
+constraints that are positive multiples of each other are active at the same points, so irredundancy
+of both presentations makes the matching a bijection.
 
 The hypothesis that the functionals are nonzero cannot be dropped: the single constraint
-`0 ≤ 0` is an irredundant presentation of the whole space, as is the empty family.
+$`0 \le 0` is an irredundant presentation of the whole space, as is the empty family.
 
 ## Main results
 
-* `TauCeti.exists_pos_add_smul_mem_polyhedron_iff`: the directions entering a polyhedron at a
-  point are those on which the active functionals are nonnegative.
-* `TauCeti.exists_pos_smul_eq_of_activeSet_eq_singleton`: at a point of a facet of an
+* {forward}`TauCeti.exists_pos_add_smul_mem_polyhedron_iff`: the directions entering a polyhedron at
+  a point are those on which the active functionals are nonnegative.
+* {forward}`TauCeti.exists_pos_smul_eq_of_activeSet_eq_singleton`: at a point of a facet of an
   irredundant presentation, some constraint of any other presentation of the same polyhedron is
   a positive multiple of the facet constraint.
-* `TauCeti.polyhedron_eq_iff_exists_equiv`: two irredundant presentations with nonzero
+* {forward}`TauCeti.polyhedron_eq_iff_exists_equiv`: two irredundant presentations with nonzero
   functionals cut out the same polyhedron exactly when they agree up to relabelling and positive
   rescaling of the constraints.
 
 ## References
 
-* A. Schrijver, *Theory of Linear and Integer Programming*, Wiley, 1986, Section 8.4.
+* A. Schrijver, _Theory of Linear and Integer Programming_, Wiley, 1986, Section 8.4.
 -/
 
 public section
@@ -67,17 +72,17 @@ variable {𝕜 E ι κ : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrdered
 
 variable {f : ι → Module.Dual 𝕜 E} {c : ι → 𝕜} {x w : E} {j : ι}
 
-/-- A direction `w` entering a polyhedron at `x` is nonnegative on every functional active at
-`x`. -/
+/-- A direction {lean}`w` entering a polyhedron at {lean}`x` is nonnegative on every functional
+active at {lean}`x`. -/
 theorem nonneg_of_add_smul_mem_polyhedron (hj : j ∈ activeSet f c x) {t : 𝕜} (ht : 0 < t)
     (hxw : x + t • w ∈ polyhedron f c) : 0 ≤ f j w := by
   have h := mem_polyhedron.1 hxw j
   rw [map_add, map_smul, smul_eq_mul, mem_activeSet.1 hj] at h
   exact nonneg_of_mul_nonneg_right (by linarith) ht
 
-/-- **Directions entering a polyhedron.** At a point `x` of a polyhedron cut out by finitely many
-half-spaces, moving in direction `w` stays in the polyhedron for some positive time exactly when
-every functional active at `x` is nonnegative on `w`. -/
+/-- *Directions entering a polyhedron.* At a point {lean}`x` of a polyhedron cut out by finitely
+many half-spaces, moving in direction {lean}`w` stays in the polyhedron for some positive time
+exactly when every functional active at {lean}`x` is nonnegative on {lean}`w`. -/
 theorem exists_pos_add_smul_mem_polyhedron_iff [Finite ι] (hx : x ∈ polyhedron f c) :
     (∃ t : 𝕜, 0 < t ∧ x + t • w ∈ polyhedron f c) ↔ ∀ j ∈ activeSet f c x, 0 ≤ f j w := by
   refine ⟨fun ⟨t, ht, hxw⟩ j hj ↦ nonneg_of_add_smul_mem_polyhedron hj ht hxw, fun hw ↦ ?_⟩
@@ -86,10 +91,10 @@ theorem exists_pos_add_smul_mem_polyhedron_iff [Finite ι] (hx : x ∈ polyhedro
 
 variable {g : κ → Module.Dual 𝕜 E} {d : κ → 𝕜}
 
-/-- **A facet determines its constraint.** Let `x` be a point of a polyhedron at which the
-constraint `j` of the presentation `(f, c)` is the only active one, with `f j ≠ 0`. Then every
-other finite presentation `(g, d)` of the same polyhedron has a constraint `k`, active at `x`,
-which is a positive multiple of the constraint `j`. -/
+/-- *A facet determines its constraint.* Let {lean}`x` be a point of a polyhedron at which the
+constraint {lean}`j` of the presentation $`(f, c)` is the only active one, with {lean}`f j ≠ 0`.
+Then every other finite presentation $`(g, d)` of the same polyhedron has a constraint $`k`, active
+at {lean}`x`, which is a positive multiple of the constraint {lean}`j`. -/
 theorem exists_pos_smul_eq_of_activeSet_eq_singleton [Finite ι] [Finite κ]
     (hP : polyhedron f c = polyhedron g d) (hx : x ∈ polyhedron f c)
     (hxj : activeSet f c x = {j}) (hfj : f j ≠ 0) :
@@ -126,7 +131,7 @@ theorem mem_activeSet_iff_of_smul_eq {k : κ} {r : 𝕜} (hr : r ≠ 0) (hg : g 
     (hd : d k = r * c j) (y : E) : k ∈ activeSet g d y ↔ j ∈ activeSet f c y := by
   simp [hg, hd, mul_right_inj' hr]
 
-/-- **Uniqueness of irredundant presentations.** Two finite irredundant presentations of
+/-- *Uniqueness of irredundant presentations.* Two finite irredundant presentations of
 polyhedra by nonzero functionals cut out the same polyhedron exactly when they agree up to
 relabelling the constraints and rescaling each constraint by a positive factor. -/
 theorem polyhedron_eq_iff_exists_equiv [Finite ι] [Finite κ] (hf : ∀ j, f j ≠ 0)

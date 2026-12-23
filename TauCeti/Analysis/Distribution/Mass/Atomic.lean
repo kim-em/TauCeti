@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Distribution.Mass.Measure
 public import Mathlib.Analysis.Distribution.Distribution
 
+set_option doc.verso true
+
 /-!
 # Mass of finite atomic distributions
 
@@ -22,7 +24,7 @@ than introducing another current carrier. They hold for every native test-functi
 
 ## References
 
-* H. Federer, *Geometric Measure Theory*, §4.1.7 (mass of zero-dimensional currents).
+* H. Federer, _Geometric Measure Theory_, §4.1.7 (mass of zero-dimensional currents).
 -/
 
 public section

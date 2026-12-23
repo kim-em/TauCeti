@@ -10,30 +10,37 @@ import TauCeti.Analysis.Distribution.SchwartzSpace.DyadicSymbol
 import TauCeti.Analysis.Distribution.SchwartzSpace.Fourier
 import TauCeti.Analysis.Normed.Module.Ball
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # First moments of kernels of dyadic pieces of symbols
 
-The kernel of a symbol localized to frequencies of size about `R` is concentrated at distance
-about `R⁻¹` from the origin, so its first moment should be `R⁻¹` times the bound for its `L¹` norm.
-This file proves this in the two settings in which the `L¹` bounds are known:
+The kernel of a symbol localized to frequencies of size about $`R` is concentrated at distance about
+$`R^{-1}` from the origin, so its first moment should be $`R^{-1}` times the bound for its $`L^1`
+norm. This file proves this in the two settings in which the $`L^1` bounds are known:
 
-* `SchwartzMap.exists_integral_norm_mul_norm_fourierInv_le_of_support_subset`: if a Schwartz
-  function `σ` vanishes outside the ball of radius `t` and `‖D^k σ‖ ≤ A t^{-k}`, then
-  `∫ ‖x‖ ‖𝓕⁻ σ x‖ dx ≤ C A t⁻¹`. It follows from the `L¹` bound
-  `SchwartzMap.exists_integral_norm_fourierInv_le_of_support_subset`, since the coordinates of
-  `x 𝓕⁻ σ x` are, up to the factor `-2πi`, the kernels of the derivatives of `σ`.
-* `TauCeti.exists_integral_norm_mul_norm_fourierInv_cutoff_smul_le`: if `g` is a symbol of order
-  `m` and `χ` is a cutoff to frequencies `1 + ‖ξ‖ ^ 2 ≍ R ^ 2`, then
-  `∫ ‖x‖ ‖𝓕⁻ (χ g) x‖ dx ≤ C W R^{m-1}`, the first-moment companion of
-  `TauCeti.exists_integral_norm_fourierInv_cutoff_smul_le`.
+* {forward}`SchwartzMap.exists_integral_norm_mul_norm_fourierInv_le_of_support_subset`: if a
+  Schwartz function $`\sigma` vanishes outside the ball of radius $`t` and
+  $`\|D^k \sigma\| \le A t^{-k}`, then
+  $`\int \|x\| \, \|\mathcal{F}^- \sigma(x)\| \, dx \le C A t^{-1}`. It follows from the $`L^1`
+  bound {name}`SchwartzMap.exists_integral_norm_fourierInv_le_of_support_subset`, since the
+  coordinates of $`x \mathcal{F}^- \sigma x` are, up to the factor $`-2\pi i`, the kernels of the
+  derivatives of $`\sigma`.
+* {forward}`TauCeti.exists_integral_norm_mul_norm_fourierInv_cutoff_smul_le`: if $`g` is a symbol of
+  order $`m` and $`\chi` is a cutoff to frequencies $`1 + \|\xi\|^2 \asymp R^2`, then
+  $`\int \|x\| \, \|\mathcal{F}^- (\chi g)(x)\| \, dx \le C W R^{m-1}`, the first-moment companion
+  of {name}`TauCeti.exists_integral_norm_fourierInv_cutoff_smul_le`.
 
-For the Bessel symbol `(1 + ‖ξ‖ ^ 2) ^ (t / 2)` and the dilates `χ = θ (R⁻¹ ·)`, `R ≥ 1`, of a
-cutoff `θ` supported away from the origin, both kernel bounds are given together in
-`TauCeti.exists_schwartzMap_eq_comp_inv_smul_mul_one_add_norm_sq_rpow_and_integral_le`.
+For the Bessel symbol $`(1 + \|\xi\|^2)^{t / 2}` and the dilates $`\chi = \theta (R^{-1} \cdot)`,
+$`R \ge 1`, of a cutoff $`\theta` supported away from the origin, both kernel bounds are given
+together in
+{forward}`TauCeti.exists_schwartzMap_eq_comp_inv_smul_mul_one_add_norm_sq_rpow_and_integral_le`.
 
 The first moment of a kernel bounds the commutator of its convolution operator with a Lipschitz
-function (`MeasureTheory.eLpNorm_integral_sub_smul_smul_le`).
+function
+({name (scope := "TauCeti.Analysis.Convolution.Commutator")}`MeasureTheory.eLpNorm_integral_sub_smul_smul_le`).
 
 ## References
 
@@ -52,11 +59,11 @@ variable {E H : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
 
 namespace SchwartzMap
 
-/-- **The first moment of the kernel of a band-limited symbol.** Let `2N > n = dim E`. There is a
-constant `C ≥ 0` such that, whenever a Schwartz function `σ` vanishes outside `closedBall 0 t` and
-`‖D^k σ‖ ≤ A / t ^ k` for `k ≤ N + 1`,
+/-- *The first moment of the kernel of a band-limited symbol.* Let $`2N > n = \dim E`. There is a
+constant $`C \ge 0` such that, whenever a Schwartz function $`\sigma` vanishes outside
+{forward_lean}`closedBall 0 t` and $`\|D^k \sigma\| \le A / t^k` for $`k \le N + 1`,
 
-`∫ ‖x‖ ‖𝓕⁻ σ x‖ dx ≤ C A / t`. -/
+$`\int \|x\| \, \|\mathcal{F}^- \sigma(x)\| \, dx \le C A / t`. -/
 theorem exists_integral_norm_mul_norm_fourierInv_le_of_support_subset {N : ℕ}
     (hN : finrank ℝ E < 2 * N) :
     ∃ C, 0 ≤ C ∧ ∀ (σ : 𝓢(E, H)) {t A : ℝ}, 0 < t → Function.support σ ⊆ closedBall 0 t →
@@ -112,16 +119,17 @@ end SchwartzMap
 
 namespace TauCeti
 
-/-- **First moments of kernels of dyadic pieces of symbols.** Let `2N > n = dim E`, `m` real,
-`a > 0`, `b` and `B : ℕ → ℝ`. There is a constant `C` with the following property. Let `g` be a
-smooth function, valued in a complex inner product space, with the symbol estimates
-`‖D^i g ξ‖ ≤ W (1 + ‖ξ‖ ^ 2) ^ ((m - i) / 2)` of order `m` for `i ≤ N + 1`. Let `R > 0` and let `χ`
-be a smooth real function such that `a R ^ 2 ≤ 1 + ‖ξ‖ ^ 2 ≤ b R ^ 2` on the support of `χ` and
-`‖D^k χ‖ ≤ B k / R ^ k` for `k ≤ N + 1`. Then the kernel of the dyadic piece `χ g` satisfies
+/-- *First moments of kernels of dyadic pieces of symbols.* Let $`2N > n = \dim E`, {lean}`m` real,
+$`a > 0`, {lean}`b` and $`B : \mathbb{N} \to \mathbb{R}`. There is a constant $`C` with the
+following property. Let $`g` be a smooth function, valued in a complex inner product space, with the
+symbol estimates $`\|D^i g \xi\| \le W (1 + \|\xi\|^2)^{(m - i) / 2}` of order {lean}`m` for
+$`i \le N + 1`. Let $`R > 0` and let $`\chi` be a smooth real function such that
+$`a R^2 \le 1 + \|\xi\|^2 \le b R^2` on the support of $`\chi` and $`\|D^k \chi\| \le B k / R^k` for
+$`k \le N + 1`. Then the kernel of the dyadic piece $`\chi g` satisfies
 
-`∫ ‖x‖ ‖𝓕⁻ (χ g) x‖ dx ≤ C W R ^ (m - 1)`.
+$`\int \|x\| \, \|\mathcal{F}^- (\chi g)(x)\| \, dx \le C W R^{m - 1}`.
 
-The constant `C` depends neither on `g` nor on `W`. -/
+The constant $`C` depends neither on $`g` nor on $`W`. -/
 theorem exists_integral_norm_mul_norm_fourierInv_cutoff_smul_le (m : ℝ) {N : ℕ}
     (hN : finrank ℝ E < 2 * N) {a b : ℝ} (ha : 0 < a) (B : ℕ → ℝ) :
     ∃ C, ∀ (g : E → H) (W : ℝ), ContDiff ℝ ∞ g →
@@ -163,12 +171,13 @@ theorem exists_integral_norm_mul_norm_fourierInv_cutoff_smul_le (m : ℝ) {N : �
   rw [Real.rpow_sub_one hR.ne']
   field_simp
 
-/-- **Kernels of dyadic pieces of the Bessel symbol.** Let `t` be real, `a > 0`, `b` and
-`B : ℕ → ℝ`. There is `C ≥ 0` with the following property. Let `R > 0` and let `χ` be a smooth real
-function such that `a R ^ 2 ≤ 1 + ‖ξ‖ ^ 2 ≤ b R ^ 2` on the support of `χ` and
-`‖D^k χ‖ ≤ B k / R ^ k` for every `k`. Then the product of `χ` and the symbol
-`(1 + ‖ξ‖ ^ 2) ^ (t / 2)` of the Bessel potential `J^t` is a Schwartz function `σ` with
-`∫ ‖𝓕⁻ σ x‖ dx ≤ C R ^ t` and `∫ ‖x‖ ‖𝓕⁻ σ x‖ dx ≤ C R ^ (t - 1)`. -/
+/-- *Kernels of dyadic pieces of the Bessel symbol.* Let {lean}`t` be real, $`a > 0`, {lean}`b` and
+$`B : \mathbb{N} \to \mathbb{R}`. There is $`C \ge 0` with the following property. Let $`R > 0` and
+let $`\chi` be a smooth real function such that $`a R^2 \le 1 + \|\xi\|^2 \le b R^2` on the support
+of $`\chi` and $`\|D^k \chi\| \le B k / R^k` for every $`k`. Then the product of $`\chi` and the
+symbol $`(1 + \|\xi\|^2)^{t / 2}` of the Bessel potential $`J^t` is a Schwartz function $`\sigma`
+with $`\int \|\mathcal{F}^- \sigma(x)\| \, dx \le C R^t` and
+$`\int \|x\| \, \|\mathcal{F}^- \sigma(x)\| \, dx \le C R^{t - 1}`. -/
 private theorem exists_schwartzMap_eq_mul_one_add_norm_sq_rpow_and_integral_le (t : ℝ)
     {a b : ℝ} (ha : 0 < a) (B : ℕ → ℝ) :
     ∃ C, 0 ≤ C ∧ ∀ (R : ℝ) (χ : E → ℝ), 0 < R → ContDiff ℝ ∞ χ →
@@ -204,11 +213,12 @@ private theorem exists_schwartzMap_eq_mul_one_add_norm_sq_rpow_and_integral_le (
     gcongr
     exact (le_max_right _ _).trans (le_max_right _ _)
 
-/-- **Kernels of dilated pieces of the Bessel symbol.** Let `t` be real, and let `θ` be a smooth
-real function with support in an annulus `α ≤ ‖ξ‖ ≤ β`, where `α > 0`. There is `C ≥ 0` such that
-for every `R ≥ 1` the product of the dilate `θ (R⁻¹ ·)` and the symbol `(1 + ‖ξ‖ ^ 2) ^ (t / 2)` of
-the Bessel potential `J^t` is a Schwartz function `σ` with `∫ ‖𝓕⁻ σ x‖ dx ≤ C R ^ t` and
-`∫ ‖x‖ ‖𝓕⁻ σ x‖ dx ≤ C R ^ (t - 1)`. -/
+/-- *Kernels of dilated pieces of the Bessel symbol.* Let {lean}`t` be real, and let {lean}`θ` be a
+smooth real function with support in an annulus $`\alpha \le \|\xi\| \le \beta`, where
+$`\alpha > 0`. There is $`C \ge 0` such that for every $`R \ge 1` the product of the dilate
+$`\theta (R^{-1} \cdot)` and the symbol $`(1 + \|\xi\|^2)^{t / 2}` of the Bessel potential $`J^t` is
+a Schwartz function $`\sigma` with $`\int \|\mathcal{F}^- \sigma(x)\| \, dx \le C R^t` and
+$`\int \|x\| \, \|\mathcal{F}^- \sigma(x)\| \, dx \le C R^{t - 1}`. -/
 theorem exists_schwartzMap_eq_comp_inv_smul_mul_one_add_norm_sq_rpow_and_integral_le (t : ℝ)
     {θ : E → ℝ} (hθ : ContDiff ℝ ∞ θ) {α β : ℝ} (hα : 0 < α)
     (hθs : ∀ ξ ∈ tsupport θ, α ≤ ‖ξ‖ ∧ ‖ξ‖ ≤ β) :

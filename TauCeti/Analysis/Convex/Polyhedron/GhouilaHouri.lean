@@ -11,32 +11,35 @@ import TauCeti.Analysis.Convex.Polyhedron.IntegralVertex
 import TauCeti.Data.SignType.Basic
 import TauCeti.LinearAlgebra.Matrix.Determinant.GhouilaHouri
 import TauCeti.LinearAlgebra.Matrix.Determinant.TotallyUnimodular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ghouila-Houri's characterisation of totally unimodular matrices
 
-An integer matrix `A` is totally unimodular if and only if every finite set `R` of rows has signs
-`ε i ∈ {1, -1}` (`i ∈ R`) such that the signed row sum `∑ i ∈ R, ε i * A i j` is `0`, `1` or `-1`
-in every column `j`.
+An integer matrix $`A` is totally unimodular if and only if every finite set $`R` of rows has signs
+$`\varepsilon(i) \in \{1, -1\}` ($`i \in R`) such that the signed row sum
+$`\sum_{i \in R} \varepsilon(i) \cdot A(i, j)` is $`0`, $`1` or $`-1` in every column $`j`.
 
-The sufficient direction is `Matrix.IsTotallyUnimodular.of_forall_finset_signs`. For the
-necessary direction, restrict `A` to the rows `R` and keep one column of each kind; there are
-finitely many kinds, since all entries are `0`, `1` or `-1`. For the resulting matrix `M` with
-column sums `d`, the polytope of `y` with `0 ≤ y ≤ 1` and `⌊d / 2⌋ ≤ yᵀ M ≤ ⌈d / 2⌉` contains
-`y = 1 / 2`. Its constraint matrix is `Mᵀ` and the identity stacked on their negatives, which is
-totally unimodular, so the polytope has an integer point
-(`Matrix.IsTotallyUnimodular.exists_integral_isMaxOn` for the zero objective), a `0`-`1` vector
-`y`. Then `ε = 1 - 2 y` is a signing.
+The sufficient direction is {name}`Matrix.IsTotallyUnimodular.of_forall_finset_signs`. For the
+necessary direction, restrict $`A` to the rows $`R` and keep one column of each kind; there are
+finitely many kinds, since all entries are $`0`, $`1` or $`-1`. For the resulting matrix $`M` with
+column sums $`d`, the polytope of $`y` with $`0 \le y \le 1` and
+$`\lfloor d / 2\rfloor \le y^T M \le \lceil d / 2\rceil` contains $`y = 1 / 2`. Its constraint
+matrix is $`M^T` and the identity stacked on their negatives, which is totally unimodular, so the
+polytope has an integer point ({name}`Matrix.IsTotallyUnimodular.exists_integral_isMaxOn` for the
+zero objective), a $`0`-$`1` vector $`y`. Then $`\varepsilon = 1 - 2 y` is a signing.
 
 ## Main statements
 
-* `Matrix.isTotallyUnimodular_iff_forall_finset_signs`: Ghouila-Houri's characterisation.
+* {forward}`Matrix.isTotallyUnimodular_iff_forall_finset_signs`: Ghouila-Houri's characterisation.
 
 ## References
 
-* A. Ghouila-Houri, *Caractérisation des matrices totalement unimodulaires*, C. R. Acad. Sci.
+* A. Ghouila-Houri, _Caractérisation des matrices totalement unimodulaires_, C. R. Acad. Sci.
   Paris 254 (1962), 1192-1194. The characterisation is due to Ghouila-Houri.
-* A. Schrijver, *Theory of Linear and Integer Programming*, Wiley, Chichester, 1986,
+* A. Schrijver, _Theory of Linear and Integer Programming_, Wiley, Chichester, 1986,
   Theorem 19.3 (iv), which states the characterisation.
 -/
 
@@ -46,8 +49,8 @@ open Finset
 
 namespace Matrix
 
-/-- A totally unimodular integer matrix with finitely many rows and columns has a `0`-`1` vector
-`y` whose combination of rows lies between the floor and the ceiling of half the column sums. -/
+/-- A totally unimodular integer matrix with finitely many rows and columns has a $`0`-$`1` vector
+$`y` whose combination of rows lies between the floor and the ceiling of half the column sums. -/
 private theorem IsTotallyUnimodular.exists_zero_one_halving {ι κ : Type*} [Fintype ι]
     [Finite κ] {M : Matrix ι κ ℤ} (hM : M.IsTotallyUnimodular) :
     ∃ y : ι → ℤ, (∀ i, 0 ≤ y i ∧ y i ≤ 1) ∧
@@ -89,7 +92,7 @@ private theorem IsTotallyUnimodular.exists_zero_one_halving {ι κ : Type*} [Fin
   · exact_mod_cast hzP.1.1 j
 
 /-- A totally unimodular integer matrix with finitely many rows and columns has a signing of all
-its rows whose signed row sum has all entries `0`, `1` or `-1`. -/
+its rows whose signed row sum has all entries $`0`, $`1` or $`-1`. -/
 private theorem IsTotallyUnimodular.exists_signs_of_finite {ι κ : Type*} [Fintype ι]
     [Finite κ] {M : Matrix ι κ ℤ} (hM : M.IsTotallyUnimodular) :
     ∃ ε : ι → ℤ, (∀ i, ε i = 1 ∨ ε i = -1) ∧
@@ -105,8 +108,8 @@ private theorem IsTotallyUnimodular.exists_signs_of_finite {ι κ : Type*} [Fint
   omega
 
 /-- The necessary direction of Ghouila-Houri's characterisation: every finite set of rows of a
-totally unimodular integer matrix has a signing whose signed row sum has all entries `0`, `1`
-or `-1`. -/
+totally unimodular integer matrix has a signing whose signed row sum has all entries $`0`, $`1`
+or $`-1`. -/
 private theorem IsTotallyUnimodular.exists_finset_signs {m n : Type*} {A : Matrix m n ℤ}
     (hA : A.IsTotallyUnimodular) (R : Finset m) :
     ∃ ε : m → ℤ, (∀ i ∈ R, ε i = 1 ∨ ε i = -1) ∧
@@ -130,9 +133,10 @@ private theorem IsTotallyUnimodular.exists_finset_signs {m n : Type*} {A : Matri
   rw [← sum_coe_sort R]
   simpa using this
 
-/-- **Ghouila-Houri's characterisation.** An integer matrix `A` is totally unimodular if and
-only if every finite set `R` of rows has signs `ε i ∈ {1, -1}` (`i ∈ R`) such that the signed row
-sum `∑ i ∈ R, ε i * A i j` is `0`, `1` or `-1` in every column `j`. -/
+/-- *Ghouila-Houri's characterisation.* An integer matrix {lean}`A` is totally unimodular if and
+only if every finite set $`R` of rows has signs $`\varepsilon(i) \in \{1, -1\}` ($`i \in R`) such
+that the signed row sum $`\sum_{i \in R} \varepsilon(i) \cdot A(i, j)` is $`0`, $`1` or $`-1` in
+every column $`j`. -/
 theorem isTotallyUnimodular_iff_forall_finset_signs {m n : Type*} (A : Matrix m n ℤ) :
     A.IsTotallyUnimodular ↔
       ∀ R : Finset m, ∃ ε : m → ℤ, (∀ i ∈ R, ε i = 1 ∨ ε i = -1) ∧

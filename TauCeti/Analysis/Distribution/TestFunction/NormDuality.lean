@@ -11,54 +11,61 @@ public import Mathlib.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.Analysis.Calculus.BumpFunction.Convolution
 import TauCeti.MeasureTheory.Function.ContinuousApproximation
 import TauCeti.Topology.Compactness.SigmaCompact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The local `L¹` norm by duality with test vector fields
+# The local $`L^1` norm by duality with test vector fields
 
-Let `Ω` be an open set of a finite-dimensional real normed space `E`, let `F` be a real Hilbert
-space, and let `G : E → F →L[ℝ] ℝ` be a field of continuous linear functionals that is locally
-integrable on `Ω` for a measure `μ`. Then
+Let $`\Omega` be an open set of a finite-dimensional real normed space $`E`, let $`F` be a real
+Hilbert space, and let $`G` a map from $`E` to the continuous $`\mathbb{R}`-linear maps from $`F` to
+$`\mathbb{R}` be a field of continuous linear functionals that is locally integrable on $`\Omega`
+for a measure $`\mu`. Then
 
-`∫⁻ x in Ω, ‖G x‖ₑ ∂μ = ⨆ { ∫ G x (φ x) ∂μ | φ ∈ 𝓓(Ω, F), ‖φ x‖ ≤ 1 for all x }`
+$`\int^{-}_{x \in \Omega} \|G(x)\|_e \, \partial\mu = \sup \{ \int G(x)(\varphi(x)) \, \partial\mu \mid \varphi \in \mathcal{D}(\Omega, F),\ \|\varphi(x)\| \le 1 \text{ for all } x \}`
 
-(`MeasureTheory.LocallyIntegrableOn.iSup_ofReal_integral_apply_eq_setLIntegral_enorm`), with
-both sides possibly infinite. The measure is arbitrary: it may be a Haar measure, or a measure
-such as the `k`-dimensional Hausdorff measure, which is not locally finite. The bound of each
-pairing by `∫_Ω ‖G‖` holds for every real normed space `F`
-(`TestFunction.enorm_integral_apply_le_setLIntegral_enorm`). For a complete normed space `F`, the
-duality holds as soon as a measurable field `σ` with `‖σ x‖ ≤ 1` attains the norms,
-`G x (σ x) = ‖G x‖`
-(`MeasureTheory.LocallyIntegrableOn.iSup_ofReal_integral_apply_eq_setLIntegral_enorm_of_norming`);
-for a Hilbert space the normalized Riesz representatives of `G` form such a field.
+({forward}`MeasureTheory.LocallyIntegrableOn.iSup_ofReal_integral_apply_eq_setLIntegral_enorm`),
+with both sides possibly infinite. The measure is arbitrary: it may be a Haar measure, or a measure
+such as the $`k`-dimensional Hausdorff measure, which is not locally finite. The bound of each
+pairing by $`\int_{\Omega} \|G\|` holds for every real normed space $`F`
+({forward}`TestFunction.enorm_integral_apply_le_setLIntegral_enorm`). For a complete normed space
+$`F`, the duality holds as soon as a measurable field $`\sigma` with $`\|\sigma x\| \le 1` attains
+the norms, $`G x (\sigma x) = \|G x\|`
+({forward}`MeasureTheory.LocallyIntegrableOn.iSup_ofReal_integral_apply_eq_setLIntegral_enorm_of_norming`);
+for a Hilbert space the normalized Riesz representatives of $`G` form such a field.
 
 This duality identifies a supremum over test vector fields, such as the total variation of a
-function on `Ω` or the mass of a current, with the integral of a pointwise norm.
+function on $`\Omega` or the mass of a current, with the integral of a pointwise norm.
 
-For the reverse inequality, fix a compact `K ⊆ Ω` and a compact neighbourhood `L ⊆ Ω` of `K`.
-All errors are measured in `L¹` of the finite measure `ρ = ‖G‖ μ` on `L`, which controls the
-pairings with `G`. The field `σ` on `K`, extended by zero, is approximated in `L¹(ρ)` by a
-continuous field of norm at most one vanishing outside a neighbourhood of `K` (finite measures on
-`E` are regular; `MeasureTheory.exists_continuous_norm_le_support_subset_integral_norm_sub_le`).
-Its mollifications with normalized bumps of shrinking support are test vector fields of norm at
-most one which converge to it in `L¹(ρ)` (`Continuous.exists_contDiff_norm_le_lintegral_sub_le`),
-so they approximate the pairing with `σ` on `K`
-(`MeasureTheory.LocallyIntegrableOn.exists_contDiff_enorm_integral_sub_setIntegral_le`).
-An exhaustion of `Ω` by compact sets concludes.
+For the reverse inequality, fix a compact $`K \subseteq \Omega` and a compact neighbourhood
+$`L \subseteq \Omega` of $`K`. All errors are measured in $`L^1` of the finite measure
+$`\rho = \|G\| \mu` on $`L`, which controls the pairings with $`G`. The field $`\sigma` on $`K`,
+extended by zero, is approximated in $`L^1(\rho)` by a continuous field of norm at most one
+vanishing outside a neighbourhood of $`K` (finite measures on $`E` are regular;
+{name}`MeasureTheory.exists_continuous_norm_le_support_subset_integral_norm_sub_le`). Its
+mollifications with normalized bumps of shrinking support are test vector fields of norm at most one
+which converge to it in $`L^1(\rho)` ({name}`Continuous.exists_contDiff_norm_le_lintegral_sub_le`),
+so they approximate the pairing with $`\sigma` on $`K`
+({forward}`MeasureTheory.LocallyIntegrableOn.exists_contDiff_enorm_integral_sub_setIntegral_le`). An
+exhaustion of $`\Omega` by compact sets concludes.
 
 ## Main declarations
 
-* `TestFunction.enorm_integral_apply_le_setLIntegral_enorm`: `|∫ G φ| ≤ ∫_Ω ‖G‖` for a test vector
-  field `φ` on `Ω` with `‖φ‖ ≤ 1`.
-* `MeasureTheory.LocallyIntegrableOn.exists_contDiff_lt_ofReal_integral_apply`: given a norming
-  field, every `c < ∫_W ‖G‖` is exceeded by the pairing with a smooth field of compact support in
-  the open set `W`, of norm at most one.
-* `MeasureTheory.LocallyIntegrableOn.iSup_ofReal_integral_apply_eq_setLIntegral_enorm_of_norming`,
-  `MeasureTheory.LocallyIntegrableOn.iSup_ofReal_integral_apply_eq_setLIntegral_enorm`: the
-  supremum of the pairings is `∫_Ω ‖G‖`, given a norming field, or for a Hilbert space `F`.
+* {forward}`TestFunction.enorm_integral_apply_le_setLIntegral_enorm`:
+  $`|\int G \varphi| \le \int_{\Omega} \|G\|` for a test vector field $`\varphi` on $`\Omega` with
+  $`\|\varphi\| \le 1`.
+* {forward}`MeasureTheory.LocallyIntegrableOn.exists_contDiff_lt_ofReal_integral_apply`: given a
+  norming field, every $`c < \int_W \|G\|` is exceeded by the pairing with a smooth field of compact
+  support in the open set $`W`, of norm at most one.
+* {forward}`MeasureTheory.LocallyIntegrableOn.iSup_ofReal_integral_apply_eq_setLIntegral_enorm_of_norming`,
+  {forward}`MeasureTheory.LocallyIntegrableOn.iSup_ofReal_integral_apply_eq_setLIntegral_enorm`: the
+  supremum of the pairings is $`\int_{\Omega} \|G\|`, given a norming field, or for a Hilbert space
+  $`F`.
 
 ## References
 
-* L. C. Evans, R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, revised edition,
+* L. C. Evans, R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, revised edition,
   §5.1 (the variation of a Sobolev function).
 -/
 
@@ -76,8 +83,8 @@ namespace TestFunction
 
 variable [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- Pairing a field of continuous linear functionals `G` with a test vector field on `Ω` of norm
-at most one gives at most `∫_Ω ‖G‖`. -/
+/-- Pairing a field of continuous linear functionals {lean}`G` with a test vector field on {lean}`Ω`
+of norm at most one gives at most $`\int_{\Omega} \|G\|`. -/
 theorem enorm_integral_apply_le_setLIntegral_enorm (φ : 𝓓(Ω, F))
     (hφ : ∀ x, ‖φ x‖ ≤ 1) (G : E → F →L[ℝ] ℝ) :
     ‖∫ x, G x (φ x) ∂μ‖ₑ ≤ ∫⁻ x in Ω, ‖G x‖ₑ ∂μ := by
@@ -97,8 +104,8 @@ variable [FiniteDimensional ℝ E] [BorelSpace E] {W : Set E}
 
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [BorelSpace E]
   [CompleteSpace F] in
-/-- The pairings of `G` on `L` with two fields of norm at most one differ by at most the distance
-of the fields in `L¹` of the measure `‖G‖ μ` on `L`. -/
+/-- The pairings of {lean}`G` on {lean}`L` with two fields of norm at most one differ by at most the
+distance of the fields in $`L^1` of the measure $`\|G\| \mu` on {lean}`L`. -/
 private theorem enorm_setIntegral_sub_le {L : Set E} (hGL : IntegrableOn G L μ) {g₁ g₂ : E → F}
     (hg₁ : AEStronglyMeasurable g₁ μ) (hg₂ : AEStronglyMeasurable g₂ μ) (h₁ : ∀ x, ‖g₁ x‖ ≤ 1)
     (h₂ : ∀ x, ‖g₂ x‖ ≤ 1) :
@@ -117,10 +124,11 @@ private theorem enorm_setIntegral_sub_le {L : Set E} (hGL : IntegrableOn G L μ)
     hGL.aestronglyMeasurable.eNorm (hg₁.restrict.sub hg₂.restrict).eNorm]
   exact lintegral_mono fun x => (G x).le_opENorm _
 
-/-- **Smooth approximation of a bounded field.** Let `G` be locally integrable on an open set `W`
-and `σ` a measurable field with `‖σ x‖ ≤ 1`. For a compact `K ⊆ W`, the pairing `∫_K G σ` is
-approximated by pairings `∫ G ψ` with smooth fields `ψ` of compact support in `W` and with
-`‖ψ x‖ ≤ 1`. The measure `μ` is arbitrary. -/
+/-- *Smooth approximation of a bounded field.* Let {lean}`G` be locally integrable on an open set
+{lean}`W` and {lean}`σ` a measurable field with $`\|\sigma x\| \le 1`. For a compact
+$`K \subseteq W`, the pairing $`\int_K G \sigma` is approximated by pairings $`\int G \psi` with
+smooth fields $`\psi` of compact support in {lean}`W` and with $`\|\psi x\| \le 1`. The measure
+{lean}`μ` is arbitrary. -/
 theorem exists_contDiff_enorm_integral_sub_setIntegral_le (hG : LocallyIntegrableOn G W μ)
     (hW : IsOpen W) {K : Set E} (hK : IsCompact K) (hKW : K ⊆ W) {σ : E → F}
     (hσm : AEStronglyMeasurable σ (μ.restrict K)) (hσ : ∀ x, ‖σ x‖ ≤ 1) {ε : ℝ≥0∞}
@@ -177,10 +185,11 @@ theorem exists_contDiff_enorm_integral_sub_setIntegral_le (hG : LocallyIntegrabl
   rw [h1, h2]
   exact (enorm_setIntegral_sub_le hGL hψd.continuous.aestronglyMeasurable hsμ hψ1 hs1).trans hψn
 
-/-- **Approaching `∫_W ‖G‖` by pairings with test fields.** Let `G` be locally integrable on an
-open set `W`, and let `σ` be a measurable field with `‖σ x‖ ≤ 1` and `G x (σ x) = ‖G x‖` for
-almost every `x ∈ W`. Every `c < ∫_W ‖G‖` is exceeded by some pairing `∫ G ψ` with a smooth field
-`ψ` of compact support in `W` and with `‖ψ x‖ ≤ 1`. The measure `μ` is arbitrary. -/
+/-- *Approaching $`\int_W \|G\|` by pairings with test fields.* Let {lean}`G` be locally integrable
+on an open set {lean}`W`, and let {lean}`σ` be a measurable field with $`\|\sigma x\| \le 1` and
+$`G x (\sigma x) = \|G x\|` for almost every $`x \in W`. Every $`c < \int_W \|G\|` is exceeded by
+some pairing $`\int G \psi` with a smooth field $`\psi` of compact support in {lean}`W` and with
+$`\|\psi x\| \le 1`. The measure {lean}`μ` is arbitrary. -/
 theorem exists_contDiff_lt_ofReal_integral_apply (hG : LocallyIntegrableOn G W μ) (hW : IsOpen W)
     {σ : E → F} (hσm : AEStronglyMeasurable σ (μ.restrict W)) (hσ : ∀ x, ‖σ x‖ ≤ 1)
     (hGσ : ∀ᵐ x ∂μ, x ∈ W → G x (σ x) = ‖G x‖) {c : ℝ≥0∞}
@@ -214,11 +223,13 @@ theorem exists_contDiff_lt_ofReal_integral_apply (hG : LocallyIntegrableOn G W �
   rw [Real.eNorm_eq_ofReal_abs, ENNReal.ofReal_le_ofReal_iff (by linarith)] at hψ
   linarith [neg_abs_le (∫ x, G x (ψ x) ∂μ - a)]
 
-/-- **The local `L¹` norm by duality, with a norming field.** For a field `G` of continuous linear
-functionals on a real Banach space `F`, locally integrable on `Ω`, and a measurable field `σ` with
-`‖σ x‖ ≤ 1` attaining the norm, `G x (σ x) = ‖G x‖` for almost every `x ∈ Ω`, the integral
-`∫_Ω ‖G‖` is the supremum of `∫ G x (φ x)` over test vector fields `φ ∈ 𝓓(Ω, F)` with
-`‖φ x‖ ≤ 1`. The measure `μ` is arbitrary, and both sides may be infinite. -/
+/-- *The local $`L^1` norm by duality, with a norming field.* For a field {lean}`G` of continuous
+linear functionals on a real Banach space {lean}`F`, locally integrable on {lean}`Ω`, and a
+measurable field {lean}`σ` with $`\|\sigma x\| \le 1` attaining the norm,
+$`G x (\sigma x) = \|G x\|` for almost every $`x \in \Omega`, the integral $`\int_{\Omega} \|G\|` is
+the supremum of $`\int G(x)(\varphi(x))` over test vector fields
+$`\varphi \in \mathcal{D}(\Omega, F)` with $`\|\varphi x\| \le 1`. The measure {lean}`μ` is
+arbitrary, and both sides may be infinite. -/
 theorem iSup_ofReal_integral_apply_eq_setLIntegral_enorm_of_norming {Ω : Opens E}
     (hG : LocallyIntegrableOn G Ω μ) {σ : E → F} (hσm : AEStronglyMeasurable σ (μ.restrict Ω))
     (hσ : ∀ x, ‖σ x‖ ≤ 1) (hGσ : ∀ᵐ x ∂μ, x ∈ Ω → G x (σ x) = ‖G x‖) :
@@ -239,10 +250,10 @@ namespace MeasureTheory.LocallyIntegrableOn
 variable [FiniteDimensional ℝ E] [BorelSpace E]
   [NormedAddCommGroup F] [InnerProductSpace ℝ F] [CompleteSpace F] {G : E → F →L[ℝ] ℝ}
 
-/-- **The local `L¹` norm by duality.** For a field `G` of continuous linear functionals on a real
-Hilbert space `F` that is locally integrable on `Ω`, `∫_Ω ‖G‖` is the supremum of `∫ G x (φ x)`
-over test vector fields `φ ∈ 𝓓(Ω, F)` with `‖φ x‖ ≤ 1`. The measure `μ` is arbitrary, and both
-sides may be infinite. -/
+/-- *The local $`L^1` norm by duality.* For a field {lean}`G` of continuous linear functionals on a
+real Hilbert space {lean}`F` that is locally integrable on {lean}`Ω`, $`\int_{\Omega} \|G\|` is the
+supremum of $`\int G(x)(\varphi(x))` over test vector fields $`\varphi \in \mathcal{D}(\Omega, F)`
+with $`\|\varphi x\| \le 1`. The measure {lean}`μ` is arbitrary, and both sides may be infinite. -/
 theorem iSup_ofReal_integral_apply_eq_setLIntegral_enorm (hG : LocallyIntegrableOn G Ω μ) :
     ⨆ (φ : 𝓓(Ω, F)) (_ : ∀ x, ‖φ x‖ ≤ 1), ENNReal.ofReal (∫ x, G x (φ x) ∂μ) =
       ∫⁻ x in Ω, ‖G x‖ₑ ∂μ := by

@@ -10,21 +10,25 @@ public import Mathlib.Analysis.Normed.Module.Convex
 public import Mathlib.Analysis.RCLike.Basic
 public import Mathlib.Topology.ContinuousMap.Compact
 import Mathlib.Algebra.BigOperators.Field
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform approximation by finite partitions of unity
 
-A continuous map `F` from a compact space `X` to a real normed space is uniformly
-approximated by the finite convex combinations `x ↦ ∑ᶠ k, ρ k x • F k` of its own values at
-finitely many points, with weights given by a partition of unity `ρ` indexed by those points.
-This reduces statements about the uniform norm on `C(X, E)` to statements about finitely many
+A continuous map $`F` from a compact space $`X` to a real normed space is uniformly approximated by
+the finite convex combinations $`x \mapsto \sum_k \rho(k, x) \cdot F(k)` of its own values at
+finitely many points, with weights given by a partition of unity $`\rho` indexed by those points.
+This reduces statements about the uniform norm on $`C(X, E)` to statements about finitely many
 values. It is used, for example, to pass from Grothendieck's inequality for matrices to bounded
 bilinear forms on spaces of continuous functions.
 
-For scalar-valued families this gives `ContinuousMap.exists_partitionOfUnity_norm_sum_smul_sub_le`,
-a uniform approximation of finitely many functions in `C(X, 𝕜)` by combinations of the
-partition functions, and `PartitionOfUnity.norm_sum_smul_le_one` bounds the uniform norm of such
-combinations with coefficients of norm at most one.
+For scalar-valued families this gives
+{forward}`ContinuousMap.exists_partitionOfUnity_norm_sum_smul_sub_le`, a uniform approximation of
+finitely many functions in $`C(X, \mathbb{k})` by combinations of the partition functions, and
+{forward}`PartitionOfUnity.norm_sum_smul_le_one` bounds the uniform norm of such combinations with
+coefficients of norm at most one.
 -/
 
 public section
@@ -36,9 +40,9 @@ namespace ContinuousMap
 variable {X E : Type*} [TopologicalSpace X] [CompactSpace X]
   [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- A continuous map on a compact space is uniformly within `ε > 0` of the convex
-combinations of its values at the points of a finite set `s`, weighted by a partition of unity
-indexed by `s`. -/
+/-- A continuous map on a compact space is uniformly within $`\varepsilon > 0` of the convex
+combinations of its values at the points of a finite set $`s`, weighted by a partition of unity
+indexed by $`s`. -/
 theorem exists_partitionOfUnity_dist_finsum_smul_le (F : C(X, E)) {ε : ℝ} (hε : 0 < ε) :
     ∃ (s : Finset X) (ρ : PartitionOfUnity s X),
       ∀ x, dist (∑ᶠ k, ρ k x • F k) (F x) ≤ ε := by
@@ -74,9 +78,9 @@ theorem exists_partitionOfUnity_dist_finsum_smul_le (F : C(X, E)) {ε : ℝ} (h�
   by_contra hgt
   exact hk (by rw [max_eq_left (by linarith [not_le.1 hgt]), zero_div])
 
-/-- A finite family in `C(X, 𝕜)` is uniformly within `δ > 0` of the combinations
-`∑ k, f i k • ρ k` of its values at the points of a finite set, for a partition of unity `ρ`
-indexed by those points. -/
+/-- A finite family in $`C(X, \mathbb{k})` is uniformly within $`\delta > 0` of the combinations
+$`\sum_k f(i, k) \cdot \rho(k)` of its values at the points of a finite set, for a partition of
+unity $`\rho` indexed by those points. -/
 theorem exists_partitionOfUnity_norm_sum_smul_sub_le {𝕜 ι : Type*} [RCLike 𝕜] [Finite ι]
     (f : ι → C(X, 𝕜)) {δ : ℝ} (hδ : 0 < δ) :
     ∃ (s : Finset X) (ρ : PartitionOfUnity s X), ∀ i,
@@ -96,8 +100,8 @@ namespace PartitionOfUnity
 
 variable {X 𝕜 κ : Type*} [TopologicalSpace X] [CompactSpace X] [RCLike 𝕜] [Fintype κ]
 
-/-- For a finite partition of unity `ρ` and scalars `c k` of norm at most one, the continuous
-function `∑ k, c k * ρ k` has uniform norm at most one. -/
+/-- For a finite partition of unity {lean}`ρ` and scalars $`c(k)` of norm at most one, the
+continuous function $`\sum_k c(k) \cdot \rho(k)` has uniform norm at most one. -/
 theorem norm_sum_smul_le_one (ρ : PartitionOfUnity κ X) {c : κ → 𝕜} (hc : ∀ k, ‖c k‖ ≤ 1) :
     ‖∑ k, c k • (⟨fun x ↦ (ρ k x : 𝕜), by fun_prop⟩ : C(X, 𝕜))‖ ≤ 1 := by
   refine (ContinuousMap.norm_le _ zero_le_one).2 fun x ↦ ?_

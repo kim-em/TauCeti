@@ -11,65 +11,74 @@ public import TauCeti.Analysis.Calculus.BumpFunction.LittlewoodPaley.Inhomogeneo
 import Mathlib.Analysis.Calculus.ContDiff.Bounds
 import TauCeti.Analysis.Distribution.SchwartzSpace.Convolution
 import TauCeti.Analysis.Distribution.SchwartzSpace.Cutoff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Littlewood–Paley pieces of a Mihlin symbol
 
-Let `φ : E → ℝ` be a smooth bump function on a finite-dimensional real normed space, and let
-`ψⱼ ξ = φ (2^{-j} ξ) - φ (2^{1-j} ξ)` be the dyadic Littlewood–Paley cutoffs built from it
-(`ContDiffBump.littlewoodPaley`), which form a smooth partition of unity of `E \ {0}` with each
-`ψⱼ` supported in the annulus `2^{j-1} φ.rIn ≤ ‖ξ‖ ≤ 2^j φ.rOut`.
+Let $`\varphi : E \to \mathbb{R}` be a smooth bump function on a finite-dimensional real normed
+space, and let $`\psi_j \xi = \varphi (2^{-j} \xi) - \varphi (2^{1-j} \xi)` be the dyadic
+Littlewood–Paley cutoffs built from it ({name}`ContDiffBump.littlewoodPaley`), which form a smooth
+partition of unity of $`E \setminus \{0\}` with each $`\psi_j` supported in the annulus
+$`2^{j-1} r \le \|\xi\| \le 2^j R`, where $`r` and $`R` are {name}`ContDiffBump.rIn` and
+{name}`ContDiffBump.rOut` of $`\varphi`.
 
-Cutting a symbol `m` that is smooth away from the origin by this partition gives the Schwartz
-functions `ψⱼ • m`, which sum to `m` pointwise on `E \ {0}`. If `m` satisfies Mihlin's condition
-of order `N` with constant `A`,
+Cutting a symbol $`m` that is smooth away from the origin by this partition gives the Schwartz
+functions $`\psi_j \cdot m`, which sum to $`m` pointwise on $`E \setminus \{0\}`. If $`m` satisfies
+Mihlin's condition of order $`N` with constant $`A`,
 
-`‖D^k m ξ‖ ≤ A ‖ξ‖^{-k}` for `k ≤ N` and `ξ ≠ 0`,
+$`\|D^k m \xi\| \le A \|\xi\|^{-k}` for $`k \le N` and $`\xi \ne 0`,
 
-then each piece is supported in `closedBall 0 (2^j φ.rOut)` and its derivatives satisfy the
-scale-invariant bounds `‖D^k (ψⱼ • m) ξ‖ ≤ C A 2^{-jk}` for `k ≤ N`, with `C` depending only on
-`φ` and `N`, uniformly over the normed real codomain of `m`. These bounds only need `m` to be of
-class `C^N` away from the origin, in which case the pieces are `C^N` functions with compact
-support rather than Schwartz functions. On the annulus carrying `ψⱼ`, the
-Leibniz rule pairs the factor `2^{-ji}` from `i` derivatives of `ψⱼ` with the factor
-`‖ξ‖^{-(k-i)} ≈ 2^{-j(k-i)}` from the remaining derivatives of `m`.
+then each piece is supported in the closed ball $`\overline{B}(0, 2^j R)`
+({name}`Metric.closedBall`), where $`R` is {name}`ContDiffBump.rOut` of $`\varphi` and its
+derivatives satisfy the scale-invariant bounds $`\|D^k (\psi_j \cdot m) \xi\| \le C A 2^{-jk}` for
+$`k \le N`, with $`C` depending only on $`\varphi` and $`N`, uniformly over the normed real codomain
+of $`m`. These bounds only need $`m` to be of class $`C^N` away from the origin, in which case the
+pieces are $`C^N` functions with compact support rather than Schwartz functions. On the annulus
+carrying $`\psi_j`, the Leibniz rule pairs the factor $`2^{-ji}` from $`i` derivatives of $`\psi_j`
+with the factor $`\|\xi\|^{-(k-i)} \approx 2^{-j(k-i)}` from the remaining derivatives of $`m`.
 
 This is the decomposition at the start of the proof of the Mihlin–Hörmander multiplier theorem:
-each piece is band-limited at scale `2^j` with derivative bounds independent of `j`, which is the
+each piece is band-limited at scale $`2^j` with derivative bounds independent of $`j`, which is the
 input to the kernel estimates that establish Hörmander's condition for the kernel of the
 multiplier.
 
-The inhomogeneous partition `ψ₀ = φ`, `ψⱼ = φ (2^{-j} ·) - φ (2^{1-j} ·)` (`j ≥ 1`) of all of `E`
-(`ContDiffBump.inhomogeneousLittlewoodPaley`) instead reconstructs every Schwartz function: the
-partial sums of the Fourier multipliers `𝓕⁻ (ψⱼ • 𝓕 f)` are the low-pass truncations
-`𝓕⁻ (φ (2^{-N} ·) • 𝓕 f)`, and these converge to `f` in the Schwartz topology.
+The inhomogeneous partition $`\psi_0 = \varphi`,
+$`\psi_j = \varphi (2^{-j} \cdot) - \varphi (2^{1-j} \cdot)` ($`j \ge 1`) of all of $`E`
+({name}`ContDiffBump.inhomogeneousLittlewoodPaley`) instead reconstructs every Schwartz function:
+the partial sums of the Fourier multipliers $`\mathcal{F}^- (\psi_j \cdot \mathcal{F} f)` are the
+low-pass truncations $`\mathcal{F}^- (\varphi (2^{-N} \cdot) \cdot \mathcal{F} f)`, and these
+converge to $`f` in the Schwartz topology.
 
 ## Main declarations
 
-* `ContDiffBump.littlewoodPaleyPiece`: the Schwartz function `ψⱼ • m`.
-* `ContDiffBump.hasSum_littlewoodPaleyPiece`: the pieces sum to `m` away from the origin.
-* `ContDiffBump.littlewoodPaleySchwartz`: the homogeneous cutoff `ψⱼ`, as a complex Schwartz
-  function.
-* `ContDiffBump.inhomogeneousLittlewoodPaleySchwartz`: the piece `ψⱼ` of the inhomogeneous
-  partition, as a complex Schwartz function.
-* `ContDiffBump.contDiff_littlewoodPaley_smul`: the piece `ψⱼ • m` of a symbol of class `Cⁿ` away
-  from the origin is of class `Cⁿ` on the whole space.
-* `ContDiffBump.exists_norm_iteratedFDeriv_littlewoodPaley_smul_le`: the scale-invariant
-  derivative bounds for the pieces of a symbol of class `C^N` satisfying Mihlin's condition of
-  order `N`.
-* `SchwartzMap.exists_eqOn_annulus_of_contDiffOn`: a symbol smooth away from the origin agrees
-  with a Schwartz function on every annulus `1 ≤ ‖ξ‖ ≤ θ`.
-* `SchwartzMap.fourierMultiplierCLM_inhomogeneousLittlewoodPaley_apply_eq_integral`: each
-  inhomogeneous Littlewood–Paley piece is convolution with the Schwartz kernel `𝓕⁻ ψⱼ`.
-* `SchwartzMap.sum_fourierMultiplierCLM_inhomogeneousLittlewoodPaley_range`: the partial sums of
-  the inhomogeneous Littlewood–Paley multipliers are the low-pass truncations.
-* `SchwartzMap.tendsto_sum_fourierMultiplierCLM_inhomogeneousLittlewoodPaley`: Littlewood–Paley
-  reconstruction of a Schwartz function from the inhomogeneous partition.
+* {forward}`ContDiffBump.littlewoodPaleyPiece`: the Schwartz function $`\psi_j \cdot m`.
+* {forward}`ContDiffBump.hasSum_littlewoodPaleyPiece`: the pieces sum to $`m` away from the origin.
+* {forward}`ContDiffBump.littlewoodPaleySchwartz`: the homogeneous cutoff $`\psi_j`, as a complex
+  Schwartz function.
+* {forward}`ContDiffBump.inhomogeneousLittlewoodPaleySchwartz`: the piece $`\psi_j` of the
+  inhomogeneous partition, as a complex Schwartz function.
+* {forward}`ContDiffBump.contDiff_littlewoodPaley_smul`: the piece $`\psi_j \cdot m` of a symbol of
+  class $`C^n` away from the origin is of class $`C^n` on the whole space.
+* {forward}`ContDiffBump.exists_norm_iteratedFDeriv_littlewoodPaley_smul_le`: the scale-invariant
+  derivative bounds for the pieces of a symbol of class $`C^N` satisfying Mihlin's condition of
+  order $`N`.
+* {forward}`SchwartzMap.exists_eqOn_annulus_of_contDiffOn`: a symbol smooth away from the origin
+  agrees with a Schwartz function on every annulus $`1 \le \|\xi\| \le \theta`.
+* {forward}`SchwartzMap.fourierMultiplierCLM_inhomogeneousLittlewoodPaley_apply_eq_integral`: each
+  inhomogeneous Littlewood–Paley piece is convolution with the Schwartz kernel
+  $`\mathcal{F}^- \psi_j`.
+* {forward}`SchwartzMap.sum_fourierMultiplierCLM_inhomogeneousLittlewoodPaley_range`: the partial
+  sums of the inhomogeneous Littlewood–Paley multipliers are the low-pass truncations.
+* {forward}`SchwartzMap.tendsto_sum_fourierMultiplierCLM_inhomogeneousLittlewoodPaley`:
+  Littlewood–Paley reconstruction of a Schwartz function from the inhomogeneous partition.
 
 ## References
 
-* L. Grafakos, *Classical Fourier Analysis*, 3rd ed., Section 6.2.2 (proof of Theorem 6.2.7).
-* E. M. Stein, *Singular Integrals and Differentiability Properties of Functions*, Chapter IV,
+* L. Grafakos, _Classical Fourier Analysis_, 3rd ed., Section 6.2.2 (proof of Theorem 6.2.7).
+* E. M. Stein, _Singular Integrals and Differentiability Properties of Functions_, Chapter IV,
   Section 3.
 -/
 
@@ -87,8 +96,8 @@ section FiniteDimensional
 
 variable [FiniteDimensional ℝ E] (φ : ContDiffBump (0 : E)) {m : E → F}
 
-/-- The product `ψⱼ • m` of a Littlewood–Paley cutoff with a function of class `Cⁿ` away from the
-origin is of class `Cⁿ` on the whole space: near the origin it vanishes identically. -/
+/-- The product $`\psi_j \cdot m` of a Littlewood–Paley cutoff with a function of class $`C^n` away
+from the origin is of class $`C^n` on the whole space: near the origin it vanishes identically. -/
 theorem contDiff_littlewoodPaley_smul {n : ℕ∞} (hm : ContDiffOn ℝ n m {0}ᶜ) (j : ℤ) :
     ContDiff ℝ n (fun ξ ↦ φ.littlewoodPaley j ξ • m ξ) := by
   refine contDiff_iff_contDiffAt.2 fun ξ ↦ ?_
@@ -100,26 +109,28 @@ theorem contDiff_littlewoodPaley_smul {n : ℕ∞} (hm : ContDiffOn ℝ n m {0}�
   · exact (φ.contDiff_littlewoodPaley j).contDiffAt.smul
       (hm.contDiffAt (isOpen_compl_singleton.mem_nhds hξ))
 
-/-- The **Littlewood–Paley piece** `ψⱼ • m` of a function `m` smooth away from the origin, as a
-Schwartz function. It is supported in `closedBall 0 (2^j φ.rOut)`, and the pieces sum to `m` on
-`E \ {0}`. -/
+/-- The *Littlewood–Paley piece* $`\psi_j \cdot m` of a function {lean}`m` smooth away from the
+origin, as a Schwartz function. It is supported in the closed ball $`\overline{B}(0, 2^j R)`
+({name}`Metric.closedBall`), where $`R` is {name}`ContDiffBump.rOut` of $`\varphi`, and the pieces
+sum to {lean}`m` on $`E \setminus \{0\}`. -/
 noncomputable def littlewoodPaleyPiece (hm : ContDiffOn ℝ ∞ m {0}ᶜ) (j : ℤ) : 𝓢(E, F) :=
   ((φ.hasCompactSupport_littlewoodPaley j).smul_right (f' := m)).toSchwartzMap
     (φ.contDiff_littlewoodPaley_smul hm j)
 
-/-- The values of the piece `ψⱼ • m`. -/
+/-- The values of the piece $`\psi_j \cdot m`. -/
 @[simp]
 theorem littlewoodPaleyPiece_apply (hm : ContDiffOn ℝ ∞ m {0}ᶜ) (j : ℤ) (ξ : E) :
     φ.littlewoodPaleyPiece hm j ξ = φ.littlewoodPaley j ξ • m ξ :=
   (rfl)
 
-/-- The piece `ψⱼ • m`, as a function. -/
+/-- The piece $`\psi_j \cdot m`, as a function. -/
 theorem coe_littlewoodPaleyPiece (hm : ContDiffOn ℝ ∞ m {0}ᶜ) (j : ℤ) :
     ⇑(φ.littlewoodPaleyPiece hm j) = fun ξ ↦ φ.littlewoodPaley j ξ • m ξ :=
   (rfl)
 
-/-- The piece `ψⱼ • m` is supported in the closed annulus
-`2^{j-1} φ.rIn ≤ ‖ξ‖ ≤ 2^j φ.rOut`. -/
+/-- The piece $`\psi_j \cdot m` is supported in the closed annulus
+$`2^{j-1} r \le \|\xi\| \le 2^j R`, where $`r` and $`R` are {name}`ContDiffBump.rIn` and
+{name}`ContDiffBump.rOut` of $`\varphi`. -/
 theorem tsupport_littlewoodPaleyPiece_subset (hm : ContDiffOn ℝ ∞ m {0}ᶜ) (j : ℤ) :
     tsupport (φ.littlewoodPaleyPiece hm j) ⊆
       {ξ | 2 ^ (j - 1) * φ.rIn ≤ ‖ξ‖ ∧ ‖ξ‖ ≤ 2 ^ j * φ.rOut} := by
@@ -127,20 +138,21 @@ theorem tsupport_littlewoodPaleyPiece_subset (hm : ContDiffOn ℝ ∞ m {0}ᶜ) 
   exact (tsupport_smul_subset_left _ _).trans (φ.tsupport_littlewoodPaley_subset j)
 
 /-- The partial sums of the pieces are the truncations
-`∑_{a < j ≤ b} ψⱼ • m = (φ (2^{-b} ·) - φ (2^{-a} ·)) • m`. -/
+$`\sum_{a < j \le b} \psi_j \cdot m = (\varphi (2^{-b} \cdot) - \varphi (2^{-a} \cdot)) \cdot m`. -/
 theorem sum_littlewoodPaleyPiece_Ioc (hm : ContDiffOn ℝ ∞ m {0}ᶜ) {a b : ℤ} (hab : a ≤ b)
     (ξ : E) :
     ∑ j ∈ Finset.Ioc a b, φ.littlewoodPaleyPiece hm j ξ =
       (φ (((2 : ℝ) ^ b)⁻¹ • ξ) - φ (((2 : ℝ) ^ a)⁻¹ • ξ)) • m ξ := by
   simp only [littlewoodPaleyPiece_apply, ← Finset.sum_smul, φ.sum_littlewoodPaley_Ioc hab]
 
-/-- The Littlewood–Paley pieces of `m` sum to `m` away from the origin. -/
+/-- The Littlewood–Paley pieces of {lean}`m` sum to {lean}`m` away from the origin. -/
 theorem hasSum_littlewoodPaleyPiece (hm : ContDiffOn ℝ ∞ m {0}ᶜ) {ξ : E} (hξ : ξ ≠ 0) :
     HasSum (fun j ↦ φ.littlewoodPaleyPiece hm j ξ) (m ξ) := by
   simpa using (φ.hasSum_littlewoodPaley hξ).smul_const (m ξ)
 
-/-- On the support of `ψⱼ`, where `‖ξ‖ ≥ 2^{j-1} φ.rIn`, a Mihlin bound `A / ‖ξ‖^l` for the
-`l`-th derivative of `m` becomes `A (2 / φ.rIn)^l / 2^{jl}`. -/
+/-- On the support of $`\psi_j`, where {lean}`‖ξ‖ ≥ 2 ^ (j - 1) * φ.rIn`, a Mihlin bound
+$`A / \|\xi\|^l` for the {lean}`l`-th derivative of {lean}`m` becomes $`A (2 / r)^l / 2^{jl}` with
+$`r` the inner radius {name}`ContDiffBump.rIn` of $`\varphi`. -/
 private lemma norm_iteratedFDeriv_le_of_mem_tsupport_littlewoodPaley {A : ℝ} (hA : 0 ≤ A)
     {l : ℕ} (hmA : ∀ ξ ≠ 0, ‖iteratedFDeriv ℝ l m ξ‖ ≤ A / ‖ξ‖ ^ l) {j : ℤ} {ξ : E}
     (hξ : ξ ∈ tsupport (φ.littlewoodPaley j)) :
@@ -155,8 +167,8 @@ private lemma norm_iteratedFDeriv_le_of_mem_tsupport_littlewoodPaley {A : ℝ} (
   rw [heq]
   exact div_le_div_of_nonneg_left hA (pow_pos hρ _) (pow_le_pow_left₀ hρ.le hann.1 _)
 
-/-- The derivative bound for a single order `k`, with an explicit constant built from bounds `B i`
-on the derivatives of the cutoffs. -/
+/-- The derivative bound for a single order {lean}`k`, with an explicit constant built from bounds
+$`B(i)` on the derivatives of the cutoffs. -/
 private lemma norm_iteratedFDeriv_littlewoodPaley_smul_le {k : ℕ}
     (hm : ContDiffOn ℝ k m {0}ᶜ)
     {B : ℕ → ℝ} (hB0 : ∀ i, 0 ≤ B i) (hB : ∀ i (j : ℤ) (ξ : E),
@@ -205,13 +217,16 @@ private lemma norm_iteratedFDeriv_littlewoodPaley_smul_le {k : ℕ}
         simp only [Nat.add_sub_cancel_left]
         field_simp
 
-/-- **Littlewood–Paley pieces of a Mihlin symbol.** Let `m` be of class `C^N` on `E \ {0}` and
-satisfy Mihlin's condition of order `N` with constant `A ≥ 0`: `‖D^k m ξ‖ ≤ A / ‖ξ‖^k` for `k ≤ N`
-and `ξ ≠ 0`. Then every Littlewood–Paley piece `ψⱼ • m`, which is supported in
-`closedBall 0 (2^j φ.rOut)`, satisfies `‖D^k (ψⱼ • m) ξ‖ ≤ C A / 2^{jk}` for `k ≤ N`, where `C`
-depends only on `φ` and `N`, uniformly over the normed real codomain of `m`. For a symbol smooth
-away from the origin, the piece is the Schwartz function `φ.littlewoodPaleyPiece hm j`
-(`ContDiffBump.coe_littlewoodPaleyPiece`). -/
+/-- *Littlewood–Paley pieces of a Mihlin symbol.* Let $`m` be of class $`C^N` on
+$`E \setminus \{0\}` and satisfy Mihlin's condition of order {lean}`N` with constant $`A \ge 0`:
+$`\|D^k m \xi\| \le A / \|\xi\|^k` for $`k \le N` and $`\xi \ne 0`. Then every Littlewood–Paley
+piece $`\psi_j \cdot m`, which is supported in the closed ball $`\overline{B}(0, 2^j R)`
+({name}`Metric.closedBall`), where $`R` is {name}`ContDiffBump.rOut` of $`\varphi`, satisfies
+$`\|D^k (\psi_j \cdot m) \xi\| \le C A / 2^{jk}` for $`k \le N`, where $`C` depends only on
+{lean}`φ` and {lean}`N`, uniformly over the normed real codomain of $`m`. For a symbol smooth away
+from the origin, the piece is the Schwartz function {name}`ContDiffBump.littlewoodPaleyPiece`
+applied to {lean}`φ`, the smoothness hypothesis hm and the index $`j`
+({name}`ContDiffBump.coe_littlewoodPaleyPiece`). -/
 theorem exists_norm_iteratedFDeriv_littlewoodPaley_smul_le (N : ℕ) :
     ∃ C, 0 ≤ C ∧ ∀ {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
       {m : E → F}, ContDiffOn ℝ N m {0}ᶜ → ∀ {A : ℝ}, 0 ≤ A →
@@ -231,37 +246,37 @@ theorem exists_norm_iteratedFDeriv_littlewoodPaley_smul_le (N : ℕ) :
   gcongr
   exact Finset.single_le_sum (fun k _ ↦ hc0 k) (Finset.mem_range.2 (Nat.lt_succ_of_le hk))
 
-/-- The piece `ψⱼ` of the inhomogeneous Littlewood–Paley partition, as a complex Schwartz
+/-- The piece $`\psi_j` of the inhomogeneous Littlewood–Paley partition, as a complex Schwartz
 function: it is smooth and compactly supported. -/
 noncomputable def inhomogeneousLittlewoodPaleySchwartz (j : ℕ) : 𝓢(E, ℂ) :=
   ((φ.hasCompactSupport_inhomogeneousLittlewoodPaley j).comp_left Complex.ofReal_zero).toSchwartzMap
     (Complex.ofRealCLM.contDiff.comp (φ.contDiff_inhomogeneousLittlewoodPaley j))
 
-/-- The values of the Schwartz function `ψⱼ`. -/
+/-- The values of the Schwartz function $`\psi_j`. -/
 @[simp]
 theorem inhomogeneousLittlewoodPaleySchwartz_apply (j : ℕ) (ξ : E) :
     φ.inhomogeneousLittlewoodPaleySchwartz j ξ = (φ.inhomogeneousLittlewoodPaley j ξ : ℂ) :=
   (rfl)
 
-/-- The Schwartz function `ψⱼ`, as a function. -/
+/-- The Schwartz function $`\psi_j`, as a function. -/
 theorem coe_inhomogeneousLittlewoodPaleySchwartz (j : ℕ) :
     ⇑(φ.inhomogeneousLittlewoodPaleySchwartz j) =
       fun ξ ↦ (φ.inhomogeneousLittlewoodPaley j ξ : ℂ) :=
   (rfl)
 
-/-- The homogeneous Littlewood–Paley cutoff `ψⱼ`, `j ∈ ℤ`, as a complex Schwartz function: it is
-smooth and compactly supported. -/
+/-- The homogeneous Littlewood–Paley cutoff $`\psi_j`, $`j \in \mathbb{Z}`, as a complex Schwartz
+function: it is smooth and compactly supported. -/
 noncomputable def littlewoodPaleySchwartz (j : ℤ) : 𝓢(E, ℂ) :=
   ((φ.hasCompactSupport_littlewoodPaley j).comp_left Complex.ofReal_zero).toSchwartzMap
     (Complex.ofRealCLM.contDiff.comp (φ.contDiff_littlewoodPaley j))
 
-/-- The values of the Schwartz function `ψⱼ`. -/
+/-- The values of the Schwartz function $`\psi_j`. -/
 @[simp]
 theorem littlewoodPaleySchwartz_apply (j : ℤ) (ξ : E) :
     φ.littlewoodPaleySchwartz j ξ = (φ.littlewoodPaley j ξ : ℂ) :=
   (rfl)
 
-/-- The Schwartz function `ψⱼ`, as a function. -/
+/-- The Schwartz function $`\psi_j`, as a function. -/
 theorem coe_littlewoodPaleySchwartz (j : ℤ) :
     ⇑(φ.littlewoodPaleySchwartz j) = fun ξ ↦ (φ.littlewoodPaley j ξ : ℂ) :=
   (rfl)
@@ -277,8 +292,9 @@ section NormedSpace
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- A function `m` smooth away from the origin agrees on the annulus `1 ≤ ‖ξ‖ ≤ θ` with a Schwartz
-function, namely a finite sum of its Littlewood–Paley pieces. -/
+/-- A function {lean}`m` smooth away from the origin agrees on the annulus
+$`1 \le \|\xi\| \le \theta` with a Schwartz function, namely a finite sum of its Littlewood–Paley
+pieces. -/
 theorem exists_eqOn_annulus_of_contDiffOn {m : E → F} (hm : ContDiffOn ℝ ∞ m {0}ᶜ) (θ : ℝ) :
     ∃ σ : 𝓢(E, F), EqOn σ m {ξ | 1 ≤ ‖ξ‖ ∧ ‖ξ‖ ≤ θ} := by
   let φ : ContDiffBump (0 : E) := ⟨1, 2, one_pos, one_lt_two⟩
@@ -304,8 +320,10 @@ open FourierTransform
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F] [NormedSpace ℂ F]
 
-/-- The partial sums of the Fourier multipliers by the inhomogeneous Littlewood–Paley pieces are
-the low-pass truncations: `∑_{j ≤ N} 𝓕⁻ (ψⱼ • 𝓕 ·) = 𝓕⁻ (φ (2^{-N} ·) • 𝓕 ·)`. -/
+/-- The partial sums of the Fourier multipliers by the inhomogeneous Littlewood–Paley pieces are the
+low-pass truncations:
+$`\sum_{j \le N} \mathcal{F}^- (\psi_j \cdot \mathcal{F} \cdot) = \mathcal{F}^- (\varphi (2^{-N} \cdot) \cdot \mathcal{F} \cdot)`.
+-/
 theorem sum_fourierMultiplierCLM_inhomogeneousLittlewoodPaley_range (φ : ContDiffBump (0 : E))
     (N : ℕ) :
     ∑ j ∈ Finset.range (N + 1),
@@ -315,8 +333,9 @@ theorem sum_fourierMultiplierCLM_inhomogeneousLittlewoodPaley_range (φ : ContDi
     fun j _ ↦ φ.hasTemperateGrowth_ofReal_inhomogeneousLittlewoodPaley j]
   simp_rw [← Complex.ofReal_sum, φ.sum_inhomogeneousLittlewoodPaley_range]
 
-/-- The inhomogeneous Littlewood–Paley piece `𝓕⁻ (ψⱼ • 𝓕 f)` of a Schwartz function `f` is the
-convolution of `f` with the Schwartz kernel `𝓕⁻ ψⱼ`. -/
+/-- The inhomogeneous Littlewood–Paley piece $`\mathcal{F}^- (\psi_j \cdot \mathcal{F} f)` of a
+Schwartz function {lean}`f` is the convolution of {lean}`f` with the Schwartz kernel
+$`\mathcal{F}^- \psi_j`. -/
 theorem fourierMultiplierCLM_inhomogeneousLittlewoodPaley_apply_eq_integral
     (φ : ContDiffBump (0 : E)) (j : ℕ) (f : 𝓢(E, F)) (x : E) :
     fourierMultiplierCLM F (fun ξ ↦ (φ.inhomogeneousLittlewoodPaley j ξ : ℂ)) f x =
@@ -326,9 +345,9 @@ theorem fourierMultiplierCLM_inhomogeneousLittlewoodPaley_apply_eq_integral
 
 variable [CompleteSpace F]
 
-/-- **Littlewood–Paley reconstruction of a Schwartz function.** The partial sums of the
-Littlewood–Paley pieces `𝓕⁻ (ψⱼ • 𝓕 f)` of a Schwartz function `f` converge to `f` in the
-Schwartz topology. -/
+/-- *Littlewood–Paley reconstruction of a Schwartz function.* The partial sums of the
+Littlewood–Paley pieces $`\mathcal{F}^- (\psi_j \cdot \mathcal{F} f)` of a Schwartz function
+{lean}`f` converge to {lean}`f` in the Schwartz topology. -/
 theorem tendsto_sum_fourierMultiplierCLM_inhomogeneousLittlewoodPaley
     (φ : ContDiffBump (0 : E)) (f : 𝓢(E, F)) :
     Tendsto (fun N ↦ ∑ j ∈ Finset.range N,

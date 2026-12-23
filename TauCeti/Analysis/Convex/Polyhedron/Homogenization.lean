@@ -9,25 +9,31 @@ public import Mathlib.RingTheory.Finiteness.Prod
 public import TauCeti.Analysis.Convex.Polyhedron.Basic
 public import TauCeti.Geometry.Convex.Cone.FiniteGeneration
 public import TauCeti.Analysis.Convex.Homogenization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homogenization of convex polyhedra
 
 A homogeneous inequality cone defined by finitely many affine rows is a convex polyhedron
-(`TauCeti.isConvexPolyhedron_homogeneousInequalityCone`), without dimension or separation
+({forward}`TauCeti.isConvexPolyhedron_homogeneousInequalityCone`), without dimension or separation
 assumptions. This preserves polyhedral cells when extending piecewise-affine maps to cones.
 
-In a finite-dimensional Hausdorff space, the homogenization of a convex polyhedron is a
-finitely generated cone (`TauCeti.IsConvexPolyhedron.fg_homogenization`). This reduces questions
-about possibly unbounded polyhedra, including those with lineality, to finitely generated cones.
-The general affine-inequality description of homogenization is developed in
-`TauCeti.Analysis.Convex.Homogenization`.
+In a finite-dimensional Hausdorff space, the homogenization of a convex polyhedron is a finitely
+generated cone ({forward}`TauCeti.IsConvexPolyhedron.fg_homogenization`). This reduces questions
+about possibly unbounded polyhedra, including those with lineality, to finitely generated cones. The
+general affine-inequality description of homogenization is developed in
+{module}`TauCeti.Analysis.Convex.Homogenization`.
 
 ## Provenance
 
-Adapted from `Mei/Geometry/Convex/Polyhedron/Homogenization/Inequalities.lean` in
+Adapted from [Mei/Geometry/Convex/Polyhedron/Homogenization/Inequalities.lean][Inequalities] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca`, licensed under Apache 2.0.
+[3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca][Mei-3d2e9c8], licensed under Apache 2.0.
+
+[Inequalities]: https://github.com/yuma-mizuno-lean/Mei/blob/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca/Mei/Geometry/Convex/Polyhedron/Homogenization/Inequalities.lean
+[Mei-3d2e9c8]: https://github.com/yuma-mizuno-lean/Mei/tree/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca
 -/
 
 public section
@@ -50,7 +56,7 @@ theorem isConvexPolyhedron_homogeneousInequalityCone {ι : Type*} [Finite ι]
   ext z
   simp [inequalities, Sum.forall]
 
-/-- **Homogenization of a convex polyhedron.** In a finite-dimensional Hausdorff space, the
+/-- *Homogenization of a convex polyhedron.* In a finite-dimensional Hausdorff space, the
 homogenization of a convex polyhedron is a finitely generated cone. -/
 theorem IsConvexPolyhedron.fg_homogenization [ContinuousSMul ℝ V] [T2Space V] [Module.Finite ℝ V]
     {P : Set V} (hP : IsConvexPolyhedron P) : P.homogenization.FG := by

@@ -9,31 +9,34 @@ public import Mathlib.Analysis.Distribution.TemperedDistribution
 public import TauCeti.MeasureTheory.Function.Lp.Dual
 import TauCeti.Analysis.Distribution.SchwartzSpace.Lp
 import TauCeti.Analysis.Distribution.TemperateGrowth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Norming `Lᵠ` functions by Schwartz functions
+# Norming $`L^q` functions by Schwartz functions
 
-Let `μ` be a measure of temperate growth on a finite-dimensional real normed space, and let
-`p < ∞` and `q` be Hölder conjugate. The Schwartz functions are dense in `Lᵖ(μ)`, so they norm the
-dual space `Lᵠ(μ)`: for `B ≥ 0`, an `Lᵠ` function `h` whose pairings with Schwartz functions
-satisfy `‖∫ g h‖ ≤ B ‖g‖_p` has `‖h‖_q ≤ B`
-(`MeasureTheory.Lp.norm_le_of_forall_norm_toTemperedDistribution_apply_le`), and every
-`r < ‖h‖_q` is exceeded by `‖∫ g h‖` for some Schwartz function `g` with `‖g‖_p < 1`
-(`MeasureTheory.Lp.exists_lt_norm_toTemperedDistribution_apply_of_lt_norm`).
+Let $`\mu` be a measure of temperate growth on a finite-dimensional real normed space, and let
+$`p < \infty` and $`q` be Hölder conjugate. The Schwartz functions are dense in $`L^p(\mu)`, so they
+norm the dual space $`L^q(\mu)`: for $`B \ge 0`, an $`L^q` function $`h` whose pairings with
+Schwartz functions satisfy $`\|\int g h\| \le B \|g\|_p` has $`\|h\|_q \le B`
+({forward}`MeasureTheory.Lp.norm_le_of_forall_norm_toTemperedDistribution_apply_le`), and every
+$`r < \|h\|_q` is exceeded by $`\|\int g h\|` for some Schwartz function $`g` with $`\|g\|_p < 1`
+({forward}`MeasureTheory.Lp.exists_lt_norm_toTemperedDistribution_apply_of_lt_norm`).
 
-Conversely, for `1 ≤ p < ∞` and `B ≥ 0` every tempered distribution `u` with `‖u g‖ ≤ B ‖g‖_p`
-for all Schwartz functions `g` is an `Lᵠ` function of norm at most `B`
-(`TemperedDistribution.exists_eq_toTemperedDistribution_and_norm_le`). The bound extends `u` from
-the dense Schwartz functions to a continuous linear functional on `Lᵖ(μ)`
-(`SchwartzMap.exists_strongDual_apply_toLp_eq_and_norm_le`), and the dual of `Lᵖ(μ)` is `Lᵠ(μ)`
-(`MeasureTheory.Lp.toDual_surjective`), including `L¹(μ)⋆ = L^∞(μ)` at `p = 1` for the
-σ-finite measure `μ`. This is how an `Lᵠ` estimate for a
-distribution is obtained by duality from estimates on test functions alone, for instance for the
-blocks of a distribution in a Besov space of negative order.
+Conversely, for $`1 \le p < \infty` and $`B \ge 0` every tempered distribution $`u` with
+$`\|u g\| \le B \|g\|_p` for all Schwartz functions $`g` is an $`L^q` function of norm at most $`B`
+({forward}`TemperedDistribution.exists_eq_toTemperedDistribution_and_norm_le`). The bound extends
+$`u` from the dense Schwartz functions to a continuous linear functional on $`L^p(\mu)`
+({name}`SchwartzMap.exists_strongDual_apply_toLp_eq_and_norm_le`), and the dual of $`L^p(\mu)` is
+$`L^q(\mu)` ({name}`MeasureTheory.Lp.toDual_surjective`), including
+$`L^1(\mu)^\star = L^\infty(\mu)` at $`p = 1` for the σ-finite measure $`\mu`. This is how an $`L^q`
+estimate for a distribution is obtained by duality from estimates on test functions alone, for
+instance for the blocks of a distribution in a Besov space of negative order.
 
 ## References
 
-* G. B. Folland, *Real Analysis*, second edition, Theorem 6.16.
+* G. B. Folland, _Real Analysis_, second edition, Theorem 6.16.
 -/
 
 public section
@@ -49,8 +52,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)] [q.HolderConjugate p]
 
 omit [FiniteDimensional ℝ E] in
-/-- The pairing of `h ∈ Lᵠ` with a Schwartz function `g`, as a tempered distribution, is the
-value at `g` of the functional `MeasureTheory.Lp.toDual` of `h` on `Lᵖ`. -/
+/-- The pairing of $`h \in L^q` with a Schwartz function {lean}`g`, as a tempered distribution, is
+the value at {lean}`g` of the functional {name}`MeasureTheory.Lp.toDual` of {lean}`h` on $`L^p`. -/
 theorem toTemperedDistribution_apply_eq_toDual_apply [SigmaFinite μ] (h : Lp ℂ q μ)
     (g : 𝓢(E, ℂ)) :
     (h : 𝓢'(E, ℂ)) g = toDual ℂ μ q p h (g.toLp p μ) := by
@@ -59,9 +62,9 @@ theorem toTemperedDistribution_apply_eq_toDual_apply [SigmaFinite μ] (h : Lp �
   filter_upwards [g.coeFn_toLp (zero_lt_one.trans_le (Fact.out : 1 ≤ p)).ne' μ] with x hx
   rw [hx, smul_eq_mul, mul_comm]
 
-/-- **Nearly norming Schwartz functions.** For `p < ∞`, `q` Hölder conjugate to `p` and
-`h ∈ Lᵠ(μ)`, every `r < ‖h‖_q` is exceeded by `‖∫ g h‖` for some Schwartz function `g` with
-`‖g‖_p < 1`. -/
+/-- *Nearly norming Schwartz functions.* For $`p < \infty`, {lean}`q` Hölder conjugate to {lean}`p`
+and $`h \in L^q(\mu)`, every $`r < \|h\|_q` is exceeded by $`\|\int g h\|` for some Schwartz
+function $`g` with $`\|g\|_p < 1`. -/
 theorem exists_lt_norm_toTemperedDistribution_apply_of_lt_norm (hp : p ≠ ∞) (h : Lp ℂ q μ)
     {r : ℝ} (hr : r < ‖h‖) :
     ∃ g : 𝓢(E, ℂ), ‖g.toLp p μ‖ < 1 ∧ r < ‖(h : 𝓢'(E, ℂ)) g‖ := by
@@ -77,9 +80,9 @@ theorem exists_lt_norm_toTemperedDistribution_apply_of_lt_norm (hp : p ≠ ∞) 
   rw [SchwartzMap.toLpCLM_apply] at hg1 hg
   exact ⟨g, hg1, by rwa [toTemperedDistribution_apply_eq_toDual_apply (p := p)]⟩
 
-/-- **Norming by Schwartz functions.** For `p < ∞` and `q` Hölder conjugate to `p`, if
-`h ∈ Lᵠ(μ)` satisfies `‖∫ g h‖ ≤ B ‖g‖_p` for every Schwartz function `g` and some `B ≥ 0`, then
-`‖h‖_q ≤ B`. -/
+/-- *Norming by Schwartz functions.* For $`p < \infty` and {lean}`q` Hölder conjugate to {lean}`p`,
+if $`h \in L^q(\mu)` satisfies $`\|\int g h\| \le B \|g\|_p` for every Schwartz function $`g` and
+some $`B \ge 0`, then $`\|h\|_q \le B`. -/
 theorem norm_le_of_forall_norm_toTemperedDistribution_apply_le (hp : p ≠ ∞) (h : Lp ℂ q μ)
     {B : ℝ} (hB : 0 ≤ B) (hh : ∀ g : 𝓢(E, ℂ), ‖(h : 𝓢'(E, ℂ)) g‖ ≤ B * ‖g.toLp p μ‖) :
     ‖h‖ ≤ B := by
@@ -97,9 +100,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.HasTemperateGrowth]
   {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)] [q.HolderConjugate p]
 
-/-- **Distributions bounded in `Lᵖ` are `Lᵠ` functions.** For `1 ≤ p < ∞` and `q` Hölder
-conjugate to `p`, a tempered distribution `u` with `‖u g‖ ≤ B ‖g‖_p` for every Schwartz function
-`g` and some `B ≥ 0` is the tempered distribution of some `h ∈ Lᵠ(μ)` with `‖h‖_q ≤ B`. -/
+/-- *Distributions bounded in $`L^p` are $`L^q` functions.* For $`1 \le p < \infty` and {lean}`q`
+Hölder conjugate to {lean}`p`, a tempered distribution {lean}`u` with $`\|u g\| \le B \|g\|_p` for
+every Schwartz function $`g` and some $`B \ge 0` is the tempered distribution of some
+$`h \in L^q(\mu)` with $`\|h\|_q \le B`. -/
 theorem exists_eq_toTemperedDistribution_and_norm_le (hp_top : p ≠ ∞)
     (u : 𝓢'(E, ℂ)) {B : ℝ} (hB : 0 ≤ B) (hu : ∀ g : 𝓢(E, ℂ), ‖u g‖ ≤ B * ‖g.toLp p μ‖) :
     ∃ h : Lp ℂ q μ, (h : 𝓢'(E, ℂ)) = u ∧ ‖h‖ ≤ B := by

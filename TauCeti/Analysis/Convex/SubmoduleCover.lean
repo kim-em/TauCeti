@@ -7,22 +7,26 @@ module
 
 public import Mathlib.Analysis.Convex.Basic
 import Mathlib.Order.Interval.Set.Infinite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convex sets covered by finitely many submodules
 
 A vector space over an infinite field is not a finite union of proper subspaces
-(`Submodule.exists_forall_notMem_of_forall_ne_top`). This file proves the analogue for a nonempty
-convex set `s` over a linearly ordered field: if `s` is contained in the union of finitely many
-submodules, then it is contained in one of them (`Convex.subset_biUnion_submodule_iff`,
-`Convex.subset_iUnion_submodule_iff`).
+({name (scope := "Mathlib.Algebra.Module.Submodule.Union")}`Submodule.exists_forall_notMem_of_forall_ne_top`).
+This file proves the analogue for a nonempty convex set $`s` over a linearly ordered field: if $`s`
+is contained in the union of finitely many submodules, then it is contained in one of them
+({forward}`Convex.subset_biUnion_submodule_iff`, {forward}`Convex.subset_iUnion_submodule_iff`).
 
-The proof removes the submodules one at a time. If `s ⊆ p ∪ q₁ ∪ ⋯ ∪ qₖ` and some `y ∈ s` lies
-outside `p`, then every `x ∈ s ∩ p` already lies in some `qᵢ`: the infinitely many points of the
-open segment from `x` to `y` lie in `s` but not in `p`, so two of them lie in the same `qᵢ`, which
-then contains the line through them, and with it `x`. This adapts the proof of Mathlib's
-`Submodule.iUnion_ssubset_of_forall_ne_top_of_card_lt`, which follows
-https://mathoverflow.net/a/14241, from the whole space to a convex set.
+The proof removes the submodules one at a time. If $`s \subseteq p \cup q_1 \cup \cdots \cup q_k`
+and some $`y \in s` lies outside $`p`, then every $`x \in s \cap p` already lies in some $`q_i`: the
+infinitely many points of the open segment from $`x` to $`y` lie in $`s` but not in $`p`, so two of
+them lie in the same $`q_i`, which then contains the line through them, and with it $`x`. This
+adapts the proof of Mathlib's
+{name (scope := "Mathlib.Algebra.Module.Submodule.Union")}`Submodule.iUnion_ssubset_of_forall_ne_top_of_card_lt`,
+which follows https://mathoverflow.net/a/14241, from the whole space to a convex set.
 
 This is the linear-algebra step that identifies a map, which agrees pointwise on a convex set with
 one of finitely many linear maps, with a single one of them on the span of that set. For instance,
@@ -39,8 +43,8 @@ namespace Convex
 variable {𝕜 E ι : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] [AddCommGroup E]
   [Module 𝕜 E] {s : Set E}
 
-/-- If a convex set `s` lies in `p ∪ ⋃ i ∈ t, q i` but not in `p`, then it lies in
-`⋃ i ∈ t, q i`. -/
+/-- If a convex set {lean}`s` lies in $`p \cup \bigcup i \in t, q i` but not in {lean}`p`, then it
+lies in $`\bigcup i \in t, q i`. -/
 private theorem subset_biUnion_of_subset_union (hs : Convex 𝕜 s) {p : Submodule 𝕜 E}
     {t : Finset ι} {q : ι → Submodule 𝕜 E} (h : s ⊆ p ∪ ⋃ i ∈ t, (q i : Set E)) {y : E}
     (hy : y ∈ s) (hyp : y ∉ p) : s ⊆ ⋃ i ∈ t, (q i : Set E) := by
@@ -74,9 +78,9 @@ private theorem subset_biUnion_of_subset_union (hs : Convex 𝕜 s) {p : Submodu
   refine mem_iUnion₂.2 ⟨f τ₂, hft τ₂ hτ₂, ?_⟩
   simpa using (q (f τ₂)).sub_mem h₂ ((q (f τ₂)).smul_mem τ₂ hd)
 
-/-- **A convex set covered by finitely many submodules lies in one of them.** A nonempty convex set
-is contained in the union of the submodules `p i`, `i ∈ t`, for a finite set `t`, if and only if it
-is contained in one of them. -/
+/-- *A convex set covered by finitely many submodules lies in one of them.* A nonempty convex set is
+contained in the union of the submodules $`p(i)`, $`i \in t`, for a finite set {lean}`t`, if and
+only if it is contained in one of them. -/
 theorem subset_biUnion_submodule_iff (hs : Convex 𝕜 s) (hne : s.Nonempty) {t : Finset ι}
     {p : ι → Submodule 𝕜 E} : s ⊆ ⋃ i ∈ t, (p i : Set E) ↔ ∃ i ∈ t, s ⊆ p i := by
   classical
@@ -92,7 +96,7 @@ theorem subset_biUnion_submodule_iff (hs : Convex 𝕜 s) (hne : s.Nonempty) {t 
     obtain ⟨i, hi, hsi⟩ := ih (subset_biUnion_of_subset_union hs h hy hyj)
     exact ⟨i, Finset.mem_insert_of_mem hi, hsi⟩
 
-/-- **A convex set covered by finitely many submodules lies in one of them.** A nonempty convex set
+/-- *A convex set covered by finitely many submodules lies in one of them.* A nonempty convex set
 is contained in the union of a finite family of submodules if and only if it is contained in one of
 them. -/
 theorem subset_iUnion_submodule_iff [Finite ι] (hs : Convex 𝕜 s) (hne : s.Nonempty)

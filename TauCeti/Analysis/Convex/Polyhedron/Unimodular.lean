@@ -17,40 +17,45 @@ import TauCeti.LinearAlgebra.Matrix.Determinant.Basic
 import TauCeti.LinearAlgebra.Matrix.MulVec.Basic
 import TauCeti.LinearAlgebra.Matrix.Rank
 import TauCeti.Logic.Function.Extend
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Unimodular matrices and integral vertices of `{x ≥ 0 | A x = b}`
+# Unimodular matrices and integral vertices of $`\{x \ge 0 \mid A x = b\}`
 
-For an integer matrix `A` with `r` rows and a real vector `b`, `Matrix.partitionPolyhedron A b` is
-the polyhedron `{x | 0 ≤ x, A x = b}` of real vectors indexed by the columns of `A`. When `A` has
-real rank `r`, all its `r × r` column minors lie in `{0, 1, -1}` exactly when, for every integer
-vector `b`, every vertex of `partitionPolyhedron A b` has integer coordinates.
+For an integer matrix $`A` with $`r` rows and a real vector $`b`, {name}`Matrix.partitionPolyhedron`
+applied to $`A` and $`b` is the polyhedron $`\{x \mid 0 \le x,\ A x = b\}` of real vectors indexed
+by the columns of $`A`. When $`A` has real rank $`r`, all its $`r \times r` column minors lie in
+$`\{0, 1, -1\}` exactly when, for every integer vector $`b`, every vertex of
+$`\operatorname{partitionPolyhedron}(A, b)` has integer coordinates.
 
-The forward direction extends the support columns of a vertex to `r` columns with a nonzero minor
-(`Matrix.exists_det_submatrix_ne_zero_of_linearIndepOn`) and solves the square system by
-Cramer's rule. The converse direction does not use the rank: for a nonsingular minor `B` and an
-integer vector `v`, an integer shift of `B⁻¹ v` is a nonnegative vertex of a polyhedron, so `B⁻¹ v`
-is integral, and `det B` is a unit.
+The forward direction extends the support columns of a vertex to $`r` columns with a nonzero minor
+({name}`Matrix.exists_det_submatrix_ne_zero_of_linearIndepOn`) and solves the square system by
+Cramer's rule. The converse direction does not use the rank: for a nonsingular minor $`B` and an
+integer vector $`v`, an integer shift of $`B^{-1} v` is a nonnegative vertex of a polyhedron, so
+$`B^{-1} v` is integral, and $`\det B` is a unit.
 
 ## Main results
 
-* `Matrix.mem_extremePoints_partitionPolyhedron_iff`: the vertex criterion for
-  `partitionPolyhedron A b`.
-* `Matrix.integral_of_mem_extremePoints_partitionPolyhedron`: if all maximal minors lie in
-  `{0, 1, -1}` and `A` has rank `r`, every vertex of `partitionPolyhedron A b` is integral for
-  integral `b`.
-* `Matrix.extend_mem_extremePoints_partitionPolyhedron`: a nonnegative vector on the columns of a
-  nonzero maximal minor is a vertex of its polyhedron.
-* `Matrix.isUnit_det_submatrix_of_forall_extremePoints_partitionPolyhedron`: if all these vertices
-  are integral, every nonzero maximal minor is `1` or `-1`.
-* `Matrix.forall_det_mem_iff_forall_extremePoints_partitionPolyhedron`: the theorem of Veinott
-  and Dantzig.
+* {forward}`Matrix.mem_extremePoints_partitionPolyhedron_iff`: the vertex criterion for
+  $`\operatorname{partitionPolyhedron}(A, b)`.
+* {forward}`Matrix.integral_of_mem_extremePoints_partitionPolyhedron`: if all maximal minors lie in
+  $`\{0, 1, -1\}` and $`A` has rank $`r`, every vertex of
+  $`\operatorname{partitionPolyhedron}(A, b)` is integral for integral $`b`.
+* {forward}`Matrix.extend_mem_extremePoints_partitionPolyhedron`: a nonnegative vector on the
+  columns of a nonzero maximal minor is a vertex of its polyhedron.
+* {forward}`Matrix.isUnit_det_submatrix_of_forall_extremePoints_partitionPolyhedron`: if all these
+  vertices are integral, every nonzero maximal minor is $`1` or $`-1`.
+* {forward}`Matrix.forall_det_mem_iff_forall_extremePoints_partitionPolyhedron`: the theorem of
+  Veinott and Dantzig.
 
 ## References
 
-* Alexander Schrijver, *A Course in Combinatorial Optimization*, lecture notes, version of
-  March 23, 2017, on the author's page (`homepages.cwi.nl/~lex/files/dict.pdf`): Theorem 8.2
-  (pp. 136-137).
+* Alexander Schrijver, _A Course in Combinatorial Optimization_, lecture notes, version of March 23,
+  2017, on the author's page
+  ([homepages.cwi.nl/~lex/files/dict.pdf](https://homepages.cwi.nl/~lex/files/dict.pdf)): Theorem
+  8.2 (pp. 136-137).
 -/
 
 public section
@@ -61,8 +66,8 @@ namespace Matrix
 
 variable {r : ℕ} {κ ι : Type*} [Fintype ι]
 
-/-- The polyhedron `partitionPolyhedron A b` is the nonnegative polyhedron cut out by the rows of
-`A` and `-A`. -/
+/-- The polyhedron {lean}`partitionPolyhedron A b` is the nonnegative polyhedron cut out by the rows
+of {lean}`A` and $`-A`. -/
 theorem partitionPolyhedron_eq_setOf_fromRows (A : Matrix κ ι ℤ) (b : κ → ℝ) :
     A.partitionPolyhedron b = {y | 0 ≤ y ∧
       fromRows (A.map ((↑) : ℤ → ℝ)) (-A.map ((↑) : ℤ → ℝ)) *ᵥ y ≤ Sum.elim b (-b)} := by
@@ -70,8 +75,9 @@ theorem partitionPolyhedron_eq_setOf_fromRows (A : Matrix κ ι ℤ) (b : κ →
   rw [mem_partitionPolyhedron, Set.mem_ofPred_eq, fromRows_mulVec, Sum.elim_le_elim_iff,
     neg_mulVec, neg_le_neg_iff, ← le_antisymm_iff]
 
-/-- **Vertices of `partitionPolyhedron A b`.** A point `x` of the polyhedron is a vertex exactly
-when the only vector `c` with `A c = 0` that vanishes on the zero coordinates of `x` is `c = 0`. -/
+/-- *Vertices of {lean}`partitionPolyhedron A b`.* A point {lean}`x` of the polyhedron is a vertex
+exactly when the only vector $`c` with $`A c = 0` that vanishes on the zero coordinates of {lean}`x`
+is $`c = 0`. -/
 theorem mem_extremePoints_partitionPolyhedron_iff [Finite κ] {A : Matrix κ ι ℤ} {b : κ → ℝ}
     {x : ι → ℝ} (hx : x ∈ A.partitionPolyhedron b) :
     x ∈ extremePoints ℝ (A.partitionPolyhedron b) ↔
@@ -83,8 +89,9 @@ theorem mem_extremePoints_partitionPolyhedron_iff [Finite κ] {A : Matrix κ ι 
   simp only [fromRows_mulVec, neg_mulVec, Sum.forall, Sum.elim_inl, Sum.elim_inr, hAx,
     Pi.neg_apply, forall_const, neg_eq_zero, and_self, funext_iff, Pi.zero_apply]
 
-/-- If all maximal minors of an integer matrix `A` of real rank `r` lie in `{0, 1, -1}`, then
-every vertex of `partitionPolyhedron A b` with `b` integral has integer coordinates. -/
+/-- If all maximal minors of an integer matrix {lean}`A` of real rank {lean}`r` lie in
+$`\{0, 1, -1\}`, then every vertex of $`\operatorname{partitionPolyhedron}(A, b)` with {lean}`b`
+integral has integer coordinates. -/
 theorem integral_of_mem_extremePoints_partitionPolyhedron {A : Matrix (Fin r) ι ℤ}
     (hrank : (A.map ((↑) : ℤ → ℝ)).rank = r)
     (hA : ∀ e : Fin r → ι, Injective e → (A.submatrix id e).det ∈ range SignType.cast)
@@ -132,8 +139,9 @@ theorem integral_of_mem_extremePoints_partitionPolyhedron {A : Matrix (Fin r) ι
       (congrFun (E.basisCoordinates_intCast_of_isUnit hunit b) k)
   · exact ⟨0, by simp [hsupp j hj]⟩
 
-/-- A nonnegative vector `z`, extended by zero off the columns `e` of a nonzero maximal minor
-`B` of `A`, is a vertex of the polyhedron `partitionPolyhedron A (B z)`. -/
+/-- A nonnegative vector {lean}`z`, extended by zero off the columns {lean}`e` of a nonzero maximal
+minor $`B` of {lean}`A`, is a vertex of the polyhedron
+$`\operatorname{partitionPolyhedron}(A, B(z))`. -/
 theorem extend_mem_extremePoints_partitionPolyhedron [Fintype κ] [DecidableEq κ]
     {A : Matrix κ ι ℤ} {e : κ → ι} (hdet : (A.submatrix id e).det ≠ 0) {z : κ → ℝ}
     (hz : 0 ≤ z) :
@@ -155,8 +163,8 @@ theorem extend_mem_extremePoints_partitionPolyhedron [Fintype κ] [DecidableEq �
     (isUnit_det_map_intCast hdet) hxF (fun i ↦ by simp [fromRows_mulVec, hAx])
     fun j hj ↦ extend_apply' _ _ _ hj
 
-/-- If every vertex of `partitionPolyhedron A b` is integral for every integral `b`, then every
-nonzero maximal minor of `A` is a unit, that is `1` or `-1`. -/
+/-- If every vertex of $`\operatorname{partitionPolyhedron}(A, b)` is integral for every integral
+$`b`, then every nonzero maximal minor of {lean}`A` is a unit, that is $`1` or $`-1`. -/
 theorem isUnit_det_submatrix_of_forall_extremePoints_partitionPolyhedron [Fintype κ]
     [DecidableEq κ] {A : Matrix κ ι ℤ}
     (hA : ∀ b : κ → ℤ, ∀ x ∈ extremePoints ℝ (A.partitionPolyhedron fun i ↦ (b i : ℝ)),
@@ -172,9 +180,9 @@ theorem isUnit_det_submatrix_of_forall_extremePoints_partitionPolyhedron [Fintyp
   obtain ⟨k, hk⟩ := hA d _ hvert (e j)
   exact ⟨k, by rwa [he.extend_apply] at hk⟩
 
-/-- **Veinott and Dantzig.** An integer matrix `A` with `r` rows and real rank `r` has all its
-`r × r` minors in `{0, 1, -1}` exactly when, for every integral `b`, every vertex of
-`{x ≥ 0 | A x = b}` is integral. -/
+/-- *Veinott and Dantzig.* An integer matrix {lean}`A` with {lean}`r` rows and real rank {lean}`r`
+has all its $`r \times r` minors in $`\{0, 1, -1\}` exactly when, for every integral $`b`, every
+vertex of $`\{x \ge 0 \mid A x = b\}` is integral. -/
 theorem forall_det_mem_iff_forall_extremePoints_partitionPolyhedron (A : Matrix (Fin r) ι ℤ)
     (hrank : (A.map ((↑) : ℤ → ℝ)).rank = r) :
     (∀ e : Fin r → ι, Injective e → (A.submatrix id e).det ∈ range SignType.cast) ↔

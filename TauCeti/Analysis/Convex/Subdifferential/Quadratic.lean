@@ -10,21 +10,26 @@ public import Mathlib.Analysis.InnerProductSpace.Dual
 
 import TauCeti.Algebra.Order.Field.Basic
 import TauCeti.Analysis.InnerProductSpace.CompleteSquare
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subdifferential of half the squared norm
 
-On a real inner product space, the unique subgradient of `½ ‖·‖²` at `u` is `innerSL ℝ u`.
-The statements also apply to seminormed spaces and require no completeness.
+On a real inner product space, the unique subgradient of $`\tfrac{1}{2} \|\cdot\|^2` at $`u` is
+$`\operatorname{innerSL}(\mathbb{R}, u)`. The statements also apply to seminormed spaces and require
+no completeness.
 
 ## Main results
 
-* `TauCeti.innerSL_mem_subdifferential_half_sq_norm`: the inner product with `u` is a subgradient.
-* `TauCeti.mem_subdifferential_half_sq_norm_iff`: every subgradient is that functional.
+* {forward}`TauCeti.innerSL_mem_subdifferential_half_sq_norm`: the inner product with $`u` is a
+  subgradient.
+* {forward}`TauCeti.mem_subdifferential_half_sq_norm_iff`: every subgradient is that functional.
 
 ## References
 
-* M. Benning and M. Burger, *Modern regularization methods for inverse problems*, Acta Numerica
+* M. Benning and M. Burger, _Modern regularization methods for inverse problems_, Acta Numerica
   27 (2018), Example 5.16, p. 36.
 -/
 
@@ -38,7 +43,8 @@ namespace TauCeti
 
 variable {H : Type*} [SeminormedAddCommGroup H] [InnerProductSpace ℝ H]
 
-/-- The functional `⟪u, ·⟫` is a subgradient of `½ ‖·‖²` at `u`. -/
+/-- The functional {lean}`(⟪u, ·⟫_ℝ)` is a subgradient of $`\tfrac{1}{2} \|\cdot\|^2` at {lean}`u`.
+-/
 theorem innerSL_mem_subdifferential_half_sq_norm (u : H) :
     innerSL ℝ u ∈
       subdifferential (topDualPairing ℝ H).flip (fun x ↦ ((‖x‖ ^ 2 / 2 : ℝ) : EReal)) u := by
@@ -50,8 +56,8 @@ theorem innerSL_mem_subdifferential_half_sq_norm (u : H) :
   rw [inner_sub_right, real_inner_self_eq_norm_sq, real_inner_comm]
   linarith
 
-/-- **The quadratic case**: on a real inner product space the only subgradient of `½ ‖·‖²` at
-`u` is the functional `⟪u, ·⟫`. -/
+/-- *The quadratic case*: on a real inner product space the only subgradient of
+$`\tfrac{1}{2} \|\cdot\|^2` at {lean}`u` is the functional {lean}`(⟪u, ·⟫_ℝ)`. -/
 theorem mem_subdifferential_half_sq_norm_iff {u : H} {p : StrongDual ℝ H} :
     p ∈ subdifferential (topDualPairing ℝ H).flip (fun x ↦ ((‖x‖ ^ 2 / 2 : ℝ) : EReal)) u ↔
       p = innerSL ℝ u := by

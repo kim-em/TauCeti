@@ -11,44 +11,55 @@ public import TauCeti.Analysis.Distribution.TemperedDistribution.TestFunction
 public import TauCeti.Analysis.LocallyConvex.PointwiseConvergence
 import TauCeti.Analysis.Distribution.SchwartzSpace.Fourier
 import TauCeti.Analysis.Distribution.TemperedDistribution.Lp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugation of tempered distributions
 
-A continuous conjugate-linear map `L : F →L⋆[ℂ] G` acts on `F`-valued tempered distributions by
+A continuous conjugate-linear map $`L` from $`F` to $`G` acts on $`F`-valued tempered distributions
+by
 
-`(L u) φ = L (u (conj φ))`
+$`(L(u))(\varphi) = L(u(\operatorname{conj}(\varphi)))`
 
-(`TemperedDistribution.conjPostcompCLM`). The conjugation of the test function makes `L u` again
-complex-linear in `φ`, and it is what makes this action extend `f ↦ L ∘ f` from functions: for a
-Schwartz function or an `Lᵖ` function `f`, `L (∫ conj φ • f) = ∫ φ • L ∘ f`
-(`TemperedDistribution.conjPostcompCLM_toTemperedDistributionCLM_eq`,
-`TemperedDistribution.conjPostcompCLM_toTemperedDistribution_eq`). For `L = conj` on `ℂ` this is
-the complex conjugate `conj (u (conj φ))` of a scalar distribution.
+({forward}`TemperedDistribution.conjPostcompCLM`). The conjugation of the test function makes $`L u`
+again complex-linear in $`\varphi`, and it is what makes this action extend $`f \mapsto L \circ f`
+from functions: for a Schwartz function or an $`L^p` function $`f`,
+$`L\left(\int \operatorname{conj}(\varphi) \cdot f\right) = \int \varphi \cdot L \circ f`
+({forward}`TemperedDistribution.conjPostcompCLM_toTemperedDistributionCLM_eq`,
+{forward}`TemperedDistribution.conjPostcompCLM_toTemperedDistribution_eq`). For
+$`L = \operatorname{conj}` on $`\mathbb{C}` this is the complex conjugate
+$`\operatorname{conj}(u(\operatorname{conj}(\varphi)))` of a scalar distribution.
 
-As on Schwartz functions, `L` exchanges the Fourier transform and its inverse, and it conjugates and
-reflects the symbol of a Fourier multiplier,
-`T_g (L u) = L (T_{g'} u)` with `g'(ξ) = conj (g (-ξ))`
-(`TemperedDistribution.fourierMultiplierCLM_conjPostcompCLM`). The symbol `⟨ξ⟩ ^ s` of the Bessel
-potential is real and even, so the Bessel potential of every real order commutes with `L`
-(`TemperedDistribution.besselPotential_conjPostcompCLM`). This is the identity that makes `L` act on
-the Bessel-potential spaces `H^{s,p}` for every real `s`, including negative orders.
+As on Schwartz functions, $`L` exchanges the Fourier transform and its inverse, and it conjugates
+and reflects the symbol of a Fourier multiplier, $`T_g(L u) = L(T_{g'} u)` with
+$`g'(\xi) = \operatorname{conj}(g(-\xi))`
+({forward}`TemperedDistribution.fourierMultiplierCLM_conjPostcompCLM`). The symbol
+$`\langle\xi\rangle^s` of the Bessel potential is real and even, so the Bessel potential of every
+real order commutes with $`L` ({forward}`TemperedDistribution.besselPotential_conjPostcompCLM`).
+This is the identity that makes $`L` act on the Bessel-potential spaces $`H^{s,p}` for every real
+$`s`, including negative orders.
 
 ## Main declarations
 
-* `TemperedDistribution.conjPostcompCLM`: the action `u ↦ (φ ↦ L (u (conj φ)))` of a continuous
-  conjugate-linear map on tempered distributions.
-* `TemperedDistribution.conjPostcompCLM_toTemperedDistributionCLM_eq`,
-  `TemperedDistribution.conjPostcompCLM_toTemperedDistribution_eq`: it extends `f ↦ L ∘ f` from
-  Schwartz functions and from `Lᵖ` functions.
-* `TemperedDistribution.conjPostcompCLM_toTemperedDistribution_eq_self_iff`: `L` fixes an `Lᵖ`
-  function as a distribution exactly when it fixes its values almost everywhere.
-* `TemperedDistribution.mapCLM_re_toDistribution`: on real test functions, the real part of a
-  scalar tempered distribution `u` is `(u + conj u) / 2`.
-* `TemperedDistribution.fourier_conjPostcompCLM`, `TemperedDistribution.fourierInv_conjPostcompCLM`:
-  `𝓕 (L u) = L (𝓕⁻ u)` and `𝓕⁻ (L u) = L (𝓕 u)`.
-* `TemperedDistribution.fourierMultiplierCLM_conjPostcompCLM`: conjugation of Fourier multipliers.
-* `TemperedDistribution.besselPotential_conjPostcompCLM`: the Bessel potential commutes with `L`.
+* {forward}`TemperedDistribution.conjPostcompCLM`: the action
+  $`u \mapsto (\varphi \mapsto L(u(\operatorname{conj}(\varphi))))` of a continuous conjugate-linear
+  map on tempered distributions.
+* {forward}`TemperedDistribution.conjPostcompCLM_toTemperedDistributionCLM_eq`,
+  {forward}`TemperedDistribution.conjPostcompCLM_toTemperedDistribution_eq`: it extends
+  $`f \mapsto L \circ f` from Schwartz functions and from $`L^p` functions.
+* {forward}`TemperedDistribution.conjPostcompCLM_toTemperedDistribution_eq_self_iff`: $`L` fixes an
+  $`L^p` function as a distribution exactly when it fixes its values almost everywhere.
+* {forward}`TemperedDistribution.mapCLM_re_toDistribution`: on real test functions, the real part of
+  a scalar tempered distribution $`u` is $`(u + \operatorname{conj}(u)) / 2`.
+* {forward}`TemperedDistribution.fourier_conjPostcompCLM`,
+  {forward}`TemperedDistribution.fourierInv_conjPostcompCLM`:
+  $`\mathcal{F}(L u) = L(\mathcal{F}^{-1} u)` and $`\mathcal{F}^{-1}(L u) = L(\mathcal{F} u)`.
+* {forward}`TemperedDistribution.fourierMultiplierCLM_conjPostcompCLM`: conjugation of Fourier
+  multipliers.
+* {forward}`TemperedDistribution.besselPotential_conjPostcompCLM`: the Bessel potential commutes
+  with $`L`.
 -/
 
 public section
@@ -67,8 +78,9 @@ section NormedSpace
 
 variable [NormedSpace ℝ E]
 
-/-- A continuous conjugate-linear map `L : F →L⋆[ℂ] G` acting on tempered distributions,
-`(L u) φ = L (u (conj φ))`. On functions it is `f ↦ L ∘ f`. -/
+/-- A continuous conjugate-linear map {lean}`L : F →L⋆[ℂ] G` acting on tempered distributions,
+$`(L(u))(\varphi) = L(u(\operatorname{conj}(\varphi)))`. On functions it is $`f \mapsto L \circ f`.
+-/
 def conjPostcompCLM (L : F →L⋆[ℂ] G) : 𝓢'(E, F) →L⋆[ℂ] 𝓢'(E, G) :=
   (PointwiseConvergenceCLM.postcomp _ L).comp
     (PointwiseConvergenceCLM.precomp F (SchwartzMap.conjCLM (E := E)))
@@ -87,9 +99,10 @@ theorem conjPostcompCLM_conjPostcompCLM {H : Type*} [NormedAddCommGroup H] [Norm
   ext φ
   simp
 
-/-- **The real part of a tempered distribution.** On the real test functions of an open set `Ω`,
-the real part of a scalar tempered distribution `u` is the restriction of `(u + conj u) / 2`, where
-`conj u` is `φ ↦ conj (u (conj φ))`. -/
+/-- *The real part of a tempered distribution.* On the real test functions of an open set {lean}`Ω`,
+the real part of a scalar tempered distribution {lean}`u` is the restriction of
+{forward_lean}`(u + conj u) / 2`, where $`\operatorname{conj}(u)` is
+$`\varphi \mapsto \operatorname{conj}(u(\operatorname{conj}(\varphi)))`. -/
 theorem mapCLM_re_toDistribution (Ω : TopologicalSpace.Opens E) (u : 𝓢'(E, ℂ)) :
     Distribution.mapCLM (Complex.ofRealCLM ∘L Complex.reCLM) (toDistribution Ω u) =
       toDistribution Ω ((2⁻¹ : ℂ) •
@@ -106,7 +119,8 @@ theorem mapCLM_re_toDistribution (Ω : TopologicalSpace.Opens E) (u : 𝓢'(E, �
 
 variable [MeasurableSpace E] [BorelSpace E] [CompleteSpace F] [CompleteSpace G]
 
-/-- On a Schwartz function `f`, the action of a conjugate-linear map `L` is `f ↦ L ∘ f`. -/
+/-- On a Schwartz function {lean}`f`, the action of a conjugate-linear map {lean}`L` is
+$`f \mapsto L \circ f`. -/
 theorem conjPostcompCLM_toTemperedDistributionCLM_eq [SecondCountableTopology E] {μ : Measure E}
     [μ.HasTemperateGrowth] (L : F →L⋆[ℂ] G) (f : 𝓢(E, F)) :
     conjPostcompCLM L (SchwartzMap.toTemperedDistributionCLM E F μ f) =
@@ -120,7 +134,8 @@ theorem conjPostcompCLM_toTemperedDistributionCLM_eq [SecondCountableTopology E]
   congr 1 with x
   simp
 
-/-- On an `Lᵖ` function `f`, the action of a conjugate-linear map `L` is `f ↦ L ∘ f`. -/
+/-- On an $`L^p` function {lean}`f`, the action of a conjugate-linear map {lean}`L` is
+$`f \mapsto L \circ f`. -/
 theorem conjPostcompCLM_toTemperedDistribution_eq {μ : Measure E} [μ.HasTemperateGrowth]
     {p : ENNReal} [hp : Fact (1 ≤ p)] (L : F →L⋆[ℂ] G) (f : Lp F p μ) :
     conjPostcompCLM L (f : 𝓢'(E, F)) = ((L.compLp f : Lp G p μ) : 𝓢'(E, G)) := by
@@ -136,9 +151,10 @@ theorem conjPostcompCLM_toTemperedDistribution_eq {μ : Measure E} [μ.HasTemper
   refine integral_congr_ae ((L.coeFn_compLp f).mono fun x hx ↦ ?_)
   simp [hx]
 
-/-- A conjugate-linear map `L : F →L⋆[ℂ] F` fixes the tempered distribution of an `Lᵖ` function
-`f` exactly when it fixes `f` pointwise almost everywhere. For complex conjugation on `ℂ` this says
-that a scalar `Lᵖ` function is real exactly when its tempered distribution is. -/
+/-- A conjugate-linear map {lean}`L : F →L⋆[ℂ] F` fixes the tempered distribution of an $`L^p`
+function {lean}`f` exactly when it fixes {lean}`f` pointwise almost everywhere. For complex
+conjugation on $`\mathbb{C}` this says that a scalar $`L^p` function is real exactly when its
+tempered distribution is. -/
 theorem conjPostcompCLM_toTemperedDistribution_eq_self_iff [FiniteDimensional ℝ E]
     {μ : Measure E} [μ.HasTemperateGrowth] {p : ENNReal} [Fact (1 ≤ p)] (L : F →L⋆[ℂ] F)
     (f : Lp F p μ) : conjPostcompCLM L (f : 𝓢'(E, F)) = f ↔ ∀ᵐ x ∂μ, L (f x) = f x := by
@@ -153,7 +169,7 @@ variable [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E]
 section Fourier
 
 /-- A conjugate-linear map exchanges the Fourier transform and its inverse on tempered
-distributions: `𝓕 (L u) = L (𝓕⁻ u)`. -/
+distributions: $`\mathcal{F}(L u) = L(\mathcal{F}^{-1} u)`. -/
 @[simp]
 theorem fourier_conjPostcompCLM (L : F →L⋆[ℂ] G) (u : 𝓢'(E, F)) :
     𝓕 (conjPostcompCLM L u) = conjPostcompCLM L (𝓕⁻ u) := by
@@ -161,16 +177,16 @@ theorem fourier_conjPostcompCLM (L : F →L⋆[ℂ] G) (u : 𝓢'(E, F)) :
   simp [fourier_apply, fourierInv_apply, SchwartzMap.conjCLM_fourier]
 
 /-- A conjugate-linear map exchanges the inverse Fourier transform and the Fourier transform on
-tempered distributions: `𝓕⁻ (L u) = L (𝓕 u)`. -/
+tempered distributions: $`\mathcal{F}^{-1}(L u) = L(\mathcal{F} u)`. -/
 @[simp]
 theorem fourierInv_conjPostcompCLM (L : F →L⋆[ℂ] G) (u : 𝓢'(E, F)) :
     𝓕⁻ (conjPostcompCLM L u) = conjPostcompCLM L (𝓕 u) := by
   ext φ
   simp [fourier_apply, fourierInv_apply, SchwartzMap.conjCLM_fourierInv]
 
-/-- **Conjugation of Fourier multipliers.** A conjugate-linear map `L` conjugates and reflects the
-symbol of a Fourier multiplier on tempered distributions: `T_g (L u) = L (T_{g'} u)` with
-`g'(ξ) = conj (g (-ξ))`. -/
+/-- *Conjugation of Fourier multipliers.* A conjugate-linear map {lean}`L` conjugates and reflects
+the symbol of a Fourier multiplier on tempered distributions: $`T_g(L u) = L(T_{g'} u)` with
+$`g'(\xi) = \operatorname{conj}(g(-\xi))`. -/
 theorem fourierMultiplierCLM_conjPostcompCLM (L : F →L⋆[ℂ] G) {g : E → ℂ}
     (hg : g.HasTemperateGrowth) (u : 𝓢'(E, F)) :
     fourierMultiplierCLM G g (conjPostcompCLM L u) =
@@ -190,8 +206,8 @@ theorem fourierMultiplierCLM_conjPostcompCLM (L : F →L⋆[ℂ] G) {g : E → �
     simpa using (SchwartzMap.fourierMultiplierCLM_conjCLM hg' φ).symm
   rw [h]
 
-/-- **The Bessel potential commutes with conjugate-linear maps.** Its symbol `⟨ξ⟩ ^ s` is real and
-even, so `J^s (L u) = L (J^s u)` for every real order `s`. -/
+/-- *The Bessel potential commutes with conjugate-linear maps.* Its symbol $`\langle\xi\rangle^s` is
+real and even, so $`J^s(L u) = L(J^s u)` for every real order {lean}`s`. -/
 @[simp]
 theorem besselPotential_conjPostcompCLM (L : F →L⋆[ℂ] G) (s : ℝ) (u : 𝓢'(E, F)) :
     besselPotential E G s (conjPostcompCLM L u) = conjPostcompCLM L (besselPotential E F s u) := by

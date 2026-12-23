@@ -9,33 +9,41 @@ public import TauCeti.Analysis.Calculus.DifferentialForm.Codifferential
 public import TauCeti.Analysis.Distribution.TestFunction.ExtDeriv
 import TauCeti.Analysis.Calculus.DifferentialForm.HodgeLaplacian
 import TauCeti.Analysis.Distribution.TestFunction.LineDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The codifferential of test forms
 
-On an open set `Ω` of an oriented finite-dimensional real inner product space `V` of dimension
-`n`, the codifferential `δ = (-1) ^ (n (k + 2) + 1) ⋆ d ⋆` of `(k + 1)`-forms,
-`Orientation.codifferential`, sends test forms to test forms: the Hodge star acts pointwise by a
-linear isomorphism of the fibres, and the exterior derivative of test forms is
-`TestFunction.extDerivCLM`. This file packages it as a continuous linear map
-`Orientation.testCodifferentialCLM` between test forms, alongside `TestFunction.extDerivCLM`.
+On an open set $`\Omega` of an oriented finite-dimensional real inner product space $`V` of
+dimension $`n`, the codifferential $`\delta = (-1)^{n(k + 2) + 1} \star d \star` of
+$`(k + 1)`-forms, {name}`Orientation.codifferential`, sends test forms to test forms: the Hodge star
+acts pointwise by a linear isomorphism of the fibres, and the exterior derivative of test forms is
+{name}`TestFunction.extDerivCLM`. This file packages it as a continuous linear map
+{forward}`Orientation.testCodifferentialCLM` between test forms, alongside
+{name}`TestFunction.extDerivCLM`.
 
-On test forms `δ` is the formal adjoint of `d` for the Gram inner product of forms integrated
-against the volume measure, `∫ ⟪dφ, ψ⟫ = ∫ ⟪φ, δψ⟫`
-(`Orientation.integral_alternatingFormInner_extDerivCLM_eq_testCodifferentialCLM`). This is the
-identity through which weak exterior derivatives and the adjoints of `d` on spaces of
+On test forms $`\delta` is the formal adjoint of $`d` for the Gram inner product of forms integrated
+against the volume measure,
+$`\int \langle d\varphi, \psi \rangle = \int \langle \varphi, \delta\psi \rangle`
+({forward}`Orientation.integral_alternatingFormInner_extDerivCLM_eq_testCodifferentialCLM`). This is
+the identity through which weak exterior derivatives and the adjoints of $`d` on spaces of
 square-integrable forms are tested.
 
 ## Main declarations
 
-* `Orientation.testCodifferentialCLM`: the codifferential `𝓓(Ω, Λᵏ⁺¹) →L[ℝ] 𝓓(Ω, Λᵏ)`.
-* `Orientation.testCodifferentialCLM_apply`: pointwise it is `Orientation.codifferential`.
-* `Orientation.testCodifferentialCLM_postcompCLM_toSpanSingleton_ιMulti`: on a scalar test
+* {forward}`Orientation.testCodifferentialCLM`: the codifferential a continuous $`\mathbb{R}`-linear
+  map from $`\mathcal{D}(\Omega, \Lambda^{k+1})` to $`\mathcal{D}(\Omega, \Lambda^{k})`.
+* {forward}`Orientation.testCodifferentialCLM_apply`: pointwise it is
+  {name}`Orientation.codifferential`.
+* {forward}`Orientation.testCodifferentialCLM_postcompCLM_toSpanSingleton_ιMulti`: on a scalar test
   times a simple covector, the codifferential is a signed sum of directional derivatives.
-* `Orientation.testCodifferentialCLM_neg_orientation`: `δ` does not depend on the orientation.
-* `Orientation.testCodifferentialCLM_testCodifferentialCLM`: `δ (δ ψ) = 0`.
-* `Orientation.integral_alternatingFormInner_extDerivCLM_eq_testCodifferentialCLM`:
-  `∫ ⟪dφ, ψ⟫ = ∫ ⟪φ, δψ⟫`.
+* {forward}`Orientation.testCodifferentialCLM_neg_orientation`: $`\delta` does not depend on the
+  orientation.
+* {forward}`Orientation.testCodifferentialCLM_testCodifferentialCLM`: $`\delta(\delta(\psi)) = 0`.
+* {forward}`Orientation.integral_alternatingFormInner_extDerivCLM_eq_testCodifferentialCLM`:
+  $`\int \langle d\varphi, \psi \rangle = \int \langle \varphi, \delta\psi \rangle`.
 
 ## References
 
@@ -55,10 +63,11 @@ namespace Orientation
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   {n : ℕ} [Fact (finrank ℝ V = n)] (o : Orientation ℝ V (Fin n)) {Ω : Opens V} {k l : ℕ}
 
-/-- The **codifferential of test forms** `δ = (-1) ^ (n (k + 2) + 1) ⋆ d ⋆`, from test
-`(k + 1)`-forms to test `k`-forms on `Ω`, for `k + 1 + l = finrank ℝ V`. The Hodge stars act
-pointwise and the exterior derivative is `TestFunction.extDerivCLM`, so pointwise it is
-`Orientation.codifferential` (`Orientation.testCodifferentialCLM_apply`). -/
+/-- The *codifferential of test forms* $`\delta = (-1)^{n(k + 2) + 1} \star d \star`, from test
+$`(k + 1)`-forms to test {lean}`k`-forms on {lean}`Ω`, for {lean}`k + 1 + l = finrank ℝ V`. The
+Hodge stars act pointwise and the exterior derivative is {name}`TestFunction.extDerivCLM`, so
+pointwise it is {name}`Orientation.codifferential`
+({forward}`Orientation.testCodifferentialCLM_apply`). -/
 def testCodifferentialCLM (hkl : k + 1 + l = finrank ℝ V) :
     𝓓(Ω, V [⋀^Fin (k + 1)]→L[ℝ] ℝ) →L[ℝ] 𝓓(Ω, V [⋀^Fin k]→L[ℝ] ℝ) :=
   (-1 : ℝ) ^ (n * (k + 2) + 1) •
@@ -90,7 +99,7 @@ theorem testCodifferentialCLM_neg_orientation (hkl : k + 1 + l = finrank ℝ V) 
   ext ψ x : 2
   simp
 
-/-- **`δ ∘ δ = 0`** on test forms. -/
+/-- *$`\delta \circ \delta = 0`* on test forms. -/
 @[simp]
 theorem testCodifferentialCLM_testCodifferentialCLM {l' : ℕ} (hkl : k + 1 + l = finrank ℝ V)
     (hkl' : k + 1 + 1 + l' = finrank ℝ V) (ψ : 𝓓(Ω, V [⋀^Fin (k + 1 + 1)]→L[ℝ] ℝ)) :
@@ -100,7 +109,7 @@ theorem testCodifferentialCLM_testCodifferentialCLM {l' : ℕ} (hkl : k + 1 + l 
     o.codifferential_codifferential hkl hkl' ψ.contDiff (by simp)]
   simp
 
-/-- **`δ ∘ δ = 0`** on test forms, as an identity of continuous linear maps. -/
+/-- *$`\delta \circ \delta = 0`* on test forms, as an identity of continuous linear maps. -/
 @[simp]
 theorem testCodifferentialCLM_comp_testCodifferentialCLM {l' : ℕ}
     (hkl : k + 1 + l = finrank ℝ V) (hkl' : k + 1 + 1 + l' = finrank ℝ V) :
@@ -111,10 +120,10 @@ theorem testCodifferentialCLM_comp_testCodifferentialCLM {l' : ℕ}
 
 open exteriorPower LineDeriv
 
-/-- On a scalar test function times the form dual to `v₀ ∧ ⋯ ∧ vₖ`, the codifferential
-differentiates the scalar in each direction `vᵢ` and deletes that vector, with sign
-`(-1) ^ (i + 1)`. This relates testing against the codifferential to testing coefficients
-against directional derivatives. -/
+/-- On a scalar test function times the form dual to $`v_0 \land \cdots \land v_k`, the
+codifferential differentiates the scalar in each direction $`v_i` and deletes that vector, with sign
+$`(-1)^{i + 1}`. This relates testing against the codifferential to testing coefficients against
+directional derivatives. -/
 theorem testCodifferentialCLM_postcompCLM_toSpanSingleton_ιMulti
     (hkl : k + 1 + l = finrank ℝ V) (φ : 𝓓(Ω, ℝ)) (v : Fin (k + 1) → V) :
     o.testCodifferentialCLM hkl (postcompCLM (ContinuousLinearMap.toSpanSingleton ℝ
@@ -136,9 +145,10 @@ theorem testCodifferentialCLM_postcompCLM_toSpanSingleton_ιMulti
 
 variable [MeasurableSpace V] [BorelSpace V]
 
-/-- **The codifferential of test forms is the formal adjoint of their exterior derivative**:
-`∫ ⟪dφ, ψ⟫ = ∫ ⟪φ, δψ⟫` for test forms `φ` of degree `k` and `ψ` of degree `k + 1`, with the
-Gram inner product of forms integrated against the volume measure. -/
+/-- *The codifferential of test forms is the formal adjoint of their exterior derivative*:
+$`\int \langle d\varphi, \psi \rangle = \int \langle \varphi, \delta\psi \rangle` for test forms
+{lean}`φ` of degree {lean}`k` and {lean}`ψ` of degree $`k + 1`, with the Gram inner product of forms
+integrated against the volume measure. -/
 theorem integral_alternatingFormInner_extDerivCLM_eq_testCodifferentialCLM
     (hkl : k + 1 + l = finrank ℝ V)
     (φ : 𝓓(Ω, V [⋀^Fin k]→L[ℝ] ℝ)) (ψ : 𝓓(Ω, V [⋀^Fin (k + 1)]→L[ℝ] ℝ)) :

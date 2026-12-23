@@ -11,27 +11,31 @@ import Mathlib.MeasureTheory.Function.Holder
 import Mathlib.MeasureTheory.Integral.Prod
 import TauCeti.Analysis.Convolution.Young
 import TauCeti.MeasureTheory.Measure.Haar.Unimodular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pairing a convolution with a function in the dual Lebesgue space
 
-For an integrable kernel `k`, a function `f ∈ Lᵖ` and a function `ψ` in the conjugate space `L^q`,
-Fubini's theorem moves a bilinear pairing of `ψ` with the convolution `k ⋆ f` inside the
-convolution:
+For an integrable kernel $`k`, a function $`f \in L^p` and a function $`\psi` in the conjugate space
+$`L^q`, Fubini's theorem moves a bilinear pairing of $`\psi` with the convolution $`k \star f`
+inside the convolution:
 
-`∫ B (ψ x) ((k ⋆[L] f) x) dx = ∫ (∫ B (ψ x) (L (k (x - y)) (f y)) dx) dy`.
+$`\int B(\psi(x), (k \star_L f)(x))\,dx = \int \left(\int B(\psi(x), L(k(x - y), f(y)))\,dx\right) dy`.
 
-The inner integral pairs `ψ` with the translate `x ↦ k (x - y)` of the kernel applied to the fixed
-vector `f y`. So an identity that holds in the sense of distributions for every such translate, for
-instance vanishing divergence, is inherited by `k ⋆ f`.
+The inner integral pairs $`\psi` with the translate $`x \mapsto k (x - y)` of the kernel applied to
+the fixed vector $`f(y)`. So an identity that holds in the sense of distributions for every such
+translate, for instance vanishing divergence, is inherited by $`k \star f`.
 
-The exponents `p` and `q` may be `1` and `∞`. For scalar functions,
-`MeasureTheory.integral_mul_convolution_eq_integral_mul_integral_left_comp_sub` is the version in
-which compact supports replace the Lebesgue conditions.
+The exponents $`p` and $`q` may be $`1` and $`\infty`. For scalar functions,
+{name (scope := "TauCeti.Analysis.Convolution.Basic")}`MeasureTheory.integral_mul_convolution_eq_integral_mul_integral_left_comp_sub`
+is the version in which compact supports replace the Lebesgue conditions.
 
 ## Main declarations
 
-* `MeasureTheory.Integrable.integral_bilin_convolution_eq_integral_integral`: the Fubini identity.
+* {forward}`MeasureTheory.Integrable.integral_bilin_convolution_eq_integral_integral`: the Fubini
+  identity.
 -/
 
 public section
@@ -79,9 +83,11 @@ private theorem integrable_bilin_convolution_integrand (hk : Integrable k μ) (h
     exact integral_mono_of_nonneg (.of_forall fun _ ↦ norm_nonneg _)
       (hx.integrable_swap.const_mul _) (.of_forall (hbound x))
 
-/-- **Pairing a convolution with a function in the dual space.** For an integrable kernel `k`,
-`f ∈ Lᵖ` and `ψ ∈ L^q` with conjugate exponents `1 ≤ p, q ≤ ∞`, Fubini's theorem gives
-`∫ B (ψ x) ((k ⋆[L] f) x) dx = ∫ (∫ B (ψ x) (L (k (x - y)) (f y)) dx) dy`. -/
+/-- *Pairing a convolution with a function in the dual space.* For an integrable kernel {lean}`k`,
+$`f \in L^p` and $`\psi \in L^q` with conjugate exponents $`1 \le p, q \le \infty`, Fubini's theorem
+gives
+$`\int B(\psi(x), (k \star_L f)(x))\,dx = \int \left(\int B(\psi(x), L(k(x - y), f(y)))\,dx\right) dy`.
+-/
 theorem integral_bilin_convolution_eq_integral_integral [NormedSpace ℝ F] [NormedSpace ℝ K]
     [CompleteSpace F] (hk : Integrable k μ) (hf : MemLp f p μ) (hψ : MemLp ψ q μ)
     (B : H →L[𝕜] F →L[𝕜] K) (L : E →L[𝕜] E' →L[𝕜] F) :

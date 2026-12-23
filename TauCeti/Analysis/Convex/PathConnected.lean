@@ -10,22 +10,26 @@ public import Mathlib.Analysis.LocallyConvex.BalancedCoreHull
 public import Mathlib.Topology.Connected.LocallyPathConnected
 import Mathlib.Topology.LocallyFinite
 import TauCeti.Topology.Algebra.Module.LocallyContractible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convex sets are locally path-connected
 
-A convex subset `s` of a real topological vector space is locally path-connected
-(`Convex.locallyPathConnectedSpace'`), as an immediate consequence of strong local contractibility
-(`Convex.stronglyLocallyContractibleSpace`).
+A convex subset $`s` of a real topological vector space is locally path-connected
+({forward}`Convex.locallyPathConnectedSpace'`), as an immediate consequence of strong local
+contractibility ({name}`Convex.stronglyLocallyContractibleSpace`).
 
-Mathlib's `Convex.locallyPathConnectedSpace` proves this for locally convex spaces only; balanced
+Mathlib's result on convex sets proves this for locally convex spaces only; balanced
 neighbourhoods of zero exist in every real topological vector space, so local convexity is not
-needed. This covers, for instance, convex subsets of the spaces `Lᵖ` with `0 < p < 1`, which are
+needed. This covers, for instance, convex subsets of the spaces $`L^p` with $`0 < p < 1`, which are
 not locally convex. A locally finite union of closed convex sets is also locally path-connected,
 since near any point only the sets containing that point contribute to the union.
 
-A set closed under scaling by every `t ∈ [0, 1]` is preconnected
-(`TauCeti.isPreconnected_of_forall_smul_mem`): it is empty, or it is star-convex about the origin.
+A set closed under scaling by every $`t \in [0, 1]` is preconnected
+({forward}`TauCeti.isPreconnected_of_forall_smul_mem`): it is empty, or it is star-convex about the
+origin.
 -/
 
 public section
@@ -84,8 +88,8 @@ theorem LocallyFinite.locallyPathConnectedSpace_iUnion_of_convex {ι : Type*} {F
 
 namespace TauCeti
 
-/-- A set closed under scaling by every `t ∈ [0, 1]` is preconnected: it is empty, or it contains
-the origin and is star-convex about it (`starConvex_zero_iff`). -/
+/-- A set closed under scaling by every $`t \in [0, 1]` is preconnected: it is empty, or it contains
+the origin and is star-convex about it ({name}`starConvex_zero_iff`). -/
 theorem isPreconnected_of_forall_smul_mem (hs : ∀ x ∈ s, ∀ t ∈ Icc (0 : ℝ) 1, t • x ∈ s) :
     IsPreconnected s := by
   rcases s.eq_empty_or_nonempty with rfl | ⟨x, hx⟩

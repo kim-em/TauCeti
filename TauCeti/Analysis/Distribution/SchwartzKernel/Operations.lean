@@ -11,56 +11,64 @@ public import TauCeti.Analysis.Distribution.SchwartzKernel.Basic
 public import TauCeti.Analysis.Distribution.Support
 import TauCeti.Analysis.Distribution.TestFunction.Basic
 import TauCeti.Analysis.Distribution.TestFunction.TensorDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Operations on Schwartz kernels
 
-A distribution `K` on an open set `V ⊇ Ω × O` is the Schwartz kernel of the operator
-`A_K = Distribution.kernelOperator hV K : 𝓓(O) → 𝓓'(Ω)`, `⟨A_K ψ, φ⟩ = K (φ ⊗ ψ)`. This file
-translates the basic operations on operators into operations on their kernels, and reads the
-support of the operator off the support of its kernel.
+A distribution $`K` on an open set $`V \supseteq \Omega \times O` is the Schwartz kernel of the
+operator $`A_K : \mathcal{D}(O) \to \mathcal{D}'(\Omega)` given by
+{name}`Distribution.kernelOperator` (applied to the inclusion proof and $`K`),
+$`\langle A_K \psi, \varphi\rangle = K (\varphi \otimes \psi)`. This file translates the basic
+operations on operators into operations on their kernels, and reads the support of the operator off
+the support of its kernel.
 
-* **Transpose.** The kernel `Kᵗ (y, x) = K (x, y)` with swapped variables, the transport of `K`
-  along the swap `D × E ≃ E × D`, is the kernel of the transposed operator:
-  `⟨A_{Kᵗ} φ, ψ⟩ = ⟨A_K ψ, φ⟩`. The transposed operator is the one used to extend an operator
-  to distributions.
-* **Restriction.** Restricting the kernel to a smaller product `Ω' × O'` gives the operator
-  that extends inputs by zero and restricts outputs to `Ω'`.
-* **Multiplication.** Multiplying the kernel by `f (x)` multiplies the outputs by `f`, and
-  multiplying it by `g (y)` multiplies the inputs by `g`.
-* **Support.** The output `A_K ψ` is supported in the projection to `E` of
-  `supp K ∩ (E × supp ψ)`. In particular, when this set is compact, as it is for a properly
-  supported kernel, `A_K` maps tests to compactly supported distributions. Conversely the kernel
-  vanishes on an open rectangle `s × t` exactly when `⟨A_K ψ, φ⟩ = 0` for all tests `φ`
-  supported in `s` and `ψ` supported in `t`. So the outputs of `A_K` are supported in a closed set
-  `C` exactly when `K` vanishes on `(E \ C) × D`, and `A_K` ignores the inputs on an open set `t`
-  exactly when `K` vanishes on `E × t`.
-* **Integral kernels.** A kernel given by a locally integrable function `k` on `V`, for the product
-  `μ × ν` of measures on `E` and `D`, is the kernel of the integral operator
-  `ψ ↦ (x ↦ ∫ ψ y • k (x, y) dν(y))`. For instance the constant kernel `1` on `ℝ × ℝ` sends every
-  test function of integral one to the constant function `1`: a smooth kernel need not preserve
-  compact supports.
+* *Transpose.* The kernel $`K^t (y, x) = K (x, y)` with swapped variables, the transport of $`K`
+  along the swap $`D \times E \simeq E \times D`, is the kernel of the transposed operator:
+  $`\langle A_{K^t} \varphi, \psi\rangle = \langle A_K \psi, \varphi\rangle`. The transposed
+  operator is the one used to extend an operator to distributions.
+* *Restriction.* Restricting the kernel to a smaller product $`\Omega' \times O'` gives the operator
+  that extends inputs by zero and restricts outputs to $`\Omega'`.
+* *Multiplication.* Multiplying the kernel by $`f(x)` multiplies the outputs by $`f`, and
+  multiplying it by $`g(y)` multiplies the inputs by $`g`.
+* *Support.* The output $`A_K \psi` is supported in the projection to $`E` of
+  $`\operatorname{supp}(K) \cap (E \times \operatorname{supp}(\psi))`. In particular, when this set
+  is compact, as it is for a properly supported kernel, $`A_K` maps tests to compactly supported
+  distributions. Conversely the kernel vanishes on an open rectangle $`s \times t` exactly when
+  $`\langle A_K \psi, \varphi\rangle = 0` for all tests $`\varphi` supported in $`s` and $`\psi`
+  supported in $`t`. So the outputs of $`A_K` are supported in a closed set $`C` exactly when $`K`
+  vanishes on $`(E \setminus C) \times D`, and $`A_K` ignores the inputs on an open set $`t` exactly
+  when $`K` vanishes on $`E \times t`.
+* *Integral kernels.* A kernel given by a locally integrable function $`k` on $`V`, for the product
+  $`\mu \times \nu` of measures on $`E` and $`D`, is the kernel of the integral operator
+  $`\psi \mapsto (x \mapsto \int \psi(y) \cdot k(x, y) \, d\nu(y))`. For instance the constant
+  kernel $`1` on $`\mathbb{R} \times \mathbb{R}` sends every test function of integral one to the
+  constant function $`1`: a smooth kernel need not preserve compact supports.
 
 ## Main declarations
 
-* `Distribution.kernelOperator_transportCLM_prodComm`: the kernel with swapped variables is the
-  kernel of the transposed operator.
-* `Distribution.kernelOperator_restrictCLM`: restriction of kernels.
-* `Distribution.kernelOperator_smulLeftCLM_fst`, `Distribution.kernelOperator_smulLeftCLM_snd`:
-  multiplication of kernels by smooth functions of either variable.
-* `Distribution.dsupport_kernelOperator_subset`: the support of an output, and
-  `Distribution.isCompact_dsupport_kernelOperator` its compactness.
-* `Distribution.isVanishingOn_prod_iff_kernelOperator`: the kernel vanishes on an open rectangle
-  `s × t` exactly when the operator does, with the special cases
-  `Distribution.isVanishingOn_prod_univ_iff_kernelOperator` (output support) and
-  `Distribution.isVanishingOn_univ_prod_iff_kernelOperator_eq_zero` (inputs that are ignored),
-  and `Distribution.dsupport_kernelOperator_subset_iff` for the output support in a closed set.
-* `Distribution.kernelOperator_ofFun`: function kernels give integral operators, whose outputs are
-  locally integrable by `Distribution.locallyIntegrableOn_integral_smul`.
+* {forward}`Distribution.kernelOperator_transportCLM_prodComm`: the kernel with swapped variables is
+  the kernel of the transposed operator.
+* {forward}`Distribution.kernelOperator_restrictCLM`: restriction of kernels.
+* {forward}`Distribution.kernelOperator_smulLeftCLM_fst`,
+  {forward}`Distribution.kernelOperator_smulLeftCLM_snd`: multiplication of kernels by smooth
+  functions of either variable.
+* {forward}`Distribution.dsupport_kernelOperator_subset`: the support of an output, and
+  {forward}`Distribution.isCompact_dsupport_kernelOperator` its compactness.
+* {forward}`Distribution.isVanishingOn_prod_iff_kernelOperator`: the kernel vanishes on an open
+  rectangle $`s \times t` exactly when the operator does, with the special cases
+  {forward}`Distribution.isVanishingOn_prod_univ_iff_kernelOperator` (output support) and
+  {forward}`Distribution.isVanishingOn_univ_prod_iff_kernelOperator_eq_zero` (inputs that are
+  ignored), and {forward}`Distribution.dsupport_kernelOperator_subset_iff` for the output support in
+  a closed set.
+* {forward}`Distribution.kernelOperator_ofFun`: function kernels give integral operators, whose
+  outputs are locally integrable by {forward}`Distribution.locallyIntegrableOn_integral_smul`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, §5.2 (the Schwartz kernel theorem, the transposed kernel and the supports of
   kernels).
 -/
@@ -81,10 +89,11 @@ variable {E D : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddComm
 
 /-! ### Transpose, restriction and multiplication -/
 
-/-- **The transposed kernel.** Swapping the variables of a Schwartz kernel, `Kᵗ (y, x) = K (x, y)`,
-gives the kernel of the transposed operator: `⟨A_{Kᵗ} φ, ψ⟩ = ⟨A_K ψ, φ⟩`. Here `Kᵗ` is the
-transport of `K` along the swap `D × E ≃ E × D`, a distribution on any open set `W ⊆ D × E` that
-the swap maps into `V`. -/
+/-- *The transposed kernel.* Swapping the variables of a Schwartz kernel, $`K^t (y, x) = K (x, y)`,
+gives the kernel of the transposed operator:
+$`\langle A_{K^t} \varphi, \psi\rangle = \langle A_K \psi, \varphi\rangle`. Here $`K^t` is the
+transport of {lean}`K` along the swap $`D \times E \simeq E \times D`, a distribution on any open
+set $`W \subseteq D \times E` that the swap maps into {lean}`V`. -/
 theorem kernelOperator_transportCLM_prodComm {W : Opens (D × E)}
     (hV : (Ω : Set E) ×ˢ (O : Set D) ⊆ V) (hW : (O : Set D) ×ˢ (Ω : Set E) ⊆ W)
     (hWV : MapsTo (ContinuousLinearEquiv.prodComm ℝ D E) W V) (K : 𝓓'(V, F)) (φ : 𝓓(Ω, ℝ))
@@ -96,9 +105,10 @@ theorem kernelOperator_transportCLM_prodComm {W : Opens (D × E)}
   ext p
   simp [prodSMulCLM_apply, mul_comm]
 
-/-- **Restriction of a Schwartz kernel.** Restricting the kernel to an open set `V' ⊆ V` containing
-`Ω' × O'`, where `Ω' ⊆ Ω` and `O' ⊆ O`, gives the operator `𝓓(O') → 𝓓'(Ω')` that extends inputs by
-zero and restricts outputs to `Ω'`. -/
+/-- *Restriction of a Schwartz kernel.* Restricting the kernel to an open set $`V' \subseteq V`
+containing $`\Omega' \times O'`, where $`\Omega' \subseteq \Omega` and $`O' \subseteq O`, gives the
+operator $`\mathcal{D}(O') \to \mathcal{D}'(\Omega')` that extends inputs by zero and restricts
+outputs to {lean}`Ω'`. -/
 theorem kernelOperator_restrictCLM {Ω' : Opens E} {O' : Opens D} {V' : Opens (E × D)}
     (hV : (Ω : Set E) ×ˢ (O : Set D) ⊆ V) (hV' : (Ω' : Set E) ×ˢ (O' : Set D) ⊆ V')
     (hΩ : Ω' ≤ Ω) (hO : O' ≤ O) (hVV' : V' ≤ V) (K : 𝓓'(V, F)) (ψ : 𝓓(O', ℝ)) :
@@ -109,8 +119,8 @@ theorem kernelOperator_restrictCLM {Ω' : Opens E} {O' : Opens D} {V' : Opens (E
   ext p
   simp [prodSMulCLM_apply, hΩ, hO, hVV']
 
-/-- Multiplying a Schwartz kernel by a smooth function `f (x)` of the output variable multiplies the
-outputs of its operator by `f`. -/
+/-- Multiplying a Schwartz kernel by a smooth function $`f(x)` of the output variable multiplies the
+outputs of its operator by {lean}`f`. -/
 @[simp]
 theorem kernelOperator_smulLeftCLM_fst {f : E → ℝ} (hf : ContDiff ℝ (⊤ : ℕ∞) f)
     (hV : (Ω : Set E) ×ˢ (O : Set D) ⊆ V) (K : 𝓓'(V, F)) (ψ : 𝓓(O, ℝ)) :
@@ -122,8 +132,8 @@ theorem kernelOperator_smulLeftCLM_fst {f : E → ℝ} (hf : ContDiff ℝ (⊤ :
   ext p
   simp [hf, hf.comp contDiff_fst, prodSMulCLM_apply, mul_left_comm]
 
-/-- Multiplying a Schwartz kernel by a smooth function `g (y)` of the input variable multiplies the
-inputs of its operator by `g`. -/
+/-- Multiplying a Schwartz kernel by a smooth function $`g(y)` of the input variable multiplies the
+inputs of its operator by {lean}`g`. -/
 @[simp]
 theorem kernelOperator_smulLeftCLM_snd {g : D → ℝ} (hg : ContDiff ℝ (⊤ : ℕ∞) g)
     (hV : (Ω : Set E) ×ˢ (O : Set D) ⊆ V) (K : 𝓓'(V, F)) (ψ : 𝓓(O, ℝ)) :
@@ -139,8 +149,8 @@ theorem kernelOperator_smulLeftCLM_snd {g : D → ℝ} (hg : ContDiff ℝ (⊤ :
 
 section Support
 
-/-- **The support of an output.** The distribution `A_K ψ` is supported in the set of points `x`
-such that `(x, y)` lies in the support of the kernel for some `y` in the support of `ψ`. -/
+/-- *The support of an output.* The distribution $`A_K \psi` is supported in the set of points $`x`
+such that $`(x, y)` lies in the support of the kernel for some $`y` in the support of {lean}`ψ`. -/
 theorem dsupport_kernelOperator_subset (hV : (Ω : Set E) ×ˢ (O : Set D) ⊆ V) (K : 𝓓'(V, F))
     (ψ : 𝓓(O, ℝ)) :
     dsupport (kernelOperator hV K ψ) ⊆ Prod.fst '' (dsupport K ∩ univ ×ˢ tsupport ψ) := by
@@ -158,8 +168,9 @@ theorem dsupport_kernelOperator_subset (hV : (Ω : Set E) ×ˢ (O : Set D) ⊆ V
   exact map_eq_zero_of_disjoint_dsupport K <| subset_compl_iff_disjoint_right.1 <|
     (tsupport_prodSMulCLM_subset φ).trans <| (prod_mono hφ hψv).trans huv
 
-/-- **Compactly supported outputs.** If the part of the support of the kernel lying over the support
-of `ψ` is compact, as it is for a properly supported kernel, then `A_K ψ` has compact support. -/
+/-- *Compactly supported outputs.* If the part of the support of the kernel lying over the support
+of {lean}`ψ` is compact, as it is for a properly supported kernel, then $`A_K \psi` has compact
+support. -/
 theorem isCompact_dsupport_kernelOperator (hV : (Ω : Set E) ×ˢ (O : Set D) ⊆ V) (K : 𝓓'(V, F))
     (ψ : 𝓓(O, ℝ)) (hK : IsCompact (dsupport K ∩ univ ×ˢ tsupport ψ)) :
     IsCompact (dsupport (kernelOperator hV K ψ)) :=
@@ -168,9 +179,10 @@ theorem isCompact_dsupport_kernelOperator (hV : (Ω : Set E) ×ˢ (O : Set D) �
 
 variable [T2Space F]
 
-/-- **Vanishing of a Schwartz kernel on an open rectangle.** For open sets `s ⊆ E` and `t ⊆ D`,
-the kernel `K` on `Ω × O` vanishes on `s × t` exactly when `⟨A_K ψ, φ⟩ = 0` for all test
-functions `φ` supported in `s` and `ψ` supported in `t`. -/
+/-- *Vanishing of a Schwartz kernel on an open rectangle.* For open sets $`s \subseteq E` and
+$`t \subseteq D`, the kernel {lean}`K` on $`\Omega \times O` vanishes on $`s \times t` exactly when
+$`\langle A_K \psi, \varphi\rangle = 0` for all test functions $`\varphi` supported in {lean}`s` and
+$`\psi` supported in {lean}`t`. -/
 theorem isVanishingOn_prod_iff_kernelOperator (hV : (V : Set (E × D)) = (Ω : Set E) ×ˢ (O : Set D))
     {s : Set E} {t : Set D} (hs : IsOpen s) (ht : IsOpen t) (K : 𝓓'(V, F)) :
     IsVanishingOn K (s ×ˢ t) ↔
@@ -201,8 +213,8 @@ theorem isVanishingOn_prod_iff_kernelOperator (hV : (V : Set (E × D)) = (Ω : S
   obtain ⟨χ', rfl⟩ := exists_monoCLM_eq_of_tsupport_subset ℝ hVV' hχV'
   rw [← restrictCLM_apply, hK', zero_apply]
 
-/-- **Output support.** For an open set `s ⊆ E`, the kernel `K` on `Ω × O` vanishes on `s × D`
-exactly when every output `A_K ψ` vanishes on `s`. -/
+/-- *Output support.* For an open set $`s \subseteq E`, the kernel {lean}`K` on $`\Omega \times O`
+vanishes on $`s \times D` exactly when every output $`A_K \psi` vanishes on {lean}`s`. -/
 theorem isVanishingOn_prod_univ_iff_kernelOperator
     (hV : (V : Set (E × D)) = (Ω : Set E) ×ˢ (O : Set D)) {s : Set E} (hs : IsOpen s)
     (K : 𝓓'(V, F)) :
@@ -210,8 +222,9 @@ theorem isVanishingOn_prod_univ_iff_kernelOperator
       ∀ ψ : 𝓓(O, ℝ), IsVanishingOn (kernelOperator hV.symm.subset K ψ) s := by
   simp [isVanishingOn_prod_iff_kernelOperator hV hs isOpen_univ]
 
-/-- **Ignored inputs.** For an open set `t ⊆ D`, the kernel `K` on `Ω × O` vanishes on `E × t`
-exactly when `A_K ψ = 0` for every test function `ψ` supported in `t`. -/
+/-- *Ignored inputs.* For an open set $`t \subseteq D`, the kernel {lean}`K` on $`\Omega \times O`
+vanishes on $`E \times t` exactly when $`A_K \psi = 0` for every test function $`\psi` supported in
+{lean}`t`. -/
 theorem isVanishingOn_univ_prod_iff_kernelOperator_eq_zero
     (hV : (V : Set (E × D)) = (Ω : Set E) ×ˢ (O : Set D)) {t : Set D} (ht : IsOpen t)
     (K : 𝓓'(V, F)) :
@@ -222,8 +235,9 @@ theorem isVanishingOn_univ_prod_iff_kernelOperator_eq_zero
   ext φ
   exact h φ (subset_univ _)
 
-/-- **Output support in a closed set.** For a closed set `C ⊆ E`, every output `A_K ψ` of the kernel
-`K` on `Ω × O` is supported in `C` exactly when `K` vanishes on `(E \ C) × D`. -/
+/-- *Output support in a closed set.* For a closed set $`C \subseteq E`, every output $`A_K \psi` of
+the kernel {lean}`K` on $`\Omega \times O` is supported in {lean}`C` exactly when {lean}`K` vanishes
+on $`(E \setminus C) \times D`. -/
 theorem dsupport_kernelOperator_subset_iff (hV : (V : Set (E × D)) = (Ω : Set E) ×ˢ (O : Set D))
     {C : Set E} (hC : IsClosed C) (K : 𝓓'(V, F)) :
     (∀ ψ : 𝓓(O, ℝ), dsupport (kernelOperator hV.symm.subset K ψ) ⊆ C) ↔
@@ -243,8 +257,8 @@ variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ D] [MeasurableSpace E]
   {μ : Measure E} {ν : Measure D} [SFinite μ] [SFinite ν]
 
 omit [SFinite μ] in
-/-- The output `x ↦ ∫ ψ y • k (x, y) dν(y)` of an integral kernel `k` locally integrable on `V` is
-locally integrable on `Ω`. -/
+/-- The output $`x \mapsto \int \psi(y) \cdot k(x, y) \, d\nu(y)` of an integral kernel {lean}`k`
+locally integrable on {lean}`V` is locally integrable on {lean}`Ω`. -/
 theorem locallyIntegrableOn_integral_smul (hV : (Ω : Set E) ×ˢ (O : Set D) ⊆ V)
     {k : E × D → G} (hk : LocallyIntegrableOn k V (μ.prod ν)) (ψ : 𝓓(O, ℝ)) :
     LocallyIntegrableOn (fun x ↦ ∫ y, ψ y • k (x, y) ∂ν) Ω μ := by
@@ -255,8 +269,9 @@ theorem locallyIntegrableOn_integral_smul (hV : (Ω : Set E) ×ˢ (O : Set D) �
     (fun x hx ↦ ?_) hL.measurableSet
   simp [prodSMulCLM_apply, hθ.self_of_nhdsSet x hx]
 
-/-- **Integral kernels.** A Schwartz kernel given by a function `k`, locally integrable on `V`, is
-the kernel of the integral operator `ψ ↦ (x ↦ ∫ ψ y • k (x, y) dν(y))`. -/
+/-- *Integral kernels.* A Schwartz kernel given by a function {lean}`k`, locally integrable on
+{lean}`V`, is the kernel of the integral operator
+$`\psi \mapsto (x \mapsto \int \psi(y) \cdot k(x, y) \, d\nu(y))`. -/
 @[simp]
 theorem kernelOperator_ofFun (hV : (Ω : Set E) ×ˢ (O : Set D) ⊆ V) {k : E × D → G}
     (hk : LocallyIntegrableOn k V (μ.prod ν)) (ψ : 𝓓(O, ℝ)) :

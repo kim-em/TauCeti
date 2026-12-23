@@ -12,6 +12,8 @@ public import Mathlib.Basic.Finite.Sum
 public import Mathlib.Basic.Finite.Prod
 import Mathlib.Tactic.Linarith
 
+set_option doc.verso true
+
 /-!
 # One-parameter projections of convex polyhedra
 
@@ -24,10 +26,13 @@ properties of its rows can be checked directly.
 As an application, adding a negative ray to a convex polyhedron preserves
 polyhedrality without any transversality or boundedness assumption.
 
-Adapted from `Mei/Analysis/Convex/Polyhedron/Projection.lean` in
+Adapted from [Mei/Analysis/Convex/Polyhedron/Projection.lean][Projection] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`a79c57178cc83666fc244ca6e6eeaa722e9b8bc7`, released under Apache 2.0.
+[a79c57178cc83666fc244ca6e6eeaa722e9b8bc7][Mei-a79c571], released under Apache 2.0.
 Original copyright (c) 2026 Mei contributors; original author: Codex.
+
+[Projection]: https://github.com/yuma-mizuno-lean/Mei/blob/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7/Mei/Analysis/Convex/Polyhedron/Projection.lean
+[Mei-a79c571]: https://github.com/yuma-mizuno-lean/Mei/tree/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7
 -/
 
 public section
@@ -42,8 +47,8 @@ abbrev NonnegElimIndex {ι : Type*} (a : ι → ℝ) :=
 
 variable {V ι : Type*} [AddCommGroup V] [Module ℝ V] [TopologicalSpace V]
 
-/-- The explicit continuous affine rows obtained by eliminating `t ≥ 0` from
-`g i y + a i * t ≤ 0`. Pair rows use only multiplication and subtraction. -/
+/-- The explicit continuous affine rows obtained by eliminating $`t \ge 0` from
+$`g(i, y) + a(i) \cdot t \le 0`. Pair rows use only multiplication and subtraction. -/
 def nonnegElimFamily (g : ι → (V →ᴬ[ℝ] ℝ)) (a : ι → ℝ) :
     NonnegElimIndex a → (V →ᴬ[ℝ] ℝ)
   | .inl i => g i.val
@@ -125,7 +130,7 @@ theorem isConvexPolyhedron_setOf_exists_nonneg_affine_le [Finite ι]
   exact TauCeti.isConvexPolyhedron_setOf_forall _
 
 /-- The resultant presentation for adding a negative ray to a finite family of
-closed affine halfspaces. The parameter slopes are the linear parts evaluated at `n`. -/
+closed affine halfspaces. The parameter slopes are the linear parts evaluated at {lean}`n`. -/
 theorem setOf_exists_nonneg_add_smul_forall_le_eq [Finite ι]
     (g : ι → (V →ᴬ[ℝ] ℝ)) (n : V) :
     {y : V | ∃ t : ℝ, 0 ≤ t ∧ ∀ i, g i (y + t • n) ≤ 0} =

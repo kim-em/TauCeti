@@ -7,18 +7,19 @@ module
 
 public import TauCeti.Analysis.Distribution.Mass.Normal
 
+set_option doc.verso true
+
 /-!
 # Real normal flat mass in an open subset of a normed space
 
-`ContinuousLinearMap.normalFlatMass T` is the infimum of `M(R) + M(S)` over real
-normal decompositions `T = R + ∂S`. The fillings live in the same open set as `T`;
-no compact-support constraint is imposed. This is not an integral-decomposition
-flat mass. It is finite precisely on normal currents, and its completion is not
-constructed here.
+{forward}`ContinuousLinearMap.normalFlatMass` applied to $`T` is the infimum of $`M(R) + M(S)` over
+real normal decompositions $`T = R + \partial S`. The fillings live in the same open set as $`T`; no
+compact-support constraint is imposed. This is not an integral-decomposition flat mass. It is finite
+precisely on normal currents, and its completion is not constructed here.
 
 We prove nondegeneracy, the triangle inequality, real homogeneity, contraction
 under boundary and open restriction, and the test-form estimate with the maximum
-of the sup norms of `ω` and `dω`. These estimates allow flat approximation to be
+of the sup norms of $`\omega` and $`d\omega`. These estimates allow flat approximation to be
 compared with evaluation on smooth tests. Everything uses the existing continuous
 real-linear dual of native test forms, without introducing a second current carrier.
 The pointwise form norm is the native alternating operator norm, hence the comass
@@ -26,8 +27,8 @@ in an inner-product space.
 
 ## References
 
-* H. Federer, *Geometric Measure Theory*, §4.1.12 (the real flat norm).
-* L. Simon, *Introduction to Geometric Measure Theory*, Chapter 6, §2.
+* H. Federer, _Geometric Measure Theory_, §4.1.12 (the real flat norm).
+* L. Simon, _Introduction to Geometric Measure Theory_, Chapter 6, §2.
 -/
 
 public section
@@ -42,7 +43,7 @@ namespace ContinuousLinearMap
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {Ω : Opens E} {k : ℕ}
 
-/-- Extended real flat mass using normal residuals and normal fillings in `Ω`.
+/-- Extended real flat mass using normal residuals and normal fillings in {lean}`Ω`.
 There is no compact-support or integrality constraint on the decomposition. -/
 def normalFlatMass (T : 𝓓(Ω, E [⋀^Fin k]→L[ℝ] ℝ) →L[ℝ] ℝ) : ℝ≥0∞ :=
   ⨅ (S : 𝓓(Ω, E [⋀^Fin (k + 1)]→L[ℝ] ℝ) →L[ℝ] ℝ)
@@ -68,8 +69,9 @@ theorem normalFlatMass_le_of_eq_add_comp_extDerivCLM
   exact iInf_le_of_le S (iInf_le_of_le hS (iInf_le_of_le (hres ▸ hR)
     (by rw [hres])))
 
-/-- A decomposition `T = R + ∂S` of a normal current into currents of finite mass bounds its flat
-mass. Both terms are then normal: `∂S = T - R`, and `∂R = ∂T` since `∂∂S = 0`. -/
+/-- A decomposition $`T = R + \partial S` of a normal current into currents of finite mass bounds
+its flat mass. Both terms are then normal: $`\partial S = T - R`, and $`\partial R = \partial T`
+since $`\partial\partial S = 0`. -/
 theorem normalFlatMass_le_of_eq_add_comp_extDerivCLM_of_mass_ne_top (hT : IsNormal T)
     {R : 𝓓(Ω, E [⋀^Fin k]→L[ℝ] ℝ) →L[ℝ] ℝ}
     {S : 𝓓(Ω, E [⋀^Fin (k + 1)]→L[ℝ] ℝ) →L[ℝ] ℝ}

@@ -8,31 +8,39 @@ module
 public import TauCeti.Analysis.Convex.Sequence.SlopeData.Compressed
 public import Mathlib.Data.PNat.Basic
 import Mathlib.Algebra.BigOperators.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Raw finite slope data
 
-`TauCeti.RawFiniteSlopeData` stores an anchor and nondecreasing positive-length segments.
-Its `heights` and `normalize` use `TauCeti.FiniteSlopeData` and its compression.
-`TauCeti.FiniteCompressedSlopeData.toRaw` lists the supported slopes in order.
+{forward}`TauCeti.RawFiniteSlopeData` stores an anchor and nondecreasing positive-length segments.
+Its {forward (full := TauCeti.RawFiniteSlopeData.heights)}`heights` and
+{forward (full := TauCeti.RawFiniteSlopeData.normalize)}`normalize` use
+{name}`TauCeti.FiniteSlopeData` and its compression.
+{forward}`TauCeti.FiniteCompressedSlopeData.toRaw` lists the supported slopes in order.
 
 ## References
 
-* [Mathlib PR 38050](https://github.com/leanprover-community/mathlib4/pull/38050) is the source
-  of the segment-record design (revision `f4871d51724c51679899f8ca34bddde1f7006183`).
+* [Mathlib PR 38050](https://github.com/leanprover-community/mathlib4/pull/38050) is the source of
+  the segment-record design (revision [f4871d51724c51679899f8ca34bddde1f7006183][mathlib4-f4871d5]).
+
+[mathlib4-f4871d5]: https://github.com/leanprover-community/mathlib4/tree/f4871d51724c51679899f8ca34bddde1f7006183
 -/
 
 public section
 
 namespace TauCeti
 
-/-- An anchored list of positive-length segments with nondecreasing slopes.
-An empty `segments` list presents a singleton at the anchor. -/
+/-- An anchored list of positive-length segments with nondecreasing slopes. An empty
+{forward (full := TauCeti.RawFiniteSlopeData.segments)}`segments` list presents a singleton at the
+anchor. -/
 @[ext]
 structure RawFiniteSlopeData (Γ : Type*) [Preorder Γ] where
   /-- The first abscissa. -/
   start : ℕ
-  /-- The height at `start`. -/
+  /-- The height at {name (full := TauCeti.RawFiniteSlopeData.start)}`start`. -/
   initialHeight : Γ
   /-- The segments from left to right, each given by its slope and positive length. -/
   segments : List (Γ × ℕ+)
@@ -47,7 +55,7 @@ variable {Γ : Type*} [Preorder Γ] (d : RawFiniteSlopeData Γ)
 /-- The list of unit slopes, repeating each segment slope by its horizontal length. -/
 def unitSlopes : List Γ := d.segments.flatMap fun s ↦ List.replicate (s.2 : ℕ) s.1
 
-/-- The expansion rule for `unitSlopes` in terms of the raw segments and their lengths. -/
+/-- The expansion rule for {name}`unitSlopes` in terms of the raw segments and their lengths. -/
 theorem unitSlopes_eq_flatMap :
     d.unitSlopes = d.segments.flatMap (fun s ↦ List.replicate (s.2 : ℕ) s.1) := (rfl)
 
@@ -71,20 +79,20 @@ def toFiniteSlopeData : FiniteSlopeData Γ where
   slope := d.unitSlopes.get
   monotone _ _ hij := d.pairwise_unitSlopes.rel_get_of_le hij
 
-/-- The projection rule for `start` after converting raw data to `FiniteSlopeData`. -/
+/-- The projection rule for {name}`start` after converting raw data to {name}`FiniteSlopeData`. -/
 @[simp]
 theorem toFiniteSlopeData_start : d.toFiniteSlopeData.start = d.start := (rfl)
 
-/-- Unit expansion keeps the anchor height `initialHeight`. -/
+/-- Unit expansion keeps the anchor height {name}`initialHeight`. -/
 @[simp]
 theorem toFiniteSlopeData_initialHeight :
     d.toFiniteSlopeData.initialHeight = d.initialHeight := (rfl)
 
-/-- The projection rule for the length of the unit expansion, in terms of `unitSlopes`. -/
+/-- The projection rule for the length of the unit expansion, in terms of {name}`unitSlopes`. -/
 @[simp]
 theorem toFiniteSlopeData_length : d.toFiniteSlopeData.length = d.unitSlopes.length := (rfl)
 
-/-- Unit expansion reads the slope at the corresponding index of `unitSlopes`. -/
+/-- Unit expansion reads the slope at the corresponding index of {name}`unitSlopes`. -/
 @[simp]
 theorem toFiniteSlopeData_slope (i : Fin d.toFiniteSlopeData.length) :
     d.toFiniteSlopeData.slope i = d.unitSlopes.get (Fin.cast d.toFiniteSlopeData_length i) := (rfl)
@@ -101,7 +109,8 @@ theorem sum_unitSlopes [AddMonoid Γ] :
   simp only [unitSlopes_eq_flatMap, List.flatMap_def, List.sum_flatten, List.map_map,
     Function.comp_def, List.sum_replicate]
 
-/-- The anchor height plus cumulative unit-slope sums on the finite domain, and `⊤` outside it. -/
+/-- The anchor height plus cumulative unit-slope sums on the finite domain, and
+{lean}`(⊤ : WithTop Γ)` outside it. -/
 def heights [AddCommMonoid Γ] : ℕ → WithTop Γ := d.toFiniteSlopeData.heights
 
 /-- Unit expansion represents the same height function as the raw data. -/
@@ -109,7 +118,8 @@ def heights [AddCommMonoid Γ] : ℕ → WithTop Γ := d.toFiniteSlopeData.heigh
 theorem toFiniteSlopeData_heights [AddCommMonoid Γ] :
     d.toFiniteSlopeData.heights = d.heights := (rfl)
 
-/-- On the domain, `heights` adds the corresponding prefix sum of unit slopes to the anchor. -/
+/-- On the domain, {name}`heights` adds the corresponding prefix sum of unit slopes to the anchor.
+-/
 theorem heights_def [AddCommMonoid Γ] (n : ℕ) :
     d.heights n = if d.start ≤ n ∧ n ≤ d.start + d.unitSlopes.length then
       ↑(d.initialHeight + prefixSum (n - d.start) d.unitSlopes.get) else ⊤ := by
@@ -141,16 +151,17 @@ variable [DecidableEq Γ]
 /-- Collect the total horizontal length of each slope, keeping the anchor. -/
 noncomputable def normalize : FiniteCompressedSlopeData Γ := d.toFiniteSlopeData.compress
 
-/-- Normalization keeps the first abscissa `start`. -/
+/-- Normalization keeps the first abscissa {name}`start`. -/
 @[simp]
 theorem normalize_start : d.normalize.start = d.start := d.toFiniteSlopeData.compress_start
 
-/-- Normalization keeps the anchor height `initialHeight`. -/
+/-- Normalization keeps the anchor height {name}`initialHeight`. -/
 @[simp]
 theorem normalize_initialHeight : d.normalize.initialHeight = d.initialHeight :=
   d.toFiniteSlopeData.compress_initialHeight
 
-/-- The normalized length at `m` is the sum of the lengths of raw segments with slope `m`. -/
+/-- The normalized length at {lean}`m` is the sum of the lengths of raw segments with slope
+{lean}`m`. -/
 @[simp]
 theorem normalize_lengths (m : Γ) :
     d.normalize.lengths m = (d.segments.map fun s ↦ if s.1 = m then (s.2 : ℕ) else 0).sum := by
@@ -164,7 +175,8 @@ end Preorder
 
 variable {Γ : Type*} [LinearOrder Γ]
 
-/-- Normalization preserves the entire `heights` sequence, including outside the finite domain. -/
+/-- Normalization preserves the entire {name}`heights` sequence, including outside the finite
+domain. -/
 @[simp]
 theorem heights_normalize [AddCommMonoid Γ] (d : RawFiniteSlopeData Γ) :
     d.normalize.heights = d.heights := by
@@ -188,7 +200,8 @@ noncomputable def toRaw : RawFiniteSlopeData Γ where
   segments := List.ofFn fun i ↦ (c.segmentSlope i, c.segmentLength i)
   sorted := List.pairwise_ofFn.mpr fun _ _ hij ↦ c.strictMono_segmentSlope.monotone hij.le
 
-/-- The projection rule for `toRaw.segments` in terms of the compressed support enumeration. -/
+/-- The projection rule for {lean}`c.toRaw.segments` in terms of the compressed support enumeration.
+-/
 @[simp]
 theorem toRaw_segments :
     c.toRaw.segments = List.ofFn fun i ↦ (c.segmentSlope i, c.segmentLength i) := (rfl)

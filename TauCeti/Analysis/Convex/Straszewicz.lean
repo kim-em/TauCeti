@@ -9,33 +9,37 @@ public import Mathlib.Analysis.Convex.Exposed
 public import Mathlib.Analysis.InnerProductSpace.Dual
 import Mathlib.Analysis.LocallyConvex.Separation
 import TauCeti.Analysis.Convex.KreinMilman
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Straszewicz's theorem
 
-In a real Hilbert space, a point of a set `A` at maximal distance from some point `x` is an
-exposed point of `A`: the functional `⟪ξ - x, ·⟫` attains its maximum on `A` only at `ξ`. Pushing
-the centre `x` to infinity in a direction `v`, the farthest points of a compact set `K` come
-arbitrarily close to maximizing `⟪v, ·⟫` on `K`. Separating a point of `K` from the closed convex
-hull of the exposed points therefore gives a contradiction: every point of a compact set lies in
-the closed convex hull of its exposed points. With Milman's converse to the Krein–Milman theorem
-(`TauCeti.extremePoints_closure_convexHull_subset_closure`) this gives Straszewicz's theorem: every
-extreme point of a compact convex set is a limit of exposed points.
+In a real Hilbert space, a point of a set $`A` at maximal distance from some point $`x` is an
+exposed point of $`A`: the functional $`\langle \xi - x, \cdot \rangle` attains its maximum on $`A`
+only at $`\xi`. Pushing the centre $`x` to infinity in a direction $`v`, the farthest points of a
+compact set $`K` come arbitrarily close to maximizing $`\langle v, \cdot \rangle` on $`K`.
+Separating a point of $`K` from the closed convex hull of the exposed points therefore gives a
+contradiction: every point of a compact set lies in the closed convex hull of its exposed points.
+With Milman's converse to the Krein–Milman theorem
+({name}`TauCeti.extremePoints_closure_convexHull_subset_closure`) this gives Straszewicz's theorem:
+every extreme point of a compact convex set is a limit of exposed points.
 
 ## Main statements
 
-* `TauCeti.mem_exposedPoints_of_isMaxOn_dist` — farthest points are exposed points;
-* `TauCeti.subset_closure_convexHull_exposedPoints` — a compact set lies in the closed convex hull
-  of its exposed points;
-* `TauCeti.extremePoints_subset_closure_exposedPoints` — **Straszewicz's theorem**;
-* `TauCeti.exposedPoints_nonempty_of_isBounded_inter` — a closed convex set with a bounded cap
-  `{y | -1 ≤ ⟪e₀, y - x₀⟫}` has an exposed point.
+* {forward}`TauCeti.mem_exposedPoints_of_isMaxOn_dist` — farthest points are exposed points;
+* {forward}`TauCeti.subset_closure_convexHull_exposedPoints` — a compact set lies in the closed
+  convex hull of its exposed points;
+* {forward}`TauCeti.extremePoints_subset_closure_exposedPoints` — *Straszewicz's theorem*;
+* {forward}`TauCeti.exposedPoints_nonempty_of_isBounded_inter` — a closed convex set with a bounded
+  cap $`\{y \mid -1 \le \langle e_0, y - x_0 \rangle\}` has an exposed point.
 
 ## References
 
-* S. Straszewicz, *Über exponierte Punkte abgeschlossener Punktmengen*, Fund. Math. 24 (1935),
+* S. Straszewicz, _Über exponierte Punkte abgeschlossener Punktmengen_, Fund. Math. 24 (1935),
   139–143.
-* R. T. Rockafellar, *Convex Analysis*, Princeton University Press, 1970, Theorem 18.6.
+* R. T. Rockafellar, _Convex Analysis_, Princeton University Press, 1970, Theorem 18.6.
 -/
 
 public section
@@ -53,8 +57,9 @@ private lemma norm_sub_sq_le_of_isMaxOn_dist {A : Set E} {c ξ y : E}
 
 variable [InnerProductSpace ℝ E]
 
-/-- **Farthest points are exposed.** A point `ξ` of a set `A` at maximal distance from a point `x`
-is an exposed point of `A`, exposed by the functional `⟪ξ - x, ·⟫`. -/
+/-- *Farthest points are exposed.* A point {lean}`ξ` of a set {lean}`A` at maximal distance from a
+point {lean}`x` is an exposed point of {lean}`A`, exposed by the functional
+$`\langle \xi - x, \cdot \rangle`. -/
 theorem mem_exposedPoints_of_isMaxOn_dist {A : Set E} {x ξ : E} (hξ : ξ ∈ A)
     (hmax : IsMaxOn (fun y => dist y x) A ξ) : ξ ∈ A.exposedPoints ℝ := by
   refine ⟨hξ, innerSL ℝ (ξ - x), fun y hy => ?_⟩
@@ -96,7 +101,7 @@ theorem subset_closure_convexHull_exposedPoints {K : Set E} (hK : IsCompact K) :
   have hD2 : ‖ξ - x‖ ^ 2 ≤ D ^ 2 := by gcongr
   nlinarith
 
-/-- **Straszewicz's theorem.** In a real Hilbert space, every extreme point of a compact convex set
+/-- *Straszewicz's theorem.* In a real Hilbert space, every extreme point of a compact convex set
 is a limit of exposed points. -/
 theorem extremePoints_subset_closure_exposedPoints {K : Set E} (hK : IsCompact K)
     (hKc : Convex ℝ K) : K.extremePoints ℝ ⊆ closure (K.exposedPoints ℝ) := by
@@ -108,8 +113,9 @@ theorem extremePoints_subset_closure_exposedPoints {K : Set E} (hK : IsCompact K
   rwa [heq] at h
 
 omit [CompleteSpace E] in
-/-- Let `Γ` be a closed convex set in a proper real inner product space and `x₀ ∈ Γ`. If the cap
-`{y ∈ Γ | -1 ≤ ⟪e₀, y - x₀⟫}` is bounded for some `e₀`, then `Γ` has an exposed point. -/
+/-- Let {lean}`Γ` be a closed convex set in a proper real inner product space and $`x_0 \in \Gamma`.
+If the cap {lean}`{y ∈ Γ | -1 ≤ ⟪e₀, y - x₀⟫}` is bounded for some {lean}`e₀`, then {lean}`Γ` has an
+exposed point. -/
 theorem exposedPoints_nonempty_of_isBounded_inter [ProperSpace E] {Γ : Set E}
     (hΓc : Convex ℝ Γ) (hΓcl : IsClosed Γ) {x₀ e₀ : E} (hx₀ : x₀ ∈ Γ)
     (hcap : Bornology.IsBounded (Γ ∩ {y | -1 ≤ ⟪e₀, y - x₀⟫})) :

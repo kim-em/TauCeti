@@ -15,65 +15,72 @@ import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import TauCeti.Analysis.Distribution.TestFunction.PartitionOfUnity
 import TauCeti.MeasureTheory.Integral.Bochner.Regular
 import TauCeti.Topology.MetricSpace.Thickening
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pointwise bounds on a density from its pairings with test vector fields
 
-Let `Ω` be an open set of a finite-dimensional real normed space `E`, let `ρ` be a measure on
-`Ω` and let `h : Ω → F` be locally integrable, with values in a separable real inner product
-space `F`. If every pairing of `h` with a test vector field `φ ∈ 𝓓(Ω, F)` of norm at most one
-supported in an open set `U` is bounded by the integral of a fixed weight `k` over `U`,
+Let $`\Omega` be an open set of a finite-dimensional real normed space $`E`, let $`\rho` be a
+measure on $`\Omega` and let $`h : \Omega \to F` be locally integrable, with values in a separable
+real inner product space $`F`. If every pairing of $`h` with a test vector field
+$`\varphi \in \mathcal{D}(\Omega, F)` of norm at most one supported in an open set $`U` is bounded
+by the integral of a fixed weight $`k` over $`U`,
 
-`|∫ ⟪φ x, h x⟫ ∂ρ| ≤ ∫⁻ x in U, k x ∂ρ`,
+$`\left|\int \langle \varphi(x), h(x) \rangle \, d\rho\right| \le \int^{-}_{x \in U} k(x) \, d\rho`,
 
-then `‖h x‖ ≤ k x` for `ρ`-almost every `x`
-(`TauCeti.ae_enorm_le_of_forall_enorm_integral_inner_le`). For `k = 0` this is the fundamental
-lemma of the calculus of variations on `Ω`. With `k` the density of a second measure `ν` with
-respect to `ρ`, it says that a functional bounded on test vector fields by `ν` is represented
-against `ρ` by a density pointwise dominated by that of `ν`. This is how a measure-valued
-derivative is shown to be absolutely continuous with respect to its variation, with a density of
-norm at most one.
+then $`\|h x\| \le k x` for $`\rho`-almost every $`x`
+({forward}`TauCeti.ae_enorm_le_of_forall_enorm_integral_inner_le`). For $`k = 0` this is the
+fundamental lemma of the calculus of variations on $`\Omega`. With $`k` the density of a second
+measure $`\nu` with respect to $`\rho`, it says that a functional bounded on test vector fields by
+$`\nu` is represented against $`\rho` by a density pointwise dominated by that of $`\nu`. This is
+how a measure-valued derivative is shown to be absolutely continuous with respect to its variation,
+with a density of norm at most one.
 
-The proof first tests against smooth cutoffs equal to one on a compact set `K` and supported in
-shrinking neighbourhoods of `K`, which gives `|∫_K h| ≤ ∫⁻_K k`. Inner regularity
-(`TauCeti.enorm_setIntegral_le_of_forall_isClosed_subset`) extends this to measurable subsets of a
-compact set, and the scalar case follows by comparing set integrals.
+The proof first tests against smooth cutoffs equal to one on a compact set $`K` and supported in
+shrinking neighbourhoods of $`K`, which gives $`\left|\int_K h\right| \le \int^{-}_K k`. Inner
+regularity ({name}`TauCeti.enorm_setIntegral_le_of_forall_isClosed_subset`) extends this to
+measurable subsets of a compact set, and the scalar case follows by comparing set integrals.
 
-The vector case is proved more generally for a density `h : Ω → StrongDual ℝ F` with values in the
-normed dual of a separable real normed space, paired with test vector fields by evaluation,
-`x ↦ h x (φ x)`, and bounded in the dual norm: it tests the scalar components `x ↦ h x w` for `w`
-in a countable dense subset of `F`. This is the form needed for currents, whose densities with
-respect to their mass measures take values in the dual of the space of forms with its comass norm.
-The inner product statement is its special case through `innerSL`.
+The vector case is proved more generally for a density
+$`h : \Omega \to \operatorname{StrongDual}(\mathbb{R}, F)` with values in the normed dual of a
+separable real normed space, paired with test vector fields by evaluation,
+$`x \mapsto h(x)(\varphi(x))`, and bounded in the dual norm: it tests the scalar components
+$`x \mapsto h x w` for $`w` in a countable dense subset of $`F`. This is the form needed for
+currents, whose densities with respect to their mass measures take values in the dual of the space
+of forms with its comass norm. The inner product statement is its special case through
+{name}`innerSL`.
 
-The same scalar argument, with `k` the positive part of `h`, shows that a scalar density whose
+The same scalar argument, with $`k` the positive part of $`h`, shows that a scalar density whose
 pairings with nonnegative test functions are nonnegative is itself nonnegative almost everywhere
-(`TauCeti.ae_nonneg_of_forall_integral_mul_nonneg`).
+({forward}`TauCeti.ae_nonneg_of_forall_integral_mul_nonneg`).
 
-For a density continuous on an open set `U` of a finite-dimensional space, against a measure
-that is finite on compact sets and positive on nonempty open sets, the conclusion holds at every
-point of `U`, and squares of test functions suffice: if `0 ≤ ∫ ψ ^ 2 • h` for every smooth
-compactly supported real `ψ` supported in `U`, then `0 ≤ h` on `U`
-(`TauCeti.nonneg_of_forall_integral_sq_smul_nonneg`). The values may
-be complex, with the conclusion that `h` is real and nonnegative. This is the form in which the
-positivity of an operator, tested on functions localized near a point, is read off pointwise.
+For a density continuous on an open set $`U` of a finite-dimensional space, against a measure that
+is finite on compact sets and positive on nonempty open sets, the conclusion holds at every point of
+$`U`, and squares of test functions suffice: if $`0 \le \int \psi^2 \cdot h` for every smooth
+compactly supported real $`\psi` supported in $`U`, then $`0 \le h` on $`U`
+({forward}`TauCeti.nonneg_of_forall_integral_sq_smul_nonneg`). The values may be complex, with the
+conclusion that $`h` is real and nonnegative. This is the form in which the positivity of an
+operator, tested on functions localized near a point, is read off pointwise.
 
 ## Main declarations
 
-* `TauCeti.ae_enorm_le_of_forall_enorm_integral_apply_le`: the pointwise bound `‖h‖ ≤ k` in the
-  dual norm.
-* `TauCeti.ae_enorm_le_of_forall_enorm_integral_inner_le`: the pointwise bound `‖h‖ ≤ k` for an
-  inner product space.
-* `TauCeti.ae_eq_zero_of_forall_integral_inner_eq_zero`: a vector field whose pairings with all
-  test vector fields vanish is zero almost everywhere.
-* `TauCeti.ae_nonneg_of_forall_integral_mul_nonneg`: nonnegativity from nonnegative pairings.
-* `TauCeti.nonneg_of_forall_integral_sq_smul_nonneg`: pointwise nonnegativity of a real or
+* {forward}`TauCeti.ae_enorm_le_of_forall_enorm_integral_apply_le`: the pointwise bound
+  $`\|h\| \le k` in the dual norm.
+* {forward}`TauCeti.ae_enorm_le_of_forall_enorm_integral_inner_le`: the pointwise bound
+  $`\|h\| \le k` for an inner product space.
+* {forward}`TauCeti.ae_eq_zero_of_forall_integral_inner_eq_zero`: a vector field whose pairings with
+  all test vector fields vanish is zero almost everywhere.
+* {forward}`TauCeti.ae_nonneg_of_forall_integral_mul_nonneg`: nonnegativity from nonnegative
+  pairings.
+* {forward}`TauCeti.nonneg_of_forall_integral_sq_smul_nonneg`: pointwise nonnegativity of a real or
   complex density continuous on an open set from nonnegative pairings with squares of test
   functions supported there.
 
 ## References
 
-* L. C. Evans, R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, revised edition,
+* L. C. Evans, R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, revised edition,
   §1.8 (the representation of functionals bounded on compactly supported vector fields).
 -/
 
@@ -89,9 +96,9 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {Ω : Opens E} {ρ : Measure Ω} {k : Ω → ℝ≥0∞} {h : Ω → ℝ}
 
-/-- The pairings of `h` with cutoffs `ψ n` supported in shrinking neighbourhoods `W n ⊆ L` of a
-compact set `K`, equal to one on `K`, converge to the integral of `h` over `K`, by dominated
-convergence. -/
+/-- The pairings of {lean}`h` with cutoffs $`\psi n` supported in shrinking neighbourhoods
+$`W n \subseteq L` of a compact set {lean}`K`, equal to one on {lean}`K`, converge to the integral
+of {lean}`h` over {lean}`K`, by dominated convergence. -/
 private theorem tendsto_integral_testFunction_mul {K L : Set Ω} {W : ℕ → Set Ω}
     {ψ : ℕ → 𝓓(Ω, ℝ)} (hh : LocallyIntegrable h ρ) (hK : IsCompact K) (hL : IsCompact L)
     (hWL : ∀ n, W n ⊆ L) (hWanti : Antitone W) (hWK : ⋂ n, W n = K)
@@ -116,8 +123,8 @@ private theorem tendsto_integral_testFunction_mul {K L : Set Ω} {W : ℕ → Se
       exact tendsto_const_nhds.congr' <| eventually_atTop.2
         ⟨n, fun m hm => by simp [hψ_zero m x fun h => hn (hWanti hm h)]⟩
 
-/-- The bound on pairings with nonnegative test functions bounds the integral of `h` over every
-compact set. -/
+/-- The bound on pairings with nonnegative test functions bounds the integral of {lean}`h` over
+every compact set. -/
 private theorem enorm_setIntegral_isCompact_le (hh : LocallyIntegrable h ρ)
     (hk : ∀ K, IsCompact K → ∫⁻ x in K, k x ∂ρ ≠ ∞)
     (H : ∀ ψ : 𝓓(Ω, ℝ), (∀ x, 0 ≤ ψ x) → (∀ x, ψ x ≤ 1) → ∀ W : Set Ω, IsOpen W →
@@ -153,7 +160,7 @@ private theorem enorm_setIntegral_isCompact_le (hh : LocallyIntegrable h ρ)
   exact le_of_tendsto_of_tendsto' ((continuous_eNorm.tendsto _).comp hlim) hlimk
     fun n => H _ (hψ0 n) (hψ1 n) _ (hWo n) (hψW n)
 
-/-- The scalar case: a bound on pairings with nonnegative test functions bounds `|h|`. -/
+/-- The scalar case: a bound on pairings with nonnegative test functions bounds $`|h|`. -/
 private theorem ae_enorm_le_of_forall_nonneg (hh : LocallyIntegrable h ρ) (hkm : Measurable k)
     (hk : ∀ K, IsCompact K → ∫⁻ x in K, k x ∂ρ ≠ ∞)
     (H : ∀ ψ : 𝓓(Ω, ℝ), (∀ x, 0 ≤ ψ x) → (∀ x, ψ x ≤ 1) → ∀ W : Set Ω, IsOpen W →
@@ -197,9 +204,10 @@ private theorem ae_enorm_le_of_forall_nonneg (hh : LocallyIntegrable h ρ) (hkm 
   · simp only [Pi.sub_apply, Pi.zero_apply] at h₁
     linarith
 
-/-- **A density with nonnegative pairings is nonnegative.** If `h : Ω → ℝ` is locally integrable
-for a measure `ρ` on `Ω` and `0 ≤ ∫ ψ x * h x ∂ρ` for every nonnegative test function `ψ` on `Ω`,
-then `0 ≤ h x` for `ρ`-almost every `x`. -/
+/-- *A density with nonnegative pairings is nonnegative.* If $`h : \Omega \to \mathbb{R}` is locally
+integrable for a measure {lean}`ρ` on {lean}`Ω` and $`0 \le \int \psi(x) h(x) \, d\rho` for every
+nonnegative test function $`\psi` on {lean}`Ω`, then $`0 \le h x` for {lean}`ρ`-almost every $`x`.
+-/
 theorem ae_nonneg_of_forall_integral_mul_nonneg (hh : LocallyIntegrable h ρ)
     (H : ∀ ψ : 𝓓(Ω, ℝ), (∀ x, 0 ≤ ψ x) → 0 ≤ ∫ x, ψ x * h x ∂ρ) :
     ∀ᵐ x ∂ρ, 0 ≤ h x := by
@@ -247,8 +255,8 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [SeparableSpace 
 
 omit [SeparableSpace F] in
 /-- The components of a dual-valued density bounded on test vector fields are bounded: under the
-hypotheses of `ae_enorm_le_of_forall_enorm_integral_apply_le`, `‖h x w‖ ≤ ‖w‖ k x` for almost every
-`x`, for each fixed `w`. -/
+hypotheses of {forward}`ae_enorm_le_of_forall_enorm_integral_apply_le`, $`\|h x w\| \le \|w\| k x`
+for almost every $`x`, for each fixed {lean}`w`. -/
 private theorem ae_enorm_apply_le_of_forall_enorm_integral_apply_le {h : Ω → StrongDual ℝ F}
     (hh : LocallyIntegrable h ρ) (hkm : Measurable k)
     (hk : ∀ K, IsCompact K → ∫⁻ x in K, k x ∂ρ ≠ ∞)
@@ -291,12 +299,13 @@ private theorem ae_enorm_apply_le_of_forall_enorm_integral_apply_le {h : Ω → 
         rw [← mul_assoc, ENNReal.mul_inv_cancel (by simpa using hw0) eNorm_ne_top, one_mul]
     _ ≤ ‖w‖ₑ * ∫⁻ x in W, k x ∂ρ := by gcongr
 
-/-- **A dual-valued density bounded on test vector fields is pointwise bounded.** Let
-`h : Ω → StrongDual ℝ F` be locally integrable for a measure `ρ` on `Ω`, and let `k` be a measurable
-weight with finite integral over every compact subset of `Ω`. If for every open `U ⊆ Ω` and every
-test vector field `φ` supported in `U` with `‖φ x‖ ≤ 1` we have
-`|∫ h x (φ x) ∂ρ| ≤ ∫⁻ x in U, k x ∂ρ`, then the dual norm satisfies `‖h x‖ ≤ k x` for
-`ρ`-almost every `x`. -/
+/-- *A dual-valued density bounded on test vector fields is pointwise bounded.* Let
+{lean}`h : Ω → StrongDual ℝ F` be locally integrable for a measure {lean}`ρ` on {lean}`Ω`, and let
+{lean}`k` be a measurable weight with finite integral over every compact subset of {lean}`Ω`. If for
+every open $`U \subseteq \Omega` and every test vector field $`\varphi` supported in $`U` with
+$`\|\varphi x\| \le 1` we have
+$`\left|\int h(x)(\varphi(x)) \, d\rho\right| \le \int^{-}_{x \in U} k(x) \, d\rho`, then the dual
+norm satisfies $`\|h x\| \le k x` for {lean}`ρ`-almost every $`x`. -/
 theorem ae_enorm_le_of_forall_enorm_integral_apply_le {h : Ω → StrongDual ℝ F}
     (hh : LocallyIntegrable h ρ) (hkm : Measurable k)
     (hk : ∀ K, IsCompact K → ∫⁻ x in K, k x ∂ρ ≠ ∞)
@@ -327,11 +336,13 @@ section Inner
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [SeparableSpace F]
 
-/-- **A density bounded on test vector fields is pointwise bounded.** Let `h : Ω → F` be locally
-integrable for a measure `ρ` on `Ω`, with values in a separable real inner product space `F`, and
-let `k` be a measurable weight with finite integral over every compact subset of `Ω`. If for every
-open `U ⊆ Ω` and every test vector field `φ` supported in `U` with `‖φ x‖ ≤ 1` we have
-`|∫ ⟪φ x, h x⟫ ∂ρ| ≤ ∫⁻ x in U, k x ∂ρ`, then `‖h x‖ ≤ k x` for `ρ`-almost every `x`. -/
+/-- *A density bounded on test vector fields is pointwise bounded.* Let $`h : \Omega \to F` be
+locally integrable for a measure {lean}`ρ` on {lean}`Ω`, with values in a separable real inner
+product space {lean}`F`, and let {lean}`k` be a measurable weight with finite integral over every
+compact subset of {lean}`Ω`. If for every open $`U \subseteq \Omega` and every test vector field
+$`\varphi` supported in $`U` with $`\|\varphi x\| \le 1` we have
+$`\left|\int \langle \varphi(x), h(x) \rangle \, d\rho\right| \le \int^{-}_{x \in U} k(x) \, d\rho`,
+then $`\|h x\| \le k x` for {lean}`ρ`-almost every $`x`. -/
 theorem ae_enorm_le_of_forall_enorm_integral_inner_le {h : Ω → F} (hh : LocallyIntegrable h ρ)
     (hkm : Measurable k) (hk : ∀ K, IsCompact K → ∫⁻ x in K, k x ∂ρ ≠ ∞)
     (H : ∀ U : Opens E, U ≤ Ω → ∀ φ : 𝓓(Ω, F), tsupport φ ⊆ U → (∀ x, ‖φ x‖ ≤ 1) →
@@ -345,9 +356,9 @@ theorem ae_enorm_le_of_forall_enorm_integral_inner_le {h : Ω → F} (hh : Local
     simpa only [innerSL_apply_apply, real_inner_comm] using H U hU φ hφU hφ] with x hx
   rwa [← eNorm_norm, innerSL_apply_norm, eNorm_norm] at hx
 
-/-- **Fundamental lemma for vector fields.** A locally integrable vector field `h : Ω → F` whose
-pairings `∫ ⟪φ x, h x⟫ ∂ρ` with all test vector fields `φ` vanish is zero `ρ`-almost
-everywhere. -/
+/-- *Fundamental lemma for vector fields.* A locally integrable vector field $`h : \Omega \to F`
+whose pairings $`\int \langle \varphi(x), h(x) \rangle \, d\rho` with all test vector fields
+$`\varphi` vanish is zero {lean}`ρ`-almost everywhere. -/
 theorem ae_eq_zero_of_forall_integral_inner_eq_zero {h : Ω → F} (hh : LocallyIntegrable h ρ)
     (H : ∀ φ : 𝓓(Ω, F), ∫ x, ⟪φ x, h x⟫ ∂ρ = 0) : h =ᵐ[ρ] 0 := by
   filter_upwards [ae_enorm_le_of_forall_enorm_integral_inner_le (k := 0) hh measurable_const
@@ -363,7 +374,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [IsFiniteMeasureOnCompacts μ] {U : Set E}
 
 open scoped ContDiff in
-/-- The real case of `nonneg_of_forall_integral_sq_smul_nonneg`. -/
+/-- The real case of {forward}`nonneg_of_forall_integral_sq_smul_nonneg`. -/
 private theorem nonneg_of_forall_integral_sq_mul_nonneg_real (hU : IsOpen U) {h : E → ℝ}
     (hh : ContinuousOn h U)
     (H : ∀ ψ : E → ℝ, ContDiff ℝ ∞ ψ → HasCompactSupport ψ → tsupport ψ ⊆ U →
@@ -392,12 +403,13 @@ private theorem nonneg_of_forall_integral_sq_mul_nonneg_real (hU : IsOpen U) {h 
   linarith
 
 open scoped ContDiff in
-/-- **A continuous density with nonnegative pairings against squares is nonnegative.** Let `E`
-be a finite-dimensional real normed space, `μ` a measure on `E` that is finite on compact sets and
-positive on nonempty open sets, `U` an open set and `h : E → 𝕜` continuous on `U`, with `𝕜 = ℝ` or
-`ℂ`. If `0 ≤ ∫ ψ x ^ 2 • h x ∂μ` for every smooth compactly supported real function `ψ` supported
-in `U`, then `0 ≤ h x` at every `x ∈ U`. For `𝕜 = ℂ` the conclusion says that `h x` is real and
-nonnegative. -/
+/-- *A continuous density with nonnegative pairings against squares is nonnegative.* Let {lean}`E`
+be a finite-dimensional real normed space, {lean}`μ` a measure on {lean}`E` that is finite on
+compact sets and positive on nonempty open sets, {lean}`U` an open set and $`h : E \to \mathbb{k}`
+continuous on {lean}`U`, with $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`. If
+$`0 \le \int \psi(x)^2 \cdot h(x) \, d\mu` for every smooth compactly supported real function
+$`\psi` supported in {lean}`U`, then {lean}`0 ≤ h x` at every $`x \in U`. For
+$`\mathbb{k} = \mathbb{C}` the conclusion says that {lean}`h x` is real and nonnegative. -/
 theorem nonneg_of_forall_integral_sq_smul_nonneg {𝕜 : Type*} [RCLike 𝕜] (hU : IsOpen U)
     {h : E → 𝕜} (hh : ContinuousOn h U)
     (H : ∀ ψ : E → ℝ, ContDiff ℝ ∞ ψ → HasCompactSupport ψ → tsupport ψ ⊆ U →

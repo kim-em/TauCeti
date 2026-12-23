@@ -11,20 +11,24 @@ import TauCeti.Analysis.Calculus.ContDiff.Puncture
 import TauCeti.Analysis.Calculus.PowerGrowth
 import TauCeti.Analysis.Convex.SupportFunction
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gradient Hölder bounds from tangent growth
 
-Let `u` be a real function on a real inner product space and `Ω` a set. A slope `p` supports `u`
-at `x` relative to `Ω` when `u x + ⟪y - x, p⟫ ≤ u y` for every `y ∈ Ω`; a function convex on an
-open subset of a finite-dimensional space has such a slope at each point
-(`ConvexOn.exists_forall_add_inner_le`). A one-sided power bound of order `1 + α`, `α > 0`, above
-a supporting plane at `x` makes `u` differentiable at `x` with gradient the slope of that plane,
-and controls the distance from that slope to the supporting slopes at nearby points. Uniform
-tangent growth and bounded supporting slopes on a set give the standard `HolderOnWith` bound for
-the gradient there. A local comparison of the tangent errors in the two directions gives this
-growth by a scalar differential inequality along rays, which only needs to hold almost
-everywhere.
+Let $`u` be a real function on a real inner product space and $`\Omega` a set. A slope $`p` supports
+$`u` at $`x` relative to $`\Omega` when $`u(x) + \langle y - x, p\rangle \le u(y)` for every
+$`y \in \Omega`; a function convex on an open subset of a finite-dimensional space has such a slope
+at each point
+({name (scope := "TauCeti.Analysis.Convex.Subgradient.Image")}`ConvexOn.exists_forall_add_inner_le`).
+A one-sided power bound of order $`1 + \alpha`, $`\alpha > 0`, above a supporting plane at $`x`
+makes $`u` differentiable at $`x` with gradient the slope of that plane, and controls the distance
+from that slope to the supporting slopes at nearby points. Uniform tangent growth and bounded
+supporting slopes on a set give the standard {name}`HolderOnWith` bound for the gradient there. A
+local comparison of the tangent errors in the two directions gives this growth by a scalar
+differential inequality along rays, which only needs to hold almost everywhere.
 
 Neither differentiability nor a global Lipschitz bound is assumed: differentiability is a
 conclusion on the set where the hypotheses hold, and only the supporting slopes near that set are
@@ -33,22 +37,22 @@ outside the source domain.
 
 ## Main statements
 
-* `TauCeti.norm_sub_le_of_tangent_growth` — tangent growth at `x` bounds the distance from its
-  slope to the supporting slopes at nearby points;
-* `TauCeti.hasGradientAt_of_tangent_growth` — tangent growth of order `1 + α`, `α > 0`, above a
-  supporting plane makes its slope the gradient;
-* `TauCeti.differentiableAt_and_exists_holderOnWith_gradient_of_tangent_growth` — uniform
+* {forward}`TauCeti.norm_sub_le_of_tangent_growth` — tangent growth at $`x` bounds the distance from
+  its slope to the supporting slopes at nearby points;
+* {forward}`TauCeti.hasGradientAt_of_tangent_growth` — tangent growth of order $`1 + \alpha`,
+  $`\alpha > 0`, above a supporting plane makes its slope the gradient;
+* {forward}`TauCeti.differentiableAt_and_exists_holderOnWith_gradient_of_tangent_growth` — uniform
   tangent growth and bounded supporting slopes give a differentiable function with Hölder gradient;
-* `TauCeti.sub_sub_inner_le_two_mul_norm_of_support` — a tangent error is bounded by the distance
-  times twice the common bound on the supporting slopes;
-* `TauCeti.differentiableAt_and_exists_holderOnWith_gradient_of_soft_comparison` — a uniform
-  comparison of tangent errors gives the same conclusion, with exponent `κ⁻¹`.
+* {forward}`TauCeti.sub_sub_inner_le_two_mul_norm_of_support` — a tangent error is bounded by the
+  distance times twice the common bound on the supporting slopes;
+* {forward}`TauCeti.differentiableAt_and_exists_holderOnWith_gradient_of_soft_comparison` — a
+  uniform comparison of tangent errors gives the same conclusion, with exponent $`\kappa^{-1}`.
 
 ## References
 
 The soft-comparison implication follows the tangent-growth argument of Forzani and Maldonado,
-Nonlinear Analysis 57 (2004), 815–829, Theorem 7. The proof is adapted from the
-[KLS formalization](https://github.com/human-ai-mathematics/kls-lean/blob/65810c73f9dd7945fc646ab484cb19d673f5291d/formalization/FunctionalInequalities/Analysis/Convex/Section/Engulfing.lean).
+Nonlinear Analysis 57 (2004), 815–829, Theorem 7. The proof is adapted from the [KLS
+formalization](https://github.com/human-ai-mathematics/kls-lean/blob/65810c73f9dd7945fc646ab484cb19d673f5291d/formalization/FunctionalInequalities/Analysis/Convex/Section/Engulfing.lean).
 -/
 
 public section
@@ -60,9 +64,10 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- Tangent growth of order `1 + α` above a plane of slope `p` at `x` on `closedBall x r` bounds
-`‖q - p‖` by a constant times `‖y - x‖ ^ α` for each slope `q` supporting `u` on that ball at a
-point `y ≠ x` with `‖y - x‖ ≤ r / 2`, provided the plane at `x` lies below `u` at `y`. -/
+/-- Tangent growth of order $`1 + \alpha` above a plane of slope {lean}`p` at {lean}`x` on
+{lean}`closedBall x r` bounds $`\|q - p\|` by a constant times $`\|y - x\|^{\alpha}` for each slope
+{lean}`q` supporting {lean}`u` on that ball at a point $`y \ne x` with $`\|y - x\| \le r / 2`,
+provided the plane at {lean}`x` lies below {lean}`u` at {lean}`y`. -/
 theorem norm_sub_le_of_tangent_growth {u : E → ℝ} {x y p q : E} {C α : ℝ≥0} {r : ℝ}
     (hxy : y ≠ x) (hp : u x + ⟪y - x, p⟫ ≤ u y)
     (hq : ∀ z ∈ closedBall x r, u y + ⟪z - y, q⟫ ≤ u z)
@@ -94,8 +99,8 @@ theorem norm_sub_le_of_tangent_growth {u : E → ℝ} {x y p q : E} {C α : ℝ�
       rw [Real.mul_rpow zero_le_two hspos.le, Real.rpow_add hspos, Real.rpow_one]
       ring
 
-/-- A slope `p` supporting `u` near `x`, above which `u` grows at most like `‖· - x‖ ^ (1 + α)`
-with `α > 0`, is the gradient of `u` at `x`. -/
+/-- A slope {lean}`p` supporting {lean}`u` near {lean}`x`, above which {lean}`u` grows at most like
+$`\|\cdot - x\|^{1 + \alpha}` with $`\alpha > 0`, is the gradient of {lean}`u` at {lean}`x`. -/
 theorem hasGradientAt_of_tangent_growth [CompleteSpace E] {u : E → ℝ} {x p : E} {C α : ℝ≥0}
     (hα : 0 < α) {r : ℝ} (hr : 0 < r) (hp : ∀ z ∈ closedBall x r, u x + ⟪z - x, p⟫ ≤ u z)
     (hgrowth : ∀ z ∈ closedBall x r, u z ≤ u x + ⟪z - x, p⟫ + C * ‖z - x‖ ^ (1 + (α : ℝ))) :
@@ -117,10 +122,11 @@ theorem hasGradientAt_of_tangent_growth [CompleteSpace E] {u : E → ℝ} {x p :
     simpa only [hR0, sub_zero, zero_apply] using hzero.isLittleO
   exact hasGradientAt_iff_isLittleO.2 (by simpa only [R, real_inner_comm p] using hsmall)
 
-/-- **Hölder gradients from tangent growth.** Suppose `0 < α` and `0 < r`. At each `x ∈ K`, suppose
-there is a slope of norm at most `L` supporting `u` on the closed `r`-ball about `x`, such that `u`
-grows above that plane by at most `C ‖· - x‖ ^ (1 + α)` on the ball. Then `u` is differentiable at
-every point of `K` and its gradient is `α`-Hölder on `K`. -/
+/-- *Hölder gradients from tangent growth.* Suppose $`0 < \alpha` and $`0 < r`. At each $`x \in K`,
+suppose there is a slope of norm at most {lean}`L` supporting {lean}`u` on the closed {lean}`r`-ball
+about $`x`, such that {lean}`u` grows above that plane by at most $`C \|\cdot - x\|^{1 + \alpha}` on
+the ball. Then {lean}`u` is differentiable at every point of {lean}`K` and its gradient is
+{lean}`α`-Hölder on {lean}`K`. -/
 theorem differentiableAt_and_exists_holderOnWith_gradient_of_tangent_growth
     [CompleteSpace E] {u : E → ℝ} {K : Set E} {C α : ℝ≥0} (hα : 0 < α) {r L : ℝ} (hr : 0 < r)
     (hloc : ∀ x ∈ K, ∃ p, (∀ y ∈ closedBall x r, u x + ⟪y - x, p⟫ ≤ u y) ∧ ‖p‖ ≤ L ∧
@@ -157,8 +163,9 @@ theorem differentiableAt_and_exists_holderOnWith_gradient_of_tangent_growth
     refine (dist_le_norm_add_norm _ _).trans ((Real.le_coe_toNNReal _).trans' ?_)
     linarith [hL x hx, hL y hy]
 
-/-- The tangent error at `x` for a slope `p` is at most `2 L ‖y - x‖` if both `p` and `q` have
-norm at most `L` and the plane with slope `q` at `y` lies below `u` at `x`. -/
+/-- The tangent error at {lean}`x` for a slope {lean}`p` is at most $`2 L \|y - x\|` if both
+{lean}`p` and {lean}`q` have norm at most {lean}`L` and the plane with slope {lean}`q` at {lean}`y`
+lies below {lean}`u` at {lean}`x`. -/
 theorem sub_sub_inner_le_two_mul_norm_of_support {u : E → ℝ} {x y p q : E} {L : ℝ}
     (hpL : ‖p‖ ≤ L) (hqL : ‖q‖ ≤ L) (hq : u y + ⟪x - y, q⟫ ≤ u x) :
     u y - u x - ⟪y - x, p⟫ ≤ 2 * L * ‖y - x‖ := by
@@ -168,10 +175,11 @@ theorem sub_sub_inner_le_two_mul_norm_of_support {u : E → ℝ} {x y p q : E} {
     _ ≤ ‖y - x‖ * L + ‖y - x‖ * L := by gcongr
     _ = _ := by ring
 
-/-- **Tangent growth along a ray from a soft comparison.** Let `p` support `u` at `x` relative to
-`Ω`, which contains the segment from `x` to `x + w`. If each other point of the segment has a
-supporting slope relative to `Ω` for which the tangent error at `x` is at most `κ` times the
-reverse error, then the tangent error at `x` grows at most like `t ^ (1 + κ⁻¹)`. -/
+/-- *Tangent growth along a ray from a soft comparison.* Let {lean}`p` support {lean}`u` at
+{lean}`x` relative to {lean}`Ω`, which contains the segment from {lean}`x` to $`x + w`. If each
+other point of the segment has a supporting slope relative to {lean}`Ω` for which the tangent error
+at {lean}`x` is at most {lean}`κ` times the reverse error, then the tangent error at {lean}`x` grows
+at most like $`t^{1 + \kappa^{-1}}`. -/
 private lemma sub_inner_le_rpow_mul_of_soft {u : E → ℝ} {Ω : Set E} {x p w : E} {κ : ℝ}
     (hκ : 0 < κ) (hΩ : ∀ t ∈ Icc (0 : ℝ) 1, x + t • w ∈ Ω)
     (hp : ∀ y ∈ Ω, u x + ⟪y - x, p⟫ ≤ u y)
@@ -199,11 +207,11 @@ private lemma sub_inner_le_rpow_mul_of_soft {u : E → ℝ} {Ω : Set E} {x p w 
       rw [← mul_assoc, mul_add, mul_one, mul_inv_cancel₀ hκ.ne']
       nlinarith
 
-/-- **Tangent growth from a soft comparison.** Under the hypotheses of
-`TauCeti.differentiableAt_and_exists_holderOnWith_gradient_of_soft_comparison` at a point `x` with
-supporting slope `p`, `u` grows at most like `2 L r / r ^ (1 + κ⁻¹) ‖· - x‖ ^ (1 + κ⁻¹)` above the
-plane of slope `p` on
-the closed `r`-ball about `x`. -/
+/-- *Tangent growth from a soft comparison.* Under the hypotheses of
+{forward}`TauCeti.differentiableAt_and_exists_holderOnWith_gradient_of_soft_comparison` at a point
+{lean}`x` with supporting slope {lean}`p`, {lean}`u` grows at most like
+$`2 L r / r^{1 + \kappa^{-1}} \|\cdot - x\|^{1 + \kappa^{-1}}` above the plane of slope {lean}`p` on
+the closed {lean}`r`-ball about {lean}`x`. -/
 private lemma le_add_inner_add_mul_rpow_of_soft {u : E → ℝ} {x p : E} {r L κ : ℝ}
     (hr : 0 < r) (hκ : 0 < κ) (hp : ∀ y ∈ closedBall x r, u x + ⟪y - x, p⟫ ≤ u y)
     (hpL : ‖p‖ ≤ L)
@@ -244,11 +252,13 @@ private lemma le_add_inner_add_mul_rpow_of_soft {u : E → ℝ} {x p : E} {r L �
       rw [Real.div_rpow hd.le hr.le]
       ring
 
-/-- **Hölder gradients from a soft comparison.** Suppose `0 < r` and `0 < κ`. At each `x ∈ K`,
-suppose there is a slope `p` of norm at most `L` supporting `u` on the closed `r`-ball about `x`.
-If each `z` in that ball has a slope `q` of norm at most `L` supporting `u` on the same ball and
-`u z - u x - ⟪z - x, p⟫ ≤ κ (u x - u z - ⟪x - z, q⟫)`, then `u` is differentiable at every point
-of `K` and its gradient is `κ⁻¹`-Hölder on `K`. -/
+/-- *Hölder gradients from a soft comparison.* Suppose $`0 < r` and $`0 < \kappa`. At each
+$`x \in K`, suppose there is a slope $`p` of norm at most {lean}`L` supporting {lean}`u` on the
+closed {lean}`r`-ball about $`x`. If each $`z` in that ball has a slope $`q` of norm at most
+{lean}`L` supporting {lean}`u` on the same ball and
+$`u(z) - u(x) - \langle z - x, p\rangle \le \kappa (u(x) - u(z) - \langle x - z, q\rangle)`, then
+{lean}`u` is differentiable at every point of {lean}`K` and its gradient is $`\kappa^{-1}`-Hölder on
+{lean}`K`. -/
 theorem differentiableAt_and_exists_holderOnWith_gradient_of_soft_comparison
     [CompleteSpace E] {u : E → ℝ} {K : Set E} {r L : ℝ} (hr : 0 < r) {κ : ℝ≥0} (hκ : 0 < κ)
     (hsoft : ∀ x ∈ K, ∃ p, (∀ y ∈ closedBall x r, u x + ⟪y - x, p⟫ ≤ u y) ∧ ‖p‖ ≤ L ∧

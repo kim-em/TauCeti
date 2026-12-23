@@ -7,19 +7,23 @@ module
 
 public import TauCeti.Analysis.Convex.Sequence.Envelope
 import Mathlib.Order.ConditionallyCompleteLattice.Indexed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The lattice of convex polygons
 
-A convex polygon is a convex height sequence `ℕ → WithTop ℝ`, with the value `⊤` outside its
-finite domain. The type `TauCeti.ConvexSeq` bundles a height sequence with a proof of
-`TauCeti.IsConvexSeq`. It carries no coefficient sequence and no choice of vertices, so two
-polygons are equal exactly when their heights are, whatever the subdivision used to produce them.
-This is the common carrier for polygons coming from different constructions: lower convex
-envelopes of coefficient heights (Newton polygons) and heights of slope presentations.
+A convex polygon is a convex height sequence {lean}`ℕ → WithTop ℝ`, with the value
+{lean}`(⊤ : WithTop ℝ)` outside its finite domain. The type {forward}`TauCeti.ConvexSeq` bundles a
+height sequence with a proof of {name}`TauCeti.IsConvexSeq`. It carries no coefficient sequence and
+no choice of vertices, so two polygons are equal exactly when their heights are, whatever the
+subdivision used to produce them. This is the common carrier for polygons coming from different
+constructions: lower convex envelopes of coefficient heights (Newton polygons) and heights of slope
+presentations.
 
-Polygons are ordered by the pointwise order of heights, including the value `⊤` outside the finite
-domains, so a smaller polygon has a larger finite domain. In this order:
+Polygons are ordered by the pointwise order of heights, including the value {lean}`(⊤ : WithTop ℝ)`
+outside the finite domains, so a smaller polygon has a larger finite domain. In this order:
 
 * the supremum of two polygons, and of any nonempty family, is the pointwise supremum;
 * the infimum of two polygons, and of any family bounded below, is the lower convex envelope of
@@ -29,32 +33,37 @@ domains, so a smaller polygon has a larger finite domain. In this order:
   minimal: a polygon lies above some affine function, and that function minus one is a strictly
   smaller polygon.
 
-Together these make `TauCeti.ConvexSeq` a conditionally complete lattice with a top element.
-For an admissible height sequence `a`, the bundled envelope `TauCeti.ConvexSeq.envelope a` is the
-greatest polygon below `a`, and the envelope is monotone on admissible sequences.
+Together these make {forward}`TauCeti.ConvexSeq` a conditionally complete lattice with a top
+element. For an admissible height sequence $`a`, the bundled envelope
+{forward_lean}`TauCeti.ConvexSeq.envelope a` is the greatest polygon below $`a`, and the envelope is
+monotone on admissible sequences.
 
 ## Main definitions
 
-* `TauCeti.ConvexSeq`: convex height sequences on `ℕ`.
-* `TauCeti.ConvexSeq.envelope`: the lower convex envelope of a height sequence, as a polygon.
+* {forward}`TauCeti.ConvexSeq`: convex height sequences on $`\mathbb{N}`.
+* {forward}`TauCeti.ConvexSeq.envelope`: the lower convex envelope of a height sequence, as a
+  polygon.
 
 ## Main results
 
-* `TauCeti.ConvexSeq.coe_sup`, `TauCeti.ConvexSeq.iSup_apply`: suprema are pointwise.
-* `TauCeti.ConvexSeq.coe_inf`, `TauCeti.ConvexSeq.coe_iInf`: infima are envelopes of pointwise
-  infima.
-* `ConditionallyCompleteLattice TauCeti.ConvexSeq`: nonempty sets have least upper bounds
-  (`isLUB_csSup`) and nonempty sets bounded below have greatest lower bounds (`isGLB_csInf`).
-* `TauCeti.ConvexSeq.sInf_empty`: the infimum of the empty set is the empty polygon.
-* `TauCeti.ConvexSeq.isGreatest_envelope`: for admissible `a`, the envelope of `a` is the
-  greatest polygon below `a`.
-* `TauCeti.ConvexSeq.monotoneOn_envelope`: the envelope is monotone on admissible sequences.
+* {forward}`TauCeti.ConvexSeq.coe_sup`, {forward}`TauCeti.ConvexSeq.iSup_apply`: suprema are
+  pointwise.
+* {forward}`TauCeti.ConvexSeq.coe_inf`, {forward}`TauCeti.ConvexSeq.coe_iInf`: infima are envelopes
+  of pointwise infima.
+* {lean}`ConditionallyCompleteLattice TauCeti.ConvexSeq`: nonempty sets have least upper bounds
+  ({name}`isLUB_csSup`) and nonempty sets bounded below have greatest lower bounds
+  ({name}`isGLB_csInf`).
+* {forward}`TauCeti.ConvexSeq.sInf_empty`: the infimum of the empty set is the empty polygon.
+* {forward}`TauCeti.ConvexSeq.isGreatest_envelope`: for admissible $`a`, the envelope of $`a` is the
+  greatest polygon below $`a`.
+* {forward}`TauCeti.ConvexSeq.monotoneOn_envelope`: the envelope is monotone on admissible
+  sequences.
 
 ## References
 
-* N. Koblitz, *p-adic Numbers, p-adic Analysis, and Zeta-Functions*, second edition, Graduate
+* N. Koblitz, _p-adic Numbers, p-adic Analysis, and Zeta-Functions_, second edition, Graduate
   Texts in Mathematics 58, Springer, 1984, Chapter IV §§3–4.
-* M. Lazard, *Les zéros d'une fonction analytique d'une variable sur un corps valué complet*,
+* M. Lazard, _Les zéros d'une fonction analytique d'une variable sur un corps valué complet_,
   Publications Mathématiques de l'IHÉS 14 (1962), §1.
 -/
 
@@ -64,13 +73,14 @@ open Set
 
 namespace TauCeti
 
-/-- A convex polygon: a height sequence `ℕ → WithTop ℝ` that is convex in the sense of
-`IsConvexSeq`. It is determined by its heights (`ConvexSeq.ext`) and carries no coefficient data
-or vertex list. -/
+/-- A convex polygon: a height sequence {lean}`ℕ → WithTop ℝ` that is convex in the sense of
+{name}`IsConvexSeq`. It is determined by its heights ({forward}`ConvexSeq.ext`) and carries no
+coefficient data or vertex list. -/
 structure ConvexSeq where
-  /-- The heights of a convex polygon. Use the coercion `⇑P` instead. -/
+  /-- The heights of a convex polygon. Use the coercion {forward_lean}`⇑(P : TauCeti.ConvexSeq)`
+  instead. -/
   toFun : ℕ → WithTop ℝ
-  /-- The heights are convex. Use `ConvexSeq.isConvexSeq` instead. -/
+  /-- The heights are convex. Use {forward}`ConvexSeq.isConvexSeq` instead. -/
   isConvexSeq' : IsConvexSeq toFun
 
 namespace ConvexSeq
@@ -88,7 +98,7 @@ variable {P Q R : ConvexSeq} {S : Set ConvexSeq} {a b : ℕ → WithTop ℝ}
 theorem isConvexSeq (P : ConvexSeq) : IsConvexSeq P :=
   P.isConvexSeq'
 
-/-- The heights of a polygon built from convex heights `h` are `h`. -/
+/-- The heights of a polygon built from convex heights {lean}`h` are {lean}`h`. -/
 @[simp]
 theorem coe_mk (h : ℕ → WithTop ℝ) (hh : IsConvexSeq h) : ⇑(⟨h, hh⟩ : ConvexSeq) = h :=
   (rfl)
@@ -152,9 +162,9 @@ instance : NoMinOrder ConvexSeq where
 
 /-! ### Lower convex envelopes -/
 
-/-- The lower convex envelope of a height sequence, as a polygon. For an admissible `a` it is the
-greatest polygon below `a` (`isGreatest_envelope`); otherwise it is the empty polygon
-(`envelope_of_not_isAdmissible`), which does not lie below `a`. -/
+/-- The lower convex envelope of a height sequence, as a polygon. For an admissible {lean}`a` it is
+the greatest polygon below {lean}`a` ({forward}`isGreatest_envelope`); otherwise it is the empty
+polygon ({forward}`envelope_of_not_isAdmissible`), which does not lie below {lean}`a`. -/
 noncomputable def envelope (a : ℕ → WithTop ℝ) : ConvexSeq :=
   ⟨lowerConvexEnvelope a, isConvexSeq_lowerConvexEnvelope a⟩
 
@@ -163,16 +173,17 @@ noncomputable def envelope (a : ℕ → WithTop ℝ) : ConvexSeq :=
 theorem coe_envelope (a : ℕ → WithTop ℝ) : ⇑(envelope a) = lowerConvexEnvelope a :=
   (rfl)
 
-/-- A polygon below `a` lies below the envelope of `a`. No admissibility is needed. -/
+/-- A polygon below {lean}`a` lies below the envelope of {lean}`a`. No admissibility is needed. -/
 theorem le_envelope (hP : ⇑P ≤ a) : P ≤ envelope a :=
   le_lowerConvexEnvelope P.isConvexSeq hP
 
-/-- For an admissible `a`, a polygon lies below the envelope of `a` exactly when it lies
-below `a`. -/
+/-- For an admissible {lean}`a`, a polygon lies below the envelope of {lean}`a` exactly when it lies
+below {lean}`a`. -/
 theorem le_envelope_iff (ha : IsAdmissible a) : P ≤ envelope a ↔ ⇑P ≤ a :=
   le_lowerConvexEnvelope_iff ha P.isConvexSeq
 
-/-- For an admissible `a`, the envelope of `a` is the greatest polygon below `a`. -/
+/-- For an admissible {lean}`a`, the envelope of {lean}`a` is the greatest polygon below {lean}`a`.
+-/
 theorem isGreatest_envelope (ha : IsAdmissible a) :
     IsGreatest {P : ConvexSeq | ⇑P ≤ a} (envelope a) :=
   ⟨lowerConvexEnvelope_le ha, fun _ => le_envelope⟩
@@ -202,7 +213,7 @@ theorem coe_sup (P Q : ConvexSeq) : ⇑(P ⊔ Q) = ⇑P ⊔ ⇑Q :=
   (rfl)
 
 /-- The supremum of a set of polygons is the pointwise supremum. For the empty set this is the
-junk value of `sSup ∅` in `WithTop ℝ` at every index. -/
+junk value of {lean}`sSup (∅ : Set (WithTop ℝ))` in {lean}`WithTop ℝ` at every index. -/
 noncomputable instance : SupSet ConvexSeq :=
   ⟨fun S => ⟨fun n => ⨆ P : S, (P : ConvexSeq) n, IsConvexSeq.iSup fun P => P.val.isConvexSeq⟩⟩
 
@@ -247,9 +258,10 @@ noncomputable instance : Lattice ConvexSeq where
     exact (lowerConvexEnvelope_le (isAdmissible_inf P Q)).trans inf_le_right
   le_inf P Q R hPQ hPR := le_envelope (le_inf (coe_le_coe.mpr hPQ) (coe_le_coe.mpr hPR))
 
-/-- The infimum of a set of polygons is the lower convex envelope of the pointwise infimum. For
-the empty set this is the empty polygon (`ConvexSeq.sInf_empty`). It is the greatest lower bound
-for nonempty sets bounded below (`isGLB_csInf`); for other nonempty sets it is a junk value. -/
+/-- The infimum of a set of polygons is the lower convex envelope of the pointwise infimum. For the
+empty set this is the empty polygon ({forward}`ConvexSeq.sInf_empty`). It is the greatest lower
+bound for nonempty sets bounded below ({name}`isGLB_csInf`); for other nonempty sets it is a junk
+value. -/
 noncomputable instance : InfSet ConvexSeq :=
   ⟨fun S => envelope fun n => ⨅ P : S, (P : ConvexSeq) n⟩
 
@@ -277,7 +289,7 @@ protected theorem sInf_empty : sInf (∅ : Set ConvexSeq) = ⊤ := by
   exact WithTop.iInf_empty _
 
 /-- A lower bound of a set of polygons lies below its pointwise infimum, also for the empty
-set, whose pointwise infimum is `⊤`. -/
+set, whose pointwise infimum is {lean}`(⊤ : WithTop ℝ)`. -/
 private theorem coe_le_iInf_apply (hR : R ∈ lowerBounds S) (n : ℕ) :
     R n ≤ ⨅ P : S, (P : ConvexSeq) n := by
   rcases isEmpty_or_nonempty S with hS | hS

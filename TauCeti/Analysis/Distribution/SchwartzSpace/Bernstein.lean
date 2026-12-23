@@ -12,41 +12,46 @@ import TauCeti.Analysis.Distribution.SchwartzSpace.LittlewoodPaley
 import TauCeti.Analysis.Fourier.ChangeOfVariables
 import TauCeti.Analysis.Sobolev.Dilation
 import TauCeti.MeasureTheory.Function.Lp.Dilation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The reverse Bernstein inequality
 
-Let `E` be a finite-dimensional real inner product space, and let `f` be a Schwartz function on
-`E` whose Fourier transform vanishes outside the annulus `R ≤ ‖ξ‖ ≤ θ R`, for some `R > 0`. The
-**reverse Bernstein inequality** says that the derivatives of `f` control `f` itself: for
-`1 ≤ p ≤ ∞` and every order `k` there is `C`, depending on `θ` but not on `R` or `f`, with
+Let $`E` be a finite-dimensional real inner product space, and let $`f` be a Schwartz function on
+$`E` whose Fourier transform vanishes outside the annulus $`R \le \|\xi\| \le \theta R`, for some
+$`R > 0`. The *reverse Bernstein inequality* says that the derivatives of $`f` control $`f` itself:
+for $`1 \le p \le \infty` and every order $`k` there is $`C`, depending on $`\theta` but not on $`R`
+or $`f`, with
 
-`‖f‖_p ≤ C R ^ (-k) ‖Dᵏ f‖_p`
+$`\|f\|_p \le C R^{-k} \|D^k f\|_p`
 
-(`SchwartzMap.exists_eLpNorm_le_eLpNorm_iteratedFDeriv_of_support_fourier_subset`). It complements
-Bernstein's inequality for frequencies in a ball,
-`TauCeti.exists_iteratedLineDerivOp_eq_and_norm_le_of_isVanishingOn_fourier`, which bounds the
-derivatives by the function.
+({forward}`SchwartzMap.exists_eLpNorm_le_eLpNorm_iteratedFDeriv_of_support_fourier_subset`). It
+complements Bernstein's inequality for frequencies in a ball,
+{name (scope := "TauCeti.Analysis.Distribution.TemperedDistribution.Bernstein")}`TauCeti.exists_iteratedLineDerivOp_eq_and_norm_le_of_isVanishingOn_fourier`,
+which bounds the derivatives by the function.
 
 These are the basic estimates of Littlewood–Paley theory: a dyadic block whose frequencies have
-size `2 ^ j` behaves like a function at the single scale `2 ^ (-j)`, so that each derivative costs
-exactly a factor `2 ^ j`. The reverse inequality identifies Besov norms of positive regularity
+size $`2^j` behaves like a function at the single scale $`2^{-j}`, so that each derivative costs
+exactly a factor $`2^j`. The reverse inequality identifies Besov norms of positive regularity
 through derivatives.
 
 ## Implementation notes
 
-The inequality is proved at frequency scale `R = 1` and transported to every `R` by the dilation
-`f ↦ f (R⁻¹ • ·)`, which rescales frequencies by `R⁻¹` and `Lᵖ` norms by `R ^ (d/p)`, where `d`
-is the dimension of `E`. At scale `1`, the symbols `⟪bᵢ, ξ⟫ / (2πi ‖ξ‖²)`, cut off by a
-Littlewood–Paley partition, invert the partial derivatives: `f = ∑ᵢ T_{σᵢ} (∂_{bᵢ} f)`. The full
-derivative `Dᵏ f` is then compared with its entries on an orthonormal basis.
+The inequality is proved at frequency scale $`R = 1` and transported to every $`R` by the dilation
+$`f \mapsto f (R^{-1} \cdot \cdot)`, which rescales frequencies by $`R^{-1}` and $`L^p` norms by
+$`R^{d/p}`, where $`d` is the dimension of $`E`. At scale $`1`, the symbols
+$`\langle b_i, \xi \rangle / (2 \pi i \|\xi\|^2)`, cut off by a Littlewood–Paley partition, invert
+the partial derivatives: $`f = \sum_i T_{\sigma_i} (\partial_{b_i} f)`. The full derivative $`D^k f`
+is then compared with its entries on an orthonormal basis.
 
 ## Main declarations
 
-* `OrthonormalBasis.exists_sum_mul_eq_one_of_one_le_norm_of_norm_le`: Schwartz symbols inverting
-  the partial derivatives on an annulus.
-* `SchwartzMap.exists_eLpNorm_le_eLpNorm_iteratedFDeriv_of_support_fourier_subset`: the reverse
-  Bernstein inequality for frequencies in an annulus.
+* {forward}`OrthonormalBasis.exists_sum_mul_eq_one_of_one_le_norm_of_norm_le`: Schwartz symbols
+  inverting the partial derivatives on an annulus.
+* {forward}`SchwartzMap.exists_eLpNorm_le_eLpNorm_iteratedFDeriv_of_support_fourier_subset`: the
+  reverse Bernstein inequality for frequencies in an annulus.
 
 ## References
 
@@ -65,10 +70,11 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F] [NormedSpace ℂ F] [CompleteSpace F]
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- On the annulus `1 ≤ ‖ξ‖ ≤ θ` there are Schwartz symbols `σᵢ` inverting the partial derivatives
-along an orthonormal basis `b`: `∑ i, σᵢ(ξ) 2πi ⟪ξ, bᵢ⟫ = 1` there. The proof builds the symbols
-to agree with `⟪bᵢ, ξ⟫ / (2πi ‖ξ‖²)` on the annulus and uses `∑ᵢ ⟪ξ, bᵢ⟫² = ‖ξ‖²`; only the sum
-identity is part of the statement. -/
+/-- On the annulus $`1 \le \|\xi\| \le \theta` there are Schwartz symbols $`\sigma_i` inverting the
+partial derivatives along an orthonormal basis {lean}`b`:
+$`\sum_i \sigma_i(\xi) \, 2 \pi i \langle \xi, b_i \rangle = 1` there. The proof builds the symbols
+to agree with $`\langle b_i, \xi \rangle / (2 \pi i \|\xi\|^2)` on the annulus and uses
+$`\sum_i \langle \xi, b_i \rangle^2 = \|\xi\|^2`; only the sum identity is part of the statement. -/
 theorem _root_.OrthonormalBasis.exists_sum_mul_eq_one_of_one_le_norm_of_norm_le {ι : Type*}
     [Fintype ι] (b : OrthonormalBasis ι ℝ E) (θ : ℝ) :
     ∃ σ : ι → 𝓢(E, ℂ), ∀ ξ : E, 1 ≤ ‖ξ‖ → ‖ξ‖ ≤ θ →
@@ -92,10 +98,10 @@ theorem _root_.OrthonormalBasis.exists_sum_mul_eq_one_of_one_le_norm_of_norm_le 
         rw [← Complex.ofReal_sum, ← Finset.sum_div, b.sum_sq_inner_left, div_self hξ,
           Complex.ofReal_one]
 
-/-- A Schwartz function with frequencies in the annulus `1 ≤ ‖ξ‖ ≤ θ` is a sum of Fourier
-multipliers with Schwartz symbols applied to its partial derivatives: on the annulus, the
-symbols of `OrthonormalBasis.exists_sum_mul_eq_one_of_one_le_norm_of_norm_le` invert the partial
-derivatives. -/
+/-- A Schwartz function with frequencies in the annulus $`1 \le \|\xi\| \le \theta` is a sum of
+Fourier multipliers with Schwartz symbols applied to its partial derivatives: on the annulus, the
+symbols of {name}`OrthonormalBasis.exists_sum_mul_eq_one_of_one_le_norm_of_norm_le` invert the
+partial derivatives. -/
 private theorem exists_eq_sum_fourierMultiplierCLM_lineDerivOp (θ : ℝ) :
     ∃ σ : Fin (finrank ℝ E) → 𝓢(E, ℂ), ∀ f : 𝓢(E, F),
       Function.support ⇑(𝓕 f : 𝓢(E, F)) ⊆ {ξ | 1 ≤ ‖ξ‖ ∧ ‖ξ‖ ≤ θ} →
@@ -120,7 +126,7 @@ private theorem exists_eq_sum_fourierMultiplierCLM_lineDerivOp (θ : ℝ) :
       rw [Finset.sum_congr rfl fun i _ => hterm i, ← Finset.sum_smul, hσ ξ hξ.1 hξ.2, one_smul]
   simpa using congrArg 𝓕⁻ key
 
-/-- The reverse Bernstein inequality for the first partial derivatives, at frequency scale `1`. -/
+/-- The reverse Bernstein inequality for the first partial derivatives, at frequency scale $`1`. -/
 private theorem exists_eLpNorm_le_sum_eLpNorm_lineDerivOp (θ : ℝ) {p : ℝ≥0∞} (hp : 1 ≤ p) :
     ∃ C : ℝ≥0, ∀ f : 𝓢(E, F),
       Function.support ⇑(𝓕 f : 𝓢(E, F)) ⊆ {ξ | 1 ≤ ‖ξ‖ ∧ ‖ξ‖ ≤ θ} →
@@ -157,8 +163,8 @@ private theorem exists_eLpNorm_le_sum_eLpNorm_lineDerivOp (θ : ℝ) {p : ℝ≥
         push_cast
         rw [Finset.mul_sum]
 
-/-- The reverse Bernstein inequality for the iterated partial derivatives of order `k`, at
-frequency scale `1`. -/
+/-- The reverse Bernstein inequality for the iterated partial derivatives of order {lean}`k`, at
+frequency scale $`1`. -/
 private theorem exists_eLpNorm_le_sum_eLpNorm_iteratedLineDerivOp (θ : ℝ) {p : ℝ≥0∞}
     (hp : 1 ≤ p) (k : ℕ) :
     ∃ C : ℝ≥0, ∀ f : 𝓢(E, F),
@@ -195,7 +201,7 @@ private theorem exists_eLpNorm_le_sum_eLpNorm_iteratedLineDerivOp (θ : ℝ) {p 
             eLpNorm ⇑(∂^{fun j => b (r j)} f : 𝓢(E, F)) p := by
           rw [← hre, ← Finset.mul_sum, ENNReal.coe_mul, mul_assoc]
 
-/-- The reverse Bernstein inequality for the iterated derivative, at frequency scale `1`. -/
+/-- The reverse Bernstein inequality for the iterated derivative, at frequency scale $`1`. -/
 private theorem exists_eLpNorm_le_eLpNorm_iteratedFDeriv_of_one_le_norm (θ : ℝ) {p : ℝ≥0∞}
     (hp : 1 ≤ p) (k : ℕ) :
     ∃ C : ℝ≥0, ∀ f : 𝓢(E, F),
@@ -222,9 +228,10 @@ private theorem exists_eLpNorm_le_eLpNorm_iteratedFDeriv_of_one_le_norm (θ : �
         push_cast
         ring
 
-/-- **The reverse Bernstein inequality.** For `1 ≤ p ≤ ∞`, `k : ℕ` and `θ : ℝ` there is `C` such
-that every Schwartz function `f` whose Fourier transform vanishes outside the annulus
-`R ≤ ‖ξ‖ ≤ θ R`, for some `R > 0`, satisfies `‖f‖_p ≤ C R ^ (-k) ‖Dᵏ f‖_p`. -/
+/-- *The reverse Bernstein inequality.* For $`1 \le p \le \infty`, $`k : \mathbb{N}` and
+$`\theta : \mathbb{R}` there is $`C` such that every Schwartz function $`f` whose Fourier transform
+vanishes outside the annulus $`R \le \|\xi\| \le \theta R`, for some $`R > 0`, satisfies
+$`\|f\|_p \le C R^{-k} \|D^k f\|_p`. -/
 theorem exists_eLpNorm_le_eLpNorm_iteratedFDeriv_of_support_fourier_subset (k : ℕ) (θ : ℝ)
     {p : ℝ≥0∞} (hp : 1 ≤ p) :
     ∃ C : ℝ≥0, ∀ {R : ℝ}, 0 < R → ∀ f : 𝓢(E, F),

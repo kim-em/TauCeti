@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Convex.Polyhedron.Rational.Sweep
 public import TauCeti.Analysis.Convex.Polyhedron.Rational.LocallyClosed
 
+set_option doc.verso true
+
 /-!
 # Polyhedral encounters along finite affine segments
 
@@ -22,9 +24,12 @@ including zero slope and segments parallel to a wall's hyperplanes. Since ration
 semilinearity is preserved by complements, it also characterizes avoidance of the
 polyhedron by the whole open segment.
 
-Adapted from `Mei/Geometry/Convex/Polyhedron/Rational/Segment.lean` in
+Adapted from [Mei/Geometry/Convex/Polyhedron/Rational/Segment.lean][Segment] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca` (Apache 2.0).
+[3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca][Mei-3d2e9c8] (Apache 2.0).
+
+[Segment]: https://github.com/yuma-mizuno-lean/Mei/blob/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca/Mei/Geometry/Convex/Polyhedron/Rational/Segment.lean
+[Mei-3d2e9c8]: https://github.com/yuma-mizuno-lean/Mei/tree/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca
 -/
 
 public section
@@ -37,10 +42,10 @@ variable {N V W : Type*} [AddCommGroup N] [NormedAddCommGroup W] [NormedSpace �
 
 section Elimination
 
-/-- Eliminating a strictly bounded parameter from finitely many weak affine
-inequalities with rational slopes yields a locally closed rational-normal polyhedron.
-The base functionals `g j` and upper bound `T` may vary affinely with rational linear
-parts and arbitrary real constant terms. -/
+/-- Eliminating a strictly bounded parameter from finitely many weak affine inequalities with
+rational slopes yields a locally closed rational-normal polyhedron. The base functionals {lean}`g`
+at each index $`j` and upper bound {lean}`T` may vary affinely with rational linear parts and
+arbitrary real constant terms. -/
 theorem isLocallyClosedPolyhedron_setOf_exists_pos_lt_affine_le {κ : Type*} [Finite κ]
     (g : κ → W →ᴬ[ℝ] ℝ) (a : κ → ℝ) (T : W →ᴬ[ℝ] ℝ)
     (hg : ∀ j, Toric.IsRationalFunctional h (g j).toAffineMap.linear)
@@ -105,9 +110,9 @@ theorem isRationalSemilinear_setOf_exists_pos_lt_affine_le {κ : Type*} [Finite 
 
 end Elimination
 
-/-- For a lattice direction `w` and affine starting point `X` and duration `T`
-with rational linear parts, the parameters in `W` for which the open segment
-`X x + (0, T x) • i w` meets `P` form a locally closed rational-normal polyhedron.
+/-- For a lattice direction {lean}`w` and affine starting point {lean}`X` and duration {lean}`T`
+with rational linear parts, the parameters in {lean}`W` for which the open segment
+$`X x + (0, T x) \cdot i w` meets {lean}`P` form a locally closed rational-normal polyhedron.
 Tangencies, zero directions, and singleton intersections are retained. -/
 theorem IsRationalNormalPolyhedron.isLocallyClosedPolyhedron_setOf_exists_pos_lt_add_smul_mem
     {N' : Type*} [AddCommGroup N'] {i' : N' →+ W}

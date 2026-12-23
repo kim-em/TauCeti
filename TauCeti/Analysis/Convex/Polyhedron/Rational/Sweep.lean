@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Convex.Polyhedron.Rational.Basic
 public import TauCeti.Analysis.Convex.Sweep.Basic
 public import TauCeti.Analysis.Convex.Polyhedron.Projection
 
+set_option doc.verso true
+
 /-!
 # Rational-normal polyhedral sweeps
 
@@ -20,10 +22,13 @@ normal is therefore a rational combination of the original normals.
 No transversality assumption is needed. Arbitrary real offsets remain allowed;
 when the original offsets are rational, the resulting offsets are rational too.
 
-Adapted from `Mei/Geometry/Convex/Polyhedron/Rational/Sweep.lean` in
+Adapted from [Mei/Geometry/Convex/Polyhedron/Rational/Sweep.lean][Sweep] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`a79c57178cc83666fc244ca6e6eeaa722e9b8bc7`, released under Apache 2.0.
+[a79c57178cc83666fc244ca6e6eeaa722e9b8bc7][Mei-a79c571], released under Apache 2.0.
 Original copyright (c) 2026 Mei contributors; original author: Codex.
+
+[Sweep]: https://github.com/yuma-mizuno-lean/Mei/blob/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7/Mei/Geometry/Convex/Polyhedron/Rational/Sweep.lean
+[Mei-a79c571]: https://github.com/yuma-mizuno-lean/Mei/tree/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7
 -/
 
 public section

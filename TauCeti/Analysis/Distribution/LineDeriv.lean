@@ -6,14 +6,18 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.Distribution.Distribution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Repeated distributional differentiation
 
-Iterating directional derivatives transfers them to the test function in reverse order with
-one minus sign per derivative. This evaluates repeated derivatives of distributions
-without unfolding the continuous transpose defining the derivative. The file also writes the
-Laplacian `laplacianCLM` as a sum of second iterated derivatives along an orthonormal basis.
+Iterating directional derivatives transfers them to the test function in reverse order with one
+minus sign per derivative. This evaluates repeated derivatives of distributions without unfolding
+the continuous transpose defining the derivative. The file also writes the Laplacian
+{forward_lean (ns := LineDeriv)}`laplacianCLM` as a sum of second iterated derivatives along an
+orthonormal basis.
 -/
 
 public section
@@ -28,7 +32,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {Ω : Opens E}
   [IsTopologicalAddGroup F] [ContinuousSMul ℝ F]
 
 /-- Repeated directional differentiation transfers to the test function in reverse order
-with sign `(-1)^n`. -/
+with sign $`(-1)^n`. -/
 @[simp]
 theorem iteratedLineDerivOp_apply_apply (T : 𝓓'(Ω, F)) {n : ℕ} (m : Fin n → E)
     (φ : 𝓓(Ω, ℝ)) :
@@ -41,7 +45,7 @@ theorem iteratedLineDerivOp_apply_apply (T : 𝓓'(Ω, F)) {n : ℕ} (m : Fin n 
     simp [Fin.init_def, Fin.tail_def, Function.comp_def, Fin.rev_castSucc]
 
 /-- Repeated differentiation in a fixed direction transfers to the test function with
-sign `(-1)^n`. -/
+sign $`(-1)^n`. -/
 @[simp]
 theorem iterate_lineDerivOp_apply_apply (T : 𝓓'(Ω, F)) (v : E) (n : ℕ) (φ : 𝓓(Ω, ℝ)) :
     ((lineDerivOp v)^[n] T) φ =
@@ -57,8 +61,8 @@ variable {ι E V : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Fini
   [LineDeriv E V V] [LineDerivAdd E V V] [LineDerivSMul ℝ E V V] [ContinuousLineDeriv E V V]
   [LineDerivLeftSMul ℝ E V V]
 
-/-- The Laplacian `laplacianCLM ℝ E V` is the sum of the second iterated derivatives
-`∂^{![b i, b i]}` along any orthonormal basis `b`. -/
+/-- The Laplacian {lean}`laplacianCLM ℝ E V` is the sum of the second iterated derivatives
+{lean}`fun i : ι => ∂^{![b i, b i]} f` (applied to $`f`) along any orthonormal basis {lean}`b`. -/
 theorem laplacianCLM_eq_sum_iteratedLineDerivOp [Fintype ι] (b : OrthonormalBasis ι ℝ E)
     (f : V) : laplacianCLM ℝ E V f = ∑ i, ∂^{![b i, b i]} f := by
   simp [laplacianCLM_eq_sum b, iteratedLineDerivOp_succ_left]

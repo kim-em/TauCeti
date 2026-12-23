@@ -13,55 +13,65 @@ import TauCeti.Analysis.Distribution.TemperateGrowth
 import TauCeti.Analysis.Distribution.TemperedDistribution.Lp
 import TauCeti.Analysis.Distribution.TemperedDistribution.SmulLeft
 import TauCeti.Topology.Algebra.Module.Spaces.PointwiseConvergenceCLM
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplication of vector-valued tempered distributions by matrix-valued functions
 
-Let `F` and `G` be finite-dimensional complex normed spaces and `A : E → (F →L[ℂ] G)` a function of
-temperate growth, for instance a smooth matrix-valued function with bounded derivatives. For an
-`F`-valued tempered distribution `u`, the product `A u` is the `G`-valued tempered distribution
-`TemperedDistribution.mulLeftCLM A u`. On the distribution of a Schwartz function `f` it is the
-distribution of the pointwise product `x ↦ A x (f x)`
-(`TemperedDistribution.mulLeftCLM_toTemperedDistributionCLM_eq`). These are the changes of frame
-of the coefficients of vector-valued distributions, the operations under which Sobolev and Besov
-norms of sections of vector bundles have to be compared.
+Let $`F` and $`G` be finite-dimensional complex normed spaces and
+$`A : E \to (F \to_{L[\mathbb{C}]} G)` a function of temperate growth, for instance a smooth
+matrix-valued function with bounded derivatives. For an $`F`-valued tempered distribution $`u`,
+the product $`A u` is the $`G`-valued tempered distribution
+{forward}`TemperedDistribution.mulLeftCLM` applied to $`A` and $`u`. On the distribution of a
+Schwartz function $`f` it is the distribution of the pointwise product $`x \mapsto A(x)(f(x))`
+({forward}`TemperedDistribution.mulLeftCLM_toTemperedDistributionCLM_eq`). These are the changes of
+frame of the coefficients of vector-valued distributions, the operations under which Sobolev and
+Besov norms of sections of vector bundles have to be compared.
 
-A tempered distribution pairs only with scalar test functions, so `A u` cannot be defined by
-transposing `A` on test functions as for a scalar function `g`
-(`TemperedDistribution.smulLeftCLM`). Instead, whenever `A x = ∑ i ∈ s, c i x • L i` with
-scalar functions `c i` of temperate growth and fixed operators `L i : F →L[ℂ] G`,
+A tempered distribution pairs only with scalar test functions, so $`A u` cannot be defined by
+transposing $`A` on test functions as for a scalar function $`g`
+({name}`TemperedDistribution.smulLeftCLM`). Instead, whenever
+$`A(x) = \sum_{i \in s} c_i(x) \cdot L_i` with scalar functions $`c_i` of temperate growth and fixed
+operators $`L_i` (continuous $`\mathbb{C}`-linear maps from $`F` to $`G`),
 
-`A u = ∑ i ∈ s, L i (c i u)`
+$`A u = \sum_{i \in s} L_i(c_i u)`
 
-(`TemperedDistribution.mulLeftCLM_eq_sum`), where `L i` acts on the values of the distribution
-`c i u`. The definition uses the coordinates `Module.Basis.coord` of `A` in the basis
-`Module.finBasis ℂ (F →L[ℂ] G)`, and this formula shows that the result does not depend on the
-basis. It reduces statements about `A u` to the scalar multiplication and to constant operators.
+({forward}`TemperedDistribution.mulLeftCLM_eq_sum`), where $`L_i` acts on the values of the
+distribution $`c_i u`. The definition uses the coordinates {name}`Module.Basis.coord` of $`A` in the
+basis {name}`Module.finBasis` of $`F \to_{L[\mathbb{C}]} G` over $`\mathbb{C}`, and this
+formula shows that the result does not depend on the basis. It reduces statements about $`A u` to
+the scalar multiplication and to constant operators.
 
 ## Main declarations
 
-* `TemperedDistribution.mulLeftCLM A`: multiplication by `A`, a continuous linear map
-  `𝓢'(E, F) →L[ℂ] 𝓢'(E, G)`.
-* `TemperedDistribution.mulLeftCLM_apply_apply`: the action of `A u` on test functions, through
-  the coordinates of `A` in the basis `Module.finBasis ℂ (F →L[ℂ] G)`.
-* `TemperedDistribution.mulLeftCLM_apply_apply_of_eq_sum`, `TemperedDistribution.mulLeftCLM_eq_sum`:
-  the action of `A u` on test functions, for any decomposition `A x = ∑ i ∈ s, c i x • L i`.
-* `TemperedDistribution.mulLeftCLM_smul_const`: the case `A x = c x • L` of a single term; in
-  particular a constant `A` acts on the values (`TemperedDistribution.mulLeftCLM_const`), and
-  `A x = g x • id` is the scalar multiplication `TemperedDistribution.smulLeftCLM`
-  (`TemperedDistribution.mulLeftCLM_smul_id`).
-* `TemperedDistribution.mulLeftCLM_add`, `TemperedDistribution.mulLeftCLM_sum`,
-  `TemperedDistribution.mulLeftCLM_smul`: linearity in multipliers of temperate growth.
-* `TemperedDistribution.mulLeftCLM_compL_mulLeftCLM`,
-  `TemperedDistribution.mulLeftCLM_mulLeftCLM_apply`: `B (A u) = (B A) u`, so that a pointwise
-  invertible `A` whose inverse is again of temperate growth acts invertibly; the identity acts as
-  the identity (`TemperedDistribution.mulLeftCLM_id_apply`).
-* `TemperedDistribution.mulLeftCLM_toTemperedDistributionCLM_eq`: on Schwartz functions `A u` is
-  the pointwise product, for the embedding against any measure of temperate growth.
-* `TemperedDistribution.postcomp_smulLeftCLM`: a constant operator acting on the values commutes
-  with the scalar multiplication.
-* `TemperedDistribution.fourier_postcomp`, `TemperedDistribution.fourierInv_postcomp`: a constant
-  operator acting on the values commutes with the Fourier transform and its inverse.
+* {forward}`TemperedDistribution.mulLeftCLM` $`A`: multiplication by $`A`, a continuous linear map
+  over ℂ from $`\mathcal{S}'(E, F)` to $`\mathcal{S}'(E, G)`.
+* {forward}`TemperedDistribution.mulLeftCLM_apply_apply`: the action of $`A u` on test functions,
+  through the coordinates of $`A` in the basis {name}`Module.finBasis` of
+  $`F \to_{L[\mathbb{C}]} G` over $`\mathbb{C}`.
+* {forward}`TemperedDistribution.mulLeftCLM_apply_apply_of_eq_sum`,
+  {forward}`TemperedDistribution.mulLeftCLM_eq_sum`: the action of $`A u` on test functions, for any
+  decomposition $`A(x) = \sum_{i \in s} c_i(x) \cdot L_i`.
+* {forward}`TemperedDistribution.mulLeftCLM_smul_const`: the case $`A x = c x \cdot L` of a single
+  term; in particular a constant $`A` acts on the values
+  ({forward}`TemperedDistribution.mulLeftCLM_const`), and $`A x = g x \cdot id` is the scalar
+  multiplication {name}`TemperedDistribution.smulLeftCLM`
+  ({forward}`TemperedDistribution.mulLeftCLM_smul_id`).
+* {forward}`TemperedDistribution.mulLeftCLM_add`, {forward}`TemperedDistribution.mulLeftCLM_sum`,
+  {forward}`TemperedDistribution.mulLeftCLM_smul`: linearity in multipliers of temperate growth.
+* {forward}`TemperedDistribution.mulLeftCLM_compL_mulLeftCLM`,
+  {forward}`TemperedDistribution.mulLeftCLM_mulLeftCLM_apply`: $`B(A u) = (B A) u`, so that a
+  pointwise invertible $`A` whose inverse is again of temperate growth acts invertibly; the identity
+  acts as the identity ({forward}`TemperedDistribution.mulLeftCLM_id_apply`).
+* {forward}`TemperedDistribution.mulLeftCLM_toTemperedDistributionCLM_eq`: on Schwartz functions
+  $`A u` is the pointwise product, for the embedding against any measure of temperate growth.
+* {forward}`TemperedDistribution.postcomp_smulLeftCLM`: a constant operator acting on the values
+  commutes with the scalar multiplication.
+* {forward}`TemperedDistribution.fourier_postcomp`,
+  {forward}`TemperedDistribution.fourierInv_postcomp`: a constant operator acting on the values
+  commutes with the Fourier transform and its inverse.
 -/
 
 public section
@@ -77,8 +87,8 @@ variable {E F G H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℂ F] [NormedAddCommGroup G] [NormedSpace ℂ G]
   [NormedAddCommGroup H] [NormedSpace ℂ H]
 
-/-- Applying an operator `L` to the values of a tempered distribution commutes with multiplication
-by a scalar function. -/
+/-- Applying an operator {lean}`L` to the values of a tempered distribution commutes with
+multiplication by a scalar function. -/
 theorem postcomp_smulLeftCLM (L : F →L[ℂ] G) (c : E → ℂ) (u : 𝓢'(E, F)) :
     PointwiseConvergenceCLM.postcomp _ L (smulLeftCLM F c u) =
       smulLeftCLM G c (PointwiseConvergenceCLM.postcomp _ L u) := by
@@ -92,16 +102,16 @@ open FourierTransform
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-- Applying an operator `L` to the values of a tempered distribution commutes with the Fourier
-transform. -/
+/-- Applying an operator {lean}`L` to the values of a tempered distribution commutes with the
+Fourier transform. -/
 theorem fourier_postcomp (L : F →L[ℂ] G) (u : 𝓢'(E, F)) :
     𝓕 (PointwiseConvergenceCLM.postcomp 𝓢(E, ℂ) L u) =
       PointwiseConvergenceCLM.postcomp 𝓢(E, ℂ) L (𝓕 u) := by
   ext φ
   simp only [fourier_apply, PointwiseConvergenceCLM.postcomp_apply_apply]
 
-/-- Applying an operator `L` to the values of a tempered distribution commutes with the inverse
-Fourier transform. -/
+/-- Applying an operator {lean}`L` to the values of a tempered distribution commutes with the
+inverse Fourier transform. -/
 theorem fourierInv_postcomp (L : F →L[ℂ] G) (u : 𝓢'(E, F)) :
     𝓕⁻ (PointwiseConvergenceCLM.postcomp 𝓢(E, ℂ) L u) =
       PointwiseConvergenceCLM.postcomp 𝓢(E, ℂ) L (𝓕⁻ u) := by
@@ -112,31 +122,31 @@ end Fourier
 
 variable [FiniteDimensional ℂ F] [FiniteDimensional ℂ G]
 
-/-- **Multiplication by a matrix-valued function.** For `A : E → (F →L[ℂ] G)` of temperate growth,
-the product `A u` of an `F`-valued tempered distribution `u` with `A`, a `G`-valued tempered
-distribution. It is defined as `∑ k, L k (c k u)` over the basis `L k` of
-`Module.finBasis ℂ (F →L[ℂ] G)` and the coordinates `c k` of `A` in this basis
-(`Module.Basis.coord`). If `A` does not have temperate growth, this is a junk value that may
-depend on the basis, since `TemperedDistribution.smulLeftCLM` is `0` for coordinates without
-temperate growth. If `A x = ∑ i ∈ s, c i x • L i` with scalar functions `c i` of temperate
-growth, then `A u = ∑ i ∈ s, L i (c i u)` (`TemperedDistribution.mulLeftCLM_eq_sum`); on Schwartz
-functions it is the pointwise product
-(`TemperedDistribution.mulLeftCLM_toTemperedDistributionCLM_eq`). -/
+/-- *Multiplication by a matrix-valued function.* For {lean}`A : E → (F →L[ℂ] G)` of temperate
+growth, the product $`A u` of an {lean}`F`-valued tempered distribution $`u` with {lean}`A`, a
+{lean}`G`-valued tempered distribution. It is defined as $`\sum_k L_k(c_k u)` over the basis $`L_k`
+of {lean}`Module.finBasis ℂ (F →L[ℂ] G)` and the coordinates $`c_k` of {lean}`A` in this basis
+({name}`Module.Basis.coord`). If {lean}`A` does not have temperate growth, this is a junk value that
+may depend on the basis, since {name}`TemperedDistribution.smulLeftCLM` is $`0` for coordinates
+without temperate growth. If $`A(x) = \sum_{i \in s} c_i(x) \cdot L_i` with scalar functions $`c_i`
+of temperate growth, then $`A u = \sum_{i \in s} L_i(c_i u)`
+({forward}`TemperedDistribution.mulLeftCLM_eq_sum`); on Schwartz functions it is the pointwise
+product ({forward}`TemperedDistribution.mulLeftCLM_toTemperedDistributionCLM_eq`). -/
 def mulLeftCLM (A : E → F →L[ℂ] G) : 𝓢'(E, F) →L[ℂ] 𝓢'(E, G) :=
   ∑ k, PointwiseConvergenceCLM.postcomp _ (Module.finBasis ℂ (F →L[ℂ] G) k) ∘L
     smulLeftCLM F
       (LinearMap.toContinuousLinearMap ((Module.finBasis ℂ (F →L[ℂ] G)).coord k) ∘ A)
 
-/-- The product `A u` is `∑ k, L k (c k u)`, for the basis `L k` of
-`Module.finBasis ℂ (F →L[ℂ] G)` and the coordinates `c k` of `A` in it. -/
+/-- The product $`A u` is $`\sum_k L_k(c_k u)`, for the basis $`L_k` of
+{lean}`Module.finBasis ℂ (F →L[ℂ] G)` and the coordinates $`c_k` of {lean}`A` in it. -/
 theorem mulLeftCLM_def (A : E → F →L[ℂ] G) :
     mulLeftCLM A = ∑ k, PointwiseConvergenceCLM.postcomp _ (Module.finBasis ℂ (F →L[ℂ] G) k) ∘L
       smulLeftCLM F
         (LinearMap.toContinuousLinearMap ((Module.finBasis ℂ (F →L[ℂ] G)).coord k) ∘ A) := by
   rw [mulLeftCLM]
 
-/-- The action of the product `A u` on a test function, through the coordinates of `A` in the
-basis `Module.finBasis ℂ (F →L[ℂ] G)`. -/
+/-- The action of the product $`A u` on a test function, through the coordinates of {lean}`A` in the
+basis {lean}`Module.finBasis ℂ (F →L[ℂ] G)`. -/
 theorem mulLeftCLM_apply_apply (A : E → F →L[ℂ] G) (u : 𝓢'(E, F)) (φ : 𝓢(E, ℂ)) :
     mulLeftCLM A u φ = ∑ k, Module.finBasis ℂ (F →L[ℂ] G) k
       (u (SchwartzMap.smulLeftCLM ℂ
@@ -144,9 +154,9 @@ theorem mulLeftCLM_apply_apply (A : E → F →L[ℂ] G) (u : 𝓢'(E, F)) (φ :
   simp only [mulLeftCLM, sum_apply, ContinuousLinearMap.comp_apply,
     PointwiseConvergenceCLM.postcomp_apply_apply, smulLeftCLM_apply_apply]
 
-/-- **The product with a decomposed function.** If `A x = ∑ i ∈ s, c i x • L i` for scalar
-functions `c i` of temperate growth and operators `L i`, then `A u` pairs with a test function
-`φ` as `∑ i ∈ s, L i (u (c i φ))`. -/
+/-- *The product with a decomposed function.* If $`A(x) = \sum_{i \in s} c_i(x) \cdot L_i` for
+scalar functions $`c_i` of temperate growth and operators $`L_i`, then $`A u` pairs with a test
+function {lean}`φ` as $`\sum_{i \in s} L_i(u(c_i \varphi))`. -/
 theorem mulLeftCLM_apply_apply_of_eq_sum {ι : Type*} (s : Finset ι) {c : ι → E → ℂ}
     (hc : ∀ i ∈ s, (c i).HasTemperateGrowth) (L : ι → F →L[ℂ] G) {A : E → F →L[ℂ] G}
     (hA : ∀ x, A x = ∑ i ∈ s, c i x • L i) (u : 𝓢'(E, F)) (φ : 𝓢(E, ℂ)) :
@@ -170,10 +180,10 @@ theorem mulLeftCLM_apply_apply_of_eq_sum {ι : Type*} (s : Finset ι) {c : ι �
   conv_rhs => rw [← b.sum_equivFun (L i)]
   simp only [sum_apply, smul_apply, b]
 
-/-- **The product with a decomposed function.** If `A x = ∑ i ∈ s, c i x • L i` for scalar
-functions `c i` of temperate growth and operators `L i`, then `A u = ∑ i ∈ s, L i (c i u)`. In
-particular `TemperedDistribution.mulLeftCLM` does not depend on the basis of `F →L[ℂ] G` used to
-define it. -/
+/-- *The product with a decomposed function.* If $`A(x) = \sum_{i \in s} c_i(x) \cdot L_i` for
+scalar functions $`c_i` of temperate growth and operators $`L_i`, then
+$`A u = \sum_{i \in s} L_i(c_i u)`. In particular {name}`TemperedDistribution.mulLeftCLM` does not
+depend on the basis of {lean}`F →L[ℂ] G` used to define it. -/
 theorem mulLeftCLM_eq_sum {ι : Type*} (s : Finset ι) {c : ι → E → ℂ}
     (hc : ∀ i ∈ s, (c i).HasTemperateGrowth) (L : ι → F →L[ℂ] G) {A : E → F →L[ℂ] G}
     (hA : ∀ x, A x = ∑ i ∈ s, c i x • L i) :
@@ -183,14 +193,16 @@ theorem mulLeftCLM_eq_sum {ι : Type*} (s : Finset ι) {c : ι → E → ℂ}
   simp only [sum_apply, ContinuousLinearMap.comp_apply,
     PointwiseConvergenceCLM.postcomp_apply_apply, smulLeftCLM_apply_apply]
 
-/-- **A single term.** Multiplication by `x ↦ c x • L` applies `L` to the values of `c u`. -/
+/-- *A single term.* Multiplication by $`x \mapsto c x \cdot L` applies {lean}`L` to the values of
+$`c u`. -/
 theorem mulLeftCLM_smul_const {c : E → ℂ} (hc : c.HasTemperateGrowth) (L : F →L[ℂ] G) :
     mulLeftCLM (fun x ↦ c x • L) =
       PointwiseConvergenceCLM.postcomp _ L ∘L smulLeftCLM F c := by
   simpa using mulLeftCLM_eq_sum {()} (c := fun _ ↦ c) (by simpa using hc) (fun _ ↦ L)
     (fun x ↦ by simp)
 
-/-- **Constant operators.** Multiplication by a constant `L` applies `L` to the values of `u`. -/
+/-- *Constant operators.* Multiplication by a constant {lean}`L` applies {lean}`L` to the values of
+$`u`. -/
 @[simp]
 theorem mulLeftCLM_const (L : F →L[ℂ] G) :
     mulLeftCLM (fun _ : E ↦ L) = PointwiseConvergenceCLM.postcomp _ L := by
@@ -200,15 +212,15 @@ theorem mulLeftCLM_const (L : F →L[ℂ] G) :
   ext u φ
   simp only [ContinuousLinearMap.comp_apply, smulLeftCLM_const, one_smul]
 
-/-- **The identity.** Multiplication by the constant identity is the identity. -/
+/-- *The identity.* Multiplication by the constant identity is the identity. -/
 theorem mulLeftCLM_id_apply (u : 𝓢'(E, F)) :
     mulLeftCLM (fun _ : E ↦ ContinuousLinearMap.id ℂ F) u = u := by
   ext φ
   rw [mulLeftCLM_const, PointwiseConvergenceCLM.postcomp_apply_apply,
     ContinuousLinearMap.id_apply]
 
-/-- **Scalar functions.** Multiplication by `x ↦ g x • id` is the multiplication by the scalar
-function `g`. -/
+/-- *Scalar functions.* Multiplication by $`x \mapsto g x \cdot id` is the multiplication by the
+scalar function {lean}`g`. -/
 theorem mulLeftCLM_smul_id {g : E → ℂ} (hg : g.HasTemperateGrowth) :
     mulLeftCLM (fun x ↦ g x • ContinuousLinearMap.id ℂ F) = smulLeftCLM F g := by
   rw [mulLeftCLM_smul_const hg]
@@ -216,7 +228,7 @@ theorem mulLeftCLM_smul_id {g : E → ℂ} (hg : g.HasTemperateGrowth) :
   simp only [ContinuousLinearMap.comp_apply, PointwiseConvergenceCLM.postcomp_apply_apply,
     ContinuousLinearMap.id_apply]
 
-/-- **Additivity.** For `A` and `B` of temperate growth, `(A + B) u = A u + B u`. -/
+/-- *Additivity.* For {lean}`A` and {lean}`B` of temperate growth, $`(A + B) u = A u + B u`. -/
 theorem mulLeftCLM_add {A B : E → F →L[ℂ] G} (hA : A.HasTemperateGrowth)
     (hB : B.HasTemperateGrowth) :
     mulLeftCLM (A + B) = mulLeftCLM A + mulLeftCLM B := by
@@ -230,7 +242,8 @@ theorem mulLeftCLM_add {A B : E → F →L[ℂ] G} (hA : A.HasTemperateGrowth)
   rw [hcomp, smulLeftCLM_add (hA.continuousLinearMap_comp c) (hB.continuousLinearMap_comp c),
     ContinuousLinearMap.comp_add]
 
-/-- **Finite sums.** For `A i` of temperate growth, `(∑ i ∈ s, A i) u = ∑ i ∈ s, A i u`. -/
+/-- *Finite sums.* For $`A_i` of temperate growth, $`(\sum_{i \in s} A_i) u = \sum_{i \in s} A_i u`.
+-/
 theorem mulLeftCLM_sum {ι : Type*} {A : ι → E → F →L[ℂ] G} {s : Finset ι}
     (hA : ∀ i ∈ s, (A i).HasTemperateGrowth) :
     mulLeftCLM (fun x ↦ ∑ i ∈ s, A i x) = ∑ i ∈ s, mulLeftCLM (A i) := by
@@ -248,7 +261,7 @@ theorem mulLeftCLM_sum {ι : Type*} {A : ι → E → F →L[ℂ] G} {s : Finset
   simp only [h, ContinuousLinearMap.comp_finsetSum]
   exact Finset.sum_comm
 
-/-- **Scalar multiples.** For `A` of temperate growth, `(c • A) u = c • A u`. -/
+/-- *Scalar multiples.* For {lean}`A` of temperate growth, $`(c \cdot A) u = c \cdot A u`. -/
 theorem mulLeftCLM_smul {A : E → F →L[ℂ] G} (hA : A.HasTemperateGrowth) (c : ℂ) :
     mulLeftCLM (c • A) = c • mulLeftCLM A := by
   simp only [mulLeftCLM_def, Finset.smul_sum]
@@ -259,8 +272,9 @@ theorem mulLeftCLM_smul {A : E → F →L[ℂ] G} (hA : A.HasTemperateGrowth) (c
     simp
   rw [hk, smulLeftCLM_smul (hA.continuousLinearMap_comp ℓ), ContinuousLinearMap.comp_smul]
 
-/-- **Composition.** For `A : E → (F →L[ℂ] G)` and `B : E → (G →L[ℂ] H)` of temperate growth,
-`B (A u) = (B A) u`, where `B A` is the pointwise composition `x ↦ B x ∘ A x`. -/
+/-- *Composition.* For {lean}`A : E → (F →L[ℂ] G)` and {lean}`B : E → (G →L[ℂ] H)` of temperate
+growth, $`B(A u) = (B A) u`, where $`B A` is the pointwise composition $`x \mapsto B x \circ A x`.
+-/
 theorem mulLeftCLM_compL_mulLeftCLM [FiniteDimensional ℂ H] {A : E → F →L[ℂ] G}
     {B : E → G →L[ℂ] H} (hA : A.HasTemperateGrowth) (hB : B.HasTemperateGrowth) :
     mulLeftCLM B ∘L mulLeftCLM A = mulLeftCLM (fun x ↦ (B x).comp (A x)) := by
@@ -288,8 +302,8 @@ theorem mulLeftCLM_compL_mulLeftCLM [FiniteDimensional ℂ H] {A : E → F →L[
     ring
   rw [hφ, ContinuousLinearMap.comp_apply]
 
-/-- **Composition**, applied to a distribution: `B (A u) = (B A) u` for `A` and `B` of temperate
-growth. -/
+/-- *Composition*, applied to a distribution: $`B(A u) = (B A) u` for {lean}`A` and {lean}`B` of
+temperate growth. -/
 @[simp]
 theorem mulLeftCLM_mulLeftCLM_apply [FiniteDimensional ℂ H] {A : E → F →L[ℂ] G}
     {B : E → G →L[ℂ] H} (hA : A.HasTemperateGrowth) (hB : B.HasTemperateGrowth) (u : 𝓢'(E, F)) :
@@ -301,9 +315,9 @@ section InnerProductSpace
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] [CompleteSpace F] [CompleteSpace G]
 
-/-- **Products of Schwartz functions.** On the tempered distribution of a Schwartz function `f`,
-embedded against any measure `μ` of temperate growth, multiplication by `A` is the tempered
-distribution of the pointwise product `x ↦ A x (f x)`. -/
+/-- *Products of Schwartz functions.* On the tempered distribution of a Schwartz function {lean}`f`,
+embedded against any measure {lean}`μ` of temperate growth, multiplication by {lean}`A` is the
+tempered distribution of the pointwise product $`x \mapsto A(x)(f(x))`. -/
 theorem mulLeftCLM_toTemperedDistributionCLM_eq {μ : Measure E} [μ.HasTemperateGrowth]
     {A : E → F →L[ℂ] G} (hA : A.HasTemperateGrowth) (f : 𝓢(E, F)) :
     mulLeftCLM A (SchwartzMap.toTemperedDistributionCLM E F μ f) =

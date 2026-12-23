@@ -14,57 +14,68 @@ import TauCeti.Analysis.Distribution.SchwartzSpace.Fourier
 import TauCeti.Analysis.Distribution.TemperedDistribution.Convolution
 import TauCeti.Analysis.Distribution.TemperedDistribution.Lp
 import TauCeti.Topology.Algebra.Group.Pointwise
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The spectrum of a product
 
-The Fourier transform turns products into convolutions, so the frequencies of a product `f g` are
-sums of a frequency of `f` and a frequency of `g`. This file proves the support statement for
-tempered distributions on a finite-dimensional real inner product space `E`: write
-"`𝓕 u` vanishes outside `K`" for `Distribution.IsVanishingOn (𝓕 u) Kᶜ`.
+The Fourier transform turns products into convolutions, so the frequencies of a product $`f g` are
+sums of a frequency of $`f` and a frequency of $`g`. This file proves the support statement for
+tempered distributions on a finite-dimensional real inner product space $`E`: write
+"$`\mathcal{F} u` vanishes outside $`K`" for {name}`Distribution.IsVanishingOn` applied to
+$`\mathcal{F} u` and $`K^c`.
 
-* If `𝓕 u` vanishes outside a set `s` and `g` is a Schwartz function with `𝓕 g` vanishing
-  outside a compact set `K`, then `𝓕 (g • u)` vanishes outside `s + K`
-  (`TemperedDistribution.isVanishingOn_fourier_smulLeftCLM`).
-* If `u ∈ Lᵖ` and `v ∈ L^q` have Fourier transforms vanishing outside compact sets `K₁` and `K₂`,
-  and `1/r = 1/p + 1/q` with `r ≥ 1`, then the Fourier transform of the product `u • v ∈ Lʳ`
-  vanishes outside `K₁ + K₂` (`MeasureTheory.Lp.isVanishingOn_fourier_smul`). For balls the radii
-  and the centres add (`MeasureTheory.Lp.isVanishingOn_fourier_smul_closedBall`).
+* If $`\mathcal{F} u` vanishes outside a set $`s` and $`g` is a Schwartz function with
+  $`\mathcal{F} g` vanishing outside a compact set $`K`, then $`\mathcal{F} (g \cdot u)` vanishes
+  outside $`s + K` ({forward}`TemperedDistribution.isVanishingOn_fourier_smulLeftCLM`).
+* If $`u \in L^p` and $`v \in L^q` have Fourier transforms vanishing outside compact sets $`K_1` and
+  $`K_2`, and $`1/r = 1/p + 1/q` with $`r \ge 1`, then the Fourier transform of the product
+  $`u \cdot v \in L^r` vanishes outside $`K_1 + K_2`
+  ({forward}`MeasureTheory.Lp.isVanishingOn_fourier_smul`). For balls the radii and the centres add
+  ({forward}`MeasureTheory.Lp.isVanishingOn_fourier_smul_closedBall`).
 
 This is the spectral localization behind Bony's paraproduct decomposition: the dyadic blocks of a
-bounded function, or of an element of a Besov space, are `L^∞` functions with spectra in balls and
-annuli, and the products
-`S_{j-1} f · Δⱼ g` and `Δⱼ f · Δₖ g` that make up the paraproducts and the resonant term then have
-spectra in annuli and balls of comparable size.
+bounded function, or of an element of a Besov space, are $`L^{\infty}` functions with spectra in
+balls and annuli, and the products $`S_{j-1} f \cdot \Delta_j g` and $`\Delta_j f \cdot \Delta_k g`
+that make up the paraproducts and the resonant term then have spectra in annuli and balls of
+comparable size.
 
 ## The argument
 
-For the first statement, `𝓕 (g • u) ψ = u (g • 𝓕 ψ) = 𝓕 u (T_g ψ)`, where `T_g ψ = 𝓕⁻ (g • 𝓕 ψ)`
-is convolution of `ψ` with `𝓕⁻ g = 𝓕 g (-·)` (`SchwartzMap.fourierMultiplierCLM_eq_convolution`).
-Hence `T_g ψ` is carried by the closed set `tsupport ψ - K`, which misses `s` when `tsupport ψ`
-misses `s + K`.
+For the first statement,
+$`\mathcal{F}(g \cdot u)(\psi) = u(g \cdot \mathcal{F} \psi) = \mathcal{F} u(T_g \psi)`, where
+$`T_g \psi = \mathcal{F}^- (g \cdot \mathcal{F} \psi)` is convolution of $`\psi` with
+$`\mathcal{F}^- g = \mathcal{F} g (-\cdot)`
+({name}`SchwartzMap.fourierMultiplierCLM_eq_convolution`). Hence $`T_g \psi` is carried by the
+closed set $`\operatorname{tsupport}(\psi) - K`, which misses $`s` when
+$`\operatorname{tsupport}(\psi)` misses $`s + K`.
 
 For the second, neither factor is a Schwartz function, so one factor is first written as a
-superposition of Schwartz functions. Fix a test function `φ` with `tsupport φ` disjoint from
-`K₁ + K₂`. The open set `U = (tsupport φ - K₂)ᶜ` contains `K₁`, so there is a smooth compactly
-supported `χ` equal to one near `K₁` with `tsupport χ ⊆ U`. Then `u = ψ ⋆ u` with `ψ = 𝓕⁻ χ`
-(`TemperedDistribution.ae_eq_fourierInv_convolution_of_isVanishingOn`), and Fubini's theorem
+superposition of Schwartz functions. Fix a test function $`\varphi` with
+$`\operatorname{tsupport}(\varphi)` disjoint from $`K_1 + K_2`. The open set
+$`U = (\operatorname{tsupport}(\varphi) - K_2)^c` contains $`K_1`, so there is a smooth compactly
+supported $`\chi` equal to one near $`K_1` with $`\operatorname{tsupport}(\chi) \subseteq U`. Then
+$`u = \psi \star u` with $`\psi = \mathcal{F}^- \chi`
+({name}`TemperedDistribution.ae_eq_fourierInv_convolution_of_isVanishingOn`), and Fubini's theorem
 gives
 
-`∫ 𝓕 φ • (u • v) = ∫ u y • ∫ (ψ (x - y) * 𝓕 φ x) • v x dx dy = ∫ u y • 𝓕 (ψ (· - y) • v) φ dy`.
+$`\int \mathcal{F} \varphi \cdot (u \cdot v) = \int u(y) \cdot \int (\psi(x - y) \, \mathcal{F} \varphi(x)) \cdot v(x) \, dx \, dy = \int u(y) \cdot \mathcal{F}(\psi(\cdot - y) \cdot v)(\varphi) \, dy`.
 
-The Fourier transform of `ψ (· - y)` is a phase times `χ`, so by the first statement
-`𝓕 (ψ (· - y) • v)` vanishes outside `K₂ + tsupport χ`, which misses `tsupport φ` by the choice of
-`U`. The double integral converges absolutely: for fixed `x` the inner integral in `y` is bounded
-by `‖ψ‖_{p'} ‖u‖_p` by Hölder's inequality, and `𝓕 φ • v` is integrable.
+The Fourier transform of $`\psi (\cdot - y)` is a phase times $`\chi`, so by the first statement
+$`\mathcal{F} (\psi (\cdot - y) \cdot v)` vanishes outside $`K_2 + \operatorname{tsupport}(\chi)`,
+which misses $`\operatorname{tsupport}(\varphi)` by the choice of $`U`. The double integral
+converges absolutely: for fixed $`x` the inner integral in $`y` is bounded by
+$`\|\psi\|_{p'} \|u\|_p` by Hölder's inequality, and $`\mathcal{F} \varphi \cdot v` is integrable.
 
 ## Main declarations
 
-* `TemperedDistribution.isVanishingOn_fourier_smulLeftCLM`: multiplying by a Schwartz function
-  whose spectrum lies in `K` adds `K` to the spectrum.
-* `MeasureTheory.Lp.isVanishingOn_fourier_smul`: the spectrum of a product of two `Lᵖ` functions
-  with compact spectra lies in the sum of their spectra.
-* `MeasureTheory.Lp.isVanishingOn_fourier_smul_closedBall`: the same for spectra in balls.
+* {forward}`TemperedDistribution.isVanishingOn_fourier_smulLeftCLM`: multiplying by a Schwartz
+  function whose spectrum lies in $`K` adds $`K` to the spectrum.
+* {forward}`MeasureTheory.Lp.isVanishingOn_fourier_smul`: the spectrum of a product of two $`L^p`
+  functions with compact spectra lies in the sum of their spectra.
+* {forward}`MeasureTheory.Lp.isVanishingOn_fourier_smul_closedBall`: the same for spectra in balls.
 
 ## References
 
@@ -84,10 +95,10 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
 namespace TemperedDistribution
 
 omit [CompleteSpace F] in
-/-- **Multiplication by a band-limited Schwartz function shifts the spectrum.** If the Fourier
-transform of a tempered distribution `u` vanishes outside `s`, and `g` is a Schwartz function whose
-Fourier transform vanishes outside a compact set `K`, then the Fourier transform of `g • u`
-vanishes outside `s + K`. -/
+/-- *Multiplication by a band-limited Schwartz function shifts the spectrum.* If the Fourier
+transform of a tempered distribution {lean}`u` vanishes outside {lean}`s`, and {lean}`g` is a
+Schwartz function whose Fourier transform vanishes outside a compact set {lean}`K`, then the Fourier
+transform of $`g \cdot u` vanishes outside $`s + K`. -/
 theorem isVanishingOn_fourier_smulLeftCLM {u : 𝓢'(E, F)} {s K : Set E}
     (hu : IsVanishingOn (𝓕 u : 𝓢'(E, F)) sᶜ) {g : 𝓢(E, ℂ)} (hK : IsCompact K)
     (hgK : support ⇑(𝓕 g : 𝓢(E, ℂ)) ⊆ K) :
@@ -119,9 +130,10 @@ end TemperedDistribution
 namespace MeasureTheory.Lp
 
 omit [CompleteSpace F] in
-/-- The integrand `(x, y) ↦ (ψ (x - y) • u y) • (θ x • v x)` of the pairing of `u • v` with `θ`,
-after `u` is written as the convolution `ψ ⋆ u`, is integrable on `E × E`: for fixed `x` the
-integral in `y` is at most `‖ψ‖_{p'} ‖u‖_p` by Hölder's inequality, and `θ • v` is integrable. -/
+/-- The integrand $`(x, y) \mapsto (\psi (x - y) \cdot u y) \cdot (\theta x \cdot v x)` of the
+pairing of $`u \cdot v` with {lean}`θ`, after {lean}`u` is written as the convolution
+$`\psi \star u`, is integrable on $`E \times E`: for fixed $`x` the integral in $`y` is at most
+$`\|\psi\|_{p'} \|u\|_p` by Hölder's inequality, and $`\theta \cdot v` is integrable. -/
 private theorem integrable_smul_smul {p q : ℝ≥0∞} [hp : Fact (1 ≤ p)] [Fact (1 ≤ q)]
     (ψ θ : 𝓢(E, ℂ)) (u : Lp ℂ p (volume : Measure E)) (v : Lp F q (volume : Measure E)) :
     Integrable (uncurry fun x y ↦ (ψ (x - y) • u y) • (θ x • v x))
@@ -159,9 +171,9 @@ private theorem integrable_smul_smul {p q : ℝ≥0∞} [hp : Fact (1 ≤ p)] [F
     _ = C * ∫⁻ x, ‖θ x • v x‖ₑ := lintegral_const_mul' _ _ hC.ne
     _ < ∞ := ENNReal.mul_lt_top hC hθv.2
 
-/-- **The spectrum of a product.** Let `u ∈ Lᵖ` and `v ∈ L^q` have Fourier transforms vanishing
-outside compact sets `K₁` and `K₂`, and let `1/r = 1/p + 1/q` with `r ≥ 1`. Then the Fourier
-transform of the product `u • v ∈ Lʳ` vanishes outside `K₁ + K₂`. -/
+/-- *The spectrum of a product.* Let $`u \in L^p` and $`v \in L^q` have Fourier transforms vanishing
+outside compact sets {lean}`K₁` and {lean}`K₂`, and let $`1/r = 1/p + 1/q` with $`r \ge 1`. Then the
+Fourier transform of the product $`u \cdot v \in L^r` vanishes outside $`K_1 + K_2`. -/
 theorem isVanishingOn_fourier_smul {p q r : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)]
     [Fact (1 ≤ r)] [p.HolderTriple q r] {u : Lp ℂ p (volume : Measure E)}
     {v : Lp F q (volume : Measure E)} {K₁ K₂ : Set E} (hK₁ : IsCompact K₁) (hK₂ : IsCompact K₂)
@@ -232,10 +244,10 @@ theorem isVanishingOn_fourier_smul {p q r : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (
         integral_integral_swap (integrable_smul_smul ψ (𝓕 φ) u v)
     _ = 0 := by simp only [hzero, integral_zero]
 
-/-- **The spectrum of a product of band-limited functions.** If `u ∈ Lᵖ` and `v ∈ L^q` have Fourier
-transforms vanishing outside the closed balls of radii `R₁, R₂ ≥ 0` about `a` and `b`, and
-`1/r = 1/p + 1/q` with `r ≥ 1`, then the Fourier transform of `u • v ∈ Lʳ` vanishes outside the
-closed ball of radius `R₁ + R₂` about `a + b`. -/
+/-- *The spectrum of a product of band-limited functions.* If $`u \in L^p` and $`v \in L^q` have
+Fourier transforms vanishing outside the closed balls of radii $`R_1, R_2 \ge 0` about {lean}`a` and
+{lean}`b`, and $`1/r = 1/p + 1/q` with $`r \ge 1`, then the Fourier transform of
+$`u \cdot v \in L^r` vanishes outside the closed ball of radius $`R_1 + R_2` about $`a + b`. -/
 theorem isVanishingOn_fourier_smul_closedBall {p q r : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)]
     [Fact (1 ≤ r)] [p.HolderTriple q r] {u : Lp ℂ p (volume : Measure E)}
     {v : Lp F q (volume : Measure E)} {a b : E} {R₁ R₂ : ℝ} (hR₁ : 0 ≤ R₁) (hR₂ : 0 ≤ R₂)

@@ -8,47 +8,52 @@ module
 public import TauCeti.Analysis.Convex.Sequence.Face
 import TauCeti.Analysis.Convex.Sequence.Vertex
 import TauCeti.Analysis.Convex.Sequence.Derivative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first break of a convex height sequence
 
-A height sequence `h : ℕ → WithTop ℝ` has its *first break* at `j`, with first slope `m`, when
-its finite domain starts at some `a < j`, every unit edge from `a` to `j` is finite of slope `m`,
-and the unit edge leaving `j` is either missing or has slope strictly greater than `m`. Thus the
-first segment of the polygon ends at `j`, and the slope genuinely increases there unless `j` is
-the last point of a finite domain, as for the endpoint of the Newton polygon of a polynomial.
-The first break and its slope are unique.
+A height sequence {forward_lean}`(h : ℕ → WithTop ℝ)` has its _first break_ at $`j`, with first
+slope $`m`, when its finite domain starts at some $`a < j`, every unit edge from $`a` to $`j` is
+finite of slope $`m`, and the unit edge leaving $`j` is either missing or has slope strictly greater
+than $`m`. Thus the first segment of the polygon ends at $`j`, and the slope genuinely increases
+there unless $`j` is the last point of a finite domain, as for the endpoint of the Newton polygon of
+a polynomial. The first break and its slope are unique.
 
-For a convex sequence, a first break at `j` of slope `m` is the same as a finite face of slope
-`m` running from the first finite index `a` to `j`, with positive width `a < j`. For the lower
-convex envelope of an arbitrary point set `y` whose first finite point is `a`, this gives the
-coefficient-line criterion `IsLowerConvexEnvelope.isFirstBreak_iff`: the envelope has its first
-break at `j` with slope `m` exactly when `a < j`, some line of slope `m` supports `y` and passes
-through the points at `a` and `j`, and some line of strictly larger slope through the point at
-`j` supports `y` at every index after `j`. The second line cannot be replaced by pointwise strict
-inequalities after `j`: points lying strictly above the line of slope `m` after `j` but
-approaching it allow the envelope to continue along a ray of slope `m` beyond `j`.
+For a convex sequence, a first break at $`j` of slope $`m` is the same as a finite face of slope
+$`m` running from the first finite index $`a` to $`j`, with positive width $`a < j`. For the lower
+convex envelope of an arbitrary point set $`y` whose first finite point is $`a`, this gives the
+coefficient-line criterion
+{forward (full := TauCeti.IsLowerConvexEnvelope.isFirstBreak_iff)}`IsLowerConvexEnvelope.isFirstBreak_iff`:
+the envelope has its first break at $`j` with slope $`m` exactly when $`a < j`, some line of slope
+$`m` supports $`y` and passes through the points at $`a` and $`j`, and some line of strictly larger
+slope through the point at $`j` supports $`y` at every index after $`j`. The second line cannot be
+replaced by pointwise strict inequalities after $`j`: points lying strictly above the line of slope
+$`m` after $`j` but approaching it allow the envelope to continue along a ray of slope $`m` beyond
+$`j`.
 
 ## Main definitions
 
-* `TauCeti.IsFirstBreak h m j`: the height sequence `h` has its first break at `j`, with first
-  slope `m`.
+* {forward_lean}`TauCeti.IsFirstBreak h m j`: the height sequence $`h` has its first break at $`j`,
+  with first slope $`m`.
 
 ## Main results
 
-* `TauCeti.IsFirstBreak.unique`: the first break and its slope are unique.
-* `TauCeti.IsConvexSeq.isFirstBreak_iff_isFiniteFace`: for a convex sequence, a first break at
-  `j` of slope `m` is a finite face of slope `m` from the first finite index `a < j` to `j`.
-* `TauCeti.IsLowerConvexEnvelope.isFirstBreak_iff`: the coefficient-line criterion for a first
-  break of a lower convex envelope.
-* `TauCeti.IsLowerConvexEnvelope.isFirstBreak_iff_of_finite`: for finitely many finite points,
-  the steeper line may be replaced by pointwise strict inequalities after `j`.
+* {forward}`TauCeti.IsFirstBreak.unique`: the first break and its slope are unique.
+* {forward}`TauCeti.IsConvexSeq.isFirstBreak_iff_isFiniteFace`: for a convex sequence, a first break
+  at $`j` of slope $`m` is a finite face of slope $`m` from the first finite index $`a < j` to $`j`.
+* {forward}`TauCeti.IsLowerConvexEnvelope.isFirstBreak_iff`: the coefficient-line criterion for a
+  first break of a lower convex envelope.
+* {forward}`TauCeti.IsLowerConvexEnvelope.isFirstBreak_iff_of_finite`: for finitely many finite
+  points, the steeper line may be replaced by pointwise strict inequalities after $`j`.
 
 ## References
 
-* N. Koblitz, *p-adic Numbers, p-adic Analysis, and Zeta-Functions*, second edition,
+* N. Koblitz, _p-adic Numbers, p-adic Analysis, and Zeta-Functions_, second edition,
   Graduate Texts in Mathematics 58, Springer, 1984, Chapter IV §§3–4.
-* M. Lazard, *Les zéros d'une fonction analytique d'une variable sur un corps valué complet*,
+* M. Lazard, _Les zéros d'une fonction analytique d'une variable sur un corps valué complet_,
   Publications Mathématiques de l'IHÉS 14 (1962), §1.
 -/
 
@@ -56,15 +61,16 @@ public section
 
 namespace TauCeti
 
-/-- The height sequence `h` has its *first break* at `j`, with first slope `m`: its finite domain
-starts at some `a < j`, every unit edge from `a` to `j` is finite of slope `m`, and the unit edge
-leaving `j`, if finite, has slope strictly greater than `m`. A missing edge after `j` is allowed,
-so the last point of a finite domain can be a first break. -/
+/-- The height sequence {lean}`h` has its _first break_ at {lean}`j`, with first slope {lean}`m`:
+its finite domain starts at some $`a < j`, every unit edge from $`a` to {lean}`j` is finite of slope
+{lean}`m`, and the unit edge leaving {lean}`j`, if finite, has slope strictly greater than
+{lean}`m`. A missing edge after {lean}`j` is allowed, so the last point of a finite domain can be a
+first break. -/
 def IsFirstBreak (h : ℕ → WithTop ℝ) (m : ℝ) (j : ℕ) : Prop :=
   ∃ a < j, (∀ n < a, h n = ⊤) ∧ (∀ i ∈ Set.Ico a j, i ∈ finiteEdges h ∧ unitSlope h i = m) ∧
     (j ∈ finiteEdges h → m < unitSlope h j)
 
-/-- Unfolding of `IsFirstBreak`. -/
+/-- Unfolding of {name}`IsFirstBreak`. -/
 theorem isFirstBreak_iff {h : ℕ → WithTop ℝ} {m : ℝ} {j : ℕ} :
     IsFirstBreak h m j ↔ ∃ a < j, (∀ n < a, h n = ⊤) ∧
       (∀ i ∈ Set.Ico a j, i ∈ finiteEdges h ∧ unitSlope h i = m) ∧
@@ -114,8 +120,8 @@ theorem IsFirstBreak.unique {h : ℕ → WithTop ℝ} {m m' : ℝ} {j j' : ℕ}
   · obtain ⟨hj, hjm⟩ := hedge j' ⟨haj'.le, hjj⟩
     exact absurd (hnext' hj) (by rw [hjm]; exact lt_irrefl m)
 
-/-- For a convex height sequence, a first break at `j` of slope `m` is exactly a finite face of
-slope `m` running from the first finite index `a < j` to `j`. -/
+/-- For a convex height sequence, a first break at {lean}`j` of slope {lean}`m` is exactly a finite
+face of slope {lean}`m` running from the first finite index $`a < j` to {lean}`j`. -/
 theorem IsConvexSeq.isFirstBreak_iff_isFiniteFace {h : ℕ → WithTop ℝ} (hh : IsConvexSeq h)
     {m : ℝ} {j : ℕ} :
     IsFirstBreak h m j ↔ ∃ a < j, (∀ n < a, h n = ⊤) ∧ IsFiniteFace h m a j := by
@@ -162,15 +168,17 @@ namespace IsLowerConvexEnvelope
 
 variable {y h : ℕ → WithTop ℝ}
 
-/-- The lower convex envelope of `y` is infinite before the first finite point of `y`. -/
+/-- The lower convex envelope of {lean}`y` is infinite before the first finite point of {lean}`y`.
+-/
 private theorem eq_top_of_lt (hh : IsLowerConvexEnvelope y h) {a : ℕ}
     (hpre : ∀ n < a, y n = ⊤) {n : ℕ} (hn : n < a) : h n = ⊤ := by
   rw [hh.eq_lowerConvexEnvelope]
   exact lowerConvexEnvelope_eq_top_of_forall_le fun i hi ↦ hpre i (hi.trans_lt hn)
 
-/-- If a line of slope `m` supports `y` and passes through the first point `a` of `y` and the
-point at `j > a`, and a line of strictly larger slope through the point at `j` supports `y` from
-`j` on, then the envelope has the finite face `[a, j]` of slope `m`. -/
+/-- If a line of slope {lean}`m` supports {lean}`y` and passes through the first point {lean}`a` of
+{lean}`y` and the point at $`j > a`, and a line of strictly larger slope through the point at
+{lean}`j` supports {lean}`y` from {lean}`j` on, then the envelope has the finite face $`[a, j]` of
+slope {lean}`m`. -/
 private theorem isFiniteFace_of_isSupportingLine (hh : IsLowerConvexEnvelope y h) {a : ℕ}
     (hpre : ∀ n < a, y n = ⊤) {m c τ : ℝ} {j : ℕ} (haj : a < j) (hc : IsSupportingLine y m c)
     (hca : a ∈ supportingFace y m c) (hcj : j ∈ supportingFace y m c) (hτ : m < τ)
@@ -202,12 +210,13 @@ private theorem isFiniteFace_of_isSupportingLine (hh : IsLowerConvexEnvelope y h
   · exact (hh.isConvexSeq.ordConnected_supportingFace hch).out
       (hh.supportingFace_subset hc hca) (hh.supportingFace_subset hc hcj)
 
-/-- **Coefficient-line criterion for a first break.** Let `h` be the lower convex envelope of
-`y`, and let `a` be the first index with `y a` finite. Then `h` has its first break at `j` with
-slope `m` if and only if `a < j`, some line of slope `m` supports `y` and passes through the
-points of `y` at `a` and at `j`, and some line of strictly larger slope `τ` through the point at
-`j` lies below `y` at every index from `j` on. The last condition is stated for the shifted
-sequence `n ↦ y (j + n)`, whose supporting line of slope `τ` has intercept `c + m * j`. -/
+/-- *Coefficient-line criterion for a first break.* Let {lean}`h` be the lower convex envelope of
+{lean}`y`, and let {lean}`a` be the first index with {lean}`y a` finite. Then {lean}`h` has its
+first break at {lean}`j` with slope {lean}`m` if and only if $`a < j`, some line of slope {lean}`m`
+supports {lean}`y` and passes through the points of {lean}`y` at {lean}`a` and at {lean}`j`, and
+some line of strictly larger slope $`\tau` through the point at {lean}`j` lies below {lean}`y` at
+every index from {lean}`j` on. The last condition is stated for the shifted sequence
+$`n \mapsto y (j + n)`, whose supporting line of slope $`\tau` has intercept $`c + m \cdot j`. -/
 theorem isFirstBreak_iff (hh : IsLowerConvexEnvelope y h) {a : ℕ} (hya : y a ≠ ⊤)
     (hpre : ∀ n < a, y n = ⊤) {m : ℝ} {j : ℕ} :
     IsFirstBreak h m j ↔ a < j ∧ ∃ c : ℝ, IsSupportingLine y m c ∧
@@ -242,9 +251,9 @@ theorem isFirstBreak_iff (hh : IsLowerConvexEnvelope y h) {a : ℕ} (hya : y a �
     exact ⟨a, haj, fun n hn ↦ hh.eq_top_of_lt hpre hn,
       hh.isFiniteFace_of_isSupportingLine hpre haj hc hca hcj hτ hτc⟩
 
-/-- A line of slope `m` through `(j, c + m * j)` lying strictly below finitely many points after
-`j` can be rotated about that point to a line of strictly larger slope that still lies below
-them. -/
+/-- A line of slope {lean}`m` through $`(j, c + m \cdot j)` lying strictly below finitely many
+points after {lean}`j` can be rotated about that point to a line of strictly larger slope that still
+lies below them. -/
 private theorem exists_gt_isSupportingLine_of_finite {y : ℕ → WithTop ℝ}
     (hfin : {n | y n ≠ ⊤}.Finite) {m c : ℝ} {j : ℕ} (hj : y j = ((c + m * j : ℝ) : WithTop ℝ))
     (hlt : ∀ n, j < n → ((c + m * n : ℝ) : WithTop ℝ) < y n) :
@@ -276,12 +285,13 @@ private theorem exists_gt_isSupportingLine_of_finite {y : ℕ → WithTop ℝ}
   rw [le_div_iff₀ hk'] at hε'
   nlinarith
 
-/-- **Coefficient-line criterion for a first break, finitely many points.** If `y` has only
+/-- *Coefficient-line criterion for a first break, finitely many points.* If {lean}`y` has only
 finitely many finite points, as for the coefficient heights of a polynomial, the steeper line of
-`IsLowerConvexEnvelope.isFirstBreak_iff` may be replaced by pointwise strict inequalities: the
-envelope has its first break at `j` with slope `m` if and only if `a < j`, some line of slope `m`
-supports `y` and passes through the points at `a` and at `j`, and every point after `j` lies
-strictly above that line. Without finiteness the strict inequalities do not suffice. -/
+{name}`IsLowerConvexEnvelope.isFirstBreak_iff` may be replaced by pointwise strict inequalities: the
+envelope has its first break at {lean}`j` with slope {lean}`m` if and only if $`a < j`, some line of
+slope {lean}`m` supports {lean}`y` and passes through the points at {lean}`a` and at {lean}`j`, and
+every point after {lean}`j` lies strictly above that line. Without finiteness the strict
+inequalities do not suffice. -/
 theorem isFirstBreak_iff_of_finite (hh : IsLowerConvexEnvelope y h)
     (hfin : {n | y n ≠ ⊤}.Finite) {a : ℕ} (hya : y a ≠ ⊤) (hpre : ∀ n < a, y n = ⊤) {m : ℝ}
     {j : ℕ} :

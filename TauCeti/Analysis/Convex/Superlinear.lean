@@ -11,11 +11,14 @@ public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import Mathlib.Analysis.Convex.Strong.InnerProductSpace
 import TauCeti.Analysis.Convex.Function.Minimizer
 import TauCeti.Analysis.Convex.Function.Uniform
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugates of superlinear convex functions
 
-A real function is superlinear here when `h x / ‖x‖` tends to infinity outside compact
+A real function is superlinear here when $`h x / \|x\|` tends to infinity outside compact
 sets. Subtracting a continuous linear functional then gives a coercive function. Thus a
 lower semicontinuous superlinear function on a proper normed space attains every tilted minimum.
 For a strictly convex function the minimizer is unique. In finite-dimensional real inner
@@ -24,26 +27,26 @@ unique point at which the conjugate supremum is attained, without assuming that 
 original function is differentiable; when the function is differentiable, the conjugate
 gradient is the two-sided inverse of its gradient.
 
-The conjugate and subgradient reciprocity are those of `TauCeti.Analysis.Convex.Conjugate.Basic`
-and `TauCeti.Analysis.Convex.Subdifferential.Basic`. Tilted minima are attained on compact
-sublevels.
-Continuity of the minimizer uses the local boundedness of
-conjugate subgradients and `IsCompact.tendsto_nhds_of_unique_mapClusterPt`.
+The conjugate and subgradient reciprocity are those of
+{module}`TauCeti.Analysis.Convex.Conjugate.Basic` and
+{module}`TauCeti.Analysis.Convex.Subdifferential.Basic`. Tilted minima are attained on compact
+sublevels. Continuity of the minimizer uses the local boundedness of conjugate subgradients and
+{name}`IsCompact.tendsto_nhds_of_unique_mapClusterPt`.
 
 ## Main statements
 
-* `LowerSemicontinuous.exists_isMinOn_sub_of_superlinear` gives a tilted minimizer.
-* `LowerSemicontinuous.exists_forall_mul_norm_sub_le_of_superlinear` bounds such a function below
-  by every linear function of the norm, up to a constant.
-* `LowerSemicontinuous.isGreatest_legendreTransformToReal` characterizes the real transform
+* {forward}`LowerSemicontinuous.exists_isMinOn_sub_of_superlinear` gives a tilted minimizer.
+* {forward}`LowerSemicontinuous.exists_forall_mul_norm_sub_le_of_superlinear` bounds such a function
+  below by every linear function of the norm, up to a constant.
+* {forward}`LowerSemicontinuous.isGreatest_legendreTransformToReal` characterizes the real transform
   as the attained maximum on a proper real inner product space.
-* `StrictConvexOn.contDiff_legendreTransformToReal_of_superlinear` gives continuous
+* {forward}`StrictConvexOn.contDiff_legendreTransformToReal_of_superlinear` gives continuous
   differentiability in finite dimension.
 
 ## References
 
-* R. T. Rockafellar, *Convex Analysis*, Princeton University Press, 1970, §26.
-* W. Gangbo and R. J. McCann, *The geometry of optimal transportation*, Acta Math. 177
+* R. T. Rockafellar, _Convex Analysis_, Princeton University Press, 1970, §26.
+* W. Gangbo and R. J. McCann, _The geometry of optimal transportation_, Acta Math. 177
   (1996), for the inverse subgradient in strictly convex displacement costs.
 -/
 
@@ -60,8 +63,9 @@ section Seminormed
 
 variable {E : Type*} [SeminormedAddCommGroup E] [ProperSpace E] {h : E → ℝ}
 
-/-- A lower semicontinuous superlinear function on a proper space dominates every linear growth
-of the norm: for every slope `K` there is a constant `M` with `K ‖x‖ - M ≤ h x` everywhere. -/
+/-- A lower semicontinuous superlinear function on a proper space dominates every linear growth of
+the norm: for every slope {lean}`K` there is a constant $`M` with $`K \|x\| - M \le h x` everywhere.
+-/
 theorem _root_.LowerSemicontinuous.exists_forall_mul_norm_sub_le_of_superlinear
     (hc : LowerSemicontinuous h) (hh : Tendsto (fun x => h x / ‖x‖) (cocompact E) atTop)
     (K : ℝ) : ∃ M, ∀ x, K * ‖x‖ - M ≤ h x := by
@@ -311,8 +315,9 @@ theorem
   rw [(hgrad y).1.gradient]
   exact (hgrad y).2 x
 
-/-- At a point where a strictly convex superlinear function `h` is differentiable, `y = ∇h x`
-holds if and only if `x` is the gradient of the real representative of `h⋆` at `y`. -/
+/-- At a point where a strictly convex superlinear function {lean}`h` is differentiable,
+$`y = \nabla h x` holds if and only if {lean}`x` is the gradient of the real representative of
+$`h^\star` at {lean}`y`. -/
 theorem _root_.StrictConvexOn.eq_gradient_iff_eq_gradient_legendreTransformToReal_of_superlinear
     (hs : StrictConvexOn ℝ univ h)
     (hh : Tendsto (fun x => h x / ‖x‖) (cocompact E) atTop) {x : E}

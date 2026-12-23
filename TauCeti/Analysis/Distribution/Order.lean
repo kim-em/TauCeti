@@ -9,35 +9,38 @@ public import Mathlib.Analysis.Distribution.Distribution
 import Mathlib.Analysis.LocallyConvex.Barrelled
 import TauCeti.Analysis.Distribution.TestFunction.Basic
 import TauCeti.Analysis.Distribution.TestFunction.Frechet
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local finite order of distributions
 
-A distribution has finite order on each compact set: for a compact `K ⊆ Ω` its value on a test
-function supported in `K` is bounded by a constant times a bound on the derivatives of the test
-function up to some fixed order `N`, which is at most the order of the distribution.
+A distribution has finite order on each compact set: for a compact $`K \subseteq \Omega` its value
+on a test function supported in $`K` is bounded by a constant times a bound on the derivatives of
+the test function up to some fixed order $`N`, which is at most the order of the distribution.
 
 The order and the constant can be chosen uniformly for a set of distributions which is bounded at
-every test function: the space `𝓓^{n}_{K}(E, ℝ)` of `C^n` functions supported in `K` is a Fréchet
-space, hence barrelled (`ContDiffMapSupportedIn.instBaireSpace`), so by the Banach–Steinhaus
-theorem such a set is equicontinuous on it.
+every test function: the space $`\mathcal{D}^n_K(E, \mathbb{R})` of $`C^n` functions supported in
+$`K` is a Fréchet space, hence barrelled ({name}`ContDiffMapSupportedIn.instBaireSpace`), so by the
+Banach–Steinhaus theorem such a set is equicontinuous on it.
 
 ## Main declarations
 
-* `Distribution.exists_forall_norm_apply_le_of_bddAbove`: a set of distributions of order at most
-  `n` which is bounded at every test function has a uniform finite order `N ≤ n` on each compact
-  set.
-* `Distribution.exists_norm_apply_le`: a distribution of order at most `n` has finite order
-  `N ≤ n` on each compact set.
-* `Distribution.isLittleO_apply_of_norm_iteratedFDeriv_le`: a map with such a finite-order bound
-  sends a family of test functions whose derivatives up to that order are `o(‖g‖)` along a filter
-  to an `o(‖g‖)` family.
+* {forward}`Distribution.exists_forall_norm_apply_le_of_bddAbove`: a set of distributions of order
+  at most $`n` which is bounded at every test function has a uniform finite order $`N \le n` on each
+  compact set.
+* {forward}`Distribution.exists_norm_apply_le`: a distribution of order at most $`n` has finite
+  order $`N \le n` on each compact set.
+* {forward}`Distribution.isLittleO_apply_of_norm_iteratedFDeriv_le`: a map with such a finite-order
+  bound sends a family of test functions whose derivatives up to that order are $`o(\|g\|)` along a
+  filter to an $`o(\|g\|)` family.
 
 ## References
 
-* [L. Hörmander, *The Analysis of Linear Partial Differential Operators I*][hormander2003], §2.1
-  and Theorem 2.1.8.
-* F. Trèves, *Topological Vector Spaces, Distributions and Kernels*, Academic Press, 1967,
+* {cite "hormander2003"}[L. Hörmander, _The Analysis of Linear Partial Differential Operators I_],
+  §2.1 and Theorem 2.1.8.
+* F. Trèves, _Topological Vector Spaces, Distributions and Kernels_, Academic Press, 1967,
   Chapter 33 (the Banach–Steinhaus theorem in barrelled spaces).
 -/
 
@@ -51,11 +54,11 @@ namespace Distribution
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [SeminormedAddCommGroup F] [NormedSpace ℝ F] {Ω : Opens E} {n : ℕ∞}
 
-/-- **Uniform finite order of a pointwise bounded set of distributions** (Banach–Steinhaus). Let
-`B` be a set of distributions of order at most `n` whose values at every test function are
-bounded. For a compact `K ⊆ Ω` there are an order `N ≤ n` and a constant `C` such that
-`‖T φ‖ ≤ C * M` for every `T ∈ B` and every test function `φ` supported in `K` whose derivatives
-of order at most `N` are all bounded by `M`. -/
+/-- *Uniform finite order of a pointwise bounded set of distributions* (Banach–Steinhaus). Let
+{lean}`B` be a set of distributions of order at most {lean}`n` whose values at every test function
+are bounded. For a compact $`K \subseteq \Omega` there are an order $`N \le n` and a constant $`C`
+such that $`\|T(\varphi)\| \le C \cdot M` for every $`T \in B` and every test function $`\varphi`
+supported in {lean}`K` whose derivatives of order at most $`N` are all bounded by $`M`. -/
 theorem exists_forall_norm_apply_le_of_bddAbove {B : Set 𝓓'^{n}(Ω, F)}
     (hB : ∀ φ : 𝓓^{n}(Ω, ℝ), BddAbove ((fun T : 𝓓'^{n}(Ω, F) ↦ ‖T φ‖) '' B))
     {K : Compacts E} (hK : (K : Set E) ⊆ Ω) :
@@ -95,11 +98,11 @@ theorem exists_forall_norm_apply_le_of_bddAbove {B : Set 𝓓'^{n}(Ω, F)}
       rw [ContDiffMapSupportedIn.seminorm_le_iff ℝ hM]
       exact fun hin x _ ↦ hφM i (Finset.le_sup (f := id) (Finset.mem_filter.2 ⟨hi, hin⟩)) x
 
-/-- **A distribution has finite order on each compact set.** For a distribution `T` of order at
-most `n` and a compact `K ⊆ Ω`, there are an order `N ≤ n` and a constant `C` such that
-`‖T φ‖ ≤ C * M` for every test function `φ` supported in `K` whose derivatives of order at most
-`N` are all bounded by `M`. This is the case `B = {T}` of
-`Distribution.exists_forall_norm_apply_le_of_bddAbove`. -/
+/-- *A distribution has finite order on each compact set.* For a distribution {lean}`T` of order at
+most {lean}`n` and a compact $`K \subseteq \Omega`, there are an order $`N \le n` and a constant
+$`C` such that $`\|T(\varphi)\| \le C \cdot M` for every test function $`\varphi` supported in
+{lean}`K` whose derivatives of order at most $`N` are all bounded by $`M`. This is the case
+$`B = \{T\}` of {name}`Distribution.exists_forall_norm_apply_le_of_bddAbove`. -/
 theorem exists_norm_apply_le (T : 𝓓'^{n}(Ω, F)) {K : Compacts E} (hK : (K : Set E) ⊆ Ω) :
     ∃ (N : ℕ) (C : ℝ), (N : ℕ∞) ≤ n ∧ 0 ≤ C ∧ ∀ φ : 𝓓^{n}(Ω, ℝ), tsupport φ ⊆ K → ∀ M, 0 ≤ M →
       (∀ i ≤ N, ∀ x, ‖iteratedFDeriv ℝ i φ x‖ ≤ M) → ‖T φ‖ ≤ C * M := by
@@ -107,12 +110,14 @@ theorem exists_norm_apply_le (T : 𝓓'^{n}(Ω, F)) {K : Compacts E} (hK : (K : 
     exists_forall_norm_apply_le_of_bddAbove (B := {T}) (fun φ ↦ by simp) hK
   exact ⟨N, C, hN, hC, h T rfl⟩
 
-/-- **Finite order turns `o(‖g‖)` derivative bounds into `o(‖g‖)` values.** Let `P` satisfy a
-finite-order bound of order `N` on `K`, as in `Distribution.exists_norm_apply_le`. If along a
-filter `l` the test functions `R h` are eventually supported in `K` and, for every `ε > 0`, their
-derivatives of order at most `N` are eventually bounded by `ε * ‖g h‖`, then
-`P (R h) = o(‖g h‖)` along `l`. This is the step that differentiates a pairing of a distribution
-with a smooth family of test functions (with `l = 𝓝 0` and `g = id`). -/
+/-- *Finite order turns $`o(\|g\|)` derivative bounds into $`o(\|g\|)` values.* Let {lean}`P`
+satisfy a finite-order bound of order {lean}`N` on {lean}`K`, as in
+{name}`Distribution.exists_norm_apply_le`. If along a filter {lean}`l` the test functions $`R(h)`
+are eventually supported in {lean}`K` and, for every $`\varepsilon > 0`, their derivatives of order
+at most {lean}`N` are eventually bounded by $`\varepsilon \cdot \|g(h)\|`, then
+$`P (R h) = o(\|g h\|)` along {lean}`l`. This is the step that differentiates a pairing of a
+distribution with a smooth family of test functions (with $`l = \mathcal{N} 0` and
+$`g = \operatorname{id}`). -/
 theorem isLittleO_apply_of_norm_iteratedFDeriv_le {X Y F' G : Type*} [Norm Y]
     [NormedAddCommGroup F'] [NormedSpace ℝ F'] [Norm G] {K : Set E} {N : ℕ} {C : ℝ}
     {P : 𝓓^{n}(Ω, F') → G}

@@ -12,18 +12,22 @@ import TauCeti.Analysis.Convex.Polyhedron.Simplex
 import TauCeti.Analysis.Convex.SimplicialComplex.Arrangement
 import TauCeti.Analysis.Convex.SimplicialComplex.Glue
 import TauCeti.Analysis.Convex.SimplicialComplex.Relative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Triangulating the union of two polyhedra
 
-Let `K` and `L` be finite geometric simplicial complexes in a finite-dimensional real normed space.
-Their underlying spaces may meet in an arbitrary way, so the faces of `K` and `L` together are in
-general not a simplicial complex. They become one after subdivision: there are finite subdivisions
-`K'` of `K` and `L'` of `L` whose faces together form a finite simplicial complex `M`, with
-`|M| = |K| ∪ |L|` (`Geometry.SimplicialComplex.exists_space_eq_union`). In particular `K'` and
-`L'` are subcomplexes of `M`, and the intersection `|K| ∩ |L|` is triangulated by the faces they
-have in common. This is the union counterpart of the triangulation of `|K| ∩ |L|` in
-`TauCeti.Analysis.Convex.SimplicialComplex.CommonSubdivision.Basic`.
+Let $`K` and $`L` be finite geometric simplicial complexes in a finite-dimensional real normed
+space. Their underlying spaces may meet in an arbitrary way, so the faces of $`K` and $`L` together
+are in general not a simplicial complex. They become one after subdivision: there are finite
+subdivisions $`K'` of $`K` and $`L'` of $`L` whose faces together form a finite simplicial complex
+$`M`, with $`|M| = |K| \cup |L|` ({forward}`Geometry.SimplicialComplex.exists_space_eq_union`). In
+particular $`K'` and $`L'` are subcomplexes of $`M`, and the intersection $`|K| \cap |L|` is
+triangulated by the faces they have in common. This is the union counterpart of the triangulation of
+$`|K| \cap |L|` in
+{module -checked}`TauCeti.Analysis.Convex.SimplicialComplex.CommonSubdivision.Basic`.
 
 The theorem is what makes rectilinear complexes in a coordinate chart fit together. In Munkres'
 construction of a smooth triangulation of a manifold, two embedded complexes are made rectilinear
@@ -31,27 +35,27 @@ near their overlap in a chart, and their images there must then be triangulated 
 containing subdivisions of both. It equally underlies the triangulation of a PL manifold chart
 by chart.
 
-The proof first subdivides `K` along the simplices of `L` so that every simplex of the
-subdivision `K₁` whose open simplex meets a simplex `u` of `L` lies in `u`
-(`Geometry.SimplicialComplex.exists_isSubdivision_convexHull_subset_of_inter_nonempty`), and
-then subdivides `L` along the simplices of `K₁` in the same way, obtaining `L₁`. The simplices of
-`K₁` lying in `|L|` then triangulate `|K| ∩ |L|`, and so do the simplices of `L₁` lying in `|K|`,
-the second triangulation subdividing the first. Extending the second one to a subdivision `K₂`
-of `K₁` (`Geometry.SimplicialComplex.IsSubdivision.exists_finite_extension`) makes `K₂` and `L₁`
-agree on `|K| ∩ |L|`, and they glue along this common subcomplex
-(`Geometry.SimplicialComplex.inter_convexHull_subset_convexHull_of_space_inter_subset`).
+The proof first subdivides $`K` along the simplices of $`L` so that every simplex of the subdivision
+$`K_1` whose open simplex meets a simplex $`u` of $`L` lies in $`u`
+({name}`Geometry.SimplicialComplex.exists_isSubdivision_convexHull_subset_of_inter_nonempty`), and
+then subdivides $`L` along the simplices of $`K_1` in the same way, obtaining $`L_1`. The simplices
+of $`K_1` lying in $`|L|` then triangulate $`|K| \cap |L|`, and so do the simplices of $`L_1` lying
+in $`|K|`, the second triangulation subdividing the first. Extending the second one to a subdivision
+$`K_2` of $`K_1` ({name}`Geometry.SimplicialComplex.IsSubdivision.exists_finite_extension`) makes
+$`K_2` and $`L_1` agree on $`|K| \cap |L|`, and they glue along this common subcomplex
+({name}`Geometry.SimplicialComplex.inter_convexHull_subset_convexHull_of_space_inter_subset`).
 
 ## Main results
 
-* `Geometry.SimplicialComplex.exists_space_eq_union`: two finite complexes have finite
+* {forward}`Geometry.SimplicialComplex.exists_space_eq_union`: two finite complexes have finite
   subdivisions whose faces together form a finite complex triangulating the union of their
   underlying spaces.
 
 ## References
 
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Springer (1972),
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Springer (1972),
   Chapter 2 (unions and intersections of polyhedra).
-* J. Munkres, *Elementary Differential Topology*, Annals of Math. Studies 54 (1966), Chapter II,
+* J. Munkres, _Elementary Differential Topology_, Annals of Math. Studies 54 (1966), Chapter II,
   Section 10 (fitting together embedded complexes).
 -/
 
@@ -64,10 +68,10 @@ namespace Geometry.SimplicialComplex
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {K L : SimplicialComplex ℝ E}
 
-/-- **Triangulating the union of two polyhedra.** Two finite geometric simplicial complexes `K`
-and `L` in a finite-dimensional real normed space have finite subdivisions `K'` and `L'` whose
-faces together form a finite simplicial complex `M`. Its underlying space is `|K| ∪ |L|`, it
-contains `K'` and `L'` as subcomplexes, and their common faces triangulate `|K| ∩ |L|`. -/
+/-- *Triangulating the union of two polyhedra.* Two finite geometric simplicial complexes {lean}`K`
+and {lean}`L` in a finite-dimensional real normed space have finite subdivisions $`K'` and $`L'`
+whose faces together form a finite simplicial complex $`M`. Its underlying space is $`|K| \cup |L|`,
+it contains $`K'` and $`L'` as subcomplexes, and their common faces triangulate $`|K| \cap |L|`. -/
 theorem exists_space_eq_union (hK : K.faces.Finite) (hL : L.faces.Finite) :
     ∃ K' L' M : SimplicialComplex ℝ E, K'.IsSubdivision K ∧ L'.IsSubdivision L ∧
       M.faces = K'.faces ∪ L'.faces ∧ M.space = K.space ∪ L.space ∧

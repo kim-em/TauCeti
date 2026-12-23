@@ -12,17 +12,21 @@ import TauCeti.Analysis.Distribution.Constancy.Basic
 import TauCeti.Analysis.Distribution.TestFunction.LineDeriv
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Primitive
 
+set_option doc.verso true
+
 /-!
 # Constancy of distributions on the real line
 
-A Banach-valued distribution on a connected nonempty open subset of the real line has zero
-first derivative exactly when it is integration against a unique constant. No order-zero or
-finite-mass assumption is needed. The local statement computes the constant using any
-integral-one test in a bounded interval: subtracting that test times the integral leaves a
-mean-zero test, which has a compactly supported smooth primitive in the same interval; this
-needs no completeness of `F`. For a Banach space `F`, the global statements are the case `E = ℝ`,
-`μ = volume` of `Distribution.existsUnique_eq_ofFun_const_of_forall_lineDerivOp_eq_zero` and
-`Distribution.lineDerivOp_ofFun_const`, since `∂_{v} T = v • ∂_{1} T` on the line.
+A Banach-valued distribution on a connected nonempty open subset of the real line has zero first
+derivative exactly when it is integration against a unique constant. No order-zero or finite-mass
+assumption is needed. The local statement computes the constant using any integral-one test in a
+bounded interval: subtracting that test times the integral leaves a mean-zero test, which has a
+compactly supported smooth primitive in the same interval; this needs no completeness of $`F`. For a
+Banach space $`F`, the global statements are the case $`E = \mathbb{R}`,
+$`\mu = \operatorname{volume}` of
+{name}`Distribution.existsUnique_eq_ofFun_const_of_forall_lineDerivOp_eq_zero` and
+{name}`Distribution.lineDerivOp_ofFun_const`, since $`\partial_{v} T = v \cdot \partial_{1} T` on
+the line.
 
 The corresponding theorem for finite-dimensional vector-valued tests identifies a functional
 annihilating derivatives with integration against one fixed continuous linear map. This is the
@@ -31,7 +35,7 @@ primitives up to a constant.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, §2.3,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, §2.3,
   distributions with vanishing derivatives.
 -/
 

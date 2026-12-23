@@ -8,27 +8,32 @@ module
 public import Mathlib.Analysis.Distribution.SchwartzSpace.Deriv
 import Mathlib.LinearAlgebra.Multilinear.Basis
 import TauCeti.Analysis.Normed.Module.ContinuousInverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Splitting off the jet of a Schwartz function
 
-Fix a point `x` of a finite-dimensional real normed space `E` and an order `N`. The derivatives of
-order at most `N` at `x` of a Schwartz function `f : E → F` with values in a finite-dimensional
-space `F` form its `N`-jet at `x`, a point of a finite-dimensional space depending continuously and
-linearly on `f`. This file shows that the jet can be split off continuously: there is a continuous
-linear map `P` on `𝓢(E, F)` such that `f - P f` is flat to order `N` at `x` (its derivatives of
-order at most `N` vanish there) and `P f` depends only on the `N`-jet of `f`, vanishing when that
-jet does (`SchwartzMap.exists_continuousLinearMap_iteratedFDeriv_sub_eq_zero`).
+Fix a point $`x` of a finite-dimensional real normed space $`E` and an order $`N`. The derivatives
+of order at most $`N` at $`x` of a Schwartz function $`f : E \to F` with values in a
+finite-dimensional space $`F` form its $`N`-jet at $`x`, a point of a finite-dimensional space
+depending continuously and linearly on $`f`. This file shows that the jet can be split off
+continuously: there is a continuous linear map $`P` on $`\mathcal{S}(E, F)` such that $`f - P(f)` is
+flat to order $`N` at $`x` (its derivatives of order at most $`N` vanish there) and $`P(f)` depends
+only on the $`N`-jet of $`f`, vanishing when that jet does
+({forward}`SchwartzMap.exists_continuousLinearMap_iteratedFDeriv_sub_eq_zero`).
 
-The map `P` is `σ ∘ J`, where `J` records the derivatives at `x` along tuples of basis vectors and
-`σ` is a continuous pseudo-inverse of `J`, `J ∘ σ ∘ J = J`, which exists because `J` has finite
-rank (`ContinuousLinearMap.hasGeneralizedInverse_of_finiteDimensional_range`).
+The map $`P` is $`\sigma \circ J`, where $`J` records the derivatives at $`x` along tuples of basis
+vectors and $`\sigma` is a continuous pseudo-inverse of $`J`, $`J \circ \sigma \circ J = J`, which
+exists because $`J` has finite rank
+({name}`ContinuousLinearMap.hasGeneralizedInverse_of_finiteDimensional_range`).
 
 Such a splitting reduces estimates for a functional bounded by Schwartz seminorms of order at most
-`N` to functions flat to order `N` at `x`, up to a functional of finite rank that only sees the
+$`N` to functions flat to order $`N` at $`x`, up to a functional of finite rank that only sees the
 jet. This is how the homogeneous Littlewood–Paley decomposition reconstructs every tempered
 distribution modulo distributions with spectrum at the origin
-(`TemperedDistribution.exists_tendsto_sum_homogeneousLittlewoodPaleyBlock_add`).
+({name (scope := "TauCeti.Analysis.Distribution.TemperedDistribution.HomogeneousLittlewoodPaley")}`TemperedDistribution.exists_tendsto_sum_homogeneousLittlewoodPaleyBlock_add`).
 -/
 
 public section
@@ -42,9 +47,9 @@ variable {𝕜 E F : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace �
   [SMulCommClass ℝ 𝕜 F] [FiniteDimensional 𝕜 F]
 
 variable (𝕜) in
-/-- **Splitting off the jet of a Schwartz function.** For a point `x` and an order `N` there is a
-continuous linear map `P` on `𝓢(E, F)` such that `f - P f` is flat to order `N` at `x` for every
-`f`, and `P f = 0` whenever `f` is. -/
+/-- *Splitting off the jet of a Schwartz function.* For a point {lean}`x` and an order {lean}`N`
+there is a continuous linear map $`P` on $`\mathcal{S}(E, F)` such that $`f - P(f)` is flat to order
+{lean}`N` at {lean}`x` for every $`f`, and $`P(f) = 0` whenever $`f` is. -/
 theorem exists_continuousLinearMap_iteratedFDeriv_sub_eq_zero (x : E) (N : ℕ) :
     ∃ P : 𝓢(E, F) →L[𝕜] 𝓢(E, F),
       (∀ f : 𝓢(E, F), ∀ i ≤ N, iteratedFDeriv ℝ i (f - P f) x = 0) ∧

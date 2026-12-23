@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Calculus.BumpFunction.DerivativeApproximation
 public import Mathlib.Analysis.Distribution.TestFunction
 import TauCeti.Analysis.Distribution.TestFunction.Convergence
 
+set_option doc.verso true
+
 /-!
 # Mollification in the test-function topology
 
@@ -22,7 +24,7 @@ forms used to test currents in coordinates.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, §1.3:
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, §1.3:
   regularization by convolution and the topology of test functions.
 -/
 
@@ -40,7 +42,7 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
   {Ω : Opens E}
 
-/-- Mollify a test function by a normalized bump whose support enlargement stays in `Ω`. -/
+/-- Mollify a test function by a normalized bump whose support enlargement stays in {lean}`Ω`. -/
 def mollify (φ : 𝓓(Ω, F)) (μ : Measure E) [μ.IsAddHaarMeasure] (ρ : ContDiffBump (0 : E))
     (h : closedBall (0 : E) ρ.rOut + tsupport φ ⊆ (Ω : Set E)) : 𝓓(Ω, F) where
   toFun := ρ.normed μ ⋆[lsmul ℝ ℝ, μ] (φ : E → F)
@@ -117,8 +119,9 @@ private theorem tendsto_mollify_of_support_subset {ι : Type*} {l : Filter ι}
   simpa only [iteratedFDeriv_mollify] using
     ContDiffBump.tendstoUniformly_normed_convolution (μ := μ) hρ hu
 
-/-- Shrinking normalized bumps approximate a test function in its LF topology whenever
-the closed `rOut`-enlargement of `tsupport φ` stays inside `Ω` for every index. -/
+/-- Shrinking normalized bumps approximate a test function in its LF topology whenever the closed
+{name (full := ContDiffBump.rOut)}`rOut`-enlargement of {lean}`tsupport φ` stays inside {lean}`Ω`
+for every index. -/
 theorem tendsto_mollify {ι : Type*} {l : Filter ι} (φ : 𝓓(Ω, F))
     (μ : Measure E) [μ.IsAddHaarMeasure]
     {ρ : ι → ContDiffBump (0 : E)} (hρ : Tendsto (fun i => (ρ i).rOut) l (𝓝 0))

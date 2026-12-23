@@ -9,43 +9,49 @@ public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import TauCeti.Analysis.Distribution.ChangeOfVariables
 public import TauCeti.Analysis.Distribution.SmulLeft
 import TauCeti.Analysis.Calculus.FDeriv.Equiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Notions of microlocal regularity of distributions
 
 Microlocal regularity of distributions, such as microlocal smoothness
-(`Distribution.IsMicrolocallySmoothAt`) or microlocal `H^s` regularity
-(`Distribution.IsMicrolocallySobolevAt`), is a predicate `P Ω T x ξ` on complex distributions `T`
-on open sets `Ω` of a finite-dimensional real inner product space `E`, points `x` and covectors
-`ξ`, read as vectors of `E` through the inner product. Its transfer to manifolds and vector
-bundles, chart by chart and frame by frame, only uses a few closure properties, which
-`Distribution.IsInvariantMicrolocalRegularity P` records: the pairs `(x, ξ)` where `P` holds form
-an open set, `P` holds for the zero distribution, is preserved by sums, complex multiples and smooth
-multiples, is unchanged by smooth multiples not vanishing at the point, depends only on the ray
-through `ξ`, is unchanged by restriction to smaller open sets, and is preserved by pullback along
-smooth changes of variables (`Distribution.compCLMOfOpenPartialHomeomorph`), covectors pulling back
-by the transpose of the derivative.
+({name (scope := "TauCeti.Analysis.Distribution.WaveFrontSet.Basic")}`Distribution.IsMicrolocallySmoothAt`)
+or microlocal $`H^s` regularity
+({name (scope := "TauCeti.Analysis.Distribution.WaveFrontSet.Sobolev.Basic")}`Distribution.IsMicrolocallySobolevAt`),
+is a predicate $`P \Omega T x \xi` on complex distributions $`T` on open sets $`\Omega` of a
+finite-dimensional real inner product space $`E`, points $`x` and covectors $`\xi`, read as vectors
+of $`E` through the inner product. Its transfer to manifolds and vector bundles, chart by chart and
+frame by frame, only uses a few closure properties, which
+{forward}`Distribution.IsInvariantMicrolocalRegularity` of $`P` records: the pairs $`(x, \xi)` where
+$`P` holds form an open set, $`P` holds for the zero distribution, is preserved by sums, complex
+multiples and smooth multiples, is unchanged by smooth multiples not vanishing at the point, depends
+only on the ray through $`\xi`, is unchanged by restriction to smaller open sets, and is preserved
+by pullback along smooth changes of variables ({name}`Distribution.compCLMOfOpenPartialHomeomorph`),
+covectors pulling back by the transpose of the derivative.
 
 Pullback invariance gives its own converse
-(`Distribution.IsInvariantMicrolocalRegularity.compCLMOfOpenPartialHomeomorph_iff`): `e^* T`
-satisfies `P` at `(x, ξ)` exactly when `T` satisfies `P` at `(e x, (De⁻¹(e x))ᵀ ξ)`. Pulling back
-along `e⁻¹` returns the restriction of `T` to `e '' U`, which satisfies `P` exactly where `T` does.
-So the set of nonzero covectors where `P` fails, such as the wave front set, transforms by the
-transpose of the derivative
-(`Distribution.IsInvariantMicrolocalRegularity.setOf_compCLMOfOpenPartialHomeomorph`).
+({forward}`Distribution.IsInvariantMicrolocalRegularity.compCLMOfOpenPartialHomeomorph_iff`):
+$`e^* T` satisfies $`P` at $`(x, \xi)` exactly when $`T` satisfies $`P` at
+$`(e(x), (De^{-1}(e(x)))^{\mathsf{T}} \xi)`. Pulling back along $`e^{-1}` returns the restriction of
+$`T` to $`e '' U`, which satisfies $`P` exactly where $`T` does. So the set of nonzero covectors
+where $`P` fails, such as the wave front set, transforms by the transpose of the derivative
+({forward}`Distribution.IsInvariantMicrolocalRegularity.setOf_compCLMOfOpenPartialHomeomorph`).
 
-Every such `P` holds at all covectors over points outside the support of a distribution
-(`Distribution.IsInvariantMicrolocalRegularity.of_notMem_dsupport`).
+Every such $`P` holds at all covectors over points outside the support of a distribution
+({forward}`Distribution.IsInvariantMicrolocalRegularity.of_notMem_dsupport`).
 
-This is the microlocal analogue of `Distribution.IsInvariantLocalRegularity`.
+This is the microlocal analogue of
+{name (scope := "TauCeti.Analysis.Distribution.LocalRegularity")}`Distribution.IsInvariantLocalRegularity`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, §8.2 (the wave front set on a manifold, defined through its invariance under
   diffeomorphisms).
-* L. Hörmander, *Lectures on Nonlinear Hyperbolic Differential Equations*, Springer, 1997, §11.1
-  (the `H^s` wave front set and its invariance under diffeomorphisms).
+* L. Hörmander, _Lectures on Nonlinear Hyperbolic Differential Equations_, Springer, 1997, §11.1
+  (the $`H^s` wave front set and its invariance under diffeomorphisms).
 -/
 
 public section
@@ -59,15 +65,15 @@ namespace Distribution
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- A predicate `P Ω T x ξ` on complex distributions `T` on open sets `Ω ⊆ E`, points `x` and
-covectors `ξ`, read as "`T` is regular at `(x, ξ)`", is an **invariant notion of microlocal
-regularity** if the pairs `(x, ξ)` where it holds form an open set, it holds for the zero
-distribution at every point of `Ω`, it is preserved by sums, complex multiples and smooth
-multiples, it is unchanged by smooth multiples not vanishing at the point, it depends only on the
-ray through `ξ`, it is unchanged by restriction to smaller open sets, and it is preserved by
-pullback along smooth changes of variables, covectors pulling back by the transpose of the
-derivative. These are the operations relating the local representatives of a distribution on a
-vector bundle in two charts and frames. -/
+/-- A predicate $`P \Omega T x \xi` on complex distributions $`T` on open sets
+$`\Omega \subseteq E`, points $`x` and covectors $`\xi`, read as "$`T` is regular at $`(x, \xi)`",
+is an *invariant notion of microlocal regularity* if the pairs $`(x, \xi)` where it holds form an
+open set, it holds for the zero distribution at every point of $`\Omega`, it is preserved by sums,
+complex multiples and smooth multiples, it is unchanged by smooth multiples not vanishing at the
+point, it depends only on the ray through $`\xi`, it is unchanged by restriction to smaller open
+sets, and it is preserved by pullback along smooth changes of variables, covectors pulling back by
+the transpose of the derivative. These are the operations relating the local representatives of a
+distribution on a vector bundle in two charts and frames. -/
 structure IsInvariantMicrolocalRegularity (P : (Ω : Opens E) → 𝓓'(Ω, ℂ) → E → E → Prop) :
     Prop where
   isOpen_setOf (Ω : Opens E) (T : 𝓓'(Ω, ℂ)) : IsOpen {p : E × E | P Ω T p.1 p.2}
@@ -93,16 +99,16 @@ namespace IsInvariantMicrolocalRegularity
 
 variable {P : (Ω : Opens E) → 𝓓'(Ω, ℂ) → E → E → Prop}
 
-/-- A finite sum of distributions satisfying an invariant notion of microlocal regularity `P` at
-`(x, ξ)`, for a point `x` of `Ω`, satisfies `P` at `(x, ξ)`. -/
+/-- A finite sum of distributions satisfying an invariant notion of microlocal regularity {lean}`P`
+at $`(x, \xi)`, for a point {lean}`x` of {lean}`Ω`, satisfies {lean}`P` at $`(x, \xi)`. -/
 theorem sum (hP : IsInvariantMicrolocalRegularity P) {Ω : Opens E} {ι : Type*} {t : Finset ι}
     {T : ι → 𝓓'(Ω, ℂ)} {x : E} (hx : x ∈ Ω) {ξ : E} (h : ∀ i ∈ t, P Ω (T i) x ξ) :
     P Ω (∑ i ∈ t, T i) x ξ :=
   Finset.sum_induction _ (fun S ↦ P Ω S x ξ) (fun _ _ ↦ hP.add) (hP.zero hx ξ) h
 
-/-- **Regularity off the support.** A distribution satisfies an invariant notion of microlocal
-regularity `P` at every covector over a point of `Ω` outside its support: there it restricts to the
-zero distribution on a neighbourhood. -/
+/-- *Regularity off the support.* A distribution satisfies an invariant notion of microlocal
+regularity {lean}`P` at every covector over a point of {lean}`Ω` outside its support: there it
+restricts to the zero distribution on a neighbourhood. -/
 theorem of_notMem_dsupport (hP : IsInvariantMicrolocalRegularity P) {Ω : Opens E} {T : 𝓓'(Ω, ℂ)}
     {x : E} (hx : x ∈ Ω) (hxT : x ∉ dsupport T) (ξ : E) : P Ω T x ξ := by
   obtain ⟨Ω', hΩ', hxΩ', h0⟩ := exists_opens_le_mem_restrictCLM_eq_zero_of_notMem_dsupport hx hxT
@@ -119,9 +125,11 @@ variable {e : OpenPartialHomeomorph E E} {U Ω : Opens E}
   {he : ContDiffOn ℝ (⊤ : ℕ∞) e e.source} {he' : ContDiffOn ℝ (⊤ : ℕ∞) e.symm e.target}
   {hU : (U : Set E) ⊆ e.source} {hUΩ : MapsTo e U Ω}
 
-/-- **Invariance under changes of variables.** For an invariant notion of microlocal regularity
-`P`, the pullback `e^* T` of a distribution `T` along `e` satisfies `P` at `(x, ξ)`, for `x ∈ U`,
-exactly when `T` satisfies `P` at `(e x, (De⁻¹(e x))ᵀ ξ)`. -/
+/-- *Invariance under changes of variables.* For an invariant notion of microlocal regularity
+{lean}`P`, the pullback $`e^* T` of a distribution {lean}`T` along {lean}`e` satisfies {lean}`P` at
+$`(x, \xi)`, for $`x \in U`, exactly when {lean}`T` satisfies {lean}`P` at
+$`(e(x), (De^{-1}(e(x)))^{\mathsf{T}} \xi)`.
+-/
 theorem compCLMOfOpenPartialHomeomorph_iff (hP : IsInvariantMicrolocalRegularity P)
     {T : 𝓓'(Ω, ℂ)} {x ξ : E} (hx : x ∈ U) :
     P U (Distribution.compCLMOfOpenPartialHomeomorph e he he' hU hUΩ T) x ξ ↔
@@ -153,11 +161,11 @@ theorem compCLMOfOpenPartialHomeomorph_iff (hP : IsInvariantMicrolocalRegularity
   rwa [compCLMOfOpenPartialHomeomorph_symm_apply_apply (he₁ := he') (he₁' := he₁'),
     hP.restrictCLM_iff hVΩ hexV] at h₂
 
-/-- **The singular set under a change of variables.** For an invariant notion of microlocal
-regularity `P`, the nonzero covectors at which the pullback `e^* T` fails `P` are the `(x, ξ)` with
-`x ∈ U` and `(e x, (De⁻¹(e x))ᵀ ξ)` a nonzero covector at which `T` fails `P`: covectors pull back
-by the transpose of the derivative. For microlocal smoothness this is the transformation rule of
-the wave front set. -/
+/-- *The singular set under a change of variables.* For an invariant notion of microlocal regularity
+{lean}`P`, the nonzero covectors at which the pullback $`e^* T` fails {lean}`P` are the $`(x, \xi)`
+with $`x \in U` and $`(e(x), (De^{-1}(e(x)))^{\mathsf{T}} \xi)` a nonzero covector at which
+{lean}`T` fails {lean}`P`: covectors pull back by the transpose of the derivative. For microlocal
+smoothness this is the transformation rule of the wave front set. -/
 theorem setOf_compCLMOfOpenPartialHomeomorph (hP : IsInvariantMicrolocalRegularity P)
     (T : 𝓓'(Ω, ℂ)) :
     {p : E × E | p.1 ∈ U ∧ p.2 ≠ 0 ∧

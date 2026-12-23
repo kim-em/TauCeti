@@ -11,6 +11,9 @@ public import TauCeti.Geometry.MeasureTheory.Rectifiable.Tangent.OrientedFrame
 import TauCeti.Geometry.MeasureTheory.Rectifiable.Bilipschitz
 import TauCeti.MeasureTheory.Function.AreaFormula.Lipschitz
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Signed multiplicities in bi-Lipschitz current charts
@@ -21,13 +24,13 @@ chart on every test form, including charts with a merely measurable parameter do
 
 Every integer-rectifiable current is the sum, on test forms, of signed integrals over pairwise
 disjoint bi-Lipschitz charts with images in its distributional support
-(`Distribution.IsIntegerRectifiable.exists_hasSum_bilipschitz_patch_integrals`). Integrating the
-absolute multiplicities against the chart Jacobians recovers its mass. These formulas supply the
-parameter integrals needed to prove integrality of cone fillings.
+({forward}`Distribution.IsIntegerRectifiable.exists_hasSum_bilipschitz_patch_integrals`).
+Integrating the absolute multiplicities against the chart Jacobians recovers its mass. These
+formulas supply the parameter integrals needed to prove integrality of cone fillings.
 
 ## References
 
-* H. Federer, *Geometric Measure Theory*, §§3.2.19, 4.1.28.
+* H. Federer, _Geometric Measure Theory_, §§3.2.19, 4.1.28.
 -/
 
 public noncomputable section

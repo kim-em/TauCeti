@@ -7,36 +7,42 @@ module
 
 public import TauCeti.Analysis.Distribution.ChangeOfVariables
 public import TauCeti.Analysis.Distribution.SmulLeft
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Notions of local regularity of distributions
 
-Local regularity scales of distributions, such as being `H^s` near a point
-(`Distribution.IsLocallySobolevAt`) or `B^s_{p,q}` near a point
-(`Distribution.IsLocallyMemBesovAt`), are predicates `P Ω T x` on complex distributions `T` on
-open sets `Ω ⊆ E` and points `x`. Their transfer to manifolds and vector bundles, chart by chart
-and frame by frame, only uses a few closure properties, which this file records:
+Local regularity scales of distributions, such as being $`H^s` near a point
+({name (scope := "TauCeti.Analysis.Distribution.WaveFrontSet.Sobolev.SingularSupport")}`Distribution.IsLocallySobolevAt`)
+or $`B^s_{p,q}` near a point
+({name (scope := "TauCeti.Analysis.FunctionalSpaces.BesovSpace.Local")}`Distribution.IsLocallyMemBesovAt`),
+are predicates $`P \Omega T x` on complex distributions $`T` on open sets $`\Omega \subseteq E` and
+points $`x`. Their transfer to manifolds and vector bundles, chart by chart and frame by frame, only
+uses a few closure properties, which this file records:
 
-* `Distribution.IsLocalRegularity P`: the points where `P` holds form an open set, and `P` holds
-  for the zero distribution at points of `Ω` and is preserved by sums and complex multiples.
-* `Distribution.IsInvariantLocalRegularity P`: in addition, `P` is preserved by smooth multiples,
-  is unchanged by restriction to smaller open sets, and is preserved by pullback along smooth
-  changes of variables (`Distribution.compCLMOfOpenPartialHomeomorph`). These are the operations
-  relating the local representatives of a distribution on a vector bundle in two charts and
-  frames.
+* {forward}`Distribution.IsLocalRegularity` $`P`: the points where $`P` holds form an open set, and
+  $`P` holds for the zero distribution at points of $`\Omega` and is preserved by sums and complex
+  multiples.
+* {forward}`Distribution.IsInvariantLocalRegularity` $`P`: in addition, $`P` is preserved by smooth
+  multiples, is unchanged by restriction to smaller open sets, and is preserved by pullback along
+  smooth changes of variables ({name}`Distribution.compCLMOfOpenPartialHomeomorph`). These are the
+  operations relating the local representatives of a distribution on a vector bundle in two charts
+  and frames.
 
 An invariant notion of local regularity holds near every point outside the support of a
-distribution (`Distribution.IsInvariantLocalRegularity.of_notMem_dsupport`), since the
+distribution ({forward}`Distribution.IsInvariantLocalRegularity.of_notMem_dsupport`), since the
 distribution restricts to zero near such a point.
 
 Pullback invariance gives its own converse
-(`Distribution.IsInvariantLocalRegularity.compCLMOfOpenPartialHomeomorph_iff`): `e^* T` satisfies
-`P` near `x` exactly when `T` satisfies `P` near `e x`. Pulling back along `e⁻¹` returns the
-restriction of `T` to `e '' U`, which satisfies `P` exactly where `T` does.
+({forward}`Distribution.IsInvariantLocalRegularity.compCLMOfOpenPartialHomeomorph_iff`): $`e^* T`
+satisfies $`P` near $`x` exactly when $`T` satisfies $`P` near $`e(x)`. Pulling back along $`e^{-1}`
+returns the restriction of $`T` to $`e '' U`, which satisfies $`P` exactly where $`T` does.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Springer, 1985,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Springer, 1985,
   Appendix B.1 (local spaces on manifolds are defined chart by chart, using their invariance under
   diffeomorphisms and multiplication by smooth functions).
 -/
@@ -52,10 +58,10 @@ namespace Distribution
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- A predicate `P Ω T x` on complex distributions `T` on open sets `Ω ⊆ E` and points `x`, read as
-"`T` is regular near `x`", is a **notion of local regularity** if the points where it holds form an
-open set, it holds for the zero distribution at every point of `Ω`, and it is preserved by sums and
-complex multiples. -/
+/-- A predicate $`P \Omega T x` on complex distributions $`T` on open sets $`\Omega \subseteq E` and
+points $`x`, read as "$`T` is regular near $`x`", is a *notion of local regularity* if the points
+where it holds form an open set, it holds for the zero distribution at every point of $`\Omega`, and
+it is preserved by sums and complex multiples. -/
 structure IsLocalRegularity (P : (Ω : Opens E) → 𝓓'(Ω, ℂ) → E → Prop) : Prop where
   isOpen_setOf (Ω : Opens E) (T : 𝓓'(Ω, ℂ)) : IsOpen {x | P Ω T x}
   zero {Ω : Opens E} {x : E} (hx : x ∈ Ω) : P Ω 0 x
@@ -64,8 +70,8 @@ structure IsLocalRegularity (P : (Ω : Opens E) → 𝓓'(Ω, ℂ) → E → Pro
 
 variable {P : (Ω : Opens E) → 𝓓'(Ω, ℂ) → E → Prop}
 
-/-- A finite sum of distributions satisfying a notion of local regularity `P` near a point `x` of
-`Ω` satisfies `P` near `x`. -/
+/-- A finite sum of distributions satisfying a notion of local regularity {lean}`P` near a point
+{lean}`x` of {lean}`Ω` satisfies {lean}`P` near {lean}`x`. -/
 theorem IsLocalRegularity.sum (hP : IsLocalRegularity P) {Ω : Opens E} {ι : Type*}
     {t : Finset ι} {T : ι → 𝓓'(Ω, ℂ)} {x : E} (hx : x ∈ Ω) (h : ∀ i ∈ t, P Ω (T i) x) :
     P Ω (∑ i ∈ t, T i) x :=
@@ -73,8 +79,8 @@ theorem IsLocalRegularity.sum (hP : IsLocalRegularity P) {Ω : Opens E} {ι : Ty
 
 variable [FiniteDimensional ℝ E]
 
-/-- A notion of local regularity `P` is **invariant** if it is preserved by smooth multiples and by
-pullback along smooth changes of variables, and is unchanged by restriction to smaller open sets.
+/-- A notion of local regularity {lean}`P` is *invariant* if it is preserved by smooth multiples and
+by pullback along smooth changes of variables, and is unchanged by restriction to smaller open sets.
 These are the operations relating the local representatives of a distribution on a vector bundle in
 two charts and frames. -/
 structure IsInvariantLocalRegularity (P : (Ω : Opens E) → 𝓓'(Ω, ℂ) → E → Prop) : Prop
@@ -88,9 +94,9 @@ structure IsInvariantLocalRegularity (P : (Ω : Opens E) → 𝓓'(Ω, ℂ) → 
     (hU : (U : Set E) ⊆ e.source) (hUΩ : MapsTo e U Ω) {T : 𝓓'(Ω, ℂ)} {x : E} (hx : x ∈ U)
     (hT : P Ω T (e x)) : P U (compCLMOfOpenPartialHomeomorph e he he' hU hUΩ T) x
 
-/-- **Invariance under changes of variables.** For an invariant notion of local regularity `P`, the
-pullback `e^* T` of a distribution `T` along `e` satisfies `P` near a point `x ∈ U` exactly when `T`
-satisfies `P` near `e x`. -/
+/-- *Invariance under changes of variables.* For an invariant notion of local regularity {lean}`P`,
+the pullback $`e^* T` of a distribution {lean}`T` along {lean}`e` satisfies {lean}`P` near a point
+$`x \in U` exactly when {lean}`T` satisfies {lean}`P` near {lean}`e x`. -/
 theorem IsInvariantLocalRegularity.compCLMOfOpenPartialHomeomorph_iff
     (hP : IsInvariantLocalRegularity P) {e : OpenPartialHomeomorph E E} {U Ω : Opens E}
     {he : ContDiffOn ℝ (⊤ : ℕ∞) e e.source} {he' : ContDiffOn ℝ (⊤ : ℕ∞) e.symm e.target}
@@ -119,8 +125,8 @@ theorem IsInvariantLocalRegularity.compCLMOfOpenPartialHomeomorph_iff
   rwa [compCLMOfOpenPartialHomeomorph_symm_apply_apply (he₁ := he') (he₁' := he₁'),
     hP.restrictCLM_iff hVΩ hexV] at this
 
-/-- **Regularity off the support.** A distribution satisfies an invariant notion of local
-regularity `P` near every point of `Ω` outside its support: there it restricts to the zero
+/-- *Regularity off the support.* A distribution satisfies an invariant notion of local regularity
+{lean}`P` near every point of {lean}`Ω` outside its support: there it restricts to the zero
 distribution on a neighbourhood. -/
 theorem IsInvariantLocalRegularity.of_notMem_dsupport (hP : IsInvariantLocalRegularity P)
     {Ω : Opens E} {T : 𝓓'(Ω, ℂ)} {x : E} (hx : x ∈ Ω) (hxT : x ∉ dsupport T) : P Ω T x := by

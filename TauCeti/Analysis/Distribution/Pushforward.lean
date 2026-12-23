@@ -9,75 +9,90 @@ public import TauCeti.Analysis.Distribution.CutoffPushforward
 public import TauCeti.Analysis.Distribution.Restriction
 public import TauCeti.Analysis.Distribution.TensorProduct
 import TauCeti.Topology.Compactness.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pushforward of distributions along maps proper on their support
 
-Let `Ω ⊆ E` and `Ω' ⊆ E'` be open subsets of real normed spaces, with `E` finite-dimensional, let
-`Φ : E → E'` be smooth on `Ω` and let `T` be a distribution on `Ω`. The map `Φ` is *proper on the
-support of `T`* (`Distribution.IsProperOnSupport`) if the part `Ω ∩ supp T ∩ Φ⁻¹(K)` of the support
-of `T` over every compact `K ⊆ Ω'` is compact. Then `T` has a pushforward `Φ_* T`, the
-distribution on `Ω'` given by
+Let $`\Omega \subseteq E` and $`\Omega' \subseteq E'` be open subsets of real normed spaces, with
+$`E` finite-dimensional, let $`\Phi : E \to E'` be smooth on $`\Omega` and let $`T` be a
+distribution on $`\Omega`. The map $`\Phi` is *proper on the support of $`T`*
+({forward}`Distribution.IsProperOnSupport`) if the part
+$`\Omega \cap \operatorname{supp}(T) \cap \Phi^{-1}(K)` of the support of $`T` over every compact
+$`K \subseteq \Omega'` is compact. Then $`T` has a pushforward $`\Phi_* T`, the distribution on
+$`\Omega'` given by
 
-`⟨Φ_* T, f⟩ = ⟨T, χ (f ∘ Φ)⟩`,
+$`\langle \Phi_* T, f \rangle = \langle T, \chi (f \circ \Phi) \rangle`,
 
-where the cutoff `χ` is a test function on `Ω` equal to one near `Ω ∩ supp T ∩ Φ⁻¹(supp f)`. It is
-characterized by `⟨Φ_* T, f⟩ = ⟨T, g⟩` for every test function `g` on `Ω` that agrees with `f ∘ Φ`
-near each point of the support of `T` in `Ω` (`Distribution.pushforward_apply_of_eventuallyEq`), so
-it does not depend on the cutoffs. This extends the pushforward of compactly supported
-distributions, `Distribution.cutoffPushforwardCLM`
-(`Distribution.pushforward_eq_cutoffPushforwardCLM`), since every map continuous on `Ω` is proper
-on the support of a compactly supported distribution
-(`Distribution.isProperOnSupport_of_isCompact_dsupport`); on the other hand every map proper
-from `Ω` to `Ω'` is proper on the support of every distribution
-(`Distribution.isProperOnSupport_of_isCompact_inter_preimage`), whatever its support.
+where the cutoff $`\chi` is a test function on $`\Omega` equal to one near
+$`\Omega \cap \operatorname{supp}(T) \cap \Phi^{-1}(\operatorname{supp}(f))`. It is characterized by
+$`\langle \Phi_* T, f \rangle = \langle T, g \rangle` for every test function $`g` on $`\Omega` that
+agrees with $`f \circ \Phi` near each point of the support of $`T` in $`\Omega`
+({forward}`Distribution.pushforward_apply_of_eventuallyEq`), so it does not depend on the cutoffs.
+This extends the pushforward of compactly supported distributions,
+{name}`Distribution.cutoffPushforwardCLM`
+({forward}`Distribution.pushforward_eq_cutoffPushforwardCLM`), since every map continuous on
+$`\Omega` is proper on the support of a compactly supported distribution
+({forward}`Distribution.isProperOnSupport_of_isCompact_dsupport`); on the other hand every map
+proper from $`\Omega` to $`\Omega'` is proper on the support of every distribution
+({forward}`Distribution.isProperOnSupport_of_isCompact_inter_preimage`), whatever its support.
 
-The cutoff depends on the support of the test function, so `Φ_* T` is defined test by test and is
-continuous for the LF topology because one cutoff serves all test functions supported in a fixed
-compact set. This uses the universal property of that topology and needs the values of `T` to lie
+The cutoff depends on the support of the test function, so $`\Phi_* T` is defined test by test and
+is continuous for the LF topology because one cutoff serves all test functions supported in a fixed
+compact set. This uses the universal property of that topology and needs the values of $`T` to lie
 in a locally convex space.
 
-For the density `f μ` of a function `f` locally integrable on `Ω`, the pushforward is the integral
-`⟨Φ_* (f μ), φ⟩ = ∫_Ω φ (Φ x) f x dμ`: off the support of the distribution `f` vanishes almost
-everywhere, and near it the cutoff is one. Along the first projection of `Ω × O` this is
-integration over the fibres, `pr₁_* (f (μ × ν))` being the density of `x ↦ ∫_O f (x, y) dν`, and
-along a constant map it is the point mass weighted by the total mass of `f`. The zero
-covectors in the wave front bound of a pushforward cannot be omitted: the pushforward of a
-smooth density of total mass one to a point is a point mass.
+For the density $`f \mu` of a function $`f` locally integrable on $`\Omega`, the pushforward is the
+integral $`\langle \Phi_* (f \mu), \varphi \rangle = \int_\Omega \varphi(\Phi(x)) f(x) \, d\mu`: off
+the support of the distribution $`f` vanishes almost everywhere, and near it the cutoff is one.
+Along the first projection of $`\Omega \times O` this is integration over the fibres,
+$`\operatorname{pr}_{1*} (f (\mu \times \nu))` being the density of
+$`x \mapsto \int_O f(x, y) \, d\nu`, and along a constant map it is the point mass weighted by the
+total mass of $`f`. The zero covectors in the wave front bound of a pushforward cannot be omitted:
+the pushforward of a smooth density of total mass one to a point is a point mass.
 
 ## Main declarations
 
-* `Distribution.IsProperOnSupport`: `Φ` is proper on the support of `T`, and
-  `Distribution.isProperOnSupport_of_isCompact_dsupport`: every continuous map is proper on the
-  support of a compactly supported distribution.
-* `Distribution.pushforward`: the pushforward `Φ_* T`.
-* `Distribution.pushforward_apply_of_eventuallyEq` and
-  `Distribution.pushforward_apply_eq_cutoffCompCLM`: its values.
-* `Distribution.pushforward_eq_cutoffPushforwardCLM`: agreement with the pushforward of a
-  compactly supported distribution, and `Distribution.restrictCLM_pushforward`: locally, every
-  pushforward is such a pushforward.
-* `Distribution.dsupport_pushforward_subset`: `supp (Φ_* T) ⊆ closure (Φ (Ω ∩ supp T))`, and
-  `Distribution.inter_dsupport_pushforward_subset`: `Ω' ∩ supp (Φ_* T) ⊆ Φ (Ω ∩ supp T)` for
-  finite-dimensional `E'`.
-* `Distribution.pushforward_add`, `Distribution.pushforward_smul`: linearity.
-* `Distribution.pushforward_id`, `Distribution.pushforward_pushforward`: functoriality.
-* `Distribution.pushforward_tensorProduct`: `(Φ × Ψ)_* (S ⊗ T) = Φ_* S ⊗ Ψ_* T`.
-* `Distribution.pushforward_fst_tensorProduct`: integration over the fibres of the first
-  projection, `pr₁_* (S ⊗ T) = ⟨T, 1⟩ S` for `T` of compact support.
-* `Distribution.pushforward_ofFun_apply`: the pushforward of the density `f μ` of a locally
-  integrable function pairs a test function `φ` with `f` through `φ ∘ Φ`,
-  `⟨Φ_* (f μ), φ⟩ = ∫_Ω φ (Φ x) f x dμ`, with integrable integrand
-  (`Distribution.IsProperOnSupport.integrableOn_comp_smul`).
-* `Distribution.pushforward_fst_ofFun`: integration over the fibres of the first projection for
-  densities, `pr₁_* (f (μ × ν)) = (x ↦ ∫_O f (x, y) dν) μ`.
-* `Distribution.pushforward_const_ofFun`: along a constant map with value `c` the density `f μ` is
-  pushed forward to the point mass at `c` weighted by `∫_Ω f dμ`, and
-  `Distribution.not_isProperOnSupport_ofFun_const_const`: a nonzero constant density on a
+* {forward}`Distribution.IsProperOnSupport`: $`\Phi` is proper on the support of $`T`, and
+  {forward}`Distribution.isProperOnSupport_of_isCompact_dsupport`: every continuous map is proper on
+  the support of a compactly supported distribution.
+* {forward}`Distribution.pushforward`: the pushforward $`\Phi_* T`.
+* {forward}`Distribution.pushforward_apply_of_eventuallyEq` and
+  {forward}`Distribution.pushforward_apply_eq_cutoffCompCLM`: its values.
+* {forward}`Distribution.pushforward_eq_cutoffPushforwardCLM`: agreement with the pushforward of a
+  compactly supported distribution, and {forward}`Distribution.restrictCLM_pushforward`: locally,
+  every pushforward is such a pushforward.
+* {forward}`Distribution.dsupport_pushforward_subset`:
+  $`\operatorname{supp}(\Phi_* T) \subseteq \operatorname{closure}(\Phi(\Omega \cap \operatorname{supp}(T)))`,
+  and {forward}`Distribution.inter_dsupport_pushforward_subset`:
+  $`\Omega' \cap \operatorname{supp}(\Phi_* T) \subseteq \Phi(\Omega \cap \operatorname{supp}(T))`
+  for finite-dimensional $`E'`.
+* {forward}`Distribution.pushforward_add`, {forward}`Distribution.pushforward_smul`: linearity.
+* {forward}`Distribution.pushforward_id`, {forward}`Distribution.pushforward_pushforward`:
+  functoriality.
+* {forward}`Distribution.pushforward_tensorProduct`:
+  $`(\Phi \times \Psi)_* (S \otimes T) = \Phi_* S \otimes \Psi_* T`.
+* {forward}`Distribution.pushforward_fst_tensorProduct`: integration over the fibres of the first
+  projection, $`\operatorname{pr}_{1*} (S \otimes T) = \langle T, 1 \rangle S` for $`T` of compact
+  support.
+* {forward}`Distribution.pushforward_ofFun_apply`: the pushforward of the density $`f \mu` of a
+  locally integrable function pairs a test function $`\varphi` with $`f` through
+  $`\varphi \circ \Phi`,
+  $`\langle \Phi_* (f \mu), \varphi \rangle = \int_\Omega \varphi(\Phi(x)) f(x) \, d\mu`, with
+  integrable integrand ({forward}`Distribution.IsProperOnSupport.integrableOn_comp_smul`).
+* {forward}`Distribution.pushforward_fst_ofFun`: integration over the fibres of the first projection
+  for densities,
+  $`\operatorname{pr}_{1*} (f (\mu \times \nu)) = \left(x \mapsto \int_O f(x, y) \, d\nu\right) \mu`.
+* {forward}`Distribution.pushforward_const_ofFun`: along a constant map with value $`c` the density
+  $`f \mu` is pushed forward to the point mass at $`c` weighted by $`\int_\Omega f \, d\mu`, and
+  {forward}`Distribution.not_isProperOnSupport_ofFun_const_const`: a nonzero constant density on a
   nonempty open set is not proper over a point.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, §8.2 (the pushforward
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, §8.2 (the pushforward
   of a distribution along a map proper on its support, before Theorem 8.2.13) and §5.1 (tensor
   products of distributions).
 -/
@@ -99,34 +114,36 @@ variable {E E' F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topologica
 
 /-! ### Maps proper on the support of a distribution -/
 
-/-- A map `Φ` is *proper on the support of* a distribution `T` on `Ω`, relative to an open set
-`Ω'`, if the part `Ω ∩ supp T ∩ Φ⁻¹(K)` of the support of `T` over every compact `K ⊆ Ω'` is
-compact. This is the condition for the pushforward `Φ_* T` to `Ω'` (`Distribution.pushforward`).
+/-- A map {lean}`Φ` is _proper on the support of_ a distribution {lean}`T` on {lean}`Ω`, relative to
+an open set {lean}`Ω'`, if the part $`\Omega \cap \operatorname{supp}(T) \cap \Phi^{-1}(K)` of the
+support of {lean}`T` over every compact $`K \subseteq \Omega'` is compact. This is the condition for
+the pushforward $`\Phi_* T` to {lean}`Ω'` ({forward}`Distribution.pushforward`).
 -/
 def IsProperOnSupport (T : 𝓓'(Ω, F)) (Φ : E → E') (Ω' : Opens E') : Prop :=
   ∀ K : Set E', IsCompact K → K ⊆ Ω' → IsCompact ((Ω : Set E) ∩ dsupport T ∩ Φ ⁻¹' K)
 
-/-- Unfolds `Distribution.IsProperOnSupport`. -/
+/-- Unfolds {name}`Distribution.IsProperOnSupport`. -/
 theorem isProperOnSupport_iff {T : 𝓓'(Ω, F)} :
     IsProperOnSupport T Φ Ω' ↔
       ∀ K : Set E', IsCompact K → K ⊆ Ω' → IsCompact ((Ω : Set E) ∩ dsupport T ∩ Φ ⁻¹' K) :=
   Iff.rfl
 
-/-- If `Φ` is proper on the support of `T`, the part of the support of `T` in `Ω` over a compact
-subset of `Ω'` is compact. -/
+/-- If {lean}`Φ` is proper on the support of {lean}`T`, the part of the support of {lean}`T` in
+{lean}`Ω` over a compact subset of {lean}`Ω'` is compact. -/
 theorem IsProperOnSupport.isCompact {T : 𝓓'(Ω, F)} (hT : IsProperOnSupport T Φ Ω') {K : Set E'}
     (hK : IsCompact K) (hKΩ' : K ⊆ Ω') : IsCompact ((Ω : Set E) ∩ dsupport T ∩ Φ ⁻¹' K) :=
   hT K hK hKΩ'
 
-/-- A map that is proper from `Ω` to `Ω'` is proper on the support of every distribution. -/
+/-- A map that is proper from {lean}`Ω` to {lean}`Ω'` is proper on the support of every
+distribution. -/
 theorem isProperOnSupport_of_isCompact_inter_preimage (T : 𝓓'(Ω, F))
     (hΦ : ∀ K : Set E', IsCompact K → K ⊆ Ω' → IsCompact ((Ω : Set E) ∩ Φ ⁻¹' K)) :
     IsProperOnSupport T Φ Ω' := fun K hK hKΩ' ↦ by
   rw [inter_right_comm]
   exact (hΦ K hK hKΩ').inter_right isClosed_dsupport
 
-/-- Every map continuous on `Ω` is proper on the support of a distribution whose support is a
-compact subset of `Ω`. -/
+/-- Every map continuous on {lean}`Ω` is proper on the support of a distribution whose support is a
+compact subset of {lean}`Ω`. -/
 theorem isProperOnSupport_of_isCompact_dsupport [T2Space E'] (hΦ : ContinuousOn Φ Ω)
     {T : 𝓓'(Ω, F)} (hT : IsCompact (dsupport T)) (hTΩ : dsupport T ⊆ Ω) :
     IsProperOnSupport T Φ Ω' := fun _ hK _ ↦ by
@@ -137,8 +154,9 @@ theorem isProperOnSupport_of_isCompact_dsupport [T2Space E'] (hΦ : ContinuousOn
 theorem isProperOnSupport_zero [IsTopologicalAddGroup F] : IsProperOnSupport (0 : 𝓓'(Ω, F)) Φ Ω' :=
   fun _ _ _ ↦ by simp [dsupport_zero]
 
-/-- `Φ` is proper on the support of `T` if, over every compact `K ⊆ Ω'`, the part
-`Ω ∩ supp T ∩ Φ⁻¹(K)` of the support of `T` lies in a compact subset of `Ω ∩ Φ⁻¹(K)`. -/
+/-- {lean}`Φ` is proper on the support of {lean}`T` if, over every compact $`K \subseteq \Omega'`,
+the part $`\Omega \cap \operatorname{supp}(T) \cap \Phi^{-1}(K)` of the support of {lean}`T` lies in
+a compact subset of $`\Omega \cap \Phi^{-1}(K)`. -/
 theorem IsProperOnSupport.of_forall_subset {T : 𝓓'(Ω, F)}
     (h : ∀ K : Set E', IsCompact K → K ⊆ Ω' → ∃ C : Set E, IsCompact C ∧
       (Ω : Set E) ∩ dsupport T ∩ Φ ⁻¹' K ⊆ C ∧ C ⊆ (Ω : Set E) ∩ Φ ⁻¹' K) :
@@ -153,8 +171,9 @@ theorem IsProperOnSupport.of_forall_subset {T : 𝓓'(Ω, F)}
   rw [hTC']
   exact hC.inter_right isClosed_dsupport
 
-/-- A map proper on a set `C`, in the sense that the part `Ω ∩ C ∩ Φ⁻¹(K)` of `C` over every
-compact `K ⊆ Ω'` is compact, is proper on the support of every distribution supported in `C`. -/
+/-- A map proper on a set {lean}`C`, in the sense that the part $`\Omega \cap C \cap \Phi^{-1}(K)`
+of {lean}`C` over every compact $`K \subseteq \Omega'` is compact, is proper on the support of every
+distribution supported in {lean}`C`. -/
 theorem isProperOnSupport_of_dsupport_subset {C : Set E}
     (hC : ∀ K : Set E', IsCompact K → K ⊆ Ω' → IsCompact ((Ω : Set E) ∩ C ∩ Φ ⁻¹' K))
     {T : 𝓓'(Ω, F)} (hTC : dsupport T ⊆ C) : IsProperOnSupport T Φ Ω' :=
@@ -162,17 +181,17 @@ theorem isProperOnSupport_of_dsupport_subset {C : Set E}
     inter_subset_inter_left _ (inter_subset_inter_right _ hTC),
     inter_subset_inter_left _ inter_subset_left⟩
 
-/-- If `Φ` is proper on the support of `T`, it is proper on the support of every distribution on
-`Ω` whose support lies in that of `T`. -/
+/-- If {lean}`Φ` is proper on the support of {lean}`T`, it is proper on the support of every
+distribution on {lean}`Ω` whose support lies in that of {lean}`T`. -/
 theorem IsProperOnSupport.mono {G : Type*} [AddCommGroup G] [Module ℝ G] [TopologicalSpace G]
     {S : 𝓓'(Ω, G)} {T : 𝓓'(Ω, F)} (hT : IsProperOnSupport T Φ Ω')
     (hST : dsupport S ⊆ dsupport T) : IsProperOnSupport S Φ Ω' :=
   isProperOnSupport_of_dsupport_subset hT hST
 
 omit [TopologicalSpace E'] in
-/-- If the support of `U` lies in the union of those of `S` and `T`, then over every `K` the part
-`Ω ∩ supp U ∩ Φ⁻¹(K)` of the support of `U` lies in the union of the corresponding parts for `S`
-and `T`. -/
+/-- If the support of {lean}`U` lies in the union of those of {lean}`S` and {lean}`T`, then over
+every {lean}`K` the part $`\Omega \cap \operatorname{supp}(U) \cap \Phi^{-1}(K)` of the support of
+{lean}`U` lies in the union of the corresponding parts for {lean}`S` and {lean}`T`. -/
 private theorem inter_dsupport_inter_preimage_subset_union {S T U : 𝓓'(Ω, F)}
     (h : dsupport U ⊆ dsupport S ∪ dsupport T) (K : Set E') :
     (Ω : Set E) ∩ dsupport U ∩ Φ ⁻¹' K ⊆
@@ -180,7 +199,8 @@ private theorem inter_dsupport_inter_preimage_subset_union {S T U : 𝓓'(Ω, F)
   rw [← union_inter_distrib_right, ← inter_union_distrib_left]
   exact inter_subset_inter_left _ (inter_subset_inter_right _ h)
 
-/-- If `Φ` is proper on the supports of `S` and `T`, it is proper on the support of `S + T`. -/
+/-- If {lean}`Φ` is proper on the supports of {lean}`S` and {lean}`T`, it is proper on the support
+of $`S + T`. -/
 theorem IsProperOnSupport.add [IsTopologicalAddGroup F] {S T : 𝓓'(Ω, F)}
     (hS : IsProperOnSupport S Φ Ω') (hT : IsProperOnSupport T Φ Ω') :
     IsProperOnSupport (S + T) Φ Ω' :=
@@ -190,7 +210,8 @@ theorem IsProperOnSupport.add [IsTopologicalAddGroup F] {S T : 𝓓'(Ω, F)}
     union_subset (inter_subset_inter_left _ inter_subset_left)
       (inter_subset_inter_left _ inter_subset_left)⟩
 
-/-- If `Φ` is proper on the support of `T`, it is proper on the support of `c • T`. -/
+/-- If {lean}`Φ` is proper on the support of {lean}`T`, it is proper on the support of $`c \cdot T`.
+-/
 theorem IsProperOnSupport.smul {R : Type*} [Monoid R] [DistribMulAction R F]
     [SMulCommClass ℝ R F] [ContinuousConstSMul R F] {Φ : E → E'}
     {T : 𝓓'(Ω, F)} (hT : IsProperOnSupport T Φ Ω') (c : R) :
@@ -207,7 +228,8 @@ variable {E E' E'' F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Finite
 /-! ### Cutoffs -/
 
 omit [NormedSpace ℝ E'] in
-/-- A test function `χ` on `Ω` equal to one near `Ω ∩ supp T ∩ Φ⁻¹(K)`, for a compact `K ⊆ Ω'`. -/
+/-- A test function $`\chi` on {lean}`Ω` equal to one near
+$`\Omega \cap \operatorname{supp}(T) \cap \Phi^{-1}(K)`, for a compact $`K \subseteq \Omega'`. -/
 private theorem IsProperOnSupport.exists_eventually_eq_one {T : 𝓓'(Ω, F)}
     (hT : IsProperOnSupport T Φ Ω') {K : Set E'} (hK : IsCompact K) (hKΩ' : K ⊆ Ω') :
     ∃ χ : 𝓓(Ω, ℝ), ∀ᶠ x in 𝓝ˢ ((Ω : Set E) ∩ dsupport T ∩ Φ ⁻¹' K), χ x = 1 :=
@@ -219,10 +241,12 @@ private theorem IsProperOnSupport.exists_eventually_eq_one {T : 𝓓'(Ω, F)}
 
 variable [IsTopologicalAddGroup F] [ContinuousSMul ℝ F] [LocallyConvexSpace ℝ F]
 
-/-- The **pushforward** `Φ_* T` of a distribution `T` on `Ω` along a map `Φ` smooth on `Ω` and
-proper on the support of `T`: the distribution on `Ω'` pairing a test function `f` with `T` through
-`T (χ (f ∘ Φ))`, where `χ` is a test function on `Ω` equal to one near `Ω ∩ supp T ∩ Φ⁻¹(supp f)`.
-Its value does not depend on `χ`, see `Distribution.pushforward_apply_of_eventuallyEq`. -/
+/-- The *pushforward* $`\Phi_* T` of a distribution {lean}`T` on {lean}`Ω` along a map {lean}`Φ`
+smooth on {lean}`Ω` and proper on the support of {lean}`T`: the distribution on {lean}`Ω'` pairing a
+test function $`f` with {lean}`T` through $`T (\chi (f \circ \Phi))`, where $`\chi` is a test
+function on {lean}`Ω` equal to one near
+$`\Omega \cap \operatorname{supp}(T) \cap \Phi^{-1}(\operatorname{supp}(f))`. Its value does not
+depend on $`\chi`, see {forward}`Distribution.pushforward_apply_of_eventuallyEq`. -/
 def pushforward (T : 𝓓'(Ω, F)) (Φ : E → E') (hΦ : ContDiffOn ℝ (⊤ : ℕ∞) Φ Ω)
     (hT : IsProperOnSupport T Φ Ω') : 𝓓'(Ω', F) :=
   -- The cutoff for tests supported in the compact set `K`.
@@ -250,8 +274,10 @@ def pushforward (T : 𝓓'(Ω, F)) (Φ : E → E') (hΦ : ContDiffOn ℝ (⊤ : 
 
 variable {T : 𝓓'(Ω, F)} {hT : IsProperOnSupport T Φ Ω'}
 
-/-- **Values of the pushforward.** `⟨Φ_* T, f⟩ = ⟨T, g⟩` for every test function `g` on `Ω` that
-agrees with `f ∘ Φ` near each point of the support of `T` in `Ω`. -/
+/-- *Values of the pushforward.* $`\langle \Phi_* T, f \rangle = \langle T, g \rangle` for every
+test function {lean}`g` on {lean}`Ω` that agrees with $`f \circ \Phi` near each point of the support
+of {lean}`T` in {lean}`Ω`.
+-/
 theorem pushforward_apply_of_eventuallyEq (f : 𝓓(Ω', ℝ)) {g : 𝓓(Ω, ℝ)}
     (hg : ∀ x ∈ (Ω : Set E) ∩ dsupport T, (g : E → ℝ) =ᶠ[𝓝 x] fun y ↦ f (Φ y)) :
     pushforward T Φ hΦ hT f = T g := by
@@ -264,14 +290,16 @@ theorem pushforward_apply_of_eventuallyEq (f : 𝓓(Ω', ℝ)) {g : 𝓓(Ω, ℝ
     hx).trans (hg x hx).symm)
   exact (hT.exists_eventually_eq_one f.hasCompactSupport f.tsupport_subset).choose_spec
 
-/-- **Values of the pushforward with a cutoff.** `⟨Φ_* T, f⟩ = ⟨T, χ (f ∘ Φ)⟩` for every test
-function `χ` on `Ω` equal to one near `Ω ∩ supp T ∩ Φ⁻¹(supp f)`. -/
+/-- *Values of the pushforward with a cutoff.*
+$`\langle \Phi_* T, f \rangle = \langle T, \chi (f \circ \Phi) \rangle` for every test function
+{lean}`χ` on {lean}`Ω` equal to one near
+$`\Omega \cap \operatorname{supp}(T) \cap \Phi^{-1}(\operatorname{supp}(f))`. -/
 theorem pushforward_apply_eq_cutoffCompCLM (f : 𝓓(Ω', ℝ)) {χ : 𝓓(Ω, ℝ)}
     (hχ : ∀ᶠ x in 𝓝ˢ ((Ω : Set E) ∩ dsupport T ∩ Φ ⁻¹' tsupport f), χ x = 1) :
     pushforward T Φ hΦ hT f = T (cutoffCompCLM χ Φ hΦ f) :=
   pushforward_apply_of_eventuallyEq f fun _ hx ↦ cutoffCompCLM_eventuallyEq hχ hx.1 hx
 
-/-- **The pushforward of a compactly supported distribution** is its pushforward with a cutoff
+/-- *The pushforward of a compactly supported distribution* is its pushforward with a cutoff
 equal to one near the support. -/
 theorem pushforward_eq_cutoffPushforwardCLM {χ : 𝓓(Ω, ℝ)}
     (hχ : ∀ᶠ x in 𝓝ˢ (dsupport T), χ x = 1) :
@@ -282,9 +310,9 @@ theorem pushforward_eq_cutoffPushforwardCLM {χ : 𝓓(Ω, ℝ)}
   filter_upwards [hχ.filter_mono (nhds_le_nhdsSet hx.2)] with y hy
   simp [hy]
 
-/-- **The pushforward of a cut-off distribution.** For a test function `χ` on `Ω`, the pushforward
-`Φ_* (χ T)` of the compactly supported distribution `χ T` is the pushforward `T ∘ (χ Φ^*)` of `T`
-cut off by `χ`. -/
+/-- *The pushforward of a cut-off distribution.* For a test function {lean}`χ` on {lean}`Ω`, the
+pushforward $`\Phi_* (\chi T)` of the compactly supported distribution $`\chi T` is the pushforward
+$`T \circ (\chi \Phi^*)` of {lean}`T` cut off by {lean}`χ`. -/
 theorem pushforward_smulLeftCLM (χ : 𝓓(Ω, ℝ)) (T : 𝓓'(Ω, F))
     (hχT : IsProperOnSupport (Distribution.smulLeftCLM Ω F ⊤ χ T) Φ Ω') :
     pushforward (Distribution.smulLeftCLM Ω F ⊤ χ T) Φ hΦ hχT =
@@ -301,10 +329,11 @@ theorem pushforward_smulLeftCLM (χ : 𝓓(Ω, ℝ)) (T : 𝓓'(Ω, F))
   · simp [χ.contDiff, cutoffCompCLM_apply, hθ.self_of_nhdsSet x hx]
   · simp [χ.contDiff, cutoffCompCLM_apply, image_eq_zero_of_notMem_tsupport hx]
 
-/-- **Localization of the pushforward.** Over an open set `U` contained in a compact set `K`, the
-pushforward `Φ_* T` agrees with the pushforward `T ∘ (χ Φ^*)` with any cutoff `χ` equal to one near
-`Ω ∩ supp T ∩ Φ⁻¹(K)`. So local properties of pushforwards of compactly supported distributions,
-such as bounds on their wave front sets, carry over to `Φ_* T`. -/
+/-- *Localization of the pushforward.* Over an open set {lean}`U` contained in a compact set
+{lean}`K`, the pushforward $`\Phi_* T` agrees with the pushforward $`T \circ (\chi \Phi^*)` with any
+cutoff {lean}`χ` equal to one near $`\Omega \cap \operatorname{supp}(T) \cap \Phi^{-1}(K)`. So local
+properties of pushforwards of compactly supported distributions, such as bounds on their wave front
+sets, carry over to $`\Phi_* T`. -/
 theorem restrictCLM_pushforward {U : Opens E'} {K : Set E'} (hUK : (U : Set E') ⊆ K)
     {χ : 𝓓(Ω, ℝ)} (hχ : ∀ᶠ x in 𝓝ˢ ((Ω : Set E) ∩ dsupport T ∩ Φ ⁻¹' K), χ x = 1) :
     (restrictCLM (pushforward T Φ hΦ hT) : 𝓓'(U, F)) =
@@ -324,8 +353,8 @@ theorem restrictCLM_pushforward {U : Opens E'} {K : Set E'} (hUK : (U : Set E') 
 
 omit [FiniteDimensional ℝ E] [IsTopologicalAddGroup F] [ContinuousSMul ℝ F]
   [LocallyConvexSpace ℝ F] in
-/-- The image under `Φ` of the support of `T` in `Ω` is closed in `Ω'`: every point of `Ω'` outside
-it has a neighbourhood that misses it. -/
+/-- The image under {lean}`Φ` of the support of {lean}`T` in {lean}`Ω` is closed in {lean}`Ω'`:
+every point of {lean}`Ω'` outside it has a neighbourhood that misses it. -/
 private theorem exists_isOpen_disjoint_image (hΦ : ContinuousOn Φ Ω)
     (hT : IsProperOnSupport T Φ Ω') [FiniteDimensional ℝ E'] {y : E'} (hyΩ' : y ∈ Ω')
     (hy : y ∉ Φ '' ((Ω : Set E) ∩ dsupport T)) :
@@ -340,7 +369,8 @@ private theorem exists_isOpen_disjoint_image (hΦ : ContinuousOn Φ Ω)
   rintro _ ⟨hzK, hz⟩ ⟨x, hx, rfl⟩
   exact hz ⟨x, ⟨hx, interior_subset (s := K) hzK⟩, rfl⟩
 
-/-- Test functions on `Ω'` supported away from `Φ (Ω ∩ supp T)` pair to zero with `Φ_* T`. -/
+/-- Test functions on {lean}`Ω'` supported away from $`\Phi(\Omega \cap \operatorname{supp}(T))`
+pair to zero with $`\Phi_* T`. -/
 private theorem pushforward_apply_eq_zero {f : 𝓓(Ω', ℝ)}
     (hf : Disjoint (tsupport f) (Φ '' ((Ω : Set E) ∩ dsupport T))) :
     pushforward T Φ hΦ hT f = 0 := by
@@ -352,15 +382,16 @@ private theorem pushforward_apply_eq_zero {f : 𝓓(Ω', ℝ)}
   ext x
   simp [cutoffCompCLM_apply]
 
-/-- **The support of the pushforward** lies in the closure of the image of the support:
-`supp (Φ_* T) ⊆ closure (Φ (Ω ∩ supp T))`. -/
+/-- *The support of the pushforward* lies in the closure of the image of the support:
+$`\operatorname{supp}(\Phi_* T) \subseteq \operatorname{closure}(\Phi(\Omega \cap \operatorname{supp}(T)))`.
+-/
 theorem dsupport_pushforward_subset :
     dsupport (pushforward T Φ hΦ hT) ⊆ closure (Φ '' ((Ω : Set E) ∩ dsupport T)) :=
   sInter_subset_of_mem ⟨fun _ hf ↦ pushforward_apply_eq_zero
     ((disjoint_compl_left.mono_left hf).mono_right subset_closure), isClosed_closure⟩
 
-/-- **The support of the pushforward in `Ω'`** lies in the image of the support:
-`Ω' ∩ supp (Φ_* T) ⊆ Φ (Ω ∩ supp T)`. -/
+/-- *The support of the pushforward in {lean}`Ω'`* lies in the image of the support:
+$`\Omega' \cap \operatorname{supp}(\Phi_* T) \subseteq \Phi(\Omega \cap \operatorname{supp}(T))`. -/
 theorem inter_dsupport_pushforward_subset [FiniteDimensional ℝ E'] :
     (Ω' : Set E') ∩ dsupport (pushforward T Φ hΦ hT) ⊆ Φ '' ((Ω : Set E) ∩ dsupport T) := by
   rintro y ⟨hyΩ', hy⟩
@@ -421,7 +452,7 @@ theorem isProperOnSupport_id (T : 𝓓'(Ω, F)) : IsProperOnSupport T id Ω :=
   isProperOnSupport_of_isCompact_inter_preimage T fun K hK hKΩ ↦ by
     rwa [preimage_id, inter_eq_self_of_subset_right hKΩ]
 
-/-- **The pushforward along the identity** is the identity. -/
+/-- *The pushforward along the identity* is the identity. -/
 @[simp]
 theorem pushforward_id {hid : ContDiffOn ℝ (⊤ : ℕ∞) (id : E → E) Ω} (T : 𝓓'(Ω, F))
     (hT : IsProperOnSupport T id Ω := isProperOnSupport_id T) :
@@ -429,8 +460,9 @@ theorem pushforward_id {hid : ContDiffOn ℝ (⊤ : ℕ∞) (id : E → E) Ω} (
   ext f
   exact pushforward_apply_of_eventuallyEq f fun _ _ ↦ EventuallyEq.rfl
 
-/-- **Functoriality of the pushforward**: if `Φ` maps the support of `T` in `Ω` into `Ω'`, then
-pushing `T` forward along `Φ` and then along `Ψ` is pushing it forward along `Ψ ∘ Φ`. -/
+/-- *Functoriality of the pushforward*: if {lean}`Φ` maps the support of {lean}`T` in {lean}`Ω` into
+{lean}`Ω'`, then pushing {lean}`T` forward along {lean}`Φ` and then along {lean}`Ψ` is pushing it
+forward along $`\Psi \circ \Phi`. -/
 theorem pushforward_pushforward [FiniteDimensional ℝ E'] {Ψ : E' → E''}
     {hΨ : ContDiffOn ℝ (⊤ : ℕ∞) Ψ Ω'} {hΨΦ : ContDiffOn ℝ (⊤ : ℕ∞) (Ψ ∘ Φ) Ω}
     (hΦT : MapsTo Φ ((Ω : Set E) ∩ dsupport T) Ω')
@@ -475,8 +507,8 @@ variable {D D' : Type*} [NormedAddCommGroup D] [NormedSpace ℝ D] [FiniteDimens
   {V : Opens (E × D)} {V' : Opens (E' × D')} {Ψ : D → D'} {S : 𝓓'(Ω, ℂ)} {T : 𝓓'(O, ℂ)}
 
 omit [NormedSpace ℝ E'] [NormedSpace ℝ D'] [FiniteDimensional ℝ E] [FiniteDimensional ℝ D] in
-/-- If `Φ` is proper on the support of `S` and `Ψ` on the support of `T`, then `Φ × Ψ` is proper on
-the support of `S ⊗ T`. -/
+/-- If {lean}`Φ` is proper on the support of {lean}`S` and {lean}`Ψ` on the support of {lean}`T`,
+then $`\Phi \times \Psi` is proper on the support of $`S \otimes T`. -/
 theorem IsProperOnSupport.tensorProduct (hV : (V : Set (E × D)) = (Ω : Set E) ×ˢ (O : Set D))
     (hV' : (V' : Set (E' × D')) ⊆ (Ω' : Set E') ×ˢ (O' : Set D')) (hΦ : ContinuousOn Φ Ω)
     (hΨ : ContinuousOn Ψ O) (hS : IsProperOnSupport S Φ Ω') (hT : IsProperOnSupport T Ψ O') :
@@ -501,8 +533,8 @@ theorem IsProperOnSupport.tensorProduct (hV : (V : Set (E × D)) = (Ω : Set E) 
 
 variable {hΨ : ContDiffOn ℝ (⊤ : ℕ∞) Ψ O}
 
-/-- **The pushforward of a tensor product** along a product map is the tensor product of the
-pushforwards: `(Φ × Ψ)_* (S ⊗ T) = Φ_* S ⊗ Ψ_* T`. -/
+/-- *The pushforward of a tensor product* along a product map is the tensor product of the
+pushforwards: $`(\Phi \times \Psi)_* (S \otimes T) = \Phi_* S \otimes \Psi_* T`. -/
 theorem pushforward_tensorProduct (hV : (V : Set (E × D)) = (Ω : Set E) ×ˢ (O : Set D))
     (hV' : (V' : Set (E' × D')) = (Ω' : Set E') ×ˢ (O' : Set D'))
     {hΦΨ : ContDiffOn ℝ (⊤ : ℕ∞) (Prod.map Φ Ψ) V} (hS : IsProperOnSupport S Φ Ω')
@@ -527,7 +559,8 @@ theorem pushforward_tensorProduct (hV : (V : Set (E × D)) = (Ω : Set E) ×ˢ (
   simp [prodSMulCLM_apply, hq₁, hq₂]
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ D] in
-/-- The first projection is proper on the support of `S ⊗ T` when `T` has compact support. -/
+/-- The first projection is proper on the support of $`S \otimes T` when {lean}`T` has compact
+support. -/
 theorem isProperOnSupport_fst_tensorProduct (hV : (V : Set (E × D)) = (Ω : Set E) ×ˢ (O : Set D))
     (hT : IsCompact (dsupport T)) (hTO : dsupport T ⊆ O) :
     IsProperOnSupport (S.tensorProduct T hV.subset) Prod.fst Ω := by
@@ -540,9 +573,9 @@ theorem isProperOnSupport_fst_tensorProduct (hV : (V : Set (E × D)) = (Ω : Set
   have hpST := dsupport_tensorProduct_subset S T hV.subset hp
   exact ⟨⟨⟨hpK, hpST.1⟩, hpST.2⟩, hpK⟩
 
-/-- **Integration over the fibres of the first projection.** If `T` has compact support, pushing
-`S ⊗ T` forward along the first projection gives `S` times the total mass `⟨T, 1⟩` of `T`
-(`Distribution.augmentation`). -/
+/-- *Integration over the fibres of the first projection.* If {lean}`T` has compact support, pushing
+$`S \otimes T` forward along the first projection gives {lean}`S` times the total mass
+$`\langle T, 1\rangle` of {lean}`T` ({name}`Distribution.augmentation`). -/
 theorem pushforward_fst_tensorProduct (hV : (V : Set (E × D)) = (Ω : Set E) ×ˢ (O : Set D))
     (hT : IsCompact (dsupport T)) (hTO : dsupport T ⊆ O)
     (hST : IsProperOnSupport (S.tensorProduct T hV.subset) Prod.fst Ω :=
@@ -574,9 +607,9 @@ open MeasureTheory
 variable {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] [CompleteSpace G]
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} {f : E → G}
 
-/-- Near the support of the distribution of `f` over `supp φ`, the cutoff `χ` is one, and off
-that support `f` vanishes almost everywhere, so cutting off does not change `(φ ∘ Φ) • f` almost
-everywhere on `Ω`. -/
+/-- Near the support of the distribution of {lean}`f` over $`\operatorname{supp}(\varphi)`, the
+cutoff {lean}`χ` is one, and off that support {lean}`f` vanishes almost everywhere, so cutting off
+does not change $`(\varphi \circ \Phi) \cdot f` almost everywhere on {lean}`Ω`. -/
 private theorem ae_restrict_cutoffCompCLM_smul_eq (hf : LocallyIntegrableOn f Ω μ)
     {φ : 𝓓(Ω', ℝ)} {χ : 𝓓(Ω, ℝ)}
     (hχ : ∀ᶠ x in 𝓝ˢ ((Ω : Set E) ∩ dsupport (ofFun Ω f μ ⊤) ∩ Φ ⁻¹' tsupport φ), χ x = 1) :
@@ -590,9 +623,10 @@ private theorem ae_restrict_cutoffCompCLM_smul_eq (hf : LocallyIntegrableOn f Ω
     · simp [image_eq_zero_of_notMem_tsupport hφx]
   · simp [hx hxΩ hxT]
 
-/-- If `Φ` is proper on the support of the density `f μ`, the integrand `x ↦ φ (Φ x) • f x` of its
-pushforward is integrable on `Ω` for every test function `φ` on `Ω'`, although `φ ∘ Φ` need not
-have compact support in `Ω`. -/
+/-- If {lean}`Φ` is proper on the support of the density $`f \mu`, the integrand
+{lean}`fun x ↦ φ (Φ x) • f x` of its pushforward is integrable on {lean}`Ω` for every test function
+{lean}`φ` on {lean}`Ω'`, although $`\varphi \circ \Phi` need not have compact support in {lean}`Ω`.
+-/
 theorem IsProperOnSupport.integrableOn_comp_smul
     (hT : IsProperOnSupport (ofFun Ω f μ ⊤) Φ Ω') (hΦ : ContDiffOn ℝ (⊤ : ℕ∞) Φ Ω)
     (hf : LocallyIntegrableOn f Ω μ) (φ : 𝓓(Ω', ℝ)) :
@@ -601,13 +635,14 @@ theorem IsProperOnSupport.integrableOn_comp_smul
   ((cutoffCompCLM _ Φ hΦ φ).integrable_smul hf).integrableOn.congr_fun_ae
     (ae_restrict_cutoffCompCLM_smul_eq hf hχ)
 
-/-- **The pushforward of a density.** If `f` is locally integrable on `Ω` and `Φ` is proper on the
-support of its distribution, the pushforward of that distribution pairs a test function `φ` with
-`f` through `φ ∘ Φ`:
+/-- *The pushforward of a density.* If {lean}`f` is locally integrable on {lean}`Ω` and {lean}`Φ` is
+proper on the support of its distribution, the pushforward of that distribution pairs a test
+function {lean}`φ` with {lean}`f` through $`\varphi \circ \Phi`:
 
-`⟨Φ_* (f μ), φ⟩ = ∫_Ω φ (Φ x) f x dμ`.
+$`\langle \Phi_* (f \mu), \varphi \rangle = \int_\Omega \varphi(\Phi(x)) f(x) \, d\mu`.
 
-The integrand is integrable on `Ω` by `Distribution.IsProperOnSupport.integrableOn_comp_smul`. -/
+The integrand is integrable on {lean}`Ω` by
+{name}`Distribution.IsProperOnSupport.integrableOn_comp_smul`. -/
 theorem pushforward_ofFun_apply (hf : LocallyIntegrableOn f Ω μ)
     (hT : IsProperOnSupport (ofFun Ω f μ ⊤) Φ Ω') (φ : 𝓓(Ω', ℝ)) :
     pushforward (ofFun Ω f μ ⊤) Φ hΦ hT φ = ∫ x in Ω, φ (Φ x) • f x ∂μ := by
@@ -617,10 +652,10 @@ theorem pushforward_ofFun_apply (hf : LocallyIntegrableOn f Ω μ)
       simp [(cutoffCompCLM χ Φ hΦ φ).zero_on_compl hx]]
   exact integral_congr_ae (ae_restrict_cutoffCompCLM_smul_eq hf hχ)
 
-/-- **Pushforward of a density along a constant map.** Pushing the density `f μ` forward along the
-constant map with value `c` gives the point mass at `c` weighted by the total mass `∫_Ω f dμ`.
-For instance a smooth compactly supported density of total mass one is pushed forward to the point
-mass `δ_c`, although its wave front set is empty. -/
+/-- *Pushforward of a density along a constant map.* Pushing the density $`f \mu` forward along the
+constant map with value {lean}`c` gives the point mass at {lean}`c` weighted by the total mass
+$`\int_\Omega f \, d\mu`. For instance a smooth compactly supported density of total mass one is
+pushed forward to the point mass $`\delta_c`, although its wave front set is empty. -/
 theorem pushforward_const_ofFun (hf : LocallyIntegrableOn f Ω μ) {c : E'}
     (hT : IsProperOnSupport (ofFun Ω f μ ⊤) (fun _ ↦ c) Ω') :
     pushforward (ofFun Ω f μ ⊤) (fun _ ↦ c) contDiffOn_const hT =
@@ -630,9 +665,9 @@ theorem pushforward_const_ofFun (hf : LocallyIntegrableOn f Ω μ) {c : E'}
   simp
 
 omit [NormedSpace ℝ E'] in
-/-- A nonzero constant density on a nonempty open subset of a nontrivial space is not proper over
-a point: the constant map to a point of `Ω'` is not proper on its support, so the pushforward of a
-constant density to a point is not defined. -/
+/-- A nonzero constant density on a nonempty open subset of a nontrivial space is not proper over a
+point: the constant map to a point of {lean}`Ω'` is not proper on its support, so the pushforward of
+a constant density to a point is not defined. -/
 theorem not_isProperOnSupport_ofFun_const_const [Nontrivial E] [μ.IsOpenPosMeasure]
     [IsFiniteMeasureOnCompacts μ] {v : G}
     (hv : v ≠ 0) (hΩ : (Ω : Set E).Nonempty) {c : E'} (hc : c ∈ Ω') :
@@ -652,8 +687,8 @@ variable {D : Type*} [NormedAddCommGroup D] [NormedSpace ℝ D] [FiniteDimension
   [MeasurableSpace D] [BorelSpace D] {ν : Measure D} [SFinite μ] [SFinite ν] {O : Opens D}
   {V : Opens (E × D)} {f : E × D → G}
 
-/-- The fibre integral `x ↦ ∫_O f (x, y) dν` of a density proper over `Ω` is locally integrable on
-`Ω`. -/
+/-- The fibre integral $`x \mapsto \int_O f(x, y) \, d\nu` of a density proper over {lean}`Ω` is
+locally integrable on {lean}`Ω`. -/
 private theorem locallyIntegrableOn_setIntegral_fst
     (hV : (V : Set (E × D)) = (Ω : Set E) ×ˢ (O : Set D))
     (hf : LocallyIntegrableOn f V (μ.prod ν))
@@ -671,9 +706,10 @@ private theorem locallyIntegrableOn_setIntegral_fst
   rw [IntegrableOn, ← Measure.prod_restrict] at hKO
   exact hKO.integral_prod_left
 
-/-- **Integration over the fibres.** Pushing the density `f (μ × ν)` on `Ω × O` forward along the
-first projection gives the density of its fibre integral `x ↦ ∫_O f (x, y) dν`, provided the
-projection is proper on the support of `f`, for example when `f` has compact support in `Ω × O`. -/
+/-- *Integration over the fibres.* Pushing the density $`f (\mu \times \nu)` on $`\Omega \times O`
+forward along the first projection gives the density of its fibre integral
+$`x \mapsto \int_O f(x, y) \, d\nu`, provided the projection is proper on the support of {lean}`f`,
+for example when {lean}`f` has compact support in $`\Omega \times O`. -/
 theorem pushforward_fst_ofFun (hV : (V : Set (E × D)) = (Ω : Set E) ×ˢ (O : Set D))
     (hf : LocallyIntegrableOn f V (μ.prod ν))
     (hT : IsProperOnSupport (ofFun V f (μ.prod ν) ⊤) Prod.fst Ω) :

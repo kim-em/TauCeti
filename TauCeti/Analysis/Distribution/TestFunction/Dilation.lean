@@ -8,6 +8,9 @@ module
 public import TauCeti.Analysis.Distribution.TestFunction.Divergence
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 import Mathlib.Analysis.Calculus.FDeriv.Equiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dilation of test functions
@@ -16,9 +19,9 @@ Dilating the support of a test function by a nonzero real scalar amounts to prec
 its inverse. The derivative, gradient and divergence acquire the inverse scalar. These formulas
 transport the test-field pairings that define distributional variation and perimeter under
 dilations, and the homogeneous Sobolev norms of test functions.
-Combining dilation with translation rescales a test vector field around a point `x`
-(`TestFunction.exists_eq_comp`); for small ratios the rescaled support stays inside any
-open neighbourhood of `x` (`TauCeti.eventually_forall_tsupport_add_smul_mem`).
+Combining dilation with translation rescales a test vector field around a point $`x`
+({forward}`TestFunction.exists_eq_comp`); for small ratios the rescaled support stays inside any
+open neighbourhood of $`x` ({forward}`TauCeti.eventually_forall_tsupport_add_smul_mem`).
 -/
 
 public section
@@ -33,7 +36,7 @@ open scoped Distributions Gradient Topology
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] {Ω V : Opens E} {r : ℝ}
 
-/-- Dilate the support of a test function by `r`, regarding it as a test function on any open
+/-- Dilate the support of a test function by {lean}`r`, regarding it as a test function on any open
 set containing the dilated original domain. -/
 def dilateTestFunction (hr : r ≠ 0) (hVO : MapsTo (fun x : E => r • x) V Ω) (φ : 𝓓(V, F)) :
     𝓓(Ω, F) :=
@@ -95,8 +98,8 @@ theorem gradient_dilateTestFunction {H : Type*} [NormedAddCommGroup H] [InnerPro
   apply (InnerProductSpace.toDual ℝ H).injective
   simp [toDual_gradient]
 
-/-- For small `r > 0` the support of a test function on `E`, rescaled by `r` around `x ∈ Ω`, lies
-in `Ω`. -/
+/-- For small $`r > 0` the support of a test function on {lean}`E`, rescaled by $`r` around
+$`x \in \Omega`, lies in {lean}`Ω`. -/
 theorem eventually_forall_tsupport_add_smul_mem {x : E} (hx : x ∈ Ω) (φ : 𝓓((⊤ : Opens E), F)) :
     ∀ᶠ r in 𝓝[>] (0 : ℝ), ∀ y ∈ tsupport φ, x + r • y ∈ Ω := by
   obtain ⟨R, hR⟩ := φ.hasCompactSupport.isCompact.isBounded.subset_closedBall 0
@@ -118,8 +121,8 @@ open scoped Distributions
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {Ω : Opens E}
 
-/-- Rescaling a test vector field on `E` around `x` by a ratio `r ≠ 0` gives a test vector field
-on `Ω`, provided the rescaled support lies in `Ω`. -/
+/-- Rescaling a test vector field on {lean}`E` around {lean}`x` by a ratio $`r \ne 0` gives a test
+vector field on {lean}`Ω`, provided the rescaled support lies in {lean}`Ω`. -/
 theorem exists_eq_comp [FiniteDimensional ℝ E] {x : E} (φ : 𝓓((⊤ : Opens E), E))
     {r : ℝ} (hr : r ≠ 0) (hΩ : ∀ y ∈ tsupport φ, x + r • y ∈ Ω) :
     ∃ ψ : 𝓓(Ω, E), (∀ y, ψ y = φ (r⁻¹ • (y - x))) ∧

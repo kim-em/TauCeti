@@ -11,6 +11,8 @@ public import TauCeti.Analysis.Distribution.TestFunction.PartitionOfUnity
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import Mathlib.Topology.LocallyConstant.Basic
 
+set_option doc.verso true
+
 /-!
 # Gluing locally constant distributions
 
@@ -25,7 +27,7 @@ constancy proofs: establishing the local constant formulas is a separate analyti
 
 ## References
 
-* Hörmander, *The Analysis of Linear Partial Differential Operators I*, §2.2 (Localization),
+* Hörmander, _The Analysis of Linear Partial Differential Operators I_, §2.2 (Localization),
   Theorem 2.2.4: piecing together compatible local distributions.
 -/
 

@@ -12,18 +12,23 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 public import Mathlib.Tactic.Module
 public import TauCeti.Analysis.Convex.Recession.Basic
 
+set_option doc.verso true
+
 /-!
 # Transverse sweeps
 
-The sweep of a set `P` in the direction `n` is `P - 𝕜≥0 • n` over a linearly ordered field `𝕜`.
-When `n` is outside the affine direction of `P`, a normalized linear height recovers both
-prism coordinates. Sweeps commute with adding unrestricted coordinates, as needed
-when comparing projected wall supports with their cylinders.
+The sweep of a set $`P` in the direction $`n` is $`P - \mathbb{k}\ge0 \cdot n` over a linearly
+ordered field $`\mathbb{k}`. When $`n` is outside the affine direction of $`P`, a normalized linear
+height recovers both prism coordinates. Sweeps commute with adding unrestricted coordinates, as
+needed when comparing projected wall supports with their cylinders.
 
-Adapted from `Mei/Geometry/Convex/Sweep.lean` in
+Adapted from [Mei/Geometry/Convex/Sweep.lean][Sweep] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`a79c57178cc83666fc244ca6e6eeaa722e9b8bc7`, released under Apache 2.0.
+[a79c57178cc83666fc244ca6e6eeaa722e9b8bc7][Mei-a79c571], released under Apache 2.0.
 Original copyright (c) 2026 Mei contributors; original author: Codex.
+
+[Sweep]: https://github.com/yuma-mizuno-lean/Mei/blob/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7/Mei/Geometry/Convex/Sweep.lean
+[Mei-a79c571]: https://github.com/yuma-mizuno-lean/Mei/tree/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7
 -/
 
 public section
@@ -75,7 +80,7 @@ section LinearOrder
 
 variable {𝕜 V : Type*} [Field 𝕜] [LinearOrder 𝕜] [AddCommGroup V] [Module 𝕜 V]
 
-/-- The sweep consists of base points translated by nonpositive multiples of `n`. -/
+/-- The sweep consists of base points translated by nonpositive multiples of {lean}`n`. -/
 theorem sweep_def (P : Set V) (n : V) :
     sweep 𝕜 P n = {y | ∃ x ∈ P, ∃ t : 𝕜, 0 ≤ t ∧ y = x - t • n} := by rfl
 

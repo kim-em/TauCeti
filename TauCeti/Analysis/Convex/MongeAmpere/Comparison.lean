@@ -16,39 +16,43 @@ set_option doc.verso true
 /-!
 # The comparison principle for the Monge–Ampère equation
 
-Let `Ω` be a bounded open convex subset of a finite-dimensional real inner product space `E`,
-and let `u` and `v` be convex on `Ω` and continuous on its closure, with Aleksandrov
-Monge–Ampère measures `MA_u` and `MA_v` (of `u` and `v` extended by `⊤` off `Ω`).
+Let $`\Omega` be a bounded open convex subset of a finite-dimensional real inner product space $`E`,
+and let $`u` and $`v` be convex on $`\Omega` and continuous on its closure, with Aleksandrov
+Monge–Ampère measures $`\operatorname{MA}_u` and $`\operatorname{MA}_v` (of $`u` and $`v` extended
+by $`\top` off $`\Omega`).
 
-* If `u ≤ v` on `Ω` and `v ≤ u` on the frontier of `Ω`, then every subgradient of `v` relative
-  to `Ω` is a subgradient of `u` relative to `Ω`, so `MA_v(Ω) ≤ MA_u(Ω)`: the lower function
-  carries more Monge–Ampère mass.
-* *The comparison principle.* If `MA_u ≤ MA_v` and `v ≤ u` on the frontier of `Ω`, then
-  `v ≤ u` on `Ω`. Hence a convex function on `Ω`, continuous on the closure, is determined by
-  its Monge–Ampère measure and its boundary values; this is the uniqueness half of the
-  Dirichlet problem for the Monge–Ampère equation.
+* If $`u \le v` on $`\Omega` and $`v \le u` on the frontier of $`\Omega`, then every subgradient of
+  $`v` relative to $`\Omega` is a subgradient of $`u` relative to $`\Omega`, so
+  $`\operatorname{MA}_v(\Omega) \le \operatorname{MA}_u(\Omega)`: the lower function carries more
+  Monge–Ampère mass.
+* *The comparison principle.* If $`\operatorname{MA}_u \le \operatorname{MA}_v` and $`v \le u` on
+  the frontier of $`\Omega`, then $`v \le u` on $`\Omega`. Hence a convex function on $`\Omega`,
+  continuous on the closure, is determined by its Monge–Ampère measure and its boundary values; this
+  is the uniqueness half of the Dirichlet problem for the Monge–Ampère equation.
 
-The comparison principle is proved by contradiction. If `u x₀ < v x₀`, then for small `ε > 0`
-the function `w = (1 + ε) v + b` of `TauCeti.exists_convexOn_lt_frontier_of_lt` lies above `u` at
-`x₀` and strictly below `u` on the frontier, so the open set `G = {u < w}` of
-`TauCeti.exists_isOpen_subset_pos_forall_frontier_le` has closure inside `Ω`, and `w ≤ u` on its
-frontier. By `TauCeti.exists_forall_add_inner_add_le_of_forall_frontier_le`, the subgradients of
-`w` on `G` are subgradients of `u` on `G`, as are their small perturbations, which form an open
+The comparison principle is proved by contradiction. If $`u(x_0) < v(x_0)`, then for small
+$`\varepsilon > 0` the function $`w = (1 + \varepsilon) v + b` of
+{name}`TauCeti.exists_convexOn_lt_frontier_of_lt` lies above $`u` at $`x_0` and strictly below $`u`
+on the frontier, so the open set $`G = \{u < w\}` of
+{name}`TauCeti.exists_isOpen_subset_pos_forall_frontier_le` has closure inside $`\Omega`, and
+$`w \le u` on its frontier. By
+{name}`TauCeti.exists_forall_add_inner_add_le_of_forall_frontier_le`, the subgradients of
+$`w` on $`G` are subgradients of $`u` on $`G`, as are their small perturbations, which form an open
 ball.
-The scaling law (`MeasureTheory.Measure.mongeAmpereMeasure_ite_mul_add_of_pos`) gives
-`MA_w(G) = (1 + ε)^n MA_v(G)`. Comparing measures,
-`(1 + ε) ^ n MA_v(G) ≤ MA_u(G) ≤ MA_v(G)` with `0 < MA_u(G)` and `MA_v(G) < ∞`, which is
-impossible.
+The scaling law ({name}`MeasureTheory.Measure.mongeAmpereMeasure_ite_mul_add_of_pos`) gives
+$`\operatorname{MA}_w(G) = (1 + \varepsilon)^n \operatorname{MA}_v(G)`. Comparing measures,
+$`(1 + \varepsilon)^n \operatorname{MA}_v(G) \le \operatorname{MA}_u(G) \le \operatorname{MA}_v(G)`
+with $`0 < \operatorname{MA}_u(G)` and $`\operatorname{MA}_v(G) < \infty`, which is impossible.
 
 ## Main statements
 
-* `TauCeti.mongeAmpereMeasure_le_of_le_of_le_frontier` — a convex function lying below
+* {forward}`TauCeti.mongeAmpereMeasure_le_of_le_of_le_frontier` — a convex function lying below
   another, with the reverse inequality on the frontier, has larger Monge–Ampère mass;
-* `TauCeti.le_of_mongeAmpereMeasure_le_of_le_frontier` — *the comparison principle*;
-* `TauCeti.eqOn_of_mongeAmpereMeasure_eq_of_eqOn_frontier` — two convex functions with the same
-  Monge–Ampère measure and the same boundary values agree.
-* `TauCeti.abs_sub_le_of_smul_le_mongeAmpereMeasure_le_smul` — two-sided measure bounds give a
-  quantitative comparison with a zero-boundary reference.
+* {forward}`TauCeti.le_of_mongeAmpereMeasure_le_of_le_frontier` — *the comparison principle*;
+* {forward}`TauCeti.eqOn_of_mongeAmpereMeasure_eq_of_eqOn_frontier` — two convex functions with the
+  same Monge–Ampère measure and the same boundary values agree.
+* {forward}`TauCeti.abs_sub_le_of_smul_le_mongeAmpereMeasure_le_smul` — two-sided measure bounds
+  give a quantitative comparison with a zero-boundary reference.
 
 ## References
 

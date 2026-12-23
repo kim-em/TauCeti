@@ -12,57 +12,62 @@ import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Convex.Continuous
 import Mathlib.MeasureTheory.Measure.OpenPos
 import Mathlib.Topology.LocallyConstant.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convex functions with the same derivative differ by a constant
 
-Two differentiable functions with the same derivative on a connected open set differ by a
-constant there (`IsOpen.exists_eq_add_of_fderiv_eq`). This file proves the analogue for convex
-functions, which are only differentiable almost everywhere: if two extended-real convex
-functions `u v : E → EReal` are finite on a connected open set `Ω` and have the same derivative at
-almost every point of `Ω`, then `u = v + c` on `Ω` for a real constant `c`.
+Two differentiable functions with the same derivative on a connected open set differ by a constant
+there ({name (scope := "Mathlib.Analysis.Calculus.MeanValue")}`IsOpen.exists_eq_add_of_fderiv_eq`).
+This file proves the analogue for convex functions, which are only differentiable almost everywhere:
+if two extended-real convex functions $`u, v : E \to \operatorname{EReal}` are finite on a connected
+open set $`\Omega` and have the same derivative at almost every point of $`\Omega`, then
+$`u = v + c` on $`\Omega` for a real constant $`c`.
 
 This is the uniqueness of the convex potential in Brenier's theorem: the optimal transport map
-`∇ u` determines `u` up to an additive constant on every connected open set carrying the source
-law, as soon as that law charges every Lebesgue-positive subset of it.
+$`\nabla u` determines $`u` up to an additive constant on every connected open set carrying the
+source law, as soon as that law charges every Lebesgue-positive subset of it.
 
-The one-variable slope comparison lemmas are in `TauCeti.Analysis.Convex.Deriv`.
-The proof restricts `u` and `v` to lines. Where both functions have a common derivative `f'`, the
-one-variable convexity inequalities along a line in direction `h` give
-`slope u a b ≤ f' h ≤ slope v b c` for parameters `a < b < c`, and by continuity this cross-slope
-inequality persists at every point of the closure of the common-derivative set. Letting the
-slopes shrink, the right derivatives of the two restrictions agree, so their difference has
-right derivative zero and is constant along the line. The difference is therefore locally
-constant, hence constant on the connected set `Ω`. Only density of the common-derivative set is
-used; in finite dimension Rademacher's theorem for convex functions
-(`TauCeti.ae_eventually_ne_top_and_differentiableAt_toReal`) supplies it from an almost
-everywhere hypothesis.
+The one-variable slope comparison lemmas are in {module}`TauCeti.Analysis.Convex.Deriv`. The proof
+restricts $`u` and $`v` to lines. Where both functions have a common derivative $`f'`, the
+one-variable convexity inequalities along a line in direction $`h` give
+$`\operatorname{slope}(u, a, b) \le f'(h) \le \operatorname{slope}(v, b, c)` for parameters
+$`a < b < c`, and by continuity this cross-slope inequality persists at every point of the closure
+of the common-derivative set. Letting the slopes shrink, the right derivatives of the two
+restrictions agree, so their difference has right derivative zero and is constant along the line.
+The difference is therefore locally constant, hence constant on the connected set $`\Omega`. Only
+density of the common-derivative set is used; in finite dimension Rademacher's theorem for convex
+functions ({name}`TauCeti.ae_eventually_ne_top_and_differentiableAt_toReal`) supplies it from an
+almost everywhere hypothesis.
 
-As elsewhere, a convex function `f : E → EReal` is one with convex real epigraph
-`{(x, r) | f x ≤ r}` that never takes the value `⊥`, and its derivative is that of the real
-representative `x ↦ (f x).toReal`. On an affine subspace, both the derivatives and the reference
-measure are taken intrinsically: translate its direction space onto the affine subspace, then
-use the derivatives of the translated restrictions and the image of an additive Haar measure.
+As elsewhere, a convex function $`f : E \to \operatorname{EReal}` is one with convex real epigraph
+$`\{(x, r) \mid f(x) \le r\}` that never takes the value {lean}`(⊥ : EReal)`, and its derivative is
+that of the real representative $`x \mapsto \operatorname{toReal}(f(x))`. On an affine subspace,
+both the derivatives and the reference measure are taken intrinsically: translate its direction
+space onto the affine subspace, then use the derivatives of the translated restrictions and the
+image of an additive Haar measure.
 
 ## Main statements
 
-* `IsOpen.exists_eq_add_of_subset_closure_hasFDerivAt_eq` — on a real normed space, convex
-  functions finite and continuous on a connected open set `Ω` that have a common derivative on a
-  dense subset of `Ω` differ by a constant on `Ω`;
-* `IsOpen.exists_eq_add_of_fderiv_ae_eq` — in finite dimension, convex functions finite on a
-  connected open set `Ω` whose derivatives agree `μ`-almost everywhere on `Ω`, for a measure `μ`
-  with respect to which Lebesgue measure on `Ω` is absolutely continuous, differ by a constant
-  on `Ω`;
-* `IsOpen.exists_eq_add_of_gradient_ae_eq` — the same statement for gradients on a
+* {forward}`IsOpen.exists_eq_add_of_subset_closure_hasFDerivAt_eq` — on a real normed space, convex
+  functions finite and continuous on a connected open set $`\Omega` that have a common derivative on
+  a dense subset of $`\Omega` differ by a constant on $`\Omega`;
+* {forward}`IsOpen.exists_eq_add_of_fderiv_ae_eq` — in finite dimension, convex functions finite on
+  a connected open set $`\Omega` whose derivatives agree $`\mu`-almost everywhere on $`\Omega`, for
+  a measure $`\mu` with respect to which Lebesgue measure on $`\Omega` is absolutely continuous,
+  differ by a constant on $`\Omega`;
+* {forward}`IsOpen.exists_eq_add_of_gradient_ae_eq` — the same statement for gradients on a
   finite-dimensional real inner product space;
-* `AffineSubspace.exists_eq_add_of_fderiv_ae_eq` — the relative version on an affine subspace,
-  using derivatives along its direction and intrinsic affine Haar measure.
+* {forward}`AffineSubspace.exists_eq_add_of_fderiv_ae_eq` — the relative version on an affine
+  subspace, using derivatives along its direction and intrinsic affine Haar measure.
 
 ## References
 
-* R. T. Rockafellar, *Convex Analysis*, Princeton Mathematical Series 28, 1970, §24 (one-sided
+* R. T. Rockafellar, _Convex Analysis_, Princeton Mathematical Series 28, 1970, §24 (one-sided
   derivatives of convex functions) and Theorem 25.5 (almost-everywhere differentiability).
-* C. Villani, *Topics in Optimal Transportation*, Graduate Studies in Mathematics 58, 2003,
+* C. Villani, _Topics in Optimal Transportation_, Graduate Studies in Mathematics 58, 2003,
   Theorem 2.12, for the uniqueness of the Brenier potential.
 -/
 
@@ -77,10 +82,11 @@ section Normed
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {u v : E → EReal} {Ω : Set E}
 
-/-- **The cross-slope inequality.** Let `u` and `v` be convex functions, finite and continuous on
-an open set `Ω`, and suppose every point of `Ω` is a limit of points at which `u` and `v` have a
-common derivative. Along a line `t ↦ x + t • h`, every slope of `u` on `[a, b]` is at most every
-slope of `v` on `[b, c]`, provided the three points lie in `Ω`. -/
+/-- *The cross-slope inequality.* Let {lean}`u` and {lean}`v` be convex functions, finite and
+continuous on an open set {lean}`Ω`, and suppose every point of {lean}`Ω` is a limit of points at
+which {lean}`u` and {lean}`v` have a common derivative. Along a line $`t \mapsto x + t \cdot h`,
+every slope of {lean}`u` on $`[a, b]` is at most every slope of {lean}`v` on $`[b, c]`, provided the
+three points lie in {lean}`Ω`. -/
 private theorem slope_le_slope_of_subset_closure (hu : Convex ℝ {p : E × ℝ | u p.1 ≤ p.2})
     (hubot : ∀ x, u x ≠ ⊥) (hv : Convex ℝ {p : E × ℝ | v p.1 ≤ p.2}) (hvbot : ∀ x, v x ≠ ⊥)
     (hΩ : IsOpen Ω) (huΩ : ∀ x ∈ Ω, u x ≠ ⊤) (hvΩ : ∀ x ∈ Ω, v x ≠ ⊤)
@@ -141,11 +147,12 @@ private theorem slope_le_slope_of_subset_closure (hu : Convex ℝ {p : E × ℝ 
   exact (hφ.slope_le_of_hasDerivAt (huΩ _ hza) (huΩ _ hzb) hab hdu).trans
     (hψ.le_slope_of_hasDerivAt (hvΩ _ hzb) (hvΩ _ hzc) hbc hdv)
 
-/-- **Convex functions with the same derivative on a dense set differ by a constant.** Let
-`u v : E → EReal` be convex functions (convex real epigraph, never `⊥`) on a real normed space,
-finite on a connected open set `Ω`, with real representatives continuous on `Ω`. If every point of
-`Ω` is a limit of points at which the real representatives of `u` and `v` have a common derivative,
-then `u = v + c` on `Ω` for some real constant `c`. -/
+/-- *Convex functions with the same derivative on a dense set differ by a constant.* Let
+$`u, v : E \to \operatorname{EReal}` be convex functions (convex real epigraph, never
+{lean}`(⊥ : EReal)`) on a real normed space, finite on a connected open set {lean}`Ω`, with real
+representatives continuous on {lean}`Ω`. If every point of {lean}`Ω` is a limit of points at which
+the real representatives of {lean}`u` and {lean}`v` have a common derivative, then $`u = v + c` on
+{lean}`Ω` for some real constant $`c`. -/
 theorem _root_.IsOpen.exists_eq_add_of_subset_closure_hasFDerivAt_eq (hΩ : IsOpen Ω)
     (hΩc : IsPreconnected Ω) (hu : Convex ℝ {p : E × ℝ | u p.1 ≤ p.2}) (hubot : ∀ x, u x ≠ ⊥)
     (hv : Convex ℝ {p : E × ℝ | v p.1 ≤ p.2}) (hvbot : ∀ x, v x ≠ ⊥)
@@ -205,13 +212,14 @@ theorem _root_.IsOpen.exists_eq_add_of_subset_closure_hasFDerivAt_eq (hΩ : IsOp
     _ = v x + ((u x).toReal - (v x).toReal : ℝ) := by
         rw [EReal.coe_add, EReal.coe_toReal (hvΩ x hx) (hvbot x)]
 
-/-- **Convex functions with almost everywhere equal derivatives differ by a constant.** Let
-`u v : E → EReal` be convex functions (convex real epigraph, never `⊥`) on a finite-dimensional
-real normed space, finite on a connected open set `Ω`. Let `ρ` be an additive Haar measure and `μ`
-a measure such that the restriction of `ρ` to `Ω` is absolutely continuous with respect to `μ`, as
-when `μ` restricted to `Ω` is equivalent to Lebesgue measure on `Ω`. If the derivatives of the real
-representatives of `u` and `v` agree `μ`-almost everywhere on `Ω`, then `u = v + c` on `Ω` for a
-real constant `c`. -/
+/-- *Convex functions with almost everywhere equal derivatives differ by a constant.* Let
+$`u, v : E \to \operatorname{EReal}` be convex functions (convex real epigraph, never
+{lean}`(⊥ : EReal)`) on a finite-dimensional real normed space, finite on a connected open set
+{lean}`Ω`. Let {lean}`ρ` be an additive Haar measure and {lean}`μ` a measure such that the
+restriction of {lean}`ρ` to {lean}`Ω` is absolutely continuous with respect to {lean}`μ`, as when
+{lean}`μ` restricted to {lean}`Ω` is equivalent to Lebesgue measure on {lean}`Ω`. If the derivatives
+of the real representatives of {lean}`u` and {lean}`v` agree {lean}`μ`-almost everywhere on
+{lean}`Ω`, then $`u = v + c` on {lean}`Ω` for a real constant $`c`. -/
 theorem _root_.IsOpen.exists_eq_add_of_fderiv_ae_eq [FiniteDimensional ℝ E] [MeasurableSpace E]
     [BorelSpace E] {ρ μ : Measure E} [ρ.IsAddHaarMeasure] (hΩ : IsOpen Ω)
     (hΩc : IsPreconnected Ω) (hu : Convex ℝ {p : E × ℝ | u p.1 ≤ p.2}) (hubot : ∀ x, u x ≠ ⊥)
@@ -243,15 +251,16 @@ theorem _root_.IsOpen.exists_eq_add_of_fderiv_ae_eq [FiniteDimensional ℝ E] [M
 
 end Normed
 
-/-- **Uniqueness of convex potentials on an affine subspace.** On a connected open subset `Ω`
-of an affine subspace `S` with finite-dimensional direction, two functions on `S` that are convex
-in translated coordinates, never take the value `⊥` and are finite on `Ω` differ by a real constant
-if their derivatives along `S` agree `μ`-almost everywhere on `Ω`. The intrinsic affine Haar
-measure restricted to `Ω` must be absolutely continuous with respect to `μ`.
+/-- *Uniqueness of convex potentials on an affine subspace.* On a connected open subset {lean}`Ω` of
+an affine subspace {lean}`S` with finite-dimensional direction, two functions on {lean}`S` that are
+convex in translated coordinates, never take the value {lean}`(⊥ : EReal)` and are finite on
+{lean}`Ω` differ by a real constant if their derivatives along {lean}`S` agree {lean}`μ`-almost
+everywhere on {lean}`Ω`. The intrinsic affine Haar measure restricted to {lean}`Ω` must be
+absolutely continuous with respect to {lean}`μ`.
 
-The affine Haar measure is the image of `ρ` under `w ↦ w +ᵥ p`. The derivatives are those of the
-translated restrictions on `S.direction`, evaluated at `x -ᵥ p`. Taking `S` to be the affine span
-of a domain gives the relative-interior version. -/
+The affine Haar measure is the image of {lean}`ρ` under {lean}`fun w : S.direction => w +ᵥ p`. The
+derivatives are those of the translated restrictions on {lean}`S.direction`, evaluated at $`x - p`.
+Taking {lean}`S` to be the affine span of a domain gives the relative-interior version. -/
 theorem _root_.AffineSubspace.exists_eq_add_of_fderiv_ae_eq {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E]
     (S : AffineSubspace ℝ E) [Nonempty S] [FiniteDimensional ℝ S.direction]
@@ -297,13 +306,14 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E] {ρ μ : Measure E} [ρ.IsAddHaarMeasure] {u v : E → EReal}
   {Ω : Set E}
 
-/-- **Uniqueness of a convex potential up to a constant.** Let `u v : E → EReal` be convex
-functions (convex real epigraph, never `⊥`) on a finite-dimensional real inner product space,
-finite on a connected open set `Ω`, and let `μ` be a measure with respect to which Lebesgue measure
-on `Ω` (any additive Haar measure `ρ` restricted to `Ω`) is absolutely continuous. If the gradients
-of the real representatives of `u` and `v` agree `μ`-almost everywhere on `Ω`, then `u = v + c` on
-`Ω` for some real constant `c`. In particular a Brenier map `∇ u` determines its convex potential
-`u` up to an additive constant on such a set. -/
+/-- *Uniqueness of a convex potential up to a constant.* Let $`u, v : E \to \operatorname{EReal}` be
+convex functions (convex real epigraph, never {lean}`(⊥ : EReal)`) on a finite-dimensional real
+inner product space, finite on a connected open set {lean}`Ω`, and let {lean}`μ` be a measure with
+respect to which Lebesgue measure on {lean}`Ω` (any additive Haar measure {lean}`ρ` restricted to
+{lean}`Ω`) is absolutely continuous. If the gradients of the real representatives of {lean}`u` and
+{lean}`v` agree {lean}`μ`-almost everywhere on {lean}`Ω`, then $`u = v + c` on {lean}`Ω` for some
+real constant $`c`. In particular a Brenier map $`\nabla u` determines its convex potential
+{lean}`u` up to an additive constant on such a set. -/
 theorem _root_.IsOpen.exists_eq_add_of_gradient_ae_eq (hΩ : IsOpen Ω) (hΩc : IsPreconnected Ω)
     (hu : Convex ℝ {p : E × ℝ | u p.1 ≤ p.2}) (hubot : ∀ x, u x ≠ ⊥)
     (hv : Convex ℝ {p : E × ℝ | v p.1 ≤ p.2}) (hvbot : ∀ x, v x ≠ ⊥)

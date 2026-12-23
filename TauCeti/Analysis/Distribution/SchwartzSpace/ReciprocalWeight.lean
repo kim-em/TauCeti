@@ -6,44 +6,51 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Duality of Fourier-weighted `L²` norms with reciprocal weights
+# Duality of Fourier-weighted $`L^2` norms with reciprocal weights
 
-Let `E` be a finite-dimensional real inner product space and `F` a complex Hilbert space. A real
-weight `w` on the frequency side defines the norm
+Let $`E` be a finite-dimensional real inner product space and $`F` a complex Hilbert space. A real
+weight $`w` on the frequency side defines the norm
 
-`N_w(u) = ‖w 𝓕 u‖_{L²}`
+$`N_w(u) = \|w \mathcal{F} u\|_{L^2}`
 
-on Schwartz functions `u : E → F`. The Sobolev norms are the case `w(ζ) = (1 + ‖ζ‖²) ^ (s / 2)`, and
-other conventions for the frequency variable, such as the angular frequency `ξ = 2π ζ`, only change
-the weight. This file proves that for **reciprocal weights**, `w'(ζ) w(ζ) = 1`, the norms `N_w` and
-`N_{w'}` are dual to each other for the `L²` pairing `∫ ⟪u, v⟫` of Schwartz functions, with constant
-one, and deduces that a formal adjoint satisfies the dual estimate with the same constant.
+on Schwartz functions $`u : E \to F`. The Sobolev norms are the case
+$`w(\zeta) = (1 + \|\zeta\|^2)^{s/2}`, and other conventions for the frequency variable, such as the
+angular frequency $`\xi = 2\pi \zeta`, only change the weight. This file proves that for *reciprocal
+weights*, $`w'(\zeta) w(\zeta) = 1`, the norms $`N_w` and $`N_{w'}` are dual to each other for the
+$`L^2` pairing $`\int \langle u, v \rangle` of Schwartz functions, with constant one, and deduces
+that a formal adjoint satisfies the dual estimate with the same constant.
 
-* **Pairing normalization.** By Plancherel's theorem with Mathlib's normalization of the Fourier
-  transform, `∫ ⟪u x, v x⟫ dx = ∫ ⟪w 𝓕 u, w' 𝓕 v⟫ dζ`
-  (`SchwartzMap.integral_inner_eq_integral_inner_smul_fourier`).
-* **Duality.** `‖∫ ⟪u, v⟫‖ ≤ N_w(u) N_{w'}(v)`
-  (`SchwartzMap.norm_integral_inner_le_of_mul_eq_one`), and the bound is attained: the Schwartz
-  function `u` with `𝓕 u = w'² 𝓕 v` has `∫ ⟪u, v⟫ = N_{w'}(v)²` and `N_w(u) = N_{w'}(v)`
-  (`SchwartzMap.exists_integral_inner_eq_and_eLpNorm_eq`). Hence `N_{w'}(v) ≤ M` exactly when
-  `‖∫ ⟪u, v⟫‖ ≤ M N_w(u)` for every Schwartz `u`
-  (`SchwartzMap.eLpNorm_smul_fourier_le_iff_forall_norm_integral_inner_le`).
-* **Transpose bound.** If `A'` is a formal adjoint of `A`, `∫ ⟪A u, v⟫ = ∫ ⟪u, A' v⟫`, and
-  `N_{w₂}(A u) ≤ C N_{w₁}(u)` for every `u`, then `N_{w₁'}(A' v) ≤ C N_{w₂'}(v)` for every `v`, for
-  the reciprocal weights `w₁'` and `w₂'` and with the same constant `C`
-  (`SchwartzMap.eLpNorm_smul_fourier_le_of_integral_inner_eq`). No linearity or continuity of `A`
-  and `A'` is used.
+* *Pairing normalization.* By Plancherel's theorem with Mathlib's normalization of the Fourier
+  transform,
+  $`\int \langle u(x), v(x) \rangle \, dx = \int \langle w \mathcal{F} u, w' \mathcal{F} v \rangle \, d\zeta`
+  ({forward}`SchwartzMap.integral_inner_eq_integral_inner_smul_fourier`).
+* *Duality.* $`\left\| \int \langle u, v \rangle \right\| \le N_w(u) N_{w'}(v)`
+  ({forward}`SchwartzMap.norm_integral_inner_le_of_mul_eq_one`), and the bound is attained: the
+  Schwartz function $`u` with $`\mathcal{F} u = w'^2 \mathcal{F} v` has
+  $`\int \langle u, v \rangle = N_{w'}(v)^2` and $`N_w(u) = N_{w'}(v)`
+  ({forward}`SchwartzMap.exists_integral_inner_eq_and_eLpNorm_eq`). Hence $`N_{w'}(v) \le M` exactly
+  when $`\left\| \int \langle u, v \rangle \right\| \le M N_w(u)` for every Schwartz $`u`
+  ({forward}`SchwartzMap.eLpNorm_smul_fourier_le_iff_forall_norm_integral_inner_le`).
+* *Transpose bound.* If $`A'` is a formal adjoint of $`A`,
+  $`\int \langle A u, v \rangle = \int \langle u, A' v \rangle`, and
+  $`N_{w_2}(A u) \le C N_{w_1}(u)` for every $`u`, then $`N_{w_1'}(A' v) \le C N_{w_2'}(v)` for
+  every $`v`, for the reciprocal weights $`w_1'` and $`w_2'` and with the same constant $`C`
+  ({forward}`SchwartzMap.eLpNorm_smul_fourier_le_of_integral_inner_eq`). No linearity or continuity
+  of $`A` and $`A'` is used.
 
 The constant is preserved because the dual norms are computed exactly, not up to equivalence.
-Passing to another norm equivalent to `N_w` changes the constant by the equivalence constants.
+Passing to another norm equivalent to $`N_w` changes the constant by the equivalence constants.
 
 ## References
 
-* G. B. Folland, *Real Analysis: Modern Techniques and Their Applications*, 2nd ed., Wiley, 1999,
-  §9.3 (the dual of `H_s` is `H_{-s}`).
-* M. E. Taylor, *Partial Differential Equations I*, 2nd ed., Springer, 2011, Chapter 4, §1.
+* G. B. Folland, _Real Analysis: Modern Techniques and Their Applications_, 2nd ed., Wiley, 1999,
+  §9.3 (the dual of $`H_s` is $`H_{-s}`).
+* M. E. Taylor, _Partial Differential Equations I_, 2nd ed., Springer, 2011, Chapter 4, §1.
 -/
 
 public section
@@ -60,9 +67,9 @@ variable {E F G : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Finit
   [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
   [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G]
 
-/-- **Pairing normalization.** For real Fourier weights with `w' ζ * w ζ = 1`, the `L²` pairing of
-two Schwartz functions is the `L²` pairing of their weighted Fourier transforms `w 𝓕 u` and
-`w' 𝓕 v`. -/
+/-- *Pairing normalization.* For real Fourier weights with $`w'(\zeta) \cdot w(\zeta) = 1`, the
+$`L^2` pairing of two Schwartz functions is the $`L^2` pairing of their weighted Fourier transforms
+$`w \mathcal{F} u` and $`w' \mathcal{F} v`. -/
 theorem integral_inner_eq_integral_inner_smul_fourier {w w' : E → ℝ}
     (hww' : ∀ ζ, w' ζ * w ζ = 1) (u v : 𝓢(E, F)) :
     ∫ x, ⟪u x, v x⟫_ℂ = ∫ ζ, ⟪(w ζ : ℂ) • 𝓕 u ζ, (w' ζ : ℂ) • 𝓕 v ζ⟫_ℂ := by
@@ -73,16 +80,18 @@ theorem integral_inner_eq_integral_inner_smul_fourier {w w' : E → ℝ}
     -Complex.coe_smul]
 
 omit [CompleteSpace F] in
-/-- For a weight of temperate growth, the weighted `L²` norm `‖w 𝓕 u‖_{L²}` of a Schwartz function
-is the `L²` norm of the Schwartz function `w 𝓕 u`. -/
+/-- For a weight of temperate growth, the weighted $`L^2` norm $`\|w \mathcal{F} u\|_{L^2}` of a
+Schwartz function is the $`L^2` norm of the Schwartz function $`w \mathcal{F} u`. -/
 private theorem eLpNorm_smul_fourier_toReal_eq {w : E → ℝ}
     (hw : (fun ζ ↦ (w ζ : ℂ)).HasTemperateGrowth) (u : 𝓢(E, F)) :
     (eLpNorm (fun ζ ↦ (w ζ : ℂ) • 𝓕 u ζ) 2 volume).toReal =
       ‖(smulLeftCLM F (fun ζ ↦ (w ζ : ℂ)) (𝓕 u)).toLp 2‖ := by
   rw [norm_toLp, smulLeftCLM_apply hw]
 
-/-- **Duality of reciprocal weights.** For real Fourier weights of temperate growth with
-`w' ζ * w ζ = 1`, `‖∫ ⟪u, v⟫‖ ≤ ‖w 𝓕 u‖_{L²} ‖w' 𝓕 v‖_{L²}` for Schwartz functions `u` and `v`. -/
+/-- *Duality of reciprocal weights.* For real Fourier weights of temperate growth with
+$`w'(\zeta) \cdot w(\zeta) = 1`,
+$`\left\| \int \langle u, v \rangle \right\| \le \|w \mathcal{F} u\|_{L^2} \|w' \mathcal{F} v\|_{L^2}`
+for Schwartz functions {lean}`u` and {lean}`v`. -/
 theorem norm_integral_inner_le_of_mul_eq_one {w w' : E → ℝ}
     (hw : (fun ζ ↦ (w ζ : ℂ)).HasTemperateGrowth) (hw' : (fun ζ ↦ (w' ζ : ℂ)).HasTemperateGrowth)
     (hww' : ∀ ζ, w' ζ * w ζ = 1) (u v : 𝓢(E, F)) :
@@ -95,9 +104,11 @@ theorem norm_integral_inner_le_of_mul_eq_one {w w' : E → ℝ}
   simp only [inner_toL2_toL2_eq _ _ volume, smulLeftCLM_apply_apply hw,
     smulLeftCLM_apply_apply hw']
 
-/-- **The duality bound is attained.** For real Fourier weights with `w' ζ * w ζ = 1` and `w'` of
-temperate growth, every Schwartz function `v` has a partner `u`, the Schwartz function with
-`𝓕 u = w'² 𝓕 v`, such that `∫ ⟪u, v⟫ = ‖w' 𝓕 v‖²_{L²}` and `‖w 𝓕 u‖_{L²} = ‖w' 𝓕 v‖_{L²}`. -/
+/-- *The duality bound is attained.* For real Fourier weights with $`w'(\zeta) \cdot w(\zeta) = 1`
+and {lean}`w'` of temperate growth, every Schwartz function {lean}`v` has a partner $`u`, the
+Schwartz function with $`\mathcal{F} u = w'^2 \mathcal{F} v`, such that
+$`\int \langle u, v \rangle = \|w' \mathcal{F} v\|^2_{L^2}` and
+$`\|w \mathcal{F} u\|_{L^2} = \|w' \mathcal{F} v\|_{L^2}`. -/
 theorem exists_integral_inner_eq_and_eLpNorm_eq {w w' : E → ℝ}
     (hw' : (fun ζ ↦ (w' ζ : ℂ)).HasTemperateGrowth) (hww' : ∀ ζ, w' ζ * w ζ = 1)
     (v : 𝓢(E, F)) :
@@ -118,9 +129,10 @@ theorem exists_integral_inner_eq_and_eLpNorm_eq {w w' : E → ℝ}
   -- The two sides differ only by the eta-expansion `fun ζ ↦ b ζ` of `b`.
   rfl
 
-/-- **A bound on the dual norm.** For real Fourier weights with `w' ζ * w ζ = 1`, `w'` of temperate
-growth and `M ≥ 0`, if `‖∫ ⟪u, v⟫‖ ≤ M ‖w 𝓕 u‖_{L²}` for every Schwartz function `u`, then
-`‖w' 𝓕 v‖_{L²} ≤ M`. -/
+/-- *A bound on the dual norm.* For real Fourier weights with $`w'(\zeta) \cdot w(\zeta) = 1`,
+{lean}`w'` of temperate growth and $`M \ge 0`, if
+$`\left\| \int \langle u, v \rangle \right\| \le M \|w \mathcal{F} u\|_{L^2}` for every Schwartz
+function $`u`, then $`\|w' \mathcal{F} v\|_{L^2} \le M`. -/
 theorem eLpNorm_smul_fourier_le_of_forall_norm_integral_inner_le {w w' : E → ℝ}
     (hw' : (fun ζ ↦ (w' ζ : ℂ)).HasTemperateGrowth) (hww' : ∀ ζ, w' ζ * w ζ = 1) {M : ℝ}
     (hM : 0 ≤ M) {v : 𝓢(E, F)}
@@ -133,9 +145,11 @@ theorem eLpNorm_smul_fourier_le_of_forall_norm_integral_inner_le {w w' : E → �
   -- `N ^ 2 ≤ M N` with `N, M ≥ 0` forces `N ≤ M`.
   nlinarith [ENNReal.toReal_nonneg (a := eLpNorm (fun ζ ↦ (w' ζ : ℂ) • 𝓕 v ζ) 2 volume)]
 
-/-- **The dual norm of a weighted `L²` norm.** For real Fourier weights of temperate growth with
-`w' ζ * w ζ = 1` and `M ≥ 0`, a Schwartz function `v` satisfies `‖w' 𝓕 v‖_{L²} ≤ M` exactly when
-`‖∫ ⟪u, v⟫‖ ≤ M ‖w 𝓕 u‖_{L²}` for every Schwartz function `u`. -/
+/-- *The dual norm of a weighted $`L^2` norm.* For real Fourier weights of temperate growth with
+$`w'(\zeta) \cdot w(\zeta) = 1` and $`M \ge 0`, a Schwartz function {lean}`v` satisfies
+$`\|w' \mathcal{F} v\|_{L^2} \le M` exactly when
+$`\left\| \int \langle u, v \rangle \right\| \le M \|w \mathcal{F} u\|_{L^2}` for every Schwartz
+function $`u`. -/
 theorem eLpNorm_smul_fourier_le_iff_forall_norm_integral_inner_le {w w' : E → ℝ}
     (hw : (fun ζ ↦ (w ζ : ℂ)).HasTemperateGrowth) (hw' : (fun ζ ↦ (w' ζ : ℂ)).HasTemperateGrowth)
     (hww' : ∀ ζ, w' ζ * w ζ = 1) {M : ℝ} (hM : 0 ≤ M) (v : 𝓢(E, F)) :
@@ -147,10 +161,11 @@ theorem eLpNorm_smul_fourier_le_iff_forall_norm_integral_inner_le {w w' : E → 
   rw [mul_comm M]
   exact mul_le_mul_of_nonneg_left h ENNReal.toReal_nonneg
 
-/-- **Transpose bound with the same constant.** Let `(w₁, w₁')` and `(w₂, w₂')` be pairs of real
-Fourier weights with `w₁' ζ * w₁ ζ = 1` and `w₂' ζ * w₂ ζ = 1`, and let `A'` be a formal adjoint of
-`A` for the `L²` pairing of Schwartz functions. If `‖w₂ 𝓕 (A u)‖_{L²} ≤ C ‖w₁ 𝓕 u‖_{L²}` for every
-`u`, then `‖w₁' 𝓕 (A' v)‖_{L²} ≤ C ‖w₂' 𝓕 v‖_{L²}` for every `v`. -/
+/-- *Transpose bound with the same constant.* Let $`(w_1, w_1')` and $`(w_2, w_2')` be pairs of real
+Fourier weights with $`w_1' \zeta \cdot w_1(\zeta) = 1` and $`w_2' \zeta \cdot w_2(\zeta) = 1`, and
+let {lean}`A'` be a formal adjoint of {lean}`A` for the $`L^2` pairing of Schwartz functions. If
+$`\|w_2 \mathcal{F} (A u)\|_{L^2} \le C \|w_1 \mathcal{F} u\|_{L^2}` for every $`u`, then
+$`\|w_1' \mathcal{F} (A' v)\|_{L^2} \le C \|w_2' \mathcal{F} v\|_{L^2}` for every {lean}`v`. -/
 theorem eLpNorm_smul_fourier_le_of_integral_inner_eq {w₁ w₁' w₂ w₂' : E → ℝ}
     (hw₁' : (fun ζ ↦ (w₁' ζ : ℂ)).HasTemperateGrowth) (hww₁ : ∀ ζ, w₁' ζ * w₁ ζ = 1)
     (hw₂ : (fun ζ ↦ (w₂ ζ : ℂ)).HasTemperateGrowth)

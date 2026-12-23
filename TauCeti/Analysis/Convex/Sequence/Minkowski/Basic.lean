@@ -8,41 +8,54 @@ module
 public import Mathlib.Algebra.Tropical.BigOperators
 public import Mathlib.RingTheory.PowerSeries.Basic
 public import TauCeti.Analysis.Convex.Sequence.Face
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Minkowski sums of height sequences
 
 The Minkowski sum of two one-sided height sequences is their min-convolution
-`minkowskiSum h g n = min_{i + j = n} (h i + g j)`. For convex sequences it is the height
-function of the Minkowski sum of the two polygons. This is the geometric operation that
+$`\operatorname{minkowskiSum}(h, g, n) = \min_{i + j = n} (h(i) + g(j))`. For convex sequences it is
+the height function of the Minkowski sum of the two polygons. This is the geometric operation that
 describes Newton polygons of products of polynomials and power series.
 
-Under tropicalisation `trop : WithTop ℝ → MinTropical (WithTop ℝ)`, min-convolution is the
-Cauchy product of power series over the tropical semiring. This identifies the algebraic laws
-(symmetry, associativity, the singleton at `(0, 0)` as identity and the empty polygon as
-absorbing element) with those of multiplication of power series.
+Under tropicalisation {lean}`(MinTropical.trop : WithTop ℝ → MinTropical (WithTop ℝ))`,
+min-convolution is the Cauchy product of power series over the tropical semiring. This identifies
+the algebraic laws (symmetry, associativity, the singleton at $`(0, 0)` as identity and the empty
+polygon as absorbing element) with those of multiplication of power series.
 
 ## Main results
 
-* `mk_trop_minkowskiSum`: tropicalisation turns `minkowskiSum` into multiplication of
-  power series over `MinTropical (WithTop ℝ)`.
-* `minkowskiSum_comm`, `minkowskiSum_assoc`, `minkowskiSum_ite_eq_zero`, `minkowskiSum_top`:
-  the algebraic laws; `minkowskiSum_ite_eq` describes the sum with a single point, which
-  translates the other sequence.
-* `ordConnected_minkowskiSum`: order-connected finite domains have an order-connected sum.
-* `minkowskiSum_add_eq_of_forall_lt`, `minkowskiSum_add_eq_of_forall_gt`: first points add,
-  and so do last points when both finite domains are bounded above.
-* `IsConvexSeq.minkowskiSum`: the Minkowski sum of convex height sequences is convex.
-* `supportingValue_minkowskiSum`, `supportingValue_minkowskiSum_of_ne_bot`: supporting values add
-  in `EReal` for nonempty sequences, or when neither supporting value is `⊥`.
-* `minkowskiSum_add_eq_add_iff`: a split `n = i + j` of convex sequences is minimising exactly
-  when `i` and `j` lie on supporting faces of `h` and `g` with a common slope.
+* {forward (full := TauCeti.mk_trop_minkowskiSum)}`mk_trop_minkowskiSum`: tropicalisation turns
+  {forward_lean (ns := TauCeti.IsConvexSeq)}`minkowskiSum` into multiplication of power series over
+  {lean}`MinTropical (WithTop ℝ)`.
+* {forward (full := TauCeti.minkowskiSum_comm)}`minkowskiSum_comm`,
+  {forward (full := TauCeti.minkowskiSum_assoc)}`minkowskiSum_assoc`,
+  {forward (full := TauCeti.minkowskiSum_ite_eq_zero)}`minkowskiSum_ite_eq_zero`,
+  {forward (full := TauCeti.minkowskiSum_top)}`minkowskiSum_top`: the algebraic laws;
+  {forward (full := TauCeti.minkowskiSum_ite_eq)}`minkowskiSum_ite_eq` describes the sum with a
+  single point, which translates the other sequence.
+* {forward (full := TauCeti.ordConnected_minkowskiSum)}`ordConnected_minkowskiSum`: order-connected
+  finite domains have an order-connected sum.
+* {forward (full := TauCeti.minkowskiSum_add_eq_of_forall_lt)}`minkowskiSum_add_eq_of_forall_lt`,
+  {forward (full := TauCeti.minkowskiSum_add_eq_of_forall_gt)}`minkowskiSum_add_eq_of_forall_gt`:
+  first points add, and so do last points when both finite domains are bounded above.
+* {forward (full := TauCeti.IsConvexSeq.minkowskiSum)}`IsConvexSeq.minkowskiSum`: the Minkowski sum
+  of convex height sequences is convex.
+* {forward (full := TauCeti.supportingValue_minkowskiSum)}`supportingValue_minkowskiSum`,
+  {forward (full := TauCeti.supportingValue_minkowskiSum_of_ne_bot)}`supportingValue_minkowskiSum_of_ne_bot`:
+  supporting values add in {name}`EReal` for nonempty sequences, or when neither supporting value is
+  {lean}`(⊥ : EReal)`.
+* {forward (full := TauCeti.minkowskiSum_add_eq_add_iff)}`minkowskiSum_add_eq_add_iff`: a split
+  $`n = i + j` of convex sequences is minimising exactly when $`i` and $`j` lie on supporting faces
+  of $`h` and $`g` with a common slope.
 
 ## References
 
-* N. Koblitz, *p-adic Numbers, p-adic Analysis, and Zeta-Functions*, second edition,
+* N. Koblitz, _p-adic Numbers, p-adic Analysis, and Zeta-Functions_, second edition,
   Graduate Texts in Mathematics 58, Springer, 1984, Chapter IV §3.
-* M. Lazard, *Les zéros d'une fonction analytique d'une variable sur un corps valué complet*,
+* M. Lazard, _Les zéros d'une fonction analytique d'une variable sur un corps valué complet_,
   Publications Mathématiques de l'IHÉS 14 (1962), §1, Proposition 1.
 -/
 
@@ -53,7 +66,7 @@ open Finset MinTropical
 namespace TauCeti
 
 /-- The Minkowski sum of two height sequences, given by the min-convolution
-`n ↦ min_{i + j = n} (h i + g j)`. A split with an infinite height contributes `⊤`. -/
+$`n \mapsto \min_{i + j = n} (h i + g j)`. A split with an infinite height contributes $`\top`. -/
 noncomputable def minkowskiSum (h g : ℕ → WithTop ℝ) (n : ℕ) : WithTop ℝ :=
   (antidiagonal n).inf fun p => h p.1 + g p.2
 
@@ -68,7 +81,7 @@ theorem minkowskiSum_add_le (h g : ℕ → WithTop ℝ) (i j : ℕ) :
     minkowskiSum h g (i + j) ≤ h i + g j :=
   Finset.inf_le (f := fun p : ℕ × ℕ => h p.1 + g p.2) (b := (i, j)) (mem_antidiagonal.mpr rfl)
 
-/-- Every split `n = i + j` bounds the Minkowski sum at `n` from above. -/
+/-- Every split $`n = i + j` bounds the Minkowski sum at {lean}`n` from above. -/
 theorem minkowskiSum_le_add_of_add_eq {i j n : ℕ} (hij : i + j = n) :
     minkowskiSum h g n ≤ h i + g j :=
   hij ▸ minkowskiSum_add_le h g i j
@@ -104,7 +117,7 @@ theorem minkowskiSum_mono (hh : h ≤ h') (hg : g ≤ g') :
 /-! ### Tropicalisation and the algebraic laws -/
 
 /-- Tropicalisation turns the Minkowski sum of height sequences into the product of the
-corresponding power series over the tropical semiring `MinTropical (WithTop ℝ)`. -/
+corresponding power series over the tropical semiring {lean}`MinTropical (WithTop ℝ)`. -/
 theorem mk_trop_minkowskiSum (h g : ℕ → WithTop ℝ) :
     PowerSeries.mk (fun n => trop (minkowskiSum h g n)) =
       PowerSeries.mk (fun n => trop (h n)) * PowerSeries.mk (fun n => trop (g n)) := by
@@ -126,7 +139,8 @@ theorem minkowskiSum_assoc (h g k : ℕ → WithTop ℝ) :
     minkowskiSum (minkowskiSum h g) k = minkowskiSum h (minkowskiSum g k) :=
   eq_of_mk_trop_eq <| by simp only [mk_trop_minkowskiSum, mul_assoc]
 
-/-- Adding a single point at `(k, c)` shifts the indices by `k` and the heights by `c`. -/
+/-- Adding a single point at $`(k, c)` shifts the indices by {lean}`k` and the heights by {lean}`c`.
+-/
 theorem minkowskiSum_ite_eq (h : ℕ → WithTop ℝ) (k : ℕ) (c : WithTop ℝ) (n : ℕ) :
     minkowskiSum h (fun m => if m = k then c else ⊤) n =
       if k ≤ n then h (n - k) + c else ⊤ := by
@@ -142,14 +156,14 @@ theorem minkowskiSum_ite_eq (h : ℕ → WithTop ℝ) (k : ℕ) (c : WithTop ℝ
     simp only [ite_eq_right_iff]
     omega
 
-/-- The singleton at `(0, 0)` is an identity for the Minkowski sum. -/
+/-- The singleton at $`(0, 0)` is an identity for the Minkowski sum. -/
 @[simp]
 theorem minkowskiSum_ite_eq_zero (h : ℕ → WithTop ℝ) :
     minkowskiSum h (fun m => if m = 0 then 0 else ⊤) = h := by
   funext n
   simp [minkowskiSum_ite_eq]
 
-/-- The singleton at `(0, 0)` is an identity for the Minkowski sum. -/
+/-- The singleton at $`(0, 0)` is an identity for the Minkowski sum. -/
 @[simp]
 theorem ite_eq_zero_minkowskiSum (h : ℕ → WithTop ℝ) :
     minkowskiSum (fun m => if m = 0 then 0 else ⊤) h = h := by
@@ -180,8 +194,8 @@ theorem minkowskiSum_eq_top_of_lt_add (hi : ∀ k < i, h k = ⊤) (hj : ∀ k < 
     · exact .inl (hi p hp)
     · exact .inr (hj q (by omega))
 
-/-- First points add: if `h` and `g` are infinite before `i` and `j`, the Minkowski sum
-at `i + j` is `h i + g j`. -/
+/-- First points add: if {lean}`h` and {lean}`g` are infinite before {lean}`i` and {lean}`j`, the
+Minkowski sum at $`i + j` is {lean}`h i + g j`. -/
 theorem minkowskiSum_add_eq_of_forall_lt (hi : ∀ k < i, h k = ⊤) (hj : ∀ k < j, g k = ⊤) :
     minkowskiSum h g (i + j) = h i + g j := by
   refine le_antisymm (minkowskiSum_add_le h g i j) (le_minkowskiSum_iff.mpr fun p q hpq => ?_)
@@ -199,8 +213,8 @@ theorem minkowskiSum_eq_top_of_add_lt (hi : ∀ k, i < k → h k = ⊤)
     · exact .inl (hi p hp)
     · exact .inr (hj q (by omega))
 
-/-- Last points add: if `h` and `g` are infinite after `i` and `j`, the Minkowski sum
-at `i + j` is `h i + g j`. -/
+/-- Last points add: if {lean}`h` and {lean}`g` are infinite after {lean}`i` and {lean}`j`, the
+Minkowski sum at $`i + j` is {lean}`h i + g j`. -/
 theorem minkowskiSum_add_eq_of_forall_gt (hi : ∀ k, i < k → h k = ⊤)
     (hj : ∀ k, j < k → g k = ⊤) : minkowskiSum h g (i + j) = h i + g j := by
   refine le_antisymm (minkowskiSum_add_le h g i j) (le_minkowskiSum_iff.mpr fun p q hpq => ?_)
@@ -232,9 +246,9 @@ theorem ordConnected_minkowskiSum (hh : {n | h n ≠ ⊤}.OrdConnected)
     · exact ⟨i, t - i, by omega, hi, hg.out hj hj' ⟨by omega, by omega⟩⟩
     · exact ⟨t - j', j', by omega, hh.out hi' hi ⟨by omega, by omega⟩, hj'⟩
 
-/-- The exchange step for the second-difference inequality: if the first coordinate of a split
-of `n + 2` exceeds that of a split of `n` by at least two, convexity of `h` moves both splits one
-step towards each other. -/
+/-- The exchange step for the second-difference inequality: if the first coordinate of a split of
+$`n + 2` exceeds that of a split of $`n` by at least two, convexity of {lean}`h` moves both splits
+one step towards each other. -/
 private theorem minkowskiSum_succ_add_succ_le_of_add_two_le (hh : IsConvexSeq h)
     {i j i' j' : ℕ} (hi : i + 2 ≤ i') (hij' : i' + j' = i + j + 2) :
     minkowskiSum h g (i + j + 1) + minkowskiSum h g (i + j + 1) ≤
@@ -249,7 +263,7 @@ private theorem minkowskiSum_succ_add_succ_le_of_add_two_le (hh : IsConvexSeq h)
     _ = _ := by rw [add_add_add_comm, show i + 2 + t = i + t + 2 by omega]
 
 /-- The second-difference inequality for the Minkowski sum of convex sequences, in
-`WithTop ℝ`. -/
+{lean}`WithTop ℝ`. -/
 theorem minkowskiSum_succ_add_succ_le (hh : IsConvexSeq h) (hg : IsConvexSeq g) (n : ℕ) :
     minkowskiSum h g (n + 1) + minkowskiSum h g (n + 1) ≤
       minkowskiSum h g n + minkowskiSum h g (n + 2) := by
@@ -285,9 +299,10 @@ theorem IsConvexSeq.minkowskiSum (hh : IsConvexSeq h) (hg : IsConvexSeq g) :
 
 /-! ### Supporting values -/
 
-/-- For nonempty height sequences, the supporting values of their Minkowski sum are the sums
-of their supporting values. The nonemptiness hypotheses are needed: if `h = ⊤` and the
-supporting value of `g` is `⊥`, the left side is `⊤` while `⊤ + ⊥ = ⊥` in `EReal`. -/
+/-- For nonempty height sequences, the supporting values of their Minkowski sum are the sums of
+their supporting values. The nonemptiness hypotheses are needed: if $`h = \top` and the supporting
+value of {lean}`g` is {lean}`(⊥ : EReal)`, the left side is $`\top` while
+{lean}`(⊤ : EReal) + ⊥ = ⊥` in {name}`EReal`. -/
 theorem supportingValue_minkowskiSum (hh : h ≠ ⊤) (hg : g ≠ ⊤) (σ : ℝ) :
     supportingValue (minkowskiSum h g) σ = supportingValue h σ + supportingValue g σ := by
   refine le_antisymm (EReal.le_add_of_forall_gt (.inr ?_) (.inl ?_) fun a ha b hb => ?_) ?_
@@ -308,9 +323,9 @@ theorem supportingValue_minkowskiSum (hh : h ≠ ⊤) (hg : g ≠ ⊤) (σ : ℝ
     rw [hn, Nat.cast_add, mul_add, WithTop.toEReal_add_sub_coe_add]
     exact add_le_add (supportingValue_le h σ i) (supportingValue_le g σ j)
 
-/-- Supporting values of a Minkowski sum add in `EReal` whenever neither summand has
-supporting value `⊥`. Compared with `supportingValue_minkowskiSum`, this allows either sequence
-to be empty: then both sides are `⊤`. -/
+/-- Supporting values of a Minkowski sum add in {name}`EReal` whenever neither summand has
+supporting value {lean}`(⊥ : EReal)`. Compared with {name}`supportingValue_minkowskiSum`, this
+allows either sequence to be empty: then both sides are $`\top`. -/
 theorem supportingValue_minkowskiSum_of_ne_bot {σ : ℝ} (hh : supportingValue h σ ≠ ⊥)
     (hg : supportingValue g σ ≠ ⊥) :
     supportingValue (minkowskiSum h g) σ = supportingValue h σ + supportingValue g σ := by
@@ -322,7 +337,7 @@ theorem supportingValue_minkowskiSum_of_ne_bot {σ : ℝ} (hh : supportingValue 
 
 /-! ### Minimising splits -/
 
-/-- A split `n = i + j` at which `h` and `g` touch supporting lines of a common slope
+/-- A split $`n = i + j` at which {lean}`h` and {lean}`g` touch supporting lines of a common slope
 attains the Minkowski sum. -/
 theorem minkowskiSum_add_eq_of_mem_supportingFace {σ c d : ℝ} {i j : ℕ}
     (hc : IsSupportingLine h σ c) (hi : i ∈ supportingFace h σ c)
@@ -339,8 +354,8 @@ theorem minkowskiSum_add_eq_of_mem_supportingFace {σ c d : ℝ} {i j : ℕ}
         rw [WithTop.coe_add]
         exact add_le_add (isSupportingLine_iff_forall.mp hc p) (isSupportingLine_iff_forall.mp hd q)
 
-/-- An affine minorant of the Minkowski sum that is tight at a finite split `i + j` restricts
-to a supporting line of `h` through `i`. -/
+/-- An affine minorant of the Minkowski sum that is tight at a finite split $`i + j` restricts
+to a supporting line of {lean}`h` through {lean}`i`. -/
 private theorem isSupportingLine_of_affine_minorant_minkowskiSum {e σ : ℝ} {i j : ℕ}
     (hline : ∀ n : ℕ, ((e + σ * n : ℝ) : WithTop ℝ) ≤ minkowskiSum h g n) (hj : g j ≠ ⊤)
     (he : e + σ * ↑(i + j) = (h i).untop₀ + (g j).untop₀) :
@@ -355,9 +370,9 @@ private theorem isSupportingLine_of_affine_minorant_minkowskiSum {e σ : ℝ} {i
   push_cast at hle he
   linarith
 
-/-- For convex sequences with finite heights at `i` and `j`, the split `i + j` attains the
-Minkowski sum exactly when `i` and `j` lie on supporting faces of `h` and `g` of a common
-slope. -/
+/-- For convex sequences with finite heights at {lean}`i` and {lean}`j`, the split $`i + j` attains
+the Minkowski sum exactly when {lean}`i` and {lean}`j` lie on supporting faces of {lean}`h` and
+{lean}`g` of a common slope. -/
 theorem minkowskiSum_add_eq_add_iff (hh : IsConvexSeq h) (hg : IsConvexSeq g) {i j : ℕ}
     (hi : h i ≠ ⊤) (hj : g j ≠ ⊤) :
     minkowskiSum h g (i + j) = h i + g j ↔

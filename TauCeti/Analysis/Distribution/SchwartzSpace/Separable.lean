@@ -8,20 +8,24 @@ module
 public import Mathlib.Analysis.Distribution.SchwartzSpace.CompactSupport
 public import TauCeti.Analysis.Distribution.TestFunction.Separable
 import TauCeti.Analysis.Distribution.SchwartzSpace.SupportedIn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Schwartz space is separable
 
-On a finite-dimensional real normed space `E`, with values in a second countable real normed space
-`F`, the Schwartz space `𝓢(E, F)` is separable (`SchwartzMap.instSeparableSpace`). The compactly
-supported Schwartz functions are dense (`SchwartzMap.dense_hasCompactSupport`), and each of them is
-supported in a closed ball `closedBall 0 n`, `n ∈ ℕ`, so it lies in the image of the second
-countable space `𝓓_{closedBall 0 n}(E, F)` under the continuous inclusion
-`ContDiffMapSupportedIn.toSchwartzMapCLM`. The union of these countably many images is separable
-(`SchwartzMap.isSeparable_setOf_hasCompactSupport`). Through a continuous map of dense range, such
-as the inclusion of Schwartz functions into a little Besov space, every separable space has a
-separable target, and this is how function spaces in which the Schwartz functions are dense are
-shown to be separable.
+On a finite-dimensional real normed space $`E`, with values in a second countable real normed space
+$`F`, the Schwartz space $`\mathcal{S}(E, F)` is separable
+({forward}`SchwartzMap.instSeparableSpace`). The compactly supported Schwartz functions are dense
+({name}`SchwartzMap.dense_hasCompactSupport`), and each of them is supported in a closed ball
+$`\operatorname{closedBall}(0, n)`, $`n \in \mathbb{N}`, so it lies in the image of the second
+countable space $`\mathcal{D}_{\operatorname{closedBall}(0, n)}(E, F)` under the continuous
+inclusion {name}`ContDiffMapSupportedIn.toSchwartzMapCLM`. The union of these countably many images
+is separable ({forward}`SchwartzMap.isSeparable_setOf_hasCompactSupport`). Through a continuous map
+of dense range, such as the inclusion of Schwartz functions into a little Besov space, every
+separable space has a separable target, and this is how function spaces in which the Schwartz
+functions are dense are shown to be separable.
 -/
 
 public section
@@ -34,9 +38,9 @@ namespace SchwartzMap
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [SecondCountableTopology F]
 
-/-- **The compactly supported Schwartz functions form a separable set.** Each lies in the image
-of the second countable space of smooth functions supported in some closed ball `closedBall 0 n`,
-`n ∈ ℕ`. -/
+/-- *The compactly supported Schwartz functions form a separable set.* Each lies in the image of the
+second countable space of smooth functions supported in some closed ball
+{forward_lean}`closedBall 0 n`, $`n \in \mathbb{N}`. -/
 theorem isSeparable_setOf_hasCompactSupport :
     IsSeparable {f : 𝓢(E, F) | HasCompactSupport (f : E → F)} := by
   let K (n : ℕ) : Compacts E := ⟨closedBall 0 n, isCompact_closedBall 0 n⟩
@@ -50,7 +54,7 @@ theorem isSeparable_setOf_hasCompactSupport :
   exact mem_iUnion.2 ⟨n, ContDiffMapSupportedIn.of_support_subset (f.smooth ⊤) hsupp,
     SchwartzMap.ext fun x ↦ ContDiffMapSupportedIn.toSchwartzMapCLM_apply ℝ _ x⟩
 
-/-- **The Schwartz space is separable**, for a finite-dimensional domain and a second countable
+/-- *The Schwartz space is separable*, for a finite-dimensional domain and a second countable
 target. -/
 instance instSeparableSpace : SeparableSpace 𝓢(E, F) :=
   dense_hasCompactSupport.isSeparable_iff.1 isSeparable_setOf_hasCompactSupport

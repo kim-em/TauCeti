@@ -16,50 +16,58 @@ import Mathlib.Tactic.Linarith
 import TauCeti.Algebra.BigOperators.Ring.Finset
 import TauCeti.Analysis.Convex.Combination
 import TauCeti.Data.Matrix.DotProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Expected values over the probability simplex
 
-For a point `p` of the probability simplex `TauCeti.simplex ι`, a mixed strategy over `ι`, the dot
-product `p ⬝ᵥ v` is the expected value of `v` under `p`. It lies between any lower and upper
-bounds of the values, so when any two values differ by at most `Δ`, each value is within `Δ` of
-the expected value.
+For a point $`p` of the probability simplex {forward_lean}`TauCeti.simplex ι`, a mixed strategy over
+$`\iota`, the dot product $`p \cdot v` is the expected value of $`v` under $`p`. It lies between any
+lower and upper bounds of the values, so when any two values differ by at most $`\Delta`, each value
+is within $`\Delta` of the expected value.
 
 Read as payoffs, a bound holds for every mixed strategy exactly when it holds for every pure
-strategy, and if no pure strategy beats `p` by more than `δ`, then for `η > 0` the actions beaten
-by at least `η` carry mass at most `δ / η`. Deleting a set of actions from `p` and renormalising
-moves the expectation of values in `[l, u]`, with `l ≤ 0 ≤ u`, by at most `u - l` times the
-deleted mass. Hence it widens the gap between two rows of a matrix with entries in `[l, u]` by at
-most `2 (u - l)` times the deleted mass.
+strategy, and if no pure strategy beats $`p` by more than $`\delta`, then for $`\eta > 0` the
+actions beaten by at least $`\eta` carry mass at most $`\delta / \eta`. Deleting a set of actions
+from $`p` and renormalising moves the expectation of values in $`[l, u]`, with $`l \le 0 \le u`, by
+at most $`u - l` times the deleted mass. Hence it widens the gap between two rows of a matrix with
+entries in $`[l, u]` by at most $`2(u - l)` times the deleted mass.
 
 ## Main results
 
-* `TauCeti.le_dotProduct_of_mem_simplex`, `TauCeti.dotProduct_le_of_mem_simplex`: an expected
-  value lies between any lower and upper bounds of the values.
-* `TauCeti.dotProduct_le_sum_of_mem_simplex`: for nonnegative values, the expected value is at
-  most the sum of the values.
-* `TauCeti.abs_sub_dotProduct_le`: if any two values differ by at most `Δ`, each value differs
-  from the expected value by at most `Δ`.
-* `TauCeti.forall_mem_simplex_dotProduct_le_iff`: an upper bound holds for all mixed strategies
-  exactly when it holds for all pure ones.
-* `TauCeti.dotProduct_le_dotProduct_add_of_forall_pos`: if no action beats any action played
-  by `p` by more than `ε`, no mixed strategy beats `p` by more than `ε`.
-* `TauCeti.le_add_of_forall_pos_of_abs_sub_le`: if each payoff changes by at most `ε / 2`,
-  actions of positive weight that were best responses remain within `ε` of optimal.
-* `TauCeti.dotProduct_eq_of_forall_pos`: on a finite action set, two mixed strategies that
+* {forward}`TauCeti.le_dotProduct_of_mem_simplex`, {forward}`TauCeti.dotProduct_le_of_mem_simplex`:
+  an expected value lies between any lower and upper bounds of the values.
+* {forward}`TauCeti.dotProduct_le_sum_of_mem_simplex`: for nonnegative values, the expected value is
+  at most the sum of the values.
+* {forward}`TauCeti.abs_sub_dotProduct_le`: if any two values differ by at most $`\Delta`, each
+  value differs from the expected value by at most $`\Delta`.
+* {forward}`TauCeti.forall_mem_simplex_dotProduct_le_iff`: an upper bound holds for all mixed
+  strategies exactly when it holds for all pure ones.
+* {forward}`TauCeti.dotProduct_le_dotProduct_add_of_forall_pos`: if no action beats any action
+  played by $`p` by more than $`\varepsilon`, no mixed strategy beats $`p` by more than
+  $`\varepsilon`.
+* {forward}`TauCeti.le_add_of_forall_pos_of_abs_sub_le`: if each payoff changes by at most
+  $`\varepsilon / 2`, actions of positive weight that were best responses remain within
+  $`\varepsilon` of optimal.
+* {forward}`TauCeti.dotProduct_eq_of_forall_pos`: on a finite action set, two mixed strategies that
   play only best responses earn the same payoff.
-* `TauCeti.abs_dotProduct_sub_dotProduct_le_of_mem_simplex`: on a finite action set, changing
-  payoffs by at most `δ` on a mixed strategy's support changes its expectation by at most `δ`.
-* `TauCeti.mul_sum_le_of_forall_le_dotProduct_add`: if no pure strategy beats `p` by more than
-  `δ`, then `η` times the mass of the actions beaten by at least `η` is at most `δ`;
-  `TauCeti.le_of_forall_le_dotProduct` is the case `δ = 0` for single actions.
-* `TauCeti.abs_dotProduct_normalizeWeights_indicator_compl_sub_le`: deleting the actions of `S`
-  and renormalising moves an expectation of values in `[l, u]`, with `l ≤ 0 ≤ u`, by at most
-  `(u - l)` times the deleted mass.
-* `TauCeti.mulVec_normalizeWeights_indicator_compl_le`: the same deletion widens the gap between
-  two rows of a matrix with entries in `[l, u]` by at most `2 (u - l)` times the deleted mass.
-* `TauCeti.mulVec_apply_mem_Icc_of_mem_simplex`: averaging a row of a matrix against a mixed
-  strategy keeps the interval bounds of its entries.
+* {forward}`TauCeti.abs_dotProduct_sub_dotProduct_le_of_mem_simplex`: on a finite action set,
+  changing payoffs by at most $`\delta` on a mixed strategy's support changes its expectation by at
+  most $`\delta`.
+* {forward}`TauCeti.mul_sum_le_of_forall_le_dotProduct_add`: if no pure strategy beats $`p` by more
+  than $`\delta`, then $`\eta` times the mass of the actions beaten by at least $`\eta` is at most
+  $`\delta`; {forward}`TauCeti.le_of_forall_le_dotProduct` is the case $`\delta = 0` for single
+  actions.
+* {forward}`TauCeti.abs_dotProduct_normalizeWeights_indicator_compl_sub_le`: deleting the actions of
+  $`S` and renormalising moves an expectation of values in $`[l, u]`, with $`l \le 0 \le u`, by at
+  most $`(u - l)` times the deleted mass.
+* {forward}`TauCeti.mulVec_normalizeWeights_indicator_compl_le`: the same deletion widens the gap
+  between two rows of a matrix with entries in $`[l, u]` by at most $`2(u - l)` times the deleted
+  mass.
+* {forward}`TauCeti.mulVec_apply_mem_Icc_of_mem_simplex`: averaging a row of a matrix against a
+  mixed strategy keeps the interval bounds of its entries.
 -/
 
 public section
@@ -93,8 +101,9 @@ theorem dotProduct_le_sum_of_mem_simplex [Fintype ι] {p v : ι → ℝ} (hp : p
     (hv : ∀ i, 0 ≤ v i) : p ⬝ᵥ v ≤ ∑ i, v i :=
   dotProduct_le_of_mem_simplex hp fun i ↦ single_le_sum (fun j _ ↦ hv j) (mem_univ i)
 
-/-- If any two values `v a` and `v b` differ by at most `Δ`, each value `v a` differs from its
-expected value `q ⬝ᵥ v` under a mixed strategy `q` by at most `Δ`. -/
+/-- If any two values {lean}`v a` and $`v(b)` differ by at most {lean}`Δ`, each value {lean}`v a`
+differs from its expected value {lean}`q ⬝ᵥ v` under a mixed strategy {lean}`q` by at most
+{lean}`Δ`. -/
 theorem abs_sub_dotProduct_le [Fintype ι] {q v : ι → ℝ} (hq : q ∈ simplex ι) {Δ : ℝ}
     (hv : ∀ a b, v a - v b ≤ Δ) (a : ι) : |v a - q ⬝ᵥ v| ≤ Δ := by
   have h₁ := le_dotProduct_of_mem_simplex hq fun i ↦ (by linarith [hv a i] : v a - Δ ≤ v i)
@@ -104,15 +113,16 @@ theorem abs_sub_dotProduct_le [Fintype ι] {q v : ι → ℝ} (hq : q ∈ simple
 
 variable {κ : Type*} [Fintype ι] [Fintype κ]
 
-/-- Every mixed strategy earns at most `c` against `v` exactly when every pure strategy does. -/
+/-- Every mixed strategy earns at most {lean}`c` against {lean}`v` exactly when every pure strategy
+does. -/
 theorem forall_mem_simplex_dotProduct_le_iff {v : ι → ℝ} {c : ℝ} :
     (∀ p ∈ simplex ι, p ⬝ᵥ v ≤ c) ↔ ∀ i, v i ≤ c := by
   classical
   refine ⟨fun h i ↦ ?_, fun h p hp ↦ dotProduct_le_of_mem_simplex hp h⟩
   simpa [single_one_dotProduct] using h _ (single_mem_simplex i)
 
-/-- If no action beats any action played by the mixed strategy `p` by more than `ε` against `v`,
-then no mixed strategy earns more than `p ⬝ᵥ v + ε` against `v`. -/
+/-- If no action beats any action played by the mixed strategy {lean}`p` by more than {lean}`ε`
+against {lean}`v`, then no mixed strategy earns more than {lean}`p ⬝ᵥ v + ε` against {lean}`v`. -/
 theorem dotProduct_le_dotProduct_add_of_forall_pos {p q v : ι → ℝ} {ε : ℝ}
     (hp : p ∈ simplex ι) (hq : q ∈ simplex ι) (h : ∀ i, 0 < p i → ∀ j, v j ≤ v i + ε) :
     q ⬝ᵥ v ≤ p ⬝ᵥ v + ε := by
@@ -129,8 +139,8 @@ theorem dotProduct_le_dotProduct_add_of_forall_pos {p q v : ι → ℝ} {ε : �
   linarith [dotProduct_le_of_mem_simplex hq hk]
 
 omit [Fintype ι] in
-/-- If every action of positive weight under `q` maximizes `v` and each payoff changes by at
-most `ε / 2`, every such action is within `ε` of optimal for `w`. -/
+/-- If every action of positive weight under {lean}`q` maximizes {lean}`v` and each payoff changes
+by at most $`\varepsilon / 2`, every such action is within {lean}`ε` of optimal for {lean}`w`. -/
 theorem le_add_of_forall_pos_of_abs_sub_le {q v w : ι → ℝ} {ε : ℝ}
     (hbest : ∀ i, 0 < q i → ∀ j, v j ≤ v i) (hclose : ∀ i, |w i - v i| ≤ ε / 2) :
     ∀ i, 0 < q i → ∀ j, w j ≤ w i + ε := by
@@ -138,8 +148,8 @@ theorem le_add_of_forall_pos_of_abs_sub_le {q v w : ι → ℝ} {ε : ℝ}
   simp only [abs_le] at hclose
   linarith only [hbest i hi j, (hclose i).1, (hclose j).2]
 
-/-- Two mixed strategies on a finite action set that play only best responses to `v`
-have equal expected payoffs against `v`. -/
+/-- Two mixed strategies on a finite action set that play only best responses to {lean}`v`
+have equal expected payoffs against {lean}`v`. -/
 theorem dotProduct_eq_of_forall_pos {p q v : ι → ℝ} (hp : p ∈ simplex ι) (hq : q ∈ simplex ι)
     (hpbest : ∀ i, 0 < p i → ∀ j, v j ≤ v i) (hqbest : ∀ i, 0 < q i → ∀ j, v j ≤ v i) :
     p ⬝ᵥ v = q ⬝ᵥ v := by
@@ -149,8 +159,8 @@ theorem dotProduct_eq_of_forall_pos {p q v : ι → ℝ} (hp : p ∈ simplex ι)
   · simpa only [add_zero] using
       dotProduct_le_dotProduct_add_of_forall_pos hp hq (ε := 0) (by simpa using hpbest)
 
-/-- For a mixed strategy `q` on a finite action set, changing payoffs by at most `δ` on its
-support changes its expected payoff by at most `δ`. -/
+/-- For a mixed strategy {lean}`q` on a finite action set, changing payoffs by at most {lean}`δ` on
+its support changes its expected payoff by at most {lean}`δ`. -/
 theorem abs_dotProduct_sub_dotProduct_le_of_mem_simplex {q v w : ι → ℝ} {δ : ℝ}
     (hq : q ∈ simplex ι) (hclose : ∀ i, 0 < q i → |w i - v i| ≤ δ) :
     |q ⬝ᵥ w - q ⬝ᵥ v| ≤ δ := by
@@ -160,8 +170,9 @@ theorem abs_dotProduct_sub_dotProduct_le_of_mem_simplex {q v w : ι → ℝ} {δ
     (convex_Icc (-δ) δ).sum_mem_of_ne_zero (z := fun i ↦ w i - v i) (fun i _ ↦ hq0 i) hq1
       (fun i _ hi ↦ abs_le.mp (hclose i (lt_of_le_of_ne (hq0 i) hi.symm)))
 
-/-- If no pure strategy beats `p` by more than `δ`, then `η` times the mass of actions beaten
-by at least `η` is at most `δ`. For `η > 0` this bounds their mass by `δ / η`. -/
+/-- If no pure strategy beats {lean}`p` by more than {lean}`δ`, then {lean}`η` times the mass of
+actions beaten by at least {lean}`η` is at most {lean}`δ`. For $`\eta > 0` this bounds their mass by
+$`\delta / \eta`. -/
 theorem mul_sum_le_of_forall_le_dotProduct_add {p v : ι → ℝ} {δ η : ℝ} (hp : p ∈ simplex ι)
     (h : ∀ j, v j ≤ p ⬝ᵥ v + δ) {S : Finset ι} (hS : ∀ i ∈ S, ∃ j, v i + η ≤ v j) :
     η * ∑ i ∈ S, p i ≤ δ := by
@@ -179,8 +190,8 @@ theorem mul_sum_le_of_forall_le_dotProduct_add {p v : ι → ℝ} {δ η : ℝ} 
     _ = v k - p ⬝ᵥ v := sum_mul_sub_eq_sub_dotProduct hp1 v _
     _ ≤ δ := by linarith [h k]
 
-/-- If no pure strategy earns more than the mixed strategy `p` against `v`, then every action
-played by `p` is a best response to `v`. -/
+/-- If no pure strategy earns more than the mixed strategy {lean}`p` against {lean}`v`, then every
+action played by {lean}`p` is a best response to {lean}`v`. -/
 theorem le_of_forall_le_dotProduct {p v : ι → ℝ} (hp : p ∈ simplex ι)
     (h : ∀ j, v j ≤ p ⬝ᵥ v) {i : ι} (hi : 0 < p i) (j : ι) : v j ≤ v i := by
   have hmass := mul_sum_le_of_forall_le_dotProduct_add hp (δ := 0) (η := v j - v i)
@@ -188,7 +199,7 @@ theorem le_of_forall_le_dotProduct {p v : ι → ℝ} (hp : p ∈ simplex ι)
   rw [sum_singleton] at hmass
   exact le_of_not_gt fun hji ↦ (mul_pos (sub_pos.mpr hji) hi).not_ge hmass
 
-/-- Deleting `S` and renormalising changes an expectation by at most the interval width
+/-- Deleting {lean}`S` and renormalising changes an expectation by at most the interval width
 times the deleted mass. The interval contains zero to cover deletion of all mass. -/
 theorem abs_dotProduct_normalizeWeights_indicator_compl_sub_le [DecidableEq ι] {p w : ι → ℝ}
     (hp : p ∈ simplex ι) {l u : ℝ} (hl : l ≤ 0) (hu : 0 ≤ u) (hw : ∀ i, w i ∈ Set.Icc l u)
@@ -228,8 +239,9 @@ theorem abs_dotProduct_normalizeWeights_indicator_compl_sub_le [DecidableEq ι] 
     mul_le_mul_of_nonneg_right hnorm.1.2 hm, hE.1, hE.2]
 
 omit [Fintype ι] in
-/-- Deleting `T` from a mixed strategy `v` and renormalising widens the gap between two rows `a`
-and `a'` of a matrix, with entries in `[l, u]`, by at most `2 (u - l)` times the deleted mass. -/
+/-- Deleting {lean}`T` from a mixed strategy {lean}`v` and renormalising widens the gap between two
+rows {lean}`a` and {lean}`a'` of a matrix, with entries in $`[l, u]`, by at most $`2(u - l)` times
+the deleted mass. -/
 theorem mulVec_normalizeWeights_indicator_compl_le [DecidableEq κ] {M : Matrix ι κ ℝ} {l u : ℝ}
     {a a' : ι} (ha : ∀ b, M a b ∈ Set.Icc l u) (ha' : ∀ b, M a' b ∈ Set.Icc l u) {v : κ → ℝ}
     (hv : v ∈ simplex κ) {η : ℝ} (h : (M *ᵥ v) a' ≤ (M *ᵥ v) a + η) (T : Finset κ) :

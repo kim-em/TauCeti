@@ -8,15 +8,18 @@ module
 public import Mathlib.Analysis.Convex.Basic
 public import TauCeti.LinearAlgebra.Orientation.Basis
 import TauCeti.LinearAlgebra.Determinant.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convexity of the positive vectors of an oriented line
 
-For an index type with a single element, a basis is a single nonzero vector, and the vectors
-forming a basis of a given orientation are its positive vectors. They form a convex set
-(`Orientation.convex_setOf_exists_basis_orientation_eq`): any two of them are positive multiples of
-each other. Convexity is what lets local positive sections of an oriented line bundle be glued
-along a partition of unity.
+For an index type with a single element, a basis is a single nonzero vector, and the vectors forming
+a basis of a given orientation are its positive vectors. They form a convex set
+({forward}`Orientation.convex_setOf_exists_basis_orientation_eq`): any two of them are positive
+multiples of each other. Convexity is what lets local positive sections of an oriented line bundle
+be glued along a partition of unity.
 -/
 
 public section
@@ -26,9 +29,9 @@ namespace Orientation
 variable {R E ι : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
   [AddCommGroup E] [Module R E] [Fintype ι] [DecidableEq ι] [Unique ι]
 
-/-- **The positive vectors of an oriented line form a convex set.** For an orientation `o` indexed
-by a type with a single element, the vectors `v` forming a basis `(v)` of orientation `o` form a
-convex set: any two of them are positive multiples of each other. -/
+/-- *The positive vectors of an oriented line form a convex set.* For an orientation {lean}`o`
+indexed by a type with a single element, the vectors $`v` forming a basis $`(v)` of orientation
+{lean}`o` form a convex set: any two of them are positive multiples of each other. -/
 theorem convex_setOf_exists_basis_orientation_eq (o : Orientation R E ι) :
     Convex R {v : E | ∃ β : Module.Basis ι R E, β default = v ∧ β.orientation = o} := by
   rintro _ ⟨β, rfl, hβ⟩ _ ⟨β', rfl, hβ'⟩ a b ha hb hab

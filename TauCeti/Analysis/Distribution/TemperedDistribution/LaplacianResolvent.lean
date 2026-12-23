@@ -7,38 +7,45 @@ module
 
 public import TauCeti.Analysis.Distribution.SchwartzSpace.LaplacianResolvent
 public import TauCeti.Analysis.Distribution.TemperedDistribution.FourierMultiplier
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The resolvent of the Laplacian on tempered distributions
 
-For `c > 0` the shifted Laplacian `-Δ + c` is the Fourier multiplier with symbol
-`(2π)² ‖ξ‖² + c`, the factor `(2π)²` coming from Mathlib's normalization of the Fourier transform.
-This symbol is bounded below by `c`, so the Fourier multiplier with the reciprocal symbol is a
-two-sided inverse `TemperedDistribution.laplacianResolvent c` of `-Δ + c` on all tempered
-distributions. It extends the resolvent `SchwartzMap.laplacianResolvent` on Schwartz space.
+For $`c > 0` the shifted Laplacian $`-\Delta + c` is the Fourier multiplier with symbol
+$`(2\pi)^2 \|\xi\|^2 + c`, the factor $`(2\pi)^2` coming from Mathlib's normalization of the Fourier
+transform. This symbol is bounded below by $`c`, so the Fourier multiplier with the reciprocal
+symbol is a two-sided inverse {forward}`TemperedDistribution.laplacianResolvent` applied to $`c` of
+$`-\Delta + c` on all tempered distributions. It extends the resolvent
+{name}`SchwartzMap.laplacianResolvent` on Schwartz space.
 
-On the `L²` Sobolev scale the resolvent gains two derivatives, and `-Δ + c` is elliptic: these
-are the cases `s = -1` and `s = 1` of the mapping properties of the real powers `(-Δ + c) ^ s`, so
-they are proved with those powers in `TauCeti.Analysis.Sobolev.BesselPotential.Laplacian.Power`.
+On the $`L^2` Sobolev scale the resolvent gains two derivatives, and $`-\Delta + c` is elliptic:
+these are the cases $`s = -1` and $`s = 1` of the mapping properties of the real powers
+$`(-\Delta + c)^s`, so they are proved with those powers in
+{module -checked}`TauCeti.Analysis.Sobolev.BesselPotential.Laplacian.Power`.
 
 ## Main declarations
 
-* `TemperedDistribution.neg_laplacian_add_smul_eq_fourierMultiplierCLM`: `-Δ + c` is the Fourier
-  multiplier with symbol `(2π)² ‖ξ‖² + c`.
-* `TemperedDistribution.laplacianResolvent c`: the Fourier multiplier with symbol
-  `((2π)² ‖ξ‖² + c)⁻¹` (`TemperedDistribution.laplacianResolvent_eq_fourierMultiplierCLM`),
-  characterized for `c > 0` as the two-sided inverse of `-Δ + c` by
-  `TemperedDistribution.laplacianResolvent_neg_laplacian_add_smul` and
-  `TemperedDistribution.neg_laplacian_laplacianResolvent_add_smul`; for `c = 1`,
-  `TemperedDistribution.laplacianResolvent_one_sub_laplacian` says `(1 - Δ)⁻¹ (f - Δ f) = f`.
-* `TemperedDistribution.eq_zero_of_neg_laplacian_add_smul_eq_zero`: for `c > 0`, `-Δ + c` has
-  trivial kernel on tempered distributions.
-* `TemperedDistribution.laplacianResolvent_toTemperedDistributionCLM_eq`: on Schwartz functions it
-  is `SchwartzMap.laplacianResolvent`.
+* {forward}`TemperedDistribution.neg_laplacian_add_smul_eq_fourierMultiplierCLM`: $`-\Delta + c` is
+  the Fourier multiplier with symbol $`(2\pi)^2 \|\xi\|^2 + c`.
+* {forward}`TemperedDistribution.laplacianResolvent` applied to $`c`: the Fourier multiplier with
+  symbol $`((2\pi)^2 \|\xi\|^2 + c)^{-1}`
+  ({forward}`TemperedDistribution.laplacianResolvent_eq_fourierMultiplierCLM`), characterized for
+  $`c > 0` as the two-sided inverse of $`-\Delta + c` by
+  {forward}`TemperedDistribution.laplacianResolvent_neg_laplacian_add_smul` and
+  {forward}`TemperedDistribution.neg_laplacian_laplacianResolvent_add_smul`; for $`c = 1`,
+  {forward}`TemperedDistribution.laplacianResolvent_one_sub_laplacian` says
+  $`(1 - \Delta)^{-1} (f - \Delta f) = f`.
+* {forward}`TemperedDistribution.eq_zero_of_neg_laplacian_add_smul_eq_zero`: for $`c > 0`,
+  $`-\Delta + c` has trivial kernel on tempered distributions.
+* {forward}`TemperedDistribution.laplacianResolvent_toTemperedDistributionCLM_eq`: on Schwartz
+  functions it is {name}`SchwartzMap.laplacianResolvent`.
 
 ## References
 
-* M. Taylor, *Partial Differential Equations I*, Chapter 4, §1 (the Sobolev spaces `H^s` and
+* M. Taylor, _Partial Differential Equations I_, Chapter 4, §1 (the Sobolev spaces $`H^s` and
   the mapping properties of elliptic operators with constant coefficients).
 -/
 
@@ -72,7 +79,8 @@ section normed
 
 variable [NormedSpace ℂ F]
 
-/-- The shifted Laplacian `-Δ + c` is the Fourier multiplier with symbol `(2π)² ‖ξ‖² + c`. -/
+/-- The shifted Laplacian $`-\Delta + c` is the Fourier multiplier with symbol
+$`(2\pi)^2 \|\xi\|^2 + c`. -/
 theorem neg_laplacian_add_smul_eq_fourierMultiplierCLM (c : ℝ) (f : 𝓢'(E, F)) :
     -Δ f + c • f = fourierMultiplierCLM F (fun ξ ↦ (((2 * π) ^ 2 * ‖ξ‖ ^ 2 + c : ℝ) : ℂ)) f := by
   have hsymb : (fun ξ : E ↦ (((2 * π) ^ 2 * ‖ξ‖ ^ 2 + c : ℝ) : ℂ)) =
@@ -85,21 +93,23 @@ theorem neg_laplacian_add_smul_eq_fourierMultiplierCLM (c : ℝ) (f : 𝓢'(E, F
   simp [← Complex.coe_smul]
 
 variable (F) in
-/-- The **resolvent of the Laplacian** `(c - Δ)⁻¹` on tempered distributions: the Fourier
-multiplier with symbol `((2π)² ‖ξ‖² + c)⁻¹`. For `c > 0` it is the two-sided inverse of `-Δ + c`
-(`laplacianResolvent_neg_laplacian_add_smul` and `neg_laplacian_laplacianResolvent_add_smul`);
-for `c ≤ 0` the value is not meaningful. -/
+/-- The *resolvent of the Laplacian* $`(c - \Delta)^{-1}` on tempered distributions: the Fourier
+multiplier with symbol $`((2\pi)^2 \|\xi\|^2 + c)^{-1}`. For $`c > 0` it is the two-sided inverse of
+$`-\Delta + c` ({forward}`laplacianResolvent_neg_laplacian_add_smul` and
+{forward}`neg_laplacian_laplacianResolvent_add_smul`); for $`c \le 0` the value is not meaningful.
+-/
 def laplacianResolvent (c : ℝ) : 𝓢'(E, F) →L[ℂ] 𝓢'(E, F) :=
   fourierMultiplierCLM F (fun ξ : E ↦ ((((2 * π) ^ 2 * ‖ξ‖ ^ 2 + c)⁻¹ : ℝ) : ℂ))
 
 variable (F) in
-/-- The resolvent of the Laplacian is the Fourier multiplier with symbol `((2π)² ‖ξ‖² + c)⁻¹`. -/
+/-- The resolvent of the Laplacian is the Fourier multiplier with symbol
+$`((2\pi)^2 \|\xi\|^2 + c)^{-1}`. -/
 theorem laplacianResolvent_eq_fourierMultiplierCLM (c : ℝ) :
     laplacianResolvent F c =
       fourierMultiplierCLM F (fun ξ : E ↦ ((((2 * π) ^ 2 * ‖ξ‖ ^ 2 + c)⁻¹ : ℝ) : ℂ)) :=
   (rfl)
 
-/-- The resolvent of the Laplacian is a left inverse of `-Δ + c`, for `c > 0`. -/
+/-- The resolvent of the Laplacian is a left inverse of $`-\Delta + c`, for $`c > 0`. -/
 @[simp]
 theorem laplacianResolvent_neg_laplacian_add_smul {c : ℝ} (hc : 0 < c) (f : 𝓢'(E, F)) :
     laplacianResolvent F c (-Δ f + c • f) = f := by
@@ -108,13 +118,13 @@ theorem laplacianResolvent_neg_laplacian_add_smul {c : ℝ} (hc : 0 < c) (f : �
       (hasTemperateGrowth_resolventSymbol hc), resolventSymbol_mul hc]
   simp
 
-/-- The resolvent `(1 - Δ)⁻¹` is a left inverse of `1 - Δ`. -/
+/-- The resolvent $`(1 - \Delta)^{-1}` is a left inverse of $`1 - \Delta`. -/
 @[simp]
 theorem laplacianResolvent_one_sub_laplacian (f : 𝓢'(E, F)) :
     laplacianResolvent F 1 (f - Δ f) = f := by
   simpa [sub_eq_neg_add] using laplacianResolvent_neg_laplacian_add_smul one_pos f
 
-/-- The resolvent of the Laplacian is a right inverse of `-Δ + c`, for `c > 0`. -/
+/-- The resolvent of the Laplacian is a right inverse of $`-\Delta + c`, for $`c > 0`. -/
 @[simp]
 theorem neg_laplacian_laplacianResolvent_add_smul {c : ℝ} (hc : 0 < c) (f : 𝓢'(E, F)) :
     -Δ (laplacianResolvent F c f) + c • laplacianResolvent F c f = f := by
@@ -123,13 +133,14 @@ theorem neg_laplacian_laplacianResolvent_add_smul {c : ℝ} (hc : 0 < c) (f : �
       (by fun_prop), mul_comm, resolventSymbol_mul hc]
   simp
 
-/-- For `c > 0`, the shifted Laplacian `-Δ + c` has trivial kernel on tempered distributions. -/
+/-- For $`c > 0`, the shifted Laplacian $`-\Delta + c` has trivial kernel on tempered distributions.
+-/
 theorem eq_zero_of_neg_laplacian_add_smul_eq_zero {c : ℝ} (hc : 0 < c) {f : 𝓢'(E, F)}
     (hf : -Δ f + c • f = 0) : f = 0 := by
   rw [← laplacianResolvent_neg_laplacian_add_smul hc f, hf, map_zero]
 
 /-- The resolvent of the Laplacian on tempered distributions extends the resolvent
-`SchwartzMap.laplacianResolvent` on Schwartz space, for `c > 0`. -/
+{name}`SchwartzMap.laplacianResolvent` on Schwartz space, for $`c > 0`. -/
 @[simp]
 theorem laplacianResolvent_toTemperedDistributionCLM_eq [CompleteSpace F] {c : ℝ} (hc : 0 < c)
     (f : 𝓢(E, F)) :

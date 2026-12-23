@@ -8,30 +8,35 @@ module
 public import TauCeti.Analysis.Distribution.ComplexPairing
 import Mathlib.Analysis.LocallyConvex.Barrelled
 import TauCeti.Analysis.Distribution.TestFunction.Frechet
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pointwise bounded sets of distributions
 
-The space `𝓓^{n}_{K}(E, ℂ)` of complex `C^n` functions supported in a compact set `K` is a Fréchet
-space, hence barrelled (`ContDiffMapSupportedIn.instBaireSpace`), so the Banach–Steinhaus theorem
-applies to the restrictions of distributions to it. For a set `B` of complex distributions which
-is bounded at every real test function, the complex-linear extensions `T.complexPairing`,
-`T ∈ B`, are therefore dominated on the complex test functions supported in `K` by a single
-continuous seminorm
-(`Distribution.exists_continuous_seminorm_forall_norm_complexPairing_le_of_bddAbove`). The
-corresponding uniform finite order of `B` on real test functions is
-`Distribution.exists_forall_norm_apply_le_of_bddAbove`, in `TauCeti.Analysis.Distribution.Order`.
+The space $`\mathcal{D}^n_K(E, \mathbb{C})` of complex $`C^n` functions supported in a compact set
+$`K` is a Fréchet space, hence barrelled ({name}`ContDiffMapSupportedIn.instBaireSpace`), so the
+Banach–Steinhaus theorem applies to the restrictions of distributions to it. For a set $`B` of
+complex distributions which is bounded at every real test function, the complex-linear extensions
+{name (scope := "TauCeti.Analysis.Distribution.ComplexPairing")}`Distribution.complexPairing` of
+$`T`, $`T \in B`, are therefore dominated on the complex test functions supported in $`K` by a
+single continuous seminorm
+({forward}`Distribution.exists_continuous_seminorm_forall_norm_complexPairing_le_of_bddAbove`). The
+corresponding uniform finite order of $`B` on real test functions is
+{name (scope := "TauCeti.Analysis.Distribution.Order")}`Distribution.exists_forall_norm_apply_le_of_bddAbove`,
+in {module}`TauCeti.Analysis.Distribution.Order`.
 
-A set of distributions which is bounded for a topology finer than pointwise convergence, such as
-the topology of `𝓓'(Ω)` or Hörmander's normal topology on distributions with a prescribed wave
-front set, is bounded at every test function. These estimates make the continuity estimates of
-operations on distributions uniform over such bounded sets.
+A set of distributions which is bounded for a topology finer than pointwise convergence, such as the
+topology of $`\mathcal{D}'(\Omega)` or Hörmander's normal topology on distributions with a
+prescribed wave front set, is bounded at every test function. These estimates make the continuity
+estimates of operations on distributions uniform over such bounded sets.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, Theorem 2.1.8.
-* F. Trèves, *Topological Vector Spaces, Distributions and Kernels*, Academic Press, 1967,
+* F. Trèves, _Topological Vector Spaces, Distributions and Kernels_, Academic Press, 1967,
   Chapter 33 (the Banach–Steinhaus theorem in barrelled spaces).
 -/
 
@@ -44,11 +49,12 @@ namespace Distribution
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {Ω : Opens E} {n : ℕ∞}
 
-/-- **The complex-linear extensions of a pointwise bounded set of distributions are
-equicontinuous** (Banach–Steinhaus). Let `B` be a set of complex distributions whose values at
-every real test function are bounded. For a compact `K ⊆ Ω` there is one continuous seminorm `q`
-on the complex test functions supported in `K` with `‖T φ‖ ≤ q φ` for every `T ∈ B`, where `T`
-acts on complex test functions through `Distribution.complexPairing`. -/
+/-- *The complex-linear extensions of a pointwise bounded set of distributions are equicontinuous*
+(Banach–Steinhaus). Let {lean}`B` be a set of complex distributions whose values at every real test
+function are bounded. For a compact $`K \subseteq \Omega` there is one continuous seminorm $`q` on
+the complex test functions supported in {lean}`K` with $`\|T \varphi\| \le q \varphi` for every
+$`T \in B`, where $`T` acts on complex test functions through {name}`Distribution.complexPairing`.
+-/
 theorem exists_continuous_seminorm_forall_norm_complexPairing_le_of_bddAbove
     {B : Set 𝓓'^{n}(Ω, ℂ)}
     (hB : ∀ φ : 𝓓^{n}(Ω, ℝ), BddAbove ((fun T : 𝓓'^{n}(Ω, ℂ) ↦ ‖T φ‖) '' B))

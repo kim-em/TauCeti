@@ -18,72 +18,77 @@ import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Primitive
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Triangle
 import TauCeti.Topology.Order.ProjIcc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The du Bois-Reymond lemma on an interval
 
 A function on an open interval whose distributional derivative vanishes is constant. Concretely,
-if `f : ℝ → F` is locally integrable on `Ioo a b` and
+if $`f : \mathbb{R} \to F` is locally integrable on $`(a, b)` and
 
-`∫ x, deriv ψ x • f x = 0`
+$`\int \psi'(x) \cdot f(x) \, dx = 0`
 
-for every smooth `ψ : ℝ → ℝ` with `tsupport ψ ⊆ Ioo a b`, then `f` is almost everywhere equal to a
-constant on `Ioo a b`, and constant there if it is continuous on `Ioo a b`. This is the
-one-variable **du Bois-Reymond lemma**, the derivative form of the fundamental lemma of the
-calculus of variations, whose zeroth-order form is Mathlib's
-`IsOpen.ae_eq_zero_of_integral_contDiff_smul_eq_zero`.
+for every smooth $`\psi : \mathbb{R} \to \mathbb{R}` with
+$`\operatorname{tsupport}(\psi) \subseteq (a, b)`, then $`f` is almost everywhere equal to a
+constant on $`(a, b)`, and constant there if it is continuous on $`(a, b)`. This is the one-variable
+*du Bois-Reymond lemma*, the derivative form of the fundamental lemma of the calculus of variations,
+whose zeroth-order form is Mathlib's {name}`IsOpen.ae_eq_zero_of_integral_contDiff_smul_eq_zero`.
 
-The reduction to the zeroth-order lemma is the classical one. Fix a test function `ρ` on the
-interval with total integral `1`. For a test function `g`, the function `g - (∫ g) ρ` has total
-integral zero, so its primitive `ψ` is again a test function on the interval, with `deriv ψ = g -
-(∫ g) ρ`; the hypothesis applied to `ψ` gives `∫ g • f = (∫ g) • ∫ ρ • f`, that is
-`∫ g • (f - c) = 0` for the constant `c = ∫ ρ • f`. Hence `f = c` almost everywhere on the
-interval, and everywhere if `f` is continuous.
+The reduction to the zeroth-order lemma is the classical one. Fix a test function $`\rho` on the
+interval with total integral $`1`. For a test function $`g`, the function $`g - (\int g) \rho` has
+total integral zero, so its primitive $`\psi` is again a test function on the interval, with
+$`\psi' = g - (\int g) \rho`; the hypothesis applied to $`\psi` gives
+$`\int g \cdot f = (\int g) \cdot \int \rho \cdot f`, that is $`\int g \cdot (f - c) = 0` for the
+constant $`c = \int \rho \cdot f`. Hence $`f = c` almost everywhere on the interval, and everywhere
+if $`f` is continuous.
 
 The one-sided version says that a continuous real function whose distributional derivative is
-nonnegative is monotone: if `∫ x, deriv ψ x * f x ≤ 0` for every nonnegative test function `ψ` on
-the interval, then `f` is monotone there. For `x ≤ y` in the interval, take `ψ` to be the
-difference of the primitives of two copies of a narrow bump of integral one, centred at `x` and at
-`y`; then `ψ ≥ 0`, and `∫ ψ' f` is the difference of the averages of `f` against the two bumps,
-which are close to `f x` and `f y` by continuity.
+nonnegative is monotone: if $`\int \psi'(x) f(x) \, dx \le 0` for every nonnegative test function
+$`\psi` on the interval, then $`f` is monotone there. For $`x \le y` in the interval, take $`\psi`
+to be the difference of the primitives of two copies of a narrow bump of integral one, centred at
+$`x` and at $`y`; then $`\psi \ge 0`, and $`\int \psi' f` is the difference of the averages of $`f`
+against the two bumps, which are close to $`f(x)` and $`f(y)` by continuity.
 
 ## Main declarations
 
-* `MeasureTheory.LocallyIntegrableOn.exists_ae_eq_const_Ioo_of_integral_deriv_smul_eq_zero`:
-  **the du Bois-Reymond lemma**.
-* `ContinuousOn.exists_eqOn_const_Ioo_of_integral_deriv_smul_eq_zero`: its form for continuous
-  functions.
-* `LocallyIntegrableOn.exists_ae_eq_exp_smul_Ioo_of_integral_deriv_add_mul_smul_eq_zero`, in the
-  namespace `MeasureTheory`: distributional solutions of `f' = c f` on an interval are
-  `e^{c x} • v`.
-* `LocallyIntegrableOn.exists_ae_eq_exp_smul_Ioi_of_integral_deriv_add_mul_smul_eq_zero`, in the
-  namespace `MeasureTheory`: distributional solutions of `f' = c f` on a half-line `(a, ∞)` are
-  `e^{c x} • v`.
-* `MeasureTheory.LocallyIntegrable.exists_ae_eq_exp_smul_of_integral_deriv_add_mul_smul_eq_zero`:
-  distributional solutions of `A' = λ A` on the line are `e^{λ x} • v`.
-* `MeasureTheory.LocallyIntegrable.ae_eq_zero_of_integral_deriv_add_mul_smul_eq_zero`: a locally
-  integrable distributional solution of `A' = λ A` on the line, `λ ≠ 0`, with uniformly bounded
-  integrals of `‖A‖` over unit intervals vanishes.
-* `ContinuousOn.eqOn_zero_Icc_of_integral_smul_eq_zero` and
-  `ContinuousOn.contDiffOn_one_Icc_of_integral_deriv_smul_add_eq_zero`: closed-interval vanishing
-  and `C¹` regularity from test-function interval integrals on `(a, b)`.
-* `ContinuousOn.monotoneOn_of_integral_deriv_mul_nonpos`: a continuous function with nonnegative
-  distributional derivative is monotone.
-* `TauCeti.ae_eq_setIntegral_sub_smul_of_forall_setIntegral_deriv_deriv_smul_eq`: a weak solution
-  of `a'' = b` on `[t₀, T]` with zero Cauchy data at `t₀` satisfies
-  `a(t) = ∫_{(t₀,t]} (t - s) b(s) ds` for almost every `t ∈ [t₀, T]`.
+* {forward}`MeasureTheory.LocallyIntegrableOn.exists_ae_eq_const_Ioo_of_integral_deriv_smul_eq_zero`:
+  *the du Bois-Reymond lemma*.
+* {forward}`ContinuousOn.exists_eqOn_const_Ioo_of_integral_deriv_smul_eq_zero`: its form for
+  continuous functions.
+* {forward (full := MeasureTheory.LocallyIntegrableOn.exists_ae_eq_exp_smul_Ioo_of_integral_deriv_add_mul_smul_eq_zero)}`LocallyIntegrableOn.exists_ae_eq_exp_smul_Ioo_of_integral_deriv_add_mul_smul_eq_zero`,
+  in the namespace MeasureTheory: distributional solutions of $`f' = c f` on an interval are
+  $`e^{c x} \cdot v`.
+* {forward (full := MeasureTheory.LocallyIntegrableOn.exists_ae_eq_exp_smul_Ioi_of_integral_deriv_add_mul_smul_eq_zero)}`LocallyIntegrableOn.exists_ae_eq_exp_smul_Ioi_of_integral_deriv_add_mul_smul_eq_zero`,
+  in the namespace MeasureTheory: distributional solutions of $`f' = c f` on a half-line
+  $`(a, \infty)` are $`e^{c x} \cdot v`.
+* {forward}`MeasureTheory.LocallyIntegrable.exists_ae_eq_exp_smul_of_integral_deriv_add_mul_smul_eq_zero`:
+  distributional solutions of $`A' = \lambda A` on the line are $`e^{\lambda x} \cdot v`.
+* {forward}`MeasureTheory.LocallyIntegrable.ae_eq_zero_of_integral_deriv_add_mul_smul_eq_zero`: a
+  locally integrable distributional solution of $`A' = \lambda A` on the line, $`\lambda \ne 0`,
+  with uniformly bounded integrals of $`\|A\|` over unit intervals vanishes.
+* {forward}`ContinuousOn.eqOn_zero_Icc_of_integral_smul_eq_zero` and
+  {forward}`ContinuousOn.contDiffOn_one_Icc_of_integral_deriv_smul_add_eq_zero`: closed-interval
+  vanishing and $`C^1` regularity from test-function interval integrals on $`(a, b)`.
+* {forward}`ContinuousOn.monotoneOn_of_integral_deriv_mul_nonpos`: a continuous function with
+  nonnegative distributional derivative is monotone.
+* {forward}`TauCeti.ae_eq_setIntegral_sub_smul_of_forall_setIntegral_deriv_deriv_smul_eq`: a weak
+  solution of $`a'' = b` on $`[t_0, T]` with zero Cauchy data at $`t_0` satisfies
+  $`a(t) = \int_{(t_0,t]} (t - s) b(s) ds` for almost every $`t \in [t_0, T]`.
 
 ## Second-order equations with Cauchy data
 
-A function `a` integrable on `[t₀, T]` solves `a'' = b` with `a(t₀) = a'(t₀) = 0` weakly when
-`∫_{[t₀,T]} θ'' a = ∫_{[t₀,T]} θ b` for every smooth `θ` with `θ(T) = θ'(T) = 0`:
-integrating by parts twice, the boundary terms at `T` vanish with `θ`, and those at `t₀` with the
-Cauchy data. Then `a(t) = ∫_{(t₀,t]} (t - s) b(s) ds` almost everywhere. Every smooth `g` is
-`θ''` for the smooth second primitive `θ(t) = ∫_t^T (s - t) g(s) ds`
-(`ContDiff.contDiff_integral_sub_smul`), and Fubini's theorem on the triangle
-`t₀ ≤ t ≤ s ≤ T` turns `∫ θ b` into `∫ g A` with `A(s) = ∫_{(t₀,s]} (s - t) b(t) dt`
-(`TauCeti.setIntegral_integral_sub_smul_smul_eq`). So `∫ g (a - A) = 0` for every test function
-`g` on `(t₀, T)`, and the zeroth-order lemma applies.
+A function $`a` integrable on $`[t_0, T]` solves $`a'' = b` with $`a(t_0) = a'(t_0) = 0` weakly when
+$`\int_{[t_0,T]} \theta'' a = \int_{[t_0,T]} \theta b` for every smooth $`\theta` with
+$`\theta(T) = \theta'(T) = 0`: integrating by parts twice, the boundary terms at $`T` vanish with
+$`\theta`, and those at $`t_0` with the Cauchy data. Then $`a(t) = \int_{(t_0,t]} (t - s) b(s) ds`
+almost everywhere. Every smooth $`g` is $`\theta''` for the smooth second primitive
+$`\theta(t) = \int_t^T (s - t) g(s) ds` ({name}`ContDiff.contDiff_integral_sub_smul`), and Fubini's
+theorem on the triangle $`t_0 \le t \le s \le T` turns $`\int \theta b` into $`\int g A` with
+$`A(s) = \int_{(t_0,s]} (s - t) b(t) dt` ({name}`TauCeti.setIntegral_integral_sub_smul_smul_eq`). So
+$`\int g (a - A) = 0` for every test function $`g` on $`(t_0, T)`, and the zeroth-order lemma
+applies.
 -/
 
 public section
@@ -95,9 +100,9 @@ open scoped ContDiff
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
 
-/-- **The du Bois-Reymond lemma.** A function locally integrable on an open interval whose
+/-- *The du Bois-Reymond lemma.* A function locally integrable on an open interval whose
 pairing with the derivative of every test function on the interval vanishes,
-`∫ x, deriv ψ x • f x = 0`, is almost everywhere equal to a constant on the interval. -/
+$`\int \psi'(x) \cdot f(x) \, dx = 0`, is almost everywhere equal to a constant on the interval. -/
 theorem exists_ae_eq_const_Ioo_of_integral_deriv_smul_eq_zero
     {a b : ℝ} {f : ℝ → F} (hf : LocallyIntegrableOn f (Ioo a b))
     (h : ∀ ψ : ℝ → ℝ, ContDiff ℝ ∞ ψ → tsupport ψ ⊆ Ioo a b → ∫ x, deriv ψ x • f x = 0) :
@@ -133,11 +138,12 @@ theorem exists_ae_eq_const_Ioo_of_integral_deriv_smul_eq_zero
   filter_upwards [(ae_restrict_iff' measurableSet_Ioo).mpr hae] with x hx
   exact sub_eq_zero.mp hx
 
-/-- **Weak solutions of `f' = c f` on an interval.** A function locally integrable on an open
-interval with `∫ x, (deriv φ x + c φ x) • f x = 0` for every test function `φ` on the interval,
-that is, a distributional solution of `f' = c f`, is almost everywhere equal to `x ↦ e^{c x} • v`
-on the interval for some vector `v`. Apply the du Bois-Reymond lemma to `e^{-c x} • f`: the test
-function `φ = e^{-c x} ψ` has `φ' + c φ = e^{-c x} ψ'`. -/
+/-- *Weak solutions of $`f' = c f` on an interval.* A function locally integrable on an open
+interval with $`\int (\varphi'(x) + c \varphi(x)) \cdot f(x) \, dx = 0` for every test function
+$`\varphi` on the interval, that is, a distributional solution of $`f' = c f`, is almost everywhere
+equal to $`x \mapsto e^{c x} \cdot v` on the interval for some vector $`v`. Apply the du
+Bois-Reymond lemma to $`e^{-c x} \cdot f`: the test function $`\varphi = e^{-c x} \psi` has
+$`\varphi' + c \varphi = e^{-c x} \psi'`. -/
 theorem exists_ae_eq_exp_smul_Ioo_of_integral_deriv_add_mul_smul_eq_zero
     {a b : ℝ} {f : ℝ → F} (hf : LocallyIntegrableOn f (Ioo a b)) (c : ℝ)
     (h : ∀ φ : ℝ → ℝ, ContDiff ℝ ∞ φ → tsupport φ ⊆ Ioo a b →
@@ -175,16 +181,17 @@ open scoped ContDiff
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- Every unit interval `[n, n + 1]` lies in one of the intervals `(-(N + 1), N + 1)`. -/
+/-- Every unit interval $`[n, n + 1]` lies in one of the intervals $`(-(N + 1), N + 1)`. -/
 private theorem exists_Icc_subset_Ioo_natCast (n : ℝ) :
     ∃ N : ℕ, Icc n (n + 1) ⊆ Ioo (-((N : ℝ) + 1)) (N + 1) := by
   refine ⟨⌈|n|⌉₊ + 1, fun x hx ↦ ⟨?_, ?_⟩⟩ <;> push_cast <;>
     linarith [Nat.le_ceil |n|, neg_abs_le n, le_abs_self n, hx.1, hx.2]
 
-/-- **Gluing exponential solutions.** If `f` agrees almost everywhere on each set `S i` of a
-countable family with `x ↦ e^{c x} • v i`, and all the `S i` contain a common set `T` of positive
-measure, then the vectors `v i` agree, by comparison on `T`. So `f` agrees with
-`x ↦ e^{c x} • v j` almost everywhere on the union of the `S i`, for every `j`. -/
+/-- *Gluing exponential solutions.* If {lean}`f` agrees almost everywhere on each set $`S(i)` of a
+countable family with $`x \mapsto e^{c x} \cdot v i`, and all the $`S(i)` contain a common set
+{lean}`T` of positive measure, then the vectors $`v(i)` agree, by comparison on {lean}`T`. So
+{lean}`f` agrees with $`x \mapsto e^{c x} \cdot v j` almost everywhere on the union of the $`S(i)`,
+for every {lean}`j`. -/
 private theorem ae_eq_restrict_iUnion_exp_smul {ι : Type*} [Countable ι] {f : ℝ → F} {c : ℝ}
     {S : ι → Set ℝ} {T : Set ℝ} (hT : ∀ i, T ⊆ S i) (hT0 : volume T ≠ 0) {v : ι → F}
     (hv : ∀ i, f =ᵐ[volume.restrict (S i)] fun x ↦ Real.exp (c * x) • v i) (j : ι) :
@@ -205,10 +212,10 @@ open scoped ContDiff
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
 
-/-- **Weak solutions of `f' = c f` on a half-line.** A function locally integrable on `(a, ∞)`
-with `∫ x, (deriv φ x + c φ x) • f x = 0` for every compactly supported test function `φ` on
-`(a, ∞)`, that is, a distributional solution of `f' = c f`, is almost everywhere equal to
-`x ↦ e^{c x} • v` on `(a, ∞)` for some vector `v`. -/
+/-- *Weak solutions of $`f' = c f` on a half-line.* A function locally integrable on $`(a, \infty)`
+with $`\int (\varphi'(x) + c \varphi(x)) \cdot f(x) \, dx = 0` for every compactly supported test
+function $`\varphi` on $`(a, \infty)`, that is, a distributional solution of $`f' = c f`, is almost
+everywhere equal to $`x \mapsto e^{c x} \cdot v` on $`(a, \infty)` for some vector $`v`. -/
 theorem exists_ae_eq_exp_smul_Ioi_of_integral_deriv_add_mul_smul_eq_zero
     {a : ℝ} {f : ℝ → F} (hf : LocallyIntegrableOn f (Ioi a)) (c : ℝ)
     (h : ∀ φ : ℝ → ℝ, ContDiff ℝ ∞ φ → HasCompactSupport φ → tsupport φ ⊆ Ioi a →
@@ -236,11 +243,11 @@ open scoped ContDiff
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
 
-/-- **Weak solutions of `A' = λ A` on the line.** A locally integrable function `A` with
-`∫ s, (deriv φ s + λ φ s) • A s = 0` for every compactly supported test function `φ`, that is, a
-distributional solution of `A' = λ A`, is almost everywhere equal to `s ↦ e^{λ s} • v` for some
-vector `v`. The vectors given on the intervals `(-(N + 1), N + 1)` by the interval version agree,
-by comparison on `(-1, 1)`. -/
+/-- *Weak solutions of $`A' = \lambda A` on the line.* A locally integrable function {lean}`A` with
+$`\int (\varphi'(s) + \lambda \varphi(s)) \cdot A(s) \, ds = 0` for every compactly supported test
+function $`\varphi`, that is, a distributional solution of $`A' = \lambda A`, is almost everywhere
+equal to $`s \mapsto e^{\lambda s} \cdot v` for some vector $`v`. The vectors given on the intervals
+$`(-(N + 1), N + 1)` by the interval version agree, by comparison on $`(-1, 1)`. -/
 theorem exists_ae_eq_exp_smul_of_integral_deriv_add_mul_smul_eq_zero
     {A : ℝ → F} (hA : LocallyIntegrable A) (lam : ℝ)
     (h : ∀ φ : ℝ → ℝ, ContDiff ℝ ∞ φ → HasCompactSupport φ →
@@ -261,10 +268,11 @@ theorem exists_ae_eq_exp_smul_of_integral_deriv_add_mul_smul_eq_zero
       (by linarith [N.cast_nonneg (α := ℝ)]) (by linarith [N.cast_nonneg (α := ℝ)]))
       (by simp [Real.volume_Ioo]) hv 0)
 
-/-- **Distributional solutions of `A' = λ A` with uniformly bounded local integrals vanish.**
-If `λ ≠ 0`, `A` is locally integrable with `∫_{[n, n + 1]} ‖A‖ ≤ M` for every `n`, and
-`∫ (φ' + λ φ) • A = 0` for every test function `φ`, then `A = 0` almost everywhere. Indeed
-`A = e^{λ s} • v`, and `∫_{[n, n + 1]} e^{λ s}` is unbounded in `n`. -/
+/-- *Distributional solutions of $`A' = \lambda A` with uniformly bounded local integrals vanish.*
+If $`\lambda \ne 0`, {lean}`A` is locally integrable with $`\int_{[n, n + 1]} \|A\| \le M` for every
+$`n`, and $`\int (\varphi' + \lambda \varphi) \cdot A = 0` for every test function $`\varphi`, then
+$`A = 0` almost everywhere. Indeed $`A = e^{\lambda s} \cdot v`, and
+$`\int_{[n, n + 1]} e^{\lambda s}` is unbounded in $`n`. -/
 theorem ae_eq_zero_of_integral_deriv_add_mul_smul_eq_zero {A : ℝ → F} (hA : LocallyIntegrable A)
     {lam : ℝ} (hlam : lam ≠ 0) {M : ℝ}
     (hM : ∀ n : ℝ, ∫ s in Icc n (n + 1), ‖A s‖ ≤ M)
@@ -309,9 +317,9 @@ open scoped ContDiff
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
 
-/-- **The du Bois-Reymond lemma** for continuous functions. A function continuous on an open
+/-- *The du Bois-Reymond lemma* for continuous functions. A function continuous on an open
 interval whose pairing with the derivative of every test function on the interval vanishes,
-`∫ x, deriv ψ x • f x = 0`, is constant on the interval. -/
+$`\int \psi'(x) \cdot f(x) \, dx = 0`, is constant on the interval. -/
 theorem _root_.ContinuousOn.exists_eqOn_const_Ioo_of_integral_deriv_smul_eq_zero {a b : ℝ}
     {f : ℝ → F} (hf : ContinuousOn f (Ioo a b))
     (h : ∀ ψ : ℝ → ℝ, ContDiff ℝ ∞ ψ → tsupport ψ ⊆ Ioo a b → ∫ x, deriv ψ x • f x = 0) :
@@ -320,9 +328,10 @@ theorem _root_.ContinuousOn.exists_eqOn_const_Ioo_of_integral_deriv_smul_eq_zero
   obtain ⟨c, hc⟩ := hf'.exists_ae_eq_const_Ioo_of_integral_deriv_smul_eq_zero h
   exact ⟨c, Measure.eqOn_open_of_ae_eq hc isOpen_Ioo hf continuousOn_const⟩
 
-/-- For a nonnegative bump `β` of integral one vanishing outside `(-r, r)` and `x ≤ y`, the
-difference `ψ t = B (t - x) - B (t - y)` of translates of the primitive `B` of `β` is a
-nonnegative smooth function supported in `[x - r, y + r]` with `ψ' t = β (t - x) - β (t - y)`. -/
+/-- For a nonnegative bump {lean}`β` of integral one vanishing outside $`(-r, r)` and $`x \le y`,
+the difference $`\psi t = B (t - x) - B (t - y)` of translates of the primitive $`B` of {lean}`β` is
+a nonnegative smooth function supported in $`[x - r, y + r]` with
+$`\psi' t = \beta (t - x) - \beta (t - y)`. -/
 private lemma exists_nonneg_deriv_eq_sub_bump {β : ℝ → ℝ} {r : ℝ}
     (hβ : ContDiff ℝ ∞ β)
     (hβnn : ∀ t, 0 ≤ β t) (hβ0 : ∀ t, r ≤ |t| → β t = 0) (hβ1 : ∫ t, β t = 1) {x y : ℝ}
@@ -368,9 +377,9 @@ private lemma exists_nonneg_deriv_eq_sub_bump {β : ℝ → ℝ} {r : ℝ}
   · exact (((hBderiv _).comp t ((hasDerivAt_id t).sub_const x)).sub
       ((hBderiv _).comp t ((hasDerivAt_id t).sub_const y))).deriv.trans (by simp)
 
-/-- For a nonnegative bump `β` of integral one vanishing outside `(-r, r)`, and `f` continuous on
-an open set containing `[z - r, z + r]` and within `η` of `f z` on `(z - r, z + r)`, the average
-`∫ t, β (t - z) * f t` is within `η` of `f z`. -/
+/-- For a nonnegative bump {lean}`β` of integral one vanishing outside $`(-r, r)`, and {lean}`f`
+continuous on an open set containing $`[z - r, z + r]` and within {lean}`η` of {lean}`f z` on
+$`(z - r, z + r)`, the average {lean}`∫ t, β (t - z) * f t` is within {lean}`η` of {lean}`f z`. -/
 private lemma integral_bump_mul_mem_Icc {β f : ℝ → ℝ} {r z η : ℝ} {U : Set ℝ}
     (hβ : Continuous β) (hβnn : ∀ t, 0 ≤ β t) (hβ0 : ∀ t, r ≤ |t| → β t = 0)
     (hβ1 : ∫ t, β t = 1) (hf : ContinuousOn f U) (hU : IsOpen U) (hzU : Icc (z - r) (z + r) ⊆ U)
@@ -409,9 +418,9 @@ private lemma integral_bump_mul_mem_Icc {β f : ℝ → ℝ} {r z η : ℝ} {U :
     simp only [mul_add]
     linarith
 
-/-- **The monotone du Bois-Reymond lemma.** A real function continuous on an open interval whose
-distributional derivative is nonnegative, in the sense that `∫ x, deriv ψ x * f x ≤ 0` for every
-nonnegative test function `ψ` on the interval, is monotone on the interval. -/
+/-- *The monotone du Bois-Reymond lemma.* A real function continuous on an open interval whose
+distributional derivative is nonnegative, in the sense that $`\int \psi'(x) f(x) \, dx \le 0` for
+every nonnegative test function $`\psi` on the interval, is monotone on the interval. -/
 theorem _root_.ContinuousOn.monotoneOn_of_integral_deriv_mul_nonpos {a b : ℝ} {f : ℝ → ℝ}
     (hf : ContinuousOn f (Ioo a b))
     (h : ∀ ψ : ℝ → ℝ, ContDiff ℝ ∞ ψ → tsupport ψ ⊆ Ioo a b → (∀ x, 0 ≤ ψ x) →
@@ -456,9 +465,10 @@ theorem _root_.ContinuousOn.monotoneOn_of_integral_deriv_mul_nonpos {a b : ℝ} 
   rw [integral_sub hIx hIy] at h0
   linarith
 
-/-- **Fundamental lemma of the calculus of variations on a closed interval.** If `f : ℝ → F` is
-continuous on `[a, b]` (`a < b`) and `∫ t in a..b, ψ t • f t = 0` for every smooth `ψ` with
-`tsupport ψ ⊆ Ioo a b`, then `f = 0` on `[a, b]`. -/
+/-- *Fundamental lemma of the calculus of variations on a closed interval.* If
+$`f : \mathbb{R} \to F` is continuous on $`[a, b]` ($`a < b`) and
+$`\int_a^b \psi(t) \cdot f(t) \, dt = 0` for every smooth $`\psi` with
+$`\operatorname{tsupport}(\psi) \subseteq (a, b)`, then $`f = 0` on $`[a, b]`. -/
 theorem _root_.ContinuousOn.eqOn_zero_Icc_of_integral_smul_eq_zero {a b : ℝ} (hab : a < b)
     {f : ℝ → F} (hf : ContinuousOn f (Icc a b))
     (h : ∀ ψ : ℝ → ℝ, ContDiff ℝ ∞ ψ → tsupport ψ ⊆ Ioo a b → ∫ t in a..b, ψ t • f t = 0) :
@@ -472,9 +482,10 @@ theorem _root_.ContinuousOn.eqOn_zero_Icc_of_integral_smul_eq_zero {a b : ℝ} (
     (hf.mono Ioo_subset_Icc_self) continuousOn_const).of_subset_closure hf continuousOn_const
       Ioo_subset_Icc_self (closure_Ioo hab.ne).ge
 
-/-- **Weak-derivative `C¹` regularity on a closed interval.** If `f, g : ℝ → F` are continuous on
-`[a, b]` and `∫ t in a..b, (deriv ψ t • f t + ψ t • g t) = 0` for every smooth `ψ` with
-`tsupport ψ ⊆ Ioo a b`, then `f` is `C¹` on `[a, b]`. -/
+/-- *Weak-derivative $`C^1` regularity on a closed interval.* If $`f, g : \mathbb{R} \to F` are
+continuous on $`[a, b]` and $`\int_a^b (\psi'(t) \cdot f(t) + \psi(t) \cdot g(t)) \, dt = 0` for
+every smooth $`\psi` with $`\operatorname{tsupport}(\psi) \subseteq (a, b)`, then {lean}`f` is
+$`C^1` on $`[a, b]`. -/
 theorem _root_.ContinuousOn.contDiffOn_one_Icc_of_integral_deriv_smul_add_eq_zero {a b : ℝ}
     {f g : ℝ → F} (hf : ContinuousOn f (Icc a b)) (hg : ContinuousOn g (Icc a b))
     (h : ∀ ψ : ℝ → ℝ, ContDiff ℝ ∞ ψ → tsupport ψ ⊆ Ioo a b →
@@ -526,18 +537,19 @@ open scoped ContDiff
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
 
-/-- **Weak solutions of `a'' = b` with zero Cauchy data at the left endpoint.** Let `a, b` be
-integrable on `[t₀, T]`. If
+/-- *Weak solutions of $`a'' = b` with zero Cauchy data at the left endpoint.* Let $`a, b` be
+integrable on $`[t_0, T]`. If
 
-`∫_{[t₀,T]} θ''(t) a(t) dt = ∫_{[t₀,T]} θ(t) b(t) dt`
+$`\int_{[t_0,T]} \theta''(t) a(t) dt = \int_{[t_0,T]} \theta(t) b(t) dt`
 
-for every smooth `θ` with `θ(T) = θ'(T) = 0`, then for almost every `t ∈ [t₀, T]`,
+for every smooth $`\theta` with $`\theta(T) = \theta'(T) = 0`, then for almost every
+$`t \in [t_0, T]`,
 
-`a(t) = ∫_{(t₀,t]} (t - s) b(s) ds`.
+$`a(t) = \int_{(t_0,t]} (t - s) b(s) ds`.
 
-The test functions are not required to vanish near `t₀`: this is what imposes the Cauchy data
-`a(t₀) = a'(t₀) = 0`, which enter the weak formulation through the boundary terms
-`θ(t₀) a'(t₀) - θ'(t₀) a(t₀)` of the integration by parts. -/
+The test functions are not required to vanish near {lean}`t₀`: this is what imposes the Cauchy data
+$`a(t_0) = a'(t_0) = 0`, which enter the weak formulation through the boundary terms
+$`\theta(t_0) a'(t_0) - \theta'(t_0) a(t_0)` of the integration by parts. -/
 theorem ae_eq_setIntegral_sub_smul_of_forall_setIntegral_deriv_deriv_smul_eq {a b : ℝ → F}
     {t₀ T : ℝ} (ha : IntegrableOn a (Icc t₀ T)) (hb : IntegrableOn b (Icc t₀ T))
     (h : ∀ θ : ℝ → ℝ, ContDiff ℝ ∞ θ → θ T = 0 → deriv θ T = 0 →

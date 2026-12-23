@@ -11,6 +11,8 @@ import Mathlib.Data.Set.UnionLift
 import Mathlib.Topology.LocallyFinite
 import TauCeti.Analysis.Convex.SimplicialComplex.Basic
 
+set_option doc.verso true
+
 /-!
 # Interpolation of vertex values on geometric simplicial complexes
 
@@ -24,9 +26,9 @@ The theorem includes the empty complex and zero-dimensional faces.
 
 ## References
 
-* C. Rourke and B. Sanderson, *Introduction to Piecewise-Linear Topology*, Springer (1972),
+* C. Rourke and B. Sanderson, _Introduction to Piecewise-Linear Topology_, Springer (1972),
   Chapter 1, for interpolation on simplices.
-* S. Łojasiewicz, *Triangulation of semi-analytic sets*, Ann. Scuola Norm. Sup. Pisa (3) 18
+* S. Łojasiewicz, _Triangulation of semi-analytic sets_, Ann. Scuola Norm. Sup. Pisa (3) 18
   (1964), 449–474, §4, step IV, for the rectilinear sections with prescribed vertex heights.
 -/
 

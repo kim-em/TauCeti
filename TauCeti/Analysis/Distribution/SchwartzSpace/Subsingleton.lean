@@ -6,16 +6,19 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Schwartz functions on a zero-dimensional space
 
-On a zero-dimensional space `E`, a complex-valued Schwartz function `u` is `u 0` times the
-constant function `1`. Hence every complex-homogeneous map `T` out of `𝓢(E, ℂ)` is bounded by
-every norm `‖L u‖` coming from an injective linear map `L`
-(`SchwartzMap.exists_norm_le_of_subsingleton`), for instance between any two Bessel-potential or
-Besov norms. This settles the zero-dimensional case of mapping estimates whose proofs in positive
-dimension go through symbol estimates.
+On a zero-dimensional space $`E`, a complex-valued Schwartz function $`u` is $`u(0)` times the
+constant function $`1`. Hence every complex-homogeneous map $`T` out of
+$`\mathcal{S}(E, \mathbb{C})` is bounded by every norm $`\|L u\|` coming from an injective linear
+map $`L` ({forward}`SchwartzMap.exists_norm_le_of_subsingleton`), for instance between any two
+Bessel-potential or Besov norms. This settles the zero-dimensional case of mapping estimates whose
+proofs in positive dimension go through symbol estimates.
 -/
 
 public section
@@ -30,10 +33,10 @@ variable {E X Y G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAdd
 
 namespace SchwartzMap
 
-/-- **Dimension zero.** On a zero-dimensional space `E`, every complex-homogeneous map `T` from
-complex-valued Schwartz functions to a seminormed space is bounded by the norm `‖L u‖` for every
-injective linear map `L` into a normed space: there is a constant `C` with `‖T u‖ ≤ C ‖L u‖` for
-every `u`. -/
+/-- *Dimension zero.* On a zero-dimensional space {lean}`E`, every complex-homogeneous map {lean}`T`
+from complex-valued Schwartz functions to a seminormed space is bounded by the norm $`\|L u\|` for
+every injective linear map {lean}`L` into a normed space: there is a constant $`C` with
+$`\|T u\| \le C \|L u\|` for every $`u`. -/
 theorem exists_norm_le_of_subsingleton [Subsingleton E] {L : G} (hL : Function.Injective L)
     {T : 𝓢(E, ℂ) → Y} (hT : ∀ (c : ℂ) u, T (c • u) = c • T u) :
     ∃ C, ∀ u, ‖T u‖ ≤ C * ‖L u‖ := by

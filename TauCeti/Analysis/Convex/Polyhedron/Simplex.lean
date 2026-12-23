@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Convex.Polyhedron.MinkowskiWeyl
 public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
 
+set_option doc.verso true
+
 /-!
 # Simplices are convex polyhedra
 
@@ -17,7 +19,7 @@ Consequently the simplices of a geometric simplicial complex can serve as the po
 of a piecewise-affine map.
 
 An affinely independent set in finite dimension is finite, so this is a special case of
-`Set.Finite.isConvexPolyhedron_convexHull`.
+{name}`Set.Finite.isConvexPolyhedron_convexHull`.
 -/
 
 public section

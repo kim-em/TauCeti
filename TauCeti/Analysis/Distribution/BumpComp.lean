@@ -7,21 +7,26 @@ module
 
 public import Mathlib.Analysis.Calculus.BumpFunction.Basic
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Testing a continuous function against bumps composed with a curve
 
 A variant of the fundamental lemma of the calculus of variations on an interval, in which the test
-functions are smooth bumps `ψ` on a normed space `E` composed with a fixed continuous curve
-`F : ℝ → E`: if `∫ₐᵀ g(σ) ψ(F σ) dσ = 0` for every bump `ψ` centred at `F σ₀`, and `σ₀` is the only
-point of `[a, T]` at which `F` takes the value `F σ₀` (for instance, `F` is injective on `[a, T]`),
-then `g σ₀ = 0`. Such test functions arise when a bump is pulled back along a function that
-decreases strictly along a curve, for instance a Morse function along a negative-gradient orbit.
+functions are smooth bumps $`\psi` on a normed space $`E` composed with a fixed continuous curve
+$`F : \mathbb{R} \to E`: if $`\int_a^T g(\sigma) \psi(F(\sigma)) \, d\sigma = 0` for every bump
+$`\psi` centred at $`F \sigma_0`, and $`\sigma_0` is the only point of $`[a, T]` at which $`F` takes
+the value $`F \sigma_0` (for instance, $`F` is injective on $`[a, T]`), then $`g \sigma_0 = 0`. Such
+test functions arise when a bump is pulled back along a function that decreases strictly along a
+curve, for instance a Morse function along a negative-gradient orbit.
 
 ## Main results
 
-* `ContinuousOn.nonpos_of_forall_intervalIntegral_mul_contDiffBump_comp`: the one-sided version.
-* `ContinuousOn.eq_zero_of_forall_intervalIntegral_mul_contDiffBump_comp`.
+* {forward}`ContinuousOn.nonpos_of_forall_intervalIntegral_mul_contDiffBump_comp`: the one-sided
+  version.
+* {forward}`ContinuousOn.eq_zero_of_forall_intervalIntegral_mul_contDiffBump_comp`.
 -/
 
 public section
@@ -30,10 +35,11 @@ open Set
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [HasContDiffBump E]
 
-/-- **A one-sided test against bumps composed with a curve.** If `∫ₐᵀ b(σ) ψ(F σ) dσ = 0` for
-every smooth bump `ψ` centred at `F σ₀`, with `b` and `F` continuous on `[a, T]`, `a < T`,
-`σ₀ ∈ [a, T]`, and `σ₀` the only point of `[a, T]` at which `F` takes the value `F σ₀`, then
-`b σ₀ ≤ 0`. -/
+/-- *A one-sided test against bumps composed with a curve.* If
+$`\int_a^T b(\sigma) \psi(F(\sigma)) \, d\sigma = 0` for every smooth bump $`\psi` centred at
+{lean}`F σ₀`, with {lean}`b` and {lean}`F` continuous on $`[a, T]`, $`a < T`,
+$`\sigma_0 \in [a, T]`, and {lean}`σ₀` the only point of $`[a, T]` at which {lean}`F` takes the
+value {lean}`F σ₀`, then {lean}`b σ₀ ≤ 0`. -/
 theorem ContinuousOn.nonpos_of_forall_intervalIntegral_mul_contDiffBump_comp {b : ℝ → ℝ}
     {F : ℝ → E} {a T σ₀ : ℝ} (hb : ContinuousOn b (Icc a T)) (hF : ContinuousOn F (Icc a T))
     (hFσ₀ : ∀ σ ∈ Icc a T, F σ = F σ₀ → σ = σ₀) (haT : a < T) (hσ₀ : σ₀ ∈ Icc a T)
@@ -65,9 +71,11 @@ theorem ContinuousOn.nonpos_of_forall_intervalIntegral_mul_contDiffBump_comp {b 
   rw [intervalIntegral.integral_zero, h ψ] at hlt
   exact lt_irrefl _ hlt
 
-/-- **Testing against bumps composed with a curve.** If `∫ₐᵀ g(σ) ψ(F σ) dσ = 0` for every smooth
-bump `ψ` centred at `F σ₀`, with `g` and `F` continuous on `[a, T]`, `a < T`, `σ₀ ∈ [a, T]`, and
-`σ₀` the only point of `[a, T]` at which `F` takes the value `F σ₀`, then `g σ₀ = 0`. -/
+/-- *Testing against bumps composed with a curve.* If
+$`\int_a^T g(\sigma) \psi(F(\sigma)) \, d\sigma = 0` for every smooth bump $`\psi` centred at
+{lean}`F σ₀`, with {lean}`g` and {lean}`F` continuous on $`[a, T]`, $`a < T`,
+$`\sigma_0 \in [a, T]`, and {lean}`σ₀` the only point of $`[a, T]` at which {lean}`F` takes the
+value {lean}`F σ₀`, then {lean}`g σ₀ = 0`. -/
 theorem ContinuousOn.eq_zero_of_forall_intervalIntegral_mul_contDiffBump_comp {g : ℝ → ℝ}
     {F : ℝ → E} {a T σ₀ : ℝ} (hg : ContinuousOn g (Icc a T)) (hF : ContinuousOn F (Icc a T))
     (hFσ₀ : ∀ σ ∈ Icc a T, F σ = F σ₀ → σ = σ₀) (haT : a < T) (hσ₀ : σ₀ ∈ Icc a T)

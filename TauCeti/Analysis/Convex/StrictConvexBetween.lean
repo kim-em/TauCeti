@@ -8,18 +8,23 @@ module
 public import Mathlib.Analysis.Convex.StrictConvexSpace
 public import Mathlib.Analysis.Normed.Affine.AddTorsor
 import Mathlib.Analysis.Convex.StrictConvexBetween
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ball about the midpoint of two points in a strictly convex space
 
-The ball whose diameter is the segment from `x` to `y` touches the sphere of radius `dist x y`
-about `x` from inside at `y`. Its interior lies in the ball of radius `dist x y` about `x`, in
-every seminormed real affine space (`TauCeti.ball_midpoint_subset_ball`, in
-`TauCeti.Analysis.Normed.Module.Ball`). In an affine space over a strictly convex real normed
-space the whole closed ball lies there, except for the point `y`
-(`TauCeti.closedBall_midpoint_subset_insert_ball`): a point `z` of the closed ball with
-`dist x z = dist x y` makes the triangle inequality through the midpoint an equality, which in a
-strictly convex space forces the midpoint to be the midpoint of `x` and `z`, and so `z = y`.
+The ball whose diameter is the segment from $`x` to $`y` touches the sphere of radius
+$`\operatorname{dist}(x, y)` about $`x` from inside at $`y`. Its interior lies in the ball of radius
+$`\operatorname{dist}(x, y)` about $`x`, in every seminormed real affine space
+({name (scope := "TauCeti.Analysis.Normed.Module.Ball")}`TauCeti.ball_midpoint_subset_ball`, in
+{module -checked}`TauCeti.Analysis.Normed.Module.Ball`). In an affine space over a strictly convex
+real normed space the whole closed ball lies there, except for the point $`y`
+({forward}`TauCeti.closedBall_midpoint_subset_insert_ball`): a point $`z` of the closed ball with
+$`\operatorname{dist}(x, z) = \operatorname{dist}(x, y)` makes the triangle inequality through the
+midpoint an equality, which in a strictly convex space forces the midpoint to be the midpoint of
+$`x` and $`z`, and so $`z = y`.
 
 This is the interior ball used in the proof of Hopf's boundary-point lemma.
 -/
@@ -31,8 +36,8 @@ namespace TauCeti
 open Metric
 
 /-- In an affine space over a strictly convex real normed space, the closed ball of radius
-`dist x y / 2` about the midpoint of `x` and `y` lies in the ball of radius `dist x y` about `x`,
-except for the point `y`. -/
+{lean}`dist x y / 2` about the midpoint of {lean}`x` and {lean}`y` lies in the ball of radius
+{lean}`dist x y` about {lean}`x`, except for the point {lean}`y`. -/
 theorem closedBall_midpoint_subset_insert_ball {V P : Type*} [NormedAddCommGroup V]
     [NormedSpace ℝ V] [StrictConvexSpace ℝ V] [MetricSpace P] [NormedAddTorsor V P] (x y : P) :
     closedBall (midpoint ℝ x y) (dist x y / 2) ⊆ insert y (ball x (dist x y)) := by

@@ -19,30 +19,35 @@ import Mathlib.MeasureTheory.Measure.WithDensity
 import TauCeti.Analysis.Calculus.LineDeriv.IntegrationByParts
 import TauCeti.Geometry.Manifold.Measure.PeakFunction
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrals of test functions against measures
 
-Let `Ω` be an open set of a real normed space `E`. A test function `φ ∈ 𝓓^{n}(Ω, F)` restricts to
-a compactly supported continuous function on the subspace `Ω`, with topological support
-`((↑) : Ω → E) ⁻¹' tsupport φ`. Let `ν` be a measure on `Ω`. If `K ⊆ E` contains the ordinary
-support of `φ` and its preimage `K' = ((↑) : Ω → E) ⁻¹' K` has finite measure, then
-`‖∫ φ dν‖ ≤ ν(K') ‖φ‖_∞`.
+Let $`\Omega` be an open set of a real normed space $`E`. A test function
+$`\varphi \in \mathcal{D}^n(\Omega, F)` restricts to a compactly supported continuous function on
+the subspace $`\Omega`, with topological support the preimage of $`\operatorname{tsupport} \varphi`
+under the inclusion $`\Omega \to E`. Let $`\nu` be a measure on $`\Omega`. If $`K \subseteq E`
+contains the ordinary support of $`\varphi` and its preimage $`K'` under the inclusion
+$`\Omega \to E` has finite measure, then
+$`\left\|\int \varphi \, d\nu\right\| \le \nu(K') \|\varphi\|_\infty`.
 
 The integrability, normalization, positivity and determination results assume that open sets
-in `E` are measurable. Under this assumption, integration against a measure finite on compact
+in $`E` are measurable. Under this assumption, integration against a measure finite on compact
 sets gives a distribution of order zero by the estimate above. A test function pairs integrably
-with any locally integrable function on `Ω` through a continuous bilinear or sesquilinear map.
+with any locally integrable function on $`\Omega` through a continuous bilinear or sesquilinear map.
 
 In finite dimensions every nonempty open subset of the domain contains a nonnegative integral-one
 test for any measure finite on compact sets and positive on nonempty open sets. We use the smooth
-peak from `TauCeti.exists_contMDiff_nonneg_tsupport_subset_integral_eq_one`. These tests
+peak from {name}`TauCeti.exists_contMDiff_nonneg_tsupport_subset_integral_eq_one`. These tests
 recover the coefficient of a constant distribution on arbitrarily small neighborhoods. For such
-a measure, every nonzero test function has positive squared-norm integral over `Ω`.
+a measure, every nonzero test function has positive squared-norm integral over $`\Omega`.
 
-Against a left-invariant Borel measure, the directional derivative of a `C^n` test function
-(`1 ≤ n`) has integral zero. A nonzero integral would force the measure to be Haar, so Mathlib's
-integration by parts against the constant function `1` applies.
+Against a left-invariant Borel measure, the directional derivative of a $`C^n` test function
+($`1 \le n`) has integral zero. A nonzero integral would force the measure to be Haar, so Mathlib's
+integration by parts against the constant function $`1` applies.
 
 On a finite-dimensional space, against a measure finite on compact sets and positive on nonempty
 open sets, a continuous Banach-valued function on an open set is determined there by its integrals
@@ -51,42 +56,50 @@ variations. These integrals determine Banach-valued test functions on any real n
 
 ## Main definitions
 
-* `TestFunction.toCompactlySupportedContinuousMap`: the restriction of a test function on `Ω` to a
-  compactly supported continuous function on the subspace `Ω`.
+* {forward}`TestFunction.toCompactlySupportedContinuousMap`: the restriction of a test function on
+  $`\Omega` to a compactly supported continuous function on the subspace $`\Omega`.
 
 ## Main results
 
-* `TestFunction.tsupport_toCompactlySupportedContinuousMap`: the topological support of this
-  restriction is `((↑) : Ω → E) ⁻¹' tsupport φ`.
-* `TestFunction.coe_extendZero_toCompactlySupportedContinuousMap`: extending this restriction by
-  zero (`CompactlySupportedContinuousMap.extendZero`) recovers the test function.
-* `TestFunction.norm_integral_le_measureReal_mul_norm`: the sup-norm estimate above.
-* `TestFunction.integrable_subtype`: a test function on `Ω` is integrable against every measure
-  on `Ω` that is finite on compact sets.
-* `TestFunction.measureReal_le_integral`: such a measure gives a set at most the integral of a
-  nonnegative test function that is at least one on it.
-* `TestFunction.integrable_bilin_subtype`: `x ↦ B (φ x) (g x)` is integrable for `g` locally
-  integrable for a measure on `Ω` and a continuous bilinear or sesquilinear map `B`.
-* `TestFunction.integral_smul_congr_of_eqOn`: `∫ φ • g₁ ∂μ = ∫ φ • g₂ ∂μ` whenever `g₁ = g₂` on `Ω`.
-* `TestFunction.integralAgainstBilinCLM_congr_ae`: Mathlib's pairing
-  `TestFunction.integralAgainstBilinCLM B μ g` only depends on `g` almost everywhere on `Ω`.
-* `TestFunction.integrable_smul_of_continuousOn`: `x ↦ φ x • f x` is integrable for `f` continuous
-  on a set containing the topological support of `φ`.
-* `TestFunction.integrable_inner_subtype`: the pairing `⟪φ x, v x⟫_𝕜` of a test vector field with
-  a locally integrable field is integrable.
-* `TestFunction.enorm_integral_inner_le_withDensity`: the pairing of a test field supported in `U`
-  and bounded by `1` with `v` is at most the mass of `|v| m` on `U`.
-* `TestFunction.exists_nonneg_integral_eq_one`: a nonnegative integral-one test supported in any
-  nonempty open subset of the domain.
-* `TestFunction.exists_integral_eq`: every vector of a Banach space is the integral of such a
-  test function.
-* `TestFunction.setIntegral_norm_sq_pos`: `0 < ∫_Ω ‖φ‖²` for a nonzero test function `φ`.
-* `TestFunction.integral_lineDeriv_eq_zero`: `∫ ∂_w φ dμ = 0` for any `C^n` test function with
-  `1 ≤ n` and any left-invariant Borel measure `μ`.
-* `IsOpen.eqOn_zero_of_integral_contDiff_smul_eq_zero`: a continuous Banach-valued function on
-  an open set `U` vanishes there if its integrals against smooth tests supported in `U` vanish.
-* `TestFunction.ext_of_forall_integral_smul_eq`: a Banach-valued test function is determined by
-  its integrals against smooth compactly supported functions.
+* {forward}`TestFunction.tsupport_toCompactlySupportedContinuousMap`: the topological support of
+  this restriction is the preimage of $`\operatorname{tsupport} \varphi` under the inclusion
+  $`\Omega \to E`.
+* {forward}`TestFunction.coe_extendZero_toCompactlySupportedContinuousMap`: extending this
+  restriction by zero ({name}`CompactlySupportedContinuousMap.extendZero`) recovers the test
+  function.
+* {forward}`TestFunction.norm_integral_le_measureReal_mul_norm`: the sup-norm estimate above.
+* {forward}`TestFunction.integrable_subtype`: a test function on $`\Omega` is integrable against
+  every measure on $`\Omega` that is finite on compact sets.
+* {forward}`TestFunction.measureReal_le_integral`: such a measure gives a set at most the integral
+  of a nonnegative test function that is at least one on it.
+* {forward}`TestFunction.integrable_bilin_subtype`: $`x \mapsto B(\varphi(x), g(x))` is integrable
+  for $`g` locally integrable for a measure on $`\Omega` and a continuous bilinear or sesquilinear
+  map $`B`.
+* {forward}`TestFunction.integral_smul_congr_of_eqOn`:
+  $`\int \varphi \cdot g_1 \, d\mu = \int \varphi \cdot g_2 \, d\mu` whenever $`g_1 = g_2` on
+  $`\Omega`.
+* {forward}`TestFunction.integralAgainstBilinCLM_congr_ae`: Mathlib's pairing
+  {name}`TestFunction.integralAgainstBilinCLM` of $`B`, $`\mu` and $`g` only depends on $`g` almost
+  everywhere on $`\Omega`.
+* {forward}`TestFunction.integrable_smul_of_continuousOn`: $`x \mapsto \varphi x \cdot f x` is
+  integrable for $`f` continuous on a set containing the topological support of $`\varphi`.
+* {forward}`TestFunction.integrable_inner_subtype`: the pairing
+  $`\langle \varphi(x), v(x) \rangle_{\Bbbk}` of a test vector field with a locally integrable field
+  is integrable.
+* {forward}`TestFunction.enorm_integral_inner_le_withDensity`: the pairing of a test field supported
+  in $`U` and bounded by $`1` with $`v` is at most the mass of $`|v| m` on $`U`.
+* {forward}`TestFunction.exists_nonneg_integral_eq_one`: a nonnegative integral-one test supported
+  in any nonempty open subset of the domain.
+* {forward}`TestFunction.exists_integral_eq`: every vector of a Banach space is the integral of such
+  a test function.
+* {forward}`TestFunction.setIntegral_norm_sq_pos`: $`0 < \int_\Omega \|\varphi\|^2` for a nonzero
+  test function $`\varphi`.
+* {forward}`TestFunction.integral_lineDeriv_eq_zero`: $`\int \partial_w \varphi \, d\mu = 0` for any
+  $`C^n` test function with $`1 \le n` and any left-invariant Borel measure $`\mu`.
+* {forward}`IsOpen.eqOn_zero_of_integral_contDiff_smul_eq_zero`: a continuous Banach-valued function
+  on an open set $`U` vanishes there if its integrals against smooth tests supported in $`U` vanish.
+* {forward}`TestFunction.ext_of_forall_integral_smul_eq`: a Banach-valued test function is
+  determined by its integrals against smooth compactly supported functions.
 -/
 
 public section
@@ -101,8 +114,8 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 section ToCompactlySupported
 
-/-- The restriction of a test function on `Ω` to a compactly supported continuous function on the
-subspace `Ω`. -/
+/-- The restriction of a test function on {lean}`Ω` to a compactly supported continuous function on
+the subspace {lean}`Ω`. -/
 def toCompactlySupportedContinuousMap (φ : 𝓓^{n}(Ω, F)) : C_c(Ω, F) where
   toFun x := φ x
   continuous_toFun := by fun_prop
@@ -146,8 +159,8 @@ theorem toCompactlySupportedContinuousMap_smul {R : Type*} [Semiring R] [Module 
     (c • φ).toCompactlySupportedContinuousMap = c • φ.toCompactlySupportedContinuousMap :=
   (rfl)
 
-/-- The topological support of the restriction of a test function to `Ω` is the preimage of its
-topological support. -/
+/-- The topological support of the restriction of a test function to {lean}`Ω` is the preimage of
+its topological support. -/
 @[simp]
 theorem tsupport_toCompactlySupportedContinuousMap (φ : 𝓓^{n}(Ω, F)) :
     tsupport φ.toCompactlySupportedContinuousMap = ((↑) : Ω → E) ⁻¹' tsupport φ := by
@@ -157,7 +170,7 @@ theorem tsupport_toCompactlySupportedContinuousMap (φ : 𝓓^{n}(Ω, F)) :
   exact (Ω.isOpen.isOpenMap_subtypeVal.preimage_closure_eq_closure_preimage
     continuous_subtypeVal _).symm
 
-/-- Extending the restriction of a test function on `Ω` by zero recovers the test function. -/
+/-- Extending the restriction of a test function on {lean}`Ω` by zero recovers the test function. -/
 @[simp]
 theorem coe_extendZero_toCompactlySupportedContinuousMap (φ : 𝓓^{n}(Ω, F)) :
     ⇑(φ.toCompactlySupportedContinuousMap.extendZero Ω.isOpenEmbedding') = ⇑φ := by
@@ -167,21 +180,22 @@ theorem coe_extendZero_toCompactlySupportedContinuousMap (φ : 𝓓^{n}(Ω, F)) 
   · rw [CompactlySupportedContinuousMap.extendZero_apply_of_notMem_range _ _ (by simpa using h)]
     exact (φ.zero_on_compl h).symm
 
-/-- Restricting a test function on `Ω` to a compactly supported continuous function on `Ω` is
-injective. -/
+/-- Restricting a test function on {lean}`Ω` to a compactly supported continuous function on
+{lean}`Ω` is injective. -/
 theorem toCompactlySupportedContinuousMap_injective :
     Function.Injective (toCompactlySupportedContinuousMap : 𝓓^{n}(Ω, F) → C_c(Ω, F)) :=
   fun φ ψ h ↦ DFunLike.coe_injective <| by
     rw [← coe_extendZero_toCompactlySupportedContinuousMap φ,
       ← coe_extendZero_toCompactlySupportedContinuousMap ψ, h]
 
-/-- Two test functions are equal if and only if their restrictions to `Ω` agree. -/
+/-- Two test functions are equal if and only if their restrictions to {lean}`Ω` agree. -/
 @[simp]
 theorem toCompactlySupportedContinuousMap_inj (φ ψ : 𝓓^{n}(Ω, F)) :
     φ.toCompactlySupportedContinuousMap = ψ.toCompactlySupportedContinuousMap ↔ φ = ψ :=
   toCompactlySupportedContinuousMap_injective.eq_iff
 
-/-- The restriction of a test function to `Ω` is zero if and only if the test function is zero. -/
+/-- The restriction of a test function to {lean}`Ω` is zero if and only if the test function is
+zero. -/
 @[simp]
 theorem toCompactlySupportedContinuousMap_eq_zero (φ : 𝓓^{n}(Ω, F)) :
     φ.toCompactlySupportedContinuousMap = 0 ↔ φ = 0 := by
@@ -192,8 +206,8 @@ end ToCompactlySupported
 
 variable [MeasurableSpace E]
 
-/-- The integral of a test function whose support lies in a set `K` of finite `ν`-measure on `Ω`
-is at most the measure of `K` times the sup norm. -/
+/-- The integral of a test function whose support lies in a set {lean}`K` of finite
+{lean}`ν`-measure on {lean}`Ω` is at most the measure of {lean}`K` times the sup norm. -/
 theorem norm_integral_le_measureReal_mul_norm (φ : 𝓓^{n}(Ω, F)) {K : Set E} {ν : Measure Ω}
     (hK : ν (((↑) : Ω → E) ⁻¹' K) < ⊤) (hφ : Function.support φ ⊆ K) :
     ‖∫ x, φ x ∂ν‖ ≤ ν.real (((↑) : Ω → E) ⁻¹' K) * ‖φ.toBoundedContinuousFunction‖ := by
@@ -203,14 +217,14 @@ theorem norm_integral_le_measureReal_mul_norm (φ : 𝓓^{n}(Ω, F)) {K : Set E}
   exact norm_setIntegral_le_of_norm_le_const hK fun x _ =>
     φ.toBoundedContinuousFunction.norm_coe_le_norm x
 
-/-- A test function on `Ω` is integrable against every measure on the subspace `Ω` that is finite
-on compact sets. -/
+/-- A test function on {lean}`Ω` is integrable against every measure on the subspace {lean}`Ω` that
+is finite on compact sets. -/
 theorem integrable_subtype [OpensMeasurableSpace E] (φ : 𝓓^{n}(Ω, F)) {ν : Measure Ω}
     [IsFiniteMeasureOnCompacts ν] : Integrable (fun x : Ω => φ x) ν :=
   φ.toCompactlySupportedContinuousMap.integrable
 
-/-- A measure on the subspace `Ω` that is finite on compact sets gives the preimage of `K` at most
-the integral of a nonnegative test function that is at least one on `K`. -/
+/-- A measure on the subspace {lean}`Ω` that is finite on compact sets gives the preimage of
+{lean}`K` at most the integral of a nonnegative test function that is at least one on {lean}`K`. -/
 theorem measureReal_le_integral [OpensMeasurableSpace E] {ψ : 𝓓^{n}(Ω, ℝ)} (ν : Measure Ω)
     [IsFiniteMeasureOnCompacts ν] (hψ : ∀ x, 0 ≤ ψ x) {K : Set E} (hK : ∀ x ∈ K, 1 ≤ ψ x) :
     ν.real (((↑) : Ω → E) ⁻¹' K) ≤ ∫ x, ψ x ∂ν := by
@@ -227,7 +241,8 @@ theorem measureReal_le_integral [OpensMeasurableSpace E] {ψ : 𝓓^{n}(Ω, ℝ)
           (ae_of_all _ fun x ↦ hψ x) ψ.integrable_subtype 1
 
 /-- A continuous pairing, semilinear in the test function and linear in the locally integrable
-factor, is integrable on the subspace `Ω`. This includes both bilinear maps and inner products. -/
+factor, is integrable on the subspace {lean}`Ω`. This includes both bilinear maps and inner
+products. -/
 theorem integrable_bilin_subtype [OpensMeasurableSpace E] {𝕜 F₂ F₃ : Type*}
     [NontriviallyNormedField 𝕜] [NormedSpace 𝕜 F] [NormedAddCommGroup F₂] [NormedSpace 𝕜 F₂]
     [NormedAddCommGroup F₃] [NormedSpace 𝕜 F₃] {σ : 𝕜 →+* 𝕜} (B : F →SL[σ] F₂ →L[𝕜] F₃)
@@ -238,8 +253,9 @@ theorem integrable_bilin_subtype [OpensMeasurableSpace E] {𝕜 F₂ F₃ : Type
     (A := B ∘ f) (B.continuous.comp f.continuous).continuousOn
     (f.hasCompactSupport.comp_left (map_zero B)) (Set.subset_univ _)
 
-/-- Integrating against a test function on `Ω` only sees the integrand on `Ω`: if `g₁ = g₂` on `Ω`,
-then `∫ φ • g₁ ∂μ = ∫ φ • g₂ ∂μ`. -/
+/-- Integrating against a test function on {lean}`Ω` only sees the integrand on {lean}`Ω`: if
+$`g_1 = g_2` on {lean}`Ω`, then $`\int \varphi \cdot g_1 \, d\mu = \int \varphi \cdot g_2 \, d\mu`.
+-/
 theorem integral_smul_congr_of_eqOn {R : Type*} [NormedAddCommGroup R] [NormedSpace ℝ R]
     [SMulWithZero R F] (φ : 𝓓^{n}(Ω, R)) {μ : Measure E} {g₁ g₂ : E → F}
     (h : Set.EqOn g₁ g₂ Ω) : ∫ x, (φ : E → R) x • g₁ x ∂μ = ∫ x, (φ : E → R) x • g₂ x ∂μ := by
@@ -254,9 +270,10 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [Algebra ℝ 𝕜] [Norme
   [IsScalarTower ℝ 𝕜 F] {F₂ F₃ : Type*} [NormedAddCommGroup F₂] [NormedSpace 𝕜 F₂]
   [NormedAddCommGroup F₃] [NormedSpace 𝕜 F₃] [NormedSpace ℝ F₃] [IsScalarTower ℝ 𝕜 F₃]
 
-/-- Integration against a function `g` through a continuous bilinear map `B` only depends on `g`
-almost everywhere on `Ω`. This is Mathlib's `Distribution.ofFun_congr_ae` for the general pairing
-`TestFunction.integralAgainstBilinCLM`. -/
+/-- Integration against a function $`g` through a continuous bilinear map {lean}`B` only depends on
+$`g` almost everywhere on {lean}`Ω`. This is Mathlib's
+{name (scope := "Mathlib.Analysis.Distribution.Distribution")}`Distribution.ofFun_congr_ae` for the
+general pairing {name}`TestFunction.integralAgainstBilinCLM`. -/
 theorem integralAgainstBilinCLM_congr_ae [OpensMeasurableSpace E] (B : F →L[𝕜] F₂ →L[𝕜] F₃)
     {μ : Measure E} {g₁ g₂ : E → F₂} (h : g₁ =ᵐ[μ.restrict Ω] g₂) :
     (integralAgainstBilinCLM B μ g₁ : 𝓓^{n}(Ω, F) →L[𝕜] F₃) = integralAgainstBilinCLM B μ g₂ := by
@@ -294,8 +311,8 @@ theorem integrable_inner_subtype [OpensMeasurableSpace E] {m : Measure Ω} {v : 
     Integrable (fun x : Ω => ⟪φ x, v x⟫_𝕜) m :=
   φ.integrable_bilin_subtype (innerSL 𝕜) hv
 
-/-- The pairing of a test vector field supported in `U` and bounded by `1` with a field `v` is
-bounded by the mass of the measure `|v| m` on `U`. -/
+/-- The pairing of a test vector field supported in {lean}`U` and bounded by $`1` with a field
+{lean}`v` is bounded by the mass of the measure $`|v| m` on {lean}`U`. -/
 theorem enorm_integral_inner_le_withDensity {U : Set E} {φ : 𝓓^{n}(Ω, G)}
     (hφU : Function.support φ ⊆ U) (hφ : ∀ x, ‖φ x‖ ≤ 1) (m : Measure Ω) (v : Ω → G) :
     ‖∫ x : Ω, ⟪φ x, v x⟫_𝕜 ∂m‖ₑ ≤ m.withDensity (fun x => ‖v x‖ₑ) ((↑) ⁻¹' U) := by
@@ -362,7 +379,7 @@ section LineDeriv
 
 variable [BorelSpace E] {μ : Measure E} [μ.IsAddLeftInvariant]
 
-/-- The directional derivative of a vector-valued test function of class at least `C¹` has
+/-- The directional derivative of a vector-valued test function of class at least $`C^1` has
 integral zero against any left-invariant Borel measure. -/
 theorem integral_lineDeriv_eq_zero (φ : 𝓓^{n}(Ω, F)) (hn : 1 ≤ n) (w : E) :
     ∫ x, lineDeriv ℝ (φ : E → F) x w ∂μ = 0 := by
@@ -396,10 +413,10 @@ open scoped ContDiff
 variable [OpensMeasurableSpace E] [CompleteSpace F] {μ : Measure E}
   [IsFiniteMeasureOnCompacts μ] [μ.IsOpenPosMeasure]
 
-/-- **Fundamental lemma of the calculus of variations for continuous functions.** A Banach-valued
-function continuous on an open set `U` in a finite-dimensional space is zero there if its integrals
-against all smooth functions compactly supported in `U` vanish. The measure is finite on compact
-sets and positive on nonempty open sets. -/
+/-- *Fundamental lemma of the calculus of variations for continuous functions.* A Banach-valued
+function continuous on an open set {lean}`U` in a finite-dimensional space is zero there if its
+integrals against all smooth functions compactly supported in {lean}`U` vanish. The measure is
+finite on compact sets and positive on nonempty open sets. -/
 theorem _root_.IsOpen.eqOn_zero_of_integral_contDiff_smul_eq_zero [FiniteDimensional ℝ E]
     {U : Set E} (hU : IsOpen U) {d : E → F} (hd : ContinuousOn d U)
     (h : ∀ g : E → ℝ, ContDiff ℝ ∞ g → HasCompactSupport g → tsupport g ⊆ U →
@@ -424,9 +441,9 @@ theorem _root_.IsOpen.eqOn_zero_of_integral_contDiff_smul_eq_zero [FiniteDimensi
   exact (integral_trim hm (hc.stronglyMeasurable_of_hasCompactSupport hgc.smul_right)).symm.trans
     (h g hg hgc hgU)
 
-/-- A Banach-valued test function on `Ω` is determined by its integrals against smooth functions
-compactly supported in `Ω` for a measure finite on compact sets and positive on nonempty open
-sets. -/
+/-- A Banach-valued test function on {lean}`Ω` is determined by its integrals against smooth
+functions compactly supported in {lean}`Ω` for a measure finite on compact sets and positive on
+nonempty open sets. -/
 theorem ext_of_forall_integral_smul_eq {φ ψ : 𝓓^{n}(Ω, F)}
     (h : ∀ g : E → ℝ, ContDiff ℝ ∞ g → HasCompactSupport g → tsupport g ⊆ Ω →
       ∫ x, g x • φ x ∂μ = ∫ x, g x • ψ x ∂μ) :

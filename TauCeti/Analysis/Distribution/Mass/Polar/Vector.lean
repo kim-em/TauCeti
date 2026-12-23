@@ -15,66 +15,77 @@ import TauCeti.Analysis.Distribution.TestFunction.Integral
 import TauCeti.MeasureTheory.Integral.DualPairing
 import TauCeti.MeasureTheory.Integral.Lebesgue.Support
 import TauCeti.Topology.Instances.ENNReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Riesz representation for vector fields
 
-Let `Ω` be an open set of a finite-dimensional real normed space `E`, let `F` be a
-finite-dimensional real inner product space, and let `T : 𝓓^{n}(Ω, F) → ℝ` be a real-linear map
-on the `F`-valued test functions of class `C^n` (`n = 0` gives the compactly supported continuous
-vector fields) with locally finite mass (`Distribution.HasLocallyFiniteMass`): for each compact
-`K ⊆ Ω`, `sup {T φ : ‖φ‖ ≤ 1, spt φ ⊆ K} < ∞`. Then there are a Radon measure `‖T‖` on `Ω`, the
-mass measure `Distribution.massMeasure T`, and a strongly measurable field `η : Ω → F` with
-`‖η‖ = 1` at `‖T‖`-almost every point, such that
+Let $`\Omega` be an open set of a finite-dimensional real normed space $`E`, let $`F` be a
+finite-dimensional real inner product space, and let $`T : \mathcal{D}^n(\Omega, F) \to \mathbb{R}`
+be a real-linear map on the $`F`-valued test functions of class $`C^n` ($`n = 0` gives the compactly
+supported continuous vector fields) with locally finite mass
+({name}`Distribution.HasLocallyFiniteMass`): for each compact $`K \subseteq \Omega`,
+$`\sup \{T(\varphi) : \|\varphi\| \le 1, \operatorname{spt} \varphi \subseteq K\} < \infty`. Then
+there are a Radon measure $`\|T\|` on $`\Omega`, the mass measure {name}`Distribution.massMeasure`
+of $`T`, and a strongly measurable field $`\eta : \Omega \to F` with $`\|\eta\| = 1` at
+$`\|T\|`-almost every point, such that
 
-`T φ = ∫ ⟪η x, φ x⟫ d‖T‖(x)` for every test `φ`,
+$`T(\varphi) = \int \langle \eta(x), \varphi(x) \rangle \, d\|T\|(x)` for every test $`\varphi`,
 
-and `‖T‖ (Ω ∩ U) = sup {T φ : ‖φ‖ ≤ 1, spt φ ⊆ U}` for every open `U`
-(`Distribution.massMeasure_preimage_coe`, `Distribution.localMass_eq_iSup_ofReal_apply`). The
-measure `‖T‖` is the only Radon measure with such a representation, and `η` is unique
-`‖T‖`-almost everywhere. The field `η = Distribution.polarVector T` is the **polar vector field**
-of `T`. On a Euclidean space `E`, with `F = E`, `T` is a linear functional on the compactly
-supported `C^n` vector fields on `Ω`, and this is the Riesz representation theorem for such
-functionals; the case `n = 0` is the version for compactly supported continuous vector fields.
+and
+$`\|T\|(\Omega \cap U) = \sup \{T(\varphi) : \|\varphi\| \le 1, \operatorname{spt} \varphi \subseteq U\}`
+for every open $`U` ({name}`Distribution.massMeasure_preimage_coe`,
+{name}`Distribution.localMass_eq_iSup_ofReal_apply`). The measure $`\|T\|` is the only Radon measure
+with such a representation, and $`\eta` is unique $`\|T\|`-almost everywhere. The field
+{forward_lean}`η = Distribution.polarVector T` is the *polar vector field* of $`T`. On a
+Euclidean space $`E`, with $`F = E`, $`T` is a linear functional on the compactly supported $`C^n`
+vector fields on $`\Omega`, and this is the Riesz representation theorem for such functionals; the
+case $`n = 0` is the version for compactly supported continuous vector fields.
 
-For smooth tests the representation is `Distribution.polarDensity`, with values in the dual of
-`F`. The restriction of `T` to smooth tests is continuous, and smooth tests approximate a test of
-class `C^n` uniformly with supports in a fixed compact set
-(`TestFunction.exists_isCompact_forall_exists_dist_le`), so the restriction has the same mass
-measure and the same representation. The Riesz isomorphism `InnerProductSpace.toDual` turns the
-dual-valued density into a vector field. For uniqueness of the measure, a Radon measure `μ` with a
-representation `T φ = ∫ ⟪η' x, φ x⟫ dμ`, by a `μ`-almost everywhere strongly measurable field `η'`
-with `‖η'‖ = 1` at `μ`-almost every point, gives through `InnerProductSpace.toDual` a
-representation of the restriction of `T` to smooth tests by a density of dual norm one, so `μ` is
-the mass measure of that restriction (`Distribution.massMeasure_eq_of_apply_eq_integral`), which
-is the mass measure of `T`. Measurability of `η'` is needed: the integral of a
-pairing that is not almost everywhere strongly measurable is `0` by convention.
+For smooth tests the representation is {name}`Distribution.polarDensity`, with values in the dual of
+$`F`. The restriction of $`T` to smooth tests is continuous, and smooth tests approximate a test of
+class $`C^n` uniformly with supports in a fixed compact set
+({name (scope := "TauCeti.Analysis.Distribution.TestFunction.Approximation")}`TestFunction.exists_isCompact_forall_exists_dist_le`),
+so the restriction has the same mass measure and the same representation. The Riesz isomorphism
+{name}`InnerProductSpace.toDual` turns the dual-valued density into a vector field. For uniqueness
+of the measure, a Radon measure $`\mu` with a representation
+$`T(\varphi) = \int \langle \eta'(x), \varphi(x) \rangle \, d\mu`, by a $`\mu`-almost everywhere
+strongly measurable field $`\eta'` with $`\|\eta'\| = 1` at $`\mu`-almost every point, gives through
+{name}`InnerProductSpace.toDual` a representation of the restriction of $`T` to smooth tests by a
+density of dual norm one, so $`\mu` is the mass measure of that restriction
+({name}`Distribution.massMeasure_eq_of_apply_eq_integral`), which is the mass measure of $`T`.
+Measurability of $`\eta'` is needed: the integral of a pairing that is not almost everywhere
+strongly measurable is $`0` by convention.
 
 ## Main declarations
 
-* `Distribution.polarVector T`: the polar vector field `η : Ω → F` of `T`.
-* `Distribution.apply_eq_integral_inner_polarVector`: the representation
-  `T φ = ∫ ⟪η x, φ x⟫ d‖T‖`.
-* `Distribution.ae_norm_polarVector_eq_one`: `‖η‖ = 1` at `‖T‖`-almost every point.
-* `Distribution.locallyIntegrable_polarVector`: `η` is locally integrable for `‖T‖`.
-* `Distribution.ae_eq_polarVector`: a locally integrable field representing `T` against `‖T‖`
-  is `η` almost everywhere.
-* `Distribution.hasLocallyFiniteMass_of_apply_eq_integral_inner`: a map represented against a
-  measure finite on compact sets by a field of norm one almost everywhere has locally finite mass.
-* `Distribution.massMeasure_eq_of_apply_eq_integral_inner`: a Radon measure `μ` against which
-  `T` is represented by an almost everywhere strongly measurable field of norm one
-  `μ`-almost everywhere is the mass measure of `T`.
-* `Distribution.extendContinuous_apply_eq_integral_inner`: the extension
-  `Distribution.extendContinuous T` of `T` to compactly supported continuous tests is
-  `φ ↦ ∫ ⟪η x, φ x⟫ d‖T‖`.
+* {forward}`Distribution.polarVector` of $`T`: the polar vector field $`\eta : \Omega \to F` of
+  $`T`.
+* {forward}`Distribution.apply_eq_integral_inner_polarVector`: the representation
+  $`T(\varphi) = \int \langle \eta(x), \varphi(x) \rangle \, d\|T\|`.
+* {forward}`Distribution.ae_norm_polarVector_eq_one`: $`\|\eta\| = 1` at $`\|T\|`-almost every
+  point.
+* {forward}`Distribution.locallyIntegrable_polarVector`: $`\eta` is locally integrable for $`\|T\|`.
+* {forward}`Distribution.ae_eq_polarVector`: a locally integrable field representing $`T` against
+  $`\|T\|` is $`\eta` almost everywhere.
+* {forward}`Distribution.hasLocallyFiniteMass_of_apply_eq_integral_inner`: a map represented against
+  a measure finite on compact sets by a field of norm one almost everywhere has locally finite mass.
+* {forward}`Distribution.massMeasure_eq_of_apply_eq_integral_inner`: a Radon measure $`\mu` against
+  which $`T` is represented by an almost everywhere strongly measurable field of norm one
+  $`\mu`-almost everywhere is the mass measure of $`T`.
+* {forward}`Distribution.extendContinuous_apply_eq_integral_inner`: the extension
+  {forward_lean}`Distribution.extendContinuous T` of $`T` to compactly supported continuous tests is
+  $`\varphi \mapsto \int \langle \eta(x), \varphi(x) \rangle \, d\|T\|`.
 
 ## References
 
-* L. Simon, *Introduction to Geometric Measure Theory*, Chapter 1, §4 (Theorem 4.1, the Riesz
+* L. Simon, _Introduction to Geometric Measure Theory_, Chapter 1, §4 (Theorem 4.1, the Riesz
   representation theorem for functionals on vector-valued functions).
-* L. C. Evans, R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, revised edition,
+* L. C. Evans, R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, revised edition,
   §1.8.
-* H. Federer, *Geometric Measure Theory*, §2.5.
+* H. Federer, _Geometric Measure Theory_, §2.5.
 -/
 
 public section
@@ -94,8 +105,8 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
 section Smooth
 
 omit [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ F] in
-/-- The restriction of `T` to smooth tests, a continuous linear map when `T` has locally finite
-mass. -/
+/-- The restriction of {lean}`T` to smooth tests, a continuous linear map when {lean}`T` has locally
+finite mass. -/
 private def smoothRestrict (T : 𝓕) (hT : HasLocallyFiniteMass T) : 𝓓(Ω, F) →L[ℝ] ℝ :=
   ⟨(LinearMap.ofClass T).comp (monoCLM ℝ : 𝓓(Ω, F) →L[ℝ] 𝓓^{n}(Ω, F)).toLinearMap,
     HasLocallyFiniteMass.continuous (L := (LinearMap.ofClass T).comp
@@ -106,7 +117,7 @@ private theorem smoothRestrict_apply (hT : HasLocallyFiniteMass T) (ψ : 𝓓(Ω
     smoothRestrict T hT ψ = T (monoCLM ℝ ψ) :=
   rfl
 
-/-- The restriction of `T` to smooth tests has the same mass measure as `T`. -/
+/-- The restriction of {lean}`T` to smooth tests has the same mass measure as {lean}`T`. -/
 private theorem massMeasure_smoothRestrict (hT : HasLocallyFiniteMass T) :
     massMeasure (smoothRestrict T hT) = massMeasure T := by
   have := Ω.isOpen.locallyCompactSpace
@@ -142,7 +153,8 @@ private theorem massMeasure_smoothRestrict (hT : HasLocallyFiniteMass T) :
           exact hψφ x
     _ = _ := by ring
 
-/-- The polar density of the restriction of `T` to smooth tests represents `T` on all tests. -/
+/-- The polar density of the restriction of {lean}`T` to smooth tests represents {lean}`T` on all
+tests. -/
 private theorem apply_eq_integral_polarDensity_smoothRestrict (hT : HasLocallyFiniteMass T)
     (φ : 𝓓^{n}(Ω, F)) :
     T φ = ∫ x, polarDensity (smoothRestrict T hT) x (φ x) ∂massMeasure T := by
@@ -210,12 +222,14 @@ private theorem exists_polarVector (hT : HasLocallyFiniteMass T) :
 end Smooth
 
 open scoped Classical in
-/-- The **polar vector field** `η` of a real-linear map `T` on `F`-valued test functions of class
-`C^n` on `Ω`, with respect to its mass measure `‖T‖`: if `T` has locally finite mass, it is a
-strongly measurable vector field `η : Ω → F` of norm one at `‖T‖`-almost every point
-(`Distribution.ae_norm_polarVector_eq_one`) such that `T φ = ∫ ⟪η x, φ x⟫ d‖T‖` for every test
-`φ` (`Distribution.apply_eq_integral_inner_polarVector`). It is determined `‖T‖`-almost
-everywhere (`Distribution.ae_eq_polarVector`). If no such field exists it is `0` by convention. -/
+/-- The *polar vector field* $`\eta` of a real-linear map {lean}`T` on {lean}`F`-valued test
+functions of class $`C^n` on {lean}`Ω`, with respect to its mass measure $`\|T\|`: if {lean}`T` has
+locally finite mass, it is a strongly measurable vector field $`\eta : \Omega \to F` of norm one at
+$`\|T\|`-almost every point ({forward}`Distribution.ae_norm_polarVector_eq_one`) such that
+$`T(\varphi) = \int \langle \eta(x), \varphi(x) \rangle \, d\|T\|` for every test $`\varphi`
+({forward}`Distribution.apply_eq_integral_inner_polarVector`). It is determined $`\|T\|`-almost
+everywhere ({forward}`Distribution.ae_eq_polarVector`). If no such field exists it is $`0` by
+convention. -/
 def polarVector (T : 𝓕) : Ω → F :=
   if h : ∃ η : Ω → F, StronglyMeasurable η ∧ (∀ᵐ x ∂massMeasure T, ‖η x‖ = 1) ∧
       ∀ φ : 𝓓^{n}(Ω, F), T φ = ∫ x, ⟪η x, φ x⟫ ∂massMeasure T then h.choose
@@ -230,7 +244,7 @@ theorem stronglyMeasurable_polarVector : StronglyMeasurable (polarVector T) := b
   exacts [h.choose_spec.1, stronglyMeasurable_const]
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
-/-- The polar vector field of a map without locally finite mass is `0`, by convention. -/
+/-- The polar vector field of a map without locally finite mass is $`0`, by convention. -/
 @[simp]
 theorem polarVector_of_not_hasLocallyFiniteMass (hT : ¬HasLocallyFiniteMass T) :
     polarVector T = 0 := by
@@ -251,15 +265,15 @@ private theorem polarVector_spec (hT : HasLocallyFiniteMass T) :
   rw [polarVector, dite_eq_left (exists_polarVector hT)]
   exact (exists_polarVector hT).choose_spec.2
 
-/-- **Riesz representation for vector fields.** A real-linear map `T` on vector-valued test
-functions with locally finite mass is integration of `⟪η x, φ x⟫` against its mass measure, where
-`η` is its polar vector field. -/
+/-- *Riesz representation for vector fields.* A real-linear map {lean}`T` on vector-valued test
+functions with locally finite mass is integration of $`\langle \eta(x), \varphi(x) \rangle` against
+its mass measure, where $`\eta` is its polar vector field. -/
 theorem apply_eq_integral_inner_polarVector (hT : HasLocallyFiniteMass T) (φ : 𝓓^{n}(Ω, F)) :
     T φ = ∫ x, ⟪polarVector T x, φ x⟫ ∂massMeasure T :=
   (polarVector_spec hT).2 φ
 
-/-- The polar vector field has norm one at `‖T‖`-almost every point. Without locally finite
-mass, `‖T‖` is the zero measure. -/
+/-- The polar vector field has norm one at $`\|T\|`-almost every point. Without locally finite
+mass, $`\|T\|` is the zero measure. -/
 theorem ae_norm_polarVector_eq_one : ∀ᵐ x ∂massMeasure T, ‖polarVector T x‖ = 1 := by
   by_cases hT : HasLocallyFiniteMass T
   · exact (polarVector_spec hT).1
@@ -272,9 +286,9 @@ theorem locallyIntegrable_polarVector :
   exact (memLp_top_of_bound stronglyMeasurable_polarVector.aestronglyMeasurable 1
     (ae_norm_polarVector_eq_one.mono fun _ hx => hx.le)).locallyIntegrable le_top
 
-/-- **Uniqueness of the polar vector field.** A locally integrable vector field `η` with
-`T φ = ∫ ⟪η x, φ x⟫ d‖T‖` for every test `φ` agrees with the polar vector field of `T` at
-`‖T‖`-almost every point. -/
+/-- *Uniqueness of the polar vector field.* A locally integrable vector field {lean}`η` with
+$`T(\varphi) = \int \langle \eta(x), \varphi(x) \rangle \, d\|T\|` for every test $`\varphi` agrees
+with the polar vector field of {lean}`T` at $`\|T\|`-almost every point. -/
 theorem ae_eq_polarVector {η : Ω → F} (hη : LocallyIntegrable η (massMeasure T))
     (h : ∀ φ : 𝓓^{n}(Ω, F), T φ = ∫ x, ⟪η x, φ x⟫ ∂massMeasure T) :
     η =ᵐ[massMeasure T] polarVector T := by
@@ -296,8 +310,8 @@ section Uniqueness
 variable {μ : Measure Ω} {η : Ω → F}
 
 omit [FiniteDimensional ℝ E] in
-/-- A map represented against a measure `μ` finite on compact sets by a field of norm one at
-`μ`-almost every point has locally finite mass. -/
+/-- A map represented against a measure {lean}`μ` finite on compact sets by a field of norm one at
+{lean}`μ`-almost every point has locally finite mass. -/
 theorem hasLocallyFiniteMass_of_apply_eq_integral_inner [IsFiniteMeasureOnCompacts μ]
     (hη1 : ∀ᵐ x ∂μ, ‖η x‖ = 1) (h : ∀ φ : 𝓓^{n}(Ω, F), T φ = ∫ x, ⟪η x, φ x⟫ ∂μ) :
     HasLocallyFiniteMass T := by
@@ -309,11 +323,12 @@ theorem hasLocallyFiniteMass_of_apply_eq_integral_inner [IsFiniteMeasureOnCompac
     (τ := fun x => InnerProductSpace.toDual ℝ F (η x)) (hη1.mono fun x hx => by simp [hx])
     hKc.measurableSet (f := fun x : Ω => φ x) (fun x hx => hφK (subset_tsupport _ hx)) fun x => hφ x
 
-/-- **Uniqueness of the mass measure.** If a real-linear map `T` on vector-valued test functions
-is represented as `T φ = ∫ ⟪η x, φ x⟫ dμ` by a measure `μ` finite on compact subsets of `Ω` and a
-`μ`-almost everywhere strongly measurable field `η` of norm one at `μ`-almost every point, then `μ`
-is the mass measure of `T`. In particular `T` has locally finite mass, and `η` is its polar vector
-field `μ`-almost everywhere (`Distribution.ae_eq_polarVector`). -/
+/-- *Uniqueness of the mass measure.* If a real-linear map {lean}`T` on vector-valued test functions
+is represented as $`T(\varphi) = \int \langle \eta(x), \varphi(x) \rangle \, d\mu` by a measure
+{lean}`μ` finite on compact subsets of {lean}`Ω` and a {lean}`μ`-almost everywhere strongly
+measurable field {lean}`η` of norm one at {lean}`μ`-almost every point, then {lean}`μ` is the mass
+measure of {lean}`T`. In particular {lean}`T` has locally finite mass, and {lean}`η` is its polar
+vector field {lean}`μ`-almost everywhere ({name}`Distribution.ae_eq_polarVector`). -/
 theorem massMeasure_eq_of_apply_eq_integral_inner [IsFiniteMeasureOnCompacts μ]
     (hηm : AEStronglyMeasurable η μ) (hη1 : ∀ᵐ x ∂μ, ‖η x‖ = 1)
     (h : ∀ φ : 𝓓^{n}(Ω, F), T φ = ∫ x, ⟪η x, φ x⟫ ∂μ) : massMeasure T = μ := by
@@ -330,9 +345,10 @@ end Uniqueness
 
 section Continuous
 
-/-- **The extension is integration against the polar vector field.** For every compactly
-supported continuous test `φ`, `extendContinuous T φ = ∫ ⟪η x, φ x⟫ d‖T‖`, where `η` is the polar
-vector field of `T`. -/
+/-- *The extension is integration against the polar vector field.* For every compactly supported
+continuous test {lean}`φ`,
+$`\operatorname{extendContinuous}(T)(\varphi) = \int \langle \eta(x), \varphi(x) \rangle \, d\|T\|`,
+where $`\eta` is the polar vector field of {lean}`T`. -/
 theorem extendContinuous_apply_eq_integral_inner (φ : 𝓓^{0}(Ω, F)) :
     extendContinuous T φ = ∫ x, ⟪polarVector T x, φ x⟫ ∂massMeasure T := by
   by_cases hT : HasLocallyFiniteMass T

@@ -10,58 +10,65 @@ public import TauCeti.Analysis.Distribution.TestFunction.SmulLeft
 public import Mathlib.Analysis.Distribution.Support
 import TauCeti.Analysis.Distribution.Mass.Support
 import TauCeti.Analysis.Normed.Module.Alternating.Uncurry.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mass of smooth multiples and contractions of currents
 
-Let `T` be a linear map on test functions on an open set `Ω` of a real normed space `E`; with
-test forms as tests, `T` is a current. For a smooth function `f : E → ℝ` the smooth multiple
-`fT = T ∘ (f ·)` has local mass at most `sup |f| * localMass T` on every set, and for a smooth
-one-form `α` the contraction `T ⌞ α = T ∘ (α ∧ ·)` of a current on `(k + 1)`-forms has local mass
-at most `(k + 1) sup ‖α‖ * localMass T`, the suprema being taken over the testing set inside
-`Ω`. Both operations preserve locally finite mass.
+Let $`T` be a linear map on test functions on an open set $`\Omega` of a real normed space $`E`;
+with test forms as tests, $`T` is a current. For a smooth function $`f : E \to \mathbb{R}` the
+smooth multiple $`fT = T \circ (f \cdot)` has local mass at most
+$`\sup |f| \cdot \operatorname{localMass}(T)` on every set, and for a smooth one-form $`\alpha` the
+contraction $`T \llcorner \alpha = T \circ (\alpha \wedge \cdot)` of a current on $`(k + 1)`-forms
+has local mass at most $`(k + 1) \sup \|\alpha\| \cdot \operatorname{localMass}(T)`, the suprema
+being taken over the testing set inside $`\Omega`. Both operations preserve locally finite mass.
 
-Combined with the Leibniz rule `∂(fT) = f ∂T - T ⌞ df`
-(`ContinuousLinearMap.comp_smulLeftCLM_comp_extDerivCLM`) this gives the boundary estimate
+Combined with the Leibniz rule $`\partial(fT) = f \partial T - T \llcorner df`
+({name}`ContinuousLinearMap.comp_smulLeftCLM_comp_extDerivCLM`) this gives the boundary estimate
 
-`M(∂(fT)) ≤ sup |f| M(∂T) + (k + 1) sup ‖df‖ M(T)`,
+$`M(\partial(fT)) \le \sup |f| M(\partial T) + (k + 1) \sup \|df\| M(T)`,
 
-together with its local form, and shows that a current `T` such that both `T` and `∂T` have
-locally finite mass keeps this property after multiplication by any smooth function, which is
+together with its local form, and shows that a current $`T` such that both $`T` and $`\partial T`
+have locally finite mass keeps this property after multiplication by any smooth function, which is
 how smooth cutoffs act on locally normal currents. Here the mass is taken with respect to the
-operator norm on forms (`Distribution.mass`); the factor `k + 1` comes from the unnormalized
+operator norm on forms ({name}`Distribution.mass`); the factor $`k + 1` comes from the unnormalized
 alternatization defining the wedge with a one-form.
 
-When `f` vanishes on the support of such a current, `fT` and `f ∂T` vanish, so the Leibniz rule
-gives `T ⌞ df = 0`. In particular a current such that `T` and `∂T` have locally finite mass,
-supported in a hyperplane, is tangent to that hyperplane.
+When $`f` vanishes on the support of such a current, $`fT` and $`f \partial T` vanish, so the
+Leibniz rule gives $`T \llcorner df = 0`. In particular a current such that $`T` and $`\partial T`
+have locally finite mass, supported in a hyperplane, is tangent to that hyperplane.
 
 ## Main declarations
 
-* `Distribution.localMass_comp_smulLeftCLM_le`, `Distribution.mass_comp_smulLeftCLM_le`: the mass
-  of a smooth multiple.
-* `Distribution.localMass_comp_oneFormWedgeCLM_le`, `Distribution.mass_comp_oneFormWedgeCLM_le`:
-  the mass of a contraction with a smooth one-form.
-* `Distribution.HasLocallyFiniteMass.comp_smulLeftCLM`,
-  `Distribution.HasLocallyFiniteMass.comp_oneFormWedgeCLM`: preservation of locally finite mass.
-* `Distribution.mass_comp_oneFormWedgeCLM_le_lintegral`: the sharper bound
-  `M(T ⌞ α) ≤ (k + 1) ∫ ‖α‖ d‖T‖` against the mass measure of `T`.
-* `Distribution.localMass_comp_smulLeftCLM_comp_extDerivCLM_le`,
-  `Distribution.mass_comp_smulLeftCLM_comp_extDerivCLM_le`: the mass of the boundary of a smooth
-  multiple.
-* `Distribution.HasLocallyFiniteMass.comp_smulLeftCLM_comp_extDerivCLM`: if `T` and `∂T` have
-  locally finite mass, so does `∂(fT)`.
-* `Distribution.HasLocallyFiniteMass.comp_oneFormWedgeCLM_eq_zero`: if `T` and `∂T` have locally
-  finite mass and `f` vanishes on the support of `T`, then `T ⌞ df = 0`.
-* `Distribution.HasLocallyFiniteMass.map_postcompCLM_compContinuousLinearMapCLM_id_sub_smulRight`:
-  such a current supported in a hyperplane `{l = c}` is unchanged by pulling its test forms back
-  along `id - l ⊗ e`; it is tangent to the hyperplane.
+* {forward}`Distribution.localMass_comp_smulLeftCLM_le`,
+  {forward}`Distribution.mass_comp_smulLeftCLM_le`: the mass of a smooth multiple.
+* {forward}`Distribution.localMass_comp_oneFormWedgeCLM_le`,
+  {forward}`Distribution.mass_comp_oneFormWedgeCLM_le`: the mass of a contraction with a smooth
+  one-form.
+* {forward}`Distribution.HasLocallyFiniteMass.comp_smulLeftCLM`,
+  {forward}`Distribution.HasLocallyFiniteMass.comp_oneFormWedgeCLM`: preservation of locally finite
+  mass.
+* {forward}`Distribution.mass_comp_oneFormWedgeCLM_le_lintegral`: the sharper bound
+  $`M(T \llcorner \alpha) \le (k + 1) \int \|\alpha\| \, d\|T\|` against the mass measure of $`T`.
+* {forward}`Distribution.localMass_comp_smulLeftCLM_comp_extDerivCLM_le`,
+  {forward}`Distribution.mass_comp_smulLeftCLM_comp_extDerivCLM_le`: the mass of the boundary of a
+  smooth multiple.
+* {forward}`Distribution.HasLocallyFiniteMass.comp_smulLeftCLM_comp_extDerivCLM`: if $`T` and
+  $`\partial T` have locally finite mass, so does $`\partial(fT)`.
+* {forward}`Distribution.HasLocallyFiniteMass.comp_oneFormWedgeCLM_eq_zero`: if $`T` and
+  $`\partial T` have locally finite mass and $`f` vanishes on the support of $`T`, then
+  $`T \llcorner df = 0`.
+* {forward}`Distribution.HasLocallyFiniteMass.map_postcompCLM_compContinuousLinearMapCLM_id_sub_smulRight`:
+  such a current supported in a hyperplane $`\{l = c\}` is unchanged by pulling its test forms back
+  along $`id - l \otimes e`; it is tangent to the hyperplane.
 
 ## References
 
-* H. Federer, *Geometric Measure Theory*, §4.1.7 (the operations `T ⌞ φ` and the mass bounds
-  for them).
-* L. Simon, *Introduction to Geometric Measure Theory*, Chapter 6, §2.
+* H. Federer, _Geometric Measure Theory_, §4.1.7 (the operations $`T \llcorner \varphi` and the mass
+  bounds for them).
+* L. Simon, _Introduction to Geometric Measure Theory_, Chapter 6, §2.
 -/
 
 public section
@@ -89,8 +96,10 @@ theorem HasLocallyFiniteMass.comp_smulLeftCLM {T : 𝓓^{n}(Ω, F) → V}
 variable [NormedSpace ℝ V] {𝓕 : Type*} [FunLike 𝓕 𝓓^{n}(Ω, F) V]
   [LinearMapClass 𝓕 ℝ 𝓓^{n}(Ω, F) V]
 
-/-- **Local mass of a smooth multiple.** If `|f| ≤ c` on `U ∩ Ω`, then the local mass of
-`fT = T ∘ (f ·)` on `U` is at most `c` times the local mass of `T` on `U`. -/
+/-- *Local mass of a smooth multiple.* If $`|f| \le c` on $`U \cap \Omega`, then the local mass of
+$`fT = T \circ (f \cdot)` on {lean}`U` is at most {lean}`c` times the local mass of {lean}`T` on
+{lean}`U`.
+-/
 theorem localMass_comp_smulLeftCLM_le (T : 𝓕) (hf : ContDiff ℝ n f)
     (hfc : ∀ x ∈ U ∩ Ω, ‖f x‖ₑ ≤ c) :
     localMass (T ∘ TestFunction.smulLeftCLM _ _ _ f) U ≤ c * localMass T U :=
@@ -98,7 +107,7 @@ theorem localMass_comp_smulLeftCLM_le (T : 𝓕) (hf : ContDiff ℝ n f)
     (fun ψ => (tsupport_smulLeftCLM_subset _ ψ).trans inter_subset_right)
     (fun ψ x => by simp [hf, eNorm_smul]) hfc
 
-/-- **Mass of a smooth multiple.** If `|f| ≤ c` on `Ω`, then `M(fT) ≤ c M(T)`. -/
+/-- *Mass of a smooth multiple.* If $`|f| \le c` on {lean}`Ω`, then $`M(fT) \le c M(T)`. -/
 theorem mass_comp_smulLeftCLM_le (T : 𝓕) (hf : ContDiff ℝ n f) (hfc : ∀ x ∈ Ω, ‖f x‖ₑ ≤ c) :
     mass (T ∘ TestFunction.smulLeftCLM _ _ _ f) ≤ c * mass T := by
   simpa using localMass_comp_smulLeftCLM_le (U := univ) T hf fun x hx => hfc x hx.2
@@ -120,8 +129,9 @@ variable [NormedSpace ℝ V] {𝓕 : Type*}
   [FunLike 𝓕 𝓓^{n}(Ω, E [⋀^Fin (k + 1)]→L[ℝ] F) V]
   [LinearMapClass 𝓕 ℝ 𝓓^{n}(Ω, E [⋀^Fin (k + 1)]→L[ℝ] F) V]
 
-/-- **Local mass of a contraction.** If `‖α‖ ≤ c` on `U ∩ Ω`, then the local mass of
-`T ⌞ α = T ∘ (α ∧ ·)` on `U` is at most `(k + 1) c` times the local mass of `T` on `U`. -/
+/-- *Local mass of a contraction.* If $`\|\alpha\| \le c` on $`U \cap \Omega`, then the local mass
+of $`T \llcorner \alpha = T \circ (\alpha \wedge \cdot)` on {lean}`U` is at most $`(k + 1) c` times
+the local mass of {lean}`T` on {lean}`U`. -/
 theorem localMass_comp_oneFormWedgeCLM_le (T : 𝓕) (hα : ContDiff ℝ n α)
     (hαc : ∀ x ∈ U ∩ Ω, ‖α x‖ₑ ≤ c) :
     localMass (T ∘ oneFormWedgeCLM (k := k) hα) U ≤ (k + 1) * c * localMass T U :=
@@ -129,7 +139,9 @@ theorem localMass_comp_oneFormWedgeCLM_le (T : 𝓕) (hα : ContDiff ℝ n α)
     (fun ω => (tsupport_oneFormWedgeCLM_subset hα ω).trans inter_subset_right)
     (enorm_oneFormWedgeCLM_apply_le hα) fun x hx => by gcongr; exact hαc x hx
 
-/-- **Mass of a contraction.** If `‖α‖ ≤ c` on `Ω`, then `M(T ⌞ α) ≤ (k + 1) c M(T)`. -/
+/-- *Mass of a contraction.* If $`\|\alpha\| \le c` on {lean}`Ω`, then
+$`M(T \llcorner \alpha) \le (k + 1) c M(T)`.
+-/
 theorem mass_comp_oneFormWedgeCLM_le (T : 𝓕) (hα : ContDiff ℝ n α)
     (hαc : ∀ x ∈ Ω, ‖α x‖ₑ ≤ c) :
     mass (T ∘ oneFormWedgeCLM (k := k) hα) ≤ (k + 1) * c * mass T := by
@@ -145,9 +157,10 @@ variable [MeasurableSpace E] [BorelSpace E] {𝓕 : Type*}
   [FunLike 𝓕 𝓓^{n}(Ω, E [⋀^Fin (k + 1)]→L[ℝ] F) ℝ]
   [LinearMapClass 𝓕 ℝ 𝓓^{n}(Ω, E [⋀^Fin (k + 1)]→L[ℝ] F) ℝ]
 
-/-- **Mass of a contraction against the mass measure.** For `T` of locally finite mass,
-`M(T ⌞ α) ≤ (k + 1) ∫ ‖α‖ d‖T‖`. Unlike `Distribution.mass_comp_oneFormWedgeCLM_le`, the size of
-`α` is weighted by the mass measure `‖T‖` instead of bounded by its supremum. -/
+/-- *Mass of a contraction against the mass measure.* For {lean}`T` of locally finite mass,
+$`M(T \llcorner \alpha) \le (k + 1) \int \|\alpha\| \, d\|T\|`. Unlike
+{name}`Distribution.mass_comp_oneFormWedgeCLM_le`, the size of {lean}`α` is weighted by the mass
+measure $`\|T\|` instead of bounded by its supremum. -/
 theorem mass_comp_oneFormWedgeCLM_le_lintegral {T : 𝓕} (hT : HasLocallyFiniteMass T)
     (hα : ContDiff ℝ n α) :
     mass (T ∘ oneFormWedgeCLM (k := k) hα) ≤ (k + 1) * ∫⁻ x, ‖α x‖ₑ ∂massMeasure T := by
@@ -169,9 +182,10 @@ variable [NormedSpace ℝ V] (T : 𝓓(Ω, E [⋀^Fin (k + 1)]→L[ℝ] F) →L[
 
 include hf
 
-/-- **Local mass of the boundary of a smooth multiple.** If `|f| ≤ c` and `‖df‖ ≤ c'` on
-`U ∩ Ω`, then the local mass of `∂(fT)` on `U` is at most
-`c * localMass (∂T) U + (k + 1) c' * localMass T U`. -/
+/-- *Local mass of the boundary of a smooth multiple.* If $`|f| \le c` and $`\|df\| \le c'` on
+$`U \cap \Omega`, then the local mass of $`\partial(fT)` on {lean}`U` is at most
+$`c \cdot \operatorname{localMass}(\partial T, U) + (k + 1)(c') \cdot \operatorname{localMass}(T, U)`.
+-/
 theorem localMass_comp_smulLeftCLM_comp_extDerivCLM_le (hfc : ∀ x ∈ U ∩ Ω, ‖f x‖ₑ ≤ c)
     (hdfc : ∀ x ∈ U ∩ Ω, ‖fderiv ℝ f x‖ₑ ≤ c') :
     localMass ((T ∘L TestFunction.smulLeftCLM _ _ _ f) ∘L extDerivCLM) U ≤
@@ -181,8 +195,8 @@ theorem localMass_comp_smulLeftCLM_comp_extDerivCLM_le (hfc : ∀ x ∈ U ∩ Ω
   · exact localMass_comp_smulLeftCLM_le (T ∘L extDerivCLM) hf hfc
   · exact localMass_comp_oneFormWedgeCLM_le T _ hdfc
 
-/-- **Mass of the boundary of a smooth multiple.** If `|f| ≤ c` and `‖df‖ ≤ c'` on `Ω`, then
-`M(∂(fT)) ≤ c M(∂T) + (k + 1) c' M(T)`. -/
+/-- *Mass of the boundary of a smooth multiple.* If $`|f| \le c` and $`\|df\| \le c'` on {lean}`Ω`,
+then $`M(\partial(fT)) \le c M(\partial T) + (k + 1) c' M(T)`. -/
 theorem mass_comp_smulLeftCLM_comp_extDerivCLM_le (hfc : ∀ x ∈ Ω, ‖f x‖ₑ ≤ c)
     (hdfc : ∀ x ∈ Ω, ‖fderiv ℝ f x‖ₑ ≤ c') :
     mass ((T ∘L TestFunction.smulLeftCLM _ _ _ f) ∘L extDerivCLM) ≤
@@ -191,8 +205,8 @@ theorem mass_comp_smulLeftCLM_comp_extDerivCLM_le (hfc : ∀ x ∈ Ω, ‖f x‖
     (fun x hx => hfc x hx.2) fun x hx => hdfc x hx.2
 
 variable {T} in
-/-- If a current `T` and its boundary `∂T` have locally finite mass, then so does the boundary
-`∂(fT)` of any smooth multiple of `T`. -/
+/-- If a current {lean}`T` and its boundary $`\partial T` have locally finite mass, then so does the
+boundary $`\partial(fT)` of any smooth multiple of {lean}`T`. -/
 theorem HasLocallyFiniteMass.comp_smulLeftCLM_comp_extDerivCLM (hT : HasLocallyFiniteMass T)
     (hdT : HasLocallyFiniteMass (T ∘L extDerivCLM)) :
     HasLocallyFiniteMass ((T ∘L TestFunction.smulLeftCLM _ _ _ f) ∘L extDerivCLM) := by
@@ -205,11 +219,12 @@ section Support
 
 variable {T : 𝓓(Ω, E [⋀^Fin (k + 1)]→L[ℝ] F) →L[ℝ] ℝ}
 
-/-- **The contraction with the differential of a function vanishing on the support.** If a
-current `T` and its boundary `∂T` have locally finite mass and the smooth function `f` vanishes on
-the support of `T` in `Ω`, then `T ⌞ df = 0`. Indeed `fT = 0` and `f ∂T = 0`, since a current of
-locally finite mass only sees the values of a test form on its support, so the Leibniz rule
-`∂(fT) = f ∂T - T ⌞ df` leaves `T ⌞ df = 0`. -/
+/-- *The contraction with the differential of a function vanishing on the support.* If a current
+{lean}`T` and its boundary $`\partial T` have locally finite mass and the smooth function {lean}`f`
+vanishes on the support of {lean}`T` in {lean}`Ω`, then $`T \llcorner df = 0`. Indeed $`fT = 0` and
+$`f \partial T = 0`, since a current of locally finite mass only sees the values of a test form on
+its support, so the Leibniz rule $`\partial(fT) = f \partial T - T \llcorner df` leaves
+$`T \llcorner df = 0`. -/
 theorem HasLocallyFiniteMass.comp_oneFormWedgeCLM_eq_zero (hT : HasLocallyFiniteMass T)
     (hdT : HasLocallyFiniteMass (T ∘L extDerivCLM)) (hf : ContDiff ℝ (⊤ : ℕ∞) f)
     (hf0 : EqOn f 0 ((Ω : Set E) ∩ dsupport T)) :
@@ -231,11 +246,12 @@ theorem HasLocallyFiniteMass.comp_oneFormWedgeCLM_eq_zero (hT : HasLocallyFinite
   rw [hfT, hfdT, ContinuousLinearMap.zero_comp, zero_sub, eq_comm, neg_eq_zero] at h
   exact h
 
-/-- **Normal currents in a hyperplane are tangent to it.** Let `T` be a current such that `T` and
-`∂T` have locally finite mass, supported in `Ω` in the affine hyperplane `{l = c}`. Then `T` does
-not change when its test forms are pulled back by the linear map `P = id - l ⊗ e`, for any vector
-`e`. When `l e = 1`, `P` is the projection onto `ker l` along `e`, so `T` only sees the restriction
-of test forms to the directions of the hyperplane. -/
+/-- *Normal currents in a hyperplane are tangent to it.* Let {lean}`T` be a current such that
+{lean}`T` and $`\partial T` have locally finite mass, supported in {lean}`Ω` in the affine
+hyperplane $`\{l = c\}`. Then {lean}`T` does not change when its test forms are pulled back by the
+linear map $`P = id - l \otimes e`, for any vector {lean}`e`. When {lean}`l e = 1`, $`P` is the
+projection onto $`\ker l` along {lean}`e`, so {lean}`T` only sees the restriction of test forms to
+the directions of the hyperplane. -/
 theorem HasLocallyFiniteMass.map_postcompCLM_compContinuousLinearMapCLM_id_sub_smulRight
     (hT : HasLocallyFiniteMass T) (hdT : HasLocallyFiniteMass (T ∘L extDerivCLM))
     {l : StrongDual ℝ E} {c : ℝ} (hTl : (Ω : Set E) ∩ dsupport T ⊆ {x | l x = c}) (e : E)

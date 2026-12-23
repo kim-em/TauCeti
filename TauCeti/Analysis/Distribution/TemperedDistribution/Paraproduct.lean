@@ -14,13 +14,15 @@ import TauCeti.MeasureTheory.Function.Holder
 import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Function.Lp.WeightedApproximateIdentity
 
+set_option doc.verso true
+
 /-!
 # Bony's decomposition of a product of bounded functions
 
 Let `Δₖ` be the inhomogeneous Littlewood–Paley blocks built from a bump function `φ`
 (`littlewoodPaleyBlock`) and `Sⱼ = ∑_{k < j} Δₖ` the low-frequency
 truncations (`littlewoodPaleyLowPass`). For bounded functions `f` and `g`,
-**Bony's decomposition** splits the product into two paraproducts and a resonant term,
+*Bony's decomposition* splits the product into two paraproducts and a resonant term,
 
 `f g = T_f g + T_g f + R(f, g)`, where `T_f g = ∑ⱼ S_{j-1} f · Δⱼ g`,
 `T_g f = ∑ₖ Δₖ f · S_{k-1} g` and `R(f, g) = ∑_{|j - k| ≤ 1} Δₖ f · Δⱼ g`.
@@ -31,7 +33,7 @@ level of the dyadic partial sums:
 
 * `TemperedDistribution.tendsto_toTemperedDistribution_smul_of_littlewoodPaleyLowPass_eq`: the
   products `Sⱼ f · Sⱼ g` of the low-frequency truncations of `f, g ∈ L^∞` converge to `f g` in the
-  tempered distributions. The truncations converge to `f` and `g` only weakly-* in `L^∞`, which
+  tempered distributions. The truncations converge to `f` and `g` only weakly-\* in `L^∞`, which
   alone does not pass to products. But `S_{j+1}` is the average against the dilates
   `2^{jn} 𝓕⁻ φ (2^j ·)` of the Schwartz kernel `𝓕⁻ φ`, whose integral is `φ 0 = 1`
   (`ae_eq_integral_of_littlewoodPaleyLowPass_succ_eq`). So `S_{j+1} f → f`
@@ -42,7 +44,7 @@ level of the dyadic partial sums:
   `Sⱼ f · Sⱼ g - f g = (Sⱼ f - f) · Sⱼ g + f · (Sⱼ g - g)` and pairing with a Schwartz function
   gives the convergence.
 * `TemperedDistribution.tendsto_toTemperedDistribution_paraproduct_add_paraproduct_add_resonant`:
-  **Bony's decomposition**. Since `S_N f · S_N g = ∑_{k, j < N} Δₖ f · Δⱼ g`, sorting the pairs
+  *Bony's decomposition*. Since `S_N f · S_N g = ∑_{k, j < N} Δₖ f · Δⱼ g`, sorting the pairs
   `(k, j)` into the three classes writes `S_N f · S_N g` as the sum of the partial sums of
   `T_f g`, `T_g f` and `R(f, g)` up to `N`, and this sum converges to `f g`.
 
@@ -77,9 +79,9 @@ namespace TemperedDistribution
 
 variable (φ : ContDiffBump (0 : E))
 
-/-- `S_{j+1}` averages against the dilates of `𝓕⁻ φ` by `2^{-j} → 0`, so it converges to the
-identity in `L¹` against the weight `ψ`: if `u ∈ L^∞` and `Sⱼ u = cⱼ ∈ L^∞`, then
-`∫ |ψ| ‖c_{j+1} - u‖ → 0`. -/
+/-- $`S_{j+1}` averages against the dilates of $`\mathcal{F}^- \varphi` by $`2^{-j} \to 0`, so it
+converges to the identity in $`L^1` against the weight {lean}`ψ`: if $`u \in L^{\infty}` and
+$`S_j u = c_j \in L^{\infty}`, then $`\int |\psi| \, \|c_{j+1} - u\| \to 0`. -/
 private theorem tendsto_lintegral_eNorm_mul_eNorm_sub_of_littlewoodPaleyLowPass_eq (ψ : 𝓢(E, ℂ))
     (u : Lp F ∞ (volume : Measure E)) {c : ℕ → Lp F ∞ (volume : Measure E)}
     (hc : ∀ j, littlewoodPaleyLowPass F φ j (u : 𝓢'(E, F)) = c j) :
@@ -94,9 +96,10 @@ private theorem tendsto_lintegral_eNorm_mul_eNorm_sub_of_littlewoodPaleyLowPass_
   dsimp only [Function.comp_apply] at hx ⊢
   rw [hx]
 
-/-- **The products of the low-frequency truncations converge to the product.** Let `f, g ∈ L^∞`,
-and let `aⱼ, bⱼ ∈ L^∞` be their low-frequency truncations, `Sⱼ f = aⱼ` and `Sⱼ g = bⱼ`. Then
-`aⱼ · bⱼ → f · g` in the tempered distributions. -/
+/-- *The products of the low-frequency truncations converge to the product.* Let
+$`f, g \in L^{\infty}`, and let $`a_j, b_j \in L^{\infty}` be their low-frequency truncations,
+$`S_j f = a_j` and $`S_j g = b_j`. Then $`a_j \cdot b_j \to f \cdot g` in the tempered
+distributions. -/
 theorem tendsto_toTemperedDistribution_smul_of_littlewoodPaleyLowPass_eq
     (f : Lp ℂ ∞ (volume : Measure E)) (g : Lp F ∞ (volume : Measure E))
     {a : ℕ → Lp ℂ ∞ (volume : Measure E)} {b : ℕ → Lp F ∞ (volume : Measure E)}
@@ -126,12 +129,14 @@ theorem tendsto_toTemperedDistribution_smul_of_littlewoodPaleyLowPass_eq
   gcongr
   exact hbC _
 
-/-- **Bony's decomposition of a product of bounded functions.** Let `f, g ∈ L^∞`, and let
-`xₖ, yⱼ ∈ L^∞` be their Littlewood–Paley blocks, `Δₖ f = xₖ` and `Δⱼ g = yⱼ`. Then the partial
-sums up to `N` of the paraproduct `T_f g = ∑ⱼ S_{j-1} f · Δⱼ g`, of the paraproduct
-`T_g f = ∑ₖ Δₖ f · S_{k-1} g` and of the resonant term `R(f, g) = ∑_{|j - k| ≤ 1} Δₖ f · Δⱼ g`
-add up to a sequence converging to `f · g` in the tempered distributions. Here
-`S_{j-1} f = ∑_{k < j - 1} xₖ`, with natural subtraction, so that `S_{j-1} = 0` for `j ≤ 1`. -/
+/-- *Bony's decomposition of a product of bounded functions.* Let $`f, g \in L^{\infty}`, and let
+$`x_k, y_j \in L^{\infty}` be their Littlewood–Paley blocks, $`\Delta_k f = x_k` and
+$`\Delta_j g = y_j`. Then the partial sums up to $`N` of the paraproduct
+$`T_f g = \sum_j S_{j-1} f \cdot \Delta_j g`, of the paraproduct
+$`T_g f = \sum_k \Delta_k f \cdot S_{k-1} g` and of the resonant term
+$`R(f, g) = \sum_{|j - k| \le 1} \Delta_k f \cdot \Delta_j g` add up to a sequence converging to
+$`f \cdot g` in the tempered distributions. Here $`S_{j-1} f = \sum_{k < j - 1} x_k`, with natural
+subtraction, so that $`S_{j-1} = 0` for $`j \le 1`. -/
 theorem tendsto_toTemperedDistribution_paraproduct_add_paraproduct_add_resonant
     (f : Lp ℂ ∞ (volume : Measure E)) (g : Lp F ∞ (volume : Measure E))
     {x : ℕ → Lp ℂ ∞ (volume : Measure E)} {y : ℕ → Lp F ∞ (volume : Measure E)}

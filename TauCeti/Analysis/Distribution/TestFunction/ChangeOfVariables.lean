@@ -14,57 +14,69 @@ import TauCeti.Analysis.Calculus.FDeriv.Equiv
 import TauCeti.Analysis.Distribution.TestFunction.LineDeriv
 import TauCeti.Analysis.Distribution.TestFunction.PartitionOfUnity
 import TauCeti.Topology.Algebra.Module.Determinant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pushforward of test densities along a change of variables
 
-Let `e` be a smooth open partial homeomorphism of a finite-dimensional real normed space `E` whose
-inverse is smooth as well, so `e` is a diffeomorphism from its source onto its target. Let `U` be an
-open subset of the source and `Ω` an open set containing `e '' U`. A test function `φ` on `U`,
-read as a density, pushes forward along `e` to the test function on `Ω`
+Let $`e` be a smooth open partial homeomorphism of a finite-dimensional real normed space $`E` whose
+inverse is smooth as well, so $`e` is a diffeomorphism from its source onto its target. Let $`U` be
+an open subset of the source and $`\Omega` an open set containing $`e '' U`. A test function
+$`\varphi` on $`U`, read as a density, pushes forward along $`e` to the test function on $`\Omega`
 
-`(e_* φ) y = |det D e⁻¹ (y)| φ (e⁻¹ y)` for `y` in the target of `e`, and `0` elsewhere.
+$`(e_* \varphi)(y) = |\det D e^{-1}(y)| \, \varphi(e^{-1}(y))` for $`y` in the target of $`e`, and
+$`0` elsewhere.
 
-The factor `|det D e⁻¹|` is the Jacobian of the change of variables `x = e⁻¹ y`, so integrating
-against `e_* φ` is integrating against `φ` after composing with `e`:
-`∫ (e_* φ) f = ∫ φ (f ∘ e)` for every additive Haar measure
-(`TestFunction.integral_pushforwardCLM_smul`). The pushforward is continuous for the LF topology of
-test functions. Its transpose pulls distributions back along `e`, see
-`TauCeti.Analysis.Distribution.ChangeOfVariables`.
+The factor $`|\det D e^{-1}|` is the Jacobian of the change of variables $`x = e^{-1} y`, so
+integrating against $`e_* \varphi` is integrating against $`\varphi` after composing with $`e`:
+$`\int (e_* \varphi) f = \int \varphi \, (f \circ e)` for every additive Haar measure
+({forward}`TestFunction.integral_pushforwardCLM_smul`). The pushforward is continuous for the LF
+topology of test functions. Its transpose pulls distributions back along $`e`, see
+{module -checked}`TauCeti.Analysis.Distribution.ChangeOfVariables`.
 
-The pushforward is the nonlinear analogue of `ContinuousLinearEquiv.transportTestFunction`, which
-carries no Jacobian factor, and the compactly supported analogue of `SchwartzMap.pushforwardCLM`.
-Continuity is proved by reducing to `TestFunction.cutoffCompCLM`: on test functions supported in
-a fixed compact set `K ⊆ U`, the Jacobian may be replaced by a test function on the target that
-agrees with it on `e '' K`.
+The pushforward is the nonlinear analogue of {name}`ContinuousLinearEquiv.transportTestFunction`,
+which carries no Jacobian factor, and the compactly supported analogue of
+{name (scope := "TauCeti.Analysis.Distribution.SchwartzSpace.ChangeOfVariables")}`SchwartzMap.pushforwardCLM`.
+Continuity is proved by reducing to {name}`TestFunction.cutoffCompCLM`: on test functions supported
+in a fixed compact set $`K \subseteq U`, the Jacobian may be replaced by a test function on the
+target that agrees with it on $`e '' K`.
 
 ## Main declarations
 
-* `TestFunction.pushforwardCLM`: the pushforward `φ ↦ e_* φ`, as a continuous linear map
-  `𝓓(U, F) →L[ℝ] 𝓓(Ω, F)`.
-* `TestFunction.pushforwardCLM_apply_of_mem`, `TestFunction.pushforwardCLM_apply_of_notMem`: its
-  values on and off the target of `e`; `TestFunction.pushforwardCLM_apply_of_mem_source`: its value
-  `|det D e (x)|⁻¹ φ x` at `e x`.
-* `TestFunction.tsupport_pushforwardCLM_subset`: `supp e_* φ ⊆ e '' supp φ`.
-* `TestFunction.integral_pushforwardCLM_smul`: the change of variables `∫ (e_* φ) f = ∫ φ (f ∘ e)`.
-* `TestFunction.pushforwardCLM_refl`: pushing forward along the identity is extension by zero.
-* `TestFunction.pushforwardCLM_trans`: pushing forward along `e₁.trans e₂` is pushing forward along
-  `e₁` and then along `e₂`.
-* `TestFunction.pushforwardCLM_pushforwardCLM_symm`,
-  `TestFunction.pushforwardCLM_symm_pushforwardCLM`: pushing forward along `e` and `e⁻¹` are
-  inverse to each other.
-* `TestFunction.postcompCLM_pushforwardCLM`, `TestFunction.monoCLM_pushforwardCLM`: the pushforward
-  commutes with postcomposition by a continuous linear map, for instance with real and imaginary
-  parts, and with extension by zero to larger open sets.
-* `TestFunction.pushforwardCLM_smulLeftCLMOfContDiffOn`: `e_* ((g ∘ e) φ) = g e_* φ` for `g`
-  smooth on `Ω`.
-* `TestFunction.pushforwardCLM_eq_smul_transportTestFunction`: along a continuous linear
-  automorphism `L`, the pushforward is `|det L|⁻¹` times
-  `ContinuousLinearEquiv.transportTestFunction`.
+* {forward}`TestFunction.pushforwardCLM`: the pushforward $`\varphi \mapsto e_* \varphi`, as a
+  continuous linear map from $`\mathcal{D}(U, F)` to $`\mathcal{D}(\Omega, F)`, continuous and
+  $`\mathbb{R}`-linear.
+* {forward}`TestFunction.pushforwardCLM_apply_of_mem`,
+  {forward}`TestFunction.pushforwardCLM_apply_of_notMem`: its values on and off the target of $`e`;
+  {forward}`TestFunction.pushforwardCLM_apply_of_mem_source`: its value
+  $`|\det D e(x)|^{-1} \varphi(x)` at $`e(x)`.
+* {forward}`TestFunction.tsupport_pushforwardCLM_subset`:
+  $`\operatorname{supp} e_* \varphi \subseteq e '' \operatorname{supp} \varphi`.
+* {forward}`TestFunction.integral_pushforwardCLM_smul`: the change of variables
+  $`\int (e_* \varphi) f = \int \varphi \, (f \circ e)`.
+* {forward}`TestFunction.pushforwardCLM_refl`: pushing forward along the identity is extension by
+  zero.
+* {forward}`TestFunction.pushforwardCLM_trans`: pushing forward along
+  {name}`OpenPartialHomeomorph.trans` of e₁ and e₂ is pushing forward along $`e_1` and then along
+  $`e_2`.
+* {forward}`TestFunction.pushforwardCLM_pushforwardCLM_symm`,
+  {forward}`TestFunction.pushforwardCLM_symm_pushforwardCLM`: pushing forward along $`e` and
+  $`e^{-1}` are inverse to each other.
+* {forward}`TestFunction.postcompCLM_pushforwardCLM`,
+  {forward}`TestFunction.monoCLM_pushforwardCLM`: the pushforward commutes with postcomposition by a
+  continuous linear map, for instance with real and imaginary parts, and with extension by zero to
+  larger open sets.
+* {forward}`TestFunction.pushforwardCLM_smulLeftCLMOfContDiffOn`:
+  $`e_*((g \circ e) \varphi) = g \, e_* \varphi` for $`g` smooth on $`\Omega`.
+* {forward}`TestFunction.pushforwardCLM_eq_smul_transportTestFunction`: along a continuous linear
+  automorphism $`L`, the pushforward is $`|\det L|^{-1}` times
+  {name}`ContinuousLinearEquiv.transportTestFunction`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, §6.1.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, §6.1.
 -/
 
 public section
@@ -84,8 +96,8 @@ section Jacobian
 variable (he : ContDiffOn ℝ (⊤ : ℕ∞) e e.source) (he' : ContDiffOn ℝ (⊤ : ℕ∞) e.symm e.target)
 include he he'
 
-/-- On a compact set `K` mapped by `e` into `Ω`, the Jacobian agrees with a test function on the
-part of `Ω` inside the target of `e`. -/
+/-- On a compact set {lean}`K` mapped by {lean}`e` into {lean}`Ω`, the Jacobian agrees with a test
+function on the part of {lean}`Ω` inside the target of {lean}`e`. -/
 private theorem exists_eqOn_abs_det_fderiv_symm [FiniteDimensional ℝ E] {K : Set E}
     (hK : IsCompact K) (hKs : K ⊆ e.source) (hKΩ : MapsTo e K Ω) :
     ∃ ρ : 𝓓(⟨e.target, e.open_target⟩ ⊓ Ω, ℝ),
@@ -106,12 +118,12 @@ end Jacobian
 
 variable [FiniteDimensional ℝ E]
 
-/-- The pointwise pushforward of a density `φ` along `e`. -/
+/-- The pointwise pushforward of a density {lean}`φ` along {lean}`e`. -/
 private def pushforwardFun (e : OpenPartialHomeomorph E E) (φ : E → F) : E → F :=
   e.target.indicator fun y ↦ |(fderiv ℝ e.symm y).det| • φ (e.symm y)
 
-/-- The pushforward of test functions supported in a compact set `K`, through a test function `ρ`
-agreeing with the Jacobian on `e '' K`. -/
+/-- The pushforward of test functions supported in a compact set $`K`, through a test function
+{lean}`ρ` agreeing with the Jacobian on $`e '' K`. -/
 private def pushforwardOfCompact (he' : ContDiffOn ℝ (⊤ : ℕ∞) e.symm e.target)
     (ρ : 𝓓(⟨e.target, e.open_target⟩ ⊓ Ω, ℝ)) : 𝓓(U, F) →L[ℝ] 𝓓(Ω, F) :=
   monoCLM ℝ ∘L cutoffCompCLM ρ e.symm (he'.mono fun _ hy ↦ hy.1)
@@ -135,7 +147,7 @@ private theorem coe_pushforwardOfCompact (he' : ContDiffOn ℝ (⊤ : ℕ∞) e.
   · rw [indicator_of_notMem hy, image_eq_zero_of_notMem_tsupport fun h ↦ hy
       ((ρ.tsupport_subset h).1), zero_smul]
 
-/-- A test function on the target agreeing with the Jacobian on `e '' K`. -/
+/-- A test function on the target agreeing with the Jacobian on $`e '' K`. -/
 private def jacobianCutoff (he : ContDiffOn ℝ (⊤ : ℕ∞) e e.source)
     (he' : ContDiffOn ℝ (⊤ : ℕ∞) e.symm e.target) (hU : (U : Set E) ⊆ e.source)
     (hUΩ : MapsTo e U Ω) {K : Set E} (hK : IsCompact K) (hKU : K ⊆ U) :
@@ -150,12 +162,13 @@ private theorem coe_pushforwardOfCompact_jacobianCutoff
   coe_pushforwardOfCompact he' (exists_eqOn_abs_det_fderiv_symm he he' hK (hKU.trans hU)
     (hUΩ.mono_left hKU)).choose_spec hφ
 
-/-- The **pushforward of test densities along a change of variables** `e`, a smooth open partial
-homeomorphism with smooth inverse, from an open subset `U` of its source to an open set `Ω`
-containing `e '' U`: `(e_* φ) y = |det D e⁻¹ (y)| φ (e⁻¹ y)` on the target of `e` and `0` off it
-(`TestFunction.pushforwardCLM_apply_of_mem`, `TestFunction.pushforwardCLM_apply_of_notMem`).
-Integrating against `e_* φ` is integrating against `φ` after composing with `e`
-(`TestFunction.integral_pushforwardCLM_smul`). -/
+/-- The *pushforward of test densities along a change of variables* {lean}`e`, a smooth open partial
+homeomorphism with smooth inverse, from an open subset {lean}`U` of its source to an open set
+{lean}`Ω` containing $`e '' U`: $`(e_* \varphi)(y) = |\det D e^{-1}(y)| \, \varphi(e^{-1}(y))` on
+the target of {lean}`e` and $`0` off it ({forward}`TestFunction.pushforwardCLM_apply_of_mem`,
+{forward}`TestFunction.pushforwardCLM_apply_of_notMem`). Integrating against $`e_* \varphi` is
+integrating against $`\varphi` after composing with {lean}`e`
+({forward}`TestFunction.integral_pushforwardCLM_smul`). -/
 def pushforwardCLM (e : OpenPartialHomeomorph E E) (he : ContDiffOn ℝ (⊤ : ℕ∞) e e.source)
     (he' : ContDiffOn ℝ (⊤ : ℕ∞) e.symm e.target) (hU : (U : Set E) ⊆ e.source)
     (hUΩ : MapsTo e U Ω) : 𝓓(U, F) →L[ℝ] 𝓓(Ω, F) :=
@@ -189,31 +202,34 @@ def pushforwardCLM (e : OpenPartialHomeomorph E E) (he : ContDiffOn ℝ (⊤ : �
 variable {he : ContDiffOn ℝ (⊤ : ℕ∞) e e.source} {he' : ContDiffOn ℝ (⊤ : ℕ∞) e.symm e.target}
   {hU : (U : Set E) ⊆ e.source} {hUΩ : MapsTo e U Ω}
 
-/-- The pushforward is `y ↦ |det D e⁻¹ (y)| φ (e⁻¹ y)` on the target of `e`, extended by zero. -/
+/-- The pushforward is $`y \mapsto |\det D e^{-1}(y)| \, \varphi(e^{-1}(y))` on the target of
+{lean}`e`, extended by zero.
+-/
 theorem coe_pushforwardCLM (φ : 𝓓(U, F)) :
     ⇑(pushforwardCLM e he he' hU hUΩ φ) =
       e.target.indicator fun y ↦ |(fderiv ℝ e.symm y).det| • φ (e.symm y) :=
   coe_pushforwardOfCompact_jacobianCutoff he he' hU hUΩ _ _ subset_rfl
 
-/-- On the target of `e`, the pushforward is `|det D e⁻¹ (y)| φ (e⁻¹ y)`. -/
+/-- On the target of {lean}`e`, the pushforward is $`|\det D e^{-1} (y)| \varphi (e^{-1} y)`. -/
 @[simp]
 theorem pushforwardCLM_apply_of_mem (φ : 𝓓(U, F)) {y : E} (hy : y ∈ e.target) :
     pushforwardCLM e he he' hU hUΩ φ y = |(fderiv ℝ e.symm y).det| • φ (e.symm y) := by
   rw [coe_pushforwardCLM, indicator_of_mem hy]
 
-/-- Off the target of `e`, the pushforward vanishes. -/
+/-- Off the target of {lean}`e`, the pushforward vanishes. -/
 @[simp]
 theorem pushforwardCLM_apply_of_notMem (φ : 𝓓(U, F)) {y : E} (hy : y ∉ e.target) :
     pushforwardCLM e he he' hU hUΩ φ y = 0 := by
   rw [coe_pushforwardCLM, indicator_of_notMem hy]
 
-/-- At the image of a point `x` of the source, the pushforward is `|det D e (x)|⁻¹ φ x`. -/
+/-- At the image of a point {lean}`x` of the source, the pushforward is
+$`|\det D e(x)|^{-1} \varphi(x)`. -/
 theorem pushforwardCLM_apply_of_mem_source (φ : 𝓓(U, F)) {x : E} (hx : x ∈ e.source) :
     pushforwardCLM e he he' hU hUΩ φ (e x) = |(fderiv ℝ e x).det|⁻¹ • φ x := by
   rw [pushforwardCLM_apply_of_mem φ (e.map_source hx), e.left_inv hx,
     e.det_fderiv_symm_apply_of_contDiffOn he he' (by simp) hx, abs_inv]
 
-/-- The support of the pushforward of `φ` lies in the image of the support of `φ`. -/
+/-- The support of the pushforward of {lean}`φ` lies in the image of the support of {lean}`φ`. -/
 theorem tsupport_pushforwardCLM_subset (φ : 𝓓(U, F)) :
     tsupport (pushforwardCLM e he he' hU hUΩ φ) ⊆ e '' tsupport φ := by
   have hK : IsCompact (e '' tsupport φ) :=
@@ -233,8 +249,8 @@ theorem postcompCLM_pushforwardCLM {G : Type*} [NormedAddCommGroup G] [NormedSpa
   ext y
   by_cases hy : y ∈ e.target <;> simp [hy]
 
-/-- The pushforward intertwines multiplication by `g ∘ e` with multiplication by `g`, for `g`
-smooth on `Ω`: `e_* ((g ∘ e) φ) = g e_* φ`. -/
+/-- The pushforward intertwines multiplication by $`g \circ e` with multiplication by {lean}`g`, for
+{lean}`g` smooth on {lean}`Ω`: $`e_*((g \circ e) \varphi) = g \, e_* \varphi`. -/
 theorem pushforwardCLM_smulLeftCLMOfContDiffOn {g : E → ℝ} (hg : ContDiffOn ℝ (⊤ : ℕ∞) g Ω)
     (φ : 𝓓(U, F)) :
     pushforwardCLM e he he' hU hUΩ (smulLeftCLMOfContDiffOn (hg.comp (he.mono hU) hUΩ) φ) =
@@ -245,10 +261,10 @@ theorem pushforwardCLM_smulLeftCLMOfContDiffOn {g : E → ℝ} (hg : ContDiffOn 
       Function.comp_apply, e.right_inv hy, smul_comm |(fderiv ℝ e.symm y).det| (g y)]
   · simp [hy]
 
-/-- **Change of variables against a pushed forward density**: for every additive Haar measure,
-`∫ (e_* φ) f = ∫ φ (f ∘ e)`, for a test function `φ` with values in a normed field `𝕜` that is a
-normed `ℝ`-algebra, such as `ℝ` or `ℂ`, acting on the values of `f`. No integrability of `f` is
-needed. -/
+/-- *Change of variables against a pushed forward density*: for every additive Haar measure,
+$`\int (e_* \varphi) f = \int \varphi \, (f \circ e)`, for a test function {lean}`φ` with values in
+a normed field {lean}`𝕜` that is a normed $`\mathbb{R}`-algebra, such as $`\mathbb{R}` or
+$`\mathbb{C}`, acting on the values of {lean}`f`. No integrability of {lean}`f` is needed. -/
 theorem integral_pushforwardCLM_smul [MeasurableSpace E] [BorelSpace E] (μ : Measure E)
     [μ.IsAddHaarMeasure] {𝕜 G : Type*} [NormedField 𝕜] [NormedAlgebra ℝ 𝕜] [NormedAddCommGroup G]
     [NormedSpace ℝ G] [NormedSpace 𝕜 G] [IsScalarTower ℝ 𝕜 G] (φ : 𝓓(U, 𝕜)) (f : E → G) :
@@ -269,7 +285,8 @@ theorem integral_pushforwardCLM_smul [MeasurableSpace E] [BorelSpace E] (μ : Me
   refine setIntegral_congr_fun e.open_target.measurableSet fun y hy ↦ ?_
   rw [pushforwardCLM_apply_of_mem φ hy, e.right_inv hy, smul_assoc]
 
-/-- Pushing forward along `e⁻¹` and then along `e` gives back the original test function. -/
+/-- Pushing forward along $`e^{-1}` and then along {lean}`e` gives back the original test function.
+-/
 @[simp]
 theorem pushforwardCLM_pushforwardCLM_symm {he₁ : ContDiffOn ℝ (⊤ : ℕ∞) e.symm e.symm.source}
     {he₁' : ContDiffOn ℝ (⊤ : ℕ∞) e.symm.symm e.symm.target} {hV : (V : Set E) ⊆ e.symm.source}
@@ -285,7 +302,8 @@ theorem pushforwardCLM_pushforwardCLM_symm {he₁ : ContDiffOn ℝ (⊤ : ℕ∞
       image_eq_zero_of_notMem_tsupport fun h : y ∈ tsupport φ ↦
         hy (by simpa using hV (φ.tsupport_subset h))]
 
-/-- Pushing forward along `e` and then along `e⁻¹` gives back the original test function. -/
+/-- Pushing forward along {lean}`e` and then along $`e^{-1}` gives back the original test function.
+-/
 @[simp]
 theorem pushforwardCLM_symm_pushforwardCLM {he₁ : ContDiffOn ℝ (⊤ : ℕ∞) e.symm e.symm.source}
     {he₁' : ContDiffOn ℝ (⊤ : ℕ∞) e.symm.symm e.symm.target} {hV : (V : Set E) ⊆ e.symm.source}
@@ -314,8 +332,9 @@ theorem pushforwardCLM_refl
   rw [pushforwardCLM_apply_of_mem φ (mem_univ y)]
   simp [hUΩ']
 
-/-- **Functoriality**: pushing forward along the composite `e₁.trans e₂`, whose Jacobian is the
-product of the Jacobians by the chain rule, is pushing forward along `e₁` and then along `e₂`. -/
+/-- *Functoriality*: pushing forward along the composite {lean}`e₁.trans e₂`, whose Jacobian is the
+product of the Jacobians by the chain rule, is pushing forward along {lean}`e₁` and then along
+{lean}`e₂`. -/
 theorem pushforwardCLM_trans {e₁ e₂ : OpenPartialHomeomorph E E}
     {he₁ : ContDiffOn ℝ (⊤ : ℕ∞) e₁ e₁.source} {he₁' : ContDiffOn ℝ (⊤ : ℕ∞) e₁.symm e₁.target}
     {he₂ : ContDiffOn ℝ (⊤ : ℕ∞) e₂ e₂.source} {he₂' : ContDiffOn ℝ (⊤ : ℕ∞) e₂.symm e₂.target}
@@ -360,8 +379,8 @@ theorem monoCLM_pushforwardCLM {U' Ω' : Opens E} (hU' : U' ≤ U) (hΩ' : Ω' �
   ext y
   simp only [monoCLM_apply, le_refl, hU', hΩ', and_self, ↓reduceIte, coe_pushforwardCLM]
 
-/-- Along a continuous linear automorphism `L`, the pushforward is `|det L|⁻¹` times the transport
-`φ ↦ φ ∘ L⁻¹`. -/
+/-- Along a continuous linear automorphism {lean}`L`, the pushforward is $`|\det L|^{-1}` times the
+transport $`\varphi \mapsto \varphi \circ L^{-1}`. -/
 theorem pushforwardCLM_eq_smul_transportTestFunction (L : E ≃L[ℝ] E)
     {hL : ContDiffOn ℝ (⊤ : ℕ∞) L.toHomeomorph.toOpenPartialHomeomorph
       L.toHomeomorph.toOpenPartialHomeomorph.source}

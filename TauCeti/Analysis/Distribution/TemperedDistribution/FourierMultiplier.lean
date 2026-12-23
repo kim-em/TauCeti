@@ -11,62 +11,68 @@ import TauCeti.Analysis.Distribution.SchwartzSpace.Basic
 import TauCeti.Analysis.Distribution.SchwartzSpace.Fourier
 import TauCeti.Analysis.Distribution.TemperateGrowth
 import TauCeti.Analysis.Distribution.TemperedDistribution.SmulLeft
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fourier multipliers on tempered distributions
 
-Mathlib's Fourier multiplier `TemperedDistribution.fourierMultiplierCLM F g` on tempered
-distributions conjugates multiplication by a temperate-growth symbol `g` with the Fourier
-transform. This file records that it is additive in the symbol, the tempered analogue of
-`SchwartzMap.fourierMultiplierCLM_add`.
+Mathlib's Fourier multiplier {name}`TemperedDistribution.fourierMultiplierCLM` (with target space
+$`F` and symbol $`g`) on tempered distributions conjugates multiplication by a temperate-growth
+symbol $`g` with the Fourier transform. This file records that it is additive in the symbol, the
+tempered analogue of {name}`SchwartzMap.fourierMultiplierCLM_add`.
 
-It also records how multipliers interact with frequency localization. A tempered distribution
-`u` is localized in frequency to the complement of a set `s` when its Fourier transform vanishes
-on `s` (`Distribution.IsVanishingOn (𝓕 u) s`). Every multiplier whose symbol vanishes on `s`
-produces such a distribution. A multiplier whose symbol equals one away from a closed subset of
-`s` fixes `u`, one whose symbol is supported in `s` annihilates `u`, and directional derivatives,
-which are the multipliers with symbols `2πi ⟪ξ, m⟫`, preserve the localization. This is how
-band-limited functions are reproduced by a multiplier with a smooth compactly supported symbol,
-the starting point of Bernstein's inequalities.
+It also records how multipliers interact with frequency localization. A tempered distribution $`u`
+is localized in frequency to the complement of a set $`s` when its Fourier transform vanishes on
+$`s` ($`\operatorname{IsVanishingOn}(\mathcal{F} u, s)`). Every multiplier whose symbol vanishes on
+$`s` produces such a distribution. A multiplier whose symbol equals one away from a closed subset of
+$`s` fixes $`u`, one whose symbol is supported in $`s` annihilates $`u`, and directional
+derivatives, which are the multipliers with symbols $`2\pi i \langle \xi, m \rangle`, preserve the
+localization. This is how band-limited functions are reproduced by a multiplier with a smooth
+compactly supported symbol, the starting point of Bernstein's inequalities.
 
-The multipliers are Mathlib's, defined for a normed target space `F`. The statements that
+The multipliers are Mathlib's, defined for a normed target space $`F`. The statements that
 derivatives and the Laplacian preserve the vanishing of the Fourier transform do not involve
-multipliers, and hold for tempered distributions with values in any topological vector space `F`
-over `ℂ`.
+multipliers, and hold for tempered distributions with values in any topological vector space $`F`
+over $`\mathbb{C}`.
 
 ## Main results
 
-* `TemperedDistribution.fourierMultiplierCLM_add`: Fourier multipliers are additive in the symbol.
-* `TemperedDistribution.fourierMultiplierCLM_apply_apply_transpose`: the transpose of a multiplier
-  is the multiplier on Schwartz functions with the reflected symbol, `(T_g u) f = u (T_{g(-·)} f)`.
-* `TemperedDistribution.fourierMultiplierCLM_apply_apply_of_even`: a multiplier with an even
-  symbol is the transpose of the multiplier on Schwartz functions, `(T_g u) f = u (T_g f)`.
-* `TemperedDistribution.fourierMultiplierCLM_two_pi_I_smul_inner`: the directional derivative `∂ₘ`
-  is the Fourier multiplier with symbol `2πi ⟪ξ, m⟫`.
-* `TemperedDistribution.fourierMultiplierCLM_two_pi_I_pow_mul_prod_inner`: the iterated directional
-  derivative `∂^{m}` along `m : Fin k → E` is the Fourier multiplier with the monomial symbol
-  `(2πi)ᵏ ∏ᵢ ⟪ξ, mᵢ⟫`.
-* `TemperedDistribution.hasTemperateGrowth_two_pi_I_pow_mul_prod_inner`: this monomial symbol has
-  temperate growth.
-* `TemperedDistribution.lineDerivOp_fourierMultiplierCLM`,
-  `TemperedDistribution.iteratedLineDerivOp_fourierMultiplierCLM`: directional derivatives and
-  their iterates commute with Fourier multipliers.
-* `TemperedDistribution.fourierMultiplierCLM_fourierInv_delta`: a Fourier multiplier with symbol
-  `g` acts on the plane wave `𝓕⁻ δ_ξ` as multiplication by `g(ξ)`.
-* `TemperedDistribution.fourierInv_delta_zero`: the inverse Fourier transform of `δ₀` is the
-  constant function `1` (`MeasureTheory.volume.toTemperedDistribution`).
-* `TemperedDistribution.fourierMultiplierCLM_eq_zero_of_not_hasTemperateGrowth`: the multiplier of
-  a symbol without temperate growth is the junk value `0`.
-* `TemperedDistribution.fourierMultiplierCLM_eq_self_of_isVanishingOn`: a multiplier whose symbol
-  is one outside the set where `𝓕 u` vanishes fixes `u`.
-* `TemperedDistribution.fourierMultiplierCLM_eq_zero_of_isVanishingOn`: a multiplier whose symbol
-  is supported in the set where `𝓕 u` vanishes annihilates `u`.
-* `TemperedDistribution.isVanishingOn_fourier_fourierMultiplierCLM`: the Fourier transform of a
-  multiplier vanishes wherever its symbol does.
-* `TemperedDistribution.isVanishingOn_fourier_lineDerivOp`,
-  `TemperedDistribution.isVanishingOn_fourier_iteratedLineDerivOp`,
-  `TemperedDistribution.isVanishingOn_fourier_laplacian`: derivatives and the Laplacian preserve
-  the vanishing of the Fourier transform.
+* {forward}`TemperedDistribution.fourierMultiplierCLM_add`: Fourier multipliers are additive in the
+  symbol.
+* {forward}`TemperedDistribution.fourierMultiplierCLM_apply_apply_transpose`: the transpose of a
+  multiplier is the multiplier on Schwartz functions with the reflected symbol,
+  $`(T_g u) f = u (T_{g(-\cdot)} f)`.
+* {forward}`TemperedDistribution.fourierMultiplierCLM_apply_apply_of_even`: a multiplier with an
+  even symbol is the transpose of the multiplier on Schwartz functions, $`(T_g u)(f) = u(T_g f)`.
+* {forward}`TemperedDistribution.fourierMultiplierCLM_two_pi_I_smul_inner`: the directional
+  derivative $`\partial_m` is the Fourier multiplier with symbol $`2\pi i \langle \xi, m \rangle`.
+* {forward}`TemperedDistribution.fourierMultiplierCLM_two_pi_I_pow_mul_prod_inner`: the iterated
+  directional derivative $`\partial^{m}` along $`m \colon \operatorname{Fin}(k) \to E` is the
+  Fourier multiplier with the monomial symbol $`(2\pi i)^k \prod_i \langle \xi, m_i \rangle`.
+* {forward}`TemperedDistribution.hasTemperateGrowth_two_pi_I_pow_mul_prod_inner`: this monomial
+  symbol has temperate growth.
+* {forward}`TemperedDistribution.lineDerivOp_fourierMultiplierCLM`,
+  {forward}`TemperedDistribution.iteratedLineDerivOp_fourierMultiplierCLM`: directional derivatives
+  and their iterates commute with Fourier multipliers.
+* {forward}`TemperedDistribution.fourierMultiplierCLM_fourierInv_delta`: a Fourier multiplier with
+  symbol $`g` acts on the plane wave $`\mathcal{F}^- \delta_{\xi}` as multiplication by $`g(\xi)`.
+* {forward}`TemperedDistribution.fourierInv_delta_zero`: the inverse Fourier transform of
+  $`\delta_0` is the constant function $`1` ({name}`MeasureTheory.Measure.toTemperedDistribution` of
+  {name}`MeasureTheory.volume`).
+* {forward}`TemperedDistribution.fourierMultiplierCLM_eq_zero_of_not_hasTemperateGrowth`: the
+  multiplier of a symbol without temperate growth is the junk value $`0`.
+* {forward}`TemperedDistribution.fourierMultiplierCLM_eq_self_of_isVanishingOn`: a multiplier whose
+  symbol is one outside the set where $`\mathcal{F} u` vanishes fixes $`u`.
+* {forward}`TemperedDistribution.fourierMultiplierCLM_eq_zero_of_isVanishingOn`: a multiplier whose
+  symbol is supported in the set where $`\mathcal{F} u` vanishes annihilates $`u`.
+* {forward}`TemperedDistribution.isVanishingOn_fourier_fourierMultiplierCLM`: the Fourier transform
+  of a multiplier vanishes wherever its symbol does.
+* {forward}`TemperedDistribution.isVanishingOn_fourier_lineDerivOp`,
+  {forward}`TemperedDistribution.isVanishingOn_fourier_iteratedLineDerivOp`,
+  {forward}`TemperedDistribution.isVanishingOn_fourier_laplacian`: derivatives and the Laplacian
+  preserve the vanishing of the Fourier transform.
 -/
 
 public section
@@ -84,8 +90,8 @@ section TVS
 variable [AddCommGroup F] [Module ℂ F] [TopologicalSpace F] [IsTopologicalAddGroup F]
   [ContinuousConstSMul ℂ F]
 
-/-- **Differentiation does not enlarge the spectrum.** If the Fourier transform of `u` vanishes on
-`s`, so does that of `∂_m u`. -/
+/-- *Differentiation does not enlarge the spectrum.* If the Fourier transform of {lean}`u` vanishes
+on {lean}`s`, so does that of $`\partial_m u`. -/
 theorem isVanishingOn_fourier_lineDerivOp {u : 𝓢'(E, F)} {s : Set E}
     (hu : IsVanishingOn (𝓕 u : 𝓢'(E, F)) s) (m : E) :
     IsVanishingOn (𝓕 (∂_{m} u : 𝓢'(E, F)) : 𝓢'(E, F)) s := by
@@ -95,8 +101,9 @@ theorem isVanishingOn_fourier_lineDerivOp {u : 𝓢'(E, F)} {s : Set E}
   rw [fourier_apply] at h ⊢
   simp [SchwartzMap.lineDerivOp_fourier_eq, FourierTransform.fourier_smul, h]
 
-/-- **Differentiation does not enlarge the spectrum.** If the Fourier transform of `u` vanishes on
-`s`, so does that of every iterated derivative `∂_{m₁} ⋯ ∂_{mₖ} u`. -/
+/-- *Differentiation does not enlarge the spectrum.* If the Fourier transform of {lean}`u` vanishes
+on {lean}`s`, so does that of every iterated derivative $`\partial_{m_1} \cdots \partial_{m_k} u`.
+-/
 theorem isVanishingOn_fourier_iteratedLineDerivOp {u : 𝓢'(E, F)} {s : Set E}
     (hu : IsVanishingOn (𝓕 u : 𝓢'(E, F)) s) {k : ℕ} (m : Fin k → E) :
     IsVanishingOn (𝓕 (∂^{m} u : 𝓢'(E, F)) : 𝓢'(E, F)) s := by
@@ -106,8 +113,8 @@ theorem isVanishingOn_fourier_iteratedLineDerivOp {u : 𝓢'(E, F)} {s : Set E}
     rw [LineDeriv.iteratedLineDerivOp_succ_left]
     exact isVanishingOn_fourier_lineDerivOp (ih _) _
 
-/-- **The Laplacian does not enlarge the spectrum.** If the Fourier transform of `u` vanishes on
-`s`, so does that of `Δ u`. -/
+/-- *The Laplacian does not enlarge the spectrum.* If the Fourier transform of {lean}`u` vanishes on
+{lean}`s`, so does that of {lean}`Δ u`. -/
 theorem isVanishingOn_fourier_laplacian {u : 𝓢'(E, F)} {s : Set E}
     (hu : IsVanishingOn (𝓕 u : 𝓢'(E, F)) s) :
     IsVanishingOn (𝓕 (Δ u : 𝓢'(E, F)) : 𝓢'(E, F)) s := by
@@ -124,8 +131,8 @@ end TVS
 
 variable [NormedAddCommGroup F] [NormedSpace ℂ F]
 
-/-- The Fourier multiplier of a symbol without temperate growth is the junk value `0`, because
-`TemperedDistribution.smulLeftCLM` is `0` for such a symbol. -/
+/-- The Fourier multiplier of a symbol without temperate growth is the junk value $`0`, because
+{name}`TemperedDistribution.smulLeftCLM` is $`0` for such a symbol. -/
 @[simp]
 theorem fourierMultiplierCLM_eq_zero_of_not_hasTemperateGrowth {g : E → ℂ}
     (hg : ¬ g.HasTemperateGrowth) : fourierMultiplierCLM F g = 0 := by
@@ -133,11 +140,12 @@ theorem fourierMultiplierCLM_eq_zero_of_not_hasTemperateGrowth {g : E → ℂ}
   rw [fourierMultiplierCLM_apply, smulLeftCLM_eq_zero_of_not_hasTemperateGrowth hg, zero_apply,
     FourierTransform.fourierInv_zero, zero_apply]
 
-/-- **The transpose of a Fourier multiplier.** The Fourier multiplier `T_g` on tempered
-distributions is the transpose of the multiplier on Schwartz functions with the reflected symbol:
-`(T_g u) f = u (T_{g(-·)} f)`. Multiplying `𝓕⁻ f`, the reflection of `𝓕 f`, by `g` gives the
-reflection of `g(-·) • 𝓕 f`, and the Fourier transform of a reflection is the inverse Fourier
-transform. Without temperate growth of `g`, neither does `g(-·)` have it, and both sides vanish. -/
+/-- *The transpose of a Fourier multiplier.* The Fourier multiplier $`T_g` on tempered distributions
+is the transpose of the multiplier on Schwartz functions with the reflected symbol:
+$`(T_g u) f = u (T_{g(-\cdot)} f)`. Multiplying $`\mathcal{F}^- f`, the reflection of {lean}`𝓕 f`,
+by {lean}`g` gives the reflection of $`g(-\cdot) \cdot \mathcal{F} f`, and the Fourier transform of
+a reflection is the inverse Fourier transform. Without temperate growth of {lean}`g`, neither does
+$`g(-\cdot)` have it, and both sides vanish. -/
 theorem fourierMultiplierCLM_apply_apply_transpose (g : E → ℂ) (u : 𝓢'(E, F)) (f : 𝓢(E, ℂ)) :
     fourierMultiplierCLM F g u f = u (SchwartzMap.fourierMultiplierCLM ℂ (fun ξ ↦ g (-ξ)) f) := by
   by_cases hgt : g.HasTemperateGrowth
@@ -146,9 +154,9 @@ theorem fourierMultiplierCLM_apply_apply_transpose (g : E → ℂ) (u : 𝓢'(E,
     simpa [Function.comp_def] using h.comp (by fun_prop : (fun ξ : E ↦ -ξ).HasTemperateGrowth)
   simp [hgt, hgt', SchwartzMap.fourierMultiplierCLM_apply]
 
-/-- **Multipliers with even symbols are symmetric.** If the symbol `g` is even, the Fourier
-multiplier `T_g` on tempered distributions is the transpose of the one on Schwartz functions:
-`(T_g u) f = u (T_g f)`. -/
+/-- *Multipliers with even symbols are symmetric.* If the symbol {lean}`g` is even, the Fourier
+multiplier $`T_g` on tempered distributions is the transpose of the one on Schwartz functions:
+$`(T_g u)(f) = u(T_g f)`. -/
 theorem fourierMultiplierCLM_apply_apply_of_even {g : E → ℂ} (hg : g.Even) (u : 𝓢'(E, F))
     (f : 𝓢(E, ℂ)) :
     fourierMultiplierCLM F g u f = u (SchwartzMap.fourierMultiplierCLM ℂ g f) := by
@@ -162,7 +170,8 @@ theorem fourierMultiplierCLM_add {g₁ g₂ : E → ℂ} (hg₁ : g₁.HasTemper
   simp [SchwartzMap.smulLeftCLM_add hg₁ hg₂]
 
 open Real Complex in
-/-- The directional derivative `∂ₘ` is the Fourier multiplier with symbol `2πi ⟪ξ, m⟫`. -/
+/-- The directional derivative $`\partial_m` is the Fourier multiplier with symbol
+$`2\pi i \langle \xi, m \rangle`. -/
 theorem fourierMultiplierCLM_two_pi_I_smul_inner (m : E) (u : 𝓢'(E, F)) :
     fourierMultiplierCLM F ((2 * π * I) • fun ξ ↦ (inner ℝ ξ m : ℂ)) u = ∂_{m} u := by
   rw [fourierMultiplierCLM_smul (by fun_prop), smul_apply,
@@ -170,15 +179,16 @@ theorem fourierMultiplierCLM_two_pi_I_smul_inner (m : E) (u : 𝓢'(E, F)) :
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
 open Real Complex in
-/-- The monomial symbol `(2πi)ᵏ ∏ᵢ ⟪ξ, mᵢ⟫` of the iterated directional derivative `∂^{m}` has
-temperate growth. -/
+/-- The monomial symbol $`(2\pi i)^k \prod_i \langle \xi, m_i \rangle` of the iterated directional
+derivative $`\partial^{m}` has temperate growth. -/
 theorem hasTemperateGrowth_two_pi_I_pow_mul_prod_inner {k : ℕ} (m : Fin k → E) :
     (fun ξ : E ↦ (2 * π * I) ^ k * ∏ i, (inner ℝ ξ (m i) : ℂ)).HasTemperateGrowth :=
   (Function.HasTemperateGrowth.const _).fun_mul (.prod _ fun i _ ↦ by fun_prop)
 
 open Real Complex in
-/-- The iterated directional derivative `∂^{m} = ∂_{m 0} ⋯ ∂_{m (k - 1)}` is the Fourier multiplier
-with the monomial symbol `(2πi)ᵏ ∏ᵢ ⟪ξ, mᵢ⟫`. -/
+/-- The iterated directional derivative $`\partial^{m} = \partial_{m(0)} \cdots \partial_{m(k - 1)}`
+is the Fourier multiplier with the monomial symbol $`(2\pi i)^k \prod_i \langle \xi, m_i \rangle`.
+-/
 theorem fourierMultiplierCLM_two_pi_I_pow_mul_prod_inner {k : ℕ} (m : Fin k → E)
     (u : 𝓢'(E, F)) :
     fourierMultiplierCLM F (fun ξ ↦ (2 * π * I) ^ k * ∏ i, (inner ℝ ξ (m i) : ℂ)) u = ∂^{m} u := by
@@ -198,8 +208,8 @@ theorem fourierMultiplierCLM_two_pi_I_pow_mul_prod_inner {k : ℕ} (m : Fin k �
         (hasTemperateGrowth_two_pi_I_pow_mul_prod_inner (Fin.tail m)) (by fun_prop), ih,
       fourierMultiplierCLM_two_pi_I_smul_inner, LineDeriv.iteratedLineDerivOp_succ_left]
 
-/-- A directional derivative, the Fourier multiplier with symbol `2πi ⟪ξ, m⟫`, commutes with every
-Fourier multiplier of temperate growth. -/
+/-- A directional derivative, the Fourier multiplier with symbol $`2\pi i \langle \xi, m \rangle`,
+commutes with every Fourier multiplier of temperate growth. -/
 theorem lineDerivOp_fourierMultiplierCLM {g : E → ℂ} (hg : g.HasTemperateGrowth) (m : E)
     (u : 𝓢'(E, F)) : ∂_{m} (fourierMultiplierCLM F g u) = fourierMultiplierCLM F g (∂_{m} u) := by
   have hinner : (fun ξ : E ↦ ((inner ℝ ξ m : ℝ) : ℂ)).HasTemperateGrowth := by fun_prop
@@ -218,25 +228,26 @@ theorem iteratedLineDerivOp_fourierMultiplierCLM {g : E → ℂ} (hg : g.HasTemp
       LineDeriv.iteratedLineDerivOp_succ_left]
 
 omit [NormedAddCommGroup F] [NormedSpace ℂ F] in
-/-- **Fourier multipliers act on plane waves by their symbol.** The Fourier multiplier with symbol
-`g` of temperate growth multiplies the plane wave `𝓕⁻ δ_ξ` by `g ξ`. -/
+/-- *Fourier multipliers act on plane waves by their symbol.* The Fourier multiplier with symbol
+{lean}`g` of temperate growth multiplies the plane wave $`\mathcal{F}^- \delta_{\xi}` by
+{lean}`g ξ`. -/
 theorem fourierMultiplierCLM_fourierInv_delta {g : E → ℂ} (hg : g.HasTemperateGrowth) (ξ : E) :
     fourierMultiplierCLM ℂ g (𝓕⁻ (delta ξ)) = g ξ • 𝓕⁻ (delta ξ) := by
   rw [fourierMultiplierCLM_apply, FourierTransform.fourier_fourierInv_eq, smulLeftCLM_delta hg,
     FourierTransform.fourierInv_smul]
 
 omit [NormedAddCommGroup F] [NormedSpace ℂ F] in
-/-- **The inverse Fourier transform of `δ₀` is the constant function `1`**, which as a tempered
-distribution is integration against the volume. -/
+/-- *The inverse Fourier transform of $`\delta_0` is the constant function $`1`*, which as a
+tempered distribution is integration against the volume. -/
 theorem fourierInv_delta_zero :
     𝓕⁻ (delta (0 : E)) =
       (MeasureTheory.volume : MeasureTheory.Measure E).toTemperedDistribution := by
   ext f
   simp [SchwartzMap.fourierInv_coe, Real.fourierInv_eq]
 
-/-- **A multiplier localizes the spectrum to the support of its symbol.** If the symbol `g`
-vanishes on `s`, then the Fourier transform of `fourierMultiplierCLM F g u` vanishes on `s`, for
-every tempered distribution `u`. -/
+/-- *A multiplier localizes the spectrum to the support of its symbol.* If the symbol {lean}`g`
+vanishes on {lean}`s`, then the Fourier transform of $`\operatorname{fourierMultiplierCLM}(F, g, u)`
+vanishes on {lean}`s`, for every tempered distribution {lean}`u`. -/
 theorem isVanishingOn_fourier_fourierMultiplierCLM {g : E → ℂ} {s : Set E}
     (hgs : ∀ ξ ∈ s, g ξ = 0) (u : 𝓢'(E, F)) :
     IsVanishingOn (𝓕 (fourierMultiplierCLM F g u) : 𝓢'(E, F)) s := by
@@ -252,10 +263,10 @@ theorem isVanishingOn_fourier_fourierMultiplierCLM {g : E → ℂ} {s : Set E}
   rw [fourierMultiplierCLM_apply, FourierTransform.fourier_fourierInv_eq, smulLeftCLM_apply_apply,
     h, map_zero]
 
-/-- **A multiplier equal to one near the spectrum is the identity.** If the Fourier transform of a
-tempered distribution `u` vanishes on `s`, and the symbol `g` of temperate growth equals one
-outside a closed subset of `s` (that is, `tsupport (g - 1) ⊆ s`), then the Fourier multiplier
-with symbol `g` fixes `u`. -/
+/-- *A multiplier equal to one near the spectrum is the identity.* If the Fourier transform of a
+tempered distribution {lean}`u` vanishes on {lean}`s`, and the symbol {lean}`g` of temperate growth
+equals one outside a closed subset of {lean}`s` (that is, {lean}`tsupport (g - 1) ⊆ s`), then the
+Fourier multiplier with symbol {lean}`g` fixes {lean}`u`. -/
 theorem fourierMultiplierCLM_eq_self_of_isVanishingOn {u : 𝓢'(E, F)} {s : Set E}
     (hu : IsVanishingOn (𝓕 u : 𝓢'(E, F)) s) {g : E → ℂ} (hg : g.HasTemperateGrowth)
     (hgs : tsupport (g - 1) ⊆ s) : fourierMultiplierCLM F g u = u := by
@@ -270,9 +281,10 @@ theorem fourierMultiplierCLM_eq_self_of_isVanishingOn {u : 𝓢'(E, F)} {s : Set
     exact tsupport_smul_subset_left _ _
   rw [fourierMultiplierCLM_apply, h, FourierTransform.fourierInv_fourier_eq]
 
-/-- **A multiplier supported off the spectrum annihilates.** If the Fourier transform of a
-tempered distribution `u` vanishes on `s` and the symbol `g` is supported in `s`
-(`tsupport g ⊆ s`), then the Fourier multiplier with symbol `g` annihilates `u`. -/
+/-- *A multiplier supported off the spectrum annihilates.* If the Fourier transform of a tempered
+distribution {lean}`u` vanishes on {lean}`s` and the symbol {lean}`g` is supported in {lean}`s`
+({lean}`tsupport g ⊆ s`), then the Fourier multiplier with symbol {lean}`g` annihilates {lean}`u`.
+-/
 theorem fourierMultiplierCLM_eq_zero_of_isVanishingOn {u : 𝓢'(E, F)} {s : Set E}
     (hu : IsVanishingOn (𝓕 u : 𝓢'(E, F)) s) {g : E → ℂ} (hgs : tsupport g ⊆ s) :
     fourierMultiplierCLM F g u = 0 := by

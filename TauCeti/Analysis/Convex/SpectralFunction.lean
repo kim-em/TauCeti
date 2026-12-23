@@ -8,51 +8,59 @@ module
 public import Mathlib.Analysis.Matrix.Spectrum
 public import TauCeti.Analysis.InnerProductSpace.KyFan
 import TauCeti.Analysis.Matrix.Eigenvalues.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Concavity of spectral functions
 
-Let `Γ ⊆ ℝⁿ` be invariant under permutations of the coordinates and let `f : ℝⁿ → ℝ` be
-symmetric on `Γ`. The *spectral function* of `f` sends a symmetric operator `T` on an
-`n`-dimensional inner product space over `𝕜 ∈ {ℝ, ℂ}` to `f(λ(T))`, where `λ(T)` is the
-decreasingly sorted eigenvalue vector of `T`; its *spectral domain* is the set of `T` with
-`λ(T) ∈ Γ`. If `Γ` is convex and `f` is concave on `Γ`, then the spectral domain is convex and the
-spectral function is concave on it. Neither openness of `Γ` nor any differentiability of `f` is
-needed, and `Γ` need not be a cone.
+Let $`\Gamma \subseteq \mathbb{R}^n` be invariant under permutations of the coordinates and let
+$`f : \mathbb{R}^n \to \mathbb{R}` be symmetric on $`\Gamma`. The _spectral function_ of $`f` sends
+a symmetric operator $`T` on an $`n`-dimensional inner product space over
+$`\mathbb{k} \in \{\mathbb{R}, \mathbb{C}\}` to $`f(\lambda(T))`, where $`\lambda(T)` is the
+decreasingly sorted eigenvalue vector of $`T`; its _spectral domain_ is the set of $`T` with
+$`\lambda(T) \in \Gamma`. If $`\Gamma` is convex and $`f` is concave on $`\Gamma`, then the spectral
+domain is convex and the spectral function is concave on it. Neither openness of $`\Gamma` nor any
+differentiability of $`f` is needed, and $`\Gamma` need not be a cone.
 
-The proof is by majorization. For `a, b ≥ 0`, the convexity of the Ky Fan sums
-(`LinearMap.IsSymmetric.prefixSum_eigenvalues_smul_add_smul_le`) says that the prefix sums of
-`d = λ(a • S + b • T)` are at most those of `y = a • λ(S) + b • λ(T)`, and the total sums agree
-because both are the trace of `a • S + b • T`. A convex set invariant under swapping two
-coordinates is closed under Robin Hood transfers (`Convex.robinHood_mem`), and a set closed under
-these transfers that contains `y` contains every antitone `d` majorized by `y`
-(`TauCeti.mem_of_prefixSum_le_of_sum_eq`). Applied to `Γ` this gives the convexity of the spectral
-domain, and applied to the superlevel set `{μ ∈ Γ | c ≤ f μ}` at `c = a f(λ(S)) + b f(λ(T))` it
-gives the concavity of the spectral function.
+The proof is by majorization. For $`a, b \ge 0`, the convexity of the Ky Fan sums
+({name}`LinearMap.IsSymmetric.prefixSum_eigenvalues_smul_add_smul_le`) says that the prefix sums of
+$`d = \lambda(a \cdot S + b \cdot T)` are at most those of
+$`y = a \cdot \lambda(S) + b \cdot \lambda(T)`, and the total sums agree because both are the trace
+of $`a \cdot S + b \cdot T`. A convex set invariant under swapping two coordinates is closed under
+Robin Hood transfers ({name}`Convex.robinHood_mem`), and a set closed under these transfers that
+contains $`y` contains every antitone $`d` majorized by $`y`
+({name}`TauCeti.mem_of_prefixSum_le_of_sum_eq`). Applied to $`\Gamma` this gives the convexity of
+the spectral domain, and applied to the superlevel set $`\{\mu \in \Gamma \mid c \le f(\mu)\}` at
+$`c = a f(\lambda(S)) + b f(\lambda(T))` it gives the concavity of the spectral function.
 
-The operator statements are pointwise, for a convex combination `a • S + b • T`. For Hermitian
-matrices, which form a real vector space, they are assembled into `ConcaveOn` on the real
-submodule `selfAdjoint.submodule ℝ (Matrix ι ι 𝕜)`, with Mathlib's sorted eigenvalue vector
-`Matrix.IsHermitian.eigenvalues₀`.
+The operator statements are pointwise, for a convex combination $`a \cdot S + b \cdot T`. For
+Hermitian matrices, which form a real vector space, they are assembled into {name}`ConcaveOn` on the
+real submodule {name}`selfAdjoint.submodule` of the square matrices
+$`\operatorname{Matrix}(\iota, \iota, \Bbbk)`, with Mathlib's sorted eigenvalue vector
+{name}`Matrix.IsHermitian.eigenvalues₀`.
 
 ## Main results
 
-* `LinearMap.IsSymmetric.eigenvalues_smul_add_smul_mem`: a convex permutation-invariant set
-  containing `a • λ(S) + b • λ(T)`, for `a, b ≥ 0`, contains `λ(a • S + b • T)`.
-* `LinearMap.IsSymmetric.le_apply_eigenvalues_smul_add_smul`: the concavity inequality
-  `a f(λ(S)) + b f(λ(T)) ≤ f(λ(a • S + b • T))` for symmetric operators.
-* `Matrix.concaveOn_spectralFunction`: the spectral function `A ↦ f(λ(A))` is concave on the
-  Hermitian matrices with eigenvalue vector in `Γ`.
-* `Matrix.convex_setOf_eigenvalues₀_mem`: the Hermitian matrices with eigenvalue vector in a
-  convex permutation-invariant `Γ` form a convex set.
+* {forward}`LinearMap.IsSymmetric.eigenvalues_smul_add_smul_mem`: a convex permutation-invariant set
+  containing $`a \cdot \lambda(S) + b \cdot \lambda(T)`, for $`a, b \ge 0`, contains
+  $`\lambda(a \cdot S + b \cdot T)`.
+* {forward}`LinearMap.IsSymmetric.le_apply_eigenvalues_smul_add_smul`: the concavity inequality
+  $`a f(\lambda(S)) + b f(\lambda(T)) \le f(\lambda(a \cdot S + b \cdot T))` for symmetric
+  operators.
+* {forward}`Matrix.concaveOn_spectralFunction`: the spectral function $`A \mapsto f(\lambda(A))` is
+  concave on the Hermitian matrices with eigenvalue vector in $`\Gamma`.
+* {forward}`Matrix.convex_setOf_eigenvalues₀_mem`: the Hermitian matrices with eigenvalue vector in
+  a convex permutation-invariant $`\Gamma` form a convex set.
 
 ## References
 
-* A. S. Lewis, *Convex analysis on the Hermitian matrices*, SIAM J. Optim. **6** (1996),
+* A. S. Lewis, _Convex analysis on the Hermitian matrices_, SIAM J. Optim. *6* (1996),
   164–177.
-* J. Spruck, *Geometric aspects of the theory of fully nonlinear elliptic equations*, in *Global
-  theory of minimal surfaces*, Clay Math. Proc. **2** (2005), 283–309, Theorem 1.4.
-* R. Bhatia, *Matrix Analysis*, Graduate Texts in Mathematics 169, Springer (1997), §II.1
+* J. Spruck, _Geometric aspects of the theory of fully nonlinear elliptic equations_, in *Global
+  theory of minimal surfaces*, Clay Math. Proc. *2* (2005), 283–309, Theorem 1.4.
+* R. Bhatia, _Matrix Analysis_, Graduate Texts in Mathematics 169, Springer (1997), §II.1
   and §IV.2.
 -/
 
@@ -65,11 +73,12 @@ namespace LinearMap.IsSymmetric
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
   [FiniteDimensional 𝕜 E] {S T : E →ₗ[𝕜] E} {n : ℕ}
 
-/-- **The eigenvalues of a positive combination are majorized by the combination of the
-eigenvalues.** Let `K ⊆ ℝⁿ` be convex and invariant under permutations of the coordinates. If
-`a, b ≥ 0` and `K` contains `a • λ(S) + b • λ(T)`, then `K` contains `λ(a • S + b • T)`. For
-`a + b = 1` and `K` containing `λ(S)` and `λ(T)`, this is the convexity of the set of symmetric
-operators with eigenvalue vector in `K`. -/
+/-- *The eigenvalues of a positive combination are majorized by the combination of the eigenvalues.*
+Let $`K \subseteq \mathbb{R}^n` be convex and invariant under permutations of the coordinates. If
+$`a, b \ge 0` and {lean}`K` contains $`a \cdot \lambda(S) + b \cdot \lambda(T)`, then {lean}`K`
+contains $`\lambda(a \cdot S + b \cdot T)`. For $`a + b = 1` and {lean}`K` containing $`\lambda(S)`
+and $`\lambda(T)`, this is the convexity of the set of symmetric operators with eigenvalue vector in
+{lean}`K`. -/
 theorem eigenvalues_smul_add_smul_mem (hS : S.IsSymmetric) (hT : T.IsSymmetric)
     (hn : finrank 𝕜 E = n) {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) {K : Set (Fin n → ℝ)}
     (hK : Convex ℝ K) (hKσ : ∀ σ : Equiv.Perm (Fin n), ∀ μ ∈ K, μ ∘ σ ∈ K)
@@ -88,11 +97,13 @@ theorem eigenvalues_smul_add_smul_mem (hS : S.IsSymmetric) (hT : T.IsSymmetric)
         Pi.smul_apply, sum_add_distrib, ← mul_sum, hS.re_trace_eq_sum_eigenvalues hn,
         hT.re_trace_eq_sum_eigenvalues hn])
 
-/-- **Concavity of spectral functions**, operator form. Let `Γ ⊆ ℝⁿ` be invariant under
-permutations of the coordinates and let `f` be concave on `Γ` (so `Γ` is convex) and symmetric
-on `Γ`. If the eigenvalue vectors of the symmetric operators `S` and `T` lie in `Γ`, and
-`a, b ≥ 0` with `a + b = 1`, then `a f(λ(S)) + b f(λ(T)) ≤ f(λ(a • S + b • T))`. The eigenvalue
-vector of `a • S + b • T` lies in `Γ` by `LinearMap.IsSymmetric.eigenvalues_smul_add_smul_mem`. -/
+/-- *Concavity of spectral functions*, operator form. Let $`\Gamma \subseteq \mathbb{R}^n` be
+invariant under permutations of the coordinates and let {lean}`f` be concave on {lean}`Γ` (so
+{lean}`Γ` is convex) and symmetric on {lean}`Γ`. If the eigenvalue vectors of the symmetric
+operators {lean}`S` and {lean}`T` lie in {lean}`Γ`, and $`a, b \ge 0` with $`a + b = 1`, then
+$`a f(\lambda(S)) + b f(\lambda(T)) \le f(\lambda(a \cdot S + b \cdot T))`. The eigenvalue vector of
+$`a \cdot S + b \cdot T` lies in {lean}`Γ` by
+{name}`LinearMap.IsSymmetric.eigenvalues_smul_add_smul_mem`. -/
 theorem le_apply_eigenvalues_smul_add_smul (hS : S.IsSymmetric) (hT : T.IsSymmetric)
     (hn : finrank 𝕜 E = n) {Γ : Set (Fin n → ℝ)}
     (hΓσ : ∀ σ : Equiv.Perm (Fin n), ∀ μ ∈ Γ, μ ∘ σ ∈ Γ) {f : (Fin n → ℝ) → ℝ}
@@ -113,11 +124,12 @@ namespace Matrix
 
 variable {𝕜 ι : Type*} [RCLike 𝕜] [Fintype ι] [DecidableEq ι]
 
-/-- **Concavity of spectral functions** (Lewis 1996; Spruck 2005, Theorem 1.4). Let
-`Γ ⊆ ℝⁿ`, for `n` the size of the matrices, be invariant under permutations of the coordinates,
-and let `f` be concave on `Γ` and symmetric on `Γ`. Then the spectral function `A ↦ f(λ(A))`,
-for `λ(A)` the decreasingly sorted eigenvalue vector, is concave on the real vector space of
-Hermitian matrices `A` with `λ(A) ∈ Γ`. In particular this set of matrices is convex. -/
+/-- *Concavity of spectral functions* (Lewis 1996; Spruck 2005, Theorem 1.4). Let
+$`\Gamma \subseteq \mathbb{R}^n`, for $`n` the size of the matrices, be invariant under permutations
+of the coordinates, and let {lean}`f` be concave on {lean}`Γ` and symmetric on {lean}`Γ`. Then the
+spectral function $`A \mapsto f(\lambda(A))`, for $`\lambda(A)` the decreasingly sorted eigenvalue
+vector, is concave on the real vector space of Hermitian matrices $`A` with
+$`\lambda(A) \in \Gamma`. In particular this set of matrices is convex. -/
 theorem concaveOn_spectralFunction {Γ : Set (Fin (Fintype.card ι) → ℝ)}
     (hΓσ : ∀ σ : Equiv.Perm (Fin (Fintype.card ι)), ∀ μ ∈ Γ, μ ∘ σ ∈ Γ)
     {f : (Fin (Fintype.card ι) → ℝ) → ℝ}
@@ -134,10 +146,10 @@ theorem concaveOn_spectralFunction {Γ : Set (Fin (Fintype.card ι) → ℝ)}
     exact LinearMap.IsSymmetric.le_apply_eigenvalues_smul_add_smul _ _ _ hΓσ hfσ hf hA hB ha hb
       hab
 
-/-- **Convexity of spectral domains.** For a convex set `Γ ⊆ ℝⁿ`, for `n` the size of the
-matrices, invariant under permutations of the coordinates, the Hermitian matrices whose
-decreasingly sorted eigenvalue vector lies in `Γ` form a convex subset of the real vector space
-of Hermitian matrices. -/
+/-- *Convexity of spectral domains.* For a convex set $`\Gamma \subseteq \mathbb{R}^n`, for $`n` the
+size of the matrices, invariant under permutations of the coordinates, the Hermitian matrices whose
+decreasingly sorted eigenvalue vector lies in {lean}`Γ` form a convex subset of the real vector
+space of Hermitian matrices. -/
 theorem convex_setOf_eigenvalues₀_mem {Γ : Set (Fin (Fintype.card ι) → ℝ)} (hΓ : Convex ℝ Γ)
     (hΓσ : ∀ σ : Equiv.Perm (Fin (Fintype.card ι)), ∀ μ ∈ Γ, μ ∘ σ ∈ Γ) :
     Convex ℝ

@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.Distribution.TestFunction
 public import TauCeti.Analysis.LocallyConvex.FinalTopology
 
+set_option doc.verso true
+
 /-!
 # The native test-function topology as a final locally convex topology
 
@@ -17,8 +19,8 @@ can use continuous stage factorizations without replacing the native test-functi
 its topology. The statement includes finite regularity and arbitrary normed real coefficient
 spaces.
 
-This comparison uses Mathlib's `TestFunction.continuous_iff_continuous_comp` and
-`TestFunction.continuous_ofSupportedIn`, the universal property and continuity of the native
+This comparison uses Mathlib's {name}`TestFunction.continuous_iff_continuous_comp` and
+{name}`TestFunction.continuous_ofSupportedIn`, the universal property and continuity of the native
 fixed-support inclusions.
 -/
 

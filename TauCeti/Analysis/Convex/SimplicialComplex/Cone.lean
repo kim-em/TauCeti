@@ -14,53 +14,62 @@ import TauCeti.Analysis.Convex.Combination
 import TauCeti.Analysis.Convex.Intrinsic
 import TauCeti.Analysis.Convex.Join
 import TauCeti.Analysis.Convex.Segment
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cones of geometric simplicial complexes
 
-Let `K` be a geometric simplicial complex in a module `E` over an ordered field and let `p` be a
-point. The *cone* `pK` has as faces the faces of `K`, the faces of `K` with `p` adjoined, and the
-vertex `{p}`. It is a simplicial complex when `p` "sees" `|K|` injectively: `p ∉ |K|`, and
-every segment from `p` to a point of `|K|` meets `|K|` only at that endpoint
-(`Geometry.SimplicialComplex.IsConeApex`). Under this condition the apex lies outside the affine
-span of every face of `K` (`IsConeApex.notMem_affineSpan`), the cone glues along common faces, it
-contains `K` as a subcomplex, and its underlying space is the convex join of `p` with `|K|`
-together with `p` itself (the apex matters only when `K` is empty).
+Let $`K` be a geometric simplicial complex in a module $`E` over an ordered field and let $`p` be a
+point. The _cone_ $`pK` has as faces the faces of $`K`, the faces of $`K` with $`p` adjoined, and
+the vertex $`\{p\}`. It is a simplicial complex when $`p` "sees" $`|K|` injectively:
+$`p \notin |K|`, and every segment from $`p` to a point of $`|K|` meets $`|K|` only at that endpoint
+({forward}`Geometry.SimplicialComplex.IsConeApex`). Under this condition the apex lies outside the
+affine span of every face of $`K`
+({forward (full := Geometry.SimplicialComplex.IsConeApex.notMem_affineSpan)}`IsConeApex.notMem_affineSpan`),
+the cone glues along common faces, it contains $`K` as a subcomplex, and its underlying space is the
+convex join of $`p` with $`|K|` together with $`p` itself (the apex matters only when $`K` is
+empty).
 
 The main application is coning a triangulated boundary of a convex body to an interior point. If
-`C` is convex and `K` triangulates its intrinsic frontier, every point of the intrinsic interior
-of `C` is a cone apex for `K` (`IsConeApex.of_space_eq_intrinsicFrontier`). If moreover `C` is
-compact, the cone triangulates all of `C` (`space_cone_of_space_eq_intrinsicFrontier`) and
-retains `K` as its boundary triangulation. This is the coning step in the inductive construction
-of simplicial subdivisions of convex polytopes compatible with prescribed boundary
+$`C` is convex and $`K` triangulates its intrinsic frontier, every point of the intrinsic interior
+of $`C` is a cone apex for $`K`
+({forward (full := Geometry.SimplicialComplex.IsConeApex.of_space_eq_intrinsicFrontier)}`IsConeApex.of_space_eq_intrinsicFrontier`).
+If moreover $`C` is compact, the cone triangulates all of $`C`
+({forward (full := Geometry.SimplicialComplex.space_cone_of_space_eq_intrinsicFrontier)}`space_cone_of_space_eq_intrinsicFrontier`)
+and retains $`K` as its boundary triangulation. This is the coning step in the inductive
+construction of simplicial subdivisions of convex polytopes compatible with prescribed boundary
 triangulations.
 
 ## Main definitions
 
-* `Geometry.SimplicialComplex.IsConeApex`: `p` is outside `|K|` and each segment from `p` to a
-  point of `|K|` meets `|K|` only at that endpoint.
-* `Geometry.SimplicialComplex.cone`: the cone on `K` with apex `p`.
+* {forward}`Geometry.SimplicialComplex.IsConeApex`: $`p` is outside $`|K|` and each segment from
+  $`p` to a point of $`|K|` meets $`|K|` only at that endpoint.
+* {forward}`Geometry.SimplicialComplex.cone`: the cone on $`K` with apex $`p`.
 
 ## Main results
 
-* `Geometry.SimplicialComplex.IsConeApex.notMem_affineSpan`: a cone apex lies outside the affine
-  span of every face.
-* `Geometry.SimplicialComplex.vertices_cone`: the vertices of the cone are the apex and the
-  vertices of `K`.
-* `Geometry.SimplicialComplex.space_cone`: `|pK| = {p} ∪ convexJoin {p} |K|`.
-* `Geometry.SimplicialComplex.le_cone` and `mem_cone_faces_iff_of_notMem`: the faces of the cone
-  not containing the apex are exactly the faces of `K`.
-* `Geometry.SimplicialComplex.restrict_cone`: the cone has the same restriction as `K` to any set
-  avoiding the apex.
-* `Geometry.SimplicialComplex.erase_mem_faces_of_mem_convexHull`: a point of `|K|` carried by a
-  face of the cone is carried by the opposite face of `K`.
-* `Geometry.SimplicialComplex.space_cone_of_space_eq_intrinsicFrontier`: coning a triangulation
-  of the intrinsic frontier of a compact convex set to an intrinsic interior point triangulates
-  the whole set.
+* {forward}`Geometry.SimplicialComplex.IsConeApex.notMem_affineSpan`: a cone apex lies outside the
+  affine span of every face.
+* {forward}`Geometry.SimplicialComplex.vertices_cone`: the vertices of the cone are the apex and the
+  vertices of $`K`.
+* {forward}`Geometry.SimplicialComplex.space_cone`:
+  $`|pK| = \{p\} \cup \operatorname{convexJoin}(\{p\}, |K|)`.
+* {forward}`Geometry.SimplicialComplex.le_cone` and
+  {forward (full := Geometry.SimplicialComplex.mem_cone_faces_iff_of_notMem)}`mem_cone_faces_iff_of_notMem`:
+  the faces of the cone not containing the apex are exactly the faces of $`K`.
+* {forward}`Geometry.SimplicialComplex.restrict_cone`: the cone has the same restriction as $`K` to
+  any set avoiding the apex.
+* {forward}`Geometry.SimplicialComplex.erase_mem_faces_of_mem_convexHull`: a point of $`|K|` carried
+  by a face of the cone is carried by the opposite face of $`K`.
+* {forward}`Geometry.SimplicialComplex.space_cone_of_space_eq_intrinsicFrontier`: coning a
+  triangulation of the intrinsic frontier of a compact convex set to an intrinsic interior point
+  triangulates the whole set.
 
 ## References
 
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Springer (1972),
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Springer (1972),
   Chapter 1 (joins and cones) and Chapter 2 (simplicial complexes).
 -/
 
@@ -75,13 +84,15 @@ section OrderedField
 variable {𝕜 E : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] [AddCommGroup E]
   [Module 𝕜 E] {K : SimplicialComplex 𝕜 E} {p x : E} {s t : Finset E}
 
-/-- A point `p` is a *cone apex* for a geometric simplicial complex `K` if `p ∉ |K|` and every
-segment from `p` to a point `y ∈ |K|` meets `|K|` only at `y`. These are the conditions under
-which joining `p` to the faces of `K` gives a simplicial complex, the cone `K.cone p h`. -/
+/-- A point {lean}`p` is a _cone apex_ for a geometric simplicial complex {lean}`K` if
+$`p \notin |K|` and every segment from {lean}`p` to a point $`y \in |K|` meets $`|K|` only at $`y`.
+These are the conditions under which joining {lean}`p` to the faces of {lean}`K` gives a simplicial
+complex, the cone {forward}`Geometry.SimplicialComplex.cone` applied to $`K`, $`p` and $`h`. -/
 structure IsConeApex (K : SimplicialComplex 𝕜 E) (p : E) : Prop where
   /-- The apex is not in the underlying space. -/
   notMem_space : p ∉ K.space
-  /-- A segment from the apex to a point `y` of the underlying space meets it only at `y`. -/
+  /-- A segment from the apex to a point {lean}`y` of the underlying space meets it only at
+  {lean}`y`. -/
   eq_of_mem_segment ⦃x y : E⦄ : x ∈ K.space → y ∈ K.space → x ∈ segment 𝕜 p y → x = y
 
 namespace IsConeApex
@@ -111,8 +122,8 @@ theorem notMem_affineSpan (hs : s ∈ K.faces) : p ∉ affineSpan 𝕜 (s : Set 
   have := AffineMap.lineMap_injective 𝕜 hcp hcq'
   linarith
 
-/-- A point of `|K|` in the convex hull of a face of `K` with the apex adjoined already lies in the
-convex hull of that face. -/
+/-- A point of $`|K|` in the convex hull of a face of {lean}`K` with the apex adjoined already lies
+in the convex hull of that face. -/
 private theorem mem_convexHull_of_mem_convexHull_insert (ht : t = ∅ ∨ t ∈ K.faces)
     (hx : x ∈ convexHull 𝕜 (insert p (t : Set E))) (hxK : x ∈ K.space) :
     x ∈ convexHull 𝕜 (t : Set E) := by
@@ -160,8 +171,8 @@ section IntrinsicFrontier
 
 variable [TopologicalSpace E] [IsTopologicalAddGroup E] [ContinuousConstSMul 𝕜 E] {C : Set E}
 
-/-- If `K` triangulates the intrinsic frontier of a convex set `C`, every point of the intrinsic
-interior of `C` is a cone apex for `K`. -/
+/-- If {lean}`K` triangulates the intrinsic frontier of a convex set {lean}`C`, every point of the
+intrinsic interior of {lean}`C` is a cone apex for {lean}`K`. -/
 theorem IsConeApex.of_space_eq_intrinsicFrontier (hC : Convex 𝕜 C)
     (hK : K.space = intrinsicFrontier 𝕜 C) (hp : p ∈ intrinsicInterior 𝕜 C) :
     K.IsConeApex p where
@@ -179,7 +190,7 @@ end IntrinsicFrontier
 
 variable [DecidableEq E]
 
-/-- A face of the cone through the apex and a face of `K` meet along a common face. -/
+/-- A face of the cone through the apex and a face of {lean}`K` meet along a common face. -/
 private theorem IsConeApex.convexHull_inter_subset_of_mem (h : K.IsConeApex p)
     (hs : s.erase p = ∅ ∨ s.erase p ∈ K.faces) (ht : t ∈ K.faces) :
     convexHull 𝕜 (s : Set E) ∩ convexHull 𝕜 (t : Set E) ⊆ convexHull 𝕜 (s ∩ t : Set E) := by
@@ -195,16 +206,16 @@ private theorem IsConeApex.convexHull_inter_subset_of_mem (h : K.IsConeApex p)
   exact_mod_cast inter_subset_inter_right (erase_subset p s)
 
 omit [IsStrictOrderedRing 𝕜] in
-/-- A nonempty finite set avoiding `p` whose vertices other than `p` are empty or a face of `K`
-is a face of `K`. -/
+/-- A nonempty finite set avoiding {lean}`p` whose vertices other than {lean}`p` are empty or a face
+of {lean}`K` is a face of {lean}`K`. -/
 private theorem mem_faces_of_notMem (hne : s.Nonempty)
     (hs : s.erase p = ∅ ∨ s.erase p ∈ K.faces) (hp : p ∉ s) : s ∈ K.faces := by
   rw [erase_eq_of_notMem hp] at hs
   exact hs.resolve_left hne.ne_empty
 
-/-- The cone `pK` on a simplicial complex `K` with apex `p`. Its faces are the nonempty finite sets
-whose vertices other than `p` form a face of `K` or are empty: the faces of `K`, the faces of `K`
-with `p` adjoined, and the vertex `{p}`. -/
+/-- The cone $`pK` on a simplicial complex {lean}`K` with apex {lean}`p`. Its faces are the nonempty
+finite sets whose vertices other than {lean}`p` form a face of {lean}`K` or are empty: the faces of
+{lean}`K`, the faces of {lean}`K` with {lean}`p` adjoined, and the vertex $`\{p\}`. -/
 def cone (K : SimplicialComplex 𝕜 E) (p : E) (h : K.IsConeApex p) : SimplicialComplex 𝕜 E where
   faces := {s | s.Nonempty ∧ (s.erase p = ∅ ∨ s.erase p ∈ K.faces)}
   isRelLowerSet_faces := by
@@ -243,32 +254,32 @@ theorem mem_cone_faces :
     s ∈ (K.cone p h).faces ↔ s.Nonempty ∧ (s.erase p = ∅ ∨ s.erase p ∈ K.faces) :=
   Iff.rfl
 
-/-- The faces of the cone not containing the apex are exactly the faces of `K`. -/
+/-- The faces of the cone not containing the apex are exactly the faces of {lean}`K`. -/
 theorem mem_cone_faces_iff_of_notMem (hs : p ∉ s) : s ∈ (K.cone p h).faces ↔ s ∈ K.faces := by
   rw [mem_cone_faces, erase_eq_of_notMem hs]
   exact ⟨fun ⟨hne, hs⟩ => hs.resolve_left hne.ne_empty,
     fun hs => ⟨K.nonempty_of_mem_faces hs, .inr hs⟩⟩
 
-/-- The cone contains `K` as a subcomplex. -/
+/-- The cone contains {lean}`K` as a subcomplex. -/
 theorem le_cone : K ≤ K.cone p h := fun _ hs =>
   (mem_cone_faces_iff_of_notMem h (h.notMem_of_mem_faces hs)).2 hs
 
-/-- Coning to an apex outside `B` does not change the faces with all vertices in `B`: the cone
-retains the restriction of `K` to `B`, for instance a prescribed triangulation of a face of a
-convex body whose boundary is coned to an interior point. -/
+/-- Coning to an apex outside {lean}`B` does not change the faces with all vertices in {lean}`B`:
+the cone retains the restriction of {lean}`K` to {lean}`B`, for instance a prescribed triangulation
+of a face of a convex body whose boundary is coned to an interior point. -/
 theorem restrict_cone {B : Set E} (hpB : p ∉ B) : (K.cone p h).restrict B = K.restrict B := by
   ext s
   simp only [mem_restrict_faces]
   exact ⟨fun ⟨hs, hsB⟩ => ⟨(mem_cone_faces_iff_of_notMem h fun hp => hpB (hsB hp)).1 hs, hsB⟩,
     fun ⟨hs, hsB⟩ => ⟨le_cone h hs, hsB⟩⟩
 
-/-- Adjoining the apex to a face of `K` gives a face of the cone. -/
+/-- Adjoining the apex to a face of {lean}`K` gives a face of the cone. -/
 theorem insert_mem_cone_faces (hs : s ∈ K.faces) : insert p s ∈ (K.cone p h).faces := by
   rw [mem_cone_faces, erase_insert (h.notMem_of_mem_faces hs)]
   exact ⟨insert_nonempty _ _, .inr hs⟩
 
-/-- A point of `|K|` in the convex hull of a face `s` of the cone lies in the convex hull of the
-face `s.erase p` of `K` opposite the apex. -/
+/-- A point of $`|K|` in the convex hull of a face {lean}`s` of the cone lies in the convex hull of
+the face {lean}`s.erase p` of {lean}`K` opposite the apex. -/
 theorem erase_mem_faces_of_mem_convexHull (hs : s ∈ (K.cone p h).faces)
     (hx : x ∈ convexHull 𝕜 (s : Set E)) (hxK : x ∈ K.space) :
     s.erase p ∈ K.faces ∧ x ∈ convexHull 𝕜 (s.erase p : Set E) := by
@@ -279,7 +290,7 @@ theorem erase_mem_faces_of_mem_convexHull (hs : s ∈ (K.cone p h).faces)
   · simp [he] at hx'
   · exact ⟨he, hx'⟩
 
-/-- The vertices of the cone are the apex together with the vertices of `K`. -/
+/-- The vertices of the cone are the apex together with the vertices of {lean}`K`. -/
 @[simp]
 theorem vertices_cone : (K.cone p h).vertices = insert p K.vertices := by
   ext x
@@ -293,7 +304,7 @@ theorem vertices_cone : (K.cone p h).vertices = insert p K.vertices := by
 theorem mem_vertices_cone : p ∈ (K.cone p h).vertices := by
   simp
 
-/-- The cone has finitely many faces exactly when `K` does. -/
+/-- The cone has finitely many faces exactly when {lean}`K` does. -/
 theorem finite_faces_cone_iff : (K.cone p h).faces.Finite ↔ K.faces.Finite := by
   refine ⟨fun hK => hK.subset (le_cone h), fun hK => ?_⟩
   refine (((hK.image (insert p)).union hK).insert {p}).subset fun s ⟨hne, hs⟩ => ?_
@@ -305,8 +316,8 @@ theorem finite_faces_cone_iff : (K.cone p h).faces.Finite ↔ K.faces.Finite := 
   · rw [erase_eq_of_notMem hps] at hs
     exact .inr (.inr (hs.resolve_left hne.ne_empty))
 
-/-- The underlying space of the cone is the convex join of the apex with `|K|`, together with the
-apex itself (which matters only when `K` is empty). -/
+/-- The underlying space of the cone is the convex join of the apex with $`|K|`, together with the
+apex itself (which matters only when {lean}`K` is empty). -/
 theorem space_cone : (K.cone p h).space = insert p (convexJoin 𝕜 {p} K.space) := by
   refine Subset.antisymm (fun x hx => ?_) fun x hx => ?_
   · obtain ⟨s, ⟨-, hs⟩, hxs⟩ := mem_space_iff.1 hx
@@ -336,9 +347,9 @@ section Real
 variable {E : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E] [IsTopologicalAddGroup E]
   [ContinuousSMul ℝ E] [T2Space E] [DecidableEq E] {K : SimplicialComplex ℝ E} {C : Set E} {p : E}
 
-/-- Coning a triangulation of the intrinsic frontier of a compact convex set `C` to a point of the
-intrinsic interior of `C` triangulates `C`: every point of `C` is either the apex or lies on a
-segment from the apex to a point of the intrinsic frontier. -/
+/-- Coning a triangulation of the intrinsic frontier of a compact convex set {lean}`C` to a point of
+the intrinsic interior of {lean}`C` triangulates {lean}`C`: every point of {lean}`C` is either the
+apex or lies on a segment from the apex to a point of the intrinsic frontier. -/
 theorem space_cone_of_space_eq_intrinsicFrontier (hCc : IsCompact C) (hC : Convex ℝ C)
     (hK : K.space = intrinsicFrontier ℝ C) (hp : p ∈ intrinsicInterior ℝ C) :
     (K.cone p (.of_space_eq_intrinsicFrontier hC hK hp)).space = C := by

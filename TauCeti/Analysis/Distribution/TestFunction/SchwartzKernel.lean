@@ -12,45 +12,52 @@ import TauCeti.Analysis.Calculus.IteratedFDeriv.CompLinear
 import TauCeti.Analysis.Distribution.ContDiffMapSupportedIn
 import TauCeti.Analysis.Distribution.TestFunction.SmulLeft
 import TauCeti.Analysis.Normed.Operator.ContinuousLinearEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Schwartz kernel theorem for test functions supported in small compact sets
 
-Let `K₁' ⊆ ℝ^a` and `K₂' ⊆ ℝ^b` be compact sets that meet none of their translates by nonzero
-integer vectors (for instance sets of diameter less than one,
-`UnitAddTorus.eq_zero_of_add_mem_of_diam_lt_one`), and let `B` be a bilinear map on
-`𝓓_{K₁'}(ℝ^a, ℂ) × 𝓓_{K₂'}(ℝ^b, ℂ)` with values in a complex Banach space, continuous in the
-sense that `‖B φ ψ‖ ≤ C N_k(φ) N_k(ψ)` for one of the `C^k` seminorms `N_k`. For compact sets
-`K₁`, `K₂` in the interiors of `K₁'`, `K₂'`, this file constructs the kernel of `B` on
-`K₁ × K₂`: a continuous linear map `T` on `𝓓_{K₁ × K₂}(ℝ^a × ℝ^b, ℂ)` with
-`T (φ ⊗ ψ) = B φ ψ` for `φ` supported in `K₁` and `ψ` supported in `K₂`, where
-`(φ ⊗ ψ)(x, y) = φ x * ψ y` is `ContDiffMapSupportedIn.tensor`. Every continuous linear map on
-`𝓓_{K₁' × K₂'}` representing `B` on tensor products restricts to `T`
-(`LinearMap.exists_schwartzKernel_supportedIn`), so `T` is determined by `B` whenever such a
-kernel on `K₁' × K₂'` exists.
+Let $`K_1' \subseteq \mathbb{R}^a` and $`K_2' \subseteq \mathbb{R}^b` be compact sets that meet none
+of their translates by nonzero integer vectors (for instance sets of diameter less than one,
+{name}`UnitAddTorus.eq_zero_of_add_mem_of_diam_lt_one`), and let $`B` be a bilinear map on
+$`\mathcal{D}_{K_1'}(\mathbb{R}^a, \mathbb{C}) \times \mathcal{D}_{K_2'}(\mathbb{R}^b, \mathbb{C})`
+with values in a complex Banach space, continuous in the sense that
+$`\|B \varphi \psi\| \le C N_k(\varphi) N_k(\psi)` for one of the $`C^k` seminorms $`N_k`. For
+compact sets $`K_1`, $`K_2` in the interiors of $`K_1'`, $`K_2'`, this file constructs the kernel of
+$`B` on $`K_1 \times K_2`: a continuous linear map $`T` on
+$`\mathcal{D}_{K_1 \times K_2}(\mathbb{R}^a \times \mathbb{R}^b, \mathbb{C})` with
+$`T (\varphi \otimes \psi) = B \varphi \psi` for $`\varphi` supported in $`K_1` and $`\psi`
+supported in $`K_2`, where $`(\varphi \otimes \psi)(x, y) = \varphi(x) \cdot \psi(y)` is
+{name}`ContDiffMapSupportedIn.tensor`. Every continuous linear map on
+$`\mathcal{D}_{K_1' \times K_2'}` representing $`B` on tensor products restricts to $`T`
+({forward}`LinearMap.exists_schwartzKernel_supportedIn`), so $`T` is determined by $`B` whenever
+such a kernel on $`K_1' \times K_2'` exists.
 
 The proof transfers the Schwartz kernel theorem on the torus
-(`LinearMap.existsUnique_schwartzKernel`) to these compact sets. Fix cutoffs `χᵢ` supported in
-`Kᵢ'` and equal to one on `Kᵢ`. The bilinear map `(f, g) ↦ B (χ₁ f) (χ₂ g)` on smooth functions
-on the tori `(ℝ / ℤ)^a` and `(ℝ / ℤ)^b` is continuous for the `C^k` norms, so it has a kernel
-`K` on the product torus, and `T Φ` is `K` applied to the periodization of `Φ`
-(`UnitAddTorus.periodize`). The cutoffs come from
-`ContDiffMapSupportedIn.exists_eqOn_one_of_subset_interior`, and the Leibniz bound
-`ContDiffMapSupportedIn.seminorm_bilinLeftCLM_mul_le` controls the `C^k` seminorms of the cut-off
-functions. Since `Kᵢ'` meets none of its integer translates, the
-periodization of `φ` cut off by `χ₁` is `φ` again, and periodization takes tensor products to
-tensor products; this gives `T (φ ⊗ ψ) = B φ ψ`. For the comparison, a map `T'` as above
-induces `h ↦ T' ((χ₁ ⊗ χ₂) h)` on the product torus, which represents the same bilinear map on
-the torus, hence is `K` by uniqueness there.
+({name}`LinearMap.existsUnique_schwartzKernel`) to these compact sets. Fix cutoffs $`\chi_i`
+supported in $`K_i'` and equal to one on $`K_i`. The bilinear map
+$`(f, g) \mapsto B(\chi_1 f, \chi_2 g)` on smooth functions on the tori
+$`(\mathbb{R} / \mathbb{Z})^a` and $`(\mathbb{R} / \mathbb{Z})^b` is continuous for the $`C^k`
+norms, so it has a kernel $`K` on the product torus, and $`T \Phi` is $`K` applied to the
+periodization of $`\Phi` ({name}`UnitAddTorus.periodize`). The cutoffs come from
+{name}`ContDiffMapSupportedIn.exists_eqOn_one_of_subset_interior`, and the Leibniz bound
+{name}`ContDiffMapSupportedIn.seminorm_bilinLeftCLM_mul_le` controls the $`C^k` seminorms of the
+cut-off functions. Since $`K_i'` meets none of its integer translates, the periodization of
+$`\varphi` cut off by $`\chi_1` is $`\varphi` again, and periodization takes tensor products to
+tensor products; this gives $`T (\varphi \otimes \psi) = B \varphi \psi`. For the comparison, a map
+$`T'` as above induces $`h \mapsto T' ((\chi_1 \otimes \chi_2) h)` on the product torus, which
+represents the same bilinear map on the torus, hence is $`K` by uniqueness there.
 
 ## Main results
 
-* `LinearMap.exists_schwartzKernel_supportedIn`: existence of the kernel on `K₁ × K₂` and its
-  agreement with every kernel on `K₁' × K₂'`.
+* {forward}`LinearMap.exists_schwartzKernel_supportedIn`: existence of the kernel on
+  $`K_1 \times K_2` and its agreement with every kernel on $`K_1' \times K_2'`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, proof of Theorem 5.2.1 (the Schwartz kernel theorem, proved by Fourier series
   on a cube).
 -/
@@ -72,7 +79,8 @@ section Cutoff
 
 variable {d : Type*} [Fintype d] {K : Compacts (d → ℝ)}
 
-/-- The lift of a smooth function on the torus, multiplied by a cutoff `χ` supported in `K`. -/
+/-- The lift of a smooth function on the torus, multiplied by a cutoff {lean}`χ` supported in
+{lean}`K`. -/
 private def cutoffLift (χ : 𝓓_{K}(d → ℝ, ℂ)) : smoothFunctions d →ₗ[ℂ] 𝓓_{K}(d → ℝ, ℂ) where
   toFun f := bilinLeftCLM (ContinuousLinearMap.mul ℂ ℂ) (mem_smoothFunctions.1 f.property) χ
   map_add' f g := by
@@ -88,7 +96,8 @@ private theorem cutoffLift_apply (χ : 𝓓_{K}(d → ℝ, ℂ)) (f : smoothFunc
     cutoffLift χ f x = χ x * (f : UnitAddTorus d → ℂ) (fun i ↦ (x i : UnitAddCircle)) :=
   (rfl)
 
-/-- The `C^k` seminorm of `χ f` is bounded by `2 ^ k N_k(χ) M` for `DerivBound k M f`. -/
+/-- The $`C^k` seminorm of $`\chi f` is bounded by $`2^k N_k(\chi) M` for
+{lean}`DerivBound k M (f : UnitAddTorus d → ℂ)`. -/
 private theorem supSeminorm_cutoffLift_le (χ : 𝓓_{K}(d → ℝ, ℂ)) {f : smoothFunctions d}
     {k : ℕ} {M : ℝ} (hf : DerivBound k M (f : UnitAddTorus d → ℂ)) :
     ContDiffMapSupportedIn.supSeminorm ℂ _ ℂ ⊤ K k (cutoffLift χ f) ≤
@@ -99,7 +108,7 @@ private theorem supSeminorm_cutoffLift_le (χ : 𝓓_{K}(d → ℝ, ℂ)) {f : s
     (fun j hj x ↦ hf.norm_iteratedFDeriv_le hj x) (Finset.mem_Iic.1 hi)
 
 /-- On a set meeting none of its nonzero integer translates, a cutoff equal to one on the
-support of `φ` recovers `φ` from its periodization. -/
+support of {lean}`φ` recovers {lean}`φ` from its periodization. -/
 private theorem cutoffLift_periodize {K' : Compacts (d → ℝ)}
     (hK : ∀ x ∈ K, ∀ ℓ : d → ℤ, x + (fun i ↦ (ℓ i : ℝ)) ∈ K → ℓ = 0) (χ : 𝓓_{K}(d → ℝ, ℂ))
     (hKK' : K' ≤ K) (hχ : EqOn χ 1 K') (φ : 𝓓_{K'}(d → ℝ, ℂ)) :
@@ -122,7 +131,7 @@ section Prod
 
 variable {a b : Type*}
 
-/-- The identification of `ℝ^(a ⊕ b)` with `ℝ^a × ℝ^b`. -/
+/-- The identification of $`\mathbb{R}^{a \oplus b}` with $`\mathbb{R}^a \times \mathbb{R}^b`. -/
 private abbrev splitEquiv (a b : Type*) :
     (a ⊕ b → ℝ) ≃L[ℝ] (a → ℝ) × (b → ℝ) :=
   ContinuousLinearEquiv.sumPiEquivProdPi ℝ a b fun _ ↦ ℝ
@@ -146,8 +155,8 @@ variable [Fintype a] [Fintype b]
 
 variable {L : Compacts ((a → ℝ) × (b → ℝ))}
 
-/-- The periodization to the product torus `UnitAddTorus (a ⊕ b)` of a smooth function on
-`ℝ^a × ℝ^b` supported in a compact set. -/
+/-- The periodization to the product torus {lean}`UnitAddTorus (a ⊕ b)` of a smooth function on
+$`\mathbb{R}^a \times \mathbb{R}^b` supported in a compact set. -/
 private def periodizeProd : 𝓓_{L}((a → ℝ) × (b → ℝ), ℂ) →ₗ[ℂ] smoothFunctions (a ⊕ b) where
   toFun Φ := ⟨periodize (Φ ∘ splitEquiv a b),
     periodize_mem_smoothFunctions (Φ.contDiff.comp (splitEquiv a b).contDiff)
@@ -170,8 +179,8 @@ private theorem periodizeProd_tensor {K₁ : Compacts (a → ℝ)} {K₂ : Compa
   Subtype.ext ((congrArg periodize (funext fun x ↦ φ.tensor_apply ψ (splitEquiv a b x))).trans
     (periodize_tensor φ.hasCompactSupport ψ.hasCompactSupport))
 
-/-- If `L` lies in a product of sets meeting none of their nonzero integer translates, the
-`C^N` norms of the periodization of `Φ` are bounded by the `C^N` seminorm of `Φ`. -/
+/-- If {lean}`L` lies in a product of sets meeting none of their nonzero integer translates, the
+$`C^N` norms of the periodization of {lean}`Φ` are bounded by the $`C^N` seminorm of {lean}`Φ`. -/
 private theorem derivBound_periodizeProd {S₁ : Set (a → ℝ)} {S₂ : Set (b → ℝ)}
     (hS₁ : ∀ x ∈ S₁, ∀ ℓ : a → ℤ, x + (fun i ↦ (ℓ i : ℝ)) ∈ S₁ → ℓ = 0)
     (hS₂ : ∀ y ∈ S₂, ∀ ℓ : b → ℤ, y + (fun i ↦ (ℓ i : ℝ)) ∈ S₂ → ℓ = 0)
@@ -192,8 +201,8 @@ private theorem derivBound_periodizeProd {S₁ : Set (a → ℝ)} {S₂ : Set (b
     exact (norm_iteratedFDeriv_apply_le_seminorm_top ℂ).trans
       (Seminorm.le_finset_sup_apply (Finset.mem_Iic.2 hj))
 
-/-- The lift of a smooth function on the product torus to `ℝ^a × ℝ^b`, multiplied by a cutoff
-`χ` supported in `L`. -/
+/-- The lift of a smooth function on the product torus to $`\mathbb{R}^a \times \mathbb{R}^b`,
+multiplied by a cutoff {lean}`χ` supported in {lean}`L`. -/
 private def cutoffLiftProd (χ : 𝓓_{L}((a → ℝ) × (b → ℝ), ℂ)) :
     smoothFunctions (a ⊕ b) →ₗ[ℂ] 𝓓_{L}((a → ℝ) × (b → ℝ), ℂ) where
   toFun h := bilinLeftCLM (ContinuousLinearMap.mul ℂ ℂ)
@@ -242,8 +251,9 @@ private theorem cutoffLiftProd_tensor {K₁ : Compacts (a → ℝ)} {K₂ : Comp
     _root_.UnitAddTorus.tensor_apply, ContinuousLinearEquiv.sumPiEquivProdPi_symm_apply]
   ring
 
-/-- If `L` lies in a product of sets meeting none of their nonzero integer translates and a
-cutoff supported in that product is one on `L`, the cutoff recovers `Φ` from its periodization. -/
+/-- If {lean}`L` lies in a product of sets meeting none of their nonzero integer translates and a
+cutoff supported in that product is one on {lean}`L`, the cutoff recovers {lean}`Φ` from its
+periodization. -/
 private theorem cutoffLiftProd_periodizeProd {K₁ : Compacts (a → ℝ)} {K₂ : Compacts (b → ℝ)}
     (hK₁ : ∀ x ∈ K₁, ∀ ℓ : a → ℤ, x + (fun i ↦ (ℓ i : ℝ)) ∈ K₁ → ℓ = 0)
     (hK₂ : ∀ y ∈ K₂, ∀ ℓ : b → ℤ, y + (fun i ↦ (ℓ i : ℝ)) ∈ K₂ → ℓ = 0)
@@ -278,8 +288,8 @@ variable {a b : Type*} [Fintype a] [Fintype b]
   {K₁ K₁' : Compacts (a → ℝ)} {K₂ K₂' : Compacts (b → ℝ)}
 
 omit [CompleteSpace F] in
-/-- A bilinear map bounded by a product of `C^k` seminorms induces, through cutoffs, a bilinear
-map on smooth functions on two tori which is continuous for the `C^k` norms. -/
+/-- A bilinear map bounded by a product of $`C^k` seminorms induces, through cutoffs, a bilinear
+map on smooth functions on two tori which is continuous for the $`C^k` norms. -/
 private theorem exists_bound_compl₁₂_cutoffLift
     (B : 𝓓_{K₁'}(a → ℝ, ℂ) →ₗ[ℂ] 𝓓_{K₂'}(b → ℝ, ℂ) →ₗ[ℂ] F)
     (hB : ∃ (C : ℝ) (k : ℕ), ∀ φ ψ, ‖B φ ψ‖ ≤
@@ -309,8 +319,9 @@ private theorem exists_bound_compl₁₂_cutoffLift
     _ = _ := by ring
 
 omit [CompleteSpace F] in
-/-- A continuous linear map on `𝓓_L(ℝ^a × ℝ^b, ℂ)`, composed with a cutoff lift from the product
-torus, is continuous for one of the `C^N` norms on the torus. -/
+/-- A continuous linear map on $`\mathcal{D}_L(\mathbb{R}^a \times \mathbb{R}^b, \mathbb{C})`,
+composed with a cutoff lift from the product torus, is continuous for one of the $`C^N` norms on the
+torus. -/
 private theorem exists_bound_comp_cutoffLiftProd {L : Compacts ((a → ℝ) × (b → ℝ))}
     (T' : 𝓓_{L}((a → ℝ) × (b → ℝ), ℂ) →L[ℂ] F) (χ : 𝓓_{L}((a → ℝ) × (b → ℝ), ℂ)) :
     ∃ (C : ℝ) (N : ℕ), ∀ (h : smoothFunctions (a ⊕ b)) M,
@@ -330,12 +341,16 @@ private theorem exists_bound_comp_cutoffLiftProd {L : Compacts ((a → ℝ) × (
   exact Seminorm.finset_sup_apply_le (by positivity) fun i hi ↦
     supSeminorm_cutoffLiftProd_le _ hM (hN i hi)
 
-/-- **The Schwartz kernel theorem for test functions supported in compact sets.** Let `K₁'` and
-`K₂'` be compact sets meeting none of their translates by nonzero integer vectors, and let `B` be
-a bilinear map on `𝓓_{K₁'}(ℝ^a, ℂ) × 𝓓_{K₂'}(ℝ^b, ℂ)` bounded by a product of `C^k` seminorms.
-For compact sets `K₁`, `K₂` in the interiors of `K₁'`, `K₂'` there is a continuous linear map `T`
-on `𝓓_{K₁ × K₂}(ℝ^a × ℝ^b, ℂ)` with `T (φ ⊗ ψ) = B φ ψ`, and every continuous linear map `T'` on
-`𝓓_{K₁' × K₂'}(ℝ^a × ℝ^b, ℂ)` with `T' (φ ⊗ ψ) = B φ ψ` restricts to `T`. -/
+/-- *The Schwartz kernel theorem for test functions supported in compact sets.* Let {lean}`K₁'` and
+{lean}`K₂'` be compact sets meeting none of their translates by nonzero integer vectors, and let
+{lean}`B` be a bilinear map on
+$`\mathcal{D}_{K_1'}(\mathbb{R}^a, \mathbb{C}) \times \mathcal{D}_{K_2'}(\mathbb{R}^b, \mathbb{C})`
+bounded by a product of $`C^k` seminorms. For compact sets {lean}`K₁`, {lean}`K₂` in the interiors
+of {lean}`K₁'`, {lean}`K₂'` there is a continuous linear map $`T` on
+$`\mathcal{D}_{K_1 \times K_2}(\mathbb{R}^a \times \mathbb{R}^b, \mathbb{C})` with
+$`T (\varphi \otimes \psi) = B \varphi \psi`, and every continuous linear map $`T'` on
+$`\mathcal{D}_{K_1' \times K_2'}(\mathbb{R}^a \times \mathbb{R}^b, \mathbb{C})` with
+$`T' (\varphi \otimes \psi) = B \varphi \psi` restricts to $`T`. -/
 theorem exists_schwartzKernel_supportedIn
     (B : 𝓓_{K₁'}(a → ℝ, ℂ) →ₗ[ℂ] 𝓓_{K₂'}(b → ℝ, ℂ) →ₗ[ℂ] F)
     (hB : ∃ (C : ℝ) (k : ℕ), ∀ φ ψ, ‖B φ ψ‖ ≤

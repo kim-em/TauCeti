@@ -16,46 +16,49 @@ set_option doc.verso true
 # The Jacobian equation along the interpolation of a convex gradient
 
 Let $`E` be a finite-dimensional real inner product space with an additive Haar measure $`\rho`, and
-let `f : E → EReal` be convex (convex real epigraph, never `⊥`), with real representative
-`F x = (f x).toReal` and $`D` the interior of its effective domain. For $`0 \le t \le 1` the
-_interpolating map_ $`T_t x = (1 - t) \cdot x + t \cdot \nabla F x` moves each point a fraction $`t`
-of the way to its image under the gradient. For a law $`\mu`, the laws $`\mu_t = (T_t)_+ \mu` form
-McCann's displacement interpolation from $`\mu_0 = \mu` to $`\mu_1 = (\nabla F)_+ \mu`; when
-$`\nabla F` is the Brenier map of $`\mu` they trace the quadratic Wasserstein geodesic from $`\mu`
-to its target.
+let {forward_lean (ns := TauCeti)}`(f : E → EReal)` be convex (convex real epigraph, never
+{lean}`(⊥ : EReal)`), with real representative $`F x = \operatorname{toReal}(f(x))` and $`D` the
+interior of its effective domain. For $`0 \le t \le 1` the _interpolating map_
+$`T_t x = (1 - t) \cdot x + t \cdot \nabla F x` moves each point a fraction $`t` of the way to its
+image under the gradient. For a law $`\mu`, the laws $`\mu_t = (T_t)_+ \mu` form McCann's
+displacement interpolation from $`\mu_0 = \mu` to $`\mu_1 = (\nabla F)_+ \mu`; when $`\nabla F` is
+the Brenier map of $`\mu` they trace the quadratic Wasserstein geodesic from $`\mu` to its target.
 
 This file shows that for $`t < 1` the interpolating map never concentrates mass, however degenerate
 $`\nabla F` is. At a point $`x` where the subdifferential of $`f` is the single gradient
 $`\nabla F x` with a first-order expansion $`y' = \nabla F x + H x (x' - x) + o(\|x' - x\|)` (by
 Alexandrov's theorem, almost every point of $`D`), the interpolating map has derivative
-$`J_t x = (1 - t) \cdot 1 + t \cdot H x` within the set of such points. Since `H x` is a positive
+$`J_t x = (1 - t) \cdot 1 + t \cdot H x` within the set of such points. Since $`H x` is a positive
 operator, $`\det(J_t(x)) > 0` for $`t < 1`. Monotonicity of the subdifferential gives
 $`(1 - t) \|x_1 - x_2\| \le \|T_t x_1 - T_t x_2\|`, so $`T_t` is injective there. Mathlib's change
 of variables formula therefore applies with no degenerate part:
 
-  `∫_{Tₜ(s)} g dρ = ∫_s det (Jₜ x) g (Tₜ x) dρ`.
+  $`\int_{T_t(s)} g \, d\rho = \int_s \det(J_t x) \, g(T_t x) \, d\rho`.
 
 Consequently, for $`0 \le t < 1` and every measure $`\mu \ll \rho` carried by $`D` (such a measure
 is s-finite, since $`\rho` is):
 
 * $`\mu_t` is absolutely continuous with respect to $`\rho`, even when $`\mu_1` is not;
-* the densities satisfy the *Jacobian equation* `dμ/dρ (x) = det (Jₜ x) * dμₜ/dρ (Tₜ x)` for
-  $`\rho`-almost every $`x \in D`, and `dμ/dρ = 0` almost everywhere off $`D`;
+* the densities satisfy the *Jacobian equation*
+  $`\frac{d\mu}{d\rho}(x) = \det(J_t x) \cdot \frac{d\mu_t}{d\rho}(T_t x)` for $`\rho`-almost every
+  $`x \in D`, and $`\frac{d\mu}{d\rho} = 0` almost everywhere off $`D`;
 * integrals of the density of $`\mu_t` are integrals over the source:
-  `∫ Φ (dμₜ/dρ) dρ = ∫_D det (Jₜ x) Φ (dμ/dρ (x) / det (Jₜ x)) dρ` whenever $`\Phi 0 = 0`.
+  $`\int \Phi\left(\frac{d\mu_t}{d\rho}\right) d\rho = \int_D \det(J_t x) \, \Phi\left(\frac{d\mu}{d\rho}(x) / \det(J_t x)\right) d\rho`
+  whenever $`\Phi 0 = 0`.
 
 The last formula, applied to the positive and negative parts of $`U`, rewrites the internal energy
-`∫ U (dμₜ/dρ) dρ` of the interpolant as an integral against the fixed source, in which $`t` enters
-only through $`\det(J_t(x))`. Since $`A \mapsto \det A^{1 / n}` is concave on positive operators
-(`LinearMap.concaveOn_det_rpow`), this is the formula behind McCann's displacement convexity of
-internal energies.
+$`\int U\left(\frac{d\mu_t}{d\rho}\right) d\rho` of the interpolant as an integral against the fixed
+source, in which $`t` enters only through $`\det(J_t(x))`. Since $`A \mapsto \det A^{1 / n}` is
+concave on positive operators
+({name (scope := "TauCeti.Analysis.Matrix.MinkowskiDeterminant")}`LinearMap.concaveOn_det_rpow`),
+this is the formula behind McCann's displacement convexity of internal energies.
 
 At $`t = 1` the interpolating map is the gradient itself, whose Jacobian $`\det(H(x))` may vanish.
-The gradient is injective where $`\det(H(x)) \ne 0` and maps the degenerate set `{det (H x) = 0}` to
-a null set, so the endpoint $`\mu_1 = (\nabla F)_+ \mu` splits into an absolutely continuous part,
-the image of $`\mu` restricted to the nondegenerate set, and a singular part of total mass
-`μ {det (H x) = 0}`. The integral formula above then holds at $`t = 1` for the absolutely continuous
-part.
+The gradient is injective where $`\det(H(x)) \ne 0` and maps the degenerate set $`\{\det(H x) = 0\}`
+to a null set, so the endpoint $`\mu_1 = (\nabla F)_+ \mu` splits into an absolutely continuous
+part, the image of $`\mu` restricted to the nondegenerate set, and a singular part of total mass
+$`\mu(\{\det(H x) = 0\})`. The integral formula above then holds at $`t = 1` for the absolutely
+continuous part.
 
 ## Main statements
 
@@ -68,7 +71,7 @@ part.
 * {forward}`TauCeti.lintegral_comp_rnDeriv_map_smul_add_smul_gradient` — integrals of functions of
   the density of an interpolant, as integrals over the source;
 * {forward}`TauCeti.singularPart_map_gradient_apply_univ` — the singular part of the endpoint
-  $`(\nabla F)_+ \mu` has total mass `μ {det (H x) = 0}`;
+  $`(\nabla F)_+ \mu` has total mass $`\mu(\{\det(H x) = 0\})`;
 * {forward}`TauCeti.lintegral_comp_rnDeriv_map_gradient` — integrals of functions of the density of
   the endpoint, as integrals over the source.
 
@@ -155,7 +158,7 @@ private theorem measurableSet_image_smul_add_smul_gradient [MeasurableSpace E] [
 variable [MeasurableSpace E] [BorelSpace E] (ρ : Measure E) [ρ.IsAddHaarMeasure]
 
 /-- If almost every point of the interior $`D` of the effective domain of a convex {lean}`f` has a
-first-order expansion of the subdifferential with derivative `H x`, then every measure
+first-order expansion of the subdifferential with derivative $`H x`, then every measure
 $`\mu \ll \rho` carried by $`D` is carried by the measurable set of points supplied by
 {name}`exists_measurableSet_ae_eq_interior_subdifferential_eq_gradient`, on which {lean}`H` agrees
 with a measurable $`H'`; the expansion is stated for $`H'`. -/
@@ -178,10 +181,11 @@ private theorem exists_measurableSet_restrict_eq_self
 /-- *Change of variables along the interpolating map.* Let {lean}`s` be a measurable set at each
 point of which the subdifferential of {lean}`f : E → EReal` is the single gradient $`\nabla F x` of
 its real representative, with the expansion $`y' = \nabla F x + H x (x' - x) + o(\|x' - x\|)` for a
-positive `H x`. For $`0 \le t < 1` the interpolating map
+positive $`H x`. For $`0 \le t < 1` the interpolating map
 $`T_t x = (1 - t) \cdot x + t \cdot \nabla F x` is injective on {lean}`s`, with derivative
 $`(1 - t) \cdot 1 + t \cdot H x` of positive determinant, so for every additive Haar measure
-{lean}`ρ` and every {lean}`g`, `∫_{Tₜ(s)} g dρ = ∫_s det ((1 - t) • 1 + t • H x) g (Tₜ x) dρ`. -/
+{lean}`ρ` and every {lean}`g`,
+$`\int_{T_t(s)} g \, d\rho = \int_s \det((1 - t) \cdot 1 + t \cdot H x) \, g(T_t x) \, d\rho`. -/
 theorem withDensity_image_smul_add_smul_gradient_eq_setLIntegral {H : E → E →L[ℝ] E}
     {s : Set E} (hs : MeasurableSet s)
     (hP : ∀ x ∈ s, subdifferential (innerₗ E) f x = {(∇ fun x' => (f x').toReal) x} ∧
@@ -215,12 +219,13 @@ private theorem withDensity_image_smul_add_smul_gradient_eq_setLIntegral_of_subs
     (fun x hx => hS x (hsS hx)) ht₀ ht₁
 
 /-- *Interpolants of an absolutely continuous law are absolutely continuous.* Let
-{lean}`f : E → EReal` be convex (convex real epigraph, never `⊥`), with real representative $`F`,
-and let {lean}`μ` be a measure absolutely continuous with respect to an additive Haar measure
-{lean}`ρ` and carried by the interior of the effective domain of {lean}`f`. For $`0 \le t < 1`, the
-pushforward of {lean}`μ` by the interpolating map $`x \mapsto (1 - t) \cdot x + t \cdot \nabla F x`
-is absolutely continuous with respect to {lean}`ρ`. This holds whether or not the pushforward
-$`(\nabla F)_+ \mu` at $`t = 1` is absolutely continuous. -/
+{lean}`f : E → EReal` be convex (convex real epigraph, never {lean}`(⊥ : EReal)`), with real
+representative $`F`, and let {lean}`μ` be a measure absolutely continuous with respect to an
+additive Haar measure {lean}`ρ` and carried by the interior of the effective domain of {lean}`f`.
+For $`0 \le t < 1`, the pushforward of {lean}`μ` by the interpolating map
+$`x \mapsto (1 - t) \cdot x + t \cdot \nabla F x` is absolutely continuous with respect to
+{lean}`ρ`. This holds whether or not the pushforward $`(\nabla F)_+ \mu` at $`t = 1` is absolutely
+continuous. -/
 theorem map_smul_add_smul_gradient_absolutelyContinuous (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2})
     (hbot : ∀ x, f x ≠ ⊥) {μ : Measure E} (hμ : μ ≪ ρ)
     (hμD : ∀ᵐ x ∂μ, x ∈ interior {x | f x ≠ ⊤}) {t : ℝ} (ht₀ : 0 ≤ t) (ht₁ : t < 1) :
@@ -239,15 +244,15 @@ theorem map_smul_add_smul_gradient_absolutelyContinuous (hf : Convex ℝ {p : E 
     (withDensity_image_smul_add_smul_gradient_eq_setLIntegral_of_subset ρ hS ht₀ ht₁) hμ
 
 /-- *The Jacobian equation along the interpolation of a convex gradient.* Let {lean}`f : E → EReal`
-be convex (convex real epigraph, never `⊥`), with real representative $`F` and $`D` the interior of
-its effective domain, and let `H x` be, for almost every $`x \in D`, a first-order expansion of the
-subdifferential of {lean}`f` at $`x` (the Alexandrov Hessian, see
+be convex (convex real epigraph, never {lean}`(⊥ : EReal)`), with real representative $`F` and $`D`
+the interior of its effective domain, and let $`H x` be, for almost every $`x \in D`, a first-order
+expansion of the subdifferential of {lean}`f` at $`x` (the Alexandrov Hessian, see
 {name}`rnDeriv_mongeAmpereMeasure_withDensity_ae_eq`). Let {lean}`μ` be a measure, absolutely
 continuous with respect to an additive Haar measure {lean}`ρ` and carried by $`D`, and let
 $`0 \le t < 1`. Then the density of {lean}`μ` and the density of its interpolant
 $`\mu_t = (T_t)_+ \mu`, with $`T_t x = (1 - t) \cdot x + t \cdot \nabla F x`, satisfy
-`dμ/dρ (x) = det ((1 - t) • 1 + t • H x) * dμₜ/dρ (Tₜ x)` for almost every $`x \in D`, and
-`dμ/dρ = 0` almost everywhere off $`D`. -/
+$`\frac{d\mu}{d\rho}(x) = \det((1 - t) \cdot 1 + t \cdot H x) \cdot \frac{d\mu_t}{d\rho}(T_t x)` for
+almost every $`x \in D`, and $`\frac{d\mu}{d\rho} = 0` almost everywhere off $`D`. -/
 theorem rnDeriv_ae_eq_indicator_ofReal_det_mul_rnDeriv_map_smul_add_smul_gradient
     (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2}) (hbot : ∀ x, f x ≠ ⊥) {H : E → E →L[ℝ] E}
     (hH : ∀ᵐ x ∂ρ, x ∈ interior {x | f x ≠ ⊤} → ∃ y, (fun p : E × E => p.2 - y - H x (p.1 - x))
@@ -289,10 +294,11 @@ of {name}`rnDeriv_ae_eq_indicator_ofReal_det_mul_rnDeriv_map_smul_add_smul_gradi
 $`\mu_t = (T_t)_+ \mu` with $`T_t x = (1 - t) \cdot x + t \cdot \nabla F x` and $`0 \le t < 1`, and
 write $`J_t x = (1 - t) \cdot 1 + t \cdot H x`. For every
 $`\Phi : \mathbb{R}\ge0\infty \to \mathbb{R}\ge0\infty` with {lean}`Φ 0 = 0`,
-`∫ Φ (dμₜ/dρ) dρ = ∫_D det (Jₜ x) * Φ (dμ/dρ (x) / det (Jₜ x)) dρ`, where $`D` is the interior of
-the effective domain of {lean}`f`. For an internal energy `∫ U (dμₜ/dρ) dρ` with `U 0 = 0`, applied
-to the positive and negative parts of $`U`, this moves the time dependence from the density into the
-Jacobian $`\det(J_t(x))`. -/
+$`\int \Phi\left(\frac{d\mu_t}{d\rho}\right) d\rho = \int_D \det(J_t x) \cdot \Phi\left(\frac{d\mu}{d\rho}(x) / \det(J_t x)\right) d\rho`,
+where $`D` is the interior of the effective domain of {lean}`f`. For an internal energy
+$`\int U\left(\frac{d\mu_t}{d\rho}\right) d\rho` with $`U(0) = 0`, applied to the positive and
+negative parts of $`U`, this moves the time dependence from the density into the Jacobian
+$`\det(J_t(x))`. -/
 theorem lintegral_comp_rnDeriv_map_smul_add_smul_gradient
     (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2}) (hbot : ∀ x, f x ≠ ⊥) {H : E → E →L[ℝ] E}
     (hH : ∀ᵐ x ∂ρ, x ∈ interior {x | f x ≠ ⊤} → ∃ y, (fun p : E × E => p.2 - y - H x (p.1 - x))
@@ -354,10 +360,10 @@ private theorem map_restrict_gradient_mutuallySingular
 $`D` of the effective domain, there is a measurable $`Z \subseteq D` on which $`\det(H(x)) > 0` and
 $`\nabla F` is injective with measurable images of measurable sets, on which {lean}`H` agrees with a
 measurable $`H'` giving the change of variables along $`\nabla F` with Jacobian $`\det(H'(x))`, and
-such that $`\det(H(x)) = 0` at almost every point of `D \ Z`. The gradient pushes {lean}`μ`
+such that $`\det(H(x)) = 0` at almost every point of $`D \setminus Z`. The gradient pushes {lean}`μ`
 restricted to $`Z` to a measure absolutely continuous with respect to {lean}`ρ`, and {lean}`μ`
-restricted to $`Z^c`, which is {lean}`μ` restricted to `{x | det (H x) = 0}`, to a measure singular
-with respect to {lean}`ρ`. -/
+restricted to $`Z^c`, which is {lean}`μ` restricted to {lean}`{x | (H x).det = 0}`, to a measure
+singular with respect to {lean}`ρ`. -/
 private theorem exists_map_gradient_restrict_decomposition
     (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2}) (hbot : ∀ x, f x ≠ ⊥) {H : E → E →L[ℝ] E}
     (hH : ∀ᵐ x ∂ρ, x ∈ interior {x | f x ≠ ⊤} → ∃ y, (fun p : E × E => p.2 - y - H x (p.1 - x))
@@ -414,14 +420,14 @@ private theorem exists_map_gradient_restrict_decomposition
       (fun x hx => hS x hx.1) (fun x hx => not_not.1 fun h => hx.2 ⟨hx.1, h⟩) μ
 
 /-- *The singular part of the pushforward by the gradient.* Let {lean}`f : E → EReal` be convex
-(convex real epigraph, never `⊥`), with real representative $`F` and $`D` the interior of its
-effective domain, and let `H x` be, for almost every $`x \in D`, a first-order expansion of the
-subdifferential of {lean}`f` at $`x` (the Alexandrov Hessian, see
+(convex real epigraph, never {lean}`(⊥ : EReal)`), with real representative $`F` and $`D` the
+interior of its effective domain, and let $`H x` be, for almost every $`x \in D`, a first-order
+expansion of the subdifferential of {lean}`f` at $`x` (the Alexandrov Hessian, see
 {name}`rnDeriv_mongeAmpereMeasure_withDensity_ae_eq`). Let {lean}`μ` be a measure, absolutely
 continuous with respect to an additive Haar measure {lean}`ρ` and carried by $`D`. Then the singular
 part of the endpoint $`\mu_1 = (\nabla F)_+ \mu` of the interpolation with respect to {lean}`ρ` has
-total mass `μ {x | det (H x) = 0}`: the gradient collapses the degenerate set, and only it, to a
-null set. -/
+total mass {lean}`μ {x | (H x).det = 0}`: the gradient collapses the degenerate set, and only it, to
+a null set. -/
 theorem singularPart_map_gradient_apply_univ (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2})
     (hbot : ∀ x, f x ≠ ⊥) {H : E → E →L[ℝ] E}
     (hH : ∀ᵐ x ∂ρ, x ∈ interior {x | f x ≠ ⊤} → ∃ y, (fun p : E × E => p.2 - y - H x (p.1 - x))
@@ -445,10 +451,10 @@ theorem singularPart_map_gradient_apply_univ (hf : Convex ℝ {p : E × ℝ | f 
 Under the hypotheses of {name}`singularPart_map_gradient_apply_univ`, for every
 $`\Phi : \mathbb{R}\ge0\infty \to \mathbb{R}\ge0\infty` with {lean}`Φ 0 = 0`, the absolutely
 continuous part of the endpoint $`\mu_1 = (\nabla F)_+ \mu` satisfies
-`∫ Φ (dμ₁/dρ) dρ = ∫_D det (H x) * Φ (dμ/dρ (x) / det (H x)) dρ`. This is the formula of
-{name}`lintegral_comp_rnDeriv_map_smul_add_smul_gradient` at $`t = 1`, where the Jacobian
-$`\det(H(x))` may vanish: the degenerate set contributes nothing to the right side, and its image
-carries the singular part of $`\mu_1`. -/
+$`\int \Phi\left(\frac{d\mu_1}{d\rho}\right) d\rho = \int_D \det(H x) \cdot \Phi\left(\frac{d\mu}{d\rho}(x) / \det(H x)\right) d\rho`.
+This is the formula of {name}`lintegral_comp_rnDeriv_map_smul_add_smul_gradient` at $`t = 1`, where
+the Jacobian $`\det(H(x))` may vanish: the degenerate set contributes nothing to the right side, and
+its image carries the singular part of $`\mu_1`. -/
 theorem lintegral_comp_rnDeriv_map_gradient (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2})
     (hbot : ∀ x, f x ≠ ⊥) {H : E → E →L[ℝ] E}
     (hH : ∀ᵐ x ∂ρ, x ∈ interior {x | f x ≠ ⊤} → ∃ y, (fun p : E × E => p.2 - y - H x (p.1 - x))

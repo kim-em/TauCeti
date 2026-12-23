@@ -9,15 +9,18 @@ public import TauCeti.Analysis.Convex.Sequence.SlopeData.Basic
 public import TauCeti.Analysis.Convex.Sequence.Rationality
 public import TauCeti.Data.Rat.Cast.Order
 import Mathlib.Data.Set.Finite.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rational presentations of finite convex envelopes
 
-A real height sequence has a unique finite rational unit-slope presentation exactly when
-it is convex, its finite domain is nonempty and finite, and all its finite heights are
-rational. The presentation uses the existing `FiniteSlopeData ℚ`; its real heights are
-obtained by applying `WithTop.map` to the rational heights. Equality is equality of heights,
-not a choice of subdivision.
+A real height sequence has a unique finite rational unit-slope presentation exactly when it is
+convex, its finite domain is nonempty and finite, and all its finite heights are rational. The
+presentation uses the existing {forward_lean (ns := TauCeti.FiniteSlopeData)}`FiniteSlopeData ℚ`;
+its real heights are obtained by applying {name}`WithTop.map` to the rational heights. Equality is
+equality of heights, not a choice of subdivision.
 
 In particular, the lower convex envelope of a nonempty finite set of rational points has
 such a presentation. Coefficient points may be missing, and the envelope need not pass
@@ -26,12 +29,13 @@ anchored presentation. Finiteness is essential: integral coefficient points can 
 irrational terminal ray.
 
 The construction reuses real slope extraction and its uniqueness from
-`FiniteSlopeData.exists_heights_eq_iff` and `FiniteSlopeData.heights_injective`, and the
-contact-based rationality theorem for finite envelopes.
+{name (full := TauCeti.FiniteSlopeData.exists_heights_eq_iff)}`FiniteSlopeData.exists_heights_eq_iff`
+and {name (full := TauCeti.FiniteSlopeData.heights_injective)}`FiniteSlopeData.heights_injective`,
+and the contact-based rationality theorem for finite envelopes.
 
 ## References
 
-* N. Koblitz, *p-adic Numbers, p-adic Analysis, and Zeta-Functions*, Chapter IV §3.
+* N. Koblitz, _p-adic Numbers, p-adic Analysis, and Zeta-Functions_, Chapter IV §3.
 -/
 
 public section

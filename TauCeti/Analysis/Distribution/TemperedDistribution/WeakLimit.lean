@@ -9,17 +9,22 @@ public import Mathlib.Analysis.Distribution.TemperedDistribution
 import TauCeti.Analysis.Convex.Uniform.Basic
 import TauCeti.Analysis.Normed.Module.Dual.Reflexive.WeakCompact
 import TauCeti.Topology.Algebra.Module.WeakSpace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Distributional limits of bounded sequences in `L²`
+# Distributional limits of bounded sequences in $`L^2`
 
-A sequence of functions bounded by `B` in `L²(E; H)`, with `H` a complex Hilbert space, that
-converges in the tempered distributions has as its limit an `L²` function of norm at most `B`
-(`MeasureTheory.Lp.exists_eq_toTemperedDistribution_and_norm_le_of_tendsto`). So an estimate which
-is uniform along an approximation passes to its distributional limit, without strong convergence.
+A sequence of functions bounded by $`B` in $`L^2(E; H)`, with $`H` a complex Hilbert space, that
+converges in the tempered distributions has as its limit an $`L^2` function of norm at most $`B`
+({forward}`MeasureTheory.Lp.exists_eq_toTemperedDistribution_and_norm_le_of_tendsto`). So an
+estimate which is uniform along an approximation passes to its distributional limit, without strong
+convergence.
 
-A bounded sequence in a Hilbert space has a weakly convergent subsequence, weak convergence in `L²`
-implies convergence in the tempered distributions, and the norm is weakly lower semicontinuous.
+A bounded sequence in a Hilbert space has a weakly convergent subsequence, weak convergence in
+$`L^2` implies convergence in the tempered distributions, and the norm is weakly lower
+semicontinuous.
 -/
 
 public section
@@ -33,9 +38,9 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpa
   [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
   {μ : Measure E} [μ.HasTemperateGrowth]
 
-/-- **Distributional limits of bounded sequences in `L²`.** If the functions `u n ∈ L²` have norm
-at most `B` and converge to `T` in the tempered distributions, then `T` is an `L²` function of
-norm at most `B`. -/
+/-- *Distributional limits of bounded sequences in $`L^2`.* If the functions $`u n \in L^2` have
+norm at most {lean}`B` and converge to {lean}`T` in the tempered distributions, then {lean}`T` is an
+$`L^2` function of norm at most {lean}`B`. -/
 theorem exists_eq_toTemperedDistribution_and_norm_le_of_tendsto {u : ℕ → Lp H 2 μ} {B : ℝ}
     (hu : ∀ n, ‖u n‖ ≤ B) {T : 𝓢'(E, H)}
     (hT : Tendsto (fun n ↦ (u n : 𝓢'(E, H))) atTop (𝓝 T)) :

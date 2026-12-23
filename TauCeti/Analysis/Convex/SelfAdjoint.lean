@@ -7,25 +7,29 @@ module
 
 public import Mathlib.Algebra.Star.Subalgebra
 public import Mathlib.Analysis.Convex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convexity of self-adjoint parts of submodules and star subalgebras
 
-In a `⋆`-module over a semiring `𝕜`, scalars from an ordered semiring `R` with trivial involution
-acting compatibly through `𝕜` commute with the involution. Consequently, the self-adjoint part
-`(S : Set A) ∩ selfAdjoint A` of any `𝕜`-submodule (`Submodule.convex_inter_selfAdjoint`) and in
-particular of any unital `⋆`-subalgebra (`StarSubalgebra.convex_inter_selfAdjoint`) is `R`-convex.
+In a $`\star`-module over a semiring $`\mathbb{k}`, scalars from an ordered semiring $`R` with
+trivial involution acting compatibly through $`\mathbb{k}` commute with the involution.
+Consequently, the self-adjoint part $`S \cap \operatorname{selfAdjoint}(A)` of any
+$`\mathbb{k}`-submodule ({forward}`Submodule.convex_inter_selfAdjoint`) and in particular of any
+unital $`\star`-subalgebra ({forward}`StarSubalgebra.convex_inter_selfAdjoint`) is $`R`-convex.
 
-For algebras of bounded operators over `ℝ` or `ℂ`, this provides the real convexity of the
-self-adjoint part used to compare closures in locally convex operator topologies.
+For algebras of bounded operators over $`\mathbb{R}` or $`\mathbb{C}`, this provides the real
+convexity of the self-adjoint part used to compare closures in locally convex operator topologies.
 -/
 
 public section
 
 namespace Submodule
 
-/-- The self-adjoint part of a `𝕜`-submodule of a `⋆`-module is convex over any ordered scalar
-semiring `R` with trivial involution acting compatibly through `𝕜`. -/
+/-- The self-adjoint part of a {lean}`𝕜`-submodule of a $`\star`-module is convex over any ordered
+scalar semiring {lean}`R` with trivial involution acting compatibly through {lean}`𝕜`. -/
 theorem convex_inter_selfAdjoint {𝕜 A : Type*} [Semiring 𝕜] [StarMul 𝕜] [AddCommGroup A]
     [StarAddMonoid A] [Module 𝕜 A] [StarModule 𝕜 A] (S : Submodule 𝕜 A) (R : Type*)
     [Semiring R] [PartialOrder R] [StarMul R] [TrivialStar R] [SMul R 𝕜] [Module R A]
@@ -41,8 +45,8 @@ end Submodule
 
 namespace StarSubalgebra
 
-/-- The self-adjoint part of a unital `⋆`-subalgebra over `𝕜` is convex over any ordered scalar
-semiring `R` with trivial involution acting compatibly through `𝕜`. -/
+/-- The self-adjoint part of a unital $`\star`-subalgebra over {lean}`𝕜` is convex over any ordered
+scalar semiring {lean}`R` with trivial involution acting compatibly through {lean}`𝕜`. -/
 theorem convex_inter_selfAdjoint {𝕜 A : Type*} [CommSemiring 𝕜] [StarRing 𝕜] [Ring A]
     [StarRing A] [Algebra 𝕜 A] [StarModule 𝕜 A] (S : StarSubalgebra 𝕜 A) (R : Type*)
     [Semiring R] [PartialOrder R] [StarMul R] [TrivialStar R] [SMul R 𝕜] [Module R A]

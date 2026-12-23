@@ -10,40 +10,49 @@ public import Mathlib.Topology.Algebra.Module.Star
 public import TauCeti.Analysis.Distribution.SchwartzSpace.Basic
 import Mathlib.Topology.Instances.RealVectorSpace
 import TauCeti.Analysis.Distribution.SchwartzSpace.Fourier
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugate-linear maps applied to the values of Schwartz functions
 
-A continuous conjugate-linear map `L : F →L⋆[ℂ] G`, for instance complex conjugation on `ℂ` or
-componentwise conjugation on `ℂʳ`, acts on Schwartz functions by `f ↦ L ∘ f`
-(`SchwartzMap.conjPostcompCLM`). For `L = conj` on `ℂ` this is the complex conjugation
-`SchwartzMap.conjCLM` of scalar Schwartz functions (`SchwartzMap.conjCLM_eq_conjPostcompCLM`).
+A continuous conjugate-linear map $`L` from $`F` to $`G`, for instance complex conjugation on
+$`\mathbb{C}` or componentwise conjugation on $`\mathbb{C}^r`, acts on Schwartz functions by
+$`f \mapsto L \circ f` ({forward}`SchwartzMap.conjPostcompCLM`). For $`L = \operatorname{conj}` on
+$`\mathbb{C}` this is the complex conjugation {name}`SchwartzMap.conjCLM` of scalar Schwartz
+functions ({forward}`SchwartzMap.conjCLM_eq_conjPostcompCLM`).
 
-Since `L` is conjugate-linear, it turns the character `e^{-2πi⟪x, ξ⟫}` of the Fourier transform into
-its conjugate `e^{2πi⟪x, ξ⟫}`, so it exchanges the Fourier transform and its inverse:
-`𝓕 (L ∘ f) = L ∘ 𝓕⁻ f` and `𝓕⁻ (L ∘ f) = L ∘ 𝓕 f`. Consequently it conjugates and reflects the
+Since $`L` is conjugate-linear, it turns the character $`e^{-2\pi i\langle x, \xi\rangle}` of the
+Fourier transform into its conjugate $`e^{2\pi i\langle x, \xi\rangle}`, so it exchanges the Fourier
+transform and its inverse: $`\mathcal{F} (L \circ f) = L \circ \mathcal{F}^- f` and
+$`\mathcal{F}^- (L \circ f) = L \circ \mathcal{F} f`. Consequently it conjugates and reflects the
 symbol of a Fourier multiplier,
 
-`T_g (L ∘ f) = L ∘ T_{g'} f`, `g'(ξ) = conj (g (-ξ))`
+$`T_g (L \circ f) = L \circ T_{g'} f`, $`g'(\xi) = \operatorname{conj}(g(-\xi))`
 
-(`SchwartzMap.fourierMultiplierCLM_conjPostcompCLM`). A real even symbol, such as the Bessel
-potential `⟨ξ⟩ ^ s`, is unchanged, so its multiplier commutes with `L`.
+({forward}`SchwartzMap.fourierMultiplierCLM_conjPostcompCLM`). A real even symbol, such as the
+Bessel potential $`\langle\xi\rangle^s`, is unchanged, so its multiplier commutes with $`L`.
 
 These identities are the Schwartz-space input for conjugation on tempered distributions and on the
-Bessel-potential spaces `H^{s,p}`.
+Bessel-potential spaces $`H^{s,p}`.
 
 ## Main declarations
 
-* `SchwartzMap.conjPostcompCLM`: postcomposition with a continuous conjugate-linear map.
-* `SchwartzMap.conjCLM_eq_conjPostcompCLM`: complex conjugation `SchwartzMap.conjCLM` of scalar
-  Schwartz functions is postcomposition with conjugation on `ℂ`.
-* `SchwartzMap.fourier_conjPostcompCLM_apply`, `SchwartzMap.fourierInv_conjPostcompCLM_apply`:
-  `𝓕 (L ∘ f) = L ∘ 𝓕⁻ f` and `𝓕⁻ (L ∘ f) = L ∘ 𝓕 f`.
-* `SchwartzMap.conjCLM_fourier`, `SchwartzMap.conjCLM_fourierInv`: `conj (𝓕 φ) = 𝓕⁻ (conj φ)` and
-  `conj (𝓕⁻ φ) = 𝓕 (conj φ)`.
-* `SchwartzMap.fourierMultiplierCLM_conjPostcompCLM`: the multiplier with symbol `g` applied to
-  `L ∘ f` is `L` applied to the multiplier with symbol `conj (g (-ξ))`;
-  `SchwartzMap.fourierMultiplierCLM_conjCLM` is the case of complex conjugation.
+* {forward}`SchwartzMap.conjPostcompCLM`: postcomposition with a continuous conjugate-linear map.
+* {forward}`SchwartzMap.conjCLM_eq_conjPostcompCLM`: complex conjugation {name}`SchwartzMap.conjCLM`
+  of scalar Schwartz functions is postcomposition with conjugation on $`\mathbb{C}`.
+* {forward}`SchwartzMap.fourier_conjPostcompCLM_apply`,
+  {forward}`SchwartzMap.fourierInv_conjPostcompCLM_apply`:
+  $`\mathcal{F} (L \circ f) = L \circ \mathcal{F}^- f` and
+  $`\mathcal{F}^- (L \circ f) = L \circ \mathcal{F} f`.
+* {forward}`SchwartzMap.conjCLM_fourier`, {forward}`SchwartzMap.conjCLM_fourierInv`:
+  $`\operatorname{conj}(\mathcal{F}(\varphi)) = \mathcal{F}^-(\operatorname{conj}(\varphi))` and
+  $`\operatorname{conj}(\mathcal{F}^-(\varphi)) = \mathcal{F}(\operatorname{conj}(\varphi))`.
+* {forward}`SchwartzMap.fourierMultiplierCLM_conjPostcompCLM`: the multiplier with symbol $`g`
+  applied to $`L \circ f` is $`L` applied to the multiplier with symbol
+  $`\operatorname{conj}(g(-\xi))`; {forward}`SchwartzMap.fourierMultiplierCLM_conjCLM` is the case
+  of complex conjugation.
 -/
 
 public section
@@ -62,8 +71,8 @@ section NormedSpace
 
 variable [NormedSpace ℝ E]
 
-/-- Postcomposition with a continuous conjugate-linear map `L : F →L⋆[ℂ] G`, as a continuous
-conjugate-linear map `𝓢(E, F) → 𝓢(E, G)`, `f ↦ L ∘ f`. -/
+/-- Postcomposition with a continuous conjugate-linear map {lean}`L : F →L⋆[ℂ] G`, as a continuous
+conjugate-linear map $`\mathcal{S}(E, F) \to \mathcal{S}(E, G)`, $`f \mapsto L \circ f`. -/
 def conjPostcompCLM (L : F →L⋆[ℂ] G) : 𝓢(E, F) →L⋆[ℂ] 𝓢(E, G) where
   -- As a continuous additive map between real vector spaces, `L` is real-linear, and
   -- postcomposition with a real-linear map is continuous.
@@ -79,7 +88,8 @@ theorem conjPostcompCLM_apply (L : F →L⋆[ℂ] G) (f : 𝓢(E, F)) (x : E) :
     conjPostcompCLM L f x = L (f x) :=
   (rfl)
 
-/-- Complex conjugation `SchwartzMap.conjCLM` is postcomposition with conjugation on `ℂ`. -/
+/-- Complex conjugation {name}`SchwartzMap.conjCLM` is postcomposition with conjugation on
+$`\mathbb{C}`. -/
 theorem conjCLM_eq_conjPostcompCLM (φ : 𝓢(E, ℂ)) :
     conjCLM φ = conjPostcompCLM (starL ℂ : ℂ ≃L⋆[ℂ] ℂ).toContinuousLinearMap φ := by
   ext x
@@ -114,7 +124,7 @@ private theorem integral_circle_smul_conj (L : F →L⋆[ℂ] G) (f : 𝓢(E, F)
     · simp [Circle.norm_smul]
 
 /-- A conjugate-linear map exchanges the Fourier transform and its inverse:
-`𝓕 (L ∘ f) = L ∘ 𝓕⁻ f`. -/
+$`\mathcal{F} (L \circ f) = L \circ \mathcal{F}^- f`. -/
 @[simp]
 theorem fourier_conjPostcompCLM_apply (L : F →L⋆[ℂ] G) (f : 𝓢(E, F)) (x : E) :
     𝓕 (conjPostcompCLM L f) x = L (𝓕⁻ f x) := by
@@ -125,7 +135,7 @@ theorem fourier_conjPostcompCLM_apply (L : F →L⋆[ℂ] G) (f : 𝓢(E, F)) (x
   rw [← AddChar.map_neg_eq_inv, neg_neg]
 
 /-- A conjugate-linear map exchanges the inverse Fourier transform and the Fourier transform:
-`𝓕⁻ (L ∘ f) = L ∘ 𝓕 f`. -/
+$`\mathcal{F}^- (L \circ f) = L \circ \mathcal{F} f`. -/
 @[simp]
 theorem fourierInv_conjPostcompCLM_apply (L : F →L⋆[ℂ] G) (f : 𝓢(E, F)) (x : E) :
     𝓕⁻ (conjPostcompCLM L f) x = L (𝓕 f x) := by
@@ -135,8 +145,9 @@ theorem fourierInv_conjPostcompCLM_apply (L : F →L⋆[ℂ] G) (f : 𝓢(E, F))
     rw [fourier_conjPostcompCLM_apply, fourierInv_fourier_eq, conjPostcompCLM_apply]
   rw [h, fourierInv_fourier_eq, conjPostcompCLM_apply]
 
-/-- **Conjugation of Fourier multipliers.** A conjugate-linear map `L` conjugates and reflects the
-symbol of a Fourier multiplier: `T_g (L ∘ f) = L ∘ T_{g'} f` with `g'(ξ) = conj (g (-ξ))`. -/
+/-- *Conjugation of Fourier multipliers.* A conjugate-linear map {lean}`L` conjugates and reflects
+the symbol of a Fourier multiplier: $`T_g (L \circ f) = L \circ T_{g'} f` with
+$`g'(\xi) = \operatorname{conj}(g(-\xi))`. -/
 theorem fourierMultiplierCLM_conjPostcompCLM (L : F →L⋆[ℂ] G) {g : E → ℂ}
     (hg : g.HasTemperateGrowth) (f : 𝓢(E, F)) :
     fourierMultiplierCLM G g (conjPostcompCLM L f) =
@@ -154,31 +165,32 @@ theorem fourierMultiplierCLM_conjPostcompCLM (L : F →L⋆[ℂ] G) {g : E → �
     fourier_smulLeftCLM_fourierInv_eq hg', conjPostcompCLM_apply]
 
 /-- Complex conjugation exchanges the Fourier transform and its inverse:
-`𝓕 (conj φ) = conj (𝓕⁻ φ)`. -/
+$`\mathcal{F}(\operatorname{conj}(\varphi)) = \operatorname{conj}(\mathcal{F}^-(\varphi))`. -/
 @[simp]
 theorem fourier_conjCLM_apply (φ : 𝓢(E, ℂ)) (x : E) : 𝓕 (conjCLM φ) x = conj (𝓕⁻ φ x) :=
   conjCLM_eq_conjPostcompCLM φ ▸ fourier_conjPostcompCLM_apply _ φ x
 
 /-- Complex conjugation exchanges the inverse Fourier transform and the Fourier transform:
-`𝓕⁻ (conj φ) = conj (𝓕 φ)`. -/
+$`\mathcal{F}^-(\operatorname{conj}(\varphi)) = \operatorname{conj}(\mathcal{F}(\varphi))`. -/
 @[simp]
 theorem fourierInv_conjCLM_apply (φ : 𝓢(E, ℂ)) (x : E) : 𝓕⁻ (conjCLM φ) x = conj (𝓕 φ x) :=
   conjCLM_eq_conjPostcompCLM φ ▸ fourierInv_conjPostcompCLM_apply _ φ x
 
 /-- The conjugate of a Fourier transform is the inverse Fourier transform of the conjugate:
-`conj (𝓕 φ) = 𝓕⁻ (conj φ)`. -/
+$`\operatorname{conj}(\mathcal{F}(\varphi)) = \mathcal{F}^-(\operatorname{conj}(\varphi))`. -/
 theorem conjCLM_fourier (φ : 𝓢(E, ℂ)) : conjCLM (𝓕 φ) = 𝓕⁻ (conjCLM φ) := by
   ext x
   simp
 
 /-- The conjugate of an inverse Fourier transform is the Fourier transform of the conjugate:
-`conj (𝓕⁻ φ) = 𝓕 (conj φ)`. -/
+$`\operatorname{conj}(\mathcal{F}^-(\varphi)) = \mathcal{F}(\operatorname{conj}(\varphi))`. -/
 theorem conjCLM_fourierInv (φ : 𝓢(E, ℂ)) : conjCLM (𝓕⁻ φ) = 𝓕 (conjCLM φ) := by
   ext x
   simp
 
-/-- Complex conjugation of scalar Schwartz functions conjugates and reflects the symbol of a
-Fourier multiplier: `T_g (conj φ) = conj (T_{g'} φ)` with `g'(ξ) = conj (g (-ξ))`. -/
+/-- Complex conjugation of scalar Schwartz functions conjugates and reflects the symbol of a Fourier
+multiplier: $`T_g(\operatorname{conj}(\varphi)) = \operatorname{conj}(T_{g'}(\varphi))` with
+$`g'(\xi) = \operatorname{conj}(g(-\xi))`. -/
 theorem fourierMultiplierCLM_conjCLM {g : E → ℂ} (hg : g.HasTemperateGrowth) (φ : 𝓢(E, ℂ)) :
     fourierMultiplierCLM ℂ g (conjCLM φ) =
       conjCLM (fourierMultiplierCLM ℂ (fun ξ ↦ conj (g (-ξ))) φ) :=

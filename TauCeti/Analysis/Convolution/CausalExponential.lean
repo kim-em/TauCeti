@@ -13,15 +13,17 @@ import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import TauCeti.Analysis.Convolution.Young
 
+set_option doc.verso true
+
 /-!
 # Causal exponential integrals
 
-The one-sided exponential of rate `rate > 0` has integral `1 / rate`. Convolution by this
-kernel gives a causal Volterra operator on the real line, bounded on each `Lᵖ` for
-`1 ≤ p ≤ ∞`. For input extended by zero from the positive half-line, the operator
+The one-sided exponential of rate $`\mathrm{rate} > 0` has integral $`1 / \mathrm{rate}`.
+Convolution by this kernel gives a causal Volterra operator on the real line, bounded on each $`L^p`
+for $`1 \le p \le \infty`. For input extended by zero from the positive half-line, the operator
 agrees at every nonnegative time with the integral starting at zero. A function dominated on a
 measurable set by a multiple of the causal integral of an input's norm, extended by zero from that
-set, inherits the `Lᵖ` bound of the input on the set.
+set, inherits the $`L^p` bound of the input on the set.
 -/
 
 public section
@@ -33,7 +35,7 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- The causal exponential kernel of rate `rate`, supported on the nonnegative half-line. -/
+/-- The causal exponential kernel of rate {lean}`rate`, supported on the nonnegative half-line. -/
 noncomputable def causalExpKernel (rate : ℝ) : ℝ → ℝ :=
   (Ici 0).indicator (fun s ↦ Real.exp (-rate * s))
 
@@ -107,7 +109,7 @@ theorem eLpNorm_causalExpVolterra_le {rate : ℝ} (hrate : 0 < rate) {p : ℝ≥
       exact opENorm_lsmul_le
     _ = _ := by rw [one_mul]
 
-/-- The causal exponential integral preserves `Lᵖ` for `1 ≤ p ≤ ∞`. -/
+/-- The causal exponential integral preserves $`L^p` for $`1 \le p \le \infty`. -/
 theorem memLp_causalExpVolterra {rate : ℝ} (hrate : 0 < rate) {p : ℝ≥0∞} (hp : 1 ≤ p)
     {f : ℝ → E} (hf : MemLp f p volume) : MemLp (causalExpVolterra rate f) p volume := by
   rw [causalExpVolterra_eq_convolution]
@@ -149,9 +151,10 @@ theorem eLpNorm_causalExpVolterra_sub_le {rate : ℝ} (hrate : 0 < rate)
   exact eLpNorm_causalExpVolterra_le hrate hp (hf.sub hg).aestronglyMeasurable
 
 omit [NormedSpace ℝ E] in
-/-- On a measurable set `S`, a function dominated by a multiple of the causal exponential integral
-of the input norm extended by zero from `S` belongs to the same `Lᵖ` space on `S`, with norm at most
-`c / rate` times the input norm. The comparison is only required almost everywhere on `S`. -/
+/-- On a measurable set {lean}`S`, a function dominated by a multiple of the causal exponential
+integral of the input norm extended by zero from {lean}`S` belongs to the same $`L^p` space on
+{lean}`S`, with norm at most {lean}`c / rate` times the input norm. The comparison is only required
+almost everywhere on {lean}`S`. -/
 theorem memLp_and_lpNorm_le_of_causalExpVolterra_indicator_bound {F : Type*}
     [NormedAddCommGroup F] {rate c : ℝ} (hrate : 0 < rate) (hc : 0 ≤ c) {p : ℝ≥0∞} (hp : 1 ≤ p)
     {S : Set ℝ} (hS : MeasurableSet S) {f : ℝ → F} {g : ℝ → E}
@@ -192,8 +195,8 @@ theorem memLp_and_lpNorm_le_of_causalExpVolterra_indicator_bound {F : Type*}
 
 omit [NormedSpace ℝ E] in
 /-- On a bounded time interval, a function dominated by a multiple of the causal exponential
-integral of the input norm belongs to the same `Lᵖ` space with norm at most `c / rate` times the
-input norm. The comparison is only required almost everywhere on that interval. -/
+integral of the input norm belongs to the same $`L^p` space with norm at most {lean}`c / rate` times
+the input norm. The comparison is only required almost everywhere on that interval. -/
 theorem memLp_and_lpNorm_le_of_causalExpVolterra_bound {F : Type*} [NormedAddCommGroup F]
     {rate c T : ℝ} (hrate : 0 < rate) (hc : 0 ≤ c) {p : ℝ≥0∞} (hp : 1 ≤ p)
     {f : ℝ → F} {g : ℝ → E} (hf : MemLp f p (volume.restrict (Icc 0 T)))
@@ -224,8 +227,8 @@ theorem memLp_and_lpNorm_le_of_causalExpVolterra_bound {F : Type*} [NormedAddCom
   rwa [hpoint htS]
 
 omit [NormedSpace ℝ E] in
-/-- The `L²` pairing of a potential with a field controlled by its causal exponential envelope
-is bounded by `(c / rate) ‖f‖₂²`, with norms taken up to the same truncation time. -/
+/-- The $`L^2` pairing of a potential with a field controlled by its causal exponential envelope
+is bounded by $`(c / \mathrm{rate}) \|f\|_2^2`, with norms taken up to the same truncation time. -/
 theorem integral_mul_norm_le_of_causalExpVolterra_bound {F : Type*} [NormedAddCommGroup F]
     {rate c T : ℝ} (hrate : 0 < rate) (hc : 0 ≤ c)
     {f : ℝ → F} {g : ℝ → E} (hf : MemLp f 2 (volume.restrict (Icc 0 T)))

@@ -8,14 +8,16 @@ module
 public import TauCeti.Analysis.Calculus.DerivativeTest
 import TauCeti.Topology.Order.Compact
 
+set_option doc.verso true
+
 /-!
 # Concavity from second-order upper supports
 
 A continuous function admitting twice differentiable touching upper supports
-with Hessian at most `K` becomes concave after subtraction of `K * ‖x‖² / 2`.
+with Hessian at most $`K` becomes concave after subtraction of $`K \|x\|^2 / 2`.
 Only the Hessian at each contact point is bounded.
 
-Reference: Morgan–Tian, *Ricci Flow and the Poincaré Conjecture*, Lemma 7.15
+Reference: Morgan–Tian, _Ricci Flow and the Poincaré Conjecture_, Lemma 7.15
 through Corollary 7.19.
 
 Public formalization references:

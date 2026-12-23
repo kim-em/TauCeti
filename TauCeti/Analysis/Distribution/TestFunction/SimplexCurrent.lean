@@ -11,50 +11,61 @@ public import TauCeti.Geometry.Convex.FullSimplex
 import Mathlib.Analysis.Calculus.FDeriv.Affine
 import TauCeti.Analysis.Calculus.DifferentialForm.Basic
 import TauCeti.Analysis.Calculus.DifferentialForm.Simplex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The oriented current of the standard simplex
 
-Let `Δᵖ = {x ∈ ℝᵖ | 0 ≤ xᵢ, ∑ xᵢ ≤ 1}` be the full-dimensional standard simplex
-(`TauCeti.fullSimplex`), with the orientation of the standard basis `e₀, …, e_{p-1}` of
-`ℝᵖ = EuclideanSpace ℝ (Fin p)`. Its *current* `[[Δᵖ]]` is the `p`-current
+Let $`\Delta^p = \{x \in \mathbb{R}^p \mid 0 \le x_i, \sum x_i \le 1\}` be the full-dimensional
+standard simplex ({name}`TauCeti.fullSimplex`), with the orientation of the standard basis
+$`e_0, \ldots, e_{p-1}` of $`\mathbb{R}^p` $`=`
+{forward_lean (ns := TauCeti)}`EuclideanSpace ℝ (Fin p)`. Its _current_ $`[[\Delta^p]]` is the
+$`p`-current
 
-`[[Δᵖ]] ω = ∫_{Δᵖ} ω(x)(e₀, …, e_{p-1}) dx`
+$`[[\Delta^p]] \omega = \int_{\Delta^p} \omega(x)(e_0, \ldots, e_{p-1}) dx`
 
-on test `p`-forms on any open set `Ω ⊆ ℝᵖ` (`TauCeti.simplexCurrent`). The simplex need not lie in
-`Ω`: test forms on `Ω` vanish off `Ω`, and the support of `[[Δᵖ]]` lies in `Δᵖ`.
+on test $`p`-forms on any open set $`\Omega \subseteq \mathbb{R}^p`
+({forward}`TauCeti.simplexCurrent`). The simplex need not lie in $`\Omega`: test forms on $`\Omega`
+vanish off $`\Omega`, and the support of $`[[\Delta^p]]` lies in $`\Delta^p`.
 
-Let `Fᵢ = simplexMapAmbient i.succAbove : ℝᵖ → ℝᵖ⁺¹` be the affine face maps, sending the vertices
-of `Δᵖ` to the vertices of `Δᵖ⁺¹` other than the `i`-th one. They are closed embeddings, so the
-pushforward `(Fᵢ)_# [[Δᵖ]] = [[Δᵖ]] ∘ Fᵢ^*` along the pullback of test forms
-`TestFunction.pullbackCLM` is defined. Stokes' theorem on the simplex
-(`ContDiffOn.integral_extDerivWithin_fullSimplex`) is then the **boundary formula**
+Let $`F_i` $`=` {name}`TauCeti.simplexMapAmbient` applied to {name}`Fin.succAbove` of $`i`, a map
+$`\mathbb{R}^p \to \mathbb{R}^{p+1}` be the affine face maps, sending the vertices of $`\Delta^p` to
+the vertices of $`\Delta^{p+1}` other than the $`i`-th one. They are closed embeddings, so the
+pushforward $`(F_i)_\# [[\Delta^p]] = [[\Delta^p]] \circ F_i^*` along the pullback of test forms
+{name}`TestFunction.pullbackCLM` is defined. Stokes' theorem on the simplex
+({name}`ContDiffOn.integral_extDerivWithin_fullSimplex`) is then the *boundary formula*
 
-`∂ [[Δᵖ⁺¹]] = ∑ᵢ (-1)ⁱ (Fᵢ)_# [[Δᵖ]]`,
+$`\partial [[\Delta^{p+1}]] = \sum_i (-1)^i (F_i)_\# [[\Delta^p]]`,
 
-where `∂ T = T ∘ d`, with the face and sign conventions of the boundary of smooth singular chains.
-In dimension zero `[[Δ⁰]]` is the Dirac current at the point, so that for instance
-`∂ [[Δ¹]] = δ₁ - δ₀` on the line. The masses satisfy `M([[Δᵖ]]) ≤ vol(Δᵖ)`, so `[[Δᵖ]]` is a
-normal current. The current of a smooth singular simplex `σ` is the pushforward of `[[Δᵖ]]` along
-`σ`; this file treats the standard simplex itself.
+where $`\partial T = T \circ d`, with the face and sign conventions of the boundary of smooth
+singular chains. In dimension zero $`[[\Delta^0]]` is the Dirac current at the point, so that for
+instance $`\partial [[\Delta^1]] = \delta_1 - \delta_0` on the line. The masses satisfy
+$`M([[\Delta^p]]) \le \operatorname{vol}(\Delta^p)`, so $`[[\Delta^p]]` is a normal current. The
+current of a smooth singular simplex $`\sigma` is the pushforward of $`[[\Delta^p]]` along
+$`\sigma`; this file treats the standard simplex itself.
 
 ## Main declarations
 
-* `TauCeti.simplexCurrent p Ω`: the oriented current `[[Δᵖ]]` on test `p`-forms on `Ω`.
-* `TauCeti.simplexCurrent_apply`: `[[Δᵖ]] ω = ∫_{Δᵖ} ω(x)(e₀, …, e_{p-1}) dx`.
-* `TauCeti.simplexCurrent_zero_apply`: `[[Δ⁰]]` is the Dirac current at the point.
-* `TauCeti.dsupport_simplexCurrent_subset`: the support of `[[Δᵖ]]` lies in `Δᵖ`.
-* `TauCeti.simplexCurrent_extDerivCLM`, `TauCeti.simplexCurrent_comp_extDerivCLM`: the boundary
-  formula `∂ [[Δᵖ⁺¹]] = ∑ᵢ (-1)ⁱ (Fᵢ)_# [[Δᵖ]]`.
-* `TauCeti.simplexCurrent_one_extDerivCLM`: `∂ [[Δ¹]] = δ₁ - δ₀`.
-* `TauCeti.mass_simplexCurrent_le`: `M([[Δᵖ]]) ≤ vol(Δᵖ)`.
-* `TauCeti.isNormal_simplexCurrent`: `[[Δᵖ]]` is a normal current.
+* {forward_lean}`TauCeti.simplexCurrent p Ω`: the oriented current $`[[\Delta^p]]` on test
+  $`p`-forms on $`\Omega`.
+* {forward}`TauCeti.simplexCurrent_apply`:
+  $`[[\Delta^p]] \omega = \int_{\Delta^p} \omega(x)(e_0, \ldots, e_{p-1}) dx`.
+* {forward}`TauCeti.simplexCurrent_zero_apply`: $`[[\Delta^0]]` is the Dirac current at the point.
+* {forward}`TauCeti.dsupport_simplexCurrent_subset`: the support of $`[[\Delta^p]]` lies in
+  $`\Delta^p`.
+* {forward}`TauCeti.simplexCurrent_extDerivCLM`, {forward}`TauCeti.simplexCurrent_comp_extDerivCLM`:
+  the boundary formula $`\partial [[\Delta^{p+1}]] = \sum_i (-1)^i (F_i)_\# [[\Delta^p]]`.
+* {forward}`TauCeti.simplexCurrent_one_extDerivCLM`: $`\partial [[\Delta^1]] = \delta_1 - \delta_0`.
+* {forward}`TauCeti.mass_simplexCurrent_le`: $`M([[\Delta^p]]) \le \operatorname{vol}(\Delta^p)`.
+* {forward}`TauCeti.isNormal_simplexCurrent`: $`[[\Delta^p]]` is a normal current.
 
 ## References
 
-* H. Federer, *Geometric Measure Theory*, §4.1.8 (oriented simplexes as currents and their
+* H. Federer, _Geometric Measure Theory_, §4.1.8 (oriented simplexes as currents and their
   boundaries).
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Chapter 18, with its conventions for the
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Chapter 18, with its conventions for the
   standard simplex, its faces and the signs of the boundary.
 -/
 
@@ -67,9 +78,10 @@ namespace TauCeti
 
 variable {p : ℕ} {n : ℕ∞}
 
-/-- The **oriented current of the standard simplex** `[[Δᵖ]]`: the continuous linear functional
-`ω ↦ ∫_{Δᵖ} ω(x)(e₀, …, e_{p-1}) dx` on test `p`-forms on an open set `Ω ⊆ ℝᵖ`, where `eᵢ` is the
-standard basis (`TauCeti.simplexCurrent_apply`). -/
+/-- The *oriented current of the standard simplex* $`[[\Delta^p]]`: the continuous linear functional
+$`\omega \mapsto \int_{\Delta^p} \omega(x)(e_0, \ldots, e_{p-1}) dx` on test {lean}`p`-forms on an
+open set $`\Omega \subseteq \mathbb{R}^p`, where $`e_i` is the standard basis
+({forward}`TauCeti.simplexCurrent_apply`). -/
 noncomputable def simplexCurrent (p : ℕ) (Ω : Opens (EuclideanSpace ℝ (Fin p))) :
     𝓓^{n}(Ω, EuclideanSpace ℝ (Fin p) [⋀^Fin p]→L[ℝ] ℝ) →L[ℝ] ℝ :=
   integralAgainstBilinCLM
@@ -77,8 +89,8 @@ noncomputable def simplexCurrent (p : ℕ) (Ω : Opens (EuclideanSpace ℝ (Fin 
       ContinuousAlternatingMap.apply ℝ _ ℝ fun i ↦ EuclideanSpace.single i 1)
     (volume.restrict (fullSimplex p)) fun _ ↦ (1 : ℝ)
 
-/-- The current `[[Δᵖ]]` integrates the coefficient of a test `p`-form on the standard basis over
-the simplex. -/
+/-- The current $`[[\Delta^p]]` integrates the coefficient of a test {lean}`p`-form on the standard
+basis over the simplex. -/
 theorem simplexCurrent_apply (Ω : Opens (EuclideanSpace ℝ (Fin p)))
     (ω : 𝓓^{n}(Ω, EuclideanSpace ℝ (Fin p) [⋀^Fin p]→L[ℝ] ℝ)) :
     simplexCurrent p Ω ω = ∫ x in fullSimplex p, ω x fun i ↦ EuclideanSpace.single i 1 := by
@@ -88,7 +100,7 @@ theorem simplexCurrent_apply (Ω : Opens (EuclideanSpace ℝ (Fin p)))
     integralAgainstBilinCLM_eq_integral ((locallyIntegrable_const 1).locallyIntegrableOn _)]
   simp
 
-/-- **Dimension zero**: `[[Δ⁰]]` is the Dirac current at the point of `ℝ⁰`. -/
+/-- *Dimension zero*: $`[[\Delta^0]]` is the Dirac current at the point of $`\mathbb{R}^0`. -/
 theorem simplexCurrent_zero_apply (Ω : Opens (EuclideanSpace ℝ (Fin 0)))
     (ω : 𝓓^{n}(Ω, EuclideanSpace ℝ (Fin 0) [⋀^Fin 0]→L[ℝ] ℝ)) :
     simplexCurrent 0 Ω ω = ω 0 ![] := by
@@ -97,7 +109,7 @@ theorem simplexCurrent_zero_apply (Ω : Opens (EuclideanSpace ℝ (Fin 0)))
     integral_dirac]
   exact congrArg (ω 0) (Subsingleton.elim _ _)
 
-/-- The support of `[[Δᵖ]]` lies in the simplex `Δᵖ`. -/
+/-- The support of $`[[\Delta^p]]` lies in the simplex $`\Delta^p`. -/
 theorem dsupport_simplexCurrent_subset (Ω : Opens (EuclideanSpace ℝ (Fin p))) :
     dsupport (simplexCurrent p Ω : 𝓓^{n}(Ω, EuclideanSpace ℝ (Fin p) [⋀^Fin p]→L[ℝ] ℝ) → ℝ) ⊆
       fullSimplex p := by
@@ -113,9 +125,10 @@ theorem isCompact_dsupport_simplexCurrent (p : ℕ) {Ω : Opens (EuclideanSpace 
   (isCompact_fullSimplex p).of_isClosed_subset isClosed_dsupport
     (dsupport_simplexCurrent_subset _)
 
-/-- **The boundary of the simplex on a test form**: `[[Δᵖ⁺¹]] (d ω)` is the alternating sum over
-`i` of `[[Δᵖ]] (Fᵢ^* ω)`, where `Fᵢ = simplexMapAmbient i.succAbove` are the face maps. This is
-Stokes' theorem on the simplex for test forms. -/
+/-- *The boundary of the simplex on a test form*: $`[[\Delta^{p+1}]] (d \omega)` is the alternating
+sum over $`i` of $`[[\Delta^p]] (F_i^* \omega)`, where $`F_i` $`=` {name}`TauCeti.simplexMapAmbient`
+applied to {name}`Fin.succAbove` of $`i` are the face maps. This is Stokes' theorem on the simplex
+for test forms. -/
 theorem simplexCurrent_extDerivCLM (Ω : Opens (EuclideanSpace ℝ (Fin (p + 1))))
     (ω : 𝓓(Ω, EuclideanSpace ℝ (Fin (p + 1)) [⋀^Fin p]→L[ℝ] ℝ)) :
     simplexCurrent (p + 1) Ω (extDerivCLM ω) =
@@ -134,8 +147,10 @@ theorem simplexCurrent_extDerivCLM (Ω : Opens (EuclideanSpace ℝ (Fin (p + 1))
   refine Finset.sum_congr rfl fun i _ ↦ ?_
   simp [simplexCurrent_apply, ContinuousAffineMap.fderiv, Function.comp_def]
 
-/-- **The boundary of the simplex**: `∂ [[Δᵖ⁺¹]] = ∑ᵢ (-1)ⁱ (Fᵢ)_# [[Δᵖ]]`, where `∂ T = T ∘ d` and
-`(Fᵢ)_# T = T ∘ Fᵢ^*` is the pushforward along the face map `Fᵢ = simplexMapAmbient i.succAbove`.
+/-- *The boundary of the simplex*:
+$`\partial [[\Delta^{p+1}]] = \sum_i (-1)^i (F_i)_\# [[\Delta^p]]`, where $`\partial T = T \circ d`
+and $`(F_i)_\# T = T \circ F_i^*` is the pushforward along the face map $`F_i` $`=`
+{name}`TauCeti.simplexMapAmbient` applied to {name}`Fin.succAbove` of $`i`.
 -/
 theorem simplexCurrent_comp_extDerivCLM (Ω : Opens (EuclideanSpace ℝ (Fin (p + 1)))) :
     simplexCurrent (p + 1) Ω ∘L extDerivCLM =
@@ -146,8 +161,9 @@ theorem simplexCurrent_comp_extDerivCLM (Ω : Opens (EuclideanSpace ℝ (Fin (p 
   ext ω
   simp [simplexCurrent_extDerivCLM]
 
-/-- **The boundary of the unit interval**: `∂ [[Δ¹]] = δ₁ - δ₀` on the line `ℝ¹`, that is,
-`[[Δ¹]] (d η) = η(1) - η(0)` for every test function `η`, read as a `0`-form. -/
+/-- *The boundary of the unit interval*: $`\partial [[\Delta^1]] = \delta_1 - \delta_0` on the line
+$`\mathbb{R}^1`, that is, $`[[\Delta^1]] (d \eta) = \eta(1) - \eta(0)` for every test function
+{lean}`η`, read as a $`0`-form. -/
 theorem simplexCurrent_one_extDerivCLM (Ω : Opens (EuclideanSpace ℝ (Fin 1)))
     (η : 𝓓(Ω, EuclideanSpace ℝ (Fin 1) [⋀^Fin 0]→L[ℝ] ℝ)) :
     simplexCurrent 1 Ω (extDerivCLM η) = η (EuclideanSpace.single 0 1) ![] - η 0 ![] := by
@@ -165,8 +181,9 @@ theorem simplexCurrent_one_extDerivCLM (Ω : Opens (EuclideanSpace ℝ (Fin 1)))
     simplexCurrent_zero_apply]
   simp [h₀, h₁, Subsingleton.elim (_ : Fin 0 → EuclideanSpace ℝ (Fin 1)) ![], sub_eq_add_neg]
 
-/-- `[[Δᵖ]]` is compatible with restriction: on a test form extended by zero from a smaller open
-set `Ω'`, the current `[[Δᵖ]]` on `Ω` is the current `[[Δᵖ]]` on `Ω'`. -/
+/-- $`[[\Delta^p]]` is compatible with restriction: on a test form extended by zero from a smaller
+open set {lean}`Ω'`, the current $`[[\Delta^p]]` on {lean}`Ω` is the current $`[[\Delta^p]]` on
+{lean}`Ω'`. -/
 @[simp]
 theorem simplexCurrent_monoCLM {Ω Ω' : Opens (EuclideanSpace ℝ (Fin p))} (h : Ω' ≤ Ω)
     (ω : 𝓓^{n}(Ω', EuclideanSpace ℝ (Fin p) [⋀^Fin p]→L[ℝ] ℝ)) :
@@ -174,7 +191,7 @@ theorem simplexCurrent_monoCLM {Ω Ω' : Opens (EuclideanSpace ℝ (Fin p))} (h 
       simplexCurrent p Ω' ω := by
   simp [simplexCurrent_apply, monoCLM_apply, h]
 
-/-- **The mass of the simplex**: `M([[Δᵖ]]) ≤ vol(Δᵖ)`. -/
+/-- *The mass of the simplex*: $`M([[\Delta^p]]) \le \operatorname{vol}(\Delta^p)`. -/
 theorem mass_simplexCurrent_le (Ω : Opens (EuclideanSpace ℝ (Fin p))) :
     mass (simplexCurrent p Ω : 𝓓^{n}(Ω, EuclideanSpace ℝ (Fin p) [⋀^Fin p]→L[ℝ] ℝ) → ℝ) ≤
       volume (fullSimplex p) := by
@@ -188,7 +205,7 @@ theorem mass_simplexCurrent_le (Ω : Opens (EuclideanSpace ℝ (Fin p))) :
         exact ((ω x).le_opNorm _).trans (by simpa using hω x)
     _ = volume (fullSimplex p) := by simp
 
-/-- **The simplex is a normal current**: `[[Δᵖ]]` and its boundary have finite mass. -/
+/-- *The simplex is a normal current*: $`[[\Delta^p]]` and its boundary have finite mass. -/
 theorem isNormal_simplexCurrent (p : ℕ) (Ω : Opens (EuclideanSpace ℝ (Fin p))) :
     IsNormal (simplexCurrent p Ω : 𝓓(Ω, EuclideanSpace ℝ (Fin p) [⋀^Fin p]→L[ℝ] ℝ) →L[ℝ] ℝ) := by
   have hT (p : ℕ) (Ω : Opens (EuclideanSpace ℝ (Fin p))) :

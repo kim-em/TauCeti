@@ -12,31 +12,41 @@ public import TauCeti.Analysis.Calculus.IteratedFDeriv.CompLinear
 public import TauCeti.Topology.Algebra.Module.Equiv.Pi
 
 import Mathlib.Data.Fintype.Option
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor products of Schwartz functions
 
-For a Schwartz function `ψ` on `D` with values in a field `𝕜` (for instance `ℝ` or `ℂ`) and a
-Schwartz function `u` on `E` with values in a `𝕜`-vector space, the function `(t, x) ↦ ψ t • u x`
-on `D × E` is again a Schwartz function, `SchwartzMap.prodSMul ψ u`. Its directional derivative
-in the direction `(s, a)` is the sum of the tensor products of the derivative of one factor with
-the other factor (`SchwartzMap.lineDerivOp_prodSMul`).
+For a Schwartz function $`\psi` on $`D` with values in a field $`\mathbb{k}` (for instance
+$`\mathbb{R}` or $`\mathbb{C}`) and a Schwartz function $`u` on $`E` with values in a
+$`\mathbb{k}`-vector space, the function $`(t, x) \mapsto \psi t \cdot u x` on $`D \times E` is
+again a Schwartz function, {forward_lean}`SchwartzMap.prodSMul ψ u`. Its directional derivative
+in the direction $`(s, a)` is the sum of the tensor products of the derivative of one factor with
+the other factor ({forward}`SchwartzMap.lineDerivOp_prodSMul`).
 
-Iterating, for a finite type `ι` and `𝕜`-valued Schwartz functions `φ i` on `E`, the function
-`u ↦ ∏ᵢ φ i (u i)` on `ι → E` is a Schwartz function, `SchwartzMap.piProd φ`.
+Iterating, for a finite type $`\iota` and $`\mathbb{k}`-valued Schwartz functions $`\varphi i` on
+$`E`, the function $`u \mapsto \prod_i \varphi(i)(u(i))` on $`\iota \to E` is a Schwartz function,
+{forward_lean}`SchwartzMap.piProd φ`.
 
 Such tensor products separate the variables of a product space. A typical use is to transfer an
-estimate from `D × E` to `E` by testing it against `ψ ⊗ u` with `ψ` a fixed profile.
+estimate from $`D \times E` to $`E` by testing it against $`\psi \otimes u` with $`\psi` a fixed
+profile.
 
 ## Main declarations
 
-* `SchwartzMap.prodSMul`: the Schwartz function `(t, x) ↦ ψ t • u x`.
-* `SchwartzMap.prodSMulCLM`: `u ↦ ψ ⊗ u` for a fixed `ψ`, as a continuous linear map.
-* `SchwartzMap.prodSMulRightCLM`: `ψ ↦ ψ ⊗ u` for a fixed `u`, as a continuous linear map.
-* `SchwartzMap.prodSMul_eq_compCLMOfContinuousLinearEquiv_prodComm`: `ψ ⊗ u` is `u ⊗ ψ` composed
-  with the swap `D × E ≃ E × D`.
-* `SchwartzMap.lineDerivOp_prodSMul`: `∂_{(s, a)} (ψ ⊗ u) = (∂_s ψ) ⊗ u + ψ ⊗ ∂_a u`.
-* `SchwartzMap.piProd`: the Schwartz function `u ↦ ∏ᵢ φ i (u i)` on `ι → E`.
+* {forward}`SchwartzMap.prodSMul`: the Schwartz function $`(t, x) \mapsto \psi t \cdot u x`.
+* {forward}`SchwartzMap.prodSMulCLM`: $`u \mapsto \psi \otimes u` for a fixed $`\psi`, as a
+  continuous linear map.
+* {forward}`SchwartzMap.prodSMulRightCLM`: $`\psi \mapsto \psi \otimes u` for a fixed $`u`, as a
+  continuous linear map.
+* {forward}`SchwartzMap.prodSMul_eq_compCLMOfContinuousLinearEquiv_prodComm`: $`\psi \otimes u` is
+  $`u \otimes \psi` composed with the swap $`D \times E \simeq E \times D`.
+* {forward}`SchwartzMap.lineDerivOp_prodSMul`:
+  $`\partial_{(s, a)} (\psi \otimes u) = (\partial_s \psi) \otimes u + \psi \otimes \partial_a u`.
+* {forward}`SchwartzMap.piProd`: the Schwartz function $`u \mapsto \prod_i \varphi(i)(u(i))` on
+  $`\iota \to E`.
 -/
 
 public section
@@ -53,8 +63,8 @@ variable {D E F : Type*} [NormedAddCommGroup D] [NormedSpace ℝ D] [NormedAddCo
   {𝕜 : Type*} [NontriviallyNormedField 𝕜] [NormedAlgebra ℝ 𝕜] [NormedSpace 𝕜 F]
   [IsScalarTower ℝ 𝕜 F]
 
-/-- The Leibniz bound for the tensor product `(t, x) ↦ ψ t • u x`, in terms of the Schwartz
-seminorms of the factors. -/
+/-- The Leibniz bound for the tensor product $`(t, x) \mapsto \psi t \cdot u x`, in terms of the
+Schwartz seminorms of the factors. -/
 private theorem norm_pow_mul_norm_iteratedFDeriv_smul_le (ψ : 𝓢(D, 𝕜)) (u : 𝓢(E, F)) (k m : ℕ)
     (z : D × E) :
     ‖z‖ ^ k * ‖iteratedFDeriv ℝ m (fun z : D × E => ψ z.1 • u z.2) z‖ ≤
@@ -107,8 +117,9 @@ private theorem norm_pow_mul_norm_iteratedFDeriv_smul_le (ψ : 𝓢(D, 𝕜)) (u
             ring
         _ ≤ _ := by gcongr
 
-/-- The tensor product `(t, x) ↦ ψ t • u x` of a `𝕜`-valued Schwartz function `ψ` on `D` and a
-Schwartz function `u` on `E`, a Schwartz function on `D × E`. -/
+/-- The tensor product $`(t, x) \mapsto \psi t \cdot u x` of a {lean}`𝕜`-valued Schwartz function
+{lean}`ψ` on {lean}`D` and a Schwartz function {lean}`u` on {lean}`E`, a Schwartz function on
+$`D \times E`. -/
 def prodSMul (ψ : 𝓢(D, 𝕜)) (u : 𝓢(E, F)) : 𝓢(D × E, F) where
   toFun z := ψ z.1 • u z.2
   smooth' := ((ψ.smooth ⊤).comp contDiff_fst).smul ((u.smooth ⊤).comp contDiff_snd)
@@ -158,8 +169,8 @@ theorem prodSMul_smul {𝕜' : Type*} [NormedField 𝕜'] [NormedSpace 𝕜' F] 
   ext z
   simp [smul_comm (ψ z.1) c]
 
-/-- The Leibniz bound for the tensor product `(t, x) ↦ ψ t • u x`, in terms of the supremum of
-finitely many Schwartz seminorms of each factor. -/
+/-- The Leibniz bound for the tensor product $`(t, x) \mapsto \psi t \cdot u x`, in terms of the
+supremum of finitely many Schwartz seminorms of each factor. -/
 private theorem norm_pow_mul_norm_iteratedFDeriv_smul_le_sup (ψ : 𝓢(D, 𝕜)) (u : 𝓢(E, F))
     (n : ℕ × ℕ) (z : D × E) :
     ‖z‖ ^ n.1 * ‖iteratedFDeriv ℝ n.2 (fun z : D × E => ψ z.1 • u z.2) z‖ ≤
@@ -188,8 +199,9 @@ private theorem norm_pow_mul_norm_iteratedFDeriv_smul_le_sup (ψ : 𝓢(D, 𝕜)
         push_cast
         ring
 
-/-- The tensor product `u ↦ ψ ⊗ u` with a fixed `𝕜`-valued Schwartz function `ψ` on `D`, as a
-continuous linear map `𝓢(E, F) → 𝓢(D × E, F)`. -/
+/-- The tensor product $`u \mapsto \psi \otimes u` with a fixed {lean}`𝕜`-valued Schwartz function
+{lean}`ψ` on {lean}`D`, as a continuous linear map
+$`\mathcal{S}(E, F) \to \mathcal{S}(D \times E, F)`. -/
 def prodSMulCLM (ψ : 𝓢(D, 𝕜)) : 𝓢(E, F) →L[𝕜] 𝓢(D × E, F) :=
   mkCLM (fun u z ↦ ψ z.1 • u z.2) (fun u v z ↦ by simp [smul_add])
     (fun a u z ↦ by simp [smul_smul, mul_comm]) (fun u ↦ (prodSMul ψ u).smooth ⊤) fun n ↦
@@ -201,8 +213,9 @@ def prodSMulCLM (ψ : 𝓢(D, 𝕜)) : 𝓢(E, F) →L[𝕜] 𝓢(D × E, F) :=
 theorem prodSMulCLM_apply (ψ : 𝓢(D, 𝕜)) (u : 𝓢(E, F)) : prodSMulCLM ψ u = prodSMul ψ u :=
   (rfl)
 
-/-- The tensor product `ψ ↦ ψ ⊗ u` with a fixed Schwartz function `u` on `E`, as a continuous
-linear map `𝓢(D, 𝕜) → 𝓢(D × E, F)`. -/
+/-- The tensor product $`\psi \mapsto \psi \otimes u` with a fixed Schwartz function {lean}`u` on
+{lean}`E`, as a continuous linear map $`\mathcal{S}(D, \mathbb{k}) \to \mathcal{S}(D \times E, F)`.
+-/
 def prodSMulRightCLM (u : 𝓢(E, F)) : 𝓢(D, 𝕜) →L[𝕜] 𝓢(D × E, F) :=
   mkCLM (fun ψ z ↦ ψ z.1 • u z.2) (fun ψ φ z ↦ by simp [add_smul])
     (fun a ψ z ↦ by simp [mul_smul]) (fun ψ ↦ (prodSMul ψ u).smooth ⊤) fun n ↦
@@ -219,8 +232,8 @@ section RCLike
 
 variable {𝕂 : Type*} [RCLike 𝕂]
 
-/-- **Swapping the factors of a tensor product.** For `𝕂`-valued Schwartz functions, `ψ ⊗ u` is
-`u ⊗ ψ` read through the swap `D × E ≃ E × D`. -/
+/-- *Swapping the factors of a tensor product.* For {lean}`𝕂`-valued Schwartz functions,
+$`\psi \otimes u` is $`u \otimes \psi` read through the swap $`D \times E \simeq E \times D`. -/
 theorem prodSMul_eq_compCLMOfContinuousLinearEquiv_prodComm (ψ : 𝓢(D, 𝕂)) (u : 𝓢(E, 𝕂)) :
     prodSMul ψ u = compCLMOfContinuousLinearEquiv 𝕂 (ContinuousLinearEquiv.prodComm ℝ D E)
       (prodSMul u ψ) := by
@@ -229,8 +242,8 @@ theorem prodSMul_eq_compCLMOfContinuousLinearEquiv_prodComm (ψ : 𝓢(D, 𝕂))
 
 end RCLike
 
-/-- **Derivatives of a tensor product.** The directional derivative of `ψ ⊗ u` in the direction
-`(s, a)` is `(∂_s ψ) ⊗ u + ψ ⊗ ∂_a u`. -/
+/-- *Derivatives of a tensor product.* The directional derivative of $`\psi \otimes u` in the
+direction $`(s, a)` is $`(\partial_s \psi) \otimes u + \psi \otimes \partial_a u`. -/
 @[simp]
 theorem lineDerivOp_prodSMul (ψ : 𝓢(D, 𝕜)) (u : 𝓢(E, F)) (s : D) (a : E) :
     ∂_{(s, a)} (prodSMul ψ u) = prodSMul (∂_{s} ψ) u + prodSMul ψ (∂_{a} u) := by
@@ -245,8 +258,8 @@ theorem lineDerivOp_prodSMul (ψ : 𝓢(D, 𝕜)) (u : 𝓢(E, F)) (s : D) (a : 
 
 /-! ### Products over a finite type -/
 
-/-- For a finite type `ι`, `u ↦ ∏ᵢ φ i (u i)` is a Schwartz function on `ι → E`: induction on `ι`,
-splitting off one coordinate with `prodSMul`. -/
+/-- For a finite type {lean}`ι`, $`u \mapsto \prod_i \varphi(i)(u(i))` is a Schwartz function on
+$`\iota \to E`: induction on {lean}`ι`, splitting off one coordinate with {name}`prodSMul`. -/
 private theorem exists_apply_eq_prod (ι : Type*) [Finite ι] :
     ∀ [Fintype ι] (φ : ι → 𝓢(E, 𝕜)), ∃ ψ : 𝓢(ι → E, 𝕜), ∀ u, ψ u = ∏ i, φ i (u i) := by
   refine Finite.induction_empty_option (P := fun ι ↦ ∀ [Fintype ι] (φ : ι → 𝓢(E, 𝕜)),
@@ -277,8 +290,9 @@ private theorem exists_apply_eq_prod (ι : Type*) [Finite ι] :
 
 variable {ι : Type*} [Fintype ι]
 
-/-- The tensor product `u ↦ ∏ᵢ φ i (u i)` of `𝕜`-valued Schwartz functions `φ i` on `E`, indexed
-by a finite type `ι`, a Schwartz function on `ι → E`. For `ι` empty it is the constant `1`. -/
+/-- The tensor product $`u \mapsto \prod_i \varphi(i)(u(i))` of {lean}`𝕜`-valued Schwartz functions
+$`\varphi i` on {lean}`E`, indexed by a finite type {lean}`ι`, a Schwartz function on
+$`\iota \to E`. For {lean}`ι` empty it is the constant $`1`. -/
 def piProd (φ : ι → 𝓢(E, 𝕜)) : 𝓢(ι → E, 𝕜) where
   toFun u := ∏ i, φ i (u i)
   smooth' := by

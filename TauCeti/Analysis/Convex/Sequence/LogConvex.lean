@@ -7,39 +7,42 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.Analysis.Convex.Sequence.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Logarithmically convex sequences
 
-A real sequence `a` with `a j ^ 2 ≤ c a (j - 1) a (j + 1)` for `0 < j < k` and a constant `c ≥ 0`
-is logarithmically convex up to the factor `c`. If `a 0` and `a k` are nonnegative, it is bounded on
-`[0, k]` by the geometric interpolation of its end values,
+A real sequence $`a` with $`a j^2 \le c a (j - 1) a (j + 1)` for $`0 < j < k` and a constant
+$`c \ge 0` is logarithmically convex up to the factor $`c`. If $`a(0)` and $`a(k)` are nonnegative,
+it is bounded on $`[0, k]` by the geometric interpolation of its end values,
 
-`a j ^ k ≤ c ^ (j (k - j) k / 2) a 0 ^ (k - j) a k ^ j`,
+$`a j^k \le c^{j (k - j) k / 2} a 0^{k - j} a k^j`,
 
-where the division by `2` is exact.
+where the division by $`2` is exact.
 
-The absolute values `|a j|` satisfy the same inequalities, which reduces the bound to nonnegative
+The absolute values $`|a(j)|` satisfy the same inequalities, which reduces the bound to nonnegative
 sequences. For positive sequences it is the discrete chord inequality
-`TauCeti.natCast_mul_le_of_two_mul_le_add` applied to `log (a j) + (log c / 2) j²`, which the
-hypothesis makes convex. A vanishing term forces every interior term to vanish, since the
+{name}`TauCeti.natCast_mul_le_of_two_mul_le_add` applied to $`\log(a(j)) + \frac{\log c}{2} j^2`,
+which the hypothesis makes convex. A vanishing term forces every interior term to vanish, since the
 hypothesis spreads zeros to both neighbours.
 
 This is the form in which interpolation inequalities
-`‖D^j u‖ ≤ C ‖u‖ ^ (1 - j / k) ‖D^k u‖ ^ (j / k)` for intermediate derivatives follow from a
-one-step inequality `‖D^j u‖ ^ 2 ≤ C ‖D^(j-1) u‖ ‖D^(j+1) u‖`.
+$`\|D^j u\| \le C \|u\|^{1 - j / k} \|D^k u\|^{j / k}` for intermediate derivatives follow from a
+one-step inequality $`\|D^j u\|^2 \le C \|D^{j-1} u\| \|D^{j+1} u\|`.
 
 ## Main results
 
-* `TauCeti.pow_le_mul_pow_mul_pow_of_sq_le_mul`: the geometric interpolation bound.
+* {forward}`TauCeti.pow_le_mul_pow_mul_pow_of_sq_le_mul`: the geometric interpolation bound.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- If `a i ^ 2 ≤ c a (i - 1) a (i + 1)` for `0 < i < k`, a vanishing term `a m = 0`, `m ≤ k`,
-forces every interior term `a j`, `0 < j < k`, to vanish. -/
+/-- If $`a i^2 \le c a (i - 1) a (i + 1)` for $`0 < i < k`, a vanishing term {lean}`a m = 0`,
+$`m \le k`, forces every interior term {lean}`a j`, $`0 < j < k`, to vanish. -/
 private theorem eq_zero_of_sq_le_mul {a : ℕ → ℝ} {c : ℝ} {k m : ℕ} (ham : 0 ≤ a m)
     (h : ∀ j, 0 < j → j < k → a j ^ 2 ≤ c * a (j - 1) * a (j + 1)) (hmk : m ≤ k) (hm : a m ≤ 0)
     {j : ℕ} (hj0 : 0 < j) (hjk : j < k) : a j = 0 := by
@@ -60,7 +63,7 @@ private theorem eq_zero_of_sq_le_mul {a : ℕ → ℝ} {c : ℝ} {k m : ℕ} (ha
       (fun i him ih hi ↦ hspread i hi (by omega) (Or.inr (ih (by omega))))
       (fun _ ↦ hm0) hjm.le hj0
 
-/-- `j (k - j) k` is even, so that `c ^ (j (k - j) k / 2)` is an exact square root. -/
+/-- {lean}`j * (k - j) * k` is even, so that $`c^{j (k - j) k / 2}` is an exact square root. -/
 private theorem two_dvd_mul_sub_mul (j k : ℕ) : 2 ∣ j * (k - j) * k := by
   rcases Nat.even_or_odd j with hj | hj
   · exact ((hj.mul_right _).mul_right _).two_dvd
@@ -68,7 +71,7 @@ private theorem two_dvd_mul_sub_mul (j k : ℕ) : 2 ∣ j * (k - j) * k := by
   · exact (hk.mul_left _).two_dvd
   · exact (((Nat.Odd.sub_odd hk hj).mul_left _).mul_right _).two_dvd
 
-/-- The nonnegative case of `TauCeti.pow_le_mul_pow_mul_pow_of_sq_le_mul`. -/
+/-- The nonnegative case of {forward}`TauCeti.pow_le_mul_pow_mul_pow_of_sq_le_mul`. -/
 private theorem pow_le_mul_pow_mul_pow_of_sq_le_mul_of_nonneg {a : ℕ → ℝ} {c : ℝ} {k : ℕ}
     (hc : 0 ≤ c) (ha : ∀ j ≤ k, 0 ≤ a j)
     (h : ∀ j, 0 < j → j < k → a j ^ 2 ≤ c * a (j - 1) * a (j + 1)) {j : ℕ} (hj : j ≤ k) :
@@ -114,11 +117,11 @@ private theorem pow_le_mul_pow_mul_pow_of_sq_le_mul_of_nonneg {a : ℕ → ℝ} 
     have := ha 0 (by omega); have := ha k le_rfl
     positivity
 
-/-- A sequence that is logarithmically convex up to the factor `c ≥ 0`, in the sense
-`a j ^ 2 ≤ c a (j - 1) a (j + 1)` for `0 < j < k`, and nonnegative at the end points `0` and `k`,
-is bounded by the geometric interpolation of its end values:
-`a j ^ k ≤ c ^ (j (k - j) k / 2) a 0 ^ (k - j) a k ^ j` for `j ≤ k`. The division by `2` is exact,
-since `j (k - j) k` is even. -/
+/-- A sequence that is logarithmically convex up to the factor $`c \ge 0`, in the sense
+$`a j^2 \le c a (j - 1) a (j + 1)` for $`0 < j < k`, and nonnegative at the end points $`0` and
+{lean}`k`, is bounded by the geometric interpolation of its end values:
+$`a j^k \le c^{j (k - j) k / 2} a 0^{k - j} a k^j` for $`j \le k`. The division by $`2` is exact,
+since {lean}`j * (k - j) * k` is even. -/
 theorem pow_le_mul_pow_mul_pow_of_sq_le_mul {a : ℕ → ℝ} {c : ℝ} {k : ℕ} (hc : 0 ≤ c)
     (ha₀ : 0 ≤ a 0) (haₖ : 0 ≤ a k)
     (h : ∀ j, 0 < j → j < k → a j ^ 2 ≤ c * a (j - 1) * a (j + 1)) {j : ℕ} (hj : j ≤ k) :

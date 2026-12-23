@@ -13,6 +13,9 @@ public import Mathlib.Topology.Algebra.AsymptoticCone
 public import Mathlib.Order.Filter.AtTopBot.Basic
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Recession cones of sets
@@ -28,18 +31,19 @@ the empty set is the whole space by its universal definition.
 
 ## Main results
 
-* `Set.recessionCone_preimage_const_add` and `Set.recessionCone_vadd`: translation invariance.
-* `AffineEquiv.recessionCone_image`: transport by the linear part of an affine equivalence.
-* `PointedCone.recessionCone_coe`: the recession cone of a pointed cone is itself.
-* `PointedCone.mem_iff_forall_linear_nonpos`: a cone cut out by affine inequalities is cut out by
-  their linear parts.
-* `Set.isClosed_recessionCone`: closed sets have closed recession cones.
-* `Convex.recessionCone_eq_asymptoticCone`: agreement with asymptotic directions for
+* {forward}`Set.recessionCone_preimage_const_add` and {forward}`Set.recessionCone_vadd`: translation
+  invariance.
+* {forward}`AffineEquiv.recessionCone_image`: transport by the linear part of an affine equivalence.
+* {forward}`PointedCone.recessionCone_coe`: the recession cone of a pointed cone is itself.
+* {forward}`PointedCone.mem_iff_forall_linear_nonpos`: a cone cut out by affine inequalities is cut
+  out by their linear parts.
+* {forward}`Set.isClosed_recessionCone`: closed sets have closed recession cones.
+* {forward}`Convex.recessionCone_eq_asymptoticCone`: agreement with asymptotic directions for
   nonempty closed convex sets.
-* `AffineMap.eventually_mem_atBot_iff`: the backward-ray eventual-membership criterion.
+* {forward}`AffineMap.eventually_mem_atBot_iff`: the backward-ray eventual-membership criterion.
 
-Adapted from `Mei/Geometry/Convex/Recession.lean` at Mei commit
-`7f1e4c7714fb020473694755ad8748c8f15d0e7f`.
+Adapted from the file Mei/Geometry/Convex/Recession.lean at Mei commit
+7f1e4c7714fb020473694755ad8748c8f15d0e7f.
 -/
 
 public section
@@ -53,7 +57,7 @@ section Algebra
 variable {R V : Type*} [Semiring R] [PartialOrder R] [IsOrderedRing R]
   [AddCommMonoid V] [Module R V]
 
-/-- The directions preserving `P` under all nonnegative translations.
+/-- The directions preserving {lean}`P` under all nonnegative translations.
 This forms a pointed cone even when the original set is neither convex nor closed. -/
 def recessionCone (R : Type*) [Semiring R] [PartialOrder R] [IsOrderedRing R]
     {V : Type*} [AddCommMonoid V] [Module R V] (P : Set V) : PointedCone R V where

@@ -13,6 +13,8 @@ public import TauCeti.Data.SignType.Specializes
 public import Mathlib.Geometry.Convex.Cone.Pointed
 import Mathlib.Tactic.Linarith
 
+set_option doc.verso true
+
 /-!
 # Sign cells of affine arrangements
 
@@ -22,9 +24,12 @@ inequalities, while retaining its equality rows. Nonemptiness is essential:
 an inconsistent strict system can have a nonempty weakened system.
 For linear rows, every weak sign cell is a pointed cone, possibly with lineality.
 
-Adapted from `Mei/Geometry/Convex/Polyhedron/SignCell.lean` in
+Adapted from [Mei/Geometry/Convex/Polyhedron/SignCell.lean][SignCell] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`a79c57178cc83666fc244ca6e6eeaa722e9b8bc7` (Apache 2.0).
+[a79c57178cc83666fc244ca6e6eeaa722e9b8bc7][Mei-a79c571] (Apache 2.0).
+
+[SignCell]: https://github.com/yuma-mizuno-lean/Mei/blob/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7/Mei/Geometry/Convex/Polyhedron/SignCell.lean
+[Mei-a79c571]: https://github.com/yuma-mizuno-lean/Mei/tree/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7
 -/
 
 public section

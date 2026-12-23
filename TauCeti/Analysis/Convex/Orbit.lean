@@ -7,14 +7,17 @@ module
 
 public import Mathlib.Analysis.Convex.Hull
 public import Mathlib.GroupTheory.GroupAction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The convex hull of an orbit
 
 A group acting on a module by linear maps permutes each orbit, and linear maps commute with convex
 hulls, so the convex hull of an orbit is stable under the group
-(`MulAction.smul_convexHull_orbit`). For the Weyl group acting on weights, this is the symmetry of
-the polytope spanned by a Weyl orbit.
+({forward}`MulAction.smul_convexHull_orbit`). For the Weyl group acting on weights, this is the
+symmetry of the polytope spanned by a Weyl orbit.
 -/
 
 public section
@@ -26,7 +29,7 @@ namespace MulAction
 variable {𝕜 E G : Type*} [Semiring 𝕜] [PartialOrder 𝕜] [AddCommMonoid E] [Module 𝕜 E] [Group G]
   [DistribMulAction G E] [SMulCommClass G 𝕜 E]
 
-/-- **The convex hull of an orbit is stable under the group**, when the group acts on the module by
+/-- *The convex hull of an orbit is stable under the group*, when the group acts on the module by
 linear maps. -/
 @[simp]
 theorem smul_convexHull_orbit (g : G) (x : E) :

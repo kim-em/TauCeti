@@ -11,27 +11,33 @@ import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A positive definite second derivative makes the derivative strictly monotone
 
-Let `η` be a real function on a real normed space `E` whose second derivative is positive definite
-on a convex set `U`: `0 < D²η(u)(v, v)` for every `u ∈ U` and every `v ≠ 0`. Along the segment from
-`b` to `a` in `U`, the slope `t ↦ Dη(b + t (a − b))(a − b)` has derivative
-`D²η(a − b, a − b) > 0`, so it is strictly increasing on `[0, 1]`. Comparing its ends shows that
-`Dη : E → StrongDual ℝ E` is strictly monotone on `U`, `(Dη(a) − Dη(b))(a − b) > 0` for `a ≠ b`;
-in particular `Dη` is injective on `U`. No differentiability of `η` itself is assumed: the
-positivity hypothesis already forces `Dη` to be differentiable on `U`.
+Let $`\eta` be a real function on a real normed space $`E` whose second derivative is positive
+definite on a convex set $`U`: $`0 < D^2\eta(u)(v, v)` for every $`u \in U` and every $`v \ne 0`.
+Along the segment from $`b` to $`a` in $`U`, the slope $`t \mapsto D\eta(b + t(a - b))(a - b)` has
+derivative $`D^2\eta(a - b, a - b) > 0`, so it is strictly increasing on $`[0, 1]`. Comparing its
+ends shows that $`D\eta : E \to \operatorname{StrongDual}(\mathbb{R}, E)` is strictly monotone on
+$`U`, $`(D\eta(a) - D\eta(b))(a - b) > 0` for $`a \ne b`; in particular $`D\eta` is injective on
+$`U`. No differentiability of $`\eta` itself is assumed: the positivity hypothesis already forces
+$`D\eta` to be differentiable on $`U`.
 
 ## Main results
 
-* `TauCeti.strictMonoOn_fderiv_add_smul_apply`: the slope along a segment is strictly increasing.
-* `TauCeti.fderiv_sub_fderiv_apply_sub_pos`, `TauCeti.injOn_fderiv_of_fderiv_fderiv_pos`: the
-  derivative is strictly monotone, hence injective, on `U`.
+* {forward}`TauCeti.strictMonoOn_fderiv_add_smul_apply`: the slope along a segment is strictly
+  increasing.
+* {forward}`TauCeti.fderiv_sub_fderiv_apply_sub_pos`,
+  {forward}`TauCeti.injOn_fderiv_of_fderiv_fderiv_pos`: the derivative is strictly monotone, hence
+  injective, on $`U`.
 
 ## References
 
-* R. T. Rockafellar, *Convex Analysis*, Princeton University Press, 1970, Theorem 4.5
+* R. T. Rockafellar, _Convex Analysis_, Princeton University Press, 1970, Theorem 4.5
   (second-order characterisation of convexity).
 -/
 
@@ -43,8 +49,9 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {η : E → ℝ} {U : Set E}
 
-/-- Along the segment from `b` to `a` in a convex set on which the second derivative of `η` is
-positive definite, the slope `t ↦ Dη(b + t (a − b))(a − b)` is strictly increasing on `[0, 1]`. -/
+/-- Along the segment from {lean}`b` to {lean}`a` in a convex set on which the second derivative of
+{lean}`η` is positive definite, the slope $`t \mapsto D\eta(b + t(a - b))(a - b)` is strictly
+increasing on $`[0, 1]`. -/
 theorem strictMonoOn_fderiv_add_smul_apply (hUc : Convex ℝ U)
     (hpos : ∀ u ∈ U, ∀ v, v ≠ 0 → 0 < fderiv ℝ (fderiv ℝ η) u v v) {a b : E} (ha : a ∈ U)
     (hb : b ∈ U) (hab : a ≠ b) :
@@ -72,9 +79,9 @@ theorem strictMonoOn_fderiv_add_smul_apply (hUc : Convex ℝ U)
     (fun t ht ↦ (hderiv t (interior_subset ht)).hasDerivWithinAt) fun t ht ↦ ?_
   exact hpos _ (hUc.add_smul_sub_mem hb ha (interior_subset ht)) _ hv
 
-/-- **The derivative is strictly monotone** on a convex set on which the second derivative is
-positive definite: `(Dη(a) − Dη(b))(a − b) > 0` for distinct `a, b ∈ U`. No differentiability of
-`η` itself is assumed. -/
+/-- *The derivative is strictly monotone* on a convex set on which the second derivative is positive
+definite: $`(D\eta(a) - D\eta(b))(a - b) > 0` for distinct $`a, b \in U`. No differentiability of
+{lean}`η` itself is assumed. -/
 theorem fderiv_sub_fderiv_apply_sub_pos (hUc : Convex ℝ U)
     (hpos : ∀ u ∈ U, ∀ v, v ≠ 0 → 0 < fderiv ℝ (fderiv ℝ η) u v v) {a b : E} (ha : a ∈ U)
     (hb : b ∈ U) (hab : a ≠ b) : 0 < (fderiv ℝ η a - fderiv ℝ η b) (a - b) := by
@@ -82,8 +89,8 @@ theorem fderiv_sub_fderiv_apply_sub_pos (hUc : Convex ℝ U)
     (left_mem_Icc.2 zero_le_one) (right_mem_Icc.2 zero_le_one) zero_lt_one
   simpa using h
 
-/-- On a convex set on which the second derivative of `η` is positive definite, the derivative
-`Dη` is injective. -/
+/-- On a convex set on which the second derivative of {lean}`η` is positive definite, the derivative
+$`D\eta` is injective. -/
 theorem injOn_fderiv_of_fderiv_fderiv_pos (hUc : Convex ℝ U)
     (hpos : ∀ u ∈ U, ∀ v, v ≠ 0 → 0 < fderiv ℝ (fderiv ℝ η) u v v) :
     InjOn (fderiv ℝ η) U := by

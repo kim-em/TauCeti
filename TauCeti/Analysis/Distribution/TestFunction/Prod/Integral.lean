@@ -8,24 +8,29 @@ module
 public import Mathlib.MeasureTheory.Integral.Prod
 public import TauCeti.Analysis.Distribution.TestFunction.Prod
 import TauCeti.Analysis.Distribution.TestFunction.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrals against tensor products of test functions
 
-Let `Ω ⊆ E` and `O ⊆ D` be open subsets of real normed spaces, let `φ` be a real test function
-on `Ω` and `ψ` a real test function on `O`, and let `g` be a real function continuous on an open
-set `V ⊆ E × D` containing `Ω ×ˢ O`. By Fubini's theorem, the integral of
-`(φ ⊗ ψ) g = ((x, y) ↦ φ x ψ y g (x, y))` against a product measure `μ.prod ν` is the average
-against `φ` of the slice integrals `∫ ψ(y) g(x, y) dν(y)` (`TestFunction.integral_prodSMulCLM_mul`).
-So when these slice integrals take one value `c` on the support of a weight `φ` of integral one,
-the integral is `c` (`TestFunction.integral_prodSMulCLM_mul_eq_of_forall_eq`).
+Let $`\Omega \subseteq E` and $`O \subseteq D` be open subsets of real normed spaces, let $`\varphi`
+be a real test function on $`\Omega` and $`\psi` a real test function on $`O`, and let $`g` be a
+real function continuous on an open set $`V \subseteq E \times D` containing {forward_lean}`Ω ×ˢ O`.
+By Fubini's theorem, the integral of
+$`(\varphi \otimes \psi) g = ((x, y) \mapsto \varphi x \psi y g (x, y))` against a product measure
+$`\mu \otimes \nu` is the average against $`\varphi` of the slice integrals
+$`\int \psi(y) g(x, y) \, d\nu(y)` ({forward}`TestFunction.integral_prodSMulCLM_mul`). So when these
+slice integrals take one value $`c` on the support of a weight $`\varphi` of integral one, the
+integral is $`c` ({forward}`TestFunction.integral_prodSMulCLM_mul_eq_of_forall_eq`).
 
 ## Main results
 
-* `TestFunction.integral_prodSMulCLM_mul`: integrating against a tensor product of test functions
-  is averaging the slice integrals.
-* `TestFunction.integral_prodSMulCLM_mul_eq_of_forall_eq`: a value common to the slice integrals
-  is the integral against a tensor product with a weight of integral one.
+* {forward}`TestFunction.integral_prodSMulCLM_mul`: integrating against a tensor product of test
+  functions is averaging the slice integrals.
+* {forward}`TestFunction.integral_prodSMulCLM_mul_eq_of_forall_eq`: a value common to the slice
+  integrals is the integral against a tensor product with a weight of integral one.
 -/
 
 public section
@@ -43,9 +48,10 @@ variable {E D : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpa
   {ν : Measure D} [IsFiniteMeasureOnCompacts ν] [SigmaFinite ν]
   {Ω : Opens E} {O : Opens D} {V : Opens (E × D)} {g : E × D → ℝ}
 
-/-- **Averaging against a tensor product of test functions.** For a function `g` continuous on `V`
-and test functions `φ` on `Ω` and `ψ` on `O`, with `Ω ×ˢ O ⊆ V`, the integral of `(φ ⊗ ψ) g`
-against `μ.prod ν` is the average against `φ` of the slice integrals `∫ ψ(y) g(x, y) dν(y)`. -/
+/-- *Averaging against a tensor product of test functions.* For a function {lean}`g` continuous on
+{lean}`V` and test functions {lean}`φ` on {lean}`Ω` and {lean}`ψ` on {lean}`O`, with
+{forward_lean}`Ω ×ˢ O ⊆ V`, the integral of $`(\varphi \otimes \psi) g` against {lean}`μ.prod ν` is
+the average against {lean}`φ` of the slice integrals $`\int \psi(y) g(x, y) \, d\nu(y)`. -/
 theorem integral_prodSMulCLM_mul (hg : ContinuousOn g V) (hV : (Ω : Set E) ×ˢ (O : Set D) ⊆ V)
     (φ : 𝓓(Ω, ℝ)) (ψ : 𝓓(O, ℝ)) :
     ∫ p, prodSMulCLM ψ hV φ p * g p ∂(μ.prod ν) = ∫ x, φ x * (∫ y, ψ y * g (x, y) ∂ν) ∂μ := by
@@ -60,10 +66,11 @@ theorem integral_prodSMulCLM_mul (hg : ContinuousOn g V) (hV : (Ω : Set E) ×ˢ
   simp only
   ring
 
-/-- **A value common to the slices is the integral against a tensor product.** Under the
-hypotheses of `TestFunction.integral_prodSMulCLM_mul`, if the slice integrals
-`∫ ψ(y) g(x, y) dν(y)` take one value `c` for all `x` in the support of a weight `φ` of integral
-one, then the integral of `(φ ⊗ ψ) g` against `μ.prod ν` is `c`. -/
+/-- *A value common to the slices is the integral against a tensor product.* Under the hypotheses of
+{name}`TestFunction.integral_prodSMulCLM_mul`, if the slice integrals
+$`\int \psi(y) g(x, y) \, d\nu(y)` take one value {lean}`c` for all $`x` in the support of a weight
+{lean}`φ` of integral one, then the integral of $`(\varphi \otimes \psi) g` against {lean}`μ.prod ν`
+is {lean}`c`. -/
 theorem integral_prodSMulCLM_mul_eq_of_forall_eq (hg : ContinuousOn g V)
     (hV : (Ω : Set E) ×ˢ (O : Set D) ⊆ V) (φ : 𝓓(Ω, ℝ)) (ψ : 𝓓(O, ℝ)) (hφ₁ : ∫ x, φ x ∂μ = 1)
     {c : ℝ} (hc : ∀ x ∈ tsupport φ, ∫ y, ψ y * g (x, y) ∂ν = c) :

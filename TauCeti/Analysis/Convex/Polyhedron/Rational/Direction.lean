@@ -9,22 +9,26 @@ public import TauCeti.Analysis.Convex.Polyhedron.Rational.Basic
 public import TauCeti.Analysis.Convex.Polyhedron.Direction
 public import TauCeti.LinearAlgebra.Dual.Basic
 
+set_option doc.verso true
+
 /-!
 # Integral equations for rational-normal polyhedral directions
 
-The direction of a nonempty rational-normal polyhedron of codimension `k` is
-the common kernel of `k` independent real extensions of integral characters.
+The direction of a nonempty rational-normal polyhedron of codimension $`k` is
+the common kernel of $`k` independent real extensions of integral characters.
 Offsets need not be rational: only the rows vanishing on the entire polyhedron
 control its affine direction. This supplies integral conormals for actual cells,
 including joints, rather than requiring a choice of defining equations as input.
 
 ## Attribution
 
-Adapted from `Mei/Geometry/Convex/Polyhedron/Rational/Direction.lean` in
+Adapted from [Mei/Geometry/Convex/Polyhedron/Rational/Direction.lean][Direction] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`9cf969cdee9748087aae45dbf4888a130890655c` (Apache 2.0).
+[9cf969cdee9748087aae45dbf4888a130890655c][Mei-9cf969c] (Apache 2.0).
 Original author: Codex; original copyright: Mei contributors.
 
+[Direction]: https://github.com/yuma-mizuno-lean/Mei/blob/9cf969cdee9748087aae45dbf4888a130890655c/Mei/Geometry/Convex/Polyhedron/Rational/Direction.lean
+[Mei-9cf969c]: https://github.com/yuma-mizuno-lean/Mei/tree/9cf969cdee9748087aae45dbf4888a130890655c
 -/
 
 public section
@@ -37,7 +41,7 @@ variable {N V : Type*} [AddCommGroup N] [AddCommGroup V] [Module ℝ V]
   [TopologicalSpace V]
   {i : N →+ V} {h : TauCeti.Toric.IsIntegralLattice i} {P : Set V}
 
-/-- A nonempty rational-normal polyhedron of codimension `k` has exactly `k`
+/-- A nonempty rational-normal polyhedron of codimension {lean}`k` has exactly {lean}`k`
 independent integral conormals cutting out its affine direction. Arbitrary real
 offsets, redundant inequalities, unboundedness and lineality are allowed. -/
 theorem exists_direction_eq_iInf_ker (hP : IsRationalNormalPolyhedron h P)
@@ -114,8 +118,8 @@ theorem exists_direction_eq_inf_ker (hP : IsRationalNormalPolyhedron h P)
 vector determine a nonzero integral normal to the swept direction. The affine
 polyhedron need not contain a lattice point.
 
-Adapted from `Mei/Geometry/Convex/PolyhedralComplex/Joint.lean`, commit
-`bf3986029ff4d3eb4025d4067489511b0724374e` (Apache 2.0; Mei contributors, author Codex). -/
+Adapted from the Mei file Mei/Geometry/Convex/PolyhedralComplex/Joint.lean, commit
+bf3986029ff4d3eb4025d4067489511b0724374e (Apache 2.0; Mei contributors, author Codex). -/
 theorem exists_swept_direction_normal (hP : IsRationalNormalPolyhedron h P)
     (hne : P.Nonempty)
     (hdim : Module.finrank ℝ (affineSpan ℝ P).direction + 2 = Module.finrank ℝ V)

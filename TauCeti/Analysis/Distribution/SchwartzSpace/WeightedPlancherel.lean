@@ -12,48 +12,57 @@ import TauCeti.Analysis.Distribution.SchwartzSpace.Basic
 import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Function.Lp.Translation
 import TauCeti.MeasureTheory.Integral.DistRpow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Weighted Plancherel and `L¹` bounds for inverse Fourier transforms
+# Weighted Plancherel and $`L^1` bounds for inverse Fourier transforms
 
-Let `V` be a finite-dimensional real inner product space of dimension `n` and `σ` a Schwartz
-function on `V` with values in a complex Hilbert space. Differentiating `σ` along `m` multiplies
-its inverse Fourier transform by `-2πi ⟪x, m⟫`, so Plancherel's theorem gives the **weighted
-Plancherel identity**
+Let $`V` be a finite-dimensional real inner product space of dimension $`n` and $`\sigma` a Schwartz
+function on $`V` with values in a complex Hilbert space. Differentiating $`\sigma` along $`m`
+multiplies its inverse Fourier transform by $`-2\pi i \langle x, m\rangle`, so Plancherel's theorem
+gives the *weighted Plancherel identity*
 
-`(2π) ^ (2N) ∫ ⟪x, m⟫ ^ (2N) ‖𝓕⁻ σ x‖² dx = ‖∂_m^N σ‖²_{L²}`.
+$`(2\pi)^{2N} \int \langle x, m\rangle^{2N} \|\mathcal{F}^- \sigma(x)\|^2 \, dx = \|\partial_m^N \sigma\|_{L^2}^2`.
 
-Summing it along an orthonormal basis `b` controls `∫ ‖x‖ ^ (2N) ‖𝓕⁻ σ x‖²`. When `2N > n`, the
-weight `‖x‖ ^ (-2N)` is integrable away from the origin, and the Cauchy–Schwarz inequality turns
-the weighted `L²` bound into an `L¹` bound on the tail:
+Summing it along an orthonormal basis $`b` controls
+$`\int \|x\|^{2N} \|\mathcal{F}^- \sigma(x)\|^2`. When $`2N > n`, the weight $`\|x\|^{-2N}` is
+integrable away from the origin, and the Cauchy–Schwarz inequality turns the weighted $`L^2` bound
+into an $`L^1` bound on the tail:
 
-`∫_{‖x‖ > R} ‖𝓕⁻ σ x‖ dx ≤ C R ^ (n/2 - N) (∑ᵢ ‖∂_{bᵢ}^N σ‖²_{L²}) ^ (1/2)`.
+$`\int_{\|x\| > R} \|\mathcal{F}^- \sigma(x)\| \, dx \le C R^{n/2 - N} \left(\sum_i \|\partial_{b_i}^N \sigma\|_{L^2}^2\right)^{1/2}`.
 
-On the ball `‖x‖ ≤ R`, Cauchy–Schwarz and Plancherel bound the integral by `C R ^ (n/2) ‖σ‖_{L²}`.
-Together these bound the `L¹` norm of the kernel `𝓕⁻ σ` by the `L²` norms of `σ` and of its
-derivatives of order `N > n/2`. This is a quantitative form, for Schwartz functions, of
-Bernstein's theorem on absolutely convergent Fourier integrals.
+On the ball $`\|x\| \le R`, Cauchy–Schwarz and Plancherel bound the integral by
+$`C R^{n/2} \|\sigma\|_{L^2}`. Together these bound the $`L^1` norm of the kernel
+$`\mathcal{F}^- \sigma` by the $`L^2` norms of $`\sigma` and of its derivatives of order $`N > n/2`.
+This is a quantitative form, for Schwartz functions, of Bernstein's theorem on absolutely convergent
+Fourier integrals.
 
-These are the estimates on the kernel of a single dyadic piece in the proof of the
-Mihlin–Hörmander multiplier theorem. If the symbol `σ` is supported where `‖ξ‖ ~ 2ʲ`, its kernel
-`𝓕⁻ σ` is controlled by taking `R = 2⁻ʲ`. The translation estimate
-`∫ ‖𝓕⁻ σ (x + h) - 𝓕⁻ σ x‖ ≤ 2π ∫ ‖𝓕⁻ (⟪·, h⟫ σ)‖` reduces the smoothness of the kernel to the
-same `L¹` bound for the symbol `⟪ξ, h⟫ σ(ξ)`.
+These are the estimates on the kernel of a single dyadic piece in the proof of the Mihlin–Hörmander
+multiplier theorem. If the symbol $`\sigma` is supported where $`\|\xi\| \sim 2^j`, its kernel
+$`\mathcal{F}^- \sigma` is controlled by taking $`R = 2^{-j}`. The translation estimate
+$`\int \|\mathcal{F}^- \sigma(x + h) - \mathcal{F}^- \sigma(x)\| \le 2\pi \int \|\mathcal{F}^- (\langle \cdot, h\rangle \sigma)\|`
+reduces the smoothness of the kernel to the same $`L^1` bound for the symbol
+$`\langle \xi, h\rangle \sigma(\xi)`.
 
 ## Main declarations
 
-* `SchwartzMap.integral_inner_pow_mul_norm_fourierInv_sq`: the weighted Plancherel identity.
-* `SchwartzMap.integral_norm_pow_mul_norm_fourierInv_sq_le`: its consequence for the weight
-  `‖x‖ ^ (2N)`.
-* `SchwartzMap.setIntegral_closedBall_norm_fourierInv_le`: the `L¹` bound on `‖x‖ ≤ R`.
-* `SchwartzMap.exists_setIntegral_norm_fourierInv_le`: the `L¹` bound on `{‖x‖ > R}`.
-* `SchwartzMap.exists_integral_norm_fourierInv_le`: the `L¹` bound on `V`.
-* `SchwartzMap.integral_norm_fourierInv_add_sub_le`: the translation estimate.
+* {forward}`SchwartzMap.integral_inner_pow_mul_norm_fourierInv_sq`: the weighted Plancherel
+  identity.
+* {forward}`SchwartzMap.integral_norm_pow_mul_norm_fourierInv_sq_le`: its consequence for the weight
+  $`\|x\|^{2N}`.
+* {forward}`SchwartzMap.setIntegral_closedBall_norm_fourierInv_le`: the $`L^1` bound on
+  $`\|x\| \le R`.
+* {forward}`SchwartzMap.exists_setIntegral_norm_fourierInv_le`: the $`L^1` bound on
+  $`\{\|x\| > R\}`.
+* {forward}`SchwartzMap.exists_integral_norm_fourierInv_le`: the $`L^1` bound on $`V`.
+* {forward}`SchwartzMap.integral_norm_fourierInv_add_sub_le`: the translation estimate.
 
 ## References
 
-* L. Grafakos, *Classical Fourier Analysis*, 3rd ed., Section 6.2 (proof of Theorem 6.2.7).
-* E. M. Stein, *Singular Integrals and Differentiability Properties of Functions*, Chapter IV,
+* L. Grafakos, _Classical Fourier Analysis_, 3rd ed., Section 6.2 (proof of Theorem 6.2.7).
+* E. M. Stein, _Singular Integrals and Differentiability Properties of Functions_, Chapter IV,
   §3.
 -/
 
@@ -71,7 +80,8 @@ section Normed
 
 variable [NormedAddCommGroup H] [NormedSpace ℂ H]
 
-/-- For a Schwartz function `σ`, the function `⟪x, m⟫ ^ (2N) ‖𝓕⁻ σ x‖²` is integrable. -/
+/-- For a Schwartz function {lean}`σ`, the function
+$`\langle x, m\rangle^{2N} \|\mathcal{F}^- \sigma(x)\|^2` is integrable. -/
 theorem integrable_inner_pow_mul_norm_fourierInv_sq (σ : 𝓢(V, H)) (m : V) (N : ℕ) :
     Integrable fun x ↦ ⟪x, m⟫ ^ (2 * N) * ‖𝓕⁻ σ x‖ ^ 2 := by
   refine ((((𝓕⁻ ((∂_{m})^[N] σ)).memLp 2 two_ne_zero).integrable_norm_pow two_ne_zero).const_mul
@@ -79,9 +89,9 @@ theorem integrable_inner_pow_mul_norm_fourierInv_sq (σ : 𝓢(V, H)) (m : V) (N
   simp only [norm_fourierInv_iterate_lineDerivOp_sq]
   field_simp
 
-/-- **The translation estimate for an inverse Fourier transform**: translating `𝓕⁻ σ` by `h`
-moves it in `L¹` by at most `2π` times the `L¹` norm of the inverse Fourier transform of
-`ξ ↦ ⟪ξ, h⟫ σ ξ`. -/
+/-- *The translation estimate for an inverse Fourier transform*: translating $`\mathcal{F}^- \sigma`
+by {lean}`h` moves it in $`L^1` by at most $`2\pi` times the $`L^1` norm of the inverse Fourier
+transform of {lean}`fun ξ ↦ ⟪ξ, h⟫ • σ ξ`. -/
 theorem integral_norm_fourierInv_add_sub_le (σ : 𝓢(V, H)) (h : V) :
     ∫ x, ‖𝓕⁻ σ (x + h) - 𝓕⁻ σ x‖ ≤
       2 * π * ∫ x, ‖𝓕⁻ (smulLeftCLM H (inner ℝ · h) σ) x‖ := by
@@ -101,7 +111,8 @@ theorem integral_norm_fourierInv_add_sub_le (σ : 𝓢(V, H)) (h : V) :
   rw [integral_norm_eq_lintegral_eNorm (by fun_prop)]
   exact ENNReal.toReal_le_of_le_ofReal (by positivity) hle
 
-/-- **Cauchy–Schwarz on `{‖x‖ > R}`**, splitting `‖𝓕⁻ σ x‖ = ‖x‖ ^ (-N) · ‖x‖ ^ N ‖𝓕⁻ σ x‖`. -/
+/-- *Cauchy–Schwarz on $`\{\|x\| > R\}`*, splitting
+$`\|\mathcal{F}^- \sigma x\| = \|x\|^{-N} \cdot \|x\|^N \|\mathcal{F}^- \sigma x\|`. -/
 private theorem setLIntegral_enorm_fourierInv_le (σ : 𝓢(V, H)) (N : ℕ) {R : ℝ} (hR : 0 < R) :
     ∫⁻ x in {x | R < ‖x‖}, ‖𝓕⁻ σ x‖ₑ ≤
       (∫⁻ x in {x : V | R < ‖x‖}, ENNReal.ofReal (‖x‖ ^ (-((2 * N : ℕ) : ℝ)))) ^ (1 / (2 : ℝ)) *
@@ -134,9 +145,10 @@ section Hilbert
 
 variable [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
-/-- **The weighted Plancherel identity**: for a Schwartz function `σ`,
+/-- *The weighted Plancherel identity*: for a Schwartz function {lean}`σ`,
 
-`(2π) ^ (2N) ∫ ⟪x, m⟫ ^ (2N) ‖𝓕⁻ σ x‖² dx = ‖∂_m^N σ‖²_{L²}`. -/
+$`(2\pi)^{2N} \int \langle x, m\rangle^{2N} \|\mathcal{F}^- \sigma(x)\|^2 \, dx = \|\partial_m^N \sigma\|_{L^2}^2`.
+-/
 theorem integral_inner_pow_mul_norm_fourierInv_sq (σ : 𝓢(V, H)) (m : V) (N : ℕ) :
     (2 * π) ^ (2 * N) * ∫ x, ⟪x, m⟫ ^ (2 * N) * ‖𝓕⁻ σ x‖ ^ 2 =
       ‖((∂_{m})^[N] σ).toLp 2‖ ^ 2 := by
@@ -145,10 +157,11 @@ theorem integral_inner_pow_mul_norm_fourierInv_sq (σ : 𝓢(V, H)) (m : V) (N :
   filter_upwards [(𝓕⁻ ((∂_{m})^[N] σ)).coeFn_toLp two_ne_zero] with x hx
   rw [hx, norm_fourierInv_iterate_lineDerivOp_sq]
 
-/-- **The weighted Plancherel bound**: for a Schwartz function `σ`, an orthonormal basis `b` of
-`V` indexed by `ι`, and `N ≠ 0`,
+/-- *The weighted Plancherel bound*: for a Schwartz function {lean}`σ`, an orthonormal basis
+{lean}`b` of {lean}`V` indexed by {lean}`ι`, and $`N \ne 0`,
 
-`(2π) ^ (2N) ∫ ‖x‖ ^ (2N) ‖𝓕⁻ σ x‖² dx ≤ (#ι) ^ (N - 1) ∑ᵢ ‖∂_{bᵢ}^N σ‖²_{L²}`. -/
+$`(2\pi)^{2N} \int \|x\|^{2N} \|\mathcal{F}^- \sigma(x)\|^2 \, dx \le (\#\iota)^{N - 1} \sum_i \|\partial_{b_i}^N \sigma\|_{L^2}^2`.
+-/
 theorem integral_norm_pow_mul_norm_fourierInv_sq_le {ι : Type*} [Fintype ι] (σ : 𝓢(V, H))
     (b : OrthonormalBasis ι ℝ V) {N : ℕ} (hN : N ≠ 0) :
     (2 * π) ^ (2 * N) * ∫ x, ‖x‖ ^ (2 * N) * ‖𝓕⁻ σ x‖ ^ 2 ≤
@@ -173,8 +186,9 @@ theorem integral_norm_pow_mul_norm_fourierInv_sq_le {ι : Type*} [Fintype ι] (�
     mul_left_comm, Finset.mul_sum]
   simp_rw [integral_inner_pow_mul_norm_fourierInv_sq]
 
-/-- **The inverse Fourier transform on a ball in `L¹`**, by Cauchy–Schwarz and Plancherel:
-`∫_{‖x‖ ≤ R} ‖𝓕⁻ σ x‖ dx ≤ √(|B(0, 1)| Rⁿ) ‖σ‖_{L²}`. -/
+/-- *The inverse Fourier transform on a ball in $`L^1`*, by Cauchy–Schwarz and Plancherel:
+$`\int_{\|x\| \le R} \|\mathcal{F}^- \sigma(x)\| \, dx \le \sqrt{|B(0, 1)| R^n} \|\sigma\|_{L^2}`.
+-/
 theorem setIntegral_closedBall_norm_fourierInv_le (σ : 𝓢(V, H)) {R : ℝ} (hR : 0 < R) :
     ∫ x in closedBall (0 : V) R, ‖𝓕⁻ σ x‖ ≤
       √(volume.real (ball (0 : V) 1)) * R ^ ((finrank ℝ V : ℝ) / 2) * ‖σ.toLp 2‖ := by
@@ -208,11 +222,12 @@ theorem setIntegral_closedBall_norm_fourierInv_le (σ : 𝓢(V, H)) {R : ℝ} (h
   rw [integral_norm_eq_lintegral_eNorm (by fun_prop)]
   exact ENNReal.toReal_le_of_le_ofReal (by positivity) hle
 
-/-- **The tail of an inverse Fourier transform in `L¹`.** Let `b` be an orthonormal basis of the
-`n`-dimensional space `V` and `2N > n`. There is a constant `C ≥ 0` such that for every
-Schwartz function `σ` and every `R > 0`,
+/-- *The tail of an inverse Fourier transform in $`L^1`.* Let {lean}`b` be an orthonormal basis of
+the $`n`-dimensional space {lean}`V` and $`2N > n`. There is a constant $`C \ge 0` such that for
+every Schwartz function $`\sigma` and every $`R > 0`,
 
-`∫_{‖x‖ > R} ‖𝓕⁻ σ x‖ dx ≤ C R ^ (n/2 - N) (∑ᵢ ‖∂_{bᵢ}^N σ‖²_{L²}) ^ (1/2)`. -/
+$`\int_{\|x\| > R} \|\mathcal{F}^- \sigma(x)\| \, dx \le C R^{n/2 - N} \left(\sum_i \|\partial_{b_i}^N \sigma\|_{L^2}^2\right)^{1/2}`.
+-/
 theorem exists_setIntegral_norm_fourierInv_le {ι : Type*} [Fintype ι]
     (b : OrthonormalBasis ι ℝ V) {N : ℕ} (hN : finrank ℝ V < 2 * N) :
     ∃ C, 0 ≤ C ∧ ∀ (σ : 𝓢(V, H)) (R : ℝ), 0 < R →
@@ -267,11 +282,12 @@ theorem exists_setIntegral_norm_fourierInv_le {ι : Type*} [Fintype ι]
   rw [integral_norm_eq_lintegral_eNorm (by fun_prop)]
   exact ENNReal.toReal_le_of_le_ofReal (by positivity) hle
 
-/-- **An inverse Fourier transform in `L¹`.** Let `b` be an orthonormal basis of the
-`n`-dimensional space `V` and `2N > n`. There is a constant `C ≥ 0` such that for every
-Schwartz function `σ` and every `R > 0`,
+/-- *An inverse Fourier transform in $`L^1`.* Let {lean}`b` be an orthonormal basis of the
+$`n`-dimensional space {lean}`V` and $`2N > n`. There is a constant $`C \ge 0` such that for every
+Schwartz function $`\sigma` and every $`R > 0`,
 
-`∫ ‖𝓕⁻ σ x‖ dx ≤ C (R ^ (n/2) ‖σ‖_{L²} + R ^ (n/2 - N) (∑ᵢ ‖∂_{bᵢ}^N σ‖²_{L²}) ^ (1/2))`. -/
+$`\int \|\mathcal{F}^- \sigma(x)\| \, dx \le C \left(R^{n/2} \|\sigma\|_{L^2} + R^{n/2 - N} \left(\sum_i \|\partial_{b_i}^N \sigma\|_{L^2}^2\right)^{1/2}\right)`.
+-/
 theorem exists_integral_norm_fourierInv_le {ι : Type*} [Fintype ι]
     (b : OrthonormalBasis ι ℝ V) {N : ℕ} (hN : finrank ℝ V < 2 * N) :
     ∃ C, 0 ≤ C ∧ ∀ (σ : 𝓢(V, H)) (R : ℝ), 0 < R →

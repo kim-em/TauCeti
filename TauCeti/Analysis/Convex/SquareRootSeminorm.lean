@@ -8,12 +8,15 @@ module
 public import Mathlib.Analysis.Convex.Function
 public import Mathlib.Analysis.Normed.Module.Seminorm.Basic
 public import Mathlib.Analysis.Real.Sqrt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Seminorms from convex two-homogeneous functions
 
 The square root of a convex function homogeneous of degree two is a seminorm. Such a function is
-automatically nonnegative (`TauCeti.nonneg_of_convexOn_smul_sq`).
+automatically nonnegative ({forward}`TauCeti.nonneg_of_convexOn_smul_sq`).
 This construction applies to convex energies without requiring a parallelogram identity;
 in particular it applies to Sobolev energies before any Hilbertianity assumption.
 -/
@@ -26,8 +29,8 @@ namespace TauCeti
 
 variable {E : Type*} [AddCommGroup E] [Module ℝ E] {Q : E → ℝ}
 
-/-- A convex two-homogeneous function is nonnegative: it vanishes at `0` and is even, so
-convexity at the midpoint of `x` and `-x` gives `0 = Q 0 ≤ Q x`. -/
+/-- A convex two-homogeneous function is nonnegative: it vanishes at $`0` and is even, so
+convexity at the midpoint of {lean}`x` and $`-x` gives $`0 = Q 0 \le Q x`. -/
 theorem nonneg_of_convexOn_smul_sq (hQ : ConvexOn ℝ univ Q)
     (hsmul : ∀ (c : ℝ) x, Q (c • x) = c ^ 2 * Q x) (x : E) : 0 ≤ Q x := by
   have h0 : Q 0 = 0 := by simpa using hsmul 0 0

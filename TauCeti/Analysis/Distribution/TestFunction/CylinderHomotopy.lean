@@ -10,89 +10,103 @@ public import TauCeti.Analysis.Convex.Segment
 public import TauCeti.Analysis.Distribution.Mass.Normal
 public import TauCeti.Analysis.Distribution.TestFunction.Pullback
 import TauCeti.Analysis.Distribution.TestFunction.PartitionOfUnity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The product of a current with an oriented interval
 
-Let `Ω ⊆ E` be an open subset of a real normed space and let `W ⊆ E × ℝ` be an open set whose
-part over the unit interval lies over `Ω`: if `(x, t) ∈ W` and `t ∈ [0, 1]`, then `x ∈ Ω`. The
-main example is `W = Ω × ℝ`. The cylinder homotopy operator `TauCeti.cylinderHomotopy`
+Let $`\Omega \subseteq E` be an open subset of a real normed space and let
+$`W \subseteq E \times \mathbb{R}` be an open set whose part over the unit interval lies over
+$`\Omega`: if $`(x, t) \in W` and $`t \in [0, 1]`, then $`x \in \Omega`. The main example is
+$`W = \Omega \times \mathbb{R}`. The cylinder homotopy operator {name}`TauCeti.cylinderHomotopy`
 
-`(h ω)(x)(v₁, …, vₖ) = ∫₀¹ ω(x, t)(∂ₜ, v₁, …, vₖ) dt`
+$`(h \omega)(x)(v_1, \ldots, v_k) = \int_0^1 \omega(x, t)(\partial_t, v_1, \ldots, v_k) \, dt`
 
-sends test `(k + 1)`-forms on `W` to test `k`-forms on `Ω`, continuously for the LF topologies
-(`TestFunction.cylinderHomotopyCLM`). So for a `k`-current `T` on `Ω` (a continuous linear
-functional on test `k`-forms), the composite `T ∘ h` is a `(k + 1)`-current on `W`: the product
-`[[0, 1]] × T` of `T` with the unit interval, with the interval factor first: by Fubini, when `T`
-integrates over an oriented `k`-dimensional piece `S`, the current `T ∘ h` integrates over
-`[0, 1] × S` with the orientation `∂ₜ ∧ (orientation of S)` (this comparison is not formalized
-here).
+sends test $`(k + 1)`-forms on $`W` to test $`k`-forms on $`\Omega`, continuously for the LF
+topologies ({forward}`TestFunction.cylinderHomotopyCLM`). So for a $`k`-current $`T` on $`\Omega` (a
+continuous linear functional on test $`k`-forms), the composite $`T \circ h` is a $`(k + 1)`-current
+on $`W`: the product $`[[0, 1]] \times T` of $`T` with the unit interval, with the interval factor
+first: by Fubini, when $`T` integrates over an oriented $`k`-dimensional piece $`S`, the current
+$`T \circ h` integrates over $`[0, 1] \times S` with the orientation
+$`\partial_t \wedge (\text{orientation of } S)` (this comparison is not formalized here).
 
-More generally, for real numbers `a` and `b` such that the part of `W` over the interval
-`[[a, b]] = uIcc a b` lies over `Ω`, the operator `h_{a,b}` of
-`TestFunction.intervalCylinderHomotopyCLM` integrates over the oriented interval from `a` to `b`:
+More generally, for real numbers $`a` and $`b` such that the part of $`W` over the interval
+$`[[a, b]] = \operatorname{uIcc}(a, b)` lies over $`\Omega`, the operator $`h_{a,b}` of
+{forward}`TestFunction.intervalCylinderHomotopyCLM` integrates over the oriented interval from $`a`
+to $`b`:
 
-`(h_{a,b} ω)(x)(v₁, …, vₖ) = ∫ t in a..b, ω(x, t)(∂ₜ, v₁, …, vₖ)`,
+$`(h_{a,b} \omega)(x)(v_1, \ldots, v_k) = \int_a^b \omega(x, t)(\partial_t, v_1, \ldots, v_k) \, dt`,
 
-and `[[a, b]] × T = T ∘ h_{a,b}`. The orientation is that of the interval integral: exchanging `a`
-and `b` changes the sign of the product, and `[[a, a]] × T = 0`. For `a = 0` and `b = 1` this is
-`[[0, 1]] × T`.
+and $`[[a, b]] \times T = T \circ h_{a,b}`. The orientation is that of the interval integral:
+exchanging $`a` and $`b` changes the sign of the product, and $`[[a, a]] \times T = 0`. For $`a = 0`
+and $`b = 1` this is $`[[0, 1]] \times T`.
 
-Write `ιₜ : x ↦ (x, t)` for the slice at time `t`, so that `ιₜ^*` is the pullback
-`TestFunction.pullbackCLM` and `{t} × T = T ∘ ιₜ^*` is the pushforward of `T` along `ιₜ`. The
-cylinder homotopy identity `h_{a,b} (d ω) = ι_b^* ω - ι_a^* ω - d (h_{a,b} ω)` on test forms gives
-the **boundary formula**
+Write $`\iota_t : x \mapsto (x, t)` for the slice at time $`t`, so that $`\iota_t^*` is the pullback
+{name}`TestFunction.pullbackCLM` and $`\{t\} \times T = T \circ \iota_t^*` is the pushforward of
+$`T` along $`\iota_t`. The cylinder homotopy identity
+$`h_{a,b}(d \omega) = \iota_b^* \omega - \iota_a^* \omega - d(h_{a,b} \omega)` on test forms gives
+the *boundary formula*
 
-`∂ ([[a, b]] × T) = {b} × T - {a} × T - [[a, b]] × ∂ T`,
+$`\partial ([[a, b]] \times T) = \{b\} \times T - \{a\} \times T - [[a, b]] \times \partial T`,
 
-where `∂ T = T ∘ d`; in degree zero the last term is absent. For the operator-norm mass of
-`Distribution.mass`, with the sup norm on `E × ℝ`, this gives `M([[a, b]] × T) ≤ |b - a| M(T)` and
-`M(∂ ([[a, b]] × T)) ≤ 2 M(T) + |b - a| M(∂ T)`, with the corresponding local mass bound. So the
-product with an interval preserves locally finite mass, local normality and normality. These are
-the product and homotopy formulas used to build homotopies between pushforwards of currents and to
-estimate their masses.
+where $`\partial T = T \circ d`; in degree zero the last term is absent. For the operator-norm mass
+of {name}`Distribution.mass`, with the sup norm on $`E \times \mathbb{R}`, this gives
+$`M([[a, b]] \times T) \le |b - a| M(T)` and
+$`M(\partial ([[a, b]] \times T)) \le 2 M(T) + |b - a| M(\partial T)`, with the corresponding local
+mass bound. So the product with an interval preserves locally finite mass, local normality and
+normality. These are the product and homotopy formulas used to build homotopies between pushforwards
+of currents and to estimate their masses.
 
 ## Main declarations
 
-* `TopologicalSpace.Opens.cylinder`: the open cylinder `Ω × ℝ`, and `TestFunction.timeCutoff`, a
-  test function of time equal to one near `[0, 1]`, used to cut forms on it off in time.
-* `TestFunction.cylinderHomotopyCLM`: the cylinder homotopy operator on test forms, as a
+* {forward}`TopologicalSpace.Opens.cylinder`: the open cylinder $`\Omega \times \mathbb{R}`, and
+  {forward}`TestFunction.timeCutoff`, a test function of time equal to one near $`[0, 1]`, used to
+  cut forms on it off in time.
+* {forward}`TestFunction.cylinderHomotopyCLM`: the cylinder homotopy operator on test forms, as a
   continuous linear map.
-* `TauCeti.isCompact_inter_preimage_prodMk_left`: the slices `ιₜ` are proper from `Ω` to `W` at
-  the times over which `W` lies over `Ω`, so the pushforwards `{t} × T` are defined.
-* `TestFunction.pullbackCLM_prodMk_left_apply`: at such times, `ιₜ^* ω` is `ω (·, t)` restricted
-  to `E`.
-* `TestFunction.tsupport_cylinderHomotopyCLM_subset`,
-  `TestFunction.norm_cylinderHomotopyCLM_apply_le`: its support and pointwise bound.
-* `TestFunction.cylinderHomotopyCLM_comp_extDerivCLM`: `h ∘ d = ι₁^* - ι₀^* - d ∘ h`, and
-  `TestFunction.cylinderHomotopyCLM_comp_extDerivCLM_finZero` in degree zero.
-* `TestFunction.intervalCylinderHomotopyCLM`: the operator `h_{a,b}` over an oriented interval,
-  with its values `TestFunction.intervalCylinderHomotopyCLM_apply`, endpoint cancellation
-  `TestFunction.intervalCylinderHomotopyCLM_self`, orientation reversal
-  `TestFunction.intervalCylinderHomotopyCLM_symm` and the unit interval case
-  `TestFunction.intervalCylinderHomotopyCLM_zero_one`.
-* `TestFunction.intervalCylinderHomotopyCLM_comp_extDerivCLM`: `h_{a,b} ∘ d = ι_b^* - ι_a^* -
-  d ∘ h_{a,b}`, and `TestFunction.intervalCylinderHomotopyCLM_comp_extDerivCLM_finZero`.
-* `ContinuousLinearMap.comp_intervalCylinderHomotopyCLM_comp_extDerivCLM`: the boundary formula
-  `∂ ([[a, b]] × T) = {b} × T - {a} × T - [[a, b]] × ∂ T`, and its degree zero version; the
-  unit-interval versions are `ContinuousLinearMap.comp_cylinderHomotopyCLM_comp_extDerivCLM` and
-  `ContinuousLinearMap.comp_cylinderHomotopyCLM_comp_extDerivCLM_finZero`.
-* `Distribution.mass_comp_pullbackCLM_prodMk_left_le`: `M({t} × T) ≤ M(T)`.
-* `Distribution.localMass_comp_intervalCylinderHomotopyCLM_le`,
-  `Distribution.mass_comp_intervalCylinderHomotopyCLM_le`: `M([[a, b]] × T) ≤ |b - a| M(T)`, and
-  `Distribution.mass_comp_cylinderHomotopyCLM_le` on the unit interval.
-* `Distribution.mass_comp_intervalCylinderHomotopyCLM_comp_extDerivCLM_le`:
-  `M(∂ ([[a, b]] × T)) ≤ 2 M(T) + |b - a| M(∂ T)`, with the degree zero bound
-  `Distribution.mass_comp_intervalCylinderHomotopyCLM_comp_extDerivCLM_finZero_le` and the unit
-  interval case `Distribution.mass_comp_cylinderHomotopyCLM_comp_extDerivCLM_le`.
-* `Distribution.HasLocallyFiniteMass.comp_intervalCylinderHomotopyCLM`,
-  `Distribution.IsLocallyNormal.comp_intervalCylinderHomotopyCLM`,
-  `Distribution.IsNormal.comp_intervalCylinderHomotopyCLM`: preservation of locally finite mass,
-  local normality and normality.
+* {forward}`TauCeti.isCompact_inter_preimage_prodMk_left`: the slices $`\iota_t` are proper from
+  $`\Omega` to $`W` at the times over which $`W` lies over $`\Omega`, so the pushforwards
+  $`\{t\} \times T` are defined.
+* {forward}`TestFunction.pullbackCLM_prodMk_left_apply`: at such times, $`\iota_t^* \omega` is
+  $`\omega (\cdot, t)` restricted to $`E`.
+* {forward}`TestFunction.tsupport_cylinderHomotopyCLM_subset`,
+  {forward}`TestFunction.norm_cylinderHomotopyCLM_apply_le`: its support and pointwise bound.
+* {forward}`TestFunction.cylinderHomotopyCLM_comp_extDerivCLM`:
+  $`h \circ d = \iota_1^* - \iota_0^* - d \circ h`, and
+  {forward}`TestFunction.cylinderHomotopyCLM_comp_extDerivCLM_finZero` in degree zero.
+* {forward}`TestFunction.intervalCylinderHomotopyCLM`: the operator $`h_{a,b}` over an oriented
+  interval, with its values {forward}`TestFunction.intervalCylinderHomotopyCLM_apply`, endpoint
+  cancellation {forward}`TestFunction.intervalCylinderHomotopyCLM_self`, orientation reversal
+  {forward}`TestFunction.intervalCylinderHomotopyCLM_symm` and the unit interval case
+  {forward}`TestFunction.intervalCylinderHomotopyCLM_zero_one`.
+* {forward}`TestFunction.intervalCylinderHomotopyCLM_comp_extDerivCLM`:
+  $`h_{a,b} \circ d = \iota_b^* - \iota_a^* - d \circ h_{a,b}`, and
+  {forward}`TestFunction.intervalCylinderHomotopyCLM_comp_extDerivCLM_finZero`.
+* {forward}`ContinuousLinearMap.comp_intervalCylinderHomotopyCLM_comp_extDerivCLM`: the boundary
+  formula
+  $`\partial ([[a, b]] \times T) = \{b\} \times T - \{a\} \times T - [[a, b]] \times \partial T`,
+  and its degree zero version; the unit-interval versions are
+  {forward}`ContinuousLinearMap.comp_cylinderHomotopyCLM_comp_extDerivCLM` and
+  {forward}`ContinuousLinearMap.comp_cylinderHomotopyCLM_comp_extDerivCLM_finZero`.
+* {forward}`Distribution.mass_comp_pullbackCLM_prodMk_left_le`: $`M(\{t\} \times T) \le M(T)`.
+* {forward}`Distribution.localMass_comp_intervalCylinderHomotopyCLM_le`,
+  {forward}`Distribution.mass_comp_intervalCylinderHomotopyCLM_le`:
+  $`M([[a, b]] \times T) \le |b - a| M(T)`, and
+  {forward}`Distribution.mass_comp_cylinderHomotopyCLM_le` on the unit interval.
+* {forward}`Distribution.mass_comp_intervalCylinderHomotopyCLM_comp_extDerivCLM_le`:
+  $`M(\partial ([[a, b]] \times T)) \le 2 M(T) + |b - a| M(\partial T)`, with the degree zero bound
+  {forward}`Distribution.mass_comp_intervalCylinderHomotopyCLM_comp_extDerivCLM_finZero_le` and the
+  unit interval case {forward}`Distribution.mass_comp_cylinderHomotopyCLM_comp_extDerivCLM_le`.
+* {forward}`Distribution.HasLocallyFiniteMass.comp_intervalCylinderHomotopyCLM`,
+  {forward}`Distribution.IsLocallyNormal.comp_intervalCylinderHomotopyCLM`,
+  {forward}`Distribution.IsNormal.comp_intervalCylinderHomotopyCLM`: preservation of locally finite
+  mass, local normality and normality.
 
 ## References
 
-* H. Federer, *Geometric Measure Theory*, §4.1.8 (the product `[[0, 1]] × T` and the homotopy
+* H. Federer, _Geometric Measure Theory_, §4.1.8 (the product $`[[0, 1]] \times T` and the homotopy
   formula).
 -/
 
@@ -107,19 +121,21 @@ namespace TauCeti
 
 variable {X : Type*} [TopologicalSpace X] {Ω : Opens X} {W : Opens (X × ℝ)}
 
-/-- The projection to `X` of the part of a compact set in `X × [0, 1]` is compact. -/
+/-- The projection to {lean}`X` of the part of a compact set in $`X \times [0, 1]` is compact. -/
 private theorem isCompact_fst_image_inter {K : Set (X × ℝ)} (hK : IsCompact K) :
     IsCompact (Prod.fst '' (K ∩ univ ×ˢ Icc 0 1)) :=
   (hK.inter_right (isClosed_univ.prod isClosed_Icc)).image continuous_fst
 
-/-- The projection to `X` of the part of a subset of `W` in `X × [0, 1]` lies in `Ω`. -/
+/-- The projection to {lean}`X` of the part of a subset of {lean}`W` in $`X \times [0, 1]` lies in
+{lean}`Ω`. -/
 private theorem fst_image_inter_subset (hW : ∀ p ∈ W, p.2 ∈ Icc (0 : ℝ) 1 → p.1 ∈ Ω)
     {K : Set (X × ℝ)} (hKW : K ⊆ W) : Prod.fst '' (K ∩ univ ×ˢ Icc 0 1) ⊆ Ω := by
   rintro _ ⟨p, ⟨hpK, -, hp⟩, rfl⟩
   exact hW p (hKW hpK) hp
 
-/-- **The slices are proper.** If the part of `W` over a set `S` of times lies over `Ω`, then
-for `t ∈ S` the slice `x ↦ (x, t)` is proper from `Ω` to `W`. -/
+/-- *The slices are proper.* If the part of {lean}`W` over a set {lean}`S` of times lies over
+{lean}`Ω`, then for $`t \in S` the slice $`x \mapsto (x, t)` is proper from {lean}`Ω` to {lean}`W`.
+-/
 theorem isCompact_inter_preimage_prodMk_left {S : Set ℝ}
     (hW : ∀ p ∈ W, p.2 ∈ S → p.1 ∈ Ω) {t : ℝ} (ht : t ∈ S)
     (K : Set (X × ℝ)) (hK : IsCompact K) (hKW : K ⊆ W) :
@@ -137,8 +153,8 @@ namespace TopologicalSpace.Opens
 
 variable {X : Type*} [TopologicalSpace X] {Ω : Opens X}
 
-/-- The open **cylinder** `Ω × ℝ` over an open set `Ω`, the main domain of the cylinder homotopy
-operator `TestFunction.cylinderHomotopyCLM`. -/
+/-- The open *cylinder* $`\Omega \times \mathbb{R}` over an open set {lean}`Ω`, the main domain of
+the cylinder homotopy operator {forward}`TestFunction.cylinderHomotopyCLM`. -/
 def cylinder (Ω : Opens X) : Opens (X × ℝ) :=
   ⟨(Ω : Set X) ×ˢ univ, Ω.isOpen.prod isOpen_univ⟩
 
@@ -146,8 +162,8 @@ def cylinder (Ω : Opens X) : Opens (X × ℝ) :=
 theorem mem_cylinder {p : X × ℝ} : p ∈ Ω.cylinder ↔ p.1 ∈ Ω := by
   simp [cylinder, ← SetLike.mem_coe]
 
-/-- The product of `Ω` with the whole line lies in the cylinder over `Ω`; this is the form in
-which `TestFunction.prodSMulCLM` takes a product domain. -/
+/-- The product of {lean}`Ω` with the whole line lies in the cylinder over {lean}`Ω`; this is the
+form in which {name}`TestFunction.prodSMulCLM` takes a product domain. -/
 theorem prod_top_subset_cylinder : (Ω : Set X) ×ˢ ((⊤ : Opens ℝ) : Set ℝ) ⊆ Ω.cylinder :=
   fun _ hp ↦ mem_cylinder.2 hp.1
 
@@ -155,18 +171,18 @@ end TopologicalSpace.Opens
 
 namespace TestFunction
 
-/-- A test function of time equal to one on a neighbourhood of `[0, 1]`. Multiplying a form on a
-cylinder by it cuts the form off in time without changing it near times in `[0, 1]`. -/
+/-- A test function of time equal to one on a neighbourhood of $`[0, 1]`. Multiplying a form on a
+cylinder by it cuts the form off in time without changing it near times in $`[0, 1]`. -/
 def timeCutoff : 𝓓((⊤ : Opens ℝ), ℝ) :=
   (exists_eventually_eq_one (Ω := ⊤) (n := ⊤) isCompact_Icc
     (subset_univ (Icc (0 : ℝ) 1))).choose
 
-/-- The time cutoff is equal to one on a neighbourhood of `[0, 1]`. -/
+/-- The time cutoff is equal to one on a neighbourhood of $`[0, 1]`. -/
 theorem timeCutoff_eventually_eq_one : ∀ᶠ t in 𝓝ˢ (Icc (0 : ℝ) 1), timeCutoff t = 1 :=
   (exists_eventually_eq_one (Ω := ⊤) (n := ⊤) isCompact_Icc
     (subset_univ (Icc (0 : ℝ) 1))).choose_spec.1
 
-/-- The time cutoff is equal to one on `[0, 1]`. -/
+/-- The time cutoff is equal to one on $`[0, 1]`. -/
 theorem timeCutoff_eq_one {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) : timeCutoff t = 1 :=
   timeCutoff_eventually_eq_one.self_of_nhdsSet t ht
 
@@ -176,8 +192,9 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
   {Ω : Opens E} {W : Opens (E × ℝ)} {k : ℕ}
 
-/-- If the part of `W` over a set `S` of times lies over `Ω`, then at a time `t ∈ S` the pullback
-along the slice `x ↦ (x, t)` is `ω (x, t)` restricted to `E`, at every point of `E`. -/
+/-- If the part of {lean}`W` over a set {lean}`S` of times lies over {lean}`Ω`, then at a time
+$`t \in S` the pullback along the slice $`x \mapsto (x, t)` is {lean}`ω (x, t)` restricted to
+{lean}`E`, at every point of {lean}`E`. -/
 theorem pullbackCLM_prodMk_left_apply {S : Set ℝ} (hW : ∀ p ∈ W, p.2 ∈ S → p.1 ∈ Ω)
     {m : ℕ} {t : ℝ} (ht : t ∈ S)
     {hp : ∀ K : Set (E × ℝ), IsCompact K → K ⊆ W →
@@ -192,8 +209,9 @@ theorem pullbackCLM_prodMk_left_apply {S : Set ℝ} (hW : ∀ p ∈ W, p.2 ∈ S
     ext _
     simp
 
-/-- The cylinder homotopy operator on tests supported in a compact `K ⊆ E × ℝ`, whose images are
-supported in the projection of `K ∩ (E × [0, 1])`. -/
+/-- The cylinder homotopy operator on tests supported in a compact
+$`K \subseteq E \times \mathbb{R}`, whose images are supported in the projection of
+$`K \cap (E \times [0, 1])`. -/
 private def cylinderHomotopySupportedInCLM (K : Compacts (E × ℝ)) :
     𝓓_{K}(E × ℝ, (E × ℝ) [⋀^Fin (k + 1)]→L[ℝ] F) →L[ℝ]
       𝓓_{⟨Prod.fst '' ((K : Set (E × ℝ)) ∩ univ ×ˢ Icc 0 1),
@@ -220,10 +238,12 @@ private def cylinderHomotopySupportedInCLM (K : Compacts (E × ℝ)) :
       exact (ContDiffMapSupportedIn.norm_iteratedFDeriv_apply_le_seminorm_top ℝ).trans_eq
         (by simp) }
 
-/-- The **cylinder homotopy operator** on test forms: the continuous linear map sending a test
-`(k + 1)`-form `ω` on `W` to the test `k`-form `x ↦ ∫₀¹ ω(x, t)(∂ₜ, ·) dt` on `Ω`, see
-`TauCeti.cylinderHomotopy`. Here the part of `W` over `[0, 1]` is assumed to lie over `Ω`.
-Precomposing a `k`-current `T` on `Ω` with it gives the product current `[[0, 1]] × T` on `W`. -/
+/-- The *cylinder homotopy operator* on test forms: the continuous linear map sending a test
+$`(k + 1)`-form $`\omega` on {lean}`W` to the test {lean}`k`-form
+$`x \mapsto \int_0^1 \omega(x, t)(\partial_t, \cdot) \, dt` on {lean}`Ω`, see
+{name}`TauCeti.cylinderHomotopy`. Here the part of {lean}`W` over $`[0, 1]` is assumed to lie over
+{lean}`Ω`. Precomposing a {lean}`k`-current $`T` on {lean}`Ω` with it gives the product current
+$`[[0, 1]] \times T` on {lean}`W`. -/
 def cylinderHomotopyCLM (hW : ∀ p ∈ W, p.2 ∈ Icc (0 : ℝ) 1 → p.1 ∈ Ω) :
     𝓓(W, (E × ℝ) [⋀^Fin (k + 1)]→L[ℝ] F) →L[ℝ] 𝓓(Ω, E [⋀^Fin k]→L[ℝ] F) :=
   letI T (ω : 𝓓(W, (E × ℝ) [⋀^Fin (k + 1)]→L[ℝ] F)) : 𝓓(Ω, E [⋀^Fin k]→L[ℝ] F) :=
@@ -245,28 +265,29 @@ theorem coe_cylinderHomotopyCLM (ω : 𝓓(W, (E × ℝ) [⋀^Fin (k + 1)]→L[�
     ⇑(cylinderHomotopyCLM hW ω) = cylinderHomotopy ω :=
   (rfl)
 
-/-- The cylinder homotopy operator on test forms is `x ↦ ∫₀¹ ω(x, t)(∂ₜ, ·) dt`. -/
+/-- The cylinder homotopy operator on test forms is
+$`x \mapsto \int_0^1 \omega(x, t)(\partial_t, \cdot) \, dt`. -/
 theorem cylinderHomotopyCLM_apply (ω : 𝓓(W, (E × ℝ) [⋀^Fin (k + 1)]→L[ℝ] F)) (x : E) :
     cylinderHomotopyCLM hW ω x =
       ∫ t in (0 : ℝ)..1, ((ω (x, t)).curryLeft (0, 1)).compContinuousLinearMap (.inl ℝ E ℝ) := by
   rw [coe_cylinderHomotopyCLM, cylinderHomotopy_apply]
 
 /-- The cylinder homotopy operator is supported over the part of the support of the form that lies
-in `E × [0, 1]`. -/
+in $`E \times [0, 1]`. -/
 theorem tsupport_cylinderHomotopyCLM_subset (ω : 𝓓(W, (E × ℝ) [⋀^Fin (k + 1)]→L[ℝ] F)) :
     tsupport (cylinderHomotopyCLM hW ω) ⊆ Prod.fst '' (tsupport ω ∩ univ ×ˢ Icc 0 1) :=
   tsupport_cylinderHomotopy_subset ω.hasCompactSupport
 
 /-- The cylinder homotopy operator of a test form is pointwise bounded by any bound for the form
-along `{x} × [0, 1]`, for the sup norm on `E × ℝ`. -/
+along $`\{x\} \times [0, 1]`, for the sup norm on $`E \times \mathbb{R}`. -/
 theorem norm_cylinderHomotopyCLM_apply_le (ω : 𝓓(W, (E × ℝ) [⋀^Fin (k + 1)]→L[ℝ] F)) {x : E}
     {B : ℝ} (h : ∀ t ∈ Icc (0 : ℝ) 1, ‖ω (x, t)‖ ≤ B) : ‖cylinderHomotopyCLM hW ω x‖ ≤ B :=
   norm_cylinderHomotopy_le h
 
 variable [CompleteSpace F]
 
-/-- **The homotopy formula on test forms**: `h ∘ d = ι₁^* - ι₀^* - d ∘ h` on test
-`(k + 1)`-forms, where `ιₜ^*` is the pullback along the slice `x ↦ (x, t)`. -/
+/-- *The homotopy formula on test forms*: $`h \circ d = \iota_1^* - \iota_0^* - d \circ h` on test
+$`(k + 1)`-forms, where $`\iota_t^*` is the pullback along the slice $`x \mapsto (x, t)`. -/
 theorem cylinderHomotopyCLM_comp_extDerivCLM :
     (cylinderHomotopyCLM hW ∘L extDerivCLM : 𝓓(W, (E × ℝ) [⋀^Fin (k + 1)]→L[ℝ] F) →L[ℝ] _) =
       pullbackCLM (fun x ↦ (x, (1 : ℝ))) (contDiffOn_id.prodMk contDiffOn_const)
@@ -283,8 +304,8 @@ theorem cylinderHomotopyCLM_comp_extDerivCLM :
     pullbackCLM_prodMk_left_apply hW ⟨le_rfl, zero_le_one⟩, ← h]
   abel
 
-/-- **The homotopy formula on test `0`-forms**: `h ∘ d = ι₁^* - ι₀^*`, where `ιₜ^*` is the
-pullback along the slice `x ↦ (x, t)`. -/
+/-- *The homotopy formula on test $`0`-forms*: $`h \circ d = \iota_1^* - \iota_0^*`, where
+$`\iota_t^*` is the pullback along the slice $`x \mapsto (x, t)`. -/
 theorem cylinderHomotopyCLM_comp_extDerivCLM_finZero :
     (cylinderHomotopyCLM hW ∘L extDerivCLM : 𝓓(W, (E × ℝ) [⋀^Fin 0]→L[ℝ] F) →L[ℝ] _) =
       pullbackCLM (fun x ↦ (x, (1 : ℝ))) (contDiffOn_id.prodMk contDiffOn_const)
@@ -302,10 +323,11 @@ end UnitInterval
 
 /-! ### The product with an oriented interval
 
-For real numbers `a` and `b`, the operator `h_{a,b}` contracts a test form with `∂ₜ` and integrates
-over the oriented interval from `a` to `b`. For `a ≠ b` it is the unit-interval operator `h` applied
-after the pullback along the affine diffeomorphism `(x, t) ↦ (x, (b - a) t + a)`; for `a = b` it is
-zero. Its values are pinned by `TestFunction.intervalCylinderHomotopyCLM_apply`. -/
+For real numbers $`a` and $`b`, the operator $`h_{a,b}` contracts a test form with $`\partial_t` and
+integrates over the oriented interval from $`a` to $`b`. For $`a \ne b` it is the unit-interval
+operator $`h` applied after the pullback along the affine diffeomorphism
+$`(x, t) \mapsto (x, (b - a) t + a)`; for $`a = b` it is zero. Its values are pinned by
+{forward}`TestFunction.intervalCylinderHomotopyCLM_apply`. -/
 
 section Interval
 
@@ -313,8 +335,8 @@ section Reparam
 
 variable {E : Type*} [NormedAddCommGroup E] {Ω : Opens E} {W : Opens (E × ℝ)} {a b : ℝ}
 
-/-- The affine reparametrization `(x, t) ↦ (x, (b - a) * t + a)` of the time line, as a
-homeomorphism of `E × ℝ` when `a ≠ b`. -/
+/-- The affine reparametrization $`(x, t) \mapsto (x, (b - a) \cdot t + a)` of the time line, as a
+homeomorphism of $`E \times \mathbb{R}` when $`a \ne b`. -/
 private def reparam (a b : ℝ) (hab : a ≠ b) : E × ℝ ≃ₜ E × ℝ :=
   (Homeomorph.refl E).prodCongr
     ((Homeomorph.mulLeft₀ (b - a) (sub_ne_zero.2 hab.symm)).trans (Homeomorph.addRight a))
@@ -323,7 +345,7 @@ private theorem reparam_apply (hab : a ≠ b) (p : E × ℝ) :
     reparam a b hab p = (p.1, (b - a) * p.2 + a) :=
   (rfl)
 
-/-- The preimage of `W` under the reparametrization. -/
+/-- The preimage of {lean}`W` under the reparametrization. -/
 private def reparamPreimage (hab : a ≠ b) (W : Opens (E × ℝ)) : Opens (E × ℝ) :=
   ⟨reparam a b hab ⁻¹' W, W.isOpen.preimage (reparam a b hab).continuous⟩
 
@@ -349,7 +371,7 @@ private theorem contDiff_reparam (hab : a ≠ b) :
   simp_rw [funext (reparam_apply hab)]
   exact contDiff_fst.prodMk ((contDiff_const.mul contDiff_snd).add contDiff_const)
 
-/-- The derivative of the reparametrization is `(v, s) ↦ (v, (b - a) s)`. -/
+/-- The derivative of the reparametrization is $`(v, s) \mapsto (v, (b - a) s)`. -/
 private theorem fderiv_reparam (hab : a ≠ b) (p : E × ℝ) :
     fderiv ℝ (reparam a b hab) p =
       (ContinuousLinearMap.fst ℝ E ℝ).prod ((b - a) • ContinuousLinearMap.snd ℝ E ℝ) := by
@@ -364,8 +386,8 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
   {Ω : Opens E} {W : Opens (E × ℝ)} {a b : ℝ}
 
-/-- Contracting a pulled back form with `∂ₜ` and restricting to `E` gives `b - a` times the
-contraction of the form. -/
+/-- Contracting a pulled back form with $`\partial_t` and restricting to {lean}`E` gives $`b - a`
+times the contraction of the form. -/
 private theorem curryLeft_compContinuousLinearMap_reparam (hab : a ≠ b) {m : ℕ}
     (α : (E × ℝ) [⋀^Fin (m + 1)]→L[ℝ] F) (p : E × ℝ) :
     ((α.compContinuousLinearMap (fderiv ℝ (reparam a b hab) p)).curryLeft
@@ -377,7 +399,7 @@ private theorem curryLeft_compContinuousLinearMap_reparam (hab : a ≠ b) {m : �
     α.toMultilinearMap.cons_smul (fun i ↦ (v i, 0)) (b - a) (0, 1)
 
 /-- The pullback along the reparametrization is given by the pullback formula at every point of
-`E × ℝ`, including points off the preimage of `W`, where both sides vanish. -/
+$`E \times \mathbb{R}`, including points off the preimage of {lean}`W`, where both sides vanish. -/
 private theorem pullbackCLM_reparam_apply (hab : a ≠ b) {m : ℕ}
     (ω : 𝓓(W, (E × ℝ) [⋀^Fin m]→L[ℝ] F)) (p : E × ℝ) :
     pullbackCLM (reparam a b hab) (contDiff_reparam hab).contDiffOn
@@ -394,8 +416,8 @@ private theorem pullbackCLM_reparam_apply (hab : a ≠ b) {m : ℕ}
 
 variable {hW : ∀ p ∈ W, p.2 ∈ uIcc a b → p.1 ∈ Ω}
 
-/-- Pulling back along the reparametrization and then along the slice at time `t ∈ [0, 1]` is
-pulling back along the slice at the reparametrized time `(b - a) * t + a`. -/
+/-- Pulling back along the reparametrization and then along the slice at time $`t \in [0, 1]` is
+pulling back along the slice at the reparametrized time $`(b - a) \cdot t + a`. -/
 private theorem pullbackCLM_prodMk_left_comp_pullbackCLM_reparam (hab : a ≠ b) {m : ℕ} {t s : ℝ}
     (ht : t ∈ Icc (0 : ℝ) 1) (hs : (b - a) * t + a = s)
     {hp : ∀ K : Set (E × ℝ), IsCompact K → K ⊆ W →
@@ -414,7 +436,7 @@ private theorem pullbackCLM_prodMk_left_comp_pullbackCLM_reparam (hab : a ≠ b)
   ext v
   simp [fderiv_reparam, Function.comp_def]
 
-/-- The slice at time `1` of the reparametrized form is the slice at time `b`. -/
+/-- The slice at time $`1` of the reparametrized form is the slice at time {lean}`b`. -/
 private theorem pullbackCLM_prodMk_one_comp_pullbackCLM_reparam (hab : a ≠ b) {m : ℕ} :
     (pullbackCLM (fun x ↦ (x, (1 : ℝ))) (contDiffOn_id.prodMk contDiffOn_const)
         (isCompact_inter_preimage_prodMk_left (reparamPreimage_spec hab hW)
@@ -426,7 +448,7 @@ private theorem pullbackCLM_prodMk_one_comp_pullbackCLM_reparam (hab : a ≠ b) 
         (isCompact_inter_preimage_prodMk_left hW right_mem_uIcc) :=
   pullbackCLM_prodMk_left_comp_pullbackCLM_reparam (hW := hW) hab ⟨zero_le_one, le_rfl⟩ (by ring)
 
-/-- The slice at time `0` of the reparametrized form is the slice at time `a`. -/
+/-- The slice at time $`0` of the reparametrized form is the slice at time {lean}`a`. -/
 private theorem pullbackCLM_prodMk_zero_comp_pullbackCLM_reparam (hab : a ≠ b) {m : ℕ} :
     (pullbackCLM (fun x ↦ (x, (0 : ℝ))) (contDiffOn_id.prodMk contDiffOn_const)
         (isCompact_inter_preimage_prodMk_left (reparamPreimage_spec hab hW)
@@ -445,12 +467,14 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {Ω : Opens E} {W : Opens (E × ℝ)} {k : ℕ}
   {a b : ℝ} {hW : ∀ p ∈ W, p.2 ∈ uIcc a b → p.1 ∈ Ω}
 
-/-- The **cylinder homotopy operator over an oriented interval** on test forms: the continuous
-linear map sending a test `(k + 1)`-form `ω` on `W` to the test `k`-form
-`x ↦ ∫ t in a..b, ω(x, t)(∂ₜ, ·)` on `Ω`, see `TestFunction.intervalCylinderHomotopyCLM_apply`.
-Here the part of `W` over the interval `[[a, b]]` is assumed to lie over `Ω`. The integral is
-oriented: the operator changes sign when `a` and `b` are exchanged and vanishes when `a = b`.
-Precomposing a `k`-current `T` on `Ω` with it gives the product current `[[a, b]] × T` on `W`. -/
+/-- The *cylinder homotopy operator over an oriented interval* on test forms: the continuous linear
+map sending a test $`(k + 1)`-form $`\omega` on {lean}`W` to the test {lean}`k`-form
+$`x \mapsto \int_a^b \omega(x, t)(\partial_t, \cdot) \, dt` on {lean}`Ω`, see
+{forward}`TestFunction.intervalCylinderHomotopyCLM_apply`. Here the part of {lean}`W` over the
+interval $`[[a, b]]` is assumed to lie over {lean}`Ω`. The integral is oriented: the operator
+changes sign when {lean}`a` and {lean}`b` are exchanged and vanishes when $`a = b`. Precomposing a
+{lean}`k`-current $`T` on {lean}`Ω` with it gives the product current $`[[a, b]] \times T` on
+{lean}`W`. -/
 def intervalCylinderHomotopyCLM (a b : ℝ) (hW : ∀ p ∈ W, p.2 ∈ uIcc a b → p.1 ∈ Ω) :
     𝓓(W, (E × ℝ) [⋀^Fin (k + 1)]→L[ℝ] F) →L[ℝ] 𝓓(Ω, E [⋀^Fin k]→L[ℝ] F) :=
   if hab : a = b then 0 else
@@ -465,8 +489,8 @@ private theorem intervalCylinderHomotopyCLM_of_ne (hab : a ≠ b) :
           (isCompact_inter_preimage_reparam hab) := by
   simp only [intervalCylinderHomotopyCLM, hab, ↓reduceDIte]
 
-/-- The operator over the interval from `a` to `b` is `b - a` times the unit-interval operator of
-the reparametrized form `(x, t) ↦ ω (x, (b - a) * t + a)`. -/
+/-- The operator over the interval from {lean}`a` to {lean}`b` is $`b - a` times the unit-interval
+operator of the reparametrized form $`(x, t) \mapsto \omega(x, (b - a) t + a)`. -/
 theorem coe_intervalCylinderHomotopyCLM (ω : 𝓓(W, (E × ℝ) [⋀^Fin (k + 1)]→L[ℝ] F)) :
     ⇑(intervalCylinderHomotopyCLM a b hW ω) =
       (b - a) • cylinderHomotopy fun p : E × ℝ ↦ ω (p.1, (b - a) * p.2 + a) := by
@@ -480,7 +504,8 @@ theorem coe_intervalCylinderHomotopyCLM (ω : 𝓓(W, (E × ℝ) [⋀^Fin (k + 1
   refine intervalIntegral.integral_congr fun t _ ↦ ?_
   rw [pullbackCLM_reparam_apply, curryLeft_compContinuousLinearMap_reparam, reparam_apply]
 
-/-- The operator over an oriented interval is `x ↦ ∫ t in a..b, ω(x, t)(∂ₜ, ·)`. -/
+/-- The operator over an oriented interval is
+$`x \mapsto \int_a^b \omega(x, t)(\partial_t, \cdot) \, dt`. -/
 @[simp]
 theorem intervalCylinderHomotopyCLM_apply (ω : 𝓓(W, (E × ℝ) [⋀^Fin (k + 1)]→L[ℝ] F)) (x : E) :
     intervalCylinderHomotopyCLM a b hW ω x =
@@ -489,13 +514,13 @@ theorem intervalCylinderHomotopyCLM_apply (ω : 𝓓(W, (E × ℝ) [⋀^Fin (k +
   simpa using intervalIntegral.smul_integral_comp_mul_add (a := 0) (b := 1)
     (fun t ↦ ((ω (x, t)).curryLeft (0, 1)).compContinuousLinearMap (.inl ℝ E ℝ)) (b - a) a
 
-/-- **Endpoint cancellation**: the operator over a degenerate interval vanishes. -/
+/-- *Endpoint cancellation*: the operator over a degenerate interval vanishes. -/
 @[simp]
 theorem intervalCylinderHomotopyCLM_self (hW : ∀ p ∈ W, p.2 ∈ uIcc a a → p.1 ∈ Ω) :
     (intervalCylinderHomotopyCLM a a hW : 𝓓(W, (E × ℝ) [⋀^Fin (k + 1)]→L[ℝ] F) →L[ℝ] _) = 0 := by
   simp only [intervalCylinderHomotopyCLM, ↓reduceDIte]
 
-/-- **Orientation reversal**: exchanging the endpoints changes the sign of the operator. -/
+/-- *Orientation reversal*: exchanging the endpoints changes the sign of the operator. -/
 theorem intervalCylinderHomotopyCLM_symm (hW' : ∀ p ∈ W, p.2 ∈ uIcc b a → p.1 ∈ Ω) :
     (intervalCylinderHomotopyCLM b a hW' : 𝓓(W, (E × ℝ) [⋀^Fin (k + 1)]→L[ℝ] F) →L[ℝ] _) =
       -intervalCylinderHomotopyCLM a b fun p hp ht ↦ hW' p hp (uIcc_comm a b ▸ ht) := by
@@ -525,8 +550,8 @@ theorem tsupport_intervalCylinderHomotopyCLM_subset (ω : 𝓓(W, (E × ℝ) [�
   rw [mem_preimage, reparam_apply] at hp'
   exact ⟨_, ⟨hp', mem_univ _, sub_mul_add_mem_uIcc ht⟩, rfl⟩
 
-/-- The operator over an oriented interval is pointwise bounded by `|b - a|` times any bound for
-the form along `{x} × [[a, b]]`, for the sup norm on `E × ℝ`. -/
+/-- The operator over an oriented interval is pointwise bounded by $`|b - a|` times any bound for
+the form along $`\{x\} \times [[a, b]]`, for the sup norm on $`E \times \mathbb{R}`. -/
 theorem norm_intervalCylinderHomotopyCLM_apply_le (ω : 𝓓(W, (E × ℝ) [⋀^Fin (k + 1)]→L[ℝ] F))
     {x : E} {B : ℝ} (h : ∀ t ∈ uIcc a b, ‖ω (x, t)‖ ≤ B) :
     ‖intervalCylinderHomotopyCLM a b hW ω x‖ ≤ |b - a| * B := by
@@ -534,8 +559,8 @@ theorem norm_intervalCylinderHomotopyCLM_apply_le (ω : 𝓓(W, (E × ℝ) [⋀^
   gcongr
   exact norm_cylinderHomotopy_le fun t ht ↦ h _ (sub_mul_add_mem_uIcc ht)
 
-/-- **Naturality of `d`**: for `a ≠ b`, `h_{a,b} ∘ d` is the unit-interval `h ∘ d` applied after
-the pullback along the reparametrization. -/
+/-- *Naturality of $`d`*: for $`a \ne b`, $`h_{a,b} \circ d` is the unit-interval $`h \circ d`
+applied after the pullback along the reparametrization. -/
 private theorem intervalCylinderHomotopyCLM_comp_extDerivCLM_of_ne (hab : a ≠ b) :
     (intervalCylinderHomotopyCLM a b hW ∘L extDerivCLM :
         𝓓(W, (E × ℝ) [⋀^Fin k]→L[ℝ] F) →L[ℝ] _) =
@@ -547,9 +572,9 @@ private theorem intervalCylinderHomotopyCLM_comp_extDerivCLM_of_ne (hab : a ≠ 
 
 variable [CompleteSpace F]
 
-/-- **The homotopy formula over an oriented interval** on test forms:
-`h_{a,b} ∘ d = ι_b^* - ι_a^* - d ∘ h_{a,b}` on test `(k + 1)`-forms, where `ιₜ^*` is the pullback
-along the slice `x ↦ (x, t)`. -/
+/-- *The homotopy formula over an oriented interval* on test forms:
+$`h_{a,b} \circ d = \iota_b^* - \iota_a^* - d \circ h_{a,b}` on test $`(k + 1)`-forms, where
+$`\iota_t^*` is the pullback along the slice $`x \mapsto (x, t)`. -/
 theorem intervalCylinderHomotopyCLM_comp_extDerivCLM :
     (intervalCylinderHomotopyCLM a b hW ∘L extDerivCLM :
         𝓓(W, (E × ℝ) [⋀^Fin (k + 1)]→L[ℝ] F) →L[ℝ] _) =
@@ -567,8 +592,9 @@ theorem intervalCylinderHomotopyCLM_comp_extDerivCLM :
     pullbackCLM_prodMk_one_comp_pullbackCLM_reparam (hW := hW) hab,
     pullbackCLM_prodMk_zero_comp_pullbackCLM_reparam (hW := hW) hab]
 
-/-- **The homotopy formula over an oriented interval on test `0`-forms**:
-`h_{a,b} ∘ d = ι_b^* - ι_a^*`, where `ιₜ^*` is the pullback along the slice `x ↦ (x, t)`. -/
+/-- *The homotopy formula over an oriented interval on test $`0`-forms*:
+$`h_{a,b} \circ d = \iota_b^* - \iota_a^*`, where $`\iota_t^*` is the pullback along the slice
+$`x \mapsto (x, t)`. -/
 theorem intervalCylinderHomotopyCLM_comp_extDerivCLM_finZero :
     (intervalCylinderHomotopyCLM a b hW ∘L extDerivCLM :
         𝓓(W, (E × ℝ) [⋀^Fin 0]→L[ℝ] F) →L[ℝ] _) =
@@ -598,9 +624,11 @@ variable {E F G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [AddCommGroup G] [Module ℝ G] [TopologicalSpace G] [IsTopologicalAddGroup G]
   {Ω : Opens E} {W : Opens (E × ℝ)} {k : ℕ} {hW : ∀ p ∈ W, p.2 ∈ Icc (0 : ℝ) 1 → p.1 ∈ Ω}
 
-/-- **The boundary of a product with the unit interval**: for a `(k + 1)`-current `T` on `Ω`,
-`∂ ([[0, 1]] × T) = {1} × T - {0} × T - [[0, 1]] × ∂ T`, where `[[0, 1]] × T = T ∘ h`,
-`{t} × T = T ∘ ιₜ^*` and `∂ T = T ∘ d`. -/
+/-- *The boundary of a product with the unit interval*: for a $`(k + 1)`-current {lean}`T` on
+{lean}`Ω`,
+$`\partial ([[0, 1]] \times T) = \{1\} \times T - \{0\} \times T - [[0, 1]] \times \partial T`,
+where $`[[0, 1]] \times T = T \circ h`, $`\{t\} \times T = T \circ \iota_t^*` and
+$`\partial T = T \circ d`. -/
 theorem comp_cylinderHomotopyCLM_comp_extDerivCLM
     (T : 𝓓(Ω, E [⋀^Fin (k + 1)]→L[ℝ] F) →L[ℝ] G) :
     (T ∘L cylinderHomotopyCLM hW) ∘L extDerivCLM =
@@ -611,9 +639,9 @@ theorem comp_cylinderHomotopyCLM_comp_extDerivCLM
         (T ∘L extDerivCLM) ∘L cylinderHomotopyCLM hW := by
   rw [comp_assoc, cylinderHomotopyCLM_comp_extDerivCLM, comp_sub, comp_sub, comp_assoc]
 
-/-- **The boundary of a product with the unit interval in degree zero**: for a `0`-current `T` on
-`Ω`, `∂ ([[0, 1]] × T) = {1} × T - {0} × T`, where `[[0, 1]] × T = T ∘ h` and
-`{t} × T = T ∘ ιₜ^*`. -/
+/-- *The boundary of a product with the unit interval in degree zero*: for a $`0`-current {lean}`T`
+on {lean}`Ω`, $`\partial ([[0, 1]] \times T) = \{1\} \times T - \{0\} \times T`, where
+$`[[0, 1]] \times T = T \circ h` and $`\{t\} \times T = T \circ \iota_t^*`. -/
 theorem comp_cylinderHomotopyCLM_comp_extDerivCLM_finZero
     (T : 𝓓(Ω, E [⋀^Fin 0]→L[ℝ] F) →L[ℝ] G) :
     (T ∘L cylinderHomotopyCLM hW) ∘L extDerivCLM =
@@ -627,9 +655,11 @@ section Interval
 
 variable {a b : ℝ} {hW : ∀ p ∈ W, p.2 ∈ uIcc a b → p.1 ∈ Ω}
 
-/-- **The boundary of a product with an oriented interval**: for a `(k + 1)`-current `T` on `Ω`,
-`∂ ([[a, b]] × T) = {b} × T - {a} × T - [[a, b]] × ∂ T`, where `[[a, b]] × T = T ∘ h_{a,b}`,
-`{t} × T = T ∘ ιₜ^*` and `∂ T = T ∘ d`. -/
+/-- *The boundary of a product with an oriented interval*: for a $`(k + 1)`-current {lean}`T` on
+{lean}`Ω`,
+$`\partial ([[a, b]] \times T) = \{b\} \times T - \{a\} \times T - [[a, b]] \times \partial T`,
+where $`[[a, b]] \times T = T \circ h_{a,b}`, $`\{t\} \times T = T \circ \iota_t^*` and
+$`\partial T = T \circ d`. -/
 theorem comp_intervalCylinderHomotopyCLM_comp_extDerivCLM
     (T : 𝓓(Ω, E [⋀^Fin (k + 1)]→L[ℝ] F) →L[ℝ] G) :
     (T ∘L intervalCylinderHomotopyCLM a b hW) ∘L extDerivCLM =
@@ -640,9 +670,9 @@ theorem comp_intervalCylinderHomotopyCLM_comp_extDerivCLM
         (T ∘L extDerivCLM) ∘L intervalCylinderHomotopyCLM a b hW := by
   rw [comp_assoc, intervalCylinderHomotopyCLM_comp_extDerivCLM, comp_sub, comp_sub, comp_assoc]
 
-/-- **The boundary of a product with an oriented interval in degree zero**: for a `0`-current `T`
-on `Ω`, `∂ ([[a, b]] × T) = {b} × T - {a} × T`, where `[[a, b]] × T = T ∘ h_{a,b}` and
-`{t} × T = T ∘ ιₜ^*`. -/
+/-- *The boundary of a product with an oriented interval in degree zero*: for a $`0`-current
+{lean}`T` on {lean}`Ω`, $`\partial ([[a, b]] \times T) = \{b\} \times T - \{a\} \times T`, where
+$`[[a, b]] \times T = T \circ h_{a,b}` and $`\{t\} \times T = T \circ \iota_t^*`. -/
 theorem comp_intervalCylinderHomotopyCLM_comp_extDerivCLM_finZero
     (T : 𝓓(Ω, E [⋀^Fin 0]→L[ℝ] F) →L[ℝ] G) :
     (T ∘L intervalCylinderHomotopyCLM a b hW) ∘L extDerivCLM =
@@ -666,9 +696,9 @@ variable {E F V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup V]
   {Ω : Opens E} {W : Opens (E × ℝ)} {k : ℕ}
 
-/-- **The mass of a slice**: `M({t} × T) ≤ M(T)` for a `k`-current `T` on `Ω`, where
-`{t} × T = T ∘ ιₜ^*` is the pushforward along the slice `ιₜ : x ↦ (x, t)`, for the sup norm
-on `E × ℝ`. -/
+/-- *The mass of a slice*: $`M(\{t\} \times T) \le M(T)` for a {lean}`k`-current {lean}`T` on
+{lean}`Ω`, where $`\{t\} \times T = T \circ \iota_t^*` is the pushforward along the slice
+$`\iota_t : x \mapsto (x, t)`, for the sup norm on $`E \times \mathbb{R}`. -/
 theorem mass_comp_pullbackCLM_prodMk_left_le {𝓕 : Type*}
     [FunLike 𝓕 𝓓(Ω, E [⋀^Fin k]→L[ℝ] F) V]
     (T : 𝓕) {t : ℝ} {hp : ∀ K : Set (E × ℝ), IsCompact K → K ⊆ W →
@@ -694,9 +724,10 @@ variable {E F V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {Ω : Opens E} {W : Opens (E × ℝ)} {k : ℕ}
   {a b : ℝ} {hW : ∀ p ∈ W, p.2 ∈ uIcc a b → p.1 ∈ Ω}
 
-/-- **Products with an oriented interval preserve locally finite mass.** If a map `T` on test
-`k`-forms on `Ω` has locally finite mass, so does `[[a, b]] × T = T ∘ h_{a,b}` on `W`. For the
-quantitative local mass bound see `Distribution.localMass_comp_intervalCylinderHomotopyCLM_le`. -/
+/-- *Products with an oriented interval preserve locally finite mass.* If a map {lean}`T` on test
+{lean}`k`-forms on {lean}`Ω` has locally finite mass, so does $`[[a, b]] \times T = T \circ h_{a,b}`
+on {lean}`W`. For the quantitative local mass bound see
+{forward}`Distribution.localMass_comp_intervalCylinderHomotopyCLM_le`. -/
 theorem HasLocallyFiniteMass.comp_intervalCylinderHomotopyCLM
     {T : 𝓓(Ω, E [⋀^Fin k]→L[ℝ] F) → V} (hT : HasLocallyFiniteMass T) :
     HasLocallyFiniteMass (T ∘ intervalCylinderHomotopyCLM a b hW) := by
@@ -729,9 +760,10 @@ section Interval
 
 variable {a b : ℝ} {hW : ∀ p ∈ W, p.2 ∈ uIcc a b → p.1 ∈ Ω}
 
-/-- **The local mass of a product with an oriented interval**: on a set `U ⊆ E × ℝ`, the local
-mass of `[[a, b]] × T = T ∘ h_{a,b}` is at most `|b - a|` times the local mass of `T` on the
-projection to `E` of the part of `U` over `[[a, b]]`, for the sup norm on `E × ℝ`. -/
+/-- *The local mass of a product with an oriented interval*: on a set
+$`U \subseteq E \times \mathbb{R}`, the local mass of $`[[a, b]] \times T = T \circ h_{a,b}` is at
+most $`|b - a|` times the local mass of {lean}`T` on the projection to {lean}`E` of the part of
+{lean}`U` over $`[[a, b]]`, for the sup norm on $`E \times \mathbb{R}`. -/
 theorem localMass_comp_intervalCylinderHomotopyCLM_le {𝓕 : Type*}
     [FunLike 𝓕 𝓓(Ω, E [⋀^Fin k]→L[ℝ] F) V] [LinearMapClass 𝓕 ℝ 𝓓(Ω, E [⋀^Fin k]→L[ℝ] F) V]
     (T : 𝓕) (U : Set (E × ℝ)) :
@@ -746,8 +778,9 @@ theorem localMass_comp_intervalCylinderHomotopyCLM_le {𝓕 : Type*}
   exact ENNReal.ofReal_le_ofReal ((norm_intervalCylinderHomotopyCLM_apply_le ω
     fun t _ ↦ hω _).trans_eq (mul_one _))
 
-/-- **The mass of a product with an oriented interval**: `M([[a, b]] × T) ≤ |b - a| M(T)` for a
-`k`-current `T` on `Ω`, where `[[a, b]] × T = T ∘ h_{a,b}`, for the sup norm on `E × ℝ`. -/
+/-- *The mass of a product with an oriented interval*: $`M([[a, b]] \times T) \le |b - a| M(T)` for
+a {lean}`k`-current {lean}`T` on {lean}`Ω`, where $`[[a, b]] \times T = T \circ h_{a,b}`, for the
+sup norm on $`E \times \mathbb{R}`. -/
 theorem mass_comp_intervalCylinderHomotopyCLM_le {𝓕 : Type*}
     [FunLike 𝓕 𝓓(Ω, E [⋀^Fin k]→L[ℝ] F) V] [LinearMapClass 𝓕 ℝ 𝓓(Ω, E [⋀^Fin k]→L[ℝ] F) V]
     (T : 𝓕) : mass (T ∘ intervalCylinderHomotopyCLM a b hW) ≤ ‖b - a‖ₑ * mass T :=
@@ -759,9 +792,10 @@ theorem mass_comp_intervalCylinderHomotopyCLM_le {𝓕 : Type*}
 
 variable [CompleteSpace F]
 
-/-- **The mass of the boundary of a product with an oriented interval**:
-`M(∂ ([[a, b]] × T)) ≤ 2 M(T) + |b - a| M(∂ T)` for a `(k + 1)`-current `T` on `Ω`, where
-`[[a, b]] × T = T ∘ h_{a,b}` and `∂ T = T ∘ d`, for the sup norm on `E × ℝ`. -/
+/-- *The mass of the boundary of a product with an oriented interval*:
+$`M(\partial ([[a, b]] \times T)) \le 2 M(T) + |b - a| M(\partial T)` for a $`(k + 1)`-current
+{lean}`T` on {lean}`Ω`, where $`[[a, b]] \times T = T \circ h_{a,b}` and $`\partial T = T \circ d`,
+for the sup norm on $`E \times \mathbb{R}`. -/
 theorem mass_comp_intervalCylinderHomotopyCLM_comp_extDerivCLM_le
     (T : 𝓓(Ω, E [⋀^Fin (k + 1)]→L[ℝ] F) →L[ℝ] V) :
     mass ((T ∘L intervalCylinderHomotopyCLM a b hW) ∘L extDerivCLM) ≤
@@ -774,9 +808,9 @@ theorem mass_comp_intervalCylinderHomotopyCLM_comp_extDerivCLM_le
   · exact mass_comp_pullbackCLM_prodMk_left_le T
   · exact mass_comp_intervalCylinderHomotopyCLM_le _
 
-/-- **The mass of the boundary of a product with an oriented interval in degree zero**:
-`M(∂ ([[a, b]] × T)) ≤ 2 M(T)` for a `0`-current `T` on `Ω`, where `[[a, b]] × T = T ∘ h_{a,b}`,
-for the sup norm on `E × ℝ`. -/
+/-- *The mass of the boundary of a product with an oriented interval in degree zero*:
+$`M(\partial ([[a, b]] \times T)) \le 2 M(T)` for a $`0`-current {lean}`T` on {lean}`Ω`, where
+$`[[a, b]] \times T = T \circ h_{a,b}`, for the sup norm on $`E \times \mathbb{R}`. -/
 theorem mass_comp_intervalCylinderHomotopyCLM_comp_extDerivCLM_finZero_le
     (T : 𝓓(Ω, E [⋀^Fin 0]→L[ℝ] F) →L[ℝ] V) :
     mass ((T ∘L intervalCylinderHomotopyCLM a b hW) ∘L extDerivCLM) ≤ 2 * mass T := by
@@ -785,9 +819,9 @@ theorem mass_comp_intervalCylinderHomotopyCLM_comp_extDerivCLM_finZero_le
   refine (mass_sub_le ..).trans (add_le_add ?_ ?_) <;> rw [ContinuousLinearMap.coe_comp] <;>
     exact mass_comp_pullbackCLM_prodMk_left_le T
 
-/-- **Products with an oriented interval preserve local normality**: if `T` is a locally normal
-`k`-current on `Ω`, then `[[a, b]] × T = T ∘ h_{a,b}` is a locally normal `(k + 1)`-current on
-`W`. -/
+/-- *Products with an oriented interval preserve local normality*: if {lean}`T` is a locally normal
+{lean}`k`-current on {lean}`Ω`, then $`[[a, b]] \times T = T \circ h_{a,b}` is a locally normal
+$`(k + 1)`-current on {lean}`W`. -/
 theorem IsLocallyNormal.comp_intervalCylinderHomotopyCLM
     {T : 𝓓(Ω, E [⋀^Fin k]→L[ℝ] F) →L[ℝ] V} (hT : IsLocallyNormal T) :
     IsLocallyNormal (T ∘L intervalCylinderHomotopyCLM a b hW) := by
@@ -807,8 +841,9 @@ theorem IsLocallyNormal.comp_intervalCylinderHomotopyCLM
     exact (hT.1.comp_pullbackCLM.sub hT.1.comp_pullbackCLM).sub
       hT.2.comp_intervalCylinderHomotopyCLM
 
-/-- **Products with an oriented interval preserve normality**: if `T` is a normal `k`-current on
-`Ω`, then `[[a, b]] × T = T ∘ h_{a,b}` is a normal `(k + 1)`-current on `W`. -/
+/-- *Products with an oriented interval preserve normality*: if {lean}`T` is a normal
+{lean}`k`-current on {lean}`Ω`, then $`[[a, b]] \times T = T \circ h_{a,b}` is a normal
+$`(k + 1)`-current on {lean}`W`. -/
 theorem IsNormal.comp_intervalCylinderHomotopyCLM
     {T : 𝓓(Ω, E [⋀^Fin k]→L[ℝ] F) →L[ℝ] V} (hT : IsNormal T) :
     IsNormal (T ∘L intervalCylinderHomotopyCLM a b hW) := by
@@ -831,8 +866,9 @@ section UnitInterval
 
 variable {hW : ∀ p ∈ W, p.2 ∈ Icc (0 : ℝ) 1 → p.1 ∈ Ω}
 
-/-- **The mass of a product with the unit interval**: `M([[0, 1]] × T) ≤ M(T)` for a `k`-current
-`T` on `Ω`, where `[[0, 1]] × T = T ∘ h`, for the sup norm on `E × ℝ`. -/
+/-- *The mass of a product with the unit interval*: $`M([[0, 1]] \times T) \le M(T)` for a
+{lean}`k`-current {lean}`T` on {lean}`Ω`, where $`[[0, 1]] \times T = T \circ h`, for the sup norm
+on $`E \times \mathbb{R}`. -/
 theorem mass_comp_cylinderHomotopyCLM_le {𝓕 : Type*} [FunLike 𝓕 𝓓(Ω, E [⋀^Fin k]→L[ℝ] F) V]
     [LinearMapClass 𝓕 ℝ 𝓓(Ω, E [⋀^Fin k]→L[ℝ] F) V] (T : 𝓕) :
     mass (T ∘ cylinderHomotopyCLM hW) ≤ mass T := by
@@ -842,9 +878,10 @@ theorem mass_comp_cylinderHomotopyCLM_le {𝓕 : Type*} [FunLike 𝓕 𝓓(Ω, E
 
 variable [CompleteSpace F]
 
-/-- **The mass of the boundary of a product with the unit interval**:
-`M(∂ ([[0, 1]] × T)) ≤ 2 M(T) + M(∂ T)` for a `(k + 1)`-current `T` on `Ω`, where
-`[[0, 1]] × T = T ∘ h` and `∂ T = T ∘ d`, for the sup norm on `E × ℝ`. -/
+/-- *The mass of the boundary of a product with the unit interval*:
+$`M(\partial ([[0, 1]] \times T)) \le 2 M(T) + M(\partial T)` for a $`(k + 1)`-current {lean}`T` on
+{lean}`Ω`, where $`[[0, 1]] \times T = T \circ h` and $`\partial T = T \circ d`, for the sup norm on
+$`E \times \mathbb{R}`. -/
 theorem mass_comp_cylinderHomotopyCLM_comp_extDerivCLM_le
     (T : 𝓓(Ω, E [⋀^Fin (k + 1)]→L[ℝ] F) →L[ℝ] V) :
     mass ((T ∘L cylinderHomotopyCLM hW) ∘L extDerivCLM) ≤

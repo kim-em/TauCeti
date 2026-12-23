@@ -12,65 +12,79 @@ import Mathlib.Analysis.Normed.Operator.Extend
 import TauCeti.Analysis.Distribution.TestFunction.Approximation
 import TauCeti.Topology.Instances.ENNReal
 import TauCeti.MeasureTheory.Measure.Regular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Evaluation of a current of locally finite mass on integrable forms
 
-Let `Ω` be an open set of a real normed space `E` and let `T : 𝓓^{n}(Ω, F) → ℝ` be a real-linear map
-on `F`-valued test functions with locally finite mass and mass measure `‖T‖`
-(`Distribution.massMeasure`). With `F = E [⋀^Fin k]→L[ℝ] ℝ` this is a `k`-current of locally finite
-mass. The domination `|T φ| ≤ ∫ ‖φ‖ d‖T‖` says that `T` is continuous for the `L¹(‖T‖)` norm on test
-functions, and test functions are dense in `L¹(‖T‖; F)`: for finite-dimensional `E` by
-`TestFunction.denseRange_toLp`, and trivially otherwise, since then `‖T‖ = 0`
-(`Distribution.massMeasure_eq_zero_of_not_finiteDimensional`). So `T` extends uniquely to a
-continuous linear functional `extendL1 T` on `L¹(‖T‖; F)` of norm at most one. This evaluates `T` on
-every `‖T‖`-integrable form: compactly supported continuous forms, and products of test forms with
-bounded Borel functions.
+Let $`\Omega` be an open set of a real normed space $`E` and let
+$`T : \mathcal{D}^n(\Omega, F) \to \mathbb{R}` be a real-linear map on $`F`-valued test functions
+with locally finite mass and mass measure $`\|T\|` ({name}`Distribution.massMeasure`). With $`F` the
+space of continuous alternating $`k`-linear maps from $`E` to $`\mathbb{R}` this is a $`k`-current
+of locally finite mass. The domination $`|T \varphi| \le \int \|\varphi\| \, d\|T\|` says that $`T`
+is continuous for the $`L^1(\|T\|)` norm on test functions, and test functions are dense in
+$`L^1(\|T\|; F)`: for finite-dimensional $`E` by {name}`TestFunction.denseRange_toLp`, and trivially
+otherwise, since then $`\|T\| = 0`
+({name}`Distribution.massMeasure_eq_zero_of_not_finiteDimensional`). So $`T` extends uniquely to a
+continuous linear functional $`\operatorname{extendL1}(T)` on $`L^1(\|T\|; F)` of norm at most one.
+This evaluates $`T` on every $`\|T\|`-integrable form: compactly supported continuous forms, and
+products of test forms with bounded Borel functions.
 
-In particular, for a measurable set `A ⊆ Ω` the **Borel restriction**
-`T ⌞ A : φ ↦ extendL1 T (1_A φ)` is again a continuous linear map on test functions with locally
-finite mass (`Distribution.massRestrict`). For `T` of locally finite mass, its mass measure is
-exactly `‖T‖` restricted to `A`, and its total mass is `‖T‖ A`, even when this value is infinite.
-Thus a Borel restriction of a finite-mass current has finite mass. It vanishes exactly when
-`‖T‖ A = 0`, is additive on disjoint sets, and is `T` itself for `A = Ω`. Its boundary need not
-have locally finite mass. Conversely, a splitting `T = R + R'` into maps of locally finite mass
-whose mass measures are `‖T‖ ⌞ A` and `‖T‖ ⌞ Aᶜ` has `R = T ⌞ A`.
+In particular, for a measurable set $`A \subseteq \Omega` the *Borel restriction*
+$`T \llcorner A : \varphi \mapsto \operatorname{extendL1}(T, 1_A \varphi)` is again a continuous
+linear map on test functions with locally finite mass ({forward}`Distribution.massRestrict`). For
+$`T` of locally finite mass, its mass measure is exactly $`\|T\|` restricted to $`A`, and its total
+mass is $`\|T\| A`, even when this value is infinite. Thus a Borel restriction of a finite-mass
+current has finite mass. It vanishes exactly when $`\|T\| A = 0`, is additive on disjoint sets, and
+is $`T` itself for $`A = \Omega`. Its boundary need not have locally finite mass. Conversely, a
+splitting $`T = R + R'` into maps of locally finite mass whose mass measures are
+$`\|T\| \llcorner A` and $`\|T\| \llcorner A^c` has $`R = T \llcorner A`.
 
 ## Main declarations
 
-* `Distribution.extendL1`: the extension of `T` to `L¹(‖T‖; F)`.
-* `Distribution.extendL1_toLp`, `Distribution.opNorm_extendL1_le`, `Distribution.extendL1_unique`:
-  it extends `T`, has norm at most one, and is the only continuous extension.
-* `Distribution.extendContinuous`: the extension of `T` to compactly supported continuous tests,
-  `φ ↦ extendL1 T φ`, which extends `T` (`Distribution.extendContinuous_monoCLM`) and has mass
-  measure `‖T‖` (`Distribution.massMeasure_extendContinuous`).
-* `Distribution.apply_eq_zero_of_forall_monoCLM_eq_zero`: a map of locally finite mass that vanishes
-  on smooth tests vanishes.
-* `Distribution.extendContinuous_unique`: `Distribution.extendContinuous T` is the only extension
-  of `T` of locally finite mass.
-* `Distribution.massRestrict`: the Borel restriction `T ⌞ A`.
-* `Distribution.enorm_massRestrict_apply_le`: `|(T ⌞ A) φ| ≤ ∫_A ‖φ‖ d‖T‖`.
-* `Distribution.mass_massRestrict_le`, `Distribution.massMeasure_massRestrict_le`: the mass
-  bounds `M(T ⌞ A) ≤ ‖T‖ A` and `‖T ⌞ A‖ ≤ ‖T‖ ⌞ A`.
-* `Distribution.massMeasure_massRestrict`, `Distribution.mass_massRestrict`: exact mass-measure
-  localization and total mass for `T` of locally finite mass.
-* `Distribution.massRestrict_eq_of_massMeasure_eq`: `T = R + R'` with `R`, `R'` of locally finite
-  mass, `‖R‖ = ‖T‖ ⌞ A` and `‖R'‖ = ‖T‖ ⌞ Aᶜ` forces `T ⌞ A = R`.
-* `Distribution.massRestrict_eq_zero_iff`: a restriction of `T` of locally finite mass vanishes
-  exactly on sets of zero mass measure.
-* `Distribution.massRestrict_apply_eq_zero_of_ae`, `Distribution.massRestrict_apply_eq_apply_of_ae`:
-  `(T ⌞ A) φ` is `0` when `φ` vanishes `‖T‖`-a.e. on `A`, and `T φ` when it vanishes off `A`.
-* `Distribution.dsupport_massRestrict_subset`: `T ⌞ A` is supported in the support of `T`.
-* `Distribution.tendsto_apply_smulLeftCLM_massRestrict`: smooth multiples `T (fᵢ φ)` converge to
-  `(T ⌞ A) φ` when the bounded smooth functions `fᵢ` converge pointwise on `Ω` to `1_A`.
-* `Distribution.tendsto_massRestrict_apply`: `(T ⌞ Aᵢ) φ → (T ⌞ B) φ` when `‖T‖`-almost every point
-  eventually lies in `Aᵢ` exactly when it lies in `B`.
+* {forward}`Distribution.extendL1`: the extension of $`T` to $`L^1(\|T\|; F)`.
+* {forward}`Distribution.extendL1_toLp`, {forward}`Distribution.opNorm_extendL1_le`,
+  {forward}`Distribution.extendL1_unique`: it extends $`T`, has norm at most one, and is the only
+  continuous extension.
+* {forward}`Distribution.extendContinuous`: the extension of $`T` to compactly supported continuous
+  tests, $`\varphi \mapsto \operatorname{extendL1}(T, \varphi)`, which extends $`T`
+  ({forward}`Distribution.extendContinuous_monoCLM`) and has mass measure $`\|T\|`
+  ({forward}`Distribution.massMeasure_extendContinuous`).
+* {forward}`Distribution.apply_eq_zero_of_forall_monoCLM_eq_zero`: a map of locally finite mass that
+  vanishes on smooth tests vanishes.
+* {forward}`Distribution.extendContinuous_unique`: $`\operatorname{extendContinuous}(T)` is the only
+  extension of $`T` of locally finite mass.
+* {forward}`Distribution.massRestrict`: the Borel restriction $`T \llcorner A`.
+* {forward}`Distribution.enorm_massRestrict_apply_le`:
+  $`|(T \llcorner A) \varphi| \le \int_A \|\varphi\| \, d\|T\|`.
+* {forward}`Distribution.mass_massRestrict_le`, {forward}`Distribution.massMeasure_massRestrict_le`:
+  the mass bounds $`M(T \llcorner A) \le \|T\| A` and $`\|T \llcorner A\| \le \|T\| \llcorner A`.
+* {forward}`Distribution.massMeasure_massRestrict`, {forward}`Distribution.mass_massRestrict`: exact
+  mass-measure localization and total mass for $`T` of locally finite mass.
+* {forward}`Distribution.massRestrict_eq_of_massMeasure_eq`: $`T = R + R'` with $`R`, $`R'` of
+  locally finite mass, $`\|R\| = \|T\| \llcorner A` and $`\|R'\| = \|T\| \llcorner A^c` forces
+  $`T \llcorner A = R`.
+* {forward}`Distribution.massRestrict_eq_zero_iff`: a restriction of $`T` of locally finite mass
+  vanishes exactly on sets of zero mass measure.
+* {forward}`Distribution.massRestrict_apply_eq_zero_of_ae`,
+  {forward}`Distribution.massRestrict_apply_eq_apply_of_ae`: $`(T \llcorner A) \varphi` is $`0` when
+  $`\varphi` vanishes $`\|T\|`-a.e. on $`A`, and $`T \varphi` when it vanishes off $`A`.
+* {forward}`Distribution.dsupport_massRestrict_subset`: $`T \llcorner A` is supported in the support
+  of $`T`.
+* {forward}`Distribution.tendsto_apply_smulLeftCLM_massRestrict`: smooth multiples $`T(f_i \varphi)`
+  converge to $`(T \llcorner A) \varphi` when the bounded smooth functions $`f_i` converge pointwise
+  on $`\Omega` to $`1_A`.
+* {forward}`Distribution.tendsto_massRestrict_apply`:
+  $`(T \llcorner A_i) \varphi \to (T \llcorner B) \varphi` when $`\|T\|`-almost every point
+  eventually lies in $`A_i` exactly when it lies in $`B`.
 
 ## References
 
-* H. Federer, *Geometric Measure Theory*, §4.1.5 and §4.1.7 (currents representable by
-  integration, their extension to `‖T‖`-summable forms, and the restriction `T ⌞ A`).
-* L. Simon, *Introduction to Geometric Measure Theory*, Chapter 6, §2 (the restriction of a
+* H. Federer, _Geometric Measure Theory_, §4.1.5 and §4.1.7 (currents representable by
+  integration, their extension to $`\|T\|`-summable forms, and the restriction $`T \llcorner A`).
+* L. Simon, _Introduction to Geometric Measure Theory_, Chapter 6, §2 (the restriction of a
   current of locally finite mass to a Borel set).
 -/
 
@@ -88,17 +102,19 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {Ω : Opens E} {n : ℕ∞}
   {𝓕 : Type*} [FunLike 𝓕 𝓓^{n}(Ω, F) ℝ] [LinearMapClass 𝓕 ℝ 𝓓^{n}(Ω, F) ℝ] {T : 𝓕}
 
-/-! ### The extension to `L¹` of the mass measure -/
+/-! ### The extension to $`L^1` of the mass measure -/
 
-/-- The **extension of `T` to `L¹(‖T‖; F)`**: for a real-linear map `T` on test functions with
-locally finite mass, the unique continuous linear functional on `L¹` of the mass measure `‖T‖`
-that agrees with `T` on test functions (`Distribution.extendL1_toLp`,
-`Distribution.extendL1_unique`). It has norm at most one (`Distribution.opNorm_extendL1_le`). If `T`
-does not have locally finite mass, `‖T‖` is zero and so is this functional. -/
+/-- The *extension of {lean}`T` to $`L^1(\|T\|; F)`*: for a real-linear map {lean}`T` on test
+functions with locally finite mass, the unique continuous linear functional on $`L^1` of the mass
+measure $`\|T\|` that agrees with {lean}`T` on test functions
+({forward}`Distribution.extendL1_toLp`, {forward}`Distribution.extendL1_unique`). It has norm at
+most one ({forward}`Distribution.opNorm_extendL1_le`). If {lean}`T` does not have locally finite
+mass, $`\|T\|` is zero and so is this functional. -/
 def extendL1 (T : 𝓕) : Lp F 1 (massMeasure T) →L[ℝ] ℝ :=
   (T : 𝓓^{n}(Ω, F) →ₗ[ℝ] ℝ).extendOfNorm (TestFunction.toLp 1 (massMeasure T)).toLinearMap
 
-/-- The domination of `T` by its mass measure, in the form used by `LinearMap.extendOfNorm`. -/
+/-- The domination of {lean}`T` by its mass measure, in the form used by
+{name}`LinearMap.extendOfNorm`. -/
 private theorem norm_apply_le_one_mul (hT : HasLocallyFiniteMass T) (φ : 𝓓^{n}(Ω, F)) :
     ‖(T : 𝓓^{n}(Ω, F) →ₗ[ℝ] ℝ) φ‖ ≤ 1 * ‖(TestFunction.toLp 1 (massMeasure T)).toLinearMap φ‖ := by
   rw [one_mul, LinearMap.coe_ofClass, ContinuousLinearMap.coe_coe, ← eNorm_le_iff_norm_le,
@@ -109,8 +125,8 @@ variable {A B : Set Ω}
 
 variable [CompleteSpace F]
 
-/-- Test functions are dense in `L¹(‖T‖; F)`. In infinite dimension `‖T‖ = 0`, so `L¹(‖T‖; F)` is
-trivial. -/
+/-- Test functions are dense in $`L^1(\|T\|; F)`. In infinite dimension $`\|T\| = 0`, so
+$`L^1(\|T\|; F)` is trivial. -/
 private theorem denseRange_toLp_massMeasure :
     DenseRange (TestFunction.toLp (n := n) (F := F) 1 (massMeasure T)) := by
   by_cases hE : FiniteDimensional ℝ E
@@ -121,7 +137,8 @@ private theorem denseRange_toLp_massMeasure :
   exact Function.Surjective.denseRange fun f =>
     ⟨0, by rw [map_zero, h0 _ (massMeasure_eq_zero_of_not_finiteDimensional hE) f]⟩
 
-/-- `extendL1 T` extends `T`: on the class of a test function it is the value of `T`. -/
+/-- {lean}`extendL1 T` extends {lean}`T`: on the class of a test function it is the value of
+{lean}`T`. -/
 @[simp]
 theorem extendL1_toLp (hT : HasLocallyFiniteMass T) (φ : 𝓓^{n}(Ω, F)) :
     extendL1 T (TestFunction.toLp 1 (massMeasure T) φ) = T φ := by
@@ -130,7 +147,7 @@ theorem extendL1_toLp (hT : HasLocallyFiniteMass T) (φ : 𝓓^{n}(Ω, F)) :
     denseRange_toLp_massMeasure
     ⟨1, norm_apply_le_one_mul hT⟩ φ
 
-/-- **Mass bound for the extension.** `|extendL1 T f| ≤ ∫ ‖f‖ d‖T‖`. -/
+/-- *Mass bound for the extension.* $`|\operatorname{extendL1}(T, f)| \le \int \|f\| \, d\|T\|`. -/
 theorem norm_extendL1_apply_le (f : Lp F 1 (massMeasure T)) : ‖extendL1 T f‖ ≤ ‖f‖ := by
   by_cases hT : HasLocallyFiniteMass T
   · rw [extendL1]
@@ -144,13 +161,13 @@ theorem norm_extendL1_apply_le (f : Lp F 1 (massMeasure T)) : ‖extendL1 T f‖
       exact fun f => norm_eq_zero.1 (Lp.norm_measure_zero f)
     simp
 
-/-- The extension of `T` to `L¹(‖T‖; F)` has norm at most one. -/
+/-- The extension of {lean}`T` to $`L^1(\|T\|; F)` has norm at most one. -/
 theorem opNorm_extendL1_le : ‖extendL1 T‖ ≤ 1 :=
   ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun f => by
     simpa using norm_extendL1_apply_le f
 
-/-- **Uniqueness of the extension.** A continuous linear functional on `L¹(‖T‖; F)` that agrees
-with `T` on test functions is `extendL1 T`. -/
+/-- *Uniqueness of the extension.* A continuous linear functional on $`L^1(\|T\|; F)` that agrees
+with {lean}`T` on test functions is {lean}`extendL1 T`. -/
 theorem extendL1_unique (hT : HasLocallyFiniteMass T) (S : Lp F 1 (massMeasure T) →L[ℝ] ℝ)
     (hS : ∀ φ : 𝓓^{n}(Ω, F), S (TestFunction.toLp 1 (massMeasure T) φ) = T φ) :
     extendL1 T = S := by
@@ -166,26 +183,28 @@ section Continuous
 open TestFunction
 
 omit [CompleteSpace F] in
-/-- The **extension of `T` to compactly supported continuous tests**: for a real-linear map `T` on
-tests of class `C^n` with locally finite mass, the continuous linear map `φ ↦ extendL1 T φ` on the
-compactly supported continuous `F`-valued tests, through the extension `Distribution.extendL1` of
-`T` to `L¹(‖T‖; F)`. It extends `T` (`Distribution.extendContinuous_monoCLM`) and its mass measure
-is `‖T‖` (`Distribution.massMeasure_extendContinuous`). If `T` does not have locally finite mass,
-it is `0`. For finite-dimensional inner product spaces `E` and `F`,
-`TauCeti.Analysis.Distribution.Mass.Polar.Vector` shows that it is `φ ↦ ∫ ⟪η x, φ x⟫ d‖T‖` for the
-polar vector field `η` of `T`. On a finite-dimensional `E` it is the only linear extension of `T`
-with locally finite mass (`Distribution.extendContinuous_unique`). -/
+/-- The *extension of {lean}`T` to compactly supported continuous tests*: for a real-linear map
+{lean}`T` on tests of class $`C^n` with locally finite mass, the continuous linear map
+$`\varphi \mapsto \operatorname{extendL1}(T, \varphi)` on the compactly supported continuous
+{lean}`F`-valued tests, through the extension {name}`Distribution.extendL1` of {lean}`T` to
+$`L^1(\|T\|; F)`. It extends {lean}`T` ({forward}`Distribution.extendContinuous_monoCLM`) and its
+mass measure is $`\|T\|` ({forward}`Distribution.massMeasure_extendContinuous`). If {lean}`T` does
+not have locally finite mass, it is $`0`. For finite-dimensional inner product spaces {lean}`E` and
+{lean}`F`, {module -checked}`TauCeti.Analysis.Distribution.Mass.Polar.Vector` shows that it is
+$`\varphi \mapsto \int \langle \eta(x), \varphi(x) \rangle \, d\|T\|` for the polar vector field
+$`\eta` of {lean}`T`. On a finite-dimensional {lean}`E` it is the only linear extension of {lean}`T`
+with locally finite mass ({forward}`Distribution.extendContinuous_unique`). -/
 def extendContinuous (T : 𝓕) : 𝓓^{0}(Ω, F) →L[ℝ] ℝ :=
   (extendL1 T).comp (TestFunction.toLp 1 (massMeasure T))
 
 omit [CompleteSpace F] in
-/-- Unfolding lemma for `Distribution.extendContinuous`. -/
+/-- Unfolding lemma for {name}`Distribution.extendContinuous`. -/
 theorem extendContinuous_apply (φ : 𝓓^{0}(Ω, F)) :
     extendContinuous T φ = extendL1 T (TestFunction.toLp 1 (massMeasure T) φ) :=
   (rfl)
 
-/-- **The extension extends `T`.** On a test of class `C^n`, the extension of a map `T` of locally
-finite mass is the value of `T`. -/
+/-- *The extension extends {lean}`T`.* On a test of class $`C^n`, the extension of a map {lean}`T`
+of locally finite mass is the value of {lean}`T`. -/
 @[simp]
 theorem extendContinuous_monoCLM (hT : HasLocallyFiniteMass T) (φ : 𝓓^{n}(Ω, F)) :
     extendContinuous T (monoCLM ℝ φ) = T φ := by
@@ -194,21 +213,22 @@ theorem extendContinuous_monoCLM (hT : HasLocallyFiniteMass T) (φ : 𝓓^{n}(Ω
   exact congrArg _ (MemLp.toLp_congr _ _ (.of_eq (funext fun x => by
     simp [coe_monoCLM_of_le zero_le le_rfl])))
 
-/-- **Domination of the extension by the mass measure.** `|extendContinuous T φ| ≤ ∫ ‖φ‖ d‖T‖`. -/
+/-- *Domination of the extension by the mass measure.*
+$`|\operatorname{extendContinuous}(T, \varphi)| \le \int \|\varphi\| \, d\|T\|`. -/
 theorem enorm_extendContinuous_apply_le (φ : 𝓓^{0}(Ω, F)) :
     ‖extendContinuous T φ‖ₑ ≤ ∫⁻ x, ‖φ x‖ₑ ∂massMeasure T := by
   rw [extendContinuous_apply, ← TestFunction.enorm_toLp_one]
   exact eNorm_le_iff_norm_le.2 (norm_extendL1_apply_le _)
 
-/-- The extension of `T` to compactly supported continuous tests has locally finite mass. -/
+/-- The extension of {lean}`T` to compactly supported continuous tests has locally finite mass. -/
 theorem hasLocallyFiniteMass_extendContinuous : HasLocallyFiniteMass (extendContinuous T) :=
   hasLocallyFiniteMass_def.2 fun K hK hKΩ => by
     obtain ⟨C, hC, h⟩ := hasLocallyFiniteMass_def.1
       (TestFunction.hasLocallyFiniteMass_toLp (n := 0) (F := F) 1 (massMeasure T)) K hK hKΩ
     exact ⟨C, hC, fun φ hφ => (norm_extendL1_apply_le _).trans (h φ hφ)⟩
 
-/-- **The mass measure of the extension** of `T` to compactly supported continuous tests is the
-mass measure `‖T‖`. -/
+/-- *The mass measure of the extension* of {lean}`T` to compactly supported continuous tests is the
+mass measure $`\|T\|`. -/
 @[simp]
 theorem massMeasure_extendContinuous : massMeasure (extendContinuous T) = massMeasure T := by
   refine le_antisymm (massMeasure_le_of_enorm_apply_le _ enorm_extendContinuous_apply_le) ?_
@@ -220,16 +240,16 @@ theorem massMeasure_extendContinuous : massMeasure (extendContinuous T) = massMe
   · rw [massMeasure_of_not_hasLocallyFiniteMass hT]
     exact Measure.zero_le _
 
-/-- **The local mass of the extension.** For `T` of locally finite mass and `U` open, the local
-mass of the extension on `U`, a supremum over continuous tests, is the local mass of `T` on `U`, a
-supremum over tests of class `C^n`. -/
+/-- *The local mass of the extension.* For {lean}`T` of locally finite mass and {lean}`U` open, the
+local mass of the extension on {lean}`U`, a supremum over continuous tests, is the local mass of
+{lean}`T` on {lean}`U`, a supremum over tests of class $`C^n`. -/
 theorem localMass_extendContinuous (hT : HasLocallyFiniteMass T) {U : Set E} (hU : IsOpen U) :
     localMass (extendContinuous T) U = localMass T U := by
   rw [← massMeasure_preimage_coe hasLocallyFiniteMass_extendContinuous hU,
     massMeasure_extendContinuous, massMeasure_preimage_coe hT hU]
 
-/-- If `T` does not have locally finite mass, its extension to compactly supported continuous tests
-is `0`. -/
+/-- If {lean}`T` does not have locally finite mass, its extension to compactly supported continuous
+tests is $`0`. -/
 @[simp]
 theorem extendContinuous_of_not_hasLocallyFiniteMass (hT : ¬HasLocallyFiniteMass T) :
     extendContinuous T = 0 := by
@@ -237,10 +257,11 @@ theorem extendContinuous_of_not_hasLocallyFiniteMass (hT : ¬HasLocallyFiniteMas
   have h := enorm_extendContinuous_apply_le (T := T) φ
   simpa [massMeasure_of_not_hasLocallyFiniteMass hT] using h
 
-/-- A test `φ` of class `C^n` is approximated by smooth tests in a compact set of finite local
-mass: there is a compact `K ⊆ Ω` with `localMass T K` finite and compact, measurable preimage in
-`Ω`, and for every `ε > 0` a smooth test `ψ` such that `φ - ψ` is supported in `K` and bounded by
-`ε`, so that `‖T (φ - ψ)‖ₑ ≤ localMass T K * ε`. -/
+/-- A test {lean}`φ` of class $`C^n` is approximated by smooth tests in a compact set of finite
+local mass: there is a compact $`K \subseteq \Omega` with $`\operatorname{localMass}(T, K)` finite
+and compact, measurable preimage in {lean}`Ω`, and for every $`\varepsilon > 0` a smooth test
+$`\psi` such that $`\varphi - \psi` is supported in $`K` and bounded by $`\varepsilon`, so that
+$`\|T(\varphi - \psi)\|_e \le \operatorname{localMass}(T, K) \cdot \varepsilon`. -/
 theorem exists_isCompact_localMass_ne_top_approx [FiniteDimensional ℝ E]
     (hT : HasLocallyFiniteMass T) (φ : 𝓓^{n}(Ω, F)) :
     ∃ K : Set E, localMass T K ≠ ⊤ ∧ IsCompact ((↑) ⁻¹' K : Set Ω) ∧
@@ -261,8 +282,8 @@ theorem exists_isCompact_localMass_ne_top_approx [FiniteDimensional ℝ E]
   rw [← ofReal_norm]
   simpa [coe_monoCLM_of_le le_top le_rfl] using ENNReal.ofReal_le_ofReal (hε' x)
 
-/-- **Smooth tests determine a map of locally finite mass.** A real-linear map on tests of class
-`C^n` with locally finite mass that vanishes on smooth tests vanishes: smooth tests approximate a
+/-- *Smooth tests determine a map of locally finite mass.* A real-linear map on tests of class
+$`C^n` with locally finite mass that vanishes on smooth tests vanishes: smooth tests approximate a
 test uniformly, with supports in a fixed compact set of finite local mass. -/
 theorem apply_eq_zero_of_forall_monoCLM_eq_zero [FiniteDimensional ℝ E]
     (hT : HasLocallyFiniteMass T) (h : ∀ ψ : 𝓓(Ω, F), T (monoCLM ℝ ψ) = 0)
@@ -274,9 +295,9 @@ theorem apply_eq_zero_of_forall_monoCLM_eq_zero [FiniteDimensional ℝ E]
   rw [map_sub, h ψ, sub_zero, mul_comm] at hψ
   rwa [zero_add]
 
-/-- **Uniqueness of the extension.** A real-linear map on compactly supported continuous tests
-with locally finite mass that agrees with `T` on the tests of class `C^n` is the extension
-`Distribution.extendContinuous T`. -/
+/-- *Uniqueness of the extension.* A real-linear map on compactly supported continuous tests
+with locally finite mass that agrees with {lean}`T` on the tests of class $`C^n` is the extension
+{lean}`Distribution.extendContinuous T`. -/
 theorem extendContinuous_unique [FiniteDimensional ℝ E] {L : 𝓓^{0}(Ω, F) →ₗ[ℝ] ℝ}
     (hL : HasLocallyFiniteMass L) (h : ∀ φ : 𝓓^{n}(Ω, F), L (monoCLM ℝ φ) = T φ) :
     L = (extendContinuous T : 𝓓^{0}(Ω, F) →ₗ[ℝ] ℝ) := by
@@ -307,21 +328,25 @@ private theorem hasLocallyFiniteMass_comp_indicatorToLp (hA : MeasurableSet A) :
       (norm_extendL1_apply_le _).trans
         ((TestFunction.norm_indicatorToLp_le hA φ).trans (hCK φ hφK))⟩
 
-/-- The **Borel restriction** `T ⌞ A` of a real-linear map `T` with locally finite mass to a
-measurable set `A ⊆ Ω`: the continuous linear map `φ ↦ extendL1 T (1_A φ)` on test functions,
-where `1_A φ` is integrated against the mass measure `‖T‖`. It has locally finite mass
-(`Distribution.hasLocallyFiniteMass_massRestrict`) and is dominated by `‖T‖` restricted to `A`
-(`Distribution.enorm_massRestrict_apply_le`). -/
+/-- The *Borel restriction* $`T \llcorner A` of a real-linear map {lean}`T` with locally finite mass
+to a measurable set $`A \subseteq \Omega`: the continuous linear map
+$`\varphi \mapsto \operatorname{extendL1}(T, 1_A \varphi)` on test functions, where $`1_A \varphi`
+is integrated against the mass measure $`\|T\|`. It has locally finite mass
+({forward}`Distribution.hasLocallyFiniteMass_massRestrict`) and is dominated by $`\|T\|` restricted
+to {lean}`A` ({forward}`Distribution.enorm_massRestrict_apply_le`). -/
 def massRestrict (T : 𝓕) (hA : MeasurableSet A) : 𝓓^{n}(Ω, F) →L[ℝ] ℝ :=
   ⟨(extendL1 T).toLinearMap ∘ₗ TestFunction.indicatorToLp 1 (massMeasure T) hA,
     (hasLocallyFiniteMass_comp_indicatorToLp hA).continuous⟩
 
-/-- `(T ⌞ A) φ` is the value of `extendL1 T` on the class of `1_A φ` in `L¹(‖T‖; F)`. -/
+/-- $`(T \llcorner A) \varphi` is the value of {lean}`extendL1 T` on the class of $`1_A \varphi` in
+$`L^1(\|T\|; F)`.
+-/
 theorem massRestrict_apply (hA : MeasurableSet A) (φ : 𝓓^{n}(Ω, F)) :
     massRestrict T hA φ = extendL1 T (TestFunction.indicatorToLp 1 (massMeasure T) hA φ) :=
   (rfl)
 
-/-- **Domination of the Borel restriction.** `|(T ⌞ A) φ| ≤ ∫_A ‖φ‖ d‖T‖`. -/
+/-- *Domination of the Borel restriction.*
+$`|(T \llcorner A) \varphi| \le \int_A \|\varphi\| \, d\|T\|`. -/
 theorem enorm_massRestrict_apply_le (hA : MeasurableSet A) (φ : 𝓓^{n}(Ω, F)) :
     ‖massRestrict T hA φ‖ₑ ≤ ∫⁻ x in A, ‖φ x‖ₑ ∂massMeasure T := by
   rw [← TestFunction.enorm_indicatorToLp_one _ hA, massRestrict_apply, eNorm_le_iff_norm_le]
@@ -340,7 +365,7 @@ theorem massRestrict_union (hA : MeasurableSet A) (hB : MeasurableSet B) (hAB : 
   simp only [add_apply, massRestrict_apply, TestFunction.indicatorToLp_union _ _ hA hB hAB,
     LinearMap.add_apply, map_add]
 
-/-- The restriction of `T` to all of `Ω` is `T`. -/
+/-- The restriction of {lean}`T` to all of {lean}`Ω` is {lean}`T`. -/
 @[simp]
 theorem massRestrict_univ_apply (hT : HasLocallyFiniteMass T) (φ : 𝓓^{n}(Ω, F)) :
     massRestrict T MeasurableSet.univ φ = T φ := by
@@ -354,7 +379,7 @@ theorem massRestrict_add_massRestrict_compl_apply (hT : HasLocallyFiniteMass T)
     (massRestrict_union (T := T) hA hA.compl disjoint_compl_right)
   simpa [massRestrict_univ_apply hT] using h.symm
 
-/-- **Mass measure of a Borel restriction.** `‖T ⌞ A‖ ≤ ‖T‖ ⌞ A`. -/
+/-- *Mass measure of a Borel restriction.* $`\|T \llcorner A\| \le \|T\| \llcorner A`. -/
 theorem massMeasure_massRestrict_le (hA : MeasurableSet A) :
     massMeasure (massRestrict T hA) ≤ (massMeasure T).restrict A := by
   by_cases hE : FiniteDimensional ℝ E
@@ -393,8 +418,9 @@ theorem massMeasure_massRestrict (hT : HasLocallyFiniteMass T) (hA : MeasurableS
     _ = μ.restrict A := by rw [Measure.restrict_add, hzero, add_zero]
     _ ≤ μ := Measure.restrict_le_self
 
-/-- **Recognizing a Borel restriction.** If `T = R + R'` for maps `R`, `R'` of locally finite mass
-whose mass measures are `‖T‖ ⌞ A` and `‖T‖ ⌞ Aᶜ`, then `T ⌞ A = R`. -/
+/-- *Recognizing a Borel restriction.* If $`T = R + R'` for maps {lean}`R`, {lean}`R'` of locally
+finite mass whose mass measures are $`\|T\| \llcorner A` and $`\|T\| \llcorner A^c`, then
+$`T \llcorner A = R`. -/
 theorem massRestrict_eq_of_massMeasure_eq {T R R' : 𝓓^{n}(Ω, F) →L[ℝ] ℝ}
     (hR : HasLocallyFiniteMass R) (hR' : HasLocallyFiniteMass R')
     (hsum : T = R + R') (hA : MeasurableSet A)
@@ -429,8 +455,8 @@ theorem massRestrict_eq_of_massMeasure_eq {T R R' : 𝓓^{n}(Ω, F) →L[ℝ] �
     sub_apply, sub_eq_zero] at h
   exact h
 
-/-- **Mass of a Borel restriction.** `M(T ⌞ A) ≤ ‖T‖ A`; in particular a Borel restriction to a
-set of finite `‖T‖`-measure has finite mass. -/
+/-- *Mass of a Borel restriction.* $`M(T \llcorner A) \le \|T\| A`; in particular a Borel
+restriction to a set of finite $`\|T\|`-measure has finite mass. -/
 theorem mass_massRestrict_le (hA : MeasurableSet A) :
     mass (massRestrict T hA) ≤ massMeasure T A := by
   rw [← massMeasure_univ (hasLocallyFiniteMass_massRestrict hA)]
@@ -444,7 +470,7 @@ theorem mass_massRestrict (hT : HasLocallyFiniteMass T) (hA : MeasurableSet A) :
   rw [← massMeasure_univ (hasLocallyFiniteMass_massRestrict hA),
     massMeasure_massRestrict hT hA, Measure.restrict_apply_univ]
 
-/-- A Borel restriction to a `‖T‖`-null set is zero. -/
+/-- A Borel restriction to a $`\|T\|`-null set is zero. -/
 theorem massRestrict_eq_zero (hA : MeasurableSet A) (hA0 : massMeasure T A = 0) :
     massRestrict T hA = 0 := by
   ext φ
@@ -469,7 +495,7 @@ theorem massRestrict_zero (hA : MeasurableSet A) :
   rw [massMeasure_univ (by simpa using hasLocallyFiniteMass_zero)]
   simp [mass_zero]
 
-/-- A Borel restriction vanishes on a test that is `‖T‖`-almost everywhere zero on the
+/-- A Borel restriction vanishes on a test that is $`\|T\|`-almost everywhere zero on the
 restricting set. -/
 theorem massRestrict_apply_eq_zero_of_ae (hA : MeasurableSet A) {φ : 𝓓^{n}(Ω, F)}
     (hφ : ∀ᵐ x ∂massMeasure T, x ∈ A → φ x = 0) : massRestrict T hA φ = 0 := by
@@ -479,7 +505,7 @@ theorem massRestrict_apply_eq_zero_of_ae (hA : MeasurableSet A) {φ : 𝓓^{n}(�
   simpa [h0] using enorm_massRestrict_apply_le (T := T) hA φ
 
 /-- A Borel restriction of a current of locally finite mass agrees with the current on a test
-that is `‖T‖`-almost everywhere zero off the restricting set. -/
+that is $`\|T\|`-almost everywhere zero off the restricting set. -/
 theorem massRestrict_apply_eq_apply_of_ae (hT : HasLocallyFiniteMass T) (hA : MeasurableSet A)
     {φ : 𝓓^{n}(Ω, F)} (hφ : ∀ᵐ x ∂massMeasure T, x ∉ A → φ x = 0) :
     massRestrict T hA φ = T φ := by
@@ -497,10 +523,10 @@ theorem dsupport_massRestrict_subset (hA : MeasurableSet A) :
     exact image_eq_zero_of_notMem_tsupport fun h => hφ h (not_not.1 hy)
   · simp [massMeasure_of_not_hasLocallyFiniteMass hT]
 
-/-- **Smooth multiples converge to the Borel restriction.** If smooth functions `fᵢ` are
-uniformly bounded on `Ω` and converge pointwise on `Ω` to the indicator of a measurable set
-`A ⊆ Ω`, then `T (fᵢ φ) → (T ⌞ A) φ` for every test `φ`, by dominated convergence in
-`L¹(‖T‖; F)`. -/
+/-- *Smooth multiples converge to the Borel restriction.* If smooth functions $`f_i` are uniformly
+bounded on {lean}`Ω` and converge pointwise on {lean}`Ω` to the indicator of a measurable set
+$`A \subseteq \Omega`, then $`T(f_i \varphi) \to (T \llcorner A) \varphi` for every test {lean}`φ`,
+by dominated convergence in $`L^1(\|T\|; F)`. -/
 theorem tendsto_apply_smulLeftCLM_massRestrict (hT : HasLocallyFiniteMass T)
     (hA : MeasurableSet A) {f : ℕ → E → ℝ} (hf : ∀ i, ContDiff ℝ n (f i)) {C : ℝ}
     (hfC : ∀ i, ∀ x ∈ Ω, |f i x| ≤ C)
@@ -544,9 +570,9 @@ theorem tendsto_apply_smulLeftCLM_massRestrict (hT : HasLocallyFiniteMass T)
     simpa [sub_self, eNorm_smul] using h
 
 open scoped symmDiff in
-/-- **Borel restrictions converge with their restricting sets.** If at `‖T‖`-almost every point
-`x`, eventually along `l` the point `x` lies in `Aᵢ` exactly when it lies in `B`, then
-`(T ⌞ Aᵢ) φ → (T ⌞ B) φ` for every test `φ`. -/
+/-- *Borel restrictions converge with their restricting sets.* If at $`\|T\|`-almost every point
+$`x`, eventually along {lean}`l` the point $`x` lies in $`A_i` exactly when it lies in {lean}`B`,
+then $`(T \llcorner A_i) \varphi \to (T \llcorner B) \varphi` for every test {lean}`φ`. -/
 theorem tendsto_massRestrict_apply {ι : Type*} {l : Filter ι} [l.IsCountablyGenerated]
     {A : ι → Set Ω} (hA : ∀ i, MeasurableSet (A i)) (hB : MeasurableSet B)
     (hlim : ∀ᵐ x ∂massMeasure T, ∀ᶠ i in l, (x ∈ A i ↔ x ∈ B)) (φ : 𝓓^{n}(Ω, F)) :

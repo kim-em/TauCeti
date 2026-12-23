@@ -17,88 +17,96 @@ import TauCeti.Analysis.Distribution.TemperedDistribution.FourierMultiplier
 import TauCeti.Analysis.Distribution.TemperedDistribution.Lp
 import TauCeti.Analysis.Distribution.TemperedDistribution.Support
 import TauCeti.Analysis.Fourier.ChangeOfVariables
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bernstein's inequalities
 
-Let `E` be a real inner product space of finite dimension `n`. A tempered distribution `u` is
-*band-limited* to the closed ball of radius `R` when its Fourier transform vanishes outside it,
-`Distribution.IsVanishingOn (𝓕 u) (closedBall 0 R)ᶜ`. **Bernstein's inequalities** say that if
-such a `u` is an `Lᵖ` function `f`, then for `1 ≤ p ≤ q ≤ ∞` every derivative of `f` is an `Lᵠ`
-function, with
+Let $`E` be a real inner product space of finite dimension $`n`. A tempered distribution $`u` is
+_band-limited_ to the closed ball of radius $`R` when its Fourier transform vanishes outside it,
+$`\operatorname{IsVanishingOn}(\mathcal{F} u, \operatorname{closedBall}(0, R)^c)`. *Bernstein's
+inequalities* say that if such a $`u` is an $`L^p` function $`f`, then for
+$`1 \le p \le q \le \infty` every derivative of $`f` is an $`L^q` function, with
 
-`‖∂_{m₁} ⋯ ∂_{mₖ} f‖_q ≤ C ^ (k + 1) R ^ (k + n (1/p - 1/q)) ‖m₁‖ ⋯ ‖mₖ‖ ‖f‖_p`
+$`\|\partial_{m_1} \cdots \partial_{m_k} f\|_q \le C^{k + 1} R^{k + n (1/p - 1/q)} \|m_1\| \cdots \|m_k\| \|f\|_p`
 
-for a constant `C` depending only on `E`, `p` and `q`
-(`TauCeti.exists_iteratedLineDerivOp_eq_and_norm_le_of_isVanishingOn_fourier`). The case `k = 0`
-is the gain of integrability `‖f‖_q ≤ C R ^ (n (1/p - 1/q)) ‖f‖_p` of a band-limited function
-(`TauCeti.exists_eq_and_norm_le_of_isVanishingOn_fourier`), and
-the case `p = q`, `k = 1` says that differentiating costs at most a factor `C R`. In the same
-way the Laplacian costs at most a factor `C R²`, with `C` independent of `p`, so its `k`-th
-iterate costs at most `(C R²)ᵏ`.
+for a constant $`C` depending only on $`E`, $`p` and $`q`
+({forward}`TauCeti.exists_iteratedLineDerivOp_eq_and_norm_le_of_isVanishingOn_fourier`). The case
+$`k = 0` is the gain of integrability $`\|f\|_q \le C R^{n (1/p - 1/q)} \|f\|_p` of a band-limited
+function ({forward}`TauCeti.exists_eq_and_norm_le_of_isVanishingOn_fourier`), and the case $`p = q`,
+$`k = 1` says that differentiating costs at most a factor $`C R`. In the same way the Laplacian
+costs at most a factor $`C R^2`, with $`C` independent of $`p`, so its $`k`-th iterate costs at most
+$`(C R^2)^k`.
 
-If moreover `𝓕 u` vanishes on the ball of radius `R`, so that the spectrum of `f` lies in the
-annulus `R ≤ ‖ξ‖ ≤ B R`, differentiation also loses at most a factor of order `R` in the other
-direction: for an orthonormal basis `b` of `E` there is a constant `C`, depending only on `b` and
-`B`, with
+If moreover $`\mathcal{F} u` vanishes on the ball of radius $`R`, so that the spectrum of $`f` lies
+in the annulus $`R \le \|\xi\| \le B R`, differentiation also loses at most a factor of order $`R`
+in the other direction: for an orthonormal basis $`b` of $`E` there is a constant $`C`, depending
+only on $`b` and $`B`, with
 
-`‖f‖_p ≤ (C / R) ^ k ∑ᵢ ‖∂_{b_{i₀}} ⋯ ∂_{b_{iₖ₋₁}} f‖_p`
+$`\|f\|_p \le (C / R)^k \sum_i \|\partial_{b_{i_0}} \cdots \partial_{b_{i_{k-1}}} f\|_p`
 
-for every `1 ≤ p ≤ ∞`, the sum running over `i : Fin k → ι`
-(`OrthonormalBasis.exists_norm_le_div_pow_mul_sum_norm_of_iteratedLineDerivOp_eq`).
+for every $`1 \le p \le \infty`, the sum running over $`i \colon \operatorname{Fin}(k) \to \iota`
+({forward}`OrthonormalBasis.exists_norm_le_div_pow_mul_sum_norm_of_iteratedLineDerivOp_eq`).
 
 These are the basic estimates for functions whose spectrum lies in a ball or an annulus, such as
 the Littlewood–Paley blocks of a tempered distribution: they convert the frequency localization of
 a block into bounds on its derivatives and on its higher Lebesgue norms, and, on an annulus, bound
-the block by its derivatives. This is what makes a dyadic block of frequency `2 ^ j` behave as if
-differentiation were multiplication by `2 ^ j`.
+the block by its derivatives. This is what makes a dyadic block of frequency $`2^j` behave as if
+differentiation were multiplication by $`2^j`.
 
 ## The argument
 
-Let `χ` be a smooth bump function equal to one on the ball of radius `2`, and `χ_R = χ (R⁻¹ •)`.
-If `𝓕 u` vanishes outside the ball of radius `R`, then `χ_R • 𝓕 u = 𝓕 u`, so `u` is reproduced by
-the Fourier multiplier with symbol `χ_R`
-(`TemperedDistribution.fourierMultiplierCLM_eq_self_of_isVanishingOn`). That multiplier is
-convolution with the Schwartz kernel `𝓕⁻ χ_R`, which maps `Lᵖ` to `Lᵠ` with norm at most
-`‖𝓕⁻ χ_R‖_r`, `1/p + 1/r = 1 + 1/q`, by Young's inequality
-(`TemperedDistribution.exists_fourierMultiplierCLM_toTemperedDistribution_eq`). Similarly `∂_m u` is
-reproduced by the symbol `2πi ⟪ξ, m⟫ χ_R ξ`, whose kernel is `∂_m (𝓕⁻ χ_R)`. Since
-`𝓕⁻ χ_R x = R ^ n 𝓕⁻ χ (R • x)`, the `Lʳ` norm of the first kernel is `R ^ (n (1 - 1/r))` times
-that of `𝓕⁻ χ` (`TauCeti.eLpNorm_fourierInv_comp_inv_smul`), and the `L¹` norm of the second is
-`R` times that of `∂_m 𝓕⁻ χ`, which is at most a fixed multiple of `‖m‖`. Derivatives of a
-band-limited distribution are again band-limited
-(`TemperedDistribution.isVanishingOn_fourier_iteratedLineDerivOp`), so the bounds for one
+Let $`\chi` be a smooth bump function equal to one on the ball of radius $`2`, and
+$`\chi_R = \chi (R^{-1} \cdot)`. If $`\mathcal{F} u` vanishes outside the ball of radius $`R`, then
+$`\chi_R \cdot \mathcal{F} u = \mathcal{F} u`, so $`u` is reproduced by the Fourier multiplier with
+symbol $`\chi_R` ({name}`TemperedDistribution.fourierMultiplierCLM_eq_self_of_isVanishingOn`). That
+multiplier is convolution with the Schwartz kernel $`\mathcal{F}^- \chi_R`, which maps $`L^p` to
+$`L^q` with norm at most $`\|\mathcal{F}^- \chi_R\|_r`, $`1/p + 1/r = 1 + 1/q`, by Young's
+inequality ({name}`TemperedDistribution.exists_fourierMultiplierCLM_toTemperedDistribution_eq`).
+Similarly $`\partial_m u` is reproduced by the symbol $`2\pi i \langle \xi, m \rangle \chi_R(\xi)`,
+whose kernel is $`\partial_m (\mathcal{F}^- \chi_R)`. Since
+$`\mathcal{F}^- \chi_R x = R^n \mathcal{F}^- \chi (R \cdot x)`, the $`L^r` norm of the first kernel
+is $`R^{n (1 - 1/r)}` times that of $`\mathcal{F}^- \chi`
+({name}`TauCeti.eLpNorm_fourierInv_comp_inv_smul`), and the $`L^1` norm of the second is $`R` times
+that of $`\partial_m \mathcal{F}^- \chi`, which is at most a fixed multiple of $`\|m\|`. Derivatives
+of a band-limited distribution are again band-limited
+({name}`TemperedDistribution.isVanishingOn_fourier_iteratedLineDerivOp`), so the bounds for one
 derivative iterate.
 
-For the reverse inequality, where we may assume `B ≥ 1`, let `φ` be a smooth compactly
-supported function equal to one on `1/2 ≤ ‖ξ‖ ≤ 2 B` and to zero near the origin, and
-`φ_R = φ (R⁻¹ •)`. Since `∑ᵢ ⟪ξ, bᵢ⟫² = ‖ξ‖²`, the smooth compactly supported symbols
-`σᵢ ξ = φ_R ξ ⟪ξ, bᵢ⟫ / ‖ξ‖²` satisfy `∑ᵢ 2πi ⟪ξ, bᵢ⟫ σᵢ ξ = 2πi φ_R ξ`, so
-`2πi u = ∑ᵢ T_{σᵢ} (∂_{bᵢ} u)` when the spectrum of `u` lies in the annulus. The kernel of `σᵢ`
-has `L¹` norm `R⁻¹` times that of the corresponding kernel for `R = 1`, and Young's inequality
-gives the bound for one derivative; it iterates since derivatives keep the spectrum in the
-annulus.
+For the reverse inequality, where we may assume $`B \ge 1`, let $`\varphi` be a smooth compactly
+supported function equal to one on $`1/2 \le \|\xi\| \le 2 B` and to zero near the origin, and
+$`\varphi_R = \varphi (R^{-1} \cdot)`. Since $`\sum_i \langle \xi, b_i \rangle^2 = \|\xi\|^2`, the
+smooth compactly supported symbols
+$`\sigma_i(\xi) = \varphi_R(\xi) \langle \xi, b_i \rangle / \|\xi\|^2` satisfy
+$`\sum_i 2\pi i \langle \xi, b_i \rangle \sigma_i(\xi) = 2\pi i \varphi_R(\xi)`, so
+$`2\pi i u = \sum_i T_{\sigma_i}(\partial_{b_i} u)` when the spectrum of $`u` lies in the annulus.
+The kernel of $`\sigma_i` has $`L^1` norm $`R^{-1}` times that of the corresponding kernel for
+$`R = 1`, and Young's inequality gives the bound for one derivative; it iterates since derivatives
+keep the spectrum in the annulus.
 
 ## Main declarations
 
-* `TauCeti.exists_eq_and_norm_le_of_isVanishingOn_fourier`: Bernstein's inequality without
+* {forward}`TauCeti.exists_eq_and_norm_le_of_isVanishingOn_fourier`: Bernstein's inequality without
   derivatives, the gain of integrability of a band-limited function.
-* `TauCeti.exists_iteratedLineDerivOp_eq_and_norm_le_of_isVanishingOn_fourier`: Bernstein's
+* {forward}`TauCeti.exists_iteratedLineDerivOp_eq_and_norm_le_of_isVanishingOn_fourier`: Bernstein's
   inequalities.
-* `TauCeti.exists_lineDerivOp_eq_and_norm_le_of_isVanishingOn_fourier`: Bernstein's inequality
-  for one derivative, with a constant independent of the exponent `p`.
-* `TauCeti.exists_laplacian_eq_and_norm_le_of_isVanishingOn_fourier`,
-  `TauCeti.exists_norm_toLp_iterate_laplacian_le_of_isVanishingOn_fourier`: Bernstein's inequality
-  for the Laplacian, `‖Δ f‖_p ≤ C R² ‖f‖_p`, and for its iterates on band-limited Schwartz
-  functions, `‖Δᵏ φ‖_p ≤ (C R²)ᵏ ‖φ‖_p`, with a constant independent of `p` and `k`.
-* `TauCeti.eq_zero_of_forall_norm_le_norm_toLp_iterate_laplacian_mul_pow_div_factorial`: a
-  quantity bounded by `‖Δᵏ⁺¹ φ‖_p A Bᵏ / k!` for every `k`, with `𝓕 φ` compactly supported,
-  vanishes.
-* `OrthonormalBasis.exists_eq_sum_lineDerivOp_and_norm_le`: on an annulus of radius `R`, a
-  function is a sum of derivatives of functions smaller by a factor of order `R⁻¹`.
-* `OrthonormalBasis.exists_norm_le_div_mul_sum_norm_of_lineDerivOp_eq`,
-  `OrthonormalBasis.exists_norm_le_div_pow_mul_sum_norm_of_iteratedLineDerivOp_eq`: the reverse
-  Bernstein inequality on an annulus, for one derivative and for derivatives of every order.
+* {forward}`TauCeti.exists_lineDerivOp_eq_and_norm_le_of_isVanishingOn_fourier`: Bernstein's
+  inequality for one derivative, with a constant independent of the exponent $`p`.
+* {forward}`TauCeti.exists_laplacian_eq_and_norm_le_of_isVanishingOn_fourier`,
+  {forward}`TauCeti.exists_norm_toLp_iterate_laplacian_le_of_isVanishingOn_fourier`: Bernstein's
+  inequality for the Laplacian, $`\|\Delta f\|_p \le C R^2 \|f\|_p`, and for its iterates on
+  band-limited Schwartz functions, $`\|\Delta^k \varphi\|_p \le (C R^2)^k \|\varphi\|_p`, with a
+  constant independent of $`p` and $`k`.
+* {forward}`TauCeti.eq_zero_of_forall_norm_le_norm_toLp_iterate_laplacian_mul_pow_div_factorial`: a
+  quantity bounded by $`\|\Delta^{k+1} \varphi\|_p A B^k / k!` for every $`k`, with
+  $`\mathcal{F} \varphi` compactly supported, vanishes.
+* {forward}`OrthonormalBasis.exists_eq_sum_lineDerivOp_and_norm_le`: on an annulus of radius $`R`, a
+  function is a sum of derivatives of functions smaller by a factor of order $`R^{-1}`.
+* {forward}`OrthonormalBasis.exists_norm_le_div_mul_sum_norm_of_lineDerivOp_eq`,
+  {forward}`OrthonormalBasis.exists_norm_le_div_pow_mul_sum_norm_of_iteratedLineDerivOp_eq`: the
+  reverse Bernstein inequality on an annulus, for one derivative and for derivatives of every order.
 
 ## References
 
@@ -120,13 +128,13 @@ namespace TauCeti
 
 open TemperedDistribution
 
-/-- The bump function, equal to one on the ball of radius `2`, whose dilations reproduce
+/-- The bump function, equal to one on the ball of radius $`2`, whose dilations reproduce
 band-limited functions. -/
 private def bump : ContDiffBump (0 : E) := ⟨2, 3, two_pos, by norm_num⟩
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- The cutoff at scale `R` equals one outside a closed set disjoint from the closed ball of
-radius `R`. -/
+/-- The cutoff at scale {lean}`R` equals one outside a closed set disjoint from the closed ball of
+radius {lean}`R`. -/
 private theorem tsupport_cutoff_sub_one_subset {R : ℝ} (hR : 0 < R) :
     tsupport (⇑((bump (E := E)).lowPassSchwartz hR.ne') - 1) ⊆ (closedBall 0 R)ᶜ := by
   have hsupp :
@@ -145,10 +153,11 @@ private theorem tsupport_cutoff_sub_one_subset {R : ℝ} (hR : 0 < R) :
 
 variable [CompleteSpace F]
 
-/-- **Bernstein's inequality without derivatives.** For `1 ≤ p ≤ q ≤ ∞` there is a constant `C`,
-depending only on `E`, `p` and `q`, such that an `Lᵖ` function `f` whose Fourier transform vanishes
-outside the closed ball of radius `R > 0` is an `Lᵠ` function `g`, with
-`‖g‖_q ≤ C R ^ (n (1/p - 1/q)) ‖f‖_p`, where `n` is the dimension of `E` and `1/∞ = 0`. -/
+/-- *Bernstein's inequality without derivatives.* For $`1 \le p \le q \le \infty` there is a
+constant $`C`, depending only on {lean}`E`, {lean}`p` and {lean}`q`, such that an $`L^p` function
+$`f` whose Fourier transform vanishes outside the closed ball of radius $`R > 0` is an $`L^q`
+function $`g`, with $`\|g\|_q \le C R^{n (1/p - 1/q)} \|f\|_p`, where $`n` is the dimension of
+{lean}`E` and $`1/\infty = 0`. -/
 theorem exists_eq_and_norm_le_of_isVanishingOn_fourier {p q : ℝ≥0∞} [hp : Fact (1 ≤ p)]
     [Fact (1 ≤ q)] (hpq : p ≤ q) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {R : ℝ}, 0 < R → ∀ f : Lp F p (volume : Measure E),
@@ -176,8 +185,8 @@ theorem exists_eq_and_norm_le_of_isVanishingOn_fourier {p q : ℝ≥0∞} [hp : 
       ENNReal.toReal_mul, ENNReal.toReal_ofReal (by positivity), hrexp] at hgf
     linarith
 
-/-- The symbol `ξ ↦ 2πi ⟪ξ, m⟫ χ (R⁻¹ • ξ)` of `∂_m` composed with the reproducing multiplier
-at scale `R`. -/
+/-- The symbol $`\xi \mapsto 2\pi i \langle \xi, m \rangle \chi(R^{-1} \cdot \xi)` of $`\partial_m`
+composed with the reproducing multiplier at scale {lean}`R`. -/
 private def derivSymbol {R : ℝ} (hR : 0 < R) (m : E) : 𝓢(E, ℂ) :=
   (2 * Real.pi * Complex.I) • SchwartzMap.smulLeftCLM ℂ (inner ℝ · m) (bump.lowPassSchwartz hR.ne')
 
@@ -190,8 +199,9 @@ private theorem coe_derivSymbol {R : ℝ} (hR : 0 < R) (m : E) :
   simp [derivSymbol, SchwartzMap.smulLeftCLM_apply_apply (g := (inner ℝ · m)) (by fun_prop),
     mul_comm]
 
-/-- The kernel of `derivSymbol` has `L¹` norm at most `C R ‖m‖`: it is `R` times the dilation of
-the kernel `∂_m 𝓕⁻ χ` at scale `1`, which is bounded by `‖m‖ ‖D 𝓕⁻ χ‖`. -/
+/-- The kernel of {name}`derivSymbol` has $`L^1` norm at most $`C R \|m\|`: it is {lean}`R` times
+the dilation of the kernel $`\partial_m \mathcal{F}^- \chi` at scale $`1`, which is bounded by
+$`\|m\| \|D \mathcal{F}^- \chi\|`. -/
 private theorem toReal_eLpNorm_fourierInv_derivSymbol_le {R : ℝ} (hR : 0 < R) (m : E) :
     (eLpNorm (𝓕⁻ (derivSymbol hR m : E → ℂ)) 1 volume).toReal ≤
       (eLpNorm (fderiv ℝ (𝓕⁻ ((bump (E := E)).lowPassSchwartz one_ne_zero) : 𝓢(E, ℂ))) 1
@@ -231,10 +241,10 @@ private theorem toReal_eLpNorm_fourierInv_derivSymbol_le {R : ℝ} (hR : 0 < R) 
               rw [ENNReal.toReal_mul, toReal_eNorm]
     _ = (eLpNorm (fderiv ℝ K) 1 volume).toReal * R * ‖m‖ := by ring
 
-/-- **Bernstein's inequality for one derivative.** There is a constant `C`, depending only on
-`E`, with the following property. For `1 ≤ p ≤ ∞`, an `Lᵖ` function `f` whose Fourier transform
-vanishes outside the closed ball of radius `R > 0` has its derivative `∂_m f` in `Lᵖ`, with
-`‖∂_m f‖_p ≤ C R ‖m‖ ‖f‖_p`. -/
+/-- *Bernstein's inequality for one derivative.* There is a constant $`C`, depending only on
+{lean}`E`, with the following property. For $`1 \le p \le \infty`, an $`L^p` function $`f` whose
+Fourier transform vanishes outside the closed ball of radius $`R > 0` has its derivative
+$`\partial_m f` in $`L^p`, with $`\|\partial_m f\|_p \le C R \|m\| \|f\|_p`. -/
 theorem exists_lineDerivOp_eq_and_norm_le_of_isVanishingOn_fourier :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {p : ℝ≥0∞} [Fact (1 ≤ p)] {R : ℝ}, 0 < R →
       ∀ f : Lp F p (volume : Measure E),
@@ -260,10 +270,10 @@ theorem exists_lineDerivOp_eq_and_norm_le_of_isVanishingOn_fourier :
   exact ⟨g, hdist.trans hg, hgf.trans (mul_le_mul_of_nonneg_right
     (toReal_eLpNorm_fourierInv_derivSymbol_le hR m) (norm_nonneg f))⟩
 
-/-- **Bernstein's inequality for the Laplacian.** There is a constant `C`, depending only on `E`,
-with the following property. For `1 ≤ p ≤ ∞`, an `Lᵖ` function `f` whose Fourier transform
-vanishes outside the closed ball of radius `R > 0` has its Laplacian `Δ f` in `Lᵖ`, with
-`‖Δ f‖_p ≤ C R² ‖f‖_p`. -/
+/-- *Bernstein's inequality for the Laplacian.* There is a constant $`C`, depending only on
+{lean}`E`, with the following property. For $`1 \le p \le \infty`, an $`L^p` function $`f` whose
+Fourier transform vanishes outside the closed ball of radius $`R > 0` has its Laplacian $`\Delta f`
+in $`L^p`, with $`\|\Delta f\|_p \le C R^2 \|f\|_p`. -/
 theorem exists_laplacian_eq_and_norm_le_of_isVanishingOn_fourier :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {p : ℝ≥0∞} [Fact (1 ≤ p)] {R : ℝ}, 0 < R →
       ∀ f : Lp F p (volume : Measure E),
@@ -296,10 +306,10 @@ theorem exists_laplacian_eq_and_norm_le_of_isVanishingOn_fourier :
         rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
         ring
 
-/-- **Bernstein's inequality for iterated Laplacians.** There is a constant `C`, depending only on
-`E`, with the following property. For `1 ≤ p ≤ ∞`, a Schwartz function `φ` whose Fourier transform
-vanishes outside the closed ball of radius `R > 0` satisfies `‖Δᵏ φ‖_p ≤ (C R²)ᵏ ‖φ‖_p` for every
-`k`. -/
+/-- *Bernstein's inequality for iterated Laplacians.* There is a constant $`C`, depending only on
+{lean}`E`, with the following property. For $`1 \le p \le \infty`, a Schwartz function $`\varphi`
+whose Fourier transform vanishes outside the closed ball of radius $`R > 0` satisfies
+$`\|\Delta^k \varphi\|_p \le (C R^2)^k \|\varphi\|_p` for every $`k`. -/
 theorem exists_norm_toLp_iterate_laplacian_le_of_isVanishingOn_fourier :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {p : ℝ≥0∞} [Fact (1 ≤ p)] {R : ℝ}, 0 < R → ∀ (k : ℕ) (φ : 𝓢(E, F)),
       IsVanishingOn (𝓕 (φ : 𝓢'(E, F)) : 𝓢'(E, F)) (closedBall 0 R)ᶜ →
@@ -330,11 +340,13 @@ theorem exists_norm_toLp_iterate_laplacian_le_of_isVanishingOn_fourier :
     rw [hΔ, pow_succ (C * R ^ 2) k, mul_assoc]
     gcongr
 
-/-- **Band-limited Schwartz functions with factorially small iterated Laplacian bounds.** If the
-Fourier transform of a Schwartz function `φ` has compact support and, for some `1 ≤ p ≤ ∞` and
-some `A`, `B`, an element `z` of a normed group satisfies `‖z‖ ≤ ‖Δᵏ⁺¹ φ‖_p A Bᵏ / k!` for every
-`k`, then `z = 0`: by Bernstein's inequality the bounds are at most
-`(C R²)ᵏ⁺¹ ‖φ‖_p |A| |B|ᵏ / k!`, which tends to zero. -/
+/-- *Band-limited Schwartz functions with factorially small iterated Laplacian bounds.* If the
+Fourier transform of a Schwartz function {lean}`φ` has compact support and, for some
+$`1 \le p \le \infty` and some {lean}`A`, {lean}`B`, an element {lean}`z` of a normed group
+satisfies $`\|z\| \le \|\Delta^{k+1} \varphi\|_p A B^k / k!` for every $`k`, then $`z = 0`: by
+Bernstein's inequality the bounds are at most $`(C R^2)^{k+1} \|\varphi\|_p |A| |B|^k / k!`, which
+tends to zero.
+-/
 theorem eq_zero_of_forall_norm_le_norm_toLp_iterate_laplacian_mul_pow_div_factorial
     {G : Type*} [NormedAddCommGroup G] {p : ℝ≥0∞} [Fact (1 ≤ p)] {φ : 𝓢(E, F)}
     (hφ : HasCompactSupport ((𝓕 φ : 𝓢(E, F)) : E → F)) {z : G} {A B : ℝ}
@@ -360,8 +372,9 @@ theorem eq_zero_of_forall_norm_le_norm_toLp_iterate_laplacian_mul_pow_div_factor
   rw [mul_zero] at hlim
   exact norm_le_zero_iff.1 (ge_of_tendsto' hlim hle)
 
-/-- **Bernstein's inequality for derivatives at a fixed exponent**, by induction on the number of
-derivatives: `‖∂_{m₁} ⋯ ∂_{mₖ} f‖_p ≤ (C R) ^ k ‖m₁‖ ⋯ ‖mₖ‖ ‖f‖_p`. -/
+/-- *Bernstein's inequality for derivatives at a fixed exponent*, by induction on the number of
+derivatives:
+$`\|\partial_{m_1} \cdots \partial_{m_k} f\|_p \le (C R)^k \|m_1\| \cdots \|m_k\| \|f\|_p`. -/
 private theorem exists_iteratedLineDerivOp_eq_and_norm_le {p : ℝ≥0∞} [Fact (1 ≤ p)] :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {R : ℝ}, 0 < R → ∀ f : Lp F p (volume : Measure E),
       IsVanishingOn (𝓕 (f : 𝓢'(E, F)) : 𝓢'(E, F)) (closedBall 0 R)ᶜ →
@@ -387,14 +400,15 @@ private theorem exists_iteratedLineDerivOp_eq_and_norm_le {p : ℝ≥0∞} [Fact
         simp only [Fin.tail]
         ring
 
-/-- **Bernstein's inequalities.** For `1 ≤ p ≤ q ≤ ∞` there is a constant `C`, depending only on
-`E`, `p` and `q`, with the following property. Let `f ∈ Lᵖ` have Fourier transform vanishing
-outside the closed ball of radius `R > 0`. Then for all directions `m₁, …, mₖ` the derivative
-`∂_{m₁} ⋯ ∂_{mₖ} f` is an `Lᵠ` function `g` with
+/-- *Bernstein's inequalities.* For $`1 \le p \le q \le \infty` there is a constant $`C`, depending
+only on {lean}`E`, {lean}`p` and {lean}`q`, with the following property. Let $`f \in L^p` have
+Fourier transform vanishing outside the closed ball of radius $`R > 0`. Then for all directions
+$`m_1, \ldots, m_k` the derivative $`\partial_{m_1} \cdots \partial_{m_k} f` is an $`L^q` function
+$`g` with
 
-`‖g‖_q ≤ C ^ (k + 1) R ^ (k + n (1/p - 1/q)) ‖m₁‖ ⋯ ‖mₖ‖ ‖f‖_p`,
+$`\|g\|_q \le C^{k + 1} R^{k + n (1/p - 1/q)} \|m_1\| \cdots \|m_k\| \|f\|_p`,
 
-where `n` is the dimension of `E` and `1/∞ = 0`. -/
+where $`n` is the dimension of {lean}`E` and $`1/\infty = 0`. -/
 theorem exists_iteratedLineDerivOp_eq_and_norm_le_of_isVanishingOn_fourier {p q : ℝ≥0∞}
     [Fact (1 ≤ p)] [Fact (1 ≤ q)] (hpq : p ≤ q) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (k : ℕ) (m : Fin k → E) {R : ℝ}, 0 < R →
@@ -428,8 +442,8 @@ theorem exists_iteratedLineDerivOp_eq_and_norm_le_of_isVanishingOn_fourier {p q 
 /-! ### The reverse inequality on annuli -/
 
 /-- A smooth compactly supported annular cutoff, chosen by
-`TauCeti.exists_contDiff_cutoff_annulus`: it equals one where `1/2 ≤ ‖ξ‖ ≤ 2 B` and vanishes on
-the ball of radius `1/4`. -/
+{name}`TauCeti.exists_contDiff_cutoff_annulus`: it equals one where $`1/2 \le \|\xi\| \le 2 B` and
+vanishes on the ball of radius $`1/4`. -/
 private def annularCutoff (B : ℝ) : E → ℝ :=
   (exists_contDiff_cutoff_annulus (E := E) (r := 1 / 2) (by norm_num) (2 * B)).choose
 
@@ -454,8 +468,9 @@ private theorem annularCutoff_eq_one (B : ℝ) {ξ : E} (h₁ : 1 / 2 ≤ ‖ξ�
   (exists_contDiff_cutoff_annulus (E := E) (r := 1 / 2) (by norm_num) (2 * B)).choose_spec.2.2.2.2
     ξ h₁ h₂
 
-/-- The symbol `ξ ↦ φ (R⁻¹ • ξ) ⟪ξ, m⟫ / ‖ξ‖²`, where `φ` is the annular cutoff. Multiplying by
-`⟪ξ, m⟫` and summing over an orthonormal basis gives back `φ (R⁻¹ • ξ)`. -/
+/-- The symbol $`\xi \mapsto \varphi(R^{-1} \cdot \xi) \langle \xi, m \rangle / \|\xi\|^2`, where
+$`\varphi` is the annular cutoff. Multiplying by $`\langle \xi, m \rangle` and summing over an
+orthonormal basis gives back $`\varphi (R^{-1} \cdot \xi)`. -/
 private def annularSymbol (B : ℝ) (R : ℝ) (m ξ : E) : ℂ :=
   ((annularCutoff B (R⁻¹ • ξ) * (inner ℝ ξ m / ‖ξ‖ ^ 2) : ℝ) : ℂ)
 
@@ -492,7 +507,8 @@ private theorem coe_annularSymbolSchwartz (B : ℝ) {R : ℝ} (hR : 0 < R) (m : 
     ⇑(annularSymbolSchwartz B hR m) = annularSymbol B R m :=
   rfl
 
-/-- The kernel of the annular symbol at scale `R` has `L¹` norm `R⁻¹` times that at scale `1`. -/
+/-- The kernel of the annular symbol at scale {lean}`R` has $`L^1` norm $`R^{-1}` times that at
+scale $`1`. -/
 private theorem toReal_eLpNorm_fourierInv_annularSymbol (B : ℝ) {R : ℝ}
     (hR : 0 < R) (m : E) :
     (eLpNorm (𝓕⁻ (annularSymbolSchwartz B hR m : E → ℂ)) 1 volume).toReal =
@@ -517,8 +533,9 @@ private theorem toReal_eLpNorm_fourierInv_annularSymbol (B : ℝ) {R : ℝ}
   simp [abs_of_pos hR]
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- Multiplied by the symbols `⟪ξ, bᵢ⟫` of the derivatives along an orthonormal basis and summed,
-the annular symbols give back the annular cutoff `φ (R⁻¹ • ξ)`, since `∑ᵢ ⟪ξ, bᵢ⟫² = ‖ξ‖²`. -/
+/-- Multiplied by the symbols $`\langle \xi, b_i \rangle` of the derivatives along an orthonormal
+basis and summed, the annular symbols give back the annular cutoff $`\varphi (R^{-1} \cdot \xi)`,
+since $`\sum_i \langle \xi, b_i \rangle^2 = \|\xi\|^2`. -/
 private theorem _root_.OrthonormalBasis.sum_inner_mul_annularSymbol {ι : Type*} [Fintype ι]
     (b : OrthonormalBasis ι ℝ E) (B R : ℝ) (ξ : E) :
     ∑ i, ((inner ℝ ξ (b i) : ℝ) : ℂ) * annularSymbol B R (b i) ξ =
@@ -536,10 +553,10 @@ private theorem _root_.OrthonormalBasis.sum_inner_mul_annularSymbol {ι : Type*}
   exact_mod_cast hreal
 
 omit [CompleteSpace F] in
-/-- **Reproducing formula on an annulus.** If `𝓕 u` vanishes on the ball of radius `R` and outside
-the closed ball of radius `B R`, then `u` is recovered from its derivatives along an orthonormal
-basis: `∑ᵢ T_{σᵢ} (∂_{bᵢ} u) = 2πi u`, where `σᵢ` is the annular symbol at scale `R` in the
-direction `bᵢ`. -/
+/-- *Reproducing formula on an annulus.* If {lean}`𝓕 u` vanishes on the ball of radius {lean}`R` and
+outside the closed ball of radius $`B R`, then {lean}`u` is recovered from its derivatives along an
+orthonormal basis: $`\sum_i T_{\sigma_i}(\partial_{b_i} u) = 2\pi i u`, where $`\sigma_i` is the
+annular symbol at scale {lean}`R` in the direction $`b_i`. -/
 private theorem _root_.OrthonormalBasis.sum_fourierMultiplierCLM_annularSymbol_lineDerivOp
     {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ E) {B : ℝ} (hB : 1 ≤ B) {R : ℝ} (hR : 0 < R)
     {u : 𝓢'(E, F)}
@@ -589,8 +606,8 @@ private theorem _root_.OrthonormalBasis.sum_fourierMultiplierCLM_annularSymbol_l
         simp_rw [b.sum_inner_mul_annularSymbol B R]
         rw [fourierMultiplierCLM_eq_self_of_isVanishingOn hu hφ hts]
 
-/-- The multipliers of the reproducing formula on an annulus, divided by `2πi`, are bounded on
-`Lᵖ` with norm `C / R` at scale `R`, where `C` depends only on `b` and `B`. -/
+/-- The multipliers of the reproducing formula on an annulus, divided by $`2\pi i`, are bounded on
+$`L^p` with norm $`C / R` at scale $`R`, where $`C` depends only on {lean}`b` and {lean}`B`. -/
 private theorem _root_.OrthonormalBasis.exists_smul_fourierMultiplierCLM_annularSymbol_eq
     {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ E) (B : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {p : ℝ≥0∞} [Fact (1 ≤ p)] {R : ℝ}, 0 < R →
@@ -618,15 +635,16 @@ private theorem _root_.OrthonormalBasis.exists_smul_fourierMultiplierCLM_annular
           exact Finset.single_le_sum (fun j _ ↦ hK j) (Finset.mem_univ i)
       _ = (2 * Real.pi)⁻¹ * (∑ j, K j) / R * ‖g‖ := by ring
 
-/-- **Reproducing formula on an annulus.** Let `b` be an orthonormal basis of `E` and `B` a real
-number. There is a constant `C`, depending only on `b` and `B`, with the following property. Let
-`1 ≤ p ≤ ∞` and let `f ∈ Lᵖ` have Fourier transform vanishing on the ball of radius `R > 0` and
-outside the closed ball of radius `B R`. Then `f = ∑ᵢ ∂_{bᵢ} hᵢ` for `Lᵖ` functions `hᵢ` whose
-Fourier transforms vanish on the same set, with `‖hᵢ‖_p ≤ C R⁻¹ ‖f‖_p`.
+/-- *Reproducing formula on an annulus.* Let {lean}`b` be an orthonormal basis of {lean}`E` and
+{lean}`B` a real number. There is a constant $`C`, depending only on {lean}`b` and {lean}`B`, with
+the following property. Let $`1 \le p \le \infty` and let $`f \in L^p` have Fourier transform
+vanishing on the ball of radius $`R > 0` and outside the closed ball of radius $`B R`. Then
+$`f = \sum_i \partial_{b_i} h_i` for $`L^p` functions $`h_i` whose Fourier transforms vanish on the
+same set, with $`\|h_i\|_p \le C R^{-1} \|f\|_p`.
 
 So on an annulus every function is a sum of derivatives of functions smaller by a factor of order
-`R⁻¹`; applied `k` times, this writes `f` as a sum of derivatives of order `k` of functions of
-size `R⁻ᵏ ‖f‖_p`. -/
+$`R^{-1}`; applied $`k` times, this writes $`f` as a sum of derivatives of order $`k` of functions
+of size $`R^{-k} \|f\|_p`. -/
 theorem _root_.OrthonormalBasis.exists_eq_sum_lineDerivOp_and_norm_le {ι : Type*} [Fintype ι]
     (b : OrthonormalBasis ι ℝ E) (B : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {p : ℝ≥0∞} [Fact (1 ≤ p)] {R : ℝ}, 0 < R →
@@ -662,17 +680,19 @@ theorem _root_.OrthonormalBasis.exists_eq_sum_lineDerivOp_and_norm_le {ι : Type
       rw [smul_apply, Distribution.TemperedDistribution.IsVanishingOn.smulLeftCLM hf
         (annularSymbolSchwartz (max B 1) hR (b i)).hasTemperateGrowth ψ hψ, smul_zero]
 
-/-- **The reverse Bernstein inequality for one derivative.** Let `b` be an orthonormal basis of
-`E` and `B` a real number. There is a constant `C`, depending only on `b` and `B`, with the
-following property. Let `1 ≤ p ≤ ∞` and let `f ∈ Lᵖ` have Fourier transform vanishing on the
-ball of radius `R > 0` and outside the closed ball of radius `B R`. If the derivatives `∂_{bᵢ} f`
-are the `Lᵖ` functions `gᵢ`, then
+/-- *The reverse Bernstein inequality for one derivative.* Let {lean}`b` be an orthonormal basis of
+{lean}`E` and {lean}`B` a real number. There is a constant $`C`, depending only on {lean}`b` and
+{lean}`B`, with the following property. Let $`1 \le p \le \infty` and let $`f \in L^p` have Fourier
+transform vanishing on the ball of radius $`R > 0` and outside the closed ball of radius $`B R`. If
+the derivatives $`\partial_{b_i} f` are the $`L^p` functions $`g_i`, then
 
-`‖f‖_p ≤ C R⁻¹ ∑ᵢ ‖gᵢ‖_p`.
+$`\|f\|_p \le C R^{-1} \sum_i \|g_i\|_p`.
 
-So on an annulus differentiation loses at most a factor of order `R`, in both directions:
-Bernstein's inequality `TauCeti.exists_iteratedLineDerivOp_eq_and_norm_le_of_isVanishingOn_fourier`
-bounds `‖∂_{bᵢ} f‖_p` by a constant multiple of `R ‖f‖_p`, and provides the functions `gᵢ`. -/
+So on an annulus differentiation loses at most a factor of order $`R`, in both directions:
+Bernstein's inequality
+{name}`TauCeti.exists_iteratedLineDerivOp_eq_and_norm_le_of_isVanishingOn_fourier` bounds
+$`\|\partial_{b_i} f\|_p` by a constant multiple of $`R \|f\|_p`, and provides the functions $`g_i`.
+-/
 theorem _root_.OrthonormalBasis.exists_norm_le_div_mul_sum_norm_of_lineDerivOp_eq
     {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ E) (B : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {p : ℝ≥0∞} [Fact (1 ≤ p)] {R : ℝ}, 0 < R →
@@ -702,16 +722,19 @@ theorem _root_.OrthonormalBasis.exists_norm_le_div_mul_sum_norm_of_lineDerivOp_e
     _ ≤ ∑ i, C / R * ‖g i‖ := Finset.sum_le_sum fun i _ ↦ hhn i
     _ = C / R * ∑ i, ‖g i‖ := by rw [Finset.mul_sum]
 
-/-- **The reverse Bernstein inequality.** Let `b` be an orthonormal basis of `E` and `B` a real
-number. There is a constant `C`, depending only on `b` and `B`, with the following property. Let
-`1 ≤ p ≤ ∞` and let `f ∈ Lᵖ` have Fourier transform vanishing on the ball of radius `R > 0` and
-outside the closed ball of radius `B R`. If for every `i : Fin k → ι` the derivative
-`∂_{b_{i₀}} ⋯ ∂_{b_{iₖ₋₁}} f` of order `k` is the `Lᵖ` function `gᵢ`, then
+/-- *The reverse Bernstein inequality.* Let {lean}`b` be an orthonormal basis of {lean}`E` and
+{lean}`B` a real number. There is a constant $`C`, depending only on {lean}`b` and {lean}`B`, with
+the following property. Let $`1 \le p \le \infty` and let $`f \in L^p` have Fourier transform
+vanishing on the ball of radius $`R > 0` and outside the closed ball of radius $`B R`. If for every
+$`i \colon \operatorname{Fin}(k) \to \iota` the derivative
+$`\partial_{b_{i_0}} \cdots \partial_{b_{i_{k-1}}} f` of order $`k` is the $`L^p` function $`g_i`,
+then
 
-`‖f‖_p ≤ (C / R) ^ k ∑ᵢ ‖gᵢ‖_p`.
+$`\|f\|_p \le (C / R)^k \sum_i \|g_i\|_p`.
 
-Bernstein's inequality `TauCeti.exists_iteratedLineDerivOp_eq_and_norm_le_of_isVanishingOn_fourier`
-provides the functions `gᵢ`, and bounds each of them by a constant multiple of `R ^ k ‖f‖_p`. -/
+Bernstein's inequality
+{name}`TauCeti.exists_iteratedLineDerivOp_eq_and_norm_le_of_isVanishingOn_fourier` provides the
+functions $`g_i`, and bounds each of them by a constant multiple of $`R^k \|f\|_p`. -/
 theorem _root_.OrthonormalBasis.exists_norm_le_div_pow_mul_sum_norm_of_iteratedLineDerivOp_eq
     {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ E) (B : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {p : ℝ≥0∞} [Fact (1 ≤ p)] (k : ℕ) {R : ℝ}, 0 < R →

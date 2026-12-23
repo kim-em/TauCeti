@@ -11,29 +11,31 @@ import TauCeti.Analysis.Convolution.Young
 import TauCeti.MeasureTheory.Integral.Bochner.WithDensity
 import TauCeti.Probability.Moments.ProductVariance
 import TauCeti.Probability.Moments.Variance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Averages of a product with a bounded factor
 
-Let `γ` be a probability density on an abelian group with an invariant measure, so that
-`f ↦ γ ⋆ f` averages `f` and preserves its integral. For `V ∈ L²` and `U` bounded by `M`, with
-values in a real Hilbert space, the loss of mass of `V² ‖U‖²` when both factors are averaged is
-nonnegative up to a multiple of the loss of mass of `V²` alone, and it controls the oscillation of
-the *bounded* factor `U` at the scale of `γ`, weighted by `(γ ⋆ V)²`. If `ρ` is a second
-probability density with `ρ ≤ C γ`, then
+Let $`\gamma` be a probability density on an abelian group with an invariant measure, so that
+$`f \mapsto \gamma \star f` averages $`f` and preserves its integral. For $`V \in L^2` and $`U`
+bounded by $`M`, with values in a real Hilbert space, the loss of mass of $`V^2 \|U\|^2` when both
+factors are averaged is nonnegative up to a multiple of the loss of mass of $`V^2` alone, and it
+controls the oscillation of the _bounded_ factor $`U` at the scale of $`\gamma`, weighted by
+$`(\gamma \star V)^2`. If $`\rho` is a second probability density with $`\rho \le C \gamma`, then
 
-`∫ (γ ⋆ V)² ‖ρ ⋆ U - γ ⋆ U‖² ≤
-  2 C (∫ V² ‖U‖² - ∫ (γ ⋆ V)² ‖γ ⋆ U‖² + 8 M² (∫ V² - ∫ (γ ⋆ V)²))`
+$`\int (\gamma \star V)^2 \|\rho \star U - \gamma \star U\|^2 \le 2 C \left(\int V^2 \|U\|^2 - \int (\gamma \star V)^2 \|\gamma \star U\|^2 + 8 M^2 \left(\int V^2 - \int (\gamma \star V)^2\right)\right)`
 
-(`MeasureTheory.integral_sq_convolution_mul_norm_convolution_sub_sq_le`). The point of this form is
-that the right-hand side telescopes: along a family of averages `Vₖ = γₖ ⋆ Vₖ₊₁`,
-`Uₖ = γₖ ⋆ Uₖ₊₁`, such as the heat flow at dyadic times, the weighted square sum of the
-oscillations of `Uₖ` over all scales is at most a multiple of `M²` times the supremum of
-`∫ Vₖ²`. This replaces the Carleson embedding theorem in the proof of `L²` bounds for paraproducts
-with a bounded factor.
+({forward}`MeasureTheory.integral_sq_convolution_mul_norm_convolution_sub_sq_le`). The point of this
+form is that the right-hand side telescopes: along a family of averages
+$`V_k = \gamma_k \star V_{k+1}`, $`U_k = \gamma_k \star U_{k+1}`, such as the heat flow at dyadic
+times, the weighted square sum of the oscillations of $`U_k` over all scales is at most a multiple
+of $`M^2` times the supremum of $`\int V_k^2`. This replaces the Carleson embedding theorem in the
+proof of $`L^2` bounds for paraproducts with a bounded factor.
 
-The inequality is that of `MeasureTheory.sq_integral_mul_integral_norm_sub_integral_sq_le` for the
-probability measures `γ(y) dy`, seen from each point `x`, integrated in `x`.
+The inequality is that of {name}`MeasureTheory.sq_integral_mul_integral_norm_sub_integral_sq_le` for
+the probability measures $`\gamma(y) dy`, seen from each point $`x`, integrated in $`x`.
 -/
 
 public section
@@ -48,9 +50,9 @@ variable {G H : Type*} [MeasurableSpace G] [AddCommGroup G] [MeasurableAdd₂ G]
   [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
   {γ ρ V : G → ℝ} {U : G → H} {C M : ℝ}
 
-/-- Jensen's inequality for the average of `U` against `ρ`, followed by `ρ ≤ C γ`: the squared
-distance of this average to a point `a` is at most `C` times the average of `‖U - a‖²` against
-`γ`. -/
+/-- Jensen's inequality for the average of {lean}`U` against {lean}`ρ`, followed by
+$`\rho \le C \gamma`: the squared distance of this average to a point {lean}`a` is at most {lean}`C`
+times the average of $`\|U - a\|^2` against {lean}`γ`. -/
 private theorem norm_integral_smul_sub_sq_le (hγ1 : ∫ y, γ y ∂μ = 1) (hρ : 0 ≤ ρ)
     (hρ1 : ∫ y, ρ y ∂μ = 1) (hργ : ∀ y, ρ y ≤ C * γ y) (hU : AEStronglyMeasurable U μ)
     (hUM : ∀ᵐ y ∂μ, ‖U y‖ ≤ M) (x : G) (a : H) :
@@ -86,8 +88,8 @@ private theorem norm_integral_smul_sub_sq_le (hγ1 : ∫ y, γ y ∂μ = 1) (hρ
   exact mul_le_mul_of_nonneg_right (hργ y) (sq_nonneg _)
 
 /-- The pointwise inequality behind
-`MeasureTheory.integral_sq_convolution_mul_norm_convolution_sub_sq_le`, at a point `x` at which
-`V²` can be averaged against `γ`. -/
+{forward}`MeasureTheory.integral_sq_convolution_mul_norm_convolution_sub_sq_le`, at a point
+{lean}`x` at which $`V^2` can be averaged against {lean}`γ`. -/
 private theorem sq_convolution_mul_norm_convolution_sub_sq_le (hγ : 0 ≤ γ) (hγ1 : ∫ y, γ y ∂μ = 1)
     (hρ : 0 ≤ ρ) (hρ1 : ∫ y, ρ y ∂μ = 1) (hργ : ∀ y, ρ y ≤ C * γ y)
     (hU : AEStronglyMeasurable U μ) (hUM : ∀ᵐ y ∂μ, ‖U y‖ ≤ M)
@@ -128,10 +130,11 @@ private theorem sq_convolution_mul_norm_convolution_sub_sq_le (hγ : 0 ≤ γ) (
     _ ≤ C * _ := mul_le_mul_of_nonneg_left key hC
     _ = _ := by ring
 
-/-- **Averaging a product with a bounded factor.** Let `γ` and `ρ` be probability densities with
-`ρ ≤ C γ`, let `V ∈ L²(μ)` and let `‖U‖ ≤ M` almost everywhere. Then
-`∫ (γ ⋆ V)² ‖ρ ⋆ U - γ ⋆ U‖²` is at most `2 C` times
-`∫ V² ‖U‖² - ∫ (γ ⋆ V)² ‖γ ⋆ U‖² + 8 M² (∫ V² - ∫ (γ ⋆ V)²)`. -/
+/-- *Averaging a product with a bounded factor.* Let {lean}`γ` and {lean}`ρ` be probability
+densities with $`\rho \le C \gamma`, let $`V \in L^2(\mu)` and let $`\|U\| \le M` almost everywhere.
+Then $`\int (\gamma \star V)^2 \|\rho \star U - \gamma \star U\|^2` is at most $`2 C` times
+$`\int V^2 \|U\|^2 - \int (\gamma \star V)^2 \|\gamma \star U\|^2 + 8 M^2 \left(\int V^2 - \int (\gamma \star V)^2\right)`.
+-/
 theorem integral_sq_convolution_mul_norm_convolution_sub_sq_le (hγ : 0 ≤ γ)
     (hγ1 : ∫ y, γ y ∂μ = 1) (hρ : 0 ≤ ρ) (hρ1 : ∫ y, ρ y ∂μ = 1) (hργ : ∀ y, ρ y ≤ C * γ y)
     (hU : AEStronglyMeasurable U μ) (hUM : ∀ᵐ y ∂μ, ‖U y‖ ≤ M) (hV : MemLp V 2 μ) :
