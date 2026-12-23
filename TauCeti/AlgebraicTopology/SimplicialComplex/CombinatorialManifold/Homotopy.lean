@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicTopology.SimplicialComplex.CombinatorialManifold.
 public import TauCeti.AlgebraicTopology.Sphere.Contractible
 import TauCeti.Analysis.Convex.Contractible
 
+set_option doc.verso true
+
 /-!
 # Distinguishing combinatorial balls and spheres
 
@@ -17,14 +19,16 @@ sphere is not. Consequently a complex cannot be both a combinatorial ball and a 
 sphere, even if the two asserted dimensions differ. This makes the ball-versus-sphere choice
 in a manifold's vertex-link condition unambiguous.
 
-The statements use the actual subpolyhedron in an arbitrary ambient weak realization.
-Unused ambient vertices have no effect, and the ambient vertex type need not be finite.
-The topological models are supplied by `IsCombinatorialBall.nonempty_homeomorph_closedBall`
-and `IsCombinatorialSphere.nonempty_homeomorph_sphere`.
+The statements use the actual subpolyhedron in an arbitrary ambient weak realization. Unused ambient
+vertices have no effect, and the ambient vertex type need not be finite. The topological models are
+supplied by
+{name (full := PreAbstractSimplicialComplex.IsCombinatorialBall.nonempty_homeomorph_closedBall)}`IsCombinatorialBall.nonempty_homeomorph_closedBall`
+and
+{name (full := PreAbstractSimplicialComplex.IsCombinatorialSphere.nonempty_homeomorph_sphere)}`IsCombinatorialSphere.nonempty_homeomorph_sphere`.
 
 ## References
 
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Springer
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Springer
   (1972), Chapters 2–3 (combinatorial balls, spheres, and vertex links).
 -/
 

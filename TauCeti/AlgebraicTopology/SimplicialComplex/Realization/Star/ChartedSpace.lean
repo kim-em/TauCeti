@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Star.Basic
 public import Mathlib.Geometry.Manifold.ChartedSpace
 
+set_option doc.verso true
+
 /-!
 # Assembling an atlas of vertex-star charts
 
@@ -23,7 +25,7 @@ subsequent smooth or piecewise-linear compatibility.
 
 ## References
 
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Springer
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Springer
   (1972), Chapters 2–3 (vertex-star atlases).
 -/
 

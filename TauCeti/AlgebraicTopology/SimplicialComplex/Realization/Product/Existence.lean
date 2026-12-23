@@ -9,6 +9,8 @@ public import TauCeti.Data.Finsupp.OrderedCoupling.Existence
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Product
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Map
 
+set_option doc.verso true
+
 /-!
 # Lifting points to an ordered simplicial product
 
@@ -23,7 +25,7 @@ finite support.
 
 ## References
 
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Chapter 2
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Chapter 2
   (triangulating products of polyhedra).
 -/
 

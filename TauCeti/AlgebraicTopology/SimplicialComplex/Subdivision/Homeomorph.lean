@@ -9,6 +9,9 @@ public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Map
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Subdivision.Injective
 
 import Mathlib.Data.Fin.Tuple.Sort
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The realization homeomorphism for barycentric subdivision
@@ -25,21 +28,21 @@ These formulas are continuous and agree on chamber intersections because the for
 injective. Sorting the coordinates only establishes that the chambers cover the simplex; the
 chosen order need not vary continuously with the point.
 
-The construction follows Rourke--Sanderson, *Introduction to Piecewise-Linear Topology*, Chapter 2,
+The construction follows Rourke--Sanderson, _Introduction to Piecewise-Linear Topology_, Chapter 2,
 "Derived Subdivisions".
 
 ## Main definitions
 
-* `AbstractSimplicialComplex.barycentricSubdivisionRealizationHomeomorph`: the canonical
+* {forward}`AbstractSimplicialComplex.barycentricSubdivisionRealizationHomeomorph`: the canonical
   homeomorphism from the realization of the barycentric subdivision to the original realization.
-* `AbstractSimplicialComplex.orderedBarycentricSubdivisionRealizationHomeomorph`: the same
+* {forward}`AbstractSimplicialComplex.orderedBarycentricSubdivisionRealizationHomeomorph`: the same
   homeomorphism on the barycentric subdivision with its vertices ordered by a linear extension of
-  inclusion (`AbstractSimplicialComplex.orderedBarycentricSubdivision`). It sends the vertex
+  inclusion ({name}`AbstractSimplicialComplex.orderedBarycentricSubdivision`). It sends the vertex
   standing for a face to the barycenter of that face and is affine on each simplex
-  (`AbstractSimplicialComplex.orderedBarycentricSubdivisionRealizationHomeomorph_apply`).
-* `AbstractSimplicialComplex.orderedBarycentricSubdivisionRelabel`: the simplicial isomorphism
-  from the ordered barycentric subdivision to the barycentric subdivision, sending a vertex to the
-  face of `K` it stands for.
+  ({forward}`AbstractSimplicialComplex.orderedBarycentricSubdivisionRealizationHomeomorph_apply`).
+* {forward}`AbstractSimplicialComplex.orderedBarycentricSubdivisionRelabel`: the simplicial
+  isomorphism from the ordered barycentric subdivision to the barycentric subdivision, sending a
+  vertex to the face of $`K` it stands for.
 -/
 
 public section
@@ -57,7 +60,7 @@ attribute [local instance] Classical.decEq
 private abbrev VertexOrder {K : AbstractSimplicialComplex ι} (σ : Face K) :=
   BarycentricSubdivision.VertexOrder σ
 
-/-- The closed chamber in which the coordinates occur in decreasing order along `e`. -/
+/-- The closed chamber in which the coordinates occur in decreasing order along {lean}`e`. -/
 private def orderChamber {K : AbstractSimplicialComplex ι} (σ : Face K)
     (e : VertexOrder σ) : Set (StandardSimplex σ.val) :=
   {x | Antitone fun i => x.val (e i).val}
@@ -208,8 +211,8 @@ private theorem continuous_inverse_barycentricSubdivisionRealizationMap
   exact (locallyFinite_of_finite (orderChamber σ)).continuousOn_iUnion
     (isClosed_orderChamber σ) hpiece
 
-/-- The canonical homeomorphism from the realization of the barycentric subdivision of `K` to
-the realization of `K`. It sends every face-vertex to the barycenter of that face. -/
+/-- The canonical homeomorphism from the realization of the barycentric subdivision of {lean}`K` to
+the realization of {lean}`K`. It sends every face-vertex to the barycenter of that face. -/
 noncomputable def barycentricSubdivisionRealizationHomeomorph
     (K : AbstractSimplicialComplex ι) :
     Realization (TauCeti.PreAbstractSimplicialComplex.barycentricSubdivision
@@ -238,7 +241,7 @@ namespace AbstractSimplicialComplex
 variable {α : Type*} [LinearOrder α] (K : AbstractSimplicialComplex α)
 
 /-- The ordered barycentric subdivision has the same faces as the barycentric subdivision: the
-simplicial isomorphism sending a vertex to the face of `K` it stands for. -/
+simplicial isomorphism sending a vertex to the face of {lean}`K` it stands for. -/
 def orderedBarycentricSubdivisionRelabel :
     PreAbstractSimplicialComplex.SimplicialMap
       (orderedBarycentricSubdivision K).toPreAbstractSimplicialComplex
@@ -253,15 +256,15 @@ def orderedBarycentricSubdivisionRelabel :
     rintro _ ⟨p, hp, rfl⟩ _ ⟨q, hq, rfl⟩
     simpa only [subdivisionFace_def] using hs.2 p hp q hq
 
-/-- The relabelling simplicial isomorphism sends a vertex to the face of `K` it stands for. -/
+/-- The relabelling simplicial isomorphism sends a vertex to the face of {lean}`K` it stands for. -/
 @[simp]
 theorem orderedBarycentricSubdivisionRelabel_apply
     (p : LinearExtension (TauCeti.SetLike.Face K.toPreAbstractSimplicialComplex)) :
     orderedBarycentricSubdivisionRelabel K p = ofSubdivisionVertex K p :=
   (rfl)
 
-/-- The inverse of `orderedBarycentricSubdivisionRelabel`: a face of `K`, as a vertex of the
-ordered barycentric subdivision. -/
+/-- The inverse of {name}`orderedBarycentricSubdivisionRelabel`: a face of {lean}`K`, as a vertex of
+the ordered barycentric subdivision. -/
 private def orderedBarycentricSubdivisionRelabelInv :
     PreAbstractSimplicialComplex.SimplicialMap
       (TauCeti.PreAbstractSimplicialComplex.barycentricSubdivision
@@ -277,13 +280,12 @@ private def orderedBarycentricSubdivisionRelabelInv :
     simpa only [subdivisionFace_toLinearExtension] using hs.2 σ hσ τ hτ
 
 open Classical in
-/-- The canonical homeomorphism `|sd K| ≃ₜ |K|`, on the barycentric subdivision with its vertices
-ordered by a linear extension of inclusion
-(`AbstractSimplicialComplex.orderedBarycentricSubdivision`).
-The two subdivisions have the same faces and differ only in the order of their vertices, so their
-realizations are identified, and this is followed by
-`AbstractSimplicialComplex.barycentricSubdivisionRealizationHomeomorph`, which sends the vertex
-standing for a face to the barycenter of that face. -/
+/-- The canonical homeomorphism $`|\operatorname{sd}(K)| \simeq_{t} |K|`, on the barycentric
+subdivision with its vertices ordered by a linear extension of inclusion
+({name}`AbstractSimplicialComplex.orderedBarycentricSubdivision`). The two subdivisions have the
+same faces and differ only in the order of their vertices, so their realizations are identified, and
+this is followed by {name}`AbstractSimplicialComplex.barycentricSubdivisionRealizationHomeomorph`,
+which sends the vertex standing for a face to the barycenter of that face. -/
 def orderedBarycentricSubdivisionRealizationHomeomorph :
     Realization (orderedBarycentricSubdivision K) ≃ₜ Realization K :=
   ((orderedBarycentricSubdivisionRelabel K).realizationHomeomorph
@@ -298,9 +300,9 @@ def orderedBarycentricSubdivisionRealizationHomeomorph :
       exact ofSubdivisionVertex_toLinearExtension K τ)).trans
     (barycentricSubdivisionRealizationHomeomorph K)
 
-/-- The coordinates of the image of a point `x` of `|sd K|` under the canonical homeomorphism
-`|sd K| ≃ₜ |K|`: the combination, with the weights of `x`, of the barycenters of the faces of `K`
-carrying positive weight in `x`. -/
+/-- The coordinates of the image of a point {lean}`x` of $`|\operatorname{sd}(K)|` under the
+canonical homeomorphism $`|\operatorname{sd}(K)| \simeq_{t} |K|`: the combination, with the weights
+of {lean}`x`, of the barycenters of the faces of {lean}`K` carrying positive weight in {lean}`x`. -/
 theorem orderedBarycentricSubdivisionRealizationHomeomorph_apply
     (x : Realization (orderedBarycentricSubdivision K)) :
     (orderedBarycentricSubdivisionRealizationHomeomorph K x : α →₀ ℝ) =
@@ -314,8 +316,8 @@ theorem orderedBarycentricSubdivisionRealizationHomeomorph_apply
   rw [Finsupp.linearCombination_mapDomain, Finsupp.linearCombination_apply, Finsupp.sum]
   simp only [Function.comp_apply, orderedBarycentricSubdivisionRelabel_apply]
 
-/-- The canonical homeomorphism `|sd K| ≃ₜ |K|` sends the vertex of `sd K` standing for a face of
-`K` to the barycenter of that face. -/
+/-- The canonical homeomorphism $`|\operatorname{sd}(K)| \simeq_{t} |K|` sends the vertex of
+$`\operatorname{sd}(K)` standing for a face of {lean}`K` to the barycenter of that face. -/
 @[simp]
 theorem orderedBarycentricSubdivisionRealizationHomeomorph_vertex
     (p : LinearExtension (TauCeti.SetLike.Face K.toPreAbstractSimplicialComplex)) :
@@ -325,8 +327,9 @@ theorem orderedBarycentricSubdivisionRealizationHomeomorph_vertex
   classical
   simp [orderedBarycentricSubdivisionRealizationHomeomorph_apply, vertex_val]
 
-/-- The inverse of the canonical homeomorphism `|sd K| ≃ₜ |K|` sends the barycenter of a face of
-`K` to the vertex of `sd K` standing for that face. -/
+/-- The inverse of the canonical homeomorphism $`|\operatorname{sd}(K)| \simeq_{t} |K|` sends the
+barycenter of a face of {lean}`K` to the vertex of $`\operatorname{sd}(K)` standing for that face.
+-/
 theorem orderedBarycentricSubdivisionRealizationHomeomorph_symm_apply_eq_vertex
     {y : Realization K} {σ : TauCeti.SetLike.Face K.toPreAbstractSimplicialComplex}
     (hy : (y : α →₀ ℝ) = faceBarycenter K σ) :
@@ -336,8 +339,9 @@ theorem orderedBarycentricSubdivisionRealizationHomeomorph_symm_apply_eq_vertex
   exact Subtype.ext (by simp only [orderedBarycentricSubdivisionRealizationHomeomorph_vertex,
     ofSubdivisionVertex_toLinearExtension, hy])
 
-/-- A vertex `v` of `K` carries positive weight in the image in `|K|` of a point `x` of `|sd K|`
-exactly when it lies in one of the faces of `K` carrying positive weight in `x`. -/
+/-- A vertex {lean}`v` of {lean}`K` carries positive weight in the image in $`|K|` of a point
+{lean}`x` of $`|\operatorname{sd}(K)|` exactly when it lies in one of the faces of {lean}`K`
+carrying positive weight in {lean}`x`. -/
 theorem mem_support_orderedBarycentricSubdivisionRealizationHomeomorph
     (x : Realization (orderedBarycentricSubdivision K)) {v : α} :
     v ∈ (orderedBarycentricSubdivisionRealizationHomeomorph K x : α →₀ ℝ).support ↔

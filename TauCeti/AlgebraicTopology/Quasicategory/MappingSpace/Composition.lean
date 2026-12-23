@@ -10,71 +10,87 @@ public import TauCeti.AlgebraicTopology.SimplicialSet.TrivialFibration
 public import TauCeti.CategoryTheory.Monoidal.Closed.Swap
 public import Mathlib.AlgebraicTopology.SimplicialSet.AnodyneExtensions.Inner.PushoutProduct
 public import Mathlib.AlgebraicTopology.SimplicialSet.HornColimits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composition of mapping spaces
 
-For vertices `x`, `y` and `z` of a simplicial set `X`, the *triangle space*
-`SSet.triangleSpace X x y z` is the simplicial set of `2`-simplices of `X` with vertices `x`, `y`
-and `z`: the subcomplex of `Fun(Δ[2], X)` of the families of `2`-simplices whose edge `0 ⟶ 1`
-lies in the mapping space `Hom_X(x, y)` and whose edge `1 ⟶ 2` lies in `Hom_X(y, z)`. Restricting
-to the three edges gives maps to `Hom_X(x, y)`, `Hom_X(y, z)` and `Hom_X(x, z)`, and the first two
-together form the restriction to the spine,
-`SSet.triangleSpace.spine x y z : Hom_X(x, y, z) ⟶ Hom_X(x, y) ⊗ Hom_X(y, z)`.
+For vertices $`x`, $`y` and $`z` of a simplicial set $`X`, the _triangle space_
+{forward_lean}`SSet.triangleSpace X x y z` is the simplicial set of $`2`-simplices of $`X` with
+vertices $`x`, $`y` and $`z`: the subcomplex of $`\operatorname{Fun}(\Delta[2], X)` of the families
+of $`2`-simplices whose edge $`0 \longrightarrow 1` lies in the mapping space
+$`\operatorname{Hom}_X(x, y)` and whose edge $`1 \longrightarrow 2` lies in
+$`\operatorname{Hom}_X(y, z)`. Restricting to the three edges gives maps to
+$`\operatorname{Hom}_X(x, y)`, $`\operatorname{Hom}_X(y, z)` and $`\operatorname{Hom}_X(x, z)`, and
+the first two together form the restriction to the spine,
+{forward_lean}`SSet.triangleSpace.spine (X := X) x y z`, a map
+$`\operatorname{Hom}_X(x, y, z) \longrightarrow \operatorname{Hom}_X(x, y) \otimes \operatorname{Hom}_X(y, z)`.
 
-When `X` is a quasicategory, the restriction to the spine is a trivial fibration
-(`SSet.triangleSpace.rlp_monomorphisms_spine`). A family of spines parametrized by `B`, with a
-filling given over a simplicial subset of `B`, is a horn `Λ[2, 1]` of the functor quasicategory
-`Fun(B, X)` over a triangle of `Fun(A, X)`, through the exchange of exponent and source
-`CategoryTheory.MonoidalClosed.ihomSwapEquiv`; it is filled because restriction
-`Fun(B, X) ⟶ Fun(A, X)` along a monomorphism is an inner fibration. A section of the spine
-followed by the long edge is the **composition of mapping spaces**
-`SSet.mappingSpace.comp x y z : Hom_X(x, y) ⊗ Hom_X(y, z) ⟶ Hom_X(x, z)`. It is unique up to
-homotopy, it sends two edges to a composite of them, and it is unital and associative up to
-homotopy. Associativity comes from filling horns `Λ[3, 2]` in `Fun(Z, X)`, which is again a
-parametrized statement about `X` (`SSet.triangleSpace.exists_triangle_of_horn₃₂`).
+When $`X` is a quasicategory, the restriction to the spine is a trivial fibration
+({forward}`SSet.triangleSpace.rlp_monomorphisms_spine`). A family of spines parametrized by $`B`,
+with a filling given over a simplicial subset of $`B`, is a horn $`\Lambda[2, 1]` of the functor
+quasicategory $`\operatorname{Fun}(B, X)` over a triangle of $`\operatorname{Fun}(A, X)`, through
+the exchange of exponent and source {name}`CategoryTheory.MonoidalClosed.ihomSwapEquiv`; it is
+filled because restriction $`\operatorname{Fun}(B, X) \longrightarrow \operatorname{Fun}(A, X)`
+along a monomorphism is an inner fibration. A section of the spine followed by the long edge is the
+*composition of mapping spaces* {forward}`SSet.mappingSpace.comp` of $`x`, $`y`, $`z`, a map
+$`\operatorname{Hom}_X(x, y) \otimes \operatorname{Hom}_X(y, z) \longrightarrow \operatorname{Hom}_X(x, z)`.
+It is unique up to homotopy, it sends two edges to a composite of them, and it is unital and
+associative up to homotopy. Associativity comes from filling horns $`\Lambda[3, 2]` in
+$`\operatorname{Fun}(Z, X)`, which is again a parametrized statement about $`X`
+({forward}`SSet.triangleSpace.exists_triangle_of_horn₃₂`).
 
 ## Main definitions
 
-* `SSet.triangleSpace X x y z`: the triangles of `X` with vertices `x`, `y` and `z`.
-* `SSet.triangleSpace.edge₀₁`, `SSet.triangleSpace.edge₁₂`, `SSet.triangleSpace.edge₀₂`: the
-  restrictions to the three edges, and `SSet.triangleSpace.spine` the restriction to the spine.
-* `SSet.mappingSpace.comp x y z`: for a quasicategory, the composition of mapping spaces.
+* {forward_lean}`SSet.triangleSpace X x y z`: the triangles of $`X` with vertices $`x`, $`y` and
+  $`z`.
+* {forward}`SSet.triangleSpace.edge₀₁`, {forward}`SSet.triangleSpace.edge₁₂`,
+  {forward}`SSet.triangleSpace.edge₀₂`: the restrictions to the three edges, and
+  {forward}`SSet.triangleSpace.spine` the restriction to the spine.
+* {forward}`SSet.mappingSpace.comp` of $`x`, $`y`, $`z`: for a quasicategory, the composition of
+  mapping spaces.
 
 ## Main results
 
-* `SSet.triangleSpace.rlp_monomorphisms_spine`: for a quasicategory, the restriction to the spine
-  is a trivial fibration.
-* `SSet.triangleSpace.exists_homotopy_edge₀₂`: two families of triangles with the same spines have
-  homotopic long edges.
-* `SSet.mappingSpace.exists_homotopy_comp`: every section of the spine followed by the long edge
-  is homotopic to the composition.
-* `SSet.mappingSpace.comp_compStruct`: the composition sends two edges to a composite of them.
-* `SSet.mappingSpace.exists_homotopy_id_comp`, `SSet.mappingSpace.exists_homotopy_comp_id`: the
-  composition is unital up to homotopy.
-* `SSet.mappingSpace.exists_homotopy_comp_assoc`: the composition is associative up to homotopy.
+* {forward}`SSet.triangleSpace.rlp_monomorphisms_spine`: for a quasicategory, the restriction to the
+  spine is a trivial fibration.
+* {forward}`SSet.triangleSpace.exists_homotopy_edge₀₂`: two families of triangles with the same
+  spines have homotopic long edges.
+* {forward}`SSet.mappingSpace.exists_homotopy_comp`: every section of the spine followed by the long
+  edge is homotopic to the composition.
+* {forward}`SSet.mappingSpace.comp_compStruct`: the composition sends two edges to a composite of
+  them.
+* {forward}`SSet.mappingSpace.exists_homotopy_id_comp`,
+  {forward}`SSet.mappingSpace.exists_homotopy_comp_id`: the composition is unital up to homotopy.
+* {forward}`SSet.mappingSpace.exists_homotopy_comp_assoc`: the composition is associative up to
+  homotopy.
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, Corollary 2.3.2.5 (restriction to the spine of `Δ[2]` is a
-  trivial fibration when `X` is a quasicategory; only this implication is formalized here).
-* J. Lurie, *Kerodon*, §4.6.9 (composition of morphisms).
+* J. Lurie, _Higher Topos Theory_, Corollary 2.3.2.5 (restriction to the spine of $`\Delta[2]` is a
+  trivial fibration when $`X` is a quasicategory; only this implication is formalized here).
+* J. Lurie, _Kerodon_, §4.6.9 (composition of morphisms).
 
 The construction follows the existing postcomposition of right mapping spaces in
-`TauCeti.AlgebraicTopology.Quasicategory.Postcomposition`: `SSet.mappingSpace.comp` is built
-like `SSet.rightMappingSpace.postcomp`, as a chosen section of a trivial fibration followed by
-an edge restriction, and its independence of the section (`SSet.mappingSpace.exists_homotopy_comp`)
-is proved like `SSet.rightMappingSpace.exists_homotopy_postcomp`, by applying
-`SSet.exists_homotopy_of_rlp_monomorphisms` to the trivial fibration
-(`SSet.triangleSpace.exists_homotopy_edge₀₂`).
+{module -checked}`TauCeti.AlgebraicTopology.Quasicategory.Postcomposition`:
+{forward}`SSet.mappingSpace.comp` is built like
+{name (scope := "TauCeti.AlgebraicTopology.Quasicategory.Postcomposition")}`SSet.rightMappingSpace.postcomp`,
+as a chosen section of a trivial fibration followed by an edge restriction, and its independence of
+the section ({forward}`SSet.mappingSpace.exists_homotopy_comp`) is proved like
+{name (scope := "TauCeti.AlgebraicTopology.Quasicategory.Postcomposition")}`SSet.rightMappingSpace.exists_homotopy_postcomp`,
+by applying {name}`SSet.exists_homotopy_of_rlp_monomorphisms` to the trivial fibration
+({forward}`SSet.triangleSpace.exists_homotopy_edge₀₂`).
 
-The functor-quasicategory input to the spine lifting and to associativity is Jack McKoen and
-Joël Riou's Mathlib formalization of inner anodyne pushout-products
-(`Mathlib.AlgebraicTopology.SimplicialSet.AnodyneExtensions.Inner.PushoutProduct`, after
-J. McKoen, *A Formalization of Functor Quasi-Categories in Lean 4*): its lemma
-`SSet.innerFibration_pullbackObjObjπ` and the two instances derived from it used here, that
-`(MonoidalClosed.pre i).app X` is an inner fibration for a monomorphism `i` and that
-`(ihom A).obj X` is a quasicategory when `X` is.
+The functor-quasicategory input to the spine lifting and to associativity is Jack McKoen and Joël
+Riou's Mathlib formalization of inner anodyne pushout-products
+({module}`Mathlib.AlgebraicTopology.SimplicialSet.AnodyneExtensions.Inner.PushoutProduct`, after J.
+McKoen, _A Formalization of Functor Quasi-Categories in Lean 4_): its lemma
+{name}`SSet.innerFibration_pullbackObjObjπ` and the two instances derived from it used here, that
+the component at $`X` of {name}`CategoryTheory.MonoidalClosed.pre` applied to $`i` is an inner
+fibration for a monomorphism $`i` and that the internal hom {name}`CategoryTheory.ihom` from $`A`
+applied to $`X` is a quasicategory when $`X` is.
 -/
 
 public section
@@ -88,20 +104,24 @@ namespace SSet
 
 variable (X : SSet.{u})
 
-/-- The *triangle space* `Hom_X(x, y, z)` of vertices `x`, `y` and `z` of a simplicial set `X`:
-the subcomplex of `Fun(Δ[2], X)` of the `2`-simplices whose edge `0 ⟶ 1` lies in the mapping space
-`Hom_X(x, y)` and whose edge `1 ⟶ 2` lies in `Hom_X(y, z)`. Its `n`-simplices are the maps
-`Δ[2] ⊗ Δ[n] ⟶ X` which are constant at `x`, `y` and `z` on the three vertices of `Δ[2]`, and its
-long edge `0 ⟶ 2` lies in `Hom_X(x, z)` (`SSet.range_comp_pre_δ_one_le_mappingSpace`). -/
+/-- The _triangle space_ $`\operatorname{Hom}_X(x, y, z)` of vertices {lean}`x`, {lean}`y` and
+{lean}`z` of a simplicial set {lean}`X`: the subcomplex of $`\operatorname{Fun}(\Delta[2], X)` of
+the $`2`-simplices whose edge $`0 \longrightarrow 1` lies in the mapping space
+$`\operatorname{Hom}_X(x, y)` and whose edge $`1 \longrightarrow 2` lies in
+$`\operatorname{Hom}_X(y, z)`. Its $`n`-simplices are the maps
+$`\Delta[2] \otimes \Delta[n] \longrightarrow X` which are constant at {lean}`x`, {lean}`y` and
+{lean}`z` on the three vertices of $`\Delta[2]`, and its long edge $`0 \longrightarrow 2` lies in
+$`\operatorname{Hom}_X(x, z)` ({forward}`SSet.range_comp_pre_δ_one_le_mappingSpace`). -/
 noncomputable def triangleSpace (x y z : X _⦋0⦌) : ((ihom Δ[2]).obj X).Subcomplex :=
   (X.mappingSpace x y).preimage ((pre (stdSimplex.δ 2)).app X) ⊓
     (X.mappingSpace y z).preimage ((pre (stdSimplex.δ 0)).app X)
 
 variable {X} {x y z : X _⦋0⦌}
 
-/-- **The universal property of `Hom_X(x, y, z)`**: a family `g` of `2`-simplices of `X` lies in
-the triangle space exactly when its edges `0 ⟶ 1` lie in `Hom_X(x, y)` and its edges `1 ⟶ 2` lie in
-`Hom_X(y, z)`. -/
+/-- *The universal property of $`\operatorname{Hom}_X(x, y, z)`*: a family {lean}`g` of
+$`2`-simplices of {lean}`X` lies in the triangle space exactly when its edges $`0 \longrightarrow 1`
+lie in $`\operatorname{Hom}_X(x, y)` and its edges $`1 \longrightarrow 2` lie in
+$`\operatorname{Hom}_X(y, z)`. -/
 lemma range_le_triangleSpace_iff {Z : SSet.{u}} (g : Z ⟶ (ihom Δ[2]).obj X) :
     Subcomplex.range g ≤ X.triangleSpace x y z ↔
       Subcomplex.range (g ≫ (pre (stdSimplex.δ 2)).app X) ≤ X.mappingSpace x y ∧
@@ -109,16 +129,18 @@ lemma range_le_triangleSpace_iff {Z : SSet.{u}} (g : Z ⟶ (ihom Δ[2]).obj X) :
   rw [triangleSpace, le_inf_iff, Subcomplex.range_comp, Subcomplex.range_comp,
     Subcomplex.image_le_iff, Subcomplex.image_le_iff]
 
-/-- An `n`-simplex of `Fun(Δ[2], X)` lies in `Hom_X(x, y, z)` exactly when its edge `0 ⟶ 1` lies
-in `Hom_X(x, y)` and its edge `1 ⟶ 2` lies in `Hom_X(y, z)`. -/
+/-- An {lean}`n`-simplex of $`\operatorname{Fun}(\Delta[2], X)` lies in
+$`\operatorname{Hom}_X(x, y, z)` exactly when its edge $`0 \longrightarrow 1` lies in
+$`\operatorname{Hom}_X(x, y)` and its edge $`1 \longrightarrow 2` lies in
+$`\operatorname{Hom}_X(y, z)`. -/
 lemma mem_triangleSpace_iff {n : ℕ} (σ : ((ihom Δ[2]).obj X) _⦋n⦌) :
     σ ∈ (X.triangleSpace x y z).obj _ ↔
       ((pre (stdSimplex.δ 2)).app X).app _ σ ∈ (X.mappingSpace x y).obj _ ∧
         ((pre (stdSimplex.δ 0)).app X).app _ σ ∈ (X.mappingSpace y z).obj _ :=
   Iff.rfl
 
-/-- The long edges `0 ⟶ 2` of a family of triangles with vertices `x`, `y` and `z` lie in
-`Hom_X(x, z)`. -/
+/-- The long edges $`0 \longrightarrow 2` of a family of triangles with vertices {lean}`x`,
+{lean}`y` and {lean}`z` lie in $`\operatorname{Hom}_X(x, z)`. -/
 lemma range_comp_pre_δ_one_le_mappingSpace {Z : SSet.{u}} {g : Z ⟶ (ihom Δ[2]).obj X}
     (hg : Subcomplex.range g ≤ X.triangleSpace x y z) :
     Subcomplex.range (g ≫ (pre (stdSimplex.δ 1)).app X) ≤ X.mappingSpace x z := by
@@ -139,77 +161,89 @@ namespace triangleSpace
 
 variable (x y z)
 
-/-- The restriction `Hom_X(x, y, z) ⟶ Hom_X(x, y)` of a triangle to its edge `0 ⟶ 1`. -/
+/-- The restriction $`\operatorname{Hom}_X(x, y, z) \longrightarrow \operatorname{Hom}_X(x, y)` of a
+triangle to its edge $`0 \longrightarrow 1`. -/
 noncomputable def edge₀₁ : (X.triangleSpace x y z : SSet.{u}) ⟶ (X.mappingSpace x y : SSet.{u}) :=
   Subcomplex.lift ((X.triangleSpace x y z).ι ≫ (pre (stdSimplex.δ 2)).app X)
     ((range_le_triangleSpace_iff _).1 (Subfunctor.range_ι _).le).1
 
-/-- The restriction `Hom_X(x, y, z) ⟶ Hom_X(y, z)` of a triangle to its edge `1 ⟶ 2`. -/
+/-- The restriction $`\operatorname{Hom}_X(x, y, z) \longrightarrow \operatorname{Hom}_X(y, z)` of a
+triangle to its edge $`1 \longrightarrow 2`. -/
 noncomputable def edge₁₂ : (X.triangleSpace x y z : SSet.{u}) ⟶ (X.mappingSpace y z : SSet.{u}) :=
   Subcomplex.lift ((X.triangleSpace x y z).ι ≫ (pre (stdSimplex.δ 0)).app X)
     ((range_le_triangleSpace_iff _).1 (Subfunctor.range_ι _).le).2
 
-/-- The restriction `Hom_X(x, y, z) ⟶ Hom_X(x, z)` of a triangle to its long edge `0 ⟶ 2`. -/
+/-- The restriction $`\operatorname{Hom}_X(x, y, z) \longrightarrow \operatorname{Hom}_X(x, z)` of a
+triangle to its long edge $`0 \longrightarrow 2`. -/
 noncomputable def edge₀₂ : (X.triangleSpace x y z : SSet.{u}) ⟶ (X.mappingSpace x z : SSet.{u}) :=
   Subcomplex.lift ((X.triangleSpace x y z).ι ≫ (pre (stdSimplex.δ 1)).app X)
     (range_comp_pre_δ_one_le_mappingSpace (Subfunctor.range_ι _).le)
 
-/-- The restriction to the edge `0 ⟶ 1` is restriction along `stdSimplex.δ 2`. -/
+/-- The restriction to the edge $`0 \longrightarrow 1` is restriction along {lean}`stdSimplex.δ 2`.
+-/
 @[reassoc (attr := simp)]
 lemma edge₀₁_ι : edge₀₁ x y z ≫ (X.mappingSpace x y).ι =
     (X.triangleSpace x y z).ι ≫ (pre (stdSimplex.δ 2)).app X :=
   (rfl)
 
-/-- The restriction to the edge `1 ⟶ 2` is restriction along `stdSimplex.δ 0`. -/
+/-- The restriction to the edge $`1 \longrightarrow 2` is restriction along {lean}`stdSimplex.δ 0`.
+-/
 @[reassoc (attr := simp)]
 lemma edge₁₂_ι : edge₁₂ x y z ≫ (X.mappingSpace y z).ι =
     (X.triangleSpace x y z).ι ≫ (pre (stdSimplex.δ 0)).app X :=
   (rfl)
 
-/-- The restriction to the long edge `0 ⟶ 2` is restriction along `stdSimplex.δ 1`. -/
+/-- The restriction to the long edge $`0 \longrightarrow 2` is restriction along
+{lean}`stdSimplex.δ 1`. -/
 @[reassoc (attr := simp)]
 lemma edge₀₂_ι : edge₀₂ x y z ≫ (X.mappingSpace x z).ι =
     (X.triangleSpace x y z).ι ≫ (pre (stdSimplex.δ 1)).app X :=
   (rfl)
 
 variable {x y z} in
-/-- The edge `0 ⟶ 1` of a simplex of `Hom_X(x, y, z)` is its restriction along `stdSimplex.δ 2`. -/
+/-- The edge $`0 \longrightarrow 1` of a simplex of $`\operatorname{Hom}_X(x, y, z)` is its
+restriction along {lean}`stdSimplex.δ 2`. -/
 @[simp]
 lemma edge₀₁_app_coe {n : SimplexCategoryᵒᵖ} (σ : (X.triangleSpace x y z : SSet.{u}).obj n) :
     dsimp% ((edge₀₁ x y z).app n σ).val = ((pre (stdSimplex.δ 2)).app X).app n σ.val :=
   (rfl)
 
 variable {x y z} in
-/-- The edge `1 ⟶ 2` of a simplex of `Hom_X(x, y, z)` is its restriction along `stdSimplex.δ 0`. -/
+/-- The edge $`1 \longrightarrow 2` of a simplex of $`\operatorname{Hom}_X(x, y, z)` is its
+restriction along {lean}`stdSimplex.δ 0`. -/
 @[simp]
 lemma edge₁₂_app_coe {n : SimplexCategoryᵒᵖ} (σ : (X.triangleSpace x y z : SSet.{u}).obj n) :
     dsimp% ((edge₁₂ x y z).app n σ).val = ((pre (stdSimplex.δ 0)).app X).app n σ.val :=
   (rfl)
 
 variable {x y z} in
-/-- The long edge of a simplex of `Hom_X(x, y, z)` is its restriction along `stdSimplex.δ 1`. -/
+/-- The long edge of a simplex of $`\operatorname{Hom}_X(x, y, z)` is its restriction along
+{lean}`stdSimplex.δ 1`. -/
 @[simp]
 lemma edge₀₂_app_coe {n : SimplexCategoryᵒᵖ} (σ : (X.triangleSpace x y z : SSet.{u}).obj n) :
     dsimp% ((edge₀₂ x y z).app n σ).val = ((pre (stdSimplex.δ 1)).app X).app n σ.val :=
   (rfl)
 
-/-- The restriction `Hom_X(x, y, z) ⟶ Hom_X(x, y) ⊗ Hom_X(y, z)` of a triangle to its spine,
-the pair of its edges `0 ⟶ 1` and `1 ⟶ 2`. -/
+/-- The restriction
+$`\operatorname{Hom}_X(x, y, z) \longrightarrow \operatorname{Hom}_X(x, y) \otimes \operatorname{Hom}_X(y, z)`
+of a triangle to its spine, the pair of its edges $`0 \longrightarrow 1` and $`1 \longrightarrow 2`.
+-/
 noncomputable def spine : (X.triangleSpace x y z : SSet.{u}) ⟶
     (X.mappingSpace x y : SSet.{u}) ⊗ (X.mappingSpace y z : SSet.{u}) :=
   lift (edge₀₁ x y z) (edge₁₂ x y z)
 
-/-- The first component of the spine is the edge `0 ⟶ 1`. -/
+/-- The first component of the spine is the edge $`0 \longrightarrow 1`. -/
 @[reassoc (attr := simp)]
 lemma spine_fst : spine x y z ≫ fst _ _ = edge₀₁ x y z := lift_fst _ _
 
-/-- The second component of the spine is the edge `1 ⟶ 2`. -/
+/-- The second component of the spine is the edge $`1 \longrightarrow 2`. -/
 @[reassoc (attr := simp)]
 lemma spine_snd : spine x y z ≫ snd _ _ = edge₁₂ x y z := lift_snd _ _
 
 variable {x y z} in
-/-- A family `g` of `2`-simplices of `X` whose edges are families of edges `e₀₁ : x ⟶ y`,
-`e₁₂ : y ⟶ z` and `e₀₂ : x ⟶ z` lifts to the triangle space. -/
+/-- A family {lean}`g` of $`2`-simplices of {lean}`X` whose edges are families of edges
+$`e_{01} : x \longrightarrow y`, $`e_{12} : y \longrightarrow z` and $`e_{02} : x \longrightarrow z`
+lifts to the triangle space. -/
 lemma exists_lift {Z : SSet.{u}} (g : Z ⟶ (ihom Δ[2]).obj X)
     (e₀₁ : Z ⟶ (X.mappingSpace x y : SSet.{u})) (e₁₂ : Z ⟶ (X.mappingSpace y z : SSet.{u}))
     (e₀₂ : Z ⟶ (X.mappingSpace x z : SSet.{u}))
@@ -230,9 +264,10 @@ lemma exists_lift {Z : SSet.{u}} (g : Z ⟶ (ihom Δ[2]).obj X)
   · rw [← cancel_mono (X.mappingSpace x z).ι, Category.assoc, edge₀₂_ι, Subcomplex.lift_ι_assoc,
       h₁]
 
-/-- **The restriction of triangles to their spine is a trivial fibration** (HTT Corollary 2.3.2.5):
-for a quasicategory `X`, `Hom_X(x, y, z) ⟶ Hom_X(x, y) ⊗ Hom_X(y, z)` has the right lifting property
-with respect to all monomorphisms. -/
+/-- *The restriction of triangles to their spine is a trivial fibration* (HTT Corollary 2.3.2.5):
+for a quasicategory {lean}`X`,
+$`\operatorname{Hom}_X(x, y, z) \longrightarrow \operatorname{Hom}_X(x, y) \otimes \operatorname{Hom}_X(y, z)`
+has the right lifting property with respect to all monomorphisms. -/
 theorem rlp_monomorphisms_spine [X.Quasicategory] :
     (MorphismProperty.monomorphisms SSet.{u}).rlp (spine x y z) := by
   intro A B i (_ : Mono i)
@@ -292,18 +327,18 @@ variable [X.Quasicategory]
 instance isSplitEpi_spine : IsSplitEpi (spine x y z) :=
   isSplitEpi_of_rlp_monomorphisms (rlp_monomorphisms_spine x y z)
 
-/-- The chosen section of the spine has the given edge `0 ⟶ 1`. -/
+/-- The chosen section of the spine has the given edge $`0 \longrightarrow 1`. -/
 @[reassoc (attr := simp)]
 lemma section_spine_comp_edge₀₁ : section_ (spine x y z) ≫ edge₀₁ x y z = fst _ _ := by
   rw [← spine_fst, IsSplitEpi.id_assoc]
 
-/-- The chosen section of the spine has the given edge `1 ⟶ 2`. -/
+/-- The chosen section of the spine has the given edge $`1 \longrightarrow 2`. -/
 @[reassoc (attr := simp)]
 lemma section_spine_comp_edge₁₂ : section_ (spine x y z) ≫ edge₁₂ x y z = snd _ _ := by
   rw [← spine_snd, IsSplitEpi.id_assoc]
 
 variable {x y z} in
-/-- **Long edges are unique up to homotopy**: for a quasicategory, two families of triangles with
+/-- *Long edges are unique up to homotopy*: for a quasicategory, two families of triangles with
 the same spines have homotopic long edges. -/
 theorem exists_homotopy_edge₀₂ {Z : SSet.{u}} (τ τ' : Z ⟶ (X.triangleSpace x y z : SSet.{u}))
     (h : τ ≫ spine x y z = τ' ≫ spine x y z) :
@@ -314,11 +349,12 @@ theorem exists_homotopy_edge₀₂ {Z : SSet.{u}} (τ τ' : Z ⟶ (X.triangleSpa
 end
 
 variable {x y z} in
-/-- **Parametrized filling of the inner horn `Λ[3, 2]`**: in a quasicategory, three families of
-triangles `τ₀ : (x, y, z)`, `τ₁ : (w, y, z)` and `τ₃ : (w, x, y)` with matching edges, the faces of
-a horn `Λ[3, 2]` with vertices `w`, `x`, `y`, `z`, admit a family of triangles `(w, x, z)` with
-edges the edge `w ⟶ x` of `τ₃`, the long edge of `τ₀` and the long edge of `τ₁`. It is the face
-opposite to `y` of a filler of the horn. -/
+/-- *Parametrized filling of the inner horn $`\Lambda[3, 2]`*: in a quasicategory, three families of
+triangles $`\tau_0 : (x, y, z)`, $`\tau_1 : (w, y, z)` and $`\tau_3 : (w, x, y)` with matching
+edges, the faces of a horn $`\Lambda[3, 2]` with vertices {lean}`w`, {lean}`x`, {lean}`y`,
+{lean}`z`, admit a family of triangles $`(w, x, z)` with edges the edge $`w \longrightarrow x` of
+{lean}`τ₃`, the long edge of {lean}`τ₀` and the long edge of {lean}`τ₁`. It is the face opposite to
+{lean}`y` of a filler of the horn. -/
 theorem exists_triangle_of_horn₃₂ [X.Quasicategory] {w : X _⦋0⦌} {Z : SSet.{u}}
     (τ₀ : Z ⟶ (X.triangleSpace x y z : SSet.{u})) (τ₁ : Z ⟶ (X.triangleSpace w y z : SSet.{u}))
     (τ₃ : Z ⟶ (X.triangleSpace w x y : SSet.{u}))
@@ -379,11 +415,13 @@ open triangleSpace
 variable [X.Quasicategory]
 
 variable (x y z) in
-/-- For a quasicategory `X`, **the composition of mapping spaces**
-`Hom_X(x, y) ⊗ Hom_X(y, z) ⟶ Hom_X(x, z)`: a chosen section of the trivial fibration
-`SSet.triangleSpace.spine x y z`, followed by the long edge. It sends two edges to a composite of
-them (`SSet.mappingSpace.comp_compStruct`), any other choice of section gives a homotopic map
-(`SSet.mappingSpace.exists_homotopy_comp`), and it is unital and associative up to homotopy. -/
+/-- For a quasicategory {lean}`X`, *the composition of mapping spaces*
+$`\operatorname{Hom}_X(x, y) \otimes \operatorname{Hom}_X(y, z) \longrightarrow \operatorname{Hom}_X(x, z)`:
+a chosen section of the trivial fibration {lean}`SSet.triangleSpace.spine x y z`, followed by the
+long edge. It sends two edges to a composite of them ({forward}`SSet.mappingSpace.comp_compStruct`),
+any other choice of section gives a homotopic map
+({forward}`SSet.mappingSpace.exists_homotopy_comp`), and it is unital and associative up to
+homotopy. -/
 noncomputable def comp :
     (X.mappingSpace x y : SSet.{u}) ⊗ (X.mappingSpace y z : SSet.{u}) ⟶
       (X.mappingSpace x z : SSet.{u}) :=
@@ -403,9 +441,9 @@ theorem exists_homotopy_comp_edge₀₂ {Z : SSet.{u}} (τ : Z ⟶ (X.triangleSp
   rw [← section_spine_comp_edge₀₂, ← Category.assoc]
   exact exists_homotopy_edge₀₂ _ _ (by rw [Category.assoc, IsSplitEpi.id, Category.comp_id])
 
-/-- **The composition is well-defined up to homotopy**: for every section `s` of the trivial
-fibration `SSet.triangleSpace.spine x y z`, the map `s ≫ SSet.triangleSpace.edge₀₂ x y z` is
-homotopic to `SSet.mappingSpace.comp x y z`. -/
+/-- *The composition is well-defined up to homotopy*: for every section {lean}`s` of the trivial
+fibration {lean}`SSet.triangleSpace.spine x y z`, the map
+{lean}`s ≫ SSet.triangleSpace.edge₀₂ x y z` is homotopic to {lean}`SSet.mappingSpace.comp x y z`. -/
 theorem exists_homotopy_comp (s : (X.mappingSpace x y : SSet.{u}) ⊗
       (X.mappingSpace y z : SSet.{u}) ⟶ (X.triangleSpace x y z : SSet.{u}))
     (hs : s ≫ triangleSpace.spine x y z = 𝟙 _) :
@@ -422,8 +460,8 @@ variable {x y z : X _⦋0⦌}
 
 namespace triangleSpace
 
-/-- A vertex of the triangle space is a `2`-simplex of `X` exhibiting its long edge as a composite
-of its two short edges. -/
+/-- A vertex of the triangle space is a $`2`-simplex of {lean}`X` exhibiting its long edge as a
+composite of its two short edges. -/
 noncomputable def compStruct (v : (X.triangleSpace x y z : SSet.{u}) _⦋0⦌) :
     Edge.CompStruct (mappingSpace.obj₀Equiv ((edge₀₁ x y z).app _ v))
       (mappingSpace.obj₀Equiv ((edge₁₂ x y z).app _ v))
@@ -438,8 +476,8 @@ noncomputable def compStruct (v : (X.triangleSpace x y z : SSet.{u}) _⦋0⦌) :
     (by rw [mappingSpace.obj₀Equiv_apply_edge, edge₁₂_app_coe, key, stdSimplex.yonedaEquiv_δ_comp])
     (by rw [mappingSpace.obj₀Equiv_apply_edge, edge₀₂_app_coe, key, stdSimplex.yonedaEquiv_δ_comp])
 
-/-- The `2`-simplex of `triangleSpace.compStruct v` is the triangle `v` itself, seen as a
-`2`-simplex of `X`. -/
+/-- The $`2`-simplex of {lean}`triangleSpace.compStruct v` is the triangle {lean}`v` itself, seen as
+a $`2`-simplex of {lean}`X`. -/
 @[simp]
 lemma compStruct_simplex (v : (X.triangleSpace x y z : SSet.{u}) _⦋0⦌) :
     (compStruct v).simplex = yonedaEquiv (ihomObj₀Equiv _ X v.val) :=
@@ -451,8 +489,9 @@ namespace mappingSpace
 
 variable [X.Quasicategory]
 
-/-- **Composition composes edges**: on vertices, the composition of mapping spaces sends two
-edges `f : x ⟶ y` and `g : y ⟶ z` to a composite of `f` and `g`. -/
+/-- *Composition composes edges*: on vertices, the composition of mapping spaces sends two edges
+$`f : x \longrightarrow y` and $`g : y \longrightarrow z` to a composite of {lean}`f` and {lean}`g`.
+-/
 theorem comp_compStruct (f : Edge x y) (g : Edge y z) :
     Nonempty (Edge.CompStruct f g
       (obj₀Equiv ((comp x y z).app _ (obj₀Equiv.symm f, obj₀Equiv.symm g)))) := by
@@ -479,8 +518,8 @@ variable {w x y z : X _⦋0⦌}
 
 variable [X.Quasicategory]
 
-/-- **Left unitality up to homotopy**: composing with the identity of `x` on the left is
-homotopic to the identity of `Hom_X(x, y)`. -/
+/-- *Left unitality up to homotopy*: composing with the identity of {lean}`x` on the left is
+homotopic to the identity of $`\operatorname{Hom}_X(x, y)`. -/
 theorem exists_homotopy_id_comp :
     Nonempty (Homotopy (lift (const (obj₀Equiv.symm (Edge.id x))) (𝟙 _) ≫ comp x x y)
       (𝟙 (X.mappingSpace x y : SSet.{u}))) := by
@@ -510,8 +549,8 @@ theorem exists_homotopy_id_comp :
   have := exists_homotopy_comp_edge₀₂ τ
   rwa [hs, h₀₂] at this
 
-/-- **Right unitality up to homotopy**: composing with the identity of `y` on the right is
-homotopic to the identity of `Hom_X(x, y)`. -/
+/-- *Right unitality up to homotopy*: composing with the identity of {lean}`y` on the right is
+homotopic to the identity of $`\operatorname{Hom}_X(x, y)`. -/
 theorem exists_homotopy_comp_id :
     Nonempty (Homotopy (lift (𝟙 _) (const (obj₀Equiv.symm (Edge.id y))) ≫ comp x y y)
       (𝟙 (X.mappingSpace x y : SSet.{u}))) := by
@@ -541,8 +580,9 @@ theorem exists_homotopy_comp_id :
   have := exists_homotopy_comp_edge₀₂ τ
   rwa [hs, h₀₂] at this
 
-/-- **Associativity up to homotopy**: for a quasicategory, the two composites
-`Hom_X(w, x) ⊗ Hom_X(x, y) ⊗ Hom_X(y, z) ⟶ Hom_X(w, z)` are homotopic. -/
+/-- *Associativity up to homotopy*: for a quasicategory, the two composites
+$`\operatorname{Hom}_X(w, x) \otimes \operatorname{Hom}_X(x, y) \otimes \operatorname{Hom}_X(y, z) \longrightarrow \operatorname{Hom}_X(w, z)`
+are homotopic. -/
 theorem exists_homotopy_comp_assoc :
     Nonempty (Homotopy ((α_ _ _ _).hom ≫ _ ◁ comp x y z ≫ comp w x z)
       (comp w x y ▷ _ ≫ comp w y z)) := by

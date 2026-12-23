@@ -10,6 +10,8 @@ public import TauCeti.AlgebraicTopology.SimplexCategory.EndpointPreserving.Ordin
 public import TauCeti.AlgebraicTopology.SimplexCategory.TopBotDuality
 public import TauCeti.AlgebraicTopology.SimplexCategory.CutDuality
 
+set_option doc.verso true
+
 /-!
 # Duality between endpoint-preserving ordinal sums and interval gluing
 
@@ -20,19 +22,20 @@ augmented ordinal by its chain of cuts. Dually, taking finite-order Galois left
 adjoints transforms left ordinal sum of an augmented ordinal with a top-preserving
 ordinal into interval gluing of its cut interval on the left of a bottom-preserving
 ordinal. The underlying ordinal sums restrict Robin Carlier's monoidal structure
-on `AugmentedSimplexCategory` in Mathlib.
+on {name}`AugmentedSimplexCategory` in Mathlib.
 
-The identities hold on arbitrary augmented ordinals and morphisms, including
-empty ordinals and augmentations, and package as equalities of functors
-`(BotPreserving × AugmentedSimplexCategory)ᵒᵖ ⥤ TopPreserving` and
-`(AugmentedSimplexCategory × TopPreserving)ᵒᵖ ⥤ BotPreserving`.
+The identities hold on arbitrary augmented ordinals and morphisms, including empty ordinals and
+augmentations, and package as equalities of functors
+$`(\mathsf{BotPreserving} \times \mathsf{AugmentedSimplexCategory})^{\mathrm{op}} \to \mathsf{TopPreserving}`
+and
+$`(\mathsf{AugmentedSimplexCategory} \times \mathsf{TopPreserving})^{\mathrm{op}} \to \mathsf{BotPreserving}`.
 
 ## References
 
-* S. Schanuel and R. Street, *The free adjunction*, Cahiers de Topologie et
-  Géométrie Différentielle Catégoriques **27** (1986), 81–83.
+* S. Schanuel and R. Street, _The free adjunction_, Cahiers de Topologie et
+  Géométrie Différentielle Catégoriques *27* (1986), 81–83.
 * E. Riehl and D. Verity, *Homotopy coherent adjunctions and the formal theory
-  of monads*, Advances in Mathematics **286** (2016), §3.3.
+  of monads*, Advances in Mathematics *286* (2016), §3.3.
 -/
 
 public noncomputable section
@@ -44,7 +47,7 @@ open TauCeti.SimplexCategory TauCeti.AugmentedSimplexCategory
 open _root_.SimplexCategory _root_.AugmentedSimplexCategory
 open scoped CategoryTheory.Prod
 
-/-- The object of `BotPreserving.ordinalSum` dualizes to `topInterval` on the dual
+/-- The object of {name}`BotPreserving.ordinalSum` dualizes to {name}`topInterval` on the dual
 object and cut interval. -/
 theorem botPreservingToTopPreservingOp_obj_ordinalSum_eq_topInterval
     (X : BotPreserving) (A : AugmentedSimplexCategory) :
@@ -163,7 +166,7 @@ private theorem galoisConnection_ordinalSum_topInterval
   · exact galoisConnection_ordinalSum_topInterval_of_gt f g
       (Nat.lt_of_not_le hi) (Nat.lt_of_not_le hj) _
 
-/-- Taking Galois right adjoints sends `BotPreserving.ordinalSum` to `topInterval`
+/-- Taking Galois right adjoints sends {name}`BotPreserving.ordinalSum` to {name}`topInterval`
 applied to the dual map and the cut map. -/
 theorem botPreservingToTopPreservingOp_map_ordinalSum_eq_topInterval
     {X Y : BotPreserving} {A B : AugmentedSimplexCategory} (f : X ⟶ Y) (g : A ⟶ B) :
@@ -177,8 +180,9 @@ theorem botPreservingToTopPreservingOp_map_ordinalSum_eq_topInterval
   exact OrderHom.rightAdjoint_eq_of_galoisConnection _
     (galoisConnection_ordinalSum_topInterval f g)
 
-/-- Dualizing `BotPreserving.ordinalSum` via `botPreservingToTopPreservingOp.leftOp` agrees
-with `topInterval` composed with `botPreservingToTopPreservingOp.leftOp` and `cut`. -/
+/-- Dualizing {name}`BotPreserving.ordinalSum` via {lean}`botPreservingToTopPreservingOp.leftOp`
+agrees with {name}`topInterval` composed with {lean}`botPreservingToTopPreservingOp.leftOp` and
+{name}`cut`. -/
 theorem ordinalSum_op_comp_botPreservingToTopPreservingOp_leftOp_eq_topInterval :
     BotPreserving.ordinalSum.op ⋙ botPreservingToTopPreservingOp.leftOp =
       (prodOpEquiv BotPreserving AugmentedSimplexCategory).functor ⋙
@@ -189,7 +193,7 @@ theorem ordinalSum_op_comp_botPreservingToTopPreservingOp_leftOp_eq_topInterval 
   · rintro ⟨⟨X, A⟩⟩ ⟨⟨Y, B⟩⟩ f
     exact botPreservingToTopPreservingOp_map_ordinalSum_eq_topInterval f.unop.1 f.unop.2
 
-/-- The object of `TopPreserving.ordinalSum` dualizes to `intervalBot` on the cut
+/-- The object of {name}`TopPreserving.ordinalSum` dualizes to {name}`intervalBot` on the cut
 interval and dual object. -/
 theorem topPreservingOpToBotPreserving_obj_ordinalSum_eq_intervalBot
     (A : AugmentedSimplexCategory) (X : TopPreserving) :
@@ -325,7 +329,7 @@ private theorem galoisConnection_intervalBot_ordinalSum
   · exact galoisConnection_intervalBot_ordinalSum_of_ge g f
       (Nat.lt_of_not_le hj).le (Nat.le_of_not_lt hi) _
 
-/-- Taking Galois left adjoints sends `TopPreserving.ordinalSum` to `intervalBot`
+/-- Taking Galois left adjoints sends {name}`TopPreserving.ordinalSum` to {name}`intervalBot`
 applied to the cut map and the dual map. -/
 theorem topPreservingOpToBotPreserving_map_ordinalSum_eq_intervalBot
     {A B : AugmentedSimplexCategory} {X Y : TopPreserving} (g : A ⟶ B) (f : X ⟶ Y) :
@@ -339,8 +343,8 @@ theorem topPreservingOpToBotPreserving_map_ordinalSum_eq_intervalBot
   exact OrderHom.leftAdjoint_eq_of_galoisConnection _
     (galoisConnection_intervalBot_ordinalSum g f)
 
-/-- Dualizing `TopPreserving.ordinalSum` via `topPreservingOpToBotPreserving` agrees
-with `intervalBot` composed with `cut` and `topPreservingOpToBotPreserving`. -/
+/-- Dualizing {name}`TopPreserving.ordinalSum` via {name}`topPreservingOpToBotPreserving` agrees
+with {name}`intervalBot` composed with {name}`cut` and {name}`topPreservingOpToBotPreserving`. -/
 theorem ordinalSum_op_comp_topPreservingOpToBotPreserving_eq_intervalBot :
     TopPreserving.ordinalSum.op ⋙ topPreservingOpToBotPreserving =
       (prodOpEquiv AugmentedSimplexCategory TopPreserving).functor ⋙

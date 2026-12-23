@@ -10,13 +10,16 @@ public import Mathlib.AlgebraicTopology.SimplicialSet.Homology.Basic
 public import Mathlib.CategoryTheory.Limits.MonoCoprod
 public import Mathlib.CategoryTheory.Limits.Preserves.SigmaConst
 
+set_option doc.verso true
+
 /-!
 # The simplicial chain complex preserves colimits
 
-In degree `n` the chain complex of a simplicial set `X` with coefficients in an object `R` is the
-coproduct of copies of `R` indexed by the `n`-simplices of `X`.  Evaluating a simplicial set in a
-fixed degree preserves colimits, because colimits of presheaves are computed pointwise, and
-forming a coproduct of copies of `R` preserves colimits; hence so does `X ↦ X.chainComplex R`.
+In degree $`n` the chain complex of a simplicial set $`X` with coefficients in an object $`R` is the
+coproduct of copies of $`R` indexed by the $`n`-simplices of $`X`. Evaluating a simplicial set in a
+fixed degree preserves colimits, because colimits of presheaves are computed pointwise, and forming
+a coproduct of copies of $`R` preserves colimits; hence so does $`X \mapsto`
+{name}`SSet.chainComplex` of $`X` with coefficients $`R`.
 
 The case of a coproduct is chain-level additivity: the chain complex of a disjoint union of
 simplicial sets is the coproduct of the chain complexes of the summands.
@@ -25,13 +28,14 @@ and as a chain map.
 
 ## Sources
 
-The argument assembles three Mathlib constructions.  The simplicial chain complex
-`SSet.chainComplexFunctor` and its degreewise cofan `SSet.isColimitChainComplexXCofan`
-are due to Joël Riou and Andrew Yang in `Mathlib/AlgebraicTopology/SimplicialSet/Homology/Basic`;
-the coproduct-of-copies functor `CategoryTheory.Limits.sigmaConst` and its colimit preservation
-are due to Joël Riou in `Mathlib/CategoryTheory/Limits/Preserves/SigmaConst`, as is the reduction
-of colimit preservation to the degreewise statement,
-`HomologicalComplex.preservesColimitsOfShape_of_eval`.
+The argument assembles three Mathlib constructions. The simplicial chain complex
+{name}`SSet.chainComplexFunctor` and its degreewise cofan {name}`SSet.isColimitChainComplexXCofan`
+are due to Joël Riou and Andrew Yang in
+{module}`Mathlib.AlgebraicTopology.SimplicialSet.Homology.Basic`; the coproduct-of-copies functor
+{name}`CategoryTheory.Limits.sigmaConst` and its colimit preservation are due to Joël Riou in
+{module}`Mathlib.CategoryTheory.Limits.Preserves.SigmaConst`, as is the reduction of colimit
+preservation to the degreewise statement,
+{name}`HomologicalComplex.preservesColimitsOfShape_of_eval`.
 -/
 
 public section
@@ -50,8 +54,8 @@ variable (C : Type u) [Category.{v} C] [HasCoproducts.{w} C] [Preadditive C] (R 
 
 variable {J : Type u'} [Category.{v'} J] [HasColimitsOfShape J (Type w)]
 
-/-- The simplicial chain complex functor `X ↦ X.chainComplex R` preserves colimits of every shape
-`J` that the category of `w`-small types has colimits of. -/
+/-- The simplicial chain complex functor {lean}`fun (X : SSet.{w}) => X.chainComplex R` preserves
+colimits of every shape {lean}`J` that the category of $`w`-small types has colimits of. -/
 instance : PreservesColimitsOfShape J ((SSet.chainComplexFunctor.{w} C).obj R) :=
   HomologicalComplex.preservesColimitsOfShape_of_eval _ fun n ↦
     -- Degree `n` of `X.chainComplex R` is evaluation at `⦋n⦌` followed by `sigmaConst.obj R`,

@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Maps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricting the vertices of a simplicial complex
@@ -33,8 +36,9 @@ def restrict (K : PreAbstractSimplicialComplex ι) (s : Set ι) :
       fun {_} hτσ hτ =>
         (K.isRelLowerSet_faces hσ).2 (Finset.map_subset_map.mpr hτσ) (Finset.map_nonempty.mpr hτ)⟩
 
-/-- A finite set of vertices in `s` belongs to `K.restrict s` if and only if its subtype
-embedding into `ι` belongs to `K`. Unlike `mem_restrict_iff`, this requires no `DecidableEq ι`. -/
+/-- A finite set of vertices in {lean}`s` belongs to {lean}`K.restrict s` if and only if its subtype
+embedding into {lean}`ι` belongs to {lean}`K`. Unlike {forward}`mem_restrict_iff`, this requires no
+{lean}`DecidableEq ι`. -/
 theorem mem_restrict_iff_map (K : PreAbstractSimplicialComplex ι) (s : Set ι)
     (σ : Finset s) :
     σ ∈ K.restrict s ↔ σ.map (Function.Embedding.subtype (· ∈ s)) ∈ K :=
@@ -83,7 +87,7 @@ def restrictInclusion [DecidableEq ι] (K : PreAbstractSimplicialComplex ι) (s 
   toFun := Subtype.val
   map_face' := fun _ hσ => (mem_restrict_iff K s _).mp hσ
 
-/-- The inclusion of a vertex restriction acts on vertices by `Subtype.val`. -/
+/-- The inclusion of a vertex restriction acts on vertices by {name}`Subtype.val`. -/
 @[simp]
 theorem coe_restrictInclusion [DecidableEq ι] (K : PreAbstractSimplicialComplex ι) (s : Set ι) :
     ⇑(K.restrictInclusion s) = Subtype.val := (rfl)
@@ -97,13 +101,13 @@ def restrictInclusionOfSubset (K : PreAbstractSimplicialComplex ι) {s t : Set �
     rw [mem_restrict_iff] at hσ ⊢
     rwa [Finset.image_image, Set.val_comp_inclusion]
 
-/-- The inclusion between vertex restrictions acts on vertices by `Set.inclusion`. -/
+/-- The inclusion between vertex restrictions acts on vertices by {name}`Set.inclusion`. -/
 @[simp]
 theorem coe_restrictInclusionOfSubset (K : PreAbstractSimplicialComplex ι) {s t : Set ι}
     [DecidableEq t] (hst : s ⊆ t) :
     ⇑(K.restrictInclusionOfSubset hst) = Set.inclusion hst := (rfl)
 
-/-- Restricting along the reflexive inclusion `s ⊆ s` gives the identity simplicial map. -/
+/-- Restricting along the reflexive inclusion $`s \subseteq s` gives the identity simplicial map. -/
 @[simp]
 theorem restrictInclusionOfSubset_refl (K : PreAbstractSimplicialComplex ι) {s : Set ι}
     [DecidableEq s] (h : s ⊆ s) :
@@ -148,15 +152,15 @@ theorem mem_map_restrict_iff [DecidableEq ι] (K : PreAbstractSimplicialComplex 
     exact mem_map_iff.mpr
       ⟨σ.subtype (· ∈ s), (mem_restrict_iff K s _).mpr (heq.symm ▸ hσ), heq⟩
 
-/-- When every face of `K` is contained in `s`, relabeling `K.restrict s` along `Subtype.val`
-recovers `K`. -/
+/-- When every face of {lean}`K` is contained in {lean}`s`, relabeling {lean}`K.restrict s` along
+{name}`Subtype.val` recovers {lean}`K`. -/
 theorem map_val_restrict [DecidableEq ι] {K : PreAbstractSimplicialComplex ι} {s : Set ι}
     (hs : ∀ τ ∈ K, (τ : Set ι) ⊆ s) :
     (K.restrict s).map (Subtype.val : s → ι) = K :=
   SetLike.ext fun τ => (mem_map_restrict_iff K s τ).trans ⟨And.left, fun hτ => ⟨hτ, hs τ hτ⟩⟩
 
-/-- When every face of `K` is contained in `s` and `s ⊆ t`, mapping `K.restrict s` along
-`Set.inclusion hst` gives `K.restrict t`. -/
+/-- When every face of {lean}`K` is contained in {lean}`s` and $`s \subseteq t`, mapping
+{lean}`K.restrict s` along {lean}`Set.inclusion hst` gives {lean}`K.restrict t`. -/
 theorem map_inclusion_restrict {K : PreAbstractSimplicialComplex ι} {s t : Set ι} [DecidableEq t]
     (hs : ∀ τ ∈ K, (τ : Set ι) ⊆ s) (hst : s ⊆ t) :
     (K.restrict s).map (Set.inclusion hst) = K.restrict t := by
@@ -215,12 +219,12 @@ def restrictInclusionOfSubset (K : AbstractSimplicialComplex ι) {s t : Set ι} 
       (K.restrict t).toPreAbstractSimplicialComplex :=
   K.toPreAbstractSimplicialComplex.restrictInclusionOfSubset hst
 
-/-- The inclusion between vertex restrictions acts on vertices by `Set.inclusion`. -/
+/-- The inclusion between vertex restrictions acts on vertices by {name}`Set.inclusion`. -/
 @[simp]
 theorem coe_restrictInclusionOfSubset (K : AbstractSimplicialComplex ι) {s t : Set ι}
     (hst : s ⊆ t) : ⇑(K.restrictInclusionOfSubset hst) = Set.inclusion hst := (rfl)
 
-/-- Restricting an abstract complex along `s ⊆ s` gives the identity simplicial map. -/
+/-- Restricting an abstract complex along $`s \subseteq s` gives the identity simplicial map. -/
 @[simp]
 theorem restrictInclusionOfSubset_refl (K : AbstractSimplicialComplex ι) {s : Set ι}
     (h : s ⊆ s) :

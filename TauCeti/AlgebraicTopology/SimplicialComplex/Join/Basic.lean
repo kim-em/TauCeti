@@ -7,34 +7,42 @@ module
 
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Basic
 public import TauCeti.Data.Finset.Sum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Joins of abstract simplicial complexes
 
-The join of complexes `K` and `L` has the disjoint sum of their vertex types as vertices. Its
-faces are the nonempty disjoint unions of a face of `K` and a face of `L`, allowing either side to
-be empty. This file constructs the join first for `PreAbstractSimplicialComplex` and then for
-`AbstractSimplicialComplex`.
+The join of complexes $`K` and $`L` has the disjoint sum of their vertex types as vertices. Its
+faces are the nonempty disjoint unions of a face of $`K` and a face of $`L`, allowing either side to
+be empty. This file constructs the join first for {name}`PreAbstractSimplicialComplex` and then for
+{name}`AbstractSimplicialComplex`.
 
 Joins are standard infrastructure for combinatorial manifolds. In particular, combinatorial
 spheres are generated from the boundary of a simplex using subdivision and joins, links interact
 with joins, and the simplicial cylinder appearing in collapse arguments is built from closely
 related product constructions.
 
-The construction follows Rourke--Sanderson, *Introduction to Piecewise-Linear Topology*, Chapter
+The construction follows Rourke--Sanderson, _Introduction to Piecewise-Linear Topology_, Chapter
 2. The use of the sum type makes the two vertex sets disjoint by construction.
 
 ## Main definitions
 
-* `PreAbstractSimplicialComplex.join`: the join of two precomplexes.
-* `AbstractSimplicialComplex.join`: the join of two abstract complexes.
+* {forward}`PreAbstractSimplicialComplex.join`: the join of two precomplexes.
+* {forward}`AbstractSimplicialComplex.join`: the join of two abstract complexes.
 
 ## Main results
 
-* `mem_join_iff`: membership is characterized by the two projected faces.
-* `disjSum_mem_join_iff`: a disjoint union is a face exactly when each nonempty component is.
-* `join_mono`: join is monotone in both arguments.
-* `bot_join` and `join_bot`: joining with the void precomplex embeds the remaining factor.
+* {forward_lean (ns := PreAbstractSimplicialComplex)}`mem_join_iff`: membership is characterized by
+  the two projected faces.
+* {forward_lean (ns := PreAbstractSimplicialComplex)}`disjSum_mem_join_iff`: a disjoint union is a
+  face exactly when each nonempty component is.
+* {forward_lean (ns := PreAbstractSimplicialComplex)}`join_mono`: join is monotone in both
+  arguments.
+* {forward (full := PreAbstractSimplicialComplex.bot_join)}`bot_join` and
+  {forward (full := PreAbstractSimplicialComplex.join_bot)}`join_bot`: joining with the void
+  precomplex embeds the remaining factor.
 -/
 
 public section
@@ -160,7 +168,7 @@ theorem map_join_swap [DecidableEq α] [DecidableEq β] :
         Finset.toRight_image_swap, and_comm, and_left_comm] using hτ
     · simp [Finset.image_image]
 
-/-- Joining the void precomplex on the left embeds the right factor via `Sum.inr`. -/
+/-- Joining the void precomplex on the left embeds the right factor via {name}`Sum.inr`. -/
 @[simp]
 theorem bot_join [DecidableEq α] [DecidableEq β] :
     join (⊥ : PreAbstractSimplicialComplex α) L = L.map Sum.inr := by
@@ -181,7 +189,7 @@ theorem bot_join [DecidableEq α] [DecidableEq β] :
     rw [hinr]
     exact map_inr_mem_join ht
 
-/-- Joining the void precomplex on the right embeds the left factor via `Sum.inl`. -/
+/-- Joining the void precomplex on the right embeds the left factor via {name}`Sum.inl`. -/
 @[simp]
 theorem join_bot [DecidableEq α] [DecidableEq β] :
     join K (⊥ : PreAbstractSimplicialComplex β) = K.map Sum.inl := by

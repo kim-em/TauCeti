@@ -10,68 +10,78 @@ public import TauCeti.Analysis.Convex.SimplicialComplex.Map
 public import TauCeti.Analysis.Convex.SimplicialComplex.Subdivision
 import TauCeti.Analysis.Convex.SimplicialComplex.Relative
 import TauCeti.Analysis.Convex.SimplicialComplex.Subdivision.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The geometric complex spanned by an injective linear extension
 
-Let `K` be an abstract simplicial complex and `p : ι → E` vertex data in a real vector space whose
-linear extension `K.linearExtension p : |K| → E` is injective. Then the images `p '' σ` of the
-faces `σ` of `K` are the faces of a geometric simplicial complex `K.imageComplex p hp` in `E`,
-whose underlying space is the image of the linear extension
-(`AbstractSimplicialComplex.space_imageComplex`). It is the image of the standard geometric
-complex of `K` in `ι →₀ ℝ` under the linear map `Finsupp.linearCombination ℝ p`
-(`AbstractSimplicialComplex.imageComplex_def`), and its underlying abstract complex is the
-relabeling of `K` by `p` (`AbstractSimplicialComplex.toPreAbstractSimplicialComplex_imageComplex`).
+Let $`K` be an abstract simplicial complex and $`p : \iota \to E` vertex data in a real vector space
+whose linear extension {name}`AbstractSimplicialComplex.linearExtension` of $`K` and $`p`, a map
+$`|K| \to E`, is injective. Then the images $`p '' \sigma` of the faces $`\sigma` of $`K` are the
+faces of a geometric simplicial complex {forward}`AbstractSimplicialComplex.imageComplex` (of $`K`,
+$`p` and the injectivity hypothesis $`hp`) in $`E`, whose underlying space is the image of the
+linear extension ({forward}`AbstractSimplicialComplex.space_imageComplex`). It is the image of the
+standard geometric complex of $`K` in {forward_lean}`ι →₀ ℝ` under the linear map
+$`\operatorname{linearCombination}(\mathbb{R}, p)`
+({forward}`AbstractSimplicialComplex.imageComplex_def`), and its underlying abstract complex is the
+relabeling of $`K` by $`p`
+({forward}`AbstractSimplicialComplex.toPreAbstractSimplicialComplex_imageComplex`).
 
 This is how an injective map of a realization which is linear in barycentric coordinates on every
-closed simplex, such as an injective secant map `K.secantMap f` with `p = f ∘ vertex K`, becomes a
-rectilinear complex in its target. There it can be fitted together with other polyhedra. For
-instance, when `K` has finitely many faces and `E` is a finite-dimensional real normed space,
-`Geometry.SimplicialComplex.exists_space_eq_union` triangulates its union with the polyhedron of
-another finite complex by subdivisions of both. Rewriting with
-`AbstractSimplicialComplex.imageComplex_def`,
-`Geometry.SimplicialComplex.IsSubdivision.existsUnique_isSubdivision_map_eq` shows that every
-subdivision of the image complex chosen in `E` is the image of a unique subdivision of the
-standard geometric complex of `K`, on every simplex of which `Finsupp.linearCombination ℝ p` is
-still linear. For a finite vertex type this is read in the coordinate space `ι → ℝ`, where the
-standard basis vectors span the *coordinate complex* of `K`: when `K` contains a subcomplex `L`
-with injective linear extension of `p`, every finite subdivision of the image complex of `L` is
-induced by a finite subdivision of the whole coordinate complex of `K`
-(`AbstractSimplicialComplex.exists_isSubdivision_map_restrict_eq`). Fitting an embedded complex,
-made rectilinear in a coordinate chart, together with other polyhedra there needs exactly this, as
-in Munkres' construction of smooth triangulations.
+closed simplex, such as an injective secant map {name}`AbstractSimplicialComplex.secantMap` of $`K`
+and $`f` with $`p = f \circ \operatorname{vertex}(K)`, becomes a rectilinear complex in its target.
+There it can be fitted together with other polyhedra. For instance, when $`K` has finitely many
+faces and $`E` is a finite-dimensional real normed space,
+{name (scope := "TauCeti.Analysis.Convex.SimplicialComplex.Union")}`Geometry.SimplicialComplex.exists_space_eq_union`
+triangulates its union with the polyhedron of another finite complex by subdivisions of both.
+Rewriting with {forward}`AbstractSimplicialComplex.imageComplex_def`,
+{name}`Geometry.SimplicialComplex.IsSubdivision.existsUnique_isSubdivision_map_eq` shows that every
+subdivision of the image complex chosen in $`E` is the image of a unique subdivision of the standard
+geometric complex of $`K`, on every simplex of which
+$`\operatorname{linearCombination}(\mathbb{R}, p)` is still linear. For a finite vertex type this is
+read in the coordinate space $`\iota \to \mathbb{R}`, where the standard basis vectors span the
+_coordinate complex_ of $`K`: when $`K` contains a subcomplex $`L` with injective linear extension
+of $`p`, every finite subdivision of the image complex of $`L` is induced by a finite subdivision of
+the whole coordinate complex of $`K`
+({forward}`AbstractSimplicialComplex.exists_isSubdivision_map_restrict_eq`). Fitting an embedded
+complex, made rectilinear in a coordinate chart, together with other polyhedra there needs exactly
+this, as in Munkres' construction of smooth triangulations.
 
 ## Main definitions
 
-* `AbstractSimplicialComplex.imageComplex K p hp`: the geometric complex in `E` whose faces are
-  the images of the faces of `K` under `p`.
+* {forward}`AbstractSimplicialComplex.imageComplex` applied to $`K`, $`p` and $`hp`: the geometric
+  complex in $`E` whose faces are the images of the faces of $`K` under $`p`.
 
 ## Main results
 
-* `AbstractSimplicialComplex.mem_imageComplex_faces`,
-  `AbstractSimplicialComplex.faces_imageComplex`: its faces are the images of the faces of `K`.
-* `AbstractSimplicialComplex.space_imageComplex`: its underlying space equals the range of the
-  linear extension.
-* `AbstractSimplicialComplex.vertices_imageComplex`: its vertices are the points `p v`.
-* `AbstractSimplicialComplex.finite_faces_imageComplex_iff`: it is finite exactly when `K` is.
-* `AbstractSimplicialComplex.injOn_space_imageComplex`,
-  `AbstractSimplicialComplex.map_imageComplex`: a linear map carries the image complex of `p` onto
-  the image complex of its composite with `p`.
-* `AbstractSimplicialComplex.linearExtension_single_apply`,
-  `AbstractSimplicialComplex.injective_linearExtension_single`: the standard basis vectors read off
-  the barycentric coordinates, and span the coordinate complex.
-* `AbstractSimplicialComplex.coe_mem_space_imageComplex_single_iff`: a point of `|K|` lies in the
-  coordinate polyhedron of `L` exactly when its carrier is a face of `L`.
-* `AbstractSimplicialComplex.exists_space_eq_range_coe`: the coordinate image of the realization
-  of a complex on a finite vertex type is the polyhedron of a finite geometric complex.
-* `AbstractSimplicialComplex.exists_isSubdivision_map_restrict_eq`: a finite subdivision of the
-  image complex of a subcomplex is induced by a finite subdivision of the coordinate complex.
+* {forward}`AbstractSimplicialComplex.mem_imageComplex_faces`,
+  {forward}`AbstractSimplicialComplex.faces_imageComplex`: its faces are the images of the faces of
+  $`K`.
+* {forward}`AbstractSimplicialComplex.space_imageComplex`: its underlying space equals the range of
+  the linear extension.
+* {forward}`AbstractSimplicialComplex.vertices_imageComplex`: its vertices are the points $`p(v)`.
+* {forward}`AbstractSimplicialComplex.finite_faces_imageComplex_iff`: it is finite exactly when $`K`
+  is.
+* {forward}`AbstractSimplicialComplex.injOn_space_imageComplex`,
+  {forward}`AbstractSimplicialComplex.map_imageComplex`: a linear map carries the image complex of
+  $`p` onto the image complex of its composite with $`p`.
+* {forward}`AbstractSimplicialComplex.linearExtension_single_apply`,
+  {forward}`AbstractSimplicialComplex.injective_linearExtension_single`: the standard basis vectors
+  read off the barycentric coordinates, and span the coordinate complex.
+* {forward}`AbstractSimplicialComplex.coe_mem_space_imageComplex_single_iff`: a point of $`|K|` lies
+  in the coordinate polyhedron of $`L` exactly when its carrier is a face of $`L`.
+* {forward}`AbstractSimplicialComplex.exists_space_eq_range_coe`: the coordinate image of the
+  realization of a complex on a finite vertex type is the polyhedron of a finite geometric complex.
+* {forward}`AbstractSimplicialComplex.exists_isSubdivision_map_restrict_eq`: a finite subdivision of
+  the image complex of a subcomplex is induced by a finite subdivision of the coordinate complex.
 
 ## References
 
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Springer (1972),
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Springer (1972),
   Chapter 2 (simplicial maps and triangulations of polyhedra).
-* J. Munkres, *Elementary Differential Topology*, Annals of Math. Studies 54 (1966), Chapter II,
+* J. Munkres, _Elementary Differential Topology_, Annals of Math. Studies 54 (1966), Chapter II,
   Theorems 10.5–10.6.
 -/
 
@@ -87,9 +97,10 @@ variable {ι E : Type*} [AddCommGroup E] [Module ℝ E] {K : AbstractSimplicialC
   {p : ι → E}
 
 variable (K p) in
-/-- The geometric simplicial complex in `E` spanned by vertex data `p` whose linear extension over
-`|K|` is injective: its faces are the images under `p` of the faces of `K`. It is the image of the
-standard geometric complex of `K` under the linear map `Finsupp.linearCombination ℝ p`. -/
+/-- The geometric simplicial complex in {lean}`E` spanned by vertex data {lean}`p` whose linear
+extension over $`|K|` is injective: its faces are the images under {lean}`p` of the faces of
+{lean}`K`. It is the image of the standard geometric complex of {lean}`K` under the linear map
+{lean}`Finsupp.linearCombination ℝ p`. -/
 def imageComplex (hp : Injective (K.linearExtension p)) : Geometry.SimplicialComplex ℝ E :=
   K.standardGeometricComplex.map (Finsupp.linearCombination ℝ p)
     (injOn_linearCombination_space hp)
@@ -97,15 +108,16 @@ def imageComplex (hp : Injective (K.linearExtension p)) : Geometry.SimplicialCom
 
 variable {hp : Injective (K.linearExtension p)}
 
-/-- The image complex is the image of the standard geometric complex of `K` under the linear map
-`Finsupp.linearCombination ℝ p`. -/
+/-- The image complex is the image of the standard geometric complex of {lean}`K` under the linear
+map {lean}`Finsupp.linearCombination ℝ p`. -/
 theorem imageComplex_def :
     K.imageComplex p hp = K.standardGeometricComplex.map (Finsupp.linearCombination ℝ p)
       (injOn_linearCombination_space hp)
       (fun _ _ => ⟨(Finsupp.linearCombination ℝ p).toAffineMap, fun _ _ => rfl⟩) :=
   (rfl)
 
-/-- The underlying abstract complex of the image complex is the relabeling of `K` by `p`. -/
+/-- The underlying abstract complex of the image complex is the relabeling of {lean}`K` by
+{lean}`p`. -/
 theorem toPreAbstractSimplicialComplex_imageComplex [DecidableEq E] :
     (K.imageComplex p hp).toPreAbstractSimplicialComplex =
       K.toPreAbstractSimplicialComplex.map p := by
@@ -115,7 +127,7 @@ theorem toPreAbstractSimplicialComplex_imageComplex [DecidableEq E] :
   -- The standard precomplex relabels vertices by coordinate vectors; compose this with `p`.
   simp only [Function.comp_def, Finsupp.linearCombination_single, one_smul]
 
-/-- The faces of the image complex are the images under `p` of the faces of `K`. -/
+/-- The faces of the image complex are the images under {lean}`p` of the faces of {lean}`K`. -/
 @[simp]
 theorem mem_imageComplex_faces {t : Finset E} :
     t ∈ (K.imageComplex p hp).faces ↔ ∃ σ ∈ K, p '' (σ : Set ι) = t := by
@@ -124,19 +136,21 @@ theorem mem_imageComplex_faces {t : Finset E} :
     PreAbstractSimplicialComplex.mem_map_iff]
   simp only [mem_toPreAbstractSimplicialComplex, ← Finset.coe_inj, Finset.coe_image]
 
-/-- The face set of the image complex is the direct image under `p` of the face set of `K`. -/
+/-- The face set of the image complex is the direct image under {lean}`p` of the face set of
+{lean}`K`. -/
 theorem faces_imageComplex [DecidableEq E] :
     (K.imageComplex p hp).faces = (fun σ : Finset ι => σ.image p) '' K.faces := by
   rw [← PreAbstractSimplicialComplex.faces_map]
   exact congrArg PreAbstractSimplicialComplex.faces toPreAbstractSimplicialComplex_imageComplex
 
-/-- The underlying space of the image complex equals the range of the linear extension of `p`. -/
+/-- The underlying space of the image complex equals the range of the linear extension of {lean}`p`.
+-/
 @[simp]
 theorem space_imageComplex : (K.imageComplex p hp).space = range (K.linearExtension p) := by
   ext y
   simp [imageComplex_def, linearExtension_apply]
 
-/-- The vertices of the image complex are the points `p v`. -/
+/-- The vertices of the image complex are the points $`p(v)`. -/
 @[simp]
 theorem vertices_imageComplex : (K.imageComplex p hp).vertices = range p := by
   classical
@@ -145,7 +159,7 @@ theorem vertices_imageComplex : (K.imageComplex p hp).vertices = range p := by
     toPreAbstractSimplicialComplex_imageComplex, PreAbstractSimplicialComplex.singleton_mem_map_iff]
   exact exists_congr fun x => and_iff_right (K.singleton_mem x)
 
-/-- The image complex has finitely many faces exactly when `K` has. -/
+/-- The image complex has finitely many faces exactly when {lean}`K` has. -/
 @[simp]
 theorem finite_faces_imageComplex_iff : (K.imageComplex p hp).faces.Finite ↔ K.faces.Finite := by
   classical
@@ -157,8 +171,8 @@ section Map
 
 variable {F : Type*} [AddCommGroup F] [Module ℝ F] {Φ : E →ₗ[ℝ] F} {q : ι → F}
 
-/-- A linear map `Φ` with `Φ ∘ p = q` is injective on the polyhedron of the image complex of `p`
-when the linear extension of `q` is injective. -/
+/-- A linear map {lean}`Φ` with $`\Phi \circ p = q` is injective on the polyhedron of the image
+complex of {lean}`p` when the linear extension of {lean}`q` is injective. -/
 theorem injOn_space_imageComplex (hq : Injective (K.linearExtension q)) (hΦ : Φ ∘ p = q) :
     InjOn Φ (K.imageComplex p hp).space := by
   have hcomp : Φ ∘ K.linearExtension p = K.linearExtension q := funext fun y => by
@@ -167,8 +181,8 @@ theorem injOn_space_imageComplex (hq : Injective (K.linearExtension q)) (hΦ : �
   rw [space_imageComplex]
   exact Injective.injOn_range (hcomp ▸ hq)
 
-/-- A linear map `Φ` with `Φ ∘ p = q` carries the image complex of `p` onto the image complex of
-`q`, when the linear extension of `q` is injective. -/
+/-- A linear map {lean}`Φ` with $`\Phi \circ p = q` carries the image complex of {lean}`p` onto the
+image complex of {lean}`q`, when the linear extension of {lean}`q` is injective. -/
 theorem map_imageComplex (hq : Injective (K.linearExtension q)) (hΦ : Φ ∘ p = q)
     {hΦA : InjOn Φ (K.imageComplex p hp).space}
     {haff : ∀ s ∈ (K.imageComplex p hp).faces,
@@ -185,8 +199,8 @@ theorem map_imageComplex (hq : Injective (K.linearExtension q)) (hΦ : Φ ∘ p 
 
 end Map
 
-/-- The linear extension of the standard basis vectors `Pi.single v 1` reads off the barycentric
-coordinates. -/
+/-- The linear extension of the standard basis vectors {name}`Pi.single` $`v` $`1` reads off the
+barycentric coordinates. -/
 @[simp]
 theorem linearExtension_single_apply [DecidableEq ι] (y : Realization K) :
     K.linearExtension (fun v : ι => Pi.single v (1 : ℝ)) y = (y.val : ι → ℝ) := by
@@ -195,16 +209,18 @@ theorem linearExtension_single_apply [DecidableEq ι] (y : Realization K) :
     Pi.single_apply, eq_comm]
 
 variable (K) in
-/-- The linear extension of the standard basis vectors `Pi.single v 1` is injective, so they span
-the *coordinate complex* `K.imageComplex (fun v => Pi.single v 1) _` in `ι → ℝ`, whose polyhedron
-is the set of barycentric coordinate vectors of points of `|K|`. -/
+/-- The linear extension of the standard basis vectors {name}`Pi.single` $`v` $`1` is injective, so
+they span the _coordinate complex_
+$`\operatorname{imageComplex}(K, v \mapsto \operatorname{single}(v, 1))` in $`\iota \to \mathbb{R}`,
+whose polyhedron is the set of barycentric coordinate vectors of points of $`|K|`. -/
 theorem injective_linearExtension_single [DecidableEq ι] :
     Injective (K.linearExtension fun v : ι => Pi.single v (1 : ℝ)) := fun y y' h =>
   Subtype.ext (DFunLike.coe_injective (by rwa [linearExtension_single_apply,
     linearExtension_single_apply] at h))
 
-/-- A point of the realization of `K` has its barycentric coordinate vector in the coordinate
-polyhedron of a complex `L` on the same vertex type exactly when its carrier is a face of `L`. -/
+/-- A point of the realization of {lean}`K` has its barycentric coordinate vector in the coordinate
+polyhedron of a complex {lean}`L` on the same vertex type exactly when its carrier is a face of
+{lean}`L`. -/
 theorem coe_mem_space_imageComplex_single_iff [DecidableEq ι] {L : AbstractSimplicialComplex ι}
     (y : Realization K) :
     ⇑y.val ∈ (L.imageComplex _ (injective_linearExtension_single L)).space ↔
@@ -220,10 +236,11 @@ theorem coe_mem_space_imageComplex_single_iff [DecidableEq ι] {L : AbstractSimp
       linearExtension_single_apply _⟩
     simpa only [carrier_val] using mem_convexHull_carrier K y
 
-/-- For a finite vertex type `ι`, the coordinate image of the realization of `K` is the polyhedron
-of a finite geometric simplicial complex in the coordinate space `ι → ℝ`: the image complex of the
-standard basis vectors `Pi.single v 1`. Piecewise-linear statements about maps read in barycentric
-coordinates can therefore use the theory of geometric complexes. -/
+/-- For a finite vertex type {lean}`ι`, the coordinate image of the realization of {lean}`K` is the
+polyhedron of a finite geometric simplicial complex in the coordinate space $`\iota \to \mathbb{R}`:
+the image complex of the standard basis vectors {name}`Pi.single` $`v` $`1`. Piecewise-linear
+statements about maps read in barycentric coordinates can therefore use the theory of geometric
+complexes. -/
 theorem exists_space_eq_range_coe [Finite ι] (K : AbstractSimplicialComplex ι) :
     ∃ L : Geometry.SimplicialComplex ℝ (ι → ℝ), L.faces.Finite ∧
       L.space = range fun y : Realization K => (y.val : ι → ℝ) := by
@@ -233,17 +250,18 @@ theorem exists_space_eq_range_coe [Finite ι] (K : AbstractSimplicialComplex ι)
   rw [space_imageComplex]
   exact congrArg range (funext linearExtension_single_apply)
 
-/-- **Subdividing a complex compatibly with a triangulation of the image of a subcomplex.** Let
-`L` be a subcomplex of a complex `K` on a finite vertex type, and `p : ι → E` vertex data whose
-linear extension over `|L|` is injective. Every finite subdivision `J` of the image complex of `L`
-is the image, under the linear map `Fintype.linearCombination ℝ p : (ι → ℝ) → E`, of the part
-over `|L|` of a finite subdivision `M` of the coordinate complex of `K`: of the faces of `M` with
-all vertices in the coordinate polyhedron of `L`. That part is itself a subdivision of the
-coordinate complex of `L`.
+/-- *Subdividing a complex compatibly with a triangulation of the image of a subcomplex.* Let
+{lean}`L` be a subcomplex of a complex {lean}`K` on a finite vertex type, and $`p : \iota \to E`
+vertex data whose linear extension over $`|L|` is injective. Every finite subdivision {lean}`J` of
+the image complex of {lean}`L` is the image, under the linear map
+{lean}`Fintype.linearCombination ℝ p : (ι → ℝ) → E`, of the part over $`|L|` of a finite subdivision
+$`M` of the coordinate complex of {lean}`K`: of the faces of $`M` with all vertices in the
+coordinate polyhedron of {lean}`L`. That part is itself a subdivision of the coordinate complex of
+{lean}`L`.
 
-So a triangulation of the polyhedron `p(|L|)` chosen in `E`, for instance to fit it together with
-other polyhedra there, is induced by a finite subdivision of the coordinate complex of all of
-`K`. -/
+So a triangulation of the polyhedron $`p(|L|)` chosen in {lean}`E`, for instance to fit it together
+with other polyhedra there, is induced by a finite subdivision of the coordinate complex of all of
+{lean}`K`. -/
 theorem exists_isSubdivision_map_restrict_eq [Fintype ι] [DecidableEq ι]
     {L : AbstractSimplicialComplex ι} (hLK : L ≤ K) (hp : Injective (L.linearExtension p))
     {J : Geometry.SimplicialComplex ℝ E}

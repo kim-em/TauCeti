@@ -8,14 +8,19 @@ module
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Star.Retraction
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Restriction
 public import Mathlib.Topology.Homotopy.Equiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The homotopy type of an open star
 
-The open star of a set of vertices is homotopy equivalent to the realization of the full
-subcomplex on those vertices. The forward map normalizes the retained barycentric coordinates;
-the inverse is the simplicial inclusion. This packages `openStarDeformation` and
-`restrictRealizationHomeomorph` for transporting CW-type witnesses.
+The open star of a set of vertices is homotopy equivalent to the realization of the full subcomplex
+on those vertices. The forward map normalizes the retained barycentric coordinates; the inverse is
+the simplicial inclusion. This packages
+{forward_lean (ns := AbstractSimplicialComplex)}`openStarDeformation` and
+{forward_lean (ns := AbstractSimplicialComplex)}`restrictRealizationHomeomorph` for transporting
+CW-type witnesses.
 
 The complement of a full subcomplex is the open star of the complementary vertex set. After
 barycentric subdivision, this also computes the homotopy type of complements of arbitrary
@@ -23,7 +28,7 @@ subcomplexes.
 
 ## References
 
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Springer (1972),
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Springer (1972),
   Chapter 3 (full subcomplexes and simplicial neighbourhoods).
 -/
 
@@ -37,8 +42,8 @@ variable {ι : Type*} (K : AbstractSimplicialComplex ι) (s : Set ι)
 
 attribute [local instance] Classical.decEq
 
-/-- Normalizing the coordinates at the vertices of `s` gives a homotopy equivalence from
-their open star to the realization of the full subcomplex on `s`. Its inverse is the
+/-- Normalizing the coordinates at the vertices of {lean}`s` gives a homotopy equivalence from
+their open star to the realization of the full subcomplex on {lean}`s`. Its inverse is the
 simplicial inclusion. -/
 def openStarHomotopyEquiv :
     ContinuousMap.HomotopyEquiv (K.openStarRealizationSet s) (Realization (K.restrict s)) := by

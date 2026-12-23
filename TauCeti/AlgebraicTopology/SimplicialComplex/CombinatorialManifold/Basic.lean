@@ -9,59 +9,65 @@ public import TauCeti.AlgebraicTopology.SimplicialComplex.Subdivision.Stellar.Eq
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Simplex.Link
 import Mathlib.Data.Nat.Cast.Order.Basic
 import Mathlib.Tactic.NormNum.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Combinatorial balls, spheres, and manifolds
 
-A simplicial complex is a **combinatorial `n`-ball** when it is stellar equivalent to the standard
-`n`-simplex, and a **combinatorial `n`-sphere** when it is stellar equivalent to the boundary of
-the standard `(n+1)`-simplex. A complex is a **combinatorial `n`-manifold** when the link of each
-of its vertices is a combinatorial `(n-1)`-sphere — an interior vertex — or a combinatorial
-`(n-1)`-ball — a boundary vertex. This is the simplicial side of piecewise-linear topology: the
+A simplicial complex is a *combinatorial $`n`-ball* when it is stellar equivalent to the standard
+$`n`-simplex, and a *combinatorial $`n`-sphere* when it is stellar equivalent to the boundary of
+the standard $`(n+1)`-simplex. A complex is a *combinatorial $`n`-manifold* when the link of each
+of its vertices is a combinatorial $`(n-1)`-sphere — an interior vertex — or a combinatorial
+$`(n-1)`-ball — a boundary vertex. This is the simplicial side of piecewise-linear topology: the
 definition of a complex that has the correct links to be a manifold.
 
-The models are the complexes of `Simplex.Basic`: `simplex V` for a vertex set of `n + 1`
-elements, and `simplexBoundary V` for one of `n + 2` elements, so that both models have dimension
-`n`. They are compared using
-`PreAbstractSimplicialComplex.StellarEquivalentUpToRelabeling`, which injectively relabels both
-complexes in a common enlarged vertex type; the comparison relation therefore quantifies over
+The models are the complexes of {module}`TauCeti.AlgebraicTopology.SimplicialComplex.Simplex.Basic`:
+{forward_lean (ns := PreAbstractSimplicialComplex.IsCombinatorialBall)}`simplex V` for a vertex set
+of $`n + 1` elements, and
+{forward_lean (ns := PreAbstractSimplicialComplex.IsCombinatorialBall)}`simplexBoundary V` for one
+of $`n + 2` elements, so that both models have dimension $`n`. They are compared using
+{name}`PreAbstractSimplicialComplex.StellarEquivalentUpToRelabeling`, which injectively relabels
+both complexes in a common enlarged vertex type; the comparison relation therefore quantifies over
 the chosen vertex names.
 
-## The dimension convention, and why `0` is a separate case
+## The dimension convention, and why $`0` is a separate case
 
-`IsCombinatorialManifold` is defined by cases on the dimension rather than through a truncated
-subtraction. The link of a vertex of a `0`-manifold — a discrete set of points — is the void
-complex, which is neither a combinatorial ball nor a combinatorial sphere in any dimension `≥ 0`;
-writing the link condition with `n - 1` in `ℕ` would therefore make the `0`-dimensional case
-silently wrong rather than merely unused. The two cases are exposed by
-`PreAbstractSimplicialComplex.isCombinatorialManifold_zero_iff` and
-`PreAbstractSimplicialComplex.isCombinatorialManifold_succ_iff`.
+{forward (full := PreAbstractSimplicialComplex.IsCombinatorialManifold)}`IsCombinatorialManifold` is
+defined by cases on the dimension rather than through a truncated subtraction. The link of a vertex
+of a $`0`-manifold — a discrete set of points — is the void complex, which is neither a
+combinatorial ball nor a combinatorial sphere in any dimension $`\ge 0`; writing the link condition
+with $`n - 1` in $`\mathbb{N}` would therefore make the $`0`-dimensional case silently wrong rather
+than merely unused. The two cases are exposed by
+{forward}`PreAbstractSimplicialComplex.isCombinatorialManifold_zero_iff` and
+{forward}`PreAbstractSimplicialComplex.isCombinatorialManifold_succ_iff`.
 
 ## Main definitions
 
-* `PreAbstractSimplicialComplex.IsCombinatorialBall`
-* `PreAbstractSimplicialComplex.IsCombinatorialSphere`
-* `PreAbstractSimplicialComplex.IsCombinatorialManifold`
+* {forward}`PreAbstractSimplicialComplex.IsCombinatorialBall`
+* {forward}`PreAbstractSimplicialComplex.IsCombinatorialSphere`
+* {forward}`PreAbstractSimplicialComplex.IsCombinatorialManifold`
 
 ## Main results
 
-* `PreAbstractSimplicialComplex.IsCombinatorialBall.dimension_eq` and
-  `PreAbstractSimplicialComplex.IsCombinatorialSphere.dimension_eq`: a combinatorial `n`-ball and
-  a combinatorial `n`-sphere both have dimension `n`.
-* `PreAbstractSimplicialComplex.isCombinatorialManifold_simplex`: the standard `n`-simplex is
-  a combinatorial `n`-manifold.
-* `PreAbstractSimplicialComplex.isCombinatorialManifold_simplexBoundary`: the boundary of the
-  standard `(n+1)`-simplex is a combinatorial `n`-manifold.
-* `PreAbstractSimplicialComplex.IsCombinatorialManifold.dimension_le`: a combinatorial
-  `n`-manifold has dimension at most `n`.
-* `PreAbstractSimplicialComplex.IsCombinatorialManifold.dimension_eq`: a nonvoid combinatorial
-  `n`-manifold has dimension exactly `n`.
+* {forward}`PreAbstractSimplicialComplex.IsCombinatorialBall.dimension_eq` and
+  {forward}`PreAbstractSimplicialComplex.IsCombinatorialSphere.dimension_eq`: a combinatorial
+  $`n`-ball and a combinatorial $`n`-sphere both have dimension $`n`.
+* {forward}`PreAbstractSimplicialComplex.isCombinatorialManifold_simplex`: the standard $`n`-simplex
+  is a combinatorial $`n`-manifold.
+* {forward}`PreAbstractSimplicialComplex.isCombinatorialManifold_simplexBoundary`: the boundary of
+  the standard $`(n+1)`-simplex is a combinatorial $`n`-manifold.
+* {forward}`PreAbstractSimplicialComplex.IsCombinatorialManifold.dimension_le`: a combinatorial
+  $`n`-manifold has dimension at most $`n`.
+* {forward}`PreAbstractSimplicialComplex.IsCombinatorialManifold.dimension_eq`: a nonvoid
+  combinatorial $`n`-manifold has dimension exactly $`n`.
 
 ## References
 
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Springer (1972),
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Springer (1972),
   Chapters 2 and 3.
-* W. B. R. Lickorish, *Simplicial moves on complexes and manifolds*, Geom. Topol. Monogr. 2
+* W. B. R. Lickorish, _Simplicial moves on complexes and manifolds_, Geom. Topol. Monogr. 2
   (1999), 299-320.
 -/
 
@@ -74,14 +80,14 @@ variable {ι : Type*} [DecidableEq ι] {K L : PreAbstractSimplicialComplex ι} {
 
 /-! ### Combinatorial balls and spheres -/
 
-/-- `K` is a **combinatorial `n`-ball** when it is stellar equivalent up to relabeling to the
-simplex on some `(n + 1)`-element vertex set, the standard `n`-simplex. -/
+/-- {lean}`K` is a *combinatorial {lean}`n`-ball* when it is stellar equivalent up to relabeling to
+the simplex on some $`(n + 1)`-element vertex set, the standard {lean}`n`-simplex. -/
 def IsCombinatorialBall (K : PreAbstractSimplicialComplex ι) (n : ℕ) : Prop :=
   ∃ V : Finset ι, V.card = n + 1 ∧ StellarEquivalentUpToRelabeling K (simplex V)
 
-/-- `K` is a **combinatorial `n`-sphere** when it is stellar equivalent up to relabeling to the
-boundary of the simplex on some `(n + 2)`-element vertex set, the boundary of the standard
-`(n+1)`-simplex. -/
+/-- {lean}`K` is a *combinatorial {lean}`n`-sphere* when it is stellar equivalent up to relabeling
+to the boundary of the simplex on some $`(n + 2)`-element vertex set, the boundary of the standard
+$`(n+1)`-simplex. -/
 def IsCombinatorialSphere (K : PreAbstractSimplicialComplex ι) (n : ℕ) : Prop :=
   ∃ V : Finset ι, V.card = n + 2 ∧ StellarEquivalentUpToRelabeling K (simplexBoundary V)
 
@@ -98,11 +104,11 @@ theorem isCombinatorialSphere_iff :
         StellarEquivalentUpToRelabeling K (simplexBoundary V) :=
   Iff.rfl
 
-/-- The standard `n`-simplex is a combinatorial `n`-ball, with no moves needed. -/
+/-- The standard {lean}`n`-simplex is a combinatorial {lean}`n`-ball, with no moves needed. -/
 theorem isCombinatorialBall_simplex (hV : V.card = n + 1) : IsCombinatorialBall (simplex V) n :=
   ⟨V, hV, StellarEquivalentUpToRelabeling.refl _⟩
 
-/-- The boundary of the standard `(n+1)`-simplex is a combinatorial `n`-sphere, with no moves
+/-- The boundary of the standard $`(n+1)`-simplex is a combinatorial {lean}`n`-sphere, with no moves
 needed. -/
 theorem isCombinatorialSphere_simplexBoundary (hV : V.card = n + 2) :
     IsCombinatorialSphere (simplexBoundary V) n :=
@@ -179,7 +185,7 @@ theorem IsCombinatorialSphere.stellarSubdivision (h : IsCombinatorialSphere K n)
     IsCombinatorialSphere (stellarSubdivision K σ v) n :=
   (stellarEquivalent_stellarSubdivision hσ hv).isCombinatorialSphere_iff.mp h
 
-/-- A combinatorial `n`-ball has dimension `n`. -/
+/-- A combinatorial {lean}`n`-ball has dimension {lean}`n`. -/
 theorem IsCombinatorialBall.dimension_eq (h : IsCombinatorialBall K n) :
     dimension K = (n : WithBot ℕ∞) := by
   obtain ⟨V, hV, he⟩ := h
@@ -187,7 +193,7 @@ theorem IsCombinatorialBall.dimension_eq (h : IsCombinatorialBall K n) :
   rw [← he.dimension_eq, dimension_simplex hne, hV]
   norm_num
 
-/-- A combinatorial `n`-sphere has dimension `n`. -/
+/-- A combinatorial {lean}`n`-sphere has dimension {lean}`n`. -/
 theorem IsCombinatorialSphere.dimension_eq (h : IsCombinatorialSphere K n) :
     dimension K = (n : WithBot ℕ∞) := by
   obtain ⟨V, hV, he⟩ := h
@@ -236,16 +242,16 @@ theorem IsCombinatorialSphere.stellarSubdivision_iff {σ : Finset ι} (hσne : �
       IsCombinatorialSphere K n :=
   (stellarEquivalent_stellarSubdivision_of_nonempty hσne hv).symm.isCombinatorialSphere_iff
 
-/-- If starring `σ` at a fresh vertex `v` yields a combinatorial ball, the original precomplex was
-already a combinatorial ball. -/
+/-- If starring {lean}`σ` at a fresh vertex {lean}`v` yields a combinatorial ball, the original
+precomplex was already a combinatorial ball. -/
 theorem IsCombinatorialBall.of_stellarSubdivision {σ : Finset ι} (hv : ({v} : Finset ι) ∉ K)
     (h : IsCombinatorialBall (PreAbstractSimplicialComplex.stellarSubdivision K σ v) n) :
     IsCombinatorialBall K n :=
   σ.eq_empty_or_nonempty.elim (fun h0 => (h.ne_bot (h0 ▸ stellarSubdivision_empty K v)).elim)
     fun hσne => (IsCombinatorialBall.stellarSubdivision_iff hσne hv).mp h
 
-/-- If starring `σ` at a fresh vertex `v` yields a combinatorial sphere, the original precomplex
-was already a combinatorial sphere. -/
+/-- If starring {lean}`σ` at a fresh vertex {lean}`v` yields a combinatorial sphere, the original
+precomplex was already a combinatorial sphere. -/
 theorem IsCombinatorialSphere.of_stellarSubdivision {σ : Finset ι} (hv : ({v} : Finset ι) ∉ K)
     (h : IsCombinatorialSphere (PreAbstractSimplicialComplex.stellarSubdivision K σ v) n) :
     IsCombinatorialSphere K n :=
@@ -254,11 +260,11 @@ theorem IsCombinatorialSphere.of_stellarSubdivision {σ : Finset ι} (hv : ({v} 
 
 /-! ### Combinatorial manifolds -/
 
-/-- `K` is a **combinatorial `n`-manifold** when the link of each of its vertices is a
-combinatorial `(n-1)`-sphere (an interior vertex) or a combinatorial `(n-1)`-ball (a boundary
+/-- {lean}`K` is a *combinatorial $`n`-manifold* when the link of each of its vertices is a
+combinatorial $`(n-1)`-sphere (an interior vertex) or a combinatorial $`(n-1)`-ball (a boundary
 vertex).
 
-The dimension is matched against rather than decremented: in dimension `0` the condition is that
+The dimension is matched against rather than decremented: in dimension $`0` the condition is that
 every vertex has void link, which is what a discrete set of points satisfies, and which no
 combinatorial ball or sphere does. -/
 def IsCombinatorialManifold (K : PreAbstractSimplicialComplex ι) : ℕ → Prop
@@ -266,7 +272,7 @@ def IsCombinatorialManifold (K : PreAbstractSimplicialComplex ι) : ℕ → Prop
   | n + 1 => ∀ ⦃v : ι⦄, ({v} : Finset ι) ∈ K →
       IsCombinatorialSphere (link K {v}) n ∨ IsCombinatorialBall (link K {v}) n
 
-/-- In dimension `0` the link condition says that every vertex has void link. -/
+/-- In dimension $`0` the link condition says that every vertex has void link. -/
 theorem isCombinatorialManifold_zero_iff :
     IsCombinatorialManifold K 0 ↔ ∀ ⦃v : ι⦄, ({v} : Finset ι) ∈ K → link K {v} = ⊥ :=
   Iff.rfl
@@ -278,7 +284,7 @@ theorem isCombinatorialManifold_succ_iff :
       IsCombinatorialSphere (link K {v}) n ∨ IsCombinatorialBall (link K {v}) n :=
   Iff.rfl
 
-/-- The void precomplex is vacuously a combinatorial `n`-manifold in every dimension. -/
+/-- The void precomplex is vacuously a combinatorial {lean}`n`-manifold in every dimension. -/
 @[simp]
 theorem isCombinatorialManifold_bot :
     IsCombinatorialManifold (⊥ : PreAbstractSimplicialComplex ι) n := by
@@ -286,7 +292,7 @@ theorem isCombinatorialManifold_bot :
   | zero => exact isCombinatorialManifold_zero_iff.mpr fun _ hv => hv.elim
   | succ _ => exact isCombinatorialManifold_succ_iff.mpr fun _ hv => hv.elim
 
-/-- The standard `n`-simplex is a combinatorial `n`-manifold. -/
+/-- The standard {lean}`n`-simplex is a combinatorial {lean}`n`-manifold. -/
 theorem isCombinatorialManifold_simplex (hV : V.card = n + 1) :
     IsCombinatorialManifold (simplex V) n := by
   cases n with
@@ -304,7 +310,7 @@ theorem isCombinatorialManifold_simplex (hV : V.card = n + 1) :
       exact Or.inr (isCombinatorialBall_link_simplex hV
         (Finset.singleton_subset_iff.mpr hvmem) (by simp))
 
-/-- The boundary of the standard `(n+1)`-simplex is a combinatorial `n`-manifold. -/
+/-- The boundary of the standard $`(n+1)`-simplex is a combinatorial {lean}`n`-manifold. -/
 theorem isCombinatorialManifold_simplexBoundary (hV : V.card = n + 2) :
     IsCombinatorialManifold (simplexBoundary V) n := by
   cases n with
@@ -323,7 +329,7 @@ theorem isCombinatorialManifold_simplexBoundary (hV : V.card = n + 2) :
       exact Or.inl (isCombinatorialSphere_link_simplexBoundary hV
         (Finset.singleton_subset_iff.mpr hvmem) (by simp))
 
-/-- A combinatorial `n`-manifold has dimension at most `n`. -/
+/-- A combinatorial {lean}`n`-manifold has dimension at most {lean}`n`. -/
 theorem IsCombinatorialManifold.dimension_le (h : IsCombinatorialManifold K n) :
     dimension K ≤ (n : WithBot ℕ∞) := by
   refine dimension_le_iff.mpr fun σ hσ => ?_
@@ -354,7 +360,7 @@ theorem IsCombinatorialManifold.dimension_le (h : IsCombinatorialManifold K n) :
   have : σ.card - 1 ≤ n := by omega
   exact_mod_cast this
 
-/-- A nonvoid combinatorial `n`-manifold has dimension exactly `n`. -/
+/-- A nonvoid combinatorial {lean}`n`-manifold has dimension exactly {lean}`n`. -/
 theorem IsCombinatorialManifold.dimension_eq (h : IsCombinatorialManifold K n) (hK : K ≠ ⊥) :
     dimension K = (n : WithBot ℕ∞) := by
   apply le_antisymm h.dimension_le

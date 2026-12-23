@@ -16,6 +16,9 @@ import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Finite
 import TauCeti.AlgebraicTopology.SimplicialComplex.Subdivision.Edgewise.Fatness
 import TauCeti.Analysis.Convex.Interpolation
 import TauCeti.Topology.MetricSpace.Lebesgue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform approximation in values on edgewise subdivisions
@@ -31,27 +34,27 @@ images. This is the zeroth-order part of secant approximation in smooth triangul
 
 In the same way, a continuous map varies arbitrarily little on every face of a sufficiently fine
 edgewise subdivision of a simplex. For a complex with finitely many faces, the bounds on the
-individual faces combine: a continuous map of its realization varies by less than any `ε` on the
-image of every closed simplex of all sufficiently fine edgewise subdivisions. Likewise, every open
-cover of the compact realization has a Lebesgue number in its finite vertex coordinate space, so
-the closed simplices of all sufficiently fine edgewise subdivisions lie in members of the cover.
+individual faces combine: a continuous map of its realization varies by less than any $`\varepsilon`
+on the image of every closed simplex of all sufficiently fine edgewise subdivisions. Likewise, every
+open cover of the compact realization has a Lebesgue number in its finite vertex coordinate space,
+so the closed simplices of all sufficiently fine edgewise subdivisions lie in members of the cover.
 
 ## Main results
 
-* `Continuous.eventually_norm_sum_smul_sub_lt_edgewiseSubdivision`: the secant maps of a continuous
-  map on a closed simplex approximate it uniformly on fine edgewise subdivisions.
-* `Continuous.eventually_norm_sub_lt_edgewiseSubdivision`: a continuous map of the realization of
-  a finite complex varies arbitrarily little on every closed simplex of all fine edgewise
-  subdivisions.
-* `AbstractSimplicialComplex.eventually_forall_exists_range_subset_edgewiseSubdivision`: the closed
-  simplices of all fine edgewise subdivisions of a finite complex refine any open cover of its
-  realization.
+* {forward}`Continuous.eventually_norm_sum_smul_sub_lt_edgewiseSubdivision`: the secant maps of a
+  continuous map on a closed simplex approximate it uniformly on fine edgewise subdivisions.
+* {forward}`Continuous.eventually_norm_sub_lt_edgewiseSubdivision`: a continuous map of the
+  realization of a finite complex varies arbitrarily little on every closed simplex of all fine
+  edgewise subdivisions.
+* {forward}`AbstractSimplicialComplex.eventually_forall_exists_range_subset_edgewiseSubdivision`:
+  the closed simplices of all fine edgewise subdivisions of a finite complex refine any open cover
+  of its realization.
 
 ## References
 
-* J. Munkres, *Elementary Differential Topology*, Annals of Math. Studies 54 (1966),
+* J. Munkres, _Elementary Differential Topology_, Annals of Math. Studies 54 (1966),
   Chapter II, Section 9 (secant approximations) and Theorems 10.5–10.6.
-* H. Freudenthal, *Simplizialzerlegungen von beschränkter Flachheit*, Ann. of Math. 43
+* H. Freudenthal, _Simplizialzerlegungen von beschränkter Flachheit_, Ann. of Math. 43
   (1942), 580–582.
 -/
 
@@ -60,8 +63,8 @@ public section
 open AbstractSimplicialComplex PreAbstractSimplicialComplex Filter
 
 /-- The secant maps of a continuous map on a closed simplex approximate it uniformly in
-value on all faces of sufficiently fine edgewise subdivisions. Here `p` places the vertices
-of a subdivision face in the original simplex, and `q` is their barycentre with weights `x`.
+value on all faces of sufficiently fine edgewise subdivisions. Here $`p` places the vertices
+of a subdivision face in the original simplex, and $`q` is their barycentre with weights $`x`.
 The ambient complex and its vertex type need not be finite. -/
 theorem Continuous.eventually_norm_sum_smul_sub_lt_edgewiseSubdivision
     {ι E : Type*} [LinearOrder ι] [SeminormedAddCommGroup E] [NormedSpace ℝ E]
@@ -100,8 +103,8 @@ theorem Continuous.eventually_norm_sum_smul_sub_lt_edgewiseSubdivision
       (fun a => StandardSimplex.nonneg x a) hweights hdist (e q) hq'
 
 /-- A continuous map on a closed simplex varies arbitrarily little on all faces of sufficiently
-fine edgewise subdivisions. Here `p` places the vertices of a subdivision face in the original
-simplex, and `q` and `r` are their barycentres with weights `x` and `y`. The ambient complex and
+fine edgewise subdivisions. Here $`p` places the vertices of a subdivision face in the original
+simplex, and $`q` and $`r` are their barycentres with weights $`x` and $`y`. The ambient complex and
 its vertex type need not be finite. -/
 theorem Continuous.eventually_norm_sub_lt_of_mem_edgewiseSubdivision
     {ι E : Type*} [LinearOrder ι] [SeminormedAddCommGroup E]
@@ -150,10 +153,10 @@ theorem Continuous.eventually_norm_sub_lt_of_mem_edgewiseSubdivision
   simpa only [Function.comp_apply, Homeomorph.symm_apply_apply, dist_eq_norm] using hgη hdist
 
 open TauCeti.SetLike in
-/-- **The simplices of fine edgewise subdivisions have small images.** Let `f` be a continuous map
-of the realization of a complex `K` with finitely many faces into a seminormed group. For all
-sufficiently large `k`, `f` varies by less than `ε` on the image in `|K|` of every closed simplex
-of the `k`-th edgewise subdivision of `K`. -/
+/-- *The simplices of fine edgewise subdivisions have small images.* Let {lean}`f` be a continuous
+map of the realization of a complex {lean}`K` with finitely many faces into a seminormed group. For
+all sufficiently large $`k`, {lean}`f` varies by less than {lean}`ε` on the image in $`|K|` of every
+closed simplex of the $`k`-th edgewise subdivision of {lean}`K`. -/
 theorem Continuous.eventually_norm_sub_lt_edgewiseSubdivision
     {ι E : Type*} [LinearOrder ι] [SeminormedAddCommGroup E] {K : AbstractSimplicialComplex ι}
     {f : Realization K → E} (hf : Continuous f) (hK : K.faces.Finite) {ε : ℝ} (hε : 0 < ε) :
@@ -179,10 +182,10 @@ theorem Continuous.eventually_norm_sub_lt_edgewiseSubdivision
     (fun i => edgewiseSubdivisionFaceMap_apply_eq_sum_edgewiseVertexPoint hρσ y i)
 
 open TauCeti.SetLike in
-/-- **Fine edgewise subdivisions refine open covers.** Let `K` be a complex with finitely many
-faces and `U` an open cover of its realization. For all sufficiently large `k`, the image in `|K|`
-of every closed simplex of the `k`-th edgewise subdivision of `K` lies in a member of the cover.
-This is the Lebesgue number lemma for edgewise subdivisions. -/
+/-- *Fine edgewise subdivisions refine open covers.* Let {lean}`K` be a complex with finitely many
+faces and {lean}`U` an open cover of its realization. For all sufficiently large $`k`, the image in
+$`|K|` of every closed simplex of the $`k`-th edgewise subdivision of {lean}`K` lies in a member of
+the cover. This is the Lebesgue number lemma for edgewise subdivisions. -/
 theorem AbstractSimplicialComplex.eventually_forall_exists_range_subset_edgewiseSubdivision
     {ι : Type*} [LinearOrder ι] {K : AbstractSimplicialComplex ι} (hK : K.faces.Finite)
     {α : Sort*} {U : α → Set (Realization K)} (hU : ∀ i, IsOpen (U i))

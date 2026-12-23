@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicTopology.RationalHomotopy.PolynomialSimplex.Coordinates
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 
+set_option doc.verso true
+
 /-!
 # Polynomial coordinate pullbacks
 

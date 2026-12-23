@@ -8,34 +8,40 @@ module
 public import TauCeti.AlgebraicTopology.Homotopy.Hurewicz.One.Basic
 public import TauCeti.AlgebraicTopology.SemilocallySimplyConnected.On
 public import Mathlib.Topology.LocallyConstant.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The homology class of a continuous family of loops is locally constant
 
-Let `γ y` be a loop at `a y` in a locally path-connected space `X`, depending continuously on a
-parameter `y`. If `X` is semilocally simply connected along `γ y₀`, then a loop `γ y` near `γ y₀`
-lies in a common tube with it, so the two loops are conjugate by a short path between their base
-points (`TauCeti.eventually_exists_path_trans_homotopic_trans_of_semilocallySimplyConnectedOn`).
-Conjugate loops have the same class in the first singular homology `H₁(X; R)`, so the class of
-`γ y` is that of `γ y₀` for all `y` near `y₀`
-(`TauCeti.eventually_loopClass_eq_of_semilocallySimplyConnectedOn`). In a semilocally simply
-connected, locally path-connected space, such as a manifold, the class of a continuous family of
-loops is therefore locally constant in the parameter (`TauCeti.isLocallyConstant_loopClass`).
+Let $`\gamma y` be a loop at $`a(y)` in a locally path-connected space $`X`, depending continuously
+on a parameter $`y`. If $`X` is semilocally simply connected along $`\gamma y_0`, then a loop
+$`\gamma y` near $`\gamma y_0` lies in a common tube with it, so the two loops are conjugate by a
+short path between their base points
+({name}`TauCeti.eventually_exists_path_trans_homotopic_trans_of_semilocallySimplyConnectedOn`).
+Conjugate loops have the same class in the first singular homology $`H_1(X; R)`, so the class of
+$`\gamma y` is that of $`\gamma y_0` for all $`y` near $`y_0`
+({forward}`TauCeti.eventually_loopClass_eq_of_semilocallySimplyConnectedOn`). In a semilocally
+simply connected, locally path-connected space, such as a manifold, the class of a continuous family
+of loops is therefore locally constant in the parameter
+({forward}`TauCeti.isLocallyConstant_loopClass`).
 
 The base points may move, so this is a statement about free homotopy. For example, the classes in
-`H₁` of the closed orbits of a family of flows are constant along a continuous family of periodic
+$`H_1` of the closed orbits of a family of flows are constant along a continuous family of periodic
 points, even when the fixed set carrying the family is not locally connected.
 
 ## Main results
 
-* `TauCeti.eventually_loopClass_eq_of_semilocallySimplyConnectedOn`: near a loop along which the
-  space is semilocally simply connected, the class of a continuous family of loops is constant.
-* `TauCeti.isLocallyConstant_loopClass`: in a semilocally simply connected, locally path-connected
-  space, the class of a continuous family of loops is locally constant.
+* {forward}`TauCeti.eventually_loopClass_eq_of_semilocallySimplyConnectedOn`: near a loop along
+  which the space is semilocally simply connected, the class of a continuous family of loops is
+  constant.
+* {forward}`TauCeti.isLocallyConstant_loopClass`: in a semilocally simply connected, locally
+  path-connected space, the class of a continuous family of loops is locally constant.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 1.1 and Theorem 2A.1.
+* A. Hatcher, _Algebraic Topology_, Section 1.1 and Theorem 2A.1.
 -/
 
 public section
@@ -49,9 +55,10 @@ universe u
 variable (R : Type u) [Ring R] {X : Type u} [TopologicalSpace X] [LocallyPathConnectedSpace X]
   {Y : Type*} [TopologicalSpace Y] {a : Y → X}
 
-/-- In a locally path-connected space, let `γ y` be a loop at `a y` depending continuously on a
-parameter `y`, and suppose the space is semilocally simply connected along `γ y₀`. Then for `y`
-near `y₀` the loop `γ y` has the same class as `γ y₀` in the first singular homology. -/
+/-- In a locally path-connected space, let $`\gamma y` be a loop at $`a(y)` depending continuously
+on a parameter $`y`, and suppose the space is semilocally simply connected along {lean}`γ y₀`. Then
+for $`y` near {lean}`y₀` the loop $`\gamma y` has the same class as {lean}`γ y₀` in the first
+singular homology. -/
 theorem eventually_loopClass_eq_of_semilocallySimplyConnectedOn (γ : ∀ y, Path (a y) (a y))
     (hγ : Continuous ↿γ) {y₀ : Y} (hslsc : SemilocallySimplyConnectedOn (range (γ y₀))) :
     ∀ᶠ y in 𝓝 y₀, loopClass R (X := TopCat.of X) (γ y) = loopClass R (X := TopCat.of X) (γ y₀) := by
@@ -65,9 +72,9 @@ theorem eventually_loopClass_eq_of_semilocallySimplyConnectedOn (γ : ∀ y, Pat
   convert sub_mem (add_mem (neg_mem h) h₁) h₀ using 1
   abel
 
-/-- **The class of a continuous family of loops is locally constant.** In a semilocally simply
-connected, locally path-connected space, let `γ y` be a loop at `a y` depending continuously on a
-parameter `y`. Then its class in the first singular homology is locally constant in `y`. -/
+/-- *The class of a continuous family of loops is locally constant.* In a semilocally simply
+connected, locally path-connected space, let $`\gamma y` be a loop at $`a(y)` depending continuously
+on a parameter $`y`. Then its class in the first singular homology is locally constant in $`y`. -/
 theorem isLocallyConstant_loopClass [SemilocallySimplyConnectedSpace X]
     (γ : ∀ y, Path (a y) (a y)) (hγ : Continuous ↿γ) :
     IsLocallyConstant fun y ↦ loopClass R (X := TopCat.of X) (γ y) :=

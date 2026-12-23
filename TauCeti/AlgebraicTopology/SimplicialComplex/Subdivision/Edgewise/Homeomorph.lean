@@ -12,44 +12,47 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import Mathlib.MeasureTheory.Measure.Real
 import TauCeti.Algebra.Order.BigOperators.Sum.UnitSlices
 import TauCeti.AlgebraicTopology.SimplicialComplex.Subdivision.Edgewise.ClosedMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The edgewise subdivision realization homeomorphism
 
-For `k ≠ 0`, the canonical map from the realization of the `k`-th edgewise subdivision of a
-simplicial complex `K` with linearly ordered vertices to the realization of `K` is a
+For $`k \ne 0`, the canonical map from the realization of the $`k`-th edgewise subdivision of a
+simplicial complex $`K` with linearly ordered vertices to the realization of $`K` is a
 homeomorphism. It is injective by
-`AbstractSimplicialComplex.edgewiseSubdivisionRealizationMap_injective` and closed by
-`AbstractSimplicialComplex.isClosedMap_of_edgewisePoint_formula`; this file proves that it is
+{name}`AbstractSimplicialComplex.edgewiseSubdivisionRealizationMap_injective` and closed by
+{name}`AbstractSimplicialComplex.isClosedMap_of_edgewisePoint_formula`; this file proves that it is
 surjective and assembles the homeomorphism. So the edgewise subdivision is a subdivision in the
 geometric sense, and transporting a triangulation along this homeomorphism refines it into
 simplices which are small and uniformly fat.
 
-Let `y` be a point of `|K|` with carrier `σ`, and for a vertex `i` let `S i` be the coordinate
-sum of `y` over the vertices of `σ` that are `≤ i`. For `t ∈ [0, 1)` let `Q t` be the first
-vertex `i` of `σ` with `t < S i`. To an offset `θ ∈ [0, 1)` assign the monotone `k`-tuple whose
-entry `l` is `Q ((l + θ) / k)`. As `θ` increases these tuples increase, and any two of them
-interleave, so the tuples assigned to the offsets in `[0, 1)` span a face of the subdivision.
-Give the tuple `u` the barycentric coordinate equal to the length of the set of offsets assigned
-to `u`. For a lower set `p` of vertices, entry `l` of the tuple of `θ` lies in `p` exactly when
-`l + θ < k * P`, where `P` is the coordinate sum of `y` over `p`; summing these lengths over `l`
-gives `k * P`. Taking `p` to be the vertices `≤ i` and `< i` shows that the point with these
-coordinates is mapped to `y`.
+Let $`y` be a point of $`|K|` with carrier $`\sigma`, and for a vertex $`i` let $`S(i)` be the
+coordinate sum of $`y` over the vertices of $`\sigma` that are $`\le i`. For $`t \in [0, 1)` let
+$`Q(t)` be the first vertex $`i` of $`\sigma` with $`t < S(i)`. To an offset $`\theta \in [0, 1)`
+assign the monotone $`k`-tuple whose entry $`l` is $`Q ((l + \theta) / k)`. As $`\theta` increases
+these tuples increase, and any two of them interleave, so the tuples assigned to the offsets in
+$`[0, 1)` span a face of the subdivision. Give the tuple $`u` the barycentric coordinate equal to
+the length of the set of offsets assigned to $`u`. For a lower set $`p` of vertices, entry $`l` of
+the tuple of $`\theta` lies in $`p` exactly when $`l + \theta < k \cdot P`, where $`P` is the
+coordinate sum of $`y` over $`p`; summing these lengths over $`l` gives $`k \cdot P`. Taking $`p` to
+be the vertices $`\le i` and $`< i` shows that the point with these coordinates is mapped to $`y`.
 
 ## Main results
 
-* `AbstractSimplicialComplex.edgewiseSubdivisionRealizationMap_surjective`: the edgewise
-  realization map is surjective for `k ≠ 0`.
-* `AbstractSimplicialComplex.isClosedMap_edgewiseSubdivisionRealizationMap`: the edgewise
+* {forward}`AbstractSimplicialComplex.edgewiseSubdivisionRealizationMap_surjective`: the edgewise
+  realization map is surjective for $`k \ne 0`.
+* {forward}`AbstractSimplicialComplex.isClosedMap_edgewiseSubdivisionRealizationMap`: the edgewise
   realization map is closed.
-* `AbstractSimplicialComplex.edgewiseSubdivisionRealizationHomeomorph`: the canonical
-  homeomorphism from the realization of the `k`-th edgewise subdivision to the realization of `K`.
+* {forward}`AbstractSimplicialComplex.edgewiseSubdivisionRealizationHomeomorph`: the canonical
+  homeomorphism from the realization of the $`k`-th edgewise subdivision to the realization of $`K`.
 
 ## References
 
-* H. Freudenthal, *Simplizialzerlegungen von beschränkter Flachheit*, Ann. of Math. 43 (1942),
+* H. Freudenthal, _Simplizialzerlegungen von beschränkter Flachheit_, Ann. of Math. 43 (1942),
   580–582.
-* H. Edelsbrunner, D. R. Grayson, *Edgewise subdivision of a simplex*, Discrete Comput. Geom. 24
+* H. Edelsbrunner, D. R. Grayson, _Edgewise subdivision of a simplex_, Discrete Comput. Geom. 24
   (2000), 707–719.
 -/
 
@@ -69,8 +72,8 @@ omit [LinearOrder ι] in
 private theorem sum_support : ∑ j ∈ y.val.support, y.val j = 1 := by
   rw [← Realization.sum_eq_one K y, Finsupp.sum]
 
-/-- The first vertex `j` of the carrier of `y` at which the coordinate sum of `y` over the
-vertices `≤ j` exceeds `t`, or the last vertex of the carrier if there is none. -/
+/-- The first vertex $`j` of the carrier of {lean}`y` at which the coordinate sum of {lean}`y` over
+the vertices $`\le j` exceeds {lean}`t`, or the last vertex of the carrier if there is none. -/
 private def quantile (t : ℝ) : ι :=
   (insert (y.val.support.max' (support_nonempty K y))
     {j ∈ y.val.support | t < ∑ j' ∈ y.val.support with j' ≤ j, y.val j'}).min' (insert_nonempty _ _)
@@ -93,8 +96,8 @@ private theorem quantile_mono : Monotone (quantile y) := by
   exact htt'.trans_lt hj
 
 variable {y} in
-/-- For `0 ≤ t < 1` and a lower set `p` of vertices, the vertex `quantile y t` lies in `p` exactly
-when `t` is below the coordinate sum of `y` over `p`. -/
+/-- For $`0 \le t < 1` and a lower set {lean}`p` of vertices, the vertex {lean}`quantile y t` lies
+in {lean}`p` exactly when {lean}`t` is below the coordinate sum of {lean}`y` over {lean}`p`. -/
 private theorem quantile_mem_iff {t : ℝ} (h₀ : 0 ≤ t) (h₁ : t < 1) {p : ι → Prop}
     [DecidablePred p] (hp : Antitone p) :
     p (quantile y t) ↔ t < ∑ j ∈ y.val.support with p j, y.val j := by
@@ -134,8 +137,9 @@ private theorem quantile_mem_iff {t : ℝ} (h₀ : 0 ≤ t) (h₁ : t < 1) {p : 
         exact hlt _ hm's hm'm
     linarith [sum_le_sum_of_subset_of_nonneg hsub fun j _ _ => hy0 j]
 
-/-- The monotone `k`-tuple of vertices which the preimage of `y` under the edgewise realization
-map assigns to the offset `θ`: its entry `l` is `quantile y ((l + θ) / k)`. -/
+/-- The monotone {lean}`k`-tuple of vertices which the preimage of {lean}`y` under the edgewise
+realization map assigns to the offset {lean}`θ`: its entry $`l` is
+$`\operatorname{quantile}(y, (l + \theta) / k)`. -/
 private def edgewiseTuple (θ : ℝ) : Fin k → ι :=
   fun l => quantile y ((l + θ) / k)
 
@@ -160,8 +164,9 @@ private theorem edgewiseTuple_le_of_lt {θ θ' : ℝ} (hθ : θ < 1) (hθ' : 0 �
   linarith
 
 variable {y} in
-/-- For `0 ≤ θ < 1` and a lower set `p` of vertices, the entry `l` of `edgewiseTuple y θ` lies
-in `p` exactly when `l + θ` is below `k` times the coordinate sum of `y` over `p`. -/
+/-- For $`0 \le \theta < 1` and a lower set {lean}`p` of vertices, the entry {lean}`l` of
+{lean}`edgewiseTuple y θ` lies in {lean}`p` exactly when $`l + \theta` is below {lean}`k` times the
+coordinate sum of {lean}`y` over {lean}`p`. -/
 private theorem edgewiseTuple_mem_iff {θ : ℝ} (hθ : θ ∈ Set.Ico 0 1) {l : Fin k}
     {p : ι → Prop} [DecidablePred p] (hp : Antitone p) :
     p (edgewiseTuple y θ l) ↔ l + θ < k * ∑ j ∈ y.val.support with p j, y.val j := by
@@ -170,7 +175,7 @@ private theorem edgewiseTuple_mem_iff {θ : ℝ} (hθ : θ ∈ Set.Ico 0 1) {l :
   rw [edgewiseTuple, quantile_mem_iff (by have := hθ.1; positivity)
     ((div_lt_one hk).mpr (by linarith [hθ.2])) hp, div_lt_iff₀' hk]
 
-/-- The offsets `θ ∈ [0, 1)` to which `edgewiseTuple` assigns the vertex `u`. -/
+/-- The offsets $`\theta \in [0, 1)` to which {name}`edgewiseTuple` assigns the vertex {lean}`u`. -/
 private def offsets (u : K.EdgewiseVertex k) : Set ℝ :=
   {θ ∈ Set.Ico 0 1 | edgewiseTuple y θ = u.val}
 
@@ -181,11 +186,11 @@ private theorem measurableSet_offsets (u : K.EdgewiseVertex k) :
   · exact hb.2 ▸ edgewiseTuple_mono y hθ.2
   · exact ha.2 ▸ edgewiseTuple_mono y hθ.1
 
-/-- The vertices of the edgewise subdivision with all entries in the carrier of `y`. -/
+/-- The vertices of the edgewise subdivision with all entries in the carrier of {lean}`y`. -/
 private def vertices : Finset (K.EdgewiseVertex k) :=
   (finite_edgewiseVertex_entries_subset _ k y.val.support).toFinset
 
-/-- Every offset `θ ∈ [0, 1)` is assigned a vertex. -/
+/-- Every offset $`\theta \in [0, 1)` is assigned a vertex. -/
 private theorem exists_mem_vertices_mem_offsets (hk : k ≠ 0) {θ : ℝ} (hθ : θ ∈ Set.Ico 0 1) :
     ∃ u ∈ vertices (k := k) y, θ ∈ offsets y u := by
   refine ⟨⟨edgewiseTuple y θ, monotone_edgewiseTuple y θ, ?_⟩, ?_, hθ, rfl⟩
@@ -202,8 +207,8 @@ private theorem pairwiseDisjoint_offsets (s : Finset (K.EdgewiseVertex k)) :
 private theorem measure_offsets_ne_top (u : K.EdgewiseVertex k) : volume (offsets y u) ≠ ⊤ :=
   ((measure_mono fun _ (hθ : _ ∈ offsets y u) => hθ.1).trans_lt measure_Ico_lt_top).ne
 
-/-- The offsets assigned to vertices whose entry `l` lies in a lower set `p` form `[0, 1)` cut
-at `k` times the coordinate sum of `y` over `p`, minus `l`. -/
+/-- The offsets assigned to vertices whose entry {lean}`l` lies in a lower set {lean}`p` form
+$`[0, 1)` cut at {lean}`k` times the coordinate sum of {lean}`y` over {lean}`p`, minus {lean}`l`. -/
 private theorem biUnion_offsets_eq (hk : k ≠ 0) (l : Fin k) {p : ι → Prop} [DecidablePred p]
     (hp : Antitone p) :
     ⋃ u ∈ (vertices y).filter (p <| ·.val l), offsets y u =
@@ -220,8 +225,8 @@ private theorem biUnion_offsets_eq (hk : k ≠ 0) (l : Fin k) {p : ι → Prop} 
     rw [← hθu.2, edgewiseTuple_mem_iff hθu.1 (l := l) hp]
     linarith
 
-/-- The total length of the offsets assigned to vertices whose entry `l` lies in a lower set
-`p`, summed over `l`, is `k` times the coordinate sum of `y` over `p`. -/
+/-- The total length of the offsets assigned to vertices whose entry $`l` lies in a lower set
+{lean}`p`, summed over $`l`, is {lean}`k` times the coordinate sum of {lean}`y` over {lean}`p`. -/
 private theorem sum_measureReal_offsets_mul_card (hk : k ≠ 0) {p : ι → Prop} [DecidablePred p]
     (hp : Antitone p) :
     ∑ u ∈ vertices (k := k) y, volume.real (offsets y u) * #{l | p (u.val l)} =
@@ -253,8 +258,8 @@ private theorem mem_vertices_of_measureReal_ne_zero {u : K.EdgewiseVertex k}
   obtain ⟨θ, -, hθu⟩ := nonempty_of_measureReal_ne_zero hu
   simpa [vertices, ← hθu] using edgewiseTuple_mem y θ
 
-/-- The barycentric coordinates of the preimage of `y` under the edgewise realization map: the
-coordinate at `u` is the length of the set of offsets assigned to `u`. -/
+/-- The barycentric coordinates of the preimage of {lean}`y` under the edgewise realization map: the
+coordinate at $`u` is the length of the set of offsets assigned to $`u`. -/
 private def preimageCoord : K.EdgewiseVertex k →₀ ℝ :=
   Finsupp.ofSupportFinite (fun u => volume.real (offsets y u))
     ((vertices y).finite_toSet.subset fun _ hu => mem_vertices_of_measureReal_ne_zero y hu)
@@ -309,8 +314,8 @@ private theorem support_preimageCoord_mem (hk : k ≠ 0) :
     rw [← hθu, ← hθw]
     exact edgewiseTuple_le_of_lt y hθ.2 hθ'.1 hjj'
 
-/-- The edgewise realization map is surjective: every point of the realization of `K` is the
-image of a point of the `k`-th edgewise subdivision, for `k ≠ 0`. -/
+/-- The edgewise realization map is surjective: every point of the realization of {lean}`K` is the
+image of a point of the {lean}`k`-th edgewise subdivision, for $`k \ne 0`. -/
 theorem edgewiseSubdivisionRealizationMap_surjective (hk : k ≠ 0) :
     Function.Surjective (edgewiseSubdivisionRealizationMap K k) := by
   intro y
@@ -379,7 +384,7 @@ theorem iUnion_convexHull_range_edgewisePoint (K : AbstractSimplicialComplex ι)
     have ht : faceInclusion _ ρ t = y := faceInclusion_mk_val _ _ _ _
     exact mem_iUnion.mpr ⟨ρ, t, by simp only [ht]⟩
 
-/-- The edgewise realization map is bijective for `k ≠ 0`. -/
+/-- The edgewise realization map is bijective for $`k \ne 0`. -/
 theorem edgewiseSubdivisionRealizationMap_bijective (hk : k ≠ 0) :
     Function.Bijective (edgewiseSubdivisionRealizationMap K k) :=
   ⟨edgewiseSubdivisionRealizationMap_injective, edgewiseSubdivisionRealizationMap_surjective hk⟩
@@ -391,10 +396,10 @@ theorem isClosedMap_edgewiseSubdivisionRealizationMap :
     edgewiseSubdivisionRealizationMap_val
 
 variable (K) in
-/-- The canonical homeomorphism from the realization of the `k`-th edgewise subdivision of `K`
-to the realization of `K`, for `k ≠ 0`. It sends each vertex `u` of the subdivision to
-`edgewisePoint u`, the average of its entries, and is linear in barycentric coordinates on every
-simplex. -/
+/-- The canonical homeomorphism from the realization of the {lean}`k`-th edgewise subdivision of
+{lean}`K` to the realization of {lean}`K`, for $`k \ne 0`. It sends each vertex $`u` of the
+subdivision to {forward_lean}`edgewisePoint u`, the average of its entries, and is linear in
+barycentric coordinates on every simplex. -/
 def edgewiseSubdivisionRealizationHomeomorph (hk : k ≠ 0) :
     Realization (K.edgewiseSubdivision k) ≃ₜ Realization K :=
   (Equiv.ofBijective _

@@ -6,33 +6,39 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicTopology.Quasicategory.MappingSpace.TerminalVertex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Null edges
 
-An edge `f : x ⟶ y` of a simplicial set is *null* (`SSet.Edge.IsNull`) if it is the long edge of a
-`2`-simplex whose middle vertex is a zero vertex, that is, if it is a composite `x ⟶ z ⟶ y`
-through a zero object `z`. In a pointed quasicategory these are the null-homotopic morphisms, those
-whose class in the homotopy category factors through a zero object. They are what a stable
-quasicategory uses in place of zero morphisms: for instance a tower is stably pro-zero when each of
-its terms receives a null transition from a later one.
+An edge $`f : x \longrightarrow y` of a simplicial set is _null_ ({forward}`SSet.Edge.IsNull`) if it
+is the long edge of a $`2`-simplex whose middle vertex is a zero vertex, that is, if it is a
+composite $`x \longrightarrow z \longrightarrow y` through a zero object $`z`. In a pointed
+quasicategory these are the null-homotopic morphisms, those whose class in the homotopy category
+factors through a zero object. They are what a stable quasicategory uses in place of zero morphisms:
+for instance a tower is stably pro-zero when each of its terms receives a null transition from a
+later one.
 
-Every edge out of or into a zero vertex is null (`SSet.Edge.isNull_of_isZeroVertex_src`,
-`SSet.Edge.isNull_of_isZeroVertex_tgt`), and the image of a null edge under a map preserving zero
-vertices is null (`SSet.Edge.IsNull.map`). In a quasicategory a composite with a null edge is null
-(`SSet.Edge.CompStruct.isNull_of_isNull_left`, `SSet.Edge.CompStruct.isNull_of_isNull_right`), so
-being null is invariant under homotopy (`SSet.Edge.isNull_iff_of_homotopyL`), and the identity of
-`x` is null exactly when `x` is a zero vertex (`SSet.Edge.isNull_id_iff`): if `id x` factors
-through a zero vertex `z` as `x ⟶ z ⟶ x`, then `z ⟶ x ⟶ z` is homotopic to the identity because
-`z` is terminal, so `x ⟶ z` is an equivalence and `x` is a zero vertex by invariance of zero
-vertices under equivalence.
+Every edge out of or into a zero vertex is null ({forward}`SSet.Edge.isNull_of_isZeroVertex_src`,
+{forward}`SSet.Edge.isNull_of_isZeroVertex_tgt`), and the image of a null edge under a map
+preserving zero vertices is null ({forward}`SSet.Edge.IsNull.map`). In a quasicategory a composite
+with a null edge is null ({forward}`SSet.Edge.CompStruct.isNull_of_isNull_left`,
+{forward}`SSet.Edge.CompStruct.isNull_of_isNull_right`), so being null is invariant under homotopy
+({forward}`SSet.Edge.isNull_iff_of_homotopyL`), and the identity of $`x` is null exactly when $`x`
+is a zero vertex ({forward}`SSet.Edge.isNull_id_iff`): if $`\operatorname{id} x` factors through a
+zero vertex $`z` as $`x \longrightarrow z \longrightarrow x`, then
+$`z \longrightarrow x \longrightarrow z` is homotopic to the identity because $`z` is terminal, so
+$`x \longrightarrow z` is an equivalence and $`x` is a zero vertex by invariance of zero vertices
+under equivalence.
 
 In the nerve of a category with a zero object, the edge of a morphism is null exactly when the
-morphism is zero (`CategoryTheory.nerve.isNull_edgeMk_iff`).
+morphism is zero ({forward}`CategoryTheory.nerve.isNull_edgeMk_iff`).
 
 ## References
 
-* J. Lurie, *Higher Algebra*, §1.1.1 (zero objects and pointed ∞-categories).
+* J. Lurie, _Higher Algebra_, §1.1.1 (zero objects and pointed ∞-categories).
 -/
 
 public section
@@ -49,8 +55,9 @@ namespace Edge
 
 variable {x y : X _⦋0⦌}
 
-/-- An edge `f : x ⟶ y` is *null* if it is a composite `x ⟶ z ⟶ y` through a zero vertex `z`,
-that is, the long edge of a `2`-simplex whose middle vertex is a zero vertex. -/
+/-- An edge $`f : x \longrightarrow y` is _null_ if it is a composite
+$`x \longrightarrow z \longrightarrow y` through a zero vertex $`z`, that is, the long edge of a
+$`2`-simplex whose middle vertex is a zero vertex. -/
 def IsNull (f : Edge x y) : Prop :=
   ∃ (z : X _⦋0⦌) (g : Edge x z) (h : Edge z y), X.IsZeroVertex z ∧ Nonempty (CompStruct g h f)
 
@@ -60,12 +67,12 @@ lemma isNull_iff (f : Edge x y) :
         Nonempty (CompStruct g h f) :=
   Iff.rfl
 
-/-- The long edge of a `2`-simplex whose middle vertex is a zero vertex is null. -/
+/-- The long edge of a $`2`-simplex whose middle vertex is a zero vertex is null. -/
 lemma CompStruct.isNull {z : X _⦋0⦌} {g : Edge x z} {h : Edge z y} {f : Edge x y}
     (H : CompStruct g h f) (hz : X.IsZeroVertex z) : f.IsNull :=
   ⟨z, g, h, hz, ⟨H⟩⟩
 
-/-- Being null only depends on the underlying `1`-simplex. -/
+/-- Being null only depends on the underlying $`1`-simplex. -/
 lemma isNull_iff_of_edge_eq {x' y' : X _⦋0⦌} {f : Edge x y} {f' : Edge x' y'}
     (h : f.edge = f'.edge) : f.IsNull ↔ f'.IsNull := by
   obtain rfl : x = x' := by rw [← f.src_eq, ← f'.src_eq, h]
@@ -87,13 +94,15 @@ lemma IsNull.map {f : Edge x y} (hf : f.IsNull) (φ : X ⟶ Y)
   let ⟨z, _, _, hz, ⟨H⟩⟩ := hf
   (H.map φ).isNull (hφ z hz)
 
-/-- In a quasicategory, a composite `x ⟶ y ⟶ w` whose first edge is null is null. -/
+/-- In a quasicategory, a composite $`x \longrightarrow y \longrightarrow w` whose first edge is
+null is null. -/
 lemma CompStruct.isNull_of_isNull_left [X.Quasicategory] {w : X _⦋0⦌} {f : Edge x y}
     {g : Edge y w} {h : Edge x w} (H : CompStruct f g h) (hf : f.IsNull) : h.IsNull :=
   let ⟨_, _, b, hz, ⟨H'⟩⟩ := hf
   (assoc' H' (compStruct b g) H).isNull hz
 
-/-- In a quasicategory, a composite `w ⟶ x ⟶ y` whose second edge is null is null. -/
+/-- In a quasicategory, a composite $`w \longrightarrow x \longrightarrow y` whose second edge is
+null is null. -/
 lemma CompStruct.isNull_of_isNull_right [X.Quasicategory] {w : X _⦋0⦌} {f : Edge x y}
     {g : Edge w x} {h : Edge w y} (H : CompStruct g f h) (hf : f.IsNull) : h.IsNull :=
   let ⟨_, a, _, hz, ⟨H'⟩⟩ := hf
@@ -104,8 +113,8 @@ lemma isNull_iff_of_homotopyL [X.Quasicategory] {f f' : Edge x y} (H : HomotopyL
     f.IsNull ↔ f'.IsNull :=
   ⟨H.isNull_of_isNull_left, (assoc H (.idCompId y) (.compId f)).isNull_of_isNull_left⟩
 
-/-- **In a quasicategory, the identity of a vertex is null exactly when the vertex is a zero
-vertex.** -/
+/-- *In a quasicategory, the identity of a vertex is null exactly when the vertex is a zero
+vertex.* -/
 @[simp]
 theorem isNull_id_iff [X.Quasicategory] : (Edge.id x).IsNull ↔ X.IsZeroVertex x := by
   refine ⟨fun ⟨z, g, h, hz, ⟨H⟩⟩ ↦ ?_, fun hx ↦ isNull_of_isZeroVertex_src hx _⟩

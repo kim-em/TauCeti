@@ -8,31 +8,36 @@ module
 public import TauCeti.AlgebraicTopology.Quasicategory.FullSubcategory
 public import TauCeti.AlgebraicTopology.SimplicialNerve.Basic
 public import TauCeti.CategoryTheory.Enriched.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Full simplicial subcategories and their simplicial nerves
 
-A simplicial functor `F : EnrichedFunctor SSet C D` that is injective on objects and induces
-isomorphisms on all mapping simplicial sets identifies `SimplicialNerve C` with the full enhanced
-subcategory of `SimplicialNerve D` spanned by the vertices in the image of `F`
-(`CategoryTheory.SimplicialNerve.fullSubcategoryIso`).
+A simplicial functor $`F` (a {name}`CategoryTheory.EnrichedFunctor` over {name}`SSet` from $`C` to
+$`D`) that is injective on objects and induces isomorphisms on all mapping simplicial sets
+identifies {name}`CategoryTheory.SimplicialNerve` of $`C` with the full enhanced subcategory of
+$`\operatorname{SimplicialNerve}(D)` spanned by the vertices in the image of $`F`
+({forward}`CategoryTheory.SimplicialNerve.fullSubcategoryIso`).
 
 ## Main results
 
-* `CategoryTheory.SimplicialNerve.range_simplicialNerveMap_le`: every vertex in the range of
-  `simplicialNerveMap F` satisfies any predicate holding on the object image of `F`.
-* `CategoryTheory.SimplicialNerve.fullSubcategoryIso`: an object-injective simplicial functor
-  inducing isomorphisms on mapping spaces identifies `SimplicialNerve C` with the corresponding
-  full enhanced subcategory of `SimplicialNerve D`.
-* `CategoryTheory.SimplicialNerve.fullSubcategoryIso_hom_ι`,
-  `CategoryTheory.SimplicialNerve.fullSubcategoryIso_hom_app_val`: the isomorphism intertwines
-  the full enhanced subcategory inclusion with `simplicialNerveMap F` and acts on simplices by
-  postcomposition with `F`.
-* `CategoryTheory.SimplicialNerve.mono_simplicialNerveMap`: an object-injective simplicial functor
-  inducing isomorphisms on mapping spaces induces a monomorphism on simplicial nerves.
-* `CategoryTheory.SimplicialNerve.range_simplicialNerveMap`: the range of `simplicialNerveMap F`
-  for a simplicial functor inducing isomorphisms on mapping spaces equals that full enhanced
-  subcategory.
+* {forward}`CategoryTheory.SimplicialNerve.range_simplicialNerveMap_le`: every vertex in the range
+  of $`\operatorname{simplicialNerveMap}(F)` satisfies any predicate holding on the object image of
+  $`F`.
+* {forward}`CategoryTheory.SimplicialNerve.fullSubcategoryIso`: an object-injective simplicial
+  functor inducing isomorphisms on mapping spaces identifies {name}`CategoryTheory.SimplicialNerve`
+  of $`C` with the corresponding full enhanced subcategory of $`\operatorname{SimplicialNerve}(D)`.
+* {forward}`CategoryTheory.SimplicialNerve.fullSubcategoryIso_hom_ι`,
+  {forward}`CategoryTheory.SimplicialNerve.fullSubcategoryIso_hom_app_val`: the isomorphism
+  intertwines the full enhanced subcategory inclusion with $`\operatorname{simplicialNerveMap}(F)`
+  and acts on simplices by postcomposition with $`F`.
+* {forward}`CategoryTheory.SimplicialNerve.mono_simplicialNerveMap`: an object-injective simplicial
+  functor inducing isomorphisms on mapping spaces induces a monomorphism on simplicial nerves.
+* {forward}`CategoryTheory.SimplicialNerve.range_simplicialNerveMap`: the range of
+  $`\operatorname{simplicialNerveMap}(F)` for a simplicial functor inducing isomorphisms on mapping
+  spaces equals that full enhanced subcategory.
 -/
 
 public section
@@ -46,8 +51,8 @@ namespace CategoryTheory.SimplicialNerve
 variable {C D : Type u} [Category.{v} C] [SimplicialCategory C]
   [Category.{v} D] [SimplicialCategory D]
 
-/-- Every vertex in the image of `simplicialNerveMap F` satisfies any predicate holding on the
-object image of `F`. -/
+/-- Every vertex in the image of {lean}`simplicialNerveMap F` satisfies any predicate holding on the
+object image of {lean}`F`. -/
 lemma range_simplicialNerveMap_le (F : EnrichedFunctor SSet.{v} C D)
     (P : D → Prop) (hP : ∀ c, P (F.obj c)) :
     SSet.Subcomplex.range (simplicialNerveMap F) ≤
@@ -131,8 +136,8 @@ private lemma injective_simplicialNerveMapToFullSubcategory_app (F : EnrichedFun
   rw [← hL H₁, ← hL H₂, hH]
 
 /-- An object-injective simplicial functor inducing isomorphisms on all mapping simplicial sets
-identifies `SimplicialNerve C` with the full enhanced subcategory of `SimplicialNerve D` spanned by
-its object image. -/
+identifies {lean}`SimplicialNerve C` with the full enhanced subcategory of {lean}`SimplicialNerve D`
+spanned by its object image. -/
 noncomputable def fullSubcategoryIso (F : EnrichedFunctor SSet.{v} C D)
     (hobj : Function.Injective F.obj) [∀ a b : C, IsIso (F.map a b)]
     (P : D → Prop) (hP : ∀ d, P d ↔ d ∈ Set.range F.obj) :
@@ -148,8 +153,8 @@ noncomputable def fullSubcategoryIso (F : EnrichedFunctor SSet.{v} C D)
     NatIso.isIso_of_isIso_app _
   asIso (simplicialNerveMapToFullSubcategory F P hP)
 
-/-- Under `fullSubcategoryIso`, the inclusion of the full enhanced subcategory corresponds to
-`simplicialNerveMap F`. -/
+/-- Under {name}`fullSubcategoryIso`, the inclusion of the full enhanced subcategory corresponds to
+{lean}`simplicialNerveMap F`. -/
 @[reassoc (attr := simp)]
 lemma fullSubcategoryIso_hom_ι (F : EnrichedFunctor SSet.{v} C D)
     (hobj : Function.Injective F.obj) [∀ a b : C, IsIso (F.map a b)]
@@ -165,8 +170,8 @@ theorem mono_simplicialNerveMap (F : EnrichedFunctor SSet.{v} C D)
   rw [← fullSubcategoryIso_hom_ι F hobj (· ∈ Set.range F.obj) fun _ ↦ Iff.rfl]
   exact mono_comp _ _
 
-/-- On arbitrary simplices, the underlying simplex of `(fullSubcategoryIso F hobj P hP).hom` is
-postcomposition with `F`. -/
+/-- On arbitrary simplices, the underlying simplex of {lean}`(fullSubcategoryIso F hobj P hP).hom`
+is postcomposition with {lean}`F`. -/
 @[simp]
 lemma fullSubcategoryIso_hom_app_val (F : EnrichedFunctor SSet.{v} C D)
     (hobj : Function.Injective F.obj) [∀ a b : C, IsIso (F.map a b)]
@@ -175,8 +180,8 @@ lemma fullSubcategoryIso_hom_app_val (F : EnrichedFunctor SSet.{v} C D)
     dsimp% ((fullSubcategoryIso F hobj P hP).hom.app n H).val = EnrichedFunctor.comp SSet H F :=
   simplicialNerveMapToFullSubcategory_app_val F P hP n H
 
-/-- The range of `simplicialNerveMap F` is the full enhanced subcategory spanned by the object
-image of `F`. -/
+/-- The range of {lean}`simplicialNerveMap F` is the full enhanced subcategory spanned by the object
+image of {lean}`F`. -/
 lemma range_simplicialNerveMap (F : EnrichedFunctor SSet.{v} C D)
     [∀ a b : C, IsIso (F.map a b)]
     (P : D → Prop) (hP : ∀ d, P d ↔ d ∈ Set.range F.obj) :

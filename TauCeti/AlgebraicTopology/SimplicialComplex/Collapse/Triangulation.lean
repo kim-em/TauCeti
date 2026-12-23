@@ -9,6 +9,9 @@ public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Relabel.PL
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Collapse.Sequence
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Collapse.Map
 import TauCeti.AlgebraicTopology.SimplicialComplex.Restriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Collapsible triangulations of polyhedra
@@ -19,25 +22,27 @@ polyhedron of a simplicially collapsible complex. This distinction matters when 
 collapse problems for products, since a chosen product triangulation need not itself admit
 the desired collapse.
 
-`HasCollapsibleTriangulation` expresses this existence condition using `PLHomeomorphic`,
-not merely a topological homeomorphism. Its witnesses may use a different vertex type.
-It is invariant under PL homeomorphism and implies contractibility of the weak polyhedron.
-No converse from contractibility, or collapse of the original triangulation, is asserted.
+{forward (full := PreAbstractSimplicialComplex.HasCollapsibleTriangulation)}`HasCollapsibleTriangulation`
+expresses this existence condition using
+{forward_lean (ns := PreAbstractSimplicialComplex.PLHomeomorphic)}`PLHomeomorphic`, not merely a
+topological homeomorphism. Its witnesses may use a different vertex type. It is invariant under PL
+homeomorphism and implies contractibility of the weak polyhedron. No converse from contractibility,
+or collapse of the original triangulation, is asserted.
 
 ## References
 
-* C. P. Rourke and B. J. Sanderson, *Introduction to Piecewise-Linear Topology* (1972),
+* C. P. Rourke and B. J. Sanderson, _Introduction to Piecewise-Linear Topology_ (1972),
   Chapter 3, p. 39 (collapse of polyhedra).
-* E. C. Zeeman, *On the dunce hat*, Topology 2 (1964), 341–358.
+* E. C. Zeeman, _On the dunce hat_, Topology 2 (1964), 341–358.
 -/
 
 public section
 
 namespace PreAbstractSimplicialComplex
 
-/-- The PL polyhedron of `K` admits a simplicially collapsible triangulation with vertices
-in universe `v`. The witnessing complex need not be the given triangulation `K`.
-The universe is immaterial by `HasCollapsibleTriangulation.universe_iff`. -/
+/-- The PL polyhedron of {lean}`K` admits a simplicially collapsible triangulation with vertices
+in universe $`v`. The witnessing complex need not be the given triangulation {lean}`K`.
+The universe is immaterial by {forward}`HasCollapsibleTriangulation.universe_iff`. -/
 def HasCollapsibleTriangulation.{v, u} {ι : Type u}
     (K : PreAbstractSimplicialComplex ι) : Prop :=
   ∃ (κ : Type v) (L : PreAbstractSimplicialComplex κ), PLHomeomorphic K L ∧ Collapsible L

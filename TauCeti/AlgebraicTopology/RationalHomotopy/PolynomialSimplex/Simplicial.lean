@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicTopology.RationalHomotopy.PolynomialSimplex.Pullb
 public import Mathlib.AlgebraicTopology.SimplexCategory.Defs
 public import Mathlib.Algebra.Category.CommAlgCat.Basic
 
+set_option doc.verso true
+
 /-!
 # The simplicial algebra of polynomial coordinates
 

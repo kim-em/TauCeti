@@ -8,6 +8,9 @@ module
 public import Mathlib.AlgebraicTopology.SimplicialSet.Homology.HomologyZero
 
 import TauCeti.AlgebraicTopology.SimplicialSet.Homology.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vertex classes and the augmentation in degree zero
@@ -15,11 +18,11 @@ import TauCeti.AlgebraicTopology.SimplicialSet.Homology.Basic
 Vertex classes generate zeroth simplicial homology and commute with induced maps. In particular,
 the augmentation is natural. These facts let the augmentation kernels form a functor and let a
 chosen vertex split the augmentation. Vertex classes and the augmentation are also natural in the
-coefficient object (`SSet.ιHomology₀_coefficient_naturality`,
-`SSet.homology₀ε_coefficient_naturality`).
+coefficient object ({forward}`SSet.ιHomology₀_coefficient_naturality`,
+{forward}`SSet.homology₀ε_coefficient_naturality`).
 
-The construction uses Mathlib's `SSet.homology₀ε` and `SSet.homology₀Iso`.
-The mathematical convention is that of Hatcher, *Algebraic Topology*, Section 2.1.
+The construction uses Mathlib's {name}`SSet.homology₀ε` and {name}`SSet.homology₀Iso`.
+The mathematical convention is that of Hatcher, _Algebraic Topology_, Section 2.1.
 -/
 
 public section
@@ -35,7 +38,7 @@ namespace SSet
 variable {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Preadditive C]
   [CategoryWithHomology C] {X Y : SSet.{w}} (R : C)
 
-/-- The class in zeroth homology of a vertex, with coefficients in `R`. -/
+/-- The class in zeroth homology of a vertex, with coefficients in {lean}`R`. -/
 def ιHomology₀ (x : X _⦋0⦌) : R ⟶ X.homology R 0 :=
   (X.chainComplex R).liftCycles (X.ιChainComplex x) 0 (by simp) (by simp) ≫
     (X.chainComplex R).homologyπ 0

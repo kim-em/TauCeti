@@ -9,40 +9,47 @@ public import Mathlib.Algebra.Homology.SingleHomology
 public import Mathlib.AlgebraicTopology.ExtraDegeneracy
 public import TauCeti.Algebra.Homology.ModuleCat.QuasiIso
 public import TauCeti.AlgebraicTopology.DoldKan.ModuleCat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Augmented simplicial modules with an extra degeneracy on underlying sets
 
-Let `X` be an augmented simplicial module over a ring `R`. Mathlib's
-`SimplicialObject.Augmented.ExtraDegeneracy.homotopyEquiv` shows that an extra degeneracy of `X`
-in the category of modules makes the augmentation `C(X) ⟶ X₋₁[0]` of the alternating face map
-complex a homotopy equivalence. This file shows that an extra degeneracy of the underlying
-augmented simplicial *set* already makes the augmentation a quasi-isomorphism
-(`SimplicialObject.Augmented.ExtraDegeneracy.quasiIso_ε_of_forget`). The extra degeneracy need not
-be additive, so it does not give a contracting homotopy of `C(X)`; this is the situation of the
-standard polynomial resolution of a commutative algebra, whose extra degeneracy sends an element to
-the polynomial variable it indexes.
+Let $`X` be an augmented simplicial module over a ring $`R`. Mathlib's
+{name (full := CategoryTheory.SimplicialObject.Augmented.ExtraDegeneracy.homotopyEquiv)}`SimplicialObject.Augmented.ExtraDegeneracy.homotopyEquiv`
+shows that an extra degeneracy of $`X` in the category of modules makes the augmentation
+$`C(X) \longrightarrow X_{-1}[0]` of the alternating face map complex a homotopy equivalence. This
+file shows that an extra degeneracy of the underlying augmented simplicial _set_ already makes the
+augmentation a quasi-isomorphism
+({forward (full := CategoryTheory.SimplicialObject.Augmented.ExtraDegeneracy.quasiIso_ε_of_forget)}`SimplicialObject.Augmented.ExtraDegeneracy.quasiIso_ε_of_forget`).
+The extra degeneracy need not be additive, so it does not give a contracting homotopy of $`C(X)`;
+this is the situation of the standard polynomial resolution of a commutative algebra, whose extra
+degeneracy sends an element to the polynomial variable it indexes.
 
 ## Main results
 
-* `SimplicialObject.Augmented.ExtraDegeneracy.quasiIso_ε_of_forget`: an extra degeneracy of the
-  underlying augmented simplicial set makes the augmentation of the alternating face map complex a
-  quasi-isomorphism.
+* {forward (full := CategoryTheory.SimplicialObject.Augmented.ExtraDegeneracy.quasiIso_ε_of_forget)}`SimplicialObject.Augmented.ExtraDegeneracy.quasiIso_ε_of_forget`:
+  an extra degeneracy of the underlying augmented simplicial set makes the augmentation of the
+  alternating face map complex a quasi-isomorphism.
 
 ## Implementation notes
 
-In positive degrees, `C(X)` is exact as soon as every simplex `x` with all faces zero is a boundary
-(`SimplicialObject.alternatingFaceMapComplex_exactAt_succ_iff`). For such `x`, the simplicial
-identities for the extra degeneracy `s` show that `s x - s 0` has all faces `δᵢ`, `i ≥ 1`, zero and
-face `δ₀` equal to `x`, so its differential is `x`. The subtraction of `s 0` is needed because `s`
-is only a map of sets. In degree zero, the section `s'` of the augmentation gives surjectivity on
-homology, and the same correction bounds the elements of the kernel of the augmentation.
+In positive degrees, $`C(X)` is exact as soon as every simplex $`x` with all faces zero is a
+boundary
+({name (full := CategoryTheory.SimplicialObject.alternatingFaceMapComplex_exactAt_succ_iff)}`SimplicialObject.alternatingFaceMapComplex_exactAt_succ_iff`).
+For such $`x`, the simplicial identities for the extra degeneracy $`s` show that $`s(x) - s(0)` has
+all faces $`\delta_i`, $`i \ge 1`, zero and face $`\delta_0` equal to $`x`, so its differential is
+$`x`. The subtraction of $`s(0)` is needed because $`s` is only a map of sets. In degree zero, the
+section $`s'` of the augmentation gives surjectivity on homology, and the same correction bounds the
+elements of the kernel of the augmentation.
 
 ## References
 
 This builds on Joël Riou's Mathlib API for extra degeneracies
-(`Mathlib.AlgebraicTopology.ExtraDegeneracy`) and for the Dold–Kan projector `DoldKan.PInfty`,
-through `SimplicialObject.alternatingFaceMapComplex_exactAt_succ_iff`.
+({module}`Mathlib.AlgebraicTopology.ExtraDegeneracy`) and for the Dold–Kan projector
+{name (full := AlgebraicTopology.DoldKan.PInfty)}`DoldKan.PInfty`, through
+{name (full := CategoryTheory.SimplicialObject.alternatingFaceMapComplex_exactAt_succ_iff)}`SimplicialObject.alternatingFaceMapComplex_exactAt_succ_iff`.
 -/
 
 public section
@@ -58,14 +65,15 @@ variable {R : Type*} [Ring R] {X : Augmented (ModuleCat.{u} R)}
 
 include ed
 
-/-- The extra degeneracy `s n`, as a map between the underlying sets of the terms of `X.left`.
-The terms of the underlying simplicial set of `X.left` are these sets by definition, so this only
-changes the stated type of `ed.s n`, which lets the module operations of `X.left` apply to its
-values. -/
+/-- The extra degeneracy {lean}`ed.s n`, as a map between the underlying sets of the terms of
+{lean}`X.left`. The terms of the underlying simplicial set of {lean}`X.left` are these sets by
+definition, so this only changes the stated type of {lean}`ed.s n`, which lets the module operations
+of {lean}`X.left` apply to its values. -/
 private def sElem (n : ℕ) : X.left _⦋n⦌ → X.left _⦋n + 1⦌ := ed.s n
 
-/-- The section `s'` of the augmentation, as a map from the underlying set of `X.right` to that of
-the term of degree zero of `X.left`; as for `sElem`, only the stated type changes. -/
+/-- The section {name}`s'` of the augmentation, as a map from the underlying set of {lean}`X.right`
+to that of the term of degree zero of {lean}`X.left`; as for {name}`sElem`, only the stated type
+changes. -/
 private def s'Elem : X.right → X.left _⦋0⦌ := ed.s'
 
 private lemma hom_app_s'Elem (a : X.right) : X.hom.app (op ⦋0⦌) (ed.s'Elem a) = a :=
@@ -82,7 +90,7 @@ private lemma δ₁_sElem_zero (x : X.left _⦋0⦌) :
     X.left.δ 1 (ed.sElem 0 x) = ed.s'Elem (X.hom.app (op ⦋0⦌) x) :=
   congr($(ed.s₀_comp_δ₁) x)
 
-/-- In positive degrees, a simplex all of whose faces vanish is the boundary of `s x - s 0`. -/
+/-- In positive degrees, a simplex all of whose faces vanish is the boundary of $`s(x) - s(0)`. -/
 private lemma exists_d_eq_of_δ_eq_zero {n : ℕ} {x : X.left _⦋n + 1⦌}
     (hx : ∀ i : Fin (n + 2), X.left.δ i x = 0) :
     ∃ y : X.left _⦋n + 2⦌,
@@ -92,7 +100,7 @@ private lemma exists_d_eq_of_δ_eq_zero {n : ℕ} {x : X.left _⦋n + 1⦌}
   · simp [δ_succ_sElem, hx]
   · simp [δ₀_sElem]
 
-/-- In degree zero, an element killed by the augmentation is the boundary of `s x - s 0`. -/
+/-- In degree zero, an element killed by the augmentation is the boundary of $`s(x) - s(0)`. -/
 private lemma exists_d_eq_of_hom_app_eq_zero {x : X.left _⦋0⦌} (hx : X.hom.app (op ⦋0⦌) x = 0) :
     ∃ y : X.left _⦋1⦌, ((alternatingFaceMapComplex (ModuleCat R)).obj X.left).d 1 0 y = x := by
   refine ⟨ed.sElem 0 x - ed.sElem 0 0,
@@ -100,10 +108,10 @@ private lemma exists_d_eq_of_hom_app_eq_zero {x : X.left _⦋0⦌} (hx : X.hom.a
   · simp [Fin.fin_one_eq_zero i, δ₁_sElem_zero, hx]
   · simp [δ₀_sElem]
 
-/-- **Resolutions from extra degeneracies on sets.** If the underlying augmented simplicial set of
-an augmented simplicial module `X` admits an extra degeneracy, then the augmentation
-`C(X) ⟶ X₋₁[0]` of the alternating face map complex is a quasi-isomorphism. The extra degeneracy
-is not assumed to be additive. -/
+/-- *Resolutions from extra degeneracies on sets.* If the underlying augmented simplicial set of an
+augmented simplicial module {lean}`X` admits an extra degeneracy, then the augmentation
+$`C(X) \longrightarrow X_{-1}[0]` of the alternating face map complex is a quasi-isomorphism. The
+extra degeneracy is not assumed to be additive. -/
 theorem quasiIso_ε_of_forget : QuasiIso (AlternatingFaceMapComplex.ε.app X) := by
   rw [quasiIso_iff]
   intro n

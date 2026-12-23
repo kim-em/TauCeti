@@ -8,49 +8,69 @@ module
 public import Mathlib.AlgebraicTopology.SimplicialSet.Nerve
 public import TauCeti.AlgebraicTopology.SimplicialNerve.SimplicialThickening
 public import TauCeti.CategoryTheory.Enriched.EnrichedCat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The simplicial nerve as a functor, and its low-dimensional simplices
 
-This file makes Mathlib's simplicial (homotopy coherent) nerve `SimplicialNerve C` of a
-simplicial category `C` functorial in simplicial functors, and identifies its vertices and edges.
+This file makes Mathlib's simplicial (homotopy coherent) nerve
+{name (full := CategoryTheory.SimplicialNerve)}`SimplicialNerve` $`C` of a simplicial category $`C`
+functorial in simplicial functors, and identifies its vertices and edges.
 
-A functor `G : J ⥤ C` out of a linear order induces a simplicial functor
-`SimplicialThickening.ofFunctor G : C[Δ^J] ⥤ C`, which sends every chain of paths from `i` to `j`
-to the image of the unique morphism `i ⟶ j` (see
-`TauCeti.AlgebraicTopology.SimplicialNerve.SimplicialThickening`). Applied to `J = Fin (n + 1)`
-this gives a map of simplicial sets `SimplicialNerve.fromNerve C : nerve C ⟶ SimplicialNerve C`
-from the ordinary nerve of the underlying category. When no element of `J` lies strictly between
-two others, every poset of paths is a subsingleton and `ofFunctor` is a bijection
-(`SimplicialThickening.functorEquiv`).
-Hence `fromNerve C` is bijective in degrees `0` and `1`: the vertices of `SimplicialNerve C` are
-the objects of `C` and its edges are the morphisms of `C`. In higher degrees `fromNerve C` need not
-be surjective: a `2`-simplex of `SimplicialNerve C` with edges `f`, `g` and long edge `h` records
-an edge from `h` to `g ∘ f` in a mapping simplicial set, not an equality.
+A functor $`G \colon J \to C` out of a linear order induces a simplicial functor
+{name (full := CategoryTheory.SimplicialThickening.ofFunctor)}`SimplicialThickening.ofFunctor` $`G`
+from {name (full := CategoryTheory.SimplicialThickening)}`SimplicialThickening` $`J`
+(written $`\mathfrak{C}[\Delta^J]`) to $`C`, which sends every chain of paths from $`i` to $`j`
+to the image of the unique morphism $`i \longrightarrow j` (see
+{module}`TauCeti.AlgebraicTopology.SimplicialNerve.SimplicialThickening`). Applied to
+{forward_lean}`J = Fin (n + 1)` this gives a map of simplicial sets
+{forward (full := CategoryTheory.SimplicialNerve.fromNerve)}`SimplicialNerve.fromNerve` $`C` from
+the ordinary nerve {name (full := CategoryTheory.nerve)}`nerve` $`C` of the underlying category to
+{name (full := CategoryTheory.SimplicialNerve)}`SimplicialNerve` $`C`. When no element of $`J` lies
+strictly between two others, every poset of paths is a subsingleton and
+{name (full := CategoryTheory.SimplicialThickening.ofFunctor)}`ofFunctor` is a bijection
+({name (full := CategoryTheory.SimplicialThickening.functorEquiv)}`SimplicialThickening.functorEquiv`).
+Hence {forward (full := CategoryTheory.SimplicialNerve.fromNerve)}`fromNerve` $`C` is bijective in
+degrees $`0` and $`1`: the vertices of
+{name (full := CategoryTheory.SimplicialNerve)}`SimplicialNerve` $`C` are the objects of $`C` and
+its edges are the morphisms of $`C`. In higher degrees
+{forward (full := CategoryTheory.SimplicialNerve.fromNerve)}`fromNerve` $`C` need not be surjective:
+a $`2`-simplex of {name (full := CategoryTheory.SimplicialNerve)}`SimplicialNerve` $`C` with edges
+$`f`, $`g` and long edge $`h` records an edge from $`h` to $`g \circ f` in a mapping simplicial set,
+not an equality.
 
 ## Main declarations
 
-* `CategoryTheory.simplicialNerveMap`: the map of simplicial nerves induced by a simplicial
+* {forward}`CategoryTheory.simplicialNerveMap`: the map of simplicial nerves induced by a simplicial
   functor.
-* `CategoryTheory.simplicialNerveFunctor`: the simplicial nerve as a functor from the category of
-  small simplicial categories to simplicial sets.
-* `CategoryTheory.SimplicialNerve.fromNerve`: the comparison map from the ordinary nerve of the
-  underlying category, natural with respect to simplicial functors
-  (`fromNerve_comp_simplicialNerveMap`) and bijective in degrees at most one
-  (`bijective_fromNerve_app`).
-* `CategoryTheory.SimplicialNerve.map_apply`, `CategoryTheory.SimplicialNerve.map_apply_obj`:
-  restriction in `SimplicialNerve C` as precomposition with `SimplicialThickening.functor`.
-* `CategoryTheory.SimplicialNerve.vertexEquiv`: vertices of `SimplicialNerve C` are objects of `C`.
-* `CategoryTheory.SimplicialNerve.vertexEquiv_simplicialNerveMap_app`: `simplicialNerveMap F` acts
-  on vertices by `F.obj`.
-* `CategoryTheory.SimplicialNerve.homEquiv`: edges of `SimplicialNerve C` are morphisms of `C`.
-* `CategoryTheory.SimplicialNerve.edgeMk_map_simplicialNerveMap`,
-  `CategoryTheory.SimplicialNerve.homEquiv_ofEq_map_simplicialNerveMap`: `simplicialNerveMap F`
-  sends edges to the edges of the induced underlying morphisms.
+* {forward}`CategoryTheory.simplicialNerveFunctor`: the simplicial nerve as a functor from the
+  category of small simplicial categories to simplicial sets.
+* {forward}`CategoryTheory.SimplicialNerve.fromNerve`: the comparison map from the ordinary nerve of
+  the underlying category, natural with respect to simplicial functors
+  ({forward (full := CategoryTheory.SimplicialNerve.fromNerve_comp_simplicialNerveMap)}`fromNerve_comp_simplicialNerveMap`)
+  and bijective in degrees at most one
+  ({forward (full := CategoryTheory.SimplicialNerve.bijective_fromNerve_app)}`bijective_fromNerve_app`).
+* {forward}`CategoryTheory.SimplicialNerve.map_apply`,
+  {forward}`CategoryTheory.SimplicialNerve.map_apply_obj`: restriction in
+  {name (full := CategoryTheory.SimplicialNerve)}`SimplicialNerve` $`C` as precomposition with
+  {name (full := CategoryTheory.SimplicialThickening.functor)}`SimplicialThickening.functor`.
+* {forward}`CategoryTheory.SimplicialNerve.vertexEquiv`: vertices of
+  {name (full := CategoryTheory.SimplicialNerve)}`SimplicialNerve` $`C` are objects of $`C`.
+* {forward}`CategoryTheory.SimplicialNerve.vertexEquiv_simplicialNerveMap_app`:
+  {forward (full := CategoryTheory.simplicialNerveMap)}`simplicialNerveMap` $`F` acts on vertices by
+  the object map of $`F`.
+* {forward}`CategoryTheory.SimplicialNerve.homEquiv`: edges of
+  {name (full := CategoryTheory.SimplicialNerve)}`SimplicialNerve` $`C` are morphisms of $`C`.
+* {forward}`CategoryTheory.SimplicialNerve.edgeMk_map_simplicialNerveMap`,
+  {forward}`CategoryTheory.SimplicialNerve.homEquiv_ofEq_map_simplicialNerveMap`:
+  {forward (full := CategoryTheory.simplicialNerveMap)}`simplicialNerveMap` $`F` sends edges to the
+  edges of the induced underlying morphisms.
 
 ## References
 
-* [Jacob Lurie, *Higher Topos Theory*, Section 1.1.5][LurieHTT]
+* {cite "LurieHTT"}[Jacob Lurie, _Higher Topos Theory_, Section 1.1.5]
 -/
 
 public section
@@ -117,9 +137,9 @@ namespace SimplicialNerve
 
 variable (C)
 
-/-- The comparison map from the ordinary nerve of the underlying category of a simplicial
-category `C` to its simplicial nerve. An `n`-simplex `G : Fin (n + 1) ⥤ C` is sent to the
-simplicial functor `SimplicialThickening.ofFunctor G`. -/
+/-- The comparison map from the ordinary nerve of the underlying category of a simplicial category
+{lean}`C` to its simplicial nerve. An $`n`-simplex $`G \colon \operatorname{Fin}(n + 1) \to C` is
+sent to the simplicial functor {name}`SimplicialThickening.ofFunctor` $`G`. -/
 def fromNerve : nerve C ⟶ SimplicialNerve C where
   app n := ↾fun G ↦ SimplicialThickening.ofFunctor
     ((Monotone.functor (f := (ULift.down : ULift.{v} (Fin (n.unop.len + 1)) → _))
@@ -161,7 +181,7 @@ theorem bijective_fromNerve_app {n : SimplexCategoryᵒᵖ} (hn : n.unop.len ≤
   rw [h]
   exact SimplicialThickening.functorEquiv.bijective.comp hU
 
-/-- The vertices of the simplicial nerve of `C` are the objects of `C`. -/
+/-- The vertices of the simplicial nerve of {lean}`C` are the objects of {lean}`C`. -/
 def vertexEquiv : SimplicialNerve C _⦋0⦌ ≃ C where
   toFun x := x.obj ⟨⟨0⟩⟩
   invFun x := (fromNerve C).app (op ⦋0⦌) (nerveEquiv.symm x)
@@ -178,14 +198,14 @@ lemma vertexEquiv_symm_apply (x : C) :
     (vertexEquiv C).symm x = (fromNerve C).app (op ⦋0⦌) (nerveEquiv.symm x) :=
   (rfl)
 
-/-- Restriction of simplices in `SimplicialNerve C` is precomposition with
-`SimplicialThickening.functor`. -/
+/-- Restriction of simplices in {lean}`SimplicialNerve C` is precomposition with
+{name}`SimplicialThickening.functor`. -/
 lemma map_apply {m n : SimplexCategoryᵒᵖ} (f : m ⟶ n) (G : (SimplicialNerve C).obj m) :
     (SimplicialNerve C).map f G =
       (SimplicialThickening.functor f.unop.toOrderHom.uliftMap).comp SSet G :=
   (rfl)
 
-/-- Object projection of restriction in `SimplicialNerve C`. -/
+/-- Object projection of restriction in {lean}`SimplicialNerve C`. -/
 @[simp]
 lemma map_apply_obj {m n : SimplexCategoryᵒᵖ} (f : m ⟶ n) (G : (SimplicialNerve C).obj m)
     (i : SimplicialThickening (ULift.{v} (Fin (n.unop.len + 1)))) :
@@ -194,7 +214,7 @@ lemma map_apply_obj {m n : SimplexCategoryᵒᵖ} (f : m ⟶ n) (G : (Simplicial
 
 variable {C}
 
-/-- `simplicialNerveMap F` acts on vertices by `F.obj`. -/
+/-- {lean}`simplicialNerveMap F` acts on vertices by {lean}`F.obj`. -/
 @[simp↓]
 lemma vertexEquiv_simplicialNerveMap_app {D : Type u} [Category.{v} D] [SimplicialCategory D]
     (F : EnrichedFunctor SSet.{v} C D) (x : (SimplicialNerve C) _⦋0⦌) :
@@ -212,8 +232,8 @@ lemma edgeMk_edge {x y : C} (f : x ⟶ y) :
     (edgeMk f).edge = (fromNerve C).app (op ⦋1⦌) (ComposableArrows.mk₁ f) :=
   (rfl)
 
-/-- `simplicialNerveMap F` maps the vertex `(vertexEquiv C).symm x` to
-`(vertexEquiv D).symm (F.obj x)`. -/
+/-- {lean}`simplicialNerveMap F` maps the vertex {lean}`(vertexEquiv C).symm x` to
+{lean}`(vertexEquiv D).symm (F.obj x)`. -/
 @[simp↓]
 lemma simplicialNerveMap_app_vertexEquiv_symm {D : Type u} [Category.{v} D] [SimplicialCategory D]
     (F : EnrichedFunctor SSet.{v} C D) (x : C) :
@@ -221,7 +241,7 @@ lemma simplicialNerveMap_app_vertexEquiv_symm {D : Type u} [Category.{v} D] [Sim
       (vertexEquiv D).symm (F.obj x) :=
   (vertexEquiv D).injective (by simp)
 
-/-- `fromNerve` is natural with respect to simplicial functors, via the underlying ordinary
+/-- {name}`fromNerve` is natural with respect to simplicial functors, via the underlying ordinary
 functor. -/
 @[reassoc]
 lemma fromNerve_comp_simplicialNerveMap {D : Type u} [Category.{v} D] [SimplicialCategory D]
@@ -235,8 +255,8 @@ lemma fromNerve_comp_simplicialNerveMap {D : Type u} [Category.{v} D] [Simplicia
     fromNerve_app_apply, nerveMap_app]
   exact congrArg SimplicialThickening.ofFunctor (Functor.assoc _ _ _)
 
-/-- `simplicialNerveMap F` sends `edgeMk f` to the edge of the underlying morphism induced by `F`,
-with endpoints identified by `vertexEquiv_simplicialNerveMap_app`. -/
+/-- {lean}`simplicialNerveMap F` sends {lean}`edgeMk f` to the edge of the underlying morphism
+induced by {lean}`F`, with endpoints identified by {name}`vertexEquiv_simplicialNerveMap_app`. -/
 @[simp]
 lemma edgeMk_map_simplicialNerveMap {D : Type u} [Category.{v} D] [SimplicialCategory D]
     (F : EnrichedFunctor SSet.{v} C D) {x y : C} (f : x ⟶ y) :
@@ -298,8 +318,8 @@ lemma edgeMk_homEquiv {x y : C}
     edgeMk (homEquiv e) = e :=
   (Equiv.ofBijective _ ⟨edgeMk_injective, edgeMk_surjective⟩).apply_symm_apply e
 
-/-- `simplicialNerveMap F` acts on `homEquiv` of an edge by postcomposing with `F.map`, with
-endpoints aligned by `simplicialNerveMap_app_vertexEquiv_symm`. -/
+/-- {lean}`simplicialNerveMap F` acts on {name}`homEquiv` of an edge by postcomposing with
+{lean}`F.map`, with endpoints aligned by {name}`simplicialNerveMap_app_vertexEquiv_symm`. -/
 @[simp]
 lemma homEquiv_ofEq_map_simplicialNerveMap {D : Type u} [Category.{v} D] [SimplicialCategory D]
     (F : EnrichedFunctor SSet.{v} C D) {x y : C}

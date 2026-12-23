@@ -7,39 +7,45 @@ module
 
 public import TauCeti.AlgebraicTopology.SimplicialNerve.HornThickening.Basic
 public import TauCeti.Order.Hom.ULift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing simplicial functors out of the simplicial thickening of a horn
 
-The rigidified inner horn `C[Λ^{n+2}_i]` (`TauCeti.HornThickening`) is glued from its faces
-`C[Δ^{n+1}]`: simplicial functors `σ j : C[Δ^{n+1}] ⥤ D` on the faces `j ≠ i` which agree on the
-faces of codimension two glue to a simplicial functor `C[Λ^{n+2}_i] ⥤ D`, and simplicial functors
-out of `C[Λ^{n+2}_i]` are determined by their restrictions to the faces. This is the step of the
-proof that the simplicial nerve of a locally Kan simplicial category is a quasicategory which
-turns a horn `Λ[n + 2, i] ⟶ SimplicialNerve D` into a simplicial functor `C[Λ^{n+2}_i] ⥤ D`.
+The rigidified inner horn $`C[\Lambda^{n+2}_i]` ({name}`TauCeti.HornThickening`) is glued from its
+faces $`C[\Delta^{n+1}]`: simplicial functors $`\sigma(j) : C[\Delta^{n+1}] \to D` on the faces
+$`j \ne i` which agree on the faces of codimension two glue to a simplicial functor
+$`C[\Lambda^{n+2}_i] \to D`, and simplicial functors out of $`C[\Lambda^{n+2}_i]` are determined by
+their restrictions to the faces. This is the step of the proof that the simplicial nerve of a
+locally Kan simplicial category is a quasicategory which turns a horn
+$`\Lambda[n + 2, i] \to \operatorname{SimplicialNerve}(D)` into a simplicial functor
+$`C[\Lambda^{n+2}_i] \to D`.
 
 ## Main declarations
 
-* `TauCeti.HornThickening.exists_desc`: simplicial functors on the faces `C[Δ^{n+1}]` of an inner
-  horn which agree on the faces of codimension two glue to a simplicial functor out of
-  `C[Λ^{n+2}_i]`.
-* `TauCeti.HornThickening.enrichedFunctor_ext`: simplicial functors out of `C[Λ^{n+2}_i]` are
-  determined by their restrictions to the faces.
+* {forward}`TauCeti.HornThickening.exists_desc`: simplicial functors on the faces $`C[\Delta^{n+1}]`
+  of an inner horn which agree on the faces of codimension two glue to a simplicial functor out of
+  $`C[\Lambda^{n+2}_i]`.
+* {forward}`TauCeti.HornThickening.enrichedFunctor_ext`: simplicial functors out of
+  $`C[\Lambda^{n+2}_i]` are determined by their restrictions to the faces.
 
 ## Implementation notes
 
-The gluing is done simplex by simplex. A chain of paths of `C[Λ^{n+2}_i]` either omits a vertex
-`j ≠ i`, and then lies in the image of the face `C[Δ^{n+1}] ⥤ C[Δ^{n+2}]` induced by `δ j`, where
-its value is given by `σ j`, or it passes through an interior vertex and is the composite of two
-such chains, where its value is the composite of their values. To compare values with different
-sources and targets, the simplices of the mapping simplicial sets of a simplicial category are
-recorded together with their sources and targets, as elements of a sigma type `Arr`. The face
-functors are injective on these, and the compatibility of the faces `σ j` on faces of codimension
-two shows that the values do not depend on the chosen face or decomposition.
+The gluing is done simplex by simplex. A chain of paths of $`C[\Lambda^{n+2}_i]` either omits a
+vertex $`j \ne i`, and then lies in the image of the face $`C[\Delta^{n+1}] \to C[\Delta^{n+2}]`
+induced by $`\delta j`, where its value is given by $`\sigma j`, or it passes through an interior
+vertex and is the composite of two such chains, where its value is the composite of their values. To
+compare values with different sources and targets, the simplices of the mapping simplicial sets of a
+simplicial category are recorded together with their sources and targets, as elements of a sigma
+type {name}`TauCeti.HornThickening.Arr`. The face functors are injective on these, and the
+compatibility of the faces $`\sigma j` on faces of codimension two shows that the values do not
+depend on the chosen face or decomposition.
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, Proposition 1.1.5.10.
+* J. Lurie, _Higher Topos Theory_, Proposition 1.1.5.10.
 -/
 
 open CategoryTheory EnrichedCategory MonoidalCategory Opposite Simplicial
@@ -52,7 +58,8 @@ open SimplicialThickening (Path chainMk chainMk_obj monotone_chain)
 
 /-! ### Simplices of mapping simplicial sets together with their endpoints -/
 
-/-- The `q`-simplices of all mapping simplicial sets of `D`, with their sources and targets. -/
+/-- The {lean}`q`-simplices of all mapping simplicial sets of {lean}`D`, with their sources and
+targets. -/
 private abbrev Arr (D : Type*) [EnrichedCategory SSet.{v} D] (q : SimplexCategoryᵒᵖ) : Type _ :=
   Σ (a b : D), (a ⟶[SSet] b).obj q
 
@@ -61,8 +68,8 @@ variable {D : Type*} [EnrichedCategory SSet.{v} D] {E : Type*} [EnrichedCategory
 
 namespace Arr
 
-/-- A `q`-simplex of `a ⟶[SSet] b` given by an element of `Arr D q` with source `a` and target
-`b`. -/
+/-- A {lean}`q`-simplex of {lean}`a ⟶[SSet] b` given by an element of {lean}`Arr D q` with source
+{lean}`a` and target {lean}`b`. -/
 private def hom (u : Arr D q) {a b : D} (ha : u.1 = a) (hb : u.2.1 = b) :
     (a ⟶[SSet] b).obj q := by
   subst ha hb
@@ -83,17 +90,17 @@ private lemma mk_eqToHom {a a' b b' : D} (ha : a = a') (hb : b = b')
   subst ha hb
   rfl
 
-/-- The action of `SimplexCategoryᵒᵖ` on `Arr D`. -/
+/-- The action of {lean}`SimplexCategoryᵒᵖ` on {lean}`Arr D`. -/
 private def map (g : q ⟶ q') (u : Arr D q) : Arr D q' :=
   ⟨u.1, u.2.1, (u.1 ⟶[SSet] u.2.1).map g u.2.2⟩
 
-/-- The identity of `a` as an element of `Arr D q`. -/
+/-- The identity of {lean}`a` as an element of {lean}`Arr D q`. -/
 private def id (D : Type*) [EnrichedCategory SSet.{v} D] (a : D) (q : SimplexCategoryᵒᵖ) :
     Arr D q :=
   ⟨a, a, (eId SSet a).app q PUnit.unit⟩
 
 open scoped Classical in
-/-- The composite of two elements of `Arr D q` (the first one if they are not composable). -/
+/-- The composite of two elements of {lean}`Arr D q` (the first one if they are not composable). -/
 private noncomputable def comp : Arr D q → Arr D q → Arr D q
   | ⟨a, b, f⟩, ⟨b', c, g⟩ =>
     if h : b' = b then ⟨a, c, (eComp SSet a b c).app q (f, h ▸ g)⟩ else ⟨a, b, f⟩
@@ -152,7 +159,7 @@ private lemma map_comp (g : q ⟶ q') {u v : Arr D q} (h : u.2.1 = v.1) :
 
 end Arr
 
-/-- The action of an enriched functor on `Arr`. -/
+/-- The action of an enriched functor on {name}`Arr`. -/
 private def arrMap (F : EnrichedFunctor SSet.{v} E D) (u : Arr E q) : Arr D q :=
   ⟨F.obj u.1, F.obj u.2.1, (F.map u.1 u.2.1).app q u.2.2⟩
 
@@ -183,7 +190,7 @@ private lemma arrMap_comp (F : EnrichedFunctor SSet.{v} E D) {u v : Arr E q} (h 
   congr 2
   exact congrArg (fun φ ↦ φ.app q (f, g)) (F.map_comp a b c)
 
-/-- Enriched functors with the same action on `Arr` are equal. -/
+/-- Enriched functors with the same action on {name}`Arr` are equal. -/
 private lemma ext_arrMap {F G : EnrichedFunctor SSet.{v} E D}
     (h : ∀ (q : SimplexCategoryᵒᵖ) (u : Arr E q), arrMap F u = arrMap G u) : F = G := by
   have hobj (a : E) : F.obj a = G.obj a :=
@@ -201,7 +208,7 @@ section Thickening
 
 variable {J : Type v} [LinearOrder J] {K : Type v} [LinearOrder K]
 
-/-- The `t`-th path of an element of `Arr (SimplicialThickening J) q`. -/
+/-- The {lean}`t`-th path of an element of {lean}`Arr (SimplicialThickening J) q`. -/
 private def paths (u : Arr (SimplicialThickening J) q) (t : Fin (q.unop.len + 1)) : Set J :=
   (u.2.2.obj t).I
 
@@ -234,8 +241,8 @@ private lemma ext_thickening {u v : Arr (SimplicialThickening J) q} (h₁ : u.1 
     ComposableArrows.ext (fun t ↦ Path.ext (h t)) fun _ _ ↦ rfl
   rfl
 
-/-- An element of `Arr (SimplicialThickening J) q` from `x` to `y` given by a monotone family of
-subsets containing `x` and `y` and contained in `[x, y]`. -/
+/-- An element of {lean}`Arr (SimplicialThickening J) q` from {lean}`x` to {lean}`y` given by a
+monotone family of subsets containing {lean}`x` and {lean}`y` and contained in $`[x, y]`. -/
 private def mkArr {q : SimplexCategoryᵒᵖ} (x y : J) (P : Fin (q.unop.len + 1) → Set J)
     (hP : Monotone P) (hx : ∀ t, x ∈ P t) (hy : ∀ t, y ∈ P t) (hxP : ∀ t, ∀ z ∈ P t, x ≤ z)
     (hPy : ∀ t, ∀ z ∈ P t, z ≤ y) : Arr (SimplicialThickening J) q :=
@@ -275,7 +282,7 @@ private lemma eq_id_mk {x : J}
     (⟨.mk x, .mk x, s⟩ : Arr (SimplicialThickening J) q) = Arr.id _ (.mk x) q :=
   eq_id rfl
 
-/-- A chain of paths all of which pass through `k` is a composite at `k`. -/
+/-- A chain of paths all of which pass through {lean}`k` is a composite at {lean}`k`. -/
 private lemma exists_comp_eq (u : Arr (SimplicialThickening J) q) {k : J}
     (hk : ∀ t, k ∈ paths u t) :
     ∃ u₁ u₂ : Arr (SimplicialThickening J) q, u₁.2.1 = u₂.1 ∧ u₁.2.1.as = k ∧
@@ -297,8 +304,9 @@ private lemma exists_comp_eq (u : Arr (SimplicialThickening J) q) {k : J}
   ext z
   simp
 
-/-- If `u₁ ∘ u₂ = v₁ ∘ v₂` where `u₁` ends at or below the end of `v₁`, then the part of the paths
-of `u₂` below the end of `v₁` connects `u₁` to `v₁` and `v₂` to `u₂`. -/
+/-- If $`u_1 \circ u_2 = v_1 \circ v_2` where {lean}`u₁` ends at or below the end of {lean}`v₁`,
+then the part of the paths of {lean}`u₂` below the end of {lean}`v₁` connects {lean}`u₁` to
+{lean}`v₁` and {lean}`v₂` to {lean}`u₂`. -/
 private lemma paths_union_inter_Iic_eq {u₁ u₂ v₁ v₂ : Arr (SimplicialThickening J) q}
     (hu : u₁.2.1 = u₂.1) (hv : v₁.2.1 = v₂.1) (h : Arr.comp u₁ u₂ = Arr.comp v₁ v₂)
     (hle : u₁.2.1.as ≤ v₁.2.1.as) (t : Fin (q.unop.len + 1)) :
@@ -341,8 +349,8 @@ private lemma paths_union_inter_Iic_eq {u₁ u₂ v₁ v₂ : Arr (SimplicialThi
         · exact absurd (hB₁ z hz') hzk'
         · exact Or.inr hz'
 
-/-- Two decompositions of a chain of paths as composites at `k ≤ k'` are related by the part of the
-chain between `k` and `k'`. -/
+/-- Two decompositions of a chain of paths as composites at $`k \le k'` are related by the part of
+the chain between $`k` and $`k'`. -/
 private lemma exists_comp_eq_comp {u₁ u₂ v₁ v₂ : Arr (SimplicialThickening J) q}
     (hu : u₁.2.1 = u₂.1) (hv : v₁.2.1 = v₂.1) (h : Arr.comp u₁ u₂ = Arr.comp v₁ v₂)
     (hle : u₁.2.1.as ≤ v₁.2.1.as) :
@@ -368,7 +376,8 @@ private lemma exists_comp_eq_comp {u₁ u₂ v₁ v₂ : Arr (SimplicialThickeni
   · refine ext_thickening (Arr.comp_fst hmv) ((Arr.comp_snd hmv).trans h₂) fun t ↦ ?_
     rw [paths_comp hmv, hm, (key t).2]
 
-/-- The action of `SimplicialThickening.functor f` on chains of paths is the image under `f`. -/
+/-- The action of {lean}`SimplicialThickening.functor f` on chains of paths is the image under
+{lean}`f`. -/
 private lemma paths_arrMap_functor (f : K →o J) (u : Arr (SimplicialThickening K) q)
     (t : Fin (q.unop.len + 1)) :
     paths (arrMap (SimplicialThickening.functor f) u) t = f '' paths u t :=
@@ -382,8 +391,8 @@ private lemma arrMap_functor_injective (f : K →o J) (hf : Function.Injective f
   have := congrArg (paths · t) h
   rwa [paths_arrMap_functor, paths_arrMap_functor, (Set.image_injective.2 hf).eq_iff] at this
 
-/-- A chain of paths whose vertices lie in the range of an order embedding `f` lies in the image of
-`SimplicialThickening.functor f`. -/
+/-- A chain of paths whose vertices lie in the range of an order embedding {lean}`f` lies in the
+image of {lean}`SimplicialThickening.functor f`. -/
 private lemma exists_arrMap_functor_eq (f : K →o J) (hf : Function.Injective f)
     (u : Arr (SimplicialThickening J) q) (hu : ∀ t, paths u t ⊆ Set.range f) :
     ∃ w, arrMap (SimplicialThickening.functor f) w = u := by
@@ -406,13 +415,15 @@ section Faces
 
 variable {n : ℕ}
 
-/-- The simplicial functor `C[Δ^{n}] ⥤ C[Δ^{n+1}]` induced by the coface map `δ j`. -/
+/-- The simplicial functor $`C[\Delta^{n}] \to C[\Delta^{n+1}]` induced by the coface map
+$`\delta j`. -/
 private abbrev δF (j : Fin (n + 2)) :
     EnrichedFunctor SSet.{v} (SimplicialThickening (ULift.{v} (Fin (n + 1))))
       (SimplicialThickening (ULift.{v} (Fin (n + 2)))) :=
   SimplicialThickening.functor (SimplexCategory.δ j).toOrderHom.uliftMap
 
-/-- A chain of paths avoiding the vertex `j` lies in the image of the coface functor `δF j`. -/
+/-- A chain of paths avoiding the vertex {lean}`j` lies in the image of the coface functor
+{lean}`δF j`. -/
 private lemma exists_arrMap_δF_eq (j : Fin (n + 2))
     (u : Arr (SimplicialThickening (ULift.{v} (Fin (n + 2)))) q)
     (hu : ∀ t, ⟨j⟩ ∉ paths u t) : ∃ w, arrMap (δF j) w = u :=
@@ -426,7 +437,8 @@ private lemma notMem_paths_arrMap_δF (j : Fin (n + 2))
   rintro ⟨y, -, hy⟩
   exact Fin.succAbove_ne j y.down (congrArg ULift.down hy)
 
-/-- For `j < k`, a chain of paths lying in the faces `j` and `k` comes from the face `{j, k}`. -/
+/-- For $`j < k`, a chain of paths lying in the faces {lean}`j` and {lean}`k` comes from the face
+$`\{j, k\}`. -/
 private lemma exists_eq_arrMap_δF_of_lt {j k : Fin (n + 3)} (hjk : j < k)
     {w w' : Arr (SimplicialThickening (ULift.{v} (Fin (n + 2)))) q}
     (h : arrMap (δF j) w = arrMap (δF k) w') :
@@ -455,7 +467,7 @@ section Glue
 
 variable {n : ℕ} {i : Fin (n + 3)}
 
-/-- The faces `σ` of a horn in the simplicial nerve agree on the faces of codimension two. -/
+/-- The faces {lean}`σ` of a horn in the simplicial nerve agree on the faces of codimension two. -/
 private def IsCompat
     (σ : ∀ j, j ≠ i → EnrichedFunctor SSet.{v} (SimplicialThickening (ULift.{v} (Fin (n + 2)))) D) :
     Prop :=
@@ -463,7 +475,7 @@ private def IsCompat
     (δF (k.pred (Fin.ne_zero_of_lt hjk))).comp SSet.{v} (σ j hj) =
       (δF (j.castPred (Fin.ne_last_of_lt hjk))).comp SSet.{v} (σ k hk)
 
-/-- A chain of paths of `C[Δ^{n+2}]` lies in a face of the horn opposite `i`. -/
+/-- A chain of paths of $`C[\Delta^{n+2}]` lies in a face of the horn opposite {lean}`i`. -/
 private def InFace (i : Fin (n + 3))
     (u : Arr (SimplicialThickening (ULift.{v} (Fin (n + 3)))) q) : Prop :=
   ∃ (j : Fin (n + 3)) (_ : j ≠ i) (w : Arr (SimplicialThickening (ULift.{v} (Fin (n + 2)))) q),
@@ -517,7 +529,7 @@ private lemma arrMap_σ_eq (hσ : IsCompat σ) {j k : Fin (n + 3)} (hj : j ≠ i
 variable (h₀ : 0 < i)
 
 open scoped Classical in
-/-- The value of the face functors `σ` on a chain of paths lying in a face of the horn. -/
+/-- The value of the face functors {lean}`σ` on a chain of paths lying in a face of the horn. -/
 private noncomputable def faceVal (u : Arr (SimplicialThickening (ULift.{v} (Fin (n + 3)))) q) :
     Arr D q :=
   if h : InFace i u then arrMap (σ h.choose h.choose_spec.choose) h.choose_spec.choose_spec.choose
@@ -596,8 +608,8 @@ private lemma comp_faceVal_eq (hσ : IsCompat σ)
   · exact comp_faceVal_eq_of_le σ h₀ hσ hu hv h hle hv₁ hu₂
   · exact (comp_faceVal_eq_of_le σ h₀ hσ hv hu h.symm hle hu₁ hv₂).symm
 
-/-- A chain of paths of `C[Δ^{n+2}]` that lies in a face of the horn opposite `i` or is a composite
-of two such chains. -/
+/-- A chain of paths of $`C[\Delta^{n+2}]` that lies in a face of the horn opposite {lean}`i` or is
+a composite of two such chains. -/
 private def Gluable (i : Fin (n + 3))
     (u : Arr (SimplicialThickening (ULift.{v} (Fin (n + 3)))) q) : Prop :=
   InFace i u ∨ ∃ u₁ u₂, u₁.2.1 = u₂.1 ∧ Arr.comp u₁ u₂ = u ∧ InFace i u₁ ∧ InFace i u₂
@@ -672,8 +684,8 @@ private lemma glue_id (hσ : IsCompat σ) (h₁ : i < Fin.last _) (x : ULift.{v}
       rw [glue_of_inFace σ h₀ ⟨j, hj, _, rfl⟩, faceVal_arrMap σ h₀ hσ hj]
     _ = _ := by rw [arrMap_id, obj_eq_glueObj σ h₀ hσ hj]; rfl
 
-/-- Every chain of paths of the horn `C[Λ^{n+2}_i]` lies in a face or is a composite of chains in
-faces. -/
+/-- Every chain of paths of the horn $`C[\Lambda^{n+2}_i]` lies in a face or is a composite of
+chains in faces. -/
 private lemma gluable_of_mem (h₀ : 0 < i) (h₁ : i < Fin.last _)
     {x y : ULift.{v} (Fin (n + 3))}
     {s : (SimplicialThickening.mk x ⟶[SSet] SimplicialThickening.mk y).obj q}
@@ -745,7 +757,7 @@ private lemma mk_glueMap_app (hσ : IsCompat σ) (h₁ : i < Fin.last _)
       glue σ h₀ ⟨.mk x, .mk y, s.val⟩ :=
   Arr.mk_hom _ _ _
 
-/-- The simplicial functor `C[Λ^{n+2}_i] ⥤ D` glued from the faces `σ`. -/
+/-- The simplicial functor $`C[\Lambda^{n+2}_i] \to D` glued from the faces {lean}`σ`. -/
 private noncomputable def glueFunctor (hσ : IsCompat σ) (h₁ : i < Fin.last _) :
     EnrichedFunctor SSet.{v} (HornThickening (ULift.{v} (Fin (n + 3))) ⟨i⟩) D where
   obj x := glueObj σ h₀ x.as
@@ -765,7 +777,8 @@ private noncomputable def glueFunctor (hσ : IsCompat σ) (h₁ : i < Fin.last _
 
 end Glue
 
-/-- The inclusion `C[Λ^J_c] ⥤ C[Δ^J]` is injective on simplices of mapping simplicial sets. -/
+/-- The inclusion $`C[\Lambda^J_c] \to C[\Delta^J]` is injective on simplices of mapping simplicial
+sets. -/
 private lemma arrMap_ι_injective {J : Type v} [LinearOrder J] [BoundedOrder J] [Nontrivial J]
     {c : J} : Function.Injective (arrMap (q := q) (ι J c)) := by
   rintro ⟨⟨x⟩, ⟨y⟩, s⟩ ⟨⟨x'⟩, ⟨y'⟩, s'⟩ h
@@ -782,9 +795,10 @@ namespace TauCeti.HornThickening
 
 variable {n : ℕ} {i : Fin (n + 3)}
 
-/-- Simplicial functors `σ j : C[Δ^{n+1}] ⥤ D` on the faces `j ≠ i` of an inner horn which agree on
-the faces of codimension two glue to a simplicial functor `F : C[Λ^{n+2}_i] ⥤ D` with faces `σ`. The
-compatibility condition is the one of `SSet.horn.IsCompatible`. -/
+/-- Simplicial functors $`\sigma(j) : C[\Delta^{n+1}] \to D` on the faces $`j \ne i` of an inner
+horn which agree on the faces of codimension two glue to a simplicial functor
+$`F : C[\Lambda^{n+2}_i] \to D` with faces {lean}`σ`. The compatibility condition is the one of
+{name}`SSet.horn.IsCompatible`. -/
 theorem exists_desc (h₀ : 0 < i) (h₁ : i < Fin.last _)
     {D : Type*} [EnrichedCategory SSet.{u} D]
     (σ : ∀ j, j ≠ i → EnrichedFunctor SSet.{u} (SimplicialThickening (ULift.{u} (Fin (n + 2)))) D)
@@ -804,8 +818,9 @@ theorem exists_desc (h₀ : 0 < i) (h₁ : i < Fin.last _)
   exact ((congrArg (glue σ h₀) h).trans (glue_of_inFace σ h₀ ⟨j, hj, w, rfl⟩)).trans
     (faceVal_arrMap σ h₀ hσ hj w)
 
-/-- Simplicial functors out of `C[Λ^{n+2}_i]` which agree on all faces `δ j`, `j ≠ i`, of the inner
-horn are equal. Together with `exists_desc`, this says that `C[Λ^{n+2}_i]` is glued from its faces.
+/-- Simplicial functors out of $`C[\Lambda^{n+2}_i]` which agree on all faces $`\delta j`,
+$`j \ne i`, of the inner horn are equal. Together with {name}`exists_desc`, this says that
+$`C[\Lambda^{n+2}_i]` is glued from its faces.
 -/
 theorem enrichedFunctor_ext (h₀ : 0 < i) (h₁ : i < Fin.last _)
     {D : Type*} [EnrichedCategory SSet.{u} D]

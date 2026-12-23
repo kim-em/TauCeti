@@ -8,44 +8,53 @@ module
 public import TauCeti.AlgebraicTopology.Quasicategory.InfinityOperad.Assoc
 public import TauCeti.AlgebraicTopology.Quasicategory.InfinityOperad.CoCartesianFibration
 import TauCeti.CategoryTheory.CategoryOfOperators.Nerve.Projection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monoidal quasicategories
 
-A monoidal quasicategory is a coCartesian fibration of `∞`-operads `p : C^⊗ ⟶ N(Assoc^⊗)` over the
-associative `∞`-operad (`SSet.MonoidalQuasicategory`). Concretely, it is a coCartesian fibration
-such that for every `n` the functors `C_⟨n⟩ ⟶ C_⟨1⟩` associated to the projections
-`TauCeti.Assoc.ρ i` together give a categorical equivalence `C_⟨n⟩ ⟶ ∏_{i < n} C_⟨1⟩`
-(`SSet.monoidalQuasicategory_iff`). The fibre `C = C_⟨1⟩` is the underlying quasicategory, the
-tensor product is the functor associated to the map `⟨2⟩ ⟶ ⟨1⟩` whose word is `[0, 1]`, and the
-unit is the functor associated to the active map `⟨0⟩ ⟶ ⟨1⟩`.
+A monoidal quasicategory is a coCartesian fibration of $`\infty`-operads
+$`p \colon C^{\otimes} \longrightarrow N(\mathrm{Assoc}^{\otimes})` over the associative
+$`\infty`-operad ({forward}`SSet.MonoidalQuasicategory`). Concretely, it is a coCartesian fibration
+such that for every $`n` the functors $`C_{\langle n\rangle} \longrightarrow C_{\langle1\rangle}`
+associated to the projections {forward_lean}`TauCeti.Assoc.ρ i` together give a categorical
+equivalence $`C_{\langle n\rangle} \longrightarrow \prod_{i < n} C_{\langle1\rangle}`
+({forward}`SSet.monoidalQuasicategory_iff`). The fibre $`C = C_{\langle1\rangle}` is the underlying
+quasicategory, the tensor product is the functor associated to the map
+$`\langle2\rangle \longrightarrow \langle1\rangle` whose word is $`[0, 1]`, and the unit is the
+functor associated to the active map $`\langle0\rangle \longrightarrow \langle1\rangle`.
 
 A symmetric monoidal quasicategory has an underlying monoidal quasicategory, its base change along
-the forgetful map `N(Assoc^⊗) ⟶ N(Fin_*)`
-(`SSet.SymmetricMonoidal.monoidalQuasicategory_of_isPullback`), with the same underlying
-quasicategory up to the isomorphism of fibres `SSet.fiber.isoOfIsPullback`.
+the forgetful map $`N(\mathrm{Assoc}^{\otimes}) \longrightarrow N(\mathrm{Fin}_*)`
+({forward}`SSet.SymmetricMonoidal.monoidalQuasicategory_of_isPullback`), with the same underlying
+quasicategory up to the isomorphism of fibres {name}`SSet.fiber.isoOfIsPullback`.
 
-A monoidal functor is a map over `N(Assoc^⊗)` preserving all coCartesian edges, and a lax monoidal
-functor is one preserving the coCartesian edges over inert maps. The second is the same as a map of
-`∞`-operads over `N(Assoc^⊗)`, since every edge of `N(Assoc^⊗)` over an inert map is coCartesian
-(`TauCeti.Assoc.isCoCartesian_of_inert`).
+A monoidal functor is a map over $`N(\mathrm{Assoc}^{\otimes})` preserving all coCartesian edges,
+and a lax monoidal functor is one preserving the coCartesian edges over inert maps. The second is
+the same as a map of $`\infty`-operads over $`N(\mathrm{Assoc}^{\otimes})`, since every edge of
+$`N(\mathrm{Assoc}^{\otimes})` over an inert map is coCartesian
+({name}`TauCeti.Assoc.isCoCartesian_of_inert`).
 
 ## Main definitions
 
-* `SSet.MonoidalQuasicategory p`: the map `p : C^⊗ ⟶ N(Assoc^⊗)` is a monoidal quasicategory.
-* `SSet.MonoidalFunctor`, `SSet.LaxMonoidalFunctor`: monoidal and lax monoidal functors. Their
-  identities and composites are those of `SSet.CoCartesianFunctor` and
-  `SSet.InfinityOperad.HomOver`.
+* {forward_lean}`SSet.MonoidalQuasicategory p`: the map
+  $`p \colon C^{\otimes} \longrightarrow N(\mathrm{Assoc}^{\otimes})` is a monoidal quasicategory.
+* {forward}`SSet.MonoidalFunctor`, {forward}`SSet.LaxMonoidalFunctor`: monoidal and lax monoidal
+  functors. Their identities and composites are those of {name}`SSet.CoCartesianFunctor` and
+  {name}`SSet.InfinityOperad.HomOver`.
 
 ## Main results
 
-* `SSet.monoidalQuasicategory_iff`: the Segal condition for the projections of `Assoc^⊗`.
-* `SSet.SymmetricMonoidal.monoidalQuasicategory_of_isPullback`: the underlying monoidal
+* {forward}`SSet.monoidalQuasicategory_iff`: the Segal condition for the projections of
+  $`\mathrm{Assoc}^{\otimes}`.
+* {forward}`SSet.SymmetricMonoidal.monoidalQuasicategory_of_isPullback`: the underlying monoidal
   quasicategory of a symmetric monoidal quasicategory.
 
 ## References
 
-* J. Lurie, *Higher Algebra*, Definition 4.1.1.10 and Definition 2.1.3.7.
+* J. Lurie, _Higher Algebra_, Definition 4.1.1.10 and Definition 2.1.3.7.
 -/
 
 public section
@@ -58,15 +67,17 @@ namespace SSet
 
 variable {X X' Y : SSet.{u}}
 
-/-- A monoidal quasicategory: a coCartesian fibration of `∞`-operads `p : C^⊗ ⟶ N(Assoc^⊗)` over the
-associative `∞`-operad. Its underlying quasicategory is the fibre over `⟨1⟩`. -/
+/-- A monoidal quasicategory: a coCartesian fibration of $`\infty`-operads
+$`p \colon C^{\otimes} \longrightarrow N(\mathrm{Assoc}^{\otimes})` over the associative
+$`\infty`-operad. Its underlying quasicategory is the fibre over $`\langle1\rangle`. -/
 abbrev MonoidalQuasicategory (p : X ⟶ nerve Assoc.{u}) : Prop :=
   OperadicCoCartesianFibration.{u} (nerveMap Assoc.toFinPointed.{u}) p
 
-/-- **The Segal condition for monoidal quasicategories**: a coCartesian fibration
-`p : C^⊗ ⟶ N(Assoc^⊗)` is a monoidal quasicategory exactly when, for every `n`, the functors
-associated to the projections `Assoc.ρ i : ⟨n⟩ ⟶ ⟨1⟩` give a categorical equivalence
-`C_⟨n⟩ ⟶ ∏_{i < n} C_⟨1⟩`. -/
+/-- *The Segal condition for monoidal quasicategories*: a coCartesian fibration
+$`p \colon C^{\otimes} \longrightarrow N(\mathrm{Assoc}^{\otimes})` is a monoidal quasicategory
+exactly when, for every $`n`, the functors associated to the projections {name}`Assoc.ρ`
+$`i \colon \langle n\rangle \longrightarrow \langle1\rangle` give a categorical equivalence
+$`C_{\langle n\rangle} \longrightarrow \prod_{i < n} C_{\langle1\rangle}`. -/
 theorem monoidalQuasicategory_iff (p : X ⟶ nerve Assoc.{u}) [CoCartesianFibration p] :
     MonoidalQuasicategory p ↔
       ∀ a : Assoc.{u}, IsSegalAlong p fun i : Fin a.len ↦ nerve.edgeMk (Assoc.ρ i) :=
@@ -77,9 +88,9 @@ theorem monoidalQuasicategory_iff (p : X ⟶ nerve Assoc.{u}) [CoCartesianFibrat
     (fun a i ↦ congrArg Edge.edge (Assoc.edgeMk_ρ_map_toFinPointed a i))
     (fun _ i _ ↦ Assoc.edge_eq_edgeMk_ρ_of_map_edge i)
 
-/-- **The underlying monoidal quasicategory of a symmetric monoidal quasicategory**: the base change
-of a symmetric monoidal quasicategory along the forgetful map `N(Assoc^⊗) ⟶ N(Fin_*)` is a monoidal
-quasicategory. -/
+/-- *The underlying monoidal quasicategory of a symmetric monoidal quasicategory*: the base change
+of a symmetric monoidal quasicategory along the forgetful map
+$`N(\mathrm{Assoc}^{\otimes}) \longrightarrow N(\mathrm{Fin}_*)` is a monoidal quasicategory. -/
 theorem SymmetricMonoidal.monoidalQuasicategory_of_isPullback {p : X ⟶ nerve FinPointed.{u}}
     [SymmetricMonoidal p] {t : X' ⟶ X} {p' : X' ⟶ nerve Assoc.{u}}
     (sq : IsPullback t p' p (nerveMap Assoc.toFinPointed.{u})) : MonoidalQuasicategory p' :=
@@ -91,19 +102,22 @@ section Functors
 
 variable (p : X ⟶ nerve Assoc.{u}) (q : Y ⟶ nerve Assoc.{u})
 
-/-- A monoidal functor from `p : C^⊗ ⟶ N(Assoc^⊗)` to `q : D^⊗ ⟶ N(Assoc^⊗)`: a map over
-`N(Assoc^⊗)` preserving coCartesian edges. -/
+/-- A monoidal functor from $`p \colon C^{\otimes} \longrightarrow N(\mathrm{Assoc}^{\otimes})` to
+$`q \colon D^{\otimes} \longrightarrow N(\mathrm{Assoc}^{\otimes})`: a map over
+$`N(\mathrm{Assoc}^{\otimes})` preserving coCartesian edges. -/
 abbrev MonoidalFunctor :=
   CoCartesianFunctor p q
 
-/-- A lax monoidal functor from `p : C^⊗ ⟶ N(Assoc^⊗)` to `q : D^⊗ ⟶ N(Assoc^⊗)`: a map of
-`∞`-operads over `N(Assoc^⊗)`. -/
+/-- A lax monoidal functor from $`p \colon C^{\otimes} \longrightarrow N(\mathrm{Assoc}^{\otimes})`
+to $`q \colon D^{\otimes} \longrightarrow N(\mathrm{Assoc}^{\otimes})`: a map of $`\infty`-operads
+over $`N(\mathrm{Assoc}^{\otimes})`. -/
 abbrev LaxMonoidalFunctor :=
   InfinityOperad.HomOver.{u} (nerveMap Assoc.toFinPointed.{u}) p q
 
 variable {p q}
 
-/-- The underlying functor `C_⟨1⟩ ⟶ D_⟨1⟩` of a monoidal functor. -/
+/-- The underlying functor $`C_{\langle1\rangle} \longrightarrow D_{\langle1\rangle}` of a monoidal
+functor. -/
 abbrev MonoidalFunctor.underlying (F : MonoidalFunctor p q) :
     (fiber p (nerveEquiv.symm (Assoc.mk 1)) : SSet) ⟶
       (fiber q (nerveEquiv.symm (Assoc.mk 1)) : SSet) :=
@@ -114,14 +128,15 @@ abbrev MonoidalFunctor.toLax [CoCartesianFibration p] (F : MonoidalFunctor p q) 
     LaxMonoidalFunctor p q :=
   F.toHomOver
 
-/-- The underlying functor `C_⟨1⟩ ⟶ D_⟨1⟩` of a lax monoidal functor. -/
+/-- The underlying functor $`C_{\langle1\rangle} \longrightarrow D_{\langle1\rangle}` of a lax
+monoidal functor. -/
 abbrev LaxMonoidalFunctor.underlying (F : LaxMonoidalFunctor p q) :
     (fiber p (nerveEquiv.symm (Assoc.mk 1)) : SSet) ⟶
       (fiber q (nerveEquiv.symm (Assoc.mk 1)) : SSet) :=
   F.fiberMap _
 
-/-- **Lax monoidal functors are the maps over `N(Assoc^⊗)` preserving the coCartesian edges over
-inert maps.** -/
+/-- *Lax monoidal functors are the maps over $`N(\mathrm{Assoc}^{\otimes})` preserving the
+coCartesian edges over inert maps.* -/
 def LaxMonoidalFunctor.equivInert [CoCartesianFibration p] [InnerFibration q] :
     LaxMonoidalFunctor p q ≃ {f : {f : X ⟶ Y // f ≫ q = p} //
       ∀ ⦃x y : X _⦋0⦌⦄ (e : Edge x y), e.IsCoCartesian p →

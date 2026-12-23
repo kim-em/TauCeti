@@ -7,27 +7,34 @@ module
 
 public import TauCeti.AlgebraicTopology.SimplicialComplex.LinkStar
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Simplex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Links and stars in abstract simplices
 
 This file computes the closed star, link, and deletion constructions on the standard abstract
 simplex and its boundary.  These formulas are the standard-model calculations used by the link
-condition for combinatorial manifolds (`CombinatorialManifold.Basic`).  In particular, the link of
-a subset in a simplex is the simplex on the complementary vertices, while the link in the
-boundary is the boundary of that complementary simplex.
+condition for combinatorial manifolds
+({module -checked}`TauCeti.AlgebraicTopology.SimplicialComplex.CombinatorialManifold.Basic`).
+In particular, the link of a subset in a simplex is the simplex on the complementary vertices,
+while the link in the boundary is the boundary of that complementary simplex.
 
-The constructions use `PreAbstractSimplicialComplex`, since taking a link changes the vertices
-that occur.  The formulas follow Rourke--Sanderson, *Introduction to Piecewise-Linear Topology*,
+The constructions use {name}`PreAbstractSimplicialComplex`, since taking a link changes the vertices
+that occur.  The formulas follow Rourke--Sanderson, _Introduction to Piecewise-Linear Topology_,
 Chapter 2.
 
 ## Main results
 
-* `closedStar_simplex`: the closed star of a subset is the whole simplex.
-* `link_simplex`: the link of a subset is the simplex on its complementary vertices.
-* `deletion_simplex_self`: deleting the full vertex set leaves the simplex boundary.
-* `link_simplexBoundary`: the link of a subset is the boundary on its complementary
-  vertices.
+* {forward (full := PreAbstractSimplicialComplex.closedStar_simplex)}`closedStar_simplex`: the
+  closed star of a subset is the whole simplex.
+* {forward (full := PreAbstractSimplicialComplex.link_simplex)}`link_simplex`: the link of a subset
+  is the simplex on its complementary vertices.
+* {forward (full := PreAbstractSimplicialComplex.deletion_simplex_self)}`deletion_simplex_self`:
+  deleting the full vertex set leaves the simplex boundary.
+* {forward (full := PreAbstractSimplicialComplex.link_simplexBoundary)}`link_simplexBoundary`: the
+  link of a subset is the boundary on its complementary vertices.
 -/
 
 public section
@@ -56,7 +63,8 @@ theorem closedStar_eq_simplex_of_link_eq_bot {K : PreAbstractSimplicialComplex �
     obtain ⟨hne, hsub⟩ := mem_simplex.mp hρ
     exact ⟨hne, Or.inl (sdiff_eq_empty_iff_subset.mpr hsub)⟩
 
-/-- The closed star of any subset `σ ⊆ V` in the simplex on `V` is the entire simplex. -/
+/-- The closed star of any subset $`\sigma \subseteq V` in the simplex on {lean}`V` is the entire
+simplex. -/
 @[simp]
 theorem closedStar_simplex (hσ : σ ⊆ V) : closedStar (simplex V) σ = simplex V := by
   apply SetLike.ext
@@ -66,8 +74,8 @@ theorem closedStar_simplex (hσ : σ ⊆ V) : closedStar (simplex V) σ = simple
   · exact And.left
   · exact fun h => ⟨h, h.1.mono subset_union_left, union_subset h.2 hσ⟩
 
-/-- The link of any subset `σ ⊆ V` in the simplex on `V` is the simplex on the vertices of `V`
-not in `σ`. -/
+/-- The link of any subset $`\sigma \subseteq V` in the simplex on {lean}`V` is the simplex on the
+vertices of {lean}`V` not in {lean}`σ`. -/
 @[simp]
 theorem link_simplex (hσ : σ ⊆ V) : link (simplex V) σ = simplex (V \ σ) := by
   apply SetLike.ext
@@ -114,8 +122,8 @@ theorem closedStar_inf_deletion_eq_simplexBoundary_of_link_eq_bot
       (K.isRelLowerSet_faces hσ).2 hproper.subset hne,
       fun hsub => hproper.ne (Finset.Subset.antisymm hproper.subset hsub)⟩
 
-/-- A set `ρ` lies in the closed star of `σ` in the boundary of the simplex on `V` exactly when
-`ρ` is nonempty and `ρ ∪ σ` is a proper subset of `V`. -/
+/-- A set {lean}`ρ` lies in the closed star of {lean}`σ` in the boundary of the simplex on {lean}`V`
+exactly when {lean}`ρ` is nonempty and $`\rho \cup \sigma` is a proper subset of {lean}`V`. -/
 theorem mem_closedStar_simplexBoundary {ρ : Finset ι} :
     ρ ∈ closedStar (simplexBoundary V) σ ↔ ρ.Nonempty ∧ ρ ∪ σ ⊂ V := by
   simp only [mem_closedStar, mem_simplexBoundary]
@@ -124,8 +132,8 @@ theorem mem_closedStar_simplexBoundary {ρ : Finset ι} :
   · exact fun h => ⟨⟨h.1, subset_union_left.trans_ssubset h.2⟩,
       h.1.mono subset_union_left, h.2⟩
 
-/-- The link of any subset `σ ⊆ V` in the boundary of the simplex on `V` is the boundary of the
-simplex on the complementary vertices. -/
+/-- The link of any subset $`\sigma \subseteq V` in the boundary of the simplex on {lean}`V` is the
+boundary of the simplex on the complementary vertices. -/
 @[simp]
 theorem link_simplexBoundary (hσ : σ ⊆ V) :
     link (simplexBoundary V) σ = simplexBoundary (V \ σ) := by
@@ -148,15 +156,16 @@ theorem link_simplexBoundary (hσ : σ ⊆ V) :
     apply hρdiff.ne
     rw [← hρσeq, union_sdiff_cancel_right hdis]
 
-/-- The link of the full vertex set in its simplex is empty.  (`simp` also proves this via
-`link_simplex`; the named form is kept for convenience.) -/
+/-- The link of the full vertex set in its simplex is empty.  ({tactic}`simp` also proves this via
+{name}`link_simplex`; the named form is kept for convenience.) -/
 theorem link_simplex_self : link (simplex V) V = ⊥ := by
   rw [link_simplex Subset.rfl, sdiff_self, bot_eq_empty]
   exact simplex_empty
 
-/-- The link of the full vertex set `V` in the boundary of the simplex on `V` is empty (note `V`
-itself is not a face of that boundary).  The statement also covers the empty spanning set.
-(`simp` also proves this via `link_simplexBoundary`; the named form is kept for convenience.) -/
+/-- The link of the full vertex set {lean}`V` in the boundary of the simplex on {lean}`V` is empty
+(note {lean}`V` itself is not a face of that boundary). The statement also covers the empty spanning
+set. ({tactic}`simp` also proves this via {name}`link_simplexBoundary`; the named form is kept for
+convenience.) -/
 theorem link_simplexBoundary_self : link (simplexBoundary V) V = ⊥ := by
   rw [link_simplexBoundary Subset.rfl, sdiff_self, bot_eq_empty]
   exact simplexBoundary_empty

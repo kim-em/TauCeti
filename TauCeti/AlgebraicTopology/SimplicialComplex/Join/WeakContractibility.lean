@@ -10,6 +10,9 @@ public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Cone
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Restriction
 public import TauCeti.Topology.Homotopy.HomotopyGroup.FundamentalGroupAction
 public import TauCeti.Topology.Homotopy.Path
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak contractibility of indexed joins
@@ -22,11 +25,12 @@ weakly contractible.
 
 ## Main results
 
-* `ContinuousMap.nullhomotopic_to_indexedJoin`: every map with compact image to such an
+* {forward}`ContinuousMap.nullhomotopic_to_indexedJoin`: every map with compact image to such an
   indexed join is nullhomotopic.
-* `TauCeti.pathConnectedSpace_realization_indexedJoin`: path-connectedness of the indexed join.
-* `TauCeti.simplyConnectedSpace_realization_indexedJoin`: simple connectedness.
-* `TauCeti.subsingleton_homotopyGroup_realization_indexedJoin`: vanishing homotopy groups.
+* {forward}`TauCeti.pathConnectedSpace_realization_indexedJoin`: path-connectedness of the indexed
+  join.
+* {forward}`TauCeti.simplyConnectedSpace_realization_indexedJoin`: simple connectedness.
+* {forward}`TauCeti.subsingleton_homotopyGroup_realization_indexedJoin`: vanishing homotopy groups.
 -/
 
 public section

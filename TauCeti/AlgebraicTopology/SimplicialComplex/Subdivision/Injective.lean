@@ -8,13 +8,16 @@ module
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Subdivision.Surjective
 
 import TauCeti.Order.Chain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Injectivity of the barycentric-subdivision realization map
 
-The canonical realization map sends a face-vertex of the barycentric subdivision to the
-barycenter of that face. This file proves that the map is injective, and hence bijective by the
-surjectivity theorem in `Subdivision.Surjective`.
+The canonical realization map sends a face-vertex of the barycentric subdivision to the barycenter
+of that face. This file proves that the map is injective, and hence bijective by the surjectivity
+theorem in {module}`TauCeti.AlgebraicTopology.SimplicialComplex.Subdivision.Surjective`.
 
 The key point is positivity. A point of a subdivision simplex is a nonnegative linear combination
 of the barycenters of a chain of faces. The greatest face in the support is exactly the support of
@@ -22,21 +25,21 @@ the resulting point in the original realization. Moreover, that greatest face ha
 belongs to no smaller face in the chain; evaluating there recovers its coefficient. Removing the
 greatest face and inducting proves uniqueness of all the coefficients.
 
-`Subdivision.Homeomorph` proves continuity of the inverse and packages the resulting bijection as
-a homeomorphism.
+The module Subdivision.Homeomorph proves continuity of the inverse and packages the resulting
+bijection as a homeomorphism.
 
 The argument follows the standard uniqueness proof for barycentric subdivision in
-Rourke--Sanderson, *Introduction to Piecewise-Linear Topology*, Chapter 2, "Derived Subdivisions".
+Rourke--Sanderson, _Introduction to Piecewise-Linear Topology_, Chapter 2, "Derived Subdivisions".
 
 ## Main results
 
-* `AbstractSimplicialComplex.support_barycentricSubdivisionLinearMap_eq_greatest`: the support of
-  a nonnegative combination of the barycenters of a chain of faces is the greatest face.
-* `AbstractSimplicialComplex.linearIndepOn_faceBarycenter`: the barycenters of a chain of faces
-  are linearly independent.
-* `AbstractSimplicialComplex.barycentricSubdivisionRealizationMap_injective`: the canonical
+* {forward}`AbstractSimplicialComplex.support_barycentricSubdivisionLinearMap_eq_greatest`: the
+  support of a nonnegative combination of the barycenters of a chain of faces is the greatest face.
+* {forward}`AbstractSimplicialComplex.linearIndepOn_faceBarycenter`: the barycenters of a chain of
+  faces are linearly independent.
+* {forward}`AbstractSimplicialComplex.barycentricSubdivisionRealizationMap_injective`: the canonical
   realization map is one-to-one.
-* `AbstractSimplicialComplex.barycentricSubdivisionRealizationMap_bijective`: the canonical
+* {forward}`AbstractSimplicialComplex.barycentricSubdivisionRealizationMap_bijective`: the canonical
   realization map is a bijection.
 -/
 
@@ -131,10 +134,10 @@ private theorem barycentricSubdivisionLinearMap_apply_eq_of_exposed
     simp [hvτ]
   · exact fun h => (h hσ).elim
 
-/-- If two nonnegative combinations have the same image under the barycentric-subdivision linear
-map and `σ` is the greatest face of a chain-supported `a` and also lies in the support of `b`,
-then the coefficient of `σ` in `b` is at most that in `a`: read the image at a vertex exposing
-`σ` in `a`. -/
+/-- If two nonnegative combinations have the same image under the barycentric-subdivision linear map
+and {lean}`σ` is the greatest face of a chain-supported {lean}`a` and also lies in the support of
+{lean}`b`, then the coefficient of {lean}`σ` in {lean}`b` is at most that in {lean}`a`: read the
+image at a vertex exposing {lean}`σ` in {lean}`a`. -/
 private theorem coeff_le_of_barycentricSubdivisionLinearMap_eq
     (K : AbstractSimplicialComplex ι) {a b : Face K →₀ ℝ} (hb : ∀ σ, 0 ≤ b σ)
     (hca : IsChain (· ≤ ·) (a.support : Set (Face K))) {σ : Face K} (hσa : σ ∈ a.support)

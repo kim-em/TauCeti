@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Collapse.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relabeling simplicial collapses
@@ -17,28 +20,29 @@ collapses, finite collapse sequences, and collapsibility.
 This is functorial infrastructure for collapse arguments. It lets constructions that change vertex
 names, such as subdivisions and products, replace a complex by an isomorphic copy before forming
 collapse sequences. The definitions of free pairs and collapse follow
-Rourke--Sanderson, *Introduction to Piecewise-Linear Topology*, Chapter 3; the results here are
+Rourke--Sanderson, _Introduction to Piecewise-Linear Topology_, Chapter 3; the results here are
 the standard invariance of those definitions under a change of vertex labels.
 
 ## Main results
 
-* `PreAbstractSimplicialComplex.IsFreePair.map`: an injective vertex map preserves a free pair.
-* `PreAbstractSimplicialComplex.IsFreePair.map_iff_of_injective`: an injective vertex map
+* {forward}`PreAbstractSimplicialComplex.IsFreePair.map`: an injective vertex map preserves a free
+  pair.
+* {forward}`PreAbstractSimplicialComplex.IsFreePair.map_iff_of_injective`: an injective vertex map
   preserves and reflects a free pair.
-* `PreAbstractSimplicialComplex.ElementaryCollapsesTo.map`: an injective vertex map preserves an
-  elementary collapse.
-* `PreAbstractSimplicialComplex.ElementaryCollapsesTo.map_iff_of_injective`: an injective vertex
-  map preserves and reflects an elementary collapse.
-* `PreAbstractSimplicialComplex.CollapsesTo.map`: an injective vertex map preserves a finite
-  collapse sequence.
-* `PreAbstractSimplicialComplex.CollapsesTo.map_iff_of_injective`: an injective vertex map
+* {forward}`PreAbstractSimplicialComplex.ElementaryCollapsesTo.map`: an injective vertex map
+  preserves an elementary collapse.
+* {forward}`PreAbstractSimplicialComplex.ElementaryCollapsesTo.map_iff_of_injective`: an injective
+  vertex map preserves and reflects an elementary collapse.
+* {forward}`PreAbstractSimplicialComplex.CollapsesTo.map`: an injective vertex map preserves a
+  finite collapse sequence.
+* {forward}`PreAbstractSimplicialComplex.CollapsesTo.map_iff_of_injective`: an injective vertex map
   preserves and reflects a collapse sequence.
-* `PreAbstractSimplicialComplex.CollapsesTo.map_equiv_iff`: relabeling by a vertex equivalence
-  preserves and reflects a collapse sequence.
-* `PreAbstractSimplicialComplex.Collapsible.map_iff_of_injective`: an injective vertex map
+* {forward}`PreAbstractSimplicialComplex.CollapsesTo.map_equiv_iff`: relabeling by a vertex
+  equivalence preserves and reflects a collapse sequence.
+* {forward}`PreAbstractSimplicialComplex.Collapsible.map_iff_of_injective`: an injective vertex map
   preserves and reflects collapsibility.
-* `PreAbstractSimplicialComplex.Collapsible.map_equiv_iff`: relabeling by a vertex equivalence
-  preserves and reflects collapsibility.
+* {forward}`PreAbstractSimplicialComplex.Collapsible.map_equiv_iff`: relabeling by a vertex
+  equivalence preserves and reflects collapsibility.
 -/
 
 public section

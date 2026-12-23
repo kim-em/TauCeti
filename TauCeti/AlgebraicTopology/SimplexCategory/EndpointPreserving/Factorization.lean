@@ -10,21 +10,28 @@ public import TauCeti.AlgebraicTopology.SimplexCategory.MorphismProperty
 public import TauCeti.CategoryTheory.Functor.EpiMono
 public import TauCeti.CategoryTheory.Limits.Shapes.Images
 public import TauCeti.CategoryTheory.Skeletal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Epi-mono factorizations in endpoint-preserving simplex categories
 
-In each of `BotPreserving` (`Δ_⊥`), `TopPreserving` (`Δ_⊤`), and `EndpointPreserving` (`Δ_∂`),
-monomorphisms and epimorphisms coincide with those in `SimplexCategory`—namely injective and
-surjective monotone maps—and each category is skeletal, is a `StrongEpiCategory`, has only
-identity endo-isomorphisms, and admits strong epi-mono factorizations together with monomorphism and
+In each of {forward_lean (ns := TauCeti.SimplexCategory.TopPreserving)}`BotPreserving`
+($`\Delta_\bot`), {forward_lean (ns := TauCeti.SimplexCategory.TopPreserving)}`TopPreserving`
+($`\Delta_\top`), and
+{forward_lean (ns := TauCeti.SimplexCategory.TopPreserving)}`EndpointPreserving`
+($`\Delta_\partial`), monomorphisms and epimorphisms coincide with those in
+{name}`SimplexCategory`—namely injective and surjective monotone maps—and each category is skeletal,
+is a {name (full := CategoryTheory.StrongEpiCategory)}`StrongEpiCategory`, has only identity
+endo-isomorphisms, and admits strong epi-mono factorizations together with monomorphism and
 epimorphism induction principles on its restricted faces and degeneracies.
 
 ## References
 
-* S. Schanuel, R. Street, *The free adjunction*, Cahiers de Topologie et Géométrie
+* S. Schanuel, R. Street, _The free adjunction_, Cahiers de Topologie et Géométrie
   Différentielle Catégoriques 27 (1986), 81–83.
-* E. Riehl, D. Verity, *Homotopy coherent adjunctions and the formal theory of monads*,
+* E. Riehl, D. Verity, _Homotopy coherent adjunctions and the formal theory of monads_,
   Advances in Mathematics 286 (2016), §3.3.
 -/
 
@@ -108,16 +115,18 @@ private theorem mono_iff_injective_of_le_preservesEndpoints
 
 namespace BotPreserving
 
-/-- A morphism in `Δ_⊥` is a monomorphism precisely when its underlying map is injective. -/
+/-- A morphism in $`\Delta_\bot` is a monomorphism precisely when its underlying map is injective.
+-/
 theorem mono_iff_injective {X Y : BotPreserving} {f : X ⟶ Y} :
     Mono f ↔ Function.Injective f.hom.toOrderHom :=
   mono_iff_injective_of_le_preservesEndpoints (fun _ _ _ h ↦ ((preservesEndpoints_iff _).1 h).1)
 
-/-- A morphism in `Δ_⊥` is a monomorphism precisely when its underlying simplex map is. -/
+/-- A morphism in $`\Delta_\bot` is a monomorphism precisely when its underlying simplex map is. -/
 theorem mono_iff_mono_hom {X Y : BotPreserving} (f : X ⟶ Y) : Mono f ↔ Mono f.hom :=
   mono_iff_injective.trans _root_.SimplexCategory.mono_iff_injective.symm
 
-/-- A morphism in `Δ_⊥` is an epimorphism precisely when its underlying map is surjective. -/
+/-- A morphism in $`\Delta_\bot` is an epimorphism precisely when its underlying map is surjective.
+-/
 theorem epi_iff_surjective {X Y : BotPreserving} {f : X ⟶ Y} :
     Epi f ↔ Function.Surjective f.hom.toOrderHom :=
   epi_iff_surjective_wideSubcategory (fun f hf y hy ↦ by
@@ -126,26 +135,26 @@ theorem epi_iff_surjective {X Y : BotPreserving} {f : X ⟶ Y} :
       Fin.pos_iff_ne_zero.mpr fun h ↦ hy 0 (((preservesBot_iff f).1 hf).trans h.symm)
     exact ⟨g₁, g₂, (hbot hy0).1, (hbot hy0).2, hne, hcomp⟩)
 
-/-- A morphism in `Δ_⊥` is an epimorphism precisely when its underlying simplex map is. -/
+/-- A morphism in $`\Delta_\bot` is an epimorphism precisely when its underlying simplex map is. -/
 theorem epi_iff_epi_hom {X Y : BotPreserving} (f : X ⟶ Y) : Epi f ↔ Epi f.hom :=
   epi_iff_surjective.trans _root_.SimplexCategory.epi_iff_surjective.symm
 
-/-- Monomorphisms in `Δ_⊥` cannot decrease dimension. -/
+/-- Monomorphisms in $`\Delta_\bot` cannot decrease dimension. -/
 theorem len_le_of_mono {X Y : BotPreserving} (f : X ⟶ Y) [Mono f] : X.obj.len ≤ Y.obj.len :=
   have := (mono_iff_mono_hom f).mp ‹Mono f›
   _root_.SimplexCategory.len_le_of_mono f.hom
 
-/-- Epimorphisms in `Δ_⊥` cannot increase dimension. -/
+/-- Epimorphisms in $`\Delta_\bot` cannot increase dimension. -/
 theorem len_le_of_epi {X Y : BotPreserving} (f : X ⟶ Y) [Epi f] : Y.obj.len ≤ X.obj.len :=
   have := (epi_iff_epi_hom f).mp ‹Epi f›
   _root_.SimplexCategory.len_le_of_epi f.hom
 
-/-- Every endomorphism isomorphism in `Δ_⊥` is the identity. -/
+/-- Every endomorphism isomorphism in $`\Delta_\bot` is the identity. -/
 theorem eq_id_of_isIso {X : BotPreserving} (f : X ⟶ X) [IsIso f] : f = 𝟙 X :=
   (wideSubcategoryInclusion preservesBot).eq_id_of_isIso
     (fun g _ ↦ _root_.SimplexCategory.eq_id_of_isIso g) f
 
-/-- The category `Δ_⊥` is skeletal. -/
+/-- The category $`\Delta_\bot` is skeletal. -/
 theorem skeletal : Skeletal BotPreserving :=
   _root_.SimplexCategory.skeletal.wideSubcategory preservesBot
 
@@ -154,13 +163,13 @@ instance : StrongEpiCategory BotPreserving :=
     (fun f _ ↦ (mono_iff_mono_hom f).mp inferInstance)
     (fun f _ ↦ (epi_iff_epi_hom f).mp inferInstance)
 
-/-- Every endomorphism monomorphism in `BotPreserving` is the identity. -/
+/-- Every endomorphism monomorphism in {name}`BotPreserving` is the identity. -/
 theorem eq_id_of_mono {X : BotPreserving} (f : X ⟶ X) [Mono f] : f = 𝟙 X := by
   have := (mono_iff_mono_hom f).mp ‹Mono f›
   apply WideSubcategory.hom_ext
   exact _root_.SimplexCategory.eq_id_of_mono f.hom
 
-/-- Every endomorphism epimorphism in `BotPreserving` is the identity. -/
+/-- Every endomorphism epimorphism in {name}`BotPreserving` is the identity. -/
 theorem eq_id_of_epi {X : BotPreserving} (f : X ⟶ X) [Epi f] : f = 𝟙 X := by
   have := (epi_iff_epi_hom f).mp ‹Epi f›
   apply WideSubcategory.hom_ext
@@ -169,8 +178,8 @@ theorem eq_id_of_epi {X : BotPreserving} (f : X ⟶ X) [Epi f] : f = 𝟙 X := b
 instance : HasStrongEpiMonoFactorisations BotPreserving :=
   MorphismProperty.hasStrongEpiMonoFactorisations_wideSubcategory preservesBot
 
-/-- Monomorphism induction in `Δ_⊥`: a multiplicative morphism property containing all
-restricted cofaces `BotPreserving.δ i` contains every monomorphism. -/
+/-- Monomorphism induction in $`\Delta_\bot`: a multiplicative morphism property containing all
+restricted cofaces {forward_lean}`BotPreserving.δ i` contains every monomorphism. -/
 theorem mono_induction {motive : MorphismProperty BotPreserving} [motive.IsMultiplicative]
     (hδ : ∀ {n : ℕ} (i : Fin (n + 1)), motive (BotPreserving.δ i))
     {X Y : BotPreserving} (f : X ⟶ Y) [Mono f] : motive f := by
@@ -180,8 +189,8 @@ theorem mono_induction {motive : MorphismProperty BotPreserving} [motive.IsMulti
   convert hδ j using 1
   exact WideSubcategory.hom_ext _ (BotPreserving.δ_hom j).symm
 
-/-- Epimorphism induction in `Δ_⊥`: a multiplicative morphism property containing all restricted
-codegeneracies `BotPreserving.σ i` contains every epimorphism. -/
+/-- Epimorphism induction in $`\Delta_\bot`: a multiplicative morphism property containing all
+restricted codegeneracies {forward_lean}`BotPreserving.σ i` contains every epimorphism. -/
 theorem epi_induction {motive : MorphismProperty BotPreserving} [motive.IsMultiplicative]
     (hσ : ∀ {n : ℕ} (i : Fin (n + 1)), motive (BotPreserving.σ i))
     {X Y : BotPreserving} (f : X ⟶ Y) [Epi f] : motive f := by
@@ -194,16 +203,18 @@ end BotPreserving
 
 namespace TopPreserving
 
-/-- A morphism in `Δ_⊤` is a monomorphism precisely when its underlying map is injective. -/
+/-- A morphism in $`\Delta_\top` is a monomorphism precisely when its underlying map is injective.
+-/
 theorem mono_iff_injective {X Y : TopPreserving} {f : X ⟶ Y} :
     Mono f ↔ Function.Injective f.hom.toOrderHom :=
   mono_iff_injective_of_le_preservesEndpoints (fun _ _ _ h ↦ ((preservesEndpoints_iff _).1 h).2)
 
-/-- A morphism in `Δ_⊤` is a monomorphism precisely when its underlying simplex map is. -/
+/-- A morphism in $`\Delta_\top` is a monomorphism precisely when its underlying simplex map is. -/
 theorem mono_iff_mono_hom {X Y : TopPreserving} (f : X ⟶ Y) : Mono f ↔ Mono f.hom :=
   mono_iff_injective.trans _root_.SimplexCategory.mono_iff_injective.symm
 
-/-- A morphism in `Δ_⊤` is an epimorphism precisely when its underlying map is surjective. -/
+/-- A morphism in $`\Delta_\top` is an epimorphism precisely when its underlying map is surjective.
+-/
 theorem epi_iff_surjective {X Y : TopPreserving} {f : X ⟶ Y} :
     Epi f ↔ Function.Surjective f.hom.toOrderHom :=
   epi_iff_surjective_wideSubcategory (fun {x z} f hf y hy ↦ by
@@ -212,26 +223,26 @@ theorem epi_iff_surjective {X Y : TopPreserving} {f : X ⟶ Y} :
       hy (Fin.last x.len) (((preservesTop_iff f).1 hf).trans h.symm)
     exact ⟨g₁, g₂, (htop hyl).1, (htop hyl).2, hne, hcomp⟩)
 
-/-- A morphism in `Δ_⊤` is an epimorphism precisely when its underlying simplex map is. -/
+/-- A morphism in $`\Delta_\top` is an epimorphism precisely when its underlying simplex map is. -/
 theorem epi_iff_epi_hom {X Y : TopPreserving} (f : X ⟶ Y) : Epi f ↔ Epi f.hom :=
   epi_iff_surjective.trans _root_.SimplexCategory.epi_iff_surjective.symm
 
-/-- Monomorphisms in `Δ_⊤` cannot decrease dimension. -/
+/-- Monomorphisms in $`\Delta_\top` cannot decrease dimension. -/
 theorem len_le_of_mono {X Y : TopPreserving} (f : X ⟶ Y) [Mono f] : X.obj.len ≤ Y.obj.len :=
   have := (mono_iff_mono_hom f).mp ‹Mono f›
   _root_.SimplexCategory.len_le_of_mono f.hom
 
-/-- Epimorphisms in `Δ_⊤` cannot increase dimension. -/
+/-- Epimorphisms in $`\Delta_\top` cannot increase dimension. -/
 theorem len_le_of_epi {X Y : TopPreserving} (f : X ⟶ Y) [Epi f] : Y.obj.len ≤ X.obj.len :=
   have := (epi_iff_epi_hom f).mp ‹Epi f›
   _root_.SimplexCategory.len_le_of_epi f.hom
 
-/-- Every endomorphism isomorphism in `Δ_⊤` is the identity. -/
+/-- Every endomorphism isomorphism in $`\Delta_\top` is the identity. -/
 theorem eq_id_of_isIso {X : TopPreserving} (f : X ⟶ X) [IsIso f] : f = 𝟙 X :=
   (wideSubcategoryInclusion preservesTop).eq_id_of_isIso
     (fun g _ ↦ _root_.SimplexCategory.eq_id_of_isIso g) f
 
-/-- The category `Δ_⊤` is skeletal. -/
+/-- The category $`\Delta_\top` is skeletal. -/
 theorem skeletal : Skeletal TopPreserving :=
   _root_.SimplexCategory.skeletal.wideSubcategory preservesTop
 
@@ -240,13 +251,13 @@ instance : StrongEpiCategory TopPreserving :=
     (fun f _ ↦ (mono_iff_mono_hom f).mp inferInstance)
     (fun f _ ↦ (epi_iff_epi_hom f).mp inferInstance)
 
-/-- Every endomorphism monomorphism in `TopPreserving` is the identity. -/
+/-- Every endomorphism monomorphism in {name}`TopPreserving` is the identity. -/
 theorem eq_id_of_mono {X : TopPreserving} (f : X ⟶ X) [Mono f] : f = 𝟙 X := by
   have := (mono_iff_mono_hom f).mp ‹Mono f›
   apply WideSubcategory.hom_ext
   exact _root_.SimplexCategory.eq_id_of_mono f.hom
 
-/-- Every endomorphism epimorphism in `TopPreserving` is the identity. -/
+/-- Every endomorphism epimorphism in {name}`TopPreserving` is the identity. -/
 theorem eq_id_of_epi {X : TopPreserving} (f : X ⟶ X) [Epi f] : f = 𝟙 X := by
   have := (epi_iff_epi_hom f).mp ‹Epi f›
   apply WideSubcategory.hom_ext
@@ -255,8 +266,8 @@ theorem eq_id_of_epi {X : TopPreserving} (f : X ⟶ X) [Epi f] : f = 𝟙 X := b
 instance : HasStrongEpiMonoFactorisations TopPreserving :=
   MorphismProperty.hasStrongEpiMonoFactorisations_wideSubcategory preservesTop
 
-/-- Monomorphism induction in `Δ_⊤`: a multiplicative morphism property containing all
-restricted cofaces `TopPreserving.δ i` contains every monomorphism. -/
+/-- Monomorphism induction in $`\Delta_\top`: a multiplicative morphism property containing all
+restricted cofaces {forward_lean}`TopPreserving.δ i` contains every monomorphism. -/
 theorem mono_induction {motive : MorphismProperty TopPreserving} [motive.IsMultiplicative]
     (hδ : ∀ {n : ℕ} (i : Fin (n + 1)), motive (TopPreserving.δ i))
     {X Y : TopPreserving} (f : X ⟶ Y) [Mono f] : motive f := by
@@ -266,8 +277,8 @@ theorem mono_induction {motive : MorphismProperty TopPreserving} [motive.IsMulti
   convert hδ j using 1
   exact WideSubcategory.hom_ext _ (TopPreserving.δ_hom j).symm
 
-/-- Epimorphism induction in `Δ_⊤`: a multiplicative morphism property containing all restricted
-codegeneracies `TopPreserving.σ i` contains every epimorphism. -/
+/-- Epimorphism induction in $`\Delta_\top`: a multiplicative morphism property containing all
+restricted codegeneracies {forward_lean}`TopPreserving.σ i` contains every epimorphism. -/
 theorem epi_induction {motive : MorphismProperty TopPreserving} [motive.IsMultiplicative]
     (hσ : ∀ {n : ℕ} (i : Fin (n + 1)), motive (TopPreserving.σ i))
     {X Y : TopPreserving} (f : X ⟶ Y) [Epi f] : motive f := by
@@ -280,16 +291,19 @@ end TopPreserving
 
 namespace EndpointPreserving
 
-/-- A morphism in `Δ_∂` is a monomorphism precisely when its underlying map is injective. -/
+/-- A morphism in $`\Delta_\partial` is a monomorphism precisely when its underlying map is
+injective. -/
 theorem mono_iff_injective {X Y : EndpointPreserving} {f : X ⟶ Y} :
     Mono f ↔ Function.Injective f.hom.toOrderHom :=
   mono_iff_injective_of_le_preservesEndpoints le_rfl
 
-/-- A morphism in `Δ_∂` is a monomorphism precisely when its underlying simplex map is. -/
+/-- A morphism in $`\Delta_\partial` is a monomorphism precisely when its underlying simplex map is.
+-/
 theorem mono_iff_mono_hom {X Y : EndpointPreserving} (f : X ⟶ Y) : Mono f ↔ Mono f.hom :=
   mono_iff_injective.trans _root_.SimplexCategory.mono_iff_injective.symm
 
-/-- A morphism in `Δ_∂` is an epimorphism precisely when its underlying map is surjective. -/
+/-- A morphism in $`\Delta_\partial` is an epimorphism precisely when its underlying map is
+surjective. -/
 theorem epi_iff_surjective {X Y : EndpointPreserving} {f : X ⟶ Y} :
     Epi f ↔ Function.Surjective f.hom.toOrderHom :=
   epi_iff_surjective_wideSubcategory (fun {x z} f hf y hy ↦ by
@@ -302,26 +316,27 @@ theorem epi_iff_surjective {X Y : EndpointPreserving} {f : X ⟶ Y} :
     exact ⟨g₁, g₂, (preservesEndpoints_iff _).2 ⟨(hbot hy0).1, (htop hyl).1⟩,
       (preservesEndpoints_iff _).2 ⟨(hbot hy0).2, (htop hyl).2⟩, hne, hcomp⟩)
 
-/-- A morphism in `Δ_∂` is an epimorphism precisely when its underlying simplex map is. -/
+/-- A morphism in $`\Delta_\partial` is an epimorphism precisely when its underlying simplex map is.
+-/
 theorem epi_iff_epi_hom {X Y : EndpointPreserving} (f : X ⟶ Y) : Epi f ↔ Epi f.hom :=
   epi_iff_surjective.trans _root_.SimplexCategory.epi_iff_surjective.symm
 
-/-- Monomorphisms in `Δ_∂` cannot decrease dimension. -/
+/-- Monomorphisms in $`\Delta_\partial` cannot decrease dimension. -/
 theorem len_le_of_mono {X Y : EndpointPreserving} (f : X ⟶ Y) [Mono f] : X.obj.len ≤ Y.obj.len :=
   have := (mono_iff_mono_hom f).mp ‹Mono f›
   _root_.SimplexCategory.len_le_of_mono f.hom
 
-/-- Epimorphisms in `Δ_∂` cannot increase dimension. -/
+/-- Epimorphisms in $`\Delta_\partial` cannot increase dimension. -/
 theorem len_le_of_epi {X Y : EndpointPreserving} (f : X ⟶ Y) [Epi f] : Y.obj.len ≤ X.obj.len :=
   have := (epi_iff_epi_hom f).mp ‹Epi f›
   _root_.SimplexCategory.len_le_of_epi f.hom
 
-/-- Every endomorphism isomorphism in `Δ_∂` is the identity. -/
+/-- Every endomorphism isomorphism in $`\Delta_\partial` is the identity. -/
 theorem eq_id_of_isIso {X : EndpointPreserving} (f : X ⟶ X) [IsIso f] : f = 𝟙 X :=
   (wideSubcategoryInclusion preservesEndpoints).eq_id_of_isIso
     (fun g _ ↦ _root_.SimplexCategory.eq_id_of_isIso g) f
 
-/-- The category `Δ_∂` is skeletal. -/
+/-- The category $`\Delta_\partial` is skeletal. -/
 theorem skeletal : Skeletal EndpointPreserving :=
   _root_.SimplexCategory.skeletal.wideSubcategory preservesEndpoints
 
@@ -330,13 +345,13 @@ instance : StrongEpiCategory EndpointPreserving :=
     (fun f _ ↦ (mono_iff_mono_hom f).mp inferInstance)
     (fun f _ ↦ (epi_iff_epi_hom f).mp inferInstance)
 
-/-- Every endomorphism monomorphism in `EndpointPreserving` is the identity. -/
+/-- Every endomorphism monomorphism in {name}`EndpointPreserving` is the identity. -/
 theorem eq_id_of_mono {X : EndpointPreserving} (f : X ⟶ X) [Mono f] : f = 𝟙 X := by
   have := (mono_iff_mono_hom f).mp ‹Mono f›
   apply WideSubcategory.hom_ext
   exact _root_.SimplexCategory.eq_id_of_mono f.hom
 
-/-- Every endomorphism epimorphism in `EndpointPreserving` is the identity. -/
+/-- Every endomorphism epimorphism in {name}`EndpointPreserving` is the identity. -/
 theorem eq_id_of_epi {X : EndpointPreserving} (f : X ⟶ X) [Epi f] : f = 𝟙 X := by
   have := (epi_iff_epi_hom f).mp ‹Epi f›
   apply WideSubcategory.hom_ext
@@ -345,8 +360,8 @@ theorem eq_id_of_epi {X : EndpointPreserving} (f : X ⟶ X) [Epi f] : f = 𝟙 X
 instance : HasStrongEpiMonoFactorisations EndpointPreserving :=
   MorphismProperty.hasStrongEpiMonoFactorisations_wideSubcategory preservesEndpoints
 
-/-- Monomorphism induction in `Δ_∂`: a multiplicative morphism property containing all
-restricted inner cofaces `EndpointPreserving.δ i` contains every monomorphism. -/
+/-- Monomorphism induction in $`\Delta_\partial`: a multiplicative morphism property containing all
+restricted inner cofaces {forward_lean}`EndpointPreserving.δ i` contains every monomorphism. -/
 theorem mono_induction {motive : MorphismProperty EndpointPreserving} [motive.IsMultiplicative]
     (hδ : ∀ {n : ℕ} (i : Fin (n + 1)), motive (EndpointPreserving.δ i))
     {X Y : EndpointPreserving} (f : X ⟶ Y) [Mono f] : motive f := by
@@ -361,8 +376,8 @@ theorem mono_induction {motive : MorphismProperty EndpointPreserving} [motive.Is
     convert hδ k using 1
     exact WideSubcategory.hom_ext _ (EndpointPreserving.δ_hom k).symm
 
-/-- Epimorphism induction in `Δ_∂`: a multiplicative morphism property containing all restricted
-codegeneracies `EndpointPreserving.σ i` contains every epimorphism. -/
+/-- Epimorphism induction in $`\Delta_\partial`: a multiplicative morphism property containing all
+restricted codegeneracies {forward_lean}`EndpointPreserving.σ i` contains every epimorphism. -/
 theorem epi_induction {motive : MorphismProperty EndpointPreserving} [motive.IsMultiplicative]
     (hσ : ∀ {n : ℕ} (i : Fin (n + 1)), motive (EndpointPreserving.σ i))
     {X Y : EndpointPreserving} (f : X ⟶ Y) [Epi f] : motive f := by

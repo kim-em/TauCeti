@@ -8,19 +8,21 @@ module
 public import TauCeti.AlgebraicTopology.SimplicialComplex.CombinatorialManifold.Basic
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Subdivision.Stellar.Pure
 
+set_option doc.verso true
+
 /-!
 # Purity of combinatorial manifolds
 
-Combinatorial `n`-balls and `n`-spheres are pure: every face extends to an `n`-dimensional
-face. The vertex-link condition then implies the same for combinatorial `n`-manifolds,
+Combinatorial $`n`-balls and $`n`-spheres are pure: every face extends to an $`n`-dimensional
+face. The vertex-link condition then implies the same for combinatorial $`n`-manifolds,
 without assuming that the whole complex is finite.
 
-In particular, the link of a face with `k ≤ n` vertices in a combinatorial `n`-manifold
-has dimension `n - k`; the link of a face with `n + 1` vertices is void. These statements
+In particular, the link of a face with $`k \le n` vertices in a combinatorial $`n`-manifold
+has dimension $`n - k`; the link of a face with $`n + 1` vertices is void. These statements
 give the dimension indices needed when classifying higher-face links and the new-vertex
 links of stellar subdivisions.
 
-Reference: Rourke--Sanderson, *Introduction to Piecewise-Linear Topology*, Chapters 2--3.
+Reference: Rourke--Sanderson, _Introduction to Piecewise-Linear Topology_, Chapters 2--3.
 -/
 
 public section
@@ -32,12 +34,12 @@ namespace PreAbstractSimplicialComplex
 variable {ι : Type*} [DecidableEq ι] {K : PreAbstractSimplicialComplex ι}
   {n : ℕ} {σ : Finset ι}
 
-/-- A combinatorial `n`-ball is pure of dimension `n`. -/
+/-- A combinatorial {lean}`n`-ball is pure of dimension {lean}`n`. -/
 theorem IsCombinatorialBall.isPure (h : IsCombinatorialBall K n) : IsPure K n := by
   obtain ⟨V, hV, he⟩ := isCombinatorialBall_iff.mp h
   exact he.isPure_iff.mpr (isPure_simplex hV)
 
-/-- A combinatorial `n`-sphere is pure of dimension `n`. -/
+/-- A combinatorial {lean}`n`-sphere is pure of dimension {lean}`n`. -/
 theorem IsCombinatorialSphere.isPure (h : IsCombinatorialSphere K n) : IsPure K n := by
   obtain ⟨V, hV, he⟩ := isCombinatorialSphere_iff.mp h
   exact he.isPure_iff.mpr (isPure_simplexBoundary hV)
@@ -75,8 +77,8 @@ theorem IsCombinatorialManifold.isPure (h : IsCombinatorialManifold K n) : IsPur
       exact insert_subset_insert v hsub
     · rw [card_insert_of_notMem (disjoint_singleton_right.mp hdis), hcard]
 
-/-- A face below top dimension in a combinatorial `n`-manifold has link of dimension
-`n - σ.card`. No finiteness of the manifold or ambient vertex type is required. -/
+/-- A face below top dimension in a combinatorial {lean}`n`-manifold has link of dimension
+{lean}`n - σ.card`. No finiteness of the manifold or ambient vertex type is required. -/
 theorem IsCombinatorialManifold.dimension_link (h : IsCombinatorialManifold K n)
     (hσ : σ ∈ K) (hcard : σ.card ≤ n) :
     dimension (link K σ) = ((n - σ.card : ℕ) : WithBot ℕ∞) :=
@@ -88,7 +90,8 @@ theorem IsCombinatorialManifold.link_eq_bot_iff (h : IsCombinatorialManifold K n
     (hσ : σ ∈ K) : link K σ = ⊥ ↔ σ.card = n + 1 :=
   h.isPure.link_eq_bot_iff hσ
 
-/-- Any finset with nonvoid link in a combinatorial `n`-manifold has at most `n` vertices. -/
+/-- Any finset with nonvoid link in a combinatorial {lean}`n`-manifold has at most {lean}`n`
+vertices. -/
 theorem IsCombinatorialManifold.card_le_of_link_ne_bot (h : IsCombinatorialManifold K n)
     (hne : link K σ ≠ ⊥) : σ.card ≤ n :=
   h.isPure.card_le_of_link_ne_bot hne

@@ -11,6 +11,8 @@ import Mathlib.CategoryTheory.Adjunction.Limits
 import Mathlib.CategoryTheory.Adjunction.Opposites
 import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Terminal
 
+set_option doc.verso true
+
 /-!
 # The indexing map for split augmented simplicial objects
 
@@ -22,7 +24,7 @@ augmentation.
 
 ## References
 
-* J. Lurie, *Higher Algebra*, §4.7.2.
+* J. Lurie, _Higher Algebra_, §4.7.2.
 -/
 
 public section
@@ -34,7 +36,7 @@ namespace TauCeti.AugmentedSimplexCategory
 open _root_.AugmentedSimplexCategory TauCeti.SimplexCategory
 
 /-- The restriction map from simplicial indices to split augmented simplicial indices is
-final. Here the index in degree `n` is the ordinal `[n+1]` with its first vertex distinguished. -/
+final. Here the index in degree $`n` is the ordinal $`[n+1]` with its first vertex distinguished. -/
 theorem isFinal_nerveMap_inclusion_comp_adjoinBot_op :
     SSet.IsFinal (nerveMap (inclusion ⋙ adjoinBot).op) := by
   have := adjoinBotInclusionAdjunction.op.isRightAdjoint

@@ -10,35 +10,40 @@ public import TauCeti.Geometry.Manifold.LocallyContractible
 public import TauCeti.Topology.Circle.Punctured
 public import TauCeti.Topology.WedgeSum
 import TauCeti.Topology.Homotopy.Path
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Wedge sums of semilocally simply connected spaces
 
-Let `(X i, x i)` be pointed spaces whose base points are closed and have open neighbourhoods
-`V i` which deformation retract onto them. If every `X i` is semilocally simply connected, so is
-the wedge sum `⋁ᵢ X i` (`TauCeti.WedgeSum.semilocallySimplyConnectedSpace`).
+Let $`(X(i), x(i))` be pointed spaces whose base points are closed and have open neighbourhoods
+$`V(i)` which deformation retract onto them. If every $`X(i)` is semilocally simply connected, so is
+the wedge sum $`\bigvee_i X(i)` ({forward}`TauCeti.WedgeSum.semilocallySimplyConnectedSpace`).
 
-* At the wedge point, the wedge sum of the `V i` is an open neighbourhood, and it is contractible
-  (`TauCeti.WedgeSum.contractibleSpace`), so every loop in it is null-homotopic.
-* At a point `y ≠ x i` of the `i`-th summand, a witnessing neighbourhood `U` of `y` in `X i` can
-  be chosen to avoid `x i`. Its preimage under the retraction `TauCeti.WedgeSum.proj x i` onto the
-  `i`-th summand is an open neighbourhood of `y` in the wedge sum on which the retraction is
-  inverse to the inclusion of the summand, so a loop in it is the image of a loop in `U`.
+* At the wedge point, the wedge sum of the $`V(i)` is an open neighbourhood, and it is contractible
+  ({name}`TauCeti.WedgeSum.contractibleSpace`), so every loop in it is null-homotopic.
+* At a point $`y \ne x i` of the $`i`-th summand, a witnessing neighbourhood $`U` of $`y` in $`X(i)`
+  can be chosen to avoid $`x(i)`. Its preimage under the retraction {name}`TauCeti.WedgeSum.proj`
+  applied to $`x` and $`i` onto the $`i`-th summand is an open neighbourhood of $`y` in the wedge
+  sum on which the retraction is inverse to the inclusion of the summand, so a loop in it is the
+  image of a loop in $`U`.
 
 In particular a wedge of circles, with any number of circles, is semilocally simply connected
-(`TauCeti.WedgeSum.instSemilocallySimplyConnectedSpaceCircle`), so it has a universal cover.
+({forward}`TauCeti.WedgeSum.instSemilocallySimplyConnectedSpaceCircle`), so it has a universal
+cover.
 
 ## Main results
 
-* `TauCeti.WedgeSum.semilocallySimplyConnectedSpace`: a wedge sum of semilocally simply connected
-  spaces, with closed base points that have contractible neighbourhoods as above, is semilocally
-  simply connected.
-* `TauCeti.WedgeSum.instSemilocallySimplyConnectedSpaceCircle`: a wedge of circles is semilocally
-  simply connected.
+* {forward}`TauCeti.WedgeSum.semilocallySimplyConnectedSpace`: a wedge sum of semilocally simply
+  connected spaces, with closed base points that have contractible neighbourhoods as above, is
+  semilocally simply connected.
+* {forward}`TauCeti.WedgeSum.instSemilocallySimplyConnectedSpaceCircle`: a wedge of circles is
+  semilocally simply connected.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 1.3, the discussion of semilocal simple connectivity before Proposition 1.36.
 -/
 
@@ -54,9 +59,10 @@ namespace WedgeSum
 
 variable {ι : Type u} {X : ι → Type v} [∀ i, TopologicalSpace (X i)] {x : ∀ i, X i}
 
-/-- The wedge sum is semilocally simply connected at a point `y ≠ x i` of the `i`-th summand at
-which `X i` is, provided the base point `x i` is closed: a witnessing neighbourhood of `y` avoiding
-`x i` pulls back along the retraction onto `X i` to one in the wedge sum. -/
+/-- The wedge sum is semilocally simply connected at a point {lean}`y ≠ x i` of the {lean}`i`-th
+summand at which {lean}`X i` is, provided the base point {lean}`x i` is closed: a witnessing
+neighbourhood of {lean}`y` avoiding {lean}`x i` pulls back along the retraction onto {lean}`X i` to
+one in the wedge sum. -/
 theorem semilocallySimplyConnectedAt_incl {i : ι} (hx : IsClosed ({x i} : Set (X i)))
     {y : X i} (hy : y ≠ x i) (h : SemilocallySimplyConnectedAt y) :
     SemilocallySimplyConnectedAt (incl x i y) := by
@@ -74,9 +80,9 @@ theorem semilocallySimplyConnectedAt_incl {i : ι} (hx : IsClosed ({x i} : Set (
   rw [← hγ']
   exact (hU γ' (by rintro _ ⟨t, rfl⟩; exact hγ ⟨t, rfl⟩)).map (incl x i)
 
-/-- **A wedge sum of semilocally simply connected spaces is semilocally simply connected**,
-provided every base point `x i` is closed and has an open neighbourhood `V` which deformation
-retracts onto `x i`. The wedge sum of these neighbourhoods is a contractible open neighbourhood of
+/-- *A wedge sum of semilocally simply connected spaces is semilocally simply connected*,
+provided every base point $`x(i)` is closed and has an open neighbourhood $`V` which deformation
+retracts onto $`x(i)`. The wedge sum of these neighbourhoods is a contractible open neighbourhood of
 the wedge point. -/
 theorem semilocallySimplyConnectedSpace [∀ i, SemilocallySimplyConnectedSpace (X i)]
     (hx : ∀ i, IsClosed ({x i} : Set (X i)))
@@ -107,8 +113,10 @@ theorem semilocallySimplyConnectedSpace [∀ i, SemilocallySimplyConnectedSpace 
       · exact semilocallySimplyConnectedAt_incl (hx i) hy
           (SemilocallySimplyConnectedSpace.semilocallySimplyConnectedAt y)
 
-/-- **A wedge of circles is semilocally simply connected**, for any number of circles: the circle
-is a manifold, and `Circle ∖ {-1}` deformation retracts onto `1` (`TauCeti.circleChordHomotopy`). -/
+/-- *A wedge of circles is semilocally simply connected*, for any number of circles: the circle is a
+manifold, and $`\operatorname{Circle} \setminus \{-1\}` deformation retracts onto $`1`
+({name}`TauCeti.circleChordHomotopy`).
+-/
 instance instSemilocallySimplyConnectedSpaceCircle :
     SemilocallySimplyConnectedSpace (WedgeSum fun _ : ι ↦ (1 : Circle)) :=
   semilocallySimplyConnectedSpace (fun _ ↦ isClosed_singleton) fun _ ↦

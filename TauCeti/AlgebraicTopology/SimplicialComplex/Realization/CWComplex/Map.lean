@@ -9,23 +9,27 @@ public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.CWComplex.
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Skeleton
 public import TauCeti.Topology.CWComplex.Classical.Map
 
+set_option doc.verso true
+
 /-!
 # Simplicial realizations are cellular
 
 The CW filtration of a weak simplicial realization agrees with its simplicial filtration:
-`skeletonLT n` consists of points with at most `n` nonzero barycentric coordinates, and the
-ordinary `n`-skeleton is the image of the realization of the simplicial `n`-skeleton.
-Consequently every simplicial map induces a cellular map, including maps that identify vertices
-and collapse dimensions. This supplies the cellularity hypothesis needed to apply cellular
-chains to simplicial realizations.
+$`\operatorname{skeletonLT}(n)` consists of points with at most $`n` nonzero barycentric
+coordinates, and the ordinary $`n`-skeleton is the image of the realization of the simplicial
+$`n`-skeleton. Consequently every simplicial map induces a cellular map, including maps that
+identify vertices and collapse dimensions. This supplies the cellularity hypothesis needed to apply
+cellular chains to simplicial realizations.
 
-The CW structures are the existing `AbstractSimplicialComplex.realizationCWComplex` structures.
-The induced map is the existing `SimplicialMap.realizationMap`, restricted to the universal
-subsets as required by `TauCeti.IsCellular`; no second realization map is introduced.
+The CW structures are the existing {name}`AbstractSimplicialComplex.realizationCWComplex`
+structures. The induced map is the existing
+{name (full := PreAbstractSimplicialComplex.SimplicialMap.realizationMap)}`SimplicialMap.realizationMap`,
+restricted to the universal subsets as required by {name}`TauCeti.IsCellular`; no second realization
+map is introduced.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Chapter 0 and Section 2.2 (simplicial CW structures
+* A. Hatcher, _Algebraic Topology_, Chapter 0 and Section 2.2 (simplicial CW structures
   and cellular maps).
 -/
 
@@ -37,8 +41,8 @@ namespace AbstractSimplicialComplex
 
 variable {ι : Type*} [LinearOrder ι] (K : AbstractSimplicialComplex ι)
 
-/-- The ordinary CW `n`-skeleton is the realized simplicial `n`-skeleton, with its existing
-subspace inclusion into the weak realization. -/
+/-- The ordinary CW {lean}`n`-skeleton is the realized simplicial {lean}`n`-skeleton, with its
+existing subspace inclusion into the weak realization. -/
 theorem skeleton_realizationCWComplex (n : ℕ) :
     letI := realizationCWComplex K
     (RelCWComplex.skeleton (univ : Set (Realization K)) n : Set (Realization K)) =
@@ -81,7 +85,7 @@ variable {ι κ : Type u} [LinearOrder ι] [LinearOrder κ]
 
 /-- Every simplicial map induces a cellular map for the canonical simplicial CW structures.
 The universal-subset restriction is the map used by the cellular-chain functor. The common
-universe is required by the existing `TauCeti.IsCellular` interface. -/
+universe is required by the existing {name}`TauCeti.IsCellular` interface. -/
 theorem isCellular_realizationMap
     (f : SimplicialMap K.toPreAbstractSimplicialComplex L.toPreAbstractSimplicialComplex) :
     letI := realizationCWComplex K

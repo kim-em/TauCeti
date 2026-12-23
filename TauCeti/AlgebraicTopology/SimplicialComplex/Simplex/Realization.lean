@@ -13,6 +13,9 @@ public import Mathlib.Analysis.Convex.StdSimplex
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Basic
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Simplex.Basic
 public import TauCeti.Geometry.Convex.ConvexSpace.LocallyPathConnectedSpaceStdSimplex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Realizations of finite simplices
@@ -25,29 +28,35 @@ Finally, it compares the realization of
 the full abstract complex on a finite vertex type with Mathlib's standard simplex of barycentric
 coordinate functions. Specializing to two
 vertices gives a homeomorphism from the standard one-simplex to the unit interval. Its boundary,
-the bottom abstract complex on `Fin 2`, is then identified with the unit zero-sphere.
+the bottom abstract complex on {lean}`Fin 2`, is then identified with the unit zero-sphere.
 
-The realization of the boundary of the standard `(n + 1)`-simplex is homeomorphic to the unit
-`n`-sphere (`Simplex.BoundarySphere`); `realizationOneSimplexBoundaryHomeomorphSphereZero` is a
-direct proof of the case `n = 0`, with the sphere taken in `ℝ`. The interval identification also
-supplies the standard topological model for the simplicial interval used in the product-and-collapse
-formulation of Zeeman's conjecture (`Zeeman`).
+The realization of the boundary of the standard $`(n + 1)`-simplex is homeomorphic to the unit
+$`n`-sphere (see the file Simplex/BoundarySphere);
+{forward (full := AbstractSimplicialComplex.realizationOneSimplexBoundaryHomeomorphSphereZero)}`realizationOneSimplexBoundaryHomeomorphSphereZero`
+is a direct proof of the case $`n = 0`, with the sphere taken in $`\mathbb{R}`. The interval
+identification also supplies the standard topological model for the simplicial interval used in the
+product-and-collapse formulation of Zeeman's conjecture (see the Zeeman file).
 
-The barycentric simplex uses Mathlib's `Convexity.StdSimplex`, and its homeomorphism with the
-unit interval is Mathlib's `Convexity.StdSimplex.homeomorphI`. The zero-sphere identification is
-the elementary equivalence between its two points and `Fin 2`.
+The barycentric simplex uses Mathlib's {name}`Convexity.StdSimplex`, and its homeomorphism with the
+unit interval is Mathlib's {name}`Convexity.StdSimplex.homeomorphI`. The zero-sphere identification
+is the elementary equivalence between its two points and {lean}`Fin 2`.
 
 ## Main results
 
-* `Finset.standardSimplexHomeomorph`: a closed coordinate simplex is homeomorphic to Mathlib's
-  standard simplex on its finite vertex set.
-* `AbstractSimplicialComplex.instLocallyPathConnectedSpaceStandardSimplex`: every closed
+* {forward}`Finset.standardSimplexHomeomorph`: a closed coordinate simplex is homeomorphic to
+  Mathlib's standard simplex on its finite vertex set.
+* {forward}`AbstractSimplicialComplex.instLocallyPathConnectedSpaceStandardSimplex`: every closed
   coordinate simplex is locally path-connected.
-* `realizationTopHomeomorphStdSimplex`: the full complex realizes to Mathlib's standard simplex.
-* `range_realization_coe_top`, `range_realization_coe_standardSuccSimplexBoundary`: the coordinate
-  vectors of the realizations of the full complex and of the boundary of a standard simplex.
-* `realizationOneSimplexHomeomorphUnitInterval`: the standard one-simplex realizes to `[0, 1]`.
-* `realizationOneSimplexBoundaryHomeomorphSphereZero`: its boundary realizes to `S⁰`.
+* {forward (full := AbstractSimplicialComplex.realizationTopHomeomorphStdSimplex)}`realizationTopHomeomorphStdSimplex`:
+  the full complex realizes to Mathlib's standard simplex.
+* {forward (full := AbstractSimplicialComplex.range_realization_coe_top)}`range_realization_coe_top`,
+  {forward (full := AbstractSimplicialComplex.range_realization_coe_standardSuccSimplexBoundary)}`range_realization_coe_standardSuccSimplexBoundary`:
+  the coordinate vectors of the realizations of the full complex and of the boundary of a standard
+  simplex.
+* {forward (full := AbstractSimplicialComplex.realizationOneSimplexHomeomorphUnitInterval)}`realizationOneSimplexHomeomorphUnitInterval`:
+  the standard one-simplex realizes to $`[0, 1]`.
+* {forward (full := AbstractSimplicialComplex.realizationOneSimplexBoundaryHomeomorphSphereZero)}`realizationOneSimplexBoundaryHomeomorphSphereZero`:
+  its boundary realizes to $`S^0`.
 -/
 
 public section
@@ -166,7 +175,7 @@ theorem standardSimplexHomeomorph_symm_val (σ : Finset α) (w : Convexity.StdSi
     ((standardSimplexHomeomorph σ).symm w : α →₀ ℝ) = w.weights.mapDomain Subtype.val := (rfl)
 
 /-- The finite coordinate vector of the point of a closed coordinate simplex corresponding to a
-weight vector `w` of Mathlib's standard simplex is `w` itself. -/
+weight vector {lean}`w` of Mathlib's standard simplex is {lean}`w` itself. -/
 theorem standardSimplexHomeomorph_symm_val_comp_val (σ : Finset α)
     (w : Convexity.StdSimplex ℝ σ) :
     (fun a : σ => ((standardSimplexHomeomorph σ).symm w).val a) = ⇑w.weights :=
@@ -345,7 +354,7 @@ theorem range_realization_coe_top :
     exact t.support_weights_nonempty
 
 /-- The realization of the standard one-simplex is homeomorphic to the unit interval. The zeroth
-vertex maps to `0` and the first vertex maps to `1`; see the two endpoint lemmas below. -/
+vertex maps to $`0` and the first vertex maps to $`1`; see the two endpoint lemmas below. -/
 noncomputable def realizationOneSimplexHomeomorphUnitInterval :
     Realization (⊤ : AbstractSimplicialComplex (Fin 2)) ≃ₜ unitInterval :=
   (realizationTopHomeomorphStdSimplex (ι := Fin 2)).trans Convexity.StdSimplex.homeomorphI
@@ -419,13 +428,15 @@ private theorem finTwoHomeomorphSphereZero_one : (finTwoHomeomorphSphereZero 1 :
   rfl
 
 /-- The realization of the boundary of the standard one-simplex is homeomorphic to the unit
-zero-sphere. By `simplexBoundary_univ_fin_two`, the underlying precomplex of the source is exactly
-the boundary of the simplex on the two vertices. -/
+zero-sphere. By
+{name (full := PreAbstractSimplicialComplex.simplexBoundary_univ_fin_two)}`simplexBoundary_univ_fin_two`,
+the underlying precomplex of the source is exactly the boundary of the simplex on the two vertices.
+-/
 noncomputable def realizationOneSimplexBoundaryHomeomorphSphereZero :
     Realization (⊥ : AbstractSimplicialComplex (Fin 2)) ≃ₜ sphere (0 : ℝ) 1 :=
   (realizationBotHomeomorph (ι := Fin 2)).trans finTwoHomeomorphSphereZero
 
-/-- The zeroth boundary vertex maps to `1` on the zero-sphere. -/
+/-- The zeroth boundary vertex maps to $`1` on the zero-sphere. -/
 @[simp]
 theorem realizationOneSimplexBoundaryHomeomorphSphereZero_vertex_zero :
     (realizationOneSimplexBoundaryHomeomorphSphereZero
@@ -433,7 +444,7 @@ theorem realizationOneSimplexBoundaryHomeomorphSphereZero_vertex_zero :
   rw [realizationOneSimplexBoundaryHomeomorphSphereZero, Homeomorph.trans_apply,
     realizationBotHomeomorph_apply_vertex, finTwoHomeomorphSphereZero_zero]
 
-/-- The first boundary vertex maps to `-1` on the zero-sphere. -/
+/-- The first boundary vertex maps to $`-1` on the zero-sphere. -/
 @[simp]
 theorem realizationOneSimplexBoundaryHomeomorphSphereZero_vertex_one :
     (realizationOneSimplexBoundaryHomeomorphSphereZero
@@ -441,7 +452,7 @@ theorem realizationOneSimplexBoundaryHomeomorphSphereZero_vertex_one :
   rw [realizationOneSimplexBoundaryHomeomorphSphereZero, Homeomorph.trans_apply,
     realizationBotHomeomorph_apply_vertex, finTwoHomeomorphSphereZero_one]
 
-/-- The inverse zero-sphere homeomorphism sends `1` to the zeroth boundary vertex. -/
+/-- The inverse zero-sphere homeomorphism sends $`1` to the zeroth boundary vertex. -/
 @[simp]
 theorem realizationOneSimplexBoundaryHomeomorphSphereZero_symm_apply_one :
     realizationOneSimplexBoundaryHomeomorphSphereZero.symm ⟨1, by simp⟩ =
@@ -450,7 +461,7 @@ theorem realizationOneSimplexBoundaryHomeomorphSphereZero_symm_apply_one :
   apply Subtype.ext
   simp
 
-/-- The inverse zero-sphere homeomorphism sends `-1` to the first boundary vertex. -/
+/-- The inverse zero-sphere homeomorphism sends $`-1` to the first boundary vertex. -/
 @[simp]
 theorem realizationOneSimplexBoundaryHomeomorphSphereZero_symm_apply_neg_one :
     realizationOneSimplexBoundaryHomeomorphSphereZero.symm ⟨-1, by simp⟩ =

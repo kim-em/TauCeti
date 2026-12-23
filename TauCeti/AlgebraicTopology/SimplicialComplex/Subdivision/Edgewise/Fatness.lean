@@ -14,36 +14,41 @@ import Mathlib.Data.Fintype.Fin
 import Mathlib.Tactic.Rify
 import TauCeti.Algebra.Order.BigOperators.ChainCombination
 import TauCeti.Data.Fintype.Card.FilterOrder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The simplices of edgewise subdivisions are small and uniformly fat
 
-Let `σ` be a finite set of vertices and `ρ` a face of the `k`-th edgewise subdivision whose
-vertices have all their entries in `σ`. In barycentric coordinates on `σ`, with the sup norm on
-`σ → ℝ`, the vertices of `ρ` are placed at mutual distance at most `1 / k`, and every
-combination of them with coefficients `v` summing to zero has norm at least
-`(2 * #σ ^ 2)⁻¹ * k⁻¹ * ∑ a, |v a|`. So the simplices of the edgewise subdivisions of a simplex
-have mesh tending to zero and fatness bounded below independently of `k`, which is what
-Whitehead's secant approximation of smooth triangulations needs from a subdivision.
+Let $`\sigma` be a finite set of vertices and $`\rho` a face of the $`k`-th edgewise subdivision
+whose vertices have all their entries in $`\sigma`. In barycentric coordinates on $`\sigma`, with
+the sup norm on $`\sigma \to \mathbb{R}`, the vertices of $`\rho` are placed at mutual distance at
+most $`1 / k`, and every combination of them with coefficients $`v` summing to zero has norm at
+least $`(2 \cdot \#\sigma^2)^{-1} \cdot k^{-1} \cdot \sum_a |v(a)|`. So the simplices of the
+edgewise subdivisions of a simplex have mesh tending to zero and fatness bounded below independently
+of $`k`, which is what Whitehead's secant approximation of smooth triangulations needs from a
+subdivision.
 
-Both estimates go through the partial sums of the coordinates along the vertex order: `k` times
-the partial sum up to `i` of the coordinates of a vertex `u` is the number of entries of `u` that
-are at most `i`. Along the vertices of a face these counts increase by one at a time and in
+Both estimates go through the partial sums of the coordinates along the vertex order: $`k` times
+the partial sum up to $`i` of the coordinates of a vertex $`u` is the number of entries of $`u` that
+are at most $`i`. Along the vertices of a face these counts increase by one at a time and in
 disjoint places, so a combination with coefficients summing to zero has partial sums at least
 half as large as its coefficients.
 
 ## Main results
 
-* `PreAbstractSimplicialComplex.norm_edgewisePoint_sub_edgewisePoint_le`: the vertices of a face
-  of the `k`-th edgewise subdivision are at distance at most `1 / k`.
-* `PreAbstractSimplicialComplex.mul_sum_abs_le_norm_sum_smul_edgewisePoint`: the faces of the
-  `k`-th edgewise subdivision of `σ` are `(2 * #σ ^ 2)⁻¹`-fat at scale `1 / k`.
+* {forward}`PreAbstractSimplicialComplex.norm_edgewisePoint_sub_edgewisePoint_le`: the vertices of a
+  face of the $`k`-th edgewise subdivision are at distance at most $`1 / k`.
+* {forward}`PreAbstractSimplicialComplex.mul_sum_abs_le_norm_sum_smul_edgewisePoint`: the faces of
+  the $`k`-th edgewise subdivision of $`\sigma` are $`(2 \cdot \#\sigma^2)^{-1}`-fat at scale
+  $`1 / k`.
 
 ## References
 
-* H. Freudenthal, *Simplizialzerlegungen von beschränkter Flachheit*, Ann. of Math. 43 (1942),
+* H. Freudenthal, _Simplizialzerlegungen von beschränkter Flachheit_, Ann. of Math. 43 (1942),
   580–582.
-* H. Edelsbrunner, D. R. Grayson, *Edgewise subdivision of a simplex*, Discrete Comput. Geom. 24
+* H. Edelsbrunner, D. R. Grayson, _Edgewise subdivision of a simplex_, Discrete Comput. Geom. 24
   (2000), 707–719.
 -/
 
@@ -58,9 +63,9 @@ variable {ι : Type*} [LinearOrder ι] {K : PreAbstractSimplicialComplex ι} {k 
 
 /-! ### Mesh and fatness -/
 
-/-- The vertices of a face of the `k`-th edgewise subdivision are placed at distance at most
-`1 / k` from each other, in the sup norm of the barycentric coordinates on any finite set `σ` of
-vertices. -/
+/-- The vertices of a face of the {lean}`k`-th edgewise subdivision are placed at distance at most
+$`1 / k` from each other, in the sup norm of the barycentric coordinates on any finite set {lean}`σ`
+of vertices. -/
 theorem norm_edgewisePoint_sub_edgewisePoint_le (hρ : ρ ∈ K.edgewiseSubdivision k) (hu : u ∈ ρ)
     (hw : w ∈ ρ) (σ : Finset ι) :
     ‖(fun i : σ => edgewisePoint u.val i) - fun i : σ => edgewisePoint w.val i‖ ≤ (k : ℝ)⁻¹ := by
@@ -89,10 +94,10 @@ theorem norm_edgewisePoint_sub_edgewisePoint_le (hρ : ρ ∈ K.edgewiseSubdivis
     abs_mul, abs_of_nonneg (by positivity), hcount, hcount]
   refine mul_le_of_le_one_right (by positivity) (abs_le.mpr ⟨?_, ?_⟩) <;> linarith
 
-/-- **Uniform fatness of edgewise subdivisions.** Let `ρ` be a face of the `k`-th edgewise
-subdivision whose vertices have all their entries in `σ`. Then every combination of the
-barycentric coordinate vectors of its vertices with coefficients `v` summing to zero has sup norm
-at least `(2 * #σ ^ 2)⁻¹ * k⁻¹ * ∑ a, |v a|`. -/
+/-- *Uniform fatness of edgewise subdivisions.* Let {lean}`ρ` be a face of the {lean}`k`-th edgewise
+subdivision whose vertices have all their entries in {lean}`σ`. Then every combination of the
+barycentric coordinate vectors of its vertices with coefficients {lean}`v` summing to zero has sup
+norm at least $`(2 \cdot \#\sigma^2)^{-1} \cdot k^{-1} \cdot \sum_a |v(a)|`. -/
 theorem mul_sum_abs_le_norm_sum_smul_edgewisePoint (hρ : ρ ∈ K.edgewiseSubdivision k)
     {σ : Finset ι} (hσ : ∀ u ∈ ρ, ∀ l, u.val l ∈ σ) (v : ρ → ℝ) (hv : ∑ a, v a = 0) :
     ((2 : ℝ) * #σ ^ 2)⁻¹ * (k : ℝ)⁻¹ * ∑ a, |v a| ≤

@@ -13,72 +13,92 @@ import TauCeti.AlgebraicTopology.SimplicialSet.BoundaryColimits
 import TauCeti.AlgebraicTopology.SimplicialSet.ProdStdSimplex.One
 import Mathlib.AlgebraicTopology.Quasicategory.TwoTruncatedQuasicategory
 import TauCeti.AlgebraicTopology.SimplicialSet.Vertex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Two-sided mapping spaces
 
-For vertices `x` and `y` of a simplicial set `X`, the (two-sided) mapping space `Hom_X(x, y)` is
-the fibre over `(x, y)` of the restriction map `Fun(Δ[1], X) ⟶ Fun(∂Δ[1], X)` to the two
-endpoints: its `n`-simplices are the maps `Δ[1] ⊗ Δ[n] ⟶ X` which are constant at `x` on
-`{0} × Δ[n]` and constant at `y` on `{1} × Δ[n]`, and its vertices are the edges from `x` to `y`.
-When `X` is a quasicategory, the restriction map is an inner fibration, so `Hom_X(x, y)` is again a
-quasicategory, and moreover a Kan complex: its horns `Λ[n + 2, 0]` are families of horns of `X`
-parametrized by `Δ[1]` with degenerate initial edges, which the parametrized form of Joyal's
-theorem fills, so every edge of `Hom_X(x, y)` is an equivalence. Unlike the right mapping space
-`Hom^R_X(x, y)` of `TauCeti.AlgebraicTopology.Quasicategory.RightMappingSpace`, its definition is
-symmetric in the two endpoints and is functorial through the internal hom `Fun(Δ[1], X)`.
+For vertices $`x` and $`y` of a simplicial set $`X`, the (two-sided) mapping space
+$`\operatorname{Hom}_X(x, y)` is the fibre over $`(x, y)` of the restriction map
+$`\operatorname{Fun}(\Delta[1], X) \longrightarrow \operatorname{Fun}(\partial\Delta[1], X)` to the
+two endpoints: its $`n`-simplices are the maps $`\Delta[1] \otimes \Delta[n] \longrightarrow X`
+which are constant at $`x` on $`\{0\} \times \Delta[n]` and constant at $`y` on
+$`\{1\} \times \Delta[n]`, and its vertices are the edges from $`x` to $`y`. When $`X` is a
+quasicategory, the restriction map is an inner fibration, so $`\operatorname{Hom}_X(x, y)` is again
+a quasicategory, and moreover a Kan complex: its horns $`\Lambda[n + 2, 0]` are families of horns of
+$`X` parametrized by $`\Delta[1]` with degenerate initial edges, which the parametrized form of
+Joyal's theorem fills, so every edge of $`\operatorname{Hom}_X(x, y)` is an equivalence. Unlike the
+right mapping space $`\operatorname{Hom}^R_X(x, y)` of
+{module}`TauCeti.AlgebraicTopology.Quasicategory.RightMappingSpace`, its definition is symmetric in
+the two endpoints and is functorial through the internal hom $`\operatorname{Fun}(\Delta[1], X)`.
 
-The two models are compared by a natural monomorphism `Hom^R_X(x, y) ⟶ Hom_X(x, y)`: an
-`n`-simplex of `Hom^R_X(x, y)`, an `(n + 1)`-simplex of `X`, is precomposed with the collapse
-`Δ[1] ⊗ Δ[n] ⟶ Δ[n + 1]` of `{1} × Δ[n]` to the last vertex
-(`SSet.prodStdSimplex.toJoinVertex`). It is the identity of the edges from `x` to `y` on vertices.
-For a quasicategory it is moreover a bijection on connected components. An edge of `Hom_X(x, y)` is
-a square `Δ[1] ⊗ Δ[1] ⟶ X` with degenerate vertical sides; its two `2`-simplices, together with the
-coincidence of the left and right homotopy relations in a quasicategory, show that its endpoints are
-joined in `Hom^R_X(x, y)`. That the comparison is a weak homotopy equivalence (HTT, §4.2.1) is
-proved in `TauCeti.AlgebraicTopology.Quasicategory.MappingSpace.RightComparison`.
+The two models are compared by a natural monomorphism
+$`\operatorname{Hom}^R_X(x, y) \longrightarrow \operatorname{Hom}_X(x, y)`: an $`n`-simplex of
+$`\operatorname{Hom}^R_X(x, y)`, an $`(n + 1)`-simplex of $`X`, is precomposed with the collapse
+$`\Delta[1] \otimes \Delta[n] \longrightarrow \Delta[n + 1]` of $`\{1\} \times \Delta[n]` to the
+last vertex ({name}`SSet.prodStdSimplex.toJoinVertex`). It is the identity of the edges from $`x` to
+$`y` on vertices. For a quasicategory it is moreover a bijection on connected components. An edge of
+$`\operatorname{Hom}_X(x, y)` is a square $`\Delta[1] \otimes \Delta[1] \longrightarrow X` with
+degenerate vertical sides; its two $`2`-simplices, together with the coincidence of the left and
+right homotopy relations in a quasicategory, show that its endpoints are joined in
+$`\operatorname{Hom}^R_X(x, y)`. That the comparison is a weak homotopy equivalence (HTT, §4.2.1) is
+proved in {module -checked}`TauCeti.AlgebraicTopology.Quasicategory.MappingSpace.RightComparison`.
 
-Dually, the left mapping space `Hom^L_X(x, y)` of
-`TauCeti.AlgebraicTopology.Quasicategory.LeftMappingSpace` is compared with `Hom_X(x, y)` by a
-natural monomorphism `Hom^L_X(x, y) ⟶ Hom_X(x, y)`, precomposition with the collapse
-`Δ[1] ⊗ Δ[n] ⟶ Δ[n + 1]` of `{0} × Δ[n]` to the initial vertex
-(`SSet.prodStdSimplex.toVertexJoin`). It is again the identity of the edges from `x` to `y` on
-vertices and, for a quasicategory, a bijection on connected components, since the components of
-both `Hom^L_X(x, y)` and `Hom^R_X(x, y)` are the morphisms from `x` to `y` in the homotopy category.
-That it is a weak homotopy equivalence is proved in
-`TauCeti.AlgebraicTopology.Quasicategory.MappingSpace.LeftComparison`.
+Dually, the left mapping space $`\operatorname{Hom}^L_X(x, y)` of
+{module}`TauCeti.AlgebraicTopology.Quasicategory.LeftMappingSpace` is compared with
+$`\operatorname{Hom}_X(x, y)` by a natural monomorphism
+$`\operatorname{Hom}^L_X(x, y) \longrightarrow \operatorname{Hom}_X(x, y)`, precomposition with the
+collapse $`\Delta[1] \otimes \Delta[n] \longrightarrow \Delta[n + 1]` of $`\{0\} \times \Delta[n]`
+to the initial vertex ({name}`SSet.prodStdSimplex.toVertexJoin`). It is again the identity of the
+edges from $`x` to $`y` on vertices and, for a quasicategory, a bijection on connected components,
+since the components of both $`\operatorname{Hom}^L_X(x, y)` and $`\operatorname{Hom}^R_X(x, y)` are
+the morphisms from $`x` to $`y` in the homotopy category. That it is a weak homotopy equivalence is
+proved in {module -checked}`TauCeti.AlgebraicTopology.Quasicategory.MappingSpace.LeftComparison`.
 
 ## Main definitions
 
-* `SSet.mappingSpace X x y`: the mapping space `Hom_X(x, y)`, a subcomplex of `Fun(Δ[1], X)`.
-* `SSet.mappingSpace.objEquiv`, `SSet.mappingSpace.obj₀Equiv`: its `n`-simplices are the maps
-  `Δ[1] ⊗ Δ[n] ⟶ X` with constant ends, and its vertices are the edges from `x` to `y`.
-* `SSet.mappingSpace.map x y f`: the map `Hom_X(x, y) ⟶ Hom_Y(f x, f y)` induced by `f : X ⟶ Y`.
-* `SSet.rightMappingSpace.toMappingSpace x y`: the comparison `Hom^R_X(x, y) ⟶ Hom_X(x, y)`.
-* `SSet.leftMappingSpace.toMappingSpace x y`: the comparison `Hom^L_X(x, y) ⟶ Hom_X(x, y)`.
+* {forward_lean}`SSet.mappingSpace X x y`: the mapping space $`\operatorname{Hom}_X(x, y)`, a
+  subcomplex of $`\operatorname{Fun}(\Delta[1], X)`.
+* {forward}`SSet.mappingSpace.objEquiv`, {forward}`SSet.mappingSpace.obj₀Equiv`: its $`n`-simplices
+  are the maps $`\Delta[1] \otimes \Delta[n] \longrightarrow X` with constant ends, and its vertices
+  are the edges from $`x` to $`y`.
+* {forward_lean}`SSet.mappingSpace.map x y f`: the map
+  $`\operatorname{Hom}_X(x, y) \longrightarrow \operatorname{Hom}_Y(f x, f y)` induced by
+  $`f : X \longrightarrow Y`.
+* {forward_lean}`SSet.rightMappingSpace.toMappingSpace x y`: the comparison
+  $`\operatorname{Hom}^R_X(x, y) \longrightarrow \operatorname{Hom}_X(x, y)`.
+* {forward_lean}`SSet.leftMappingSpace.toMappingSpace x y`: the comparison
+  $`\operatorname{Hom}^L_X(x, y) \longrightarrow \operatorname{Hom}_X(x, y)`.
 
 ## Main results
 
-* `SSet.range_le_mappingSpace_iff`, `SSet.mem_mappingSpace_iff`: the universal property of
-  `Hom_X(x, y)` and the description of its simplices.
-* `SSet.mappingSpace.quasicategory`: the mapping spaces of a quasicategory are quasicategories.
-* `SSet.mappingSpace.kanComplex`: the mapping spaces of a quasicategory are Kan complexes.
-* `SSet.rightMappingSpace.mono_toMappingSpace`,
-  `SSet.rightMappingSpace.toMappingSpace_comp_map`: the comparison is a natural monomorphism.
-* `SSet.rightMappingSpace.bijective_toMappingSpace_app_zero`: it is a bijection on vertices.
-* `SSet.rightMappingSpace.bijective_mapπ₀_toMappingSpace`: for a quasicategory, it is a bijection
-  on connected components.
-* `SSet.leftMappingSpace.mono_toMappingSpace`, `SSet.leftMappingSpace.toMappingSpace_comp_map`,
-  `SSet.leftMappingSpace.bijective_toMappingSpace_app_zero`,
-  `SSet.leftMappingSpace.bijective_mapπ₀_toMappingSpace`: the same properties of the comparison
-  `Hom^L_X(x, y) ⟶ Hom_X(x, y)`.
+* {forward}`SSet.range_le_mappingSpace_iff`, {forward}`SSet.mem_mappingSpace_iff`: the universal
+  property of $`\operatorname{Hom}_X(x, y)` and the description of its simplices.
+* {forward}`SSet.mappingSpace.quasicategory`: the mapping spaces of a quasicategory are
+  quasicategories.
+* {forward}`SSet.mappingSpace.kanComplex`: the mapping spaces of a quasicategory are Kan complexes.
+* {forward}`SSet.rightMappingSpace.mono_toMappingSpace`,
+  {forward}`SSet.rightMappingSpace.toMappingSpace_comp_map`: the comparison is a natural
+  monomorphism.
+* {forward}`SSet.rightMappingSpace.bijective_toMappingSpace_app_zero`: it is a bijection on
+  vertices.
+* {forward}`SSet.rightMappingSpace.bijective_mapπ₀_toMappingSpace`: for a quasicategory, it is a
+  bijection on connected components.
+* {forward}`SSet.leftMappingSpace.mono_toMappingSpace`,
+  {forward}`SSet.leftMappingSpace.toMappingSpace_comp_map`,
+  {forward}`SSet.leftMappingSpace.bijective_toMappingSpace_app_zero`,
+  {forward}`SSet.leftMappingSpace.bijective_mapπ₀_toMappingSpace`: the same properties of the
+  comparison $`\operatorname{Hom}^L_X(x, y) \longrightarrow \operatorname{Hom}_X(x, y)`.
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, §1.2.2 (the mapping spaces `Hom_S(x, y)`, `Hom^R_S(x, y)` and
-  `Hom^L_S(x, y)`) and §4.2.1 (their comparison).
-* J. Lurie, *Kerodon*, Section 4.6 (morphism spaces of `∞`-categories).
-* A. Joyal, *Quasi-categories and Kan complexes*, J. Pure Appl. Algebra 175 (2002) (the special
+* J. Lurie, _Higher Topos Theory_, §1.2.2 (the mapping spaces $`\operatorname{Hom}_S(x, y)`,
+  $`\operatorname{Hom}^R_S(x, y)` and $`\operatorname{Hom}^L_S(x, y)`) and §4.2.1 (their
+  comparison).
+* J. Lurie, _Kerodon_, Section 4.6 (morphism spaces of $`\infty`-categories).
+* A. Joyal, _Quasi-categories and Kan complexes_, J. Pure Appl. Algebra 175 (2002) (the special
   outer horn theorem and the Kan criterion for quasicategories).
 -/
 
@@ -92,18 +112,21 @@ namespace SSet
 
 variable (X : SSet.{u})
 
-/-- The (two-sided) mapping space `Hom_X(x, y)` between vertices `x` and `y` of a simplicial set
-`X`: the fibre over `(x, y)` of the restriction map `Fun(Δ[1], X) ⟶ Fun(∂Δ[1], X)` to the two
-endpoints. Its `n`-simplices are the maps `Δ[1] ⊗ Δ[n] ⟶ X` which are constant at `x` on
-`{0} × Δ[n]` and constant at `y` on `{1} × Δ[n]` (`SSet.mem_mappingSpace_iff`). -/
+/-- The (two-sided) mapping space $`\operatorname{Hom}_X(x, y)` between vertices {lean}`x` and
+{lean}`y` of a simplicial set {lean}`X`: the fibre over $`(x, y)` of the restriction map
+$`\operatorname{Fun}(\Delta[1], X) \longrightarrow \operatorname{Fun}(\partial\Delta[1], X)` to the
+two endpoints. Its $`n`-simplices are the maps $`\Delta[1] \otimes \Delta[n] \longrightarrow X`
+which are constant at {lean}`x` on $`\{0\} \times \Delta[n]` and constant at {lean}`y` on
+$`\{1\} \times \Delta[n]` ({forward}`SSet.mem_mappingSpace_iff`). -/
 noncomputable def mappingSpace (x y : X _⦋0⦌) : ((ihom Δ[1]).obj X).Subcomplex :=
   fiber ((pre ∂Δ[1].ι).app X) ((ihomObj₀Equiv _ X).symm (boundary.descOne x y))
 
 variable {X} {x y : X _⦋0⦌}
 
-/-- **The universal property of `Hom_X(x, y)`**: a map `g : Z ⟶ Fun(Δ[1], X)` lands in
-`Hom_X(x, y)` exactly when its uncurried form `Δ[1] ⊗ Z ⟶ X` is constant at `x` on `{0} × Z` and
-constant at `y` on `{1} × Z`. -/
+/-- *The universal property of $`\operatorname{Hom}_X(x, y)`*: a map
+$`g : Z \longrightarrow \operatorname{Fun}(\Delta[1], X)` lands in $`\operatorname{Hom}_X(x, y)`
+exactly when its uncurried form $`\Delta[1] \otimes Z \longrightarrow X` is constant at {lean}`x` on
+$`\{0\} \times Z` and constant at {lean}`y` on $`\{1\} \times Z`. -/
 lemma range_le_mappingSpace_iff {Z : SSet.{u}} (g : Z ⟶ (ihom Δ[1]).obj X) :
     Subcomplex.range g ≤ X.mappingSpace x y ↔
       stdSimplex.δ 1 ▷ Z ≫ uncurry g = const x ∧ stdSimplex.δ 0 ▷ Z ≫ uncurry g = const y := by
@@ -125,8 +148,10 @@ lemma range_le_mappingSpace_iff {Z : SSet.{u}} (g : Z ⟶ (ihom Δ[1]).obj X) :
     · exact h₀
     · exact h₁
 
-/-- An `n`-simplex of `Fun(Δ[1], X)` lies in `Hom_X(x, y)` exactly when the corresponding map
-`Δ[1] ⊗ Δ[n] ⟶ X` is constant at `x` on `{0} × Δ[n]` and constant at `y` on `{1} × Δ[n]`. -/
+/-- An {lean}`n`-simplex of $`\operatorname{Fun}(\Delta[1], X)` lies in
+$`\operatorname{Hom}_X(x, y)` exactly when the corresponding map
+$`\Delta[1] \otimes \Delta[n] \longrightarrow X` is constant at {lean}`x` on
+$`\{0\} \times \Delta[n]` and constant at {lean}`y` on $`\{1\} \times \Delta[n]`. -/
 lemma mem_mappingSpace_iff {n : ℕ} (σ : ((ihom Δ[1]).obj X) _⦋n⦌) :
     σ ∈ (X.mappingSpace x y).obj _ ↔
       stdSimplex.δ 1 ▷ Δ[n] ≫ ihomObjEquiv _ X σ = const x ∧
@@ -135,8 +160,8 @@ lemma mem_mappingSpace_iff {n : ℕ} (σ : ((ihom Δ[1]).obj X) _⦋n⦌) :
   rwa [Subcomplex.range_eq_ofSimplex, Equiv.apply_symm_apply, Subcomplex.ofSimplex_le_iff,
     ← ihomObjEquiv_apply] at this
 
-/-- A vertex of `Fun(Δ[1], X)` lies in `Hom_X(x, y)` exactly when the corresponding map
-`Δ[1] ⟶ X` is an edge from `x` to `y`. -/
+/-- A vertex of $`\operatorname{Fun}(\Delta[1], X)` lies in $`\operatorname{Hom}_X(x, y)` exactly
+when the corresponding map $`\Delta[1] \longrightarrow X` is an edge from {lean}`x` to {lean}`y`. -/
 lemma mem_mappingSpace_obj₀_iff (σ : ((ihom Δ[1]).obj X) _⦋0⦌) :
     σ ∈ (X.mappingSpace x y).obj _ ↔
       stdSimplex.δ 1 ≫ ihomObj₀Equiv _ X σ = const x ∧
@@ -149,36 +174,39 @@ namespace mappingSpace
 
 variable (x y)
 
-/-- The uncurried form `Δ[1] ⊗ Hom_X(x, y) ⟶ X` of the inclusion of `Hom_X(x, y)` is constant at
-`x` on `{0} × Hom_X(x, y)`. -/
+/-- The uncurried form $`\Delta[1] \otimes \operatorname{Hom}_X(x, y) \longrightarrow X` of the
+inclusion of $`\operatorname{Hom}_X(x, y)` is constant at {lean}`x` on
+$`\{0\} \times \operatorname{Hom}_X(x, y)`. -/
 @[reassoc (attr := simp)]
 lemma whiskerRight_δ_one_uncurry_ι :
     stdSimplex.δ 1 ▷ _ ≫ uncurry (X.mappingSpace x y).ι = const x :=
   ((range_le_mappingSpace_iff _).1 (Subfunctor.range_ι _).le).1
 
-/-- The uncurried form `Δ[1] ⊗ Hom_X(x, y) ⟶ X` of the inclusion of `Hom_X(x, y)` is constant at
-`y` on `{1} × Hom_X(x, y)`. -/
+/-- The uncurried form $`\Delta[1] \otimes \operatorname{Hom}_X(x, y) \longrightarrow X` of the
+inclusion of $`\operatorname{Hom}_X(x, y)` is constant at {lean}`y` on
+$`\{1\} \times \operatorname{Hom}_X(x, y)`. -/
 @[reassoc (attr := simp)]
 lemma whiskerRight_δ_zero_uncurry_ι :
     stdSimplex.δ 0 ▷ _ ≫ uncurry (X.mappingSpace x y).ι = const y :=
   ((range_le_mappingSpace_iff _).1 (Subfunctor.range_ι _).le).2
 
-/-- A family `g : Z ⟶ Hom_X(x, y)` of edges, uncurried to `Δ[1] ⊗ Z ⟶ X`, is constant at `x` on
-`{0} × Z`. -/
+/-- A family $`g : Z \longrightarrow \operatorname{Hom}_X(x, y)` of edges, uncurried to
+$`\Delta[1] \otimes Z \longrightarrow X`, is constant at {lean}`x` on $`\{0\} \times Z`. -/
 @[reassoc (attr := simp)]
 lemma whiskerRight_δ_one_uncurry_comp_ι {Z : SSet.{u}} (g : Z ⟶ (X.mappingSpace x y : SSet.{u})) :
     stdSimplex.δ 1 ▷ Z ≫ uncurry (g ≫ (X.mappingSpace x y).ι) = const x := by
   rw [uncurry_natural_left, ← whisker_exchange_assoc, whiskerRight_δ_one_uncurry_ι, comp_const]
 
-/-- A family `g : Z ⟶ Hom_X(x, y)` of edges, uncurried to `Δ[1] ⊗ Z ⟶ X`, is constant at `y` on
-`{1} × Z`. -/
+/-- A family $`g : Z \longrightarrow \operatorname{Hom}_X(x, y)` of edges, uncurried to
+$`\Delta[1] \otimes Z \longrightarrow X`, is constant at {lean}`y` on $`\{1\} \times Z`. -/
 @[reassoc (attr := simp)]
 lemma whiskerRight_δ_zero_uncurry_comp_ι {Z : SSet.{u}} (g : Z ⟶ (X.mappingSpace x y : SSet.{u})) :
     stdSimplex.δ 0 ▷ Z ≫ uncurry (g ≫ (X.mappingSpace x y).ι) = const y := by
   rw [uncurry_natural_left, ← whisker_exchange_assoc, whiskerRight_δ_zero_uncurry_ι, comp_const]
 
-/-- The uncurried inclusion of `Hom_X(x, y)`, on the cylinder `Hom_X(x, y) ⊗ Δ[1]`, is constant
-at `x` on its end `Hom_X(x, y) ⊗ {0}`. -/
+/-- The uncurried inclusion of $`\operatorname{Hom}_X(x, y)`, on the cylinder
+$`\operatorname{Hom}_X(x, y) \otimes \Delta[1]`, is constant at {lean}`x` on its end
+$`\operatorname{Hom}_X(x, y) \otimes \{0\}`. -/
 @[reassoc (attr := simp)]
 lemma ι₀_braiding_uncurry_ι :
     ι₀ ≫ (β_ _ Δ[1]).hom ≫ uncurry (X.mappingSpace x y).ι = const x := by
@@ -186,8 +214,9 @@ lemma ι₀_braiding_uncurry_ι :
     BraidedCategory.braiding_naturality_right_assoc, whiskerRight_δ_one_uncurry_ι,
     comp_const, comp_const]
 
-/-- The uncurried inclusion of `Hom_X(x, y)`, on the cylinder `Hom_X(x, y) ⊗ Δ[1]`, is constant
-at `y` on its end `Hom_X(x, y) ⊗ {1}`. -/
+/-- The uncurried inclusion of $`\operatorname{Hom}_X(x, y)`, on the cylinder
+$`\operatorname{Hom}_X(x, y) \otimes \Delta[1]`, is constant at {lean}`y` on its end
+$`\operatorname{Hom}_X(x, y) \otimes \{1\}`. -/
 @[reassoc (attr := simp)]
 lemma ι₁_braiding_uncurry_ι :
     ι₁ ≫ (β_ _ Δ[1]).hom ≫ uncurry (X.mappingSpace x y).ι = const y := by
@@ -195,29 +224,31 @@ lemma ι₁_braiding_uncurry_ι :
     BraidedCategory.braiding_naturality_right_assoc, whiskerRight_δ_zero_uncurry_ι,
     comp_const, comp_const]
 
-/-- The mapping spaces of a quasicategory are quasicategories: `Hom_X(x, y)` is a fibre of the
-restriction `Fun(Δ[1], X) ⟶ Fun(∂Δ[1], X)`, which is an inner fibration. -/
+/-- The mapping spaces of a quasicategory are quasicategories: $`\operatorname{Hom}_X(x, y)` is a
+fibre of the restriction
+$`\operatorname{Fun}(\Delta[1], X) \longrightarrow \operatorname{Fun}(\partial\Delta[1], X)`, which
+is an inner fibration. -/
 instance quasicategory [X.Quasicategory] : (X.mappingSpace x y : SSet.{u}).Quasicategory :=
   fiber.quasicategory _ _
 
 variable {x y}
 
-/-- **The simplex description of `Hom_X(x, y)`**: its `n`-simplices are the maps
-`Δ[1] ⊗ Δ[n] ⟶ X` which are constant at `x` on `{0} × Δ[n]` and constant at `y` on
-`{1} × Δ[n]`. -/
+/-- *The simplex description of $`\operatorname{Hom}_X(x, y)`*: its {lean}`n`-simplices are the maps
+$`\Delta[1] \otimes \Delta[n] \longrightarrow X` which are constant at {lean}`x` on
+$`\{0\} \times \Delta[n]` and constant at {lean}`y` on $`\{1\} \times \Delta[n]`. -/
 def objEquiv {n : ℕ} :
     (X.mappingSpace x y : SSet) _⦋n⦌ ≃ {g : Δ[1] ⊗ Δ[n] ⟶ X //
       stdSimplex.δ 1 ▷ Δ[n] ≫ g = const x ∧ stdSimplex.δ 0 ▷ Δ[n] ≫ g = const y} :=
   (ihomObjEquiv _ X).subtypeEquiv fun _ ↦ mem_mappingSpace_iff _
 
-/-- The map `Δ[1] ⊗ Δ[n] ⟶ X` attached to an `n`-simplex of `Hom_X(x, y)` is the corresponding
-map of `Fun(Δ[1], X)`. -/
+/-- The map $`\Delta[1] \otimes \Delta[n] \longrightarrow X` attached to an {lean}`n`-simplex of
+$`\operatorname{Hom}_X(x, y)` is the corresponding map of $`\operatorname{Fun}(\Delta[1], X)`. -/
 @[simp]
 lemma objEquiv_apply_coe {n : ℕ} (σ : (X.mappingSpace x y : SSet) _⦋n⦌) :
     dsimp% (objEquiv σ).val = ihomObjEquiv _ X σ.val :=
   (rfl)
 
-/-- The vertices of `Hom_X(x, y)` are the edges from `x` to `y`. -/
+/-- The vertices of $`\operatorname{Hom}_X(x, y)` are the edges from {lean}`x` to {lean}`y`. -/
 noncomputable def obj₀Equiv : (X.mappingSpace x y : SSet.{u}) _⦋0⦌ ≃ Edge x y where
   toFun σ := Edge.mk (yonedaEquiv (ihomObj₀Equiv _ X σ.val))
     (by
@@ -233,18 +264,20 @@ noncomputable def obj₀Equiv : (X.mappingSpace x y : SSet.{u}) _⦋0⦌ ≃ Edg
   left_inv σ := Subtype.ext (by simp)
   right_inv e := Edge.ext (by simp)
 
-/-- The edge attached to a vertex of `Hom_X(x, y)` is that vertex, as a map `Δ[1] ⟶ X`. -/
+/-- The edge attached to a vertex of $`\operatorname{Hom}_X(x, y)` is that vertex, as a map
+$`\Delta[1] \longrightarrow X`. -/
 lemma obj₀Equiv_apply_edge (σ : (X.mappingSpace x y : SSet.{u}) _⦋0⦌) :
     (obj₀Equiv σ).edge = yonedaEquiv (ihomObj₀Equiv _ X σ.val) :=
   (rfl)
 
-/-- The vertex of `Hom_X(x, y)` attached to an edge is that edge, as a vertex of
-`Fun(Δ[1], X)`. -/
+/-- The vertex of $`\operatorname{Hom}_X(x, y)` attached to an edge is that edge, as a vertex of
+$`\operatorname{Fun}(\Delta[1], X)`. -/
 lemma obj₀Equiv_symm_apply_coe (e : Edge x y) :
     (obj₀Equiv.symm e).val = (ihomObj₀Equiv _ X).symm (yonedaEquiv.symm e.edge) :=
   (rfl)
 
-/-- The family of identity edges at `x`, uncurried to `Δ[1] ⊗ Z ⟶ X`, is constant at `x`. -/
+/-- The family of identity edges at {lean}`x`, uncurried to
+$`\Delta[1] \otimes Z \longrightarrow X`, is constant at {lean}`x`. -/
 lemma uncurry_const_obj₀Equiv_symm_id_comp_ι {Z : SSet.{u}} :
     uncurry ((const (obj₀Equiv.symm (Edge.id x)) : Z ⟶ (X.mappingSpace x x : SSet.{u})) ≫
       (X.mappingSpace x x).ι) = const x := by
@@ -262,7 +295,8 @@ section map
 
 variable {Y Z : SSet.{u}}
 
-/-- Postcomposition with a map `f : X ⟶ Y` sends `Hom_X(x, y)` into `Hom_Y(f x, f y)`. -/
+/-- Postcomposition with a map $`f : X \longrightarrow Y` sends $`\operatorname{Hom}_X(x, y)` into
+$`\operatorname{Hom}_Y(f x, f y)`. -/
 private lemma range_le_mappingSpace (f : X ⟶ Y) (x y : X _⦋0⦌) :
     Subcomplex.range ((X.mappingSpace x y).ι ≫ (ihom Δ[1]).map f) ≤
       Y.mappingSpace (f.app _ x) (f.app _ y) := by
@@ -271,23 +305,25 @@ private lemma range_le_mappingSpace (f : X ⟶ Y) (x y : X _⦋0⦌) :
   exact ⟨rfl, rfl⟩
 
 variable (x y) in
-/-- The map `Hom_X(x, y) ⟶ Hom_Y(f x, f y)` induced by a map of simplicial sets `f : X ⟶ Y`:
-it sends a map `Δ[1] ⊗ Δ[n] ⟶ X` to its composite with `f`. -/
+/-- The map $`\operatorname{Hom}_X(x, y) \longrightarrow \operatorname{Hom}_Y(f x, f y)` induced by
+a map of simplicial sets $`f : X \longrightarrow Y`: it sends a map
+$`\Delta[1] \otimes \Delta[n] \longrightarrow X` to its composite with {lean}`f`. -/
 noncomputable def map (f : X ⟶ Y) :
     (X.mappingSpace x y : SSet.{u}) ⟶ (Y.mappingSpace (f.app _ x) (f.app _ y) : SSet.{u}) :=
   Subcomplex.lift _ (range_le_mappingSpace f x y)
 
 variable (x y) in
 /-- The map induced on mapping spaces is the restriction of postcomposition
-`Fun(Δ[1], X) ⟶ Fun(Δ[1], Y)` with `f`. -/
+$`\operatorname{Fun}(\Delta[1], X) \longrightarrow \operatorname{Fun}(\Delta[1], Y)` with {lean}`f`.
+-/
 @[reassoc (attr := simp)]
 lemma map_ι (f : X ⟶ Y) :
     map x y f ≫ (Y.mappingSpace (f.app _ x) (f.app _ y)).ι =
       (X.mappingSpace x y).ι ≫ (ihom Δ[1]).map f :=
   (rfl)
 
-/-- The map induced on mapping spaces sends a map `Δ[1] ⊗ Δ[n] ⟶ X` to its composite with
-`f`. -/
+/-- The map induced on mapping spaces sends a map $`\Delta[1] \otimes \Delta[n] \longrightarrow X`
+to its composite with {lean}`f`. -/
 @[simp]
 lemma ihomObjEquiv_map_app_coe (f : X ⟶ Y) {n : ℕ} (σ : (X.mappingSpace x y : SSet.{u}) _⦋n⦌) :
     dsimp% ihomObjEquiv _ Y ((map x y f).app _ σ).val = ihomObjEquiv _ X σ.val ≫ f :=
@@ -312,7 +348,7 @@ lemma map_comp (f : X ⟶ Y) (g : Y ⟶ Z) :
     (congrArg (· ≫ g) (ihomObjEquiv_map_app_coe f σ).symm |>.trans
       (ihomObjEquiv_map_app_coe g _).symm))
 
-/-- On vertices, the map induced on mapping spaces is the map of edges induced by `f`. -/
+/-- On vertices, the map induced on mapping spaces is the map of edges induced by {lean}`f`. -/
 @[simp]
 lemma obj₀Equiv_map_app (f : X ⟶ Y) (σ : (X.mappingSpace x y : SSet.{u}) _⦋0⦌) :
     dsimp% obj₀Equiv ((map x y f).app _ σ) = (obj₀Equiv σ).map f :=
@@ -327,12 +363,13 @@ section KanComplex
 
 variable [X.Quasicategory]
 
-/-- **Special outer horns in `Hom_X(x, y)`.** If `X` is a quasicategory, every horn
-`Λ[n + 2, 0] ⟶ Hom_X(x, y)` can be filled. Uncurried, such a horn is a family of horns
-`Λ[n + 2, 0] ⟶ X` parametrized by `Δ[1]`, which is constant at `x` over the vertex `0` and
-constant at `y` over the vertex `1`. Every horn of the family has a degenerate initial edge, so the
-parametrized form of Joyal's theorem (`SSet.Quasicategory.exists_lift_pre_horn_zero`) fills the
-family compatibly with the constant fillings over the two vertices. -/
+/-- *Special outer horns in $`\operatorname{Hom}_X(x, y)`.* If {lean}`X` is a quasicategory, every
+horn $`\Lambda[n + 2, 0] \longrightarrow \operatorname{Hom}_X(x, y)` can be filled. Uncurried, such
+a horn is a family of horns $`\Lambda[n + 2, 0] \longrightarrow X` parametrized by $`\Delta[1]`,
+which is constant at {lean}`x` over the vertex $`0` and constant at {lean}`y` over the vertex $`1`.
+Every horn of the family has a degenerate initial edge, so the parametrized form of Joyal's theorem
+({name}`SSet.Quasicategory.exists_lift_pre_horn_zero`) fills the family compatibly with the constant
+fillings over the two vertices. -/
 private theorem hornFilling_zero {n : ℕ}
     (σ₀ : (Λ[n + 2, 0] : SSet.{u}) ⟶ (X.mappingSpace x y : SSet.{u})) :
     ∃ σ : Δ[n + 2] ⟶ (X.mappingSpace x y : SSet.{u}), σ₀ = Λ[n + 2, 0].ι ≫ σ := by
@@ -380,9 +417,9 @@ private theorem hornFilling_zero {n : ℕ}
     ← curry_natural_left, eq_curry_iff, BraidedCategory.braiding_naturality_right_assoc,
     ← uncurry_pre_app, hl₂, uncurry_curry, SymmetricCategory.symmetry_assoc]
 
-/-- **The mapping spaces of a quasicategory are Kan complexes** (HTT, §1.2.2; Kerodon, Section 4.6):
-if `X` is a quasicategory, then for all vertices `x` and `y` of `X`, the mapping space
-`Hom_X(x, y)` is a Kan complex. -/
+/-- *The mapping spaces of a quasicategory are Kan complexes* (HTT, §1.2.2; Kerodon, Section 4.6):
+if {lean}`X` is a quasicategory, then for all vertices {lean}`x` and {lean}`y` of {lean}`X`, the
+mapping space $`\operatorname{Hom}_X(x, y)` is a Kan complex. -/
 -- By Joyal's criterion, it suffices that every edge of the quasicategory `Hom_X(x, y)` is an
 -- equivalence, and an edge all of whose special outer horns `Λ[n + 2, 0]` can be filled is one.
 instance kanComplex : (X.mappingSpace x y : SSet.{u}).KanComplex :=
@@ -399,8 +436,8 @@ namespace rightMappingSpace
 
 open prodStdSimplex
 
-/-- The map `Δ[1] ⊗ Δ[n] ⟶ X` attached to an `n`-simplex `s` of `Hom^R_X(x, y)` lies in
-`Hom_X(x, y)`. -/
+/-- The map $`\Delta[1] \otimes \Delta[n] \longrightarrow X` attached to an {lean}`n`-simplex $`s`
+of $`\operatorname{Hom}^R_X(x, y)` lies in $`\operatorname{Hom}_X(x, y)`. -/
 private lemma toJoinVertex_comp_mem {n : ℕ} (t : X _⦋n + 1⦌)
     (ht : t ∈ (X.rightMappingSpace x y).obj (op ⦋n⦌)) :
     (ihomObjEquiv _ X).symm (toJoinVertex n ≫ yonedaEquiv.symm t) ∈
@@ -412,10 +449,12 @@ private lemma toJoinVertex_comp_mem {n : ℕ} (t : X _⦋n + 1⦌)
   exact ⟨rfl, congrArg _ h₂⟩
 
 variable (x y) in
-/-- The comparison map `Hom^R_X(x, y) ⟶ Hom_X(x, y)` from the right mapping space to the
-mapping space. An `n`-simplex of `Hom^R_X(x, y)`, an `(n + 1)`-simplex `σ : Δ[n + 1] ⟶ X`, is
-sent to the composite of `σ` with the map `Δ[1] ⊗ Δ[n] ⟶ Δ[n + 1]` which collapses
-`{1} × Δ[n]` to the last vertex (`SSet.prodStdSimplex.toJoinVertex`). -/
+/-- The comparison map $`\operatorname{Hom}^R_X(x, y) \longrightarrow \operatorname{Hom}_X(x, y)`
+from the right mapping space to the mapping space. An $`n`-simplex of
+$`\operatorname{Hom}^R_X(x, y)`, an $`(n + 1)`-simplex $`\sigma : \Delta[n + 1] \longrightarrow X`,
+is sent to the composite of $`\sigma` with the map
+$`\Delta[1] \otimes \Delta[n] \longrightarrow \Delta[n + 1]` which collapses
+$`\{1\} \times \Delta[n]` to the last vertex ({name}`SSet.prodStdSimplex.toJoinVertex`). -/
 noncomputable def toMappingSpace :
     (X.rightMappingSpace x y : SSet.{u}) ⟶ (X.mappingSpace x y : SSet.{u}) where
   app m := TypeCat.ofHom fun s ↦ ⟨(ihomObjEquiv _ X).symm
@@ -436,8 +475,9 @@ noncomputable def toMappingSpace :
       whiskerLeft_map_toJoinVertex_assoc]
     exact congrArg (toJoinVertex b ≫ ·) (yonedaEquiv_symm_naturality_left _ _).symm
 
-/-- The comparison map sends an `n`-simplex `σ : Δ[n + 1] ⟶ X` of `Hom^R_X(x, y)` to the map
-`Δ[1] ⊗ Δ[n] ⟶ Δ[n + 1] ⟶ X`. -/
+/-- The comparison map sends an {lean}`n`-simplex $`\sigma : \Delta[n + 1] \longrightarrow X` of
+$`\operatorname{Hom}^R_X(x, y)` to the map
+$`\Delta[1] \otimes \Delta[n] \longrightarrow \Delta[n + 1] \longrightarrow X`. -/
 @[simp]
 lemma ihomObjEquiv_toMappingSpace_app_coe {n : ℕ}
     (s : (X.rightMappingSpace x y : SSet.{u}) _⦋n⦌) :
@@ -445,8 +485,10 @@ lemma ihomObjEquiv_toMappingSpace_app_coe {n : ℕ}
       toJoinVertex n ≫ yonedaEquiv.symm (s.val : X _⦋n + 1⦌) :=
   Equiv.apply_symm_apply _ _
 
-/-- The comparison map `Hom^R_X(x, y) ⟶ Hom_X(x, y)` is a monomorphism, since
-`toJoinVertex n : Δ[1] ⊗ Δ[n] ⟶ Δ[n + 1]` is an epimorphism. -/
+/-- The comparison map $`\operatorname{Hom}^R_X(x, y) \longrightarrow \operatorname{Hom}_X(x, y)` is
+a monomorphism, since
+$`\operatorname{toJoinVertex}(n) : \Delta[1] \otimes \Delta[n] \longrightarrow \Delta[n + 1]` is an
+epimorphism. -/
 instance mono_toMappingSpace : Mono (toMappingSpace x y) := by
   rw [NatTrans.mono_iff_mono_app]
   rintro ⟨⟨n⟩⟩
@@ -458,7 +500,7 @@ instance mono_toMappingSpace : Mono (toMappingSpace x y) := by
   rw [ihomObjEquiv_toMappingSpace_app_coe, ihomObjEquiv_toMappingSpace_app_coe, cancel_epi] at h
   exact Subtype.ext ((yonedaEquiv (X := X)).symm.injective h)
 
-/-- On vertices, the comparison map is the identity of the edges from `x` to `y`. -/
+/-- On vertices, the comparison map is the identity of the edges from {lean}`x` to {lean}`y`. -/
 @[simp]
 lemma obj₀Equiv_toMappingSpace_app (s : (X.rightMappingSpace x y : SSet.{u}) _⦋0⦌) :
     dsimp% mappingSpace.obj₀Equiv ((toMappingSpace x y).app _ s) = obj₀Equiv s := by
@@ -473,8 +515,8 @@ lemma obj₀Equiv_toMappingSpace_app (s : (X.rightMappingSpace x y : SSet.{u}) _
   rw [h]
   exact (yonedaEquiv (X := X) (n := ⦋1⦌)).apply_symm_apply _
 
-/-- The comparison map is a bijection on vertices: both sets of vertices are the edges from `x`
-to `y`. -/
+/-- The comparison map is a bijection on vertices: both sets of vertices are the edges from
+{lean}`x` to {lean}`y`. -/
 lemma bijective_toMappingSpace_app_zero :
     Function.Bijective ((toMappingSpace x y).app (op ⦋0⦌)) := by
   have h : ⇑((toMappingSpace x y).app (op ⦋0⦌)) =
@@ -508,11 +550,13 @@ section π₀
 
 variable [X.Quasicategory]
 
-/-- The two endpoints of an edge of `Hom_X(x, y)` correspond to vertices in the same connected
-component of `Hom^R_X(x, y)`. The edge is a square `Δ[1] ⊗ Δ[1] ⟶ X` from `e₀` to `e₁` whose
-vertical sides are degenerate at `x` and `y`. Its two `2`-simplices exhibit its diagonal `d` as
-`id x ≫ e₁` and as `e₀ ≫ id y`; the first is an edge of `Hom^R_X(x, y)` from `d` to `e₁`, and in a
-quasicategory the second can be traded for a `2`-simplex exhibiting `d` as `id x ≫ e₀`. -/
+/-- The two endpoints of an edge of $`\operatorname{Hom}_X(x, y)` correspond to vertices in the same
+connected component of $`\operatorname{Hom}^R_X(x, y)`. The edge is a square
+$`\Delta[1] \otimes \Delta[1] \longrightarrow X` from $`e_0` to $`e_1` whose vertical sides are
+degenerate at {lean}`x` and {lean}`y`. Its two $`2`-simplices exhibit its diagonal $`d` as
+$`id x \gg e_1` and as $`e_0 \gg id y`; the first is an edge of $`\operatorname{Hom}^R_X(x, y)` from
+$`d` to $`e_1`, and in a quasicategory the second can be traded for a $`2`-simplex exhibiting $`d`
+as $`id x \gg e_0`. -/
 private lemma π₀_mk_eq_of_edge {v₀ v₁ : (X.mappingSpace x y : SSet.{u}) _⦋0⦌} (E : Edge v₀ v₁) :
     π₀.mk (obj₀Equiv.symm (mappingSpace.obj₀Equiv v₀)) =
       π₀.mk (obj₀Equiv.symm (mappingSpace.obj₀Equiv v₁)) := by
@@ -566,8 +610,9 @@ private lemma π₀_mk_eq_of_edge {v₀ v₁ : (X.mappingSpace x y : SSet.{u}) _
   exact (π₀_mk_eq_of_compStruct t₁').symm.trans (π₀_mk_eq_of_compStruct t₀)
 
 variable (x y) in
-/-- **The comparison of mapping spaces on connected components**: for a quasicategory `X`, the
-comparison map `Hom^R_X(x, y) ⟶ Hom_X(x, y)` induces a bijection on connected components. -/
+/-- *The comparison of mapping spaces on connected components*: for a quasicategory {lean}`X`, the
+comparison map $`\operatorname{Hom}^R_X(x, y) \longrightarrow \operatorname{Hom}_X(x, y)` induces a
+bijection on connected components. -/
 theorem bijective_mapπ₀_toMappingSpace :
     Function.Bijective (mapπ₀ (toMappingSpace x y)) := by
   -- A left inverse sends the component of a vertex of `Hom_X(x, y)` to the component of the
@@ -593,8 +638,8 @@ namespace leftMappingSpace
 
 open prodStdSimplex
 
-/-- The map `Δ[1] ⊗ Δ[n] ⟶ X` attached to an `n`-simplex of `Hom^L_X(x, y)` lies in
-`Hom_X(x, y)`. -/
+/-- The map $`\Delta[1] \otimes \Delta[n] \longrightarrow X` attached to an {lean}`n`-simplex of
+$`\operatorname{Hom}^L_X(x, y)` lies in $`\operatorname{Hom}_X(x, y)`. -/
 private lemma toVertexJoin_comp_mem {n : ℕ} (t : X _⦋n + 1⦌)
     (ht : t ∈ (X.leftMappingSpace x y).obj (op ⦋n⦌)) :
     (ihomObjEquiv _ X).symm (toVertexJoin n ≫ yonedaEquiv.symm t) ∈
@@ -606,10 +651,12 @@ private lemma toVertexJoin_comp_mem {n : ℕ} (t : X _⦋n + 1⦌)
   exact ⟨congrArg _ h₁, rfl⟩
 
 variable (x y) in
-/-- The comparison map `Hom^L_X(x, y) ⟶ Hom_X(x, y)` from the left mapping space to the
-mapping space. An `n`-simplex of `Hom^L_X(x, y)`, an `(n + 1)`-simplex `σ : Δ[n + 1] ⟶ X`, is
-sent to the composite of `σ` with the map `Δ[1] ⊗ Δ[n] ⟶ Δ[n + 1]` which collapses
-`{0} × Δ[n]` to the initial vertex (`SSet.prodStdSimplex.toVertexJoin`). -/
+/-- The comparison map $`\operatorname{Hom}^L_X(x, y) \longrightarrow \operatorname{Hom}_X(x, y)`
+from the left mapping space to the mapping space. An $`n`-simplex of
+$`\operatorname{Hom}^L_X(x, y)`, an $`(n + 1)`-simplex $`\sigma : \Delta[n + 1] \longrightarrow X`,
+is sent to the composite of $`\sigma` with the map
+$`\Delta[1] \otimes \Delta[n] \longrightarrow \Delta[n + 1]` which collapses
+$`\{0\} \times \Delta[n]` to the initial vertex ({name}`SSet.prodStdSimplex.toVertexJoin`). -/
 noncomputable def toMappingSpace :
     (X.leftMappingSpace x y : SSet.{u}) ⟶ (X.mappingSpace x y : SSet.{u}) where
   app m := TypeCat.ofHom fun s ↦ ⟨(ihomObjEquiv _ X).symm
@@ -630,8 +677,9 @@ noncomputable def toMappingSpace :
       whiskerLeft_map_toVertexJoin_assoc]
     exact congrArg (toVertexJoin b ≫ ·) (yonedaEquiv_symm_naturality_left _ _).symm
 
-/-- The comparison map sends an `n`-simplex `σ : Δ[n + 1] ⟶ X` of `Hom^L_X(x, y)` to the map
-`Δ[1] ⊗ Δ[n] ⟶ Δ[n + 1] ⟶ X`. -/
+/-- The comparison map sends an {lean}`n`-simplex $`\sigma : \Delta[n + 1] \longrightarrow X` of
+$`\operatorname{Hom}^L_X(x, y)` to the map
+$`\Delta[1] \otimes \Delta[n] \longrightarrow \Delta[n + 1] \longrightarrow X`. -/
 @[simp]
 lemma ihomObjEquiv_toMappingSpace_app_coe {n : ℕ}
     (s : (X.leftMappingSpace x y : SSet.{u}) _⦋n⦌) :
@@ -639,8 +687,10 @@ lemma ihomObjEquiv_toMappingSpace_app_coe {n : ℕ}
       toVertexJoin n ≫ yonedaEquiv.symm (s.val : X _⦋n + 1⦌) :=
   Equiv.apply_symm_apply _ _
 
-/-- The comparison map `Hom^L_X(x, y) ⟶ Hom_X(x, y)` is a monomorphism, since
-`toVertexJoin n : Δ[1] ⊗ Δ[n] ⟶ Δ[n + 1]` is an epimorphism. -/
+/-- The comparison map $`\operatorname{Hom}^L_X(x, y) \longrightarrow \operatorname{Hom}_X(x, y)` is
+a monomorphism, since
+$`\operatorname{toVertexJoin}(n) : \Delta[1] \otimes \Delta[n] \longrightarrow \Delta[n + 1]` is an
+epimorphism. -/
 instance mono_toMappingSpace : Mono (toMappingSpace x y) := by
   rw [NatTrans.mono_iff_mono_app]
   rintro ⟨⟨n⟩⟩
@@ -652,7 +702,7 @@ instance mono_toMappingSpace : Mono (toMappingSpace x y) := by
   rw [ihomObjEquiv_toMappingSpace_app_coe, ihomObjEquiv_toMappingSpace_app_coe, cancel_epi] at h
   exact Subtype.ext ((yonedaEquiv (X := X)).symm.injective h)
 
-/-- On vertices, the comparison map is the identity of the edges from `x` to `y`. -/
+/-- On vertices, the comparison map is the identity of the edges from {lean}`x` to {lean}`y`. -/
 @[simp]
 lemma obj₀Equiv_toMappingSpace_app (s : (X.leftMappingSpace x y : SSet.{u}) _⦋0⦌) :
     dsimp% mappingSpace.obj₀Equiv ((toMappingSpace x y).app _ s) = obj₀Equiv s := by
@@ -667,8 +717,8 @@ lemma obj₀Equiv_toMappingSpace_app (s : (X.leftMappingSpace x y : SSet.{u}) _�
   rw [h]
   exact (yonedaEquiv (X := X) (n := ⦋1⦌)).apply_symm_apply _
 
-/-- The comparison map is a bijection on vertices: both sets of vertices are the edges from `x`
-to `y`. -/
+/-- The comparison map is a bijection on vertices: both sets of vertices are the edges from
+{lean}`x` to {lean}`y`. -/
 lemma bijective_toMappingSpace_app_zero :
     Function.Bijective ((toMappingSpace x y).app (op ⦋0⦌)) := by
   have h : ⇑((toMappingSpace x y).app (op ⦋0⦌)) =
@@ -697,9 +747,10 @@ lemma toMappingSpace_comp_map {Y : SSet.{u}} (f : X ⟶ Y) :
       (congrArg _ (map_app_coe f s).symm))
 
 variable (x y) in
-/-- **The comparison of mapping spaces on connected components**: for a quasicategory `X`, the
-comparison map `Hom^L_X(x, y) ⟶ Hom_X(x, y)` induces a bijection on connected components. Both
-sets of components are the morphisms from `x` to `y` in the homotopy category of `X`. -/
+/-- *The comparison of mapping spaces on connected components*: for a quasicategory {lean}`X`, the
+comparison map $`\operatorname{Hom}^L_X(x, y) \longrightarrow \operatorname{Hom}_X(x, y)` induces a
+bijection on connected components. Both sets of components are the morphisms from {lean}`x` to
+{lean}`y` in the homotopy category of {lean}`X`. -/
 theorem bijective_mapπ₀_toMappingSpace [X.Quasicategory] :
     Function.Bijective (mapπ₀ (toMappingSpace x y)) := by
   -- Through the homotopy category, the comparison on components factors as the comparison

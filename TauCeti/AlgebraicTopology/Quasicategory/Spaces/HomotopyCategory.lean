@@ -11,6 +11,8 @@ public import TauCeti.AlgebraicTopology.SimplicialSet.Homotopy.Basic
 public import TauCeti.AlgebraicTopology.SimplicialSet.WeakHomotopyEquivalence
 import TauCeti.AlgebraicTopology.SimplicialSet.PiZero
 
+set_option doc.verso true
+
 /-!
 # Morphisms in the homotopy category of spaces
 

@@ -8,23 +8,26 @@ module
 public import TauCeti.AlgebraicTopology.Quasicategory.Cartesian.MappingSpace
 import TauCeti.AlgebraicTopology.SimplicialSet.WeakHomotopyEquivalence.TrivialFibration
 
+set_option doc.verso true
+
 /-!
 # Postcomposition with an equivalence on right mapping spaces
 
-For an equivalence edge `g : y ⟶ z` in a quasicategory `X`, postcomposition induces a weak
-homotopy equivalence `Hom^R_X(x, y) ⟶ Hom^R_X(x, z)` for every vertex `x`.
+For an equivalence edge $`g : y \longrightarrow z` in a quasicategory $`X`, postcomposition induces
+a weak homotopy equivalence
+$`\operatorname{Hom}^R_X(x, y) \longrightarrow \operatorname{Hom}^R_X(x, z)` for every vertex $`x`.
 This allows the target of a right mapping space to be transported along an equivalence.
 
 The mapping-space criterion for Cartesian edges over a point identifies the target projection
 from composition triangles as a weak homotopy equivalence. The chosen postcomposition map
 factors through this projection using a section of the source projection, which is a trivial
-fibration. The result therefore applies to the existing `SSet.rightMappingSpace.postcomp`,
+fibration. The result therefore applies to the existing {name}`SSet.rightMappingSpace.postcomp`,
 whose independence of the section up to homotopy is proved in
-`SSet.rightMappingSpace.exists_homotopy_postcomp`.
+{name}`SSet.rightMappingSpace.exists_homotopy_postcomp`.
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, Proposition 2.4.4.3, specialized to a point as base.
+* J. Lurie, _Higher Topos Theory_, Proposition 2.4.4.3, specialized to a point as base.
 -/
 
 public section

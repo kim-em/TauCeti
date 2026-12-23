@@ -8,6 +8,8 @@ module
 public import Mathlib.AlgebraicTopology.SimplexCategory.MorphismProperty
 public import Mathlib.CategoryTheory.Widesubcategory
 
+set_option doc.verso true
+
 /-!
 # Generators for wide subcategories of the simplex category
 
@@ -19,7 +21,7 @@ simplex maps without introducing words that leave the wide subcategory. A parall
 criterion also identifies epimorphisms in a wide subcategory with surjective maps.
 
 The proof reuses Joël Riou's monomorphism and epimorphism induction principles
-in Mathlib's `SimplexCategory.MorphismProperty`.
+in Mathlib's {module}`Mathlib.AlgebraicTopology.SimplexCategory.MorphismProperty`.
 -/
 
 public section
@@ -28,7 +30,7 @@ open CategoryTheory Simplicial
 
 namespace CategoryTheory.MorphismProperty
 
-/-- Monomorphism induction for a wide subcategory of `SimplexCategory` with the stated
+/-- Monomorphism induction for a wide subcategory of {name}`SimplexCategory` with the stated
 cancellation properties. -/
 theorem simplex_wideSubcategory_mono_induction
     {P : MorphismProperty SimplexCategory} [P.IsMultiplicative]
@@ -48,8 +50,8 @@ theorem simplex_wideSubcategory_mono_induction
     exact motive.comp_mem _ _ (ih hk) (hδ i hi)
   exact hmono f.hom f.property
 
-/-- Epimorphism induction for a wide subcategory of `SimplexCategory` with the left-cancellation
-property and containing all degeneracies. -/
+/-- Epimorphism induction for a wide subcategory of {name}`SimplexCategory` with the
+left-cancellation property and containing all degeneracies. -/
 theorem simplex_wideSubcategory_epi_induction
     {P : MorphismProperty SimplexCategory} [P.IsMultiplicative]
     [P.HasOfPrecompProperty ⊤]
@@ -97,7 +99,8 @@ end CategoryTheory.MorphismProperty
 namespace TauCeti.SimplexCategory
 
 /-- Epimorphisms in a wide simplex subcategory are exactly the surjective maps if every omitted
-vertex admits distinct parallel maps to `[1]` in the subcategory that agree after precomposition. -/
+vertex admits distinct parallel maps to $`[1]` in the subcategory that agree after precomposition.
+-/
 theorem epi_iff_surjective_wideSubcategory
     {P : MorphismProperty _root_.SimplexCategory} [P.IsMultiplicative]
     (hwitness : ∀ {x z : _root_.SimplexCategory} (f : x ⟶ z), P f →

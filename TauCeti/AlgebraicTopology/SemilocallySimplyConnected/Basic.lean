@@ -12,53 +12,59 @@ public import Mathlib.Topology.Homotopy.Product
 -- Private: `Path.Homotopic.refl_of_forall_mem_of_nullhomotopic` is used only in a proof below,
 -- so this import is not re-exported.
 import TauCeti.Topology.Homotopy.Path
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semilocally simply connected spaces
 
-A topological space `X` is *semilocally simply connected* if every point `x` has a
-neighbourhood `U` such that every loop in `U` based at `x` is null-homotopic *in `X`*. This is
-the standing point-set hypothesis (alongside path-connectedness and local path-connectedness)
-under which the universal cover of a space exists. Mathlib master has `SimplyConnectedSpace` and
-the local notions `LocallyContractibleSpace` and `StronglyLocallyContractibleSpace`, but no
-semilocal simple connectivity; the predicate follows Kim Morrison's unmerged mathlib4#38292 (see
-the References below).
+A topological space $`X` is _semilocally simply connected_ if every point $`x` has a neighbourhood
+$`U` such that every loop in $`U` based at $`x` is null-homotopic _in $`X`_. This is the standing
+point-set hypothesis (alongside path-connectedness and local path-connectedness) under which the
+universal cover of a space exists. Mathlib master has {name}`SimplyConnectedSpace` and the local
+notions {name}`LocallyContractibleSpace` and {name}`StronglyLocallyContractibleSpace`, but no
+semilocal simple connectivity; the predicate follows Kim Morrison's unmerged mathlib4#38292 (see the
+References below).
 
-The condition is genuinely *semi*local: the null-homotopy is allowed to leave `U` and use the
-whole of `X`. It is therefore weaker than asking each `U` to be simply connected on its own (the
-local notion); the constructor
-`SemilocallySimplyConnectedSpace.of_forall_exists_mem_nhds_isSimplyConnected` records that
-implication. The classical local-contractibility hypothesis `LocallyContractibleSpace` is also
-enough (`SemilocallySimplyConnectedSpace.of_locallyContractibleSpace`), and through it every
-strongly locally contractible space is semilocally simply connected. Discrete spaces are also
-instances, witnessed by singleton neighbourhoods.
+The condition is genuinely *semi*local: the null-homotopy is allowed to leave $`U` and use the whole
+of $`X`. It is therefore weaker than asking each $`U` to be simply connected on its own (the local
+notion); the constructor
+{forward (full := TauCeti.SemilocallySimplyConnectedSpace.of_forall_exists_mem_nhds_isSimplyConnected)}`SemilocallySimplyConnectedSpace.of_forall_exists_mem_nhds_isSimplyConnected`
+records that implication. The classical local-contractibility hypothesis
+{name}`LocallyContractibleSpace` is also enough
+({forward (full := TauCeti.SemilocallySimplyConnectedSpace.of_locallyContractibleSpace)}`SemilocallySimplyConnectedSpace.of_locallyContractibleSpace`),
+and through it every strongly locally contractible space is semilocally simply connected. Discrete
+spaces are also instances, witnessed by singleton neighbourhoods.
 
 ## Main declarations
 
-* `SemilocallySimplyConnectedAt`: the pointwise predicate.
-* `TauCeti.SemilocallySimplyConnectedSpace`: the predicate at every point, as a typeclass.
-* `SemilocallySimplyConnectedAt.exists_mem_nhds_subset_loops_nullhomotopic`: the witnessing
+* {forward}`SemilocallySimplyConnectedAt`: the pointwise predicate.
+* {forward}`TauCeti.SemilocallySimplyConnectedSpace`: the predicate at every point, as a typeclass.
+* {forward}`SemilocallySimplyConnectedAt.exists_mem_nhds_subset_loops_nullhomotopic`: the witnessing
   neighbourhood can be taken inside any prescribed neighbourhood.
-* `SemilocallySimplyConnectedAt.exists_isOpen_mem_nhds_subset_loops_nullhomotopic`: the
+* {forward}`SemilocallySimplyConnectedAt.exists_isOpen_mem_nhds_subset_loops_nullhomotopic`: the
   witnessing neighbourhood can moreover be taken open.
-* `TauCeti.SemilocallySimplyConnectedSpace.of_forall_exists_mem_nhds_isSimplyConnected`: a space
-  in which every point has a simply connected neighbourhood is semilocally simply connected.
-* `TauCeti.SemilocallySimplyConnectedSpace.of_locallyContractibleSpace`: a locally contractible
-  space is semilocally simply connected.
+* {forward}`TauCeti.SemilocallySimplyConnectedSpace.of_forall_exists_mem_nhds_isSimplyConnected`: a
+  space in which every point has a simply connected neighbourhood is semilocally simply connected.
+* {forward}`TauCeti.SemilocallySimplyConnectedSpace.of_locallyContractibleSpace`: a locally
+  contractible space is semilocally simply connected.
 * Instances deriving the property for simply connected spaces, strongly locally contractible
   spaces, discrete spaces, and binary products.
 
 Simple connectivity of nonempty star-convex and convex subsets is provided by
-`TauCeti.Analysis.Convex.SimplyConnected`.
+{module -checked}`TauCeti.Analysis.Convex.SimplyConnected`.
 
 ## References
 
-The predicate follows the one Kim Morrison introduces (as `SemilocallySimplyConnectedSpace`, the
-classical based notion of Brazas, Definition 2.1, https://arxiv.org/abs/1102.0993) in mathlib4
-PRs [#31576](https://github.com/leanprover-community/mathlib4/pull/31576) and
+The predicate follows the one Kim Morrison introduces (as
+{forward (full := TauCeti.SemilocallySimplyConnectedSpace)}`SemilocallySimplyConnectedSpace`, the
+classical based notion of Brazas, Definition 2.1, https://arxiv.org/abs/1102.0993) in mathlib4 PRs
+[#31576](https://github.com/leanprover-community/mathlib4/pull/31576) and
 [#38292](https://github.com/leanprover-community/mathlib4/pull/38292), which state the
-universal-cover construction over `[SemilocallySimplyConnectedSpace X]`; neither has merged, so
-the predicate is not yet in Mathlib. The API here is a streamlined single-field restatement.
+universal-cover construction over an instance
+{forward_lean (ns := TauCeti)}`SemilocallySimplyConnectedSpace X`; neither has merged, so the
+predicate is not yet in Mathlib. The API here is a streamlined single-field restatement.
 -/
 
 public section
@@ -69,10 +75,10 @@ namespace TauCeti
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
-/-- A space is **semilocally simply connected at `x`** if `x` has a neighbourhood `U` such that
-every loop in `U` based at `x` is null-homotopic in the whole space. The null-homotopy is allowed
-to leave `U`, which is what makes this weaker than local simple connectivity. This is the based
-notion of Brazas, Definition 2.1 (see the References below). -/
+/-- A space is *semilocally simply connected at {lean}`x`* if {lean}`x` has a neighbourhood $`U`
+such that every loop in $`U` based at {lean}`x` is null-homotopic in the whole space. The
+null-homotopy is allowed to leave $`U`, which is what makes this weaker than local simple
+connectivity. This is the based notion of Brazas, Definition 2.1 (see the References below). -/
 def _root_.SemilocallySimplyConnectedAt (x : X) : Prop :=
   ∃ U ∈ 𝓝 x, ∀ γ : Path x x, Set.range γ ⊆ U → γ.Homotopic (Path.refl x)
 
@@ -82,11 +88,11 @@ theorem _root_.semilocallySimplyConnectedAt_def {x : X} :
       ∃ U ∈ 𝓝 x, ∀ γ : Path x x, Set.range γ ⊆ U → γ.Homotopic (Path.refl x) :=
   Iff.rfl
 
-/-- A space is **semilocally simply connected** if it is semilocally simply connected at every
-point: every point `x` has a neighbourhood `U` such that every loop in `U` based at `x` is
+/-- A space is *semilocally simply connected* if it is semilocally simply connected at every
+point: every point $`x` has a neighbourhood $`U` such that every loop in $`U` based at $`x` is
 null-homotopic in the whole space. -/
 class SemilocallySimplyConnectedSpace (X : Type*) [TopologicalSpace X] : Prop where
-  /-- Every point has a neighbourhood in which every based loop is null-homotopic in `X`. -/
+  /-- Every point has a neighbourhood in which every based loop is null-homotopic in {lean}`X`. -/
   semilocallySimplyConnectedAt (x : X) : SemilocallySimplyConnectedAt x
 
 /-- The witnessing neighbourhood of a point can be shrunk to lie inside any prescribed
@@ -109,8 +115,9 @@ theorem _root_.SemilocallySimplyConnectedAt.exists_isOpen_mem_nhds_subset_loops_
   obtain ⟨W, hWU, hWopen, hxW⟩ := mem_nhds_iff.mp hU
   exact ⟨W, hWopen, hxW, hWU.trans hUV, fun γ hγ => hloop γ (hγ.trans hWU)⟩
 
-/-- If every point of `X` has a simply connected neighbourhood, then `X` is semilocally simply
-connected: a loop inside such a neighbourhood is already null-homotopic there, hence in `X`. -/
+/-- If every point of {lean}`X` has a simply connected neighbourhood, then {lean}`X` is semilocally
+simply connected: a loop inside such a neighbourhood is already null-homotopic there, hence in
+{lean}`X`. -/
 theorem SemilocallySimplyConnectedSpace.of_forall_exists_mem_nhds_isSimplyConnected
     (h : ∀ x : X, ∃ U ∈ 𝓝 x, IsSimplyConnected U) : SemilocallySimplyConnectedSpace X where
   semilocallySimplyConnectedAt x := by
@@ -124,7 +131,7 @@ theorem SemilocallySimplyConnectedSpace.of_forall_exists_mem_nhds_isSimplyConnec
 /-- A locally contractible space (each neighbourhood of a point contains a smaller neighbourhood
 whose inclusion into the larger one is null-homotopic) is semilocally simply connected. A based
 loop in the smaller neighbourhood becomes null-homotopic once pushed forward along the
-null-homotopic inclusion into `X`. -/
+null-homotopic inclusion into {lean}`X`. -/
 theorem SemilocallySimplyConnectedSpace.of_locallyContractibleSpace
     (h : LocallyContractibleSpace X) : SemilocallySimplyConnectedSpace X where
   semilocallySimplyConnectedAt x := by

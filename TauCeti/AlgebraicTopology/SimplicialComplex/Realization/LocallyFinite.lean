@@ -10,6 +10,8 @@ public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Star.Basic
 public import TauCeti.AlgebraicTopology.SimplicialComplex.CombinatorialManifold.Basic
 public import Mathlib.Topology.LocalAtTarget
 
+set_option doc.verso true
+
 /-!
 # Locally finite polyhedra
 
@@ -24,7 +26,7 @@ realizations of combinatorial manifolds satisfy both conclusions.
 
 ## References
 
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Springer (1972),
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Springer (1972),
   Chapters 2--3 (locally finite polyhedra and vertex stars).
 -/
 

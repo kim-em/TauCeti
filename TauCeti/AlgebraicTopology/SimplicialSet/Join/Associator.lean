@@ -6,37 +6,41 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicTopology.SimplicialSet.Join.Triple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The associator of the join
 
-Maps to the two bracketings `(K ⋆ L) ⋆ M` and `K ⋆ (L ⋆ M)` of a triple join are both described by
-triple join data (`SSet.TripleJoinData`). Comparing the two descriptions gives the natural
-isomorphism `(K ⋆ L) ⋆ M ≅ K ⋆ (L ⋆ M)`, which lies over `Δ[2]` and is compatible with the
-inclusions of the three factors and of the partial joins `K ⋆ L` and `L ⋆ M`. It is used to compare
-iterated slices with slices over a join.
+Maps to the two bracketings $`(K \star L) \star M` and $`K \star (L \star M)` of a triple join are
+both described by triple join data ({name}`SSet.TripleJoinData`). Comparing the two descriptions
+gives the natural isomorphism $`(K \star L) \star M \cong K \star (L \star M)`, which lies over
+$`\Delta[2]` and is compatible with the inclusions of the three factors and of the partial joins
+$`K \star L` and $`L \star M`. It is used to compare iterated slices with slices over a join.
 
 ## Main definitions
 
-* `SSet.join.associator`: the isomorphism `(K ⋆ L) ⋆ M ≅ K ⋆ (L ⋆ M)`.
+* {forward}`SSet.join.associator`: the isomorphism $`(K \star L) \star M \cong K \star (L \star M)`.
 
 ## Main results
 
-* `SSet.join.rightTripleHomEquiv_comp_associator_hom`: composing a map to `(K ⋆ L) ⋆ M` with the
-  associator does not change its triple join data.
-* `SSet.join.inl_inl_associator_hom`, `SSet.join.inr_inl_associator_hom`,
-  `SSet.join.inr_associator_hom`: the associator carries the inclusions of `K`, `L` and `M` to the
-  inclusions of `K`, `L` and `M`.
-* `SSet.join.inl_associator_hom`, `SSet.join.inr_associator_inv`,
-  `SSet.join.map_inl_id_associator_hom`: the associator on the joins `K ⋆ L`, `L ⋆ M` and `K ⋆ M` of
-  two of the factors.
-* `SSet.join.map_associator_hom`: the associator is natural in the three factors.
-* `SSet.join.associator_hom_comp_stdSimplexIso`: for `K = L = M = Δ[0]`, the associator corresponds
-  to the identity of `Δ[2]`, so it preserves the three vertices in their order.
+* {forward}`SSet.join.rightTripleHomEquiv_comp_associator_hom`: composing a map to
+  $`(K \star L) \star M` with the associator does not change its triple join data.
+* {forward}`SSet.join.inl_inl_associator_hom`, {forward}`SSet.join.inr_inl_associator_hom`,
+  {forward}`SSet.join.inr_associator_hom`: the associator carries the inclusions of $`K`, $`L` and
+  $`M` to the inclusions of $`K`, $`L` and $`M`.
+* {forward}`SSet.join.inl_associator_hom`, {forward}`SSet.join.inr_associator_inv`,
+  {forward}`SSet.join.map_inl_id_associator_hom`: the associator on the joins $`K \star L`,
+  $`L \star M` and $`K \star M` of two of the factors.
+* {forward}`SSet.join.map_associator_hom`: the associator is natural in the three factors.
+* {forward}`SSet.join.associator_hom_comp_stdSimplexIso`: for $`K = L = M = \Delta[0]`, the
+  associator corresponds to the identity of $`\Delta[2]`, so it preserves the three vertices in
+  their order.
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, §1.2.8 (the simplicial join).
+* J. Lurie, _Higher Topos Theory_, §1.2.8 (the simplicial join).
 -/
 
 public section
@@ -50,8 +54,8 @@ namespace SSet.join
 variable {X K L M K' L' M' : SSet.{u}}
 
 variable (K L M) in
-/-- The associator of the join, `(K ⋆ L) ⋆ M ≅ K ⋆ (L ⋆ M)`: both sides represent triple join
-data. -/
+/-- The associator of the join, $`(K \star L) \star M \cong K \star (L \star M)`: both sides
+represent triple join data. -/
 noncomputable def associator : join (join K L) M ≅ join K (join L M) where
   hom := rightTripleHomEquiv.symm (leftTripleHomEquiv (𝟙 _))
   inv := leftTripleHomEquiv.symm (rightTripleHomEquiv (𝟙 _))
@@ -64,22 +68,23 @@ noncomputable def associator : join (join K L) M ≅ join K (join L M) where
     rw [rightTripleHomEquiv_comp, Equiv.apply_symm_apply, ← leftTripleHomEquiv_comp,
       Category.comp_id, Equiv.apply_symm_apply]
 
-/-- Composing a map to `(K ⋆ L) ⋆ M` with the associator does not change its triple join data. -/
+/-- Composing a map to $`(K \star L) \star M` with the associator does not change its triple join
+data. -/
 @[simp high]
 lemma rightTripleHomEquiv_comp_associator_hom (F : X ⟶ join (join K L) M) :
     rightTripleHomEquiv (F ≫ (associator K L M).hom) = leftTripleHomEquiv F := by
   rw [rightTripleHomEquiv_comp, associator, Equiv.apply_symm_apply, ← leftTripleHomEquiv_comp,
     Category.comp_id]
 
-/-- Composing a map to `K ⋆ (L ⋆ M)` with the inverse of the associator does not change its triple
-join data. -/
+/-- Composing a map to $`K \star (L \star M)` with the inverse of the associator does not change its
+triple join data. -/
 @[simp high]
 lemma leftTripleHomEquiv_comp_associator_inv (F : X ⟶ join K (join L M)) :
     leftTripleHomEquiv (F ≫ (associator K L M).inv) = rightTripleHomEquiv F := by
   rw [← rightTripleHomEquiv_comp_associator_hom, Category.assoc, Iso.inv_hom_id, Category.comp_id]
 
 variable (K L M) in
-/-- The associator lies over `Δ[2]`. -/
+/-- The associator lies over $`\Delta[2]`. -/
 @[reassoc (attr := simp)]
 lemma associator_hom_rightTripleπ :
     (associator K L M).hom ≫ rightTripleπ K L M = leftTripleπ K L M := by
@@ -87,7 +92,7 @@ lemma associator_hom_rightTripleπ :
     rightTripleHomEquiv_comp_associator_hom, leftTripleHomEquiv_p, Category.id_comp]
 
 variable (K L M) in
-/-- The inverse of the associator lies over `Δ[2]`. -/
+/-- The inverse of the associator lies over $`\Delta[2]`. -/
 @[reassoc (attr := simp)]
 lemma associator_inv_leftTripleπ :
     (associator K L M).inv ≫ leftTripleπ K L M = rightTripleπ K L M := by
@@ -108,9 +113,9 @@ lemma map_associator_inv (f : K ⟶ K') (g : L ⟶ L') (h : M ⟶ M') :
     map f (map g h) ≫ (associator K' L' M').inv = (associator K L M).inv ≫ map (map f g) h := by
   rw [Iso.comp_inv_eq, Category.assoc, map_associator_hom, Iso.inv_hom_id_assoc]
 
-/-- If the inclusion `i` of a factor lies over the vertex `e`, and on the part of `(K ⋆ L) ⋆ M` over
-`e` the associator is the composite of a retraction `r` of `i` and the inclusion `j`, then the
-associator carries `i` to `j`. -/
+/-- If the inclusion {lean}`i` of a factor lies over the vertex {lean}`e`, and on the part of
+$`(K \star L) \star M` over {lean}`e` the associator is the composite of a retraction {lean}`r` of
+{lean}`i` and the inclusion {lean}`j`, then the associator carries {lean}`i` to {lean}`j`. -/
 private lemma comp_associator_hom_of_fiber {A : SSet.{u}} (i : A ⟶ join (join K L) M) [Mono i]
     (j : A ⟶ join K (join L M)) {p : join (join K L) M ⟶ Δ[2]} {e : Fin 3}
     (hi : i ≫ p = const (stdSimplex.const 2 e _)) (r : (joinFiber p e : SSet) ⟶ A)
@@ -123,8 +128,8 @@ private lemma comp_associator_hom_of_fiber {A : SSet.{u}} (i : A ⟶ join (join 
   rw [← h, Category.assoc, hj, reassoc_of% hr']
 
 variable (K L M) in
-/-- The associator carries the inclusion of `K` into `(K ⋆ L) ⋆ M` to its inclusion into
-`K ⋆ (L ⋆ M)`. -/
+/-- The associator carries the inclusion of {lean}`K` into $`(K \star L) \star M` to its inclusion
+into $`K \star (L \star M)`. -/
 @[reassoc (attr := simp)]
 lemma inl_inl_associator_hom :
     inl K L ≫ inl (join K L) M ≫ (associator K L M).hom = inl K (join L M) := by
@@ -136,8 +141,8 @@ lemma inl_inl_associator_hom :
     (ι_comp_rightTripleHomEquiv_symm_left _)
 
 variable (K L M) in
-/-- The associator carries the inclusion of `L` into `(K ⋆ L) ⋆ M` to its inclusion into
-`K ⋆ (L ⋆ M)`. -/
+/-- The associator carries the inclusion of {lean}`L` into $`(K \star L) \star M` to its inclusion
+into $`K \star (L \star M)`. -/
 @[reassoc (attr := simp)]
 lemma inr_inl_associator_hom :
     inr K L ≫ inl (join K L) M ≫ (associator K L M).hom = inl L M ≫ inr K (join L M) := by
@@ -149,8 +154,8 @@ lemma inr_inl_associator_hom :
     (ι_comp_rightTripleHomEquiv_symm_middle _)
 
 variable (K L M) in
-/-- The associator carries the inclusion of `M` into `(K ⋆ L) ⋆ M` to its inclusion into
-`K ⋆ (L ⋆ M)`. -/
+/-- The associator carries the inclusion of {lean}`M` into $`(K \star L) \star M` to its inclusion
+into $`K \star (L \star M)`. -/
 @[reassoc (attr := simp)]
 lemma inr_associator_hom :
     inr (join K L) M ≫ (associator K L M).hom = inr L M ≫ inr K (join L M) :=
@@ -161,56 +166,58 @@ lemma inr_associator_hom :
     (ι_comp_rightTripleHomEquiv_symm_right _)
 
 variable (K L M) in
-/-- The inverse of the associator carries the inclusion of `K` into `K ⋆ (L ⋆ M)` to its inclusion
-into `(K ⋆ L) ⋆ M`. -/
+/-- The inverse of the associator carries the inclusion of {lean}`K` into $`K \star (L \star M)` to
+its inclusion into $`(K \star L) \star M`. -/
 @[reassoc (attr := simp)]
 lemma inl_associator_inv :
     inl K (join L M) ≫ (associator K L M).inv = inl K L ≫ inl (join K L) M := by
   simp [← cancel_mono (associator K L M).hom]
 
 variable (K L M) in
-/-- The inverse of the associator carries the inclusion of `L` into `K ⋆ (L ⋆ M)` to its inclusion
-into `(K ⋆ L) ⋆ M`. -/
+/-- The inverse of the associator carries the inclusion of {lean}`L` into $`K \star (L \star M)` to
+its inclusion into $`(K \star L) \star M`. -/
 @[reassoc (attr := simp)]
 lemma inl_inr_associator_inv :
     inl L M ≫ inr K (join L M) ≫ (associator K L M).inv = inr K L ≫ inl (join K L) M := by
   simp [← cancel_mono (associator K L M).hom]
 
 variable (K L M) in
-/-- The inverse of the associator carries the inclusion of `M` into `K ⋆ (L ⋆ M)` to its inclusion
-into `(K ⋆ L) ⋆ M`. -/
+/-- The inverse of the associator carries the inclusion of {lean}`M` into $`K \star (L \star M)` to
+its inclusion into $`(K \star L) \star M`. -/
 @[reassoc (attr := simp)]
 lemma inr_inr_associator_inv :
     inr L M ≫ inr K (join L M) ≫ (associator K L M).inv = inr (join K L) M := by
   simp [← cancel_mono (associator K L M).hom]
 
 variable (K L M) in
-/-- The associator carries the inclusion of `K ⋆ L` to the join of `K` with the inclusion of `L`. -/
+/-- The associator carries the inclusion of $`K \star L` to the join of {lean}`K` with the inclusion
+of {lean}`L`. -/
 @[reassoc]
 lemma inl_associator_hom :
     inl (join K L) M ≫ (associator K L M).hom = map (𝟙 K) (inl L M) :=
   hom_ext_of_comp_π (hom_ext_stdSimplex (by simp) (by simp)) (by simp) (by simp)
 
 variable (K L M) in
-/-- The inverse of the associator carries the inclusion of `L ⋆ M` to the join of the inclusion of
-`L` with `M`. -/
+/-- The inverse of the associator carries the inclusion of $`L \star M` to the join of the inclusion
+of {lean}`L` with {lean}`M`. -/
 @[reassoc]
 lemma inr_associator_inv :
     inr K (join L M) ≫ (associator K L M).inv = map (inr K L) (𝟙 M) :=
   hom_ext_of_comp_π (hom_ext_stdSimplex (by simp) (by simp)) (by simp) (by simp)
 
 variable (K L M) in
-/-- The associator carries the join of the inclusion of `K` with `M` to the join of `K` with the
-inclusion of `M`. -/
+/-- The associator carries the join of the inclusion of {lean}`K` with {lean}`M` to the join of
+{lean}`K` with the inclusion of {lean}`M`. -/
 @[reassoc]
 lemma map_inl_id_associator_hom :
     map (inl K L) (𝟙 M) ≫ (associator K L M).hom = map (𝟙 K) (inr L M) :=
   hom_ext_of_comp_π (hom_ext_stdSimplex (by simp) (by simp)) (by simp) (by simp)
 
-/-- For three points, the associator corresponds to the identity of `Δ[2]` under the isomorphisms
-of both bracketings with `Δ[2]`. The three factors are the vertices `0`, `1` and `2` in this order,
-by `SSet.join.inl_inl_leftTripleπ`, `SSet.join.inr_inl_leftTripleπ` and
-`SSet.join.inr_leftTripleπ`, and by the corresponding statements for the other bracketing. -/
+/-- For three points, the associator corresponds to the identity of $`\Delta[2]` under the
+isomorphisms of both bracketings with $`\Delta[2]`. The three factors are the vertices $`0`, $`1`
+and $`2` in this order, by {name}`SSet.join.inl_inl_leftTripleπ`,
+{name}`SSet.join.inr_inl_leftTripleπ` and {name}`SSet.join.inr_leftTripleπ`, and by the
+corresponding statements for the other bracketing. -/
 theorem associator_hom_comp_stdSimplexIso :
     (associator (Δ[0] : SSet.{u}) Δ[0] Δ[0]).hom ≫
         map (𝟙 _) (stdSimplexIso 0 0).hom ≫ (stdSimplexIso 0 1).hom =

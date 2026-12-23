@@ -7,6 +7,9 @@ module
 
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Zeeman
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Collapse.Certificate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bing's house
@@ -20,16 +23,17 @@ collapses the box onto the house, so the house is contractible. But in every tri
 house each edge lies in at least two triangles, so there is no free face and the triangulation is
 not collapsible; this file proves this for an explicit triangulation.
 
-This file triangulates Bing's house by an abstract simplicial complex on `Fin 11` with
-thirty-one triangles. It comes from the cubical model in the box `[0, 5] × [0, 3] × [0, 2]`: the
-floor is at height `1`, the tube crossing the lower room lies over the unit square
-`[1, 2] × [1, 2]` and the tube crossing the upper room over `[3, 4] × [1, 2]`, and the walls lie in
-the plane `y = 1`, over `[0, 1]` in the lower room and over `[4, 5]` in the upper room. Its unit
-squares, each split along the diagonal through its lowest corner, give `166` triangles on the `72`
-grid points. Writing the grid point `(x, y, z)` as `xyz`, the following sixty-one edge contractions
-`b → a`, merging `b` into `a` in this order, reduce it to `bingsHouseTriangles`:
+This file triangulates Bing's house by an abstract simplicial complex on {lean}`Fin 11` with
+thirty-one triangles. It comes from the cubical model in the box
+$`[0, 5] \times [0, 3] \times [0, 2]`: the floor is at height $`1`, the tube crossing the lower room
+lies over the unit square $`[1, 2] \times [1, 2]` and the tube crossing the upper room over
+$`[3, 4] \times [1, 2]`, and the walls lie in the plane $`y = 1`, over $`[0, 1]` in the lower room
+and over $`[4, 5]` in the upper room. Its unit squares, each split along the diagonal through its
+lowest corner, give $`166` triangles on the $`72` grid points. Writing the grid point $`(x, y, z)`
+as $`xyz`, the following sixty-one edge contractions $`b \to a`, merging $`b` into $`a` in this
+order, reduce it to {forward (full := TauCeti.bingsHouseTriangles)}`bingsHouseTriangles`:
 
-```text
+```
 322→432, 522→512, 430→420, 302→201, 332→222, 211→110, 022→021, 120→020, 221→321, 032→031,
 202→201, 101→201, 301→201, 520→510, 300→400, 131→031, 532→432, 521→511, 210→320, 531→511,
 320→321, 421→511, 312→412, 220→321, 410→510, 021→031, 402→502, 422→321, 222→232, 121→111,
@@ -40,41 +44,46 @@ grid points. Writing the grid point `(x, y, z)` as `xyz`, the following sixty-on
 ```
 
 Each contraction is a PL homeomorphism of the polyhedron: it satisfies the link condition
-`lk a ∩ lk b = lk ab`, and the part of `lk b` outside the open star of `a` is a tree that is a cone
-on the points of `lk ab` relative to them, so the star of `b` is replaced by a book of triangles
-with the same boundary `lk b`. The vertices `0, …, 10` are the surviving grid points
-`(0, 1, 0)`, `(0, 1, 1)`, `(0, 2, 0)`, `(0, 3, 1)`, `(1, 1, 0)`, `(1, 1, 1)`, `(2, 0, 1)`,
-`(3, 2, 1)`, `(4, 1, 2)`, `(5, 1, 1)` and `(5, 1, 2)`. Every edge lies in two or three triangles,
-so there is no free face.
+$`lk a \cap lk b = lk ab`, and the part of $`\operatorname{lk}(b)` outside the open star of $`a` is
+a tree that is a cone on the points of $`\operatorname{lk}(ab)` relative to them, so the star of
+$`b` is replaced by a book of triangles with the same boundary $`\operatorname{lk}(b)`. The vertices
+$`0, \ldots, 10` are the surviving grid points $`(0, 1, 0)`, $`(0, 1, 1)`, $`(0, 2, 0)`,
+$`(0, 3, 1)`, $`(1, 1, 0)`, $`(1, 1, 1)`, $`(2, 0, 1)`, $`(3, 2, 1)`, $`(4, 1, 2)`, $`(5, 1, 1)` and
+$`(5, 1, 2)`. Every edge lies in two or three triangles, so there is no free face.
 
 Contractibility follows the picture of the box: a three-dimensional complex on the same vertices,
 with twenty-three tetrahedra and obtained from a triangulation of the box by edge contractions,
-collapses onto the house in `23` elementary collapses and to a vertex in `64`. Both sequences are
+collapses onto the house in $`23` elementary collapses and to a vertex in $`64`. Both sequences are
 checked with the bit-mask certificates of
-`TauCeti.AlgebraicTopology.SimplicialComplex.Collapse.Certificate`.
+{module}`TauCeti.AlgebraicTopology.SimplicialComplex.Collapse.Certificate`.
 
 ## Main definitions
 
-All declarations are in the namespace `TauCeti`.
+All declarations are in the namespace TauCeti.
 
-* `bingsHouseTriangles`: the thirty-one triangles, listed by `bingsHouseTriangles_def`.
-* `bingsHouse`: the triangulated Bing's house.
+* {forward (full := TauCeti.bingsHouseTriangles)}`bingsHouseTriangles`: the thirty-one triangles,
+  listed by {forward (full := TauCeti.bingsHouseTriangles_def)}`bingsHouseTriangles_def`.
+* {forward (full := TauCeti.bingsHouse)}`bingsHouse`: the triangulated Bing's house.
 
 ## Main results
 
-* `not_isFreePair_bingsHouse`: Bing's house has no free face.
-* `not_collapsible_bingsHouse`: Bing's house is not collapsible.
-* `exists_collapsible_collapsesTo_bingsHouse`: Bing's house is a collapse of a collapsible
-  complex.
-* `contractibleSpace_realization_bingsHouse`: its realization is contractible.
-* `contractible2Complex_bingsHouse`: it is a contractible 2-complex.
+* {forward (full := TauCeti.not_isFreePair_bingsHouse)}`not_isFreePair_bingsHouse`: Bing's house has
+  no free face.
+* {forward (full := TauCeti.not_collapsible_bingsHouse)}`not_collapsible_bingsHouse`: Bing's house
+  is not collapsible.
+* {forward (full := TauCeti.exists_collapsible_collapsesTo_bingsHouse)}`exists_collapsible_collapsesTo_bingsHouse`:
+  Bing's house is a collapse of a collapsible complex.
+* {forward (full := TauCeti.contractibleSpace_realization_bingsHouse)}`contractibleSpace_realization_bingsHouse`:
+  its realization is contractible.
+* {forward (full := TauCeti.contractible2Complex_bingsHouse)}`contractible2Complex_bingsHouse`: it
+  is a contractible 2-complex.
 
 ## References
 
-* R. H. Bing, *Some aspects of the topology of 3-manifolds related to the Poincaré conjecture*,
+* R. H. Bing, _Some aspects of the topology of 3-manifolds related to the Poincaré conjecture_,
   Lectures on Modern Mathematics II (1964), 93–128.
-* A. Hatcher, *Algebraic Topology* (2002), Chapter 0 (the house with two rooms).
-* C. P. Rourke and B. J. Sanderson, *Introduction to Piecewise-Linear Topology* (1972),
+* A. Hatcher, _Algebraic Topology_ (2002), Chapter 0 (the house with two rooms).
+* C. P. Rourke and B. J. Sanderson, _Introduction to Piecewise-Linear Topology_ (1972),
   Chapter 3 (simplicial collapse).
 -/
 
@@ -100,8 +109,8 @@ theorem bingsHouseTriangles_def : bingsHouseTriangles =
        {4, 8, 9}, {5, 7, 9}, {6, 8, 10}, {6, 9, 10}, {7, 8, 9}, {7, 8, 10}, {8, 9, 10}] :=
   (rfl)
 
-/-- **Bing's house** with two rooms, triangulated with eleven vertices: its faces are the nonempty
-subsets of the triangles in `bingsHouseTriangles`. -/
+/-- *Bing's house* with two rooms, triangulated with eleven vertices: its faces are the nonempty
+subsets of the triangles in {name}`bingsHouseTriangles`. -/
 def bingsHouse : AbstractSimplicialComplex (Fin 11) :=
   AbstractSimplicialComplex.ofGenerators {t | t ∈ bingsHouseTriangles} (by decide)
 
@@ -132,7 +141,7 @@ theorem dimension_bingsHouse : dimension bingsHouse = 2 :=
   AbstractSimplicialComplex.dimension_ofGenerators
     (fun _ ht => card_of_mem_bingsHouseTriangles ht) ⟨{0, 1, 3}, by decide⟩
 
-/-- **Bing's house has no free face.** Every edge of a triangle lies in a second triangle. -/
+/-- *Bing's house has no free face.* Every edge of a triangle lies in a second triangle. -/
 theorem not_isFreePair_bingsHouse (σ τ : Finset (Fin 11)) :
     ¬ IsFreePair bingsHouse.toPreAbstractSimplicialComplex σ τ := by
   -- Boolean list checks keep the kernel from enumerating all subsets of `Fin 11`.
@@ -147,27 +156,27 @@ theorem not_isFreePair_bingsHouse (σ τ : Finset (Fin 11)) :
   exact not_isFreePair_of_forall_erase_ssubset (T := {t | t ∈ bingsHouseTriangles})
     hT σ τ
 
-/-- **Bing's house is not collapsible**: it has no free face to start a collapse. -/
+/-- *Bing's house is not collapsible*: it has no free face to start a collapse. -/
 theorem not_collapsible_bingsHouse :
     ¬ PreAbstractSimplicialComplex.Collapsible bingsHouse.toPreAbstractSimplicialComplex := by
   exact not_collapsible_of_forall_not_isFreePair not_isFreePair_bingsHouse
     (mem_bingsHouse_of_mem_bingsHouseTriangles (t := {0, 1, 3}) (by decide)) (by decide)
 
 /-- Bit masks of the twenty-three tetrahedra of a three-dimensional complex containing Bing's
-house, with the vertex `v` encoded as bit `v`. -/
+house, with the vertex $`v` encoded as bit $`v`. -/
 private def bingsHouseBallMasks : List ℕ :=
   [43, 45, 51, 53, 106, 114, 120, 150, 180, 184, 344, 408, 556, 594, 646, 658, 676, 680, 848, 912,
    1672, 1856, 1920]
 
-/-- A certificate collapsing the complex of `bingsHouseBallMasks` onto Bing's house, as steps of
-`checkMaskSteps`. -/
+/-- A certificate collapsing the complex of {name}`bingsHouseBallMasks` onto Bing's house, as steps
+of {name}`checkMaskSteps`. -/
 private def bingsHouseBallCollapse : List (ℕ × ℕ) :=
   [(22, 7), (392, 4), (400, 9), (656, 1), (642, 2), (644, 5), (148, 5), (176, 3), (530, 6),
    (168, 9), (56, 6), (648, 10), (1664, 8), (548, 3), (44, 0), (82, 5), (37, 4), (50, 0), (104, 1),
    (41, 1), (88, 8), (336, 9), (832, 10)]
 
-/-- A certificate collapsing the complex of `bingsHouseBallMasks` to the vertex `10`, as steps of
-`checkMaskCollapse`. -/
+/-- A certificate collapsing the complex of {name}`bingsHouseBallMasks` to the vertex $`10`, as
+steps of {name}`checkMaskCollapse`. -/
 private def bingsHouseBallContraction : List (ℕ × ℕ) :=
   [(74, 5), (328, 4), (98, 4), (22, 7), (1600, 8), (50, 0), (49, 2), (524, 5), (148, 5), (134, 9),
    (552, 7), (1088, 8), (1544, 7), (42, 0), (104, 4), (520, 7), (41, 2), (832, 4), (82, 9), (34, 0),
@@ -177,7 +186,7 @@ private def bingsHouseBallContraction : List (ℕ × ℕ) :=
    (640, 8), (48, 3), (264, 7), (768, 4), (24, 7), (144, 8), (512, 4), (32, 3), (8, 7), (2, 0),
    (4, 4), (1, 4), (16, 8), (256, 7), (128, 10)]
 
-/-- The masks left by `bingsHouseBallCollapse` generate Bing's house. -/
+/-- The masks left by {name}`bingsHouseBallCollapse` generate Bing's house. -/
 private theorem ofMasks_deleteMaskSteps_bingsHouseBallCollapse :
     ofMasks 11 (deleteMaskSteps 11 bingsHouseBallMasks bingsHouseBallCollapse) =
       bingsHouse.toPreAbstractSimplicialComplex := by
@@ -202,7 +211,7 @@ private theorem ofMasks_deleteMaskSteps_bingsHouseBallCollapse :
     obtain ⟨g, hg, htg⟩ := hfwd t ht
     exact ⟨hne, g, hg, hσt.trans htg⟩
 
-/-- **Bing's house is a collapse of a collapsible complex**, although it is not itself
+/-- *Bing's house is a collapse of a collapsible complex*, although it is not itself
 collapsible. -/
 theorem exists_collapsible_collapsesTo_bingsHouse :
     ∃ K : PreAbstractSimplicialComplex (Fin 11), PreAbstractSimplicialComplex.Collapsible K ∧
@@ -213,7 +222,7 @@ theorem exists_collapsible_collapsesTo_bingsHouse :
     ofMasks_deleteMaskSteps_bingsHouseBallCollapse ▸
       collapsesTo_ofMasks_of_checkMaskSteps (by decide +kernel)⟩
 
-/-- **Bing's house is contractible.** It is a collapse of a collapsible complex, whose
+/-- *Bing's house is contractible.* It is a collapse of a collapsible complex, whose
 contractible realization strongly deformation retracts onto it. -/
 theorem contractibleSpace_realization_bingsHouse : ContractibleSpace (Realization bingsHouse) :=
   let ⟨_, hK, h⟩ := exists_collapsible_collapsesTo_bingsHouse

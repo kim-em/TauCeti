@@ -14,25 +14,29 @@ set_option doc.verso true
 /-!
 # Localizing a full subcategory with a resolution functor
 
-Let $`D` be a category with a class of maps $`W`, let `ι : D₀ ⥤ D` be a fully faithful functor, and
-let `Q : D ⥤ D₀` be a _resolution functor_: it sends $`W` into the maps of $`D_0` that $`\iota`
-sends to $`W`, and there is a natural transformation `ε : Q ⋙ ι ⟶ 𝟭 D` whose components lie in $`W`.
-For instance $`D` may be a category of complexes, $`D_0` its full subcategory of K-flat complexes
-and $`Q` a functorial K-flat resolution. Resolutions in the other direction, such as K-injective
-ones with a natural transformation `𝟭 D ⟶ Q ⋙ ι`, are not covered by the statements here. This file
-shows that the localization of the nerve of $`D_0` at the maps of $`W` between its objects is
-equivalent to the localization of the nerve of $`D` at $`W`, both in the sense of
-{name}`SSet.IsLocalization` and with quasicategory targets: the map induced by $`\iota` on the
-localizations is a categorical equivalence. When $`W` contains the identities, applying this with
-$`\iota` and $`Q` the identity functors and $`\varepsilon` the identity gives the uniqueness of the
-localization of a nerve ({name}`SSet.IsLocalization.exists_isCategoricalEquivalence`) in that case.
+Let $`D` be a category with a class of maps $`W`, let $`\iota \colon D_0 \to D` be a fully faithful
+functor, and let $`Q \colon D \to D_0` be a _resolution functor_: it sends $`W` into the maps of
+$`D_0` that $`\iota` sends to $`W`, and there is a natural transformation
+$`\varepsilon \colon \iota \circ Q \Rightarrow \mathrm{id}_D` whose components lie in $`W`. For
+instance $`D` may be a category of complexes, $`D_0` its full subcategory of K-flat complexes and
+$`Q` a functorial K-flat resolution. Resolutions in the other direction, such as K-injective ones
+with a natural transformation $`\mathrm{id}_D \Rightarrow \iota \circ Q`, are not covered by the
+statements here. This file shows that the localization of the nerve of $`D_0` at the maps of $`W`
+between its objects is equivalent to the localization of the nerve of $`D` at $`W`, both in the
+sense of {name}`SSet.IsLocalization` and with quasicategory targets: the map induced by $`\iota` on
+the localizations is a categorical equivalence. When $`W` contains the identities, applying this
+with $`\iota` and $`Q` the identity functors and $`\varepsilon` the identity gives the uniqueness of
+the localization of a nerve ({name}`SSet.IsLocalization.exists_isCategoricalEquivalence`) in that
+case.
 
-The result is first proved for two arbitrary functors `ι : D₀ ⥤ D` and `Q : D ⥤ D₀` between
-categories with classes of maps $`W_0` and $`W`, with natural transformations `ι ⋙ Q ⟶ 𝟭 D₀` and
-`Q ⋙ ι ⟶ 𝟭 D` whose components are in $`W_0` and in $`W`. Such a natural transformation $`\theta`
-induces a simplicial homotopy of nerves ({name}`CategoryTheory.NatTrans.nerveHomotopy`), hence an
-edge of the functor quasicategory, and after a map $`L` out of the nerve of the target this edge is
-an equivalence exactly when $`L` sends the components of $`\theta` to equivalences
+The result is first proved for two arbitrary functors $`\iota \colon D_0 \to D` and
+$`Q \colon D \to D_0` between categories with classes of maps $`W_0` and $`W`, with natural
+transformations $`Q \circ \iota \Rightarrow \mathrm{id}_{D_0}` and
+$`\iota \circ Q \Rightarrow \mathrm{id}_D` whose components are in $`W_0` and in $`W`. Such a
+natural transformation $`\theta` induces a simplicial homotopy of nerves
+({name}`CategoryTheory.NatTrans.nerveHomotopy`), hence an edge of the functor quasicategory, and
+after a map $`L` out of the nerve of the target this edge is an equivalence exactly when $`L` sends
+the components of $`\theta` to equivalences
 ({name}`CategoryTheory.NatTrans.isEquivalence_ihomEdgeEquiv_symm_nerveHomotopy_postcomp_iff`). The
 two composites of the maps induced by $`\iota` and $`Q` on the localizations are then equivalent to
 the identities, because restriction along a localization detects equivalences

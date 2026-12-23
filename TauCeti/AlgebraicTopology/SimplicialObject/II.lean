@@ -6,22 +6,26 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.AlgebraicTopology.SimplicialObject.II
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Galois property of `SimplexCategory.II`
+# Galois property of {name}`SimplexCategory.II`
 
-This file supplements `Mathlib.AlgebraicTopology.SimplicialObject.II` with the Galois condition
-characterizing Gabriel–Zisman's cut map `SimplexCategory.II.map'`:
+This file supplements {module}`Mathlib.AlgebraicTopology.SimplicialObject.II` with the Galois
+condition characterizing Gabriel–Zisman's cut map {name}`SimplexCategory.II.map'`:
 
-* `SimplexCategory.II.castSucc_lt_map'_iff`: `i.castSucc < map' f x ↔ (f i).castSucc < x`.
+* {forward}`SimplexCategory.II.castSucc_lt_map'_iff`:
+  {forward_lean (ns := SimplexCategory.II)}`∀ {n m : ℕ} (f : Fin (n + 1) →o Fin (m + 1)) (x : Fin (m + 2)) (i : Fin (n + 1)), i.castSucc < map' f x ↔ (f i).castSucc < x`.
 -/
 
 public section
 
 namespace SimplexCategory.II
 
-/-- The Galois condition characterizing `II.map' f`: the elements below `II.map' f x` are the
-`i` with `f i < x`. -/
+/-- The Galois condition characterizing {lean}`II.map' f`: the elements below {lean}`II.map' f x`
+are the {lean}`i` with {lean}`(f i).castSucc < x`. -/
 @[simp]
 lemma castSucc_lt_map'_iff {n m : ℕ} (f : Fin (n + 1) →o Fin (m + 1)) (x : Fin (m + 2))
     (i : Fin (n + 1)) : i.castSucc < map' f x ↔ (f i).castSucc < x := by

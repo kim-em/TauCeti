@@ -8,6 +8,9 @@ module
 public import Mathlib.Data.Set.Monotone
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Basic
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Cell
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps of abstract simplicial complexes
@@ -15,14 +18,14 @@ public import TauCeti.AlgebraicTopology.SimplicialComplex.Cell
 This file bundles simplicial maps between pre-abstract simplicial complexes. A simplicial map is
 a map of ambient vertex types which sends every face to a face. The file supplies the identity,
 composition, restriction to subcomplexes, and extension to a larger complex, together with the
-connection to Mathlib's image complex `PreAbstractSimplicialComplex.map`. A simplicial map
+connection to Mathlib's image complex {name}`PreAbstractSimplicialComplex.map`. A simplicial map
 injective on the vertices of a cell sends it to an image cell of the same dimension
-(`AbstractSimplicialComplex.RealizationCell.map`); when the map is also increasing on those
+({forward}`AbstractSimplicialComplex.RealizationCell.map`); when the map is also increasing on those
 vertices, it carries the increasing enumeration and the deleted-vertex faces of the cell to those
 of the image cell.
 
 These maps are basic infrastructure for subdivision and geometric realization. We work with
-`PreAbstractSimplicialComplex`, since constructions such as links and elementary collapses
+{name}`PreAbstractSimplicialComplex`, since constructions such as links and elementary collapses
 naturally change the set of vertices represented by singleton faces.
 -/
 
@@ -297,8 +300,10 @@ theorem map_id [DecidableEq α] (c : RealizationCell K n) :
   apply Subtype.ext
   simp
 
-/-- The inclusion of a subcomplex keeps the vertices of each cell. This is not a `simp` lemma:
-`simp` proves it from `map_face`, `coe_faceOrderHom_apply` and `coe_inclusion`. -/
+/-- The inclusion of a subcomplex keeps the vertices of each cell. This is not a {tactic}`simp`
+lemma: {tactic}`simp` proves it from {name}`map_face`,
+{name (full := TauCeti.PreAbstractSimplicialComplex.SimplicialMap.coe_faceOrderHom_apply)}`coe_faceOrderHom_apply`
+and {name (full := PreAbstractSimplicialComplex.SimplicialMap.coe_inclusion)}`coe_inclusion`. -/
 theorem val_val_map_inclusion [DecidableEq α] (c : RealizationCell K n)
     {K' : AbstractSimplicialComplex α}
     (h : K.toPreAbstractSimplicialComplex ≤ K'.toPreAbstractSimplicialComplex) :
@@ -345,8 +350,8 @@ theorem vertexEmbedding_map (c : RealizationCell K n)
   simpa only [Finset.coe_image, Finset.coe_univ, Set.image_univ] using
     congrArg (fun s : Finset β => (s : Set β)) himage
 
-/-- A vertex map increasing on a cell carries its `j`-th deleted-vertex face to the `j`-th
-deleted-vertex face of the image cell. -/
+/-- A vertex map increasing on a cell carries its {lean}`j`-th deleted-vertex face to the
+{lean}`j`-th deleted-vertex face of the image cell. -/
 theorem face_map (c : RealizationCell K (n + 1))
     (f : PreAbstractSimplicialComplex.SimplicialMap
       K.toPreAbstractSimplicialComplex L.toPreAbstractSimplicialComplex)

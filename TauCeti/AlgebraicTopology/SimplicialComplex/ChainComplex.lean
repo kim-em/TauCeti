@@ -14,45 +14,48 @@ public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 public import Mathlib.RingTheory.Finiteness.Finsupp
 public import TauCeti.Algebra.BigOperators.AlternatingSum
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Cell
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ordered simplicial chain complex
 
 For a simplicial complex with linearly ordered vertices, its simplicial chains are the free
 modules on the faces of each dimension.  The boundary of a face with increasing vertex list
-`[v₀, ..., vₙ]` is the alternating sum of the faces obtained by deleting one vertex:
+$`[v_0, \ldots, v_n]` is the alternating sum of the faces obtained by deleting one vertex:
 
-`∂[v₀, ..., vₙ] = ∑ j, (-1) ^ j [v₀, ..., v̂ⱼ, ..., vₙ]`.
+$`\partial[v_0, \ldots, v_n] = \sum_j (-1)^j [v_0, \ldots, \hat{v}_j, \ldots, v_n]`.
 
 This file packages the alternating boundary as a chain complex over any coefficient ring.  The
 signs are central, so the coefficient ring need not be commutative.
 
-The comparison with the cellular chain complex of the realization is separate.  Both complexes
-are indexed by `RealizationCell`, so that comparison reduces to computing the cellular incidence
-coefficients in these ordered coordinates.  The support of each simplicial cell boundary is
-identified explicitly with its codimension-one faces; in particular the boundary of a multiple of
-a positive-dimensional cell vanishes only when the coefficient does
-(`TauCeti.OrderedSimplicialChain.boundary_single_eq_zero_iff`).
+The comparison with the cellular chain complex of the realization is separate. Both complexes are
+indexed by {name (full := AbstractSimplicialComplex.RealizationCell)}`RealizationCell`, so that
+comparison reduces to computing the cellular incidence coefficients in these ordered coordinates.
+The support of each simplicial cell boundary is identified explicitly with its codimension-one
+faces; in particular the boundary of a multiple of a positive-dimensional cell vanishes only when
+the coefficient does ({forward}`TauCeti.OrderedSimplicialChain.boundary_single_eq_zero_iff`).
 
 On a finite vertex type the chain modules are finitely generated. Over a ring with the strong
-rank condition, the rank of the `n`-chains is the number of faces with `n + 1` vertices
-(`TauCeti.finrank_orderedSimplicialChainComplex_X`).
+rank condition, the rank of the $`n`-chains is the number of faces with $`n + 1` vertices
+({forward}`TauCeti.finrank_orderedSimplicialChainComplex_X`).
 
 ## Main definitions
 
-* `TauCeti.OrderedSimplicialChain`: finite linear combinations of ordered simplicial cells.
-* `TauCeti.OrderedSimplicialChain.boundary`: the alternating simplicial boundary.
-* `TauCeti.orderedSimplicialChainComplex`: the resulting chain complex of modules.
-* `TauCeti.orderedSimplicialChainComplexXHomOfLinearMap`: the morphism between objects of ordered
-  chain complexes given by a linear map of chains.
-* `TauCeti.orderedSimplicialChainComplexHomOfLinear`: the morphism of ordered chain complexes
-  given by linear maps of chains commuting with the boundary.
-* `TauCeti.orderedSimplicialChainComplexAugmentation`: the augmentation of the ordered chain
-  complex, a chain map to the coefficient ring in degree `0`.
+* {forward}`TauCeti.OrderedSimplicialChain`: finite linear combinations of ordered simplicial cells.
+* {forward}`TauCeti.OrderedSimplicialChain.boundary`: the alternating simplicial boundary.
+* {forward}`TauCeti.orderedSimplicialChainComplex`: the resulting chain complex of modules.
+* {forward}`TauCeti.orderedSimplicialChainComplexXHomOfLinearMap`: the morphism between objects of
+  ordered chain complexes given by a linear map of chains.
+* {forward}`TauCeti.orderedSimplicialChainComplexHomOfLinear`: the morphism of ordered chain
+  complexes given by linear maps of chains commuting with the boundary.
+* {forward}`TauCeti.orderedSimplicialChainComplexAugmentation`: the augmentation of the ordered
+  chain complex, a chain map to the coefficient ring in degree $`0`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 2.1.
+* A. Hatcher, _Algebraic Topology_, Section 2.1.
 -/
 
 public section
@@ -68,8 +71,8 @@ namespace TauCeti
 variable {ι : Type u} [LinearOrder ι]
 variable (K : _root_.AbstractSimplicialComplex ι)
 
-/-- Ordered simplicial `n`-chains with coefficients in `R`: finite linear combinations of the
-`n`-dimensional faces, oriented by their increasing vertex enumerations. -/
+/-- Ordered simplicial {lean}`n`-chains with coefficients in {lean}`R`: finite linear combinations
+of the {lean}`n`-dimensional faces, oriented by their increasing vertex enumerations. -/
 abbrev OrderedSimplicialChain (R : Type v) [Semiring R] (n : ℕ) :=
   _root_.AbstractSimplicialComplex.RealizationCell K n →₀ R
 
@@ -78,8 +81,8 @@ namespace OrderedSimplicialChain
 variable {K}
 
 omit [LinearOrder ι] in
-/-- A chain all of whose cells are spanned by vertices of one cell `c` of the same dimension is a
-multiple of `c`. -/
+/-- A chain all of whose cells are spanned by vertices of one cell {lean}`c` of the same dimension
+is a multiple of {lean}`c`. -/
 theorem eq_single_of_forall_mem_support_subset {R : Type v} [Semiring R] {n : ℕ}
     {x : OrderedSimplicialChain K R n} {c : _root_.AbstractSimplicialComplex.RealizationCell K n}
     (hx : ∀ d ∈ x.support, d.val.val ⊆ c.val.val) : x = single c (x c) :=
@@ -89,7 +92,7 @@ theorem eq_single_of_forall_mem_support_subset {R : Type v} [Semiring R] {n : �
 
 variable (R : Type v) [Ring R]
 
-/-- The boundary of a single `(n + 1)`-dimensional simplicial cell is the alternating sum of its
+/-- The boundary of a single $`(n + 1)`-dimensional simplicial cell is the alternating sum of its
 deleted-vertex faces. -/
 def boundaryCell {n : ℕ}
     (c : _root_.AbstractSimplicialComplex.RealizationCell K (n + 1)) :
@@ -220,7 +223,7 @@ theorem boundary_boundary (n : ℕ) :
   simp_rw [← Int.cast_smul_eq_zsmul R] at h
   simpa only [Int.cast_pow, Int.cast_neg, Int.cast_one, Finset.smul_sum] using h
 
-/-- The coefficients of the boundary of a `1`-chain sum to zero. -/
+/-- The coefficients of the boundary of a $`1`-chain sum to zero. -/
 theorem augmentation_comp_boundary :
     linearCombination R (fun _ : _root_.AbstractSimplicialComplex.RealizationCell K 0 ↦ (1 : R)) ∘ₗ
       boundary R 0 = 0 := by
@@ -229,7 +232,7 @@ theorem augmentation_comp_boundary :
 
 end OrderedSimplicialChain
 
-/-- The ordered simplicial chain complex of `K`, with one basis vector for every face and the
+/-- The ordered simplicial chain complex of {lean}`K`, with one basis vector for every face and the
 usual alternating deleted-vertex boundary. -/
 def orderedSimplicialChainComplex (R : Type v) [Ring R] :
     ChainComplex (ModuleCat.{max u v} R) ℕ :=
@@ -241,8 +244,8 @@ def orderedSimplicialChainComplex (R : Type v) [Ring R] :
 variable {K}
 variable (R : Type v) [Ring R]
 
-/-- The object in degree `n` of the ordered simplicial chain complex is the free module on the
-`n`-dimensional faces. -/
+/-- The object in degree {lean}`n` of the ordered simplicial chain complex is the free module on the
+{lean}`n`-dimensional faces. -/
 @[simp]
 theorem orderedSimplicialChainComplex_X (n : ℕ) :
     (orderedSimplicialChainComplex K R).X n = ModuleCat.of R (OrderedSimplicialChain K R n) :=
@@ -259,8 +262,8 @@ theorem orderedSimplicialChainComplex_d (n : ℕ) :
   simp only [orderedSimplicialChainComplex, ChainComplex.of_d]
   rfl
 
-/-- The ordered `n`-chains vanish when every face of `K` has at most `n` vertices: an `n`-cell has
-`n + 1` vertices. -/
+/-- The ordered {lean}`n`-chains vanish when every face of {lean}`K` has at most {lean}`n` vertices:
+an {lean}`n`-cell has $`n + 1` vertices. -/
 theorem isZero_orderedSimplicialChainComplex_X {n : ℕ} (h : ∀ σ ∈ K, σ.card ≤ n) :
     Limits.IsZero ((orderedSimplicialChainComplex K R).X n) := by
   have : IsEmpty (_root_.AbstractSimplicialComplex.RealizationCell K n) :=
@@ -268,24 +271,25 @@ theorem isZero_orderedSimplicialChainComplex_X {n : ℕ} (h : ∀ σ ∈ K, σ.c
   rw [orderedSimplicialChainComplex_X, ModuleCat.isZero_iff_subsingleton]
   infer_instance
 
-/-- The ordered `n`-chains of a complex on a finite vertex type form a finitely generated
+/-- The ordered {lean}`n`-chains of a complex on a finite vertex type form a finitely generated
 module. -/
 instance [Finite ι] (n : ℕ) : Module.Finite R ((orderedSimplicialChainComplex K R).X n) := by
   rw [orderedSimplicialChainComplex_X]
   exact inferInstanceAs (Module.Finite R (OrderedSimplicialChain K R n))
 
-/-- The ordered `n`-chains of a complex are a free module whose rank is the number of faces with
-`n + 1` vertices. When there are infinitely many such faces, both sides are the junk value `0`. -/
+/-- The ordered {lean}`n`-chains of a complex are a free module whose rank is the number of faces
+with $`n + 1` vertices. When there are infinitely many such faces, both sides are the junk value
+$`0`. -/
 theorem finrank_orderedSimplicialChainComplex_X [StrongRankCondition R] (n : ℕ) :
     Module.finrank R ((orderedSimplicialChainComplex K R).X n) =
       {σ | σ ∈ K ∧ σ.card = n + 1}.ncard := by
   rw [orderedSimplicialChainComplex_X, ← _root_.AbstractSimplicialComplex.card_realizationCell]
   exact Module.finrank_eq_nat_card_basis Finsupp.basisSingleOne
 
-/-- A short complex of modules whose first map is the differential `X (n + 1) ⟶ X n` of the
-ordered chain complex is exact exactly when every `n`-chain killed by its second map is a
-boundary. Here the second map is read on chains as `g'`, through an isomorphism `e` of its
-target. -/
+/-- A short complex of modules whose first map is the differential $`X (n + 1) \longrightarrow X n`
+of the ordered chain complex is exact exactly when every {lean}`n`-chain killed by its second map is
+a boundary. Here the second map is read on chains as {lean}`g'`, through an isomorphism {lean}`e` of
+its target. -/
 theorem exact_orderedSimplicialChainComplex_d_iff {n : ℕ} {M N : ModuleCat.{max u v} R}
     {g : (orderedSimplicialChainComplex K R).X n ⟶ M}
     (w : (orderedSimplicialChainComplex K R).d (n + 1) n ≫ g = 0) (e : M ≅ N)
@@ -314,8 +318,8 @@ section Hom
 
 variable {κ : Type u} [LinearOrder κ] {L : _root_.AbstractSimplicialComplex κ}
 
-/-- The morphism from the object in degree `n` of the ordered chain complex of `K` to the object
-in degree `m` of that of `L` given by a linear map of ordered chains. -/
+/-- The morphism from the object in degree {lean}`n` of the ordered chain complex of {lean}`K` to
+the object in degree {lean}`m` of that of {lean}`L` given by a linear map of ordered chains. -/
 def orderedSimplicialChainComplexXHomOfLinearMap {n m : ℕ}
     (f : OrderedSimplicialChain K R n →ₗ[R] OrderedSimplicialChain L R m) :
     (orderedSimplicialChainComplex K R).X n ⟶ (orderedSimplicialChainComplex L R).X m :=
@@ -324,7 +328,7 @@ def orderedSimplicialChainComplexXHomOfLinearMap {n m : ℕ}
 
 /-- The morphism given by a linear map of ordered chains is that linear map, conjugated by the
 identifications of the objects with the free modules on cells. This is the simp normal form, the
-same form in which `orderedSimplicialChainComplex_d` states the differential. -/
+same form in which {name}`orderedSimplicialChainComplex_d` states the differential. -/
 @[simp]
 theorem orderedSimplicialChainComplexXHomOfLinearMap_def {n m : ℕ}
     (f : OrderedSimplicialChain K R n →ₗ[R] OrderedSimplicialChain L R m) :
@@ -436,8 +440,8 @@ section Augmentation
 
 variable (K) (R : Type u) [Ring R]
 
-/-- The **augmentation** of the ordered chain complex: the chain map to `R`, placed in degree
-`0`, that sums the coefficients of a `0`-chain. -/
+/-- The *augmentation* of the ordered chain complex: the chain map to {lean}`R`, placed in degree
+$`0`, that sums the coefficients of a $`0`-chain. -/
 def orderedSimplicialChainComplexAugmentation :
     orderedSimplicialChainComplex K R ⟶ (ChainComplex.single₀ (ModuleCat.{u} R)).obj
       (ModuleCat.of R R) :=
@@ -447,7 +451,7 @@ def orderedSimplicialChainComplexAugmentation :
       simp [orderedSimplicialChainComplex_d, ← ModuleCat.ofHom_comp,
         OrderedSimplicialChain.augmentation_comp_boundary]⟩
 
-/-- In degree `0` the augmentation sums the coefficients. -/
+/-- In degree $`0` the augmentation sums the coefficients. -/
 @[simp]
 theorem orderedSimplicialChainComplexAugmentation_f_zero :
     (orderedSimplicialChainComplexAugmentation K R).f 0 =

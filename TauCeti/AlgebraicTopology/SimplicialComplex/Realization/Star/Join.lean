@@ -8,27 +8,30 @@ module
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Join.Star
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Relabel.Basic
 
+set_option doc.verso true
+
 /-!
 # Geometric join coordinates on closed face stars
 
-The closed star of a face `σ` is homeomorphic to the weak polyhedron of the join of the
-simplex on `σ` with its link. The homeomorphism tags coordinates belonging to `σ` on the left
-and the remaining coordinates on the right. Its restriction identifies the part avoiding the
-whole face `σ` with the join of the boundary of `σ` and its link. The two homeomorphisms
+The closed star of a face $`\sigma` is homeomorphic to the weak polyhedron of the join of the
+simplex on $`\sigma` with its link. The homeomorphism tags coordinates belonging to $`\sigma` on the
+left and the remaining coordinates on the right. Its restriction identifies the part avoiding the
+whole face $`\sigma` with the join of the boundary of $`\sigma` and its link. The two homeomorphisms
 commute with the inclusions of these subpolyhedra.
 
 These are identifications of pairs, used to pass from face stars to their standard join
-models. The part avoiding `σ` is a combinatorial boundary; it need not be the topological
+models. The part avoiding $`\sigma` is a combinatorial boundary; it need not be the topological
 frontier of the closed star in the ambient polyhedron. In particular, no manifold condition
 is imposed. Void links, singleton faces, and maximal faces are included.
 
 The topology is the weak topology, with no finiteness or local-finiteness assumption. The
-construction transports the combinatorial identities of `Join.Star` through
-`PreAbstractSimplicialComplex.relabelingHomeomorph`, whose continuity is tested on simplices.
+construction transports the combinatorial identities of
+{module}`TauCeti.AlgebraicTopology.SimplicialComplex.Join.Star` through
+{name}`PreAbstractSimplicialComplex.relabelingHomeomorph`, whose continuity is tested on simplices.
 
 ## References
 
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Springer (1972),
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Springer (1972),
   Chapter 2 (stars, links, and joins).
 -/
 
@@ -41,8 +44,9 @@ namespace PreAbstractSimplicialComplex
 variable {ι : Type*} [DecidableEq ι] (K : PreAbstractSimplicialComplex ι)
   {A : AbstractSimplicialComplex ι} {σ : Finset ι}
 
-/-- Tagging vertices by membership in `σ` identifies its closed star with the weak polyhedron
-of the join of the simplex on `σ` and its link. Unused tagged vertices contribute no points. -/
+/-- Tagging vertices by membership in {lean}`σ` identifies its closed star with the weak polyhedron
+of the join of the simplex on {lean}`σ` and its link. Unused tagged vertices contribute no points.
+-/
 def closedStarJoinHomeomorph (hσ : σ ∈ K) (hK : K ≤ A.toPreAbstractSimplicialComplex) :
     {x : Realization A // x.val.support ∈ closedStar K σ} ≃ₜ
       {y : Realization (⊤ : AbstractSimplicialComplex (ι ⊕ ι)) //
@@ -81,7 +85,7 @@ theorem closedStarJoinHomeomorph_symm_val (hσ : σ ∈ K) (hK : K ≤ A.toPreAb
     Homeomorph.setCongr_symm_apply]
   exact relabelingHomeomorph_symm_val _ _ _ _ _
 
-/-- The support in the left factor is precisely the part of the original support in `σ`;
+/-- The support in the left factor is precisely the part of the original support in {lean}`σ`;
 the support in the right factor is its complement. -/
 theorem closedStarJoinHomeomorph_support (hσ : σ ∈ K) (hK : K ≤ A.toPreAbstractSimplicialComplex)
     (x : {x : Realization A // x.val.support ∈ closedStar K σ}) :
@@ -106,9 +110,9 @@ theorem closedStarJoinHomeomorph_mem_boundary_iff (hσ : σ ∈ K)
     mem_inf, mem_deletion, x.property, true_and]
   exact and_iff_right (closedStar_le x.property)
 
-/-- The part of a closed star avoiding `σ` is homeomorphic to the weak polyhedron of the
-join of the boundary of `σ` and its link. This uses the same tagging as
-`closedStarJoinHomeomorph`. -/
+/-- The part of a closed star avoiding {lean}`σ` is homeomorphic to the weak polyhedron of the
+join of the boundary of {lean}`σ` and its link. This uses the same tagging as
+{name}`closedStarJoinHomeomorph`. -/
 def closedStarBoundaryJoinHomeomorph (hσ : σ ∈ K) (hK : K ≤ A.toPreAbstractSimplicialComplex) :
     {x : Realization A // x.val.support ∈ closedStar K σ ⊓
       deletion K σ} ≃ₜ

@@ -11,27 +11,31 @@ public import Mathlib.Data.Fintype.Card
 public import Mathlib.Data.Set.Finite.Basic
 public import Mathlib.Order.Fin.Basic
 public import TauCeti.AlgebraicTopology.SimplicialComplex.IsCone
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Abstract simplices and their boundaries
 
 This file defines the abstract simplex spanned by a finite set of vertices and its boundary.
-Both are `PreAbstractSimplicialComplex`es on the original ambient vertex type: this lets the
-construction remember exactly which vertices occur, unlike `AbstractSimplicialComplex`, which
+Both are {name}`PreAbstractSimplicialComplex`es on the original ambient vertex type: this lets the
+construction remember exactly which vertices occur, unlike {name}`AbstractSimplicialComplex`, which
 must contain every singleton of its ambient type.
 
 The boundary consists of the nonempty proper subsets of the spanning vertex set. These
 constructions provide the standard models against which combinatorial spheres and balls are
-defined (`CombinatorialManifold.Basic`).
+defined (the module on combinatorial manifolds).
 
-The definitions follow Rourke--Sanderson, *Introduction to Piecewise-Linear Topology*, Chapter 2.
+The definitions follow Rourke--Sanderson, _Introduction to Piecewise-Linear Topology_, Chapter 2.
 
 ## Main definitions
 
-* `PreAbstractSimplicialComplex.simplex`: the complex of nonempty subsets of a finite vertex set.
-* `PreAbstractSimplicialComplex.simplexBoundary`: its proper faces.
-* `AbstractSimplicialComplex.standardSuccSimplexBoundary`: the boundary complex of the standard
-  `(n + 1)`-simplex.
+* {forward}`PreAbstractSimplicialComplex.simplex`: the complex of nonempty subsets of a finite
+  vertex set.
+* {forward}`PreAbstractSimplicialComplex.simplexBoundary`: its proper faces.
+* {forward}`AbstractSimplicialComplex.standardSuccSimplexBoundary`: the boundary complex of the
+  standard $`(n + 1)`-simplex.
 -/
 
 public section
@@ -40,15 +44,15 @@ namespace PreAbstractSimplicialComplex
 
 variable {ι : Type*}
 
-/-- The abstract simplex spanned by `V`: its faces are the nonempty subsets of `V`. -/
+/-- The abstract simplex spanned by {lean}`V`: its faces are the nonempty subsets of {lean}`V`. -/
 def simplex (V : Finset ι) : _root_.PreAbstractSimplicialComplex ι where
   faces := {σ | σ.Nonempty ∧ σ ⊆ V}
   isRelLowerSet_faces := by
     rintro σ ⟨hσ, hσV⟩
     exact ⟨hσ, fun _ hτσ hτ => ⟨hτ, hτσ.trans hσV⟩⟩
 
-/-- The boundary of the abstract simplex spanned by `V`: its faces are the nonempty proper
-subsets of `V`. -/
+/-- The boundary of the abstract simplex spanned by {lean}`V`: its faces are the nonempty proper
+subsets of {lean}`V`. -/
 def simplexBoundary (V : Finset ι) : _root_.PreAbstractSimplicialComplex ι where
   faces := {σ | σ.Nonempty ∧ σ ⊂ V}
   isRelLowerSet_faces := by
@@ -231,7 +235,7 @@ theorem simplex_univ [Fintype ι] : simplex (Finset.univ : Finset ι) = ⊤ := b
   · exact fun _ hσ => ⟨hσ, Finset.subset_univ _⟩
 
 /-- The boundary of the standard one-simplex consists of its two vertices. Equivalently, it is
-the underlying precomplex of the bottom abstract simplicial complex on `Fin 2`. -/
+the underlying precomplex of the bottom abstract simplicial complex on {lean}`Fin 2`. -/
 @[simp]
 theorem simplexBoundary_univ_fin_two :
     simplexBoundary (Finset.univ : Finset (Fin 2)) =
@@ -254,8 +258,9 @@ theorem simplexBoundary_univ_fin_two :
     have := congrArg Finset.card h
     simp at this
 
-/-- The simplex on `V` is contained in a complex exactly when `V` is a face of the complex
-whenever `V` is nonempty.  For `V = ∅` the simplex is `⊥`, so it is contained in every complex. -/
+/-- The simplex on {lean}`V` is contained in a complex exactly when {lean}`V` is a face of the
+complex whenever {lean}`V` is nonempty. For $`V = \emptyset` the simplex is
+{lean}`(⊥ : PreAbstractSimplicialComplex ι)`, so it is contained in every complex. -/
 theorem simplex_le_iff : simplex V ≤ K ↔ (V.Nonempty → V ∈ K) := by
   constructor
   · exact fun h hV => h (self_mem_simplex.mpr hV)
@@ -313,16 +318,16 @@ private theorem singleton_mem_standardSuccSimplexBoundaryPrecomplex (n : ℕ) (v
   exact PreAbstractSimplicialComplex.singleton_mem_simplexBoundary.mpr
     ⟨Finset.mem_univ v, (Finset.singleton_ne_univ v).symm⟩
 
-/-- The boundary complex of the standard `(n + 1)`-simplex.  Its vertices are `Fin (n + 2)` and
-its faces are the nonempty proper subsets of all vertices. -/
+/-- The boundary complex of the standard $`(n + 1)`-simplex. Its vertices are {lean}`Fin (n + 2)`
+and its faces are the nonempty proper subsets of all vertices. -/
 def standardSuccSimplexBoundary (n : ℕ) : AbstractSimplicialComplex (Fin (n + 2)) :=
   PreAbstractSimplicialComplex.toAbstractSimplicialComplex (Fin (n + 2))
     (PreAbstractSimplicialComplex.simplexBoundary
       (Finset.univ : Finset (Fin (n + 2))))
     (singleton_mem_standardSuccSimplexBoundaryPrecomplex n)
 
-/-- The underlying precomplex of `standardSuccSimplexBoundary n` is the boundary of the simplex on
-all `n + 2` vertices. -/
+/-- The underlying precomplex of {lean}`standardSuccSimplexBoundary n` is the boundary of the
+simplex on all $`n + 2` vertices. -/
 @[simp]
 theorem standardSuccSimplexBoundary_toPreAbstractSimplicialComplex (n : ℕ) :
     (standardSuccSimplexBoundary n).toPreAbstractSimplicialComplex =
@@ -332,7 +337,7 @@ theorem standardSuccSimplexBoundary_toPreAbstractSimplicialComplex (n : ℕ) :
     ext σ
     rfl
 
-/-- The faces of the boundary of the standard `(n + 1)`-simplex are exactly the nonempty proper
+/-- The faces of the boundary of the standard $`(n + 1)`-simplex are exactly the nonempty proper
 subsets of its vertex set. -/
 @[simp]
 theorem mem_standardSuccSimplexBoundary_iff {n : ℕ} {σ : Finset (Fin (n + 2))} :

@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Join.Basic
 public import TauCeti.AlgebraicTopology.SimplicialComplex.CombinatorialManifold.Basic
 
+set_option doc.verso true
+
 /-!
 # Joins of standard combinatorial balls and spheres
 
@@ -16,16 +18,16 @@ another simplex boundary is obtained by one stellar subdivision of a simplex or 
 respectively. These identities classify the joins of the standard ball and sphere models and
 supply the standard-model calculation for links of new vertices in stellar subdivisions.
 
-The dimensions add with an extra `1`: the join of an `m`-sphere and an `n`-sphere is an
-`(m + n + 1)`-sphere, and the join of an `m`-sphere and an `n`-ball is an
-`(m + n + 1)`-ball. The assertions here concern standard models; transport to arbitrary
+The dimensions add with an extra $`1`: the join of an $`m`-sphere and an $`n`-sphere is an
+$`(m + n + 1)`-sphere, and the join of an $`m`-sphere and an $`n`-ball is an
+$`(m + n + 1)`-ball. The assertions here concern standard models; transport to arbitrary
 combinatorial balls and spheres requires preservation of stellar equivalence under joins.
 
 ## References
 
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Springer (1972),
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Springer (1972),
   Chapters 2 and 3.
-* W. B. R. Lickorish, *Simplicial moves on complexes and manifolds*, Geom. Topol. Monogr. 2
+* W. B. R. Lickorish, _Simplicial moves on complexes and manifolds_, Geom. Topol. Monogr. 2
   (1999), 299-320.
 -/
 
@@ -48,8 +50,8 @@ theorem join_simplex_simplex (V : Finset α) (W : Finset β) :
 
 variable [DecidableEq α] [DecidableEq β]
 
-/-- Starring the left face of a simplex produces the join of its boundary with the simplex
-on the right vertices together with the chosen vertex `w`. The formula also allows `w ∈ W`. -/
+/-- Starring the left face of a simplex produces the join of its boundary with the simplex on the
+right vertices together with the chosen vertex {lean}`w`. The formula also allows $`w \in W`. -/
 @[simp]
 theorem stellarSubdivision_simplex_disjSum (hV : V.Nonempty) :
     stellarSubdivision (simplex (V.disjSum W)) (V.map Embedding.inl) (inr w) =
@@ -82,7 +84,7 @@ theorem stellarSubdivision_simplex_disjSum (hV : V.Nonempty) :
     grind [← Finset.ne_empty_iff_nonempty, Finset.empty_subset]
 
 /-- The stellar subdivision of a simplex boundary along its left vertex set is the join
-of that set's boundary with the boundary on the right vertices and the fresh vertex `w`. -/
+of that set's boundary with the boundary on the right vertices and the fresh vertex {lean}`w`. -/
 @[simp]
 theorem stellarSubdivision_simplexBoundary_disjSum (hV : V.Nonempty) (hw : w ∉ W) :
     stellarSubdivision (simplexBoundary (V.disjSum W)) (V.map Embedding.inl) (inr w) =
@@ -119,8 +121,8 @@ theorem stellarSubdivision_simplexBoundary_disjSum (hV : V.Nonempty) (hw : w ∉
     simp only [ne_eq, Finset.eq_disjSum_iff]
     grind [← Finset.ne_empty_iff_nonempty, Finset.empty_subset, Finset.mem_insert_self]
 
-/-- The join of a standard `m`-sphere with a standard `n`-ball is a combinatorial
-`(m + n + 1)`-ball. -/
+/-- The join of a standard {lean}`m`-sphere with a standard {lean}`n`-ball is a combinatorial
+$`(m + n + 1)`-ball. -/
 theorem isCombinatorialBall_join_simplexBoundary_simplex
     (hV : V.card = m + 2) (hW : W.card = n + 1) :
     IsCombinatorialBall (join (simplexBoundary V) (simplex W)) (m + n + 1) := by
@@ -138,7 +140,8 @@ theorem isCombinatorialBall_join_simplexBoundary_simplex
   have hstar := hmodel.stellarSubdivision hface hfresh
   rwa [stellarSubdivision_simplex_disjSum hVne, insert_erase hw] at hstar
 
-/-- The join of standard `m`- and `n`-spheres is a combinatorial `(m + n + 1)`-sphere. -/
+/-- The join of standard {lean}`m`- and {lean}`n`-spheres is a combinatorial $`(m + n + 1)`-sphere.
+-/
 theorem isCombinatorialSphere_join_simplexBoundary_simplexBoundary
     (hV : V.card = m + 2) (hW : W.card = n + 2) :
     IsCombinatorialSphere (join (simplexBoundary V) (simplexBoundary W)) (m + n + 1) := by

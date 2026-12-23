@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Star.Basic
 public import Mathlib.Analysis.Normed.Module.Normalize
 import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Finite
 
+set_option doc.verso true
+
 /-!
 # Ball models for vertex stars with spherical links
 
@@ -25,7 +27,7 @@ link and a zero-dimensional model space.
 
 ## References
 
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Springer
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Springer
   (1972), Chapter 2, “Pseudo-Radial Projection”, pp. 20–21.
 -/
 
@@ -225,7 +227,7 @@ theorem closedStarHomeomorphClosedBall_symm_zero :
   simp
 
 /-- Away from zero, the inverse ball model follows the link direction of the normalized vector
-and gives the apex coordinate `1 - ‖z‖`. -/
+and gives the apex coordinate $`1 - \|z\|`. -/
 theorem closedStarHomeomorphClosedBall_symm_apply_of_ne
     (z : Metric.closedBall (0 : E) 1) (hz : (z : E) ≠ 0) :
     (closedStarHomeomorphClosedBall hK e).symm z =

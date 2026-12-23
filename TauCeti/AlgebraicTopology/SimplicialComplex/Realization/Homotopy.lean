@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Subcomplex
 public import Mathlib.Topology.Homotopy.Basic
 
+set_option doc.verso true
+
 /-!
 # Gluing homotopies on weak realizations
 
@@ -28,7 +30,7 @@ compactness only of the parameter space, and the final topology of the closed si
 
 ## References
 
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Springer (1972),
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Springer (1972),
   Chapters 2--3 (weak polyhedra and geometric simplicial collapse).
 -/
 
@@ -209,8 +211,8 @@ variable {S : Set (Realization K)}
   (hfix : ∀ (σ : Face K) (t : unitInterval) (x : StandardSimplex σ.val),
     faceInclusion K σ x ∈ S → H σ (t, x) = f₀ (faceInclusion K σ x))
 
-/-- Glue simplex homotopies which fix the traces of `S` to a homotopy relative to `S`.
-In particular, `S` may be the retained polyhedron of a simplicial collapse. -/
+/-- Glue simplex homotopies which fix the traces of {lean}`S` to a homotopy relative to {lean}`S`.
+In particular, {lean}`S` may be the retained polyhedron of a simplicial collapse. -/
 def homotopyRelOfFaces : f₀.HomotopyRel f₁ S where
   toHomotopy := homotopyOfFaces K H hH
   prop' t x hx := by

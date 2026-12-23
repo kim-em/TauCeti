@@ -11,37 +11,42 @@ public import TauCeti.AlgebraicTopology.Quasicategory.HomotopyCategory
 public import TauCeti.AlgebraicTopology.SimplicialSet.Join.StdSimplex
 public import TauCeti.AlgebraicTopology.SimplicialSet.Slice.Basic
 public import TauCeti.AlgebraicTopology.SimplicialSet.StrictSegal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Terminal vertices of simplicial sets
 
-A vertex `x` of a simplicial set `X` is terminal (`SSet.IsTerminalVertex`) if, for every `n ≥ 1`,
-every map `∂Δ[n] ⟶ X` whose last vertex is `x` extends to `Δ[n]`. This is Joyal's definition of
-a terminal object of a quasicategory. By the universal property of the join, it says that the
-projection `X_{/x} ⟶ X` from the slice over `x` is a trivial fibration
-(`SSet.isTerminalVertex_iff_rlp_monomorphisms_π`): under `Δ[n] ⋆ Δ[0] ≅ Δ[n + 1]`, the boundary
-`∂Δ[n + 1]` is the union of `∂Δ[n] ⋆ Δ[0]` and `Δ[n]`. For a quasicategory this is equivalent to
-the contractibility of the mapping spaces into `x` (HTT Proposition 1.2.12.4). Limits of diagrams
+A vertex $`x` of a simplicial set $`X` is terminal ({forward}`SSet.IsTerminalVertex`) if, for every
+$`n \ge 1`, every map $`\partial\Delta[n] \longrightarrow X` whose last vertex is $`x` extends to
+$`\Delta[n]`. This is Joyal's definition of a terminal object of a quasicategory. By the universal
+property of the join, it says that the projection $`X_{/x} \longrightarrow X` from the slice over
+$`x` is a trivial fibration ({forward}`SSet.isTerminalVertex_iff_rlp_monomorphisms_π`): under
+$`\Delta[n] \star \Delta[0] \cong \Delta[n + 1]`, the boundary $`\partial\Delta[n + 1]` is the union
+of $`\partial\Delta[n] \star \Delta[0]` and $`\Delta[n]`. For a quasicategory this is equivalent to
+the contractibility of the mapping spaces into $`x` (HTT Proposition 1.2.12.4). Limits of diagrams
 in a quasicategory are the terminal vertices of its slices.
 
-In dimension one the condition provides an edge from every vertex to `x`
-(`SSet.IsTerminalVertex.nonempty_edge`), and in dimension two a `2`-simplex filling every
-triangle ending at `x` (`SSet.IsTerminalVertex.nonempty_compStruct`), so that any two edges to
-`x` with the same source are homotopic. Consequently every edge between terminal vertices is
-invertible (`SSet.IsTerminalVertex.nonempty_invStruct`), and terminal vertices are unique up to
-equivalence. A terminal vertex is a terminal object of the homotopy category
-(`SSet.IsTerminalVertex.isTerminalMk`). For a strict Segal simplicial set only the conditions in
-dimensions one and two matter (`SSet.isTerminalVertex_iff_of_isStrictSegal`). In particular, a
-vertex of the nerve of a category is terminal exactly when it is a terminal object of the category
-(`CategoryTheory.nerve.isTerminalVertex_iff`), and the last vertex of `Δ[n]` is terminal
-(`SSet.stdSimplex.isTerminalVertex_last`). Every vertex of a terminal simplicial set, such as
-`Δ[0]`, is terminal (`SSet.isTerminalVertex_of_isTerminal`). Trivial fibrations preserve and
-reflect terminal vertices (`SSet.isTerminalVertex_iff_of_rlp_monomorphisms`).
+In dimension one the condition provides an edge from every vertex to $`x`
+({forward}`SSet.IsTerminalVertex.nonempty_edge`), and in dimension two a $`2`-simplex filling every
+triangle ending at $`x` ({forward}`SSet.IsTerminalVertex.nonempty_compStruct`), so that any two
+edges to $`x` with the same source are homotopic. Consequently every edge between terminal vertices
+is invertible ({forward}`SSet.IsTerminalVertex.nonempty_invStruct`), and terminal vertices are
+unique up to equivalence. A terminal vertex is a terminal object of the homotopy category
+({forward}`SSet.IsTerminalVertex.isTerminalMk`). For a strict Segal simplicial set only the
+conditions in dimensions one and two matter ({forward}`SSet.isTerminalVertex_iff_of_isStrictSegal`).
+In particular, a vertex of the nerve of a category is terminal exactly when it is a terminal object
+of the category ({forward}`CategoryTheory.nerve.isTerminalVertex_iff`), and the last vertex of
+$`\Delta[n]` is terminal ({forward}`SSet.stdSimplex.isTerminalVertex_last`). Every vertex of a
+terminal simplicial set, such as $`\Delta[0]`, is terminal
+({forward}`SSet.isTerminalVertex_of_isTerminal`). Trivial fibrations preserve and reflect terminal
+vertices ({forward}`SSet.isTerminalVertex_iff_of_rlp_monomorphisms`).
 
 ## References
 
-* A. Joyal, *Quasi-categories and Kan complexes*, J. Pure Appl. Algebra 175 (2002), §4.
-* J. Lurie, *Higher Topos Theory*, §1.2.12 (final objects), Proposition 1.2.12.4.
+* A. Joyal, _Quasi-categories and Kan complexes_, J. Pure Appl. Algebra 175 (2002), §4.
+* J. Lurie, _Higher Topos Theory_, §1.2.12 (final objects), Proposition 1.2.12.4.
 -/
 
 public section
@@ -54,9 +59,10 @@ namespace SSet
 
 variable {X Y : SSet.{u}}
 
-/-- A vertex `x` of a simplicial set `X` is *terminal* if, for every `n ≥ 1`, every map
-`σ₀ : ∂Δ[n] ⟶ X` whose last vertex is `x` extends to `Δ[n]`. The last vertex of
-`σ₀ : ∂Δ[n + 1] ⟶ X` is the last vertex of its face `0`, the face opposite to the vertex `0`. -/
+/-- A vertex {lean}`x` of a simplicial set {lean}`X` is _terminal_ if, for every $`n \ge 1`, every
+map $`\sigma_0 : \partial\Delta[n] \longrightarrow X` whose last vertex is {lean}`x` extends to
+$`\Delta[n]`. The last vertex of $`\sigma_0 : \partial\Delta[n + 1] \longrightarrow X` is the last
+vertex of its face $`0`, the face opposite to the vertex $`0`. -/
 def IsTerminalVertex (x : X _⦋0⦌) : Prop :=
   ∀ ⦃n : ℕ⦄ (σ₀ : (∂Δ[n + 1] : SSet) ⟶ X),
     X.map (SimplexCategory.const ⦋0⦌ ⦋n⦌ (Fin.last n)).op (yonedaEquiv (boundary.ι 0 ≫ σ₀)) = x →
@@ -96,7 +102,7 @@ lemma nonempty_edge (hx : X.IsTerminalVertex x) (y : X _⦋0⦌) : Nonempty (X.E
     rw [← (boundary.eq_ι_comp_iff _ _).1 hσ, hf.ι_desc, Equiv.apply_symm_apply]
   exact ⟨Edge.mk (yonedaEquiv σ) (h 1) (h 0)⟩
 
-/-- Every triangle whose last vertex is terminal is filled by a `2`-simplex. In particular, any
+/-- Every triangle whose last vertex is terminal is filled by a $`2`-simplex. In particular, any
 two edges from a vertex to a terminal vertex are homotopic. -/
 lemma nonempty_compStruct (hx : X.IsTerminalVertex x) {x₀ x₁ : X _⦋0⦌} (e₀₁ : X.Edge x₀ x₁)
     (e₁₂ : X.Edge x₁ x) (e₀₂ : X.Edge x₀ x) : Nonempty (Edge.CompStruct e₀₁ e₁₂ e₀₂) := by
@@ -173,7 +179,7 @@ private lemma hasLift_iff_extension_unionJoin {x : X _⦋0⦌} (n : ℕ)
         ← join.inl_map (𝟙 _) (boundary.{u} 0).ι, Category.assoc, ← Subcomplex.unionJoin.ι₂_ι,
         Category.assoc, hf, hg₂]
 
-/-- The last vertex of the boundary join with `Δ[0]` is its cone point. -/
+/-- The last vertex of the boundary join with $`\Delta[0]` is its cone point. -/
 private lemma const_last_comp_boundary_ι_comp_unionJoinIso_inv (n : ℕ) :
     stdSimplex.map (SimplexCategory.const ⦋0⦌ ⦋n⦌ (Fin.last n)) ≫ boundary.ι 0 ≫
       (Subcomplex.isoOfPreimageEq (join.stdSimplexIso.{u} n 0)
@@ -183,8 +189,10 @@ private lemma const_last_comp_boundary_ι_comp_unionJoinIso_inv (n : ℕ) :
     CategoryTheory.Functor.map_id, Category.id_comp] using
     join.const_last_comp_boundary_ι_comp_isoOfPreimageEq_inv.{u} n 0
 
-/-- If `x` is terminal, the projection `X_{/x} ⟶ X` lifts against `∂Δ[n] ⟶ Δ[n]`: a lifting
-problem glues, on `(∂Δ[n] ⋆ Δ[0]) ∪ (Δ[n] ⋆ ∂Δ[0]) ≅ ∂Δ[n + 1]`, to a map with last vertex `x`. -/
+/-- If {lean}`x` is terminal, the projection $`X_{/x} \longrightarrow X` lifts against
+$`\partial\Delta[n] \longrightarrow \Delta[n]`: a lifting problem glues, on
+$`(\partial\Delta[n] \star \Delta[0]) \cup (\Delta[n] \star \partial\Delta[0]) \cong \partial\Delta[n + 1]`,
+to a map with last vertex {lean}`x`. -/
 private lemma hasLiftingProperty_π_of_isTerminalVertex {x : X _⦋0⦌} (hx : X.IsTerminalVertex x)
     (n : ℕ) : HasLiftingProperty ∂Δ[n].ι (slice.π (yonedaEquiv.symm x)) := by
   -- The boundary-gluing argument follows `SSet.IsTerminalVertex.rlp_monomorphisms_comma_const`.
@@ -218,9 +226,10 @@ private lemma hasLiftingProperty_π_of_isTerminalVertex {x : X _⦋0⦌} (hx : X
   exact (hasLift_iff_extension_unionJoin n g a b hg₁
     (by rw [hg₂, IsIso.hom_inv_id_assoc]) sq).2 ⟨e.hom ≫ σ, hσU⟩
 
-/-- If the projection `X_{/x} ⟶ X` lifts against all boundary inclusions, then `x` is terminal: a
-map `∂Δ[n + 1] ≅ (∂Δ[n] ⋆ Δ[0]) ∪ (Δ[n] ⋆ ∂Δ[0]) ⟶ X` with last vertex `x` is a lifting problem
-against the projection. -/
+/-- If the projection $`X_{/x} \longrightarrow X` lifts against all boundary inclusions, then
+{lean}`x` is terminal: a map
+$`\partial\Delta[n + 1] \cong (\partial\Delta[n] \star \Delta[0]) \cup (\Delta[n] \star \partial\Delta[0]) \longrightarrow X`
+with last vertex {lean}`x` is a lifting problem against the projection. -/
 private lemma isTerminalVertex_of_hasLiftingProperty_π {x : X _⦋0⦌}
     (h : ∀ n : ℕ, HasLiftingProperty ∂Δ[n].ι (slice.π (yonedaEquiv.symm x))) :
     X.IsTerminalVertex x := by
@@ -250,11 +259,13 @@ private lemma isTerminalVertex_of_hasLiftingProperty_π {x : X _⦋0⦌}
   rw [← cancel_epi i.hom, Subcomplex.isoOfPreimageEq_hom_ι_assoc e key,
     Iso.hom_inv_id_assoc, hf]
 
-/-- **A vertex `x` is terminal exactly when the projection `X_{/x} ⟶ X` from the slice over `x` is
-a trivial fibration**: it has the right lifting property with respect to all monomorphisms. Under
-`Δ[n] ⋆ Δ[0] ≅ Δ[n + 1]`, the boundary `∂Δ[n + 1]` is the union of `∂Δ[n] ⋆ Δ[0]` and
-`Δ[n] ≅ Δ[n] ⋆ ∂Δ[0]`, so that a map `∂Δ[n + 1] ⟶ X` with last vertex `x` is a lifting problem of
-`∂Δ[n] ⟶ Δ[n]` against the projection. -/
+/-- *A vertex {lean}`x` is terminal exactly when the projection $`X_{/x} \longrightarrow X` from the
+slice over {lean}`x` is a trivial fibration*: it has the right lifting property with respect to all
+monomorphisms. Under $`\Delta[n] \star \Delta[0] \cong \Delta[n + 1]`, the boundary
+$`\partial\Delta[n + 1]` is the union of $`\partial\Delta[n] \star \Delta[0]` and
+$`\Delta[n] \cong \Delta[n] \star \partial\Delta[0]`, so that a map
+$`\partial\Delta[n + 1] \longrightarrow X` with last vertex {lean}`x` is a lifting problem of
+$`\partial\Delta[n] \longrightarrow \Delta[n]` against the projection. -/
 theorem isTerminalVertex_iff_rlp_monomorphisms_π (x : X _⦋0⦌) :
     X.IsTerminalVertex x ↔
       (MorphismProperty.monomorphisms SSet.{u}).rlp (slice.π (yonedaEquiv.symm x)) := by
@@ -263,7 +274,7 @@ theorem isTerminalVertex_iff_rlp_monomorphisms_π (x : X _⦋0⦌) :
     fun h ↦ isTerminalVertex_of_hasLiftingProperty_π fun n ↦
       h _ (modelCategoryQuillen.boundary_ι_mem_I n)⟩
 
-/-- **Trivial fibrations preserve and reflect terminal vertices.** -/
+/-- *Trivial fibrations preserve and reflect terminal vertices.* -/
 theorem isTerminalVertex_iff_of_rlp_monomorphisms {p : X ⟶ Y}
     (hp : (MorphismProperty.monomorphisms SSet.{u}).rlp p) (x : X _⦋0⦌) :
     Y.IsTerminalVertex (p.app _ x) ↔ X.IsTerminalVertex x := by
@@ -285,13 +296,13 @@ theorem isTerminalVertex_iff_of_rlp_monomorphisms {p : X ⟶ Y}
       rw [yonedaEquiv_naturality, ← Category.assoc, sq.fac_left, Equiv.apply_symm_apply])
     exact ⟨τ ≫ p, by rw [← Category.assoc, ← hτ, sq.fac_right]⟩
 
-/-- Every vertex of a terminal simplicial set, such as `Δ[0]`, is terminal. -/
+/-- Every vertex of a terminal simplicial set, such as $`\Delta[0]`, is terminal. -/
 lemma isTerminalVertex_of_isTerminal (hX : IsTerminal X) (x : X _⦋0⦌) : X.IsTerminalVertex x :=
   fun _ _ _ ↦ ⟨hX.from _, hX.hom_ext _ _⟩
 
-/-- In a strict Segal simplicial set, such as the nerve of a category, a vertex `x` is terminal
-exactly when every vertex has an edge to `x` and every triangle ending at `x` is filled: maps
-from the boundaries of higher simplices always extend. -/
+/-- In a strict Segal simplicial set, such as the nerve of a category, a vertex {lean}`x` is
+terminal exactly when every vertex has an edge to {lean}`x` and every triangle ending at {lean}`x`
+is filled: maps from the boundaries of higher simplices always extend. -/
 theorem isTerminalVertex_iff_of_isStrictSegal [X.IsStrictSegal] (x : X _⦋0⦌) :
     X.IsTerminalVertex x ↔ (∀ y, Nonempty (X.Edge y x)) ∧
       ∀ ⦃x₀ x₁ : X _⦋0⦌⦄ (e₀₁ : X.Edge x₀ x₁) (e₁₂ : X.Edge x₁ x) (e₀₂ : X.Edge x₀ x),
@@ -417,7 +428,7 @@ end CategoryTheory.nerve
 
 namespace SSet.stdSimplex
 
-/-- The last vertex of the standard simplex `Δ[n]` is terminal. -/
+/-- The last vertex of the standard simplex $`\Delta[n]` is terminal. -/
 theorem isTerminalVertex_last (n : ℕ) :
     (Δ[n] : SSet.{u}).IsTerminalVertex (obj₀Equiv.symm (Fin.last n)) := by
   rw [← isTerminalVertex_iff_of_iso (isoNerve n)]

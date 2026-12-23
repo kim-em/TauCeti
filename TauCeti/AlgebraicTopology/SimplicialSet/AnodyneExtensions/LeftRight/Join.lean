@@ -8,15 +8,19 @@ module
 public import TauCeti.AlgebraicTopology.SimplicialSet.AnodyneExtensions.LeftRight.Slice
 public import TauCeti.AlgebraicTopology.SimplicialSet.Join.IteratedSlice
 import TauCeti.AlgebraicTopology.SimplicialSet.Factorization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # One-sided anodyne pushout-joins
 
-The pushout-join of a monomorphism and a Kan-anodyne extension is right anodyne;
-with the Kan-anodyne extension in the first variable it is left anodyne. The statements
-`SSet.join.rightAnodyneExtensions_of_isPushout` and
-`SSet.join.leftAnodyneExtensions_of_isPushout` apply to any chosen pushout, and
-`SSet.join.rightAnodyneExtensions_unionJoin_ι` and its left counterpart apply to subcomplexes.
+The pushout-join of a monomorphism and a Kan-anodyne extension is right anodyne; with the
+Kan-anodyne extension in the first variable it is left anodyne. The statements
+{forward}`SSet.join.rightAnodyneExtensions_of_isPushout` and
+{forward}`SSet.join.leftAnodyneExtensions_of_isPushout` apply to any chosen pushout, and
+{forward}`SSet.join.rightAnodyneExtensions_unionJoin_ι` and its left counterpart apply to
+subcomplexes.
 
 The generating pushout-joins are horns: a boundary joined with a horn has missing face
 strictly after the first vertex, and a horn joined with a boundary has missing face strictly
@@ -25,37 +29,41 @@ from boundaries to all monomorphisms and from horns to Kan-anodyne extensions. E
 the relative coslice of a right fibration along a monomorphism is a Kan fibration, as is the
 relative slice of a left fibration.
 
-If the inclusion of a vertex of `K` is Kan-anodyne, then `A ⋆ K ⟶ B ⋆ K` is right anodyne for
-every monomorphism `A ⟶ B` (`SSet.join.rightAnodyneExtensions_map_id`): it is a pushout of
-`A ⋆ Δ[0] ⟶ B ⋆ Δ[0]`, followed by a pushout-join. The join of a simplicial set having such a
-vertex with a monomorphism is left anodyne (`SSet.join.leftAnodyneExtensions_map_id`).
-For `K = Δ[0]` and a boundary inclusion, the first is the horn inclusion
-`Λ[n + 1, n + 1] ⟶ Δ[n + 1]` opposite to the last vertex.
+If the inclusion of a vertex of $`K` is Kan-anodyne, then $`A \star K \longrightarrow B \star K` is
+right anodyne for every monomorphism $`A \longrightarrow B`
+({forward}`SSet.join.rightAnodyneExtensions_map_id`): it is a pushout of
+$`A \star \Delta[0] \longrightarrow B \star \Delta[0]`, followed by a pushout-join. The join of a
+simplicial set having such a vertex with a monomorphism is left anodyne
+({forward}`SSet.join.leftAnodyneExtensions_map_id`). For $`K = \Delta[0]` and a boundary inclusion,
+the first is the horn inclusion $`\Lambda[n + 1, n + 1] \longrightarrow \Delta[n + 1]` opposite to
+the last vertex.
 
-This is the Kan-anodyne-input case of Joyal's pushout-join lemma, used to compare cocones
-when the indexing simplicial set is assembled by pushouts. The lifting argument follows the
-boundary reduction in Mathlib’s `SSet.fibration_pullbackObjObjπ`, by Jack McKoen and Joël Riou,
-with slices and coslices replacing the internal hom.
+This is the Kan-anodyne-input case of Joyal's pushout-join lemma, used to compare cocones when the
+indexing simplicial set is assembled by pushouts. The lifting argument follows the boundary
+reduction in Mathlib’s {name}`SSet.fibration_pullbackObjObjπ`, by Jack McKoen and Joël Riou, with
+slices and coslices replacing the internal hom.
 
-Consequently, for a left fibration `p` and an anodyne extension `j`, the relative coslice map of
-`p` along `j` is a trivial fibration (`SSet.coslice.rlp_restrictionMap_of_anodyneExtensions`).
-Through the iterated coslices of `SSet.coslice.iteratedIso`, cocones under a map `c : K ⋆ L ⟶ Y`
-whose restriction to `K` has a trivial fibration of cocones are, up to a trivial fibration, pairs
-of cocones under the two restrictions with a common cone point
-(`SSet.coslice.rlp_lift_map_inl_map_inr`, HTT §4.2.3).
+Consequently, for a left fibration $`p` and an anodyne extension $`j`, the relative coslice map of
+$`p` along $`j` is a trivial fibration
+({forward}`SSet.coslice.rlp_restrictionMap_of_anodyneExtensions`). Through the iterated coslices of
+{name}`SSet.coslice.iteratedIso`, cocones under a map $`c : K \star L \longrightarrow Y` whose
+restriction to $`K` has a trivial fibration of cocones are, up to a trivial fibration, pairs of
+cocones under the two restrictions with a common cone point
+({forward}`SSet.coslice.rlp_lift_map_inl_map_inr`, HTT §4.2.3).
 
-For a right fibration `p : X ⟶ S` and a diagram `σ : K ⟶ X`, the map of slices
-`X_{/σ} ⟶ S_{/σ ≫ p}` is a right fibration (`SSet.slice.rightFibration_map_id`). Through the
-universal property of the slice, the join `i ⋆ K` of a right anodyne extension `i` with any
-simplicial set `K` is therefore right anodyne
-(`SSet.join.rightAnodyneExtensions_map_id_of_rightAnodyneExtensions`). The inclusion of the last
-vertex `Δ[0] ⟶ A ⋆ Δ[0]` is right anodyne too (`SSet.join.rightAnodyneExtensions_inr`), and so is
-the inclusion of the last vertex of a standard simplex (`SSet.rightAnodyneExtensions_last`). The
-dual statements concern coslices, left anodyne extensions and the first vertex.
+For a right fibration $`p : X \longrightarrow S` and a diagram $`\sigma : K \longrightarrow X`, the
+map of slices $`X_{/\sigma} \longrightarrow S_{/\sigma \gg p}` is a right fibration
+({forward}`SSet.slice.rightFibration_map_id`). Through the universal property of the slice, the join
+$`i \star K` of a right anodyne extension $`i` with any simplicial set $`K` is therefore right
+anodyne ({forward}`SSet.join.rightAnodyneExtensions_map_id_of_rightAnodyneExtensions`). The
+inclusion of the last vertex $`\Delta[0] \longrightarrow A \star \Delta[0]` is right anodyne too
+({forward}`SSet.join.rightAnodyneExtensions_inr`), and so is the inclusion of the last vertex of a
+standard simplex ({forward}`SSet.rightAnodyneExtensions_last`). The dual statements concern
+coslices, left anodyne extensions and the first vertex.
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, §2.1.2, §2.1.3, and §4.2.3, Lemmas 4.2.3.5 and 4.2.3.6 and
+* J. Lurie, _Higher Topos Theory_, §2.1.2, §2.1.3, and §4.2.3, Lemmas 4.2.3.5 and 4.2.3.6 and
   their duals.
 -/
 
@@ -131,7 +139,7 @@ variable {j : A ⟶ B} {i : L ⟶ K} {f : join A K ⟶ P} {g : join B L ⟶ P}
   {u : P ⟶ join B K}
 
 /-- The pushout-join of a monomorphism with a Kan-anodyne extension is right anodyne,
-for any chosen pushout of `A ⋆ K ← A ⋆ L → B ⋆ L`. -/
+for any chosen pushout of $`A \star K \longleftarrow A \star L \longrightarrow B \star L`. -/
 lemma rightAnodyneExtensions_of_isPushout [Mono j] (hi : anodyneExtensions i)
     (h : IsPushout (map (𝟙 A) i) (map j (𝟙 L)) f g)
     (hf : f ≫ u = map j (𝟙 K)) (hg : g ≫ u = map (𝟙 B) i) :
@@ -144,7 +152,7 @@ lemma rightAnodyneExtensions_of_isPushout [Mono j] (hi : anodyneExtensions i)
   exact hi _ (mem_fibrations (coslice.restrictionMap j p τ))
 
 /-- The pushout-join of a Kan-anodyne extension with a monomorphism is left anodyne,
-for any chosen pushout of `A ⋆ K ← A ⋆ L → B ⋆ L`. -/
+for any chosen pushout of $`A \star K \longleftarrow A \star L \longrightarrow B \star L`. -/
 lemma leftAnodyneExtensions_of_isPushout (hj : anodyneExtensions j) [Mono i]
     (h : IsPushout (map (𝟙 A) i) (map j (𝟙 L)) f g)
     (hf : f ≫ u = map j (𝟙 K)) (hg : g ≫ u = map (𝟙 B) i) :
@@ -172,7 +180,7 @@ lemma leftAnodyneExtensions_unionJoin_ι (A₀ : A.Subcomplex) (B₀ : B.Subcomp
 
 /-! ### Joins with a simplicial set having an anodyne vertex -/
 
-/-- The join `j ⋆ Δ[0]` of a monomorphism with a point is right anodyne. -/
+/-- The join {lean}`map j (𝟙 Δ[0])` of a monomorphism with a point is right anodyne. -/
 lemma rightAnodyneExtensions_map_id_stdSimplex_zero (j : A ⟶ B) [Mono j] :
     rightAnodyneExtensions (map j (𝟙 Δ[0])) := by
   rw [rightAnodyneExtensions_eq_llp]
@@ -181,7 +189,7 @@ lemma rightAnodyneExtensions_map_id_stdSimplex_zero (j : A ⟶ B) [Mono j] :
   exact (slice.forall_hasLiftingProperty_map_id_iff j p).1 fun x ↦
     slice.rlp_map_of_rightFibration p x _ j (monomorphisms.infer_property j)
 
-/-- The join `Δ[0] ⋆ i` of a point with a monomorphism is left anodyne. -/
+/-- The join {lean}`map (𝟙 Δ[0]) i` of a point with a monomorphism is left anodyne. -/
 lemma leftAnodyneExtensions_map_id_stdSimplex_zero (i : L ⟶ K) [Mono i] :
     leftAnodyneExtensions (map (𝟙 Δ[0]) i) := by
   rw [leftAnodyneExtensions_eq_llp]
@@ -190,7 +198,8 @@ lemma leftAnodyneExtensions_map_id_stdSimplex_zero (i : L ⟶ K) [Mono i] :
   exact (coslice.forall_hasLiftingProperty_map_id_iff i p).1 fun x ↦
     coslice.rlp_map_of_leftFibration p x _ i (monomorphisms.infer_property i)
 
-/-- For a Kan-anodyne extension `i : L ⟶ K`, if `j ⋆ L` is right anodyne, then so is `j ⋆ K`. -/
+/-- For a Kan-anodyne extension $`i : L \longrightarrow K`, if {lean}`map j (𝟙 L)` is right anodyne,
+then so is {lean}`map j (𝟙 K)`. -/
 lemma rightAnodyneExtensions_map_id_of_anodyneExtensions (hi : anodyneExtensions i)
     (h : rightAnodyneExtensions (map j (𝟙 L))) : rightAnodyneExtensions (map j (𝟙 K)) := by
   -- `j` is a monomorphism, being the restriction of the monomorphism `j ⋆ L`.
@@ -206,7 +215,8 @@ lemma rightAnodyneExtensions_map_id_of_anodyneExtensions (hi : anodyneExtensions
   exact rightAnodyneExtensions.comp_mem _ _ (rightAnodyneExtensions.of_isPushout hpush h)
     (rightAnodyneExtensions_of_isPushout hi hpush (hpush.inl_desc _ _ hw) (hpush.inr_desc _ _ hw))
 
-/-- For a Kan-anodyne extension `j : A ⟶ B`, if `A ⋆ i` is left anodyne, then so is `B ⋆ i`. -/
+/-- For a Kan-anodyne extension $`j : A \longrightarrow B`, if {lean}`map (𝟙 A) i` is left anodyne,
+then so is {lean}`map (𝟙 B) i`. -/
 lemma leftAnodyneExtensions_map_id_of_anodyneExtensions (hj : anodyneExtensions j)
     (h : leftAnodyneExtensions (map (𝟙 A) i)) : leftAnodyneExtensions (map (𝟙 B) i) := by
   -- `i` is a monomorphism, being the restriction of the monomorphism `A ⋆ i`.
@@ -222,17 +232,19 @@ lemma leftAnodyneExtensions_map_id_of_anodyneExtensions (hj : anodyneExtensions 
   exact leftAnodyneExtensions.comp_mem _ _ (leftAnodyneExtensions.of_isPushout hpush.flip h)
     (leftAnodyneExtensions_of_isPushout hj hpush (hpush.inl_desc _ _ hw) (hpush.inr_desc _ _ hw))
 
-/-- **The join of a monomorphism with a simplicial set having an anodyne vertex is right
-anodyne**: if the inclusion of a vertex `x` of `K` is a Kan-anodyne extension, then
-`A ⋆ K ⟶ B ⋆ K` is right anodyne for every monomorphism `j : A ⟶ B`. -/
+/-- *The join of a monomorphism with a simplicial set having an anodyne vertex is right anodyne*: if
+the inclusion of a vertex {lean}`x` of {lean}`K` is a Kan-anodyne extension, then
+$`A \star K \longrightarrow B \star K` is right anodyne for every monomorphism
+$`j : A \longrightarrow B`. -/
 theorem rightAnodyneExtensions_map_id (j : A ⟶ B) [Mono j] {x : Δ[0] ⟶ K}
     (hx : anodyneExtensions x) : rightAnodyneExtensions (map j (𝟙 K)) :=
   rightAnodyneExtensions_map_id_of_anodyneExtensions hx
     (rightAnodyneExtensions_map_id_stdSimplex_zero j)
 
-/-- **The join of a simplicial set having an anodyne vertex with a monomorphism is left
-anodyne**: if the inclusion of a vertex `x` of `A` is a Kan-anodyne extension, then
-`A ⋆ L ⟶ A ⋆ K` is left anodyne for every monomorphism `i : L ⟶ K`. -/
+/-- *The join of a simplicial set having an anodyne vertex with a monomorphism is left anodyne*: if
+the inclusion of a vertex {lean}`x` of {lean}`A` is a Kan-anodyne extension, then
+$`A \star L \longrightarrow A \star K` is left anodyne for every monomorphism
+$`i : L \longrightarrow K`. -/
 theorem leftAnodyneExtensions_map_id (i : L ⟶ K) [Mono i] {x : Δ[0] ⟶ A}
     (hx : anodyneExtensions x) : leftAnodyneExtensions (map (𝟙 A) i) :=
   leftAnodyneExtensions_map_id_of_anodyneExtensions hx
@@ -262,9 +274,10 @@ namespace coslice
 
 variable {Y : SSet.{u}}
 
-/-- For a left fibration `p : X ⟶ S`, an anodyne extension `j : A ⟶ B` and a diagram
-`τ : B ⟶ X`, the relative coslice map `X_{τ/} ⟶ X_{j ≫ τ/} ×_{S_{j ≫ τ ≫ p/}} S_{τ ≫ p/}` is a
-trivial fibration: the pushout-join of `j` with a monomorphism is left anodyne. -/
+/-- For a left fibration $`p : X \longrightarrow S`, an anodyne extension $`j : A \longrightarrow B`
+and a diagram $`\tau : B \longrightarrow X`, the relative coslice map
+$`X_{\tau/} \longrightarrow X_{j \gg \tau/} \times_{S_{j \gg \tau \gg p/}} S_{\tau \gg p/}` is a
+trivial fibration: the pushout-join of {lean}`j` with a monomorphism is left anodyne. -/
 lemma rlp_restrictionMap_of_anodyneExtensions {j : A ⟶ B} (hj : anodyneExtensions j)
     (p : X ⟶ S) [LeftFibration p] (τ : B ⟶ X) :
     (monomorphisms SSet.{u}).rlp (restrictionMap j p τ) := by
@@ -277,10 +290,11 @@ lemma rlp_restrictionMap_of_anodyneExtensions {j : A ⟶ B} (hj : anodyneExtensi
     ((join.leftAnodyneExtensions_of_isPushout hj (IsPushout.of_hasPushout _ _)
       (pushout.inl_desc _ _ hw) (pushout.inr_desc _ _ hw)).hasLiftingProperty p) τ
 
-/-- **Join lifting** (HTT, §4.2.3). Let `p : K ⟶ Y` be a diagram whose cocones form a trivial
-fibration over `Y`, such as an initial vertex, and let `c : K ⋆ L ⟶ Y` restrict to `p` on `K` and to
-`y` on `L`. Then restricting cocones under `c` to pairs of cocones under `p` and under `y` with the
-same cone point is a trivial fibration. -/
+/-- *Join lifting* (HTT, §4.2.3). Let $`p : K \longrightarrow Y` be a diagram whose cocones form a
+trivial fibration over {lean}`Y`, such as an initial vertex, and let
+$`c : K \star L \longrightarrow Y` restrict to {lean}`p` on {lean}`K` and to {lean}`y` on {lean}`L`.
+Then restricting cocones under {lean}`c` to pairs of cocones under {lean}`p` and under {lean}`y`
+with the same cone point is a trivial fibration. -/
 lemma rlp_lift_map_inl_map_inr {p : K ⟶ Y} (hp : (monomorphisms SSet.{u}).rlp (π p))
     {y : L ⟶ Y} (c : K.join L ⟶ Y) (hl : join.inl K L ≫ c = p) (hr : join.inr K L ≫ c = y) :
     (monomorphisms SSet.{u}).rlp
@@ -302,8 +316,8 @@ end coslice
 
 namespace slice
 
-/-- For a right fibration `p : X ⟶ S` and a diagram `σ : K ⟶ X`, the map of slices
-`X_{/σ} ⟶ S_{/σ ≫ p}` is a right fibration. -/
+/-- For a right fibration $`p : X \longrightarrow S` and a diagram $`\sigma : K \longrightarrow X`,
+the map of slices $`X_{/\sigma} \longrightarrow S_{/\sigma \gg p}` is a right fibration. -/
 instance rightFibration_map_id (p : X ⟶ S) [RightFibration p] (σ : K ⟶ X) {τ : K ⟶ S}
     (h : 𝟙 K ≫ σ ≫ p = τ) : RightFibration (map (𝟙 K) p h) := by
   obtain rfl : σ ≫ p = τ := by simpa using h
@@ -325,8 +339,8 @@ end slice
 
 namespace coslice
 
-/-- For a left fibration `p : X ⟶ S` and a diagram `σ : K ⟶ X`, the map of coslices
-`X_{σ/} ⟶ S_{σ ≫ p/}` is a left fibration. -/
+/-- For a left fibration $`p : X \longrightarrow S` and a diagram $`\sigma : K \longrightarrow X`,
+the map of coslices $`X_{\sigma/} \longrightarrow S_{\sigma \gg p/}` is a left fibration. -/
 instance leftFibration_map_id (p : X ⟶ S) [LeftFibration p] (σ : K ⟶ X) {τ : K ⟶ S}
     (h : 𝟙 K ≫ σ ≫ p = τ) : LeftFibration (map (𝟙 K) p h) := by
   obtain rfl : σ ≫ p = τ := by simpa using h
@@ -347,7 +361,8 @@ end coslice
 
 namespace join
 
-/-- The join `i ⋆ K` of a right anodyne extension `i` with a simplicial set `K` is right anodyne.
+/-- The join $`i \star K` of a right anodyne extension {lean}`i` with a simplicial set {lean}`K` is
+right anodyne.
 -/
 lemma rightAnodyneExtensions_map_id_of_rightAnodyneExtensions {i : A ⟶ B}
     (hi : rightAnodyneExtensions i) (K : SSet.{u}) :
@@ -369,7 +384,8 @@ lemma rightAnodyneExtensions_map_id_of_rightAnodyneExtensions {i : A ⟶ B}
   · have := congrArg (fun F ↦ (slice.homEquiv F).val) sq'.fac_right
     rwa [slice.homEquiv_comp_map_coe, Equiv.apply_symm_apply, map_id, Category.id_comp] at this
 
-/-- The join `K ⋆ i` of a left anodyne extension `i` with a simplicial set `K` is left anodyne. -/
+/-- The join {lean}`map (𝟙 K) i` of a left anodyne extension {lean}`i` with a simplicial set
+{lean}`K` is left anodyne. -/
 lemma leftAnodyneExtensions_map_id_of_leftAnodyneExtensions {i : A ⟶ B}
     (hi : leftAnodyneExtensions i) (K : SSet.{u}) :
     leftAnodyneExtensions (map (𝟙 K) i) := by
@@ -389,7 +405,7 @@ lemma leftAnodyneExtensions_map_id_of_leftAnodyneExtensions {i : A ⟶ B}
   · have := congrArg (fun F ↦ (coslice.homEquiv F).val) sq'.fac_right
     rwa [coslice.homEquiv_comp_map_coe, Equiv.apply_symm_apply, map_id, Category.id_comp] at this
 
-/-- The inclusion of the last vertex into a cocone `A ⋆ Δ[0]` is right anodyne. -/
+/-- The inclusion of the last vertex into a cocone {lean}`join A Δ[0]` is right anodyne. -/
 lemma rightAnodyneExtensions_inr (A : SSet.{u}) : rightAnodyneExtensions (inr A Δ[0]) := by
   -- `Δ[0] ≅ ∅ ⋆ Δ[0]`, followed by the join of `∅ ⟶ A` with `Δ[0]`.
   have := isIso_inr (L := Δ[0]) (Subcomplex.not_nonempty_bot (X := A))
@@ -397,7 +413,7 @@ lemma rightAnodyneExtensions_inr (A : SSet.{u}) : rightAnodyneExtensions (inr A 
   rw [cancel_left_of_respectsIso rightAnodyneExtensions.{u}]
   exact rightAnodyneExtensions_map_id_stdSimplex_zero _
 
-/-- The inclusion of the first vertex into a cone `Δ[0] ⋆ A` is left anodyne. -/
+/-- The inclusion of the first vertex into a cone {lean}`join Δ[0] A` is left anodyne. -/
 lemma leftAnodyneExtensions_inl (A : SSet.{u}) : leftAnodyneExtensions (inl Δ[0] A) := by
   -- `Δ[0] ≅ Δ[0] ⋆ ∅`, followed by the join of `Δ[0]` with `∅ ⟶ A`.
   have := isIso_inl (K := Δ[0]) (Subcomplex.not_nonempty_bot (X := A))
@@ -407,7 +423,7 @@ lemma leftAnodyneExtensions_inl (A : SSet.{u}) : leftAnodyneExtensions (inl Δ[0
 
 end join
 
-/-- The inclusion of the last vertex of `Δ[n + 1]` is right anodyne. -/
+/-- The inclusion of the last vertex of $`\Delta[n + 1]` is right anodyne. -/
 lemma rightAnodyneExtensions_last (n : ℕ) : rightAnodyneExtensions.{u}
     (stdSimplex.map (SimplexCategory.const ⦋0⦌ ⦋n + 1⦌ (Fin.last _))) := by
   have e : join.inr Δ[n] Δ[0] ≫ (join.stdSimplexIso n 0).hom =
@@ -421,7 +437,7 @@ lemma rightAnodyneExtensions_last (n : ℕ) : rightAnodyneExtensions.{u}
   rw [← e, cancel_right_of_respectsIso rightAnodyneExtensions.{u}]
   exact join.rightAnodyneExtensions_inr _
 
-/-- The inclusion of the first vertex of `Δ[n + 1]` is left anodyne. -/
+/-- The inclusion of the first vertex of $`\Delta[n + 1]` is left anodyne. -/
 lemma leftAnodyneExtensions_zero (n : ℕ) : leftAnodyneExtensions.{u}
     (stdSimplex.map (SimplexCategory.const ⦋0⦌ ⦋n + 1⦌ 0)) := by
   rw [← join.inl_comp_coneIso_hom, cancel_right_of_respectsIso leftAnodyneExtensions.{u}]

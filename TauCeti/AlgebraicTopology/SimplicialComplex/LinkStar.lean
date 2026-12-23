@@ -10,72 +10,95 @@ public import Mathlib.Data.Finset.Powerset
 public import Mathlib.Data.Set.Card
 import Mathlib.Basic.Finite.Prod
 public import TauCeti.AlgebraicTopology.SimplicialComplex.IsCone
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The closed star, link, and deletion of a simplex
 
-For an abstract simplicial complex `K` and a simplex `σ`, this file builds the three local
-subcomplexes that organise `K` around `σ`:
+For an abstract simplicial complex $`K` and a simplex $`\sigma`, this file builds the three local
+subcomplexes that organise $`K` around $`\sigma`:
 
-* the **closed star** `closedStar K σ`, the faces `ρ` whose union with `σ` is still a face of `K`
-  (equivalently, the smallest subcomplex containing every face of `K` that contains `σ`);
-* the **link** `link K σ`, the part of the closed star disjoint from `σ`;
-* the **deletion** `deletion K σ` (the *anti-star*), the faces of `K` that do not contain `σ`.
+* the *closed star* $`\operatorname{closedStar}(K, \sigma)`, the faces $`\rho` whose union with
+  $`\sigma` is still a face of $`K` (equivalently, the smallest subcomplex containing every face of
+  $`K` that contains $`\sigma`);
+* the *link* $`\operatorname{link}(K, \sigma)`, the part of the closed star disjoint from $`\sigma`;
+* the *deletion* {forward_lean (ns := PreAbstractSimplicialComplex)}`deletion K σ` (the
+  _anti-star_), the faces of $`K` that do not contain $`\sigma`.
 
-Of the three, the link is the load-bearing one downstream: a combinatorial `n`-manifold
-(`CombinatorialManifold.Basic`) is defined by the condition that the link of every vertex is a
-combinatorial `(n-1)`-sphere or `(n-1)`-ball, so `link` is the primitive that condition is phrased
-against. The definitions follow Rourke--Sanderson, *Introduction to Piecewise-Linear Topology*,
-Chapter 3, and they work for `PreAbstractSimplicialComplex` (the singleton-free version), since
-the link of a simplex need not contain every vertex even when `K` does.
+Of the three, the link is the load-bearing one downstream: a combinatorial $`n`-manifold
+({module -checked}`TauCeti.AlgebraicTopology.SimplicialComplex.CombinatorialManifold.Basic`) is
+defined by the condition that the link of every vertex is a combinatorial $`(n-1)`-sphere or
+$`(n-1)`-ball, so
+{forward (full := PreAbstractSimplicialComplex.link)}`link` is the primitive that condition is
+phrased against. The definitions follow Rourke--Sanderson, _Introduction to Piecewise-Linear
+Topology_, Chapter 3, and they work for {name}`PreAbstractSimplicialComplex` (the singleton-free
+version), since the link of a simplex need not contain every vertex even when $`K` does.
 
 ## Main definitions
 
-* `PreAbstractSimplicialComplex.closedStar K σ`: the closed star of `σ` in `K`.
-* `PreAbstractSimplicialComplex.link K σ`: the link of `σ` in `K`.
-* `PreAbstractSimplicialComplex.deletion K σ`: the deletion (anti-star) of `σ` in `K`.
+* {forward_lean}`PreAbstractSimplicialComplex.closedStar K σ`: the closed star of $`\sigma` in $`K`.
+* {forward_lean}`PreAbstractSimplicialComplex.link K σ`: the link of $`\sigma` in $`K`.
+* {forward_lean}`PreAbstractSimplicialComplex.deletion K σ`: the deletion (anti-star) of $`\sigma`
+  in $`K`.
 
 ## Main results
 
-* `PreAbstractSimplicialComplex.closedStar_le` / `link_le` / `deletion_le`: each is a
-  subcomplex of `K`, and `link_le_closedStar` places the link inside the closed star.
-* `PreAbstractSimplicialComplex.mem_closedStar` / `mem_link`: membership in the
-  closed star or link, phrased as membership in `K` plus the local condition.
-* `PreAbstractSimplicialComplex.mem_closedStar_nonempty` / `mem_link_nonempty`: the
+* {forward}`PreAbstractSimplicialComplex.closedStar_le` /
+  {forward (full := PreAbstractSimplicialComplex.link_le)}`link_le` /
+  {forward (full := PreAbstractSimplicialComplex.deletion_le)}`deletion_le`: each is a subcomplex of
+  $`K`, and {forward (full := PreAbstractSimplicialComplex.link_le_closedStar)}`link_le_closedStar`
+  places the link inside the closed star.
+* {forward}`PreAbstractSimplicialComplex.mem_closedStar` /
+  {forward (full := PreAbstractSimplicialComplex.mem_link)}`mem_link`: membership in the closed star
+  or link, phrased as membership in $`K` plus the local condition.
+* {forward}`PreAbstractSimplicialComplex.mem_closedStar_nonempty` /
+  {forward (full := PreAbstractSimplicialComplex.mem_link_nonempty)}`mem_link_nonempty`: the
   introduction-friendly membership forms using only nonemptiness and the defining local data.
-* `PreAbstractSimplicialComplex.erase_mem_link_singleton` / `link_link_singleton_erase`:
-  peeling off a vertex `v ∈ σ` reduces `link K σ` to the link of `σ.erase v` inside `link K {v}`.
-* `PreAbstractSimplicialComplex.closedStar_sup_deletion`: the closed star and the deletion
-  cover `K`, i.e. `closedStar K σ ⊔ deletion K σ = K`; at a vertex `w` they meet in the link,
-  `closedStar K {w} ⊓ deletion K {w} = link K {w}` (`closedStar_inf_deletion_singleton`).
-* `PreAbstractSimplicialComplex.map_link`: an injective relabeling carries links to links.
-* `PreAbstractSimplicialComplex.link_eq_bot_of_notMem`: a nonempty set that is not a face has
-  void link.
-* `PreAbstractSimplicialComplex.link_le_deletion_of_nonempty`: for a nonempty `σ`, the
-  link sits inside the deletion.
-* `PreAbstractSimplicialComplex.closedStar_empty` / `link_empty` / `deletion_empty`: the
-  values at the empty simplex (`K`, `K`, and `⊥`), pinning the conventions.
-* `AbstractSimplicialComplex.link_bot_singleton`: every vertex link of the bottom abstract
+* {forward}`PreAbstractSimplicialComplex.erase_mem_link_singleton` /
+  {forward (full := PreAbstractSimplicialComplex.link_link_singleton_erase)}`link_link_singleton_erase`:
+  peeling off a vertex $`v \in \sigma` reduces $`\operatorname{link}(K, \sigma)` to the link of
+  $`\sigma \setminus \{v\}` inside $`\operatorname{link}(K, \{v\})`.
+* {forward}`PreAbstractSimplicialComplex.closedStar_sup_deletion`: the closed star and the deletion
+  cover $`K`, i.e.
+  $`\operatorname{closedStar}(K, \sigma) \sqcup \operatorname{deletion}(K, \sigma) = K`; at a vertex
+  $`w` they meet in the link,
+  $`\operatorname{closedStar}(K, \{w\}) \sqcap \operatorname{deletion}(K, \{w\}) = \operatorname{link}(K, \{w\})`
+  ({forward (full := PreAbstractSimplicialComplex.closedStar_inf_deletion_singleton)}`closedStar_inf_deletion_singleton`).
+* {forward}`PreAbstractSimplicialComplex.map_link`: an injective relabeling carries links to links.
+* {forward}`PreAbstractSimplicialComplex.link_eq_bot_of_notMem`: a nonempty set that is not a face
+  has void link.
+* {forward}`PreAbstractSimplicialComplex.link_le_deletion_of_nonempty`: for a nonempty $`\sigma`,
+  the link sits inside the deletion.
+* {forward}`PreAbstractSimplicialComplex.closedStar_empty` /
+  {forward (full := PreAbstractSimplicialComplex.link_empty)}`link_empty` /
+  {forward (full := PreAbstractSimplicialComplex.deletion_empty)}`deletion_empty`: the values at the
+  empty simplex ($`K`, $`K`, and $`\bot`), pinning the conventions.
+* {forward}`AbstractSimplicialComplex.link_bot_singleton`: every vertex link of the bottom abstract
   complex is void.
-* `PreAbstractSimplicialComplex.isCone_closedStar` / `isCone_deletion`: the closed star of
-  a face is a cone with apex any vertex of that face, and deleting a face missing the apex of a
+* {forward}`PreAbstractSimplicialComplex.isCone_closedStar` /
+  {forward (full := PreAbstractSimplicialComplex.isCone_deletion)}`isCone_deletion`: the closed star
+  of a face is a cone with apex any vertex of that face, and deleting a face missing the apex of a
   cone leaves a cone with the same apex.
-* `PreAbstractSimplicialComplex.deletion_singleton_eq_of_forall_notMem`: deleting a vertex that
-  lies in no face changes nothing.
-* `PreAbstractSimplicialComplex.ncard_incident_deletion_lt`: deleting a face containing `v`
-  strictly shrinks the finite set of faces containing `v`.
-* `PreAbstractSimplicialComplex.insert_mem_deletion_of_notMem` and
-  `PreAbstractSimplicialComplex.deletion_deletion_singleton_of_mem`: deleting a face `σ` preserves
-  domination of `v` by a vertex `w ∉ σ`, and does not affect a later deletion of `v ∈ σ`.
-* `PreAbstractSimplicialComplex.link_deletion_insert`: deleting the face `insert v σ`, for
-  `v ∉ σ`, deletes `σ` from the link of `v`.
-* `PreAbstractSimplicialComplex.closedStar_inf_deletion_singleton`,
-  `PreAbstractSimplicialComplex.map_closedStar`, `PreAbstractSimplicialComplex.map_link`, and
-  `PreAbstractSimplicialComplex.map_deletion`: the boundary of a vertex star is the vertex link, and
-  injective relabelings commute with closed stars, links, and deletions.
-  For closed stars, it suffices to separate starred vertices from vertices used by `K`;
-  distinct vertices outside the starred set may have the same image.
-* monotonicity of all three constructions in `K`.
+* {forward}`PreAbstractSimplicialComplex.deletion_singleton_eq_of_forall_notMem`: deleting a vertex
+  that lies in no face changes nothing.
+* {forward}`PreAbstractSimplicialComplex.ncard_incident_deletion_lt`: deleting a face containing
+  $`v` strictly shrinks the finite set of faces containing $`v`.
+* {forward}`PreAbstractSimplicialComplex.insert_mem_deletion_of_notMem` and
+  {forward}`PreAbstractSimplicialComplex.deletion_deletion_singleton_of_mem`: deleting a face
+  $`\sigma` preserves domination of $`v` by a vertex $`w \notin \sigma`, and does not affect a later
+  deletion of $`v \in \sigma`.
+* {forward}`PreAbstractSimplicialComplex.link_deletion_insert`: deleting the face
+  $`\{v\} \cup \sigma`, for $`v \notin \sigma`, deletes $`\sigma` from the link of $`v`.
+* {forward}`PreAbstractSimplicialComplex.closedStar_inf_deletion_singleton`,
+  {forward}`PreAbstractSimplicialComplex.map_closedStar`,
+  {forward}`PreAbstractSimplicialComplex.map_link`, and
+  {forward}`PreAbstractSimplicialComplex.map_deletion`: the boundary of a vertex star is the vertex
+  link, and injective relabelings commute with closed stars, links, and deletions. For closed stars,
+  it suffices to separate starred vertices from vertices used by $`K`; distinct vertices outside the
+  starred set may have the same image.
+* monotonicity of all three constructions in $`K`.
 -/
 
 public section
@@ -86,9 +109,9 @@ namespace PreAbstractSimplicialComplex
 
 variable {ι : Type*} [DecidableEq ι] (K L : PreAbstractSimplicialComplex ι) (σ : Finset ι)
 
-/-- The **closed star** of a simplex `σ` in `K`: the faces `ρ` whose union with `σ` is a face of
-`K`. Equivalently, this is the subcomplex of `K` generated by faces whose union with `σ` remains
-in `K`. -/
+/-- The *closed star* of a simplex {lean}`σ` in {lean}`K`: the faces $`\rho` whose union with
+{lean}`σ` is a face of {lean}`K`. Equivalently, this is the subcomplex of {lean}`K` generated by
+faces whose union with {lean}`σ` remains in {lean}`K`. -/
 def closedStar : PreAbstractSimplicialComplex ι where
   faces := {ρ | ρ.Nonempty ∧ ρ ∪ σ ∈ K}
   isRelLowerSet_faces := by
@@ -97,10 +120,10 @@ def closedStar : PreAbstractSimplicialComplex ι where
     exact (K.isRelLowerSet_faces haK).2 (union_subset_union hba Subset.rfl)
       (hbne.mono subset_union_left)
 
-/-- The **link** of a simplex `σ` in `K`: the part of the closed star disjoint from `σ`, i.e. the
-faces `ρ` disjoint from `σ` with `ρ ∪ σ` a face of `K`. This is the primitive the combinatorial
-`n`-manifold condition is phrased against: the link of every vertex should be a combinatorial
-sphere or ball. -/
+/-- The *link* of a simplex {lean}`σ` in {lean}`K`: the part of the closed star disjoint from
+{lean}`σ`, i.e. the faces $`\rho` disjoint from {lean}`σ` with $`\rho \cup \sigma` a face of
+{lean}`K`. This is the primitive the combinatorial $`n`-manifold condition is phrased against: the
+link of every vertex should be a combinatorial sphere or ball. -/
 def link : PreAbstractSimplicialComplex ι where
   faces := {ρ | ρ.Nonempty ∧ Disjoint ρ σ ∧ ρ ∪ σ ∈ K}
   isRelLowerSet_faces := by
@@ -109,8 +132,9 @@ def link : PreAbstractSimplicialComplex ι where
     exact (K.isRelLowerSet_faces haK).2 (union_subset_union hba Subset.rfl)
       (hbne.mono subset_union_left)
 
-/-- The **deletion** (or *anti-star*) of a simplex `σ` in `K`: the faces of `K` that do not contain
-`σ` as a subset. Together with the closed star it covers `K` (`closedStar_sup_deletion`). -/
+/-- The *deletion* (or _anti-star_) of a simplex {lean}`σ` in {lean}`K`: the faces of {lean}`K` that
+do not contain {lean}`σ` as a subset. Together with the closed star it covers {lean}`K`
+({forward}`closedStar_sup_deletion`). -/
 def deletion : PreAbstractSimplicialComplex ι where
   faces := {ρ | ρ ∈ K ∧ ¬ σ ⊆ ρ}
   isRelLowerSet_faces := by
@@ -121,14 +145,14 @@ def deletion : PreAbstractSimplicialComplex ι where
 
 variable {K L σ}
 
-/-- A nonempty finset belongs to the closed star exactly when adjoining `σ` gives a face of
-`K`. This is the introduction-friendly form of closed-star membership. -/
+/-- A nonempty finset belongs to the closed star exactly when adjoining {lean}`σ` gives a face of
+{lean}`K`. This is the introduction-friendly form of closed-star membership. -/
 theorem mem_closedStar_nonempty {ρ : Finset ι} :
     ρ ∈ closedStar K σ ↔ ρ.Nonempty ∧ ρ ∪ σ ∈ K :=
   Iff.rfl
 
-/-- A nonempty finset belongs to the link exactly when it is disjoint from `σ` and adjoining
-`σ` gives a face of `K`. This is the introduction-friendly form of link membership. -/
+/-- A nonempty finset belongs to the link exactly when it is disjoint from {lean}`σ` and adjoining
+{lean}`σ` gives a face of {lean}`K`. This is the introduction-friendly form of link membership. -/
 theorem mem_link_nonempty {ρ : Finset ι} :
     ρ ∈ link K σ ↔ ρ.Nonempty ∧ Disjoint ρ σ ∧ ρ ∪ σ ∈ K :=
   Iff.rfl
@@ -145,8 +169,8 @@ omit [DecidableEq ι] in
 @[simp]
 theorem mem_deletion {ρ : Finset ι} : ρ ∈ deletion K σ ↔ ρ ∈ K ∧ ¬ σ ⊆ ρ := Iff.rfl
 
-/-- A finset `ρ` belongs to the closed star exactly when `ρ` is a face of `K` and adjoining `σ`
-still gives a face of `K`. -/
+/-- A finset {lean}`ρ` belongs to the closed star exactly when {lean}`ρ` is a face of {lean}`K` and
+adjoining {lean}`σ` still gives a face of {lean}`K`. -/
 @[simp]
 theorem mem_closedStar {ρ : Finset ι} :
     ρ ∈ closedStar K σ ↔ ρ ∈ K ∧ ρ ∪ σ ∈ K := by
@@ -155,8 +179,8 @@ theorem mem_closedStar {ρ : Finset ι} :
   · exact (K.isRelLowerSet_faces hρ.2).2 subset_union_left hρ.1
   · exact (K.isRelLowerSet_faces hρ.1).1
 
-/-- A finset `ρ` belongs to the link exactly when `ρ` is a face of `K`, is disjoint from `σ`, and
-adjoining `σ` still gives a face of `K`. -/
+/-- A finset {lean}`ρ` belongs to the link exactly when {lean}`ρ` is a face of {lean}`K`, is
+disjoint from {lean}`σ`, and adjoining {lean}`σ` still gives a face of {lean}`K`. -/
 @[simp]
 theorem mem_link {ρ : Finset ι} :
     ρ ∈ link K σ ↔ ρ ∈ K ∧ Disjoint ρ σ ∧ ρ ∪ σ ∈ K := by
@@ -165,7 +189,8 @@ theorem mem_link {ρ : Finset ι} :
   · exact (K.isRelLowerSet_faces hρ.2.2).2 subset_union_left hρ.1
   · exact (K.isRelLowerSet_faces hρ.1).1
 
-/-- Taking the link of `τ` inside the link of a disjoint face `σ` is the link of their union. -/
+/-- Taking the link of {lean}`τ` inside the link of a disjoint face {lean}`σ` is the link of their
+union. -/
 @[simp]
 theorem link_link {σ τ : Finset ι} (hστ : Disjoint σ τ) :
     link (link K σ) τ = link K (σ ∪ τ) := by
@@ -194,7 +219,7 @@ theorem link_link {σ τ : Finset ι} (hστ : Disjoint σ τ) :
       simpa [union_assoc, union_left_comm, union_comm] using hρστK
     exact mem_link.mpr ⟨hρσ, hρτdis, hρτσ⟩
 
-/-- An injective relabeling carries the link of `σ` to the link of the image of `σ`. -/
+/-- An injective relabeling carries the link of {lean}`σ` to the link of the image of {lean}`σ`. -/
 @[simp]
 theorem map_link {κ : Type*} [DecidableEq κ] (f : ι → κ) (hf : Function.Injective f) :
     (link K σ).map f = link (K.map f) (σ.image f) := by
@@ -226,42 +251,43 @@ theorem closedStar_inf_deletion_singleton {w : ι} :
     disjoint_singleton_right]
   tauto
 
-/-- Erasing a vertex `v ∈ σ` from a face `σ ∈ K` gives a face of `link K {v}` whenever the
-remaining finset is nonempty. -/
+/-- Erasing a vertex $`v \in \sigma` from a face $`\sigma \in K` gives a face of {lean}`link K {v}`
+whenever the remaining finset is nonempty. -/
 theorem erase_mem_link_singleton {v : ι} (hσ : σ ∈ K) (hv : v ∈ σ)
     (hne : (σ.erase v).Nonempty) : σ.erase v ∈ link K {v} :=
   mem_link_nonempty.mpr ⟨hne, disjoint_singleton_right.mpr (notMem_erase v σ), by
     rwa [union_singleton, insert_erase hv]⟩
 
-/-- Peeling off a vertex `v ∈ σ` identifies `link K σ` with the link of `σ.erase v` inside the
-vertex link `link K {v}`. -/
+/-- Peeling off a vertex $`v \in \sigma` identifies {lean}`link K σ` with the link of
+{lean}`σ.erase v` inside the vertex link {lean}`link K {v}`. -/
 theorem link_link_singleton_erase {v : ι} (hv : v ∈ σ) :
     link (link K {v}) (σ.erase v) = link K σ := by
   rw [link_link (disjoint_singleton_left.mpr (notMem_erase v σ)), singleton_union, insert_erase hv]
 
-/-- The closed star of `σ` is a subcomplex of `K`. -/
+/-- The closed star of {lean}`σ` is a subcomplex of {lean}`K`. -/
 theorem closedStar_le : closedStar K σ ≤ K := by
   rintro ρ (hρ : ρ ∈ closedStar K σ)
   obtain ⟨hne, hρ⟩ := mem_closedStar_nonempty.mp hρ
   exact (K.isRelLowerSet_faces hρ).2 subset_union_left hne
 
-/-- The link of `σ` is a subcomplex of its closed star. -/
+/-- The link of {lean}`σ` is a subcomplex of its closed star. -/
 theorem link_le_closedStar : link K σ ≤ closedStar K σ :=
   fun _ hρ => by
     obtain ⟨hne, _, hρ⟩ := mem_link_nonempty.mp hρ
     exact mem_closedStar_nonempty.mpr ⟨hne, hρ⟩
 
-/-- The link of `σ` is a subcomplex of `K`. -/
+/-- The link of {lean}`σ` is a subcomplex of {lean}`K`. -/
 theorem link_le : link K σ ≤ K :=
   link_le_closedStar.trans closedStar_le
 
 omit [DecidableEq ι] in
-/-- The deletion of `σ` is a subcomplex of `K`. -/
+/-- The deletion of {lean}`σ` is a subcomplex of {lean}`K`. -/
 theorem deletion_le : deletion K σ ≤ K :=
   fun _ hρ => (mem_deletion.mp hρ).1
 
-/-- The closed star and the deletion of `σ` cover `K`: every face either survives in the deletion
-(it does not contain `σ`) or lies in the closed star (it, hence its union with `σ`, is a face). -/
+/-- The closed star and the deletion of {lean}`σ` cover {lean}`K`: every face either survives in the
+deletion (it does not contain {lean}`σ`) or lies in the closed star (it, hence its union with
+{lean}`σ`, is a face). -/
 theorem closedStar_sup_deletion : closedStar K σ ⊔ deletion K σ = K := by
   refine le_antisymm (sup_le closedStar_le deletion_le) fun ρ hρ => ?_
   rcases em (σ ⊆ ρ) with h | h
@@ -269,8 +295,8 @@ theorem closedStar_sup_deletion : closedStar K σ ⊔ deletion K σ = K := by
       ⟨(K.isRelLowerSet_faces hρ).1, by rwa [union_eq_left.mpr h]⟩)
   · exact Or.inr (mem_deletion.mpr ⟨hρ, h⟩)
 
-/-- For a nonempty simplex `σ`, the link lies inside the deletion: a face disjoint from a nonempty
-`σ` cannot contain it. -/
+/-- For a nonempty simplex {lean}`σ`, the link lies inside the deletion: a face disjoint from a
+nonempty {lean}`σ` cannot contain it. -/
 theorem link_le_deletion_of_nonempty (hσ : σ.Nonempty) : link K σ ≤ deletion K σ := by
   rintro ρ (hρ : ρ ∈ link K σ)
   obtain ⟨hne, hdis, hρ⟩ := mem_link_nonempty.mp hρ
@@ -283,8 +309,8 @@ theorem closedStar_empty : closedStar K ∅ = K := by
   refine SetLike.ext fun ρ => ?_
   simp only [mem_closedStar, union_empty, and_self]
 
-/-- Taking the closed star of `τ` inside the closed star of `σ` gives the closed star of their
-union. -/
+/-- Taking the closed star of {lean}`τ` inside the closed star of {lean}`σ` gives the closed star of
+their union. -/
 @[simp]
 theorem closedStar_closedStar {σ τ : Finset ι} :
     closedStar (closedStar K σ) τ = closedStar K (σ ∪ τ) := by
@@ -300,7 +326,7 @@ theorem link_empty : link K ∅ = K := by
   simp only [mem_link, disjoint_empty_right, union_empty, true_and, and_self]
 
 omit [DecidableEq ι] in
-/-- The deletion at the empty simplex is empty: every face contains `∅`. -/
+/-- The deletion at the empty simplex is empty: every face contains {lean}`(∅ : Finset ι)`. -/
 @[simp]
 theorem deletion_empty : deletion K ∅ = ⊥ :=
   eq_bot_iff.mpr fun ρ hρ => (hρ.2 (empty_subset ρ)).elim
@@ -325,7 +351,7 @@ theorem deletion_mono (h : K ≤ L) : deletion K σ ≤ deletion L σ :=
     exact mem_deletion.mpr ⟨h hρ, hσ⟩
 
 omit [DecidableEq ι] in
-/-- If no face contains `v`, deleting `v` changes nothing. -/
+/-- If no face contains {lean}`v`, deleting {lean}`v` changes nothing. -/
 @[simp]
 theorem deletion_singleton_eq_of_forall_notMem {v : ι}
     (hempty : ∀ σ ∈ K, v ∉ σ) : deletion K {v} = K := by
@@ -335,7 +361,8 @@ theorem deletion_singleton_eq_of_forall_notMem {v : ι}
   exact ⟨And.left, fun hσ => ⟨hσ, hempty σ hσ⟩⟩
 
 omit [DecidableEq ι] in
-/-- Deleting a face `σ` containing `v` strictly decreases the set of faces containing `v`. -/
+/-- Deleting a face {lean}`σ` containing {lean}`v` strictly decreases the set of faces containing
+{lean}`v`. -/
 theorem ncard_incident_deletion_lt {v : ι} (hσ : σ ∈ K) (hvσ : v ∈ σ)
     (hfin : {τ : Finset ι | τ ∈ K ∧ v ∈ τ}.Finite) :
     {τ : Finset ι | τ ∈ deletion K σ ∧ v ∈ τ}.ncard < {τ : Finset ι | τ ∈ K ∧ v ∈ τ}.ncard := by
@@ -347,7 +374,7 @@ theorem ncard_incident_deletion_lt {v : ι} (hσ : σ ∈ K) (hvσ : v ∈ σ)
     exact ⟨hσ, hvσ⟩
   exact (mem_deletion.mp hσT.1).2 Finset.Subset.rfl
 
-/-- Domination of `v` by `w ∉ σ` survives deleting the face `σ`. -/
+/-- Domination of {lean}`v` by $`w \notin \sigma` survives deleting the face {lean}`σ`. -/
 theorem insert_mem_deletion_of_notMem {v w : ι} (hwσ : w ∉ σ)
     (hdom : ∀ τ ∈ K, v ∈ τ → insert w τ ∈ K) :
     ∀ τ ∈ deletion K σ, v ∈ τ → insert w τ ∈ deletion K σ := by
@@ -357,7 +384,8 @@ theorem insert_mem_deletion_of_notMem {v w : ι} (hwσ : w ∉ σ)
     fun hsub => hστ ((Finset.subset_insert_iff_of_notMem hwσ).mp hsub)⟩
 
 omit [DecidableEq ι] in
-/-- Deleting a face `σ` containing `v` does not affect a subsequent deletion of `v`. -/
+/-- Deleting a face {lean}`σ` containing {lean}`v` does not affect a subsequent deletion of
+{lean}`v`. -/
 @[simp]
 theorem deletion_deletion_singleton_of_mem {v : ι} (hvσ : v ∈ σ) :
     deletion (deletion K σ) {v} = deletion K {v} := by
@@ -369,7 +397,8 @@ theorem deletion_deletion_singleton_of_mem {v : ι} (hvσ : v ∈ σ) :
   · rintro ⟨hτ, hvτ⟩
     exact ⟨⟨hτ, fun hστ => hvτ (hστ hvσ)⟩, hvτ⟩
 
-/-- Deleting the face `insert v σ` from `K`, for `v ∉ σ`, deletes `σ` from the link of `v`. -/
+/-- Deleting the face {lean}`insert v σ` from {lean}`K`, for $`v \notin \sigma`, deletes {lean}`σ`
+from the link of {lean}`v`. -/
 theorem link_deletion_insert {v : ι} (hvσ : v ∉ σ) :
     link (deletion K (insert v σ)) {v} = deletion (link K {v}) σ := by
   refine SetLike.ext fun ρ => ?_
@@ -406,8 +435,8 @@ theorem mem_closedStar_iff_sdiff (hσ : σ ∈ K) :
     · exact mem_closedStar_nonempty.mpr ⟨hne, by
         simpa only [sdiff_union_self_eq_union] using (mem_link_nonempty.mp h).2.2⟩
 
-/-- The intersection of the closed star with the deletion consists of faces whose part in `σ`
-is proper and whose nonempty part outside `σ` is in the link. -/
+/-- The intersection of the closed star with the deletion consists of faces whose part in {lean}`σ`
+is proper and whose nonempty part outside {lean}`σ` is in the link. -/
 theorem mem_closedStar_inf_deletion_iff_sdiff (hσ : σ ∈ K) :
     ρ ∈ closedStar K σ ⊓ deletion K σ ↔
       ρ.Nonempty ∧ ρ ∩ σ ⊂ σ ∧ (ρ \ σ = ∅ ∨ ρ \ σ ∈ link K σ) := by
@@ -452,7 +481,7 @@ theorem map_closedStar {κ : Type*} [DecidableEq κ] (f : ι → κ)
       (hρne.mono Finset.subset_union_left)
 
 /-- An injective relabeling commutes with taking the closed star. This specialization is
-registered for `simp`; the general separation theorem is used explicitly. -/
+registered for {tactic}`simp`; the general separation theorem is used explicitly. -/
 @[simp]
 theorem map_closedStar_of_injective {κ : Type*} [DecidableEq κ] (f : ι → κ)
     (hf : Function.Injective f) :
@@ -460,8 +489,8 @@ theorem map_closedStar_of_injective {κ : Type*} [DecidableEq κ] (f : ι → κ
   map_closedStar f (fun _ _ _ _ hxy => hf hxy)
 
 omit [DecidableEq ι] in
-/-- An injective relabeling commutes with taking the deletion: a face contains the image of `σ`
-exactly when its unique preimage face contains `σ`. -/
+/-- An injective relabeling commutes with taking the deletion: a face contains the image of
+{lean}`σ` exactly when its unique preimage face contains {lean}`σ`. -/
 @[simp]
 theorem map_deletion {κ : Type*} [DecidableEq κ] (f : ι → κ) (hf : Function.Injective f) :
     (deletion K σ).map f = deletion (K.map f) (σ.image f) := by
@@ -477,11 +506,11 @@ theorem map_deletion {κ : Type*} [DecidableEq κ] (f : ι → κ) (hf : Functio
     obtain ⟨ρ, hρK, rfl⟩ := mem_map_iff.mp hωK
     exact mem_map_iff.mpr ⟨ρ, mem_deletion.mpr ⟨hρK, fun h => hσρ (image_subset_image h)⟩, rfl⟩
 
-/-- Any nonempty finset whose link is nonvoid is a face of `K`. -/
+/-- Any nonempty finset whose link is nonvoid is a face of {lean}`K`. -/
 theorem mem_of_link_ne_bot (hσne : σ.Nonempty) (hne : link K σ ≠ ⊥) : σ ∈ K :=
   by_contra fun hσ => hne (link_eq_bot_of_notMem hσne hσ)
 
-/-- A closed star has finitely many faces exactly when its link does, for any finset `σ`. -/
+/-- A closed star has finitely many faces exactly when its link does, for any finset {lean}`σ`. -/
 theorem finite_faces_closedStar_iff :
     (closedStar K σ).faces.Finite ↔ (link K σ).faces.Finite := by
   constructor
@@ -501,8 +530,8 @@ section IsCone
 
 variable {v : ι}
 
-/-- The closed star of a face is a cone with apex any vertex of that face: adjoining `v ∈ σ` to
-a face `ρ` of the closed star leaves the defining union `ρ ∪ σ` unchanged. -/
+/-- The closed star of a face is a cone with apex any vertex of that face: adjoining $`v \in \sigma`
+to a face $`\rho` of the closed star leaves the defining union $`\rho \cup \sigma` unchanged. -/
 theorem isCone_closedStar (hσ : σ ∈ K) (hv : v ∈ σ) : IsCone (closedStar K σ) v where
   apex_mem := mem_closedStar_nonempty.mpr ⟨Finset.singleton_nonempty v, by
     rwa [Finset.singleton_union, Finset.insert_eq_self.mpr hv]⟩
@@ -510,9 +539,9 @@ theorem isCone_closedStar (hσ : σ ∈ K) (hv : v ∈ σ) : IsCone (closedStar 
       rw [Finset.insert_union, Finset.insert_eq_self.mpr (Finset.mem_union_right _ hv)]
       exact (mem_closedStar_nonempty.mp hρ).2⟩
 
-/-- Deleting a nonempty face that misses the apex of a cone leaves a cone with the same apex.
-Note that the deletion of a face *containing* the apex need not be a cone: deleting `{v}` itself
-destroys the apex. -/
+/-- Deleting a nonempty face that misses the apex of a cone leaves a cone with the same apex. Note
+that the deletion of a face _containing_ the apex need not be a cone: deleting
+{lean}`({v} : Finset ι)` itself destroys the apex. -/
 theorem isCone_deletion (h : IsCone K v) (hσ : σ.Nonempty) (hv : v ∉ σ) :
     IsCone (deletion K σ) v where
   apex_mem := by
@@ -533,8 +562,9 @@ namespace AbstractSimplicialComplex
 
 open PreAbstractSimplicialComplex
 
-/-- Every vertex link of the bottom abstract complex is void: a face `σ ∪ {v}` of the bottom
-complex is a singleton, so a nonempty `σ` disjoint from `{v}` cannot occur. -/
+/-- Every vertex link of the bottom abstract complex is void: a face $`\sigma \cup \{v\}` of the
+bottom complex is a singleton, so a nonempty $`\sigma` disjoint from {lean}`({v} : Finset ι)` cannot
+occur. -/
 @[simp]
 theorem link_bot_singleton {ι : Type*} [DecidableEq ι] (v : ι) :
     link (⊥ : AbstractSimplicialComplex ι).toPreAbstractSimplicialComplex {v} = ⊥ := by

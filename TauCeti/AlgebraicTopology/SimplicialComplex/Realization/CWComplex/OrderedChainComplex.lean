@@ -9,41 +9,50 @@ public import Mathlib.LinearAlgebra.Basis.SMul
 public import TauCeti.AlgebraicTopology.Cellular.Comparison
 public import TauCeti.AlgebraicTopology.SimplicialComplex.ChainComplex
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.CWComplex.AlternatingIncidence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cellular chains of a simplicial realization are ordered simplicial chains
 
-For an abstract simplicial complex `K` with linearly ordered vertices, the cellular chain complex
-of the CW structure on its weak realization `|K|` is isomorphic to the ordered simplicial chain
-complex of `K`, whose boundary is `∂[v₀, …, vₙ₊₁] = ∑ⱼ (-1) ^ j [v₀, …, v̂ⱼ, …, vₙ₊₁]`.
+For an abstract simplicial complex $`K` with linearly ordered vertices, the cellular chain complex
+of the CW structure on its weak realization $`|K|` is isomorphic to the ordered simplicial chain
+complex of $`K`, whose boundary is
+$`\partial[v_0, \ldots, v_{n+1}] = \sum_j (-1)^j [v_0, \ldots, \hat{v}_j, \ldots, v_{n+1}]`.
 
-The incidence coefficient of the `j`-th deleted-vertex face of an `(n + 1)`-cell is
-`(-1) ^ j * εₙ` for a unit `εₙ = TauCeti.realizationFaceIncidence R n` of the coefficient ring
-which depends only on `n`: it is computed once on the standard `(n + 1)`-simplex, and transported
-to every cell of every complex along the increasing vertex map onto that cell
-(`TauCeti.cellularIncidence_realization_face_eq_neg_one_pow_mul_realizationFaceIncidence`).
-Rescaling the cellular basis vector of each `n`-cell by `sₙ = εₙ₋₁ ⋯ ε₀`
-(`TauCeti.realizationChainScale`) absorbs these units, giving the isomorphism of chain complexes
-`TauCeti.cellularChainComplexRealizationIso`. Composed with the comparison of cellular and
-singular homology, the homology of the ordered simplicial chain complex of `K` is the singular
-homology of `|K|` (`TauCeti.orderedSimplicialHomologyIsoSingularHomology`).
+The incidence coefficient of the $`j`-th deleted-vertex face of an $`(n + 1)`-cell is
+$`(-1)^j \cdot \varepsilon_n` for a unit $`\varepsilon_n` of the coefficient ring $`R` (the value
+of {name}`TauCeti.realizationFaceIncidence` at $`R` and $`n`) which depends only on $`n`: it is
+computed once on the standard $`(n + 1)`-simplex, and transported to every cell of every complex
+along the increasing vertex map onto that cell
+({name}`TauCeti.cellularIncidence_realization_face_eq_neg_one_pow_mul_realizationFaceIncidence`).
+Rescaling the cellular basis vector of each $`n`-cell by
+$`s_n = \varepsilon_{n-1} \cdots \varepsilon_0` ({forward}`TauCeti.realizationChainScale`) absorbs
+these units, giving the isomorphism of chain complexes
+{forward}`TauCeti.cellularChainComplexRealizationIso`. Composed with the comparison of cellular and
+singular homology, the homology of the ordered simplicial chain complex of $`K` is the singular
+homology of $`|K|` ({forward}`TauCeti.orderedSimplicialHomologyIsoSingularHomology`).
 
 ## Main definitions
 
-* `TauCeti.realizationChainScale`: the units `sₙ`, with `s₀ = 1` and `sₙ₊₁ = εₙ * sₙ`.
-* `TauCeti.cellularChainComplexRealizationIso`: the cellular chain complex of `|K|` is the
-  ordered simplicial chain complex of `K`; in each degree it is
-  `TauCeti.cellularChainRealizationLinearEquiv`, which carries the cellular differential to the
-  ordered boundary (`TauCeti.boundary_cellularChainRealizationLinearEquiv`).
-* `TauCeti.orderedSimplicialHomologyIsoSingularHomology`: ordered simplicial homology is
+* {forward}`TauCeti.realizationChainScale`: the units $`s_n`, with $`s_0 = 1` and
+  $`s_{n+1} = \varepsilon_n \cdot s_n`.
+* {forward}`TauCeti.cellularChainComplexRealizationIso`: the cellular chain complex of $`|K|` is the
+  ordered simplicial chain complex of $`K`; in each degree it is
+  {forward}`TauCeti.cellularChainRealizationLinearEquiv`, which carries the cellular differential to
+  the ordered boundary ({forward}`TauCeti.boundary_cellularChainRealizationLinearEquiv`).
+* {forward}`TauCeti.orderedSimplicialHomologyIsoSingularHomology`: ordered simplicial homology is
   singular homology of the realization, characterized by
-  `TauCeti.orderedSimplicialHomologyIsoSingularHomology_hom`. It is natural in simplicial maps
-  (`TauCeti.OrderedSimplicialComplexCat.homologyIsoSingularHomology`, in
-  `TauCeti.AlgebraicTopology.SimplicialComplex.Realization.CWComplex.Naturality`).
+  {forward}`TauCeti.orderedSimplicialHomologyIsoSingularHomology_hom`. It is natural in simplicial
+  maps
+  ({name (scope := "TauCeti.AlgebraicTopology.SimplicialComplex.Realization.CWComplex.Naturality")}`TauCeti.OrderedSimplicialComplexCat.homologyIsoSingularHomology`,
+  in
+  {module -checked}`TauCeti.AlgebraicTopology.SimplicialComplex.Realization.CWComplex.Naturality`).
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 2.1 (simplicial homology; Theorem 2.27, simplicial and
+* A. Hatcher, _Algebraic Topology_, Section 2.1 (simplicial homology; Theorem 2.27, simplicial and
   singular homology agree) and Section 2.2 (cellular homology; Theorem 2.35, cellular and singular
   homology agree).
 -/
@@ -64,19 +73,20 @@ section Scale
 
 variable (R : Type u) [Ring R]
 
-/-- The units `sₙ` rescaling the cellular basis of a simplicial realization into the ordered
-simplicial basis: `s₀ = 1` and `sₙ₊₁ = εₙ * sₙ`, with `εₙ = TauCeti.realizationFaceIncidence R n`.
+/-- The units $`s_n` rescaling the cellular basis of a simplicial realization into the ordered
+simplicial basis: $`s_0 = 1` and $`s_{n+1} = \varepsilon_n \cdot s_n`, with
+$`\varepsilon_n`, the value of {name}`TauCeti.realizationFaceIncidence` at $`R` and $`n`,.
 -/
 def realizationChainScale : ℕ → Rˣ
   | 0 => 1
   | n + 1 => (isUnit_realizationFaceIncidence R n).unit * realizationChainScale n
 
-/-- The scale in degree `0` is `1`. -/
+/-- The scale in degree $`0` is $`1`. -/
 @[simp]
 theorem realizationChainScale_zero : realizationChainScale R 0 = 1 :=
   (rfl)
 
-/-- The scale in degree `n + 1` is `εₙ * sₙ`. -/
+/-- The scale in degree $`n + 1` is $`\varepsilon_n \cdot s_n`. -/
 @[simp]
 theorem coe_realizationChainScale_succ (n : ℕ) :
     (realizationChainScale R (n + 1) : R) =
@@ -90,9 +100,9 @@ section ChainComplex
 variable {ι : Type u} [LinearOrder ι] (K : _root_.AbstractSimplicialComplex ι)
   (R : Type u) [Ring R]
 
-/-- The cellular chain group of `|K|` in degree `n` is the module of ordered simplicial
-`n`-chains of `K`: the cellular basis vector of a cell goes to the cell with coefficient
-`sₙ = TauCeti.realizationChainScale R n`. -/
+/-- The cellular chain group of $`|K|` in degree {lean}`n` is the module of ordered simplicial
+{lean}`n`-chains of {lean}`K`: the cellular basis vector of a cell goes to the cell with coefficient
+$`s_n`, the value of {name}`TauCeti.realizationChainScale` at $`R` and $`n`. -/
 def cellularChainRealizationLinearEquiv (n : ℕ) :
     letI := realizationCWComplex K
     (cellularChainGroup (univ : Set (Realization K)) (ModuleCat.of R R) n : ModuleCat R) ≃ₗ[R]
@@ -104,9 +114,9 @@ def cellularChainRealizationLinearEquiv (n : ℕ) :
 
 variable {K R}
 
-/-- The image of the cellular basis vector of a cell is the cell with coefficient `sₙ`.
+/-- The image of the cellular basis vector of a cell is the cell with coefficient $`s_n`.
 This is not a simp lemma: its left-hand side is not in simp normal form, since the simp lemma
-`TauCeti.cellularChainBasis_apply` unfolds the basis vector. -/
+{name}`TauCeti.cellularChainBasis_apply` unfolds the basis vector. -/
 theorem cellularChainRealizationLinearEquiv_cellularChainBasis {n : ℕ}
     (c : RealizationCell K n) :
     letI := realizationCWComplex K
@@ -117,8 +127,8 @@ theorem cellularChainRealizationLinearEquiv_cellularChainBasis {n : ℕ}
     Module.Basis.unitsSMul_apply, Finsupp.coe_basisSingleOne, Units.smul_def, smul_single,
     smul_eq_mul, mul_one]
 
-/-- The cellular chain corresponding to the ordered simplicial chain `r • [c]` is
-`r * sₙ⁻¹` times the cellular basis vector of `c`. -/
+/-- The cellular chain corresponding to the ordered simplicial chain $`r \cdot [c]` is
+$`r \cdot s_n^{-1}` times the cellular basis vector of {lean}`c`. -/
 @[simp]
 theorem cellularChainRealizationLinearEquiv_symm_single {n : ℕ} (c : RealizationCell K n)
     (r : R) :
@@ -132,9 +142,9 @@ theorem cellularChainRealizationLinearEquiv_symm_single {n : ℕ} (c : Realizati
 
 variable (K R)
 
-/-- **The cellular chain complex of a simplicial realization is the ordered simplicial chain
-complex.** In degree `n` the cellular basis vector of a cell goes to that cell with coefficient
-`sₙ = TauCeti.realizationChainScale R n`. -/
+/-- *The cellular chain complex of a simplicial realization is the ordered simplicial chain
+complex.* In degree $`n` the cellular basis vector of a cell goes to that cell with coefficient
+$`s_n`, the value of {name}`TauCeti.realizationChainScale` at $`R` and $`n`. -/
 def cellularChainComplexRealizationIso :
     letI := realizationCWComplex K
     cellularChainComplex (univ : Set (Realization K)) (ModuleCat.of R R) ≅
@@ -164,8 +174,9 @@ def cellularChainComplexRealizationIso :
         coe_realizationChainScale_succ, smul_single, smul_single, smul_eq_mul, smul_eq_mul,
         mul_assoc])
 
-/-- In degree `n`, the isomorphism `TauCeti.cellularChainComplexRealizationIso` is
-`TauCeti.cellularChainRealizationLinearEquiv`, up to the identifications of the chain groups. -/
+/-- In degree {lean}`n`, the isomorphism {name}`TauCeti.cellularChainComplexRealizationIso` is
+{name}`TauCeti.cellularChainRealizationLinearEquiv`, up to the identifications of the chain groups.
+-/
 theorem cellularChainComplexRealizationIso_hom_f (n : ℕ) :
     letI := realizationCWComplex K
     (cellularChainComplexRealizationIso K R).hom.f n =
@@ -174,8 +185,9 @@ theorem cellularChainComplexRealizationIso_hom_f (n : ℕ) :
           eqToHom (orderedSimplicialChainComplex_X R n).symm :=
   (rfl)
 
-/-- In degree `n`, the inverse of `TauCeti.cellularChainComplexRealizationIso` is the inverse of
-`TauCeti.cellularChainRealizationLinearEquiv`, up to the identifications of the chain groups. -/
+/-- In degree {lean}`n`, the inverse of {name}`TauCeti.cellularChainComplexRealizationIso` is the
+inverse of {name}`TauCeti.cellularChainRealizationLinearEquiv`, up to the identifications of the
+chain groups. -/
 theorem cellularChainComplexRealizationIso_inv_f (n : ℕ) :
     letI := realizationCWComplex K
     (cellularChainComplexRealizationIso K R).inv.f n =
@@ -207,9 +219,9 @@ theorem boundary_cellularChainRealizationLinearEquiv (n : ℕ)
     ModuleCat.hom_ofHom, LinearEquiv.coe_toLinearMap] at hx
   exact hx
 
-/-- **Simplicial homology is singular homology.** The homology of the ordered simplicial chain
-complex of `K` is the singular homology of its realization `|K|`, through the cellular chain
-complex of `|K|`. -/
+/-- *Simplicial homology is singular homology.* The homology of the ordered simplicial chain
+complex of {lean}`K` is the singular homology of its realization $`|K|`, through the cellular chain
+complex of $`|K|`. -/
 def orderedSimplicialHomologyIsoSingularHomology (n : ℕ) :
     (orderedSimplicialChainComplex K R).homology n ≅
       ((AlgebraicTopology.singularHomologyFunctor.{u} (ModuleCat.{u} R) n).obj

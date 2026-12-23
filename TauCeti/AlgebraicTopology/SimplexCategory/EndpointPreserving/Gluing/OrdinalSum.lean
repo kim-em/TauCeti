@@ -10,29 +10,32 @@ public import TauCeti.AlgebraicTopology.SimplexCategory.EndpointPreserving.Adjun
 import TauCeti.AlgebraicTopology.SimplexCategory.EndpointPreserving.Gluing.Action
 import TauCeti.CategoryTheory.EqToHom
 
+set_option doc.verso true
+
 /-!
 # Endpoint gluing with an adjoined bottom vertex as ordinal sum
 
-Gluing an interval-preserving map on the left of a bottom-preserving map obtained by
-freely adjoining a bottom vertex agrees with gluing the singleton bottom-preserving
-interval first and then taking right ordinal sum. Because `adjoinBot` preserves
-vertices above the newly adjoined bottom and endpoint-preserving maps preserve the
-gluing vertex, this holds as an equality of functors for every augmented ordinal,
-including the empty ordinal.
+Gluing an interval-preserving map on the left of a bottom-preserving map obtained by freely
+adjoining a bottom vertex agrees with gluing the singleton bottom-preserving interval first and then
+taking right ordinal sum. Because
+{name (full := TauCeti.AugmentedSimplexCategory.adjoinBot)}`adjoinBot` preserves vertices above the
+newly adjoined bottom and endpoint-preserving maps preserve the gluing vertex, this holds as an
+equality of functors for every augmented ordinal, including the empty ordinal.
 
-This is used to identify left whiskering of negative cells by a mixed path with endpoint gluing
-(see `TauCeti.WalkingAdjunction.precomp_comp_botOrdinal_minus`).
+This is used to identify left whiskering of negative cells by a mixed path with endpoint gluing (see
+{name (scope := "TauCeti.CategoryTheory.DoubleCategory.WalkingAdjunction.Ordinal.Interval.Left")}`TauCeti.WalkingAdjunction.precomp_comp_botOrdinal_minus`).
 
 ## References
 
-* S. Schanuel and R. Street, *The free adjunction*, Cahiers de Topologie et
-  Géométrie Différentielle Catégoriques **27** (1986), 81–83.
+* S. Schanuel and R. Street, _The free adjunction_, Cahiers de Topologie et
+  Géométrie Différentielle Catégoriques *27* (1986), 81–83.
 * E. Riehl and D. Verity, *Homotopy coherent adjunctions and the formal theory
-  of monads*, Advances in Mathematics **286** (2016), §3.3.
+  of monads*, Advances in Mathematics *286* (2016), §3.3.
 
-The proofs build on Robin Carlier's ordinal sum in Mathlib through its bottom-preserving
-restriction (`inclusion_map_ordinalSumRight`) and the right ordinal-sum action description of
-endpoint gluing (`wideSubcategoryInclusion_preservesTop_comp_tensorRight_eq_gluing`).
+The proofs build on Robin Carlier's ordinal sum in Mathlib through its bottom-preserving restriction
+({name (full := TauCeti.SimplexCategory.inclusion_map_ordinalSumRight)}`inclusion_map_ordinalSumRight`)
+and the right ordinal-sum action description of endpoint gluing
+({name (full := AugmentedSimplexCategory.wideSubcategoryInclusion_preservesTop_comp_tensorRight_eq_gluing)}`wideSubcategoryInclusion_preservesTop_comp_tensorRight_eq_gluing`).
 -/
 
 public section

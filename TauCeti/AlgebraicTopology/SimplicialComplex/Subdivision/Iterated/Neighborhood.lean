@@ -13,60 +13,68 @@ import Mathlib.Data.Nat.Cast.Order.Field
 import TauCeti.Algebra.BigOperators.Finprod
 import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Restriction
 import TauCeti.AlgebraicTopology.SimplicialComplex.Subdivision.Iterated.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Open simplicial neighbourhoods in iterated barycentric subdivisions
 
-Let `P` be a subcomplex of an abstract simplicial complex `K`. Its open simplicial neighbourhood
-`openSimplicialNeighborhood K P` is an open neighbourhood of the polyhedron of `P` that strong
-deformation retracts onto it. Repeating the construction after further barycentric subdivisions
-gives smaller such neighbourhoods. This file shows that, when `K` is finite, they are cofinal
-among all neighbourhoods of the polyhedron of `P`: every open set containing the polyhedron
-contains one of them. A finite triangulated pair `(|K|, |P|)` therefore has arbitrarily small
-open neighbourhoods of `|P|` that strong deformation retract onto it, each of which is a
-simplicial neighbourhood of a subdivision of `K`.
+Let $`P` be a subcomplex of an abstract simplicial complex $`K`. Its open simplicial neighbourhood
+{forward_lean (ns := AbstractSimplicialComplex)}`openSimplicialNeighborhood K P` is an open
+neighbourhood of the polyhedron of $`P` that strong deformation retracts onto it. Repeating the
+construction after further barycentric subdivisions gives smaller such neighbourhoods. This file
+shows that, when $`K` is finite, they are cofinal among all neighbourhoods of the polyhedron of
+$`P`: every open set containing the polyhedron contains one of them. A finite triangulated pair
+$`(|K|, |P|)` therefore has arbitrarily small open neighbourhoods of $`|P|` that strong deformation
+retract onto it, each of which is a simplicial neighbourhood of a subdivision of $`K`.
 
-Under the canonical homeomorphism `barycentricSubdivisionRealizationHomeomorph K`, the
-polyhedron of `P` is the polyhedron of `subdivisionSubcomplex K P`, the chains of faces of `P`
-regarded as a subcomplex of the barycentric subdivision of `K`. The neighbourhood after `n`
-further subdivisions, `iteratedOpenSimplicialNeighborhood K P n`, is defined by recursion on `n`:
-it is the image under that homeomorphism of the neighbourhood of `subdivisionSubcomplex K P`
-after `n - 1` subdivisions of the subdivided complex.
+Under the canonical homeomorphism
+{forward_lean (ns := AbstractSimplicialComplex)}`barycentricSubdivisionRealizationHomeomorph K`, the
+polyhedron of $`P` is the polyhedron of
+{forward_lean (ns := AbstractSimplicialComplex)}`subdivisionSubcomplex K P`, the chains of faces of
+$`P` regarded as a subcomplex of the barycentric subdivision of $`K`. The neighbourhood after $`n`
+further subdivisions,
+{forward_lean (ns := AbstractSimplicialComplex)}`iteratedOpenSimplicialNeighborhood K P n`, is
+defined by recursion on $`n`: it is the image under that homeomorphism of the neighbourhood of
+{forward_lean (ns := AbstractSimplicialComplex)}`subdivisionSubcomplex K P` after $`n - 1`
+subdivisions of the subdivided complex.
 
 The size of a neighbourhood is measured by the control function
-`openSimplicialNeighborhoodControl K P`, which vanishes exactly on the polyhedron of `P`. One
-subdivision step multiplies it by at most `1 - 1 / D` on the next neighbourhood, when every face
-of `K` has at most `D` vertices. In barycentric terms: a point of the next neighbourhood is a
-convex combination of barycenters of chains of faces of `K`, each of which contains a face of
-`P`, and the barycenter of a chain with at most `D` members, at least one of them in `P`, has
-mass at least `1 / D` on the faces of `P`. So the control function is at most `(1 - 1 / D) ^ n`
-on the neighbourhood after `n` subdivisions, and a compactness argument gives cofinality.
+{forward_lean (ns := AbstractSimplicialComplex)}`openSimplicialNeighborhoodControl K P`, which
+vanishes exactly on the polyhedron of $`P`. One subdivision step multiplies it by at most
+$`1 - 1 / D` on the next neighbourhood, when every face of $`K` has at most $`D` vertices. In
+barycentric terms: a point of the next neighbourhood is a convex combination of barycenters of
+chains of faces of $`K`, each of which contains a face of $`P`, and the barycenter of a chain with
+at most $`D` members, at least one of them in $`P`, has mass at least $`1 / D` on the faces of $`P`.
+So the control function is at most $`(1 - 1 / D)^n` on the neighbourhood after $`n` subdivisions,
+and a compactness argument gives cofinality.
 
 ## Main definitions
 
-* `AbstractSimplicialComplex.iteratedOpenSimplicialNeighborhood`: the open simplicial
-  neighbourhood of `P` after `n` further barycentric subdivisions.
+* {forward}`AbstractSimplicialComplex.iteratedOpenSimplicialNeighborhood`: the open simplicial
+  neighbourhood of $`P` after $`n` further barycentric subdivisions.
 
 ## Main results
 
-* `AbstractSimplicialComplex.exists_deformation_iteratedOpenSimplicialNeighborhood`: each of
-  these neighbourhoods strong deformation retracts onto the polyhedron of `P`.
-* `AbstractSimplicialComplex.antitone_iteratedOpenSimplicialNeighborhood`: the neighbourhoods
-  decrease.
-* `AbstractSimplicialComplex.coe_openSimplicialNeighborhoodControl_le_pow`: the control
-  function of `P` is at most `(1 - 1 / D) ^ n` on the neighbourhood after `n` subdivisions.
-* `AbstractSimplicialComplex.exists_iteratedOpenSimplicialNeighborhood_subset`: **cofinality.**
-  For a finite complex, every open set containing the polyhedron of `P` contains one of the
-  iterated neighbourhoods.
-* `AbstractSimplicialComplex.exists_isClosedEmbedding_subset_range_subset`: **polyhedral
-  neighbourhoods.** For a finite complex, some finite polyhedron lies between a closed subset of
+* {forward}`AbstractSimplicialComplex.exists_deformation_iteratedOpenSimplicialNeighborhood`: each
+  of these neighbourhoods strong deformation retracts onto the polyhedron of $`P`.
+* {forward}`AbstractSimplicialComplex.antitone_iteratedOpenSimplicialNeighborhood`: the
+  neighbourhoods decrease.
+* {forward}`AbstractSimplicialComplex.coe_openSimplicialNeighborhoodControl_le_pow`: the control
+  function of $`P` is at most $`(1 - 1 / D)^n` on the neighbourhood after $`n` subdivisions.
+* {forward}`AbstractSimplicialComplex.exists_iteratedOpenSimplicialNeighborhood_subset`:
+  *cofinality.* For a finite complex, every open set containing the polyhedron of $`P` contains one
+  of the iterated neighbourhoods.
+* {forward}`AbstractSimplicialComplex.exists_isClosedEmbedding_subset_range_subset`: *polyhedral
+  neighbourhoods.* For a finite complex, some finite polyhedron lies between a closed subset of
   its realization and an open neighbourhood of it: after enough barycentric subdivisions every
   open vertex star lies in the open set or misses the closed one, and the vertices whose open
   stars lie in the open set span it.
 
 ## References
 
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Springer (1972),
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Springer (1972),
   Chapter 3 (derived neighbourhoods).
 -/
 
@@ -82,10 +90,10 @@ universe u
 
 variable {ι : Type u} (K : AbstractSimplicialComplex ι) (P : PreAbstractSimplicialComplex ι)
 
-/-- The open simplicial neighbourhood of `P` after `n` further barycentric subdivisions of `K`.
-For `n = 0` it is `openSimplicialNeighborhood K P`; for `n + 1` it is the image, under the
-subdivision homeomorphism, of the neighbourhood of `subdivisionSubcomplex K P` after `n`
-subdivisions of the barycentric subdivision of `K`. -/
+/-- The open simplicial neighbourhood of {lean}`P` after $`n` further barycentric subdivisions of
+{lean}`K`. For $`n = 0` it is {lean}`openSimplicialNeighborhood K P`; for $`n + 1` it is the image,
+under the subdivision homeomorphism, of the neighbourhood of {lean}`subdivisionSubcomplex K P` after
+$`n` subdivisions of the barycentric subdivision of {lean}`K`. -/
 def iteratedOpenSimplicialNeighborhood {ι : Type u} (K : AbstractSimplicialComplex ι)
     (P : PreAbstractSimplicialComplex ι) : ℕ → Set (Realization K)
   | 0 => K.openSimplicialNeighborhood P
@@ -116,7 +124,7 @@ theorem isOpen_iteratedOpenSimplicialNeighborhood (n : ℕ) :
     rw [iteratedOpenSimplicialNeighborhood_succ]
     exact (barycentricSubdivisionRealizationHomeomorph K).isOpenMap _ (ih _ _)
 
-/-- The polyhedron of `P` lies in each iterated open simplicial neighbourhood. -/
+/-- The polyhedron of {lean}`P` lies in each iterated open simplicial neighbourhood. -/
 theorem setOf_support_mem_subset_iteratedOpenSimplicialNeighborhood (n : ℕ) :
     {y : Realization K | y.val.support ∈ P} ⊆ K.iteratedOpenSimplicialNeighborhood P n := by
   induction n generalizing ι with
@@ -126,9 +134,9 @@ theorem setOf_support_mem_subset_iteratedOpenSimplicialNeighborhood (n : ℕ) :
       ← image_barycentricSubdivisionRealizationHomeomorph_setOf_support_mem]
     exact image_mono (ih _ _)
 
-/-- **Each iterated open simplicial neighbourhood strong deformation retracts onto the
-polyhedron of `P`.** The deformation is the straight-line open star deformation of the
-`(n + 1)`-st barycentric subdivision, transported to the realization of `K`. -/
+/-- *Each iterated open simplicial neighbourhood strong deformation retracts onto the
+polyhedron of {lean}`P`.* The deformation is the straight-line open star deformation of the
+$`(n + 1)`-st barycentric subdivision, transported to the realization of {lean}`K`. -/
 theorem exists_deformation_iteratedOpenSimplicialNeighborhood (n : ℕ) :
     ∃ r : C(K.iteratedOpenSimplicialNeighborhood P n, {y : Realization K | y.val.support ∈ P}),
       (∀ y, r (ContinuousMap.inclusion
@@ -152,8 +160,9 @@ section Control
 
 attribute [local instance] Classical.propDecidable
 
-/-- In the coordinates `z` of the second subdivision, one minus the control function of `P` is
-the average, weighted by the coordinates, of the proportion of faces of `P` in each chain. -/
+/-- In the coordinates {lean}`z` of the second subdivision, one minus the control function of
+{lean}`P` is the average, weighted by the coordinates, of the proportion of faces of {lean}`P` in
+each chain. -/
 private theorem one_sub_coe_openSimplicialNeighborhoodControl
     (z : Realization (TauCeti.PreAbstractSimplicialComplex.barycentricSubdivision
       (TauCeti.PreAbstractSimplicialComplex.barycentricSubdivision
@@ -192,7 +201,7 @@ private theorem one_sub_coe_openSimplicialNeighborhoodControl
   simp only [Finset.mem_filter, Finset.mem_biUnion]
   exact ⟨fun h => ⟨h.2, h.1.2⟩, fun h => ⟨⟨⟨ρ, hρ, h.1⟩, h.2⟩, h.1⟩⟩
 
-/-- In the coordinates `z` of the second subdivision, the control function of the subdivided
+/-- In the coordinates {lean}`z` of the second subdivision, the control function of the subdivided
 subcomplex is the total coordinate of the chains that are not faces of it. -/
 private theorem coe_openSimplicialNeighborhoodControl_subdivisionSubcomplex
     (z : Realization (TauCeti.PreAbstractSimplicialComplex.barycentricSubdivision
@@ -217,10 +226,11 @@ private theorem coe_openSimplicialNeighborhoodControl_subdivisionSubcomplex
   · exact absurd h₂ h₁
   · ring
 
-/-- A weighted comparison of the control functions across one subdivision: if, on every chain
-in the support of the second-subdivision coordinates `z`, one minus the proportion of faces of
-`P` is at most `θ` times the indicator of not being a face of the subdivided subcomplex, then
-the control function of `P` is at most `θ` times that of the subdivided subcomplex. -/
+/-- A weighted comparison of the control functions across one subdivision: if, on every chain in the
+support of the second-subdivision coordinates {lean}`z`, one minus the proportion of faces of
+{lean}`P` is at most {lean}`θ` times the indicator of not being a face of the subdivided subcomplex,
+then the control function of {lean}`P` is at most {lean}`θ` times that of the subdivided subcomplex.
+-/
 private theorem coe_openSimplicialNeighborhoodControl_le_mul_of_forall
     (z : Realization (TauCeti.PreAbstractSimplicialComplex.barycentricSubdivision
       (TauCeti.PreAbstractSimplicialComplex.barycentricSubdivision
@@ -249,14 +259,15 @@ private theorem coe_openSimplicialNeighborhoodControl_le_mul_of_forall
           rw [mul_left_comm]
           exact mul_le_mul_of_nonneg_left (h ρ hρ) (Realization.nonneg _ z ρ)
 
-/-- One minus the proportion of faces of `P` in a chain is zero on chains of faces of `P`. -/
+/-- One minus the proportion of faces of {lean}`P` in a chain is zero on chains of faces of
+{lean}`P`. -/
 private theorem one_sub_card_filter_mul_inv_eq_zero {ρ : Finset (Face K)} (hρ : ρ.Nonempty)
     (hP : ∀ σ ∈ ρ, σ.val ∈ P) :
     1 - ((ρ.filter fun σ : Face K => σ.val ∈ P).card : ℝ) * (ρ.card : ℝ)⁻¹ = 0 := by
   rw [Finset.filter_true_of_mem hP,
     mul_inv_cancel₀ (Nat.cast_ne_zero.2 (Finset.card_pos.2 hρ).ne'), sub_self]
 
-/-- **The control function does not increase under subdivision**: the control function of `P`
+/-- *The control function does not increase under subdivision*: the control function of {lean}`P`
 at the image of a point of the subdivision is at most the control function of the subdivided
 subcomplex at that point. -/
 theorem openSimplicialNeighborhoodControl_barycentricSubdivisionRealizationHomeomorph_le
@@ -278,10 +289,10 @@ theorem openSimplicialNeighborhoodControl_barycentricSubdivisionRealizationHomeo
   rw [one_mul] at h
   exact h
 
-/-- **One subdivision contracts the control function on the next neighbourhood.** If every face
-of `K` has at most `D` vertices, then on the open simplicial neighbourhood of the subdivided
-subcomplex, the control function of `P` is at most `1 - 1 / D` times the control function of the
-subdivided subcomplex. -/
+/-- *One subdivision contracts the control function on the next neighbourhood.* If every face of
+{lean}`K` has at most {lean}`D` vertices, then on the open simplicial neighbourhood of the
+subdivided subcomplex, the control function of {lean}`P` is at most $`1 - 1 / D` times the control
+function of the subdivided subcomplex. -/
 theorem coe_openSimplicialNeighborhoodControl_barycentricSubdivisionRealizationHomeomorph_le_mul
     {D : ℕ} (hD : ∀ σ ∈ K, σ.card ≤ D)
     {y : Realization (TauCeti.PreAbstractSimplicialComplex.barycentricSubdivision
@@ -348,9 +359,9 @@ theorem antitone_iteratedOpenSimplicialNeighborhood :
     Antitone (K.iteratedOpenSimplicialNeighborhood P) :=
   antitone_nat_of_succ_le (K.iteratedOpenSimplicialNeighborhood_succ_subset P)
 
-/-- **Decay of the control function.** If every face of `K` has at most `D` vertices, then the
-control function of `P` is at most `(1 - 1 / D) ^ n` on the open simplicial neighbourhood of `P`
-after `n` further subdivisions. -/
+/-- *Decay of the control function.* If every face of {lean}`K` has at most {lean}`D` vertices, then
+the control function of {lean}`P` is at most $`(1 - 1 / D)^n` on the open simplicial neighbourhood
+of {lean}`P` after {lean}`n` further subdivisions. -/
 theorem coe_openSimplicialNeighborhoodControl_le_pow {D : ℕ} (hD : ∀ σ ∈ K, σ.card ≤ D)
     {n : ℕ} {y : Realization K} (hy : y ∈ K.iteratedOpenSimplicialNeighborhood P n) :
     (K.openSimplicialNeighborhoodControl P y : ℝ) ≤ (1 - (D : ℝ)⁻¹) ^ n := by
@@ -373,10 +384,10 @@ theorem coe_openSimplicialNeighborhoodControl_le_pow {D : ℕ} (hD : ∀ σ ∈ 
       _ ≤ (1 - (D : ℝ)⁻¹) * (1 - (D : ℝ)⁻¹) ^ n := mul_le_mul_of_nonneg_left (ih _ _ hD' hx) hθ
       _ = (1 - (D : ℝ)⁻¹) ^ (n + 1) := (pow_succ' _ _).symm
 
-/-- **The iterated neighbourhoods eventually avoid every compact set disjoint from `P`.** If the
-faces of `K` have boundedly many vertices and `C` is a compact subset of the realization of `K`
-disjoint from the polyhedron of `P`, then some iterated open simplicial neighbourhood of `P` is
-disjoint from `C`. -/
+/-- *The iterated neighbourhoods eventually avoid every compact set disjoint from {lean}`P`.* If the
+faces of {lean}`K` have boundedly many vertices and {lean}`C` is a compact subset of the realization
+of {lean}`K` disjoint from the polyhedron of {lean}`P`, then some iterated open simplicial
+neighbourhood of {lean}`P` is disjoint from {lean}`C`. -/
 theorem exists_disjoint_iteratedOpenSimplicialNeighborhood {D : ℕ}
     (hD : ∀ σ ∈ K, σ.card ≤ D) {C : Set (Realization K)} (hC : IsCompact C)
     (hCP : Disjoint C {y | y.val.support ∈ P}) :
@@ -401,9 +412,9 @@ theorem exists_disjoint_iteratedOpenSimplicialNeighborhood {D : ℕ}
       K.openSimplicialNeighborhoodControl P y := hmin hyC
   linarith
 
-/-- **Cofinality of the iterated open simplicial neighbourhoods.** If `K` has finitely many faces,
-every open subset of its realization containing the polyhedron of `P` contains the open
-simplicial neighbourhood of `P` after some number of further barycentric subdivisions. -/
+/-- *Cofinality of the iterated open simplicial neighbourhoods.* If {lean}`K` has finitely many
+faces, every open subset of its realization containing the polyhedron of {lean}`P` contains the open
+simplicial neighbourhood of {lean}`P` after some number of further barycentric subdivisions. -/
 theorem exists_iteratedOpenSimplicialNeighborhood_subset (hfin : K.faces.Finite)
     {W : Set (Realization K)} (hW : IsOpen W) (hPW : {y : Realization K | y.val.support ∈ P} ⊆ W) :
     ∃ n, K.iteratedOpenSimplicialNeighborhood P n ⊆ W := by
@@ -414,10 +425,10 @@ theorem exists_iteratedOpenSimplicialNeighborhood_subset (hfin : K.faces.Finite)
     (disjoint_compl_left_iff_subset.2 hPW)
   exact ⟨n, fun y hy => by_contra fun hyW => hn.notMem_of_mem_left hy hyW⟩
 
-/-- **Polyhedral neighbourhoods.** Let `K` be a complex with finitely many faces, and let `C ⊆ O`
-be a closed and an open subset of its realization. Then some finite polyhedron sits between them:
-there is a complex `L` with finitely many faces and a closed embedding `f : |L| → |K|` with
-`C ⊆ f(|L|) ⊆ O`. -/
+/-- *Polyhedral neighbourhoods.* Let {lean}`K` be a complex with finitely many faces, and let
+$`C \subseteq O` be a closed and an open subset of its realization. Then some finite polyhedron sits
+between them: there is a complex $`L` with finitely many faces and a closed embedding
+$`f : |L| \to |K|` with $`C \subseteq f(|L|) \subseteq O`. -/
 theorem exists_isClosedEmbedding_subset_range_subset {K : AbstractSimplicialComplex ι}
     (hfin : K.faces.Finite) {C O : Set (Realization K)} (hC : IsClosed C) (hO : IsOpen O)
     (hCO : C ⊆ O) :

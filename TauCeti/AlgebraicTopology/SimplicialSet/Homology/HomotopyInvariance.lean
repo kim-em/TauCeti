@@ -10,24 +10,27 @@ public import TauCeti.Algebra.Homology.Homotopy
 public import TauCeti.AlgebraicTopology.SimplicialObject.ChainHomotopy
 public import TauCeti.AlgebraicTopology.SimplicialSet.Homology.Relative.Basic
 public import TauCeti.AlgebraicTopology.SimplicialSet.Homotopy.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homotopy invariance of relative simplicial homology
 
-A homotopy between morphisms of a pair of simplicial sets, that is, an `SSetPair.Homotopy`,
+A homotopy between morphisms of a pair of simplicial sets, that is, an {name}`SSetPair.Homotopy`,
 induces a chain homotopy between the maps of relative chain complexes, so that homotopic
 morphisms of pairs induce the same map on relative simplicial homology, and morphisms of pairs
 that are inverse to each other up to homotopy induce isomorphisms.
 
 The relative chain complex is the degreewise cokernel of the inclusion of the chains of the
-subcomplex, and the chain homotopy is obtained from `Homotopy.descCokernel`.  The input is the
+subcomplex, and the chain homotopy is obtained from {name}`Homotopy.descCokernel`.  The input is the
 compatibility of the chain homotopies of Mathlib's absolute homotopy invariance
-(`Mathlib/AlgebraicTopology/SimplicialSet/Homology/HomotopyInvariance.lean`, F. Odermatt,
+({module}`Mathlib.AlgebraicTopology.SimplicialSet.Homology.HomotopyInvariance`, F. Odermatt,
 J. Riou), which comes from the commutative square of simplicial homotopies.
 
-On the summand of an `n`-simplex `x`, the chain homotopy of an absolute simplicial homotopy `H` is
-minus the alternating sum of the summands of the prism simplices of `x`
-(`SSet.Homotopy.ιChainComplex_chainComplexMap_hom`).
+On the summand of an $`n`-simplex $`x`, the chain homotopy of an absolute simplicial homotopy $`H`
+is minus the alternating sum of the summands of the prism simplices of $`x`
+({forward}`SSet.Homotopy.ιChainComplex_chainComplexMap_hom`).
 -/
 
 @[expose] public section
@@ -60,9 +63,10 @@ lemma chainComplexMap_hom_comm (H : SSet.Homotopy f g) (H' : SSet.Homotopy f' g'
         Functor.whiskerRight_app, ← Functor.map_comp,
         H.toSimplicialObjectHomotopy_h_comm H' hu p i])
 
-/-- **The chain homotopy on a simplex.** The chain homotopy induced by a simplicial homotopy `H`
-sends the summand of an `n`-simplex `x` to minus the alternating sum of the summands of the prism
-simplices `H.toSimplicialObjectHomotopy.h k x`, `0 ≤ k ≤ n`. -/
+/-- *The chain homotopy on a simplex.* The chain homotopy induced by a simplicial homotopy {lean}`H`
+sends the summand of an {lean}`n`-simplex {lean}`x` to minus the alternating sum of the summands of
+the prism simplices {lean}`fun (k : Fin (n + 1)) => H.toSimplicialObjectHomotopy.h k x`,
+$`0 \le k \le n`. -/
 @[reassoc]
 lemma ιChainComplex_chainComplexMap_hom (H : SSet.Homotopy f g) (R : C) {n : ℕ} (x : X _⦋n⦌) :
     X.ιChainComplex x ≫ (H.chainComplexMap R).hom n (n + 1) =

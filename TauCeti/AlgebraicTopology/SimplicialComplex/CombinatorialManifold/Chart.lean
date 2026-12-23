@@ -7,35 +7,38 @@ module
 
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Star.Combinatorial
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Star.ChartedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # An atlas from spherical vertex links
 
-If every vertex link of a simplicial complex is a combinatorial `n`-sphere, its weak
-polyhedron is a charted space over Euclidean `(n + 1)`-space. The atlas consists of the
+If every vertex link of a simplicial complex is a combinatorial $`n`-sphere, its weak
+polyhedron is a charted space over Euclidean $`(n + 1)`-space. The atlas consists of the
 open vertex stars, each identified with the unit ball by radial coordinates. These stars
 cover every point of the polyhedron, not just its vertices.
 
-The chart at a vertex sends that vertex to the origin; the radius of any point in the
-chart is one minus its coordinate at that vertex. The source, target, and atlas formulas
-are exposed so that compatibility of these charts with a structure groupoid can be
-checked separately. `AbstractSimplicialComplex.sphereLinkChartedSpace` assembles these charts
-using `AbstractSimplicialComplex.starChartedSpace`. This gives a topological atlas, without
+The chart at a vertex sends that vertex to the origin; the radius of any point in the chart is one
+minus its coordinate at that vertex. The source, target, and atlas formulas are exposed so that
+compatibility of these charts with a structure groupoid can be checked separately.
+{forward}`AbstractSimplicialComplex.sphereLinkChartedSpace` assembles these charts using
+{name}`AbstractSimplicialComplex.starChartedSpace`. This gives a topological atlas, without
 asserting smooth or piecewise-linear compatibility. It needs no finiteness or countability of the
-ambient vertex type or complex. In particular, two-point links give one-dimensional
-charts.
+ambient vertex type or complex. In particular, two-point links give one-dimensional charts.
 
-The general simplification rules `AbstractSimplicialComplex.starChartedSpace_atlas` and
-`AbstractSimplicialComplex.starChartedSpace_chartAt_vertex` also compute the atlas and
-preferred vertex charts of `AbstractSimplicialComplex.sphereLinkChartedSpace`.
+The general simplification rules {name}`AbstractSimplicialComplex.starChartedSpace_atlas` and
+{name}`AbstractSimplicialComplex.starChartedSpace_chartAt_vertex` also compute the atlas and
+preferred vertex charts of {forward}`AbstractSimplicialComplex.sphereLinkChartedSpace`.
 
 The local homeomorphisms come from
-`IsCombinatorialSphere.exists_homeomorph_openStar_ball`. Their extension to charts uses
-Mathlib's `OpenPartialHomeomorph.liftOpenEmbedding` and the open inclusion of a ball.
+{name (full := PreAbstractSimplicialComplex.IsCombinatorialSphere.exists_homeomorph_openStar_ball)}`IsCombinatorialSphere.exists_homeomorph_openStar_ball`.
+Their extension to charts uses Mathlib's {name}`OpenPartialHomeomorph.liftOpenEmbedding` and the
+open inclusion of a ball.
 
 ## References
 
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Springer
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Springer
   (1972), Chapters 2–3 (vertex-star coordinates and combinatorial manifolds).
 -/
 

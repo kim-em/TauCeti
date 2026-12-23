@@ -8,42 +8,45 @@ module
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.LocallyFinite
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Compact
 public import Mathlib.Topology.UnitInterval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Locally compact realizations are locally finite
 
-A weak realization `|K|` whose vertex stars are finite is locally compact
-(`AbstractSimplicialComplex.locallyCompactSpace_realization_of_finite_vertex_stars`). This file
-proves the converse: if `|K|` is weakly locally compact then every vertex, and hence every face,
-of `K` lies in only finitely many faces, and every compact subset of `|K|` meets only finitely many
-closed simplices. So a complex whose realization is homeomorphic to a locally compact space, for
-instance a finite-dimensional manifold, is locally finite.
+A weak realization $`|K|` whose vertex stars are finite is locally compact
+({name}`AbstractSimplicialComplex.locallyCompactSpace_realization_of_finite_vertex_stars`). This
+file proves the converse: if $`|K|` is weakly locally compact then every vertex, and hence every
+face, of $`K` lies in only finitely many faces, and every compact subset of $`|K|` meets only
+finitely many closed simplices. So a complex whose realization is homeomorphic to a locally compact
+space, for instance a finite-dimensional manifold, is locally finite.
 
-The proof follows the segment from a vertex `v` to the barycentre of a face `σ ∋ v`: its points
-other than `v` have carrier `σ`, and they come arbitrarily close to `v`. A compact neighbourhood of
-`v` uses only finitely many vertices
-(`AbstractSimplicialComplex.exists_finset_support_subset_of_isCompact`), so every face
-containing `v` is a subset of one finite vertex set.
+The proof follows the segment from a vertex $`v` to the barycentre of a face $`\sigma \ni v`: its
+points other than $`v` have carrier $`\sigma`, and they come arbitrarily close to $`v`. A compact
+neighbourhood of $`v` uses only finitely many vertices
+({name}`AbstractSimplicialComplex.exists_finset_support_subset_of_isCompact`), so every face
+containing $`v` is a subset of one finite vertex set.
 
 Local compactness is needed: the infinite star, a vertex joined to infinitely many others, is not
 locally finite.
 
 ## Main results
 
-* `AbstractSimplicialComplex.finite_setOf_mem_of_isCompact_mem_nhds_vertex`: a vertex with a
-  compact neighbourhood lies in finitely many faces.
-* `AbstractSimplicialComplex.finite_setOf_mem_of_weaklyLocallyCompactSpace`: a vertex lies in
-  finitely many faces.
-* `AbstractSimplicialComplex.finite_setOf_subset_of_weaklyLocallyCompactSpace`: a face is a face
-  of finitely many faces.
-* `AbstractSimplicialComplex.locallyCompactSpace_realization_iff`: `|K|` is locally compact if and
-  only if every closed vertex star is finite.
-* `AbstractSimplicialComplex.finite_setOf_range_faceInclusion_inter_nonempty`: a compact subset of
-  a locally compact realization meets finitely many closed simplices.
-* `AbstractSimplicialComplex.finite_setOf_mem_of_homeomorph`,
-  `AbstractSimplicialComplex.finite_setOf_image_range_faceInclusion_inter_nonempty`: the same for
-  a homeomorphism `|K| ≃ₜ X` onto a locally compact space, with the images of the closed
-  simplices.
+* {forward}`AbstractSimplicialComplex.finite_setOf_mem_of_isCompact_mem_nhds_vertex`: a vertex with
+  a compact neighbourhood lies in finitely many faces.
+* {forward}`AbstractSimplicialComplex.finite_setOf_mem_of_weaklyLocallyCompactSpace`: a vertex lies
+  in finitely many faces.
+* {forward}`AbstractSimplicialComplex.finite_setOf_subset_of_weaklyLocallyCompactSpace`: a face is a
+  face of finitely many faces.
+* {forward}`AbstractSimplicialComplex.locallyCompactSpace_realization_iff`: $`|K|` is locally
+  compact if and only if every closed vertex star is finite.
+* {forward}`AbstractSimplicialComplex.finite_setOf_range_faceInclusion_inter_nonempty`: a compact
+  subset of a locally compact realization meets finitely many closed simplices.
+* {forward}`AbstractSimplicialComplex.finite_setOf_mem_of_homeomorph`,
+  {forward}`AbstractSimplicialComplex.finite_setOf_image_range_faceInclusion_inter_nonempty`: the
+  same for a homeomorphism $`|K| \simeq_{t} X` onto a locally compact space, with the images of the
+  closed simplices.
 -/
 
 public section
@@ -58,8 +61,8 @@ variable {ι : Type*} {K : AbstractSimplicialComplex ι}
 
 attribute [local instance] Classical.decEq
 
-/-- If every point of a neighbourhood `C` of the realization vertex `v` has support in `V`, then
-every face containing `v` is contained in `V`. -/
+/-- If every point of a neighbourhood {lean}`C` of the realization vertex {lean}`v` has support in
+{lean}`V`, then every face containing {lean}`v` is contained in {lean}`V`. -/
 theorem subset_of_mem_nhds_vertex {v : ι} {C : Set (Realization K)} (hC : C ∈ 𝓝 (vertex K v))
     {V : Finset ι} (hV : ∀ x ∈ C, x.val.support ⊆ V) {σ : Finset ι} (hσ : σ ∈ K) (hv : v ∈ σ) :
     σ ⊆ V := by
@@ -144,7 +147,7 @@ theorem finite_setOf_range_faceInclusion_inter_nonempty
   rw [faceInclusion_val] at hw
   exact StandardSimplex.support_subset y hw
 
-/-- If `|K|` is homeomorphic to a weakly locally compact space, for instance a finite-dimensional
+/-- If $`|K|` is homeomorphic to a weakly locally compact space, for instance a finite-dimensional
 manifold, then every vertex lies in only finitely many faces. -/
 theorem finite_setOf_mem_of_homeomorph {X : Type*} [TopologicalSpace X]
     [WeaklyLocallyCompactSpace X] (κ : Realization K ≃ₜ X) (v : ι) :
@@ -153,9 +156,9 @@ theorem finite_setOf_mem_of_homeomorph {X : Type*} [TopologicalSpace X]
     κ.isClosedEmbedding.weaklyLocallyCompactSpace
   finite_setOf_mem_of_weaklyLocallyCompactSpace v
 
-/-- If `κ : |K| ≃ₜ X` is a homeomorphism onto a weakly locally compact space, for instance a
-finite-dimensional manifold, then every compact subset of `X` meets the images of only finitely
-many closed simplices. -/
+/-- If $`\kappa \colon |K| \simeq_{t} X` is a homeomorphism onto a weakly locally compact space, for
+instance a finite-dimensional manifold, then every compact subset of {lean}`X` meets the images of
+only finitely many closed simplices. -/
 theorem finite_setOf_image_range_faceInclusion_inter_nonempty {X : Type*} [TopologicalSpace X]
     [WeaklyLocallyCompactSpace X] (κ : Realization K ≃ₜ X) {s : Set X} (hs : IsCompact s) :
     {σ : Face K | (κ '' range (faceInclusion K σ) ∩ s).Nonempty}.Finite := by

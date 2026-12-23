@@ -11,68 +11,72 @@ public import TauCeti.AlgebraicTopology.Cellular.Naturality
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.SimplicialApproximation
 import TauCeti.AlgebraicTopology.Cellular.LocalDegree
 import TauCeti.AlgebraicTopology.Singular.Homotopy.Invariance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of cellular and ordered simplicial chains
 
-A simplicial map `f : K → L` induces a map of ordered simplicial chain complexes
-(`TauCeti.orderedSimplicialChainComplexMap`), sending an increasingly enumerated cell
-`[v₀, …, vₙ]` to the chain of the tuple `[f v₀, …, f vₙ]`: zero when `f` identifies two vertices
-of the cell, and otherwise the image cell with the sign of the permutation sorting
-`f v₀, …, f vₙ`. Its realization `|f|` is a cellular map of the simplicial CW structures, so it
-also induces a map of cellular chain complexes. This file shows that the comparison
-`TauCeti.cellularChainComplexRealizationIso` of cellular and ordered simplicial chains
-intertwines the two, for every simplicial map: the map need not be injective, nor increasing on
-any simplex. Consequently the identification of ordered simplicial homology with singular
-homology of the realization (`TauCeti.orderedSimplicialHomologyIsoSingularHomology`) carries the
-homology map of the ordered chain map of `f` to the map `|f|_*` of singular homology. So
-simplicial maps that are neither injective nor monotone, such as the last-vertex maps of
-barycentric subdivisions, compute on ordered chains the maps they induce on singular homology. A
-simplicial approximation of a continuous map `φ` has realization homotopic to `φ`, so its ordered
-chain map computes `φ_*`.
+A simplicial map $`f : K \to L` induces a map of ordered simplicial chain complexes
+({name}`TauCeti.orderedSimplicialChainComplexMap`), sending an increasingly enumerated cell
+$`[v_0, \ldots, v_n]` to the chain of the tuple $`[f v_0, \ldots, f v_n]`: zero when $`f` identifies
+two vertices of the cell, and otherwise the image cell with the sign of the permutation sorting
+$`f v_0, \ldots, f v_n`. Its realization $`|f|` is a cellular map of the simplicial CW structures,
+so it also induces a map of cellular chain complexes. This file shows that the comparison
+{name}`TauCeti.cellularChainComplexRealizationIso` of cellular and ordered simplicial chains
+intertwines the two, for every simplicial map: the map need not be injective, nor increasing on any
+simplex. Consequently the identification of ordered simplicial homology with singular homology of
+the realization ({name}`TauCeti.orderedSimplicialHomologyIsoSingularHomology`) carries the homology
+map of the ordered chain map of $`f` to the map $`|f|_*` of singular homology. So simplicial maps
+that are neither injective nor monotone, such as the last-vertex maps of barycentric subdivisions,
+compute on ordered chains the maps they induce on singular homology. A simplicial approximation of a
+continuous map $`\varphi` has realization homotopic to $`\varphi`, so its ordered chain map computes
+$`\varphi_*`.
 
-For simplicial maps increasing on every simplex the ordered chain map relabels cells without
-signs (`TauCeti.OrderedSimplicialChain.map_single_of_strictMonoOn`); this includes the label maps
+For simplicial maps increasing on every simplex the ordered chain map relabels cells without signs
+({name}`TauCeti.OrderedSimplicialChain.map_single_of_strictMonoOn`); this includes the label maps
 between countable joins induced by arbitrary group homomorphisms.
 
 ## Main results
 
-* `PreAbstractSimplicialComplex.SimplicialMap.cellularChainRealizationLinearEquiv_naturality`:
-  the comparison intertwines the cellular chain map of `|f|` with the ordered chain map of `f`,
-  in each degree.
-* `PreAbstractSimplicialComplex.SimplicialMap.cellularChainComplexRealizationIso_hom_naturality`:
+* {forward}`PreAbstractSimplicialComplex.SimplicialMap.cellularChainRealizationLinearEquiv_naturality`:
+  the comparison intertwines the cellular chain map of $`|f|` with the ordered chain map of $`f`, in
+  each degree.
+* {forward}`PreAbstractSimplicialComplex.SimplicialMap.cellularChainComplexRealizationIso_hom_naturality`:
   the same for the chain complexes.
-* `TauCeti.OrderedSimplicialComplexCat.homologyIsoSingularHomology`: the identification of
-  ordered simplicial homology with singular homology of the realization is a natural isomorphism
-  of functors on `TauCeti.OrderedSimplicialComplexCat`, so the ordered chain map of `f` induces
-  `|f|_*`.
-* `PreAbstractSimplicialComplex.SimplicialMap.IsSimplicialApproximation.`
-  `orderedSimplicialHomologyIsoSingularHomology_hom_naturality`: the ordered chain map of a
-  simplicial approximation of a continuous map `φ` induces `φ_*`.
+* {forward}`TauCeti.OrderedSimplicialComplexCat.homologyIsoSingularHomology`: the identification of
+  ordered simplicial homology with singular homology of the realization is a natural isomorphism of
+  functors on {name}`TauCeti.OrderedSimplicialComplexCat`, so the ordered chain map of $`f` induces
+  $`|f|_*`.
+* {name}`PreAbstractSimplicialComplex.SimplicialMap.IsSimplicialApproximation`.
+  {forward (full := PreAbstractSimplicialComplex.SimplicialMap.IsSimplicialApproximation.orderedSimplicialHomologyIsoSingularHomology_hom_naturality)}`orderedSimplicialHomologyIsoSingularHomology_hom_naturality`:
+  the ordered chain map of a simplicial approximation of a continuous map $`\varphi` induces
+  $`\varphi_*`.
 
 ## Implementation notes
 
 The two chain maps are compared cell by cell, by induction on the degree.
 
-* If `f` is not injective on a cell `c`, the realization `|f|` carries the open cell of `c` into
-  the `(n - 1)`-skeleton, so the cellular chain map kills the basis vector of `c`
-  (`TauCeti.cellularChainGroupMap_cellularChainBasis_eq_zero`), and the ordered chain of a tuple
-  with a repeated vertex vanishes.
-* If `f` is injective on `c`, then `|f|` carries the open cell of `c` into the open cell of the
-  image cell `c'`, so the cellular chain map sends the basis vector of `c` to a multiple of that
-  of `c'` (`TauCeti.cellularChainGroupMap_cellularChainBasis_eq_smul`), and the ordered chain map
-  sends `c` to `±c'`. The difference of the two images is a multiple `x c'` with boundary zero,
-  since both maps are chain maps and agree in the degree below; so `x = 0`
-  (`TauCeti.OrderedSimplicialChain.boundary_single_eq_zero_iff`). In degree zero `f` is increasing
-  on every cell, and both maps relabel cells.
+* If $`f` is not injective on a cell $`c`, the realization $`|f|` carries the open cell of $`c` into
+  the $`(n - 1)`-skeleton, so the cellular chain map kills the basis vector of $`c`
+  ({name}`TauCeti.cellularChainGroupMap_cellularChainBasis_eq_zero`), and the ordered chain of a
+  tuple with a repeated vertex vanishes.
+* If $`f` is injective on $`c`, then $`|f|` carries the open cell of $`c` into the open cell of the
+  image cell $`c'`, so the cellular chain map sends the basis vector of $`c` to a multiple of that
+  of $`c'` ({name}`TauCeti.cellularChainGroupMap_cellularChainBasis_eq_smul`), and the ordered chain
+  map sends $`c` to $`\pm c'`. The difference of the two images is a multiple $`x c'` with boundary
+  zero, since both maps are chain maps and agree in the degree below; so $`x = 0`
+  ({name}`TauCeti.OrderedSimplicialChain.boundary_single_eq_zero_iff`). In degree zero $`f` is
+  increasing on every cell, and both maps relabel cells.
 
 No orientation or degree of a map of spheres is computed: the signs are forced by the boundary.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Sections 2.1 and 2.2 (simplicial and cellular chains), and
+* A. Hatcher, _Algebraic Topology_, Sections 2.1 and 2.2 (simplicial and cellular chains), and
   Section 2.C (simplicial approximations in the proof of the Lefschetz fixed point theorem).
-* J. R. Munkres, *Elements of Algebraic Topology*, §12 (the chain map of a simplicial map) and
+* J. R. Munkres, _Elements of Algebraic Topology_, §12 (the chain map of a simplicial map) and
   §34 (simplicial maps induce the singular homology maps of their realizations).
 -/
 
@@ -141,10 +145,10 @@ private theorem exists_cellularChainGroupMap_realization_cellularChainBasis_eq_s
     RealizationCell.map_face,
     TauCeti.PreAbstractSimplicialComplex.SimplicialMap.coe_faceOrderHom_apply]
 
-/-- If the comparison of cellular and ordered simplicial chains intertwines the cellular chain
-map of the realization with the ordered chain map in degree `n`, it does so on the basis vector
-of every cell of degree `n + 1` on which `f` is injective: both images are multiples of the image
-cell with the same boundary. -/
+/-- If the comparison of cellular and ordered simplicial chains intertwines the cellular chain map
+of the realization with the ordered chain map in degree {lean}`n`, it does so on the basis vector of
+every cell of degree $`n + 1` on which {lean}`f` is injective: both images are multiples of the
+image cell with the same boundary. -/
 private theorem cellularChainRealizationLinearEquiv_cellularChainGroupMap_succ (n : ℕ)
     (hlin : letI := realizationCWComplex K
       letI := realizationCWComplex L
@@ -202,7 +206,7 @@ private theorem cellularChainRealizationLinearEquiv_cellularChainGroupMap_succ (
   exact (congrArg (single c') (sub_eq_zero.mp hb)).trans hy.symm
 
 /-- The comparison of cellular and ordered simplicial chains intertwines the cellular chain map of
-the realization with the ordered chain map on the basis vector of every cell of degree `n`,
+the realization with the ordered chain map on the basis vector of every cell of degree {lean}`n`,
 given that it does so in all lower degrees. -/
 private theorem cellularChainRealizationLinearEquiv_naturality_aux (n : ℕ)
     (h : ∀ m < n, letI := realizationCWComplex K
@@ -262,7 +266,7 @@ theorem cellularChainRealizationLinearEquiv_naturality (n : ℕ) :
     obtain ⟨c, rfl⟩ := (realizationCellEquiv K n).symm.surjective i
     exact cellularChainRealizationLinearEquiv_naturality_aux f R n ih c
 
-/-- **Cellular chains are naturally ordered simplicial chains.** Under the comparison
+/-- *Cellular chains are naturally ordered simplicial chains.* Under the comparison
 isomorphisms, the cellular chain map of the realization of a simplicial map is its ordered chain
 map. -/
 @[reassoc]
@@ -298,10 +302,11 @@ open _root_.AbstractSimplicialComplex _root_.PreAbstractSimplicialComplex.Simpli
 
 variable (R : Type u) [Ring R]
 
-/-- **Simplicial homology is naturally singular homology.** The identification
-`TauCeti.orderedSimplicialHomologyIsoSingularHomology` of the homology of ordered simplicial chains
-with singular homology of the realization is natural in arbitrary simplicial maps: the homology map
-of the ordered chain map of a simplicial map `f` is the map `|f|_*` induced by its realization. -/
+/-- *Simplicial homology is naturally singular homology.* The identification
+{name}`TauCeti.orderedSimplicialHomologyIsoSingularHomology` of the homology of ordered simplicial
+chains with singular homology of the realization is natural in arbitrary simplicial maps: the
+homology map of the ordered chain map of a simplicial map $`f` is the map $`|f|_*` induced by its
+realization. -/
 def homologyIsoSingularHomology (n : ℕ) :
     chains R ⋙ HomologicalComplex.homologyFunctor _ _ n ≅
       realization ⋙ (AlgebraicTopology.singularHomologyFunctor.{u} (ModuleCat.{u} R) n).obj
@@ -327,7 +332,7 @@ def homologyIsoSingularHomology (n : ℕ) :
         cellularSingularHomologyIsoOfCWComplex_hom_naturality_assoc, ← Functor.map_comp,
         TopCat.ofHom_restrictPreimage_univ_comp_isoOfHomeo_hom]
 
-/-- The components of `homologyIsoSingularHomology` are the comparisons of the individual
+/-- The components of {name}`homologyIsoSingularHomology` are the comparisons of the individual
 complexes. -/
 @[simp]
 theorem homologyIsoSingularHomology_hom_app (n : ℕ) (X : OrderedSimplicialComplexCat.{u}) :
@@ -336,7 +341,7 @@ theorem homologyIsoSingularHomology_hom_app (n : ℕ) (X : OrderedSimplicialComp
   unfold homologyIsoSingularHomology
   exact NatIso.ofComponents_hom_app _ _ X
 
-/-- The inverse components of `homologyIsoSingularHomology` are the inverse comparisons of the
+/-- The inverse components of {name}`homologyIsoSingularHomology` are the inverse comparisons of the
 individual complexes. -/
 @[simp]
 theorem homologyIsoSingularHomology_inv_app (n : ℕ) (X : OrderedSimplicialComplexCat.{u}) :
@@ -355,9 +360,10 @@ variable {ι κ : Type u} [LinearOrder ι] [LinearOrder κ]
   {K : AbstractSimplicialComplex ι} {L : AbstractSimplicialComplex κ}
   (R : Type u) [Ring R]
 
-/-- **Simplicial approximations compute homology.** If `f` is a simplicial approximation of a
-continuous map `φ : |K| → |L|`, then under the identification of ordered simplicial homology with
-singular homology, the ordered chain map of `f` induces the map `φ_*` of singular homology. -/
+/-- *Simplicial approximations compute homology.* If {lean}`f` is a simplicial approximation of a
+continuous map $`\varphi : |K| \to |L|`, then under the identification of ordered simplicial
+homology with singular homology, the ordered chain map of {lean}`f` induces the map $`\varphi_*` of
+singular homology. -/
 @[reassoc]
 theorem IsSimplicialApproximation.orderedSimplicialHomologyIsoSingularHomology_hom_naturality
     {f : SimplicialMap K.toPreAbstractSimplicialComplex L.toPreAbstractSimplicialComplex}

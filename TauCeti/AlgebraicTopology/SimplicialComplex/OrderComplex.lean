@@ -9,6 +9,9 @@ public import Mathlib.Order.Preorder.Chain
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Maps
 
 import Mathlib.Data.Finset.Sort
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Order complexes
@@ -21,34 +24,36 @@ subdivision.
 This file also records functoriality. A monotone map sends a chain to a chain, and hence induces a
 simplicial map of order complexes. Every face of the order complex of a partial order is a finite
 chain, so it carries an induced linear order agreeing with the ambient partial order and is
-canonically order-isomorphic to `Fin σ.card`. The barycentric-subdivision specialization in the
-next module models the derived subdivision described by Rourke--Sanderson, *Introduction to
-Piecewise-Linear Topology*, Chapter 2; the generic order-complex formulation and its
-functoriality are not taken from that source.
+canonically order-isomorphic to $`\operatorname{Fin}(\operatorname{card}(\sigma))`. The
+barycentric-subdivision specialization in the next module models the derived subdivision described
+by Rourke--Sanderson, *Introduction to Piecewise-Linear Topology*, Chapter 2; the generic
+order-complex formulation and its functoriality are not taken from that source.
 
 ## Main definitions
 
-* `TauCeti.AbstractSimplicialComplex.orderComplex`: the simplicial complex of nonempty finite
-  chains.
-* `TauCeti.AbstractSimplicialComplex.orderComplexMap`: the simplicial map induced by a monotone
-  map.
-* `TauCeti.AbstractSimplicialComplex.linearOrderOfMemOrderComplex`: the induced linear order on a
-  face of the order complex of a partial order.
-* `TauCeti.AbstractSimplicialComplex.orderIsoFinOfMemOrderComplex`: the canonical increasing order
-  isomorphism `Fin σ.card ≃o ↥σ` for a face `σ` of the order complex of a partial order.
+* {forward}`TauCeti.AbstractSimplicialComplex.orderComplex`: the simplicial complex of nonempty
+  finite chains.
+* {forward}`TauCeti.AbstractSimplicialComplex.orderComplexMap`: the simplicial map induced by a
+  monotone map.
+* {forward}`TauCeti.AbstractSimplicialComplex.linearOrderOfMemOrderComplex`: the induced linear
+  order on a face of the order complex of a partial order.
+* {forward}`TauCeti.AbstractSimplicialComplex.orderIsoFinOfMemOrderComplex`: the canonical
+  increasing order isomorphism $`\operatorname{Fin}(\operatorname{card}(\sigma)) \simeq_o \sigma`
+  for a face $`\sigma` of the order complex of a partial order.
 
 ## Main results
 
-* `TauCeti.AbstractSimplicialComplex.mem_orderComplex_iff`: faces are exactly the nonempty finite
-  chains.
-* `TauCeti.AbstractSimplicialComplex.pair_mem_orderComplex_iff`: two vertices span an edge exactly
-  when they are comparable.
-* `TauCeti.AbstractSimplicialComplex.orderComplex_eq_top`: the order complex of a total preorder is
-  the full simplicial complex.
-* `TauCeti.AbstractSimplicialComplex.orderComplexMap_id` and
-  `TauCeti.AbstractSimplicialComplex.orderComplexMap_comp`: functoriality laws.
-* `TauCeti.AbstractSimplicialComplex.orderIsoFinOfMemOrderComplex_unique`: uniqueness of the
-  increasing order isomorphism `Fin σ.card ≃o ↥σ`.
+* {forward}`TauCeti.AbstractSimplicialComplex.mem_orderComplex_iff`: faces are exactly the nonempty
+  finite chains.
+* {forward}`TauCeti.AbstractSimplicialComplex.pair_mem_orderComplex_iff`: two vertices span an edge
+  exactly when they are comparable.
+* {forward}`TauCeti.AbstractSimplicialComplex.orderComplex_eq_top`: the order complex of a total
+  preorder is the full simplicial complex.
+* {forward}`TauCeti.AbstractSimplicialComplex.orderComplexMap_id` and
+  {forward}`TauCeti.AbstractSimplicialComplex.orderComplexMap_comp`: functoriality laws.
+* {forward}`TauCeti.AbstractSimplicialComplex.orderIsoFinOfMemOrderComplex_unique`: uniqueness of
+  the increasing order isomorphism
+  $`\operatorname{Fin}(\operatorname{card}(\sigma)) \simeq_o \sigma`.
 -/
 
 public section
@@ -61,7 +66,7 @@ namespace AbstractSimplicialComplex
 
 variable {P Q R : Type*} [Preorder P] [Preorder Q] [Preorder R]
 
-/-- The **order complex** of a preordered type `P`. Its vertices are the elements of `P`,
+/-- The *order complex* of a preordered type {lean}`P`. Its vertices are the elements of {lean}`P`,
 and a nonempty finite set of vertices is a face exactly when its elements are pairwise comparable.
 -/
 noncomputable def orderComplex (P : Type*) [Preorder P] : AbstractSimplicialComplex P where
@@ -96,9 +101,10 @@ theorem le_or_le_of_mem_orderComplex {σ : Finset P} (hσ : σ ∈ orderComplex 
   (mem_orderComplex_iff.mp hσ).2.total (by exact_mod_cast hp) (by exact_mod_cast hq)
 
 /-- Two elements span an edge of the order complex exactly when they are comparable. This also
-covers the degenerate case `p = q`, when the pair is a singleton face.
+covers the degenerate case $`p = q`, when the pair is a singleton face.
 
-This is not a `simp` lemma: `mem_orderComplex_iff` already rewrites the left-hand side. -/
+This is not a {tactic}`simp` lemma: {name}`mem_orderComplex_iff` already rewrites the left-hand
+side. -/
 theorem pair_mem_orderComplex_iff [DecidableEq P] (p q : P) :
     {p, q} ∈ orderComplex P ↔ p ≤ q ∨ q ≤ p := by
   constructor
@@ -111,8 +117,8 @@ theorem pair_mem_orderComplex_iff [DecidableEq P] (p q : P) :
     · simpa only [Finset.coe_pair] using IsChain.pair hpq
     · simpa only [Finset.pair_comm, Finset.coe_pair] using IsChain.pair hqp
 
-/-- If the preorder on `P` is total, every nonempty finite set is a chain, so its order complex is
-the full abstract simplicial complex. -/
+/-- If the preorder on {lean}`P` is total, every nonempty finite set is a chain, so its order
+complex is the full abstract simplicial complex. -/
 @[simp]
 theorem orderComplex_eq_top (P : Type*) [Preorder P]
     [Std.Total ((· ≤ ·) : P → P → Prop)] :
@@ -174,27 +180,29 @@ section PartialOrder
 variable {α : Type*} [PartialOrder α] [DecidableLE α]
 
 /-- A face of the order complex of a partial order is a finite chain, hence carries an induced
-linear order agreeing with the ambient partial order on `α`. -/
+linear order agreeing with the ambient partial order on {lean}`α`. -/
 @[instance_reducible]
 def linearOrderOfMemOrderComplex {σ : Finset α} (hσ : σ ∈ orderComplex α) : LinearOrder ↥σ :=
   have hchain : IsChain (· ≤ ·) (↑σ : Set α) := (mem_orderComplex_iff.mp hσ).2
   IsChain.linearOrder fun _ hx _ hy hne ↦
     (hchain hx hy hne).imp (lt_of_le_of_ne · hne) (lt_of_le_of_ne · hne.symm)
 
-/-- The `≤` relation of `linearOrderOfMemOrderComplex` agrees with the ambient subtype order. -/
+/-- The {lean}`((· ≤ ·) : σ → σ → Prop)` relation of {name}`linearOrderOfMemOrderComplex` agrees
+with the ambient subtype order.
+-/
 theorem linearOrderOfMemOrderComplex_le {σ : Finset α} (hσ : σ ∈ orderComplex α) :
     (linearOrderOfMemOrderComplex hσ).le = (· ≤ ·) :=
   (rfl)
 
-/-- The canonical increasing order isomorphism between `Fin σ.card` and a face `σ` of
-`orderComplex α`, for a partial order `α`. -/
+/-- The canonical increasing order isomorphism between {lean}`Fin σ.card` and a face {lean}`σ` of
+{lean}`orderComplex α`, for a partial order {lean}`α`. -/
 def orderIsoFinOfMemOrderComplex {σ : Finset α} (hσ : σ ∈ orderComplex α) :
     Fin σ.card ≃o ↥σ :=
   letI := linearOrderOfMemOrderComplex hσ
   Fintype.orderIsoFinOfCardEq ↥σ (Fintype.card_coe σ)
 
-/-- Any order isomorphism `Fin σ.card ≃o ↥σ` onto a face `σ` of `orderComplex α` equals
-`orderIsoFinOfMemOrderComplex hσ`. -/
+/-- Any order isomorphism {lean}`Fin σ.card ≃o ↥σ` onto a face {lean}`σ` of {lean}`orderComplex α`
+equals {lean}`orderIsoFinOfMemOrderComplex hσ`. -/
 theorem orderIsoFinOfMemOrderComplex_unique {σ : Finset α} (hσ : σ ∈ orderComplex α)
     (e : Fin σ.card ≃o ↥σ) : e = orderIsoFinOfMemOrderComplex hσ := by
   let : LinearOrder ↥σ := linearOrderOfMemOrderComplex hσ

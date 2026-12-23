@@ -11,39 +11,44 @@ public import Mathlib.Data.Set.Card
 public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import TauCeti.AlgebraicTopology.SimplicialComplex.InducedChainMap
 import TauCeti.Algebra.Homology.EulerCharacteristic.ChainComplex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Euler–Poincaré formula and positive and negative simplices
 
-The Euler characteristic of a simplicial complex `K` is the alternating count
-`∑ σ, (-1) ^ dim σ` of its faces, and its `p`-th Betti number over a ring `𝕜` is the rank of the
-degree-`p` homology of its ordered simplicial chain complex. For a finite complex whose faces have
-at most `N` vertices, over a division ring, the Euler characteristic is the alternating sum of the
-Betti numbers `∑_{p < N} (-1) ^ p β_p` (`AbstractSimplicialComplex.eulerChar_eq_sum_betti`). The
-Betti numbers depend on the coefficients, the Euler characteristic does not.
+The Euler characteristic of a simplicial complex $`K` is the alternating count
+$`\sum_{\sigma} (-1)^{\dim \sigma}` of its faces, and its $`p`-th Betti number over a ring
+$`\mathbb{k}` is the rank of the degree-$`p` homology of its ordered simplicial chain complex. For a
+finite complex whose faces have at most $`N` vertices, over a division ring, the Euler
+characteristic is the alternating sum of the Betti numbers $`\sum_{p < N} (-1)^p \beta_p`
+({forward}`AbstractSimplicialComplex.eulerChar_eq_sum_betti`). The Betti numbers depend on the
+coefficients, the Euler characteristic does not.
 
-Adding to a finite complex one `(p + 1)`-simplex whose proper faces are present either raises
-`β_{p+1}` by one (a positive simplex) or lowers `β_p` by one (a negative simplex), and no other
-Betti number changes (`AbstractSimplicialComplex.betti_insert_face`). The chain complexes differ by
-one basis vector in degree `p + 1`, so this is
-`ChainComplex.finrank_homology_eq_add_one_or_add_one_eq` for the chain map induced by the
+Adding to a finite complex one $`(p + 1)`-simplex whose proper faces are present either raises
+$`\beta_{p+1}` by one (a positive simplex) or lowers $`\beta_p` by one (a negative simplex), and no
+other Betti number changes ({forward}`AbstractSimplicialComplex.betti_insert_face`). The chain
+complexes differ by one basis vector in degree $`p + 1`, so this is
+{name}`ChainComplex.finrank_homology_eq_add_one_or_add_one_eq` for the chain map induced by the
 inclusion.
 
 ## Main definitions
 
-* `PreAbstractSimplicialComplex.eulerChar`: the Euler characteristic `∑ σ, (-1) ^ dim σ`.
-* `AbstractSimplicialComplex.betti`: the `p`-th Betti number over `𝕜`.
+* {forward}`PreAbstractSimplicialComplex.eulerChar`: the Euler characteristic
+  $`\sum_{\sigma} (-1)^{\dim \sigma}`.
+* {forward}`AbstractSimplicialComplex.betti`: the $`p`-th Betti number over $`\mathbb{k}`.
 
 ## Main statements
 
-* `PreAbstractSimplicialComplex.eulerChar_eq_sum_ncard`: the Euler characteristic as the
+* {forward}`PreAbstractSimplicialComplex.eulerChar_eq_sum_ncard`: the Euler characteristic as the
   alternating count of the faces of each dimension.
-* `AbstractSimplicialComplex.eulerChar_eq_sum_betti`: the Euler–Poincaré formula.
-* `AbstractSimplicialComplex.betti_insert_face`: positive and negative simplices.
+* {forward}`AbstractSimplicialComplex.eulerChar_eq_sum_betti`: the Euler–Poincaré formula.
+* {forward}`AbstractSimplicialComplex.betti_insert_face`: positive and negative simplices.
 
 ## References
 
-* H. Edelsbrunner and J. Harer, *Computational Topology: An Introduction*, AMS, 2010,
+* H. Edelsbrunner and J. Harer, _Computational Topology: An Introduction_, AMS, 2010,
   §IV.2 (Euler–Poincaré Theorem, p. 101) and §VII.1 (positive and negative simplices, p. 183).
 -/
 
@@ -59,8 +64,9 @@ namespace PreAbstractSimplicialComplex
 
 variable {ι : Type u}
 
-/-- The **Euler characteristic** `∑ σ, (-1) ^ dim σ` of a simplicial complex, where a face `σ` has
-dimension `σ.card - 1`. It is the junk value `0` when the complex has infinitely many faces. -/
+/-- The *Euler characteristic* $`\sum_{\sigma} (-1)^{\dim \sigma}` of a simplicial complex, where a
+face $`\sigma` has dimension $`|\sigma| - 1`. It is the junk value $`0` when the complex has
+infinitely many faces. -/
 def eulerChar (K : PreAbstractSimplicialComplex ι) : ℤ :=
   ∑ᶠ σ ∈ K.faces, (-1 : ℤ) ^ (σ.card + 1)
 
@@ -69,8 +75,8 @@ theorem eulerChar_def (K : PreAbstractSimplicialComplex ι) :
     K.eulerChar = ∑ᶠ σ ∈ K.faces, (-1 : ℤ) ^ (σ.card + 1) :=
   (rfl)
 
-/-- The Euler characteristic of a finite complex whose faces have at most `N` vertices is the
-alternating count `∑_{p < N} (-1) ^ p · #{p-dimensional faces}`. -/
+/-- The Euler characteristic of a finite complex whose faces have at most {lean}`N` vertices is the
+alternating count $`\sum_{p < N} (-1)^p \cdot \#\{p\text{-dimensional faces}\}`. -/
 theorem eulerChar_eq_sum_ncard (K : PreAbstractSimplicialComplex ι) (hK : K.faces.Finite)
     {N : ℕ} (hN : ∀ σ ∈ K, σ.card ≤ N) :
     K.eulerChar =
@@ -111,9 +117,9 @@ section Ring
 
 variable (𝕜 : Type v) [Ring 𝕜]
 
-/-- The `p`-th **Betti number** of `K` over `𝕜`: the rank of the degree-`p` homology of the
-ordered simplicial chain complex. It is the junk value `0` when that homology has infinite
-rank. -/
+/-- The {lean}`p`-th *Betti number* of {lean}`K` over {lean}`𝕜`: the rank of the degree-{lean}`p`
+homology of the ordered simplicial chain complex. It is the junk value $`0` when that homology has
+infinite rank. -/
 def betti (K : AbstractSimplicialComplex ι) (p : ℕ) : ℕ :=
   finrank 𝕜 ((TauCeti.orderedSimplicialChainComplex K 𝕜).homology p)
 
@@ -122,7 +128,7 @@ theorem betti_def (K : AbstractSimplicialComplex ι) (p : ℕ) :
     K.betti 𝕜 p = finrank 𝕜 ((TauCeti.orderedSimplicialChainComplex K 𝕜).homology p) :=
   (rfl)
 
-/-- The Betti numbers vanish in every degree `p` such that every face has at most `p`
+/-- The Betti numbers vanish in every degree {lean}`p` such that every face has at most {lean}`p`
 vertices. -/
 theorem betti_eq_zero_of_forall_card_le [Nontrivial 𝕜] (K : AbstractSimplicialComplex ι) {p : ℕ}
     (h : ∀ σ ∈ K, σ.card ≤ p) : K.betti 𝕜 p = 0 := by
@@ -136,9 +142,9 @@ end Ring
 
 variable (𝕜 : Type v) [DivisionRing 𝕜]
 
-/-- **The Euler–Poincaré formula.** For a complex on a finite vertex type whose faces have at most
-`N` vertices, the Euler characteristic is the alternating sum `∑_{p < N} (-1) ^ p β_p` of the
-Betti numbers over any division ring. -/
+/-- *The Euler–Poincaré formula.* For a complex on a finite vertex type whose faces have at most
+{lean}`N` vertices, the Euler characteristic is the alternating sum $`\sum_{p < N} (-1)^p \beta_p`
+of the Betti numbers over any division ring. -/
 theorem eulerChar_eq_sum_betti [Finite ι] (K : AbstractSimplicialComplex ι) {N : ℕ}
     (hN : ∀ σ ∈ K, σ.card ≤ N) :
     K.eulerChar = ∑ p ∈ Finset.range N, (-1 : ℤ) ^ p * (K.betti 𝕜 p : ℤ) := by
@@ -162,8 +168,8 @@ theorem eulerChar_eq_sum_betti [Finite ι] (K : AbstractSimplicialComplex ι) {N
   exact h
 
 omit [LinearOrder ι] in
-/-- If the faces of `L` are those of `K` and one more face `σ` with `n + 1` vertices, the faces of
-`L` with `n + 1` vertices are those of `K` and `σ`. -/
+/-- If the faces of {lean}`L` are those of {lean}`K` and one more face {lean}`σ` with $`n + 1`
+vertices, the faces of {lean}`L` with $`n + 1` vertices are those of {lean}`K` and {lean}`σ`. -/
 theorem setOf_mem_card_eq_of_faces_eq_insert {K L : AbstractSimplicialComplex ι} {σ : Finset ι}
     (hL : L.faces = insert σ K.faces) {n : ℕ} (hσ : σ.card = n + 1) :
     {τ | τ ∈ L ∧ τ.card = n + 1} = insert σ {τ | τ ∈ K ∧ τ.card = n + 1} := by
@@ -177,9 +183,9 @@ theorem setOf_mem_card_eq_of_faces_eq_insert {K L : AbstractSimplicialComplex ι
   · rintro (rfl | ⟨h, h'⟩)
     exacts [⟨Or.inl rfl, hσ⟩, ⟨Or.inr h, h'⟩]
 
-/-- **Positive and negative simplices.** Adding to a complex on a finite vertex type one
-`(p + 1)`-simplex `σ` whose proper faces are present either raises `β_{p+1}` by one or lowers
-`β_p` by one, and changes no other Betti number. -/
+/-- *Positive and negative simplices.* Adding to a complex on a finite vertex type one
+$`(p + 1)`-simplex {lean}`σ` whose proper faces are present either raises $`\beta_{p+1}` by one or
+lowers $`\beta_p` by one, and changes no other Betti number. -/
 theorem betti_insert_face [Finite ι] {K L : AbstractSimplicialComplex ι} {σ : Finset ι}
     (hσK : σ ∉ K) (hL : L.faces = insert σ K.faces) {p : ℕ} (hσ : σ.card = p + 2) :
     (L.betti 𝕜 (p + 1) = K.betti 𝕜 (p + 1) + 1 ∧ ∀ q ≠ p + 1, L.betti 𝕜 q = K.betti 𝕜 q) ∨

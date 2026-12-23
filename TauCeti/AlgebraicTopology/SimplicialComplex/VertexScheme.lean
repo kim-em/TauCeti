@@ -7,38 +7,43 @@ module
 
 public import TauCeti.Analysis.Convex.SimplicialComplex.Basic
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Restriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The vertex scheme of a geometric simplicial complex
 
-A geometric simplicial complex `K` in a module `E` over an ordered ring `𝕜` (Mathlib's
-`Geometry.SimplicialComplex`) determines an abstract simplicial complex, its *vertex scheme*
-`K.vertexScheme`: the vertices are the points of `K.vertices`, and a finite set of vertices is a
-face exactly when it is a face of `K`. The faces of the vertex scheme correspond to the faces of
-`K` (`Geometry.SimplicialComplex.vertexSchemeFaceEquiv`), the vertices of each face are affinely
-independent, and a subcomplex `K ≤ L` induces a simplicial map of vertex schemes along the
-inclusion of vertices.
+A geometric simplicial complex $`K` in a module $`E` over an ordered ring $`\mathbb{k}` (Mathlib's
+{name}`Geometry.SimplicialComplex`) determines an abstract simplicial complex, its _vertex scheme_
+{forward}`Geometry.SimplicialComplex.vertexScheme` of $`K`: the vertices are the points of
+$`\operatorname{vertices}(K)`, and a finite set of vertices is a face exactly when it is a face of
+$`K`. The faces of the vertex scheme correspond to the faces of $`K`
+({forward}`Geometry.SimplicialComplex.vertexSchemeFaceEquiv`), the vertices of each face are
+affinely independent, and a subcomplex $`K \le L` induces a simplicial map of vertex schemes along
+the inclusion of vertices.
 
 ## Main definitions
 
-* `Geometry.SimplicialComplex.vertexScheme`: the abstract simplicial complex of a geometric one.
-* `Geometry.SimplicialComplex.vertexSchemeFaceEquiv`: the faces of the vertex scheme are the faces
-  of the geometric complex.
-* `Geometry.SimplicialComplex.vertexSchemeInclusion`: the simplicial map of vertex schemes induced
-  by a subcomplex.
+* {forward}`Geometry.SimplicialComplex.vertexScheme`: the abstract simplicial complex of a geometric
+  one.
+* {forward}`Geometry.SimplicialComplex.vertexSchemeFaceEquiv`: the faces of the vertex scheme are
+  the faces of the geometric complex.
+* {forward}`Geometry.SimplicialComplex.vertexSchemeInclusion`: the simplicial map of vertex schemes
+  induced by a subcomplex.
 
 ## Main results
 
-* `Geometry.SimplicialComplex.mem_faces_iff_exists_mem_vertexScheme`: the faces of `K` are exactly
-  the faces of its vertex scheme.
-* `Geometry.SimplicialComplex.affineIndependent_vertexScheme_face`: the vertices of a face of the
-  vertex scheme are affinely independent.
+* {forward}`Geometry.SimplicialComplex.mem_faces_iff_exists_mem_vertexScheme`: the faces of $`K` are
+  exactly the faces of its vertex scheme.
+* {forward}`Geometry.SimplicialComplex.affineIndependent_vertexScheme_face`: the vertices of a face
+  of the vertex scheme are affinely independent.
 
 ## References
 
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Springer (1972),
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Springer (1972),
   Chapter 2 (simplicial complexes and their vertex schemes).
-* E. H. Spanier, *Algebraic Topology*, McGraw-Hill (1966), Chapter 3, Section 1 (the vertex scheme
+* E. H. Spanier, _Algebraic Topology_, McGraw-Hill (1966), Chapter 3, Section 1 (the vertex scheme
   of a geometric complex).
 -/
 
@@ -51,8 +56,8 @@ namespace Geometry.SimplicialComplex
 variable {𝕜 E : Type*} [Ring 𝕜] [PartialOrder 𝕜] [AddCommGroup E] [Module 𝕜 E]
   (K : SimplicialComplex 𝕜 E)
 
-/-- The *vertex scheme* of a geometric simplicial complex `K`: the abstract simplicial complex on
-the vertices of `K` whose faces are the faces of `K`. -/
+/-- The _vertex scheme_ of a geometric simplicial complex {lean}`K`: the abstract simplicial complex
+on the vertices of {lean}`K` whose faces are the faces of {lean}`K`. -/
 def vertexScheme : AbstractSimplicialComplex K.vertices :=
   PreAbstractSimplicialComplex.toAbstractSimplicialComplex K.vertices
     (K.toPreAbstractSimplicialComplex.restrict K.vertices) fun v => by
@@ -60,7 +65,7 @@ def vertexScheme : AbstractSimplicialComplex K.vertices :=
         PreAbstractSimplicialComplex.mem_restrict_iff_map, Finset.map_singleton]
       exact v.property
 
-/-- Forgetting singletons, the vertex scheme is the restriction of `K` to its vertices. -/
+/-- Forgetting singletons, the vertex scheme is the restriction of {lean}`K` to its vertices. -/
 @[simp]
 theorem vertexScheme_toPreAbstractSimplicialComplex :
     K.vertexScheme.toPreAbstractSimplicialComplex =
@@ -78,7 +83,8 @@ theorem mem_vertexScheme_iff {σ : Finset K.vertices} :
   exact PreAbstractSimplicialComplex.mem_restrict_iff_map _ _ σ
 
 variable (K) in
-/-- The faces of the vertex scheme of `K` are the faces of `K`, read as finite sets of points. -/
+/-- The faces of the vertex scheme of {lean}`K` are the faces of {lean}`K`, read as finite sets of
+points. -/
 noncomputable def vertexSchemeFaceEquiv : Face K.vertexScheme ≃ K.faces :=
   -- `Equiv.finsetSubtypeComm` sends a finite set of vertices to its points, mapped along the
   -- subtype embedding as in `mem_vertexScheme_iff`; the `Iff.rfl` step restates that iff in the
@@ -87,14 +93,15 @@ noncomputable def vertexSchemeFaceEquiv : Face K.vertexScheme ≃ K.faces :=
     mem_vertexScheme_iff.trans Iff.rfl).trans
     (Equiv.subtypeSubtypeEquivSubtype fun hs _ => mem_vertices_of_mem_faces hs)
 
-/-- The face of `K` corresponding to a face of the vertex scheme is its set of points. -/
+/-- The face of {lean}`K` corresponding to a face of the vertex scheme is its set of points. -/
 @[simp]
 theorem vertexSchemeFaceEquiv_apply_coe (σ : Face K.vertexScheme) :
     (K.vertexSchemeFaceEquiv σ : Finset E) = σ.val.map (Embedding.subtype (· ∈ K.vertices)) := by
   ext x
   simp [vertexSchemeFaceEquiv, Equiv.finsetSubtypeComm_apply_coe]
 
-/-- The face of the vertex scheme corresponding to a face of `K` has the points of that face. -/
+/-- The face of the vertex scheme corresponding to a face of {lean}`K` has the points of that face.
+-/
 @[simp]
 theorem map_vertexSchemeFaceEquiv_symm_apply_coe (s : K.faces) :
     (K.vertexSchemeFaceEquiv.symm s).val.map (Embedding.subtype (· ∈ K.vertices)) = s := by
@@ -108,14 +115,15 @@ theorem mem_faces_iff_exists_mem_vertexScheme {s : Finset E} :
       map_vertexSchemeFaceEquiv_symm_apply_coe ⟨s, hs⟩⟩,
     fun ⟨_, hσ, hs⟩ => hs ▸ mem_vertexScheme_iff.mp hσ⟩
 
-/-- The points of a face of the vertex scheme are the points of the corresponding face of `K`. -/
+/-- The points of a face of the vertex scheme are the points of the corresponding face of {lean}`K`.
+-/
 theorem range_vertexScheme_face_coe (σ : Face K.vertexScheme) :
     range (fun a : σ.val => ((a : K.vertices) : E)) =
       (σ.val.map (Embedding.subtype (· ∈ K.vertices)) : Set E) := by
   ext x
   simp
 
-/-- The vertices of a face of the vertex scheme are affinely independent points of `E`. -/
+/-- The vertices of a face of the vertex scheme are affinely independent points of {lean}`E`. -/
 theorem affineIndependent_vertexScheme_face (σ : Face K.vertexScheme) :
     AffineIndependent 𝕜 fun a : σ.val => ((a : K.vertices) : E) :=
   (K.indep (mem_vertexScheme_iff.mp σ.property)).comp_embedding
@@ -124,8 +132,8 @@ theorem affineIndependent_vertexScheme_face (σ : Face K.vertexScheme) :
 
 /-! ### Subcomplexes -/
 
-/-- A subcomplex `K ≤ L` induces the simplicial map of vertex schemes sending each vertex of `K`
-to itself, as a vertex of `L`. -/
+/-- A subcomplex $`K \le L` induces the simplicial map of vertex schemes sending each vertex of
+{lean}`K` to itself, as a vertex of {lean}`L`. -/
 noncomputable def vertexSchemeInclusion {L : SimplicialComplex 𝕜 E} [DecidableEq L.vertices]
     (h : K ≤ L) :
     PreAbstractSimplicialComplex.SimplicialMap K.vertexScheme.toPreAbstractSimplicialComplex

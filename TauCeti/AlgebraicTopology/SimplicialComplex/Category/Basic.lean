@@ -7,35 +7,47 @@ module
 
 public import Mathlib.CategoryTheory.ConcreteCategory.Basic
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Maps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The category of simplicial complexes with ordered vertices
 
-`TauCeti.OrderedSimplicialComplexCat` bundles a linearly ordered vertex type with an abstract
-simplicial complex on it. Its morphisms are all simplicial maps: the vertex orders are not
+{forward}`TauCeti.OrderedSimplicialComplexCat` bundles a linearly ordered vertex type with an
+abstract simplicial complex on it. Its morphisms are all simplicial maps: the vertex orders are not
 required to be preserved. The orders only choose orientations of faces, as needed by the ordered
-simplicial chain complex (`TauCeti.orderedSimplicialChainComplex`), and its functoriality in
-arbitrary simplicial maps carries the reordering signs.
+simplicial chain complex
+({name (scope := "TauCeti.AlgebraicTopology.SimplicialComplex.ChainComplex")}`TauCeti.orderedSimplicialChainComplex`),
+and its functoriality in arbitrary simplicial maps carries the reordering signs.
 
-The ordered simplicial chains (`TauCeti.OrderedSimplicialComplexCat.chains`) and the geometric
-realization (`TauCeti.OrderedSimplicialComplexCat.realization`) are functors out of this
-category, and simplicial homology is naturally isomorphic to singular homology of the realization
-(`TauCeti.OrderedSimplicialComplexCat.homologyIsoSingularHomology`).
+The ordered simplicial chains
+({name (scope := "TauCeti.AlgebraicTopology.SimplicialComplex.InducedChainMap")}`TauCeti.OrderedSimplicialComplexCat.chains`)
+and the geometric realization
+({name (scope := "TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Map")}`TauCeti.OrderedSimplicialComplexCat.realization`)
+are functors out of this category, and simplicial homology is naturally isomorphic to singular
+homology of the realization
+({name (scope := "TauCeti.AlgebraicTopology.SimplicialComplex.Realization.CWComplex.Naturality")}`TauCeti.OrderedSimplicialComplexCat.homologyIsoSingularHomology`).
 
 ## Main definitions and results
 
-* `TauCeti.OrderedSimplicialComplexCat`: the bundled category, with object constructor `of`.
-* `TauCeti.OrderedSimplicialComplexCat.Hom.hom` and `TauCeti.OrderedSimplicialComplexCat.ofHom`:
-  conversions between categorical morphisms and simplicial maps.
-* `TauCeti.OrderedSimplicialComplexCat.hom_id`, `TauCeti.OrderedSimplicialComplexCat.hom_comp`:
-  identity and composition of the underlying simplicial maps.
-* `TauCeti.OrderedSimplicialComplexCat.hom_ofHom`, `TauCeti.OrderedSimplicialComplexCat.ofHom_hom`:
-  the conversion laws.
-* `TauCeti.OrderedSimplicialComplexCat.hom_ext`: equality of morphisms from their vertex maps.
+* {forward}`TauCeti.OrderedSimplicialComplexCat`: the bundled category, with object constructor
+  {forward (full := TauCeti.OrderedSimplicialComplexCat.of)}`of`.
+* {forward}`TauCeti.OrderedSimplicialComplexCat.Hom.hom` and
+  {forward}`TauCeti.OrderedSimplicialComplexCat.ofHom`: conversions between categorical morphisms
+  and simplicial maps.
+* {forward}`TauCeti.OrderedSimplicialComplexCat.hom_id`,
+  {forward}`TauCeti.OrderedSimplicialComplexCat.hom_comp`: identity and composition of the
+  underlying simplicial maps.
+* {forward}`TauCeti.OrderedSimplicialComplexCat.hom_ofHom`,
+  {forward}`TauCeti.OrderedSimplicialComplexCat.ofHom_hom`: the conversion laws.
+* {forward}`TauCeti.OrderedSimplicialComplexCat.hom_ext`: equality of morphisms from their vertex
+  maps.
 
 ## References
 
-* Mathlib's `Mathlib.Algebra.Category.ModuleCat.Basic`, for the concrete-category construction.
+* Mathlib's {module -checked}`Mathlib.Algebra.Category.ModuleCat.Basic`, for the concrete-category
+  construction.
 -/
 
 public section
@@ -70,7 +82,7 @@ abbrev of {ι : Type u} [LinearOrder ι] (K : AbstractSimplicialComplex ι) :
 /-- A simplicial map between bundled complexes. -/
 @[ext]
 structure Hom (X Y : OrderedSimplicialComplexCat.{u}) where
-  /-- The underlying simplicial map. Use `Hom.hom` to access it. -/
+  /-- The underlying simplicial map. Use {forward}`Hom.hom` to access it. -/
   hom' : PreAbstractSimplicialComplex.SimplicialMap X.complex.toPreAbstractSimplicialComplex
     Y.complex.toPreAbstractSimplicialComplex
 

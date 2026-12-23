@@ -7,97 +7,109 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Subdivision.Iterated.Ordered
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coefficients of the subdivision operator are orientation signs
 
-Let `c` be an ordered `n`-cell of a simplicial complex `K`, with vertices `c₀ < ⋯ < cₙ`. Its
-subdivision `Sd c` (`TauCeti.OrderedSimplicialChain.subdivision`) is a sum of the `n`-cells of the
-subdivision lying in `c`, each with coefficient `±1`. This file identifies the sign with an
-orientation: the coefficient of a cell `d` with vertices `d₀ < ⋯ < dₙ` is the sign of the
-determinant of the `(n + 1) × (n + 1)` matrix of the barycentric coordinates of the points
-`d₀, …, dₙ` with respect to `c₀, …, cₙ`. So `d` occurs with sign `+1` exactly when the affine map
-of the closed simplex of `d` onto its image in the closed simplex of `c`, read in the vertex
-orders, preserves orientation. For the edge `c = [v₀, v₁]` with barycenter `b`, the cells
-`[v₀, b]` and `[v₁, b]` have coordinate matrices with rows `(1, 0), (1/2, 1/2)` and
-`(0, 1), (1/2, 1/2)`, of determinants `1/2` and `-1/2`, and `Sd c = [v₀, b] - [v₁, b]`.
+Let $`c` be an ordered $`n`-cell of a simplicial complex $`K`, with vertices $`c_0 < \cdots < c_n`.
+Its subdivision $`\operatorname{Sd} c` ({name}`TauCeti.OrderedSimplicialChain.subdivision`) is a sum
+of the $`n`-cells of the subdivision lying in $`c`, each with coefficient $`\pm1`. This file
+identifies the sign with an orientation: the coefficient of a cell $`d` with vertices
+$`d_0 < \cdots < d_n` is the sign of the determinant of the $`(n + 1) \times (n + 1)` matrix of the
+barycentric coordinates of the points $`d_0, \ldots, d_n` with respect to $`c_0, \ldots, c_n`. So
+$`d` occurs with sign $`+1` exactly when the affine map of the closed simplex of $`d` onto its image
+in the closed simplex of $`c`, read in the vertex orders, preserves orientation. For the edge
+$`c = [v_0, v_1]` with barycenter $`b`, the cells $`[v_0, b]` and $`[v_1, b]` have coordinate
+matrices with rows $`(1, 0), (1/2, 1/2)` and $`(0, 1), (1/2, 1/2)`, of determinants $`1/2` and
+$`-1/2`, and $`\operatorname{Sd} c = [v_0, b] - [v_1, b]`.
 
-**The abstract statement.** The subdivision operator is defined for any choice `b τ` of a
-barycenter vertex for each face `τ` of `K`. Let `P τ` be a point for the barycenter of `τ`, given
-by barycentric coordinates that are positive exactly on the vertices of `τ`, for instance the
-barycenter itself. Every cell in the support of `Sd c` is spanned by the barycenters of a full
-flag `τ₀ < τ₁ < ⋯ < τₙ = c` of faces of `c`
-(`TauCeti.OrderedSimplicialChain.exists_strictMono_of_mem_support_subdivision`). If the
-barycenter assignment is injective, the coefficient of the cell `d` spanned by the barycenters of
-such a flag is the sign of the determinant of the matrix `(P τᵢ cⱼ)ᵢⱼ`
-(`TauCeti.OrderedSimplicialChain.subdivision_single_apply_eq_sign_det`). The proof is by
-induction on `n`, following the recursion `Sd c = (-1) ^ n (Sd ∂c) * b c`: the face `τₙ₋₁` is the
-face of `c` opposite one vertex `cⱼ`, which is the only face whose subdivision contributes. On the
-other side the column of `cⱼ` vanishes except in the last row, so expanding the determinant along
-it gives the same sign `(-1) ^ (n + j)`.
+*The abstract statement.* The subdivision operator is defined for any choice $`b \tau` of a
+barycenter vertex for each face $`\tau` of $`K`. Let $`P \tau` be a point for the barycenter of
+$`\tau`, given by barycentric coordinates that are positive exactly on the vertices of $`\tau`, for
+instance the barycenter itself. Every cell in the support of $`\operatorname{Sd} c` is spanned by
+the barycenters of a full flag $`\tau_0 < \tau_1 < \cdots < \tau_n = c` of faces of $`c`
+({name}`TauCeti.OrderedSimplicialChain.exists_strictMono_of_mem_support_subdivision`). If the
+barycenter assignment is injective, the coefficient of the cell $`d` spanned by the barycenters of
+such a flag is the sign of the determinant of the matrix $`(P \tau_i c_j)_{ij}`
+({forward}`TauCeti.OrderedSimplicialChain.subdivision_single_apply_eq_sign_det`). The proof is by
+induction on $`n`, following the recursion
+$`\operatorname{Sd} c = (-1)^n (\operatorname{Sd} \partial c) * b c`: the face $`\tau_{n-1}` is the
+face of $`c` opposite one vertex $`c_j`, which is the only face whose subdivision contributes. On
+the other side the column of $`c_j` vanishes except in the last row, so expanding the determinant
+along it gives the same sign $`(-1)^{n + j}`.
 
-**The barycentric subdivision.** For the barycentric subdivision with its vertices ordered by a
-linear extension of inclusion (`AbstractSimplicialComplex.orderedBarycentricSubdivision`), a cell
-`d` all of whose vertices are faces of `c` has coefficient the sign of the determinant of the
-barycentric coordinates, with respect to `c₀, …, cₙ`, of the images of `d₀, …, dₙ` under the
-canonical homeomorphism `|sd K| ≃ₜ |K|`
-(`TauCeti.OrderedSimplicialChain.subdivision_subdivisionBarycenter_single_apply_eq_sign_det`);
-the other cells have coefficient `0`
-(`TauCeti.OrderedSimplicialChain.exists_le_eq_of_mem_support_subdivision`).
+*The barycentric subdivision.* For the barycentric subdivision with its vertices ordered by a linear
+extension of inclusion ({name}`AbstractSimplicialComplex.orderedBarycentricSubdivision`), a cell
+$`d` all of whose vertices are faces of $`c` has coefficient the sign of the determinant of the
+barycentric coordinates, with respect to $`c_0, \ldots, c_n`, of the images of $`d_0, \ldots, d_n`
+under the canonical homeomorphism $`|sd K| \simeq_t |K|`
+({forward}`TauCeti.OrderedSimplicialChain.subdivision_subdivisionBarycenter_single_apply_eq_sign_det`);
+the other cells have coefficient $`0`
+({name}`TauCeti.OrderedSimplicialChain.exists_le_eq_of_mem_support_subdivision`).
 
-**Iterated subdivisions.** The same holds for the iterated subdivision `Sd^r` of the ordered tower
-`sd^r K`, with the canonical homeomorphism `b_r : |sd^r K| ≃ₜ |K|`, and here the cells which may
-occur can be named: they are the `n`-cells `d` of `sd^r K` which `b_r` maps into the closed simplex
-of `c`. Each such cell has coefficient the sign of the determinant `det H_d` of the barycentric
-coordinates, with respect to `c₀, …, cₙ`, of the images of its vertices under `b_r`
-(`TauCeti.OrderedSimplicialChain.iteratedSubdivision_single_apply_eq_sign_det`), and `det H_d ≠ 0`
-(`AbstractSimplicialComplex.`
-`det_orderedIteratedBarycentricSubdivisionRealizationHomeomorph_ne_zero`), so
+*Iterated subdivisions.* The same holds for the iterated subdivision $`\operatorname{Sd}^r` of the
+ordered tower $`sd^r K`, with the canonical homeomorphism $`b_r : |sd^r K| \simeq_t |K|`, and here
+the cells which may occur can be named: they are the $`n`-cells $`d` of $`sd^r K` which $`b_r` maps
+into the closed simplex of $`c`. Each such cell has coefficient the sign of the determinant
+$`\det H_d` of the barycentric coordinates, with respect to $`c_0, \ldots, c_n`, of the images of
+its vertices under $`b_r`
+({forward}`TauCeti.OrderedSimplicialChain.iteratedSubdivision_single_apply_eq_sign_det`), and
+$`\det H_d \ne 0` ({name}`AbstractSimplicialComplex`.
+{forward (full := AbstractSimplicialComplex.det_orderedIteratedBarycentricSubdivisionRealizationHomeomorph_ne_zero)}`det_orderedIteratedBarycentricSubdivisionRealizationHomeomorph_ne_zero`),
+so
 
-`Sd^r c = ∑_d sign (det H_d) • d`
+$`\operatorname{Sd}^r c = \sum_d \operatorname{sign}(\det H_d) \cdot d`
 
-(`TauCeti.OrderedSimplicialChain.iteratedSubdivision_single_eq_sum`), and over a nontrivial ring
-these cells are exactly the support of `Sd^r c`
-(`TauCeti.OrderedSimplicialChain.mem_support_iteratedSubdivision_single_iff`). The proof is by
-induction on `r`. A cell `d` of `sd (sd^r K)` inside `c` lies in the subdivision of its largest
-vertex `e`, a face of `sd^r K`. This face has at least `n + 1` vertices, being the top of a chain
-of `n + 1` faces, and `b_r` maps it into `c` without lowering its dimension
-(`AbstractSimplicialComplex.`
-`card_le_card_biUnion_support_orderedIteratedBarycentricSubdivisionRealizationHomeomorph`), so `e`
-is an `n`-cell inside `c`. The coefficient of `d` in `Sd^(r + 1) c` is the product of those of `e`
-in `Sd^r c` and of `d` in `Sd e` (`TauCeti.OrderedSimplicialChain.subdivision_apply_eq_mul`).
-Since `b_r` is linear in barycentric coordinates
-(`AbstractSimplicialComplex.orderedIteratedBarycentricSubdivisionRealizationHomeomorph_apply`), the
-coordinate matrix of `d` with respect to `c` is the product of those of `d` with respect to `e` and
-of `e` with respect to `c`, so the signs multiply and the determinants stay nonzero.
+({forward}`TauCeti.OrderedSimplicialChain.iteratedSubdivision_single_eq_sum`), and over a nontrivial
+ring these cells are exactly the support of $`\operatorname{Sd}^r c`
+({forward}`TauCeti.OrderedSimplicialChain.mem_support_iteratedSubdivision_single_iff`). The proof is
+by induction on $`r`. A cell $`d` of $`sd(sd^r K)` inside $`c` lies in the subdivision of its
+largest vertex $`e`, a face of $`sd^r K`. This face has at least $`n + 1` vertices, being the top of
+a chain of $`n + 1` faces, and $`b_r` maps it into $`c` without lowering its dimension
+({name}`AbstractSimplicialComplex`.
+{name (full := AbstractSimplicialComplex.card_le_card_biUnion_support_orderedIteratedBarycentricSubdivisionRealizationHomeomorph)}`card_le_card_biUnion_support_orderedIteratedBarycentricSubdivisionRealizationHomeomorph`),
+so $`e` is an $`n`-cell inside $`c`. The coefficient of $`d` in $`\operatorname{Sd}^{r + 1} c` is
+the product of those of $`e` in $`\operatorname{Sd}^r c` and of $`d` in $`\operatorname{Sd} e`
+({name}`TauCeti.OrderedSimplicialChain.subdivision_apply_eq_mul`). Since $`b_r` is linear in
+barycentric coordinates
+({name}`AbstractSimplicialComplex.orderedIteratedBarycentricSubdivisionRealizationHomeomorph_apply`),
+the coordinate matrix of $`d` with respect to $`c` is the product of those of $`d` with respect to
+$`e` and of $`e` with respect to $`c`, so the signs multiply and the determinants stay nonzero.
 
 These signs are the orientation signs of the simplicial proof of the Lefschetz–Hopf fixed point
-theorem. For a simplicial approximation `a : sd^r K → K` of a self-map `φ` of `|K|`, the diagonal
-entry of the chain map `a_# ∘ Sd^r` at a cell `c` is, by the sum formula above, the sum over the
-cells `d` inside `c` of `sign (det H_d)` times the coefficient of `c` in `a_# d`, which is the sign
-of the vertex permutation when `a` maps `d` onto `c` and `0` otherwise; each nonzero product is
-the sign of the determinant of the affine map from the closed simplex of `d` onto that of `c`.
+theorem. For a simplicial approximation $`a : sd^r K \to K` of a self-map $`\varphi` of $`|K|`, the
+diagonal entry of the chain map $`a_\# \circ \operatorname{Sd}^r` at a cell $`c` is, by the sum
+formula above, the sum over the cells $`d` inside $`c` of $`\operatorname{sign}(\det H_d)` times the
+coefficient of $`c` in $`a_\# d`, which is the sign of the vertex permutation when $`a` maps $`d`
+onto $`c` and $`0` otherwise; each nonzero product is the sign of the determinant of the affine map
+from the closed simplex of $`d` onto that of $`c`.
 
 ## Main results
 
-* `TauCeti.OrderedSimplicialChain.subdivision_single_apply_eq_sign_det`: the coefficient of a
-  flag cell is the sign of the determinant of the barycentric coordinates of its vertices.
-* `TauCeti.OrderedSimplicialChain.subdivision_subdivisionBarycenter_single_apply_eq_sign_det`: the
-  same for the barycentric subdivision, with the coordinates of the canonical homeomorphism.
-* `TauCeti.OrderedSimplicialChain.iteratedSubdivision_single_apply_eq_sign_det`: the same for the
-  iterated subdivision, with the coordinates of `b_r`, for every cell which `b_r` maps into `c`.
-* `AbstractSimplicialComplex.`
-  `det_orderedIteratedBarycentricSubdivisionRealizationHomeomorph_ne_zero`: these determinants do
-  not vanish.
-* `TauCeti.OrderedSimplicialChain.mem_support_iteratedSubdivision_single_iff`: over a nontrivial
-  ring, the cells occurring in `Sd^r c` are those which `b_r` maps into `c`.
-* `TauCeti.OrderedSimplicialChain.iteratedSubdivision_single_eq_sum`: `Sd^r c` as an explicit sum.
+* {forward}`TauCeti.OrderedSimplicialChain.subdivision_single_apply_eq_sign_det`: the coefficient of
+  a flag cell is the sign of the determinant of the barycentric coordinates of its vertices.
+* {forward}`TauCeti.OrderedSimplicialChain.subdivision_subdivisionBarycenter_single_apply_eq_sign_det`:
+  the same for the barycentric subdivision, with the coordinates of the canonical homeomorphism.
+* {forward}`TauCeti.OrderedSimplicialChain.iteratedSubdivision_single_apply_eq_sign_det`: the same
+  for the iterated subdivision, with the coordinates of $`b_r`, for every cell which $`b_r` maps
+  into $`c`.
+* {name}`AbstractSimplicialComplex`.
+  {forward (full := AbstractSimplicialComplex.det_orderedIteratedBarycentricSubdivisionRealizationHomeomorph_ne_zero)}`det_orderedIteratedBarycentricSubdivisionRealizationHomeomorph_ne_zero`:
+  these determinants do not vanish.
+* {forward}`TauCeti.OrderedSimplicialChain.mem_support_iteratedSubdivision_single_iff`: over a
+  nontrivial ring, the cells occurring in $`\operatorname{Sd}^r c` are those which $`b_r` maps into
+  $`c`.
+* {forward}`TauCeti.OrderedSimplicialChain.iteratedSubdivision_single_eq_sum`:
+  $`\operatorname{Sd}^r c` as an explicit sum.
 
 ## References
 
-* J. R. Munkres, *Elements of Algebraic Topology*, Addison-Wesley, 1984, §17 (the subdivision
+* J. R. Munkres, _Elements of Algebraic Topology_, Addison-Wesley, 1984, §17 (the subdivision
   operator) and §22 (the Lefschetz fixed-point theorem).
-* H. Hopf, *Über die algebraische Anzahl von Fixpunkten*, Math. Z. 29 (1929), 493–524.
+* H. Hopf, _Über die algebraische Anzahl von Fixpunkten_, Math. Z. 29 (1929), 493–524.
 -/
 
 public section
@@ -118,10 +130,10 @@ variable {α ι : Type*} [LinearOrder α] [LinearOrder ι]
 
 variable (P : TauCeti.SetLike.Face K → α → ℝ)
 
-/-- The determinant step: the matrix of the coordinates `P τᵢ cⱼ` of a full flag of an
-`(n + 1)`-cell `c` has its column `j₀` zero except in the last row, when `τₙ` is the face of `c`
-opposite `c j₀`; its determinant has the sign `(-1) ^ (n + 1 + j₀)` times that of the matrix of
-the flag of that face. -/
+/-- The determinant step: the matrix of the coordinates $`P \tau_i c_j` of a full flag of an
+$`(n + 1)`-cell {lean}`c` has its column {lean}`j₀` zero except in the last row, when $`\tau_n` is
+the face of {lean}`c` opposite $`c j_0`; its determinant has the sign $`(-1)^{n + 1 + j_0}` times
+that of the matrix of the flag of that face. -/
 private theorem sign_det_succ (hP₀ : ∀ τ v, v ∉ τ.val → P τ v = 0)
     (hP : ∀ τ v, v ∈ τ.val → 0 < P τ v) {n : ℕ} (c : RealizationCell K (n + 1))
     {τ : Fin (n + 2) → TauCeti.SetLike.Face K} (hτ : StrictMono τ)
@@ -148,9 +160,9 @@ private theorem sign_det_succ (hP₀ : ∀ τ v, v ∉ τ.val → P τ v = 0)
     Fin.val_last, sign_mul, sign_pow, sign_pos hpos, mul_one,
     sign_neg (by norm_num : (-1 : ℝ) < 0)]
 
-/-- The chain step: the coefficient of a cone `d` on the subdivision of the boundary of
-`c` comes from the single face `c.face j₀` whose subdivision contains the face of `d` opposite
-its last vertex. -/
+/-- The chain step: the coefficient of a cone {lean}`d` on the subdivision of the boundary of
+{lean}`c` comes from the single face {lean}`c.face j₀` whose subdivision contains the face of
+{lean}`d` opposite its last vertex. -/
 private theorem subdivision_succ_single_apply (hb : Function.Injective b) {n : ℕ}
     (c : RealizationCell K (n + 1)) (d : RealizationCell L (n + 1))
     {τ : Fin (n + 2) → TauCeti.SetLike.Face K} (hbτ : ∀ i, b (τ i) = d.vertexEmbedding i)
@@ -190,8 +202,9 @@ private theorem subdivision_succ_single_apply (hb : Function.Injective b) {n : �
     exact hj (c.face_injective (RealizationCell.ext heq)).symm
   · exact fun h ↦ absurd (Finset.mem_univ j₀) h
 
-/-- The face before the last of a full flag `τ₀ < ⋯ < τₙ₊₁ = c` of an `(n + 1)`-cell `c` has
-`n + 1` vertices, so it is the face of `c` opposite one of its vertices. -/
+/-- The face before the last of a full flag $`\tau_0 < \cdots < \tau_{n+1} = c` of an
+$`(n + 1)`-cell {lean}`c` has $`n + 1` vertices, so it is the face of {lean}`c` opposite one of its
+vertices. -/
 private theorem exists_face_eq_of_strictMono {n : ℕ} (c : RealizationCell K (n + 1))
     {τ : Fin (n + 2) → TauCeti.SetLike.Face K} (hτ : StrictMono τ)
     (hτc : τ (Fin.last (n + 1)) = c.val) :
@@ -208,8 +221,8 @@ private theorem exists_face_eq_of_strictMono {n : ℕ} (c : RealizationCell K (n
     (SetLike.face_le_iff.mp (hτc ▸ hτ.monotone (Fin.le_last _)))
   exact ⟨j₀, congrArg Subtype.val hj₀⟩
 
-/-- The matrix `(P τᵢ cⱼ)ᵢⱼ` of the coordinates of points for the barycenters of a full flag
-`τ₀ < ⋯ < τₙ = c` of faces of an `n`-cell `c` is invertible. -/
+/-- The matrix $`(P \tau_i c_j)_{ij}` of the coordinates of points for the barycenters of a full
+flag $`\tau_0 < \cdots < \tau_n = c` of faces of an {lean}`n`-cell {lean}`c` is invertible. -/
 private theorem det_ne_zero_of_strictMono (hP₀ : ∀ τ v, v ∉ τ.val → P τ v = 0)
     (hP : ∀ τ v, v ∈ τ.val → 0 < P τ v) {n : ℕ} (c : RealizationCell K n)
     {τ : Fin (n + 1) → TauCeti.SetLike.Face K} (hτ : StrictMono τ)
@@ -226,12 +239,14 @@ private theorem det_ne_zero_of_strictMono (hP₀ : ∀ τ v, v ∉ τ.val → P 
     exact mul_ne_zero (pow_ne_zero _ (by decide))
       (sign_ne_zero.mpr (ih (c.face j₀) (hτ.comp Fin.strictMono_castSucc) hj₀.symm))
 
-/-- **The coefficients of the subdivision operator are orientation signs.** Let `P τ` be a point
-for the barycenter of each face `τ` of `K`, with barycentric coordinates positive exactly on the
-vertices of `τ`, and let the barycenter vertices `b τ` be distinct. If an `n`-cell `d` has vertices
-`b τ₀ < ⋯ < b τₙ` for a strictly increasing chain of faces `τ₀ < ⋯ < τₙ = c` of the `n`-cell `c`,
-then the coefficient of `d` in `Sd c` is the sign of the determinant of the matrix `(P τᵢ cⱼ)ᵢⱼ` of
-the coordinates of these barycenters with respect to the vertices `c₀ < ⋯ < cₙ` of `c`. -/
+/-- *The coefficients of the subdivision operator are orientation signs.* Let $`P \tau` be a point
+for the barycenter of each face {lean}`τ` of {lean}`K`, with barycentric coordinates positive
+exactly on the vertices of {lean}`τ`, and let the barycenter vertices $`b \tau` be distinct. If an
+{lean}`n`-cell {lean}`d` has vertices $`b \tau_0 < \cdots < b \tau_n` for a strictly increasing
+chain of faces $`\tau_0 < \cdots < \tau_n = c` of the {lean}`n`-cell {lean}`c`, then the coefficient
+of {lean}`d` in $`\operatorname{Sd} c` is the sign of the determinant of the matrix
+$`(P \tau_i c_j)_{ij}` of the coordinates of these barycenters with respect to the vertices
+$`c_0 < \cdots < c_n` of {lean}`c`. -/
 theorem subdivision_single_apply_eq_sign_det (hb : Function.Injective b)
     (hP₀ : ∀ τ v, v ∉ τ.val → P τ v = 0) (hP : ∀ τ v, v ∈ τ.val → 0 < P τ v) {n : ℕ}
     (c : RealizationCell K n) (d : RealizationCell L n)
@@ -255,8 +270,8 @@ theorem subdivision_single_apply_eq_sign_det (hb : Function.Injective b)
       SignType.coe_neg_one, ← pow_add]
 
 omit [LinearOrder α] in
-/-- The faces of `K` standing for the vertices `d₀ < ⋯ < dₙ` of a cell `d` of the barycentric
-subdivision form a strictly increasing chain. -/
+/-- The faces of {lean}`K` standing for the vertices $`d_0 < \cdots < d_n` of a cell {lean}`d` of
+the barycentric subdivision form a strictly increasing chain. -/
 private theorem strictMono_subdivisionFace {n : ℕ}
     (d : RealizationCell (orderedBarycentricSubdivision K) n) :
     StrictMono fun i ↦ (⟨subdivisionFace K (d.vertexEmbedding i), subdivisionFace_mem K _⟩ :
@@ -269,8 +284,8 @@ private theorem strictMono_subdivisionFace {n : ℕ}
   · exact absurd (le_of_subdivisionFace_subset K h) hlt.not_ge
 
 omit [LinearOrder α] in
-/-- The largest vertex of an `n`-cell `d` of the barycentric subdivision is a face with at least
-`n + 1` vertices, as the top of a chain of `n + 1` faces. -/
+/-- The largest vertex of an {lean}`n`-cell {lean}`d` of the barycentric subdivision is a face with
+at least $`n + 1` vertices, as the top of a chain of $`n + 1` faces. -/
 private theorem add_one_le_card_subdivisionFace_last {n : ℕ}
     (d : RealizationCell (orderedBarycentricSubdivision K) n) :
     n + 1 ≤ (subdivisionFace K (d.vertexEmbedding (Fin.last n))).card := by
@@ -289,8 +304,9 @@ private theorem faceBarycenter_pos_of_mem (σ : TauCeti.SetLike.Face K) {v : α}
   simp [hv, σ.val.card_pos.mpr ⟨v, hv⟩]
 
 omit [LinearOrder α] in
-/-- If all the vertices of a cell `d` of the barycentric subdivision are faces of the `n`-cell
-`c`, then its largest vertex is `c`, as the top of a chain of `n + 1` faces of `c`. -/
+/-- If all the vertices of a cell {lean}`d` of the barycentric subdivision are faces of the
+{lean}`n`-cell {lean}`c`, then its largest vertex is {lean}`c`, as the top of a chain of $`n + 1`
+faces of {lean}`c`. -/
 private theorem subdivisionFace_last_eq {n : ℕ} (c : RealizationCell K n)
     (d : RealizationCell (orderedBarycentricSubdivision K) n)
     (hd : ∀ i, subdivisionFace K (d.vertexEmbedding i) ⊆ c.val.val) :
@@ -300,9 +316,9 @@ private theorem subdivisionFace_last_eq {n : ℕ} (c : RealizationCell K n)
   rw [c.property]
   exact add_one_le_card_subdivisionFace_last d
 
-/-- The coordinates of the barycenters of the faces standing for the vertices of a cell `d` of
+/-- The coordinates of the barycenters of the faces standing for the vertices of a cell {lean}`d` of
 the barycentric subdivision are those of the images of these vertices under the canonical
-homeomorphism `|sd K| ≃ₜ |K|`. -/
+homeomorphism $`|sd K| \simeq_t |K|`. -/
 private theorem of_faceBarycenter_eq {n : ℕ} (w : Fin (n + 1) → α)
     (d : RealizationCell (orderedBarycentricSubdivision K) n) :
     (of fun i j ↦ faceBarycenter K
@@ -313,13 +329,14 @@ private theorem of_faceBarycenter_eq {n : ℕ} (w : Fin (n + 1) → α)
   ext i j
   simp [subdivisionFace_def]
 
-/-- **The coefficients of the barycentric subdivision operator are orientation signs.** Let `c`
-be an `n`-cell of `K` and `d` an `n`-cell of its barycentric subdivision all of whose vertices
-are faces of `c`. The coefficient of `d` in the subdivision `Sd c` is the sign of the determinant
-of the matrix of the barycentric coordinates, with respect to the vertices `c₀ < ⋯ < cₙ` of `c`,
-of the images of the vertices `d₀ < ⋯ < dₙ` of `d` under the canonical homeomorphism
-`|sd K| ≃ₜ |K|`, the barycenters of the faces `d₀, …, dₙ`. The cells with a vertex that is not a
-face of `c` have coefficient `0` (`exists_le_eq_of_mem_support_subdivision`). -/
+/-- *The coefficients of the barycentric subdivision operator are orientation signs.* Let {lean}`c`
+be an {lean}`n`-cell of {lean}`K` and {lean}`d` an {lean}`n`-cell of its barycentric subdivision all
+of whose vertices are faces of {lean}`c`. The coefficient of {lean}`d` in the subdivision
+$`\operatorname{Sd} c` is the sign of the determinant of the matrix of the barycentric coordinates,
+with respect to the vertices $`c_0 < \cdots < c_n` of {lean}`c`, of the images of the vertices
+$`d_0 < \cdots < d_n` of {lean}`d` under the canonical homeomorphism $`|sd K| \simeq_t |K|`, the
+barycenters of the faces $`d_0, \ldots, d_n`. The cells with a vertex that is not a face of
+{lean}`c` have coefficient $`0` ({name}`exists_le_eq_of_mem_support_subdivision`). -/
 theorem subdivision_subdivisionBarycenter_single_apply_eq_sign_det {n : ℕ}
     (c : RealizationCell K n) (d : RealizationCell (orderedBarycentricSubdivision K) n)
     (hd : ∀ i, subdivisionFace K (d.vertexEmbedding i) ⊆ c.val.val) :
@@ -334,9 +351,9 @@ theorem subdivision_subdivisionBarycenter_single_apply_eq_sign_det {n : ℕ}
     (subdivisionFace_last_eq c d hd)]
   exact congrArg (fun M ↦ (SignType.sign M.det : R)) (of_faceBarycenter_eq c.vertexEmbedding d)
 
-/-- The matrix of the barycentric coordinates, with respect to the vertices of `c`, of the images
-under `|sd K| ≃ₜ |K|` of the vertices of a cell `d` of the barycentric subdivision whose vertices
-are faces of `c` is invertible. -/
+/-- The matrix of the barycentric coordinates, with respect to the vertices of {lean}`c`, of the
+images under $`|sd K| \simeq_t |K|` of the vertices of a cell {lean}`d` of the barycentric
+subdivision whose vertices are faces of {lean}`c` is invertible. -/
 private theorem det_orderedBarycentricSubdivisionRealizationHomeomorph_ne_zero {n : ℕ}
     (c : RealizationCell K n) (d : RealizationCell (orderedBarycentricSubdivision K) n)
     (hd : ∀ i, subdivisionFace K (d.vertexEmbedding i) ⊆ c.val.val) :
@@ -349,10 +366,10 @@ private theorem det_orderedBarycentricSubdivisionRealizationHomeomorph_ne_zero {
     (strictMono_subdivisionFace d)
     (subdivisionFace_last_eq c d hd)
 
-/-- If all the vertices of a cell `d` of the barycentric subdivision are faces of a cell `e`,
-the matrix of linear combinations `B` read at the images of the vertices of `d` in `|K|` is the
-product of the coordinate matrix of these images with respect to `e` and the matrix
-`(B eₖ wⱼ)ₖⱼ`. -/
+/-- If all the vertices of a cell {lean}`d` of the barycentric subdivision are faces of a cell
+{lean}`e`, the matrix of linear combinations {lean}`B` read at the images of the vertices of
+{lean}`d` in $`|K|` is the product of the coordinate matrix of these images with respect to
+{lean}`e` and the matrix $`(B e_k w_j)_{kj}`. -/
 private theorem of_linearCombination_eq_mul {γ : Type*} {n : ℕ} (B : α → γ →₀ ℝ)
     (w : Fin (n + 1) → γ) {e : RealizationCell K n}
     {d : RealizationCell (orderedBarycentricSubdivision K) n}
@@ -375,11 +392,12 @@ private theorem of_linearCombination_eq_mul {γ : Type*} {n : ℕ} (B : α → �
   simp only [Matrix.mul_apply, of_apply,
     RealizationCell.linearCombination_apply_eq_sum_vertexEmbedding (hsupp i)]
 
-/-- The inductive step for iterated subdivisions: if the coefficient in a chain `z` of a cell `e`
-of `K` is the sign of the determinant of the matrix `(B eᵢ wⱼ)ᵢⱼ`, then every cell `d` of the
-subdivision of `e` whose vertices are faces of `e` and whose last vertex is the barycenter of `e`
-has coefficient in `Sd z` the sign of the determinant of the matrix whose entries are the same
-linear combinations `B` read at the images of its vertices in `|K|`. -/
+/-- The inductive step for iterated subdivisions: if the coefficient in a chain {lean}`z` of a cell
+{lean}`e` of {lean}`K` is the sign of the determinant of the matrix $`(B e_i w_j)_{ij}`, then every
+cell {lean}`d` of the subdivision of {lean}`e` whose vertices are faces of {lean}`e` and whose last
+vertex is the barycenter of {lean}`e` has coefficient in $`\operatorname{Sd} z` the sign of the
+determinant of the matrix whose entries are the same linear combinations {lean}`B` read at the
+images of its vertices in $`|K|`. -/
 private theorem subdivision_apply_eq_sign_det_linearCombination {γ : Type*} {n : ℕ}
     (B : α → γ →₀ ℝ) (w : Fin (n + 1) → γ) (z : OrderedSimplicialChain K R n)
     {e : RealizationCell K n}
@@ -395,9 +413,10 @@ private theorem subdivision_apply_eq_sign_det_linearCombination {γ : Type*} {n 
     subdivision_subdivisionBarycenter_single_apply_eq_sign_det e d hsub, ← SignType.coe_mul,
     ← sign_mul, mul_comm, ← det_mul, of_linearCombination_eq_mul B w hsub]
 
-/-- The determinant counterpart of `subdivision_apply_eq_sign_det_linearCombination`: if the
-matrix `(B eᵢ wⱼ)ᵢⱼ` is invertible, so is the matrix of the combinations `B` read at the images
-of the vertices of a cell `d` of the subdivision whose vertices are faces of `e`. -/
+/-- The determinant counterpart of {name}`subdivision_apply_eq_sign_det_linearCombination`: if the
+matrix $`(B e_i w_j)_{ij}` is invertible, so is the matrix of the combinations {lean}`B` read at the
+images of the vertices of a cell {lean}`d` of the subdivision whose vertices are faces of {lean}`e`.
+-/
 private theorem det_linearCombination_ne_zero {γ : Type*} {n : ℕ} (B : α → γ →₀ ℝ)
     (w : Fin (n + 1) → γ) {e : RealizationCell K n}
     (he : (of fun i j ↦ B (e.vertexEmbedding i) (w j)).det ≠ 0)
@@ -418,9 +437,9 @@ namespace OrderedSimplicialChain
 variable {α : Type*} [LinearOrder α] (K : _root_.AbstractSimplicialComplex α)
   {R : Type*} [Ring R]
 
-/-- At level `0`: a cell `d` of `sd^0 K = K` which `b_0` maps into the closed simplex of the cell
-`c` is `c`, and the coordinate matrix of its vertices with respect to those of `c` is the
-identity. -/
+/-- At level $`0`: a cell {lean}`d` of $`sd^0 K = K` which $`b_0` maps into the closed simplex of
+the cell {lean}`c` is {lean}`c`, and the coordinate matrix of its vertices with respect to those of
+{lean}`c` is the identity. -/
 private theorem eq_and_of_eq_one_of_forall_support_subset_zero {n : ℕ}
     (c : RealizationCell K n) {d : RealizationCell (K.orderedIteratedBarycentricSubdivision 0).2 n}
     (hd : ∀ i, (K.orderedIteratedBarycentricSubdivisionRealizationHomeomorph 0
@@ -446,10 +465,11 @@ private theorem eq_and_of_eq_one_of_forall_support_subset_zero {n : ℕ}
     (vertex K (c.vertexEmbedding i)) : α →₀ ℝ) (c.vertexEmbedding j)) = 1
   simpa using h
 
-/-- A cell `d` of `sd^(r + 1) K` which `b_(r + 1)` maps into the closed simplex of an `n`-cell `c`
-of `K` lies in the subdivision of an `n`-cell `e` of `sd^r K` which `b_r` maps into that simplex:
-the largest vertex of `d`, a face of `sd^r K`, has at least `n + 1` vertices as the top of a chain
-of `n + 1` faces, and at most `n + 1` since `b_r` does not lower dimension. -/
+/-- A cell {lean}`d` of $`sd^{r + 1} K` which $`b_{r + 1}` maps into the closed simplex of an
+{lean}`n`-cell {lean}`c` of {lean}`K` lies in the subdivision of an {lean}`n`-cell $`e` of $`sd^r K`
+which $`b_r` maps into that simplex: the largest vertex of {lean}`d`, a face of $`sd^r K`, has at
+least $`n + 1` vertices as the top of a chain of $`n + 1` faces, and at most $`n + 1` since $`b_r`
+does not lower dimension. -/
 private theorem exists_cell_of_forall_support_subset_succ (r : ℕ) {n : ℕ}
     (c : RealizationCell K n)
     {d : RealizationCell (K.orderedIteratedBarycentricSubdivision (r + 1)).2 n}
@@ -480,9 +500,9 @@ private theorem exists_cell_of_forall_support_subset_succ (r : ℕ) {n : ℕ}
     fun i ↦ SetLike.face_le_iff.mp (hτ.monotone (Fin.le_last i)),
     subdivisionFace_injective L (subdivisionFace_subdivisionBarycenter L _)⟩
 
-/-- The coordinate matrix of the images under `b_(r + 1) = b_r ∘ b_1` of the vertices of a cell `d`
-of `sd^(r + 1) K` is the matrix of the linear combinations, with the weights of the images under
-`b_1`, of the images under `b_r` of the vertices of `sd^r K`. -/
+/-- The coordinate matrix of the images under $`b_{r + 1} = b_r \circ b_1` of the vertices of a cell
+{lean}`d` of $`sd^{r + 1} K` is the matrix of the linear combinations, with the weights of the
+images under $`b_1`, of the images under $`b_r` of the vertices of $`sd^r K`. -/
 private theorem of_succ_eq_of_linearCombination (r : ℕ) {n : ℕ} (w : Fin (n + 1) → α)
     (d : RealizationCell (K.orderedIteratedBarycentricSubdivision (r + 1)).2 n) :
     (of fun i j ↦ (K.orderedIteratedBarycentricSubdivisionRealizationHomeomorph (r + 1)
@@ -498,13 +518,14 @@ private theorem of_succ_eq_of_linearCombination (r : ℕ) {n : ℕ} (w : Fin (n 
   -- The two vertices agree after unfolding `sd^(r + 1) K` to the subdivision of `sd^r K`.
   rfl
 
-/-- **The coefficients of the iterated subdivision operator are orientation signs.** Let `d` be an
-`n`-cell of `sd^r K` which the canonical homeomorphism `b_r : |sd^r K| ≃ₜ |K|` maps into the closed
-simplex of an `n`-cell `c` of `K`. The coefficient of `d` in the iterated subdivision `Sd^r c` is
-the sign of the determinant of the matrix of the barycentric coordinates, with respect to the
-vertices `c₀ < ⋯ < cₙ` of `c`, of the images under `b_r` of the vertices `d₀ < ⋯ < dₙ` of `d`. The
-other cells have coefficient `0` (`AbstractSimplicialComplex.`
-`support_orderedIteratedBarycentricSubdivisionRealizationHomeomorph_subset`). -/
+/-- *The coefficients of the iterated subdivision operator are orientation signs.* Let {lean}`d` be
+an {lean}`n`-cell of $`sd^r K` which the canonical homeomorphism $`b_r : |sd^r K| \simeq_t |K|` maps
+into the closed simplex of an {lean}`n`-cell {lean}`c` of {lean}`K`. The coefficient of {lean}`d` in
+the iterated subdivision $`\operatorname{Sd}^r c` is the sign of the determinant of the matrix of
+the barycentric coordinates, with respect to the vertices $`c_0 < \cdots < c_n` of {lean}`c`, of the
+images under $`b_r` of the vertices $`d_0 < \cdots < d_n` of {lean}`d`. The other cells have
+coefficient $`0` ({name}`AbstractSimplicialComplex`.
+{name}`support_orderedIteratedBarycentricSubdivisionRealizationHomeomorph_subset`). -/
 theorem iteratedSubdivision_single_apply_eq_sign_det (r : ℕ) {n : ℕ} (c : RealizationCell K n)
     {d : RealizationCell (K.orderedIteratedBarycentricSubdivision r).2 n}
     (hd : ∀ i, (K.orderedIteratedBarycentricSubdivisionRealizationHomeomorph r
@@ -535,10 +556,10 @@ open TauCeti TauCeti.OrderedSimplicialChain
 
 variable {α : Type*} [LinearOrder α] (K : _root_.AbstractSimplicialComplex α)
 
-/-- **The canonical homeomorphism `b_r` is nondegenerate on the cells inside a cell.** If
-`b_r : |sd^r K| ≃ₜ |K|` maps an `n`-cell `d` of `sd^r K` into the closed simplex of an `n`-cell `c`
-of `K`, the matrix of the barycentric coordinates, with respect to the vertices of `c`, of the
-images of the vertices of `d` is invertible. -/
+/-- *The canonical homeomorphism $`b_r` is nondegenerate on the cells inside a cell.* If
+$`b_r : |sd^r K| \simeq_t |K|` maps an {lean}`n`-cell {lean}`d` of $`sd^r K` into the closed simplex
+of an {lean}`n`-cell {lean}`c` of {lean}`K`, the matrix of the barycentric coordinates, with respect
+to the vertices of {lean}`c`, of the images of the vertices of {lean}`d` is invertible. -/
 theorem det_orderedIteratedBarycentricSubdivisionRealizationHomeomorph_ne_zero (r : ℕ) {n : ℕ}
     (c : RealizationCell K n)
     {d : RealizationCell (K.orderedIteratedBarycentricSubdivision r).2 n}
@@ -564,9 +585,10 @@ open AbstractSimplicialComplex
 variable {α : Type*} [LinearOrder α] (K : _root_.AbstractSimplicialComplex α)
   {R : Type*} [Ring R]
 
-/-- **The cells of the iterated subdivision of a cell.** Over a nontrivial ring, a cell `d` of
-`sd^r K` occurs in the iterated subdivision `Sd^r c` of an `n`-cell `c` of `K` exactly when the
-canonical homeomorphism `b_r : |sd^r K| ≃ₜ |K|` maps it into the closed simplex of `c`. -/
+/-- *The cells of the iterated subdivision of a cell.* Over a nontrivial ring, a cell {lean}`d` of
+$`sd^r K` occurs in the iterated subdivision $`\operatorname{Sd}^r c` of an {lean}`n`-cell {lean}`c`
+of {lean}`K` exactly when the canonical homeomorphism $`b_r : |sd^r K| \simeq_t |K|` maps it into
+the closed simplex of {lean}`c`. -/
 theorem mem_support_iteratedSubdivision_single_iff [Nontrivial R] (r : ℕ) {n : ℕ}
     (c : RealizationCell K n)
     {d : RealizationCell (K.orderedIteratedBarycentricSubdivision r).2 n} :
@@ -582,11 +604,11 @@ theorem mem_support_iteratedSubdivision_single_iff [Nontrivial R] (r : ℕ) {n :
   · simp [sign_neg h]
   · simp [sign_pos h]
 
-/-- **The iterated subdivision of a cell.** The iterated subdivision `Sd^r c` of an `n`-cell `c` of
-`K` is the sum of the `n`-cells `d` of `sd^r K` which the canonical homeomorphism
-`b_r : |sd^r K| ≃ₜ |K|` maps into the closed simplex of `c`, each with coefficient the sign of the
-determinant of the matrix of the barycentric coordinates, with respect to the vertices of `c`, of
-the images of its vertices. -/
+/-- *The iterated subdivision of a cell.* The iterated subdivision $`\operatorname{Sd}^r c` of an
+{lean}`n`-cell {lean}`c` of {lean}`K` is the sum of the {lean}`n`-cells $`d` of $`sd^r K` which the
+canonical homeomorphism $`b_r : |sd^r K| \simeq_t |K|` maps into the closed simplex of {lean}`c`,
+each with coefficient the sign of the determinant of the matrix of the barycentric coordinates, with
+respect to the vertices of {lean}`c`, of the images of its vertices. -/
 theorem iteratedSubdivision_single_eq_sum (r : ℕ) {n : ℕ}
     [Fintype (RealizationCell (K.orderedIteratedBarycentricSubdivision r).2 n)]
     (c : RealizationCell K n) :

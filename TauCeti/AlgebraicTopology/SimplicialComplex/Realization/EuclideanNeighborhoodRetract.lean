@@ -17,74 +17,82 @@ import TauCeti.AlgebraicTopology.SimplicialComplex.Subdivision.Iterated.Neighbor
 import TauCeti.Analysis.Convex.StdSimplex.Boundary
 import TauCeti.Geometry.Convex.ConvexSpace.Topology
 import TauCeti.Probability.Distributions.LogisticNormal.Chart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite polyhedra and Euclidean neighbourhood retracts
 
-Let `K` be an abstract simplicial complex on a finite vertex type `ι`. This file shows that its
-realization `|K|` is a Euclidean neighbourhood retract, a retract of an open subset of some `ℝⁿ`
-(`AbstractSimplicialComplex.instIsEuclideanNeighborhoodRetractRealization`), and hence so is every
-compact triangulable space (`TauCeti.IsTriangulable.isEuclideanNeighborhoodRetract`). Dold's
-fixed-point index (`ContinuousMap.retractFixedPointIndex`, `ContinuousMap.globalFixedPointIndex`)
+Let $`K` be an abstract simplicial complex on a finite vertex type $`\iota`. This file shows that
+its realization $`|K|` is a Euclidean neighbourhood retract, a retract of an open subset of some
+$`\mathbb{R}^n`
+({forward}`AbstractSimplicialComplex.instIsEuclideanNeighborhoodRetractRealization`), and hence so
+is every compact triangulable space
+({forward}`TauCeti.IsTriangulable.isEuclideanNeighborhoodRetract`). Dold's fixed-point index
+({name (scope := "TauCeti.AlgebraicTopology.Singular.LocalHomology.FixedPointIndex.Retract")}`ContinuousMap.retractFixedPointIndex`,
+{name (scope := "TauCeti.AlgebraicTopology.Singular.LocalHomology.FixedPointIndex.Retract")}`ContinuousMap.globalFixedPointIndex`)
 is therefore defined for the self-maps of every finite polyhedron and of every subcomplex of it,
-such as its skeleta; read as the subspaces of points of `|K|` with at most `n + 1` nonzero
+such as its skeleta; read as the subspaces of points of $`|K|` with at most $`n + 1` nonzero
 coordinates, the skeleta are Euclidean neighbourhood retracts as well
-(`AbstractSimplicialComplex.isEuclideanNeighborhoodRetract_setOf_card_support_le`).
-These are the spaces of the simplicial proof of the Lefschetz–Hopf theorem,
-which compares the fixed-point index of a self-map of a finite polyhedron with its Lefschetz
-number through its simplicial approximations, their Hopf modifications
-(`AbstractSimplicialComplex.hopfModification`) and the skeleta of the complex.
+({forward}`AbstractSimplicialComplex.isEuclideanNeighborhoodRetract_setOf_card_support_le`). These
+are the spaces of the simplicial proof of the Lefschetz–Hopf theorem, which compares the fixed-point
+index of a self-map of a finite polyhedron with its Lefschetz number through its simplicial
+approximations, their Hopf modifications
+({name (scope := "TauCeti.AlgebraicTopology.SimplicialComplex.Realization.HopfModification")}`AbstractSimplicialComplex.hopfModification`)
+and the skeleta of the complex.
 
 The proof has two steps.
 
-* **The full simplex.** The realization of the full complex `⊤` on `ι`, whose faces are all the
-  nonempty subsets of `ι`, is the standard simplex in `ℝ^ι`
-  (`AbstractSimplicialComplex.realizationTopHomeomorphStdSimplex`). It is a retract of the open
-  set of points with a positive coordinate, by normalizing the positive parts of the coordinates,
-  `r(y) v = (y v)⁺ / ∑_w (y w)⁺` (`TauCeti.normalizeWeights`).
-* **Subcomplexes.** Inside the realization of `⊤`, the polyhedron of `K`, the points whose
-  barycentric support is a face of `K`, is a retract of its open simplicial neighbourhood
-  (`AbstractSimplicialComplex.openSimplicialNeighborhoodRetraction`), and it is homeomorphic to
-  `|K|` (`PreAbstractSimplicialComplex.realizationRelabelingHomeomorph`). A retract of an open
-  subset of a Euclidean neighbourhood retract is one
-  (`TauCeti.IsEuclideanNeighborhoodRetract.of_retract`).
+* *The full simplex.* The realization of the full complex $`\top` on $`\iota`, whose faces are all
+  the nonempty subsets of $`\iota`, is the standard simplex in $`\mathbb{R}^{\iota}`
+  ({name}`AbstractSimplicialComplex.realizationTopHomeomorphStdSimplex`). It is a retract of the
+  open set of points with a positive coordinate, by normalizing the positive parts of the
+  coordinates, $`r(y)(v) = (y(v))^+ / \sum_w (y(w))^+` ({name}`TauCeti.normalizeWeights`).
+* *Subcomplexes.* Inside the realization of $`\top`, the polyhedron of $`K`, the points whose
+  barycentric support is a face of $`K`, is a retract of its open simplicial neighbourhood
+  ({name}`AbstractSimplicialComplex.openSimplicialNeighborhoodRetraction`), and it is homeomorphic
+  to $`|K|` ({name}`PreAbstractSimplicialComplex.realizationRelabelingHomeomorph`). A retract of an
+  open subset of a Euclidean neighbourhood retract is one
+  ({name}`TauCeti.IsEuclideanNeighborhoodRetract.of_retract`).
 
 Conversely, every compact Euclidean neighbourhood retract is a retract of a finite polyhedron
-(`TauCeti.IsEuclideanNeighborhoodRetract.exists_realization_retract`), so the compact Euclidean
-neighbourhood retracts are exactly the retracts of finite polyhedra. This is how theorems proved for
-finite polyhedra by simplicial approximation, such as the Lefschetz fixed point theorem, reach
-compact Euclidean neighbourhood retracts, among them all compact smooth manifolds.
+({forward}`TauCeti.IsEuclideanNeighborhoodRetract.exists_realization_retract`), so the compact
+Euclidean neighbourhood retracts are exactly the retracts of finite polyhedra. This is how theorems
+proved for finite polyhedra by simplicial approximation, such as the Lefschetz fixed point theorem,
+reach compact Euclidean neighbourhood retracts, among them all compact smooth manifolds.
 
-* **Polyhedral neighbourhoods.** If `C ⊆ O` are a closed and an open subset of a finite
-  polyhedron `|K|`, some finite polyhedron lies between them
-  (`AbstractSimplicialComplex.exists_isClosedEmbedding_subset_range_subset`): after enough
-  barycentric subdivisions every open vertex star lies in `O` or misses `C`, and the vertices
-  whose open stars lie in `O` span it.
-* **Retracts.** If a compact space `X` is a retract of an open subset of `|K|`, it is therefore a
+* *Polyhedral neighbourhoods.* If $`C \subseteq O` are a closed and an open subset of a finite
+  polyhedron $`|K|`, some finite polyhedron lies between them
+  ({name}`AbstractSimplicialComplex.exists_isClosedEmbedding_subset_range_subset`): after enough
+  barycentric subdivisions every open vertex star lies in $`O` or misses $`C`, and the vertices
+  whose open stars lie in $`O` span it.
+* *Retracts.* If a compact space $`X` is a retract of an open subset of $`|K|`, it is therefore a
   retract of a polyhedral neighbourhood of its image
-  (`TauCeti.NeighborhoodRetraction.exists_realization_retract`). A retract of an open subset of
-  `ℝⁿ` is one of an open subset of the standard `n`-simplex, since the logistic chart
-  `x ↦ (1 : eˣ¹ : ⋯ : eˣⁿ)` (`TauCeti.Probability.logisticNormalChartHomeomorph`) is a
-  homeomorphism of `ℝⁿ` onto the open simplex.
+  ({forward}`TauCeti.NeighborhoodRetraction.exists_realization_retract`). A retract of an open
+  subset of $`\mathbb{R}^n` is one of an open subset of the standard $`n`-simplex, since the
+  logistic chart $`x \mapsto (1 : e^{x1} : \cdots : e^{xn})`
+  ({name}`TauCeti.Probability.logisticNormalChartHomeomorph`) is a homeomorphism of $`\mathbb{R}^n`
+  onto the open simplex.
 
 ## Main results
 
-* `AbstractSimplicialComplex.instIsEuclideanNeighborhoodRetractRealization`: the realization of a
-  complex on a finite vertex type is a Euclidean neighbourhood retract.
-* `AbstractSimplicialComplex.isEuclideanNeighborhoodRetract_setOf_card_support_le`: so are its
-  skeleta, as subspaces of the realization.
-* `TauCeti.IsTriangulable.isEuclideanNeighborhoodRetract`: a compact triangulable space is a
-  Euclidean neighbourhood retract.
-* `TauCeti.NeighborhoodRetraction.exists_realization_retract`: a compact retract of an open subset
-  of a finite polyhedron is a retract of a finite polyhedron.
-* `TauCeti.IsEuclideanNeighborhoodRetract.exists_realization_retract`: a compact Euclidean
+* {forward}`AbstractSimplicialComplex.instIsEuclideanNeighborhoodRetractRealization`: the
+  realization of a complex on a finite vertex type is a Euclidean neighbourhood retract.
+* {forward}`AbstractSimplicialComplex.isEuclideanNeighborhoodRetract_setOf_card_support_le`: so are
+  its skeleta, as subspaces of the realization.
+* {forward}`TauCeti.IsTriangulable.isEuclideanNeighborhoodRetract`: a compact triangulable space is
+  a Euclidean neighbourhood retract.
+* {forward}`TauCeti.NeighborhoodRetraction.exists_realization_retract`: a compact retract of an open
+  subset of a finite polyhedron is a retract of a finite polyhedron.
+* {forward}`TauCeti.IsEuclideanNeighborhoodRetract.exists_realization_retract`: a compact Euclidean
   neighbourhood retract is a retract of a finite polyhedron.
 
 ## References
 
-* A. Dold, *Lectures on Algebraic Topology*, Springer, 1972, Chapter IV, §8 (Euclidean
+* A. Dold, _Lectures on Algebraic Topology_, Springer, 1972, Chapter IV, §8 (Euclidean
   neighbourhood retracts).
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press 2002, Appendix (Euclidean
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press 2002, Appendix (Euclidean
   neighborhood retracts), Corollary A.8 (compact Euclidean neighbourhood retracts are the retracts
   of finite simplicial complexes).
 -/
@@ -105,8 +113,8 @@ variable [Fintype ι]
 
 open Convexity
 
-/-- The renormalized positive parts `(y v)⁺ / ∑_w (y w)⁺` of the coordinates of a point of
-`ℝ^ι` with a positive coordinate, as a point of the standard simplex. -/
+/-- The renormalized positive parts $`(y(v))^+ / \sum_w (y(w))^+` of the coordinates of a point of
+$`\mathbb{R}^{\iota}` with a positive coordinate, as a point of the standard simplex. -/
 private noncomputable def posPartSimplex (y : ι → ℝ) (hy : 0 < ∑ v, max (y v) 0) :
     StdSimplex ℝ ι :=
   StdSimplex.normalize (fun v ↦ max (y v) 0) (fun _ ↦ le_max_right _ _) hy.ne'
@@ -121,8 +129,8 @@ private theorem posPart_weights (t : StdSimplex ℝ ι) :
     (fun v ↦ max (t.weights v) 0) = ⇑t.weights :=
   funext fun v ↦ max_eq_left (t.weights_nonneg v)
 
-/-- The standard simplex on `ι` is a retract of the open set of points of `ℝ^ι` with a positive
-coordinate, by `r(y) v = (y v)⁺ / ∑_w (y w)⁺`. -/
+/-- The standard simplex on {lean}`ι` is a retract of the open set of points of
+$`\mathbb{R}^{\iota}` with a positive coordinate, by $`r(y)(v) = (y(v))^+ / \sum_w (y(w))^+`. -/
 private def simplexNeighborhoodRetraction : NeighborhoodRetraction (StdSimplex ℝ ι) (ι → ℝ) where
   nhd := ⟨{y | 0 < ∑ v, max (y v) 0}, isOpen_lt continuous_const
     (continuous_finsetSum _ fun v _ ↦ (continuous_apply v).max continuous_const)⟩
@@ -145,9 +153,9 @@ private def simplexNeighborhoodRetraction : NeighborhoodRetraction (StdSimplex �
 
 end Simplex
 
-/-- **Finite polyhedra are Euclidean neighbourhood retracts.** The realization of an abstract
+/-- *Finite polyhedra are Euclidean neighbourhood retracts.* The realization of an abstract
 simplicial complex on a finite vertex type is homeomorphic to a retract of an open subset of
-some `ℝⁿ`. -/
+some $`\mathbb{R}^n`. -/
 instance instIsEuclideanNeighborhoodRetractRealization [Finite ι]
     (K : AbstractSimplicialComplex ι) : IsEuclideanNeighborhoodRetract (Realization K) := by
   classical
@@ -174,9 +182,10 @@ instance instIsEuclideanNeighborhoodRetractRealization [Finite ι]
     (P.realizationRelabelingHomeomorph (L := T) (Function.Embedding.refl ι) hmap rfl
       (PreAbstractSimplicialComplex.le_top P)).symm
 
-/-- **The skeleta of a finite polyhedron are Euclidean neighbourhood retracts.** For a complex on a
-finite vertex type, the `n`-skeleton of `|K|`, the closed subspace of points with at most `n + 1`
-nonzero barycentric coordinates, is homeomorphic to the realization of the `n`-skeleton of `K`. -/
+/-- *The skeleta of a finite polyhedron are Euclidean neighbourhood retracts.* For a complex on a
+finite vertex type, the {lean}`n`-skeleton of $`|K|`, the closed subspace of points with at most
+$`n + 1` nonzero barycentric coordinates, is homeomorphic to the realization of the
+{lean}`n`-skeleton of {lean}`K`. -/
 theorem isEuclideanNeighborhoodRetract_setOf_card_support_le [Finite ι]
     (K : AbstractSimplicialComplex ι) (n : ℕ) :
     IsEuclideanNeighborhoodRetract {x : Realization K | x.val.support.card ≤ n + 1} :=
@@ -187,7 +196,7 @@ end AbstractSimplicialComplex
 
 namespace TauCeti
 
-/-- **Compact triangulable spaces are Euclidean neighbourhood retracts.** A compact space
+/-- *Compact triangulable spaces are Euclidean neighbourhood retracts.* A compact space
 homeomorphic to the realization of an abstract simplicial complex is a Euclidean neighbourhood
 retract: the complex has finitely many vertices, since its realization is compact. -/
 theorem IsTriangulable.isEuclideanNeighborhoodRetract {X : Type*} [TopologicalSpace X]
@@ -211,10 +220,10 @@ namespace NeighborhoodRetraction
 
 variable {ι : Type u} {X : Type*} [TopologicalSpace X]
 
-/-- **A compact retract of an open subset of a finite polyhedron is a retract of a finite
-polyhedron.** If a compact space `X` is a retract of an open subset of the realization of a complex
-with finitely many faces, then there are a complex `L` with finitely many faces and maps
-`i : X → |L|` and `r : |L| → X` with `r ∘ i = id`. -/
+/-- *A compact retract of an open subset of a finite polyhedron is a retract of a finite
+polyhedron.* If a compact space {lean}`X` is a retract of an open subset of the realization of a
+complex with finitely many faces, then there are a complex $`L` with finitely many faces and maps
+$`i : X \to |L|` and $`r : |L| \to X` with $`r \circ i = id`. -/
 theorem exists_realization_retract [CompactSpace X] {K : AbstractSimplicialComplex ι}
     (hfin : K.faces.Finite) (ρ : NeighborhoodRetraction X (Realization K)) :
     ∃ (κ : Type u) (L : AbstractSimplicialComplex κ), L.faces.Finite ∧
@@ -241,9 +250,10 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 open Convexity Probability
 
-/-- A neighbourhood retraction into `ℝ^{ι ∖ {r}}` gives one into the standard simplex on `ι`,
-through the logistic chart `TauCeti.Probability.logisticNormalChartHomeomorph r`, a homeomorphism
-onto the open simplex, which is open in the standard simplex. -/
+/-- A neighbourhood retraction into $`\mathbb{R}^{\iota \setminus \{r\}}` gives one into the
+standard simplex on {lean}`ι`, through the logistic chart
+{lean}`TauCeti.Probability.logisticNormalChartHomeomorph r`, a homeomorphism onto the open simplex,
+which is open in the standard simplex. -/
 private def stdSimplexRetraction {X : Type*} [TopologicalSpace X] (r : ι)
     (ρ : NeighborhoodRetraction X (EuclideanSpace ℝ {i // i ≠ r})) :
     NeighborhoodRetraction X (StdSimplex ℝ ι) :=
@@ -259,12 +269,12 @@ private def stdSimplexRetraction {X : Type*} [TopologicalSpace X] (r : ι)
 
 end LogisticChart
 
-/-- **Compact Euclidean neighbourhood retracts are retracts of finite polyhedra.** A compact
-Euclidean neighbourhood retract `X` admits, for a complex `L` with finitely many faces, maps
-`i : X → |L|` and `r : |L| → X` with `r ∘ i = id`. The vertex type of `L` may be taken in any
-universe. Together with `AbstractSimplicialComplex.instIsEuclideanNeighborhoodRetractRealization`,
-this characterizes the compact Euclidean neighbourhood retracts as the retracts of finite
-polyhedra. -/
+/-- *Compact Euclidean neighbourhood retracts are retracts of finite polyhedra.* A compact Euclidean
+neighbourhood retract {lean}`X` admits, for a complex $`L` with finitely many faces, maps
+$`i : X \to |L|` and $`r : |L| \to X` with $`r \circ i = id`. The vertex type of $`L` may be taken
+in any universe. Together with
+{name}`AbstractSimplicialComplex.instIsEuclideanNeighborhoodRetractRealization`, this characterizes
+the compact Euclidean neighbourhood retracts as the retracts of finite polyhedra. -/
 theorem IsEuclideanNeighborhoodRetract.exists_realization_retract (X : Type*) [TopologicalSpace X]
     [CompactSpace X] [IsEuclideanNeighborhoodRetract X] :
     ∃ (κ : Type u) (L : AbstractSimplicialComplex κ), L.faces.Finite ∧

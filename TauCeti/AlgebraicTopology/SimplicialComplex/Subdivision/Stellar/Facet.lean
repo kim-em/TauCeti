@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicTopology.SimplicialComplex.CombinatorialManifold.Pure
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Subdivision.Stellar.Manifold
 
+set_option doc.verso true
+
 /-!
 # Stellar subdivision of top-dimensional manifold faces
 
@@ -17,16 +19,18 @@ vertex in positive dimension. The links of surviving old vertices are handled by
 existing stellar-link transport. In dimension zero the operation replaces an isolated
 vertex by a fresh isolated vertex.
 
-The local calculation applies to any face with void link, without a manifold hypothesis.
-It also determines links of faces containing the new vertex: these are links in the
-simplex boundary, computable by `link_stellarSubdivision_insert` and
-`link_simplexBoundary`. No finiteness of the complex or ambient vertex type is needed.
+The local calculation applies to any face with void link, without a manifold hypothesis. It also
+determines links of faces containing the new vertex: these are links in the simplex boundary,
+computable by
+{name (full := PreAbstractSimplicialComplex.link_stellarSubdivision_insert)}`link_stellarSubdivision_insert`
+and {name (full := PreAbstractSimplicialComplex.link_simplexBoundary)}`link_simplexBoundary`. No
+finiteness of the complex or ambient vertex type is needed.
 
 ## References
 
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Springer
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Springer
   (1972), Chapters 2–3 (stellar moves and combinatorial manifolds).
-* W. B. R. Lickorish, *Simplicial moves on complexes and manifolds*, Geom. Topol.
+* W. B. R. Lickorish, _Simplicial moves on complexes and manifolds_, Geom. Topol.
   Monogr. 2 (1999), 299–320.
 -/
 

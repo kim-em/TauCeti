@@ -7,40 +7,45 @@ module
 
 public import TauCeti.AlgebraicTopology.SimplicialSet.AnodyneExtensions.LeftRight.PushoutProduct
 public import TauCeti.AlgebraicTopology.SimplicialSet.Homotopy.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting homotopies along left and right fibrations
 
-The ends `Z ⊗ {0}` and `Z ⊗ {1}` of the cylinder `Z ⊗ Δ[1]` are anodyne extensions
-(`SSet.anodyneExtensions_ι₀`, `SSet.anodyneExtensions_ι₁`): they are the images of
-`Z ⊗ Λ[1, 0]` and `Z ⊗ Λ[1, 1]`, and the product of `Z` with a horn inclusion is anodyne. So a
-homotopy into the base of a Kan fibration lifts, starting from a lift of either of its ends.
-More precisely, the start is left anodyne (`SSet.leftAnodyneExtensions_ι₀`) and the end is right
-anodyne (`SSet.rightAnodyneExtensions_ι₁`). Likewise the vertices of `Δ[1]` are anodyne
-(`SSet.anodyneExtensions_δ`), and hence so is the vertex `1` of the span `Λ[2, 0]`
-(`SSet.anodyneExtensions_horn₂₀_vertex_one`).
+The ends $`Z \otimes \{0\}` and $`Z \otimes \{1\}` of the cylinder $`Z \otimes \Delta[1]` are
+anodyne extensions ({forward}`SSet.anodyneExtensions_ι₀`, {forward}`SSet.anodyneExtensions_ι₁`):
+they are the images of $`Z \otimes \Lambda[1, 0]` and $`Z \otimes \Lambda[1, 1]`, and the product of
+$`Z` with a horn inclusion is anodyne. So a homotopy into the base of a Kan fibration lifts,
+starting from a lift of either of its ends. More precisely, the start is left anodyne
+({forward}`SSet.leftAnodyneExtensions_ι₀`) and the end is right anodyne
+({forward}`SSet.rightAnodyneExtensions_ι₁`). Likewise the vertices of $`\Delta[1]` are anodyne
+({forward}`SSet.anodyneExtensions_δ`), and hence so is the vertex $`1` of the span $`\Lambda[2, 0]`
+({forward}`SSet.anodyneExtensions_horn₂₀_vertex_one`).
 
-More generally, a left (resp. right) fibration has the covering homotopy extension property at
-the start (resp. end) with respect to every monomorphism `i : A ⟶ B`
-(`SSet.exists_lift_cylinder_ι₀_of_mono`,
-`SSet.exists_lift_cylinder_ι₁_of_mono`): a homotopy `B ⊗ Δ[1] ⟶ Y` lifts, extending a lift of
-one of its ends `B ⊗ {k}` and a compatible lift of its restriction to `A ⊗ Δ[1]`. This is lifting
-against the pushout-product of `i` with `Λ[1, k] ⟶ Δ[1]`, the inclusion of
-`B ⊗ {k} ∪ A ⊗ Δ[1]` into `B ⊗ Δ[1]`. It is left anodyne for `k = 0` and right anodyne for
-`k = 1` (`SSet.leftAnodyneExtensions_pushoutObjObjι`, `SSet.rightAnodyneExtensions_pushoutObjObjι`
-in Tau Ceti), following the proof by Joël Riou and Jack McKoen in Mathlib that it is anodyne
-(`SSet.anodyneExtensions_pushoutObjObjι`).
+More generally, a left (resp. right) fibration has the covering homotopy extension property at the
+start (resp. end) with respect to every monomorphism $`i : A \longrightarrow B`
+({forward}`SSet.exists_lift_cylinder_ι₀_of_mono`, {forward}`SSet.exists_lift_cylinder_ι₁_of_mono`):
+a homotopy $`B \otimes \Delta[1] \longrightarrow Y` lifts, extending a lift of one of its ends
+$`B \otimes \{k\}` and a compatible lift of its restriction to $`A \otimes \Delta[1]`. This is
+lifting against the pushout-product of $`i` with $`\Lambda[1, k] \longrightarrow \Delta[1]`, the
+inclusion of $`B \otimes \{k\} \cup A \otimes \Delta[1]` into $`B \otimes \Delta[1]`. It is left
+anodyne for $`k = 0` and right anodyne for $`k = 1`
+({name}`SSet.leftAnodyneExtensions_pushoutObjObjι`,
+{name}`SSet.rightAnodyneExtensions_pushoutObjObjι` in Tau Ceti), following the proof by Joël Riou
+and Jack McKoen in Mathlib that it is anodyne ({name}`SSet.anodyneExtensions_pushoutObjObjι`).
 
-Consequently, a monomorphism `i : A ⟶ B` is right anodyne as soon as there is a homotopy from the
-identity of `B` to a map into `A` which preserves `A` throughout
-(`SSet.rightAnodyneExtensions.of_homotopy`): lifting such a homotopy backwards along a right
-fibration solves every lifting problem of `i` against it.
+Consequently, a monomorphism $`i : A \longrightarrow B` is right anodyne as soon as there is a
+homotopy from the identity of $`B` to a map into $`A` which preserves $`A` throughout
+({forward}`SSet.rightAnodyneExtensions.of_homotopy`): lifting such a homotopy backwards along a
+right fibration solves every lifting problem of $`i` against it.
 
 ## References
 
-* P. Gabriel and M. Zisman, *Calculus of fractions and homotopy theory*, Ergebnisse der
+* P. Gabriel and M. Zisman, _Calculus of fractions and homotopy theory_, Ergebnisse der
   Mathematik 35, Springer, 1967, Chapter IV, Section 2.
-* P. G. Goerss and J. F. Jardine, *Simplicial homotopy theory*, Progress in Mathematics 174,
+* P. G. Goerss and J. F. Jardine, _Simplicial homotopy theory_, Progress in Mathematics 174,
   Birkhäuser, 1999, Chapter I, Section 4.
 -/
 
@@ -55,18 +60,19 @@ namespace SSet
 
 open modelCategoryQuillen
 
-/-- The end `Z ⊗ {k}` of the cylinder `Z ⊗ Δ[1]`; it is `ι₀` for `k = 0` and `ι₁` for `k = 1`. -/
+/-- The end $`Z \otimes \{k\}` of the cylinder $`Z \otimes \Delta[1]`; it is {name}`ι₀` for $`k = 0`
+and {name}`ι₁` for $`k = 1`. -/
 private noncomputable def cylinderEnd (Z : SSet.{u}) (k : Fin 2) : Z ⟶ Z ⊗ Δ[1] :=
   lift (𝟙 Z) (const (stdSimplex.obj₀Equiv.symm k))
 
-/-- The end `Z ⊗ {0}` of the cylinder is `ι₀`. -/
+/-- The end $`Z \otimes \{0\}` of the cylinder is {name}`ι₀`. -/
 private lemma cylinderEnd_zero (Z : SSet.{u}) : cylinderEnd Z 0 = ι₀ := rfl
 
-/-- The end `Z ⊗ {1}` of the cylinder is `ι₁`. -/
+/-- The end $`Z \otimes \{1\}` of the cylinder is {name}`ι₁`. -/
 private lemma cylinderEnd_one (Z : SSet.{u}) : cylinderEnd Z 1 = ι₁ := rfl
 
-/-- The end `Z ⊗ {k}` of the cylinder factors through `Z ⊗ Λ[1, k]` by a section of the
-projection to `Z`. -/
+/-- The end $`Z \otimes \{k\}` of the cylinder factors through $`Z \otimes \Lambda[1, k]` by a
+section of the projection to {lean}`Z`. -/
 private lemma exists_section_whiskerLeft_horn_one_ι (Z : SSet.{u}) (k : Fin 2) :
     ∃ s : Z ⟶ Z ⊗ (Λ[1, k] : SSet.{u}), s ≫ fst _ _ = 𝟙 Z ∧
       s ≫ Z ◁ Λ[1, k].ι = cylinderEnd Z k :=
@@ -88,7 +94,8 @@ private lemma hasLiftingProperty_cylinderEnd (Z : SSet.{u}) (k : Fin 2)
   exact ⟨⟨{ l := sq'.lift
             fac_left := by rw [← hs₂, Category.assoc, sq'.fac_left, reassoc_of% hs₁] }⟩⟩
 
-/-- The start `Z ⊗ {0}` of the cylinder `Z ⊗ Δ[1]` is a left anodyne extension. -/
+/-- The start $`Z \otimes \{0\}` of the cylinder $`Z \otimes \Delta[1]` is a left anodyne extension.
+-/
 lemma leftAnodyneExtensions_ι₀ (Z : SSet.{u}) :
     leftAnodyneExtensions (ι₀ : Z ⟶ Z ⊗ Δ[1]) := by
   rw [leftAnodyneExtensions_eq_llp]
@@ -99,7 +106,8 @@ lemma leftAnodyneExtensions_ι₀ (Z : SSet.{u}) :
   simpa only [cylinderEnd_zero] using
     hasLiftingProperty_cylinderEnd Z 0 p
 
-/-- The end `Z ⊗ {1}` of the cylinder `Z ⊗ Δ[1]` is a right anodyne extension. -/
+/-- The end $`Z \otimes \{1\}` of the cylinder $`Z \otimes \Delta[1]` is a right anodyne extension.
+-/
 lemma rightAnodyneExtensions_ι₁ (Z : SSet.{u}) :
     rightAnodyneExtensions (ι₁ : Z ⟶ Z ⊗ Δ[1]) := by
   rw [rightAnodyneExtensions_eq_llp]
@@ -123,15 +131,15 @@ lemma RightFibration.exists_homotopy_comp_eq {X Y K : SSet.{u}} (p : X ⟶ Y) [R
   have sq : CommSq b ι₁ p H := ⟨hb⟩
   exact ⟨ι₀ ≫ sq.lift, Homotopy.mk' sq.lift rfl sq.fac_left, sq.fac_right⟩
 
-/-- The end `Z ⊗ {0}` of the cylinder `Z ⊗ Δ[1]` is an anodyne extension. -/
+/-- The end $`Z \otimes \{0\}` of the cylinder $`Z \otimes \Delta[1]` is an anodyne extension. -/
 lemma anodyneExtensions_ι₀ (Z : SSet.{u}) : anodyneExtensions (ι₀ : Z ⟶ Z ⊗ Δ[1]) :=
   leftAnodyneExtensions_le_anodyneExtensions _ (leftAnodyneExtensions_ι₀ Z)
 
-/-- The end `Z ⊗ {1}` of the cylinder `Z ⊗ Δ[1]` is an anodyne extension. -/
+/-- The end $`Z \otimes \{1\}` of the cylinder $`Z \otimes \Delta[1]` is an anodyne extension. -/
 lemma anodyneExtensions_ι₁ (Z : SSet.{u}) : anodyneExtensions (ι₁ : Z ⟶ Z ⊗ Δ[1]) :=
   rightAnodyneExtensions_le_anodyneExtensions _ (rightAnodyneExtensions_ι₁ Z)
 
-/-- The inclusion of a vertex into `Δ[1]` is anodyne: it is the horn `Λ[1, j.rev]`. -/
+/-- The inclusion of a vertex into $`\Delta[1]` is anodyne: it is the horn {lean}`Λ[1, j.rev]`. -/
 lemma anodyneExtensions_δ (j : Fin 2) :
     anodyneExtensions (stdSimplex.δ j : (Δ[0] : SSet.{u}) ⟶ Δ[1]) := by
   have := horn.isIso_ι_one.{u} j.rev j (by fin_cases j <;> decide)
@@ -139,16 +147,17 @@ lemma anodyneExtensions_δ (j : Fin 2) :
   exact anodyneExtensions.comp_mem _ _ (anodyneExtensions.of_isIso _)
     (anodyneExtensions.horn_ι _)
 
-/-- The inclusion of the vertex `1` into the span `Λ[2, 0]` is anodyne. -/
+/-- The inclusion of the vertex $`1` into the span $`\Lambda[2, 0]` is anodyne. -/
 lemma anodyneExtensions_horn₂₀_vertex_one :
     anodyneExtensions (stdSimplex.δ 0 ≫ horn₂₀.ι₀₁ : (Δ[0] : SSet.{u}) ⟶ Λ[2, 0]) :=
   anodyneExtensions.comp_mem _ _ (anodyneExtensions_δ 0)
     (anodyneExtensions.of_isPushout horn₂₀.isPushout (anodyneExtensions_δ 1))
 
-/-- The covering homotopy extension property of `p : X ⟶ Y` when it lifts against the
-pushout-product of `i : A ⟶ B` with the horn `Λ[1, k]`: a homotopy `H : B ⊗ Δ[1] ⟶ Y` lifts
-along `p`, extending a lift `g` of its restriction to `B ⊗ {k}` and a lift `L` of its restriction
-to `A ⊗ Δ[1]` which agree on `A ⊗ {k}`. -/
+/-- The covering homotopy extension property of $`p : X \longrightarrow Y` when it lifts against the
+pushout-product of $`i : A \longrightarrow B` with the horn $`\Lambda[1, k]`: a homotopy
+$`H : B \otimes \Delta[1] \longrightarrow Y` lifts along {lean}`p`, extending a lift {lean}`g` of
+its restriction to $`B \otimes \{k\}` and a lift {lean}`L` of its restriction to
+$`A \otimes \Delta[1]` which agree on $`A \otimes \{k\}`. -/
 private lemma exists_lift_cylinderEnd {A B X Y : SSet.{u}} (k : Fin 2) (i : A ⟶ B)
     (p : X ⟶ Y)
     [HasLiftingProperty (Functor.PushoutObjObj.ofHasPushout
@@ -176,9 +185,11 @@ private lemma exists_lift_cylinderEnd {A B X Y : SSet.{u}} (k : Fin 2) (i : A �
     rw [e, Category.assoc, sq.fac_left]
     simp [φ]
 
-/-- The covering homotopy extension property of a left fibration `p : X ⟶ Y` with respect to a
-monomorphism `i : A ⟶ B`: a homotopy `H : B ⊗ Δ[1] ⟶ Y` lifts along `p`, extending a lift `g` of
-its start and a lift `L` of its restriction to `A ⊗ Δ[1]` which agree on `A ⊗ {0}`. -/
+/-- The covering homotopy extension property of a left fibration $`p : X \longrightarrow Y` with
+respect to a monomorphism $`i : A \longrightarrow B`: a homotopy
+$`H : B \otimes \Delta[1] \longrightarrow Y` lifts along {lean}`p`, extending a lift {lean}`g` of
+its start and a lift {lean}`L` of its restriction to $`A \otimes \Delta[1]` which agree on
+$`A \otimes \{0\}`. -/
 theorem exists_lift_cylinder_ι₀_of_mono {A B X Y : SSet.{u}} (i : A ⟶ B) [Mono i] (p : X ⟶ Y)
     [LeftFibration p] (H : B ⊗ Δ[1] ⟶ Y) (g : B ⟶ X) (L : A ⊗ Δ[1] ⟶ X) (hg : g ≫ p = ι₀ ≫ H)
     (hL : L ≫ p = i ▷ Δ[1] ≫ H) (hgL : i ≫ g = ι₀ ≫ L) :
@@ -191,10 +202,12 @@ theorem exists_lift_cylinder_ι₀_of_mono {A B X Y : SSet.{u}} (i : A ⟶ B) [M
       (by simpa only [cylinderEnd_zero] using hg)
       hL (by simpa only [cylinderEnd_zero] using hgL)
 
-/-- The covering homotopy extension property of a right fibration `p : X ⟶ Y` with respect to a
-monomorphism `i : A ⟶ B`, backwards in time: a homotopy `H : B ⊗ Δ[1] ⟶ Y` lifts along `p`,
-extending a lift `g` of its end and a lift `L` of its restriction to `A ⊗ Δ[1]` which agree on
-`A ⊗ {1}`. -/
+/-- The covering homotopy extension property of a right fibration $`p : X \longrightarrow Y` with
+respect to a monomorphism $`i : A \longrightarrow B`, backwards in time: a homotopy
+$`H : B \otimes \Delta[1] \longrightarrow Y` lifts along {lean}`p`, extending a lift {lean}`g` of
+its end and a lift {lean}`L` of its restriction to $`A \otimes \Delta[1]` which agree on
+$`A \otimes \{1\}`.
+-/
 theorem exists_lift_cylinder_ι₁_of_mono {A B X Y : SSet.{u}} (i : A ⟶ B) [Mono i] (p : X ⟶ Y)
     [RightFibration p] (H : B ⊗ Δ[1] ⟶ Y) (g : B ⟶ X) (L : A ⊗ Δ[1] ⟶ X) (hg : g ≫ p = ι₁ ≫ H)
     (hL : L ≫ p = i ▷ Δ[1] ≫ H) (hgL : i ≫ g = ι₁ ≫ L) :
@@ -207,8 +220,9 @@ theorem exists_lift_cylinder_ι₁_of_mono {A B X Y : SSet.{u}} (i : A ⟶ B) [M
       (by simpa only [cylinderEnd_one] using hg)
       hL (by simpa only [cylinderEnd_one] using hgL)
 
-/-- A monomorphism `i : A ⟶ B` is right anodyne if there is a homotopy `H` from the identity of `B`
-to a map `i ∘ r` with values in `A`, whose restriction to `A` takes values in `A`. -/
+/-- A monomorphism $`i : A \longrightarrow B` is right anodyne if there is a homotopy {lean}`H` from
+the identity of {lean}`B` to a map $`i \circ r` with values in {lean}`A`, whose restriction to
+{lean}`A` takes values in {lean}`A`. -/
 lemma rightAnodyneExtensions.of_homotopy {A B : SSet.{u}} {i : A ⟶ B} [Mono i] (H : B ⊗ Δ[1] ⟶ B)
     (h₀ : ι₀ ≫ H = 𝟙 B) (r : B ⟶ A) (hr : ι₁ ≫ H = r ≫ i) (k : A ⊗ Δ[1] ⟶ A)
     (hk : i ▷ Δ[1] ≫ H = k ≫ i) : rightAnodyneExtensions i := by

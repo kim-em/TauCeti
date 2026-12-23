@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicTopology.SimplicialComplex.CombinatorialManifold.Basic
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Subdivision.Stellar.ZeroDimensional
 
+set_option doc.verso true
+
 /-!
 # Combinatorial zero-balls, zero-spheres and zero-manifolds
 
@@ -25,7 +27,7 @@ stellar move and injective relabeling.
 
 ## References
 
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Springer (1972),
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Springer (1972),
   Chapters 2 and 3 (combinatorial balls, spheres, and manifold links).
 -/
 

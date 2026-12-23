@@ -8,12 +8,14 @@ module
 public import TauCeti.AlgebraicTopology.SimplexCategory.EndpointPreserving.Adjunction
 public import TauCeti.CategoryTheory.Monad.KleisliComparison
 
+set_option doc.verso true
+
 /-!
 # Bottom-preserving simplex maps as Kleisli maps
 
 The category of bottom-preserving simplex maps is isomorphic to the Kleisli
 category of the monad adjoining a bottom vertex to an augmented ordinal. The
-ordinal with `n` elements corresponds to `[n]`, and a Kleisli map is extended
+ordinal with $`n` elements corresponds to $`[n]`, and a Kleisli map is extended
 by a new least vertex sent to zero. Conversely, restrict a bottom-preserving
 map to the old vertices. These operations preserve composition and give strict
 inverse functors, including at the empty augmented ordinal.
@@ -23,10 +25,10 @@ hom-category of the walking adjunction.
 
 ## References
 
-* S. Schanuel and R. Street, *The free adjunction*, Cahiers de Topologie et
-  Géométrie Différentielle Catégoriques **27** (1986), 81–83.
+* S. Schanuel and R. Street, _The free adjunction_, Cahiers de Topologie et
+  Géométrie Différentielle Catégoriques *27* (1986), 81–83.
 * E. Riehl and D. Verity, *Homotopy coherent adjunctions and the formal theory
-  of monads*, Advances in Mathematics **286** (2016), §3.3.
+  of monads*, Advances in Mathematics *286* (2016), §3.3.
 -/
 
 public noncomputable section
@@ -67,7 +69,7 @@ theorem _root_.AugmentedSimplexCategory.botKleisliIso_inverse_obj_adjoinBot
   simpa only [botKleisliIso] using
     adjoinBotAdjunction.kleisliIso_inverse_obj_obj adjoinBot_obj_bijective X
 
-/-- The inverse at `[n]` is the augmented ordinal with `n` elements. -/
+/-- The inverse at $`[n]` is the augmented ordinal with {lean}`n` elements. -/
 @[simp]
 theorem botKleisliIso_inverse_obj_mk (n : ℕ) :
     botKleisliIso.inverse.obj (BotPreserving.mk n) = Kleisli.mk _ (ofCard n) := by

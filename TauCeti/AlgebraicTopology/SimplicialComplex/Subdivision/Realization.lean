@@ -10,40 +10,48 @@ public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Basic
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Subdivision.Basic
 
 import TauCeti.Order.Chain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The realization map of a barycentric subdivision
 
-Every vertex of the barycentric subdivision of a simplicial complex `K` is a nonempty face of
-`K`. Send that vertex to the barycenter of its face and extend affinely over every simplex. Since
+Every vertex of the barycentric subdivision of a simplicial complex $`K` is a nonempty face of
+$`K`. Send that vertex to the barycenter of its face and extend affinely over every simplex. Since
 the faces indexing a subdivision simplex form a chain, all their barycenters lie in the largest
-face in that chain. The affine extension therefore lands in the realization of `K`.
+face in that chain. The affine extension therefore lands in the realization of $`K`.
 
 This file constructs that canonical continuous map. It is the forward map in the homeomorphism
 between the realizations of a complex and its barycentric subdivision. The inverse is constructed
-and proved continuous in `Subdivision.Homeomorph`.
+and proved continuous in the companion file on the subdivision homeomorphism
+(Subdivision/Homeomorph).
 
-The construction follows Rourke--Sanderson, *Introduction to Piecewise-Linear Topology*, Chapter 2,
+The construction follows Rourke--Sanderson, _Introduction to Piecewise-Linear Topology_, Chapter 2,
 "Derived Subdivisions".
 
 ## Main definitions
 
-* `AbstractSimplicialComplex.barycentricSubdivisionFaceMap`: the map from the standard simplex on a
-  family of faces of `σ` to the standard simplex of `σ`, sending each face to its barycenter.
-* `AbstractSimplicialComplex.barycentricSubdivisionRealizationMap`: the canonical continuous map
-  from the realization of the barycentric subdivision to the original realization.
+* {forward}`AbstractSimplicialComplex.barycentricSubdivisionFaceMap`: the map from the standard
+  simplex on a family of faces of $`\sigma` to the standard simplex of $`\sigma`, sending each face
+  to its barycenter.
+* {forward}`AbstractSimplicialComplex.barycentricSubdivisionRealizationMap`: the canonical
+  continuous map from the realization of the barycentric subdivision to the original realization.
 
 ## Main results
 
-* `AbstractSimplicialComplex.barycentricSubdivisionRealizationMap_vertex`: a subdivision vertex
-  maps to the barycenter of the face it represents.
-* `AbstractSimplicialComplex.barycentricSubdivisionLinearMap_apply`: the coordinates of a linear
-  combination of face barycenters.
-* `AbstractSimplicialComplex.support_barycentricSubdivisionRealizationMap_subset`: the realization
-  map sends the closed simplex of a chain of faces of `σ` into the closed simplex of `σ`.
-* `AbstractSimplicialComplex.barycentricSubdivisionFaceMap_apply`: the coordinates of the face map.
-* `AbstractSimplicialComplex.continuous_barycentricSubdivisionFaceMap`: the face map is continuous.
-* `AbstractSimplicialComplex.barycentricSubdivisionRealizationMap_comp_faceInclusion`: on a
+* {forward}`AbstractSimplicialComplex.barycentricSubdivisionRealizationMap_vertex`: a subdivision
+  vertex maps to the barycenter of the face it represents.
+* {forward}`AbstractSimplicialComplex.barycentricSubdivisionLinearMap_apply`: the coordinates of a
+  linear combination of face barycenters.
+* {forward}`AbstractSimplicialComplex.support_barycentricSubdivisionRealizationMap_subset`: the
+  realization map sends the closed simplex of a chain of faces of $`\sigma` into the closed simplex
+  of $`\sigma`.
+* {forward}`AbstractSimplicialComplex.barycentricSubdivisionFaceMap_apply`: the coordinates of the
+  face map.
+* {forward}`AbstractSimplicialComplex.continuous_barycentricSubdivisionFaceMap`: the face map is
+  continuous.
+* {forward}`AbstractSimplicialComplex.barycentricSubdivisionRealizationMap_comp_faceInclusion`: on a
   subdivision simplex, the realization map factors through the face map.
 -/
 
@@ -104,9 +112,9 @@ private theorem barycentricSubdivisionLinearMap_mem_closedSimplex
         ⟨v, hρσ τ (StandardSimplex.support_subset x hτ) hv, rfl⟩
     exact faceBarycenter_mem K τ
 
-/-- The barycentric-subdivision linear map, restricted to the standard simplex on a family `ρ` of
-faces of `σ`, as a map into the standard simplex of `σ`. It sends the vertex `τ` of `ρ` to the
-barycenter of `τ`. -/
+/-- The barycentric-subdivision linear map, restricted to the standard simplex on a family {lean}`ρ`
+of faces of {lean}`σ`, as a map into the standard simplex of {lean}`σ`. It sends the vertex $`\tau`
+of {lean}`ρ` to the barycenter of $`\tau`. -/
 noncomputable def barycentricSubdivisionFaceMap (K : AbstractSimplicialComplex ι)
     {ρ : Finset (Face K)} (σ : Face K) (hρσ : ∀ τ ∈ ρ, τ ≤ σ) :
     StandardSimplex ρ → StandardSimplex σ.val :=
@@ -120,8 +128,8 @@ theorem barycentricSubdivisionFaceMap_val (K : AbstractSimplicialComplex ι)
     (barycentricSubdivisionFaceMap K σ hρσ x : ι →₀ ℝ) = barycentricSubdivisionLinearMap K x.val :=
   (rfl)
 
-/-- The coordinates of the barycentric-subdivision face map: the coordinate at `v` is the
-weighted sum of the coordinates at `v` of the barycenters of the faces in `ρ`. -/
+/-- The coordinates of the barycentric-subdivision face map: the coordinate at {lean}`v` is the
+weighted sum of the coordinates at {lean}`v` of the barycenters of the faces in {lean}`ρ`. -/
 theorem barycentricSubdivisionFaceMap_apply (K : AbstractSimplicialComplex ι)
     {ρ : Finset (Face K)} (σ : Face K) (hρσ : ∀ τ ∈ ρ, τ ≤ σ) (x : StandardSimplex ρ) (v : ι) :
     (barycentricSubdivisionFaceMap K σ hρσ x : ι →₀ ℝ) v =
@@ -160,8 +168,8 @@ private theorem barycentricSubdivisionLinearMap_mem (K : AbstractSimplicialCompl
   let x' : StandardSimplex ρ.val := ⟨x.val, mem_convexHull_carrier _ x⟩
   exact barycentricSubdivisionLinearMap_mem_closedSimplex K σ x' hσmax
 
-/-- The canonical map from the realization of the barycentric subdivision of `K` to the
-realization of `K`. It sends each face-vertex to that face's barycenter and is affine on each
+/-- The canonical map from the realization of the barycentric subdivision of {lean}`K` to the
+realization of {lean}`K`. It sends each face-vertex to that face's barycenter and is affine on each
 subdivision simplex. -/
 noncomputable def barycentricSubdivisionRealizationMap (K : AbstractSimplicialComplex ι) :
     Realization (TauCeti.PreAbstractSimplicialComplex.barycentricSubdivision
@@ -188,8 +196,9 @@ theorem barycentricSubdivisionRealizationMap_vertex (K : AbstractSimplicialCompl
   rw [barycentricSubdivisionRealizationMap_val, vertex_val,
     barycentricSubdivisionLinearMap_single]
 
-/-- The coordinates of the image in `|K|` of a point of the closed simplex of `sd K` spanned by
-`ρ`: the weighted sum of the coordinates of the barycenters of the faces in `ρ`. -/
+/-- The coordinates of the image in $`|K|` of a point of the closed simplex of
+$`\operatorname{sd}(K)` spanned by {lean}`ρ`: the weighted sum of the coordinates of the barycenters
+of the faces in {lean}`ρ`. -/
 theorem barycentricSubdivisionRealizationMap_apply_eq_sum (K : AbstractSimplicialComplex ι)
     {ρ : Finset (Face K)}
     {x : Realization (TauCeti.PreAbstractSimplicialComplex.barycentricSubdivision
@@ -200,8 +209,8 @@ theorem barycentricSubdivisionRealizationMap_apply_eq_sum (K : AbstractSimplicia
   simp only [← faceBarycenter_apply]
   exact Finset.sum_subset hx fun τ _ hτ => by simp [Finsupp.notMem_support_iff.mp hτ]
 
-/-- The image in `|K|` of the closed simplex of `sd K` spanned by `ρ` lies in the closed simplex of
-every finite set `σ` containing all faces in `ρ`. -/
+/-- The image in $`|K|` of the closed simplex of $`\operatorname{sd}(K)` spanned by {lean}`ρ` lies
+in the closed simplex of every finite set {lean}`σ` containing all faces in {lean}`ρ`. -/
 theorem support_barycentricSubdivisionRealizationMap_subset (K : AbstractSimplicialComplex ι)
     {ρ : Finset (Face K)} {σ : Finset ι} (hρσ : ∀ τ ∈ ρ, τ.val ⊆ σ)
     {x : Realization (TauCeti.PreAbstractSimplicialComplex.barycentricSubdivision
@@ -215,9 +224,10 @@ theorem support_barycentricSubdivisionRealizationMap_subset (K : AbstractSimplic
   have hvτ : v ∉ τ.val := fun h => hvσ (hρσ τ hτ h)
   simp [hvτ]
 
-/-- A vertex `v` of `K` carries positive weight in the image in `|K|` of a point `x` of `|sd K|`
-exactly when it lies in one of the faces of `K` carrying positive weight in `x`: the support of
-the image is the union of the faces in the support of `x`. -/
+/-- A vertex {lean}`v` of {lean}`K` carries positive weight in the image in $`|K|` of a point
+{lean}`x` of $`|\operatorname{sd} K|` exactly when it lies in one of the faces of {lean}`K` carrying
+positive weight in {lean}`x`: the support of the image is the union of the faces in the support of
+{lean}`x`. -/
 theorem mem_support_barycentricSubdivisionRealizationMap (K : AbstractSimplicialComplex ι)
     (x : Realization (TauCeti.PreAbstractSimplicialComplex.barycentricSubdivision
       K.toPreAbstractSimplicialComplex)) {v : ι} :
@@ -239,9 +249,9 @@ theorem mem_support_barycentricSubdivisionRealizationMap (K : AbstractSimplicial
     · rw [faceBarycenter_apply]
       split_ifs <;> positivity
 
-/-- Restriction of the barycentric-subdivision realization map to a simplex `ρ` of the
-subdivision, a family of faces of `σ`, is the barycentric-subdivision face map followed by the
-face inclusion of `σ`. -/
+/-- Restriction of the barycentric-subdivision realization map to a simplex {lean}`ρ` of the
+subdivision, a family of faces of {lean}`σ`, is the barycentric-subdivision face map followed by the
+face inclusion of {lean}`σ`. -/
 theorem barycentricSubdivisionRealizationMap_comp_faceInclusion
     (K : AbstractSimplicialComplex ι)
     (ρ : Face (TauCeti.PreAbstractSimplicialComplex.barycentricSubdivision

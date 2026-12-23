@@ -9,19 +9,21 @@ public import TauCeti.AlgebraicTopology.SimplicialComplex.Dimension
 public import TauCeti.AlgebraicTopology.SimplicialComplex.LinkStar
 import Mathlib.Data.Nat.Cast.Order.Basic
 
+set_option doc.verso true
+
 /-!
 # Pure simplicial complexes and dimensions of links
 
-A complex is pure of dimension `n` if every face is contained in a face with `n + 1`
+A complex is pure of dimension $`n` if every face is contained in a face with $`n + 1`
 vertices. This formulation works for infinite complexes as well: it gives both a uniform
 dimension bound and extension to a top-dimensional face. The void complex is pure in every
 dimension; dimension equalities consequently require nonvoidness.
 
-Links of faces of a pure complex are pure in the complementary dimension. A top-dimensional
-face has void link, whose dimension is `⊥`, rather than a truncated natural-number dimension.
-These facts provide the dimension indices for sphere-or-ball link classifications.
+Links of faces of a pure complex are pure in the complementary dimension. A top-dimensional face has
+void link, whose dimension is {lean}`(⊥ : WithBot ℕ∞)`, rather than a truncated natural-number
+dimension. These facts provide the dimension indices for sphere-or-ball link classifications.
 
-Reference: Rourke--Sanderson, *Introduction to Piecewise-Linear Topology*, Chapters 2--3.
+Reference: Rourke--Sanderson, _Introduction to Piecewise-Linear Topology_, Chapters 2--3.
 -/
 
 public section
@@ -32,7 +34,7 @@ namespace PreAbstractSimplicialComplex
 
 variable {ι κ : Type*} {K : PreAbstractSimplicialComplex ι} {n : ℕ} {σ : Finset ι}
 
-/-- A complex is pure of dimension `n` when every face extends to a face with `n + 1`
+/-- A complex is pure of dimension {lean}`n` when every face extends to a face with $`n + 1`
 vertices. The void complex satisfies this condition in every dimension. -/
 def IsPure (K : PreAbstractSimplicialComplex ι) (n : ℕ) : Prop :=
   ∀ ⦃σ⦄, σ ∈ K → ∃ τ ∈ K, σ ⊆ τ ∧ τ.card = n + 1
@@ -46,7 +48,7 @@ theorem IsPure.exists_coface (h : IsPure K n) (hσ : σ ∈ K) :
     ∃ τ ∈ K, σ ⊆ τ ∧ τ.card = n + 1 :=
   h hσ
 
-/-- Every face of a pure `n`-complex has at most `n + 1` vertices. -/
+/-- Every face of a pure {lean}`n`-complex has at most $`n + 1` vertices. -/
 theorem IsPure.card_le (h : IsPure K n) (hσ : σ ∈ K) : σ.card ≤ n + 1 := by
   obtain ⟨τ, -, hστ, hτ⟩ := h hσ
   exact hτ ▸ card_le_card hστ
@@ -56,7 +58,7 @@ theorem IsPure.dimension_le (h : IsPure K n) : dimension K ≤ (n : WithBot ℕ�
   refine dimension_le_iff.mpr fun σ hσ => ?_
   exact_mod_cast (by have := h.card_le hσ; omega : σ.card - 1 ≤ n)
 
-/-- A nonvoid pure `n`-complex has dimension `n`. -/
+/-- A nonvoid pure {lean}`n`-complex has dimension {lean}`n`. -/
 theorem IsPure.dimension_eq (h : IsPure K n) (hK : K ≠ ⊥) :
     dimension K = (n : WithBot ℕ∞) := by
   obtain ⟨σ, hσ, -⟩ := exists_mem_notMem_of_lt (bot_lt_iff_ne_bot.mpr hK)
@@ -64,7 +66,7 @@ theorem IsPure.dimension_eq (h : IsPure K n) (hK : K ≠ ⊥) :
   refine le_antisymm h.dimension_le ?_
   simpa [hcard] using le_dimension hτ
 
-/-- A maximal face of a pure `n`-complex has exactly `n + 1` vertices. -/
+/-- A maximal face of a pure {lean}`n`-complex has exactly $`n + 1` vertices. -/
 theorem IsPure.card_eq_of_maximal (h : IsPure K n) (hσ : Maximal (· ∈ K) σ) :
     σ.card = n + 1 := by
   obtain ⟨τ, hτ, hστ, hcard⟩ := h hσ.prop
@@ -91,7 +93,7 @@ theorem isPure_simplex {V : Finset ι} (hV : V.card = n + 1) : IsPure (simplex V
   intro σ hσ
   exact ⟨V, self_mem_simplex.mpr (card_pos.mp (by omega)), (mem_simplex.mp hσ).2, hV⟩
 
-/-- The boundary of an `(n + 1)`-simplex is pure of dimension `n`. -/
+/-- The boundary of an $`(n + 1)`-simplex is pure of dimension {lean}`n`. -/
 theorem isPure_simplexBoundary {V : Finset ι} (hV : V.card = n + 2) :
     IsPure (simplexBoundary V) n := by
   classical
@@ -102,7 +104,7 @@ theorem isPure_simplexBoundary {V : Finset ι} (hV : V.card = n + 2) :
   refine ⟨τ, mem_simplexBoundary.mpr ⟨card_pos.mp (by omega), ?_⟩, hστ, hcard⟩
   exact Finset.ssubset_iff_subset_ne.mpr ⟨hτV, fun h => by rw [h] at hcard; omega⟩
 
-/-- The link of any vertex set in a pure `n`-complex is pure of dimension `n - σ.card`.
+/-- The link of any vertex set in a pure {lean}`n`-complex is pure of dimension {lean}`n - σ.card`.
 For a top-dimensional face the link is void, so the purity conclusion is vacuous. -/
 theorem IsPure.link [DecidableEq ι] (h : IsPure K n) :
     IsPure (PreAbstractSimplicialComplex.link K σ) (n - σ.card) := by
@@ -141,7 +143,7 @@ theorem IsPure.link_eq_bot_iff [DecidableEq ι] (h : IsPure K n) (hσ : σ ∈ K
     have := card_pos.mpr hne
     omega
 
-/-- Any finset with nonvoid link in a pure `n`-complex has at most `n` vertices. -/
+/-- Any finset with nonvoid link in a pure {lean}`n`-complex has at most {lean}`n` vertices. -/
 theorem IsPure.card_le_of_link_ne_bot [DecidableEq ι] (h : IsPure K n)
     (hne : PreAbstractSimplicialComplex.link K σ ≠ ⊥) : σ.card ≤ n := by
   rcases σ.eq_empty_or_nonempty with rfl | hσne
@@ -151,8 +153,9 @@ theorem IsPure.card_le_of_link_ne_bot [DecidableEq ι] (h : IsPure K n)
     have htop : σ.card ≠ n + 1 := fun hcard => hne ((h.link_eq_bot_iff hσ).mpr hcard)
     omega
 
-/-- The link of a face below top dimension in a pure `n`-complex has dimension
-`n - σ.card`. The separate top-dimensional case has void link and dimension `⊥`. -/
+/-- The link of a face below top dimension in a pure {lean}`n`-complex has dimension
+{lean}`n - σ.card`. The separate top-dimensional case has void link and dimension
+{lean}`(⊥ : WithBot ℕ∞)`. -/
 theorem IsPure.dimension_link [DecidableEq ι] (h : IsPure K n) (hσ : σ ∈ K) (hcard : σ.card ≤ n) :
     dimension (PreAbstractSimplicialComplex.link K σ) = ((n - σ.card : ℕ) : WithBot ℕ∞) :=
   h.link.dimension_eq fun hbot => by

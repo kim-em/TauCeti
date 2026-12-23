@@ -10,10 +10,12 @@ public import TauCeti.AlgebraicTopology.SimplicialComplex.Collapse.Map
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Product
 import Mathlib.Data.Finset.Max
 
+set_option doc.verso true
+
 /-!
 # A finite ordered cylinder collapses onto its terminal endpoint
 
-The staircase triangulation of `K × [0,1]` collapses onto the copy of `K` at time one.
+The staircase triangulation of $`K \times [0,1]` collapses onto the copy of $`K` at time one.
 Remove the lower vertices in decreasing order. At each stage a lower vertex is dominated by
 its upper partner, so dominated-vertex deletion supplies a sequence of elementary collapses.
 All faces of the terminal copy are retained throughout. In particular, the cylinder on any
@@ -21,7 +23,7 @@ finite collapsible complex is collapsible, without a cone or apex-order hypothes
 
 ## References
 
-* C. P. Rourke and B. J. Sanderson, *Introduction to Piecewise-Linear Topology* (1972),
+* C. P. Rourke and B. J. Sanderson, _Introduction to Piecewise-Linear Topology_ (1972),
   Chapters 2–3 (staircase products and simplicial collapse).
 -/
 
@@ -31,7 +33,7 @@ namespace PreAbstractSimplicialComplex
 
 variable {ι : Type*} [LinearOrder ι]
 
-/-- The intermediate cylinder with lower vertices restricted to `R`, and all upper vertices
+/-- The intermediate cylinder with lower vertices restricted to {lean}`R`, and all upper vertices
 retained. This is only used to specify the stages of the collapse. -/
 private def trimmedCylinder (K : PreAbstractSimplicialComplex ι) (R : Finset ι) :
     PreAbstractSimplicialComplex (ι × Fin 2) where

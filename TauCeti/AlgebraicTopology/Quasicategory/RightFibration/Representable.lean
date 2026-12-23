@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicTopology.Quasicategory.VertexContraction
 public import TauCeti.AlgebraicTopology.SimplicialSet.TrivialFibration.Span
 
+set_option doc.verso true
+
 /-!
 # Representable right fibrations
 
@@ -22,9 +24,9 @@ The dual criterion for left fibrations uses initial vertices and coslices.
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, §1.2.12 and Proposition 4.4.4.5. We give the
+* J. Lurie, _Higher Topos Theory_, §1.2.12 and Proposition 4.4.4.5. We give the
   slice comparison by a span of trivial fibrations, without assuming straightening.
-* J. Lurie, *Kerodon*, §8.2.1 (Tag 043X), the universal object criterion for
+* J. Lurie, _Kerodon_, §8.2.1 (Tag 043X), the universal object criterion for
   representable couplings, specialized to a point on one side.
 -/
 
@@ -83,7 +85,7 @@ theorem IsTerminalVertex.hasTrivialFibrationSpan_sliceModelπ {e : E _⦋0⦌}
   · rw [cancel_right_of_respectsIso (monomorphisms SSet.{u}).rlp]
     exact slice.rlp_map_of_rightFibration p _ h
 
-/-- A map represented by `s` over a quasicategory has a terminal vertex over `s`.
+/-- A map represented by {lean}`s` over a quasicategory has a terminal vertex over {lean}`s`.
 The map itself need not be a right fibration (cf. HTT Proposition 4.4.4.5). -/
 theorem HasTrivialFibrationSpan.exists_isTerminalVertex_of_sliceModelπ
     [S.Quasicategory] {s : S _⦋0⦌} (h : HasTrivialFibrationSpan p (sliceModelπ S s)) :
@@ -109,7 +111,7 @@ theorem IsInitialVertex.hasTrivialFibrationSpan_cosliceModelπ {e : E _⦋0⦌}
   · rw [cancel_right_of_respectsIso (monomorphisms SSet.{u}).rlp]
     exact coslice.rlp_map_of_leftFibration p _ h
 
-/-- A map corepresented by `s` over a quasicategory has an initial vertex over `s`.
+/-- A map corepresented by {lean}`s` over a quasicategory has an initial vertex over {lean}`s`.
 The map itself need not be a left fibration (dual of HTT Proposition 4.4.4.5). -/
 theorem HasTrivialFibrationSpan.exists_isInitialVertex_of_cosliceModelπ
     [S.Quasicategory] {s : S _⦋0⦌} (h : HasTrivialFibrationSpan p (cosliceModelπ S s)) :

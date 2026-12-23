@@ -12,6 +12,9 @@ public import Mathlib.CategoryTheory.Abelian.SerreClass.Basic
 public import Mathlib.Order.Filter.AtTopBot.Basic
 public import Mathlib.Order.Filter.Finite
 public import TauCeti.Algebra.Category.ModuleCat.Annihilated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Serre classes of abelian groups
@@ -22,23 +25,25 @@ Such classes are used in Hurewicz theorems modulo a Serre class.
 
 ## Main definitions
 
-* `AddCommGrpCat.isKilledBySomePower d`: the abelian groups annihilated by some power of `d`, as
-  an object property of `AddCommGrpCat`, with its `IsSerreClass` instance.
+* {forward_lean}`AddCommGrpCat.isKilledBySomePower d`: the abelian groups annihilated by some power
+  of $`d`, as an object property of {name}`AddCommGrpCat`, with its
+  {name (full := CategoryTheory.ObjectProperty.IsSerreClass)}`IsSerreClass` instance.
 
 ## Main results
 
-* `AddCommGrpCat.prop_inverseImage_isKilledBySomePower_iff`: a `ℤ`-module lies in the class, read
-  through the forgetful functor, exactly when some power of `d` annihilates every element.
-* `AddCommGrpCat.exists_forall_isTorsionBy_of_isKilledBySomePower`: finitely many groups, each
-  annihilated by some power of `d`, are annihilated by one common power of `d`.
-* `AddCommGrpCat.isKilledBy_pow_le_inverseImage_isKilledBySomePower`: a `ℤ`-module killed by
-  `d ^ n` lies in the class, read through the forgetful functor. Unlike the class, the modules
-  killed by a fixed `d ^ n` are closed under arbitrary direct sums
-  (`CategoryTheory.ObjectProperty.isKilledBy`).
+* {forward}`AddCommGrpCat.prop_inverseImage_isKilledBySomePower_iff`: a $`\mathbb{Z}`-module lies in
+  the class, read through the forgetful functor, exactly when some power of $`d` annihilates every
+  element.
+* {forward}`AddCommGrpCat.exists_forall_isTorsionBy_of_isKilledBySomePower`: finitely many groups,
+  each annihilated by some power of $`d`, are annihilated by one common power of $`d`.
+* {forward}`AddCommGrpCat.isKilledBy_pow_le_inverseImage_isKilledBySomePower`: a
+  $`\mathbb{Z}`-module killed by $`d^n` lies in the class, read through the forgetful functor.
+  Unlike the class, the modules killed by a fixed $`d^n` are closed under arbitrary direct sums
+  ({name}`CategoryTheory.ObjectProperty.isKilledBy`).
 
 ## References
 
-* J.-P. Serre, *Groupes d'homotopie et classes de groupes abéliens*, Ann. of Math. 58 (1953).
+* J.-P. Serre, _Groupes d'homotopie et classes de groupes abéliens_, Ann. of Math. 58 (1953).
 -/
 
 public section
@@ -49,19 +54,19 @@ open CategoryTheory Limits
 
 namespace AddCommGrpCat
 
-/-- The property of being annihilated by some power of `d`, viewed as an object property on
+/-- The property of being annihilated by some power of {lean}`d`, viewed as an object property on
 abelian groups. -/
 def isKilledBySomePower (d : ℕ) : ObjectProperty AddCommGrpCat.{u} := fun M ↦
   ∃ n : ℕ, Module.IsTorsionBy ℤ M ((d : ℤ) ^ n)
 
-/-- An abelian group belongs to `isKilledBySomePower d` exactly when one power of `d` annihilates
-the whole group. -/
+/-- An abelian group belongs to {lean}`isKilledBySomePower d` exactly when one power of {lean}`d`
+annihilates the whole group. -/
 @[simp]
 lemma prop_isKilledBySomePower_iff (d : ℕ) (M : AddCommGrpCat.{u}) :
     isKilledBySomePower d M ↔ ∃ n : ℕ, ∀ x : M, ((d : ℤ) ^ n) • x = 0 := Iff.rfl
 
-/-- For fixed `d`, abelian groups annihilated by some power of `d` satisfy the closure properties
-of a Serre class in an abelian category. -/
+/-- For fixed {lean}`d`, abelian groups annihilated by some power of {lean}`d` satisfy the closure
+properties of a Serre class in an abelian category. -/
 instance (d : ℕ) : (isKilledBySomePower d).IsSerreClass where
   exists_zero := ⟨AddCommGrpCat.of PUnit, isZero_of_subsingleton _,
     (prop_isKilledBySomePower_iff _ _).2 ⟨0, fun _ ↦ Subsingleton.elim _ _⟩⟩
@@ -83,8 +88,9 @@ instance (d : ℕ) : (isKilledBySomePower d).IsSerreClass where
       (ShortComplex.ab_exact_iff S).1 hS.exact ((d : ℤ) ^ n • x₂) (by simp [hn])
     rw [pow_add, mul_smul, ← hx₁, ← map_zsmul, hm, map_zero]
 
-/-- A `ℤ`-module lies in the inverse image of `isKilledBySomePower d` along the forgetful functor to
-abelian groups exactly when some power of `d` annihilates every element. -/
+/-- A $`\mathbb{Z}`-module lies in the inverse image of {lean}`isKilledBySomePower d` along the
+forgetful functor to abelian groups exactly when some power of {lean}`d` annihilates every element.
+-/
 theorem prop_inverseImage_isKilledBySomePower_iff (d : ℕ) (M : ModuleCat.{u} ℤ) :
     (isKilledBySomePower d).inverseImage (forget₂ (ModuleCat.{u} ℤ) AddCommGrpCat) M ↔
       ∃ n : ℕ, ∀ x : M, ((d : ℤ) ^ n) • x = 0 := by
@@ -93,8 +99,8 @@ theorem prop_inverseImage_isKilledBySomePower_iff (d : ℕ) (M : ModuleCat.{u} �
   -- sides through that additive group's `zsmul`.
   rfl
 
-/-- **A common power of `d`.** Finitely many abelian groups, each annihilated by some power of `d`,
-are annihilated by one common power of `d`. -/
+/-- *A common power of {lean}`d`.* Finitely many abelian groups, each annihilated by some power of
+{lean}`d`, are annihilated by one common power of {lean}`d`. -/
 theorem exists_forall_isTorsionBy_of_isKilledBySomePower {d : ℕ} {ι : Type*} {s : Set ι}
     (hs : s.Finite) {M : ι → AddCommGrpCat.{u}} (h : ∀ i ∈ s, isKilledBySomePower d (M i)) :
     ∃ n : ℕ, ∀ i ∈ s, Module.IsTorsionBy ℤ (M i) ((d : ℤ) ^ n) := by
@@ -106,8 +112,9 @@ theorem exists_forall_isTorsionBy_of_isKilledBySomePower {d : ℕ} {ι : Type*} 
     rw [← Nat.sub_add_cancel hn, pow_add, mul_smul, hm, smul_zero]
   exact (hs.eventually_all.2 h').exists
 
-/-- A `ℤ`-module killed by `d ^ n`, in the sense of `CategoryTheory.ObjectProperty.isKilledBy`, is
-annihilated by some power of `d` as an abelian group. -/
+/-- A $`\mathbb{Z}`-module killed by $`d^n`, in the sense of
+{name}`CategoryTheory.ObjectProperty.isKilledBy`, is annihilated by some power of {lean}`d` as an
+abelian group. -/
 theorem isKilledBy_pow_le_inverseImage_isKilledBySomePower (d n : ℕ) :
     ObjectProperty.isKilledBy (ModuleCat.{u} ℤ) (d ^ n) ≤
       (isKilledBySomePower d).inverseImage (forget₂ (ModuleCat.{u} ℤ) AddCommGrpCat) :=

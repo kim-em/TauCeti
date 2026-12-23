@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicTopology.SimplexCategory.TopBotDuality
 public import TauCeti.AlgebraicTopology.SimplexCategory.EndpointPreserving.OrdinalSum
 public import TauCeti.AlgebraicTopology.SimplexCategory.EndpointPreserving.Adjunction
 
+set_option doc.verso true
+
 /-!
 # Galois adjoints of ordinal sums
 
@@ -19,15 +21,15 @@ These laws compare horizontal composition through the top/bottom duality in
 the finite-ordinal models of the walking adjunction.
 
 The ordinal sum is Robin Carlier's monoidal structure in Mathlib. The adjoints
-and their uniqueness are supplied by `OrderHom.rightAdjoint` and
-`OrderHom.leftAdjoint`.
+and their uniqueness are supplied by {name}`OrderHom.rightAdjoint` and
+{name}`OrderHom.leftAdjoint`.
 
 ## References
 
-* S. Schanuel and R. Street, *The free adjunction*, Cahiers de Topologie et
-  Géométrie Différentielle Catégoriques **27** (1986), 81–83.
+* S. Schanuel and R. Street, _The free adjunction_, Cahiers de Topologie et
+  Géométrie Différentielle Catégoriques *27* (1986), 81–83.
 * E. Riehl and D. Verity, *Homotopy coherent adjunctions and the formal theory
-  of monads*, Advances in Mathematics **286** (2016), §3.3.
+  of monads*, Advances in Mathematics *286* (2016), §3.3.
 -/
 
 public section

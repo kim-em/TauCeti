@@ -11,34 +11,53 @@ public import Mathlib.Topology.Compactness.Lindelof
 public import TauCeti.AlgebraicTopology.FatRealization
 import TauCeti.Topology.Compactness.Lindelof
 import TauCeti.Topology.Convenient.CompactlyGenerated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geometric realization of a simplicial space
 
-For a simplicial space `X : SimplicialObject TopCat`, its thin *geometric realization*
-`X.geometricRealization` (classically `|X|`) is the quotient of `Σ n : ℕ, X _⦋n⦌ × Δⁿ` by all
-simplicial identifications `(X(f) x, t) ∼ (x, f_* t)` along morphisms `f : ⦋m⦌ ⟶ ⦋n⦌` in
-`SimplexCategory`, with the quotient topology. Collapsing degeneracies yields a canonical quotient
-comparison map `X.fatToGeometricRealization` from the fat realization of `X`.
+For a simplicial space {forward_lean (ns := CategoryTheory)}`(X : SimplicialObject TopCat)`, its
+thin _geometric realization_
+{forward_lean (ns := CategoryTheory)}`(X : SimplicialObject TopCat).geometricRealization`
+(classically $`|X|`) is the quotient of $`\Sigma_{n : \mathbb{N}}\, X_{[n]} \times \Delta^n` by all
+simplicial identifications $`(X(f)(x), t) \sim (x, f_*(t))` along morphisms
+$`f \colon [m] \longrightarrow [n]` in {name}`SimplexCategory`, with the quotient topology.
+Collapsing degeneracies yields a canonical quotient comparison map
+{forward}`CategoryTheory.SimplicialObject.fatToGeometricRealization` of $`X` from the fat
+realization of $`X`.
 
-This file constructs `X.geometricRealization` with its characteristic maps, universal property
-(`geometricRealization.desc`), functoriality (`geometricRealizationFunctor`), augmentations
-(`geometricRealization.augment`), `[0, 1]`-homotopies (`geometricRealization.homotopy`), Lindelöf
-and compactly-generated instances, and open restriction (`geometricRealization.isOpenEmbedding_map`,
-`geometricRealization.isOpenEmbedding_map_of_range_eq_preimage`). A degreewise quotient map
-induces a quotient map on realizations (`geometricRealization.isQuotientMap_map`).
+This file constructs
+{forward_lean (ns := CategoryTheory)}`(X : SimplicialObject TopCat).geometricRealization` with its
+characteristic maps, universal property
+({forward (full := CategoryTheory.SimplicialObject.geometricRealization.desc)}`geometricRealization.desc`),
+functoriality
+({forward (full := CategoryTheory.SimplicialObject.geometricRealizationFunctor)}`geometricRealizationFunctor`),
+augmentations
+({forward (full := CategoryTheory.SimplicialObject.geometricRealization.augment)}`geometricRealization.augment`),
+$`[0, 1]`-homotopies
+({forward (full := CategoryTheory.SimplicialObject.geometricRealization.homotopy)}`geometricRealization.homotopy`),
+Lindelöf and compactly-generated instances, and open restriction
+({forward (full := CategoryTheory.SimplicialObject.geometricRealization.isOpenEmbedding_map)}`geometricRealization.isOpenEmbedding_map`,
+{forward (full := CategoryTheory.SimplicialObject.geometricRealization.isOpenEmbedding_map_of_range_eq_preimage)}`geometricRealization.isOpenEmbedding_map_of_range_eq_preimage`).
+A degreewise quotient map induces a quotient map on realizations
+({forward (full := CategoryTheory.SimplicialObject.geometricRealization.isQuotientMap_map)}`geometricRealization.isQuotientMap_map`).
 
-The `desc`, `augment`, `homotopy`, and `Restriction` sections closely adapt
-`TauCeti.fatRealization` in `TauCeti.AlgebraicTopology.FatRealization`. Unconditional injectivity
-and closed embeddings are proved via normal forms in
-`TauCeti.AlgebraicTopology.SimplicialObject.GeometricRealization.Skeleton`.
+The {forward (full := CategoryTheory.SimplicialObject.geometricRealization.desc)}`desc`,
+{forward (full := CategoryTheory.SimplicialObject.geometricRealization.augment)}`augment`,
+{forward (full := CategoryTheory.SimplicialObject.geometricRealization.homotopy)}`homotopy`, and
+Restriction sections closely adapt {name}`TauCeti.fatRealization` in
+{module}`TauCeti.AlgebraicTopology.FatRealization`. Unconditional injectivity and closed embeddings
+are proved via normal forms in
+{module -checked}`TauCeti.AlgebraicTopology.SimplicialObject.GeometricRealization.Skeleton`.
 
 ## References
 
-* G. Segal, *Classifying spaces and spectral sequences*, Publ. Math. IHÉS **34** (1968), 105–112.
-* G. Segal, *Categories and cohomology theories*, Topology **13** (1974), 293–312, Appendix A.
-* J. P. May, *The Geometry of Iterated Loop Spaces*, LNM **271**, Springer, 1972, §11.
-* J. Ebert and O. Randal-Williams, *Semi-simplicial spaces*, Algebraic & Geometric Topology **19**
+* G. Segal, _Classifying spaces and spectral sequences_, Publ. Math. IHÉS *34* (1968), 105–112.
+* G. Segal, _Categories and cohomology theories_, Topology *13* (1974), 293–312, Appendix A.
+* J. P. May, _The Geometry of Iterated Loop Spaces_, LNM *271*, Springer, 1972, §11.
+* J. Ebert and O. Randal-Williams, _Semi-simplicial spaces_, Algebraic & Geometric Topology *19*
   (2019), 2099–2150, §1.2.
 -/
 
@@ -59,14 +78,14 @@ private inductive GeometricRealizationRel :
   | mk {m n : ℕ} (f : ⦋m⦌ ⟶ ⦋n⦌) (x : X _⦋n⦌) (t : toTop.{u}.obj ⦋m⦌) :
       GeometricRealizationRel ⟨m, X.map f.op x, t⟩ ⟨n, x, toTop.map f t⟩
 
-/-- The thin geometric realization `|X|` of a simplicial space `X`: the quotient of
-`Σ n : ℕ, X _⦋n⦌ × Δⁿ` by `(X(f) x, t) ∼ (x, f_* t)` along all morphisms in `SimplexCategory`,
-equipped with the quotient topology. -/
+/-- The thin geometric realization $`|X|` of a simplicial space {lean}`X`: the quotient of
+$`\Sigma_{n : \mathbb{N}}\, X_{[n]} \times \Delta^n` by $`(X(f)(x), t) \sim (x, f_*(t))` along all
+morphisms in {name}`SimplexCategory`, equipped with the quotient topology. -/
 def geometricRealization : TopCat.{u} := TopCat.of (Quot (GeometricRealizationRel X))
 
 namespace geometricRealization
 
-/-- The characteristic map `X _⦋n⦌ × Δⁿ → |X|` in degree `n`. -/
+/-- The characteristic map $`X_{[n]} \times \Delta^n \to |X|` in degree {lean}`n`. -/
 def ι (n : ℕ) : C(X _⦋n⦌ × toTop.{u}.obj ⦋n⦌, X.geometricRealization) :=
   ⟨fun p ↦ Quot.mk (GeometricRealizationRel X) ⟨n, p⟩, continuous_quot_mk.comp continuous_sigmaMk⟩
 
@@ -98,9 +117,9 @@ instance [∀ n : ℕ, LindelofSpace (X _⦋n⦌)] : LindelofSpace X.geometricRe
   have : ∀ n : ℕ, LindelofSpace (X _⦋n⦌ × toTop.{u}.obj ⦋n⦌) := fun _ ↦ inferInstance
   Quot.lindelofSpace
 
-/-- For any fixed test-space universe `v`, if each level `X _⦋n⦌` satisfies
-`UCompactlyGeneratedSpace.{v}`, then `X.geometricRealization` satisfies
-`UCompactlyGeneratedSpace.{v}` in its colimit topology. -/
+/-- For any fixed test-space universe $`v`, if each level $`X_{[n]}` satisfies
+{lean}`UCompactlyGeneratedSpace.{v}`, then {lean}`X.geometricRealization` satisfies
+{lean}`UCompactlyGeneratedSpace.{v}` in its colimit topology. -/
 instance instUCompactlyGeneratedSpace [∀ n : ℕ, UCompactlyGeneratedSpace.{v} (X _⦋n⦌)] :
     UCompactlyGeneratedSpace.{v} X.geometricRealization :=
   have : ∀ n : ℕ, UCompactlyGeneratedSpace.{v} (X _⦋n⦌ × toTop.{u}.obj ⦋n⦌) :=
@@ -130,8 +149,9 @@ variable {Z : Type*} [TopologicalSpace Z] (g : ∀ n : ℕ, C(X _⦋n⦌ × toTo
   (hg : ∀ ⦃m n : ℕ⦄ (f : ⦋m⦌ ⟶ ⦋n⦌) (x : X _⦋n⦌) (t : toTop.{u}.obj ⦋m⦌),
     g m (X.map f.op x, t) = g n (x, toTop.map f t))
 
-/-- Universal property of the geometric realization: continuous maps `X _⦋n⦌ × Δⁿ → Z` compatible
-with all simplicial operators descend to a continuous map `|X| → Z`. -/
+/-- Universal property of the geometric realization: continuous maps
+$`X_{[n]} \times \Delta^n \to Z` compatible with all simplicial operators descend to a continuous
+map $`|X| \to Z`. -/
 def desc : C(X.geometricRealization, Z) where
   toFun := descFun (fun n ↦ g n) hg
   continuous_toFun := continuous_quot_lift _ (continuous_sigma fun n ↦ (g n).continuous)
@@ -188,8 +208,9 @@ end geometricRealization
 
 open SemiSimplexCategory (toSimplexCategory)
 
-/-- The canonical quotient comparison map `‖X‖ ⟶ |X|` from the fat realization of the underlying
-semi-simplicial space to the thin geometric realization, collapsing degenerate simplices. -/
+/-- The canonical quotient comparison map $`\|X\| \longrightarrow |X|` from the fat realization of
+the underlying semi-simplicial space to the thin geometric realization, collapsing degenerate
+simplices. -/
 def fatToGeometricRealization :
     TauCeti.fatRealization (toSimplexCategory.op ⋙ X) ⟶ X.geometricRealization :=
   TopCat.ofHom <| TauCeti.fatRealization.desc (Z := X.geometricRealization)
@@ -202,7 +223,8 @@ def fatToGeometricRealization :
       geometricRealization.ι X (toSimplexCategory.obj m).len (x, t) :=
   TauCeti.fatRealization.desc_ι _ _ m (x, t)
 
-/-- The comparison map `‖X‖ ⟶ |X|` is a quotient map: `|X|` is a topological quotient of `‖X‖`. -/
+/-- The comparison map $`\|X\| \longrightarrow |X|` is a quotient map: $`|X|` is a topological
+quotient of $`\|X\|`. -/
 theorem isQuotientMap_fatToGeometricRealization : IsQuotientMap X.fatToGeometricRealization :=
   have heq : X.fatToGeometricRealization ∘ (fun p : Σ n : ℕ, X _⦋n⦌ × toTop.{u}.obj ⦋n⦌ ↦
       TauCeti.fatRealization.ι (toSimplexCategory.op ⋙ X) (.mk p.1) p.2) =
@@ -214,11 +236,11 @@ theorem isQuotientMap_fatToGeometricRealization : IsQuotientMap X.fatToGeometric
     X.fatToGeometricRealization.hom.continuous
     (heq.symm ▸ geometricRealization.isQuotientMap_sigma X)
 
-/-- The comparison map `‖X‖ ⟶ |X|` is surjective. -/
+/-- The comparison map $`\|X\| \longrightarrow |X|` is surjective. -/
 theorem fatToGeometricRealization_surjective : Function.Surjective X.fatToGeometricRealization :=
   (isQuotientMap_fatToGeometricRealization X).surjective
 
-/-- The comparison map `‖X‖ ⟶ |X|` is natural in the simplicial space `X`. -/
+/-- The comparison map $`\|X\| \longrightarrow |X|` is natural in the simplicial space {lean}`X`. -/
 @[reassoc (attr := simp)] theorem fatRealization_map_comp_fatToGeometricRealization
     {X Y : SimplicialObject TopCat.{u}} (φ : X ⟶ Y) :
     TauCeti.fatRealization.map (Functor.whiskerLeft toSimplexCategory.op φ) ≫
@@ -234,7 +256,8 @@ section Augment
 
 variable {X} {Z : TopCat.{u}}
 
-/-- The map `|X| ⟶ Z` induced by an augmentation `ε : X ⟶ const Z`, sending `[x, t]` to `ε x`. -/
+/-- The map $`|X| \longrightarrow Z` induced by an augmentation
+{lean}`(ε : X ⟶ (Functor.const _).obj Z)`, sending $`[x, t]` to $`\varepsilon x`. -/
 def augment (ε : X ⟶ (Functor.const _).obj Z) : X.geometricRealization ⟶ Z :=
   TopCat.ofHom <| desc (Z := Z) (fun n ↦ (ε.app (op ⦋n⦌)).hom.comp ContinuousMap.fst)
     fun _ _ _ _ _ ↦ by simp
@@ -252,7 +275,8 @@ theorem isQuotientMap_augment (ε : X ⟶ (Functor.const _).obj Z) {n : ℕ}
 @[reassoc (attr := simp)] theorem map_comp_augment {Y : SimplicialObject TopCat.{u}} (φ : Y ⟶ X)
     (ε : X ⟶ (Functor.const _).obj Z) : map φ ≫ augment ε = augment (φ ≫ ε) := by ext; simp
 
-/-- The fat augmentation factors through the thin augmentation along `fatToGeometricRealization`. -/
+/-- The fat augmentation factors through the thin augmentation along
+{name}`fatToGeometricRealization`. -/
 @[reassoc (attr := simp)] theorem fatToGeometricRealization_comp_augment
     (ε : X ⟶ (Functor.const _).obj Z) :
     X.fatToGeometricRealization ≫ augment ε =
@@ -268,8 +292,9 @@ section Homotopy
 variable {X} {Y : SimplicialObject TopCat.{u}} (φ : unitInterval → (X ⟶ Y))
   (hφ : ∀ n : ℕ, Continuous fun p : unitInterval × X _⦋n⦌ ↦ (φ p.1).app (op ⦋n⦌) p.2)
 
-/-- A `[0, 1]`-family `φ s : X ⟶ Y` jointly continuous in `s` and the simplex in each degree
-induces a homotopy `(s, [x, t]) ↦ [φ s x, t]` from `|φ 0|` to `|φ 1|`. -/
+/-- A $`[0, 1]`-family $`\varphi s : X \longrightarrow Y` jointly continuous in $`s` and the simplex
+in each degree induces a homotopy $`(s, [x, t]) \mapsto [\varphi s x, t]` from $`|\varphi 0|` to
+$`|\varphi 1|`. -/
 def homotopy : ContinuousMap.Homotopy (map (φ 0)).hom (map (φ 1)).hom where
   toFun p := map (φ p.1) p.2
   continuous_toFun := (isQuotientMap_sigma X).continuous_lift_prod_right <| by
@@ -293,7 +318,7 @@ section Restriction
 variable {X} {Y : SimplicialObject TopCat.{u}} {φ : Y ⟶ X}
 
 variable (φ) in
-/-- The image of `|φ|` consists of the points of `|X|` of the form `[φ y, t]`. -/
+/-- The image of $`|\varphi|` consists of the points of $`|X|` of the form $`[\varphi y, t]`. -/
 theorem range_map : range (map φ) = {p | ∃ n y t, ι X n (φ.app (op ⦋n⦌) y, t) = p} := by
   ext p; refine ⟨?_, fun ⟨n, y, t, hp⟩ ↦ ⟨ι Y n (y, t), hp⟩⟩
   rintro ⟨q, rfl⟩; obtain ⟨n, y, t, rfl⟩ := ι_jointly_surjective Y q; exact ⟨n, y, t, rfl⟩
@@ -325,9 +350,9 @@ private theorem partialInv_map (q : Y.geometricRealization) :
 
 end PartialInv
 
-/-- **Open restriction for thin geometric realization.** If `φ : Y ⟶ X` is levelwise an open
-embedding and backwards-closed along simplicial operators, then `|φ| : |Y| ⟶ |X|` is an open
-embedding. -/
+/-- *Open restriction for thin geometric realization.* If $`\varphi : Y \longrightarrow X` is
+levelwise an open embedding and backwards-closed along simplicial operators, then
+$`|\varphi| : |Y| \longrightarrow |X|` is an open embedding. -/
 theorem isOpenEmbedding_map (hφ : ∀ n : ℕ, IsOpenEmbedding (φ.app (op ⦋n⦌)))
     (hsat : ∀ ⦃m n : ℕ⦄ (f : ⦋m⦌ ⟶ ⦋n⦌) (x : X _⦋n⦌),
       X.map f.op x ∈ range (φ.app (op ⦋m⦌)) → x ∈ range (φ.app (op ⦋n⦌))) :
@@ -348,8 +373,8 @@ theorem isOpenEmbedding_map (hφ : ∀ n : ℕ, IsOpenEmbedding (φ.app (op ⦋n
 
 variable {Z : TopCat.{u}} {ε : X ⟶ (Functor.const _).obj Z} {V : Set Z}
 
-/-- If the image of `φ` in every degree is the preimage of `V ⊆ Z` under an augmentation `ε`, then
-the preimage of `V` in `|X|` is the image of `|Y|`. -/
+/-- If the image of {lean}`φ` in every degree is the preimage of $`V \subseteq Z` under an
+augmentation {lean}`ε`, then the preimage of {lean}`V` in $`|X|` is the image of $`|Y|`. -/
 theorem preimage_augment_eq_range_map
     (hrange : ∀ n : ℕ, range (φ.app (op ⦋n⦌)) = ε.app (op ⦋n⦌) ⁻¹' V) :
     augment ε ⁻¹' V = range (map φ) := by
@@ -361,8 +386,8 @@ theorem preimage_augment_eq_range_map
     rw [mem_preimage, ← ConcreteCategory.comp_apply, map_comp_augment, augment_ι]
     exact (hrange n).subset ⟨y, rfl⟩
 
-/-- If `φ` is levelwise an open embedding whose image is the preimage of `V` under an augmentation
-`ε`, then `|φ|` is an open embedding. -/
+/-- If {lean}`φ` is levelwise an open embedding whose image is the preimage of {lean}`V` under an
+augmentation {lean}`ε`, then $`|\varphi|` is an open embedding. -/
 theorem isOpenEmbedding_map_of_range_eq_preimage (hφ : ∀ n : ℕ, IsOpenEmbedding (φ.app (op ⦋n⦌)))
     (hrange : ∀ n : ℕ, range (φ.app (op ⦋n⦌)) = ε.app (op ⦋n⦌) ⁻¹' V) :
     IsOpenEmbedding (map φ) :=

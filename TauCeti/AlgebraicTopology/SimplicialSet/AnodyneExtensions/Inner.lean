@@ -8,6 +8,9 @@ module
 public import Mathlib.AlgebraicTopology.SimplicialSet.AnodyneExtensions.Inner.PushoutProduct
 public import Mathlib.CategoryTheory.MorphismProperty.WeakFactorizationSystem
 import Mathlib.CategoryTheory.LiftingProperties.ParametrizedAdjunction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inner anodyne extensions: factorization and restriction
@@ -17,25 +20,29 @@ inner fibration, by Mathlib's small object argument for the inner horn inclusion
 every simplicial set maps to a quasicategory by an inner anodyne extension.
 
 Such a replacement does not change the functor quasicategories into a quasicategory: if
-`i : A ⟶ B` is an inner anodyne extension and `p : E ⟶ S` is an inner fibration, then the
-pullback-hom of `i` and `p` is a trivial fibration. For a quasicategory `E` over the point this
-says that restriction `Fun(B, E) ⟶ Fun(A, E)` is a trivial fibration. These are the inner
-analogues of `SSet.rlp_monomorphisms_pullbackObjObjπ` and `SSet.rlp_monomorphisms_pre_app`.
+$`i : A \longrightarrow B` is an inner anodyne extension and $`p : E \longrightarrow S` is an inner
+fibration, then the pullback-hom of $`i` and $`p` is a trivial fibration. For a quasicategory $`E`
+over the point this says that restriction
+$`\operatorname{Fun}(B, E) \longrightarrow \operatorname{Fun}(A, E)` is a trivial fibration. These
+are the inner analogues of
+{name (scope := "TauCeti.AlgebraicTopology.SimplicialSet.AnodyneExtensions.WeakHomotopyEquivalence")}`SSet.rlp_monomorphisms_pullbackObjObjπ`
+and
+{name (scope := "TauCeti.AlgebraicTopology.SimplicialSet.AnodyneExtensions.WeakHomotopyEquivalence")}`SSet.rlp_monomorphisms_pre_app`.
 
 ## Main results
 
-* `SSet.hasFunctorialFactorization_innerAnodyneExtensions` and
-  `SSet.isWeakFactorizationSystem_innerAnodyneExtensions`: the weak factorization system of inner
-  anodyne extensions and inner fibrations.
-* `SSet.innerAnodyneExtensions.rlp_monomorphisms_pullbackObjObjπ`: the pullback-hom of an inner
-  anodyne extension and an inner fibration is a trivial fibration.
-* `SSet.innerAnodyneExtensions.rlp_monomorphisms_pre_app`: restriction of functors to a
+* {forward}`SSet.hasFunctorialFactorization_innerAnodyneExtensions` and
+  {forward}`SSet.isWeakFactorizationSystem_innerAnodyneExtensions`: the weak factorization system of
+  inner anodyne extensions and inner fibrations.
+* {forward}`SSet.innerAnodyneExtensions.rlp_monomorphisms_pullbackObjObjπ`: the pullback-hom of an
+  inner anodyne extension and an inner fibration is a trivial fibration.
+* {forward}`SSet.innerAnodyneExtensions.rlp_monomorphisms_pre_app`: restriction of functors to a
   quasicategory along an inner anodyne extension is a trivial fibration.
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, Corollary 2.3.2.5.
-* J. Lurie, *Kerodon*, Section 4.1.4.
+* J. Lurie, _Higher Topos Theory_, Corollary 2.3.2.5.
+* J. Lurie, _Kerodon_, Section 4.1.4.
 -/
 
 public section
@@ -63,8 +70,8 @@ namespace innerAnodyneExtensions
 
 variable {A B : SSet.{u}} {i : A ⟶ B}
 
-/-- The pullback-hom of an inner anodyne extension `i` and an inner fibration `p` has the right
-lifting property with respect to all monomorphisms. -/
+/-- The pullback-hom of an inner anodyne extension {lean}`i` and an inner fibration {lean}`p` has
+the right lifting property with respect to all monomorphisms. -/
 lemma rlp_monomorphisms_pullbackObjObjπ (hi : innerAnodyneExtensions i) {E S : SSet.{u}}
     {p : E ⟶ S} [InnerFibration p] (sq₁₃ : internalHom.PullbackObjObj i p) :
     (monomorphisms SSet.{u}).rlp sq₁₃.π := by
@@ -73,8 +80,9 @@ lemma rlp_monomorphisms_pullbackObjObjπ (hi : innerAnodyneExtensions i) {E S : 
   rw [← internalHomAdjunction₂.hasLiftingProperty_iff sq₁₂]
   exact innerAnodyneExtensions_pushoutObjObjι' sq₁₂ hi _ (mem_innerFibrations p)
 
-/-- Restriction `Fun(B, E) ⟶ Fun(A, E)` along an inner anodyne extension `i : A ⟶ B`, for a
-quasicategory `E`, has the right lifting property with respect to all monomorphisms. -/
+/-- Restriction $`\operatorname{Fun}(B, E) \longrightarrow \operatorname{Fun}(A, E)` along an inner
+anodyne extension $`i : A \longrightarrow B`, for a quasicategory {lean}`E`, has the right lifting
+property with respect to all monomorphisms. -/
 lemma rlp_monomorphisms_pre_app (hi : innerAnodyneExtensions i) (E : SSet.{u})
     [Quasicategory E] : (monomorphisms SSet.{u}).rlp ((pre i).app E) :=
   hi.rlp_monomorphisms_pullbackObjObjπ

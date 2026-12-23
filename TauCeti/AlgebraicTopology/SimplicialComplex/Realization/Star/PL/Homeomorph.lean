@@ -7,6 +7,8 @@ module
 
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Star.PL.Basic
 
+set_option doc.verso true
+
 /-!
 # Piecewise-linear radial star homeomorphisms
 

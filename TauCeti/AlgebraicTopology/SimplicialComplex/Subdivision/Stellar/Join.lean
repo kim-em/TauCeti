@@ -8,35 +8,38 @@ module
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Join.Basic
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Subdivision.Stellar.Equivalence
 import TauCeti.Logic.Equiv.Sum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stellar equivalence and joins
 
 Starring a face in either factor of a join stars the corresponding face of the join. Thus joins
-preserve stellar equivalence, including intrinsic stellar equivalence up to relabeling. This
-allows the factors of a link of the form `∂σ ∗ link K σ` to be replaced by standard models when
-checking the sphere-or-ball condition for a combinatorial manifold.
+preserve stellar equivalence, including intrinsic stellar equivalence up to relabeling. This allows
+the factors of a link of the form $`\partial\sigma * \operatorname{link}(K, \sigma)` to be replaced
+by standard models when checking the sphere-or-ball condition for a combinatorial manifold.
 
 The void complex is allowed in either factor. Only the starred face must be nonempty; starring
 the empty set gives the void complex, whereas joining a void factor retains the other factor.
 
 ## Main results
 
-* `PreAbstractSimplicialComplex.stellarSubdivision_join_inl` and
-  `PreAbstractSimplicialComplex.stellarSubdivision_join_inr`: starring a nonempty face
+* {forward}`PreAbstractSimplicialComplex.stellarSubdivision_join_inl` and
+  {forward}`PreAbstractSimplicialComplex.stellarSubdivision_join_inr`: starring a nonempty face
   commutes with joining in either factor.
-* `PreAbstractSimplicialComplex.IsStellarMove.join_left` and
-  `PreAbstractSimplicialComplex.IsStellarMove.join_right`: a stellar move in either factor
+* {forward}`PreAbstractSimplicialComplex.IsStellarMove.join_left` and
+  {forward}`PreAbstractSimplicialComplex.IsStellarMove.join_right`: a stellar move in either factor
   induces one in the join.
-* `PreAbstractSimplicialComplex.StellarEquivalent.join`: stellar equivalences in both factors
-  induce an equivalence of joins.
-* `PreAbstractSimplicialComplex.StellarEquivalentUpToRelabeling.join`: the same transport for
-  intrinsic stellar equivalence.
+* {forward}`PreAbstractSimplicialComplex.StellarEquivalent.join`: stellar equivalences in both
+  factors induce an equivalence of joins.
+* {forward}`PreAbstractSimplicialComplex.StellarEquivalentUpToRelabeling.join`: the same transport
+  for intrinsic stellar equivalence.
 
 ## References
 
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Chapters 2–3.
-* W. B. R. Lickorish, *Simplicial moves on complexes and manifolds*, Geom. Topol. Monogr. 2
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Chapters 2–3.
+* W. B. R. Lickorish, _Simplicial moves on complexes and manifolds_, Geom. Topol. Monogr. 2
   (1999), 299–320.
 -/
 

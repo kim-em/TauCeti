@@ -10,6 +10,9 @@ public import TauCeti.AlgebraicTopology.SimplicialComplex.Simplex.Realization
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Collapse.Sequence
 import TauCeti.Topology.Homotopy.HomotopyEquiv.Basic
 import TauCeti.Topology.UnitInterval.Contractible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Realizing finite simplicial cylinders
@@ -21,14 +24,14 @@ to the inclusions at times zero and one, so the identification respects the ends
 cylinder, as needed for relative homotopies and simplicial collapse.
 
 The construction composes the staircase-product homeomorphism with
-`realizationOneSimplexHomeomorphUnitInterval`, which uses Mathlib's
-`Convexity.StdSimplex.homeomorphI`. As a consequence,
-`contractibleSpace_realization_of_collapsible_orderedCylinder` shows that a finite complex with a
-collapsible ordered cylinder has contractible realization.
+{forward_lean (ns := AbstractSimplicialComplex)}`realizationOneSimplexHomeomorphUnitInterval`, which
+uses Mathlib's {name}`Convexity.StdSimplex.homeomorphI`. As a consequence,
+{forward (full := AbstractSimplicialComplex.contractibleSpace_realization_of_collapsible_orderedCylinder)}`contractibleSpace_realization_of_collapsible_orderedCylinder`
+shows that a finite complex with a collapsible ordered cylinder has contractible realization.
 
 ## References
 
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Springer (1972),
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Springer (1972),
   Chapter 2 (triangulating products of polyhedra).
 -/
 

@@ -11,44 +11,61 @@ public import TauCeti.AlgebraicTopology.SimplexCategory.EndpointPreserving
 public import TauCeti.AlgebraicTopology.SimplicialObject.II
 import Mathlib.Data.Fintype.Fin
 import TauCeti.Order.Hom.Adjoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The duality between finite ordinals and their chains of cuts
 
-A finite ordinal with `n` elements has `n + 1` cuts, forming the ordinal `⦋n⦌` with distinct
-least and greatest elements (the empty and the full initial segment, which coincide when
-`n = 0`). A monotone map `α : Fin n →o Fin m` acts contravariantly on cuts, sending the cut
-`j : Fin (m + 1)` to the number of `i` with `α i < j`, and this cut map preserves both endpoints.
-This gives an isomorphism of categories between the opposite `Δ₊ᵒᵖ` of the augmented simplex
-category, with the ordinal with `n` elements going to `⦋n⦌`, and the category
-`TauCeti.SimplexCategory.EndpointPreserving` (`Δ_∂`) of endpoint-preserving monotone maps.
+A finite ordinal with $`n` elements has $`n + 1` cuts, forming the ordinal $`[n]` with distinct
+least and greatest elements (the empty and the full initial segment, which coincide when $`n = 0`).
+A monotone map $`\alpha : \operatorname{Fin}(n) \to \operatorname{Fin}(m)` acts contravariantly on
+cuts, sending the cut $`j \in \operatorname{Fin}(m + 1)` to the number of $`i` with $`\alpha i < j`,
+and this cut map preserves both endpoints. This gives an isomorphism of categories between the
+opposite $`\Delta_+^{\mathrm{op}}` of the augmented simplex category, with the ordinal with $`n`
+elements going to $`[n]`, and the category {name}`TauCeti.SimplexCategory.EndpointPreserving`
+($`\Delta_\partial`) of endpoint-preserving monotone maps.
 
-On nonempty ordinals the cut map is Mathlib's `SimplexCategory.II.map'`, the action of the
-Gabriel–Zisman functor `SimplexCategory.II : SimplexCategory ⥤ SimplexCategoryᵒᵖ` on morphisms.
-Its characteristic property is the Galois condition `i < cut α j ↔ α i < j`
-(`SimplexCategory.II.castSucc_lt_map'_iff`, `TauCeti.SimplexCategory.castSucc_lt_cutOrderHom_iff`).
-For an endpoint-preserving `β : Fin (n + 1) →o Fin (m + 1)` the map `Fin m →o Fin n` sending `i` to
-the greatest `j` with `β j ≤ i` satisfies the same condition, so it is the inverse of the cut map
-(`TauCeti.SimplexCategory.uncutOrderHom`).
+On nonempty ordinals the cut map is Mathlib's {name}`SimplexCategory.II.map'`, the action of the
+Gabriel–Zisman functor
+{lean}`(SimplexCategory.II : CategoryTheory.Functor SimplexCategory SimplexCategoryᵒᵖ)` on
+morphisms. Its characteristic property is the Galois condition
+$`i < \operatorname{cut}(\alpha, j) \leftrightarrow \alpha(i) < j`
+({name}`SimplexCategory.II.castSucc_lt_map'_iff`,
+{forward}`TauCeti.SimplexCategory.castSucc_lt_cutOrderHom_iff`). For an endpoint-preserving
+$`\beta : \operatorname{Fin}(n + 1) \to \operatorname{Fin}(m + 1)` the map
+{forward_lean}`Fin m →o Fin n` sending $`i` to the greatest $`j` with $`\beta j \le i` satisfies the
+same condition, so it is the inverse of the cut map
+({forward}`TauCeti.SimplexCategory.uncutOrderHom`).
 
 ## Main definitions and results
 
-* `TauCeti.SimplexCategory.cutOrderHom`, `TauCeti.SimplexCategory.uncutOrderHom`: the cut map
-  of a monotone map of finite ordinals and its inverse, with the Galois conditions
-  characterizing them, the counting formula `val_cutOrderHom`, their functoriality, and
-  `cutOrderHom_uncutOrderHom`, `uncutOrderHom_cutOrderHom`.
-* `TauCeti.SimplexCategory.II.toEndpointPreserving`: the functor `SimplexCategory.II`, with
-  opposites arranged as `Δᵒᵖ ⥤ Δ`, factored through `Δ_∂`.
-* `TauCeti.AugmentedSimplexCategory.cut : Δ₊ᵒᵖ ⥤ Δ_∂`, which extends `II.toEndpointPreserving`
-  to the empty ordinal by sending it to `⦋0⦌` (`inclusion_op_comp_cut`), its explicit inverse
-  `TauCeti.AugmentedSimplexCategory.uncut`, the two identities `cut_comp_uncut` and
-  `uncut_comp_cut`, and the resulting isomorphism of categories
-  `TauCeti.AugmentedSimplexCategory.cutIsoCat`.
+* {forward}`TauCeti.SimplexCategory.cutOrderHom`, {forward}`TauCeti.SimplexCategory.uncutOrderHom`:
+  the cut map of a monotone map of finite ordinals and its inverse, with the Galois conditions
+  characterizing them, the counting formula
+  {forward (full := TauCeti.SimplexCategory.val_cutOrderHom)}`val_cutOrderHom`, their functoriality,
+  and
+  {forward (full := TauCeti.SimplexCategory.cutOrderHom_uncutOrderHom)}`cutOrderHom_uncutOrderHom`,
+  {forward (full := TauCeti.SimplexCategory.uncutOrderHom_cutOrderHom)}`uncutOrderHom_cutOrderHom`.
+* {forward}`TauCeti.SimplexCategory.II.toEndpointPreserving`: the functor
+  {name}`SimplexCategory.II`, with opposites arranged as $`\Delta^{\mathrm{op}} \to \Delta`,
+  factored through $`\Delta_\partial`.
+* {forward_lean (ns := TauCeti.AugmentedSimplexCategory)}`(cut : CategoryTheory.Functor
+  AugmentedSimplexCategoryᵒᵖ TauCeti.SimplexCategory.EndpointPreserving)`
+  ($`\Delta_+^{\mathrm{op}} \to \Delta_\partial`), which extends
+  {forward (full := TauCeti.SimplexCategory.II.toEndpointPreserving)}`II.toEndpointPreserving` to
+  the empty ordinal by sending it to $`[0]`
+  ({forward (full := TauCeti.AugmentedSimplexCategory.inclusion_op_comp_cut)}`inclusion_op_comp_cut`),
+  its explicit inverse {forward}`TauCeti.AugmentedSimplexCategory.uncut`, the two identities
+  {forward (full := TauCeti.AugmentedSimplexCategory.cut_comp_uncut)}`cut_comp_uncut` and
+  {forward (full := TauCeti.AugmentedSimplexCategory.uncut_comp_cut)}`uncut_comp_cut`, and the
+  resulting isomorphism of categories {forward}`TauCeti.AugmentedSimplexCategory.cutIsoCat`.
 
 ## References
 
-* P. Gabriel, M. Zisman, *Calculus of fractions and homotopy theory*, chapter III, §1.1.
-* E. Riehl, D. Verity, *Homotopy coherent adjunctions and the formal theory of monads*,
+* P. Gabriel, M. Zisman, _Calculus of fractions and homotopy theory_, chapter III, §1.1.
+* E. Riehl, D. Verity, _Homotopy coherent adjunctions and the formal theory of monads_,
   Advances in Mathematics 286 (2016), §3.3.
 -/
 
@@ -62,9 +79,10 @@ open _root_.SimplexCategory
 
 /-! ### Cut maps of finite ordinals -/
 
-/-- The cut map of a monotone map `α : Fin n →o Fin m` of finite ordinals: it sends the cut
-`j : Fin (m + 1)` of `Fin m` to the cut of `Fin n` whose lower part is the set of `i` with
-`α i < j`, that is, to the number of these `i`. On nonempty ordinals it is `II.map'`. -/
+/-- The cut map of a monotone map $`\alpha : \operatorname{Fin}(n) \to \operatorname{Fin}(m)` of
+finite ordinals: it sends the cut $`j \in \operatorname{Fin}(m + 1)` of {lean}`Fin m` to the cut of
+{lean}`Fin n` whose lower part is the set of $`i` with $`\alpha i < j`, that is, to the number of
+these $`i`. On nonempty ordinals it is {name}`II.map'`. -/
 def cutOrderHom : {n m : ℕ} → (Fin n →o Fin m) → (Fin (m + 1) →o Fin (n + 1))
   | 0, _, _ => OrderHom.const _ 0
   | _ + 1, 0, α => (α 0).elim0
@@ -76,8 +94,8 @@ lemma cutOrderHom_succ_succ {n m : ℕ} (α : Fin (n + 1) →o Fin (m + 1)) :
 
 variable {n m p : ℕ}
 
-/-- The Galois condition characterizing `cutOrderHom α`: the elements below `cutOrderHom α j`
-are the `i` with `α i < j`. -/
+/-- The Galois condition characterizing {lean}`cutOrderHom α`: the elements below
+{lean}`cutOrderHom α j` are the {lean}`i` with $`\alpha i < j`. -/
 @[simp]
 lemma castSucc_lt_cutOrderHom_iff (α : Fin n →o Fin m) (i : Fin n) (j : Fin (m + 1)) :
     i.castSucc < cutOrderHom α j ↔ (α i).castSucc < j :=
@@ -86,7 +104,7 @@ lemma castSucc_lt_cutOrderHom_iff (α : Fin n →o Fin m) (i : Fin n) (j : Fin (
   | _ + 1, 0, α => (α i).elim0
   | _ + 1, _ + 1, α => II.castSucc_lt_map'_iff α j i
 
-/-- `cutOrderHom α j` is the unique `x` satisfying the Galois condition. -/
+/-- {lean}`cutOrderHom α j` is the unique {lean}`x` satisfying the Galois condition. -/
 lemma eq_cutOrderHom_apply_iff (α : Fin n →o Fin m) (j : Fin (m + 1)) (x : Fin (n + 1)) :
     x = cutOrderHom α j ↔ ∀ i : Fin n, i.castSucc < x ↔ (α i).castSucc < j := by
   refine ⟨fun h i ↦ h ▸ castSucc_lt_cutOrderHom_iff α i j, fun h ↦ ?_⟩
@@ -98,8 +116,8 @@ lemma eq_cutOrderHom_apply_iff (α : Fin n →o Fin m) (j : Fin (m + 1)) (x : Fi
     (key fun i hi ↦ (h i).2 ((castSucc_lt_cutOrderHom_iff α i j).1 hi))
 
 open Finset in
-/-- The cut map counts: as a natural number, `cutOrderHom α j` is the number of `i` with
-`α i < j`. -/
+/-- The cut map counts: as a natural number, {lean}`cutOrderHom α j` is the number of $`i` with
+$`\alpha i < j`. -/
 theorem val_cutOrderHom (α : Fin n →o Fin m) (j : Fin (m + 1)) :
     (cutOrderHom α j : ℕ) = #{i : Fin n | (α i).castSucc < j} := by
   have h : (univ.filter fun i : Fin n ↦ (α i).castSucc < j) =
@@ -131,9 +149,10 @@ lemma cutOrderHom_comp (f : Fin n →o Fin m) (g : Fin m →o Fin p) :
 
 /-! ### The inverse of the cut map -/
 
-/-- For a monotone map `β : Fin (n + 1) →o Fin (m + 1)` preserving both endpoints, the monotone
-map `Fin m →o Fin n` sending `i` to the greatest `j` with `β j ≤ i`. It is the inverse of
-`cutOrderHom` (`cutOrderHom_uncutOrderHom`, `uncutOrderHom_cutOrderHom`). -/
+/-- For a monotone map {lean}`β : Fin (n + 1) →o Fin (m + 1)` preserving both endpoints, the
+monotone map {lean}`Fin m →o Fin n` sending $`i` to the greatest $`j` with $`\beta j \le i`. It is
+the inverse of {name}`cutOrderHom` ({forward}`cutOrderHom_uncutOrderHom`,
+{forward}`uncutOrderHom_cutOrderHom`). -/
 def uncutOrderHom (β : Fin (n + 1) →o Fin (m + 1)) (h₀ : β 0 = 0)
     (h : β (Fin.last n) = Fin.last m) : Fin m →o Fin n where
   toFun i := (β.rightAdjoint h₀ i.castSucc).castPred
@@ -141,22 +160,22 @@ def uncutOrderHom (β : Fin (n + 1) →o Fin (m + 1)) (h₀ : β 0 = 0)
   monotone' _ _ hii' := Fin.castPred_le_castPred_iff.mpr
     ((β.rightAdjoint h₀).monotone (Fin.castSucc_le_castSucc_iff.mpr hii'))
 
-/-- Embedding `uncutOrderHom β h₀ h i` via `Fin.castSucc` recovers
-`β.rightAdjoint h₀ i.castSucc`. -/
+/-- Embedding {lean}`uncutOrderHom β h₀ h i` via {name}`Fin.castSucc` recovers
+{lean}`β.rightAdjoint h₀ i.castSucc`. -/
 private lemma castSucc_uncutOrderHom (β : Fin (n + 1) →o Fin (m + 1)) (h₀ : β 0 = 0)
     (h : β (Fin.last n) = Fin.last m) (i : Fin m) :
     (uncutOrderHom β h₀ h i).castSucc = β.rightAdjoint h₀ i.castSucc :=
   Fin.castSucc_castPred _ (β.rightAdjoint_ne_top h₀ h i.castSucc_ne_last)
 
-/-- The Galois condition characterizing `uncutOrderHom β h₀ h`: it lies below `j` exactly when
-`i < β j`. -/
+/-- The Galois condition characterizing {lean}`uncutOrderHom β h₀ h`: it lies below {lean}`j`
+exactly when $`i < \beta j`. -/
 @[simp]
 lemma castSucc_uncutOrderHom_lt_iff (β : Fin (n + 1) →o Fin (m + 1)) (h₀ : β 0 = 0)
     (h : β (Fin.last n) = Fin.last m) (i : Fin m) (j : Fin (n + 1)) :
     (uncutOrderHom β h₀ h i).castSucc < j ↔ i.castSucc < β j := by
   rw [castSucc_uncutOrderHom, ← not_le, OrderHom.le_rightAdjoint_iff, not_le]
 
-/-- `uncutOrderHom β h₀ h i` is the unique `a` satisfying the Galois condition. -/
+/-- {lean}`uncutOrderHom β h₀ h i` is the unique {lean}`a` satisfying the Galois condition. -/
 lemma eq_uncutOrderHom_apply_iff (β : Fin (n + 1) →o Fin (m + 1)) (h₀ : β 0 = 0)
     (h : β (Fin.last n) = Fin.last m) (i : Fin m) (a : Fin n) :
     a = uncutOrderHom β h₀ h i ↔ ∀ j : Fin (n + 1), a.castSucc < j ↔ i.castSucc < β j := by
@@ -198,10 +217,11 @@ lemma uncutOrderHom_cutOrderHom (α : Fin n →o Fin m) (h₀ : cutOrderHom α 0
   refine ((eq_uncutOrderHom_apply_iff _ h₀ h i _).2 fun j ↦ ?_).symm
   rw [castSucc_lt_cutOrderHom_iff]
 
-/-! ### Factoring `II` through endpoint-preserving maps -/
+/-! ### Factoring {name}`II` through endpoint-preserving maps -/
 
-/-- The Gabriel–Zisman functor `SimplexCategory.II`, with opposites arranged as `Δᵒᵖ ⥤ Δ`, as a
-functor to the endpoint-preserving maps `Δ_∂`: it sends `⦋n⦌` to `⦋n + 1⦌`, its chain of cuts. -/
+/-- The Gabriel–Zisman functor {name}`SimplexCategory.II`, with opposites arranged as
+$`\Delta^{\mathrm{op}} \to \Delta`, as a functor to the endpoint-preserving maps $`\Delta_\partial`:
+it sends {forward_lean}`⦋n⦌` to {forward_lean}`⦋n + 1⦌`, its chain of cuts. -/
 @[expose, simps obj]
 def II.toEndpointPreserving : SimplexCategoryᵒᵖ ⥤ EndpointPreserving where
   obj X := EndpointPreserving.mk (X.unop.len + 1)
@@ -215,7 +235,7 @@ def II.toEndpointPreserving : SimplexCategoryᵒᵖ ⥤ EndpointPreserving where
 lemma II.toEndpointPreserving_map_hom {X Y : SimplexCategoryᵒᵖ} (f : X ⟶ Y) :
     (II.toEndpointPreserving.map f).hom = (II.map f.unop).unop := rfl
 
-/-- `II.toEndpointPreserving` sends the face `δ i` to the degeneracy `σ i`. -/
+/-- {name}`II.toEndpointPreserving` sends the face {lean}`δ i` to the degeneracy {lean}`σ i`. -/
 @[simp]
 lemma II.toEndpointPreserving_map_δ_op {n : ℕ} (i : Fin (n + 2)) :
     II.toEndpointPreserving.map (SimplexCategory.δ i).op = EndpointPreserving.σ i :=
@@ -223,8 +243,8 @@ lemma II.toEndpointPreserving_map_δ_op {n : ℕ} (i : Fin (n + 2)) :
     rw [II.toEndpointPreserving_map_hom, EndpointPreserving.σ_hom]
     exact congrArg Quiver.Hom.unop (II_δ i))
 
-/-- `II.toEndpointPreserving` sends the degeneracy `σ i` to the inner face
-`δ i.succ.castSucc`. -/
+/-- {name}`II.toEndpointPreserving` sends the degeneracy {lean}`σ i` to the inner face
+{lean}`δ i.succ.castSucc`. -/
 @[simp]
 lemma II.toEndpointPreserving_map_σ_op {n : ℕ} (i : Fin (n + 1)) :
     II.toEndpointPreserving.map (SimplexCategory.σ i).op = EndpointPreserving.δ i :=
@@ -232,8 +252,8 @@ lemma II.toEndpointPreserving_map_σ_op {n : ℕ} (i : Fin (n + 1)) :
     rw [II.toEndpointPreserving_map_hom, EndpointPreserving.δ_hom]
     exact congrArg Quiver.Hom.unop (II_σ i))
 
-/-- `II.toEndpointPreserving` factors `SimplexCategory.II`, as a functor `Δᵒᵖ ⥤ Δ`, through the
-inclusion `Δ_∂ ⥤ Δ`. -/
+/-- {name}`II.toEndpointPreserving` factors {name}`SimplexCategory.II`, as a functor
+$`\Delta^{\mathrm{op}} \to \Delta`, through the inclusion $`\Delta_\partial \to \Delta`. -/
 lemma II.toEndpointPreserving_comp_inclusion :
     II.toEndpointPreserving ⋙ wideSubcategoryInclusion _ = Functor.leftOp II :=
   rfl
@@ -246,8 +266,9 @@ open _root_.SimplexCategory _root_.AugmentedSimplexCategory TauCeti.SimplexCateg
 
 /-! ### The cut duality -/
 
-/-- The functor `Δ₊ᵒᵖ ⥤ Δ_∂` sending the ordinal with `n` elements to `⦋n⦌`, its chain of cuts,
-and a monotone map to its cut map `TauCeti.SimplexCategory.cutOrderHom`. -/
+/-- The functor $`\Delta_+^{\mathrm{op}} \to \Delta_\partial` sending the ordinal with $`n` elements
+to {forward_lean}`⦋n⦌`, its chain of cuts, and a monotone map to its cut map
+{name}`TauCeti.SimplexCategory.cutOrderHom`. -/
 @[expose, simps obj]
 def cut : AugmentedSimplexCategoryᵒᵖ ⥤ EndpointPreserving where
   obj X := EndpointPreserving.mk X.unop.card
@@ -260,14 +281,15 @@ def cut : AugmentedSimplexCategoryᵒᵖ ⥤ EndpointPreserving where
 lemma cut_map_hom_toOrderHom {X Y : AugmentedSimplexCategoryᵒᵖ} (f : X ⟶ Y) :
     (cut.map f).hom.toOrderHom = cutOrderHom (toOrderHom f.unop) := rfl
 
-/-- On nonempty ordinals, `cut` is the Gabriel–Zisman functor `II`. -/
+/-- On nonempty ordinals, {name}`cut` is the Gabriel–Zisman functor {name}`II`. -/
 lemma inclusion_op_comp_cut : inclusion.op ⋙ cut = II.toEndpointPreserving :=
   CategoryTheory.Functor.hext (fun _ ↦ rfl) fun _ _ f ↦ heq_of_eq (EndpointPreserving.hom_ext' <|
     (congrArg cutOrderHom (toOrderHom_inclusion_map f.unop)).trans
       (OrderHom.ext _ _ (cutOrderHom_succ_succ _)))
 
-/-- The inverse `Δ_∂ ⥤ Δ₊ᵒᵖ` of the cut functor: it sends `⦋n⦌` to the ordinal with `n` elements
-and an endpoint-preserving map to `TauCeti.SimplexCategory.uncutOrderHom`. -/
+/-- The inverse $`\Delta_\partial \to \Delta_+^{\mathrm{op}}` of the cut functor: it sends
+{forward_lean}`⦋n⦌` to the ordinal with $`n` elements and an endpoint-preserving map to
+{name}`TauCeti.SimplexCategory.uncutOrderHom`. -/
 @[expose, simps obj]
 def uncut :
     EndpointPreserving ⥤ AugmentedSimplexCategoryᵒᵖ where
@@ -283,8 +305,8 @@ lemma uncut_map_unop {X Y : EndpointPreserving} (f : X ⟶ Y) :
       (EndpointPreserving.hom_toOrderHom_zero f) (EndpointPreserving.hom_toOrderHom_last f)) :=
   rfl
 
-/-- `uncut` is a left inverse of `cut`: one half of the isomorphism of categories
-`Δ₊ᵒᵖ ≅ Δ_∂`. -/
+/-- {name}`uncut` is a left inverse of {name}`cut`: one half of the isomorphism of categories
+$`\Delta_+^{\mathrm{op}} \cong \Delta_\partial`. -/
 theorem cut_comp_uncut : cut ⋙ uncut = 𝟭 _ := by
   refine CategoryTheory.Functor.hext (fun X ↦ congrArg op (ofCard_card X.unop)) fun X Y f ↦ ?_
   obtain ⟨X⟩ := X
@@ -298,8 +320,8 @@ theorem cut_comp_uncut : cut ⋙ uncut = 𝟭 _ := by
   · exact (f.unop : PEmpty).elim
   · exact heq_of_eq (Quiver.Hom.unop_inj (WithInitial.starInitial.hom_ext _ _))
 
-/-- `uncut` is a right inverse of `cut`: the other half of the isomorphism of categories
-`Δ₊ᵒᵖ ≅ Δ_∂`. -/
+/-- {name}`uncut` is a right inverse of {name}`cut`: the other half of the isomorphism of categories
+$`\Delta_+^{\mathrm{op}} \cong \Delta_\partial`. -/
 theorem uncut_comp_cut : uncut ⋙ cut = 𝟭 _ := by
   refine CategoryTheory.Functor.hext (fun X ↦ ?_) fun X Y f ↦ ?_
   · obtain ⟨⟨n⟩⟩ := X
@@ -318,8 +340,8 @@ theorem uncut_comp_cut : uncut ⋙ cut = 𝟭 _ := by
         (cutOrderHom_uncutOrderHom _ (EndpointPreserving.hom_toOrderHom_zero f)
           (EndpointPreserving.hom_toOrderHom_last f))
 
-/-- The isomorphism of categories `Δ₊ᵒᵖ ≅ Δ_∂` given by the cut functor and its inverse. The
-underlying equivalence is `cutIsoCat.toEquivalence`. -/
+/-- The isomorphism of categories $`\Delta_+^{\mathrm{op}} \cong \Delta_\partial` given by the cut
+functor and its inverse. The underlying equivalence is {lean}`cutIsoCat.toEquivalence`. -/
 @[expose, simps functor inverse]
 def cutIsoCat : IsoCat AugmentedSimplexCategoryᵒᵖ EndpointPreserving where
   functor := cut
@@ -347,9 +369,10 @@ lemma cut_map_σ_op {n : ℕ} (i : Fin (n + 1)) :
     (Quiver.Hom.op (_root_.SimplexCategory.σ i))).trans
       (heq_of_eq (II.toEndpointPreserving_map_σ_op i)))
 
-/-- The cut functor sends the opposite initial augmentation to the terminal map `toZero`.
-It lives in the root namespace of Mathlib's `AugmentedSimplexCategory`, as dot notation on
-its explicit argument requires. -/
+/-- The cut functor sends the opposite initial augmentation to the terminal map
+{name (full := TauCeti.SimplexCategory.EndpointPreserving.toZero)}`toZero`. It lives in the root
+namespace of Mathlib's {name}`AugmentedSimplexCategory`, as dot notation on its explicit argument
+requires. -/
 @[simp]
 lemma _root_.AugmentedSimplexCategory.cut_map_to_op (X : AugmentedSimplexCategory) :
     cut.map (WithInitial.starInitial.to X).op =
@@ -380,7 +403,8 @@ lemma uncut_map_σ_succ {n : ℕ} (i : Fin (n + 2)) :
   exact Functor.congr_hom cut_comp_uncut
     (X := op (.of ⦋n + 1⦌)) (Y := op (.of ⦋n⦌)) (Quiver.Hom.op (_root_.SimplexCategory.δ i))
 
-/-- The inverse cut functor sends the terminal map `toZero` to the opposite initial
+/-- The inverse cut functor sends the terminal map
+{name (full := TauCeti.SimplexCategory.EndpointPreserving.toZero)}`toZero` to the opposite initial
 augmentation. -/
 @[simp]
 lemma uncut_map_toZero (X : EndpointPreserving) :

@@ -11,29 +11,33 @@ import TauCeti.AlgebraicTopology.Quasicategory.RightFibration.KanComplex
 import TauCeti.AlgebraicTopology.Quasicategory.Slice
 import TauCeti.AlgebraicTopology.SimplicialSet.Horn
 import TauCeti.AlgebraicTopology.SimplicialSet.WeakHomotopyEquivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Terminal vertices through mapping spaces
 
-A vertex `x` of a quasicategory `X` is terminal exactly when every right mapping space
-`Hom^R_X(y, x)` into it is weakly contractible
-(`SSet.isTerminalVertex_iff_forall_isWeaklyContractible_rightMappingSpace`, HTT
-Proposition 1.2.12.4). Indeed `x` is terminal when the projection `X_{/x} ⟶ X` is a trivial
+A vertex $`x` of a quasicategory $`X` is terminal exactly when every right mapping space
+$`\operatorname{Hom}^R_X(y, x)` into it is weakly contractible
+({forward}`SSet.isTerminalVertex_iff_forall_isWeaklyContractible_rightMappingSpace`, HTT Proposition
+1.2.12.4). Indeed $`x` is terminal when the projection $`X_{/x} \longrightarrow X` is a trivial
 fibration, this projection is a right fibration, a right fibration is a trivial fibration exactly
-when its fibres are weakly contractible, and its fibre over `y` is `Hom^R_X(y, x)`.
+when its fibres are weakly contractible, and its fibre over $`y` is $`\operatorname{Hom}^R_X(y, x)`.
 
-Postcomposition with an equivalence edge `x ⟶ x'` is a weak homotopy equivalence
-`Hom^R_X(y, x) ⟶ Hom^R_X(y, x')`, so terminal vertices are invariant under equivalence: if `x` and
-`x'` are joined by an equivalence, then `x` is terminal exactly when `x'` is
-(`SSet.isTerminalVertex_iff_of_isEquivalence`). Passing to the opposite quasicategory gives the
-same for initial vertices (`SSet.isInitialVertex_iff_of_isEquivalence`), and hence for zero
-vertices (`SSet.isZeroVertex_iff_of_isEquivalence`): a vertex equivalent to a zero object of a
+Postcomposition with an equivalence edge $`x \longrightarrow x'` is a weak homotopy equivalence
+$`\operatorname{Hom}^R_X(y, x) \longrightarrow \operatorname{Hom}^R_X(y, x')`, so terminal vertices
+are invariant under equivalence: if $`x` and $`x'` are joined by an equivalence, then $`x` is
+terminal exactly when $`x'` is ({forward}`SSet.isTerminalVertex_iff_of_isEquivalence`). Passing to
+the opposite quasicategory gives the same for initial vertices
+({forward}`SSet.isInitialVertex_iff_of_isEquivalence`), and hence for zero vertices
+({forward}`SSet.isZeroVertex_iff_of_isEquivalence`): a vertex equivalent to a zero object of a
 pointed quasicategory is again a zero object.
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, Proposition 1.2.12.4 and Corollary 1.2.12.5.
-* A. Joyal, *Quasi-categories and Kan complexes*, J. Pure Appl. Algebra 175 (2002), §4.
+* J. Lurie, _Higher Topos Theory_, Proposition 1.2.12.4 and Corollary 1.2.12.5.
+* A. Joyal, _Quasi-categories and Kan complexes_, J. Pure Appl. Algebra 175 (2002), §4.
 -/
 
 public section
@@ -46,8 +50,8 @@ namespace SSet
 
 variable {X : SSet.{u}} [X.Quasicategory]
 
-/-- **A vertex of a quasicategory is terminal exactly when every right mapping space into it is
-weakly contractible** (HTT Proposition 1.2.12.4). -/
+/-- *A vertex of a quasicategory is terminal exactly when every right mapping space into it is
+weakly contractible* (HTT Proposition 1.2.12.4). -/
 theorem isTerminalVertex_iff_forall_isWeaklyContractible_rightMappingSpace (x : X _⦋0⦌) :
     X.IsTerminalVertex x ↔
       ∀ y : X _⦋0⦌, IsWeaklyContractible (X.rightMappingSpace y x : SSet.{u}) := by
@@ -57,8 +61,8 @@ theorem isTerminalVertex_iff_forall_isWeaklyContractible_rightMappingSpace (x : 
     ⟨fun _ ↦ .of_iso (rightMappingSpace.sliceFiberIso y x),
       fun _ ↦ .of_iso (rightMappingSpace.sliceFiberIso y x).symm⟩
 
-/-- **Terminal vertices are invariant under equivalence**: if `g : x ⟶ x'` is an equivalence in a
-quasicategory, then `x` is terminal exactly when `x'` is. -/
+/-- *Terminal vertices are invariant under equivalence*: if $`g : x \longrightarrow x'` is an
+equivalence in a quasicategory, then {lean}`x` is terminal exactly when {lean}`x'` is. -/
 theorem isTerminalVertex_iff_of_isEquivalence {x x' : X _⦋0⦌} (g : Edge x x')
     (hg : g.IsEquivalence) : X.IsTerminalVertex x ↔ X.IsTerminalVertex x' := by
   simp only [isTerminalVertex_iff_forall_isWeaklyContractible_rightMappingSpace]
@@ -66,16 +70,16 @@ theorem isTerminalVertex_iff_of_isEquivalence {x x' : X _⦋0⦌} (g : Edge x x'
   have := rightMappingSpace.isWeakHomotopyEquivalence_postcomp y g hg
   exact isWeaklyContractible_iff_of_isWeakHomotopyEquivalence (rightMappingSpace.postcomp y g)
 
-/-- **Initial vertices are invariant under equivalence**: if `g : x ⟶ x'` is an equivalence in a
-quasicategory, then `x` is initial exactly when `x'` is. -/
+/-- *Initial vertices are invariant under equivalence*: if $`g : x \longrightarrow x'` is an
+equivalence in a quasicategory, then {lean}`x` is initial exactly when {lean}`x'` is. -/
 theorem isInitialVertex_iff_of_isEquivalence {x x' : X _⦋0⦌} (g : Edge x x')
     (hg : g.IsEquivalence) : X.IsInitialVertex x ↔ X.IsInitialVertex x' := by
   rw [isInitialVertex_iff_isTerminalVertex_op, isInitialVertex_iff_isTerminalVertex_op]
   exact (isTerminalVertex_iff_of_isEquivalence (Edge.opEquiv g)
     ((Edge.isEquivalence_opEquiv_iff g).2 hg)).symm
 
-/-- **Zero vertices are invariant under equivalence**: if `g : x ⟶ x'` is an equivalence in a
-quasicategory, then `x` is a zero vertex exactly when `x'` is. -/
+/-- *Zero vertices are invariant under equivalence*: if $`g : x \longrightarrow x'` is an
+equivalence in a quasicategory, then {lean}`x` is a zero vertex exactly when {lean}`x'` is. -/
 theorem isZeroVertex_iff_of_isEquivalence {x x' : X _⦋0⦌} (g : Edge x x')
     (hg : g.IsEquivalence) : X.IsZeroVertex x ↔ X.IsZeroVertex x' := by
   rw [isZeroVertex_iff, isZeroVertex_iff, isInitialVertex_iff_of_isEquivalence g hg,

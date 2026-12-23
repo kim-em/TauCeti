@@ -8,38 +8,41 @@ module
 public import Mathlib.CategoryTheory.Limits.Types.Limits
 public import TauCeti.AlgebraicTopology.CechNerve
 public import TauCeti.AlgebraicTopology.SimplicialObject.Matching
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hypercovers of the terminal object
 
-A simplicial object `U` in a category with a terminal object, augmented to the terminal object, is
-a *hypercover* if `U _⦋0⦌ ⟶ ⊤_ C` is an epimorphism and every matching map
-`U _⦋n + 1⦌ ⟶ ((cosk n).obj U) _⦋n + 1⦌` is an epimorphism
-(`CategoryTheory.SimplicialObject.IsHypercover`). In a topos this is the notion of hypercover used
-for descent of sheaves and of complexes of sheaves.
+A simplicial object $`U` in a category with a terminal object, augmented to the terminal object, is
+a _hypercover_ if $`U_{[0]} \to \top_C` is an epimorphism and every matching map
+$`U_{[n+1]} \to (\operatorname{cosk}_n(U))_{[n+1]}` is an epimorphism
+({forward}`CategoryTheory.SimplicialObject.IsHypercover`). In a topos this is the notion of
+hypercover used for descent of sheaves and of complexes of sheaves.
 
 The augmentation to the terminal object is unique, so it is not recorded. The coskeleton in the
-definition is the coskeleton of augmented simplicial objects over `⊤_ C`. In degrees `n + 1` it
-agrees with the coskeleton of `U`, since a limit over the faces of `⦋n + 1⦌` does not change when
-the terminal object is added to the diagram; in degree `0` it is `⊤_ C`, which gives the first
+definition is the coskeleton of augmented simplicial objects over $`\top_C`. In degrees $`n + 1` it
+agrees with the coskeleton of $`U`, since a limit over the faces of $`[n + 1]` does not change when
+the terminal object is added to the diagram; in degree $`0` it is $`\top_C`, which gives the first
 condition.
 
 We check the definition on three examples.
 
-* The constant simplicial object at `⊤_ C` is a hypercover
-  (`CategoryTheory.SimplicialObject.isHypercover_const_terminal`).
-* The Čech nerve `⦋n⦌ ↦ Uⁿ⁺¹` of an epimorphism `U ⟶ ⊤_ C` is a hypercover
-  (`CategoryTheory.SimplicialObject.isHypercover_cechNerveTerminalFrom`): its matching maps are
-  split epimorphisms, since a simplex is given by its vertices.
+* The constant simplicial object at $`\top_C` is a hypercover
+  ({forward}`CategoryTheory.SimplicialObject.isHypercover_const_terminal`).
+* The Čech nerve $`[n] \mapsto U^{n+1}` of an epimorphism $`U \to \top_C` is a hypercover
+  ({forward}`CategoryTheory.SimplicialObject.isHypercover_cechNerveTerminalFrom`): its matching maps
+  are split epimorphisms, since a simplex is given by its vertices.
 * The constant simplicial set on a two-element set is not a hypercover
-  (`CategoryTheory.SimplicialObject.not_isHypercover_const_bool`): its matching map in degree one
-  is the diagonal of `Bool`, which is not surjective.
+  ({forward}`CategoryTheory.SimplicialObject.not_isHypercover_const_bool`): its matching map in
+  degree one is the diagonal of {name}`Bool`, which is not surjective.
 
 ## References
 
 * M. Artin, A. Grothendieck and J.-L. Verdier, *Théorie des topos et cohomologie étale des
   schémas* (SGA 4), Lecture Notes in Mathematics 270, Springer, 1972, Exposé V, §7.
-* B. Bhatt and P. Scholze, *The pro-étale topology for schemes*, Astérisque 369 (2015), 99–201,
+* B. Bhatt and P. Scholze, _The pro-étale topology for schemes_, Astérisque 369 (2015), 99–201,
   Proposition 3.3.6 and the notation following it.
 -/
 
@@ -60,13 +63,13 @@ section
 variable [HasTerminal C] [∀ (n : ℕ) (F : (SimplexCategory.Truncated n)ᵒᵖ ⥤ C),
     (SimplexCategory.Truncated.inclusion n).op.HasRightKanExtension F]
 
-/-- A simplicial object `U`, augmented to the terminal object, is a hypercover if
-`U _⦋0⦌ ⟶ ⊤_ C` and all matching maps `U _⦋n + 1⦌ ⟶ ((cosk n).obj U) _⦋n + 1⦌` are
+/-- A simplicial object {lean}`U`, augmented to the terminal object, is a hypercover if
+{lean}`U _⦋0⦌ ⟶ ⊤_ C` and all matching maps $`U_{[n+1]} \to (\operatorname{cosk}_n(U))_{[n+1]}` are
 epimorphisms. -/
 class IsHypercover (U : SimplicialObject C) : Prop where
-  /-- The augmentation `U _⦋0⦌ ⟶ ⊤_ C` is an epimorphism. -/
+  /-- The augmentation {lean}`U _⦋0⦌ ⟶ ⊤_ C` is an epimorphism. -/
   epi_terminal_from : Epi (terminal.from (U _⦋0⦌))
-  /-- Every matching map `U _⦋n + 1⦌ ⟶ ((cosk n).obj U) _⦋n + 1⦌` is an epimorphism. -/
+  /-- Every matching map {lean}`U _⦋n + 1⦌ ⟶ ((cosk n).obj U) _⦋n + 1⦌` is an epimorphism. -/
   epi_matchingMap (n : ℕ) : Epi (U.matchingMap n)
 
 attribute [instance] IsHypercover.epi_terminal_from IsHypercover.epi_matchingMap
@@ -96,7 +99,7 @@ section
 variable [HasFiniteProducts C] [∀ (n : ℕ) (F : (SimplexCategory.Truncated n)ᵒᵖ ⥤ C),
     (SimplexCategory.Truncated.inclusion n).op.HasPointwiseRightKanExtension F]
 
-/-- The Čech nerve `⦋n⦌ ↦ Uⁿ⁺¹` of an epimorphism `U ⟶ ⊤_ C` is a hypercover. -/
+/-- The Čech nerve $`[n] \mapsto U^{n+1}` of an epimorphism {lean}`U ⟶ ⊤_ C` is a hypercover. -/
 instance isHypercover_cechNerveTerminalFrom (U : C) [Epi (terminal.from U)] :
     (cechNerveTerminalFrom U).IsHypercover where
   epi_terminal_from := by
@@ -130,8 +133,9 @@ instance isHypercover_cechNerveTerminalFrom (U : C) [Epi (terminal.from U)] :
 
 end
 
-/-- The constant simplicial set on the two-element set `Bool` is not a hypercover: its matching
-map in degree one is the diagonal `Bool ⟶ Bool × Bool`, which misses the pair `(false, true)`. -/
+/-- The constant simplicial set on the two-element set {name}`Bool` is not a hypercover: its
+matching map in degree one is the diagonal {lean}`Bool ⟶ Bool × Bool`, which misses the pair
+{lean}`(false, true)`. -/
 theorem not_isHypercover_const_bool : ¬ ((const Type).obj Bool).IsHypercover := by
   intro h
   -- The boundary family of `⦋1⦌` taking the value `false` at the vertex `0` and `true` at `1`.

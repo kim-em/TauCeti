@@ -14,25 +14,28 @@ import TauCeti.Analysis.Convex.StdSimplex.Faces
 import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Coordinates
 import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Finite
 import TauCeti.AlgebraicTopology.SimplicialComplex.Simplex.Realization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Lipschitz bounds for simplexwise `C¹` maps on finite polyhedra
+# Lipschitz bounds for simplexwise $`C^1` maps on finite polyhedra
 
-A map of the realization of a complex on a finite vertex type which is `C¹` on every closed
-simplex is Lipschitz in barycentric coordinates, also between points of different simplices.
-On each closed simplex this is Mathlib's `ContDiffOn.exists_lipschitzOnWith`. Two nearby points
-of different closed simplices pass through a common point given by
-`AbstractSimplicialComplex.exists_mem_inter_range_standardSimplex_coe`, and distant pairs are
+A map of the realization of a complex on a finite vertex type which is $`C^1` on every closed
+simplex is Lipschitz in barycentric coordinates, also between points of different simplices. On each
+closed simplex this is Mathlib's {name}`ContDiffOn.exists_lipschitzOnWith`. Two nearby points of
+different closed simplices pass through a common point given by
+{name}`AbstractSimplicialComplex.exists_mem_inter_range_standardSimplex_coe`, and distant pairs are
 handled by boundedness on the compact realization.
 
 ## Main results
 
-* `TauCeti.exists_norm_sub_le_mul_norm_sub_of_contDiffOn`: a map of a complex on a finite vertex
-  type which is `C¹` on every closed simplex is Lipschitz in barycentric coordinates.
+* {forward}`TauCeti.exists_norm_sub_le_mul_norm_sub_of_contDiffOn`: a map of a complex on a finite
+  vertex type which is $`C^1` on every closed simplex is Lipschitz in barycentric coordinates.
 
 ## References
 
-* J. Munkres, *Elementary Differential Topology*, Chapter II, Section 9.
+* J. Munkres, _Elementary Differential Topology_, Chapter II, Section 9.
 -/
 
 public section
@@ -44,10 +47,10 @@ namespace TauCeti
 variable {ι E : Type*} [Fintype ι] [NormedAddCommGroup E] [NormedSpace ℝ E]
   {K : AbstractSimplicialComplex ι} {f : Realization K → E}
 
-/-- A map of the realization of a complex on a finite vertex type which is `C¹` on every closed
+/-- A map of the realization of a complex on a finite vertex type which is $`C^1` on every closed
 simplex is Lipschitz in barycentric coordinates, also between points of different simplices.
-Being `C¹` on a closed simplex means being, in barycentric coordinates, the restriction of a map
-which is `C¹` within the standard simplex. -/
+Being $`C^1` on a closed simplex means being, in barycentric coordinates, the restriction of a map
+which is $`C^1` within the standard simplex. -/
 theorem exists_norm_sub_le_mul_norm_sub_of_contDiffOn
     (hf : ∀ σ : Face K, ∃ F : (σ.val → ℝ) → E,
       (∀ x : StandardSimplex σ.val, F (fun a => x.val a) = f (faceInclusion K σ x)) ∧

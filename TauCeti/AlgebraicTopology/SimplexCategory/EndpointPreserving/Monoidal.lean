@@ -12,12 +12,14 @@ public import TauCeti.AlgebraicTopology.SimplexCategory.CutDuality
 import TauCeti.CategoryTheory.EqToHom
 import TauCeti.CategoryTheory.Monoidal.EqToHom
 
+set_option doc.verso true
+
 /-!
 # Concatenation of finite intervals through cut duality
 
 The category of finite intervals and endpoint-preserving monotone maps is monoidal.
 Its tensor joins the last vertex of the first interval to the first vertex of the
-second: `⦋n⦌ ⊗ ⦋m⦌ = ⦋n + m⦌`, with the one-vertex interval as unit. Construct the
+second: $`[n] \otimes [m] = [n + m]`, with the one-vertex interval as unit. Construct the
 structure by transporting ordinal sum on the opposite augmented simplex category
 along the cut duality. Thus the associator, unitors, triangle and pentagon come
 from ordinal sum, and both cut and uncut are monoidal functors.
@@ -31,9 +33,9 @@ Morrison's transport of monoidal structures in Mathlib.
 
 ## References
 
-* S. Schanuel, R. Street, *The free adjunction*, Cahiers de Topologie et Géométrie
+* S. Schanuel, R. Street, _The free adjunction_, Cahiers de Topologie et Géométrie
   Différentielle Catégoriques 27 (1986), 81–83.
-* E. Riehl, D. Verity, *Homotopy coherent adjunctions and the formal theory of monads*,
+* E. Riehl, D. Verity, _Homotopy coherent adjunctions and the formal theory of monads_,
   Advances in Mathematics 286 (2016), §3.3.
 -/
 

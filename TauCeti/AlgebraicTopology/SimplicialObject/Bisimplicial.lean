@@ -11,33 +11,36 @@ public import Mathlib.Algebra.BigOperators.NatAntidiagonal
 public import Mathlib.AlgebraicTopology.AlternatingFaceMapComplex
 public import TauCeti.Algebra.Homology.TotalComplex.Basic
 public import TauCeti.AlgebraicTopology.SimplexCategory.Subinterval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The diagonal and the Alexander–Whitney map of a bisimplicial object
 
-A bisimplicial object in `C` is a simplicial object `X` in `SimplicialObject C`; its `(p, q)`
-term is `(X _⦋p⦌) _⦋q⦌`.  It has two chain-level shadows.
+A bisimplicial object in $`C` is a simplicial object $`X` in $`\operatorname{SimplicialObject}(C)`;
+its $`(p, q)` term is $`(X_{[p]})_{[q]}`. It has two chain-level shadows.
 
-* The **diagonal** `CategoryTheory.SimplicialObject.diag`, the simplicial object
-  `⦋n⦌ ↦ (X _⦋n⦌) _⦋n⦌`, on which a map of `SimplexCategory` acts in both directions at once.
-  (This is unrelated to `CategoryTheory.SimplicialObject.diagonal`, the long-edge map of a single
-  simplicial object.)
-* The **double complex** `CategoryTheory.SimplicialObject.doubleComplex`, obtained by taking the
-  alternating face map complex in the outer direction and then in the inner one.  Its total
-  complex for `ComplexShape.down ℕ` has the differential `d₁ + (-1)^p d₂` on the term of bidegree
-  `(p, q)`, with `d₁` the outer and `d₂` the inner alternating face map differential.
+* The *diagonal* {forward}`CategoryTheory.SimplicialObject.diag`, the simplicial object
+  $`[n] \mapsto (X_{[n]})_{[n]}`, on which a map of {name}`SimplexCategory` acts in both directions
+  at once. (This is unrelated to {name}`CategoryTheory.SimplicialObject.diagonal`, the long-edge map
+  of a single simplicial object.)
+* The *double complex* {forward}`CategoryTheory.SimplicialObject.doubleComplex`, obtained by taking
+  the alternating face map complex in the outer direction and then in the inner one. Its total
+  complex for {lean}`ComplexShape.down ℕ` has the differential $`d_1 + (-1)^p d_2` on the term of
+  bidegree $`(p, q)`, with $`d_1` the outer and $`d_2` the inner alternating face map differential.
 
-The **Alexander–Whitney map** `CategoryTheory.SimplicialObject.diagAlexanderWhitney` is the
+The *Alexander–Whitney map* {forward}`CategoryTheory.SimplicialObject.diagAlexanderWhitney` is the
 morphism of chain complexes from the alternating face map complex of the diagonal to this total
-complex which in degree `n` is the sum over `p + q = n` of the maps
-`(X _⦋n⦌) _⦋n⦌ ⟶ (X _⦋p⦌) _⦋q⦌` given by the front `p`-face `0, …, p` in the outer direction and
-the back `q`-face `p, …, n` in the inner direction.  It is natural in `X`.
+complex which in degree $`n` is the sum over $`p + q = n` of the maps
+$`(X_{[n]})_{[n]} \to (X_{[p]})_{[q]}` given by the front $`p`-face $`0, \ldots, p` in the outer
+direction and the back $`q`-face $`p, \ldots, n` in the inner direction. It is natural in $`X`.
 
-For two simplicial objects `A` and `B` of a monoidal category, the bisimplicial object
-`(p, q) ↦ A _⦋p⦌ ⊗ B _⦋q⦌` has the degreewise tensor product as its diagonal and the tensor
-product of the alternating face map complexes as its total complex; the components of this map
-are then those of the classical Alexander–Whitney map
-`CategoryTheory.SimplicialObject.alexanderWhitney`.
+For two simplicial objects $`A` and $`B` of a monoidal category, the bisimplicial object
+$`(p, q) \mapsto A_{[p]} \otimes B_{[q]}` has the degreewise tensor product as its diagonal and the
+tensor product of the alternating face map complexes as its total complex; the components of this
+map are then those of the classical Alexander–Whitney map
+{name (scope := "TauCeti.AlgebraicTopology.SimplicialObject.AlexanderWhitney")}`CategoryTheory.SimplicialObject.alexanderWhitney`.
 
 The generalized Eilenberg–Zilber theorem of Dold and Puppe says that the Alexander–Whitney
 map is a chain homotopy equivalence, with homotopy inverse the shuffle map.  This comparison of
@@ -47,20 +50,21 @@ with the abutment of the spectral sequence of its double complex.
 
 ## Main definitions and results
 
-* `CategoryTheory.SimplicialObject.diag`: the diagonal of a bisimplicial object, as a functor.
-* `CategoryTheory.SimplicialObject.doubleComplex`: the double complex of a bisimplicial object, as
-  a functor, with its differentials described by
-  `CategoryTheory.SimplicialObject.doubleComplex_obj_d_f` and
-  `CategoryTheory.SimplicialObject.doubleComplex_obj_X_d`.
-* `CategoryTheory.SimplicialObject.diagAlexanderWhitney`: the Alexander–Whitney chain map, with
-  components `CategoryTheory.SimplicialObject.diagAlexanderWhitney_f` and naturality
-  `CategoryTheory.SimplicialObject.diagAlexanderWhitney_naturality`.
+* {forward}`CategoryTheory.SimplicialObject.diag`: the diagonal of a bisimplicial object, as a
+  functor.
+* {forward}`CategoryTheory.SimplicialObject.doubleComplex`: the double complex of a bisimplicial
+  object, as a functor, with its differentials described by
+  {forward}`CategoryTheory.SimplicialObject.doubleComplex_obj_d_f` and
+  {forward}`CategoryTheory.SimplicialObject.doubleComplex_obj_X_d`.
+* {forward}`CategoryTheory.SimplicialObject.diagAlexanderWhitney`: the Alexander–Whitney chain map,
+  with components {forward}`CategoryTheory.SimplicialObject.diagAlexanderWhitney_f` and naturality
+  {forward}`CategoryTheory.SimplicialObject.diagAlexanderWhitney_naturality`.
 
 ## References
 
-* A. Dold and D. Puppe, *Homologie nicht-additiver Funktoren. Anwendungen*, Ann. Inst. Fourier 11
+* A. Dold and D. Puppe, _Homologie nicht-additiver Funktoren. Anwendungen_, Ann. Inst. Fourier 11
   (1961).
-* P. G. Goerss and J. F. Jardine, *Simplicial homotopy theory*, Section IV.2.
+* P. G. Goerss and J. F. Jardine, _Simplicial homotopy theory_, Section IV.2.
 -/
 
 public section
@@ -77,8 +81,8 @@ namespace CategoryTheory.SimplicialObject
 
 variable (C : Type u) [Category.{v} C]
 
-/-- The diagonal `⦋n⦌ ↦ (X _⦋n⦌) _⦋n⦌` of a bisimplicial object `X`, on which a map of
-`SimplexCategory` acts in both directions at once. -/
+/-- The diagonal $`[n] \mapsto (X_{[n]})_{[n]}` of a bisimplicial object $`X`, on which a map of
+{name}`SimplexCategory` acts in both directions at once. -/
 @[expose, simps]
 def diag : SimplicialObject (SimplicialObject C) ⥤ SimplicialObject C where
   obj X :=
@@ -103,8 +107,8 @@ lemma diag_obj_δ (X : SimplicialObject (SimplicialObject C)) {n : ℕ} (i : Fin
 
 variable (X : SimplicialObject (SimplicialObject C))
 
-/-- The map `(X _⦋n⦌) _⦋m⦌ ⟶ (X _⦋p⦌) _⦋q⦌` induced by `f` in the outer and `g` in the inner
-direction. -/
+/-- The map {lean}`(X _⦋n⦌) _⦋m⦌ ⟶ (X _⦋p⦌) _⦋q⦌` induced by {lean}`f` in the outer and {lean}`g` in
+the inner direction. -/
 private def bimap {n m p q : ℕ} (f : ⦋p⦌ ⟶ ⦋n⦌) (g : ⦋q⦌ ⟶ ⦋m⦌) :
     (X _⦋n⦌) _⦋m⦌ ⟶ (X _⦋p⦌) _⦋q⦌ :=
   (X.map f.op).app _ ≫ (X _⦋p⦌).map g.op
@@ -125,7 +129,7 @@ private lemma δ_eq_bimap (p : ℕ) {q : ℕ} (j : Fin (q + 2)) :
   simp [bimap, SimplicialObject.δ]
 
 /-- The map induced in both directions by a morphism of bisimplicial objects commutes with the
-maps induced by maps of `SimplexCategory`. -/
+maps induced by maps of {name}`SimplexCategory`. -/
 @[reassoc]
 private lemma app_app_comp_bimap {X Y : SimplicialObject (SimplicialObject C)} (φ : X ⟶ Y)
     {n m p q : ℕ} (f : ⦋p⦌ ⟶ ⦋n⦌) (g : ⦋q⦌ ⟶ ⦋m⦌) :
@@ -136,9 +140,9 @@ private lemma app_app_comp_bimap {X Y : SimplicialObject (SimplicialObject C)} (
 
 variable (C) [Preadditive C]
 
-/-- The double complex of a bisimplicial object `X`: the alternating face map complex in the
+/-- The double complex of a bisimplicial object $`X`: the alternating face map complex in the
 outer direction, of the alternating face map complexes in the inner direction.  Its term of
-bidegree `(p, q)` is `(X _⦋p⦌) _⦋q⦌`. -/
+bidegree $`(p, q)` is $`(X_{[p]})_{[q]}`. -/
 @[expose]
 def doubleComplex :
     SimplicialObject (SimplicialObject C) ⥤
@@ -177,7 +181,7 @@ lemma doubleComplex_map_f_f {X Y : SimplicialObject (SimplicialObject C)} (φ : 
 
 variable [HasFiniteCoproducts C]
 
-/-- The inclusion of the term `(X _⦋p⦌) _⦋q⦌` into the total complex of the double complex. -/
+/-- The inclusion of the term {lean}`(X _⦋p⦌) _⦋q⦌` into the total complex of the double complex. -/
 private def ιTot (p q n : ℕ) (h : p + q = n) :
     (X _⦋p⦌) _⦋q⦌ ⟶ (((doubleComplex C).obj X).total (ComplexShape.down ℕ)).X n :=
   ((doubleComplex C).obj X).ιTotal (ComplexShape.down ℕ) p q n h
@@ -204,7 +208,7 @@ private lemma ιTot_D₁_zero (n : ℕ) :
     (HomologicalComplex₂.d₁_eq_zero _ _ _ _ _ (by simp))
 
 /-- The inner part of the total differential on a term of positive inner degree, with the sign
-`(-1)^r` of the outer degree `r`. -/
+$`(-1)^r` of the outer degree {lean}`r`. -/
 private lemma ιTot_D₂ (r s n : ℕ) (h : r + (s + 1) = n + 1) :
     ιTot X r (s + 1) (n + 1) h ≫ ((doubleComplex C).obj X).D₂ (ComplexShape.down ℕ) (n + 1) n =
       (-1 : ℤ) ^ r • ∑ j : Fin (s + 2), (-1 : ℤ) ^ (j : ℕ) •
@@ -226,9 +230,9 @@ private lemma ιTot_D₂_zero (n : ℕ) :
   (((doubleComplex C).obj X).ι_D₂ _ _ _ _ _ _).trans
     (HomologicalComplex₂.d₂_eq_zero _ _ _ _ _ (by simp))
 
-/-- The summand of the Alexander–Whitney map in degree `n` and bidegree `(p, q)`: the front
-`p`-face in the outer direction and the back `q`-face in the inner direction, or zero if
-`p + q ≠ n`. -/
+/-- The summand of the Alexander–Whitney map in degree {lean}`n` and bidegree $`(p, q)`: the front
+{lean}`p`-face in the outer direction and the back {lean}`q`-face in the inner direction, or zero if
+$`p + q \ne n`. -/
 private def alexanderWhitneyTerm (n p q : ℕ) :
     (X _⦋n⦌) _⦋n⦌ ⟶ (((doubleComplex C).obj X).total (ComplexShape.down ℕ)).X n :=
   if h : p + q = n then
@@ -242,10 +246,10 @@ private lemma alexanderWhitneyTerm_of_eq (n p q : ℕ) (h : p + q = n) :
           (SimplexCategory.subinterval (n := n) p q (by omega)) ≫ ιTot X p q n h := by
   simp only [alexanderWhitneyTerm, h, ↓reduceDIte]
 
-/-- The boundary of the Alexander–Whitney map in the bidegree `(r, s)`: the part of `d ∘ AW` that
-lands in bidegree `(r, s)` is `AW ∘ d`.  The last outer face of the front `(r + 1)`-face cancels
-against the zeroth inner face of the back `(s + 1)`-face; every other face of a front or back face
-is the front or back face of a face of the simplex. -/
+/-- The boundary of the Alexander–Whitney map in the bidegree $`(r, s)`: the part of
+$`d \circ \mathrm{AW}` that lands in bidegree $`(r, s)` is $`\mathrm{AW} \circ d`. The last outer
+face of the front $`(r + 1)`-face cancels against the zeroth inner face of the back $`(s + 1)`-face;
+every other face of a front or back face is the front or back face of a face of the simplex. -/
 private lemma alexanderWhitneyTerm_D (n r s : ℕ) (h : r + s = n) :
     alexanderWhitneyTerm X (n + 1) (r + 1) s ≫
         ((doubleComplex C).obj X).D₁ (ComplexShape.down ℕ) (n + 1) n +
@@ -285,13 +289,13 @@ private lemma alexanderWhitneyTerm_D (n r s : ℕ) (h : r + s = n) :
   · rw [smul_smul, ← add_smul]
     simp [pow_succ]
 
-/-- The degree-`n` component of the Alexander–Whitney map. -/
+/-- The degree-{lean}`n` component of the Alexander–Whitney map. -/
 private def alexanderWhitneyX (n : ℕ) :
     (X _⦋n⦌) _⦋n⦌ ⟶ (((doubleComplex C).obj X).total (ComplexShape.down ℕ)).X n :=
   ∑ pq ∈ Finset.antidiagonal n, alexanderWhitneyTerm X n pq.1 pq.2
 
 /-- The Alexander–Whitney map commutes with the differentials, stated with the faces of the
-diagonal written as maps between the terms of `X`. -/
+diagonal written as maps between the terms of {lean}`X`. -/
 private lemma alexanderWhitneyX_comm (n : ℕ) :
     alexanderWhitneyX X (n + 1) ≫
         (((doubleComplex C).obj X).total (ComplexShape.down ℕ)).d (n + 1) n =
@@ -308,10 +312,10 @@ private lemma alexanderWhitneyX_comm (n : ℕ) :
   refine Finset.sum_congr rfl fun pq hpq ↦ ?_
   exact alexanderWhitneyTerm_D X n pq.1 pq.2 (Finset.mem_antidiagonal.mp hpq)
 
-/-- **The Alexander–Whitney map** of a bisimplicial object `X`, from the alternating face map
-complex of its diagonal to the total complex of its double complex.  In degree `n` it is the sum
-over `p + q = n` of the front `p`-face in the outer direction followed by the back `q`-face in the
-inner direction (`CategoryTheory.SimplicialObject.diagAlexanderWhitney_f`). -/
+/-- *The Alexander–Whitney map* of a bisimplicial object {lean}`X`, from the alternating face map
+complex of its diagonal to the total complex of its double complex. In degree $`n` it is the sum
+over $`p + q = n` of the front $`p`-face in the outer direction followed by the back $`q`-face in
+the inner direction ({forward}`CategoryTheory.SimplicialObject.diagAlexanderWhitney_f`). -/
 def diagAlexanderWhitney :
     (alternatingFaceMapComplex C).obj ((diag C).obj X) ⟶
       ((doubleComplex C).obj X).total (ComplexShape.down ℕ) where
@@ -323,8 +327,9 @@ def diagAlexanderWhitney :
     -- the faces of the diagonal are by definition the maps induced in both directions at once
     rfl
 
-/-- The degree-`n` component of the Alexander–Whitney map: the sum over `p ≤ n` of the front
-`p`-face in the outer direction followed by the back `(n - p)`-face in the inner direction. -/
+/-- The degree-{lean}`n` component of the Alexander–Whitney map: the sum over $`p \le n` of the
+front $`p`-face in the outer direction followed by the back $`(n - p)`-face in the inner direction.
+-/
 -- The sum is typed as a morphism out of `(X _⦋n⦌) _⦋n⦌` rather than out of the degree-`n` term of
 -- the alternating face map complex of the diagonal, which is the same object only up to
 -- unfolding, so that composites with the summands can be rewritten.
@@ -345,8 +350,8 @@ lemma diagAlexanderWhitney_f (n : ℕ) :
   exact Category.assoc _ _ _
 
 variable {X} in
-/-- The naturality of the Alexander–Whitney map in degree `n`, stated with the component of `φ` on
-the diagonal written as a map between the terms of `X` and `Y`. -/
+/-- The naturality of the Alexander–Whitney map in degree {lean}`n`, stated with the component of
+{lean}`φ` on the diagonal written as a map between the terms of {lean}`X` and {lean}`Y`. -/
 private lemma app_app_comp_alexanderWhitneyX {Y : SimplicialObject (SimplicialObject C)}
     (φ : X ⟶ Y) (n : ℕ) :
     (φ.app (op ⦋n⦌)).app (op ⦋n⦌) ≫ alexanderWhitneyX Y n =

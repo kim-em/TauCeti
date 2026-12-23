@@ -14,10 +14,12 @@ import TauCeti.AlgebraicTopology.SimplicialSet.InternalHom.Basic
 import TauCeti.AlgebraicTopology.SimplicialSet.StdSimplex
 import TauCeti.AlgebraicTopology.SimplicialSet.Vertex
 
+set_option doc.verso true
+
 /-!
 # Transport in the homotopy category of spaces
 
-A right fibration over an arbitrary simplicial set `S` defines a contravariant functor
+A right fibration over an arbitrary simplicial set $`S` defines a contravariant functor
 on its homotopy category with values in the homotopy category of Kan complexes.
 We lift edges simultaneously for all points of the target fibre. Lifting a final
 two-dimensional horn in a function complex compares two such lifts and proves
@@ -26,8 +28,8 @@ of the resulting presheaves.
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, §§2.1.1–2.1.3, especially the dual of Lemma 2.1.1.4.
-* J. Lurie, *Kerodon*, §5.2.2, the contravariant homotopy transport representation.
+* J. Lurie, _Higher Topos Theory_, §§2.1.1–2.1.3, especially the dual of Lemma 2.1.1.4.
+* J. Lurie, _Kerodon_, §5.2.2, the contravariant homotopy transport representation.
 -/
 
 public section
@@ -43,7 +45,8 @@ variable {E F S K : SSet.{u}} {p : E ⟶ S} {q : F ⟶ S} {x y z : S _⦋0⦌}
 
 namespace fiber
 
-/-- A family of lifts of `e`, indexed by `K`, with given source and target in the two fibres. -/
+/-- A family of lifts of {lean}`e`, indexed by {lean}`K`, with given source and target in the two
+fibres. -/
 def HasLiftOver (p : E ⟶ S) (e : Edge x y)
     (a : K ⟶ fiber p x) (b : K ⟶ fiber p y) : Prop :=
   ∃ h : Homotopy (a ≫ (fiber p x).ι) (b ≫ (fiber p y).ι),

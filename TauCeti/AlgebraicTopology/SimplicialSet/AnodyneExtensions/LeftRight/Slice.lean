@@ -8,47 +8,53 @@ module
 public import TauCeti.AlgebraicTopology.SimplicialSet.AnodyneExtensions.LeftRight.Basic
 public import TauCeti.AlgebraicTopology.SimplicialSet.Coslice
 public import TauCeti.AlgebraicTopology.SimplicialSet.TrivialFibration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative slices and coslices of inner and trivial fibrations
 
 The relative slice map of an inner fibration along a monomorphism is a right fibration
-(`SSet.slice.rightFibration_restrictionMap`, HTT Proposition 2.1.2.1); dually, the relative
-coslice map is a left fibration (`SSet.coslice.leftFibration_restrictionMap`). Along a left
-anodyne extension the relative slice map is a trivial fibration (`SSet.slice.rlp_restrictionMap`),
-and along a right anodyne extension so is the relative coslice map
-(`SSet.coslice.rlp_restrictionMap`). For a right fibration `p : X ⟶ S` and a vertex `x` of `X`, the
-map of slices `X_{/x} ⟶ S_{/p x}` is a trivial fibration (`SSet.slice.rlp_map_of_rightFibration`),
-since `∂Δ[n] ⋆ Δ[0] ⟶ Δ[n] ⋆ Δ[0]` is the horn `Λ[n + 1, n + 1]`; dually, for a left fibration,
-so is the map of coslices `X_{x/} ⟶ S_{p x/}` (`SSet.coslice.rlp_map_of_leftFibration`), which is
-the opposite of a map of slices of the right fibration `pᵒᵖ`.
+({forward}`SSet.slice.rightFibration_restrictionMap`, HTT Proposition 2.1.2.1); dually, the relative
+coslice map is a left fibration ({forward}`SSet.coslice.leftFibration_restrictionMap`). Along a left
+anodyne extension the relative slice map is a trivial fibration
+({forward}`SSet.slice.rlp_restrictionMap`), and along a right anodyne extension so is the relative
+coslice map ({forward}`SSet.coslice.rlp_restrictionMap`). For a right fibration
+$`p : X \longrightarrow S` and a vertex $`x` of $`X`, the map of slices
+$`X_{/x} \longrightarrow S_{/p x}` is a trivial fibration
+({forward}`SSet.slice.rlp_map_of_rightFibration`), since
+$`\partial\Delta[n] \star \Delta[0] \longrightarrow \Delta[n] \star \Delta[0]` is the horn
+$`\Lambda[n + 1, n + 1]`; dually, for a left fibration, so is the map of coslices
+$`X_{x/} \longrightarrow S_{p x/}` ({forward}`SSet.coslice.rlp_map_of_leftFibration`), which is the
+opposite of a map of slices of the right fibration $`p^{\mathrm{op}}`.
 
 For a trivial fibration, both relative maps along a subcomplex are trivial fibrations
-(`SSet.slice.rlp_restrictionMap_of_rlp_monomorphisms` and
-`SSet.coslice.rlp_restrictionMap_of_rlp_monomorphisms`). They lift families of cones and
+({forward}`SSet.slice.rlp_restrictionMap_of_rlp_monomorphisms` and
+{forward}`SSet.coslice.rlp_restrictionMap_of_rlp_monomorphisms`). They lift families of cones and
 cocones while prescribing the family over the restricted diagram. In particular,
-`SSet.coslice.rlp_monomorphisms_lift` lifts families of cocones under a fixed diagram
-with a prescribed apex map in the source. The empty-diagram comparison is dual to the
-point-specific slice argument from `Quasicategory/FullyFaithful.lean` for
-`SSet.rightMappingSpace.rlp_map`. The join description of slices and coslices is from
-HTT §1.2.9.
+{forward}`SSet.coslice.rlp_monomorphisms_lift` lifts families of cocones under a fixed diagram with
+a prescribed apex map in the source. The empty-diagram comparison is dual to the point-specific
+slice argument from {module -checked}`TauCeti.AlgebraicTopology.Quasicategory.FullyFaithful` for
+{name (scope := "TauCeti.AlgebraicTopology.Quasicategory.FullyFaithful")}`SSet.rightMappingSpace.rlp_map`.
+The join description of slices and coslices is from HTT §1.2.9.
 
 Through the universal properties of slices and coslices, lifting problems, ranging over all
-diagrams, correspond to extension problems along the pushout-join of `j : A ⟶ B` and
-`i : L ⟶ K`. For a fixed slice diagram `σ : K ⟶ X`, the map `A ⋆ K ⟶ X` must restrict to `σ`
-on `K`; for a fixed coslice diagram `τ : B ⟶ X`, the map `B ⋆ L ⟶ X` must restrict to `τ` on `B`.
-The join horn filtration makes the pushout-join of a right horn and a boundary, or a boundary
-and a left horn, inner anodyne. Reduction to boundaries proves the generating-horn cases;
-the lifting correspondence then gives the relative fibration instances and the general
-anodyne cases.
+diagrams, correspond to extension problems along the pushout-join of $`j : A \longrightarrow B` and
+$`i : L \longrightarrow K`. For a fixed slice diagram $`\sigma : K \longrightarrow X`, the map
+$`A \star K \longrightarrow X` must restrict to $`\sigma` on $`K`; for a fixed coslice diagram
+$`\tau : B \longrightarrow X`, the map $`B \star L \longrightarrow X` must restrict to $`\tau` on
+$`B`. The join horn filtration makes the pushout-join of a right horn and a boundary, or a boundary
+and a left horn, inner anodyne. Reduction to boundaries proves the generating-horn cases; the
+lifting correspondence then gives the relative fibration instances and the general anodyne cases.
 
 The reduction to boundary inclusions and inner anodyne pushout-joins follows the proof of
-Mathlib's `SSet.innerFibration_pullbackObjObjπ` by Jack McKoen and Joël Riou, with slices and
+Mathlib's {name}`SSet.innerFibration_pullbackObjObjπ` by Jack McKoen and Joël Riou, with slices and
 coslices playing the role of the internal hom.
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, Lemma 2.1.2.3 and Proposition 2.1.2.1.
+* J. Lurie, _Higher Topos Theory_, Lemma 2.1.2.3 and Proposition 2.1.2.1.
 -/
 
 public section
@@ -61,9 +67,10 @@ namespace SSet
 
 namespace join
 
-/-- **The inclusion `∂Δ[n] ⋆ Δ[0] ⟶ Δ[n] ⋆ Δ[0]` is right anodyne**: under
-`Δ[n] ⋆ Δ[0] ≅ Δ[n + 0 + 1]`, it is the inclusion of the horn `Λ[n + 0 + 1, n + 1]` opposite to the
-last vertex (`SSet.join.preimage_range_map_boundary_ι_id`). -/
+/-- *The inclusion $`\partial\Delta[n] \star \Delta[0] \longrightarrow \Delta[n] \star \Delta[0]` is
+right anodyne*: under $`\Delta[n] \star \Delta[0] \cong \Delta[n + 0 + 1]`, it is the inclusion of
+the horn $`\Lambda[n + 0 + 1, n + 1]` opposite to the last vertex
+({name}`SSet.join.preimage_range_map_boundary_ι_id`). -/
 lemma rightAnodyneExtensions_map_boundary_ι_id (n : ℕ) :
     rightAnodyneExtensions (map ∂Δ[n].ι (𝟙 (Δ[0] : SSet.{u}))) := by
   have h : rightAnodyneExtensions (Subcomplex.range (map ∂Δ[n].ι (𝟙 (Δ[0] : SSet.{u})))).ι :=
@@ -80,7 +87,7 @@ variable {A B K L X S : SSet.{u}}
 
 namespace coslice
 
-/-- If `p` lifts against the union-join of a subcomplex with every boundary, its relative
+/-- If {lean}`p` lifts against the union-join of a subcomplex with every boundary, its relative
 coslice map along that subcomplex lifts against every monomorphism. -/
 theorem hasLiftingProperty_restrictionMap_of_unionJoin (Λ : K.Subcomplex) (p : X ⟶ S)
     (h : ∀ n, HasLiftingProperty (Subcomplex.unionJoin Λ ∂Δ[n]).ι p)
@@ -99,7 +106,7 @@ end coslice
 
 namespace slice
 
-/-- If `p` lifts against the union-join of every boundary with a subcomplex, its relative
+/-- If {lean}`p` lifts against the union-join of every boundary with a subcomplex, its relative
 slice map along that subcomplex lifts against every monomorphism. -/
 theorem hasLiftingProperty_restrictionMap_of_unionJoin (Λ : K.Subcomplex) (p : X ⟶ S)
     (h : ∀ n, HasLiftingProperty (Subcomplex.unionJoin ∂Δ[n] Λ).ι p)
@@ -114,10 +121,11 @@ theorem hasLiftingProperty_restrictionMap_of_unionJoin (Λ : K.Subcomplex) (p : 
     (Subcomplex.unionJoin.isPushout _ _) (Subcomplex.unionJoin.ι₁_ι _ _)
     (Subcomplex.unionJoin.ι₂_ι _ _)).2 inferInstance σ
 
-/-- **The relative slice map of an inner fibration is a right fibration** (HTT
-Proposition 2.1.2.1): for an inner fibration `p : X ⟶ S`, a monomorphism `i : L ⟶ K` and a
-diagram `σ : K ⟶ X`, the map `X_{/σ} ⟶ X_{/i ≫ σ} ×_{S_{/i ≫ σ ≫ p}} S_{/σ ≫ p}` is a right
-fibration. -/
+/-- *The relative slice map of an inner fibration is a right fibration* (HTT Proposition 2.1.2.1):
+for an inner fibration $`p : X \longrightarrow S`, a monomorphism $`i : L \longrightarrow K` and a
+diagram $`\sigma : K \longrightarrow X`, the map
+$`X_{/\sigma} \longrightarrow X_{/i \gg \sigma} \times_{S_{/i \gg \sigma \gg p}} S_{/\sigma \gg p}`
+is a right fibration. -/
 instance rightFibration_restrictionMap (p : X ⟶ S) [InnerFibration p] (i : L ⟶ K) [Mono i]
     (σ : K ⟶ X) : RightFibration (restrictionMap i p σ) :=
   (rightFibration_iff_hasLiftingProperty _).2 fun _ _ hk ↦
@@ -130,10 +138,11 @@ end slice
 
 namespace coslice
 
-/-- **The relative coslice map of an inner fibration is a left fibration**, dually to HTT
-Proposition 2.1.2.1: for an inner fibration `p : X ⟶ S`, a monomorphism `i : L ⟶ K` and a
-diagram `τ : K ⟶ X`, the map `X_{τ/} ⟶ X_{i ≫ τ/} ×_{S_{i ≫ τ ≫ p/}} S_{τ ≫ p/}` is a left
-fibration. -/
+/-- *The relative coslice map of an inner fibration is a left fibration*, dually to HTT Proposition
+2.1.2.1: for an inner fibration $`p : X \longrightarrow S`, a monomorphism
+$`i : L \longrightarrow K` and a diagram $`\tau : K \longrightarrow X`, the map
+$`X_{\tau/} \longrightarrow X_{i \gg \tau/} \times_{S_{i \gg \tau \gg p/}} S_{\tau \gg p/}` is a
+left fibration. -/
 instance leftFibration_restrictionMap (p : X ⟶ S) [InnerFibration p] (i : L ⟶ K) [Mono i]
     (τ : K ⟶ X) : LeftFibration (restrictionMap i p τ) :=
   (leftFibration_iff_hasLiftingProperty _).2 fun _ _ hk ↦
@@ -172,11 +181,13 @@ end slice
 
 namespace slice
 
-/-- For a right fibration `p : X ⟶ S` and a vertex `x : Δ[0] ⟶ X`, **the map of slices
-`X_{/x} ⟶ S_{/x ≫ p}` is a trivial fibration**: it has the right lifting property with respect to
-every monomorphism. Through the universal property of the slice, a lifting problem against
-`∂Δ[n] ⟶ Δ[n]` is one against `∂Δ[n] ⋆ Δ[0] ⟶ Δ[n] ⋆ Δ[0]`, which is right anodyne
-(`SSet.join.rightAnodyneExtensions_map_boundary_ι_id`). -/
+/-- For a right fibration $`p : X \longrightarrow S` and a vertex
+$`x : \Delta[0] \longrightarrow X`, *the map of slices $`X_{/x} \longrightarrow S_{/x \gg p}` is a
+trivial fibration*: it has the right lifting property with respect to every monomorphism. Through
+the universal property of the slice, a lifting problem against
+$`\partial\Delta[n] \longrightarrow \Delta[n]` is one against
+$`\partial\Delta[n] \star \Delta[0] \longrightarrow \Delta[n] \star \Delta[0]`, which is right
+anodyne ({name}`SSet.join.rightAnodyneExtensions_map_boundary_ι_id`). -/
 lemma rlp_map_of_rightFibration (p : X ⟶ S) [RightFibration p] (x : Δ[0] ⟶ X) {y : Δ[0] ⟶ S}
     (h : 𝟙 Δ[0] ≫ x ≫ p = y) : (monomorphisms SSet.{u}).rlp (map (𝟙 Δ[0]) p h) := by
   rw [rlp_monomorphisms]
@@ -189,11 +200,14 @@ end slice
 
 namespace coslice
 
-/-- For a left fibration `p : X ⟶ S` and a vertex `x : Δ[0] ⟶ X`, **the map of coslices
-`X_{x/} ⟶ S_{x ≫ p/}` is a trivial fibration**: it has the right lifting property with respect to
-every monomorphism. Through `SSet.coslice.opSliceIso`, it is the opposite of the map of slices
-`Xᵒᵖ_{/xᵒᵖ} ⟶ Sᵒᵖ_{/(x ≫ p)ᵒᵖ}` of the right fibration `pᵒᵖ`, a trivial fibration by
-`SSet.slice.rlp_map_of_rightFibration` once `Δ[0]ᵒᵖ` is identified with `Δ[0]`. -/
+/-- For a left fibration $`p : X \longrightarrow S` and a vertex $`x : \Delta[0] \longrightarrow X`,
+*the map of coslices $`X_{x/} \longrightarrow S_{x \gg p/}` is a trivial fibration*: it has the
+right lifting property with respect to every monomorphism. Through {name}`SSet.coslice.opSliceIso`,
+it is the opposite of the map of slices
+$`X^{\mathrm{op}}_{/x^{\mathrm{op}}} \longrightarrow S^{\mathrm{op}}_{/(x \gg p)^{\mathrm{op}}}` of
+the right fibration $`p^{\mathrm{op}}`, a trivial fibration by
+{name}`SSet.slice.rlp_map_of_rightFibration` once $`\Delta[0]^{\mathrm{op}}` is identified with
+$`\Delta[0]`. -/
 lemma rlp_map_of_leftFibration (p : X ⟶ S) [LeftFibration p] (x : Δ[0] ⟶ X) {y : Δ[0] ⟶ S}
     (h : 𝟙 Δ[0] ≫ x ≫ p = y) : (monomorphisms SSet.{u}).rlp (map (𝟙 Δ[0]) p h) := by
   rw [← cancel_left_of_respectsIso (monomorphisms SSet.{u}).rlp (opSliceIso x).inv,
@@ -233,9 +247,9 @@ lemma rlp_restrictionMap_of_rlp_monomorphisms (Λ : K.Subcomplex) {p : X ⟶ S}
   exact hasLiftingProperty_restrictionMap_of_unionJoin Λ p
     (fun n ↦ hp _ (monomorphisms.infer_property _)) τ j
 
-/-- For a trivial fibration `p : X ⟶ Y`, the relative coslice map
-`X_{a/} ⟶ X ×_Y Y_{(a ≫ p)/}` is a trivial fibration. It lifts a cocone in `Y` with
-its apex diagram already prescribed in `X`. -/
+/-- For a trivial fibration $`p : X \longrightarrow Y`, the relative coslice map
+$`X_{a/} \longrightarrow X \times_Y Y_{(a \gg p)/}` is a trivial fibration. It lifts a cocone in
+{lean}`Y` with its apex diagram already prescribed in {lean}`X`. -/
 lemma rlp_monomorphisms_lift {Y : SSet.{u}} {p : X ⟶ Y}
     (hp : (monomorphisms SSet.{u}).rlp p) (a : K ⟶ X) :
     (monomorphisms SSet.{u}).rlp

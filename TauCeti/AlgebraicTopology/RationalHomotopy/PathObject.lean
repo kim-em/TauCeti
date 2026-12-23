@@ -8,54 +8,63 @@ module
 public import TauCeti.AlgebraicTopology.RationalHomotopy.Polynomial.Homotopy
 
 import TauCeti.Algebra.Homology.Contraction.Linear.TensorProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The inclusion into and the evaluations out of `A ⊗ Λ(t, dt)` are quasi-isomorphisms
+# The inclusion into and the evaluations out of $`A \otimes \Lambda(t, dt)` are quasi-isomorphisms
 
-For a differential graded algebra `A` over a field `K` of characteristic zero, this file proves
-the quasi-isomorphism properties of the tensor product `A ⊗ Λ(t, dt)` with the polynomial
-interval: the inclusion `A → A ⊗ Λ(t, dt)`, `x ↦ x ⊗ 1`, and every evaluation
-`id_A ⊗ ε_a : A ⊗ Λ(t, dt) → A` are quasi-isomorphisms, and the evaluations are surjective. So
-the evaluations out of the target `A ⊗ Λ(t, dt)` of a polynomial homotopy `M → A ⊗ Λ(t, dt)` are
+For a differential graded algebra $`A` over a field $`K` of characteristic zero, this file proves
+the quasi-isomorphism properties of the tensor product $`A \otimes \Lambda(t, dt)` with the
+polynomial interval: the inclusion $`A \to A \otimes \Lambda(t, dt)`, $`x \mapsto x \otimes 1`, and
+every evaluation $`id_A \otimes \varepsilon_a : A \otimes \Lambda(t, dt) \to A` are
+quasi-isomorphisms, and the evaluations are surjective. So the evaluations out of the target
+$`A \otimes \Lambda(t, dt)` of a polynomial homotopy $`M \to A \otimes \Lambda(t, dt)` are
 surjective quasi-isomorphisms, along which the lifting lemma lifts maps out of Sullivan algebras.
-The joint surjectivity of `(ε₀, ε₁) : A ⊗ Λ(t, dt) → A × A`, which completes the statement that
-`A ⊗ Λ(t, dt)` is a path object for `A`, is not proved here.
+The joint surjectivity of
+$`(\varepsilon_0, \varepsilon_1) : A \otimes \Lambda(t, dt) \to A \times A`, which completes the
+statement that $`A \otimes \Lambda(t, dt)` is a path object for $`A`, is not proved here.
 
-The proof is a contraction of `A ⊗ Λ(t, dt)` onto `A`, with no Künneth theorem. Integration from
-`a` in the interval factor,
+The proof is a contraction of $`A \otimes \Lambda(t, dt)` onto $`A`, with no Künneth theorem.
+Integration from $`a` in the interval factor,
 
-`∫ₐᵗ : A ⊗ Λ(t, dt) → A ⊗ Λ(t, dt)`, `x ⊗ y ↦ (-1) ^ |x| x ⊗ ∫ₐᵗ y`,
+$`\int_a^t : A \otimes \Lambda(t, dt) \to A \otimes \Lambda(t, dt)`,
+$`x \otimes y \mapsto (-1)^{|x|} x \otimes \int_a^t y`,
 
-lowers degrees by one and satisfies `d ∫ₐᵗ + ∫ₐᵗ d = id - ι ∘ (id ⊗ ε_a)`, where `ι` is the
-inclusion. It is the tensor product (`TauCeti.LinearContraction.lTensor`) of `A` with the
-contraction `TauCeti.PolynomialInterval.linearContraction` of the interval onto the point `a`,
-whose homotopy is `TauCeti.PolynomialInterval.integralFrom`, and the Koszul sign is that of moving
-the integral, of degree `-1`, past `x`. So `ι ∘ (id ⊗ ε_a)` and the identity
-agree on cohomology; since `(id ⊗ ε_a) ∘ ι` is the identity, `ι` and `id ⊗ ε_a` are mutually
-inverse on cohomology.
+lowers degrees by one and satisfies
+$`d \int_a^t + \int_a^t d = id - \iota \circ (id \otimes \varepsilon_a)`, where $`\iota` is the
+inclusion. It is the tensor product ({name}`TauCeti.LinearContraction.lTensor`) of $`A` with the
+contraction {name}`TauCeti.PolynomialInterval.linearContraction` of the interval onto the point
+$`a`, whose homotopy is {name}`TauCeti.PolynomialInterval.integralFrom`, and the Koszul sign is that
+of moving the integral, of degree $`-1`, past $`x`. So $`\iota \circ (id \otimes \varepsilon_a)` and
+the identity agree on cohomology; since $`(id \otimes \varepsilon_a) \circ \iota` is the identity,
+$`\iota` and $`id \otimes \varepsilon_a` are mutually inverse on cohomology.
 
 ## Main definitions
 
-* `TauCeti.PolynomialInterval.tensorIntegralFrom`: integration `∫ₐᵗ` from `a` in the interval
-  factor of `A ⊗ Λ(t, dt)`.
-* `TauCeti.PolynomialInterval.tensorLinearContraction`: the contraction of `A ⊗ Λ(t, dt)` onto
-  `A`, with inclusion `ι`, projection `id_A ⊗ ε_a`, and homotopy `∫ₐᵗ`.
+* {forward}`TauCeti.PolynomialInterval.tensorIntegralFrom`: integration $`\int_a^t` from $`a` in the
+  interval factor of $`A \otimes \Lambda(t, dt)`.
+* {forward}`TauCeti.PolynomialInterval.tensorLinearContraction`: the contraction of
+  $`A \otimes \Lambda(t, dt)` onto $`A`, with inclusion $`\iota`, projection
+  $`id_A \otimes \varepsilon_a`, and homotopy $`\int_a^t`.
 
 ## Main results
 
-* `dgTensorDifferential_tensorIntegralFrom_add_tensorIntegralFrom_dgTensorDifferential`: the
-  contraction formula `d ∫ₐᵗ + ∫ₐᵗ d = id - ι ∘ (id ⊗ ε_a)` in characteristic zero.
-* `TauCeti.PolynomialInterval.dgTensorIncludeLeft_cohomologyMap_bijective`: in characteristic zero
-  the inclusion `A → A ⊗ Λ(t, dt)` is a quasi-isomorphism.
-* `TauCeti.PolynomialInterval.tensorEval_cohomologyMap_bijective`: every evaluation
-  `id_A ⊗ ε_a : A ⊗ Λ(t, dt) → A` is a quasi-isomorphism in characteristic zero; it is surjective
-  by `TauCeti.PolynomialInterval.tensorEval_surjective`.
+* {forward (full := TauCeti.PolynomialInterval.dgTensorDifferential_tensorIntegralFrom_add_tensorIntegralFrom_dgTensorDifferential)}`dgTensorDifferential_tensorIntegralFrom_add_tensorIntegralFrom_dgTensorDifferential`:
+  the contraction formula $`d \int_a^t + \int_a^t d = id - \iota \circ (id \otimes \varepsilon_a)`
+  in characteristic zero.
+* {forward}`TauCeti.PolynomialInterval.dgTensorIncludeLeft_cohomologyMap_bijective`: in
+  characteristic zero the inclusion $`A \to A \otimes \Lambda(t, dt)` is a quasi-isomorphism.
+* {forward}`TauCeti.PolynomialInterval.tensorEval_cohomologyMap_bijective`: every evaluation
+  $`id_A \otimes \varepsilon_a : A \otimes \Lambda(t, dt) \to A` is a quasi-isomorphism in
+  characteristic zero; it is surjective by {name}`TauCeti.PolynomialInterval.tensorEval_surjective`.
 
 ## References
 
-* K. Hess, *Rational homotopy theory: a brief introduction*, in *Interactions between homotopy
+* K. Hess, _Rational homotopy theory: a brief introduction_, in *Interactions between homotopy
   theory and algebra*, Contemp. Math. 436, 2007, §1, before Proposition 1.13.
-* J. W. Morgan, *The algebraic topology of smooth algebraic varieties*, Publ. Math. IHÉS 48
+* J. W. Morgan, _The algebraic topology of smooth algebraic varieties_, Publ. Math. IHÉS 48
   (1978), §5, before Proposition 5.5.
 -/
 
@@ -72,11 +81,12 @@ variable {K : Type*} [Field K] {A : Type*} [Ring A] [Algebra K A] {𝒜 : ℤ �
   [GradedAlgebra 𝒜] {dA : A →ₗ[K] A}
 
 variable (𝒜) in
-/-- Integration `∫ₐᵗ : A ⊗ Λ(t, dt) → A ⊗ Λ(t, dt)` from `a` in the interval factor: it sends
-`x ⊗ y` to `(-1) ^ |x| x ⊗ ∫ₐᵗ y` for homogeneous `x`, where `∫ₐᵗ y` is the integral of `y` from
-`a` to a variable end point (`TauCeti.PolynomialInterval.integralFrom`). The sign is the Koszul sign
-of moving the integral, of degree `-1`, past `x`. In characteristic zero it contracts
-`A ⊗ Λ(t, dt)` onto `A`. -/
+/-- Integration $`\int_a^t : A \otimes \Lambda(t, dt) \to A \otimes \Lambda(t, dt)` from {lean}`a`
+in the interval factor: it sends $`x \otimes y` to $`(-1)^{|x|} x \otimes \int_a^t y` for
+homogeneous $`x`, where $`\int_a^t y` is the integral of $`y` from {lean}`a` to a variable end point
+({name}`TauCeti.PolynomialInterval.integralFrom`). The sign is the Koszul sign of moving the
+integral, of degree $`-1`, past $`x`. In characteristic zero it contracts
+$`A \otimes \Lambda(t, dt)` onto {lean}`A`. -/
 noncomputable def tensorIntegralFrom (a : K) :
     (𝒜 ᵍ⊗[K] trivSqZeroExtGrading K K[X] K[X]) →ₗ[K]
       (𝒜 ᵍ⊗[K] trivSqZeroExtGrading K K[X] K[X]) :=
@@ -84,9 +94,9 @@ noncomputable def tensorIntegralFrom (a : K) :
     TensorProduct.map ((InternalGrading.ofDecomposition 𝒜).koszulTwist 1) (integralFrom a) ∘ₗ
     (GradedTensorProduct.of K 𝒜 (trivSqZeroExtGrading K K[X] K[X])).symm.toLinearMap
 
-/-- Through the identification `GradedTensorProduct.of` of `A ⊗ Λ(t, dt)` with the ungraded
-tensor product, integration from `a` in the interval factor is `τ ⊗ ∫ₐᵗ`, where `τ` is the Koszul
-twist `x ↦ (-1) ^ |x| x`. -/
+/-- Through the identification {name}`GradedTensorProduct.of` of $`A \otimes \Lambda(t, dt)` with
+the ungraded tensor product, integration from {lean}`a` in the interval factor is
+$`\tau \otimes \int_a^t`, where $`\tau` is the Koszul twist $`x \mapsto (-1)^{|x|} x`. -/
 theorem tensorIntegralFrom_of (a : K) (v : A ⊗[K] PolynomialInterval K) :
     tensorIntegralFrom 𝒜 a (GradedTensorProduct.of K 𝒜 (trivSqZeroExtGrading K K[X] K[X]) v) =
       GradedTensorProduct.of K 𝒜 (trivSqZeroExtGrading K K[X] K[X])
@@ -94,23 +104,23 @@ theorem tensorIntegralFrom_of (a : K) (v : A ⊗[K] PolynomialInterval K) :
           v) :=
   (rfl)
 
-/-- Integration from `a` in the interval factor sends `x ⊗ y` to `σ x ⊗ ∫ₐᵗ y`, where
-`σ x = (-1) ^ |x| x` is the Koszul twist. -/
+/-- Integration from {lean}`a` in the interval factor sends $`x \otimes y` to
+$`\sigma(x) \otimes \int_a^t y`, where $`\sigma(x) = (-1)^{|x|} x` is the Koszul twist. -/
 @[simp]
 theorem tensorIntegralFrom_tmul (a : K) (x : A) (y : PolynomialInterval K) :
     tensorIntegralFrom 𝒜 a (x ᵍ⊗ₜ[K] y) =
       (InternalGrading.ofDecomposition 𝒜).koszulTwist 1 x ᵍ⊗ₜ[K] integralFrom a y := by
   simp [tensorIntegralFrom, GradedTensorProduct.tmul]
 
-/-- Integration from `a` in the interval factor of `x ⊗ y`, for `x` homogeneous of degree `p`, is
-`(-1) ^ p x ⊗ ∫ₐᵗ y`. -/
+/-- Integration from {lean}`a` in the interval factor of $`x \otimes y`, for {lean}`x` homogeneous
+of degree {lean}`p`, is $`(-1)^p x \otimes \int_a^t y`. -/
 theorem tensorIntegralFrom_tmul_of_mem (a : K) {p : ℤ} {x : A} (hx : x ∈ 𝒜 p)
     (y : PolynomialInterval K) :
     tensorIntegralFrom 𝒜 a (x ᵍ⊗ₜ[K] y) = p.negOnePow • (x ᵍ⊗ₜ[K] integralFrom a y) := by
   rw [tensorIntegralFrom_tmul, InternalGrading.koszulTwist_ofDecomposition_apply_of_mem 𝒜 hx,
     one_mul, gradedTensor_smul_tmul, Units.smul_def, Int.cast_smul_eq_zsmul]
 
-/-- Integration from `a` in the interval factor lowers degrees by one. -/
+/-- Integration from {lean}`a` in the interval factor lowers degrees by one. -/
 theorem tensorIntegralFrom_mem (a : K) {n : ℤ}
     {z : 𝒜 ᵍ⊗[K] trivSqZeroExtGrading K K[X] K[X]}
     (hz : z ∈ gradedTensorGrading 𝒜 (trivSqZeroExtGrading K K[X] K[X]) n) :
@@ -129,9 +139,10 @@ theorem tensorIntegralFrom_mem (a : K) {n : ℤ}
         add_zero, integralFrom_inl]
     simp [this]
 
-/-- **The contraction formula** for integration from `a` in the interval factor: in characteristic
-zero, `d ∫ₐᵗ z + ∫ₐᵗ d z = z - ι ((id ⊗ ε_a) z)` for every `z ∈ A ⊗ Λ(t, dt)`, where
-`ι : A → A ⊗ Λ(t, dt)` is the inclusion `x ↦ x ⊗ 1`. -/
+/-- *The contraction formula* for integration from {lean}`a` in the interval factor: in
+characteristic zero, $`d \int_a^t z + \int_a^t d z = z - \iota((id \otimes \varepsilon_a)(z))` for
+every $`z \in A \otimes \Lambda(t, dt)`, where $`\iota : A \to A \otimes \Lambda(t, dt)` is the
+inclusion $`x \mapsto x \otimes 1`. -/
 theorem dgTensorDifferential_tensorIntegralFrom_add_tensorIntegralFrom_dgTensorDifferential
     [CharZero K] (hA : IsDGAlgebra 𝒜 dA) (a : K)
     (z : 𝒜 ᵍ⊗[K] trivSqZeroExtGrading K K[X] K[X]) :
@@ -208,16 +219,17 @@ theorem tensorLinearContraction_homotopy [CharZero K] (hA : IsDGAlgebra 𝒜 dA)
     (tensorLinearContraction hA a).homotopy = tensorIntegralFrom 𝒜 a := by
   simp [tensorLinearContraction]
 
-/-- On cohomology every evaluation `id_A ⊗ ε_a : A ⊗ Λ(t, dt) → A` is a left inverse of the
-inclusion `ι : A → A ⊗ Λ(t, dt)`, since `(id ⊗ ε_a) ∘ ι` is the identity. -/
+/-- On cohomology every evaluation $`id_A \otimes \varepsilon_a : A \otimes \Lambda(t, dt) \to A` is
+a left inverse of the inclusion $`\iota : A \to A \otimes \Lambda(t, dt)`, since
+$`(id \otimes \varepsilon_a) \circ \iota` is the identity. -/
 theorem leftInverse_cohomologyMap_tensorEval_dgTensorIncludeLeft (hA : IsDGAlgebra 𝒜 dA)
     (a : K) : Function.LeftInverse (tensorEval hA a).cohomologyMap
       (dgTensorIncludeLeft hA (isDGAlgebra K)).cohomologyMap := fun x ↦ by
   rw [← GradedAlgHom.comp_apply, ← DGAlgHom.cohomologyMap_comp,
     tensorEval_comp_dgTensorIncludeLeft, DGAlgHom.cohomologyMap_id, GradedAlgHom.id_apply]
 
-/-- In characteristic zero the composite `ι ∘ (id ⊗ ε_a)` of an evaluation with the inclusion
-`ι : A → A ⊗ Λ(t, dt)` is the identity on cohomology. -/
+/-- In characteristic zero the composite $`\iota \circ (id \otimes \varepsilon_a)` of an evaluation
+with the inclusion $`\iota : A \to A \otimes \Lambda(t, dt)` is the identity on cohomology. -/
 theorem cohomologyMap_dgTensorIncludeLeft_comp_tensorEval [CharZero K] (hA : IsDGAlgebra 𝒜 dA)
     (a : K) : ((dgTensorIncludeLeft hA (isDGAlgebra K)).comp (tensorEval hA a)).cohomologyMap =
       GradedAlgHom.id K (isDGAlgebra_gradedTensorGrading hA (isDGAlgebra K)).cohomologyGrading := by
@@ -226,8 +238,9 @@ theorem cohomologyMap_dgTensorIncludeLeft_comp_tensorEval [CharZero K] (hA : IsD
     (tensorLinearContraction hA a).homotopy fun z ↦ ?_).symm
   simp [dgTensorDifferential_tensorIntegralFrom_add_tensorIntegralFrom_dgTensorDifferential hA a z]
 
-/-- In characteristic zero every evaluation `id_A ⊗ ε_a : A ⊗ Λ(t, dt) → A` is a
-quasi-isomorphism, with inverse on cohomology induced by the inclusion `x ↦ x ⊗ 1`. -/
+/-- In characteristic zero every evaluation
+$`id_A \otimes \varepsilon_a : A \otimes \Lambda(t, dt) \to A` is a quasi-isomorphism, with inverse
+on cohomology induced by the inclusion $`x \mapsto x \otimes 1`. -/
 theorem tensorEval_cohomologyMap_bijective [CharZero K] (hA : IsDGAlgebra 𝒜 dA) (a : K) :
     Function.Bijective (tensorEval hA a).cohomologyMap := by
   have h := cohomologyMap_dgTensorIncludeLeft_comp_tensorEval hA a
@@ -237,8 +250,8 @@ theorem tensorEval_cohomologyMap_bijective [CharZero K] (hA : IsDGAlgebra 𝒜 d
       fun x ↦ by simpa using DFunLike.congr_fun h x,
       leftInverse_cohomologyMap_tensorEval_dgTensorIncludeLeft hA a⟩
 
-/-- In characteristic zero the inclusion `A → A ⊗ Λ(t, dt)`, `x ↦ x ⊗ 1`, is a
-quasi-isomorphism. -/
+/-- In characteristic zero the inclusion $`A \to A \otimes \Lambda(t, dt)`,
+$`x \mapsto x \otimes 1`, is a quasi-isomorphism. -/
 theorem dgTensorIncludeLeft_cohomologyMap_bijective [CharZero K] (hA : IsDGAlgebra 𝒜 dA) :
     Function.Bijective (dgTensorIncludeLeft hA (isDGAlgebra K)).cohomologyMap := by
   have hinv := leftInverse_cohomologyMap_tensorEval_dgTensorIncludeLeft hA (0 : K)

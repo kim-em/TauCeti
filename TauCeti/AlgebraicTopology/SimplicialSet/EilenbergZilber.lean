@@ -8,67 +8,77 @@ module
 public import Mathlib.Algebra.Homology.Homotopy
 public import TauCeti.AlgebraicTopology.SimplicialSet.AlexanderWhitney
 public import TauCeti.AlgebraicTopology.SimplicialSet.Shuffle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Eilenberg–Zilber theorem
 
-For simplicial sets `K` and `L`, the Alexander–Whitney map
-`C(K × L; R ⊗ S) ⟶ C(K; R) ⊗ C(L; S)` and the shuffle map back are mutually inverse chain homotopy
-equivalences (`SSet.eilenbergZilberHomotopyEquiv`).  Neither composite is the identity on
-unnormalized chains.  Already for a `1`-simplex `x` of `K` and a vertex `y` of `L`, the
-Alexander–Whitney map followed by the shuffle map sends the summand of the `1`-simplex `(x, s₀ y)`
-of `K × L` to itself plus the summand of the degenerate `1`-simplex `(s₀ x₀, s₀ y)`, where `x₀` is
-the initial vertex of `x`.  Both homotopies come from the method of acyclic models.
+For simplicial sets $`K` and $`L`, the Alexander–Whitney map
+$`C(K \times L; R \otimes S) \longrightarrow C(K; R) \otimes C(L; S)` and the shuffle map back are
+mutually inverse chain homotopy equivalences ({forward}`SSet.eilenbergZilberHomotopyEquiv`). Neither
+composite is the identity on unnormalized chains. Already for a $`1`-simplex $`x` of $`K` and a
+vertex $`y` of $`L`, the Alexander–Whitney map followed by the shuffle map sends the summand of the
+$`1`-simplex $`(x, s_0 y)` of $`K \times L` to itself plus the summand of the degenerate
+$`1`-simplex $`(s_0 x_0, s_0 y)`, where $`x_0` is the initial vertex of $`x`. Both homotopies come
+from the method of acyclic models.
 
-For `shuffle ∘ AW ≃ id` (`SSet.alexanderWhitneyShuffleHomotopy`) the statement used is
-`SSet.prodChainComplexHomotopy`.  Let `φ` and `ψ` be families of chain maps
-`C(K × L; T) ⟶ C(K × L; T')`, natural in maps `K ⟶ K'` and `L ⟶ L'`, which agree in degree zero.
-Then `φ` and `ψ` are chain homotopic, through a homotopy natural in `K` and `L`
-(`SSet.prodChainComplexHomotopy_hom_naturality`).  An `n`-simplex `(x, y)` of `K × L` is the image
-of the diagonal `n`-simplex of the model `Δ[n] × Δ[n]` under the map classifying `(x, y)`, so by
-naturality the homotopy is determined by its values on these diagonal simplices.  These values are
-built by induction on `n`: the chain that the homotopy must bound on the model is a cycle by the
-inductive hypothesis, and the cone from the vertex `(0, 0)` of `Δ[n] × Δ[n]`
-(`SSet.stdSimplex.prodConeChain`) bounds it, because this cone is a contracting homotopy in
-positive degrees.
+For $`\operatorname{shuffle} \circ \operatorname{AW} \simeq \operatorname{id}`
+({forward}`SSet.alexanderWhitneyShuffleHomotopy`) the statement used is
+{forward}`SSet.prodChainComplexHomotopy`. Let $`\varphi` and $`\psi` be families of chain maps
+$`C(K \times L; T) \longrightarrow C(K \times L; T')`, natural in maps $`K \longrightarrow K'` and
+$`L \longrightarrow L'`, which agree in degree zero. Then $`\varphi` and $`\psi` are chain
+homotopic, through a homotopy natural in $`K` and $`L`
+({forward}`SSet.prodChainComplexHomotopy_hom_naturality`). An $`n`-simplex $`(x, y)` of
+$`K \times L` is the image of the diagonal $`n`-simplex of the model $`\Delta[n] \times \Delta[n]`
+under the map classifying $`(x, y)`, so by naturality the homotopy is determined by its values on
+these diagonal simplices. These values are built by induction on $`n`: the chain that the homotopy
+must bound on the model is a cycle by the inductive hypothesis, and the cone from the vertex
+$`(0, 0)` of $`\Delta[n] \times \Delta[n]` ({name}`SSet.stdSimplex.prodConeChain`) bounds it,
+because this cone is a contracting homotopy in positive degrees.
 
-For `AW ∘ shuffle ≃ id` (`SSet.shuffleAlexanderWhitneyHomotopy`) the statement used is the same
-one for families of chain maps `C(K; R) ⊗ C(L; S) ⟶ C(K; R') ⊗ C(L; S')`
-(`SSet.tensorChainComplexHomotopy`).  Here the summand of a `p`-simplex `x` of `K` and a
-`q`-simplex `y` of `L` is the image of the summand of the pair of top simplices of the models
-`Δ[p]` and `Δ[q]`, so there is one model for each bidegree.  The bounding chains on the models come
-from the contracting homotopy `c ⊗ 1 + e ⊗ c` of `C(Δ[p]; R') ⊗ C(Δ[q]; S')` in positive degrees
-(`SSet.stdSimplex.tensorConeChain`).  Here `c` is the cone from the vertex `0` on either factor
-(`SSet.stdSimplex.coneChain`), and `e` collapses the vertices of `Δ[p]` onto the vertex `0`
-(`SSet.stdSimplex.constZeroChain`).
+For $`\operatorname{AW} \circ \operatorname{shuffle} \simeq \operatorname{id}`
+({forward}`SSet.shuffleAlexanderWhitneyHomotopy`) the statement used is the same one for families of
+chain maps $`C(K; R) \otimes C(L; S) \longrightarrow C(K; R') \otimes C(L; S')`
+({forward}`SSet.tensorChainComplexHomotopy`). Here the summand of a $`p`-simplex $`x` of $`K` and a
+$`q`-simplex $`y` of $`L` is the image of the summand of the pair of top simplices of the models
+$`\Delta[p]` and $`\Delta[q]`, so there is one model for each bidegree. The bounding chains on the
+models come from the contracting homotopy $`c \otimes 1 + e \otimes c` of
+$`C(\Delta[p]; R') \otimes C(\Delta[q]; S')` in positive degrees
+({forward}`SSet.stdSimplex.tensorConeChain`). Here $`c` is the cone from the vertex $`0` on either
+factor ({name}`SSet.stdSimplex.coneChain`), and $`e` collapses the vertices of $`\Delta[p]` onto the
+vertex $`0` ({name}`SSet.stdSimplex.constZeroChain`).
 
 ## Main definitions and results
 
-* `SSet.prodChainComplexHomotopy`: two natural families of chain maps on the simplicial chains of
-  products which agree in degree zero are chain homotopic.
-* `SSet.prodChainComplexHomotopy_hom_naturality`: the homotopy is natural in both simplicial sets.
-* `SSet.alexanderWhitney_shuffle_f_zero`: the Alexander–Whitney map followed by the shuffle map is
-  the identity in degree zero.
-* `SSet.alexanderWhitneyShuffleHomotopy`: the Alexander–Whitney map followed by the shuffle map is
-  chain homotopic to the identity.
-* `SSet.stdSimplex.tensorConeChain`: the contracting homotopy of `C(Δ[a]; R) ⊗ C(Δ[b]; S)` in
-  positive degrees, with `SSet.stdSimplex.tensorConeChain_d` its boundary formula.
-* `SSet.tensorChainComplexHomotopy`: two natural families of chain maps on tensor products of
-  simplicial chains which agree in degree zero are chain homotopic, and
-  `SSet.tensorChainComplexHomotopy_hom_naturality`: the homotopy is natural.
-* `SSet.shuffle_alexanderWhitney_f_zero`: the shuffle map followed by the Alexander–Whitney map is
-  the identity in degree zero.
-* `SSet.shuffleAlexanderWhitneyHomotopy`: the shuffle map followed by the Alexander–Whitney map is
-  chain homotopic to the identity, and `SSet.shuffleAlexanderWhitneyHomotopy_hom_naturality`: the
-  homotopy is natural.
-* `SSet.eilenbergZilberHomotopyEquiv`: the Alexander–Whitney map is a chain homotopy equivalence
-  with homotopy inverse the shuffle map.
+* {forward}`SSet.prodChainComplexHomotopy`: two natural families of chain maps on the simplicial
+  chains of products which agree in degree zero are chain homotopic.
+* {forward}`SSet.prodChainComplexHomotopy_hom_naturality`: the homotopy is natural in both
+  simplicial sets.
+* {forward}`SSet.alexanderWhitney_shuffle_f_zero`: the Alexander–Whitney map followed by the shuffle
+  map is the identity in degree zero.
+* {forward}`SSet.alexanderWhitneyShuffleHomotopy`: the Alexander–Whitney map followed by the shuffle
+  map is chain homotopic to the identity.
+* {forward}`SSet.stdSimplex.tensorConeChain`: the contracting homotopy of
+  $`C(\Delta[a]; R) \otimes C(\Delta[b]; S)` in positive degrees, with
+  {forward}`SSet.stdSimplex.tensorConeChain_d` its boundary formula.
+* {forward}`SSet.tensorChainComplexHomotopy`: two natural families of chain maps on tensor products
+  of simplicial chains which agree in degree zero are chain homotopic, and
+  {forward}`SSet.tensorChainComplexHomotopy_hom_naturality`: the homotopy is natural.
+* {forward}`SSet.shuffle_alexanderWhitney_f_zero`: the shuffle map followed by the Alexander–Whitney
+  map is the identity in degree zero.
+* {forward}`SSet.shuffleAlexanderWhitneyHomotopy`: the shuffle map followed by the Alexander–Whitney
+  map is chain homotopic to the identity, and
+  {forward}`SSet.shuffleAlexanderWhitneyHomotopy_hom_naturality`: the homotopy is natural.
+* {forward}`SSet.eilenbergZilberHomotopyEquiv`: the Alexander–Whitney map is a chain homotopy
+  equivalence with homotopy inverse the shuffle map.
 
 ## References
 
-* S. Eilenberg and J. A. Zilber, *On products of complexes*, Amer. J. Math. 75 (1953).
-* S. Eilenberg and S. Mac Lane, *Acyclic models*, Amer. J. Math. 75 (1953).
-* C. Weibel, *An Introduction to Homological Algebra*, Sections 8.5 and 8.6.
+* S. Eilenberg and J. A. Zilber, _On products of complexes_, Amer. J. Math. 75 (1953).
+* S. Eilenberg and S. Mac Lane, _Acyclic models_, Amer. J. Math. 75 (1953).
+* C. Weibel, _An Introduction to Homological Algebra_, Sections 8.5 and 8.6.
 -/
 
 public section
@@ -88,8 +98,8 @@ section AcyclicModels
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] [HasCoproducts.{w} C] {T T' : C}
 
-/-- The diagonal `n`-simplex of `Δ[n] × Δ[n]`, whose image under the map classifying a simplex
-`(x, y)` of `K × L` is `(x, y)`. -/
+/-- The diagonal {lean}`n`-simplex of $`\Delta[n] \times \Delta[n]`, whose image under the map
+classifying a simplex $`(x, y)` of $`K \times L` is $`(x, y)`. -/
 private def diag (n : ℕ) : ((Δ[n] : SSet.{w}) ⊗ Δ[n]) _⦋n⦌ :=
   (yonedaEquiv (𝟙 _), yonedaEquiv (𝟙 _))
 
@@ -103,17 +113,17 @@ private lemma ιChainComplex_diag_chainComplexMap_f {K L : SSet.{w}} {n : ℕ}
   -- `𝟙` under the maps classifying `x.1` and `x.2`
   exact congrArg _ (Prod.ext (yonedaEquiv_symm_app_id x.1) (yonedaEquiv_symm_app_id x.2))
 
-/-- The summand of a `p`-simplex `x` of `K` is the image of the summand of the top simplex of the
-model `Δ[p]` under the map classifying `x`. -/
+/-- The summand of a {lean}`p`-simplex {lean}`x` of {lean}`K` is the image of the summand of the top
+simplex of the model $`\Delta[p]` under the map classifying {lean}`x`. -/
 private lemma ιChainComplex_id_chainComplexMap_f {K : SSet.{w}} {p : ℕ} (x : K _⦋p⦌) :
     (Δ[p] : SSet.{w}).ιChainComplex (R := T) (yonedaEquiv (𝟙 _)) ≫
         (chainComplexMap (yonedaEquiv.symm x) T).f p = K.ιChainComplex x := by
   rw [ι_chainComplexMap_f, yonedaEquiv_symm_app_id]
 
 /-- A natural family of maps between the simplicial chains of products is determined by its values
-on the diagonal simplices of the models: on the summand of an `n`-simplex `(x, y)` of `K × L` it is
-the image of its value on the diagonal `n`-simplex of `Δ[n] × Δ[n]` under the map classifying
-`(x, y)`. -/
+on the diagonal simplices of the models: on the summand of an {lean}`n`-simplex $`(x, y)` of
+$`K \times L` it is the image of its value on the diagonal {lean}`n`-simplex of
+$`\Delta[n] \times \Delta[n]` under the map classifying $`(x, y)`. -/
 private lemma ιChainComplex_comp_eq_diag {n m : ℕ}
     (u : ∀ K L : SSet.{w}, ((K ⊗ L).chainComplex T).X n ⟶ ((K ⊗ L).chainComplex T').X m)
     (hu : ∀ ⦃K K' L L' : SSet.{w}⦄ (f : K ⟶ K') (g : L ⟶ L'),
@@ -124,9 +134,10 @@ private lemma ιChainComplex_comp_eq_diag {n m : ℕ}
         (chainComplexMap (yonedaEquiv.symm x.1 ⊗ₘ yonedaEquiv.symm x.2) T').f m := by
   rw [← ιChainComplex_diag_chainComplexMap_f x, Category.assoc, hu]
 
-/-- The natural extension of a chain `c` of `Δ[n] × Δ[n]` of degree `n + 1`: the map raising the
-degree of the simplicial chains of `K × L` by one which sends the summand of an `n`-simplex
-`(x, y)` to the image of `c` under the map `Δ[n] × Δ[n] ⟶ K × L` classifying `(x, y)`. -/
+/-- The natural extension of a chain {lean}`c` of $`\Delta[n] \times \Delta[n]` of degree $`n + 1`:
+the map raising the degree of the simplicial chains of $`K \times L` by one which sends the summand
+of an {lean}`n`-simplex $`(x, y)` to the image of {lean}`c` under the map
+$`\Delta[n] \times \Delta[n] \longrightarrow K \times L` classifying $`(x, y)`. -/
 private def extend {n : ℕ} (c : T ⟶ (((Δ[n] : SSet.{w}) ⊗ Δ[n]).chainComplex T').X (n + 1))
     (K L : SSet.{w}) :
     ((K ⊗ L).chainComplex T).X n ⟶ ((K ⊗ L).chainComplex T').X (n + 1) :=
@@ -160,10 +171,11 @@ private lemma extend_zero {n : ℕ} (K L : SSet.{w}) :
 
 variable (θ : ∀ K L : SSet.{w}, (K ⊗ L).chainComplex T ⟶ (K ⊗ L).chainComplex T')
 
-/-- The values of the homotopy on the diagonal simplices of the models `Δ[n] × Δ[n]`, defined by
-induction on `n`.  In degree zero it vanishes.  In degree `n + 1`, it is the cone from `(0, 0)` on
-the chain `θ (ι) - h (∂ ι)`, where `ι` is the diagonal `(n + 1)`-simplex and `h` is the natural
-extension of the value in degree `n`. -/
+/-- The values of the homotopy on the diagonal simplices of the models
+$`\Delta[n] \times \Delta[n]`, defined by induction on {lean}`n`. In degree zero it vanishes. In
+degree $`n + 1`, it is the cone from $`(0, 0)` on the chain $`\theta (\iota) - h (\partial \iota)`,
+where $`\iota` is the diagonal $`(n + 1)`-simplex and $`h` is the natural extension of the value in
+degree {lean}`n`. -/
 private def modelHom : (n : ℕ) → (T ⟶ (((Δ[n] : SSet.{w}) ⊗ Δ[n]).chainComplex T').X (n + 1))
   | 0 => 0
   | n + 1 =>
@@ -179,9 +191,9 @@ variable (hθ : ∀ ⦃K K' L L' : SSet.{w}⦄ (f : K ⟶ K') (g : L ⟶ L'),
   chainComplexMap (f ⊗ₘ g) T ≫ θ K' L' = θ K L ≫ chainComplexMap (f ⊗ₘ g) T')
 include hθ
 
-/-- The inductive step: if the extension `h` of the model value in degree `n` satisfies
-`∂ h ∂ = ∂ θ` in degree `n`, then the extension of the model value in degree `n + 1` satisfies
-`∂ h = θ - h ∂` in degree `n + 1`. -/
+/-- The inductive step: if the extension $`h` of the model value in degree {lean}`n` satisfies
+$`\partial h \partial = \partial \theta` in degree {lean}`n`, then the extension of the model value
+in degree $`n + 1` satisfies $`\partial h = \theta - h \partial` in degree $`n + 1`. -/
 private lemma extend_modelHom_succ_d (n : ℕ)
     (hcyc : ∀ K L : SSet.{w}, ((K ⊗ L).chainComplex T).d (n + 1) n ≫
         extend (modelHom θ n) K L ≫ ((K ⊗ L).chainComplex T').d (n + 1) n =
@@ -220,7 +232,8 @@ private lemma extend_modelHom_succ_d (n : ℕ)
 variable (h₀ : ∀ K L : SSet.{w}, (θ K L).f 0 = 0)
 include h₀
 
-/-- The extension `h` of the model values satisfies `∂ h = θ - h ∂` in every positive degree. -/
+/-- The extension $`h` of the model values satisfies $`\partial h = \theta - h \partial` in every
+positive degree. -/
 private lemma extend_modelHom_succ_d' (n : ℕ) (K L : SSet.{w}) :
     extend (modelHom θ (n + 1)) K L ≫ ((K ⊗ L).chainComplex T').d (n + 2) (n + 1) =
       (θ K L).f (n + 1) - ((K ⊗ L).chainComplex T).d (n + 1) n ≫ extend (modelHom θ n) K L := by
@@ -244,10 +257,10 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [HasCoproducts.{w} C] {T 
     chainComplexMap (f ⊗ₘ g) T ≫ ψ K' L' = ψ K L ≫ chainComplexMap (f ⊗ₘ g) T')
   (h₀ : ∀ K L : SSet.{w}, (φ K L).f 0 = (ψ K L).f 0)
 
-/-- **Acyclic models for products of simplicial sets.**  Two families `φ` and `ψ` of chain maps
-`C(K × L; T) ⟶ C(K × L; T')` on the simplicial chains of products, natural in both simplicial sets
-and equal in degree zero, are chain homotopic.  The homotopy is natural in `K` and `L`
-(`SSet.prodChainComplexHomotopy_hom_naturality`). -/
+/-- *Acyclic models for products of simplicial sets.* Two families {lean}`φ` and {lean}`ψ` of chain
+maps $`C(K \times L; T) \longrightarrow C(K \times L; T')` on the simplicial chains of products,
+natural in both simplicial sets and equal in degree zero, are chain homotopic. The homotopy is
+natural in {lean}`K` and {lean}`L` ({forward}`SSet.prodChainComplexHomotopy_hom_naturality`). -/
 def prodChainComplexHomotopy (K L : SSet.{w}) : Homotopy (φ K L) (ψ K L) where
   hom i j :=
     if h : i + 1 = j then
@@ -272,7 +285,7 @@ def prodChainComplexHomotopy (K L : SSet.{w}) : Homotopy (φ K L) (ψ K L) where
       rw [extend_modelHom_succ_d' hθ h₀' n K L, HomologicalComplex.sub_f_apply]
       abel
 
-/-- The homotopy of `SSet.prodChainComplexHomotopy` is natural in both simplicial sets. -/
+/-- The homotopy of {name}`SSet.prodChainComplexHomotopy` is natural in both simplicial sets. -/
 @[reassoc]
 lemma prodChainComplexHomotopy_hom_naturality {K K' L L' : SSet.{w}} (f : K ⟶ K') (g : L ⟶ L')
     (i j : ℕ) :
@@ -296,7 +309,7 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [HasCoproducts.{w} C] [Mo
   (K L : SSet.{w}) (R S : C)
 
 /-- In degree zero, the Alexander–Whitney map followed by the shuffle map is the identity: both
-maps send the summand of a vertex `(x, y)` to the summand of `x` tensored with that of `y`, and
+maps send the summand of a vertex $`(x, y)` to the summand of $`x` tensored with that of $`y`, and
 back. -/
 @[reassoc (attr := simp)]
 lemma alexanderWhitney_shuffle_f_zero :
@@ -307,10 +320,12 @@ lemma alexanderWhitney_shuffle_f_zero :
     Functor.map_id_apply, Category.assoc]
   exact ιChainComplex_tensorHom_ιChainComplex_shuffle_f_zero K L R S x.1 x.2
 
-/-- **The Eilenberg–Zilber homotopy** `shuffle ∘ AW ≃ id`: the Alexander–Whitney map
-`C(K × L; R ⊗ S) ⟶ C(K; R) ⊗ C(L; S)` followed by the shuffle map is chain homotopic to the
-identity of `C(K × L; R ⊗ S)`.  The homotopy is the one given by acyclic models,
-`SSet.prodChainComplexHomotopy`, and so is natural in `K` and `L`. -/
+/-- *The Eilenberg–Zilber homotopy*
+$`\operatorname{shuffle} \circ \operatorname{AW} \simeq \operatorname{id}`: the Alexander–Whitney
+map $`C(K \times L; R \otimes S) \longrightarrow C(K; R) \otimes C(L; S)` followed by the shuffle
+map is chain homotopic to the identity of $`C(K \times L; R \otimes S)`. The homotopy is the one
+given by acyclic models, {name}`SSet.prodChainComplexHomotopy`, and so is natural in {lean}`K` and
+{lean}`L`. -/
 def alexanderWhitneyShuffleHomotopy :
     Homotopy (alexanderWhitney K L R S ≫ shuffle K L R S) (𝟙 _) :=
   prodChainComplexHomotopy (fun K L ↦ alexanderWhitney K L R S ≫ shuffle K L R S)
@@ -329,7 +344,7 @@ section TensorCone
 variable {C : Type u} [Category.{v} C] [Preadditive C] [HasCoproducts.{w} C] [MonoidalCategory C]
   [MonoidalPreadditive C] (a b : ℕ) (R S : C)
 
-/-- The summands of `SSet.stdSimplex.tensorConeChain`. -/
+/-- The summands of {forward}`SSet.stdSimplex.tensorConeChain`. -/
 private def tensorConeSummand : (r s n : ℕ) → r + s = n →
     (((Δ[a] : SSet.{w}).chainComplex R).X r ⊗ ((Δ[b] : SSet.{w}).chainComplex S).X s ⟶
       ((Δ[a] : SSet.{w}).chainComplex R ⊗ (Δ[b] : SSet.{w}).chainComplex S).X (n + 1))
@@ -339,18 +354,18 @@ private def tensorConeSummand : (r s n : ℕ) → r + s = n →
   | r + 1, s, n, h =>
       (coneChain a R (r + 1) ▷ _) ≫ ιTensorObj _ _ (r + 1 + 1) s (n + 1) (by omega)
 
-/-- The cone on the tensor product `C(Δ[a]; R) ⊗ C(Δ[b]; S)`, as a map raising the degree by one:
-`c ⊗ 1 + e ⊗ c`, where `c` is the cone from the vertex `0` on either factor
-(`SSet.stdSimplex.coneChain`) and `e` collapses the `0`-chains of `Δ[a]` onto the vertex `0`
-(`SSet.stdSimplex.constZeroChain`).  It is a contracting homotopy in positive degrees
-(`SSet.stdSimplex.tensorConeChain_d`). -/
+/-- The cone on the tensor product $`C(\Delta[a]; R) \otimes C(\Delta[b]; S)`, as a map raising the
+degree by one: $`c \otimes 1 + e \otimes c`, where $`c` is the cone from the vertex $`0` on either
+factor ({name}`SSet.stdSimplex.coneChain`) and $`e` collapses the $`0`-chains of $`\Delta[a]` onto
+the vertex $`0` ({name}`SSet.stdSimplex.constZeroChain`). It is a contracting homotopy in positive
+degrees ({forward}`SSet.stdSimplex.tensorConeChain_d`). -/
 def tensorConeChain (n : ℕ) :
     ((Δ[a] : SSet.{w}).chainComplex R ⊗ (Δ[b] : SSet.{w}).chainComplex S).X n ⟶
       ((Δ[a] : SSet.{w}).chainComplex R ⊗ (Δ[b] : SSet.{w}).chainComplex S).X (n + 1) :=
   mapBifunctorDesc fun r s h ↦ tensorConeSummand a b R S r s n h
 
-/-- On a summand of bidegree `(0, s)`, the cone on `C(Δ[a]; R) ⊗ C(Δ[b]; S)` is
-`c ⊗ 1 + e ⊗ c`. -/
+/-- On a summand of bidegree $`(0, s)`, the cone on $`C(\Delta[a]; R) \otimes C(\Delta[b]; S)` is
+$`c \otimes 1 + e \otimes c`. -/
 @[reassoc]
 lemma ι_tensorConeChain_zero (s n : ℕ) (h : 0 + s = n) :
     ιTensorObj _ _ 0 s n h ≫ tensorConeChain a b R S n =
@@ -358,17 +373,17 @@ lemma ι_tensorConeChain_zero (s n : ℕ) (h : 0 + s = n) :
         (constZeroChain a R ⊗ₘ coneChain b S s) ≫ ιTensorObj _ _ 0 (s + 1) (n + 1) (by omega) :=
   ι_mapBifunctorDesc _ _ _ _
 
-/-- On a summand of bidegree `(r + 1, s)`, the cone on `C(Δ[a]; R) ⊗ C(Δ[b]; S)` is the cone on
-the first factor. -/
+/-- On a summand of bidegree $`(r + 1, s)`, the cone on $`C(\Delta[a]; R) \otimes C(\Delta[b]; S)`
+is the cone on the first factor. -/
 @[reassoc]
 lemma ι_tensorConeChain_succ (r s n : ℕ) (h : r + 1 + s = n) :
     ιTensorObj _ _ (r + 1) s n h ≫ tensorConeChain a b R S n =
       (coneChain a R (r + 1) ▷ _) ≫ ιTensorObj _ _ (r + 1 + 1) s (n + 1) (by omega) :=
   ι_mapBifunctorDesc _ _ _ _
 
-/-- On the image of a boundary in the first factor, the cone on `C(Δ[a]; R) ⊗ C(Δ[b]; S)` is the
-cone in the first factor: the second summand vanishes since collapsing onto the vertex `0` kills
-boundaries. -/
+/-- On the image of a boundary in the first factor, the cone on
+$`C(\Delta[a]; R) \otimes C(\Delta[b]; S)` is the cone in the first factor: the second summand
+vanishes since collapsing onto the vertex $`0` kills boundaries. -/
 @[reassoc]
 private lemma d_whiskerRight_ι_tensorConeChain (r s n : ℕ) (h : r + s = n) :
     (((Δ[a] : SSet.{w}).chainComplex R).d (r + 1) r ▷ _) ≫ ιTensorObj _ _ r s n h ≫
@@ -381,7 +396,7 @@ private lemma d_whiskerRight_ι_tensorConeChain (r s n : ℕ) (h : r + s = n) :
   · rw [ι_tensorConeChain_succ]
 
 /-- The cone on the first factor, whiskered by the second, is a contracting homotopy in positive
-degrees (`SSet.stdSimplex.coneChain_d`). -/
+degrees ({name}`SSet.stdSimplex.coneChain_d`). -/
 @[reassoc]
 private lemma coneChain_whiskerRight_d (m : ℕ) (Z : C) :
     (coneChain a R (m + 1) ▷ Z) ≫ (((Δ[a] : SSet.{w}).chainComplex R).d (m + 1 + 1) (m + 1) ▷ Z) =
@@ -389,9 +404,9 @@ private lemma coneChain_whiskerRight_d (m : ℕ) (Z : C) :
   rw [← comp_whiskerRight, coneChain_d, ← comp_whiskerRight, ← id_whiskerRight]
   exact (tensorRight Z).map_sub
 
-/-- The cone on the vertices of the first factor, whiskered by the second, contracts onto the
-vertex `0` (`SSet.stdSimplex.coneChain_zero_d`).  The degree `0 + 1` is the form in which the
-boundary arises from `ChainComplex.ιTensorObj_D₁_succ`. -/
+/-- The cone on the vertices of the first factor, whiskered by the second, contracts onto the vertex
+$`0` ({name}`SSet.stdSimplex.coneChain_zero_d`). The degree $`0 + 1` is the form in which the
+boundary arises from {name}`ChainComplex.ιTensorObj_D₁_succ`. -/
 @[reassoc]
 private lemma coneChain_zero_whiskerRight_d (Z : C) :
     (coneChain a R 0 ▷ Z) ≫ (((Δ[a] : SSet.{w}).chainComplex R).d (0 + 1) 0 ▷ Z) =
@@ -399,8 +414,9 @@ private lemma coneChain_zero_whiskerRight_d (Z : C) :
   rw [← comp_whiskerRight, coneChain_zero_d, ← id_whiskerRight]
   exact (tensorRight Z).map_sub
 
-/-- The boundary in the second factor of the summand `e ⊗ c` of the cone on
-`C(Δ[a]; R) ⊗ C(Δ[b]; S)` in positive degrees (`SSet.stdSimplex.coneChain_d`). -/
+/-- The boundary in the second factor of the summand $`e \otimes c` of the cone on
+$`C(\Delta[a]; R) \otimes C(\Delta[b]; S)` in positive degrees
+({name}`SSet.stdSimplex.coneChain_d`). -/
 @[reassoc]
 private lemma constZeroChain_tensorHom_coneChain_d (s : ℕ) :
     (constZeroChain a R ⊗ₘ coneChain b S (s + 1)) ≫
@@ -412,9 +428,10 @@ private lemma constZeroChain_tensorHom_coneChain_d (s : ℕ) :
   rw [tensorHom_comp_whiskerLeft, coneChain_d, tensorHom_def, tensorHom_def, hL, whiskerLeft_id,
     Preadditive.comp_sub, Category.comp_id]
 
-/-- The cone on `C(Δ[a]; R) ⊗ C(Δ[b]; S)` is a contracting homotopy in positive degrees:
-`∂ (c ∘ σ) = σ - c ∘ ∂ σ` for a chain `σ` of positive degree.  On a summand `u ⊗ v` this combines
-the boundary formulas of the cones on the two factors with the Koszul sign rule. -/
+/-- The cone on $`C(\Delta[a]; R) \otimes C(\Delta[b]; S)` is a contracting homotopy in positive
+degrees: $`\partial (c \circ \sigma) = \sigma - c \circ \partial \sigma` for a chain $`\sigma` of
+positive degree. On a summand $`u \otimes v` this combines the boundary formulas of the cones on the
+two factors with the Koszul sign rule. -/
 lemma tensorConeChain_d (n : ℕ) :
     tensorConeChain a b R S (n + 1) ≫
         ((Δ[a] : SSet.{w}).chainComplex R ⊗ (Δ[b] : SSet.{w}).chainComplex S).d (n + 1 + 1)
@@ -467,8 +484,9 @@ section TensorAcyclicModels
 variable {C : Type u} [Category.{v} C] [Preadditive C] [HasCoproducts.{w} C] [MonoidalCategory C]
   [MonoidalPreadditive C] {R S R' S' : C}
 
-/-- The tensor product of the chain maps of `f : K ⟶ K'` and `g : L ⟶ L'` sends the summand of a
-pair of simplices `(x, y)` to the summand of `(f x, g y)`. -/
+/-- The tensor product of the chain maps of $`f : K \longrightarrow K'` and
+$`g : L \longrightarrow L'` sends the summand of a pair of simplices $`(x, y)` to the summand of
+$`(f(x), g(y))`. -/
 @[reassoc]
 private lemma tensorHom_ιTensorObj_tensorHom_f {K K' L L' : SSet.{w}} (f : K ⟶ K') (g : L ⟶ L')
     {p q n : ℕ} (x : K _⦋p⦌) (y : L _⦋q⦌) (h : p + q = n) :
@@ -477,9 +495,9 @@ private lemma tensorHom_ιTensorObj_tensorHom_f {K K' L L' : SSet.{w}} (f : K �
       (K'.ιChainComplex (f.app _ x) ⊗ₘ L'.ιChainComplex (g.app _ y)) ≫ ιTensorObj _ _ p q n h := by
   rw [ι_tensorHom_f, tensorHom_comp_tensorHom_assoc, ι_chainComplexMap_f, ι_chainComplexMap_f]
 
-/-- The tensor product of the chain maps classifying a pair of simplices `(x, y)`, followed by the
-tensor product of the chain maps of `f` and `g`, is the tensor product of the chain maps
-classifying `(f x, g y)`. -/
+/-- The tensor product of the chain maps classifying a pair of simplices $`(x, y)`, followed by the
+tensor product of the chain maps of {lean}`f` and {lean}`g`, is the tensor product of the chain maps
+classifying $`(f(x), g(y))`. -/
 @[reassoc]
 private lemma tensorHom_yonedaEquiv_symm_f_comp {K K' L L' : SSet.{w}} (f : K ⟶ K') (g : L ⟶ L')
     {p q : ℕ} (x : K _⦋p⦌) (y : L _⦋q⦌) (m : ℕ) :
@@ -490,9 +508,9 @@ private lemma tensorHom_yonedaEquiv_symm_f_comp {K K' L L' : SSet.{w}} (f : K �
   rw [← HomologicalComplex.comp_f, tensorHom_comp_tensorHom, ← Functor.map_comp,
     ← Functor.map_comp, yonedaEquiv_symm_comp, yonedaEquiv_symm_comp]
 
-/-- The summand of a pair of simplices `(x, y)` of `K` and `L` in `C(K; R) ⊗ C(L; S)` is the image
-of the summand of the pair of nondegenerate top simplices of the models `Δ[p]` and `Δ[q]` under
-the maps classifying `x` and `y`. -/
+/-- The summand of a pair of simplices $`(x, y)` of {lean}`K` and {lean}`L` in
+$`C(K; R) \otimes C(L; S)` is the image of the summand of the pair of nondegenerate top simplices of
+the models $`\Delta[p]` and $`\Delta[q]` under the maps classifying {lean}`x` and {lean}`y`. -/
 private lemma tensorHom_ιTensorObj_eq_model {K L : SSet.{w}} {p q n : ℕ} (x : K _⦋p⦌)
     (y : L _⦋q⦌) (h : p + q = n) :
     (K.ιChainComplex (R := R) x ⊗ₘ L.ιChainComplex (R := S) y) ≫ ιTensorObj _ _ p q n h =
@@ -503,8 +521,9 @@ private lemma tensorHom_ιTensorObj_eq_model {K L : SSet.{w}} {p q n : ℕ} (x :
     ιChainComplex_id_chainComplexMap_f, ιChainComplex_id_chainComplexMap_f]
 
 /-- A natural family of maps out of the tensor products of simplicial chains is determined by its
-values on the models: on the summand of a pair of simplices `(x, y)` it is the image of its value
-on the pair of top simplices of `Δ[p]` and `Δ[q]` under the maps classifying `x` and `y`. -/
+values on the models: on the summand of a pair of simplices $`(x, y)` it is the image of its value
+on the pair of top simplices of $`\Delta[p]` and $`\Delta[q]` under the maps classifying {lean}`x`
+and {lean}`y`. -/
 private lemma tensorHom_ιTensorObj_comp_eq_model {n m : ℕ}
     (u : ∀ K L : SSet.{w}, (K.chainComplex R ⊗ L.chainComplex S).X n ⟶
       (K.chainComplex R' ⊗ L.chainComplex S').X m)
@@ -522,10 +541,11 @@ private lemma tensorHom_ιTensorObj_comp_eq_model {n m : ℕ}
 variable [∀ (X : C) (J : Type w), PreservesColimitsOfShape (Discrete J) (tensorLeft X)]
   [∀ (X : C) (J : Type w), PreservesColimitsOfShape (Discrete J) (tensorRight X)]
 
-/-- The natural extension of a family `c` of chains of `C(Δ[p]; R') ⊗ C(Δ[q]; S')` of degree
-`n + 1`, indexed by `p + q = n`: the map raising the degree of `C(K; R) ⊗ C(L; S)` by one which
-sends the summand of a pair of simplices `(x, y)` of bidegree `(p, q)` to the image of `c p q` under
-the maps classifying `x` and `y`. -/
+/-- The natural extension of a family {lean}`c` of chains of
+$`C(\Delta[p]; R') \otimes C(\Delta[q]; S')` of degree $`n + 1`, indexed by $`p + q = n`: the map
+raising the degree of $`C(K; R) \otimes C(L; S)` by one which sends the summand of a pair of
+simplices $`(x, y)` of bidegree $`(p, q)` to the image of $`c(p, q)` under the maps classifying $`x`
+and $`y`. -/
 private def tensorExtend {n : ℕ}
     (c : ∀ p q : ℕ, p + q = n →
       (R ⊗ S ⟶ ((Δ[p] : SSet.{w}).chainComplex R' ⊗ (Δ[q] : SSet.{w}).chainComplex S').X (n + 1)))
@@ -566,11 +586,11 @@ private lemma tensorExtend_zero {n : ℕ} (K L : SSet.{w}) :
 variable (θ : ∀ K L : SSet.{w},
   K.chainComplex R ⊗ L.chainComplex S ⟶ K.chainComplex R' ⊗ L.chainComplex S')
 
-/-- The values of the homotopy on the models, defined by induction on `n`.  In degree zero they
-vanish.  In degree `n + 1` and bidegree `(p, q)`, the value is the cone
-`SSet.stdSimplex.tensorConeChain` on the chain `θ (ι) - h (∂ ι)` of `C(Δ[p]; R') ⊗ C(Δ[q]; S')`,
-where `ι` is the summand of the pair of top simplices and `h` is the natural extension of the values
-in degree `n`. -/
+/-- The values of the homotopy on the models, defined by induction on {lean}`n`. In degree zero they
+vanish. In degree $`n + 1` and bidegree $`(p, q)`, the value is the cone
+{name}`SSet.stdSimplex.tensorConeChain` on the chain $`\theta (\iota) - h (\partial \iota)` of
+$`C(\Delta[p]; R') \otimes C(\Delta[q]; S')`, where $`\iota` is the summand of the pair of top
+simplices and $`h` is the natural extension of the values in degree {lean}`n`. -/
 private def tensorModelHom : (n : ℕ) → ∀ p q : ℕ, p + q = n →
     (R ⊗ S ⟶ ((Δ[p] : SSet.{w}).chainComplex R' ⊗ (Δ[q] : SSet.{w}).chainComplex S').X (n + 1))
   | 0 => fun _ _ _ ↦ 0
@@ -589,9 +609,9 @@ variable (hθ : ∀ ⦃K K' L L' : SSet.{w}⦄ (f : K ⟶ K') (g : L ⟶ L'),
     θ K L ≫ (chainComplexMap f R' ⊗ₘ chainComplexMap g S'))
 include hθ
 
-/-- The inductive step: if the extension `h` of the model values in degree `n` satisfies
-`∂ h ∂ = ∂ θ` in degree `n`, then the extension of the model values in degree `n + 1` satisfies
-`∂ h = θ - h ∂` in degree `n + 1`. -/
+/-- The inductive step: if the extension $`h` of the model values in degree {lean}`n` satisfies
+$`\partial h \partial = \partial \theta` in degree {lean}`n`, then the extension of the model values
+in degree $`n + 1` satisfies $`\partial h = \theta - h \partial` in degree $`n + 1`. -/
 private lemma tensorExtend_tensorModelHom_succ_d (n : ℕ)
     (hcyc : ∀ K L : SSet.{w}, (K.chainComplex R ⊗ L.chainComplex S).d (n + 1) n ≫
         tensorExtend (tensorModelHom θ n) K L ≫
@@ -638,7 +658,8 @@ private lemma tensorExtend_tensorModelHom_succ_d (n : ℕ)
 variable (h₀ : ∀ K L : SSet.{w}, (θ K L).f 0 = 0)
 include h₀
 
-/-- The extension `h` of the model values satisfies `∂ h = θ - h ∂` in every positive degree. -/
+/-- The extension $`h` of the model values satisfies $`\partial h = \theta - h \partial` in every
+positive degree. -/
 private lemma tensorExtend_tensorModelHom_succ_d' (n : ℕ) (K L : SSet.{w}) :
     tensorExtend (tensorModelHom θ (n + 1)) K L ≫
         (K.chainComplex R' ⊗ L.chainComplex S').d (n + 2) (n + 1) =
@@ -671,10 +692,10 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [HasCoproducts.{w} C] [Mo
       ψ K L ≫ (chainComplexMap f R' ⊗ₘ chainComplexMap g S'))
   (h₀ : ∀ K L : SSet.{w}, (φ K L).f 0 = (ψ K L).f 0)
 
-/-- **Acyclic models for tensor products of simplicial chains.**  Two families `φ` and `ψ` of chain
-maps `C(K; R) ⊗ C(L; S) ⟶ C(K; R') ⊗ C(L; S')`, natural in both simplicial sets and equal in
-degree zero, are chain homotopic.  The homotopy is natural in `K` and `L`
-(`SSet.tensorChainComplexHomotopy_hom_naturality`). -/
+/-- *Acyclic models for tensor products of simplicial chains.* Two families {lean}`φ` and {lean}`ψ`
+of chain maps $`C(K; R) \otimes C(L; S) \longrightarrow C(K; R') \otimes C(L; S')`, natural in both
+simplicial sets and equal in degree zero, are chain homotopic. The homotopy is natural in {lean}`K`
+and {lean}`L` ({forward}`SSet.tensorChainComplexHomotopy_hom_naturality`). -/
 def tensorChainComplexHomotopy (K L : SSet.{w}) : Homotopy (φ K L) (ψ K L) where
   hom i j :=
     if h : i + 1 = j then
@@ -699,7 +720,7 @@ def tensorChainComplexHomotopy (K L : SSet.{w}) : Homotopy (φ K L) (ψ K L) whe
       rw [tensorExtend_tensorModelHom_succ_d' hθ h₀' n K L, HomologicalComplex.sub_f_apply]
       abel
 
-/-- The homotopy of `SSet.tensorChainComplexHomotopy` is natural in both simplicial sets. -/
+/-- The homotopy of {name}`SSet.tensorChainComplexHomotopy` is natural in both simplicial sets. -/
 @[reassoc]
 lemma tensorChainComplexHomotopy_hom_naturality {K K' L L' : SSet.{w}} (f : K ⟶ K')
     (g : L ⟶ L') (i j : ℕ) :
@@ -725,7 +746,7 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [HasCoproducts.{w} C] [Mo
   (K L : SSet.{w}) (R S : C)
 
 /-- In degree zero, the shuffle map followed by the Alexander–Whitney map is the identity: both
-maps send the summand of a pair of vertices `(x, y)` to the summand of the vertex `(x, y)` and
+maps send the summand of a pair of vertices $`(x, y)` to the summand of the vertex $`(x, y)` and
 back. -/
 @[reassoc (attr := simp)]
 lemma shuffle_alexanderWhitney_f_zero :
@@ -741,10 +762,12 @@ lemma shuffle_alexanderWhitney_f_zero :
   simp only [Fin.val_zero, Nat.sub_zero, TauCeti.SimplexCategory.subinterval_zero_eq_id, op_id,
     Functor.map_id_apply]
 
-/-- **The Eilenberg–Zilber homotopy** `AW ∘ shuffle ≃ id`: the shuffle map
-`C(K; R) ⊗ C(L; S) ⟶ C(K × L; R ⊗ S)` followed by the Alexander–Whitney map is chain homotopic to
-the identity of `C(K; R) ⊗ C(L; S)`.  The homotopy is the one given by acyclic models,
-`SSet.tensorChainComplexHomotopy`, and so is natural in `K` and `L`. -/
+/-- *The Eilenberg–Zilber homotopy*
+$`\operatorname{AW} \circ \operatorname{shuffle} \simeq \operatorname{id}`: the shuffle map
+$`C(K; R) \otimes C(L; S) \longrightarrow C(K \times L; R \otimes S)` followed by the
+Alexander–Whitney map is chain homotopic to the identity of $`C(K; R) \otimes C(L; S)`. The homotopy
+is the one given by acyclic models, {name}`SSet.tensorChainComplexHomotopy`, and so is natural in
+{lean}`K` and {lean}`L`. -/
 def shuffleAlexanderWhitneyHomotopy :
     Homotopy (shuffle K L R S ≫ alexanderWhitney K L R S) (𝟙 _) :=
   tensorChainComplexHomotopy (fun K L ↦ shuffle K L R S ≫ alexanderWhitney K L R S)
@@ -755,7 +778,7 @@ def shuffleAlexanderWhitneyHomotopy :
     (fun _ _ ↦ by simp) K L
 
 variable {K L} in
-/-- The homotopy `SSet.shuffleAlexanderWhitneyHomotopy` is natural in both simplicial sets. -/
+/-- The homotopy {name}`SSet.shuffleAlexanderWhitneyHomotopy` is natural in both simplicial sets. -/
 @[reassoc]
 lemma shuffleAlexanderWhitneyHomotopy_hom_naturality {K' L' : SSet.{w}} (f : K ⟶ K')
     (g : L ⟶ L') (i j : ℕ) :
@@ -765,9 +788,9 @@ lemma shuffleAlexanderWhitneyHomotopy_hom_naturality {K' L' : SSet.{w}} (f : K �
         (chainComplexMap f R ⊗ₘ chainComplexMap g S).f j :=
   tensorChainComplexHomotopy_hom_naturality _ _ _ _ _ f g i j
 
-/-- **The Eilenberg–Zilber theorem**: the Alexander–Whitney map
-`C(K × L; R ⊗ S) ⟶ C(K; R) ⊗ C(L; S)` is a chain homotopy equivalence, with homotopy inverse the
-shuffle map. -/
+/-- *The Eilenberg–Zilber theorem*: the Alexander–Whitney map
+$`C(K \times L; R \otimes S) \longrightarrow C(K; R) \otimes C(L; S)` is a chain homotopy
+equivalence, with homotopy inverse the shuffle map. -/
 def eilenbergZilberHomotopyEquiv :
     HomotopyEquiv ((K ⊗ L).chainComplex (R ⊗ S)) (K.chainComplex R ⊗ L.chainComplex S) where
   hom := alexanderWhitney K L R S

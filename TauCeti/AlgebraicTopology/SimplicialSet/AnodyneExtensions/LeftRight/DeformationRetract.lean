@@ -10,33 +10,38 @@ public import TauCeti.AlgebraicTopology.SimplicialSet.Subcomplex
 public import TauCeti.AlgebraicTopology.SimplicialSet.StdSimplex
 
 import TauCeti.CategoryTheory.Subfunctor.Image
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strong deformation retracts are left or right anodyne
 
-Let `j : U ⟶ V` be a monomorphism of simplicial sets with a retraction `r : V ⟶ U`. If there is a
-homotopy relative to `U` from `r ≫ j` to the identity of `V`, then `j` is left anodyne, and if
-there is one from the identity to `r ≫ j`, then `j` is right anodyne. The direction of the homotopy
-matters, since homotopies between maps of simplicial sets are not reversible.
+Let $`j : U \longrightarrow V` be a monomorphism of simplicial sets with a retraction
+$`r : V \longrightarrow U`. If there is a homotopy relative to $`U` from $`r \gg j` to the identity
+of $`V`, then $`j` is left anodyne, and if there is one from the identity to $`r \gg j`, then $`j`
+is right anodyne. The direction of the homotopy matters, since homotopies between maps of simplicial
+sets are not reversible.
 
 Two examples are used for limits and Kan extensions in quasicategories. The inclusion of the last
-vertex of `Δ[n]` is right anodyne. If `t : V ⟶ W` is a trivial fibration and the idempotent `r ≫ j`
-lies over `W`, then `j` is left anodyne; in particular every section of a trivial fibration is left
-anodyne.
+vertex of $`\Delta[n]` is right anodyne. If $`t : V \longrightarrow W` is a trivial fibration and
+the idempotent $`r \gg j` lies over $`W`, then $`j` is left anodyne; in particular every section of
+a trivial fibration is left anodyne.
 
 ## Main results
 
-* `SSet.leftAnodyneExtensions_of_homotopy`, `SSet.rightAnodyneExtensions_of_homotopy`: strong
-  deformation retracts are left or right anodyne.
-* `SSet.rightAnodyneExtensions_const_last`: the inclusion of the last vertex of `Δ[n]` is right
+* {forward}`SSet.leftAnodyneExtensions_of_homotopy`,
+  {forward}`SSet.rightAnodyneExtensions_of_homotopy`: strong deformation retracts are left or right
   anodyne.
-* `SSet.leftAnodyneExtensions_of_retraction_over`: a retract of the source of a trivial fibration,
-  over its target, is left anodyne.
+* {forward}`SSet.rightAnodyneExtensions_const_last`: the inclusion of the last vertex of
+  $`\Delta[n]` is right anodyne.
+* {forward}`SSet.leftAnodyneExtensions_of_retraction_over`: a retract of the source of a trivial
+  fibration, over its target, is left anodyne.
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, Proposition 2.1.2.11.
-* A. Joyal, *Quasi-categories and Kan complexes*, J. Pure Appl. Algebra 175 (2002).
+* J. Lurie, _Higher Topos Theory_, Proposition 2.1.2.11.
+* A. Joyal, _Quasi-categories and Kan complexes_, J. Pure Appl. Algebra 175 (2002).
 -/
 
 public section
@@ -49,8 +54,8 @@ namespace SSet
 
 variable {U V W : SSet.{u}} {j : U ⟶ V} {r : V ⟶ U}
 
-/-- A strong deformation retract `j : U ⟶ V`, with a homotopy relative to `U` from `r ≫ j` to the
-identity, is left anodyne. -/
+/-- A strong deformation retract $`j : U \longrightarrow V`, with a homotopy relative to {lean}`U`
+from $`r \gg j` to the identity, is left anodyne. -/
 theorem leftAnodyneExtensions_of_homotopy (hr : j ≫ r = 𝟙 U) (H : Homotopy (r ≫ j) (𝟙 V))
     (hH : j ▷ Δ[1] ≫ H.h = fst _ _ ≫ j) : leftAnodyneExtensions j := by
   have : Mono j := mono_of_mono_fac hr
@@ -64,8 +69,8 @@ theorem leftAnodyneExtensions_of_homotopy (hr : j ≫ r = 𝟙 U) (H : Homotopy 
             fac_left := by rw [← ι₁_comp_assoc, hL]; simp
             fac_right := by simp [hLp] }⟩⟩
 
-/-- A strong deformation retract `j : U ⟶ V`, with a homotopy relative to `U` from the identity to
-`r ≫ j`, is right anodyne. -/
+/-- A strong deformation retract $`j : U \longrightarrow V`, with a homotopy relative to {lean}`U`
+from the identity to $`r \gg j`, is right anodyne. -/
 theorem rightAnodyneExtensions_of_homotopy (hr : j ≫ r = 𝟙 U) (H : Homotopy (𝟙 V) (r ≫ j))
     (hH : j ▷ Δ[1] ≫ H.h = fst _ _ ≫ j) : rightAnodyneExtensions j := by
   have : Mono j := mono_of_mono_fac hr
@@ -79,7 +84,7 @@ theorem rightAnodyneExtensions_of_homotopy (hr : j ≫ r = 𝟙 U) (H : Homotopy
             fac_left := by rw [← ι₀_comp_assoc, hL]; simp
             fac_right := by simp [hLp] }⟩⟩
 
-/-- The inclusion of the last vertex of `Δ[n]` is right anodyne. -/
+/-- The inclusion of the last vertex of $`\Delta[n]` is right anodyne. -/
 theorem rightAnodyneExtensions_const_last (n : ℕ) :
     rightAnodyneExtensions
       (const (stdSimplex.obj₀Equiv.symm (Fin.last n)) : Δ[0] ⟶ (Δ[n] : SSet.{u})) := by
@@ -91,9 +96,10 @@ theorem rightAnodyneExtensions_const_last (n : ℕ) :
     ext : 1 <;> simp
   rw [Homotopy.mk'_h, h, stdSimplex.lift_const_last_contractionLast_h, comp_const]
 
-/-- Let `t : V ⟶ W` be a trivial fibration and `j : U ⟶ V` a map with a retraction `r`. If the
-idempotent `r ≫ j` of `V` lies over `W`, then `j` is left anodyne. In particular (`r = t`), every
-section of a trivial fibration is left anodyne. -/
+/-- Let $`t : V \longrightarrow W` be a trivial fibration and $`j : U \longrightarrow V` a map with
+a retraction {lean}`r`. If the idempotent $`r \gg j` of {lean}`V` lies over {lean}`W`, then
+{lean}`j` is left anodyne. In particular ($`r = t`), every section of a trivial fibration is left
+anodyne. -/
 theorem leftAnodyneExtensions_of_retraction_over {t : V ⟶ W} (ht : (monomorphisms SSet.{u}).rlp t)
     (hr : j ≫ r = 𝟙 U) (hrt : r ≫ j ≫ t = t) : leftAnodyneExtensions j := by
   have : Mono j := mono_of_mono_fac hr

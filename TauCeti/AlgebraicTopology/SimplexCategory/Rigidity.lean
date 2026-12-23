@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicTopology.SimplexCategory.Faithful
 public import Mathlib.Order.Preorder.Finite
 
+set_option doc.verso true
+
 /-!
 # Rigidity of simplex endofunctors
 

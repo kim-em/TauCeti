@@ -8,39 +8,45 @@ module
 public import Mathlib.AlgebraicTopology.Quasicategory.InnerFibration
 public import Mathlib.AlgebraicTopology.SimplicialSet.KanComplex
 public import TauCeti.AlgebraicTopology.SimplicialSet.Op
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting against horn inclusions
 
-A map of simplicial sets `Λ[n + 1, i] ⟶ X` out of a horn is the same as a compatible family of
-`n`-simplices of `X`, one for each face `j ≠ i` (`SSet.horn.IsCompatible`). Accordingly, a map
-`p : X ⟶ Y` has the right lifting property with respect to the horn inclusion
-`Λ[n + 1, i] ⟶ Δ[n + 1]` exactly when every compatible family of faces lying over the faces of
-an `(n + 1)`-simplex of `Y` extends to an `(n + 1)`-simplex of `X` over it
-(`SSet.hasLiftingProperty_horn_ι_iff`). This is the relative form of Mathlib's criterion
-`SSet.KanComplex.iff` for Kan complexes, which also gives the horn-extension criterion
-`SSet.kanComplex_of_hornFilling`. It reduces horn-lifting conditions to statements about
-simplices and their faces, which is how such conditions are transported along constructions
-that act on simplices, such as universe lifts.
+A map of simplicial sets $`\Lambda[n + 1, i] \longrightarrow X` out of a horn is the same as a
+compatible family of $`n`-simplices of $`X`, one for each face $`j \ne i`
+({name}`SSet.horn.IsCompatible`). Accordingly, a map $`p : X \longrightarrow Y` has the right
+lifting property with respect to the horn inclusion
+$`\Lambda[n + 1, i] \longrightarrow \Delta[n + 1]` exactly when every compatible family of faces
+lying over the faces of an $`(n + 1)`-simplex of $`Y` extends to an $`(n + 1)`-simplex of $`X` over
+it ({forward}`SSet.hasLiftingProperty_horn_ι_iff`). This is the relative form of Mathlib's criterion
+{name}`SSet.KanComplex.iff` for Kan complexes, which also gives the horn-extension criterion
+{forward}`SSet.kanComplex_of_hornFilling`. It reduces horn-lifting conditions to statements about
+simplices and their faces, which is how such conditions are transported along constructions that act
+on simplices, such as universe lifts.
 
-Kan fibrations and inner fibrations are the maps with the right lifting property with respect
-to all horn inclusions, respectively all inner horn inclusions
-(`SSet.modelCategoryQuillen.rlp_J_iff`, `SSet.mem_innerFibrations_iff`). Through the horn-reversal
-isomorphism `SSet.horn.opIso`, the opposite functor `SSet.opFunctor` exchanges lifting against
-`Λ[n, i]` and `Λ[n, i.rev]` (`SSet.hasLiftingProperty_horn_ι_opFunctor_map_iff`), and therefore
-preserves and reflects Kan fibrations, inner fibrations, Kan complexes and quasicategories.
+Kan fibrations and inner fibrations are the maps with the right lifting property with respect to all
+horn inclusions, respectively all inner horn inclusions
+({forward}`SSet.modelCategoryQuillen.rlp_J_iff`, {forward}`SSet.mem_innerFibrations_iff`). Through
+the horn-reversal isomorphism {name}`SSet.horn.opIso`, the opposite functor {name}`SSet.opFunctor`
+exchanges lifting against $`\Lambda[n, i]` and $`\Lambda[n, \operatorname{rev}(i)]`
+({forward}`SSet.hasLiftingProperty_horn_ι_opFunctor_map_iff`), and therefore preserves and reflects
+Kan fibrations, inner fibrations, Kan complexes and quasicategories.
 
-The map `SSet.horn.IsCompatible.desc` induced by a compatible family `f` sends a simplex of the
-face `j` to its image under `f j` (`SSet.horn.IsCompatible.desc_app_ι_app`), and when it extends
-to a simplex `σ`, the faces of `σ` are the members of `f`
-(`SSet.horn.IsCompatible.δ_yonedaEquiv_of_desc_eq`). A family of simplices whose faces other than
-the `0`th are constant at a vertex is compatible on the horn `Λ[n + 2, 0]`
-(`SSet.horn.IsCompatible.of_δ_succ`). An edge of a face of a horn is an edge of the horn
-(`SSet.horn.ι_app_edge`); in particular the initial edges of `Λ[2, 0]` and `Λ[3, 0]` are edges
-of their last faces (`SSet.horn.edge_two_zero_eq_ι_app`, `SSet.horn.edge_three_zero_eq_ι_app`).
-The two targets of the span `Λ[2, 0]` and the two sources of the cospan `Λ[2, 2]` include into
-these horns through `SSet.horn₂₀.ιTargets` and `SSet.horn₂₂.ιSources`, which horn reversal
-exchanges (`SSet.horn₂₂.ιSources_comp_opIso_inv`).
+The map {name}`SSet.horn.IsCompatible.desc` induced by a compatible family $`f` sends a simplex of
+the face $`j` to its image under $`f(j)` ({forward}`SSet.horn.IsCompatible.desc_app_ι_app`), and
+when it extends to a simplex $`\sigma`, the faces of $`\sigma` are the members of $`f`
+({forward}`SSet.horn.IsCompatible.δ_yonedaEquiv_of_desc_eq`). A family of simplices whose faces
+other than the $`0`th are constant at a vertex is compatible on the horn $`\Lambda[n + 2, 0]`
+({forward}`SSet.horn.IsCompatible.of_δ_succ`). An edge of a face of a horn is an edge of the horn
+({forward}`SSet.horn.ι_app_edge`); in particular the initial edges of $`\Lambda[2, 0]` and
+$`\Lambda[3, 0]` are edges of their last faces ({forward}`SSet.horn.edge_two_zero_eq_ι_app`,
+{forward}`SSet.horn.edge_three_zero_eq_ι_app`). The two targets of the span $`\Lambda[2, 0]` and the
+two sources of the cospan $`\Lambda[2, 2]` include into these horns through
+{forward}`SSet.horn₂₀.ιTargets` and {forward}`SSet.horn₂₂.ιSources`, which horn reversal exchanges
+({forward}`SSet.horn₂₂.ιSources_comp_opIso_inv`).
 -/
 
 public section
@@ -54,8 +60,9 @@ namespace SSet
 
 variable {X Y : SSet.{u}}
 
-/-- The edge from `a` to `b` of the face `j` of a horn `Λ[n + 1, i]` is the edge of the horn
-between the corresponding vertices `j.succAbove a` and `j.succAbove b`. -/
+/-- The edge from {lean}`a` to {lean}`b` of the face {lean}`j` of a horn $`\Lambda[n + 1, i]` is the
+edge of the horn between the corresponding vertices {lean}`j.succAbove a` and {lean}`j.succAbove b`.
+-/
 lemma horn.ι_app_edge {n : ℕ} (i j : Fin (n + 2)) (hj : j ≠ i) (a b : Fin (n + 1))
     (hab : a ≤ b) :
     (horn.ι.{u} i j hj).app _ (stdSimplex.edge n a b hab) =
@@ -68,7 +75,8 @@ lemma horn.ι_app_edge {n : ℕ} (i j : Fin (n + 2)) (hj : j ≠ i) (a b : Fin (
   refine stdSimplex.ext _ _ fun k ↦ ?_
   fin_cases k <;> rfl
 
-/-- The initial edge, from `0` to `1`, of the horn `Λ[2, 0]` is the edge of its face `2`. -/
+/-- The initial edge, from $`0` to $`1`, of the horn $`\Lambda[2, 0]` is the edge of its face $`2`.
+-/
 lemma horn.edge_two_zero_eq_ι_app :
     horn.edge.{u} 2 0 0 1 (Fin.zero_le _) (by simp) =
       (horn.ι 0 2 (by decide)).app _ (yonedaEquiv (𝟙 Δ[1])) := by
@@ -76,7 +84,8 @@ lemma horn.edge_two_zero_eq_ι_app :
   ext i
   fin_cases i <;> rfl
 
-/-- The initial edge, from `0` to `1`, of the horn `Λ[3, 0]` is the edge `δ 2` of its face `3`. -/
+/-- The initial edge, from $`0` to $`1`, of the horn $`\Lambda[3, 0]` is the edge $`\delta 2` of its
+face $`3`. -/
 lemma horn.edge_three_zero_eq_ι_app :
     horn.edge.{u} 3 0 0 1 (Fin.zero_le _) (by simp) =
       (horn.ι 0 3 (by decide)).app _ (yonedaEquiv (stdSimplex.δ 2)) := by
@@ -88,15 +97,16 @@ namespace horn.IsCompatible
 
 variable {n : ℕ} {i : Fin (n + 2)} {f : ∀ (j : Fin (n + 2)) (_ : j ≠ i), Δ[n] ⟶ X}
 
-/-- The map out of a horn induced by a compatible family `f` sends a simplex `x` of the face `j`
-to its image under `f j`. -/
+/-- The map out of a horn induced by a compatible family {lean}`f` sends a simplex {lean}`x` of the
+face {lean}`j` to its image under {lean}`f j`. -/
 lemma desc_app_ι_app (hf : horn.IsCompatible f) (j : Fin (n + 2)) (hj : j ≠ i)
     {d : SimplexCategoryᵒᵖ} (x : Δ[n].obj d) :
     hf.desc.app _ ((horn.ι i j hj).app _ x) = (f j hj).app _ x := by
   rw [← NatTrans.comp_app_apply, hf.ι_desc]
 
-/-- If the map out of a horn induced by a compatible family `f` extends along
-`Λ[n + 1, i] ⟶ Δ[n + 1]` to a simplex `σ`, then the faces of `σ` are the members of `f`. -/
+/-- If the map out of a horn induced by a compatible family {lean}`f` extends along
+$`\Lambda[n + 1, i] \longrightarrow \Delta[n + 1]` to a simplex {lean}`σ`, then the faces of
+{lean}`σ` are the members of {lean}`f`. -/
 lemma δ_yonedaEquiv_of_desc_eq (hf : horn.IsCompatible f) {σ : Δ[n + 1] ⟶ X}
     (hσ : hf.desc = Λ[n + 1, i].ι ≫ σ) (j : Fin (n + 2)) (hj : j ≠ i) :
     X.δ j (yonedaEquiv σ) = yonedaEquiv (f j hj) := by
@@ -104,8 +114,8 @@ lemma δ_yonedaEquiv_of_desc_eq (hf : horn.IsCompatible f) {σ : Δ[n + 1] ⟶ X
 
 end horn.IsCompatible
 
-/-- A family of `(n + 1)`-simplices indexed by the nonzero `j : Fin (n + 3)` whose faces other than
-the `0`th are constant is compatible on the horn `Λ[n + 2, 0]`. -/
+/-- A family of $`(n + 1)`-simplices indexed by the nonzero {lean}`j : Fin (n + 3)` whose faces
+other than the $`0`th are constant is compatible on the horn $`\Lambda[n + 2, 0]`. -/
 lemma horn.IsCompatible.of_δ_succ {n : ℕ} {x : X _⦋0⦌}
     {f : ∀ j : Fin (n + 3), j ≠ 0 → (Δ[n + 1] ⟶ X)}
     (hf : ∀ j hj (l : Fin (n + 1)), stdSimplex.δ l.succ ≫ f j hj = SSet.const x) :
@@ -121,10 +131,10 @@ lemma horn.IsCompatible.of_δ_succ {n : ℕ} {x : X _⦋0⦌}
     subst h
     exact hj (Fin.ext (by simpa [Fin.lt_def] using hjk))
 
-/-- A map `p` has the right lifting property with respect to the horn inclusion
-`Λ[n + 1, i] ⟶ Δ[n + 1]` exactly when every compatible family of faces in the source of `p`,
-lying over the faces of an `(n + 1)`-simplex `b` of the target, extends to an
-`(n + 1)`-simplex over `b`. -/
+/-- A map {lean}`p` has the right lifting property with respect to the horn inclusion
+$`\Lambda[n + 1, i] \longrightarrow \Delta[n + 1]` exactly when every compatible family of faces in
+the source of {lean}`p`, lying over the faces of an $`(n + 1)`-simplex $`b` of the target, extends
+to an $`(n + 1)`-simplex over $`b`. -/
 theorem hasLiftingProperty_horn_ι_iff (p : X ⟶ Y) {n : ℕ} (i : Fin (n + 2)) :
     HasLiftingProperty Λ[n + 1, i].ι p ↔
       ∀ (f : ∀ (j : Fin (n + 2)) (_ : j ≠ i), Δ[n] ⟶ X) (_ : horn.IsCompatible f)
@@ -162,8 +172,8 @@ theorem mem_innerFibrations_iff (p : X ⟶ Y) :
   rintro h _ _ _ ⟨i, h0, hn⟩
   exact h _ i h0 hn
 
-/-- A simplicial set in which every horn `Λ[n + 1, i] ⟶ Z` extends to `Δ[n + 1] ⟶ Z` is a Kan
-complex. -/
+/-- A simplicial set in which every horn $`\Lambda[n + 1, i] \longrightarrow Z` extends to
+$`\Delta[n + 1] \longrightarrow Z` is a Kan complex. -/
 theorem kanComplex_of_hornFilling (Z : SSet.{u})
     (h : ∀ ⦃n : ℕ⦄ ⦃i : Fin (n + 2)⦄ (σ₀ : (Λ[n + 1, i] : SSet.{u}) ⟶ Z),
       ∃ σ : Δ[n + 1] ⟶ Z, σ₀ = Λ[n + 1, i].ι ≫ σ) : KanComplex Z := by
@@ -172,18 +182,18 @@ theorem kanComplex_of_hornFilling (Z : SSet.{u})
   obtain ⟨σ, hσ⟩ := h hf.desc
   exact ⟨σ, fun j hj ↦ by rw [← horn.ι_ι_assoc i j hj, ← hσ, hf.ι_desc]⟩
 
-/-- A simplicial set is a Kan complex if and only if every horn `Λ[n + 1, i] ⟶ Z` extends to
-`Δ[n + 1] ⟶ Z`. -/
+/-- A simplicial set is a Kan complex if and only if every horn
+$`\Lambda[n + 1, i] \longrightarrow Z` extends to $`\Delta[n + 1] \longrightarrow Z`. -/
 theorem kanComplex_iff_hornFilling (Z : SSet.{u}) :
     KanComplex Z ↔ ∀ ⦃n : ℕ⦄ ⦃i : Fin (n + 2)⦄ (σ₀ : (Λ[n + 1, i] : SSet.{u}) ⟶ Z),
       ∃ σ : Δ[n + 1] ⟶ Z, σ₀ = Λ[n + 1, i].ι ≫ σ :=
   ⟨fun _ _ _ σ₀ ↦ KanComplex.hornFilling σ₀, kanComplex_of_hornFilling Z⟩
 
-/-- The monoidal unit `𝟙_ SSet` is terminal, hence a Kan complex. -/
+/-- The monoidal unit $`\mathbb{1}_{\mathrm{SSet}}` is terminal, hence a Kan complex. -/
 instance : KanComplex (MonoidalCategory.tensorUnit SSet.{u}) :=
   (isFibrant_iff_of_isTerminal (𝟙 _) CartesianMonoidalCategory.isTerminalTensorUnit).2 inferInstance
 
-/-- Every map out of a `1`-horn `Λ[1, i]` extends to a degenerate `1`-simplex. -/
+/-- Every map out of a $`1`-horn $`\Lambda[1, i]` extends to a degenerate $`1`-simplex. -/
 lemma horn.exists_extension_one (i : Fin 2) (σ₀ : (Λ[1, i] : SSet.{u}) ⟶ X) :
     ∃ σ : Δ[1] ⟶ X, σ₀ = Λ[1, i].ι ≫ σ := by
   have hi : i.rev ≠ i := by fin_cases i <;> decide
@@ -192,8 +202,8 @@ lemma horn.exists_extension_one (i : Fin 2) (σ₀ : (Λ[1, i] : SSet.{u}) ⟶ X
   subst hji
   simp [SSet.const, Subsingleton.elim (SimplexCategory.const ⦋0⦌ ⦋0⦌ 0) (𝟙 ⦋0⦌)]
 
-/-- The `1`-horn `Λ[1, i]` is the vertex `i` of `Δ[1]`: the inclusion `Δ[0] ⟶ Λ[1, i]` of its
-unique face is an isomorphism. -/
+/-- The $`1`-horn $`\Lambda[1, i]` is the vertex {lean}`i` of $`\Delta[1]`: the inclusion
+$`\Delta[0] \longrightarrow \Lambda[1, i]` of its unique face is an isomorphism. -/
 lemma horn.isIso_ι_one (i j : Fin 2) (hij : j ≠ i) : IsIso (horn.ι.{u} i j hij) :=
   ⟨stdSimplex.isTerminalObj₀.from _, stdSimplex.isTerminalObj₀.hom_ext _ _,
     horn.hom_ext' fun k hk ↦ by
@@ -211,7 +221,7 @@ lemma horn.δ_yonedaEquiv_eq_iff_one {i j : Fin 2} (hj : j ≠ i)
 
 namespace horn₂₀
 
-/-- The inclusion of the two targets `1` and `2` of the span `Λ[2, 0]`. -/
+/-- The inclusion of the two targets $`1` and $`2` of the span $`\Lambda[2, 0]`. -/
 noncomputable def ιTargets : (Δ[0] : SSet.{u}) ⨿ Δ[0] ⟶ (Λ[2, 0] : SSet.{u}) :=
   coprod.desc (stdSimplex.δ 0 ≫ ι₀₁) (stdSimplex.δ 0 ≫ ι₀₂)
 
@@ -227,7 +237,7 @@ end horn₂₀
 
 namespace horn₂₂
 
-/-- The inclusion of the two sources `0` and `1` of the cospan `Λ[2, 2]`. -/
+/-- The inclusion of the two sources $`0` and $`1` of the cospan $`\Lambda[2, 2]`. -/
 noncomputable def ιSources : (Δ[0] : SSet.{u}) ⨿ Δ[0] ⟶ (Λ[2, 2] : SSet.{u}) :=
   coprod.desc (stdSimplex.δ 1 ≫ ι₀₂) (stdSimplex.δ 1 ≫ ι₁₂)
 
@@ -239,9 +249,9 @@ lemma inl_ιSources : coprod.inl ≫ ιSources.{u} = stdSimplex.δ 1 ≫ ι₀�
 lemma inr_ιSources : coprod.inr ≫ ιSources.{u} = stdSimplex.δ 1 ≫ ι₁₂ :=
   coprod.inr_desc _ _
 
-/-- Reversal exchanges the vertices `0` and `2` and fixes the vertex `1`, so through
-`SSet.horn.opIso` it carries the two sources of the cospan `Λ[2, 2]` to the two targets of the
-span `Λ[2, 0]`, in swapped order. -/
+/-- Reversal exchanges the vertices $`0` and $`2` and fixes the vertex $`1`, so through
+{name}`SSet.horn.opIso` it carries the two sources of the cospan $`\Lambda[2, 2]` to the two targets
+of the span $`\Lambda[2, 0]`, in swapped order. -/
 lemma ιSources_comp_opIso_inv :
     ιSources.{u} ≫ (horn.opIso 2 0).inv =
       ((coprod.braiding (Δ[0] : SSet.{u}) Δ[0]).hom ≫
@@ -266,8 +276,8 @@ lemma ιSources_comp_opIso_inv :
 
 end horn₂₂
 
-/-- A quasicategory in which all outer horns `Λ[n + 2, 0]` and `Λ[n + 2, Fin.last (n + 2)]` extend
-to `Δ[n + 2]` is a Kan complex. -/
+/-- A quasicategory in which all outer horns $`\Lambda[n + 2, 0]` and
+{forward_lean}`Λ[n + 2, Fin.last (n + 2)]` extend to $`\Delta[n + 2]` is a Kan complex. -/
 theorem kanComplex_of_outerHornFilling (Z : SSet.{u}) [Quasicategory Z]
     (h₀ : ∀ ⦃n : ℕ⦄ (σ₀ : (Λ[n + 2, 0] : SSet.{u}) ⟶ Z),
       ∃ σ : Δ[n + 2] ⟶ Z, σ₀ = Λ[n + 2, 0].ι ≫ σ)
@@ -286,9 +296,10 @@ theorem kanComplex_of_outerHornFilling (Z : SSet.{u}) [Quasicategory Z]
       · exact Quasicategory.hornFilling (Fin.pos_iff_ne_zero.2 hi₀)
           (lt_of_le_of_ne (Fin.le_last i) hiₙ) σ₀
 
-/-- The opposite of a map `p` has the right lifting property with respect to `Λ[n, i] ⟶ Δ[n]`
-exactly when `p` has the right lifting property with respect to the reversed horn inclusion
-`Λ[n, i.rev] ⟶ Δ[n]`. -/
+/-- The opposite of a map {lean}`p` has the right lifting property with respect to
+$`\Lambda[n, i] \longrightarrow \Delta[n]` exactly when {lean}`p` has the right lifting property
+with respect to the reversed horn inclusion
+$`\Lambda[n, \operatorname{rev}(i)] \longrightarrow \Delta[n]`. -/
 theorem hasLiftingProperty_horn_ι_opFunctor_map_iff (p : X ⟶ Y) {n : ℕ} (i : Fin (n + 1)) :
     HasLiftingProperty Λ[n, i].ι (opFunctor.map p) ↔
       HasLiftingProperty Λ[n, i.rev].ι p :=

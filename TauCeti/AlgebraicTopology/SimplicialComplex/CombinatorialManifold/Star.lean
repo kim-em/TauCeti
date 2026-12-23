@@ -9,21 +9,24 @@ public import TauCeti.AlgebraicTopology.SimplicialComplex.CombinatorialManifold.
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Join.Combinatorial
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Join.Star
 
+set_option doc.verso true
+
 /-!
 # Vertex stars in combinatorial manifolds
 
-The closed star of a vertex in a combinatorial `n`-manifold, with its vertices tagged according
-to whether they are the apex, is a combinatorial `n`-ball. In positive dimension the star is
+The closed star of a vertex in a combinatorial $`n`-manifold, with its vertices tagged according
+to whether they are the apex, is a combinatorial $`n`-ball. In positive dimension the star is
 the join of the apex with its sphere-or-ball link. In dimension zero the closed star is just
 the vertex itself.
 
-This gives a standard ball model up to stellar moves for the finite local neighbourhoods used
-to construct manifold charts. The tagging agrees with `map_closedStar_eq_join` and is an
-injective relabeling, so distinct vertices remain distinct.
+This gives a standard ball model up to stellar moves for the finite local neighbourhoods used to
+construct manifold charts. The tagging agrees with
+{name (full := PreAbstractSimplicialComplex.map_closedStar_eq_join)}`map_closedStar_eq_join` and is
+an injective relabeling, so distinct vertices remain distinct.
 
 ## References
 
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Springer (1972),
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Springer (1972),
   Chapters 2 and 3 (joins, links, and combinatorial manifolds).
 -/
 

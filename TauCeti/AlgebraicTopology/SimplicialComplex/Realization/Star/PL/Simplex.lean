@@ -11,23 +11,26 @@ public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Star.PL.Co
 public import TauCeti.Topology.PL.FiniteInf
 import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Finite
 import TauCeti.Geometry.Convex.ConvexSpace.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Piecewise-linear simplex models of vertex stars with spherical or ball links
 
-If the link of a vertex `v` is a combinatorial `n`-sphere, then the closed star of `v` is
-PL-homeomorphic to the standard `(n + 1)`-simplex, the realization of the full complex on
-`Fin (n + 2)`, with `v` going to the barycentre. The identification is pseudo-radial projection
-from the barycentre: the link is identified with the boundary of the simplex by its standard PL
-model, and each segment from a link point to `v` goes to the segment from its image to the
-barycentre. In coordinates, the apex coordinate at `v` is `n + 2` times the least barycentric
-coordinate of the image, so the open star of `v` goes onto the open simplex.
+If the link of a vertex $`v` is a combinatorial $`n`-sphere, then the closed star of $`v` is
+PL-homeomorphic to the standard $`(n + 1)`-simplex, the realization of the full complex on
+{forward_lean}`Fin (n + 2)`, with $`v` going to the barycentre. The identification is pseudo-radial
+projection from the barycentre: the link is identified with the boundary of the simplex by its
+standard PL model, and each segment from a link point to $`v` goes to the segment from its image to
+the barycentre. In coordinates, the apex coordinate at $`v` is $`n + 2` times the least barycentric
+coordinate of the image, so the open star of $`v` goes onto the open simplex.
 
-If instead the link of `v` is a combinatorial `n`-ball, then the closed star of `v` is
-PL-homeomorphic to the same simplex with `v` going to its last vertex: the link is identified with
-the opposite facet by its standard PL model, and each segment from a link point to `v` goes to the
-segment from its image to that vertex. The apex coordinate at `v` is the last barycentric
-coordinate of the image, so the open star of `v` goes onto the complement of the facet.
+If instead the link of $`v` is a combinatorial $`n`-ball, then the closed star of $`v` is
+PL-homeomorphic to the same simplex with $`v` going to its last vertex: the link is identified with
+the opposite facet by its standard PL model, and each segment from a link point to $`v` goes to the
+segment from its image to that vertex. The apex coordinate at $`v` is the last barycentric
+coordinate of the image, so the open star of $`v` goes onto the complement of the facet.
 
 In both cases the homeomorphism and its inverse have piecewise-linear ambient coordinate formulas.
 These are the local models at interior and at boundary vertices for piecewise-linear charts on
@@ -38,16 +41,16 @@ makes the closed star compact.
 
 ## Main results
 
-* `PreAbstractSimplicialComplex.IsCombinatorialSphere.exists_homeomorph_closedStarRealization_top`:
+* {forward}`PreAbstractSimplicialComplex.IsCombinatorialSphere.exists_homeomorph_closedStarRealization_top`:
   a closed vertex star with a combinatorial-sphere link is PL-homeomorphic to a standard simplex,
   with its vertex at the barycentre.
-* `PreAbstractSimplicialComplex.IsCombinatorialBall.exists_homeomorph_closedStarRealization_top`:
-  a closed vertex star with a combinatorial-ball link is PL-homeomorphic to a standard simplex,
-  with its vertex at a vertex of the simplex and its link on the opposite facet.
+* {forward}`PreAbstractSimplicialComplex.IsCombinatorialBall.exists_homeomorph_closedStarRealization_top`:
+  a closed vertex star with a combinatorial-ball link is PL-homeomorphic to a standard simplex, with
+  its vertex at a vertex of the simplex and its link on the opposite facet.
 
 ## References
 
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Springer (1972),
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Springer (1972),
   Chapter 1, “Joins and Cones”, Chapter 2, “Pseudo-Radial Projection”, pp. 20–21, and Chapter 3
   (vertex stars of combinatorial manifolds).
 -/
@@ -62,9 +65,9 @@ namespace PreAbstractSimplicialComplex
 
 variable {ι : Type*} [DecidableEq ι] {K : AbstractSimplicialComplex ι} {v : ι} {n : ℕ}
 
-/-- A PL model of the link of `v`, given on the weak polyhedron of the combinatorial link, read on
-the geometric link: the formulas restrict to the geometric link, the inverse formula still undoes
-the forward one there, and the image of the geometric link is the coordinate image of the
+/-- A PL model of the link of {lean}`v`, given on the weak polyhedron of the combinatorial link,
+read on the geometric link: the formulas restrict to the geometric link, the inverse formula still
+undoes the forward one there, and the image of the geometric link is the coordinate image of the
 model. -/
 private theorem isPLOn_geometricLink_of_homeomorph {κ : Type*} {L : AbstractSimplicialComplex κ}
     (e : {x : Realization K // x.val.support ∈ link K.toPreAbstractSimplicialComplex {v}} ≃ₜ
@@ -101,10 +104,11 @@ private theorem isPLOn_geometricLink_of_homeomorph {κ : Type*} {L : AbstractSim
   refine ⟨hL ▸ hf, hT ▸ hg, fun y => ?_, hT⟩
   rw [hfe (toLink y), hge, e.symm_apply_apply]
 
-/-- Pseudo-radial projection of the closed star of `v` onto a join of the image of the link with a
-point `b`, when that join fills the standard `(n + 1)`-simplex, read as a homeomorphism onto the
-realization of the full complex on `Fin (n + 2)`. The vertex goes to `b`, the height formula `h`
-recovers the coordinate at `v`, and the piecewise-linear coordinate formulas carry over. -/
+/-- Pseudo-radial projection of the closed star of {lean}`v` onto a join of the image of the link
+with a point {lean}`b`, when that join fills the standard $`(n + 1)`-simplex, read as a
+homeomorphism onto the realization of the full complex on {lean}`Fin (n + 2)`. The vertex goes to
+{lean}`b`, the height formula {lean}`h` recovers the coordinate at {lean}`v`, and the
+piecewise-linear coordinate formulas carry over. -/
 private theorem exists_homeomorph_top_of_convexJoin {F : (ι → ℝ) → (Fin (n + 2) → ℝ)}
     {G : (Fin (n + 2) → ℝ) → (ι → ℝ)} {h : (Fin (n + 2) → ℝ) → ℝ} {b : Fin (n + 2) → ℝ}
     (hK : IsCompact (closedStarRealization K {v}))
@@ -141,12 +145,12 @@ private theorem exists_homeomorph_top_of_convexJoin {F : (ι → ℝ) → (Fin (
   refine ⟨ψ, by rw [hψ, hapex], fun x => by rw [hψ]; exact hheight x, F', G', hF',
     by rw [← hS]; exact hG', fun x => by rw [hψ]; exact hFφ x, fun x => by rw [hψ]; exact hGφ x⟩
 
-/-- **Simplex model of a closed vertex star with a spherical link.** If the link of `v` is a
-combinatorial `n`-sphere, the closed star of `v` is homeomorphic to the standard `(n + 1)`-simplex,
-the realization of the full complex on `Fin (n + 2)`, with piecewise-linear ambient coordinate
-formulas in both directions. The vertex goes to the barycentre, and its coordinate at a point of
-the closed star is `n + 2` times the least coordinate of the image, so the open star goes onto the
-open simplex. -/
+/-- *Simplex model of a closed vertex star with a spherical link.* If the link of {lean}`v` is a
+combinatorial {lean}`n`-sphere, the closed star of {lean}`v` is homeomorphic to the standard
+$`(n + 1)`-simplex, the realization of the full complex on {lean}`Fin (n + 2)`, with
+piecewise-linear ambient coordinate formulas in both directions. The vertex goes to the barycentre,
+and its coordinate at a point of the closed star is $`n + 2` times the least coordinate of the
+image, so the open star goes onto the open simplex. -/
 theorem IsCombinatorialSphere.exists_homeomorph_closedStarRealization_top
     (h : IsCombinatorialSphere (link K.toPreAbstractSimplicialComplex {v}) n) :
     ∃ φ : closedStarRealization K {v} ≃ₜ
@@ -196,12 +200,13 @@ theorem IsCombinatorialSphere.exists_homeomorph_closedStarRealization_top
   · rw [← hc]
     exact hheight x
 
-/-- **Simplex model of a closed vertex star with a ball link.** If the link of `v` is a
-combinatorial `n`-ball, the closed star of `v` is homeomorphic to the standard `(n + 1)`-simplex,
-the realization of the full complex on `Fin (n + 2)`, with piecewise-linear ambient coordinate
-formulas in both directions. The vertex goes to the last vertex of the simplex, the link onto the
-opposite facet, and the coordinate of a point of the closed star at `v` is the last coordinate of
-its image, so the open star goes onto the complement of that facet. -/
+/-- *Simplex model of a closed vertex star with a ball link.* If the link of {lean}`v` is a
+combinatorial {lean}`n`-ball, the closed star of {lean}`v` is homeomorphic to the standard
+$`(n + 1)`-simplex, the realization of the full complex on {lean}`Fin (n + 2)`, with
+piecewise-linear ambient coordinate formulas in both directions. The vertex goes to the last vertex
+of the simplex, the link onto the opposite facet, and the coordinate of a point of the closed star
+at {lean}`v` is the last coordinate of its image, so the open star goes onto the complement of that
+facet. -/
 theorem IsCombinatorialBall.exists_homeomorph_closedStarRealization_top
     (h : IsCombinatorialBall (link K.toPreAbstractSimplicialComplex {v}) n) :
     ∃ φ : closedStarRealization K {v} ≃ₜ

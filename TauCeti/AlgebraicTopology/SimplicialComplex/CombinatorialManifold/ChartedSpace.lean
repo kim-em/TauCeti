@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Star.Bound
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Star.Combinatorial
 public import TauCeti.Geometry.Manifold.Boundary.Collar.Local
 
+set_option doc.verso true
+
 /-!
 # Charted spaces from combinatorial manifolds
 
@@ -25,7 +27,7 @@ charts is a separate result.
 
 ## References
 
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Springer (1972),
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Springer (1972),
   Chapters 2--3.
 -/
 
@@ -89,8 +91,8 @@ the link condition. -/
     (Classical.choose_spec (h.exists_openPartialHomeomorph_mem_source x)).choose_spec.2.2
   chart_mem_atlas _ := mem_range_self _
 
-/-- The preferred chart at `x` of `IsCombinatorialManifold.realizationChartedSpace` has the open
-star of a vertex as its source. -/
+/-- The preferred chart at {lean}`x` of {name}`IsCombinatorialManifold.realizationChartedSpace` has
+the open star of a vertex as its source. -/
 theorem IsCombinatorialManifold.exists_chartAt_source_eq_openStar
     (h : IsCombinatorialManifold K.toPreAbstractSimplicialComplex (n + 1))
     (x : Realization K) :
@@ -101,7 +103,7 @@ theorem IsCombinatorialManifold.exists_chartAt_source_eq_openStar
     Classical.choose_spec (h.exists_openPartialHomeomorph_mem_source x)
   exact ⟨v, hv, hc⟩
 
-/-- Every chart in the atlas of `IsCombinatorialManifold.realizationChartedSpace` has the open
+/-- Every chart in the atlas of {name}`IsCombinatorialManifold.realizationChartedSpace` has the open
 star of a vertex as its source. -/
 theorem IsCombinatorialManifold.exists_source_eq_openStar_of_mem_atlas
     (h : IsCombinatorialManifold K.toPreAbstractSimplicialComplex (n + 1))

@@ -8,79 +8,92 @@ module
 public import TauCeti.AlgebraicTopology.SimplicialComplex.CarrierHomotopy
 public import TauCeti.AlgebraicTopology.SimplicialComplex.InducedChainMap
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Subdivision.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The subdivision chain map and the last-vertex map
 
-Let `K` and `L` be simplicial complexes with linearly ordered vertices, and let `b` assign to each
-face `τ` of `K` a vertex `b τ` of `L`, its *barycenter*. The **subdivision operator**
-`TauCeti.OrderedSimplicialChain.subdivision` sends a vertex `[v]` of `K` to the vertex `[b {v}]` of
-`L`, and an `(n + 1)`-cell `σ` to the cone with vertex `b σ` on the subdivision of its boundary,
+Let $`K` and $`L` be simplicial complexes with linearly ordered vertices, and let $`b` assign to
+each face $`\tau` of $`K` a vertex $`b \tau` of $`L`, its _barycenter_. The *subdivision operator*
+{forward}`TauCeti.OrderedSimplicialChain.subdivision` sends a vertex $`[v]` of $`K` to the vertex
+$`[b(\{v\})]` of $`L`, and an $`(n + 1)`-cell $`\sigma` to the cone with vertex $`b \sigma` on the
+subdivision of its boundary,
 
-`Sd [v] = [b {v}]`,  `Sd σ = (-1) ^ (n + 1) (Sd ∂σ) * b σ`,
+$`\operatorname{Sd}[v] = [b(\{v\})]`,
+$`\operatorname{Sd}\sigma = (-1)^{n + 1} (\operatorname{Sd}\partial\sigma) \cdot b(\sigma)`,
 
-where `z * w` is the cone operator `TauCeti.OrderedSimplicialChain.cone`, which adjoins `w` as a
-last vertex. For the barycentric subdivision of `K` with its vertices ordered by a linear extension
-of inclusion, this is the classical subdivision operator. In general `Sd` makes sense as soon as
-barycenters of larger faces are larger, and a barycenter can be adjoined to every face of `L`
-spanned by barycenters of proper subfaces. Under these two conditions `Sd` is a chain map
-(`TauCeti.OrderedSimplicialChain.boundary_comp_subdivision`), packaged as a morphism of ordered
-chain complexes `TauCeti.subdivisionChainMap`. Every simplex in the subdivision of a cell `σ` is
-spanned by barycenters of faces of `σ`
-(`TauCeti.OrderedSimplicialChain.exists_le_eq_of_mem_support_subdivision`), indeed by the
-barycenters of a full flag of faces ending at `σ`
-(`TauCeti.OrderedSimplicialChain.exists_strictMono_of_mem_support_subdivision`). If the barycenters
-are distinct, a cell of `Sd z` gets its coefficient from the single cell of `z` whose barycenter is
-its last vertex (`TauCeti.OrderedSimplicialChain.subdivision_apply_eq_mul`).
+where $`z \cdot w` is the cone operator {name}`TauCeti.OrderedSimplicialChain.cone`, which adjoins
+$`w` as a last vertex. For the barycentric subdivision of $`K` with its vertices ordered by a linear
+extension of inclusion, this is the classical subdivision operator. In general $`\operatorname{Sd}`
+makes sense as soon as barycenters of larger faces are larger, and a barycenter can be adjoined to
+every face of $`L` spanned by barycenters of proper subfaces. Under these two conditions
+$`\operatorname{Sd}` is a chain map
+({forward}`TauCeti.OrderedSimplicialChain.boundary_comp_subdivision`), packaged as a morphism of
+ordered chain complexes {forward}`TauCeti.subdivisionChainMap`. Every simplex in the subdivision of
+a cell $`\sigma` is spanned by barycenters of faces of $`\sigma`
+({forward}`TauCeti.OrderedSimplicialChain.exists_le_eq_of_mem_support_subdivision`), indeed by the
+barycenters of a full flag of faces ending at $`\sigma`
+({forward}`TauCeti.OrderedSimplicialChain.exists_strictMono_of_mem_support_subdivision`). If the
+barycenters are distinct, a cell of $`\operatorname{Sd}(z)` gets its coefficient from the single
+cell of $`z` whose barycenter is its last vertex
+({forward}`TauCeti.OrderedSimplicialChain.subdivision_apply_eq_mul`).
 
-A simplicial map `λ : L → K` sending each barycenter `b τ` to a vertex of `τ` is a chain inverse of
-`Sd` on one side: `λ_# ∘ Sd = 1` (`TauCeti.OrderedSimplicialChain.map_comp_subdivision`). The
-proof needs no sign bookkeeping. The chain `λ_# (Sd σ)` is supported on cells spanned by vertices
-of `σ`, so it is a multiple `k σ`; since `λ_# ∘ Sd` is a chain map, `k ∂σ = ∂σ` by induction, and
-the coefficient of the face opposite the first vertex gives `k = 1`.
+A simplicial map $`\lambda : L \to K` sending each barycenter $`b \tau` to a vertex of $`\tau` is a
+chain inverse of $`\operatorname{Sd}` on one side: $`\lambda_\# \circ \operatorname{Sd} = 1`
+({forward}`TauCeti.OrderedSimplicialChain.map_comp_subdivision`). The proof needs no sign
+bookkeeping. The chain $`\lambda_\#(\operatorname{Sd}(\sigma))` is supported on cells spanned by
+vertices of $`\sigma`, so it is a multiple $`k \sigma`; since $`\lambda_\# \circ \operatorname{Sd}`
+is a chain map, $`k \partial\sigma = \partial\sigma` by induction, and the coefficient of the face
+opposite the first vertex gives $`k = 1`.
 
-For the barycentric subdivision (`AbstractSimplicialComplex.orderedBarycentricSubdivision`, in
-`Subdivision.Basic`), whose vertices are the faces of `K`, the barycenter of a face is the face
-itself (`AbstractSimplicialComplex.subdivisionBarycenter`), and the *last-vertex map* sending a face
-to its largest vertex (`AbstractSimplicialComplex.lastVertexMap`) is simplicial and satisfies the
-hypothesis, so `λ_# ∘ Sd = 1` on ordered chains
-(`TauCeti.OrderedSimplicialChain.map_lastVertexMap_comp_subdivision`). For the edge `[v₀, v₁]` the
-subdivision is `[{v₀}, {v₀, v₁}] - [{v₁}, {v₀, v₁}]`, and the last-vertex map sends the first
-simplex to the edge and collapses the second.
+For the barycentric subdivision ({name}`AbstractSimplicialComplex.orderedBarycentricSubdivision`, in
+{module}`TauCeti.AlgebraicTopology.SimplicialComplex.Subdivision.Basic`), whose vertices are the
+faces of $`K`, the barycenter of a face is the face itself
+({name}`AbstractSimplicialComplex.subdivisionBarycenter`), and the _last-vertex map_ sending a face
+to its largest vertex ({name}`AbstractSimplicialComplex.lastVertexMap`) is simplicial and satisfies
+the hypothesis, so $`\lambda_\# \circ \operatorname{Sd} = 1` on ordered chains
+({forward}`TauCeti.OrderedSimplicialChain.map_lastVertexMap_comp_subdivision`). For the edge
+$`[v_0, v_1]` the subdivision is $`[\{v_0\}, \{v_0, v_1\}] - [\{v_1\}, \{v_0, v_1\}]`, and the
+last-vertex map sends the first simplex to the edge and collapses the second.
 
-The other composite `Sd ∘ λ_#` is chain homotopic to the identity, so that `Sd` is a chain homotopy
-equivalence with homotopy inverse `λ_#` (`TauCeti.subdivisionHomotopyEquiv`). This is the acyclic
-carrier theorem `TauCeti.orderedSimplicialChainComplexHomotopyOfCarrier`: a face `τ` of the
-subdivision, a chain of faces of `K`, is carried together with `Sd (λ_# τ)` by the subdivision of
-the largest face of `K` in `τ`, which is a cone with that face, the largest vertex of `τ`, as cone
-vertex.
+The other composite $`\operatorname{Sd} \circ \lambda_\#` is chain homotopic to the identity, so
+that $`\operatorname{Sd}` is a chain homotopy equivalence with homotopy inverse $`\lambda_\#`
+({forward}`TauCeti.subdivisionHomotopyEquiv`). This is the acyclic carrier theorem
+{name}`TauCeti.orderedSimplicialChainComplexHomotopyOfCarrier`: a face $`\tau` of the subdivision, a
+chain of faces of $`K`, is carried together with $`\operatorname{Sd}(\lambda_\#(\tau))` by the
+subdivision of the largest face of $`K` in $`\tau`, which is a cone with that face, the largest
+vertex of $`\tau`, as cone vertex.
 
 ## Main definitions
 
-* `TauCeti.OrderedSimplicialChain.subdivision`: the subdivision operator on ordered chains.
-* `TauCeti.subdivisionChainMap`: the subdivision chain map of ordered chain complexes.
-* `TauCeti.subdivisionHomotopyEquiv`: the barycentric subdivision chain map, as a chain homotopy
-  equivalence with homotopy inverse the last-vertex map.
+* {forward}`TauCeti.OrderedSimplicialChain.subdivision`: the subdivision operator on ordered chains.
+* {forward}`TauCeti.subdivisionChainMap`: the subdivision chain map of ordered chain complexes.
+* {forward}`TauCeti.subdivisionHomotopyEquiv`: the barycentric subdivision chain map, as a chain
+  homotopy equivalence with homotopy inverse the last-vertex map.
 
 ## Main results
 
-* `TauCeti.OrderedSimplicialChain.boundary_comp_subdivision`: `∂ ∘ Sd = Sd ∘ ∂`.
-* `TauCeti.OrderedSimplicialChain.exists_strictMono_of_mem_support_subdivision`: the cells of the
-  subdivision of a cell are spanned by the barycenters of full flags of its faces.
-* `TauCeti.OrderedSimplicialChain.subdivision_apply_eq_mul`: a cell of the
+* {forward}`TauCeti.OrderedSimplicialChain.boundary_comp_subdivision`:
+  $`\partial \circ \operatorname{Sd} = \operatorname{Sd} \circ \partial`.
+* {forward}`TauCeti.OrderedSimplicialChain.exists_strictMono_of_mem_support_subdivision`: the cells
+  of the subdivision of a cell are spanned by the barycenters of full flags of its faces.
+* {forward}`TauCeti.OrderedSimplicialChain.subdivision_apply_eq_mul`: a cell of the
   subdivision of a chain gets its coefficient from a single cell of the chain.
-* `TauCeti.OrderedSimplicialChain.map_comp_subdivision`: `λ_# ∘ Sd = 1` for every simplicial map
-  sending each barycenter to a vertex of its face.
-* `TauCeti.OrderedSimplicialChain.map_lastVertexMap_comp_subdivision`: the same for the last-vertex
-  map of the barycentric subdivision.
-* `TauCeti.subdivisionHomotopyEquiv_hom_comp_inv`: the same on chain complexes, for the subdivision
-  chain map and its homotopy inverse.
+* {forward}`TauCeti.OrderedSimplicialChain.map_comp_subdivision`:
+  $`\lambda_\# \circ \operatorname{Sd} = 1` for every simplicial map sending each barycenter to a
+  vertex of its face.
+* {forward}`TauCeti.OrderedSimplicialChain.map_lastVertexMap_comp_subdivision`: the same for the
+  last-vertex map of the barycentric subdivision.
+* {forward}`TauCeti.subdivisionHomotopyEquiv_hom_comp_inv`: the same on chain complexes, for the
+  subdivision chain map and its homotopy inverse.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 2.1 (the subdivision operator) and Section 2.C
+* A. Hatcher, _Algebraic Topology_, Section 2.1 (the subdivision operator) and Section 2.C
   (simplicial approximation and the Lefschetz fixed-point theorem).
-* J. R. Munkres, *Elements of Algebraic Topology*, §17 (the subdivision operator and its
+* J. R. Munkres, _Elements of Algebraic Topology_, §17 (the subdivision operator and its
   simplicial approximation).
 -/
 
@@ -106,10 +119,10 @@ section Subdivision
 
 variable (R : Type*) [Ring R] (b : TauCeti.SetLike.Face K → ι)
 
-/-- The **subdivision operator** on ordered chains, for a choice `b τ` of a barycenter for every
-face `τ` of `K`. A vertex `[v]` goes to the vertex `[b {v}]`, and an `(n + 1)`-cell `σ` goes to
-`(-1) ^ (n + 1)` times the cone with vertex `b σ` on the subdivision of its boundary. Under the
-hypotheses of `boundary_comp_subdivision` this is a chain map. -/
+/-- The *subdivision operator* on ordered chains, for a choice $`b \tau` of a barycenter for every
+face $`\tau` of {lean}`K`. A vertex $`[v]` goes to the vertex $`[b(\{v\})]`, and an $`(n + 1)`-cell
+$`\sigma` goes to $`(-1)^{n + 1}` times the cone with vertex $`b \sigma` on the subdivision of its
+boundary. Under the hypotheses of {forward}`boundary_comp_subdivision` this is a chain map. -/
 def subdivision : (n : ℕ) → OrderedSimplicialChain K R n →ₗ[R] OrderedSimplicialChain L R n
   | 0 => linearCombination R fun c ↦ single (RealizationCell.vertex L (b c.val)) 1
   | n + 1 => linearCombination R fun c ↦
@@ -130,16 +143,16 @@ theorem subdivision_succ_single {n : ℕ} (c : RealizationCell K (n + 1)) :
       (-1 : R) ^ (n + 1) • cone R (b c.val) n (subdivision R b n (boundary R n (single c 1))) := by
   simp [subdivision]
 
-/-- The subdivision preserves the augmentation of `0`-chains. -/
+/-- The subdivision preserves the augmentation of $`0`-chains. -/
 theorem augmentation_comp_subdivision_zero :
     linearCombination R (fun _ : RealizationCell L 0 ↦ (1 : R)) ∘ₗ subdivision (L := L) R b 0 =
       linearCombination R fun _ : RealizationCell K 0 ↦ (1 : R) := by
   refine lhom_ext' fun c ↦ LinearMap.ext_ring ?_
   simp
 
-/-- **Simplices of the subdivision of a cell are spanned by barycenters of its faces.** Every
-vertex of a cell in the support of the subdivision of a cell `c` is the barycenter of a face of
-`c`. -/
+/-- *Simplices of the subdivision of a cell are spanned by barycenters of its faces.* Every vertex
+of a cell in the support of the subdivision of a cell {lean}`c` is the barycenter of a face of
+{lean}`c`. -/
 theorem exists_le_eq_of_mem_support_subdivision {n : ℕ} (c : RealizationCell K n)
     {d : RealizationCell L n} (hd : d ∈ (subdivision (L := L) R b n (single c 1)).support) {w : ι}
     (hw : w ∈ d.val.val) : ∃ τ : TauCeti.SetLike.Face K, τ ≤ c.val ∧ b τ = w := by
@@ -161,9 +174,10 @@ theorem exists_le_eq_of_mem_support_subdivision {n : ℕ} (c : RealizationCell K
       obtain ⟨τ, hτ, rfl⟩ := ih (c.face j) he hw
       exact ⟨τ, hτ.trans (c.face_val_subset j), rfl⟩
 
-/-- **The cells of the subdivision of a cell are spanned by the barycenters of full flags.**
-Every cell `d` in the support of the subdivision of an `n`-cell `c` has vertices
-`b τ₀ < ⋯ < b τₙ` for a strictly increasing chain of faces `τ₀ < ⋯ < τₙ = c`. -/
+/-- *The cells of the subdivision of a cell are spanned by the barycenters of full flags.* Every
+cell {lean}`d` in the support of the subdivision of an {lean}`n`-cell {lean}`c` has vertices
+$`b \tau_0 < \cdots < b \tau_n` for a strictly increasing chain of faces
+$`\tau_0 < \cdots < \tau_n = c`. -/
 theorem exists_strictMono_of_mem_support_subdivision {n : ℕ} (c : RealizationCell K n)
     {d : RealizationCell L n} (hd : d ∈ (subdivision R b n (single c 1)).support) :
     ∃ τ : Fin (n + 1) → TauCeti.SetLike.Face K, StrictMono τ ∧
@@ -194,8 +208,8 @@ theorem exists_strictMono_of_mem_support_subdivision {n : ℕ} (c : RealizationC
       | cast i => simp [hbτ]
     · exact Fin.lastCases_last
 
-/-- Every cell in the support of the subdivision of a chain `z` lies in the support of the
-subdivision of a cell of `z`. -/
+/-- Every cell in the support of the subdivision of a chain {lean}`z` lies in the support of the
+subdivision of a cell of {lean}`z`. -/
 theorem exists_mem_support_of_mem_support_subdivision {n : ℕ} {z : OrderedSimplicialChain K R n}
     {d : RealizationCell L n} (hd : d ∈ (subdivision R b n z).support) :
     ∃ e ∈ z.support, d ∈ (subdivision R b n (single e 1)).support := by
@@ -205,11 +219,11 @@ theorem exists_mem_support_of_mem_support_subdivision {n : ℕ} {z : OrderedSimp
   rw [← Finsupp.smul_single_one, map_smul] at hd
   exact ⟨e, he, Finsupp.support_smul hd⟩
 
-/-- **A cell of the subdivision comes from a single cell.** If the barycenters are distinct and
-the last vertex of the cell `d` is the barycenter of the cell `e`, the coefficient of `d` in the
-subdivision of a chain `z` is the coefficient of `e` in `z` times that of `d` in `Sd e`: the last
-vertex of every cell in the subdivision of a cell is the barycenter of that cell, so no other cell
-contributes. -/
+/-- *A cell of the subdivision comes from a single cell.* If the barycenters are distinct and the
+last vertex of the cell {lean}`d` is the barycenter of the cell {lean}`e`, the coefficient of
+{lean}`d` in the subdivision of a chain {lean}`z` is the coefficient of {lean}`e` in {lean}`z` times
+that of {lean}`d` in $`\operatorname{Sd}(e)`: the last vertex of every cell in the subdivision of a
+cell is the barycenter of that cell, so no other cell contributes. -/
 theorem subdivision_apply_eq_mul (hb : Function.Injective b) {n : ℕ}
     (z : OrderedSimplicialChain K R n) {e : RealizationCell K n} {d : RealizationCell L n}
     (hd : b e.val = d.vertexEmbedding (Fin.last n)) :
@@ -230,8 +244,8 @@ theorem subdivision_apply_eq_mul (hb : Function.Injective b) {n : ℕ}
       rw [hτc'] at h
       exact Subtype.ext (hb h)
 
-/-- If a simplicial map `f : L → K` sends the barycenter of every face `τ` to a vertex of `τ`,
-then every cell of `f_# (Sd c)` is spanned by vertices of `c`. -/
+/-- If a simplicial map $`f : L \to K` sends the barycenter of every face $`\tau` to a vertex of
+$`\tau`, then every cell of $`f_\#(\operatorname{Sd}(c))` is spanned by vertices of {lean}`c`. -/
 theorem subset_of_mem_support_map_subdivision
     (f : PreAbstractSimplicialComplex.SimplicialMap
       L.toPreAbstractSimplicialComplex K.toPreAbstractSimplicialComplex)
@@ -252,8 +266,8 @@ variable (hb : StrictMono b)
     (∀ w ∈ s, ∃ τ < ρ, b τ = w) → insert (b ρ) s ∈ L)
 include hb hL
 
-/-- Every cell in the subdivision of the boundary of a cell `c` can be coned off at the barycenter
-of `c`. -/
+/-- Every cell in the subdivision of the boundary of a cell {lean}`c` can be coned off at the
+barycenter of {lean}`c`. -/
 theorem forall_lt_and_insert_mem_of_mem_support_subdivision_boundary {n : ℕ}
     (c : RealizationCell K (n + 1)) {e : RealizationCell L n}
     (he : e ∈ (subdivision (L := L) R b n (boundary R n (single c 1))).support) :
@@ -266,9 +280,10 @@ theorem forall_lt_and_insert_mem_of_mem_support_subdivision_boundary {n : ℕ}
   obtain ⟨τ, hτ, rfl⟩ := hlt w hw
   exact hb hτ
 
-/-- **The subdivision operator is a chain map**: `∂ ∘ Sd = Sd ∘ ∂`, provided barycenters of larger
-faces are larger and a barycenter can be adjoined to every face of `L` spanned by barycenters of
-proper subfaces. -/
+/-- *The subdivision operator is a chain map*:
+$`\partial \circ \operatorname{Sd} = \operatorname{Sd} \circ \partial`, provided barycenters of
+larger faces are larger and a barycenter can be adjoined to every face of {lean}`L` spanned by
+barycenters of proper subfaces. -/
 theorem boundary_comp_subdivision (n : ℕ) :
     boundary R n ∘ₗ subdivision (L := L) R b (n + 1) = subdivision R b n ∘ₗ boundary R n := by
   induction n with
@@ -298,11 +313,12 @@ theorem boundary_comp_subdivision (n : ℕ) :
           fun h w hw ↦ (h w hw).le,
       hz, map_zero, zero_add, smul_smul, ← pow_add, Even.neg_one_pow ⟨n + 2, rfl⟩, one_smul]
 
-/-- **A simplicial map sending barycenters to vertices of their faces inverts `Sd` on the left.**
-Suppose barycenters of larger faces are larger and a barycenter can be adjoined to every face of
-`L` spanned by barycenters of proper subfaces, so that `Sd` is a chain map. If a simplicial map
-`f : L → K` sends the barycenter of every face `τ` to a vertex of `τ`, then `f_# ∘ Sd = 1` on
-ordered chains. The last-vertex map is the case `map_lastVertexMap_comp_subdivision`. -/
+/-- *A simplicial map sending barycenters to vertices of their faces inverts $`\operatorname{Sd}` on
+the left.* Suppose barycenters of larger faces are larger and a barycenter can be adjoined to every
+face of {lean}`L` spanned by barycenters of proper subfaces, so that $`\operatorname{Sd}` is a chain
+map. If a simplicial map $`f : L \to K` sends the barycenter of every face $`\tau` to a vertex of
+$`\tau`, then $`f_\# \circ \operatorname{Sd} = 1` on ordered chains. The last-vertex map is the case
+{forward}`map_lastVertexMap_comp_subdivision`. -/
 theorem map_comp_subdivision
     (f : PreAbstractSimplicialComplex.SimplicialMap
       L.toPreAbstractSimplicialComplex K.toPreAbstractSimplicialComplex)
@@ -357,8 +373,8 @@ variable {α ι : Type u} [LinearOrder α] [LinearOrder ι]
   (hL : ∀ ⦃s : Finset ι⦄, s ∈ L → ∀ ρ : TauCeti.SetLike.Face K,
     (∀ w ∈ s, ∃ τ < ρ, b τ = w) → insert (b ρ) s ∈ L)
 
-/-- The **subdivision chain map** of ordered chain complexes, for barycenters `b` that increase
-with the face and can be adjoined to every face of `L` spanned by barycenters of proper
+/-- The *subdivision chain map* of ordered chain complexes, for barycenters {lean}`b` that increase
+with the face and can be adjoined to every face of {lean}`L` spanned by barycenters of proper
 subfaces. -/
 def subdivisionChainMap :
     orderedSimplicialChainComplex K R ⟶ orderedSimplicialChainComplex L R :=
@@ -396,8 +412,8 @@ open AbstractSimplicialComplex
 variable {α : Type u} [LinearOrder α] (K : _root_.AbstractSimplicialComplex α)
 variable (R : Type v) [Ring R]
 
-/-- **The last-vertex map inverts the barycentric subdivision operator on the left**: on ordered
-chains, `λ_# ∘ Sd = 1`. -/
+/-- *The last-vertex map inverts the barycentric subdivision operator on the left*: on ordered
+chains, $`\lambda_\# \circ \operatorname{Sd} = 1`. -/
 theorem map_lastVertexMap_comp_subdivision (n : ℕ) :
     map R (lastVertexMap K) n ∘ₗ subdivision R (subdivisionBarycenter K) n = LinearMap.id :=
   map_comp_subdivision (strictMono_subdivisionBarycenter K)
@@ -415,14 +431,14 @@ variable {α : Type u} [LinearOrder α] (K : _root_.AbstractSimplicialComplex α
 section SubdivisionCarrier
 
 /-- The cone vertex of the carrier of a face of the barycentric subdivision: its largest vertex,
-which is the largest face of `K` in the chain of faces it spans. -/
+which is the largest face of {lean}`K` in the chain of faces it spans. -/
 private def subdivisionCarrierVertex
     (τ : TauCeti.SetLike.Face (orderedBarycentricSubdivision K)) :
     LinearExtension (TauCeti.SetLike.Face K.toPreAbstractSimplicialComplex) :=
   τ.val.max' ((orderedBarycentricSubdivision K).isRelLowerSet_faces τ.property).1
 
-/-- The carrier of a face `τ` of the barycentric subdivision: the faces of the barycentric
-subdivision spanned by faces of the largest face of `K` in `τ`. -/
+/-- The carrier of a face {lean}`τ` of the barycentric subdivision: the faces of the barycentric
+subdivision spanned by faces of the largest face of {lean}`K` in {lean}`τ`. -/
 private def subdivisionCarrier (τ : TauCeti.SetLike.Face (orderedBarycentricSubdivision K))
     (s : Finset (LinearExtension (TauCeti.SetLike.Face K.toPreAbstractSimplicialComplex))) :
     Prop :=
@@ -436,7 +452,7 @@ private theorem subdivisionCarrier_self
   subdivisionFace_subset_subdivisionFace_max' K τ.property hw
 
 omit [LinearOrder α] in
-/-- The carrier of `τ` lies in the closed cone at the largest vertex of `τ`. -/
+/-- The carrier of {lean}`τ` lies in the closed cone at the largest vertex of {lean}`τ`. -/
 private theorem subdivisionCarrier_cone
     (τ : TauCeti.SetLike.Face (orderedBarycentricSubdivision K))
     (s : Finset (LinearExtension (TauCeti.SetLike.Face K.toPreAbstractSimplicialComplex)))
@@ -447,7 +463,7 @@ private theorem subdivisionCarrier_cone
     insert_mem_orderedBarycentricSubdivision K hs hP⟩
 
 omit [LinearOrder α] in
-/-- The carrier of `τ` is closed under adjoining the largest vertex of `τ`. -/
+/-- The carrier of {lean}`τ` is closed under adjoining the largest vertex of {lean}`τ`. -/
 private theorem subdivisionCarrier_insert
     (τ : TauCeti.SetLike.Face (orderedBarycentricSubdivision K))
     (s : Finset (LinearExtension (TauCeti.SetLike.Face K.toPreAbstractSimplicialComplex)))
@@ -467,7 +483,8 @@ private theorem subdivisionCarrier_mono
 
 variable (R : Type v) [Ring R]
 
-/-- `Sd ∘ λ_#` sends a cell of the barycentric subdivision to a chain supported on its carrier. -/
+/-- $`\operatorname{Sd} \circ \lambda_\#` sends a cell of the barycentric subdivision to a chain
+supported on its carrier. -/
 private theorem subdivisionCarrier_of_mem_support_subdivision_map {n : ℕ}
     (c : RealizationCell (orderedBarycentricSubdivision K) n)
     {d : RealizationCell (orderedBarycentricSubdivision K) n}
@@ -491,8 +508,8 @@ end SubdivisionCarrier
 
 variable (R : Type v) [Ring R]
 
-/-- **The last-vertex chain map inverts the subdivision chain map on the left**: on ordered chain
-complexes, `λ_# ∘ Sd = 1`. -/
+/-- *The last-vertex chain map inverts the subdivision chain map on the left*: on ordered chain
+complexes, $`\lambda_\# \circ \operatorname{Sd} = 1`. -/
 @[reassoc (attr := simp)]
 theorem subdivisionChainMap_comp_orderedSimplicialChainComplexMap_lastVertexMap :
     subdivisionChainMap R (strictMono_subdivisionBarycenter K)
@@ -501,12 +518,13 @@ theorem subdivisionChainMap_comp_orderedSimplicialChainComplexMap_lastVertexMap 
   subdivisionChainMap_comp_orderedSimplicialChainComplexMap R _ _ (lastVertexMap K)
     fun τ ↦ by rw [lastVertexMap_subdivisionBarycenter]; exact Finset.max'_mem _ _
 
-/-- **The barycentric subdivision chain map is a chain homotopy equivalence**, with homotopy
-inverse the map induced by the last-vertex map. The composite `λ_# ∘ Sd` is the identity
-(`subdivisionChainMap_comp_orderedSimplicialChainComplexMap_lastVertexMap`), and `Sd ∘ λ_#` is
-homotopic to the identity by the acyclic carrier theorem: a cell `τ` of the subdivision and its
-image under `Sd ∘ λ_#` both lie in the subdivision of the largest face of `K` in `τ`, which is a
-cone with that face as cone vertex. -/
+/-- *The barycentric subdivision chain map is a chain homotopy equivalence*, with homotopy inverse
+the map induced by the last-vertex map. The composite $`\lambda_\# \circ \operatorname{Sd}` is the
+identity ({name}`subdivisionChainMap_comp_orderedSimplicialChainComplexMap_lastVertexMap`), and
+$`\operatorname{Sd} \circ \lambda_\#` is homotopic to the identity by the acyclic carrier theorem: a
+cell $`\tau` of the subdivision and its image under $`\operatorname{Sd} \circ \lambda_\#` both lie
+in the subdivision of the largest face of {lean}`K` in $`\tau`, which is a cone with that face as
+cone vertex. -/
 def subdivisionHomotopyEquiv :
     HomotopyEquiv (orderedSimplicialChainComplex K R)
       (orderedSimplicialChainComplex (orderedBarycentricSubdivision K) R) where
@@ -552,7 +570,7 @@ theorem subdivisionHomotopyEquiv_inv :
   (rfl)
 
 /-- The subdivision chain map is inverted on the left by its homotopy inverse on the nose:
-`λ_# ∘ Sd = 1`. -/
+$`\lambda_\# \circ \operatorname{Sd} = 1`. -/
 @[reassoc]
 theorem subdivisionHomotopyEquiv_hom_comp_inv :
     (subdivisionHomotopyEquiv K R).hom ≫ (subdivisionHomotopyEquiv K R).inv = 𝟙 _ :=

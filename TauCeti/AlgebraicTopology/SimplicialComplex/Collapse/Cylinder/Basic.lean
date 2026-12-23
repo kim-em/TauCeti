@@ -7,6 +7,9 @@ module
 
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Collapse.Cone
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Product
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Collapsing ordered simplicial cylinders
@@ -18,19 +21,20 @@ supplying a first nontrivial family for which the conclusion of Zeeman's conject
 checking that the ordered-product convention and the collapse API fit together.
 
 The ordered cylinder is the staircase triangulation from
-`TauCeti.AlgebraicTopology.SimplicialComplex.Product`; collapse and the theorem that finite cones
-collapse are from `TauCeti.AlgebraicTopology.SimplicialComplex.Collapse.Cone`. The argument is the
-standard observation that every vertex of a full ordered simplex lies below its greatest vertex.
+{module}`TauCeti.AlgebraicTopology.SimplicialComplex.Product`; collapse and the theorem that finite
+cones collapse are from {module}`TauCeti.AlgebraicTopology.SimplicialComplex.Collapse.Cone`. The
+argument is the standard observation that every vertex of a full ordered simplex lies below its
+greatest vertex.
 
 ## Main results
 
-* `AbstractSimplicialComplex.collapsesTo_point_orderedCylinder_of_isCone`: a finite cone's
+* {forward}`AbstractSimplicialComplex.collapsesTo_point_orderedCylinder_of_isCone`: a finite cone's
   ordered cylinder collapses to its terminal apex.
-* `AbstractSimplicialComplex.collapsible_orderedCylinder_of_isCone`: a finite cone's ordered
-  cylinder is collapsible.
-* `AbstractSimplicialComplex.collapsesTo_point_orderedCylinder_top`: a finite such cylinder
+* {forward}`AbstractSimplicialComplex.collapsible_orderedCylinder_of_isCone`: a finite cone's
+  ordered cylinder is collapsible.
+* {forward}`AbstractSimplicialComplex.collapsesTo_point_orderedCylinder_top`: a finite such cylinder
   collapses to its greatest terminal vertex.
-* `AbstractSimplicialComplex.collapsible_orderedCylinder_top`: a finite such cylinder is
+* {forward}`AbstractSimplicialComplex.collapsible_orderedCylinder_top`: a finite such cylinder is
   collapsible.
 -/
 

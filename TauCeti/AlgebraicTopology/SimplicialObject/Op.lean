@@ -6,20 +6,25 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.AlgebraicTopology.SimplicialObject.Op
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reversing augmented simplicial objects
 
-Mathlib's `SimplicialObject.opFunctor` reverses a simplicial object along the covariant
-involution `SimplexCategory.rev`, so that the face `δ i` becomes `δ i.rev`. This file extends it
-to augmented simplicial objects, keeping the augmentation object and the augmentation map. Like
-its non-augmented counterpart it is an involution, so it is an equivalence
-`SimplicialObject.Augmented.opEquivalence`.
+Mathlib's {name}`SimplicialObject.opFunctor` reverses a simplicial object along the covariant
+involution {name}`SimplexCategory.rev`, so that the face $`\delta i` becomes
+$`\delta(\operatorname{rev}(i))`. This file extends it to augmented simplicial objects, keeping the
+augmentation object and the augmentation map. Like its non-augmented counterpart it is an
+involution, so it is an equivalence
+{forward (full := CategoryTheory.SimplicialObject.Augmented.opEquivalence)}`SimplicialObject.Augmented.opEquivalence`.
 
 Reversal turns a contraction onto the last face into a contraction onto the first face. Since
-Mathlib's `SimplicialObject.Augmented.ExtraDegeneracy` splits the zeroth face, an augmented
-simplicial object whose natural extra degeneracy splits its last face is reversed before
-Mathlib's contraction API applies.
+Mathlib's
+{name (scope := "Mathlib.AlgebraicTopology.ExtraDegeneracy")}`CategoryTheory.SimplicialObject.Augmented.ExtraDegeneracy`
+splits the zeroth face, an augmented simplicial object whose natural extra degeneracy splits its
+last face is reversed before Mathlib's contraction API applies.
 -/
 
 @[expose] public section
@@ -31,7 +36,7 @@ namespace CategoryTheory.SimplicialObject.Augmented
 variable {C : Type*} [Category* C]
 
 /-- Reverse the simplicial part of an augmented simplicial object along
-`SimplexCategory.rev`, keeping the augmentation object and the augmentation map. -/
+{name}`SimplexCategory.rev`, keeping the augmentation object and the augmentation map. -/
 def opFunctor : Augmented C ⥤ Augmented C where
   obj X :=
     { left := _root_.SimplicialObject.opFunctor.obj X.left
@@ -51,7 +56,7 @@ def opFunctor : Augmented C ⥤ Augmented C where
     (opFunctor.obj X).right = X.right := (rfl)
 
 /-- The augmentation of the reversed object is the original augmentation, through
-`SimplicialObject.opObjIso`. -/
+{name}`SimplicialObject.opObjIso`. -/
 @[simp] lemma opFunctor_obj_hom_app (X : Augmented C) (n : SimplexCategoryᵒᵖ) :
     (opFunctor.obj X).hom.app n =
       _root_.SimplicialObject.opObjIso.hom ≫ X.hom.app n :=

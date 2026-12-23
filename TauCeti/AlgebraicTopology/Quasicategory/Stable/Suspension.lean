@@ -6,45 +6,51 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicTopology.Quasicategory.Stable.Fiber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Suspension and loops on the homotopy category of a stable quasicategory
 
-Let `C` be a stable quasicategory with zero vertex `o`. The suspension of a vertex `x` is the
-vertex `(1, 1)` of a pushout square
+Let $`C` be a stable quasicategory with zero vertex $`o`. The suspension of a vertex $`x` is the
+vertex $`(1, 1)` of a pushout square
 ```
 x -----> o
 |        |
 v        v
 o -----> Σ x
 ```
-that is, the cofibre of an edge `x ⟶ o`, and dually the loop object of `z` is the fibre of an
-edge `o ⟶ z`. We define
-both as functors on the homotopy category of `C`, and they are inverse equivalences
-(`SSet.HomotopyCategory.suspensionEquivalence`).
+that is, the cofibre of an edge $`x \longrightarrow o`, and dually the loop object of $`z` is the
+fibre of an edge $`o \longrightarrow z`. We define both as functors on the homotopy category of
+$`C`, and they are inverse equivalences ({forward}`SSet.HomotopyCategory.suspensionEquivalence`).
 
 ## Main definitions
 
-* `SSet.HomotopyCategory.suspension ho`, `SSet.HomotopyCategory.loop ho`: the suspension and the
-  loop functor on `C.HomotopyCategory`, formed with the zero vertex `o`.
-* `SSet.HomotopyCategory.suspensionIsoOfIsCofiberSquare`,
-  `SSet.HomotopyCategory.loopIsoOfIsFiberSquare`: the values of these functors on objects are
-  given by any cofibre square of an edge `x ⟶ o` and any fibre square of an edge `o ⟶ z`.
-* `SSet.HomotopyCategory.suspension_map_comp_suspensionObjIso_hom`,
-  `SSet.HomotopyCategory.loop_map_comp_loopObjIso_hom`: the functors on compatible morphisms.
+* {forward}`SSet.HomotopyCategory.suspension` applied to ho, {forward}`SSet.HomotopyCategory.loop`
+  applied to ho: the suspension and the loop functor on {name}`SSet.HomotopyCategory` of $`C`,
+  formed with the zero vertex $`o`.
+* {forward}`SSet.HomotopyCategory.suspensionIsoOfIsCofiberSquare`,
+  {forward}`SSet.HomotopyCategory.loopIsoOfIsFiberSquare`: the values of these functors on objects
+  are given by any cofibre square of an edge $`x \longrightarrow o` and any fibre square of an edge
+  $`o \longrightarrow z`.
+* {forward}`SSet.HomotopyCategory.suspension_map_comp_suspensionObjIso_hom`,
+  {forward}`SSet.HomotopyCategory.loop_map_comp_loopObjIso_hom`: the functors on compatible
+  morphisms.
 
 ## Implementation notes
 
 A choice of a pushout square for each object does not determine the suspension of a homotopy class
-of edges, so the functor is not defined by such a choice. Instead, since `o` is terminal, the
-homotopy category of the cones `o ⟵ x ⟶ o` is equivalent to that of `C`, and since `o` is initial,
-so is that of the cocones `o ⟶ z ⟵ o` (`SSet.slice.rlp_π_descOne`, `SSet.coslice.rlp_π_descOne`).
-The suspension functor is the composite of these equivalences with
-`SSet.IsStable.sliceCosliceEquivalence`, which completes a cone to a pushout square.
+of edges, so the functor is not defined by such a choice. Instead, since $`o` is terminal, the
+homotopy category of the cones $`o \longleftarrow x \longrightarrow o` is equivalent to that of
+$`C`, and since $`o` is initial, so is that of the cocones $`o \longrightarrow z \longleftarrow o`
+({name}`SSet.slice.rlp_π_descOne`, {name}`SSet.coslice.rlp_π_descOne`). The suspension functor is
+the composite of these equivalences with {name}`SSet.IsStable.sliceCosliceEquivalence`, which
+completes a cone to a pushout square.
 
 ## References
 
-* J. Lurie, *Higher Algebra*, §1.1.2.
+* J. Lurie, _Higher Algebra_, §1.1.2.
 -/
 
 public section
@@ -63,8 +69,8 @@ variable {C : SSet.{u}} [Quasicategory C]
 
 variable [IsStable C] {o : C _⦋0⦌} (ho : C.IsZeroVertex o)
 
-/-- The **suspension equivalence** of the homotopy category of a stable quasicategory, formed with
-the zero vertex `o`. -/
+/-- The *suspension equivalence* of the homotopy category of a stable quasicategory, formed with
+the zero vertex {lean}`o`. -/
 noncomputable def suspensionEquivalence : C.HomotopyCategory ≌ C.HomotopyCategory :=
   have := isEquivalence_mapHomotopyCategory_slice_π ho.isTerminalVertex ho.isTerminalVertex
   have := isEquivalence_mapHomotopyCategory_coslice_π ho.isInitialVertex ho.isInitialVertex
@@ -72,11 +78,11 @@ noncomputable def suspensionEquivalence : C.HomotopyCategory ≌ C.HomotopyCateg
     ((sliceCosliceEquivalence _).trans
       (mapHomotopyCategory (coslice.π (boundary.descOne o o))).asEquivalence)
 
-/-- The **suspension functor** on the homotopy category of a stable quasicategory. -/
+/-- The *suspension functor* on the homotopy category of a stable quasicategory. -/
 noncomputable def suspension : C.HomotopyCategory ⥤ C.HomotopyCategory :=
   (suspensionEquivalence ho).functor
 
-/-- The **loop functor** on the homotopy category of a stable quasicategory. -/
+/-- The *loop functor* on the homotopy category of a stable quasicategory. -/
 noncomputable def loop : C.HomotopyCategory ⥤ C.HomotopyCategory :=
   (suspensionEquivalence ho).inverse
 
@@ -98,8 +104,8 @@ instance : (loop ho).IsEquivalence :=
 
 /-! ### Suspensions and loop objects from squares -/
 
-/-- On the homotopy category of cones over the pair `o`, `o`, the suspension functor sends a cone
-to the cone point of its colimit cocone. -/
+/-- On the homotopy category of cones over the pair {lean}`o`, {lean}`o`, the suspension functor
+sends a cone to the cone point of its colimit cocone. -/
 private noncomputable def sliceCompSuspensionIso :
     mapHomotopyCategory (slice.π (boundary.descOne o o)) ⋙ suspension ho ≅
       under.colimitFunctor (colimitCocone _) (isInitialVertex_colimitCocone _) ⋙
@@ -110,8 +116,8 @@ private noncomputable def sliceCompSuspensionIso :
       Functor.leftUnitor _ ≪≫
         Functor.isoWhiskerRight (eqToIso (sliceCosliceEquivalence_functor _)) _
 
-/-- The suspension of the cone point of a cone `x` over the pair `o`, `o` is the cone point of any
-colimit cocone under `x`. -/
+/-- The suspension of the cone point of a cone {lean}`x` over the pair {lean}`o`, {lean}`o` is the
+cone point of any colimit cocone under {lean}`x`. -/
 noncomputable def suspensionObjIso {x : (slice (boundary.descOne o o)) _⦋0⦌}
     {e : (under (yonedaEquiv.symm x)) _⦋0⦌} (he : IsInitialVertex e) :
     (suspension ho).obj (mk ((slice.π _).app _ x)) ≅
@@ -120,9 +126,9 @@ noncomputable def suspensionObjIso {x : (slice (boundary.descOne o o)) _⦋0⦌}
     (mapHomotopyCategory (coslice.π (boundary.descOne o o))).mapIso
       (under.isoOfIsInitialVertex (Iso.refl _) (isInitialVertex_colimitCocone _ x) he)
 
-/-- The suspension functor on morphisms: if a morphism `φ` of cones over the pair `o`, `o` is
-compatible with a morphism `ψ` of their colimit cocones, then the suspension of the underlying
-morphism of `φ` is the underlying morphism of `ψ`. -/
+/-- The suspension functor on morphisms: if a morphism {lean}`φ` of cones over the pair {lean}`o`,
+{lean}`o` is compatible with a morphism {lean}`ψ` of their colimit cocones, then the suspension of
+the underlying morphism of {lean}`φ` is the underlying morphism of {lean}`ψ`. -/
 lemma suspension_map_comp_suspensionObjIso_hom {x x' : (slice (boundary.descOne o o)) _⦋0⦌}
     {e : (under (yonedaEquiv.symm x)) _⦋0⦌} {e' : (under (yonedaEquiv.symm x')) _⦋0⦌}
     (he : IsInitialVertex e) (he' : IsInitialVertex e') {φ : mk x ⟶ mk x'}
@@ -200,8 +206,8 @@ private lemma inverseConeIso_naturality {z z' : (coslice p) _⦋0⦌}
 
 end
 
-/-- The loop object of the cocone point of `z` under the pair `o`, `o` is the cone point of any
-limit cone over `z`. -/
+/-- The loop object of the cocone point of {lean}`z` under the pair {lean}`o`, {lean}`o` is the cone
+point of any limit cone over {lean}`z`. -/
 noncomputable def loopObjIso {z : (coslice (boundary.descOne o o)) _⦋0⦌}
     {e : (coslice.over (yonedaEquiv.symm z)) _⦋0⦌} (he : IsTerminalVertex e) :
     (loop ho).obj (mk ((coslice.π _).app _ z)) ≅
@@ -209,8 +215,8 @@ noncomputable def loopObjIso {z : (coslice (boundary.descOne o o)) _⦋0⦌}
   (cosliceCompLoopIso ho).app (mk z) ≪≫
     (mapHomotopyCategory (slice.π (boundary.descOne o o))).mapIso (inverseConeIso he)
 
-/-- The loop functor on morphisms: compatible morphisms `φ` of limit cones and `ψ` of their
-underlying cocones induce the corresponding morphisms between loop objects. -/
+/-- The loop functor on morphisms: compatible morphisms {lean}`φ` of limit cones and {lean}`ψ` of
+their underlying cocones induce the corresponding morphisms between loop objects. -/
 lemma loop_map_comp_loopObjIso_hom {z z' : (coslice (boundary.descOne o o)) _⦋0⦌}
     {e : (coslice.over (yonedaEquiv.symm z)) _⦋0⦌}
     {e' : (coslice.over (yonedaEquiv.symm z')) _⦋0⦌}
@@ -225,8 +231,8 @@ lemma loop_map_comp_loopObjIso_hom {z z' : (coslice (boundary.descOne o o)) _⦋
   have h₃ := (Functor.map_comp _ _ _).symm.trans (h₂.trans (Functor.map_comp _ _ _))
   exact ((reassoc_of% h₁) _).trans ((congrArg _ h₃).trans (Category.assoc _ _ _).symm)
 
-/-- A pushout square with both corners `o` exhibits its vertex `(1, 1)` as the suspension of its
-vertex `(0, 0)`. -/
+/-- A pushout square with both corners {lean}`o` exhibits its vertex $`(1, 1)` as the suspension of
+its vertex $`(0, 0)`. -/
 noncomputable def suspensionIsoOfIsPushoutSquare {τ : Δ[1] ⊗ Δ[1] ⟶ C}
     (h : square.corners τ = boundary.descOne o o) (hτ : IsPushoutSquare τ) :
     (suspension ho).obj (mk (square.vertex τ 0 0)) ≅ mk (square.vertex τ 1 1) :=
@@ -234,8 +240,8 @@ noncomputable def suspensionIsoOfIsPushoutSquare {τ : Δ[1] ⊗ Δ[1] ⟶ C}
     suspensionObjIso ho ((square.isInitialVertex_toUnder_iff h).2 hτ) ≪≫
       eqToIso (by rw [square.π_toUnder h])
 
-/-- A pullback square with both corners `o` exhibits its vertex `(0, 0)` as the loop object of its
-vertex `(1, 1)`. -/
+/-- A pullback square with both corners {lean}`o` exhibits its vertex $`(0, 0)` as the loop object
+of its vertex $`(1, 1)`. -/
 noncomputable def loopIsoOfIsPullbackSquare {τ : Δ[1] ⊗ Δ[1] ⟶ C}
     (h : square.corners τ = boundary.descOne o o) (hτ : IsPullbackSquare τ) :
     (loop ho).obj (mk (square.vertex τ 1 1)) ≅ mk (square.vertex τ 0 0) :=
@@ -243,27 +249,29 @@ noncomputable def loopIsoOfIsPullbackSquare {τ : Δ[1] ⊗ Δ[1] ⟶ C}
     ((isPullbackSquare_iff_isPushoutSquare τ).1 hτ)).symm ≪≫
       ((suspensionEquivalence ho).unitIso.app _).symm
 
-/-- The suspension of `x` is the cofibre of any edge `x ⟶ o`, read off from any cofibre square. -/
+/-- The suspension of {lean}`x` is the cofibre of any edge $`x \longrightarrow o`, read off from any
+cofibre square. -/
 noncomputable def suspensionIsoOfIsCofiberSquare {x : C _⦋0⦌} {f : C.Edge x o}
     {τ : Δ[1] ⊗ Δ[1] ⟶ C} (h : IsCofiberSquare f τ) (h₀ : square.vertex τ 0 1 = o) :
     (suspension ho).obj (mk x) ≅ mk (square.vertex τ 1 1) :=
   eqToIso (by rw [h.vertex_zero_zero]) ≪≫ suspensionIsoOfIsPushoutSquare ho
     (by rw [square.corners_def, h.vertex_one_zero, h₀]) h.isPushoutSquare
 
-/-- The loop object of `z` is the fibre of any edge `o ⟶ z`, read off from any fibre square. -/
+/-- The loop object of {lean}`z` is the fibre of any edge $`o \longrightarrow z`, read off from any
+fibre square. -/
 noncomputable def loopIsoOfIsFiberSquare {z : C _⦋0⦌} {g : C.Edge o z}
     {τ : Δ[1] ⊗ Δ[1] ⟶ C} (h : IsFiberSquare g τ) (h₀ : square.vertex τ 0 1 = o) :
     (loop ho).obj (mk z) ≅ mk (square.vertex τ 0 0) :=
   eqToIso (by rw [h.vertex_one_one]) ≪≫ loopIsoOfIsPullbackSquare ho
     (by rw [square.corners_def, h.vertex_one_zero, h₀]) h.isPullbackSquare
 
-/-- The suspension of `x` is the chosen cofibre of any edge `x ⟶ o`. -/
+/-- The suspension of {lean}`x` is the chosen cofibre of any edge $`x \longrightarrow o`. -/
 noncomputable def suspensionIsoCofiber {x : C _⦋0⦌} (f : C.Edge x o) :
     (suspension ho).obj (mk x) ≅ mk (f.cofiber ho) :=
   suspensionIsoOfIsCofiberSquare ho (f.isCofiberSquare_cofiberSquare ho)
     (f.vertex_cofiberSquare_zero_one ho) ≪≫ eqToIso (by rw [Edge.cofiber_def])
 
-/-- The loop object of `z` is the chosen fibre of any edge `o ⟶ z`. -/
+/-- The loop object of {lean}`z` is the chosen fibre of any edge $`o \longrightarrow z`. -/
 noncomputable def loopIsoFiber {z : C _⦋0⦌} (g : C.Edge o z) :
     (loop ho).obj (mk z) ≅ mk (g.fiber ho) :=
   loopIsoOfIsFiberSquare ho (g.isFiberSquare_fiberSquare ho)

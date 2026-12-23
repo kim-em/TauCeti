@@ -10,6 +10,8 @@ public import TauCeti.AlgebraicTopology.Quasicategory.Slice
 public import TauCeti.AlgebraicTopology.SimplicialSet.Homotopy.Basic
 import TauCeti.AlgebraicTopology.Quasicategory.OuterHorn.Parametrized
 
+set_option doc.verso true
+
 /-!
 # Initial and terminal vertices from contractions
 
@@ -20,8 +22,8 @@ in the slice and initial in the coslice.
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, §1.2.12, initial and final objects.
-* J. Lurie, *Kerodon*, Proposition 4.7.3.20, the identity in the slice.
+* J. Lurie, _Higher Topos Theory_, §1.2.12, initial and final objects.
+* J. Lurie, _Kerodon_, Proposition 4.7.3.20, the identity in the slice.
 -/
 
 public section

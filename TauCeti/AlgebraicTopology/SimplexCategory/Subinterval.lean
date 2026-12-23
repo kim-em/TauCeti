@@ -8,28 +8,32 @@ module
 public import Mathlib.AlgebraicTopology.SimplexCategory.Basic
 
 import TauCeti.Data.Fin.SuccAbove
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Faces of subintervals in the simplex category
 
-Mathlib's `SimplexCategory.subinterval j l h : ⦋l⦌ ⟶ ⦋n⦌` is the inert map onto the vertices
-`j, …, j + l`.  This file records how it interacts with the coface maps `SimplexCategory.δ`:
-a face of a subinterval is again a subinterval, possibly of a face.  With `j = 0` the
-subinterval is the front face of a simplex and with `j + l = n` it is the back face, so these are
-the identities behind the Alexander–Whitney formula and its compatibility with the simplicial
-boundary.  It also records that a subinterval of a subinterval is a subinterval and that the
-front face of full length is the identity, the identities behind associativity and the unit laws
-of the cup product.  Finally, a subinterval containing two consecutive vertices is not injective
-after the codegeneracy collapsing them (`SimplexCategory.not_mono_subinterval_comp_σ`): a front or
-back face of a degenerate simplex is degenerate as soon as it contains the collapsed edge, which
-is why the Alexander–Whitney map preserves degenerate chains.
+Mathlib's {name}`SimplexCategory.subinterval` $`j`, $`l`, $`h` from $`[l]` to $`[n]` is the inert
+map onto the vertices $`j, \ldots, j + l`. This file records how it interacts with the coface maps
+{name}`SimplexCategory.δ`: a face of a subinterval is again a subinterval, possibly of a face. With
+$`j = 0` the subinterval is the front face of a simplex and with $`j + l = n` it is the back face,
+so these are the identities behind the Alexander–Whitney formula and its compatibility with the
+simplicial boundary. It also records that a subinterval of a subinterval is a subinterval and that
+the front face of full length is the identity, the identities behind associativity and the unit laws
+of the cup product. Finally, a subinterval containing two consecutive vertices is not injective
+after the codegeneracy collapsing them ({forward}`SimplexCategory.not_mono_subinterval_comp_σ`): a
+front or back face of a degenerate simplex is degenerate as soon as it contains the collapsed edge,
+which is why the Alexander–Whitney map preserves degenerate chains.
 
-The retraction `SimplexCategory.subintervalRetraction` sends vertices outside a subinterval
+The retraction {forward}`SimplexCategory.subintervalRetraction` sends vertices outside a subinterval
 to its nearest endpoint and recovers the local coordinates of vertices inside it.
 
-For `p + q = n + 1` and `i < p`, the map `TauCeti.SimplexCategory.jump i q : ⦋p⦌ ⟶ ⦋n⦌` has the
-vertices `0, …, i, i + q, …, n`: it jumps over the vertices strictly inside the subinterval
-`i, …, i + q`. Together with these subintervals it defines Steenrod's cup-one product.
+For $`p + q = n + 1` and $`i < p`, the map {forward}`TauCeti.SimplexCategory.jump` $`i`, $`q` from
+$`[p]` to $`[n]` has the vertices $`0, \ldots, i, i + q, \ldots, n`: it jumps over the vertices
+strictly inside the subinterval $`i, \ldots, i + q`. Together with these subintervals it defines
+Steenrod's cup-one product.
 -/
 
 public section
@@ -42,8 +46,8 @@ namespace SimplexCategory
 lemma val_subinterval_toOrderHom_apply {n : ℕ} (j l : ℕ) (hjl : j + l ≤ n) (i : Fin (l + 1)) :
     ((subinterval j l hjl).toOrderHom i : ℕ) = i + j := (rfl)
 
-/-- Truncate the distance from `j` at `l`. When `j + l ≤ n` this retracts onto
-the subinterval starting at `j` of length `l`. -/
+/-- Truncate the distance from {lean}`j` at {lean}`l`. When $`j + l \le n` this retracts onto
+the subinterval starting at {lean}`j` of length {lean}`l`. -/
 def subintervalRetraction (n j l : ℕ) : ⦋n⦌ ⟶ ⦋l⦌ :=
   mkHom ⟨fun a ↦ ⟨min (a.val - j) l, by omega⟩,
     fun _ _ h ↦ min_le_min_right l (Nat.sub_le_sub_right h j)⟩
@@ -69,8 +73,8 @@ lemma subinterval_subintervalRetraction_apply {n j l : ℕ} (h : j + l ≤ n)
   rw [Fin.ext_iff, val_subinterval_toOrderHom_apply, val_subintervalRetraction_apply,
     min_eq_left (by omega), Nat.sub_add_cancel hjk]
 
-/-- A subinterval containing two consecutive vertices `i` and `i + 1` is not injective after the
-codegeneracy `σ i`, which identifies them. -/
+/-- A subinterval containing two consecutive vertices {lean}`i` and $`i + 1` is not injective after
+the codegeneracy {lean}`σ i`, which identifies them. -/
 lemma not_mono_subinterval_comp_σ {n j l : ℕ} (h : j + l ≤ n + 1) (i : Fin (n + 1))
     (hji : j ≤ i) (hil : (i : ℕ) < j + l) : ¬ Mono (subinterval j l h ≫ σ i) := by
   rw [mono_iff_injective]
@@ -88,9 +92,9 @@ namespace TauCeti.SimplexCategory
 
 open _root_.SimplexCategory
 
-/-- A face of a subinterval is a subinterval of the corresponding face: the `i`-th face of the
-subinterval `j, …, j + q + 1`, which omits its vertex `k = j + i`, is the subinterval `j, …, j + q`
-followed by the coface map skipping `k`. -/
+/-- A face of a subinterval is a subinterval of the corresponding face: the {lean}`i`-th face of the
+subinterval $`j, \ldots, j + q + 1`, which omits its vertex $`k = j + i`, is the subinterval
+$`j, \ldots, j + q` followed by the coface map skipping {lean}`k`. -/
 lemma δ_comp_subinterval {n j q : ℕ} (i : Fin (q + 2)) (k : Fin (n + 2))
     (hik : j + (i : ℕ) = k) (h : j + (q + 1) ≤ n + 1) :
     δ i ≫ subinterval j (q + 1) h = subinterval j q (by omega) ≫ δ k := by
@@ -124,7 +128,8 @@ lemma subinterval_comp_δ_of_lt {n j q : ℕ} (k : Fin (n + 2)) (hk : j + q < k)
   simp [ConcreteCategory.hom, Fin.val_succAbove]
   omega
 
-/-- The last face of the subinterval `j, …, j + q + 1` is the subinterval `j, …, j + q`. -/
+/-- The last face of the subinterval $`j, \ldots, j + q + 1` is the subinterval $`j, \ldots, j + q`.
+-/
 @[simp]
 lemma δ_last_comp_subinterval {n j q : ℕ} (h : j + (q + 1) ≤ n) :
     δ (Fin.last (q + 1)) ≫ subinterval j (q + 1) h = subinterval j q (by omega) := by
@@ -132,15 +137,16 @@ lemma δ_last_comp_subinterval {n j q : ℕ} (h : j + (q + 1) ≤ n) :
   rw [δ_comp_subinterval _ ⟨j + q + 1, by omega⟩ (by simp; omega),
     subinterval_comp_δ_of_lt _ (by simp)]
 
-/-- The zeroth face of the subinterval starting at `j` is the subinterval starting at `j + 1`. -/
+/-- The zeroth face of the subinterval starting at {lean}`j` is the subinterval starting at
+$`j + 1`. -/
 @[simp]
 lemma δ_zero_comp_subinterval {n j q : ℕ} (h : j + (q + 1) ≤ n) :
     δ 0 ≫ subinterval j (q + 1) h = subinterval (j + 1) q (by omega) := by
   obtain ⟨n, rfl⟩ := Nat.exists_eq_add_one_of_ne_zero (n := n) (by omega)
   rw [δ_comp_subinterval _ ⟨j, by omega⟩ (by simp), subinterval_comp_δ_of_le (j := j) _ le_rfl]
 
-/-- A subinterval of a subinterval is a subinterval: the vertices `i, …, i + l` of the
-subinterval `j, …, j + m` are the vertices `j + i, …, j + i + l`. -/
+/-- A subinterval of a subinterval is a subinterval: the vertices $`i, \ldots, i + l` of the
+subinterval $`j, \ldots, j + m` are the vertices $`j + i, \ldots, j + i + l`. -/
 lemma subinterval_comp_subinterval {n m : ℕ} (i l j j' : ℕ) (h : i + l ≤ m) (h' : j + m ≤ n)
     (hj' : j + i = j') :
     subinterval i l h ≫ subinterval j m h' = subinterval j' l (by omega) := by
@@ -157,12 +163,13 @@ lemma subinterval_zero_eq_id {n : ℕ} (h : 0 + n ≤ n) : subinterval 0 n h = �
   rw [Fin.ext_iff]
   simp
 
-/-! ### Faces of a front face followed by a back face
+/-! ## Faces of a front face followed by a back face
 
-The coface maps `⦋k + q⦌ ⟶ ⦋k + q + 1⦌` omit either a vertex `i ≤ k` (the index `Fin.castAdd`)
-or a vertex `k + 1 + j` (the index `Fin.natAdd`). The following identities say how such a face
-meets the front face `0, …, k` and the back face `k, …, k + q` of `⦋k + q⦌`. They are the
-bookkeeping behind the coboundary formulas of the Alexander–Whitney cap and cup products. -/
+The coface maps {forward_lean}`⦋k + q⦌ ⟶ ⦋k + q + 1⦌` omit either a vertex $`i \le k` (the index
+{name}`Fin.castAdd`) or a vertex $`k + 1 + j` (the index {name}`Fin.natAdd`). The following
+identities say how such a face meets the front face $`0, \ldots, k` and the back face
+$`k, \ldots, k + q` of {forward_lean}`⦋k + q⦌`. They are the bookkeeping behind the coboundary
+formulas of the Alexander–Whitney cap and cup products. -/
 
 /-- A positive face of the back face is the back face of a face omitting a later vertex. -/
 lemma δ_succ_comp_subinterval {k q : ℕ} (j : Fin (q + 1)) :
@@ -171,8 +178,8 @@ lemma δ_succ_comp_subinterval {k q : ℕ} (j : Fin (q + 1)) :
         δ (Fin.cast (by omega : k + 1 + (q + 1) = k + q + 2) (Fin.natAdd (k + 1) j)) :=
   δ_comp_subinterval _ _ (by simp only [Fin.val_succ, Fin.val_cast, Fin.val_natAdd]; omega) _
 
-/-- A face omitting a vertex of the front `k`-face restricts it to a face of the front
-`(k + 1)`-face. -/
+/-- A face omitting a vertex of the front {lean}`k`-face restricts it to a face of the front
+$`(k + 1)`-face. -/
 lemma subinterval_zero_comp_δ_castAdd {k q : ℕ} (i : Fin (k + 1)) :
     subinterval 0 k (by omega) ≫
         δ (Fin.cast (by omega : k + 1 + (q + 1) = k + q + 2) (Fin.castAdd (q + 1) i)) =
@@ -180,14 +187,14 @@ lemma subinterval_zero_comp_δ_castAdd {k q : ℕ} (i : Fin (k + 1)) :
   (δ_comp_subinterval _ _ (by simp only [Fin.val_castSucc, Fin.val_cast, Fin.val_castAdd]; omega)
     _).symm
 
-/-- A face omitting a vertex of the front `k`-face shifts the back `q`-face. -/
+/-- A face omitting a vertex of the front {lean}`k`-face shifts the back {lean}`q`-face. -/
 lemma subinterval_comp_δ_castAdd {k q : ℕ} (i : Fin (k + 1)) :
     subinterval k q (by omega) ≫
         δ (Fin.cast (by omega : k + 1 + (q + 1) = k + q + 2) (Fin.castAdd (q + 1) i)) =
       subinterval (k + 1) q (by omega) :=
   subinterval_comp_δ_of_le _ (by simp only [Fin.val_cast, Fin.val_castAdd]; omega) _
 
-/-- A face omitting a vertex after the front `k`-face keeps it. -/
+/-- A face omitting a vertex after the front {lean}`k`-face keeps it. -/
 lemma subinterval_zero_comp_δ_natAdd {k q : ℕ} (j : Fin (q + 1)) :
     subinterval 0 k (by omega) ≫
         δ (Fin.cast (by omega : k + 1 + (q + 1) = k + q + 2) (Fin.natAdd (k + 1) j)) =
@@ -196,9 +203,10 @@ lemma subinterval_zero_comp_δ_natAdd {k q : ℕ} (j : Fin (q + 1)) :
 
 /-! ### Jumping over the inside of a subinterval -/
 
-/-- For `p + q = n + 1` and `i < p`, the map `⦋p⦌ ⟶ ⦋n⦌` with vertices `0, …, i, i + q, …, n`: it
-fixes `j ≤ i` and sends `j > i` to `j + q - 1`, jumping over the vertices strictly between `i` and
-`i + q` (for `q = 0` it repeats the vertex `i`). -/
+/-- For $`p + q = n + 1` and $`i < p`, the map {lean}`⦋p⦌ ⟶ ⦋n⦌` with vertices
+$`0, \ldots, i, i + q, \ldots, n`: it fixes $`j \le i` and sends $`j > i` to $`j + q - 1`, jumping
+over the vertices strictly between {lean}`i` and $`i + q` (for $`q = 0` it repeats the vertex
+{lean}`i`). -/
 def jump {p n : ℕ} (i q : ℕ) (hi : i < p) (h : p + q = n + 1) : ⦋p⦌ ⟶ ⦋n⦌ :=
   mkHom ⟨fun j ↦ ⟨if (j : ℕ) ≤ i then (j : ℕ) else j + q - 1, by
       have := j.isLt
@@ -207,7 +215,8 @@ def jump {p n : ℕ} (i q : ℕ) (hi : i < p) (h : p + q = n + 1) : ⦋p⦌ ⟶ 
       rw [Fin.mk_le_mk]
       split_ifs <;> omega⟩
 
-/-- The values of `TauCeti.SimplexCategory.jump i q`: `j` for `j ≤ i` and `j + q - 1` otherwise. -/
+/-- The values of {lean}`TauCeti.SimplexCategory.jump i q`: {lean}`j` for $`j \le i` and
+$`j + q - 1` otherwise. -/
 @[simp]
 lemma val_jump_toOrderHom_apply {p n : ℕ} (i q : ℕ) (hi : i < p) (h : p + q = n + 1)
     (j : Fin (p + 1)) :

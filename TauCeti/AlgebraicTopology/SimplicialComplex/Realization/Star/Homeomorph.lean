@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Star.Basic
 import Mathlib.Topology.Algebra.Ring.Real
 
+set_option doc.verso true
+
 /-!
 # Extending link maps across a vertex star
 
@@ -18,13 +20,13 @@ at the apex. Consequently a homeomorphism of links extends to a homeomorphism of
 stars. This supplies the conical extension of local models used in triangulated manifolds.
 
 No compactness or nonempty-link assumption is needed: the coordinates of every link point
-lie in `[0, 1]`, so all non-apex coordinates tend uniformly to zero at the apex. An isolated
+lie in $`[0, 1]`, so all non-apex coordinates tend uniformly to zero at the apex. An isolated
 vertex has empty link and a singleton closed star, and is covered by the same construction.
 The result concerns topological homeomorphisms; it does not assert PL regularity.
 
 ## References
 
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Springer (1972),
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Springer (1972),
   Chapter 2, “Pseudo-Radial Projection”, pp. 20–21 (conical extension of link models).
 -/
 

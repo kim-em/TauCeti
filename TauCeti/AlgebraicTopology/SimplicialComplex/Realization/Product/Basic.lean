@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Product
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Map
 
+set_option doc.verso true
+
 /-!
 # Coordinate projections of a realized ordered product
 

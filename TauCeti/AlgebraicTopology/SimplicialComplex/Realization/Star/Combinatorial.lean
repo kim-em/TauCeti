@@ -10,22 +10,24 @@ public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Star.Ball.
 public import Mathlib.Topology.OpenPartialHomeomorph.Constructions
 import TauCeti.Topology.OpenPartialHomeomorph.Constructions
 
+set_option doc.verso true
+
 /-!
 # Interior vertex charts from combinatorial links
 
-A vertex whose link is a combinatorial `n`-sphere has an open star homeomorphic to an
-open Euclidean `(n + 1)`-ball. This gives a topological chart containing the vertex,
+A vertex whose link is a combinatorial $`n`-sphere has an open star homeomorphic to an
+open Euclidean $`(n + 1)`-ball. This gives a topological chart containing the vertex,
 without assuming a finite triangulation: the spherical link itself has finitely many faces,
 which makes the closed star compact. Composing with the inclusion of the ball, the same
 identification is an open partial homeomorphism from the realization to Euclidean space.
 
-The sphere identification comes from intrinsic stellar equivalence. The radial star
-homeomorphism of `Star.Ball.Basic` then extends it across the apex. Piecewise-linear compatibility
-of these charts is a separate property.
+The sphere identification comes from intrinsic stellar equivalence. The radial star homeomorphism of
+{module}`TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Star.Ball.Basic` then extends it
+across the apex. Piecewise-linear compatibility of these charts is a separate property.
 
 ## References
 
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Springer
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Springer
   (1972), Chapters 2–3 (vertex stars and combinatorial manifolds).
 -/
 

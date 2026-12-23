@@ -7,52 +7,57 @@ module
 
 public import Mathlib.CategoryTheory.Enriched.Basic
 public import TauCeti.AlgebraicTopology.SimplicialSet.PiZero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The homotopy category of a simplicially enriched category
 
-For a category `C` enriched over simplicial sets, the homotopy category `hC` has the same objects,
-and its morphisms from `X` to `Y` are the connected components of the mapping simplicial set
-`X ⟶[SSet] Y`. Composition is induced by the enriched composition: the connected components of a
-product of simplicial sets are the pairs of connected components (`SSet.π₀ProdEquiv`), so
-`SSet.π₀Functor` is monoidal and transports the enrichment to an enrichment in types, that is, to
-an ordinary category. Every vertex `f` of `X ⟶[SSet] Y` gives a morphism
-`SimplicialHomotopyCategory.homMk f`, every morphism arises this way, and two vertices give the same
-morphism exactly when they are joined by a zigzag of edges.
+For a category $`C` enriched over simplicial sets, the homotopy category $`hC` has the same objects,
+and its morphisms from $`X` to $`Y` are the connected components of the mapping simplicial set
+{forward_lean}`X ⟶[SSet] Y`. Composition is induced by the enriched composition: the connected
+components of a product of simplicial sets are the pairs of connected components
+({name}`SSet.π₀ProdEquiv`), so {name}`SSet.π₀Functor` is monoidal and transports the enrichment to
+an enrichment in types, that is, to an ordinary category. Every vertex $`f` of
+{forward_lean}`X ⟶[SSet] Y` gives a morphism
+{forward}`CategoryTheory.SimplicialHomotopyCategory.homMk` applied to $`f`, every morphism arises
+this way, and two vertices give the same morphism exactly when they are joined by a zigzag of edges.
 
-An enriched functor `F` induces a functor `F.mapHomotopyCategory` of homotopy categories. Up to
-canonical isomorphisms, the identity enriched functor induces the identity functor
-(`CategoryTheory.EnrichedFunctor.mapHomotopyCategoryId`) and composites induce composites
-(`F.mapHomotopyCategoryComp G`). The homotopy category is the
-invariant on which Dwyer–Kan equivalences of simplicial categories are required to be essentially
-surjective.
+An enriched functor $`F` induces a functor of homotopy categories,
+{forward}`CategoryTheory.EnrichedFunctor.mapHomotopyCategory` applied to $`F`. Up to canonical
+isomorphisms, the identity enriched functor induces the identity functor
+({forward}`CategoryTheory.EnrichedFunctor.mapHomotopyCategoryId`) and composites induce composites
+({forward}`CategoryTheory.EnrichedFunctor.mapHomotopyCategoryComp` of $`F` and $`G`). The homotopy
+category is the invariant on which Dwyer–Kan equivalences of simplicial categories are required to
+be essentially surjective.
 
 ## Main definitions
 
-* `TauCeti.SimplicialHomotopyCategory C`: the homotopy category of a simplicially enriched
-  category `C`.
-* `TauCeti.SimplicialHomotopyCategory.homEquiv`: its morphisms are the connected components of
-  the mapping simplicial sets.
-* `TauCeti.SimplicialHomotopyCategory.homMk`: the morphism given by a vertex of a mapping
+* {forward_lean}`TauCeti.SimplicialHomotopyCategory C`: the homotopy category of a simplicially
+  enriched category $`C`.
+* {forward}`TauCeti.SimplicialHomotopyCategory.homEquiv`: its morphisms are the connected components
+  of the mapping simplicial sets.
+* {forward}`TauCeti.SimplicialHomotopyCategory.homMk`: the morphism given by a vertex of a mapping
   simplicial set.
-* `CategoryTheory.EnrichedFunctor.mapHomotopyCategory`: the functor of homotopy categories
+* {forward}`CategoryTheory.EnrichedFunctor.mapHomotopyCategory`: the functor of homotopy categories
   induced by an enriched functor.
 
 ## Main results
 
-* `TauCeti.SimplicialHomotopyCategory.homMk_eId` and
-  `TauCeti.SimplicialHomotopyCategory.homMk_comp_homMk`: identities and composites are the
+* {forward}`TauCeti.SimplicialHomotopyCategory.homMk_eId` and
+  {forward}`TauCeti.SimplicialHomotopyCategory.homMk_comp_homMk`: identities and composites are the
   components of the enriched identities and composites.
-* `CategoryTheory.EnrichedFunctor.mapHomotopyCategoryId` and
-  `CategoryTheory.EnrichedFunctor.mapHomotopyCategoryComp`: functoriality.
+* {forward}`CategoryTheory.EnrichedFunctor.mapHomotopyCategoryId` and
+  {forward}`CategoryTheory.EnrichedFunctor.mapHomotopyCategoryComp`: functoriality.
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, §1.1.4, where the homotopy category `hC` of a simplicial
+* J. Lurie, _Higher Topos Theory_, §1.1.4, where the homotopy category $`hC` of a simplicial
   category is enriched in the homotopy category of spaces; its underlying category, obtained by
   taking path components, is the category constructed here.
-* J. E. Bergner, *A model category structure on the category of simplicial categories*,
-  Trans. Amer. Math. Soc. 359 (2007), the category `π₀ C`.
+* J. E. Bergner, _A model category structure on the category of simplicial categories_,
+  Trans. Amer. Math. Soc. 359 (2007), the category $`\pi_0 C`.
 -/
 
 public section
@@ -67,18 +72,18 @@ noncomputable section
 
 variable (C : Type u) [EnrichedCategory SSet.{v} C]
 
-/-- The homotopy category of a category enriched over simplicial sets: it has the objects of `C`,
-and its morphisms are the connected components of the mapping simplicial sets. -/
+/-- The homotopy category of a category enriched over simplicial sets: it has the objects of
+{lean}`C`, and its morphisms are the connected components of the mapping simplicial sets. -/
 structure SimplicialHomotopyCategory where
-  /-- An object of `C` as an object of its homotopy category. -/
+  /-- An object of {lean}`C` as an object of its homotopy category. -/
   of ::
-  /-- The object of `C` underlying an object of its homotopy category. -/
+  /-- The object of {lean}`C` underlying an object of its homotopy category. -/
   as : C
 
 namespace SimplicialHomotopyCategory
 
-/-- The enrichment in types obtained by transporting the enrichment of `C` along the monoidal
-functor `SSet.π₀Functor`. -/
+/-- The enrichment in types obtained by transporting the enrichment of {lean}`C` along the monoidal
+functor {name}`SSet.π₀Functor`. -/
 instance : EnrichedCategory (Type v) (SimplicialHomotopyCategory C) where
   Hom X Y := SSet.π₀ (X.as ⟶[SSet.{v}] Y.as)
   id X := eId (Type v) (C := TransportEnrichment SSet.π₀Functor.{v} C) X.as
@@ -89,7 +94,7 @@ instance : EnrichedCategory (Type v) (SimplicialHomotopyCategory C) where
     e_assoc (Type v) (C := TransportEnrichment SSet.π₀Functor.{v} C) W.as X.as Y.as Z.as
 
 /-- The category structure is the one of the type-enriched category obtained by transporting the
-enrichment of `C` along the monoidal functor `SSet.π₀Functor`. -/
+enrichment of {lean}`C` along the monoidal functor {name}`SSet.π₀Functor`. -/
 instance : Category.{v} (SimplicialHomotopyCategory C) :=
   categoryOfEnrichedCategoryType _
 
@@ -100,15 +105,15 @@ sets. -/
 def homEquiv {X Y : SimplicialHomotopyCategory C} : (X ⟶ Y) ≃ SSet.π₀ (X.as ⟶[SSet.{v}] Y.as) :=
   Equiv.refl _
 
-/-- The identity of the homotopy category is the image of the unit of `SSet.π₀Functor` under the
-map of connected components of the enriched identity. -/
+/-- The identity of the homotopy category is the image of the unit of {name}`SSet.π₀Functor` under
+the map of connected components of the enriched identity. -/
 lemma id_def (X : SimplicialHomotopyCategory C) :
     𝟙 X = homEquiv.symm
       (SSet.mapπ₀ (eId SSet.{v} X.as) (Functor.LaxMonoidal.ε SSet.π₀Functor PUnit.unit)) :=
   (rfl)
 
-/-- Composition in the homotopy category is the tensorator of `SSet.π₀Functor` followed by the map
-of connected components of the enriched composition. -/
+/-- Composition in the homotopy category is the tensorator of {name}`SSet.π₀Functor` followed by the
+map of connected components of the enriched composition. -/
 lemma comp_def {X Y Z : SimplicialHomotopyCategory C} (f : X ⟶ Y) (g : Y ⟶ Z) :
     f ≫ g = homEquiv.symm (SSet.mapπ₀ (eComp SSet.{v} X.as Y.as Z.as)
       (Functor.LaxMonoidal.μ SSet.π₀Functor _ _ (homEquiv f, homEquiv g))) :=
@@ -171,7 +176,8 @@ noncomputable section
 variable {C : Type u} {D : Type u'} {E : Type u''} [EnrichedCategory SSet.{v} C]
   [EnrichedCategory SSet.{v} D] [EnrichedCategory SSet.{v} E]
 
-/-- An enriched functor sends the enriched identity of `X`, as a vertex, to that of `F.obj X`. -/
+/-- An enriched functor sends the enriched identity of {lean}`X`, as a vertex, to that of
+{lean}`F.obj X`. -/
 lemma map_app_eId_app (F : EnrichedFunctor SSet.{v} C D) (X : C) :
     (F.map X X).app (op ⦋0⦌) ((eId SSet.{v} X).app (op ⦋0⦌) PUnit.unit) =
       (eId SSet.{v} (F.obj X)).app (op ⦋0⦌) PUnit.unit :=
@@ -209,7 +215,7 @@ def mapHomotopyCategory (F : EnrichedFunctor SSet.{v} C D) :
 
 variable (F : EnrichedFunctor SSet.{v} C D)
 
-/-- The induced functor sends the object of `X` to the object of `F.obj X`. -/
+/-- The induced functor sends the object of {lean}`X` to the object of {lean}`F.obj X`. -/
 @[simp]
 lemma mapHomotopyCategory_obj_of (X : C) : F.mapHomotopyCategory.obj (of X) = of (F.obj X) :=
   (rfl)
@@ -220,7 +226,7 @@ lemma homEquiv_mapHomotopyCategory_map {X Y : SimplicialHomotopyCategory C} (f :
     homEquiv (F.mapHomotopyCategory.map f) = SSet.mapπ₀ (F.map X.as Y.as) (homEquiv f) :=
   (rfl)
 
-/-- The induced functor sends the morphism given by a vertex `f` to the morphism given by its
+/-- The induced functor sends the morphism given by a vertex {lean}`f` to the morphism given by its
 image under the map of mapping simplicial sets. -/
 @[simp]
 lemma mapHomotopyCategory_map_homMk {X Y : C} (f : (X ⟶[SSet.{v}] Y) _⦋0⦌) :
@@ -249,13 +255,13 @@ def mapHomotopyCategoryId : (EnrichedFunctor.id SSet.{v} C).mapHomotopyCategory 
     -- Both sides are `homMk f` up to the definition of the action on objects.
     exact (Category.comp_id _).trans (Category.id_comp _).symm
 
-/-- The components of `mapHomotopyCategoryId` are identities. -/
+/-- The components of {name}`mapHomotopyCategoryId` are identities. -/
 @[simp]
 lemma mapHomotopyCategoryId_hom_app (X : SimplicialHomotopyCategory C) :
     (mapHomotopyCategoryId (C := C)).hom.app X = 𝟙 X :=
   (rfl)
 
-/-- The components of the inverse of `mapHomotopyCategoryId` are identities. -/
+/-- The components of the inverse of {name}`mapHomotopyCategoryId` are identities. -/
 @[simp]
 lemma mapHomotopyCategoryId_inv_app (X : SimplicialHomotopyCategory C) :
     (mapHomotopyCategoryId (C := C)).inv.app X = 𝟙 X :=
@@ -270,14 +276,14 @@ def mapHomotopyCategoryComp (G : EnrichedFunctor SSet.{v} D E) :
     -- Both sides are `homMk (G.map (F.map f))` up to the definition of the action on objects.
     exact (Category.comp_id _).trans (Category.id_comp _).symm
 
-/-- The components of `F.mapHomotopyCategoryComp G` are identities. -/
+/-- The components of {lean}`F.mapHomotopyCategoryComp G` are identities. -/
 @[simp]
 lemma mapHomotopyCategoryComp_hom_app (G : EnrichedFunctor SSet.{v} D E)
     (X : SimplicialHomotopyCategory C) :
     (F.mapHomotopyCategoryComp G).hom.app X = 𝟙 (of (G.obj (F.obj X.as))) :=
   (rfl)
 
-/-- The components of the inverse of `F.mapHomotopyCategoryComp G` are identities. -/
+/-- The components of the inverse of {lean}`F.mapHomotopyCategoryComp G` are identities. -/
 @[simp]
 lemma mapHomotopyCategoryComp_inv_app (G : EnrichedFunctor SSet.{v} D E)
     (X : SimplicialHomotopyCategory C) :

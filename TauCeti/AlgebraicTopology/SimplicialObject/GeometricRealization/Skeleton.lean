@@ -14,31 +14,44 @@ public import TauCeti.Topology.Category.TopCat.Normal
 public import TauCeti.Topology.Compactness.Paracompact
 import TauCeti.Topology.Compactness.Lindelof
 import TauCeti.Topology.Convenient.CompactlyGenerated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normal form, skeletal filtration, and point-set topology of thin geometric realization
 
-Every point of `X.geometricRealization` decomposes uniquely into a dimension `d`, a nondegenerate
-`d`-simplex of `X ⋙ forget TopCat`, and a point of `toTopInterior ⦋d⦌`
-(`geometricRealization.NormalForm.realizationEquiv`). Consequently, any levelwise injective morphism
-(respectively closed embedding) `φ : Y ⟶ X` induces an injective map (respectively closed embedding)
-`|φ| : |Y| ⟶ |X|` with no backwards-closure hypothesis (`geometricRealization.map_injective`,
-`geometricRealization.isClosedEmbedding_map`), and whenever every `X _⦋n⦌` is `T1`, `|X|` is `T1`
-and compact subsets lie in the image of a single stage of `geometricRealization.skeleton X`.
+Every point of $`|X|` decomposes uniquely into a dimension $`d`, a nondegenerate $`d`-simplex of
+$`X \ggg \operatorname{forget}(\mathrm{TopCat})`, and a point of
+$`\operatorname{toTopInterior}([d])`
+({forward (full := CategoryTheory.SimplicialObject.geometricRealization.NormalForm.realizationEquiv)}`geometricRealization.NormalForm.realizationEquiv`).
+Consequently, any levelwise injective morphism (respectively closed embedding)
+$`\varphi : Y \longrightarrow X` induces an injective map (respectively closed embedding)
+$`|\varphi| : |Y| \longrightarrow |X|` with no backwards-closure hypothesis
+({forward (full := CategoryTheory.SimplicialObject.geometricRealization.map_injective)}`geometricRealization.map_injective`,
+{forward (full := CategoryTheory.SimplicialObject.geometricRealization.isClosedEmbedding_map)}`geometricRealization.isClosedEmbedding_map`),
+and whenever every $`X_n` is $`T_1`, $`|X|` is $`T_1` and compact subsets lie in the image of a
+single stage of
+{forward_lean (ns := CategoryTheory.SimplicialObject.geometricRealization.skeleton)}`geometricRealization.skeleton X`.
 
-When all degeneracies `X.σ j` are closed embeddings, stage `n + 1` of `skeleton X` is the pushout
-of stage `n` and `X _⦋n + 1⦌ × Δⁿ⁺¹` along the closed subspace `geometricRealization.attachingSet`
-(`geometricRealization.isPushout_skeleton_succ`). Hence every stage inclusion is a closed embedding,
-continuous maps from compact spaces factor continuously through a single stage
-(`geometricRealization.exists_lift_skeleton_of_compactSpace`), and whenever each `X _⦋n⦌ × Δⁿ` is
-`T4`, `X.geometricRealization` is `T4` — hence Hausdorff, and paracompact when Lindelöf — in its
-colimit topology (`geometricRealization.instT4Space`).
+When all degeneracies $`\sigma_j` of $`X` are closed embeddings, stage $`n + 1` of
+{forward_lean (ns := CategoryTheory.SimplicialObject.geometricRealization.skeleton)}`skeleton X` is
+the pushout of stage $`n` and $`X_{n+1} \times \Delta^{n+1}` along the closed subspace
+{forward (full := CategoryTheory.SimplicialObject.geometricRealization.attachingSet)}`geometricRealization.attachingSet`
+({forward (full := CategoryTheory.SimplicialObject.geometricRealization.isPushout_skeleton_succ)}`geometricRealization.isPushout_skeleton_succ`).
+Hence every stage inclusion is a closed embedding, continuous maps from compact spaces factor
+continuously through a single stage
+({forward (full := CategoryTheory.SimplicialObject.geometricRealization.exists_lift_skeleton_of_compactSpace)}`geometricRealization.exists_lift_skeleton_of_compactSpace`),
+and whenever each $`X_n \times \Delta^n` is $`T_4`,
+{name (full := CategoryTheory.SimplicialObject.geometricRealization)}`geometricRealization` of $`X`
+is $`T_4` — hence Hausdorff, and paracompact when Lindelöf — in its colimit topology
+({forward (full := CategoryTheory.SimplicialObject.geometricRealization.instT4Space)}`geometricRealization.instT4Space`).
 
 ## References
 
-* J. Milnor, *The geometric realization of a semi-simplicial complex*, Ann. of Math. **65** (1957).
-* J. P. May, *The Geometry of Iterated Loop Spaces*, LNM **271**, Springer, 1972, §11.1–11.2.
-* G. Segal, *Categories and cohomology theories*, Topology **13** (1974), 293–312, Appendix A.
+* J. Milnor, _The geometric realization of a semi-simplicial complex_, Ann. of Math. *65* (1957).
+* J. P. May, _The Geometry of Iterated Loop Spaces_, LNM *271*, Springer, 1972, §11.1–11.2.
+* G. Segal, _Categories and cohomology theories_, Topology *13* (1974), 293–312, Appendix A.
 -/
 
 public noncomputable section
@@ -62,21 +75,22 @@ private theorem toTop_map_comp_apply {a b c : SimplexCategory} (f : a ⟶ b) (g 
 
 section NormalForm
 
-/-- A normal form for a point of `X.geometricRealization`: a dimension `d`, a nondegenerate
-`d`-simplex of `X ⋙ forget TopCat`, and a point in the open interior of `Δᵈ`. -/
+/-- A normal form for a point of {lean}`X.geometricRealization`: a dimension $`d`, a nondegenerate
+$`d`-simplex of {lean}`X ⋙ forget TopCat`, and a point in the open interior of $`\Delta^d`. -/
 @[ext] structure NormalForm : Type u where
   /-- Dimension of the normal form. -/
   dim : ℕ
   /-- Nondegenerate simplex of the normal form. -/
   simplex : SSet.nonDegenerate (X ⋙ forget TopCat) dim
-  /-- Interior coordinates in the standard topological simplex `Δᵈ`. -/
+  /-- Interior coordinates in the standard topological simplex $`\Delta^d`. -/
   point : toTopInterior.{u} ⦋dim⦌
 
-/-- The point of `X.geometricRealization` represented by a normal form. -/
+/-- The point of {lean}`X.geometricRealization` represented by a normal form. -/
 def NormalForm.toRealization (c : NormalForm X) : X.geometricRealization :=
   ι X c.dim (c.simplex.val, c.point.val)
 
-/-- `NormalForm.toRealization` applies the characteristic map in the normal form's dimension. -/
+/-- {name}`NormalForm.toRealization` applies the characteristic map in the normal form's dimension.
+-/
 theorem NormalForm.toRealization_def (c : NormalForm X) :
     c.toRealization X = ι X c.dim (c.simplex.val, c.point.val) := (rfl)
 
@@ -126,7 +140,7 @@ private theorem IsNormalForm.of_map {X : SimplicialObject TopCat.{u}} {m n : ℕ
   · conv_lhs => rw [map_op_comp_apply X, ← hfac, ← map_op_comp_apply X, hx', map_op_comp_apply X]
   · rw [← toTop_map_comp_apply, hp']
 
-/-- The canonical normal form associated to a point of `X.geometricRealization`. -/
+/-- The canonical normal form associated to a point of {lean}`X.geometricRealization`. -/
 def normalForm : X.geometricRealization → NormalForm X :=
   descFun (fun _ p ↦ (exists_isNormalForm X p.1 p.2).choose) fun _ _ f x t ↦
     (exists_isNormalForm X (X.map f.op x) t).choose_spec.unique
@@ -140,8 +154,8 @@ private theorem isNormalForm_normalForm_ι {n : ℕ} (x : X _⦋n⦌) (t : toTop
     normalForm X (c.toRealization X) = c :=
   (isNormalForm_normalForm_ι X c.simplex.val c.point.val).unique (IsNormalForm.self X c)
 
-/-- Evaluating `normalForm` on a nondegenerate simplex and an interior point recovers that normal
-form. -/
+/-- Evaluating {name}`normalForm` on a nondegenerate simplex and an interior point recovers that
+normal form. -/
 @[simp] theorem normalForm_ι_of_nonDegenerate {n : ℕ} {x : X _⦋n⦌}
     (hx : x ∈ SSet.nonDegenerate (X ⋙ forget TopCat) n) {t : toTop.{u}.obj ⦋n⦌}
     (ht : t ∈ toTopInterior.{u} ⦋n⦌) : normalForm X (ι X n (x, t)) = ⟨n, ⟨x, hx⟩, ⟨t, ht⟩⟩ :=
@@ -153,7 +167,7 @@ form. -/
   rcases isNormalForm_normalForm_ι X x t with ⟨k, μ, _, u, _, π, _, ht, hx, hp⟩
   rw [NormalForm.toRealization, ← hp, ← ι_map, ← hx, ι_map, ht]
 
-/-- **Canonical normal-form decomposition of thin geometric realization.** Every point of `|X|` is
+/-- *Canonical normal-form decomposition of thin geometric realization.* Every point of $`|X|` is
 represented by a unique nondegenerate simplex together with a point in the open simplex interior. -/
 @[expose, simps] def NormalForm.realizationEquiv : NormalForm X ≃ X.geometricRealization :=
   ⟨NormalForm.toRealization X, normalForm X, normalForm_toRealization X, toRealization_normalForm X⟩
@@ -180,9 +194,9 @@ private theorem normalForm_map (hinj : ∀ n : ℕ, Function.Injective (φ.app (
   conv_lhs => rw [← toRealization_normalForm Y q]
   exact (map_ι φ _ _ _) ▸ normalForm_toRealization X (mapNormalForm hinj (normalForm Y q))
 
-/-- **Injectivity for thin geometric realization.** Any levelwise injective morphism `φ : Y ⟶ X`
-of simplicial spaces induces an injective map `|φ| : |Y| ⟶ |X|`, with no backwards-closure
-hypothesis. -/
+/-- *Injectivity for thin geometric realization.* Any levelwise injective morphism
+$`\varphi : Y \longrightarrow X` of simplicial spaces induces an injective map
+$`|\varphi| : |Y| \longrightarrow |X|`, with no backwards-closure hypothesis. -/
 theorem map_injective (hinj : ∀ n : ℕ, Function.Injective (φ.app (op ⦋n⦌))) :
     Function.Injective (map φ) := fun q₁ q₂ h ↦ by
   have hc := (normalForm_map hinj q₁).symm.trans ((congrArg (normalForm X) h).trans
@@ -217,9 +231,9 @@ private theorem preimage_ι_image_map_eq_iUnion
     obtain ⟨hφy, rfl⟩ := hxy; obtain ⟨rfl, rfl⟩ := hxt
     exact ⟨ι Y m.val (y, u), hyW, by rw [map_ι, hφy, ι_map]⟩
 
-/-- **Closed restriction for thin geometric realization.** Any levelwise closed embedding
-`φ : Y ⟶ X` of simplicial spaces induces a closed embedding `|φ| : |Y| ⟶ |X|`, with no
-backwards-closure hypothesis. -/
+/-- *Closed restriction for thin geometric realization.* Any levelwise closed embedding
+$`\varphi : Y \longrightarrow X` of simplicial spaces induces a closed embedding
+$`|\varphi| : |Y| \longrightarrow |X|`, with no backwards-closure hypothesis. -/
 theorem isClosedEmbedding_map (hφ : ∀ n : ℕ, IsClosedEmbedding (φ.app (op ⦋n⦌))) :
     IsClosedEmbedding (map φ) := by
   have hinj : ∀ n : ℕ, Function.Injective (φ.app (op ⦋n⦌)) := fun n ↦ (hφ n).injective
@@ -242,8 +256,9 @@ private inductive SkeletonRel (n : ℕ) :
   | mk {l k : ℕ} (hl : l ≤ n) (hk : k ≤ n) (f : ⦋l⦌ ⟶ ⦋k⦌) (x : X _⦋k⦌) (t : toTop.{u}.obj ⦋l⦌) :
       SkeletonRel n ⟨⟨l, hl⟩, X.map f.op x, t⟩ ⟨⟨k, hk⟩, x, toTop.map f t⟩
 
-/-- The skeletal filtration `n ↦ skₙ |X|` of `X.geometricRealization`: stage `n` is the quotient
-of `Σ k ≤ n, X _⦋k⦌ × Δᵏ` by the simplicial identifications in degrees at most `n`. -/
+/-- The skeletal filtration $`n \mapsto sk_n |X|` of {lean}`X.geometricRealization`: stage $`n` is
+the quotient of $`\Sigma_{k \le n}\, X_k \times \Delta^k` by the simplicial identifications in
+degrees at most $`n`. -/
 def skeleton : ℕ ⥤ TopCat.{u} where
   obj n := TopCat.of (Quot (SkeletonRel X n))
   map {m n} f := TopCat.ofHom
@@ -258,7 +273,7 @@ def skeleton : ℕ ⥤ TopCat.{u} where
   map_id _ := by ext q; induction q using Quot.ind with | mk _ => rfl
   map_comp _ _ := by ext q; induction q using Quot.ind with | mk _ => rfl
 
-/-- Characteristic map `X _⦋k⦌ × Δᵏ → skₙ |X|` for `k ≤ n`. -/
+/-- Characteristic map $`X_k \times \Delta^k \to sk_n |X|` for $`k \le n`. -/
 def skeleton.ι (n : ℕ) {k : ℕ} (hk : k ≤ n) : C(X _⦋k⦌ × toTop.{u}.obj ⦋k⦌, (skeleton X).obj n) :=
   ⟨fun p ↦ Quot.mk (SkeletonRel X n) ⟨⟨k, hk⟩, p⟩, continuous_quot_mk.comp continuous_sigmaMk⟩
 
@@ -272,7 +287,8 @@ theorem skeleton.ι_jointly_surjective {n : ℕ} (q : (skeleton X).obj n) :
       skeleton.ι X n hk (x, t) = q := by
   induction q using Quot.ind with | mk p => exact ⟨p.1.val, p.1.property, p.2.1, p.2.2, rfl⟩
 
-/-- The `n`-skeleton carries the quotient topology from `Σ k : {k // k ≤ n}, X _⦋k⦌ × Δᵏ`. -/
+/-- The {lean}`n`-skeleton carries the quotient topology from
+$`\Sigma_{k : \{k \mid k \le n\}}\, X_k \times \Delta^k`. -/
 theorem skeleton.isQuotientMap_sigma (n : ℕ) :
     IsQuotientMap fun p : Σ k : {k : ℕ // k ≤ n}, X _⦋k.val⦌ × toTop.{u}.obj ⦋k.val⦌ ↦
       skeleton.ι X n p.1.property p.2 := isQuotientMap_quot_mk
@@ -302,8 +318,9 @@ variable (n : ℕ) {Z : Type*} [TopologicalSpace Z]
   (hg : ∀ ⦃l k : ℕ⦄ (hl : l ≤ n) (hk : k ≤ n) (f : ⦋l⦌ ⟶ ⦋k⦌) (x : X _⦋k⦌)
     (t : toTop.{u}.obj ⦋l⦌), g l hl (X.map f.op x, t) = g k hk (x, toTop.map f t))
 
-/-- Universal property of the `n`-skeleton: continuous maps `X _⦋k⦌ × Δᵏ → Z` (`k ≤ n`) compatible
-with all simplicial operators in degrees at most `n` descend to a continuous map `skₙ |X| → Z`. -/
+/-- Universal property of the {lean}`n`-skeleton: continuous maps $`X_k \times \Delta^k \to Z`
+($`k \le n`) compatible with all simplicial operators in degrees at most {lean}`n` descend to a
+continuous map $`sk_n |X| \to Z`. -/
 def skeleton.desc : C((skeleton X).obj n, Z) where
   toFun := Quot.lift (fun p ↦ g p.1.val p.1.property p.2)
     (by rintro _ _ ⟨hl, hk, f, x, t⟩; exact hg hl hk f x t)
@@ -319,7 +336,8 @@ end Desc
     (p : X _⦋k⦌ × toTop.{u}.obj ⦋k⦌) :
     (skeleton X).map f (skeleton.ι X m hk p) = skeleton.ι X n (hk.trans (leOfHom f)) p := (rfl)
 
-/-- Characteristic morphism `TopCat.of (X _⦋k⦌ × Δᵏ) ⟶ skₙ |X|` in `TopCat` for `k ≤ n`. -/
+/-- Characteristic morphism $`X_k \times \Delta^k \longrightarrow sk_n |X|` in {name}`TopCat` for
+$`k \le n`. -/
 def skeleton.ιHom (n : ℕ) {k : ℕ} (hk : k ≤ n) :
     TopCat.of (X _⦋k⦌ × toTop.{u}.obj ⦋k⦌) ⟶ (skeleton X).obj n :=
   ConcreteCategory.ofHom (skeleton.ι X n hk)
@@ -327,7 +345,7 @@ def skeleton.ιHom (n : ℕ) {k : ℕ} (hk : k ≤ n) :
 @[simp] theorem skeleton.ιHom_apply (n : ℕ) {k : ℕ} (hk : k ≤ n) (p : X _⦋k⦌ × toTop.{u}.obj ⦋k⦌) :
     skeleton.ιHom X n hk p = skeleton.ι X n hk p := (rfl)
 
-/-- Stage inclusion morphism `skₙ |X| ⟶ |X|` in `TopCat`. -/
+/-- Stage inclusion morphism $`sk_n |X| \longrightarrow |X|` in {name}`TopCat`. -/
 def skeleton.toRealization (n : ℕ) : (skeleton X).obj n ⟶ X.geometricRealization :=
   TopCat.ofHom <| skeleton.desc X n (fun k _ ↦ geometricRealization.ι X k)
     fun _ _ _ _ f x t ↦ geometricRealization.ι_map X f x t
@@ -346,7 +364,7 @@ instance (n : ℕ) [∀ k : {k : ℕ // k ≤ n}, LindelofSpace (X _⦋k.val⦌)
     fun _ ↦ inferInstance
   Quot.lindelofSpace
 
-/-- The canonical cocone exhibiting `X.geometricRealization` above `skeleton X`. -/
+/-- The canonical cocone exhibiting {lean}`X.geometricRealization` above {lean}`skeleton X`. -/
 @[expose, simps] def skeletonCocone : Cocone (skeleton X) where
   pt := X.geometricRealization
   ι := { app := skeleton.toRealization X
@@ -369,7 +387,8 @@ private def skeletonCoconeDesc (s : Cocone (skeleton X)) : X.geometricRealizatio
     skeletonCoconeDesc X s (ι X n p) = s.ι.app n (skeleton.ι X n le_rfl p) := by
   simp [skeletonCoconeDesc]
 
-/-- `X.geometricRealization` is the colimit in `TopCat` of its skeletal filtration `skeleton X`. -/
+/-- {lean}`X.geometricRealization` is the colimit in {name}`TopCat` of its skeletal filtration
+{lean}`skeleton X`. -/
 def isColimitSkeletonCocone : IsColimit (skeletonCocone X) where
   desc s := skeletonCoconeDesc X s
   fac s n := by
@@ -392,7 +411,7 @@ private theorem skeleton_ι_eq_normalForm {n k : ℕ} (hk : k ≤ n) (x : X _⦋
   refine ⟨(le_of_epi π).trans hr, ?_⟩
   rw [← ht, ← skeleton.ι_map X n hr hk μ, hx, skeleton.ι_map X n hr _ π, hp]
 
-/-- Every stage inclusion `skₙ |X| ⟶ |X|` is unconditionally injective. -/
+/-- Every stage inclusion $`sk_n |X| \longrightarrow |X|` is unconditionally injective. -/
 theorem skeleton.toRealization_injective (n : ℕ) :
     Function.Injective (skeleton.toRealization X n) := fun q₁ q₂ h ↦ by
   obtain ⟨k₁, hk₁, x₁, t₁, rfl⟩ := skeleton.ι_jointly_surjective X q₁
@@ -404,14 +423,16 @@ theorem skeleton.toRealization_injective (n : ℕ) :
     (hreal ▸ isNormalForm_normalForm_ι X x₂ t₂)
   exact heq₁.trans heq₂.symm
 
-/-- Every skeletal transition map `skₘ |X| ⟶ skₙ |X|` (`m ≤ n`) is unconditionally injective. -/
+/-- Every skeletal transition map $`sk_m |X| \longrightarrow sk_n |X|` ($`m \le n`) is
+unconditionally injective. -/
 theorem skeleton_map_injective {m n : ℕ} (hmn : m ≤ n) :
     Function.Injective ((skeleton X).map (homOfLE hmn)) :=
   .of_comp (f := skeleton.toRealization X n) <| by
     rw [← TopCat.coe_comp, skeleton_map_comp_toRealization]
     exact skeleton.toRealization_injective X m
 
-/-- The `0`-skeleton of `X.geometricRealization` is isomorphic in `TopCat` to `X _⦋0⦌`. -/
+/-- The $`0`-skeleton of {lean}`X.geometricRealization` is isomorphic in {name}`TopCat` to
+{lean}`X _⦋0⦌`. -/
 def skeletonZeroIso : (skeleton X).obj 0 ≅ X _⦋0⦌ where
   hom := ConcreteCategory.ofHom (C := TopCat) <| skeleton.desc X 0
     (fun k _ ↦ (X.map (SimplexCategory.const ⦋0⦌ ⦋k⦌ 0).op).hom.comp ContinuousMap.fst)
@@ -441,8 +462,8 @@ end Skeleton
 
 section Pushout
 
-/-- The attaching locus inside `X _⦋n⦌ × Δⁿ`: points whose simplex is degenerate or whose
-barycentric coordinates lie in the topological boundary `∂Δⁿ`. -/
+/-- The attaching locus inside $`X_n \times \Delta^n`: points whose simplex is degenerate or whose
+barycentric coordinates lie in the topological boundary $`\partial\Delta^n`. -/
 def attachingSet (n : ℕ) : Set (X _⦋n⦌ × toTop.{u}.obj ⦋n⦌) :=
   SSet.degenerate (X ⋙ forget TopCat) n ×ˢ univ ∪ univ ×ˢ toTopBoundary.{u} ⦋n⦌
 
@@ -455,8 +476,8 @@ theorem attachingSet_def (n : ℕ) :
       p.1 ∈ SSet.degenerate (X ⋙ forget TopCat) n ∨ p.2 ∈ toTopBoundary.{u} ⦋n⦌ := by
   simp [attachingSet]
 
-/-- If the degenerate `n`-simplices form a closed subset of `X _⦋n⦌`, the attaching locus is closed
-in `X _⦋n⦌ × Δⁿ`. -/
+/-- If the degenerate {lean}`n`-simplices form a closed subset of {lean}`X _⦋n⦌`, the attaching
+locus is closed in $`X_n \times \Delta^n`. -/
 theorem isClosed_attachingSet {n : ℕ}
     (hdeg : IsClosed (X := X _⦋n⦌) (SSet.degenerate (X ⋙ forget TopCat) n)) :
     IsClosed (attachingSet X n) :=
@@ -537,8 +558,8 @@ private theorem continuous_attachingFun {n : ℕ}
       (SimplexCategory.δ i))).isClosedMap _ (hF.preimage <| (skeleton.ι X n le_rfl).continuous.comp
       (((X.δ i).hom.continuous.comp continuous_fst).prodMk continuous_snd))
 
-/-- The continuous attaching map `attachingSet X (n + 1) ⟶ skₙ |X|` when all degeneracies in
-degree `n` are closed embeddings. -/
+/-- The continuous attaching map $`\operatorname{attachingSet}(X, n + 1) \longrightarrow sk_n |X|`
+when all degeneracies in degree {lean}`n` are closed embeddings. -/
 def attachingMap (n : ℕ) (hσ : ∀ j : Fin (n + 1), IsClosedEmbedding (X.σ j)) :
     TopCat.of (attachingSet X (n + 1)) ⟶ (skeleton X).obj n :=
   TopCat.ofHom ⟨attachingFun X n, continuous_attachingFun X hσ⟩
@@ -554,14 +575,15 @@ theorem attachingMap_comp_skeleton_map (n : ℕ) (hσ : ∀ j : Fin (n + 1), IsC
       TopCat.ofHom ⟨Subtype.val, continuous_subtypeVal⟩ ≫ skeleton.ιHom X (n + 1) le_rfl := by
   ext a; exact attachingFun_spec X a
 
-/-- Evaluating `attachingMap` on a simplex factored through degree `k ≤ n`. -/
+/-- Evaluating {name}`attachingMap` on a simplex factored through degree $`k \le n`. -/
 @[simp] theorem attachingMap_map_left {n k : ℕ} (hσ : ∀ j : Fin (n + 1), IsClosedEmbedding (X.σ j))
     (hk : k ≤ n) (f : ⦋n + 1⦌ ⟶ ⦋k⦌) (y : X _⦋k⦌) (t : toTop.{u}.obj ⦋n + 1⦌)
     (h : (X.map f.op y, t) ∈ attachingSet X (n + 1)) :
     attachingMap X n hσ ⟨(X.map f.op y, t), h⟩ = skeleton.ι X n hk (y, toTop.map f t) :=
   attachingFun_map_left X hk f y t h
 
-/-- Evaluating `attachingMap` on coordinates in the image of a morphism from degree `l ≤ n`. -/
+/-- Evaluating {name}`attachingMap` on coordinates in the image of a morphism from degree
+$`l \le n`. -/
 @[simp↓] theorem attachingMap_map_right {n l : ℕ}
     (hσ : ∀ j : Fin (n + 1), IsClosedEmbedding (X.σ j)) (hl : l ≤ n) (f : ⦋l⦌ ⟶ ⦋n + 1⦌)
     (x : X _⦋n + 1⦌) (u : toTop.{u}.obj ⦋l⦌) (h : (x, toTop.map f u) ∈ attachingSet X (n + 1)) :
@@ -644,9 +666,10 @@ private theorem skeletonSuccDesc_ι_of_le {k : ℕ} (hk' : k ≤ n + 1) (hk : k 
 
 end PushoutDesc
 
-/-- **Skeletal pushout theorem.** When all degeneracies `X.σ j` in degree `n` are closed embeddings,
-stage `n + 1` of the skeletal filtration is the pushout in `TopCat` of stage `n` and
-`X _⦋n + 1⦌ × Δⁿ⁺¹` along the closed attaching subspace `attachingSet X (n + 1)`. -/
+/-- *Skeletal pushout theorem.* When all degeneracies $`\sigma_j` of $`X` in degree {lean}`n` are
+closed embeddings, stage $`n + 1` of the skeletal filtration is the pushout in {name}`TopCat` of
+stage {lean}`n` and $`X_{n+1} \times \Delta^{n+1}` along the closed attaching subspace
+{lean}`attachingSet X (n + 1)`. -/
 theorem isPushout_skeleton_succ (n : ℕ) (hσ : ∀ j : Fin (n + 1), IsClosedEmbedding (X.σ j)) :
     IsPushout (attachingMap X n hσ) (TopCat.ofHom ⟨Subtype.val, continuous_subtypeVal⟩)
       ((skeleton X).map (homOfLE (Nat.le_succ n))) (skeleton.ιHom X (n + 1) le_rfl) := by
@@ -691,11 +714,12 @@ private theorem isClosed_preimage_ι_singleton (p : X.geometricRealization) (n :
     (isClosedEmbedding_toTop_map_of_mono μ).isClosedMap _
       (isClosed_singleton.preimage (toTop.map π).hom.continuous)
 
-/-- If each level `X _⦋n⦌` is `T1`, then `|X|` is `T1` in its colimit topology. -/
+/-- If each level $`X_n` is $`T_1`, then $`|X|` is $`T_1` in its colimit topology. -/
 instance instT1Space [∀ n : ℕ, T1Space (X _⦋n⦌)] : T1Space X.geometricRealization :=
   ⟨fun p ↦ (isClosed_iff X).mpr fun n ↦ isClosed_preimage_ι_singleton X p n⟩
 
-/-- If each level `X _⦋k⦌` (`k ≤ n`) is `T1`, stage `skₙ |X|` of the skeletal filtration is `T1`. -/
+/-- If each level $`X_k` ($`k \le n`) is $`T_1`, stage $`sk_n |X|` of the skeletal filtration is
+$`T_1`. -/
 instance instT1SpaceSkeleton (n : ℕ) [hT : ∀ k : {k : ℕ // k ≤ n}, T1Space (X _⦋k.val⦌)] :
     T1Space ((skeleton X).obj n) := ⟨fun q ↦ (skeleton.isClosed_iff X).mpr fun k hk ↦ by
   have : ∀ m : {m : ℕ // m ≤ k}, T1Space (X _⦋m.val⦌) := fun m ↦ hT ⟨m.val, m.property.trans hk⟩
@@ -703,24 +727,24 @@ instance instT1SpaceSkeleton (n : ℕ) [hT : ∀ k : {k : ℕ // k ≤ n}, T1Spa
     ext p; simp [← (skeleton.toRealization_injective X n).eq_iff]
   rw [hpre]; exact isClosed_preimage_ι_singleton X (skeleton.toRealization X n q) k⟩
 
-/-- Every compact subset of `|X|` lies in a single skeleton `skₙ |X|` whenever each `X _⦋n⦌` is
-`T1`, with no hypothesis on degeneracies. -/
+/-- Every compact subset of $`|X|` lies in a single skeleton $`sk_n |X|` whenever each $`X_n` is
+$`T_1`, with no hypothesis on degeneracies. -/
 theorem exists_subset_range_skeleton_toRealization_of_isCompact [∀ n : ℕ, T1Space (X _⦋n⦌)]
     {K : Set X.geometricRealization} (hK : IsCompact K) :
     ∃ n : ℕ, K ⊆ range (skeleton.toRealization X n) :=
   TauCeti.TopCat.exists_subset_range_ι_of_isCompact
     (fun _ _ hij ↦ skeleton_map_injective X hij) (isColimitSkeletonCocone X) hK
 
-/-- If all degeneracies in degree `n` are closed embeddings, `skₙ |X| ⟶ skₙ₊₁ |X|` is a closed
-embedding. -/
+/-- If all degeneracies in degree {lean}`n` are closed embeddings,
+$`sk_n |X| \longrightarrow sk_{n+1} |X|` is a closed embedding. -/
 theorem isClosedEmbedding_skeleton_map_succ {n : ℕ}
     (hσ : ∀ j : Fin (n + 1), IsClosedEmbedding (X.σ j)) :
     IsClosedEmbedding ((skeleton X).map (homOfLE n.le_succ)) :=
   TauCeti.TopCat.isClosedEmbedding_of_isPushout (isPushout_skeleton_succ X n hσ)
     (isClosed_attachingSet X (X.isClosed_degenerate_succ hσ)).isClosedEmbedding_subtypeVal
 
-/-- If all degeneracies in degrees `m ≤ k < n` are closed embeddings, `skₘ |X| ⟶ skₙ |X|` is a
-closed embedding. -/
+/-- If all degeneracies in degrees $`m \le k < n` are closed embeddings,
+$`sk_m |X| \longrightarrow sk_n |X|` is a closed embedding. -/
 theorem isClosedEmbedding_skeleton_map {m n : ℕ} (hmn : m ≤ n)
     (hσ : ∀ {k : ℕ}, m ≤ k → k < n → ∀ j : Fin (k + 1), IsClosedEmbedding (X.σ j)) :
     IsClosedEmbedding ((skeleton X).map (homOfLE hmn)) := by
@@ -731,8 +755,8 @@ theorem isClosedEmbedding_skeleton_map {m n : ℕ} (hmn : m ≤ n)
     exact (isClosedEmbedding_skeleton_map_succ X (hσ hmn (Nat.lt_succ_self n))).comp
       (ih fun h1 h2 ↦ hσ h1 (Nat.lt_succ_of_lt h2))
 
-/-- If each `X _⦋k⦌ × Δᵏ` (`k ≤ n`) is normal and all degeneracies in degrees `k < n` are closed
-embeddings, stage `skₙ |X|` is normal. -/
+/-- If each $`X_k \times \Delta^k` ($`k \le n`) is normal and all degeneracies in degrees $`k < n`
+are closed embeddings, stage $`sk_n |X|` is normal. -/
 theorem normalSpace_skeleton (n : ℕ)
     (hσ : ∀ {k : ℕ}, k < n → ∀ j : Fin (k + 1), IsClosedEmbedding (X.σ j))
     [hN : ∀ k : {k : ℕ // k ≤ n}, NormalSpace (X _⦋k.val⦌ × toTop.{u}.obj ⦋k.val⦌)] :
@@ -755,23 +779,23 @@ section ClosedDegeneracies
 variable (hσ : ∀ {n : ℕ} (j : Fin (n + 1)), IsClosedEmbedding (X.σ j))
 include hσ
 
-/-- If all degeneracies of `X` are closed embeddings, every stage inclusion `skₙ |X| ⟶ |X|` is a
-closed embedding. -/
+/-- If all degeneracies of {lean}`X` are closed embeddings, every stage inclusion
+$`sk_n |X| \longrightarrow |X|` is a closed embedding. -/
 theorem isClosedEmbedding_skeleton_toRealization (n : ℕ) :
     IsClosedEmbedding (skeleton.toRealization X n) :=
   TauCeti.TopCat.isClosedEmbedding_ι_of_isColimit_of_succ
     (fun _ ↦ isClosedEmbedding_skeleton_map_succ X hσ) (isColimitSkeletonCocone X) n
 
-/-- Every continuous map from a compact space into `|X|` factors continuously through a single
-skeleton `skₙ |X|` when each `X _⦋n⦌` is `T1` and all degeneracies are closed embeddings. -/
+/-- Every continuous map from a compact space into $`|X|` factors continuously through a single
+skeleton $`sk_n |X|` when each $`X_n` is $`T_1` and all degeneracies are closed embeddings. -/
 theorem exists_lift_skeleton_of_compactSpace [∀ n : ℕ, T1Space (X _⦋n⦌)]
     {K : Type*} [TopologicalSpace K] [CompactSpace K] (g : C(K, X.geometricRealization)) :
     ∃ (n : ℕ) (g' : C(K, (skeleton X).obj n)), (skeleton.toRealization X n).hom.comp g' = g :=
   TauCeti.TopCat.exists_lift_of_compactSpace (isColimitSkeletonCocone X)
     (fun n ↦ (isClosedEmbedding_skeleton_toRealization X hσ n).isEmbedding) g
 
-/-- If each `X _⦋n⦌ × Δⁿ` is normal and all degeneracies are closed embeddings, `|X|` is normal in
-its colimit topology. -/
+/-- If each $`X_n \times \Delta^n` is normal and all degeneracies are closed embeddings, $`|X|` is
+normal in its colimit topology. -/
 theorem normalSpace [∀ n : ℕ, NormalSpace (X _⦋n⦌ × toTop.{u}.obj ⦋n⦌)] :
     NormalSpace X.geometricRealization := by
   have := fun n ↦ normalSpace_skeleton X n (fun _ ↦ hσ)
@@ -780,9 +804,9 @@ theorem normalSpace [∀ n : ℕ, NormalSpace (X _⦋n⦌ × toTop.{u}.obj ⦋n�
 
 end ClosedDegeneracies
 
-/-- **Separation of thin geometric realization.** If each `X _⦋n⦌ × Δⁿ` is `T4`, `|X|` is `T4` —
-and hence Hausdorff, and paracompact whenever each `X _⦋n⦌ × Δⁿ` is Lindelöf — in its actual
-colimit topology. -/
+/-- *Separation of thin geometric realization.* If each $`X_n \times \Delta^n` is $`T_4`, $`|X|` is
+$`T_4` — and hence Hausdorff, and paracompact whenever each $`X_n \times \Delta^n` is Lindelöf — in
+its actual colimit topology. -/
 instance instT4Space [∀ n : ℕ, T4Space (X _⦋n⦌ × toTop.{u}.obj ⦋n⦌)] :
     T4Space X.geometricRealization := by
   have : ∀ n : ℕ, T2Space (X _⦋n⦌) :=
@@ -792,9 +816,9 @@ instance instT4Space [∀ n : ℕ, T4Space (X _⦋n⦌ × toTop.{u}.obj ⦋n⦌)
 
 section Levelwise
 
-/-- For any fixed test-space universe `v`, stage `skₙ |X|` of the skeletal filtration satisfies
-`UCompactlyGeneratedSpace.{v}` whenever each level `X _⦋k⦌` (`k ≤ n`) satisfies
-`UCompactlyGeneratedSpace.{v}`. -/
+/-- For any fixed test-space universe $`v`, stage $`sk_n |X|` of the skeletal filtration satisfies
+{forward_lean}`UCompactlyGeneratedSpace.{v}` whenever each level $`X_k` ($`k \le n`) satisfies
+{forward_lean}`UCompactlyGeneratedSpace.{v}`. -/
 instance instUCompactlyGeneratedSpaceSkeleton.{v} (n : ℕ)
     [∀ k : {k : ℕ // k ≤ n}, UCompactlyGeneratedSpace.{v} (X _⦋k.val⦌)] :
     UCompactlyGeneratedSpace.{v} ((skeleton X).obj n) :=
@@ -804,7 +828,7 @@ instance instUCompactlyGeneratedSpaceSkeleton.{v} (n : ℕ)
   uCompactlyGeneratedSpace_of_coinduced (skeleton.isQuotientMap_sigma X n).continuous
     (skeleton.isQuotientMap_sigma X n).eq_coinduced
 
-/-- If each `X _⦋k⦌` (`k ≤ n`) is `T3` and Lindelöf, stage `skₙ |X|` is paracompact. -/
+/-- If each $`X_k` ($`k \le n`) is $`T_3` and Lindelöf, stage $`sk_n |X|` is paracompact. -/
 instance instParacompactSpaceSkeleton (n : ℕ)
     [hT : ∀ k : {k : ℕ // k ≤ n}, T3Space (X _⦋k.val⦌)]
     [∀ k : {k : ℕ // k ≤ n}, LindelofSpace (X _⦋k.val⦌)] :
@@ -819,7 +843,7 @@ instance instParacompactSpaceSkeleton (n : ℕ)
   have : LindelofSpace ((skeleton X).obj n) := inferInstance
   exact TauCeti.paracompactSpace_of_regularSpace_lindelofSpace
 
-/-- If each `X _⦋n⦌` is `T3` and Lindelöf, `|X|` is paracompact in its colimit topology. -/
+/-- If each $`X_n` is $`T_3` and Lindelöf, $`|X|` is paracompact in its colimit topology. -/
 instance instParacompactSpace [∀ n : ℕ, T3Space (X _⦋n⦌)] [∀ n : ℕ, LindelofSpace (X _⦋n⦌)] :
     ParacompactSpace X.geometricRealization :=
   have : ∀ n : ℕ, NormalSpace (X _⦋n⦌ × toTop.{u}.obj ⦋n⦌) := fun _ ↦ inferInstance

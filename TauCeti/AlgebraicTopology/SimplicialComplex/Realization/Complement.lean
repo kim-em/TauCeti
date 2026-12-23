@@ -8,6 +8,9 @@ module
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Subdivision.Neighborhood
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Star.HomotopyEquiv
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.CWComplex.EulerCharacteristic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite CW models for complements of subcomplexes
@@ -23,12 +26,15 @@ model for the complement, not merely finite domination. In particular it applies
 marked vertices, by taking the removed subcomplex to consist of their singleton faces.
 This is useful when passing from a triangulated compact manifold to its punctured complement.
 
-We reuse `support_barycentricSubdivisionRealizationMap_mem_iff` to identify the removed
-polyhedron and `openStarHomotopyEquiv` for its complement's retraction.
+We reuse
+{name (full := AbstractSimplicialComplex.support_barycentricSubdivisionRealizationMap_mem_iff)}`support_barycentricSubdivisionRealizationMap_mem_iff`
+to identify the removed polyhedron and
+{forward_lean (ns := AbstractSimplicialComplex)}`openStarHomotopyEquiv` for its complement's
+retraction.
 
 ## References
 
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Springer (1972),
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Springer (1972),
   Chapter 3 (derived subdivisions and complements of subpolyhedra).
 -/
 
@@ -44,7 +50,7 @@ attribute [local instance] Classical.decEq
 
 /-- In the barycentric subdivision, the complement of a subcomplex is the open star of the
 face-vertices not belonging to that subcomplex. The precomplex need not contain every ambient
-vertex or be contained in `K`: only its faces in `K` affect either side. -/
+vertex or be contained in {lean}`K`: only its faces in {lean}`K` affect either side. -/
 theorem preimage_barycentricSubdivisionRealizationHomeomorph_compl :
     barycentricSubdivisionRealizationHomeomorph K ⁻¹'
         {y : Realization K | y.val.support ∉ P} =
@@ -129,7 +135,7 @@ variable (s : Set ι)
 
 /-- Deleting any collection of vertices from a finite simplicial realization leaves a space
 of finite CW type. Edges between deleted vertices cause no difficulty: the CW model is taken
-in the barycentric subdivision, rather than by deleting those vertices from `K` itself. -/
+in the barycentric subdivision, rather than by deleting those vertices from {lean}`K` itself. -/
 instance instFiniteCWTypeComplVertexImage [Finite (Face K)] :
     TauCeti.FiniteCWType {x : Realization K // x ∉ K.vertex '' s} := by
   let P := ((⊥ : AbstractSimplicialComplex ι).restrict s).toPreAbstractSimplicialComplex.map

@@ -15,29 +15,33 @@ public import TauCeti.AlgebraicTopology.SimplicialComplex.Basic
 import Mathlib.Data.Fintype.Powerset
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import TauCeti.Data.Fin.Tuple.Sort
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cells of an abstract simplicial complex
 
-An `n`-cell of an abstract simplicial complex is a face with `n + 1` vertices. For a linearly
+An $`n`-cell of an abstract simplicial complex is a face with $`n + 1` vertices. For a linearly
 ordered vertex type, every cell has a canonical increasing enumeration, and every tuple of distinct
 vertices spanning a face permutes the increasing enumeration of that face's cell. A linear
 combination with weights supported on the vertices of a cell is a sum over its increasing
 enumeration. This file also defines the codimension-one cell obtained by deleting an enumerated
 vertex and proves the semisimplicial face identity. The codimension-one cells are classified by the
-vertex deleted from the original face. Finally, a cell whose vertices all precede a vertex `v`, and
-to which `v` can be adjoined, has a cone with `v` as its last vertex; its faces are the original
+vertex deleted from the original face. Finally, a cell whose vertices all precede a vertex $`v`, and
+to which $`v` can be adjoined, has a cone with $`v` as its last vertex; its faces are the original
 cell and the cones on the faces of the original cell. Conversely, every cell of positive dimension
 is the cone on the face opposite its last vertex. A sum over the subsets of a finite vertex type of
 a function vanishing off the faces is a sum over the cells, graded by dimension.
 
 ## Main definitions
 
-* `AbstractSimplicialComplex.RealizationCell`: the faces with a prescribed dimension.
-* `AbstractSimplicialComplex.RealizationCell.vertexEmbedding`: the increasing vertex enumeration.
-* `AbstractSimplicialComplex.RealizationCell.face`: deletion of one enumerated vertex.
-* `AbstractSimplicialComplex.RealizationCell.vertex`: the `0`-cell of a vertex.
-* `AbstractSimplicialComplex.RealizationCell.cone`: the cone on a cell with a later vertex.
+* {forward}`AbstractSimplicialComplex.RealizationCell`: the faces with a prescribed dimension.
+* {forward}`AbstractSimplicialComplex.RealizationCell.vertexEmbedding`: the increasing vertex
+  enumeration.
+* {forward}`AbstractSimplicialComplex.RealizationCell.face`: deletion of one enumerated vertex.
+* {forward}`AbstractSimplicialComplex.RealizationCell.vertex`: the $`0`-cell of a vertex.
+* {forward}`AbstractSimplicialComplex.RealizationCell.cone`: the cone on a cell with a later vertex.
 -/
 
 public section
@@ -48,17 +52,17 @@ namespace AbstractSimplicialComplex
 
 variable {ι : Type*}
 
-/-- The `n`-dimensional cells of `K`: its faces with `n + 1` vertices. -/
+/-- The {lean}`n`-dimensional cells of {lean}`K`: its faces with $`n + 1` vertices. -/
 abbrev RealizationCell (K : AbstractSimplicialComplex ι) (n : ℕ) :=
   {σ : TauCeti.SetLike.Face K // σ.val.card = n + 1}
 
-/-- The number of `n`-cells of a complex is the number of its faces with `n + 1` vertices. -/
+/-- The number of {lean}`n`-cells of a complex is the number of its faces with $`n + 1` vertices. -/
 theorem card_realizationCell (K : AbstractSimplicialComplex ι) (n : ℕ) :
     Nat.card (RealizationCell K n) = {σ | σ ∈ K ∧ σ.card = n + 1}.ncard := by
   rw [← Nat.card_coe_set_eq]
   exact Nat.card_congr (Equiv.subtypeSubtypeEquivSubtypeInter (· ∈ K) (·.card = n + 1))
 
-/-- A complex on a finite vertex type has finitely many `n`-cells. -/
+/-- A complex on a finite vertex type has finitely many {lean}`n`-cells. -/
 instance finite_realizationCell [Finite ι] (K : AbstractSimplicialComplex ι) (n : ℕ) :
     Finite (RealizationCell K n) := by
   have := Fintype.ofFinite ι
@@ -75,11 +79,11 @@ section Vertex
 
 variable (K : AbstractSimplicialComplex ι)
 
-/-- The `0`-cell of `K` whose only vertex is `v`. -/
+/-- The $`0`-cell of {lean}`K` whose only vertex is {lean}`v`. -/
 def vertex (v : ι) : RealizationCell K 0 :=
   ⟨⟨{v}, K.singleton_mem v⟩, Finset.card_singleton v⟩
 
-/-- The vertex set of the `0`-cell of a vertex is that vertex. -/
+/-- The vertex set of the $`0`-cell of a vertex is that vertex. -/
 @[simp]
 theorem vertex_val (v : ι) : (vertex K v).val.val = {v} :=
   (rfl)
@@ -109,7 +113,7 @@ theorem image_vertexEmbedding (c : RealizationCell K n) :
     Finset.univ.image c.vertexEmbedding = c.val.val :=
   Finset.image_orderEmbOfFin_univ c.val.val c.property
 
-/-- The increasing enumeration maps `Finset.univ` onto the cell's face. -/
+/-- The increasing enumeration maps {name}`Finset.univ` onto the cell's face. -/
 @[simp]
 theorem map_vertexEmbedding (c : RealizationCell K n) :
     Finset.univ.map c.vertexEmbedding = c.val.val :=
@@ -120,12 +124,12 @@ theorem vertexEmbedding_last (c : RealizationCell K n) :
     c.vertexEmbedding (Fin.last n) = c.val.val.max' ⟨_, c.vertexEmbedding_mem 0⟩ :=
   Finset.orderEmbOfFin_last c.property n.succ_pos
 
-/-- The only enumerated vertex of the `0`-cell of a vertex is that vertex. -/
+/-- The only enumerated vertex of the $`0`-cell of a vertex is that vertex. -/
 @[simp]
 theorem vertexEmbedding_vertex (v : ι) (i : Fin 1) : (vertex K v).vertexEmbedding i = v :=
   Finset.mem_singleton.mp ((vertex K v).vertexEmbedding_mem i)
 
-/-- Every `0`-cell is the `0`-cell of its only vertex. -/
+/-- Every $`0`-cell is the $`0`-cell of its only vertex. -/
 theorem eq_vertex (c : RealizationCell K 0) : c = vertex K (c.vertexEmbedding 0) :=
   ext (Finset.eq_singleton_iff_unique_mem.mpr ⟨c.vertexEmbedding_mem 0,
     fun _ hw ↦ Finset.card_le_one.mp c.property.le _ hw _ (c.vertexEmbedding_mem 0)⟩)
@@ -143,8 +147,9 @@ theorem exists_eq_vertexEmbedding_comp {g : Fin (n + 1) → ι} (hg : Function.I
   ext i
   simp
 
-/-- A tuple whose image is the vertex set of a cell `c` permutes the increasing enumeration of `c`:
-`g i = c (π i)` for a permutation `π`. The tuple is injective, as its image has `n + 1` elements. -/
+/-- A tuple whose image is the vertex set of a cell {lean}`c` permutes the increasing enumeration of
+{lean}`c`: $`g(i) = c(\pi(i))` for a permutation $`\pi`. The tuple is injective, as its image has
+$`n + 1` elements. -/
 theorem exists_perm_of_image_eq {g : Fin (n + 1) → ι} {c : RealizationCell K n}
     (hgc : Finset.univ.image g = c.val.val) :
     ∃ π : Equiv.Perm (Fin (n + 1)), ∀ i, g i = c.vertexEmbedding (π i) := by
@@ -156,9 +161,9 @@ theorem exists_perm_of_image_eq {g : Fin (n + 1) → ι} {c : RealizationCell K 
     rw [← hgc, hc', ← Finset.image_image, Finset.image_univ_equiv, c'.image_vertexEmbedding]
   exact ⟨π, congrFun hc'⟩
 
-/-- A linear combination of vectors indexed by the vertices of `K`, with weights supported on the
-vertices of an `n`-cell `e`, evaluated at `v`, is the sum over the increasing enumeration of
-`e`. -/
+/-- A linear combination of vectors indexed by the vertices of {lean}`K`, with weights supported on
+the vertices of an {lean}`n`-cell {lean}`e`, evaluated at {lean}`v`, is the sum over the increasing
+enumeration of {lean}`e`. -/
 theorem linearCombination_apply_eq_sum_vertexEmbedding {R β : Type*} [Semiring R]
     {e : RealizationCell K n} {f : ι →₀ R} (hf : f.support ⊆ e.val.val) (B : ι → β →₀ R) (v : β) :
     Finsupp.linearCombination R B f v =
@@ -170,7 +175,7 @@ theorem linearCombination_apply_eq_sum_vertexEmbedding {R β : Type*} [Semiring 
     _root_.sum_apply]
   simp
 
-/-- The codimension-one face obtained by deleting the `j`-th vertex in the increasing
+/-- The codimension-one face obtained by deleting the {lean}`j`-th vertex in the increasing
 enumeration of a simplicial cell. -/
 def face (c : RealizationCell K (n + 1)) (j : Fin (n + 2)) : RealizationCell K n := by
   let σ := c.val.val.erase (c.vertexEmbedding j)
@@ -253,8 +258,8 @@ theorem face_face (c : RealizationCell K (n + 2)) (i : Fin (n + 3)) (j : Fin (n 
 
 section Cone
 
-/-- The cone on a cell `c` with a vertex `v` larger than all vertices of `c`, when adjoining `v`
-to `c` gives a face: the cell with vertex set `c ∪ {v}`. -/
+/-- The cone on a cell {lean}`c` with a vertex {lean}`v` larger than all vertices of {lean}`c`, when
+adjoining {lean}`v` to {lean}`c` gives a face: the cell with vertex set $`c \cup \{v\}`. -/
 def cone (c : RealizationCell K n) (v : ι) (hlt : ∀ w ∈ c.val.val, w < v)
     (hK : insert v c.val.val ∈ K) : RealizationCell K (n + 1) :=
   ⟨⟨insert v c.val.val, hK⟩, by
@@ -307,8 +312,8 @@ theorem face_val_ssubset (c : RealizationCell K (n + 1)) (j : Fin (n + 2)) :
   rw [face_val]
   exact Finset.erase_ssubset (c.vertexEmbedding_mem j)
 
-/-- Adjoining `v` to a deleted-vertex face of a cell gives a face of `K` when adjoining it to the
-cell does. -/
+/-- Adjoining {lean}`v` to a deleted-vertex face of a cell gives a face of {lean}`K` when adjoining
+it to the cell does. -/
 theorem insert_face_mem (c : RealizationCell K (n + 1)) (j : Fin (n + 2)) {v : ι}
     (hK : insert v c.val.val ∈ K) : insert v (c.face j).val.val ∈ K :=
   K.isRelLowerSet_faces.mem_of_le hK (Finset.insert_subset_insert v (c.face_val_subset j))
@@ -325,7 +330,7 @@ theorem face_cone_castSucc (c : RealizationCell K (n + 1)) (v : ι) (hlt : ∀ w
   rw [face_val, congrFun (vertexEmbedding_cone c v hlt hK), Fin.lastCases_castSucc, cone_val,
     cone_val, face_val, Finset.erase_insert_of_ne (hlt _ (c.vertexEmbedding_mem j)).ne']
 
-/-- Deleting the first vertex of the cone on a `0`-cell leaves the cone vertex. -/
+/-- Deleting the first vertex of the cone on a $`0`-cell leaves the cone vertex. -/
 @[simp]
 theorem face_cone_zero (c : RealizationCell K 0) (v : ι) (hlt : ∀ w ∈ c.val.val, w < v)
     (hK : insert v c.val.val ∈ K) : (c.cone v hlt hK).face 0 = vertex K v := by
@@ -353,7 +358,7 @@ theorem insert_face_last (c : RealizationCell K (n + 1)) :
       c.val.val := by
   rw [face_val, Finset.insert_erase (c.vertexEmbedding_mem _)]
 
-/-- **A cell is the cone on the face opposite its last vertex**, with that vertex as cone
+/-- *A cell is the cone on the face opposite its last vertex*, with that vertex as cone
 vertex. -/
 theorem cone_face_last (c : RealizationCell K (n + 1)) :
     (c.face (Fin.last (n + 1))).cone (c.vertexEmbedding (Fin.last (n + 1)))
@@ -371,8 +376,9 @@ end Cone
 
 end RealizationCell
 
-/-- A sum over the subsets of a finite vertex type of a function vanishing off the faces of `K` is
-the sum, over the dimensions `n` below the number of vertices, of its values on the `n`-cells. -/
+/-- A sum over the subsets of a finite vertex type of a function vanishing off the faces of
+{lean}`K` is the sum, over the dimensions $`n` below the number of vertices, of its values on the
+$`n`-cells. -/
 theorem sum_finset_eq_sum_range_sum_realizationCell [Fintype ι]
     {K : AbstractSimplicialComplex ι} [∀ n, Fintype (RealizationCell K n)]
     {M : Type*} [AddCommMonoid M] (F : Finset ι → M) (hF : ∀ σ, σ ∉ K → F σ = 0) :

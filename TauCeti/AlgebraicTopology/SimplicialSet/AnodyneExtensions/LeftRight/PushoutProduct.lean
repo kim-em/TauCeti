@@ -14,33 +14,41 @@ import Mathlib.AlgebraicTopology.SimplicialSet.PushoutProduct
 import Mathlib.CategoryTheory.LiftingProperties.ParametrizedAdjunction
 import Mathlib.CategoryTheory.Monoidal.Closed.Braided
 import TauCeti.AlgebraicTopology.SimplicialSet.AnodyneExtensions.Pairing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Left and right anodyne extensions and pushout-products
 
-This file proves Joyal's theorem that the pushout-product of a monomorphism and a left (resp.
-right) anodyne extension of simplicial sets is a left (resp. right) anodyne extension
-(`SSet.leftAnodyneExtensions_pushoutObjObjι`, `SSet.rightAnodyneExtensions_pushoutObjObjι`).
-Dually, if `i : X₁ ⟶ Y₁` is a monomorphism and `p : E ⟶ B` is a left (resp. right) fibration,
-then the map from `Y₁ ⟶[SSet] E` to the pullback of `X₁ ⟶[SSet] E` and `Y₁ ⟶[SSet] B` over
-`X₁ ⟶[SSet] B` is a left (resp. right) fibration (`SSet.leftFibration_pullbackObjObjπ`,
-`SSet.rightFibration_pullbackObjObjπ`). In particular, postcomposition with a left (resp. right)
-fibration `p` gives a left (resp. right) fibration `(ihom X).map p` of functor simplicial sets.
+This file proves Joyal's theorem that the pushout-product of a monomorphism and a left (resp. right)
+anodyne extension of simplicial sets is a left (resp. right) anodyne extension
+({forward}`SSet.leftAnodyneExtensions_pushoutObjObjι`,
+{forward}`SSet.rightAnodyneExtensions_pushoutObjObjι`). Dually, if $`i : X_1 \longrightarrow Y_1` is
+a monomorphism and $`p : E \longrightarrow B` is a left (resp. right) fibration, then the map from
+{forward_lean}`Y₁ ⟶[SSet] E` to the pullback of {forward_lean}`X₁ ⟶[SSet] E` and
+{forward_lean}`Y₁ ⟶[SSet] B` over {forward_lean}`X₁ ⟶[SSet] B` is a left (resp. right) fibration
+({forward}`SSet.leftFibration_pullbackObjObjπ`, {forward}`SSet.rightFibration_pullbackObjObjπ`). In
+particular, postcomposition with a left (resp. right) fibration $`p` gives a left (resp. right)
+fibration {forward_lean (ns := SSet)}`(CategoryTheory.ihom (X : SSet)).map (p : (E : SSet) ⟶ B)` of
+functor simplicial sets.
 
-The generating case is the inclusion of `(Λ[m + 1, k] ⊗ Δ[n]) ∪ (Δ[m + 1] ⊗ ∂Δ[n])` into
-`Δ[m + 1] ⊗ Δ[n]`. Mathlib constructs a regular pairing for it, in the sense of Moss, to show
-that it is an (inner) anodyne extension. For `k < m + 1` the pairing never attaches a horn
-along its last face, and for `0 < k` never along its first face, so the inclusion is a left,
-resp. right, anodyne extension (`SSet.prodStdSimplex.leftAnodyneExtensions_unionProd_ι`,
-`SSet.prodStdSimplex.rightAnodyneExtensions_unionProd_ι`). The argument otherwise follows the
-inner case in `Mathlib/AlgebraicTopology/SimplicialSet/AnodyneExtensions/Inner/PushoutProduct.lean`.
+The generating case is the inclusion of
+$`(\Lambda[m + 1, k] \otimes \Delta[n]) \cup (\Delta[m + 1] \otimes \partial\Delta[n])` into
+$`\Delta[m + 1] \otimes \Delta[n]`. Mathlib constructs a regular pairing for it, in the sense of
+Moss, to show that it is an (inner) anodyne extension. For $`k < m + 1` the pairing never attaches a
+horn along its last face, and for $`0 < k` never along its first face, so the inclusion is a left,
+resp. right, anodyne extension ({forward}`SSet.prodStdSimplex.leftAnodyneExtensions_unionProd_ι`,
+{forward}`SSet.prodStdSimplex.rightAnodyneExtensions_unionProd_ι`). The argument otherwise follows
+the inner case in
+{module -checked}`Mathlib.AlgebraicTopology.SimplicialSet.AnodyneExtensions.Inner.PushoutProduct`.
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, Section 2.1.2, in particular Corollary 2.1.2.7.
-* S. Moss, *Another approach to the Kan-Quillen model structure*, J. Homotopy Relat. Struct. 15
+* J. Lurie, _Higher Topos Theory_, Section 2.1.2, in particular Corollary 2.1.2.7.
+* S. Moss, _Another approach to the Kan-Quillen model structure_, J. Homotopy Relat. Struct. 15
   (2020).
-* J. McKoen, *A Formalization of Functor Quasi-Categories in Lean 4*, for the inner case in
+* J. McKoen, _A Formalization of Functor Quasi-Categories in Lean 4_, for the inner case in
   Mathlib.
 -/
 
@@ -56,8 +64,9 @@ namespace SSet
 
 namespace prodStdSimplex
 
-/-- The inclusion `(Λ[m + 1, k] ⊗ Δ[n]) ∪ (Δ[m + 1] ⊗ ∂Δ[n]) ⟶ Δ[m + 1] ⊗ Δ[n]` is a left
-anodyne extension when `k < m + 1`. -/
+/-- The inclusion
+$`(\Lambda[m + 1, k] \otimes \Delta[n]) \cup (\Delta[m + 1] \otimes \partial\Delta[n]) \longrightarrow \Delta[m + 1] \otimes \Delta[n]`
+is a left anodyne extension when $`k < m + 1`. -/
 lemma leftAnodyneExtensions_unionProd_ι {m : ℕ} (k : Fin (m + 2)) (hk : k < Fin.last (m + 1))
     (n : ℕ) :
     leftAnodyneExtensions (Subcomplex.unionProd.{u} Λ[m + 1, k] ∂Δ[n]).ι := by
@@ -68,8 +77,9 @@ lemma leftAnodyneExtensions_unionProd_ι {m : ℕ} (k : Fin (m + 2)) (hk : k < F
   rw [Subcomplex.PairingCore.index_pairing_equivII]
   exact (Fin.castSucc_lt_last s.index).ne
 
-/-- The inclusion `(Λ[m + 1, k] ⊗ Δ[n]) ∪ (Δ[m + 1] ⊗ ∂Δ[n]) ⟶ Δ[m + 1] ⊗ Δ[n]` is a right
-anodyne extension when `0 < k`. -/
+/-- The inclusion
+$`(\Lambda[m + 1, k] \otimes \Delta[n]) \cup (\Delta[m + 1] \otimes \partial\Delta[n]) \longrightarrow \Delta[m + 1] \otimes \Delta[n]`
+is a right anodyne extension when $`0 < k`. -/
 lemma rightAnodyneExtensions_unionProd_ι {m : ℕ} (k : Fin (m + 2)) (hk : 0 < k) (n : ℕ) :
     rightAnodyneExtensions (Subcomplex.unionProd.{u} Λ[m + 1, k] ∂Δ[n]).ι := by
   by_cases hk' : k = Fin.last (m + 1)
@@ -110,9 +120,10 @@ section
 
 variable {X₁ X₂ Y₁ Y₂ E B : SSet.{u}} {i : X₁ ⟶ Y₁} {j : X₂ ⟶ Y₂} {p : E ⟶ B}
 
-/-- If `i` is a monomorphism and `p` has the right lifting property with respect to
-`(Λ[m + 1, k] ⊗ Δ[n]) ∪ (Δ[m + 1] ⊗ ∂Δ[n]) ⟶ Δ[m + 1] ⊗ Δ[n]` for all `n`, then the
-pullback-hom of `i` and `p` has the right lifting property with respect to `Λ[m + 1, k] ⟶ Δ[m + 1]`.
+/-- If {lean}`i` is a monomorphism and {lean}`p` has the right lifting property with respect to
+$`(\Lambda[m + 1, k] \otimes \Delta[n]) \cup (\Delta[m + 1] \otimes \partial\Delta[n]) \longrightarrow \Delta[m + 1] \otimes \Delta[n]`
+for all $`n`, then the pullback-hom of {lean}`i` and {lean}`p` has the right lifting property with
+respect to $`\Lambda[m + 1, k] \longrightarrow \Delta[m + 1]`.
 -/
 lemma hasLiftingProperty_horn_ι_pullbackObjObjπ [Mono i] {m : ℕ} (k : Fin (m + 2))
     (sq₁₃ : MonoidalClosed.internalHom.PullbackObjObj i p)
@@ -131,8 +142,8 @@ lemma hasLiftingProperty_horn_ι_pullbackObjObjπ [Mono i] {m : ℕ} (k : Fin (m
     (Subcomplex.unionProd.pushoutObjObj.{u} _ _), Subcomplex.unionProd.pushoutObjObj_ι]
   exact h n
 
-/-- If `i` is a monomorphism and `p` is a left fibration, the pullback-hom of `i` and `p` is a
-left fibration. -/
+/-- If {lean}`i` is a monomorphism and {lean}`p` is a left fibration, the pullback-hom of {lean}`i`
+and {lean}`p` is a left fibration. -/
 lemma leftFibration_pullbackObjObjπ [Mono i] [LeftFibration p]
     (sq₁₃ : MonoidalClosed.internalHom.PullbackObjObj i p) :
     LeftFibration sq₁₃.π := by
@@ -141,8 +152,8 @@ lemma leftFibration_pullbackObjObjπ [Mono i] [LeftFibration p]
   exact hasLiftingProperty_horn_ι_pullbackObjObjπ k sq₁₃ fun n ↦
     (prodStdSimplex.leftAnodyneExtensions_unionProd_ι k hk n).hasLiftingProperty p
 
-/-- If `i` is a monomorphism and `p` is a right fibration, the pullback-hom of `i` and `p` is a
-right fibration. -/
+/-- If {lean}`i` is a monomorphism and {lean}`p` is a right fibration, the pullback-hom of {lean}`i`
+and {lean}`p` is a right fibration. -/
 lemma rightFibration_pullbackObjObjπ [Mono i] [RightFibration p]
     (sq₁₃ : MonoidalClosed.internalHom.PullbackObjObj i p) :
     RightFibration sq₁₃.π := by

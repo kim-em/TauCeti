@@ -8,11 +8,14 @@ module
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Simplex.Ball
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Subcomplex
 public import TauCeti.Geometry.Manifold.PLGroupoid.Simplex.Boundary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # PL charts on the weak realization of a simplex boundary
 
-The boundary of the standard `(n + 1)`-simplex carries a PL atlas on its weak realization.
+The boundary of the standard $`(n + 1)`-simplex carries a PL atlas on its weak realization.
 The charts drop the last barycentric coordinate, reindex the remaining coordinates, and
 apply the polyhedral vertex charts of the coordinate simplex boundary. Thus these are
 charts of the simplicial polyhedron itself, with explicit ambient affine coordinate maps,
@@ -22,11 +25,11 @@ The affine identification with the coordinate frontier supplies the standard PL 
 model used when transporting local charts along stellar equivalences. The construction
 includes the two-point zero-sphere, with zero-dimensional chart model.
 
-Reuse the weak realization's closed-subcomplex embedding, the coordinate-simplex
-homeomorphism and shared ambient coordinate maps from `Simplex.Ball`, and the existing
-polyhedral boundary atlas.
-Reference: C. P. Rourke and B. J. Sanderson, *Introduction to Piecewise-Linear Topology*,
-Springer (1972), Chapters 1–2.
+Reuse the weak realization's closed-subcomplex embedding, the coordinate-simplex homeomorphism and
+shared ambient coordinate maps from
+{module}`TauCeti.AlgebraicTopology.SimplicialComplex.Simplex.Ball`, and the existing polyhedral
+boundary atlas. Reference: C. P. Rourke and B. J. Sanderson, _Introduction to Piecewise-Linear
+Topology_, Springer (1972), Chapters 1–2.
 -/
 
 public noncomputable section
@@ -111,9 +114,9 @@ def simplexBoundaryPLChart (n : ℕ) (v : Option (Option (Fin n))) :
   (realizationStandardSuccSimplexBoundaryHomeomorphCoordinateSimplex n).transOpenPartialHomeomorph
     (coordinateSimplexBoundaryChart v)
 
-/-- The polyhedral chart region is exactly the open star of its indexing vertex.
-`none` indexes the discarded vertex, and `some i` indexes the retained vertex corresponding
-to `i`. This identifies the chart domains combinatorially for transport along subdivisions. -/
+/-- The polyhedral chart region is exactly the open star of its indexing vertex. {name}`none`
+indexes the discarded vertex, and {forward_lean}`some i` indexes the retained vertex corresponding
+to $`i`. This identifies the chart domains combinatorially for transport along subdivisions. -/
 @[simp] theorem simplexBoundaryPLChart_source (n : ℕ) (v : Option (Option (Fin n))) :
     (simplexBoundaryPLChart n v).source = openStarRealization (standardSuccSimplexBoundary n)
       (v.elim (Fin.last (n + 1)) (fun i => (finSuccEquivLast.symm i).castSucc)) := by
@@ -205,8 +208,8 @@ theorem isPiecewiseAffineOn_simplexBoundaryPLChart_transition (n : ℕ)
     @atlas (Fin n → ℝ) _ (Realization (standardSuccSimplexBoundary n)) _
       (simplexBoundaryPLChartedSpace n) = range (simplexBoundaryPLChart n) := (rfl)
 
-/-- The weak realization of the boundary of the standard `(n + 1)`-simplex is a PL
-`n`-manifold, with the affine barycentric vertex atlas. -/
+/-- The weak realization of the boundary of the standard $`(n + 1)`-simplex is a PL
+{lean}`n`-manifold, with the affine barycentric vertex atlas. -/
 theorem realizationStandardSuccSimplexBoundary_hasGroupoid (n : ℕ) :
     letI := simplexBoundaryPLChartedSpace n
     HasGroupoid (Realization (standardSuccSimplexBoundary n)) (PLGroupoid 𝓘(ℝ, Fin n → ℝ)) := by

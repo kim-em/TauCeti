@@ -17,8 +17,9 @@ set_option doc.verso true
 
 The relative homotopy set $`\pi_{n+1}(Y, B, b)`, the type
 {forward_lean}`TauCeti.RelHomotopyGroup (Fin n) P` for the based pair $`P = (Y, B, b)`, is built
-from relative cubes: maps $`I \times I^n \to Y` sending the face $`\{0\} \times I^n` into $`B` and the
-rest of the boundary of the cube to $`b`. The cells of a CW complex are instead attached along maps
+from relative cubes: maps $`I \times I^n \to Y` sending the face $`\{0\} \times I^n` into $`B` and
+the rest of the boundary of the cube to $`b`. The cells of a CW complex are instead attached along
+maps
 of pairs $`(D^{n+1}, S^n) \to (Y, B)` that need not be constant on any part of the sphere. This file
 connects the two, and so states the compression lemma in its usual form (Hatcher, Lemma 4.6): if
 $`\pi_n(Y, B, b) = 0` for every $`b \in B` and every $`n` such that a relative CW complex $`(C, D)`

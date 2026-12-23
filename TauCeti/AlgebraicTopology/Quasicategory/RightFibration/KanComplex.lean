@@ -8,6 +8,9 @@ module
 public import TauCeti.AlgebraicTopology.Quasicategory.OuterHorn.Parametrized
 public import TauCeti.AlgebraicTopology.SimplicialSet.TrivialFibration.Fiber
 public import TauCeti.AlgebraicTopology.SimplicialSet.WeakHomotopyEquivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Right and left fibrations over Kan complexes
@@ -16,50 +19,54 @@ This file proves the two basic comparisons between right fibrations and Kan fibr
 (HTT Section 2.1.3), and their duals for left fibrations.
 
 A right fibration over a Kan complex is a Kan fibration
-(`SSet.RightFibration.fibration_of_kanComplex`, HTT Lemma 2.1.3.3). The horns `Λ[n, i]` with
-`0 < i` lift by definition. The source of a right fibration `p : X ⟶ Y` over a quasicategory is a
-quasicategory, and `p` reflects equivalences. Every edge of a Kan complex is an equivalence, so
-every edge of `X` is one too. Hence the horns `Λ[n + 2, 0]` lift by the relative form of Joyal's
-special outer horn theorem, `SSet.InnerFibration.hasLift_horn_zero`, and the horn `Λ[1, 0]` lifts
-because right fibrations lift equivalences with prescribed source. In particular, the fibres of a
-right fibration, which lie over a point, are Kan complexes
-(`SSet.fiber.kanComplex_of_rightFibration`).
+({forward}`SSet.RightFibration.fibration_of_kanComplex`, HTT Lemma 2.1.3.3). The horns
+$`\Lambda[n, i]` with $`0 < i` lift by definition. The source of a right fibration
+$`p : X \longrightarrow Y` over a quasicategory is a quasicategory, and $`p` reflects equivalences.
+Every edge of a Kan complex is an equivalence, so every edge of $`X` is one too. Hence the horns
+$`\Lambda[n + 2, 0]` lift by the relative form of Joyal's special outer horn theorem,
+{name}`SSet.InnerFibration.hasLift_horn_zero`, and the horn $`\Lambda[1, 0]` lifts because right
+fibrations lift equivalences with prescribed source. In particular, the fibres of a right fibration,
+which lie over a point, are Kan complexes ({forward}`SSet.fiber.kanComplex_of_rightFibration`).
 
 A right fibration is a trivial fibration exactly when its fibres are weakly contractible
-(`SSet.RightFibration.rlp_monomorphisms_iff_isWeaklyContractible_fiber`, HTT Lemma 2.1.3.4). The
-proof adapts the one for Kan fibrations,
-`SSet.rlp_monomorphisms_iff_fibration_and_isWeaklyContractible_fiber`. To lift a map `∂Δ[n] ⟶ X`
-over a simplex `b : Δ[n] ⟶ Y`, contract `Δ[n]` onto its initial vertex.
+({forward}`SSet.RightFibration.rlp_monomorphisms_iff_isWeaklyContractible_fiber`, HTT Lemma
+2.1.3.4). The proof adapts the one for Kan fibrations,
+{name}`SSet.rlp_monomorphisms_iff_fibration_and_isWeaklyContractible_fiber`. To lift a map
+$`\partial\Delta[n] \longrightarrow X` over a simplex $`b : \Delta[n] \longrightarrow Y`, contract
+$`\Delta[n]` onto its initial vertex.
 
 * Over the boundary, lift the contraction backwards, which right fibrations allow; it ends in the
-  fibre over the initial vertex of `b`.
-* This fibre is a weakly contractible Kan complex, so the end extends to `Δ[n]`.
-* Lift the contraction forwards over `Δ[n]`, extending these two lifts. For a right fibration,
-  this lifting problem along `(Δ[n] ⊗ {0}) ∪ (∂Δ[n] ⊗ Δ[1]) ⟶ Δ[n] ⊗ Δ[1]` is solved in the
-  pullback of `p` along `b`, a quasicategory. Moss's pairing for the prism attaches inner horns
-  and horns `Λ[d + 1, 0]` with initial edge `{0} ⊗ Δ[1]`
-  (`SSet.prodStdSimplex.exists_ext_unionProd_horn_zero`). This edge lies over a degenerate edge of
-  `Δ[n]`, so it is an equivalence, and Joyal's theorem fills these horns.
+  fibre over the initial vertex of $`b`.
+* This fibre is a weakly contractible Kan complex, so the end extends to $`\Delta[n]`.
+* Lift the contraction forwards over $`\Delta[n]`, extending these two lifts. For a right fibration,
+  this lifting problem along
+  $`(\Delta[n] \otimes \{0\}) \cup (\partial\Delta[n] \otimes \Delta[1]) \longrightarrow \Delta[n] \otimes \Delta[1]`
+  is solved in the pullback of $`p` along $`b`, a quasicategory. Moss's pairing for the prism
+  attaches inner horns and horns $`\Lambda[d + 1, 0]` with initial edge $`\{0\} \otimes \Delta[1]`
+  ({name}`SSet.prodStdSimplex.exists_ext_unionProd_horn_zero`). This edge lies over a degenerate
+  edge of $`\Delta[n]`, so it is an equivalence, and Joyal's theorem fills these horns.
 
-Both results pass to left fibrations along the opposite functor `SSet.opFunctor`, which exchanges
-left and right fibrations (`SSet.leftFibration_opFunctor_map_iff`) and preserves and reflects Kan
-fibrations, Kan complexes, trivial fibrations and weak contractibility.
+Both results pass to left fibrations along the opposite functor {name}`SSet.opFunctor`, which
+exchanges left and right fibrations ({name}`SSet.leftFibration_opFunctor_map_iff`) and preserves and
+reflects Kan fibrations, Kan complexes, trivial fibrations and weak contractibility.
 
 ## Main results
 
-* `SSet.RightFibration.fibration_of_kanComplex`, `SSet.LeftFibration.fibration_of_kanComplex`: a
-  right or left fibration over a Kan complex is a Kan fibration.
-* `SSet.fiber.kanComplex_of_rightFibration`, `SSet.fiber.kanComplex_of_leftFibration`: the fibres
-  of right and left fibrations are Kan complexes.
-* `SSet.RightFibration.rlp_monomorphisms_iff_isWeaklyContractible_fiber`,
-  `SSet.LeftFibration.rlp_monomorphisms_iff_isWeaklyContractible_fiber`: a right or left fibration
-  is a trivial fibration exactly when its fibres are weakly contractible.
+* {forward}`SSet.RightFibration.fibration_of_kanComplex`,
+  {forward}`SSet.LeftFibration.fibration_of_kanComplex`: a right or left fibration over a Kan
+  complex is a Kan fibration.
+* {forward}`SSet.fiber.kanComplex_of_rightFibration`,
+  {forward}`SSet.fiber.kanComplex_of_leftFibration`: the fibres of right and left fibrations are Kan
+  complexes.
+* {forward}`SSet.RightFibration.rlp_monomorphisms_iff_isWeaklyContractible_fiber`,
+  {forward}`SSet.LeftFibration.rlp_monomorphisms_iff_isWeaklyContractible_fiber`: a right or left
+  fibration is a trivial fibration exactly when its fibres are weakly contractible.
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, Lemmas 2.1.3.3 and 2.1.3.4.
-* J. Lurie, *Kerodon*, Theorem 4.4.2.6.
-* S. Moss, *Another approach to the Kan-Quillen model structure*, J. Homotopy Relat. Struct. 15
+* J. Lurie, _Higher Topos Theory_, Lemmas 2.1.3.3 and 2.1.3.4.
+* J. Lurie, _Kerodon_, Theorem 4.4.2.6.
+* S. Moss, _Another approach to the Kan-Quillen model structure_, J. Homotopy Relat. Struct. 15
   (2020).
 -/
 
@@ -78,7 +85,7 @@ variable {X Y : SSet.{u}}
 
 namespace RightFibration
 
-/-- **A right fibration over a Kan complex is a Kan fibration** (HTT Lemma 2.1.3.3). -/
+/-- *A right fibration over a Kan complex is a Kan fibration* (HTT Lemma 2.1.3.3). -/
 theorem fibration_of_kanComplex (p : X ⟶ Y) [RightFibration p] [KanComplex Y] :
     Fibration p := by
   have := quasicategory_of_innerFibration p
@@ -107,13 +114,15 @@ section prism
 
 variable {C : SSet.{u}} {n : ℕ}
 
-/-- **Covering homotopies over a boundary, for right fibrations.** Let `p : X ⟶ Y` be a right
-fibration and `H = h ≫ b : Δ[n + 1] ⊗ Δ[1] ⟶ Y` a homotopy through a standard simplex `Δ[k]` which
-is constant on the vertical edge `{0} ⊗ Δ[1]`. A lift `g` of its start and a lift `L` of its
-restriction to `∂Δ[n + 1] ⊗ Δ[1]`, agreeing on `∂Δ[n + 1] ⊗ {0}`, extend to a lift of `H`. The
-proof extends in the pullback of `p` along `b`, a quasicategory in which the lifted vertical edge is
-an equivalence, and uses that maps to `Δ[k]` are determined by their values on vertices, all of
-which lie in `∂Δ[n + 1] ⊗ Δ[1]`. -/
+/-- *Covering homotopies over a boundary, for right fibrations.* Let $`p : X \longrightarrow Y` be a
+right fibration and $`H = h \gg b : \Delta[n + 1] \otimes \Delta[1] \longrightarrow Y` a homotopy
+through a standard simplex $`\Delta[k]` which is constant on the vertical edge
+$`\{0\} \otimes \Delta[1]`. A lift {lean}`g` of its start and a lift {lean}`L` of its restriction to
+$`\partial\Delta[n + 1] \otimes \Delta[1]`, agreeing on $`\partial\Delta[n + 1] \otimes \{0\}`,
+extend to a lift of $`H`. The proof extends in the pullback of {lean}`p` along {lean}`b`, a
+quasicategory in which the lifted vertical edge is an equivalence, and uses that maps to
+$`\Delta[k]` are determined by their values on vertices, all of which lie in
+$`\partial\Delta[n + 1] \otimes \Delta[1]`. -/
 private lemma exists_lift_cylinder_boundary (p : X ⟶ Y) [RightFibration p] {k : ℕ}
     (h : Δ[n + 1] ⊗ Δ[1] ⟶ Δ[k]) (b : Δ[k] ⟶ Y) (g : Δ[n + 1] ⟶ X)
     (L : (∂Δ[n + 1] : SSet.{u}) ⊗ Δ[1] ⟶ X) (hg : g ≫ p = ι₀ ≫ h ≫ b)
@@ -170,10 +179,10 @@ end prism
 
 namespace RightFibration
 
-/-- **A right fibration is a trivial fibration exactly when its fibres are weakly contractible**
+/-- *A right fibration is a trivial fibration exactly when its fibres are weakly contractible*
 (HTT Lemma 2.1.3.4). For a Kan fibration this is
-`SSet.rlp_monomorphisms_iff_fibration_and_isWeaklyContractible_fiber`; the fibres of a right
-fibration are Kan complexes (`SSet.fiber.kanComplex_of_rightFibration`). -/
+{name}`SSet.rlp_monomorphisms_iff_fibration_and_isWeaklyContractible_fiber`; the fibres of a right
+fibration are Kan complexes ({name}`SSet.fiber.kanComplex_of_rightFibration`). -/
 theorem rlp_monomorphisms_iff_isWeaklyContractible_fiber (p : X ⟶ Y) [RightFibration p] :
     (monomorphisms SSet.{u}).rlp p ↔ ∀ y : Y _⦋0⦌, IsWeaklyContractible (fiber p y : SSet.{u}) := by
   refine ⟨fun hp ↦ (rlp_monomorphisms_iff_fibration_and_isWeaklyContractible_fiber.1 hp).2,
@@ -227,8 +236,8 @@ end RightFibration
 
 namespace LeftFibration
 
-/-- **A left fibration over a Kan complex is a Kan fibration**, dually to HTT Lemma 2.1.3.3: its
-opposite is a right fibration over the Kan complex `Yᵒᵖ`. -/
+/-- *A left fibration over a Kan complex is a Kan fibration*, dually to HTT Lemma 2.1.3.3: its
+opposite is a right fibration over the Kan complex $`Y^{\mathrm{op}}`. -/
 theorem fibration_of_kanComplex (p : X ⟶ Y) [LeftFibration p] [KanComplex Y] :
     Fibration p :=
   (fibration_opFunctor_map_iff p).1 (RightFibration.fibration_of_kanComplex (opFunctor.map p))
@@ -246,10 +255,10 @@ instance fiber.kanComplex_of_leftFibration (q : X ⟶ Y) [LeftFibration q] (y : 
 
 namespace LeftFibration
 
-/-- **A left fibration is a trivial fibration exactly when its fibres are weakly contractible**,
+/-- *A left fibration is a trivial fibration exactly when its fibres are weakly contractible*,
 dually to HTT Lemma 2.1.3.4. Its opposite is a right fibration, whose fibres are the opposites of
-the fibres of `p` (`SSet.fiber_opFunctor_map`), and a Kan complex is weakly contractible exactly
-when its opposite is (`SSet.isWeaklyContractible_op_iff`). -/
+the fibres of {lean}`p` ({name}`SSet.fiber_opFunctor_map`), and a Kan complex is weakly contractible
+exactly when its opposite is ({name}`SSet.isWeaklyContractible_op_iff`). -/
 theorem rlp_monomorphisms_iff_isWeaklyContractible_fiber (p : X ⟶ Y) [LeftFibration p] :
     (monomorphisms SSet.{u}).rlp p ↔ ∀ y : Y _⦋0⦌, IsWeaklyContractible (fiber p y : SSet.{u}) := by
   rw [← rlp_monomorphisms_opFunctor_map_iff,

@@ -7,16 +7,19 @@ module
 
 public import Mathlib.AlgebraicTopology.SimplexCategory.GeneratorsRelations.NormalForms
 public import Mathlib.AlgebraicTopology.SimplexCategory.MorphismProperty
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The presentation of the simplex category
 
-The canonical functor `SimplexCategoryGenRel.toSimplexCategory` is an equivalence.
-Thus faces and degeneracies satisfying the simplicial identities determine functors
-on the usual simplex category. This permits the construction of simplicial objects
-from algebraic operations, such as the counit and comultiplication of a comonad.
-The inverse `fromSimplexCategory` has a computing object map and sends each face
-and degeneracy to its corresponding generator.
+The canonical functor {name}`SimplexCategoryGenRel.toSimplexCategory` is an equivalence. Thus faces
+and degeneracies satisfying the simplicial identities determine functors on the usual simplex
+category. This permits the construction of simplicial objects from algebraic operations, such as the
+counit and comultiplication of a comonad. The inverse
+{forward (full := SimplexCategoryGenRel.fromSimplexCategory)}`fromSimplexCategory` has a computing
+object map and sends each face and degeneracy to its corresponding generator.
 
 The proof completes Robin Carlier's presentation and degeneracy normal forms in
 Mathlib. Pure face maps are determined by their images, and pure degeneracies by
@@ -235,7 +238,7 @@ instance : toSimplexCategory.EssSurj where
 to the usual simplex category. -/
 instance : toSimplexCategory.IsEquivalence where
 
-/-- The inverse presentation functor, sending `[n]` to the presented object `mk n`
+/-- The inverse presentation functor, sending $`[n]` to the presented object {forward_lean}`mk n`
 and each morphism to its unique preimage.
 The body is exposed so dependent morphism types compute on finite ordinals. -/
 -- The object map uses the definitional equalities toSimplexCategory_obj_mk and

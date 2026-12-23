@@ -9,16 +9,19 @@ public import TauCeti.AlgebraicTopology.SimplicialComplex.Subdivision.Edgewise.H
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Simplex.Realization
 public import TauCeti.Analysis.Convex.Lipschitz
 import TauCeti.Analysis.Convex.StdSimplex.Faces
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lipschitz bounds across an edgewise subdivision
 
-The geometric simplices of a nonzero edgewise subdivision cover the original polyhedron.
-Here the geometric simplices are the convex hulls of the coordinate vectors `edgewisePoint`,
-not the coordinate simplices in the subdivided vertex space. On a finite vertex set these
-hulls are compact, hence closed. Consequently a common Lipschitz bound on the subdivided
-simplices of a standard simplex holds on the whole original simplex, without increasing
-the constant.
+The geometric simplices of a nonzero edgewise subdivision cover the original polyhedron. Here the
+geometric simplices are the convex hulls of the coordinate vectors
+{forward_lean (ns := TauCeti)}`edgewisePoint`, not the coordinate simplices in the subdivided vertex
+space. On a finite vertex set these hulls are compact, hence closed. Consequently a common Lipschitz
+bound on the subdivided simplices of a standard simplex holds on the whole original simplex, without
+increasing the constant.
 
 This is the geometric gluing step in secant approximation: estimates for a secant error on
 individual subdivided faces can be combined even though that error need not be differentiable
@@ -26,8 +29,8 @@ across their boundaries. The bound uses distances in the original coordinates th
 
 ## References
 
-* J. Munkres, *Elementary Differential Topology*, Chapter II, Section 9.
-* H. Freudenthal, *Simplizialzerlegungen von beschränkter Flachheit*, Ann. of Math. 43
+* J. Munkres, _Elementary Differential Topology_, Chapter II, Section 9.
+* H. Freudenthal, _Simplizialzerlegungen von beschränkter Flachheit_, Ann. of Math. 43
   (1942), 580–582.
 -/
 

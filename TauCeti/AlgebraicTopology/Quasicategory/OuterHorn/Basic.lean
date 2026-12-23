@@ -7,71 +7,80 @@ module
 
 public import TauCeti.AlgebraicTopology.Quasicategory.Slice
 public import TauCeti.AlgebraicTopology.SimplicialSet.Horn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Joyal's theorem on special outer horns and the Kan complex property of the core
 
-In a quasicategory `C`, the outer horns `Λ[n + 2, 0]` cannot be filled in general, but they can
-when their initial edge, from `0` to `1`, is an equivalence. Conversely, an edge all of whose
-outer horns `Λ[n + 2, 0]` can be filled is an equivalence (HTT Proposition 1.2.4.3). Passing to
-the opposite quasicategory `Cᵒᵖ` gives the dual criterion for the final outer horns
-`Λ[n + 2, Fin.last (n + 2)]` whose final edge, from `n + 1` to `n + 2`, is an equivalence. The
-filling holds relative to an inner fibration `p : X ⟶ S` of quasicategories: a horn
-`Λ[n + 2, 0] ⟶ X` whose initial edge is an equivalence lifts against `p` over every
-`(n + 2)`-simplex of `S` (`SSet.InnerFibration.hasLift_horn_zero`); the absolute theorem is the case
-of the map `C ⟶ Δ[0]`.
+In a quasicategory $`C`, the outer horns $`\Lambda[n + 2, 0]` cannot be filled in general, but they
+can when their initial edge, from $`0` to $`1`, is an equivalence. Conversely, an edge all of whose
+outer horns $`\Lambda[n + 2, 0]` can be filled is an equivalence (HTT Proposition 1.2.4.3). Passing
+to the opposite quasicategory $`C^{\mathrm{op}}` gives the dual criterion for the final outer horns
+$`\Lambda[n + 2, n + 2]` whose final edge, from $`n + 1` to $`n + 2`, is an equivalence. The
+filling holds relative to an inner fibration $`p : X \longrightarrow S` of quasicategories: a horn
+$`\Lambda[n + 2, 0] \longrightarrow X` whose initial edge is an equivalence lifts against $`p` over
+every $`(n + 2)`-simplex of $`S` ({forward}`SSet.InnerFibration.hasLift_horn_zero`); the absolute
+theorem is the case of the map $`C \longrightarrow \Delta[0]`.
 
 Together with inner horn filling, the two special outer horn theorems imply Joyal's criterion: a
 simplicial set is a Kan complex exactly when it is a quasicategory in which every edge is an
-equivalence. In particular, the core `C.core` of a quasicategory is a Kan complex
-(`SSet.core.kanComplex`, HTT Proposition 1.2.5.3), and hence the largest Kan subcomplex of `C`
-(`SSet.isGreatest_core`).
+equivalence. In particular, the core $`\operatorname{core}(C)` of a quasicategory is a Kan complex
+({forward}`SSet.core.kanComplex`, HTT Proposition 1.2.5.3), and hence the largest Kan subcomplex of
+$`C` ({forward}`SSet.isGreatest_core`).
 
-The proof for `Λ[n + 2, 0]` follows Kerodon: under the isomorphism `Δ[1] ⋆ Δ[n] ≅ Δ[n + 2]`, the
-horn `Λ[n + 2, 0]` is the pushout-join `(Λ[1, 0] ⋆ Δ[n]) ∪ (Δ[1] ⋆ ∂Δ[n])`, so a lifting problem
-from it to `p` amounts to lifting an edge, with prescribed source, along the relative slice map
-`X_{/σ} ⟶ X_{/∂σ} ×_{S_{/∂σ ≫ p}} S_{/σ ≫ p}` for the face `σ : Δ[n] ⟶ X` opposite to the vertices
-`0` and `1`. This map is a right fibration (`SSet.slice.rightFibration_restrictionMap`), and right
-fibrations lift equivalences with prescribed source. The edge to be lifted is an equivalence
-because its image in `X` is, and the projection from the target of the relative slice map to `X`
-is a right fibration, which reflects equivalences
-(`SSet.slice.hasLift_restrictionMap_of_isEquivalence`). These facts about right fibrations are in
-`TauCeti.AlgebraicTopology.Quasicategory.RightFibration.Basic`.
+The proof for $`\Lambda[n + 2, 0]` follows Kerodon: under the isomorphism
+$`\Delta[1] \star \Delta[n] \cong \Delta[n + 2]`, the horn $`\Lambda[n + 2, 0]` is the pushout-join
+$`(\Lambda[1, 0] \star \Delta[n]) \cup (\Delta[1] \star \partial\Delta[n])`, so a lifting problem
+from it to $`p` amounts to lifting an edge, with prescribed source, along the relative slice map
+$`X_{/\sigma} \longrightarrow X_{/\partial\sigma} \times_{S_{/\partial\sigma \gg p}} S_{/\sigma \gg p}`
+for the face $`\sigma : \Delta[n] \longrightarrow X` opposite to the vertices $`0` and $`1`. This
+map is a right fibration ({name}`SSet.slice.rightFibration_restrictionMap`), and right fibrations
+lift equivalences with prescribed source. The edge to be lifted is an equivalence because its image
+in $`X` is, and the projection from the target of the relative slice map to $`X` is a right
+fibration, which reflects equivalences ({name}`SSet.slice.hasLift_restrictionMap_of_isEquivalence`).
+These facts about right fibrations are in
+{module}`TauCeti.AlgebraicTopology.Quasicategory.RightFibration.Basic`.
 
-Conversely, filling the horns `Λ[2, 0]` and `Λ[3, 0]` with initial edge `e` produces a right
-inverse of `e` and shows that it is also a left inverse. These two fillings are stated relative to
-a map `p : C ⟶ S` (`SSet.Edge.exists_compStruct_of_exists_lift_horn_zero` and
-`SSet.Edge.exists_compStruct_of_exists_lift_horn_three_zero`), so that they also apply to the
-coCartesian edges of
-`TauCeti.AlgebraicTopology.Quasicategory.CoCartesian.Uniqueness`. Reversing simplices via
-`SSet.horn.opIsoLast` transports both directions to `Λ[n + 2, Fin.last (n + 2)]`.
+Conversely, filling the horns $`\Lambda[2, 0]` and $`\Lambda[3, 0]` with initial edge $`e` produces
+a right inverse of $`e` and shows that it is also a left inverse. These two fillings are stated
+relative to a map $`p : C \longrightarrow S`
+({forward}`SSet.Edge.exists_compStruct_of_exists_lift_horn_zero` and
+{forward}`SSet.Edge.exists_compStruct_of_exists_lift_horn_three_zero`), so that they also apply to
+the coCartesian edges of
+{module -checked}`TauCeti.AlgebraicTopology.Quasicategory.CoCartesian.Uniqueness`. Reversing
+simplices via {name}`SSet.horn.opIsoLast` transports both directions to
+$`\Lambda[n + 2, n + 2]`.
 
 ## Main results
 
-* `SSet.InnerFibration.hasLift_horn_zero`: **Joyal's theorem** on special outer horns
-  `Λ[n + 2, 0]`, relative to an inner fibration of quasicategories.
-* `SSet.Quasicategory.hornFilling_zero`, `SSet.Quasicategory.hornFilling_last`: **Joyal's theorem**
-  on special outer horns `Λ[n + 2, 0]` and `Λ[n + 2, Fin.last (n + 2)]`.
-* `SSet.Quasicategory.exists_fill_of_ne_last`: a horn `Λ[d + 1, i]` with `i` not the last vertex
-  can be filled when it is inner, or when `i = 0` and its initial edge is an equivalence.
-* `SSet.Edge.isEquivalence_iff_hornFilling_zero`, `SSet.Edge.isEquivalence_iff_hornFilling_last`:
-  an edge of a quasicategory is an equivalence if and only if every outer horn `Λ[n + 2, 0]`
-  (respectively `Λ[n + 2, Fin.last (n + 2)]`) with that initial (respectively final) edge can be
-  filled.
-* `SSet.Quasicategory.kanComplex_of_forall_isEquivalence`,
-  `SSet.kanComplex_iff_quasicategory_and_forall_isEquivalence`: **Joyal's criterion**, a simplicial
-  set is a Kan complex if and only if it is a quasicategory in which every edge is an equivalence.
-* `SSet.hasLiftingProperty_horn_zero_ι_core_ι`: the inclusion of the core lifts against the outer
-  horn inclusions `Λ[n + 2, 0] ⟶ Δ[n + 2]`.
-* `SSet.core.kanComplex`, `SSet.isGreatest_core`: the core of a quasicategory is a Kan complex, and
-  the greatest Kan subcomplex of `C`.
+* {forward}`SSet.InnerFibration.hasLift_horn_zero`: *Joyal's theorem* on special outer horns
+  $`\Lambda[n + 2, 0]`, relative to an inner fibration of quasicategories.
+* {forward}`SSet.Quasicategory.hornFilling_zero`, {forward}`SSet.Quasicategory.hornFilling_last`:
+  *Joyal's theorem* on special outer horns $`\Lambda[n + 2, 0]` and $`\Lambda[n + 2, n + 2]`.
+* {forward}`SSet.Quasicategory.exists_fill_of_ne_last`: a horn $`\Lambda[d + 1, i]` with $`i` not
+  the last vertex can be filled when it is inner, or when $`i = 0` and its initial edge is an
+  equivalence.
+* {forward}`SSet.Edge.isEquivalence_iff_hornFilling_zero`,
+  {forward}`SSet.Edge.isEquivalence_iff_hornFilling_last`: an edge of a quasicategory is an
+  equivalence if and only if every outer horn $`\Lambda[n + 2, 0]` (respectively
+  $`\Lambda[n + 2, n + 2]`) with that initial (respectively final) edge can be filled.
+* {forward}`SSet.Quasicategory.kanComplex_of_forall_isEquivalence`,
+  {forward}`SSet.kanComplex_iff_quasicategory_and_forall_isEquivalence`: *Joyal's criterion*, a
+  simplicial set is a Kan complex if and only if it is a quasicategory in which every edge is an
+  equivalence.
+* {forward}`SSet.hasLiftingProperty_horn_zero_ι_core_ι`: the inclusion of the core lifts against the
+  outer horn inclusions $`\Lambda[n + 2, 0] \longrightarrow \Delta[n + 2]`.
+* {forward}`SSet.core.kanComplex`, {forward}`SSet.isGreatest_core`: the core of a quasicategory is a
+  Kan complex, and the greatest Kan subcomplex of $`C`.
 
 ## References
 
-* A. Joyal, *Quasi-categories and Kan complexes*, J. Pure Appl. Algebra 175 (2002), Theorem 1.3
+* A. Joyal, _Quasi-categories and Kan complexes_, J. Pure Appl. Algebra 175 (2002), Theorem 1.3
   and Corollaries 1.4 and 1.5.
-* J. Lurie, *Higher Topos Theory*, Propositions 1.2.4.3 and 1.2.5.3.
-* J. Lurie, *Kerodon*, Theorem 4.4.2.6, Proposition 4.4.2.11, Proposition 4.4.2.13,
+* J. Lurie, _Higher Topos Theory_, Propositions 1.2.4.3 and 1.2.5.3.
+* J. Lurie, _Kerodon_, Theorem 4.4.2.6, Proposition 4.4.2.11, Proposition 4.4.2.13,
   Example 4.4.1.11 and Corollary 4.4.3.2.
 -/
 
@@ -89,11 +98,14 @@ namespace InnerFibration
 
 variable {X S : SSet.{u}}
 
-/-- Lifting along the pushout-join `(Λ[1, 0] ⋆ Δ[n]) ∪ (Δ[1] ⋆ ∂Δ[n]) ⟶ Δ[1] ⋆ Δ[n]` against an
-inner fibration `p` to a quasicategory, when the edge `Δ[1] ⟶ Δ[1] ⋆ ∂Δ[n]` is sent to an
-equivalence. Through the universal property of slices, the square is a lifting problem from
-`Λ[1, 0]` to the relative slice map of `p` along `∂Δ[n] ⟶ Δ[n]`, at the restriction `P` of the top
-map to `Δ[n]`, which `SSet.slice.hasLift_restrictionMap_of_isEquivalence` solves. -/
+/-- Lifting along the pushout-join
+$`(\Lambda[1, 0] \star \Delta[n]) \cup (\Delta[1] \star \partial\Delta[n]) \longrightarrow \Delta[1] \star \Delta[n]`
+against an inner fibration {lean}`p` to a quasicategory, when the edge
+$`\Delta[1] \longrightarrow \Delta[1] \star \partial\Delta[n]` is sent to an equivalence. Through
+the universal property of slices, the square is a lifting problem from $`\Lambda[1, 0]` to the
+relative slice map of {lean}`p` along $`\partial\Delta[n] \longrightarrow \Delta[n]`, at the
+restriction $`P` of the top map to $`\Delta[n]`, which
+{name}`SSet.slice.hasLift_restrictionMap_of_isEquivalence` solves. -/
 private lemma hasLift_unionJoin [Quasicategory S] (p : X ⟶ S) [InnerFibration p] (n : ℕ)
     {t : (Subcomplex.unionJoin Λ[1, 0] ∂Δ[n] : SSet) ⟶ X} {c : Δ[1].join Δ[n] ⟶ S}
     (sq : CommSq t (Subcomplex.unionJoin Λ[1, 0] ∂Δ[n]).ι p c)
@@ -147,9 +159,10 @@ private lemma hasLift_unionJoin [Quasicategory S] (p : X ⟶ S) [InnerFibration 
               (by rw [Subcomplex.unionJoin.ι₂_ι_assoc, h₁])
             fac_right := h₂ }⟩⟩
 
-/-- `SSet.InnerFibration.hasLift_horn_zero` for a horn `Λ[N, 0]` with `2 ≤ N`, written as
-`N = 1 + n + 1`: under `Δ[1] ⋆ Δ[n] ≅ Δ[1 + n + 1]` the horn is the pushout-join
-`(Λ[1, 0] ⋆ Δ[n]) ∪ (Δ[1] ⋆ ∂Δ[n])`, and its initial edge is the edge `Δ[1] ⟶ Δ[1] ⋆ ∂Δ[n]`. -/
+/-- {forward}`SSet.InnerFibration.hasLift_horn_zero` for a horn $`\Lambda[N, 0]` with $`2 \le N`,
+written as $`N = 1 + n + 1`: under $`\Delta[1] \star \Delta[n] \cong \Delta[1 + n + 1]` the horn is
+the pushout-join $`(\Lambda[1, 0] \star \Delta[n]) \cup (\Delta[1] \star \partial\Delta[n])`, and
+its initial edge is the edge $`\Delta[1] \longrightarrow \Delta[1] \star \partial\Delta[n]`. -/
 private lemma hasLift_horn_zero_aux [Quasicategory S] (p : X ⟶ S) [InnerFibration p] (N : ℕ)
     (hN : 2 ≤ N) {σ₀ : (Λ[N, 0] : SSet) ⟶ X} {τ : Δ[N] ⟶ S} (sq : CommSq σ₀ Λ[N, 0].ι p τ)
     (H : Finset.card {(0 : Fin (N + 1)), 0, 1} ≤ N)
@@ -179,10 +192,11 @@ private lemma hasLift_horn_zero_aux [Quasicategory S] (p : X ⟶ S) [InnerFibrat
               rw [← Subcomplex.isoOfPreimageEq_inv_ι_assoc E hU, sq'.fac_left, I.inv_hom_id_assoc]
             fac_right := by rw [Category.assoc, sq'.fac_right, E.inv_hom_id_assoc] }⟩⟩
 
-/-- **Joyal's theorem on special outer horns, relative form** (HTT Proposition 1.2.4.3, Kerodon
-Theorem 4.4.2.6): for an inner fibration `p : X ⟶ S` to a quasicategory, a commutative square from
-the horn inclusion `Λ[n + 2, 0] ⟶ Δ[n + 2]` to `p` has a lift when the initial edge of the horn,
-from `0` to `1`, is an equivalence of `X`. -/
+/-- *Joyal's theorem on special outer horns, relative form* (HTT Proposition 1.2.4.3, Kerodon
+Theorem 4.4.2.6): for an inner fibration $`p : X \longrightarrow S` to a quasicategory, a
+commutative square from the horn inclusion $`\Lambda[n + 2, 0] \longrightarrow \Delta[n + 2]` to
+{lean}`p` has a lift when the initial edge of the horn, from $`0` to $`1`, is an equivalence of
+{lean}`X`. -/
 theorem hasLift_horn_zero [Quasicategory S] (p : X ⟶ S) [InnerFibration p] {n : ℕ}
     {σ₀ : (Λ[n + 2, 0] : SSet) ⟶ X} {τ : Δ[n + 2] ⟶ S} (sq : CommSq σ₀ Λ[n + 2, 0].ι p τ)
     (h : (Edge.mk' (σ₀.app _ (horn.edge (n + 2) 0 0 1 (Fin.zero_le _) (by simp)))).IsEquivalence) :
@@ -195,9 +209,9 @@ namespace Quasicategory
 
 variable {C : SSet.{u}}
 
-/-- **Joyal's theorem on special outer horns** (HTT Proposition 1.2.4.3): in a quasicategory, a
-horn `Λ[n + 2, 0]` whose initial edge, from `0` to `1`, is an equivalence can be filled. This is
-`SSet.InnerFibration.hasLift_horn_zero` for the map to `Δ[0]`. -/
+/-- *Joyal's theorem on special outer horns* (HTT Proposition 1.2.4.3): in a quasicategory, a horn
+$`\Lambda[n + 2, 0]` whose initial edge, from $`0` to $`1`, is an equivalence can be filled. This is
+{name}`SSet.InnerFibration.hasLift_horn_zero` for the map to $`\Delta[0]`. -/
 theorem hornFilling_zero [Quasicategory C] {n : ℕ} (σ₀ : (Λ[n + 2, 0] : SSet) ⟶ C)
     (h : (Edge.mk' (σ₀.app _ (horn.edge (n + 2) 0 0 1 (Fin.zero_le _) (by simp)))).IsEquivalence) :
     ∃ σ : Δ[n + 2] ⟶ C, σ₀ = Λ[n + 2, 0].ι ≫ σ := by
@@ -208,10 +222,10 @@ theorem hornFilling_zero [Quasicategory C] {n : ℕ} (σ₀ : (Λ[n + 2, 0] : SS
   have := InnerFibration.hasLift_horn_zero t sq h
   exact ⟨sq.lift, sq.fac_left.symm⟩
 
-/-- In a quasicategory, a horn `Λ[d + 1, i]` with `i` not the last vertex can be filled when it is
-inner, or when `i = 0` and its initial edge is an equivalence. This combines inner horn filling
-with `SSet.Quasicategory.hornFilling_zero`; the horn `Λ[1, 0]`, which has no initial edge, is a
-single vertex. -/
+/-- In a quasicategory, a horn $`\Lambda[d + 1, i]` with {lean}`i` not the last vertex can be filled
+when it is inner, or when $`i = 0` and its initial edge is an equivalence. This combines inner horn
+filling with {name}`SSet.Quasicategory.hornFilling_zero`; the horn $`\Lambda[1, 0]`, which has no
+initial edge, is a single vertex. -/
 lemma exists_fill_of_ne_last [Quasicategory C] {d : ℕ} {i : Fin (d + 2)}
     (hi : i ≠ Fin.last _) (σ₀ : (Λ[d + 1, i] : SSet) ⟶ C)
     (h0 : i = 0 → ∀ H, (Edge.mk' (σ₀.app _
@@ -224,9 +238,9 @@ lemma exists_fill_of_ne_last [Quasicategory C] {d : ℕ} {i : Fin (d + 2)}
     · exact hornFilling_zero σ₀ (h0 rfl _)
   · exact hornFilling (Fin.pos_iff_ne_zero.2 hi0) (Fin.lt_last_iff_ne_last.2 hi) σ₀
 
-/-- **Joyal's dual theorem on special outer horns** (HTT Proposition 1.2.4.3): in a quasicategory,
-a horn `Λ[n + 2, Fin.last (n + 2)]` whose final edge, from `n + 1` to `n + 2`, is an equivalence
-can be filled. -/
+/-- *Joyal's dual theorem on special outer horns* (HTT Proposition 1.2.4.3): in a quasicategory, a
+horn {lean}`Λ[n + 2, Fin.last (n + 2)]` whose final edge, from $`n + 1` to $`n + 2`, is an
+equivalence can be filled. -/
 theorem hornFilling_last [Quasicategory C] {n : ℕ}
     (σ₀ : (Λ[n + 2, Fin.last (n + 2)] : SSet) ⟶ C)
     (h : (Edge.mk' (σ₀.app _ (horn.edge (n + 2) (Fin.last (n + 2)) (Fin.last (n + 1)).castSucc
@@ -242,7 +256,7 @@ theorem hornFilling_last [Quasicategory C] {n : ℕ}
     simp [opFunctor_map]
   rwa [hedge, Edge.isEquivalence_mk'_opObjEquiv_symm_iff]
 
-/-- **Joyal's Kan-complex criterion** (Joyal Corollary 1.4, HTT Proposition 1.2.4.3): a
+/-- *Joyal's Kan-complex criterion* (Joyal Corollary 1.4, HTT Proposition 1.2.4.3): a
 quasicategory in which every edge is an equivalence is a Kan complex. -/
 theorem kanComplex_of_forall_isEquivalence [Quasicategory C]
     (h : ∀ s : C _⦋1⦌, (Edge.mk' s).IsEquivalence) : KanComplex C :=
@@ -266,13 +280,15 @@ namespace Edge
 
 variable {C : SSet.{u}} {x y : C _⦋0⦌}
 
-/-- **Factoring an edge through an edge along which horns `Λ[2, 0]` lift.** Let `p : C ⟶ S` be
-a map and `τ` a `2`-simplex of `S`, and let `f : x ⟶ y` and `f' : x ⟶ y'` be edges of `C` lying
-over the faces `2` and `1` of `τ`. If every horn `Λ[2, 0]` over `τ` whose initial edge is `f`
-lifts to a `2`-simplex over `τ`, then filling the horn with faces `f` (from `0` to `1`) and `f'`
-(from `0` to `2`) gives an edge `g : y ⟶ y'` and a `2`-simplex over `τ` exhibiting `f'` as a
-composite of `f` and `g`. For `p` the map to `Δ[0]` and `f' = id x`, this produces a right
-inverse of `f`. -/
+/-- *Factoring an edge through an edge along which horns $`\Lambda[2, 0]` lift.* Let
+$`p : C \longrightarrow S` be a map and {lean}`τ` a $`2`-simplex of {name}`S`, and let
+$`f : x \longrightarrow y` and $`f' : x \longrightarrow y'` be edges of {lean}`C` lying over the
+faces $`2` and $`1` of {lean}`τ`. If every horn $`\Lambda[2, 0]` over {lean}`τ` whose initial edge
+is {lean}`f` lifts to a $`2`-simplex over {lean}`τ`, then filling the horn with faces {lean}`f`
+(from $`0` to $`1`) and {lean}`f'` (from $`0` to $`2`) gives an edge $`g : y \longrightarrow y'` and
+a $`2`-simplex over {lean}`τ` exhibiting {lean}`f'` as a composite of {lean}`f` and $`g`. For
+{lean}`p` the map to $`\Delta[0]` and $`f' = \operatorname{id} x`, this produces a right inverse of
+{lean}`f`. -/
 lemma exists_compStruct_of_exists_lift_horn_zero {S : SSet.{u}} (p : C ⟶ S) (τ : S _⦋2⦌)
     {y' : C _⦋0⦌} (f : Edge x y) (f' : Edge x y') (hτ₂ : S.δ 2 τ = p.app _ f.edge)
     (hτ₁ : S.δ 1 τ = p.app _ f'.edge)
@@ -313,11 +329,12 @@ lemma exists_compStruct_of_exists_lift_horn_zero {S : SSet.{u}} (p : C ⟶ S) (�
   change p.app _ (yonedaEquiv σ) = _
   rw [← yonedaEquiv_comp, hσp, Equiv.apply_symm_apply]
 
-/-- **Completing three compatible triangles by lifting `Λ[3, 0]`.** Let `p : C ⟶ S` and
-let `c`, `c'` and `c''` exhibit the composites `f ≫ g = f'`, `f' ≫ g' = f''` and
-`f ≫ g'' = f''`. If they lie over faces `3`, `1` and `2` of a `3`-simplex `τ` of `S`, and horns
-`Λ[3, 0]` over `τ` with initial edge `f` lift, the remaining face exhibits `g ≫ g' = g''`
-and lies over face `0` of `τ`. -/
+/-- *Completing three compatible triangles by lifting $`\Lambda[3, 0]`.* Let
+$`p : C \longrightarrow S` and let {lean}`c`, {lean}`c'` and {lean}`c''` exhibit the composites
+$`f \gg g = f'`, $`f' \gg g' = f''` and $`f \gg g'' = f''`. If they lie over faces $`3`, $`1` and
+$`2` of a $`3`-simplex {lean}`τ` of {name}`S`, and horns $`\Lambda[3, 0]` over {lean}`τ` with
+initial edge {lean}`f` lift, the remaining face exhibits $`g \gg g' = g''` and lies over face $`0`
+of {lean}`τ`. -/
 lemma exists_compStruct_of_exists_lift_horn_three_zero {S : SSet.{u}} (p : C ⟶ S) (τ : S _⦋3⦌)
     {y' z : C _⦋0⦌} {f : Edge x y} {f' : Edge x y'} {f'' : Edge x z}
     {g : Edge y y'} {g' : Edge y' z} {g'' : Edge y z}
@@ -369,9 +386,9 @@ lemma exists_compStruct_of_exists_lift_horn_three_zero {S : SSet.{u}} (p : C ⟶
   change p.app _ (C.δ 0 (yonedaEquiv σ)) = _
   rw [δ_naturality_apply, ← yonedaEquiv_comp, hσp, Equiv.apply_symm_apply]
 
-/-- **Joyal's characterization of equivalences by special outer horns** (HTT Proposition
-1.2.4.3): an edge `e` of a quasicategory is an equivalence exactly when every horn
-`Λ[n + 2, 0]` whose initial edge is `e` can be filled. -/
+/-- *Joyal's characterization of equivalences by special outer horns* (HTT Proposition
+1.2.4.3): an edge {lean}`e` of a quasicategory is an equivalence exactly when every horn
+$`\Lambda[n + 2, 0]` whose initial edge is {lean}`e` can be filled. -/
 theorem isEquivalence_iff_hornFilling_zero [Quasicategory C] (e : Edge x y) :
     e.IsEquivalence ↔ ∀ (n : ℕ) (σ₀ : (Λ[n + 2, 0] : SSet) ⟶ C),
       σ₀.app _ (horn.edge (n + 2) 0 0 1 (Fin.zero_le _) (by simp)) = e.edge →
@@ -394,9 +411,9 @@ theorem isEquivalence_iff_hornFilling_zero [Quasicategory C] (e : Edge x y) :
     (CompStruct.idComp e) (CompStruct.compId e) (hΔ _ _) (hΔ _ _) (hΔ _ _) fun σ₀ h _ ↦ hH 1 _ σ₀ h
   exact InvStruct.isEquivalence { inv := g, homInvId := c₁, invHomId := c₂ }
 
-/-- **Joyal's dual characterization of equivalences by special outer horns** (HTT Proposition
-1.2.4.3): an edge `e` of a quasicategory is an equivalence exactly when every horn
-`Λ[n + 2, Fin.last (n + 2)]` whose final edge is `e` can be filled. -/
+/-- *Joyal's dual characterization of equivalences by special outer horns* (HTT Proposition
+1.2.4.3): an edge {lean}`e` of a quasicategory is an equivalence exactly when every horn
+{forward_lean}`Λ[n + 2, Fin.last (n + 2)]` whose final edge is {lean}`e` can be filled. -/
 theorem isEquivalence_iff_hornFilling_last [Quasicategory C] (e : Edge x y) :
     e.IsEquivalence ↔ ∀ (n : ℕ) (σ₀ : (Λ[n + 2, Fin.last (n + 2)] : SSet) ⟶ C),
       σ₀.app _ (horn.edge (n + 2) (Fin.last (n + 2)) (Fin.last (n + 1)).castSucc
@@ -424,8 +441,8 @@ section Core
 
 variable {C : SSet.{u}}
 
-/-- The missing face `δ 0` of a filler in `C` of an outer horn `Λ[2, 0]` in `C.core` is an
-equivalence, by two-out-of-three from the faces `δ 2` and `δ 1`. -/
+/-- The missing face $`\delta 0` of a filler in {lean}`C` of an outer horn $`\Lambda[2, 0]` in
+{lean}`C.core` is an equivalence, by two-out-of-three from the faces $`\delta 2` and $`\delta 1`. -/
 private lemma isEquivalence_of_horn₂₀ [Quasicategory C] {a : (Λ[2, 0] : SSet) ⟶ C.core}
     {b : Δ[2] ⟶ C} (sq : CommSq a Λ[2, 0].ι C.core.ι b) (y : Δ[2] _⦋1⦌)
     (hy : y ∉ Λ[2, 0].obj (op ⦋1⦌)) : (mk' (b.app _ y)).IsEquivalence := by
@@ -446,8 +463,8 @@ private lemma isEquivalence_of_horn₂₀ [Quasicategory C] {a : (Λ[2, 0] : SSe
   · exact isEquivalence_mk'_map_of_eq _ _ rfl
 
 /-- The inclusion of the core of a quasicategory has the right lifting property against the outer
-horn inclusions `Λ[n + 2, 0] ⟶ Δ[n + 2]`: a simplex of `C` whose horn at `0` lies in the core lies
-in the core. -/
+horn inclusions $`\Lambda[n + 2, 0] \longrightarrow \Delta[n + 2]`: a simplex of {lean}`C` whose
+horn at $`0` lies in the core lies in the core. -/
 lemma hasLiftingProperty_horn_zero_ι_core_ι [Quasicategory C] (n : ℕ) :
     HasLiftingProperty Λ[n + 2, 0].ι C.core.ι where
   sq_hasLift {a b} sq := by
@@ -463,7 +480,7 @@ lemma hasLiftingProperty_horn_zero_ι_core_ι [Quasicategory C] (n : ℕ) :
     exact ⟨⟨{ l := Subcomplex.lift b hrange
               fac_left := by rw [← cancel_mono C.core.ι]; simp [sq.w] }⟩⟩
 
-/-- Every outer horn `Λ[n + 2, 0]` in the core of a quasicategory can be filled. -/
+/-- Every outer horn $`\Lambda[n + 2, 0]` in the core of a quasicategory can be filled. -/
 theorem core.hornFilling_zero [Quasicategory C] {n : ℕ}
     (σ₀ : (Λ[n + 2, 0] : SSet) ⟶ C.core) :
     ∃ σ : Δ[n + 2] ⟶ C.core, σ₀ = Λ[n + 2, 0].ι ≫ σ := by
@@ -475,7 +492,8 @@ theorem core.hornFilling_zero [Quasicategory C] {n : ℕ}
   have sq : CommSq σ₀ Λ[n + 2, 0].ι C.core.ι b := ⟨hb⟩
   exact ⟨sq.lift, sq.fac_left.symm⟩
 
-/-- Every outer horn `Λ[n + 2, Fin.last (n + 2)]` in the core of a quasicategory can be filled. -/
+/-- Every outer horn {lean}`Λ[n + 2, Fin.last (n + 2)]` in the core of a quasicategory can be
+filled. -/
 theorem core.hornFilling_last [Quasicategory C] {n : ℕ}
     (σ₀ : (Λ[n + 2, Fin.last (n + 2)] : SSet) ⟶ C.core) :
     ∃ σ : Δ[n + 2] ⟶ C.core, σ₀ = Λ[n + 2, Fin.last (n + 2)].ι ≫ σ := by
@@ -486,11 +504,12 @@ theorem core.hornFilling_last [Quasicategory C] {n : ℕ}
     rw [← Category.assoc Λ[n + 2, 0].ι τ, ← hτ, Category.assoc, Category.assoc, Iso.hom_inv_id,
       Category.comp_id]⟩
 
-/-- **The core of a quasicategory is a Kan complex** (HTT Proposition 1.2.5.3). -/
+/-- *The core of a quasicategory is a Kan complex* (HTT Proposition 1.2.5.3). -/
 instance core.kanComplex [Quasicategory C] : KanComplex (C.core : SSet) :=
   kanComplex_of_outerHornFilling _ (fun _ ↦ core.hornFilling_zero) (fun _ ↦ core.hornFilling_last)
 
-/-- The core of a quasicategory `C` is the greatest subcomplex of `C` that is a Kan complex. -/
+/-- The core of a quasicategory {lean}`C` is the greatest subcomplex of {lean}`C` that is a Kan
+complex. -/
 theorem isGreatest_core (C : SSet.{u}) [Quasicategory C] :
     IsGreatest {A : C.Subcomplex | KanComplex (A : SSet)} C.core :=
   ⟨core.kanComplex, fun A (_ : KanComplex (A : SSet)) ↦ le_core_of_kanComplex A⟩

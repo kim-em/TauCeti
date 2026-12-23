@@ -7,6 +7,8 @@ module
 
 public import TauCeti.AlgebraicTopology.SimplicialComplex.CombinatorialManifold.Basic
 
+set_option doc.verso true
+
 /-!
 # Relabeling combinatorial balls, spheres and manifolds
 
@@ -15,14 +17,16 @@ combinatorial ball, sphere or manifold, respectively, of the same dimension. Thi
 models described using disjoint tagged vertex types, such as joins, to be compared with the
 original complexes.
 
-For balls and spheres the transport uses `StellarEquivalentUpToRelabeling.map`: injectively
-relabel the stellar equivalence to a standard simplex (resp. simplex boundary), whose image is
-again a standard simplex (resp. simplex boundary) with the same number of vertices. For manifolds
-it transports each vertex link along the relabeling (`map_link`).
+For balls and spheres the transport uses
+{name (full := PreAbstractSimplicialComplex.StellarEquivalentUpToRelabeling.map)}`StellarEquivalentUpToRelabeling.map`:
+injectively relabel the stellar equivalence to a standard simplex (resp. simplex boundary), whose
+image is again a standard simplex (resp. simplex boundary) with the same number of vertices. For
+manifolds it transports each vertex link along the relabeling
+({name (full := PreAbstractSimplicialComplex.map_link)}`map_link`).
 
 ## References
 
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Springer (1972),
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Springer (1972),
   Chapters 2 and 3 (stellar equivalence, combinatorial balls and spheres).
 -/
 

@@ -9,13 +9,15 @@ public import Mathlib.AlgebraicTopology.ExtraDegeneracy
 public import Mathlib.AlgebraicTopology.SimplicialObject.ChainHomotopy
 public import TauCeti.AlgebraicTopology.SimplicialSet.TrivialFibration
 
+set_option doc.verso true
+
 /-!
 # Chains of a trivial Kan augmentation
 
 An augmented simplicial set with a trivial Kan augmentation has a simplicial contraction
 onto its base. Applying a functor to a preadditive category gives a homotopy equivalence
 between its alternating face complex and the image of the base in degree zero. The proof
-combines `SSet.Shrinking.ofRLP` with Mathlib’s simplicial chain homotopy and the extra
+combines {name}`SSet.Shrinking.ofRLP` with Mathlib’s simplicial chain homotopy and the extra
 degeneracy of a constant augmented simplicial object.
 -/
 

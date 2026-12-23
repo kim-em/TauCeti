@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Relabel.Ba
 public import TauCeti.Topology.Algebra.Module.ExtendByZero
 public import TauCeti.Data.Finsupp.MapDomain
 
+set_option doc.verso true
+
 /-!
 # Linear coordinate formulas for relabeling polyhedra
 
@@ -18,11 +20,11 @@ restriction. These formulas apply to arbitrary ambient vertex sets and weak real
 including precomplexes that leave vertices unused. No global comparison between the weak
 and coordinate topologies is required.
 
-Together with `TauCeti.isPLOn_extendByZero_iff`, the formulas transport PL coordinate
-maps through changes of ambient vertex sets. In particular, relabeling does not lose the
-PL regularity of identifications obtained from stellar moves.
+Together with {name (scope := "TauCeti.Topology.PL.Relabel")}`TauCeti.isPLOn_extendByZero_iff`, the
+formulas transport PL coordinate maps through changes of ambient vertex sets. In particular,
+relabeling does not lose the PL regularity of identifications obtained from stellar moves.
 
-Reference: Rourke–Sanderson, *Introduction to Piecewise-Linear Topology*, Chapter 2.
+Reference: Rourke–Sanderson, _Introduction to Piecewise-Linear Topology_, Chapter 2.
 -/
 
 public section

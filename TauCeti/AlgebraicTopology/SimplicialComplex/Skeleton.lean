@@ -8,10 +8,12 @@ module
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Maps
 public import Mathlib.Data.Finset.Card
 
+set_option doc.verso true
+
 /-!
 # Skeleta of abstract simplicial complexes
 
-The `n`-skeleton retains the faces with at most `n + 1` vertices. Skeleta form an increasing,
+The $`n`-skeleton retains the faces with at most $`n + 1` vertices. Skeleta form an increasing,
 exhaustive filtration, and a simplicial map restricts to a map between corresponding skeleta,
 even when it identifies vertices. This is the combinatorial filtration underlying the cellular
 structure of a geometric realization.
@@ -21,7 +23,7 @@ vertices and to the void complex. An abstract complex retains all its vertices i
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Chapter 0 (simplicial complexes and their skeleta).
+* A. Hatcher, _Algebraic Topology_, Chapter 0 (simplicial complexes and their skeleta).
 -/
 
 public section
@@ -30,7 +32,7 @@ namespace PreAbstractSimplicialComplex
 
 variable {ι κ : Type*} {K L : PreAbstractSimplicialComplex ι} {σ : Finset ι} {m n : ℕ}
 
-/-- The `n`-skeleton consists of the faces with at most `n + 1` vertices. -/
+/-- The {lean}`n`-skeleton consists of the faces with at most $`n + 1` vertices. -/
 def skeleton (K : PreAbstractSimplicialComplex ι) (n : ℕ) :
     PreAbstractSimplicialComplex ι where
   faces := {σ | σ ∈ K ∧ σ.card ≤ n + 1}
@@ -64,7 +66,8 @@ theorem skeleton_skeleton (K : PreAbstractSimplicialComplex ι) (m n : ℕ) :
   · rintro ⟨hK, hmn⟩
     exact ⟨⟨hK, by omega⟩, by omega⟩
 
-/-- A complex equals its `n`-skeleton exactly when every face has at most `n + 1` vertices. -/
+/-- A complex equals its {lean}`n`-skeleton exactly when every face has at most $`n + 1` vertices.
+-/
 theorem skeleton_eq_self_iff : K.skeleton n = K ↔ ∀ σ ∈ K, σ.card ≤ n + 1 := by
   constructor
   · intro h σ hσ
@@ -122,7 +125,7 @@ namespace AbstractSimplicialComplex
 
 variable {ι : Type*} {K L : AbstractSimplicialComplex ι} {σ : Finset ι} {m n : ℕ}
 
-/-- The `n`-skeleton of an abstract complex, retaining all its vertices. This reducible lift
+/-- The {lean}`n`-skeleton of an abstract complex, retaining all its vertices. This reducible lift
 allows simplicial maps between precomplex skeleta to be used on abstract skeleta as well. -/
 abbrev skeleton (K : AbstractSimplicialComplex ι) (n : ℕ) : AbstractSimplicialComplex ι where
   toPreAbstractSimplicialComplex := K.toPreAbstractSimplicialComplex.skeleton n
@@ -154,7 +157,8 @@ theorem skeleton_skeleton (K : AbstractSimplicialComplex ι) (m n : ℕ) :
   apply toPreAbstractSimplicialComplex_injective
   simp
 
-/-- A complex equals its `n`-skeleton exactly when all face dimensions are at most `n`. -/
+/-- A complex equals its {lean}`n`-skeleton exactly when all face dimensions are at most {lean}`n`.
+-/
 theorem skeleton_eq_self_iff : K.skeleton n = K ↔ ∀ σ ∈ K, σ.card ≤ n + 1 := by
   rw [← toPreAbstractSimplicialComplex_injective.eq_iff,
     skeleton_toPreAbstractSimplicialComplex, PreAbstractSimplicialComplex.skeleton_eq_self_iff]

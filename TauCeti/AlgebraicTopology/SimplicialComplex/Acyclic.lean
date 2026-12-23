@@ -9,55 +9,59 @@ public import Mathlib.Algebra.Homology.QuasiIso
 public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import Mathlib.Algebra.Homology.SingleHomology
 public import TauCeti.AlgebraicTopology.SimplicialComplex.ChainComplex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coning off ordered simplicial chains
 
-Let `K` be a simplicial complex with linearly ordered vertices, and let `v` be a vertex. A cell
-`c` of `K` all of whose vertices are smaller than `v`, and such that adjoining `v` to `c` gives a
-face of `K`, has a *cone* `c * v`, the cell with vertex set `c ∪ {v}`, in which `v` is the last
-vertex. Extending linearly, and sending the cells that cannot be coned off to zero, gives the
-cone operator `TauCeti.OrderedSimplicialChain.cone` over any coefficient semiring, built from the
-cone on a cell `AbstractSimplicialComplex.RealizationCell.cone`. Over a coefficient ring, on chains
-supported on the closed cone at `v`, that is, on cells all of whose vertices are at most `v` and to
-which `v` can be adjoined, it satisfies the cone identities
+Let $`K` be a simplicial complex with linearly ordered vertices, and let $`v` be a vertex. A cell
+$`c` of $`K` all of whose vertices are smaller than $`v`, and such that adjoining $`v` to $`c` gives
+a face of $`K`, has a _cone_ $`c \cdot v`, the cell with vertex set $`c \cup \{v\}`, in which $`v`
+is the last vertex. Extending linearly, and sending the cells that cannot be coned off to zero,
+gives the cone operator {forward}`TauCeti.OrderedSimplicialChain.cone` over any coefficient
+semiring, built from the cone on a cell {name}`AbstractSimplicialComplex.RealizationCell.cone`. Over
+a coefficient ring, on chains supported on the closed cone at $`v`, that is, on cells all of whose
+vertices are at most $`v` and to which $`v` can be adjoined, it satisfies the cone identities
 
-* `∂ (z * v) = ε(z) [v] - z` in degree `0`, where `ε` sums the coefficients;
-* `∂ (z * v) = (∂ z) * v + (-1) ^ (n + 1) z` in degree `n ≥ 1`.
+* $`\partial(z \cdot v) = \varepsilon(z)[v] - z` in degree $`0`, where $`\varepsilon` sums the
+  coefficients;
+* $`\partial(z \cdot v) = (\partial z) \cdot v + (-1)^{n+1} z` in degree $`n \ge 1`.
 
-The cells containing `v` have zero cone, and both sides of each identity vanish on them.
+The cells containing $`v` have zero cone, and both sides of each identity vanish on them.
 
 If every finite set of vertices admits such a cone vertex, every cycle is supported on finitely
 many vertices and is therefore the boundary of a multiple of its cone: the augmented ordered
-chain complex of `K` is exact. The cone vertex is allowed to depend on the cycle, so the argument
+chain complex of $`K` is exact. The cone vertex is allowed to depend on the cycle, so the argument
 proves exactness without producing a chain contraction. The main example is Milnor's countable
 join, where a vertex over an index larger than every index in sight is a cone vertex.
 
 ## Main definitions
 
-* `TauCeti.OrderedSimplicialChain.cone`: the cone operator on ordered simplicial chains.
+* {forward}`TauCeti.OrderedSimplicialChain.cone`: the cone operator on ordered simplicial chains.
 
 ## Main results
 
-* `TauCeti.OrderedSimplicialChain.boundary_cone_zero`,
-  `TauCeti.OrderedSimplicialChain.boundary_cone_succ`: the cone identities.
-* `TauCeti.exactAt_orderedSimplicialChainComplex_of_cone`: the ordered chain complex is exact in
-  positive degrees when every finite set of vertices has a cone vertex.
-* `TauCeti.exists_boundary_eq_of_boundary_eq_zero_of_cone`,
-  `TauCeti.exists_boundary_eq_of_augmentation_eq_zero_of_cone`: the same statements for
-  individual chains, in positive degrees and in degree `0`.
-* `TauCeti.quasiIso_orderedSimplicialChainComplexAugmentation_of_cone`: the augmentation is a
-  quasi-isomorphism, so the ordered chain complex is a resolution of the coefficient ring.
+* {forward}`TauCeti.OrderedSimplicialChain.boundary_cone_zero`,
+  {forward}`TauCeti.OrderedSimplicialChain.boundary_cone_succ`: the cone identities.
+* {forward}`TauCeti.exactAt_orderedSimplicialChainComplex_of_cone`: the ordered chain complex is
+  exact in positive degrees when every finite set of vertices has a cone vertex.
+* {forward}`TauCeti.exists_boundary_eq_of_boundary_eq_zero_of_cone`,
+  {forward}`TauCeti.exists_boundary_eq_of_augmentation_eq_zero_of_cone`: the same statements for
+  individual chains, in positive degrees and in degree $`0`.
+* {forward}`TauCeti.quasiIso_orderedSimplicialChainComplexAugmentation_of_cone`: the augmentation is
+  a quasi-isomorphism, so the ordered chain complex is a resolution of the coefficient ring.
 
 The proof that the augmentation is a quasi-isomorphism follows the proof of
-`Rep.FiniteCyclicGroup.resolution_quasiIso` in
-`Mathlib/RepresentationTheory/Homological/FiniteCyclic.lean`.
+{name (scope := "Mathlib.RepresentationTheory.Homological.FiniteCyclic")}`Rep.FiniteCyclicGroup.resolution_quasiIso`
+in {module -checked}`Mathlib.RepresentationTheory.Homological.FiniteCyclic`.
 
 ## References
 
-* J. R. Munkres, *Elements of Algebraic Topology*, Addison-Wesley, 1984, Section 8, the bracket
+* J. R. Munkres, _Elements of Algebraic Topology_, Addison-Wesley, 1984, Section 8, the bracket
   operation and the acyclicity of cones.
-* J. Milnor, *Construction of universal bundles, II*, Ann. of Math. 63 (1956), 430--436.
+* J. Milnor, _Construction of universal bundles, II_, Ann. of Math. 63 (1956), 430--436.
 -/
 
 public section
@@ -80,9 +84,9 @@ section Semiring
 
 variable (R : Type v) [Semiring R]
 
-/-- The **cone operator** with cone vertex `v` on ordered simplicial `n`-chains: a cell all of
-whose vertices are smaller than `v`, and to which `v` can be adjoined, goes to its cone
-`RealizationCell.cone`; every other cell goes to `0`. -/
+/-- The *cone operator* with cone vertex {lean}`v` on ordered simplicial {lean}`n`-chains: a cell
+all of whose vertices are smaller than {lean}`v`, and to which {lean}`v` can be adjoined, goes to
+its cone {name}`RealizationCell.cone`; every other cell goes to $`0`. -/
 def cone (v : ι) (n : ℕ) : OrderedSimplicialChain K R n →ₗ[R] OrderedSimplicialChain K R (n + 1) :=
   open Classical in
   linearCombination R fun c ↦
@@ -90,7 +94,7 @@ def cone (v : ι) (n : ℕ) : OrderedSimplicialChain K R n →ₗ[R] OrderedSimp
 
 variable {R}
 
-/-- The cone operator sends a multiple of a cell that can be coned off at `v` to the same
+/-- The cone operator sends a multiple of a cell that can be coned off at {lean}`v` to the same
 multiple of its cone. -/
 @[simp]
 theorem cone_single {v : ι} {n : ℕ} (c : RealizationCell K n) (hlt : ∀ w ∈ c.val.val, w < v)
@@ -98,15 +102,15 @@ theorem cone_single {v : ι} {n : ℕ} (c : RealizationCell K n) (hlt : ∀ w �
     cone R v n (single c a) = single (c.cone v hlt hK) a := by
   simp [cone, iff_true_intro hlt, hK]
 
-/-- The cone operator sends a multiple of a cell that cannot be coned off at `v` to `0`. -/
+/-- The cone operator sends a multiple of a cell that cannot be coned off at {lean}`v` to $`0`. -/
 @[simp]
 theorem cone_single_of_not {v : ι} {n : ℕ} (c : RealizationCell K n)
     (h : ¬((∀ w ∈ c.val.val, w < v) ∧ insert v c.val.val ∈ K)) (a : R) :
     cone R v n (single c a) = 0 := by
   simp [cone, h]
 
-/-- The coefficient of the cone `e * v` of a cell in the cone of a chain is the coefficient of
-`e` in the chain. -/
+/-- The coefficient of the cone $`e \cdot v` of a cell in the cone of a chain is the coefficient of
+{lean}`e` in the chain. -/
 @[simp]
 theorem cone_apply_cone {v : ι} {n : ℕ} (z : OrderedSimplicialChain K R n)
     (e : RealizationCell K n) (hlt : ∀ w ∈ e.val.val, w < v) (hK : insert v e.val.val ∈ K) :
@@ -156,9 +160,9 @@ theorem cone_vertexEmbedding_last_boundary_single {n : ℕ} (c : RealizationCell
   rw [map_smul, cone_single_of_not _
     (fun h ↦ (h.1 _ (c.vertexEmbedding_last_mem_face_castSucc j)).false), smul_zero]
 
-/-- **The cone identity in degree `0`.** For a `0`-chain supported on vertices at most `v` and
-joined to `v` by an edge or equal to it, the boundary of its cone is its augmentation times
-`[v]`, minus the chain. -/
+/-- *The cone identity in degree $`0`.* For a $`0`-chain supported on vertices at most {lean}`v` and
+joined to {lean}`v` by an edge or equal to it, the boundary of its cone is its augmentation times
+$`[v]`, minus the chain. -/
 theorem boundary_cone_zero {v : ι} {z : OrderedSimplicialChain K R 0}
     (hz : ∀ c ∈ z.support, (∀ w ∈ c.val.val, w ≤ v) ∧ insert v c.val.val ∈ K) :
     boundary R 0 (cone R v 0 z) =
@@ -183,9 +187,9 @@ theorem boundary_cone_zero {v : ι} {z : OrderedSimplicialChain K R 0}
     RealizationCell.face_cone_last]
   simp [sub_eq_add_neg]
 
-/-- **The cone identity in positive degrees.** For an `(n + 1)`-chain supported on cells all of
-whose vertices are at most `v` and to which `v` can be adjoined, the boundary of its cone is the
-cone on its boundary plus `(-1) ^ (n + 2)` times the chain. -/
+/-- *The cone identity in positive degrees.* For an $`(n + 1)`-chain supported on cells all of whose
+vertices are at most {lean}`v` and to which {lean}`v` can be adjoined, the boundary of its cone is
+the cone on its boundary plus $`(-1)^{n + 2}` times the chain. -/
 theorem boundary_cone_succ {v : ι} {n : ℕ} {z : OrderedSimplicialChain K R (n + 1)}
     (hz : ∀ c ∈ z.support, (∀ w ∈ c.val.val, w ≤ v) ∧ insert v c.val.val ∈ K) :
     boundary R (n + 1) (cone R v (n + 1) z) =
@@ -234,9 +238,9 @@ variable {R}
 variable (h : ∀ s : Finset ι, ∃ v, (∀ w ∈ s, w < v) ∧ ∀ σ ∈ K, σ ⊆ s → insert v σ ∈ K)
 include h
 
-/-- **Cycles are boundaries.** If every finite set of vertices `s` has a cone vertex, a vertex `v`
-larger than every vertex of `s` that can be adjoined to every face of `K` on `s`, then every
-ordered `(n + 1)`-cycle of `K` is a boundary. -/
+/-- *Cycles are boundaries.* If every finite set of vertices $`s` has a cone vertex, a vertex $`v`
+larger than every vertex of $`s` that can be adjoined to every face of {lean}`K` on $`s`, then every
+ordered $`(n + 1)`-cycle of {lean}`K` is a boundary. -/
 theorem exists_boundary_eq_of_boundary_eq_zero_of_cone {n : ℕ}
     {z : OrderedSimplicialChain K R (n + 1)} (hz : boundary R n z = 0) :
     ∃ y, boundary R (n + 1) y = z := by
@@ -244,8 +248,8 @@ theorem exists_boundary_eq_of_boundary_eq_zero_of_cone {n : ℕ}
   refine ⟨(-1 : R) ^ (n + 2) • cone R v (n + 1) z, ?_⟩
   simp [boundary_cone_succ hv, hz, smul_smul, ← pow_add, Even.neg_one_pow ⟨n + 2, rfl⟩]
 
-/-- **Exactness in degree `0`.** If every finite set of vertices has a cone vertex, every ordered
-`0`-chain of `K` whose coefficients sum to zero is a boundary. -/
+/-- *Exactness in degree $`0`.* If every finite set of vertices has a cone vertex, every ordered
+$`0`-chain of {lean}`K` whose coefficients sum to zero is a boundary. -/
 theorem exists_boundary_eq_of_augmentation_eq_zero_of_cone
     {z : OrderedSimplicialChain K R 0} (hz : linearCombination R (fun _ ↦ (1 : R)) z = 0) :
     ∃ y, boundary R 0 y = z := by
@@ -267,9 +271,9 @@ section Augmentation
 
 variable {R : Type u} [Ring R]
 
-/-- **The ordered chain complex is a resolution.** If every finite set of vertices of `K` has a
-cone vertex, a vertex larger than all of them that can be adjoined to every face of `K` on them,
-then the augmentation of the ordered chain complex of `K` is a quasi-isomorphism. -/
+/-- *The ordered chain complex is a resolution.* If every finite set of vertices of {lean}`K` has a
+cone vertex, a vertex larger than all of them that can be adjoined to every face of {lean}`K` on
+them, then the augmentation of the ordered chain complex of {lean}`K` is a quasi-isomorphism. -/
 theorem quasiIso_orderedSimplicialChainComplexAugmentation_of_cone
     (h : ∀ s : Finset ι, ∃ v, (∀ w ∈ s, w < v) ∧ ∀ σ ∈ K, σ ⊆ s → insert v σ ∈ K) :
     QuasiIso (orderedSimplicialChainComplexAugmentation K R) where

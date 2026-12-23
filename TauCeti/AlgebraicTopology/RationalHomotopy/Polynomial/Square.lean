@@ -7,6 +7,8 @@ module
 
 public import TauCeti.AlgebraicTopology.RationalHomotopy.Polynomial.Homotopy
 
+set_option doc.verso true
+
 /-!
 # Edge restrictions and the diagonal of the polynomial square
 
@@ -17,7 +19,7 @@ are prerequisites for the square construction used for transitivity of polynomia
 
 ## References
 
-* K. Hess, *Rational homotopy theory: a brief introduction*, Proposition 1.14.
+* K. Hess, _Rational homotopy theory: a brief introduction_, Proposition 1.14.
 -/
 
 public section

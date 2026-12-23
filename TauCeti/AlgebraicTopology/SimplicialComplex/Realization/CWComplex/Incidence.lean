@@ -7,6 +7,9 @@ module
 
 public import TauCeti.AlgebraicTopology.Cellular.Regular
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.CWComplex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Incidence numbers of simplicial realization cells
@@ -15,29 +18,29 @@ The cellular boundary of a simplex is supported on its codimension-one faces, wi
 coefficients.  This file proves both statements for the classical CW structure on the weak
 realization of an abstract simplicial complex.
 
-* If an `n`-cell is not a face of an `(n + 1)`-cell, their cellular incidence coefficient is zero
-  (`TauCeti.cellularIncidence_realization_eq_zero_of_not_subset`).  Equivalently, the cellular
-  boundary column is supported on the cells obtained by deleting one vertex
-  (`TauCeti.support_cellularBoundaryColumn_realization_subset_faces`).  The barycentre of an
-  `n`-cell (`AbstractSimplicialComplex.RealizationCell.barycenter`) lies in its open cell.  If the
-  cell is not a face of the larger simplex, that point is absent from the larger cell's frontier,
-  so the attaching map has local degree zero there.
-  Hence the cellular boundary of a cell is the sum over its deleted-vertex faces of their
-  incidence coefficients times their basis vectors
-  (`TauCeti.cellularDifferential_realization_cellularChainBasis`).
+* If an $`n`-cell is not a face of an $`(n + 1)`-cell, their cellular incidence coefficient is zero
+  ({forward}`TauCeti.cellularIncidence_realization_eq_zero_of_not_subset`). Equivalently, the
+  cellular boundary column is supported on the cells obtained by deleting one vertex
+  ({forward}`TauCeti.support_cellularBoundaryColumn_realization_subset_faces`). The barycentre of an
+  $`n`-cell ({name}`AbstractSimplicialComplex.RealizationCell.barycenter`) lies in its open cell. If
+  the cell is not a face of the larger simplex, that point is absent from the larger cell's
+  frontier, so the attaching map has local degree zero there. Hence the cellular boundary of a cell
+  is the sum over its deleted-vertex faces of their incidence coefficients times their basis vectors
+  ({forward}`TauCeti.cellularDifferential_realization_cellularChainBasis`).
 * The attaching map of a simplicial cell is injective
-  (`TauCeti.cellAttachingMap_realization_injective`): the realization is a regular CW complex.
+  ({name}`TauCeti.cellAttachingMap_realization_injective`): the realization is a regular CW complex.
   Hence the incidence coefficient of a positive-dimensional codimension-one face is a unit of the
-  coefficient ring (`TauCeti.isUnit_cellularIncidence_realization_of_subset`), so `±1` over `ℤ`.
+  coefficient ring ({forward}`TauCeti.isUnit_cellularIncidence_realization_of_subset`), so $`\pm1`
+  over $`\mathbb{Z}`.
 
 Computing the signs of these units, which alternate in the increasing vertex order, is a separate
-orientation calculation.  The faces of a `1`-simplex, where the boundary sphere is `S⁰`, are not
+orientation calculation.  The faces of a $`1`-simplex, where the boundary sphere is $`S^0`, are not
 treated here.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Sections 2.1--2.2.
-* A. T. Lundell, S. Weingram, *The Topology of CW Complexes*, Van Nostrand Reinhold (1969),
+* A. Hatcher, _Algebraic Topology_, Sections 2.1--2.2.
+* A. T. Lundell, S. Weingram, _The Topology of CW Complexes_, Van Nostrand Reinhold (1969),
   Chapter V (regular CW complexes).
 -/
 
@@ -107,7 +110,7 @@ theorem support_cellularBoundaryColumn_realization_subset_faces
       cellularIncidence_realization_eq_zero_of_not_subset (R := R) c _ hsubset
   exact Finset.mem_image.2 ⟨j, Finset.mem_univ _, by rw [hj, Equiv.symm_apply_apply]⟩
 
-/-- **The cellular boundary of a simplicial cell** is the finite sum, over its deleted-vertex
+/-- *The cellular boundary of a simplicial cell* is the finite sum, over its deleted-vertex
 faces, of their incidence coefficients times their cellular basis vectors. -/
 theorem cellularDifferential_realization_cellularChainBasis
     (c : RealizationCell K (n + 1)) :
@@ -132,9 +135,9 @@ theorem cellularDifferential_realization_cellularChainBasis
     c.face_injective ((realizationCellEquiv K n).symm.injective h)]
   simp only [cellularBoundaryColumn_apply]
 
-/-- **Codimension-one faces have unit incidence numbers.** The incidence coefficient of a
-positive-dimensional face `d` of a simplicial cell `c`, with one vertex fewer, in the cellular
-boundary of `c` is a unit of the coefficient ring. -/
+/-- *Codimension-one faces have unit incidence numbers.* The incidence coefficient of a
+positive-dimensional face {lean}`d` of a simplicial cell {lean}`c`, with one vertex fewer, in the
+cellular boundary of {lean}`c` is a unit of the coefficient ring. -/
 theorem isUnit_cellularIncidence_realization_of_subset
     (c : RealizationCell K (n + 2)) (d : RealizationCell K (n + 1)) (h : d.val.val ⊆ c.val.val) :
     letI := realizationCWComplex K

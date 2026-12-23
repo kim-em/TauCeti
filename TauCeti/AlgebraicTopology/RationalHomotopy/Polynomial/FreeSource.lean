@@ -10,6 +10,8 @@ public import TauCeti.Algebra.Homology.DG.Algebra.Hom.Adjoin
 public import TauCeti.RingTheory.GradedAlgebra.FreeGradedCommutative
 public import TauCeti.RingTheory.GradedAlgebra.Supercommutativity.TensorProduct
 
+set_option doc.verso true
+
 /-!
 # Homotopy from a free algebra on closed generators
 
@@ -21,9 +23,9 @@ The generator family may be empty or infinite, with arbitrary nonnegative degree
 
 ## References
 
-* K. Hess, *Rational homotopy theory: a brief introduction*, Proposition 1.14, for
+* K. Hess, _Rational homotopy theory: a brief introduction_, Proposition 1.14, for
   polynomial homotopy of commutative DG algebras.
-* J. W. Morgan, *The algebraic topology of smooth algebraic varieties*, Proposition 5.5,
+* J. W. Morgan, _The algebraic topology of smooth algebraic varieties_, Proposition 5.5,
   for homotopy in rational homotopy models.
 -/
 

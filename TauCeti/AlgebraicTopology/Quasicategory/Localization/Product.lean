@@ -16,16 +16,17 @@ set_option doc.verso true
 /-!
 # Products of localizations of simplicial sets
 
-This file shows that localizations of simplicial sets are stable under products: first with a
-fixed simplicial set (`K ◁ f` and `f ▷ K`), then for a product `f ⊗ₘ g` of two localizations, and
-for a finite product {forward_lean}`Pi.map f` of localizations.
+This file shows that localizations of simplicial sets are stable under products: first with a fixed
+simplicial set ($`K \triangleleft f` and $`f \triangleright K`), then for a product $`f \otimes g`
+of two localizations, and for a finite product {forward_lean}`Pi.map f` of localizations.
 
 Let $`f : C \longrightarrow D` be a localization of a simplicial set $`C` at a set $`W` of edges,
-and let $`K` be a simplicial set. Then `K ◁ f : K ⊗ C ⟶ K ⊗ D` is a localization of $`K \otimes C`
+and let $`K` be a simplicial set. Then
+$`K \triangleleft f : K \otimes C \longrightarrow K \otimes D` is a localization of $`K \otimes C`
 at the edges $`(\sigma_0 k, w)` with $`k` a vertex of $`K` and $`w \in W`, and symmetrically for
-`f ▷ K`. The edges $`(\sigma_0 k, w)` are the edges of $`W` in the copies `{k} ⊗ C` of $`C`:
-localizing $`K \otimes C` at them universally inverts $`W` in each such copy, without imposing
-additional independent inversion conditions.
+$`f \triangleright K`. The edges $`(\sigma_0 k, w)` are the edges of $`W` in the copies
+$`\{k\} \otimes C` of $`C`: localizing $`K \otimes C` at them universally inverts $`W` in each such
+copy, without imposing additional independent inversion conditions.
 
 The proof curries: the functor quasicategory $`\operatorname{Fun}(K \otimes D, E)` is isomorphic to
 $`\operatorname{Fun}(D, \operatorname{Fun}(K, E))`
@@ -36,20 +37,21 @@ $`K \otimes C \longrightarrow E` sends the edges $`(\sigma_0 k, w)` to equivalen
 curried form $`C \longrightarrow \operatorname{Fun}(K, E)` sends $`W` to equivalences, since
 equivalences of $`\operatorname{Fun}(K, E)` are tested pointwise
 ({name}`SSet.Edge.isEquivalence_iff_forall_isEquivalence_map_evalAt`). So precomposition with
-`K ◁ f` is identified with precomposition with $`f` for the quasicategory
+$`K \triangleleft f` is identified with precomposition with $`f` for the quasicategory
 $`\operatorname{Fun}(K, E)`, which is a categorical equivalence onto the functors inverting $`W`
 because $`f` is a localization.
 
-A product `f ⊗ₘ g` of two localizations is the composite of `f ▷ C'` and `D ◁ g`, so it is a
-localization at the edges of $`W` and of $`W'` in the copies of $`C` and of $`C'`
-({name}`SSet.IsLocalization.comp`). The second stage needs that a map
-$`h : D \otimes C' \longrightarrow E` inverting the edges of $`W'` in the copies `{d} ⊗ C'`, for
-vertices $`d` in the image of $`f`, inverts them in the copies `{d} ⊗ C'` for every vertex $`d` of
-$`D`: curried, this says that precomposition with $`f` reflects equivalences of functor
-quasicategories, which holds as it is fully faithful on homotopy categories.
+A product $`f \otimes g` of two localizations is the composite of $`f \triangleright C'` and
+$`D \triangleleft g`, so it is a localization at the edges of $`W` and of $`W'` in the copies of
+$`C` and of $`C'` ({name}`SSet.IsLocalization.comp`). The second stage needs that a map
+$`h : D \otimes C' \longrightarrow E` inverting the edges of $`W'` in the copies
+$`\{d\} \otimes C'`, for vertices $`d` in the image of $`f`, inverts them in the copies
+$`\{d\} \otimes C'` for every vertex $`d` of $`D`: curried, this says that precomposition with $`f`
+reflects equivalences of functor quasicategories, which holds as it is fully faithful on homotopy
+categories.
 
-The localization `f ⊗ₘ g` also inverts every edge $`(a, b)` with $`a` marked or degenerate and $`b`
-marked or degenerate, since $`(a, b)` is the composite of $`(a, \sigma_0 b_0)` and
+The localization $`f \otimes g` also inverts every edge $`(a, b)` with $`a` marked or degenerate and
+$`b` marked or degenerate, since $`(a, b)` is the composite of $`(a, \sigma_0 b_0)` and
 $`(\sigma_0 a_1, b)` in the homotopy category; so it is a localization at these edges too
 ({name}`SSet.IsLocalization.of_subset`). In this form the statement passes to finite products by
 induction on the index type: a product indexed by {forward_lean}`Option α` is the product of its
@@ -59,24 +61,26 @@ of weak equivalences, and the products of fibres in its Segal condition.
 
 ## Main results
 
-* {forward}`SSet.IsLocalization.whiskerLeft`: `K ◁ f` is a localization at `Set.range (K.σ 0) ×ˢ W`.
-* {forward}`SSet.IsLocalization.whiskerRight`: `f ▷ K` is a localization at
-  `W ×ˢ Set.range (K.σ 0)`.
-* {forward}`SSet.IsLocalization.tensorHom`: `f ⊗ₘ g` is a localization at
-  `W ×ˢ Set.range (C'.σ 0) ∪ Set.range (C.σ 0) ×ˢ W'`.
-* {forward}`SSet.IsLocalization.tensorHom_prod`: `f ⊗ₘ g` is a localization at
-  `(W ∪ Set.range (C.σ 0)) ×ˢ (W' ∪ Set.range (C'.σ 0))`.
-* {forward}`SSet.IsLocalization.piMap`: for a finite family of localizations `f i` at `W i`,
-  {forward_lean}`Pi.map f` is a localization at the edges whose every component $`i` is in `W i` or
-  degenerate.
+* {forward}`SSet.IsLocalization.whiskerLeft`: $`K \triangleleft f` is a localization at
+  $`\operatorname{range}(\sigma_0^K) \times W`.
+* {forward}`SSet.IsLocalization.whiskerRight`: $`f \triangleright K` is a localization at
+  $`W \times \operatorname{range}(\sigma_0^K)`.
+* {forward}`SSet.IsLocalization.tensorHom`: $`f \otimes g` is a localization at
+  $`W \times \operatorname{range}(\sigma_0^{C'}) \cup \operatorname{range}(\sigma_0^{C}) \times W'`.
+* {forward}`SSet.IsLocalization.tensorHom_prod`: $`f \otimes g` is a localization at
+  $`(W \cup \operatorname{range}(\sigma_0^{C})) \times (W' \cup \operatorname{range}(\sigma_0^{C'}))`.
+* {forward}`SSet.IsLocalization.piMap`: for a finite family of localizations $`f(i)` at $`W(i)`,
+  {forward_lean}`Pi.map f` is a localization at the edges whose every component $`i` is in $`W(i)`
+  or degenerate.
 
 ## References
 
 * D.-C. Cisinski, _Higher Categories and Homotopical Algebra_, Proposition 7.1.13.
 * J. Lurie, _Higher Algebra_, Definition 1.3.4.1.
-* Mathlib's `CategoryTheory.Functor.IsLocalization.pi` (Joël Riou), the same statement for
-  localizations of categories, whose induction on the finite index type
-  {forward (full := SSet.IsLocalization.piMap)}`piMap` follows.
+* Mathlib's
+  {name (scope := "Mathlib.CategoryTheory.Localization.Pi")}`CategoryTheory.Functor.IsLocalization.pi`
+  (Joël Riou), the same statement for localizations of categories, whose induction on the finite
+  index type {forward (full := SSet.IsLocalization.piMap)}`piMap` follows.
 -/
 
 public section
@@ -232,7 +236,8 @@ private lemma piMap_pempty {C D : PEmpty.{w + 1} → SSet.{u}} (W : ∀ i, Set (
   simpa using (isLocalization_id _ hW).of_iso (Iso.refl _) (asIso (Limits.Pi.map f))
 
 /-- The step of {forward}`SSet.IsLocalization.piMap` along an equivalence $`e : \alpha \simeq \beta`
-of index types: products indexed by {lean}`β` are reindexed by `Pi.reindex e`. -/
+of index types: products indexed by {lean}`β` are reindexed by
+{name (full := CategoryTheory.Limits.Pi.reindex)}`Pi.reindex` along {lean}`e`. -/
 private lemma piMap_of_equiv {α β : Type*} [Finite α] [Finite β] (e : α ≃ β)
     {C D : β → SSet.{u}} {W : ∀ b, Set ((C b) _⦋1⦌)} {f : ∀ b, C b ⟶ D b}
     (h : IsLocalization (Limits.Pi.map (f := C ∘ e) (g := D ∘ e) fun a ↦ f (e a))
@@ -279,8 +284,8 @@ private lemma piMap_option {α : Type*} [Finite α]
   exact and_congr (by rw [h₁]) (forall_congr' fun a ↦ by rw [h₂ a])
 
 /-- *Finite products of localizations.* If $`f i : C i \longrightarrow D i` is a localization at
-`W i` for every $`i` of a finite type, then `Pi.map f : ∏ᶜ C ⟶ ∏ᶜ D` is a localization of
-{lean}`∏ᶜ C` at the edges whose every component is in `W i` or degenerate.
+$`W(i)` for every $`i` of a finite type, then {lean}`Limits.Pi.map f : ∏ᶜ C ⟶ ∏ᶜ D` is a
+localization of {lean}`∏ᶜ C` at the edges whose every component is in $`W(i)` or degenerate.
 
 For instance, a product of $`n` copies of a localization of the nerve of a category at a class of
 maps containing the identities is a localization at the families of $`n` maps of the class. -/

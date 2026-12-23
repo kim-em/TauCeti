@@ -8,34 +8,40 @@ module
 public import TauCeti.AlgebraicTopology.SimplicialComplex.CombinatorialManifold.Basic
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Join.Link
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Join.Star
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Links of faces after stellar subdivision
 
-Starring `σ` at `v` changes the link of a face `τ` avoiding `v` by starring its old link
-at `σ \ τ`. This includes faces meeting `σ`: their links are starred at the complementary
-part of `σ`, rather than at `σ` itself. If `τ` contains `σ`, it is removed and both sides
-of the formula are void, since starring the empty set gives the void complex.
+Starring $`\sigma` at $`v` changes the link of a face $`\tau` avoiding $`v` by starring its old link
+at $`\sigma \setminus \tau`. This includes faces meeting $`\sigma`: their links are starred at the
+complementary part of $`\sigma`, rather than at $`\sigma` itself. If $`\tau` contains $`\sigma`, it
+is removed and both sides of the formula are void, since starring the empty set gives the void
+complex.
 
-These link identities transfer sphere-or-ball link conditions at surviving old vertices when
-the starring vertex is unused in their old links, preserve void links in dimension zero, and
-match every old vertex link with a stellar-equivalent vertex link in the subdivision. For faces
-`insert v ρ` containing the new vertex `v`, tagging vertices by membership in `σ` identifies
-their link with the join `join (simplexBoundary (σ \ ρ)) (link K (ρ ∪ σ))`.
+These link identities transfer sphere-or-ball link conditions at surviving old vertices when the
+starring vertex is unused in their old links, preserve void links in dimension zero, and match every
+old vertex link with a stellar-equivalent vertex link in the subdivision. For faces
+$`\operatorname{insert}(v, \rho)` containing the new vertex $`v`, tagging vertices by membership in
+$`\sigma` identifies their link with the join
+$`\operatorname{join}(\operatorname{simplexBoundary}(\sigma \setminus \rho), \operatorname{link}(K, \rho \cup \sigma))`.
 
 ## References
 
-* G. Cunningham, D. Zach, S. Friedl,
-  *Formalizing Abstract Simplicial Complexes & Stellar Subdivisions in Lean* (2026),
-  [Theorem 3.9 in the preprint](https://arxiv.org/html/2607.10216v1#S3.Thmtheorem9)
-  (Theorem 19 in the published version), and the associated
-  [`not-gary/pachner` formalization](https://github.com/not-gary/pachner),
-  `stellarSubdivision_anticomm_link` in `Pachner/Results/StellarSubdivAnticommLink.lean`.
-  `link_stellarSubdivision_of_notMem` extends their link–stellar-subdivision identity
-  to arbitrary precomplexes and sets avoiding the starring vertex.
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Springer (1972),
+* G. Cunningham, D. Zach, S. Friedl, _Formalizing Abstract Simplicial Complexes & Stellar
+  Subdivisions in Lean_ (2026), [Theorem 3.9 in the
+  preprint](https://arxiv.org/html/2607.10216v1#S3.Thmtheorem9) (Theorem 19 in the published
+  version), and the associated [Lean
+  formalization](https://github.com/not-gary/pachner), the project's lemma stating that stellar
+  subdivision anticommutes with links in the project's results file on this anticommutation.
+  {forward (full := PreAbstractSimplicialComplex.link_stellarSubdivision_of_notMem)}`link_stellarSubdivision_of_notMem`
+  extends their link–stellar-subdivision identity to arbitrary precomplexes and sets avoiding the
+  starring vertex.
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Springer (1972),
   Chapters 2 and 3 (stellar subdivision and links).
-* W. B. R. Lickorish, *Simplicial moves on complexes and manifolds*, Geom. Topol. Monogr. 2
+* W. B. R. Lickorish, _Simplicial moves on complexes and manifolds_, Geom. Topol. Monogr. 2
   (1999), 299–320.
 -/
 
@@ -81,7 +87,7 @@ theorem link_stellarSubdivision_of_notMem (hvτ : v ∉ τ) :
     tauto
 
 /-- If the starring vertex is unused in the old link and the starred set has a vertex outside
-`τ`, its links before and after starring are stellar equivalent. This applies to every set
+{lean}`τ`, its links before and after starring are stellar equivalent. This applies to every set
 avoiding the starring vertex, not only to surviving faces. -/
 theorem stellarEquivalent_link_stellarSubdivision_of_notMem
     (hv : ({v} : Finset ι) ∉ link K τ) (hvτ : v ∉ τ)
@@ -92,9 +98,9 @@ theorem stellarEquivalent_link_stellarSubdivision_of_notMem
   · exact stellarEquivalent_stellarSubdivision hrem hv
   · rw [stellarSubdivision_eq_self_of_notMem hv hne hrem]
 
-/-- Every vertex of `K` has its link stellar equivalent to the link of some vertex of
-`stellarSubdivision K σ v` for any nonempty `σ`: the new vertex `v` when `σ = {w}`, and `w`
-itself otherwise. -/
+/-- Every vertex of {lean}`K` has its link stellar equivalent to the link of some vertex of
+{lean}`stellarSubdivision K σ v` for any nonempty {lean}`σ`: the new vertex {lean}`v` when
+{lean}`σ = {w}`, and {lean}`w` itself otherwise. -/
 theorem exists_singleton_mem_stellarSubdivision_stellarEquivalent_link
     (hσne : σ.Nonempty) (hv : ({v} : Finset ι) ∉ K) (hw : ({w} : Finset ι) ∈ K) :
     ∃ u, ({u} : Finset ι) ∈ stellarSubdivision K σ v ∧
@@ -109,9 +115,9 @@ theorem exists_singleton_mem_stellarSubdivision_stellarEquivalent_link
       stellarEquivalent_link_stellarSubdivision_of_notMem (notMem_link_of_notMem hv) hvw
         (sdiff_nonempty.mpr hsubw)⟩
 
-/-- Tagging vertices according to membership in `σ` identifies the link of a face `insert v ρ`
-containing the new vertex in `stellarSubdivision K σ v` with the join of `simplexBoundary (σ \ ρ)`
-and `link K (ρ ∪ σ)`. -/
+/-- Tagging vertices according to membership in {lean}`σ` identifies the link of a face
+{lean}`insert v ρ` containing the new vertex in {lean}`stellarSubdivision K σ v` with the join of
+{lean}`simplexBoundary (σ \ ρ)` and {lean}`link K (ρ ∪ σ)`. -/
 theorem map_link_stellarSubdivision_insert_eq_join {ρ : Finset ι}
     (hv : ({v} : Finset ι) ∉ K) (havoid : ¬ σ ⊆ ρ) (hunion : ρ ∪ σ ∈ K) :
     (link (stellarSubdivision K σ v) (insert v ρ)).map (partitionEmbedding (· ∈ σ)) =

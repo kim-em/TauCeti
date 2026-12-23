@@ -23,9 +23,9 @@ spaces, and to define compact objects and presentable quasicategories.
 
 Here {forward_lean}`SSet.IsLocallySmall.{u} X` asks every right mapping space
 $`\operatorname{Hom}^R_X(x, y)` to admit a small Kan model in universe $`u`
-({name}`TauCeti.HasSmallSpaceModel`), and `SSet.smallMappingSpace X x y` is a chosen such model, a
-Kan complex in universe $`u`, with comparison maps inverse up to simplicial homotopy
-(`SSet.smallMappingSpaceModel X x y`).
+({name}`TauCeti.HasSmallSpaceModel`), and {forward}`SSet.smallMappingSpace` of $`X`, $`x` and
+$`y` is a chosen such model, a Kan complex in universe $`u`, with comparison maps inverse up to
+simplicial homotopy ({forward}`SSet.smallMappingSpaceModel` of $`X`, $`x` and $`y`).
 
 For a quasicategory $`X` in universe $`u`, every right mapping space is already a $`u`-small Kan
 complex ({name}`SSet.rightMappingSpace.kanComplex`), so both $`X` and any universe lift of $`X` are
@@ -46,16 +46,18 @@ objects do not form a $`u`-small type is not.
 
 * {forward_lean}`SSet.IsLocallySmall.{u} X`: every right mapping space of $`X` has a Kan model in
   universe $`u`.
-* `SSet.smallMappingSpaceModel X x y`: a chosen small model of $`\operatorname{Hom}^R_X(x, y)` with
-  its comparison maps and homotopies, and `SSet.smallMappingSpace X x y`, its underlying Kan
-  complex.
-* `SSet.uliftRightMappingSpaceSmallModel X x y`: the explicit $`u`-small Kan model
-  $`\operatorname{Hom}^R_X(x, y)` of `Hom^R_{ulift X}(↑x, ↑y)` for a $`u`-small quasicategory $`X`.
+* {forward}`SSet.smallMappingSpaceModel` of $`X`, $`x` and $`y`: a chosen small model of
+  $`\operatorname{Hom}^R_X(x, y)` with its comparison maps and homotopies, and
+  {forward}`SSet.smallMappingSpace` of $`X`, $`x` and $`y`, its underlying Kan complex.
+* {forward}`SSet.uliftRightMappingSpaceSmallModel` of $`X`, $`x` and $`y`: the explicit $`u`-small
+  Kan model $`\operatorname{Hom}^R_X(x, y)` of
+  $`\operatorname{Hom}^R_{\operatorname{ulift}(X)}(\uparrow x, \uparrow y)` for a $`u`-small
+  quasicategory $`X`.
 
 ## Main results
 
-* {forward}`SSet.isLocallySmall_self`: every $`u`-small quasicategory `X : SSet.{u}` is locally
-  $`u`-small.
+* {forward}`SSet.isLocallySmall_self`: every $`u`-small quasicategory {forward_lean}`(X : SSet.{u})`
+  is locally $`u`-small.
 * {forward}`SSet.isLocallySmall_uliftFunctor_obj_iff`: local $`u`-smallness is invariant under
   universe lifting; in particular, the universe lift {forward_lean}`SSet.uliftFunctor.{v, u}.obj X`
   of a $`u`-small quasicategory is locally $`u`-small.

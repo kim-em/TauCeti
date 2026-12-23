@@ -17,6 +17,9 @@ public import TauCeti.Order.CompleteLattice.MulticoequalizerDiagram
 public import Mathlib.AlgebraicTopology.SimplicialSet.SubcomplexColimits
 public import TauCeti.Algebra.Homology.ModuleCat.Basic
 public import TauCeti.Algebra.Homology.ModuleCat.Biprod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Mayer–Vietoris sequence of a pushout of simplicial sets
@@ -30,48 +33,53 @@ l|       |r
  X₃  ⟶  X₄
      b
 ```
-and an object `R` of an abelian category with coproducts. Its Mayer–Vietoris short complex of
-chain complexes is `C(X₁; R) ⟶ C(X₂; R) ⊞ C(X₃; R) ⟶ C(X₄; R)`, with first map `(t, -l)` and
-second map `r + b`. When the square is a pushout and `t` is a monomorphism, this short complex is
-short exact: the chain complex functor preserves pushouts, and a pushout square in an abelian
-category is right exact in this form. The homology sequence of this short exact sequence is the
-Mayer–Vietoris long exact sequence
-`⋯ ⟶ Hₙ(X₁) ⟶ Hₙ(X₂) ⊞ Hₙ(X₃) ⟶ Hₙ(X₄) ⟶ Hₙ₋₁(X₁) ⟶ ⋯`,
-whose first two maps are `(t_*, -l_*)` and `r_* + b_*`.
+and an object $`R` of an abelian category with coproducts. Its Mayer–Vietoris short complex of chain
+complexes is $`C(X_1; R) \longrightarrow C(X_2; R) \boxplus C(X_3; R) \longrightarrow C(X_4; R)`,
+with first map $`(t, -l)` and second map $`r + b`. When the square is a pushout and $`t` is a
+monomorphism, this short complex is short exact: the chain complex functor preserves pushouts, and a
+pushout square in an abelian category is right exact in this form. The homology sequence of this
+short exact sequence is the Mayer–Vietoris long exact sequence
+$`\cdots \longrightarrow H_n(X_1) \longrightarrow H_n(X_2) \boxplus H_n(X_3) \longrightarrow H_n(X_4) \longrightarrow H_{n-1}(X_1) \longrightarrow \cdots`,
+whose first two maps are $`(t_*, -l_*)` and $`r_* + b_*`.
 
-The typical pushout square is that of two subcomplexes `A` and `B` of a simplicial set, their
-intersection and their union (`SSet.Subcomplex.BicartSq.isPushout`). The Mayer–Vietoris sequence
-of singular homology for an open cover by two sets is obtained from such a square.
+The typical pushout square is that of two subcomplexes $`A` and $`B` of a simplicial set, their
+intersection and their union ({name}`SSet.Subcomplex.BicartSq.isPushout`). The Mayer–Vietoris
+sequence of singular homology for an open cover by two sets is obtained from such a square.
 
 ## Main definitions and results
 
-* `SSet.shortExact_mayerVietorisShortComplex`: it is short exact for a pushout square whose top
-  map is a monomorphism; `SSet.shortExact_mayerVietoris` writes it with middle term
-  `C(X₂) ⊞ C(X₃)`, and its first map is split in each degree
-  (`SSet.isSplitMono_biprod_lift_chainComplexMap_f`).
-* `SSet.mayerVietorisToBiprod`, `SSet.mayerVietorisFromBiprod`: the maps
-  `Hₙ(X₁) ⟶ Hₙ(X₂) ⊞ Hₙ(X₃)` and `Hₙ(X₂) ⊞ Hₙ(X₃) ⟶ Hₙ(X₄)`.
-* `SSet.mayerVietorisδ`: the connecting morphism `Hₙ(X₄) ⟶ Hₘ(X₁)` for `m + 1 = n`.
-* `SSet.mayerVietoris_exact₁`, `SSet.mayerVietoris_exact₂`, `SSet.mayerVietoris_exact₃`:
-  exactness at `Hₘ(X₁)`, at `Hₙ(X₂) ⊞ Hₙ(X₃)` and at `Hₙ(X₄)`.
-* `SSet.epi_mayerVietorisFromBiprod_zero`: surjectivity at the degree-zero endpoint.
-* `SSet.mayerVietorisShortComplexMap`: the map of Mayer–Vietoris short exact sequences induced by
-  a map of pushout squares.
-* `SSet.mayerVietorisδ_naturality`: the connecting morphism is natural in maps of pushout squares.
-* `SSet.mayerVietorisShortComplexCoefficientMap`, `SSet.mayerVietorisδ_coefficient_naturality`:
-  the map of Mayer–Vietoris short exact sequences induced by a morphism of coefficients, and the
-  naturality of the connecting morphism in the coefficients.
-* `SSet.quasiIso_chainComplexMap_of_isPushout`: a map of pushout squares that induces
+* {forward}`SSet.shortExact_mayerVietorisShortComplex`: it is short exact for a pushout square whose
+  top map is a monomorphism; {forward}`SSet.shortExact_mayerVietoris` writes it with middle term
+  $`C(X_2) \boxplus C(X_3)`, and its first map is split in each degree
+  ({forward}`SSet.isSplitMono_biprod_lift_chainComplexMap_f`).
+* {forward}`SSet.mayerVietorisToBiprod`, {forward}`SSet.mayerVietorisFromBiprod`: the maps
+  $`H_n(X_1) \longrightarrow H_n(X_2) \boxplus H_n(X_3)` and
+  $`H_n(X_2) \boxplus H_n(X_3) \longrightarrow H_n(X_4)`.
+* {forward}`SSet.mayerVietorisδ`: the connecting morphism $`H_n(X_4) \longrightarrow H_m(X_1)` for
+  $`m + 1 = n`.
+* {forward}`SSet.mayerVietoris_exact₁`, {forward}`SSet.mayerVietoris_exact₂`,
+  {forward}`SSet.mayerVietoris_exact₃`: exactness at $`H_m(X_1)`, at $`H_n(X_2) \boxplus H_n(X_3)`
+  and at $`H_n(X_4)`.
+* {forward}`SSet.epi_mayerVietorisFromBiprod_zero`: surjectivity at the degree-zero endpoint.
+* {forward}`SSet.mayerVietorisShortComplexMap`: the map of Mayer–Vietoris short exact sequences
+  induced by a map of pushout squares.
+* {forward}`SSet.mayerVietorisδ_naturality`: the connecting morphism is natural in maps of pushout
+  squares.
+* {forward}`SSet.mayerVietorisShortComplexCoefficientMap`,
+  {forward}`SSet.mayerVietorisδ_coefficient_naturality`: the map of Mayer–Vietoris short exact
+  sequences induced by a morphism of coefficients, and the naturality of the connecting morphism in
+  the coefficients.
+* {forward}`SSet.quasiIso_chainComplexMap_of_isPushout`: a map of pushout squares that induces
   quasi-isomorphisms on chains at three corners induces one at the fourth.
-* `SSet.quasiIso_chainComplexMap_homOfLE_inf_of_bicartSq`: for a bicartesian square of subcomplexes
-  `A₁, A₂, A₃, A₄` and a further subcomplex `S`, if `S ⊓ Aᵢ ⊆ Aᵢ` is a quasi-isomorphism on chains
-  for `i = 1, 2, 3`, then so is `S ⊓ A₄ ⊆ A₄`.
-* `SSet.mayerVietorisδ_homologyπ`: evaluate the connecting map from an actual split cycle,
+* {forward}`SSet.quasiIso_chainComplexMap_homOfLE_inf_of_bicartSq`: for a bicartesian square of
+  subcomplexes $`A_1, A_2, A_3, A_4` and a further subcomplex $`S`, if $`S \sqcap A_i \subseteq A_i`
+  is a quasi-isomorphism on chains for $`i = 1, 2, 3`, then so is $`S \sqcap A_4 \subseteq A_4`.
+* {forward}`SSet.mayerVietorisδ_homologyπ`: evaluate the connecting map from an actual split cycle,
   for any module coefficient object.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 2.2, the Mayer–Vietoris sequences.
+* A. Hatcher, _Algebraic Topology_, Section 2.2, the Mayer–Vietoris sequences.
 -/
 
 public section
@@ -89,7 +97,7 @@ namespace SSet
 variable {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Abelian C] (R : C)
   {X₁ X₂ X₃ X₄ : SSet.{w}} {t : X₁ ⟶ X₂} {l : X₁ ⟶ X₃} {r : X₂ ⟶ X₄} {b : X₃ ⟶ X₄}
 
-/-- **The Mayer–Vietoris short exact sequence of chain complexes.** For a pushout square of
+/-- *The Mayer–Vietoris short exact sequence of chain complexes.* For a pushout square of
 simplicial sets whose top map is a monomorphism, the Mayer–Vietoris short complex is short
 exact. -/
 lemma shortExact_mayerVietorisShortComplex (sq : IsPushout t l r b) [Mono t] :
@@ -105,8 +113,8 @@ lemma shortExact_mayerVietorisShortComplex (sq : IsPushout t l r b) [Mono t] :
 
 /-! ### The long exact sequence -/
 
-/-- The first map `Hₙ(X₁) ⟶ Hₙ(X₂) ⊞ Hₙ(X₃)` of the Mayer–Vietoris sequence, with components
-`t_*` and `-l_*`. -/
+/-- The first map $`H_n(X_1) \longrightarrow H_n(X_2) \boxplus H_n(X_3)` of the Mayer–Vietoris
+sequence, with components $`t_*` and $`-l_*`. -/
 def mayerVietorisToBiprod (t : X₁ ⟶ X₂) (l : X₁ ⟶ X₃) (n : ℕ) :
     X₁.homology R n ⟶ X₂.homology R n ⊞ X₃.homology R n :=
   biprod.lift (SSet.homologyMap t R n) (-SSet.homologyMap l R n)
@@ -121,8 +129,8 @@ lemma mayerVietorisToBiprod_snd (t : X₁ ⟶ X₂) (l : X₁ ⟶ X₃) (n : ℕ
     mayerVietorisToBiprod R t l n ≫ biprod.snd = -SSet.homologyMap l R n :=
   biprod.lift_snd _ _
 
-/-- The second map `Hₙ(X₂) ⊞ Hₙ(X₃) ⟶ Hₙ(X₄)` of the Mayer–Vietoris sequence, the sum of `r_*`
-and `b_*`. -/
+/-- The second map $`H_n(X_2) \boxplus H_n(X_3) \longrightarrow H_n(X_4)` of the Mayer–Vietoris
+sequence, the sum of $`r_*` and $`b_*`. -/
 def mayerVietorisFromBiprod (r : X₂ ⟶ X₄) (b : X₃ ⟶ X₄) (n : ℕ) :
     X₂.homology R n ⊞ X₃.homology R n ⟶ X₄.homology R n :=
   biprod.desc (SSet.homologyMap r R n) (SSet.homologyMap b R n)
@@ -164,7 +172,8 @@ lemma mayerVietorisFromBiprod_naturality (hr : r ≫ φ₄ = φ₂ ≫ r') (hb :
 
 variable {φ₁ φ₂ φ₃ φ₄} in
 /-- The map of Mayer–Vietoris short complexes of chain complexes induced by a map of pushout
-squares: `C(φ₁)`, `C(φ₂) ⊞ C(φ₃)` and `C(φ₄)` on the three terms. -/
+squares: $`C(\varphi_1)`, $`C(\varphi_2) \boxplus C(\varphi_3)` and $`C(\varphi_4)` on the three
+terms. -/
 def mayerVietorisShortComplexMap (sq : IsPushout t l r b) (sq' : IsPushout t' l' r' b')
     (ht : t ≫ φ₂ = φ₁ ≫ t') (hl : l ≫ φ₃ = φ₁ ≫ l') (hr : r ≫ φ₄ = φ₂ ≫ r')
     (hb : b ≫ φ₄ = φ₃ ≫ b') :
@@ -214,8 +223,8 @@ private lemma mayerVietorisToBiprod_eq (t : X₁ ⟶ X₂) (l : X₁ ⟶ X₃) (
         (HomologicalComplex.homologyMap (-chainComplexMap l R) n) := by
   rw [mayerVietorisToBiprod, HomologicalComplex.homologyMap_neg]
 
-/-- In each degree, the first map `C(X₁) ⟶ C(X₂) ⊞ C(X₃)` of the Mayer–Vietoris sequence is a split
-monomorphism when `t` is a monomorphism. -/
+/-- In each degree, the first map $`C(X_1) \longrightarrow C(X_2) \boxplus C(X_3)` of the
+Mayer–Vietoris sequence is a split monomorphism when {lean}`t` is a monomorphism. -/
 instance isSplitMono_biprod_lift_chainComplexMap_f [Mono t] (i : ℕ) :
     IsSplitMono ((biprod.lift (chainComplexMap t R) (-chainComplexMap l R)).f i) := by
   -- `SSetPair.of t` has `t` as its structure map, so this is the split monomorphism instance for
@@ -230,15 +239,16 @@ instance isSplitMono_biprod_lift_chainComplexMap_f [Mono t] (i : ℕ) :
 
 variable (sq : IsPushout t l r b) [Mono t]
 
-/-- The Mayer–Vietoris short exact sequence, written with its middle term `C(X₂) ⊞ C(X₃)`. -/
+/-- The Mayer–Vietoris short exact sequence, written with its middle term $`C(X_2) \boxplus C(X_3)`.
+-/
 lemma shortExact_mayerVietoris :
     (ShortComplex.mk (biprod.lift (chainComplexMap t R) (-chainComplexMap l R))
       (biprod.desc (chainComplexMap r R) (chainComplexMap b R))
       (sq.map ((chainComplexFunctor C).obj R)).shortComplex.zero).ShortExact :=
   shortExact_mayerVietorisShortComplex R sq
 
-/-- The Mayer–Vietoris connecting morphism `Hₙ(X₄) ⟶ Hₘ(X₁)`, where `m + 1 = n`: the connecting
-morphism of the Mayer–Vietoris short exact sequence of chain complexes. -/
+/-- The Mayer–Vietoris connecting morphism $`H_n(X_4) \longrightarrow H_m(X_1)`, where $`m + 1 = n`:
+the connecting morphism of the Mayer–Vietoris short exact sequence of chain complexes. -/
 def mayerVietorisδ (n m : ℕ) (h : m + 1 = n := by lia) : X₄.homology R n ⟶ X₁.homology R m :=
   (shortExact_mayerVietorisShortComplex R sq).δ n m h
 
@@ -256,27 +266,27 @@ lemma mayerVietorisFromBiprod_δ (n m : ℕ) (h : m + 1 = n := by lia) :
     mayerVietorisFromBiprod R r b n ≫ mayerVietorisδ R sq n m h = 0 :=
   (shortExact_mayerVietoris R sq).biprod_desc_homologyMap_comp_δ n m h
 
-/-- **Exactness of the Mayer–Vietoris sequence at `Hₘ(X₁)`.** -/
+/-- *Exactness of the Mayer–Vietoris sequence at $`H_m(X_1)`.* -/
 lemma mayerVietoris_exact₁ (n m : ℕ) (h : m + 1 = n := by lia) :
     (ShortComplex.mk _ _ (mayerVietorisδ_toBiprod R sq n m h)).Exact := by
   convert (shortExact_mayerVietoris R sq).biprod_homology_exact₁ n m h using 2
   exacts [rfl, mayerVietorisToBiprod_eq R t l m]
 
-/-- **Exactness of the Mayer–Vietoris sequence at `Hₙ(X₂) ⊞ Hₙ(X₃)`.** -/
+/-- *Exactness of the Mayer–Vietoris sequence at $`H_n(X_2) \boxplus H_n(X_3)`.* -/
 lemma mayerVietoris_exact₂ (n : ℕ) :
     (ShortComplex.mk _ _ (mayerVietorisToBiprod_fromBiprod R sq.toCommSq n)).Exact := by
   convert (shortExact_mayerVietoris R sq).biprod_homology_exact₂ n using 2
   exacts [mayerVietorisToBiprod_eq R t l n, rfl]
 
-/-- **Exactness of the Mayer–Vietoris sequence at `Hₙ(X₄)`.** -/
+/-- *Exactness of the Mayer–Vietoris sequence at $`H_n(X_4)`.* -/
 lemma mayerVietoris_exact₃ (n m : ℕ) (h : m + 1 = n := by lia) :
     (ShortComplex.mk _ _ (mayerVietorisFromBiprod_δ R sq n m h)).Exact :=
   (shortExact_mayerVietoris R sq).biprod_homology_exact₃ n m h
 
 include sq in
 omit [Mono t] in
-/-- The map `H₀(X₂) ⊞ H₀(X₃) ⟶ H₀(X₄)` at the end of the Mayer–Vietoris sequence is an
-epimorphism. -/
+/-- The map $`H_0(X_2) \boxplus H_0(X_3) \longrightarrow H_0(X_4)` at the end of the Mayer–Vietoris
+sequence is an epimorphism. -/
 lemma epi_mayerVietorisFromBiprod_zero : Epi (mayerVietorisFromBiprod R r b 0) := by
   have : Epi ((biprod.desc (chainComplexMap r R) (chainComplexMap b R)).f 0) :=
     have : Epi (biprod.desc (chainComplexMap r R) (chainComplexMap b R)) :=
@@ -287,7 +297,7 @@ lemma epi_mayerVietorisFromBiprod_zero : Epi (mayerVietorisFromBiprod R r b 0) :
     HomologicalComplex.epi_homologyMap_of_epi_of_not_rel _ _ (by simp)
   exact (HomologicalComplex.epi_biprod_desc_homologyMap_iff 0).2 inferInstance
 
-/-- **Naturality of the Mayer–Vietoris connecting morphism** in maps of pushout squares. -/
+/-- *Naturality of the Mayer–Vietoris connecting morphism* in maps of pushout squares. -/
 @[reassoc]
 lemma mayerVietorisδ_naturality (sq' : IsPushout t' l' r' b') [Mono t']
     (ht : t ≫ φ₂ = φ₁ ≫ t') (hl : l ≫ φ₃ = φ₁ ≫ l') (hr : r ≫ φ₄ = φ₂ ≫ r')
@@ -299,10 +309,10 @@ lemma mayerVietorisδ_naturality (sq' : IsPushout t' l' r' b') [Mono t']
 
 include sq in
 variable {φ₁ φ₂ φ₃ φ₄} in
-/-- **Comparison of Mayer–Vietoris sequences.** For a map of pushout squares of simplicial sets
-whose top maps are monomorphisms, if the maps of chains with coefficients in `R` induced on three
-corners `X₁`, `X₂` and `X₃` are quasi-isomorphisms, then so is the one induced on the fourth corner
-`X₄`. -/
+/-- *Comparison of Mayer–Vietoris sequences.* For a map of pushout squares of simplicial sets whose
+top maps are monomorphisms, if the maps of chains with coefficients in {lean}`R` induced on three
+corners {lean}`X₁`, {lean}`X₂` and {lean}`X₃` are quasi-isomorphisms, then so is the one induced on
+the fourth corner {lean}`X₄`. -/
 lemma quasiIso_chainComplexMap_of_isPushout (sq' : IsPushout t' l' r' b') [Mono t']
     (ht : t ≫ φ₂ = φ₁ ≫ t') (hl : l ≫ φ₃ = φ₁ ≫ l') (hr : r ≫ φ₄ = φ₂ ≫ r')
     (hb : b ≫ φ₄ = φ₃ ≫ b') (h₁ : QuasiIso (chainComplexMap φ₁ R))
@@ -321,10 +331,12 @@ section Subcomplex
 
 variable {X : SSet.{w}} {S A₁ A₂ A₃ A₄ : X.Subcomplex}
 
-/-- **Comparison of Mayer–Vietoris sequences of subcomplexes.** Let `A₁, A₂, A₃, A₄` be a
-bicartesian square of subcomplexes of `X`, so that `A₂ ⊔ A₃ = A₄` and `A₂ ⊓ A₃ = A₁`, and let `S`
-be a further subcomplex. If the inclusions `S ⊓ A₁ ⊆ A₁`, `S ⊓ A₂ ⊆ A₂` and `S ⊓ A₃ ⊆ A₃` induce
-quasi-isomorphisms on chains with coefficients in `R`, then so does `S ⊓ A₄ ⊆ A₄`. -/
+/-- *Comparison of Mayer–Vietoris sequences of subcomplexes.* Let $`A_1, A_2, A_3, A_4` be a
+bicartesian square of subcomplexes of {lean}`X`, so that $`A_2 \sqcup A_3 = A_4` and
+$`A_2 \sqcap A_3 = A_1`, and let {name}`S` be a further subcomplex. If the inclusions
+$`S \sqcap A_1 \subseteq A_1`, $`S \sqcap A_2 \subseteq A_2` and $`S \sqcap A_3 \subseteq A_3`
+induce quasi-isomorphisms on chains with coefficients in {lean}`R`, then so does
+$`S \sqcap A_4 \subseteq A_4`. -/
 lemma quasiIso_chainComplexMap_homOfLE_inf_of_bicartSq (hsq : Subcomplex.BicartSq A₁ A₂ A₃ A₄)
     (h₁ : QuasiIso (chainComplexMap (Subcomplex.homOfLE (inf_le_right : S ⊓ A₁ ≤ A₁)) R))
     (h₂ : QuasiIso (chainComplexMap (Subcomplex.homOfLE (inf_le_right : S ⊓ A₂ ≤ A₂)) R))
@@ -426,8 +438,9 @@ variable {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Abelian C] {R R' :
   (φ : R ⟶ R') {X₁ X₂ X₃ X₄ : SSet.{w}} {t : X₁ ⟶ X₂} {l : X₁ ⟶ X₃} {r : X₂ ⟶ X₄}
   {b : X₃ ⟶ X₄} (sq : IsPushout t l r b)
 
-/-- The morphism of Mayer–Vietoris short complexes `C(X₁) ⟶ C(X₂) ⊞ C(X₃) ⟶ C(X₄)` of chain
-complexes induced by a morphism of coefficients. -/
+/-- The morphism of Mayer–Vietoris short complexes
+$`C(X_1) \longrightarrow C(X_2) \boxplus C(X_3) \longrightarrow C(X_4)` of chain complexes induced
+by a morphism of coefficients. -/
 def mayerVietorisShortComplexCoefficientMap :
     (sq.map ((chainComplexFunctor C).obj R)).shortComplex ⟶
       (sq.map ((chainComplexFunctor C).obj R')).shortComplex where
@@ -469,7 +482,7 @@ lemma mayerVietorisShortComplexCoefficientMap_τ₃ :
     (mayerVietorisShortComplexCoefficientMap φ sq).τ₃ = ((chainComplexFunctor C).map φ).app X₄ := by
   rw [mayerVietorisShortComplexCoefficientMap.eq_def]
 
-/-- **The Mayer–Vietoris connecting morphism is natural in the coefficients.** -/
+/-- *The Mayer–Vietoris connecting morphism is natural in the coefficients.* -/
 @[reassoc]
 lemma mayerVietorisδ_coefficient_naturality [Mono t] (n m : ℕ) (h : m + 1 = n) :
     mayerVietorisδ R sq n m h ≫
@@ -495,7 +508,7 @@ local notation "K₃" => X₃.chainComplex R
 local notation "K₄" => X₄.chainComplex R
 
 /-- The ordered Mayer–Vietoris connecting map sends a split cycle to its overlap class,
-for any module coefficient object. The first map is the native `(t, -l)`. -/
+for any module coefficient object. The first map is the native $`(t, -l)`. -/
 theorem mayerVietorisδ_homologyπ (m : ℕ) (sq : IsPushout t l r b) [Mono t]
     (z : (K₄).cycles (m + 1)) (u : (K₂).X (m + 1)) (v : (K₃).X (m + 1))
     (w : (K₁).cycles m)

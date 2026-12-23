@@ -8,30 +8,36 @@ module
 public import Mathlib.AlgebraicTopology.Quasicategory.Basic
 public import Mathlib.AlgebraicTopology.SimplicialSet.HornColimits
 public import TauCeti.AlgebraicTopology.SimplicialNerve.HornThickening.Gluing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The simplicial nerve of a locally Kan simplicial category is a quasicategory
 
-Let `C` be a simplicial category all of whose mapping simplicial sets are Kan complexes. We show
-that its simplicial (homotopy coherent) nerve `SimplicialNerve C` is a quasicategory. This is the
-basic source of quasicategories from simplicial categories, for instance from simplicial categories
-of Kan complexes or of fibrant-cofibrant objects of a simplicial model category.
+Let $`C` be a simplicial category all of whose mapping simplicial sets are Kan complexes. We show
+that its simplicial (homotopy coherent) nerve {name}`CategoryTheory.SimplicialNerve` $`C` is a
+quasicategory. This is the basic source of quasicategories from simplicial categories, for instance
+from simplicial categories of Kan complexes or of fibrant-cofibrant objects of a simplicial model
+category.
 
-An `m`-simplex of `SimplicialNerve C` is a simplicial functor `C[Δ^m] ⥤ C` out of the simplicial
-thickening of `Fin (m + 1)`. A map `σ₀ : Λ[n + 2, i] ⟶ SimplicialNerve C` from an inner horn has
-faces `σ j : C[Δ^{n+1}] ⥤ C` for `j ≠ i`, which agree on the faces of codimension two. We glue them
-to a simplicial functor `C[Λ^{n+2}_i] ⥤ C` out of the rigidified horn `TauCeti.HornThickening` by
-`TauCeti.HornThickening.exists_desc`, extend it to `C[Δ^{n+2}]` by
-`TauCeti.HornThickening.exists_extension`, and obtain a filler of `σ₀`.
+An $`m`-simplex of {name}`CategoryTheory.SimplicialNerve` $`C` is a simplicial functor
+$`C[\Delta^m] \to C` out of the simplicial thickening of {forward_lean}`Fin (m + 1)`. A map
+$`\sigma_0 \colon \Lambda[n + 2, i] \to` {name}`CategoryTheory.SimplicialNerve` $`C` from an inner
+horn has faces $`\sigma(j) \colon C[\Delta^{n+1}] \to C` for $`j \ne i`, which agree on the faces of
+codimension two. We glue them to a simplicial functor $`C[\Lambda^{n+2}_i] \to C` out of the
+rigidified horn {name}`TauCeti.HornThickening` by {name}`TauCeti.HornThickening.exists_desc`, extend
+it to $`C[\Delta^{n+2}]` by {name}`TauCeti.HornThickening.exists_extension`, and obtain a filler of
+$`\sigma_0`.
 
 ## Main declarations
 
-* `CategoryTheory.SimplicialNerve.quasicategory`: the simplicial nerve of a simplicial category
-  whose mapping simplicial sets are Kan complexes is a quasicategory.
+* {forward}`CategoryTheory.SimplicialNerve.quasicategory`: the simplicial nerve of a simplicial
+  category whose mapping simplicial sets are Kan complexes is a quasicategory.
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, Proposition 1.1.5.10.
+* J. Lurie, _Higher Topos Theory_, Proposition 1.1.5.10.
 -/
 
 public section

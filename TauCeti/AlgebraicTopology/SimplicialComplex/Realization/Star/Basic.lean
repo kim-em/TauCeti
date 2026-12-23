@@ -12,6 +12,8 @@ import Mathlib.Geometry.Convex.ConvexSpace.Defs
 import Mathlib.Topology.Algebra.GroupWithZero
 import Mathlib.Topology.Algebra.Ring.Real
 
+set_option doc.verso true
+
 /-!
 # Geometric stars and radial coordinates
 
@@ -21,7 +23,7 @@ star is a neighbourhood of every point whose carrier contains its face, both in 
 and relative to the polyhedron of any precomplex in it.
 
 The closed star of a vertex is a cone on its link. Removing the apex gives a product of
-that link with `[0, 1)`: the interval coordinate is the barycentric coordinate at the apex,
+that link with $`[0, 1)`: the interval coordinate is the barycentric coordinate at the apex,
 and the link coordinate is obtained by deleting that coordinate and normalizing the rest.
 These coordinates are the radial part of the local models of triangulated manifolds.
 
@@ -33,7 +35,7 @@ An isolated vertex has empty link and empty punctured star, as the product formu
 
 ## References
 
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Springer (1972),
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Springer (1972),
   Chapter 2, “Pseudo-Radial Projection”, pp. 20–21 (the star is the cone on the link).
 -/
 
@@ -66,8 +68,8 @@ theorem mem_openStarRealization_iff_mem_support {v : ι} {x : Realization K} :
 theorem isOpen_openStarRealization (v : ι) : IsOpen (K.openStarRealization v) :=
   isOpen_lt continuous_const ((continuous_apply v).comp (continuous_realization_coe K))
 
-/-- A point lies in the open stars of all vertices of `σ` exactly when its carrier contains
-`σ`. -/
+/-- A point lies in the open stars of all vertices of {lean}`σ` exactly when its carrier contains
+{lean}`σ`. -/
 theorem mem_biInter_openStarRealization_iff {σ : Finset ι} {x : Realization K} :
     x ∈ ⋂ v ∈ σ, K.openStarRealization v ↔ σ ⊆ x.val.support := by
   simp only [mem_iInter₂, mem_openStarRealization_iff_mem_support, Finset.subset_iff]
@@ -77,8 +79,8 @@ theorem isOpen_biInter_openStarRealization (σ : Finset ι) :
     IsOpen (⋂ v ∈ σ, K.openStarRealization v) :=
   isOpen_biInter_finset fun v _ => K.isOpen_openStarRealization v
 
-/-- The points all of whose coordinates outside a finite set `s` are smaller than `ε` form an
-open subset of the realization. -/
+/-- The points all of whose coordinates outside a finite set {lean}`s` are smaller than {lean}`ε`
+form an open subset of the realization. -/
 theorem isOpen_setOf_forall_notMem_lt (s : Finset ι) (ε : ℝ) :
     IsOpen {y : Realization K | ∀ v ∉ s, y.val v < ε} := by
   classical
@@ -179,7 +181,7 @@ theorem closedStarRealization_mem_nhds {σ : Finset ι} {x : Realization K}
 
 variable (v : ι)
 
-/-- The polyhedron of the link of `v`, inside the realization of `K`. -/
+/-- The polyhedron of the link of {lean}`v`, inside the realization of {lean}`K`. -/
 def geometricLink : Set (Realization K) :=
   {x | x.val v = 0 ∧ x ∈ closedStarRealization K {v}}
 
@@ -325,7 +327,7 @@ theorem starLinkProjection_apply (x : puncturedClosedStar K v) (w : ι) :
       if w = v then 0 else (1 - x.val.val v)⁻¹ * x.val.val w :=
   normalizedLinkCoordinates_apply K v x w
 
-/-- Move from a link point towards the apex, with apex coordinate `t < 1`. -/
+/-- Move from a link point towards the apex, with apex coordinate $`t < 1`. -/
 def starRay (y : geometricLink K v) (t : Ico (0 : ℝ) 1) : puncturedClosedStar K v := by
   classical
   let z : ι →₀ ℝ := (1 - t.val) • y.val.val + Finsupp.single v t.val
@@ -387,7 +389,7 @@ theorem starRay_starLinkProjection (x : puncturedClosedStar K v) :
   · simp [starRay_apply, starLinkProjection_apply, h, Ne.symm h,
       ← mul_assoc, mul_inv_cancel₀ (sub_pos.mpr x.property.2).ne']
 
-/-- The punctured closed star is the product of its geometric link and `[0, 1)`.
+/-- The punctured closed star is the product of its geometric link and $`[0, 1)`.
 The interval coordinate is the coordinate at the apex. -/
 def puncturedClosedStarEquiv :
     puncturedClosedStar K v ≃ geometricLink K v × Ico (0 : ℝ) 1 where
@@ -506,9 +508,10 @@ theorem continuous_starRay
   · exact ((continuous_const.sub ht).mul hc).add ht
   · exact ((continuous_const.sub ht).mul hc).add continuous_const
 
-/-- A vertex star with its apex removed is homeomorphic to its geometric link cross `[0, 1)`,
+/-- A vertex star with its apex removed is homeomorphic to its geometric link cross $`[0, 1)`,
 provided the realization has its coordinate topology. The homeomorphism uses radial barycentric
-coordinates; `isClosedEmbedding_realization_coe` supplies the hypothesis for finite vertex types. -/
+coordinates; {name}`isClosedEmbedding_realization_coe` supplies the hypothesis for finite vertex
+types. -/
 def puncturedClosedStarHomeomorph
     (hK : Topology.IsInducing (fun x : Realization K => (x.val : ι → ℝ))) :
     puncturedClosedStar K v ≃ₜ geometricLink K v × Ico (0 : ℝ) 1 where

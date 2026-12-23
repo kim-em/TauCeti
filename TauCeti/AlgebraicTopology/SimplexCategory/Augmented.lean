@@ -9,27 +9,39 @@ public import Mathlib.AlgebraicTopology.SimplexCategory.Augmented.Basic
 public import Mathlib.AlgebraicTopology.SimplexCategory.MorphismProperty
 public import Mathlib.CategoryTheory.Limits.Shapes.RegularMono
 public import Mathlib.CategoryTheory.Skeletal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite ordinals in the augmented simplex category
 
-An object of Mathlib's `AugmentedSimplexCategory` is either the empty ordinal or `⦋n⦌`, and a
+An object of Mathlib's {name}`AugmentedSimplexCategory` is either the empty ordinal or $`[n]`, and a
 morphism is a monotone map of the underlying finite ordinals. This file records this view along with
 skeletality, monomorphism and epimorphism characterizations, strong epi-mono factorizations, and
 monomorphism and epimorphism induction principles.
 
 ## Main definitions
 
-* `AugmentedSimplexCategory.card`, `AugmentedSimplexCategory.toOrderHom`: the number of elements
-  of an object and the monotone map underlying a morphism, with `toOrderHom_id`,
-  `toOrderHom_comp` and the extensionality lemma `AugmentedSimplexCategory.hom_ext`.
-* `TauCeti.AugmentedSimplexCategory.ofCard`, `TauCeti.AugmentedSimplexCategory.homOfOrderHom`:
-  the object with `n` elements and the morphism given by a monotone map, with their
-  functoriality and the round trips `card_ofCard`, `AugmentedSimplexCategory.ofCard_card`,
-  `toOrderHom_homOfOrderHom` and `homOfOrderHom_toOrderHom`.
-* `AugmentedSimplexCategory.skeletal`, `AugmentedSimplexCategory.mono_iff_injective`,
-  `AugmentedSimplexCategory.epi_iff_surjective`, `AugmentedSimplexCategory.mono_induction`,
-  `AugmentedSimplexCategory.epi_induction`, and `HasStrongEpiMonoFactorisations`:
+* {forward}`AugmentedSimplexCategory.card`, {forward}`AugmentedSimplexCategory.toOrderHom`: the
+  number of elements of an object and the monotone map underlying a morphism, with
+  {forward (full := AugmentedSimplexCategory.toOrderHom_id)}`toOrderHom_id`,
+  {forward (full := AugmentedSimplexCategory.toOrderHom_comp)}`toOrderHom_comp` and the
+  extensionality lemma {forward}`AugmentedSimplexCategory.hom_ext`.
+* {forward}`TauCeti.AugmentedSimplexCategory.ofCard`,
+  {forward}`TauCeti.AugmentedSimplexCategory.homOfOrderHom`: the object with $`n` elements and the
+  morphism given by a monotone map, with their functoriality and the round trips
+  {forward (full := TauCeti.AugmentedSimplexCategory.card_ofCard)}`card_ofCard`,
+  {forward}`AugmentedSimplexCategory.ofCard_card`,
+  {forward (full := TauCeti.AugmentedSimplexCategory.toOrderHom_homOfOrderHom)}`toOrderHom_homOfOrderHom`
+  and
+  {forward (full := TauCeti.AugmentedSimplexCategory.homOfOrderHom_toOrderHom)}`homOfOrderHom_toOrderHom`.
+* {forward}`AugmentedSimplexCategory.skeletal`,
+  {forward}`AugmentedSimplexCategory.mono_iff_injective`,
+  {forward}`AugmentedSimplexCategory.epi_iff_surjective`,
+  {forward}`AugmentedSimplexCategory.mono_induction`,
+  {forward}`AugmentedSimplexCategory.epi_induction`, and
+  {name (full := CategoryTheory.Limits.HasStrongEpiMonoFactorisations)}`HasStrongEpiMonoFactorisations`:
   skeletality, epi-mono factorizations, and induction principles.
 -/
 
@@ -45,8 +57,8 @@ open SimplexCategory
 lemma inclusion_map_down {x y : SimplexCategory} (f : WithInitial.of x ⟶ WithInitial.of y) :
     inclusion.map (WithInitial.down f) = f := (rfl)
 
-/-- The number of elements of an object of the augmented simplex category: `0` for the empty
-ordinal and `n + 1` for `⦋n⦌`. -/
+/-- The number of elements of an object of the augmented simplex category: $`0` for the empty
+ordinal and $`n + 1` for {forward_lean}`⦋n⦌`. -/
 @[expose]
 def card : AugmentedSimplexCategory → ℕ
   | .star => 0
@@ -121,8 +133,8 @@ theorem eq_eqToHom_comp_inclusion_map_comp_eqToHom_of_heq {X Y U V : SimplexCate
   rw [hg]
   exact eq_of_heq hk
 
-/-- The object of the augmented simplex category with `n` elements: the empty ordinal for
-`n = 0` and `⦋n - 1⦌` otherwise. -/
+/-- The object of the augmented simplex category with $`n` elements: the empty ordinal for
+$`n = 0` and {forward_lean}`⦋n - 1⦌` otherwise. -/
 @[expose]
 def ofCard : ℕ → AugmentedSimplexCategory
   | 0 => .star
@@ -200,7 +212,7 @@ theorem skeletal : Skeletal AugmentedSimplexCategory := by
     | of _ => exact congrArg WithInitial.of (SimplexCategory.skeletal ⟨inclusion.preimageIso e⟩)
 
 /-- A simplex map becomes a monomorphism in the augmented simplex category precisely when it is
-a monomorphism in `SimplexCategory`. -/
+a monomorphism in {name}`SimplexCategory`. -/
 theorem mono_inclusion_map_iff {x y : SimplexCategory} (f : x ⟶ y) :
     Mono (inclusion.map f) ↔ Mono f := by
   refine ⟨fun _ ↦ inclusion.mono_of_mono_map (f := f) inferInstance, fun _ ↦ ⟨fun {Z} g₁ g₂ h ↦ ?_⟩⟩
@@ -211,14 +223,14 @@ theorem mono_inclusion_map_iff {x y : SimplexCategory} (f : x ⟶ y) :
     exact (cancel_mono f).1 h
 
 /-- A simplex map becomes an epimorphism in the augmented simplex category precisely when it is
-an epimorphism in `SimplexCategory`. -/
+an epimorphism in {name}`SimplexCategory`. -/
 theorem epi_inclusion_map_iff {x y : SimplexCategory} (f : x ⟶ y) :
     Epi (inclusion.map f) ↔ Epi f := by
   refine ⟨fun _ ↦ inclusion.epi_of_epi_map (f := f) inferInstance, fun _ ↦ ?_⟩
   have := isSplitEpi_of_epi f
   exact inferInstance
 
-/-- A morphism in `AugmentedSimplexCategory` is a monomorphism precisely when its underlying
+/-- A morphism in {name}`AugmentedSimplexCategory` is a monomorphism precisely when its underlying
 order map is injective. -/
 theorem mono_iff_injective {X Y : AugmentedSimplexCategory} {f : X ⟶ Y} :
     Mono f ↔ Function.Injective (toOrderHom f) := by
@@ -239,7 +251,7 @@ theorem mono_iff_injective {X Y : AugmentedSimplexCategory} {f : X ⟶ Y} :
     | of y =>
       exact (mono_inclusion_map_iff (WithInitial.down f)).trans SimplexCategory.mono_iff_injective
 
-/-- A morphism in `AugmentedSimplexCategory` is an epimorphism precisely when its underlying
+/-- A morphism in {name}`AugmentedSimplexCategory` is an epimorphism precisely when its underlying
 order map is surjective. -/
 theorem epi_iff_surjective {X Y : AugmentedSimplexCategory} {f : X ⟶ Y} :
     Epi f ↔ Function.Surjective (toOrderHom f) := by
@@ -266,17 +278,17 @@ theorem epi_iff_surjective {X Y : AugmentedSimplexCategory} {f : X ⟶ Y} :
     | of y =>
       exact (epi_inclusion_map_iff (WithInitial.down f)).trans SimplexCategory.epi_iff_surjective
 
-/-- A monomorphism in `AugmentedSimplexCategory` cannot decrease cardinality. -/
+/-- A monomorphism in {name}`AugmentedSimplexCategory` cannot decrease cardinality. -/
 theorem card_le_of_mono {X Y : AugmentedSimplexCategory} (f : X ⟶ Y) [Mono f] :
     X.card ≤ Y.card := by
   simpa using Fintype.card_le_of_injective (toOrderHom f) (mono_iff_injective.mp ‹Mono f›)
 
-/-- An epimorphism in `AugmentedSimplexCategory` cannot increase cardinality. -/
+/-- An epimorphism in {name}`AugmentedSimplexCategory` cannot increase cardinality. -/
 theorem card_le_of_epi {X Y : AugmentedSimplexCategory} (f : X ⟶ Y) [Epi f] :
     Y.card ≤ X.card := by
   simpa using Fintype.card_le_of_surjective (toOrderHom f) (epi_iff_surjective.mp ‹Epi f›)
 
-/-- Every endomorphism isomorphism in `AugmentedSimplexCategory` is the identity. -/
+/-- Every endomorphism isomorphism in {name}`AugmentedSimplexCategory` is the identity. -/
 theorem eq_id_of_isIso {X : AugmentedSimplexCategory} (f : X ⟶ X) [IsIso f] : f = 𝟙 X := by
   cases X with
   | star => exact WithInitial.starInitial.hom_ext _ _
@@ -307,14 +319,14 @@ noncomputable instance : SplitEpiCategory AugmentedSimplexCategory where
         rw [← inclusion_map_down f]
         exact (inclusion.isSplitEpi_iff (WithInitial.down f)).2 (isSplitEpi_of_epi _)
 
-/-- Every endomorphism monomorphism in `AugmentedSimplexCategory` is the identity. -/
+/-- Every endomorphism monomorphism in {name}`AugmentedSimplexCategory` is the identity. -/
 theorem eq_id_of_mono {X : AugmentedSimplexCategory} (f : X ⟶ X) [Mono f] : f = 𝟙 X := by
   have : Epi f := epi_iff_surjective.mpr
     (Finite.injective_iff_surjective.mp (mono_iff_injective.mp ‹Mono f›))
   have : IsIso f := isIso_of_mono_of_epi f
   exact eq_id_of_isIso f
 
-/-- Every endomorphism epimorphism in `AugmentedSimplexCategory` is the identity. -/
+/-- Every endomorphism epimorphism in {name}`AugmentedSimplexCategory` is the identity. -/
 theorem eq_id_of_epi {X : AugmentedSimplexCategory} (f : X ⟶ X) [Epi f] : f = 𝟙 X := by
   have : Mono f := mono_iff_injective.mpr
     (Finite.injective_iff_surjective.mpr (epi_iff_surjective.mp ‹Epi f›))
@@ -344,8 +356,8 @@ instance : HasStrongEpiMonoFactorisations AugmentedSimplexCategory where
           e_strong_epi := strongEpi_of_epi e
           fac := (inclusion.map_comp F.e F.m).symm.trans (congrArg inclusion.map F.fac) }⟩
 
-/-- Monomorphism induction in `AugmentedSimplexCategory`: a multiplicative morphism property
-containing `∅ → [0]` and all cofaces `δ i` contains every monomorphism. -/
+/-- Monomorphism induction in {name}`AugmentedSimplexCategory`: a multiplicative morphism property
+containing $`\emptyset \to [0]` and all cofaces $`\delta i` contains every monomorphism. -/
 theorem mono_induction {motive : MorphismProperty AugmentedSimplexCategory}
     [motive.IsMultiplicative]
     (h_star : motive (WithInitial.starInitial.to (.of ⦋0⦌)))
@@ -382,8 +394,8 @@ theorem mono_induction {motive : MorphismProperty AugmentedSimplexCategory}
         (fun g i hg ↦ motive.comp_mem _ _ hg (h_δ i))
         (WithInitial.down f)
 
-/-- Epimorphism induction in `AugmentedSimplexCategory`: a multiplicative morphism property
-containing all codegeneracies `σ i` contains every epimorphism. -/
+/-- Epimorphism induction in {name}`AugmentedSimplexCategory`: a multiplicative morphism property
+containing all codegeneracies $`\sigma i` contains every epimorphism. -/
 theorem epi_induction {motive : MorphismProperty AugmentedSimplexCategory}
     [motive.IsMultiplicative]
     (h_σ : ∀ {n : ℕ} (i : Fin (n + 1)),

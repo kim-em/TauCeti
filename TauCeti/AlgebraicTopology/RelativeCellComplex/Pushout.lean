@@ -7,40 +7,48 @@ module
 
 public import Mathlib.AlgebraicTopology.RelativeCellComplex.Basic
 public import TauCeti.CategoryTheory.Limits.Shapes.Preorder.TransfiniteCompositionOfShape
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cobase change of relative cell complexes
 
-Let `c : RelativeCellComplex basicCell f` present `f : X ⟶ Y` as a transfinite composition of cell
-attachments, and let `g : X ⟶ Z` be any morphism. Then the cobase change
-`pushout.inr f g : Z ⟶ pushout f g` is again a relative cell complex for the same family of basic
-cells (`HomotopicalAlgebra.RelativeCellComplex.pushout`): it is obtained from `Z` by attaching the
-cells of `c`, at the same steps and along the attaching maps of `c` followed by the stage
-inclusions. In topology, this is the statement that gluing a relative CW complex `(Y, X)` to a
-space `Z` along a map `X → Z` gives a relative CW complex `(Z ∪_X Y, Z)` with the same cells.
+Let $`c`, a {name}`HomotopicalAlgebra.RelativeCellComplex` for the basic cells
+$`\operatorname{basicCell}` and the morphism $`f`, present $`f : X \longrightarrow Y` as a
+transfinite composition of cell attachments, and let $`g : X \longrightarrow Z` be any morphism.
+Then the cobase change the map {name}`CategoryTheory.Limits.pushout.inr` of $`f` and $`g`, from $`Z`
+to the pushout of $`f` and $`g`, is again a relative cell complex for the same family of basic cells
+({forward}`HomotopicalAlgebra.RelativeCellComplex.pushout`): it is obtained from $`Z` by attaching
+the cells of $`c`, at the same steps and along the attaching maps of $`c` followed by the stage
+inclusions. In topology, this is the statement that gluing a relative CW complex $`(Y, X)` to a
+space $`Z` along a map $`X \to Z` gives a relative CW complex $`(Z \cup_X Y, Z)` with the same
+cells.
 
-The `j`-th stage of the new complex is the pushout of the `j`-th stage of `c` along `g`
-(`CategoryTheory.TransfiniteCompositionOfShape.pushout`). Each of its steps is the pushout of the
-corresponding step of `c`
-(`CategoryTheory.TransfiniteCompositionOfShape.isPushout_pushoutStageMap`), so the pushout squares
-attaching the cells of `c` paste with it.
+The $`j`-th stage of the new complex is the pushout of the $`j`-th stage of $`c` along $`g`
+({name}`CategoryTheory.TransfiniteCompositionOfShape.pushout`). Each of its steps is the pushout of
+the corresponding step of $`c`
+({name}`CategoryTheory.TransfiniteCompositionOfShape.isPushout_pushoutStageMap`), so the pushout
+squares attaching the cells of $`c` paste with it.
 
 ## Main definitions
 
-* `HomotopicalAlgebra.RelativeCellComplex.pushout`: the cobase change of a relative cell complex.
-* `HomotopicalAlgebra.RelativeCellComplex.pushoutCellsEquiv`: its cells are those of the original
+* {forward}`HomotopicalAlgebra.RelativeCellComplex.pushout`: the cobase change of a relative cell
   complex.
+* {forward}`HomotopicalAlgebra.RelativeCellComplex.pushoutCellsEquiv`: its cells are those of the
+  original complex.
 
 ## Main results
 
-* `HomotopicalAlgebra.RelativeCellComplex.pushout_cells_ι`: the inclusion of a cell of the cobase
-  change is the inclusion of the corresponding cell of the original complex, followed by
-  `pushout.inl f g`; `HomotopicalAlgebra.RelativeCellComplex.pushout_cells_ι'` states this for
-  an arbitrary cell, through `HomotopicalAlgebra.RelativeCellComplex.pushoutCellsEquiv`.
+* {forward}`HomotopicalAlgebra.RelativeCellComplex.pushout_cells_ι`: the inclusion of a cell of the
+  cobase change is the inclusion of the corresponding cell of the original complex, followed by the
+  map {name}`CategoryTheory.Limits.pushout.inl` of $`f` and $`g`;
+  {forward}`HomotopicalAlgebra.RelativeCellComplex.pushout_cells_ι'` states this for an arbitrary
+  cell, through {forward}`HomotopicalAlgebra.RelativeCellComplex.pushoutCellsEquiv`.
 
 ## References
 
-* M. Hovey, *Model Categories*, Mathematical Surveys and Monographs 63, American Mathematical
+* M. Hovey, _Model Categories_, Mathematical Surveys and Monographs 63, American Mathematical
   Society, 1999, Section 2.1, for the stability of relative cell complexes under cobase change.
 -/
 
@@ -58,12 +66,13 @@ variable {C : Type u} [Category.{v} C]
   {X Y : C} {f : X ⟶ Y} (c : RelativeCellComplex.{w} basicCell f) {Z : C}
   (g : X ⟶ Z) [HasPushoutsAlong g]
 
-/-- **Cobase change of a relative cell complex.** If `f : X ⟶ Y` is a relative cell complex and
-`g : X ⟶ Z` is any morphism, then `pushout.inr f g : Z ⟶ pushout f g` is a relative cell complex
-for the same basic cells: its `j`-th stage is the pushout of the `j`-th stage of `f` along `g`,
-and it attaches the cells of `f` at the same steps, along the attaching maps of `f` followed by
-the maps to these pushouts. The body is exposed so that the cells of the cobase change are the
-cells of `c` by definition. -/
+/-- *Cobase change of a relative cell complex.* If $`f : X \longrightarrow Y` is a relative cell
+complex and $`g : X \longrightarrow Z` is any morphism, then the map
+{name}`CategoryTheory.Limits.pushout.inr` of $`f` and $`g`, from $`Z` to the pushout of $`f` and
+$`g`, is a relative cell complex for the same basic cells: its $`j`-th stage is the pushout of the
+$`j`-th stage of {lean}`f` along {lean}`g`, and it attaches the cells of {lean}`f` at the same
+steps, along the attaching maps of {lean}`f` followed by the maps to these pushouts. The body is
+exposed so that the cells of the cobase change are the cells of {lean}`c` by definition. -/
 @[expose] noncomputable def pushout : RelativeCellComplex.{w} basicCell (pushout.inr f g) :=
   .mk (c.toTransfiniteCompositionOfShape.pushout g) fun j hj ↦
     { (c.attachCells j hj) with
@@ -72,34 +81,35 @@ cells of `c` by definition. -/
       isPushout := (c.attachCells j hj).isPushout.paste_horiz
         (c.isPushout_pushoutStageMap g _).flip }
 
-/-- The cells of the cobase change `c.pushout g` are the cells of `c`. Exposed so that a cell and
-its image are attached at the same step by definition, as the statement of `pushout_cells_ι'`
-needs. -/
+/-- The cells of the cobase change {lean}`c.pushout g` are the cells of {lean}`c`. Exposed so that a
+cell and its image are attached at the same step by definition, as the statement of
+{forward}`pushout_cells_ι'` needs. -/
 @[expose] def pushoutCellsEquiv : (c.pushout g).Cells ≃ c.Cells where
   toFun γ := ⟨γ.j, γ.hj, γ.k⟩
   invFun γ := ⟨γ.j, γ.hj, γ.k⟩
   left_inv _ := rfl
   right_inv _ := rfl
 
-/-- `c.pushoutCellsEquiv g` preserves the step at which a cell is attached. -/
+/-- {lean}`c.pushoutCellsEquiv g` preserves the step at which a cell is attached. -/
 @[simp]
 lemma pushoutCellsEquiv_apply_j (γ : (c.pushout g).Cells) : (c.pushoutCellsEquiv g γ).j = γ.j :=
   (rfl)
 
-/-- `(c.pushoutCellsEquiv g).symm` preserves the step at which a cell is attached. -/
+/-- {lean}`(c.pushoutCellsEquiv g).symm` preserves the step at which a cell is attached. -/
 @[simp]
 lemma pushoutCellsEquiv_symm_apply_j (γ : c.Cells) : ((c.pushoutCellsEquiv g).symm γ).j = γ.j :=
   (rfl)
 
-/-- A cell attached at step `j` of the cobase change `c.pushout g` is the corresponding cell of
-`c`, followed by the map from the `(j + 1)`-th stage of `c` to its cobase change. -/
+/-- A cell attached at step {lean}`j` of the cobase change {lean}`c.pushout g` is the corresponding
+cell of {lean}`c`, followed by the map from the $`(j + 1)`-th stage of {lean}`c` to its cobase
+change. -/
 lemma pushout_attachCells_cell (j : J) (hj : ¬IsMax j) (k : (c.attachCells j hj).ι) :
     ((c.pushout g).attachCells j hj).cell k =
       (c.attachCells j hj).cell k ≫ Limits.pushout.inl (c.toStage (Order.succ j)) g :=
   (Category.assoc _ _ _).symm
 
-/-- The inclusion of a cell of the cobase change `c.pushout g` is the inclusion of the
-corresponding cell of `c`, followed by `pushout.inl f g`. -/
+/-- The inclusion of a cell of the cobase change {lean}`c.pushout g` is the inclusion of the
+corresponding cell of {lean}`c`, followed by {lean}`pushout.inl f g`. -/
 @[simp, reassoc]
 lemma pushout_cells_ι (j : J) (hj : ¬IsMax j) (k : (c.attachCells j hj).ι) :
     Cells.ι (c := c.pushout g) ⟨j, hj, k⟩ =
@@ -113,8 +123,8 @@ lemma pushout_cells_ι (j : J) (hj : ¬IsMax j) (k : (c.attachCells j hj).ι) :
     ((c.attachCells j hj).cell k ≫ c.incl.app (Order.succ j)) ≫ Limits.pushout.inl f g
   simp
 
-/-- The inclusion of any cell `γ` of the cobase change `c.pushout g` is the inclusion of the cell
-`c.pushoutCellsEquiv g γ` of `c`, followed by `pushout.inl f g`. -/
+/-- The inclusion of any cell {lean}`γ` of the cobase change {lean}`c.pushout g` is the inclusion of
+the cell {lean}`c.pushoutCellsEquiv g γ` of {lean}`c`, followed by {lean}`pushout.inl f g`. -/
 @[reassoc]
 lemma pushout_cells_ι' (γ : (c.pushout g).Cells) :
     γ.ι = (c.pushoutCellsEquiv g γ).ι ≫ Limits.pushout.inl f g := by

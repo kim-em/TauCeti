@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Product.Injective
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Product.Existence
 
+set_option doc.verso true
+
 /-!
 # Realizing finite ordered products
 
@@ -23,7 +25,7 @@ is used to realize simplicial cylinders as topological cylinders.
 
 ## References
 
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Springer (1972),
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Springer (1972),
   Chapter 2 (triangulating products of polyhedra).
 -/
 

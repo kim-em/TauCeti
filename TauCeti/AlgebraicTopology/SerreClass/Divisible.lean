@@ -9,39 +9,46 @@ public import Mathlib.Algebra.Category.Grp.Zero
 public import Mathlib.Algebra.Homology.ShortComplex.Ab
 public import Mathlib.CategoryTheory.Abelian.SerreClass.Basic
 public import TauCeti.Algebra.Module.ZMod.TensorProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Divisible groups and Serre classes
 
-For a natural number `n`, an abelian group `G` is `n`-divisible when multiplication by `n` on `G`
-is surjective; equivalently `G ⊗ ℤ/n = 0` (`TauCeti.subsingleton_zmod_tensorProduct_iff`). This
-file records the `n`-divisible groups as an object property of `AddCommGrpCat` and determines which
-of Serre's closure properties they have.
+For a natural number $`n`, an abelian group $`G` is $`n`-divisible when multiplication by $`n` on
+$`G` is surjective; equivalently $`G \otimes \mathbb{Z}/n = 0`
+({name}`TauCeti.subsingleton_zmod_tensorProduct_iff`). This file records the $`n`-divisible groups
+as an object property of {name}`AddCommGrpCat` and determines which of Serre's closure properties
+they have.
 
-They contain the zero group and are closed under quotients and extensions. For `n ≥ 2` they are
-not closed under subgroups: `ℚ` is `n`-divisible and its subgroup `ℤ` is not. So for `n ≥ 2`
-the class `{G | G ⊗ ℤ/n = 0}` is **not** a Serre class; for `n = 0` it consists of the zero groups
-and for `n = 1` of all groups, and both are Serre classes. In particular a theorem modulo a Serre
-class does not apply to the class `{G | G ⊗ ℤ/2 = 0}`; vanishing of `π_i ⊗ ℤ/2` is instead
+They contain the zero group and are closed under quotients and extensions. For $`n \ge 2` they are
+not closed under subgroups: $`\mathbb{Q}` is $`n`-divisible and its subgroup $`\mathbb{Z}` is not.
+So for $`n \ge 2` the class $`\{G \mid G \otimes \mathbb{Z}/n = 0\}` is *not* a Serre class; for
+$`n = 0` it consists of the zero groups and for $`n = 1` of all groups, and both are Serre classes.
+In particular a theorem modulo a Serre class does not apply to the class
+$`\{G \mid G \otimes \mathbb{Z}/2 = 0\}`; vanishing of $`\pi_i \otimes \mathbb{Z}/2` is instead
 reached through unique two-divisibility, which implies it.
 
 ## Main definitions
 
-* `AddCommGrpCat.isDivisibleBy n`: the `n`-divisible abelian groups, as an object property.
+* {forward_lean}`AddCommGrpCat.isDivisibleBy n`: the $`n`-divisible abelian groups, as an object
+  property.
 
 ## Main results
 
-* `AddCommGrpCat.prop_isDivisibleBy_iff_subsingleton_tensorProduct`: `G` is `n`-divisible exactly
-  when `ℤ/n ⊗ G = 0`.
-* `AddCommGrpCat.isDivisibleBy` contains the zero group and is closed under quotients and
+* {forward}`AddCommGrpCat.prop_isDivisibleBy_iff_subsingleton_tensorProduct`: $`G` is $`n`-divisible
+  exactly when $`\mathbb{Z}/n \otimes G = 0`.
+* {forward}`AddCommGrpCat.isDivisibleBy` contains the zero group and is closed under quotients and
   extensions (instances).
-* `AddCommGrpCat.isClosedUnderSubobjects_isDivisibleBy_iff`: it is closed under subgroups exactly
-  when `n ≤ 1`.
-* `AddCommGrpCat.isSerreClass_isDivisibleBy_iff`: it is a Serre class exactly when `n ≤ 1`.
+* {forward}`AddCommGrpCat.isClosedUnderSubobjects_isDivisibleBy_iff`: it is closed under subgroups
+  exactly when $`n \le 1`.
+* {forward}`AddCommGrpCat.isSerreClass_isDivisibleBy_iff`: it is a Serre class exactly when
+  $`n \le 1`.
 
 ## References
 
-* J.-P. Serre, *Groupes d'homotopie et classes de groupes abéliens*, Ann. of Math. 58 (1953),
+* J.-P. Serre, _Groupes d'homotopie et classes de groupes abéliens_, Ann. of Math. 58 (1953),
   Chapter I.
 -/
 
@@ -53,19 +60,20 @@ open CategoryTheory Limits
 
 namespace AddCommGrpCat
 
-/-- The `n`-divisible abelian groups, those on which multiplication by `n` is surjective, as an
-object property of `AddCommGrpCat`. -/
+/-- The {lean}`n`-divisible abelian groups, those on which multiplication by {lean}`n` is
+surjective, as an object property of {name}`AddCommGrpCat`. -/
 def isDivisibleBy (n : ℕ) : ObjectProperty AddCommGrpCat.{u} := fun M ↦
   Function.Surjective fun x : M ↦ (n : ℤ) • x
 
-/-- An abelian group belongs to `isDivisibleBy n` exactly when every element is `n` times some
-element. -/
+/-- An abelian group belongs to {lean}`isDivisibleBy n` exactly when every element is {lean}`n`
+times some element. -/
 @[simp]
 lemma prop_isDivisibleBy_iff (n : ℕ) (M : AddCommGrpCat.{u}) :
     isDivisibleBy n M ↔ ∀ x : M, ∃ y : M, (n : ℤ) • y = x :=
   Iff.rfl
 
-/-- An abelian group is `n`-divisible exactly when its tensor product with `ℤ/n` vanishes. -/
+/-- An abelian group is {lean}`n`-divisible exactly when its tensor product with $`\mathbb{Z}/n`
+vanishes. -/
 lemma prop_isDivisibleBy_iff_subsingleton_tensorProduct (n : ℕ) (M : AddCommGrpCat.{u}) :
     isDivisibleBy n M ↔ Subsingleton (TensorProduct ℤ (ZMod n) M) :=
   (TauCeti.subsingleton_zmod_tensorProduct_iff n).symm
@@ -74,14 +82,15 @@ instance (n : ℕ) : (isDivisibleBy.{u} n).ContainsZero where
   exists_zero := ⟨AddCommGrpCat.of PUnit, isZero_of_subsingleton _,
     fun _ ↦ ⟨0, Subsingleton.elim _ _⟩⟩
 
-/-- A quotient of an `n`-divisible group is `n`-divisible. -/
+/-- A quotient of an {lean}`n`-divisible group is {lean}`n`-divisible. -/
 instance (n : ℕ) : (isDivisibleBy.{u} n).IsClosedUnderQuotients where
   prop_of_epi {M N} f hf hM y := by
     obtain ⟨x, rfl⟩ := (AddCommGrpCat.epi_iff_surjective f).1 hf y
     obtain ⟨z, rfl⟩ := hM x
     exact ⟨f z, (map_zsmul f.hom _ z).symm⟩
 
-/-- An extension of an `n`-divisible group by an `n`-divisible group is `n`-divisible. -/
+/-- An extension of an {lean}`n`-divisible group by an {lean}`n`-divisible group is
+{lean}`n`-divisible. -/
 instance (n : ℕ) : (isDivisibleBy.{u} n).IsClosedUnderExtensions where
   prop_X₂_of_shortExact {S} hS h₁ h₃ := by
     rw [prop_isDivisibleBy_iff] at h₁ h₃ ⊢
@@ -96,7 +105,7 @@ instance (n : ℕ) : (isDivisibleBy.{u} n).IsClosedUnderExtensions where
     refine ⟨y₂ - S.f z₁, ?_⟩
     rw [smul_sub, ← map_zsmul, hx₁, sub_sub_cancel]
 
-/-- The inclusion `ℤ → ℚ`, in an arbitrary universe. -/
+/-- The inclusion $`\mathbb{Z} \to \mathbb{Q}`, in an arbitrary universe. -/
 private def intToRat : AddCommGrpCat.of (ULift.{u} ℤ) ⟶ AddCommGrpCat.of (ULift.{u} ℚ) :=
   ofHom (AddEquiv.ulift.symm.toAddMonoidHom.comp
     ((Int.castAddHom ℚ).comp AddEquiv.ulift.toAddMonoidHom))
@@ -119,9 +128,9 @@ private lemma not_isDivisibleBy_int {n : ℕ} (hn : 2 ≤ n) :
   have := Int.eq_one_of_mul_eq_one_right (by positivity) h1
   omega
 
-/-- The `n`-divisible groups are closed under subgroups exactly when `n ≤ 1`: for `n = 0` they are
-the zero groups and for `n = 1` all groups, while for `n ≥ 2` the subgroup `ℤ` of the
-`n`-divisible group `ℚ` is not `n`-divisible. -/
+/-- The {lean}`n`-divisible groups are closed under subgroups exactly when $`n \le 1`: for $`n = 0`
+they are the zero groups and for $`n = 1` all groups, while for $`n \ge 2` the subgroup
+$`\mathbb{Z}` of the {lean}`n`-divisible group $`\mathbb{Q}` is not {lean}`n`-divisible. -/
 theorem isClosedUnderSubobjects_isDivisibleBy_iff (n : ℕ) :
     (isDivisibleBy.{u} n).IsClosedUnderSubobjects ↔ n ≤ 1 := by
   refine ⟨fun h ↦ ?_, fun hn ↦ ⟨fun {M N} f hf hN x ↦ ?_⟩⟩
@@ -137,8 +146,8 @@ theorem isClosedUnderSubobjects_isDivisibleBy_iff (n : ℕ) :
       simp
     · exact ⟨x, by simp⟩
 
-/-- The `n`-divisible groups form a Serre class exactly when `n ≤ 1`. In particular the groups
-`G` with `G ⊗ ℤ/2 = 0` do not form a Serre class. -/
+/-- The {lean}`n`-divisible groups form a Serre class exactly when $`n \le 1`. In particular the
+groups $`G` with $`G \otimes \mathbb{Z}/2 = 0` do not form a Serre class. -/
 theorem isSerreClass_isDivisibleBy_iff (n : ℕ) :
     (isDivisibleBy.{u} n).IsSerreClass ↔ n ≤ 1 :=
   ⟨fun _ ↦ (isClosedUnderSubobjects_isDivisibleBy_iff n).1 inferInstance,

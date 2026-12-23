@@ -11,6 +11,8 @@ public import TauCeti.AlgebraicTopology.SimplicialSet.Fiber
 public import TauCeti.AlgebraicTopology.SimplicialSet.RelativeExtension
 public import TauCeti.AlgebraicTopology.SimplicialSet.WeaklyContractible
 
+set_option doc.verso true
+
 /-!
 # Pointwise terminal and initial diagrams
 
@@ -28,8 +30,8 @@ Each relative cell admits a filler by the terminal vertex criterion.
 
 ## References
 
-* A. Joyal, *Quasi-categories and Kan complexes*, JPAA 175 (2002), §4.
-* J. Lurie, *Higher Topos Theory*, §1.2.12 and Corollary 5.1.2.3 (pointwise
+* A. Joyal, _Quasi-categories and Kan complexes_, JPAA 175 (2002), §4.
+* J. Lurie, _Higher Topos Theory_, §1.2.12 and Corollary 5.1.2.3 (pointwise
   colimits in functor categories, applied to the empty diagram and dually).
 -/
 

@@ -14,56 +14,61 @@ public import TauCeti.Algebra.Homology.Monoidal.Summand
 public import TauCeti.Algebra.Homology.Monoidal.Tensor.Differential
 public import TauCeti.AlgebraicTopology.SimplexCategory.Subinterval
 public import TauCeti.CategoryTheory.Monoidal.Preadditive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Alexander–Whitney map of simplicial objects
 
-Let `C` be a preadditive monoidal category with finite coproducts, and let `A` and `B` be
-simplicial objects in `C`.  Their tensor product `A ⊗ B` is taken degreewise,
-`(A ⊗ B)ₙ = Aₙ ⊗ Bₙ`, with the tensor product of the structure maps.  The Alexander–Whitney map
-`CategoryTheory.SimplicialObject.alexanderWhitney A B` is the morphism of chain complexes from
-the alternating face map complex of `A ⊗ B` to the tensor product of the alternating face map
-complexes of `A` and of `B`.  In degree `n` it is
-`∑_{p + q = n} A(front p-face) ⊗ B(back q-face)`,
-where the front `p`-face of `⦋n⦌` is the inclusion of the vertices `0, …, p` and the back `q`-face
-is the inclusion of the vertices `p, …, n`, both given by Mathlib's
-`SimplexCategory.subinterval`.  The tensor product of chain complexes is Mathlib's monoidal
-structure on `ChainComplex C ℕ`, whose differential is `d (a ⊗ b) = d a ⊗ b + (-1)^p a ⊗ d b`
-for `a` of degree `p`.
+Let $`C` be a preadditive monoidal category with finite coproducts, and let $`A` and $`B` be
+simplicial objects in $`C`. Their tensor product $`A \otimes B` is taken degreewise,
+$`(A \otimes B)_n = A_n \otimes B_n`, with the tensor product of the structure maps. The
+Alexander–Whitney map {forward}`CategoryTheory.SimplicialObject.alexanderWhitney` of $`A` and $`B`
+is the morphism of chain complexes from the alternating face map complex of $`A \otimes B` to the
+tensor product of the alternating face map complexes of $`A` and of $`B`. In degree $`n` it is
+$`\sum_{p + q = n} A(\text{front } p\text{-face}) \otimes B(\text{back } q\text{-face})`, where the
+front $`p`-face of $`[n]` is the inclusion of the vertices $`0, \ldots, p` and the back $`q`-face is
+the inclusion of the vertices $`p, \ldots, n`, both given by Mathlib's
+{name}`SimplexCategory.subinterval`. The tensor product of chain complexes is Mathlib's monoidal
+structure on $`\operatorname{ChainComplex}(C, \mathbb{N})`, whose differential is
+$`d (a \otimes b) = d a \otimes b + (-1)^p a \otimes d b` for $`a` of degree $`p`.
 
-The simplicial chains of a product of simplicial sets are the case where `A` and `B` are free on
-the simplices of the factors (`SSet.alexanderWhitney`).  Singular chains with coefficients in a
-local coefficient system form a simplicial module that is not free on the simplices with a fixed
-coefficient object, which is why the construction is stated for arbitrary simplicial objects: the
-Alexander–Whitney diagonal of chains with local coefficients, along which cup and cap products
-with local coefficients are taken, is an instance of it.
+The simplicial chains of a product of simplicial sets are the case where $`A` and $`B` are free on
+the simplices of the factors
+({name (scope := "TauCeti.AlgebraicTopology.SimplicialSet.AlexanderWhitney")}`SSet.alexanderWhitney`).
+Singular chains with coefficients in a local coefficient system form a simplicial module that is not
+free on the simplices with a fixed coefficient object, which is why the construction is stated for
+arbitrary simplicial objects: the Alexander–Whitney diagonal of chains with local coefficients,
+along which cup and cap products with local coefficients are taken, is an instance of it.
 
-The Alexander–Whitney map is coassociative and counital, with counit the identity of `𝟙_ C` in
+The Alexander–Whitney map is coassociative and counital, with counit the identity of $`𝟙_C` in
 degree zero, so it makes the alternating face map complex an oplax monoidal functor from
 simplicial objects with the degreewise tensor product to chain complexes.  On normalized chains,
 the mate of this structure along the Dold–Kan correspondence is the lax monoidal structure of the
-Dold–Kan functor from chain complexes to simplicial objects (J. Lurie, *Higher Algebra*,
+Dold–Kan functor from chain complexes to simplicial objects (J. Lurie, _Higher Algebra_,
 Construction 1.3.1.13), which underlies the simplicial enrichment of a differential graded
 category.
 
 ## Main definitions and results
 
-* `CategoryTheory.SimplicialObject.alexanderWhitney`: the Alexander–Whitney chain map.
-* `CategoryTheory.SimplicialObject.alexanderWhitney_f`: its degree-`n` component.
-* `CategoryTheory.SimplicialObject.alexanderWhitney_naturality`: it is natural in both simplicial
-  objects.
-* `CategoryTheory.SimplicialObject.alexanderWhitney_coassoc`: it is coassociative.
-* `CategoryTheory.SimplicialObject.alternatingFaceMapComplexOplaxMonoidal`: the instance
-  `(alternatingFaceMapComplex C).OplaxMonoidal`, with comultiplication the
-  Alexander–Whitney map (`CategoryTheory.SimplicialObject.alternatingFaceMapComplex_δ`) and
-  counit the identity of `𝟙_ C` in degree zero
-  (`CategoryTheory.SimplicialObject.alternatingFaceMapComplex_η_f_zero`).
+* {forward}`CategoryTheory.SimplicialObject.alexanderWhitney`: the Alexander–Whitney chain map.
+* {forward}`CategoryTheory.SimplicialObject.alexanderWhitney_f`: its degree-$`n` component.
+* {forward}`CategoryTheory.SimplicialObject.alexanderWhitney_naturality`: it is natural in both
+  simplicial objects.
+* {forward}`CategoryTheory.SimplicialObject.alexanderWhitney_coassoc`: it is coassociative.
+* {forward}`CategoryTheory.SimplicialObject.alternatingFaceMapComplexOplaxMonoidal`: the instance
+  {name}`CategoryTheory.Functor.OplaxMonoidal` for
+  {name}`AlgebraicTopology.alternatingFaceMapComplex` $`C`, with comultiplication the
+  Alexander–Whitney map ({forward}`CategoryTheory.SimplicialObject.alternatingFaceMapComplex_δ`) and
+  counit the identity of $`𝟙_C` in degree zero
+  ({forward}`CategoryTheory.SimplicialObject.alternatingFaceMapComplex_η_f_zero`).
 
 ## References
 
-* S. Eilenberg and J. A. Zilber, *On products of complexes*, Amer. J. Math. 75 (1953).
-* C. Weibel, *An Introduction to Homological Algebra*, Section 8.5.
-* J. Lurie, *Higher Algebra*, Construction 1.3.1.13.
+* S. Eilenberg and J. A. Zilber, _On products of complexes_, Amer. J. Math. 75 (1953).
+* C. Weibel, _An Introduction to Homological Algebra_, Section 8.5.
+* J. Lurie, _Higher Algebra_, Construction 1.3.1.13.
 -/
 
 public section
@@ -87,9 +92,9 @@ variable [Preadditive C]
 variable [MonoidalCategory C] [MonoidalPreadditive C] [HasFiniteCoproducts C]
   (A B : SimplicialObject C)
 
-/-- The summand of the Alexander–Whitney map in degree `n` and bidegree `(p, q)`: the front
-`p`-face of `A` tensored with the back `q`-face of `B`, or zero if `p + q ≠ n`.  Indexing by an
-arbitrary pair keeps the summands of all bidegrees in one type. -/
+/-- The summand of the Alexander–Whitney map in degree {lean}`n` and bidegree $`(p, q)`: the front
+{lean}`p`-face of {lean}`A` tensored with the back {lean}`q`-face of {lean}`B`, or zero if
+$`p + q \ne n`. Indexing by an arbitrary pair keeps the summands of all bidegrees in one type. -/
 private def alexanderWhitneyTerm (n p q : ℕ) :
     A _⦋n⦌ ⊗ B _⦋n⦌ ⟶
       ((alternatingFaceMapComplex C).obj A ⊗ (alternatingFaceMapComplex C).obj B).X n :=
@@ -108,10 +113,10 @@ private lemma alexanderWhitneyTerm_of_eq (n p q : ℕ) (h : p + q = n) :
             p q n h := by
   simp only [alexanderWhitneyTerm, h, ↓reduceDIte]
 
-/-- The boundary of the Alexander–Whitney map in the bidegree `(r, s)`: the part of `d ∘ AW` that
-lands in bidegree `(r, s)` is `AW ∘ d`.  The last face of the front `(r + 1)`-face cancels against
-the zeroth face of the back `(s + 1)`-face; every other face of a front or back face is the front
-or back face of a face of the simplex. -/
+/-- The boundary of the Alexander–Whitney map in the bidegree $`(r, s)`: the part of
+$`d \circ \mathrm{AW}` that lands in bidegree $`(r, s)` is $`\mathrm{AW} \circ d`. The last face of
+the front $`(r + 1)`-face cancels against the zeroth face of the back $`(s + 1)`-face; every other
+face of a front or back face is the front or back face of a face of the simplex. -/
 private lemma alexanderWhitneyTerm_D (n r s : ℕ) (h : r + s = n) :
     alexanderWhitneyTerm A B (n + 1) (r + 1) s ≫
         mapBifunctor.D₁ _ _ (curriedTensor C) (ComplexShape.down ℕ) (n + 1) n +
@@ -160,16 +165,16 @@ private lemma alexanderWhitneyTerm_D (n r s : ℕ) (h : r + s = n) :
   · rw [smul_smul, ← add_smul]
     simp [pow_succ]
 
-/-- The degree-`n` component of the Alexander–Whitney map. -/
+/-- The degree-{lean}`n` component of the Alexander–Whitney map. -/
 private def alexanderWhitneyX (n : ℕ) :
     A _⦋n⦌ ⊗ B _⦋n⦌ ⟶
       ((alternatingFaceMapComplex C).obj A ⊗ (alternatingFaceMapComplex C).obj B).X n :=
   ∑ pq ∈ Finset.antidiagonal n, alexanderWhitneyTerm A B n pq.1 pq.2
 
-/-- **The Alexander–Whitney map** of two simplicial objects, from the alternating face map
-complex of their degreewise tensor product to the tensor product of their alternating face map
-complexes.  In degree `n` it is the sum over `p + q = n` of the front `p`-face of `A` tensored
-with the back `q`-face of `B` (`CategoryTheory.SimplicialObject.alexanderWhitney_f`).  It is a
+/-- *The Alexander–Whitney map* of two simplicial objects, from the alternating face map complex of
+their degreewise tensor product to the tensor product of their alternating face map complexes. In
+degree $`n` it is the sum over $`p + q = n` of the front $`p`-face of {lean}`A` tensored with the
+back $`q`-face of {lean}`B` ({forward}`CategoryTheory.SimplicialObject.alexanderWhitney_f`). It is a
 morphism of chain complexes for the Koszul sign convention on the tensor product. -/
 def alexanderWhitney :
     (alternatingFaceMapComplex C).obj (A ⊗ B) ⟶
@@ -199,8 +204,8 @@ def alexanderWhitney :
     refine Finset.sum_congr rfl fun pq hpq ↦ ?_
     exact alexanderWhitneyTerm_D A B n pq.1 pq.2 (Finset.mem_antidiagonal.mp hpq)
 
-/-- The degree-`n` component of the Alexander–Whitney map: the sum over `p ≤ n` of the front
-`p`-face of `A` tensored with the back `(n - p)`-face of `B`. -/
+/-- The degree-{lean}`n` component of the Alexander–Whitney map: the sum over $`p \le n` of the
+front $`p`-face of {lean}`A` tensored with the back $`(n - p)`-face of {lean}`B`. -/
 -- The sum is typed as a morphism out of `Aₙ ⊗ Bₙ` rather than out of the degree-`n` term of the
 -- alternating face map complex, which is the same object only up to unfolding, so that composites
 -- with the summands can be rewritten.
@@ -236,7 +241,8 @@ lemma alexanderWhitney_naturality {A' B' : SimplicialObject C} (f : A ⟶ A') (g
   dsimp only [alternatingFaceMapComplex_obj_X, alternatingFaceMapComplex_map_f]
   simp only [tensorHom_comp_tensorHom_assoc, NatTrans.naturality]
 
-/-- The degree-`n` component of the Alexander–Whitney map as the sum of its bidegree summands. -/
+/-- The degree-{lean}`n` component of the Alexander–Whitney map as the sum of its bidegree summands.
+-/
 private lemma alexanderWhitney_f_eq_sum (n : ℕ) :
     (alexanderWhitney A B).f n =
       ∑ pq ∈ Finset.antidiagonal n, alexanderWhitneyTerm A B n pq.1 pq.2 :=
@@ -246,9 +252,9 @@ section Coassociativity
 
 variable (D : SimplicialObject C)
 
-/-- The summand of the twice-iterated Alexander–Whitney map in degree `n` and tridegree
-`(a, b, c)`, after the associator: the front `a`-face of `A`, the middle `b`-face of `B` and the
-back `c`-face of `D`, or zero if `a + (b + c) ≠ n`. -/
+/-- The summand of the twice-iterated Alexander–Whitney map in degree {lean}`n` and tridegree
+$`(a, b, c)`, after the associator: the front {lean}`a`-face of {lean}`A`, the middle {lean}`b`-face
+of {lean}`B` and the back {lean}`c`-face of {lean}`D`, or zero if $`a + (b + c) \ne n`. -/
 private def alexanderWhitneyTerm₃ (n a b c : ℕ) :
     A _⦋n⦌ ⊗ (B _⦋n⦌ ⊗ D _⦋n⦌) ⟶
       ((alternatingFaceMapComplex C).obj A ⊗ ((alternatingFaceMapComplex C).obj B ⊗
@@ -263,9 +269,9 @@ private def alexanderWhitneyTerm₃ (n a b c : ℕ) :
         ((alternatingFaceMapComplex C).obj B ⊗ (alternatingFaceMapComplex C).obj D) a (b + c) n h
   else 0
 
-/-- The summand of bidegree `(p, c)` of the Alexander–Whitney map of `A ⊗ B` and `D`, followed by
-the Alexander–Whitney map of `A` and `B` and the associator, is the sum of the tridegree
-summands `(a, b, c)` with `a + b = p`. -/
+/-- The summand of bidegree $`(p, c)` of the Alexander–Whitney map of $`A \otimes B` and {lean}`D`,
+followed by the Alexander–Whitney map of {lean}`A` and {lean}`B` and the associator, is the sum of
+the tridegree summands $`(a, b, c)` with $`a + b = p`. -/
 private lemma alexanderWhitneyTerm_whiskerRight_associator (n p c : ℕ) (h : p + c = n) :
     alexanderWhitneyTerm (A ⊗ B) D n p c ≫
         (alexanderWhitney A B ▷ (alternatingFaceMapComplex C).obj D).f n ≫
@@ -290,9 +296,9 @@ private lemma alexanderWhitneyTerm_whiskerRight_associator (n p c : ℕ) (h : p 
   simp only [Category.assoc, ← Functor.map_comp, ← op_comp,
     TauCeti.SimplexCategory.subinterval_comp_subinterval _ _ _ _ _ _ rfl, Nat.zero_add]
 
-/-- The summand of bidegree `(a, m)` of the Alexander–Whitney map of `A` and `B ⊗ D`, followed by
-the Alexander–Whitney map of `B` and `D`, is the sum of the tridegree summands `(a, b, c)` with
-`b + c = m`. -/
+/-- The summand of bidegree $`(a, m)` of the Alexander–Whitney map of {lean}`A` and $`B \otimes D`,
+followed by the Alexander–Whitney map of {lean}`B` and {lean}`D`, is the sum of the tridegree
+summands $`(a, b, c)` with $`b + c = m`. -/
 private lemma alexanderWhitneyTerm_whiskerLeft (n a m : ℕ) (h : a + m = n) :
     alexanderWhitneyTerm A (B ⊗ D) n a m ≫
         ((alternatingFaceMapComplex C).obj A ◁ alexanderWhitney B D).f n =
@@ -308,7 +314,7 @@ private lemma alexanderWhitneyTerm_whiskerLeft (n a m : ℕ) (h : a + m = n) :
   simp only [← Functor.map_comp, ← op_comp,
     TauCeti.SimplexCategory.subinterval_comp_subinterval _ _ _ _ _ _ rfl, Nat.add_zero]
 
-/-- **Coassociativity of the Alexander–Whitney map**: the two ways of splitting a simplex into
+/-- *Coassociativity of the Alexander–Whitney map*: the two ways of splitting a simplex into
 a front, a middle and a back face agree, up to the associators of simplicial objects and of
 chain complexes. -/
 @[reassoc]
@@ -346,9 +352,9 @@ end Coassociativity
 
 section Counit
 
-/-- The counit of the Alexander–Whitney map: the identity of `𝟙_ C` in degree zero, from the
-alternating face map complex of the constant simplicial object `𝟙_ (SimplicialObject C)` to the
-tensor unit of chain complexes.  It is a chain map because the zeroth differential of a constant
+/-- The counit of the Alexander–Whitney map: the identity of $`𝟙_C` in degree zero, from the
+alternating face map complex of the constant simplicial object {lean}`𝟙_ (SimplicialObject C)` to
+the tensor unit of chain complexes. It is a chain map because the zeroth differential of a constant
 simplicial object is the difference of two identities. -/
 private def alexanderWhitneyCounit :
     (alternatingFaceMapComplex C).obj (𝟙_ (SimplicialObject C)) ⟶ 𝟙_ (ChainComplex C ℕ) :=
@@ -365,8 +371,9 @@ private lemma alexanderWhitneyCounit_f_eq_zero {p : ℕ} (hp : p ≠ 0) :
     (alexanderWhitneyCounit (C := C)).f p = 0 :=
   (HomologicalComplex.isZero_single_obj_X _ _ _ p hp).eq_of_tgt _ _
 
-/-- Only the summand of bidegree `(0, n)` of the Alexander–Whitney map of `𝟙_ _` and `A` survives
-the counit, and it is the inclusion of `𝟙_ C ⊗ Aₙ`. -/
+/-- Only the summand of bidegree $`(0, n)` of the Alexander–Whitney map of
+{lean}`𝟙_ (SimplicialObject C)` and {lean}`A` survives the counit, and it is the inclusion of
+$`𝟙_C \otimes A_n`. -/
 private lemma alexanderWhitneyTerm_counit_whiskerRight (n p q : ℕ) (h : p + q = n) :
     alexanderWhitneyTerm (𝟙_ _) A n p q ≫
         (alexanderWhitneyCounit ▷ (alternatingFaceMapComplex C).obj A).f n =
@@ -386,8 +393,9 @@ private lemma alexanderWhitneyTerm_counit_whiskerRight (n p q : ℕ) (h : p + q 
   · rw [alexanderWhitneyCounit_f_eq_zero hp, MonoidalPreadditive.zero_whiskerRight, zero_comp,
       comp_zero]
 
-/-- Only the summand of bidegree `(n, 0)` of the Alexander–Whitney map of `A` and `𝟙_ _` survives
-the counit, and it is the inclusion of `Aₙ ⊗ 𝟙_ C`. -/
+/-- Only the summand of bidegree $`(n, 0)` of the Alexander–Whitney map of {lean}`A` and
+{lean}`𝟙_ (SimplicialObject C)` survives the counit, and it is the inclusion of $`A_n \otimes 𝟙_C`.
+-/
 private lemma alexanderWhitneyTerm_whiskerLeft_counit (n p q : ℕ) (h : p + q = n) :
     alexanderWhitneyTerm A (𝟙_ _) n p q ≫
         ((alternatingFaceMapComplex C).obj A ◁ alexanderWhitneyCounit).f n =
@@ -447,11 +455,12 @@ private lemma alexanderWhitney_whiskerLeft_counit :
 
 end Counit
 
-/-- **The Alexander–Whitney oplax monoidal structure** on the alternating face map complex
-functor: the comultiplication is the Alexander–Whitney map
-(`CategoryTheory.SimplicialObject.alternatingFaceMapComplex_δ`), and the counit is the identity
-of `𝟙_ C` in degree zero (`CategoryTheory.SimplicialObject.alternatingFaceMapComplex_η_f_zero`).
-Coassociativity is `CategoryTheory.SimplicialObject.alexanderWhitney_coassoc`. -/
+/-- *The Alexander–Whitney oplax monoidal structure* on the alternating face map complex functor:
+the comultiplication is the Alexander–Whitney map
+({forward}`CategoryTheory.SimplicialObject.alternatingFaceMapComplex_δ`), and the counit is the
+identity of $`𝟙_C` in degree zero
+({forward}`CategoryTheory.SimplicialObject.alternatingFaceMapComplex_η_f_zero`). Coassociativity is
+{name}`CategoryTheory.SimplicialObject.alexanderWhitney_coassoc`. -/
 @[no_expose]
 instance alternatingFaceMapComplexOplaxMonoidal :
     (alternatingFaceMapComplex C).OplaxMonoidal where
@@ -472,7 +481,7 @@ lemma alternatingFaceMapComplex_δ :
     Functor.OplaxMonoidal.δ (alternatingFaceMapComplex C) A B = alexanderWhitney A B :=
   (rfl)
 
-/-- The counit of the alternating face map complex functor is the identity of `𝟙_ C` in degree
+/-- The counit of the alternating face map complex functor is the identity of $`𝟙_C` in degree
 zero; in positive degrees its target is zero. -/
 @[simp]
 lemma alternatingFaceMapComplex_η_f_zero :

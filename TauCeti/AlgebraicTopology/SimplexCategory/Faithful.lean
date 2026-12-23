@@ -8,6 +8,8 @@ module
 public import Mathlib.AlgebraicTopology.SimplexCategory.ToMkOne
 public import Mathlib.AlgebraicTopology.SimplexCategory.Augmented.Basic
 
+set_option doc.verso true
+
 /-!
 # Detecting faithfulness on the simplex category
 
@@ -16,7 +18,7 @@ the two vertices of the interval. The same criterion holds for the augmented sim
 category: morphisms involving the empty ordinal are already unique.
 
 Vertices detect a difference between two monotone maps, and Mathlib's cuts
-`SimplexCategory.toMk₁` separate any two distinct vertices. This reduces faithfulness
+{name}`SimplexCategory.toMk₁` separate any two distinct vertices. This reduces faithfulness
 of simplex realization functors to a single pair of maps.
 -/
 

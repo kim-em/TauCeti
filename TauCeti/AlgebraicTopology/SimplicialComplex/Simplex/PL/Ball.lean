@@ -7,22 +7,27 @@ module
 
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Simplex.Ball
 public import TauCeti.Geometry.Manifold.PLGroupoid.Simplex.Ball
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Half-space PL charts on the weak realization of a solid simplex
 
-The weak realization of the standard `(n + 1)`-simplex has a PL atlas with model the
-half-space in `(Fin n → ℝ) × ℝ`. Its vertex-chart domains are exactly the open stars.
+The weak realization of the standard $`(n + 1)`-simplex has a PL atlas with model the
+half-space in {forward_lean}`(Fin n → ℝ) × ℝ`. Its vertex-chart domains are exactly the open stars.
 Dropping the last barycentric coordinate and reindexing the others identifies the
 realization with the coordinate simplex; the existing polyhedral half-space charts
 then flatten its corners. Proper-face support is equivalent to normal coordinate zero
 on each chart source. These give the solid standard simplex models for transporting
 PL charts along simplicial subdivisions.
 
-The construction reuses `realizationTopHomeomorphCoordinateSimplex`, the ambient
-`simplexBoundaryCoordinateMap`, and `coordinateSimplexHalfSpaceChart`.
-Reference: C. P. Rourke and B. J. Sanderson, *Introduction to Piecewise-Linear Topology*,
-Springer (1972), Chapters 1–2 (simplices and polyhedral local models).
+The construction reuses
+{forward_lean (ns := AbstractSimplicialComplex)}`realizationTopHomeomorphCoordinateSimplex`, the
+ambient {forward_lean (ns := AbstractSimplicialComplex)}`simplexBoundaryCoordinateMap`, and
+{name}`TauCeti.coordinateSimplexHalfSpaceChart`. Reference: C. P. Rourke and B. J. Sanderson,
+_Introduction to Piecewise-Linear Topology_, Springer (1972), Chapters 1–2 (simplices and polyhedral
+local models).
 -/
 
 public noncomputable section
@@ -82,8 +87,8 @@ def simplexHalfSpacePLChart (n : ℕ) (v : Option (Option (Fin n))) :
   (realizationTopHomeomorphOptionCoordinateSimplex n).transOpenPartialHomeomorph
     (coordinateSimplexHalfSpaceChart v)
 
-/-- Each chart has precisely the open star of its indexing vertex as source.
-`none` indexes the omitted vertex; `some i` indexes the retained vertex corresponding to `i`. -/
+/-- Each chart has precisely the open star of its indexing vertex as source. {name}`none` indexes
+the omitted vertex; {forward_lean}`some i` indexes the retained vertex corresponding to $`i`. -/
 @[simp] theorem simplexHalfSpacePLChart_source (n : ℕ) (v : Option (Option (Fin n))) :
     (simplexHalfSpacePLChart n v).source =
       openStarRealization (⊤ : AbstractSimplicialComplex (Fin (n + 2)))
@@ -213,8 +218,8 @@ theorem isPiecewiseAffineOn_simplexHalfSpacePLChart_transition (n : ℕ)
       (Realization (⊤ : AbstractSimplicialComplex (Fin (n + 2)))) _
       (simplexHalfSpacePLChartedSpace n) = range (simplexHalfSpacePLChart n) := (rfl)
 
-/-- The weak realization of the solid standard `(n + 1)`-simplex is a PL manifold
-with boundary, with its barycentric open-star atlas. The case `n = 0` is the segment. -/
+/-- The weak realization of the solid standard $`(n + 1)`-simplex is a PL manifold
+with boundary, with its barycentric open-star atlas. The case $`n = 0` is the segment. -/
 theorem realizationTopHalfSpace_hasGroupoid (n : ℕ) :
     letI := simplexHalfSpacePLChartedSpace n
     HasGroupoid (Realization (⊤ : AbstractSimplicialComplex (Fin (n + 2))))
@@ -233,9 +238,9 @@ section PLOn
 
 variable {ι : Type*} {n : ℕ}
 
-/-- The inverse of the simplex half-space chart, followed by the coordinate lift and a PL map `G`
-on the standard simplex, is PL on the model coordinates of any set `T` of targets of the chart at
-the vertex `v`. -/
+/-- The inverse of the simplex half-space chart, followed by the coordinate lift and a PL map
+{lean}`G` on the standard simplex, is PL on the model coordinates of any set {lean}`T` of targets of
+the chart at the vertex {lean}`v`. -/
 theorem isPLOn_comp_simplexHalfSpace_symm
     (v : Option (Option (Fin n))) {T : Set {q : (Fin n → ℝ) × ℝ | 0 ≤ q.2}}
     {G : (Fin (n + 2) → ℝ) → (ι → ℝ)}

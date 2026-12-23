@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicTopology.SimplicialComplex.Pure
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Subdivision.Stellar.Equivalence
 import Mathlib.Data.Nat.Cast.Order.Basic
 
+set_option doc.verso true
+
 /-!
 # Stellar equivalence preserves purity
 
@@ -17,7 +19,7 @@ Consequently purity is invariant under stellar equivalence, including injective 
 This transfers purity of standard simplices and simplex boundaries to combinatorial balls
 and spheres.
 
-Reference: Rourke--Sanderson, *Introduction to Piecewise-Linear Topology*, Chapters 2--3.
+Reference: Rourke--Sanderson, _Introduction to Piecewise-Linear Topology_, Chapters 2--3.
 -/
 
 public section
@@ -29,8 +31,8 @@ namespace PreAbstractSimplicialComplex
 variable {ι : Type*} [DecidableEq ι] {K L : PreAbstractSimplicialComplex ι}
   {σ τ : Finset ι} {v w : ι} {n : ℕ}
 
-/-- Replacing one vertex of the starred set in a containing face `τ` by a vertex absent from `τ`
-gives a face of the stellar subdivision. -/
+/-- Replacing one vertex of the starred set in a containing face {lean}`τ` by a vertex absent from
+{lean}`τ` gives a face of the stellar subdivision. -/
 theorem insert_erase_mem_stellarSubdivision (hτ : τ ∈ K) (hv : v ∉ τ)
     (hστ : σ ⊆ τ) (hw : w ∈ σ) : insert v (τ.erase w) ∈ stellarSubdivision K σ v := by
   refine (insert_mem_stellarSubdivision_iff

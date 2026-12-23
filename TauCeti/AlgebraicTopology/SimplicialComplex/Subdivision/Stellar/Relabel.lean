@@ -9,41 +9,49 @@ public import TauCeti.AlgebraicTopology.SimplicialComplex.Simplex.Basic
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Subdivision.Stellar.Equivalence
 import Mathlib.SetTheory.Cardinal.Arithmetic
 import TauCeti.Data.Set.Countable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stellar equivalence and relabeling
 
-`PreAbstractSimplicialComplex.StellarEquivalentUpToRelabeling` is preserved by injective
-relabelings (`StellarEquivalentUpToRelabeling.map`). This file proves the converse: if the images
-of `K` and `L` under an injective vertex map `f : ι → κ` are stellar equivalent up to relabeling,
-then so are `K` and `L` (`PreAbstractSimplicialComplex.stellarEquivalentUpToRelabeling_map_iff`).
-The target type `κ` is arbitrary, possibly much larger than `ι`; this is what lets combinatorial
-balls, spheres and manifolds be recognised after relabeling into sums, as in the join
-descriptions of stars and links.
+{name}`PreAbstractSimplicialComplex.StellarEquivalentUpToRelabeling` is preserved by injective
+relabelings
+({name (full := PreAbstractSimplicialComplex.StellarEquivalentUpToRelabeling.map)}`StellarEquivalentUpToRelabeling.map`).
+This file proves the converse: if the images of $`K` and $`L` under an injective vertex map
+$`f : \iota \to \kappa` are stellar equivalent up to relabeling, then so are $`K` and $`L`
+({forward}`PreAbstractSimplicialComplex.stellarEquivalentUpToRelabeling_map_iff`). The target type
+$`\kappa` is arbitrary, possibly much larger than $`\iota`; this is what lets combinatorial balls,
+spheres and manifolds be recognised after relabeling into sums, as in the join descriptions of stars
+and links.
 
 The proof has three steps.
 
-* A stellar move, hence a stellar equivalence, changes only finitely many vertices, and is
-  carried along any vertex map that is injective on the vertices involved
-  (`IsStellarMove.map_of_injOn` and `StellarEquivalent.exists_finite_forall_map_of_injOn`).
+* A stellar move, hence a stellar equivalence, changes only finitely many vertices, and is carried
+  along any vertex map that is injective on the vertices involved
+  ({name (full := PreAbstractSimplicialComplex.IsStellarMove.map_of_injOn)}`IsStellarMove.map_of_injOn`
+  and
+  {forward (full := PreAbstractSimplicialComplex.StellarEquivalent.exists_finite_forall_map_of_injOn)}`StellarEquivalent.exists_finite_forall_map_of_injOn`).
   Global injectivity is not needed.
-* A stellar equivalence between copies of `K` and `L` along maps `a` and `b`, injective on the
-  vertices of `K` and of `L` respectively, pulls back along a left inverse of `a` into `ι ⊕ ℕ`,
-  which is injective on the image of the vertices of `K` and on the finitely many vertices that
-  the equivalence changes. The resulting copy of `L` is then made into an embedding, using a
-  splitting of `ι ⊕ ℕ` into two copies of itself.
-* Matching consecutive relabelings in this way collapses a chain of common relabelings to a
-  single one (`StellarEquivalentUpToRelabeling.exists_stellarEquivalent_map`), and pulling that
-  one back along `f` gives the reflection.
+* A stellar equivalence between copies of $`K` and $`L` along maps $`a` and $`b`, injective on the
+  vertices of $`K` and of $`L` respectively, pulls back along a left inverse of $`a` into
+  $`\iota \oplus \mathbb{N}`, which is injective on the image of the vertices of $`K` and on the
+  finitely many vertices that the equivalence changes. The resulting copy of $`L` is then made into
+  an embedding, using a splitting of $`\iota \oplus \mathbb{N}` into two copies of itself.
+* Matching consecutive relabelings in this way collapses a chain of common relabelings to a single
+  one
+  ({forward (full := PreAbstractSimplicialComplex.StellarEquivalentUpToRelabeling.exists_stellarEquivalent_map)}`StellarEquivalentUpToRelabeling.exists_stellarEquivalent_map`),
+  and pulling that one back along $`f` gives the reflection.
 
 ## Main results
 
-* `PreAbstractSimplicialComplex.StellarEquivalent.exists_finite_forall_map_of_injOn`: a stellar
-  equivalence is supported on finitely many vertices.
-* `PreAbstractSimplicialComplex.StellarEquivalentUpToRelabeling.exists_stellarEquivalent_map`:
+* {forward}`PreAbstractSimplicialComplex.StellarEquivalent.exists_finite_forall_map_of_injOn`: a
+  stellar equivalence is supported on finitely many vertices.
+* {forward}`PreAbstractSimplicialComplex.StellarEquivalentUpToRelabeling.exists_stellarEquivalent_map`:
   intrinsic stellar equivalence is witnessed by one common relabeling.
-* `PreAbstractSimplicialComplex.stellarEquivalentUpToRelabeling_map_iff`: injective relabelings
-  reflect intrinsic stellar equivalence.
+* {forward}`PreAbstractSimplicialComplex.stellarEquivalentUpToRelabeling_map_iff`: injective
+  relabelings reflect intrinsic stellar equivalence.
 -/
 
 public section
@@ -58,8 +66,8 @@ variable {ι κ : Type*} [DecidableEq ι] [DecidableEq κ] {K L : PreAbstractSim
 
 /-! ### Finite support of stellar equivalences -/
 
-/-- A stellar move changes only finitely many vertices: there is a finite set off which `K` and
-`L` have the same vertices. -/
+/-- A stellar move changes only finitely many vertices: there is a finite set off which {lean}`K`
+and {lean}`L` have the same vertices. -/
 private theorem IsStellarMove.exists_finite_setOf_singleton_mem_union_eq
     (h : IsStellarMove K L) :
     ∃ U : Set ι, U.Finite ∧
@@ -77,9 +85,9 @@ private theorem IsStellarMove.exists_finite_setOf_singleton_mem_union_eq
     mem_stellarSubdivision_iff_of_notMem (Finset.notMem_singleton.mpr (Ne.symm hxv)), hσx,
     not_false_eq_true, and_true]
 
-/-- **A stellar equivalence has finite support.** A stellar equivalence changes only finitely
-many vertices: there is a finite set `U` off which `K` and `L` have the same vertices, and any
-vertex map injective on the vertices of `K` together with `U` carries it to a stellar
+/-- *A stellar equivalence has finite support.* A stellar equivalence changes only finitely many
+vertices: there is a finite set $`U` off which {lean}`K` and {lean}`L` have the same vertices, and
+any vertex map injective on the vertices of {lean}`K` together with $`U` carries it to a stellar
 equivalence of the image complexes. -/
 theorem StellarEquivalent.exists_finite_forall_map_of_injOn (h : StellarEquivalent K L) :
     ∃ U : Set ι, U.Finite ∧
@@ -111,10 +119,10 @@ theorem StellarEquivalent.exists_finite_forall_map_of_injOn (h : StellarEquivale
 
 /-! ### Collapsing chains of relabelings -/
 
-/-- A stellar equivalence between the copy of `K` along a map `a` injective on the vertices of
-`K` and the copy of `L` along a map `b` injective on the vertices of `L` pulls back to a stellar
-equivalence between the copy of `K` along `Sum.inl` and a copy of `L` along a map that is
-injective on the vertices of `L`. -/
+/-- A stellar equivalence between the copy of {lean}`K` along a map {lean}`a` injective on the
+vertices of {lean}`K` and the copy of {lean}`L` along a map {lean}`b` injective on the vertices of
+{lean}`L` pulls back to a stellar equivalence between the copy of {lean}`K` along {name}`Sum.inl`
+and a copy of {lean}`L` along a map that is injective on the vertices of {lean}`L`. -/
 private theorem StellarEquivalent.exists_stellarEquivalent_map_inl {a b : ι → κ}
     (ha : {x | ({x} : Finset ι) ∈ K}.InjOn a) (hb : {x | ({x} : Finset ι) ∈ L}.InjOn b)
     (h : StellarEquivalent (K.map a) (L.map b)) :
@@ -134,8 +142,8 @@ private theorem StellarEquivalent.exists_stellarEquivalent_map_inl {a b : ι →
   have hqe := hmap q (hq.mono hsub)
   rwa [map_map, map_map, show K.map (q ∘ a) = K.map Sum.inl from map_congr hqa] at hqe
 
-/-- Maps that are injective on the vertices of `K` and of `L`, and carry them to stellar
-equivalent complexes, can be replaced by embeddings into `ι ⊕ ℕ`. -/
+/-- Maps that are injective on the vertices of {lean}`K` and of {lean}`L`, and carry them to stellar
+equivalent complexes, can be replaced by embeddings into $`\iota \oplus \mathbb{N}`. -/
 private theorem StellarEquivalent.exists_stellarEquivalent_map_of_injOn {a b : ι → κ}
     (ha : {x | ({x} : Finset ι) ∈ K}.InjOn a) (hb : {x | ({x} : Finset ι) ∈ L}.InjOn b)
     (h : StellarEquivalent (K.map a) (L.map b)) :
@@ -161,9 +169,9 @@ private theorem StellarEquivalent.exists_stellarEquivalent_map_of_injOn {a b : �
   rw [Embedding.coeFn_mk, Embedding.coeFn_mk, hLg, ← Function.comp_assoc, ← map_map]
   exact he.map _ (E.injective.comp Sum.inl_injective)
 
-/-- **Intrinsic stellar equivalence is witnessed by a single common relabeling**: the chain of
-relabelings in the definition of `StellarEquivalentUpToRelabeling` can be collapsed to one
-stellar equivalence in `ι ⊕ ℕ`. -/
+/-- *Intrinsic stellar equivalence is witnessed by a single common relabeling*: the chain of
+relabelings in the definition of {name}`StellarEquivalentUpToRelabeling` can be collapsed to one
+stellar equivalence in $`\iota \oplus \mathbb{N}`. -/
 theorem StellarEquivalentUpToRelabeling.exists_stellarEquivalent_map
     (h : StellarEquivalentUpToRelabeling K L) :
     ∃ f g : ι ↪ ι ⊕ ℕ, StellarEquivalent (K.map f) (L.map g) := by
@@ -181,7 +189,7 @@ theorem StellarEquivalentUpToRelabeling.exists_stellarEquivalent_map
 
 /-! ### Reflection along injective relabelings -/
 
-/-- **Injective relabelings reflect intrinsic stellar equivalence**, for an arbitrary target
+/-- *Injective relabelings reflect intrinsic stellar equivalence*, for an arbitrary target
 type. -/
 theorem StellarEquivalentUpToRelabeling.of_map {f : ι → κ} (hf : Injective f)
     (h : StellarEquivalentUpToRelabeling (K.map f) (L.map f)) :

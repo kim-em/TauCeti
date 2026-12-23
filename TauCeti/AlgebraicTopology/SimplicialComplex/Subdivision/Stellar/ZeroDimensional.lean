@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Subdivision.Stellar.Equivalence
 public import Mathlib.Data.Set.Card
 
+set_option doc.verso true
+
 /-!
 # Stellar moves in dimension zero
 
@@ -16,12 +18,12 @@ singleton face. Consequently stellar equivalence, including injective relabeling
 vertex types, preserves the number of faces of such a complex. This distinguishes discrete
 sets of different cardinalities and supplies the base cases for combinatorial balls and spheres.
 
-The cardinality is `Set.encard`, so no finiteness assumption on the complex or vertex type is
+The cardinality is {name}`Set.encard`, so no finiteness assumption on the complex or vertex type is
 needed; the void complex is included.
 
 ## References
 
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Springer (1972),
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Springer (1972),
   Chapter 2 (stellar moves and combinatorial balls and spheres).
 -/
 

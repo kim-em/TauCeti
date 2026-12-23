@@ -9,33 +9,37 @@ public import Mathlib.AlgebraicTopology.SimplexCategory.Basic
 public import Mathlib.AlgebraicTopology.SimplexCategory.Rev
 public import Mathlib.CategoryTheory.Widesubcategory
 import Mathlib.Data.Set.Monotone
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic properties of the simplex category
 
-Every epimorphism `f : x ⟶ y` in `SimplexCategory` is surjective on vertices and monotone, so it
-fixes the initial vertex `0` (`SimplexCategory.toOrderHom_zero_of_epi`). This ensures that
-simplicial objects whose `n`-simplices are indexed by simplices via their initial vertex inherit
-degeneracy splittings along epimorphisms in `SimplexCategory`.
+Every epimorphism $`f : x \longrightarrow y` in {name}`SimplexCategory` is surjective on vertices
+and monotone, so it fixes the initial vertex $`0`
+({forward}`SimplexCategory.toOrderHom_zero_of_epi`). This ensures that simplicial objects whose
+$`n`-simplices are indexed by simplices via their initial vertex inherit degeneracy splittings along
+epimorphisms in {name}`SimplexCategory`.
 
-The endpoint-gluing inclusions `SimplexCategory.gluingInl` and `SimplexCategory.gluingInr`
-identify the greatest vertex of `⦋n⦌` with the least vertex of `⦋m⦌` inside `⦋n + m⦌`.
-Their restrictions determine every map from the glued ordinal (`SimplexCategory.gluing_hom_ext`).
-These give the underlying ordinal construction for horizontal composition in the
-finite-ordinal models of the walking adjunction.
+The endpoint-gluing inclusions {forward}`SimplexCategory.gluingInl` and
+{forward}`SimplexCategory.gluingInr` identify the greatest vertex of $`[n]` with the least vertex of
+$`[m]` inside $`[n + m]`. Their restrictions determine every map from the glued ordinal
+({forward}`SimplexCategory.gluing_hom_ext`). These give the underlying ordinal construction for
+horizontal composition in the finite-ordinal models of the walking adjunction.
 
-The retractions `SimplexCategory.minRetraction j : i ↦ min i j` and
-`SimplexCategory.maxRetraction j : i ↦ max i j` of a finite ordinal onto its initial segment
-through `j` and its final segment from `j` are exchanged by the reversal `SimplexCategory.rev`,
-which sends a constant map to the constant map at the reversed vertex
-(`SimplexCategory.rev_map_const`).
+The retractions {forward}`SimplexCategory.minRetraction` $`j`, given by $`i \mapsto \min(i, j)`
+(min), and {forward}`SimplexCategory.maxRetraction` $`j`, given by $`i \mapsto \max(i, j)` (max), of
+a finite ordinal onto its initial segment through $`j` and its final segment from $`j` are exchanged
+by the reversal {name}`SimplexCategory.rev`, which sends a constant map to the constant map at the
+reversed vertex ({forward}`SimplexCategory.rev_map_const`).
 
 ## References
 
-* S. Schanuel and R. Street, *The free adjunction*, Cahiers de Topologie et
-  Géométrie Différentielle Catégoriques **27** (1986), 81–83.
+* S. Schanuel and R. Street, _The free adjunction_, Cahiers de Topologie et
+  Géométrie Différentielle Catégoriques *27* (1986), 81–83.
 * E. Riehl and D. Verity, *Homotopy coherent adjunctions and the formal theory
-  of monads*, Advances in Mathematics **286** (2016), §3.3.
+  of monads*, Advances in Mathematics *286* (2016), §3.3.
 -/
 
 public section
@@ -44,7 +48,7 @@ open CategoryTheory Simplicial
 
 namespace SimplexCategory
 
-/-- Every epimorphism in `SimplexCategory` fixes the initial vertex `0`. -/
+/-- Every epimorphism in {name}`SimplexCategory` fixes the initial vertex $`0`. -/
 @[simp]
 theorem toOrderHom_zero_of_epi {x y : SimplexCategory} (f : x ⟶ y) [Epi f] :
     f.toOrderHom 0 = 0 := by
@@ -135,7 +139,7 @@ lemma σ_heq_of_eq {n m : ℕ} (h : n = m) {i : Fin (n + 1)} {j : Fin (m + 1)}
   subst h
   exact heq_of_eq (congrArg σ (Fin.ext hij))
 
-/-- Transport along an object equality in `SimplexCategory` preserves vertex indices. -/
+/-- Transport along an object equality in {name}`SimplexCategory` preserves vertex indices. -/
 lemma eqToHom_toOrderHom_val {x y : SimplexCategory} (h : x = y) (i : Fin (x.len + 1)) :
     ((eqToHom h).toOrderHom i).val = i.val := by
   subst h
@@ -149,7 +153,8 @@ lemma rev_map_const (m n : SimplexCategory) (i : Fin (n.len + 1)) :
   ext j : 3
   rfl
 
-/-- The retraction `i ↦ min i j` of a finite ordinal onto its initial segment through `j`. -/
+/-- The retraction $`i \mapsto \min i j` of a finite ordinal onto its initial segment through
+{lean}`j`. -/
 def minRetraction {m : SimplexCategory} (j : Fin (m.len + 1)) : m ⟶ m :=
   Hom.mk ⟨fun i ↦ min i j, fun _ _ h ↦ min_le_min_right j h⟩
 
@@ -159,7 +164,8 @@ lemma minRetraction_apply {m : SimplexCategory} (j i : Fin (m.len + 1)) :
     (minRetraction j).toOrderHom i = min i j :=
   (rfl)
 
-/-- The retraction `i ↦ max i j` of a finite ordinal onto its final segment starting at `j`. -/
+/-- The retraction $`i \mapsto \max i j` of a finite ordinal onto its final segment starting at
+{lean}`j`. -/
 def maxRetraction {m : SimplexCategory} (j : Fin (m.len + 1)) : m ⟶ m :=
   rev.map (minRetraction j.rev)
 
@@ -178,8 +184,8 @@ end SimplexCategory
 
 namespace CategoryTheory.WideSubcategory
 
-/-- Conjugating a morphism in a wide subcategory of `SimplexCategory` by `eqToHom` preserves
-vertex values, casting the input vertex along the domain equality. -/
+/-- Conjugating a morphism in a wide subcategory of {name}`SimplexCategory` by {name}`eqToHom`
+preserves vertex values, casting the input vertex along the domain equality. -/
 lemma eqToHom_comp_comp_eqToHom_toOrderHom_val
     {P : MorphismProperty SimplexCategory} [P.IsMultiplicative]
     {X X' Y Y' : WideSubcategory P}

@@ -7,24 +7,28 @@ module
 
 public import TauCeti.AlgebraicTopology.SimplicialSet.Homotopy.Basic
 public import TauCeti.AlgebraicTopology.SimplicialSet.Join.StdSimplex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cylinders, cones and joins
 
-For a simplicial set `Z`, the map `SSet.join.cylinderToCone Z : Z ⊗ Δ[1] ⟶ Δ[0] ⋆ Z` lies over
-`Δ[1]`, collapses the start `Z ⊗ {0}` of the cylinder to the cone point and is the inclusion of `Z`
-on the end `Z ⊗ {1}`. It turns a cone `Δ[0] ⋆ Z ⟶ X` with cone point `x` into a homotopy from the
-constant map at `x` to its restriction to `Z`.
+For a simplicial set $`Z`, the map `SSet.join.cylinderToCone Z : Z ⊗ Δ[1] ⟶ Δ[0] ⋆ Z` lies over
+$`\Delta[1]`, collapses the start `Z ⊗ {0}` of the cylinder to the cone point and is the inclusion
+of $`Z` on the end `Z ⊗ {1}`. It turns a cone `Δ[0] ⋆ Z ⟶ X` with cone point $`x` into a homotopy
+from the constant map at $`x` to its restriction to $`Z`.
 
-The cylinder on `X ⋆ Y` is the pushout of `(X ⊗ Δ[1]) ⋆ Y` and `X ⋆ (Y ⊗ Δ[1])`. Their common
-copy of `X ⋆ Y` maps to the cylinder by the graph of the join projection
-(`SSet.join.isPushout_cylinder`). The gluing lemma `SSet.join.exists_homotopy_of_cylinders`
-combines compatible maps on these pieces into a homotopy. This gives the cone lifting
-construction in `Quasicategory/Limit/NaturalTransformation.lean`.
+The cylinder on `X ⋆ Y` is the pushout of `(X ⊗ Δ[1]) ⋆ Y` and `X ⋆ (Y ⊗ Δ[1])`. Their common copy
+of `X ⋆ Y` maps to the cylinder by the graph of the join projection
+({forward}`SSet.join.isPushout_cylinder`). The gluing lemma
+{forward}`SSet.join.exists_homotopy_of_cylinders` combines compatible maps on these pieces into a
+homotopy. This gives the cone lifting construction in
+{module -checked}`TauCeti.AlgebraicTopology.Quasicategory.Limit.NaturalTransformation`.
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, Section 4.2.1, where the analogous comparison of the join with
+* J. Lurie, _Higher Topos Theory_, Section 4.2.1, where the analogous comparison of the join with
   the alternative join is studied.
 -/
 
@@ -36,8 +40,8 @@ open CategoryTheory Limits MonoidalCategory CartesianMonoidalCategory Simplicial
 
 namespace SSet.join
 
-/-- The map from the cylinder `Z ⊗ Δ[1]` to the cone `Δ[0] ⋆ Z` over `Δ[1]` which collapses
-`Z ⊗ {0}` to the cone point and is the identity of `Z` on `Z ⊗ {1}`. -/
+/-- The map from the cylinder $`Z \otimes \Delta[1]` to the cone `Δ[0] ⋆ Z` over $`\Delta[1]` which
+collapses `Z ⊗ {0}` to the cone point and is the identity of {lean}`Z` on `Z ⊗ {1}`. -/
 noncomputable def cylinderToCone (Z : SSet.{u}) : Z ⊗ Δ[1] ⟶ join Δ[0] Z :=
   homEquiv.symm
     { p := snd _ _
@@ -45,7 +49,7 @@ noncomputable def cylinderToCone (Z : SSet.{u}) : Z ⊗ Δ[1] ⟶ join Δ[0] Z :
       right := (joinFiber _ 1).ι ≫ fst _ _ }
 
 /-- The join data of the cylinder-to-cone map: its left fibre is collapsed to the cone point,
-and its right fibre is projected to `Z`. -/
+and its right fibre is projected to {lean}`Z`. -/
 @[simp]
 lemma homEquiv_cylinderToCone (Z : SSet.{u}) :
     homEquiv (cylinderToCone Z) =
@@ -56,7 +60,7 @@ lemma homEquiv_cylinderToCone (Z : SSet.{u}) :
 
 variable {Z W : SSet.{u}}
 
-/-- The map from the cylinder to the cone lies over `Δ[1]`. -/
+/-- The map from the cylinder to the cone lies over $`\Delta[1]`. -/
 @[reassoc (attr := simp)]
 lemma cylinderToCone_π : cylinderToCone Z ≫ π Δ[0] Z = snd Z Δ[1] :=
   homEquiv_symm_comp_π _
@@ -69,7 +73,8 @@ lemma ι₀_cylinderToCone :
     ← Category.assoc, stdSimplex.isTerminalObj₀.hom_ext (_ ≫ _) (stdSimplex.isTerminalObj₀.from Z)]
   simp
 
-/-- The map from the cylinder to the cone is the inclusion of `Z` on the end of the cylinder. -/
+/-- The map from the cylinder to the cone is the inclusion of {lean}`Z` on the end of the cylinder.
+-/
 @[reassoc (attr := simp)]
 lemma ι₁_cylinderToCone : ι₁ ≫ cylinderToCone Z = inr Δ[0] Z := by
   rw [cylinderToCone, comp_homEquiv_symm_right _ ((range_le_joinFiber_iff _ _ _).2 ?_)]

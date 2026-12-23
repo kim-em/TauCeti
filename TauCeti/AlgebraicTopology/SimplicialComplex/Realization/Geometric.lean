@@ -8,72 +8,80 @@ module
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Map
 public import TauCeti.AlgebraicTopology.SimplicialComplex.VertexScheme
 public import TauCeti.Topology.Triangulable.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Realizations of geometric simplicial complexes
 
-A geometric simplicial complex `K` in a real vector space `E` (Mathlib's
-`Geometry.SimplicialComplex`) determines an abstract simplicial complex, its vertex scheme
-`K.vertexScheme` (`TauCeti.AlgebraicTopology.SimplicialComplex.VertexScheme`). This file compares
-the weak realization of the vertex scheme with the underlying space `K.space ⊆ E`.
+A geometric simplicial complex $`K` in a real vector space $`E` (Mathlib's
+{name}`Geometry.SimplicialComplex`) determines an abstract simplicial complex, its vertex scheme
+{name}`Geometry.SimplicialComplex.vertexScheme` of $`K`
+({module}`TauCeti.AlgebraicTopology.SimplicialComplex.VertexScheme`). This file compares the weak
+realization of the vertex scheme with the underlying space {name}`Geometry.SimplicialComplex.space`
+of $`K`, a subset of $`E`.
 
-The comparison map `K.realizationToAmbient : |K.vertexScheme| → E` sends a point with barycentric
-coordinates `x` to the combination `∑ v, x v • v` of the vertices: it is the linear extension of
-the inclusion of the vertices. It is linear in barycentric coordinates on every closed simplex,
-injective, and has range `K.space`; it is continuous when addition and real scalar multiplication
-on `E` are continuous. Injectivity combines the affine independence of the vertices of each face
-with the fact that the closed simplices of `K` meet in common faces. Assuming these continuity
-hypotheses, when `K.space` is Hausdorff
-and the closed simplices of `K` form a locally finite family in `K.space`, the map is a closed map
-onto `K.space` and gives a homeomorphism `K.realizationHomeomorph hK : |K.vertexScheme| ≃ₜ K.space`;
-this covers complexes such as the dyadic subdivision of an open ray, which accumulate only outside
-their underlying space. When `E` is Hausdorff and the family is locally finite in `E` itself, the
-map is moreover a closed embedding into `E`. Without local finiteness the weak topology is in
-general strictly finer than the subspace topology of `K.space`: for the infinitely many edges
-`[0, eᵢ]` of a fan in `ℓ²`, the points at parameter `1 / i` on the `i`-th edge converge to `0` in
-`E`, but form a closed set in the weak topology. For a subcomplex `K ≤ L`, the comparison map of
-`K` factors through the realization of the inclusion of vertex schemes and the comparison map of
-`L`.
+The comparison map {forward}`Geometry.SimplicialComplex.realizationToAmbient` of $`K`, from the
+realization {name}`AbstractSimplicialComplex.Realization` of the vertex scheme to $`E`, sends a
+point with barycentric coordinates $`x` to the combination $`\sum_v x(v) \cdot v` of the vertices:
+it is the linear extension of the inclusion of the vertices. It is linear in barycentric coordinates
+on every closed simplex, injective, and has range {name}`Geometry.SimplicialComplex.space` of $`K`;
+it is continuous when addition and real scalar multiplication on $`E` are continuous. Injectivity
+combines the affine independence of the vertices of each face with the fact that the closed
+simplices of $`K` meet in common faces. Assuming these continuity hypotheses, when
+{name}`Geometry.SimplicialComplex.space` of $`K` is Hausdorff and the closed simplices of $`K` form
+a locally finite family in {name}`Geometry.SimplicialComplex.space` of $`K`, the map is a closed map
+onto {name}`Geometry.SimplicialComplex.space` of $`K` and gives a homeomorphism
+{forward}`Geometry.SimplicialComplex.realizationHomeomorph` from the realization of the vertex
+scheme onto {name}`Geometry.SimplicialComplex.space` of $`K`; this covers complexes such as the
+dyadic subdivision of an open ray, which accumulate only outside their underlying space. When $`E`
+is Hausdorff and the family is locally finite in $`E` itself, the map is moreover a closed embedding
+into $`E`. Without local finiteness the weak topology is in general strictly finer than the subspace
+topology of $`\operatorname{space}(K)`: for the infinitely many edges $`[0, e_i]` of a fan in
+$`\mathcal{l}^2`, the points at parameter $`1 / i` on the $`i`-th edge converge to $`0` in $`E`, but
+form a closed set in the weak topology. For a subcomplex $`K \le L`, the comparison map of $`K`
+factors through the realization of the inclusion of vertex schemes and the comparison map of $`L`.
 
 This is how polyhedra built inside a vector space, by subdividing, intersecting or gluing geometric
-complexes, become triangulations in the sense of `TauCeti.IsTriangulable`, whose domain is the
+complexes, become triangulations in the sense of {name}`TauCeti.IsTriangulable`, whose domain is the
 realization of an abstract complex. In particular the rectilinear complexes in coordinate charts
 from which a smooth triangulation of a manifold is assembled are read as abstract complexes this
 way.
 
 ## Main definitions
 
-* `Geometry.SimplicialComplex.realizationToAmbient`: the map from the realization of the vertex
-  scheme into the ambient space.
-* `Geometry.SimplicialComplex.realizationHomeomorph`: for a complex with Hausdorff underlying
-  space, locally finite in that space, and continuous ambient addition and real scalar
-  multiplication, the homeomorphism from the realization of its vertex scheme
-  onto that space.
+* {forward}`Geometry.SimplicialComplex.realizationToAmbient`: the map from the realization of the
+  vertex scheme into the ambient space.
+* {forward}`Geometry.SimplicialComplex.realizationHomeomorph`: for a complex with Hausdorff
+  underlying space, locally finite in that space, and continuous ambient addition and real scalar
+  multiplication, the homeomorphism from the realization of its vertex scheme onto that space.
 
 ## Main results
 
-* `Geometry.SimplicialComplex.realizationToAmbient_injective`,
-  `Geometry.SimplicialComplex.range_realizationToAmbient`: the comparison map is a bijection onto
-  `K.space`.
-* `Geometry.SimplicialComplex.secantMap_realizationToAmbient`: the comparison map is its own secant
-  map.
-* `Geometry.SimplicialComplex.realizationToAmbient_comp_realizationMap_vertexSchemeInclusion`:
+* {forward}`Geometry.SimplicialComplex.realizationToAmbient_injective`,
+  {forward}`Geometry.SimplicialComplex.range_realizationToAmbient`: the comparison map is a
+  bijection onto {name}`Geometry.SimplicialComplex.space` of $`K`.
+* {forward}`Geometry.SimplicialComplex.secantMap_realizationToAmbient`: the comparison map is its
+  own secant map.
+* {forward}`Geometry.SimplicialComplex.realizationToAmbient_comp_realizationMap_vertexSchemeInclusion`:
   the comparison maps are compatible with the inclusion of a subcomplex.
-* `Geometry.SimplicialComplex.isClosedMap_codRestrict_realizationToAmbient`: for a complex with
-  Hausdorff underlying space, locally finite in that space, and continuous ambient addition and
-  real scalar multiplication, the comparison map onto `K.space` is
-  closed.
-* `Geometry.SimplicialComplex.isClosedEmbedding_realizationToAmbient`: for a complex locally
-  finite in a Hausdorff space `E` with continuous addition and real scalar multiplication, the
-  comparison map is a closed embedding.
-* `Geometry.SimplicialComplex.isTriangulable_space`: under the hypotheses of
-  `realizationHomeomorph`, the underlying space is triangulable.
+* {forward}`Geometry.SimplicialComplex.isClosedMap_codRestrict_realizationToAmbient`: for a complex
+  with Hausdorff underlying space, locally finite in that space, and continuous ambient addition and
+  real scalar multiplication, the comparison map onto {name}`Geometry.SimplicialComplex.space` of
+  $`K` is closed.
+* {forward}`Geometry.SimplicialComplex.isClosedEmbedding_realizationToAmbient`: for a complex
+  locally finite in a Hausdorff space $`E` with continuous addition and real scalar multiplication,
+  the comparison map is a closed embedding.
+* {forward}`Geometry.SimplicialComplex.isTriangulable_space`: under the hypotheses of
+  {forward (full := Geometry.SimplicialComplex.realizationHomeomorph)}`realizationHomeomorph`, the
+  underlying space is triangulable.
 
 ## References
 
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Springer (1972),
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Springer (1972),
   Chapter 2 (simplicial complexes, their vertex schemes and their polyhedra).
-* E. H. Spanier, *Algebraic Topology*, McGraw-Hill (1966), Chapter 3, Section 1 (the vertex scheme
+* E. H. Spanier, _Algebraic Topology_, McGraw-Hill (1966), Chapter 3, Section 1 (the vertex scheme
   of a geometric complex and its realization).
 -/
 
@@ -92,11 +100,12 @@ variable {E : Type u} [AddCommGroup E] [Module ℝ E] {K : SimplicialComplex ℝ
 /-! ### The comparison map -/
 
 variable (K) in
-/-- The map from the realization of the vertex scheme of `K` to the ambient space, sending a point
-with barycentric coordinates `x` to the combination `∑ v, x v • v` of the vertices: the linear
-extension of the inclusion of the vertices. Its values lie in `K.space`
-(`Geometry.SimplicialComplex.range_realizationToAmbient`); `K.realizationHomeomorph` is its
-corestriction to `K.space` when that space is Hausdorff, `K` is locally finite in it, and ambient
+/-- The map from the realization of the vertex scheme of {lean}`K` to the ambient space, sending a
+point with barycentric coordinates $`x` to the combination $`\sum_v x(v) \cdot v` of the vertices:
+the linear extension of the inclusion of the vertices. Its values lie in {lean}`K.space`
+({forward}`Geometry.SimplicialComplex.range_realizationToAmbient`);
+{forward}`Geometry.SimplicialComplex.realizationHomeomorph` of {lean}`K` is its corestriction to
+{lean}`K.space` when that space is Hausdorff, {lean}`K` is locally finite in it, and ambient
 addition and real scalar multiplication are continuous. -/
 def realizationToAmbient : Realization K.vertexScheme → E :=
   K.vertexScheme.linearExtension Subtype.val
@@ -121,7 +130,7 @@ theorem realizationToAmbient_faceInclusion (σ : Face K.vertexScheme) (y : Stand
   exact linearExtension_faceInclusion _ σ y
 
 /-- The comparison map carries the closed simplex of a face of the vertex scheme onto the convex
-hull of that face in `E`. -/
+hull of that face in {lean}`E`. -/
 @[simp]
 theorem range_realizationToAmbient_comp_faceInclusion (σ : Face K.vertexScheme) :
     range (K.realizationToAmbient ∘ faceInclusion K.vertexScheme σ) =
@@ -130,7 +139,7 @@ theorem range_realizationToAmbient_comp_faceInclusion (σ : Face K.vertexScheme)
   exact range_linearExtension_comp_faceInclusion _ σ
 
 /-- The comparison map sends each point of the closed simplex of a face of the vertex scheme into
-the convex hull of that face in `E`. -/
+the convex hull of that face in {lean}`E`. -/
 theorem realizationToAmbient_faceInclusion_mem_convexHull (σ : Face K.vertexScheme)
     (y : StandardSimplex σ.val) :
     K.realizationToAmbient (faceInclusion K.vertexScheme σ y) ∈
@@ -138,8 +147,8 @@ theorem realizationToAmbient_faceInclusion_mem_convexHull (σ : Face K.vertexSch
   rw [← range_realizationToAmbient_comp_faceInclusion σ]
   exact mem_range_self y
 
-/-- The comparison map sends a point of the realization into the closed simplex of `K` spanned by
-the carrier of the point. -/
+/-- The comparison map sends a point of the realization into the closed simplex of {lean}`K` spanned
+by the carrier of the point. -/
 private theorem realizationToAmbient_mem_convexHull_carrier (x : Realization K.vertexScheme) :
     K.realizationToAmbient x ∈ convexHull ℝ
       ((carrier K.vertexScheme x).val.map (Embedding.subtype (· ∈ K.vertices)) : Set E) := by
@@ -159,7 +168,7 @@ private theorem eq_of_realizationToAmbient_eq {σ : Face K.vertexScheme}
     (Finset.injective_linearCombination_standardSimplex (affineIndependent_vertexScheme_face σ) hxy)
 
 /-- The comparison map is injective: distinct points of the realization of the vertex scheme
-have distinct images in `E`. -/
+have distinct images in {lean}`E`. -/
 theorem realizationToAmbient_injective : Injective K.realizationToAmbient := by
   classical
   intro x y hxy
@@ -187,7 +196,7 @@ theorem realizationToAmbient_injective : Injective K.realizationToAmbient := by
     (hzρ.trans Finset.inter_subset_right) (hz.trans hxy).symm
   exact hxz.trans hyz.symm
 
-/-- The range of the comparison map is the underlying space of `K`. -/
+/-- The range of the comparison map is the underlying space of {lean}`K`. -/
 @[simp]
 theorem range_realizationToAmbient : range K.realizationToAmbient = K.space := by
   apply Subset.antisymm
@@ -200,14 +209,14 @@ theorem range_realizationToAmbient : range K.realizationToAmbient = K.space := b
     rw [← range_realizationToAmbient_comp_faceInclusion ⟨σ, hσ⟩] at hps
     exact range_comp_subset_range _ _ hps
 
-/-- The comparison map takes values in the underlying space of `K`. -/
+/-- The comparison map takes values in the underlying space of {lean}`K`. -/
 @[simp]
 theorem realizationToAmbient_mem_space (x : Realization K.vertexScheme) :
     K.realizationToAmbient x ∈ K.space :=
   range_realizationToAmbient (K := K) ▸ mem_range_self x
 
-/-- The comparison point belongs to the convex hull of the image in `E` of a face of the vertex
-scheme exactly when its barycentric support is contained in that face. -/
+/-- The comparison point belongs to the convex hull of the image in {lean}`E` of a face of the
+vertex scheme exactly when its barycentric support is contained in that face. -/
 theorem realizationToAmbient_mem_convexHull_map_iff (σ : Face K.vertexScheme)
     (x : Realization K.vertexScheme) :
     K.realizationToAmbient x ∈
@@ -227,8 +236,8 @@ theorem realizationToAmbient_mem_convexHull_iff (σ : Face K.vertexScheme)
   simpa only [Finset.coe_map, Embedding.coe_subtype] using
     realizationToAmbient_mem_convexHull_map_iff σ x
 
-/-- The comparison point belongs to the convex hull of a face of `K` exactly when its barycentric
-support is contained in the corresponding face of the vertex scheme. -/
+/-- The comparison point belongs to the convex hull of a face of {lean}`K` exactly when its
+barycentric support is contained in the corresponding face of the vertex scheme. -/
 @[simp]
 theorem realizationToAmbient_mem_convexHull_face_iff (s : K.faces)
     (x : Realization K.vertexScheme) :
@@ -244,8 +253,8 @@ theorem secantMap_realizationToAmbient :
 
 /-! ### Subcomplexes -/
 
-/-- For a subcomplex `K ≤ L`, the realization of the inclusion of vertex schemes followed by the
-comparison map of `L` is the comparison map of `K`. -/
+/-- For a subcomplex $`K \le L`, the realization of the inclusion of vertex schemes followed by the
+comparison map of {lean}`L` is the comparison map of {lean}`K`. -/
 @[simp]
 theorem realizationToAmbient_realizationMap_vertexSchemeInclusion
     {L : SimplicialComplex ℝ E} [DecidableEq L.vertices] (h : K ≤ L)
@@ -255,8 +264,8 @@ theorem realizationToAmbient_realizationMap_vertexSchemeInclusion
   simp only [realizationToAmbient, linearExtension_realizationMap, coe_vertexSchemeInclusion,
     val_comp_inclusion]
 
-/-- For a subcomplex `K ≤ L`, the comparison map of `K` factors through the realization of the
-inclusion of vertex schemes and the comparison map of `L`. -/
+/-- For a subcomplex $`K \le L`, the comparison map of {lean}`K` factors through the realization of
+the inclusion of vertex schemes and the comparison map of {lean}`L`. -/
 theorem realizationToAmbient_comp_realizationMap_vertexSchemeInclusion
     {L : SimplicialComplex ℝ E} [DecidableEq L.vertices] (h : K ≤ L) :
     L.realizationToAmbient ∘ (vertexSchemeInclusion h).realizationMap = K.realizationToAmbient :=
@@ -266,14 +275,14 @@ theorem realizationToAmbient_comp_realizationMap_vertexSchemeInclusion
 
 variable [TopologicalSpace E] [ContinuousAdd E] [ContinuousSMul ℝ E]
 
-/-- If addition and real scalar multiplication on `E` are continuous, the comparison map is
+/-- If addition and real scalar multiplication on {lean}`E` are continuous, the comparison map is
 continuous for the weak topology on the realization. -/
 theorem continuous_realizationToAmbient : Continuous K.realizationToAmbient :=
   continuous_linearExtension _
 
-/-- If ambient addition and real scalar multiplication are continuous, `K.space` is Hausdorff,
-and the closed simplices of `K` form a locally finite family in
-`K.space`, the comparison map, read as a map onto `K.space`, is closed. -/
+/-- If ambient addition and real scalar multiplication are continuous, {lean}`K.space` is Hausdorff,
+and the closed simplices of {lean}`K` form a locally finite family in
+{lean}`K.space`, the comparison map, read as a map onto {lean}`K.space`, is closed. -/
 theorem isClosedMap_codRestrict_realizationToAmbient [T2Space K.space]
     (hK : LocallyFinite fun s : K.faces => ((↑) : K.space → E) ⁻¹' convexHull ℝ (s : Set E)) :
     IsClosedMap (codRestrict K.realizationToAmbient K.space realizationToAmbient_mem_space) := by
@@ -284,9 +293,9 @@ theorem isClosedMap_codRestrict_realizationToAmbient [T2Space K.space]
   simp only [comp_apply, mem_preimage, val_codRestrict_apply, vertexSchemeFaceEquiv_apply_coe]
   exact realizationToAmbient_faceInclusion_mem_convexHull σ y
 
-/-- If addition and real scalar multiplication on `E` are continuous, `E` is Hausdorff, and the
-closed simplices of `K` form a locally finite family in `E`, the
-comparison map is closed. -/
+/-- If addition and real scalar multiplication on {lean}`E` are continuous, {lean}`E` is Hausdorff,
+and the closed simplices of {lean}`K` form a locally finite family in {lean}`E`, the comparison map
+is closed. -/
 theorem isClosedMap_realizationToAmbient [T2Space E]
     (hK : LocallyFinite fun s : K.faces => convexHull ℝ (s : Set E)) :
     IsClosedMap K.realizationToAmbient := by
@@ -295,9 +304,9 @@ theorem isClosedMap_realizationToAmbient [T2Space E]
   -- Each closed simplex is carried onto the closed simplex of the corresponding face of `K`.
   rw [range_realizationToAmbient_comp_faceInclusion, comp_apply, vertexSchemeFaceEquiv_apply_coe]
 
-/-- If addition and real scalar multiplication on `E` are continuous, `E` is Hausdorff, and the
-closed simplices of `K` form a locally finite family in `E`, the
-comparison map is a closed embedding of the realization of the vertex scheme into `E`. -/
+/-- If addition and real scalar multiplication on {lean}`E` are continuous, {lean}`E` is Hausdorff,
+and the closed simplices of {lean}`K` form a locally finite family in {lean}`E`, the comparison map
+is a closed embedding of the realization of the vertex scheme into {lean}`E`. -/
 theorem isClosedEmbedding_realizationToAmbient [T2Space E]
     (hK : LocallyFinite fun s : K.faces => convexHull ℝ (s : Set E)) :
     IsClosedEmbedding K.realizationToAmbient :=
@@ -308,8 +317,8 @@ variable (K) in
 /-- For a geometric complex in a space with continuous addition and real scalar multiplication,
 with Hausdorff underlying space, whose closed simplices form a locally
 finite family in that space, the homeomorphism from the realization of its vertex scheme onto its
-underlying space. A family locally finite in `E` is locally finite in `K.space`, by
-`LocallyFinite.preimage_continuous` along `continuous_subtypeVal`. -/
+underlying space. A family locally finite in {lean}`E` is locally finite in {lean}`K.space`, by
+{name}`LocallyFinite.preimage_continuous` along {name}`continuous_subtypeVal`. -/
 def realizationHomeomorph [T2Space K.space]
     (hK : LocallyFinite fun s : K.faces => ((↑) : K.space → E) ⁻¹' convexHull ℝ (s : Set E)) :
     Realization K.vertexScheme ≃ₜ K.space :=
@@ -338,7 +347,7 @@ theorem realizationToAmbient_realizationHomeomorph_symm_apply [T2Space K.space]
     K.realizationToAmbient ((K.realizationHomeomorph hK).symm p) = (p : E) := by
   rw [← coe_realizationHomeomorph_apply hK, Homeomorph.apply_symm_apply]
 
-/-- The inverse homeomorphism sends each vertex of `K` to the corresponding vertex of the
+/-- The inverse homeomorphism sends each vertex of {lean}`K` to the corresponding vertex of the
 realization. -/
 @[simp]
 theorem realizationHomeomorph_symm_apply_vertex [T2Space K.space]

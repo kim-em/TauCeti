@@ -8,6 +8,9 @@ module
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Data.Fin.Tuple.Sort
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Subdivision.Realization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Surjectivity of the barycentric-subdivision realization map
@@ -20,16 +23,16 @@ their barycenters.
 
 Ties in the ordering do not affect the resulting point: a prefix ending inside a block of equal
 coordinates has weight zero, while a prefix ending at the end of that block contains the same
-vertices in any tie order. `Subdivision.Injective` proves injectivity, and
-`Subdivision.Homeomorph` proves continuity of the inverse.
+vertices in any tie order. the Subdivision.Injective module proves injectivity, and
+the Subdivision.Homeomorph module proves continuity of the inverse.
 
-The construction follows Rourke--Sanderson, *Introduction to Piecewise-Linear Topology*, Chapter 2,
+The construction follows Rourke--Sanderson, _Introduction to Piecewise-Linear Topology_, Chapter 2,
 "Derived Subdivisions".
 
 ## Main result
 
-* `AbstractSimplicialComplex.barycentricSubdivisionRealizationMap_surjective`: every point in the
-  realization of a complex is the image of a point in its barycentric subdivision.
+* {forward}`AbstractSimplicialComplex.barycentricSubdivisionRealizationMap_surjective`: every point
+  in the realization of a complex is the image of a point in its barycentric subdivision.
 -/
 
 public section
@@ -50,7 +53,7 @@ namespace BarycentricSubdivision
 abbrev VertexOrder {K : AbstractSimplicialComplex ι} (σ : Face K) :=
   Fin σ.val.card ≃ {v // v ∈ σ.val}
 
-/-- The first `i + 1` vertices in a fixed ordering of a face. -/
+/-- The first $`i + 1` vertices in a fixed ordering of a face. -/
 private def orderedPrefixVertices {K : AbstractSimplicialComplex ι} {σ : Face K}
     (e : VertexOrder σ) (i : Fin σ.val.card) : Finset ι :=
   (Finset.Iic i).image fun j => (e j).val
@@ -65,7 +68,7 @@ private theorem orderedPrefixVertices_subset {K : AbstractSimplicialComplex ι} 
   obtain ⟨j, -, rfl⟩ := Finset.mem_image.1 hv
   exact (e j).property
 
-/-- The face on the first `i + 1` vertices in a fixed ordering. -/
+/-- The face on the first $`i + 1` vertices in a fixed ordering. -/
 private noncomputable def orderedPrefixFace {K : AbstractSimplicialComplex ι} (σ : Face K)
     (e : VertexOrder σ) (i : Fin σ.val.card) : Face K :=
   ⟨orderedPrefixVertices e i, K.isRelLowerSet_faces.mem_of_le σ.property
@@ -122,7 +125,7 @@ private noncomputable def orderedSubdivisionFace {K : AbstractSimplicialComplex 
       K.toPreAbstractSimplicialComplex) :=
   ⟨orderedSubdivisionFaces σ e, orderedSubdivisionFaces_mem σ e⟩
 
-/-- The coefficient of the `i`th initial face for a sequence of ordered coordinates. -/
+/-- The coefficient of the {lean}`i`th initial face for a sequence of ordered coordinates. -/
 private def orderedWeight (c : ℕ → ℝ) (i : ℕ) : ℝ :=
   (i + 1 : ℝ) * (c i - c (i + 1))
 
@@ -349,7 +352,7 @@ theorem continuous_orderedSubdivisionPoint {K : AbstractSimplicialComplex ι} {�
 
 end BarycentricSubdivision
 
-/-- The vertices in the carrier of `x`, numbered in decreasing order of their barycentric
+/-- The vertices in the carrier of {lean}`x`, numbered in decreasing order of their barycentric
 coordinate. An arbitrary finite numbering breaks ties. -/
 private noncomputable def orderedVertex {K : AbstractSimplicialComplex ι} (x : Realization K) :
     Fin (carrier K x).val.card ≃ {v // v ∈ (carrier K x).val} :=
@@ -418,7 +421,7 @@ private theorem sum_orderedCoord {K : AbstractSimplicialComplex ι} (x : Realiza
       simpa only [Finsupp.sum, carrier_val] using StandardSimplex.sum_eq_one x'
 
 /-- The point of the barycentric subdivision obtained by sorting the barycentric coordinates of
-`x` and taking the corresponding nested initial faces. -/
+{lean}`x` and taking the corresponding nested initial faces. -/
 private noncomputable def subdivisionPreimage {K : AbstractSimplicialComplex ι}
     (x : Realization K) :
     Realization (TauCeti.PreAbstractSimplicialComplex.barycentricSubdivision
@@ -443,10 +446,11 @@ private theorem barycentricSubdivisionRealizationMap_subdivisionPreimage
 /-- The canonical map from the realization of the barycentric subdivision to the realization of
 the original complex is surjective.
 
-The preimage is the standard barycentric decomposition: list the nonzero coordinates decreasingly
-as `x₀ ≥ ⋯ ≥ xₘ₋₁ > 0`, let `σᵢ` be the face on the first `i + 1` vertices, and give its barycenter
-weight `(i + 1) * (xᵢ - xᵢ₊₁)`, with `xₘ = 0`. These weights are nonnegative, sum to one, and their
-weighted barycenters telescope coordinatewise to the original point. -/
+The preimage is the standard barycentric decomposition: list the nonzero coordinates decreasingly as
+$`x_0 \ge \cdots \ge x_{m-1} > 0`, let $`\sigma_i` be the face on the first $`i + 1` vertices, and
+give its barycenter weight $`(i + 1) \cdot (x_i - x_{i+1})`, with $`x_m = 0`. These weights are
+nonnegative, sum to one, and their weighted barycenters telescope coordinatewise to the original
+point. -/
 theorem barycentricSubdivisionRealizationMap_surjective (K : AbstractSimplicialComplex ι) :
     Function.Surjective (barycentricSubdivisionRealizationMap K) := by
   intro x

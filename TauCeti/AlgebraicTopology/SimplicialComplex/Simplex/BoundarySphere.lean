@@ -12,31 +12,35 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Simplex.Realization
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Relabel.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The realization of a simplex boundary
 
-The geometric realization of the boundary of the standard `(n + 1)`-simplex is
-homeomorphic to the unit `n`-sphere. The same identification applies to a boundary on
-any `n + 2` vertices inside an ambient weak realization, supplying spherical link models
+The geometric realization of the boundary of the standard $`(n + 1)`-simplex is
+homeomorphic to the unit $`n`-sphere. The same identification applies to a boundary on
+any $`n + 2` vertices inside an ambient weak realization, supplying spherical link models
 without adjoining unused vertices.
 
-The proof uses barycentric coordinates twice.  First, they identify the weak realization of the
+The proof uses barycentric coordinates twice. First, they identify the weak realization of the
 abstract boundary with the frontier of the convex hull of an affine basis of
-`EuclideanSpace ℝ (Fin (n + 1))`.  On each facet the inverse is the ordinary barycentric-coordinate
-map, and a finite closed-cover argument proves that these local inverses assemble continuously.
-Second, Mathlib's `exists_homeomorph_image_interior_closure_frontier_eq_unitBall` sends the
-frontier of this full-dimensional convex simplex to the unit sphere.
+{forward_lean}`EuclideanSpace ℝ (Fin (n + 1))`. On each facet the inverse is the ordinary
+barycentric-coordinate map, and a finite closed-cover argument proves that these local inverses
+assemble continuously. Second, Mathlib's
+{name}`exists_homeomorph_image_interior_closure_frontier_eq_unitBall` sends the frontier of this
+full-dimensional convex simplex to the unit sphere.
 
 The simplex-boundary model follows Rourke--Sanderson, *Introduction to Piecewise-Linear
 Topology*, Chapter 2.
 
 ## Main definitions
 
-* `AbstractSimplicialComplex.standardSuccSimplexBoundary`: the boundary complex of the standard
-  `(n + 1)`-simplex, with vertex type `Fin (n + 2)`.
-* `AbstractSimplicialComplex.realizationStandardSuccSimplexBoundaryHomeomorphSphere`: its
-  realization is homeomorphic to the unit sphere in `EuclideanSpace ℝ (Fin (n + 1))`.
+* {name}`AbstractSimplicialComplex.standardSuccSimplexBoundary`: the boundary complex of the
+  standard $`(n + 1)`-simplex, with vertex type {forward_lean}`Fin (n + 2)`.
+* {forward}`AbstractSimplicialComplex.realizationStandardSuccSimplexBoundaryHomeomorphSphere`: its
+  realization is homeomorphic to the unit sphere in {forward_lean}`EuclideanSpace ℝ (Fin (n + 1))`.
 -/
 
 public section
@@ -47,10 +51,10 @@ open Bornology Metric Set TauCeti.SetLike
 
 namespace AbstractSimplicialComplex
 
-/-- Decide equality on `Fin n` classically, at high priority, throughout this file.  The
-realization of a complex is indexed by a `DecidableEq` instance on its vertex type, and the
+/-- Decide equality on {lean}`Fin n` classically, at high priority, throughout this file.  The
+realization of a complex is indexed by a {name}`DecidableEq` instance on its vertex type, and the
 arguments below combine terms whose instances would otherwise be the syntactically different
-`instDecidableEqFin`; forcing a single classical instance keeps them definitionally equal. -/
+{name}`instDecidableEqFin`; forcing a single classical instance keeps them definitionally equal. -/
 local instance (priority := 2000) finDecidableEq (n : ℕ) : DecidableEq (Fin n) :=
   Classical.decEq _
 
@@ -328,8 +332,8 @@ private noncomputable def polytopeFrontierHomeomorphSphere (n : ℕ) :
   (Homeomorph.image h (frontier (simplexPolytope n))).trans
     (Homeomorph.setCongr (Classical.choose_spec (exists_simplexPolytope_homeomorph_sphere n)))
 
-/-- The realization of the boundary of the standard `(n + 1)`-simplex is homeomorphic to the
-unit `n`-sphere in `EuclideanSpace ℝ (Fin (n + 1))`. -/
+/-- The realization of the boundary of the standard $`(n + 1)`-simplex is homeomorphic to the
+unit {lean}`n`-sphere in {lean}`EuclideanSpace ℝ (Fin (n + 1))`. -/
 noncomputable def realizationStandardSuccSimplexBoundaryHomeomorphSphere (n : ℕ) :
     Realization (standardSuccSimplexBoundary n) ≃ₜ
       sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1 :=
@@ -342,7 +346,7 @@ namespace PreAbstractSimplicialComplex
 
 open AbstractSimplicialComplex
 
-/-- The polyhedron of a simplex boundary with `n + 2` vertices is an `n`-sphere, inside
+/-- The polyhedron of a simplex boundary with $`n + 2` vertices is an {lean}`n`-sphere, inside
 any ambient weak realization containing that boundary. The ambient vertex type may be infinite. -/
 theorem nonempty_homeomorph_simplexBoundary_sphere {ι : Type*}
     {A : AbstractSimplicialComplex ι} {V : Finset ι} {n : ℕ}

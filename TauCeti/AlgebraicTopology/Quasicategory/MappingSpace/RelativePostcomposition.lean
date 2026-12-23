@@ -7,24 +7,27 @@ module
 
 public import TauCeti.AlgebraicTopology.Quasicategory.Postcomposition
 
+set_option doc.verso true
+
 /-!
 # Relative postcomposition and the fibres of the relative slice map
 
-For a simplicial map `p : X ⟶ S` and an edge `g : y ⟶ z` of `X`, a composition triangle
-with apex `x` determines its long edge and its image triangle in `S`. These form a point of
-the pullback of `Hom^R_X(x,z) ⟶ Hom^R_S(p x,p z)` and the target restriction
-`Hom^R_S(p x,p g) ⟶ Hom^R_S(p x,p z)`.
+For a simplicial map $`p : X \longrightarrow S` and an edge $`g : y \longrightarrow z` of $`X`, a
+composition triangle with apex $`x` determines its long edge and its image triangle in $`S`. These
+form a point of the pullback of
+$`\operatorname{Hom}^R_X(x,z) \longrightarrow \operatorname{Hom}^R_S(p x,p z)` and the target
+restriction $`\operatorname{Hom}^R_S(p x,p g) \longrightarrow \operatorname{Hom}^R_S(p x,p z)`.
 
-This file identifies this comparison with the fibre over `x` of the relative slice map
-restricting cones along the target vertex of `g`. The target restriction on the base is a
-Kan fibration when `S` is a quasicategory. Consequently the displayed pullback is a Kan
-model for the target fibre when `X` is also a quasicategory. This is the concrete fibre
-model used in the mapping-space characterization of Cartesian edges. For an inner fibration `p`
-the comparison is a right fibration, and a Kan fibration when `S` is a quasicategory.
+This file identifies this comparison with the fibre over $`x` of the relative slice map
+restricting cones along the target vertex of $`g`. The target restriction on the base is a
+Kan fibration when $`S` is a quasicategory. Consequently the displayed pullback is a Kan
+model for the target fibre when $`X` is also a quasicategory. This is the concrete fibre
+model used in the mapping-space characterization of Cartesian edges. For an inner fibration $`p`
+the comparison is a right fibration, and a Kan fibration when $`S` is a quasicategory.
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, Proposition 2.1.2.1 and §2.4.4.
+* J. Lurie, _Higher Topos Theory_, Proposition 2.1.2.1 and §2.4.4.
 -/
 
 public section
@@ -39,7 +42,7 @@ open SSet.modelCategoryQuillen
 
 variable {X S : SSet.{u}} (x : X _⦋0⦌) {y z : X _⦋0⦌} (g : Edge y z)
 
-/-- The pullback of long edges in `X` and composition triangles in the base, with a common
+/-- The pullback of long edges in {lean}`X` and composition triangles in the base, with a common
 long edge in the base. -/
 noncomputable abbrev relativeTarget (p : X ⟶ S) : SSet.{u} :=
   pullback (rightMappingSpace.map x z p) (tgt (p.app _ x) (g.map p))
@@ -73,7 +76,7 @@ instance kanComplex_relativeTarget [Quasicategory X] [Quasicategory S] (p : X �
 
 variable (p : X ⟶ S)
 
-/-- The target of the relative slice map restricting cones along the target vertex of `g`. -/
+/-- The target of the relative slice map restricting cones along the target vertex of {lean}`g`. -/
 noncomputable abbrev sliceTarget : SSet.{u} :=
   pullback (slice.map (𝟙 _) p (by simp) :
       slice (stdSimplex.δ 0 ≫ yonedaEquiv.symm g.edge) ⟶
@@ -264,14 +267,15 @@ private lemma isPullback_fiber :
     (fun _ _ h₁ h₂ ↦ fiber_hom_ext x g p
       (by rw [fiberLift_fst]; exact h₁) (by rw [fiberLift_snd]; exact h₂)))
 
-/-- The fibre at `x` of the target of the relative slice map is the pullback of right
-mapping spaces and composition triangles in the base. The projection to `X` is
-`pullback.fst ≫ slice.π`. No fibrancy assumption is needed for this identification. -/
+/-- The fibre at {lean}`x` of the target of the relative slice map is the pullback of right mapping
+spaces and composition triangles in the base. The projection to {lean}`X` is {name}`pullback.fst`
+followed by {name}`slice.π`. No fibrancy assumption is needed for this identification. -/
 noncomputable def sliceTargetFiberIso :
     (fiber (sliceTargetπ g p) x : SSet.{u}) ≅ relativeTarget x g p :=
   (isPullback_fiber x g p).isoPullback
 
-/-- The first projection of the target fibre is the long edge, viewed in the slice over `z`. -/
+/-- The first projection of the target fibre is the long edge, viewed in the slice over {lean}`z`.
+-/
 @[reassoc (attr := simp)]
 lemma sliceTargetFiberIso_hom_fst_toSlice :
     (sliceTargetFiberIso x g p).hom ≫ pullback.fst _ _ ≫
@@ -292,16 +296,16 @@ lemma sliceTargetFiberIso_hom_snd_ι :
   simp only [sliceTargetFiberIso, IsPullback.isoPullback_hom_snd_assoc,
     fiberSnd_ι, sliceSnd]
 
-/-- The relative slice map preserves its cone point in `X`. -/
+/-- The relative slice map preserves its cone point in {lean}`X`. -/
 @[reassoc]
 lemma restrictionMap_sliceTargetπ :
     slice.restrictionMap (stdSimplex.δ 0) p (yonedaEquiv.symm g.edge) ≫ sliceTargetπ g p =
       slice.π (yonedaEquiv.symm g.edge) := by
   simp only [sliceTargetπ, slice.restrictionMap_fst_assoc, slice.map_π, Category.comp_id]
 
-/-- Under the source identification `postcompSpace_eq_fiber` and the target identification
-`sliceTargetFiberIso`, the map on fibres of the relative slice map is the relative comparison.
-Its projections take the long edge and apply `p` to the composition triangle. -/
+/-- Under the source identification {name}`postcompSpace_eq_fiber` and the target identification
+{name}`sliceTargetFiberIso`, the map on fibres of the relative slice map is the relative comparison.
+Its projections take the long edge and apply {lean}`p` to the composition triangle. -/
 theorem fiber_map_restrictionMap :
     (Subcomplex.eqToIso (postcompSpace_eq_fiber x g)).hom ≫
         fiber.map (slice.restrictionMap (stdSimplex.δ 0) p (yonedaEquiv.symm g.edge))
@@ -318,8 +322,8 @@ theorem fiber_map_restrictionMap :
       map_ι, fiber.map_ι_assoc, Subcomplex.eqToIso_hom, Subcomplex.homOfLE_ι_assoc,
       slice.restrictionMap_snd_assoc, slice.map_comp, Category.comp_id]
 
-/-- For an inner fibration `p`, the relative comparison is a right fibration: it is the map
-induced on fibres over `x` by the relative slice map. -/
+/-- For an inner fibration {lean}`p`, the relative comparison is a right fibration: it is the map
+induced on fibres over {lean}`x` by the relative slice map. -/
 instance rightFibration_relativeComparison [InnerFibration p] :
     RightFibration (relativeComparison x g p) := by
   have : RightFibration (fiber.map
@@ -346,7 +350,7 @@ lemma relativeComparison_fst_obj₀
   rw [relativeComparison_fst, obj₀Equiv_tgt_app, Equiv.apply_symm_apply]
 
 /-- The second projection of the comparison sends a composition triangle to its image under
-`p`, including both its first and its long edge. -/
+{lean}`p`, including both its first and its long edge. -/
 lemma relativeComparison_snd_obj₀
     (c : Σ (f : Edge x y) (h : Edge x z), Edge.CompStruct f g h) :
     obj₀Equiv (p.app _ x) (g.map p)
@@ -355,7 +359,7 @@ lemma relativeComparison_snd_obj₀
   rw [relativeComparison_snd, obj₀Equiv_map, Equiv.apply_symm_apply]
 
 /-- Over a terminal base, the target of the relative comparison is the right mapping space
-to the target of `g`. This applies in particular to the base `Δ[0]`. -/
+to the target of {lean}`g`. This applies in particular to the base $`\Delta[0]`. -/
 noncomputable def relativeTargetIsoOfIsTerminal (hS : IsTerminal S) :
     relativeTarget x g p ≅ (X.rightMappingSpace x z : SSet.{u}) := by
   have hπ (σ : Δ[0] ⟶ S) : IsIso (slice.π σ) :=

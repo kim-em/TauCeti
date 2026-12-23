@@ -14,51 +14,66 @@ public import Mathlib.Topology.Compactness.CompactlyGeneratedSpace
 import Mathlib.Topology.Separation.Hausdorff
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Cell
 import Mathlib.Geometry.Convex.ConvexSpace.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geometric realization of an abstract simplicial complex
 
 This file realizes an abstract simplicial complex in the real vector space of finitely supported
-functions on its vertices. A vertex `v` is represented by the coordinate vector
-`Finsupp.single v 1`; the realization is the union of the convex hulls of the images of the faces.
-Thus points of the realization are precisely finite barycentric combinations supported on a face.
+functions on its vertices. A vertex $`v` is represented by the coordinate vector
+{forward_lean}`Finsupp.single v 1`; the realization is the union of the convex hulls of the images
+of the faces. Thus points of the realization are precisely finite barycentric combinations supported
+on a face.
 
-The construction uses `Geometry.SimplicialComplex.onFinsupp` from Mathlib, which proves that the
-standard coordinate vectors are affinely independent and that their convex hulls intersect along
-common faces. The polyhedron carries the weak topology: the final topology for the inclusions of
-all its closed simplices. This avoids a finiteness or local-finiteness hypothesis on `K`.
+The construction uses {name}`Geometry.SimplicialComplex.onFinsupp` from Mathlib, which proves that
+the standard coordinate vectors are affinely independent and that their convex hulls intersect along
+common faces. The polyhedron carries the weak topology: the final topology for the inclusions of all
+its closed simplices. This avoids a finiteness or local-finiteness hypothesis on $`K`.
 
-The resulting space is the polyhedron `|K|` of the abstract simplicial complex `K`. It is the
-space used in the definition of a triangulation (`TauCeti.IsTriangulable`).
+The resulting space is the polyhedron $`|K|` of the abstract simplicial complex $`K`. It is the
+space used in the definition of a triangulation ({forward}`TauCeti.IsTriangulable`).
 
 ## Main definitions
 
-* `AbstractSimplicialComplex.standardGeometricComplex`: the standard geometric complex of `K`.
-* `AbstractSimplicialComplex.Realization`: the topological space underlying its polyhedron.
-* `AbstractSimplicialComplex.faceBarycenter`: the barycenter of a face in standard coordinates.
-* `AbstractSimplicialComplex.RealizationCell.barycenter`: the barycentre of a cell, as a point of
-  the realization.
+* {forward}`AbstractSimplicialComplex.standardGeometricComplex`: the standard geometric complex of
+  $`K`.
+* {forward}`AbstractSimplicialComplex.Realization`: the topological space underlying its polyhedron.
+* {forward}`AbstractSimplicialComplex.faceBarycenter`: the barycenter of a face in standard
+  coordinates.
+* {forward}`AbstractSimplicialComplex.RealizationCell.barycenter`: the barycentre of a cell, as a
+  point of the realization.
 
 ## Main results
 
-* `mem_standardGeometricComplex_faces_iff`: the geometric faces are exactly the coordinate images
-  of the abstract faces.
-* `mem_realization_iff`: a finitely supported function belongs to the polyhedron exactly when it
-  lies in the convex hull of the coordinate image of some abstract face.
-* `faceBarycenter_mem`: a face barycenter belongs to its closed simplex.
-* `Finset.range_linearCombination_standardSimplex`: the combinations of a family with weights in
-  a closed coordinate simplex form its convex hull.
-* `mem_range_faceInclusion_carrier`, `iUnion_range_faceInclusion`: closed faces cover the
-  realization, with each point in the face of its carrier.
-* `isClosedEmbedding_faceInclusion`: every closed simplex is closed embedded in the realization.
-* `isQuotientMap_sigma_faceInclusion`: the closed faces present the realization as a quotient.
-  By Mathlib's `compactlyGeneratedSpace_of_coinduced`, the realization is compactly generated.
-* `isClosedMap_of_locallyFinite_faceInclusion`: a continuous map into a Hausdorff space is closed
-  when the images of the closed simplices form a locally finite family.
-* `vertex`: the canonical point of the realization corresponding to a vertex.
-* `realizationBotHomeomorph`: the realization of the bottom complex is its discrete vertex space.
-* `RealizationCell.sum_apply_vertexEmbedding_eq_one`: the coordinates of a point of the closed
-  simplex of a cell sum to one over the vertices of the cell.
+* {forward (full := AbstractSimplicialComplex.mem_standardGeometricComplex_faces_iff)}`mem_standardGeometricComplex_faces_iff`:
+  the geometric faces are exactly the coordinate images of the abstract faces.
+* {forward (full := AbstractSimplicialComplex.mem_realization_iff)}`mem_realization_iff`: a finitely
+  supported function belongs to the polyhedron exactly when it lies in the convex hull of the
+  coordinate image of some abstract face.
+* {forward (full := AbstractSimplicialComplex.faceBarycenter_mem)}`faceBarycenter_mem`: a face
+  barycenter belongs to its closed simplex.
+* {forward}`Finset.range_linearCombination_standardSimplex`: the combinations of a family with
+  weights in a closed coordinate simplex form its convex hull.
+* {forward (full := AbstractSimplicialComplex.mem_range_faceInclusion_carrier)}`mem_range_faceInclusion_carrier`,
+  {forward (full := AbstractSimplicialComplex.iUnion_range_faceInclusion)}`iUnion_range_faceInclusion`:
+  closed faces cover the realization, with each point in the face of its carrier.
+* {forward (full := AbstractSimplicialComplex.isClosedEmbedding_faceInclusion)}`isClosedEmbedding_faceInclusion`:
+  every closed simplex is closed embedded in the realization.
+* {forward (full := AbstractSimplicialComplex.isQuotientMap_sigma_faceInclusion)}`isQuotientMap_sigma_faceInclusion`:
+  the closed faces present the realization as a quotient. By Mathlib's
+  {name}`compactlyGeneratedSpace_of_coinduced`, the realization is compactly generated.
+* {forward (full := AbstractSimplicialComplex.isClosedMap_of_locallyFinite_faceInclusion)}`isClosedMap_of_locallyFinite_faceInclusion`:
+  a continuous map into a Hausdorff space is closed when the images of the closed simplices form a
+  locally finite family.
+* {forward (full := AbstractSimplicialComplex.vertex)}`vertex`: the canonical point of the
+  realization corresponding to a vertex.
+* {forward (full := AbstractSimplicialComplex.realizationBotHomeomorph)}`realizationBotHomeomorph`:
+  the realization of the bottom complex is its discrete vertex space.
+* {forward (full := AbstractSimplicialComplex.RealizationCell.sum_apply_vertexEmbedding_eq_one)}`RealizationCell.sum_apply_vertexEmbedding_eq_one`:
+  the coordinates of a point of the closed simplex of a cell sum to one over the vertices of the
+  cell.
 -/
 
 public section
@@ -75,8 +90,8 @@ attribute [local instance] Classical.decEq
 
 /-- The standard geometric simplicial complex associated to an abstract simplicial complex.
 
-Each vertex is sent to its coordinate vector in `ι →₀ ℝ`. This is Mathlib's
-`Geometry.SimplicialComplex.onFinsupp` construction. -/
+Each vertex is sent to its coordinate vector in {lean}`ι →₀ ℝ`. This is Mathlib's
+{name}`Geometry.SimplicialComplex.onFinsupp` construction. -/
 noncomputable def standardGeometricComplex (K : AbstractSimplicialComplex ι) :
     Geometry.SimplicialComplex ℝ (ι →₀ ℝ) :=
   Geometry.SimplicialComplex.onFinsupp K.toPreAbstractSimplicialComplex
@@ -129,8 +144,8 @@ theorem support_faceBarycenter (K : AbstractSimplicialComplex ι) (σ : Face K) 
     simp [Finsupp.mem_support_iff, hv, hcard]
   · simp [Finsupp.mem_support_iff, hv]
 
-/-- The coordinates of the barycenter of a face `σ` sum to one over every finite set containing
-`σ`. -/
+/-- The coordinates of the barycenter of a face {lean}`σ` sum to one over every finite set
+containing {lean}`σ`. -/
 theorem sum_faceBarycenter_eq_one_of_subset (K : AbstractSimplicialComplex ι) (σ : Face K)
     {s : Finset ι} (hσs : σ.val ⊆ s) : ∑ v ∈ s, faceBarycenter K σ v = 1 := by
   have hcard : (σ.val.card : ℝ) ≠ 0 :=
@@ -139,8 +154,8 @@ theorem sum_faceBarycenter_eq_one_of_subset (K : AbstractSimplicialComplex ι) (
   rw [Finset.sum_ite_mem, Finset.inter_eq_right.mpr hσs, Finset.sum_const, nsmul_eq_mul,
     mul_inv_cancel₀ hcard]
 
-/-- Pushing the barycenter of a face `σ` forward along a vertex map `f` injective on `σ` gives the
-barycenter of the image face. -/
+/-- Pushing the barycenter of a face {lean}`σ` forward along a vertex map {lean}`f` injective on
+{lean}`σ` gives the barycenter of the image face. -/
 theorem mapDomain_faceBarycenter (K : AbstractSimplicialComplex ι) {κ : Type*} [DecidableEq κ]
     {L : AbstractSimplicialComplex κ} {f : ι → κ} (σ : Face K) (τ : Face L)
     (hf : Set.InjOn f σ.val) (hτ : τ.val = σ.val.image f) :
@@ -157,8 +172,8 @@ theorem mapDomain_faceBarycenter (K : AbstractSimplicialComplex ι) {κ : Type*}
     rw [support_faceBarycenter, ← hτ] at this
     exact hw this
 
-/-- The topology induced by the coordinatewise topology on `ι → ℝ`. These are the domain
-topologies used to define the weak topology on the whole realization. -/
+/-- The topology induced by the coordinatewise topology on $`\iota \to \mathbb{R}`. These are the
+domain topologies used to define the weak topology on the whole realization. -/
 instance (σ : Finset ι) : TopologicalSpace (StandardSimplex σ) :=
   TopologicalSpace.induced (fun x : StandardSimplex σ => (x.val : ι → ℝ)) inferInstance
 
@@ -381,7 +396,7 @@ theorem mem_standardSimplex_iff {σ : Finset ι} {x : ι →₀ ℝ} :
     exact hx
 
 /-- The range of the map from the closed coordinate simplex sending barycentric coordinates to the
-corresponding linear combination of a family `p` is the convex hull of `p`. -/
+corresponding linear combination of a family {lean}`p` is the convex hull of {lean}`p`. -/
 theorem _root_.Finset.range_linearCombination_standardSimplex {E : Type*} [AddCommMonoid E]
     [Module ℝ E] {σ : Finset ι} (p : σ → E) :
     range (fun y : StandardSimplex σ => Fintype.linearCombination ℝ p fun a => y.val a) =
@@ -439,7 +454,8 @@ theorem StandardSimplex.smul_add_single_mem [DecidableEq ι] {σ : Finset ι} (x
   · exact t.property.1
   · ring
 
-/-- The point at parameter `t ∈ [0, 1]` of the segment from `b` to `x` in a closed simplex. -/
+/-- The point at parameter $`t \in [0, 1]` of the segment from {lean}`b` to {lean}`x` in a closed
+simplex. -/
 noncomputable def StandardSimplex.lineMap {σ : Finset ι} (b x : StandardSimplex σ)
     (t : unitInterval) : StandardSimplex σ :=
   ⟨AffineMap.lineMap (b : ι →₀ ℝ) x (t : ℝ), (convex_convexHull ℝ _).lineMap_mem b.property
@@ -451,19 +467,19 @@ theorem StandardSimplex.coe_lineMap {σ : Finset ι} (b x : StandardSimplex σ) 
     (StandardSimplex.lineMap b x t : ι →₀ ℝ) = AffineMap.lineMap (b : ι →₀ ℝ) x (t : ℝ) :=
   (rfl)
 
-/-- The segment from `b` to `x` in a closed simplex starts at `b`. -/
+/-- The segment from {lean}`b` to {lean}`x` in a closed simplex starts at {lean}`b`. -/
 @[simp]
 theorem StandardSimplex.lineMap_zero {σ : Finset ι} (b x : StandardSimplex σ) :
     StandardSimplex.lineMap b x 0 = b :=
   Subtype.ext (by simp)
 
-/-- The segment from `b` to `x` in a closed simplex ends at `x`. -/
+/-- The segment from {lean}`b` to {lean}`x` in a closed simplex ends at {lean}`x`. -/
 @[simp]
 theorem StandardSimplex.lineMap_one {σ : Finset ι} (b x : StandardSimplex σ) :
     StandardSimplex.lineMap b x 1 = x :=
   Subtype.ext (by simp)
 
-/-- The segment from `b` to itself in a closed simplex is constant. -/
+/-- The segment from {lean}`b` to itself in a closed simplex is constant. -/
 @[simp]
 theorem StandardSimplex.lineMap_same {σ : Finset ι} (b : StandardSimplex σ) (t : unitInterval) :
     StandardSimplex.lineMap b b t = b :=
@@ -508,7 +524,7 @@ theorem support_nonempty (K : AbstractSimplicialComplex ι) (x : Realization K) 
 noncomputable def carrier (K : AbstractSimplicialComplex ι) (x : Realization K) : Face K :=
   ⟨x.val.support, support_mem K x⟩
 
-/-- A face of `K` is the support of a point of `|K|`, namely its barycenter. -/
+/-- A face of {lean}`K` is the support of a point of $`|K|`, namely its barycenter. -/
 theorem exists_support_eq {K : AbstractSimplicialComplex ι} {σ : Finset ι} (hσ : σ ∈ K) :
     ∃ x : Realization K, x.val.support = σ :=
   ⟨⟨faceBarycenter K ⟨σ, hσ⟩, mem_realization_iff.2 ⟨σ, hσ, faceBarycenter_mem K ⟨σ, hσ⟩⟩⟩,
@@ -545,8 +561,8 @@ theorem Realization.sum_eq_one_of_support_subset (K : AbstractSimplicialComplex 
     (x : Realization K) {s : Finset ι} (hx : x.val.support ⊆ s) : ∑ v ∈ s, x.val v = 1 := by
   rw [← Realization.sum_eq_one K x, Finsupp.sum_of_support_subset _ hx _ fun _ _ => rfl]
 
-/-- The segment between two points of `|K|` whose supports together span a face of `K` lies
-in `|K|`. -/
+/-- The segment between two points of $`|K|` whose supports together span a face of {lean}`K` lies
+in $`|K|`. -/
 theorem lineMap_mem_realization [DecidableEq ι] {K : AbstractSimplicialComplex ι}
     {x y : Realization K} (h : x.val.support ∪ y.val.support ∈ K) (t : unitInterval) :
     AffineMap.lineMap x.val y.val (t : ℝ) ∈ (standardGeometricComplex K).space := by
@@ -579,9 +595,9 @@ theorem Realization.mem_convexHull_of_support_subset (K : AbstractSimplicialComp
   rw [Finset.coe_image]
   exact mem_standardSimplex_iff.mpr ⟨Realization.nonneg K x, Realization.sum_eq_one K x, hx⟩
 
-/-- A realization point lying in the closed simplex of a face is the image under the face
-inclusion of its own barycentric coordinates. With `mem_convexHull_carrier`, every point lies in
-the closed simplex of its carrier. -/
+/-- A realization point lying in the closed simplex of a face is the image under the face inclusion
+of its own barycentric coordinates. With {name}`mem_convexHull_carrier`, every point lies in the
+closed simplex of its carrier. -/
 @[simp]
 theorem faceInclusion_mk_val (K : AbstractSimplicialComplex ι) (σ : Face K) (x : Realization K)
     (hx : x.val ∈ convexHull ℝ (σ.val.image (fun v => Finsupp.single v (1 : ℝ)) :
@@ -870,7 +886,7 @@ theorem val_barycenter (c : RealizationCell K n) :
 theorem support_barycenter (c : RealizationCell K n) : c.barycenter.val.support = c.val.val :=
   support_faceBarycenter K c.val
 
-/-- The barycentre of an `n`-cell has coordinate `1 / (n + 1)` at each vertex of the cell and
+/-- The barycentre of an {lean}`n`-cell has coordinate $`1 / (n + 1)` at each vertex of the cell and
 vanishes elsewhere. -/
 theorem barycenter_apply (c : RealizationCell K n) (v : ι) :
     c.barycenter.val v = if v ∈ c.val.val then ((n : ℝ) + 1)⁻¹ else 0 := by
@@ -878,15 +894,15 @@ theorem barycenter_apply (c : RealizationCell K n) (v : ι) :
 
 variable [LinearOrder ι]
 
-/-- Every barycentric coordinate of the barycentre of an `n`-cell at one of its vertices is
-`1 / (n + 1)`. -/
+/-- Every barycentric coordinate of the barycentre of an {lean}`n`-cell at one of its vertices is
+$`1 / (n + 1)`. -/
 @[simp]
 theorem barycenter_apply_vertexEmbedding (c : RealizationCell K n) (i : Fin (n + 1)) :
     c.barycenter.val (c.vertexEmbedding i) = ((n : ℝ) + 1)⁻¹ := by
   simp [barycenter_apply]
 
-/-- The coordinates of a point supported on the vertices of `c`, summed over those vertices, give
-`1`. -/
+/-- The coordinates of a point supported on the vertices of {lean}`c`, summed over those vertices,
+give $`1`. -/
 theorem sum_apply_vertexEmbedding_eq_one (c : RealizationCell K n) {y : Realization K}
     (hy : y.val.support ⊆ c.val.val) : ∑ j, y.val (c.vertexEmbedding j) = 1 := by
   rw [← Realization.sum_eq_one_of_support_subset K y hy, ← c.image_vertexEmbedding]

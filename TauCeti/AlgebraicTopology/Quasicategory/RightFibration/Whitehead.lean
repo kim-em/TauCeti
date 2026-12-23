@@ -11,6 +11,8 @@ public import TauCeti.AlgebraicTopology.SimplicialSet.Homotopy.Basic
 public import TauCeti.AlgebraicTopology.SimplicialSet.TrivialFibration
 public import TauCeti.AlgebraicTopology.SimplicialSet.Fiber.HomotopyEquivalence
 
+set_option doc.verso true
+
 /-!
 # Fibrewise Whitehead theorems for right and left fibrations
 
@@ -29,12 +31,12 @@ The dual results hold for left fibrations. None require a quasicategory base.
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, Lemma 2.2.3.6 (a)–(b) and Corollary 2.2.3.13,
+* J. Lurie, _Higher Topos Theory_, Lemma 2.2.3.6 (a)–(b) and Corollary 2.2.3.13,
   for the pointwise criterion. Here we use a graph factorization instead of skeletal induction.
-* D.-C. Cisinski, *Higher Categories and Homotopical Algebra*, §4.1, Theorem 4.1.16,
+* D.-C. Cisinski, _Higher Categories and Homotopical Algebra_, §4.1, Theorem 4.1.16,
   Proposition 4.1.11 and Corollary 4.1.9, for the criterion and its specialization to
   monomorphisms. The section test follows from Corollary 4.1.9 and Proposition 2.5.3.
-* J. Lurie, *Kerodon*, Proposition 4.2.5.4, for the pullback-hom lifting argument.
+* J. Lurie, _Kerodon_, Proposition 4.2.5.4, for the pullback-hom lifting argument.
 -/
 
 public section
@@ -50,7 +52,8 @@ variable {X Y S : SSet.{u}}
 
 variable {p : X ⟶ S} {q : Y ⟶ S} {f : X ⟶ Y}
 
-/-- A common replacement with first leg trivial, section in `W` and second leg in `F`. -/
+/-- A common replacement with first leg trivial, section in {lean}`W` and second leg in {lean}`F`.
+-/
 private def HasGraphFactorization (W F : MorphismProperty SSet.{u})
     (p : X ⟶ S) (q : Y ⟶ S) (f : X ⟶ Y) : Prop :=
   ∃ (T : SSet.{u}) (i : X ⟶ T) (a : T ⟶ X) (b : T ⟶ Y),
@@ -73,7 +76,7 @@ private theorem exists_graph_factorization_of_wfs (W F : MorphismProperty SSet.{
     F.comp_mem _ _ d.hp (F.pullback_snd p q hp)⟩
 
 /-- Factoring the graph of a map between right fibrations gives a common
-replacement. The first projection is trivial, with a section recovering `f`. -/
+replacement. The first projection is trivial, with a section recovering {lean}`f`. -/
 theorem RightFibration.exists_graph_factorization [RightFibration p] [RightFibration q]
     (hf : f ≫ q = p) :
     ∃ (T : SSet.{u}) (i : X ⟶ T) (a : T ⟶ X) (b : T ⟶ Y),
@@ -85,7 +88,7 @@ theorem RightFibration.exists_graph_factorization [RightFibration p] [RightFibra
       (fun a ha ↦ @RightFibration.rlp_monomorphisms_of_rightAnodyneExtensions_section _ _ a ⟨ha⟩)
 
 /-- Factoring the graph of a map between left fibrations gives a common
-replacement. The first projection is trivial, with a section recovering `f`. -/
+replacement. The first projection is trivial, with a section recovering {lean}`f`. -/
 theorem LeftFibration.exists_graph_factorization [LeftFibration p] [LeftFibration q]
     (hf : f ≫ q = p) :
     ∃ (T : SSet.{u}) (i : X ⟶ T) (a : T ⟶ X) (b : T ⟶ Y),
@@ -150,7 +153,7 @@ theorem RightFibration.exists_trivial_graph_factorization [RightFibration p] [Ri
       (fiber.kanComplex_of_rightFibration q)).2
 
 /-- The fibrewise Whitehead theorem for maps between right fibrations, over an
-arbitrary simplicial set. No lifting property is required of `f`.
+arbitrary simplicial set. No lifting property is required of {lean}`f`.
 See Lurie, HTT, Lemma 2.2.3.6 (a)–(b), and Cisinski, Theorem 4.1.16. -/
 theorem RightFibration.forall_isWeakHomotopyEquivalence_fiber_map_iff [RightFibration p]
     [RightFibration q] (hf : f ≫ q = p) :
@@ -183,7 +186,7 @@ theorem LeftFibration.exists_trivial_graph_factorization [LeftFibration p] [Left
       (fiber.kanComplex_of_leftFibration q)).2
 
 /-- The fibrewise Whitehead theorem for maps between left fibrations, over an
-arbitrary simplicial set. No lifting property is required of `f`.
+arbitrary simplicial set. No lifting property is required of {lean}`f`.
 Dual to Lurie, HTT, Lemma 2.2.3.6 (a)–(b), and Cisinski, Theorem 4.1.16. -/
 theorem LeftFibration.forall_isWeakHomotopyEquivalence_fiber_map_iff [LeftFibration p]
     [LeftFibration q] (hf : f ≫ q = p) :

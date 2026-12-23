@@ -8,41 +8,46 @@ module
 public import TauCeti.AlgebraicTopology.SimplexCategory.Basic
 public import TauCeti.AlgebraicTopology.SimplexCategory.EndpointPreserving
 public import Mathlib.CategoryTheory.Products.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing finite ordinals at a common endpoint
 
-Gluing the greatest vertex of `⦋n⦌` to the least vertex of `⦋m⦌` gives `⦋n + m⦌`.
-A greatest-vertex-preserving map on the first factor and a least-vertex-preserving
-map on the second factor induce a monotone map on the glued ordinal. This defines
-`EndpointGluing.functor : TopPreserving × BotPreserving ⥤ SimplexCategory`.
+Gluing the greatest vertex of $`[n]` to the least vertex of $`[m]` gives $`[n + m]`. A
+greatest-vertex-preserving map on the first factor and a least-vertex-preserving map on the second
+factor induce a monotone map on the glued ordinal. This defines
+{forward (full := TauCeti.SimplexCategory.EndpointGluing.functor)}`EndpointGluing.functor`, a
+functor from TopPreserving × BotPreserving to SimplexCategory.
 
-The two inclusions cover the glued ordinal and agree at the gluing vertex. The
-map of `EndpointGluing.functor` is characterized by its restrictions to these inclusions.
-Singleton ordinals are allowed on either side, including when both factors and
-the glued ordinal have just one vertex. Restricting the first map to preserve
-both endpoints gives `intervalBot : EndpointPreserving × BotPreserving ⥤ BotPreserving`;
-restricting the second gives `topInterval : TopPreserving × EndpointPreserving ⥤ TopPreserving`.
-These are the gluing operations for composition with a negative endomorphism
-in the two mixed hom-categories. The singleton interval acts as the identity.
+The two inclusions cover the glued ordinal and agree at the gluing vertex. The map of
+{forward (full := TauCeti.SimplexCategory.EndpointGluing.functor)}`EndpointGluing.functor` is
+characterized by its restrictions to these inclusions. Singleton ordinals are allowed on either
+side, including when both factors and the glued ordinal have just one vertex. Restricting the first
+map to preserve both endpoints gives a functor intervalBot from EndpointPreserving × BotPreserving
+to BotPreserving; restricting the second gives a functor topInterval from TopPreserving ×
+EndpointPreserving to TopPreserving. These are the gluing operations for composition with a negative
+endomorphism in the two mixed hom-categories. The singleton interval acts as the identity.
 
-For `EndpointGluing.functor` in the finite-ordinal models of the walking adjunction,
-the first factor models a path from minus to plus, and the second a path from
-plus to minus. Reversing
-these two factors gives the ordinal operation for composing the mixed paths
-from plus through minus back to plus: the resulting ordinal has `n + m + 1`
-vertices, corresponding to that many repetitions of the left-right loop.
-The same reversal of factor order applies to `intervalBot` for paths from plus
-through minus to minus, and to `topInterval` for paths from minus through minus
-to plus. Identifying these ordinal operations with pasting of walking-adjunction
+For {forward (full := TauCeti.SimplexCategory.EndpointGluing.functor)}`EndpointGluing.functor` in
+the finite-ordinal models of the walking adjunction, the first factor models a path from minus to
+plus, and the second a path from plus to minus. Reversing these two factors gives the ordinal
+operation for composing the mixed paths from plus through minus back to plus: the resulting ordinal
+has $`n + m + 1` vertices, corresponding to that many repetitions of the left-right loop. The same
+reversal of factor order applies to
+{forward (full := TauCeti.SimplexCategory.EndpointGluing.intervalBot)}`intervalBot` for paths from
+plus through minus to minus, and to
+{forward (full := TauCeti.SimplexCategory.EndpointGluing.topInterval)}`topInterval` for paths from
+minus through minus to plus. Identifying these ordinal operations with pasting of walking-adjunction
 cells is separate from constructing the functors here.
 
 ## References
 
-* S. Schanuel and R. Street, *The free adjunction*, Cahiers de Topologie et
-  Géométrie Différentielle Catégoriques **27** (1986), 81–83.
+* S. Schanuel and R. Street, _The free adjunction_, Cahiers de Topologie et
+  Géométrie Différentielle Catégoriques *27* (1986), 81–83.
 * E. Riehl and D. Verity, *Homotopy coherent adjunctions and the formal theory
-  of monads*, Advances in Mathematics **286** (2016), §3.3.
+  of monads*, Advances in Mathematics *286* (2016), §3.3.
 -/
 
 public section
@@ -304,7 +309,7 @@ theorem topInterval_map_hom {X X' : TopPreserving} {Y Y' : EndpointPreserving}
       map f (Y := ⟨Y.obj⟩) (Y' := ⟨Y'.obj⟩)
         ⟨g.hom, ((preservesEndpoints_iff _).1 g.property).1⟩ := (rfl)
 
-/-- On vertices in the interval block, `intervalBot.map` evaluates the first factor. -/
+/-- On vertices in the interval block, {lean}`intervalBot.map` evaluates the first factor. -/
 theorem intervalBot_map_toOrderHom_val_of_le {I I' : EndpointPreserving} {X X' : BotPreserving}
     (f : I ⟶ I') (g : X ⟶ X') (j : Fin ((intervalBot.obj (I, X)).obj.len + 1))
     (hj : j.val ≤ I.obj.len) :
@@ -316,7 +321,7 @@ theorem intervalBot_map_toOrderHom_val_of_le {I I' : EndpointPreserving} {X X' :
   exact map_toOrderHom_val_of_le (X := ⟨I.obj⟩) (X' := ⟨I'.obj⟩)
     ⟨f.hom, ((preservesEndpoints_iff _).1 f.property).2⟩ g j hj
 
-/-- On vertices at or after the gluing vertex, `intervalBot.map` evaluates the shifted
+/-- On vertices at or after the gluing vertex, {lean}`intervalBot.map` evaluates the shifted
 bottom-preserving map. -/
 theorem intervalBot_map_toOrderHom_val_of_ge {I I' : EndpointPreserving} {X X' : BotPreserving}
     (f : I ⟶ I') (g : X ⟶ X') (j : Fin ((intervalBot.obj (I, X)).obj.len + 1))
@@ -331,7 +336,7 @@ theorem intervalBot_map_toOrderHom_val_of_ge {I I' : EndpointPreserving} {X X' :
   exact map_toOrderHom_val_of_ge (X := ⟨I.obj⟩) (X' := ⟨I'.obj⟩)
     ⟨f.hom, ((preservesEndpoints_iff _).1 f.property).2⟩ g j hj
 
-/-- On vertices in the top-preserving block, `topInterval.map` evaluates the first factor. -/
+/-- On vertices in the top-preserving block, {lean}`topInterval.map` evaluates the first factor. -/
 theorem topInterval_map_toOrderHom_val_of_le {X X' : TopPreserving} {I I' : EndpointPreserving}
     (f : X ⟶ X') (g : I ⟶ I') (j : Fin ((topInterval.obj (X, I)).obj.len + 1))
     (hj : j.val ≤ X.obj.len) :
@@ -343,7 +348,7 @@ theorem topInterval_map_toOrderHom_val_of_le {X X' : TopPreserving} {I I' : Endp
   exact map_toOrderHom_val_of_le f (Y := ⟨I.obj⟩) (Y' := ⟨I'.obj⟩)
     ⟨g.hom, ((preservesEndpoints_iff _).1 g.property).1⟩ j hj
 
-/-- On vertices at or after the gluing vertex, `topInterval.map` evaluates the shifted
+/-- On vertices at or after the gluing vertex, {lean}`topInterval.map` evaluates the shifted
 interval map. -/
 theorem topInterval_map_toOrderHom_val_of_ge {X X' : TopPreserving} {I I' : EndpointPreserving}
     (f : X ⟶ X') (g : I ⟶ I') (j : Fin ((topInterval.obj (X, I)).obj.len + 1))

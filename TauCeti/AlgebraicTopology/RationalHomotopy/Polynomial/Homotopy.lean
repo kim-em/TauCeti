@@ -12,58 +12,67 @@ public import TauCeti.AlgebraicTopology.RationalHomotopy.Polynomial.Interval
 
 import Mathlib.LinearAlgebra.Lagrange
 import TauCeti.Algebra.Homology.DG.Algebra.KoszulTwist
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomial homotopies of differential graded algebra maps
 
-Two morphisms `f₀ f₁ : M → A` of differential graded algebras over a field `K` are homotopic when
-there is a morphism `H : M → A ⊗ Λ(t, dt)` into the tensor product with the polynomial interval
-whose two ends `t = 0` and `t = 1` are `f₀` and `f₁`. This is the notion of homotopy of rational
-homotopy theory, used to compare maps out of Sullivan algebras. Reflexivity, symmetry and
-compatibility with composition hold for arbitrary differential graded algebras and are proved
-here; transitivity is special to maps out of Sullivan algebras, where it follows from the lifting
-lemma.
+Two morphisms $`f_0 f_1 : M \to A` of differential graded algebras over a field $`K` are homotopic
+when there is a morphism $`H : M \to A \otimes \Lambda(t, dt)` into the tensor product with the
+polynomial interval whose two ends $`t = 0` and $`t = 1` are $`f_0` and $`f_1`. This is the notion
+of homotopy of rational homotopy theory, used to compare maps out of Sullivan algebras. Reflexivity,
+symmetry and compatibility with composition hold for arbitrary differential graded algebras and are
+proved here; transitivity is special to maps out of Sullivan algebras, where it follows from the
+lifting lemma.
 
-The ends of `H` are obtained with the evaluation `id_A ⊗ ε_a : A ⊗ Λ(t, dt) → A`,
-`x ⊗ y ↦ y (a) x`. Integration along the fibre,
+The ends of $`H` are obtained with the evaluation
+$`id_A \otimes \varepsilon_a : A \otimes \Lambda(t, dt) \to A`, $`x \otimes y \mapsto y (a) x`.
+Integration along the fibre,
 
-`∫ₐᵇ : A ⊗ Λ(t, dt) → A`, `x ⊗ q dt ↦ (-1) ^ |x| (∫ₐᵇ q) x`, `x ⊗ p ↦ 0`,
+$`\int_a^b : A \otimes \Lambda(t, dt) \to A`,
+$`x \otimes q\,dt \mapsto (-1)^{|x|} \left(\int_a^b q\right) x`, $`x \otimes p \mapsto 0`,
 
 lowers degrees by one and, in characteristic zero, satisfies the homotopy formula
-`d ∫ₐᵇ + ∫ₐᵇ d = (id ⊗ ε_b) - (id ⊗ ε_a)`. Applied to `H`, it is a chain homotopy between the two
-ends, so homotopic maps induce the same map on cohomology.
+$`d \int_a^b + \int_a^b d = (\operatorname{id} \otimes \varepsilon_b) - (\operatorname{id} \otimes \varepsilon_a)`.
+Applied to $`H`, it is a chain homotopy between the two ends, so homotopic maps induce the same map
+on cohomology.
 
 ## Main definitions
 
-* `TauCeti.PolynomialInterval.tensorEval`: the evaluation `id_A ⊗ ε_a : A ⊗ Λ(t, dt) → A`, a
-  morphism of differential graded algebras.
-* `TauCeti.PolynomialInterval.tensorEvalPair`: joint evaluation into the coordinatewise DG
+* {forward}`TauCeti.PolynomialInterval.tensorEval`: the evaluation
+  $`id_A \otimes \varepsilon_a : A \otimes \Lambda(t, dt) \to A`, a morphism of differential graded
+  algebras.
+* {forward}`TauCeti.PolynomialInterval.tensorEvalPair`: joint evaluation into the coordinatewise DG
   product, surjective at distinct points in arbitrary characteristic.
-* `TauCeti.PolynomialInterval.tensorIntegral`: integration along the fibre
-  `∫ₐᵇ : A ⊗ Λ(t, dt) → A`.
-* `TauCeti.DGAlgHom.Homotopic`: two morphisms `M → A` are homotopic when they are the two ends of
-  a morphism `M → A ⊗ Λ(t, dt)`.
+* {forward}`TauCeti.PolynomialInterval.tensorIntegral`: integration along the fibre
+  $`\int_a^b : A \otimes \Lambda(t, dt) \to A`.
+* {forward}`TauCeti.DGAlgHom.Homotopic`: two morphisms $`M \to A` are homotopic when they are the
+  two ends of a morphism $`M \to A \otimes \Lambda(t, dt)`.
 
 ## Main results
 
-* `TauCeti.PolynomialInterval.map_tensorIntegral_add_tensorIntegral_dgTensorDifferential`: the
-  homotopy formula `d ∫ₐᵇ + ∫ₐᵇ d = (id ⊗ ε_b) - (id ⊗ ε_a)`.
-* `TauCeti.PolynomialInterval.cohomologyMap_tensorEval_comp`: in characteristic zero the
-  evaluations of a morphism `M → A ⊗ Λ(t, dt)` at any two points agree on cohomology.
-* `TauCeti.DGAlgHom.Homotopic.refl`, `TauCeti.DGAlgHom.Homotopic.symm`,
-  `TauCeti.DGAlgHom.Homotopic.comp_left` and `TauCeti.DGAlgHom.Homotopic.comp_right`: homotopy is
-  reflexive and symmetric, and compatible with composition on either side.
-* `TauCeti.DGAlgHom.Homotopic.cohomologyMap_eq`: in characteristic zero homotopic morphisms induce
-  the same map on cohomology.
-* `TauCeti.PolynomialInterval.homotopic_eval`: any two evaluations `ε_a, ε_b : Λ(t, dt) → K` are
-  homotopic.
+* {forward}`TauCeti.PolynomialInterval.map_tensorIntegral_add_tensorIntegral_dgTensorDifferential`:
+  the homotopy formula
+  $`d \int_a^b + \int_a^b d = (\operatorname{id} \otimes \varepsilon_b) - (\operatorname{id} \otimes \varepsilon_a)`.
+* {forward}`TauCeti.PolynomialInterval.cohomologyMap_tensorEval_comp`: in characteristic zero the
+  evaluations of a morphism $`M \to A \otimes \Lambda(t, dt)` at any two points agree on cohomology.
+* {forward}`TauCeti.DGAlgHom.Homotopic.refl`, {forward}`TauCeti.DGAlgHom.Homotopic.symm`,
+  {forward}`TauCeti.DGAlgHom.Homotopic.comp_left` and
+  {forward}`TauCeti.DGAlgHom.Homotopic.comp_right`: homotopy is reflexive and symmetric, and
+  compatible with composition on either side.
+* {forward}`TauCeti.DGAlgHom.Homotopic.cohomologyMap_eq`: in characteristic zero homotopic morphisms
+  induce the same map on cohomology.
+* {forward}`TauCeti.PolynomialInterval.homotopic_eval`: any two evaluations
+  $`\varepsilon_a, \varepsilon_b : \Lambda(t, dt) \to K` are homotopic.
 
 ## References
 
-* J. W. Morgan, *The algebraic topology of smooth algebraic varieties*, Publ. Math. IHÉS 48
+* J. W. Morgan, _The algebraic topology of smooth algebraic varieties_, Publ. Math. IHÉS 48
   (1978), §5, before Proposition 5.5, and Proposition 5.5.
-* K. Hess, *Rational homotopy theory: a brief introduction*, Proposition 1.14.
-* D. Sullivan, *Infinitesimal computations in topology*, Publ. Math. IHÉS 47 (1977), §3.
+* K. Hess, _Rational homotopy theory: a brief introduction_, Proposition 1.14.
+* D. Sullivan, _Infinitesimal computations in topology_, Publ. Math. IHÉS 47 (1977), §3.
 -/
 
 public section
@@ -78,10 +87,11 @@ variable {K : Type*} [Field K] {A : Type*} [Ring A] [Algebra K A] {𝒜 : ℤ �
 
 namespace PolynomialInterval
 
-/-- The evaluation `id_A ⊗ ε_a : A ⊗ Λ(t, dt) → A` at a point `a : K`, followed by the
-identification `A ⊗ K = A`: the morphism of differential graded algebras sending `x ⊗ y` to
-`y (a) x`. The composites of a homotopy `H : M → A ⊗ Λ(t, dt)` with `tensorEval hA 0` and
-`tensorEval hA 1` are its two ends. -/
+/-- The evaluation $`id_A \otimes \varepsilon_a : A \otimes \Lambda(t, dt) \to A` at a point
+$`a : K`, followed by the identification $`A \otimes K = A`: the morphism of differential graded
+algebras sending $`x \otimes y` to $`y(a)\, x`. The composites of a homotopy
+$`H : M \to A \otimes \Lambda(t, dt)` with {lean}`tensorEval hA 0` and {lean}`tensorEval hA 1` are
+its two ends. -/
 noncomputable def tensorEval (hA : IsDGAlgebra 𝒜 dA) (a : K) :
     DGAlgHom (isDGAlgebra_gradedTensorGrading hA (isDGAlgebra K)) hA :=
   dgTensorLift (DGAlgHom.id hA) (hA.unitHom.comp (eval a)) fun i j x y ↦ by
@@ -90,24 +100,25 @@ noncomputable def tensorEval (hA : IsDGAlgebra 𝒜 dA) (a : K) :
       simp [Algebra.commutes]
     · simp [fst_eq_zero_of_mem_trivSqZeroExtGrading y.property hj]
 
-/-- The evaluation `id_A ⊗ ε_a` sends `x ⊗ y` to `y (a) x`. -/
+/-- The evaluation $`id_A \otimes \varepsilon_a` sends $`x \otimes y` to $`y(a)\, x`. -/
 @[simp]
 theorem tensorEval_tmul (hA : IsDGAlgebra 𝒜 dA) (a : K) (x : A) (y : PolynomialInterval K) :
     tensorEval hA a (x ᵍ⊗ₜ[K] y) = eval a y • x := by
   simp [tensorEval, Algebra.smul_def, Algebra.commutes]
 
-/-- The evaluation of the constant family `x ⊗ 1` is `x`. -/
+/-- The evaluation of the constant family $`x \otimes 1` is $`x`. -/
 @[simp]
 theorem tensorEval_comp_dgTensorIncludeLeft (hA : IsDGAlgebra 𝒜 dA) (a : K) :
     (tensorEval hA a).comp (dgTensorIncludeLeft hA (isDGAlgebra K)) = DGAlgHom.id hA :=
   DGAlgHom.ext fun _ ↦ by simp
 
-/-- Every evaluation `id_A ⊗ ε_a : A ⊗ Λ(t, dt) → A` is surjective: it sends `x ⊗ 1` to `x`. -/
+/-- Every evaluation $`id_A \otimes \varepsilon_a : A \otimes \Lambda(t, dt) \to A` is surjective:
+it sends $`x \otimes 1` to $`x`. -/
 theorem tensorEval_surjective (hA : IsDGAlgebra 𝒜 dA) (a : K) :
     Function.Surjective (tensorEval hA a) :=
   fun x ↦ ⟨dgTensorIncludeLeft hA (isDGAlgebra K) x, by simp⟩
 
-/-- Simultaneous evaluation from `A ⊗ Λ(t, dt)` to `A × A` at two points. -/
+/-- Simultaneous evaluation from $`A \otimes \Lambda(t, dt)` to $`A \times A` at two points. -/
 noncomputable def tensorEvalPair (hA : IsDGAlgebra 𝒜 dA) (a b : K) :
     DGAlgHom (isDGAlgebra_gradedTensorGrading hA (isDGAlgebra K)) (hA.prod hA) :=
   (tensorEval hA a).prod (tensorEval hA b)
@@ -152,14 +163,14 @@ theorem tensorEvalPair_surjective (hA : IsDGAlgebra 𝒜 dA) {a b : K} (hab : a 
       TrivSqZeroExt.fst_inl, Lagrange.eval_basisDivisor_right,
       Lagrange.eval_basisDivisor_left_of_ne hab.symm, one_smul, zero_smul, zero_add]
 
-/-- The evaluation of `1 ⊗ y` is the scalar `y (a)`. -/
+/-- The evaluation of $`1 \otimes y` is the scalar $`y(a)`. -/
 @[simp]
 theorem tensorEval_comp_dgTensorIncludeRight (hA : IsDGAlgebra 𝒜 dA) (a : K) :
     (tensorEval hA a).comp (dgTensorIncludeRight hA (isDGAlgebra K)) = hA.unitHom.comp (eval a) :=
   DGAlgHom.ext fun _ ↦ by simp [Algebra.smul_def]
 
-/-- Evaluating at `a` after applying `ψ ⊗ s*` is applying `ψ` after evaluating at `s (a)`, where
-`s*` is the pullback of forms along the polynomial map `s`. -/
+/-- Evaluating at {lean}`a` after applying $`\psi \otimes s^*` is applying {lean}`ψ` after
+evaluating at $`s(a)`, where $`s^*` is the pullback of forms along the polynomial map {lean}`s`. -/
 @[simp]
 theorem tensorEval_comp_dgTensorMap {B : Type*} [Ring B] [Algebra K B] {ℬ : ℤ → Submodule K B}
     [GradedAlgebra ℬ] {dB : B →ₗ[K] B} {hA : IsDGAlgebra 𝒜 dA} {hB : IsDGAlgebra ℬ dB}
@@ -168,7 +179,8 @@ theorem tensorEval_comp_dgTensorMap {B : Type*} [Ring B] [Algebra K B] {ℬ : �
   dgTensorAlgHom_ext (hA := hA) (hB := isDGAlgebra K) (DGAlgHom.ext fun _ ↦ by simp)
     (DGAlgHom.ext fun _ ↦ by simp [Algebra.smul_def, AlgHomClass.commutes])
 
-/-- Evaluating at `a` after applying `ψ ⊗ id` is applying `ψ` after evaluating at `a`. -/
+/-- Evaluating at {lean}`a` after applying $`\psi \otimes id` is applying {lean}`ψ` after evaluating
+at {lean}`a`. -/
 @[simp]
 theorem tensorEval_comp_dgTensorMap_id {B : Type*} [Ring B] [Algebra K B]
     {ℬ : ℤ → Submodule K B} [GradedAlgebra ℬ] {dB : B →ₗ[K] B} {hA : IsDGAlgebra 𝒜 dA}
@@ -178,26 +190,27 @@ theorem tensorEval_comp_dgTensorMap_id {B : Type*} [Ring B] [Algebra K B]
   simpa using tensorEval_comp_dgTensorMap ψ X a
 
 variable (𝒜) in
-/-- Integration along the fibre `∫ₐᵇ : A ⊗ Λ(t, dt) → A` from `a` to `b`: it sends `x ⊗ y` to
-`(-1) ^ |x| (∫ₐᵇ y) x` for homogeneous `x`, so that `x ⊗ p` integrates to `0` and `x ⊗ q dt` to
-`(-1) ^ |x| (∫ₐᵇ q(t) dt) x`. The sign is the Koszul sign of moving the integral, of degree `-1`,
-past `x`. -/
+/-- Integration along the fibre $`\int_a^b : A \otimes \Lambda(t, dt) \to A` from {lean}`a` to
+{lean}`b`: it sends $`x \otimes y` to $`(-1)^{|x|} \left(\int_a^b y\right) x` for homogeneous $`x`,
+so that $`x \otimes p` integrates to $`0` and $`x \otimes q dt` to
+$`(-1)^{|x|} \left(\int_a^b q(t)\, dt\right) x`. The sign is the Koszul sign of moving the integral,
+of degree $`-1`, past $`x`. -/
 noncomputable def tensorIntegral (a b : K) :
     (𝒜 ᵍ⊗[K] trivSqZeroExtGrading K K[X] K[X]) →ₗ[K] A :=
   TensorProduct.lift (LinearMap.smulRightₗ (integral a b) ∘ₗ
       (InternalGrading.ofDecomposition 𝒜).koszulTwist 1) ∘ₗ
     (GradedTensorProduct.of K 𝒜 (trivSqZeroExtGrading K K[X] K[X])).symm.toLinearMap
 
-/-- Integration along the fibre sends `x ⊗ y` to `(∫ₐᵇ y) σ x`, where `σ x = (-1) ^ |x| x` is the
-Koszul twist. -/
+/-- Integration along the fibre sends $`x \otimes y` to $`\left(\int_a^b y\right) \sigma x`, where
+$`\sigma x = (-1)^{|x|} x` is the Koszul twist. -/
 @[simp]
 theorem tensorIntegral_tmul (a b : K) (x : A) (y : PolynomialInterval K) :
     tensorIntegral 𝒜 a b (x ᵍ⊗ₜ[K] y) =
       integral a b y • (InternalGrading.ofDecomposition 𝒜).koszulTwist 1 x := by
   simp [tensorIntegral, GradedTensorProduct.tmul]
 
-/-- Integration along the fibre of `x ⊗ y`, for `x` homogeneous of degree `p`, is
-`(-1) ^ p (∫ₐᵇ y) x`. -/
+/-- Integration along the fibre of $`x \otimes y`, for {lean}`x` homogeneous of degree {lean}`p`, is
+$`(-1)^p \left(\int_a^b y\right) x`. -/
 theorem tensorIntegral_tmul_of_mem (a b : K) {p : ℤ} {x : A} (hx : x ∈ 𝒜 p)
     (y : PolynomialInterval K) :
     tensorIntegral 𝒜 a b (x ᵍ⊗ₜ[K] y) = p.negOnePow • integral a b y • x := by
@@ -217,8 +230,9 @@ theorem tensorIntegral_mem (a b : K) {n : ℤ}
       rwa [show n - 1 = p by omega]))
   · simp [snd_eq_zero_of_mem_trivSqZeroExtGrading hy hp, integral_apply]
 
-/-- **The homotopy formula** for integration along the fibre: in characteristic zero,
-`d ∫ₐᵇ z + ∫ₐᵇ d z = (id ⊗ ε_b) z - (id ⊗ ε_a) z` for every `z ∈ A ⊗ Λ(t, dt)`. -/
+/-- *The homotopy formula* for integration along the fibre: in characteristic zero,
+$`d \int_a^b z + \int_a^b d z = (\operatorname{id} \otimes \varepsilon_b) z - (\operatorname{id} \otimes \varepsilon_a) z`
+for every $`z \in A \otimes \Lambda(t, dt)`. -/
 theorem map_tensorIntegral_add_tensorIntegral_dgTensorDifferential [CharZero K]
     (hA : IsDGAlgebra 𝒜 dA) (a b : K) (z : 𝒜 ᵍ⊗[K] trivSqZeroExtGrading K K[X] K[X]) :
     dA (tensorIntegral 𝒜 a b z) + tensorIntegral 𝒜 a b
@@ -235,8 +249,8 @@ theorem map_tensorIntegral_add_tensorIntegral_dgTensorDifferential [CharZero K]
 variable {M : Type*} [Ring M] [Algebra K M] {ℳ : ℤ → Submodule K M} [GradedAlgebra ℳ]
   {dM : M →ₗ[K] M} {hM : IsDGAlgebra ℳ dM}
 
-/-- In characteristic zero the evaluations at any two points `a` and `b` of a morphism
-`H : M → A ⊗ Λ(t, dt)` induce the same map on cohomology. -/
+/-- In characteristic zero the evaluations at any two points {lean}`a` and {lean}`b` of a morphism
+$`H : M \to A \otimes \Lambda(t, dt)` induce the same map on cohomology. -/
 theorem cohomologyMap_tensorEval_comp [CharZero K] {hA : IsDGAlgebra 𝒜 dA}
     (H : DGAlgHom hM (isDGAlgebra_gradedTensorGrading hA (isDGAlgebra K))) (a b : K) :
     ((tensorEval hA a).comp H).cohomologyMap = ((tensorEval hA b).comp H).cohomologyMap := by
@@ -255,15 +269,16 @@ open PolynomialInterval
 variable {M : Type*} [Ring M] [Algebra K M] {ℳ : ℤ → Submodule K M} [GradedAlgebra ℳ]
   {dM : M →ₗ[K] M} {hM : IsDGAlgebra ℳ dM} {hA : IsDGAlgebra 𝒜 dA}
 
-/-- Two morphisms `f₀ f₁ : M → A` of differential graded algebras are **homotopic** when they are
-the two ends of a polynomial homotopy: a morphism `H : M → A ⊗ Λ(t, dt)` whose evaluations at
-`t = 0` and `t = 1` are `f₀` and `f₁`. -/
+/-- Two morphisms $`f_0 f_1 : M \to A` of differential graded algebras are *homotopic* when they are
+the two ends of a polynomial homotopy: a morphism $`H : M \to A \otimes \Lambda(t, dt)` whose
+evaluations at $`t = 0` and $`t = 1` are {lean}`f₀` and {lean}`f₁`. -/
 def Homotopic (f₀ f₁ : DGAlgHom hM hA) : Prop :=
   ∃ H : DGAlgHom hM (isDGAlgebra_gradedTensorGrading hA (isDGAlgebra K)),
     (tensorEval hA 0).comp H = f₀ ∧ (tensorEval hA 1).comp H = f₁
 
-/-- Two morphisms `f₀ f₁ : M → A` are homotopic if and only if there is a morphism
-`H : M → A ⊗ Λ(t, dt)` whose evaluations at `t = 0` and `t = 1` are `f₀` and `f₁`. -/
+/-- Two morphisms $`f_0 f_1 : M \to A` are homotopic if and only if there is a morphism
+$`H : M \to A \otimes \Lambda(t, dt)` whose evaluations at $`t = 0` and $`t = 1` are {lean}`f₀` and
+{lean}`f₁`. -/
 theorem homotopic_iff {f₀ f₁ : DGAlgHom hM hA} :
     f₀.Homotopic f₁ ↔ ∃ H : DGAlgHom hM (isDGAlgebra_gradedTensorGrading hA (isDGAlgebra K)),
       (tensorEval hA 0).comp H = f₀ ∧ (tensorEval hA 1).comp H = f₁ :=
@@ -271,22 +286,23 @@ theorem homotopic_iff {f₀ f₁ : DGAlgHom hM hA} :
 
 namespace Homotopic
 
-/-- Every morphism is homotopic to itself, through the constant homotopy `m ↦ f m ⊗ 1`. -/
+/-- Every morphism is homotopic to itself, through the constant homotopy $`m \mapsto f m \otimes 1`.
+-/
 @[refl]
 theorem refl (f : DGAlgHom hM hA) : f.Homotopic f :=
   ⟨(dgTensorIncludeLeft hA (isDGAlgebra K)).comp f, by simp [← comp_assoc],
     by simp [← comp_assoc]⟩
 
-/-- Homotopy is symmetric: reversing a homotopy along the reflection `t ↦ 1 - t` of the interval
-exchanges its two ends. -/
+/-- Homotopy is symmetric: reversing a homotopy along the reflection $`t \mapsto 1 - t` of the
+interval exchanges its two ends. -/
 @[symm]
 theorem symm {f₀ f₁ : DGAlgHom hM hA} (h : f₀.Homotopic f₁) : f₁.Homotopic f₀ := by
   obtain ⟨H, h₀, h₁⟩ := h
   refine ⟨(dgTensorMap (DGAlgHom.id hA) (pullback (1 - X))).comp H, ?_, ?_⟩ <;>
     simp [← comp_assoc, h₀, h₁]
 
-/-- Homotopy is compatible with composition on the left: if `f₀` and `f₁` are homotopic, so are
-`ψ ∘ f₀` and `ψ ∘ f₁`. -/
+/-- Homotopy is compatible with composition on the left: if {lean}`f₀` and {lean}`f₁` are homotopic,
+so are $`\psi \circ f_0` and $`\psi \circ f_1`. -/
 theorem comp_left {B : Type*} [Ring B] [Algebra K B] {ℬ : ℤ → Submodule K B} [GradedAlgebra ℬ]
     {dB : B →ₗ[K] B} {hB : IsDGAlgebra ℬ dB} {f₀ f₁ : DGAlgHom hM hA} (h : f₀.Homotopic f₁)
     (ψ : DGAlgHom hA hB) : (ψ.comp f₀).Homotopic (ψ.comp f₁) := by
@@ -295,8 +311,8 @@ theorem comp_left {B : Type*} [Ring B] [Algebra K B] {ℬ : ℤ → Submodule K 
     by rw [← comp_assoc, tensorEval_comp_dgTensorMap_id, comp_assoc, h₀],
     by rw [← comp_assoc, tensorEval_comp_dgTensorMap_id, comp_assoc, h₁]⟩
 
-/-- Homotopy is compatible with composition on the right: if `f₀` and `f₁` are homotopic, so are
-`f₀ ∘ φ` and `f₁ ∘ φ`. -/
+/-- Homotopy is compatible with composition on the right: if {lean}`f₀` and {lean}`f₁` are
+homotopic, so are $`f_0 \circ \varphi` and $`f_1 \circ \varphi`. -/
 theorem comp_right {N : Type*} [Ring N] [Algebra K N] {𝒩 : ℤ → Submodule K N} [GradedAlgebra 𝒩]
     {dN : N →ₗ[K] N} {hN : IsDGAlgebra 𝒩 dN} {f₀ f₁ : DGAlgHom hM hA} (h : f₀.Homotopic f₁)
     (φ : DGAlgHom hN hM) : (f₀.comp φ).Homotopic (f₁.comp φ) := by
@@ -315,9 +331,10 @@ end DGAlgHom
 
 namespace PolynomialInterval
 
-/-- Any two evaluations `ε_a, ε_b : Λ(t, dt) → K` of the polynomial interval are homotopic. In
-positive characteristic `p` they can differ on cohomology: `ε_0` and `ε_1` send the cycle `t ^ p`
-to `0` and `1`, so `TauCeti.DGAlgHom.Homotopic.cohomologyMap_eq` needs characteristic zero. -/
+/-- Any two evaluations $`\varepsilon_a, \varepsilon_b : \Lambda(t, dt) \to K` of the polynomial
+interval are homotopic. In positive characteristic $`p` they can differ on cohomology:
+$`\varepsilon_0` and $`\varepsilon_1` send the cycle $`t^p` to $`0` and $`1`, so
+{name}`TauCeti.DGAlgHom.Homotopic.cohomologyMap_eq` needs characteristic zero. -/
 theorem homotopic_eval (a b : K) : (eval a).Homotopic (eval b) := by
   refine ⟨(dgTensorIncludeRight (isDGAlgebra_trivialGrading K) (isDGAlgebra K)).comp
     (pullback (C a + C (b - a) * X)), ?_, ?_⟩ <;>

@@ -7,25 +7,29 @@ module
 
 public import TauCeti.AlgebraicTopology.SimplicialComplex.ElementaryCollapse
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Simplex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simplicial collapse
 
 This file passes from the local elementary-collapse move to finite simplicial collapses.  A
-complex `K` collapses to `L` when there is a finite, possibly empty, sequence of elementary
-collapses from `K` to `L`; it is collapsible when the endpoint can be a one-vertex complex.
+complex $`K` collapses to $`L` when there is a finite, possibly empty, sequence of elementary
+collapses from $`K` to $`L`; it is collapsible when the endpoint can be a one-vertex complex.
 These are the collapse notions used in the statement of Zeeman's conjecture.
 
-As in `ElementaryCollapse`, the definitions use `PreAbstractSimplicialComplex`: collapsing a
-free vertex changes the set of vertices actually used by a complex.  The definitions follow
-Rourke--Sanderson, *Introduction to Piecewise-Linear Topology*, Chapter 3.
+As in {module}`TauCeti.AlgebraicTopology.SimplicialComplex.ElementaryCollapse`, the definitions use
+{name}`PreAbstractSimplicialComplex`: collapsing a free vertex changes the set of vertices actually
+used by a complex. The definitions follow Rourke--Sanderson, _Introduction to Piecewise-Linear
+Topology_, Chapter 3.
 
 ## Main definitions
 
-* `PreAbstractSimplicialComplex.point`: the complex whose only face is a given vertex.
-* `PreAbstractSimplicialComplex.CollapsesTo`: the reflexive transitive closure of elementary
-  collapse.
-* `PreAbstractSimplicialComplex.Collapsible`: collapse to a one-vertex complex.
+* {forward}`PreAbstractSimplicialComplex.point`: the complex whose only face is a given vertex.
+* {forward}`PreAbstractSimplicialComplex.CollapsesTo`: the reflexive transitive closure of
+  elementary collapse.
+* {forward}`PreAbstractSimplicialComplex.Collapsible`: collapse to a one-vertex complex.
 -/
 
 public section
@@ -34,7 +38,7 @@ namespace PreAbstractSimplicialComplex
 
 variable {ι : Type*}
 
-/-- The one-vertex complex at `v`.  Its unique face is `{v}`. -/
+/-- The one-vertex complex at {lean}`v`.  Its unique face is {lean}`({v} : Finset ι)`. -/
 def point (v : ι) : _root_.PreAbstractSimplicialComplex ι where
   faces := {{v}}
   isRelLowerSet_faces := by
@@ -49,16 +53,17 @@ def point (v : ι) : _root_.PreAbstractSimplicialComplex ι where
 @[simp]
 theorem mem_point {v : ι} {σ : Finset ι} : σ ∈ point v ↔ σ = {v} := Iff.rfl
 
-/-- A singleton is a face of `point v` exactly when it is the singleton at `v`. -/
+/-- A singleton is a face of {lean}`point v` exactly when it is the singleton at {lean}`v`. -/
 theorem singleton_mem_point {v w : ι} : {w} ∈ point v ↔ w = v := by
   rw [mem_point, Finset.singleton_inj]
 
-/-- The one-vertex complex at `v` is a subcomplex of `K` exactly when `{v}` is a face of `K`. -/
+/-- The one-vertex complex at {lean}`v` is a subcomplex of {lean}`K` exactly when
+{lean}`({v} : Finset ι)` is a face of {lean}`K`. -/
 theorem point_le_iff {v : ι} {K : _root_.PreAbstractSimplicialComplex ι} :
     point v ≤ K ↔ ({v} : Finset ι) ∈ K :=
   Set.singleton_subset_iff
 
-/-- The one-vertex complex at `v` is nonempty. -/
+/-- The one-vertex complex at {lean}`v` is nonempty. -/
 theorem point_ne_bot (v : ι) : point v ≠ ⊥ := by
   intro h
   have : ({v} : Finset ι) ∈ (⊥ : _root_.PreAbstractSimplicialComplex ι) :=
@@ -86,8 +91,8 @@ theorem simplex_singleton (v : ι) : simplex {v} = point v := by
   · rintro rfl
     exact ⟨Finset.singleton_nonempty v, Or.inr rfl⟩
 
-/-- `K` collapses to `L` when a finite, possibly empty, sequence of elementary collapses takes
-`K` to `L`. -/
+/-- {lean}`K` collapses to {lean}`L` when a finite, possibly empty, sequence of elementary collapses
+takes {lean}`K` to {lean}`L`. -/
 def CollapsesTo (K L : _root_.PreAbstractSimplicialComplex ι) : Prop :=
   Relation.ReflTransGen ElementaryCollapsesTo K L
 
@@ -134,7 +139,8 @@ theorem le (h : CollapsesTo K L) : L ≤ K := by
   | refl => exact le_rfl
   | tail _ hLP ih => exact hLP.le.trans ih
 
-/-- If `K` collapses to a complex `L` that contains `K`, then `K` and `L` are equal. -/
+/-- If {lean}`K` collapses to a complex {lean}`L` that contains {lean}`K`, then {lean}`K` and
+{lean}`L` are equal. -/
 theorem eq_of_le (h : CollapsesTo K L) (hKL : K ≤ L) : K = L :=
   le_antisymm hKL h.le
 
@@ -199,12 +205,12 @@ variable {K L : _root_.PreAbstractSimplicialComplex ι}
 theorem point (v : ι) : Collapsible (point v) :=
   ⟨v, CollapsesTo.refl _⟩
 
-/-- If `K` collapses to a collapsible complex, then `K` is collapsible. -/
+/-- If {lean}`K` collapses to a collapsible complex, then {lean}`K` is collapsible. -/
 theorem of_collapsesTo (hKL : CollapsesTo K L) (hL : Collapsible L) : Collapsible K := by
   obtain ⟨v, hLv⟩ := hL
   exact ⟨v, hKL.trans hLv⟩
 
-/-- If `K` elementarily collapses to a collapsible complex, then `K` is collapsible. -/
+/-- If {lean}`K` elementarily collapses to a collapsible complex, then {lean}`K` is collapsible. -/
 theorem of_elementaryCollapsesTo (hKL : ElementaryCollapsesTo K L) (hL : Collapsible L) :
     Collapsible K :=
   of_collapsesTo (CollapsesTo.single hKL) hL

@@ -8,67 +8,79 @@ module
 public import Mathlib.AlgebraicTopology.SimplicialSet.Homotopy
 public import Mathlib.AlgebraicTopology.SimplicialSet.SSetPair
 public import TauCeti.AlgebraicTopology.SimplicialSet.InternalHom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homotopies of simplicial sets and of pairs of simplicial sets
 
-This file supplements `Mathlib/AlgebraicTopology/SimplicialSet/Homotopy.lean` with API for
-simplicial homotopies `SSet.Homotopy`, and defines homotopies of morphisms of pairs.
+This file supplements {module}`Mathlib.AlgebraicTopology.SimplicialSet.Homotopy` with API for
+simplicial homotopies {name}`SSet.Homotopy`, and defines homotopies of morphisms of pairs.
 
 ## The cylinder
 
-* `SSet.whiskerLeft_stdSimplex_δ_one`, `SSet.whiskerLeft_stdSimplex_δ_zero`: the two faces
-  `X ⊗ Δ[0] ⟶ X ⊗ Δ[1]` are the ends `ι₀` and `ι₁` of the cylinder, after the projection to `X`;
-  `SSet.fstStdSimplexZeroIso_inv_whiskerLeft_stdSimplex_δ_one` and `_zero` state the same after
-  the inverse isomorphism `X ≅ X ⊗ Δ[0]`.
-* `SSet.whiskerLeft_horn_one_ι`: the inclusion
-  `X ⊗ Λ[1, k] ⟶ X ⊗ Δ[1]` factors through the constant interval coordinate at `k`.
-* `SSet.lift_const_zero_eq_comp_ι₀`, `SSet.lift_const_one_eq_comp_ι₁`: a map into the cylinder
-  which is constant on the interval factors through an end.
-* `SSet.range_ι₀_inf_range_ι₁`: the two ends of the cylinder are disjoint.
-* `SSet.verticalEdge`: the edge `{v} × Δ[1]` of the cylinder over a vertex `v`, along which a
-  homotopy moves the image of `v`; its endpoints are `(v, 0)` and `(v, 1)`
-  (`SSet.δ_one_verticalEdge` and `SSet.δ_zero_verticalEdge`).
+* {forward}`SSet.whiskerLeft_stdSimplex_δ_one`, {forward}`SSet.whiskerLeft_stdSimplex_δ_zero`: the
+  two faces $`X \otimes \Delta[0] \longrightarrow X \otimes \Delta[1]` are the ends $`\iota_0` and
+  $`\iota_1` of the cylinder, after the projection to $`X`;
+  {forward}`SSet.fstStdSimplexZeroIso_inv_whiskerLeft_stdSimplex_δ_one` and
+  {forward}`SSet.fstStdSimplexZeroIso_inv_whiskerLeft_stdSimplex_δ_zero` state the same after the
+  inverse isomorphism $`X \cong X \otimes \Delta[0]`.
+* {forward}`SSet.whiskerLeft_horn_one_ι`: the inclusion
+  $`X \otimes \Lambda[1, k] \longrightarrow X \otimes \Delta[1]` factors through the constant
+  interval coordinate at $`k`.
+* {forward}`SSet.lift_const_zero_eq_comp_ι₀`, {forward}`SSet.lift_const_one_eq_comp_ι₁`: a map into
+  the cylinder which is constant on the interval factors through an end.
+* {forward}`SSet.range_ι₀_inf_range_ι₁`: the two ends of the cylinder are disjoint.
+* {forward}`SSet.verticalEdge`: the edge $`\{v\} \times \Delta[1]` of the cylinder over a vertex
+  $`v`, along which a homotopy moves the image of $`v`; its endpoints are $`(v, 0)` and $`(v, 1)`
+  ({forward}`SSet.δ_one_verticalEdge` and {forward}`SSet.δ_zero_verticalEdge`).
 
 ## Constructions on homotopies
 
-* `SSet.Homotopy.mk'`: the homotopy given by a morphism on the cylinder with prescribed ends.
-* `SSet.Homotopy.precomp`, `SSet.Homotopy.postcomp`: composition of a homotopy with a map.
-* `SSet.Homotopy.curry`, `SSet.Homotopy.uncurry`: homotopies correspond under the tensor-hom
-  adjunction.
-* `SSet.Homotopy.op`: opposite reverses a simplicial homotopy.
-  `SSet.lift_const_id_comp_opIso_inv` describes its restriction to a vertical edge.
-* `SSet.stdSimplex.contractionLast`: the dual standard-simplex contraction, from the identity
-  to the constant map at the last vertex, fixing that vertex. For `Δ[1]` it is maximum.
-* `SSet.Homotopy.ulift`, `SSet.Homotopy.ofUlift`, `SSet.Homotopy.uliftEquiv`: homotopies
-  transport bijectively along `SSet.uliftFunctor`.
-* `SSet.ihomEdgeEquiv`: the vertices of the simplicial set `Fun(X, Z) = (ihom X).obj Z` are the
-  maps `X ⟶ Z` (`SSet.ihomObj₀Equiv`, from
-  `TauCeti/AlgebraicTopology/SimplicialSet/InternalHom/Basic.lean`), and its edges between two such
-  vertices are the homotopies between them.
+* {forward}`SSet.Homotopy.mk'`: the homotopy given by a morphism on the cylinder with prescribed
+  ends.
+* {forward}`SSet.Homotopy.precomp`, {forward}`SSet.Homotopy.postcomp`: composition of a homotopy
+  with a map.
+* {forward}`SSet.Homotopy.curry`, {forward}`SSet.Homotopy.uncurry`: homotopies correspond under the
+  tensor-hom adjunction.
+* {forward}`SSet.Homotopy.op`: opposite reverses a simplicial homotopy.
+  {forward}`SSet.lift_const_id_comp_opIso_inv` describes its restriction to a vertical edge.
+* {forward}`SSet.stdSimplex.contractionLast`: the dual standard-simplex contraction, from the
+  identity to the constant map at the last vertex, fixing that vertex. For $`\Delta[1]` it is
+  maximum.
+* {forward}`SSet.Homotopy.ulift`, {forward}`SSet.Homotopy.ofUlift`,
+  {forward}`SSet.Homotopy.uliftEquiv`: homotopies transport bijectively along
+  {name}`SSet.uliftFunctor`.
+* {forward}`SSet.ihomEdgeEquiv`: the vertices of the simplicial set $`\operatorname{Fun}(X, Z)`,
+  that is {forward_lean}`(CategoryTheory.ihom X).obj Z` are the maps $`X \longrightarrow Z`
+  ({name}`SSet.ihomObj₀Equiv`, from
+  {module}`TauCeti.AlgebraicTopology.SimplicialSet.InternalHom.Basic`), and its edges between two
+  such vertices are the homotopies between them.
 
 ## The combinatorial homotopy
 
-For the combinatorial homotopy `h` that `SSet.Homotopy.toSimplicialObjectHomotopy` extracts from a
-homotopy from `f` to `g`, the file records
+For the combinatorial homotopy $`h` that {name}`SSet.Homotopy.toSimplicialObjectHomotopy` extracts
+from a homotopy from $`f` to $`g`, the file records
 
-* a formula for its values (`SSet.Homotopy.toSimplicialObjectHomotopy_h_apply`);
+* a formula for its values ({forward}`SSet.Homotopy.toSimplicialObjectHomotopy_h_apply`);
 * its compatibility with a commuting square of homotopies
-  (`SSet.Homotopy.toSimplicialObjectHomotopy_h_comm`), which is what makes the chain homotopies of
-  the absolute case descend to relative chains;
-* where it starts: the initial vertex of `h i x` is the image under `f` of the initial vertex of
-  `x`, the first edge of `h (i + 1) x` is the image under `f` of the first edge of `x`, and the
-  first edge of `h 0 x` is the track `h 0 x₀` of the initial vertex `x₀` of `x`.  These are what a
-  construction transporting data along the initial vertices of simplices, such as twisted chains,
-  needs to lift the combinatorial homotopy.
+  ({forward}`SSet.Homotopy.toSimplicialObjectHomotopy_h_comm`), which is what makes the chain
+  homotopies of the absolute case descend to relative chains;
+* where it starts: the initial vertex of $`h(i, x)` is the image under $`f` of the initial vertex of
+  $`x`, the first edge of $`h(i + 1, x)` is the image under $`f` of the first edge of $`x`, and the
+  first edge of $`h(0, x)` is the track $`h 0 x_0` of the initial vertex $`x_0` of $`x`. These are
+  what a construction transporting data along the initial vertices of simplices, such as twisted
+  chains, needs to lift the combinatorial homotopy.
 
 ## Homotopies of pairs
 
-A homotopy between morphisms of a pair of simplicial sets, `SSetPair.Homotopy`, consists of a
-homotopy on the subcomplexes and a homotopy on the total complexes which agree on the
-subcomplexes.  This is the simplicial analogue of `TopPair.Homotopy` in
-`Mathlib/Topology/Category/TopPair.lean` (J. Scharmberg), with the same two homotopies and the
-same whiskered commuting square.
+A homotopy between morphisms of a pair of simplicial sets, {forward}`SSetPair.Homotopy`, consists of
+a homotopy on the subcomplexes and a homotopy on the total complexes which agree on the
+subcomplexes. This is the simplicial analogue of
+{name (scope := "Mathlib.Topology.Category.TopPair")}`TopPair.Homotopy` in
+{module -checked}`Mathlib.Topology.Category.TopPair` (J. Scharmberg), with the same two homotopies
+and the same whiskered commuting square.
 -/
 
 @[expose] public section
@@ -81,47 +93,51 @@ universe w w'
 
 namespace SSet
 
-/-- The face `X ⊗ Δ[0] ⟶ X ⊗ Δ[1]` omitting the vertex `1` is the end `X ⊗ {0}` of the cylinder,
-after the projection `X ⊗ Δ[0] ⟶ X`. -/
+/-- The face $`X \otimes \Delta[0] \longrightarrow X \otimes \Delta[1]` omitting the vertex $`1` is
+the end $`X \otimes \{0\}` of the cylinder, after the projection
+$`X \otimes \Delta[0] \longrightarrow X`. -/
 lemma whiskerLeft_stdSimplex_δ_one (X : SSet.{w}) :
     X ◁ stdSimplex.δ (1 : Fin 2) = fst X Δ[0] ≫ ι₀ := by
   ext : 1 <;> simp [ι₀, stdSimplex.δ_one_eq_const]
 
-/-- The face `X ⊗ Δ[0] ⟶ X ⊗ Δ[1]` omitting the vertex `0` is the end `X ⊗ {1}` of the cylinder,
-after the projection `X ⊗ Δ[0] ⟶ X`. -/
+/-- The face $`X \otimes \Delta[0] \longrightarrow X \otimes \Delta[1]` omitting the vertex $`0` is
+the end $`X \otimes \{1\}` of the cylinder, after the projection
+$`X \otimes \Delta[0] \longrightarrow X`. -/
 lemma whiskerLeft_stdSimplex_δ_zero (X : SSet.{w}) :
     X ◁ stdSimplex.δ (0 : Fin 2) = fst X Δ[0] ≫ ι₁ := by
   ext : 1 <;> simp [ι₁, stdSimplex.δ_zero_eq_const]
 
-/-- The end `X ⊗ {0}` of the cylinder is the face `X ⊗ Δ[0] ⟶ X ⊗ Δ[1]` omitting the vertex `1`,
-after the isomorphism `X ≅ X ⊗ Δ[0]`. -/
+/-- The end $`X \otimes \{0\}` of the cylinder is the face
+$`X \otimes \Delta[0] \longrightarrow X \otimes \Delta[1]` omitting the vertex $`1`, after the
+isomorphism $`X \cong X \otimes \Delta[0]`. -/
 @[reassoc]
 lemma fstStdSimplexZeroIso_inv_whiskerLeft_stdSimplex_δ_one (X : SSet.{w}) :
     (fstStdSimplexZeroIso X).inv ≫ X ◁ stdSimplex.δ (1 : Fin 2) = ι₀ := by
   rw [whiskerLeft_stdSimplex_δ_one, ← fstStdSimplexZeroIso_hom, Iso.inv_hom_id_assoc]
 
-/-- The end `X ⊗ {1}` of the cylinder is the face `X ⊗ Δ[0] ⟶ X ⊗ Δ[1]` omitting the vertex `0`,
-after the isomorphism `X ≅ X ⊗ Δ[0]`. -/
+/-- The end $`X \otimes \{1\}` of the cylinder is the face
+$`X \otimes \Delta[0] \longrightarrow X \otimes \Delta[1]` omitting the vertex $`0`, after the
+isomorphism $`X \cong X \otimes \Delta[0]`. -/
 @[reassoc]
 lemma fstStdSimplexZeroIso_inv_whiskerLeft_stdSimplex_δ_zero (X : SSet.{w}) :
     (fstStdSimplexZeroIso X).inv ≫ X ◁ stdSimplex.δ (0 : Fin 2) = ι₁ := by
   rw [whiskerLeft_stdSimplex_δ_zero, ← fstStdSimplexZeroIso_hom, Iso.inv_hom_id_assoc]
 
-/-- The product with the inclusion of the horn `Λ[1, k]` factors through the constant
-interval coordinate at `k`. -/
+/-- The product with the inclusion of the horn $`\Lambda[1, k]` factors through the constant
+interval coordinate at {lean}`k`. -/
 lemma whiskerLeft_horn_one_ι (X : SSet.{w}) (k : Fin 2) :
     X ◁ Λ[1, k].ι = fst X _ ≫ lift (𝟙 X) (const (stdSimplex.obj₀Equiv.symm k)) :=
   CartesianMonoidalCategory.hom_ext _ _ (by simp)
     (by simp [horn_one_ι_eq_const, comp_const])
 
-/-- A map into the cylinder `X ⊗ Δ[1]` whose second component is constant at the vertex `0`
-factors through the end `X ⊗ {0}`. -/
+/-- A map into the cylinder $`X \otimes \Delta[1]` whose second component is constant at the vertex
+$`0` factors through the end $`X \otimes \{0\}`. -/
 lemma lift_const_zero_eq_comp_ι₀ {Z X : SSet.{w}} (f : Z ⟶ X) :
     lift f (const (stdSimplex.obj₀Equiv.symm 0)) = f ≫ ι₀ :=
   CartesianMonoidalCategory.hom_ext _ _ (by simp) (by simp [comp_const])
 
-/-- A map into the cylinder `X ⊗ Δ[1]` whose second component is constant at the vertex `1`
-factors through the end `X ⊗ {1}`. -/
+/-- A map into the cylinder $`X \otimes \Delta[1]` whose second component is constant at the vertex
+$`1` factors through the end $`X \otimes \{1\}`. -/
 lemma lift_const_one_eq_comp_ι₁ {Z X : SSet.{w}} (f : Z ⟶ X) :
     lift f (const (stdSimplex.obj₀Equiv.symm 1)) = f ≫ ι₁ :=
   CartesianMonoidalCategory.hom_ext _ _ (by simp) (by simp [comp_const])
@@ -140,17 +156,17 @@ lemma objEquiv_ι₁_app_snd {X : SSet.{w}} {n : ℕ} (x : X _⦋n⦌) :
   ext i : 3
   exact ι₁_app_snd_apply x i
 
-/-- The path coordinate `(a, z, τ) ↦ (z, a)` of a product with a cylinder. -/
+/-- The path coordinate $`(a, z, \tau) \mapsto (z, a)` of a product with a cylinder. -/
 @[no_expose]
 noncomputable def cylinderPathCoordinate (A Z : SSet.{w}) : A ⊗ (Z ⊗ Δ[1]) ⟶ Z ⊗ A :=
   lift (snd _ _ ≫ fst _ _) (fst _ _)
 
-/-- The two time coordinates `(σ, z, τ) ↦ (σ, τ)` of an iterated cylinder. -/
+/-- The two time coordinates $`(\sigma, z, \tau) \mapsto (\sigma, \tau)` of an iterated cylinder. -/
 @[no_expose]
 noncomputable def cylinderTimeCoordinates (Z : SSet.{w}) : Δ[1] ⊗ (Z ⊗ Δ[1]) ⟶ Δ[1] ⊗ Δ[1] :=
   lift (fst _ _) (snd _ _ ≫ snd _ _)
 
-/-- The first component of the path coordinate retains the `Z` coordinate. -/
+/-- The first component of the path coordinate retains the {lean}`Z` coordinate. -/
 @[reassoc (attr := simp)]
 lemma cylinderPathCoordinate_fst (A Z : SSet.{w}) :
     cylinderPathCoordinate A Z ≫ fst _ _ = snd _ _ ≫ fst _ _ :=
@@ -216,8 +232,9 @@ lemma whiskerLeft_ι₁_cylinderTimeCoordinates (Z : SSet.{w}) :
     Δ[1] ◁ (ι₁ : Z ⟶ _) ≫ cylinderTimeCoordinates Z = fst _ _ ≫ ι₁ := by
   apply CartesianMonoidalCategory.hom_ext <;> simp [cylinderTimeCoordinates, comp_const]
 
-/-- For a section `g` of the projection `X ⊗ Δ[1] ⟶ X` of the cylinder, applying `g` to the second
-factor of `A ⊗ X` and then forgetting the interval coordinate is the braiding `A ⊗ X ⟶ X ⊗ A`. -/
+/-- For a section {lean}`g` of the projection $`X \otimes \Delta[1] \longrightarrow X` of the
+cylinder, applying {lean}`g` to the second factor of $`A \otimes X` and then forgetting the interval
+coordinate is the braiding $`A \otimes X \longrightarrow X \otimes A`. -/
 @[reassoc]
 lemma whiskerLeft_comp_cylinderPathCoordinate {A X : SSet.{w}} (g : X ⟶ X ⊗ Δ[1])
     (hg : g ≫ fst _ _ = 𝟙 X) :
@@ -225,21 +242,24 @@ lemma whiskerLeft_comp_cylinderPathCoordinate {A X : SSet.{w}} (g : X ⟶ X ⊗ 
   rw [cylinderPathCoordinate, comp_lift, whiskerLeft_snd_assoc, hg, Category.comp_id,
     whiskerLeft_fst, lift_snd_fst]
 
-/-- The associator identifies the cylinder `A ⊗ (X ⊗ Δ[1])` with `(A ⊗ X) ⊗ Δ[1]`, carrying the
-inclusion of `A ⊗ (X ⊗ {0})` to that of `(A ⊗ X) ⊗ {0}`. -/
+/-- The associator identifies the cylinder $`A \otimes (X \otimes \Delta[1])` with
+$`(A \otimes X) \otimes \Delta[1]`, carrying the inclusion of $`A \otimes (X \otimes \{0\})` to that
+of $`(A \otimes X) \otimes \{0\}`. -/
 @[reassoc (attr := simp)]
 lemma whiskerLeft_ι₀_associator_inv (A X : SSet.{w}) :
     A ◁ ι₀ ≫ (α_ A X Δ[1]).inv = ι₀ := by
   ext : 1 <;> [ext : 1; skip] <;> simp [ι₀]
 
-/-- The associator identifies the cylinder `A ⊗ (X ⊗ Δ[1])` with `(A ⊗ X) ⊗ Δ[1]`, carrying the
-inclusion of `A ⊗ (X ⊗ {1})` to that of `(A ⊗ X) ⊗ {1}`. -/
+/-- The associator identifies the cylinder $`A \otimes (X \otimes \Delta[1])` with
+$`(A \otimes X) \otimes \Delta[1]`, carrying the inclusion of $`A \otimes (X \otimes \{1\})` to that
+of $`(A \otimes X) \otimes \{1\}`. -/
 @[reassoc (attr := simp)]
 lemma whiskerLeft_ι₁_associator_inv (A X : SSet.{w}) :
     A ◁ ι₁ ≫ (α_ A X Δ[1]).inv = ι₁ := by
   ext : 1 <;> [ext : 1; skip] <;> simp [ι₁]
 
-/-- The two ends `X ⊗ {0}` and `X ⊗ {1}` of the cylinder `X ⊗ Δ[1]` are disjoint. -/
+/-- The two ends $`X \otimes \{0\}` and $`X \otimes \{1\}` of the cylinder $`X \otimes \Delta[1]`
+are disjoint. -/
 lemma range_ι₀_inf_range_ι₁ {X : SSet.{w}} :
     Subcomplex.range (ι₀ : X ⟶ X ⊗ Δ[1]) ⊓ Subcomplex.range ι₁ = ⊥ := by
   ext ⟨n⟩ z
@@ -249,20 +269,21 @@ lemma range_ι₀_inf_range_ι₁ {X : SSet.{w}} :
   rintro ⟨x, rfl⟩ ⟨y, h⟩
   simpa using congr(($h).2 0)
 
-/-- The edge `{v} × Δ[1]` of the cylinder `X ⊗ Δ[1]` over a vertex `v` of `X`, from `(v, 0)` to
-`(v, 1)`. -/
+/-- The edge $`\{v\} \times \Delta[1]` of the cylinder $`X \otimes \Delta[1]` over a vertex
+{lean}`v` of {lean}`X`, from $`(v, 0)` to $`(v, 1)`. -/
 @[no_expose]
 noncomputable def verticalEdge {X : SSet.{w}} (v : X _⦋0⦌) : (X ⊗ Δ[1] : SSet.{w}) _⦋1⦌ :=
   (X.σ 0 v, stdSimplex.edge 1 0 1 (by decide))
 
-/-- The component of `verticalEdge v` in `X` is the degenerate edge at `v`. -/
+/-- The component of {lean}`verticalEdge v` in {lean}`X` is the degenerate edge at {lean}`v`. -/
 lemma verticalEdge_fst {X : SSet.{w}} (v : X _⦋0⦌) : (verticalEdge v).1 = X.σ 0 v := (rfl)
 
-/-- The component of `verticalEdge v` in `Δ[1]` is the edge from `0` to `1`. -/
+/-- The component of {lean}`verticalEdge v` in $`\Delta[1]` is the edge from $`0` to $`1`. -/
 lemma verticalEdge_snd {X : SSet.{w}} (v : X _⦋0⦌) :
     (verticalEdge v).2 = stdSimplex.edge 1 0 1 (by decide) := (rfl)
 
-/-- The vertical edge over `v` is the inclusion of `{v} × Δ[1]` in the cylinder. -/
+/-- The vertical edge over {lean}`v` is the inclusion of $`\{v\} \times \Delta[1]` in the cylinder.
+-/
 lemma yonedaEquiv_lift_const_id {X : SSet.{w}} (v : X _⦋0⦌) :
     yonedaEquiv (lift (const v) (𝟙 Δ[1])) = verticalEdge v :=
   Prod.ext (σ_zero_eq_yonedaEquiv_const v).symm
@@ -276,12 +297,12 @@ lemma whiskerRight_app_verticalEdge {X Y : SSet.{w}} (f : X ⟶ Y) (v : X _⦋0�
   simp only [verticalEdge_fst, verticalEdge_snd]
   exact Prod.ext (NatTrans.naturality_apply f (SimplexCategory.σ (n := 0) 0).op v) rfl
 
-/-- The vertical edge over `v` starts at `(v, 0)`. -/
+/-- The vertical edge over {lean}`v` starts at $`(v, 0)`. -/
 lemma δ_one_verticalEdge {X : SSet.{w}} (v : X _⦋0⦌) :
     (X ⊗ Δ[1]).δ 1 (verticalEdge v) = ι₀.app _ v :=
   Prod.ext (δ_comp_σ_succ_apply 0 v) (stdSimplex.ext _ _ fun i ↦ by fin_cases i; rfl)
 
-/-- The vertical edge over `v` ends at `(v, 1)`. -/
+/-- The vertical edge over {lean}`v` ends at $`(v, 1)`. -/
 lemma δ_zero_verticalEdge {X : SSet.{w}} (v : X _⦋0⦌) :
     (X ⊗ Δ[1]).δ 0 (verticalEdge v) = ι₁.app _ v :=
   Prod.ext (δ_comp_σ_self_apply 0 v) (stdSimplex.ext _ _ fun i ↦ by fin_cases i; rfl)
@@ -317,8 +338,9 @@ namespace SSet.Homotopy
 
 variable {X Y X' Y' : SSet.{w}} {f g : X ⟶ Y} {f' g' : X' ⟶ Y'} {u : X ⟶ X'} {v : Y ⟶ Y'}
 
-/-- The simplicial homotopy from `f` to `g` given by a morphism `h : X ⊗ Δ[1] ⟶ Y` which is `f`
-on `X ⊗ {0}` and `g` on `X ⊗ {1}`. -/
+/-- The simplicial homotopy from {lean}`f` to {lean}`g` given by a morphism
+$`h : X \otimes \Delta[1] \longrightarrow Y` which is {lean}`f` on $`X \otimes \{0\}` and {lean}`g`
+on $`X \otimes \{1\}`. -/
 @[simps h]
 def mk' (h : X ⊗ Δ[1] ⟶ Y) (h₀ : ι₀ ≫ h = f) (h₁ : ι₁ ≫ h = g) : SSet.Homotopy f g where
   h := h
@@ -328,36 +350,38 @@ def mk' (h : X ⊗ Δ[1] ⟶ Y) (h₀ : ι₀ ≫ h = f) (h₁ : ι₁ ≫ h = g
     ext _ ⟨⟨_, hx⟩, _⟩
     simp at hx
 
-/-- Precomposing a homotopy from `f` to `g` with `e : W ⟶ X` gives a homotopy from `e ≫ f` to
-`e ≫ g`. This is the absolute case of `SSet.RelativeMorphism.Homotopy.precomp`. -/
+/-- Precomposing a homotopy from {lean}`f` to {lean}`g` with $`e : W \longrightarrow X` gives a
+homotopy from $`e \gg f` to $`e \gg g`. This is the absolute case of
+{name}`SSet.RelativeMorphism.Homotopy.precomp`. -/
 @[no_expose]
 noncomputable def precomp {W : SSet.{w}} (H : SSet.Homotopy f g) (e : W ⟶ X) :
     SSet.Homotopy (e ≫ f) (e ≫ g) :=
   RelativeMorphism.Homotopy.precomp H (RelativeMorphism.botEquiv.symm e)
     (Subcomplex.isInitialBot.hom_ext _ _)
 
-/-- The precomposite of a homotopy `H` with `e` is `e ▷ Δ[1] ≫ H.h`. -/
+/-- The precomposite of a homotopy {lean}`H` with {lean}`e` is {lean}`e ▷ Δ[1] ≫ H.h`. -/
 @[simp]
 lemma precomp_h {W : SSet.{w}} (H : SSet.Homotopy f g) (e : W ⟶ X) :
     (H.precomp e).h = e ▷ Δ[1] ≫ H.h :=
   (rfl)
 
-/-- Postcomposing a homotopy from `f` to `g` with `e : Y ⟶ Z` gives a homotopy from `f ≫ e` to
-`g ≫ e`. This is the absolute case of `SSet.RelativeMorphism.Homotopy.postcomp`. -/
+/-- Postcomposing a homotopy from {lean}`f` to {lean}`g` with $`e : Y \longrightarrow Z` gives a
+homotopy from $`f \gg e` to $`g \gg e`. This is the absolute case of
+{name}`SSet.RelativeMorphism.Homotopy.postcomp`. -/
 @[no_expose]
 noncomputable def postcomp {Z : SSet.{w}} (H : SSet.Homotopy f g) (e : Y ⟶ Z) :
     SSet.Homotopy (f ≫ e) (g ≫ e) :=
   RelativeMorphism.Homotopy.postcomp H (RelativeMorphism.botEquiv.symm e)
     (Subcomplex.isInitialBot.hom_ext _ _)
 
-/-- The postcomposite of a homotopy `H` with `e` is `H.h ≫ e`. -/
+/-- The postcomposite of a homotopy {lean}`H` with {lean}`e` is {lean}`H.h ≫ e`. -/
 @[simp]
 lemma postcomp_h {Z : SSet.{w}} (H : SSet.Homotopy f g) (e : Y ⟶ Z) :
     (H.postcomp e).h = H.h ≫ e :=
   (rfl)
 
-/-- A homotopy between maps `A ⊗ X ⟶ Y` curries to a homotopy between the adjoint maps
-`X ⟶ Fun(A, Y)`. -/
+/-- A homotopy between maps $`A \otimes X \longrightarrow Y` curries to a homotopy between the
+adjoint maps $`X \longrightarrow \operatorname{Fun}(A, Y)`. -/
 @[no_expose]
 noncomputable def curry {A : SSet.{w}} {f g : A ⊗ X ⟶ Y} (H : SSet.Homotopy f g) :
     SSet.Homotopy (MonoidalClosed.curry f) (MonoidalClosed.curry g) :=
@@ -371,8 +395,8 @@ lemma curry_h {A : SSet.{w}} {f g : A ⊗ X ⟶ Y} (H : SSet.Homotopy f g) :
     H.curry.h = MonoidalClosed.curry ((α_ A X Δ[1]).inv ≫ H.h) :=
   (rfl)
 
-/-- A homotopy between maps `X ⟶ Fun(A, Y)` uncurries to a homotopy between the adjoint maps
-`A ⊗ X ⟶ Y`. -/
+/-- A homotopy between maps $`X \longrightarrow \operatorname{Fun}(A, Y)` uncurries to a homotopy
+between the adjoint maps $`A \otimes X \longrightarrow Y`. -/
 @[no_expose]
 noncomputable def uncurry {A : SSet.{w}} {f g : X ⟶ (ihom A).obj Y} (H : SSet.Homotopy f g) :
     SSet.Homotopy (MonoidalClosed.uncurry f) (MonoidalClosed.uncurry g) :=
@@ -388,7 +412,7 @@ lemma uncurry_h {A : SSet.{w}} {f g : X ⟶ (ihom A).obj Y} (H : SSet.Homotopy f
     H.uncurry.h = (α_ A X Δ[1]).hom ≫ MonoidalClosed.uncurry H.h :=
   (rfl)
 
-/-- Lifting a simplicial homotopy along `SSet.uliftFunctor`. -/
+/-- Lifting a simplicial homotopy along {name}`SSet.uliftFunctor`. -/
 @[no_expose]
 noncomputable def ulift (H : SSet.Homotopy f g) :
     SSet.Homotopy (uliftFunctor.{w', w}.map f) (uliftFunctor.{w', w}.map g) :=
@@ -409,8 +433,8 @@ noncomputable def ulift (H : SSet.Homotopy f g) :
       ext m ⟨x⟩
       exact ULift.ext congr($(H.h₁).app m x))
 
-/-- On simplices, lifting a homotopy along `SSet.uliftFunctor` evaluates the original homotopy
-after unwrapping `ULift` and reindexing the `Δ[1]` coordinate. -/
+/-- On simplices, lifting a homotopy along {name}`SSet.uliftFunctor` evaluates the original homotopy
+after unwrapping {name}`ULift` and reindexing the $`\Delta[1]` coordinate. -/
 @[simp]
 lemma ulift_h_app_apply (H : SSet.Homotopy f g) (m : SimplexCategoryᵒᵖ)
     (p : (uliftFunctor.{w', w}.obj X).obj m ⊗ (Δ[1] : SSet.{max w w'}).obj m) :
@@ -418,7 +442,7 @@ lemma ulift_h_app_apply (H : SSet.Homotopy f g) (m : SimplexCategoryᵒᵖ)
       ULift.up (H.h.app m ⟨p.1.down, stdSimplex.objEquiv.{w}.symm (stdSimplex.objEquiv p.2)⟩) :=
   (rfl)
 
-/-- Lowering a simplicial homotopy along `SSet.uliftFunctor`. -/
+/-- Lowering a simplicial homotopy along {name}`SSet.uliftFunctor`. -/
 @[no_expose]
 noncomputable def ofUlift
     (H : SSet.Homotopy (uliftFunctor.{w', w}.map f) (uliftFunctor.{w', w}.map g)) :
@@ -439,8 +463,8 @@ noncomputable def ofUlift
       ext m x
       exact congrArg ULift.down congr($(H.h₁).app m (ULift.up x)))
 
-/-- On simplices, lowering a homotopy along `SSet.uliftFunctor` evaluates the lifted homotopy on
-the wrapped simplex and unwraps `ULift`. -/
+/-- On simplices, lowering a homotopy along {name}`SSet.uliftFunctor` evaluates the lifted homotopy
+on the wrapped simplex and unwraps {name}`ULift`. -/
 @[simp]
 lemma ofUlift_h_app_apply
     (H : SSet.Homotopy (uliftFunctor.{w', w}.map f) (uliftFunctor.{w', w}.map g))
@@ -469,7 +493,7 @@ lemma ulift_ofUlift
     (congrArg ULift.up (ofUlift_h_app_apply H m _)).trans (by simp; rfl)
 
 /-- Simplicial homotopies between maps correspond bijectively to simplicial homotopies between
-their universe lifts along `SSet.uliftFunctor`. -/
+their universe lifts along {name}`SSet.uliftFunctor`. -/
 @[no_expose]
 noncomputable def uliftEquiv :
     SSet.Homotopy f g ≃
@@ -479,22 +503,23 @@ noncomputable def uliftEquiv :
   left_inv := ofUlift_ulift
   right_inv := ulift_ofUlift
 
-/-- Applying `SSet.Homotopy.uliftEquiv` lifts a homotopy along `SSet.uliftFunctor`. -/
+/-- Applying {name}`SSet.Homotopy.uliftEquiv` lifts a homotopy along {name}`SSet.uliftFunctor`. -/
 @[simp]
 lemma uliftEquiv_apply (H : SSet.Homotopy f g) :
     uliftEquiv.{w, w'} H = H.ulift.{w, w'} :=
   (rfl)
 
-/-- Applying `SSet.Homotopy.uliftEquiv.symm` lowers a homotopy along `SSet.uliftFunctor`. -/
+/-- Applying {lean}`SSet.Homotopy.uliftEquiv.symm` lowers a homotopy along
+{name}`SSet.uliftFunctor`. -/
 @[simp]
 lemma uliftEquiv_symm_apply
     (H : SSet.Homotopy (uliftFunctor.{w', w}.map f) (uliftFunctor.{w', w}.map g)) :
     uliftEquiv.{w, w'}.symm H = H.ofUlift :=
   (rfl)
 
-/-- The combinatorial homotopy extracted from a simplicial homotopy sends an `n`-simplex `x` to
-the value of the homotopy at the pair formed by the `i`-th degeneracy of `x` and the `n + 1`-simplex
-of `Δ[1]` taking the value `0` exactly `i + 1` times. -/
+/-- The combinatorial homotopy extracted from a simplicial homotopy sends an {lean}`n`-simplex
+{lean}`x` to the value of the homotopy at the pair formed by the {lean}`i`-th degeneracy of
+{lean}`x` and the $`n + 1`-simplex of $`\Delta[1]` taking the value $`0` exactly $`i + 1` times. -/
 lemma toSimplicialObjectHomotopy_h_apply (H : SSet.Homotopy f g) {n : ℕ} (i : Fin (n + 1))
     (x : X _⦋n⦌) :
     H.toSimplicialObjectHomotopy.h i x =
@@ -502,7 +527,7 @@ lemma toSimplicialObjectHomotopy_h_apply (H : SSet.Homotopy f g) {n : ℕ} (i : 
         stdSimplex.objMk₁ i.succ.castSucc⟩ := rfl
 
 /-- Simplicial homotopies which fit into a commutative square induce compatible families of
-morphisms `Xₙ ⟶ Y'ₙ₊₁`. -/
+morphisms $`X_n \longrightarrow Y'_{n+1}`. -/
 lemma toSimplicialObjectHomotopy_h_comm (H : SSet.Homotopy f g) (H' : SSet.Homotopy f' g')
     (hu : u ▷ Δ[1] ≫ H'.h = H.h ≫ v) (n : ℕ) (i : Fin (n + 1)) :
     u.app (op ⦋n⦌) ≫ H'.toSimplicialObjectHomotopy.h i =
@@ -512,8 +537,8 @@ lemma toSimplicialObjectHomotopy_h_comm (H : SSet.Homotopy f g) (H' : SSet.Homot
     toSimplicialObjectHomotopy_h_apply, ← NatTrans.naturality_apply u]
   exact congr(($hu).app _ ⟨X.map (SimplexCategory.σ i).op x, stdSimplex.objMk₁ i.succ.castSucc⟩)
 
-/-- The value of the homotopy at a pair whose second component is constant at `0` after
-reindexing is the value of `f`. -/
+/-- The value of the homotopy at a pair whose second component is constant at $`0` after
+reindexing is the value of {lean}`f`. -/
 private lemma map_h_app_eq_app (H : SSet.Homotopy f g) {m : SimplexCategoryᵒᵖ} {n : ℕ}
     (φ : m ⟶ op ⦋n⦌) (x : X.obj m) (b : (Δ[1] : SSet.{w}).obj m) (y : X _⦋n⦌)
     (hx : X.map φ x = y) (hb : (Δ[1] : SSet.{w}).map φ b = (ι₀.app _ y).2) :
@@ -523,8 +548,8 @@ private lemma map_h_app_eq_app (H : SSet.Homotopy f g) {m : SimplexCategoryᵒ�
   exact (NatTrans.naturality_apply H.h φ _).symm.trans
     ((congrArg (H.h.app _) e).trans congr($(H.h₀).app _ y))
 
-/-- The combinatorial homotopy starts at `f`: the initial vertex of `h i x` is the image under `f`
-of the initial vertex of `x`. -/
+/-- The combinatorial homotopy starts at {lean}`f`: the initial vertex of $`h(i, x)` is the image
+under {lean}`f` of the initial vertex of {lean}`x`. -/
 lemma map_const_toSimplicialObjectHomotopy_h (H : SSet.Homotopy f g) {n : ℕ} (i : Fin (n + 1))
     (x : X _⦋n⦌) :
     Y.map (SimplexCategory.const ⦋0⦌ ⦋n + 1⦌ 0).op (H.toSimplicialObjectHomotopy.h i x) =
@@ -536,7 +561,8 @@ lemma map_const_toSimplicialObjectHomotopy_h (H : SSet.Homotopy f g) {n : ℕ} (
   · ext _ : 1
     exact stdSimplex.objMk₁_of_castSucc_lt.{w} i.succ.castSucc (0 : Fin (n + 2)) (by simp)
 
-/-- For `i ≥ 1`, the first edge of `h i x` is the image under `f` of the first edge of `x`. -/
+/-- For $`i \ge 1`, the first edge of $`h(i, x)` is the image under {lean}`f` of the first edge of
+{lean}`x`. -/
 lemma map_mkOfLe_toSimplicialObjectHomotopy_h_succ (H : SSet.Homotopy f g) {n : ℕ}
     (j : Fin (n + 1)) (x : X _⦋n + 1⦌) :
     Y.map (SimplexCategory.mkOfLe 0 1 (by simp)).op (H.toSimplicialObjectHomotopy.h j.succ x) =
@@ -550,7 +576,7 @@ lemma map_mkOfLe_toSimplicialObjectHomotopy_h_succ (H : SSet.Homotopy f g) {n : 
   · ext k : 1
     fin_cases k <;> rfl
 
-/-- The first edge of `h 0 x` is the track of the homotopy at the initial vertex of `x`. -/
+/-- The first edge of $`h(0, x)` is the track of the homotopy at the initial vertex of {lean}`x`. -/
 lemma map_mkOfLe_toSimplicialObjectHomotopy_h_zero (H : SSet.Homotopy f g) {n : ℕ}
     (x : X _⦋n⦌) :
     Y.map (SimplexCategory.mkOfLe 0 1 (by simp)).op (H.toSimplicialObjectHomotopy.h 0 x) =
@@ -605,8 +631,9 @@ open MonoidalClosed
 
 variable {X Z : SSet.{w}} (f g : X ⟶ Z)
 
-/-- The edges of `Fun(X, Z)` between the vertices corresponding to maps `f` and `g` are the
-simplicial homotopies from `f` to `g`, through the tensor-hom adjunction. -/
+/-- The edges of $`\operatorname{Fun}(X, Z)` between the vertices corresponding to maps {lean}`f`
+and {lean}`g` are the simplicial homotopies from {lean}`f` to {lean}`g`, through the tensor-hom
+adjunction. -/
 @[no_expose]
 noncomputable def ihomEdgeEquiv :
     Edge ((ihomObj₀Equiv X Z).symm f) ((ihomObj₀Equiv X Z).symm g) ≃ Homotopy f g where
@@ -635,7 +662,7 @@ noncomputable def ihomEdgeEquiv :
     apply RelativeMorphism.Homotopy.ext
     simp
 
-/-- The homotopy defined by an edge of `Fun(X, Z)` is its uncurried `1`-simplex. -/
+/-- The homotopy defined by an edge of $`\operatorname{Fun}(X, Z)` is its uncurried $`1`-simplex. -/
 @[simp]
 lemma ihomEdgeEquiv_apply_h
     (e : Edge ((ihomObj₀Equiv X Z).symm f) ((ihomObj₀Equiv X Z).symm g)) :
@@ -648,16 +675,16 @@ lemma ihomEdgeEquiv_symm_apply_edge (H : Homotopy f g) :
     ((ihomEdgeEquiv f g).symm H).edge = yonedaEquiv (curry H.h) :=
   (rfl)
 
-/-- The degenerate edge of `Fun(X, Z)` at the vertex given by `f` is the constant homotopy
-at `f`. -/
+/-- The degenerate edge of $`\operatorname{Fun}(X, Z)` at the vertex given by {lean}`f` is the
+constant homotopy at {lean}`f`. -/
 lemma σ_zero_ihomObj₀Equiv_symm :
     ((ihom X).obj Z).σ 0 ((ihomObj₀Equiv X Z).symm f) =
       yonedaEquiv (curry (fst X Δ[1] ≫ f)) := by
   rw [σ_zero_eq_yonedaEquiv_const, const_ihomObj₀Equiv_symm]
 
 variable {f g} in
-/-- The image under `Fun(X, Z) ⟶ Fun(X, Z')` of the edge given by a homotopy is the edge given by
-the image of the homotopy. -/
+/-- The image under $`\operatorname{Fun}(X, Z) \longrightarrow \operatorname{Fun}(X, Z')` of the
+edge given by a homotopy is the edge given by the image of the homotopy. -/
 lemma ihom_map_app_ihomEdgeEquiv_symm_edge {Z' : SSet.{w}} (p : Z ⟶ Z') (H : Homotopy f g) :
     ((ihom X).map p).app _ ((ihomEdgeEquiv f g).symm H).edge = yonedaEquiv (curry (H.h ≫ p)) := by
   rw [ihomEdgeEquiv_symm_apply_edge, ← yonedaEquiv_comp, ← curry_natural_right]
@@ -683,9 +710,9 @@ end SSetPair
 
 namespace SSet.stdSimplex
 
-/-- The contraction of the standard simplex `Δ[n]` onto its last vertex: the homotopy from the
-identity to the constant map at `Fin.last n` which is the identity over the vertex `0` of `Δ[1]`
-and the constant map at `Fin.last n` over the vertex `1`. -/
+/-- The contraction of the standard simplex $`\Delta[n]` onto its last vertex: the homotopy from the
+identity to the constant map at {lean}`Fin.last n` which is the identity over the vertex $`0` of
+$`\Delta[1]` and the constant map at {lean}`Fin.last n` over the vertex $`1`. -/
 @[no_expose]
 noncomputable def contractionLast (n : ℕ) :
     Homotopy (𝟙 Δ[n]) (SSet.const (obj₀Equiv.symm (Fin.last n))) := by
@@ -722,7 +749,7 @@ by
   · have h' : e i = 1 := Fin.eq_one_of_ne_zero (e i) h
     simp [h']
 
-/-- The contraction of `Δ[n]` onto its last vertex fixes that vertex. -/
+/-- The contraction of $`\Delta[n]` onto its last vertex fixes that vertex. -/
 @[reassoc]
 lemma lift_const_last_contractionLast_h {Z : SSet.{w}} (n : ℕ) (f : Z ⟶ Δ[1]) :
     lift (SSet.const (obj₀Equiv.symm (Fin.last n))) f ≫ (contractionLast n).h =

@@ -21,110 +21,131 @@ public import TauCeti.AlgebraicTopology.SimplicialSet.StrictSegal
 public import TauCeti.AlgebraicTopology.SimplicialSet.ULift
 import Mathlib.AlgebraicTopology.SimplicialSet.HornColimits
 public import TauCeti.AlgebraicTopology.Quasicategory.Slice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Right mapping spaces of simplicial sets
 
-For vertices `x` and `y` of a simplicial set `X`, the right mapping space `Hom^R_X(x, y)` is the
-simplicial set whose `n`-simplices are the `(n + 1)`-simplices of `X` with last vertex `y` whose
-face spanned by the first `n + 1` vertices is the constant simplex at `x`. Its vertices are the
-edges from `x` to `y`. It is the fibre over `x` of the projection `X_{/y} ⟶ X` from the slice over
-`y` (`SSet.rightMappingSpace.sliceFiberIso`, through `Δ[n] ⋆ Δ[0] ≅ Δ[n + 1]`), and it models the
-space of maps from `x` to `y` when `X` is a quasicategory.
+For vertices $`x` and $`y` of a simplicial set $`X`, the right mapping space
+$`\operatorname{Hom}^R_X(x, y)` is the simplicial set whose $`n`-simplices are the
+$`(n + 1)`-simplices of $`X` with last vertex $`y` whose face spanned by the first $`n + 1` vertices
+is the constant simplex at $`x`. Its vertices are the edges from $`x` to $`y`. It is the fibre over
+$`x` of the projection $`X_{/y} \longrightarrow X` from the slice over $`y`
+({forward}`SSet.rightMappingSpace.sliceFiberIso`, through
+$`\Delta[n] \star \Delta[0] \cong \Delta[n + 1]`), and it models the space of maps from $`x` to $`y`
+when $`X` is a quasicategory.
 
-We realise it as a subcomplex of `SimplexCategory.joinVertex.op ⋙ X`, the simplicial set whose
-`n`-simplices are the `(n + 1)`-simplices of `X`, with simplicial operators acting on the first
-`n + 1` vertices and fixing the last one. Here `SimplexCategory.joinVertex` is the join
-`- ⋆ ⦋0⦌` with a final vertex, the restriction to `SimplexCategory` of the join of
-`AugmentedSimplexCategory` (see `TauCeti.AlgebraicTopology.SimplexCategory.JoinVertex`).
+We realise it as a subcomplex of
+{forward_lean (ns := CategoryTheory)}`SimplexCategory.joinVertex.op ⋙ X`, the simplicial set whose
+$`n`-simplices are the $`(n + 1)`-simplices of $`X`, with simplicial operators acting on the first
+$`n + 1` vertices and fixing the last one. Here {name}`SimplexCategory.joinVertex` is the join
+$`- \star [0]` with a final vertex, the restriction to {name}`SimplexCategory` of the join of
+{name}`AugmentedSimplexCategory` (see
+{module}`TauCeti.AlgebraicTopology.SimplexCategory.JoinVertex`).
 
-If `X` is a quasicategory, every horn `Λ[n + 1, i]` in `Hom^R_X(x, y)` has a filler: for `0 < i`
-it becomes an inner horn `Λ[n + 2, i]` in `X` whose last face is the constant simplex at `x`, and
-for `i = 0` (`n ≥ 1`) its initial edge `0 ⟶ 1` in `X` lies in that constant face and is therefore
-degenerate, hence an equivalence, so Joyal's special outer horn theorem fills it. Thus
-`Hom^R_X(x, y)` is a Kan complex (`SSet.rightMappingSpace.kanComplex`, HTT Proposition 1.2.2.3).
+If $`X` is a quasicategory, every horn $`\Lambda[n + 1, i]` in $`\operatorname{Hom}^R_X(x, y)` has a
+filler: for $`0 < i` it becomes an inner horn $`\Lambda[n + 2, i]` in $`X` whose last face is the
+constant simplex at $`x`, and for $`i = 0` ($`n \ge 1`) its initial edge $`0 \longrightarrow 1` in
+$`X` lies in that constant face and is therefore degenerate, hence an equivalence, so Joyal's
+special outer horn theorem fills it. Thus $`\operatorname{Hom}^R_X(x, y)` is a Kan complex
+({forward}`SSet.rightMappingSpace.kanComplex`, HTT Proposition 1.2.2.3).
 
-If `X` is strict Segal, for instance the nerve of a category, then every simplex of
-`Hom^R_X(x, y)` is totally degenerate: its spine consists of degenerate edges at `x` followed by
-a single edge to `y`. Hence `Hom^R_X(x, y)` is the discrete simplicial set on the edges from `x`
-to `y`.
+If $`X` is strict Segal, for instance the nerve of a category, then every simplex of
+$`\operatorname{Hom}^R_X(x, y)` is totally degenerate: its spine consists of degenerate edges at
+$`x` followed by a single edge to $`y`. Hence $`\operatorname{Hom}^R_X(x, y)` is the discrete
+simplicial set on the edges from $`x` to $`y`.
 
-An edge of `Hom^R_X(x, y)` from `s₀` to `s₁` is a `2`-simplex of `X` exhibiting `s₀` as a
-composite of the identity of `x` and `s₁`. When `X` is a quasicategory, such a `2`-simplex exists
-exactly when `s₀` and `s₁` have the same class in the homotopy category of `X`, so the connected
-components of `Hom^R_X(x, y)` are the morphisms from `x` to `y` in the homotopy category.
+An edge of $`\operatorname{Hom}^R_X(x, y)` from $`s_0` to $`s_1` is a $`2`-simplex of $`X`
+exhibiting $`s_0` as a composite of the identity of $`x` and $`s_1`. When $`X` is a quasicategory,
+such a $`2`-simplex exists exactly when $`s_0` and $`s_1` have the same class in the homotopy
+category of $`X`, so the connected components of $`\operatorname{Hom}^R_X(x, y)` are the morphisms
+from $`x` to $`y` in the homotopy category.
 
-A map of simplicial sets `f : X ⟶ Y` induces maps `Hom^R_X(x, y) ⟶ Hom^R_Y(f x, f y)`, which are
-the maps on mapping spaces whose invertibility up to weak equivalence makes `f` fully faithful.
-On connected components they are the action of `f` on the homotopy categories. The projections
-of a product identify the right mapping spaces of `X ⊗ Y` with the products of those of `X` and
-`Y`, and right mapping spaces commute with universe lifts (`SSet.rightMappingSpace.uliftIso`).
+A map of simplicial sets $`f : X \longrightarrow Y` induces maps
+$`\operatorname{Hom}^R_X(x, y) \longrightarrow \operatorname{Hom}^R_Y(f x, f y)`, which are the maps
+on mapping spaces whose invertibility up to weak equivalence makes $`f` fully faithful. On connected
+components they are the action of $`f` on the homotopy categories. The projections of a product
+identify the right mapping spaces of $`X \otimes Y` with the products of those of $`X` and $`Y`, and
+right mapping spaces commute with universe lifts ({forward}`SSet.rightMappingSpace.uliftIso`).
 
-For a map `p : X ⟶ S` and an edge `e : p x ⟶ p y` of `S`, the fiber over `e` of
-`Hom^R_X(x, y) ⟶ Hom^R_S(p x, p y)` is the space `Hom^R_X(x, y)_e` of maps lying over `e`
-(`SSet.rightMappingSpaceOver`). When `S` is strict Segal, `Hom^R_S(p x, p y)` is discrete, so a
-map into `Hom^R_X(x, y)` lands in `Hom^R_X(x, y)_e` as soon as its vertices do.
+For a map $`p : X \longrightarrow S` and an edge $`e : p x \longrightarrow p y` of $`S`, the fiber
+over $`e` of $`\operatorname{Hom}^R_X(x, y) \longrightarrow \operatorname{Hom}^R_S(p x, p y)` is the
+space $`\operatorname{Hom}^R_X(x, y)_e` of maps lying over $`e`
+({forward}`SSet.rightMappingSpaceOver`). When $`S` is strict Segal,
+$`\operatorname{Hom}^R_S(p x, p y)` is discrete, so a map into $`\operatorname{Hom}^R_X(x, y)` lands
+in $`\operatorname{Hom}^R_X(x, y)_e` as soon as its vertices do.
 
 ## Main definitions
 
-* `SSet.rightMappingSpace X x y`: the right mapping space `Hom^R_X(x, y)`.
-* `SSet.rightMappingSpace.obj₀Equiv`: its vertices are the edges from `x` to `y`.
-* `SSet.rightMappingSpace.constEdgeIso`: for a strict Segal simplicial set, `Hom^R_X(x, y)` is
-  the discrete simplicial set on the edges from `x` to `y`.
-* `SSet.rightMappingSpace.map x y f`: the map `Hom^R_X(x, y) ⟶ Hom^R_Y(f x, f y)` induced by
-  `f : X ⟶ Y`.
-* `SSet.rightMappingSpace.edgeEquiv`: the edges of `Hom^R_X(x, y)` from `s₀` to `s₁` are the
-  `2`-simplices of `X` exhibiting `s₀` as a composite of the identity of `x` and `s₁`.
-* `SSet.rightMappingSpace.π₀Equiv x y`: for a quasicategory `X`, the connected components of
-  `Hom^R_X(x, y)` are the morphisms from `x` to `y` in the homotopy category of `X`.
-* `SSet.rightMappingSpace.prodIso`: the isomorphism
-  `Hom^R_{X ⊗ Y}((x₀, y₀), (x₁, y₁)) ≅ Hom^R_X(x₀, x₁) ⊗ Hom^R_Y(y₀, y₁)`.
-* `SSet.rightMappingSpace.toSliceModel x y`: the inclusion of `Hom^R_X(x, y)` into the slice model
-  `SSet.sliceModel X y` of `TauCeti.AlgebraicTopology.SimplicialSet.Slice.Model`.
-* `SSet.rightMappingSpace.sliceModelFiberIso x y`: `Hom^R_X(x, y)` is the fibre over `x` of
-  `SSet.sliceModelπ X y`.
-* `SSet.rightMappingSpace.sliceFiberIso x y`: `Hom^R_X(x, y)` is the fibre over `x` of the
-  projection `X_{/y} ⟶ X` from the slice over `y`.
-* `SSet.rightMappingSpace.uliftIso`: the isomorphism
-  `Hom^R_{ulift X}(↑x, ↑y) ≅ ulift Hom^R_X(x, y)`.
-* `SSet.rightMappingSpaceOver p e`: the space `Hom^R_X(x, y)_e` of maps lying over the edge `e`
-  of the base of `p`, and `SSet.rightMappingSpaceOver.map`, the map of these spaces induced by a
-  map over the base.
+* {forward_lean}`SSet.rightMappingSpace X x y`: the right mapping space
+  $`\operatorname{Hom}^R_X(x, y)`.
+* {forward}`SSet.rightMappingSpace.obj₀Equiv`: its vertices are the edges from $`x` to $`y`.
+* {forward}`SSet.rightMappingSpace.constEdgeIso`: for a strict Segal simplicial set,
+  $`\operatorname{Hom}^R_X(x, y)` is the discrete simplicial set on the edges from $`x` to $`y`.
+* {forward_lean}`SSet.rightMappingSpace.map x y f`: the map
+  $`\operatorname{Hom}^R_X(x, y) \longrightarrow \operatorname{Hom}^R_Y(f x, f y)` induced by
+  $`f : X \longrightarrow Y`.
+* {forward}`SSet.rightMappingSpace.edgeEquiv`: the edges of $`\operatorname{Hom}^R_X(x, y)` from
+  $`s_0` to $`s_1` are the $`2`-simplices of $`X` exhibiting $`s_0` as a composite of the identity
+  of $`x` and $`s_1`.
+* {forward}`SSet.rightMappingSpace.π₀Equiv`: for a quasicategory $`X`, the connected components of
+  $`\operatorname{Hom}^R_X(x, y)` are the morphisms from $`x` to $`y` in the homotopy category of
+  $`X`.
+* {forward}`SSet.rightMappingSpace.prodIso`: the isomorphism
+  $`\operatorname{Hom}^R_{X \otimes Y}((x_0, y_0), (x_1, y_1)) \cong \operatorname{Hom}^R_X(x_0, x_1) \otimes \operatorname{Hom}^R_Y(y_0, y_1)`.
+* {forward_lean}`SSet.rightMappingSpace.toSliceModel x y`: the inclusion of
+  $`\operatorname{Hom}^R_X(x, y)` into the slice model {forward_lean}`SSet.sliceModel X y` of
+  {module}`TauCeti.AlgebraicTopology.SimplicialSet.Slice.Model`.
+* {forward_lean}`SSet.rightMappingSpace.sliceModelFiberIso x y`: $`\operatorname{Hom}^R_X(x, y)` is
+  the fibre over $`x` of {forward_lean}`SSet.sliceModelπ X y`.
+* {forward_lean}`SSet.rightMappingSpace.sliceFiberIso x y`: $`\operatorname{Hom}^R_X(x, y)` is the
+  fibre over $`x` of the projection $`X_{/y} \longrightarrow X` from the slice over $`y`.
+* {forward}`SSet.rightMappingSpace.uliftIso`: the isomorphism
+  $`\operatorname{Hom}^R_{\operatorname{ulift} X}(\uparrow x, \uparrow y) \cong \operatorname{ulift} \operatorname{Hom}^R_X(x, y)`.
+* {forward_lean}`SSet.rightMappingSpaceOver p e`: the space $`\operatorname{Hom}^R_X(x, y)_e` of
+  maps lying over the edge $`e` of the base of $`p`, and {forward}`SSet.rightMappingSpaceOver.map`,
+  the map of these spaces induced by a map over the base.
 
 ## Main results
 
-* `SSet.mem_rightMappingSpace_iff`: the description of the simplices of `Hom^R_X(x, y)` (at an
-  arbitrary object of the simplex category, `SSet.mem_rightMappingSpace_obj_iff`), and
-  `SSet.rightMappingSpace.coe_δ`, `SSet.rightMappingSpace.coe_σ`: their faces and degeneracies
-  are those in `X` avoiding, respectively fixing, the last vertex.
-* `SSet.rightMappingSpace.π₀_mk_eq_of_compStruct`: a `2`-simplex exhibiting `g` as `id x ≫ f`
-  joins the vertices `f` and `g` of `Hom^R_X(x, y)` by an edge.
-* `SSet.rightMappingSpace.hornFilling`: if `X` is a quasicategory, all horns `Λ[n + 1, i]` in
-  `Hom^R_X(x, y)` have fillers.
-* `SSet.rightMappingSpace.kanComplex`: the right mapping spaces of a quasicategory are Kan
+* {forward}`SSet.mem_rightMappingSpace_iff`: the description of the simplices of
+  $`\operatorname{Hom}^R_X(x, y)` (at an arbitrary object of the simplex category,
+  {forward}`SSet.mem_rightMappingSpace_obj_iff`), and {forward}`SSet.rightMappingSpace.coe_δ`,
+  {forward}`SSet.rightMappingSpace.coe_σ`: their faces and degeneracies are those in $`X` avoiding,
+  respectively fixing, the last vertex.
+* {forward}`SSet.rightMappingSpace.π₀_mk_eq_of_compStruct`: a $`2`-simplex exhibiting $`g` as
+  $`id x \gg f` joins the vertices $`f` and $`g` of $`\operatorname{Hom}^R_X(x, y)` by an edge.
+* {forward}`SSet.rightMappingSpace.hornFilling`: if $`X` is a quasicategory, all horns
+  $`\Lambda[n + 1, i]` in $`\operatorname{Hom}^R_X(x, y)` have fillers.
+* {forward}`SSet.rightMappingSpace.kanComplex`: the right mapping spaces of a quasicategory are Kan
   complexes.
-* `SSet.rightMappingSpace.hom_ext_of_isStrictSegal`: maps into a right mapping space of a strict
-  Segal simplicial set are determined by their values on vertices.
-* `SSet.rightMappingSpaceOver.range_le_iff`: over a strict Segal base, a map lands in
-  `Hom^R_X(x, y)_e` exactly when its vertices do.
-* `SSet.rightMappingSpace.isIso_map_iff_bijective`: for strict Segal simplicial sets, `f` induces
-  an isomorphism of right mapping spaces exactly when it is bijective on edges.
-* `SSet.rightMappingSpace.isIso_map_ι`: a subcomplex containing all simplices of a right mapping
-  space has the same right mapping space.
-* `SSet.rightMappingSpace.isIso_map_fullEnhancedSubcategory_ι`: the inclusion of a full enhanced
-  subcategory induces isomorphisms on right mapping spaces.
-* `SSet.rightMappingSpace.π₀Equiv_mapπ₀_map`: under `π₀Equiv`, the map induced by `f` on
-  connected components of right mapping spaces is the action of `mapHomotopyCategory f` on
-  morphisms.
-* `SSet.rightMappingSpace.sliceFiberIso_inv_comp_map`: under `sliceFiberIso`, the map induced by
-  `f` on right mapping spaces is the pushforward of cones along `f`.
-* `SSet.rightMappingSpace.nonempty_homotopy_of_toSliceModel`: two families of vertices of
-  `Hom^R_X(x, y)` homotopic in `SSet.sliceModel X y` over the constant map at `x` are homotopic.
+* {forward}`SSet.rightMappingSpace.hom_ext_of_isStrictSegal`: maps into a right mapping space of a
+  strict Segal simplicial set are determined by their values on vertices.
+* {forward}`SSet.rightMappingSpaceOver.range_le_iff`: over a strict Segal base, a map lands in
+  $`\operatorname{Hom}^R_X(x, y)_e` exactly when its vertices do.
+* {forward}`SSet.rightMappingSpace.isIso_map_iff_bijective`: for strict Segal simplicial sets, $`f`
+  induces an isomorphism of right mapping spaces exactly when it is bijective on edges.
+* {forward}`SSet.rightMappingSpace.isIso_map_ι`: a subcomplex containing all simplices of a right
+  mapping space has the same right mapping space.
+* {forward}`SSet.rightMappingSpace.isIso_map_fullEnhancedSubcategory_ι`: the inclusion of a full
+  enhanced subcategory induces isomorphisms on right mapping spaces.
+* {forward}`SSet.rightMappingSpace.π₀Equiv_mapπ₀_map`: under
+  {forward (full := SSet.rightMappingSpace.π₀Equiv)}`π₀Equiv`, the map induced by $`f` on connected
+  components of right mapping spaces is the action of
+  {forward_lean (ns := SSet.rightMappingSpaceOver)}`mapHomotopyCategory f` on morphisms.
+* {forward}`SSet.rightMappingSpace.sliceFiberIso_inv_comp_map`: under
+  {forward (full := SSet.rightMappingSpace.sliceFiberIso)}`sliceFiberIso`, the map induced by $`f`
+  on right mapping spaces is the pushforward of cones along $`f`.
+* {forward}`SSet.rightMappingSpace.nonempty_homotopy_of_toSliceModel`: two families of vertices of
+  $`\operatorname{Hom}^R_X(x, y)` homotopic in {forward_lean}`SSet.sliceModel X y` over the constant
+  map at $`x` are homotopic.
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, §1.2.2 (the right mapping space `Hom^R_S(x, y)`) and
-  Proposition 1.2.2.3.
+* J. Lurie, _Higher Topos Theory_, §1.2.2 (the right mapping space $`\operatorname{Hom}^R_S(x, y)`)
+  and Proposition 1.2.2.3.
 -/
 
 public section
@@ -139,10 +160,11 @@ open SimplexCategory
 
 variable (X : SSet.{u})
 
-/-- The right mapping space `Hom^R_X(x, y)` between vertices `x` and `y` of a simplicial set `X`.
-It is the subcomplex of `joinVertex.op ⋙ X` whose `n`-simplices are the `(n + 1)`-simplices of
-`X` with last vertex `y` whose face opposite to the last vertex is the constant simplex at `x`.
-Equivalently, it is the fibre over `x` of the projection to `X` of the slice `X_{/y}`. -/
+/-- The right mapping space $`\operatorname{Hom}^R_X(x, y)` between vertices {lean}`x` and {lean}`y`
+of a simplicial set {lean}`X`. It is the subcomplex of {lean}`joinVertex.op ⋙ X` whose
+$`n`-simplices are the $`(n + 1)`-simplices of {lean}`X` with last vertex {lean}`y` whose face
+opposite to the last vertex is the constant simplex at {lean}`x`. Equivalently, it is the fibre over
+{lean}`x` of the projection to {lean}`X` of the slice $`X_{/y}`. -/
 def rightMappingSpace (x y : X _⦋0⦌) : Subcomplex (joinVertex.op ⋙ X) where
   obj m := {σ | X.map (joinVertexInl m.unop).op σ =
       X.map (SimplexCategory.const m.unop ⦋0⦌ 0).op x ∧ X.map (joinVertexInr m.unop).op σ = y}
@@ -158,8 +180,9 @@ def rightMappingSpace (x y : X _⦋0⦌) : Subcomplex (joinVertex.op ⋙ X) wher
 
 variable {X} {x y : X _⦋0⦌}
 
-/-- An `(n + 1)`-simplex of `X` is an `n`-simplex of `Hom^R_X(x, y)` exactly when its face
-opposite to the last vertex is the constant simplex at `x` and its last vertex is `y`. -/
+/-- An $`(n + 1)`-simplex of {lean}`X` is an {lean}`n`-simplex of $`\operatorname{Hom}^R_X(x, y)`
+exactly when its face opposite to the last vertex is the constant simplex at {lean}`x` and its last
+vertex is {lean}`y`. -/
 theorem mem_rightMappingSpace_iff {n : ℕ} (σ : X _⦋n + 1⦌) :
     σ ∈ (X.rightMappingSpace x y).obj (op ⦋n⦌) ↔
       X.δ (Fin.last (n + 1)) σ = X.map (SimplexCategory.const ⦋n⦌ ⦋0⦌ 0).op x ∧
@@ -171,9 +194,10 @@ theorem mem_rightMappingSpace_iff {n : ℕ} (σ : X _⦋n + 1⦌) :
   -- set-builder set is the defining predicate, closed by `Iff.rfl`.
   exact Iff.rfl
 
-/-- A simplex of `X` at `joinVertex.obj m` is an `m`-simplex of `Hom^R_X(x, y)` exactly when its
-restriction along `m ⟶ m ⋆ ⦋0⦌` is the constant simplex at `x` and its final vertex is `y`. This
-is the defining condition, for an arbitrary object `m` of the simplex category. -/
+/-- A simplex of {lean}`X` at {lean}`joinVertex.obj m` is an {lean}`m`-simplex of
+$`\operatorname{Hom}^R_X(x, y)` exactly when its restriction along $`m \longrightarrow m \star [0]`
+is the constant simplex at {lean}`x` and its final vertex is {lean}`y`. This is the defining
+condition, for an arbitrary object {lean}`m` of the simplex category. -/
 theorem mem_rightMappingSpace_obj_iff {m : SimplexCategory} (σ : X.obj (op (joinVertex.obj m))) :
     σ ∈ (X.rightMappingSpace x y).obj (op m) ↔
       X.map (joinVertexInl m).op σ = X.map (SimplexCategory.const m ⦋0⦌ 0).op x ∧
@@ -182,7 +206,8 @@ theorem mem_rightMappingSpace_obj_iff {m : SimplexCategory} (σ : X.obj (op (joi
 
 namespace rightMappingSpace
 
-/-- The vertices of the right mapping space `Hom^R_X(x, y)` are the edges from `x` to `y`. -/
+/-- The vertices of the right mapping space $`\operatorname{Hom}^R_X(x, y)` are the edges from
+{lean}`x` to {lean}`y`. -/
 def obj₀Equiv : (X.rightMappingSpace x y : SSet.{u}) _⦋0⦌ ≃ Edge x y where
   toFun σ := Edge.mk (σ.val : X _⦋1⦌)
     (by simpa [const_eq_id] using ((mem_rightMappingSpace_iff (n := 0) _).1 σ.property).1)
@@ -195,44 +220,48 @@ def obj₀Equiv : (X.rightMappingSpace x y : SSet.{u}) _⦋0⦌ ≃ Edge x y whe
   left_inv _ := rfl
   right_inv _ := rfl
 
-/-- The edge attached to a vertex of `Hom^R_X(x, y)` is that vertex, as a `1`-simplex of `X`. -/
+/-- The edge attached to a vertex of $`\operatorname{Hom}^R_X(x, y)` is that vertex, as a
+$`1`-simplex of {lean}`X`. -/
 theorem obj₀Equiv_apply_edge (σ : (X.rightMappingSpace x y : SSet.{u}) _⦋0⦌) :
     (obj₀Equiv σ).edge = σ.val :=
   (rfl)
 
-/-- The vertex of `Hom^R_X(x, y)` attached to an edge is that edge, as a `1`-simplex of `X`. -/
+/-- The vertex of $`\operatorname{Hom}^R_X(x, y)` attached to an edge is that edge, as a
+$`1`-simplex of {lean}`X`. -/
 theorem obj₀Equiv_symm_apply_coe (e : Edge x y) :
     (obj₀Equiv.symm e).val = e.edge :=
   (rfl)
 
-/-- The `j`-th face of an `(n + 1)`-simplex of `Hom^R_X(x, y)` is the `j`-th face of the
-corresponding `(n + 2)`-simplex of `X`. -/
+/-- The {lean}`j`-th face of an $`(n + 1)`-simplex of $`\operatorname{Hom}^R_X(x, y)` is the
+{lean}`j`-th face of the corresponding $`(n + 2)`-simplex of {lean}`X`. -/
 theorem coe_δ {n : ℕ} (j : Fin (n + 2)) (s : (X.rightMappingSpace x y : SSet.{u}) _⦋n + 1⦌) :
     (SimplicialObject.δ (X.rightMappingSpace x y : SSet.{u}) j s).val =
       X.δ j.castSucc (s.val : X _⦋n + 2⦌) :=
   (ConcreteCategory.congr_hom (X.joinVertex_op_comp_δ j) s.val :)
 
-/-- The `j`-th degeneracy of an `n`-simplex of `Hom^R_X(x, y)` is the `j`-th degeneracy of the
-corresponding `(n + 1)`-simplex of `X`. -/
+/-- The {lean}`j`-th degeneracy of an {lean}`n`-simplex of $`\operatorname{Hom}^R_X(x, y)` is the
+{lean}`j`-th degeneracy of the corresponding $`(n + 1)`-simplex of {lean}`X`. -/
 theorem coe_σ {n : ℕ} (j : Fin (n + 1)) (s : (X.rightMappingSpace x y : SSet.{u}) _⦋n⦌) :
     (SimplicialObject.σ (X.rightMappingSpace x y : SSet.{u}) j s).val =
       X.σ j.castSucc (s.val : X _⦋n + 1⦌) :=
   (ConcreteCategory.congr_hom (X.joinVertex_op_comp_σ j) s.val :)
 
-/-- The first `n + 1` vertices of an `n`-simplex of `Hom^R_X(x, y)`, an `(n + 1)`-simplex of `X`,
-are `x`. -/
+/-- The first $`n + 1` vertices of an {lean}`n`-simplex of $`\operatorname{Hom}^R_X(x, y)`, an
+$`(n + 1)`-simplex of {lean}`X`, are {lean}`x`. -/
 theorem map_const_castSucc {n : ℕ} (s : (X.rightMappingSpace x y : SSet.{u}) _⦋n⦌)
     (j : Fin (n + 1)) :
     X.map (SimplexCategory.const ⦋0⦌ ⦋n + 1⦌ j.castSucc).op (s.val : X _⦋n + 1⦌) = x :=
   map_const_castSucc_of_δ_last ((mem_rightMappingSpace_iff _).1 s.property).1 j
 
-/-- The last vertex of an `n`-simplex of `Hom^R_X(x, y)`, an `(n + 1)`-simplex of `X`, is `y`. -/
+/-- The last vertex of an {lean}`n`-simplex of $`\operatorname{Hom}^R_X(x, y)`, an
+$`(n + 1)`-simplex of {lean}`X`, is {lean}`y`. -/
 theorem map_const_last {n : ℕ} (s : (X.rightMappingSpace x y : SSet.{u}) _⦋n⦌) :
     X.map (SimplexCategory.const ⦋0⦌ ⦋n + 1⦌ (Fin.last _)).op (s.val : X _⦋n + 1⦌) = y :=
   ((mem_rightMappingSpace_iff _).1 s.property).2
 
-/-- A `2`-simplex `CompStruct (id x) f g` of `X` is an edge of `Hom^R_X(x, y)` from `g` to `f`,
-so that `f` and `g` lie in the same connected component of `Hom^R_X(x, y)`. -/
+/-- A $`2`-simplex {lean}`Edge.CompStruct (.id x) f g` of {lean}`X` is an edge of
+$`\operatorname{Hom}^R_X(x, y)` from {lean}`g` to {lean}`f`, so that {lean}`f` and {lean}`g` lie in
+the same connected component of $`\operatorname{Hom}^R_X(x, y)`. -/
 theorem π₀_mk_eq_of_compStruct {f g : Edge x y} (h : Edge.CompStruct (.id x) f g) :
     π₀.mk (obj₀Equiv.symm g) = π₀.mk (obj₀Equiv.symm f) := by
   have hmem : h.simplex ∈ (X.rightMappingSpace x y).obj (op ⦋1⦌) := by
@@ -255,7 +284,8 @@ theorem π₀_mk_eq_of_compStruct {f g : Edge x y} (h : Edge.CompStruct (.id x) 
 
 variable {n : ℕ} {i : Fin (n + 2)}
 
-/-- The `j`-th face of a horn in `Hom^R_X(x, y)`, as a simplex of `joinVertex.op ⋙ X`. -/
+/-- The {lean}`j`-th face of a horn in $`\operatorname{Hom}^R_X(x, y)`, as a simplex of
+{lean}`joinVertex.op ⋙ X`. -/
 private def hornFace
     (σ₀ : (Λ[n + 1, i] : SSet.{u}) ⟶ (X.rightMappingSpace x y : SSet.{u}))
     (j : Fin (n + 2)) (hj : j ≠ i) : (joinVertex.op ⋙ X) _⦋n⦌ :=
@@ -267,7 +297,8 @@ private theorem hornFace_mem
     hornFace σ₀ j hj ∈ (X.rightMappingSpace x y).obj (op ⦋n⦌) :=
   (σ₀.app _ (horn.face i j hj)).property
 
-/-- The faces of a horn in `Hom^R_X(x, y)` satisfy the compatibility of faces of a horn. -/
+/-- The faces of a horn in $`\operatorname{Hom}^R_X(x, y)` satisfy the compatibility of faces of a
+horn. -/
 private theorem hornFace_δ {m : ℕ} {i : Fin (m + 3)}
     (σ₀ : (Λ[m + 2, i] : SSet.{u}) ⟶ (X.rightMappingSpace x y : SSet.{u}))
     (j k : Fin (m + 3)) (hj : j ≠ i) (hk : k ≠ i) (hjk : j < k) :
@@ -283,8 +314,9 @@ private theorem hornFace_δ {m : ℕ} {i : Fin (m + 3)}
     yonedaEquiv_comp, horn.yonedaEquiv_ι, horn.yonedaEquiv_ι] at h
   exact h
 
-/-- The faces of the horn in `X` attached to a horn in `Hom^R_X(x, y)`: the faces of the given
-horn, and the constant simplex at `x` as the face opposite to the last vertex. -/
+/-- The faces of the horn in {lean}`X` attached to a horn in $`\operatorname{Hom}^R_X(x, y)`: the
+faces of the given horn, and the constant simplex at {lean}`x` as the face opposite to the last
+vertex. -/
 private def liftFace
     (σ₀ : (Λ[n + 1, i] : SSet.{u}) ⟶ (X.rightMappingSpace x y : SSet.{u}))
     (k : Fin (n + 3)) (hk : k ≠ i.castSucc) : X _⦋n + 1⦌ :=
@@ -304,7 +336,8 @@ private theorem liftFace_castSucc
   simp only [liftFace, Fin.castSucc_ne_last, ↓reduceDIte]
   rfl
 
-/-- The faces `liftFace σ₀` glue to an inner horn `Λ[n + 2, i.castSucc]` in `X`. -/
+/-- The faces {lean}`liftFace σ₀` glue to an inner horn {lean}`Λ[n + 2, i.castSucc]` in {lean}`X`.
+-/
 private theorem isCompatible_liftFace
     (σ₀ : (Λ[n + 1, i] : SSet.{u}) ⟶ (X.rightMappingSpace x y : SSet.{u})) :
     horn.IsCompatible (i := i.castSucc) (fun k hk ↦ yonedaEquiv.symm (liftFace σ₀ k hk)) := by
@@ -336,8 +369,8 @@ private theorem isCompatible_liftFace
       -- `(j.castSucc.castPred _).castSucc = j.castSucc`.
       exact h
 
-/-- Any filler in `X` of the horn `(isCompatible_liftFace σ₀).desc` attached to `σ₀` lies in
-`Hom^R_X(x, y)` and extends `σ₀`. -/
+/-- Any filler in {lean}`X` of the horn {lean}`(isCompatible_liftFace σ₀).desc` attached to
+{lean}`σ₀` lies in $`\operatorname{Hom}^R_X(x, y)` and extends {lean}`σ₀`. -/
 private theorem exists_hornFiller_of_desc_eq
     (σ₀ : (Λ[n + 1, i] : SSet.{u}) ⟶ (X.rightMappingSpace x y : SSet.{u}))
     {τ : Δ[n + 2] ⟶ X} (hτ : (isCompatible_liftFace σ₀).desc = Λ[n + 2, i.castSucc].ι ≫ τ) :
@@ -373,9 +406,10 @@ private theorem exists_hornFiller_of_desc_eq
   rw [hR, coe_δ, hface _ fun h ↦ hj (Fin.castSucc_injective _ h), liftFace_castSucc σ₀ j hj]
   rfl
 
-/-- If `X` is a quasicategory, every outer horn `Λ[m + 2, 0]` in `Hom^R_X(x, y)` can be filled:
-the attached outer horn `Λ[m + 3, 0]` in `X` has degenerate initial edge `0 ⟶ 1` at `x`, hence an
-equivalence, so Joyal's special outer horn theorem fills it. -/
+/-- If {lean}`X` is a quasicategory, every outer horn $`\Lambda[m + 2, 0]` in
+$`\operatorname{Hom}^R_X(x, y)` can be filled: the attached outer horn $`\Lambda[m + 3, 0]` in
+{lean}`X` has degenerate initial edge $`0 \longrightarrow 1` at {lean}`x`, hence an equivalence, so
+Joyal's special outer horn theorem fills it. -/
 private theorem hornFilling_zero [X.Quasicategory] {m : ℕ}
     (σ₀ : (Λ[m + 2, 0] : SSet.{u}) ⟶ (X.rightMappingSpace x y : SSet.{u})) :
     ∃ σ : Δ[m + 2] ⟶ (X.rightMappingSpace x y : SSet.{u}), σ₀ = Λ[m + 2, 0].ι ≫ σ := by
@@ -399,8 +433,8 @@ private theorem hornFilling_zero [X.Quasicategory] {m : ℕ}
   obtain ⟨τ, hτ⟩ := Quasicategory.hornFilling_zero (isCompatible_liftFace σ₀).desc he
   exact exists_hornFiller_of_desc_eq σ₀ hτ
 
-/-- If `X` is a quasicategory, every horn `Λ[n + 1, i]` in the right mapping space `Hom^R_X(x, y)`
-can be filled. -/
+/-- If {lean}`X` is a quasicategory, every horn $`\Lambda[n + 1, i]` in the right mapping space
+$`\operatorname{Hom}^R_X(x, y)` can be filled. -/
 theorem hornFilling [X.Quasicategory]
     (σ₀ : (Λ[n + 1, i] : SSet.{u}) ⟶ (X.rightMappingSpace x y : SSet.{u})) :
     ∃ σ : Δ[n + 1] ⟶ (X.rightMappingSpace x y : SSet.{u}), σ₀ = Λ[n + 1, i].ι ≫ σ := by
@@ -415,7 +449,7 @@ theorem hornFilling [X.Quasicategory]
     (isCompatible_liftFace σ₀).desc
   exact exists_hornFiller_of_desc_eq σ₀ hτ
 
-/-- **The right mapping spaces of a quasicategory are Kan complexes**
+/-- *The right mapping spaces of a quasicategory are Kan complexes*
 (HTT Proposition 1.2.2.3). -/
 instance kanComplex [X.Quasicategory] :
     (X.rightMappingSpace x y : SSet.{u}).KanComplex :=
@@ -449,28 +483,29 @@ theorem surjective_map_const_of_isStrictSegal [X.IsStrictSegal] (n : ℕ) :
   fun s ↦ ⟨_, (eq_map_const_of_isStrictSegal s).symm⟩
 
 /-- The right mapping spaces of a strict Segal simplicial set, such as the nerve of a category,
-are discrete: sending an edge from `x` to `y` to the totally degenerate simplices at the
+are discrete: sending an edge from {lean}`x` to {lean}`y` to the totally degenerate simplices at the
 corresponding vertex is an isomorphism from the discrete simplicial set on these edges. -/
 instance isIso_constHomEquiv_symm [X.IsStrictSegal] :
     IsIso ((constHomEquiv (X.Edge x y)).symm (obj₀Equiv (x := x) (y := y)).symm) :=
   SSet.isIso_constHomEquiv_symm obj₀Equiv.symm.bijective surjective_map_const_of_isStrictSegal
 
 variable (x y) in
-/-- The right mapping space `Hom^R_X(x, y)` of a strict Segal simplicial set, such as the nerve of
-a category, is the discrete simplicial set on the edges from `x` to `y`. -/
+/-- The right mapping space $`\operatorname{Hom}^R_X(x, y)` of a strict Segal simplicial set, such
+as the nerve of a category, is the discrete simplicial set on the edges from {lean}`x` to {lean}`y`.
+-/
 noncomputable def constEdgeIso [X.IsStrictSegal] :
     (Functor.const SimplexCategoryᵒᵖ).obj (X.Edge x y) ≅ (X.rightMappingSpace x y : SSet.{u}) :=
   asIso ((constHomEquiv (X.Edge x y)).symm obj₀Equiv.symm)
 
 /-- On vertices, the discreteness isomorphism sends an edge to the corresponding vertex of
-`Hom^R_X(x, y)`. -/
+$`\operatorname{Hom}^R_X(x, y)`. -/
 @[simp]
 theorem constEdgeIso_hom_app_zero [X.IsStrictSegal] (e : X.Edge x y) :
     dsimp% (constEdgeIso x y).hom.app (op ⦋0⦌) e = obj₀Equiv.symm e :=
   constHomEquiv_symm_app_zero (X.Edge x y) obj₀Equiv.symm e
 
-/-- On vertices, the inverse of the discreteness isomorphism sends a vertex of `Hom^R_X(x, y)` to
-the corresponding edge. -/
+/-- On vertices, the inverse of the discreteness isomorphism sends a vertex of
+$`\operatorname{Hom}^R_X(x, y)` to the corresponding edge. -/
 @[simp]
 theorem constEdgeIso_inv_app_zero [X.IsStrictSegal]
     (s : (X.rightMappingSpace x y : SSet.{u}) _⦋0⦌) :
@@ -479,9 +514,9 @@ theorem constEdgeIso_inv_app_zero [X.IsStrictSegal]
   rw [Equiv.symm_apply_apply, ← constEdgeIso_hom_app_zero]
   simp
 
-/-- Maps into a right mapping space `Hom^R_X(x, y)` of a strict Segal simplicial set `X`, such as
-the nerve of a category, are determined by their values on vertices, since that mapping space is
-discrete (`SSet.rightMappingSpace.constEdgeIso`). -/
+/-- Maps into a right mapping space $`\operatorname{Hom}^R_X(x, y)` of a strict Segal simplicial set
+{lean}`X`, such as the nerve of a category, are determined by their values on vertices, since that
+mapping space is discrete ({name}`SSet.rightMappingSpace.constEdgeIso`). -/
 theorem hom_ext_of_isStrictSegal [X.IsStrictSegal] {K : SSet.{u}}
     {φ ψ : K ⟶ (X.rightMappingSpace x y : SSet.{u})}
     (h : ∀ k : K _⦋0⦌, φ.app _ k = ψ.app _ k) : φ = ψ := by
@@ -497,8 +532,8 @@ section map
 
 variable {Y Z : SSet.{u}}
 
-/-- A map of simplicial sets `f : X ⟶ Y` sends the simplices of `Hom^R_X(x, y)` to simplices of
-`Hom^R_Y(f x, f y)`. -/
+/-- A map of simplicial sets $`f : X \longrightarrow Y` sends the simplices of
+$`\operatorname{Hom}^R_X(x, y)` to simplices of $`\operatorname{Hom}^R_Y(f x, f y)`. -/
 private theorem range_le_rightMappingSpace (f : X ⟶ Y) (x y : X _⦋0⦌) :
     Subcomplex.range ((X.rightMappingSpace x y).ι ≫ Functor.whiskerLeft joinVertex.op f) ≤
       Y.rightMappingSpace (f.app _ x) (f.app _ y) := by
@@ -509,24 +544,26 @@ private theorem range_le_rightMappingSpace (f : X ⟶ Y) (x y : X _⦋0⦌) :
     (NatTrans.naturality_apply f _ s.val).symm.trans (congrArg (f.app _) s.property.2)⟩
 
 variable (x y) in
-/-- The map `Hom^R_X(x, y) ⟶ Hom^R_Y(f x, f y)` induced by a map of simplicial sets
-`f : X ⟶ Y`: it sends an `n`-simplex of `Hom^R_X(x, y)`, an `(n + 1)`-simplex of `X`, to its image
-under `f`. -/
+/-- The map $`\operatorname{Hom}^R_X(x, y) \longrightarrow \operatorname{Hom}^R_Y(f x, f y)` induced
+by a map of simplicial sets $`f : X \longrightarrow Y`: it sends an $`n`-simplex of
+$`\operatorname{Hom}^R_X(x, y)`, an $`(n + 1)`-simplex of {lean}`X`, to its image under {lean}`f`.
+-/
 def map (f : X ⟶ Y) :
     (X.rightMappingSpace x y : SSet.{u}) ⟶
       (Y.rightMappingSpace (f.app _ x) (f.app _ y) : SSet.{u}) :=
   Subcomplex.lift _ (range_le_rightMappingSpace f x y)
 
 variable (x y) in
-/-- The map induced on right mapping spaces is the restriction of the map induced by `f` on
-`joinVertex.op ⋙ X`. -/
+/-- The map induced on right mapping spaces is the restriction of the map induced by {lean}`f` on
+{lean}`joinVertex.op ⋙ X`. -/
 @[reassoc (attr := simp)]
 theorem map_ι (f : X ⟶ Y) :
     map x y f ≫ (Y.rightMappingSpace (f.app _ x) (f.app _ y)).ι =
       (X.rightMappingSpace x y).ι ≫ Functor.whiskerLeft joinVertex.op f :=
   (rfl)
 
-/-- The map induced on right mapping spaces sends a simplex of `X` to its image under `f`. -/
+/-- The map induced on right mapping spaces sends a simplex of {lean}`X` to its image under
+{lean}`f`. -/
 @[simp]
 theorem map_app_coe (f : X ⟶ Y) {m : SimplexCategoryᵒᵖ}
     (s : (X.rightMappingSpace x y : SSet.{u}).obj m) :
@@ -546,15 +583,16 @@ theorem map_comp (f : X ⟶ Y) (g : Y ⟶ Z) :
     map x y (f ≫ g) = map x y f ≫ map (f.app _ x) (f.app _ y) g :=
   (rfl)
 
-/-- On vertices, the map induced on right mapping spaces is the map of edges induced by `f`. -/
+/-- On vertices, the map induced on right mapping spaces is the map of edges induced by {lean}`f`.
+-/
 @[simp]
 theorem obj₀Equiv_map_app (f : X ⟶ Y) (s : (X.rightMappingSpace x y : SSet.{u}) _⦋0⦌) :
     dsimp% obj₀Equiv ((map x y f).app _ s) = (obj₀Equiv s).map f :=
   Edge.ext (rfl)
 
-/-- Under the discreteness isomorphisms `constEdgeIso` of strict Segal simplicial sets, the map
-induced by `f` on right mapping spaces is the map of discrete simplicial sets induced by the map of
-edges. -/
+/-- Under the discreteness isomorphisms {name}`constEdgeIso` of strict Segal simplicial sets, the
+map induced by {lean}`f` on right mapping spaces is the map of discrete simplicial sets induced by
+the map of edges. -/
 @[reassoc]
 theorem constEdgeIso_hom_comp_map [X.IsStrictSegal] [Y.IsStrictSegal] (f : X ⟶ Y) :
     (constEdgeIso x y).hom ≫ map x y f =
@@ -564,8 +602,9 @@ theorem constEdgeIso_hom_comp_map [X.IsStrictSegal] [Y.IsStrictSegal] (f : X ⟶
   -- Both sides are computed on vertices by `constEdgeIso_hom_app_zero`.
   simp
 
-/-- For strict Segal simplicial sets, such as nerves of categories, the map induced by `f` on right
-mapping spaces is an isomorphism exactly when `f` induces a bijection on edges from `x` to `y`. -/
+/-- For strict Segal simplicial sets, such as nerves of categories, the map induced by {lean}`f` on
+right mapping spaces is an isomorphism exactly when {lean}`f` induces a bijection on edges from
+{lean}`x` to {lean}`y`. -/
 theorem isIso_map_iff_bijective [X.IsStrictSegal] [Y.IsStrictSegal] (f : X ⟶ Y) :
     IsIso (map x y f) ↔ Function.Bijective fun e : X.Edge x y ↦ e.map f := by
   rw [← isIso_comp_left_iff (constEdgeIso x y).hom, constEdgeIso_hom_comp_map,
@@ -599,8 +638,10 @@ instance isIso_map (f : X ⟶ Y) [IsIso f] : IsIso (map x y f) := by
   rw [hx, hx] at hs
   exact ⟨⟨_, hs⟩, Subtype.ext ((map_app_coe f _).trans (by simp))⟩
 
-/-- If a subcomplex `A` of `X` contains every simplex of `Hom^R_X(x, y)`, for vertices `x` and `y`
-of `A`, then the inclusion of `A` induces an isomorphism `Hom^R_A(x, y) ≅ Hom^R_X(x, y)`. -/
+/-- If a subcomplex {lean}`A` of {lean}`X` contains every simplex of
+$`\operatorname{Hom}^R_X(x, y)`, for vertices {lean}`x` and {lean}`y` of {lean}`A`, then the
+inclusion of {lean}`A` induces an isomorphism
+$`\operatorname{Hom}^R_A(x, y) \cong \operatorname{Hom}^R_X(x, y)`. -/
 theorem isIso_map_ι {A : X.Subcomplex} (x y : (A : SSet.{u}) _⦋0⦌)
     (h : ∀ (n : ℕ) (s : (X.rightMappingSpace x.val y.val : SSet.{u}) _⦋n⦌),
       (s.val : X _⦋n + 1⦌) ∈ A.obj (op ⦋n + 1⦌)) :
@@ -615,8 +656,8 @@ theorem isIso_map_ι {A : X.Subcomplex} (x y : (A : SSet.{u}) _⦋0⦌)
   exact Subtype.ext (map_app_coe A.ι _)
 
 /-- The inclusion of a full enhanced subcategory induces an isomorphism on right mapping spaces:
-every vertex of a simplex of `Hom^R_X(x, y)` is either `x` or `y`, so the whole simplex already
-lies in the full enhanced subcategory. -/
+every vertex of a simplex of $`\operatorname{Hom}^R_X(x, y)` is either {lean}`x` or {lean}`y`, so
+the whole simplex already lies in the full enhanced subcategory. -/
 instance isIso_map_fullEnhancedSubcategory_ι (P : X _⦋0⦌ → Prop)
     (x y : (X.fullEnhancedSubcategory P : SSet.{u}) _⦋0⦌) :
     IsIso (map x y (X.fullEnhancedSubcategory P).ι) :=
@@ -636,8 +677,9 @@ end map
 
 section π₀
 
-/-- An edge of `Hom^R_X(x, y)` from `s₀` to `s₁`, a `2`-simplex of `X`, is the same as a
-`2`-simplex exhibiting the edge `s₀` as a composite of the identity of `x` and the edge `s₁`. -/
+/-- An edge of $`\operatorname{Hom}^R_X(x, y)` from {lean}`s₀` to {lean}`s₁`, a $`2`-simplex of
+{lean}`X`, is the same as a $`2`-simplex exhibiting the edge {lean}`s₀` as a composite of the
+identity of {lean}`x` and the edge {lean}`s₁`. -/
 def edgeEquiv (s₀ s₁ : (X.rightMappingSpace x y : SSet.{u}) _⦋0⦌) :
     Edge s₀ s₁ ≃ Edge.CompStruct (Edge.id x) (obj₀Equiv s₁) (obj₀Equiv s₀) where
   toFun e := Edge.CompStruct.mk (e.edge.val : X _⦋2⦌)
@@ -658,13 +700,13 @@ def edgeEquiv (s₀ s₁ : (X.rightMappingSpace x y : SSet.{u}) _⦋0⦌) :
   left_inv _ := rfl
   right_inv _ := rfl
 
-/-- The `2`-simplex attached to an edge of `Hom^R_X(x, y)` is that edge. -/
+/-- The $`2`-simplex attached to an edge of $`\operatorname{Hom}^R_X(x, y)` is that edge. -/
 @[simp]
 theorem edgeEquiv_apply_simplex {s₀ s₁ : (X.rightMappingSpace x y : SSet.{u}) _⦋0⦌}
     (e : Edge s₀ s₁) : dsimp% (edgeEquiv s₀ s₁ e).simplex = e.edge.val :=
   (rfl)
 
-/-- The edge of `Hom^R_X(x, y)` attached to a `2`-simplex is that `2`-simplex. -/
+/-- The edge of $`\operatorname{Hom}^R_X(x, y)` attached to a $`2`-simplex is that $`2`-simplex. -/
 @[simp]
 theorem coe_edgeEquiv_symm_apply_edge {s₀ s₁ : (X.rightMappingSpace x y : SSet.{u}) _⦋0⦌}
     (h : Edge.CompStruct (Edge.id x) (obj₀Equiv s₁) (obj₀Equiv s₀)) :
@@ -674,9 +716,10 @@ theorem coe_edgeEquiv_symm_apply_edge {s₀ s₁ : (X.rightMappingSpace x y : SS
 variable [X.Quasicategory]
 
 variable (x y) in
-/-- For a quasicategory `X`, the connected components of the right mapping space `Hom^R_X(x, y)`
-are the morphisms from `x` to `y` in the homotopy category of `X`: a vertex of `Hom^R_X(x, y)`,
-an edge from `x` to `y`, is sent to its class. -/
+/-- For a quasicategory {lean}`X`, the connected components of the right mapping space
+$`\operatorname{Hom}^R_X(x, y)` are the morphisms from {lean}`x` to {lean}`y` in the homotopy
+category of {lean}`X`: a vertex of $`\operatorname{Hom}^R_X(x, y)`, an edge from {lean}`x` to
+{lean}`y`, is sent to its class. -/
 noncomputable def π₀Equiv :
     π₀ (X.rightMappingSpace x y : SSet.{u}) ≃ (HomotopyCategory.mk x ⟶ HomotopyCategory.mk y) :=
   Equiv.ofBijective (π₀.lift (fun s ↦ HomotopyCategory.homMk (obj₀Equiv s))
@@ -690,15 +733,15 @@ noncomputable def π₀Equiv :
       obtain ⟨e, rfl⟩ := HomotopyCategory.homMk_surjective φ
       exact ⟨π₀.mk (obj₀Equiv.symm e), by simp⟩⟩
 
-/-- The connected component of a vertex of `Hom^R_X(x, y)` corresponds to the class of the edge
-it is. -/
+/-- The connected component of a vertex of $`\operatorname{Hom}^R_X(x, y)` corresponds to the class
+of the edge it is. -/
 @[simp]
 theorem π₀Equiv_mk (s : (X.rightMappingSpace x y : SSet.{u}) _⦋0⦌) :
     π₀Equiv x y (π₀.mk s) = HomotopyCategory.homMk (obj₀Equiv s) :=
   (rfl)
 
 /-- The class of an edge corresponds to the connected component of the corresponding vertex of
-`Hom^R_X(x, y)`. -/
+$`\operatorname{Hom}^R_X(x, y)`. -/
 @[simp]
 theorem π₀Equiv_symm_homMk (e : Edge x y) :
     (π₀Equiv x y).symm (HomotopyCategory.homMk e) = π₀.mk (obj₀Equiv.symm e) :=
@@ -706,8 +749,8 @@ theorem π₀Equiv_symm_homMk (e : Edge x y) :
 
 variable {Y : SSet.{u}} [Y.Quasicategory]
 
-/-- Under `π₀Equiv`, the map induced by `f : X ⟶ Y` on connected components of right mapping
-spaces is the action of the functor of homotopy categories induced by `f`. -/
+/-- Under {name}`π₀Equiv`, the map induced by $`f : X \longrightarrow Y` on connected components of
+right mapping spaces is the action of the functor of homotopy categories induced by {lean}`f`. -/
 @[simp]
 theorem π₀Equiv_mapπ₀_map (f : X ⟶ Y) (c : π₀ (X.rightMappingSpace x y : SSet.{u})) :
     π₀Equiv (f.app _ x) (f.app _ y) (mapπ₀ (map x y f) c) =
@@ -724,8 +767,9 @@ open MonoidalCategory CartesianMonoidalCategory
 
 variable {Y : SSet.{u}} {x₀ x₁ : X _⦋0⦌} {y₀ y₁ : Y _⦋0⦌}
 
-/-- A simplex of `joinVertex.op ⋙ (X ⊗ Y)` lies in `Hom^R_{X ⊗ Y}((x₀, y₀), (x₁, y₁))` exactly
-when its two components lie in `Hom^R_X(x₀, x₁)` and `Hom^R_Y(y₀, y₁)`. -/
+/-- A simplex of {lean}`joinVertex.op ⋙ (X ⊗ Y)` lies in
+$`\operatorname{Hom}^R_{X \otimes Y}((x_0, y_0), (x_1, y_1))` exactly when its two components lie in
+$`\operatorname{Hom}^R_X(x_0, x_1)` and $`\operatorname{Hom}^R_Y(y_0, y_1)`. -/
 theorem mem_tensor_iff {m : SimplexCategoryᵒᵖ} (σ : (joinVertex.op ⋙ (X ⊗ Y)).obj m) :
     σ ∈ ((X ⊗ Y).rightMappingSpace (x₀, y₀) (x₁, y₁)).obj m ↔
       σ.1 ∈ (X.rightMappingSpace x₀ x₁).obj m ∧ σ.2 ∈ (Y.rightMappingSpace y₀ y₁).obj m :=
@@ -733,8 +777,9 @@ theorem mem_tensor_iff {m : SimplexCategoryᵒᵖ} (σ : (joinVertex.op ⋙ (X �
   (and_congr Prod.ext_iff Prod.ext_iff).trans and_and_and_comm
 
 variable (x₀ x₁ y₀ y₁) in
-/-- **Right mapping spaces of products are products**: the maps induced by the two projections
-identify `Hom^R_{X ⊗ Y}((x₀, y₀), (x₁, y₁))` with `Hom^R_X(x₀, x₁) ⊗ Hom^R_Y(y₀, y₁)`. -/
+/-- *Right mapping spaces of products are products*: the maps induced by the two projections
+identify $`\operatorname{Hom}^R_{X \otimes Y}((x_0, y_0), (x_1, y_1))` with
+$`\operatorname{Hom}^R_X(x_0, x_1) \otimes \operatorname{Hom}^R_Y(y_0, y_1)`. -/
 noncomputable def prodIso :
     ((X ⊗ Y).rightMappingSpace (x₀, y₀) (x₁, y₁) : SSet.{u}) ≅
       (X.rightMappingSpace x₀ x₁ : SSet.{u}) ⊗ (Y.rightMappingSpace y₀ y₁ : SSet.{u}) where
@@ -749,22 +794,22 @@ noncomputable def prodIso :
     ext m s <;> rfl
 
 variable (x₀ x₁ y₀ y₁) in
-/-- The first component of `prodIso` is the map induced by the first projection. -/
+/-- The first component of {name}`prodIso` is the map induced by the first projection. -/
 @[reassoc (attr := simp)]
 theorem prodIso_hom_fst :
     (prodIso x₀ x₁ y₀ y₁).hom ≫ fst _ _ = map (x₀, y₀) (x₁, y₁) (fst X Y) :=
   lift_fst _ _
 
 variable (x₀ x₁ y₀ y₁) in
-/-- The second component of `prodIso` is the map induced by the second projection. -/
+/-- The second component of {name}`prodIso` is the map induced by the second projection. -/
 @[reassoc (attr := simp)]
 theorem prodIso_hom_snd :
     (prodIso x₀ x₁ y₀ y₁).hom ≫ snd _ _ = map (x₀, y₀) (x₁, y₁) (snd X Y) :=
   lift_snd _ _
 
 variable (x₀ x₁ y₀ y₁) in
-/-- The inverse of `prodIso` pairs a simplex of `Hom^R_X(x₀, x₁)` with a simplex of
-`Hom^R_Y(y₀, y₁)`. -/
+/-- The inverse of {name}`prodIso` pairs a simplex of $`\operatorname{Hom}^R_X(x_0, x_1)` with a
+simplex of $`\operatorname{Hom}^R_Y(y_0, y_1)`. -/
 @[reassoc (attr := simp)]
 theorem prodIso_inv_ι :
     (prodIso x₀ x₁ y₀ y₁).inv ≫ ((X ⊗ Y).rightMappingSpace (x₀, y₀) (x₁, y₁)).ι =
@@ -782,7 +827,7 @@ private lemma rightMappingSpace_le_sliceModel : X.rightMappingSpace x y ≤ slic
   fun _ σ hσ ↦ (mem_sliceModel_obj_iff y σ).2 ((mem_rightMappingSpace_obj_iff _).1 hσ).2
 
 variable (x y) in
-/-- The inclusion of `Hom^R_X(x, y)` into `sliceModel X y`. -/
+/-- The inclusion of $`\operatorname{Hom}^R_X(x, y)` into {lean}`sliceModel X y`. -/
 noncomputable def toSliceModel :
     (X.rightMappingSpace x y : SSet.{u}) ⟶ (sliceModel X y : SSet.{u}) :=
   Subcomplex.homOfLE (rightMappingSpace_le_sliceModel x y)
@@ -847,16 +892,19 @@ lemma sliceModelFiberIso_inv_ι :
     Subcomplex.homOfLE_ι]
   exact Subcomplex.isoOfRangeEq_inv_comp _ _ _
 
-/-- **The right mapping space `Hom^R_X(x, y)` is the fibre over `x` of the projection
-`X_{/y} ⟶ X`** of the slice over `y`. Through `Δ[n] ⋆ Δ[0] ≅ Δ[n + 1]`, an `n`-simplex
-`Δ[n] ⋆ Δ[0] ⟶ X` of the slice is an `(n + 1)`-simplex of `X` with last vertex `y`, and it lies
-over `x` exactly when its face opposite to the last vertex is constant at `x`. -/
+/-- *The right mapping space $`\operatorname{Hom}^R_X(x, y)` is the fibre over {lean}`x` of the
+projection $`X_{/y} \longrightarrow X`* of the slice over {lean}`y`. Through
+$`\Delta[n] \star \Delta[0] \cong \Delta[n + 1]`, an $`n`-simplex
+$`\Delta[n] \star \Delta[0] \longrightarrow X` of the slice is an $`(n + 1)`-simplex of {lean}`X`
+with last vertex {lean}`y`, and it lies over {lean}`x` exactly when its face opposite to the last
+vertex is constant at {lean}`x`. -/
 noncomputable def sliceFiberIso :
     (fiber (slice.π (yonedaEquiv.symm y)) x : SSet.{u}) ≅ (X.rightMappingSpace x y : SSet.{u}) :=
   fiber.mapIso (sliceModelIso y) (sliceModelIso_hom_sliceModelπ _) x ≪≫ sliceModelFiberIso x y
 
-/-- The simplex of `Hom^R_X(x, y)` attached to a simplex `Δ[n] ⋆ Δ[0] ⟶ X` of the fibre of
-`X_{/y} ⟶ X` is its composite with `Δ[n + 1] ≅ Δ[n] ⋆ Δ[0]`. -/
+/-- The simplex of $`\operatorname{Hom}^R_X(x, y)` attached to a simplex
+$`\Delta[n] \star \Delta[0] \longrightarrow X` of the fibre of $`X_{/y} \longrightarrow X` is its
+composite with $`\Delta[n + 1] \cong \Delta[n] \star \Delta[0]`. -/
 theorem sliceFiberIso_hom_app_coe {m : SimplexCategory}
     (s : (fiber (slice.π (yonedaEquiv.symm y)) x : SSet.{u}).obj (op m)) :
     ((sliceFiberIso x y).hom.app (op m) s).val =
@@ -869,8 +917,9 @@ by
       sliceModelFiberIso_hom_toSliceModel, fiber.mapIso_hom, fiber.map_ι]
   exact (congrArg (fun f ↦ (f.app _ s).val) h).trans (sliceModelIso_hom_app_val y s.val)
 
-/-- The simplex `Δ[n] ⋆ Δ[0] ⟶ X` of the fibre of `X_{/y} ⟶ X` attached to a simplex of
-`Hom^R_X(x, y)` is its composite with `Δ[n] ⋆ Δ[0] ≅ Δ[n + 1]`. -/
+/-- The simplex $`\Delta[n] \star \Delta[0] \longrightarrow X` of the fibre of
+$`X_{/y} \longrightarrow X` attached to a simplex of $`\operatorname{Hom}^R_X(x, y)` is its
+composite with $`\Delta[n] \star \Delta[0] \cong \Delta[n + 1]`. -/
 theorem sliceFiberIso_inv_app_coe {m : SimplexCategory}
     (t : (X.rightMappingSpace x y : SSet.{u}).obj (op m)) :
     (slice.objEquiv ((sliceFiberIso x y).inv.app (op m) t).val).val =
@@ -883,8 +932,10 @@ by
   exact (congrArg (fun f ↦ (slice.objEquiv (f.app _ t)).val) h).trans
     (sliceModelIso_inv_app_val y ((toSliceModel x y).app _ t))
 
-/-- Under `SSet.rightMappingSpace.sliceFiberIso`, the map `Hom^R_X(x, y) ⟶ Hom^R_Y(f x, f y)`
-induced by `f : X ⟶ Y` is the pushforward of cones `X_{/y} ⟶ Y_{/f y}` along `f`. -/
+/-- Under {name}`SSet.rightMappingSpace.sliceFiberIso`, the map
+$`\operatorname{Hom}^R_X(x, y) \longrightarrow \operatorname{Hom}^R_Y(f x, f y)` induced by
+$`f : X \longrightarrow Y` is the pushforward of cones $`X_{/y} \longrightarrow Y_{/f y}` along
+{lean}`f`. -/
 theorem sliceFiberIso_inv_comp_map {Y : SSet.{u}} (f : X ⟶ Y) :
     (sliceFiberIso x y).inv ≫ (fiber (slice.π (yonedaEquiv.symm y)) x).ι ≫
         slice.map (𝟙 Δ[0]) f (by rw [Category.id_comp, yonedaEquiv_symm_comp]) =
@@ -913,8 +964,9 @@ open MonoidalCategory CartesianMonoidalCategory
 
 variable {K : SSet.{u}}
 
-/-- Two families of vertices of `Hom^R_X(x, y)` that are homotopic in `X_{/y}` by a homotopy
-lying over the constant map at `x` are homotopic in `Hom^R_X(x, y)`. -/
+/-- Two families of vertices of $`\operatorname{Hom}^R_X(x, y)` that are homotopic in $`X_{/y}` by a
+homotopy lying over the constant map at {lean}`x` are homotopic in $`\operatorname{Hom}^R_X(x, y)`.
+-/
 lemma nonempty_homotopy_of_toSliceModel {a b : K ⟶ (X.rightMappingSpace x y : SSet.{u})}
     (H : Homotopy (a ≫ toSliceModel x y) (b ≫ toSliceModel x y))
     (hH : H.h ≫ sliceModelπ X y = const x) : Nonempty (Homotopy a b) := by
@@ -927,21 +979,23 @@ lemma nonempty_homotopy_of_toSliceModel {a b : K ⟶ (X.rightMappingSpace x y : 
   · rw [← cancel_mono (toSliceModel x y), Category.assoc, hL, h₀]
   · rw [← cancel_mono (toSliceModel x y), Category.assoc, hL, h₁]
 
-/-- Every vertex of `X_{/y}` over `x` is the image of a vertex of `Hom^R_X(x, y)`. -/
+/-- Every vertex of $`X_{/y}` over {lean}`x` is the image of a vertex of
+$`\operatorname{Hom}^R_X(x, y)`. -/
 lemma exists_toSliceModel_app_eq (w : (sliceModel X y : SSet.{u}) _⦋0⦌)
     (hw : (sliceModelπ X y).app _ w = x) :
     ∃ s : (X.rightMappingSpace x y : SSet.{u}) _⦋0⦌, (toSliceModel x y).app _ s = w :=
   ⟨(sliceModelFiberIso x y).hom.app _ (fiber.basePoint _ hw), by
     rw [← NatTrans.comp_app_apply, sliceModelFiberIso_hom_toSliceModel, fiber.ι_app_basePoint]⟩
 
-/-- The image in `X_{/y}` of a vertex of `Hom^R_X(x, y)` lies over `x`. -/
+/-- The image in $`X_{/y}` of a vertex of $`\operatorname{Hom}^R_X(x, y)` lies over {lean}`x`. -/
 lemma sliceModelπ_app_toSliceModel_app (s : (X.rightMappingSpace x y : SSet.{u}) _⦋0⦌) :
     (sliceModelπ X y).app _ ((toSliceModel x y).app _ s) = x := by
   rw [← NatTrans.comp_app_apply, toSliceModel_sliceModelπ]
   simp
 
 variable (y) in
-/-- The vertex of `Hom^R_X(y, y)` given by the identity edge is the cone vertex of `X_{/y}`. -/
+/-- The vertex of $`\operatorname{Hom}^R_X(y, y)` given by the identity edge is the cone vertex of
+$`X_{/y}`. -/
 lemma toSliceModel_app_obj₀Equiv_symm_id :
     (toSliceModel y y).app _ (obj₀Equiv.symm (Edge.id y)) = sliceModelVertex y := by
   refine Subtype.ext ((toSliceModel_app_val _).trans ?_)
@@ -950,8 +1004,9 @@ lemma toSliceModel_app_obj₀Equiv_symm_id :
   -- `joinVertex.obj ⦋0⦌` is `⦋1⦌` by definition.
   rfl
 
-/-- The whiskered inclusion of `Hom^R_X(x, y) × Δ[1]` into `X_{/y} × Δ[1]`, followed by the
-whiskered projection to `X × Δ[1]`, is the constant family of the identity of `Δ[1]` at `x`. -/
+/-- The whiskered inclusion of $`\operatorname{Hom}^R_X(x, y) \times \Delta[1]` into
+$`X_{/y} \times \Delta[1]`, followed by the whiskered projection to $`X \times \Delta[1]`, is the
+constant family of the identity of $`\Delta[1]` at {lean}`x`. -/
 @[reassoc]
 lemma toSliceModel_whiskerRight_sliceModelπ_whiskerRight :
     toSliceModel x y ▷ Δ[1] ≫ sliceModelπ X y ▷ Δ[1] =
@@ -972,8 +1027,9 @@ end sliceModel
 
 section ulift
 
-/-- A simplex of `joinVertex.op ⋙ uliftFunctor.obj X` lies in the right mapping space between
-`ULift.up x` and `ULift.up y` if and only if its lowered simplex lies in `Hom^R_X(x, y)`. -/
+/-- A simplex of {lean}`joinVertex.op ⋙ uliftFunctor.obj X` lies in the right mapping space between
+{lean}`ULift.up x` and {lean}`ULift.up y` if and only if its lowered simplex lies in
+$`\operatorname{Hom}^R_X(x, y)`. -/
 @[simp]
 theorem mem_uliftFunctor_obj_iff {m : SimplexCategoryᵒᵖ}
     (σ : (joinVertex.op ⋙ uliftFunctor.{v, u}.obj X).obj m) :
@@ -982,8 +1038,8 @@ theorem mem_uliftFunctor_obj_iff {m : SimplexCategoryᵒᵖ}
   and_congr ULift.ext_iff ULift.ext_iff
 
 variable (x y) in
-/-- **Right mapping spaces commute with universe lifts**: the right mapping space between lifted
-vertices in `uliftFunctor.obj X` is the universe lift of `Hom^R_X(x, y)`. -/
+/-- *Right mapping spaces commute with universe lifts*: the right mapping space between lifted
+vertices in {lean}`uliftFunctor.obj X` is the universe lift of $`\operatorname{Hom}^R_X(x, y)`. -/
 def uliftIso :
     ((uliftFunctor.{v, u}.obj X).rightMappingSpace (ULift.up x) (ULift.up y) : SSet.{max u v}) ≅
       uliftFunctor.{v, u}.obj (X.rightMappingSpace x y : SSet.{u}) where
@@ -994,7 +1050,9 @@ def uliftIso :
     { app _ := ↾fun s ↦ ⟨ULift.up s.down.val, (mem_uliftFunctor_obj_iff _).2 s.down.property⟩
       naturality _ _ _ := rfl }
 
-/-- Lowering the image of a simplex under `uliftIso.hom` lowers the underlying simplex of `X`. -/
+/-- Lowering the image of a simplex under {lean}`(uliftIso x y).hom` lowers the underlying simplex
+of {lean}`X`.
+-/
 @[simp]
 theorem uliftIso_hom_app_down_coe {m : SimplexCategoryᵒᵖ}
     (s : ((uliftFunctor.{v, u}.obj X).rightMappingSpace (ULift.up x) (ULift.up y) :
@@ -1003,7 +1061,8 @@ theorem uliftIso_hom_app_down_coe {m : SimplexCategoryᵒᵖ}
       (X.rightMappingSpace x y : SSet.{u}).obj m).val = s.val.down :=
   (rfl)
 
-/-- The inverse of `uliftIso` lifts the underlying simplex of `X` via `ULift.up`. -/
+/-- The inverse of {name}`uliftIso` lifts the underlying simplex of {lean}`X` via {name}`ULift.up`.
+-/
 @[simp]
 theorem uliftIso_inv_app_coe {m : SimplexCategoryᵒᵖ}
     (s : (uliftFunctor.{v, u}.obj (X.rightMappingSpace x y : SSet.{u})).obj m) :
@@ -1022,7 +1081,7 @@ private theorem map_uliftFunctor_map_app_down_coe {Y : SSet.{u}} (f : X ⟶ Y)
     (uliftFunctor_map_app_down f s.val)
 
 variable (x y) in
-/-- `uliftIso.hom` is natural in the ambient simplicial set. -/
+/-- {lean}`(uliftIso x y).hom` is natural in the ambient simplicial set. -/
 @[reassoc]
 theorem map_comp_uliftIso_hom {Y : SSet.{u}} (f : X ⟶ Y) :
     map (ULift.up x) (ULift.up y) (uliftFunctor.{v, u}.map f) ≫
@@ -1041,7 +1100,7 @@ theorem map_comp_uliftIso_hom {Y : SSet.{u}} (f : X ⟶ Y) :
   rw [map_app_coe, uliftIso_hom_app_down_coe]
 
 variable (x y) in
-/-- `uliftIso.inv` is natural in the ambient simplicial set. -/
+/-- {lean}`(uliftIso x y).inv` is natural in the ambient simplicial set. -/
 @[reassoc]
 theorem uliftIso_inv_comp_map {Y : SSet.{u}} (f : X ⟶ Y) :
     (uliftIso.{u, v} x y).inv ≫ map (ULift.up x) (ULift.up y) (uliftFunctor.{v, u}.map f) =
@@ -1060,14 +1119,17 @@ section over
 
 variable {Y S : SSet.{u}}
 
-/-- For a map `p : X ⟶ S`, vertices `x` and `y` of `X` and an edge `e : p x ⟶ p y` of `S`, the
-space `Hom^R_X(x, y)_e` of maps from `x` to `y` lying over `e`: the fiber over `e` of the map of
-right mapping spaces `Hom^R_X(x, y) ⟶ Hom^R_S(p x, p y)` induced by `p`. -/
+/-- For a map $`p : X \longrightarrow S`, vertices {lean}`x` and {lean}`y` of {lean}`X` and an edge
+$`e : p x \longrightarrow p y` of {name}`S`, the space $`\operatorname{Hom}^R_X(x, y)_e` of maps
+from {lean}`x` to {lean}`y` lying over {lean}`e`: the fiber over {lean}`e` of the map of right
+mapping spaces $`\operatorname{Hom}^R_X(x, y) \longrightarrow \operatorname{Hom}^R_S(p x, p y)`
+induced by {lean}`p`. -/
 def rightMappingSpaceOver (p : X ⟶ S) {x y : X _⦋0⦌} (e : Edge (p.app _ x) (p.app _ y)) :
     (X.rightMappingSpace x y : SSet.{u}).Subcomplex :=
   fiber (rightMappingSpace.map x y p) (rightMappingSpace.obj₀Equiv.symm e)
 
-/-- `Hom^R_X(x, y)_e` is the fiber over `e` of the map of right mapping spaces induced by `p`. -/
+/-- $`\operatorname{Hom}^R_X(x, y)_e` is the fiber over {lean}`e` of the map of right mapping spaces
+induced by {lean}`p`. -/
 theorem rightMappingSpaceOver_eq_fiber (p : X ⟶ S) {x y : X _⦋0⦌}
     (e : Edge (p.app _ x) (p.app _ y)) :
     rightMappingSpaceOver p e =
@@ -1078,22 +1140,23 @@ namespace rightMappingSpaceOver
 
 variable {p : X ⟶ S}
 
-/-- Along an isomorphism `p`, the spaces of maps lying over an edge are points. -/
+/-- Along an isomorphism {lean}`p`, the spaces of maps lying over an edge are points. -/
 noncomputable def isTerminalOfIsIso (p : X ⟶ S) [IsIso p] {x y : X _⦋0⦌}
     (e : Edge (p.app _ x) (p.app _ y)) :
     Limits.IsTerminal (rightMappingSpaceOver p e : SSet.{u}) :=
   fiber.isTerminalOfIsIso _ _
 
-/-- A vertex of `Hom^R_X(x, y)` lies over `e` exactly when `p` sends the corresponding edge
-to `e`. -/
+/-- A vertex of $`\operatorname{Hom}^R_X(x, y)` lies over {lean}`e` exactly when {lean}`p` sends the
+corresponding edge to {lean}`e`. -/
 lemma mem_obj₀_iff (e : Edge (p.app _ x) (p.app _ y))
     (s : (X.rightMappingSpace x y : SSet.{u}) _⦋0⦌) :
     s ∈ (rightMappingSpaceOver p e).obj (op ⦋0⦌) ↔ (rightMappingSpace.obj₀Equiv s).map p = e := by
   rw [rightMappingSpaceOver, mem_fiber_iff, ← Equiv.apply_eq_iff_eq rightMappingSpace.obj₀Equiv]
   simp [SimplexCategory.const_eq_id]
 
-/-- Over a strict Segal simplicial set, such as the nerve of a category, a map to `Hom^R_X(x, y)`
-lands in `Hom^R_X(x, y)_e` as soon as its vertices do. -/
+/-- Over a strict Segal simplicial set, such as the nerve of a category, a map to
+$`\operatorname{Hom}^R_X(x, y)` lands in $`\operatorname{Hom}^R_X(x, y)_e` as soon as its vertices
+do. -/
 lemma range_le_iff [S.IsStrictSegal] {K : SSet.{u}} (g : K ⟶ (X.rightMappingSpace x y : SSet.{u}))
     (e : Edge (p.app _ x) (p.app _ y)) :
     Subcomplex.range g ≤ rightMappingSpaceOver p e ↔
@@ -1104,9 +1167,10 @@ lemma range_le_iff [S.IsStrictSegal] {K : SSet.{u}} (g : K ⟶ (X.rightMappingSp
   rw [rightMappingSpaceOver, mem_fiber_iff] at hk
   simpa using hk
 
-/-- A map `F : X ⟶ Y` over `S` sends maps lying over an edge `e` of `S` to maps lying over `e`:
-it restricts the map of right mapping spaces `SSet.rightMappingSpace.map`. The edge `e'` is `e`
-with its endpoints written as images under `q` of vertices of `Y`. -/
+/-- A map $`F : X \longrightarrow Y` over {name}`S` sends maps lying over an edge {lean}`e` of
+{name}`S` to maps lying over {lean}`e`: it restricts the map of right mapping spaces
+{name}`SSet.rightMappingSpace.map`. The edge {lean}`e'` is {lean}`e` with its endpoints written as
+images under {lean}`q` of vertices of {lean}`Y`. -/
 def map {q : Y ⟶ S} (F : X ⟶ Y) (hF : F ≫ q = p) {e : Edge (p.app _ x) (p.app _ y)}
     {e' : Edge (q.app _ (F.app _ x)) (q.app _ (F.app _ y))} (he : e'.edge = e.edge) :
     (rightMappingSpaceOver p e : SSet.{u}) ⟶ (rightMappingSpaceOver q e' : SSet.{u}) :=

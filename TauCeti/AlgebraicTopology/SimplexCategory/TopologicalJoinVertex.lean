@@ -8,13 +8,16 @@ module
 public import Mathlib.AlgebraicTopology.TopologicalSimplex
 public import TauCeti.AlgebraicTopology.SimplexCategory.JoinVertex
 import TauCeti.AlgebraicTopology.TopologicalSimplex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moving to the final vertex of a topological simplex
 
-`SimplexCategory.toTopMoveToLast` moves a point of a simplex along a straight line from its
+{forward}`SimplexCategory.toTopMoveToLast` moves a point of a simplex along a straight line from its
 image in the join with a final vertex to that vertex. It is jointly continuous and natural
-for the simplex maps extended by `SimplexCategory.joinVertex`.
+for the simplex maps extended by {name}`SimplexCategory.joinVertex`.
 -/
 
 public noncomputable section

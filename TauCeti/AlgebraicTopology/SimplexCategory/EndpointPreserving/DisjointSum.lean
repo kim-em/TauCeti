@@ -8,14 +8,17 @@ module
 public import TauCeti.AlgebraicTopology.SimplexCategory.EndpointPreserving
 public import Mathlib.AlgebraicTopology.SimplexCategory.Augmented.Monoidal
 public import Mathlib.CategoryTheory.Products.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Disjoint ordinal sum with both endpoints preserved
 
-The ordinal sum of a bottom-preserving map and a top-preserving map preserves
-both endpoints. The resulting functor `botTopOrdinalSum` takes `⦋n⦌, ⦋m⦌` to
-`⦋n + m + 1⦌`. Its two blocks remain disjoint, including when either factor is
-`⦋0⦌`. Restriction to the two blocks characterizes the resulting map.
+The ordinal sum of a bottom-preserving map and a top-preserving map preserves both endpoints. The
+resulting functor {forward (full := TauCeti.SimplexCategory.botTopOrdinalSum)}`botTopOrdinalSum`
+takes $`[n], [m]` to $`[n + m + 1]`. Its two blocks remain disjoint, including when either factor is
+$`[0]`. Restriction to the two blocks characterizes the resulting map.
 
 This is the finite-ordinal operation for composing a top-preserving and a
 bottom-preserving hom in the walking adjunction, with output in the interval
@@ -25,14 +28,14 @@ The identification with walking-adjunction cells is separate from this
 construction.
 
 The underlying ordinal sum is Robin Carlier's monoidal structure on
-`AugmentedSimplexCategory` in Mathlib; no new monotone-map construction is needed.
+{name}`AugmentedSimplexCategory` in Mathlib; no new monotone-map construction is needed.
 
 ## References
 
-* S. Schanuel and R. Street, *The free adjunction*, Cahiers de Topologie et
-  Géométrie Différentielle Catégoriques **27** (1986), 81–83.
+* S. Schanuel and R. Street, _The free adjunction_, Cahiers de Topologie et
+  Géométrie Différentielle Catégoriques *27* (1986), 81–83.
 * E. Riehl and D. Verity, *Homotopy coherent adjunctions and the formal theory of
-  monads*, Advances in Mathematics **286** (2016), §3.3.
+  monads*, Advances in Mathematics *286* (2016), §3.3.
 -/
 
 public section

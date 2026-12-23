@@ -12,58 +12,63 @@ public import TauCeti.AlgebraicTopology.SimplicialSet.Discrete
 public import TauCeti.AlgebraicTopology.SimplicialSet.Nerve.Prod
 public import TauCeti.AlgebraicTopology.SimplicialSet.Nerve.ULift
 public import TauCeti.AlgebraicTopology.SimplicialSet.Nerve.WeaklyContractible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sifted quasicategories
 
-A quasicategory `K` is *sifted* (`SSet.IsSifted`) when it is nonempty and its diagonal
-`K ⟶ K ⊗ K` is final in the sense of `SSet.IsFinal`. Sifted quasicategories index the sifted
-colimits of HTT §5.5.8; the basic example is the nerve of `SimplexCategoryᵒᵖ`, which indexes
-geometric realizations of simplicial objects.
+A quasicategory $`K` is _sifted_ ({forward}`SSet.IsSifted`) when it is nonempty and its diagonal
+$`K \longrightarrow K \otimes K` is final in the sense of {name}`SSet.IsFinal`. Sifted
+quasicategories index the sifted colimits of HTT §5.5.8; the basic example is the nerve of
+{lean}`SimplexCategoryᵒᵖ`, which indexes geometric realizations of simplicial objects.
 
-The definition is stated for quasicategories only. For a general simplicial set the condition is
-not Lurie's notion (HTT Definition 5.5.8.1), which asks for a cofinal diagonal and is invariant
-under categorical equivalence: the inner horn `Λ[2, 1]` is sifted in Lurie's sense, since its
-inclusion into `Δ[2]` is a categorical equivalence and `Δ[2]` is sifted, but its diagonal is not
-final in the sense of `SSet.IsFinal`, since the product has no edge from the vertex `(2, 0)` to a
-vertex of the diagonal. Neither claim about `Λ[2, 1]` is proved here.
+The definition is stated for quasicategories only. For a general simplicial set the condition is not
+Lurie's notion (HTT Definition 5.5.8.1), which asks for a cofinal diagonal and is invariant under
+categorical equivalence: the inner horn $`\Lambda[2, 1]` is sifted in Lurie's sense, since its
+inclusion into $`\Delta[2]` is a categorical equivalence and $`\Delta[2]` is sifted, but its
+diagonal is not final in the sense of {name}`SSet.IsFinal`, since the product has no edge from the
+vertex $`(2, 0)` to a vertex of the diagonal. Neither claim about $`\Lambda[2, 1]` is proved here.
 
 ## The simplex category
 
-The main result is HTT Lemma 5.5.8.4: the nerve of `SimplexCategoryᵒᵖ` is sifted
-(`SSet.isSifted_nerve_simplexCategory_op`), also after lifting it to any universe
-(`SSet.isSifted_uliftFunctor_nerve_simplexCategory_op`), which is the form needed to index
-diagrams in a large quasicategory. Since the nerve of `D × D` is the product of two copies of
-the nerve of `D`, the nerve of a nonempty category `D` is sifted exactly when the nerve of its
-diagonal functor `D ⥤ D × D` is final (`SSet.isSifted_nerve_iff`). By the criterion
-`CategoryTheory.Functor.isFinal_nerveMap_iff` for nerves, the nerve of the diagonal functor of
-`SimplexCategoryᵒᵖ` is final
-(`SSet.isFinal_nerveMap_diag_simplexCategory_op`) because, for all `m` and `n`, the category of
-objects `⦋k⦌` with maps `⦋k⦌ ⟶ ⦋m⦌` and `⦋k⦌ ⟶ ⦋n⦌` has a weakly contractible nerve. Lurie
-deduces this from the comparison of a simplicial set with the nerve of its category of simplices.
-Here it follows from a zigzag of natural transformations instead: appending the last vertices
-`m` and `n` to a simplex `⦋k⦌ ⟶ ⦋m⦌ × ⦋n⦌` gives a simplex `⦋k + 1⦌ ⟶ ⦋m⦌ × ⦋n⦌`, which
-contains the original simplex as its first face and the vertex `(m, n)` as its last vertex.
-These two inclusions are natural transformations joining the identity functor to a constant
-functor (`CategoryTheory.Zigzag.isWeaklyContractible_nerve`).
+The main result is HTT Lemma 5.5.8.4: the nerve of {lean}`SimplexCategoryᵒᵖ` is sifted
+({forward}`SSet.isSifted_nerve_simplexCategory_op`), also after lifting it to any universe
+({forward}`SSet.isSifted_uliftFunctor_nerve_simplexCategory_op`), which is the form needed to index
+diagrams in a large quasicategory. Since the nerve of $`D \times D` is the product of two copies of
+the nerve of $`D`, the nerve of a nonempty category $`D` is sifted exactly when the nerve of its
+diagonal functor $`D \to D \times D` is final ({forward}`SSet.isSifted_nerve_iff`). By the criterion
+{name}`CategoryTheory.Functor.isFinal_nerveMap_iff` for nerves, the nerve of the diagonal functor of
+{lean}`SimplexCategoryᵒᵖ` is final ({forward}`SSet.isFinal_nerveMap_diag_simplexCategory_op`)
+because, for all $`m` and $`n`, the category of objects $`[k]` with maps $`[k] \to [m]` and
+$`[k] \to [n]` has a weakly contractible nerve. Lurie deduces this from the comparison of a
+simplicial set with the nerve of its category of simplices. Here it follows from a zigzag of natural
+transformations instead: appending the last vertices $`m` and $`n` to a simplex
+$`[k] \to [m] \times [n]` gives a simplex $`[k + 1] \to [m] \times [n]`, which contains the original
+simplex as its first face and the vertex $`(m, n)` as its last vertex. These two inclusions are
+natural transformations joining the identity functor to a constant functor
+({name}`CategoryTheory.Zigzag.isWeaklyContractible_nerve`).
 
-The argument only uses an endofunctor `J` of the indexing category with natural transformations
-from `J` to the identity, componentwise split epimorphisms, and from `J` to a constant functor
-(`CategoryTheory.Functor.isSifted_nerve_of_natTrans`); for `SimplexCategoryᵒᵖ`, `J` is the join
-with a final vertex `SimplexCategory.joinVertex`. A category with a terminal object is an instance
-with `J` the identity functor (`CategoryTheory.Limits.IsTerminal.isSifted_nerve`).
+The argument only uses an endofunctor $`J` of the indexing category with natural transformations
+from $`J` to the identity, componentwise split epimorphisms, and from $`J` to a constant functor
+({forward}`CategoryTheory.Functor.isSifted_nerve_of_natTrans`); for {lean}`SimplexCategoryᵒᵖ`, $`J`
+is the join with a final vertex {name}`SimplexCategory.joinVertex`. A category with a terminal
+object is an instance with $`J` the identity functor
+({forward}`CategoryTheory.Limits.IsTerminal.isSifted_nerve`).
 
 ## Checks
 
-`Δ[0]` is sifted (`SSet.isSifted_stdSimplex_zero`), and a discrete simplicial set is sifted exactly
-when it has exactly one vertex (`SSet.isSifted_const_iff`). In particular the empty simplicial set
-and the simplicial set with two vertices and no nondegenerate edge are not sifted
-(`SSet.not_isSifted_const_of_isEmpty`, `SSet.not_isSifted_const_of_nontrivial`): in the latter, no
-edge leaves the vertex `(0, 1)` of the product for a vertex of the diagonal.
+$`\Delta[0]` is sifted ({forward}`SSet.isSifted_stdSimplex_zero`), and a discrete simplicial set is
+sifted exactly when it has exactly one vertex ({forward}`SSet.isSifted_const_iff`). In particular
+the empty simplicial set and the simplicial set with two vertices and no nondegenerate edge are not
+sifted ({forward}`SSet.not_isSifted_const_of_isEmpty`,
+{forward}`SSet.not_isSifted_const_of_nontrivial`): in the latter, no edge leaves the vertex
+$`(0, 1)` of the product for a vertex of the diagonal.
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, Definition 5.5.8.1 and Lemma 5.5.8.4.
+* J. Lurie, _Higher Topos Theory_, Definition 5.5.8.1 and Lemma 5.5.8.4.
 -/
 
 public section
@@ -75,12 +80,13 @@ open CategoryTheory Limits MonoidalCategory CartesianMonoidalCategory MorphismPr
 
 namespace SSet
 
-/-- A quasicategory `K` is *sifted* when it is nonempty and its diagonal `K ⟶ K ⊗ K` is final. -/
+/-- A quasicategory {lean}`K` is _sifted_ when it is nonempty and its diagonal
+$`K \longrightarrow K \otimes K` is final. -/
 class IsSifted (K : SSet.{u}) [K.Quasicategory] : Prop where
   nonempty : K.Nonempty
   isFinal_diag : IsFinal (lift (𝟙 K) (𝟙 K))
 
-/-- Unfolding `SSet.IsSifted`: `K` is sifted when it is nonempty with final diagonal. -/
+/-- Unfolding {name}`SSet.IsSifted`: {lean}`K` is sifted when it is nonempty with final diagonal. -/
 lemma isSifted_iff (K : SSet.{u}) [K.Quasicategory] :
     IsSifted K ↔ K.Nonempty ∧ IsFinal (lift (𝟙 K) (𝟙 K)) :=
   ⟨fun h ↦ ⟨h.nonempty, h.isFinal_diag⟩, fun h ↦ ⟨h.1, h.2⟩⟩
@@ -96,11 +102,11 @@ lemma IsSifted.of_iso {K L : SSet.{u}} [K.Quasicategory] [L.Quasicategory] (e : 
     isFinal_postcomp_iff_of_rlp_monomorphisms (rlp_of_isIso _ _)]
   exact IsSifted.isFinal_diag
 
-/-- The diagonal of `Δ[0]` is an isomorphism, with inverse either projection. -/
+/-- The diagonal of $`\Delta[0]` is an isomorphism, with inverse either projection. -/
 instance isIso_lift_id_stdSimplex_zero : IsIso (lift (𝟙 (Δ[0] : SSet.{u})) (𝟙 Δ[0])) :=
   ⟨fst _ _, by simp, by ext : 1 <;> exact stdSimplex.ext₀⟩
 
-/-- `Δ[0]` is sifted. -/
+/-- $`\Delta[0]` is sifted. -/
 instance isSifted_stdSimplex_zero : IsSifted (Δ[0] : SSet.{u}) := by
   refine ⟨⟨stdSimplex.obj₀Equiv.symm 0⟩, ?_⟩
   have h : lift (𝟙 (Δ[0] : SSet.{u})) (𝟙 Δ[0]) =
@@ -137,8 +143,8 @@ lemma not_isSifted_const_of_nontrivial (ι : Type u) [Nontrivial ι] :
   rw [isSifted_const_iff]
   exact fun ⟨h⟩ ↦ not_subsingleton ι inferInstance
 
-/-- The nerve of a category `D` is sifted exactly when `D` is nonempty and the nerve of its
-diagonal functor `D ⥤ D × D` is final. -/
+/-- The nerve of a category {lean}`D` is sifted exactly when {lean}`D` is nonempty and the nerve of
+its diagonal functor {lean}`D ⥤ D × D` is final. -/
 theorem isSifted_nerve_iff (D : Type u) [Category.{u} D] :
     IsSifted (nerve D) ↔ Nonempty D ∧ IsFinal (nerveMap (Functor.diag D)) := by
   rw [isSifted_iff, ← nerve.nerveMap_diag_comp_prodIso_hom,
@@ -149,8 +155,9 @@ end SSet
 
 namespace CategoryTheory.Functor
 
-/-- The nerve of `D` is sifted when `D` has an endofunctor `J` with natural transformations to the
-identity functor, componentwise split epimorphisms, and to a constant functor. -/
+/-- The nerve of {lean}`D` is sifted when {lean}`D` has an endofunctor {lean}`J` with natural
+transformations to the identity functor, componentwise split epimorphisms, and to a constant
+functor. -/
 theorem isSifted_nerve_of_natTrans {D : Type u} [Category.{u} D] (J : D ⥤ D) (ι : J ⟶ 𝟭 D)
     [∀ Y, IsSplitEpi (ι.app Y)] {d : D} (τ : J ⟶ (Functor.const D).obj d) :
     SSet.IsSifted (nerve D) :=
@@ -172,8 +179,8 @@ namespace SSet
 
 open SimplexCategory
 
-/-- **HTT Lemma 5.5.8.4**, in the form of a final diagonal: the nerve of the diagonal functor of
-`SimplexCategoryᵒᵖ` is final. -/
+/-- *HTT Lemma 5.5.8.4*, in the form of a final diagonal: the nerve of the diagonal functor of
+{lean}`SimplexCategoryᵒᵖ` is final. -/
 theorem isFinal_nerveMap_diag_simplexCategory_op :
     IsFinal (nerveMap (Functor.diag SimplexCategoryᵒᵖ)) := by
   -- The components are the opposites of the split monomorphisms `joinVertexInl`.
@@ -183,12 +190,12 @@ theorem isFinal_nerveMap_diag_simplexCategory_op :
   exact Functor.isFinal_nerveMap_diag_of_natTrans _ (NatTrans.op joinVertexInlNatTrans)
     (d := op ⦋0⦌) (NatTrans.op joinVertexInrNatTrans)
 
-/-- **HTT Lemma 5.5.8.4**: the nerve of `SimplexCategoryᵒᵖ` is sifted. -/
+/-- *HTT Lemma 5.5.8.4*: the nerve of {lean}`SimplexCategoryᵒᵖ` is sifted. -/
 instance isSifted_nerve_simplexCategory_op : IsSifted (nerve SimplexCategoryᵒᵖ) :=
   (isSifted_nerve_iff _).2 ⟨⟨op ⦋0⦌⟩, isFinal_nerveMap_diag_simplexCategory_op⟩
 
-/-- **HTT Lemma 5.5.8.4**, in any universe: the nerve of `SimplexCategoryᵒᵖ`, lifted to the
-universe `u`, is sifted. -/
+/-- *HTT Lemma 5.5.8.4*, in any universe: the nerve of {lean}`SimplexCategoryᵒᵖ`, lifted to the
+universe $`u`, is sifted. -/
 instance isSifted_uliftFunctor_nerve_simplexCategory_op :
     IsSifted (uliftFunctor.{u}.obj (nerve SimplexCategoryᵒᵖ)) := by
   let e := AsSmall.equiv.{0, 0, u} (C := SimplexCategoryᵒᵖ)

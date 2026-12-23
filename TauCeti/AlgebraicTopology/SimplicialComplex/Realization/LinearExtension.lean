@@ -10,74 +10,82 @@ public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Basic
 import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.LinearAlgebra.Dimension.Finite
 import TauCeti.Analysis.Convex.Combination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear extension of vertex data over a realization
 
-A family `p : ι → E` of points of a real vector space, indexed by the vertices of an abstract
-simplicial complex `K`, extends to the map `K.linearExtension p : |K| → E` sending a point with
-barycentric coordinates `x` to the combination `∑ v, x v • p v`. It takes the value `p v` at the
-vertex `v`, is linear in barycentric coordinates on every closed simplex, and is continuous as soon
-as addition and real scalar multiplication on `E` are.
+A family $`p : \iota \to E` of points of a real vector space, indexed by the vertices of an abstract
+simplicial complex $`K`, extends to the map $`\operatorname{linearExtension}_K(p) : |K| \to E`
+sending a point with barycentric coordinates $`x` to the combination $`\sum_v x(v) \cdot p(v)`. It
+takes the value $`p(v)` at the vertex $`v`, is linear in barycentric coordinates on every closed
+simplex, and is continuous as soon as addition and real scalar multiplication on $`E` are.
 
 This is the common construction behind secant maps of maps out of a realization, where
-`p = f ∘ vertex K`, and behind the comparison map from the realization of the vertex scheme of a
-geometric complex to its ambient space, where `p` is the inclusion of the vertices.
+$`p = f \circ \operatorname{vertex}(K)`, and behind the comparison map from the realization of the
+vertex scheme of a geometric complex to its ambient space, where $`p` is the inclusion of the
+vertices.
 
 An injective linear extension is affinely independent on every face: it is injective on the
 closed simplex of the face, so it carries the affinely independent vertices of that simplex to
-affinely independent points. When the values are points of another realization `|L|`, they are
-then linearly independent, since they lie on the hyperplane of coordinate sum `1`, and the
-extension does not lower dimensions: its value at `x` has at least as many nonzero barycentric
-coordinates as `x`. This applies to homeomorphisms of realizations which are linear on simplices,
+affinely independent points. When the values are points of another realization $`|L|`, they are
+then linearly independent, since they lie on the hyperplane of coordinate sum $`1`, and the
+extension does not lower dimensions: its value at $`x` has at least as many nonzero barycentric
+coordinates as $`x`. This applies to homeomorphisms of realizations which are linear on simplices,
 such as the canonical homeomorphism of a subdivision.
 
 ## Main definitions
 
-* `AbstractSimplicialComplex.linearExtension K p`: the extension of `p` linear in barycentric
-  coordinates on every closed simplex.
-* `AbstractSimplicialComplex.secantMap K f`: the secant map of `f : Realization K → E`, the
-  linear extension of its values at the vertices.
+* {forward}`AbstractSimplicialComplex.linearExtension` applied to $`K` and $`p`: the extension of
+  $`p` linear in barycentric coordinates on every closed simplex.
+* {forward}`AbstractSimplicialComplex.secantMap` applied to $`K` and $`f`: the secant map of
+  {forward_lean (ns := AbstractSimplicialComplex)}`(f : Realization K → E)`, the linear extension of
+  its values at the vertices.
 
 ## Main results
 
-* `AbstractSimplicialComplex.linearExtension_vertex`: the extension takes the value `p v` at the
-  vertex `v`.
-* `AbstractSimplicialComplex.injOn_linearCombination_space`,
-  `AbstractSimplicialComplex.injective_of_injective_linearExtension`: injectivity of the extension
-  passes to the linear combination of `p` on the standard geometric complex and to `p` itself.
-* `AbstractSimplicialComplex.linearExtension_faceInclusion`: on a closed simplex the extension is
-  the combination of the values of `p` at its vertices.
-* `AbstractSimplicialComplex.range_linearExtension_comp_faceInclusion`: the image of a closed
-  simplex is the convex hull of the vertex data on that face.
-* `AbstractSimplicialComplex.eq_linearExtension`: uniqueness from the formula on each closed face.
-* `AbstractSimplicialComplex.eq_linearExtension_of_support_subset`: the formula on one closed face
-  gives agreement with the linear extension on all of its faces.
-* `AbstractSimplicialComplex.comp_realizationMap_eq_linearExtension`: a map agreeing with the
-  linear extension on the polyhedron of a subcomplex is, read on that subcomplex, its linear
+* {forward}`AbstractSimplicialComplex.linearExtension_vertex`: the extension takes the value $`p(v)`
+  at the vertex $`v`.
+* {forward}`AbstractSimplicialComplex.injOn_linearCombination_space`,
+  {forward}`AbstractSimplicialComplex.injective_of_injective_linearExtension`: injectivity of the
+  extension passes to the linear combination of $`p` on the standard geometric complex and to $`p`
+  itself.
+* {forward}`AbstractSimplicialComplex.linearExtension_faceInclusion`: on a closed simplex the
+  extension is the combination of the values of $`p` at its vertices.
+* {forward}`AbstractSimplicialComplex.range_linearExtension_comp_faceInclusion`: the image of a
+  closed simplex is the convex hull of the vertex data on that face.
+* {forward}`AbstractSimplicialComplex.eq_linearExtension`: uniqueness from the formula on each
+  closed face.
+* {forward}`AbstractSimplicialComplex.eq_linearExtension_of_support_subset`: the formula on one
+  closed face gives agreement with the linear extension on all of its faces.
+* {forward}`AbstractSimplicialComplex.comp_realizationMap_eq_linearExtension`: a map agreeing with
+  the linear extension on the polyhedron of a subcomplex is, read on that subcomplex, its linear
   extension there.
-* `AbstractSimplicialComplex.continuous_linearExtension`: the extension is continuous.
-* `AbstractSimplicialComplex.secantMap_linearExtension`: taking the secant map fixes linear
+* {forward}`AbstractSimplicialComplex.continuous_linearExtension`: the extension is continuous.
+* {forward}`AbstractSimplicialComplex.secantMap_linearExtension`: taking the secant map fixes linear
   extensions.
-* `AbstractSimplicialComplex.eq_secantMap`: a map that is linear in barycentric coordinates on
-  every closed simplex, with the same vertex values as `f`, is the secant map of `f`.
-* `AbstractSimplicialComplex.secantMap_eq_self_iff`: a map is its own secant map exactly when it is
-  linear in barycentric coordinates on every closed simplex.
-* `AbstractSimplicialComplex.lineMap_secantMap_faceInclusion_eq_sum`: interpolating a map with its
-  secant map by a cut-off gives a map linear on every closed simplex on which the cut-off is one.
-* `AbstractSimplicialComplex.affineIndependent_of_injective_linearExtension`: an injective linear
-  extension is affinely independent on every face.
-* `AbstractSimplicialComplex.linearIndependent_of_injective_linearExtension`: with values in a
-  realization, it is linearly independent on every face.
-* `AbstractSimplicialComplex.card_support_le_card_support_linearExtension`: an injective linear
-  extension into a realization does not lower the number of barycentric coordinates.
+* {forward}`AbstractSimplicialComplex.eq_secantMap`: a map that is linear in barycentric coordinates
+  on every closed simplex, with the same vertex values as $`f`, is the secant map of $`f`.
+* {forward}`AbstractSimplicialComplex.secantMap_eq_self_iff`: a map is its own secant map exactly
+  when it is linear in barycentric coordinates on every closed simplex.
+* {forward}`AbstractSimplicialComplex.lineMap_secantMap_faceInclusion_eq_sum`: interpolating a map
+  with its secant map by a cut-off gives a map linear on every closed simplex on which the cut-off
+  is one.
+* {forward}`AbstractSimplicialComplex.affineIndependent_of_injective_linearExtension`: an injective
+  linear extension is affinely independent on every face.
+* {forward}`AbstractSimplicialComplex.linearIndependent_of_injective_linearExtension`: with values
+  in a realization, it is linearly independent on every face.
+* {forward}`AbstractSimplicialComplex.card_support_le_card_support_linearExtension`: an injective
+  linear extension into a realization does not lower the number of barycentric coordinates.
 
 Naturality under simplicial maps is proved in
-`TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Map`.
+{module -checked}`TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Map`.
 
 ## References
 
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Springer (1972),
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Springer (1972),
   Chapter 2 (simplicial maps and their linear extensions).
 -/
 
@@ -91,8 +99,8 @@ namespace AbstractSimplicialComplex
 
 variable {ι : Type*} {E : Type*} [AddCommMonoid E] [Module ℝ E] (K : AbstractSimplicialComplex ι)
 
-/-- The extension of vertex data `p : ι → E` over the realization of `K`, sending a point with
-barycentric coordinates `x` to the combination `∑ v, x v • p v`. -/
+/-- The extension of vertex data $`p : \iota \to E` over the realization of {lean}`K`, sending a
+point with barycentric coordinates {lean}`x` to the combination $`\sum_v x(v) \cdot p(v)`. -/
 def linearExtension (p : ι → E) (x : Realization K) : E :=
   Finsupp.linearCombination ℝ p x.val
 
@@ -104,32 +112,33 @@ theorem linearExtension_apply (p : ι → E) (x : Realization K) :
     K.linearExtension p x = Finsupp.linearCombination ℝ p x.val :=
   (rfl)
 
-/-- The linear extension takes the value `p v` at the vertex `v`. -/
+/-- The linear extension takes the value {lean}`p v` at the vertex {lean}`v`. -/
 @[simp]
 theorem linearExtension_vertex (p : ι → E) (v : ι) : K.linearExtension p (vertex K v) = p v := by
   simp [linearExtension_apply]
 
-/-- If the linear extension of `p` over `|K|` is injective, then so is the linear combination
-of `p` on the underlying space of the standard geometric complex of `K`. -/
+/-- If the linear extension of {lean}`p` over $`|K|` is injective, then so is the linear combination
+of {lean}`p` on the underlying space of the standard geometric complex of {lean}`K`. -/
 theorem injOn_linearCombination_space {p : ι → E} (hp : Injective (K.linearExtension p)) :
     InjOn (Finsupp.linearCombination ℝ p) K.standardGeometricComplex.space :=
   fun x hx y hy hxy => congrArg Subtype.val (hp (a₁ := ⟨x, hx⟩) (a₂ := ⟨y, hy⟩) <| by
     rwa [linearExtension_apply, linearExtension_apply])
 
-/-- If the linear extension of `p` over `|K|` is injective, then so is `p`. -/
+/-- If the linear extension of {lean}`p` over $`|K|` is injective, then so is {lean}`p`. -/
 theorem injective_of_injective_linearExtension {p : ι → E}
     (hp : Injective (K.linearExtension p)) : Injective p := fun v w hvw =>
   K.vertex_injective <| hp <| by rw [linearExtension_vertex, linearExtension_vertex, hvw]
 
-/-- If the barycentric support of a point lies in a finite vertex set `σ`, the linear extension
-at that point is the combination of the values of `p` at the vertices of `σ`. -/
+/-- If the barycentric support of a point lies in a finite vertex set {lean}`σ`, the linear
+extension at that point is the combination of the values of {lean}`p` at the vertices of {lean}`σ`.
+-/
 theorem linearExtension_eq_sum_of_support_subset (p : ι → E) {σ : Finset ι} {x : Realization K}
     (hx : x.val.support ⊆ σ) : K.linearExtension p x = ∑ a : σ, x.val a • p a := by
   rw [linearExtension_apply, Finsupp.linearCombination_apply_of_mem_supported ℝ hx]
   exact (Finset.sum_coe_sort σ fun a => x.val a • p a).symm
 
-/-- On a closed simplex `σ`, the linear extension is the combination of the values of `p` at the
-vertices of `σ`, weighted by the barycentric coordinates. -/
+/-- On a closed simplex {lean}`σ`, the linear extension is the combination of the values of
+{lean}`p` at the vertices of {lean}`σ`, weighted by the barycentric coordinates. -/
 theorem linearExtension_faceInclusion (p : ι → E) (σ : Face K) (x : StandardSimplex σ.val) :
     K.linearExtension p (faceInclusion K σ x) = ∑ a : σ.val, x.val a • p a := by
   have hx := (mem_range_faceInclusion_iff K σ _).mp (Set.mem_range_self x)
@@ -154,9 +163,9 @@ theorem continuous_linearExtension [TopologicalSpace E] [ContinuousAdd E] [Conti
   simp_rw [comp_def, linearExtension_faceInclusion]
   exact continuous_finsetSum _ fun a _ => (hcoord a).smul continuous_const
 
-/-- A map with the barycentric formula on one closed face `σ` agrees with the linear extension of
-the vertex data at every point whose barycentric support lies in `σ`, so in particular on the
-closed simplices of all faces of `σ`. -/
+/-- A map with the barycentric formula on one closed face {lean}`σ` agrees with the linear extension
+of the vertex data at every point whose barycentric support lies in {lean}`σ`, so in particular on
+the closed simplices of all faces of {lean}`σ`. -/
 theorem eq_linearExtension_of_support_subset {p : ι → E} {g : Realization K → E} {σ : Face K}
     (hg : ∀ x : StandardSimplex σ.val, g (faceInclusion K σ x) = ∑ a : σ.val, x.val a • p a)
     {y : Realization K} (hy : y.val.support ⊆ σ.val) : g y = K.linearExtension p y := by
@@ -171,9 +180,9 @@ theorem eq_linearExtension {p : ι → E} {g : Realization K → E}
     g = K.linearExtension p :=
   funext fun x => eq_linearExtension_of_support_subset (hg (carrier K x)) (carrier_val K x).ge
 
-/-- If `g : |K| → E` agrees with the linear extension of `p` at every point carried by a face of a
-subcomplex `L`, then `g`, read on `|L|` through the inclusion, is the linear extension of `p` over
-`|L|`. -/
+/-- If $`g : |K| \to E` agrees with the linear extension of {lean}`p` at every point carried by a
+face of a subcomplex {lean}`L`, then {lean}`g`, read on $`|L|` through the inclusion, is the linear
+extension of {lean}`p` over $`|L|`. -/
 theorem comp_realizationMap_eq_linearExtension {L : AbstractSimplicialComplex ι} (hLK : L ≤ K)
     {p : ι → E} {g : Realization K → E}
     (hg : ∀ y : Realization K, y.val.support ∈ L → g y = K.linearExtension p y) :
@@ -184,28 +193,28 @@ theorem comp_realizationMap_eq_linearExtension {L : AbstractSimplicialComplex ι
 
 variable (K)
 
-/-- The secant map of `f : |K| → E`: the map which agrees with `f` at the vertices of `K` and is
-linear in barycentric coordinates on every closed simplex, the linear extension of the values of
-`f` at the vertices. -/
+/-- The secant map of $`f : |K| \to E`: the map which agrees with {lean}`f` at the vertices of
+{lean}`K` and is linear in barycentric coordinates on every closed simplex, the linear extension of
+the values of {lean}`f` at the vertices. -/
 def secantMap (f : Realization K → E) (x : Realization K) : E :=
   K.linearExtension (fun v => f (vertex K v)) x
 
 variable {K}
 
 /-- The secant map evaluates a point of the realization as the combination, with its
-barycentric coordinates as weights, of the values of `f` at the vertices. -/
+barycentric coordinates as weights, of the values of {lean}`f` at the vertices. -/
 theorem secantMap_apply (f : Realization K → E) (x : Realization K) :
     K.secantMap f x = x.val.sum fun v t => t • f (vertex K v) :=
   (linearExtension_apply _ x).trans (Finsupp.linearCombination_apply ℝ x.val)
 
-/-- The secant map agrees with `f` at every vertex. -/
+/-- The secant map agrees with {lean}`f` at every vertex. -/
 @[simp]
 theorem secantMap_vertex (f : Realization K → E) (v : ι) :
     K.secantMap f (vertex K v) = f (vertex K v) :=
   linearExtension_vertex _ v
 
-/-- On a closed simplex `σ`, the secant map is the combination of the values of `f` at the
-vertices of `σ`, weighted by the barycentric coordinates. -/
+/-- On a closed simplex {lean}`σ`, the secant map is the combination of the values of {lean}`f` at
+the vertices of {lean}`σ`, weighted by the barycentric coordinates. -/
 theorem secantMap_faceInclusion (f : Realization K → E) (σ : Face K) (x : StandardSimplex σ.val) :
     K.secantMap f (faceInclusion K σ x) = ∑ a : σ.val, x.val a • f (vertex K a) :=
   linearExtension_faceInclusion _ σ x
@@ -228,8 +237,8 @@ theorem secantMap_secantMap (f : Realization K → E) :
     K.secantMap (K.secantMap f) = K.secantMap f :=
   secantMap_linearExtension _
 
-/-- **Uniqueness of secant maps.** A map that is linear in barycentric coordinates on every closed
-simplex, and agrees with `f` at the vertices, is the secant map of `f`. -/
+/-- *Uniqueness of secant maps.* A map that is linear in barycentric coordinates on every closed
+simplex, and agrees with {lean}`f` at the vertices, is the secant map of {lean}`f`. -/
 theorem eq_secantMap {f g : Realization K → E}
     (hg : ∀ (σ : Face K) (x : StandardSimplex σ.val),
       g (faceInclusion K σ x) = ∑ a : σ.val, x.val a • g (vertex K a))
@@ -247,9 +256,10 @@ theorem secantMap_eq_self_iff {g : Realization K → E} :
     exact secantMap_faceInclusion g σ x,
    fun hg => (eq_secantMap hg fun _ => rfl).symm⟩
 
-/-- Interpolating a map `f` with its secant map by a function `φ`, as
-`AffineMap.lineMap (f x) (K.secantMap f x) (φ x)`, gives a map which is linear in barycentric
-coordinates on every closed simplex on which `φ = 1`: there it is the secant map. -/
+/-- Interpolating a map {lean}`f` with its secant map by a function {lean}`φ`, as
+{lean}`fun x => AffineMap.lineMap (f x) (K.secantMap f x) (φ x)`, gives a map which is linear in
+barycentric coordinates on every closed simplex on which $`\varphi = 1`: there it is the secant map.
+-/
 theorem lineMap_secantMap_faceInclusion_eq_sum {E : Type*} [AddCommGroup E] [Module ℝ E]
     {f : Realization K → E} {φ : Realization K → ℝ} (σ : Face K)
     (hφ : ∀ y ∈ range (faceInclusion K σ), φ y = 1) (x : StandardSimplex σ.val) :
@@ -265,10 +275,11 @@ theorem lineMap_secantMap_faceInclusion_eq_sum {E : Type*} [AddCommGroup E] [Mod
 
 section Injective
 
-/-- **An injective linear extension is affinely independent on faces.** If the linear extension
-of `p` over `|K|` is injective, the values of `p` at the vertices of each face of `K` are affinely
-independent: the linear combination of `p` is injective on the closed simplex of the face, so it
-carries the affinely independent coordinate vectors of the face to affinely independent points. -/
+/-- *An injective linear extension is affinely independent on faces.* If the linear extension of
+{lean}`p` over $`|K|` is injective, the values of {lean}`p` at the vertices of each face of
+{lean}`K` are affinely independent: the linear combination of {lean}`p` is injective on the closed
+simplex of the face, so it carries the affinely independent coordinate vectors of the face to
+affinely independent points. -/
 theorem affineIndependent_of_injective_linearExtension {E : Type*} [AddCommGroup E] [Module ℝ E]
     {p : ι → E} (hp : Injective (K.linearExtension p)) {σ : Finset ι} (hσ : σ ∈ K) :
     AffineIndependent ℝ fun v : σ => p v := by
@@ -290,10 +301,11 @@ theorem affineIndependent_of_injective_linearExtension {E : Type*} [AddCommGroup
 
 variable {κ : Type*} {L : AbstractSimplicialComplex κ}
 
-/-- **An injective linear extension into a realization is linearly independent on faces.** If the
-linear extension over `|K|` of points `p v` of `|L|` is injective, the points `p v` at the vertices
-of each face of `K` are linearly independent in `κ →₀ ℝ`: they are affinely independent, and they
-lie on the affine hyperplane of coordinate sum `1`, which does not pass through `0`. -/
+/-- *An injective linear extension into a realization is linearly independent on faces.* If the
+linear extension over $`|K|` of points $`p(v)` of $`|L|` is injective, the points $`p(v)` at the
+vertices of each face of {lean}`K` are linearly independent in {lean}`κ →₀ ℝ`: they are affinely
+independent, and they lie on the affine hyperplane of coordinate sum $`1`, which does not pass
+through $`0`. -/
 theorem linearIndependent_of_injective_linearExtension {p : ι → Realization L}
     (hp : Injective (K.linearExtension fun v => (p v : κ →₀ ℝ))) {σ : Finset ι} (hσ : σ ∈ K) :
     LinearIndependent ℝ fun v : σ => (p v : κ →₀ ℝ) := by
@@ -309,9 +321,9 @@ theorem linearIndependent_of_injective_linearExtension {p : ι → Realization L
   rw [Finset.weightedVSub_eq_linear_combination _ hsum] at h
   exact h hg
 
-/-- If the linear extension over `|K|` of points `p v` of `|L|` takes the value `y` at `x`, the
-support of `y` contains the support of each `p v` with `v` in the support of `x`: the barycentric
-coordinates are nonnegative. -/
+/-- If the linear extension over $`|K|` of points {lean}`p v` of $`|L|` takes the value $`y` at
+{lean}`x`, the support of $`y` contains the support of each {lean}`p v` with {lean}`v` in the
+support of {lean}`x`: the barycentric coordinates are nonnegative. -/
 theorem support_subset_support_linearExtension (p : ι → Realization L) {x : Realization K} {v : ι}
     (hv : v ∈ x.val.support) :
     (p v : κ →₀ ℝ).support ⊆ (K.linearExtension (fun v => (p v : κ →₀ ℝ)) x).support := by
@@ -328,10 +340,10 @@ theorem support_subset_support_linearExtension (p : ι → Realization L) {x : R
   simp only [_root_.sum_apply, _root_.smul_apply, smul_eq_mul]
   exact (hpos.trans_le hle).ne'
 
-/-- **An injective linear extension does not lower dimensions.** If the linear extension over
-`|K|` of points of `|L|` is injective, the support of its value at `x` has at least as many
-elements as the support of `x`: the images of the vertices of the carrier of `x` are linearly
-independent vectors supported on the support of the value. -/
+/-- *An injective linear extension does not lower dimensions.* If the linear extension over $`|K|`
+of points of $`|L|` is injective, the support of its value at {lean}`x` has at least as many
+elements as the support of {lean}`x`: the images of the vertices of the carrier of {lean}`x` are
+linearly independent vectors supported on the support of the value. -/
 theorem card_support_le_card_support_linearExtension {p : ι → Realization L}
     (hp : Injective (K.linearExtension fun v => (p v : κ →₀ ℝ))) (x : Realization K) :
     x.val.support.card ≤ (K.linearExtension (fun v => (p v : κ →₀ ℝ)) x).support.card := by

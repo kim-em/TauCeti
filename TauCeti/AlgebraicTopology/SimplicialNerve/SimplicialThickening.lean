@@ -7,40 +7,59 @@ module
 
 public import Mathlib.AlgebraicTopology.SimplicialNerve
 public import TauCeti.CategoryTheory.Enriched.Ordinary.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Paths and functors out of the simplicial thickening
 
-For a linear order `J`, Mathlib's simplicial thickening `SimplicialThickening J` is the simplicial
-category `C[Δ^J]` whose mapping simplicial set from `i` to `j` is the nerve of the poset `Path i j`
-of subsets of `[i, j]` containing both endpoints. This file collects basic facts about these
-posets of paths and about chains of paths, the simplices of the mapping simplicial sets.
+For a linear order $`J`, Mathlib's simplicial thickening
+{name (full := CategoryTheory.SimplicialThickening)}`SimplicialThickening` of $`J` is the simplicial
+category $`C[\Delta^J]` whose mapping simplicial set from $`i` to $`j` is the nerve of the poset
+$`\operatorname{Path}(i, j)` of subsets of $`[i, j]` containing both endpoints. This file collects
+basic facts about these posets of paths and about chains of paths, the simplices of the mapping
+simplicial sets.
 
-It also relates simplicial functors out of `C[Δ^J]` to ordinary functors out of `J`. A functor
-`G : J ⥤ C` into a simplicial category induces a simplicial functor `ofFunctor G`, which sends
-every chain of paths from `i` to `j` to the image of the morphism `i ⟶ j`. Conversely, a simplicial
-functor `F` has an underlying functor `toFunctor F`, which sends `i ⟶ j` to the image of the path
-through every element in between. When there is at most one path between any two elements of `J`,
-these constructions are inverse equivalences.
+It also relates simplicial functors out of $`C[\Delta^J]` to ordinary functors out of $`J`. A
+functor $`G : J \to C` into a simplicial category induces a simplicial functor
+{forward (full := CategoryTheory.SimplicialThickening.ofFunctor)}`ofFunctor` $`G`, which sends every
+chain of paths from $`i` to $`j` to the image of the morphism $`i \longrightarrow j`. Conversely, a
+simplicial functor $`F` has an underlying functor
+{forward (full := CategoryTheory.SimplicialThickening.toFunctor)}`toFunctor` $`F`, which sends
+$`i \longrightarrow j` to the image of the path through every element in between. When there is at
+most one path between any two elements of $`J`, these constructions are inverse equivalences.
 
 ## Main declarations
 
-* `SimplicialThickening.Path.Icc`: the path from `i` to `j` through every element in between.
-* `SimplicialThickening.Path.subsingleton_of_forall_not_lt`: there is at most one path between
-  two elements with nothing strictly in between.
-* `SimplicialThickening.chainMk`: the chain of paths given by a monotone family of paths.
-* `SimplicialThickening.monotone_chain`: the paths of a chain increase.
-* `SimplicialThickening.isIso_eId`: the identity `𝟙_ SSet ⟶ N(Path x x)` is an isomorphism.
-* `SimplicialThickening.pathVertex`: the vertex of a mapping simplicial set given by `Path.Icc`,
-  with `pathVertex_refl` and `pathVertex_comp` relating it to identities and composition.
-* `SimplicialThickening.hom_ext_of_subsingleton`: maps into a mapping simplicial set with at most
-  one path between its endpoints are equal.
-* `SimplicialThickening.ofFunctor`: the simplicial functor `C[Δ^J] ⥤ C` induced by an ordinary
-  functor `J ⥤ C`, commuting with postcomposition (`SimplicialThickening.ofFunctor_comp`).
-* `SimplicialThickening.toFunctor`: the ordinary functor underlying a simplicial functor out of
-  `C[Δ^J]`.
-* `SimplicialThickening.functorEquiv`: simplicial functors out of `C[Δ^J]` are ordinary functors
-  out of `J`, when all posets of paths are subsingletons.
+* {forward (full := CategoryTheory.SimplicialThickening.Path.Icc)}`SimplicialThickening.Path.Icc`:
+  the path from $`i` to $`j` through every element in between.
+* {forward (full := CategoryTheory.SimplicialThickening.Path.subsingleton_of_forall_not_lt)}`SimplicialThickening.Path.subsingleton_of_forall_not_lt`:
+  there is at most one path between two elements with nothing strictly in between.
+* {forward (full := CategoryTheory.SimplicialThickening.chainMk)}`SimplicialThickening.chainMk`: the
+  chain of paths given by a monotone family of paths.
+* {forward (full := CategoryTheory.SimplicialThickening.monotone_chain)}`SimplicialThickening.monotone_chain`:
+  the paths of a chain increase.
+* {forward (full := CategoryTheory.SimplicialThickening.isIso_eId)}`SimplicialThickening.isIso_eId`:
+  the identity $`\mathbb{1}_{\mathrm{SSet}} \longrightarrow N(\operatorname{Path}(x, x))` is an
+  isomorphism.
+* {forward (full := CategoryTheory.SimplicialThickening.pathVertex)}`SimplicialThickening.pathVertex`:
+  the vertex of a mapping simplicial set given by
+  {forward (full := CategoryTheory.SimplicialThickening.Path.Icc)}`Path.Icc`, with
+  {forward (full := CategoryTheory.SimplicialThickening.pathVertex_refl)}`pathVertex_refl` and
+  {forward (full := CategoryTheory.SimplicialThickening.pathVertex_comp)}`pathVertex_comp` relating
+  it to identities and composition.
+* {forward (full := CategoryTheory.SimplicialThickening.hom_ext_of_subsingleton)}`SimplicialThickening.hom_ext_of_subsingleton`:
+  maps into a mapping simplicial set with at most one path between its endpoints are equal.
+* {forward (full := CategoryTheory.SimplicialThickening.ofFunctor)}`SimplicialThickening.ofFunctor`:
+  the simplicial functor $`C[\Delta^J] \to C` induced by an ordinary functor $`J \to C`, commuting
+  with postcomposition
+  ({forward (full := CategoryTheory.SimplicialThickening.ofFunctor_comp)}`SimplicialThickening.ofFunctor_comp`).
+* {forward (full := CategoryTheory.SimplicialThickening.toFunctor)}`SimplicialThickening.toFunctor`:
+  the ordinary functor underlying a simplicial functor out of $`C[\Delta^J]`.
+* {forward (full := CategoryTheory.SimplicialThickening.functorEquiv)}`SimplicialThickening.functorEquiv`:
+  simplicial functors out of $`C[\Delta^J]` are ordinary functors out of $`J`, when all posets of
+  paths are subsingletons.
 -/
 
 public section
@@ -56,7 +75,7 @@ variable {J : Type u} [LinearOrder J] {i j : J}
 instance : Quiver.IsThin (Path i j) :=
   fun _ _ ↦ ⟨fun _ _ ↦ InducedCategory.hom_ext (Subsingleton.elim _ _)⟩
 
-/-- The path from `i` to `j` through every element in between. -/
+/-- The path from {lean}`i` to {lean}`j` through every element in between. -/
 def Path.Icc (h : i ≤ j) : Path i j where
   I := Set.Icc i j
   left := ⟨le_rfl, h⟩
@@ -68,8 +87,9 @@ def Path.Icc (h : i ≤ j) : Path i j where
 lemma Path.Icc_I (h : i ≤ j) : (Path.Icc h).I = Set.Icc i j :=
   (rfl)
 
-/-- If no element lies strictly between `i` and `j`, there is at most one path from `i` to `j`.
-For instance, this holds for all `i` and `j` in a linear order with at most two elements. -/
+/-- If no element lies strictly between {lean}`i` and {lean}`j`, there is at most one path from
+{lean}`i` to {lean}`j`. For instance, this holds for all {lean}`i` and {lean}`j` in a linear order
+with at most two elements. -/
 lemma Path.subsingleton_of_forall_not_lt (h : ∀ k, i < k → ¬k < j) : Subsingleton (Path i j) := by
   have key (p q : Path i j) (k : J) (hk : k ∈ p.I) : k ∈ q.I := by
     rcases (p.left_le k hk).eq_or_lt with rfl | hik
@@ -83,8 +103,9 @@ lemma Path.subsingleton_of_forall_not_lt (h : ∀ k, i < k → ¬k < j) : Subsin
 instance (a : J) : Subsingleton (Path a a) :=
   Path.subsingleton_of_forall_not_lt fun _ h₁ h₂ ↦ lt_asymm h₁ h₂
 
-/-- The identity of an object `x` of the simplicial thickening is an isomorphism
-`𝟙_ SSet ≅ N(Path x x)`, since the only path from `x` to itself is `{x}`. -/
+/-- The identity of an object {lean}`x` of the simplicial thickening is an isomorphism
+$`\mathbb{1}_{\mathrm{SSet}} \cong N(\operatorname{Path}(x, x))`, since the only path from {lean}`x`
+to itself is $`\{x\}`. -/
 instance isIso_eId (x : SimplicialThickening J) : IsIso (eId SSet x) := by
   rw [NatTrans.isIso_iff_isIso_app]
   intro n
@@ -94,8 +115,8 @@ instance isIso_eId (x : SimplicialThickening J) : IsIso (eId SSet x) := by
   exact ComposableArrows.ext (C := Path x.as x.as) (fun _ ↦ Subsingleton.elim _ _)
     (by subsingleton)
 
-/-- The vertex of the mapping simplicial set from `i` to `j` given by the path through every
-element in between. -/
+/-- The vertex of the mapping simplicial set from {lean}`i` to {lean}`j` given by the path through
+every element in between. -/
 def pathVertex {i j : SimplicialThickening J} (h : i.as ≤ j.as) : 𝟙_ SSet.{u} ⟶ (i ⟶[SSet] j) :=
   (SSet.unitHomEquiv _).symm (ComposableArrows.mk₀ (Path.Icc h))
 
@@ -111,8 +132,8 @@ lemma hom_ext_of_subsingleton {X : SSet.{u}} {i j : SimplicialThickening J}
 lemma pathVertex_refl (i : SimplicialThickening J) : pathVertex (le_refl i.as) = eId SSet i :=
   hom_ext_of_subsingleton _ _
 
-/-- Composing the path vertices from `i` to `j` and from `j` to `k` gives the path vertex from
-`i` to `k`, since `[i, j] ∪ [j, k] = [i, k]`. -/
+/-- Composing the path vertices from {lean}`i` to {lean}`j` and from {lean}`j` to {lean}`k` gives
+the path vertex from {lean}`i` to {lean}`k`, since $`[i, j] \cup [j, k] = [i, k]`. -/
 lemma pathVertex_comp {i j k : SimplicialThickening J} (hij : i.as ≤ j.as) (hjk : j.as ≤ k.as) :
     (λ_ _).inv ≫ (pathVertex hij ⊗ₘ pathVertex hjk) ≫ eComp SSet i j k =
       pathVertex (hij.trans hjk) := by
@@ -140,8 +161,9 @@ section Functor
 
 variable {C : Type u'} [Category.{u} C] [SimplicialCategory C]
 
-/-- The map of mapping simplicial sets underlying `ofFunctor G`: a chain of paths from `i` to `j`
-is sent to the image under `G` of the morphism `i ⟶ j`. -/
+/-- The map of mapping simplicial sets underlying {lean}`ofFunctor G`: a chain of paths from
+{lean}`i` to {lean}`j` is sent to the image under {lean}`G` of the morphism $`i \longrightarrow j`.
+-/
 @[expose]
 def ofFunctorMap (G : J ⥤ C) (i j : SimplicialThickening J) :
     (i ⟶[SSet] j) ⟶ (G.obj i.as ⟶[SSet] G.obj j.as) where
@@ -151,14 +173,15 @@ def ofFunctorMap (G : J ⥤ C) (i j : SimplicialThickening J) :
     simpa using ConcreteCategory.congr_hom
       ((eHomEquiv SSet (G.map (homOfLE (Path.le (p.obj 0))))).naturality f) PUnit.unit
 
-/-- On a pair `i ≤ j`, the map `ofFunctorMap G i j` is constant at the image of `i ⟶ j`. -/
+/-- On a pair $`i \le j`, the map {lean}`ofFunctorMap G i j` is constant at the image of
+$`i \longrightarrow j`. -/
 private lemma ofFunctorMap_eq {G : J ⥤ C} {i j : SimplicialThickening J} (h : i.as ≤ j.as) :
     ofFunctorMap G i j = toUnit _ ≫ eHomEquiv SSet (G.map (homOfLE h)) :=
   (rfl)
 
-/-- The simplicial functor `C[Δ^J] ⥤ C` induced by an ordinary functor `G : J ⥤ C`. It sends
-every chain of paths from `i` to `j` to the image under `G` of the morphism `i ⟶ j`, so it only
-depends on the endpoints of the chains. -/
+/-- The simplicial functor $`C[\Delta^J] \to C` induced by an ordinary functor {lean}`G : J ⥤ C`. It
+sends every chain of paths from $`i` to $`j` to the image under {lean}`G` of the morphism
+$`i \longrightarrow j`, so it only depends on the endpoints of the chains. -/
 @[expose, implicit_reducible]
 def ofFunctor (G : J ⥤ C) : EnrichedFunctor SSet (SimplicialThickening J) C where
   obj i := G.obj i.as
@@ -186,8 +209,8 @@ lemma ofFunctor_map_eq (G : J ⥤ C) {i j : SimplicialThickening J} (h : i.as �
     (ofFunctor G).map i j = toUnit _ ≫ eHomEquiv SSet (G.map (homOfLE h)) :=
   ofFunctorMap_eq h
 
-/-- Postcomposing `ofFunctor G` with a simplicial functor `F` is `ofFunctor` applied to the
-composite of `G` with the ordinary functor induced by `F`. -/
+/-- Postcomposing {lean}`ofFunctor G` with a simplicial functor {lean}`F` is {name}`ofFunctor`
+applied to the composite of {lean}`G` with the ordinary functor induced by {lean}`F`. -/
 lemma ofFunctor_comp {D : Type*} [Category.{u} D] [SimplicialCategory D]
     (G : J ⥤ C) (F : EnrichedFunctor SSet.{u} C D) :
     (ofFunctor G).comp SSet F =
@@ -208,8 +231,9 @@ lemma ofFunctor_comp {D : Type*} [Category.{u} D] [SimplicialCategory D]
   · ext n p
     exact absurd (Path.le (p.obj 0)) hij
 
-/-- The ordinary functor underlying a simplicial functor `C[Δ^J] ⥤ C`: a morphism `i ⟶ j` is
-sent to the image of the path from `i` to `j` through every element in between. -/
+/-- The ordinary functor underlying a simplicial functor $`C[\Delta^J] \to C`: a morphism
+$`i \longrightarrow j` is sent to the image of the path from $`i` to $`j` through every element in
+between. -/
 @[expose, implicit_reducible]
 def toFunctor (F : EnrichedFunctor SSet (SimplicialThickening J) C) : J ⥤ C where
   obj i := F.obj ⟨i⟩
@@ -238,9 +262,10 @@ section Subsingleton
 
 variable [∀ i j : J, Subsingleton (Path i j)]
 
-/-- When there is at most one path between any two elements of `J`, simplicial functors out of
-the simplicial thickening `C[Δ^J]` are ordinary functors out of `J`. This applies to linear orders
-with at most two elements, which give the vertices and edges of the simplicial nerve. -/
+/-- When there is at most one path between any two elements of {lean}`J`, simplicial functors out of
+the simplicial thickening $`C[\Delta^J]` are ordinary functors out of {lean}`J`. This applies to
+linear orders with at most two elements, which give the vertices and edges of the simplicial nerve.
+-/
 def functorEquiv : (J ⥤ C) ≃ EnrichedFunctor SSet (SimplicialThickening J) C where
   toFun := ofFunctor
   invFun := toFunctor

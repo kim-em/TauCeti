@@ -7,44 +7,49 @@ module
 
 public import TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.FiniteCWType
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.CWComplex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Euler characteristic of a finite simplicial realization
 
 The realization of a simplicial complex with finitely many faces (for instance, a complex on a
-finite vertex type) is a finite CW complex, with one `n`-cell for each face with `n + 1` vertices
-(`AbstractSimplicialComplex.realizationCWComplex`).
+finite vertex type) is a finite CW complex, with one $`n`-cell for each face with $`n + 1` vertices
+({name}`AbstractSimplicialComplex.realizationCWComplex`).
 Hence it has finite CW type, and so does every space homeomorphic to it, that is, every space
 triangulated by a finite simplicial complex. Its Euler characteristic is the alternating count of
 the faces,
 
-```text
+```
 χ(|K|) = ∑_{σ ∈ K} (-1) ^ (#σ + 1) = #(vertices) - #(edges) + #(triangles) - ⋯ .
 ```
 
-The count does not depend on the triangulation: by `TauCeti.eulerChar_eq_cwEulerChar`, the
+The count does not depend on the triangulation: by {name}`TauCeti.eulerChar_eq_cwEulerChar`, the
 Euler characteristic of a space of finite CW type is determined by its homotopy type. This is how
 a triangulation of a compact manifold computes its Euler characteristic.
 
 ## Main results
 
-* `AbstractSimplicialComplex.finite_realizationCWComplex`: the CW structure on the realization of
-  a complex with finitely many faces has finitely many cells.
-* `AbstractSimplicialComplex.card_cell_realizationCWComplex`: its `n`-cells are counted by the
-  faces with `n + 1` vertices.
-* `AbstractSimplicialComplex.cwEulerChar_realizationCWComplex`: its alternating cell count is the
-  alternating count of the faces.
-* `AbstractSimplicialComplex.instFiniteCWTypeRealization`: the realization of a complex with
-  finitely many faces has finite CW type. A space `M` with a homeomorphism
-  `f : Realization K ≃ₜ M` then has finite CW type by `f.symm.finiteCWType`.
-* `AbstractSimplicialComplex.eulerChar_realization`: the Euler characteristic of the realization
+* {forward}`AbstractSimplicialComplex.finite_realizationCWComplex`: the CW structure on the
+  realization of a complex with finitely many faces has finitely many cells.
+* {forward}`AbstractSimplicialComplex.card_cell_realizationCWComplex`: its $`n`-cells are counted by
+  the faces with $`n + 1` vertices.
+* {forward}`AbstractSimplicialComplex.cwEulerChar_realizationCWComplex`: its alternating cell count
   is the alternating count of the faces.
-* `AbstractSimplicialComplex.eulerChar_eq_finsum_of_homeomorph`: the same for every space
-  triangulated by `K`.
+* {forward}`AbstractSimplicialComplex.instFiniteCWTypeRealization`: the realization of a complex
+  with finitely many faces has finite CW type. A space $`M` with a homeomorphism
+  $`f : \operatorname{Realization}(K) \simeq_{t} M` then has finite CW type by
+  {name (scope := "TauCeti.Topology.CWComplex.Classical.FiniteCWType")}`Homeomorph.finiteCWType`
+  applied to {name}`Homeomorph.symm` $`f`.
+* {forward}`AbstractSimplicialComplex.eulerChar_realization`: the Euler characteristic of the
+  realization is the alternating count of the faces.
+* {forward}`AbstractSimplicialComplex.eulerChar_eq_finsum_of_homeomorph`: the same for every space
+  triangulated by $`K`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Chapter 0 (simplicial complexes as CW complexes) and Section 2.2, Theorem 2.44.
 -/
 
@@ -88,8 +93,8 @@ theorem finite_realizationCWComplex [Finite (Face K)] :
     ((injective_sigma_realizationCell_val K).comp
       (Function.injective_id.sigma_map fun n => (realizationCellEquiv K n).injective)))
 
-/-- The number of `n`-cells of the CW structure on the realization is the number of faces with
-`n + 1` vertices. -/
+/-- The number of {lean}`n`-cells of the CW structure on the realization is the number of faces with
+$`n + 1` vertices. -/
 theorem card_cell_realizationCWComplex [Fintype (Face K)] (n : ℕ) :
     letI := realizationCWComplex K
     Nat.card (Topology.RelCWComplex.cell (Set.univ : Set (Realization K)) n) =
@@ -108,7 +113,7 @@ private theorem isEmpty_cell_realizationCWComplex [Fintype (Face K)] (n : ℕ)
   omega
 
 /-- The alternating cell count of the CW structure on the realization of a complex with finitely
-many faces is the alternating count of the faces: a face with `n + 1` vertices is an `n`-cell. -/
+many faces is the alternating count of the faces: a face with $`n + 1` vertices is an $`n`-cell. -/
 theorem cwEulerChar_realizationCWComplex [Finite (Face K)] :
     letI := realizationCWComplex K
     cwEulerChar (Set.univ : Set (Realization K)) = ∑ᶠ σ : Face K, (-1 : ℤ) ^ (σ.val.card + 1) := by
@@ -141,8 +146,9 @@ instance instFiniteCWTypeRealization [Finite (Face K)] : FiniteCWType (Realizati
   have := finite_realizationCWComplex K
   exact (Homeomorph.Set.univ (Realization K)).symm.finiteCWType
 
-/-- The Euler characteristic of the realization of a simplicial complex with finitely many faces
-is the alternating count of its faces: `#(vertices) - #(edges) + #(triangles) - ⋯`. -/
+/-- The Euler characteristic of the realization of a simplicial complex with finitely many faces is
+the alternating count of its faces:
+$`\#(\text{vertices}) - \#(\text{edges}) + \#(\text{triangles}) - \cdots`. -/
 theorem eulerChar_realization [Finite (Face K)] :
     eulerChar (Realization K) = ∑ᶠ σ : Face K, (-1 : ℤ) ^ (σ.val.card + 1) := by
   let : LinearOrder ι := IsWellOrder.linearOrder WellOrderingRel
@@ -153,7 +159,7 @@ theorem eulerChar_realization [Finite (Face K)] :
 
 /-- The Euler characteristic of a space triangulated by a simplicial complex with finitely many
 faces is the alternating count of the faces of the complex. The space has finite CW type by
-`f.symm.finiteCWType`. -/
+{lean}`f.symm.finiteCWType`. -/
 theorem eulerChar_eq_finsum_of_homeomorph [Finite (Face K)] {M : Type u} [TopologicalSpace M]
     [FiniteCWType M] (f : Realization K ≃ₜ M) :
     eulerChar M = ∑ᶠ σ : Face K, (-1 : ℤ) ^ (σ.val.card + 1) := by

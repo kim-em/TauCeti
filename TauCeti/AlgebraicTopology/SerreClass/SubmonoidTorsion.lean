@@ -10,32 +10,40 @@ public import Mathlib.CategoryTheory.Abelian.SerreClass.MorphismProperty
 public import TauCeti.AlgebraicTopology.SerreClass.PowerTorsion
 import TauCeti.Algebra.Module.Torsion.Finite
 import TauCeti.Algebra.Module.Torsion.Int
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Serre class of `S`-torsion abelian groups
+# The Serre class of $`S`-torsion abelian groups
 
-For any submonoid `S` of `ℤ`, the abelian groups in which every element is annihilated by some
-element of `S` (`Module.IsTorsion' M S`) form a Serre class `AddCommGrpCat.isSubmonoidTorsion S`.
-Equivalently, by `Submonoid.isTorsion'_iff_subsingleton_tensorProduct`, it is the class of abelian
-groups `G` whose localization `A ⊗[ℤ] G` at `S` vanishes.
+For any submonoid $`S` of $`\mathbb{Z}`, the abelian groups in which every element is annihilated by
+some element of $`S` ({name}`Module.IsTorsion'` for $`M` and $`S`) form a Serre class
+{forward_lean}`AddCommGrpCat.isSubmonoidTorsion S`. Equivalently, by
+{name (scope := "TauCeti.Algebra.Module.Torsion.Localization")}`Submonoid.isTorsion'_iff_subsingleton_tensorProduct`,
+it is the class of abelian groups $`G` whose localization $`A \otimes_{\mathbb{Z}} G` at $`S`
+vanishes.
 
-For `S = Submonoid.powers (d : ℤ)`, this is the class of abelian groups in which every element is
-killed by some power of `d`. It contains the uniform power-torsion class `isKilledBySomePower d`
-and agrees with it on finitely generated abelian groups
-(`AddCommGrpCat.isSubmonoidTorsion_powers_iff_isKilledBySomePower_of_finite`).
+For {forward_lean}`S = Submonoid.powers (d : ℤ)`, this is the class of abelian groups in which every
+element is killed by some power of $`d`. It contains the uniform power-torsion class
+{forward_lean (ns := AddCommGrpCat)}`isKilledBySomePower d` and agrees with it on finitely generated
+abelian groups
+({forward}`AddCommGrpCat.isSubmonoidTorsion_powers_iff_isKilledBySomePower_of_finite`).
 
 ## Main definitions
 
-* `AddCommGrpCat.isSubmonoidTorsion S`: the `S`-torsion abelian groups, as an object property of
-  `AddCommGrpCat`, with its `IsSerreClass` instance.
-* `AddCommGrpCat.prop_inverseImage_isSubmonoidTorsion_iff`: a module lies in the `S`-torsion
-  class read in `ModuleCat R` exactly when its underlying group is `S`-torsion.
-* `AddCommGrpCat.isClosedUnderColimitsOfShape_discrete_inverseImage_isSubmonoidTorsion`: modules
-  whose underlying groups are `S`-torsion are closed under coproducts.
+* {forward_lean}`AddCommGrpCat.isSubmonoidTorsion S`: the $`S`-torsion abelian groups, as an object
+  property of {name}`AddCommGrpCat`, with its
+  {name (full := CategoryTheory.ObjectProperty.IsSerreClass)}`IsSerreClass` instance.
+* {forward}`AddCommGrpCat.prop_inverseImage_isSubmonoidTorsion_iff`: a module lies in the
+  $`S`-torsion class read in {name}`ModuleCat` over $`R` exactly when its underlying group is
+  $`S`-torsion.
+* {forward}`AddCommGrpCat.isClosedUnderColimitsOfShape_discrete_inverseImage_isSubmonoidTorsion`:
+  modules whose underlying groups are $`S`-torsion are closed under coproducts.
 
 ## References
 
-* J.-P. Serre, *Groupes d'homotopie et classes de groupes abéliens*, Ann. of Math. 58 (1953).
+* J.-P. Serre, _Groupes d'homotopie et classes de groupes abéliens_, Ann. of Math. 58 (1953).
 -/
 
 public section
@@ -46,20 +54,20 @@ open CategoryTheory Limits
 
 namespace AddCommGrpCat
 
-/-- The Serre class of `S`-torsion abelian groups, in which every element is annihilated by some
-element of the submonoid `S` of `ℤ`. -/
+/-- The Serre class of {lean}`S`-torsion abelian groups, in which every element is annihilated by
+some element of the submonoid {lean}`S` of $`\mathbb{Z}`. -/
 def isSubmonoidTorsion (S : Submonoid ℤ) : ObjectProperty AddCommGrpCat.{u} := fun M ↦
   Module.IsTorsion' M S
 
-/-- An abelian group belongs to `isSubmonoidTorsion S` exactly when it is `S`-torsion as a
-`ℤ`-module. -/
+/-- An abelian group belongs to {lean}`isSubmonoidTorsion S` exactly when it is {lean}`S`-torsion as
+a $`\mathbb{Z}`-module. -/
 @[simp]
 lemma prop_isSubmonoidTorsion_iff (S : Submonoid ℤ) (M : AddCommGrpCat.{u}) :
     isSubmonoidTorsion S M ↔ Module.IsTorsion' M S :=
   Iff.rfl
 
-/-- `S`-torsion abelian groups contain the zero group and are closed under subgroups, quotients,
-and extensions, so they form a Serre class. -/
+/-- {lean}`S`-torsion abelian groups contain the zero group and are closed under subgroups,
+quotients, and extensions, so they form a Serre class. -/
 instance (S : Submonoid ℤ) : (isSubmonoidTorsion.{u} S).IsSerreClass where
   exists_zero := ⟨AddCommGrpCat.of PUnit, isZero_of_subsingleton _, fun _ ↦ ⟨1, rfl⟩⟩
   prop_of_mono {M N} f hf hN x := by
@@ -77,15 +85,15 @@ instance (S : Submonoid ℤ) : (isSubmonoidTorsion.{u} S).IsSerreClass where
     obtain ⟨s₁, hs₁⟩ := C.f.hom.map_mem_torsion' (@h₁ x₁)
     exact ⟨s₁ * s₃, by rw [mul_smul, ← hx₁, hs₁]⟩
 
-/-- Uniform `d`-power torsion is contained in elementwise `d`-power torsion. -/
+/-- Uniform {lean}`d`-power torsion is contained in elementwise {lean}`d`-power torsion. -/
 lemma isKilledBySomePower_le_isSubmonoidTorsion (d : ℕ) :
     isKilledBySomePower.{u} d ≤ isSubmonoidTorsion (Submonoid.powers (d : ℤ)) := by
   intro M hM x
   obtain ⟨n, hn⟩ := (prop_isKilledBySomePower_iff d M).1 hM
   exact ⟨⟨(d : ℤ) ^ n, n, rfl⟩, hn x⟩
 
-/-- On a finitely generated abelian group, elementwise `d`-power torsion coincides with uniform
-annihilation by a single power of `d`. -/
+/-- On a finitely generated abelian group, elementwise {lean}`d`-power torsion coincides with
+uniform annihilation by a single power of {lean}`d`. -/
 lemma isSubmonoidTorsion_powers_iff_isKilledBySomePower_of_finite (d : ℕ) (M : AddCommGrpCat.{u})
     [Module.Finite ℤ M] :
     isSubmonoidTorsion (Submonoid.powers (d : ℤ)) M ↔ isKilledBySomePower d M := by
@@ -93,17 +101,17 @@ lemma isSubmonoidTorsion_powers_iff_isKilledBySomePower_of_finite (d : ℕ) (M :
   obtain ⟨s, ⟨n, rfl⟩, hs⟩ := Module.IsTorsion'.exists_isTorsionBy_of_finite hM
   exact (prop_isKilledBySomePower_iff d M).2 ⟨n, fun x ↦ hs (x := x)⟩
 
-/-- A module lies in the `S`-torsion class read in `ModuleCat R` through the forgetful functor
-exactly when its underlying abelian group is `S`-torsion. -/
+/-- A module lies in the {lean}`S`-torsion class read in {lean}`ModuleCat R` through the forgetful
+functor exactly when its underlying abelian group is {lean}`S`-torsion. -/
 lemma prop_inverseImage_isSubmonoidTorsion_iff (S : Submonoid ℤ) {R : Type u} [Ring R]
     (M : ModuleCat.{u} R) :
     (isSubmonoidTorsion S).inverseImage (forget₂ (ModuleCat.{u} R) AddCommGrpCat.{u}) M ↔
       Module.IsTorsion' M S :=
   Iff.rfl
 
-/-- **`S`-torsion is closed under direct sums.** A coproduct in `ModuleCat R` of modules whose
-underlying abelian groups are `S`-torsion is `S`-torsion: it is the direct sum, each element of
-which is a finite sum of elements of the summands. -/
+/-- *{lean}`S`-torsion is closed under direct sums.* A coproduct in {lean}`ModuleCat R` of modules
+whose underlying abelian groups are {lean}`S`-torsion is {lean}`S`-torsion: it is the direct sum,
+each element of which is a finite sum of elements of the summands. -/
 instance isClosedUnderColimitsOfShape_discrete_inverseImage_isSubmonoidTorsion (S : Submonoid ℤ)
     (R : Type u) [Ring R] (J : Type u) :
     ((isSubmonoidTorsion S).inverseImage (forget₂ (ModuleCat.{u} R) AddCommGrpCat.{u}))

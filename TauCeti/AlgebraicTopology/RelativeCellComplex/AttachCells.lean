@@ -6,27 +6,30 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.AlgebraicTopology.RelativeCellComplex.AttachCells
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cell attachments: empty, functorial, and reindexed attachments
 
-In a category with an initial object, an isomorphism `f : X₁ ⟶ X₂` is obtained by attaching an
-empty family of cells (`HomotopicalAlgebra.AttachCells.ofIsIso`): both empty coproducts are the
-initial object, and the square formed by its identity and `f` is a pushout because both vertical
-maps are isomorphisms. This fills the stages of a relative cell complex at which nothing is
-attached, for instance when all cells are attached at a single stage.
+In a category with an initial object, an isomorphism $`f : X_1 \longrightarrow X_2` is obtained by
+attaching an empty family of cells ({forward}`HomotopicalAlgebra.AttachCells.ofIsIso`): both empty
+coproducts are the initial object, and the square formed by its identity and $`f` is a pushout
+because both vertical maps are isomorphisms. This fills the stages of a relative cell complex at
+which nothing is attached, for instance when all cells are attached at a single stage.
 
 A colimit-preserving functor carries cell attachments to cell attachments
-(`HomotopicalAlgebra.AttachCells.map`), preserving the cell index type and mapping each cell
-inclusion (`HomotopicalAlgebra.AttachCells.map_cell`), and reindexing cell types along arrow
-isomorphisms precomposes each cell inclusion with the inverse target isomorphism
-(`HomotopicalAlgebra.AttachCells.reindexCellTypes_cell`).
+({forward}`HomotopicalAlgebra.AttachCells.map`), preserving the cell index type and mapping each
+cell inclusion ({forward}`HomotopicalAlgebra.AttachCells.map_cell`), and reindexing cell types along
+arrow isomorphisms precomposes each cell inclusion with the inverse target isomorphism
+({forward}`HomotopicalAlgebra.AttachCells.reindexCellTypes_cell`).
 
 ## References
 
-* M. Hovey, *Model Categories*, Mathematical Surveys and Monographs 63, American Mathematical
+* M. Hovey, _Model Categories_, Mathematical Surveys and Monographs 63, American Mathematical
   Society, 1999, Section 2.1.
-* R. Fritsch and R. Piccinini, *Cellular Structures in Topology*, Cambridge University Press,
+* R. Fritsch and R. Piccinini, _Cellular Structures in Topology_, Cambridge University Press,
   1990.
 -/
 
@@ -58,7 +61,7 @@ noncomputable def ofIsIso : AttachCells.{w} g f where
   -- Both vertical maps, `𝟙 (⊥_ C)` and `f`, are isomorphisms.
   isPushout := IsPushout.of_vert_isIso ⟨initial.hom_ext _ _⟩
 
-/-- No cells are attached in `AttachCells.ofIsIso`. -/
+/-- No cells are attached in {name}`AttachCells.ofIsIso`. -/
 instance : IsEmpty (ofIsIso.{w} g f).ι :=
   ⟨fun i ↦ i.elim⟩
 
@@ -89,7 +92,7 @@ noncomputable def map (F : C ⥤ D)
   g₂ := F.map c.g₂
   isPushout := c.isPushout.map F
 
-/-- The cell indices of `c.map F` identify with those of `c`. -/
+/-- The cell indices of {lean}`c.map F` identify with those of {lean}`c`. -/
 def mapEquiv (F : C ⥤ D)
     [PreservesColimit (Discrete.functor fun i ↦ A (c.π i)) F]
     [PreservesColimit (Discrete.functor fun i ↦ B (c.π i)) F]
@@ -97,7 +100,8 @@ def mapEquiv (F : C ⥤ D)
     (c.map F).ι ≃ c.ι :=
   Equiv.refl _
 
-/-- The basic-cell indexing map of `c.map F` agrees with that of `c` under `mapEquiv`. -/
+/-- The basic-cell indexing map of {lean}`c.map F` agrees with that of {lean}`c` under
+{name}`mapEquiv`. -/
 @[simp]
 lemma map_π (F : C ⥤ D)
     [PreservesColimit (Discrete.functor fun i ↦ A (c.π i)) F]
@@ -125,7 +129,7 @@ private lemma map_g₂ (F : C ⥤ D)
     (c.map F).g₂ = F.map c.g₂ :=
   rfl
 
-/-- The inclusion of a cell in `c.map F` is `F.map` of the original cell inclusion. -/
+/-- The inclusion of a cell in {lean}`c.map F` is {lean}`F.map` of the original cell inclusion. -/
 @[simp, reassoc]
 lemma map_cell (F : C ⥤ D)
     [PreservesColimit (Discrete.functor fun i ↦ A (c.π i)) F]

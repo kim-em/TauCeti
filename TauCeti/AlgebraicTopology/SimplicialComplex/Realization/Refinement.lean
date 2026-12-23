@@ -11,16 +11,18 @@ public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.ImageCompl
 import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Coordinates
 import TauCeti.Analysis.Convex.SimplicialComplex.Relative
 
+set_option doc.verso true
+
 /-!
 # Geometric refinements of finite abstract complexes
 
-A finite subdivision of the coordinate complex of an abstract simplicial complex `K` has
-realization canonically homeomorphic to `|K|`. The homeomorphism identifies the ambient points
-of the subdivision with the barycentric coordinate vectors of `K`. This allows subdivisions
+A finite subdivision of the coordinate complex of an abstract simplicial complex $`K` has
+realization canonically homeomorphic to $`|K|`. The homeomorphism identifies the ambient points
+of the subdivision with the barycentric coordinate vectors of $`K`. This allows subdivisions
 chosen geometrically, for example to agree with a prescribed subdivision on a subcomplex, to
 be used as triangulations of the original polyhedron.
 
-Reference: Rourke–Sanderson, *Introduction to Piecewise-Linear Topology*, Chapter 2.
+Reference: Rourke–Sanderson, _Introduction to Piecewise-Linear Topology_, Chapter 2.
 -/
 
 public section
@@ -53,8 +55,8 @@ theorem finite_vertex_type_of_coordinate_subdivision
   have hv := congrFun hij i
   simp [hne] at hv
 
-/-- A finite geometric subdivision of the coordinate complex of `K` realizes to the same
-polyhedron as `K`, by the map preserving ambient barycentric coordinates. -/
+/-- A finite geometric subdivision of the coordinate complex of {lean}`K` realizes to the same
+polyhedron as {lean}`K`, by the map preserving ambient barycentric coordinates. -/
 def coordinateRealizationHomeomorph
     (h : J.IsSubdivision (K.imageComplex _ (injective_linearExtension_single K)))
     (hJ : J.faces.Finite) : Realization J.vertexScheme ≃ₜ Realization K := by
@@ -103,9 +105,10 @@ theorem exists_face_support_subset_coordinateRealizationHomeomorph
     Finsupp.equivFunOnFinite_symm_coe] at hx
   exact (mem_standardSimplex_iff.mp hx).2.2
 
-/-- On a closed simplex `ρ` of a geometric refinement, the refinement homeomorphism is the
-inclusion of a closed simplex `σ` of `K` read through a map `φ` of barycentric coordinates, and it
-carries segments in `ρ` to the segments in `σ` between the images of their endpoints. -/
+/-- On a closed simplex {lean}`ρ` of a geometric refinement, the refinement homeomorphism is the
+inclusion of a closed simplex $`\sigma` of {lean}`K` read through a map $`\varphi` of barycentric
+coordinates, and it carries segments in {lean}`ρ` to the segments in $`\sigma` between the images of
+their endpoints. -/
 theorem exists_coordinateRealizationHomeomorph_comp_lineMap_eq
     (h : J.IsSubdivision (K.imageComplex _ (injective_linearExtension_single K)))
     (hJ : J.faces.Finite) (ρ : Face J.vertexScheme) :
@@ -132,7 +135,7 @@ theorem exists_coordinateRealizationHomeomorph_comp_lineMap_eq
     AffineMap.lineMap_apply_module, map_add, map_smul, FunLike.coe_add, FunLike.coe_smul]
 
 /-- The geometric refinement homeomorphism preserves inclusions of carriers: if the carrier of
-`y` lies in the carrier of `x`, so does the carrier of its image. -/
+{lean}`y` lies in the carrier of {lean}`x`, so does the carrier of its image. -/
 theorem support_coordinateRealizationHomeomorph_subset
     (h : J.IsSubdivision (K.imageComplex _ (injective_linearExtension_single K)))
     (hJ : J.faces.Finite) {x y : Realization J.vertexScheme}

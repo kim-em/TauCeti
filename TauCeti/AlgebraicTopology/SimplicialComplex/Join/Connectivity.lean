@@ -15,50 +15,54 @@ import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.CWComplex.Basic
 import TauCeti.Topology.Homotopy.HomotopyGroup.BasepointChange
 import TauCeti.Topology.Homotopy.HomotopyGroup.HomotopyEquiv
 import TauCeti.Topology.Homotopy.HomotopyGroup.Homeomorph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Connectivity of finite joins
 
-Let `A₁, …, Aₙ` be nonempty finite sets, and let `J` be the realization of their join, the
-indexed join `TauCeti.indexedJoin A`, whose faces contain at most one vertex over each index.
-This file proves that `J` is `(n - 2)`-connected: it is path connected for `n ≥ 2`
-(`TauCeti.pathConnectedSpace_realization_indexedJoin_of_two_le_card`), and its homotopy groups
-`πₖ(J, x)` vanish for `k + 2 ≤ n` at every base point
-(`TauCeti.subsingleton_homotopyGroup_realization_indexedJoin_of_card_add_two_le`). For two-point
-sets `J` is the boundary of the `n`-dimensional cross-polytope, a sphere `Sⁿ⁻¹`, so the bound
-cannot be improved.
+Let $`A_1, \ldots, A_n` be nonempty finite sets, and let $`J` be the realization of their join, the
+indexed join {forward_lean}`TauCeti.indexedJoin A`, whose faces contain at most one vertex over each
+index. This file proves that $`J` is $`(n - 2)`-connected: it is path connected for $`n \ge 2`
+({forward}`TauCeti.pathConnectedSpace_realization_indexedJoin_of_two_le_card`), and its homotopy
+groups $`\pi_k(J, x)` vanish for $`k + 2 \le n` at every base point
+({forward}`TauCeti.subsingleton_homotopyGroup_realization_indexedJoin_of_card_add_two_le`). For
+two-point sets $`J` is the boundary of the $`n`-dimensional cross-polytope, a sphere $`S^{n-1}`, so
+the bound cannot be improved.
 
-The proof compares `J` with a contractible subcomplex containing its `(n - 2)`-skeleton. Choose a
-base vertex `aᵢ ∈ Aᵢ` over each index and let `U` consist of the faces that, over some index `i`,
-have no vertex other than `aᵢ`; it is the union of the closed stars of the base vertices. A face
-with at most `n - 1` vertices misses some index, so `U` contains the `(n - 2)`-skeleton of `J`.
+The proof compares $`J` with a contractible subcomplex containing its $`(n - 2)`-skeleton. Choose a
+base vertex $`a_i \in A_i` over each index and let $`U` consist of the faces that, over some index
+$`i`, have no vertex other than $`a_i`; it is the union of the closed stars of the base vertices. A
+face with at most $`n - 1` vertices misses some index, so $`U` contains the $`(n - 2)`-skeleton of
+$`J`.
 
-The complex `U` is collapsible, by induction on the number of indices. Over the indices
-`{j} ∪ t`, the link of a vertex `b ≠ aⱼ` over `j` is the complex `U` of the indices in `t`, which
-is collapsible by induction, so every such vertex can be collapsed away
-(`PreAbstractSimplicialComplex.collapsesTo_deletion_vertex_of_collapsible_link`). What remains is
-the closed star of `aⱼ`, a finite cone. Hence the polyhedron of `U` is contractible.
+The complex $`U` is collapsible, by induction on the number of indices. Over the indices
+$`\{j\} \cup t`, the link of a vertex $`b \ne a_j` over $`j` is the complex $`U` of the indices in
+$`t`, which is collapsible by induction, so every such vertex can be collapsed away
+({name}`PreAbstractSimplicialComplex.collapsesTo_deletion_vertex_of_collapsible_link`). What remains
+is the closed star of $`a_j`, a finite cone. Hence the polyhedron of $`U` is contractible.
 
-Every class in `πₖ(J, x)` for `k ≤ n - 2` comes from the `(n - 2)`-skeleton of the CW structure
-of `J` (`TauCeti.surjective_homotopyGroupMap_skeletonLT`), and the inclusion of the skeleton
-factors through the contractible polyhedron of `U`, so it is trivial.
+Every class in $`\pi_k(J, x)` for $`k \le n - 2` comes from the $`(n - 2)`-skeleton of the CW
+structure of $`J` ({name}`TauCeti.surjective_homotopyGroupMap_skeletonLT`), and the inclusion of the
+skeleton factors through the contractible polyhedron of $`U`, so it is trivial.
 
-For `n ≥ 2` the join is in fact homotopy equivalent to a wedge of `∏ᵢ (|Aᵢ| - 1)` spheres of
-dimension `n - 1`: it is obtained from `U` by attaching one `(n - 1)`-cell for each face that
+For $`n \ge 2` the join is in fact homotopy equivalent to a wedge of $`\prod_i (|A_i| - 1)` spheres
+of dimension $`n - 1`: it is obtained from $`U` by attaching one $`(n - 1)`-cell for each face that
 avoids every base vertex. That bouquet statement is not proved here.
 
 ## Main results
 
-* `TauCeti.pathConnectedSpace_realization_indexedJoin_of_two_le_card`: the join of at least two
-  nonempty finite sets is path connected.
-* `TauCeti.subsingleton_homotopyGroup_realization_indexedJoin_of_card_add_two_le`: the join of
-  `n` nonempty finite sets has trivial `πₖ` for `k + 2 ≤ n`.
+* {forward}`TauCeti.pathConnectedSpace_realization_indexedJoin_of_two_le_card`: the join of at least
+  two nonempty finite sets is path connected.
+* {forward}`TauCeti.subsingleton_homotopyGroup_realization_indexedJoin_of_card_add_two_le`: the join
+  of $`n` nonempty finite sets has trivial $`\pi_k` for $`k + 2 \le n`.
 
 ## References
 
-* F. Pham, *Formules de Picard–Lefschetz généralisées et ramification des intégrales*,
-  Bull. Soc. Math. France **93** (1965), 333–367, Part I, §2.
-* J. Milnor, *Construction of universal bundles. II*, Ann. of Math. **63** (1956), 430–436,
+* F. Pham, _Formules de Picard–Lefschetz généralisées et ramification des intégrales_,
+  Bull. Soc. Math. France *93* (1965), 333–367, Part I, §2.
+* J. Milnor, _Construction of universal bundles. II_, Ann. of Math. *63* (1956), 430–436,
   §2 (connectivity of joins).
 -/
 
@@ -79,8 +83,9 @@ attribute [-instance] Sigma.instDecidableEqSigma instDecidableEqSigma
 
 /-! ### Faces avoiding the non-base vertices over some index -/
 
-/-- The faces of the indexed join supported over the indices in `s`, all of whose vertices satisfy
-`P`, and which have no vertex other than the base vertex `⟨i, a i⟩` over some index `i ∈ s`. -/
+/-- The faces of the indexed join supported over the indices in {lean}`s`, all of whose vertices
+satisfy {lean}`P`, and which have no vertex other than the base vertex $`\langle i, a i\rangle` over
+some index $`i \in s`. -/
 private def baseFaces (a : ∀ i, A i) (s : Finset ι) (P : (Σ i, A i) → Prop) :
     PreAbstractSimplicialComplex (Σ i, A i) where
   faces := {σ | σ ∈ indexedJoin A ∧ (∀ x ∈ σ, x.1 ∈ s ∧ P x) ∧
@@ -120,23 +125,25 @@ private theorem baseFaces_singleton (a : ∀ i, A i) (i : ι) :
       Finset.mem_singleton_self i, fun b hb => ?_⟩
     simpa using hb
 
-/-- The vertex condition allowing, over the index `j`, only the base vertex and the vertices
-of `W`. -/
+/-- The vertex condition allowing, over the index {lean}`j`, only the base vertex and the vertices
+of {lean}`W`. -/
 private def AllowedOver (a : ∀ i, A i) (j : ι) (W : Set (Σ i, A i)) (x : Σ i, A i) : Prop :=
   x.1 = j → x = ⟨j, a j⟩ ∨ x ∈ W
 
-/-- Allowing over `j` no vertex besides the base vertex: a vertex over `j` is the base vertex. -/
+/-- Allowing over {lean}`j` no vertex besides the base vertex: a vertex over {lean}`j` is the base
+vertex. -/
 private theorem allowedOver_empty_iff {j : ι} {x : Σ i, A i} :
     AllowedOver a j ∅ x ↔ (x.1 = j → x = ⟨j, a j⟩) := by
   simp [AllowedOver]
 
-/-- A vertex `⟨j, c⟩` allowed over `j` with no extra vertices has fibre component `a j`. -/
+/-- A vertex $`\langle j, c\rangle` allowed over {lean}`j` with no extra vertices has fibre
+component {lean}`a j`. -/
 private theorem eq_of_allowedOver_empty {j : ι} {c : A j}
     (h : AllowedOver a j ∅ ⟨j, c⟩) : c = a j := by
   simpa using allowedOver_empty_iff.mp h rfl
 
-/-- Over the indices `{j} ∪ t`, the link of a non-base vertex over `j` consists of the faces
-over `t` that have no vertex other than the base vertex over some index of `t`. -/
+/-- Over the indices {lean}`{j} ∪ t`, the link of a non-base vertex over {lean}`j` consists of the
+faces over {lean}`t` that have no vertex other than the base vertex over some index of {lean}`t`. -/
 private theorem link_baseFaces_cons {j : ι} {t : Finset ι} (hj : j ∉ t) {b : A j}
     (hb : b ≠ a j) {W : Set (Σ i, A i)} :
     link (baseFaces a (Finset.cons j t hj) (AllowedOver a j (insert ⟨j, b⟩ W))) {⟨j, b⟩} =
@@ -178,7 +185,7 @@ private theorem link_baseFaces_cons {j : ι} {t : Finset ι} (hj : j ∉ t) {b :
         exact absurd (hij ▸ hit) hj
       · exact hgood c hc
 
-/-- Deleting a non-base vertex `v ∉ W` over `j` removes it from the allowed vertices. -/
+/-- Deleting a non-base vertex $`v \notin W` over {lean}`j` removes it from the allowed vertices. -/
 private theorem deletion_baseFaces_insert {j : ι} {b : A j} (hb : b ≠ a j)
     {W : Set (Σ i, A i)} (hW : (⟨j, b⟩ : Σ i, A i) ∉ W) :
     deletion (baseFaces a s (AllowedOver a j (insert ⟨j, b⟩ W))) {⟨j, b⟩} =
@@ -200,7 +207,7 @@ private theorem deletion_baseFaces_insert {j : ι} {b : A j} (hb : b ≠ a j)
       · exact hb (by simpa using h)
       · exact hW h
 
-/-- Allowing over `j` only the base vertex leaves a cone with apex that base vertex. -/
+/-- Allowing over {lean}`j` only the base vertex leaves a cone with apex that base vertex. -/
 private theorem isCone_baseFaces_allowedOver_empty {j : ι} {t : Finset ι} (hj : j ∉ t) :
     IsCone (baseFaces a (Finset.cons j t hj) (AllowedOver a j ∅)) ⟨j, a j⟩ := by
   have hgoodj : ∀ {σ : Finset (Σ i, A i)}, (∀ x ∈ σ, AllowedOver a j ∅ x) →
@@ -230,8 +237,8 @@ private theorem isCone_baseFaces_allowedOver_empty {j : ι} {t : Finset ι} (hj 
     · exact hσ' x hx hxy
     · exact (mem_indexedJoin_iff.mp hσ).2 hx' hy' hxy
 
-/-- Allowing a vertex over `j` that is already allowed, or that lies over another index, does
-not change the vertex condition over `j`. -/
+/-- Allowing a vertex over {lean}`j` that is already allowed, or that lies over another index, does
+not change the vertex condition over {lean}`j`. -/
 private theorem allowedOver_insert_of_imp {j : ι} {v : Σ i, A i} {W : Set (Σ i, A i)}
     (hv : v.1 = j → v = ⟨j, a j⟩) : AllowedOver a j (insert v W) = AllowedOver a j W := by
   funext x
@@ -242,8 +249,8 @@ private theorem allowedOver_insert_of_imp {j : ι} {v : Σ i, A i} {W : Set (Σ 
     · exact Or.inl (hv hx)
     · exact Or.inr h
 
-/-- Over the indices `{j} ∪ t`, the non-base vertices over `j` in a finite set `W` can be
-collapsed away one at a time, since each has collapsible link. -/
+/-- Over the indices {lean}`{j} ∪ t`, the non-base vertices over {lean}`j` in a finite set {lean}`W`
+can be collapsed away one at a time, since each has collapsible link. -/
 private theorem collapsesTo_baseFaces_allowedOver {j : ι} {t : Finset ι} (hj : j ∉ t)
     (ht : Collapsible (baseFaces a t fun _ => True)) (W : Finset (Σ i, A i)) :
     CollapsesTo (baseFaces a (Finset.cons j t hj) (AllowedOver a j W))
@@ -267,7 +274,7 @@ private theorem collapsesTo_baseFaces_allowedOver {j : ι} {t : Finset ι} (hj :
     apply collapsesTo_deletion_vertex_of_collapsible_link
     rwa [link_baseFaces_cons hj hb]
 
-/-- **The faces avoiding the non-base vertices over some index form a collapsible complex.** -/
+/-- *The faces avoiding the non-base vertices over some index form a collapsible complex.* -/
 private theorem collapsible_baseFaces [Finite ι] [∀ i, Finite (A i)] (a : ∀ i, A i)
     {s : Finset ι} (hs : s.Nonempty) : Collapsible (baseFaces a s fun _ => True) := by
   induction hs using Finset.Nonempty.cons_induction with
@@ -298,8 +305,8 @@ private theorem mem_baseFaces_univ_of_card_lt [Fintype ι] {σ : Finset (Σ i, A
   exact ⟨hσ, fun _ _ => ⟨Finset.mem_univ _, trivial⟩, i, Finset.mem_univ i,
     fun b hb => absurd (Finset.mem_image_of_mem Sigma.fst hb) hi⟩
 
-/-- The homotopy groups `πₖ(J)` with `k + 2 ≤ n` of the join `J` of `n` nonempty finite sets
-vanish at some base point. -/
+/-- The homotopy groups $`\pi_k(J)` with $`k + 2 \le n` of the join $`J` of $`n` nonempty finite
+sets vanish at some base point. -/
 private theorem exists_subsingleton_homotopyGroup [Finite ι] [Nonempty ι] [∀ i, Nonempty (A i)]
     [∀ i, Finite (A i)] {N : Type*} [Finite N] (hN : Nat.card N + 2 ≤ Nat.card ι) :
     ∃ x, Subsingleton (HomotopyGroup N (indexedJoin A).Realization x) := by
@@ -345,7 +352,7 @@ private theorem exists_subsingleton_homotopyGroup [Finite ι] [Nonempty ι] [∀
   exact ⟨_, (HomotopyGroup.homeomorphEquiv (N := N) (Homeomorph.Set.univ J.Realization)
     y).subsingleton_congr.mp this⟩
 
-/-- **The join of at least two nonempty finite sets is path connected.** -/
+/-- *The join of at least two nonempty finite sets is path connected.* -/
 theorem pathConnectedSpace_realization_indexedJoin_of_two_le_card [∀ i, Nonempty (A i)]
     [∀ i, Finite (A i)] (hι : 2 ≤ Nat.card ι) :
     PathConnectedSpace (indexedJoin A).Realization := by
@@ -354,10 +361,11 @@ theorem pathConnectedSpace_realization_indexedJoin_of_two_le_card [∀ i, Nonemp
   obtain ⟨x, hx⟩ := exists_subsingleton_homotopyGroup (A := A) (N := Fin 0) (by simpa using hι)
   exact (pathConnectedSpace_iff_subsingleton_homotopyGroup_zero (N := Fin 0) x).mpr hx
 
-/-- **The join of `n` nonempty finite sets is `(n - 2)`-connected.** For a family of `n`
-nonempty finite sets, the homotopy group `πₖ(J, x)` of the realization `J` of their join is
-trivial at every base point `x`, where `k = Nat.card N` satisfies `k + 2 ≤ n`. For an infinite
-index set `N`, the cardinality `Nat.card N` is `0` and the homotopy set is trivial anyway. -/
+/-- *The join of $`n` nonempty finite sets is $`(n - 2)`-connected.* For a family of $`n` nonempty
+finite sets, the homotopy group $`\pi_k(J, x)` of the realization $`J` of their join is trivial at
+every base point {lean}`x`, where {forward_lean}`k = Nat.card N` satisfies $`k + 2 \le n`. For an
+infinite index set {lean}`N`, the cardinality {lean}`Nat.card N` is $`0` and the homotopy set is
+trivial anyway. -/
 theorem subsingleton_homotopyGroup_realization_indexedJoin_of_card_add_two_le
     [∀ i, Nonempty (A i)] [∀ i, Finite (A i)] {N : Type*} (hN : Nat.card N + 2 ≤ Nat.card ι)
     (x : (indexedJoin A).Realization) :

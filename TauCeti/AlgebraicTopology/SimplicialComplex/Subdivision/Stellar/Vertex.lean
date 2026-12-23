@@ -9,28 +9,32 @@ public import TauCeti.AlgebraicTopology.SimplicialComplex.Subdivision.Stellar.Ho
 public import TauCeti.AlgebraicTopology.SimplicialComplex.CombinatorialManifold.Link
 public import TauCeti.AlgebraicTopology.SimplicialComplex.CombinatorialManifold.Map
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.OpenSimplex.Homogeneous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Making finitely many points of a polyhedron vertices
 
-Every finite set `S` of points of the weak realization `|K|` of an abstract simplicial complex
-on a finite vertex type is a set of vertices of another triangulation of `|K|`: there are a
-complex `L` on a finite vertex type and a homeomorphism `e : |L| ≃ₜ |K|` such that `S` lies in
-the image under `e` of the vertices of `L`
-(`AbstractSimplicialComplex.exists_homeomorph_subset_range_vertex`, which is stated for any space
-`X` given with a homeomorphism `|K| ≃ₜ X`). The old vertices stay vertices, and when `K` is a
-combinatorial `n`-manifold so is `L`.
+Every finite set $`S` of points of the weak realization $`|K|` of an abstract simplicial complex on
+a finite vertex type is a set of vertices of another triangulation of $`|K|`: there are a complex
+$`L` on a finite vertex type and a homeomorphism $`e : |L| \simeq_{t} |K|` such that $`S` lies in
+the image under $`e` of the vertices of $`L`
+({forward}`AbstractSimplicialComplex.exists_homeomorph_subset_range_vertex`, which is stated for any
+space $`X` given with a homeomorphism $`|K| \simeq_{t} X`). The old vertices stay vertices, and when
+$`K` is a combinatorial $`n`-manifold so is $`L`.
 
-One point `x` is made a vertex as follows. If `x` is not already a vertex, its support `σ` has at
-least two elements. Relabel the vertices of `K` along `Option.some` and star the face `σ` at the
-fresh vertex `none` (`PreAbstractSimplicialComplex.stellarSubdivision`). The barycentric stellar
-map `PreAbstractSimplicialComplex.exists_homeomorph_stellarSubdivision` identifies the starred
-polyhedron with `|K|`, sending `none` to the barycentre of `σ` and fixing the old vertices. The
-barycentre and `x` lie in the same open simplex, so a self-homeomorphism of `|K|` that fixes every
-point whose support does not contain `σ`, in particular every vertex, moves the barycentre to `x`
-(`AbstractSimplicialComplex.exists_homeomorph_apply_eq_of_support_eq`). Finite sets are handled
-one point at a time. Stellar moves and relabelings preserve combinatorial manifolds
-(`PreAbstractSimplicialComplex.IsCombinatorialManifold.stellarSubdivision`).
+One point $`x` is made a vertex as follows. If $`x` is not already a vertex, its support $`\sigma`
+has at least two elements. Relabel the vertices of $`K` along {name}`Option.some` and star the face
+$`\sigma` at the fresh vertex {name}`none`
+({name}`PreAbstractSimplicialComplex.stellarSubdivision`). The barycentric stellar map
+{name}`PreAbstractSimplicialComplex.exists_homeomorph_stellarSubdivision` identifies the starred
+polyhedron with $`|K|`, sending {name}`none` to the barycentre of $`\sigma` and fixing the old
+vertices. The barycentre and $`x` lie in the same open simplex, so a self-homeomorphism of $`|K|`
+that fixes every point whose support does not contain $`\sigma`, in particular every vertex, moves
+the barycentre to $`x` ({name}`AbstractSimplicialComplex.exists_homeomorph_apply_eq_of_support_eq`).
+Finite sets are handled one point at a time. Stellar moves and relabelings preserve combinatorial
+manifolds ({name}`PreAbstractSimplicialComplex.IsCombinatorialManifold.stellarSubdivision`).
 
 This is how a triangulated space is triangulated with prescribed finitely many points among the
 vertices, for instance the branch values of a branched cover of a compact surface, or the points
@@ -38,15 +42,15 @@ removed from a compact triangulated space when computing the homotopy type of th
 
 ## Main results
 
-* `AbstractSimplicialComplex.exists_homeomorph_subset_range_vertex`: every point of a finite set
-  of points of a finite polyhedron is a vertex of some triangulation of it, which keeps the old
-  vertices and is a combinatorial manifold whenever the original complex is one.
+* {forward}`AbstractSimplicialComplex.exists_homeomorph_subset_range_vertex`: every point of a
+  finite set of points of a finite polyhedron is a vertex of some triangulation of it, which keeps
+  the old vertices and is a combinatorial manifold whenever the original complex is one.
 
 ## References
 
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Springer (1972),
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Springer (1972),
   Chapter 2 (stellar subdivision).
-* E. E. Moise, *Geometric Topology in Dimensions 2 and 3*, Graduate Texts in Mathematics 47,
+* E. E. Moise, _Geometric Topology in Dimensions 2 and 3_, Graduate Texts in Mathematics 47,
   Springer (1977), Chapter 4 (subdivisions of triangulations).
 -/
 
@@ -64,7 +68,7 @@ attribute [local instance] Classical.decEq
 
 variable {ι : Type u}
 
-/-- The vertex `none` is fresh for the relabelling of `K` along `Option.some`. -/
+/-- The vertex {name}`none` is fresh for the relabelling of {lean}`K` along {name}`Option.some`. -/
 private theorem singleton_none_notMem_map_some (K : AbstractSimplicialComplex ι) :
     ({none} : Finset (Option ι)) ∉ K.toPreAbstractSimplicialComplex.map some := by
   rintro ⟨τ, -, hτ⟩
@@ -74,9 +78,11 @@ private theorem singleton_none_notMem_map_some (K : AbstractSimplicialComplex ι
     exact Finset.mem_singleton_self _
   simp at hmem
 
-/-- The complex `K`, relabelled along `Option.some` and starred at the image of a face `σ` with at
-least two vertices, at the fresh vertex `none`. Every singleton is a face, `{none}` because `σ` is
-a face and `{some i}` because it does not contain the image of `σ`. -/
+/-- The complex {lean}`K`, relabelled along {name}`Option.some` and starred at the image of a face
+{lean}`σ` with at least two vertices, at the fresh vertex {name}`none`. Every singleton is a face,
+{lean}`({none} : Finset (Option ι))` because {lean}`σ` is a face and
+{forward_lean}`({some i} : Finset (Option ι))` because it does not contain the image of {lean}`σ`.
+-/
 private def starOption (K : AbstractSimplicialComplex ι) (σ : Finset ι) (hσK : σ ∈ K)
     (hσ : 2 ≤ σ.card) : AbstractSimplicialComplex (Option ι) where
   toPreAbstractSimplicialComplex :=
@@ -97,8 +103,8 @@ private theorem toPreAbstractSimplicialComplex_starOption (K : AbstractSimplicia
       stellarSubdivision (K.toPreAbstractSimplicialComplex.map some) (σ.image some) none :=
   rfl
 
-/-- Starring a face with at least two vertices: the starred polyhedron is identified with `|K|`
-by a homeomorphism fixing the old vertices, under which the new vertex has support `σ`. -/
+/-- Starring a face with at least two vertices: the starred polyhedron is identified with $`|K|`
+by a homeomorphism fixing the old vertices, under which the new vertex has support {lean}`σ`. -/
 private theorem exists_homeomorph_starOption (K : AbstractSimplicialComplex ι) (σ : Finset ι)
     (hσK : σ ∈ K) (hσ : 2 ≤ σ.card) :
     ∃ e : Realization (starOption K σ hσK hσ) ≃ₜ Realization K,
@@ -178,12 +184,13 @@ private theorem exists_homeomorph_mem_range_vertex [Finite ι] {X : Type*} [Topo
       ⟨i, by simp [← Realization.eq_vertex_of_support_eq K x hi, x]⟩, subset_rfl,
       fun _ hn => hn⟩
 
-/-- **Finitely many points of a polyhedron are vertices of a triangulation.** For a complex `K`
-on a finite vertex type, a homeomorphism `e : |K| ≃ₜ X` and a finite set `S` of points of `X`,
-there are a complex `L` on a finite vertex type and a homeomorphism `f : |L| ≃ₜ X` under which
-every point of `S` is the image of a vertex of `L`. The images under `e` of the vertices of `K` are
-images under `f` of vertices of `L`, and `L` is a combinatorial `n`-manifold whenever `K` is one.
-Taking `e` to be the identity of `|K|` gives the statement for points of `|K|` itself. -/
+/-- *Finitely many points of a polyhedron are vertices of a triangulation.* For a complex {lean}`K`
+on a finite vertex type, a homeomorphism {lean}`(e : Realization K ≃ₜ X)` and a finite set {lean}`S`
+of points of {lean}`X`, there are a complex $`L` on a finite vertex type and a homeomorphism
+$`f : |L| \simeq_{t} X` under which every point of {lean}`S` is the image of a vertex of $`L`. The
+images under {lean}`e` of the vertices of {lean}`K` are images under $`f` of vertices of $`L`, and
+$`L` is a combinatorial $`n`-manifold whenever {lean}`K` is one. Taking {lean}`e` to be the identity
+of $`|K|` gives the statement for points of $`|K|` itself. -/
 theorem exists_homeomorph_subset_range_vertex [Finite ι] {X : Type*} [TopologicalSpace X]
     (K : AbstractSimplicialComplex ι) (e : Realization K ≃ₜ X) {S : Set X} (hS : S.Finite) :
     ∃ (κ : Type u) (_ : Finite κ) (L : AbstractSimplicialComplex κ) (f : Realization L ≃ₜ X),

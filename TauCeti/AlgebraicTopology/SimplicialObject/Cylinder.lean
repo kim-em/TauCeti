@@ -9,43 +9,59 @@ public import Mathlib.AlgebraicTopology.SimplicialObject.Homotopy
 public import Mathlib.CategoryTheory.Limits.Shapes.FiniteProducts
 public import TauCeti.AlgebraicTopology.SimplexCategory.ToMkOne
 import Mathlib.AlgebraicTopology.SimplexCategory.MorphismProperty
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cylinder functor on simplicial objects
 
-In any category `C` with finite coproducts, the simplicial cylinder `X × Δ[1]` of a simplicial
-object `X : SimplicialObject C` is formed by taking in each simplicial degree `m` the finite
-coproduct indexed by all monotone maps `m.unop ⟶ ⦋1⦌` of copies of `X.obj m`. Precomposition on
-the indexing morphisms together with `X.map` makes this a functor
-`CategoryTheory.SimplicialObject.cylinder C : SimplicialObject C ⥤ SimplicialObject C`, equipped
-with two endpoint inclusions `cylinderι₀ C` and `cylinderι₁ C` (corresponding to the constant maps
-with values `0` and `1`) and the folding retraction `cylinderπ C`.
+In any category $`C` with finite coproducts, the simplicial cylinder $`X \times \Delta[1]` of a
+simplicial object $`X` in {name}`CategoryTheory.SimplicialObject` $`C` is formed by taking in each
+simplicial degree $`m` the
+finite coproduct indexed by all monotone maps $`\operatorname{unop}(m) \to [1]` of copies of
+$`X(m)`. Precomposition on the indexing morphisms together with {name}`CategoryTheory.Functor.map`
+of $`X` makes this a functor {forward}`CategoryTheory.SimplicialObject.cylinder` $`C`, an
+endofunctor of the category {name}`CategoryTheory.SimplicialObject` $`C` of simplicial objects in
+$`C`, equipped with two endpoint inclusions
+{forward (full := CategoryTheory.SimplicialObject.cylinderι₀)}`cylinderι₀` $`C` and
+{forward (full := CategoryTheory.SimplicialObject.cylinderι₁)}`cylinderι₁` $`C` (corresponding to
+the constant maps with values $`0` and $`1`) and the folding retraction
+{forward (full := CategoryTheory.SimplicialObject.cylinderπ)}`cylinderπ` $`C`.
 
-Using Joël Riou's enumeration `SimplexCategory.toMk₁` of morphisms `⦋n⦌ ⟶ ⦋1⦌`, any morphism
-`Φ : (cylinder C).obj X ⟶ Y` restricting to `f` at `cylinderι₀` and to `g` at `cylinderι₁` yields
-a combinatorial simplicial homotopy `Homotopy.ofCylinderHom Φ h₀ h₁ : Homotopy f g`, generalizing
-`SSet.Homotopy.toSimplicialObjectHomotopy` from simplicial sets to arbitrary categories with finite
-coproducts.
+Using Joël Riou's enumeration {name}`SimplexCategory.toMk₁` of morphisms $`[n] \to [1]`, any
+morphism $`\Phi \colon \operatorname{cylinder}(C)(X) \to Y` restricting to $`f` at
+{forward (full := CategoryTheory.SimplicialObject.cylinderι₀)}`cylinderι₀` and to $`g` at
+{forward (full := CategoryTheory.SimplicialObject.cylinderι₁)}`cylinderι₁` yields a combinatorial
+simplicial homotopy
+{forward (full := CategoryTheory.SimplicialObject.Homotopy.ofCylinderHom)}`Homotopy.ofCylinderHom`
+$`\Phi` $`h_0` $`h_1` (where $`h_0` and $`h_1` prove these restrictions) in
+{name (full := CategoryTheory.SimplicialObject.Homotopy)}`Homotopy` $`f` $`g`, generalizing
+{name (scope := "Mathlib.AlgebraicTopology.SimplicialSet.Homotopy")}`SSet.Homotopy.toSimplicialObjectHomotopy`
+from simplicial sets to arbitrary categories with finite coproducts.
 
 ## Main definitions and results
 
-* `CategoryTheory.SimplicialObject.cylinder`: the cylinder endofunctor on `SimplicialObject C`,
-  characterized by the colimit witness `isColimitCylinderObj`, its summand inclusions `cylinderι`,
-  and `cylinderDesc`.
-* `CategoryTheory.SimplicialObject.cylinderι₀`, `CategoryTheory.SimplicialObject.cylinderι₁`,
-  `CategoryTheory.SimplicialObject.cylinderπ`: the two endpoint inclusions into the cylinder and
-  their common retraction.
-* `CategoryTheory.SimplicialObject.Homotopy.ofCylinderHom`,
-  `CategoryTheory.SimplicialObject.Homotopy.toCylinderHom`,
-  `CategoryTheory.SimplicialObject.Homotopy.cylinderHomEquiv`: equivalence between combinatorial
-  simplicial homotopies `Homotopy f g` and morphisms `(cylinder C).obj X ⟶ Y` with endpoints `f`
-  and `g`.
+* {forward}`CategoryTheory.SimplicialObject.cylinder`: the cylinder endofunctor on
+  simplicial objects in $`C`, characterized by the colimit witness
+  {forward (full := CategoryTheory.SimplicialObject.isColimitCylinderObj)}`isColimitCylinderObj`,
+  its summand inclusions {forward (full := CategoryTheory.SimplicialObject.cylinderι)}`cylinderι`,
+  and {forward (full := CategoryTheory.SimplicialObject.cylinderDesc)}`cylinderDesc`.
+* {forward}`CategoryTheory.SimplicialObject.cylinderι₀`,
+  {forward}`CategoryTheory.SimplicialObject.cylinderι₁`,
+  {forward}`CategoryTheory.SimplicialObject.cylinderπ`: the two endpoint inclusions into the
+  cylinder and their common retraction.
+* {forward}`CategoryTheory.SimplicialObject.Homotopy.ofCylinderHom`,
+  {forward}`CategoryTheory.SimplicialObject.Homotopy.toCylinderHom`,
+  {forward}`CategoryTheory.SimplicialObject.Homotopy.cylinderHomEquiv`: equivalence between
+  combinatorial simplicial homotopies $`\operatorname{Homotopy}(f, g)` and morphisms
+  $`\operatorname{cylinder}(C)(X) \to Y` with endpoints $`f` and $`g`.
 
 ## References
 
-* A. Dold and D. Puppe, *Homologie nicht-additiver Funktoren. Anwendungen*, Ann. Inst. Fourier 11
+* A. Dold and D. Puppe, _Homologie nicht-additiver Funktoren. Anwendungen_, Ann. Inst. Fourier 11
   (1961), 201–312, Satz 1.15.
-* P. G. Goerss and J. F. Jardine, *Simplicial Homotopy Theory*, Chapter I, §1 and Chapter III, §2.
+* P. G. Goerss and J. F. Jardine, _Simplicial Homotopy Theory_, Chapter I, §1 and Chapter III, §2.
 -/
 
 public noncomputable section
@@ -61,9 +77,9 @@ section Cylinder
 
 variable (C : Type u) [Category.{v} C] [HasFiniteCoproducts C]
 
-/-- The cylinder endofunctor `X ↦ X × Δ[1]` on simplicial objects in a category with finite
-coproducts: in degree `m`, it is the finite coproduct of copies of `X.obj m` indexed by morphisms
-`m.unop ⟶ ⦋1⦌` in `SimplexCategory`. -/
+/-- The cylinder endofunctor $`X \mapsto X \times \Delta[1]` on simplicial objects in a category
+with finite coproducts: in degree $`m`, it is the finite coproduct of copies of $`X(m)` indexed by
+morphisms $`\operatorname{unop}(m) \to [1]` in {name}`SimplexCategory`. -/
 def cylinder : SimplicialObject C ⥤ SimplicialObject C where
   obj X :=
     { obj m := ∐ fun _ : (m.unop ⟶ ⦋1⦌) ↦ X.obj m
@@ -78,18 +94,19 @@ def cylinder : SimplicialObject C ⥤ SimplicialObject C where
 
 variable {C}
 
-/-- The coproduct summand inclusion `X.obj m ⟶ ((cylinder C).obj X).obj m` indexed by a monotone
-map `α : m.unop ⟶ ⦋1⦌`. -/
+/-- The coproduct summand inclusion {lean}`X.obj m ⟶ ((cylinder C).obj X).obj m` indexed by a
+monotone map {lean}`α : m.unop ⟶ ⦋1⦌`. -/
 def cylinderι (X : SimplicialObject C) {m : SimplexCategoryᵒᵖ} (α : m.unop ⟶ ⦋1⦌) :
     X.obj m ⟶ ((cylinder C).obj X).obj m := Sigma.ι (fun _ : (m.unop ⟶ ⦋1⦌) ↦ X.obj m) α
 
-/-- The object `((cylinder C).obj X).obj m` is the coproduct of copies of `X.obj m` indexed by
-morphisms `α : m.unop ⟶ ⦋1⦌`, with coproduct inclusions `cylinderι X`. -/
+/-- The object {lean}`((cylinder C).obj X).obj m` is the coproduct of copies of {lean}`X.obj m`
+indexed by morphisms $`\alpha` : {lean}`m.unop ⟶ ⦋1⦌`, with coproduct inclusions
+{lean}`cylinderι X`. -/
 def isColimitCylinderObj (X : SimplicialObject C) (m : SimplexCategoryᵒᵖ) :
     IsColimit (Cofan.mk (((cylinder C).obj X).obj m) (cylinderι X)) := coproductIsCoproduct _
 
-/-- Universal morphism out of `((cylinder C).obj X).obj m` determined by its components on each
-summand `α : m.unop ⟶ ⦋1⦌`. -/
+/-- Universal morphism out of {lean}`((cylinder C).obj X).obj m` determined by its components on
+each summand $`\alpha` : {lean}`m.unop ⟶ ⦋1⦌`. -/
 def cylinderDesc {X : SimplicialObject C} {m : SimplexCategoryᵒᵖ} {Z : C}
     (φ : (m.unop ⟶ ⦋1⦌) → (X.obj m ⟶ Z)) : ((cylinder C).obj X).obj m ⟶ Z := Sigma.desc φ
 
@@ -98,8 +115,8 @@ lemma cylinderι_desc {X : SimplicialObject C} {m : SimplexCategoryᵒᵖ} {Z : 
     (φ : (m.unop ⟶ ⦋1⦌) → (X.obj m ⟶ Z)) (α : m.unop ⟶ ⦋1⦌) :
     cylinderι X α ≫ cylinderDesc φ = φ α := Sigma.ι_comp_desc φ α
 
-/-- Two morphisms out of `((cylinder C).obj X).obj m` are equal when they agree on every summand
-inclusion `cylinderι X α`. -/
+/-- Two morphisms out of {lean}`((cylinder C).obj X).obj m` are equal when they agree on every
+summand inclusion {lean}`cylinderι X` α. -/
 lemma cylinder_hom_ext {X : SimplicialObject C} {m : SimplexCategoryᵒᵖ} {Z : C}
     {u v : ((cylinder C).obj X).obj m ⟶ Z}
     (h : ∀ α : m.unop ⟶ ⦋1⦌, cylinderι X α ≫ u = cylinderι X α ≫ v) : u = v := Sigma.hom_ext _ _ h
@@ -127,8 +144,8 @@ lemma cylinderι_cylinder_map {X Y : SimplicialObject C} (f : X ⟶ Y) {m : Simp
   Limits.Sigma.ι_map (fun _ ↦ f.app m) α
 
 variable (C) in
-/-- Inclusion of the `0`-end `X ⟶ (cylinder C).obj X` of the simplicial cylinder, indexed by the
-constant map with value `0 : Fin 2`. -/
+/-- Inclusion of the $`0`-end $`X \to \operatorname{cylinder}(C)(X)` of the simplicial cylinder,
+indexed by the constant map with value {lean}`0 : Fin 2`. -/
 def cylinderι₀ : 𝟭 (SimplicialObject C) ⟶ cylinder C where
   app X :=
     { app m := cylinderι X (SimplexCategory.const m.unop ⦋1⦌ 0)
@@ -140,8 +157,8 @@ lemma cylinderι₀_app_app (X : SimplicialObject C) (m : SimplexCategoryᵒᵖ)
     ((cylinderι₀ C).app X).app m = cylinderι X (SimplexCategory.const m.unop ⦋1⦌ 0) := (rfl)
 
 variable (C) in
-/-- Inclusion of the `1`-end `X ⟶ (cylinder C).obj X` of the simplicial cylinder, indexed by the
-constant map with value `1 : Fin 2`. -/
+/-- Inclusion of the $`1`-end $`X \to \operatorname{cylinder}(C)(X)` of the simplicial cylinder,
+indexed by the constant map with value {lean}`1 : Fin 2`. -/
 def cylinderι₁ : 𝟭 (SimplicialObject C) ⟶ cylinder C where
   app X :=
     { app m := cylinderι X (SimplexCategory.const m.unop ⦋1⦌ 1)
@@ -153,7 +170,8 @@ lemma cylinderι₁_app_app (X : SimplicialObject C) (m : SimplexCategoryᵒᵖ)
     ((cylinderι₁ C).app X).app m = cylinderι X (SimplexCategory.const m.unop ⦋1⦌ 1) := (rfl)
 
 variable (C) in
-/-- The folding projection `(cylinder C).obj X ⟶ X` acting as the identity on each summand. -/
+/-- The folding projection $`\operatorname{cylinder}(C)(X) \to X` acting as the identity on each
+summand. -/
 def cylinderπ : cylinder C ⟶ 𝟭 (SimplicialObject C) where
   app X :=
     { app m := cylinderDesc fun _ ↦ 𝟙 (X.obj m)
@@ -189,9 +207,9 @@ private lemma cylinderι_comp_app_comp_σ {X Y : SimplicialObject C} (Φ : (cyli
       X.σ i ≫ cylinderι X (SimplexCategory.σ i ≫ α) ≫ Φ.app (op ⦋n + 1⦌) := by
   rw [← SimplicialObject.σ_naturality Φ, cylinderι_σ_assoc]
 
-/-- A morphism out of the simplicial cylinder `Φ : (cylinder C).obj X ⟶ Y` restricting to `f` at
-`cylinderι₀` and to `g` at `cylinderι₁` induces a combinatorial simplicial homotopy
-`Homotopy f g`. -/
+/-- A morphism out of the simplicial cylinder {lean}`Φ : (cylinder C).obj X ⟶ Y` restricting to
+{lean}`f` at {name}`cylinderι₀` and to {lean}`g` at {name}`cylinderι₁` induces a combinatorial
+simplicial homotopy {lean}`Homotopy f g`. -/
 def ofCylinderHom {X Y : SimplicialObject C} {f g : X ⟶ Y} (Φ : (cylinder C).obj X ⟶ Y)
     (h₀ : (cylinderι₀ C).app X ≫ Φ = f) (h₁ : (cylinderι₁ C).app X ≫ Φ = g) :
     Homotopy f g where
@@ -371,8 +389,9 @@ private lemma toCylinderHomApp_σ {X Y : SimplicialObject C} {f g : X ⟶ Y} (H 
     SimplexCategory.toMk₁Equiv_apply]
   exact toCylinderHomTerm_σ H i k
 
-/-- Conversely, any combinatorial simplicial homotopy `H : Homotopy f g` assembles into a morphism
-`(cylinder C).obj X ⟶ Y` restricting to `f` at `cylinderι₀` and to `g` at `cylinderι₁`. -/
+/-- Conversely, any combinatorial simplicial homotopy {lean}`H : Homotopy f g` assembles into a
+morphism {lean}`(cylinder C).obj X ⟶ Y` restricting to {lean}`f` at {name}`cylinderι₀` and to
+{lean}`g` at {name}`cylinderι₁`. -/
 def toCylinderHom {X Y : SimplicialObject C} {f g : X ⟶ Y} (H : Homotopy f g) :
     (cylinder C).obj X ⟶ Y where
   app := toCylinderHomApp H
@@ -384,9 +403,9 @@ def toCylinderHom {X Y : SimplicialObject C} {f g : X ⟶ Y} (H : Homotopy f g) 
 private lemma toCylinderHom_app {X Y : SimplicialObject C} {f g : X ⟶ Y} (H : Homotopy f g)
     (Δ : SimplexCategoryᵒᵖ) : H.toCylinderHom.app Δ = toCylinderHomApp H Δ := (rfl)
 
-/-- Evaluating `H.toCylinderHom` on the summand with nonzero enumeration index `j.succ`, namely
-`SimplexCategory.toMk₁ j.succ` (where `j = Fin.last n` gives the `0`-end), recovers
-`H.h j ≫ Y.δ j.succ`. -/
+/-- Evaluating {lean}`H.toCylinderHom` on the summand with nonzero enumeration index {lean}`j.succ`,
+namely {lean}`SimplexCategory.toMk₁ j.succ` (where {lean}`j = Fin.last n` gives the $`0`-end),
+recovers {lean}`H.h j ≫ Y.δ j.succ`. -/
 @[reassoc (attr := simp)]
 lemma cylinderι_toMk₁_succ_comp_toCylinderHom_app {X Y : SimplicialObject C} {f g : X ⟶ Y}
     (H : Homotopy f g) {n : ℕ} (j : Fin (n + 1)) :
@@ -396,8 +415,8 @@ lemma cylinderι_toMk₁_succ_comp_toCylinderHom_app {X Y : SimplicialObject C} 
   rw [cylinderι_desc, ← SimplexCategory.toMk₁Equiv_apply, Equiv.symm_apply_apply]
   simp [toCylinderHomTerm]
 
-/-- Evaluating `H.toCylinderHom` on the constant-`1` summand `SimplexCategory.const m.unop ⦋1⦌ 1`
-recovers `g.app m`. -/
+/-- Evaluating {lean}`H.toCylinderHom` on the constant-$`1` summand
+{lean}`SimplexCategory.const m.unop ⦋1⦌ 1` recovers {lean}`g.app m`. -/
 @[reassoc (attr := simp)]
 lemma cylinderι_const_one_comp_toCylinderHom_app {X Y : SimplicialObject C} {f g : X ⟶ Y}
     (H : Homotopy f g) (m : SimplexCategoryᵒᵖ) :
@@ -407,8 +426,8 @@ lemma cylinderι_const_one_comp_toCylinderHom_app {X Y : SimplicialObject C} {f 
   rw [← SimplexCategory.toMk₁_zero n, cylinderι_desc, ← SimplexCategory.toMk₁Equiv_apply,
     Equiv.symm_apply_apply]; simp [toCylinderHomTerm]
 
-/-- Evaluating `H.toCylinderHom` on the constant-`0` summand `SimplexCategory.const m.unop ⦋1⦌ 0`
-recovers `f.app m`. -/
+/-- Evaluating {lean}`H.toCylinderHom` on the constant-$`0` summand
+{lean}`SimplexCategory.const m.unop ⦋1⦌ 0` recovers {lean}`f.app m`. -/
 @[reassoc (attr := simp)]
 lemma cylinderι_const_zero_comp_toCylinderHom_app {X Y : SimplicialObject C} {f g : X ⟶ Y}
     (H : Homotopy f g) (m : SimplexCategoryᵒᵖ) :
@@ -419,17 +438,17 @@ lemma cylinderι_const_zero_comp_toCylinderHom_app {X Y : SimplicialObject C} {f
     Equiv.symm_apply_apply, ← Fin.succ_last, toCylinderHomTerm, Fin.cases_succ, Fin.succ_last,
     H.h_last_comp_δ_last]
 
-/-- Restricting `H.toCylinderHom` along the `0`-end inclusion recovers `f`. -/
+/-- Restricting {lean}`H.toCylinderHom` along the $`0`-end inclusion recovers {lean}`f`. -/
 @[reassoc (attr := simp)]
 lemma cylinderι₀_comp_toCylinderHom {X Y : SimplicialObject C} {f g : X ⟶ Y} (H : Homotopy f g) :
     (cylinderι₀ C).app X ≫ H.toCylinderHom = f := by ext Δ; simp
 
-/-- Restricting `H.toCylinderHom` along the `1`-end inclusion recovers `g`. -/
+/-- Restricting {lean}`H.toCylinderHom` along the $`1`-end inclusion recovers {lean}`g`. -/
 @[reassoc (attr := simp)]
 lemma cylinderι₁_comp_toCylinderHom {X Y : SimplicialObject C} {f g : X ⟶ Y} (H : Homotopy f g) :
     (cylinderι₁ C).app X ≫ H.toCylinderHom = g := by ext Δ; simp
 
-/-- Extracting the homotopy of `H.toCylinderHom` recovers `H`. -/
+/-- Extracting the homotopy of {lean}`H.toCylinderHom` recovers {lean}`H`. -/
 @[simp]
 lemma ofCylinderHom_toCylinderHom {X Y : SimplicialObject C} {f g : X ⟶ Y} (H : Homotopy f g) :
     ofCylinderHom H.toCylinderHom (cylinderι₀_comp_toCylinderHom H)
@@ -442,7 +461,7 @@ lemma ofCylinderHom_toCylinderHom {X Y : SimplicialObject C} {f g : X ⟶ Y} (H 
     simpa [Fin.castSucc_succ] using Y.δ_comp_σ_self (i := i.succ)
   rw [hδ, Category.comp_id]
 
-/-- Reassembling the cylinder map from `ofCylinderHom Φ h₀ h₁` recovers `Φ`. -/
+/-- Reassembling the cylinder map from {lean}`ofCylinderHom Φ h₀ h₁` recovers {lean}`Φ`. -/
 @[simp]
 lemma toCylinderHom_ofCylinderHom {X Y : SimplicialObject C} {f g : X ⟶ Y}
     (Φ : (cylinder C).obj X ⟶ Y) (h₀ : (cylinderι₀ C).app X ≫ Φ = f)
@@ -469,8 +488,8 @@ private lemma σ_comp_h_comp_δ_succ {X Y : SimplicialObject C} {f g : X ⟶ Y}
     cylinderι_toMk₁_succ_comp_toCylinderHom_app] at hH
   exact hH
 
-/-- Precomposing a simplicial homotopy `H` with `u : X' ⟶ X` corresponds under `toCylinderHom` to
-precomposing `H.toCylinderHom` with `(cylinder C).map u`. -/
+/-- Precomposing a simplicial homotopy {lean}`H` with $`u : X' \longrightarrow X` corresponds under
+{name}`toCylinderHom` to precomposing {lean}`H.toCylinderHom` with {lean}`(cylinder C).map u`. -/
 @[simp]
 lemma toCylinderHom_precomp {X' X Y : SimplicialObject C} {f g : X ⟶ Y} (H : Homotopy f g)
     (u : X' ⟶ X) : (H.precomp u).toCylinderHom = (cylinder C).map u ≫ H.toCylinderHom := by
@@ -480,8 +499,8 @@ lemma toCylinderHom_precomp {X' X Y : SimplicialObject C} {f g : X ⟶ Y} (H : H
   congr 1; ext n i
   simp [ofCylinderHom_h, cylinderι_cylinder_map_assoc, Fin.castSucc_succ, σ_comp_h_comp_δ_succ]
 
-/-- Postcomposing a simplicial homotopy `H` with `v : Y ⟶ Y'` corresponds under `toCylinderHom` to
-postcomposing `H.toCylinderHom` with `v`. -/
+/-- Postcomposing a simplicial homotopy {lean}`H` with $`v : Y \longrightarrow Y'` corresponds under
+{name}`toCylinderHom` to postcomposing {lean}`H.toCylinderHom` with {lean}`v`. -/
 @[simp]
 lemma toCylinderHom_postcomp {X Y Y' : SimplicialObject C} {f g : X ⟶ Y} (H : Homotopy f g)
     (v : Y ⟶ Y') : (H.postcomp v).toCylinderHom = H.toCylinderHom ≫ v := by
@@ -491,8 +510,8 @@ lemma toCylinderHom_postcomp {X Y Y' : SimplicialObject C} {f g : X ⟶ Y} (H : 
   simp only [Homotopy.postcomp_h, ofCylinderHom_h, NatTrans.comp_app, Fin.castSucc_succ,
     cylinderι_toMk₁_succ_comp_toCylinderHom_app_assoc, σ_comp_h_comp_δ_succ_assoc]
 
-/-- The cylinder map associated to the constant homotopy `Homotopy.refl f` factors through the
-folding projection `cylinderπ`. -/
+/-- The cylinder map associated to the constant homotopy {lean}`Homotopy.refl f` factors through the
+folding projection {name}`cylinderπ`. -/
 @[simp]
 lemma toCylinderHom_refl {X Y : SimplicialObject C} (f : X ⟶ Y) :
     (Homotopy.refl f).toCylinderHom = (cylinderπ C).app X ≫ f := by
@@ -500,9 +519,9 @@ lemma toCylinderHom_refl {X Y : SimplicialObject C} (f : X ⟶ Y) :
     (by ext m; simp) (by ext m; simp)]
   congr 1; ext n i; simp [ofCylinderHom_h]
 
-/-- Combinatorial simplicial homotopies `Homotopy f g` are in bijection with morphisms out of the
-simplicial cylinder `(cylinder C).obj X ⟶ Y` restricting to `f` at `cylinderι₀` and to `g` at
-`cylinderι₁`. -/
+/-- Combinatorial simplicial homotopies {lean}`Homotopy f g` are in bijection with morphisms out of
+the simplicial cylinder {lean}`(cylinder C).obj X ⟶ Y` restricting to {lean}`f` at
+{name}`cylinderι₀` and to {lean}`g` at {name}`cylinderι₁`. -/
 def cylinderHomEquiv {X Y : SimplicialObject C} (f g : X ⟶ Y) :
     Homotopy f g ≃ { Φ : (cylinder C).obj X ⟶ Y //
         (cylinderι₀ C).app X ≫ Φ = f ∧ (cylinderι₁ C).app X ≫ Φ = g } where

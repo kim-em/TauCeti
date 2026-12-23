@@ -8,22 +8,25 @@ module
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Collapse.Basic
 import Mathlib.Order.Preorder.Finite
 
+set_option doc.verso true
+
 /-!
 # Removing a dominated vertex by simplicial collapse
 
-If adjoining `w` to every face containing `v` still gives a face, and `w ≠ v`, then a finite
-complex collapses onto the deletion of `v`. Every face avoiding `v` is retained. This is the
+If adjoining $`w` to every face containing $`v` still gives a face, and $`w \ne v`, then a finite
+complex collapses onto the deletion of $`v`. Every face avoiding $`v` is retained. This is the
 relative collapse needed when simplifying a triangulated cylinder onto an endpoint copy:
 vertices in the other endpoint can be removed in order, dominated by their partners.
 
 The statement uses precomplexes, so removing a vertex really removes it from the face set.
-Finiteness is required only of the faces containing `v`, allowing an infinite retained complex.
-The maximal-face pairing adapts the cone-collapse argument in
-`TauCeti.AlgebraicTopology.SimplicialComplex.Collapse.Cone` to the faces incident to `v`.
+Finiteness is required only of the faces containing $`v`, allowing an infinite retained complex. The
+maximal-face pairing adapts the cone-collapse argument in
+{module -checked}`TauCeti.AlgebraicTopology.SimplicialComplex.Collapse.Cone` to the faces incident
+to $`v`.
 
 ## References
 
-* C. P. Rourke and B. J. Sanderson, *Introduction to Piecewise-Linear Topology* (1972),
+* C. P. Rourke and B. J. Sanderson, _Introduction to Piecewise-Linear Topology_ (1972),
   Chapter 3 (elementary simplicial collapse).
 -/
 
@@ -33,9 +36,10 @@ namespace PreAbstractSimplicialComplex
 
 variable {ι : Type*} [DecidableEq ι]
 
-/-- If some face contains `v`, finitely many faces contain `v`, and every face containing `v` can be
-enlarged by `w ≠ v`, there is a free pair `σ ⊂ insert w σ` with `v ∈ σ` and `w ∉ σ`, obtained from
-a maximal such face. -/
+/-- If some face contains {lean}`v`, finitely many faces contain {lean}`v`, and every face
+containing {lean}`v` can be enlarged by $`w \ne v`, there is a free pair
+$`\sigma \subset \operatorname{insert}(w, \sigma)` with $`v \in \sigma` and $`w \notin \sigma`,
+obtained from a maximal such face. -/
 private theorem exists_isFreePair_incident {K : PreAbstractSimplicialComplex ι} {v w : ι}
     (hwv : w ≠ v) (hfin : {σ : Finset ι | σ ∈ K ∧ v ∈ σ}.Finite)
     (hdom : ∀ σ ∈ K, v ∈ σ → insert w σ ∈ K) (hempty : ∃ σ ∈ K, v ∈ σ) :
@@ -66,8 +70,8 @@ private theorem exists_isFreePair_incident {K : PreAbstractSimplicialComplex ι}
     exact Or.inr (by rw [← heq, Finset.insert_erase hwτ])
   · exact Or.inl (hmax.eq_of_ge ⟨hτ, hστ hvσ, hwτ⟩ hστ)
 
-/-- A finite collection of faces containing `v` and missing `w` can be removed by free-pair
-collapses, pairing each such face with the face obtained by adjoining `w`. -/
+/-- A finite collection of faces containing {lean}`v` and missing {lean}`w` can be removed by
+free-pair collapses, pairing each such face with the face obtained by adjoining {lean}`w`. -/
 private theorem collapsesTo_deletion_vertex_aux (v w : ι) (hwv : w ≠ v) :
     ∀ (n : ℕ) (K : PreAbstractSimplicialComplex ι),
       {σ : Finset ι | σ ∈ K ∧ v ∈ σ}.Finite →

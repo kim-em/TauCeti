@@ -7,33 +7,37 @@ module
 
 public import TauCeti.AlgebraicTopology.Quasicategory.Core
 public import TauCeti.AlgebraicTopology.SimplicialSet.AnodyneExtensions.LeftRight.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Right fibrations and equivalences
 
-A right fibration `q : X ⟶ Y` lifts the horns `Λ[2, 2]` and `Λ[1, 1]`; in terms of edges and
-`2`-simplices, it lifts composition triangles with two prescribed faces, and edges with
-prescribed target. Lifting inverses this way shows that, when `X` is a quasicategory, `q`
-reflects equivalences (Kerodon Proposition 4.4.2.11), and that `q` lifts equivalences of `Y`
+A right fibration $`q : X \longrightarrow Y` lifts the horns $`\Lambda[2, 2]` and $`\Lambda[1, 1]`;
+in terms of edges and $`2`-simplices, it lifts composition triangles with two prescribed faces, and
+edges with prescribed target. Lifting inverses this way shows that, when $`X` is a quasicategory,
+$`q` reflects equivalences (Kerodon Proposition 4.4.2.11), and that $`q` lifts equivalences of $`Y`
 with prescribed source (compare Kerodon Example 4.4.1.11).
 
 ## Main results
 
-* `SSet.Edge.exists_compStruct_of_hasLiftingProperty_horn₂₂`,
-  `SSet.Edge.exists_edge_of_hasLiftingProperty_horn₁₁`: lifting against `Λ[2, 2] ⟶ Δ[2]` and
-  `Λ[1, 1] ⟶ Δ[1]`, in terms of edges and `2`-simplices.
-* `SSet.Edge.exists_edge_of_hasLiftingProperty_horn₂₂`: for a map lifting `Λ[2, 2]`, two lifts of
-  an edge whose final endpoints are joined by an edge over a degenerate edge have initial endpoints
-  joined by an edge over a degenerate edge.
-* `SSet.Edge.isEquivalence_map_iff_of_rightFibration` and
-  `SSet.Edge.isEquivalence_map_iff_of_leftFibration`: both right and left fibrations from
+* {forward}`SSet.Edge.exists_compStruct_of_hasLiftingProperty_horn₂₂`,
+  {forward}`SSet.Edge.exists_edge_of_hasLiftingProperty_horn₁₁`: lifting against
+  $`\Lambda[2, 2] \longrightarrow \Delta[2]` and $`\Lambda[1, 1] \longrightarrow \Delta[1]`, in
+  terms of edges and $`2`-simplices.
+* {forward}`SSet.Edge.exists_edge_of_hasLiftingProperty_horn₂₂`: for a map lifting $`\Lambda[2, 2]`,
+  two lifts of an edge whose final endpoints are joined by an edge over a degenerate edge have
+  initial endpoints joined by an edge over a degenerate edge.
+* {forward}`SSet.Edge.isEquivalence_map_iff_of_rightFibration` and
+  {forward}`SSet.Edge.isEquivalence_map_iff_of_leftFibration`: both right and left fibrations from
   quasicategories reflect equivalences.
-* `SSet.RightFibration.hasLift_of_isEquivalence`: a right fibration lifts equivalences with
+* {forward}`SSet.RightFibration.hasLift_of_isEquivalence`: a right fibration lifts equivalences with
   prescribed source.
 
 ## References
 
-* J. Lurie, *Kerodon*, Proposition 4.4.2.11 and Example 4.4.1.11.
+* J. Lurie, _Kerodon_, Proposition 4.4.2.11 and Example 4.4.1.11.
 -/
 
 public section
@@ -50,10 +54,12 @@ namespace Edge
 
 variable {x₀ x₁ x₂ : X _⦋0⦌}
 
-/-- If `q : X ⟶ Y` has the right lifting property with respect to `Λ[2, 2] ⟶ Δ[2]`, edges
-`e₁₂ : x₁ ⟶ x₂` and `e₀₂ : x₀ ⟶ x₂` of `X` lying over the faces `δ 0 s` and `δ 1 s` of a
-`2`-simplex `s` of `Y` are two faces of a `2`-simplex of `X`, a composition structure
-`e₀₁ ≫ e₁₂ = e₀₂`, whose third face `e₀₁ : x₀ ⟶ x₁` lies over `δ 2 s`. -/
+/-- If $`q : X \longrightarrow Y` has the right lifting property with respect to
+$`\Lambda[2, 2] \longrightarrow \Delta[2]`, edges $`e_{12} : x_1 \longrightarrow x_2` and
+$`e_{02} : x_0 \longrightarrow x_2` of {lean}`X` lying over the faces $`\delta 0 s` and
+$`\delta 1 s` of a $`2`-simplex {lean}`s` of {lean}`Y` are two faces of a $`2`-simplex of {lean}`X`,
+a composition structure $`e_{01} \gg e_{12} = e_{02}`, whose third face
+$`e_{01} : x_0 \longrightarrow x_1` lies over $`\delta 2 s`. -/
 lemma exists_compStruct_of_hasLiftingProperty_horn₂₂ (q : X ⟶ Y)
     [HasLiftingProperty Λ[2, 2].ι q] (e₁₂ : Edge x₁ x₂) (e₀₂ : Edge x₀ x₂) (s : Y _⦋2⦌)
     (h₀ : Y.δ 0 s = q.app _ e₁₂.edge) (h₁ : Y.δ 1 s = q.app _ e₀₂.edge) :
@@ -85,8 +91,9 @@ lemma exists_compStruct_of_hasLiftingProperty_horn₂₂ (q : X ⟶ Y)
   exact ⟨Edge.mk (X.δ 2 σ) hsrc htgt, ⟨CompStruct.mk σ rfl hσ₀ hσ₁⟩,
     (δ_naturality_apply q 2 σ).trans (by rw [hqσ])⟩
 
-/-- If `q : X ⟶ Y` lifts `Λ[2, 2] ⟶ Δ[2]`, two edges `f : a ⟶ A` and `g : b ⟶ A'` with the same
-image, whose final endpoints are joined by an edge `h : A ⟶ A'` lying over a degenerate edge, have
+/-- If $`q : X \longrightarrow Y` lifts $`\Lambda[2, 2] \longrightarrow \Delta[2]`, two edges
+$`f : a \longrightarrow A` and $`g : b \longrightarrow A'` with the same image, whose final
+endpoints are joined by an edge $`h : A \longrightarrow A'` lying over a degenerate edge, have
 initial endpoints joined by an edge lying over a degenerate edge. -/
 lemma exists_edge_of_hasLiftingProperty_horn₂₂ (q : X ⟶ Y)
     [HasLiftingProperty Λ[2, 2].ι q] {a A b A' : X _⦋0⦌} (f : Edge a A) (g : Edge b A')
@@ -105,7 +112,8 @@ lemma exists_edge_of_hasLiftingProperty_horn₂₂ (q : X ⟶ Y)
     (CompStruct.idComp e).d₁
   exact ⟨e', he'.trans (CompStruct.idComp e).d₂⟩
 
-/-- Lifting edges with prescribed target suffices to lift against `Λ[1, 1] ⟶ Δ[1]`. -/
+/-- Lifting edges with prescribed target suffices to lift against
+$`\Lambda[1, 1] \longrightarrow \Delta[1]`. -/
 lemma hasLiftingProperty_horn₁₁_of_exists_edge (q : X ⟶ Y)
     (lift : ∀ (x : X _⦋0⦌) (e : Y _⦋1⦌), Y.δ 0 e = q.app _ x →
       ∃ g : X _⦋1⦌, X.δ 0 g = x ∧ q.app _ g = e) :
@@ -121,8 +129,9 @@ lemma hasLiftingProperty_horn₁₁_of_exists_edge (q : X ⟶ Y)
       simpa only [Equiv.apply_symm_apply] using hg
     · rw [yonedaEquiv_symm_comp, hqg, Equiv.symm_apply_apply]
 
-/-- If `q : X ⟶ Y` has the right lifting property with respect to `Λ[1, 1] ⟶ Δ[1]`, every edge
-of `Y` ending at the image of a vertex `x` of `X` is the image of an edge of `X` ending at `x`. -/
+/-- If $`q : X \longrightarrow Y` has the right lifting property with respect to
+$`\Lambda[1, 1] \longrightarrow \Delta[1]`, every edge of {lean}`Y` ending at the image of a vertex
+{lean}`x` of {lean}`X` is the image of an edge of {lean}`X` ending at {lean}`x`. -/
 lemma exists_edge_of_hasLiftingProperty_horn₁₁ (q : X ⟶ Y) [HasLiftingProperty Λ[1, 1].ι q]
     (x : X _⦋0⦌) (f : Y _⦋1⦌) (hf : Y.δ 0 f = q.app _ x) :
     ∃ g : X _⦋1⦌, X.δ 0 g = x ∧ q.app _ g = f := by
@@ -138,9 +147,9 @@ lemma exists_edge_of_hasLiftingProperty_horn₁₁ (q : X ⟶ Y) [HasLiftingProp
       sq.fac_left, hc.ι_desc]
   · rw [← yonedaEquiv_symm_comp, hg, sq.fac_right]
 
-/-- If `q` lifts `Λ[2, 2]`, an edge `e : x₀ ⟶ x₁` of `X` whose image is an equivalence has a
-right inverse `v` up to a `2`-simplex, with `v ≫ e = id x₁`, whose image is again an
-equivalence. -/
+/-- If {lean}`q` lifts $`\Lambda[2, 2]`, an edge $`e : x_0 \longrightarrow x_1` of {lean}`X` whose
+image is an equivalence has a right inverse $`v` up to a $`2`-simplex, with $`v \gg e = id x_1`,
+whose image is again an equivalence. -/
 private lemma exists_compStruct_id_of_isEquivalence_map (q : X ⟶ Y)
     [HasLiftingProperty Λ[2, 2].ι q] {e : Edge x₀ x₁} (he : (e.map q).IsEquivalence) :
     ∃ v : Edge x₁ x₀, Nonempty (CompStruct v e (id x₁)) ∧ (v.map q).IsEquivalence := by
@@ -152,9 +161,9 @@ private lemma exists_compStruct_id_of_isEquivalence_map (q : X ⟶ Y)
     (InvStruct.isEquivalence { inv := e.map q, homInvId := I.invHomId, invHomId := I.homInvId })⟩
   rw [map_edge, hqv, I.invHomId.d₂]
 
-/-- **Right fibrations reflect equivalences** (Kerodon Proposition 4.4.2.11): for a right
-fibration `q : X ⟶ Y` whose source is a quasicategory, an edge of `X` is an equivalence exactly
-when its image in `Y` is. -/
+/-- *Right fibrations reflect equivalences* (Kerodon Proposition 4.4.2.11): for a right fibration
+$`q : X \longrightarrow Y` whose source is a quasicategory, an edge of {lean}`X` is an equivalence
+exactly when its image in {lean}`Y` is. -/
 theorem isEquivalence_map_iff_of_rightFibration [Quasicategory X] (q : X ⟶ Y)
     [RightFibration q] (e : Edge x₀ x₁) : (e.map q).IsEquivalence ↔ e.IsEquivalence := by
   open Truncated.HomotopyCategory₂ in
@@ -186,9 +195,10 @@ end Edge
 
 open Edge
 
-/-- **Right fibrations lift equivalences with prescribed source** (compare Kerodon
-Example 4.4.1.11): for a right fibration `q : X ⟶ Y`, a commutative square from the inclusion
-`Λ[1, 0] ⟶ Δ[1]` of the vertex `0` to `q` has a lift when its bottom edge is an equivalence. -/
+/-- *Right fibrations lift equivalences with prescribed source* (compare Kerodon Example 4.4.1.11):
+for a right fibration $`q : X \longrightarrow Y`, a commutative square from the inclusion
+$`\Lambda[1, 0] \longrightarrow \Delta[1]` of the vertex $`0` to {lean}`q` has a lift when its
+bottom edge is an equivalence. -/
 theorem RightFibration.hasLift_of_isEquivalence (q : X ⟶ Y) [RightFibration q]
     {t : (Λ[1, 0] : SSet) ⟶ X} {b : Δ[1] ⟶ Y} (sq : CommSq t Λ[1, 0].ι q b)
     (hb : (Edge.mk' (yonedaEquiv b)).IsEquivalence) : sq.HasLift := by

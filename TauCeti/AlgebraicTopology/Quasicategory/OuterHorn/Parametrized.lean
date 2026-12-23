@@ -8,54 +8,61 @@ module
 public import TauCeti.AlgebraicTopology.Quasicategory.CoCartesian.HornFilling
 public import TauCeti.AlgebraicTopology.Quasicategory.OuterHorn.Basic
 public import TauCeti.AlgebraicTopology.SimplicialSet.Homotopy.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Joyal's theorem on special outer horns, parametrized
 
-Let `C` be a quasicategory. Joyal's theorem `SSet.Quasicategory.hornFilling_zero` fills a horn
-`Λ[m + 2, 0] ⟶ C` whose initial edge is an equivalence. This file proves the parametrized form:
-families of such horns, parametrized by a simplicial set, can be filled compatibly with a filling
-given over a simplicial subset of the parameter space. It is the case over a point of the relative
-form `SSet.exists_lift_ihomOver_pre_horn_zero` of
-`TauCeti.AlgebraicTopology.Quasicategory.CoCartesian.HornFilling`: for an inner fibration
-`p : X ⟶ S`, families of horns `Λ[m + 2, 0] ⟶ X` over a simplex of `S` whose initial edges are
-`p`-coCartesian can be filled over that simplex.
+Let $`C` be a quasicategory. Joyal's theorem {name}`SSet.Quasicategory.hornFilling_zero` fills a
+horn $`\Lambda[m + 2, 0] \longrightarrow C` whose initial edge is an equivalence. This file proves
+the parametrized form: families of such horns, parametrized by a simplicial set, can be filled
+compatibly with a filling given over a simplicial subset of the parameter space. It is the case over
+a point of the relative form {name}`SSet.exists_lift_ihomOver_pre_horn_zero` of
+{module}`TauCeti.AlgebraicTopology.Quasicategory.CoCartesian.HornFilling`: for an inner fibration
+$`p : X \longrightarrow S`, families of horns $`\Lambda[m + 2, 0] \longrightarrow X` over a simplex
+of $`S` whose initial edges are $`p`-coCartesian can be filled over that simplex.
 
-By Mathlib's description of the trivial fibrations as the maps lifting against boundary
-inclusions (`SSet.rlp_monomorphisms`), it suffices to treat the families parametrized by `Δ[n]`
-with given filling over `∂Δ[n]`, that is lifting along
-`(Λ[m + 2, 0] ⊗ Δ[n]) ∪ (Δ[m + 2] ⊗ ∂Δ[n]) ⟶ Δ[m + 2] ⊗ Δ[n]`. This is lifting along a prism whose
-vertical edge `(0, 0) ⟶ (1, 0)` is coCartesian
-(`SSet.prodStdSimplex.exists_lift_unionProd_horn_zero`, proved through Mathlib's regular pairing
-of Moss). Over a point, the edges of a quasicategory which are coCartesian are its equivalences
-(`SSet.Edge.isEquivalence_iff_isCoCartesian`). The case `m = 0` of the absolute prism form, a prism
-`Δ[1] ⊗ Δ[n]` with given start and sides, is used for right fibrations in
-`TauCeti.AlgebraicTopology.Quasicategory.RightFibration.KanComplex`, and, with its mirror image
-along `Λ[1, 1]` obtained by reversing the vertices of the prism, for the quasicategory of
-equivalences in `TauCeti.AlgebraicTopology.Quasicategory.Isom`.
+By Mathlib's description of the trivial fibrations as the maps lifting against boundary inclusions
+({name}`SSet.rlp_monomorphisms`), it suffices to treat the families parametrized by $`\Delta[n]`
+with given filling over $`\partial\Delta[n]`, that is lifting along
+$`(\Lambda[m + 2, 0] \otimes \Delta[n]) \cup (\Delta[m + 2] \otimes \partial\Delta[n]) \longrightarrow \Delta[m + 2] \otimes \Delta[n]`.
+This is lifting along a prism whose vertical edge $`(0, 0) \longrightarrow (1, 0)` is coCartesian
+({name}`SSet.prodStdSimplex.exists_lift_unionProd_horn_zero`, proved through Mathlib's regular
+pairing of Moss). Over a point, the edges of a quasicategory which are coCartesian are its
+equivalences ({name}`SSet.Edge.isEquivalence_iff_isCoCartesian`). The case $`m = 0` of the absolute
+prism form, a prism $`\Delta[1] \otimes \Delta[n]` with given start and sides, is used for right
+fibrations in {module -checked}`TauCeti.AlgebraicTopology.Quasicategory.RightFibration.KanComplex`,
+and, with its mirror image along $`\Lambda[1, 1]` obtained by reversing the vertices of the prism,
+for the quasicategory of equivalences in
+{module -checked}`TauCeti.AlgebraicTopology.Quasicategory.Isom`.
 
 ## Main results
 
-* `SSet.prodStdSimplex.exists_ext_unionProd_horn_zero`: a map from
-  `(Λ[m + 1, 0] ⊗ Δ[n]) ∪ (Δ[m + 1] ⊗ ∂Δ[n])` to a quasicategory which is defined on the vertical
-  edge `(0, 0) ⟶ (1, 0)` and sends it to an equivalence extends to `Δ[m + 1] ⊗ Δ[n]`.
-* `SSet.prodStdSimplex.exists_ext_unionProd_horn_one_zero`,
-  `SSet.prodStdSimplex.exists_ext_unionProd_horn_one_one`: a map from
-  `(Λ[1, i] ⊗ Δ[n + 1]) ∪ (Δ[1] ⊗ ∂Δ[n + 1])` to a quasicategory which sends the vertical edges to
-  equivalences extends to `Δ[1] ⊗ Δ[n + 1]`. For `i = 0` this is the case `m = 0` of
-  `SSet.prodStdSimplex.exists_ext_unionProd_horn_zero`; for `i = 1` it follows by reversing the
-  vertices of the prism.
-* `SSet.Quasicategory.exists_ext_cylinder_boundary`: a cylinder on a simplex extends a given
-  start and boundary cylinder when its initial vertical edge is an equivalence.
-* `SSet.Quasicategory.exists_lift_pre_horn_zero`: over the horns whose initial edge is an
-  equivalence, restriction `Fun(Δ[m + 2], C) ⟶ Fun(Λ[m + 2, 0], C)` has the right lifting property
-  with respect to monomorphisms.
+* {forward}`SSet.prodStdSimplex.exists_ext_unionProd_horn_zero`: a map from
+  $`(\Lambda[m + 1, 0] \otimes \Delta[n]) \cup (\Delta[m + 1] \otimes \partial\Delta[n])` to a
+  quasicategory which is defined on the vertical edge $`(0, 0) \longrightarrow (1, 0)` and sends it
+  to an equivalence extends to $`\Delta[m + 1] \otimes \Delta[n]`.
+* {forward}`SSet.prodStdSimplex.exists_ext_unionProd_horn_one_zero`,
+  {forward}`SSet.prodStdSimplex.exists_ext_unionProd_horn_one_one`: a map from
+  $`(\Lambda[1, i] \otimes \Delta[n + 1]) \cup (\Delta[1] \otimes \partial\Delta[n + 1])` to a
+  quasicategory which sends the vertical edges to equivalences extends to
+  $`\Delta[1] \otimes \Delta[n + 1]`. For $`i = 0` this is the case $`m = 0` of
+  {forward}`SSet.prodStdSimplex.exists_ext_unionProd_horn_zero`; for $`i = 1` it follows by
+  reversing the vertices of the prism.
+* {forward}`SSet.Quasicategory.exists_ext_cylinder_boundary`: a cylinder on a simplex extends a
+  given start and boundary cylinder when its initial vertical edge is an equivalence.
+* {forward}`SSet.Quasicategory.exists_lift_pre_horn_zero`: over the horns whose initial edge is an
+  equivalence, restriction
+  $`\operatorname{Fun}(\Delta[m + 2], C) \longrightarrow \operatorname{Fun}(\Lambda[m + 2, 0], C)`
+  has the right lifting property with respect to monomorphisms.
 
 ## References
 
-* A. Joyal, *Quasi-categories and Kan complexes*, J. Pure Appl. Algebra 175 (2002).
-* J. Lurie, *Kerodon*, proof of Theorem 4.4.4.4.
-* S. Moss, *Another approach to the Kan-Quillen model structure*, J. Homotopy Relat. Struct. 15
+* A. Joyal, _Quasi-categories and Kan complexes_, J. Pure Appl. Algebra 175 (2002).
+* J. Lurie, _Kerodon_, proof of Theorem 4.4.4.4.
+* S. Moss, _Another approach to the Kan-Quillen model structure_, J. Homotopy Relat. Struct. 15
   (2020).
 -/
 
@@ -74,11 +81,13 @@ namespace prodStdSimplex
 
 open Subcomplex
 
-/-- **Extension along a prism with an invertible initial vertical edge.** Let `C` be a
-quasicategory. A map `(Λ[m + 1, 0] ⊗ Δ[n]) ∪ (Δ[m + 1] ⊗ ∂Δ[n]) ⟶ C` extends to
-`Δ[m + 1] ⊗ Δ[n]` provided that the vertical edge `(0, 0) ⟶ (1, 0)` lies in its domain and is sent
-to an equivalence. The edge lies in `Λ[m + 1, 0] ⊗ Δ[n]` when `1 ≤ m` and in `Δ[m + 1] ⊗ ∂Δ[n]`
-when `1 ≤ n`. -/
+/-- *Extension along a prism with an invertible initial vertical edge.* Let {lean}`C` be a
+quasicategory. A map
+$`(\Lambda[m + 1, 0] \otimes \Delta[n]) \cup (\Delta[m + 1] \otimes \partial\Delta[n]) \longrightarrow C`
+extends to $`\Delta[m + 1] \otimes \Delta[n]` provided that the vertical edge
+$`(0, 0) \longrightarrow (1, 0)` lies in its domain and is sent to an equivalence. The edge lies in
+$`\Lambda[m + 1, 0] \otimes \Delta[n]` when $`1 \le m` and in
+$`\Delta[m + 1] \otimes \partial\Delta[n]` when $`1 \le n`. -/
 theorem exists_ext_unionProd_horn_zero [Quasicategory C] {m n : ℕ}
     (a : (unionProd Λ[m + 1, 0] ∂Δ[n] : SSet.{u}) ⟶ C)
     (hmem : (stdSimplex.edge (m + 1) 0 1 (Fin.zero_le _), stdSimplex.const n 0 _) ∈
@@ -91,8 +100,10 @@ theorem exists_ext_unionProd_horn_zero [Quasicategory C] {m n : ℕ}
     ((Edge.isEquivalence_iff_isCoCartesian _ _ terminalIsTerminal).1 ha)
   exact ⟨b, hb⟩
 
-/-- A `1`-simplex of `Δ[1] ⊗ Δ[n + 1]` whose second component is constant at a vertex lies in
-`Δ[1] ⊗ ∂Δ[n + 1]`, hence in `(A ⊗ Δ[n + 1]) ∪ (Δ[1] ⊗ ∂Δ[n + 1])` for every subcomplex `A`. -/
+/-- A $`1`-simplex of $`\Delta[1] \otimes \Delta[n + 1]` whose second component is constant at a
+vertex lies in $`\Delta[1] \otimes \partial\Delta[n + 1]`, hence in
+$`(A \otimes \Delta[n + 1]) \cup (\Delta[1] \otimes \partial\Delta[n + 1])` for every subcomplex
+{lean}`A`. -/
 lemma const_mem_unionProd_boundary {n : ℕ} (A : (Δ[1] : SSet.{u}).Subcomplex) (t : Fin (n + 2))
     (s : Δ[1] _⦋1⦌) :
     (s, stdSimplex.const (n + 1) t _) ∈ (unionProd A ∂Δ[n + 1]).obj (Opposite.op ⦋1⦌) := by
@@ -101,11 +112,12 @@ lemma const_mem_unionProd_boundary {n : ℕ} (A : (Δ[1] : SSet.{u}).Subcomplex)
   obtain ⟨j, hj⟩ := exists_ne t
   exact ⟨j, by rintro ⟨i, hi⟩; exact hj hi.symm⟩
 
-/-- **Extension along a prism over the source vertex.** Let `C` be a quasicategory. A map
-`(Λ[1, 0] ⊗ Δ[n + 1]) ∪ (Δ[1] ⊗ ∂Δ[n + 1]) ⟶ C` extends to `Δ[1] ⊗ Δ[n + 1]` provided that it
-sends every vertical edge `(0, t) ⟶ (1, t)` to an equivalence. This is the case `m = 0` of
-`SSet.prodStdSimplex.exists_ext_unionProd_horn_zero`: the vertical edges lie in
-`Δ[1] ⊗ ∂Δ[n + 1]`. -/
+/-- *Extension along a prism over the source vertex.* Let {lean}`C` be a quasicategory. A map
+$`(\Lambda[1, 0] \otimes \Delta[n + 1]) \cup (\Delta[1] \otimes \partial\Delta[n + 1]) \longrightarrow C`
+extends to $`\Delta[1] \otimes \Delta[n + 1]` provided that it sends every vertical edge
+$`(0, t) \longrightarrow (1, t)` to an equivalence. This is the case $`m = 0` of
+{name}`SSet.prodStdSimplex.exists_ext_unionProd_horn_zero`: the vertical edges lie in
+$`\Delta[1] \otimes \partial\Delta[n + 1]`. -/
 theorem exists_ext_unionProd_horn_one_zero [Quasicategory C] {n : ℕ}
     (a : (unionProd Λ[1, 0] ∂Δ[n + 1] : SSet.{u}) ⟶ C)
     (ha : ∀ t : Fin (n + 2), (Edge.mk' (a.app _ ⟨(stdSimplex.edge 1 0 1 (Fin.zero_le _),
@@ -113,12 +125,14 @@ theorem exists_ext_unionProd_horn_one_zero [Quasicategory C] {n : ℕ}
     ∃ b : Δ[1] ⊗ Δ[n + 1] ⟶ C, (unionProd Λ[1, 0] ∂Δ[n + 1]).ι ≫ b = a :=
   exists_ext_unionProd_horn_zero a (const_mem_unionProd_boundary _ 0 _) (ha 0)
 
-/-- The isomorphism `Δ[1] ⊗ Δ[n + 1] ≅ (Δ[1] ⊗ Δ[n + 1])ᵒᵖ` reversing the vertices of the prism. -/
+/-- The isomorphism
+$`\Delta[1] \otimes \Delta[n + 1] \cong (\Delta[1] \otimes \Delta[n + 1])^{\mathrm{op}}` reversing
+the vertices of the prism. -/
 private noncomputable def prismOpIso (n : ℕ) :
     (Δ[1] ⊗ Δ[n + 1] : SSet.{u}) ≅ opFunctor.obj (Δ[1] ⊗ Δ[n + 1]) :=
   ((stdSimplex.opIso _).symm ⊗ᵢ (stdSimplex.opIso _).symm) ≪≫ Functor.Monoidal.μIso opFunctor _ _
 
-/-- Reversing the vertices of the prism carries `Λ[1, 1]` to `Λ[1, 0]`. -/
+/-- Reversing the vertices of the prism carries $`\Lambda[1, 1]` to $`\Lambda[1, 0]`. -/
 private lemma preimage_prismOpIso_hom (n : ℕ) :
     (unionProd.{u} Λ[1, 0] ∂Δ[n + 1]).op.preimage (prismOpIso n).hom =
       unionProd.{u} Λ[1, 1] ∂Δ[n + 1] := by
@@ -127,8 +141,9 @@ private lemma preimage_prismOpIso_hom (n : ℕ) :
   -- The remaining reversed horn index is `(0 : Fin 2).rev`, definitionally `1`.
   rfl
 
-/-- The vertex reversal of the prism, restricted to `(Λ[1, 0] ⊗ Δ[n + 1]) ∪ (Δ[1] ⊗ ∂Δ[n + 1])`,
-sends the vertical edge at `t` to the vertical edge at `t.rev`. -/
+/-- The vertex reversal of the prism, restricted to
+$`(\Lambda[1, 0] \otimes \Delta[n + 1]) \cup (\Delta[1] \otimes \partial\Delta[n + 1])`, sends the
+vertical edge at {lean}`t` to the vertical edge at {lean}`t.rev`. -/
 private lemma isoOfPreimageEq_prismOpIso_hom_app {n : ℕ} (t : Fin (n + 2)) :
     (isoOfPreimageEq (prismOpIso.{u} n).symm (preimage_prismOpIso_hom n)).hom.app _
       ((Subcomplex.opIso _).hom.app _ (opObjEquiv.symm
@@ -150,11 +165,12 @@ private lemma isoOfPreimageEq_prismOpIso_hom_app {n : ℕ} (t : Fin (n + 2)) :
   refine Prod.ext (stdSimplex.ext _ _ fun i ↦ ?_) (stdSimplex.ext _ _ fun i ↦ ?_) <;>
     fin_cases i <;> rfl
 
-/-- **Extension along a prism over the target vertex.** Let `C` be a quasicategory. A map
-`(Λ[1, 1] ⊗ Δ[n + 1]) ∪ (Δ[1] ⊗ ∂Δ[n + 1]) ⟶ C` extends to `Δ[1] ⊗ Δ[n + 1]` provided that it
-sends every vertical edge `(0, t) ⟶ (1, t)` to an equivalence. Reversing the vertices of
-`Δ[1] ⊗ Δ[n + 1]` exchanges `Λ[1, 1]` with `Λ[1, 0]`, so this is
-`SSet.prodStdSimplex.exists_ext_unionProd_horn_one_zero` for the opposite of `C`. -/
+/-- *Extension along a prism over the target vertex.* Let {lean}`C` be a quasicategory. A map
+$`(\Lambda[1, 1] \otimes \Delta[n + 1]) \cup (\Delta[1] \otimes \partial\Delta[n + 1]) \longrightarrow C`
+extends to $`\Delta[1] \otimes \Delta[n + 1]` provided that it sends every vertical edge
+$`(0, t) \longrightarrow (1, t)` to an equivalence. Reversing the vertices of
+$`\Delta[1] \otimes \Delta[n + 1]` exchanges $`\Lambda[1, 1]` with $`\Lambda[1, 0]`, so this is
+{name}`SSet.prodStdSimplex.exists_ext_unionProd_horn_one_zero` for the opposite of {lean}`C`. -/
 theorem exists_ext_unionProd_horn_one_one [Quasicategory C] {n : ℕ}
     (a : (unionProd Λ[1, 1] ∂Δ[n + 1] : SSet.{u}) ⟶ C)
     (ha : ∀ t : Fin (n + 2), (Edge.mk' (a.app _ ⟨(stdSimplex.edge 1 0 1 (Fin.zero_le _),
@@ -190,12 +206,14 @@ namespace Quasicategory
 
 open Edge
 
-/-- **Extension along a prism over a boundary with an invertible initial vertical edge**, in
-cylinder form. Let `C` be a quasicategory, `g : Δ[n + 1] ⟶ C` and `L : ∂Δ[n + 1] ⊗ Δ[1] ⟶ C` a
-homotopy starting at the restriction of `g`. When `L` sends the vertical edge `{0} ⊗ Δ[1]` to an
-equivalence, `g` and `L` extend to a homotopy `Δ[n + 1] ⊗ Δ[1] ⟶ C`. This is
-`SSet.prodStdSimplex.exists_ext_unionProd_horn_zero` for `Λ[1, 0]`, transported along the
-braiding `Δ[1] ⊗ Δ[n + 1] ≅ Δ[n + 1] ⊗ Δ[1]`. -/
+/-- *Extension along a prism over a boundary with an invertible initial vertical edge*, in cylinder
+form. Let {lean}`C` be a quasicategory, $`g : \Delta[n + 1] \longrightarrow C` and
+$`L : \partial\Delta[n + 1] \otimes \Delta[1] \longrightarrow C` a homotopy starting at the
+restriction of {lean}`g`. When {lean}`L` sends the vertical edge $`\{0\} \otimes \Delta[1]` to an
+equivalence, {lean}`g` and {lean}`L` extend to a homotopy
+$`\Delta[n + 1] \otimes \Delta[1] \longrightarrow C`. This is
+{name}`SSet.prodStdSimplex.exists_ext_unionProd_horn_zero` for $`\Lambda[1, 0]`, transported along
+the braiding $`\Delta[1] \otimes \Delta[n + 1] \cong \Delta[n + 1] \otimes \Delta[1]`. -/
 theorem exists_ext_cylinder_boundary [Quasicategory C] (g : Δ[n + 1] ⟶ C)
     (L : (∂Δ[n + 1] : SSet.{u}) ⊗ Δ[1] ⟶ C) (hgL : ∂Δ[n + 1].ι ≫ g = ι₀ ≫ L)
     (hL : (Edge.mk' (L.app _
@@ -233,11 +251,12 @@ theorem exists_ext_cylinder_boundary [Quasicategory C] (g : Δ[n + 1] ⟶ C)
 
 variable {m : ℕ}
 
-/-- **Joyal's theorem on special outer horns, parametrized.** Let `C` be a quasicategory. Over the
-horns `Λ[m + 2, 0] ⟶ C` whose initial edge is an equivalence, restriction
-`Fun(Δ[m + 2], C) ⟶ Fun(Λ[m + 2, 0], C)` has the right lifting property with respect to every
-monomorphism `i : Y ⟶ Z`: a family of such horns parametrized by `Z`, whose restriction to `Y` is
-filled, has a filling extending the given one. -/
+/-- *Joyal's theorem on special outer horns, parametrized.* Let {lean}`C` be a quasicategory. Over
+the horns $`\Lambda[m + 2, 0] \longrightarrow C` whose initial edge is an equivalence, restriction
+$`\operatorname{Fun}(\Delta[m + 2], C) \longrightarrow \operatorname{Fun}(\Lambda[m + 2, 0], C)` has
+the right lifting property with respect to every monomorphism $`i : Y \longrightarrow Z`: a family
+of such horns parametrized by {lean}`Z`, whose restriction to {lean}`Y` is filled, has a filling
+extending the given one. -/
 theorem exists_lift_pre_horn_zero [Quasicategory C] {Y Z : SSet.{u}} (i : Y ⟶ Z) [Mono i]
     (t : Y ⟶ (ihom Δ[m + 2]).obj C) (b : Z ⟶ (ihom (Λ[m + 2, 0] : SSet.{u})).obj C)
     (w : t ≫ (pre Λ[m + 2, 0].ι).app C = i ≫ b)

@@ -8,42 +8,50 @@ module
 public import Mathlib.AlgebraicTopology.SimplicialSet.AnodyneExtensions.RankNat
 public import Mathlib.AlgebraicTopology.SimplicialSet.AnodyneExtensions.RelativeCellComplex
 public import TauCeti.AlgebraicTopology.SimplicialSet.AnodyneExtensions.Pairing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending maps along a regular pairing
 
-Let `A` be a subcomplex of a simplicial set `X` with a regular pairing in the sense of Moss,
-given by `h : A.PairingCore`. Mathlib's `SSet.Subcomplex.Pairing.RankFunction.relativeCellComplex`
-exhibits `A.ι` as a relative cell complex: `X` is obtained from `A` by attaching, for each index
-`s`, the simplex `h.simplex s` along the horn `Λ[h.dim s + 1, h.index s]`, in the order given by
-a rank function. Consequently a map `A ⟶ C` extends to `X` as soon as every horn arising in this
-process can be filled in `C`.
+Let $`A` be a subcomplex of a simplicial set $`X` with a regular pairing in the sense of Moss, given
+by $`h`, a {name}`SSet.Subcomplex.PairingCore` on $`A`. Mathlib's
+{name}`SSet.Subcomplex.Pairing.RankFunction.relativeCellComplex` exhibits the inclusion
+{name}`SSet.Subcomplex.ι` of $`A` as a relative cell complex: $`X` is obtained from $`A` by
+attaching, for each index $`s`, the simplex {name}`SSet.Subcomplex.PairingCore.simplex` $`s` of $`h`
+along the horn $`\Lambda[\operatorname{dim}_h(s) + 1, \operatorname{index}_h(s)]`, in the order
+given by a rank function. Consequently a map $`A \longrightarrow C` extends to $`X` as soon as every
+horn arising in this process can be filled in $`C`.
 
-When every horn of the kinds attached can be filled in `C`, this extension property also follows
-from `A.ι` being an anodyne extension of the corresponding kind. The point of the version here is
-that the horn filling is only required for the horns that actually occur, and these may depend on
-the map being extended: for instance, in a quasicategory, a horn `Λ[n + 2, 0]` can be
-filled when its initial edge is an equivalence (Joyal's theorem), and whether this is the case
-is decided by the given map `A ⟶ C` when that edge lies in `A`.
+When every horn of the kinds attached can be filled in $`C`, this extension property also follows
+from the inclusion {name}`SSet.Subcomplex.ι` of $`A` being an anodyne extension of the corresponding
+kind. The point of the version here is that the horn filling is only required for the horns that
+actually occur, and these may depend on the map being extended: for instance, in a quasicategory, a
+horn $`\Lambda[n + 2, 0]` can be filled when its initial edge is an equivalence (Joyal's theorem),
+and whether this is the case is decided by the given map $`A \longrightarrow C` when that edge lies
+in $`A`.
 
-The same holds relative to a map `p : C ⟶ S`: a map `A ⟶ C` over `b : X ⟶ S` lifts to `X` over
-`b` as soon as every horn arising in the process lifts along `p`. Over a point this is the
-extension property. Relative to an inner fibration, for instance, a horn `Λ[n + 2, 0]` lifts when
-its initial edge is coCartesian.
+The same holds relative to a map $`p : C \longrightarrow S`: a map $`A \longrightarrow C` over
+$`b : X \longrightarrow S` lifts to $`X` over $`b` as soon as every horn arising in the process
+lifts along $`p`. Over a point this is the extension property. Relative to an inner fibration, for
+instance, a horn $`\Lambda[n + 2, 0]` lifts when its initial edge is coCartesian.
 
 ## Main results
 
-* `SSet.Subcomplex.PairingCore.exists_lift_of_hornFilling`: a map `A ⟶ C` over `b : X ⟶ S` lifts
-  along `p : C ⟶ S` to a map `X ⟶ C` over `b` when, for every index `s`, every such lift `g` of
-  it to a subcomplex `B` of `X` restricts along the horn of `h.simplex s` to a horn of `C` which
-  lifts along `p` over `b`.
-* `SSet.Subcomplex.PairingCore.exists_ext_of_hornFilling`: a map `A ⟶ C` extends to `X` when,
-  for every index `s`, every extension `g` of it to a subcomplex `B` of `X` restricts along the
-  horn of `h.simplex s` to a horn of `C` which can be filled.
+* {forward}`SSet.Subcomplex.PairingCore.exists_lift_of_hornFilling`: a map $`A \longrightarrow C`
+  over $`b : X \longrightarrow S` lifts along $`p : C \longrightarrow S` to a map
+  $`X \longrightarrow C` over $`b` when, for every index $`s`, every such lift $`g` of it to a
+  subcomplex $`B` of $`X` restricts along the horn of $`\operatorname{simplex}_h(s)` to a horn of
+  $`C` which lifts along $`p` over $`b`.
+* {forward}`SSet.Subcomplex.PairingCore.exists_ext_of_hornFilling`: a map $`A \longrightarrow C`
+  extends to $`X` when, for every index $`s`, every extension $`g` of it to a subcomplex $`B` of
+  $`X` restricts along the horn of $`\operatorname{simplex}_h(s)` to a horn of $`C` which can be
+  filled.
 
 ## References
 
-* S. Moss, *Another approach to the Kan-Quillen model structure*, J. Homotopy Relat. Struct. 15
+* S. Moss, _Another approach to the Kan-Quillen model structure_, J. Homotopy Relat. Struct. 15
   (2020).
 -/
 
@@ -60,7 +68,7 @@ variable {X C : SSet.{u}} {A : X.Subcomplex} (h : A.PairingCore) [h.IsRegular]
 variable {S : SSet.{u}} (p : C ⟶ S)
 
 /-- The horn lifting problem of a cell, transported from the cell of the rank function of the
-pairing of `h` to the index of `h` it comes from. -/
+pairing of {lean}`h` to the index of {lean}`h` it comes from. -/
 private lemma exists_lift_cell (a : (A : SSet) ⟶ C) (b : X ⟶ S)
     (H : ∀ (s : h.ι) (B : X.Subcomplex) (hB : A ≤ B) (g : (B : SSet) ⟶ C),
       homOfLE hB ≫ g = a → g ≫ p = B.ι ≫ b →
@@ -94,8 +102,8 @@ private lemma exists_lift_cell (a : (A : SSet) ⟶ C) (b : X ⟶ S)
   exact key _ (h.index_pairing_equivII s) _
     ((Pairing.RankFunction.Cell.mapHorn_ι f c).trans (by rw [hmap]; rfl))
 
-/-- The lift along the filtration of `X` given by a rank function `f` of the pairing of `h`,
-built stage by stage. -/
+/-- The lift along the filtration of {lean}`X` given by a rank function {lean}`f` of the pairing of
+{lean}`h`, built stage by stage. -/
 private lemma exists_lift_of_rankFunction (f : h.pairing.RankFunction ℕ) (a : (A : SSet) ⟶ C)
     (b : X ⟶ S) (hab : a ≫ p = A.ι ≫ b)
     (H : ∀ (s : h.ι) (B : X.Subcomplex) (hB : A ≤ B) (g : (B : SSet) ⟶ C),
@@ -158,11 +166,14 @@ private lemma exists_lift_of_rankFunction (f : h.pairing.RankFunction ℕ) (a : 
     -- The legs of the colimit cocone of the filtration are the inclusions `(f.filtration j).ι`.
     exact ((reassoc_of% (hfac j)) p).trans (seq j).property.2
 
-/-- **Lifting along a regular pairing.** Let `h` be a regular pairing of the subcomplex `A` of
-`X`, and let `p : C ⟶ S`. A map `a : A ⟶ C` over `b : X ⟶ S` lifts to a map `X ⟶ C` over `b`
-provided that, for every index `s` of `h`, every horn `Λ[h.dim s + 1, h.index s] ⟶ C` obtained by
-restricting a lift `g : B ⟶ C` of `a` over `b`, defined on a subcomplex `B` of `X` containing the
-horn of `h.simplex s`, lifts over `b` along the simplex `h.simplex s`. -/
+/-- *Lifting along a regular pairing.* Let {lean}`h` be a regular pairing of the subcomplex
+{lean}`A` of {lean}`X`, and let $`p : C \longrightarrow S`. A map $`a : A \longrightarrow C` over
+$`b : X \longrightarrow S` lifts to a map $`X \longrightarrow C` over {lean}`b` provided that, for
+every index $`s` of {lean}`h`, every horn
+$`\Lambda[\operatorname{dim}_h(s) + 1, \operatorname{index}_h(s)] \longrightarrow C` obtained by
+restricting a lift $`g : B \longrightarrow C` of {lean}`a` over {lean}`b`, defined on a subcomplex
+$`B` of {lean}`X` containing the horn of $`\operatorname{simplex}_h(s)`, lifts over {lean}`b` along
+the simplex {name}`SSet.Subcomplex.PairingCore.simplex` $`s` of $`h`. -/
 theorem exists_lift_of_hornFilling (a : (A : SSet) ⟶ C) (b : X ⟶ S) (hab : a ≫ p = A.ι ≫ b)
     (H : ∀ (s : h.ι) (B : X.Subcomplex) (hB : A ≤ B) (g : (B : SSet) ⟶ C),
       homOfLE hB ≫ g = a → g ≫ p = B.ι ≫ b →
@@ -173,11 +184,13 @@ theorem exists_lift_of_hornFilling (a : (A : SSet) ⟶ C) (b : X ⟶ S) (hab : a
     ∃ l : X ⟶ C, A.ι ≫ l = a ∧ l ≫ p = b :=
   exists_lift_of_rankFunction h p h.pairing.rankFunction a b hab H
 
-/-- **Extension along a regular pairing.** Let `h` be a regular pairing of the subcomplex `A` of
-`X`. A map `a : A ⟶ C` extends to `X` provided that, for every index `s` of `h`, every horn
-`Λ[h.dim s + 1, h.index s] ⟶ C` obtained by restricting an extension `g : B ⟶ C` of `a`, defined on
-a subcomplex `B` of `X` containing the horn of `h.simplex s`, can be filled. This is the case of
-`SSet.Subcomplex.PairingCore.exists_lift_of_hornFilling` over a point. -/
+/-- *Extension along a regular pairing.* Let {lean}`h` be a regular pairing of the subcomplex
+{lean}`A` of {lean}`X`. A map $`a : A \longrightarrow C` extends to {lean}`X` provided that, for
+every index $`s` of {lean}`h`, every horn
+$`\Lambda[\operatorname{dim}_h(s) + 1, \operatorname{index}_h(s)] \longrightarrow C` obtained by
+restricting an extension $`g : B \longrightarrow C` of {lean}`a`, defined on a subcomplex $`B` of
+{lean}`X` containing the horn of $`\operatorname{simplex}_h(s)`, can be filled. This is the case of
+{name}`SSet.Subcomplex.PairingCore.exists_lift_of_hornFilling` over a point. -/
 theorem exists_ext_of_hornFilling (a : (A : SSet) ⟶ C)
     (H : ∀ (s : h.ι) (B : X.Subcomplex) (hB : A ≤ B) (g : (B : SSet) ⟶ C),
       homOfLE hB ≫ g = a → ∀ σ₀ : (Λ[h.dim s + 1, h.index s] : SSet) ⟶ B,

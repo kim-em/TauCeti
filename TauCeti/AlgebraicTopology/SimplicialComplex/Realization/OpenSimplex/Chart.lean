@@ -9,42 +9,46 @@ public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Basic
 public import Mathlib.Topology.OpenPartialHomeomorph.Defs
 public import TauCeti.Analysis.Convex.CoordinateSimplex
 import TauCeti.AlgebraicTopology.SimplicialComplex.Simplex.Ball
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The affine chart of an open simplex of a polyhedron
 
-Let `p : Fin (q + 1) ↪ ι` be an injective enumeration of a face `σ = {p 0, …, p q}` of an abstract
-simplicial complex `K`, an ordered `q`-simplex of `K`. The **open simplex** of `σ` consists of the
-points of `|K|` with support exactly `σ`. It is not open in `|K|` when `σ` is a proper face of a
-larger simplex, but it is open in the `q`-skeleton `|K⁽q⁾|`, the subspace of points with at most
-`q + 1` nonzero barycentric coordinates: there it is the set of points whose coordinates at the
-vertices of `σ` are positive. Reading off the coordinates at `p 1, …, p q` identifies it with the
-interior of the coordinate simplex (`TauCeti.coordinateSimplex`)
+Let $`p : \operatorname{Fin}(q + 1) \hookrightarrow \iota` be an injective enumeration of a face
+$`\sigma = \{p(0), \ldots, p(q)\}` of an abstract simplicial complex $`K`, an ordered $`q`-simplex
+of $`K`. The *open simplex* of $`\sigma` consists of the points of $`|K|` with support exactly
+$`\sigma`. It is not open in $`|K|` when $`\sigma` is a proper face of a larger simplex, but it is
+open in the $`q`-skeleton $`|K^(q^)|`, the subspace of points with at most $`q + 1` nonzero
+barycentric coordinates: there it is the set of points whose coordinates at the vertices of
+$`\sigma` are positive. Reading off the coordinates at $`p 1, \ldots, p q` identifies it with the
+interior of the coordinate simplex ({name}`TauCeti.coordinateSimplex`)
 
-`{z : Fin q → ℝ | (∀ i, 0 < z i) ∧ ∑ i, z i < 1}`,
+{forward_lean}`{z : Fin q → ℝ | (∀ i, 0 < z i) ∧ ∑ i, z i < 1}`,
 
-the inverse sending `z` to the point with coordinate `z i` at `p (i + 1)` and `1 - ∑ i, z i` at
-`p 0` (`AbstractSimplicialComplex.openSimplexChart`). This is an open partial homeomorphism from
-`|K⁽q⁾|` to `ℝ^q`, affine in barycentric coordinates, so maps of `|K|` that preserve the
-skeleta can be read near the open `q`-simplices in Euclidean coordinates. The order of the
-vertices fixes the orientation of the chart.
+the inverse sending $`z` to the point with coordinate $`z(i)` at $`p(i + 1)` and $`1 - \sum_i z(i)`
+at $`p(0)` ({forward}`AbstractSimplicialComplex.openSimplexChart`). This is an open partial
+homeomorphism from $`|K^(q^)|` to $`\mathbb{R}^q`, affine in barycentric coordinates, so maps of
+$`|K|` that preserve the skeleta can be read near the open $`q`-simplices in Euclidean coordinates.
+The order of the vertices fixes the orientation of the chart.
 
-A point of `|K|` supported in `σ` is determined by its coordinates at `p 1, …, p q`, since its
-coordinate at `p 0` is `1` minus their sum
-(`AbstractSimplicialComplex.Realization.apply_zero_eq_one_sub_sum`).
+A point of $`|K|` supported in $`\sigma` is determined by its coordinates at $`p 1, \ldots, p q`,
+since its coordinate at $`p(0)` is $`1` minus their sum
+({forward}`AbstractSimplicialComplex.Realization.apply_zero_eq_one_sub_sum`).
 
 ## Main definitions
 
-* `AbstractSimplicialComplex.openSimplexChart`: the chart of the open simplex of an ordered
+* {forward}`AbstractSimplicialComplex.openSimplexChart`: the chart of the open simplex of an ordered
   simplex, defined on the skeleton of its dimension.
 
 ## Main results
 
-* `AbstractSimplicialComplex.mem_openSimplexChart_source_iff_support_eq`: the source of the chart
-  is the open simplex, the points of the skeleton with support `σ`.
-* `AbstractSimplicialComplex.openSimplexChart_symm_apply_zero`,
-  `AbstractSimplicialComplex.openSimplexChart_symm_apply_succ`: the coordinates of the inverse
-  chart.
+* {forward}`AbstractSimplicialComplex.mem_openSimplexChart_source_iff_support_eq`: the source of the
+  chart is the open simplex, the points of the skeleton with support $`\sigma`.
+* {forward}`AbstractSimplicialComplex.openSimplexChart_symm_apply_zero`,
+  {forward}`AbstractSimplicialComplex.openSimplexChart_symm_apply_succ`: the coordinates of the
+  inverse chart.
 -/
 
 public section
@@ -59,8 +63,9 @@ variable {ι : Type*} {K : AbstractSimplicialComplex ι} {q : ℕ} {p : Fin (q +
 
 attribute [local instance] Classical.decEq
 
-/-- The coordinates of a point supported on the vertices of an ordered simplex `p`, at the
-vertices `p 1, …, p q`, determine its coordinate at `p 0`: the coordinates sum to `1`. -/
+/-- The coordinates of a point supported on the vertices of an ordered simplex {lean}`p`, at the
+vertices $`p 1, \ldots, p q`, determine its coordinate at {lean}`p 0`: the coordinates sum to $`1`.
+-/
 theorem Realization.apply_zero_eq_one_sub_sum {x : Realization K}
     (hx : x.val.support ⊆ Finset.univ.map p) :
     x.val (p 0) = 1 - ∑ i : Fin q, x.val (p i.succ) := by
@@ -68,8 +73,8 @@ theorem Realization.apply_zero_eq_one_sub_sum {x : Realization K}
   rw [Finset.sum_map, Fin.sum_univ_succ] at h
   linarith
 
-/-- Two points supported on the vertices of an ordered simplex `p` that have the same coordinates
-at `p 1, …, p q` are equal. -/
+/-- Two points supported on the vertices of an ordered simplex {lean}`p` that have the same
+coordinates at $`p 1, \ldots, p q` are equal. -/
 theorem Realization.eq_of_forall_apply_succ_eq {x y : Realization K}
     (hx : x.val.support ⊆ Finset.univ.map p) (hy : y.val.support ⊆ Finset.univ.map p)
     (h : ∀ i : Fin q, x.val (p i.succ) = y.val (p i.succ)) : x = y := by
@@ -84,9 +89,10 @@ theorem Realization.eq_of_forall_apply_succ_eq {x y : Realization K}
   · rw [Finsupp.notMem_support_iff.mp fun h ↦ hv (hx h),
       Finsupp.notMem_support_iff.mp fun h ↦ hv (hy h)]
 
-/-- Let `x` and `y` be supported on the vertices of an ordered simplex `p`. If the coordinates of
-`y` at `p 1, …, p q` are those of the point at parameter `t` on the segment from the barycentre of
-the simplex to `x`, then so is its coordinate at `p 0`. -/
+/-- Let {lean}`x` and {lean}`y` be supported on the vertices of an ordered simplex {lean}`p`. If the
+coordinates of {lean}`y` at $`p 1, \ldots, p q` are those of the point at parameter {lean}`t` on the
+segment from the barycentre of the simplex to {lean}`x`, then so is its coordinate at {lean}`p 0`.
+-/
 theorem Realization.apply_eq_of_forall_apply_succ_eq {x y : Realization K}
     (hx : x.val.support ⊆ Finset.univ.map p) (hy : y.val.support ⊆ Finset.univ.map p) {t : ℝ}
     (hxy : ∀ i : Fin q, y.val (p i.succ) = (1 - t) * ((q : ℝ) + 1)⁻¹ + t * x.val (p i.succ))
@@ -101,8 +107,8 @@ theorem Realization.apply_eq_of_forall_apply_succ_eq {x y : Realization K}
     ring
   | succ i => exact hxy i
 
-/-- A point with at most `q + 1` nonzero coordinates whose coordinates at the vertices of an
-ordered `q`-simplex `p` are positive is supported exactly on those vertices. -/
+/-- A point with at most $`q + 1` nonzero coordinates whose coordinates at the vertices of an
+ordered {lean}`q`-simplex {lean}`p` are positive is supported exactly on those vertices. -/
 theorem Realization.support_eq_map_of_forall_pos {x : Realization K}
     (hx : x.val.support.card ≤ q + 1) (hpos : ∀ j, 0 < x.val (p j)) :
     x.val.support = Finset.univ.map p := by
@@ -111,15 +117,16 @@ theorem Realization.support_eq_map_of_forall_pos {x : Realization K}
     exact Finsupp.mem_support_iff.mpr (hpos j).ne'
   exact (Finset.eq_of_subset_of_card_le hsub (by simpa using hx)).symm
 
-/-- Rotating an ordered simplex `p` so that `p 0` becomes its last vertex does not change its
-vertex set. -/
+/-- Rotating an ordered simplex {lean}`p` so that {lean}`p 0` becomes its last vertex does not
+change its vertex set. -/
 private theorem image_finRotate_trans (p : Fin (q + 1) ↪ ι) :
     Finset.univ.image ((finRotate (q + 1)).toEmbedding.trans p) = Finset.univ.map p := by
   rw [← Finset.map_eq_image, ← Finset.map_map, Finset.map_univ_equiv]
 
-/-- The closed simplex of `p` in `|K|`, parametrized by the coordinate simplex: the inverse of
-`realizationTopHomeomorphCoordinateSimplex` followed by the face homeomorphism
-`realizationTopHomeomorphFace` of `p`, rotated so that `p 0` is its last vertex. -/
+/-- The closed simplex of {lean}`p` in $`|K|`, parametrized by the coordinate simplex: the inverse
+of {name}`realizationTopHomeomorphCoordinateSimplex` followed by the face homeomorphism
+{name}`realizationTopHomeomorphFace` of {lean}`p`, rotated so that {lean}`p 0` is its last vertex.
+-/
 private def coordinateSimplexHomeomorphFace (hσ : Finset.univ.map p ∈ K) :
     TauCeti.coordinateSimplex (Fin q) ≃ₜ {x : Realization K //
       x.val.support ⊆ Finset.univ.image ((finRotate (q + 1)).toEmbedding.trans p)} :=
@@ -127,9 +134,9 @@ private def coordinateSimplexHomeomorphFace (hσ : Finset.univ.map p ∈ K) :
     (realizationTopHomeomorphFace K _ (by rwa [image_finRotate_trans]))
 
 open scoped Classical in
-/-- The point of `|K|` with chart coordinates `z`: its image under
-`coordinateSimplexHomeomorphFace`, or the vertex `p 0` when `z` lies outside the coordinate
-simplex. -/
+/-- The point of $`|K|` with chart coordinates {lean}`z`: its image under
+{name}`coordinateSimplexHomeomorphFace`, or the vertex {lean}`p 0` when {lean}`z` lies outside the
+coordinate simplex. -/
 private def simplexRealizationPoint (hσ : Finset.univ.map p ∈ K) (z : Fin q → ℝ) :
     Realization K :=
   if h : z ∈ TauCeti.coordinateSimplex (Fin q) then
@@ -154,7 +161,7 @@ private theorem simplexRealizationPoint_apply_succ (hσ : Finset.univ.map p ∈ 
     realizationTopHomeomorphCoordinateSimplex_symm_castSucc]
 
 /-- The inverse chart is continuous on the coordinate simplex, where it is
-`coordinateSimplexHomeomorphFace`. -/
+{name}`coordinateSimplexHomeomorphFace`. -/
 private theorem continuousOn_simplexRealizationPoint (hσ : Finset.univ.map p ∈ K) :
     ContinuousOn (simplexRealizationPoint hσ) (TauCeti.coordinateSimplex (Fin q)) := by
   rw [continuousOn_iff_continuous_domRestrict]
@@ -162,13 +169,14 @@ private theorem continuousOn_simplexRealizationPoint (hσ : Finset.univ.map p �
     fun z ↦ ?_
   simp [simplexRealizationPoint]
 
-/-- The **affine chart of the open simplex of an ordered simplex** `p : Fin (q + 1) ↪ ι` of `K`,
-on the `q`-skeleton of `|K|`, the points with at most `q + 1` nonzero coordinates. Its source is
-the open simplex of `p`, the points whose coordinates at every vertex `p j` are positive, which
-are those with support `{p 0, …, p q}`
-(`AbstractSimplicialComplex.mem_openSimplexChart_source_iff_support_eq`). It sends a point `x` to
-its coordinates `(x (p 1), …, x (p q))` (`AbstractSimplicialComplex.openSimplexChart_apply`), and
-its target is the interior of the coordinate simplex, `{z | (∀ i, 0 < z i) ∧ ∑ i, z i < 1}`. -/
+/-- The *affine chart of the open simplex of an ordered simplex* {lean}`p : Fin (q + 1) ↪ ι` of
+{lean}`K`, on the {lean}`q`-skeleton of $`|K|`, the points with at most $`q + 1` nonzero
+coordinates. Its source is the open simplex of {lean}`p`, the points whose coordinates at every
+vertex $`p(j)` are positive, which are those with support $`\{p(0), \ldots, p(q)\}`
+({forward}`AbstractSimplicialComplex.mem_openSimplexChart_source_iff_support_eq`). It sends a point
+$`x` to its coordinates $`(x(p(1)), \ldots, x(p(q)))`
+({forward}`AbstractSimplicialComplex.openSimplexChart_apply`), and its target is the interior of the
+coordinate simplex, {lean}`{z : Fin q → ℝ | (∀ i, 0 < z i) ∧ ∑ i, z i < 1}`. -/
 def openSimplexChart (hσ : Finset.univ.map p ∈ K) :
     OpenPartialHomeomorph {x : Realization K | x.val.support.card ≤ q + 1} (Fin q → ℝ) where
   toFun x i := (x : Realization K).val (p i.succ)
@@ -217,7 +225,7 @@ def openSimplexChart (hσ : Finset.univ.map p ∈ K) :
 
 variable (hσ : Finset.univ.map p ∈ K)
 
-/-- The chart of an open simplex reads off the coordinates at the vertices `p 1, …, p q`. -/
+/-- The chart of an open simplex reads off the coordinates at the vertices $`p 1, \ldots, p q`. -/
 @[simp]
 theorem openSimplexChart_apply (x : {x : Realization K | x.val.support.card ≤ q + 1})
     (i : Fin q) : openSimplexChart hσ x i = (x : Realization K).val (p i.succ) :=
@@ -241,8 +249,9 @@ theorem mem_openSimplexChart_target {z : Fin q → ℝ} :
     z ∈ (openSimplexChart hσ).target ↔ (∀ i, 0 < z i) ∧ ∑ i, z i < 1 := by
   rw [openSimplexChart_target, TauCeti.interior_coordinateSimplex, mem_ofPred_eq]
 
-/-- **The source of the chart is the open simplex**: a point of the `q`-skeleton lies in the source
-of the chart of the ordered `q`-simplex `p` exactly when its support is `{p 0, …, p q}`. -/
+/-- *The source of the chart is the open simplex*: a point of the {lean}`q`-skeleton lies in the
+source of the chart of the ordered {lean}`q`-simplex {lean}`p` exactly when its support is
+$`\{p(0), \ldots, p(q)\}`. -/
 @[simp]
 theorem mem_openSimplexChart_source_iff_support_eq
     {x : {x : Realization K | x.val.support.card ≤ q + 1}} :
@@ -251,18 +260,18 @@ theorem mem_openSimplexChart_source_iff_support_eq
   refine ⟨Realization.support_eq_map_of_forall_pos x.property, fun h j ↦ ?_⟩
   exact Realization.pos_of_mem_support K _ (h ▸ Finset.mem_map_of_mem _ (Finset.mem_univ j))
 
-/-- The inverse chart sends the open standard simplex into the open simplex of `p`. -/
+/-- The inverse chart sends the open standard simplex into the open simplex of {lean}`p`. -/
 theorem support_openSimplexChart_symm {z : Fin q → ℝ} (hz : z ∈ (openSimplexChart hσ).target) :
     ((openSimplexChart hσ).symm z : Realization K).val.support = Finset.univ.map p :=
   (mem_openSimplexChart_source_iff_support_eq hσ).mp ((openSimplexChart hσ).map_target hz)
 
-/-- The coordinates of the inverse chart at the vertices `p 1, …, p q`. -/
+/-- The coordinates of the inverse chart at the vertices $`p 1, \ldots, p q`. -/
 @[simp]
 theorem openSimplexChart_symm_apply_succ {z : Fin q → ℝ} (hz : z ∈ (openSimplexChart hσ).target)
     (i : Fin q) : ((openSimplexChart hσ).symm z : Realization K).val (p i.succ) = z i :=
   congrFun ((openSimplexChart hσ).right_inv hz) i
 
-/-- The coordinate of the inverse chart at the vertex `p 0`. -/
+/-- The coordinate of the inverse chart at the vertex {lean}`p 0`. -/
 @[simp]
 theorem openSimplexChart_symm_apply_zero {z : Fin q → ℝ} (hz : z ∈ (openSimplexChart hσ).target) :
     ((openSimplexChart hσ).symm z : Realization K).val (p 0) = 1 - ∑ i, z i := by

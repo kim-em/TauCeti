@@ -9,54 +9,59 @@ public import Mathlib.Order.Extension.Linear
 public import TauCeti.AlgebraicTopology.SimplicialComplex.OrderComplex
 
 import Mathlib.Order.Interval.Finset.Nat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Barycentric subdivision of abstract simplicial complexes
 
-The vertices of the first barycentric subdivision of a simplicial complex `K` are its faces, which
-are always nonempty: `PreAbstractSimplicialComplex` requires its face collection to be a lower set
-relative to `Finset.Nonempty`, so the empty face never occurs. A collection of these new vertices
-spans a face exactly when the corresponding faces of `K` form a chain under inclusion.
+The vertices of the first barycentric subdivision of a simplicial complex $`K` are its faces, which
+are always nonempty: {name}`PreAbstractSimplicialComplex` requires its face collection to be a lower
+set relative to {name}`Finset.Nonempty`, so the empty face never occurs. A collection of these new
+vertices spans a face exactly when the corresponding faces of $`K` form a chain under inclusion.
 Equivalently, the barycentric subdivision is the order complex of the face poset.
 
-The construction is made for `PreAbstractSimplicialComplex`, since links, deletions, and collapse
-subcomplexes need not contain every ambient singleton. Its result is an
-`AbstractSimplicialComplex`: every face of the original complex is genuinely a vertex of the
-subdivision. Simplicial maps act on face posets by taking vertexwise images, yielding the
-functorial map `barycentricSubdivisionMap`.
+The construction is made for {name}`PreAbstractSimplicialComplex`, since links, deletions, and
+collapse subcomplexes need not contain every ambient singleton. Its result is an
+{name}`AbstractSimplicialComplex`: every face of the original complex is genuinely a vertex of the
+subdivision. Simplicial maps act on face posets by taking vertexwise images, yielding the functorial
+map
+{forward (full := TauCeti.PreAbstractSimplicialComplex.SimplicialMap.barycentricSubdivisionMap)}`barycentricSubdivisionMap`.
 
-The definition follows Rourke--Sanderson, *Introduction to Piecewise-Linear Topology*, Chapter 2,
+The definition follows Rourke--Sanderson, _Introduction to Piecewise-Linear Topology_, Chapter 2,
 "Derived Subdivisions". The realizations of a complex and of its subdivision are identified in
-`Subdivision.Homeomorph`. The functoriality here is only at the level of abstract complexes: the
-canonical identification of a subdivision's realization with the original realization is not
-natural in arbitrary simplicial maps.
+{module -checked}`TauCeti.AlgebraicTopology.SimplicialComplex.Subdivision.Homeomorph`. The
+functoriality here is only at the level of abstract complexes: the canonical identification of a
+subdivision's realization with the original realization is not natural in arbitrary simplicial
+maps.
 
 ## Main definitions
 
-* `TauCeti.PreAbstractSimplicialComplex.barycentricSubdivision`: the order complex of the face
-  poset.
-* `TauCeti.PreAbstractSimplicialComplex.SimplicialMap.faceOrderHom`: the monotone map on face
+* {forward}`TauCeti.PreAbstractSimplicialComplex.barycentricSubdivision`: the order complex of the
+  face poset.
+* {name}`TauCeti.PreAbstractSimplicialComplex.SimplicialMap.faceOrderHom`: the monotone map on face
   posets induced by a simplicial map.
-* `TauCeti.PreAbstractSimplicialComplex.SimplicialMap.barycentricSubdivisionMap`: the induced
-  simplicial map between barycentric subdivisions.
-* `AbstractSimplicialComplex.subdivisionSubcomplex`: the barycentric subdivision of a
-  subcomplex `P` of `K`, as a subcomplex of the barycentric subdivision of `K`.
-* `AbstractSimplicialComplex.orderedBarycentricSubdivision`: the barycentric subdivision, with its
-  vertices ordered by a linear extension of inclusion.
-* `AbstractSimplicialComplex.subdivisionBarycenter`, `AbstractSimplicialComplex.lastVertexMap`: the
-  barycenters of the faces of `K` in the ordered barycentric subdivision, and the simplicial map
-  sending each face to its largest vertex.
+* {forward}`TauCeti.PreAbstractSimplicialComplex.SimplicialMap.barycentricSubdivisionMap`: the
+  induced simplicial map between barycentric subdivisions.
+* {forward}`AbstractSimplicialComplex.subdivisionSubcomplex`: the barycentric subdivision of a
+  subcomplex $`P` of $`K`, as a subcomplex of the barycentric subdivision of $`K`.
+* {forward}`AbstractSimplicialComplex.orderedBarycentricSubdivision`: the barycentric subdivision,
+  with its vertices ordered by a linear extension of inclusion.
+* {forward}`AbstractSimplicialComplex.subdivisionBarycenter`,
+  {forward}`AbstractSimplicialComplex.lastVertexMap`: the barycenters of the faces of $`K` in the
+  ordered barycentric subdivision, and the simplicial map sending each face to its largest vertex.
 
 ## Main results
 
-* `TauCeti.PreAbstractSimplicialComplex.mem_barycentricSubdivision_iff`: the characteristic face
-  criterion.
-* `TauCeti.PreAbstractSimplicialComplex.pair_mem_barycentricSubdivision_iff`: two original faces
-  span an edge exactly when one contains the other.
-* `TauCeti.PreAbstractSimplicialComplex.card_le_of_mem_barycentricSubdivision`: subdivision does
-  not increase the number of vertices of a face.
-* `TauCeti.PreAbstractSimplicialComplex.SimplicialMap.barycentricSubdivisionMap_id` and
-  `TauCeti.PreAbstractSimplicialComplex.SimplicialMap.barycentricSubdivisionMap_comp`:
+* {forward}`TauCeti.PreAbstractSimplicialComplex.mem_barycentricSubdivision_iff`: the characteristic
+  face criterion.
+* {forward}`TauCeti.PreAbstractSimplicialComplex.pair_mem_barycentricSubdivision_iff`: two original
+  faces span an edge exactly when one contains the other.
+* {forward}`TauCeti.PreAbstractSimplicialComplex.card_le_of_mem_barycentricSubdivision`: subdivision
+  does not increase the number of vertices of a face.
+* {forward}`TauCeti.PreAbstractSimplicialComplex.SimplicialMap.barycentricSubdivisionMap_id` and
+  {forward}`TauCeti.PreAbstractSimplicialComplex.SimplicialMap.barycentricSubdivisionMap_comp`:
   functoriality laws.
 -/
 
@@ -70,8 +75,8 @@ namespace PreAbstractSimplicialComplex
 
 variable {α β γ : Type*}
 
-/-- The first **barycentric subdivision** of `K`: its vertices are the faces of `K`, and its faces
-are the nonempty finite chains of faces under inclusion. -/
+/-- The first *barycentric subdivision* of {lean}`K`: its vertices are the faces of {lean}`K`, and
+its faces are the nonempty finite chains of faces under inclusion. -/
 @[expose] noncomputable def barycentricSubdivision (K : PreAbstractSimplicialComplex α) :
     AbstractSimplicialComplex (SetLike.Face K) :=
   AbstractSimplicialComplex.orderComplex (SetLike.Face K)
@@ -84,7 +89,7 @@ theorem barycentricSubdivision_eq_orderComplex (K : PreAbstractSimplicialComplex
 
 variable {K : PreAbstractSimplicialComplex α}
 
-/-- A collection of faces of `K` is a face of its barycentric subdivision exactly when it is
+/-- A collection of faces of {lean}`K` is a face of its barycentric subdivision exactly when it is
 nonempty and totally ordered by inclusion. -/
 @[simp]
 theorem mem_barycentricSubdivision_iff {τ : Finset (SetLike.Face K)} :
@@ -104,11 +109,11 @@ theorem mem_barycentricSubdivision_iff' {ρ : Finset (SetLike.Face K)} :
     AbstractSimplicialComplex.mem_orderComplex_iff']
   simp only [SetLike.face_le_iff]
 
-/-- Two faces of `K` span an edge in its barycentric subdivision exactly when one is contained in
-the other.
+/-- Two faces of {lean}`K` span an edge in its barycentric subdivision exactly when one is contained
+in the other.
 
-This is not a `simp` lemma: `mem_barycentricSubdivision_iff` already rewrites the left-hand
-side. -/
+This is not a {tactic}`simp` lemma: {name}`mem_barycentricSubdivision_iff` already rewrites the
+left-hand side. -/
 theorem pair_mem_barycentricSubdivision_iff [DecidableEq α] (σ τ : SetLike.Face K) :
     {σ, τ} ∈ barycentricSubdivision K ↔
       (σ : Finset α) ⊆ τ ∨ (τ : Finset α) ⊆ σ := by
@@ -127,9 +132,10 @@ theorem subset_or_subset_of_mem_barycentricSubdivision
   simpa only [SetLike.face_le_iff] using
     AbstractSimplicialComplex.le_or_le_of_mem_orderComplex hρ hσ hτ
 
-/-- Barycentric subdivision does not increase the number of vertices of a face: if every face
-of `K` has at most `D` vertices, so does every face of its barycentric subdivision. Distinct
-members of a chain of nonempty faces have distinct cardinalities between `1` and `D`. -/
+/-- Barycentric subdivision does not increase the number of vertices of a face: if every face of
+{lean}`K` has at most {lean}`D` vertices, so does every face of its barycentric subdivision.
+Distinct members of a chain of nonempty faces have distinct cardinalities between $`1` and
+{lean}`D`. -/
 theorem card_le_of_mem_barycentricSubdivision {D : ℕ} (hD : ∀ σ ∈ K, σ.card ≤ D)
     {ρ : Finset (SetLike.Face K)} (hρ : ρ ∈ barycentricSubdivision K) : ρ.card ≤ D := by
   have hmaps : ∀ σ ∈ ρ, σ.val.card ∈ Finset.Icc 1 D := fun σ _ =>
@@ -209,8 +215,8 @@ namespace AbstractSimplicialComplex
 
 variable {ι : Type*} (K : AbstractSimplicialComplex ι) (P : PreAbstractSimplicialComplex ι)
 
-/-- The barycentric subdivision of `P`, as a subcomplex of the barycentric subdivision of `K`:
-the chains of faces of `K` all of whose members are faces of `P`. -/
+/-- The barycentric subdivision of {lean}`P`, as a subcomplex of the barycentric subdivision of
+{lean}`K`: the chains of faces of {lean}`K` all of whose members are faces of {lean}`P`. -/
 def subdivisionSubcomplex : PreAbstractSimplicialComplex (TauCeti.SetLike.Face K) where
   faces := {ρ | ρ ∈ TauCeti.PreAbstractSimplicialComplex.barycentricSubdivision
     K.toPreAbstractSimplicialComplex ∧ ∀ σ ∈ ρ, σ.val ∈ P}
@@ -237,27 +243,28 @@ open TauCeti
 
 variable {α : Type*} [LinearOrder α] (K : AbstractSimplicialComplex α)
 
-/-- The **barycentric subdivision** of `K`, with its vertices, the faces of `K`, ordered by a linear
-extension of inclusion, so that its ordered chain complex is defined.
+/-- The *barycentric subdivision* of {lean}`K`, with its vertices, the faces of {lean}`K`, ordered
+by a linear extension of inclusion, so that its ordered chain complex is defined.
 
-`LinearExtension β` is a type synonym for `β`, so this is `barycentricSubdivision` itself with only
-the order on its vertices changed; `ofSubdivisionVertex` and `toLinearExtension` pass between a
-vertex and the face of `K` it is. -/
+{forward_lean}`LinearExtension β` is a type synonym for $`\beta`, so this is
+{name (full := TauCeti.PreAbstractSimplicialComplex.barycentricSubdivision)}`barycentricSubdivision`
+itself with only the order on its vertices changed; {forward}`ofSubdivisionVertex` and
+{name}`toLinearExtension` pass between a vertex and the face of {lean}`K` it is. -/
 def orderedBarycentricSubdivision :
     _root_.AbstractSimplicialComplex
       (LinearExtension (TauCeti.SetLike.Face K.toPreAbstractSimplicialComplex)) :=
   PreAbstractSimplicialComplex.barycentricSubdivision K.toPreAbstractSimplicialComplex
 
-/-- The face of `K` that a vertex of `orderedBarycentricSubdivision K` is, as an element of
-`TauCeti.SetLike.Face K`. This is the identity, since `LinearExtension β` is the type synonym `β`;
-it is the inverse of `toLinearExtension`. -/
+/-- The face of {lean}`K` that a vertex of {lean}`orderedBarycentricSubdivision K` is, as an element
+of {lean}`TauCeti.SetLike.Face K`. This is the identity, since {forward_lean}`LinearExtension β` is
+the type synonym $`\beta`; it is the inverse of {name}`toLinearExtension`. -/
 def ofSubdivisionVertex
     (p : LinearExtension (TauCeti.SetLike.Face K.toPreAbstractSimplicialComplex)) :
     TauCeti.SetLike.Face K.toPreAbstractSimplicialComplex :=
   p
 
 omit [LinearOrder α] in
-/-- The face of `K` underlying a face regarded as a vertex of the subdivision is that face. -/
+/-- The face of {lean}`K` underlying a face regarded as a vertex of the subdivision is that face. -/
 @[simp]
 theorem ofSubdivisionVertex_toLinearExtension
     (τ : TauCeti.SetLike.Face K.toPreAbstractSimplicialComplex) :
@@ -265,20 +272,21 @@ theorem ofSubdivisionVertex_toLinearExtension
   (rfl)
 
 omit [LinearOrder α] in
-/-- A vertex of the subdivision is its underlying face of `K`, regarded as a vertex. -/
+/-- A vertex of the subdivision is its underlying face of {lean}`K`, regarded as a vertex. -/
 @[simp]
 theorem toLinearExtension_ofSubdivisionVertex
     (p : LinearExtension (TauCeti.SetLike.Face K.toPreAbstractSimplicialComplex)) :
     toLinearExtension (ofSubdivisionVertex K p) = p :=
   (rfl)
 
-/-- The face of `K` that a vertex of `orderedBarycentricSubdivision K` is, as a finite set. -/
+/-- The face of {lean}`K` that a vertex of {lean}`orderedBarycentricSubdivision K` is, as a finite
+set. -/
 def subdivisionFace (p : LinearExtension (TauCeti.SetLike.Face K.toPreAbstractSimplicialComplex)) :
     Finset α :=
   (ofSubdivisionVertex K p).val
 
 omit [LinearOrder α] in
-/-- The finite set underlying a vertex of the subdivision is that of its face of `K`. -/
+/-- The finite set underlying a vertex of the subdivision is that of its face of {lean}`K`. -/
 theorem subdivisionFace_def
     (p : LinearExtension (TauCeti.SetLike.Face K.toPreAbstractSimplicialComplex)) :
     subdivisionFace K p = (ofSubdivisionVertex K p).val :=
@@ -293,22 +301,22 @@ theorem subdivisionFace_toLinearExtension
   rw [subdivisionFace_def, ofSubdivisionVertex_toLinearExtension]
 
 omit [LinearOrder α] in
-/-- The face underlying a vertex of the subdivision is a face of `K`. -/
+/-- The face underlying a vertex of the subdivision is a face of {lean}`K`. -/
 theorem subdivisionFace_mem
     (p : LinearExtension (TauCeti.SetLike.Face K.toPreAbstractSimplicialComplex)) :
     subdivisionFace K p ∈ K :=
   (ofSubdivisionVertex K p).property
 
 omit [LinearOrder α] in
-/-- A vertex of the subdivision is determined by its face of `K`. -/
+/-- A vertex of the subdivision is determined by its face of {lean}`K`. -/
 theorem subdivisionFace_injective : Function.Injective (subdivisionFace K) := fun p q h ↦ by
   have h' : ofSubdivisionVertex K p = ofSubdivisionVertex K q :=
     Subtype.ext (by rwa [← subdivisionFace_def, ← subdivisionFace_def])
   rw [← toLinearExtension_ofSubdivisionVertex K p, ← toLinearExtension_ofSubdivisionVertex K q, h']
 
 omit [LinearOrder α] in
-/-- A finite set of faces of `K` spans a face of the barycentric subdivision exactly when it is
-nonempty and every two of its faces are nested. -/
+/-- A finite set of faces of {lean}`K` spans a face of the barycentric subdivision exactly when it
+is nonempty and every two of its faces are nested. -/
 theorem mem_orderedBarycentricSubdivision_iff
     {s : Finset (LinearExtension (TauCeti.SetLike.Face K.toPreAbstractSimplicialComplex))} :
     s ∈ orderedBarycentricSubdivision K ↔ s.Nonempty ∧ ∀ p ∈ s, ∀ q ∈ s,
@@ -326,9 +334,9 @@ theorem le_of_subdivisionFace_subset
   exact toLinearExtension.monotone h
 
 omit [LinearOrder α] in
-/-- **The largest vertex of a face of the subdivision is its largest face.** In a face `s` of the
-barycentric subdivision, the largest vertex in the linear extension contains every other vertex
-as a face of `K`. -/
+/-- *The largest vertex of a face of the subdivision is its largest face.* In a face {lean}`s` of
+the barycentric subdivision, the largest vertex in the linear extension contains every other vertex
+as a face of {lean}`K`. -/
 theorem subdivisionFace_subset_subdivisionFace_max'
     {s : Finset (LinearExtension (TauCeti.SetLike.Face K.toPreAbstractSimplicialComplex))}
     (hs : s ∈ orderedBarycentricSubdivision K) {p} (hp : p ∈ s) :
@@ -340,8 +348,8 @@ theorem subdivisionFace_subset_subdivisionFace_max'
 
 omit [LinearOrder α] in
 /-- A face of the barycentric subdivision has at most as many vertices as its largest vertex, as a
-face of `K`: its vertices are nested nonempty faces of that face, so they have distinct
-cardinalities between `1` and its cardinality. -/
+face of {lean}`K`: its vertices are nested nonempty faces of that face, so they have distinct
+cardinalities between $`1` and its cardinality. -/
 theorem card_le_card_subdivisionFace_max'
     {s : Finset (LinearExtension (TauCeti.SetLike.Face K.toPreAbstractSimplicialComplex))}
     (hs : s ∈ orderedBarycentricSubdivision K) (hne : s.Nonempty) :
@@ -358,8 +366,8 @@ theorem card_le_card_subdivisionFace_max'
     · exact (Finset.eq_of_subset_of_card_le h hpq.le).symm
   simpa using Finset.card_le_card_of_injOn _ hmaps hinj
 
-/-- The barycenter of a face of `K` in the barycentric subdivision: the face itself, regarded as a
-vertex. -/
+/-- The barycenter of a face of {lean}`K` in the barycentric subdivision: the face itself, regarded
+as a vertex. -/
 def subdivisionBarycenter (τ : TauCeti.SetLike.Face K) :
     LinearExtension (TauCeti.SetLike.Face K.toPreAbstractSimplicialComplex) :=
   toLinearExtension (⟨τ.val, τ.property⟩ : TauCeti.SetLike.Face K.toPreAbstractSimplicialComplex)
@@ -372,7 +380,7 @@ theorem subdivisionFace_subdivisionBarycenter (τ : TauCeti.SetLike.Face K) :
   rw [subdivisionBarycenter, subdivisionFace_toLinearExtension]
 
 omit [LinearOrder α] in
-/-- Distinct faces of `K` have distinct barycenters in the barycentric subdivision. -/
+/-- Distinct faces of {lean}`K` have distinct barycenters in the barycentric subdivision. -/
 theorem subdivisionBarycenter_injective : Function.Injective (subdivisionBarycenter K) :=
   fun σ τ h ↦ Subtype.ext (by simpa using congrArg (subdivisionFace K) h)
 
@@ -411,8 +419,8 @@ theorem insert_subdivisionBarycenter_mem_orderedBarycentricSubdivision
     rw [subdivisionFace_subdivisionBarycenter, subdivisionFace_subdivisionBarycenter]
     exact SetLike.face_le_iff.mp hτ.le
 
-/-- The **last-vertex map** of the barycentric subdivision: the simplicial map sending a face of
-`K`, a vertex of the subdivision, to its largest vertex. -/
+/-- The *last-vertex map* of the barycentric subdivision: the simplicial map sending a face of
+{lean}`K`, a vertex of the subdivision, to its largest vertex. -/
 def lastVertexMap :
     PreAbstractSimplicialComplex.SimplicialMap
       (orderedBarycentricSubdivision K).toPreAbstractSimplicialComplex

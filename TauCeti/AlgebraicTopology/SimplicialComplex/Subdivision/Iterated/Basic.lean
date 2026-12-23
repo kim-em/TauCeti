@@ -12,80 +12,87 @@ import TauCeti.Algebra.Order.BigOperators.Sum.CommonLowerBound
 import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Finite
 import TauCeti.Order.Chain
 import TauCeti.Topology.MetricSpace.Lebesgue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Iterated barycentric subdivisions and the simplicial approximation theorem
 
-The `n`-th iterated barycentric subdivision `sd^n K` of an abstract simplicial complex `K`
-(`AbstractSimplicialComplex.iteratedBarycentricSubdivision`) is obtained by subdividing `n` times;
-its vertices after one more step are the faces of `sd^n K`. Composing the canonical subdivision
-homeomorphisms `|sd L| ≃ₜ |L|` gives the canonical homeomorphism `b_n : |sd^n K| ≃ₜ |K|`
-(`AbstractSimplicialComplex.iteratedBarycentricSubdivisionRealizationHomeomorph`), which sends each
-new vertex to the barycenter of the face it stands for and is affine on every simplex of `sd^n K`
-(`AbstractSimplicialComplex.iteratedBarycentricSubdivisionRealizationHomeomorph_val_eq_sum`).
-It maps the closed simplex of every face of `sd^n K` into the closed simplex of a face of `K`
-(`exists_support_iteratedBarycentricSubdivisionRealizationHomeomorph_subset`).
+The $`n`-th iterated barycentric subdivision $`sd^n K` of an abstract simplicial complex $`K`
+({forward}`AbstractSimplicialComplex.iteratedBarycentricSubdivision`) is obtained by subdividing
+$`n` times; its vertices after one more step are the faces of $`sd^n K`. Composing the canonical
+subdivision homeomorphisms $`|\operatorname{sd}(L)| \simeq_{t} |L|` gives the canonical
+homeomorphism $`b_n : |sd^n K| \simeq_{t} |K|`
+({forward}`AbstractSimplicialComplex.iteratedBarycentricSubdivisionRealizationHomeomorph`), which
+sends each new vertex to the barycenter of the face it stands for and is affine on every simplex of
+$`sd^n K`
+({forward}`AbstractSimplicialComplex.iteratedBarycentricSubdivisionRealizationHomeomorph_val_eq_sum`).
+It maps the closed simplex of every face of $`sd^n K` into the closed simplex of a face of $`K`
+({forward (full := AbstractSimplicialComplex.exists_support_iteratedBarycentricSubdivisionRealizationHomeomorph_subset)}`exists_support_iteratedBarycentricSubdivisionRealizationHomeomorph_subset`).
 
-**The simplices become small.** Measure points of `|K|` by the `ℓ¹` distance of their barycentric
-coordinates, and suppose every face of `K` has at most `D` vertices. Two points of one closed
-simplex of `sd L`, a chain `τ₁ ⊂ ⋯ ⊂ τₖ` of faces of `L`, have images
-`∑ᵢ xᵢ b(τᵢ)` and `∑ᵢ yᵢ b(τᵢ)`, where `b(τ)` is the barycenter of `τ`. Every `b(τᵢ)` gives weight
-at least `1 / D` to a vertex `v₀` of the smallest face `τ₁`. Since `∑ᵢ (xᵢ - yᵢ) = 0`, this common
-weight cancels from the difference, and what remains of each `b(τᵢ)` has total weight
-`1 - 1 / D`; so one subdivision step contracts `ℓ¹` distances within a closed simplex by the
-factor `1 - 1 / D`. This is the contraction argument for stochastic matrices with a common column
-bound (Doeblin's condition, `TauCeti.sum_abs_sum_mul_le`). Subdivision does not increase the
-number of vertices of a face
-(`TauCeti.PreAbstractSimplicialComplex.card_le_of_mem_barycentricSubdivision`), so after `n` steps
-the factor is `(1 - 1 / D) ^ n`. The open star of a vertex `w` of `sd^n K` consists of points
-whose closed simplex contains `w`, so its image under `b_n` lies within `ℓ¹` distance
-`2 (1 - 1 / D) ^ n` of the image of `w`.
+*The simplices become small.* Measure points of $`|K|` by the $`\mathcal{l}^1` distance of their
+barycentric coordinates, and suppose every face of $`K` has at most $`D` vertices. Two points of one
+closed simplex of $`\operatorname{sd}(L)`, a chain $`\tau_1 \subset \cdots \subset \tau_k` of faces
+of $`L`, have images $`\sum_i x_i b(\tau_i)` and $`\sum_i y_i b(\tau_i)`, where $`b(\tau)` is the
+barycenter of $`\tau`. Every $`b(\tau_i)` gives weight at least $`1 / D` to a vertex $`v_0` of the
+smallest face $`\tau_1`. Since $`\sum_i (x_i - y_i) = 0`, this common weight cancels from the
+difference, and what remains of each $`b(\tau_i)` has total weight $`1 - 1 / D`; so one subdivision
+step contracts $`\mathcal{l}^1` distances within a closed simplex by the factor $`1 - 1 / D`. This
+is the contraction argument for stochastic matrices with a common column bound (Doeblin's condition,
+{name}`TauCeti.sum_abs_sum_mul_le`). Subdivision does not increase the number of vertices of a face
+({name}`TauCeti.PreAbstractSimplicialComplex.card_le_of_mem_barycentricSubdivision`), so after $`n`
+steps the factor is $`(1 - 1 / D)^n`. The open star of a vertex $`w` of $`sd^n K` consists of points
+whose closed simplex contains $`w`, so its image under $`b_n` lies within $`\mathcal{l}^1` distance
+$`2 (1 - 1 / D)^n` of the image of $`w`.
 
-For a complex with finitely many faces the realization `|K|` is compact
-(`AbstractSimplicialComplex.compactSpace_realization_of_finite_faces`), and its barycentric
-coordinates on the finite set of vertices of `K` embed it in a finite-dimensional coordinate space,
-so every open cover of `|K|` has a Lebesgue number. Hence for all large `n` the image under `b_n`
-of every open vertex star of `sd^n K` lies in a member of the cover
-(`AbstractSimplicialComplex.eventually_forall_exists_image_openStarRealization_subset`).
+For a complex with finitely many faces the realization $`|K|` is compact
+({name}`AbstractSimplicialComplex.compactSpace_realization_of_finite_faces`), and its barycentric
+coordinates on the finite set of vertices of $`K` embed it in a finite-dimensional coordinate space,
+so every open cover of $`|K|` has a Lebesgue number. Hence for all large $`n` the image under $`b_n`
+of every open vertex star of $`sd^n K` lies in a member of the cover
+({forward}`AbstractSimplicialComplex.eventually_forall_exists_image_openStarRealization_subset`).
 
-**Simplicial approximation.** Applied to the cover of `|K|` by the preimages of the open vertex
-stars of `|L|` under a continuous map `φ : |K| → |L|`, this is the star condition of
-`PreAbstractSimplicialComplex.SimplicialMap.exists_isSimplicialApproximation_iff` for `φ ∘ b_n`.
-So for all large `n` the map `φ ∘ b_n : |sd^n K| → |L|` has a simplicial approximation
-`sd^n K → L` (`AbstractSimplicialComplex.eventually_exists_isSimplicialApproximation`), Hatcher's
-Theorem 2C.1. Its realization is homotopic to `φ ∘ b_n`
-(`PreAbstractSimplicialComplex.SimplicialMap.IsSimplicialApproximation.homotopic`).
+*Simplicial approximation.* Applied to the cover of $`|K|` by the preimages of the open vertex stars
+of $`|L|` under a continuous map $`\varphi : |K| \to |L|`, this is the star condition of
+{name}`PreAbstractSimplicialComplex.SimplicialMap.exists_isSimplicialApproximation_iff` for
+$`\varphi \circ b_n`. So for all large $`n` the map $`\varphi \circ b_n : |sd^n K| \to |L|` has a
+simplicial approximation $`sd^n K \to L`
+({forward}`AbstractSimplicialComplex.eventually_exists_isSimplicialApproximation`), Hatcher's
+Theorem 2C.1. Its realization is homotopic to $`\varphi \circ b_n`
+({name}`PreAbstractSimplicialComplex.SimplicialMap.IsSimplicialApproximation.homotopic`).
 
 ## Main definitions
 
-* `AbstractSimplicialComplex.iteratedBarycentricSubdivision`: the vertex type and the complex of
-  the `n`-th iterated barycentric subdivision.
-* `AbstractSimplicialComplex.iteratedBarycentricSubdivisionRealizationHomeomorph`: the canonical
-  homeomorphism `|sd^n K| ≃ₜ |K|`.
+* {forward}`AbstractSimplicialComplex.iteratedBarycentricSubdivision`: the vertex type and the
+  complex of the $`n`-th iterated barycentric subdivision.
+* {forward}`AbstractSimplicialComplex.iteratedBarycentricSubdivisionRealizationHomeomorph`: the
+  canonical homeomorphism $`|sd^n K| \simeq_{t} |K|`.
 
 ## Main results
 
-* `AbstractSimplicialComplex.card_le_of_mem_iteratedBarycentricSubdivision`: iterated
+* {forward}`AbstractSimplicialComplex.card_le_of_mem_iteratedBarycentricSubdivision`: iterated
   subdivision does not increase the number of vertices of a face, and
-  `AbstractSimplicialComplex.finite_iteratedBarycentricSubdivision_fst` and
-  `AbstractSimplicialComplex.finite_faces_iteratedBarycentricSubdivision`: it keeps finitely many
-  vertices or faces finite.
-* `AbstractSimplicialComplex.iteratedBarycentricSubdivisionRealizationHomeomorph_val_eq_sum`:
-  `b_n` is affine on every closed simplex of `sd^n K`.
-* `exists_support_iteratedBarycentricSubdivisionRealizationHomeomorph_subset`: `b_n` maps every
-  closed simplex of `sd^n K` into a closed simplex of `K`.
-* `AbstractSimplicialComplex.eventually_forall_exists_image_openStarRealization_subset`: for a
-  complex with finitely many faces, the open vertex stars of `sd^n K` refine any open cover of
-  `|K|` for all large `n`.
-* `AbstractSimplicialComplex.eventually_exists_isSimplicialApproximation`: **the simplicial
-  approximation theorem.** For a complex `K` with finitely many faces and a continuous map
-  `φ : |K| → |L|`, the map `φ ∘ b_n` has a simplicial approximation `sd^n K → L` for all large `n`.
+  {forward}`AbstractSimplicialComplex.finite_iteratedBarycentricSubdivision_fst` and
+  {forward}`AbstractSimplicialComplex.finite_faces_iteratedBarycentricSubdivision`: it keeps
+  finitely many vertices or faces finite.
+* {forward}`AbstractSimplicialComplex.iteratedBarycentricSubdivisionRealizationHomeomorph_val_eq_sum`:
+  $`b_n` is affine on every closed simplex of $`sd^n K`.
+* {forward (full := AbstractSimplicialComplex.exists_support_iteratedBarycentricSubdivisionRealizationHomeomorph_subset)}`exists_support_iteratedBarycentricSubdivisionRealizationHomeomorph_subset`:
+  $`b_n` maps every closed simplex of $`sd^n K` into a closed simplex of $`K`.
+* {forward}`AbstractSimplicialComplex.eventually_forall_exists_image_openStarRealization_subset`:
+  for a complex with finitely many faces, the open vertex stars of $`sd^n K` refine any open cover
+  of $`|K|` for all large $`n`.
+* {forward}`AbstractSimplicialComplex.eventually_exists_isSimplicialApproximation`: *the simplicial
+  approximation theorem.* For a complex $`K` with finitely many faces and a continuous map
+  $`\varphi : |K| \to |L|`, the map $`\varphi \circ b_n` has a simplicial approximation
+  $`sd^n K \to L` for all large $`n`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press 2002, Section 2.C, Theorem 2C.1
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press 2002, Section 2.C, Theorem 2C.1
   and its proof, pp. 177–178.
-* J. R. Munkres, *Elements of Algebraic Topology*, Addison–Wesley 1984, §15 and §16 (the
+* J. R. Munkres, _Elements of Algebraic Topology_, Addison–Wesley 1984, §15 and §16 (the
   subdivision lemma and the finite simplicial approximation theorem).
 -/
 
@@ -103,9 +110,9 @@ attribute [local instance] Classical.decEq
 
 variable {ι : Type u}
 
-/-- The **iterated barycentric subdivision** `sd^n K`, as its vertex type together with the
-complex on it: `sd^0 K = K`, and `sd^(n + 1) K` is the barycentric subdivision of `sd^n K`, whose
-vertices are the faces of `sd^n K`. -/
+/-- The *iterated barycentric subdivision* $`sd^n K`, as its vertex type together with the
+complex on it: $`sd^0 K = K`, and $`sd^{n + 1} K` is the barycentric subdivision of $`sd^n K`, whose
+vertices are the faces of $`sd^n K`. -/
 @[expose] def iteratedBarycentricSubdivision (K : AbstractSimplicialComplex ι) :
     ℕ → Σ κ : Type u, AbstractSimplicialComplex κ
   | 0 => ⟨ι, K⟩
@@ -127,9 +134,9 @@ theorem iteratedBarycentricSubdivision_succ (n : ℕ) :
           (K.iteratedBarycentricSubdivision n).2.toPreAbstractSimplicialComplex⟩ :=
   (rfl)
 
-/-- The canonical homeomorphism `|sd^n K| ≃ₜ |K|`, the composite of the subdivision
-homeomorphisms `barycentricSubdivisionRealizationHomeomorph` of the successive subdivisions. It
-sends a vertex of `sd^(n + 1) K`, a face of `sd^n K`, to the image of the barycenter of that
+/-- The canonical homeomorphism $`|sd^n K| \simeq_{t} |K|`, the composite of the subdivision
+homeomorphisms {name}`barycentricSubdivisionRealizationHomeomorph` of the successive subdivisions.
+It sends a vertex of $`sd^{n + 1} K`, a face of $`sd^n K`, to the image of the barycenter of that
 face. -/
 def iteratedBarycentricSubdivisionRealizationHomeomorph (K : AbstractSimplicialComplex ι) :
     (n : ℕ) → Realization (K.iteratedBarycentricSubdivision n).2 ≃ₜ Realization K
@@ -152,8 +159,8 @@ theorem iteratedBarycentricSubdivisionRealizationHomeomorph_succ_apply (n : ℕ)
   congrArg (K.iteratedBarycentricSubdivisionRealizationHomeomorph n)
     (barycentricSubdivisionRealizationHomeomorph_apply _ x)
 
-/-- `b_(n + 1)` sends the vertex of `sd^(n + 1) K` given by a face `τ` of `sd^n K` to the image
-under `b_n` of the barycenter of `τ`. -/
+/-- $`b_{n + 1}` sends the vertex of $`sd^{n + 1} K` given by a face {lean}`τ` of $`sd^n K` to the
+image under $`b_n` of the barycenter of {lean}`τ`. -/
 theorem iteratedBarycentricSubdivisionRealizationHomeomorph_succ_vertex (n : ℕ)
     (τ : TauCeti.SetLike.Face (K.iteratedBarycentricSubdivision n).2.toPreAbstractSimplicialComplex)
     {x : Realization (K.iteratedBarycentricSubdivision n).2}
@@ -187,7 +194,7 @@ theorem finite_faces_iteratedBarycentricSubdivision (hfin : K.faces.Finite) (n :
 variable {K}
 
 /-- Iterated barycentric subdivision does not increase the number of vertices of a face: if every
-face of `K` has at most `D` vertices, so does every face of `sd^n K`. -/
+face of {lean}`K` has at most {lean}`D` vertices, so does every face of $`sd^n K`. -/
 theorem card_le_of_mem_iteratedBarycentricSubdivision {D : ℕ} (hD : ∀ σ ∈ K, σ.card ≤ D)
     (n : ℕ) {σ : Finset (K.iteratedBarycentricSubdivision n).1}
     (hσ : σ ∈ (K.iteratedBarycentricSubdivision n).2) : σ.card ≤ D := by
@@ -197,9 +204,9 @@ theorem card_le_of_mem_iteratedBarycentricSubdivision {D : ℕ} (hD : ∀ σ ∈
     exact TauCeti.PreAbstractSimplicialComplex.card_le_of_mem_barycentricSubdivision
       (fun τ hτ => ih hτ) hσ
 
-/-- **`b_n` is affine on every closed simplex of `sd^n K`.** If the support of `x` lies in `ρ`,
-then the barycentric coordinates of `b_n x` are the combination, with the coordinates of `x`, of
-those of the images of the vertices in `ρ`. -/
+/-- *$`b_n` is affine on every closed simplex of $`sd^n K`.* If the support of {lean}`x` lies in
+{lean}`ρ`, then the barycentric coordinates of $`b_n x` are the combination, with the coordinates of
+{lean}`x`, of those of the images of the vertices in {lean}`ρ`. -/
 theorem iteratedBarycentricSubdivisionRealizationHomeomorph_val_eq_sum (n : ℕ)
     {ρ : Finset (K.iteratedBarycentricSubdivision n).1}
     {x : Realization (K.iteratedBarycentricSubdivision n).2} (hx : x.val.support ⊆ ρ) :
@@ -245,10 +252,10 @@ theorem iteratedBarycentricSubdivisionRealizationHomeomorph_val_eq_sum (n : ℕ)
     simp only [hβx, Finset.sum_smul, Finset.smul_sum, mul_smul]
     exact Finset.sum_comm
 
-/-! ### Contraction of the `ℓ¹` distance -/
+/-! ### Contraction of the $`\mathcal{l}^1` distance -/
 
-/-- Two points of a realization are at `ℓ¹` distance at most `2`, measured on any finite set
-containing both supports. -/
+/-- Two points of a realization are at $`\mathcal{l}^1` distance at most $`2`, measured on any
+finite set containing both supports. -/
 private theorem sum_abs_sub_le_two {κ : Type*} {L : AbstractSimplicialComplex κ}
     {x y : Realization L} {s : Finset κ} (hx : x.val.support ⊆ s) (hy : y.val.support ⊆ s) :
     ∑ v ∈ s, |x.val v - y.val v| ≤ 2 := by
@@ -261,8 +268,8 @@ private theorem sum_abs_sub_le_two {κ : Type*} {L : AbstractSimplicialComplex �
           Realization.sum_eq_one_of_support_subset L y hy]
         norm_num
 
-/-- **The carrier of `b_n`.** The image under `b_n : |sd^n K| ≃ₜ |K|` of the closed simplex of a
-face `ρ` of `sd^n K` lies in the closed simplex of some face `σ` of `K`. -/
+/-- *The carrier of $`b_n`.* The image under $`b_n : |sd^n K| \simeq_{t} |K|` of the closed simplex
+of a face {lean}`ρ` of $`sd^n K` lies in the closed simplex of some face $`\sigma` of {lean}`K`. -/
 theorem exists_support_iteratedBarycentricSubdivisionRealizationHomeomorph_subset (n : ℕ)
     {ρ : Finset (K.iteratedBarycentricSubdivision n).1}
     (hρ : ρ ∈ (K.iteratedBarycentricSubdivision n).2) :
@@ -280,11 +287,12 @@ theorem exists_support_iteratedBarycentricSubdivisionRealizationHomeomorph_subse
     exact hσx _ (support_barycentricSubdivisionRealizationMap_subset _
       (fun τ' hτ' => face_le_iff.mp (hτ hτ')) hx)
 
-/-- **One subdivision step contracts `ℓ¹` distances within a closed simplex.** Let every face of
-`L` have at most `D` vertices, and let `x` and `y` be two points of the closed simplex of `sd L`
-spanned by a chain `ρ` of faces of `L`. Their images in `|L|` lie in the closed simplex of the
-largest face `σ` of `ρ`, and their `ℓ¹` distance on `σ` is at most `1 - 1 / D` times the `ℓ¹`
-distance of `x` and `y` on `ρ`. -/
+/-- *One subdivision step contracts $`\mathcal{l}^1` distances within a closed simplex.* Let every
+face of {lean}`L` have at most {lean}`D` vertices, and let {lean}`x` and {lean}`y` be two points of
+the closed simplex of $`\operatorname{sd}(L)` spanned by a chain {lean}`ρ` of faces of {lean}`L`.
+Their images in $`|L|` lie in the closed simplex of the largest face $`\sigma` of {lean}`ρ`, and
+their $`\mathcal{l}^1` distance on $`\sigma` is at most $`1 - 1 / D` times the $`\mathcal{l}^1`
+distance of {lean}`x` and {lean}`y` on {lean}`ρ`. -/
 private theorem exists_support_subset_and_sum_abs_sub_le {κ : Type*}
     {L : AbstractSimplicialComplex κ} {D : ℕ} (hD : ∀ σ ∈ L, σ.card ≤ D)
     {ρ : Finset (TauCeti.SetLike.Face L.toPreAbstractSimplicialComplex)}
@@ -336,10 +344,11 @@ private theorem exists_support_subset_and_sum_abs_sub_le {κ : Type*}
   exact TauCeti.sum_abs_sum_mul_le hdiff (fun τ hτ v _ => hδle hτ v)
     (fun τ hτ => sum_faceBarycenter_eq_one_of_subset L τ (hτσ hτ)) hδsum
 
-/-- **`n` subdivision steps contract `ℓ¹` distances within a closed simplex by `(1 - 1 / D) ^ n`**,
-when every face of `K` has at most `D` vertices: the images under `b_n` of two points of the closed
-simplex of a face `ρ` of `sd^n K` lie in the closed simplex of a face `σ` of `K`, and their `ℓ¹`
-distance on `σ` is at most `(1 - 1 / D) ^ n` times that of the two points on `ρ`. -/
+/-- *{lean}`n` subdivision steps contract $`\mathcal{l}^1` distances within a closed simplex by
+$`(1 - 1 / D)^n`*, when every face of {lean}`K` has at most {lean}`D` vertices: the images under
+$`b_n` of two points of the closed simplex of a face {lean}`ρ` of $`sd^n K` lie in the closed
+simplex of a face $`\sigma` of {lean}`K`, and their $`\mathcal{l}^1` distance on $`\sigma` is at
+most $`(1 - 1 / D)^n` times that of the two points on {lean}`ρ`. -/
 private theorem exists_support_subset_and_sum_abs_sub_iteratedBarycentricSubdivision_le
     {D : ℕ} (hD : ∀ σ ∈ K, σ.card ≤ D) (n : ℕ) {ρ : Finset (K.iteratedBarycentricSubdivision n).1}
     (hρ : ρ ∈ (K.iteratedBarycentricSubdivision n).2)
@@ -362,9 +371,9 @@ private theorem exists_support_subset_and_sum_abs_sub_iteratedBarycentricSubdivi
     rw [pow_succ, mul_assoc]
     exact mul_le_mul_of_nonneg_left hle (pow_nonneg hc n)
 
-/-- The image under `b_n` of a point `x` of the open star of a vertex `w` of `sd^n K` and the image
-of `w` lie in the closed simplex of a face `σ` of `K`, at `ℓ¹` distance at most `2 (1 - 1 / D) ^ n`
-on `σ`. -/
+/-- The image under $`b_n` of a point {lean}`x` of the open star of a vertex {lean}`w` of $`sd^n K`
+and the image of {lean}`w` lie in the closed simplex of a face $`\sigma` of {lean}`K`, at
+$`\mathcal{l}^1` distance at most $`2 (1 - 1 / D)^n` on $`\sigma`. -/
 private theorem exists_support_subset_and_sum_abs_sub_iteratedBarycentricSubdivision_vertex_le
     {D : ℕ} (hD : ∀ σ ∈ K, σ.card ≤ D) (n : ℕ) {w : (K.iteratedBarycentricSubdivision n).1}
     {x : Realization (K.iteratedBarycentricSubdivision n).2}
@@ -389,9 +398,9 @@ private theorem exists_support_subset_and_sum_abs_sub_iteratedBarycentricSubdivi
 
 /-! ### The simplicial approximation theorem -/
 
-/-- **The open vertex stars of `sd^n K` refine every open cover of `|K|`** for all large `n`, when
-`K` has finitely many faces: the image under `b_n : |sd^n K| ≃ₜ |K|` of the open star of every
-vertex of `sd^n K` lies in a member of the cover. -/
+/-- *The open vertex stars of $`sd^n K` refine every open cover of $`|K|`* for all large $`n`, when
+{lean}`K` has finitely many faces: the image under $`b_n : |sd^n K| \simeq_{t} |K|` of the open star
+of every vertex of $`sd^n K` lies in a member of the cover. -/
 theorem eventually_forall_exists_image_openStarRealization_subset (hfin : K.faces.Finite)
     {α : Sort*} {U : α → Set (Realization K)} (hU : ∀ i, IsOpen (U i)) (hcov : ⋃ i, U i = univ) :
     ∀ᶠ n in atTop, ∀ w, ∃ i, K.iteratedBarycentricSubdivisionRealizationHomeomorph n ''
@@ -444,10 +453,10 @@ theorem eventually_forall_exists_image_openStarRealization_subset (hfin : K.face
       Finsupp.notMem_support_iff.mp fun h => hv (hwσ h), sub_self, abs_zero]
     exact Finset.sum_nonneg fun _ _ => abs_nonneg _
 
-/-- **The simplicial approximation theorem.** Let `K` be a simplicial complex with finitely many
-faces and `φ : |K| → |L|` a continuous map. For all large `n`, the map `φ ∘ b_n : |sd^n K| → |L|`,
-with `b_n : |sd^n K| ≃ₜ |K|` the canonical homeomorphism, has a simplicial approximation
-`sd^n K → L`. -/
+/-- *The simplicial approximation theorem.* Let {lean}`K` be a simplicial complex with finitely many
+faces and $`\varphi : |K| \to |L|` a continuous map. For all large $`n`, the map
+$`\varphi \circ b_n : |sd^n K| \to |L|`, with $`b_n : |sd^n K| \simeq_{t} |K|` the canonical
+homeomorphism, has a simplicial approximation $`sd^n K \to L`. -/
 theorem eventually_exists_isSimplicialApproximation (hfin : K.faces.Finite) {κ : Type*}
     [DecidableEq κ] {L : AbstractSimplicialComplex κ} {φ : Realization K → Realization L}
     (hφ : Continuous φ) :

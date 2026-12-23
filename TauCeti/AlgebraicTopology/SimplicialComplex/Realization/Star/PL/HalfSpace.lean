@@ -7,14 +7,17 @@ module
 
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Star.PL.Chart
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Simplex.PL.Ball
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # PL half-space charts on open vertex stars
 
-A vertex whose link is a combinatorial `n`-ball or `n`-sphere has a chart on its entire
-open star, modelled on the half-space in `(Fin n → ℝ) × ℝ`. Both directions have ambient
-PL coordinate formulas, so charts of either kind can be checked for PL compatibility
-against each other.
+A vertex whose link is a combinatorial $`n`-ball or $`n`-sphere has a chart on its entire open star,
+modelled on the half-space in {forward_lean}`(Fin n → ℝ) × ℝ`. Both directions have ambient PL
+coordinate formulas, so charts of either kind can be checked for PL compatibility against each
+other.
 
 For a ball link, the closed-star simplex identification carries the vertex to the last
 simplex vertex. Restricting the standard simplex chart at that vertex therefore gives a
@@ -30,7 +33,7 @@ chart-based PL manifolds with boundary.
 
 ## References
 
-* C. P. Rourke and B. J. Sanderson, *Introduction to Piecewise-Linear Topology*,
+* C. P. Rourke and B. J. Sanderson, _Introduction to Piecewise-Linear Topology_,
   Springer (1972), Chapters 2–3 (polyhedral charts and combinatorial manifolds).
 -/
 
@@ -155,7 +158,7 @@ theorem IsCombinatorialBall.exists_openPartialHomeomorph_openStar_isPL
 vertex star whose target lies in the open half-space. The last coordinate of the Euclidean
 sphere-link chart becomes the height. The forward formula is PL on the closed star, and the
 inverse formula is PL on the model coordinates of the chart target, in the same form as
-`IsCombinatorialBall.exists_openPartialHomeomorph_openStar_isPL`. -/
+{name}`IsCombinatorialBall.exists_openPartialHomeomorph_openStar_isPL`. -/
 theorem IsCombinatorialSphere.exists_openPartialHomeomorph_openStar_halfSpace_isPL
     (h : IsCombinatorialSphere (link K.toPreAbstractSimplicialComplex {v}) n) :
     ∃ c : OpenPartialHomeomorph (Realization K) {q : (Fin n → ℝ) × ℝ | 0 ≤ q.2},

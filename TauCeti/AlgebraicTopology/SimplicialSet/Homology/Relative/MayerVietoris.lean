@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.Homology.ShortComplex.ShortExact
 public import TauCeti.AlgebraicTopology.SimplicialSet.Homology.MayerVietoris
 public import TauCeti.CategoryTheory.Limits.Shapes.Biproduct.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The relative Mayer–Vietoris sequence of a square of pairs of simplicial sets
@@ -21,47 +24,55 @@ l|       |r
  P₃  ⟶  P₄
      b
 ```
-whose square of subobjects and square of ambient simplicial sets are both pushouts, with
-monomorphic top map of ambient simplicial sets (then the top map of subobjects is a
-monomorphism too), and let `R` be an object of an abelian category with coproducts. The
-relative Mayer–Vietoris short complex `C(P₁; R) ⟶ C(P₂; R) ⊞ C(P₃; R) ⟶ C(P₄; R)` of relative
-chain complexes, with first map `(t, -l)` and second map `r + b`, is then short exact
-(`SSetPair.shortExact_mayerVietoris`). Its homology sequence is the relative Mayer–Vietoris long
-exact sequence
-`⋯ ⟶ Hₙ(P₁) ⟶ Hₙ(P₂) ⊞ Hₙ(P₃) ⟶ Hₙ(P₄) ⟶ Hₙ₋₁(P₁) ⟶ ⋯`.
+whose square of subobjects and square of ambient simplicial sets are both pushouts, with monomorphic
+top map of ambient simplicial sets (then the top map of subobjects is a monomorphism too), and let
+$`R` be an object of an abelian category with coproducts. The relative Mayer–Vietoris short complex
+$`C(P_1; R) \longrightarrow C(P_2; R) \boxplus C(P_3; R) \longrightarrow C(P_4; R)` of relative
+chain complexes, with first map $`(t, -l)` and second map $`r + b`, is then short exact
+({forward}`SSetPair.shortExact_mayerVietoris`). Its homology sequence is the relative Mayer–Vietoris
+long exact sequence
+$`\cdots \longrightarrow H_n(P_1) \longrightarrow H_n(P_2) \boxplus H_n(P_3) \longrightarrow H_n(P_4) \longrightarrow H_{n-1}(P_1) \longrightarrow \cdots`.
 
 The relative chains of a pair are the cokernel of the chains of its subobject in those of its
 ambient simplicial set, so the relative short complex is the cokernel of the morphism from the
 absolute Mayer–Vietoris short exact sequence of the subobjects to that of the ambient simplicial
 sets. The ambient component of that morphism in the last term is a monomorphism, so the snake
-lemma (`CategoryTheory.ShortComplex.ShortExact.of_isColimit_cokernelCofork`) shows that the
+lemma ({name}`CategoryTheory.ShortComplex.ShortExact.of_isColimit_cokernelCofork`) shows that the
 cokernel is short exact.
 
-In the typical instance the four ambient simplicial sets are one simplicial set `K` with identity
+In the typical instance the four ambient simplicial sets are one simplicial set $`K` with identity
 maps between them, and the subobjects are the intersection, the two members and the union of two
-subcomplexes of `K`. For the singular simplicial set of a space `X` and the singular simplices of
-open sets `U ∩ V`, `U`, `V` and of `U` or `V`, the small-chain theorem turns this into the sequence
-`⋯ ⟶ Hₙ(X, U ∩ V) ⟶ Hₙ(X, U) ⊞ Hₙ(X, V) ⟶ Hₙ(X, U ∪ V) ⟶ ⋯` (`TopCat.relativeMayerVietorisδ`).
+subcomplexes of $`K`. For the singular simplicial set of a space $`X` and the singular simplices of
+open sets $`U \cap V`, $`U`, $`V` and of $`U` or $`V`, the small-chain theorem turns this into the
+sequence
+$`\cdots \longrightarrow H_n(X, U \cap V) \longrightarrow H_n(X, U) \boxplus H_n(X, V) \longrightarrow H_n(X, U \cup V) \longrightarrow \cdots`
+({name (scope := "TauCeti.AlgebraicTopology.Singular.MayerVietoris.Relative")}`TopCat.relativeMayerVietorisδ`).
 
 ## Main definitions and results
 
-* `SSetPair.shortExact_mayerVietoris`: the relative Mayer–Vietoris short complex is short exact.
-* `SSetPair.isSplitEpi_mayerVietoris_g_f`: in each degree its last map is a split epimorphism.
-* `SSetPair.mayerVietorisToBiprod`, `SSetPair.mayerVietorisFromBiprod`: the maps
-  `Hₙ(P₁) ⟶ Hₙ(P₂) ⊞ Hₙ(P₃)` and `Hₙ(P₂) ⊞ Hₙ(P₃) ⟶ Hₙ(P₄)`.
-* `SSetPair.mayerVietorisδ`: the connecting morphism `Hₙ(P₄) ⟶ Hₘ(P₁)` for `m + 1 = n`.
-* `SSetPair.mayerVietoris_exact₁`, `SSetPair.mayerVietoris_exact₂`,
-  `SSetPair.mayerVietoris_exact₃`: exactness at `Hₘ(P₁)`, at `Hₙ(P₂) ⊞ Hₙ(P₃)` and at `Hₙ(P₄)`.
-* `SSetPair.epi_mayerVietorisFromBiprod_zero`: surjectivity at the degree-zero endpoint.
-* `SSetPair.mayerVietorisToBiprod_naturality`, `SSetPair.mayerVietorisFromBiprod_naturality`,
-  `SSetPair.mayerVietorisδ_naturality`: the maps of the sequence are natural in maps of squares
-  of pairs.
-* `SSetPair.mayerVietorisδ_coefficient_naturality`: the connecting morphism is natural in the
-  coefficient object.
+* {forward}`SSetPair.shortExact_mayerVietoris`: the relative Mayer–Vietoris short complex is short
+  exact.
+* {forward}`SSetPair.isSplitEpi_mayerVietoris_g_f`: in each degree its last map is a split
+  epimorphism.
+* {forward}`SSetPair.mayerVietorisToBiprod`, {forward}`SSetPair.mayerVietorisFromBiprod`: the maps
+  $`H_n(P_1) \longrightarrow H_n(P_2) \boxplus H_n(P_3)` and
+  $`H_n(P_2) \boxplus H_n(P_3) \longrightarrow H_n(P_4)`.
+* {forward}`SSetPair.mayerVietorisδ`: the connecting morphism $`H_n(P_4) \longrightarrow H_m(P_1)`
+  for $`m + 1 = n`.
+* {forward}`SSetPair.mayerVietoris_exact₁`, {forward}`SSetPair.mayerVietoris_exact₂`,
+  {forward}`SSetPair.mayerVietoris_exact₃`: exactness at $`H_m(P_1)`, at
+  $`H_n(P_2) \boxplus H_n(P_3)` and at $`H_n(P_4)`.
+* {forward}`SSetPair.epi_mayerVietorisFromBiprod_zero`: surjectivity at the degree-zero endpoint.
+* {forward}`SSetPair.mayerVietorisToBiprod_naturality`,
+  {forward}`SSetPair.mayerVietorisFromBiprod_naturality`,
+  {forward}`SSetPair.mayerVietorisδ_naturality`: the maps of the sequence are natural in maps of
+  squares of pairs.
+* {forward}`SSetPair.mayerVietorisδ_coefficient_naturality`: the connecting morphism is natural in
+  the coefficient object.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 2.2, the relative Mayer–Vietoris sequence.
+* A. Hatcher, _Algebraic Topology_, Section 2.2, the relative Mayer–Vietoris sequence.
 -/
 
 public section
@@ -80,18 +91,20 @@ variable {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Abelian C] (R : C)
 /-! ### The short exact sequence of relative chain complexes -/
 
 variable (t l r b) in
-/-- The first map `C(P₁) ⟶ C(P₂) ⊞ C(P₃)` of relative chains followed by the second map
-`C(P₂) ⊞ C(P₃) ⟶ C(P₄)` vanishes for a commutative square of pairs. -/
+/-- The first map $`C(P_1) \longrightarrow C(P_2) \boxplus C(P_3)` of relative chains followed by
+the second map $`C(P_2) \boxplus C(P_3) \longrightarrow C(P_4)` vanishes for a commutative square of
+pairs. -/
 lemma mayerVietoris_chainComplex_zero (w : t ≫ r = l ≫ b) :
     biprod.lift (chainComplexMap t R) (-chainComplexMap l R) ≫
       biprod.desc (chainComplexMap r R) (chainComplexMap b R) = 0 := by
   simp [← Functor.map_comp, w]
 
-/-- **The relative Mayer–Vietoris short exact sequence.** For a commutative square of pairs of
+/-- *The relative Mayer–Vietoris short exact sequence.* For a commutative square of pairs of
 simplicial sets whose squares of subobjects and of ambient simplicial sets are pushouts and whose
 top map of ambient simplicial sets is a monomorphism (then so is the top map of subobjects), the
-relative chain complexes form a short exact sequence `C(P₁) ⟶ C(P₂) ⊞ C(P₃) ⟶ C(P₄)` with first
-map `(t, -l)` and second map `r + b`. -/
+relative chain complexes form a short exact sequence
+$`C(P_1) \longrightarrow C(P_2) \boxplus C(P_3) \longrightarrow C(P_4)` with first map $`(t, -l)`
+and second map $`r + b`. -/
 theorem shortExact_mayerVietoris (sqL : IsPushout t.left l.left r.left b.left)
     (sqR : IsPushout t.right l.right r.right b.right) [Mono t.right] :
     (ShortComplex.mk _ _ (mayerVietoris_chainComplex_zero R t l r b
@@ -156,9 +169,9 @@ private lemma biprod_map_chainComplexπ_comp_desc :
           P₄.chainComplexπ R := by
   apply biprod.hom_ext' <;> simp [chainComplexπ_naturality]
 
-/-- The last map `C(P₂) ⊞ C(P₃) ⟶ C(P₄)` of the relative Mayer–Vietoris sequence of a square of
-pairs of simplicial sets is an epimorphism when the square of ambient simplicial sets is a
-pushout; no monomorphism hypothesis is needed. -/
+/-- The last map $`C(P_2) \boxplus C(P_3) \longrightarrow C(P_4)` of the relative Mayer–Vietoris
+sequence of a square of pairs of simplicial sets is an epimorphism when the square of ambient
+simplicial sets is a pushout; no monomorphism hypothesis is needed. -/
 lemma epi_biprod_desc_chainComplexMap (sqR : IsPushout t.right l.right r.right b.right) :
     Epi (biprod.desc (chainComplexMap r R) (chainComplexMap b R)) := by
   have : Epi (biprod.desc (SSet.chainComplexMap r.right R) (SSet.chainComplexMap b.right R)) :=
@@ -170,12 +183,12 @@ lemma epi_biprod_desc_chainComplexMap (sqR : IsPushout t.right l.right r.right b
     infer_instance
   exact epi_of_epi (biprod.map (P₂.chainComplexπ R) (P₃.chainComplexπ R)) _
 
-/-- In each degree, the last map `C(P₂) ⊞ C(P₃) ⟶ C(P₄)` of the relative Mayer–Vietoris sequence of
-a square of pairs of simplicial sets is a split epimorphism, when the square of ambient simplicial
-sets is a pushout with monomorphic top map. A section is the composite of a section
-`C(P₄) ⟶ C(P₄.right)` of the quotient map from ambient to relative chains, a section of the
-absolute Mayer–Vietoris sequence of the ambient simplicial sets, and the quotient maps to relative
-chains. -/
+/-- In each degree, the last map $`C(P_2) \boxplus C(P_3) \longrightarrow C(P_4)` of the relative
+Mayer–Vietoris sequence of a square of pairs of simplicial sets is a split epimorphism, when the
+square of ambient simplicial sets is a pushout with monomorphic top map. A section is the composite
+of a section $`C(P_4) \longrightarrow C(P_4^{\mathrm{right}})` of the quotient map from ambient to
+relative chains, a section of the absolute Mayer–Vietoris sequence of the ambient simplicial sets,
+and the quotient maps to relative chains. -/
 lemma isSplitEpi_mayerVietoris_g_f (sqR : IsPushout t.right l.right r.right b.right)
     [Mono t.right] (i : ℕ) :
     IsSplitEpi ((biprod.desc (chainComplexMap r R) (chainComplexMap b R)).f i) := by
@@ -202,8 +215,8 @@ lemma isSplitEpi_mayerVietoris_g_f (sqR : IsPushout t.right l.right r.right b.ri
 /-! ### The long exact sequence -/
 
 variable (t l) in
-/-- The first map `Hₙ(P₁) ⟶ Hₙ(P₂) ⊞ Hₙ(P₃)` of the relative Mayer–Vietoris sequence, with
-components `t_*` and `-l_*`. -/
+/-- The first map $`H_n(P_1) \longrightarrow H_n(P_2) \boxplus H_n(P_3)` of the relative
+Mayer–Vietoris sequence, with components $`t_*` and $`-l_*`. -/
 def mayerVietorisToBiprod (n : ℕ) :
     P₁.homology R n ⟶ P₂.homology R n ⊞ P₃.homology R n :=
   biprod.lift (SSetPair.homologyMap t R n) (-SSetPair.homologyMap l R n)
@@ -219,8 +232,8 @@ lemma mayerVietorisToBiprod_snd (n : ℕ) :
   biprod.lift_snd _ _
 
 variable (r b) in
-/-- The second map `Hₙ(P₂) ⊞ Hₙ(P₃) ⟶ Hₙ(P₄)` of the relative Mayer–Vietoris sequence, the sum of
-`r_*` and `b_*`. -/
+/-- The second map $`H_n(P_2) \boxplus H_n(P_3) \longrightarrow H_n(P_4)` of the relative
+Mayer–Vietoris sequence, the sum of $`r_*` and $`b_*`. -/
 def mayerVietorisFromBiprod (n : ℕ) :
     P₂.homology R n ⊞ P₃.homology R n ⟶ P₄.homology R n :=
   biprod.desc (SSetPair.homologyMap r R n) (SSetPair.homologyMap b R n)
@@ -272,8 +285,9 @@ private lemma mayerVietorisToBiprod_eq (n : ℕ) :
 variable (sqL : IsPushout t.left l.left r.left b.left)
   (sqR : IsPushout t.right l.right r.right b.right) [Mono t.right]
 
-/-- The relative Mayer–Vietoris connecting morphism `Hₙ(P₄) ⟶ Hₘ(P₁)`, where `m + 1 = n`: the
-connecting morphism of the relative Mayer–Vietoris short exact sequence of chain complexes. -/
+/-- The relative Mayer–Vietoris connecting morphism $`H_n(P_4) \longrightarrow H_m(P_1)`, where
+$`m + 1 = n`: the connecting morphism of the relative Mayer–Vietoris short exact sequence of chain
+complexes. -/
 def mayerVietorisδ (n m : ℕ) (h : m + 1 = n := by lia) : P₄.homology R n ⟶ P₁.homology R m :=
   (shortExact_mayerVietoris R sqL sqR).δ n m (by simpa)
 
@@ -292,30 +306,30 @@ lemma mayerVietorisFromBiprod_δ (n m : ℕ) (h : m + 1 = n := by lia) :
     mayerVietorisFromBiprod R r b n ≫ mayerVietorisδ R sqL sqR n m h = 0 :=
   (shortExact_mayerVietoris R sqL sqR).biprod_desc_homologyMap_comp_δ n m (by simpa)
 
-/-- **Exactness of the relative Mayer–Vietoris sequence at `Hₘ(P₁)`.** -/
+/-- *Exactness of the relative Mayer–Vietoris sequence at $`H_m(P_1)`.* -/
 lemma mayerVietoris_exact₁ (n m : ℕ) (h : m + 1 = n := by lia) :
     (ShortComplex.mk _ _ (mayerVietorisδ_toBiprod R sqL sqR n m h)).Exact := by
   convert (shortExact_mayerVietoris R sqL sqR).biprod_homology_exact₁ n m (by simpa) using 2
   exacts [rfl, mayerVietorisToBiprod_eq R m]
 
 include sqL sqR in
-/-- **Exactness of the relative Mayer–Vietoris sequence at `Hₙ(P₂) ⊞ Hₙ(P₃)`.** -/
+/-- *Exactness of the relative Mayer–Vietoris sequence at $`H_n(P_2) \boxplus H_n(P_3)`.* -/
 lemma mayerVietoris_exact₂ (n : ℕ) :
     (ShortComplex.mk _ _ (mayerVietorisToBiprod_fromBiprod R
       (MorphismProperty.Arrow.Hom.ext sqL.w sqR.w) n)).Exact := by
   convert (shortExact_mayerVietoris R sqL sqR).biprod_homology_exact₂ n using 2
   exacts [mayerVietorisToBiprod_eq R n, rfl]
 
-/-- **Exactness of the relative Mayer–Vietoris sequence at `Hₙ(P₄)`.** -/
+/-- *Exactness of the relative Mayer–Vietoris sequence at $`H_n(P_4)`.* -/
 lemma mayerVietoris_exact₃ (n m : ℕ) (h : m + 1 = n := by lia) :
     (ShortComplex.mk _ _ (mayerVietorisFromBiprod_δ R sqL sqR n m h)).Exact :=
   (shortExact_mayerVietoris R sqL sqR).biprod_homology_exact₃ n m (by simpa)
 
 include sqR in
 omit [Mono t.right] in
-/-- The map `H₀(P₂) ⊞ H₀(P₃) ⟶ H₀(P₄)` at the end of the relative Mayer–Vietoris sequence is an
-epimorphism when the square of ambient simplicial sets is a pushout; no monomorphism hypothesis
-is needed. -/
+/-- The map $`H_0(P_2) \boxplus H_0(P_3) \longrightarrow H_0(P_4)` at the end of the relative
+Mayer–Vietoris sequence is an epimorphism when the square of ambient simplicial sets is a pushout;
+no monomorphism hypothesis is needed. -/
 lemma epi_mayerVietorisFromBiprod_zero : Epi (mayerVietorisFromBiprod R r b 0) := by
   have := epi_biprod_desc_chainComplexMap R sqR
   have : Epi (HomologicalComplex.homologyMap
@@ -323,7 +337,7 @@ lemma epi_mayerVietorisFromBiprod_zero : Epi (mayerVietorisFromBiprod R r b 0) :
     HomologicalComplex.epi_homologyMap_of_epi_of_not_rel _ _ (by simp)
   exact (HomologicalComplex.epi_biprod_desc_homologyMap_iff 0).2 inferInstance
 
-/-- **Naturality of the relative Mayer–Vietoris connecting morphism** in maps of squares of
+/-- *Naturality of the relative Mayer–Vietoris connecting morphism* in maps of squares of
 pairs. -/
 @[reassoc]
 lemma mayerVietorisδ_naturality (sqL' : IsPushout t'.left l'.left r'.left b'.left)
@@ -344,9 +358,9 @@ lemma mayerVietorisδ_naturality (sqL' : IsPushout t'.left l'.left r'.left b'.le
   exact HomologicalComplex.HomologySequence.δ_naturality ψ _ _ n m (by simpa)
 
 variable {R} in
-/-- **Naturality of the relative Mayer–Vietoris connecting morphism in the coefficients.** A
-morphism of coefficient objects `φ : R ⟶ R'` commutes with the connecting morphisms
-`Hₙ(P₄) ⟶ Hₘ(P₁)`. -/
+/-- *Naturality of the relative Mayer–Vietoris connecting morphism in the coefficients.* A morphism
+of coefficient objects $`\varphi : R \longrightarrow R'` commutes with the connecting morphisms
+$`H_n(P_4) \longrightarrow H_m(P_1)`. -/
 @[reassoc]
 lemma mayerVietorisδ_coefficient_naturality {R' : C} (φ : R ⟶ R') (n m : ℕ)
     (h : m + 1 = n := by lia) :

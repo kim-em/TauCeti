@@ -11,43 +11,47 @@ public import TauCeti.AlgebraicTopology.SimplicialSet.Homotopy.Basic
 import TauCeti.AlgebraicTopology.Quasicategory.EquivalenceCartesian
 import TauCeti.AlgebraicTopology.Quasicategory.MappingSpace.TerminalVertex
 import TauCeti.AlgebraicTopology.Quasicategory.RightKanExtension.JoinCylinder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pointwise right Kan extensions in quasicategories
 
-Let `i : A ⟶ B` be a map of simplicial sets and `F : A ⟶ C` a diagram in a quasicategory. A map
-`G : B ⟶ C` with a homotopy `α` from `i ≫ G` to `F` is a *right Kan extension* of `F` along `i` if,
-for every vertex `b` of `B`, the value `G b` is a limit of `F` over the comma simplicial set
-`A ×_B B_{b/}`, through the cone induced by `G` and `α`.
+Let $`i : A \longrightarrow B` be a map of simplicial sets and $`F : A \longrightarrow C` a diagram
+in a quasicategory. A map $`G : B \longrightarrow C` with a homotopy $`\alpha` from $`i \gg G` to
+$`F` is a _right Kan extension_ of $`F` along $`i` if, for every vertex $`b` of $`B`, the value
+$`G(b)` is a limit of $`F` over the comma simplicial set $`A \times_B B_{b/}`, through the cone
+induced by $`G` and $`\alpha`.
 
-The cone with apex `G b` over the diagram `i ≫ G` is `SSet.comma.pointwiseCone`. To compose it with
-the homotopy `α`, extend it to a cone over the whole cylinder of the comma diagram, and restrict the
-extended cone to the final end of the cylinder. The initial end of a cylinder is left anodyne, so
-the extension exists and is unique up to equivalence; the definition does not depend on its choice
-(`SSet.isRightKanExtension_iff_forall`).
+The cone with apex $`G(b)` over the diagram $`i \gg G` is {name}`SSet.comma.pointwiseCone`. To
+compose it with the homotopy $`\alpha`, extend it to a cone over the whole cylinder of the comma
+diagram, and restrict the extended cone to the final end of the cylinder. The initial end of a
+cylinder is left anodyne, so the extension exists and is unique up to equivalence; the definition
+does not depend on its choice ({forward}`SSet.isRightKanExtension_iff_forall`).
 
 ## Main definitions
 
-* `SSet.IsRightKanExtension i α`: the homotopy `α : i ≫ G ≃ F` exhibits `G` as a right Kan extension
-  of `F` along `i`.
+* {forward_lean}`SSet.IsRightKanExtension i α`: the homotopy $`\alpha : i \gg G \simeq F` exhibits
+  $`G` as a right Kan extension of $`F` along $`i`.
 
 ## Main results
 
-* `SSet.isRightKanExtension_iff_forall`: the pointwise condition may be tested on any extension of
-  the pointwise cone to the cylinder of the comma diagram.
-* `SSet.isRightKanExtension_strict_iff`: a strict extension `G` of `F` is a right Kan extension
-  exactly when every `SSet.comma.pointwiseCone` is a limit cone.
-* `SSet.IsRightKanExtension.exists_edge_isEquivalence`: two right Kan extensions of `F` along `i`
-  have equivalent values.
-* `SSet.exists_isRightKanExtension`: **existence of right Kan extensions**: if `B` is a
-  quasicategory and `F` has a limit over the comma simplicial set of every vertex of `B`, then `F`
-  has a right Kan extension along `i`.
-* `SSet.exists_isRightKanExtension_of_hasLimitsOfSize`: if `B` is a quasicategory and `C` has
-  limits, every `F : A ⟶ C` has a right Kan extension along `i`.
+* {forward}`SSet.isRightKanExtension_iff_forall`: the pointwise condition may be tested on any
+  extension of the pointwise cone to the cylinder of the comma diagram.
+* {forward}`SSet.isRightKanExtension_strict_iff`: a strict extension $`G` of $`F` is a right Kan
+  extension exactly when every {name}`SSet.comma.pointwiseCone` is a limit cone.
+* {forward}`SSet.IsRightKanExtension.exists_edge_isEquivalence`: two right Kan extensions of $`F`
+  along $`i` have equivalent values.
+* {forward}`SSet.exists_isRightKanExtension`: *existence of right Kan extensions*: if $`B` is a
+  quasicategory and $`F` has a limit over the comma simplicial set of every vertex of $`B`, then
+  $`F` has a right Kan extension along $`i`.
+* {forward}`SSet.exists_isRightKanExtension_of_hasLimitsOfSize`: if $`B` is a quasicategory and $`C`
+  has limits, every $`F : A \longrightarrow C` has a right Kan extension along $`i`.
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, §§4.3.2–4.3.3: Definition 4.3.2.2, Lemma 4.3.2.13 and
+* J. Lurie, _Higher Topos Theory_, §§4.3.2–4.3.3: Definition 4.3.2.2, Lemma 4.3.2.13 and
   Definition 4.3.3.2, with right Kan extensions obtained by duality (Remark 4.3.2.18).
 -/
 
@@ -65,8 +69,9 @@ section
 
 variable (α : Homotopy (i ≫ G) F) (b : B _⦋0⦌)
 
-/-- The diagram on the cylinder of `A ×_B B_{b/}` induced by a homotopy `α` from `i ≫ G` to `F`. It
-restricts to the comma projection followed by `i ≫ G` and by `F` on the two ends. -/
+/-- The diagram on the cylinder of $`A \times_B B_{b/}` induced by a homotopy {lean}`α` from
+$`i \gg G` to {lean}`F`. It restricts to the comma projection followed by $`i \gg G` and by
+{lean}`F` on the two ends. -/
 noncomputable def comma.cylinderDiagram : comma i b ⊗ Δ[1] ⟶ C :=
   comma.π i b ▷ Δ[1] ≫ α.h
 
@@ -83,13 +88,13 @@ lemma comma.ι₁_cylinderDiagram : ι₁ ≫ comma.cylinderDiagram i α b = com
   simp [comma.cylinderDiagram]
 
 /-- The restriction of cones over the cylinder of the comma diagram to its initial end, where the
-diagram is the comma projection followed by `i ≫ G`. -/
+diagram is the comma projection followed by $`i \gg G`. -/
 noncomputable abbrev comma.restrictStart :
     slice (comma.cylinderDiagram i α b) ⟶ slice (comma.π i b ≫ i ≫ G) :=
   slice.map ι₀ (𝟙 C) (by simp)
 
 /-- The restriction of cones over the cylinder of the comma diagram to its final end, where the
-diagram is the comma projection followed by `F`. -/
+diagram is the comma projection followed by {lean}`F`. -/
 noncomputable abbrev comma.restrictEnd :
     slice (comma.cylinderDiagram i α b) ⟶ slice (comma.π i b ≫ F) :=
   slice.map ι₁ (𝟙 C) (by simp)
@@ -110,11 +115,12 @@ lemma comma.restrictEnd_π :
 
 end
 
-/-- A homotopy `α` from `i ≫ G` to `F` exhibits `G : B ⟶ C` as a (pointwise) *right Kan extension*
-of `F : A ⟶ C` along `i : A ⟶ B` if, for every vertex `b` of `B`, the cone with apex `G b` over the
-comma diagram `A ×_B B_{b/} ⟶ A ⟶ C` obtained from the pointwise cone of `G` and the homotopy `α` is
-a limit cone. Such a composite is given by a cone over the cylinder of the comma diagram restricting
-to the pointwise cone on the initial end. -/
+/-- A homotopy {lean}`α` from $`i \gg G` to {lean}`F` exhibits $`G : B \longrightarrow C` as a
+(pointwise) _right Kan extension_ of $`F : A \longrightarrow C` along $`i : A \longrightarrow B` if,
+for every vertex $`b` of {lean}`B`, the cone with apex $`G(b)` over the comma diagram
+$`A \times_B B_{b/} \longrightarrow A \longrightarrow C` obtained from the pointwise cone of
+{lean}`G` and the homotopy {lean}`α` is a limit cone. Such a composite is given by a cone over the
+cylinder of the comma diagram restricting to the pointwise cone on the initial end. -/
 def IsRightKanExtension (α : Homotopy (i ≫ G) F) : Prop :=
   ∀ b : B _⦋0⦌, ∃ c : (slice (comma.cylinderDiagram i α b)) _⦋0⦌,
     (comma.restrictStart i α b).app _ c = comma.pointwiseCone i b G rfl ∧
@@ -130,23 +136,23 @@ lemma isRightKanExtension_iff {α : Homotopy (i ≫ G) F} :
           slice.IsLimit (comma.π i b ≫ F) ((comma.restrictEnd i α b).app _ c) :=
   Iff.rfl
 
-/-- For a quasicategory `C`, the restriction of cones over the cylinder to its initial end is a
-trivial fibration. -/
+/-- For a quasicategory {lean}`C`, the restriction of cones over the cylinder to its initial end is
+a trivial fibration. -/
 lemma comma.rlp_restrictStart [Quasicategory C] (α : Homotopy (i ≫ G) F) (b : B _⦋0⦌) :
     (MorphismProperty.monomorphisms SSet.{u}).rlp (comma.restrictStart i α b) :=
   (slice.map_mem_iff _ _ _).2
     (slice.rlp_map_of_leftAnodyneExtensions _ (leftAnodyneExtensions_ι₀ _))
 
-/-- For a quasicategory `C`, every cone over the initial end of the cylinder of the comma diagram
-extends to the cylinder. -/
+/-- For a quasicategory {lean}`C`, every cone over the initial end of the cylinder of the comma
+diagram extends to the cylinder. -/
 lemma comma.exists_restrictStart_eq [Quasicategory C] (α : Homotopy (i ≫ G) F) (b : B _⦋0⦌)
     (c : (slice (comma.π i b ≫ i ≫ G)) _⦋0⦌) :
     ∃ c', (comma.restrictStart i α b).app _ c' = c := by
   have := isSplitEpi_of_rlp_monomorphisms (comma.rlp_restrictStart α b)
   exact surjective_of_epi ((comma.restrictStart i α b).app _) c
 
-/-- For a quasicategory `C`, the pointwise condition defining right Kan extensions may be tested on
-any cone over the cylinder of the comma diagram which extends the pointwise cone. -/
+/-- For a quasicategory {lean}`C`, the pointwise condition defining right Kan extensions may be
+tested on any cone over the cylinder of the comma diagram which extends the pointwise cone. -/
 theorem isRightKanExtension_iff_forall [Quasicategory C] (α : Homotopy (i ≫ G) F) :
     IsRightKanExtension i α ↔ ∀ (b : B _⦋0⦌) (c : (slice (comma.cylinderDiagram i α b)) _⦋0⦌),
       (comma.restrictStart i α b).app _ c = comma.pointwiseCone i b G rfl →
@@ -159,8 +165,8 @@ theorem isRightKanExtension_iff_forall [Quasicategory C] (α : Homotopy (i ≫ G
   · obtain ⟨c, hc⟩ := comma.exists_restrictStart_eq α b (comma.pointwiseCone i b G rfl)
     exact ⟨c, hc, h c hc⟩
 
-/-- A strict extension `G` of `F` along `i`, with the constant homotopy, is a right Kan extension
-exactly when all its pointwise cones are limit cones. -/
+/-- A strict extension {lean}`G` of {lean}`F` along {lean}`i`, with the constant homotopy, is a
+right Kan extension exactly when all its pointwise cones are limit cones. -/
 theorem isRightKanExtension_strict_iff [Quasicategory C] (h : i ≫ G = F) :
     IsRightKanExtension i (.mk' (fst _ _ ≫ F) (by simp [h]) (by simp) : Homotopy (i ≫ G) F) ↔
       ∀ b : B _⦋0⦌, slice.IsLimit (comma.π i b ≫ F) (comma.pointwiseCone i b G h) := by
@@ -180,7 +186,8 @@ theorem isRightKanExtension_strict_iff [Quasicategory C] (h : i ≫ G = F) :
   rw [← h₁ b]
   exact (isRightKanExtension_iff_forall α).1 hα b (c b) (h₀ b)
 
-/-- The values of two right Kan extensions of `F` along `i` at a vertex of `B` are equivalent. -/
+/-- The values of two right Kan extensions of {lean}`F` along {lean}`i` at a vertex of {lean}`B` are
+equivalent. -/
 theorem IsRightKanExtension.exists_edge_isEquivalence {G' : B ⟶ C}
     {α : Homotopy (i ≫ G) F} {α' : Homotopy (i ≫ G') F} (hα : IsRightKanExtension i α)
     (hα' : IsRightKanExtension i α') (b : B _⦋0⦌) :
@@ -196,10 +203,10 @@ theorem IsRightKanExtension.exists_edge_isEquivalence {G' : B ⟶ C}
   exact ⟨(e.map (slice.π _)).ofEq (hπ α c hc) (hπ α' c' hc'),
     (Edge.isEquivalence_ofEq_iff _ _).2 ((hlim.isEquivalence hlim' e).map _)⟩
 
-/-- **Existence of right Kan extensions**, generalizing HTT Lemma 4.3.2.13, stated there for full
-subcategories. Let
-`i : A ⟶ B` and `F : A ⟶ C` be maps to quasicategories. If the diagram `A ×_B B_{b/} ⟶ A ⟶ C` has a
-limit for every vertex `b` of `B`, then `F` has a right Kan extension along `i`. -/
+/-- *Existence of right Kan extensions*, generalizing HTT Lemma 4.3.2.13, stated there for full
+subcategories. Let $`i : A \longrightarrow B` and $`F : A \longrightarrow C` be maps to
+quasicategories. If the diagram $`A \times_B B_{b/} \longrightarrow A \longrightarrow C` has a limit
+for every vertex $`b` of {lean}`B`, then {lean}`F` has a right Kan extension along {lean}`i`. -/
 theorem exists_isRightKanExtension [Quasicategory B] [Quasicategory C] (i : A ⟶ B) (F : A ⟶ C)
     (h : ∀ b : B _⦋0⦌, ∃ c, slice.IsLimit (comma.π i b ≫ F) c) :
     ∃ (G : B ⟶ C) (α : Homotopy (i ≫ G) F), IsRightKanExtension i α := by
@@ -216,8 +223,8 @@ theorem exists_isRightKanExtension [Quasicategory B] [Quasicategory C] (i : A �
     rw [comma.restrictEnd, slice.objEquiv_map_app_coe, Equiv.apply_symm_apply]
     simp [hH]
 
-/-- If `C` is a quasicategory with limits, every diagram `F : A ⟶ C` has a right Kan extension along
-every map `i : A ⟶ B` to a quasicategory. -/
+/-- If {lean}`C` is a quasicategory with limits, every diagram $`F : A \longrightarrow C` has a
+right Kan extension along every map $`i : A \longrightarrow B` to a quasicategory. -/
 theorem exists_isRightKanExtension_of_hasLimitsOfSize [Quasicategory B] [Quasicategory C]
     [HasLimitsOfSize.{u, u} C] (i : A ⟶ B) (F : A ⟶ C) :
     ∃ (G : B ⟶ C) (α : Homotopy (i ≫ G) F), IsRightKanExtension i α :=

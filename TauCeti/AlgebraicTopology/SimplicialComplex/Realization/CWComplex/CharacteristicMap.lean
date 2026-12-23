@@ -6,24 +6,28 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Simplex.Ball
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Characteristic maps of simplicial cells
 
-An enumeration of the vertices of a face identifies its closed simplex with the closed unit
-ball of `Fin n → ℝ`, with the sup norm used by Mathlib's classical CW complexes. The sphere
-maps exactly onto the proper faces, and the open ball maps exactly onto the points whose
-barycentric support is the whole face. These are the characteristic maps for the cell
-structure on a weak geometric realization, including zero-dimensional cells.
+An enumeration of the vertices of a face identifies its closed simplex with the closed unit ball of
+{forward_lean}`Fin n → ℝ`, with the sup norm used by Mathlib's classical CW complexes. The sphere
+maps exactly onto the proper faces, and the open ball maps exactly onto the points whose barycentric
+support is the whole face. These are the characteristic maps for the cell structure on a weak
+geometric realization, including zero-dimensional cells.
 
-The enumeration is an explicit argument: an ordered enumeration can therefore fix the
-orientation used in cellular boundary formulas. The ambient complex may be infinite.
-The maps compose `realizationTopHomeomorphPiClosedBall` with the face relabeling
-`realizationTopHomeomorphFace`. Outside the closed ball the characteristic map takes the
-value at the origin.
+The enumeration is an explicit argument: an ordered enumeration can therefore fix the orientation
+used in cellular boundary formulas. The ambient complex may be infinite. The maps compose
+{forward_lean (ns := AbstractSimplicialComplex)}`realizationTopHomeomorphPiClosedBall` with the face
+relabeling
+{name}`AbstractSimplicialComplex.realizationTopHomeomorphFace`. Outside the closed ball the
+characteristic map takes the value at the origin.
 
-Reference: C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*,
-Chapter 2 (simplices and polyhedra); A. Hatcher, *Algebraic Topology*, Chapter 0
+Reference: C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_,
+Chapter 2 (simplices and polyhedra); A. Hatcher, _Algebraic Topology_, Chapter 0
 (the cell structure of a simplicial complex).
 -/
 

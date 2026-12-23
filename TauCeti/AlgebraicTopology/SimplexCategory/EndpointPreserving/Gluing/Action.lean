@@ -9,14 +9,16 @@ public import TauCeti.AlgebraicTopology.SimplexCategory.EndpointPreserving.Gluin
 public import TauCeti.AlgebraicTopology.SimplexCategory.EndpointPreserving.Adjunction
 public import TauCeti.AlgebraicTopology.SimplexCategory.OrdinalSum
 
+set_option doc.verso true
+
 /-!
 # Endpoint gluing as left and right ordinal-sum actions
 
-Gluing a fixed top-preserving ordinal of dimension `n` to a bottom-preserving
-ordinal is ordinal sum with a fixed block of `n` vertices, after forgetting
+Gluing a fixed top-preserving ordinal of dimension $`n` to a bottom-preserving
+ordinal is ordinal sum with a fixed block of $`n` vertices, after forgetting
 bottom preservation. Dually, gluing a top-preserving ordinal to a fixed
-bottom-preserving ordinal with `n + 1` vertices is right ordinal sum with the
-corresponding `n`-vertex augmented ordinal after forgetting top preservation.
+bottom-preserving ordinal with $`n + 1` vertices is right ordinal sum with the
+corresponding $`n`-vertex augmented ordinal after forgetting top preservation.
 The last vertex of the first factor is shared with the bottom vertex of the
 second factor. Both comparisons are equalities of functors and include the
 empty fixed block.
@@ -26,10 +28,10 @@ the finite-ordinal model of the walking adjunction.
 
 ## References
 
-* S. Schanuel and R. Street, *The free adjunction*, Cahiers de Topologie et
-  Géométrie Différentielle Catégoriques **27** (1986), 81–83.
+* S. Schanuel and R. Street, _The free adjunction_, Cahiers de Topologie et
+  Géométrie Différentielle Catégoriques *27* (1986), 81–83.
 * E. Riehl and D. Verity, *Homotopy coherent adjunctions and the formal theory
-  of monads*, Advances in Mathematics **286** (2016), §3.3.
+  of monads*, Advances in Mathematics *286* (2016), §3.3.
 
 Reuse Robin Carlier's ordinal sum in Mathlib and the two restrictions that
 characterize endpoint gluing.

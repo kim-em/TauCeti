@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.MvPolynomial.Eval
 public import Mathlib.Algebra.BigOperators.Fin
 
+set_option doc.verso true
+
 /-!
 # Polynomial barycentric coordinates
 
@@ -22,7 +24,7 @@ zeroth coordinate using the sum-one relation.
 
 ## References
 
-* K. Hess, *Rational homotopy theory: a brief introduction*, Definition 1.19.
+* K. Hess, _Rational homotopy theory: a brief introduction_, Definition 1.19.
 -/
 
 public section

@@ -10,6 +10,8 @@ public import TauCeti.Topology.Cone
 public import Mathlib.Topology.Algebra.Ring.Real
 public import Mathlib.Topology.Algebra.ContinuousAffineMap
 
+set_option doc.verso true
+
 /-!
 # Cone coordinates for geometric vertex stars
 
@@ -36,12 +38,12 @@ def starToCone (v : ι) : (ι → ℝ) →ᴬ[ℝ] ((ι → ℝ) × ℝ) :=
     (ContinuousAffineMap.const ℝ (ι → ℝ) 1 -
       (ContinuousLinearMap.proj v).toContinuousAffineMap)
 
-/-- The coordinate formula for `starToCone`. -/
+/-- The coordinate formula for {name}`starToCone`. -/
 @[simp]
 theorem starToCone_apply (v : ι) (x : ι → ℝ) :
     starToCone v x = (x - x v • Pi.single v 1, 1 - x v) := (rfl)
 
-/-- Away from the apex, `starToCone` is the link coordinate scaled by the cone height. -/
+/-- Away from the apex, {name}`starToCone` is the link coordinate scaled by the cone height. -/
 theorem starToCone_of_lt (x : closedStarRealization K {v}) (hx : x.val.val v < 1) :
     starToCone v (x.val.val : ι → ℝ) =
       ((1 - x.val.val v) •
@@ -56,13 +58,13 @@ theorem starToCone_of_lt (x : closedStarRealization K {v}) (hx : x.val.val v < 1
   · simp [starLinkProjection_apply, hj,
       ← mul_assoc, mul_inv_cancel₀ (sub_pos.mpr hx).ne']
 
-/-- At the apex, `starToCone` is the cone apex. -/
+/-- At the apex, {name}`starToCone` is the cone apex. -/
 theorem starToCone_of_not_lt (x : closedStarRealization K {v})
     (hx : ¬x.val.val v < 1) : starToCone v (x.val.val : ι → ℝ) = 0 := by
   rw [starToCone_apply, eq_starApex_of_not_lt K v hx, starApex_val]
   ext j <;> simp [vertex_val, Finsupp.single_apply, Pi.single_apply, eq_comm]
 
-/-- The image of a closed star under `starToCone` lies in the cone over its link. -/
+/-- The image of a closed star under {name}`starToCone` lies in the cone over its link. -/
 theorem starToCone_mem (x : closedStarRealization K {v}) :
     starToCone v (x.val.val : ι → ℝ) ∈
       (range (fun y : geometricLink K v => (y.val.val : ι → ℝ))).cone ℝ := by

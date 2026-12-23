@@ -10,6 +10,9 @@ public import TauCeti.AlgebraicTopology.SimplicialComplex.Subdivision.Stellar.Eq
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Finite
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Relabel.Basic
 import Mathlib.Topology.Algebra.Ring.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stellar subdivisions preserve the weak polyhedron
@@ -29,27 +32,35 @@ A precomplex can omit vertices, so its polyhedron is the subset of an ambient we
 whose supports are its faces. The single-move theorem allows any ambient complex containing
 both precomplexes. The sequence theorem uses the full complex as a common ambient space.
 
-Applied to the closed star of a nonempty face, starred at a vertex fresh for that closed star,
-the homeomorphism exhibits the closed star as a simplicial cone on its barycentre
-(`exists_homeomorph_stellarSubdivision_closedStar`). The starred closed star is a cone with
-apex the new vertex (`isCone_stellarSubdivision_closedStar`), and the apex maps to the face
-barycentre (`AbstractSimplicialComplex.stellarSubdivisionLinearMap_single_eq_faceBarycenter`).
-The open apex star corresponds to the points whose carriers contain the face. The cone link,
-identified combinatorially with `closedStar K σ ⊓ deletion K σ` by
-`link_stellarSubdivision_closedStar_singleton`, corresponds to the part of the closed star
-avoiding the face and is fixed pointwise. This boundary is the base of the cone, not the
-ambient topological frontier. The closed star is a neighbourhood of the open apex star relative
-to the polyhedron of the original precomplex (`setOf_support_mem_closedStar_mem_nhds`, in
-`Realization.Star.Basic`), but it need not be one in the ambient weak realization.
+Applied to the closed star of a nonempty face, starred at a vertex fresh for that closed star, the
+homeomorphism exhibits the closed star as a simplicial cone on its barycentre
+({forward (full := PreAbstractSimplicialComplex.exists_homeomorph_stellarSubdivision_closedStar)}`exists_homeomorph_stellarSubdivision_closedStar`).
+The starred closed star is a cone with apex the new vertex
+({name (full := PreAbstractSimplicialComplex.isCone_stellarSubdivision_closedStar)}`isCone_stellarSubdivision_closedStar`),
+and the apex maps to the face barycentre
+({name}`AbstractSimplicialComplex.stellarSubdivisionLinearMap_single_eq_faceBarycenter`). The open
+apex star corresponds to the points whose carriers contain the face. The cone link, identified
+combinatorially with
+$`\operatorname{closedStar}(K, \sigma) \sqcap \operatorname{deletion}(K, \sigma)` by
+{name (full := PreAbstractSimplicialComplex.link_stellarSubdivision_closedStar_singleton)}`link_stellarSubdivision_closedStar_singleton`,
+corresponds to the part of the closed star avoiding the face and is fixed pointwise. This boundary
+is the base of the cone, not the ambient topological frontier. The closed star is a neighbourhood of
+the open apex star relative to the polyhedron of the original precomplex
+({name (scope := "TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Star.Basic")}`PreAbstractSimplicialComplex.setOf_support_mem_closedStar_mem_nhds`,
+in the module Realization.Star.Basic), but it need not be one in the ambient weak realization.
 
-The construction uses the bijective barycentric map of `Stellar.Realization`, the closed-simplex
-continuity criterion of `Realization.Subcomplex`, and, on finite parts, the compact subpolyhedron
-and coordinate-embedding theorems of `Realization.Finite`. Intrinsic stellar equivalences are
-transported through the relabeling homeomorphisms from `Realization.Relabel`.
+The construction uses the bijective barycentric map of
+{module}`TauCeti.AlgebraicTopology.SimplicialComplex.Subdivision.Stellar.Realization`, the
+closed-simplex continuity criterion of
+{module}`TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Subcomplex`, and, on finite parts,
+the compact subpolyhedron and coordinate-embedding theorems of
+{module}`TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Finite`. Intrinsic stellar
+equivalences are transported through the relabeling homeomorphisms from the module
+Realization.Relabel.
 
 ## References
 
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Springer
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Springer
   (1972), Chapter 2 (starrings, stellar equivalence and conical neighbourhoods).
 -/
 
@@ -64,7 +75,7 @@ namespace PreAbstractSimplicialComplex
 variable {ι : Type*} [DecidableEq ι] {K L : PreAbstractSimplicialComplex ι}
   {A : AbstractSimplicialComplex ι} {σ : Finset ι} {v : ι}
 
-/-- The finite case of `exists_homeomorph_stellarSubdivision`: both polyhedra are compact,
+/-- The finite case of {forward}`exists_homeomorph_stellarSubdivision`: both polyhedra are compact,
 so the continuous barycentric bijection is a homeomorphism. -/
 private theorem exists_homeomorph_stellarSubdivision_of_finite (hσ : σ ∈ K)
     (hv : ({v} : Finset ι) ∉ K)
@@ -129,8 +140,8 @@ private theorem exists_homeomorph_stellarSubdivision_of_finite (hσ : σ ∈ K)
   exact ⟨e, hfval⟩
 
 /-- The barycentric identification of a stellar subdivision is a homeomorphism for the weak
-subpolyhedron topologies. The new vertex goes to the barycenter of `σ` and the old vertices are
-fixed, as specified by the underlying linear map. The complex may be infinite and need not be
+subpolyhedron topologies. The new vertex goes to the barycenter of {lean}`σ` and the old vertices
+are fixed, as specified by the underlying linear map. The complex may be infinite and need not be
 locally finite. -/
 theorem exists_homeomorph_stellarSubdivision (hσ : σ ∈ K) (hv : ({v} : Finset ι) ∉ K)
     (hK : K ≤ A.toPreAbstractSimplicialComplex)
@@ -233,10 +244,10 @@ theorem exists_homeomorph_stellarSubdivision (hσ : σ ∈ K) (hv : ({v} : Finse
 
 /-- The starred closed star of a face is identified with the original closed star in the weak
 topology. This starred complex is a simplicial cone with apex the new vertex
-(`isCone_stellarSubdivision_closedStar`), and the cone apex maps by the barycentric stellar map
-to the face barycentre. The open apex star maps exactly to carriers containing the face; the
-cone link maps to the boundary subpolyhedron, and that boundary is fixed pointwise. The
-containing realization may have arbitrary unused vertices. -/
+({name}`isCone_stellarSubdivision_closedStar`), and the cone apex maps by the barycentric stellar
+map to the face barycentre. The open apex star maps exactly to carriers containing the face; the
+cone link maps to the boundary subpolyhedron, and that boundary is fixed pointwise. The containing
+realization may have arbitrary unused vertices. -/
 theorem exists_homeomorph_stellarSubdivision_closedStar (hσ : σ ∈ K)
     (hv : ({v} : Finset ι) ∉ closedStar K σ)
     (hK : closedStar K σ ≤ A.toPreAbstractSimplicialComplex)
@@ -299,7 +310,7 @@ private noncomputable def topRelabelingHomeomorph {κ : Type*} [DecidableEq κ]
 
 /-- Intrinsic stellar equivalence gives homeomorphic weak polyhedra even when the two complexes
 use different vertex labels. The two relabelings in the definition are removed by the canonical
-homeomorphisms of `Realization.Relabel`. -/
+homeomorphisms of the module Realization.Relabel. -/
 theorem StellarEquivalentUpToRelabeling.nonempty_homeomorph
     (h : StellarEquivalentUpToRelabeling K L) :
     Nonempty ({x : Realization (⊤ : AbstractSimplicialComplex ι) // x.val.support ∈ K} ≃ₜ

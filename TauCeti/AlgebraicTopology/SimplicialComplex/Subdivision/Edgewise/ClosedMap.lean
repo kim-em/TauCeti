@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicTopology.SimplicialComplex.Subdivision.Edgewise.B
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Restriction
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.ClosedMap
 
+set_option doc.verso true
+
 /-!
 # Closedness of edgewise realization maps
 
@@ -23,9 +25,9 @@ therefore a closed subset of a compact finite vertex restriction.
 
 ## References
 
-* H. Freudenthal, *Simplizialzerlegungen von beschränkter Flachheit*, Ann. of Math. 43 (1942),
+* H. Freudenthal, _Simplizialzerlegungen von beschränkter Flachheit_, Ann. of Math. 43 (1942),
   580–582.
-* H. Edelsbrunner, D. R. Grayson, *Edgewise subdivision of a simplex*, Discrete Comput. Geom. 24
+* H. Edelsbrunner, D. R. Grayson, _Edgewise subdivision of a simplex_, Discrete Comput. Geom. 24
   (2000), 707–719.
 -/
 

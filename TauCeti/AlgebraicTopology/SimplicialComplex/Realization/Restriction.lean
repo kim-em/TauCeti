@@ -10,6 +10,8 @@ public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Compact
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Relabel.Basic
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Finite
 
+set_option doc.verso true
+
 /-!
 # Vertex restrictions and compact factorization
 
@@ -23,8 +25,8 @@ type needs to be locally finite or countable.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Appendix A, Proposition A.1.
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Chapter 2.
+* A. Hatcher, _Algebraic Topology_, Appendix A, Proposition A.1.
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Chapter 2.
 -/
 
 public section

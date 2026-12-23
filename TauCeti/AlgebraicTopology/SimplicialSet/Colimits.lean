@@ -10,6 +10,9 @@ public import Mathlib.CategoryTheory.Adjunction.Evaluation
 public import Mathlib.CategoryTheory.Limits.Types.Filtered
 public import Mathlib.AlgebraicTopology.SimplicialSet.FiniteColimits
 public import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simplices of colimits of simplicial sets
@@ -22,17 +25,17 @@ stage. No colimit-existence hypothesis is needed, and the diagram may have any s
 
 ## Main results
 
-* `SSet.exists_ι_app_eq_of_isColimit`: every simplex of a colimit comes from some stage.
-* `SSet.ι_app_eq_ι_app_iff_of_isColimit`: in a filtered colimit, two simplices of a stage have the
-  same image exactly when they agree at a later stage.
-* `SSet.ι_app_map_app`: the image of a simplex in the cocone point does not change when the
+* {forward}`SSet.exists_ι_app_eq_of_isColimit`: every simplex of a colimit comes from some stage.
+* {forward}`SSet.ι_app_eq_ι_app_iff_of_isColimit`: in a filtered colimit, two simplices of a stage
+  have the same image exactly when they agree at a later stage.
+* {forward}`SSet.ι_app_map_app`: the image of a simplex in the cocone point does not change when the
   simplex is first pushed to a later stage.
-* `SSet.iSup_range_map_yonedaEquiv_symm_eq_top`: preservation of the cover by
+* {forward}`SSet.iSup_range_map_yonedaEquiv_symm_eq_top`: preservation of the cover by
   nondegenerate standard simplices under functors preserving epimorphisms and
   the corresponding coproduct.
 
 The standard-simplex cover is the one used by Joël Riou in Mathlib's
-`SSet.Finite.exists_epi_from_isCardinalPresentable`.
+{name (scope := "Mathlib.AlgebraicTopology.SimplicialSet.Presentable")}`SSet.Finite.exists_epi_from_isCardinalPresentable`.
 -/
 
 public section
@@ -45,8 +48,8 @@ namespace SSet
 
 variable {J : Type*} [Category* J] {F : J ⥤ SSet.{u}} {c : Cocone F}
 
-/-- The image of a simplex of `F.obj j` in the cocone point does not change when the simplex is
-first pushed to `F.obj k` along `f : j ⟶ k`. -/
+/-- The image of a simplex of {lean}`F.obj j` in the cocone point does not change when the simplex
+is first pushed to {lean}`F.obj k` along $`f : j \longrightarrow k`. -/
 @[simp]
 lemma ι_app_map_app {j k : J} (f : j ⟶ k) {m : ℕ} (x : (F.obj j) _⦋m⦌) :
     dsimp% (c.ι.app k).app _ ((F.map f).app _ x) = (c.ι.app j).app _ x := by

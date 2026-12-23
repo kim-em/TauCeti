@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicTopology.SimplexCategory.EndpointPreserving.Adjunction
 public import TauCeti.AlgebraicTopology.SimplexCategory.EndpointPreserving.OrdinalSum
 
+set_option doc.verso true
+
 /-!
 # Adjoining a bottom vertex as ordinal sum
 

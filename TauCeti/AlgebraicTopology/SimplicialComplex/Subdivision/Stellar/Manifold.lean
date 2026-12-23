@@ -6,23 +6,27 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Subdivision.Stellar.Link
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Combinatorial manifolds under stellar subdivision
 
-The link API for a stellar subdivision already transports the sphere-or-ball condition at every
-old vertex. This file packages that calculation into the corresponding forward manifold
-preservation step (leaving the link of the new vertex as an explicit hypothesis) as well as the
-unconditional backward reflection `IsCombinatorialManifold.of_stellarSubdivision`.
+The link API for a stellar subdivision already transports the sphere-or-ball condition at every old
+vertex. This file packages that calculation into the corresponding forward manifold preservation
+step (leaving the link of the new vertex as an explicit hypothesis) as well as the unconditional
+backward reflection
+{forward (full := PreAbstractSimplicialComplex.IsCombinatorialManifold.of_stellarSubdivision)}`IsCombinatorialManifold.of_stellarSubdivision`.
 
-The new-vertex link is the join of the boundary of the starred face with its link. Showing that
-it has the required type needs the links of all faces of a combinatorial manifold, which
-`CombinatorialManifold.Link` computes; there the hypothesis is discharged
-(`PreAbstractSimplicialComplex.IsCombinatorialManifold.stellarSubdivision`).
+The new-vertex link is the join of the boundary of the starred face with its link. Showing that it
+has the required type needs the links of all faces of a combinatorial manifold, which the module
+CombinatorialManifold.Link computes; there the hypothesis is discharged
+({name (scope := "TauCeti.AlgebraicTopology.SimplicialComplex.CombinatorialManifold.Link")}`PreAbstractSimplicialComplex.IsCombinatorialManifold.stellarSubdivision`).
 
-The inverse direction needs no such input: every old vertex link of `K` is stellar equivalent to
+The inverse direction needs no such input: every old vertex link of $`K` is stellar equivalent to
 a vertex link of the subdivision, so if the subdivision is a combinatorial manifold then so is
-`K` (`PreAbstractSimplicialComplex.IsCombinatorialManifold.of_stellarSubdivision`).
+$`K` ({forward}`PreAbstractSimplicialComplex.IsCombinatorialManifold.of_stellarSubdivision`).
 -/
 
 public section
@@ -61,8 +65,9 @@ theorem IsCombinatorialManifold.stellarSubdivision_succ
   · exact hK.isCombinatorialSphere_or_isCombinatorialBall_link_stellarSubdivision
       (notMem_link_of_notMem hvK) hwv hw
 
-/-- **Inverse stellar moves preserve combinatorial manifolds.** If starring a nonempty set at a
-fresh vertex gives a combinatorial `n`-manifold, then `K` is a combinatorial `n`-manifold. -/
+/-- *Inverse stellar moves preserve combinatorial manifolds.* If starring a nonempty set at a fresh
+vertex gives a combinatorial {lean}`n`-manifold, then {lean}`K` is a combinatorial
+{lean}`n`-manifold. -/
 theorem IsCombinatorialManifold.of_stellarSubdivision (hσ : σ.Nonempty)
     (hv : ({v} : Finset ι) ∉ K) (h : IsCombinatorialManifold (stellarSubdivision K σ v) n) :
     IsCombinatorialManifold K n := by

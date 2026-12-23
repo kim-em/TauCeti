@@ -18,10 +18,10 @@ set_option doc.verso true
 # Cones over two points and cocones under two points
 
 A pair of vertices $`x` and $`y` of a simplicial set $`C` is a diagram
-`SSet.boundary.descOne x y : ∂Δ[1] ⟶ C`. If $`y` is terminal, then a cone over this pair is as good
-as its leg to $`x`: the projection from cones over the pair to cones over $`x` is a trivial
-fibration ({forward}`SSet.slice.rlp_map_ι_one_descOne`), so that cones over the pair with the same
-leg to $`x` are isomorphic in the homotopy category of cones
+{forward_lean}`(SSet.boundary.descOne x y : (SSet.boundary 1 : SSet) ⟶ C)`. If $`y` is terminal,
+then a cone over this pair is as good as its leg to $`x`: the projection from cones over the pair
+to cones over $`x` is a trivial fibration ({forward}`SSet.slice.rlp_map_ι_one_descOne`), so that
+cones over the pair with the same leg to $`x` are isomorphic in the homotopy category of cones
 ({forward}`SSet.slice.nonempty_iso_of_leg_edge_eq`). If $`x` is terminal as well, then also the
 projection from cones over the pair to their cone points is a trivial fibration
 ({forward}`SSet.slice.rlp_π_descOne`). The dual statements hold for cocones and initial vertices.

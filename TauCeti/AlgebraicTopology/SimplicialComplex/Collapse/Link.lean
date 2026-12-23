@@ -6,33 +6,38 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Collapse.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Removing a vertex with collapsible link
 
-The faces of a complex `K` containing a vertex `v` are the cone `v * link K {v}` on its link.
-Every elementary collapse of the link lifts to an elementary collapse of `K`: if `(σ, τ)` is a
-free pair of the link, then `(insert v σ, insert v τ)` is a free pair of `K`, and deleting it
-replaces the link of `v` by the corresponding deletion of the link. Following a collapse of the
-link onto a single vertex `w` in this way leaves only the edge `{v, w}` and the vertex `v` among
-the faces containing `v`, and this last free pair removes `v`.
+The faces of a complex $`K` containing a vertex $`v` are the cone
+$`v * \operatorname{link}(K, \{v\})` on its link. Every elementary collapse of the link lifts to an
+elementary collapse of $`K`: if $`(\sigma, \tau)` is a free pair of the link, then
+$`(\operatorname{insert}(v, \sigma), \operatorname{insert}(v, \tau))` is a free pair of $`K`, and
+deleting it replaces the link of $`v` by the corresponding deletion of the link. Following a
+collapse of the link onto a single vertex $`w` in this way leaves only the edge $`\{v, w\}` and the
+vertex $`v` among the faces containing $`v`, and this last free pair removes $`v`.
 
-Hence, if the link of `v` is collapsible, then `K` collapses onto the deletion of `v`
-(`PreAbstractSimplicialComplex.collapsesTo_deletion_vertex_of_collapsible_link`). This
-generalizes `PreAbstractSimplicialComplex.collapsesTo_deletion_vertex_of_dominated`, whose
-hypothesis says that the link of `v` is a cone. No finiteness of `K` is needed: collapsibility of
-the link already makes the faces containing `v` finite in number.
+Hence, if the link of $`v` is collapsible, then $`K` collapses onto the deletion of $`v`
+({forward}`PreAbstractSimplicialComplex.collapsesTo_deletion_vertex_of_collapsible_link`). This
+generalizes
+{name (scope := "TauCeti.AlgebraicTopology.SimplicialComplex.Collapse.DominatedVertex")}`PreAbstractSimplicialComplex.collapsesTo_deletion_vertex_of_dominated`,
+whose hypothesis says that the link of $`v` is a cone. No finiteness of $`K` is needed:
+collapsibility of the link already makes the faces containing $`v` finite in number.
 
 ## Main results
 
-* `PreAbstractSimplicialComplex.IsFreePair.insert_of_link`: a free pair of the link of `v`
-  lifts to a free pair of `K` by adjoining `v`.
-* `PreAbstractSimplicialComplex.collapsesTo_deletion_vertex_of_collapsible_link`: a vertex with
-  collapsible link can be removed by a finite sequence of elementary collapses.
+* {forward}`PreAbstractSimplicialComplex.IsFreePair.insert_of_link`: a free pair of the link of $`v`
+  lifts to a free pair of $`K` by adjoining $`v`.
+* {forward}`PreAbstractSimplicialComplex.collapsesTo_deletion_vertex_of_collapsible_link`: a vertex
+  with collapsible link can be removed by a finite sequence of elementary collapses.
 
 ## References
 
-* C. P. Rourke and B. J. Sanderson, *Introduction to Piecewise-Linear Topology* (1972),
+* C. P. Rourke and B. J. Sanderson, _Introduction to Piecewise-Linear Topology_ (1972),
   Chapter 3 (collapsing a cone on a collapsible link).
 -/
 
@@ -42,8 +47,8 @@ namespace PreAbstractSimplicialComplex
 
 variable {ι : Type*} [DecidableEq ι] {K : PreAbstractSimplicialComplex ι} {v : ι}
 
-/-- A free pair `(σ, τ)` of the link of a vertex `v` lifts to the free pair
-`(insert v σ, insert v τ)` of the complex. -/
+/-- A free pair $`(\sigma, \tau)` of the link of a vertex {lean}`v` lifts to the free pair
+{lean}`(insert v σ, insert v τ)` of the complex. -/
 theorem IsFreePair.insert_of_link {σ τ : Finset ι} (h : IsFreePair (link K {v}) σ τ) :
     IsFreePair K (insert v σ) (insert v τ) := by
   obtain ⟨_, hvσ, hσK⟩ := mem_link.mp h.lower_mem
@@ -65,7 +70,8 @@ theorem IsFreePair.insert_of_link {σ τ : Finset ι} (h : IsFreePair (link K {v
     · exact Or.inl (by rw [← heq, Finset.insert_erase hvω])
     · exact Or.inr (by rw [← heq, Finset.insert_erase hvω])
 
-/-- If the link of `v` is the single vertex `w`, then `({v}, {v, w})` is a free pair. -/
+/-- If the link of {lean}`v` is the single vertex {lean}`w`, then
+{lean}`(({v} : Finset ι), ({v, w} : Finset ι))` is a free pair. -/
 private theorem isFreePair_singleton_of_link_eq_point {w : ι} (h : link K {v} = point w) :
     IsFreePair K {v} (insert v {w}) := by
   have hw : ({w} : Finset ι) ∈ link K {v} := h ▸ mem_point.mpr rfl
@@ -87,8 +93,9 @@ private theorem isFreePair_singleton_of_link_eq_point {w : ι} (h : link K {v} =
       rw [h, mem_point] at hlink
       rw [← Finset.insert_erase hvω, hlink]
 
-/-- A collapse of the link of `v` lifts to a collapse of `K` that does not touch the faces
-avoiding `v`: the resulting complex has the collapsed link and the same deletion of `v`. -/
+/-- A collapse of the link of {lean}`v` lifts to a collapse of {lean}`K` that does not touch the
+faces avoiding {lean}`v`: the resulting complex has the collapsed link and the same deletion of
+{lean}`v`. -/
 private theorem exists_collapsesTo_link_eq {L L' : PreAbstractSimplicialComplex ι}
     (h : CollapsesTo L L') (K : PreAbstractSimplicialComplex ι) (hK : link K {v} = L) :
     ∃ K', CollapsesTo K K' ∧ link K' {v} = L' ∧ deletion K' {v} = deletion K {v} := by
@@ -110,8 +117,9 @@ private theorem exists_collapsesTo_link_eq {L L' : PreAbstractSimplicialComplex 
     obtain ⟨K₂, h₂, hK₂, hd₂⟩ := ih₂ K₁ hK₁
     exact ⟨K₂, h₁.trans h₂, hK₂, hd₂.trans hd₁⟩
 
-/-- **A vertex with collapsible link can be collapsed away.** If the link of `v` in `K` is
-collapsible, then `K` collapses onto the deletion of `v`; every face avoiding `v` is retained. -/
+/-- *A vertex with collapsible link can be collapsed away.* If the link of {lean}`v` in {lean}`K` is
+collapsible, then {lean}`K` collapses onto the deletion of {lean}`v`; every face avoiding {lean}`v`
+is retained. -/
 theorem collapsesTo_deletion_vertex_of_collapsible_link (h : Collapsible (link K {v})) :
     CollapsesTo K (deletion K {v}) := by
   obtain ⟨w, hw⟩ := collapsible_iff.mp h

@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Star.PL.Si
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Simplex.Ball
 import TauCeti.Topology.OpenPartialHomeomorph.Constructions
 
+set_option doc.verso true
+
 /-!
 # PL charts on open vertex stars with spherical links
 
@@ -24,11 +26,12 @@ coordinates; the inverse restores it as one minus the sum of the retained coordi
 
 ## References
 
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Springer
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Springer
   (1972), Chapters 2–3 (pseudo-radial projection and vertex-star charts).
 
-The construction uses `IsCombinatorialSphere.exists_homeomorph_closedStarRealization_top`
-and `AbstractSimplicialComplex.realizationTopHomeomorphCoordinateSimplex`.
+The construction uses
+{name (full := PreAbstractSimplicialComplex.IsCombinatorialSphere.exists_homeomorph_closedStarRealization_top)}`IsCombinatorialSphere.exists_homeomorph_closedStarRealization_top`
+and {name}`AbstractSimplicialComplex.realizationTopHomeomorphCoordinateSimplex`.
 -/
 
 public noncomputable section
@@ -70,7 +73,7 @@ private theorem exists_openStar_chart_of_simplexModel
   exact ⟨c, hcs, hct, fun x ↦ hc x⟩
 
 /-- The open star is the preimage of the simplex interior under the closed-star simplex model
-whose height formula is `hheight`. -/
+whose height formula is {lean}`hheight`. -/
 private theorem mem_openStarRealization_iff_interior
     {ι : Type*} [DecidableEq ι] {K : AbstractSimplicialComplex ι} {v : ι} {n : ℕ}
     (φ : closedStarRealization K {v} ≃ₜ

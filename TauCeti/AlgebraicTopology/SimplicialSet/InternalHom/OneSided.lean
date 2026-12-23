@@ -7,21 +7,23 @@ module
 
 public import TauCeti.AlgebraicTopology.Quasicategory.RightFibration.KanComplex
 
+set_option doc.verso true
+
 /-!
 # Mapping spaces into left and right fibrations
 
-For a left fibration `p : E ⟶ S`, the simplicial set of lifts of any diagram `f : K ⟶ S`
-is Kan. Restriction along a monomorphism is a Kan fibration. For a left anodyne
-extension it is a trivial fibration, so a prescribed partial lift extends with a
-contractible space of choices. Conversely, testing this last property detects left
-fibrations. The dual results hold for right fibrations.
+For a left fibration $`p : E \longrightarrow S`, the simplicial set of lifts of any diagram
+$`f : K \longrightarrow S` is Kan. Restriction along a monomorphism is a Kan fibration. For a left
+anodyne extension it is a trivial fibration, so a prescribed partial lift extends with a
+contractible space of choices. Conversely, testing this last property detects left fibrations. The
+dual results hold for right fibrations.
 
 These are relative mapping spaces over a fixed diagram, so the base itself need not
 be a quasicategory.
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, §2.1.2.
+* J. Lurie, _Higher Topos Theory_, §2.1.2.
 -/
 
 public section

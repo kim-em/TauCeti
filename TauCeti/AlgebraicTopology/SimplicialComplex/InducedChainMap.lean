@@ -9,23 +9,26 @@ public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import TauCeti.AlgebraicTopology.SimplicialComplex.ChainComplex
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Category.Basic
 import TauCeti.Algebra.Category.ModuleCat.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chain maps induced by simplicial maps
 
-A tuple `[v₀, ..., vₙ]` of vertices of a simplicial complex with linearly ordered vertices
-determines an ordered simplicial `n`-chain `TauCeti.OrderedSimplicialChain.tupleChain`. It is
-`0` when the tuple repeats a vertex, and otherwise it is the cell spanned by the tuple, with the
-sign of the permutation sorting the tuple into increasing order. Its boundary is the alternating
-sum of the chains of the tuples obtained by deleting one entry, for every tuple spanning a face,
+A tuple $`[v_0, \ldots, v_n]` of vertices of a simplicial complex with linearly ordered vertices
+determines an ordered simplicial $`n`-chain {forward}`TauCeti.OrderedSimplicialChain.tupleChain`. It
+is $`0` when the tuple repeats a vertex, and otherwise it is the cell spanned by the tuple, with the
+sign of the permutation sorting the tuple into increasing order. Its boundary is the alternating sum
+of the chains of the tuples obtained by deleting one entry, for every tuple spanning a face,
 including tuples that repeat a vertex.
 
-An arbitrary simplicial map `f : K → L` therefore induces a chain map of ordered simplicial chain
-complexes, sending an increasingly enumerated cell `[v₀, ..., vₙ]` to the chain of
-`[f v₀, ..., f vₙ]`. A cell on which `f` is not injective goes to `0`, and a cell on which `f`
-reverses the vertex order picks up the sign of the reordering. The map is functorial, so
-simplicial maps that are not monotone, such as simplicial approximations, can be computed on
-ordered chains.
+An arbitrary simplicial map $`f : K \to L` therefore induces a chain map of ordered simplicial chain
+complexes, sending an increasingly enumerated cell $`[v_0, \ldots, v_n]` to the chain of
+$`[f(v_0), \ldots, f(v_n)]`. A cell on which $`f` is not injective goes to $`0`, and a cell on which
+$`f` reverses the vertex order picks up the sign of the reordering. The map is functorial, so
+simplicial maps that are not monotone, such as simplicial approximations, can be computed on ordered
+chains.
 
 The inclusion of a subcomplex is monotone, so it sends each cell to the cell with the same
 vertices, without a sign. Its chain map is therefore injective in every degree, and surjective in
@@ -33,30 +36,33 @@ each degree in which the larger complex has no new face.
 
 ## Main definitions
 
-* `TauCeti.OrderedSimplicialChain.tupleChain`: the ordered chain of a vertex tuple.
-* `TauCeti.OrderedSimplicialChain.map`: the map on ordered chains induced by a simplicial map.
-* `TauCeti.orderedSimplicialChainComplexMap`: the induced map of ordered chain complexes.
+* {forward}`TauCeti.OrderedSimplicialChain.tupleChain`: the ordered chain of a vertex tuple.
+* {forward}`TauCeti.OrderedSimplicialChain.map`: the map on ordered chains induced by a simplicial
+  map.
+* {forward}`TauCeti.orderedSimplicialChainComplexMap`: the induced map of ordered chain complexes.
 
 ## Main results
 
-* `TauCeti.OrderedSimplicialChain.tupleChain_comp_perm`: permuting a tuple multiplies its chain
-  by the sign of the permutation.
-* `TauCeti.OrderedSimplicialChain.tupleChain_apply_eq_dite`: the coefficient of a cell in the
-  chain of a tuple is the sign of the permutation by which the tuple enumerates the cell, or `0`.
-* `TauCeti.OrderedSimplicialChain.boundary_tupleChain`: the boundary of the chain of a tuple is
-  the alternating sum of the chains of its deleted-entry tuples.
-* `TauCeti.OrderedSimplicialChain.map_inclusion_eq_lmapDomain`: the inclusion of a subcomplex
-  sends each cell to the cell with the same vertices.
-* `TauCeti.orderedSimplicialChainComplexMap_inclusion_f_injective`,
-  `TauCeti.orderedSimplicialChainComplexMap_inclusion_f_surjective`: the chain map of the
+* {forward}`TauCeti.OrderedSimplicialChain.tupleChain_comp_perm`: permuting a tuple multiplies its
+  chain by the sign of the permutation.
+* {forward}`TauCeti.OrderedSimplicialChain.tupleChain_apply_eq_dite`: the coefficient of a cell in
+  the chain of a tuple is the sign of the permutation by which the tuple enumerates the cell, or
+  $`0`.
+* {forward}`TauCeti.OrderedSimplicialChain.boundary_tupleChain`: the boundary of the chain of a
+  tuple is the alternating sum of the chains of its deleted-entry tuples.
+* {forward}`TauCeti.OrderedSimplicialChain.map_inclusion_eq_lmapDomain`: the inclusion of a
+  subcomplex sends each cell to the cell with the same vertices.
+* {forward}`TauCeti.orderedSimplicialChainComplexMap_inclusion_f_injective`,
+  {forward}`TauCeti.orderedSimplicialChainComplexMap_inclusion_f_surjective`: the chain map of the
   inclusion of a subcomplex is injective, and surjective in degrees without new faces.
-* `TauCeti.orderedSimplicialChainComplexMap_id`, `TauCeti.orderedSimplicialChainComplexMap_comp`:
-  functoriality of the induced chain maps, packaged as the functor
-  `TauCeti.OrderedSimplicialComplexCat.chains` on `TauCeti.OrderedSimplicialComplexCat`.
+* {forward}`TauCeti.orderedSimplicialChainComplexMap_id`,
+  {forward}`TauCeti.orderedSimplicialChainComplexMap_comp`: functoriality of the induced chain maps,
+  packaged as the functor {forward}`TauCeti.OrderedSimplicialComplexCat.chains` on
+  {name}`TauCeti.OrderedSimplicialComplexCat`.
 
 ## Implementation notes
 
-The coefficient of a cell in the chain of a tuple is the determinant of the `0`/`1` incidence
+The coefficient of a cell in the chain of a tuple is the determinant of the $`0`/$`1` incidence
 matrix between the tuple and the increasing enumeration of the cell. This single formula is the
 sign of the sorting permutation on tuples of distinct vertices and vanishes on tuples with
 repeated vertices, so the boundary formula follows from the Laplace expansion along an adjoined
@@ -64,9 +70,9 @@ column of ones, without a case analysis on the shape of the tuple.
 
 ## References
 
-* J. R. Munkres, *Elements of Algebraic Topology*, §§5 and 12 (oriented simplices and the chain
+* J. R. Munkres, _Elements of Algebraic Topology_, §§5 and 12 (oriented simplices and the chain
   map of a simplicial map).
-* A. Hatcher, *Algebraic Topology*, Section 2.1.
+* A. Hatcher, _Algebraic Topology_, Section 2.1.
 -/
 
 public section
@@ -87,7 +93,7 @@ variable {ι : Type u} [LinearOrder ι] {K : AbstractSimplicialComplex ι} {n : 
 
 section Tuple
 
-/-- The `0`/`1` incidence matrix between a vertex tuple and the increasing enumeration of a
+/-- The $`0`/$`1` incidence matrix between a vertex tuple and the increasing enumeration of a
 cell. -/
 private def incidence {m : ℕ} (g : Fin m → ι) (c : RealizationCell K n) :
     Matrix (Fin m) (Fin (n + 1)) ℤ :=
@@ -134,10 +140,10 @@ private theorem det_incidence_vertexEmbedding (c d : RealizationCell K n) :
 
 variable (R : Type v) [Ring R]
 
-/-- The ordered simplicial chain of a tuple `[g 0, ..., g n]` of vertices. It is `0` when the
+/-- The ordered simplicial chain of a tuple $`[g(0), \ldots, g(n)]` of vertices. It is $`0` when the
 tuple repeats a vertex or does not span a face; otherwise it is the cell spanned by the tuple,
 multiplied by the sign of the permutation that sorts the tuple increasingly
-(`tupleChain_vertexEmbedding_comp`). -/
+({forward}`tupleChain_vertexEmbedding_comp`). -/
 def tupleChain (g : Fin (n + 1) → ι) : OrderedSimplicialChain K R n :=
   ofSupportFinite (fun c ↦ ((incidence g c).det : R)) <| by
     refine Set.Subsingleton.finite fun c hc d hd ↦ RealizationCell.ext ?_
@@ -160,7 +166,7 @@ theorem tupleChain_vertexEmbedding (c : RealizationCell K n) :
   rw [tupleChain_apply, det_incidence_vertexEmbedding, single_apply]
   split_ifs <;> simp_all [eq_comm]
 
-/-- **Permuting a vertex tuple multiplies its chain by the sign of the permutation.** -/
+/-- *Permuting a vertex tuple multiplies its chain by the sign of the permutation.* -/
 theorem tupleChain_comp_perm (g : Fin (n + 1) → ι) (σ : Equiv.Perm (Fin (n + 1))) :
     tupleChain (K := K) R (g ∘ σ) = Equiv.Perm.sign σ • tupleChain R g := by
   ext c
@@ -199,9 +205,9 @@ theorem val_eq_image_of_mem_support_tupleChain {g : Fin (n + 1) → ι} {c : Rea
   rw [Finsupp.mem_support_iff, tupleChain_apply] at hc
   exact (image_eq_of_det_incidence_ne_zero fun h ↦ hc (by rw [h, Int.cast_zero])).symm
 
-/-- **The coefficient of a cell in the chain of a vertex tuple.** It is `sign π` if the tuple `g`
-enumerates the vertices of the cell `c` as `g i = c (π i)` for a permutation `π`, and `0`
-otherwise. -/
+/-- *The coefficient of a cell in the chain of a vertex tuple.* It is $`\operatorname{sign}(\pi)` if
+the tuple {lean}`g` enumerates the vertices of the cell {lean}`c` as $`g(i) = c(\pi(i))` for a
+permutation $`\pi`, and $`0` otherwise. -/
 theorem tupleChain_apply_eq_dite (g : Fin (n + 1) → ι) (c : RealizationCell K n) :
     tupleChain R g c =
       if hπ : ∃ π : Equiv.Perm (Fin (n + 1)), ∀ i, g i = c.vertexEmbedding (π i) then
@@ -216,7 +222,7 @@ theorem tupleChain_apply_eq_dite (g : Fin (n + 1) → ι) (c : RealizationCell K
       (val_eq_image_of_mem_support_tupleChain (Finsupp.mem_support_iff.2 hne)).symm)
 
 /-- The integer matrix obtained by adjoining a column of ones to the incidence matrix of a
-tuple of `n + 2` vertices against an `n`-cell. Its Laplace expansion along the column of ones
+tuple of $`n + 2` vertices against an {lean}`n`-cell. Its Laplace expansion along the column of ones
 is the coefficient of the alternating deleted-entry sum. -/
 private def boundaryIncidence (g : Fin (n + 2) → ι) (d : RealizationCell K n) :
     Matrix (Fin (n + 2)) (Fin (n + 2)) ℤ :=
@@ -255,7 +261,7 @@ private theorem sum_tupleChain_comp_succAbove_apply (g : Fin (n + 2) → ι)
       ((boundaryIncidence g d).det : R) := by
   simp [det_boundaryIncidence, sum_apply, tupleChain_apply]
 
-/-- **The boundary of the chain of a vertex tuple.** For a tuple of vertices spanning a face,
+/-- *The boundary of the chain of a vertex tuple.* For a tuple of vertices spanning a face,
 the boundary of its chain is the alternating sum of the chains of the tuples obtained by
 deleting one entry. Both sides vanish when the tuple repeats a vertex. -/
 theorem boundary_tupleChain {g : Fin (n + 2) → ι} (hg : Finset.univ.image g ∈ K) :
@@ -290,9 +296,9 @@ variable {κ τ : Type*} [LinearOrder κ] [LinearOrder τ]
     K.toPreAbstractSimplicialComplex L.toPreAbstractSimplicialComplex)
 
 /-- The map on ordered chains induced by a simplicial map. A cell with increasing vertices
-`[v₀, ..., vₙ]` goes to the chain of the tuple `[f v₀, ..., f vₙ]`: it vanishes when `f`
-identifies two vertices of the cell, and otherwise it is the image cell with the sign of the
-permutation sorting the image vertices. -/
+$`[v_0, \ldots, v_n]` goes to the chain of the tuple $`[f(v_0), \ldots, f(v_n)]`: it vanishes when
+{lean}`f` identifies two vertices of the cell, and otherwise it is the image cell with the sign of
+the permutation sorting the image vertices. -/
 def map (n : ℕ) : OrderedSimplicialChain K R n →ₗ[R] OrderedSimplicialChain L R n :=
   linearCombination R fun c ↦ tupleChain R (f ∘ c.vertexEmbedding)
 
@@ -322,7 +328,7 @@ theorem map_single_of_strictMonoOn (c : RealizationCell K n)
   rw [map_single, ← RealizationCell.vertexEmbedding_map c f hc, tupleChain_vertexEmbedding,
     smul_single, smul_eq_mul, mul_one]
 
-/-- A simplicial map not injective on a cell sends every multiple of that cell to `0`. -/
+/-- A simplicial map not injective on a cell sends every multiple of that cell to $`0`. -/
 theorem map_single_eq_zero_of_not_injOn (c : RealizationCell K n)
     (hc : ¬Set.InjOn f (↑c.val.val : Set ι)) (r : R) :
     map R f n (single c r) = 0 := by
@@ -342,7 +348,7 @@ theorem map_single_eq_single_map_of_injOn (c : RealizationCell K n)
     rw [val_eq_image_of_mem_support_map_single f hd, RealizationCell.map_face,
       TauCeti.PreAbstractSimplicialComplex.SimplicialMap.coe_faceOrderHom_apply]
 
-/-- The induced map on `0`-chains preserves the augmentation, the sum of the coefficients. -/
+/-- The induced map on $`0`-chains preserves the augmentation, the sum of the coefficients. -/
 theorem augmentation_comp_map_zero :
     linearCombination R (fun _ : RealizationCell L 0 ↦ (1 : R)) ∘ₗ map R f 0 =
       linearCombination R fun _ : RealizationCell K 0 ↦ (1 : R) := by
@@ -416,7 +422,7 @@ variable {ι κ τ : Type u} [LinearOrder ι] [LinearOrder κ] [LinearOrder τ]
 
 /-- The map of ordered simplicial chain complexes induced by a simplicial map. It sends an
 oriented simplex to the oriented image simplex, with the sign of the reordering of its vertices,
-and to `0` when the simplicial map collapses it. -/
+and to $`0` when the simplicial map collapses it. -/
 def orderedSimplicialChainComplexMap :
     orderedSimplicialChainComplex K R ⟶ orderedSimplicialChainComplex L R :=
   orderedSimplicialChainComplexHomOfLinear R (OrderedSimplicialChain.map R f)
@@ -473,8 +479,8 @@ theorem orderedSimplicialChainComplexMap_inclusion_f_injective (n : ℕ) :
   rw [← c.val_val_map_inclusion h, ← d.val_val_map_inclusion h,
     hcd]
 
-/-- The chain map induced by the inclusion of a subcomplex is surjective in each degree `n` in
-which every face of the larger complex with `n + 1` vertices is a face of the subcomplex. -/
+/-- The chain map induced by the inclusion of a subcomplex is surjective in each degree {lean}`n` in
+which every face of the larger complex with $`n + 1` vertices is a face of the subcomplex. -/
 theorem orderedSimplicialChainComplexMap_inclusion_f_surjective {n : ℕ}
     (hn : ∀ σ ∈ K', σ.card = n + 1 → σ ∈ K) :
     Function.Surjective ((orderedSimplicialChainComplexMap R
@@ -491,7 +497,7 @@ end Inclusion
 namespace OrderedSimplicialComplexCat
 
 /-- Ordered simplicial chains as a functor on simplicial complexes with ordered vertices. A
-simplicial map acts by `TauCeti.orderedSimplicialChainComplexMap`, which need not preserve the
+simplicial map acts by {name}`TauCeti.orderedSimplicialChainComplexMap`, which need not preserve the
 vertex orders. -/
 @[expose]
 def chains : OrderedSimplicialComplexCat.{u} ⥤ ChainComplex (ModuleCat.{max u v} R) ℕ where

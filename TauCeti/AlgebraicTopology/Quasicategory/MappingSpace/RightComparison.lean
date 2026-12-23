@@ -10,48 +10,58 @@ public import TauCeti.AlgebraicTopology.SimplicialSet.WeakHomotopyEquivalence
 public import TauCeti.AlgebraicTopology.Quasicategory.FullyFaithful
 import TauCeti.AlgebraicTopology.SimplicialSet.WeakHomotopyEquivalence.Realization
 import TauCeti.AlgebraicTopology.SimplicialSet.AnodyneExtensions.Cylinder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 
 /-!
 # The comparison of right mapping spaces with two-sided mapping spaces
 
-For vertices `x` and `y` of a quasicategory `X`, the comparison monomorphism
-`Hom^R_X(x, y) ⟶ Hom_X(x, y)` of `TauCeti.AlgebraicTopology.Quasicategory.MappingSpace.Basic`
-(`SSet.rightMappingSpace.toMappingSpace`) is a weak homotopy equivalence. Consequently a map of
-quasicategories is fully faithful, a condition stated on right mapping spaces, exactly when it
+For vertices $`x` and $`y` of a quasicategory $`X`, the comparison monomorphism
+$`\operatorname{Hom}^R_X(x, y) \longrightarrow \operatorname{Hom}_X(x, y)` of
+{module}`TauCeti.AlgebraicTopology.Quasicategory.MappingSpace.Basic`
+({name}`SSet.rightMappingSpace.toMappingSpace`) is a weak homotopy equivalence. Consequently a map
+of quasicategories is fully faithful, a condition stated on right mapping spaces, exactly when it
 induces weak equivalences of the two-sided mapping spaces.
 
 ## Proof
 
-The slice `X_{/y}` is modelled by the simplicial set `C` of simplices of `X` with last vertex
-`y`, on which simplicial operators act on all vertices but the last one. Its projection
-`p : C ⟶ X` to the face opposite to the last vertex is a right fibration, since `C` is isomorphic
-over `X` to the slice, and the fibre of `p` over `x` is `Hom^R_X(x, y)`. The space `C` contracts
-onto the identity of `y`: the contraction `h : C ⊗ Δ[1] ⟶ C` sends `(σ, e)` to the restriction of
-`σ` along the self-map of `Δ[n + 1]` which fixes the vertices `i ≤ n` with `e i = 0` and sends the
-other vertices to the last one. Through `h`, the comparison map sends `s` to the path
-`σ ↦ p (h (s, σ))` from `s` to the identity of `y`.
+The slice $`X_{/y}` is modelled by the simplicial set $`C` of simplices of $`X` with last vertex
+$`y`, on which simplicial operators act on all vertices but the last one. Its projection
+$`p : C \longrightarrow X` to the face opposite to the last vertex is a right fibration, since $`C`
+is isomorphic over $`X` to the slice, and the fibre of $`p` over $`x` is
+$`\operatorname{Hom}^R_X(x, y)`. The space $`C` contracts onto the identity of $`y`: the contraction
+$`h : C \otimes \Delta[1] \longrightarrow C` sends $`(\sigma, e)` to the restriction of $`\sigma`
+along the self-map of $`\Delta[n + 1]` which fixes the vertices $`i \le n` with $`e(i) = 0` and
+sends the other vertices to the last one. Through $`h`, the comparison map sends $`s` to the path
+$`\sigma \mapsto p (h (s, \sigma))` from $`s` to the identity of $`y`.
 
-A homotopy inverse `r : Hom_X(x, y) ⟶ Hom^R_X(x, y)` comes from a lift. The pushout-product of the
-comparison map with the inclusion `{1} ⟶ Δ[1]` is right anodyne, so the uncurried inclusion
-`Hom_X(x, y) ⊗ Δ[1] ⟶ X` lifts along `p` to a map `L : Hom_X(x, y) ⊗ Δ[1] ⟶ C` which is constant at
-the identity of `y` on `Hom_X(x, y) ⊗ {1}` and is the contraction on `Hom^R_X(x, y) ⊗ Δ[1]`. Its
-start `r = L (-, 0)` lies over `x`, and `r` is a retraction of the comparison map. A homotopy from
-the identity of `Hom_X(x, y)` to the comparison map after `r` is
-`(σ, γ, τ) ↦ p (h (L (γ, σ), min σ τ))`: at `τ = 1` it is `p (h (L (γ, σ), σ))`, which only depends
-on `L (γ, 0)`, because `h (-, e)` forgets the vertices `i` with `e i = 1`.
+A homotopy inverse $`r : \operatorname{Hom}_X(x, y) \longrightarrow \operatorname{Hom}^R_X(x, y)`
+comes from a lift. The pushout-product of the comparison map with the inclusion
+$`\{1\} \longrightarrow \Delta[1]` is right anodyne, so the uncurried inclusion
+$`\operatorname{Hom}_X(x, y) \otimes \Delta[1] \longrightarrow X` lifts along $`p` to a map
+$`L : \operatorname{Hom}_X(x, y) \otimes \Delta[1] \longrightarrow C` which is constant at the
+identity of $`y` on $`\operatorname{Hom}_X(x, y) \otimes \{1\}` and is the contraction on
+$`\operatorname{Hom}^R_X(x, y) \otimes \Delta[1]`. Its start $`r = L(-, 0)` lies over $`x`, and $`r`
+is a retraction of the comparison map. A homotopy from the identity of $`\operatorname{Hom}_X(x, y)`
+to the comparison map after $`r` is
+$`(\sigma, \gamma, \tau) \mapsto p (h (L (\gamma, \sigma), \min \sigma \tau))`: at $`\tau = 1` it is
+$`p (h (L (\gamma, \sigma), \sigma))`, which only depends on $`L (\gamma, 0)`, because $`h(-, e)`
+forgets the vertices $`i` with $`e(i) = 1`.
 
 ## Main results
 
-* `SSet.rightMappingSpace.isWeakHomotopyEquivalence_toMappingSpace`: for a quasicategory, the
-  comparison `Hom^R_X(x, y) ⟶ Hom_X(x, y)` is a weak homotopy equivalence.
-* `SSet.isFullyFaithful_iff_weakEquivalence_mappingSpace_map`: a map of quasicategories is fully
-  faithful exactly when it induces weak equivalences of the two-sided mapping spaces.
+* {forward}`SSet.rightMappingSpace.isWeakHomotopyEquivalence_toMappingSpace`: for a quasicategory,
+  the comparison $`\operatorname{Hom}^R_X(x, y) \longrightarrow \operatorname{Hom}_X(x, y)` is a
+  weak homotopy equivalence.
+* {forward}`SSet.isFullyFaithful_iff_weakEquivalence_mappingSpace_map`: a map of quasicategories is
+  fully faithful exactly when it induces weak equivalences of the two-sided mapping spaces.
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, §4.2.1 (the comparison of the mapping spaces).
-* J. Lurie, *Kerodon*, Section 4.6 (morphism spaces of `∞`-categories).
+* J. Lurie, _Higher Topos Theory_, §4.2.1 (the comparison of the mapping spaces).
+* J. Lurie, _Kerodon_, Section 4.6 (morphism spaces of $`\infty`-categories).
 -/
 
 public section
@@ -70,9 +80,10 @@ namespace rightMappingSpace
 variable {x y : X _⦋0⦌}
 
 open prodStdSimplex in
-/-- **The comparison map through the contraction**: the comparison
-`Hom^R_X(x, y) ⟶ Hom_X(x, y)` sends a simplex `s` to the path from `s` to the identity of `y`
-traced by the contraction, projected to `X`. -/
+/-- *The comparison map through the contraction*: the comparison
+$`\operatorname{Hom}^R_X(x, y) \longrightarrow \operatorname{Hom}_X(x, y)` sends a simplex $`s` to
+the path from $`s` to the identity of {lean}`y` traced by the contraction, projected to {lean}`X`.
+-/
 lemma toMappingSpace_comp_ι :
     toMappingSpace x y ≫ (X.mappingSpace x y).ι = curry ((β_ Δ[1] _).hom ≫
       toSliceModel x y ▷ Δ[1] ≫ sliceModelContraction y ≫ sliceModelπ X y) := by
@@ -156,8 +167,8 @@ private lemma whiskerRight_pathLift :
     toMappingSpace x y ▷ Δ[1] ≫ pathLift x y = toSliceModel x y ▷ Δ[1] ≫ sliceModelContraction y :=
   (exists_pathLift x y).choose_spec.2.1
 
-/-- The homotopy inverse `Hom_X(x, y) ⟶ Hom^R_X(x, y)` of the comparison map: the start of the
-lifted path. -/
+/-- The homotopy inverse $`\operatorname{Hom}_X(x, y) \longrightarrow \operatorname{Hom}^R_X(x, y)`
+of the comparison map: the start of the lifted path. -/
 private noncomputable def inverse :
     (X.mappingSpace x y : SSet.{u}) ⟶ (X.rightMappingSpace x y : SSet.{u}) :=
   fiber.lift (ι₀ ≫ pathLift x y) (sliceModelπ X y) x
@@ -173,8 +184,9 @@ private lemma toMappingSpace_inverse : toMappingSpace x y ≫ inverse x y = 𝟙
     whiskerRight_pathLift, ι₀_comp_assoc, ι₀_sliceModelContraction, Category.comp_id,
     Category.id_comp]
 
-/-- The uncurried homotopy from the identity of `Hom_X(x, y)` to `inverse ≫ toMappingSpace`:
-`(σ, γ, τ)` goes to the contraction at time `min σ τ` of the lifted path at time `σ`. -/
+/-- The uncurried homotopy from the identity of $`\operatorname{Hom}_X(x, y)` to
+{lean}`inverse x y ≫ toMappingSpace x y`: $`(\sigma, \gamma, \tau)` goes to the contraction at time
+$`\min \sigma \tau` of the lifted path at time {name}`σ`. -/
 private noncomputable def homotopyAux : Δ[1] ⊗ ((X.mappingSpace x y : SSet.{u}) ⊗ Δ[1]) ⟶ X :=
   lift (cylinderPathCoordinate Δ[1] _ ≫ pathLift x y)
     (cylinderTimeCoordinates _ ≫ (stdSimplex.contraction 1).h) ≫
@@ -207,7 +219,9 @@ private lemma range_curry_homotopyAux_le :
     rw [homotopyAux, reassoc_of% e, lift_const_sliceModelVertex_sliceModelContraction_assoc,
       const_sliceModelVertex_sliceModelπ]
 
-/-- **The homotopy from the identity of `Hom_X(x, y)` to `inverse ≫ toMappingSpace`.** -/
+/-- *The homotopy from the identity of $`\operatorname{Hom}_X(x, y)` to
+{lean}`inverse x y ≫ toMappingSpace x y`.*
+-/
 private noncomputable def homotopy :
     Homotopy (𝟙 (X.mappingSpace x y : SSet.{u})) (inverse x y ≫ toMappingSpace x y) :=
   Homotopy.mk' (Subcomplex.lift _ (range_curry_homotopyAux_le x y))
@@ -247,8 +261,9 @@ private noncomputable def homotopy :
         BraidedCategory.braiding_naturality_right_assoc]
       simp only [Category.assoc])
 
-/-- **The comparison of right mapping spaces is a weak homotopy equivalence** (HTT, §4.2.1):
-for a quasicategory `X`, the comparison map `Hom^R_X(x, y) ⟶ Hom_X(x, y)` is a weak homotopy
+/-- *The comparison of right mapping spaces is a weak homotopy equivalence* (HTT, §4.2.1): for a
+quasicategory {lean}`X`, the comparison map
+$`\operatorname{Hom}^R_X(x, y) \longrightarrow \operatorname{Hom}_X(x, y)` is a weak homotopy
 equivalence. -/
 instance isWeakHomotopyEquivalence_toMappingSpace :
     IsWeakHomotopyEquivalence (toMappingSpace x y) := by
@@ -278,8 +293,9 @@ open scoped modelCategoryQuillen
 
 variable {Y : SSet.{u}} [X.Quasicategory] [Y.Quasicategory]
 
-/-- **Full faithfulness on two-sided mapping spaces**: a map of quasicategories is fully faithful
-exactly when it induces weak equivalences `Hom_X(x, y) ⟶ Hom_Y(f x, f y)` of the two-sided
+/-- *Full faithfulness on two-sided mapping spaces*: a map of quasicategories is fully faithful
+exactly when it induces weak equivalences
+$`\operatorname{Hom}_X(x, y) \longrightarrow \operatorname{Hom}_Y(f x, f y)` of the two-sided
 mapping spaces. -/
 theorem isFullyFaithful_iff_weakEquivalence_mappingSpace_map (f : X ⟶ Y) :
     IsFullyFaithful f ↔ ∀ x y : X _⦋0⦌, WeakEquivalence (mappingSpace.map x y f) := by

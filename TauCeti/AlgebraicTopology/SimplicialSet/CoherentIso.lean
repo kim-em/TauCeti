@@ -12,21 +12,24 @@ public import TauCeti.AlgebraicTopology.SimplicialSet.Nerve.Groupoid
 public import TauCeti.AlgebraicTopology.SimplicialSet.Nerve.NatTrans
 public import TauCeti.AlgebraicTopology.SimplicialSet.TrivialFibration
 public import TauCeti.CategoryTheory.Codiscrete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The standard edge in the coherent isomorphism
 
 The inclusion of the forward edge into Mathlib's coherent isomorphism is a left anodyne
 extension. Compatible contractions to the initial vertex give the lifting property by
-`SSet.exists_lift_cylinder_ι₀_of_mono`. This supplies extensions of edges into Kan
+{name}`SSet.exists_lift_cylinder_ι₀_of_mono`. This supplies extensions of edges into Kan
 complexes and supports the characterization of equivalence edges in quasicategories by
 extensions from the coherent isomorphism. The contraction also shows that the coherent
 isomorphism, a Kan complex as the nerve of a groupoid, maps to the point by a trivial
-fibration (`SSet.coherentIso.rlp_monomorphisms_of_isTerminal`).
+fibration ({forward}`SSet.coherentIso.rlp_monomorphisms_of_isTerminal`).
 
 ## References
 
-* R. Haugseng, [*Introduction to ∞-Categories*]
+* R. Haugseng, \[_Introduction to ∞-Categories_\]
   (https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/Haugseng-intro.pdf),
   Lemma 5.5.2, for the left anodyneness of the standard-edge inclusion.
 -/
@@ -48,8 +51,8 @@ def edgeInclusion : Δ[1] ⟶ coherentIso.{u} := yonedaEquiv.symm hom.edge
 lemma yonedaEquiv_edgeInclusion : yonedaEquiv edgeInclusion = hom.edge :=
   yonedaEquiv.apply_symm_apply _
 
-/-- The `k`th vertex of the image of a simplex `s` is labeled `false` or `true`
-according to whether `s k` is `0` or `1`. -/
+/-- The {lean}`k`th vertex of the image of a simplex {lean}`s` is labeled {name}`false` or
+{name}`true` according to whether {lean}`s k` is $`0` or $`1`. -/
 @[simp]
 lemma edgeInclusion_app_obj {n : ℕ} (s : (Δ[1] : SSet.{u}) _⦋n⦌) (k : Fin (n + 1)) :
     ((edgeInclusion.app _ s).obj k).as = ULift.up (decide (s k = 1)) := by

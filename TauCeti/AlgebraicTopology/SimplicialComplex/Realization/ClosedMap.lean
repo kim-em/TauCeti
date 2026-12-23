@@ -7,6 +7,8 @@ module
 
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Basic
 
+set_option doc.verso true
+
 /-!
 # Closed maps into weak polyhedra
 
@@ -16,7 +18,7 @@ requiring the whole polyhedron to be finite or locally finite.
 
 ## References
 
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Chapter 2
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Chapter 2
   (the weak topology on polyhedra).
 -/
 

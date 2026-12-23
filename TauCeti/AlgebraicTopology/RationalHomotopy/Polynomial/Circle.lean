@@ -7,11 +7,13 @@ module
 
 public import TauCeti.AlgebraicTopology.RationalHomotopy.Polynomial.Interval
 
+set_option doc.verso true
+
 /-!
 # Periodic polynomial functions and their periods
 
-Identifying the endpoints of the polynomial interval imposes `p(0) = p(1)` on functions,
-while every polynomial one-form `q dt` is allowed. This file computes the resulting two-term
+Identifying the endpoints of the polynomial interval imposes $`p(0) = p(1)` on functions,
+while every polynomial one-form $`q\,dt` is allowed. This file computes the resulting two-term
 complex: the kernel of the derivative consists of constants, and integration identifies its
 cokernel with the coefficient field. It supplies the algebraic circle computation for polynomial
 forms, without identifying this complex with the compatible-family algebra of a simplicial set.
@@ -126,7 +128,8 @@ theorem range_differential_eq_ker_period :
   ext q
   exact exists_primitive_iff q
 
-/-- Every one-form is a periodic derivative plus its period times `dt`. -/
+/-- Every one-form is a periodic derivative plus its period times
+{name}`TauCeti.PolynomialInterval.dt`. -/
 theorem exists_primitive_add_period (q : K[X]) :
     ∃ p : functions K, q = differential K p + C (period K q) := by
   have h : period K (q - C (period K q)) = 0 := by simp

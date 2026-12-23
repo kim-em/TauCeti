@@ -13,6 +13,9 @@ public import Mathlib.AlgebraicTopology.SimplicialSet.Homology.Basic
 public import Mathlib.CategoryTheory.Preadditive.Projective.Basic
 public import Mathlib.RingTheory.Flat.Basic
 public import Mathlib.RingTheory.SimpleModule.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simplicial chains with varying coefficients
@@ -26,22 +29,22 @@ coefficients are flat. Simplicial chains with projective coefficients are projec
 modules and, for coefficients in any preadditive category with coproducts, as objects of that
 category.
 
-For a module `V` over a ring `k`, the simplicial `n`-chains
-`(X.chainComplex (ModuleCat.of k V)).X n` are the finitely supported functions from the
-`n`-simplices of `X` to `V` (`SSet.chainsLinearEquivFinsupp`): a chain is a finite sum
-`∑ vᵢ σᵢ` of simplices `σᵢ` with coefficients `vᵢ ∈ V`. Under this identification, the chain
-maps induced by maps of simplicial sets push coefficient functions forward along the map on
-simplices (`SSet.chainsLinearEquivFinsupp_chainComplexMap_f`), and changing the coefficients
-along a linear map applies it to the coefficient functions
-(`SSet.chainsLinearEquivFinsupp_chainComplexFunctor_map`).
+For a module $`V` over a ring $`k`, the simplicial $`n`-chains
+$`\operatorname{chainComplex}(X, V)_n` are the finitely supported functions from the $`n`-simplices
+of $`X` to $`V` ({forward}`SSet.chainsLinearEquivFinsupp`): a chain is a finite sum
+$`\sum v_i \sigma_i` of simplices $`\sigma_i` with coefficients $`v_i \in V`. Under this
+identification, the chain maps induced by maps of simplicial sets push coefficient functions forward
+along the map on simplices ({forward}`SSet.chainsLinearEquivFinsupp_chainComplexMap_f`), and
+changing the coefficients along a linear map applies it to the coefficient functions
+({forward}`SSet.chainsLinearEquivFinsupp_chainComplexFunctor_map`).
 
 ## Implementation notes
 
-The equivalence `SSet.chainsLinearEquivFinsupp` composes Mathlib's identification of a coproduct
-in `ModuleCat` with a direct sum (`ModuleCat.coprodIsoDirectSum`) with the equivalence between
-direct sums and finitely supported functions (`finsuppLEquivDirectSum`). The simplicial chain
-complex and its description as a coproduct come from Mathlib's
-`Mathlib.AlgebraicTopology.SimplicialSet.Homology.Basic` (Joël Riou and Andrew Yang).
+The equivalence {forward}`SSet.chainsLinearEquivFinsupp` composes Mathlib's identification of a
+coproduct in {name}`ModuleCat` with a direct sum ({name}`ModuleCat.coprodIsoDirectSum`) with the
+equivalence between direct sums and finitely supported functions ({name}`finsuppLEquivDirectSum`).
+The simplicial chain complex and its description as a coproduct come from Mathlib's
+{module}`Mathlib.AlgebraicTopology.SimplicialSet.Homology.Basic` (Joël Riou and Andrew Yang).
 -/
 
 public section
@@ -91,9 +94,9 @@ lemma chainComplexMap_f_chainComplexFunctor_map_app_f {X Y : SSet.{w}} (f : X �
       (((chainComplexFunctor C).map u).app X).f n ≫ (chainComplexMap f R').f n := by
   rw [← HomologicalComplex.comp_f, ← HomologicalComplex.comp_f, NatTrans.naturality]
 
-/-- The summand inclusion of a simplex `x`, followed by a simplicial operator of the simplicial
-object `[n] ↦ ∐_{X _⦋n⦌} R` whose chain complex is `X.chainComplex R`, is the summand inclusion of
-the image of `x`. -/
+/-- The summand inclusion of a simplex {lean}`x`, followed by a simplicial operator of the
+simplicial object $`[n] \mapsto \coprod_{X_{[n]}} R` whose chain complex is
+{lean}`X.chainComplex R`, is the summand inclusion of the image of {lean}`x`. -/
 @[reassoc]
 lemma ιChainComplex_map {m n : ℕ} (x : X _⦋n⦌) (f : ⦋m⦌ ⟶ ⦋n⦌) :
     X.ιChainComplex (R := R) x ≫
@@ -101,8 +104,9 @@ lemma ιChainComplex_map {m n : ℕ} (x : X _⦋n⦌) (f : ⦋m⦌ ⟶ ⦋n⦌) 
       X.ιChainComplex (X.map f.op x) := by
   simp [ιChainComplex]
 
-/-- A morphism out of the simplicial `n`-chains of `Y` vanishes on the chains pushed forward along
-a map `f : X ⟶ Y` exactly when it vanishes on the summand of every simplex in the image of `f`. -/
+/-- A morphism out of the simplicial {lean}`n`-chains of {lean}`Y` vanishes on the chains pushed
+forward along a map $`f : X \longrightarrow Y` exactly when it vanishes on the summand of every
+simplex in the image of {lean}`f`. -/
 lemma chainComplexMap_f_comp_eq_zero_iff {Y : SSet.{w}} (f : X ⟶ Y) (R : C) {n : ℕ} {T : C}
     (c : (Y.chainComplex R).X n ⟶ T) :
     (chainComplexMap f R).f n ≫ c = 0 ↔ ∀ x : X _⦋n⦌, Y.ιChainComplex (f.app _ x) ≫ c = 0 := by
@@ -112,8 +116,8 @@ lemma chainComplexMap_f_comp_eq_zero_iff {Y : SSet.{w}} (f : X ⟶ Y) (R : C) {n
 
 end
 
-/-- The simplicial chain modules `Cₙ(X; M) = ⨁ M` with semisimple coefficients `M` are
-semisimple. -/
+/-- The simplicial chain modules $`C_n(X; M) = \bigoplus M` with semisimple coefficients {lean}`M`
+are semisimple. -/
 instance isSemisimpleModule_chainComplex_X {k : Type*} [Ring k] (X : SSet.{w})
     (M : ModuleCat.{w} k) [IsSemisimpleModule k M] (n : ℕ) :
     IsSemisimpleModule k ((X.chainComplex M).X n) := by
@@ -122,8 +126,8 @@ instance isSemisimpleModule_chainComplex_X {k : Type*} [Ring k] (X : SSet.{w})
   exact .congr ((ModuleCat.coprodIsoDirectSum fun _ : X _⦋n⦌ ↦ M).toLinearEquiv.trans
     (finsuppLequivDFinsupp k).symm)
 
-/-- The simplicial chain modules `Cₙ(X; M) = ⨁ M` with projective coefficients `M` are
-projective. -/
+/-- The simplicial chain modules $`C_n(X; M) = \bigoplus M` with projective coefficients {lean}`M`
+are projective. -/
 instance projective_chainComplex_X {k : Type*} [Ring k] (X : SSet.{w})
     (M : ModuleCat.{w} k) [Module.Projective k M] (n : ℕ) :
     Module.Projective k ((X.chainComplex M).X n) := by
@@ -131,7 +135,8 @@ instance projective_chainComplex_X {k : Type*} [Ring k] (X : SSet.{w})
   -- `Cₙ(X; M)` is by definition the coproduct of copies of `M` indexed by the `n`-simplices.
   exact .of_equiv' (ModuleCat.coprodIsoDirectSum fun _ : X _⦋n⦌ ↦ M).toLinearEquiv.symm
 
-/-- The simplicial chain modules `Cₙ(X; M) = ⨁ M` with flat coefficients `M` are flat. -/
+/-- The simplicial chain modules $`C_n(X; M) = \bigoplus M` with flat coefficients {lean}`M` are
+flat. -/
 instance flat_chainComplex_X {R : Type*} [CommRing R] (X : SSet.{w})
     (M : ModuleCat.{max w v} R) [Module.Flat R M] (n : ℕ) :
     Module.Flat R ((X.chainComplex M).X n) := by
@@ -139,8 +144,8 @@ instance flat_chainComplex_X {R : Type*} [CommRing R] (X : SSet.{w})
   -- `Cₙ(X; M)` is by definition the coproduct of copies of `M` indexed by the `n`-simplices.
   exact .of_linearEquiv (ModuleCat.coprodIsoDirectSum fun _ : X _⦋n⦌ ↦ M).toLinearEquiv
 
-/-- The simplicial chains `Cₙ(X; R) = ∐ R` with coefficients in a projective object `R` of a
-preadditive category with coproducts are projective. -/
+/-- The simplicial chains $`C_n(X; R) = \coprod R` with coefficients in a projective object
+{lean}`R` of a preadditive category with coproducts are projective. -/
 instance projective_chainComplex_X_of_projective {C : Type u} [Category.{v} C]
     [HasCoproducts.{w} C] [Preadditive C] (X : SSet.{w}) (R : C) [Projective R] (n : ℕ) :
     Projective ((X.chainComplex R).X n) where
@@ -161,16 +166,16 @@ variable {V W : Type w} [AddCommGroup V] [Module k V] [AddCommGroup W] [Module k
 
 variable (V n) in
 open scoped Classical in
-/-- **The simplicial `n`-chains are the finitely supported functions on `n`-simplices**: the linear
-equivalence sending the chain of a simplex `σ` with coefficient `v` to the function supported at
-`σ` with value `v`. -/
+/-- *The simplicial {lean}`n`-chains are the finitely supported functions on {lean}`n`-simplices*:
+the linear equivalence sending the chain of a simplex $`\sigma` with coefficient $`v` to the
+function supported at $`\sigma` with value $`v`. -/
 def chainsLinearEquivFinsupp :
     (X.chainComplex (ModuleCat.of k V)).X n ≃ₗ[k] (X _⦋n⦌ →₀ V) :=
   (ModuleCat.coprodIsoDirectSum fun _ : X _⦋n⦌ ↦ ModuleCat.of k V).toLinearEquiv.trans
     (finsuppLEquivDirectSum k V (X _⦋n⦌)).symm
 
-/-- The chain of a simplex `σ` with coefficient `v` is the function supported at `σ` with value
-`v`. -/
+/-- The chain of a simplex {lean}`σ` with coefficient {lean}`v` is the function supported at
+{lean}`σ` with value {lean}`v`. -/
 @[simp]
 theorem chainsLinearEquivFinsupp_ιChainComplex (σ : X _⦋n⦌) (v : V) :
     X.chainsLinearEquivFinsupp V n (X.ιChainComplex (R := ModuleCat.of k V) σ v) =
@@ -178,15 +183,15 @@ theorem chainsLinearEquivFinsupp_ιChainComplex (σ : X _⦋n⦌) (v : V) :
   rw [chainsLinearEquivFinsupp, LinearEquiv.trans_apply, Iso.toLinearEquiv_apply, ιChainComplex,
     ModuleCat.ι_coprodIsoDirectSum_hom_apply, finsuppLEquivDirectSum_symm_lof]
 
-/-- The function supported at a simplex `σ` with value `v` is the chain of `σ` with coefficient
-`v`. -/
+/-- The function supported at a simplex {lean}`σ` with value {lean}`v` is the chain of {lean}`σ`
+with coefficient {lean}`v`. -/
 @[simp]
 theorem chainsLinearEquivFinsupp_symm_single (σ : X _⦋n⦌) (v : V) :
     (X.chainsLinearEquivFinsupp V n).symm (Finsupp.single σ v) =
       X.ιChainComplex (R := ModuleCat.of k V) σ v := by
   rw [LinearEquiv.symm_apply_eq, chainsLinearEquivFinsupp_ιChainComplex]
 
-/-- Linear maps out of the simplicial `n`-chains agree when they agree on every simplex with
+/-- Linear maps out of the simplicial {lean}`n`-chains agree when they agree on every simplex with
 every coefficient. -/
 theorem chainComplex_linearMap_ext {U : Type*} [AddCommMonoid U] [Module k U]
     {L L' : (X.chainComplex (ModuleCat.of k V)).X n →ₗ[k] U}
@@ -214,7 +219,8 @@ theorem chainsLinearEquivFinsupp_chainComplexMap_f {Y : SSet.{w}} (f : X ⟶ Y)
       simp
   exact LinearMap.congr_fun this c
 
-/-- Changing the coefficients along a linear map `ψ` applies `ψ` to the coefficient functions. -/
+/-- Changing the coefficients along a linear map {lean}`ψ` applies {lean}`ψ` to the coefficient
+functions. -/
 theorem chainsLinearEquivFinsupp_chainComplexFunctor_map {ψ : V →ₗ[k] W}
     (c : (X.chainComplex (ModuleCat.of k V)).X n) :
     X.chainsLinearEquivFinsupp W n

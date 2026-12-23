@@ -7,57 +7,65 @@ module
 
 public import TauCeti.Algebra.Homology.Homotopy
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Acyclic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chain homotopies from cone carriers
 
-Let `K` and `L` be simplicial complexes with linearly ordered vertices, and let `φ` and `ψ` be
-chain maps between their ordered chain complexes, given degreewise by linear maps of ordered
-chains, which agree after augmentation. A *cone carrier* for `φ` and `ψ` assigns to every face `σ`
-of `K` a vertex `v σ` of `L` and a collection `P σ` of faces of `L` such that
+Let $`K` and $`L` be simplicial complexes with linearly ordered vertices, and let $`\varphi` and
+$`\psi` be chain maps between their ordered chain complexes, given degreewise by linear maps of
+ordered chains, which agree after augmentation. A _cone carrier_ for $`\varphi` and $`\psi` assigns
+to every face $`\sigma` of $`K` a vertex $`v \sigma` of $`L` and a collection $`P \sigma` of faces
+of $`L` such that
 
-* every face in `P σ` lies in the closed cone at `v σ`: its vertices are at most `v σ`, and
-  adjoining `v σ` to it gives a face of `L`;
-* `P σ` is closed under adjoining `v σ`;
-* `P` is monotone: `P τ ⊆ P σ` whenever `τ ≤ σ`;
-* `φ σ` and `ψ σ` are supported on `P σ`.
+* every face in $`P \sigma` lies in the closed cone at $`v \sigma`: its vertices are at most
+  $`v \sigma`, and adjoining $`v \sigma` to it gives a face of $`L`;
+* $`P \sigma` is closed under adjoining $`v \sigma`;
+* $`P` is monotone: $`P \tau \subseteq P \sigma` whenever $`\tau \le \sigma`;
+* $`\varphi \sigma` and $`\psi \sigma` are supported on $`P \sigma`.
 
-The chain complex of `P σ` is then acyclic, being a cone, and the classical acyclic carrier
-theorem says that `φ` and `ψ` are chain homotopic. Here the homotopy is explicit: coning off at
-`v σ` contracts the chains supported on `P σ`, and the operator
-`TauCeti.OrderedSimplicialChain.carrierHomotopy` is defined by induction on the degree as
+The chain complex of $`P \sigma` is then acyclic, being a cone, and the classical acyclic carrier
+theorem says that $`\varphi` and $`\psi` are chain homotopic. Here the homotopy is explicit: coning
+off at $`v \sigma` contracts the chains supported on $`P \sigma`, and the operator
+{forward}`TauCeti.OrderedSimplicialChain.carrierHomotopy` is defined by induction on the degree as
 
-`D σ = -(φ σ - ψ σ) * v σ` for a vertex `σ`,  `D σ = (-1) ^ n (φ σ - ψ σ - D ∂σ) * v σ` for an
-`(n + 1)`-cell `σ`,
+$`D(\sigma) = -(\varphi(\sigma) - \psi(\sigma)) \cdot v(\sigma)` for a vertex $`\sigma`,
+$`D(\sigma) = (-1)^n (\varphi(\sigma) - \psi(\sigma) - D(\partial\sigma)) \cdot v(\sigma)` for an
+$`(n + 1)`-cell $`\sigma`,
 
-where `z * w` is the cone operator `TauCeti.OrderedSimplicialChain.cone`. It is supported on the
-carrier (`TauCeti.OrderedSimplicialChain.carrier_of_mem_support_carrierHomotopy`), and it satisfies
-`∂ D = φ - ψ` in degree `0` and `∂ D + D ∂ = φ - ψ` in positive degrees, which gives the chain
-homotopy `TauCeti.orderedSimplicialChainComplexHomotopyOfCarrier`.
+where $`z \cdot w` is the cone operator {name}`TauCeti.OrderedSimplicialChain.cone`. It is supported
+on the carrier ({forward}`TauCeti.OrderedSimplicialChain.carrier_of_mem_support_carrierHomotopy`),
+and it satisfies $`\partial D = \varphi - \psi` in degree $`0` and
+$`\partial D + D \partial = \varphi - \psi` in positive degrees, which gives the chain homotopy
+{forward}`TauCeti.orderedSimplicialChainComplexHomotopyOfCarrier`.
 
-The faces in `P σ` may contain the cone vertex `v σ` itself: when `ψ` is the identity, `P σ`
-contains `σ`. Their cones vanish, and the cone identities
-`TauCeti.OrderedSimplicialChain.boundary_cone_zero` and
-`TauCeti.OrderedSimplicialChain.boundary_cone_succ` hold on the whole closed cone.
+The faces in $`P \sigma` may contain the cone vertex $`v \sigma` itself: when $`\psi` is the
+identity, $`P \sigma` contains $`\sigma`. Their cones vanish, and the cone identities
+{name}`TauCeti.OrderedSimplicialChain.boundary_cone_zero` and
+{name}`TauCeti.OrderedSimplicialChain.boundary_cone_succ` hold on the whole closed cone.
 
 ## Main definitions
 
-* `TauCeti.OrderedSimplicialChain.carrierHomotopy`: the homotopy operator of a cone carrier.
-* `TauCeti.orderedSimplicialChainComplexHomotopyOfCarrier`: the chain homotopy between two chain
-  maps with a common cone carrier.
+* {forward}`TauCeti.OrderedSimplicialChain.carrierHomotopy`: the homotopy operator of a cone
+  carrier.
+* {forward}`TauCeti.orderedSimplicialChainComplexHomotopyOfCarrier`: the chain homotopy between two
+  chain maps with a common cone carrier.
 
 ## Main results
 
-* `TauCeti.OrderedSimplicialChain.carrier_of_mem_support_carrierHomotopy`: the homotopy operator
-  is supported on the carrier.
-* `TauCeti.OrderedSimplicialChain.boundary_comp_carrierHomotopy_zero`,
-  `TauCeti.OrderedSimplicialChain.boundary_comp_carrierHomotopy_succ`: the homotopy identities.
+* {forward}`TauCeti.OrderedSimplicialChain.carrier_of_mem_support_carrierHomotopy`: the homotopy
+  operator is supported on the carrier.
+* {forward}`TauCeti.OrderedSimplicialChain.boundary_comp_carrierHomotopy_zero`,
+  {forward}`TauCeti.OrderedSimplicialChain.boundary_comp_carrierHomotopy_succ`: the homotopy
+  identities.
 
 ## References
 
-* J. R. Munkres, *Elements of Algebraic Topology*, Addison-Wesley, 1984, §13, the acyclic carrier
+* J. R. Munkres, _Elements of Algebraic Topology_, Addison-Wesley, 1984, §13, the acyclic carrier
   theorem.
-* A. Hatcher, *Algebraic Topology*, Section 2.1, the proof that the subdivision operator is chain
+* A. Hatcher, _Algebraic Topology_, Section 2.1, the proof that the subdivision operator is chain
   homotopic to the identity.
 -/
 
@@ -82,11 +90,13 @@ variable (R : Type*) [Ring R]
   (φ ψ : ∀ n, OrderedSimplicialChain K R n →ₗ[R] OrderedSimplicialChain L R n)
   (v : TauCeti.SetLike.Face K → ι)
 
-/-- The **homotopy operator of a cone carrier** with cone vertices `v` between the degreewise maps
-`φ` and `ψ` of ordered chains. A vertex `σ` goes to `-(φ σ - ψ σ) * v σ`, and an `(n + 1)`-cell `σ`
-goes to `(-1) ^ n (φ σ - ψ σ - D ∂σ) * v σ`, where `z * w` is the cone operator. When `v` is part
-of a cone carrier for chain maps `φ` and `ψ` agreeing after augmentation, this is a chain homotopy
-between them (`boundary_comp_carrierHomotopy_zero`, `boundary_comp_carrierHomotopy_succ`). -/
+/-- The *homotopy operator of a cone carrier* with cone vertices {lean}`v` between the degreewise
+maps {lean}`φ` and {lean}`ψ` of ordered chains. A vertex $`\sigma` goes to
+$`-(\varphi(\sigma) - \psi(\sigma)) \cdot v(\sigma)`, and an $`(n + 1)`-cell $`\sigma` goes to
+$`(-1)^n (\varphi(\sigma) - \psi(\sigma) - D(\partial\sigma)) \cdot v(\sigma)`, where $`z \cdot w`
+is the cone operator. When {lean}`v` is part of a cone carrier for chain maps {lean}`φ` and
+{lean}`ψ` agreeing after augmentation, this is a chain homotopy between them
+({forward}`boundary_comp_carrierHomotopy_zero`, {forward}`boundary_comp_carrierHomotopy_succ`). -/
 def carrierHomotopy :
     (n : ℕ) → OrderedSimplicialChain K R n →ₗ[R] OrderedSimplicialChain L R (n + 1)
   | 0 => linearCombination R fun c ↦ -cone R (v c.val) 0 (φ 0 (single c 1) - ψ 0 (single c 1))
@@ -96,14 +106,15 @@ def carrierHomotopy :
 
 variable {R φ ψ v}
 
-/-- The homotopy operator of a cone carrier on a vertex `σ` is `-(φ σ - ψ σ) * v σ`. -/
+/-- The homotopy operator of a cone carrier on a vertex $`\sigma` is
+$`-(\varphi(\sigma) - \psi(\sigma)) \cdot v(\sigma)`. -/
 theorem carrierHomotopy_zero_single (c : RealizationCell K 0) :
     carrierHomotopy R φ ψ v 0 (single c 1) =
       -cone R (v c.val) 0 (φ 0 (single c 1) - ψ 0 (single c 1)) := by
   simp [carrierHomotopy]
 
-/-- The homotopy operator of a cone carrier on an `(n + 1)`-cell `σ` is
-`(-1) ^ n (φ σ - ψ σ - D ∂σ) * v σ`. -/
+/-- The homotopy operator of a cone carrier on an $`(n + 1)`-cell $`\sigma` is
+$`(-1)^n (\varphi(\sigma) - \psi(\sigma) - D(\partial\sigma)) \cdot v(\sigma)`. -/
 theorem carrierHomotopy_succ_single {n : ℕ} (c : RealizationCell K (n + 1)) :
     carrierHomotopy R φ ψ v (n + 1) (single c 1) =
       (-1 : R) ^ n • cone R (v c.val) (n + 1)
@@ -126,7 +137,7 @@ variable (hinsert : ∀ σ, ∀ s ∈ L, P σ s → P σ (insert (v σ) s))
 
 omit [LinearOrder α] in
 include hφ hψ in
-/-- The difference `φ σ - ψ σ` is supported on the carrier `P σ`. -/
+/-- The difference $`\varphi \sigma - \psi \sigma` is supported on the carrier $`P \sigma`. -/
 private theorem carrier_of_mem_support_sub {n : ℕ} (c : RealizationCell K n)
     {e : RealizationCell L n} (he : e ∈ (φ n (single c 1) - ψ n (single c 1)).support) :
     P c.val e.val.val := by
@@ -136,7 +147,7 @@ private theorem carrier_of_mem_support_sub {n : ℕ} (c : RealizationCell K n)
 
 omit [LinearOrder α] in
 include hinsert in
-/-- Coning off at `v σ` keeps a chain supported on the carrier `P σ`. -/
+/-- Coning off at {lean}`v σ` keeps a chain supported on the carrier {lean}`P σ`. -/
 private theorem carrier_of_mem_support_cone {σ : TauCeti.SetLike.Face K} {n : ℕ}
     {z : OrderedSimplicialChain L R n} (hz : ∀ e ∈ z.support, P σ e.val.val)
     {d : RealizationCell L (n + 1)} (hd : d ∈ (cone R (v σ) n z).support) : P σ d.val.val := by
@@ -145,8 +156,8 @@ private theorem carrier_of_mem_support_cone {σ : TauCeti.SetLike.Face K} {n : �
   exact hinsert σ _ e.val.property (hz e he)
 
 include hmono hφ hψ in
-/-- The chain `φ σ - ψ σ - D ∂σ`, coned off in the homotopy operator on an `(n + 1)`-cell `σ`, is
-supported on the carrier `P σ`. -/
+/-- The chain $`\varphi \sigma - \psi \sigma - D \partial\sigma`, coned off in the homotopy operator
+on an $`(n + 1)`-cell $`\sigma`, is supported on the carrier $`P \sigma`. -/
 private theorem carrier_of_mem_support_sub_carrierHomotopy_boundary {n : ℕ}
     (hD : ∀ (c : RealizationCell K n) (d : RealizationCell L (n + 1)),
       d ∈ (carrierHomotopy R φ ψ v n (single c 1)).support → P c.val d.val.val)
@@ -162,8 +173,8 @@ private theorem carrier_of_mem_support_sub_carrierHomotopy_boundary {n : ℕ}
     exact hmono (SetLike.face_le_iff.mpr (c.face_val_subset j)) _ e.val.property (hD _ _ he)
 
 include hinsert hmono hφ hψ in
-/-- **The homotopy operator of a cone carrier is supported on the carrier**: every cell in the
-support of `D σ` lies in `P σ`. -/
+/-- *The homotopy operator of a cone carrier is supported on the carrier*: every cell in the
+support of $`D \sigma` lies in $`P \sigma`. -/
 theorem carrier_of_mem_support_carrierHomotopy (n : ℕ) (c : RealizationCell K n)
     {d : RealizationCell L (n + 1)} (hd : d ∈ (carrierHomotopy R φ ψ v n (single c 1)).support) :
     P c.val d.val.val := by
@@ -192,9 +203,9 @@ variable (hcone : ∀ σ, ∀ s ∈ L, P σ s → (∀ w ∈ s, w ≤ v σ) ∧ 
   (hψd : ∀ n, boundary R n ∘ₗ ψ (n + 1) = ψ n ∘ₗ boundary R n)
 
 include hcone hφ hψ hε in
-/-- **The homotopy identity in degree `0`**: if every `P σ` lies in the closed cone at `v σ` and
-supports `φ σ` and `ψ σ`, and `φ` and `ψ` agree after augmentation, then `∂ D = φ - ψ` on
-`0`-chains. -/
+/-- *The homotopy identity in degree $`0`*: if every $`P \sigma` lies in the closed cone at
+$`v \sigma` and supports $`\varphi \sigma` and $`\psi \sigma`, and {lean}`φ` and {lean}`ψ` agree
+after augmentation, then $`\partial D = \varphi - \psi` on $`0`-chains. -/
 theorem boundary_comp_carrierHomotopy_zero :
     boundary R 0 ∘ₗ carrierHomotopy R φ ψ v 0 = φ 0 - ψ 0 := by
   refine lhom_ext' fun c ↦ LinearMap.ext_ring ?_
@@ -206,7 +217,8 @@ theorem boundary_comp_carrierHomotopy_zero :
     map_sub, hε', sub_self, single_zero, zero_sub, neg_neg]
 
 include hcone hinsert hmono hφ hψ in
-/-- The homotopy identity in degree `n + 1`, given that `∂ D = φ - ψ` on the `n`-boundaries. -/
+/-- The homotopy identity in degree $`n + 1`, given that $`\partial D = \varphi - \psi` on the
+{lean}`n`-boundaries. -/
 private theorem boundary_comp_carrierHomotopy_succ_of_boundary {n : ℕ}
     (hφd : boundary R n ∘ₗ φ (n + 1) = φ n ∘ₗ boundary R n)
     (hψd : boundary R n ∘ₗ ψ (n + 1) = ψ n ∘ₗ boundary R n)
@@ -234,10 +246,11 @@ private theorem boundary_comp_carrierHomotopy_succ_of_boundary {n : ℕ}
     sub_add_cancel]
 
 include hcone hinsert hmono hφ hψ hε hφd hψd in
-/-- **The homotopy identity in positive degrees**: if `v` and `P` form a cone carrier for `φ` and
-`ψ` (every `P σ` lies in the closed cone at `v σ`, is closed under adjoining `v σ`, increases with
-`σ`, and supports `φ σ` and `ψ σ`), and `φ` and `ψ` are chain maps agreeing after augmentation,
-then `∂ D + D ∂ = φ - ψ` on `(n + 1)`-chains. -/
+/-- *The homotopy identity in positive degrees*: if {lean}`v` and {lean}`P` form a cone carrier for
+{lean}`φ` and {lean}`ψ` (every $`P \sigma` lies in the closed cone at $`v \sigma`, is closed under
+adjoining $`v \sigma`, increases with $`\sigma`, and supports $`\varphi \sigma` and $`\psi \sigma`),
+and {lean}`φ` and {lean}`ψ` are chain maps agreeing after augmentation, then
+$`\partial D + D \partial = \varphi - \psi` on $`(n + 1)`-chains. -/
 theorem boundary_comp_carrierHomotopy_succ (n : ℕ) :
     boundary R (n + 1) ∘ₗ carrierHomotopy R φ ψ v (n + 1) +
         carrierHomotopy R φ ψ v n ∘ₗ boundary R n = φ (n + 1) - ψ (n + 1) := by
@@ -281,12 +294,13 @@ variable {φ ψ : ∀ n, OrderedSimplicialChain K R n →ₗ[R] OrderedSimplicia
   (hε : linearCombination R (fun _ : RealizationCell L 0 ↦ (1 : R)) ∘ₗ φ 0 =
       linearCombination R (fun _ : RealizationCell L 0 ↦ (1 : R)) ∘ₗ ψ 0)
 
-/-- **The acyclic carrier theorem for cone carriers.** Two chain maps of ordered chain complexes,
-given by linear maps `φ` and `ψ` of ordered chains that agree after augmentation, are chain
-homotopic as soon as they have a common cone carrier: a vertex `v σ` of `L` and a collection
-`P σ` of faces of `L` for each face `σ` of `K`, such that `P σ` lies in the closed cone at
-`v σ`, is closed under adjoining `v σ` and increases with `σ`, and supports `φ σ` and `ψ σ`. The
-homotopy is the operator `carrierHomotopy`. -/
+/-- *The acyclic carrier theorem for cone carriers.* Two chain maps of ordered chain complexes,
+given by linear maps {lean}`φ` and {lean}`ψ` of ordered chains that agree after augmentation, are
+chain homotopic as soon as they have a common cone carrier: a vertex $`v \sigma` of {lean}`L` and a
+collection $`P \sigma` of faces of {lean}`L` for each face $`\sigma` of {lean}`K`, such that
+$`P \sigma` lies in the closed cone at $`v \sigma`, is closed under adjoining $`v \sigma` and
+increases with $`\sigma`, and supports $`\varphi \sigma` and $`\psi \sigma`. The homotopy is the
+operator {name}`carrierHomotopy`. -/
 def orderedSimplicialChainComplexHomotopyOfCarrier :
     Homotopy (orderedSimplicialChainComplexHomOfLinear R φ hφd)
       (orderedSimplicialChainComplexHomOfLinear R ψ hψd) :=

@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Star.Ball.
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Star.Cone
 public import TauCeti.Topology.PL.Cone
 
+set_option doc.verso true
+
 /-!
 # Piecewise-linear ball models for vertex stars
 
@@ -24,10 +26,10 @@ resulting ambient coordinate formula represents the closed-star ball homeomorphi
 
 ## References
 
-* C. P. Rourke and B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Springer
+* C. P. Rourke and B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Springer
   (1972), Chapter 2, “Pseudo-Radial Projection”, pp. 20–21.
-* `TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Star.PL`: PL radial maps into a
-  geometric star.
+* {module -checked}`TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Star.PL.Basic`:
+  PL radial maps into a geometric star.
 -/
 
 public section

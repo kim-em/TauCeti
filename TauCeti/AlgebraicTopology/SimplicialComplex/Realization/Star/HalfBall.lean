@@ -10,6 +10,8 @@ public import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.Normed.Module.RCLike.Basic
 import Mathlib.Topology.Homeomorph.Lemmas
 
+set_option doc.verso true
+
 /-!
 # Hemispherical vertex links and half-ball charts
 
@@ -18,12 +20,13 @@ homeomorphism of its compact closed star with a closed half-ball. The apex goes 
 and the norm is the mass outside the apex. Restricting to positive apex coordinate
 therefore gives the boundary local model: an open half-ball, including its flat boundary.
 
-These are topological local models. No piecewise-linear regularity is asserted. A ball
-link can be identified with a hemisphere using `TauCeti.hemisphereHomeomorph`.
+These are topological local models. No piecewise-linear regularity is asserted. A ball link can be
+identified with a hemisphere using
+{name (scope := "TauCeti.Analysis.InnerProductSpace.Hemisphere")}`TauCeti.hemisphereHomeomorph`.
 
 ## References
 
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Chapter 2,
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Chapter 2,
   “Pseudo-Radial Projection”, pp. 20–21 (conical extension of link models).
 -/
 

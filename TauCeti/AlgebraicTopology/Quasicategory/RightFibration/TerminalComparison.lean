@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicTopology.Quasicategory.InitialVertex
 public import TauCeti.AlgebraicTopology.SimplicialSet.WeakHomotopyEquivalence.TrivialFibration
 
+set_option doc.verso true
+
 /-!
 # Maps preserving universal vertices of right and left fibrations
 
@@ -17,7 +19,7 @@ Preservation of one such vertex gives a weak homotopy equivalence after every
 base change. Use the fibre versions to specialize to vertices of the base.
 No fibrancy is imposed on the base.
 
-The argument applies the slice comparison of J. Lurie, *Higher Topos Theory*,
+The argument applies the slice comparison of J. Lurie, _Higher Topos Theory_,
 Proposition 4.4.4.5, to the source and target of the map, and its dual in the
 left fibration case.
 -/

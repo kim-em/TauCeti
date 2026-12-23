@@ -9,22 +9,24 @@ public import TauCeti.AlgebraicTopology.SimplicialComplex.CombinatorialManifold.
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Basic
 public import TauCeti.Geometry.Manifold.PLGroupoid.Basic
 
+set_option doc.verso true
+
 /-!
 # PL realizations of combinatorial zero-manifolds
 
 The weak realization of a combinatorial zero-manifold is discrete: the void vertex links
 force every face to be a singleton. Mathlib's discrete chart construction
-`ChartedSpace.ofDiscreteTopology` therefore gives an atlas over any one-point real vector
+{name}`ChartedSpace.ofDiscreteTopology` therefore gives an atlas over any one-point real vector
 space, such as the zero-dimensional Euclidean space. All its coordinate changes are PL.
 
 This supplies the dimension-zero case of the passage from the combinatorial link condition
 to PL manifolds, without requiring a nonempty, finite or countable vertex type. The PL
-statement is about that concrete atlas, so its preferred chart at a point `x` is the constant
-chart with source `{x}` (`chartedSpace_of_discreteTopology_chartAt`).
+statement is about that concrete atlas, so its preferred chart at a point $`x` is the constant
+chart with source $`\{x\}` ({name}`chartedSpace_of_discreteTopology_chartAt`).
 
 ## References
 
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Springer (1972),
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Springer (1972),
   Chapters 2--3 (PL structures and combinatorial manifolds).
 -/
 
@@ -45,7 +47,7 @@ theorem IsCombinatorialManifold.discreteTopology_realization
   infer_instance
 
 /-- On the weak realization of a combinatorial zero-manifold, the discrete atlas
-`ChartedSpace.ofDiscreteTopology` over a one-point model is PL compatible. -/
+{name}`ChartedSpace.ofDiscreteTopology` over a one-point model is PL compatible. -/
 theorem IsCombinatorialManifold.hasGroupoid_PLGroupoid_zero
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Unique E]
     (h : IsCombinatorialManifold K.toPreAbstractSimplicialComplex 0) :

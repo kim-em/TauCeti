@@ -6,28 +6,32 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicTopology.Quasicategory.Postcomposition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composition triangles over a specified base edge
 
-For a map of simplicial sets `p : X ⟶ S`, fix an edge `g : y ⟶ z` of `X` and an edge
-`e : p x ⟶ p y` of the base. The composition triangles with last edge `g` and first edge
-lying over `e` form `SSet.rightMappingSpaceOver.postcompSpace g e`. Restriction to the first
-edge is a trivial fibration when `X` is a quasicategory. The triangle space, source
-restriction, lifting and maps over the base are defined for any simplicial base `S`.
+For a map of simplicial sets $`p : X \longrightarrow S`, fix an edge $`g : y \longrightarrow z` of
+$`X` and an edge $`e : p x \longrightarrow p y` of the base. The composition triangles with last
+edge $`g` and first edge lying over $`e` form
+{forward_lean}`SSet.rightMappingSpaceOver.postcompSpace g e`. Restriction to the first edge is a
+trivial fibration when $`X` is a quasicategory. The triangle space, source restriction, lifting and
+maps over the base are defined for any simplicial base $`S`.
 
-When `S` is the nerve of a category, restriction to the long edge lands over the composite
-of `e` and `p g`. This span describes postcomposition on spaces of maps over an edge without
-fixing a choice of composition triangles. For a quasicategory `X`, the existing
-`SSet.rightMappingSpaceOver.postcomp` comes from a section of its source projection, and
+When $`S` is the nerve of a category, restriction to the long edge lands over the composite
+of $`e` and $`p(g)`. This span describes postcomposition on spaces of maps over an edge without
+fixing a choice of composition triangles. For a quasicategory $`X`, the existing
+{name}`SSet.rightMappingSpaceOver.postcomp` comes from a section of its source projection, and
 every other section gives a homotopic map within the same relative mapping space. This
 permits comparisons of products of postcomposition maps, such as the mapping-space Segal
 maps of an infinity-operad, using compatible triangle choices.
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, §1.2.2 and Proposition 1.2.9.3.
-* J. Lurie, *Higher Algebra*, Definition 2.1.1.10, for the mapping-space Segal maps.
+* J. Lurie, _Higher Topos Theory_, §1.2.2 and Proposition 1.2.9.3.
+* J. Lurie, _Higher Algebra_, Definition 2.1.1.10, for the mapping-space Segal maps.
 -/
 
 public section
@@ -40,13 +44,13 @@ namespace SSet.rightMappingSpaceOver
 
 variable {X Y S : SSet.{u}} {p : X ⟶ S} {x y z : X _⦋0⦌}
 
-/-- Composition triangles with last edge `g` whose first edge lies over `e`. -/
+/-- Composition triangles with last edge {lean}`g` whose first edge lies over {lean}`e`. -/
 noncomputable def postcompSpace (g : Edge y z) (e : Edge (p.app _ x) (p.app _ y)) :
     (rightMappingSpace.postcompSpace x g : SSet.{u}).Subcomplex :=
   (rightMappingSpaceOver p e).preimage (rightMappingSpace.postcompSpace.src x g)
 
 /-- A composition triangle belongs to the relative composition space precisely when its
-first edge belongs to the mapping space over `e`. -/
+first edge belongs to the mapping space over {lean}`e`. -/
 @[simp]
 lemma mem_postcompSpace_iff (g : Edge y z) (e : Edge (p.app _ x) (p.app _ y))
     {n : SimplexCategoryᵒᵖ} (v : (rightMappingSpace.postcompSpace x g : SSet.{u}).obj n) :
@@ -58,7 +62,7 @@ namespace postcompSpace
 
 variable (g : Edge y z) (e : Edge (p.app _ x) (p.app _ y))
 
-/-- Restriction of a composition triangle over `e` to its first edge. -/
+/-- Restriction of a composition triangle over {lean}`e` to its first edge. -/
 noncomputable def src :
     (postcompSpace g e : SSet.{u}) ⟶ (rightMappingSpaceOver p e : SSet.{u}) :=
   Subcomplex.fromPreimage _ _
@@ -68,13 +72,13 @@ lemma src_ι : src g e ≫ (rightMappingSpaceOver p e).ι =
     (postcompSpace g e).ι ≫ rightMappingSpace.postcompSpace.src x g :=
   Subcomplex.fromPreimage_ι _ _
 
-/-- Source restriction on composition triangles over `e` is a trivial fibration. -/
+/-- Source restriction on composition triangles over {lean}`e` is a trivial fibration. -/
 theorem rlp_src [Quasicategory X] : (monomorphisms SSet.{u}).rlp (src g e) := by
   intro A B i hi
   have := rightMappingSpace.postcompSpace.rlp_src x g i hi
   exact inferInstanceAs (HasLiftingProperty i (Subcomplex.fromPreimage _ _))
 
-/-- A family of composition triangles whose first edges lie over `e` factors through the
+/-- A family of composition triangles whose first edges lie over {lean}`e` factors through the
 relative composition space. -/
 noncomputable def lift {A : SSet.{u}}
     (a : A ⟶ (rightMappingSpaceOver p e : SSet.{u}))
@@ -159,8 +163,8 @@ namespace postcompSpace
 
 variable (g : Edge y z) (e : Edge (p.app _ x) (p.app _ y))
 
-/-- Restriction to the long edge of a composition triangle over `e`, landing over a specified
-composite `e'` of `e` and `p g`. -/
+/-- Restriction to the long edge of a composition triangle over {lean}`e`, landing over a specified
+composite {lean}`e'` of {lean}`e` and $`p(g)`. -/
 noncomputable def tgt {e' : Edge (p.app _ x) (p.app _ z)}
     (h : nerve.homEquiv e ≫ nerve.homEquiv (g.map p) = nerve.homEquiv e') :
     (postcompSpace g e : SSet.{u}) ⟶ (rightMappingSpaceOver p e' : SSet.{u}) :=

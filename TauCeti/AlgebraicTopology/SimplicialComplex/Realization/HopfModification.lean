@@ -14,119 +14,128 @@ import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Finite
 import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Restriction
 import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Skeleton
 import TauCeti.Topology.Algebra.Module.Determinant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hopf's modification of a self-map of a polyhedron
 
-Let `K` be an abstract simplicial complex whose faces have fewer than `1 / ε` vertices, for some
-`ε > 0`; a complex of dimension `d` admits every `0 < ε < 1 / (d + 1)`. Lowering every
-barycentric coordinate of a point `x` of `|K|` by `ε`, cutting off at `0` and renormalizing gives
-a point `R x` of the closed simplex carrying `x`:
+Let $`K` be an abstract simplicial complex whose faces have fewer than $`1 / \varepsilon` vertices,
+for some $`\varepsilon > 0`; a complex of dimension $`d` admits every
+$`0 < \varepsilon < 1 / (d + 1)`. Lowering every barycentric coordinate of a point $`x` of $`|K|` by
+$`\varepsilon`, cutting off at $`0` and renormalizing gives a point $`R(x)` of the closed simplex
+carrying $`x`:
 
-`(R x) v = (x v - ε)⁺ / ∑_w (x w - ε)⁺`
+$`R(x)(v) = \frac{(x(v) - \varepsilon)^+}{\sum_w (x(w) - \varepsilon)^+}`
 
-(`AbstractSimplicialComplex.hopfCompression`). Some coordinate of `x` is at least the reciprocal
-of the number of vertices of its carrier, hence larger than `ε`, so the denominator is positive.
-The map `R` is continuous for the weak topology, homotopic to the identity by the straight-line
-homotopy inside each closed simplex, and it compresses: near any point `x`, all coordinates
-outside the support of `x` are smaller than `ε`, so `R` maps a neighbourhood of `x` into the closed
-simplex carrying `x` (`AbstractSimplicialComplex.eventually_support_hopfCompression_subset`). In
-particular `R` maps a neighbourhood of every skeleton `|K⁽ⁿ⁾|` into `|K⁽ⁿ⁾|`.
+({forward}`AbstractSimplicialComplex.hopfCompression`). Some coordinate of $`x` is at least the
+reciprocal of the number of vertices of its carrier, hence larger than $`\varepsilon`, so the
+denominator is positive. The map $`R` is continuous for the weak topology, homotopic to the identity
+by the straight-line homotopy inside each closed simplex, and it compresses: near any point $`x`,
+all coordinates outside the support of $`x` are smaller than $`\varepsilon`, so $`R` maps a
+neighbourhood of $`x` into the closed simplex carrying $`x`
+({forward}`AbstractSimplicialComplex.eventually_support_hopfCompression_subset`). In particular $`R`
+maps a neighbourhood of every skeleton $`|K^{(n)}|` into $`|K^{(n)}|`.
 
-For a continuous self-map `g` of `|K|`, its **Hopf modification** is `ψ = R ∘ g`
-(`AbstractSimplicialComplex.hopfModification`). It is homotopic to `g` through maps whose values
-stay in the closed simplex carrying the value of `g`
-(`AbstractSimplicialComplex.hopfModificationHomotopy`). When `g` preserves the skeleta, as the
-realization of a simplicial approximation does, so do `ψ` and the homotopy, and moreover `ψ` maps
-an open neighbourhood of each skeleton `|K⁽ⁿ⁾|` into `|K⁽ⁿ⁾|`
-(`AbstractSimplicialComplex.exists_isOpen_subset_mapsTo_hopfModification`). Consequently a fixed
-point of `ψ` in that neighbourhood lies in `|K⁽ⁿ⁾|`, and the fixed points of `ψ` in the open
-simplex of a face `σ`, the points with support exactly `σ`, form a compact set: they are the fixed
-points `x` with support in `σ` at which every coordinate `(g x) v`, `v ∈ σ`, is at least `ε`
-(`AbstractSimplicialComplex.isCompact_setOf_hopfModification_apply_eq_and_support_eq`). They stay
-away from the boundary of the simplex.
+For a continuous self-map $`g` of $`|K|`, its *Hopf modification* is $`\psi = R \circ g`
+({forward}`AbstractSimplicialComplex.hopfModification`). It is homotopic to $`g` through maps whose
+values stay in the closed simplex carrying the value of $`g`
+({forward}`AbstractSimplicialComplex.hopfModificationHomotopy`). When $`g` preserves the skeleta, as
+the realization of a simplicial approximation does, so do $`\psi` and the homotopy, and moreover
+$`\psi` maps an open neighbourhood of each skeleton $`|K^{(n)}|` into $`|K^{(n)}|`
+({forward}`AbstractSimplicialComplex.exists_isOpen_subset_mapsTo_hopfModification`). Consequently a
+fixed point of $`\psi` in that neighbourhood lies in $`|K^{(n)}|`, and the fixed points of $`\psi`
+in the open simplex of a face $`\sigma`, the points with support exactly $`\sigma`, form a compact
+set: they are the fixed points $`x` with support in $`\sigma` at which every coordinate $`g(x)(v)`,
+$`v \in \sigma`, is at least $`\varepsilon`
+({forward}`AbstractSimplicialComplex.isCompact_setOf_hopfModification_apply_eq_and_support_eq`).
+They stay away from the boundary of the simplex.
 
-Hopf's modification of a simplicial approximation deforms it so that its fixed points can be
-counted simplex by simplex, which is the geometric half of the simplicial proof of the
-Lefschetz–Hopf fixed point theorem. The version here does this by compressing neighbourhoods of the
-skeleta rather than by placing isolated fixed points: if a skeleton-preserving `ψ` maps an open
-neighbourhood `V` of `|K⁽ⁿ⁻¹⁾|` into `|K⁽ⁿ⁻¹⁾|`, then the fixed points of `ψ` on `|K⁽ⁿ⁾|` lying in
-`V` are fixed points of the restriction of `ψ` to `|K⁽ⁿ⁻¹⁾|`, and the others lie in the open
-`n`-simplices, in compact sets away from their boundaries, where no transverse direction remains.
+Hopf's modification of a simplicial approximation deforms it so that its fixed points can be counted
+simplex by simplex, which is the geometric half of the simplicial proof of the Lefschetz–Hopf fixed
+point theorem. The version here does this by compressing neighbourhoods of the skeleta rather than
+by placing isolated fixed points: if a skeleton-preserving $`\psi` maps an open neighbourhood $`V`
+of $`|K^{(n-1)}|` into $`|K^{(n-1)}|`, then the fixed points of $`\psi` on $`|K^{(n)}|` lying in
+$`V` are fixed points of the restriction of $`\psi` to $`|K^{(n-1)}|`, and the others lie in the
+open $`n`-simplices, in compact sets away from their boundaries, where no transverse direction
+remains.
 
-**The fixed-point index.** For a skeleton-preserving `g`, the fixed points of `ψ` in the open
-simplex of a face `σ` are isolated from its other fixed points by an open set
-(`AbstractSimplicialComplex.hopfSimplexNeighborhood`), on which `ψ` has a fixed-point index
-`i_σ(ψ)` (`AbstractSimplicialComplex.hopfSimplexIndex`), Dold's index
-`ContinuousMap.retractFixedPointIndex` of `|K|`. Any open set whose fixed points are exactly
-those with support `σ` gives the same index
-(`AbstractSimplicialComplex.retractFixedPointIndex_eq_hopfSimplexIndex`). For a complex on a
-finite vertex type, `|K|` is a compact Euclidean neighbourhood retract, and by additivity the
-fixed-point index of `ψ` is the sum of these interior indices,
+*The fixed-point index.* For a skeleton-preserving $`g`, the fixed points of $`\psi` in the open
+simplex of a face $`\sigma` are isolated from its other fixed points by an open set
+({forward}`AbstractSimplicialComplex.hopfSimplexNeighborhood`), on which $`\psi` has a fixed-point
+index $`i_{\sigma}(\psi)` ({forward}`AbstractSimplicialComplex.hopfSimplexIndex`), Dold's index
+{name}`ContinuousMap.retractFixedPointIndex` of $`|K|`. Any open set whose fixed points are exactly
+those with support $`\sigma` gives the same index
+({forward}`AbstractSimplicialComplex.retractFixedPointIndex_eq_hopfSimplexIndex`). For a complex on
+a finite vertex type, $`|K|` is a compact Euclidean neighbourhood retract, and by additivity the
+fixed-point index of $`\psi` is the sum of these interior indices,
 
-`i(ψ) = ∑_σ i_σ(ψ)`
+$`i(\psi) = \sum_{\sigma} i_{\sigma}(\psi)`
 
-(`AbstractSimplicialComplex.globalFixedPointIndex_hopfModification_eq_sum_hopfSimplexIndex`).
-The interior index of a set `σ` that is not a face of `K` is `0`
-(`AbstractSimplicialComplex.hopfSimplexIndex_eq_zero_of_notMem`). The same holds on each
-skeleton: `ψ` maps `|K⁽ⁿ⁾|` into itself, and the index of this restriction is the sum of the
-`i_σ(ψ)` over the faces of dimension at most `n`
-(`AbstractSimplicialComplex.globalFixedPointIndex_eq_sum_hopfSimplexIndex_skeleton`), because
-`ψ` maps a neighbourhood of `|K⁽ⁿ⁾|` into `|K⁽ⁿ⁾|` and the index of a map into a subspace is
-that of its restriction (`ContinuousMap.retractFixedPointIndex_eq_of_mapsTo`).
+({forward}`AbstractSimplicialComplex.globalFixedPointIndex_hopfModification_eq_sum_hopfSimplexIndex`).
+The interior index of a set $`\sigma` that is not a face of $`K` is $`0`
+({forward}`AbstractSimplicialComplex.hopfSimplexIndex_eq_zero_of_notMem`). The same holds on each
+skeleton: $`\psi` maps $`|K^{(n)}|` into itself, and the index of this restriction is the sum of the
+$`i_{\sigma}(\psi)` over the faces of dimension at most $`n`
+({forward}`AbstractSimplicialComplex.globalFixedPointIndex_eq_sum_hopfSimplexIndex_skeleton`),
+because $`\psi` maps a neighbourhood of $`|K^{(n)}|` into $`|K^{(n)}|` and the index of a map into a
+subspace is that of its restriction ({name}`ContinuousMap.retractFixedPointIndex_eq_of_mapsTo`).
 
-**The interior index as a local degree.** Let `p` be an ordered `q`-simplex of `K`, with vertex
-set `σ = {p 0, …, p q}`. On the `q`-skeleton, the open simplex of `σ` has an affine chart onto the
-open standard simplex of `ℝ^q` (`AbstractSimplicialComplex.openSimplexChart`), and `ψ` maps a
-neighbourhood of its fixed points in the open simplex into the skeleton. Read in this chart, `ψ`
-sends the points near the boundary of the simplex out of it, so its index is `(-1) ^ q` times its
-local degree at the barycentre (`ContinuousMap.fixedPointIndex_eq_neg_one_pow_mul_localDegree`).
-Over the barycentre, `ψ` is `g` followed by an orientation-preserving homothety that fixes the
-barycentre. Hence the interior index is `(-1) ^ q` times the local degree at the barycentre of `g`
-read in the chart, and in particular it does not depend on `ε`
+*The interior index as a local degree.* Let $`p` be an ordered $`q`-simplex of $`K`, with vertex set
+$`\sigma = \{p(0), \ldots, p(q)\}`. On the $`q`-skeleton, the open simplex of $`\sigma` has an
+affine chart onto the open standard simplex of $`\mathbb{R}^q`
+({name}`AbstractSimplicialComplex.openSimplexChart`), and $`\psi` maps a neighbourhood of its fixed
+points in the open simplex into the skeleton. Read in this chart, $`\psi` sends the points near the
+boundary of the simplex out of it, so its index is $`(-1)^q` times its local degree at the
+barycentre ({name}`ContinuousMap.fixedPointIndex_eq_neg_one_pow_mul_localDegree`). Over the
+barycentre, $`\psi` is $`g` followed by an orientation-preserving homothety that fixes the
+barycentre. Hence the interior index is $`(-1)^q` times the local degree at the barycentre of $`g`
+read in the chart, and in particular it does not depend on $`\varepsilon`
 
-`i_σ(ψ) = (-1) ^ q · deg_c G`
+$`i_{\sigma}(\psi) = (-1)^q \cdot \deg_c G`
 
-(`AbstractSimplicialComplex.hopfSimplexIndex_eq_neg_one_pow_mul_localDegree`). The computation of
-this local degree from the action of `g` on the oriented simplex `σ`, and the resulting
-Lefschetz–Hopf trace formula, are not treated here.
+({forward}`AbstractSimplicialComplex.hopfSimplexIndex_eq_neg_one_pow_mul_localDegree`). The
+computation of this local degree from the action of $`g` on the oriented simplex $`\sigma`, and the
+resulting Lefschetz–Hopf trace formula, are not treated here.
 
 ## Main definitions
 
-* `AbstractSimplicialComplex.hopfCompression`: the map `R`, lowering the barycentric coordinates
-  by `ε` and renormalizing.
-* `AbstractSimplicialComplex.hopfModification`: the Hopf modification `R ∘ g` of a self-map `g`.
-* `AbstractSimplicialComplex.hopfModificationHomotopy`: the straight-line homotopy from `g` to its
-  Hopf modification.
-* `AbstractSimplicialComplex.hopfSimplexNeighborhood`: an open set isolating the fixed points of
-  the Hopf modification in the open simplex of `σ`.
-* `AbstractSimplicialComplex.hopfSimplexIndex`: the fixed-point index of the Hopf modification on
-  the open simplex of `σ`.
+* {forward}`AbstractSimplicialComplex.hopfCompression`: the map $`R`, lowering the barycentric
+  coordinates by $`\varepsilon` and renormalizing.
+* {forward}`AbstractSimplicialComplex.hopfModification`: the Hopf modification $`R \circ g` of a
+  self-map $`g`.
+* {forward}`AbstractSimplicialComplex.hopfModificationHomotopy`: the straight-line homotopy from
+  $`g` to its Hopf modification.
+* {forward}`AbstractSimplicialComplex.hopfSimplexNeighborhood`: an open set isolating the fixed
+  points of the Hopf modification in the open simplex of $`\sigma`.
+* {forward}`AbstractSimplicialComplex.hopfSimplexIndex`: the fixed-point index of the Hopf
+  modification on the open simplex of $`\sigma`.
 
 ## Main results
 
-* `AbstractSimplicialComplex.support_hopfCompression`: the support of `R x` consists of the
-  vertices at which the coordinate of `x` exceeds `ε`.
-* `AbstractSimplicialComplex.eventually_support_hopfCompression_subset`: `R` maps a neighbourhood
-  of `x` into the closed simplex carrying `x`.
-* `AbstractSimplicialComplex.exists_isOpen_subset_mapsTo_hopfModification`: the Hopf
+* {forward}`AbstractSimplicialComplex.support_hopfCompression`: the support of $`R(x)` consists of
+  the vertices at which the coordinate of $`x` exceeds $`\varepsilon`.
+* {forward}`AbstractSimplicialComplex.eventually_support_hopfCompression_subset`: $`R` maps a
+  neighbourhood of $`x` into the closed simplex carrying $`x`.
+* {forward}`AbstractSimplicialComplex.exists_isOpen_subset_mapsTo_hopfModification`: the Hopf
   modification of a skeleton-preserving map compresses a neighbourhood of each skeleton into it.
-* `AbstractSimplicialComplex.isCompact_setOf_hopfModification_apply_eq_and_support_eq`: its fixed
-  points in each open simplex form a compact set.
-* `AbstractSimplicialComplex.retractFixedPointIndex_eq_hopfSimplexIndex`: the interior index of
-  `σ` is the index on any open set isolating the fixed points with support `σ`.
-* `AbstractSimplicialComplex.globalFixedPointIndex_hopfModification_eq_sum_hopfSimplexIndex`:
+* {forward}`AbstractSimplicialComplex.isCompact_setOf_hopfModification_apply_eq_and_support_eq`: its
+  fixed points in each open simplex form a compact set.
+* {forward}`AbstractSimplicialComplex.retractFixedPointIndex_eq_hopfSimplexIndex`: the interior
+  index of $`\sigma` is the index on any open set isolating the fixed points with support $`\sigma`.
+* {forward}`AbstractSimplicialComplex.globalFixedPointIndex_hopfModification_eq_sum_hopfSimplexIndex`:
   the fixed-point index of the Hopf modification is the sum of its interior indices.
-* `AbstractSimplicialComplex.globalFixedPointIndex_eq_sum_hopfSimplexIndex_skeleton`: the same
-  on each skeleton.
-* `AbstractSimplicialComplex.hopfSimplexIndex_eq_neg_one_pow_mul_localDegree`: the interior index
-  of an ordered `q`-simplex is `(-1) ^ q` times the local degree at the barycentre of `g` read in
-  the chart of its open simplex.
+* {forward}`AbstractSimplicialComplex.globalFixedPointIndex_eq_sum_hopfSimplexIndex_skeleton`: the
+  same on each skeleton.
+* {forward}`AbstractSimplicialComplex.hopfSimplexIndex_eq_neg_one_pow_mul_localDegree`: the interior
+  index of an ordered $`q`-simplex is $`(-1)^q` times the local degree at the barycentre of $`g`
+  read in the chart of its open simplex.
 
 ## References
 
-* H. Hopf, *Über die algebraische Anzahl von Fixpunkten*, Math. Z. 29 (1929), 493–524.
-* A. Dold, *Lectures on Algebraic Topology*, Springer, 1972, Chapter VII, §6 (the Lefschetz–Hopf
+* H. Hopf, _Über die algebraische Anzahl von Fixpunkten_, Math. Z. 29 (1929), 493–524.
+* A. Dold, _Lectures on Algebraic Topology_, Springer, 1972, Chapter VII, §6 (the Lefschetz–Hopf
   fixed point theorem).
 -/
 
@@ -140,7 +149,7 @@ namespace AbstractSimplicialComplex
 
 variable {ι : Type*} {K : AbstractSimplicialComplex ι} {ε : ℝ}
 
-/-- The barycentric coordinates lowered by `ε ≥ 0` and cut off at `0`. -/
+/-- The barycentric coordinates lowered by $`\varepsilon \ge 0` and cut off at $`0`. -/
 private def truncate (hε₀ : 0 ≤ ε) (x : ι →₀ ℝ) : ι →₀ ℝ :=
   Finsupp.mapRange (fun t ↦ max (t - ε) 0) (max_eq_right (by linarith)) x
 
@@ -152,7 +161,7 @@ private theorem support_truncate_subset (hε₀ : 0 ≤ ε) (x : ι →₀ ℝ) 
     (truncate hε₀ x).support ⊆ x.support :=
   Finsupp.support_mapRange
 
-/-- The sum of the truncated coordinates `(x w - ε)⁺`. -/
+/-- The sum of the truncated coordinates $`(x w - \varepsilon)^+`. -/
 private def truncSum (ε : ℝ) (x : ι →₀ ℝ) : ℝ :=
   ∑ w ∈ x.support, max (x w - ε) 0
 
@@ -164,8 +173,9 @@ private theorem truncSum_eq_sum_of_support_subset (hε₀ : 0 ≤ ε) {x : ι �
   rw [Finsupp.notMem_support_iff.mp hw]
   exact max_eq_right (by linarith)
 
-/-- The truncated coordinates of a point of `|K|` have positive sum: some coordinate exceeds `ε`,
-since the coordinates sum to `1` over the support, which has fewer than `1 / ε` elements. -/
+/-- The truncated coordinates of a point of $`|K|` have positive sum: some coordinate exceeds
+{lean}`ε`, since the coordinates sum to $`1` over the support, which has fewer than
+$`1 / \varepsilon` elements. -/
 private theorem truncSum_pos (hε : ∀ σ ∈ K, ε * σ.card < 1) (x : Realization K) :
     0 < truncSum ε x.val := by
   obtain ⟨v, hv, hlt⟩ : ∃ v ∈ x.val.support, ε < x.val v := by
@@ -175,8 +185,8 @@ private theorem truncSum_pos (hε : ∀ σ ∈ K, ε * σ.card < 1) (x : Realiza
     exact hε _ (support_mem K x)
   exact Finset.sum_pos' (fun _ _ ↦ le_max_right _ _) ⟨v, hv, lt_max_of_lt_left (by linarith)⟩
 
-/-- The renormalized truncated coordinates form a point of `|K|`, in the closed simplex
-carrying `x`. -/
+/-- The renormalized truncated coordinates form a point of $`|K|`, in the closed simplex
+carrying {lean}`x`. -/
 private theorem smul_truncate_mem (hε₀ : 0 < ε) (hε : ∀ σ ∈ K, ε * σ.card < 1)
     (x : Realization K) :
     (truncSum ε x.val)⁻¹ • truncate hε₀.le x.val ∈ (standardGeometricComplex K).space := by
@@ -194,7 +204,7 @@ private theorem smul_truncate_mem (hε₀ : 0 < ε) (hε : ∀ σ ∈ K, ε * σ
     exact inv_mul_cancel₀ hpos.ne'
   · exact (Finsupp.support_smul).trans (support_truncate_subset hε₀.le x.val)
 
-/-- The underlying function of `AbstractSimplicialComplex.hopfCompression`. -/
+/-- The underlying function of {forward}`AbstractSimplicialComplex.hopfCompression`. -/
 private def compress (hε₀ : 0 < ε) (hε : ∀ σ ∈ K, ε * σ.card < 1) (x : Realization K) :
     Realization K :=
   ⟨(truncSum ε x.val)⁻¹ • truncate hε₀.le x.val, smul_truncate_mem hε₀ hε x⟩
@@ -239,12 +249,13 @@ private theorem continuous_compress (hε₀ : 0 < ε) (hε : ∀ σ ∈ K, ε * 
       rfl
   exact continuous_subtypeVal.comp hF
 
-/-- **Hopf's compression** of `|K|`: lower every barycentric coordinate by `ε`, cut off at `0`
-and renormalize, `(R x) v = (x v - ε)⁺ / ∑_w (x w - ε)⁺`. Every face of `K` is required to have
-fewer than `1 / ε` vertices, so that some coordinate of each point exceeds `ε`. The point `R x`
-lies in the closed simplex carrying `x` (`AbstractSimplicialComplex.support_hopfCompression`),
-and `R` maps a neighbourhood of `x` into that simplex
-(`AbstractSimplicialComplex.eventually_support_hopfCompression_subset`). -/
+/-- *Hopf's compression* of $`|K|`: lower every barycentric coordinate by {lean}`ε`, cut off at $`0`
+and renormalize, $`R(x)(v) = \frac{(x(v) - \varepsilon)^+}{\sum_w (x(w) - \varepsilon)^+}`. Every
+face of {lean}`K` is required to have fewer than $`1 / \varepsilon` vertices, so that some
+coordinate of each point exceeds {lean}`ε`. The point $`R(x)` lies in the closed simplex carrying
+$`x` ({forward}`AbstractSimplicialComplex.support_hopfCompression`), and $`R` maps a neighbourhood
+of $`x` into that simplex
+({forward}`AbstractSimplicialComplex.eventually_support_hopfCompression_subset`). -/
 def hopfCompression (K : AbstractSimplicialComplex ι) (hε₀ : 0 < ε)
     (hε : ∀ σ ∈ K, ε * σ.card < 1) : C(Realization K, Realization K) where
   toFun := compress hε₀ hε
@@ -259,7 +270,8 @@ theorem hopfCompression_apply (x : Realization K) (v : ι) :
       max (x.val v - ε) 0 / ∑ w ∈ x.val.support, max (x.val w - ε) 0 :=
   compress_apply hε₀ hε x v
 
-/-- The support of `R x` consists of the vertices at which the coordinate of `x` exceeds `ε`. -/
+/-- The support of $`R(x)` consists of the vertices at which the coordinate of {lean}`x` exceeds
+{lean}`ε`. -/
 theorem support_hopfCompression (x : Realization K) :
     (hopfCompression K hε₀ hε x).val.support = {v ∈ x.val.support | ε < x.val v} := by
   ext v
@@ -281,16 +293,17 @@ theorem support_hopfCompression_subset (x : Realization K) :
     (hopfCompression K hε₀ hε x).val.support ⊆ x.val.support :=
   support_compress_subset hε₀ hε x
 
-/-- A barycentric coordinate of `R y` is positive exactly when the coordinate of `y` exceeds
-`ε`. -/
+/-- A barycentric coordinate of $`R(y)` is positive exactly when the coordinate of {lean}`y` exceeds
+{lean}`ε`. -/
 theorem hopfCompression_apply_pos_iff (y : Realization K) (v : ι) :
     0 < (hopfCompression K hε₀ hε y).val v ↔ ε < y.val v := by
   rw [(Realization.nonneg K _ v).lt_iff_ne', ← Finsupp.mem_support_iff, support_hopfCompression,
     Finset.mem_filter, Finsupp.mem_support_iff]
   exact ⟨And.right, fun h ↦ ⟨(hε₀.trans h).ne', h⟩⟩
 
-/-- On the open simplex of `σ`, where every coordinate exceeds `ε`, Hopf's compression is the
-homothety `y ↦ (y - ε) / (1 - #σ ε)` of barycentric coordinates. -/
+/-- On the open simplex of {lean}`σ`, where every coordinate exceeds {lean}`ε`, Hopf's compression
+is the homothety $`y \mapsto (y - \varepsilon) / (1 - \#\sigma \, \varepsilon)` of barycentric
+coordinates. -/
 theorem hopfCompression_apply_of_support_eq {σ : Finset ι} {y : Realization K}
     (hy : y.val.support = σ) (hlt : ∀ v ∈ σ, ε < y.val v) {v : ι} (hv : v ∈ σ) :
     (hopfCompression K hε₀ hε y).val v = (y.val v - ε) / (1 - σ.card * ε) := by
@@ -299,9 +312,9 @@ theorem hopfCompression_apply_of_support_eq {σ : Finset ι} {y : Realization K}
     Finset.sum_sub_distrib, Realization.sum_eq_one_of_support_subset K y hy.subset]
   simp
 
-/-- **Hopf's compression maps a neighbourhood of a point into the closed simplex carrying it.**
-Near `x`, every coordinate outside the support of `x` is smaller than `ε`, and is therefore
-cut off. -/
+/-- *Hopf's compression maps a neighbourhood of a point into the closed simplex carrying it.* Near
+{lean}`x`, every coordinate outside the support of {lean}`x` is smaller than {lean}`ε`, and is
+therefore cut off. -/
 theorem eventually_support_hopfCompression_subset (x : Realization K) :
     ∀ᶠ y in 𝓝 x, (hopfCompression K hε₀ hε y).val.support ⊆ x.val.support := by
   have hx : x ∈ {y : Realization K | ∀ v ∉ x.val.support, y.val v < ε} := fun v hv ↦ by
@@ -314,11 +327,11 @@ theorem eventually_support_hopfCompression_subset (x : Realization K) :
 
 variable (g : C(Realization K, Realization K))
 
-/-- The **Hopf modification** `R ∘ g` of a continuous self-map `g` of `|K|`, where `R` is Hopf's
-compression (`AbstractSimplicialComplex.hopfCompression`). It is homotopic to `g`
-(`AbstractSimplicialComplex.hopfModificationHomotopy`), and when `g` preserves the skeleta it maps
-a neighbourhood of each skeleton into that skeleton
-(`AbstractSimplicialComplex.exists_isOpen_subset_mapsTo_hopfModification`). -/
+/-- The *Hopf modification* $`R \circ g` of a continuous self-map {lean}`g` of $`|K|`, where $`R` is
+Hopf's compression ({name}`AbstractSimplicialComplex.hopfCompression`). It is homotopic to {lean}`g`
+({forward}`AbstractSimplicialComplex.hopfModificationHomotopy`), and when {lean}`g` preserves the
+skeleta it maps a neighbourhood of each skeleton into that skeleton
+({forward}`AbstractSimplicialComplex.exists_isOpen_subset_mapsTo_hopfModification`). -/
 def hopfModification : C(Realization K, Realization K) :=
   (hopfCompression K hε₀ hε).comp g
 
@@ -327,29 +340,29 @@ theorem hopfModification_apply (x : Realization K) :
     hopfModification hε₀ hε g x = hopfCompression K hε₀ hε (g x) :=
   (rfl)
 
-/-- The Hopf modification of `g` takes values in the closed simplices carrying the values of
-`g`. -/
+/-- The Hopf modification of {lean}`g` takes values in the closed simplices carrying the values of
+{lean}`g`. -/
 theorem support_hopfModification_subset (x : Realization K) :
     (hopfModification hε₀ hε g x).val.support ⊆ (g x).val.support :=
   support_hopfCompression_subset hε₀ hε (g x)
 
-/-- The **straight-line homotopy from `g` to its Hopf modification**, inside the closed simplex
-carrying each value of `g` (`AbstractSimplicialComplex.affineHomotopy`). -/
+/-- The *straight-line homotopy from {lean}`g` to its Hopf modification*, inside the closed simplex
+carrying each value of {lean}`g` ({name}`AbstractSimplicialComplex.affineHomotopy`). -/
 def hopfModificationHomotopy [DecidableEq ι] : g.Homotopy (hopfModification hε₀ hε g) :=
   affineHomotopy g (hopfModification hε₀ hε g) fun x ↦ by
     rw [Finset.union_eq_left.mpr (support_hopfModification_subset hε₀ hε g x)]
     exact support_mem K (g x)
 
-/-- The values of the homotopy from `g` to its Hopf modification: the point at parameter `t` on the
-segment from `g x` to its Hopf modification. -/
+/-- The values of the homotopy from {lean}`g` to its Hopf modification: the point at parameter
+{lean}`t` on the segment from {lean}`g x` to its Hopf modification. -/
 @[simp]
 theorem coe_hopfModificationHomotopy_apply [DecidableEq ι] (t : unitInterval) (x : Realization K) :
     (hopfModificationHomotopy hε₀ hε g (t, x)).val =
       AffineMap.lineMap (g x).val (hopfModification hε₀ hε g x).val (t : ℝ) :=
   coe_affineHomotopy_apply _ _ _ t x
 
-/-- The homotopy from `g` to its Hopf modification stays in the closed simplex carrying the value
-of `g`. -/
+/-- The homotopy from {lean}`g` to its Hopf modification stays in the closed simplex carrying the
+value of {lean}`g`. -/
 theorem support_hopfModificationHomotopy_subset [DecidableEq ι] (t : unitInterval)
     (x : Realization K) :
     (hopfModificationHomotopy hε₀ hε g (t, x)).val.support ⊆ (g x).val.support := by
@@ -357,8 +370,8 @@ theorem support_hopfModificationHomotopy_subset [DecidableEq ι] (t : unitInterv
   refine Finsupp.support_add.trans (Finset.union_subset Finsupp.support_smul ?_)
   exact Finsupp.support_smul.trans (support_hopfModification_subset hε₀ hε g x)
 
-/-- Near a point `x`, the Hopf modification of `g` takes values in the closed simplex carrying
-`g x`. -/
+/-- Near a point {lean}`x`, the Hopf modification of {lean}`g` takes values in the closed simplex
+carrying {lean}`g x`. -/
 theorem eventually_support_hopfModification_subset (x : Realization K) :
     ∀ᶠ y in 𝓝 x, (hopfModification hε₀ hε g y).val.support ⊆ (g x).val.support :=
   g.continuous.continuousAt.eventually (eventually_support_hopfCompression_subset hε₀ hε (g x))
@@ -379,17 +392,17 @@ theorem card_support_hopfModificationHomotopy_le [DecidableEq ι]
     (hopfModificationHomotopy hε₀ hε g (t, x)).val.support.card ≤ x.val.support.card :=
   (Finset.card_le_card (support_hopfModificationHomotopy_subset hε₀ hε g t x)).trans (hg x)
 
-/-- Near a point `x`, the Hopf modification of a skeleton-preserving map takes values in the
-skeleton containing `x`. -/
+/-- Near a point {lean}`x`, the Hopf modification of a skeleton-preserving map takes values in the
+skeleton containing {lean}`x`. -/
 theorem eventually_card_support_hopfModification_le
     (hg : ∀ x, (g x).val.support.card ≤ x.val.support.card) (x : Realization K) :
     ∀ᶠ y in 𝓝 x, (hopfModification hε₀ hε g y).val.support.card ≤ x.val.support.card := by
   filter_upwards [eventually_support_hopfModification_subset hε₀ hε g x] with y hy
   exact (Finset.card_le_card hy).trans (hg x)
 
-/-- **The Hopf modification of a skeleton-preserving map compresses a neighbourhood of each
-skeleton into it**: there is an open set `U` containing the `n`-skeleton `|K⁽ⁿ⁾|`, the points
-with at most `n + 1` nonzero coordinates, which the Hopf modification maps into `|K⁽ⁿ⁾|`. -/
+/-- *The Hopf modification of a skeleton-preserving map compresses a neighbourhood of each skeleton
+into it*: there is an open set $`U` containing the {lean}`n`-skeleton $`|K^{(n)}|`, the points with
+at most $`n + 1` nonzero coordinates, which the Hopf modification maps into $`|K^{(n)}|`. -/
 theorem exists_isOpen_subset_mapsTo_hopfModification
     (hg : ∀ x, (g x).val.support.card ≤ x.val.support.card) (n : ℕ) :
     ∃ U : Set (Realization K), IsOpen U ∧ {x | x.val.support.card ≤ n + 1} ⊆ U ∧
@@ -400,8 +413,9 @@ theorem exists_isOpen_subset_mapsTo_hopfModification
   filter_upwards [eventually_card_support_hopfModification_le hε₀ hε hg x] with y hy
   exact hy.trans hx
 
-/-- A fixed point of the Hopf modification of a skeleton-preserving map `g` has support `σ`
-exactly when its support lies in `σ` and every coordinate `(g x) v`, `v ∈ σ`, is at least `ε`. -/
+/-- A fixed point of the Hopf modification of a skeleton-preserving map {lean}`g` has support
+{lean}`σ` exactly when its support lies in {lean}`σ` and every coordinate $`g(x)(v)`,
+$`v \in \sigma`, is at least {lean}`ε`. -/
 theorem support_eq_iff_of_hopfModification_apply_eq
     (hg : ∀ x, (g x).val.support.card ≤ x.val.support.card) {x : Realization K}
     (hx : hopfModification hε₀ hε g x = x) (σ : Finset ι) :
@@ -421,11 +435,11 @@ theorem support_eq_iff_of_hopfModification_apply_eq
       Finsupp.mem_support_iff.mpr (hε₀.trans_le (hle v hv)).ne'
     exact Finset.eq_of_subset_of_card_le hsub ((Finset.card_le_card hσ).trans (hg x))
 
-/-- **The fixed points of the Hopf modification in an open simplex form a compact set.** For a
-skeleton-preserving `g`, the fixed points of its Hopf modification with support exactly `σ`, the
-fixed points in the open simplex of `σ`, are the fixed points with support in `σ` at which every
-coordinate `(g x) v`, `v ∈ σ`, is at least `ε`; this set is closed in the compact closed simplex of
-`σ`. -/
+/-- *The fixed points of the Hopf modification in an open simplex form a compact set.* For a
+skeleton-preserving {lean}`g`, the fixed points of its Hopf modification with support exactly
+{lean}`σ`, the fixed points in the open simplex of {lean}`σ`, are the fixed points with support in
+{lean}`σ` at which every coordinate $`g(x)(v)`, $`v \in \sigma`, is at least {lean}`ε`; this set is
+closed in the compact closed simplex of {lean}`σ`. -/
 theorem isCompact_setOf_hopfModification_apply_eq_and_support_eq
     (hg : ∀ x, (g x).val.support.card ≤ x.val.support.card) (σ : Finset ι) :
     IsCompact {x : Realization K | hopfModification hε₀ hε g x = x ∧ x.val.support = σ} := by
@@ -454,11 +468,12 @@ open ContinuousMap TopologicalSpace
 
 variable (g)
 
-/-- The **neighbourhood of the open simplex of `σ`** for the Hopf modification `ψ` of `g`: the
-points at which every coordinate on `σ` is positive and near which `ψ` takes values in the
-skeleton of the dimension of `σ`, the points with at most `#σ` nonzero coordinates. When `g`
-preserves the skeleta, the fixed points of `ψ` in it are exactly its fixed points in the open
-simplex of `σ` (`AbstractSimplicialComplex.mem_hopfSimplexNeighborhood_iff_support_eq`). -/
+/-- The *neighbourhood of the open simplex of {lean}`σ`* for the Hopf modification $`\psi` of
+{lean}`g`: the points at which every coordinate on {lean}`σ` is positive and near which $`\psi`
+takes values in the skeleton of the dimension of {lean}`σ`, the points with at most {lean}`σ.card`
+nonzero coordinates. When {lean}`g` preserves the skeleta, the fixed points of $`\psi` in it are
+exactly its fixed points in the open simplex of {lean}`σ`
+({forward}`AbstractSimplicialComplex.mem_hopfSimplexNeighborhood_iff_support_eq`). -/
 def hopfSimplexNeighborhood (σ : Finset ι) : Opens (Realization K) :=
   ⟨interior (hopfModification hε₀ hε g ⁻¹' {y | y.val.support.card ≤ σ.card}) ∩
       {x | ∀ v ∈ σ, 0 < x.val v}, isOpen_interior.inter <| by
@@ -466,7 +481,7 @@ def hopfSimplexNeighborhood (σ : Finset ι) : Opens (Realization K) :=
     ext
     simp⟩
 
-/-- Membership in the neighbourhood of the open simplex of `σ`. -/
+/-- Membership in the neighbourhood of the open simplex of {lean}`σ`. -/
 @[simp]
 theorem mem_hopfSimplexNeighborhood {σ : Finset ι} {x : Realization K} :
     x ∈ hopfSimplexNeighborhood hε₀ hε g σ ↔
@@ -474,25 +489,26 @@ theorem mem_hopfSimplexNeighborhood {σ : Finset ι} {x : Realization K} :
         ∀ v ∈ σ, 0 < x.val v :=
   Iff.rfl
 
-/-- The **fixed-point index of the Hopf modification on the open simplex of `σ`**: the index of
-the Hopf modification `ψ` of `g` on `AbstractSimplicialComplex.hopfSimplexNeighborhood`. When `g`
-preserves the skeleta, it is the index of `ψ` on any open set whose fixed points are exactly the
-fixed points of `ψ` in the open simplex of `σ`
-(`AbstractSimplicialComplex.retractFixedPointIndex_eq_hopfSimplexIndex`), and these indices add up
-to the fixed-point index of `ψ`
-(`AbstractSimplicialComplex.globalFixedPointIndex_hopfModification_eq_sum_hopfSimplexIndex`).
-It is `0` when `σ` is not a face of `K`
-(`AbstractSimplicialComplex.hopfSimplexIndex_eq_zero_of_notMem`). -/
+/-- The *fixed-point index of the Hopf modification on the open simplex of {lean}`σ`*: the index of
+the Hopf modification $`\psi` of {lean}`g` on
+{name}`AbstractSimplicialComplex.hopfSimplexNeighborhood`. When {lean}`g` preserves the skeleta, it
+is the index of $`\psi` on any open set whose fixed points are exactly the fixed points of $`\psi`
+in the open simplex of {lean}`σ`
+({forward}`AbstractSimplicialComplex.retractFixedPointIndex_eq_hopfSimplexIndex`), and these indices
+add up to the fixed-point index of $`\psi`
+({forward}`AbstractSimplicialComplex.globalFixedPointIndex_hopfModification_eq_sum_hopfSimplexIndex`).
+It is $`0` when {lean}`σ` is not a face of {lean}`K`
+({forward}`AbstractSimplicialComplex.hopfSimplexIndex_eq_zero_of_notMem`). -/
 def hopfSimplexIndex (σ : Finset ι) : ℤ :=
   ((hopfModification hε₀ hε g).comp ⟨((↑) : hopfSimplexNeighborhood hε₀ hε g σ → Realization K),
     continuous_subtypeVal⟩).retractFixedPointIndex
 
 variable {g}
 
-/-- The fixed-point index of the Hopf modification on the open simplex of `σ` is `0` when `σ` is
-not a face of `K`: the neighbourhood of that open simplex is then empty, because the support of
-each of its points contains `σ`, and the support of the value of the Hopf modification at it has
-at most `#σ` elements. -/
+/-- The fixed-point index of the Hopf modification on the open simplex of {lean}`σ` is $`0` when
+{lean}`σ` is not a face of {lean}`K`: the neighbourhood of that open simplex is then empty, because
+the support of each of its points contains {lean}`σ`, and the support of the value of the Hopf
+modification at it has at most {lean}`σ.card` elements. -/
 theorem hopfSimplexIndex_eq_zero_of_notMem {σ : Finset ι} (hσ : σ ∉ K) :
     hopfSimplexIndex hε₀ hε g σ = 0 := by
   refine retractFixedPointIndex_eq_zero_of_forall_ne _ fun x _ ↦ ?_
@@ -506,8 +522,8 @@ theorem hopfSimplexIndex_eq_zero_of_notMem {σ : Finset ι} (hσ : σ ∉ K) :
       (K.isRelLowerSet_faces (support_mem K (hopfModification hε₀ hε g x))).1).not_ge hcard
   · exact hσ ((K.isRelLowerSet_faces (support_mem K _)).2 hsub hne)
 
-/-- When `g` preserves the skeleta, every point of the open simplex of `σ`, the points with support
-`σ`, lies in the neighbourhood of that open simplex. -/
+/-- When {lean}`g` preserves the skeleta, every point of the open simplex of {lean}`σ`, the points
+with support {lean}`σ`, lies in the neighbourhood of that open simplex. -/
 theorem mem_hopfSimplexNeighborhood_of_support_eq
     (hg : ∀ x, (g x).val.support.card ≤ x.val.support.card) {x : Realization K} {σ : Finset ι}
     (hx : x.val.support = σ) : x ∈ hopfSimplexNeighborhood hε₀ hε g σ := by
@@ -515,8 +531,8 @@ theorem mem_hopfSimplexNeighborhood_of_support_eq
   exact ⟨mem_interior_iff_mem_nhds.mpr (eventually_card_support_hopfModification_le hε₀ hε hg x),
     fun v hv ↦ Realization.pos_of_mem_support K x hv⟩
 
-/-- When `g` preserves the skeleta, a fixed point of its Hopf modification lies in the neighbourhood
-of the open simplex of `σ` exactly when its support is `σ`. -/
+/-- When {lean}`g` preserves the skeleta, a fixed point of its Hopf modification lies in the
+neighbourhood of the open simplex of {lean}`σ` exactly when its support is {lean}`σ`. -/
 theorem mem_hopfSimplexNeighborhood_iff_support_eq
     (hg : ∀ x, (g x).val.support.card ≤ x.val.support.card) {x : Realization K}
     (hx : hopfModification hε₀ hε g x = x) (σ : Finset ι) :
@@ -528,10 +544,10 @@ theorem mem_hopfSimplexNeighborhood_iff_support_eq
   exact (Finset.eq_of_subset_of_card_le
     (fun v hv ↦ Finsupp.mem_support_iff.mpr (hpos v hv).ne') hcard).symm
 
-/-- **The interior index of a simplex is the index on any isolating open set.** When `g` preserves
-the skeleta, the fixed-point index of the Hopf modification `ψ` of `g` on an open set `U`, whose
-fixed points of `ψ` are exactly the fixed points of `ψ` with support `σ`, is
-`AbstractSimplicialComplex.hopfSimplexIndex`. -/
+/-- *The interior index of a simplex is the index on any isolating open set.* When {lean}`g`
+preserves the skeleta, the fixed-point index of the Hopf modification $`\psi` of {lean}`g` on an
+open set {lean}`U`, whose fixed points of $`\psi` are exactly the fixed points of $`\psi` with
+support {lean}`σ`, is {name}`AbstractSimplicialComplex.hopfSimplexIndex`. -/
 theorem retractFixedPointIndex_eq_hopfSimplexIndex
     (hg : ∀ x, (g x).val.support.card ≤ x.val.support.card) {σ : Finset ι}
     {U : Opens (Realization K)}
@@ -552,10 +568,10 @@ theorem retractFixedPointIndex_eq_hopfSimplexIndex
   -- Both restrictions to `U ⊓ N` send a point `x` to `ψ x`.
   exact congrArg _ (ContinuousMap.ext fun _ ↦ rfl)
 
-/-- **The fixed-point index of the Hopf modification is the sum of its interior indices.** For a
-complex on a finite vertex type and a skeleton-preserving self-map `g` of `|K|`, the fixed-point
-index of the Hopf modification `ψ` of `g` is the sum over the simplices `σ` of the indices of `ψ`
-on their open simplices. -/
+/-- *The fixed-point index of the Hopf modification is the sum of its interior indices.* For a
+complex on a finite vertex type and a skeleton-preserving self-map {lean}`g` of $`|K|`, the
+fixed-point index of the Hopf modification $`\psi` of {lean}`g` is the sum over the simplices
+$`\sigma` of the indices of $`\psi` on their open simplices. -/
 theorem globalFixedPointIndex_hopfModification_eq_sum_hopfSimplexIndex [Fintype ι]
     (hg : ∀ x, (g x).val.support.card ≤ x.val.support.card) :
     (hopfModification hε₀ hε g).globalFixedPointIndex =
@@ -572,11 +588,11 @@ theorem globalFixedPointIndex_hopfModification_eq_sum_hopfSimplexIndex [Fintype 
     (fun x hx ↦ ⟨_, Finset.mem_univ _, (hmem hx _).mpr rfl⟩)
     fun x hx σ _ τ _ hσ hτ ↦ ((hmem hx σ).mp hσ).symm.trans ((hmem hx τ).mp hτ)
 
-/-- **The fixed-point index of the Hopf modification on a skeleton.** For a complex on a finite
-vertex type and a skeleton-preserving self-map `g` of `|K|`, the Hopf modification `ψ` of `g` maps
-the `n`-skeleton, the points with at most `n + 1` nonzero coordinates, into itself. The fixed-point
-index of this restriction is the sum of the indices of `ψ` on the open simplices of dimension at
-most `n`. -/
+/-- *The fixed-point index of the Hopf modification on a skeleton.* For a complex on a finite vertex
+type and a skeleton-preserving self-map {lean}`g` of $`|K|`, the Hopf modification {lean}`ψ` of
+{lean}`g` maps the {lean}`n`-skeleton, the points with at most $`n + 1` nonzero coordinates, into
+itself. The fixed-point index of this restriction is the sum of the indices of {lean}`ψ` on the open
+simplices of dimension at most {lean}`n`. -/
 theorem globalFixedPointIndex_eq_sum_hopfSimplexIndex_skeleton [Fintype ι]
     (hg : ∀ x, (g x).val.support.card ≤ x.val.support.card) (n : ℕ)
     {ψ : C({x : Realization K | x.val.support.card ≤ n + 1},
@@ -639,10 +655,10 @@ variable [Finite ι] (hg : ∀ x, (g x).val.support.card ≤ x.val.support.card)
 
 include hg hV hh
 
-/-- The interior index of the ordered simplex `p` is the fixed-point index of the Hopf
-modification `ψ` read in the chart of the open simplex of `p`, on the open set `V` of points of the
-open standard simplex that the inverse chart sends into the neighbourhood of the open simplex and
-`ψ` sends into the open simplex. -/
+/-- The interior index of the ordered simplex {lean}`p` is the fixed-point index of the Hopf
+modification $`\psi` read in the chart of the open simplex of {lean}`p`, on the open set {lean}`V`
+of points of the open standard simplex that the inverse chart sends into the neighbourhood of the
+open simplex and $`\psi` sends into the open simplex. -/
 private theorem hopfSimplexIndex_eq_fixedPointIndex_openSimplexChart :
     hopfSimplexIndex hε₀ hε g (Finset.univ.map p) = h.fixedPointIndex := by
   have := isEuclideanNeighborhoodRetract_setOf_card_support_le K q
@@ -680,24 +696,24 @@ private theorem hopfSimplexIndex_eq_fixedPointIndex_openSimplexChart :
 
 omit [Finite ι] hg hV hh in
 include hε hσ in
-/-- The homothety factor `1 - (q + 1) ε` of Hopf's compression on the open simplex of the ordered
-`q`-simplex `p` is positive. -/
+/-- The homothety factor $`1 - (q + 1) \varepsilon` of Hopf's compression on the open simplex of the
+ordered {lean}`q`-simplex {lean}`p` is positive. -/
 private theorem one_sub_succ_mul_pos : 0 < 1 - ((q : ℝ) + 1) * ε := by
   have := hε _ hσ
   simp only [Finset.card_map, Finset.card_univ, Fintype.card_fin, Nat.cast_add_one] at this
   linarith
 
 omit [Finite ι] hg hh in
-/-- On `V`, the coordinates of `g` at the vertices of `p` exceed `ε`: the Hopf modification is
-positive there. -/
+/-- On {lean}`V`, the coordinates of {lean}`g` at the vertices of {lean}`p` exceed {lean}`ε`: the
+Hopf modification is positive there. -/
 private theorem lt_apply_openSimplexChart_symm (z : V) (j : Fin (q + 1)) :
     ε < (g ((openSimplexChart hσ).symm z)).val (p j) :=
   (hopfCompression_apply_pos_iff hε₀ hε _ _).mp ((hV.subset z.property).2.2 j)
 
 omit [Finite ι] hh in
-/-- On `V`, where `g` takes values in the open simplex of `p` with coordinates exceeding `ε`, the
-chart reading of the Hopf modification is the chart reading of `g` followed by the homothety
-`y ↦ (y - ε) / (1 - (q + 1) ε)`. -/
+/-- On {lean}`V`, where {lean}`g` takes values in the open simplex of {lean}`p` with coordinates
+exceeding {lean}`ε`, the chart reading of the Hopf modification is the chart reading of {lean}`g`
+followed by the homothety $`y \mapsto (y - \varepsilon) / (1 - (q + 1) \varepsilon)`. -/
 private theorem hopfModification_openSimplexChart_symm_apply (z : V) (i : Fin q) :
     (hopfModification hε₀ hε g ((openSimplexChart hσ).symm z)).val (p i.succ) =
       (1 - ((q : ℝ) + 1) * ε)⁻¹ * ((g ((openSimplexChart hσ).symm z)).val (p i.succ) - ε) := by
@@ -713,9 +729,10 @@ private theorem hopfModification_openSimplexChart_symm_apply (z : V) (i : Fin q)
   simp [div_eq_inv_mul]
 
 omit [Finite ι] hh in
-/-- A point `x` of the closed simplex of `p`, at which `g` is at least `ε` on the vertices of `p`
-and whose image under the Hopf modification `ψ` has the coordinates of the point at parameter `t`
-on the segment from the barycentre to `x`, is the inverse chart image of a point of `V`. -/
+/-- A point {lean}`x` of the closed simplex of {lean}`p`, at which {lean}`g` is at least {lean}`ε`
+on the vertices of {lean}`p` and whose image under the Hopf modification $`\psi` has the coordinates
+of the point at parameter {lean}`t` on the segment from the barycentre to {lean}`x`, is the inverse
+chart image of a point of {lean}`V`. -/
 private theorem exists_mem_openSimplexChart_symm_eq {x : Realization K}
     (hsub : x.val.support ⊆ Finset.univ.map p) (hle : ∀ j, ε ≤ (g x).val (p j))
     {t : unitInterval} (heq : ∀ i : Fin q, (hopfModification hε₀ hε g x).val (p i.succ) =
@@ -748,12 +765,12 @@ private theorem exists_mem_openSimplexChart_symm_eq {x : Realization K}
   · simpa [ht] using hxj
 
 omit [Finite ι] in
-/-- The points `(t, z)` at which the chart reading of the Hopf modification hits the segment from
-the barycentre `c` of the open standard simplex to `z` form a compact set. They correspond to the
-points `(t, x)` of `[0, 1] × |K|` with `x` in the closed simplex of `p`, `(g x) v ≥ ε` on its
-vertices and `ψ x` on the segment from the barycentre of the simplex to `x`. These form a closed
-subset of the product of `[0, 1]` and the compact closed simplex of `p`, and all of them come from
-`V`. -/
+/-- The points $`(t, z)` at which the chart reading of the Hopf modification hits the segment from
+the barycentre $`c` of the open standard simplex to $`z` form a compact set. They correspond to the
+points $`(t, x)` of $`[0, 1] \times |K|` with $`x` in the closed simplex of {lean}`p`,
+$`(g x) v \ge \varepsilon` on its vertices and $`\psi x` on the segment from the barycentre of the
+simplex to $`x`. These form a closed subset of the product of $`[0, 1]` and the compact closed
+simplex of {lean}`p`, and all of them come from {lean}`V`. -/
 private theorem isCompact_setOf_openSimplexChart_eq_lineMap :
     IsCompact {r : unitInterval × V |
       h r.2 = AffineMap.lineMap (fun _ ↦ ((q : ℝ) + 1)⁻¹) (r.2 : Fin q → ℝ) (r.1 : ℝ)} := by
@@ -805,9 +822,9 @@ private theorem isCompact_setOf_openSimplexChart_eq_lineMap :
   exact (lt_apply_openSimplexChart_symm hε₀ hε hσ hV z j).le
 
 omit [Finite ι] hh in
-/-- A point of the open standard simplex at which `g` is positive on the vertices of `p` and the
-chart reading of `g` is the barycentre lies in `V`: there `g` takes the barycentre of the simplex,
-whose coordinates exceed `ε`. -/
+/-- A point of the open standard simplex at which {lean}`g` is positive on the vertices of {lean}`p`
+and the chart reading of {lean}`g` is the barycentre lies in {lean}`V`: there {lean}`g` takes the
+barycentre of the simplex, whose coordinates exceed {lean}`ε`. -/
 private theorem mem_of_openSimplexChart_symm_apply_eq {z : Fin q → ℝ}
     (hz : z ∈ (openSimplexChart hσ).target)
     (hpos : ∀ j, 0 < (g ((openSimplexChart hσ).symm z)).val (p j))
@@ -827,10 +844,10 @@ private theorem mem_of_openSimplexChart_symm_apply_eq {z : Fin q → ℝ}
   linarith
 
 omit [Finite ι] in
-/-- The local degree at the barycentre of the chart reading `h` of the Hopf modification is that of
-the chart reading `G` of `g`: near the points over the barycentre, `h` is `G` followed by the
-homothety `y ↦ (y - ε) / (1 - (q + 1) ε)` of `ℝ^q`, which fixes the barycentre and preserves
-orientation. -/
+/-- The local degree at the barycentre of the chart reading {lean}`h` of the Hopf modification is
+that of the chart reading {lean}`G` of {lean}`g`: near the points over the barycentre, {lean}`h` is
+{lean}`G` followed by the homothety $`y \mapsto (y - \varepsilon) / (1 - (q + 1) \varepsilon)` of
+$`\mathbb{R}^q`, which fixes the barycentre and preserves orientation. -/
 private theorem localDegree_openSimplexChart_hopfModification
     (o : TauCeti.HomologicalOrientation (Fin q → ℝ) (Fin q → ℝ) q) {W : Opens (Fin q → ℝ)}
     (hW : (W : Set (Fin q → ℝ)) = (openSimplexChart hσ).target ∩
@@ -887,18 +904,20 @@ private theorem localDegree_openSimplexChart_hopfModification
     TauCeti.HomologicalOrientation.comap_comap_of_comp_eq _ _ hincl V.isOpenEmbedding' rfl]
 
 omit hV hh in
-/-- **The interior index of a simplex as a local degree.** Let `g` be a skeleton-preserving
-self-map of the realization of a complex on a finite vertex type, `ψ` its Hopf modification and
-`p` an ordered `q`-simplex of `K`, with vertex set `σ = {p 0, …, p q}`. Read `g` in the chart of
-the open simplex of `σ` (`AbstractSimplicialComplex.openSimplexChart`), as the map
-`G z = (g x (p 1), …, g x (p q))`, `x = e⁻¹ z`, on the open set `W` of points `z` of the open
-standard simplex for which `g x` has positive coordinates on `σ`. Then the fixed-point index of
-`ψ` on the open simplex of `σ` is `(-1) ^ q` times the local degree of `G` at the barycentre
-`((q + 1)⁻¹, …, (q + 1)⁻¹)`, in any orientation of `ℝ^q`:
+/-- *The interior index of a simplex as a local degree.* Let {lean}`g` be a skeleton-preserving
+self-map of the realization of a complex on a finite vertex type, $`\psi` its Hopf modification and
+{lean}`p` an ordered {lean}`q`-simplex of {lean}`K`, with vertex set
+$`\sigma = \{p(0), \ldots, p(q)\}`. Read {lean}`g` in the chart of the open simplex of $`\sigma`
+({name}`AbstractSimplicialComplex.openSimplexChart`), as the map
+$`G(z) = (g(x)(p(1)), \ldots, g(x)(p(q)))`, $`x = e^{-1} z`, on the open set {lean}`W` of points
+$`z` of the open standard simplex for which $`g(x)` has positive coordinates on $`\sigma`. Then the
+fixed-point index of $`\psi` on the open simplex of $`\sigma` is $`(-1)^q` times the local degree of
+{lean}`G` at the barycentre $`((q + 1)^{-1}, \ldots, (q + 1)^{-1})`, in any orientation of
+$`\mathbb{R}^q`:
 
-`i_σ(ψ) = (-1) ^ q · deg_c G`.
+$`i_{\sigma}(\psi) = (-1)^q \cdot \deg_c G`.
 
-In particular it does not depend on `ε`. -/
+In particular it does not depend on {lean}`ε`. -/
 theorem hopfSimplexIndex_eq_neg_one_pow_mul_localDegree
     (o : TauCeti.HomologicalOrientation (Fin q → ℝ) (Fin q → ℝ) q) {W : Opens (Fin q → ℝ)}
     (hW : (W : Set (Fin q → ℝ)) = (openSimplexChart hσ).target ∩

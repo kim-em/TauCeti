@@ -10,29 +10,33 @@ public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Coordinate
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Simplex.Realization
 public import TauCeti.Geometry.Convex.ConvexSpace.SimplexHorn
 import Mathlib.Data.Finset.Grade
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The geometric deformation of a free-pair simplex
 
-Deleting a facet `σ` of a simplex `τ` retains a horn: the union of the facets of `τ`
-other than `σ`. In barycentric coordinates this is the locus where some coordinate of
-`σ` vanishes. The simplex strongly deformation retracts onto this retained part, fixing
+Deleting a facet $`\sigma` of a simplex $`\tau` retains a horn: the union of the facets of $`\tau`
+other than $`\sigma`. In barycentric coordinates this is the locus where some coordinate of
+$`\sigma` vanishes. The simplex strongly deformation retracts onto this retained part, fixing
 it at every time. For a free pair in a complex, this is the local deformation that can
 be extended by the identity on the other simplices to realize an elementary collapse.
 
-The retained part is identified with the actual polyhedron of `deletion K σ`, rather than
-with a complex obtained by adding singletons. Thus deleting a free vertex is included.
-Only a nonempty facet and its upper face are needed for the local result; freeness is
-needed when extending it to the whole complex.
+The retained part is identified with the actual polyhedron of
+{forward_lean (ns := PreAbstractSimplicialComplex)}`deletion K σ`, rather than with a complex
+obtained by adding singletons. Thus deleting a free vertex is included. Only a nonempty facet and
+its upper face are needed for the local result; freeness is needed when extending it to the whole
+complex.
 
-Under `Finset.standardSimplexHomeomorph`, the retained part is the standard horn opposite
+Under {name}`Finset.standardSimplexHomeomorph`, the retained part is the standard horn opposite
 the vertex complementary to the deleted facet.
 
 ## References
 
-* C. P. Rourke and B. J. Sanderson, *Introduction to Piecewise-Linear Topology* (1972),
+* C. P. Rourke and B. J. Sanderson, _Introduction to Piecewise-Linear Topology_ (1972),
   Chapter 3 (elementary collapse and its geometric deformation).
-* `Convexity.StdSimplex.hornDeformationRetraction`: the barycentric horn deformation.
+* {name}`Convexity.StdSimplex.hornDeformationRetraction`: the barycentric horn deformation.
 -/
 
 public noncomputable section
@@ -44,8 +48,8 @@ namespace PreAbstractSimplicialComplex
 variable {ι : Type*} [DecidableEq ι] {K : PreAbstractSimplicialComplex ι}
   {σ τ : Finset ι}
 
-/-- In a face of a precomplex, deleting the facet opposite `a` retains exactly the
-standard horn opposite `a` under the finite-simplex homeomorphism. -/
+/-- In a face of a precomplex, deleting the facet opposite {lean}`a` retains exactly the
+standard horn opposite {lean}`a` under the finite-simplex homeomorphism. -/
 theorem mem_deletion_space_iff_mem_horn (K : PreAbstractSimplicialComplex ι)
     (hτ : τ ∈ K) (a : τ) (hσ : τ.erase a = σ) (x : StandardSimplex τ) :
     x.val ∈ (Geometry.SimplicialComplex.onFinsupp (𝕜 := ℝ) (deletion K σ)).space ↔

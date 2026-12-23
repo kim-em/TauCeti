@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicTopology.SimplexCategory.EndpointPreserving
 public import TauCeti.AlgebraicTopology.SimplexCategory.MorphismProperty
 
+set_option doc.verso true
+
 /-!
 # Generation of endpoint-preserving simplex maps
 
@@ -24,9 +26,9 @@ decomposition never introduce maps that fail to preserve the chosen endpoints.
 
 ## References
 
-* S. Schanuel, R. Street, *The free adjunction*, Cahiers de Topologie et Géométrie
+* S. Schanuel, R. Street, _The free adjunction_, Cahiers de Topologie et Géométrie
   Différentielle Catégoriques 27 (1986), 81–83.
-* E. Riehl, D. Verity, *Homotopy coherent adjunctions and the formal theory of monads*,
+* E. Riehl, D. Verity, _Homotopy coherent adjunctions and the formal theory of monads_,
   Advances in Mathematics 286 (2016), §3.3.
 -/
 

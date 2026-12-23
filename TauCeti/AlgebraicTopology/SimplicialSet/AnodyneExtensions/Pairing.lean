@@ -7,28 +7,33 @@ module
 
 public import Mathlib.AlgebraicTopology.SimplicialSet.AnodyneExtensions.Op
 public import Mathlib.AlgebraicTopology.SimplicialSet.AnodyneExtensions.PairingCore
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Face indices of pairings
 
-If a simplex `x` of a simplicial set is uniquely a codimension one face of a simplex `y`, the
-index `hxy.index hd` is the unique `i` with `δ i y = x`. Which horns a pairing of a subcomplex
-(in the sense of Moss) attaches is read off from these indices: a regular pairing only involving
-horns `Λ[n, i]` with `i ≠ n` (resp. `i ≠ 0`) exhibits a left (resp. right) anodyne extension.
-This file computes the indices of the pairings built from `PairingCore` and of opposite pairings,
-where passing to the opposite simplicial set reverses the order of the vertices and hence the
-index.
+If a simplex $`x` of a simplicial set is uniquely a codimension one face of a simplex $`y`, the
+index {name}`SSet.S.IsUniquelyCodimOneFace.index` applied to the hypotheses hxy and hd is the unique
+$`i` with $`\delta i y = x`. Which horns a pairing of a subcomplex (in the sense of Moss) attaches
+is read off from these indices: a regular pairing only involving horns $`\Lambda[n, i]` with
+$`i \ne n` (resp. $`i \ne 0`) exhibits a left (resp. right) anodyne extension. This file computes
+the indices of the pairings built from {forward_lean (ns := SSet.Subcomplex.Pairing)}`PairingCore`
+and of opposite pairings, where passing to the opposite simplicial set reverses the order of the
+vertices and hence the index.
 
 ## Main results
 
-* `SSet.S.IsUniquelyCodimOneFace.index_op`: the index of the opposite face is reversed.
-* `SSet.Subcomplex.Pairing.index_op`: the same for the opposite of a pairing.
-* `SSet.Subcomplex.PairingCore.index_pairing_equivII`: the indices of the pairing attached to
-  `h : A.PairingCore` are the indices `h.index`.
+* {forward}`SSet.S.IsUniquelyCodimOneFace.index_op`: the index of the opposite face is reversed.
+* {forward}`SSet.Subcomplex.Pairing.index_op`: the same for the opposite of a pairing.
+* {forward}`SSet.Subcomplex.PairingCore.index_pairing_equivII`: the indices of the pairing attached
+  to $`h` of type {forward_lean}`SSet.Subcomplex.PairingCore A` are the indices
+  {name}`SSet.Subcomplex.PairingCore.index` of $`h`.
 
 ## References
 
-* S. Moss, *Another approach to the Kan-Quillen model structure*, J. Homotopy Relat. Struct. 15
+* S. Moss, _Another approach to the Kan-Quillen model structure_, J. Homotopy Relat. Struct. 15
   (2020).
 -/
 
@@ -79,7 +84,8 @@ lemma Pairing.index_op (P : A.Pairing) [P.IsProper] (x : P.II) {d : ℕ} (hd : x
   rw [← (P.isUniquelyCodimOneFace x).index_op hd hd']
   exact S.IsUniquelyCodimOneFace.index_congr _ _ rfl (by rw [op_p]; rfl) _ _
 
-/-- The indices of the pairing attached to `h : A.PairingCore` are given by `h.index`. -/
+/-- The indices of the pairing attached to {lean}`h : A.PairingCore` are given by {lean}`h.index`.
+-/
 lemma PairingCore.index_pairing_equivII (h : A.PairingCore) [h.IsProper] (s : h.ι) :
     (h.pairing.isUniquelyCodimOneFace (h.equivII s)).index rfl = h.index s := by
   rw [← h.isUniquelyCodimOneFace_index s]

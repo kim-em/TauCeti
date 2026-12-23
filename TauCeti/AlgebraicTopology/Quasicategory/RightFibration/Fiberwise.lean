@@ -7,25 +7,28 @@ module
 
 public import TauCeti.AlgebraicTopology.Quasicategory.RightFibration.KanComplex
 import TauCeti.AlgebraicTopology.SimplicialSet.WeakHomotopyEquivalence.TrivialFibration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fibrewise tests for trivial right fibrations
 
-A right fibration `f : X ⟶ Y` over a further simplicial set `S` is a trivial fibration
-exactly when its restrictions to the fibres over every vertex of `S` are trivial
-fibrations. If the fibres of `Y ⟶ S` are Kan complexes, the test is equivalently
-that each restriction is an intrinsic weak homotopy equivalence. In particular,
-this applies when `Y ⟶ S` is a right fibration. The same tests hold for left
-fibrations, with no further hypothesis on the base `S`.
+A right fibration $`f : X \longrightarrow Y` over a further simplicial set $`S` is a trivial
+fibration exactly when its restrictions to the fibres over every vertex of $`S` are trivial
+fibrations. If the fibres of $`Y \longrightarrow S` are Kan complexes, the test is equivalently that
+each restriction is an intrinsic weak homotopy equivalence. In particular, this applies when
+$`Y \longrightarrow S` is a right fibration. The same tests hold for left fibrations, with no
+further hypothesis on the base $`S`.
 
 Consequently a right or left fibration is a trivial fibration as soon as its composite with a
-trivial fibration is one (`SSet.RightFibration.rlp_monomorphisms_of_comp`,
-`SSet.LeftFibration.rlp_monomorphisms_of_comp`).
+trivial fibration is one ({forward}`SSet.RightFibration.rlp_monomorphisms_of_comp`,
+{forward}`SSet.LeftFibration.rlp_monomorphisms_of_comp`).
 
 This permits testing relative slice restrictions on their Kan fibres, rather than
 on the generally non-Kan total slice. No model structure or straightening theorem
 is used. The argument uses the contractible-fibre test for right fibrations
-(Lurie, *Higher Topos Theory*, Lemma 2.1.3.4).
+(Lurie, _Higher Topos Theory_, Lemma 2.1.3.4).
 -/
 
 public section
@@ -42,9 +45,9 @@ variable {X Y S : SSet.{u}}
 
 namespace RightFibration
 
-/-- A right fibration over `S` is a trivial fibration exactly when the induced map
-on each fibre over a vertex of `S` is a trivial fibration. The further map `p` to
-`S` need not be a fibration. -/
+/-- A right fibration over {name}`S` is a trivial fibration exactly when the induced map
+on each fibre over a vertex of {name}`S` is a trivial fibration. The further map {lean}`p` to
+{name}`S` need not be a fibration. -/
 theorem rlp_monomorphisms_iff_forall_rlp_monomorphisms_fiber_map (f : X ⟶ Y) [RightFibration f]
     (p : Y ⟶ S) {q : X ⟶ S} (hq : f ≫ p = q) :
     (monomorphisms SSet.{u}).rlp f ↔
@@ -53,7 +56,7 @@ theorem rlp_monomorphisms_iff_forall_rlp_monomorphisms_fiber_map (f : X ⟶ Y) [
     f p hq
     (rlp_monomorphisms_iff_isWeaklyContractible_fiber f).2
 
-/-- For a right fibration over `S`, if the fibres of `Y ⟶ S` are Kan complexes,
+/-- For a right fibration over {name}`S`, if the fibres of $`Y \longrightarrow S` are Kan complexes,
 triviality is detected by intrinsic weak homotopy equivalences on these fibres. -/
 theorem rlp_monomorphisms_iff_forall_isWeakHomotopyEquivalence_fiber_map
     (f : X ⟶ Y) [RightFibration f] (p : Y ⟶ S) {q : X ⟶ S} (hq : f ≫ p = q)
@@ -67,8 +70,8 @@ theorem rlp_monomorphisms_iff_forall_isWeakHomotopyEquivalence_fiber_map
   have := RightFibration.fibration_of_kanComplex (fiber.map f hq s)
   exact rlp_monomorphisms_iff_isWeakHomotopyEquivalence _
 
-/-- **Cancellation of trivial fibrations**: a right fibration `f` is a trivial fibration when its
-composite `f ≫ g` with a trivial fibration `g` is one. -/
+/-- *Cancellation of trivial fibrations*: a right fibration {lean}`f` is a trivial fibration when
+its composite $`f \gg g` with a trivial fibration {lean}`g` is one. -/
 theorem rlp_monomorphisms_of_comp (f : X ⟶ Y) (g : Y ⟶ S) [RightFibration f]
     (hfg : (monomorphisms SSet.{u}).rlp (f ≫ g)) (hg : (monomorphisms SSet.{u}).rlp g) :
     (monomorphisms SSet.{u}).rlp f := by
@@ -86,8 +89,8 @@ end RightFibration
 
 namespace LeftFibration
 
-/-- A left fibration over `S` is a trivial fibration exactly when the induced map
-on each fibre over a vertex of `S` is a trivial fibration. -/
+/-- A left fibration over {name}`S` is a trivial fibration exactly when the induced map
+on each fibre over a vertex of {name}`S` is a trivial fibration. -/
 theorem rlp_monomorphisms_iff_forall_rlp_monomorphisms_fiber_map (f : X ⟶ Y) [LeftFibration f]
     (p : Y ⟶ S) {q : X ⟶ S} (hq : f ≫ p = q) :
     (monomorphisms SSet.{u}).rlp f ↔
@@ -96,7 +99,7 @@ theorem rlp_monomorphisms_iff_forall_rlp_monomorphisms_fiber_map (f : X ⟶ Y) [
     f p hq
     (rlp_monomorphisms_iff_isWeaklyContractible_fiber f).2
 
-/-- For a left fibration over `S`, if the fibres of `Y ⟶ S` are Kan complexes,
+/-- For a left fibration over {name}`S`, if the fibres of $`Y \longrightarrow S` are Kan complexes,
 triviality is detected by intrinsic weak homotopy equivalences on these fibres. -/
 theorem rlp_monomorphisms_iff_forall_isWeakHomotopyEquivalence_fiber_map
     (f : X ⟶ Y) [LeftFibration f] (p : Y ⟶ S) {q : X ⟶ S} (hq : f ≫ p = q)
@@ -110,8 +113,8 @@ theorem rlp_monomorphisms_iff_forall_isWeakHomotopyEquivalence_fiber_map
   have := LeftFibration.fibration_of_kanComplex (fiber.map f hq s)
   exact rlp_monomorphisms_iff_isWeakHomotopyEquivalence _
 
-/-- **Cancellation of trivial fibrations**: a left fibration `f` is a trivial fibration when its
-composite `f ≫ g` with a trivial fibration `g` is one. -/
+/-- *Cancellation of trivial fibrations*: a left fibration {lean}`f` is a trivial fibration when its
+composite $`f \gg g` with a trivial fibration {lean}`g` is one. -/
 theorem rlp_monomorphisms_of_comp (f : X ⟶ Y) (g : Y ⟶ S) [LeftFibration f]
     (hfg : (monomorphisms SSet.{u}).rlp (f ≫ g)) (hg : (monomorphisms SSet.{u}).rlp g) :
     (monomorphisms SSet.{u}).rlp f := by

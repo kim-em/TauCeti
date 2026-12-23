@@ -7,6 +7,8 @@ module
 
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.CWComplex.Basic
 
+set_option doc.verso true
+
 /-!
 # Simplicial isomorphisms permute CW cells
 
@@ -21,8 +23,8 @@ constructing CW structures on orbit spaces of simplicial actions.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Chapter 0 (simplicial CW structures).
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Chapter 2.
+* A. Hatcher, _Algebraic Topology_, Chapter 0 (simplicial CW structures).
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Chapter 2.
 -/
 
 public noncomputable section

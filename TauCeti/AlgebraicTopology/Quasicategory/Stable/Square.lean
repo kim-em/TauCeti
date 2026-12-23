@@ -7,25 +7,30 @@ module
 
 public import TauCeti.AlgebraicTopology.Quasicategory.Limit.ConeCocone
 public import TauCeti.AlgebraicTopology.Quasicategory.Stable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cones and cocones over two points in a stable quasicategory
 
-Fix two vertices of a quasicategory, that is, a diagram `p : ∂Δ[1] ⟶ C`. A square `τ` with
-corners `p` is a cocone under the cone over `p` given by its span (`SSet.square.toUnder`), and it
-is a colimit cocone, respectively a limit cone over its cospan, exactly when `τ` is a pushout,
-respectively a pullback square (`SSet.square.isInitialVertex_toUnder_iff`,
-`SSet.square.isTerminalVertex_toOver_toUnder_iff`).
+Fix two vertices of a quasicategory, that is, a diagram $`p : \partial\Delta[1] \longrightarrow C`.
+A square $`\tau` with corners $`p` is a cocone under the cone over $`p` given by its span
+({name}`SSet.square.toUnder`), and it is a colimit cocone, respectively a limit cone over its
+cospan, exactly when $`\tau` is a pushout, respectively a pullback square
+({name}`SSet.square.isInitialVertex_toUnder_iff`,
+{name}`SSet.square.isTerminalVertex_toOver_toUnder_iff`).
 
 In a stable quasicategory every cone and every cocone over two points arises in this way from a
-square which is both a pullback and a pushout square (`SSet.IsStable.exists_square_toSlice_eq`,
-`SSet.IsStable.exists_square_π_toUnder_eq`). Hence the homotopy categories of cones over `p` and
-of cocones under `p` are equivalent (`SSet.IsStable.sliceCosliceEquivalence`).
+square which is both a pullback and a pushout square
+({forward}`SSet.IsStable.exists_square_toSlice_eq`,
+{forward}`SSet.IsStable.exists_square_π_toUnder_eq`). Hence the homotopy categories of cones over
+$`p` and of cocones under $`p` are equivalent ({forward}`SSet.IsStable.sliceCosliceEquivalence`).
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, §4.4.2.
-* J. Lurie, *Higher Algebra*, §1.1.2.
+* J. Lurie, _Higher Topos Theory_, §4.4.2.
+* J. Lurie, _Higher Algebra_, §1.1.2.
 -/
 
 public section
@@ -97,8 +102,8 @@ noncomputable def sliceCosliceEquivalence :
       obtain ⟨τ, h, hz, _, h₂⟩ := exists_square_π_toUnder_eq z
       exact ⟨_, square.toUnder h, (square.isInitialVertex_toUnder_iff h).2 h₂, hz⟩
 
-/-- The functor underlying `SSet.IsStable.sliceCosliceEquivalence` is given by the chosen colimit
-cocones. -/
+/-- The functor underlying {name}`SSet.IsStable.sliceCosliceEquivalence` is given by the chosen
+colimit cocones. -/
 lemma sliceCosliceEquivalence_functor (p : (∂Δ[1] : SSet.{u}) ⟶ C) :
     (sliceCosliceEquivalence p).functor =
       under.colimitFunctor (colimitCocone p) (isInitialVertex_colimitCocone p) :=

@@ -7,29 +7,36 @@ module
 
 public import Mathlib.AlgebraicTopology.SimplicialComplex.Basic
 public import TauCeti.Topology.MetricSpace.Length
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Čech and Vietoris–Rips complexes
 
-For a family of points `x : ι → E` in a pseudometric space and a scale `r : ℝ`, the
-Vietoris–Rips complex `ripsComplex x r` has as faces the nonempty finite sets of indices whose
-points have pairwise distances at most `2 r`, and the (ambient) Čech complex `cechComplex x r`
-those whose points lie in a common closed ball of radius `r`, with centre anywhere in `E`
-(Dey–Wang, *Computational Topology for Data Analysis*, Defs 2.9 and 2.10; Edelsbrunner–Harer,
-*Computational Topology*, §III.2). Both grow with `r`, and both are empty for `r < 0`.
+For a family of points $`x : \iota \to E` in a pseudometric space and a scale $`r : \mathbb{R}`, the
+Vietoris–Rips complex $`\operatorname{ripsComplex}(x, r)` has as faces the nonempty finite sets of
+indices whose points have pairwise distances at most $`2 r`, and the (ambient) Čech complex
+$`\operatorname{cechComplex}(x, r)` those whose points lie in a common closed ball of radius $`r`,
+with centre anywhere in $`E` (Dey–Wang, _Computational Topology for Data Analysis_, Defs 2.9 and
+2.10; Edelsbrunner–Harer, _Computational Topology_, §III.2). Both grow with $`r`, and both are empty
+for $`r < 0`.
 
 ## Main results
 
-* `TauCeti.cechComplex_le_ripsComplex_le`: `Čech(r) ⊆ Rips(r) ⊆ Čech(2 r)` in every
-  pseudometric space.
-* `TauCeti.pair_mem_cechComplex_iff_of_dist_le`: given a midpoint of the two endpoints, the edge
-  `{a, b}` is a Čech face at scale `r` iff `d(x a, x b) ≤ 2 r`, as it is a Rips face.
-* `TauCeti.pair_mem_cechComplex_iff`: in a geodesic space, where the midpoint exists, the two
-  complexes have the same edges.
+* {forward}`TauCeti.cechComplex_le_ripsComplex_le`:
+  $`\operatorname{\check{C}ech}(r) \subseteq \operatorname{Rips}(r) \subseteq \operatorname{\check{C}ech}(2 r)`
+  in every pseudometric space.
+* {forward}`TauCeti.pair_mem_cechComplex_iff_of_dist_le`: given a midpoint of the two endpoints, the
+  edge $`\{a, b\}` is a Čech face at scale $`r` iff $`d(x a, x b) \le 2 r`, as it is a Rips face.
+* {forward}`TauCeti.pair_mem_cechComplex_iff`: in a geodesic space, where the midpoint exists, the
+  two complexes have the same edges.
 
-The Vietoris–Rips lemma `Rips(r) ⊆ Čech(√2 r)` in a real inner product space,
-`TauCeti.ripsComplex_le_cechComplex_sqrt_two`, is in the module
-`TauCeti.AlgebraicTopology.SimplicialComplex.CechRips.Jung`.
+The Vietoris–Rips lemma
+$`\operatorname{Rips}(r) \subseteq \operatorname{\check{C}ech}(\sqrt{2}\, r)` in a real inner
+product space,
+{name (scope := "TauCeti.AlgebraicTopology.SimplicialComplex.CechRips.Jung")}`TauCeti.ripsComplex_le_cechComplex_sqrt_two`,
+is in the module {module -checked}`TauCeti.AlgebraicTopology.SimplicialComplex.CechRips.Jung`.
 -/
 
 public section
@@ -42,13 +49,13 @@ section PseudoMetric
 
 variable [PseudoMetricSpace E]
 
-/-- The Vietoris–Rips complex of a family of points: faces of diameter at most `2 r`. -/
+/-- The Vietoris–Rips complex of a family of points: faces of diameter at most $`2 r`. -/
 def ripsComplex (x : ι → E) (r : ℝ) : PreAbstractSimplicialComplex ι where
   faces := {σ | σ.Nonempty ∧ ∀ a ∈ σ, ∀ b ∈ σ, dist (x a) (x b) ≤ 2 * r}
   isRelLowerSet_faces := fun _ hσ =>
     ⟨hσ.1, fun _ hτσ hτ => ⟨hτ, fun a ha b hb => hσ.2 a (hτσ ha) b (hτσ hb)⟩⟩
 
-/-- The (ambient) Čech complex: faces whose closed balls of radius `r` meet. -/
+/-- The (ambient) Čech complex: faces whose closed balls of radius {lean}`r` meet. -/
 def cechComplex (x : ι → E) (r : ℝ) : PreAbstractSimplicialComplex ι where
   faces := {σ | σ.Nonempty ∧ ∃ z, ∀ a ∈ σ, dist (x a) z ≤ r}
   isRelLowerSet_faces := fun _ hσ =>
@@ -57,26 +64,26 @@ def cechComplex (x : ι → E) (r : ℝ) : PreAbstractSimplicialComplex ι where
 variable {x : ι → E} {r : ℝ} {σ : Finset ι}
 
 /-- The faces of the Vietoris–Rips complex: the nonempty finite sets of indices whose points have
-pairwise distances at most `2 r`. -/
+pairwise distances at most $`2 r`. -/
 theorem ripsComplex_faces (x : ι → E) (r : ℝ) :
     (ripsComplex x r).faces = {σ | σ.Nonempty ∧ ∀ a ∈ σ, ∀ b ∈ σ, dist (x a) (x b) ≤ 2 * r} :=
   Set.ext fun _ => Iff.rfl
 
 /-- The faces of the Čech complex: the nonempty finite sets of indices whose points lie in a
-common closed ball of radius `r`. -/
+common closed ball of radius {lean}`r`. -/
 theorem cechComplex_faces (x : ι → E) (r : ℝ) :
     (cechComplex x r).faces = {σ | σ.Nonempty ∧ ∃ z, ∀ a ∈ σ, dist (x a) z ≤ r} :=
   Set.ext fun _ => Iff.rfl
 
 /-- A face of the Vietoris–Rips complex is a nonempty finite set of indices whose points have
-pairwise distances at most `2 r`. -/
+pairwise distances at most $`2 r`. -/
 @[simp]
 theorem mem_ripsComplex :
     σ ∈ ripsComplex x r ↔ σ.Nonempty ∧ ∀ a ∈ σ, ∀ b ∈ σ, dist (x a) (x b) ≤ 2 * r :=
   Iff.rfl
 
 /-- A face of the Čech complex is a nonempty finite set of indices whose points lie in a common
-closed ball of radius `r`. -/
+closed ball of radius {lean}`r`. -/
 @[simp]
 theorem mem_cechComplex : σ ∈ cechComplex x r ↔ σ.Nonempty ∧ ∃ z, ∀ a ∈ σ, dist (x a) z ≤ r :=
   Iff.rfl
@@ -110,16 +117,17 @@ theorem ripsComplex_eq_bot (hr : r < 0) : ripsComplex x r = ⊥ :=
 theorem cechComplex_eq_bot (hr : r < 0) : cechComplex x r = ⊥ :=
   eq_bot_iff.2 fun _ ⟨⟨a, ha⟩, z, hz⟩ => by linarith [hz a ha, dist_nonneg (x := x a) (y := z)]
 
-/-- **Čech and Rips complexes interleave** in every metric space:
-`Čech(r) ⊆ Rips(r) ⊆ Čech(2 r)`. -/
+/-- *Čech and Rips complexes interleave* in every metric space:
+$`\operatorname{\check{C}ech}(r) \subseteq \operatorname{Rips}(r) \subseteq \operatorname{\check{C}ech}(2 r)`.
+-/
 theorem cechComplex_le_ripsComplex_le (x : ι → E) (r : ℝ) :
     cechComplex x r ≤ ripsComplex x r ∧ ripsComplex x r ≤ cechComplex x (2 * r) := by
   refine ⟨fun σ ⟨hσ, z, hz⟩ => ⟨hσ, fun a ha b hb => ?_⟩, fun σ ⟨⟨b, hb⟩, h⟩ =>
     ⟨⟨b, hb⟩, x b, fun a ha => h a ha b hb⟩⟩
   linarith [dist_triangle_right (x a) (x b) z, hz a ha, hz b hb]
 
-/-- An edge is a face of the Vietoris–Rips complex at scale `r` iff its length is at most
-`2 r`. -/
+/-- An edge is a face of the Vietoris–Rips complex at scale {lean}`r` iff its length is at most
+$`2 r`. -/
 @[simp high]
 theorem pair_mem_ripsComplex_iff [DecidableEq ι] {a b : ι} :
     {a, b} ∈ ripsComplex x r ↔ dist (x a) (x b) ≤ 2 * r := by
@@ -129,9 +137,9 @@ theorem pair_mem_ripsComplex_iff [DecidableEq ι] {a b : ι} :
     dist_comm (x b) (x a)]
   exact ⟨⟨hr, h⟩, h, hr⟩
 
-/-- If some point `z` lies within half the length of the edge from both of its endpoints (a
-midpoint, as in a geodesic space), the edge is a face of the Čech complex at scale `r` iff its
-length is at most `2 r`, as for the Vietoris–Rips complex. -/
+/-- If some point {lean}`z` lies within half the length of the edge from both of its endpoints (a
+midpoint, as in a geodesic space), the edge is a face of the Čech complex at scale {lean}`r` iff its
+length is at most $`2 r`, as for the Vietoris–Rips complex. -/
 theorem pair_mem_cechComplex_iff_of_dist_le [DecidableEq ι] {a b : ι} {z : E}
     (hza : dist (x a) z ≤ dist (x a) (x b) / 2) (hzb : dist (x b) z ≤ dist (x a) (x b) / 2) :
     {a, b} ∈ cechComplex x r ↔ dist (x a) (x b) ≤ 2 * r := by
@@ -140,8 +148,8 @@ theorem pair_mem_cechComplex_iff_of_dist_le [DecidableEq ι] {a b : ι} {z : E}
   simp only [Finset.mem_insert, Finset.mem_singleton, forall_eq_or_imp, forall_eq]
   constructor <;> linarith
 
-/-- In a geodesic space, an edge is a face of the Čech complex at scale `r` iff its length is at
-most `2 r`, as for the Vietoris–Rips complex: the midpoint of a geodesic segment joining the two
+/-- In a geodesic space, an edge is a face of the Čech complex at scale {lean}`r` iff its length is
+at most $`2 r`, as for the Vietoris–Rips complex: the midpoint of a geodesic segment joining the two
 endpoints is a common centre. -/
 @[simp high]
 theorem pair_mem_cechComplex_iff [IsGeodesicSpace E] [DecidableEq ι] {a b : ι} :

@@ -12,26 +12,28 @@ public import Mathlib.Topology.OpenPartialHomeomorph.Constructions
 public import Mathlib.Geometry.Manifold.Instances.Real
 import TauCeti.Topology.OpenPartialHomeomorph.Constructions
 
+set_option doc.verso true
+
 /-!
 # Boundary vertex charts from combinatorial ball links
 
-A vertex whose link is a combinatorial `n`-ball has an open star homeomorphic to
-the open unit ball in the standard Euclidean half-space of dimension `n + 1`.
+A vertex whose link is a combinatorial $`n`-ball has an open star homeomorphic to
+the open unit ball in the standard Euclidean half-space of dimension $`n + 1`.
 The vertex maps to zero, and the radius is one minus its barycentric coordinate.
 Extending the homeomorphism along the open inclusion of the star gives a chart
 on the ambient weak realization, with exactly that star as source.
 
 The link ball is identified with a closed hemisphere using
-`TauCeti.hemisphereHomeomorph` and Mathlib's
-`OrthonormalBasis.fromOrthogonalSpanSingleton` for the equatorial hyperplane.
-The existing `AbstractSimplicialComplex.openStarHomeomorphHalfBall` extends this
+{name}`TauCeti.hemisphereHomeomorph` and Mathlib's
+{name}`OrthonormalBasis.fromOrthogonalSpanSingleton` for the equatorial hyperplane.
+The existing {name}`AbstractSimplicialComplex.openStarHomeomorphHalfBall` extends this
 identification radially across the vertex. Only the link is required to be finite;
 the ambient complex and vertex type may be infinite. These are topological charts;
 no piecewise-linear compatibility is asserted.
 
 ## References
 
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*,
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_,
   Springer (1972), Chapters 2–3 (conical local models and combinatorial manifolds).
 -/
 

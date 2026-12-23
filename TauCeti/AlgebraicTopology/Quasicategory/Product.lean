@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.AlgebraicTopology.Quasicategory.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of quasicategories
@@ -16,8 +19,8 @@ which compares a fiber with a finite power of the underlying quasicategory.
 
 ## Main results
 
-* `SSet.quasicategory_piObj`: the product `∏ᶜ X` of a family of quasicategories is a
-  quasicategory.
+* {forward}`SSet.quasicategory_piObj`: the product {forward_lean (ns := SSet)}`∏ᶜ (X : J → SSet)` of
+  a family of quasicategories is a quasicategory.
 -/
 
 public section

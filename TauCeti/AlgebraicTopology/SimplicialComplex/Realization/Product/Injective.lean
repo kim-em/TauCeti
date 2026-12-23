@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Product.Ba
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Finite
 public import TauCeti.Data.Finsupp.OrderedCoupling.Uniqueness
 
+set_option doc.verso true
+
 /-!
 # Coordinate projections of a realized ordered product
 
@@ -23,7 +25,7 @@ chain-supported coupling with prescribed marginals and is not asserted here.
 
 ## References
 
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Chapter 2
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Chapter 2
   (the staircase triangulation of products).
 -/
 

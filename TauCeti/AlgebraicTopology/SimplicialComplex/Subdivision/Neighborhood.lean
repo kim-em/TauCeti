@@ -9,54 +9,60 @@ public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Star.Retra
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Subdivision.Homeomorph
 
 import TauCeti.Order.Chain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Open simplicial neighbourhoods of subcomplexes
 
-Let `P` be a subcomplex of an abstract simplicial complex `K`, or more generally any precomplex
-of finite sets of vertices. Its polyhedron in the weak realization of `K` is the closed set of
-points whose barycentric support is a face of `P`. A subcomplex need not be full, so the open
-star retraction of `AbstractSimplicialComplex.openStarRetraction` does not apply to it directly.
+Let $`P` be a subcomplex of an abstract simplicial complex $`K`, or more generally any precomplex of
+finite sets of vertices. Its polyhedron in the weak realization of $`K` is the closed set of points
+whose barycentric support is a face of $`P`. A subcomplex need not be full, so the open star
+retraction of {name}`AbstractSimplicialComplex.openStarRetraction` does not apply to it directly.
 
-After one barycentric subdivision it does. The vertices of the subdivision are the faces of `K`.
-Under the canonical homeomorphism `barycentricSubdivisionRealizationHomeomorph`, the polyhedron
-of `P` is exactly the polyhedron of the full subcomplex of the subdivision spanned by the faces
-of `P`: the support of the image of a subdivision point is the greatest face in its support
-chain, and `P` is closed under passing to nonempty subsets.
+After one barycentric subdivision it does. The vertices of the subdivision are the faces of $`K`.
+Under the canonical homeomorphism
+{forward_lean (ns := AbstractSimplicialComplex)}`barycentricSubdivisionRealizationHomeomorph`, the
+polyhedron of $`P` is exactly the polyhedron of the full subcomplex of the subdivision spanned by
+the faces of $`P`: the support of the image of a subdivision point is the greatest face in its
+support chain, and $`P` is closed under passing to nonempty subsets.
 
 The open star of these face-vertices therefore transports to an open neighbourhood of the
-polyhedron of `P` in the realization of `K`, together with a strong deformation retraction onto
-that polyhedron. In the barycentric coordinates of `K` the neighbourhood has an intrinsic
+polyhedron of $`P` in the realization of $`K`, together with a strong deformation retraction onto
+that polyhedron. In the barycentric coordinates of $`K` the neighbourhood has an intrinsic
 description: a point lies in it exactly when the set of vertices at which its coordinate is
-largest is a face of `P`. Indeed, that set is the least face in the support chain of the
+largest is a face of $`P`. Indeed, that set is the least face in the support chain of the
 corresponding subdivision point.
 
 No finiteness or local finiteness is assumed.
 
 ## Main definitions
 
-* `AbstractSimplicialComplex.openSimplicialNeighborhood`: the points whose maximal barycentric
-  coordinates occur exactly on a face of `P`.
-* `AbstractSimplicialComplex.openSimplicialNeighborhoodRetraction`: the retraction of this
-  neighbourhood onto the polyhedron of `P`.
-* `AbstractSimplicialComplex.openSimplicialNeighborhoodDeformation`: a homotopy from the identity
-  of the neighbourhood to this retraction, fixing the polyhedron of `P`.
+* {forward}`AbstractSimplicialComplex.openSimplicialNeighborhood`: the points whose maximal
+  barycentric coordinates occur exactly on a face of $`P`.
+* {forward}`AbstractSimplicialComplex.openSimplicialNeighborhoodRetraction`: the retraction of this
+  neighbourhood onto the polyhedron of $`P`.
+* {forward}`AbstractSimplicialComplex.openSimplicialNeighborhoodDeformation`: a homotopy from the
+  identity of the neighbourhood to this retraction, fixing the polyhedron of $`P`.
 
 ## Main results
 
-* `preimage_barycentricSubdivisionRealizationHomeomorph_setOf_support_mem`: the polyhedron of
-  `P` is the polyhedron of the full subcomplex of the subdivision spanned by the faces of `P`.
-* `image_barycentricSubdivisionRealizationHomeomorph_setOf_support_mem`: equivalently, the
-  polyhedron of `P` is the image of the polyhedron of `subdivisionSubcomplex K P`.
-* `preimage_barycentricSubdivisionRealizationHomeomorph_openSimplicialNeighborhood`: the
-  neighbourhood is the image of the open star of those face-vertices.
-* `AbstractSimplicialComplex.isOpen_openSimplicialNeighborhood` and
-  `AbstractSimplicialComplex.setOf_support_mem_subset_openSimplicialNeighborhood`: it is an open
-  neighbourhood of the polyhedron of `P`.
+* {forward (full := AbstractSimplicialComplex.preimage_barycentricSubdivisionRealizationHomeomorph_setOf_support_mem)}`preimage_barycentricSubdivisionRealizationHomeomorph_setOf_support_mem`:
+  the polyhedron of $`P` is the polyhedron of the full subcomplex of the subdivision spanned by the
+  faces of $`P`.
+* {forward (full := AbstractSimplicialComplex.image_barycentricSubdivisionRealizationHomeomorph_setOf_support_mem)}`image_barycentricSubdivisionRealizationHomeomorph_setOf_support_mem`:
+  equivalently, the polyhedron of $`P` is the image of the polyhedron of
+  {forward_lean (ns := AbstractSimplicialComplex)}`subdivisionSubcomplex K P`.
+* {forward (full := AbstractSimplicialComplex.preimage_barycentricSubdivisionRealizationHomeomorph_openSimplicialNeighborhood)}`preimage_barycentricSubdivisionRealizationHomeomorph_openSimplicialNeighborhood`:
+  the neighbourhood is the image of the open star of those face-vertices.
+* {forward}`AbstractSimplicialComplex.isOpen_openSimplicialNeighborhood` and
+  {forward}`AbstractSimplicialComplex.setOf_support_mem_subset_openSimplicialNeighborhood`: it is an
+  open neighbourhood of the polyhedron of $`P`.
 
 ## References
 
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Springer (1972),
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Springer (1972),
   Chapter 3 (derived neighbourhoods; every subcomplex is full in a derived subdivision).
 -/
 
@@ -92,8 +98,8 @@ private theorem exists_least_mem_support
   obtain ⟨σ, hσ, hmin⟩ := hx.2.exists_isLeast x.val.support.finite_toSet hx.1
   exact ⟨σ, hσ, fun τ hτ => hmin hτ⟩
 
-/-- A point of the barycentric subdivision maps into the polyhedron of `P` exactly when every
-face-vertex in its support is a face of `P`. -/
+/-- A point of the barycentric subdivision maps into the polyhedron of {lean}`P` exactly when every
+face-vertex in its support is a face of {lean}`P`. -/
 theorem support_barycentricSubdivisionRealizationMap_mem_iff
     (x : Realization (TauCeti.PreAbstractSimplicialComplex.barycentricSubdivision
       K.toPreAbstractSimplicialComplex)) :
@@ -106,9 +112,9 @@ theorem support_barycentricSubdivisionRealizationMap_mem_iff
   exact P.isRelLowerSet_faces.mem_of_le hP (hmax τ hτ) (K.isRelLowerSet_faces.prop_of_mem
       τ.property)
 
-/-- **Every subcomplex is full after one barycentric subdivision.** The canonical subdivision
-homeomorphism identifies the polyhedron of `P` with the polyhedron of the full subcomplex of the
-subdivision spanned by the faces of `P`. -/
+/-- *Every subcomplex is full after one barycentric subdivision.* The canonical subdivision
+homeomorphism identifies the polyhedron of {lean}`P` with the polyhedron of the full subcomplex of
+the subdivision spanned by the faces of {lean}`P`. -/
 theorem preimage_barycentricSubdivisionRealizationHomeomorph_setOf_support_mem :
     barycentricSubdivisionRealizationHomeomorph K ⁻¹' {y : Realization K | y.val.support ∈ P} =
       {x | (x.val.support : Set (Face K)) ⊆ {σ | σ.val ∈ P}} := by
@@ -117,7 +123,7 @@ theorem preimage_barycentricSubdivisionRealizationHomeomorph_setOf_support_mem :
   exact support_barycentricSubdivisionRealizationMap_mem_iff K P x
 
 /-- The polyhedron of the subdivided subcomplex consists of the points of the subdivision whose
-support consists of faces of `P`. -/
+support consists of faces of {lean}`P`. -/
 theorem setOf_support_mem_subdivisionSubcomplex :
     {x : Realization (TauCeti.PreAbstractSimplicialComplex.barycentricSubdivision
         K.toPreAbstractSimplicialComplex) | x.val.support ∈ K.subdivisionSubcomplex P} =
@@ -127,7 +133,7 @@ theorem setOf_support_mem_subdivisionSubcomplex :
   exact ⟨fun h σ hσ => h.2 σ hσ, fun h => ⟨support_mem _ x, fun σ hσ => h hσ⟩⟩
 
 /-- The subdivision homeomorphism carries the polyhedron of the subdivided subcomplex onto the
-polyhedron of `P`. -/
+polyhedron of {lean}`P`. -/
 theorem image_barycentricSubdivisionRealizationHomeomorph_setOf_support_mem :
     barycentricSubdivisionRealizationHomeomorph K ''
         {x | x.val.support ∈ K.subdivisionSubcomplex P} =
@@ -136,14 +142,14 @@ theorem image_barycentricSubdivisionRealizationHomeomorph_setOf_support_mem :
     ← preimage_barycentricSubdivisionRealizationHomeomorph_setOf_support_mem,
     Homeomorph.image_preimage]
 
-/-- The open simplicial neighbourhood of `P` in the realization of `K`: the points whose set of
-vertices of largest barycentric coordinate is a face of `P`. It is the image of the open star, in
-the barycentric subdivision, of the face-vertices that are faces of `P`. -/
+/-- The open simplicial neighbourhood of {lean}`P` in the realization of {lean}`K`: the points whose
+set of vertices of largest barycentric coordinate is a face of {lean}`P`. It is the image of the
+open star, in the barycentric subdivision, of the face-vertices that are faces of {lean}`P`. -/
 def openSimplicialNeighborhood : Set (Realization K) :=
   {y | ∃ σ ∈ P, ∀ v, v ∈ σ ↔ ∀ w, y.val w ≤ y.val v}
 
 /-- Membership in the open simplicial neighbourhood: the vertices of largest coordinate form a
-face of `P`. -/
+face of {lean}`P`. -/
 @[simp]
 theorem mem_openSimplicialNeighborhood_iff {y : Realization K} :
     y ∈ K.openSimplicialNeighborhood P ↔ ∃ σ ∈ P, ∀ v, v ∈ σ ↔ ∀ w, y.val w ≤ y.val v :=
@@ -186,8 +192,8 @@ private theorem mem_least_iff_forall_le
   obtain ⟨u, hu⟩ := K.isRelLowerSet_faces.prop_of_mem σ.property
   exact (hlt hvσ).not_ge ((heq hu).symm ▸ hv u)
 
-/-- A point of the barycentric subdivision maps into the open simplicial neighbourhood of `P`
-exactly when it lies in the open star of the face-vertices that are faces of `P`. -/
+/-- A point of the barycentric subdivision maps into the open simplicial neighbourhood of {lean}`P`
+exactly when it lies in the open star of the face-vertices that are faces of {lean}`P`. -/
 theorem barycentricSubdivisionRealizationMap_mem_openSimplicialNeighborhood_iff
     (x : Realization (TauCeti.PreAbstractSimplicialComplex.barycentricSubdivision
       K.toPreAbstractSimplicialComplex)) :
@@ -208,8 +214,8 @@ theorem barycentricSubdivisionRealizationMap_mem_openSimplicialNeighborhood_iff
       (K.isRelLowerSet_faces.prop_of_mem σ.property)
 
 /-- The canonical subdivision homeomorphism identifies the open star, in the barycentric
-subdivision, of the face-vertices that are faces of `P` with the open simplicial neighbourhood
-of `P`. -/
+subdivision, of the face-vertices that are faces of {lean}`P` with the open simplicial neighbourhood
+of {lean}`P`. -/
 theorem preimage_barycentricSubdivisionRealizationHomeomorph_openSimplicialNeighborhood :
     barycentricSubdivisionRealizationHomeomorph K ⁻¹' K.openSimplicialNeighborhood P =
       (TauCeti.PreAbstractSimplicialComplex.barycentricSubdivision
@@ -218,13 +224,13 @@ theorem preimage_barycentricSubdivisionRealizationHomeomorph_openSimplicialNeigh
   rw [mem_preimage, barycentricSubdivisionRealizationHomeomorph_apply]
   exact barycentricSubdivisionRealizationMap_mem_openSimplicialNeighborhood_iff K P x
 
-/-- The open simplicial neighbourhood of `P` is open in the weak topology. -/
+/-- The open simplicial neighbourhood of {lean}`P` is open in the weak topology. -/
 theorem isOpen_openSimplicialNeighborhood : IsOpen (K.openSimplicialNeighborhood P) := by
   rw [← (barycentricSubdivisionRealizationHomeomorph K).isOpen_preimage,
     preimage_barycentricSubdivisionRealizationHomeomorph_openSimplicialNeighborhood]
   exact isOpen_openStarRealizationSet _ _
 
-/-- The polyhedron of `P` lies in its open simplicial neighbourhood. -/
+/-- The polyhedron of {lean}`P` lies in its open simplicial neighbourhood. -/
 theorem setOf_support_mem_subset_openSimplicialNeighborhood :
     {y : Realization K | y.val.support ∈ P} ⊆ K.openSimplicialNeighborhood P := by
   rw [← (barycentricSubdivisionRealizationHomeomorph K).image_preimage
@@ -233,8 +239,8 @@ theorem setOf_support_mem_subset_openSimplicialNeighborhood :
     preimage_barycentricSubdivisionRealizationHomeomorph_openSimplicialNeighborhood]
   exact setOf_support_subset_subset_openStarRealizationSet _ _
 
-/-- The subdivision homeomorphism, restricted to the open star of the face-vertices of `P` and
-the open simplicial neighbourhood of `P`. -/
+/-- The subdivision homeomorphism, restricted to the open star of the face-vertices of {lean}`P` and
+the open simplicial neighbourhood of {lean}`P`. -/
 private abbrev openStarHomeomorph :
     (TauCeti.PreAbstractSimplicialComplex.barycentricSubdivision
         K.toPreAbstractSimplicialComplex).openStarRealizationSet {σ : Face K | σ.val ∈ P} ≃ₜ
@@ -243,7 +249,7 @@ private abbrev openStarHomeomorph :
     (preimage_barycentricSubdivisionRealizationHomeomorph_openSimplicialNeighborhood K P).symm
 
 /-- The subdivision homeomorphism, restricted to the polyhedron of the full subcomplex spanned by
-the face-vertices of `P` and the polyhedron of `P`. -/
+the face-vertices of {lean}`P` and the polyhedron of {lean}`P`. -/
 private abbrev fullHomeomorph :
     {x : Realization (TauCeti.PreAbstractSimplicialComplex.barycentricSubdivision
         K.toPreAbstractSimplicialComplex) | (x.val.support : Set (Face K)) ⊆ {σ | σ.val ∈ P}} ≃ₜ
@@ -261,9 +267,9 @@ private theorem openStarHomeomorph_symm_mk
       x :=
   (openStarHomeomorph K P).symm_apply_eq.2 (Subtype.ext (by simp))
 
-/-- The retraction of the open simplicial neighbourhood of `P` onto the polyhedron of `P`. It is
-the open star retraction of the barycentric subdivision onto the full subcomplex spanned by the
-faces of `P`, transported along the subdivision homeomorphism. -/
+/-- The retraction of the open simplicial neighbourhood of {lean}`P` onto the polyhedron of
+{lean}`P`. It is the open star retraction of the barycentric subdivision onto the full subcomplex
+spanned by the faces of {lean}`P`, transported along the subdivision homeomorphism. -/
 def openSimplicialNeighborhoodRetraction :
     C(K.openSimplicialNeighborhood P, {y : Realization K | y.val.support ∈ P}) :=
   (fullHomeomorph K P).toContinuousMap.comp
@@ -272,7 +278,7 @@ def openSimplicialNeighborhoodRetraction :
         (openStarHomeomorph K P).symm.toContinuousMap)
 
 /-- The retraction commutes with the subdivision homeomorphism: on the image of a point of the
-open star of the face-vertices of `P`, it is the image of the open star retraction. -/
+open star of the face-vertices of {lean}`P`, it is the image of the open star retraction. -/
 theorem openSimplicialNeighborhoodRetraction_barycentricSubdivisionRealizationMap
     (x : (TauCeti.PreAbstractSimplicialComplex.barycentricSubdivision
       K.toPreAbstractSimplicialComplex).openStarRealizationSet {σ : Face K | σ.val ∈ P}) :
@@ -288,7 +294,7 @@ theorem openSimplicialNeighborhoodRetraction_barycentricSubdivisionRealizationMa
     Homeomorph.coe_toContinuousMap, openStarHomeomorph_symm_mk, Homeomorph.subtype_apply_coe,
     barycentricSubdivisionRealizationHomeomorph_apply]
 
-/-- The retraction fixes the polyhedron of `P`. -/
+/-- The retraction fixes the polyhedron of {lean}`P`. -/
 @[simp]
 theorem openSimplicialNeighborhoodRetraction_inclusion
     (y : {y : Realization K | y.val.support ∈ P}) :
@@ -302,9 +308,9 @@ theorem openSimplicialNeighborhoodRetraction_inclusion
   simp only [openSimplicialNeighborhoodRetraction, ContinuousMap.comp_apply,
     Homeomorph.coe_toContinuousMap, hx, openStarRetraction_inclusion, Homeomorph.apply_symm_apply]
 
-/-- **The open simplicial neighbourhood of a subcomplex deformation retracts onto it.** At time
-`t` a point is moved to the subdivision homeomorphism image of the open star deformation, at time
-`t`, of the corresponding subdivision point. The homotopy fixes the polyhedron of `P` at all
+/-- *The open simplicial neighbourhood of a subcomplex deformation retracts onto it.* At time
+$`t` a point is moved to the subdivision homeomorphism image of the open star deformation, at time
+$`t`, of the corresponding subdivision point. The homotopy fixes the polyhedron of {lean}`P` at all
 times. -/
 def openSimplicialNeighborhoodDeformation :
     (ContinuousMap.id (K.openSimplicialNeighborhood P)).HomotopyRel
@@ -328,7 +334,7 @@ def openSimplicialNeighborhoodDeformation :
       simpa using hy
 
 /-- The deformation commutes with the subdivision homeomorphism: on the image of a point of the
-open star of the face-vertices of `P`, it is the image of the open star deformation. -/
+open star of the face-vertices of {lean}`P`, it is the image of the open star deformation. -/
 theorem openSimplicialNeighborhoodDeformation_barycentricSubdivisionRealizationMap
     (t : unitInterval)
     (x : (TauCeti.PreAbstractSimplicialComplex.barycentricSubdivision

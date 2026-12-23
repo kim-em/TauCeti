@@ -9,28 +9,32 @@ public import TauCeti.AlgebraicTopology.SimplicialSet.AnodyneExtensions.Cylinder
 import TauCeti.AlgebraicTopology.SimplicialSet.StdSimplex
 import TauCeti.CategoryTheory.Comma.Over.LiftingProperty
 import TauCeti.CategoryTheory.Comma.Presheaf.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of right anodyne maps along left fibrations
 
 The pullback of a right anodyne map along a left fibration is right anodyne
-(`SSet.rightAnodyneExtensions.of_isPullback`), and dually the pullback of a left anodyne map along
-a right fibration is left anodyne (`SSet.leftAnodyneExtensions.of_isPullback`). In the terminology
-of Joyal and Lurie, left fibrations are smooth and right fibrations are proper.
+({forward}`SSet.rightAnodyneExtensions.of_isPullback`), and dually the pullback of a left anodyne
+map along a right fibration is left anodyne ({forward}`SSet.leftAnodyneExtensions.of_isPullback`).
+In the terminology of Joyal and Lurie, left fibrations are smooth and right fibrations are proper.
 
-A monomorphism `i : A ⟶ B` is right anodyne as soon as there is a homotopy from the identity of
-`B` to a map into `A` which preserves `A` throughout
-(`SSet.rightAnodyneExtensions.of_homotopy`, in
-`TauCeti.AlgebraicTopology.SimplicialSet.AnodyneExtensions.Cylinder`). For `0 < i`, the map
-`Δ[n] ⊗ Δ[1] ⟶ Δ[n]` sending `(x, 0)` to `x` and `(x, 1)` to `max x i` is such a homotopy for the
-horn `Λ[n, i]`. Such homotopies lift along left fibrations, which proves the claim for horn
-inclusions. The general case follows since base change of simplicial sets is a left adjoint
-(`CategoryTheory.Over.isLeftAdjoint_pullback_comp_forget`).
+A monomorphism $`i : A \longrightarrow B` is right anodyne as soon as there is a homotopy from the
+identity of $`B` to a map into $`A` which preserves $`A` throughout
+({name}`SSet.rightAnodyneExtensions.of_homotopy`, in
+{module}`TauCeti.AlgebraicTopology.SimplicialSet.AnodyneExtensions.Cylinder`). For $`0 < i`, the map
+$`\Delta[n] \otimes \Delta[1] \longrightarrow \Delta[n]` sending $`(x, 0)` to $`x` and $`(x, 1)` to
+$`\max(x, i)` is such a homotopy for the horn $`\Lambda[n, i]`. Such homotopies lift along left
+fibrations, which proves the claim for horn inclusions. The general case follows since base change
+of simplicial sets is a left adjoint
+({name}`CategoryTheory.Over.isLeftAdjoint_pullback_comp_forget`).
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, Definition 4.1.2.9 and Proposition 4.1.2.15.
-* D.-C. Cisinski, *Higher Categories and Homotopical Algebra*, Proposition 4.4.11.
+* J. Lurie, _Higher Topos Theory_, Definition 4.1.2.9 and Proposition 4.1.2.15.
+* D.-C. Cisinski, _Higher Categories and Homotopical Algebra_, Proposition 4.4.11.
 -/
 
 public section
@@ -44,7 +48,7 @@ namespace SSet
 variable {A B X Y : SSet.{u}}
 
 /-- The pullback along a left fibration of a monomorphism which admits a homotopy as in
-`SSet.rightAnodyneExtensions.of_homotopy` is right anodyne. -/
+{name}`SSet.rightAnodyneExtensions.of_homotopy` is right anodyne. -/
 private lemma rightAnodyneExtensions_of_isPullback_of_homotopy {i : A ⟶ B} [Mono i]
     {i' : X ⟶ Y} {t : X ⟶ A} {y : Y ⟶ B} [LeftFibration y] (sq : IsPullback t i' i y)
     (H : B ⊗ Δ[1] ⟶ B) (h₀ : ι₀ ≫ H = 𝟙 B) (r : B ⟶ A) (hr : ι₁ ≫ H = r ≫ i)
@@ -60,7 +64,8 @@ private lemma rightAnodyneExtensions_of_isPullback_of_homotopy {i : A ⟶ B} [Mo
   · rw [Category.assoc, Category.assoc, hc.fac_right, ← hk, ← comp_whiskerRight_assoc,
       ← comp_whiskerRight_assoc, sq.w]
 
-/-- The map `Δ[n] ⊗ Δ[1] ⟶ Δ[n]` sending `(x, 0)` to `x` and `(x, 1)` to `max x i`. -/
+/-- The map $`\Delta[n] \otimes \Delta[1] \longrightarrow \Delta[n]` sending $`(x, 0)` to $`x` and
+$`(x, 1)` to $`\max(x, i)`. -/
 private noncomputable def maxHomotopy (n : ℕ) (i : Fin (n + 1)) :
     (Δ[n] : SSet.{u}) ⊗ Δ[1] ⟶ Δ[n] where
   app m := ↾fun p ↦ stdSimplex.objMk
@@ -79,14 +84,14 @@ private noncomputable def maxHomotopy (n : ℕ) (i : Fin (n + 1)) :
     ext p
     rfl
 
-/-- The pointwise formula for `maxHomotopy`. -/
+/-- The pointwise formula for {name}`maxHomotopy`. -/
 private lemma maxHomotopy_app_apply {n m : ℕ} (i : Fin (n + 1))
     (p : ((Δ[n] : SSet.{u}) ⊗ Δ[1]) _⦋m⦌) (k : Fin (m + 1)) :
     (maxHomotopy n i).app _ p k = if p.2 k = 0 then p.1 k else max (p.1 k) i :=
   rfl
 
-/-- The pullback of the horn inclusion `Λ[n, i] ⟶ Δ[n]` with `0 < i` along a left fibration is
-right anodyne. -/
+/-- The pullback of the horn inclusion $`\Lambda[n, i] \longrightarrow \Delta[n]` with $`0 < i`
+along a left fibration is right anodyne. -/
 private lemma rightAnodyneExtensions_of_isPullback_horn {n : ℕ} {i : Fin (n + 1)} (hi : 0 < i)
     {i' : X ⟶ Y} {t : X ⟶ Λ[n, i]} {y : Y ⟶ Δ[n]} [LeftFibration y]
     (sq : IsPullback t i' Λ[n, i].ι y) : rightAnodyneExtensions i' := by

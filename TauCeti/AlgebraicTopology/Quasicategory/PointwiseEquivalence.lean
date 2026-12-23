@@ -8,40 +8,47 @@ module
 public import TauCeti.AlgebraicTopology.Quasicategory.OuterHorn.Parametrized
 public import TauCeti.AlgebraicTopology.SimplicialSet.Nerve.NatTrans
 public import TauCeti.AlgebraicTopology.SimplicialSet.WeaklyContractible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equivalences in functor quasicategories are detected pointwise
 
-Let `C` be a quasicategory and `K` a simplicial set. An edge `α : F ⟶ G` of the functor
-quasicategory `Fun(K, C) = (ihom K).obj C` is a natural transformation between two maps `K ⟶ C`,
-and its component at a vertex `x` of `K` is its image under evaluation at `x`
-(`SSet.evalAt x C`). The main result of this file is that `α` is an equivalence of `Fun(K, C)`
-exactly when all of its components are equivalences of `C`. This is the input for treating
-natural transformations with invertible components as equivalences of functors, as needed for
-mapping spaces of functor quasicategories and for the comparison of categorical equivalences with
-fully faithful and essentially surjective maps. In particular, the edge of `Fun(N A, X)` induced
-by a natural transformation of functors `A ⥤ B` and a map `N B ⟶ X` is an equivalence exactly when
-the map sends the components of the natural transformation to equivalences.
+Let $`C` be a quasicategory and $`K` a simplicial set. An edge $`\alpha : F \longrightarrow G` of
+the functor quasicategory $`\operatorname{Fun}(K, C) = (\operatorname{ihom} K)(C)` is a natural
+transformation between two maps $`K \longrightarrow C`, and its component at a vertex $`x` of $`K`
+is its image under evaluation at $`x` ({forward_lean}`SSet.evalAt x C`). The main result of this
+file is that $`\alpha` is an equivalence of $`\operatorname{Fun}(K, C)` exactly when all of its
+components are equivalences of $`C`. This is the input for treating natural transformations with
+invertible components as equivalences of functors, as needed for mapping spaces of functor
+quasicategories and for the comparison of categorical equivalences with fully faithful and
+essentially surjective maps. In particular, the edge of $`\operatorname{Fun}(N A, X)` induced by a
+natural transformation of functors $`A \Rightarrow B` and a map $`N B \longrightarrow X` is an
+equivalence exactly when the map sends the components of the natural transformation to equivalences.
 
 The proof uses Joyal's characterization of equivalences by special outer horns
-(`SSet.Edge.isEquivalence_iff_hornFilling_zero`): a horn `Λ[m + 2, 0] ⟶ Fun(K, C)` with initial
-edge `α` is a family of horns of `C` parametrized by `K`, and the initial edge of the horn at `x`
-is the component of `α` at `x`. Such families can be filled when every member has an invertible
+({name}`SSet.Edge.isEquivalence_iff_hornFilling_zero`): a horn
+$`\Lambda[m + 2, 0] \longrightarrow \operatorname{Fun}(K, C)` with initial edge $`\alpha` is a
+family of horns of $`C` parametrized by $`K`, and the initial edge of the horn at $`x` is the
+component of $`\alpha` at $`x`. Such families can be filled when every member has an invertible
 initial edge, by the parametrized form of Joyal's theorem
-(`SSet.Quasicategory.exists_lift_pre_horn_zero`).
+({name}`SSet.Quasicategory.exists_lift_pre_horn_zero`).
 
 ## Main results
 
-* `SSet.Edge.isEquivalence_iff_forall_isEquivalence_map_evalAt`: an edge of `Fun(K, C)` is an
-  equivalence exactly when its components at all vertices of `K` are.
-* `CategoryTheory.NatTrans.isEquivalence_ihomEdgeEquiv_symm_nerveHomotopy_postcomp_iff`: the edge
-  of `Fun(N A, X)` induced by a natural transformation `θ` and a map `L : N B ⟶ X` is an
-  equivalence exactly when `L` sends every component of `θ` to an equivalence.
+* {forward}`SSet.Edge.isEquivalence_iff_forall_isEquivalence_map_evalAt`: an edge of
+  $`\operatorname{Fun}(K, C)` is an equivalence exactly when its components at all vertices of $`K`
+  are.
+* {forward}`CategoryTheory.NatTrans.isEquivalence_ihomEdgeEquiv_symm_nerveHomotopy_postcomp_iff`:
+  the edge of $`\operatorname{Fun}(N A, X)` induced by a natural transformation $`\theta` and a map
+  $`L : N B \longrightarrow X` is an equivalence exactly when $`L` sends every component of
+  $`\theta` to an equivalence.
 
 ## References
 
-* J. Lurie, *Kerodon*, Theorem 4.4.4.4.
-* A. Joyal, *Quasi-categories and Kan complexes*, J. Pure Appl. Algebra 175 (2002).
+* J. Lurie, _Kerodon_, Theorem 4.4.4.4.
+* A. Joyal, _Quasi-categories and Kan complexes_, J. Pure Appl. Algebra 175 (2002).
 -/
 
 public section
@@ -56,10 +63,11 @@ variable {C : SSet.{u}}
 
 namespace Edge
 
-/-- **Equivalences of functors are detected pointwise** (Kerodon Theorem 4.4.4.4). Let `C` be a
-quasicategory and `K` a simplicial set. An edge `α` of the functor quasicategory `Fun(K, C)`, that
-is a natural transformation between maps `K ⟶ C`, is an equivalence exactly when its component
-at every vertex `x` of `K`, its image under evaluation at `x`, is an equivalence of `C`. -/
+/-- *Equivalences of functors are detected pointwise* (Kerodon Theorem 4.4.4.4). Let {lean}`C` be a
+quasicategory and {lean}`K` a simplicial set. An edge {lean}`α` of the functor quasicategory
+$`\operatorname{Fun}(K, C)`, that is a natural transformation between maps $`K \longrightarrow C`,
+is an equivalence exactly when its component at every vertex $`x` of {lean}`K`, its image under
+evaluation at $`x`, is an equivalence of {lean}`C`. -/
 theorem isEquivalence_iff_forall_isEquivalence_map_evalAt [Quasicategory C] {K : SSet.{u}}
     {F G : ((ihom K).obj C) _⦋0⦌} (α : Edge F G) :
     α.IsEquivalence ↔ ∀ x : K _⦋0⦌, (α.map (evalAt x C)).IsEquivalence := by
@@ -84,9 +92,10 @@ open SSet
 
 variable {A B : Type u} [Category.{v} A] [Category.{v} B] {F G : A ⥤ B}
 
-/-- The edge of the functor quasicategory `Fun(N A, X)` from `nerveMap F ≫ L` to `nerveMap G ≫ L`
-induced by a natural transformation `θ : F ⟶ G` and a map `L : N B ⟶ X` to a quasicategory is an
-equivalence exactly when `L` sends every component of `θ` to an equivalence of `X`. -/
+/-- The edge of the functor quasicategory $`\operatorname{Fun}(N A, X)` from {lean}`nerveMap F ≫ L`
+to {lean}`nerveMap G ≫ L` induced by a natural transformation $`\theta : F \longrightarrow G` and a
+map $`L : N B \longrightarrow X` to a quasicategory is an equivalence exactly when {lean}`L` sends
+every component of {lean}`θ` to an equivalence of {lean}`X`. -/
 theorem isEquivalence_ihomEdgeEquiv_symm_nerveHomotopy_postcomp_iff (θ : F ⟶ G)
     {X : SSet.{max u v}} [Quasicategory X] (L : nerve B ⟶ X) :
     ((ihomEdgeEquiv _ _).symm (θ.nerveHomotopy.postcomp L)).IsEquivalence ↔

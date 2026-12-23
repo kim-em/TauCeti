@@ -11,25 +11,28 @@ public import TauCeti.AlgebraicTopology.SimplicialComplex.Subdivision.Edgewise.R
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 import TauCeti.AlgebraicTopology.SimplicialComplex.Simplex.Realization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simplexwise smoothness on edgewise subdivisions
 
-A map of the realization of a complex `K` is `Cⁿ` on a closed simplex when, in barycentric
-coordinates, it is the restriction of a map which is `Cⁿ` within the standard simplex. On a
-simplex of the `k`-th edgewise subdivision, the canonical map onto `|K|` is linear in barycentric
-coordinates and lands in a single face of `K`. Hence a map which is `Cⁿ` on every closed simplex
-of `K` stays `Cⁿ` on every closed simplex of the subdivision, read through the canonical map.
+A map of the realization of a complex $`K` is $`C^n` on a closed simplex when, in barycentric
+coordinates, it is the restriction of a map which is $`C^n` within the standard simplex. On a
+simplex of the $`k`-th edgewise subdivision, the canonical map onto $`|K|` is linear in barycentric
+coordinates and lands in a single face of $`K`. Hence a map which is $`C^n` on every closed simplex
+of $`K` stays $`C^n` on every closed simplex of the subdivision, read through the canonical map.
 
 ## Main results
 
-* `AbstractSimplicialComplex.exists_contDiffOn_edgewiseSubdivisionRealizationMap_faceInclusion`:
-  a map which is `Cⁿ` on every closed simplex of `K` stays `Cⁿ` on every closed simplex of the
-  edgewise subdivisions, read through the canonical map onto `|K|`.
+* {forward}`AbstractSimplicialComplex.exists_contDiffOn_edgewiseSubdivisionRealizationMap_faceInclusion`:
+  a map which is $`C^n` on every closed simplex of $`K` stays $`C^n` on every closed simplex of the
+  edgewise subdivisions, read through the canonical map onto $`|K|`.
 
 ## References
 
-* J. Munkres, *Elementary Differential Topology*, Annals of Math. Studies 54 (1966), Chapter II,
+* J. Munkres, _Elementary Differential Topology_, Annals of Math. Studies 54 (1966), Chapter II,
   Section 9.
 -/
 
@@ -44,10 +47,10 @@ open TauCeti
 variable {ι : Type*} [LinearOrder ι] {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {K : AbstractSimplicialComplex ι} {k : ℕ}
 
-/-- A map of `|K|` which is `Cⁿ` on every closed simplex of `K`, read on the `k`-th edgewise
-subdivision through the canonical map onto `|K|`, is `Cⁿ` on every closed simplex of the
-subdivision. Being `Cⁿ` on a closed simplex means being, in barycentric coordinates, the
-restriction of a map which is `Cⁿ` within the standard simplex. -/
+/-- A map of $`|K|` which is $`C^n` on every closed simplex of {lean}`K`, read on the {lean}`k`-th
+edgewise subdivision through the canonical map onto $`|K|`, is $`C^n` on every closed simplex of the
+subdivision. Being $`C^n` on a closed simplex means being, in barycentric coordinates, the
+restriction of a map which is $`C^n` within the standard simplex. -/
 theorem exists_contDiffOn_edgewiseSubdivisionRealizationMap_faceInclusion {n : WithTop ℕ∞}
     {f : Realization K → E}
     (hf : ∀ σ : Face K, ∃ F : (σ.val → ℝ) → E,

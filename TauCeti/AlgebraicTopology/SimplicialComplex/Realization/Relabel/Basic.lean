@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Map
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Subcomplex
 public import TauCeti.Topology.Homeomorph.SetCongr
 
+set_option doc.verso true
+
 /-!
 # Relabeling polyhedra with unused vertices
 
@@ -27,11 +29,11 @@ enumerating type with the closed simplex of that face.
 
 ## References
 
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Springer (1972),
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Springer (1972),
   Chapter 2 (polyhedra and simplicial maps).
 
-The construction uses Mathlib's `Finsupp.lcomapDomain` and the affine simplex maps of
-`TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Map`.
+The construction uses Mathlib's {name}`Finsupp.lcomapDomain` and the affine simplex maps of
+{module}`TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Map`.
 -/
 
 public section
@@ -156,9 +158,9 @@ theorem le_top (Q : PreAbstractSimplicialComplex ι) :
   fun _ hσ => TauCeti.AbstractSimplicialComplex.mem_top_iff.mpr
     (Q.isRelLowerSet_faces.prop_of_mem hσ)
 
-/-- An injective relabeling carrying the underlying precomplex of `K` onto `R` identifies the
-realization of `K` with the polyhedron of `R`, inside any ambient weak realization containing
-`R`. -/
+/-- An injective relabeling carrying the underlying precomplex of {lean}`K` onto {lean}`R`
+identifies the realization of {lean}`K` with the polyhedron of {lean}`R`, inside any ambient weak
+realization containing {lean}`R`. -/
 def realizationRelabelingHomeomorph {R : PreAbstractSimplicialComplex β}
     (hmap : P.map f = R) (hP : P = K.toPreAbstractSimplicialComplex)
     (hR : R ≤ L.toPreAbstractSimplicialComplex) :
@@ -263,8 +265,8 @@ open PreAbstractSimplicialComplex
 variable {α ι : Type*} [Fintype α] [DecidableEq ι] (K : AbstractSimplicialComplex ι)
   (f : α ↪ ι) (hf : Finset.univ.image f ∈ K)
 
-/-- An enumeration of a face of `K` identifies the realization of the full simplex on the
-enumerating type with the closed simplex of that face in the weak realization of `K`. -/
+/-- An enumeration of a face of {lean}`K` identifies the realization of the full simplex on the
+enumerating type with the closed simplex of that face in the weak realization of {lean}`K`. -/
 def realizationTopHomeomorphFace :
     Realization (⊤ : AbstractSimplicialComplex α) ≃ₜ
       {x : Realization K // x.val.support ⊆ Finset.univ.image f} :=

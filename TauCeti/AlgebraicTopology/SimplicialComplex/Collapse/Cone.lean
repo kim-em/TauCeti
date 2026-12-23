@@ -9,43 +9,53 @@ public import TauCeti.AlgebraicTopology.SimplicialComplex.Collapse.FaceCount
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Cone
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Subdivision.Stellar.Basic
 import Mathlib.Order.Preorder.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A finite cone collapses to its apex
 
-A simplicial complex is a *cone with apex `v`* when `v` is one of its vertices and adjoining
-`v` to any face gives a face again.  The basic collapsing theorem of piecewise-linear topology
-(Rourke--Sanderson, *Introduction to Piecewise-Linear Topology*, Chapter 3) says that a finite
+A simplicial complex is a _cone with apex $`v`_ when $`v` is one of its vertices and adjoining
+$`v` to any face gives a face again.  The basic collapsing theorem of piecewise-linear topology
+(Rourke--Sanderson, _Introduction to Piecewise-Linear Topology_, Chapter 3) says that a finite
 cone collapses to its apex; in particular every finite cone is collapsible.
 
 This file proves that theorem for the collapse relation of
-`PreAbstractSimplicialComplex.CollapsesTo`, and reads it off for the standard cones:
-an abstract simplex, the closed star of a face, and the cone construction
-`PreAbstractSimplicialComplex.cone`.  Beyond the one-vertex complexes of `Collapsible.point`,
-these theorems supply collapsible complexes of arbitrarily many faces.
+{name}`PreAbstractSimplicialComplex.CollapsesTo`, and reads it off for the standard cones: an
+abstract simplex, the closed star of a face, and the cone construction
+{name}`PreAbstractSimplicialComplex.cone`. Beyond the one-vertex complexes of
+{name (full := PreAbstractSimplicialComplex.Collapsible.point)}`Collapsible.point`, these theorems
+supply collapsible complexes of arbitrarily many faces.
 
-The cone predicate `IsCone` lives in `TauCeti.AlgebraicTopology.SimplicialComplex.IsCone`, and
-each standard cone is recognised in the file of its own construction (`isCone_simplex`,
-`isCone_closedStar`, `isCone_cone`, `isCone_stellarSubdivision_of_closedStar_eq_self`); this file
-adds only what depends on collapse theory.
+The cone predicate {name (full := PreAbstractSimplicialComplex.IsCone)}`IsCone` lives in
+{module}`TauCeti.AlgebraicTopology.SimplicialComplex.IsCone`, and each standard cone is recognised
+in the file of its own construction
+({name (full := PreAbstractSimplicialComplex.isCone_simplex)}`isCone_simplex`,
+{name (full := PreAbstractSimplicialComplex.isCone_closedStar)}`isCone_closedStar`,
+{name (scope := "TauCeti.AlgebraicTopology.SimplicialComplex.Cone")}`PreAbstractSimplicialComplex.isCone_cone`,
+{name (full := PreAbstractSimplicialComplex.isCone_stellarSubdivision_of_closedStar_eq_self)}`isCone_stellarSubdivision_of_closedStar_eq_self`);
+this file adds only what depends on collapse theory.
 
-The proof is the usual one: pick a face `σ` maximal among the faces missing the apex.
-Maximality makes `σ` a free face with unique proper coface `insert v σ`, deleting it leaves a
-smaller cone with the same apex, and the face count of `Collapse.FaceCount` provides the
-termination measure.
+The proof is the usual one: pick a face $`\sigma` maximal among the faces missing the apex.
+Maximality makes $`\sigma` a free face with unique proper coface
+{forward_lean}`(insert v σ : Finset ℕ)`, deleting it leaves a smaller cone with the same apex, and
+the face count of {module}`TauCeti.AlgebraicTopology.SimplicialComplex.Collapse.FaceCount` provides
+the termination measure.
 
 ## Main results
 
-* `PreAbstractSimplicialComplex.IsCone.collapsesTo_point`: a finite cone collapses to its apex.
-* `PreAbstractSimplicialComplex.IsCone.collapsible`: a finite cone is collapsible.
-* `PreAbstractSimplicialComplex.collapsesTo_point_simplex`: an abstract simplex collapses to any
-  of its vertices.
-* `PreAbstractSimplicialComplex.collapsesTo_point_closedStar`: a finite closed star of a face
-  collapses to any vertex of that face.
-* `PreAbstractSimplicialComplex.collapsesTo_point_cone`: the cone on a finite complex collapses
-  to its apex.
-* `PreAbstractSimplicialComplex.collapsible_stellarSubdivision_of_closedStar_eq_self`: a finite
-  stellar subdivision that is a cone is collapsible.
+* {forward}`PreAbstractSimplicialComplex.IsCone.collapsesTo_point`: a finite cone collapses to its
+  apex.
+* {forward}`PreAbstractSimplicialComplex.IsCone.collapsible`: a finite cone is collapsible.
+* {forward}`PreAbstractSimplicialComplex.collapsesTo_point_simplex`: an abstract simplex collapses
+  to any of its vertices.
+* {forward}`PreAbstractSimplicialComplex.collapsesTo_point_closedStar`: a finite closed star of a
+  face collapses to any vertex of that face.
+* {forward}`PreAbstractSimplicialComplex.collapsesTo_point_cone`: the cone on a finite complex
+  collapses to its apex.
+* {forward}`PreAbstractSimplicialComplex.collapsible_stellarSubdivision_of_closedStar_eq_self`: a
+  finite stellar subdivision that is a cone is collapsible.
 -/
 
 public section
@@ -57,11 +67,12 @@ section IsCone
 variable {ι : Type*} [DecidableEq ι] {K : _root_.PreAbstractSimplicialComplex ι}
   {v : ι} {σ : Finset ι}
 
-/-- In a cone, a face `σ` missing the apex and maximal with that property is a free face, with
-`insert v σ` as its unique proper coface.
+/-- In a cone, a face {lean}`σ` missing the apex and maximal with that property is a free face, with
+{lean}`insert v σ` as its unique proper coface.
 
-Maximality is used twice: a coface of `σ` missing the apex is `σ` itself, and a coface `ω`
-containing the apex has `ω.erase v` a coface of `σ` missing the apex, hence equal to `σ`. -/
+Maximality is used twice: a coface of {lean}`σ` missing the apex is {lean}`σ` itself, and a coface
+$`\omega` containing the apex has $`\omega \setminus \{v\}` a coface of {lean}`σ` missing the apex,
+hence equal to {lean}`σ`. -/
 private theorem IsCone.isFreePair (h : IsCone K v)
     (hmax : Maximal (fun τ : Finset ι => τ ∈ K ∧ v ∉ τ) σ) :
     IsFreePair K σ (insert v σ) where
@@ -78,7 +89,8 @@ private theorem IsCone.isFreePair (h : IsCone K v)
       rw [← hmax.eq_of_ge ⟨hmem, Finset.notMem_erase _ _⟩ hsub, Finset.insert_erase hvω]
     · exact Or.inl (hmax.eq_of_ge ⟨hω, hvω⟩ hσω)
 
-/-- A cone with apex `v` that is not the one-vertex complex at `v` has a face missing `v`. -/
+/-- A cone with apex {lean}`v` that is not the one-vertex complex at {lean}`v` has a face missing
+{lean}`v`. -/
 theorem IsCone.exists_notMem_of_ne_point (h : IsCone K v) (hne : K ≠ point v) :
     ∃ σ ∈ K, v ∉ σ := by
   by_contra hcon
@@ -116,7 +128,7 @@ private theorem collapsesTo_point_aux (v : ι) :
       (ih _ (hfin.subset deletion_le) (by omega)
         (isCone_deletion h (K.isRelLowerSet_faces hmax.prop.1).1 hmax.prop.2))
 
-/-- **A finite cone collapses to its apex** (Rourke--Sanderson, *Introduction to
+/-- *A finite cone collapses to its apex* (Rourke--Sanderson, *Introduction to
 Piecewise-Linear Topology*, Chapter 3). -/
 theorem IsCone.collapsesTo_point (h : IsCone K v) (hfin : K.faces.Finite) :
     CollapsesTo K (point v) :=
@@ -158,7 +170,7 @@ theorem collapsesTo_point_simplex (hv : v ∈ V) : CollapsesTo (simplex V) (poin
 
 /-- An abstract simplex on a nonempty spanning set is collapsible.  Its face count grows with
 the spanning set, so this exhibits collapsible complexes with arbitrarily many faces, beyond the
-one-vertex complexes of `Collapsible.point`. -/
+one-vertex complexes of {name}`Collapsible.point`. -/
 theorem collapsible_simplex (hV : V.Nonempty) : Collapsible (simplex V) := by
   obtain ⟨v, hv⟩ := hV
   exact collapsible_iff.mpr ⟨v, collapsesTo_point_simplex hv⟩

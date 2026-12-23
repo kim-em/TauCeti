@@ -10,6 +10,8 @@ public import TauCeti.AlgebraicTopology.SimplicialComplex.ElementaryCollapse
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Homotopy
 import TauCeti.Topology.Homotopy.DeformationRetract
 
+set_option doc.verso true
+
 /-!
 # Elementary collapse as a strong deformation retraction
 
@@ -24,9 +26,9 @@ This supplies the geometric interpretation of the elementary simplicial collapse
 
 ## References
 
-* C. P. Rourke and B. J. Sanderson, *Introduction to Piecewise-Linear Topology* (1972),
+* C. P. Rourke and B. J. Sanderson, _Introduction to Piecewise-Linear Topology_ (1972),
   Chapter 3 (elementary collapse and its geometric deformation).
-* `PreAbstractSimplicialComplex.exists_strong_deformation_retraction_simplex_deletion`:
+* {name}`PreAbstractSimplicialComplex.exists_strong_deformation_retraction_simplex_deletion`:
   the local simplex deformation extended here.
 -/
 
@@ -42,9 +44,9 @@ variable {ι : Type*} {K L : PreAbstractSimplicialComplex ι}
   {A : AbstractSimplicialComplex ι} {σ τ : Finset ι}
 
 /-- The extension by the identity of a deformation of the upper simplex of a free pair is
-continuous. Here `Hτ` deforms the upper simplex, `iτ` includes it, `toτ` reads a point supported
-in it as a point of the simplex, and `F` agrees with the deformation on the upper simplex and is
-the identity on the retained polyhedron. -/
+continuous. Here {lean}`Hτ` deforms the upper simplex, {lean}`iτ` includes it, {lean}`toτ` reads a
+point supported in it as a point of the simplex, and {lean}`F` agrees with the deformation on the
+upper simplex and is the identity on the retained polyhedron. -/
 private theorem continuous_extend_deformation (hK : K ≤ A.toPreAbstractSimplicialComplex)
     (h : IsFreePair K σ τ)
     {iτ : StandardSimplex τ → {x : Realization A // x.val.support ∈ K}} (hiτ : Continuous iτ)

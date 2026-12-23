@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Join.Basic
 public import TauCeti.AlgebraicTopology.SimplicialComplex.LinkStar
 
+set_option doc.verso true
+
 /-!
 # Links in joins
 
@@ -16,8 +18,8 @@ join of the component links. The face is represented as a disjoint sum, so the f
 two vertex types separate. This is the combinatorial join calculation used when reducing links of
 higher-dimensional faces to the vertex-link cases in the combinatorial-manifold construction.
 
-The description follows Rourke--Sanderson, *Introduction to Piecewise-Linear Topology*, Chapter
-2, and Lickorish, *Simplicial moves on complexes and manifolds*, Geom. Topol. Monogr. 2 (1999),
+The description follows Rourke--Sanderson, _Introduction to Piecewise-Linear Topology_, Chapter
+2, and Lickorish, _Simplicial moves on complexes and manifolds_, Geom. Topol. Monogr. 2 (1999),
 299--320.
 -/
 

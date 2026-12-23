@@ -11,30 +11,35 @@ import TauCeti.AlgebraicTopology.Quasicategory.Limit.ConeExtension
 import TauCeti.AlgebraicTopology.SimplicialSet.AnodyneExtensions.LeftRight.DeformationRetract
 import TauCeti.AlgebraicTopology.SimplicialSet.Join.Cylinder.Cells
 import TauCeti.CategoryTheory.Subfunctor.Image
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending limit cones over the join cylinder
 
-Let `i : A ⟶ B` be a map of simplicial sets, with `B` a quasicategory, and `F : A ⟶ C` a diagram in
-a quasicategory. A map from the join cylinder of `i` to `C` extending `F` restricts to a cone over
-the diagram `A ×_B B_{b/} ⟶ A ⟶ C`, for every vertex `b` of `B`. We show that every family of limit
-cones over these diagrams arises in this way.
+Let $`i : A \longrightarrow B` be a map of simplicial sets, with $`B` a quasicategory, and
+$`F : A \longrightarrow C` a diagram in a quasicategory. A map from the join cylinder of $`i` to
+$`C` extending $`F` restricts to a cone over the diagram
+$`A \times_B B_{b/} \longrightarrow A \longrightarrow C`, for every vertex $`b` of $`B`. We show
+that every family of limit cones over these diagrams arises in this way.
 
-The map is constructed by induction on the skeleta of the join cylinder. For a `k`-simplex `σ` of
-`B`, the projection from the link of `σ` to the comma simplicial set of the last vertex of `σ` is a
-trivial fibration, because `B` is a quasicategory. If no operator `SimplexCategory.bump j` fixes
-`σ`, the extension to the cell of `σ` comes from the limit property at the last vertex. Otherwise
-the map is already given on part of the link, and extends because this part is a union of retracts
-over the comma simplicial set of the last vertex.
+The map is constructed by induction on the skeleta of the join cylinder. For a $`k`-simplex
+$`\sigma` of $`B`, the projection from the link of $`\sigma` to the comma simplicial set of the last
+vertex of $`\sigma` is a trivial fibration, because $`B` is a quasicategory. If no operator
+{forward_lean}`SimplexCategory.bump j` fixes $`\sigma`, the extension to the cell of $`\sigma` comes
+from the limit property at the last vertex. Otherwise the map is already given on part of the link,
+and extends because this part is a union of retracts over the comma simplicial set of the last
+vertex.
 
 ## Main results
 
-* `SSet.joinCylinder.exists_extension`: the extension of limit cones over the comma diagrams to a
-  map from the join cylinder.
+* {forward}`SSet.joinCylinder.exists_extension`: the extension of limit cones over the comma
+  diagrams to a map from the join cylinder.
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, Lemma 4.3.2.13, for the inclusion of a full subcategory.
+* J. Lurie, _Higher Topos Theory_, Lemma 4.3.2.13, for the inclusion of a full subcategory.
 -/
 
 public section
@@ -51,8 +56,8 @@ section cells
 
 variable {k : ℕ} (σ : Δ[k] ⟶ B)
 
-/-- The projection from the link of `σ` to the comma simplicial set of its last vertex is a trivial
-fibration. -/
+/-- The projection from the link of {lean}`σ` to the comma simplicial set of its last vertex is a
+trivial fibration. -/
 private lemma rlp_toComma_last [Quasicategory B] :
     (monomorphisms SSet.{u}).rlp (link.toComma (i := i)
       (stdSimplex.map (SimplexCategory.const ⦋0⦌ ⦋k⦌ (Fin.last k)))
@@ -65,8 +70,8 @@ private lemma rlp_toComma_last [Quasicategory B] :
     (link.isPullback_toComma _ (eq_const_yonedaEquiv _)).flip
     ((coslice.map_mem_iff _ _ _).2 (coslice.rlp_map_of_rightAnodyneExtensions σ hj))
 
-/-- A map on `skel i (k + 1)` which restricts to limit cones extends to the cell of any
-`(k + 1)`-simplex. -/
+/-- A map on {lean}`skel i (k + 1)` which restricts to limit cones extends to the cell of any
+$`(k + 1)`-simplex. -/
 private lemma exists_cell_extension [Quasicategory B] [Quasicategory C] {k : ℕ}
     (σ : Δ[k + 1] ⟶ B) {F : A ⟶ C}
     {c : ∀ b, (slice (comma.π i b ≫ F)) _⦋0⦌} (hc : ∀ b, slice.IsLimit _ (c b))
@@ -112,8 +117,8 @@ private lemma exists_cell_extension [Quasicategory B] [Quasicategory C] {k : ℕ
     · exact congr($(hψ).app n z)
     · exact (hJ h).elim
 
-/-- A map on `skel i 0`, which is `A`, extends to the cell of any vertex, by the cone prescribed
-there. -/
+/-- A map on {lean}`skel i 0`, which is {lean}`A`, extends to the cell of any vertex, by the cone
+prescribed there. -/
 private lemma exists_cell_extension_zero (σ : Δ[0] ⟶ B) {F : A ⟶ C}
     (c : ∀ b, (slice (comma.π i b ≫ F)) _⦋0⦌) (H : (skel i 0 : SSet) ⟶ C)
     (hF : Subfunctor.lift (inr i) (range_inr_le_skel 0) ≫ H = F) :
@@ -156,8 +161,8 @@ end cells
 variable {F : A ⟶ C} {c : ∀ b, (slice (comma.π i b ≫ F)) _⦋0⦌}
 
 variable (c) in
-/-- The maps from `skel i k` to `C` which restrict to `F` and to the cones `c b`, the latter if
-`0 < k`. -/
+/-- The maps from {lean}`skel i k` to {lean}`C` which restrict to {lean}`F` and to the cones
+{lean}`c` at $`b`, the latter if $`0 < k`. -/
 private def Stage (k : ℕ) : Type u :=
   {H : (skel i k : SSet) ⟶ C // Subfunctor.lift (inr i) (range_inr_le_skel k) ≫ H = F ∧
     ∀ (hk : 0 < k) (b : B _⦋0⦌),
@@ -166,7 +171,7 @@ private def Stage (k : ℕ) : Type u :=
 
 variable [Quasicategory B] [Quasicategory C]
 
-/-- If the cones `c b` are limit cones, every stage extends to the next one. -/
+/-- If the cones {lean}`c` at $`b` are limit cones, every stage extends to the next one. -/
 private lemma exists_stage_succ (hc : ∀ b, slice.IsLimit _ (c b)) {k : ℕ} (H : Stage c k) :
     ∃ H' : Stage c (k + 1), Subfunctor.homOfLe (skel_mono k.le_succ) ≫ H'.val = H.val := by
   obtain ⟨H, hF, hcone⟩ := H
@@ -188,10 +193,11 @@ private lemma exists_stage_succ (hc : ∀ b, slice.IsLimit _ (c b)) {k : ℕ} (H
     refine ⟨⟨H', hinr H' hH', fun _ b ↦ ?_⟩, hH'⟩
     rw [← hcone k.succ_pos, ← hH', ← Category.assoc, Subfunctor.lift_homOfLe]
 
-/-- **Extension of limit cones to the join cylinder.** Let `i : A ⟶ B` and `F : A ⟶ C` be maps to
-quasicategories, and `c b` a limit cone over the comma diagram `A ×_B B_{b/} ⟶ A ⟶ C` for every
-vertex `b` of `B`. There is a map from the join cylinder of `i` to `C` which restricts to `F` and to
-all the cones `c b`. -/
+/-- *Extension of limit cones to the join cylinder.* Let $`i : A \longrightarrow B` and
+$`F : A \longrightarrow C` be maps to quasicategories, and {lean}`c` at $`b` a limit cone over the
+comma diagram $`A \times_B B_{b/} \longrightarrow A \longrightarrow C` for every vertex $`b` of
+{lean}`B`. There is a map from the join cylinder of {lean}`i` to {lean}`C` which restricts to
+{lean}`F` and to all the cones {lean}`c` at $`b`. -/
 theorem exists_extension (hc : ∀ b, slice.IsLimit _ (c b)) :
     ∃ H : joinCylinder i ⟶ C, inr i ≫ H = F ∧
       ∀ b, commaCone i b ≫ H = (slice.objEquiv (c b)).val := by

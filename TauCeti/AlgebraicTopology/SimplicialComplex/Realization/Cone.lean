@@ -9,13 +9,16 @@ public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Homotopy
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Cone
 public import Mathlib.Topology.Homotopy.Contractible
 
+set_option doc.verso true
+
 /-!
 # Contraction of realized cones
 
-If `{v}` is a face and adjoining `v` to every face gives another face, the weak realization
-contracts onto `v`. The contraction is affine in barycentric coordinates and fixes
-the apex throughout. No finiteness or local finiteness is needed: joint continuity follows
-from the closed-simplex cylinder criterion in `Realization.Homotopy`.
+If $`\{v\}` is a face and adjoining $`v` to every face gives another face, the weak realization
+contracts onto $`v`. The contraction is affine in barycentric coordinates and fixes the apex
+throughout. No finiteness or local finiteness is needed: joint continuity follows from the
+closed-simplex cylinder criterion in
+{module}`TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Homotopy`.
 
 This supplies actual nullhomotopies for maps into cones, rather than only vanishing homotopy
 groups. In particular the realization of the combinatorial cone on any abstract simplicial
@@ -23,7 +26,7 @@ complex is contractible.
 
 ## References
 
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Springer (1972),
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Springer (1972),
   Chapter 2 (cones and polyhedra).
 -/
 
@@ -38,7 +41,7 @@ namespace AbstractSimplicialComplex
 variable {ι : Type*} [DecidableEq ι] {K : AbstractSimplicialComplex ι} {v : ι}
 
 /-- The affine contraction of a weak realized cone onto its apex, relative to the apex.
-At time `t` the coordinate vector is `(1 - t) • x + t • single v 1`. -/
+At time $`t` the coordinate vector is $`(1 - t) \cdot x + t \cdot \operatorname{single}(v, 1)`. -/
 def coneContraction (h : PreAbstractSimplicialComplex.IsCone K.toPreAbstractSimplicialComplex v) :
     (ContinuousMap.id (Realization K)).HomotopyRel
       (ContinuousMap.const (Realization K) (vertex K v)) {vertex K v} where

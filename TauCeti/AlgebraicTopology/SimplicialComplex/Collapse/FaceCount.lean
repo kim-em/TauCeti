@@ -7,6 +7,9 @@ module
 
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Collapse.Basic
 public import Mathlib.Data.Set.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Face counts under simplicial collapse
@@ -16,17 +19,19 @@ turns that description into cardinality control: every elementary collapse remov
 while an arbitrary collapse can only decrease the face cardinality.  For finite complexes this
 also gives subtraction, strictness, and parity results for natural-valued face counts.
 
-These facts are basic bookkeeping for collapse arguments.  In particular, they provide a
-termination measure for finite collapse arguments and the parity obstruction that any proposed
-collapse certificate must satisfy.  The definitions of free pairs and collapse are those in
-`ElementaryCollapse` and `Collapse.Basic`, following Rourke--Sanderson, *Introduction to
-Piecewise-Linear Topology*, Chapter 3.
+These facts are basic bookkeeping for collapse arguments. In particular, they provide a termination
+measure for finite collapse arguments and the parity obstruction that any proposed collapse
+certificate must satisfy. The definitions of free pairs and collapse are those in
+{module}`TauCeti.AlgebraicTopology.SimplicialComplex.ElementaryCollapse` and
+{module}`TauCeti.AlgebraicTopology.SimplicialComplex.Collapse.Basic`, following Rourke--Sanderson,
+*Introduction to Piecewise-Linear Topology*, Chapter 3.
 
 ## Main results
 
-* `ElementaryCollapsesTo.encard_faces_add_two`: the face counts before and after an elementary
-  collapse differ by two.
-* `CollapsesTo.encard_faces_le`: an arbitrary collapse can only decrease the face cardinality.
+* {forward (full := PreAbstractSimplicialComplex.ElementaryCollapsesTo.encard_faces_add_two)}`ElementaryCollapsesTo.encard_faces_add_two`:
+  the face counts before and after an elementary collapse differ by two.
+* {forward (full := PreAbstractSimplicialComplex.CollapsesTo.encard_faces_le)}`CollapsesTo.encard_faces_le`:
+  an arbitrary collapse can only decrease the face cardinality.
 -/
 
 public section

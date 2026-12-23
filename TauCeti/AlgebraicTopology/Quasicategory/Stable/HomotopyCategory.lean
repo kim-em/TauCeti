@@ -7,26 +7,30 @@ module
 
 public import TauCeti.AlgebraicTopology.Quasicategory.Stable.Suspension
 public import TauCeti.CategoryTheory.Shift.Autoequivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The zero object and the shift of the homotopy category of a stable quasicategory
 
-Let `C` be a stable quasicategory. A zero vertex of `C` is a zero object of its homotopy category
-(`SSet.IsZeroVertex.isZero_mk`), so the homotopy category has a zero object. The suspension
+Let $`C` be a stable quasicategory. A zero vertex of $`C` is a zero object of its homotopy category
+({name}`SSet.IsZeroVertex.isZero_mk`), so the homotopy category has a zero object. The suspension
 functor is an autoequivalence of the homotopy category
-(`SSet.HomotopyCategory.suspensionEquivalence`), and the autoequivalence generates a shift by the
-integers (`CategoryTheory.Equivalence.hasShift`). We make this the shift of `C.HomotopyCategory`,
-formed with the chosen zero vertex `SSet.IsStable.zeroVertex`: its shift by `1` is the suspension
-(`SSet.HomotopyCategory.shiftFunctorOneIso`) and its shift by `-1` is the loop functor
-(`SSet.HomotopyCategory.shiftFunctorNegOneIso`). On objects, the shift by `1` of a vertex is the
-cofibre of an edge to the zero vertex (`SSet.HomotopyCategory.shiftOneIsoCofiber`), and its shift
-by `-1` the fibre of an edge from the zero vertex (`SSet.HomotopyCategory.shiftNegOneIsoFiber`).
-These are the zero object and the shift functor of the triangulated structure of the homotopy
-category.
+({name}`SSet.HomotopyCategory.suspensionEquivalence`), and the autoequivalence generates a shift by
+the integers ({name}`CategoryTheory.Equivalence.hasShift`). We make this the shift of
+{name}`SSet.HomotopyCategory` of $`C`, formed with the chosen zero vertex
+{name}`SSet.IsStable.zeroVertex`: its shift by $`1` is the suspension
+({forward}`SSet.HomotopyCategory.shiftFunctorOneIso`) and its shift by $`-1` is the loop functor
+({forward}`SSet.HomotopyCategory.shiftFunctorNegOneIso`). On objects, the shift by $`1` of
+a vertex is the cofibre of an edge to the zero vertex
+({forward}`SSet.HomotopyCategory.shiftOneIsoCofiber`), and its shift by $`-1` the fibre of an edge
+from the zero vertex ({forward}`SSet.HomotopyCategory.shiftNegOneIsoFiber`). These are the zero
+object and the shift functor of the triangulated structure of the homotopy category.
 
 ## References
 
-* J. Lurie, *Higher Algebra*, §1.1.2, Lemma 1.1.2.9 and Theorem 1.1.2.14.
+* J. Lurie, _Higher Algebra_, §1.1.2, Lemma 1.1.2.9 and Theorem 1.1.2.14.
 -/
 
 public section
@@ -51,13 +55,13 @@ the suspension equivalence formed with the chosen zero vertex. -/
 noncomputable instance hasShift : HasShift C.HomotopyCategory ℤ :=
   (suspensionEquivalence (IsStable.isZeroVertex_zeroVertex C)).hasShift
 
-/-- The shift by `1` of the homotopy category of a stable quasicategory is the suspension. -/
+/-- The shift by $`1` of the homotopy category of a stable quasicategory is the suspension. -/
 noncomputable def shiftFunctorOneIso :
     shiftFunctor C.HomotopyCategory (1 : ℤ) ≅ suspension (IsStable.isZeroVertex_zeroVertex C) :=
   (suspensionEquivalence (IsStable.isZeroVertex_zeroVertex C)).shiftFunctorOneIso ≪≫
     eqToIso (suspensionEquivalence_functor _)
 
-/-- The shift by `-1` of the homotopy category of a stable quasicategory is the loop functor. -/
+/-- The shift by $`-1` of the homotopy category of a stable quasicategory is the loop functor. -/
 noncomputable def shiftFunctorNegOneIso :
     shiftFunctor C.HomotopyCategory (-1 : ℤ) ≅ loop (IsStable.isZeroVertex_zeroVertex C) :=
   (suspensionEquivalence (IsStable.isZeroVertex_zeroVertex C)).shiftFunctorNegOneIso
@@ -66,14 +70,14 @@ noncomputable def shiftFunctorNegOneIso :
 
 variable {C}
 
-/-- The shift by `1` of a vertex `x` is the cofibre of any edge from `x` to the chosen zero
-vertex. -/
+/-- The shift by $`1` of a vertex {lean}`x` is the cofibre of any edge from {lean}`x` to the chosen
+zero vertex. -/
 noncomputable def shiftOneIsoCofiber {x : C _⦋0⦌} (f : C.Edge x (IsStable.zeroVertex C)) :
     (mk x)⟦(1 : ℤ)⟧ ≅ mk (f.cofiber (IsStable.isZeroVertex_zeroVertex C)) :=
   (shiftFunctorOneIso C).app _ ≪≫ suspensionIsoCofiber _ f
 
-/-- The shift by `-1` of a vertex `z` is the fibre of any edge from the chosen zero vertex
-to `z`. -/
+/-- The shift by $`-1` of a vertex {lean}`z` is the fibre of any edge from the chosen zero vertex
+to {lean}`z`. -/
 noncomputable def shiftNegOneIsoFiber {z : C _⦋0⦌} (g : C.Edge (IsStable.zeroVertex C) z) :
     (mk z)⟦(-1 : ℤ)⟧ ≅ mk (g.fiber (IsStable.isZeroVertex_zeroVertex C)) :=
   (shiftFunctorNegOneIso C).app _ ≪≫ loopIsoFiber _ g

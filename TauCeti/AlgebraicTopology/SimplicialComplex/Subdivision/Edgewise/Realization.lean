@@ -11,61 +11,66 @@ public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.LinearExte
 import Mathlib.Data.Fin.Tuple.Sort
 import Mathlib.LinearAlgebra.Finsupp.Pi
 import TauCeti.Data.Fintype.Card.FilterOrder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The realization map of an edgewise subdivision
 
-Every vertex `u` of the `k`-th edgewise subdivision of a simplicial complex `K` with linearly
-ordered vertices is a monotone `k`-tuple of vertices of `K`. Send it to the average
-`edgewisePoint u` of its entries and extend linearly in barycentric coordinates over every
-simplex. The entries of the vertices of a face of the subdivision span a face of `K`, so this
-lands in the realization of `K`. This file constructs that continuous map
-`|K.edgewiseSubdivision k| → |K|` and proves that it is injective.
+Every vertex $`u` of the $`k`-th edgewise subdivision of a simplicial complex $`K` with linearly
+ordered vertices is a monotone $`k`-tuple of vertices of $`K`. Send it to the average
+$`\operatorname{edgewisePoint}(u)` of its entries and extend linearly in barycentric coordinates
+over every simplex. The entries of the vertices of a face of the subdivision span a face of $`K`, so
+this lands in the realization of $`K`. This file constructs that continuous map
+$`|\operatorname{edgewiseSubdivision}(K, k)| \to |K|` and proves that it is injective.
 
-Injectivity says that a point `y` of `|K|` determines the face of the subdivision carrying a
-preimage, together with its barycentric coordinates there. Let `y` be the image of a point with
-coordinates `x u > 0` on the vertices `u⁰ < u¹ < ⋯ < uᵐ` of a face. For a vertex `i` of `K`, `k`
-times the coordinate sum of `y` over the vertices `≤ i` is `∑ a, x uᵃ * c uᵃ i`, where `c u i` is
-the number of entries of `u` that are `≤ i`. Along the chain these counts drop by at most one in
-total. So for an offset `θ` in the interval `[x u⁰ + ⋯ + x uᵃ⁻¹, x u⁰ + ⋯ + x uᵃ)`, the count
-`c uᵃ i` is the integer `⌈k * (∑ j ≤ i, y j) - θ⌉` for every `i`. Hence `uᵃ` is the unique
-monotone tuple with these counts, and is determined by `y` and `θ`. These intervals cover
-`[0, 1)`. So the vertices of the face and the intervals, whose lengths are the coordinates, can
-be read off from `y`.
+Injectivity says that a point $`y` of $`|K|` determines the face of the subdivision carrying a
+preimage, together with its barycentric coordinates there. Let $`y` be the image of a point with
+coordinates $`x(u) > 0` on the vertices $`u^0 < u^1 < \cdots < u^m` of a face. For a vertex $`i` of
+$`K`, $`k` times the coordinate sum of $`y` over the vertices $`\le i` is
+$`\sum_a x(u^a) \cdot c(u^a, i)`, where $`c(u, i)` is the number of entries of $`u` that are
+$`\le i`. Along the chain these counts drop by at most one in total. So for an offset $`\theta` in
+the interval $`[x u^0 + \cdots + x u^{a-1}, x u^0 + \cdots + x u^a)`, the count $`c u^a i` is the
+integer $`\lceil k \cdot (\sum_{j \le i} y(j)) - \theta \rceil` for every $`i`. Hence $`u^a` is the
+unique monotone tuple with these counts, and is determined by $`y` and $`\theta`. These intervals
+cover $`[0, 1)`. So the vertices of the face and the intervals, whose lengths are the coordinates,
+can be read off from $`y`.
 
 The edgewise subdivision is how a smooth triangulation is refined into simplices that are both
 small and uniformly fat, which Whitehead's secant approximation needs. Surjectivity of the map,
 and the resulting homeomorphism, are proved in
-`TauCeti.AlgebraicTopology.SimplicialComplex.Subdivision.Edgewise.Homeomorph`.
+{module -checked}`TauCeti.AlgebraicTopology.SimplicialComplex.Subdivision.Edgewise.Homeomorph`.
 
 ## Main definitions
 
-* `AbstractSimplicialComplex.edgewiseSubdivisionFaceMap`: the map from the closed simplex on a
-  face of the edgewise subdivision to the closed simplex on a set `σ` containing the entries of
-  its vertices, sending each vertex `u` to `edgewisePoint u`.
-* `AbstractSimplicialComplex.edgewiseVertexPoint`: a vertex `a` of a face of the edgewise
-  subdivision, placed at `edgewisePoint a` in the closed simplex on such a set `σ`.
-* `AbstractSimplicialComplex.edgewiseSubdivisionRealizationMap`: the canonical continuous map
-  from the realization of the edgewise subdivision to the realization of `K`.
+* {forward}`AbstractSimplicialComplex.edgewiseSubdivisionFaceMap`: the map from the closed simplex
+  on a face of the edgewise subdivision to the closed simplex on a set $`\sigma` containing the
+  entries of its vertices, sending each vertex $`u` to $`\operatorname{edgewisePoint}(u)`.
+* {forward}`AbstractSimplicialComplex.edgewiseVertexPoint`: a vertex $`a` of a face of the edgewise
+  subdivision, placed at $`\operatorname{edgewisePoint}(a)` in the closed simplex on such a set
+  $`\sigma`.
+* {forward}`AbstractSimplicialComplex.edgewiseSubdivisionRealizationMap`: the canonical continuous
+  map from the realization of the edgewise subdivision to the realization of $`K`.
 
 ## Main results
 
-* `AbstractSimplicialComplex.edgewiseSubdivisionRealizationMap_vertex`: a vertex `u` of the
-  subdivision is sent to `edgewisePoint u`.
-* `AbstractSimplicialComplex.edgewiseSubdivisionRealizationMap_comp_faceInclusion`: on a simplex
-  of the subdivision, the realization map is the face map followed by a face inclusion.
-* `AbstractSimplicialComplex.continuous_edgewiseSubdivisionRealizationMap`: the realization map
-  is continuous.
-* `AbstractSimplicialComplex.edgewiseSubdivisionRealizationMap_injective`: the realization map is
-  injective.
+* {forward}`AbstractSimplicialComplex.edgewiseSubdivisionRealizationMap_vertex`: a vertex $`u` of
+  the subdivision is sent to $`\operatorname{edgewisePoint}(u)`.
+* {forward}`AbstractSimplicialComplex.edgewiseSubdivisionRealizationMap_comp_faceInclusion`: on a
+  simplex of the subdivision, the realization map is the face map followed by a face inclusion.
+* {forward}`AbstractSimplicialComplex.continuous_edgewiseSubdivisionRealizationMap`: the realization
+  map is continuous.
+* {forward}`AbstractSimplicialComplex.edgewiseSubdivisionRealizationMap_injective`: the realization
+  map is injective.
 
 ## References
 
-* H. Freudenthal, *Simplizialzerlegungen von beschränkter Flachheit*, Ann. of Math. 43 (1942),
+* H. Freudenthal, _Simplizialzerlegungen von beschränkter Flachheit_, Ann. of Math. 43 (1942),
   580–582.
-* G. Segal, *Configuration-spaces and iterated loop-spaces*, Invent. Math. 21 (1973), 213–221,
+* G. Segal, _Configuration-spaces and iterated loop-spaces_, Invent. Math. 21 (1973), 213–221,
   Appendix 1.
-* H. Edelsbrunner, D. R. Grayson, *Edgewise subdivision of a simplex*, Discrete Comput. Geom. 24
+* H. Edelsbrunner, D. R. Grayson, _Edgewise subdivision of a simplex_, Discrete Comput. Geom. 24
   (2000), 707–719.
 -/
 
@@ -91,16 +96,17 @@ private theorem linearCombination_edgewisePoint_mem {ρ : Finset (K.EdgewiseVert
   exact edgewisePoint_mem_convexHull u.ne_zero
     (hρσ u (StandardSimplex.support_subset x hu))
 
-/-- The map from the closed simplex on a set `ρ` of vertices of the edgewise subdivision to the
-closed simplex on a set `σ` of vertices of `K` containing all their entries. It is linear in
-barycentric coordinates and sends the vertex `u` to `edgewisePoint u`. -/
+/-- The map from the closed simplex on a set {lean}`ρ` of vertices of the edgewise subdivision to
+the closed simplex on a set {lean}`σ` of vertices of {lean}`K` containing all their entries. It is
+linear in barycentric coordinates and sends the vertex $`u` to {forward_lean}`edgewisePoint u`. -/
 def edgewiseSubdivisionFaceMap {ρ : Finset (K.EdgewiseVertex k)} {σ : Finset ι}
     (hρσ : ∀ u ∈ ρ, ∀ l, u.val l ∈ σ) : StandardSimplex ρ → StandardSimplex σ :=
   fun x => ⟨Finsupp.linearCombination ℝ (fun u : K.EdgewiseVertex k => edgewisePoint u.val) x.val,
       by
     simpa only [coe_image] using linearCombination_edgewisePoint_mem hρσ x⟩
 
-/-- The edgewise face map is the linear combination of the points `edgewisePoint u`. -/
+/-- The edgewise face map is the linear combination of the points {forward_lean}`edgewisePoint u`.
+-/
 @[simp]
 theorem edgewiseSubdivisionFaceMap_val {ρ : Finset (K.EdgewiseVertex k)} {σ : Finset ι}
     (hρσ : ∀ u ∈ ρ, ∀ l, u.val l ∈ σ) (x : StandardSimplex ρ) :
@@ -108,8 +114,9 @@ theorem edgewiseSubdivisionFaceMap_val {ρ : Finset (K.EdgewiseVertex k)} {σ : 
       Finsupp.linearCombination ℝ (fun u : K.EdgewiseVertex k => edgewisePoint u.val) x.val :=
   (rfl)
 
-/-- The coordinates of the edgewise face map: the coordinate at `i` is the combination of the
-coordinates at `i` of the points `edgewisePoint u`, weighted by the barycentric coordinates. -/
+/-- The coordinates of the edgewise face map: the coordinate at {lean}`i` is the combination of the
+coordinates at {lean}`i` of the points {forward_lean}`edgewisePoint u`, weighted by the barycentric
+coordinates. -/
 theorem edgewiseSubdivisionFaceMap_apply {ρ : Finset (K.EdgewiseVertex k)} {σ : Finset ι}
     (hρσ : ∀ u ∈ ρ, ∀ l, u.val l ∈ σ) (x : StandardSimplex ρ) (i : ι) :
     (edgewiseSubdivisionFaceMap hρσ x : ι →₀ ℝ) i = ∑ u ∈ ρ, x.val u * edgewisePoint u.val i := by
@@ -127,14 +134,16 @@ theorem continuous_edgewiseSubdivisionFaceMap {ρ : Finset (K.EdgewiseVertex k)}
     continuous_induced_dom
   exact continuous_finsetSum _ fun u _ => ((continuous_apply u).comp hcoe).mul continuous_const
 
-/-- The vertex `a` of a simplex `ρ` of the edgewise subdivision, placed at `edgewisePoint a` in
-the closed simplex on a set `σ` containing the entries of all vertices of `ρ`. -/
+/-- The vertex {lean}`a` of a simplex {lean}`ρ` of the edgewise subdivision, placed at
+{forward_lean}`edgewisePoint a` in the closed simplex on a set {lean}`σ` containing the entries of
+all vertices of {lean}`ρ`. -/
 def edgewiseVertexPoint {ρ : Finset (K.EdgewiseVertex k)} {σ : Finset ι}
     (hρσ : ∀ u ∈ ρ, ∀ l, u.val l ∈ σ) (a : ρ) : StandardSimplex σ :=
   ⟨edgewisePoint a.val.val, by
     simpa only [coe_image] using edgewisePoint_mem_convexHull a.val.ne_zero (hρσ a.val a.property)⟩
 
-/-- The placed vertex `edgewiseVertexPoint hρσ a` has coordinates `edgewisePoint a`. -/
+/-- The placed vertex {lean}`edgewiseVertexPoint hρσ a` has coordinates
+{forward_lean}`edgewisePoint a`. -/
 @[simp]
 theorem coe_edgewiseVertexPoint {ρ : Finset (K.EdgewiseVertex k)} {σ : Finset ι}
     (hρσ : ∀ u ∈ ρ, ∀ l, u.val l ∈ σ) (a : ρ) :
@@ -142,7 +151,7 @@ theorem coe_edgewiseVertexPoint {ρ : Finset (K.EdgewiseVertex k)} {σ : Finset 
   (rfl)
 
 /-- The coordinates of the edgewise face map are the combinations of the coordinates of the placed
-vertices `edgewiseVertexPoint hρσ a`, weighted by the barycentric coordinates. -/
+vertices {name}`edgewiseVertexPoint` {lean}`hρσ` $`a`, weighted by the barycentric coordinates. -/
 theorem edgewiseSubdivisionFaceMap_apply_eq_sum_edgewiseVertexPoint
     {ρ : Finset (K.EdgewiseVertex k)} {σ : Finset ι} (hρσ : ∀ u ∈ ρ, ∀ l, u.val l ∈ σ)
     (x : StandardSimplex ρ) (i : ι) :
@@ -154,7 +163,7 @@ theorem edgewiseSubdivisionFaceMap_apply_eq_sum_edgewiseVertexPoint
 
 /-! ### The realization map -/
 
-/-- Every entry of a vertex of `ρ` is an entry of some vertex of `ρ`. -/
+/-- Every entry of a vertex of {lean}`ρ` is an entry of some vertex of {lean}`ρ`. -/
 private theorem mem_biUnion_image (ρ : Finset (K.EdgewiseVertex k)) :
     ∀ u ∈ ρ, ∀ l, u.val l ∈ ρ.biUnion fun u => univ.image u.val :=
   fun u hu l => mem_biUnion.mpr ⟨u, hu, mem_image_of_mem _ (mem_univ l)⟩
@@ -168,30 +177,32 @@ private theorem linearCombination_edgewisePoint_mem_realization
       ⟨x.val, by simpa only [carrier_val] using mem_convexHull_carrier _ x⟩⟩
 
 variable (K k) in
-/-- The canonical map from the realization of the `k`-th edgewise subdivision of `K` to the
-realization of `K`. It sends each vertex `u` of the subdivision to `edgewisePoint u`, the average
-of its entries, and is linear in barycentric coordinates on every simplex. -/
+/-- The canonical map from the realization of the {lean}`k`-th edgewise subdivision of {lean}`K` to
+the realization of {lean}`K`. It sends each vertex $`u` of the subdivision to
+{forward_lean}`edgewisePoint u`, the average of its entries, and is linear in barycentric
+coordinates on every simplex. -/
 def edgewiseSubdivisionRealizationMap :
     Realization (K.edgewiseSubdivision k) → Realization K :=
   fun x => ⟨(K.edgewiseSubdivision k).linearExtension (fun u => edgewisePoint u.val) x,
     by simpa only [linearExtension_apply] using linearCombination_edgewisePoint_mem_realization x⟩
 
-/-- The edgewise realization map is the linear combination of the points `edgewisePoint u`. -/
+/-- The edgewise realization map is the linear combination of the points
+{forward_lean}`edgewisePoint u`. -/
 @[simp]
 theorem edgewiseSubdivisionRealizationMap_val (x : Realization (K.edgewiseSubdivision k)) :
     (edgewiseSubdivisionRealizationMap K k x : ι →₀ ℝ) =
       Finsupp.linearCombination ℝ (fun u : K.EdgewiseVertex k => edgewisePoint u.val) x.val :=
   linearExtension_apply _ x
 
-/-- A vertex `u` of the edgewise subdivision is sent to `edgewisePoint u`, the average of its
-entries. -/
+/-- A vertex {lean}`u` of the edgewise subdivision is sent to {forward_lean}`edgewisePoint u`, the
+average of its entries. -/
 theorem edgewiseSubdivisionRealizationMap_vertex (u : K.EdgewiseVertex k) :
     (edgewiseSubdivisionRealizationMap K k (vertex _ u) : ι →₀ ℝ) = edgewisePoint u.val := by
   simp
 
-/-- On a simplex `ρ` of the edgewise subdivision whose vertices have their entries in a face `σ`
-of `K`, the edgewise realization map is the edgewise face map followed by the face inclusion
-of `σ`. -/
+/-- On a simplex {lean}`ρ` of the edgewise subdivision whose vertices have their entries in a face
+{lean}`σ` of {lean}`K`, the edgewise realization map is the edgewise face map followed by the face
+inclusion of {lean}`σ`. -/
 theorem edgewiseSubdivisionRealizationMap_comp_faceInclusion (ρ : Face (K.edgewiseSubdivision k))
     (σ : Face K) (hρσ : ∀ u ∈ ρ.val, ∀ l, u.val l ∈ σ.val) :
     edgewiseSubdivisionRealizationMap K k ∘ faceInclusion _ ρ =
@@ -228,8 +239,9 @@ theorem continuous_edgewiseSubdivisionRealizationMap :
 
 /-! ### Injectivity -/
 
-/-- `k` times the coordinate sum over the vertices `≤ i` of the image of a point of the edgewise
-subdivision is the combination of the numbers of entries `≤ i` of the vertices of its carrier. -/
+/-- {lean}`k` times the coordinate sum over the vertices $`\le i` of the image of a point of the
+edgewise subdivision is the combination of the numbers of entries $`\le i` of the vertices of its
+carrier. -/
 private theorem mul_sum_le_edgewiseSubdivisionRealizationMap
     (x : Realization (K.edgewiseSubdivision k)) (i : ι) :
     (k : ℝ) * Finsupp.linearCombination ℝ (fun j : ι => if j ≤ i then (1 : ℝ) else 0)
@@ -243,9 +255,10 @@ private theorem mul_sum_le_edgewiseSubdivisionRealizationMap
   field_simp
 
 open scoped Classical in
-/-- Let `c` be a count function on the vertices of the carrier of `x`, `u` a vertex of the carrier,
-with `c u ≤ c w ≤ c u + 1` below `u` and `c` constant above `u`. Then the weighted deviation of
-`c` from `c u` lies in `[0, ∑ w < u, x w]`. -/
+/-- Let {lean}`c` be a count function on the vertices of the carrier of {lean}`x`, {lean}`u` a
+vertex of the carrier, with $`c u \le c w \le c u + 1` below {lean}`u` and {lean}`c` constant above
+{lean}`u`. Then the weighted deviation of {lean}`c` from {lean}`c u` lies in
+$`[0, \sum_{w < u} x(w)]`. -/
 private theorem deviation_bounds_of_forall_card_eq (x : Realization (K.edgewiseSubdivision k))
     {u : K.EdgewiseVertex k} (hu : u ∈ x.val.support) (c : K.EdgewiseVertex k → ℕ)
     (hbelow : ∀ w ∈ x.val.support, w ≤ u → c u ≤ c w ∧ c w ≤ c u + 1)
@@ -271,10 +284,10 @@ private theorem deviation_bounds_of_forall_card_eq (x : Realization (K.edgewiseS
   exact ⟨sum_nonneg fun w hw => (hD w hw).1, h₂⟩
 
 open scoped Classical in
-/-- Let `c` be a count function on the vertices of the carrier of `x`, `u < w'` vertices of the
-carrier with `c w' ≠ c u` and `c w ≤ c w' + 1` on the carrier, `c u ≤ c w ≤ c u + 1` below `u`, and
-`c w ≤ c u ≤ c w + 1` above `u`. Then the weighted deviation of `c` from `c u` lies in
-`[-∑ w > u, x w, 0]`. -/
+/-- Let {lean}`c` be a count function on the vertices of the carrier of {lean}`x`, $`u < w'`
+vertices of the carrier with {lean}`c w' ≠ c u` and $`c w \le c w' + 1` on the carrier,
+$`c u \le c w \le c u + 1` below {lean}`u`, and $`c w \le c u \le c w + 1` above {lean}`u`. Then the
+weighted deviation of {lean}`c` from {lean}`c u` lies in $`[-\sum_{w > u} x(w), 0]`. -/
 private theorem deviation_bounds_of_exists_card_ne (x : Realization (K.edgewiseSubdivision k))
     {u : K.EdgewiseVertex k} (hu : u ∈ x.val.support) (c : K.EdgewiseVertex k → ℕ)
     (hbelow : ∀ w ∈ x.val.support, w ≤ u → c u ≤ c w ∧ c w ≤ c u + 1)
@@ -310,10 +323,10 @@ private theorem deviation_bounds_of_exists_card_ne (x : Realization (K.edgewiseS
   exact ⟨h₁, sum_nonpos fun w hw => (hD w hw).2⟩
 
 open scoped Classical in
-/-- Let `x` be a point of the edgewise subdivision, `u` a vertex of its carrier, and `θ` an offset
-in the interval `[∑ w < u, x w, ∑ w ≤ u, x w)`. Then `k` times the coordinate sum over the
-vertices `≤ i` of the image of `x`, minus `θ`, lies in `(c - 1, c]`, where `c` is the number of
-entries of `u` that are `≤ i`. -/
+/-- Let {lean}`x` be a point of the edgewise subdivision, {lean}`u` a vertex of its carrier, and
+{lean}`θ` an offset in the interval $`[\sum_{w < u} x(w), \sum_{w \le u} x(w))`. Then {lean}`k`
+times the coordinate sum over the vertices $`\le i` of the image of {lean}`x`, minus {lean}`θ`, lies
+in $`(c - 1, c]`, where $`c` is the number of entries of {lean}`u` that are $`\le i`. -/
 private theorem card_sub_one_lt_and_le (x : Realization (K.edgewiseSubdivision k))
     {u : K.EdgewiseVertex k} (hu : u ∈ x.val.support) {θ : ℝ}
     (hθ : ∑ w ∈ x.val.support with w < u, x.val w ≤ θ)
@@ -363,8 +376,8 @@ private theorem card_sub_one_lt_and_le (x : Realization (K.edgewiseSubdivision k
     constructor <;> linarith
 
 open scoped Classical in
-/-- The intervals `[∑ w < u, x w, ∑ w ≤ u, x w)`, for the vertices `u` of the carrier of a point
-`x` of the edgewise subdivision, cover `[0, 1)`. -/
+/-- The intervals $`[\sum_{w < u} x(w), \sum_{w \le u} x(w))`, for the vertices $`u` of the carrier
+of a point {lean}`x` of the edgewise subdivision, cover $`[0, 1)`. -/
 private theorem exists_mem_support_sum_le_lt (x : Realization (K.edgewiseSubdivision k))
     {θ : ℝ} (hθ₀ : 0 ≤ θ) (hθ₁ : θ < 1) :
     ∃ u ∈ x.val.support, ∑ w ∈ x.val.support with w < u, x.val w ≤ θ ∧
@@ -416,9 +429,9 @@ private theorem exists_mem_support_sum_le_lt (x : Realization (K.edgewiseSubdivi
       exact hlt
     exact huw.not_ge (hu.2 (mem_filter.mpr ⟨hws, hwθ⟩) huw.le)
 
-/-- A vertex of the edgewise subdivision is determined by a real vector `z` and an offset `θ` for
-which, for every `i`, `z i - θ` lies in `(c - 1, c]`, where `c` is the number of its entries
-`≤ i`. -/
+/-- A vertex of the edgewise subdivision is determined by a real vector {lean}`z` and an offset
+{lean}`θ` for which, for every $`i`, $`z i - \theta` lies in $`(c - 1, c]`, where $`c` is the number
+of its entries $`\le i`. -/
 private theorem eq_of_card_sub_one_lt_and_le {u w : K.EdgewiseVertex k} {z : ι → ℝ} {θ : ℝ}
     (hu : ∀ i, (#{l | u.val l ≤ i} : ℝ) - 1 < z i - θ ∧ z i - θ ≤ #{l | u.val l ≤ i})
     (hw : ∀ i, (#{l | w.val l ≤ i} : ℝ) - 1 < z i - θ ∧ z i - θ ≤ #{l | w.val l ≤ i}) :
@@ -438,9 +451,9 @@ private theorem eq_of_card_sub_one_lt_and_le {u w : K.EdgewiseVertex k} {z : ι 
   exact le_antisymm (hle u w hu hw) (hle w u hw hu)
 
 open scoped Classical in
-/-- If two points of the edgewise subdivision have the same image, then every vertex `u` of the
-carrier of the first is a vertex of the carrier of the second, and its interval
-`[∑ w < u, x w, ∑ w ≤ u, x w)` for the first is contained in that for the second. -/
+/-- If two points of the edgewise subdivision have the same image, then every vertex {lean}`u` of
+the carrier of the first is a vertex of the carrier of the second, and its interval
+$`[\sum_{w < u} x(w), \sum_{w \le u} x(w))` for the first is contained in that for the second. -/
 private theorem mem_support_and_Ico_subset {x x' : Realization (K.edgewiseSubdivision k)}
     (h : edgewiseSubdivisionRealizationMap K k x = edgewiseSubdivisionRealizationMap K k x')
     {u : K.EdgewiseVertex k} (hu : u ∈ x.val.support) :
@@ -472,9 +485,9 @@ private theorem mem_support_and_Ico_subset {x x' : Realization (K.edgewiseSubdiv
   exact ⟨(key _ ⟨le_rfl, lt_add_of_pos_right _ (Realization.pos_of_mem_support _ x hu)⟩).1,
     fun θ hθ => (key θ hθ).2⟩
 
-/-- The edgewise realization map is injective: a point of the realization of `K` determines the
-simplex of the edgewise subdivision carrying a preimage, and its barycentric coordinates
-there. -/
+/-- The edgewise realization map is injective: a point of the realization of {lean}`K` determines
+the simplex of the edgewise subdivision carrying a preimage, and its barycentric coordinates there.
+-/
 theorem edgewiseSubdivisionRealizationMap_injective :
     Function.Injective (edgewiseSubdivisionRealizationMap K k) := by
   classical

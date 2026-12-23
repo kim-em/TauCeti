@@ -9,29 +9,35 @@ public import Mathlib.Topology.CWComplex.Classical.Basic
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Cell
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.CWComplex.CharacteristicMap
 public import TauCeti.Topology.CWComplex.Classical.Skeleton.CellMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The CW structure on a simplicial realization
 
 The weak geometric realization of an abstract simplicial complex is a classical CW complex.
-Its `n`-cells are the nonempty faces with `n + 1` vertices, and the characteristic map of a
+Its $`n`-cells are the nonempty faces with $`n + 1` vertices, and the characteristic map of a
 cell is the ball parametrization of its closed simplex.  The boundary sphere lands in the
 proper subfaces, while the open ball consists of the points whose barycentric support is the
 whole face.
 
-A linear order on the vertex type chooses one enumeration of each face.  This avoids duplicate
-cells and fixes the orientations of the characteristic maps.  The resulting open and closed
-cells themselves depend only on the underlying faces.  The equivalence `realizationCellEquiv`
-identifies the cells of `realizationCWComplex K` with `RealizationCell K`, through which its open
-cells, closed cells, and cell frontiers are described by barycentric supports.  In positive
-dimensions, each frontier is the union of its codimension-one closed cells.  The CW
-filtration stage `skeletonLT n` consists of points with at most `n` nonzero barycentric
-coordinates.  The attaching maps are injective, so this CW structure is regular.
+A linear order on the vertex type chooses one enumeration of each face. This avoids duplicate cells
+and fixes the orientations of the characteristic maps. The resulting open and closed cells
+themselves depend only on the underlying faces. The equivalence
+{forward (full := AbstractSimplicialComplex.realizationCellEquiv)}`realizationCellEquiv` identifies
+the cells of
+{forward_lean (ns := AbstractSimplicialComplex)}`realizationCWComplex K` with
+{forward_lean (ns := AbstractSimplicialComplex.RealizationCell)}`RealizationCell K`, through which
+its open cells, closed cells, and cell frontiers are described by barycentric supports. In positive
+dimensions, each frontier is the union of its codimension-one closed cells. The CW filtration stage
+$`\operatorname{skeletonLT}(n)` consists of points with at most $`n` nonzero barycentric
+coordinates. The attaching maps are injective, so this CW structure is regular.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Chapter 0 (simplicial complexes as CW complexes).
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Chapter 2.
+* A. Hatcher, _Algebraic Topology_, Chapter 0 (simplicial complexes as CW complexes).
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Chapter 2.
 -/
 
 public section
@@ -166,8 +172,8 @@ private theorem mapsTo_characteristicMap (K : AbstractSimplicialComplex ι) (n :
   rw [RealizationCell.image_characteristicMap_closedBall]
   exact Finset.Subset.rfl
 
-/-- The classical CW structure on a weak simplicial realization.  Its `n`-cells are the faces
-with `n + 1` vertices, enumerated increasingly, and its characteristic maps are the canonical
+/-- The classical CW structure on a weak simplicial realization.  Its $`n`-cells are the faces
+with $`n + 1` vertices, enumerated increasingly, and its characteristic maps are the canonical
 closed-simplex parametrizations by sup-norm balls. -/
 @[instance_reducible]
 def realizationCWComplex (K : AbstractSimplicialComplex ι) :
@@ -214,20 +220,22 @@ def realizationCWComplex (K : AbstractSimplicialComplex ι) :
     rw [RealizationCell.image_characteristicMap_closedBall]
     exact Finset.Subset.rfl
 
-/-- The `n`-cells of `realizationCWComplex K` are the faces of `K` with `n + 1` vertices. -/
+/-- The {lean}`n`-cells of {lean}`realizationCWComplex K` are the faces of {lean}`K` with $`n + 1`
+vertices. -/
 def realizationCellEquiv (K : AbstractSimplicialComplex ι) (n : ℕ) :
     (letI := realizationCWComplex K; RelCWComplex.cell (univ : Set (Realization K)) n) ≃
       RealizationCell K n :=
   Equiv.refl _
 
-/-- The characteristic maps of `realizationCWComplex K` are those of its simplicial cells. -/
+/-- The characteristic maps of {lean}`realizationCWComplex K` are those of its simplicial cells. -/
 theorem map_realizationCellEquiv_symm (K : AbstractSimplicialComplex ι) {n : ℕ}
     (c : RealizationCell K n) :
     letI := realizationCWComplex K
     RelCWComplex.map n ((realizationCellEquiv K n).symm c) = c.characteristicMap :=
   (rfl)
 
-/-- The open cells of `realizationCWComplex K` are the points whose support is the cell's face. -/
+/-- The open cells of {lean}`realizationCWComplex K` are the points whose support is the cell's
+face. -/
 @[simp]
 theorem openCell_realizationCellEquiv_symm (K : AbstractSimplicialComplex ι) {n : ℕ}
     (c : RealizationCell K n) :
@@ -236,7 +244,8 @@ theorem openCell_realizationCellEquiv_symm (K : AbstractSimplicialComplex ι) {n
       {x : Realization K | x.val.support = c.val.val} :=
   c.image_characteristicMap_ball
 
-/-- The closed cells of `realizationCWComplex K` are the closed simplices of the cell's face. -/
+/-- The closed cells of {lean}`realizationCWComplex K` are the closed simplices of the cell's face.
+-/
 @[simp]
 theorem closedCell_realizationCellEquiv_symm (K : AbstractSimplicialComplex ι) {n : ℕ}
     (c : RealizationCell K n) :
@@ -245,7 +254,8 @@ theorem closedCell_realizationCellEquiv_symm (K : AbstractSimplicialComplex ι) 
       {x : Realization K | x.val.support ⊆ c.val.val} :=
   c.image_characteristicMap_closedBall
 
-/-- The cell frontiers of `realizationCWComplex K` are the proper subfaces of the cell's face. -/
+/-- The cell frontiers of {lean}`realizationCWComplex K` are the proper subfaces of the cell's face.
+-/
 @[simp]
 theorem cellFrontier_realizationCellEquiv_symm (K : AbstractSimplicialComplex ι) {n : ℕ}
     (c : RealizationCell K n) :
@@ -268,7 +278,7 @@ theorem cellFrontier_realizationCellEquiv_symm_eq_iUnion_face
     closedCell_realizationCellEquiv_symm, Set.mem_ofPred_eq, Set.mem_iUnion]
   exact (c.exists_subset_face_iff_ssubset x.val.support).symm
 
-/-- Stage `n` of the CW filtration consists exactly of points with at most `n` nonzero
+/-- Stage {lean}`n` of the CW filtration consists exactly of points with at most {lean}`n` nonzero
 barycentric coordinates. Stage zero is empty and stage infinity is the whole realization. -/
 @[simp]
 theorem skeletonLT_realizationCWComplex (K : AbstractSimplicialComplex ι) (n : ℕ∞) :
@@ -311,7 +321,7 @@ namespace TauCeti
 variable {ι : Type*} [LinearOrder ι]
 variable {K : _root_.AbstractSimplicialComplex ι} {n : ℕ}
 
-/-- **Simplicial realizations are regular CW complexes**: the attaching map of every simplicial
+/-- *Simplicial realizations are regular CW complexes*: the attaching map of every simplicial
 cell is injective, since its characteristic map is injective on the closed ball. -/
 theorem cellAttachingMap_realization_injective
     (c : _root_.AbstractSimplicialComplex.RealizationCell K n) :

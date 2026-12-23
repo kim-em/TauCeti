@@ -11,46 +11,51 @@ public import Mathlib.SetTheory.Cardinal.HasCardinalLT
 public import TauCeti.AlgebraicTopology.SimplicialSet.Discrete
 public import TauCeti.AlgebraicTopology.SimplicialSet.Nerve.Coslice
 public import TauCeti.CategoryTheory.Presentable.IsCardinalFiltered
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cardinal filtered simplicial sets
 
-Let `κ` be a cardinal. A simplicial set is `κ`-small when it has fewer than `κ` nondegenerate
-simplices, and a simplicial set `K` is `κ`-filtered when every map `Y ⟶ K` from a `κ`-small
-simplicial set `Y` extends along the inclusion `Y ⟶ Y ⋆ Δ[0]` into the cone on `Y`. Thus every
-`κ`-small diagram in `K` has a cocone in `K`. This is the quasicategorical notion of a `κ`-filtered
-diagram shape, the analogue for simplicial sets of Mathlib's `CategoryTheory.IsCardinalFiltered`:
-`κ`-filtered colimits, `κ`-compact objects and accessible quasicategories are defined through it.
+Let $`\kappa` be a cardinal. A simplicial set is $`\kappa`-small when it has fewer than $`\kappa`
+nondegenerate simplices, and a simplicial set $`K` is $`\kappa`-filtered when every map
+$`Y \longrightarrow K` from a $`\kappa`-small simplicial set $`Y` extends along the inclusion
+$`Y \longrightarrow Y \star \Delta[0]` into the cone on $`Y`. Thus every $`\kappa`-small diagram in
+$`K` has a cocone in $`K`. This is the quasicategorical notion of a $`\kappa`-filtered diagram
+shape, the analogue for simplicial sets of Mathlib's {name}`CategoryTheory.IsCardinalFiltered`:
+$`\kappa`-filtered colimits, $`\kappa`-compact objects and accessible quasicategories are defined
+through it.
 
-For the empty simplicial set `Y` the condition asks for a vertex of `K`; for `Y` a set of fewer
-than `κ` points it asks for a common target of edges out of these vertices
-(`SSet.IsCardinalFiltered.exists_edge`). Nondegenerate simplices are counted, not all simplices:
-the standard simplex `Δ[n]` has infinitely many simplices but finitely many nondegenerate ones,
-so it is `κ`-small for every infinite `κ`.
+For the empty simplicial set $`Y` the condition asks for a vertex of $`K`; for $`Y` a set of fewer
+than $`\kappa` points it asks for a common target of edges out of these vertices
+({forward}`SSet.IsCardinalFiltered.exists_edge`). Nondegenerate simplices are counted, not all
+simplices: the standard simplex $`\Delta[n]` has infinitely many simplices but finitely many
+nondegenerate ones, so it is $`\kappa`-small for every infinite $`\kappa`.
 
-For the nerve of a preorder `P`, a cocone on a diagram amounts to an upper bound of its vertices,
-since simplices of the nerve are determined by their vertices; accordingly the nerve of `P` is
-`κ`-filtered exactly when every subset of `P` with fewer than `κ` elements is bounded above
-(`SSet.isCardinalFiltered_nerve_iff`).
+For the nerve of a preorder $`P`, a cocone on a diagram amounts to an upper bound of its vertices,
+since simplices of the nerve are determined by their vertices; accordingly the nerve of $`P` is
+$`\kappa`-filtered exactly when every subset of $`P` with fewer than $`\kappa` elements is bounded
+above ({forward}`SSet.isCardinalFiltered_nerve_iff`).
 
 ## Main declarations
 
-* `SSet.IsCardinalFiltered K κ`: the simplicial set `K` is `κ`-filtered.
-* `SSet.IsCardinalFiltered.exists_edge`: in a `κ`-filtered simplicial set, every family of fewer
-  than `κ` vertices has edges to a common vertex.
-* `SSet.isCardinalFiltered_of_isTerminal`: a terminal simplicial set, such as `Δ[0]`, is
-  `κ`-filtered.
-* `SSet.isCardinalFiltered_nerve_iff`: the nerve of a preorder is `κ`-filtered if and only if its
-  subsets with fewer than `κ` elements are bounded above.
-* `SSet.isCardinalFiltered_nerve_iff_isCardinalFiltered`: for a regular cardinal `κ`, the nerve of a
-  preorder is `κ`-filtered if and only if the preorder is a `κ`-filtered category in the sense of
-  Mathlib's `CategoryTheory.IsCardinalFiltered`.
-* `SSet.not_isCardinalFiltered_nerve_discrete`: the nerve of a discrete category with two distinct
-  objects is not `κ`-filtered for `κ > 2`.
+* {forward_lean}`SSet.IsCardinalFiltered K κ`: the simplicial set $`K` is $`\kappa`-filtered.
+* {forward}`SSet.IsCardinalFiltered.exists_edge`: in a $`\kappa`-filtered simplicial set, every
+  family of fewer than $`\kappa` vertices has edges to a common vertex.
+* {forward}`SSet.isCardinalFiltered_of_isTerminal`: a terminal simplicial set, such as $`\Delta[0]`,
+  is $`\kappa`-filtered.
+* {forward}`SSet.isCardinalFiltered_nerve_iff`: the nerve of a preorder is $`\kappa`-filtered if and
+  only if its subsets with fewer than $`\kappa` elements are bounded above.
+* {forward}`SSet.isCardinalFiltered_nerve_iff_isCardinalFiltered`: for a regular cardinal $`\kappa`,
+  the nerve of a preorder is $`\kappa`-filtered if and only if the preorder is a $`\kappa`-filtered
+  category in the sense of Mathlib's {name}`CategoryTheory.IsCardinalFiltered`.
+* {forward}`SSet.not_isCardinalFiltered_nerve_discrete`: the nerve of a discrete category with two
+  distinct objects is not $`\kappa`-filtered for $`\kappa > 2`.
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, Definition 5.3.1.7 and Example 5.3.1.8.
+* J. Lurie, _Higher Topos Theory_, Definition 5.3.1.7 and Example 5.3.1.8.
 -/
 
 public section
@@ -61,8 +66,9 @@ universe w u
 
 namespace SSet
 
-/-- A simplicial set `K` is `κ`-filtered if every map `Y ⟶ K` from a simplicial set `Y` with fewer
-than `κ` nondegenerate simplices extends to the cone `Y ⋆ Δ[0]`, along the inclusion of `Y`. -/
+/-- A simplicial set {lean}`K` is {lean}`κ`-filtered if every map $`Y \longrightarrow K` from a
+simplicial set $`Y` with fewer than {lean}`κ` nondegenerate simplices extends to the cone
+$`Y \star \Delta[0]`, along the inclusion of $`Y`. -/
 class IsCardinalFiltered (K : SSet.{u}) (κ : Cardinal.{w}) : Prop where
   exists_join_extension ⦃Y : SSet.{u}⦄ (hY : HasCardinalLT Y.N κ) (f : Y ⟶ K) :
     ∃ F : join Y Δ[0] ⟶ K, join.inl Y Δ[0] ≫ F = f
@@ -71,20 +77,20 @@ variable {K L : SSet.{u}} {κ : Cardinal.{w}}
 
 namespace IsCardinalFiltered
 
-/-- A `κ`-filtered simplicial set is `κ'`-filtered for every `κ' ≤ κ`. -/
+/-- A {lean}`κ`-filtered simplicial set is {lean}`κ'`-filtered for every $`\kappa' \le \kappa`. -/
 lemma of_le (K : SSet.{u}) {κ' : Cardinal.{w}} [K.IsCardinalFiltered κ] (h : κ' ≤ κ) :
     K.IsCardinalFiltered κ' where
   exists_join_extension _ hY f := exists_join_extension (hY.of_le h) f
 
-/-- Being `κ`-filtered is invariant under isomorphism. -/
+/-- Being {lean}`κ`-filtered is invariant under isomorphism. -/
 lemma of_iso [K.IsCardinalFiltered κ] (e : K ≅ L) : L.IsCardinalFiltered κ where
   exists_join_extension _ hY f := by
     obtain ⟨F, hF⟩ := exists_join_extension (K := K) hY (f ≫ e.inv)
     exact ⟨F ≫ e.hom, by rw [← Category.assoc, hF, Category.assoc, e.inv_hom_id,
       Category.comp_id]⟩
 
-/-- In a `κ`-filtered simplicial set, every family of fewer than `κ` vertices has edges to a
-common vertex: these are the cones on discrete diagrams. -/
+/-- In a {lean}`κ`-filtered simplicial set, every family of fewer than {lean}`κ` vertices has edges
+to a common vertex: these are the cones on discrete diagrams. -/
 theorem exists_edge [K.IsCardinalFiltered κ] {ι : Type u} (hι : HasCardinalLT ι κ)
     (x : ι → K _⦋0⦌) : ∃ z : K _⦋0⦌, ∀ i, Nonempty (K.Edge (x i) z) := by
   -- Extend the map from the discrete simplicial set on `ι` to its cone.
@@ -97,8 +103,8 @@ theorem exists_edge [K.IsCardinalFiltered κ] {ι : Type u} (hι : HasCardinalLT
     (stdSimplex.obj₀Equiv.symm 0)).map F).ofEq ?_ rfl
   rw [← constHomEquiv_symm_app_zero ι x i, ← hF, comp_app, ConcreteCategory.comp_apply]
 
-/-- A `κ`-filtered simplicial set has a vertex if `κ` is nonzero: the empty diagram has a
-cocone. -/
+/-- A {lean}`κ`-filtered simplicial set has a vertex if {lean}`κ` is nonzero: the empty diagram has
+a cocone. -/
 theorem nonempty [K.IsCardinalFiltered κ] (hκ : κ ≠ 0) : Nonempty (K _⦋0⦌) := by
   have hι : HasCardinalLT PEmpty.{u + 1} κ := by
     rw [HasCardinalLT, Cardinal.mk_eq_zero, Cardinal.lift_zero]
@@ -107,15 +113,15 @@ theorem nonempty [K.IsCardinalFiltered κ] (hκ : κ ≠ 0) : Nonempty (K _⦋0�
 
 end IsCardinalFiltered
 
-/-- A terminal simplicial set, such as `Δ[0]`, is `κ`-filtered for every `κ`. -/
+/-- A terminal simplicial set, such as $`\Delta[0]`, is {lean}`κ`-filtered for every {lean}`κ`. -/
 lemma isCardinalFiltered_of_isTerminal (hK : IsTerminal K) : K.IsCardinalFiltered κ where
   exists_join_extension _ _ _ := ⟨hK.from _, hK.hom_ext _ _⟩
 
-/-- The standard `0`-simplex is `κ`-filtered for every `κ`. -/
+/-- The standard $`0`-simplex is {lean}`κ`-filtered for every {lean}`κ`. -/
 instance isCardinalFiltered_stdSimplex_zero : (Δ[0] : SSet.{u}).IsCardinalFiltered κ :=
   isCardinalFiltered_of_isTerminal SSet.stdSimplex.isTerminalObj₀
 
-/-- The empty simplicial set is not `κ`-filtered for nonzero `κ`. -/
+/-- The empty simplicial set is not {lean}`κ`-filtered for nonzero {lean}`κ`. -/
 lemma not_isCardinalFiltered_of_isEmpty (hK : IsEmpty (K _⦋0⦌)) (hκ : κ ≠ 0) :
     ¬ K.IsCardinalFiltered κ := fun _ ↦
   hK.false (IsCardinalFiltered.nonempty hκ).some
@@ -124,8 +130,8 @@ section Preorder
 
 variable {P : Type u} [Preorder P]
 
-/-- The nerve of a preorder `P` is `κ`-filtered if and only if every subset of `P` with fewer than
-`κ` elements is bounded above. -/
+/-- The nerve of a preorder {lean}`P` is {lean}`κ`-filtered if and only if every subset of {lean}`P`
+with fewer than {lean}`κ` elements is bounded above. -/
 theorem isCardinalFiltered_nerve_iff :
     (nerve P).IsCardinalFiltered κ ↔ ∀ s : Set P, HasCardinalLT s κ → BddAbove s := by
   refine ⟨fun _ s hs ↦ ?_, fun h ↦ ⟨fun Y hY f ↦ ?_⟩⟩
@@ -143,17 +149,17 @@ theorem isCardinalFiltered_nerve_iff :
   exact ⟨_, (coslice.objEquiv
     ((nerve.upperBoundsCosliceIso f).hom.app (op ⦋0⦌) (nerveEquiv.symm ⟨b, hb⟩))).property⟩
 
-/-- For a regular cardinal `κ`, the nerve of a preorder `P` is `κ`-filtered as a simplicial set
-exactly when `P` is a `κ`-filtered category in the sense of Mathlib's
-`CategoryTheory.IsCardinalFiltered`. -/
+/-- For a regular cardinal {lean}`κ`, the nerve of a preorder {lean}`P` is {lean}`κ`-filtered as a
+simplicial set exactly when {lean}`P` is a {lean}`κ`-filtered category in the sense of Mathlib's
+{name}`CategoryTheory.IsCardinalFiltered`. -/
 theorem isCardinalFiltered_nerve_iff_isCardinalFiltered [Fact κ.IsRegular] :
     (nerve P).IsCardinalFiltered κ ↔ CategoryTheory.IsCardinalFiltered P κ := by
   rw [isCardinalFiltered_nerve_iff, isCardinalFiltered_preorder_iff]
 
 end Preorder
 
-/-- The nerve of a discrete category with two distinct objects is not `κ`-filtered for `κ > 2`: two
-distinct objects have no common target. -/
+/-- The nerve of a discrete category with two distinct objects is not {lean}`κ`-filtered for
+$`\kappa > 2`: two distinct objects have no common target. -/
 theorem not_isCardinalFiltered_nerve_discrete {α : Type u} [Nontrivial α]
     (hκ : HasCardinalLT Bool κ) : ¬ (nerve (Discrete α)).IsCardinalFiltered κ := fun _ ↦ by
   obtain ⟨a, b, hab⟩ := exists_pair_ne α

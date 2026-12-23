@@ -7,24 +7,27 @@ module
 
 public import Mathlib.AlgebraicTopology.RelativeCellComplex.Basic
 public import TauCeti.AlgebraicTopology.RelativeCellComplex.AttachCells
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functoriality and reindexing of relative cell complexes
 
 A colimit-preserving functor carries relative cell complexes to relative cell complexes
-(`HomotopicalAlgebra.RelativeCellComplex.map`), preserving the indexing of cells
-(`HomotopicalAlgebra.RelativeCellComplex.mapCellsEquiv`,
-`HomotopicalAlgebra.RelativeCellComplex.mapAttachCellsEquiv`) and acting on each cell inclusion by
-applying the functor (`HomotopicalAlgebra.RelativeCellComplex.map_cells_ι`).
+({forward}`HomotopicalAlgebra.RelativeCellComplex.map`), preserving the indexing of cells
+({forward}`HomotopicalAlgebra.RelativeCellComplex.mapCellsEquiv`,
+{forward}`HomotopicalAlgebra.RelativeCellComplex.mapAttachCellsEquiv`) and acting on each cell
+inclusion by applying the functor ({forward}`HomotopicalAlgebra.RelativeCellComplex.map_cells_ι`).
 
 This file also extends Mathlib's arrow-isomorphism transport and cell-type reindexing from
 individual cell attachments and transfinite compositions to relative cell complexes:
-* `HomotopicalAlgebra.RelativeCellComplex.ofArrowIso`: transports a relative cell complex along an
-  isomorphism of arrows `Arrow.mk f ≅ Arrow.mk f'`, composing each cell inclusion with the target
-  isomorphism.
-* `HomotopicalAlgebra.RelativeCellComplex.reindexCellTypes`: replaces the family of basic cells
-  along arrow isomorphisms, precomposing each cell inclusion with the inverse of the corresponding
-  target isomorphism.
+* {forward}`HomotopicalAlgebra.RelativeCellComplex.ofArrowIso`: transports a relative cell complex
+  along an isomorphism of arrows $`\mathrm{Arrow.mk}(f) \cong \mathrm{Arrow.mk}(f')`, composing
+  each cell inclusion with the target isomorphism.
+* {forward}`HomotopicalAlgebra.RelativeCellComplex.reindexCellTypes`: replaces the family of basic
+  cells along arrow isomorphisms, precomposing each cell inclusion with the inverse of the
+  corresponding target isomorphism.
 
 Together these operations transfer cell decompositions across adjunctions, such as pushing the
 skeletal cell complex of a simplicial set forward along geometric realization to obtain a
@@ -32,9 +35,9 @@ categorical CW structure.
 
 ## References
 
-* M. Hovey, *Model Categories*, Mathematical Surveys and Monographs 63, American Mathematical
+* M. Hovey, _Model Categories_, Mathematical Surveys and Monographs 63, American Mathematical
   Society, 1999, Section 2.1.
-* R. Fritsch and R. Piccinini, *Cellular Structures in Topology*, Cambridge University Press, 1990.
+* R. Fritsch and R. Piccinini, _Cellular Structures in Topology_, Cambridge University Press, 1990.
 -/
 
 public section
@@ -64,15 +67,16 @@ variable (F : C ⥤ D) [PreservesWellOrderContinuousOfShape J F] [PreservesColim
   [∀ j hj, PreservesColimit (Discrete.functor fun i ↦ B j ((c.attachCells j hj).π i)) F]
   [∀ j hj, PreservesColimit (span (c.attachCells j hj).g₁ (c.attachCells j hj).m) F]
 
-/-- Push a relative cell complex forward along a functor preserving the relevant colimits.
-The stages are the images of the stages of `c`, and at each step `(c.map F).attachCells j hj` has
-the same cell index type `.ι` as `c.attachCells j hj`, while the attachment maps are transported by
-`F`. -/
+/-- Push a relative cell complex forward along a functor preserving the relevant colimits. The
+stages are the images of the stages of {lean}`c`, and at each step
+{lean}`fun j hj => (c.map F).attachCells j hj` has the same cell index type
+{name (full := HomotopicalAlgebra.AttachCells.ι)}`ι` as
+{lean}`fun j hj => c.attachCells j hj`, while the attachment maps are transported by {lean}`F`. -/
 noncomputable def map :
     RelativeCellComplex.{w} (fun j i ↦ F.map (basicCell j i)) (F.map f) :=
   .mk (c.toTransfiniteCompositionOfShape.map F) fun j hj ↦ (c.attachCells j hj).map F
 
-/-- The stage functor of `c.map F` is `c.F ⋙ F`. -/
+/-- The stage functor of {lean}`c.map F` is {lean}`c.F ⋙ F`. -/
 @[simp]
 lemma map_F : (c.map F).F = c.F ⋙ F := by
   simp [map]
@@ -81,8 +85,8 @@ private lemma map_incl_app_direct (j : J) :
     (c.map F).incl.app j = F.map (c.incl.app j) :=
   Category.comp_id _
 
-/-- The `j`-th stage inclusion of `c.map F` into `F.obj Y` is `F.map (c.incl.app j)`, aligned
-along `c.map_F F`. -/
+/-- The {lean}`j`-th stage inclusion of {lean}`c.map F` into {lean}`F.obj Y` is
+{lean}`F.map (c.incl.app j)`, aligned along {lean}`c.map_F F`. -/
 @[simp, reassoc]
 lemma map_incl_app (j : J) :
     (c.map F).incl.app j =
@@ -90,8 +94,8 @@ lemma map_incl_app (j : J) :
   -- `(c.map F).F` reduces definitionally to `c.F ⋙ F` via `@[expose]` on `map`.
   (c.map_incl_app_direct F j).trans (Category.id_comp _).symm
 
-/-- The initial stage isomorphism of `c.map F` is `F.mapIso c.isoBot`, aligned along
-`c.map_F F`. -/
+/-- The initial stage isomorphism of {lean}`c.map F` is {lean}`F.mapIso c.isoBot`, aligned along
+{lean}`c.map_F F`. -/
 @[simp]
 lemma map_isoBot :
     (c.map F).isoBot =
@@ -99,13 +103,13 @@ lemma map_isoBot :
   -- `(c.map F).isoBot.hom` and `(c.map F).F.obj ⊥` reduce definitionally via `@[expose]` on `map`.
   Iso.ext (Category.id_comp _).symm
 
-/-- The attachment indices at step `j` of `c.map F` identify with those of `c`. -/
+/-- The attachment indices at step {lean}`j` of {lean}`c.map F` identify with those of {lean}`c`. -/
 def mapAttachCellsEquiv (j : J) (hj : ¬IsMax j) :
     ((c.map F).attachCells j hj).ι ≃ (c.attachCells j hj).ι :=
   (c.attachCells j hj).mapEquiv F
 
-/-- The basic-cell indexing map at step `j` of `c.map F` agrees with that of `c` under
-`mapAttachCellsEquiv`. -/
+/-- The basic-cell indexing map at step {lean}`j` of {lean}`c.map F` agrees with that of {lean}`c`
+under {name}`mapAttachCellsEquiv`. -/
 @[simp]
 lemma mapAttachCellsEquiv_π (j : J) (hj : ¬IsMax j)
     (k : ((c.map F).attachCells j hj).ι) :
@@ -113,14 +117,15 @@ lemma mapAttachCellsEquiv_π (j : J) (hj : ¬IsMax j)
       (c.attachCells j hj).π (c.mapAttachCellsEquiv F j hj k) :=
   (c.attachCells j hj).map_π F k
 
-/-- The cells of `c.map F` are in canonical bijection with the cells of `c`. -/
+/-- The cells of {lean}`c.map F` are in canonical bijection with the cells of {lean}`c`. -/
 def mapCellsEquiv : (c.map F).Cells ≃ c.Cells where
   toFun γ := ⟨γ.j, γ.hj, c.mapAttachCellsEquiv F γ.j γ.hj γ.k⟩
   invFun γ := ⟨γ.j, γ.hj, (c.mapAttachCellsEquiv F γ.j γ.hj).symm γ.k⟩
   left_inv γ := by cases γ; simp
   right_inv γ := by cases γ; simp
 
-/-- The basic-cell index of `γ : (c.map F).Cells` agrees with that of `c.mapCellsEquiv F γ`. -/
+/-- The basic-cell index of {lean}`γ : (c.map F).Cells` agrees with that of
+{lean}`c.mapCellsEquiv F γ`. -/
 lemma mapCellsEquiv_i (γ : (c.map F).Cells) :
     γ.i ≍ (c.mapCellsEquiv F γ).i :=
   heq_of_eq (c.mapAttachCellsEquiv_π F γ.j γ.hj γ.k)
@@ -148,8 +153,8 @@ private lemma map_attachCells_cell (j : J) (hj : ¬IsMax j)
         F.map ((c.attachCells j hj).cell (c.mapAttachCellsEquiv F j hj k)) :=
   (c.attachCells j hj).map_cell F k
 
-/-- The inclusion of a cell in `c.map F` is `F.map` of the inclusion of the corresponding cell of
-`c`. -/
+/-- The inclusion of a cell in {lean}`c.map F` is {lean}`F.map` of the inclusion of the
+corresponding cell of {lean}`c`. -/
 @[simp, reassoc]
 lemma map_cells_ι (γ : (c.map F).Cells) :
     γ.ι =
@@ -174,19 +179,19 @@ section OfArrowIso
 
 variable {X' Y' : C} {f' : X' ⟶ Y'} (e : Arrow.mk f ≅ Arrow.mk f')
 
-/-- Transport a relative cell complex along an isomorphism of arrows `Arrow.mk f ≅ Arrow.mk f'`.
-The functor of stages and cell attachments are unchanged; the colimit cocone is postcomposed with
-the target isomorphism. -/
+/-- Transport a relative cell complex along an isomorphism of arrows
+{lean}`Arrow.mk f ≅ Arrow.mk f'`. The functor of stages and cell attachments are unchanged; the
+colimit cocone is postcomposed with the target isomorphism. -/
 def ofArrowIso : RelativeCellComplex.{w} basicCell f' :=
   .mk (c.toTransfiniteCompositionOfShape.ofArrowIso e) c.attachCells
 
-/-- The stage functor of `c.ofArrowIso e` is `c.F`. -/
+/-- The stage functor of {lean}`c.ofArrowIso e` is {lean}`c.F`. -/
 @[simp]
 lemma ofArrowIso_F : (c.ofArrowIso e).F = c.F := by
   simp [ofArrowIso]
 
-/-- The `j`-th stage inclusion of `c.ofArrowIso e` is `c.incl.app j ≫ e.hom.right`, aligned along
-`c.ofArrowIso_F e`. -/
+/-- The {lean}`j`-th stage inclusion of {lean}`c.ofArrowIso e` is
+{lean}`c.incl.app j ≫ e.hom.right`, aligned along {lean}`c.ofArrowIso_F e`. -/
 @[simp, reassoc]
 lemma ofArrowIso_incl_app (j : J) :
     (c.ofArrowIso e).incl.app j =
@@ -194,8 +199,8 @@ lemma ofArrowIso_incl_app (j : J) :
   -- `(c.ofArrowIso e).F` and `.incl` reduce definitionally via `@[expose]` on `ofArrowIso`.
   (Category.id_comp _).symm
 
-/-- The initial stage isomorphism of `c.ofArrowIso e` is `c.isoBot ≪≫ Arrow.leftFunc.mapIso e`,
-aligned along `c.ofArrowIso_F e`. -/
+/-- The initial stage isomorphism of {lean}`c.ofArrowIso e` is
+{lean}`c.isoBot ≪≫ Arrow.leftFunc.mapIso e`, aligned along {lean}`c.ofArrowIso_F e`. -/
 @[simp]
 lemma ofArrowIso_isoBot :
     (c.ofArrowIso e).isoBot =
@@ -204,13 +209,14 @@ lemma ofArrowIso_isoBot :
   -- `(c.ofArrowIso e).isoBot.hom` and `.F.obj ⊥` reduce definitionally via `ofArrowIso`.
   Iso.ext (Category.id_comp _).symm
 
-/-- The attachment indices at step `j` of `c.ofArrowIso e` identify with those of `c`. -/
+/-- The attachment indices at step {lean}`j` of {lean}`c.ofArrowIso e` identify with those of
+{lean}`c`. -/
 def ofArrowIsoAttachCellsEquiv (j : J) (hj : ¬IsMax j) :
     ((c.ofArrowIso e).attachCells j hj).ι ≃ (c.attachCells j hj).ι :=
   Equiv.refl _
 
-/-- The basic-cell indexing map at step `j` of `c.ofArrowIso e` agrees with that of `c` under
-`ofArrowIsoAttachCellsEquiv`. -/
+/-- The basic-cell indexing map at step {lean}`j` of {lean}`c.ofArrowIso e` agrees with that of
+{lean}`c` under {name}`ofArrowIsoAttachCellsEquiv`. -/
 @[simp]
 lemma ofArrowIsoAttachCellsEquiv_π (j : J) (hj : ¬IsMax j)
     (k : ((c.ofArrowIso e).attachCells j hj).ι) :
@@ -218,15 +224,15 @@ lemma ofArrowIsoAttachCellsEquiv_π (j : J) (hj : ¬IsMax j)
       (c.attachCells j hj).π (c.ofArrowIsoAttachCellsEquiv e j hj k) :=
   (rfl)
 
-/-- The cells of `c.ofArrowIso e` are in canonical bijection with the cells of `c`. -/
+/-- The cells of {lean}`c.ofArrowIso e` are in canonical bijection with the cells of {lean}`c`. -/
 def ofArrowIsoCellsEquiv : (c.ofArrowIso e).Cells ≃ c.Cells where
   toFun γ := ⟨γ.j, γ.hj, c.ofArrowIsoAttachCellsEquiv e γ.j γ.hj γ.k⟩
   invFun γ := ⟨γ.j, γ.hj, (c.ofArrowIsoAttachCellsEquiv e γ.j γ.hj).symm γ.k⟩
   left_inv _ := (rfl)
   right_inv _ := (rfl)
 
-/-- The basic-cell index of `γ : (c.ofArrowIso e).Cells` agrees with that of
-`c.ofArrowIsoCellsEquiv e γ`. -/
+/-- The basic-cell index of {lean}`γ : (c.ofArrowIso e).Cells` agrees with that of
+{lean}`c.ofArrowIsoCellsEquiv e γ`. -/
 lemma ofArrowIsoCellsEquiv_i (γ : (c.ofArrowIso e).Cells) :
     γ.i ≍ (c.ofArrowIsoCellsEquiv e γ).i :=
   HEq.rfl
@@ -251,8 +257,8 @@ lemma ofArrowIsoCellsEquiv_symm_mk (j : J) (hj : ¬IsMax j) (k : (c.attachCells 
       ⟨j, hj, (c.ofArrowIsoAttachCellsEquiv e j hj).symm k⟩ :=
   (rfl)
 
-/-- The inclusion of a cell in `c.ofArrowIso e` is the inclusion of the corresponding cell of `c`
-followed by the target isomorphism `e.hom.right`. -/
+/-- The inclusion of a cell in {lean}`c.ofArrowIso e` is the inclusion of the corresponding cell of
+{lean}`c` followed by the target isomorphism {lean}`e.hom.right`. -/
 @[simp, reassoc]
 lemma ofArrowIso_cells_ι (γ : (c.ofArrowIso e).Cells) :
     γ.ι =
@@ -280,20 +286,20 @@ variable {α' : J → Type t'} {A' B' : (j : J) → α' j → C}
   (a : (j : J) → α j → α' j)
   (ha : ∀ j i, Arrow.mk (basicCell j i) ≅ Arrow.mk (basicCell' j (a j i)))
 
-/-- Replace the basic cells of a relative cell complex along arrow isomorphisms `ha`. The stages
-and cell index types are unchanged; each cell inclusion is precomposed with the inverse target
-isomorphism. -/
+/-- Replace the basic cells of a relative cell complex along arrow isomorphisms {lean}`ha`. The
+stages and cell index types are unchanged; each cell inclusion is precomposed with the inverse
+target isomorphism. -/
 def reindexCellTypes : RelativeCellComplex.{w} basicCell' f :=
   .mk c.toTransfiniteCompositionOfShape fun j hj ↦
     (c.attachCells j hj).reindexCellTypes (basicCell' j) (a j) (ha j)
 
-/-- The stage functor of `c.reindexCellTypes basicCell' a ha` is `c.F`. -/
+/-- The stage functor of {lean}`c.reindexCellTypes basicCell' a ha` is {lean}`c.F`. -/
 @[simp]
 lemma reindexCellTypes_F : (c.reindexCellTypes basicCell' a ha).F = c.F := by
   simp [reindexCellTypes]
 
-/-- The `j`-th stage inclusion of `c.reindexCellTypes basicCell' a ha` is `c.incl.app j`, aligned
-along `c.reindexCellTypes_F`. -/
+/-- The {lean}`j`-th stage inclusion of {lean}`c.reindexCellTypes basicCell' a ha` is
+{lean}`c.incl.app j`, aligned along {lean}`c.reindexCellTypes_F`. -/
 @[simp, reassoc]
 lemma reindexCellTypes_incl_app (j : J) :
     (c.reindexCellTypes basicCell' a ha).incl.app j =
@@ -302,8 +308,8 @@ lemma reindexCellTypes_incl_app (j : J) :
   -- `(c.reindexCellTypes basicCell' a ha).F` and `.incl` reduce definitionally to `c.F` & `c.incl`.
   (Category.id_comp _).symm
 
-/-- The initial stage isomorphism of `c.reindexCellTypes basicCell' a ha` is `c.isoBot`, aligned
-along `c.reindexCellTypes_F`. -/
+/-- The initial stage isomorphism of {lean}`c.reindexCellTypes basicCell' a ha` is {lean}`c.isoBot`,
+aligned along {lean}`c.reindexCellTypes_F`. -/
 @[simp]
 lemma reindexCellTypes_isoBot :
     (c.reindexCellTypes basicCell' a ha).isoBot =
@@ -312,14 +318,15 @@ lemma reindexCellTypes_isoBot :
   -- `(c.reindexCellTypes basicCell' a ha).isoBot` and `.F.obj ⊥` reduce definitionally.
   Iso.ext (Category.id_comp _).symm
 
-/-- The attachment indices at step `j` of `c.reindexCellTypes basicCell' a ha` identify with those
-of `c`. -/
+/-- The attachment indices at step {lean}`j` of {lean}`c.reindexCellTypes basicCell' a ha` identify
+with those of {lean}`c`. -/
 def reindexCellTypesAttachCellsEquiv (j : J) (hj : ¬IsMax j) :
     ((c.reindexCellTypes basicCell' a ha).attachCells j hj).ι ≃ (c.attachCells j hj).ι :=
   Equiv.refl _
 
-/-- The basic-cell indexing map at step `j` of `c.reindexCellTypes basicCell' a ha` agrees with
-`a j` composed with the indexing map of `c` under `reindexCellTypesAttachCellsEquiv`. -/
+/-- The basic-cell indexing map at step {lean}`j` of {lean}`c.reindexCellTypes basicCell' a ha`
+agrees with {lean}`a j` composed with the indexing map of {lean}`c` under
+{name}`reindexCellTypesAttachCellsEquiv`. -/
 @[simp]
 lemma reindexCellTypesAttachCellsEquiv_π (j : J) (hj : ¬IsMax j)
     (k : ((c.reindexCellTypes basicCell' a ha).attachCells j hj).ι) :
@@ -328,8 +335,8 @@ lemma reindexCellTypesAttachCellsEquiv_π (j : J) (hj : ¬IsMax j)
         (c.reindexCellTypesAttachCellsEquiv basicCell' a ha j hj k)) :=
   (rfl)
 
-/-- The cells of `c.reindexCellTypes basicCell' a ha` are in canonical bijection with the cells of
-`c`. -/
+/-- The cells of {lean}`c.reindexCellTypes basicCell' a ha` are in canonical bijection with the
+cells of {lean}`c`. -/
 def reindexCellTypesCellsEquiv :
     (c.reindexCellTypes basicCell' a ha).Cells ≃ c.Cells where
   toFun γ := ⟨γ.j, γ.hj, c.reindexCellTypesAttachCellsEquiv basicCell' a ha γ.j γ.hj γ.k⟩
@@ -337,8 +344,8 @@ def reindexCellTypesCellsEquiv :
   left_inv _ := (rfl)
   right_inv _ := (rfl)
 
-/-- The basic-cell index of `γ : (c.reindexCellTypes basicCell' a ha).Cells` is `a γ.j` applied
-to the basic-cell index of `c.reindexCellTypesCellsEquiv basicCell' a ha γ`. -/
+/-- The basic-cell index of {lean}`γ : (c.reindexCellTypes basicCell' a ha).Cells` is {lean}`a γ.j`
+applied to the basic-cell index of {lean}`c.reindexCellTypesCellsEquiv basicCell' a ha γ`. -/
 lemma reindexCellTypesCellsEquiv_i (γ : (c.reindexCellTypes basicCell' a ha).Cells) :
     γ.i ≍ a (c.reindexCellTypesCellsEquiv basicCell' a ha γ).j
       (c.reindexCellTypesCellsEquiv basicCell' a ha γ).i :=
@@ -375,8 +382,8 @@ private lemma reindexCellTypes_attachCells_cell (j : J) (hj : ¬IsMax j)
           (c.reindexCellTypesAttachCellsEquiv basicCell' a ha j hj k) :=
   (c.attachCells j hj).reindexCellTypes_cell (basicCell' j) (a j) (ha j) k
 
-/-- The inclusion of a cell in `c.reindexCellTypes basicCell' a ha` is the inclusion of the
-corresponding cell of `c` precomposed with the inverse target isomorphism. -/
+/-- The inclusion of a cell in {lean}`c.reindexCellTypes basicCell' a ha` is the inclusion of the
+corresponding cell of {lean}`c` precomposed with the inverse target isomorphism. -/
 @[simp, reassoc]
 lemma reindexCellTypes_cells_ι (γ : (c.reindexCellTypes basicCell' a ha).Cells) :
     γ.ι =

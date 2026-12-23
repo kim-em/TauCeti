@@ -11,6 +11,9 @@ public import TauCeti.AlgebraicTopology.SimplicialComplex.Category.Basic
 public import Mathlib.Topology.Category.TopCat.Basic
 public import Mathlib.Topology.ContinuousMap.Basic
 import Mathlib.Topology.Algebra.Ring.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Realization of simplicial maps
@@ -21,27 +24,28 @@ map is unnecessary. Identity and composition are preserved, and mutually inverse
 induce a homeomorphism. These maps transport simplicial local models and their relabelings to the
 polyhedra used in triangulations and piecewise-linear charts.
 
-For a vertex map `f`, the barycentric coordinate at a target vertex `b` is the sum of the
-source coordinates over vertices sent to `b`. On each face, the induced map is the affine
-extension of `f` into the simplex on the image vertex set; `realizationMap_comp_faceInclusion`
+For a vertex map $`f`, the barycentric coordinate at a target vertex $`b` is the sum of the source
+coordinates over vertices sent to $`b`. On each face, the induced map is the affine extension of
+$`f` into the simplex on the image vertex set;
+{forward (full := PreAbstractSimplicialComplex.SimplicialMap.realizationMap_comp_faceInclusion)}`realizationMap_comp_faceInclusion`
 characterizes this restriction. The induced map is injective exactly when the vertex map is.
-`AbstractSimplicialComplex.linearExtension_realizationMap` expresses naturality of barycentric
-extension under these maps.
+{forward}`AbstractSimplicialComplex.linearExtension_realizationMap` expresses naturality of
+barycentric extension under these maps.
 
 ## Main definitions
 
-* `AbstractSimplicialComplex.StandardSimplex.map`: affine pushforward on a closed simplex.
-* `AbstractSimplicialComplex.StandardSimplex.comap`: the inverse affine pullback for an injective
-  vertex map, used to identify polyhedra under relabeling.
-* `PreAbstractSimplicialComplex.SimplicialMap.realizationMap`: the induced continuous map.
-* `PreAbstractSimplicialComplex.SimplicialMap.realizationHomeomorph`: the homeomorphism induced by
-  mutually inverse simplicial maps.
-* `TauCeti.OrderedSimplicialComplexCat.realization`: geometric realization as a functor to
-  `TopCat`.
+* {forward}`AbstractSimplicialComplex.StandardSimplex.map`: affine pushforward on a closed simplex.
+* {forward}`AbstractSimplicialComplex.StandardSimplex.comap`: the inverse affine pullback for an
+  injective vertex map, used to identify polyhedra under relabeling.
+* {forward}`PreAbstractSimplicialComplex.SimplicialMap.realizationMap`: the induced continuous map.
+* {forward}`PreAbstractSimplicialComplex.SimplicialMap.realizationHomeomorph`: the homeomorphism
+  induced by mutually inverse simplicial maps.
+* {forward}`TauCeti.OrderedSimplicialComplexCat.realization`: geometric realization as a functor to
+  {name}`TopCat`.
 
 ## References
 
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Chapter 2.
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Chapter 2.
 -/
 
 public section
@@ -308,7 +312,7 @@ namespace TauCeti.PreAbstractSimplicialComplex.SimplicialMap
 open _root_.AbstractSimplicialComplex
 
 /-- Realization carries the support of a point to the vertex image of its support. It fires
-before `realizationMap_val` rewrites the realization to a `Finsupp.mapDomain`. -/
+before {name}`realizationMap_val` rewrites the realization to a {name}`Finsupp.mapDomain`. -/
 @[simp↓]
 theorem support_realizationMap {α β : Type*} [DecidableEq β]
     {K : AbstractSimplicialComplex α} {L : AbstractSimplicialComplex β}
@@ -344,8 +348,8 @@ theorem realizationMap_ofMapLE_injective {α β : Type*} [DecidableEq β]
 
 open _root_.PreAbstractSimplicialComplex
 
-/-- A point of the realization of `L` lies in the image of the simplicial map from `K` induced
-by a vertex map `f` exactly when its support is the image of a face of `K`. -/
+/-- A point of the realization of {lean}`L` lies in the image of the simplicial map from {lean}`K`
+induced by a vertex map {lean}`f` exactly when its support is the image of a face of {lean}`K`. -/
 @[simp 1100]
 theorem mem_range_realizationMap_ofMapLE_iff {α β : Type*} [DecidableEq β]
     {K : AbstractSimplicialComplex α} {L : AbstractSimplicialComplex β} {f : α → β}

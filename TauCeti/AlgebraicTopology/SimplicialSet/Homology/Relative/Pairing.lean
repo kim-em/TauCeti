@@ -7,34 +7,42 @@ module
 
 public import TauCeti.AlgebraicTopology.SimplicialSet.Homology.Pairing
 public import TauCeti.AlgebraicTopology.SimplicialSet.Homology.Relative.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coefficient pairings on relative simplicial chains
 
-Let `C` be an abelian monoidal category with `w`-small coproducts, and let `M` be an object of `C`
-such that `M ⊗ -` preserves `w`-small coproducts.  A coefficient pairing `μ : M ⊗ S ⟶ N` induces
-the chain map `M ⊗ C(Y; S) ⟶ C(Y; N)` of `SSet.chainComplexPairing` on the chains of a simplicial
-set `Y`, which sends the summand of a simplex to the summand of the same simplex.  For a pair
-`X ⟶ Y` of simplicial sets it therefore carries `M ⊗ C(X; S)` into `C(X; N)`, and descends to a
-chain map `SSetPair.chainComplexPairing : M ⊗ C(Y, X; S) ⟶ C(Y, X; N)` on relative chains.
+Let $`C` be an abelian monoidal category with $`w`-small coproducts, and let $`M` be an object of
+$`C` such that $`M \otimes -` preserves $`w`-small coproducts. A coefficient pairing
+$`\mu : M \otimes S \longrightarrow N` induces the chain map
+$`M \otimes C(Y; S) \longrightarrow C(Y; N)` of {name}`SSet.chainComplexPairing` on the chains of a
+simplicial set $`Y`, which sends the summand of a simplex to the summand of the same simplex. For a
+pair $`X \longrightarrow Y` of simplicial sets it therefore carries $`M \otimes C(X; S)` into
+$`C(X; N)`, and descends to a chain map {forward}`SSetPair.chainComplexPairing`
+$`: M \otimes C(Y, X; S) \longrightarrow C(Y, X; N)` on relative chains.
 
-The descent uses that `M ⊗ -` preserves the cokernel `C(Y, X; S)` of `C(X; S) ⟶ C(Y; S)`.  No
-hypothesis on `M` beyond the preservation of coproducts is needed for this: in each degree the
-short exact sequence `0 ⟶ C(X) ⟶ C(Y) ⟶ C(Y, X) ⟶ 0` splits (`SSetPair.chainComplexXSplitting`),
-since `C(X) ⟶ C(Y)` is induced by the injection of the simplices of `X` into those of `Y`, and the
-additive functor `M ⊗ -` preserves split short exact sequences.
+The descent uses that $`M \otimes -` preserves the cokernel $`C(Y, X; S)` of
+$`C(X; S) \longrightarrow C(Y; S)`. No hypothesis on $`M` beyond the preservation of coproducts is
+needed for this: in each degree the short exact sequence
+$`0 \longrightarrow C(X) \longrightarrow C(Y) \longrightarrow C(Y, X) \longrightarrow 0` splits
+({name}`SSetPair.chainComplexXSplitting`), since $`C(X) \longrightarrow C(Y)` is induced by the
+injection of the simplices of $`X` into those of $`Y`, and the additive functor $`M \otimes -`
+preserves split short exact sequences.
 
 This is how the coefficients of an absolute cochain act on relative chains in the cap product
-`Hᵖ(Y) ⊗ Hₙ(Y, X) ⟶ H_q(Y, X)`.
+$`H^p(Y) \otimes H_n(Y, X) \longrightarrow H_q(Y, X)`.
 
 ## Main definitions and results
 
-* `SSetPair.chainComplexPairing`: the chain map `M ⊗ C(Y, X; S) ⟶ C(Y, X; N)` induced by `μ`.
-* `SSetPair.chainComplexπ_chainComplexPairing`: it is the descent of
-  `SSet.chainComplexPairing μ` along the quotient maps to relative chains.
-* `SSetPair.chainComplexPairing_naturality`: it is natural in the pair.
-* `SSetPair.chainComplexPairing_leftUnitor_hom_f`: the tensor unit acts on relative chains by the
-  left unitor.
+* {forward}`SSetPair.chainComplexPairing`: the chain map
+  $`M \otimes C(Y, X; S) \longrightarrow C(Y, X; N)` induced by $`\mu`.
+* {forward}`SSetPair.chainComplexπ_chainComplexPairing`: it is the descent of
+  {name}`SSet.chainComplexPairing` for $`Y` and $`\mu` along the quotient maps to relative chains.
+* {forward}`SSetPair.chainComplexPairing_naturality`: it is natural in the pair.
+* {forward}`SSetPair.chainComplexPairing_leftUnitor_hom_f`: the tensor unit acts on relative chains
+  by the left unitor.
 -/
 
 public section
@@ -51,8 +59,8 @@ variable {C : Type u} [Category.{v} C] [Abelian C] [HasCoproducts.{w} C] [Monoid
   [MonoidalPreadditive C] {M S N : C}
   [∀ J : Type w, PreservesColimitsOfShape (Discrete J) (tensorLeft M)]
 
-/-- The chain map `M ⊗ C(Y; S) ⟶ C(Y; N)` induced by a coefficient pairing, followed by the
-quotient map to relative chains, vanishes on `M ⊗ C(X; S)`. -/
+/-- The chain map $`M \otimes C(Y; S) \longrightarrow C(Y; N)` induced by a coefficient pairing,
+followed by the quotient map to relative chains, vanishes on $`M \otimes C(X; S)`. -/
 private lemma whiskerLeft_chainComplexMap_f_comp_chainComplexPairing_f_comp_chainComplexπ_f
     (P : SSetPair.{w}) (μ : M ⊗ S ⟶ N) (n : ℕ) :
     (M ◁ (SSet.chainComplexMap P.hom S).f n) ≫ (P.right.chainComplexPairing μ).f n ≫
@@ -61,7 +69,7 @@ private lemma whiskerLeft_chainComplexMap_f_comp_chainComplexPairing_f_comp_chai
   dsimp at h
   rw [reassoc_of% h, chainComplex_condition_f, comp_zero]
 
-/-- The degree-`n` component of `SSetPair.chainComplexPairing`. -/
+/-- The degree-{lean}`n` component of {forward}`SSetPair.chainComplexPairing`. -/
 private def chainComplexPairingX (P : SSetPair.{w}) (μ : M ⊗ S ⟶ N) (n : ℕ) :
     M ⊗ (P.chainComplex S).X n ⟶ (P.chainComplex N).X n :=
   (CokernelCofork.IsColimit.desc'
@@ -82,10 +90,11 @@ instance epi_whiskerLeft_chainComplexπ_f (P : SSetPair.{w}) (S : C) (n : ℕ) :
     Epi (M ◁ (P.chainComplexπ S).f n) :=
   ((chainComplexXSplitting S P n).map (tensorLeft M)).epi_g
 
-/-- **The chain map induced by a coefficient pairing on relative chains**: for a pair `X ⟶ Y` of
-simplicial sets and `μ : M ⊗ S ⟶ N`, the chain map `M ⊗ C(Y, X; S) ⟶ C(Y, X; N)` through which the
-chain map `SSet.chainComplexPairing μ` of `Y`, followed by the quotient map to relative chains,
-descends (`SSetPair.chainComplexπ_chainComplexPairing`). -/
+/-- *The chain map induced by a coefficient pairing on relative chains*: for a pair
+$`X \longrightarrow Y` of simplicial sets and $`\mu : M \otimes S \longrightarrow N`, the chain map
+$`M \otimes C(Y, X; S) \longrightarrow C(Y, X; N)` through which the chain map
+{lean}`P.right.chainComplexPairing μ` of $`Y`, followed by the quotient map to relative chains,
+descends ({forward}`SSetPair.chainComplexπ_chainComplexPairing`). -/
 def chainComplexPairing (P : SSetPair.{w}) (μ : M ⊗ S ⟶ N) :
     ((tensorLeft M).mapHomologicalComplex _).obj (P.chainComplex S) ⟶ P.chainComplex N where
   f n := chainComplexPairingX P μ n
@@ -100,8 +109,8 @@ def chainComplexPairing (P : SSetPair.{w}) (μ : M ⊗ S ⟶ N) :
       whiskerLeft_chainComplexπ_f_chainComplexPairingX_assoc, reassoc_of% hπ, reassoc_of% hμ]
 
 /-- The chain map induced by a coefficient pairing on relative chains is, in each degree, the
-descent of the chain map `SSet.chainComplexPairing μ` of the ambient simplicial set, followed by
-the quotient map to relative chains. -/
+descent of the chain map {lean}`P.right.chainComplexPairing μ` of the ambient simplicial set,
+followed by the quotient map to relative chains. -/
 @[reassoc (attr := simp)]
 lemma whiskerLeft_chainComplexπ_f_chainComplexPairing_f (P : SSetPair.{w}) (μ : M ⊗ S ⟶ N)
     (n : ℕ) :
@@ -110,8 +119,8 @@ lemma whiskerLeft_chainComplexπ_f_chainComplexPairing_f (P : SSetPair.{w}) (μ 
   whiskerLeft_chainComplexπ_f_chainComplexPairingX P μ n
 
 /-- The chain map induced by a coefficient pairing on relative chains is the descent of the chain
-map `SSet.chainComplexPairing μ` of the ambient simplicial set, followed by the quotient map to
-relative chains. -/
+map {lean}`P.right.chainComplexPairing μ` of the ambient simplicial set, followed by the quotient
+map to relative chains. -/
 @[reassoc]
 lemma chainComplexπ_chainComplexPairing (P : SSetPair.{w}) (μ : M ⊗ S ⟶ N) :
     ((tensorLeft M).mapHomologicalComplex _).map (P.chainComplexπ S) ≫ P.chainComplexPairing μ =
@@ -135,9 +144,9 @@ lemma chainComplexPairing_naturality {P P' : SSetPair.{w}} (f : P ⟶ P') (μ : 
   rw [← cancel_epi (M ◁ (P.chainComplexπ S).f n)]
   simp [reassoc_of% hS, reassoc_of% hμ, hN]
 
-/-- The chain map `𝟙 ⊗ C(Y, X; S) ⟶ C(Y, X; S)` induced by the left unitor of `S` is, in each
-degree, the left unitor of the object of relative chains: the relative form of
-`SSet.chainComplexPairing_leftUnitor_hom_f`. -/
+/-- The chain map $`\mathbb{1} \otimes C(Y, X; S) \longrightarrow C(Y, X; S)` induced by the left
+unitor of {lean}`S` is, in each degree, the left unitor of the object of relative chains: the
+relative form of {name}`SSet.chainComplexPairing_leftUnitor_hom_f`. -/
 @[simp]
 lemma chainComplexPairing_leftUnitor_hom_f [∀ J : Type w,
       PreservesColimitsOfShape (Discrete J) (tensorLeft (𝟙_ C))] (P : SSetPair.{w}) (S : C)

@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Basic
 public import TauCeti.Topology.PL.Map
 
+set_option doc.verso true
+
 /-!
 # Piecewise-linear homeomorphisms of weak polyhedra
 
@@ -25,14 +27,15 @@ namespace PreAbstractSimplicialComplex
 
 variable {ι κ ν : Type*}
 
-/-- The ambient coordinate image of the weak polyhedron of `A`. -/
+/-- The ambient coordinate image of the weak polyhedron of {lean}`A`. -/
 abbrev realizedCoords (A : PreAbstractSimplicialComplex ι) : Set (ι → ℝ) :=
   range fun x : {x : Realization (⊤ : AbstractSimplicialComplex ι) // x.val.support ∈ A} =>
     (x.val.val : ι → ℝ)
 
-/-- `A` and `B` have homeomorphic weak polyhedra via some `e` such that `e` and `e.symm` extend to
-maps between their ambient coordinate spaces that are piecewise linear on the respective
-coordinate images. The complexes may have different vertex types. -/
+/-- {lean}`A` and {lean}`B` have homeomorphic weak polyhedra via some $`e` such that $`e` and the
+inverse {name}`Homeomorph.symm` of $`e` extend to maps between their ambient coordinate spaces that
+are piecewise linear on the respective coordinate images. The complexes may have different vertex
+types. -/
 def PLHomeomorphic (A : PreAbstractSimplicialComplex ι)
     (B : PreAbstractSimplicialComplex κ) : Prop :=
   ∃ e : {x : Realization (⊤ : AbstractSimplicialComplex ι) // x.val.support ∈ A} ≃ₜ
@@ -43,7 +46,7 @@ def PLHomeomorphic (A : PreAbstractSimplicialComplex ι)
       (∀ x, f (x.val.val : ι → ℝ) = (e x).val.val) ∧
       (∀ y, g (y.val.val : κ → ℝ) = (e.symm y).val.val)
 
-/-- The witness characterization of `PLHomeomorphic`. -/
+/-- The witness characterization of {name}`PLHomeomorphic`. -/
 theorem plHomeomorphic_iff {A : PreAbstractSimplicialComplex ι}
     {B : PreAbstractSimplicialComplex κ} :
     PLHomeomorphic A B ↔
@@ -55,7 +58,7 @@ theorem plHomeomorphic_iff {A : PreAbstractSimplicialComplex ι}
           (∀ x, f (x.val.val : ι → ℝ) = (e x).val.val) ∧
           (∀ y, g (y.val.val : κ → ℝ) = (e.symm y).val.val) := Iff.rfl
 
-/-- Construct a `PLHomeomorphic` witness from its homeomorphism and coordinate formulas. -/
+/-- Construct a {name}`PLHomeomorphic` witness from its homeomorphism and coordinate formulas. -/
 theorem PLHomeomorphic.intro {A : PreAbstractSimplicialComplex ι}
     {B : PreAbstractSimplicialComplex κ}
     (e : {x : Realization (⊤ : AbstractSimplicialComplex ι) // x.val.support ∈ A} ≃ₜ
@@ -68,20 +71,20 @@ theorem PLHomeomorphic.intro {A : PreAbstractSimplicialComplex ι}
     PLHomeomorphic A B :=
   plHomeomorphic_iff.mpr ⟨e, f, g, hf, hg, he, heinv⟩
 
-/-- Reflexivity of `PLHomeomorphic`. -/
+/-- Reflexivity of {name}`PLHomeomorphic`. -/
 theorem PLHomeomorphic.refl (A : PreAbstractSimplicialComplex ι) :
     PLHomeomorphic A A :=
   PLHomeomorphic.intro (Homeomorph.refl _) id id (isPLOn_id _) (isPLOn_id _)
     (fun _ => rfl) (fun _ => rfl)
 
-/-- Symmetry of `PLHomeomorphic`. -/
+/-- Symmetry of {name}`PLHomeomorphic`. -/
 theorem PLHomeomorphic.symm {A : PreAbstractSimplicialComplex ι}
     {B : PreAbstractSimplicialComplex κ}
     (h : PLHomeomorphic A B) : PLHomeomorphic B A := by
   rcases plHomeomorphic_iff.mp h with ⟨e, f, g, hf, hg, he, heinv⟩
   exact PLHomeomorphic.intro e.symm g f hg hf heinv he
 
-/-- Transitivity of `PLHomeomorphic`. -/
+/-- Transitivity of {name}`PLHomeomorphic`. -/
 theorem PLHomeomorphic.trans {A : PreAbstractSimplicialComplex ι}
     {B : PreAbstractSimplicialComplex κ} {C : PreAbstractSimplicialComplex ν}
     (hAB : PLHomeomorphic A B) (hBC : PLHomeomorphic B C) :

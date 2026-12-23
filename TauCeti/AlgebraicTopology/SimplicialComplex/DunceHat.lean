@@ -8,46 +8,55 @@ module
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Zeeman
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Collapse.Certificate
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Product.Cylinder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dunce hat
 
 The dunce hat is the quotient of a triangle in which the three sides are identified by the word
-`a a a⁻¹`. It is contractible, but it has no free face in any triangulation, so no triangulation
+$`a a a^{-1}`. It is contractible, but it has no free face in any triangulation, so no triangulation
 of it is collapsible; this file proves this for an explicit triangulation. Zeeman showed that its
 cylinder is nevertheless collapsible, the first nontrivial instance of Zeeman's collapsibility
 conjecture.
 
-This file triangulates the dunce hat by an abstract simplicial complex on `Fin 8` with seventeen
-triangles. Vertex `0` is the image of the three corners of the triangle, vertices `1` and `2`
-divide the identified side into thirds, and vertices `3` to `7` lie in the interior. Every edge
-on the identified side lies in three triangles and every interior edge in two, so there is no free
-face. The staircase cylinder of this triangulation is shown to be collapsible by an explicit
-sequence of `131` elementary collapses, checked with the bit-mask certificates of
-`TauCeti.AlgebraicTopology.SimplicialComplex.Collapse.Certificate`. Since the cylinder also
+This file triangulates the dunce hat by an abstract simplicial complex on {lean}`Fin 8` with
+seventeen triangles. Vertex $`0` is the image of the three corners of the triangle, vertices $`1`
+and $`2` divide the identified side into thirds, and vertices $`3` to $`7` lie in the interior.
+Every edge on the identified side lies in three triangles and every interior edge in two, so there
+is no free face. The staircase cylinder of this triangulation is shown to be collapsible by an
+explicit sequence of $`131` elementary collapses, checked with the bit-mask certificates of
+{module}`TauCeti.AlgebraicTopology.SimplicialComplex.Collapse.Certificate`. Since the cylinder also
 realizes to the product of the dunce hat with the unit interval, this proves contractibility.
 
 ## Main definitions
 
-All declarations are in the namespace `TauCeti`.
+All declarations are in the namespace TauCeti.
 
-* `dunceHatTriangles`: the seventeen triangles, listed by `dunceHatTriangles_def`.
-* `dunceHat`: the triangulated dunce hat.
+* {forward (full := TauCeti.dunceHatTriangles)}`dunceHatTriangles`: the seventeen triangles, listed
+  by {forward (full := TauCeti.dunceHatTriangles_def)}`dunceHatTriangles_def`.
+* {forward (full := TauCeti.dunceHat)}`dunceHat`: the triangulated dunce hat.
 
 ## Main results
 
-* `not_isFreePair_dunceHat`: the dunce hat has no free face.
-* `not_collapsible_dunceHat`: the dunce hat is not collapsible.
-* `collapsible_orderedCylinder_dunceHat`: its ordered cylinder is collapsible.
-* `contractibleSpace_realization_dunceHat`: its realization is contractible.
-* `contractible2Complex_dunceHat`: it is a contractible 2-complex.
-* `hasCollapsibleTriangulation_orderedCylinder_dunceHat`: the conclusion of Zeeman's conjecture
-  holds for the dunce hat.
+* {forward (full := TauCeti.not_isFreePair_dunceHat)}`not_isFreePair_dunceHat`: the dunce hat has no
+  free face.
+* {forward (full := TauCeti.not_collapsible_dunceHat)}`not_collapsible_dunceHat`: the dunce hat is
+  not collapsible.
+* {forward (full := TauCeti.collapsible_orderedCylinder_dunceHat)}`collapsible_orderedCylinder_dunceHat`:
+  its ordered cylinder is collapsible.
+* {forward (full := TauCeti.contractibleSpace_realization_dunceHat)}`contractibleSpace_realization_dunceHat`:
+  its realization is contractible.
+* {forward (full := TauCeti.contractible2Complex_dunceHat)}`contractible2Complex_dunceHat`: it is a
+  contractible 2-complex.
+* {forward (full := TauCeti.hasCollapsibleTriangulation_orderedCylinder_dunceHat)}`hasCollapsibleTriangulation_orderedCylinder_dunceHat`:
+  the conclusion of Zeeman's conjecture holds for the dunce hat.
 
 ## References
 
-* E. C. Zeeman, *On the dunce hat*, Topology 2 (1964), 341–358.
-* C. P. Rourke and B. J. Sanderson, *Introduction to Piecewise-Linear Topology* (1972),
+* E. C. Zeeman, _On the dunce hat_, Topology 2 (1964), 341–358.
+* C. P. Rourke and B. J. Sanderson, _Introduction to Piecewise-Linear Topology_ (1972),
   Chapter 3 (simplicial collapse).
 -/
 
@@ -57,8 +66,8 @@ open PreAbstractSimplicialComplex AbstractSimplicialComplex TauCeti.PreAbstractS
 
 namespace TauCeti
 
-/-- The seventeen triangles of the eight-vertex dunce hat. Vertex `0` is the common image of the
-corners of the triangle, `1` and `2` divide the identified side, and `3` to `7` are interior. -/
+/-- The seventeen triangles of the eight-vertex dunce hat. Vertex $`0` is the common image of the
+corners of the triangle, $`1` and $`2` divide the identified side, and $`3` to $`7` are interior. -/
 def dunceHatTriangles : Finset (Finset (Fin 8)) :=
   {{0, 1, 3}, {0, 1, 4}, {0, 1, 7}, {0, 2, 4}, {0, 2, 5}, {0, 2, 6}, {0, 3, 7}, {0, 5, 6},
     {1, 2, 3}, {1, 2, 5}, {1, 2, 6}, {1, 4, 5}, {1, 6, 7}, {2, 3, 4}, {3, 4, 5}, {3, 5, 6},
@@ -71,8 +80,8 @@ theorem dunceHatTriangles_def : dunceHatTriangles =
       {3, 6, 7}} :=
   (rfl)
 
-/-- The **dunce hat**, triangulated with eight vertices: its faces are the nonempty subsets of the
-triangles in `dunceHatTriangles`. -/
+/-- The *dunce hat*, triangulated with eight vertices: its faces are the nonempty subsets of the
+triangles in {name}`dunceHatTriangles`. -/
 def dunceHat : AbstractSimplicialComplex (Fin 8) :=
   AbstractSimplicialComplex.ofGenerators ↑dunceHatTriangles (by decide)
 
@@ -103,7 +112,7 @@ theorem dimension_dunceHat : dimension dunceHat = 2 :=
   AbstractSimplicialComplex.dimension_ofGenerators
     (fun _ ht => card_of_mem_dunceHatTriangles ht) ⟨{0, 1, 3}, by decide⟩
 
-/-- **The dunce hat has no free face.** Every edge of a triangle lies in a second triangle. -/
+/-- *The dunce hat has no free face.* Every edge of a triangle lies in a second triangle. -/
 theorem not_isFreePair_dunceHat (σ τ : Finset (Fin 8)) :
     ¬ IsFreePair dunceHat.toPreAbstractSimplicialComplex σ τ := by
   have hT : ∀ t ∈ dunceHatTriangles, ∀ a ∈ t,
@@ -113,14 +122,14 @@ theorem not_isFreePair_dunceHat (σ τ : Finset (Fin 8)) :
   exact not_isFreePair_of_forall_erase_ssubset (T := ↑dunceHatTriangles)
     hT σ τ
 
-/-- **The dunce hat is not collapsible**: it has no free face to start a collapse. -/
+/-- *The dunce hat is not collapsible*: it has no free face to start a collapse. -/
 theorem not_collapsible_dunceHat :
     ¬ PreAbstractSimplicialComplex.Collapsible dunceHat.toPreAbstractSimplicialComplex := by
   exact not_collapsible_of_forall_not_isFreePair not_isFreePair_dunceHat
     (mem_dunceHat_of_mem_dunceHatTriangles (t := {0, 1, 3}) (by decide)) (by decide)
 
 /-- Bit masks of the fifty-one staircase tetrahedra of the ordered cylinder on the dunce hat, with
-the vertex `(v, i)` encoded as bit `i + 2 * v`. -/
+the vertex $`(v, i)` encoded as bit $`i + 2 \cdot v`. -/
 private def dunceHatCylinderMasks : List ℕ :=
   [139, 141, 172, 180, 197, 212, 523, 525, 547, 561, 688, 720, 773, 785, 848, 2083, 2092, 2097,
    2100, 2572, 2752, 2820, 2880, 3089, 3092, 3332, 3392, 8227, 8236, 8241, 8244, 10243, 10432,
@@ -128,7 +137,7 @@ private def dunceHatCylinderMasks : List ℕ :=
    45120, 49157, 49217, 53252, 53312]
 
 /-- A certificate collapsing the ordered cylinder on the dunce hat, as steps of
-`checkMaskCollapse`. -/
+{name}`checkMaskCollapse`. -/
 private def dunceHatCylinderCollapse : List (ℕ × ℕ) :=
   [(168, 2), (1044, 11), (546, 0), (2688, 6), (20544, 15), (672, 4), (49216, 0), (1344, 11),
    (3136, 13), (164, 4), (2368, 9), (8226, 0), (560, 0), (35, 11), (273, 9), (36928, 13),
@@ -147,7 +156,7 @@ private def dunceHatCylinderCollapse : List (ℕ × ℕ) :=
    (16384, 12), (512, 4), (64, 7), (16, 12), (256, 2), (4096, 15), (1024, 0), (128, 15), (4, 15),
    (1, 5), (32, 13), (32768, 13)]
 
-/-- The encoded ordered cylinder on the dunce hat is generated by `dunceHatCylinderMasks`. -/
+/-- The encoded ordered cylinder on the dunce hat is generated by {name}`dunceHatCylinderMasks`. -/
 private theorem map_orderedCylinder_dunceHat :
     dunceHat.orderedCylinder.toPreAbstractSimplicialComplex.map (finProdFinEquiv : _ ≃ Fin 16) =
       ofMasks 16 dunceHatCylinderMasks := by
@@ -175,7 +184,7 @@ private theorem map_orderedCylinder_dunceHat :
       ⟨Finset.image_nonempty.mp hne, t, mem_dunceHat_of_mem_dunceHatTriangles ht, k, hk, hτt⟩,
       rfl⟩
 
-/-- **Zeeman's theorem for the dunce hat**: the ordered (staircase) cylinder on this
+/-- *Zeeman's theorem for the dunce hat*: the ordered (staircase) cylinder on this
 triangulation of the dunce hat is collapsible, although the dunce hat itself is not. -/
 theorem collapsible_orderedCylinder_dunceHat :
     PreAbstractSimplicialComplex.Collapsible
@@ -184,7 +193,7 @@ theorem collapsible_orderedCylinder_dunceHat :
   exact collapsible_ofMasks_of_checkMaskCollapse (steps := dunceHatCylinderCollapse) (v := 13)
     (by decide +kernel)
 
-/-- **The dunce hat is contractible.** Its ordered cylinder is collapsible, hence has contractible
+/-- *The dunce hat is contractible.* Its ordered cylinder is collapsible, hence has contractible
 realization, and that realization is homeomorphic to the product of the dunce hat with the unit
 interval. -/
 theorem contractibleSpace_realization_dunceHat : ContractibleSpace (Realization dunceHat) :=
@@ -203,7 +212,7 @@ theorem exists_contractible2Complex_not_collapsible :
       ¬ PreAbstractSimplicialComplex.Collapsible K.toPreAbstractSimplicialComplex :=
   ⟨dunceHat, contractible2Complex_dunceHat, not_collapsible_dunceHat⟩
 
-/-- The conclusion of **Zeeman's conjecture** holds for the dunce hat, already for its staircase
+/-- The conclusion of *Zeeman's conjecture* holds for the dunce hat, already for its staircase
 triangulation of the cylinder. -/
 theorem hasCollapsibleTriangulation_orderedCylinder_dunceHat :
     PreAbstractSimplicialComplex.HasCollapsibleTriangulation.{0}

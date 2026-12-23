@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Star.Homeo
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Star.Cone
 public import TauCeti.Topology.PL.Cone
 
+set_option doc.verso true
+
 /-!
 # Piecewise-linear radial maps of vertex stars
 
@@ -16,26 +18,29 @@ A finite piecewise-affine coordinate formula for a map of geometric vertex links
 such a formula for its radial map of closed stars, including at the apex. For compact links, a
 local PL formula suffices. Applying the construction to both
 directions of a link homeomorphism supplies PL formulas for the closed-star map and its inverse;
-the corresponding homeomorphism packaging is in `Star.PL.Homeomorph`.
+the corresponding homeomorphism packaging is in the companion module Star.PL.Homeomorph.
 
-The formulas are on the ambient coordinate spaces and agree with the actual `closedStarMap`
-on its whole domain. The ambient complexes and the target vertex type may be infinite.
-Empty links are allowed: their stars consist only of the apex.
+The formulas are on the ambient coordinate spaces and agree with the actual
+{name (full := AbstractSimplicialComplex.closedStarMap)}`closedStarMap` on its whole domain. The
+ambient complexes and the target vertex type may be infinite. Empty links are allowed: their stars
+consist only of the apex.
 
 The constructions below do not assert that a link map is PL; callers provide ambient formulas and
-their `IsPLOn` proofs.
+their {name (full := TauCeti.IsPLOn)}`IsPLOn` proofs.
 
-The construction factors through `TauCeti.coneMap`: remove the apex coordinate and record
+The construction factors through {name}`TauCeti.coneMap`: remove the apex coordinate and record
 the remaining mass as height, then reinsert the target apex coordinate after coning the
 link formula. These two changes of coordinates are continuous affine maps.
 
 ## References
 
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*,
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_,
   Springer (1972), Chapters 1–2, especially “Pseudo-Radial Projection”, pp. 20–21.
 
-The radial star map is from `Realization.Star.Homeomorph`; finite PL decompositions on
-compact coordinate sets and their conical extensions are from `TauCeti.Topology.PL.Cone`.
+The radial star map is from
+{module}`TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Star.Homeomorph`; finite PL
+decompositions on compact coordinate sets and their conical extensions are from
+{module}`TauCeti.Topology.PL.Cone`.
 -/
 
 public section
@@ -116,7 +121,7 @@ variable {ν : Type*} [DecidableEq ν]
 /-- Two piecewise-linear radial closed-star maps compose piecewise linearly.
 
 The returned ambient formula is piecewise linear on the source closed star and agrees there with
-the radial extension of `g ∘ f`. Only compactness of the source link is required.
+the radial extension of $`g \circ f`. Only compactness of the source link is required.
 -/
 theorem exists_isPLOn_closedStarMap_comp
     (hK : IsCompact (geometricLink K v))

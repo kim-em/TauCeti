@@ -7,43 +7,49 @@ module
 
 public import TauCeti.AlgebraicTopology.SimplicialCategory.HomotopyCategory
 public import TauCeti.AlgebraicTopology.SimplicialSet.Realization.PiZero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dwyer–Kan equivalences of simplicially enriched categories
 
-An enriched functor `F : EnrichedFunctor SSet C D` between categories enriched over simplicial
-sets is a *Dwyer–Kan equivalence* when every map of mapping simplicial sets
-`(X ⟶[SSet] Y) ⟶ (F.obj X ⟶[SSet] F.obj Y)` is a weak equivalence (in the Kan–Quillen sense,
-`SSet.modelCategoryQuillen`) and the induced functor of homotopy categories
-`F.mapHomotopyCategory` is essentially surjective. These are the weak
-equivalences of the Bergner model structure on simplicial categories, and the categorical
-equivalences of simplicial sets are the maps whose rigidifications are Dwyer–Kan equivalences.
+An enriched functor $`F \colon C \to D` (an {name}`CategoryTheory.EnrichedFunctor` over
+{name}`SSet`) between categories enriched over simplicial sets is a _Dwyer–Kan equivalence_ when
+every map of mapping simplicial sets
+$`(X \longrightarrow_{\mathrm{SSet}} Y) \to (F(X) \longrightarrow_{\mathrm{SSet}} F(Y))` is a weak
+equivalence (in the Kan–Quillen sense, the scoped instance
+{name}`SSet.modelCategoryQuillen.instCategoryWithWeakEquivalences`) and the induced functor of
+homotopy categories {name}`CategoryTheory.EnrichedFunctor.mapHomotopyCategory` of $`F` is
+essentially surjective. These are the weak equivalences of the Bergner model structure on simplicial
+categories, and the categorical equivalences of simplicial sets are the maps whose rigidifications
+are Dwyer–Kan equivalences.
 
 Since weak equivalences of simplicial sets are bijective on connected components
-(`SSet.bijective_mapπ₀_of_weakEquivalence`), a Dwyer–Kan equivalence induces an equivalence of
-homotopy categories (`CategoryTheory.EnrichedFunctor.IsDwyerKanEquivalence.isEquivalence`).
-Identities and composites of Dwyer–Kan equivalences are Dwyer–Kan equivalences, and if `G` and
-the composite of `F` and `G` are Dwyer–Kan equivalences then so is `F`.
+({name}`SSet.bijective_mapπ₀_of_weakEquivalence`), a Dwyer–Kan equivalence induces an equivalence of
+homotopy categories ({forward}`CategoryTheory.EnrichedFunctor.IsDwyerKanEquivalence.isEquivalence`).
+Identities and composites of Dwyer–Kan equivalences are Dwyer–Kan equivalences, and if $`G` and
+the composite of $`F` and $`G` are Dwyer–Kan equivalences then so is $`F`.
 
 ## Main definitions
 
-* `CategoryTheory.EnrichedFunctor.IsDwyerKanEquivalence`: Dwyer–Kan equivalences.
+* {forward}`CategoryTheory.EnrichedFunctor.IsDwyerKanEquivalence`: Dwyer–Kan equivalences.
 
 ## Main results
 
-* `CategoryTheory.EnrichedFunctor.IsDwyerKanEquivalence.isEquivalence`: a Dwyer–Kan equivalence
-  induces an equivalence of homotopy categories.
-* `CategoryTheory.EnrichedFunctor.IsDwyerKanEquivalence.id`,
-  `CategoryTheory.EnrichedFunctor.IsDwyerKanEquivalence.comp` and
-  `CategoryTheory.EnrichedFunctor.IsDwyerKanEquivalence.of_comp`: identities, composition and
-  cancellation of a Dwyer–Kan equivalence applied second.
+* {forward}`CategoryTheory.EnrichedFunctor.IsDwyerKanEquivalence.isEquivalence`: a Dwyer–Kan
+  equivalence induces an equivalence of homotopy categories.
+* {forward}`CategoryTheory.EnrichedFunctor.IsDwyerKanEquivalence.id`,
+  {forward}`CategoryTheory.EnrichedFunctor.IsDwyerKanEquivalence.comp` and
+  {forward}`CategoryTheory.EnrichedFunctor.IsDwyerKanEquivalence.of_comp`: identities, composition
+  and cancellation of a Dwyer–Kan equivalence applied second.
 
 ## References
 
-* W. G. Dwyer and D. M. Kan, *Function complexes in homotopical algebra*, Topology 19 (1980).
-* J. E. Bergner, *A model category structure on the category of simplicial categories*,
+* W. G. Dwyer and D. M. Kan, _Function complexes in homotopical algebra_, Topology 19 (1980).
+* J. E. Bergner, _A model category structure on the category of simplicial categories_,
   Trans. Amer. Math. Soc. 359 (2007), the weak equivalences of Theorem 1.1.
-* J. Lurie, *Higher Topos Theory*, Definition 1.1.4.4 and Definition 1.1.5.14.
+* J. Lurie, _Higher Topos Theory_, Definition 1.1.4.4 and Definition 1.1.5.14.
 -/
 
 public section
@@ -59,7 +65,7 @@ namespace CategoryTheory.EnrichedFunctor
 variable {C : Type u} {D : Type u'} {E : Type u''} [EnrichedCategory SSet.{v} C]
   [EnrichedCategory SSet.{v} D] [EnrichedCategory SSet.{v} E]
 
-/-- A functor of simplicially enriched categories is a *Dwyer–Kan equivalence* when it is a weak
+/-- A functor of simplicially enriched categories is a _Dwyer–Kan equivalence_ when it is a weak
 equivalence on every mapping simplicial set and essentially surjective on homotopy categories. -/
 class IsDwyerKanEquivalence (F : EnrichedFunctor SSet.{v} C D) : Prop where
   /-- Every map of mapping simplicial sets is a weak equivalence. -/
@@ -103,7 +109,8 @@ instance comp [F.IsDwyerKanEquivalence] [G.IsDwyerKanEquivalence] :
   weakEquivalence_map X Y := inferInstanceAs (WeakEquivalence (F.map X Y ≫ G.map _ _))
   essSurj := Functor.essSurj_of_iso (mapHomotopyCategoryComp F G).symm
 
-/-- If `G` and the composite of `F` and `G` are Dwyer–Kan equivalences, then so is `F`. -/
+/-- If {lean}`G` and the composite of {lean}`F` and {lean}`G` are Dwyer–Kan equivalences, then so is
+{lean}`F`. -/
 lemma of_comp [G.IsDwyerKanEquivalence]
     [(EnrichedFunctor.comp SSet.{v} F G).IsDwyerKanEquivalence] : F.IsDwyerKanEquivalence where
   weakEquivalence_map X Y :=

@@ -10,18 +10,20 @@ public import Mathlib.Analysis.Normed.Group.Constructions
 public import Mathlib.Analysis.Normed.Group.Real
 import Mathlib.Data.Fintype.Powerset
 
+set_option doc.verso true
+
 /-!
 # The topology of finite polyhedra
 
-For a complex with finitely many faces, the weak topology of its realization agrees with
-its barycentric-coordinate topology. In particular, the realization is compact and its
-coordinate map into `ι → ℝ` is a closed embedding, so the realization is homeomorphic to its
+For a complex with finitely many faces, the weak topology of its realization agrees with its
+barycentric-coordinate topology. In particular, the realization is compact and its coordinate map
+into $`\iota \to \mathbb{R}` is a closed embedding, so the realization is homeomorphic to its
 coordinate image. This permits finite polyhedra, including finite local models of triangulated
 manifolds, to be treated as ordinary coordinate subspaces.
 
 ## References
 
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Springer (1972),
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Springer (1972),
   Chapter 2 (polyhedra and their topology).
 -/
 
@@ -108,7 +110,7 @@ theorem coe_realizationHomeomorphRange_symm_apply (hfin : K.faces.Finite)
     (((K.realizationHomeomorphRange hfin).symm y).val : ι → ℝ) = y :=
   congrArg Subtype.val ((K.realizationHomeomorphRange hfin).apply_symm_apply y)
 
-/-- Distances in the coordinate image of `|K|` are distances of barycentric coordinates. -/
+/-- Distances in the coordinate image of $`|K|` are distances of barycentric coordinates. -/
 theorem dist_eq_norm_realizationHomeomorphRange_symm [Fintype ι] (hfin : K.faces.Finite)
     (p q : range fun x : Realization K => (x.val : ι → ℝ)) :
     dist p q = ‖(((K.realizationHomeomorphRange hfin).symm p).val : ι → ℝ) -

@@ -7,31 +7,35 @@ module
 
 public import TauCeti.AlgebraicTopology.SimplicialComplex.CombinatorialManifold.Homotopy
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Subdivision.Stellar.Relabel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Combinatorial balls, spheres and manifolds under injective relabeling
 
 Injective relabelings preserve combinatorial balls, spheres and manifolds
-(`CombinatorialManifold.Map`). This file proves that they also reflect them, for an arbitrary
-target vertex type. Reflection is what lets a link be recognised as a ball or sphere from a
-description after relabeling, such as the description of the link of a new stellar vertex as a
-join on a sum type.
+({module}`TauCeti.AlgebraicTopology.SimplicialComplex.CombinatorialManifold.Map`). This file proves
+that they also reflect them, for an arbitrary target vertex type. Reflection is what lets a link be
+recognised as a ball or sphere from a description after relabeling, such as the description of the
+link of a new stellar vertex as a join on a sum type.
 
-The reflection of balls and spheres is `stellarEquivalentUpToRelabeling_map_iff` once a model of
-the right size is found in the source type. For balls a top-dimensional face is such a model.
-For spheres one more vertex is needed: a complex whose image is a combinatorial `n`-sphere has at
-least `n + 2` vertices, since with only `n + 1` it would be a simplex, hence a combinatorial ball,
-and a combinatorial sphere is never a combinatorial ball
-(`PreAbstractSimplicialComplex.IsCombinatorialSphere.not_isCombinatorialBall`).
+The reflection of balls and spheres is
+{name (full := PreAbstractSimplicialComplex.stellarEquivalentUpToRelabeling_map_iff)}`stellarEquivalentUpToRelabeling_map_iff`
+once a model of the right size is found in the source type. For balls a top-dimensional face is such
+a model. For spheres one more vertex is needed: a complex whose image is a combinatorial $`n`-sphere
+has at least $`n + 2` vertices, since with only $`n + 1` it would be a simplex, hence a
+combinatorial ball, and a combinatorial sphere is never a combinatorial ball
+({name}`PreAbstractSimplicialComplex.IsCombinatorialSphere.not_isCombinatorialBall`).
 
 ## Main results
 
-* `PreAbstractSimplicialComplex.isCombinatorialBall_map_iff` and
-  `isCombinatorialSphere_map_iff`: injective relabelings preserve and reflect combinatorial
-  balls and spheres.
-* `PreAbstractSimplicialComplex.IsCombinatorialManifold.of_map` and
-  `isCombinatorialManifold_map_iff`: injective relabelings preserve and reflect combinatorial
-  manifolds.
+* {forward}`PreAbstractSimplicialComplex.isCombinatorialBall_map_iff` and
+  {forward (full := PreAbstractSimplicialComplex.isCombinatorialSphere_map_iff)}`isCombinatorialSphere_map_iff`:
+  injective relabelings preserve and reflect combinatorial balls and spheres.
+* {forward}`PreAbstractSimplicialComplex.IsCombinatorialManifold.of_map` and
+  {forward (full := PreAbstractSimplicialComplex.isCombinatorialManifold_map_iff)}`isCombinatorialManifold_map_iff`:
+  injective relabelings preserve and reflect combinatorial manifolds.
 -/
 
 public section
@@ -55,8 +59,8 @@ theorem IsCombinatorialBall.of_map (hf : Injective f) (h : IsCombinatorialBall (
     (by rw [hW, card_image_of_injective V hf, hV])
 
 omit [DecidableEq ι] in
-/-- A complex whose injective relabeling is a combinatorial `n`-sphere has `n + 2` vertices in its
-vertex type: otherwise it would be a simplex. -/
+/-- A complex whose injective relabeling is a combinatorial {lean}`n`-sphere has $`n + 2` vertices
+in its vertex type: otherwise it would be a simplex. -/
 private theorem exists_card_eq_of_isCombinatorialSphere_map (hf : Injective f)
     (h : IsCombinatorialSphere (K.map f) n) : ∃ V : Finset ι, V.card = n + 2 := by
   classical

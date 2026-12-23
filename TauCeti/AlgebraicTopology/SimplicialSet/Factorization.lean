@@ -12,6 +12,8 @@ import Mathlib.AlgebraicTopology.SimplicialSet.Presentable
 import Mathlib.AlgebraicTopology.SimplicialSet.Monomorphisms
 import Mathlib.CategoryTheory.Limits.Types.Colimits
 
+set_option doc.verso true
+
 /-!
 # The Kan–Quillen weak factorization systems
 
@@ -27,14 +29,14 @@ Kan–Quillen model structure:
 We also show that every anodyne extension is a monomorphism. No identification with
 geometric weak equivalences is asserted here.
 
-The constructions reuse Mathlib's small object argument and its horn smallness proof
-by Joël Riou, and its skeletal description of simplicial monomorphisms. The native
-`MorphismProperty.functorialFactorizationData` exposes the factors, their functoriality,
-and their lifting properties for both systems.
+The constructions reuse Mathlib's small object argument and its horn smallness proof by Joël Riou,
+and its skeletal description of simplicial monomorphisms. The native
+{name (full := CategoryTheory.MorphismProperty.functorialFactorizationData)}`MorphismProperty.functorialFactorizationData`
+exposes the factors, their functoriality, and their lifting properties for both systems.
 
 ## References
 
-* P. G. Goerss and J. F. Jardine, *Simplicial homotopy theory*, Chapter I, Section 11.
+* P. G. Goerss and J. F. Jardine, _Simplicial homotopy theory_, Chapter I, Section 11.
 -/
 
 public section

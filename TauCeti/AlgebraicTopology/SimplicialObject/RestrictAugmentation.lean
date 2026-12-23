@@ -8,6 +8,8 @@ module
 public import Mathlib.AlgebraicTopology.ExtraDegeneracy
 public import Mathlib.AlgebraicTopology.SimplicialSet.Subcomplex
 
+set_option doc.verso true
+
 /-!
 # Restriction of augmented simplicial sets
 

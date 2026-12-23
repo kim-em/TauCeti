@@ -15554,3 +15554,328 @@ TauCeti/Analysis/CStarAlgebra/CharacterSpaceMeasure.lean: {'math': 29, 'todo': 1
 TauCeti/Analysis/CStarAlgebra/CompletelyBounded/Commutative.lean: {'math': 4, 'todo': 3, 'name': 2, 'forward': 2} tables=0 remaining=0 todo=3 long=0
 TauCeti/Analysis/CStarAlgebra/CompletelyBounded/Basic.lean: {'math': 36, 'todo': 12, 'name': 4, 'forward': 20, 'lean': 6} tables=0 remaining=1 todo=12 long=0
 TauCeti/Analysis/CStarAlgebra/CompletelyBounded/Isometry.lean: {'todo': 5, 'math': 25, 'name': 5, 'forward': 14, 'lean': 1} tables=0 remaining=0 todo=5 long=0
+TauCeti/Analysis/CStarAlgebra/CompletelyBounded/Quotient.lean: {'math': 7, 'name': 3, 'forward': 10, 'lean': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/CStarAlgebra/CompletelyBounded/Maps.lean: {'todo': 14, 'math': 10, 'forward': 4, 'lean': 1} tables=0 remaining=12 todo=14 long=0
+TauCeti/Analysis/CStarAlgebra/CompletelyPositiveMap/Approximation.lean: {'forward': 1, 'math': 11, 'lean': 8} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/CStarAlgebra/CompletelyBounded/Smith.lean: {'math': 41, 'todo': 12, 'forward': 4, 'lean': 4} tables=0 remaining=4 todo=12 long=0
+TauCeti/Analysis/CStarAlgebra/CompletelyPositiveMap.lean: {'math': 39, 'lean': 47, 'name': 3, 'todo': 11} tables=0 remaining=1 todo=11 long=0
+TauCeti/Analysis/CStarAlgebra/CompletelyPositiveMap/AsymptoticDomain.lean: {'math': 45, 'todo': 18, 'module': 1, 'name': 2, 'forward': 9, 'lean': 12} tables=0 remaining=0 todo=18 long=0
+TauCeti/Analysis/CStarAlgebra/CompletelyPositiveMap/Choi.lean: {'math': 27, 'todo': 5, 'name': 3, 'forward': 5, 'lean': 17} tables=0 remaining=3 todo=5 long=0
+TauCeti/Analysis/CStarAlgebra/CompletelyPositiveMap/CompletelyBounded.lean: {'math': 24, 'name': 2, 'todo': 4, 'forward': 5, 'lean': 4} tables=0 remaining=0 todo=4 long=0
+TauCeti/Analysis/CStarAlgebra/CompletelyPositiveMap/Commutative.lean: {'math': 34, 'name': 4, 'module': 1, 'todo': 8, 'forward': 4, 'lean': 7} tables=0 remaining=2 todo=8 long=0
+TauCeti/Analysis/CStarAlgebra/CompletelyPositiveMap/CircleCompression.lean: {'math': 71, 'todo': 13, 'name': 3, 'forward': 9, 'forward_lean': 1, 'lean': 1} tables=0 remaining=1 todo=13 long=0
+TauCeti/Analysis/CStarAlgebra/CompletelyPositiveMap/Compression/Normal.lean: {'math': 4, 'todo': 3, 'forward': 1, 'lean': 3} tables=0 remaining=0 todo=3 long=0
+TauCeti/Analysis/CStarAlgebra/CompletelyPositiveMap/GNS.lean: {'todo': 3, 'math': 7, 'name': 1, 'lean': 4} tables=0 remaining=2 todo=3 long=0
+TauCeti/Analysis/CStarAlgebra/CompletelyPositiveMap/Compression/Commutator.lean: {'math': 47, 'todo': 26, 'name': 4, 'forward': 10, 'lean': 20} tables=0 remaining=7 todo=26 long=0
+TauCeti/Analysis/CStarAlgebra/CompletelyPositiveMap/Defect.lean: {'math': 29, 'todo': 38, 'forward': 7, 'name': 5, 'lean': 4} tables=0 remaining=0 todo=38 long=0
+TauCeti/Analysis/CStarAlgebra/CompletelyPositiveMap/Matrix.lean: {'forward_lean': 1, 'math': 66, 'forward': 15, 'todo': 17, 'name': 3, 'lean': 13} tables=0 remaining=0 todo=17 long=0
+TauCeti/Analysis/CStarAlgebra/CompletelyPositiveMap/MultiplicativeDomain.lean: {'math': 43, 'todo': 11, 'name': 1, 'forward': 11, 'lean': 7} tables=0 remaining=1 todo=11 long=0
+TauCeti/Analysis/CStarAlgebra/CompletelyPositiveMap/Nuclear.lean: {'math': 46, 'todo': 2, 'forward': 22, 'name': 6, 'lean': 5} tables=0 remaining=1 todo=2 long=0
+TauCeti/Analysis/CStarAlgebra/CompletelyPositiveMap/Nuclear/FiniteDimensional.lean: {'math': 5, 'name': 3, 'forward': 1, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/CStarAlgebra/CompletelyPositiveMap/Nuclear/Matrix.lean: {'math': 13, 'name': 2, 'forward': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/CStarAlgebra/CompletelyPositiveMap/Nuclear/Commutative.lean: {'math': 30, 'forward': 9, 'todo': 6, 'lean': 3, 'name': 1} tables=0 remaining=1 todo=6 long=0
+TauCeti/Analysis/CStarAlgebra/CompletelyPositiveMap/NormUnitalization.lean: {'math': 90, 'name': 8, 'todo': 28, 'forward': 10, 'lean': 6} tables=0 remaining=9 todo=28 long=0
+TauCeti/Analysis/CStarAlgebra/CompletelyPositiveMap/Nuclear/Scaling.lean: {'math': 24, 'name': 2, 'forward': 2, 'todo': 2, 'lean': 11} tables=0 remaining=2 todo=2 long=0
+TauCeti/Analysis/CStarAlgebra/CompletelyPositiveMap/Order.lean: {'todo': 8, 'math': 13, 'forward': 5, 'lean': 13} tables=0 remaining=4 todo=8 long=0
+TauCeti/Analysis/CStarAlgebra/CompletelyPositiveMap/Pi.lean: {'math': 5, 'forward': 1, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/CStarAlgebra/CompletelyPositiveMap/Nuclear/Unitization.lean: {'todo': 4, 'math': 23, 'name': 3, 'forward': 7, 'forward_lean': 1, 'lean': 3} tables=0 remaining=0 todo=4 long=0
+TauCeti/Analysis/CStarAlgebra/Completion.lean: {'name': 4, 'math': 3, 'todo': 2, 'forward': 7, 'lean': 6} tables=0 remaining=0 todo=2 long=0
+TauCeti/Analysis/CStarAlgebra/Compression.lean: {'name': 1, 'forward_lean': 3, 'math': 6, 'forward': 1, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/CStarAlgebra/CompletelyPositiveMap/TwoNormUnitalization.lean: {'math': 23, 'name': 4, 'todo': 7, 'forward': 2, 'lean': 1} tables=0 remaining=0 todo=7 long=0
+TauCeti/Analysis/CStarAlgebra/ConditionalExpectation/Basic.lean: {'todo': 1, 'math': 8, 'lean': 4} tables=0 remaining=1 todo=1 long=0
+TauCeti/Analysis/CStarAlgebra/ConditionalExpectation/CompletelyPositive.lean: {'todo': 3, 'math': 1, 'forward_lean': 1} tables=0 remaining=3 todo=3 long=0
+TauCeti/Analysis/CStarAlgebra/CompletelyPositiveMap/Unitization.lean: {'math': 47, 'todo': 20, 'forward': 12, 'lean': 11, 'name': 2} tables=0 remaining=2 todo=20 long=0
+TauCeti/Analysis/CStarAlgebra/ConditionalExpectation/Matrix.lean: {'math': 19, 'todo': 10, 'name': 3, 'forward': 2, 'lean': 27} tables=0 remaining=0 todo=10 long=0
+TauCeti/Analysis/CStarAlgebra/Cone/KTheory.lean: {'math': 6, 'lean': 2, 'todo': 2} tables=0 remaining=3 todo=2 long=0
+TauCeti/Analysis/CStarAlgebra/Cone/Basic.lean: {'math': 33, 'lean': 36, 'todo': 16, 'name': 18} tables=0 remaining=3 todo=16 long=0
+TauCeti/Analysis/CStarAlgebra/Cone/Homotopy.lean: {'math': 15, 'lean': 15, 'todo': 10, 'name': 5} tables=0 remaining=8 todo=10 long=0
+TauCeti/Analysis/CStarAlgebra/Cone/MappingCone/Basic.lean: {'todo': 7, 'lean': 18, 'name': 6, 'math': 19} tables=0 remaining=5 todo=7 long=0
+TauCeti/Analysis/CStarAlgebra/Cone/BottMap.lean: {'todo': 34, 'math': 52, 'forward': 18, 'name': 1, 'lean': 17} tables=0 remaining=13 todo=34 long=0
+TauCeti/Analysis/CStarAlgebra/Cone/MappingCone/Exact.lean: {'math': 21, 'todo': 7, 'name': 2, 'forward': 4, 'lean': 2} tables=0 remaining=3 todo=7 long=0
+TauCeti/Analysis/CStarAlgebra/Cone/MinTensor.lean: {'math': 5, 'name': 5, 'lean': 2, 'todo': 2} tables=0 remaining=3 todo=2 long=0
+TauCeti/Analysis/CStarAlgebra/Cone/MappingCone/Homotopy.lean: {'todo': 18, 'lean': 50, 'math': 26, 'name': 3, 'forward': 1} tables=0 remaining=2 todo=18 long=0
+TauCeti/Analysis/CStarAlgebra/Cone/MappingCylinder/Basic.lean: {'todo': 16, 'math': 41, 'module-unchecked': 1, 'forward': 10, 'lean': 4} tables=0 remaining=10 todo=16 long=0
+TauCeti/Analysis/CStarAlgebra/Cone/MappingCone/KTheory.lean: {'math': 20, 'todo': 33, 'forward': 12, 'lean': 2} tables=0 remaining=18 todo=33 long=0
+TauCeti/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Continuity.lean: {'name': 1, 'math': 18, 'forward': 2, 'lean': 7, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Contraction.lean: {'math': 19, 'forward': 5, 'todo': 6, 'lean': 9} tables=0 remaining=0 todo=6 long=0
+TauCeti/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Eigenvector.lean: {'math': 40, 'name': 3, 'todo': 2, 'forward': 3, 'lean': 16} tables=0 remaining=1 todo=2 long=0
+TauCeti/Analysis/CStarAlgebra/Cone/Orientation.lean: {'math': 27, 'todo': 12, 'name': 8, 'forward': 4, 'lean': 8} tables=0 remaining=9 todo=12 long=0
+TauCeti/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/FiniteSpectrum.lean: {'math': 31, 'todo': 4, 'forward': 2, 'lean': 4} tables=0 remaining=1 todo=4 long=0
+TauCeti/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/GapInverse.lean: {'math': 14, 'forward': 1, 'todo': 4, 'lean': 2} tables=0 remaining=4 todo=4 long=0
+TauCeti/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/InvSqrtOneSub.lean: {'math': 12, 'todo': 1, 'forward': 2, 'lean': 2} tables=0 remaining=1 todo=1 long=0
+TauCeti/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/InvSqrt.lean: {'math': 22, 'name': 2, 'todo': 6, 'forward': 2, 'lean': 5} tables=0 remaining=5 todo=6 long=0
+TauCeti/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Cutdown.lean: {'math': 55, 'todo': 8, 'forward': 6, 'lean': 21} tables=0 remaining=6 todo=8 long=0
+TauCeti/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Kaplansky.lean: {'forward_lean': 3, 'math': 32, 'todo': 16, 'forward': 4, 'name': 1, 'lean': 8} tables=0 remaining=13 todo=16 long=0
+TauCeti/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Order.lean: {'math': 16, 'name': 6, 'todo': 5, 'forward': 9, 'lean': 9} tables=0 remaining=5 todo=5 long=0
+TauCeti/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Resolvent.lean: {'math': 22, 'todo': 5, 'forward': 3, 'lean': 8} tables=0 remaining=5 todo=5 long=0
+TauCeti/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Projection.lean: {'math': 37, 'todo': 9, 'forward': 7, 'lean': 12} tables=0 remaining=7 todo=9 long=0
+TauCeti/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/RoundProjection.lean: {'math': 57, 'forward': 11, 'lean': 16, 'todo': 1, 'name': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/SemiconjBy.lean: {'todo': 29, 'lean': 18, 'math': 13} tables=0 remaining=3 todo=29 long=0
+TauCeti/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/StrictPositivityPath.lean: {'math': 15, 'todo': 6, 'name': 1, 'forward': 7, 'lean': 6} tables=0 remaining=4 todo=6 long=0
+TauCeti/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Subalgebra.lean: {'math': 29, 'todo': 13, 'name': 4, 'forward': 9, 'lean': 16} tables=0 remaining=3 todo=13 long=0
+TauCeti/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Measurable.lean: {'math': 1, 'todo': 1, 'forward': 2, 'name': 2} tables=0 remaining=0 todo=1 long=0
+TauCeti/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Unital.lean: {'math': 18, 'todo': 12, 'forward': 7, 'name': 3, 'lean': 10} tables=0 remaining=7 todo=12 long=0
+TauCeti/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Unitary.lean: {'math': 11, 'name': 1, 'module': 1, 'lean': 8} tables=0 remaining=1 todo=0 long=0
+TauCeti/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Intertwining.lean: {'todo': 5, 'math': 19, 'name': 1, 'lean': 17} tables=0 remaining=5 todo=5 long=0
+TauCeti/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/ZeroTemperature.lean: {'math': 17, 'todo': 21, 'module-unchecked': 1, 'forward': 3, 'lean': 2} tables=0 remaining=1 todo=21 long=0
+TauCeti/Analysis/CStarAlgebra/ContinuousMap/EvalKer.lean: {'math': 14, 'todo': 6, 'name': 1, 'module': 1, 'forward': 2, 'lean': 5} tables=0 remaining=2 todo=6 long=0
+TauCeti/Analysis/CStarAlgebra/Cuntz/Hereditary.lean: {'math': 2, 'lean': 8, 'todo': 1} tables=0 remaining=2 todo=1 long=0
+TauCeti/Analysis/CStarAlgebra/Cuntz/Projection.lean: {'lean': 9, 'todo': 14, 'math': 4} tables=0 remaining=1 todo=14 long=0
+TauCeti/Analysis/CStarAlgebra/DedekindFinite.lean: {'math': 15, 'forward_lean': 3, 'forward': 3, 'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/CStarAlgebra/Exponential.lean: {'math': 8, 'todo': 5, 'forward': 4, 'name': 2} tables=0 remaining=3 todo=5 long=0
+TauCeti/Analysis/CStarAlgebra/Cuntz/Subequivalence.lean: {'lean': 35, 'todo': 13, 'math': 29} tables=0 remaining=4 todo=13 long=0
+TauCeti/Analysis/CStarAlgebra/Exponential/ProductFormula.lean: {'math': 23, 'todo': 10, 'forward': 3, 'lean': 7} tables=0 remaining=5 todo=10 long=0
+TauCeti/Analysis/CStarAlgebra/FiniteDimensional/MultiplicityMatrix/Classification.lean: {'todo': 23, 'module': 1, 'math': 6, 'forward': 10, 'name': 4, 'lean': 6} tables=0 remaining=6 todo=23 long=0
+TauCeti/Analysis/CStarAlgebra/FiniteDimensional/KZero.lean: {'math': 52, 'todo': 21, 'name': 1, 'forward': 14, 'lean': 22} tables=0 remaining=12 todo=21 long=0
+TauCeti/Analysis/CStarAlgebra/FiniteDimensional/MultiplicityMatrix/KZero.lean: {'math': 8, 'todo': 8, 'name': 2, 'forward': 1, 'lean': 2} tables=0 remaining=4 todo=8 long=0
+TauCeti/Analysis/CStarAlgebra/FiniteDimensional/MultiplicityMatrix/Basic.lean: {'todo': 50, 'math': 48, 'forward': 17, 'module-unchecked': 1, 'lean': 84, 'name': 2} tables=0 remaining=30 todo=50 long=0
+TauCeti/Analysis/CStarAlgebra/GNS/Basic.lean: {'math': 13, 'name': 2, 'todo': 8, 'forward': 2, 'lean': 9} tables=0 remaining=4 todo=8 long=0
+TauCeti/Analysis/CStarAlgebra/GNS/Conjugation/Basic.lean: {'math': 14, 'todo': 20, 'forward': 8, 'lean': 5} tables=0 remaining=2 todo=20 long=0
+TauCeti/Analysis/CStarAlgebra/GNS/FiniteDimensional.lean: {'math': 3, 'name': 3, 'forward': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/CStarAlgebra/GNS/Nondegenerate.lean: {'math': 2, 'todo': 5, 'forward': 4, 'name': 2, 'lean': 8} tables=0 remaining=2 todo=5 long=0
+TauCeti/Analysis/CStarAlgebra/GNS/Naturality.lean: {'todo': 10, 'math': 26, 'name': 3, 'forward': 5, 'forward_lean': 1, 'lean': 15} tables=0 remaining=2 todo=10 long=0
+TauCeti/Analysis/CStarAlgebra/GNS/ProductRepresentation.lean: {'math': 35, 'module': 2, 'forward': 9, 'todo': 16, 'lean': 12, 'name': 2} tables=0 remaining=1 todo=16 long=0
+TauCeti/Analysis/CStarAlgebra/GNS/Conjugation/Commutant.lean: {'math': 43, 'todo': 26, 'forward': 8, 'name': 3} tables=0 remaining=4 todo=26 long=0
+TauCeti/Analysis/CStarAlgebra/GNS/RightRepresentation.lean: {'math': 27, 'todo': 4, 'forward': 7, 'module-unchecked': 2, 'module': 1, 'name': 4, 'lean': 3} tables=0 remaining=1 todo=4 long=0
+TauCeti/Analysis/CStarAlgebra/GNS/RadonNikodym.lean: {'math': 53, 'todo': 17, 'module': 1, 'forward': 17, 'lean': 32, 'name': 1} tables=0 remaining=6 todo=17 long=0
+TauCeti/Analysis/CStarAlgebra/GNS/Uniqueness.lean: {'forward': 2, 'math': 4} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/CStarAlgebra/GNS/Separable.lean: {'math': 11, 'todo': 8, 'forward': 10, 'name': 5, 'lean': 13, 'forward_lean': 1} tables=0 remaining=2 todo=8 long=0
+TauCeti/Analysis/CStarAlgebra/GNS/Unitization/Basic.lean: {'math': 8, 'todo': 1, 'name': 2, 'forward': 1, 'lean': 4} tables=0 remaining=0 todo=1 long=0
+TauCeti/Analysis/CStarAlgebra/GNS/Unitization/VonNeumannAlgebra.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/CStarAlgebra/GNS/Universal.lean: {'math': 6, 'todo': 10, 'name': 6, 'forward': 8, 'module-unchecked': 1, 'lean': 14} tables=0 remaining=8 todo=10 long=0
+TauCeti/Analysis/CStarAlgebra/GNS/VectorFunctional.lean: {'math': 14, 'todo': 14, 'forward': 15, 'lean': 17, 'name': 2} tables=0 remaining=3 todo=14 long=0
+TauCeti/Analysis/CStarAlgebra/Generated.lean: {'math': 5, 'todo': 11, 'name': 1, 'forward': 5, 'lean': 8} tables=0 remaining=11 todo=11 long=0
+TauCeti/Analysis/CStarAlgebra/HamiltonianPropagator.lean: {'math': 31, 'todo': 26, 'forward': 15, 'lean': 7} tables=0 remaining=10 todo=26 long=0
+TauCeti/Analysis/CStarAlgebra/GNS/VonNeumannAlgebra.lean: {'math': 40, 'forward': 11, 'todo': 14, 'module-unchecked': 1, 'lean': 9} tables=0 remaining=3 todo=14 long=0
+TauCeti/Analysis/CStarAlgebra/GelfandDuality.lean: {'name': 13, 'math': 27, 'todo': 23, 'module': 1, 'forward_lean': 1, 'forward': 10, 'lean': 41, 'tactic': 1} tables=0 remaining=7 todo=23 long=0
+TauCeti/Analysis/CStarAlgebra/Hereditary/Ideal.lean: {'forward': 24, 'math': 32, 'todo': 15, 'name': 3, 'module': 1, 'forward_lean': 1, 'module-unchecked': 1, 'lean': 65} tables=0 remaining=4 todo=15 long=0
+TauCeti/Analysis/CStarAlgebra/Hom.lean: {'todo': 40, 'forward': 16, 'math': 24, 'name': 11, 'lean': 21} tables=0 remaining=6 todo=40 long=0
+TauCeti/Analysis/CStarAlgebra/Homotopy/Basic.lean: {'todo': 29, 'lean': 43, 'math': 24, 'name': 6, 'tactic': 4} tables=0 remaining=12 todo=29 long=0
+TauCeti/Analysis/CStarAlgebra/Hereditary/Basic.lean: {'todo': 40, 'math': 68, 'name': 5, 'module': 1, 'forward': 25, 'lean': 53} tables=0 remaining=8 todo=40 long=0
+TauCeti/Analysis/CStarAlgebra/Ideal.lean: {'lean': 15, 'name': 6, 'todo': 3, 'math': 2} tables=0 remaining=3 todo=3 long=0
+TauCeti/Analysis/CStarAlgebra/Idempotent.lean: {'math': 13, 'todo': 2, 'forward': 1, 'lean': 3} tables=0 remaining=1 todo=2 long=0
+TauCeti/Analysis/CStarAlgebra/Homotopy/KTheory.lean: {'math': 25, 'todo': 3, 'name': 7} tables=0 remaining=1 todo=3 long=0
+TauCeti/Analysis/CStarAlgebra/InductiveLimit/Ideal.lean: {'todo': 13, 'math': 22, 'name': 2, 'forward': 2, 'lean': 1} tables=0 remaining=13 todo=13 long=0
+TauCeti/Analysis/CStarAlgebra/InductiveLimit/Basic.lean: {'todo': 26, 'math': 28, 'forward': 21, 'name': 4, 'lean': 40} tables=0 remaining=26 todo=26 long=0
+TauCeti/Analysis/CStarAlgebra/InductiveLimit/KZero/DirectLimit.lean: {'math': 24, 'todo': 8, 'forward': 3, 'name': 2, 'lean': 1} tables=0 remaining=6 todo=8 long=0
+TauCeti/Analysis/CStarAlgebra/InductiveLimit/KZero/MonoidDirectLimit.lean: {'todo': 9, 'forward': 3, 'math': 10, 'name': 3, 'lean': 1} tables=0 remaining=4 todo=9 long=0
+TauCeti/Analysis/CStarAlgebra/InductiveLimit/KZero/Basic.lean: {'math': 46, 'todo': 4, 'forward': 10, 'forward_lean': 1, 'name': 3, 'lean': 12} tables=0 remaining=4 todo=4 long=0
+TauCeti/Analysis/CStarAlgebra/InductiveLimit/KOne.lean: {'math': 59, 'todo': 8, 'name': 4, 'forward': 12, 'lean': 4} tables=0 remaining=7 todo=8 long=0
+TauCeti/Analysis/CStarAlgebra/InductiveLimit/KZero/TracePairing.lean: {'todo': 6, 'math': 22, 'name': 4, 'forward': 5, 'lean': 4} tables=0 remaining=4 todo=6 long=0
+TauCeti/Analysis/CStarAlgebra/InversionCondition.lean: {'math': 9, 'name': 3, 'todo': 2, 'forward': 1, 'lean': 2} tables=0 remaining=2 todo=2 long=0
+TauCeti/Analysis/CStarAlgebra/InductiveLimit/Trace.lean: {'todo': 5, 'math': 20, 'forward': 7, 'name': 3, 'lean': 5} tables=0 remaining=5 todo=5 long=0
+TauCeti/Analysis/CStarAlgebra/Khintchine/Dual.lean: {'math': 19, 'name': 1, 'module': 1, 'forward': 2, 'todo': 2} tables=0 remaining=2 todo=2 long=0
+TauCeti/Analysis/CStarAlgebra/InductiveLimit/Sequential.lean: {'todo': 32, 'math': 12, 'name': 6, 'forward': 17, 'lean': 34} tables=0 remaining=13 todo=32 long=0
+TauCeti/Analysis/CStarAlgebra/Khintchine/Matrix.lean: {'math': 19, 'todo': 27, 'name': 6, 'module': 3, 'forward_lean': 1, 'forward': 8, 'lean': 15} tables=0 remaining=18 todo=27 long=0
+TauCeti/Analysis/CStarAlgebra/Kraus.lean: {'todo': 9, 'forward': 6, 'math': 5, 'name': 7, 'attr': 3, 'tactic': 1, 'lean': 3} tables=0 remaining=4 todo=9 long=0
+TauCeti/Analysis/CStarAlgebra/Khintchine/Matrix/SquareFunction.lean: {'todo': 21, 'math': 34, 'name': 2, 'forward': 7, 'lean': 1} tables=0 remaining=1 todo=21 long=0
+TauCeti/Analysis/CStarAlgebra/Khintchine/Matrix/Gauge.lean: {'todo': 25, 'math': 57, 'name': 22, 'forward': 14, 'lean': 18} tables=0 remaining=22 todo=25 long=0
+TauCeti/Analysis/CStarAlgebra/Matrix/Azumaya.lean: {'forward_lean': 2, 'name': 2, 'forward': 2, 'math': 7, 'lean': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/CStarAlgebra/Lift.lean: {'todo': 12, 'math': 32, 'forward': 4, 'name': 2, 'lean': 8} tables=0 remaining=2 todo=12 long=0
+TauCeti/Analysis/CStarAlgebra/Matrix/EntryNorm.lean: {'forward': 2, 'math': 5, 'todo': 1, 'module': 1, 'lean': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Analysis/CStarAlgebra/Matrix/CompletelyPositive.lean: {'math': 25, 'todo': 10, 'name': 4, 'forward_lean': 1, 'forward': 6, 'module': 1, 'lean': 6} tables=0 remaining=4 todo=10 long=0
+TauCeti/Analysis/CStarAlgebra/Matrix/Compression.lean: {'forward': 10, 'math': 45, 'todo': 21, 'lean': 7} tables=0 remaining=2 todo=21 long=0
+TauCeti/Analysis/CStarAlgebra/Matrix/Clarkson.lean: {'todo': 28, 'math': 50, 'name': 4, 'forward': 4, 'lean': 4} tables=0 remaining=1 todo=28 long=0
+TauCeti/Analysis/CStarAlgebra/Matrix/HilbertSchmidt.lean: {'todo': 7, 'forward': 2, 'name': 1, 'math': 2} tables=0 remaining=0 todo=7 long=0
+TauCeti/Analysis/CStarAlgebra/Matrix/EuclideanCLM.lean: {'name': 11, 'forward': 7, 'forward_lean': 2, 'todo': 5, 'lean': 6} tables=0 remaining=1 todo=5 long=0
+TauCeti/Analysis/CStarAlgebra/Matrix/HermitianDilation.lean: {'math': 23, 'todo': 15, 'forward_lean': 1, 'name': 1, 'forward': 5, 'tactic': 1, 'lean': 3} tables=0 remaining=0 todo=15 long=0
+TauCeti/Analysis/CStarAlgebra/Matrix/LinearMap.lean: {'name': 5, 'forward': 2, 'math': 3, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/CStarAlgebra/Matrix/Holder.lean: {'math': 23, 'todo': 25, 'name': 4, 'forward': 4, 'lean': 11} tables=0 remaining=4 todo=25 long=0
+TauCeti/Analysis/CStarAlgebra/Matrix/ProjectionCorner.lean: {'math': 6, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/CStarAlgebra/Matrix/MatrixUnit.lean: {'name': 7, 'forward': 22, 'math': 22, 'todo': 10, 'lean': 8} tables=0 remaining=8 todo=10 long=0
+TauCeti/Analysis/CStarAlgebra/Matrix/Order.lean: {'name': 1, 'math': 34, 'forward_lean': 3, 'todo': 16, 'forward': 19, 'lean': 14} tables=0 remaining=6 todo=16 long=0
+TauCeti/Analysis/CStarAlgebra/Matrix/Slice.lean: {'todo': 9, 'math': 16, 'forward': 2, 'lean': 6} tables=0 remaining=0 todo=9 long=0
+TauCeti/Analysis/CStarAlgebra/Matrix/Tensor.lean: {'math': 9, 'name': 2} tables=0 remaining=1 todo=0 long=0
+TauCeti/Analysis/CStarAlgebra/Matrix/SquareFunction.lean: {'name': 4, 'todo': 16, 'math': 5, 'forward': 10, 'lean': 13} tables=0 remaining=16 todo=16 long=0
+TauCeti/Analysis/CStarAlgebra/Matrix/Trace/Bimodule.lean: {'math': 23, 'name': 3, 'todo': 5, 'forward': 3} tables=0 remaining=2 todo=5 long=0
+TauCeti/Analysis/CStarAlgebra/Matrix/Trace/Duality.lean: {'name': 4, 'forward': 4, 'todo': 4, 'lean': 5, 'math': 2} tables=0 remaining=1 todo=4 long=0
+TauCeti/Analysis/CStarAlgebra/Matrix/Schatten.lean: {'math': 85, 'forward_lean': 4, 'todo': 41, 'name': 9, 'forward': 30, 'module': 1, 'lean': 46} tables=0 remaining=17 todo=41 long=0
+TauCeti/Analysis/CStarAlgebra/Matrix/VectorState.lean: {'todo': 3, 'lean': 3, 'math': 2} tables=0 remaining=2 todo=3 long=0
+TauCeti/Analysis/CStarAlgebra/MaxTensor/Assoc.lean: {'math': 14} tables=0 remaining=4 todo=0 long=0
+TauCeti/Analysis/CStarAlgebra/MaxTensor/Comparison.lean: {} tables=0 remaining=7 todo=0 long=0
+TauCeti/Analysis/CStarAlgebra/Matrix/TwoUniform.lean: {'math': 39, 'todo': 16, 'name': 1, 'forward_lean': 2, 'module': 1, 'forward': 2, 'lean': 6} tables=0 remaining=3 todo=16 long=0
+TauCeti/Analysis/CStarAlgebra/Matrix/Trace/Basic.lean: {'forward_lean': 4, 'math': 84, 'todo': 63, 'name': 5, 'forward': 37, 'tactic': 2, 'lean': 13} tables=0 remaining=2 todo=63 long=0
+TauCeti/Analysis/CStarAlgebra/MaxTensor/ContinuousMap.lean: {'lean': 2, 'math': 14, 'todo': 1} tables=0 remaining=9 todo=1 long=0
+TauCeti/Analysis/CStarAlgebra/MaxTensor/Matrix.lean: {'math': 6, 'name': 4} tables=0 remaining=3 todo=0 long=0
+TauCeti/Analysis/CStarAlgebra/MaxTensor/Map.lean: {'math': 16, 'lean': 8, 'todo': 2} tables=0 remaining=2 todo=2 long=0
+TauCeti/Analysis/CStarAlgebra/MaxTensor/Prod.lean: {'math': 1, 'todo': 1} tables=0 remaining=2 todo=1 long=0
+TauCeti/Analysis/CStarAlgebra/MaxTensor/Product.lean: {'math': 4, 'lean': 6, 'todo': 2} tables=0 remaining=10 todo=2 long=0
+TauCeti/Analysis/CStarAlgebra/MaxTensor/Product/Exact.lean: {'math': 22, 'forward': 1, 'lean': 7, 'todo': 2} tables=0 remaining=4 todo=2 long=0
+TauCeti/Analysis/CStarAlgebra/MaxTensor/Norm.lean: {'lean': 18, 'forward': 4, 'math': 31, 'todo': 9, 'name': 11, 'tactic': 1} tables=0 remaining=16 todo=9 long=0
+TauCeti/Analysis/CStarAlgebra/MaxTensor/Product/Map.lean: {'math': 22, 'forward': 1, 'lean': 3} tables=0 remaining=3 todo=0 long=0
+TauCeti/Analysis/CStarAlgebra/MaxTensor/Product/Prod.lean: {'math': 10, 'todo': 6, 'name': 5} tables=0 remaining=8 todo=6 long=0
+TauCeti/Analysis/CStarAlgebra/MaxTensor/Unital.lean: {'math': 4, 'todo': 1, 'name': 1, 'lean': 3} tables=0 remaining=4 todo=1 long=0
+TauCeti/Analysis/CStarAlgebra/MinTensor/ApproximateUnit.lean: {'math': 15, 'todo': 3, 'forward': 1, 'name': 1, 'lean': 2} tables=0 remaining=3 todo=3 long=0
+TauCeti/Analysis/CStarAlgebra/MinTensor/Assoc.lean: {'math': 15, 'todo': 2} tables=0 remaining=6 todo=2 long=0
+TauCeti/Analysis/CStarAlgebra/MinTensor/Comm.lean: {'lean': 2, 'math': 2} tables=0 remaining=4 todo=0 long=0
+TauCeti/Analysis/CStarAlgebra/MinTensor/CompletelyPositive.lean: {'todo': 6, 'math': 30, 'lean': 3, 'forward': 3, 'name': 2} tables=0 remaining=7 todo=6 long=0
+TauCeti/Analysis/CStarAlgebra/MinTensor/ContinuousMap/Equiv.lean: {'math': 7, 'lean': 6, 'name': 7, 'todo': 1} tables=0 remaining=3 todo=1 long=0
+TauCeti/Analysis/CStarAlgebra/MinTensor/ContinuousMap/Basic.lean: {'math': 29, 'todo': 2, 'lean': 8} tables=0 remaining=10 todo=2 long=0
+TauCeti/Analysis/CStarAlgebra/MinTensor/ContinuousMap/ZeroAtInfty.lean: {'math': 19, 'lean': 8, 'name': 5} tables=0 remaining=3 todo=0 long=0
+TauCeti/Analysis/CStarAlgebra/MinTensor/Exact.lean: {'math': 5, 'lean': 2} tables=0 remaining=6 todo=0 long=0
+TauCeti/Analysis/CStarAlgebra/MinTensor/CrossNorm.lean: {'forward': 2, 'math': 15, 'lean': 4} tables=0 remaining=5 todo=0 long=0
+TauCeti/Analysis/CStarAlgebra/MinTensor/Exact/Converse.lean: {'math': 6, 'lean': 8} tables=0 remaining=3 todo=0 long=0
+TauCeti/Analysis/CStarAlgebra/MinTensor/Exact/FiniteDimensional.lean: {'name': 2, 'forward': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/CStarAlgebra/MinTensor/Exact/InductiveLimit.lean: {'math': 4, 'lean': 1} tables=0 remaining=4 todo=0 long=0
+TauCeti/Analysis/CStarAlgebra/MinTensor/Exact/Matrix.lean: {'math': 4} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/CStarAlgebra/MinTensor/Exact/Nuclear.lean: {} tables=0 remaining=2 todo=0 long=0
+TauCeti/Analysis/CStarAlgebra/MinTensor/Exact/NuclearlyEmbeddable.lean: {} tables=0 remaining=5 todo=0 long=0
+TauCeti/Analysis/CStarAlgebra/MinTensor/Exact/Prod.lean: {'lean': 2, 'math': 1} tables=0 remaining=1 todo=0 long=0
+TauCeti/Analysis/CStarAlgebra/MinTensor/Exact/QuotientNorm.lean: {'lean': 8, 'math': 13, 'forward': 1} tables=0 remaining=2 todo=0 long=0
+TauCeti/Analysis/CStarAlgebra/MinTensor/Exact/Tensor.lean: {'math': 7, 'lean': 4} tables=0 remaining=4 todo=0 long=0
+TauCeti/Analysis/CStarAlgebra/MinTensor/Exact/Subalgebra.lean: {'math': 17, 'lean': 7} tables=0 remaining=4 todo=0 long=0
+TauCeti/Analysis/CStarAlgebra/MinTensor/Matrix.lean: {'math': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/CStarAlgebra/MinTensor/Functional.lean: {'math': 10, 'todo': 2, 'forward': 2} tables=0 remaining=1 todo=2 long=0
+TauCeti/Analysis/CStarAlgebra/MinTensor/Exact/Unitization.lean: {'math': 23, 'todo': 2, 'lean': 4} tables=0 remaining=4 todo=2 long=0
+TauCeti/Analysis/CStarAlgebra/MinTensor/Norm.lean: {'name': 1, 'todo': 8, 'math': 16, 'lean': 2} tables=0 remaining=8 todo=8 long=0
+TauCeti/Analysis/CStarAlgebra/MinTensor/Prod.lean: {'math': 11, 'todo': 7, 'name': 5} tables=0 remaining=8 todo=7 long=0
+TauCeti/Analysis/CStarAlgebra/MinTensor/ProductState.lean: {'todo': 1, 'lean': 1, 'math': 6} tables=0 remaining=1 todo=1 long=0
+TauCeti/Analysis/CStarAlgebra/MinTensor/Projection.lean: {'math': 10, 'lean': 2} tables=0 remaining=1 todo=0 long=0
+TauCeti/Analysis/CStarAlgebra/MinTensor/Product.lean: {'math': 26, 'lean': 28, 'todo': 10, 'forward': 1, 'forward_lean': 2} tables=0 remaining=22 todo=10 long=0
+TauCeti/Analysis/CStarAlgebra/MinTensor/Unital.lean: {'math': 14, 'lean': 2, 'name': 3} tables=0 remaining=3 todo=0 long=0
+TauCeti/Analysis/CStarAlgebra/MinTensor/Scalar.lean: {'math': 22, 'todo': 2, 'forward': 10, 'name': 9} tables=0 remaining=0 todo=2 long=0
+TauCeti/Analysis/CStarAlgebra/Module/Action.lean: {'math': 11, 'forward_lean': 1, 'tactic': 2, 'forward': 7, 'name': 5, 'lean': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/CStarAlgebra/Module/AdjointPair.lean: {'lean': 4, 'math': 8, 'todo': 1} tables=0 remaining=2 todo=1 long=0
+TauCeti/Analysis/CStarAlgebra/Module/Adjointable/Complex.lean: {'math': 9, 'name': 4, 'todo': 14, 'forward': 9, 'lean': 7} tables=0 remaining=3 todo=14 long=0
+TauCeti/Analysis/CStarAlgebra/Module/Adjointable/Counterexample.lean: {'math': 9, 'todo': 1, 'forward': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Analysis/CStarAlgebra/Module/Adjointable/Compact.lean: {'math': 83, 'todo': 20, 'forward': 29, 'name': 1, 'module': 1, 'lean': 14} tables=0 remaining=7 todo=20 long=0
+TauCeti/Analysis/CStarAlgebra/Module/Adjointable/DenseRange.lean: {'math': 36, 'todo': 12, 'name': 1, 'forward': 10, 'lean': 16} tables=0 remaining=10 todo=12 long=0
+TauCeti/Analysis/CStarAlgebra/Module/Adjointable/Nondegenerate.lean: {'math': 13, 'todo': 3, 'forward': 3, 'lean': 5} tables=0 remaining=1 todo=3 long=0
+TauCeti/Analysis/CStarAlgebra/Module/Adjointable/Frame.lean: {'math': 44, 'todo': 40, 'forward_lean': 1, 'forward': 21, 'lean': 38, 'name': 2} tables=0 remaining=9 todo=40 long=0
+TauCeti/Analysis/CStarAlgebra/Module/Adjointable.lean: {'math': 75, 'todo': 55, 'name': 13, 'module-unchecked': 3, 'module': 1, 'forward': 22, 'lean': 98} tables=0 remaining=20 todo=55 long=0
+TauCeti/Analysis/CStarAlgebra/Module/Adjointable/Pi.lean: {'todo': 1, 'lean': 9, 'forward': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Analysis/CStarAlgebra/Module/Adjointable/Order.lean: {'todo': 4, 'math': 14, 'name': 1, 'forward': 4, 'lean': 3} tables=0 remaining=2 todo=4 long=0
+TauCeti/Analysis/CStarAlgebra/Module/Adjointable/Multiplier.lean: {'math': 48, 'lean': 29, 'todo': 22, 'name': 2} tables=0 remaining=15 todo=22 long=0
+TauCeti/Analysis/CStarAlgebra/Module/Category/Basic.lean: {'lean': 6, 'math': 3, 'forward': 1, 'name': 7, 'todo': 3} tables=0 remaining=7 todo=3 long=0
+TauCeti/Analysis/CStarAlgebra/Module/Adjointable/Range.lean: {'math': 41, 'todo': 28, 'forward': 14, 'lean': 6} tables=0 remaining=15 todo=28 long=0
+TauCeti/Analysis/CStarAlgebra/Module/Category/Biproduct.lean: {'lean': 2} tables=0 remaining=3 todo=0 long=0
+TauCeti/Analysis/CStarAlgebra/Module/Adjointable/Self.lean: {'math': 55, 'name': 3, 'todo': 35, 'forward': 8, 'lean': 18} tables=0 remaining=8 todo=35 long=0
+TauCeti/Analysis/CStarAlgebra/Module/Category/Compact.lean: {} tables=0 remaining=2 todo=0 long=0
+TauCeti/Analysis/CStarAlgebra/Module/Basic.lean: {'todo': 66, 'math': 42, 'forward': 24, 'lean': 29, 'name': 6} tables=0 remaining=18 todo=66 long=0
+TauCeti/Analysis/CStarAlgebra/Module/Complemented/Complex.lean: {'math': 10, 'name': 15, 'forward': 6, 'todo': 5, 'lean': 2} tables=0 remaining=5 todo=5 long=0
+TauCeti/Analysis/CStarAlgebra/Module/Complemented/Counterexample.lean: {'math': 19, 'todo': 11, 'forward': 8, 'lean': 13} tables=0 remaining=11 todo=11 long=0
+TauCeti/Analysis/CStarAlgebra/Module/Complemented/Basic.lean: {'math': 18, 'todo': 19, 'name': 2, 'module-unchecked': 2, 'forward': 11, 'lean': 45} tables=0 remaining=13 todo=19 long=0
+TauCeti/Analysis/CStarAlgebra/Module/CountablyGenerated/Self.lean: {'math': 7, 'todo': 1, 'name': 1, 'forward': 2, 'lean': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Analysis/CStarAlgebra/Module/CountablyGenerated.lean: {'math': 55, 'forward': 15, 'todo': 9, 'name': 3, 'lean': 17} tables=0 remaining=4 todo=9 long=0
+TauCeti/Analysis/CStarAlgebra/Module/Completion.lean: {'math': 15, 'todo': 20, 'name': 9, 'forward': 17, 'forward_lean': 1, 'module': 1, 'lean': 76} tables=0 remaining=8 todo=20 long=0
+TauCeti/Analysis/CStarAlgebra/Module/DirectSum.lean: {'todo': 25, 'math': 12, 'name': 2, 'forward': 13, 'lean': 17} tables=0 remaining=19 todo=25 long=0
+TauCeti/Analysis/CStarAlgebra/Module/FiniteFamily.lean: {'todo': 5, 'math': 2, 'forward': 3, 'lean': 6} tables=0 remaining=1 todo=5 long=0
+TauCeti/Analysis/CStarAlgebra/Module/Factorization.lean: {'math': 50, 'todo': 26, 'forward': 2, 'lean': 5, 'name': 1} tables=0 remaining=6 todo=26 long=0
+TauCeti/Analysis/CStarAlgebra/Module/FredholmPair.lean: {'math': 35, 'todo': 2, 'module': 1, 'name': 6, 'forward': 14, 'lean': 7} tables=0 remaining=1 todo=2 long=0
+TauCeti/Analysis/CStarAlgebra/Module/Gram.lean: {'math': 5, 'todo': 7, 'forward_lean': 1, 'name': 2, 'forward': 3, 'lean': 3} tables=0 remaining=6 todo=7 long=0
+TauCeti/Analysis/CStarAlgebra/Module/HilbertSum/Lp.lean: {'math': 1, 'todo': 2, 'name': 1} tables=0 remaining=2 todo=2 long=0
+TauCeti/Analysis/CStarAlgebra/Module/Graded.lean: {'math': 64, 'name': 15, 'todo': 12, 'module': 1, 'forward': 33, 'lean': 29} tables=0 remaining=7 todo=12 long=0
+TauCeti/Analysis/CStarAlgebra/Module/HilbertSum.lean: {'todo': 20, 'math': 19, 'forward_lean': 1, 'forward': 14, 'lean': 24} tables=0 remaining=11 todo=20 long=0
+TauCeti/Analysis/CStarAlgebra/Module/InteriorTensor/Basic.lean: {'math': 37, 'todo': 18, 'name': 11, 'forward': 17, 'forward_lean': 1, 'lean': 30} tables=0 remaining=11 todo=18 long=0
+TauCeti/Analysis/CStarAlgebra/Module/Full.lean: {'math': 39, 'todo': 41, 'forward': 41, 'lean': 119, 'name': 5, 'module': 1} tables=0 remaining=23 todo=41 long=0
+TauCeti/Analysis/CStarAlgebra/Module/InteriorTensor/Graded.lean: {'math': 24, 'name': 1, 'todo': 9, 'forward': 6, 'lean': 3} tables=0 remaining=4 todo=9 long=0
+TauCeti/Analysis/CStarAlgebra/Module/InteriorTensor/Form.lean: {'math': 28, 'todo': 12, 'name': 1, 'forward': 8, 'lean': 4} tables=0 remaining=5 todo=12 long=0
+TauCeti/Analysis/CStarAlgebra/Module/InteriorTensor/LeftUnit.lean: {'todo': 11, 'math': 18, 'name': 3, 'forward': 6, 'lean': 6} tables=0 remaining=4 todo=11 long=0
+TauCeti/Analysis/CStarAlgebra/Module/InteriorTensor/Unit.lean: {'todo': 9, 'math': 26, 'name': 4, 'forward': 6, 'lean': 8} tables=0 remaining=4 todo=9 long=0
+TauCeti/Analysis/CStarAlgebra/Module/InteriorTensor/Lift.lean: {'todo': 18, 'math': 19, 'forward': 9, 'lean': 7, 'name': 2} tables=0 remaining=12 todo=18 long=0
+TauCeti/Analysis/CStarAlgebra/Module/Self.lean: {'math': 17, 'todo': 14, 'name': 2, 'forward': 7, 'lean': 13} tables=0 remaining=7 todo=14 long=0
+TauCeti/Analysis/CStarAlgebra/Module/InteriorTensor/Induced.lean: {'math': 68, 'todo': 36, 'forward': 23, 'lean': 12, 'name': 1} tables=0 remaining=15 todo=36 long=0
+TauCeti/Analysis/CStarAlgebra/Module/Orthogonal.lean: {'todo': 18, 'math': 23, 'module-unchecked': 1, 'forward': 9, 'name': 3, 'lean': 32} tables=0 remaining=11 todo=18 long=0
+TauCeti/Analysis/CStarAlgebra/Module/Synonym.lean: {'todo': 2, 'math': 5, 'name': 1, 'forward': 1, 'lean': 1} tables=0 remaining=0 todo=2 long=0
+TauCeti/Analysis/CStarAlgebra/Module/Submodule.lean: {'math': 27, 'todo': 21, 'forward_lean': 5, 'forward': 13, 'name': 2, 'lean': 30} tables=0 remaining=18 todo=21 long=0
+TauCeti/Analysis/CStarAlgebra/MonoidAlgebra.lean: {'math': 10, 'forward': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/CStarAlgebra/Module/Unitary.lean: {'lean': 46, 'math': 20, 'todo': 6, 'forward': 3, 'name': 1} tables=0 remaining=5 todo=6 long=0
+TauCeti/Analysis/CStarAlgebra/Module/Semidef.lean: {'todo': 47, 'math': 33, 'forward': 23, 'name': 14, 'module': 1, 'lean': 84} tables=0 remaining=29 todo=47 long=0
+TauCeti/Analysis/CStarAlgebra/Module/Quotient.lean: {'math': 84, 'todo': 57, 'forward': 21, 'name': 19, 'lean': 106, 'module-unchecked': 2} tables=0 remaining=28 todo=57 long=0
+TauCeti/Analysis/CStarAlgebra/Multiplier/Basic.lean: {'lean': 38, 'todo': 8, 'math': 15} tables=0 remaining=4 todo=8 long=0
+TauCeti/Analysis/CStarAlgebra/Multiplier/Factorization.lean: {'module': 1, 'todo': 13, 'forward': 6, 'math': 15, 'lean': 12} tables=0 remaining=12 todo=13 long=0
+TauCeti/Analysis/CStarAlgebra/Multiplier/Ideal.lean: {'todo': 1, 'lean': 14, 'math': 2} tables=0 remaining=3 todo=1 long=0
+TauCeti/Analysis/CStarAlgebra/Multiplier/Idealizer.lean: {'math': 13, 'name': 3, 'todo': 17, 'module': 1, 'forward': 5, 'attr': 1, 'lean': 34} tables=0 remaining=5 todo=17 long=0
+TauCeti/Analysis/CStarAlgebra/Multiplier/Nondegenerate.lean: {'lean': 40, 'todo': 14, 'math': 32, 'name': 1} tables=0 remaining=16 todo=14 long=0
+TauCeti/Analysis/CStarAlgebra/Multiplier/Strict/Extension.lean: {'module': 2, 'name': 9, 'todo': 17, 'math': 24, 'forward': 7, 'lean': 40} tables=0 remaining=5 todo=17 long=0
+TauCeti/Analysis/CStarAlgebra/Multiplier/Strict/Topology.lean: {'math': 44, 'todo': 11, 'lean': 41} tables=0 remaining=15 todo=11 long=0
+TauCeti/Analysis/CStarAlgebra/NuclearlyEmbeddable.lean: {'math': 16, 'forward': 5, 'todo': 1, 'module-unchecked': 1, 'lean': 8} tables=0 remaining=0 todo=1 long=0
+TauCeti/Analysis/CStarAlgebra/OrderUnit.lean: {'math': 21, 'forward': 3, 'lean': 6} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/CStarAlgebra/PositiveLinearFunctional/Decomposition.lean: {'math': 8, 'lean': 2} tables=0 remaining=3 todo=0 long=0
+TauCeti/Analysis/CStarAlgebra/PositiveLinearFunctional/Gram.lean: {'todo': 2, 'math': 3, 'forward': 1, 'name': 1} tables=0 remaining=0 todo=2 long=0
+TauCeti/Analysis/CStarAlgebra/PositiveLinearFunctional/Basic.lean: {'math': 14, 'lean': 28, 'todo': 5, 'name': 2} tables=0 remaining=6 todo=5 long=0
+TauCeti/Analysis/CStarAlgebra/PedersenIdeal.lean: {'todo': 21, 'math': 39, 'forward': 24, 'lean': 12} tables=0 remaining=11 todo=21 long=0
+TauCeti/Analysis/CStarAlgebra/PositiveLinearFunctional/OfRealDual.lean: {'math': 6, 'todo': 2, 'name': 1, 'forward': 2, 'lean': 9} tables=0 remaining=2 todo=2 long=0
+TauCeti/Analysis/CStarAlgebra/PositiveLinearMap.lean: {'math': 10, 'forward': 3, 'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/CStarAlgebra/Projection/Equivalence.lean: {'name': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/CStarAlgebra/Projection/Commutator.lean: {'math': 5, 'todo': 5, 'name': 1, 'forward': 1, 'lean': 2} tables=0 remaining=2 todo=5 long=0
+TauCeti/Analysis/CStarAlgebra/Projection/Approximate.lean: {'math': 37, 'forward': 10, 'todo': 26, 'lean': 7} tables=0 remaining=5 todo=26 long=0
+TauCeti/Analysis/CStarAlgebra/Projection/Infinite.lean: {'lean': 14, 'math': 12, 'todo': 28} tables=0 remaining=10 todo=28 long=0
+TauCeti/Analysis/CStarAlgebra/Projection/KZero/BoundedOperator.lean: {'math': 7, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/CStarAlgebra/Projection/KZero/Countable.lean: {'math': 23, 'name': 3, 'forward': 6, 'todo': 4, 'module-unchecked': 1, 'lean': 1} tables=0 remaining=3 todo=4 long=0
+TauCeti/Analysis/CStarAlgebra/Projection/KZero/Exact.lean: {'math': 53, 'todo': 3, 'name': 3, 'forward': 2, 'lean': 5} tables=0 remaining=1 todo=3 long=0
+TauCeti/Analysis/CStarAlgebra/Projection/KZero/Homotopy.lean: {'math': 23, 'name': 1, 'forward': 6, 'lean': 4, 'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Analysis/CStarAlgebra/Projection/KZero/Prod.lean: {'math': 47, 'todo': 8, 'name': 1, 'forward': 6, 'lean': 3} tables=0 remaining=5 todo=8 long=0
+TauCeti/Analysis/CStarAlgebra/Projection/KZero/Sum.lean: {'math': 32, 'todo': 6, 'forward': 7, 'name': 4, 'lean': 6} tables=0 remaining=0 todo=6 long=0
+TauCeti/Analysis/CStarAlgebra/Projection/Orthogonal.lean: {'math': 12, 'forward': 2, 'lean': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/CStarAlgebra/Projection/KZero/IndexMap/Exact.lean: {'math': 125, 'todo': 16, 'name': 6, 'forward': 4, 'lean': 8} tables=0 remaining=2 todo=16 long=0
+TauCeti/Analysis/CStarAlgebra/Projection/Perturbation.lean: {'math': 53, 'todo': 3, 'forward': 7, 'lean': 16, 'name': 3} tables=0 remaining=1 todo=3 long=0
+TauCeti/Analysis/CStarAlgebra/Projection/ProjectiveModule.lean: {'math': 57, 'name': 9, 'forward': 7, 'todo': 2, 'lean': 13} tables=0 remaining=1 todo=2 long=0
+TauCeti/Analysis/CStarAlgebra/ProjectionDilation.lean: {'math': 20, 'todo': 1, 'forward': 1, 'lean': 5} tables=0 remaining=1 todo=1 long=0
+TauCeti/Analysis/CStarAlgebra/Projection/KZero/IndexMap/Basic.lean: {'math': 146, 'todo': 46, 'forward': 18, 'name': 11, 'lean': 34} tables=0 remaining=2 todo=46 long=0
+TauCeti/Analysis/CStarAlgebra/QuantumSpin/GibbsState.lean: {'todo': 3, 'math': 13, 'forward': 3, 'lean': 2} tables=0 remaining=3 todo=3 long=0
+TauCeti/Analysis/CStarAlgebra/Pullback.lean: {'todo': 24, 'math': 22, 'forward': 20, 'lean': 18, 'name': 1} tables=0 remaining=12 todo=24 long=0
+TauCeti/Analysis/CStarAlgebra/QuantumSpin/LocalAlgebra.lean: {'math': 57, 'forward_lean': 1, 'todo': 16, 'forward': 4, 'lean': 46, 'name': 3} tables=0 remaining=13 todo=16 long=0
+TauCeti/Analysis/CStarAlgebra/QuantumSpin/Interaction.lean: {'math': 64, 'forward': 11, 'todo': 1, 'name': 2, 'lean': 45} tables=0 remaining=1 todo=1 long=0
+TauCeti/Analysis/CStarAlgebra/ReducedGroupAlgebra/Basic.lean: {'lean': 8, 'math': 14, 'todo': 24, 'name': 2, 'forward': 1} tables=0 remaining=5 todo=24 long=0
+TauCeti/Analysis/CStarAlgebra/ReducedGroupAlgebra/FreeGroup.lean: {'todo': 5, 'lean': 3} tables=0 remaining=3 todo=5 long=0
+TauCeti/Analysis/CStarAlgebra/RademacherSum.lean: {'math': 44, 'todo': 32, 'name': 4, 'forward': 7, 'lean': 4} tables=0 remaining=7 todo=32 long=0
+TauCeti/Analysis/CStarAlgebra/Quotient.lean: {'todo': 56, 'math': 34, 'name': 4, 'forward': 23, 'lean': 40} tables=0 remaining=14 todo=56 long=0
+TauCeti/Analysis/CStarAlgebra/ReducedGroupAlgebra/Powers.lean: {'math': 18, 'lean': 12, 'todo': 10} tables=0 remaining=4 todo=10 long=0
+TauCeti/Analysis/CStarAlgebra/Representation/Compression.lean: {'math': 18, 'todo': 4, 'forward': 4, 'lean': 9} tables=0 remaining=0 todo=4 long=0
+TauCeti/Analysis/CStarAlgebra/Representation/EssentialSubspace.lean: {'lean': 32, 'math': 4, 'todo': 4, 'name': 1} tables=0 remaining=6 todo=4 long=0
+TauCeti/Analysis/CStarAlgebra/Representation/GNS.lean: {'lean': 11, 'math': 8, 'todo': 2} tables=0 remaining=3 todo=2 long=0
+TauCeti/Analysis/CStarAlgebra/Representation/Factorization.lean: {'module': 1, 'todo': 3, 'forward': 3, 'math': 14, 'lean': 6} tables=0 remaining=2 todo=3 long=0
+TauCeti/Analysis/CStarAlgebra/Representation/HilbertSum.lean: {'todo': 8, 'math': 21, 'name': 6, 'forward': 4, 'lean': 5} tables=0 remaining=3 todo=8 long=0
+TauCeti/Analysis/CStarAlgebra/Representation/Ideal.lean: {'lean': 34, 'todo': 2} tables=0 remaining=5 todo=2 long=0
+TauCeti/Analysis/CStarAlgebra/Representation/L1.lean: {'math': 3, 'forward': 1, 'todo': 2, 'name': 2} tables=0 remaining=0 todo=2 long=0
+TauCeti/Analysis/CStarAlgebra/Representation/Integrated.lean: {'todo': 11, 'lean': 11, 'math': 9, 'name': 1} tables=0 remaining=4 todo=11 long=0
+TauCeti/Analysis/CStarAlgebra/Representation/Norm.lean: {'name': 4, 'forward': 1, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/CStarAlgebra/Representation/Multiplier.lean: {'lean': 28, 'math': 6, 'todo': 1} tables=0 remaining=3 todo=1 long=0
+TauCeti/Analysis/CStarAlgebra/Representation/Nondegenerate.lean: {'math': 22, 'todo': 5, 'lean': 14} tables=0 remaining=3 todo=5 long=0
+TauCeti/Analysis/CStarAlgebra/Seminorm.lean: {'todo': 2, 'math': 2, 'forward': 3} tables=0 remaining=0 todo=2 long=0
+TauCeti/Analysis/CStarAlgebra/SpatialNorm/Independence.lean: {'lean': 12, 'math': 5, 'todo': 1} tables=0 remaining=8 todo=1 long=0
+TauCeti/Analysis/CStarAlgebra/SelfAdjointSpectrumInterval.lean: {'math': 23, 'name': 2, 'todo': 2, 'module-unchecked': 1, 'forward': 2, 'lean': 2} tables=0 remaining=1 todo=2 long=0
+TauCeti/Analysis/CStarAlgebra/SpatialNorm.lean: {'todo': 20, 'math': 42, 'lean': 16, 'forward_lean': 2, 'name': 5} tables=0 remaining=21 todo=20 long=0
+TauCeti/Analysis/CStarAlgebra/SpatialNorm/Slice.lean: {'math': 20, 'todo': 12, 'lean': 16, 'name': 4} tables=0 remaining=12 todo=12 long=0
+TauCeti/Analysis/CStarAlgebra/Spectrum/Basic.lean: {'name': 5, 'forward_lean': 1, 'math': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/CStarAlgebra/Spectrum/Perturbation.lean: {'forward': 2, 'todo': 2, 'math': 7, 'lean': 4} tables=0 remaining=2 todo=2 long=0
+TauCeti/Analysis/CStarAlgebra/SpatialNorm/Map.lean: {'lean': 28, 'math': 28, 'todo': 14, 'forward': 2, 'name': 7} tables=0 remaining=15 todo=14 long=0
+TauCeti/Analysis/CStarAlgebra/Spectrum/Normal.lean: {'todo': 17, 'math': 15, 'forward': 3, 'lean': 3} tables=0 remaining=9 todo=17 long=0
+TauCeti/Analysis/CStarAlgebra/State/AmenableTrace/Approximation.lean: {'forward': 2, 'math': 2, 'lean': 5} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/CStarAlgebra/SquareFunction.lean: {'math': 9, 'name': 23, 'todo': 6, 'forward': 11, 'lean': 41} tables=0 remaining=6 todo=6 long=0
+TauCeti/Analysis/CStarAlgebra/State/AmenableTrace/Unitization.lean: {'todo': 1, 'math': 3} tables=0 remaining=0 todo=1 long=0
+TauCeti/Analysis/CStarAlgebra/State/AmenableTrace/Unital.lean: {'math': 44, 'todo': 5, 'name': 2, 'forward': 3, 'lean': 3} tables=0 remaining=3 todo=5 long=0
+TauCeti/Analysis/CStarAlgebra/State/AmenableTrace/Net.lean: {'math': 68, 'todo': 13, 'name': 3, 'forward': 7, 'lean': 16} tables=0 remaining=2 todo=13 long=0
+TauCeti/Analysis/CStarAlgebra/State/AmenableTrace/Basic.lean: {'lean': 47, 'math': 76, 'todo': 33, 'name': 11, 'forward_lean': 1} tables=0 remaining=35 todo=33 long=0
+TauCeti/Analysis/CStarAlgebra/State/Norming.lean: {} tables=0 remaining=3 todo=0 long=0
+TauCeti/Analysis/CStarAlgebra/State/Extension.lean: {'math': 26, 'lean': 74, 'todo': 5, 'name': 1} tables=0 remaining=5 todo=5 long=0
+TauCeti/Analysis/CStarAlgebra/State/Separation.lean: {'module': 1, 'math': 8, 'forward_lean': 1, 'forward': 5, 'lean': 4} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/CStarAlgebra/State/Series.lean: {'todo': 5, 'math': 4, 'forward': 8, 'name': 1} tables=0 remaining=3 todo=5 long=0
+TauCeti/Analysis/CStarAlgebra/State/IdealExtension.lean: {'math': 44, 'name': 10, 'todo': 13, 'module': 2, 'forward': 10, 'lean': 36} tables=0 remaining=2 todo=13 long=0
+TauCeti/Analysis/CStarAlgebra/State/Pure.lean: {'math': 39, 'todo': 2, 'forward': 4, 'lean': 12} tables=0 remaining=1 todo=2 long=0
+TauCeti/Analysis/CStarAlgebra/State/Space.lean: {'lean': 47, 'name': 2, 'todo': 1, 'math': 27} tables=0 remaining=8 todo=1 long=0
+TauCeti/Analysis/CStarAlgebra/State/Tracial.lean: {'lean': 34, 'math': 45, 'todo': 3, 'forward': 1, 'name': 1} tables=0 remaining=9 todo=3 long=0
+TauCeti/Analysis/CStarAlgebra/State/Spectrum.lean: {'todo': 8, 'name': 3, 'math': 61, 'forward': 17, 'forward_lean': 4, 'lean': 23} tables=0 remaining=8 todo=8 long=0
+TauCeti/Analysis/CStarAlgebra/State/TraceKernel.lean: {'math': 47, 'todo': 18, 'name': 10, 'forward': 29, 'lean': 61} tables=0 remaining=16 todo=18 long=0
+TauCeti/Analysis/CStarAlgebra/Stinespring/RadonNikodym.lean: {'math': 14, 'todo': 7, 'forward': 5, 'name': 3, 'lean': 4} tables=0 remaining=4 todo=7 long=0
+TauCeti/Analysis/CStarAlgebra/State/Unitization.lean: {'math': 63, 'todo': 26, 'module-unchecked': 1, 'forward': 16, 'name': 8, 'lean': 30} tables=0 remaining=3 todo=26 long=0
+TauCeti/Analysis/CStarAlgebra/Stinespring/Basic.lean: {'todo': 19, 'math': 22, 'forward': 3, 'name': 2, 'module': 1, 'lean': 21} tables=0 remaining=10 todo=19 long=0
+TauCeti/Analysis/CStarAlgebra/Stinespring/Uniqueness.lean: {'math': 19, 'todo': 14, 'forward': 3, 'name': 5, 'module': 1, 'lean': 24} tables=0 remaining=11 todo=14 long=0
+TauCeti/Analysis/CStarAlgebra/TensorProduct/Unital.lean: {'lean': 10, 'math': 14} tables=0 remaining=12 todo=0 long=0
+TauCeti/Analysis/CStarAlgebra/TensorProduct/Prod.lean: {'lean': 8, 'todo': 9, 'math': 6} tables=0 remaining=11 todo=9 long=0
+TauCeti/Analysis/CStarAlgebra/TensorProduct.lean: {'math': 38, 'todo': 4, 'lean': 61, 'forward': 3, 'name': 1} tables=0 remaining=22 todo=4 long=0
+TauCeti/Analysis/CStarAlgebra/Trace/Bounded.lean: {'math': 11, 'lean': 12} tables=0 remaining=1 todo=0 long=0
+TauCeti/Analysis/CStarAlgebra/Trace/Combes.lean: {'math': 23, 'lean': 3, 'todo': 5} tables=0 remaining=3 todo=5 long=0
+TauCeti/Analysis/CStarAlgebra/Trace/Basic.lean: {'lean': 9, 'math': 40, 'todo': 12, 'name': 1} tables=0 remaining=4 todo=12 long=0
+TauCeti/Analysis/CStarAlgebra/Trace/Density.lean: {'math': 6, 'lean': 5, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Analysis/CStarAlgebra/Trace/Gauge.lean: {'math': 10, 'lean': 8} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/CStarAlgebra/Trace/GNS/Basic.lean: {'todo': 18, 'math': 29, 'lean': 9} tables=0 remaining=6 todo=18 long=0
+TauCeti/Analysis/CStarAlgebra/Trace/LowerSemicontinuous.lean: {'todo': 2, 'math': 10, 'name': 2, 'lean': 2} tables=0 remaining=1 todo=2 long=0
+TauCeti/Analysis/CStarAlgebra/Trace/Invariance.lean: {'todo': 11, 'math': 6, 'lean': 3} tables=0 remaining=1 todo=11 long=0
+TauCeti/Analysis/CStarAlgebra/Trace/Domain.lean: {'todo': 11, 'lean': 9, 'math': 73, 'forward': 1, 'name': 3} tables=0 remaining=5 todo=11 long=0
+TauCeti/Analysis/CStarAlgebra/Trace/Matrix/Projection.lean: {'math': 20, 'todo': 1, 'name': 3, 'forward': 2, 'lean': 2} tables=0 remaining=0 todo=1 long=0
+TauCeti/Analysis/CStarAlgebra/Trace/Matrix/Domain.lean: {'math': 22, 'name': 4, 'todo': 6, 'forward': 4, 'lean': 8} tables=0 remaining=0 todo=6 long=0
+TauCeti/Analysis/CStarAlgebra/Trace/Projection.lean: {'math': 24, 'name': 1, 'forward': 4, 'todo': 2, 'lean': 3} tables=0 remaining=0 todo=2 long=0
+TauCeti/Analysis/CStarAlgebra/Trace/Matrix/Basic.lean: {'math': 42, 'name': 1, 'todo': 24, 'forward': 16, 'lean': 2} tables=0 remaining=1 todo=24 long=0
+TauCeti/Analysis/CStarAlgebra/TracePairing/Order.lean: {'math': 18, 'todo': 3, 'name': 1, 'forward': 3, 'lean': 1} tables=0 remaining=2 todo=3 long=0

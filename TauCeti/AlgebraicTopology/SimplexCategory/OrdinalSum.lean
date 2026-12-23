@@ -8,12 +8,14 @@ module
 public import Mathlib.AlgebraicTopology.SimplexCategory.Augmented.Monoidal
 public import TauCeti.AlgebraicTopology.SimplexCategory.Augmented
 
+set_option doc.verso true
+
 /-!
 # Ordinal sums with a nonempty factor
 
 Ordinal sum is nonempty whenever either factor is nonempty. Restrict Robin Carlier's
-monoidal structure on `AugmentedSimplexCategory` to obtain functors with codomain
-`SimplexCategory`. The comparison with the augmented tensor product characterizes
+monoidal structure on {name}`AugmentedSimplexCategory` to obtain functors with codomain
+{name}`SimplexCategory`. The comparison with the augmented tensor product characterizes
 their maps, including maps out of the empty ordinal. The object and functor
 definitions compute so that vertex formulas have literal finite ordinals as their
 domains and codomains; their map formulas are also exported explicitly.
@@ -140,13 +142,13 @@ lemma ordinalSumLeftObj_star (Y : SimplexCategory) : ordinalSumLeftObj Y .star =
 lemma ordinalSumLeftObj_of (X Y : SimplexCategory) :
     ordinalSumLeftObj Y (.of X) = tensorObjOf X Y := (rfl)
 
-/-- Ordinal sum with a right factor of cardinality `n` adds `n` vertices. -/
+/-- Ordinal sum with a right factor of cardinality $`n` adds $`n` vertices. -/
 @[simp]
 lemma len_ordinalSumRightObj (X : SimplexCategory) (Y : AugmentedSimplexCategory) :
     (ordinalSumRightObj X Y).len = X.len + Y.card := by
   cases Y <;> simp [ordinalSumRightObj, tensorObjOf, Nat.add_assoc]
 
-/-- Ordinal sum with a left factor of cardinality `n` adds `n` vertices. -/
+/-- Ordinal sum with a left factor of cardinality $`n` adds $`n` vertices. -/
 @[simp]
 lemma len_ordinalSumLeftObj (Y : SimplexCategory) (X : AugmentedSimplexCategory) :
     (ordinalSumLeftObj Y X).len = X.card + Y.len := by
@@ -264,7 +266,7 @@ lemma ordinalSumLeft_map_fromStar {X Y : SimplexCategory} (f : X ⟶ Y)
   -- are identities.
   rfl
 
-/-- On vertices in the left summand block, `ordinalSumRight.map` evaluates the first factor
+/-- On vertices in the left summand block, {lean}`ordinalSumRight.map` evaluates the first factor
 for any morphism of augmented ordinals. -/
 lemma ordinalSumRight_map_toOrderHom_val_of_le {X Y : SimplexCategory}
     {A B : AugmentedSimplexCategory} (f : X ⟶ Y) (g : A ⟶ B)
@@ -302,13 +304,13 @@ lemma ordinalSumRight_map_toOrderHom_val_of_le {X Y : SimplexCategory}
       rw [hi₀] at h
       exact h.trans (Fin.val_cast _ _)
 
-/-- A vertex index in a right ordinal sum is strictly less than `X.len + A.card + 1`. -/
+/-- A vertex index in a right ordinal sum is strictly less than {lean}`X.len + A.card + 1`. -/
 lemma val_lt_of_ordinalSumRightObj {X : SimplexCategory} {A : AugmentedSimplexCategory}
     (i : Fin ((ordinalSumRightObj X A).len + 1)) :
     i.val < X.len + A.card + 1 :=
   lt_of_lt_of_eq i.isLt (congrArg (· + 1) (len_ordinalSumRightObj X A))
 
-/-- On vertices strictly after the left summand block, `ordinalSumRight.map` evaluates
+/-- On vertices strictly after the left summand block, {lean}`ordinalSumRight.map` evaluates
 the shifted augmented-ordinal map. -/
 lemma ordinalSumRight_map_toOrderHom_val_of_lt {X Y : SimplexCategory}
     {A B : AugmentedSimplexCategory} (f : X ⟶ Y) (g : A ⟶ B)
@@ -341,13 +343,13 @@ lemma ordinalSumRight_map_toOrderHom_val_of_lt {X Y : SimplexCategory}
       exact congrArg (fun x ↦ Y.len + 1 + ((WithInitial.down g).toOrderHom x).val)
         (Fin.ext (by dsimp [i₁]))
 
-/-- A vertex index in a left ordinal sum is strictly less than `A.card + X.len + 1`. -/
+/-- A vertex index in a left ordinal sum is strictly less than {lean}`A.card + X.len + 1`. -/
 lemma val_lt_of_ordinalSumLeftObj {X : SimplexCategory} {A : AugmentedSimplexCategory}
     (i : Fin ((ordinalSumLeftObj X A).len + 1)) :
     i.val < A.card + X.len + 1 :=
   lt_of_lt_of_eq i.isLt (congrArg (· + 1) (len_ordinalSumLeftObj X A))
 
-/-- On vertices strictly before the right summand block, `ordinalSumLeft.map` evaluates
+/-- On vertices strictly before the right summand block, {lean}`ordinalSumLeft.map` evaluates
 the augmented-ordinal map. -/
 lemma ordinalSumLeft_map_toOrderHom_val_of_lt {X Y : SimplexCategory}
     {A B : AugmentedSimplexCategory} (f : A ⟶ B) (g : X ⟶ Y)
@@ -372,7 +374,7 @@ lemma ordinalSumLeft_map_toOrderHom_val_of_lt {X Y : SimplexCategory}
       simp only [Fin.val_cast, Fin.val_castAdd, _root_.AugmentedSimplexCategory.toOrderHom_of]
       exact congrArg (fun x ↦ ((WithInitial.down f).toOrderHom x).val) (Fin.ext rfl)
 
-/-- On vertices in the right summand block, `ordinalSumLeft.map` evaluates the shifted
+/-- On vertices in the right summand block, {lean}`ordinalSumLeft.map` evaluates the shifted
 nonempty-ordinal map for any morphism of augmented ordinals. -/
 lemma ordinalSumLeft_map_toOrderHom_val_of_ge {X Y : SimplexCategory}
     {A B : AugmentedSimplexCategory} (f : A ⟶ B) (g : X ⟶ Y)

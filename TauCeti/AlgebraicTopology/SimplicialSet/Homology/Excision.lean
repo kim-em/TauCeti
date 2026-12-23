@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicTopology.SimplicialSet.Homology.Relative.Basic
 import Mathlib.CategoryTheory.Limits.Preserves.SigmaConst
 
+set_option doc.verso true
+
 /-!
 # Relative chains and complementary simplices
 
@@ -21,8 +23,8 @@ are exactly the complementary simplices of the excised pair.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 2.1, proof of excision.
-* S. Eilenberg and N. Steenrod, *Foundations of Algebraic Topology*, Chapter I, Section 9.
+* A. Hatcher, _Algebraic Topology_, Section 2.1, proof of excision.
+* S. Eilenberg and N. Steenrod, _Foundations of Algebraic Topology_, Chapter I, Section 9.
 -/
 
 public section
@@ -48,7 +50,7 @@ variable {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Preadditive C]
     (e n x).val = f.right.app (Opposite.op (SimplexCategory.mk n)) x.val)
 
 open Classical in
-/-- The degree-`n` relative chains identify with the coproduct indexed by the complementary
+/-- The degree-{lean}`n` relative chains identify with the coproduct indexed by the complementary
 simplices. -/
 private noncomputable def relativeChainComplexXIso (P : SSetPair.{w}) (n : ℕ) :
     (P.chainComplex R).X n ≅ ∐ fun (_ : P.RelativeSimplex n) ↦ R :=
@@ -163,11 +165,11 @@ namespace SSet.Subcomplex
 
 variable {X : SSet.{w}} (A B : X.Subcomplex)
 
-/-- The pair consisting of `A ∩ B` as a subcomplex of `A`. -/
+/-- The pair consisting of $`A \cap B` as a subcomplex of {lean}`A`. -/
 abbrev interPair : SSetPair.{w} :=
   SSetPair.of (homOfLE (inf_le_left : A ⊓ B ≤ A))
 
-/-- The canonical map `(A, A ∩ B) ⟶ (X, B)` of simplicial-set pairs. -/
+/-- The canonical map $`(A, A \cap B) \longrightarrow (X, B)` of simplicial-set pairs. -/
 def excisionMap : interPair A B ⟶ B.pair :=
   SSetPair.homMk (homOfLE (inf_le_right : A ⊓ B ≤ B)) A.ι
 
@@ -180,8 +182,8 @@ lemma excisionMap_right : (excisionMap A B).right = A.ι := (rfl)
 
 variable {A B}
 
-/-- If `A` and `B` cover a simplicial set, the simplices of `A` outside `A ∩ B` correspond
-exactly to the simplices of the ambient simplicial set outside `B`. -/
+/-- If {lean}`A` and {lean}`B` cover a simplicial set, the simplices of {lean}`A` outside
+$`A \cap B` correspond exactly to the simplices of the ambient simplicial set outside {lean}`B`. -/
 def excisionRelativeSimplexEquiv (h : A ⊔ B = ⊤) (n : ℕ) :
     (interPair A B).RelativeSimplex n ≃ B.pair.RelativeSimplex n where
   toFun x := ⟨x.val.val, by
@@ -223,8 +225,8 @@ lemma excisionRelativeSimplexEquiv_symm_apply_val (h : A ⊔ B = ⊤) (n : ℕ)
 variable {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Preadditive C]
   (R : C)
 
-/-- **Simplicial chain excision.** If two subcomplexes cover a simplicial set, inclusion induces
-an isomorphism from the chains of `(A, A ∩ B)` to the chains of `(X, B)`. -/
+/-- *Simplicial chain excision.* If two subcomplexes cover a simplicial set, inclusion induces
+an isomorphism from the chains of $`(A, A \cap B)` to the chains of $`(X, B)`. -/
 theorem isIso_chainComplexMap_excisionMap (h : A ⊔ B = ⊤) :
     IsIso (SSetPair.chainComplexMap (excisionMap A B) R) :=
   SSetPair.isIso_chainComplexMap_of_relativeSimplex_equiv (excisionMap A B) R
@@ -235,8 +237,8 @@ theorem isIso_chainComplexMap_excisionMap (h : A ⊔ B = ⊤) :
 
 variable [CategoryWithHomology C]
 
-/-- **Simplicial homology excision.** If two subcomplexes cover a simplicial set, inclusion
-induces an isomorphism from `Hₙ(A, A ∩ B)` to `Hₙ(X, B)`. -/
+/-- *Simplicial homology excision.* If two subcomplexes cover a simplicial set, inclusion
+induces an isomorphism from $`H_n(A, A \cap B)` to $`H_n(X, B)`. -/
 theorem isIso_homologyMap_excisionMap (h : A ⊔ B = ⊤) (n : ℕ) :
     IsIso (SSetPair.homologyMap (excisionMap A B) R n) := by
   let _ := isIso_chainComplexMap_excisionMap R h

@@ -6,12 +6,15 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Homotopy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local path-connectedness of weak realizations
 
-The weak realization of an abstract simplicial complex is the quotient of the disjoint union of
-its closed simplices (`AbstractSimplicialComplex.isQuotientMap_sigma_faceInclusion`). Since each
+The weak realization of an abstract simplicial complex is the quotient of the disjoint union of its
+closed simplices ({name}`AbstractSimplicialComplex.isQuotientMap_sigma_faceInclusion`). Since each
 closed simplex is locally path-connected, this quotient presentation proves that every weak
 realization is locally path-connected, without finiteness or local-finiteness assumptions on the
 complex.
@@ -21,12 +24,12 @@ covering.
 
 ## Main results
 
-* `AbstractSimplicialComplex.instLocallyPathConnectedSpaceRealization`: every weak realization is
-  locally path-connected.
+* {forward}`AbstractSimplicialComplex.instLocallyPathConnectedSpaceRealization`: every weak
+  realization is locally path-connected.
 
 ## References
 
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Chapter 2.
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Chapter 2.
 -/
 
 public section

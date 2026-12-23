@@ -10,30 +10,33 @@ public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Star.PL.Ha
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Star.ChartedSpace
 public import TauCeti.Geometry.Manifold.PLGroupoid.Transition
 public import TauCeti.Geometry.Manifold.PLGroupoid.Transport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # PL structures on combinatorial manifolds
 
-The weak realization of a combinatorial `(n + 1)`-manifold has a PL atlas modelled on the
-half-space in `(Fin n → ℝ) × ℝ`. If every vertex link is a combinatorial `n`-sphere, it
-also has a PL atlas without boundary, modelled on `ℝ^(n + 1)`. Both atlases are assembled
-from charts on the open vertex stars. In the half-space atlas, vertices with sphere links
-get charts into the open half-space, and vertices with ball links get charts sending them
-to the boundary. PL compatibility follows by composing the ambient forward and inverse
-barycentric formulas of the charts on overlapping stars.
+The weak realization of a combinatorial $`(n + 1)`-manifold has a PL atlas modelled on the
+half-space in {forward_lean}`(Fin n → ℝ) × ℝ`. If every vertex link is a combinatorial $`n`-sphere,
+it also has a PL atlas without boundary, modelled on $`\mathbb{R}^{n + 1}`. Both atlases are
+assembled from charts on the open vertex stars. In the half-space atlas, vertices with sphere links
+get charts into the open half-space, and vertices with ball links get charts sending them to the
+boundary. PL compatibility follows by composing the ambient forward and inverse barycentric formulas
+of the charts on overlapping stars.
 
 No finiteness or countability of the ambient complex is required. Each link is finite,
 so its closed star supplies the local simplex model.
 
-Both atlases are then read in Mathlib's models, the Euclidean half-space `𝓡∂ (n + 1)` and the
-Euclidean space `𝓡 (n + 1)`, through linear isomorphisms of the model spaces
-(`Homeomorph.hasGroupoid_PLGroupoid_chartedSpaceComp`). These are the models of smooth manifolds,
-in which the PL structure of a smoothly triangulated manifold is to be compared with its smooth
-structure.
+Both atlases are then read in Mathlib's models, the Euclidean half-space
+$`\mathcal{R}\partial (n + 1)` and the Euclidean space $`\mathcal{R} (n + 1)`, through linear
+isomorphisms of the model spaces ({name}`Homeomorph.hasGroupoid_PLGroupoid_chartedSpaceComp`). These
+are the models of smooth manifolds, in which the PL structure of a smoothly triangulated manifold is
+to be compared with its smooth structure.
 
 ## References
 
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Springer
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Springer
   (1972), Chapter 3 (the PL structure of a combinatorial manifold).
 -/
 
@@ -68,9 +71,9 @@ theorem exists_chartedSpace_hasGroupoid_of_isCombinatorialSphere_link
   · simpa using hG v
 
 /-- Sphere links at every vertex give the weak realization a PL structure without boundary,
-modelled on Mathlib's Euclidean space `𝓡 (n + 1)`. The atlas is that of
-`AbstractSimplicialComplex.exists_chartedSpace_hasGroupoid_of_isCombinatorialSphere_link`
-followed by the linear isomorphism `EuclideanSpace.equiv` of the two coordinate spaces. -/
+modelled on Mathlib's Euclidean space {lean}`𝓡 (n + 1)`. The atlas is that of
+{name}`AbstractSimplicialComplex.exists_chartedSpace_hasGroupoid_of_isCombinatorialSphere_link`
+followed by the linear isomorphism {name}`EuclideanSpace.equiv` of the two coordinate spaces. -/
 theorem exists_chartedSpace_euclideanSpace_hasGroupoid_of_isCombinatorialSphere_link
     {ι : Type*} [DecidableEq ι] (K : AbstractSimplicialComplex ι) {n : ℕ}
     (h : ∀ v, IsCombinatorialSphere (link K.toPreAbstractSimplicialComplex {v}) n) :
@@ -92,7 +95,7 @@ end AbstractSimplicialComplex
 namespace PreAbstractSimplicialComplex
 
 /-- The weak realization of a positive-dimensional combinatorial manifold is a PL manifold,
-possibly with boundary: it has an atlas modelled on the half-space in `(Fin n → ℝ) × ℝ` whose
+possibly with boundary: it has an atlas modelled on the half-space in {lean}`(Fin n → ℝ) × ℝ` whose
 chart transitions lie in the PL groupoid. No finiteness or countability of the complex is
 assumed. -/
 theorem IsCombinatorialManifold.exists_chartedSpace_hasGroupoid_PLGroupoid
@@ -131,11 +134,12 @@ theorem IsCombinatorialManifold.exists_chartedSpace_hasGroupoid_PLGroupoid
   · simpa only [modelWithCornersHalfSpace_apply] using hfc v
   · simpa only [modelWithCornersHalfSpace_apply] using hgc v
 
-/-- The weak realization of a positive-dimensional combinatorial manifold is a PL manifold,
-possibly with boundary, modelled on Mathlib's Euclidean half-space `𝓡∂ (n + 1)`. The atlas is the
-half-space atlas of `IsCombinatorialManifold.exists_chartedSpace_hasGroupoid_PLGroupoid` followed
-by the linear isomorphism `(v, t) ↦ (t, v)` of the two half-spaces,
-`TauCeti.halfSpaceHomeomorphEuclideanHalfSpace`. -/
+/-- The weak realization of a positive-dimensional combinatorial manifold is a PL manifold, possibly
+with boundary, modelled on Mathlib's Euclidean half-space $`\mathcal{R}\partial (n + 1)`. The atlas
+is the half-space atlas of
+{name}`IsCombinatorialManifold.exists_chartedSpace_hasGroupoid_PLGroupoid` followed by the linear
+isomorphism $`(v, t) \mapsto (t, v)` of the two half-spaces,
+{name}`TauCeti.halfSpaceHomeomorphEuclideanHalfSpace`. -/
 theorem IsCombinatorialManifold.exists_chartedSpace_euclideanHalfSpace_hasGroupoid_PLGroupoid
     {ι : Type*} [DecidableEq ι] {K : AbstractSimplicialComplex ι} {n : ℕ}
     (h : IsCombinatorialManifold K.toPreAbstractSimplicialComplex (n + 1)) :

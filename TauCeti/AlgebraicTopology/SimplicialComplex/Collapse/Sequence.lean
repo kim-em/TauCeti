@@ -10,6 +10,8 @@ public import TauCeti.AlgebraicTopology.SimplicialComplex.Collapse.Deformation
 public import TauCeti.Topology.Homotopy.DeformationRetract
 public import Mathlib.Topology.Homotopy.Contractible
 
+set_option doc.verso true
+
 /-!
 # Geometric deformation along finite collapse sequences
 
@@ -23,10 +25,10 @@ More generally, a complex onto which a collapsible complex collapses has contrac
 realization, even when it is not collapsible itself.
 
 The construction composes the elementary deformations from
-`ElementaryCollapsesTo.exists_strong_deformation_retraction`, keeping the terminal
-polyhedron fixed at every time, including along the empty collapse sequence.
+{name (full := PreAbstractSimplicialComplex.ElementaryCollapsesTo.exists_strong_deformation_retraction)}`ElementaryCollapsesTo.exists_strong_deformation_retraction`,
+keeping the terminal polyhedron fixed at every time, including along the empty collapse sequence.
 
-Reference: C. P. Rourke and B. J. Sanderson, *Introduction to Piecewise-Linear Topology*
+Reference: C. P. Rourke and B. J. Sanderson, _Introduction to Piecewise-Linear Topology_
 (1972), Chapter 3 (simplicial collapse and its geometric deformation).
 -/
 
@@ -137,9 +139,10 @@ theorem Collapsible.contractibleSpace (h : Collapsible K)
     exact Realization.eq_vertex_of_support_eq A (r x).val (mem_point.mp (r x).property)
   exact (contractible_iff_id_nullhomotopic X).mpr ⟨p, hend ▸ hR.homotopic⟩
 
-/-- If a collapsible complex collapses onto an abstract simplicial complex `L`, then the
-realization of `L` is contractible, although `L` itself need not be collapsible. The polyhedron of
-`L` is a strong deformation retract of the contractible polyhedron of the collapsible complex. -/
+/-- If a collapsible complex collapses onto an abstract simplicial complex {lean}`L`, then the
+realization of {lean}`L` is contractible, although {lean}`L` itself need not be collapsible. The
+polyhedron of {lean}`L` is a strong deformation retract of the contractible polyhedron of the
+collapsible complex. -/
 theorem CollapsesTo.contractibleSpace_realization {L : AbstractSimplicialComplex ι}
     (h : CollapsesTo K L.toPreAbstractSimplicialComplex) (hK : Collapsible K) :
     ContractibleSpace (Realization L) := by

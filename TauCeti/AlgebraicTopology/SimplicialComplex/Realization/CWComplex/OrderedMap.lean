@@ -8,20 +8,22 @@ module
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.CWComplex.Basic
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Map
 
+set_option doc.verso true
+
 /-!
 # Characteristic maps under ordered simplicial maps
 
 A simplicial map that is injective on a face sends its cell to a cell of the same dimension
-(`AbstractSimplicialComplex.RealizationCell.map`). If it also preserves the order of that face's
-vertices, its realization carries the chosen characteristic map to the chosen characteristic map
-of the image cell. The hypothesis is local to the face: vertices belonging to different faces
-may be identified or have their order reversed. The equality holds on the whole
-characteristic-map domain, including the constant extension outside the closed ball.
+({name}`AbstractSimplicialComplex.RealizationCell.map`). If it also preserves the order of that
+face's vertices, its realization carries the chosen characteristic map to the chosen characteristic
+map of the image cell. The hypothesis is local to the face: vertices belonging to different faces
+may be identified or have their order reversed. The equality holds on the whole characteristic-map
+domain, including the constant extension outside the closed ball.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Chapter 0 (simplicial complexes as CW complexes).
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Chapter 2.
+* A. Hatcher, _Algebraic Topology_, Chapter 0 (simplicial complexes as CW complexes).
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Chapter 2.
 -/
 
 public section

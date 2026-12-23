@@ -10,44 +10,50 @@ public import Mathlib.AlgebraicTopology.SimplicialSet.Monoidal
 public import Mathlib.CategoryTheory.Monoidal.Closed.Braided
 public import TauCeti.AlgebraicTopology.SimplicialObject.AlexanderWhitney
 public import TauCeti.AlgebraicTopology.SimplicialSet.Homology.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Alexander–Whitney map
 
-Let `C` be a preadditive monoidal category with `w`-small coproducts, and let `R` and `S` be
-objects of `C`.  For simplicial sets `K` and `L`, the Alexander–Whitney map is the morphism
-of chain complexes `SSet.alexanderWhitney K L R S` from `(K ⊗ L).chainComplex (R ⊗ S)`, the
-simplicial chains of the product `K × L`, to `K.chainComplex R ⊗ L.chainComplex S`, the tensor
-product of the simplicial chains of the factors.  On an `n`-simplex `(x, y)` of `K × L` it is
-`∑_{p + q = n} x|[0, …, p] ⊗ y|[p, …, n]`,
-the front `p`-face of `x` tensored with the back `q`-face of `y`, the faces being Mathlib's
-`SimplexCategory.subinterval`.  The tensor product of chain complexes is Mathlib's monoidal
-structure on `ChainComplex C ℕ`, whose differential is `d (a ⊗ b) = d a ⊗ b + (-1)^p a ⊗ d b`
-for `a` of degree `p`.
+Let $`C` be a preadditive monoidal category with $`w`-small coproducts, and let $`R` and $`S` be
+objects of $`C`. For simplicial sets $`K` and $`L`, the Alexander–Whitney map is the morphism of
+chain complexes {forward}`SSet.alexanderWhitney` applied to $`K`, $`L`, $`R` and $`S` from
+{name}`SSet.chainComplex` of $`K \otimes L` with coefficients $`R \otimes S`, the simplicial chains
+of the product $`K \times L`, to $`C(K; R) \otimes C(L; S)`, the tensor product of the simplicial
+chains of the factors. On an $`n`-simplex $`(x, y)` of $`K \times L` it is
+$`\sum_{p + q = n} x|[0, \ldots, p] \otimes y|[p, \ldots, n]`, the front $`p`-face of $`x` tensored
+with the back $`q`-face of $`y`, the faces being Mathlib's {name}`SimplexCategory.subinterval`. The
+tensor product of chain complexes is Mathlib's monoidal structure on {name}`ChainComplex` with
+objects in $`C` indexed by ℕ, whose differential is
+$`d (a \otimes b) = d a \otimes b + (-1)^p a \otimes d b` for $`a` of degree $`p`.
 
-It is the Alexander–Whitney map `CategoryTheory.SimplicialObject.alexanderWhitney` of the
-simplicial objects of chains of `K` and of `L`, precomposed with the map sending the summand
-`R ⊗ S` of a simplex `(x, y)` to the tensor product of the summands of `x` and of `y`.
+It is the Alexander–Whitney map {name}`CategoryTheory.SimplicialObject.alexanderWhitney` of the
+simplicial objects of chains of $`K` and of $`L`, precomposed with the map sending the summand
+$`R \otimes S` of a simplex $`(x, y)` to the tensor product of the summands of $`x` and of $`y`.
 
-The Alexander–Whitney map is one half of the Eilenberg–Zilber comparison between chains on a
-product and tensor products of chains, and composing it with the diagonal gives the cup product
-of cochains.  It is coassociative (`SSet.alexanderWhitney_coassoc`): splitting a simplex of
-`K × L × M` into a front, a middle and a back face does not depend on the order of the splittings,
-which is the coassociativity `CategoryTheory.SimplicialObject.alexanderWhitney_coassoc` of the
-simplicial objects of chains.  For the usual coefficients take `C := ModuleCat k` and `R = S = k`.
+The Alexander–Whitney map is one half of the Eilenberg–Zilber comparison between chains on a product
+and tensor products of chains, and composing it with the diagonal gives the cup product of cochains.
+It is coassociative ({forward}`SSet.alexanderWhitney_coassoc`): splitting a simplex of
+$`K \times L \times M` into a front, a middle and a back face does not depend on the order of the
+splittings, which is the coassociativity
+{name}`CategoryTheory.SimplicialObject.alexanderWhitney_coassoc` of the simplicial objects of
+chains. For the usual coefficients take $`C` to be {name}`ModuleCat` $`k` and $`R = S = k`.
 
 ## Main definitions and results
 
-* `SSet.alexanderWhitney`: the Alexander–Whitney chain map.
-* `SSet.ιChainComplex_alexanderWhitney_f`: its value on a simplex.
-* `SSet.alexanderWhitney_naturality`: it is natural in both simplicial sets.
-* `SSet.alexanderWhitney_coefficient_naturality`: it is natural in both coefficient objects.
-* `SSet.alexanderWhitney_coassoc`: it is coassociative.
+* {forward}`SSet.alexanderWhitney`: the Alexander–Whitney chain map.
+* {forward}`SSet.ιChainComplex_alexanderWhitney_f`: its value on a simplex.
+* {forward}`SSet.alexanderWhitney_naturality`: it is natural in both simplicial sets.
+* {forward}`SSet.alexanderWhitney_coefficient_naturality`: it is natural in both coefficient
+  objects.
+* {forward}`SSet.alexanderWhitney_coassoc`: it is coassociative.
 
 ## References
 
-* S. Eilenberg and J. A. Zilber, *On products of complexes*, Amer. J. Math. 75 (1953).
-* C. Weibel, *An Introduction to Homological Algebra*, Section 8.5.
+* S. Eilenberg and J. A. Zilber, _On products of complexes_, Amer. J. Math. 75 (1953).
+* C. Weibel, _An Introduction to Homological Algebra_, Section 8.5.
 -/
 
 public section
@@ -68,9 +74,10 @@ variable {C : Type u} [Category.{v} C] [Preadditive C]
 
 variable (K L : SSet.{w}) (R S : C)
 
-/-- The comparison of simplicial objects from the chains of `K × L` with coefficients in `R ⊗ S` to
-the degreewise tensor product of the chains of `K` and of `L`: the summand `R ⊗ S` of a simplex
-`(x, y)` goes to the tensor product of the summands of `x` and of `y`. -/
+/-- The comparison of simplicial objects from the chains of $`K \times L` with coefficients in
+$`R \otimes S` to the degreewise tensor product of the chains of {lean}`K` and of {lean}`L`: the
+summand $`R \otimes S` of a simplex $`(x, y)` goes to the tensor product of the summands of $`x` and
+of $`y`. -/
 private def chainsTensorComparison :
     ((SimplicialObject.whiskering _ _).obj (sigmaConst.obj (R ⊗ S))).obj (K ⊗ L) ⟶
       ((SimplicialObject.whiskering _ _).obj (sigmaConst.obj R)).obj K ⊗
@@ -101,9 +108,9 @@ private lemma ιChainComplex_chainsTensorComparison {n : ℕ} (x : (K ⊗ L) _�
       K.ιChainComplex x.1 ⊗ₘ L.ιChainComplex x.2 :=
   Sigma.ι_comp_desc _ _
 
-/-- The inclusion of a summand into the tensor product of the alternating face map complexes of
-the simplicial objects of chains of `K` and of `L` is the inclusion into the tensor product of
-the chain complexes of `K` and of `L`. -/
+/-- The inclusion of a summand into the tensor product of the alternating face map complexes of the
+simplicial objects of chains of {lean}`K` and of {lean}`L` is the inclusion into the tensor product
+of the chain complexes of {lean}`K` and of {lean}`L`. -/
 private lemma ιTensorObj_chainComplex (p q n : ℕ) (h : p + q = n) :
     ιTensorObj ((AlgebraicTopology.alternatingFaceMapComplex C).obj
         (((SimplicialObject.whiskering _ _).obj (sigmaConst.obj R)).obj K))
@@ -113,20 +120,22 @@ private lemma ιTensorObj_chainComplex (p q n : ℕ) (h : p + q = n) :
   dsimp only [chainComplex, chainComplexFunctor, Functor.postcompose₂_obj_obj_obj_obj,
     Functor.comp_obj]
 
-/-- The Alexander–Whitney map `C(K × L; R ⊗ S) ⟶ C(K; R) ⊗ C(L; S)`, sending an `n`-simplex
-`(x, y)` of `K × L` to `∑_{p + q = n} x|[0, …, p] ⊗ y|[p, …, n]`, the front `p`-face of `x`
-tensored with the back `q`-face of `y` (`SSet.ιChainComplex_alexanderWhitney_f`).  It is the
-Alexander–Whitney map `CategoryTheory.SimplicialObject.alexanderWhitney` of the simplicial objects
-of chains of `K` and of `L`, precomposed with the map sending the summand of `(x, y)` to the tensor
-product of the summands of `x` and of `y`; it is a morphism of chain complexes for the Koszul sign
-convention on the tensor product. -/
+/-- The Alexander–Whitney map $`C(K \times L; R \otimes S) \longrightarrow C(K; R) \otimes C(L; S)`,
+sending an $`n`-simplex $`(x, y)` of $`K \times L` to
+$`\sum_{p + q = n} x|[0, \ldots, p] \otimes y|[p, \ldots, n]`, the front $`p`-face of $`x` tensored
+with the back $`q`-face of $`y` ({forward}`SSet.ιChainComplex_alexanderWhitney_f`). It is the
+Alexander–Whitney map {name}`CategoryTheory.SimplicialObject.alexanderWhitney` of the simplicial
+objects of chains of {lean}`K` and of {lean}`L`, precomposed with the map sending the summand of
+$`(x, y)` to the tensor product of the summands of $`x` and of $`y`; it is a morphism of chain
+complexes for the Koszul sign convention on the tensor product. -/
 def alexanderWhitney :
     (K ⊗ L).chainComplex (R ⊗ S) ⟶ K.chainComplex R ⊗ L.chainComplex S :=
   (AlgebraicTopology.alternatingFaceMapComplex C).map (chainsTensorComparison K L R S) ≫
     SimplicialObject.alexanderWhitney _ _
 
-/-- The Alexander–Whitney map on the summand of an `n`-simplex `x` of `K × L`: the sum over
-`p ≤ n` of the front `p`-face of `x.1` tensored with the back `(n - p)`-face of `x.2`. -/
+/-- The Alexander–Whitney map on the summand of an {lean}`n`-simplex {lean}`x` of $`K \times L`: the
+sum over $`p \le n` of the front $`p`-face of {lean}`x.1` tensored with the back $`(n - p)`-face of
+{lean}`x.2`. -/
 @[reassoc (attr := simp)]
 lemma ιChainComplex_alexanderWhitney_f {n : ℕ} (x : (K ⊗ L) _⦋n⦌) :
     (K ⊗ L).ιChainComplex x ≫ (alexanderWhitney K L R S).f n =
@@ -186,8 +195,8 @@ variable (M : SSet.{w}) (T : C)
 
 omit [Preadditive C] [MonoidalPreadditive C] in
 /-- The comparison maps from the chains of a product to the degreewise tensor products of chains
-are associative: on the summand of a simplex `((x, y), z)` both composites are the associator of
-the tensor product of the summands of `x`, `y` and `z`. -/
+are associative: on the summand of a simplex $`((x, y), z)` both composites are the associator of
+the tensor product of the summands of $`x`, $`y` and $`z`. -/
 private lemma chainsTensorComparison_assoc :
     chainsTensorComparison (K ⊗ L) M (R ⊗ S) T ≫
         chainsTensorComparison K L R S ▷
@@ -219,9 +228,9 @@ private lemma chainsTensorComparison_assoc :
   -- the associator of simplicial sets sends `((x, y), z)` to `(x, (y, z))`
   rfl
 
-/-- **Coassociativity of the Alexander–Whitney map**: splitting a simplex of `K × L × M` into a
-front, a middle and a back face gives the same chain in either order, up to the associators of
-the simplicial sets, of the coefficients and of the chain complexes. -/
+/-- *Coassociativity of the Alexander–Whitney map*: splitting a simplex of $`K \times L \times M`
+into a front, a middle and a back face gives the same chain in either order, up to the associators
+of the simplicial sets, of the coefficients and of the chain complexes. -/
 @[reassoc]
 lemma alexanderWhitney_coassoc :
     alexanderWhitney (K ⊗ L) M (R ⊗ S) T ≫ alexanderWhitney K L R S ▷ M.chainComplex T ≫

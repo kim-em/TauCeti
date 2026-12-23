@@ -7,14 +7,18 @@ module
 
 public import TauCeti.AlgebraicTopology.Quasicategory.Postcomposition
 public import TauCeti.AlgebraicTopology.SimplicialSet.Nerve.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative right mapping spaces of nerves
 
-For a functor `F : E ⥤ B`, the vertices of the right mapping space over an edge `e` of `N(B)`
-are the morphisms of `E` mapped by `F` to the morphism of `e`
-(`SSet.rightMappingSpaceOver.obj₀EquivNerve`). Postcomposition with an edge of `N(E)` corresponds
-to composition of these morphisms (`SSet.rightMappingSpaceOver.obj₀EquivNerve_postcomp`).
+For a functor $`F : E \to B`, the vertices of the right mapping space over an edge $`e` of $`N(B)`
+are the morphisms of $`E` mapped by $`F` to the morphism of $`e`
+({forward}`SSet.rightMappingSpaceOver.obj₀EquivNerve`). Postcomposition with an edge of $`N(E)`
+corresponds to composition of these morphisms
+({forward}`SSet.rightMappingSpaceOver.obj₀EquivNerve_postcomp`).
 -/
 
 public section
@@ -27,9 +31,9 @@ namespace SSet.rightMappingSpaceOver
 
 variable {E B : Type u} [SmallCategory E] [SmallCategory B]
 
-/-- The vertices of the space `Hom^R(x, y)_e` of maps lying over an edge `e`, for the map of nerves
-induced by a functor `F`, are the morphisms `nerveEquiv x ⟶ nerveEquiv y` sent by `F` to the
-morphism of `e`. -/
+/-- The vertices of the space $`\operatorname{Hom}^R(x, y)_e` of maps lying over an edge {lean}`e`,
+for the map of nerves induced by a functor {lean}`F`, are the morphisms
+{lean}`nerveEquiv x ⟶ nerveEquiv y` sent by {lean}`F` to the morphism of {lean}`e`. -/
 noncomputable def obj₀EquivNerve (F : E ⥤ B) {x y : (nerve E) _⦋0⦌}
     (e : Edge ((nerveMap F).app _ x) ((nerveMap F).app _ y)) :
     (rightMappingSpaceOver (nerveMap F) e : SSet.{u}) _⦋0⦌ ≃
@@ -61,7 +65,7 @@ lemma obj₀EquivNerve_symm_apply_coe (F : E ⥤ B) {x y : (nerve E) _⦋0⦌}
       rightMappingSpace.obj₀Equiv.symm (nerve.homEquiv.symm g.val) :=
   (rfl)
 
-/-- Postcomposition with an edge `g` of the nerve composes the corresponding morphisms. -/
+/-- Postcomposition with an edge {lean}`g` of the nerve composes the corresponding morphisms. -/
 @[simp high]
 lemma obj₀EquivNerve_postcomp (F : E ⥤ B) {x y z : (nerve E) _⦋0⦌} (g : Edge y z)
     {e : Edge ((nerveMap F).app _ x) ((nerveMap F).app _ y)}

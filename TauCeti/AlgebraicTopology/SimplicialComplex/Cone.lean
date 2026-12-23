@@ -10,14 +10,17 @@ public import Mathlib.Data.Fintype.Powerset
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Join.Basic
 import Mathlib.Basic.Finite.Prod
 import Mathlib.Data.Set.Finite.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cones of simplicial complexes
 
-The cone on a simplicial complex `K` is its join with a single vertex.  Its vertex type is
-`α ⊕ PUnit`: the left summand contains the original vertices and `Sum.inr PUnit.unit` is the
-apex.  A face is therefore either an original face, tagged into the left summand, or an original
-face together with the apex; the apex by itself is also a face.
+The cone on a simplicial complex $`K` is its join with a single vertex. Its vertex type is
+{forward_lean}`α ⊕ PUnit`: the left summand contains the original vertices and
+{lean}`Sum.inr PUnit.unit` is the apex. A face is therefore either an original face, tagged into the
+left summand, or an original face together with the apex; the apex by itself is also a face.
 
 Cones are elementary infrastructure for combinatorial piecewise-linear topology: coning a
 combinatorial sphere gives a combinatorial ball, and suspensions are formed by iterated
@@ -25,28 +28,33 @@ coning/gluing.  This file supplies the combinatorial operation and its face API,
 on the join construction already available in Tau Ceti.
 
 The file also records that the construction satisfies the internal cone condition
-`PreAbstractSimplicialComplex.IsCone` at its apex (`isCone_cone`), which is what
+{name}`PreAbstractSimplicialComplex.IsCone` at its apex
+({forward (full := PreAbstractSimplicialComplex.isCone_cone)}`isCone_cone`), which is what
 identifies the two accounts of a cone.
 
-The construction follows Rourke--Sanderson, *Introduction to Piecewise-Linear Topology*, Chapter
+The construction follows Rourke--Sanderson, _Introduction to Piecewise-Linear Topology_, Chapter
 2.  No result from that source is used beyond the standard definition of a cone as a join with a
 point.
 
 ## Main definitions
 
-* `PreAbstractSimplicialComplex.cone`: the cone on a pre-abstract simplicial complex.
-* `AbstractSimplicialComplex.cone`: the cone on an abstract simplicial complex.
+* {forward}`PreAbstractSimplicialComplex.cone`: the cone on a pre-abstract simplicial complex.
+* {forward}`AbstractSimplicialComplex.cone`: the cone on an abstract simplicial complex.
 
 ## Main results
 
-* `mem_cone_iff`: a face of the cone is nonempty and has either an empty base projection or a
-  face of the original complex as its base projection.
-* `map_inl_mem_cone`: every original face is a face of the cone.
-* `apex_mem_cone`: the apex is a face.
-* `disjSum_singleton_mem_cone`: adjoining the apex to an original face gives a face.
-* `cone_mono`: coning is monotone.
-* `finite_faces_cone`: the cone on a finite complex is finite.
-* `isCone_cone`: the cone construction is a cone with apex the adjoined vertex.
+* {forward_lean (ns := PreAbstractSimplicialComplex)}`mem_cone_iff`: a face of the cone is nonempty
+  and has either an empty base projection or a face of the original complex as its base projection.
+* {forward_lean (ns := PreAbstractSimplicialComplex)}`map_inl_mem_cone`: every original face is a
+  face of the cone.
+* {forward_lean (ns := PreAbstractSimplicialComplex)}`apex_mem_cone`: the apex is a face.
+* {forward_lean (ns := PreAbstractSimplicialComplex)}`disjSum_singleton_mem_cone`: adjoining the
+  apex to an original face gives a face.
+* {forward_lean (ns := PreAbstractSimplicialComplex)}`cone_mono`: coning is monotone.
+* {forward (full := PreAbstractSimplicialComplex.finite_faces_cone)}`finite_faces_cone`: the cone on
+  a finite complex is finite.
+* {forward (full := PreAbstractSimplicialComplex.isCone_cone)}`isCone_cone`: the cone construction
+  is a cone with apex the adjoined vertex.
 -/
 
 public section
@@ -58,7 +66,7 @@ namespace PreAbstractSimplicialComplex
 variable {α : Type*}
 
 /-- The cone on a pre-abstract simplicial complex, defined as its join with the full complex on
-the one-point type `PUnit`. -/
+the one-point type {name}`PUnit`. -/
 public def cone (K : PreAbstractSimplicialComplex α) :
     PreAbstractSimplicialComplex (α ⊕ PUnit) :=
   join K ⊤
@@ -69,8 +77,8 @@ variable {K L : PreAbstractSimplicialComplex α}
 either empty or a face of the base complex.  There is no further condition on the right
 projection because the apex type has one element.
 
-This is a low-priority `simp` lemma: it normalizes membership of an arbitrary finite set, while
-the specialized characterizations below still fire first on their own shapes. -/
+This is a low-priority {tactic}`simp` lemma: it normalizes membership of an arbitrary finite set,
+while the specialized characterizations below still fire first on their own shapes. -/
 @[simp low]
 theorem mem_cone_iff {σ : Finset (α ⊕ PUnit)} :
     σ ∈ cone K ↔ σ.Nonempty ∧ (σ.toLeft = ∅ ∨ σ.toLeft ∈ K) := by
@@ -126,9 +134,9 @@ theorem disjSum_singleton_mem_cone {s : Finset α} (hs : s ∈ K) :
 theorem cone_mono (h : K ≤ L) : cone K ≤ cone L :=
   join_mono h le_rfl
 
-/-- The cone on a finite complex is finite: a face of the cone is determined by its two
-projections (`Finset.sumEquiv`), the left one is empty or a face of the base, and the apex type
-is finite. -/
+/-- The cone on a finite complex is finite: a face of the cone is determined by its two projections
+({name}`Finset.sumEquiv`), the left one is empty or a face of the base, and the apex type is finite.
+-/
 theorem finite_faces_cone (hfin : K.faces.Finite) : (cone K).faces.Finite := by
   refine Set.Finite.of_finite_image (f := Finset.sumEquiv)
     (Set.Finite.subset ((hfin.insert ∅).prod (Set.finite_univ (α := Finset PUnit))) ?_)
@@ -152,7 +160,7 @@ namespace AbstractSimplicialComplex
 variable {α : Type*}
 
 /-- The cone on an abstract simplicial complex, defined as its join with the full complex on the
-one-point type `PUnit`. -/
+one-point type {name}`PUnit`. -/
 public def cone (K : AbstractSimplicialComplex α) :
     AbstractSimplicialComplex (α ⊕ PUnit) :=
   join K ⊤
@@ -180,8 +188,8 @@ theorem isCone_cone [inst : DecidableEq (α ⊕ PUnit)] (K : AbstractSimplicialC
 /-- A finite set is a face of the cone exactly when it is nonempty and its left projection is
 either empty or a face of the base complex.
 
-This is a low-priority `simp` lemma: it normalizes membership of an arbitrary finite set, while
-the specialized characterizations below still fire first on their own shapes. -/
+This is a low-priority {tactic}`simp` lemma: it normalizes membership of an arbitrary finite set,
+while the specialized characterizations below still fire first on their own shapes. -/
 @[simp low]
 theorem mem_cone_iff {σ : Finset (α ⊕ PUnit)} :
     σ ∈ cone K ↔ σ.Nonempty ∧ (σ.toLeft = ∅ ∨ σ.toLeft ∈ K) := by

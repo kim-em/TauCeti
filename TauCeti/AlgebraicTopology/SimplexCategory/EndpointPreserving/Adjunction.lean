@@ -10,6 +10,8 @@ public import TauCeti.AlgebraicTopology.SimplexCategory.EndpointPreserving
 public import Mathlib.CategoryTheory.Adjunction.Basic
 import Mathlib.CategoryTheory.Adjunction.Restrict
 
+set_option doc.verso true
+
 /-!
 # Freely adjoining a bottom vertex to a finite ordinal
 
@@ -27,10 +29,10 @@ cardinality, including zero.
 
 ## References
 
-* S. Schanuel and R. Street, *The free adjunction*, Cahiers de Topologie et
-  Géométrie Différentielle Catégoriques **27** (1986), 81–83.
+* S. Schanuel and R. Street, _The free adjunction_, Cahiers de Topologie et
+  Géométrie Différentielle Catégoriques *27* (1986), 81–83.
 * E. Riehl and D. Verity, *Homotopy coherent adjunctions and the formal theory of
-  monads*, Advances in Mathematics **286** (2016), §3.3.
+  monads*, Advances in Mathematics *286* (2016), §3.3.
 -/
 
 public section
@@ -375,7 +377,7 @@ theorem adjoinBotInclusionAdjunction_homEquiv_symm_apply (n : ℕ) (Y : BotPrese
   -- The inclusion of the underlying ordinal of Y is definitionally forgetBot.obj Y.
   exact (adjoinBotAdjunction.homEquiv_counit (inclusion.obj ⦋n⦌) Y (inclusion.map g)).symm
 
-/-- Iterating the monad on the empty ordinal gives the ordinal with `n` elements. -/
+/-- Iterating the monad on the empty ordinal gives the ordinal with {lean}`n` elements. -/
 @[simp]
 theorem iterate_adjoinBot_forgetBot_obj_star (n : ℕ) :
     ((adjoinBot ⋙ forgetBot).obj)^[n] .star = ofCard n := by

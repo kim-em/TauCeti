@@ -7,38 +7,42 @@ module
 
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Coordinates
 import Mathlib.Topology.Order.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Open simplices of a realization are homogeneous
 
-Two points `p` and `q` of the weak realization `|K|` of an abstract simplicial complex with the
-same support `σ` lie in the same open simplex. There is a self-homeomorphism of `|K|` carrying
-`p` to `q` that preserves the support of every point, and is the identity at every point whose
-support does not contain `σ`, that is, off the open star of `σ`
-(`AbstractSimplicialComplex.exists_homeomorph_apply_eq_of_support_eq`).
+Two points $`p` and $`q` of the weak realization $`|K|` of an abstract simplicial complex with the
+same support $`\sigma` lie in the same open simplex. There is a self-homeomorphism of $`|K|`
+carrying $`p` to $`q` that preserves the support of every point, and is the identity at every point
+whose support does not contain $`\sigma`, that is, off the open star of $`\sigma`
+({forward}`AbstractSimplicialComplex.exists_homeomorph_apply_eq_of_support_eq`).
 
-In barycentric coordinates the homeomorphism is
-`x ↦ x + μ(x) • (q - p)`, where `μ(x) = min_{i ∈ σ} x i / p i` is the largest `t` with
-`t • p ≤ x` on `σ`. On the closed simplex of `σ` this is the radial map from `p` to `q`:
-writing `x = μ(x) • p + (1 - μ(x)) • u` with `u` on the boundary of the simplex, it sends `x`
-to `μ(x) • q + (1 - μ(x)) • u`. On a larger simplex `τ ⊇ σ` it is the join of this map with the
-identity of the opposite face, and on a simplex not containing `σ` it is the identity since
-`μ` vanishes there. The inverse is the same construction from `q` to `p`. No finiteness or local
-finiteness of `K` is needed: continuity is checked on closed simplices.
+In barycentric coordinates the homeomorphism is $`x \mapsto x + \mu(x) \cdot (q - p)`, where
+$`\mu(x) = \min_{i \in \sigma} x i / p i` is the largest $`t` with $`t \cdot p \le x` on $`\sigma`.
+On the closed simplex of $`\sigma` this is the radial map from $`p` to $`q`: writing
+$`x = \mu(x) \cdot p + (1 - \mu(x)) \cdot u` with $`u` on the boundary of the simplex, it sends $`x`
+to $`\mu(x) \cdot q + (1 - \mu(x)) \cdot u`. On a larger simplex $`\tau \supseteq \sigma` it is the
+join of this map with the identity of the opposite face, and on a simplex not containing $`\sigma`
+it is the identity since $`\mu` vanishes there. The inverse is the same construction from $`q` to
+$`p`. No finiteness or local finiteness of $`K` is needed: continuity is checked on closed
+simplices.
 
-This homogeneity is what moves the vertex introduced by a stellar subdivision of `σ` from the
-barycentre of `σ` to an arbitrary point of the open simplex, so that any finite set of points of
-a polyhedron becomes a set of vertices of a subdivision.
+This homogeneity is what moves the vertex introduced by a stellar subdivision of $`\sigma` from the
+barycentre of $`\sigma` to an arbitrary point of the open simplex, so that any finite set of points
+of a polyhedron becomes a set of vertices of a subdivision.
 
 ## Main results
 
-* `AbstractSimplicialComplex.exists_homeomorph_apply_eq_of_support_eq`: a point of an open
+* {forward}`AbstractSimplicialComplex.exists_homeomorph_apply_eq_of_support_eq`: a point of an open
   simplex is carried to any other point of it by a support-preserving self-homeomorphism of the
   realization, fixing every point whose support does not contain theirs.
 
 ## References
 
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Springer (1972),
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Springer (1972),
   Chapter 2 (joins, cones and stars).
 -/
 
@@ -60,12 +64,12 @@ section Shift
 
 variable {p q x : ι →₀ ℝ}
 
-/-- The ratio `min_{i ∈ supp p} x i / p i`: the largest `t` with `t * p i ≤ x i` on the support
-of `p`, for `p` nonnegative. -/
+/-- The ratio $`\min_{i \in \operatorname{supp} p} x(i) / p(i)`: the largest $`t` with
+$`t \cdot p(i) \le x(i)` on the support of {lean}`p`, for {lean}`p` nonnegative. -/
 private def minRatio (p x : ι →₀ ℝ) (hp : p.support.Nonempty) : ℝ :=
   p.support.inf' hp fun i => x i / p i
 
-/-- The radial shift `x + μ(x) • (q - p)` from `p` to `q`. -/
+/-- The radial shift $`x + \mu(x) \cdot (q - p)` from {lean}`p` to {lean}`q`. -/
 private def radialShift (p q x : ι →₀ ℝ) (hp : p.support.Nonempty) : ι →₀ ℝ :=
   x + minRatio p x hp • (q - p)
 
@@ -88,7 +92,7 @@ private theorem minRatio_nonneg (hp : p.support.Nonempty) (hp0 : ∀ i, 0 ≤ p 
     (hx0 : ∀ i, 0 ≤ x i) : 0 ≤ minRatio p x hp :=
   Finset.le_inf' _ _ fun i _ => div_nonneg (hx0 i) (hp0 i)
 
-/-- The ratio vanishes at a nonnegative point whose support does not contain that of `p`. -/
+/-- The ratio vanishes at a nonnegative point whose support does not contain that of {lean}`p`. -/
 private theorem minRatio_eq_zero (hp : p.support.Nonempty) (hp0 : ∀ i, 0 ≤ p i)
     (hx0 : ∀ i, 0 ≤ x i) (hpx : ¬ p.support ⊆ x.support) : minRatio p x hp = 0 := by
   obtain ⟨i, hi, hix⟩ := Finset.not_subset.mp hpx
@@ -110,7 +114,7 @@ private theorem radialShift_of_not_subset (hp : p.support.Nonempty) (hp0 : ∀ i
     (hx0 : ∀ i, 0 ≤ x i) (hpx : ¬ p.support ⊆ x.support) : radialShift p q x hp = x := by
   rw [radialShift, minRatio_eq_zero hp hp0 hx0 hpx, zero_smul, add_zero]
 
-/-- On the support of `p`, the shifted point dominates `μ(x) • q`. -/
+/-- On the support of {lean}`p`, the shifted point dominates $`\mu(x) \cdot q`. -/
 private theorem minRatio_mul_le_radialShift (hp : p.support.Nonempty) (hp0 : ∀ i, 0 ≤ p i)
     {i : ι} (hi : i ∈ p.support) :
     minRatio p x hp * q i ≤ radialShift p q x hp i := by
@@ -153,7 +157,8 @@ private theorem support_radialShift (hp : p.support.Nonempty) (hp0 : ∀ i, 0 �
     · simp only [Finsupp.mem_support_iff, radialShift_apply_of_notMem hp hpq hi]
   · rw [radialShift_of_not_subset hp hp0 hx0 hpx]
 
-/-- The ratio of the shifted point with respect to `q` is the ratio of `x` with respect to `p`. -/
+/-- The ratio of the shifted point with respect to {lean}`q` is the ratio of {lean}`x` with respect
+to {lean}`p`. -/
 private theorem minRatio_radialShift (hp : p.support.Nonempty) (hp0 : ∀ i, 0 ≤ p i)
     (hq0 : ∀ i, 0 ≤ q i) (hpq : q.support = p.support) :
     minRatio q (radialShift p q x hp) (hpq ▸ hp) = minRatio p x hp := by
@@ -168,21 +173,21 @@ private theorem minRatio_radialShift (hp : p.support.Nonempty) (hp0 : ∀ i, 0 �
     have hqi : 0 < q i := lt_of_le_of_ne (hq0 i) (Finsupp.mem_support_iff.mp hi).symm
     exact (le_div_iff₀ hqi).mpr (minRatio_mul_le_radialShift hp hp0 hi')
 
-/-- The shift from `q` back to `p` undoes the shift from `p` to `q`. -/
+/-- The shift from {lean}`q` back to {lean}`p` undoes the shift from {lean}`p` to {lean}`q`. -/
 private theorem radialShift_radialShift (hp : p.support.Nonempty) (hp0 : ∀ i, 0 ≤ p i)
     (hq0 : ∀ i, 0 ≤ q i) (hpq : q.support = p.support) :
     radialShift q p (radialShift p q x hp) (hpq ▸ hp) = x := by
   rw [radialShift.eq_1 q p, minRatio_radialShift hp hp0 hq0 hpq, radialShift.eq_1 p q]
   module
 
-/-- The shift preserves the total mass when `p` and `q` have the same mass. -/
+/-- The shift preserves the total mass when {lean}`p` and {lean}`q` have the same mass. -/
 private theorem sum_radialShift (hp : p.support.Nonempty)
     (hsum : q.sum (fun _ r => r) = p.sum (fun _ r => r)) :
     (radialShift p q x hp).sum (fun _ r => r) = x.sum (fun _ r => r) := by
   simp [radialShift, Finsupp.sum_add_index', Finsupp.sum_sub_index, Finsupp.sum_smul_index',
     ← Finsupp.mul_sum, hsum]
 
-/-- The shift maps every closed coordinate simplex containing `x` into itself. -/
+/-- The shift maps every closed coordinate simplex containing {lean}`x` into itself. -/
 private theorem radialShift_mem_standardSimplex (hp : p.support.Nonempty) (hp0 : ∀ i, 0 ≤ p i)
     (hq0 : ∀ i, 0 ≤ q i) (hpq : q.support = p.support)
     (hsum : q.sum (fun _ r => r) = p.sum (fun _ r => r)) {σ : Finset ι}
@@ -249,10 +254,10 @@ private theorem continuous_realizationShift (p q : Realization K)
   rw [heq]
   exact (continuous_faceInclusion K τ).comp hg
 
-/-- **Homogeneity of open simplices.** For two points `p` and `q` of the realization with the
-same support, `p` is carried to `q` by a self-homeomorphism of the realization which preserves the
-support of every point and is the identity at every point whose support does not contain that of
-`p`. -/
+/-- *Homogeneity of open simplices.* For two points {lean}`p` and {lean}`q` of the realization with
+the same support, {lean}`p` is carried to {lean}`q` by a self-homeomorphism of the realization which
+preserves the support of every point and is the identity at every point whose support does not
+contain that of {lean}`p`. -/
 theorem exists_homeomorph_apply_eq_of_support_eq (p q : Realization K)
     (hpq : q.val.support = p.val.support) :
     ∃ h : Realization K ≃ₜ Realization K, h p = q ∧

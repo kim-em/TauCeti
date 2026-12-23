@@ -12,6 +12,9 @@ public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Relabel.PL
 public import TauCeti.Topology.PL.FiniteInf
 public import TauCeti.Topology.PL.Inverse
 import Mathlib.Analysis.Normed.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Piecewise-linear transport across a stellar subdivision
@@ -22,15 +25,15 @@ finite-simplex inverse criterion. These are the local transition maps needed to 
 charts across stellar equivalences.
 
 The inverse also has an explicit extension to arbitrary coordinate spaces: it removes the least
-coordinate on the starred face from each of its vertices and transfers the total removed mass
-to the new vertex. This extension is piecewise affine on minimum-coordinate cells and agrees
-with the inverse of the stellar homeomorphism of weak polyhedra. The resulting maps are
-packaged by the realization-level `PLHomeomorphic` relation, which is closed under symmetry and
-composition; this file derives such a package for every stellar equivalence, with no finiteness
-hypothesis on the complexes, and descends it through injective vertex relabelings for intrinsic
-stellar equivalence.
+coordinate on the starred face from each of its vertices and transfers the total removed mass to the
+new vertex. This extension is piecewise affine on minimum-coordinate cells and agrees with the
+inverse of the stellar homeomorphism of weak polyhedra. The resulting maps are packaged by the
+realization-level {forward_lean (ns := PreAbstractSimplicialComplex.IsStellarMove)}`PLHomeomorphic`
+relation, which is closed under symmetry and composition; this file derives such a package for every
+stellar equivalence, with no finiteness hypothesis on the complexes, and descends it through
+injective vertex relabelings for intrinsic stellar equivalence.
 
-Reference: Rourke--Sanderson, *Introduction to Piecewise-Linear Topology*, Chapter 2.
+Reference: Rourke--Sanderson, _Introduction to Piecewise-Linear Topology_, Chapter 2.
 -/
 
 public section
@@ -90,8 +93,8 @@ variable [DecidableEq ι]
 open TauCeti
 
 /-- Extend the inverse stellar identification to coordinate space by transferring the least
-coordinate on `σ` to `v`. On an original polyhedron with unused vertex `v`, this is the inverse
-of the barycentric stellar map. -/
+coordinate on {lean}`σ` to {lean}`v`. On an original polyhedron with unused vertex {lean}`v`, this
+is the inverse of the barycentric stellar map. -/
 def stellarSubdivisionInverseExtension (σ : Finset ι) (hσ : σ.Nonempty) (v : ι)
     (x : ι → ℝ) : ι → ℝ :=
   x + σ.inf' hσ x •
@@ -338,7 +341,7 @@ private theorem exists_isPLOn_leftInverse_stellarSubdivisionCoordinateMap [Finit
 
 /-- The inverse barycentric map is piecewise linear on finite active coordinates.
 
-`V` is an explicit finite set of active vertices. It must contain the starred face, the new
+{lean}`V` is an explicit finite set of active vertices. It must contain the starred face, the new
 vertex, and every face of the stellar subdivision. This keeps the PL target finite-dimensional
 even when the original complex has an infinite ambient vertex type.
 -/
@@ -450,9 +453,9 @@ namespace PreAbstractSimplicialComplex
 variable {ι : Type*} [DecidableEq ι]
   {K L : PreAbstractSimplicialComplex ι}
 
-/-! ### PL formulas along a stellar equivalence -/
+/-! ## PL formulas along a stellar equivalence -/
 
-/-- A single stellar move gives a `PLHomeomorphic` package. -/
+/-- A single stellar move gives a {name}`PLHomeomorphic` package. -/
 theorem IsStellarMove.plHomeomorphic
     {A B : PreAbstractSimplicialComplex ι} (h : IsStellarMove A B) : PLHomeomorphic A B := by
   obtain ⟨σ, v, hσ, hv, rfl⟩ := isStellarMove_iff.mp h

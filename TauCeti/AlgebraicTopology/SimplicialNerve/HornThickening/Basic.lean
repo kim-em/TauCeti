@@ -8,52 +8,63 @@ module
 public import Mathlib.Algebra.Group.ULift
 public import Mathlib.AlgebraicTopology.SimplicialSet.AnodyneExtensions.PushoutProduct
 public import TauCeti.AlgebraicTopology.SimplicialNerve.SimplicialThickening
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The simplicial thickening of a horn
 
-For a linear order `J`, Mathlib's simplicial thickening `SimplicialThickening J` is the simplicial
-category `C[Δ^J]`: its mapping simplicial set from `i` to `j` is the nerve of the poset
-`Path i j` of subsets of the interval `[i, j]` containing both endpoints, and composition is
-union of paths. The `n`-simplices of the simplicial nerve `SimplicialNerve C` of a simplicial
-category `C` are the simplicial functors from `SimplicialThickening (ULift (Fin (n + 1)))` to `C`.
+For a linear order $`J`, Mathlib's simplicial thickening
+{name (full := CategoryTheory.SimplicialThickening)}`SimplicialThickening` $`J` is the simplicial
+category $`C[\Delta^J]`: its mapping simplicial set from $`i` to $`j` is the nerve of the poset
+{name (full := CategoryTheory.SimplicialThickening.Path)}`Path` from $`i` to $`j` of subsets of the
+interval $`[i, j]` containing both endpoints, and composition is union of paths. The $`n`-simplices
+of the simplicial nerve {name (full := CategoryTheory.SimplicialNerve)}`SimplicialNerve` $`C` of a
+simplicial category $`C` are the simplicial functors from
+{forward_lean (ns := TauCeti)}`CategoryTheory.SimplicialThickening (ULift (Fin (n + 1)))` to $`C`.
 
-Let `J` have a least element `⊥` and a greatest element `⊤`, and let `⊥ < c < ⊤`. The rigidification
-`C[Λ^J_c]` of the horn of `Δ^J` opposite `c` is the simplicial subcategory of `C[Δ^J]` with the same
-objects and the same mapping simplicial sets, except from `⊥` to `⊤`. There it consists of the
-chains of paths that either all omit a common interior vertex other than `c` (they lie in a face of
-the horn), or all pass through a common interior vertex (they are composites). Identifying
-`N(Path i j)` with a cube `(Δ¹)^{(i, j)}`, this simplicial subset is the cube with its interior
-and its face `x_c = 0` removed, so its inclusion is anodyne. Consequently a simplicial functor
-`F : C[Λ^J_c] ⥤ C` extends along `C[Λ^J_c] ⥤ C[Δ^J]` as soon as the mapping simplicial set from
-`F ⊥` to `F ⊤` is a Kan complex, for instance when all mapping simplicial sets of `C` are Kan
-complexes. This is the extension property in the proof that the simplicial nerve of such a category
-is a quasicategory.
+Let $`J` have a least element $`\bot` and a greatest element $`\top`, and let $`\bot < c < \top`.
+The rigidification $`C[\Lambda^J_c]` of the horn of $`\Delta^J` opposite $`c` is the simplicial
+subcategory of $`C[\Delta^J]` with the same objects and the same mapping simplicial sets, except
+from $`\bot` to $`\top`. There it consists of the chains of paths that either all omit a common
+interior vertex other than $`c` (they lie in a face of the horn), or all pass through a common
+interior vertex (they are composites). Identifying $`N(\operatorname{Path}(i, j))` with a cube
+$`(\Delta^1)^{(i, j)}`, this simplicial subset is the cube with its interior and its face $`x_c = 0`
+removed, so its inclusion is anodyne. Consequently a simplicial functor
+$`F \colon C[\Lambda^J_c] \to C` extends along $`C[\Lambda^J_c] \to C[\Delta^J]` as soon as the
+mapping simplicial set from $`F \bot` to $`F \top` is a Kan complex, for instance when all mapping
+simplicial sets of $`C` are Kan complexes. This is the extension property in the proof that the
+simplicial nerve of such a category is a quasicategory.
 
 ## Main declarations
 
-* `TauCeti.hornPaths i j c`: the chains of paths from `i` to `j` omitting a common interior vertex
-  other than `c` or passing through a common interior vertex.
-* `TauCeti.anodyneExtensions_hornPaths_ι`: for `i < c < j` its inclusion into `N(Path i j)` is an
-  anodyne extension.
-* `TauCeti.HornThickening J c`: the simplicial category `C[Λ^J_c]`, with its inclusion
-  `HornThickening.ι J c` into `SimplicialThickening J`.
-* `TauCeti.HornThickening.exists_extension`: simplicial functors from `C[Λ^J_c]` whose mapping
-  simplicial set from `F ⊥` to `F ⊤` is a Kan complex extend to `C[Δ^J]`.
-* `TauCeti.HornThickening.δ`: for `J = Fin (n + 3)` and `j ≠ i`, the inclusion
-  `C[Δ^{n+1}] ⥤ C[Λ^{n+2}_i]` of the `j`-th face of the horn.
+* {forward}`TauCeti.hornPaths` of $`i`, $`j` and $`c`: the chains of paths from $`i` to $`j`
+  omitting a common interior vertex other than $`c` or passing through a common interior vertex.
+* {forward}`TauCeti.anodyneExtensions_hornPaths_ι`: for $`i < c < j` its inclusion into
+  $`N(\operatorname{Path}(i, j))` is an anodyne extension.
+* {forward_lean}`TauCeti.HornThickening J c`: the simplicial category $`C[\Lambda^J_c]`, with its
+  inclusion {forward}`TauCeti.HornThickening.ι` of $`J` and $`c` into
+  {name (full := CategoryTheory.SimplicialThickening)}`SimplicialThickening` $`J`.
+* {forward}`TauCeti.HornThickening.exists_extension`: simplicial functors from $`C[\Lambda^J_c]`
+  whose mapping simplicial set from $`F \bot` to $`F \top` is a Kan complex extend to
+  $`C[\Delta^J]`.
+* {forward}`TauCeti.HornThickening.δ`: for {forward_lean}`J = Fin (n + 3)` and $`j \ne i`, the
+  inclusion $`C[\Delta^{n+1}] \to C[\Lambda^{n+2}_i]` of the $`j`-th face of the horn.
 
 ## Implementation notes
 
-The anodyne property is proved by writing `N(Path i j)` as `N(Set S) ⊗ Δ[1]`, where `S` is the set
-of interior vertices other than `c` and the factor `Δ[1]` records whether a path passes through
-`c`. Under this isomorphism `hornPaths i j c` becomes the pushout-product of the boundary of the
-cube `N(Set S)` with the anodyne extension `Λ[1, 1] ⟶ Δ[1]`, which is anodyne by Mathlib's
-`SSet.anodyneExtensions_unionProd_ι`.
+The anodyne property is proved by writing $`N(\operatorname{Path}(i, j))` as
+$`N(\operatorname{Set}(S)) \otimes \Delta[1]`, where $`S` is the set of interior vertices other than
+$`c` and the factor $`\Delta[1]` records whether a path passes through $`c`. Under this isomorphism
+{forward}`TauCeti.hornPaths` of $`i`, $`j` and $`c` becomes the pushout-product of the boundary of
+the cube $`N(\operatorname{Set}(S))` with the anodyne extension
+$`\Lambda[1, 1] \longrightarrow \Delta[1]`, which is anodyne by Mathlib's
+{name}`SSet.anodyneExtensions_unionProd_ι`.
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, Proposition 1.1.5.10 and its proof.
+* J. Lurie, _Higher Topos Theory_, Proposition 1.1.5.10 and its proof.
 -/
 
 public section
@@ -69,9 +80,10 @@ open SimplicialThickening (Path chainMk chainMk_obj monotone_chain)
 variable {J : Type u} [LinearOrder J] {i j : J}
 
 variable (i j) in
-/-- The simplicial subset of the mapping simplicial set `N(Path i j)` of the simplicial thickening
-which belongs to the horn opposite `c`: the chains of paths which all omit a common vertex `k`
-with `i < k < j` and `k ≠ c`, or which all pass through a common vertex `k` with `i < k < j`. -/
+/-- The simplicial subset of the mapping simplicial set $`N(\operatorname{Path}(i, j))` of the
+simplicial thickening which belongs to the horn opposite {lean}`c`: the chains of paths which all
+omit a common vertex $`k` with $`i < k < j` and $`k \ne c`, or which all pass through a common
+vertex $`k` with $`i < k < j`. -/
 def hornPaths (c : J) : (nerve (Path i j)).Subcomplex where
   obj _ := {x | (∃ k, i < k ∧ k < j ∧ k ≠ c ∧ k ∉ (x.obj (Fin.last _)).I) ∨
     ∃ k, i < k ∧ k < j ∧ k ∈ (x.obj 0).I}
@@ -86,16 +98,16 @@ lemma mem_hornPaths_iff (c : J) {n : SimplexCategoryᵒᵖ} (x : (nerve (Path i 
         ∃ k, i < k ∧ k < j ∧ k ∈ (x.obj 0).I :=
   Iff.rfl
 
-/-! ### The cube decomposition of `N(Path i j)` -/
+/-! ### The cube decomposition of $`N(\operatorname{Path}(i, j))` -/
 
 namespace hornPaths
 
-/-- The interior vertices of `[i, j]` other than `c`. -/
+/-- The interior vertices of $`[i, j]` other than {lean}`c`. -/
 private abbrev S (i j c : J) := {k : J // i < k ∧ k < j ∧ k ≠ c}
 
 variable (i j) in
-/-- The boundary of the cube `N(Set S)`: the chains of subsets which all omit a common element or
-all contain a common element. -/
+/-- The boundary of the cube $`N(\operatorname{Set}(S))`: the chains of subsets which all omit a
+common element or all contain a common element. -/
 private def cubeBoundary (c : J) : (nerve (Set (S i j c))).Subcomplex where
   obj _ := {y | (∃ k, k ∉ y.obj (Fin.last _)) ∨ ∃ k, k ∈ y.obj 0}
   map _ y hy := by
@@ -106,7 +118,7 @@ private def cubeBoundary (c : J) : (nerve (Set (S i j c))).Subcomplex where
 variable {c : J}
 
 variable (c) in
-/-- The interior vertices other than `c` through which a chain of paths passes. -/
+/-- The interior vertices other than {lean}`c` through which a chain of paths passes. -/
 private def toCube {d : ℕ} (x : ComposableArrows (Path i j) d) :
     ComposableArrows (Set (S i j c)) d :=
   Monotone.functor (f := fun t ↦ {k : S i j c | k.val ∈ (x.obj t).I})
@@ -118,7 +130,7 @@ private lemma mem_toCube_obj {d : ℕ} (x : ComposableArrows (Path i j) d) (t : 
 
 open scoped Classical in
 variable (c) in
-/-- Whether a chain of paths passes through `c`, as a simplex of `Δ[1]`. -/
+/-- Whether a chain of paths passes through {lean}`c`, as a simplex of $`\Delta[1]`. -/
 private noncomputable def throughVertex {d : ℕ} (x : ComposableArrows (Path i j) d) :
     Fin (d + 1) →o Fin 2 where
   toFun t := if c ∈ (x.obj t).I then 1 else 0
@@ -142,7 +154,7 @@ private lemma throughVertex_eq_one_iff {d : ℕ} (x : ComposableArrows (Path i j
 variable (hi : i < c) (hj : c < j)
 
 include hi hj in
-/-- The path through the vertices of `Y`, and also through `c` if `b` holds. -/
+/-- The path through the vertices of {lean}`Y`, and also through {lean}`c` if {lean}`b` holds. -/
 private def pathMk (Y : Set (S i j c)) (b : Prop) : Path i j where
   I := {k | k = i ∨ k = j ∨ (∃ h, (⟨k, h⟩ : S i j c) ∈ Y) ∨ (k = c ∧ b)}
   left := Or.inl rfl
@@ -177,8 +189,8 @@ private lemma monotone_pathMk {d : ℕ} (p : ComposableArrows (Set (S i j c)) d 
   pathMk_mono hi hj (leOfHom (p.1.map (homOfLE h))) fun hk ↦
     le_antisymm (Fin.le_last _) (hk ▸ SSet.stdSimplex.monotone_apply p.2 h)
 
-/-- A chain of paths is determined by the interior vertices other than `c` through which it passes
-and by whether it passes through `c`. -/
+/-- A chain of paths is determined by the interior vertices other than {lean}`c` through which it
+passes and by whether it passes through {lean}`c`. -/
 private noncomputable def objEquiv (d : ℕ) :
     ComposableArrows (Path i j) d ≃ ComposableArrows (Set (S i j c)) d × Δ[1] _⦋d⦌ where
   toFun x := (toCube c x, SSet.stdSimplex.objMk (throughVertex c x))
@@ -229,7 +241,8 @@ private noncomputable def objEquiv (d : ℕ) :
       generalize p.2 t = a
       fin_cases a <;> simp
 
-/-- The isomorphism `N(Path i j) ≅ N(Set S) ⊗ Δ[1]`. -/
+/-- The isomorphism
+$`N(\operatorname{Path}(i, j)) \cong N(\operatorname{Set}(S)) \otimes \Delta[1]`. -/
 private noncomputable def cubeIso : nerve (Path i j) ≅ nerve (Set (S i j c)) ⊗ Δ[1] :=
   NatIso.ofComponents (fun n ↦ Equiv.toIso (objEquiv hi hj n.unop.len))
 
@@ -277,10 +290,10 @@ private lemma mem_hornPaths_iff_cubeIso {d : ℕ} (x : ComposableArrows (Path i 
 
 end hornPaths
 
-/-- For `i < c < j`, the inclusion of the paths of the horn opposite `c` into the mapping
-simplicial set `N(Path i j)` of the simplicial thickening is an anodyne extension: up to
-isomorphism it is the inclusion of the cube `(Δ¹)^{(i, j)}` minus its interior and its face
-`x_c = 0`. -/
+/-- For $`i < c < j`, the inclusion of the paths of the horn opposite {lean}`c` into the mapping
+simplicial set $`N(\operatorname{Path}(i, j))` of the simplicial thickening is an anodyne extension:
+up to isomorphism it is the inclusion of the cube $`(\Delta^1)^{(i, j)}` minus its interior and its
+face $`x_c = 0`. -/
 theorem anodyneExtensions_hornPaths_ι {c : J} (hi : i < c) (hj : c < j) :
     SSet.anodyneExtensions (hornPaths i j c).ι := by
   let e := hornPaths.cubeIso hi hj
@@ -305,17 +318,18 @@ theorem anodyneExtensions_hornPaths_ι {c : J} (hi : i < c) (hj : c < j) :
         simp }
   exact (SSet.anodyneExtensions.arrow_mk_iso_iff (Arrow.isoMk φ e)).2 hB
 
-/-! ### The simplicial category `C[Λ^J_c]` -/
+/-! ### The simplicial category $`C[\Lambda^J_c]` -/
 
 section Horn
 
 variable [BoundedOrder J]
 
 variable (c : J) in
-/-- Simplicial subsets of the mapping simplicial sets of `C[Δ^J]`: all of `N(Path x y)`, except for
-`x = ⊥` and `y = ⊤`, where only the paths `hornPaths ⊥ ⊤ c` occur. When `⊥ < c < ⊤` these are the
-mapping simplicial sets of the rigidification `C[Λ^J_c]` of the horn of `Δ^J` opposite `c`; the
-definition makes sense for every `c`. -/
+/-- Simplicial subsets of the mapping simplicial sets of $`C[\Delta^J]`: all of
+$`N(\operatorname{Path}(x, y))`, except for $`x = \bot` and $`y = \top`, where only the paths
+{lean}`hornPaths ⊥ ⊤ c` occur. When $`\bot < c < \top` these are the mapping simplicial sets of the
+rigidification $`C[\Lambda^J_c]` of the horn of $`\Delta^J` opposite {lean}`c`; the definition makes
+sense for every {lean}`c`. -/
 def hornHom (x y : J) : (SimplicialThickening.mk x ⟶[SSet] SimplicialThickening.mk y).Subcomplex :=
   if x = ⊥ ∧ y = ⊤ then hornPaths x y c else ⊤
 
@@ -326,8 +340,8 @@ lemma hornHom_bot_top (c : J) : hornHom c (⊥ : J) ⊤ = hornPaths ⊥ ⊤ c :=
 lemma hornHom_eq_top (c : J) {x y : J} (h : ¬(x = ⊥ ∧ y = ⊤)) : hornHom c x y = ⊤ :=
   ite_eq_right h
 
-/-- A chain of paths from `x` to `y` which omits a vertex `k ≠ c` with `x < k < y` belongs to
-`hornHom c x y`. -/
+/-- A chain of paths from {lean}`x` to {lean}`y` which omits a vertex $`k \ne c` with $`x < k < y`
+belongs to {lean}`hornHom c x y`. -/
 lemma mem_hornHom_of_notMem {c x y k : J} {n : SimplexCategoryᵒᵖ}
     {s : (SimplicialThickening.mk x ⟶[SSet] SimplicialThickening.mk y).obj n} (hxk : x < k)
     (hky : k < y) (hkc : k ≠ c) (hk : k ∉ (s.obj (Fin.last _)).I) :
@@ -339,13 +353,15 @@ lemma mem_hornHom_of_notMem {c x y k : J} {n : SimplexCategoryᵒᵖ}
   · rw [hornHom_eq_top c hxy]
     trivial
 
-/-- Away from the pair `(⊥, ⊤)`, the inclusion `hornHom c x y ⟶ N(Path x y)` is an isomorphism. -/
+/-- Away from the pair {lean}`((⊥, ⊤) : J × J)`, the inclusion {lean}`hornHom c x y`
+$`\longrightarrow N(\operatorname{Path}(x, y))` is an isomorphism. -/
 lemma isIso_hornHom_ι (c : J) {x y : J} (h : ¬(x = ⊥ ∧ y = ⊤)) : IsIso (hornHom c x y).ι := by
   rw [hornHom_eq_top c h, ← SSet.Subcomplex.topIso_hom]
   infer_instance
 
-/-- For `⊥ < c < ⊤`, every inclusion `hornHom c x y ⟶ N(Path x y)` of a mapping simplicial set of
-`C[Λ^J_c]` into the corresponding one of `C[Δ^J]` is an anodyne extension. -/
+/-- For $`\bot < c < \top`, every inclusion {lean}`hornHom c x y`
+$`\longrightarrow N(\operatorname{Path}(x, y))` of a mapping simplicial set of $`C[\Lambda^J_c]`
+into the corresponding one of $`C[\Delta^J]` is an anodyne extension. -/
 lemma anodyneExtensions_hornHom_ι {c : J} (h₁ : ⊥ < c) (h₂ : c < ⊤) (x y : J) :
     SSet.anodyneExtensions (hornHom c x y).ι := by
   by_cases h : x = ⊥ ∧ y = ⊤
@@ -355,9 +371,9 @@ lemma anodyneExtensions_hornHom_ι {c : J} (h₁ : ⊥ < c) (h₂ : c < ⊤) (x 
   · have := isIso_hornHom_ι c h
     exact SSet.anodyneExtensions.of_isIso _
 
-/-- The composite of two morphisms of `C[Λ^J_c]` in `C[Δ^J]` belongs to `C[Λ^J_c]`: composites
-through an interior vertex are in the horn, and composing with a path from `⊥` to `⊥` or from `⊤`
-to `⊤` does not change a path. -/
+/-- The composite of two morphisms of $`C[\Lambda^J_c]` in $`C[\Delta^J]` belongs to
+$`C[\Lambda^J_c]`: composites through an interior vertex are in the horn, and composing with a path
+from $`\bot` to $`\bot` or from $`\top` to $`\top` does not change a path. -/
 lemma range_eComp_le_hornHom (c x y z : J) :
     SSet.Subcomplex.range (((hornHom c x y).ι ⊗ₘ (hornHom c y z).ι) ≫
       eComp SSet (SimplicialThickening.mk x) (.mk y) (.mk z)) ≤ hornHom c x z := by
@@ -390,7 +406,7 @@ lemma range_eComp_le_hornHom (c x y z : J) :
 
 variable [Nontrivial J]
 
-/-- The identities of `C[Δ^J]` belong to `C[Λ^J_c]`. -/
+/-- The identities of $`C[\Delta^J]` belong to $`C[\Lambda^J_c]`. -/
 lemma range_eId_le_hornHom (c x : J) :
     SSet.Subcomplex.range (eId SSet (SimplicialThickening.mk x)) ≤ hornHom c x x := by
   rw [hornHom_eq_top c fun h ↦ bot_ne_top (h.1.symm.trans h.2)]
@@ -399,11 +415,13 @@ lemma range_eId_le_hornHom (c x : J) :
 end Horn
 
 variable (J) in
-/-- The simplicial subcategory of `SimplicialThickening J`, for a nontrivial bounded linear order
-`J`, whose mapping simplicial sets are `hornHom c x y`. When `⊥ < c < ⊤` this is the rigidification
-`C[Λ^J_c]` of the horn of `Δ^J` opposite `c`; the definition makes sense for every `c`. -/
+/-- The simplicial subcategory of
+{name (full := CategoryTheory.SimplicialThickening)}`SimplicialThickening` $`J`, for a nontrivial
+bounded linear order {lean}`J`, whose mapping simplicial sets are {name}`TauCeti.hornHom` of $`c`,
+$`x` and $`y`. When $`\bot < c < \top` this is the rigidification $`C[\Lambda^J_c]` of the horn of
+$`\Delta^J` opposite {lean}`c`; the definition makes sense for every {lean}`c`. -/
 structure HornThickening (c : J) where
-  /-- The underlying element of `J`. -/
+  /-- The underlying element of {lean}`J`. -/
   as : J
 
 namespace HornThickening
@@ -428,13 +446,13 @@ instance : EnrichedCategory SSet.{u} (HornThickening J c) where
 lemma hom_eq (x y : HornThickening J c) : (x ⟶[SSet] y) = (hornHom c x.as y.as : SSet) :=
   rfl
 
-/-- The identities of `C[Λ^J_c]` are those of `C[Δ^J]`. -/
+/-- The identities of $`C[\Lambda^J_c]` are those of $`C[\Delta^J]`. -/
 @[reassoc (attr := simp)]
 lemma eId_ι (x : HornThickening J c) :
     eId SSet x ≫ (hornHom c x.as x.as).ι = eId SSet (SimplicialThickening.mk x.as) :=
   SSet.Subcomplex.lift_ι _ (range_eId_le_hornHom c x.as)
 
-/-- The composition of `C[Λ^J_c]` is that of `C[Δ^J]`. -/
+/-- The composition of $`C[\Lambda^J_c]` is that of $`C[\Delta^J]`. -/
 @[reassoc (attr := simp)]
 lemma eComp_ι (x y z : HornThickening J c) :
     eComp SSet x y z ≫ (hornHom c x.as z.as).ι =
@@ -443,8 +461,8 @@ lemma eComp_ι (x y z : HornThickening J c) :
   SSet.Subcomplex.lift_ι _ (range_eComp_le_hornHom c x.as y.as z.as)
 
 variable (J c) in
-/-- The inclusion `C[Λ^J_c] ⥤ C[Δ^J]`, the identity on objects and the inclusion `hornHom c x y`
-of mapping simplicial sets. -/
+/-- The inclusion $`C[\Lambda^J_c] \to C[\Delta^J]`, the identity on objects and the inclusion
+$`\operatorname{hornHom}(c, x, y)` of mapping simplicial sets. -/
 @[expose, simps]
 def ι : EnrichedFunctor SSet (HornThickening J c) (SimplicialThickening J) where
   obj x := SimplicialThickening.mk x.as
@@ -472,7 +490,8 @@ private lemma exists_extMap (x y : J) :
     have := isIso_hornHom_ι c h
     exact ⟨inv (hornHom c x y).ι ≫ F.map ⟨x⟩ ⟨y⟩, IsIso.hom_inv_id_assoc _ _⟩
 
-/-- A chosen extension of the action of `F` on the mapping simplicial set from `x` to `y`. -/
+/-- A chosen extension of the action of {lean}`F` on the mapping simplicial set from {lean}`x` to
+{lean}`y`. -/
 private noncomputable def extMap (x y : J) :
     (SimplicialThickening.mk x ⟶[SSet] .mk y) ⟶ (F.obj ⟨x⟩ ⟶[SSet] F.obj ⟨y⟩) :=
   (exists_extMap h₁ h₂ F x y).choose
@@ -513,11 +532,11 @@ private lemma eComp_extMap (x y z : J) :
     exact absurd (Path.le (s.obj 0 : Path x y)) (not_le.2 hxy)
 
 include h₁ h₂ in
-/-- A simplicial functor `F` from `C[Λ^J_c]` to a simplicial category extends along the inclusion
-`C[Λ^J_c] ⥤ C[Δ^J]` as soon as the mapping simplicial set from `F ⊥` to `F ⊤` is a Kan complex, for
-instance when all mapping simplicial sets of the target are Kan complexes. This is the extension
-property behind the fact that the simplicial nerve of such a simplicial category is a
-quasicategory. -/
+/-- A simplicial functor {lean}`F` from $`C[\Lambda^J_c]` to a simplicial category extends along the
+inclusion $`C[\Lambda^J_c] \to C[\Delta^J]` as soon as the mapping simplicial set from $`F \bot` to
+$`F \top` is a Kan complex, for instance when all mapping simplicial sets of the target are Kan
+complexes. This is the extension property behind the fact that the simplicial nerve of such a
+simplicial category is a quasicategory. -/
 theorem exists_extension :
     ∃ G : EnrichedFunctor SSet (SimplicialThickening J) D, (ι J c).comp SSet G = F := by
   refine ⟨{ obj x := F.obj ⟨x.as⟩
@@ -528,14 +547,14 @@ theorem exists_extension :
   refine EnrichedFunctor.ext _ (fun x ↦ by rfl) fun x y ↦ ?_
   exact (Category.comp_id _).trans (ι_extMap h₁ h₂ F x.as y.as)
 
-/-! ### The faces of `C[Λ^{n+2}_i]` -/
+/-! ### The faces of $`C[\Lambda^{n+2}_i]` -/
 
 section Faces
 
 variable {n : ℕ} {i : Fin (n + 3)}
 
-/-- The simplicial functor `C[Δ^{n+1}] ⥤ C[Δ^{n+2}]` induced by the coface map `δ j` lands in
-`C[Λ^{n+2}_i]` for `j ≠ i`. -/
+/-- The simplicial functor $`C[\Delta^{n+1}] \to C[\Delta^{n+2}]` induced by the coface map
+{lean}`δ j` lands in $`C[\Lambda^{n+2}_i]` for $`j \ne i`. -/
 private lemma range_functor_δ_map_le_hornHom {j : Fin (n + 3)} (hj : j ≠ i)
     (a b : SimplicialThickening (ULift.{u} (Fin (n + 2)))) :
     SSet.Subcomplex.range
@@ -554,9 +573,9 @@ private lemma range_functor_δ_map_le_hornHom {j : Fin (n + 3)} (hj : j ≠ i)
   · rw [hornHom_eq_top _ hab]
     trivial
 
-/-- The inclusion `C[Δ^{n+1}] ⥤ C[Λ^{n+2}_i]` of the `j`-th face of the horn, for `j ≠ i`: the
-simplicial functor `C[Δ^{n+1}] ⥤ C[Δ^{n+2}]` induced by the coface map `δ j`, which lands in the
-horn. -/
+/-- The inclusion $`C[\Delta^{n+1}] \to C[\Lambda^{n+2}_i]` of the {lean}`j`-th face of the horn,
+for $`j \ne i`: the simplicial functor $`C[\Delta^{n+1}] \to C[\Delta^{n+2}]` induced by the coface
+map {lean}`δ j`, which lands in the horn. -/
 def δ (j : Fin (n + 3)) (hj : j ≠ i) :
     EnrichedFunctor SSet.{u} (SimplicialThickening (ULift.{u} (Fin (n + 2))))
       (HornThickening (ULift.{u} (Fin (n + 3))) ⟨i⟩) where
@@ -576,8 +595,8 @@ lemma δ_obj (j : Fin (n + 3)) (hj : j ≠ i) (a : SimplicialThickening (ULift.{
     (δ j hj).obj a = ⟨⟨j.succAbove a.as.down⟩⟩ :=
   (rfl)
 
-/-- The face `δ j` of `C[Λ^{n+2}_i]` followed by the inclusion into `C[Δ^{n+2}]` is the simplicial
-functor induced by the coface map `δ j`. -/
+/-- The face {lean}`δ j` of $`C[\Lambda^{n+2}_i]` followed by the inclusion into $`C[\Delta^{n+2}]`
+is the simplicial functor induced by the coface map {lean}`δ j`. -/
 @[simp]
 lemma δ_comp_ι (j : Fin (n + 3)) (hj : j ≠ i) :
     (δ j hj).comp SSet (ι _ _) =

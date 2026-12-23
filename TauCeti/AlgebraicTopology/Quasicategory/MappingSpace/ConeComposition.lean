@@ -11,26 +11,30 @@ public import TauCeti.AlgebraicTopology.Quasicategory.LeftMappingSpace
 public import TauCeti.AlgebraicTopology.Quasicategory.RightFibration.KanComplex
 public import TauCeti.AlgebraicTopology.SimplicialSet.WeakHomotopyEquivalence.TrivialFibration
 import TauCeti.CategoryTheory.Subfunctor.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composition along right and left fibrations
 
-For a right fibration `q : E ⟶ C` and a vertex `c` of `E`, lifting an edge into `q(c)`
-produces a vertex in the source fibre. Dually, a left fibration lifts edges out of `q(c)`.
+For a right fibration $`q : E \longrightarrow C` and a vertex $`c` of $`E`, lifting an edge into
+$`q(c)` produces a vertex in the source fibre. Dually, a left fibration lifts edges out of $`q(c)`.
 The composition maps choose sections of trivial fibrations, following
-`SSet.rightMappingSpace.postcomp` for the right-fibration construction and its left-fibration
-dual. These sections are chosen independently; any other section gives a homotopic map.
+{name (scope := "TauCeti.AlgebraicTopology.Quasicategory.Postcomposition")}`SSet.rightMappingSpace.postcomp`
+for the right-fibration construction and its left-fibration dual. These sections are chosen
+independently; any other section gives a homotopic map.
 
-When the projection from the slice over (coslice under) a vertex of `E` is a right (left)
+When the projection from the slice over (coslice under) a vertex of $`E` is a right (left)
 fibration, as over a quasicategory base, these maps detect whether the vertex is terminal
 (initial).
-Taking `q` to be a diagram's slice or coslice projection gives composition with cones and
+Taking $`q` to be a diagram's slice or coslice projection gives composition with cones and
 cocones and the mapping-space criteria for limits and colimits.
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, Lemma 4.2.4.3.
-* A. Joyal, *Quasi-categories and Kan complexes*, J. Pure Appl. Algebra 175 (2002), §4.
+* J. Lurie, _Higher Topos Theory_, Lemma 4.2.4.3.
+* A. Joyal, _Quasi-categories and Kan complexes_, J. Pure Appl. Algebra 175 (2002), §4.
 -/
 
 public section
@@ -75,24 +79,25 @@ namespace slice
 
 variable (y : C _⦋0⦌) (c : E _⦋0⦌)
 
-/-- The simplices of the slice `E_{/c}` over the vertex `c` whose
-source lies in the fibre of `q : E ⟶ C` over `y`. For a diagram projection these are
-morphisms of cones into `c` with other cone point `y`.
-The source projection maps this space to the right mapping space in `C`. -/
+/-- The simplices of the slice $`E_{/c}` over the vertex {lean}`c` whose source lies in the fibre of
+$`q : E \longrightarrow C` over {lean}`y`. For a diagram projection these are morphisms of cones
+into {lean}`c` with other cone point {lean}`y`. The source projection maps this space to the right
+mapping space in {lean}`C`. -/
 noncomputable def postcompSpace : (slice (yonedaEquiv.symm c)).Subcomplex :=
   (fiber q y).preimage (π (yonedaEquiv.symm c))
 
 /-- A slice simplex belongs to the composition space exactly when its source lies over the
-degeneracy of `y`. -/
+degeneracy of {lean}`y`. -/
 @[simp]
 theorem mem_postcompSpace_iff {n : SimplexCategoryᵒᵖ} (s : (slice (yonedaEquiv.symm c)).obj n) :
     s ∈ (postcompSpace q y c).obj n ↔
       q.app n ((π (yonedaEquiv.symm c)).app n s) = C.map (n.unop.const _ 0).op y := by
   rw [postcompSpace, Subcomplex.preimage_obj, Set.mem_preimage, mem_fiber_iff]
 
-/-- The composition space is the preimage of the fibre over `y`
-of `C_{/x} ⟶ C`, canonically isomorphic to the right mapping space `Hom^R_C(y, x)`, under the
-projection `E_{/c} ⟶ C_{/x}`, where `x = q(c)`. -/
+/-- The composition space is the preimage of the fibre over {lean}`y` of
+$`C_{/x} \longrightarrow C`, canonically isomorphic to the right mapping space
+$`\operatorname{Hom}^R_C(y, x)`, under the projection $`E_{/c} \longrightarrow C_{/x}`, where
+$`x = q(c)`. -/
 theorem postcompSpace_eq_preimage :
     postcompSpace q y c = (fiber (π (yonedaEquiv.symm (q.app _ c))) y).preimage
       (map (𝟙 Δ[0]) q (by rw [Category.id_comp, yonedaEquiv_symm_comp])) := by
@@ -101,12 +106,12 @@ theorem postcompSpace_eq_preimage :
 
 namespace postcompSpace
 
-/-- The projection to the fibre of `q` over `y`, sending a slice simplex
-with target `c` to its source in `E`. -/
+/-- The projection to the fibre of {lean}`q` over {lean}`y`, sending a slice simplex
+with target {lean}`c` to its source in {lean}`E`. -/
 noncomputable def tgt : (postcompSpace q y c : SSet.{u}) ⟶ (fiber q y : SSet.{u}) :=
   Subcomplex.fromPreimage _ _
 
-/-- The projection `tgt` is the restriction of `E_{/c} ⟶ E`. -/
+/-- The projection {name}`tgt` is the restriction of $`E_{/c} \longrightarrow E`. -/
 @[reassoc (attr := simp)]
 theorem tgt_ι :
     tgt q y c ≫ (fiber q y).ι = (postcompSpace q y c).ι ≫ π (yonedaEquiv.symm c) :=
@@ -125,16 +130,16 @@ theorem isPullback_tgt :
       (π (yonedaEquiv.symm c)) (fiber q y).ι :=
   Subfunctor.isPullback_fromPreimage _ _
 
-/-- The projection to the right mapping space between `y` and `q(c)`, induced by
-the map of slices associated to `q`. -/
+/-- The projection to the right mapping space between {lean}`y` and $`q(c)`, induced by
+the map of slices associated to {lean}`q`. -/
 noncomputable def src :
     (postcompSpace q y c : SSet.{u}) ⟶ (C.rightMappingSpace y (q.app _ c) : SSet.{u}) :=
   (Subcomplex.eqToIso (postcompSpace_eq_preimage q y c)).hom ≫
   Subcomplex.fromPreimage _ _ ≫ (rightMappingSpace.sliceFiberIso y _).hom
 
 /-- The source projection followed by the inverse right mapping-space identification
-and the inclusion of the fibre of `C_{/q(c)} ⟶ C` agrees with the map of
-slices induced by `q`, after the inclusion in `E_{/c}`. -/
+and the inclusion of the fibre of $`C_{/q(c)} \longrightarrow C` agrees with the map of
+slices induced by {lean}`q`, after the inclusion in $`E_{/c}`. -/
 @[reassoc (attr := simp)]
 theorem src_inv_ι :
     src q y c ≫ (rightMappingSpace.sliceFiberIso y (q.app _ c)).inv ≫
@@ -143,7 +148,7 @@ theorem src_inv_ι :
         map (𝟙 Δ[0]) q (by rw [Category.id_comp, yonedaEquiv_symm_comp]) := by
   simp [src, Subcomplex.eqToIso]
 
-/-- The source projection is the pullback of the map of vertex slices induced by `q`,
+/-- The source projection is the pullback of the map of vertex slices induced by {lean}`q`,
 using the mapping-space identification of its fibre. -/
 theorem isPullback_src :
     IsPullback (postcompSpace q y c).ι (src q y c)
@@ -157,7 +162,7 @@ theorem isPullback_src :
   all_goals simp [src, Subcomplex.eqToIso, ← Category.assoc, Subcomplex.homOfLE_comp]
 
 /-- On underlying simplices the source projection composes the slice simplex with
-`q`, through the standard-simplex join isomorphism. -/
+{lean}`q`, through the standard-simplex join isomorphism. -/
 theorem src_app_coe {m : SimplexCategory} (s : (postcompSpace q y c : SSet.{u}).obj (op m)) :
     ((src q y c).app (op m) s).val =
       (yonedaEquiv ((join.joinVertexIso m).inv ≫ (slice.objEquiv s.val).val ≫ q) :
@@ -176,20 +181,20 @@ theorem src_app_coe {m : SimplexCategory} (s : (postcompSpace q y c : SSet.{u}).
       rw [h, objEquiv_map_app_coe]
       simp
 
-/-- For a right fibration `q`, the source projection is a trivial fibration:
-it is a base change of the map of slices `E_{/c} ⟶ C_{/q(c)}` induced by `q`
-(`SSet.slice.rlp_map_of_rightFibration`). -/
+/-- For a right fibration {lean}`q`, the source projection is a trivial fibration:
+it is a base change of the map of slices $`E_{/c} \longrightarrow C_{/q(c)}` induced by {lean}`q`
+({name}`SSet.slice.rlp_map_of_rightFibration`). -/
 theorem rlp_src [RightFibration q] : (monomorphisms SSet.{u}).rlp (src q y c) :=
   MorphismProperty.of_isPullback (isPullback_src q y c) (rlp_map_of_rightFibration q _ _)
 
-/-- The target map inherits the right fibration property of the projection from `E_{/c}`
+/-- The target map inherits the right fibration property of the projection from $`E_{/c}`
 by base change over the vertex fibre. -/
 instance rightFibration_tgt [RightFibration (π (yonedaEquiv.symm c))] :
     RightFibration (tgt q y c) :=
   inferInstanceAs (RightFibration (Subcomplex.fromPreimage _ _))
 
-/-- The target map is a Kan fibration when the projection from `E_{/c}` is a right
-fibration and the vertex fibre of `q` is a Kan complex. -/
+/-- The target map is a Kan fibration when the projection from $`E_{/c}` is a right
+fibration and the vertex fibre of {lean}`q` is a Kan complex. -/
 instance fibration_tgt [RightFibration (π (yonedaEquiv.symm c))]
     [KanComplex (fiber q y : SSet.{u})] : Fibration (tgt q y c) :=
   RightFibration.fibration_of_kanComplex _
@@ -200,12 +205,12 @@ end postcompSpace
 
 variable [RightFibration q]
 
-/-- Composition along a right fibration `q` with a vertex `c` above `x`:
-a map from `Hom^R_C(y, x)` to the fibre of `q` over `y`. It is a chosen section of
-`SSet.slice.postcompSpace.src` followed by `SSet.slice.postcompSpace.tgt`.
-An edge into `x` gives a vertex in that fibre and an edge to `c` above the input edge
-(`SSet.slice.exists_edge_postcomp`), independently of the section up to homotopy
-(`SSet.slice.exists_homotopy_postcomp`). -/
+/-- Composition along a right fibration {lean}`q` with a vertex {lean}`c` above $`x`: a map from
+$`\operatorname{Hom}^R_C(y, x)` to the fibre of {lean}`q` over {lean}`y`. It is a chosen section of
+{name}`SSet.slice.postcompSpace.src` followed by {name}`SSet.slice.postcompSpace.tgt`. An edge into
+$`x` gives a vertex in that fibre and an edge to {lean}`c` above the input edge
+({forward}`SSet.slice.exists_edge_postcomp`), independently of the section up to homotopy
+({forward}`SSet.slice.exists_homotopy_postcomp`). -/
 noncomputable def postcomp :
     (C.rightMappingSpace y (q.app _ c) : SSet.{u}) ⟶ (fiber q y : SSet.{u}) :=
   haveI := isSplitEpi_of_rlp_monomorphisms (postcompSpace.rlp_src q y c)
@@ -218,8 +223,8 @@ theorem exists_section_postcomp :
   have := isSplitEpi_of_rlp_monomorphisms (postcompSpace.rlp_src q y c)
   exact ⟨section_ (postcompSpace.src q y c), IsSplitEpi.id _, rfl⟩
 
-/-- Composition with `c` lifts an edge into `q(c)` to an edge ending at `c`
-whose other endpoint is the vertex chosen by `SSet.slice.postcomp`. -/
+/-- Composition with {lean}`c` lifts an edge into $`q(c)` to an edge ending at {lean}`c`
+whose other endpoint is the vertex chosen by {name}`SSet.slice.postcomp`. -/
 theorem exists_edge_postcomp (f : C.Edge y (q.app _ c)) :
     ∃ e : E.Edge
         ((fiber q y).ι.app _ ((postcomp q y c).app _ (rightMappingSpace.obj₀Equiv.symm f))) c,
@@ -251,9 +256,10 @@ theorem exists_edge_postcomp (f : C.Edge y (q.app _ c)) :
   -- The remaining indices are `⦋1⦌` and `⦋0 + 1⦌`.
   rfl
 
-/-- Composition along `q` is independent of the section up to homotopy: any section
-of `SSet.slice.postcompSpace.src`, followed by `tgt`, is homotopic to
-`SSet.slice.postcomp`. -/
+/-- Composition along {lean}`q` is independent of the section up to homotopy: any section of
+{name}`SSet.slice.postcompSpace.src`, followed by
+{forward_lean (ns := SSet.slice.postcompSpace)}`tgt`, is homotopic to {name}`SSet.slice.postcomp`.
+-/
 theorem exists_homotopy_postcomp
     (s : (C.rightMappingSpace y (q.app _ c) : SSet.{u}) ⟶ (postcompSpace q y c : SSet.{u}))
     (hs : s ≫ postcompSpace.src q y c = 𝟙 _) :
@@ -263,10 +269,11 @@ theorem exists_homotopy_postcomp
   exact nonempty_homotopy_comp_section_comp (postcompSpace.rlp_src q y c)
     _ s (section_ _) hs (IsSplitEpi.id _)
 
-/-- For a right fibration `q : E ⟶ C` and a vertex `c` whose slice projection `E_{/c} ⟶ E` is a
-right fibration, composition with `c` detects whether `c` is terminal: all the induced maps to
-the fibres of `q` must be weak homotopy equivalences. The hypothesis on the slice projection
-holds when `C`, and hence `E`, is a quasicategory. -/
+/-- For a right fibration $`q : E \longrightarrow C` and a vertex {lean}`c` whose slice projection
+$`E_{/c} \longrightarrow E` is a right fibration, composition with {lean}`c` detects whether
+{lean}`c` is terminal: all the induced maps to the fibres of {lean}`q` must be weak homotopy
+equivalences. The hypothesis on the slice projection holds when {lean}`C`, and hence {lean}`E`, is a
+quasicategory. -/
 theorem isTerminalVertex_iff_forall_isWeakHomotopyEquivalence_postcomp
     [RightFibration (π (yonedaEquiv.symm c))] :
     E.IsTerminalVertex c ↔ ∀ y : C _⦋0⦌, IsWeakHomotopyEquivalence (postcomp q y c) := by
@@ -290,24 +297,25 @@ namespace coslice
 
 variable (c : E _⦋0⦌) (y : C _⦋0⦌)
 
-/-- The simplices of the coslice `E_{c/}` over the vertex `c` whose
-target lies in the fibre of `q : E ⟶ C` over `y`. For a diagram projection these are
-morphisms of cocones out of `c` with other cone point `y`.
-The source projection maps this space to the left mapping space in `C`. -/
+/-- The simplices of the coslice $`E_{c/}` over the vertex {lean}`c` whose target lies in the fibre
+of $`q : E \longrightarrow C` over {lean}`y`. For a diagram projection these are morphisms of
+cocones out of {lean}`c` with other cone point {lean}`y`. The source projection maps this space to
+the left mapping space in {lean}`C`. -/
 noncomputable def precompSpace : (coslice (yonedaEquiv.symm c)).Subcomplex :=
   (fiber q y).preimage (π (yonedaEquiv.symm c))
 
 /-- A coslice simplex belongs to the composition space exactly when its target lies over the
-degeneracy of `y`. -/
+degeneracy of {lean}`y`. -/
 @[simp]
 theorem mem_precompSpace_iff {n : SimplexCategoryᵒᵖ} (s : (coslice (yonedaEquiv.symm c)).obj n) :
     s ∈ (precompSpace q c y).obj n ↔
       q.app n ((π (yonedaEquiv.symm c)).app n s) = C.map (n.unop.const _ 0).op y := by
   rw [precompSpace, Subcomplex.preimage_obj, Set.mem_preimage, mem_fiber_iff]
 
-/-- The composition space is the preimage of the fibre over `y`
-of `C_{x/} ⟶ C`, canonically isomorphic to the left mapping space `Hom^L_C(x, y)`, under the
-projection `E_{c/} ⟶ C_{x/}`, where `x = q(c)`. -/
+/-- The composition space is the preimage of the fibre over {lean}`y` of
+$`C_{x/} \longrightarrow C`, canonically isomorphic to the left mapping space
+$`\operatorname{Hom}^L_C(x, y)`, under the projection $`E_{c/} \longrightarrow C_{x/}`, where
+$`x = q(c)`. -/
 theorem precompSpace_eq_preimage :
     precompSpace q c y = (fiber (π (yonedaEquiv.symm (q.app _ c))) y).preimage
       (map (𝟙 Δ[0]) q (by rw [Category.id_comp, yonedaEquiv_symm_comp])) := by
@@ -316,12 +324,12 @@ theorem precompSpace_eq_preimage :
 
 namespace precompSpace
 
-/-- The projection to the fibre of `q` over `y`, sending a coslice simplex
-with source `c` to its target in `E`. -/
+/-- The projection to the fibre of {lean}`q` over {lean}`y`, sending a coslice simplex
+with source {lean}`c` to its target in {lean}`E`. -/
 noncomputable def tgt : (precompSpace q c y : SSet.{u}) ⟶ (fiber q y : SSet.{u}) :=
   Subcomplex.fromPreimage _ _
 
-/-- The projection `tgt` is the restriction of `E_{c/} ⟶ E`. -/
+/-- The projection {name}`tgt` is the restriction of $`E_{c/} \longrightarrow E`. -/
 @[reassoc (attr := simp)]
 theorem tgt_ι :
     tgt q c y ≫ (fiber q y).ι = (precompSpace q c y).ι ≫ π (yonedaEquiv.symm c) :=
@@ -340,16 +348,16 @@ theorem isPullback_tgt :
       (π (yonedaEquiv.symm c)) (fiber q y).ι :=
   Subfunctor.isPullback_fromPreimage _ _
 
-/-- The projection to the left mapping space between `y` and `q(c)`, induced by
-the map of coslices associated to `q`. -/
+/-- The projection to the left mapping space between {lean}`y` and $`q(c)`, induced by
+the map of coslices associated to {lean}`q`. -/
 noncomputable def src :
     (precompSpace q c y : SSet.{u}) ⟶ (C.leftMappingSpace (q.app _ c) y : SSet.{u}) :=
   (Subcomplex.eqToIso (precompSpace_eq_preimage q c y)).hom ≫
   Subcomplex.fromPreimage _ _ ≫ (leftMappingSpace.cosliceFiberIso _ y).hom
 
 /-- The source projection followed by the inverse left mapping-space identification
-and the inclusion of the fibre of `C_{q(c)/} ⟶ C` agrees with the map of
-coslices induced by `q`, after the inclusion in `E_{c/}`. -/
+and the inclusion of the fibre of $`C_{q(c)/} \longrightarrow C` agrees with the map of
+coslices induced by {lean}`q`, after the inclusion in $`E_{c/}`. -/
 @[reassoc (attr := simp)]
 theorem src_inv_ι :
     src q c y ≫ (leftMappingSpace.cosliceFiberIso (q.app _ c) y).inv ≫
@@ -358,7 +366,7 @@ theorem src_inv_ι :
         map (𝟙 Δ[0]) q (by rw [Category.id_comp, yonedaEquiv_symm_comp]) := by
   simp [src, Subcomplex.eqToIso]
 
-/-- The source projection is the pullback of the map of vertex coslices induced by `q`,
+/-- The source projection is the pullback of the map of vertex coslices induced by {lean}`q`,
 using the mapping-space identification of its fibre. -/
 theorem isPullback_src :
     IsPullback (precompSpace q c y).ι (src q c y)
@@ -372,7 +380,7 @@ theorem isPullback_src :
   all_goals simp [src, Subcomplex.eqToIso, ← Category.assoc, Subcomplex.homOfLE_comp]
 
 /-- On underlying simplices the source projection composes the coslice simplex with
-`q`, through the standard-simplex join isomorphism. -/
+{lean}`q`, through the standard-simplex join isomorphism. -/
 theorem src_app_coe {n : ℕ} (s : (precompSpace q c y : SSet.{u}) _⦋n⦌) :
     ((src q c y).app _ s).val =
       (yonedaEquiv ((join.coneIso n).inv ≫ (coslice.objEquiv s.val).val ≫ q) : C _⦋n + 1⦌) := by
@@ -390,19 +398,19 @@ theorem src_app_coe {n : ℕ} (s : (precompSpace q c y : SSet.{u}) _⦋n⦌) :
       rw [h, objEquiv_map_app_coe]
       simp
 
-/-- For a left fibration `q`, the source projection is a trivial fibration:
-it is a base change of the map of coslices `E_{c/} ⟶ C_{q(c)/}` induced by `q`
-(`SSet.coslice.rlp_map_of_leftFibration`). -/
+/-- For a left fibration {lean}`q`, the source projection is a trivial fibration:
+it is a base change of the map of coslices $`E_{c/} \longrightarrow C_{q(c)/}` induced by {lean}`q`
+({name}`SSet.coslice.rlp_map_of_leftFibration`). -/
 theorem rlp_src [LeftFibration q] : (monomorphisms SSet.{u}).rlp (src q c y) :=
   MorphismProperty.of_isPullback (isPullback_src q c y) (rlp_map_of_leftFibration q _ _)
 
-/-- The target map inherits the left fibration property of the projection from `E_{c/}`
+/-- The target map inherits the left fibration property of the projection from $`E_{c/}`
 by base change over the vertex fibre. -/
 instance leftFibration_tgt [LeftFibration (π (yonedaEquiv.symm c))] : LeftFibration (tgt q c y) :=
   inferInstanceAs (LeftFibration (Subcomplex.fromPreimage _ _))
 
-/-- The target map is a Kan fibration when the projection from `E_{c/}` is a left
-fibration and the vertex fibre of `q` is a Kan complex. -/
+/-- The target map is a Kan fibration when the projection from $`E_{c/}` is a left
+fibration and the vertex fibre of {lean}`q` is a Kan complex. -/
 instance fibration_tgt [LeftFibration (π (yonedaEquiv.symm c))]
     [KanComplex (fiber q y : SSet.{u})] : Fibration (tgt q c y) :=
   LeftFibration.fibration_of_kanComplex _
@@ -413,12 +421,12 @@ end precompSpace
 
 variable [LeftFibration q]
 
-/-- Composition along a left fibration `q` with a vertex `c` above `x`:
-a map from `Hom^L_C(x, y)` to the fibre of `q` over `y`. It is a chosen section of
-`SSet.coslice.precompSpace.src` followed by `SSet.coslice.precompSpace.tgt`.
-An edge out of `x` gives a vertex in that fibre and an edge from `c` above the input edge
-(`SSet.coslice.exists_edge_precomp`), independently of the section up to homotopy
-(`SSet.coslice.exists_homotopy_precomp`). -/
+/-- Composition along a left fibration {lean}`q` with a vertex {lean}`c` above $`x`: a map from
+$`\operatorname{Hom}^L_C(x, y)` to the fibre of {lean}`q` over {lean}`y`. It is a chosen section of
+{name}`SSet.coslice.precompSpace.src` followed by {name}`SSet.coslice.precompSpace.tgt`. An edge out
+of $`x` gives a vertex in that fibre and an edge from {lean}`c` above the input edge
+({forward}`SSet.coslice.exists_edge_precomp`), independently of the section up to homotopy
+({forward}`SSet.coslice.exists_homotopy_precomp`). -/
 noncomputable def precomp :
     (C.leftMappingSpace (q.app _ c) y : SSet.{u}) ⟶ (fiber q y : SSet.{u}) :=
   haveI := isSplitEpi_of_rlp_monomorphisms (precompSpace.rlp_src q c y)
@@ -431,8 +439,8 @@ theorem exists_section_precomp :
   have := isSplitEpi_of_rlp_monomorphisms (precompSpace.rlp_src q c y)
   exact ⟨section_ (precompSpace.src q c y), IsSplitEpi.id _, rfl⟩
 
-/-- Composition with `c` lifts an edge out of `q(c)` to an edge starting at `c`
-whose other endpoint is the vertex chosen by `SSet.coslice.precomp`. -/
+/-- Composition with {lean}`c` lifts an edge out of $`q(c)` to an edge starting at {lean}`c`
+whose other endpoint is the vertex chosen by {name}`SSet.coslice.precomp`. -/
 theorem exists_edge_precomp (f : C.Edge (q.app _ c) y) :
     ∃ e : E.Edge c
         ((fiber q y).ι.app _ ((precomp q c y).app _ (leftMappingSpace.obj₀Equiv.symm f))),
@@ -460,9 +468,10 @@ theorem exists_edge_precomp (f : C.Edge (q.app _ c) y) :
   rw [Edge.map_edge, leftMappingSpace.obj₀Equiv_apply_edge,
     leftMappingSpace.cosliceFiberIso_hom_app_coe, hf, fiber.coe_basePoint]
 
-/-- Composition along `q` is independent of the section up to homotopy: any section
-of `SSet.coslice.precompSpace.src`, followed by `tgt`, is homotopic to
-`SSet.coslice.precomp`. -/
+/-- Composition along {lean}`q` is independent of the section up to homotopy: any section of
+{name}`SSet.coslice.precompSpace.src`, followed by
+{forward_lean (ns := SSet.slice.postcompSpace)}`tgt`, is homotopic to {name}`SSet.coslice.precomp`.
+-/
 theorem exists_homotopy_precomp
     (s : (C.leftMappingSpace (q.app _ c) y : SSet.{u}) ⟶ (precompSpace q c y : SSet.{u}))
     (hs : s ≫ precompSpace.src q c y = 𝟙 _) :
@@ -472,10 +481,11 @@ theorem exists_homotopy_precomp
   exact nonempty_homotopy_comp_section_comp (precompSpace.rlp_src q c y)
     _ s (section_ _) hs (IsSplitEpi.id _)
 
-/-- For a left fibration `q : E ⟶ C` and a vertex `c` whose coslice projection `E_{c/} ⟶ E` is a
-left fibration, composition with `c` detects whether `c` is initial: all the induced maps to
-the fibres of `q` must be weak homotopy equivalences. The hypothesis on the coslice projection
-holds when `C`, and hence `E`, is a quasicategory. -/
+/-- For a left fibration $`q : E \longrightarrow C` and a vertex {lean}`c` whose coslice projection
+$`E_{c/} \longrightarrow E` is a left fibration, composition with {lean}`c` detects whether
+{lean}`c` is initial: all the induced maps to the fibres of {lean}`q` must be weak homotopy
+equivalences. The hypothesis on the coslice projection holds when {lean}`C`, and hence {lean}`E`, is
+a quasicategory. -/
 theorem isInitialVertex_iff_forall_isWeakHomotopyEquivalence_precomp
     [LeftFibration (π (yonedaEquiv.symm c))] :
     E.IsInitialVertex c ↔ ∀ y : C _⦋0⦌, IsWeakHomotopyEquivalence (precomp q c y) := by

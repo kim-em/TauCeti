@@ -10,49 +10,53 @@ public import TauCeti.AlgebraicTopology.Cellular.Permutation
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.CWComplex.Incidence
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.CWComplex.Map
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.CWComplex.OrderedMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cellular boundary of a simplicial realization alternates
 
 For the CW structure on the weak realization of an abstract simplicial complex with ordered
-vertices, the cellular boundary of a cell `c` is supported on its deleted-vertex faces
-`c.face j` (`TauCeti.cellularDifferential_realization_cellularChainBasis`). This file shows that
-the incidence coefficients alternate in sign along the vertex order:
+vertices, the cellular boundary of a cell $`c` is supported on its deleted-vertex faces
+$`\operatorname{face}(c, j)` ({name}`TauCeti.cellularDifferential_realization_cellularChainBasis`).
+This file shows that the incidence coefficients alternate in sign along the vertex order:
 
-`[c : c.face j] = (-1) ^ j * [c : c.face 0]`
+$`[c : \operatorname{face}(c, j)] = (-1)^j \cdot [c : \operatorname{face}(c, 0)]`
 
-(`TauCeti.cellularIncidence_realization_face_eq_neg_one_pow_mul`), and that `[c : c.face 0]` is a
-unit depending only on the dimension of `c` (`TauCeti.cellularIncidence_realization_face_eq` and
-`TauCeti.isUnit_cellularIncidence_realization_face`). Thus the cellular boundary of a simplicial
-cell is the ordered simplicial boundary `∑ⱼ (-1) ^ j [c.face j]` up to one unit in each dimension.
-This unit `εₙ` is computed once on the standard `(n + 1)`-simplex
-(`TauCeti.realizationFaceIncidence`) and transported to every cell of every complex along the
-increasing vertex map onto that cell.
+({forward}`TauCeti.cellularIncidence_realization_face_eq_neg_one_pow_mul`), and that
+$`[c : \operatorname{face}(c, 0)]` is a unit depending only on the dimension of $`c`
+({forward}`TauCeti.cellularIncidence_realization_face_eq` and
+{forward}`TauCeti.isUnit_cellularIncidence_realization_face`). Thus the cellular boundary of a
+simplicial cell is the ordered simplicial boundary $`\sum_j (-1)^j [\operatorname{face}(c, j)]` up
+to one unit in each dimension. This unit $`\varepsilon_n` is computed once on the standard
+$`(n + 1)`-simplex ({forward}`TauCeti.realizationFaceIncidence`) and transported to every cell of
+every complex along the increasing vertex map onto that cell.
 
 ## Main definitions
 
-* `TauCeti.realizationFaceIncidence`: the incidence coefficient `εₙ` of the `0`-th face of the
-  standard `(n + 1)`-simplex.
+* {forward}`TauCeti.realizationFaceIncidence`: the incidence coefficient $`\varepsilon_n` of the
+  $`0`-th face of the standard $`(n + 1)`-simplex.
 
 ## Main results
 
-* `TauCeti.cellularIncidence_realization_map_face`: incidence numbers are natural under
+* {forward}`TauCeti.cellularIncidence_realization_map_face`: incidence numbers are natural under
   simplicial maps increasing on the cell.
-* `TauCeti.cellularIncidence_realization_face_eq`: the incidence of the `j`-th face of a cell does
-  not depend on the cell.
-* `TauCeti.isUnit_cellularIncidence_realization_face`: the incidence of every deleted-vertex face
-  is a unit, including in dimension one.
-* `TauCeti.cellularIncidence_realization_face_succ` and
-  `TauCeti.cellularIncidence_realization_face_eq_neg_one_pow_mul`: **the incidence numbers
-  alternate in sign**.
-* `TauCeti.cellularIncidence_realization_face_eq_neg_one_pow_mul_realizationFaceIncidence`:
-  the incidence numbers of a simplicial realization are `(-1) ^ j * εₙ`, independently of the
-  complex and the cell.
-* `TauCeti.isUnit_realizationFaceIncidence`: `εₙ` is a unit.
+* {forward}`TauCeti.cellularIncidence_realization_face_eq`: the incidence of the $`j`-th face of a
+  cell does not depend on the cell.
+* {forward}`TauCeti.isUnit_cellularIncidence_realization_face`: the incidence of every
+  deleted-vertex face is a unit, including in dimension one.
+* {forward}`TauCeti.cellularIncidence_realization_face_succ` and
+  {forward}`TauCeti.cellularIncidence_realization_face_eq_neg_one_pow_mul`: *the incidence numbers
+  alternate in sign*.
+* {forward}`TauCeti.cellularIncidence_realization_face_eq_neg_one_pow_mul_realizationFaceIncidence`:
+  the incidence numbers of a simplicial realization are $`(-1)^j \cdot \varepsilon_n`, independently
+  of the complex and the cell.
+* {forward}`TauCeti.isUnit_realizationFaceIncidence`: $`\varepsilon_n` is a unit.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 2.1 (simplicial boundary) and Section 2.2
+* A. Hatcher, _Algebraic Topology_, Section 2.1 (simplicial boundary) and Section 2.2
   (cellular boundary, and the equivalence of simplicial and cellular homology).
 -/
 
@@ -95,9 +99,10 @@ theorem cellularChainGroupMap_realization_cellularChainBasis {m : ℕ}
   simp only [map_realizationCellEquiv_symm]
   exact f.realizationMap_characteristicMap c hf x
 
-/-- **Incidence numbers are natural under increasing simplicial maps.** If a simplicial map is
-strictly increasing on a cell `c`, then the incidence coefficient of the `j`-th face of the image
-cell in its cellular boundary is that of the `j`-th face of `c` in the cellular boundary of `c`. -/
+/-- *Incidence numbers are natural under increasing simplicial maps.* If a simplicial map is
+strictly increasing on a cell {lean}`c`, then the incidence coefficient of the {lean}`j`-th face of
+the image cell in its cellular boundary is that of the {lean}`j`-th face of {lean}`c` in the
+cellular boundary of {lean}`c`. -/
 theorem cellularIncidence_realization_map_face
     (f : PreAbstractSimplicialComplex.SimplicialMap
       K.toPreAbstractSimplicialComplex L.toPreAbstractSimplicialComplex)
@@ -145,7 +150,7 @@ theorem cellularIncidence_realization_map_face
 end Naturality
 
 /-- Any two cells of the same dimension have equal incidence coefficients with their
-respective `j`-th deleted-vertex faces. -/
+respective {lean}`j`-th deleted-vertex faces. -/
 theorem cellularIncidence_realization_face_eq (c c' : RealizationCell K (n + 1))
     (j : Fin (n + 2)) :
     letI := realizationCWComplex K
@@ -194,7 +199,7 @@ theorem cellularIncidence_realization_face_eq (c c' : RealizationCell K (n + 1))
     ← cellularIncidence_realization_map_face (L := ⊤) R g _ hg j, hcc']
 
 /-- Every codimension-one deleted-vertex face has a unit incidence coefficient,
-including the endpoint faces of a `1`-cell. -/
+including the endpoint faces of a $`1`-cell. -/
 theorem isUnit_cellularIncidence_realization_face (c : RealizationCell K (n + 1))
     (j : Fin (n + 2)) :
     letI := realizationCWComplex K
@@ -216,7 +221,7 @@ theorem isUnit_cellularIncidence_realization_face (c : RealizationCell K (n + 1)
       (c.face_val_subset j)
 
 open scoped Classical in
-/-- Each endpoint of the attaching map of a simplicial `1`-cell is exactly one of its two
+/-- Each endpoint of the attaching map of a simplicial $`1`-cell is exactly one of its two
 vertices. -/
 private theorem ite_add_ite_realization_face_one (c : RealizationCell K 1)
     (q : TopCat.diskBoundary.{u} 1) :
@@ -266,8 +271,8 @@ private theorem cellularIncidence_realization_face_one (c : RealizationCell K 1)
   rw [hm, hp]
   abel
 
-/-- Deleting two consecutive vertices `j` and `j + 1` of a cell gives a face contained in no
-deleted-vertex face of the cell other than the faces `j` and `j + 1`. -/
+/-- Deleting two consecutive vertices {lean}`j` and $`j + 1` of a cell gives a face contained in no
+deleted-vertex face of the cell other than the faces {lean}`j` and $`j + 1`. -/
 private theorem not_subset_face_face_castSucc (c : RealizationCell K (n + 2)) (j : Fin (n + 2))
     (i : Fin (n + 3)) (hi : i ≠ j.castSucc ∧ i ≠ j.succ) :
     ¬ ((c.face j.castSucc).face j).val.val ⊆ (c.face i).val.val := by
@@ -282,8 +287,8 @@ private theorem not_subset_face_face_castSucc (c : RealizationCell K (n + 2)) (j
   rw [RealizationCell.face_val, Finset.mem_erase] at this
   exact this.1 rfl
 
-/-- **The incidence numbers of a simplicial cell alternate**: deleting the vertex `j + 1` instead
-of the vertex `j` negates the incidence coefficient. -/
+/-- *The incidence numbers of a simplicial cell alternate*: deleting the vertex $`j + 1` instead
+of the vertex {lean}`j` negates the incidence coefficient. -/
 theorem cellularIncidence_realization_face_succ (c : RealizationCell K (n + 1))
     (j : Fin (n + 1)) :
     letI := realizationCWComplex K
@@ -333,8 +338,8 @@ theorem cellularIncidence_realization_face_succ (c : RealizationCell K (n + 1))
     rw [← hk] at hunit
     exact eq_neg_of_add_eq_zero_right ((hunit.mul_left_eq_zero).1 hsum)
 
-/-- **The cellular boundary of a simplicial realization alternates in sign**: the incidence
-coefficient of the `j`-th face of a cell is `(-1) ^ j` times that of its `0`-th face. -/
+/-- *The cellular boundary of a simplicial realization alternates in sign*: the incidence
+coefficient of the {lean}`j`-th face of a cell is $`(-1)^j` times that of its $`0`-th face. -/
 theorem cellularIncidence_realization_face_eq_neg_one_pow_mul (c : RealizationCell K (n + 1))
     (j : Fin (n + 2)) :
     letI := realizationCWComplex K
@@ -350,13 +355,13 @@ theorem cellularIncidence_realization_face_eq_neg_one_pow_mul (c : RealizationCe
 
 section Model
 
-/-- The cell spanned by all vertices of the full complex on `n + 1` vertices. -/
+/-- The cell spanned by all vertices of the full complex on $`n + 1` vertices. -/
 private def modelCell (n : ℕ) :
     RealizationCell (⊤ : _root_.AbstractSimplicialComplex (ULift.{u} (Fin (n + 1)))) n :=
   ⟨⟨Finset.univ, Finset.univ_nonempty⟩, by simp⟩
 
-/-- The vertex map from the full complex on `n + 1` vertices onto the vertices of an `n`-cell,
-in increasing order. -/
+/-- The vertex map from the full complex on $`n + 1` vertices onto the vertices of an
+{lean}`n`-cell, in increasing order. -/
 private def modelMap (c : RealizationCell K n) :
     PreAbstractSimplicialComplex.SimplicialMap
       (⊤ : _root_.AbstractSimplicialComplex
@@ -388,12 +393,12 @@ section Incidence
 
 variable (n)
 
-/-- The incidence coefficient `εₙ` of the `0`-th deleted-vertex face of the standard
-`(n + 1)`-simplex in its cellular boundary, the standard simplex being the full complex on the
-vertex set `ULift (Fin (n + 2))`. By
-`TauCeti.cellularIncidence_realization_face_eq_neg_one_pow_mul_realizationFaceIncidence`,
-the `j`-th face of any `(n + 1)`-cell of any simplicial realization has incidence coefficient
-`(-1) ^ j * εₙ`. -/
+/-- The incidence coefficient $`\varepsilon_n` of the $`0`-th deleted-vertex face of the standard
+$`(n + 1)`-simplex in its cellular boundary, the standard simplex being the full complex on the
+vertex set {lean}`ULift (Fin (n + 2))`. By
+{forward}`TauCeti.cellularIncidence_realization_face_eq_neg_one_pow_mul_realizationFaceIncidence`,
+the $`j`-th face of any $`(n + 1)`-cell of any simplicial realization has incidence coefficient
+$`(-1)^j \cdot \varepsilon_n`. -/
 def realizationFaceIncidence : R :=
   letI := realizationCWComplex (⊤ : _root_.AbstractSimplicialComplex (ULift.{u} (Fin (n + 2))))
   cellularIncidence
@@ -401,15 +406,16 @@ def realizationFaceIncidence : R :=
     R n ((realizationCellEquiv _ n).symm ((modelCell (n + 1)).face 0))
     ((realizationCellEquiv _ (n + 1)).symm (modelCell (n + 1)))
 
-/-- `εₙ` is a unit of the coefficient ring. -/
+/-- $`\varepsilon_n` is a unit of the coefficient ring. -/
 theorem isUnit_realizationFaceIncidence : IsUnit (realizationFaceIncidence R n) :=
   isUnit_cellularIncidence_realization_face R _ 0
 
 variable {R n}
 
-/-- **The incidence numbers of a simplicial realization.** The incidence coefficient of the
-`j`-th deleted-vertex face of an `(n + 1)`-cell in its cellular boundary is `(-1) ^ j * εₙ`,
-where the unit `εₙ` depends only on `n` and the coefficient ring. -/
+/-- *The incidence numbers of a simplicial realization.* The incidence coefficient of the
+{lean}`j`-th deleted-vertex face of an $`(n + 1)`-cell in its cellular boundary is
+$`(-1)^j \cdot \varepsilon_n`, where the unit $`\varepsilon_n` depends only on {lean}`n` and the
+coefficient ring. -/
 theorem cellularIncidence_realization_face_eq_neg_one_pow_mul_realizationFaceIncidence
     (c : RealizationCell K (n + 1)) (j : Fin (n + 2)) :
     letI := realizationCWComplex K

@@ -10,63 +10,84 @@ public import TauCeti.AlgebraicTopology.SimplicialComplex.Join.Combinatorial
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Join.Star
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Subdivision.Stellar.Facet
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Subdivision.Stellar.Link
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Links of faces in combinatorial manifolds
 
-A combinatorial `n`-manifold is defined by its vertex links: for positive `n` each is a
-combinatorial `(n - 1)`-sphere or ball, and for `n = 0` each is void. This file proves that then
-the link of every face `σ` with at most `n` vertices is a combinatorial sphere or ball, of
-dimension `n - σ.card` (`IsCombinatorialManifold.isCombinatorialSphere_or_isCombinatorialBall_link`;
-faces with `n + 1` vertices have void link), that combinatorial balls and spheres are themselves
+A combinatorial $`n`-manifold is defined by its vertex links: for positive $`n` each is a
+combinatorial $`(n - 1)`-sphere or ball, and for $`n = 0` each is void. This file proves that then
+the link of every face $`\sigma` with at most $`n` vertices is a combinatorial sphere or ball, of
+dimension $`n - |\sigma|`
+({forward (full := PreAbstractSimplicialComplex.IsCombinatorialManifold.isCombinatorialSphere_or_isCombinatorialBall_link)}`IsCombinatorialManifold.isCombinatorialSphere_or_isCombinatorialBall_link`;
+faces with $`n + 1` vertices have void link), that combinatorial balls and spheres are themselves
 combinatorial manifolds
-(`IsCombinatorialBall.isCombinatorialManifold`, `IsCombinatorialSphere.isCombinatorialManifold`),
+({forward (full := PreAbstractSimplicialComplex.IsCombinatorialBall.isCombinatorialManifold)}`IsCombinatorialBall.isCombinatorialManifold`,
+{forward (full := PreAbstractSimplicialComplex.IsCombinatorialSphere.isCombinatorialManifold)}`IsCombinatorialSphere.isCombinatorialManifold`),
 and that being a combinatorial manifold is invariant under stellar moves and intrinsic stellar
-equivalence (`isCombinatorialManifold_stellarSubdivision_iff`,
-`StellarEquivalentUpToRelabeling.isCombinatorialManifold_iff`). All names are in the namespace
-`PreAbstractSimplicialComplex`.
+equivalence
+({forward (full := PreAbstractSimplicialComplex.isCombinatorialManifold_stellarSubdivision_iff)}`isCombinatorialManifold_stellarSubdivision_iff`,
+{forward (full := PreAbstractSimplicialComplex.StellarEquivalentUpToRelabeling.isCombinatorialManifold_iff)}`StellarEquivalentUpToRelabeling.isCombinatorialManifold_iff`).
+All names are in the namespace {name}`PreAbstractSimplicialComplex`.
 
 The three statements are proved together, by induction on the dimension.
 
-* Face links. For a face `σ ∋ w` with at most `n` vertices, the link of `σ` is the link of
-  `σ \ {w}` inside the link of `w`, which is a combinatorial `(n - 1)`-sphere or ball, hence, by
-  the lower-dimensional case, a combinatorial `(n - 1)`-manifold.
-* Stellar moves. Starring `σ` at a fresh vertex `v` replaces the link of each old vertex `w` by a
-  starring of its old link, or leaves it alone, so inverse stellar moves preserve manifolds with
-  no further input (`IsCombinatorialManifold.of_stellarSubdivision`). When `σ` has at most `n`
-  vertices, the new vertex has as link the join of the boundary of `σ`, a combinatorial sphere,
-  with the link of `σ` (`map_closedStar_inf_deletion_eq_join`), or, for a singleton `σ = {w}`,
-  just the link of `w`; by the face-link step this is a combinatorial sphere or ball of the right
-  dimension. A top-dimensional face (`σ.card = n + 1`) is separate, since its link is void
-  (`IsCombinatorialManifold.stellarSubdivision_of_card`).
+* Face links. For a face $`\sigma \ni w` with at most $`n` vertices, the link of $`\sigma` is the
+  link of $`\sigma \setminus \{w\}` inside the link of $`w`, which is a combinatorial
+  $`(n - 1)`-sphere or ball, hence, by the lower-dimensional case, a combinatorial
+  $`(n - 1)`-manifold.
+* Stellar moves. Starring $`\sigma` at a fresh vertex $`v` replaces the link of each old vertex $`w`
+  by a starring of its old link, or leaves it alone, so inverse stellar moves preserve manifolds
+  with no further input
+  ({name (full := PreAbstractSimplicialComplex.IsCombinatorialManifold.of_stellarSubdivision)}`IsCombinatorialManifold.of_stellarSubdivision`).
+  When $`\sigma` has at most $`n` vertices, the new vertex has as link the join of the boundary of
+  $`\sigma`, a combinatorial sphere, with the link of $`\sigma`
+  ({name (full := PreAbstractSimplicialComplex.map_closedStar_inf_deletion_eq_join)}`map_closedStar_inf_deletion_eq_join`),
+  or, for a singleton $`\sigma = \{w\}`, just the link of $`w`; by the face-link step this is a
+  combinatorial sphere or ball of the right dimension. A top-dimensional face ($`|\sigma| = n + 1`)
+  is separate, since its link is void
+  ({name (full := PreAbstractSimplicialComplex.IsCombinatorialManifold.stellarSubdivision_of_card)}`IsCombinatorialManifold.stellarSubdivision_of_card`).
 * Balls and spheres. The standard simplex and the boundary of a simplex are combinatorial
   manifolds, and the manifold property is invariant under stellar moves and, by
-  `PreAbstractSimplicialComplex.isCombinatorialManifold_map_iff`, under injective relabelings.
+  {name}`PreAbstractSimplicialComplex.isCombinatorialManifold_map_iff`, under injective relabelings.
 
 ## Main results
 
-* `isCombinatorialSphere_closedStar_inf_deletion` and `isCombinatorialBall_closedStar_inf_deletion`:
-  `closedStar K σ ⊓ deletion K σ` is a combinatorial sphere, respectively ball, when the link of
-  `σ` is.
-* `isCombinatorialSphere_link_stellarSubdivision_singleton` and
-  `isCombinatorialBall_link_stellarSubdivision_singleton`: the link of the new vertex after
-  starring a face whose link is a combinatorial sphere, respectively ball.
-* `IsCombinatorialManifold.isCombinatorialSphere_or_isCombinatorialBall_link`: the link of a face
-  with at most `n` vertices in a combinatorial `n`-manifold is a combinatorial sphere or ball.
-* `IsCombinatorialBall.isCombinatorialManifold` and `IsCombinatorialSphere.isCombinatorialManifold`.
-* `IsCombinatorialManifold.stellarSubdivision`: a stellar move preserves combinatorial manifolds.
-* `IsCombinatorialManifold.isCombinatorialManifold_link`: every link in a combinatorial
-  `n`-manifold is a combinatorial manifold of the complementary dimension.
-* `IsCombinatorialSphere.isCombinatorialSphere_link_singleton` and
-  `IsCombinatorialSphere.isCombinatorialSphere_link`: links of faces below top dimension in a
-  combinatorial sphere are combinatorial spheres, since this property of vertex links is invariant
-  under stellar moves and relabelings and holds for the boundary of a simplex.
+* {forward (full := PreAbstractSimplicialComplex.isCombinatorialSphere_closedStar_inf_deletion)}`isCombinatorialSphere_closedStar_inf_deletion`
+  and
+  {forward (full := PreAbstractSimplicialComplex.isCombinatorialBall_closedStar_inf_deletion)}`isCombinatorialBall_closedStar_inf_deletion`:
+  $`\operatorname{closedStar}(K, \sigma) \sqcap \operatorname{deletion}(K, \sigma)` is a
+  combinatorial sphere, respectively ball, when the link of $`\sigma` is.
+* {forward (full := PreAbstractSimplicialComplex.isCombinatorialSphere_link_stellarSubdivision_singleton)}`isCombinatorialSphere_link_stellarSubdivision_singleton`
+  and
+  {forward (full := PreAbstractSimplicialComplex.isCombinatorialBall_link_stellarSubdivision_singleton)}`isCombinatorialBall_link_stellarSubdivision_singleton`:
+  the link of the new vertex after starring a face whose link is a combinatorial sphere,
+  respectively ball.
+* {forward (full := PreAbstractSimplicialComplex.IsCombinatorialManifold.isCombinatorialSphere_or_isCombinatorialBall_link)}`IsCombinatorialManifold.isCombinatorialSphere_or_isCombinatorialBall_link`:
+  the link of a face with at most $`n` vertices in a combinatorial $`n`-manifold is a combinatorial
+  sphere or ball.
+* {forward (full := PreAbstractSimplicialComplex.IsCombinatorialBall.isCombinatorialManifold)}`IsCombinatorialBall.isCombinatorialManifold`
+  and
+  {forward (full := PreAbstractSimplicialComplex.IsCombinatorialSphere.isCombinatorialManifold)}`IsCombinatorialSphere.isCombinatorialManifold`.
+* {forward (full := PreAbstractSimplicialComplex.IsCombinatorialManifold.stellarSubdivision)}`IsCombinatorialManifold.stellarSubdivision`:
+  a stellar move preserves combinatorial manifolds.
+* {forward (full := PreAbstractSimplicialComplex.IsCombinatorialManifold.isCombinatorialManifold_link)}`IsCombinatorialManifold.isCombinatorialManifold_link`:
+  every link in a combinatorial $`n`-manifold is a combinatorial manifold of the complementary
+  dimension.
+* {forward (full := PreAbstractSimplicialComplex.IsCombinatorialSphere.isCombinatorialSphere_link_singleton)}`IsCombinatorialSphere.isCombinatorialSphere_link_singleton`
+  and
+  {forward (full := PreAbstractSimplicialComplex.IsCombinatorialSphere.isCombinatorialSphere_link)}`IsCombinatorialSphere.isCombinatorialSphere_link`:
+  links of faces below top dimension in a combinatorial sphere are combinatorial spheres, since this
+  property of vertex links is invariant under stellar moves and relabelings and holds for the
+  boundary of a simplex.
 
 ## References
 
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Springer (1972),
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Springer (1972),
   Chapter 2 (links in combinatorial manifolds, balls and spheres).
-* W. B. R. Lickorish, *Simplicial moves on complexes and manifolds*, Geom. Topol. Monogr. 2
+* W. B. R. Lickorish, _Simplicial moves on complexes and manifolds_, Geom. Topol. Monogr. 2
   (1999), 299–320, Section 2.
 -/
 
@@ -83,9 +104,10 @@ variable {ι : Type u} [DecidableEq ι] {K L : PreAbstractSimplicialComplex ι} 
 
 /-! ### The link of the new vertex -/
 
-/-- Let `σ` have `k + 1` vertices and a link that is a combinatorial `m`-sphere. Then
-`closedStar K σ ⊓ deletion K σ`, the join of the boundary of `σ` with the link of `σ`, is a
-combinatorial `(k + m)`-sphere. For a singleton `σ = {w}` it is just the link of `w`. -/
+/-- Let {lean}`σ` have $`k + 1` vertices and a link that is a combinatorial {lean}`m`-sphere. Then
+{lean}`closedStar K σ ⊓ deletion K σ`, the join of the boundary of {lean}`σ` with the link of
+{lean}`σ`, is a combinatorial $`(k + m)`-sphere. For a singleton $`\sigma = \{w\}` it is just the
+link of $`w`. -/
 theorem isCombinatorialSphere_closedStar_inf_deletion {k m : ℕ} (hk : σ.card = k + 1)
     (hlink : IsCombinatorialSphere (link K σ) m) :
     IsCombinatorialSphere (closedStar K σ ⊓ deletion K σ) (k + m) := by
@@ -102,9 +124,10 @@ theorem isCombinatorialSphere_closedStar_inf_deletion {k m : ℕ} (hk : σ.card 
       Nat.add_right_comm]
     exact (isCombinatorialSphere_simplexBoundary hk).join hlink
 
-/-- Let `σ` have `k + 1` vertices and a link that is a combinatorial `m`-ball. Then
-`closedStar K σ ⊓ deletion K σ`, the join of the boundary of `σ` with the link of `σ`, is a
-combinatorial `(k + m)`-ball. For a singleton `σ = {w}` it is just the link of `w`. -/
+/-- Let {lean}`σ` have $`k + 1` vertices and a link that is a combinatorial {lean}`m`-ball. Then
+{lean}`closedStar K σ ⊓ deletion K σ`, the join of the boundary of {lean}`σ` with the link of
+{lean}`σ`, is a combinatorial $`(k + m)`-ball. For a singleton $`\sigma = \{w\}` it is just the link
+of $`w`. -/
 theorem isCombinatorialBall_closedStar_inf_deletion {k m : ℕ} (hk : σ.card = k + 1)
     (hlink : IsCombinatorialBall (link K σ) m) :
     IsCombinatorialBall (closedStar K σ ⊓ deletion K σ) (k + m) := by
@@ -121,27 +144,27 @@ theorem isCombinatorialBall_closedStar_inf_deletion {k m : ℕ} (hk : σ.card = 
       Nat.add_right_comm]
     exact (isCombinatorialSphere_simplexBoundary hk).join_ball hlink
 
-/-- **The link of a new stellar vertex, interior case.** Starring a set `σ` with `k + 1`
-vertices whose link is a combinatorial `m`-sphere gives a new vertex whose link, the join of the
-boundary of `σ` with the link of `σ`, is a combinatorial `(k + m)`-sphere. For a singleton
-`σ = {w}` the link of the new vertex is just the link of `w`. -/
+/-- *The link of a new stellar vertex, interior case.* Starring a set {lean}`σ` with $`k + 1`
+vertices whose link is a combinatorial {lean}`m`-sphere gives a new vertex whose link, the join of
+the boundary of {lean}`σ` with the link of {lean}`σ`, is a combinatorial $`(k + m)`-sphere. For a
+singleton $`\sigma = \{w\}` the link of the new vertex is just the link of $`w`. -/
 theorem isCombinatorialSphere_link_stellarSubdivision_singleton (hv : ({v} : Finset ι) ∉ K)
     {k m : ℕ} (hk : σ.card = k + 1) (hlink : IsCombinatorialSphere (link K σ) m) :
     IsCombinatorialSphere (link (stellarSubdivision K σ v) {v}) (k + m) := by
   rw [link_stellarSubdivision_singleton hv]
   exact isCombinatorialSphere_closedStar_inf_deletion hk hlink
 
-/-- **The link of a new stellar vertex, boundary case.** Starring a set `σ` with `k + 1`
-vertices whose link is a combinatorial `m`-ball gives a new vertex whose link, the join of the
-boundary of `σ` with the link of `σ`, is a combinatorial `(k + m)`-ball. For a singleton
-`σ = {w}` the link of the new vertex is just the link of `w`. -/
+/-- *The link of a new stellar vertex, boundary case.* Starring a set {lean}`σ` with $`k + 1`
+vertices whose link is a combinatorial {lean}`m`-ball gives a new vertex whose link, the join of the
+boundary of {lean}`σ` with the link of {lean}`σ`, is a combinatorial $`(k + m)`-ball. For a
+singleton $`\sigma = \{w\}` the link of the new vertex is just the link of $`w`. -/
 theorem isCombinatorialBall_link_stellarSubdivision_singleton (hv : ({v} : Finset ι) ∉ K)
     {k m : ℕ} (hk : σ.card = k + 1) (hlink : IsCombinatorialBall (link K σ) m) :
     IsCombinatorialBall (link (stellarSubdivision K σ v) {v}) (k + m) := by
   rw [link_stellarSubdivision_singleton hv]
   exact isCombinatorialBall_closedStar_inf_deletion hk hlink
 
-/-- A stellar move preserves a combinatorial `n`-manifold once the link of the starred face is
+/-- A stellar move preserves a combinatorial {lean}`n`-manifold once the link of the starred face is
 known to be a combinatorial sphere or ball of the expected dimension. -/
 private theorem IsCombinatorialManifold.stellarSubdivision_of_link
     (h : IsCombinatorialManifold K n) (hσ : σ ∈ K) (hv : ({v} : Finset ι) ∉ K)
@@ -164,7 +187,7 @@ private theorem IsCombinatorialManifold.stellarSubdivision_of_link
 
 /-! ### Links of faces -/
 
-/-- The link of a face with at most `n` vertices of a combinatorial `n`-manifold is a
+/-- The link of a face with at most {lean}`n` vertices of a combinatorial {lean}`n`-manifold is a
 combinatorial sphere or ball, given that combinatorial balls and spheres of lower dimension are
 combinatorial manifolds. -/
 private theorem link_of_forall_lt
@@ -195,8 +218,8 @@ private theorem link_of_forall_lt
 
 /-! ### Balls and spheres are manifolds -/
 
-/-- Intrinsic stellar equivalence preserves and reflects combinatorial `n`-manifolds, given that
-combinatorial balls and spheres of lower dimension are combinatorial manifolds. -/
+/-- Intrinsic stellar equivalence preserves and reflects combinatorial {lean}`n`-manifolds, given
+that combinatorial balls and spheres of lower dimension are combinatorial manifolds. -/
 private theorem isCombinatorialManifold_iff_of_forall_lt
     (hM : ∀ m < n, ∀ {α : Type u} [DecidableEq α] (L : PreAbstractSimplicialComplex α),
       IsCombinatorialSphere L m ∨ IsCombinatorialBall L m → IsCombinatorialManifold L m)
@@ -218,8 +241,8 @@ private theorem isCombinatorialManifold_iff_of_forall_lt
   exact (isCombinatorialManifold_map_iff f.injective).symm.trans
     ((hse he).trans (isCombinatorialManifold_map_iff g.injective))
 
-/-- Combinatorial `n`-balls and `n`-spheres are combinatorial `n`-manifolds, over every vertex
-type in a fixed universe. -/
+/-- Combinatorial {lean}`n`-balls and {lean}`n`-spheres are combinatorial {lean}`n`-manifolds, over
+every vertex type in a fixed universe. -/
 private theorem isCombinatorialManifold_of_isCombinatorialSphere_or_isCombinatorialBall
     (n : ℕ) {α : Type u} [DecidableEq α] (L : PreAbstractSimplicialComplex α)
     (hL : IsCombinatorialSphere L n ∨ IsCombinatorialBall L n) : IsCombinatorialManifold L n := by
@@ -233,21 +256,24 @@ private theorem isCombinatorialManifold_of_isCombinatorialSphere_or_isCombinator
     exact (isCombinatorialManifold_iff_of_forall_lt (fun m hm _ _ L hL => ihn m hm L hL) he).mpr
       (isCombinatorialManifold_simplex hV)
 
-/-- **A combinatorial `n`-sphere is a combinatorial `n`-manifold**: for positive `n` the link of
-each of its vertices is a combinatorial `(n - 1)`-sphere or ball, and for `n = 0` it is void. -/
+/-- *A combinatorial {lean}`n`-sphere is a combinatorial {lean}`n`-manifold*: for positive {lean}`n`
+the link of each of its vertices is a combinatorial $`(n - 1)`-sphere or ball, and for $`n = 0` it
+is void. -/
 theorem IsCombinatorialSphere.isCombinatorialManifold (h : IsCombinatorialSphere K n) :
     IsCombinatorialManifold K n :=
   isCombinatorialManifold_of_isCombinatorialSphere_or_isCombinatorialBall n K (Or.inl h)
 
-/-- **A combinatorial `n`-ball is a combinatorial `n`-manifold**: for positive `n` the link of
-each of its vertices is a combinatorial `(n - 1)`-sphere or ball, and for `n = 0` it is void. -/
+/-- *A combinatorial {lean}`n`-ball is a combinatorial {lean}`n`-manifold*: for positive {lean}`n`
+the link of each of its vertices is a combinatorial $`(n - 1)`-sphere or ball, and for $`n = 0` it
+is void. -/
 theorem IsCombinatorialBall.isCombinatorialManifold (h : IsCombinatorialBall K n) :
     IsCombinatorialManifold K n :=
   isCombinatorialManifold_of_isCombinatorialSphere_or_isCombinatorialBall n K (Or.inr h)
 
-/-- **The link of a face of a combinatorial manifold.** In a combinatorial `n`-manifold, the link
-of a face `σ` with at most `n` vertices is a combinatorial `(n - σ.card)`-sphere or ball. Faces
-with `n + 1` vertices have void link (`IsCombinatorialManifold.link_eq_bot_iff`). -/
+/-- *The link of a face of a combinatorial manifold.* In a combinatorial {lean}`n`-manifold, the
+link of a face {lean}`σ` with at most {lean}`n` vertices is a combinatorial
+{lean}`(n - σ.card)`-sphere or ball. Faces with $`n + 1` vertices have void link
+({name}`IsCombinatorialManifold.link_eq_bot_iff`). -/
 theorem IsCombinatorialManifold.isCombinatorialSphere_or_isCombinatorialBall_link
     (h : IsCombinatorialManifold K n) (hσ : σ ∈ K) (hcard : σ.card ≤ n) :
     IsCombinatorialSphere (link K σ) (n - σ.card) ∨
@@ -257,8 +283,8 @@ theorem IsCombinatorialManifold.isCombinatorialSphere_or_isCombinatorialBall_lin
 
 /-! ### Stellar invariance -/
 
-/-- **Stellar moves preserve combinatorial manifolds**: starring a combinatorial `n`-manifold at
-a fresh vertex gives a combinatorial `n`-manifold. -/
+/-- *Stellar moves preserve combinatorial manifolds*: starring a combinatorial {lean}`n`-manifold at
+a fresh vertex gives a combinatorial {lean}`n`-manifold. -/
 theorem IsCombinatorialManifold.stellarSubdivision (h : IsCombinatorialManifold K n)
     (hv : ({v} : Finset ι) ∉ K) : IsCombinatorialManifold (stellarSubdivision K σ v) n := by
   by_cases hσK : σ ∈ K
@@ -279,18 +305,18 @@ theorem isCombinatorialManifold_stellarSubdivision_iff (hσ : σ.Nonempty)
     IsCombinatorialManifold (stellarSubdivision K σ v) n ↔ IsCombinatorialManifold K n :=
   ⟨.of_stellarSubdivision hσ hv, fun h => h.stellarSubdivision hv⟩
 
-/-- Intrinsically stellar equivalent complexes are combinatorial `n`-manifolds together. -/
+/-- Intrinsically stellar equivalent complexes are combinatorial {lean}`n`-manifolds together. -/
 theorem StellarEquivalentUpToRelabeling.isCombinatorialManifold_iff
     (h : StellarEquivalentUpToRelabeling K L) :
     IsCombinatorialManifold K n ↔ IsCombinatorialManifold L n :=
   isCombinatorialManifold_iff_of_forall_lt (fun m _ _ _ L hL =>
     isCombinatorialManifold_of_isCombinatorialSphere_or_isCombinatorialBall m L hL) h
 
-/-- The link of any finset `σ` in a combinatorial `n`-manifold is a combinatorial
-`(n - σ.card)`-manifold.
+/-- The link of any finset {lean}`σ` in a combinatorial {lean}`n`-manifold is a combinatorial
+{lean}`(n - σ.card)`-manifold.
 
-No membership or cardinality hypothesis on `σ` is required: `σ = ∅` gives `K` itself, while a
-top-dimensional face or a nonempty non-face has void link. -/
+No membership or cardinality hypothesis on {lean}`σ` is required: $`\sigma = \emptyset` gives
+{lean}`K` itself, while a top-dimensional face or a nonempty non-face has void link. -/
 theorem IsCombinatorialManifold.isCombinatorialManifold_link
     (hK : IsCombinatorialManifold K n) (σ : Finset ι) :
     IsCombinatorialManifold (link K σ) (n - σ.card) := by
@@ -308,9 +334,10 @@ theorem IsCombinatorialManifold.isCombinatorialManifold_link
 
 /-! ### Links in combinatorial spheres -/
 
-/-- If the vertex links of combinatorial spheres of dimension `d + 1 ≤ m` are combinatorial
-`d`-spheres and every vertex link of `K` is a combinatorial `m`-sphere, then the link of every face
-`σ` of `K` with at most `m + 1` vertices is a combinatorial `(m + 1 - σ.card)`-sphere. -/
+/-- If the vertex links of combinatorial spheres of dimension $`d + 1 \le m` are combinatorial
+$`d`-spheres and every vertex link of {lean}`K` is a combinatorial {lean}`m`-sphere, then the link
+of every face {lean}`σ` of {lean}`K` with at most $`m + 1` vertices is a combinatorial
+{lean}`(m + 1 - σ.card)`-sphere. -/
 private theorem isCombinatorialSphere_link_of_forall_singleton_of_lt {m : ℕ}
     (hS : ∀ d < m, ∀ (L : PreAbstractSimplicialComplex ι), IsCombinatorialSphere L (d + 1) →
       ∀ ⦃w : ι⦄, ({w} : Finset ι) ∈ L → IsCombinatorialSphere (link L {w}) d)
@@ -340,8 +367,8 @@ private theorem isCombinatorialSphere_link_of_forall_singleton_of_lt {m : ℕ}
     have hpos : 1 ≤ σ.card := Finset.card_pos.mpr ⟨v, hv⟩
     rwa [show m + 1 - (σ.card - 1) = m + 1 + 1 - σ.card by omega] at hrec
 
-/-- Starring a face of `K` at a fresh vertex keeps every vertex link a combinatorial `m`-sphere,
-given that vertex links of lower-dimensional combinatorial spheres are spheres. -/
+/-- Starring a face of {lean}`K` at a fresh vertex keeps every vertex link a combinatorial
+{lean}`m`-sphere, given that vertex links of lower-dimensional combinatorial spheres are spheres. -/
 private theorem forall_isCombinatorialSphere_link_stellarSubdivision {m : ℕ}
     (hS : ∀ d < m, ∀ (L : PreAbstractSimplicialComplex ι), IsCombinatorialSphere L (d + 1) →
       ∀ ⦃w : ι⦄, ({w} : Finset ι) ∈ L → IsCombinatorialSphere (link L {w}) d)
@@ -369,7 +396,7 @@ private theorem forall_isCombinatorialSphere_link_stellarSubdivision {m : ℕ}
     exact (stellarEquivalent_link_stellarSubdivision_of_notMem (notMem_link_of_notMem hv) hvw
       (Finset.sdiff_nonempty.mpr havoid)).isCombinatorialSphere_iff.mp (hall hwK)
 
-/-- **Vertex links of combinatorial spheres are spheres**, over every vertex type in a fixed
+/-- *Vertex links of combinatorial spheres are spheres*, over every vertex type in a fixed
 universe: the property is invariant under stellar moves and injective relabelings, and holds for
 the boundary of a simplex. -/
 private theorem isCombinatorialSphere_link_singleton_aux (m : ℕ) {α : Type u} [DecidableEq α]
@@ -407,15 +434,15 @@ private theorem isCombinatorialSphere_link_singleton_aux (m : ℕ) {α : Type u}
   simpa using isCombinatorialSphere_link_simplexBoundary hV
     (Finset.singleton_subset_iff.mpr (singleton_mem_simplexBoundary.mp hw).1) (by simp)
 
-/-- **Vertex links of combinatorial spheres.** Every vertex link of a combinatorial
-`(n + 1)`-sphere is a combinatorial `n`-sphere. -/
+/-- *Vertex links of combinatorial spheres.* Every vertex link of a combinatorial
+$`(n + 1)`-sphere is a combinatorial {lean}`n`-sphere. -/
 theorem IsCombinatorialSphere.isCombinatorialSphere_link_singleton
     (h : IsCombinatorialSphere K (n + 1)) (hv : ({v} : Finset ι) ∈ K) :
     IsCombinatorialSphere (link K {v}) n :=
   isCombinatorialSphere_link_singleton_aux n K h hv
 
-/-- **Face links of combinatorial spheres.** In a combinatorial `n`-sphere, the link of every face
-`σ` with `σ.card ≤ n` is a combinatorial `(n - σ.card)`-sphere. -/
+/-- *Face links of combinatorial spheres.* In a combinatorial {lean}`n`-sphere, the link of every
+face {lean}`σ` with {lean}`σ.card ≤ n` is a combinatorial {lean}`(n - σ.card)`-sphere. -/
 theorem IsCombinatorialSphere.isCombinatorialSphere_link
     (hK : IsCombinatorialSphere K n) (hσ : σ ∈ K) (hcard : σ.card ≤ n) :
     IsCombinatorialSphere (link K σ) (n - σ.card) := by

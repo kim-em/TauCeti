@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicTopology.SimplicialSet.WeaklyContractible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composition of functors over a base
@@ -14,7 +17,7 @@ Relative internal homs have the composition and units induced by Mathlib's carte
 closed enrichment. For two families with the same parameter, composition evaluates both
 families at that parameter. Evaluation on a fibre gives a family of maps between fibres.
 Evaluating it further at a vertex of the source fibre restricts the uncurried family to
-that vertex (`SSet.ihomOver.comp_evalFiber_evalAt_ι`).
+that vertex ({forward}`SSet.ihomOver.comp_evalFiber_evalAt_ι`).
 These constructions include all higher simplices, rather than only individual functors.
 -/
 
@@ -177,8 +180,9 @@ lemma uncurry_comp_evalFiber_ι (f : P ⟶ ihomOver q p) (b : B _⦋0⦌) :
   rw [uncurry_natural_left, Category.assoc, uncurry_evalFiber_ι, whisker_exchange_assoc]
   simp [homEquiv_apply_coe, uncurry_natural_left]
 
-/-- Evaluating a family `φ : P ⟶ Fun_B(X, Y)` of functors over `B` at a vertex `x` of `X` over
-`b` restricts the uncurried family `X ⊗ P ⟶ Y` to `{x} × P`. -/
+/-- Evaluating a family $`\varphi : P \longrightarrow \operatorname{Fun}_B(X, Y)` of functors over
+{lean}`B` at a vertex {lean}`x` of {lean}`X` over {lean}`b` restricts the uncurried family
+$`X \otimes P \longrightarrow Y` to $`\{x\} \times P`. -/
 @[reassoc]
 lemma comp_evalFiber_evalAt_ι (φ : P ⟶ ihomOver q p) {b : B _⦋0⦌}
     (x : (fiber p b : SSet) _⦋0⦌) :

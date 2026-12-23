@@ -8,6 +8,9 @@ module
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Finite
 import Mathlib.Data.Finset.Powerset
 import Mathlib.Topology.DiscreteSubset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compact subsets of weak polyhedra
@@ -17,15 +20,16 @@ and consequently uses only finitely many vertices. This permits maps from compac
 including spheres and cubes, to be studied inside finite polyhedra even when the ambient
 complex is neither finite nor locally finite.
 
-The compact-support finiteness results provide a finite vertex set containing the support
-of every point in a compact subset. They apply to arbitrary vertex types and require no
-local finiteness assumption on the complex. In particular, the whole realization is compact
-exactly when its vertex type is finite (`compactSpace_realization_iff_finite`): abstract
-simplicial complexes contain every singleton face, so no unused vertices are counted.
+The compact-support finiteness results provide a finite vertex set containing the support of every
+point in a compact subset. They apply to arbitrary vertex types and require no local finiteness
+assumption on the complex. In particular, the whole realization is compact exactly when its vertex
+type is finite
+({forward (full := AbstractSimplicialComplex.compactSpace_realization_iff_finite)}`compactSpace_realization_iff_finite`):
+abstract simplicial complexes contain every singleton face, so no unused vertices are counted.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Appendix A, Proposition A.1 (compact subsets of weak
+* A. Hatcher, _Algebraic Topology_, Appendix A, Proposition A.1 (compact subsets of weak
   complexes are contained in finite subcomplexes).
 -/
 

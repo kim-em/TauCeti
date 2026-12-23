@@ -8,48 +8,58 @@ module
 public import TauCeti.AlgebraicTopology.Quasicategory.MappingSpace.RightComparison
 import TauCeti.AlgebraicTopology.SimplicialSet.WeakHomotopyEquivalence.Realization
 import TauCeti.AlgebraicTopology.SimplicialSet.AnodyneExtensions.Cylinder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 
 /-!
 # The comparison of left mapping spaces with two-sided mapping spaces
 
-For vertices `x` and `y` of a quasicategory `X`, the comparison monomorphism
-`Hom^L_X(x, y) ⟶ Hom_X(x, y)` of `TauCeti.AlgebraicTopology.Quasicategory.MappingSpace.Basic`
-(`SSet.leftMappingSpace.toMappingSpace`) is a weak homotopy equivalence. Consequently a map of
+For vertices $`x` and $`y` of a quasicategory $`X`, the comparison monomorphism
+$`\operatorname{Hom}^L_X(x, y) \longrightarrow \operatorname{Hom}_X(x, y)` of
+{module}`TauCeti.AlgebraicTopology.Quasicategory.MappingSpace.Basic`
+({name}`SSet.leftMappingSpace.toMappingSpace`) is a weak homotopy equivalence. Consequently a map of
 quasicategories is fully faithful exactly when it induces weak equivalences of the left mapping
-spaces. Together with `TauCeti.AlgebraicTopology.Quasicategory.MappingSpace.RightComparison`,
-full faithfulness can be tested on any of the three mapping spaces.
+spaces. Together with
+{module}`TauCeti.AlgebraicTopology.Quasicategory.MappingSpace.RightComparison`, full faithfulness
+can be tested on any of the three mapping spaces.
 
 ## Proof
 
 The argument is dual to that of
-`TauCeti.AlgebraicTopology.Quasicategory.MappingSpace.RightComparison`. The coslice `X_{x/}` is
-modelled by the simplicial set `C` of simplices of `X` with initial vertex `x`, on which
-simplicial operators act on all vertices but the initial one. Its projection
-`p : C ⟶ X` to the face opposite to the initial vertex is a left fibration, since `C` is
-isomorphic over `X` to the coslice, and the fibre of `p` over `y` is `Hom^L_X(x, y)`. The
-contraction `h : C ⊗ Δ[1] ⟶ C` sends `(σ, e)` to the restriction of `σ` along the self-map of
-`Δ[n + 1]` which fixes the vertices `i + 1` with `e i = 1` and sends the other vertices to the
-initial one; through `h`, the comparison map sends `s` to the path `σ ↦ p (h (s, σ))` from the
-identity of `x` to `s`.
+{module}`TauCeti.AlgebraicTopology.Quasicategory.MappingSpace.RightComparison`. The coslice
+$`X_{x/}` is modelled by the simplicial set $`C` of simplices of $`X` with initial vertex $`x`, on
+which simplicial operators act on all vertices but the initial one. Its projection
+$`p : C \longrightarrow X` to the face opposite to the initial vertex is a left fibration, since
+$`C` is isomorphic over $`X` to the coslice, and the fibre of $`p` over $`y` is
+$`\operatorname{Hom}^L_X(x, y)`. The contraction $`h : C \otimes \Delta[1] \longrightarrow C` sends
+$`(\sigma, e)` to the restriction of $`\sigma` along the self-map of $`\Delta[n + 1]` which fixes
+the vertices $`i + 1` with $`e(i) = 1` and sends the other vertices to the initial one; through
+$`h`, the comparison map sends $`s` to the path $`\sigma \mapsto p (h (s, \sigma))` from the
+identity of $`x` to $`s`.
 
-The pushout-product of the comparison map with the inclusion `{0} ⟶ Δ[1]` is left anodyne, so the
-uncurried inclusion `Hom_X(x, y) ⊗ Δ[1] ⟶ X` lifts along `p` to a map `L` which is constant at the
-identity of `x` on `Hom_X(x, y) ⊗ {0}` and is the contraction on `Hom^L_X(x, y) ⊗ Δ[1]`. Its end
-`r = L (-, 1)` is a retraction of the comparison map, and `(σ, γ, τ) ↦ p (h (L (γ, σ), max σ τ))`
-is a homotopy from the comparison map after `r` to the identity of `Hom_X(x, y)`.
+The pushout-product of the comparison map with the inclusion $`\{0\} \longrightarrow \Delta[1]` is
+left anodyne, so the uncurried inclusion
+$`\operatorname{Hom}_X(x, y) \otimes \Delta[1] \longrightarrow X` lifts along $`p` to a map $`L`
+which is constant at the identity of $`x` on $`\operatorname{Hom}_X(x, y) \otimes \{0\}` and is the
+contraction on $`\operatorname{Hom}^L_X(x, y) \otimes \Delta[1]`. Its end $`r = L(-, 1)` is a
+retraction of the comparison map, and
+$`(\sigma, \gamma, \tau) \mapsto p (h (L (\gamma, \sigma), \max \sigma \tau))` is a homotopy from
+the comparison map after $`r` to the identity of $`\operatorname{Hom}_X(x, y)`.
 
 ## Main results
 
-* `SSet.leftMappingSpace.isWeakHomotopyEquivalence_toMappingSpace`: for a quasicategory, the
-  comparison `Hom^L_X(x, y) ⟶ Hom_X(x, y)` is a weak homotopy equivalence.
-* `SSet.isFullyFaithful_iff_weakEquivalence_leftMappingSpace_map`: a map of quasicategories is
-  fully faithful exactly when it induces weak equivalences of the left mapping spaces.
+* {forward}`SSet.leftMappingSpace.isWeakHomotopyEquivalence_toMappingSpace`: for a quasicategory,
+  the comparison $`\operatorname{Hom}^L_X(x, y) \longrightarrow \operatorname{Hom}_X(x, y)` is a
+  weak homotopy equivalence.
+* {forward}`SSet.isFullyFaithful_iff_weakEquivalence_leftMappingSpace_map`: a map of quasicategories
+  is fully faithful exactly when it induces weak equivalences of the left mapping spaces.
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, §4.2.1 (the comparison of the mapping spaces).
-* J. Lurie, *Kerodon*, Section 4.6 (morphism spaces of `∞`-categories).
+* J. Lurie, _Higher Topos Theory_, §4.2.1 (the comparison of the mapping spaces).
+* J. Lurie, _Kerodon_, Section 4.6 (morphism spaces of $`\infty`-categories).
 -/
 
 public section
@@ -68,9 +78,10 @@ namespace leftMappingSpace
 variable {x y : X _⦋0⦌}
 
 open prodStdSimplex in
-/-- **The comparison map through the contraction**: the comparison
-`Hom^L_X(x, y) ⟶ Hom_X(x, y)` sends a simplex `s` to the path from the identity of `x` to `s`
-traced by the contraction, projected to `X`. -/
+/-- *The comparison map through the contraction*: the comparison
+$`\operatorname{Hom}^L_X(x, y) \longrightarrow \operatorname{Hom}_X(x, y)` sends a simplex $`s` to
+the path from the identity of {lean}`x` to $`s` traced by the contraction, projected to {lean}`X`.
+-/
 lemma toMappingSpace_comp_ι :
     toMappingSpace x y ≫ (X.mappingSpace x y).ι = curry ((β_ Δ[1] _).hom ≫
       toCosliceModel x y ▷ Δ[1] ≫ cosliceModelContraction x ≫ cosliceModelπ X x) := by
@@ -156,8 +167,8 @@ private lemma whiskerRight_pathLift :
       toCosliceModel x y ▷ Δ[1] ≫ cosliceModelContraction x :=
   (exists_pathLift x y).choose_spec.2.1
 
-/-- The homotopy inverse `Hom_X(x, y) ⟶ Hom^L_X(x, y)` of the comparison map: the end of the
-lifted path. -/
+/-- The homotopy inverse $`\operatorname{Hom}_X(x, y) \longrightarrow \operatorname{Hom}^L_X(x, y)`
+of the comparison map: the end of the lifted path. -/
 private noncomputable def inverse :
     (X.mappingSpace x y : SSet.{u}) ⟶ (X.leftMappingSpace x y : SSet.{u}) :=
   fiber.lift (ι₁ ≫ pathLift x y) (cosliceModelπ X x) y
@@ -173,8 +184,9 @@ private lemma toMappingSpace_inverse : toMappingSpace x y ≫ inverse x y = 𝟙
     whiskerRight_pathLift, ι₁_comp_assoc, ι₁_cosliceModelContraction, Category.comp_id,
     Category.id_comp]
 
-/-- The uncurried homotopy from `inverse ≫ toMappingSpace` to the identity of `Hom_X(x, y)`:
-`(σ, γ, τ)` goes to the contraction at time `max σ τ` of the lifted path at time `σ`. -/
+/-- The uncurried homotopy from {lean}`inverse x y ≫ toMappingSpace x y` to the identity of
+$`\operatorname{Hom}_X(x, y)`: $`(\sigma, \gamma, \tau)` goes to the contraction at time
+$`\max \sigma \tau` of the lifted path at time {name}`σ`. -/
 private noncomputable def homotopyAux : Δ[1] ⊗ ((X.mappingSpace x y : SSet.{u}) ⊗ Δ[1]) ⟶ X :=
   lift (cylinderPathCoordinate Δ[1] _ ≫ pathLift x y)
     (cylinderTimeCoordinates _ ≫ (stdSimplex.contractionLast 1).h) ≫
@@ -207,7 +219,9 @@ private lemma range_curry_homotopyAux_le :
     rw [homotopyAux, reassoc_of% e, ι₁_cosliceModelContraction_assoc]
     simp only [pathLift_cosliceModelπ, mappingSpace.ι₁_braiding_uncurry_ι, comp_const]
 
-/-- **The homotopy from `inverse ≫ toMappingSpace` to the identity of `Hom_X(x, y)`.** -/
+/-- *The homotopy from {lean}`inverse x y ≫ toMappingSpace x y` to the identity of
+$`\operatorname{Hom}_X(x, y)`.*
+-/
 private noncomputable def homotopy :
     Homotopy (inverse x y ≫ toMappingSpace x y) (𝟙 (X.mappingSpace x y : SSet.{u})) :=
   Homotopy.mk' (Subcomplex.lift _ (range_curry_homotopyAux_le x y))
@@ -250,8 +264,9 @@ private noncomputable def homotopy :
       rw [homotopyAux, reassoc_of% e, ι₁_cosliceModelContraction_assoc, pathLift_cosliceModelπ,
         SymmetricCategory.symmetry_assoc])
 
-/-- **The comparison of left mapping spaces is a weak homotopy equivalence** (HTT, §4.2.1):
-for a quasicategory `X`, the comparison map `Hom^L_X(x, y) ⟶ Hom_X(x, y)` is a weak homotopy
+/-- *The comparison of left mapping spaces is a weak homotopy equivalence* (HTT, §4.2.1): for a
+quasicategory {lean}`X`, the comparison map
+$`\operatorname{Hom}^L_X(x, y) \longrightarrow \operatorname{Hom}_X(x, y)` is a weak homotopy
 equivalence. -/
 instance isWeakHomotopyEquivalence_toMappingSpace :
     IsWeakHomotopyEquivalence (toMappingSpace x y) :=
@@ -280,9 +295,10 @@ open scoped modelCategoryQuillen
 
 variable {Y : SSet.{u}} [X.Quasicategory] [Y.Quasicategory]
 
-/-- **Full faithfulness on left mapping spaces**: a map of quasicategories is fully faithful
-exactly when it induces weak equivalences `Hom^L_X(x, y) ⟶ Hom^L_Y(f x, f y)` of the left
-mapping spaces. -/
+/-- *Full faithfulness on left mapping spaces*: a map of quasicategories is fully faithful exactly
+when it induces weak equivalences
+$`\operatorname{Hom}^L_X(x, y) \longrightarrow \operatorname{Hom}^L_Y(f x, f y)` of the left mapping
+spaces. -/
 theorem isFullyFaithful_iff_weakEquivalence_leftMappingSpace_map (f : X ⟶ Y) :
     IsFullyFaithful f ↔ ∀ x y : X _⦋0⦌, WeakEquivalence (leftMappingSpace.map x y f) := by
   rw [isFullyFaithful_iff_weakEquivalence_mappingSpace_map]

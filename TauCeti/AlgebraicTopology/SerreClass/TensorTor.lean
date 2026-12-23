@@ -11,21 +11,24 @@ public import Mathlib.CategoryTheory.Monoidal.Tor
 public import TauCeti.AlgebraicTopology.SerreClass.Torsion
 public import TauCeti.CategoryTheory.Abelian.LeftDerived
 public import TauCeti.LinearAlgebra.TensorProduct.Torsion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor and Tor closure of torsion classes
 
-The torsion abelian groups, the `S`-torsion abelian groups for any submonoid `S` of `ℤ`, and
-the groups annihilated by some power of a fixed natural number are closed under tensor products
-and Tor with arbitrary abelian groups (`Module.IsTorsion'.tor_left`). More generally, these
-properties hold for the underlying abelian groups of modules over any commutative ring. For
-bounded power torsion, the tensor product retains the same annihilating power.
-For tensor closure, the scalars may be a commutative semiring and the other factor need only
-be a commutative additive monoid.
+The torsion abelian groups, the $`S`-torsion abelian groups for any submonoid $`S` of $`\mathbb{Z}`,
+and the groups annihilated by some power of a fixed natural number are closed under tensor products
+and Tor with arbitrary abelian groups ({forward}`Module.IsTorsion'.tor_left`). More generally, these
+properties hold for the underlying abelian groups of modules over any commutative ring. For bounded
+power torsion, the tensor product retains the same annihilating power. For tensor closure, the
+scalars may be a commutative semiring and the other factor need only be a commutative additive
+monoid.
 
-Tor is Mathlib's left derived tensor functor in `ModuleCat R`. In particular, for `R = ℤ` it
-is integral Tor, not the derived functor of the cartesian monoidal structure on
-`AddCommGrpCat`. Closure under subobjects and quotients passes the tensor closure property
+Tor is Mathlib's left derived tensor functor in {name}`ModuleCat` over $`R`. In particular, for
+$`R = \mathbb{Z}` it is integral Tor, not the derived functor of the cartesian monoidal structure on
+{name}`AddCommGrpCat`. Closure under subobjects and quotients passes the tensor closure property
 through a projective resolution in every degree.
 
 These are the tensor and Tor axioms for the classes used in Hurewicz theorems modulo a Serre
@@ -34,8 +37,8 @@ concerning the homology of Eilenberg--Mac Lane spaces.
 
 ## References
 
-* J.-P. Serre, *Groupes d'homotopie et classes de groupes abéliens*, Ann. of Math. 58 (1953).
-* C. A. Weibel, *An Introduction to Homological Algebra*, Section 3.1.
+* J.-P. Serre, _Groupes d'homotopie et classes de groupes abéliens_, Ann. of Math. 58 (1953).
+* C. A. Weibel, _An Introduction to Homological Algebra_, Section 3.1.
 -/
 
 public noncomputable section
@@ -49,8 +52,8 @@ namespace Module.IsTorsion'
 
 open CategoryTheory
 
-/-- Every Tor group of a module whose underlying abelian group is `S`-torsion on the left and an
-arbitrary module on the right is `S`-torsion as an abelian group. -/
+/-- Every Tor group of a module whose underlying abelian group is {lean}`S`-torsion on the left and
+an arbitrary module on the right is {lean}`S`-torsion as an abelian group. -/
 theorem tor_left {R : Type u} [CommRing R] {M N : ModuleCat.{u} R}
     {S : Submonoid ℤ} (h : Module.IsTorsion' M S) (n : ℕ) :
     Module.IsTorsion' (((Tor (ModuleCat.{u} R) n).obj M).obj N) S := by
@@ -66,8 +69,8 @@ end Module.IsTorsion'
 
 namespace TauCeti
 
-/-- Tensoring a group annihilated by some power of `d` on the left with a commutative additive
-monoid gives another group annihilated by some power of `d`. -/
+/-- Tensoring a group annihilated by some power of {lean}`d` on the left with a commutative additive
+monoid gives another group annihilated by some power of {lean}`d`. -/
 theorem isKilledBySomePower_tensorProduct_left {R M N : Type*} [CommSemiring R]
     [AddCommGroup M] [AddCommMonoid N] [Module R M] [Module R N] (d : ℕ)
     (h : AddCommGrpCat.isKilledBySomePower d (AddCommGrpCat.of M)) :
@@ -87,8 +90,8 @@ theorem isAddTorsion_Tor_left (h : IsAddTorsion M) (n : ℕ) :
   isAddTorsion_iff_isTorsion_int.2
     (Module.IsTorsion'.tor_left (isAddTorsion_iff_isTorsion_int.1 h) n)
 
-/-- Every Tor group of a module annihilated by some power of `d` on the left and an arbitrary
-module on the right is annihilated by some power of `d` as an abelian group. -/
+/-- Every Tor group of a module annihilated by some power of {lean}`d` on the left and an arbitrary
+module on the right is annihilated by some power of {lean}`d` as an abelian group. -/
 theorem isKilledBySomePower_Tor_left (d : ℕ)
     (h : AddCommGrpCat.isKilledBySomePower d (AddCommGrpCat.of M)) (n : ℕ) :
     AddCommGrpCat.isKilledBySomePower d

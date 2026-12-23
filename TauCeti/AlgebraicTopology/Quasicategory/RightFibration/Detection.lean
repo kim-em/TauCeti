@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicTopology.Quasicategory.RightFibration.HomotopyPre
 public import TauCeti.AlgebraicTopology.Quasicategory.RightFibration.Fiberwise
 import Mathlib.CategoryTheory.MorphismProperty.Basic
 
+set_option doc.verso true
+
 /-!
 # Detecting fibrewise weak equivalences after change of base
 
@@ -21,7 +23,7 @@ is a trivial fibration.
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, Lemma 2.1.3.4 and §2.2.3.
+* J. Lurie, _Higher Topos Theory_, Lemma 2.1.3.4 and §2.2.3.
 -/
 
 public section

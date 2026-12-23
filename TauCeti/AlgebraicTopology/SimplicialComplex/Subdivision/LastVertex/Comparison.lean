@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicTopology.SimplicialSet.Subdivision
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Subdivision.Basic
 
+set_option doc.verso true
+
 /-!
 # Comparing simplicial-set and ordered-complex last-vertex maps
 

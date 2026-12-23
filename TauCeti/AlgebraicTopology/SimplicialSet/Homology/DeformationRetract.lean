@@ -9,46 +9,52 @@ public import Mathlib.Algebra.BigOperators.Intervals
 public import Mathlib.CategoryTheory.Endomorphism
 public import TauCeti.Algebra.Homology.Homotopy
 public import TauCeti.AlgebraicTopology.SimplicialSet.Homology.Coproduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chains of a simplicial subset as a deformation retract, by iterated subdivision
 
-Let `i : L ⟶ K` be a monomorphism of simplicial sets, `s` a chain endomorphism of the chains of
-`K`, and `h` a chain homotopy from the identity to `s`.  Suppose that `s` and the components of `h`
-preserve the chains of `L`, and that every simplex of `K` becomes a chain of `L` after finitely
-many applications of `s`.  Then the inclusion of the chains of `L` into the chains of `K` is a
-deformation retract in the chain-level sense: it has a strict retraction which is a homotopy
-inverse (`TauCeti.chainComplexMapHomotopyEquivOfSubdivision`).
+Let $`i : L \longrightarrow K` be a monomorphism of simplicial sets, $`s` a chain endomorphism of
+the chains of $`K`, and $`h` a chain homotopy from the identity to $`s`. Suppose that $`s` and the
+components of $`h` preserve the chains of $`L`, and that every simplex of $`K` becomes a chain of
+$`L` after finitely many applications of $`s`. Then the inclusion of the chains of $`L` into the
+chains of $`K` is a deformation retract in the chain-level sense: it has a strict retraction which
+is a homotopy inverse ({forward}`TauCeti.chainComplexMapHomotopyEquivOfSubdivision`).
 
-The construction is Hatcher's proof of the small-chain theorem, with `s` an abstract subdivision
-operator.  The `m`-fold power `sᵐ` is chain homotopic to the identity through
-`∑_{k < m} sᵏ ≫ h`.  Taking for each simplex `σ` of `K` a number `TauCeti.subdivisionDepth` of
-iterations that works simultaneously for `σ` and all of its iterated faces produces a
-chain-homotopy operator `D` whose associated map `ρ = 1 - ∂D - D∂` is a chain map landing in the
-chains of `L`.  Since `D` vanishes on simplices of `L`, `ρ` restricts to the identity there.
+The construction is Hatcher's proof of the small-chain theorem, with $`s` an abstract subdivision
+operator. The $`m`-fold power $`s^m` is chain homotopic to the identity through
+$`\sum_{k < m} s^k \gg h`. Taking for each simplex $`\sigma` of $`K` a number
+{forward}`TauCeti.subdivisionDepth` of iterations that works simultaneously for $`\sigma` and all of
+its iterated faces produces a chain-homotopy operator $`D` whose associated map
+$`\rho = 1 - \partial D - D\partial` is a chain map landing in the chains of $`L`. Since $`D`
+vanishes on simplices of $`L`, $`\rho` restricts to the identity there.
 
-The main instance is barycentric subdivision of singular chains, with `L` the simplices subordinate
-to an open cover (`TauCeti.smallSingularChainHomotopyEquiv`), and its restriction to affinely
-stable subcomplexes of the singular simplicial set (`TauCeti.subcomplexSmallChainHomotopyEquiv`).
+The main instance is barycentric subdivision of singular chains, with $`L` the simplices subordinate
+to an open cover
+({name (scope := "TauCeti.AlgebraicTopology.Singular.Subdivision.Small.Equiv")}`TauCeti.smallSingularChainHomotopyEquiv`),
+and its restriction to affinely stable subcomplexes of the singular simplicial set
+({name (scope := "TauCeti.AlgebraicTopology.Singular.Subdivision.Small.Subcomplex")}`TauCeti.subcomplexSmallChainHomotopyEquiv`).
 
 ## Main definitions and results
 
-* `TauCeti.chainRange R i n`: the subgroup of the `n`-chains of `K` factoring through the chains
-  of `L`.
-* `TauCeti.subdivisionDepth`: a number of iterations of `s` making a simplex and all of its
-  iterated faces chains of `L`, monotone under passing to a face.
-* `TauCeti.subdivisionApprox`: the chain endomorphism `ρ`, with
-  `TauCeti.subdivisionApproxHomotopy` the chain homotopy to the identity and
-  `TauCeti.ιChainComplex_comp_subdivisionApprox_mem_chainRange` the statement that it lands in
-  the chains of `L`.
-* `TauCeti.subdivisionRetraction`: the resulting retraction of the chains of `K` onto those of
-  `L`.
-* `TauCeti.chainComplexMapHomotopyEquivOfSubdivision`: the inclusion of the chains of `L` is a
-  chain homotopy equivalence.
+* {forward}`TauCeti.chainRange` of $`R`, $`i` and $`n`: the subgroup of the $`n`-chains of $`K`
+  factoring through the chains of $`L`.
+* {forward}`TauCeti.subdivisionDepth`: a number of iterations of $`s` making a simplex and all of
+  its iterated faces chains of $`L`, monotone under passing to a face.
+* {forward}`TauCeti.subdivisionApprox`: the chain endomorphism $`\rho`, with
+  {forward}`TauCeti.subdivisionApproxHomotopy` the chain homotopy to the identity and
+  {forward}`TauCeti.ιChainComplex_comp_subdivisionApprox_mem_chainRange` the statement that it lands
+  in the chains of $`L`.
+* {forward}`TauCeti.subdivisionRetraction`: the resulting retraction of the chains of $`K` onto
+  those of $`L`.
+* {forward}`TauCeti.chainComplexMapHomotopyEquivOfSubdivision`: the inclusion of the chains of $`L`
+  is a chain homotopy equivalence.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 2.1, Proposition 2.21.
+* A. Hatcher, _Algebraic Topology_, Section 2.1, Proposition 2.21.
 -/
 
 public section
@@ -64,8 +70,9 @@ namespace TauCeti
 variable {C : Type u} [Category.{v} C] [Preadditive C] [HasCoproducts.{w} C] (R : C)
   {K L : SSet.{w}} (i : L ⟶ K)
 
-/-- The subgroup of the `n`-chains of `K` with coefficients in `R` consisting of the chains that
-factor through the chains of `L` along the monomorphism `i : L ⟶ K`. -/
+/-- The subgroup of the {lean}`n`-chains of {lean}`K` with coefficients in {lean}`R` consisting of
+the chains that factor through the chains of {lean}`L` along the monomorphism
+$`i : L \longrightarrow K`. -/
 def chainRange (n : ℕ) : AddSubgroup (R ⟶ (K.chainComplex R).X n) :=
   (Preadditive.rightComp R ((SSet.chainComplexMap i R).f n)).range
 
@@ -76,15 +83,15 @@ lemma mem_chainRange_iff {n : ℕ} (f : R ⟶ (K.chainComplex R).X n) :
       ∃ g : R ⟶ (L.chainComplex R).X n, g ≫ (SSet.chainComplexMap i R).f n = f :=
   AddMonoidHom.mem_range
 
-/-- The summand of a simplex in the image of `i` is a chain of `L`. -/
+/-- The summand of a simplex in the image of {lean}`i` is a chain of {lean}`L`. -/
 lemma ιChainComplex_app_mem_chainRange {n : ℕ} (τ : L _⦋n⦌) :
     K.ιChainComplex (i.app _ τ) ∈ chainRange R i n :=
   (mem_chainRange_iff _).2 ⟨L.ιChainComplex τ, by simp⟩
 
 variable {s : K.chainComplex R ⟶ K.chainComplex R}
 
-/-- Once a chain has become a chain of `L` after `m` iterations of an operator preserving the
-chains of `L`, it stays one after any larger number of iterations. -/
+/-- Once a chain has become a chain of {lean}`L` after {lean}`m` iterations of an operator
+preserving the chains of {lean}`L`, it stays one after any larger number of iterations. -/
 lemma comp_pow_f_mem_chainRange_of_le
     (hs : ∀ n, ∀ f ∈ chainRange R i n, f ≫ s.f n ∈ chainRange R i n) {n m m' : ℕ} (hm : m ≤ m')
     {f : R ⟶ (K.chainComplex R).X n}
@@ -98,19 +105,20 @@ lemma comp_pow_f_mem_chainRange_of_le
 
 variable (R i s)
 
-/-- The least number of iterations of `s` after which a simplex of `K` becomes a chain of `L`. -/
+/-- The least number of iterations of {lean}`s` after which a simplex of {lean}`K` becomes a chain
+of {lean}`L`. -/
 def subdivisionOrder {n : ℕ} (σ : K _⦋n⦌) : ℕ :=
   sInf {m | K.ιChainComplex σ ≫ (End.of s ^ m).asHom.f n ∈ chainRange R i n}
 
 /-- The subdivision order is at most any number of iterations that makes the simplex a chain
-of `L`. -/
+of {lean}`L`. -/
 lemma subdivisionOrder_le {n m : ℕ} {σ : K _⦋n⦌}
     (hσ : K.ιChainComplex σ ≫ (End.of s ^ m).asHom.f n ∈ chainRange R i n) :
     subdivisionOrder R i s σ ≤ m :=
   Nat.sInf_le hσ
 
-/-- After `subdivisionOrder` iterations, or any larger number, a simplex of `K` is a chain of `L`,
-provided some number of iterations makes it one. -/
+/-- After {name}`subdivisionOrder` iterations, or any larger number, a simplex of {lean}`K` is a
+chain of {lean}`L`, provided some number of iterations makes it one. -/
 theorem ιChainComplex_comp_pow_f_mem_chainRange
     (hs : ∀ n, ∀ f ∈ chainRange R i n, f ≫ s.f n ∈ chainRange R i n)
     (hfin : ∀ n (σ : K _⦋n⦌), ∃ m, K.ιChainComplex σ ≫ (End.of s ^ m).asHom.f n ∈
@@ -121,16 +129,16 @@ theorem ιChainComplex_comp_pow_f_mem_chainRange
     (Nat.sInf_mem (s := {m | K.ιChainComplex σ ≫ (End.of s ^ m).asHom.f n ∈ chainRange R i n})
       (hfin n σ))
 
-/-- A simplex in the image of `i` needs no iteration. -/
+/-- A simplex in the image of {lean}`i` needs no iteration. -/
 @[simp]
 lemma subdivisionOrder_app_eq_zero {n : ℕ} (τ : L _⦋n⦌) :
     subdivisionOrder R i s (i.app _ τ) = 0 :=
   Nat.le_zero.1 (Nat.sInf_le (by simpa using ιChainComplex_app_mem_chainRange (R := R) (i := i) τ))
 
-/-- The subdivision depth of a simplex of `K`: a number of iterations of `s` after which the
-simplex and all of its iterated faces are chains of `L`.  Unlike the order, it is monotone under
-passing to a face, which is what makes the operator `TauCeti.subdivisionApproxHom` below land in
-the chains of `L`. -/
+/-- The subdivision depth of a simplex of {lean}`K`: a number of iterations of {lean}`s` after which
+the simplex and all of its iterated faces are chains of {lean}`L`. Unlike the order, it is monotone
+under passing to a face, which is what makes the operator {forward}`TauCeti.subdivisionApproxHom`
+below land in the chains of {lean}`L`. -/
 def subdivisionDepth (n : ℕ) (σ : K _⦋n⦌) : ℕ :=
   match n, σ with
   | 0, σ => subdivisionOrder R i s σ
@@ -164,9 +172,9 @@ lemma subdivisionDepth_app_eq_zero : ∀ (n : ℕ) (τ : L _⦋n⦌),
 
 variable {s} (h : Homotopy (𝟙 _) s)
 
-/-- The chain-homotopy operator of the approximation.  On the summand of a simplex `σ` it is the
-iterated operator of the chain homotopy from the identity to the `subdivisionDepth`-fold power of
-`s`. -/
+/-- The chain-homotopy operator of the approximation. On the summand of a simplex $`\sigma` it is
+the iterated operator of the chain homotopy from the identity to the {name}`subdivisionDepth`-fold
+power of {lean}`s`. -/
 def subdivisionApproxHom (a b : ℕ) : (K.chainComplex R).X a ⟶ (K.chainComplex R).X b :=
   Cofan.IsColimit.desc (K.isColimitChainComplexXCofan R a) fun σ ↦
     K.ιChainComplex σ ≫ (h.idPow (subdivisionDepth R i s a σ)).hom a b
@@ -182,10 +190,11 @@ lemma subdivisionApproxHom_eq_zero (a b : ℕ) (hab : ¬ (ComplexShape.down ℕ)
   ext σ
   rw [ιChainComplex_subdivisionApproxHom, (h.idPow (subdivisionDepth R i s a σ)).zero a b hab]
 
-/-- The approximation of the chains of `K` by chains of `L`: a chain endomorphism homotopic to the
-identity, which under the hypotheses of
-`TauCeti.ιChainComplex_comp_subdivisionApprox_mem_chainRange` takes values in the chains of `L`.
-It is Hatcher's operator `ρ = 1 - ∂D - D∂`, where `D` is `TauCeti.subdivisionApproxHom`. -/
+/-- The approximation of the chains of {lean}`K` by chains of {lean}`L`: a chain endomorphism
+homotopic to the identity, which under the hypotheses of
+{forward}`TauCeti.ιChainComplex_comp_subdivisionApprox_mem_chainRange` takes values in the chains of
+{lean}`L`. It is Hatcher's operator $`\rho = 1 - \partial D - D\partial`, where $`D` is
+{name}`TauCeti.subdivisionApproxHom`. -/
 def subdivisionApprox : K.chainComplex R ⟶ K.chainComplex R :=
   𝟙 _ - Homotopy.nullHomotopicMap (subdivisionApproxHom R i h)
 
@@ -204,14 +213,14 @@ def subdivisionApproxHomotopy : Homotopy (𝟙 _) (subdivisionApprox R i h) wher
     rw [subdivisionApprox_f]
     abel
 
-/-- The approximation operator kills the chains of `L`. -/
+/-- The approximation operator kills the chains of {lean}`L`. -/
 lemma chainComplexMap_f_comp_subdivisionApproxHom (a b : ℕ) :
     (SSet.chainComplexMap i R).f a ≫ subdivisionApproxHom R i h a b = 0 := by
   ext τ
   rw [← Category.assoc, SSet.ι_chainComplexMap_f]
   simp
 
-/-- The approximation restricts to the identity on the chains of `L`. -/
+/-- The approximation restricts to the identity on the chains of {lean}`L`. -/
 @[reassoc (attr := simp)]
 lemma chainComplexMap_comp_subdivisionApprox :
     SSet.chainComplexMap i R ≫ subdivisionApprox R i h = SSet.chainComplexMap i R := by
@@ -234,7 +243,7 @@ variable (hs : ∀ n, ∀ f ∈ chainRange R i n, f ≫ s.f n ∈ chainRange R i
 include hs hh hfin
 
 /-- Enlarging the number of iterations in the iterated homotopy operator changes it by a chain of
-`L`, provided the simplex is already a chain of `L` after the smaller number. -/
+{lean}`L`, provided the simplex is already a chain of {lean}`L` after the smaller number. -/
 lemma ιChainComplex_comp_idPow_hom_sub_mem_chainRange {n : ℕ} (σ : K _⦋n⦌) {m m' : ℕ}
     (hm' : subdivisionOrder R i s σ ≤ m') (hmm : m' ≤ m) :
     K.ιChainComplex σ ≫ ((h.idPow m).hom n (n + 1) - (h.idPow m').hom n (n + 1)) ∈
@@ -248,7 +257,7 @@ lemma ιChainComplex_comp_idPow_hom_sub_mem_chainRange {n : ℕ} (σ : K _⦋n�
   exact hh n _ (ιChainComplex_comp_pow_f_mem_chainRange R i s hs hfin σ
     (hm'.trans (Finset.mem_Ico.1 hk).1))
 
-/-- **The approximation lands in the chains of `L`.** -/
+/-- *The approximation lands in the chains of {lean}`L`.* -/
 theorem ιChainComplex_comp_subdivisionApprox_mem_chainRange {n : ℕ} (σ : K _⦋n⦌) :
     K.ιChainComplex σ ≫ (subdivisionApprox R i h).f n ∈ chainRange R i n := by
   set m := subdivisionDepth R i s n σ
@@ -290,14 +299,14 @@ theorem ιChainComplex_comp_subdivisionApprox_mem_chainRange {n : ℕ} (σ : K _
   exact AddSubgroup.add_mem _ (ιChainComplex_comp_pow_f_mem_chainRange R i s hs hfin σ
     (subdivisionOrder_le_subdivisionDepth R i s n σ)) hdnext
 
-/-! ### The retraction onto the chains of `L` -/
+/-! ### The retraction onto the chains of $`L` -/
 
 private theorem exists_comp_eq_ιChainComplex_comp_subdivisionApprox {n : ℕ} (σ : K _⦋n⦌) :
     ∃ g : R ⟶ (L.chainComplex R).X n,
       g ≫ (SSet.chainComplexMap i R).f n = K.ιChainComplex σ ≫ (subdivisionApprox R i h).f n :=
   (mem_chainRange_iff _).1 (ιChainComplex_comp_subdivisionApprox_mem_chainRange hs hh hfin σ)
 
-/-- The degreewise factorisation of the approximation through the chains of `L`, obtained by
+/-- The degreewise factorisation of the approximation through the chains of {lean}`L`, obtained by
 choosing a factorisation on each summand. -/
 private def subdivisionRetractionX (n : ℕ) : (K.chainComplex R).X n ⟶ (L.chainComplex R).X n :=
   Cofan.IsColimit.desc (K.isColimitChainComplexXCofan R n) fun σ ↦
@@ -319,8 +328,8 @@ private lemma subdivisionRetractionX_comp_chainComplexMap_f (n : ℕ) :
 
 variable [Mono i]
 
-/-- **The retraction of the chains of `K` onto the chains of `L`** obtained from the approximation
-`TauCeti.subdivisionApprox`. -/
+/-- *The retraction of the chains of {lean}`K` onto the chains of {lean}`L`* obtained from the
+approximation {name}`TauCeti.subdivisionApprox`. -/
 def subdivisionRetraction : K.chainComplex R ⟶ L.chainComplex R where
   f := subdivisionRetractionX hs hh hfin
   comm' a b _ := by
@@ -342,12 +351,13 @@ lemma chainComplexMap_comp_subdivisionRetraction :
   rw [Category.assoc, subdivisionRetraction_comp_chainComplexMap,
     chainComplexMap_comp_subdivisionApprox, Category.id_comp]
 
-/-- **The chains of `L` are a deformation retract of the chains of `K`.**  Let `i : L ⟶ K` be a
-monomorphism of simplicial sets, and `h` a chain homotopy from the identity of the chains of `K`
-to a chain endomorphism `s`.  If `s` and the components of `h` preserve the chains of `L`, and
-every simplex of `K` becomes a chain of `L` after finitely many applications of `s`, then the
-inclusion of the chains of `L` is a chain homotopy equivalence, whose homotopy inverse
-`TauCeti.subdivisionRetraction` is even a strict retraction. -/
+/-- *The chains of {lean}`L` are a deformation retract of the chains of {lean}`K`.* Let
+$`i : L \longrightarrow K` be a monomorphism of simplicial sets, and {lean}`h` a chain homotopy from
+the identity of the chains of {lean}`K` to a chain endomorphism {lean}`s`. If {lean}`s` and the
+components of {lean}`h` preserve the chains of {lean}`L`, and every simplex of {lean}`K` becomes a
+chain of {lean}`L` after finitely many applications of {lean}`s`, then the inclusion of the chains
+of {lean}`L` is a chain homotopy equivalence, whose homotopy inverse
+{name}`TauCeti.subdivisionRetraction` is even a strict retraction. -/
 def chainComplexMapHomotopyEquivOfSubdivision :
     HomotopyEquiv (L.chainComplex R) (K.chainComplex R) where
   hom := SSet.chainComplexMap i R

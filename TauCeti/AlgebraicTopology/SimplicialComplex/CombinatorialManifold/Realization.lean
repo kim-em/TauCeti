@@ -13,10 +13,12 @@ public import TauCeti.AlgebraicTopology.SimplicialComplex.Simplex.BoundarySphere
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Relabel.PL
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Star.Basic
 
+set_option doc.verso true
+
 /-!
 # Geometric balls and spheres from combinatorial complexes
 
-The weak polyhedron of a combinatorial `n`-ball or `n`-sphere is PL-homeomorphic to its standard
+The weak polyhedron of a combinatorial $`n`-ball or $`n`-sphere is PL-homeomorphic to its standard
 simplicial model and homeomorphic to the Euclidean closed ball or unit sphere. The ball result
 identifies the closed vertex stars used to construct manifold charts, while the sphere result
 identifies the spherical links at interior vertices. The topological results concern the actual
@@ -24,14 +26,14 @@ subpolyhedron of an arbitrary ambient realization, so unused ambient vertices co
 points.
 
 Intrinsic stellar equivalence supplies the PL homeomorphism to a simplex or simplex boundary, and
-injective relabeling replaces its arbitrary finite vertex labels by canonical `Fin` labels while
-preserving ambient PL coordinate formulas. The standard models then supply the Euclidean closed
-ball or sphere. No finiteness assumption on the ambient complex or its vertex type is required;
-finiteness follows from the combinatorial ball or sphere hypothesis.
+injective relabeling replaces its arbitrary finite vertex labels by canonical {name}`Fin` labels
+while preserving ambient PL coordinate formulas. The standard models then supply the Euclidean
+closed ball or sphere. No finiteness assumption on the ambient complex or its vertex type is
+required; finiteness follows from the combinatorial ball or sphere hypothesis.
 
 ## References
 
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Springer
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Springer
   (1972), Chapters 2–3 (stellar equivalence and combinatorial manifolds).
 -/
 
@@ -61,9 +63,10 @@ theorem IsCombinatorialSphere.exists_plHomeomorphic_simplexBoundary
   obtain ⟨V, hV, hPV⟩ := isCombinatorialSphere_iff.mp h
   exact ⟨V, hV, hPV.plHomeomorphic⟩
 
-/-- A combinatorial ball has the PL homeomorphism type of the simplex on a canonical finite
-vertex type. This removes the arbitrary labels from `exists_plHomeomorphic_simplex`, which is
-useful when transporting the standard simplex charts. -/
+/-- A combinatorial ball has the PL homeomorphism type of the simplex on a canonical finite vertex
+type. This removes the arbitrary labels from
+{name (full := PreAbstractSimplicialComplex.IsCombinatorialBall.exists_plHomeomorphic_simplex)}`exists_plHomeomorphic_simplex`,
+which is useful when transporting the standard simplex charts. -/
 theorem IsCombinatorialBall.plHomeomorphic_standardSimplex
     [DecidableEq ι] (h : IsCombinatorialBall P n) :
     PLHomeomorphic P (simplex (Finset.univ : Finset (Fin (n + 1)))) := by
@@ -125,7 +128,8 @@ theorem IsCombinatorialSphere.exists_homeomorph_standardSimplexBoundary
 
 /-! ### Topological standard models -/
 
-/-- A combinatorial `n`-ball has a weak polyhedron homeomorphic to the Euclidean closed `n`-ball.
+/-- A combinatorial {lean}`n`-ball has a weak polyhedron homeomorphic to the Euclidean closed
+{lean}`n`-ball.
 
 The ambient complex may contain unused vertices. They are removed by the weak-polyhedron subtype. -/
 theorem IsCombinatorialBall.nonempty_homeomorph_closedBall
@@ -139,8 +143,9 @@ theorem IsCombinatorialBall.nonempty_homeomorph_closedBall
   obtain ⟨t⟩ := nonempty_homeomorph_simplex_closedBall hV (le_top _)
   exact ⟨(P.ambientHomeomorph (le_top P) hA).symm.trans (s.trans t)⟩
 
-/-- A combinatorial `n`-sphere has a weak polyhedron homeomorphic to the unit `n`-sphere,
-inside any ambient realization containing it. This includes the two-point zero-sphere. -/
+/-- A combinatorial {lean}`n`-sphere has a weak polyhedron homeomorphic to the unit
+{lean}`n`-sphere, inside any ambient realization containing it. This includes the two-point
+zero-sphere. -/
 theorem IsCombinatorialSphere.nonempty_homeomorph_sphere [DecidableEq ι]
     (h : IsCombinatorialSphere P n)
     (hA : P ≤ A.toPreAbstractSimplicialComplex) :
@@ -155,8 +160,9 @@ theorem IsCombinatorialSphere.nonempty_homeomorph_sphere [DecidableEq ι]
 
 /-! ### Vertex-star ball models -/
 
-/-- The weak polyhedron of a vertex's closed star in a combinatorial `n`-manifold is homeomorphic
-to the Euclidean closed `n`-ball, providing the local closed-ball model for its vertex charts.
+/-- The weak polyhedron of a vertex's closed star in a combinatorial {lean}`n`-manifold is
+homeomorphic to the Euclidean closed {lean}`n`-ball, providing the local closed-ball model for its
+vertex charts.
 
 The statement uses the weak realization topology and allows an arbitrary ambient vertex type;
 unused ambient vertices contribute no points. -/

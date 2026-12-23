@@ -7,28 +7,34 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.ZeroObjects
 public import TauCeti.AlgebraicTopology.Quasicategory.InitialVertex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Zero vertices and pointed quasicategories
 
-A vertex of a simplicial set is a *zero vertex* (`SSet.IsZeroVertex`) if it is both an initial
-and a terminal vertex; in a quasicategory these are the zero objects. A quasicategory with a zero
-vertex (`SSet.HasZeroVertex`) is *pointed* in the sense of Lurie. Pointedness is the first
-condition in the definition of a stable quasicategory, whose fibres and cofibres are pullbacks and
-pushouts along a zero object. A zero vertex is a zero object of the homotopy category
-(`SSet.IsZeroVertex.isZero_mk`). The name `HasZeroVertex`, after `HasZeroObject`, avoids the other
-meaning of a pointed simplicial set, one with a chosen basepoint.
+A vertex of a simplicial set is a _zero vertex_ ({forward}`SSet.IsZeroVertex`) if it is both an
+initial and a terminal vertex; in a quasicategory these are the zero objects. A quasicategory with a
+zero vertex ({forward}`SSet.HasZeroVertex`) is _pointed_ in the sense of Lurie. Pointedness is the
+first condition in the definition of a stable quasicategory, whose fibres and cofibres are pullbacks
+and pushouts along a zero object. A zero vertex is a zero object of the homotopy category
+({forward}`SSet.IsZeroVertex.isZero_mk`). The name
+{forward (full := SSet.HasZeroVertex)}`HasZeroVertex`, after
+{name (full := CategoryTheory.Limits.HasZeroObject)}`HasZeroObject`, avoids the other meaning of a
+pointed simplicial set, one with a chosen basepoint.
 
 In the nerve of a category the zero vertices are the zero objects
-(`CategoryTheory.nerve.isZeroVertex_iff`), so the nerve has a zero vertex exactly when the
-category has a zero object (`CategoryTheory.nerve.hasZeroVertex_iff`). Every vertex of a terminal
-simplicial set, such as `Δ[0]`, is a zero vertex (`SSet.isZeroVertex_of_isTerminal`), while `Δ[1]`
-has none (`SSet.stdSimplex.not_hasZeroVertex_one`): its initial and terminal vertices differ.
+({forward}`CategoryTheory.nerve.isZeroVertex_iff`), so the nerve has a zero vertex exactly when the
+category has a zero object ({forward}`CategoryTheory.nerve.hasZeroVertex_iff`). Every vertex of a
+terminal simplicial set, such as $`\Delta[0]`, is a zero vertex
+({forward}`SSet.isZeroVertex_of_isTerminal`), while $`\Delta[1]` has none
+({forward}`SSet.stdSimplex.not_hasZeroVertex_one`): its initial and terminal vertices differ.
 
 ## References
 
-* J. Lurie, *Higher Algebra*, Definition 1.1.1.1.
-* J. Lurie, *Higher Topos Theory*, §1.2.12.
+* J. Lurie, _Higher Algebra_, Definition 1.1.1.1.
+* J. Lurie, _Higher Topos Theory_, §1.2.12.
 -/
 
 public section
@@ -41,7 +47,7 @@ namespace SSet
 
 variable {X Y : SSet.{u}}
 
-/-- A vertex of a simplicial set is a *zero vertex* if it is both an initial and a terminal
+/-- A vertex of a simplicial set is a _zero vertex_ if it is both an initial and a terminal
 vertex. In a quasicategory these are the zero objects. -/
 def IsZeroVertex (x : X _⦋0⦌) : Prop :=
   X.IsInitialVertex x ∧ X.IsTerminalVertex x
@@ -83,8 +89,8 @@ lemma isZeroVertex_of_isTerminal (hX : IsTerminal X) (x : X _⦋0⦌) : X.IsZero
   ⟨isInitialVertex_of_isTerminal hX x, isTerminalVertex_of_isTerminal hX x⟩
 
 variable (X) in
-/-- A simplicial set *has a zero vertex* if some vertex is both initial and terminal. For a
-quasicategory this is Lurie's condition of being *pointed*. -/
+/-- A simplicial set _has a zero vertex_ if some vertex is both initial and terminal. For a
+quasicategory this is Lurie's condition of being _pointed_. -/
 def HasZeroVertex : Prop :=
   ∃ x : X _⦋0⦌, X.IsZeroVertex x
 
@@ -96,12 +102,12 @@ lemma HasZeroVertex.of_iso (hX : X.HasZeroVertex) (e : X ≅ Y) : Y.HasZeroVerte
   let ⟨x, hx⟩ := hX
   ⟨e.hom.app _ x, hx.map_iso e⟩
 
-/-- The point `Δ[0]` has a zero vertex. -/
+/-- The point $`\Delta[0]` has a zero vertex. -/
 lemma stdSimplex.hasZeroVertex_zero : (Δ[0] : SSet.{u}).HasZeroVertex :=
   ⟨stdSimplex.obj₀Equiv.symm 0, isZeroVertex_of_isTerminal stdSimplex.isTerminalObj₀ _⟩
 
-/-- The interval `Δ[1]` has no zero vertex: a zero vertex would have edges to and from both
-vertices, but `Δ[1]` has no edge from `1` to `0`. -/
+/-- The interval $`\Delta[1]` has no zero vertex: a zero vertex would have edges to and from both
+vertices, but $`\Delta[1]` has no edge from $`1` to $`0`. -/
 lemma stdSimplex.not_hasZeroVertex_one : ¬ (Δ[1] : SSet.{u}).HasZeroVertex := by
   rintro ⟨x, hx⟩
   obtain ⟨i, rfl⟩ := stdSimplex.obj₀Equiv.symm.surjective x

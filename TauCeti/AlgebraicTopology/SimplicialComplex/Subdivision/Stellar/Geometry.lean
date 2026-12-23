@@ -7,6 +7,8 @@ module
 
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Subdivision.Stellar.Realization
 
+set_option doc.verso true
+
 /-!
 # Geometric simplices of a stellar subdivision
 
@@ -21,7 +23,7 @@ polyhedra. The complexes and ambient vertex types need not be finite.
 
 ## References
 
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Chapter 2
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Chapter 2
   (geometric starrings).
 -/
 
@@ -35,8 +37,8 @@ namespace Finset
 
 variable {ι : Type*} [DecidableEq ι] {σ τ : Finset ι} {v a : ι}
 
-/-- The linear inverse formula for a stellar simplex omitting the vertex `a` of the starred
-face: transfer the `a`-coordinate back from that face to the new vertex `v`. -/
+/-- The linear inverse formula for a stellar simplex omitting the vertex {lean}`a` of the starred
+face: transfer the {lean}`a`-coordinate back from that face to the new vertex {lean}`v`. -/
 def stellarSubdivisionInverseLinearMap (σ : Finset ι) (v a : ι) :
     (ι →₀ ℝ) →ₗ[ℝ] (ι →₀ ℝ) :=
   LinearMap.id + (FunLike.evalLinearMap ℝ (ι →₀ ℝ) a).smulRight
@@ -168,9 +170,9 @@ theorem convexHull_stellarSubdivision_inter
   rw [← himage, ← himage,
     ← injOn_stellarSubdivisionLinearMap.image_inter hτsub hρsub, hinter, himage]
 
-/-- The geometric stellar subdivision, placing `v` at the barycenter of `σ` and retaining the
-standard positions of the other vertices. Its face collection is the image of the abstract
-stellar subdivision under that placement. -/
+/-- The geometric stellar subdivision, placing {lean}`v` at the barycenter of {lean}`σ` and
+retaining the standard positions of the other vertices. Its face collection is the image of the
+abstract stellar subdivision under that placement. -/
 def geometricStellarSubdivision (K : PreAbstractSimplicialComplex ι)
     (σ : Finset ι) (v : ι) (hvσ : v ∉ σ) : Geometry.SimplicialComplex ℝ (ι →₀ ℝ) where
   toPreAbstractSimplicialComplex := (stellarSubdivision K σ v).map

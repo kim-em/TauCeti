@@ -7,56 +7,62 @@ module
 
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.CWComplex.Naturality
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Subdivision.Iterated.Ordered
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subdivision and simplicial approximation on singular homology
 
-Let `K` be a simplicial complex with linearly ordered vertices and `b : |sd K| ≃ₜ |K|` the
-canonical homeomorphism from the realization of its barycentric subdivision
-(`AbstractSimplicialComplex.orderedBarycentricSubdivisionRealizationHomeomorph`), which sends the
-vertex of `sd K` standing for a face to the barycenter of that face. On ordered chains the
-subdivision operator `Sd : C(K) → C(sd K)` and the last-vertex map `λ : sd K → K` satisfy
-`λ_# ∘ Sd = 1` (`TauCeti.subdivisionChainMap_comp_orderedSimplicialChainComplexMap`). This file
-identifies what they do on singular homology, through the identification of ordered simplicial
-homology with singular homology of the realization
-(`TauCeti.orderedSimplicialHomologyIsoSingularHomology`):
+Let $`K` be a simplicial complex with linearly ordered vertices and
+$`b : |\operatorname{sd} K| \simeq_{t} |K|` the canonical homeomorphism from the realization of its
+barycentric subdivision
+({name}`AbstractSimplicialComplex.orderedBarycentricSubdivisionRealizationHomeomorph`), which sends
+the vertex of $`\operatorname{sd}(K)` standing for a face to the barycenter of that face. On ordered
+chains the subdivision operator $`\operatorname{Sd} : C(K) \to C(\operatorname{sd} K)` and the
+last-vertex map $`\lambda : \operatorname{sd} K \to K` satisfy
+$`\lambda_\# \circ \operatorname{Sd} = 1`
+({name}`TauCeti.subdivisionChainMap_comp_orderedSimplicialChainComplexMap`). This file identifies
+what they do on singular homology, through the identification of ordered simplicial homology with
+singular homology of the realization ({name}`TauCeti.orderedSimplicialHomologyIsoSingularHomology`):
 
-* the last-vertex map is a simplicial approximation of `b`
-  (`AbstractSimplicialComplex.isSimplicialApproximation_lastVertexMap`, in
-  `TauCeti.AlgebraicTopology.SimplicialComplex.Subdivision.LastVertex.Approximation`), so `λ_#`
-  induces `b_*`;
-* consequently `Sd` induces `(b⁻¹)_*`
-  (`TauCeti.subdivisionChainMap_orderedSimplicialHomologyIsoSingularHomology_hom_naturality`).
+* the last-vertex map is a simplicial approximation of $`b`
+  ({name}`AbstractSimplicialComplex.isSimplicialApproximation_lastVertexMap`, in
+  {module}`TauCeti.AlgebraicTopology.SimplicialComplex.Subdivision.LastVertex.Approximation`), so
+  $`\lambda_\#` induces $`b_*`;
+* consequently $`\operatorname{Sd}` induces $`(b^{-1})_*`
+  ({forward}`TauCeti.subdivisionChainMap_orderedSimplicialHomologyIsoSingularHomology_hom_naturality`).
 
-Both follow from a general statement. Let `S : C(K) → C(L)` be a chain map with a simplicial
-left inverse `λ : L → K`, `λ_# ∘ S = 1`, and let `λ` be a simplicial approximation of a
-homeomorphism `h : |L| ≃ₜ |K|`. Then `S` induces `(h⁻¹)_*`
-(`PreAbstractSimplicialComplex.SimplicialMap.IsSimplicialApproximation.`
-`orderedSimplicialHomologyIsoSingularHomology_hom_naturality_symm`),
-and for a simplicial approximation `a : L → M` of `φ ∘ h`, where `φ : |K| → |M|` is continuous,
-the chain map `a_# ∘ S` induces `φ_*`
-(`PreAbstractSimplicialComplex.SimplicialMap.IsSimplicialApproximation.`
-`orderedSimplicialHomologyIsoSingularHomology_hom_naturality_comp`).
-Only the strict identity `λ_# ∘ S = 1` is used, not the chain homotopy `S ∘ λ_# ≃ 1`: the
-homeomorphism `h` supplies the inverse on homology. The hypotheses are preserved by composition
-(`PreAbstractSimplicialComplex.SimplicialMap.IsSimplicialApproximation.comp`,
-`TauCeti.orderedSimplicialChainComplexMap_comp`), so they also hold for the ordered iterated
-subdivision `sd^r K` (`AbstractSimplicialComplex.orderedIteratedBarycentricSubdivision`), with `S`
-the composite `Sd^r` of the subdivision operators, `λ` the composite of the last-vertex maps and
-`h` that of the subdivision homeomorphisms: `Sd^r` induces `(b_r⁻¹)_*`
-(`TauCeti.`
-`iteratedSubdivisionHomotopyEquiv_hom_orderedSimplicialHomologyIsoSingularHomology_hom_naturality`).
+Both follow from a general statement. Let $`S : C(K) \to C(L)` be a chain map with a simplicial left
+inverse $`\lambda : L \to K`, $`\lambda_\# \circ S = 1`, and let $`\lambda` be a simplicial
+approximation of a homeomorphism $`h : |L| \simeq_{t} |K|`. Then $`S` induces $`(h^{-1})_*`
+({name}`PreAbstractSimplicialComplex.SimplicialMap.IsSimplicialApproximation`.
+{forward (full := PreAbstractSimplicialComplex.SimplicialMap.IsSimplicialApproximation.orderedSimplicialHomologyIsoSingularHomology_hom_naturality_symm)}`orderedSimplicialHomologyIsoSingularHomology_hom_naturality_symm`),
+and for a simplicial approximation $`a : L \to M` of $`\varphi \circ h`, where
+$`\varphi : |K| \to |M|` is continuous, the chain map $`a_\# \circ S` induces $`\varphi_*`
+({name}`PreAbstractSimplicialComplex.SimplicialMap.IsSimplicialApproximation`.
+{forward (full := PreAbstractSimplicialComplex.SimplicialMap.IsSimplicialApproximation.orderedSimplicialHomologyIsoSingularHomology_hom_naturality_comp)}`orderedSimplicialHomologyIsoSingularHomology_hom_naturality_comp`).
+Only the strict identity $`\lambda_\# \circ S = 1` is used, not the chain homotopy
+$`S \circ \lambda_\# \simeq 1`: the homeomorphism $`h` supplies the inverse on homology. The
+hypotheses are preserved by composition
+({name}`PreAbstractSimplicialComplex.SimplicialMap.IsSimplicialApproximation.comp`,
+{name}`TauCeti.orderedSimplicialChainComplexMap_comp`), so they also hold for the ordered iterated
+subdivision $`sd^r K` ({name}`AbstractSimplicialComplex.orderedIteratedBarycentricSubdivision`),
+with $`S` the composite $`\operatorname{Sd}^r` of the subdivision operators, $`\lambda` the
+composite of the last-vertex maps and $`h` that of the subdivision homeomorphisms:
+$`\operatorname{Sd}^r` induces $`(b_r^{-1})_*` (TauCeti.
+{forward (full := TauCeti.iteratedSubdivisionHomotopyEquiv_hom_orderedSimplicialHomologyIsoSingularHomology_hom_naturality)}`iteratedSubdivisionHomotopyEquiv_hom_orderedSimplicialHomologyIsoSingularHomology_hom_naturality`).
 
 This is the chain-level computation of the action of a continuous map on homology used in the
-proof of the Lefschetz fixed point theorem: for a continuous map `φ : |K| → |K|` and a
-simplicial approximation `a : sd^r K → K` of `φ ∘ b_r`, the finite chain endomorphism
-`a_# ∘ Sd^r` of `C(K)` induces `φ_*`.
+proof of the Lefschetz fixed point theorem: for a continuous map $`\varphi : |K| \to |K|` and a
+simplicial approximation $`a : sd^r K \to K` of $`\varphi \circ b_r`, the finite chain endomorphism
+$`a_\# \circ \operatorname{Sd}^r` of $`C(K)` induces $`\varphi_*`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press 2002, Section 2.C, proof of
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press 2002, Section 2.C, proof of
   Theorem 2C.3, pp. 179–180.
-* J. R. Munkres, *Elements of Algebraic Topology*, Addison–Wesley 1984, §17 (the subdivision
+* J. R. Munkres, _Elements of Algebraic Topology_, Addison–Wesley 1984, §17 (the subdivision
   operator and the last-vertex map on homology) and §22 (the Lefschetz fixed-point theorem).
 -/
 
@@ -77,10 +83,10 @@ variable {ι κ μ : Type u} [LinearOrder ι] [LinearOrder κ] [LinearOrder μ]
   {l : SimplicialMap L.toPreAbstractSimplicialComplex K.toPreAbstractSimplicialComplex}
   {h : AbstractSimplicialComplex.Realization L ≃ₜ AbstractSimplicialComplex.Realization K}
 
-/-- **A section of a simplicial approximation of a homeomorphism induces the inverse.** Let
-`l : L → K` be a simplicial approximation of a homeomorphism `h : |L| ≃ₜ |K|` and
-`S : C(K) → C(L)` a chain map with `l_# ∘ S = 1`. Under the identification of ordered simplicial
-homology with singular homology, `S` induces `(h⁻¹)_*`. -/
+/-- *A section of a simplicial approximation of a homeomorphism induces the inverse.* Let
+$`l : L \to K` be a simplicial approximation of a homeomorphism $`h : |L| \simeq_{t} |K|` and
+$`S : C(K) \to C(L)` a chain map with $`l_\# \circ S = 1`. Under the identification of ordered
+simplicial homology with singular homology, {lean}`S` induces $`(h^{-1})_*`. -/
 @[reassoc]
 theorem orderedSimplicialHomologyIsoSingularHomology_hom_naturality_symm
     (hl : l.IsSimplicialApproximation h) (hS : S ≫ orderedSimplicialChainComplexMap R l = 𝟙 _)
@@ -103,11 +109,11 @@ theorem orderedSimplicialHomologyIsoSingularHomology_hom_naturality_symm
   rw [hL, ← HomologicalComplex.homologyMap_comp_assoc, hS, HomologicalComplex.homologyMap_id,
     Category.id_comp]
 
-/-- **Simplicial approximations after subdivision compute homology.** Let `l : L → K` be a
-simplicial approximation of a homeomorphism `h : |L| ≃ₜ |K|`, `S : C(K) → C(L)` a chain map with
-`l_# ∘ S = 1`, and `a : L → M` a simplicial approximation of `φ ∘ h` for a continuous map
-`φ : |K| → |M|`. Under the identification of ordered simplicial homology with singular homology,
-the chain map `a_# ∘ S` induces `φ_*`. -/
+/-- *Simplicial approximations after subdivision compute homology.* Let $`l : L \to K` be a
+simplicial approximation of a homeomorphism $`h : |L| \simeq_{t} |K|`, $`S : C(K) \to C(L)` a chain
+map with $`l_\# \circ S = 1`, and $`a : L \to M` a simplicial approximation of $`\varphi \circ h`
+for a continuous map $`\varphi : |K| \to |M|`. Under the identification of ordered simplicial
+homology with singular homology, the chain map $`a_\# \circ S` induces $`\varphi_*`. -/
 @[reassoc]
 theorem orderedSimplicialHomologyIsoSingularHomology_hom_naturality_comp
     (hl : l.IsSimplicialApproximation h) (hS : S ≫ orderedSimplicialChainComplexMap R l = 𝟙 _)
@@ -133,10 +139,10 @@ open _root_.AbstractSimplicialComplex _root_.PreAbstractSimplicialComplex.Simpli
 
 variable {α : Type u} [LinearOrder α] (K : AbstractSimplicialComplex α) (R : Type u) [Ring R]
 
-/-- **The subdivision chain map induces the inverse of the subdivision homeomorphism.** Under the
+/-- *The subdivision chain map induces the inverse of the subdivision homeomorphism.* Under the
 identification of ordered simplicial homology with singular homology, the barycentric subdivision
-operator `Sd : C(K) → C(sd K)` induces `(b⁻¹)_*` for the canonical homeomorphism
-`b : |sd K| ≃ₜ |K|`. -/
+operator $`\operatorname{Sd} : C(K) \to C(\operatorname{sd} K)` induces $`(b^{-1})_*` for the
+canonical homeomorphism $`b : |\operatorname{sd} K| \simeq_{t} |K|`. -/
 @[reassoc]
 theorem subdivisionChainMap_orderedSimplicialHomologyIsoSingularHomology_hom_naturality (n : ℕ) :
     HomologicalComplex.homologyMap (subdivisionChainMap R (strictMono_subdivisionBarycenter K)
@@ -151,10 +157,10 @@ theorem subdivisionChainMap_orderedSimplicialHomologyIsoSingularHomology_hom_nat
     (isSimplicialApproximation_lastVertexMap K)
     (subdivisionChainMap_comp_orderedSimplicialChainComplexMap_lastVertexMap K R) n
 
-/-- **The iterated subdivision chain map induces the inverse of the iterated subdivision
-homeomorphism.** Under the identification of ordered simplicial homology with singular homology,
-the iterated subdivision operator `Sd^r : C(K) → C(sd^r K)` induces `(b_r⁻¹)_*` for the canonical
-homeomorphism `b_r : |sd^r K| ≃ₜ |K|`. -/
+/-- *The iterated subdivision chain map induces the inverse of the iterated subdivision
+homeomorphism.* Under the identification of ordered simplicial homology with singular homology, the
+iterated subdivision operator $`\operatorname{Sd}^r : C(K) \to C(\operatorname{sd}^r K)` induces
+$`(b_r^{-1})_*` for the canonical homeomorphism $`b_r : |\operatorname{sd}^r K| \simeq_{t} |K|`. -/
 @[reassoc]
 theorem
     iteratedSubdivisionHomotopyEquiv_hom_orderedSimplicialHomologyIsoSingularHomology_hom_naturality

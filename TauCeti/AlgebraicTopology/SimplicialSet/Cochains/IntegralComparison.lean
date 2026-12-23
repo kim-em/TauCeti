@@ -8,26 +8,30 @@ module
 public import TauCeti.AlgebraicTopology.Cohomology.Basic
 public import TauCeti.AlgebraicTopology.SimplicialSet.Cochains.Basic
 import TauCeti.Algebra.Homology.Kronecker
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral comparison for simplicial cochains
 
-Cochains `Hom_k(C_*(K; k), M)` and `Hom_ℤ(C_*(K; ℤ), M)` are isomorphic as complexes of
-abelian groups: both are functions on simplices with the alternating-face differential.
-The comparison preserves simplex values and is natural in simplicial maps. It applies to
-noncommutative rings, without flatness or projectivity. We use `TauCeti.cochainValuesEquiv`
-to identify the two complexes rather than choosing chain representatives.
+Cochains $`\operatorname{Hom}_k(C_*(K; k), M)` and
+$`\operatorname{Hom}_{\mathbb{Z}}(C_*(K; \mathbb{Z}), M)` are isomorphic as complexes of abelian
+groups: both are functions on simplices with the alternating-face differential. The comparison
+preserves simplex values and is natural in simplicial maps. It applies to noncommutative rings,
+without flatness or projectivity. We use {name}`TauCeti.cochainValuesEquiv` to identify the two
+complexes rather than choosing chain representatives.
 
-Simplicial sets and modules are small, so the regular integral coefficient object can be
-used without lifting. The scalar ring of the two cochain complexes is `ℤ`. Transporting simplex
-values from `M` to `ModuleCat.of ℤ M` commutes with the coboundary
-(`TauCeti.cochainValuesEquiv_symm_cochainValuesEquiv_d_comp`). For a `k`-module `V` which is an
-injective abelian group, every morphism `H_p(K; ℤ) ⟶ V` is the evaluation on integral cycles of a
-cocycle over `k` (`TauCeti.exists_cocycle_iCycles_comp_eq`).
+Simplicial sets and modules are small, so the regular integral coefficient object can be used
+without lifting. The scalar ring of the two cochain complexes is $`\mathbb{Z}`. Transporting simplex
+values from $`M` to $`M` regarded as a $`\mathbb{Z}`-module commutes with the coboundary
+({forward}`TauCeti.cochainValuesEquiv_symm_cochainValuesEquiv_d_comp`). For a $`k`-module $`V` which
+is an injective abelian group, every morphism $`H_p(K; \mathbb{Z}) \to V` is the evaluation on
+integral cycles of a cocycle over $`k` ({forward}`TauCeti.exists_cocycle_iCycles_comp_eq`).
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 3.1.
+* A. Hatcher, _Algebraic Topology_, Section 3.1.
 -/
 
 public section
@@ -41,9 +45,9 @@ namespace TauCeti
 
 variable (k : Type) [Ring k] (M : ModuleCat.{0} k) (K : SSet.{0})
 
-/-- Transporting simplex values from cochains over `k` to integral cochains commutes with the
-coboundary: the integral cochain with the values of `φ ∘ d` is `d` followed by the integral cochain
-with the values of `φ`. -/
+/-- Transporting simplex values from cochains over {lean}`k` to integral cochains commutes with the
+coboundary: the integral cochain with the values of $`\varphi \circ d` is $`d` followed by the
+integral cochain with the values of {lean}`φ`. -/
 lemma cochainValuesEquiv_symm_cochainValuesEquiv_d_comp (i j : ℕ)
     (φ : (K.chainComplex (ModuleCat.of k k)).X j ⟶ M) :
     (cochainValuesEquiv ℤ (ModuleCat.of ℤ M) K i).symm
@@ -58,8 +62,8 @@ lemma cochainValuesEquiv_symm_cochainValuesEquiv_d_comp (i j : ℕ)
   · rw [(K.chainComplex _).shape i j hij, (K.chainComplex _).shape i j hij, zero_comp, zero_comp,
       map_zero, map_zero]
 
-/-- Simplicial cochains over `k` with values in `M` agree with integral cochains with values
-in the underlying abelian group of `M`. The comparison preserves simplex values. -/
+/-- Simplicial cochains over {lean}`k` with values in {lean}`M` agree with integral cochains with
+values in the underlying abelian group of {lean}`M`. The comparison preserves simplex values. -/
 def simplicialCochainComplexIntegralIso :
     (K.chainComplex (ModuleCat.of k k)).linearYonedaObj ℤ M ≅
       (K.chainComplex (ModuleCat.of ℤ ℤ)).linearYonedaObj ℤ (ModuleCat.of ℤ M) :=
@@ -79,7 +83,7 @@ lemma simplicialCochainComplexIntegralIso_hom_f_apply (n : ℕ)
       (cochainValuesEquiv ℤ (ModuleCat.of ℤ M) K n).symm (cochainValuesEquiv k M K n φ) :=
   (rfl)
 
-/-- The inverse degreewise comparison extends the same simplex values over `k`. -/
+/-- The inverse degreewise comparison extends the same simplex values over {lean}`k`. -/
 lemma simplicialCochainComplexIntegralIso_inv_f_apply (n : ℕ)
     (φ : ((K.chainComplex (ModuleCat.of ℤ ℤ)).linearYonedaObj ℤ (ModuleCat.of ℤ M)).X n) :
     (simplicialCochainComplexIntegralIso k M K).inv.f n φ =
@@ -118,7 +122,7 @@ lemma simplicialCochainComplexIntegralIso_hom_f_apply_ιChainComplex (n : ℕ)
   rw [simplicialCochainComplexIntegralIso_hom_f_apply, cochainValuesEquiv_symm_apply]
   exact congrArg (a • ·) (cochainValuesEquiv_apply k M K n φ σ)
 
-/-- The inverse comparison evaluates a simplex chain by scalar multiplication over `k` of
+/-- The inverse comparison evaluates a simplex chain by scalar multiplication over {lean}`k` of
 its integral value on the unit simplex chain. -/
 -- Simplify before descending into the Yoneda component, whose cochain carrier is opaque.
 @[simp↓]
@@ -162,12 +166,12 @@ section Values
 
 variable (V : Type) [AddCommGroup V] [Module k V]
 
-/-- For a `k`-module `V` which is an injective abelian group, every morphism
-`f : H_p(K; ℤ) ⟶ V` is the evaluation on integral cycles of a cocycle `b` over `k`: the integral
-cochain with the simplex values of `b` restricts on the cycles to `f`. This is the surjectivity of
-the Kronecker map for the injective coefficient object `V`
-(`TauCeti.ChainComplex.kronecker_bijective`), transported along simplex values from integral
-cochains to cochains over `k`. -/
+/-- For a {lean}`k`-module {lean}`V` which is an injective abelian group, every morphism
+$`f : H_p(K; \mathbb{Z}) \to V` is the evaluation on integral cycles of a cocycle $`b` over
+{lean}`k`: the integral cochain with the simplex values of $`b` restricts on the cycles to
+{lean}`f`. This is the surjectivity of the Kronecker map for the injective coefficient object
+{lean}`V` ({name}`TauCeti.ChainComplex.kronecker_bijective`), transported along simplex values from
+integral cochains to cochains over {lean}`k`. -/
 lemma exists_cocycle_iCycles_comp_eq [Injective (ModuleCat.of ℤ V)] (p : ℕ)
     (f : (K.chainComplex (ModuleCat.of ℤ ℤ)).homology p ⟶ ModuleCat.of ℤ V) :
     ∃ b : (K.chainComplex (ModuleCat.of k k)).X p ⟶ ModuleCat.of k V,

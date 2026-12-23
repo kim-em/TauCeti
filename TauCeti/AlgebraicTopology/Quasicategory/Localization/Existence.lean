@@ -77,8 +77,9 @@ lemma isIso_homotopyCategoryHomMk_map_ι (w : C _⦋1⦌) (hw : w ∈ W) :
   exact he.isIso_homotopyCategoryHomMk
 
 /-- *The functor-space universal property of the attachment.* For a quasicategory {lean}`E`,
-restriction from the functor space $`\operatorname{Fun}(-, E)` out of {lean}`C.equivalenceAttachment W` to the functors $`C \longrightarrow E`
-inverting {lean}`W` is a trivial fibration. -/
+restriction from the functor space $`\operatorname{Fun}(-, E)` out of
+{lean}`C.equivalenceAttachment W` to the functors $`C \longrightarrow E` inverting {lean}`W` is a
+trivial fibration. -/
 theorem rlp_monomorphisms_precomp (E : SSet.{u}) [Quasicategory E] :
     (monomorphisms SSet.{u}).rlp
       (functorsInverting.precomp (ι W) (isIso_homotopyCategoryHomMk_map_ι W) E) := by

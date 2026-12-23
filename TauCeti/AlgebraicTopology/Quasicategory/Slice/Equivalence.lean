@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicTopology.Quasicategory.CategoricalEquivalence.UnderDiagram
 public import TauCeti.AlgebraicTopology.Quasicategory.Slice
 
+set_option doc.verso true
+
 /-!
 # Invariance of slices and coslices under categorical equivalence
 
@@ -17,7 +19,7 @@ from the quasicategory of equivalences, which are trivial fibrations.
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, Proposition 1.2.9.3 and §2.4.5.
+* J. Lurie, _Higher Topos Theory_, Proposition 1.2.9.3 and §2.4.5.
 -/
 
 public section

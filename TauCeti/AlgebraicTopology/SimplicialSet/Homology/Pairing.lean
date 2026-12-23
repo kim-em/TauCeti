@@ -9,44 +9,52 @@ public import Mathlib.AlgebraicTopology.SimplicialSet.Homology.MapHomologicalCom
 public import Mathlib.CategoryTheory.Monoidal.Preadditive
 public import TauCeti.AlgebraicTopology.SimplicialSet.Homology.Basic
 public import TauCeti.CategoryTheory.Monoidal.Limits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coefficient pairings on simplicial chains
 
-Let `C` be a preadditive monoidal category with `w`-small coproducts, and let `M` be an object of
-`C` such that `M ⊗ -` preserves `w`-small coproducts (for instance, any object of a closed
-monoidal category such as `ModuleCat k`).  The simplicial chains `Cₙ(X; S)` of a simplicial set
-`X` are the coproduct of one copy of `S` for each `n`-simplex, so `M ⊗ Cₙ(X; S)` is the coproduct
-of one copy of `M ⊗ S` for each `n`-simplex.  A pairing `μ : M ⊗ S ⟶ P` of coefficient objects
-therefore induces, simplex by simplex, a chain map `X.chainComplexPairing μ` from the complex
-`M ⊗ C(X; S)` to `C(X; P)`: it is the identification `M ⊗ C(X; S) ≅ C(X; M ⊗ S)` of Mathlib's
-`SSet.chainComplexFunctorObjCompMapIso` (for the coproduct-preserving functor `M ⊗ -`), followed
-by the chain map induced by `μ`.  It is natural in `X` and in the coefficient objects.
+Let $`C` be a preadditive monoidal category with $`w`-small coproducts, and let $`M` be an object of
+$`C` such that $`M \otimes -` preserves $`w`-small coproducts (for instance, any object of a closed
+monoidal category such as {name}`ModuleCat` over a ring $`k`). The simplicial chains $`C_n(X; S)` of
+a simplicial set $`X` are the coproduct of one copy of $`S` for each $`n`-simplex, so
+$`M \otimes C_n(X; S)` is the coproduct of one copy of $`M \otimes S` for each $`n`-simplex. A
+pairing $`\mu : M \otimes S \longrightarrow P` of coefficient objects therefore induces, simplex by
+simplex, a chain map $`\operatorname{chainComplexPairing}(X, \mu)` from the complex
+$`M \otimes C(X; S)` to $`C(X; P)`: it is the identification
+$`M \otimes C(X; S) \cong C(X; M \otimes S)` of Mathlib's
+{name}`SSet.chainComplexFunctorObjCompMapIso` (for the coproduct-preserving functor $`M \otimes -`),
+followed by the chain map induced by $`\mu`. It is natural in $`X` and in the coefficient objects.
 
 This is how the coefficients of a cochain act on chains in the cap product: capping with a cochain
-`φ : Cₚ(X; R) ⟶ M` produces an element of `M ⊗ C_q(X; S)`, which the pairing turns into a chain
-with coefficients in `P`.
+$`\varphi : C_p(X; R) \longrightarrow M` produces an element of $`M \otimes C_q(X; S)`, which the
+pairing turns into a chain with coefficients in $`P`.
 
-In the same way, when tensoring on either side preserves `w`-small coproducts, the tensor product
-`Cₚ(K; R) ⊗ C_q(L; S)` of chain groups of two simplicial sets is the coproduct of one copy of
-`R ⊗ S` for each pair of a `p`-simplex of `K` and a `q`-simplex of `L`, which describes morphisms
-out of tensor products of simplicial chains, such as the shuffle map.
+In the same way, when tensoring on either side preserves $`w`-small coproducts, the tensor product
+$`C_p(K; R) \otimes C_q(L; S)` of chain groups of two simplicial sets is the coproduct of one copy
+of $`R \otimes S` for each pair of a $`p`-simplex of $`K` and a $`q`-simplex of $`L`, which
+describes morphisms out of tensor products of simplicial chains, such as the shuffle map.
 
 ## Main definitions and results
 
-* `SSet.ιChainComplex_chainComplexFunctorObjCompMapIso_inv_app_f`: the inverse of Mathlib's
-  identification `F(C(X; R)) ≅ C(X; F(R))` on the summand of a simplex.
-* `SSet.chainComplexPairing`: the chain map `M ⊗ C(X; S) ⟶ C(X; P)` induced by `μ`.
-* `SSet.whiskerLeft_ιChainComplex_chainComplexPairing_f`: its value on the summand of a simplex.
-* `SSet.isIso_chainComplexPairing`: an invertible pairing induces an isomorphism of chains.
-* `SSet.chainComplexPairing_leftUnitor_hom_f`: the tensor unit acts on chains by the left unitor.
-* `SSet.chainComplexPairing_naturality`: it is natural in the simplicial set.
-* `SSet.chainComplexPairing_comp_chainComplexFunctor_map_app`,
-  `SSet.whiskerLeft_chainComplexFunctor_map_app_comp_chainComplexPairing` and
-  `SSet.whiskerRight_comp_chainComplexPairing`: it is natural in the coefficient objects.
-* `SSet.tensorChainComplexXDesc` and `SSet.tensorChainComplexX_hom_ext`: morphisms out of the
-  tensor product `Cₚ(K; R) ⊗ C_q(L; S)` of two chain groups are given, and determined, by their
-  values on the summands `R ⊗ S` of pairs of simplices.
+* {forward}`SSet.ιChainComplex_chainComplexFunctorObjCompMapIso_inv_app_f`: the inverse of Mathlib's
+  identification $`F(C(X; R)) \cong C(X; F(R))` on the summand of a simplex.
+* {forward}`SSet.chainComplexPairing`: the chain map $`M \otimes C(X; S) \longrightarrow C(X; P)`
+  induced by $`\mu`.
+* {forward}`SSet.whiskerLeft_ιChainComplex_chainComplexPairing_f`: its value on the summand of a
+  simplex.
+* {forward}`SSet.isIso_chainComplexPairing`: an invertible pairing induces an isomorphism of chains.
+* {forward}`SSet.chainComplexPairing_leftUnitor_hom_f`: the tensor unit acts on chains by the left
+  unitor.
+* {forward}`SSet.chainComplexPairing_naturality`: it is natural in the simplicial set.
+* {forward}`SSet.chainComplexPairing_comp_chainComplexFunctor_map_app`,
+  {forward}`SSet.whiskerLeft_chainComplexFunctor_map_app_comp_chainComplexPairing` and
+  {forward}`SSet.whiskerRight_comp_chainComplexPairing`: it is natural in the coefficient objects.
+* {forward}`SSet.tensorChainComplexXDesc` and {forward}`SSet.tensorChainComplexX_hom_ext`: morphisms
+  out of the tensor product $`C_p(K; R) \otimes C_q(L; S)` of two chain groups are given, and
+  determined, by their values on the summands $`R \otimes S` of pairs of simplices.
 -/
 
 public section
@@ -64,10 +72,10 @@ section FunctorObjCompMapIso
 variable {C : Type u} {D : Type u'} [Category.{v} C] [Category.{v'} D] [Preadditive C]
   [Preadditive D] [HasCoproducts.{w} C] [HasCoproducts.{w} D]
 
-/-- The inverse of the identification `F(C(X; R)) ≅ C(X; F(R))` of
-`SSet.chainComplexFunctorObjCompMapIso`, for a coproduct-preserving functor `F`, sends the summand
-`F(R)` of a simplex `x` to the image under `F` of the summand `R` of `x`.  Morphisms out of
-`F(Cₙ(X; R))` are therefore determined on these images. -/
+/-- The inverse of the identification $`F(C(X; R)) \cong C(X; F(R))` of
+{name}`SSet.chainComplexFunctorObjCompMapIso`, for a coproduct-preserving functor {lean}`F`, sends
+the summand $`F(R)` of a simplex {lean}`x` to the image under {lean}`F` of the summand {lean}`R` of
+{lean}`x`. Morphisms out of $`F(C_n(X; R))` are therefore determined on these images. -/
 @[reassoc (attr := simp)]
 lemma ιChainComplex_chainComplexFunctorObjCompMapIso_inv_app_f (X : SSet.{w}) (F : C ⥤ D)
     [F.Additive] [∀ T : Type w, PreservesColimitsOfShape (Discrete T) F] (R : C) {n : ℕ}
@@ -87,10 +95,12 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [HasCoproducts.{w} C] [Mo
   [∀ J : Type w, PreservesColimitsOfShape (Discrete J) (tensorLeft R)]
   [∀ (X : C) (J : Type w), PreservesColimitsOfShape (Discrete J) (tensorRight X)]
 
-/-- The morphism out of the tensor product `Cₚ(K; R) ⊗ C_q(L; S)` of two simplicial chain groups
-given by a morphism `φ x y : R ⊗ S ⟶ A` for each `p`-simplex `x` of `K` and `q`-simplex `y` of `L`
-(`SSet.ιChainComplex_tensorHom_ιChainComplex_tensorChainComplexXDesc`).  When tensoring preserves
-coproducts, `Cₚ(K; R) ⊗ C_q(L; S)` is the coproduct of one copy of `R ⊗ S` for each such pair. -/
+/-- The morphism out of the tensor product $`C_p(K; R) \otimes C_q(L; S)` of two simplicial chain
+groups given by a morphism $`\varphi x y : R \otimes S \longrightarrow A` for each {lean}`p`-simplex
+$`x` of {lean}`K` and {lean}`q`-simplex $`y` of {lean}`L`
+({forward}`SSet.ιChainComplex_tensorHom_ιChainComplex_tensorChainComplexXDesc`). When tensoring
+preserves coproducts, $`C_p(K; R) \otimes C_q(L; S)` is the coproduct of one copy of $`R \otimes S`
+for each such pair. -/
 def tensorChainComplexXDesc (φ : K _⦋p⦌ → L _⦋q⦌ → (R ⊗ S ⟶ A)) :
     (K.chainComplex R).X p ⊗ (L.chainComplex S).X q ⟶ A :=
   Cofan.IsColimit.desc (isColimitCofanMkObjOfIsColimit (tensorRight ((L.chainComplex S).X q)) _ _
@@ -98,8 +108,8 @@ def tensorChainComplexXDesc (φ : K _⦋p⦌ → L _⦋q⦌ → (R ⊗ S ⟶ A))
       Cofan.IsColimit.desc (isColimitCofanMkObjOfIsColimit (tensorLeft R) _ _
         (L.isColimitChainComplexXCofan S q)) (φ x)
 
-/-- The morphism `SSet.tensorChainComplexXDesc φ` on the summand of a pair of simplices `(x, y)` is
-`φ x y`. -/
+/-- The morphism {lean}`SSet.tensorChainComplexXDesc φ` on the summand of a pair of simplices
+$`(x, y)` is {lean}`φ x y`. -/
 @[reassoc (attr := simp)]
 lemma ιChainComplex_tensorHom_ιChainComplex_tensorChainComplexXDesc
     (φ : K _⦋p⦌ → L _⦋q⦌ → (R ⊗ S ⟶ A)) (x : K _⦋p⦌) (y : L _⦋q⦌) :
@@ -114,7 +124,8 @@ lemma ιChainComplex_tensorHom_ιChainComplex_tensorChainComplexXDesc
     curriedTensor_obj_map] at h₁ h₂
   rw [tensorHom_def', Category.assoc, tensorChainComplexXDesc, h₁, h₂]
 
-/-- Morphisms out of `Cₚ(K; R) ⊗ C_q(L; S)` are determined on the summands of pairs of simplices. -/
+/-- Morphisms out of $`C_p(K; R) \otimes C_q(L; S)` are determined on the summands of pairs of
+simplices. -/
 lemma tensorChainComplexX_hom_ext {f g : (K.chainComplex R).X p ⊗ (L.chainComplex S).X q ⟶ A}
     (h : ∀ (x : K _⦋p⦌) (y : L _⦋q⦌), (K.ιChainComplex x ⊗ₘ L.ιChainComplex y) ≫ f =
       (K.ιChainComplex x ⊗ₘ L.ιChainComplex y) ≫ g) :
@@ -131,10 +142,11 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [HasCoproducts.{w} C]
   [MonoidalCategory C] [MonoidalPreadditive C] {M S P : C}
   [∀ J : Type w, PreservesColimitsOfShape (Discrete J) (tensorLeft M)]
 
-/-- **The chain map induced by a coefficient pairing** `μ : M ⊗ S ⟶ P`: the chain map
-`M ⊗ C(X; S) ⟶ C(X; P)` which sends the summand `M ⊗ S` of a simplex `x` to the summand `P` of `x`
-through `μ` (`SSet.whiskerLeft_ιChainComplex_chainComplexPairing_f`).  It is the identification
-`M ⊗ C(X; S) ≅ C(X; M ⊗ S)` followed by the chain map induced by `μ`. -/
+/-- *The chain map induced by a coefficient pairing* $`\mu : M \otimes S \longrightarrow P`: the
+chain map $`M \otimes C(X; S) \longrightarrow C(X; P)` which sends the summand $`M \otimes S` of a
+simplex $`x` to the summand {lean}`P` of $`x` through {lean}`μ`
+({forward}`SSet.whiskerLeft_ιChainComplex_chainComplexPairing_f`). It is the identification
+$`M \otimes C(X; S) \cong C(X; M \otimes S)` followed by the chain map induced by {lean}`μ`. -/
 def chainComplexPairing (X : SSet.{w}) (μ : M ⊗ S ⟶ P) :
     ((tensorLeft M).mapHomologicalComplex _).obj (X.chainComplex S) ⟶ X.chainComplex P :=
   (chainComplexFunctorObjCompMapIso (tensorLeft M) S).hom.app X ≫
@@ -146,8 +158,8 @@ instance isIso_chainComplexPairing (X : SSet.{w}) (μ : M ⊗ S ⟶ P) [IsIso μ
   rw [chainComplexPairing]
   infer_instance
 
-/-- The chain map induced by a coefficient pairing `μ` sends the summand `M ⊗ S` of a simplex `x`
-to the summand `P` of `x` through `μ`. -/
+/-- The chain map induced by a coefficient pairing {lean}`μ` sends the summand $`M \otimes S` of a
+simplex {lean}`x` to the summand {lean}`P` of {lean}`x` through {lean}`μ`. -/
 @[reassoc (attr := simp)]
 lemma whiskerLeft_ιChainComplex_chainComplexPairing_f (X : SSet.{w}) (μ : M ⊗ S ⟶ P) {n : ℕ}
     (x : X _⦋n⦌) :
@@ -158,8 +170,8 @@ lemma whiskerLeft_ιChainComplex_chainComplexPairing_f (X : SSet.{w}) (μ : M �
   rw [chainComplexPairing, HomologicalComplex.comp_f, this,
     SSet.ιChainComplex_chainComplexFunctor_map_app_f]
 
-/-- The chain map `𝟙 ⊗ C(X; S) ⟶ C(X; S)` induced by the left unitor of `S` is, in each degree,
-the left unitor of the object of chains. -/
+/-- The chain map $`\mathbb{1} \otimes C(X; S) \longrightarrow C(X; S)` induced by the left unitor
+of {name}`S` is, in each degree, the left unitor of the object of chains. -/
 @[simp]
 lemma chainComplexPairing_leftUnitor_hom_f (X : SSet.{w}) (S : C) (n : ℕ) :
     (X.chainComplexPairing (λ_ S).hom).f n = (λ_ ((X.chainComplex S).X n)).hom := by
@@ -179,8 +191,8 @@ lemma chainComplexPairing_naturality {X Y : SSet.{w}} (f : X ⟶ Y) (μ : M ⊗ 
       (((chainComplexFunctor C).map μ).app Y)).trans
       (congrArg (_ ≫ ·) (((chainComplexFunctor C).map μ).naturality f))
 
-/-- Pushing the chain map induced by a coefficient pairing `μ` forward along a coefficient
-morphism `g : P ⟶ P'` is the chain map induced by the pairing `μ ≫ g`. -/
+/-- Pushing the chain map induced by a coefficient pairing {lean}`μ` forward along a coefficient
+morphism $`g : P \longrightarrow P'` is the chain map induced by the pairing $`\mu \gg g`. -/
 @[reassoc (attr := simp)]
 lemma chainComplexPairing_comp_chainComplexFunctor_map_app (X : SSet.{w}) (μ : M ⊗ S ⟶ P)
     {P' : C} (g : P ⟶ P') :
@@ -188,8 +200,9 @@ lemma chainComplexPairing_comp_chainComplexFunctor_map_app (X : SSet.{w}) (μ : 
       X.chainComplexPairing (μ ≫ g) := by
   simp [chainComplexPairing]
 
-/-- Precomposing the chain map induced by a coefficient pairing `μ'` with the chain map induced by
-a coefficient morphism `g : S ⟶ S'` is the chain map induced by the pairing `(M ◁ g) ≫ μ'`. -/
+/-- Precomposing the chain map induced by a coefficient pairing {lean}`μ'` with the chain map
+induced by a coefficient morphism $`g : S \longrightarrow S'` is the chain map induced by the
+pairing {lean}`(M ◁ g) ≫ μ'`. -/
 @[reassoc (attr := simp)]
 lemma whiskerLeft_chainComplexFunctor_map_app_comp_chainComplexPairing (X : SSet.{w}) {S' : C}
     (g : S ⟶ S') (μ' : M ⊗ S' ⟶ P) :
@@ -203,9 +216,10 @@ lemma whiskerLeft_chainComplexFunctor_map_app_comp_chainComplexPairing (X : SSet
   simp [ιChainComplex_chainComplexFunctorObjCompMapIso_inv_app_f_assoc X (tensorLeft M),
     ← MonoidalCategory.whiskerLeft_comp_assoc]
 
-/-- Precomposing the chain map induced by a coefficient pairing `μ'` with the chain map
-`g ▷ C(X; S) : M ⊗ C(X; S) ⟶ M' ⊗ C(X; S)` induced by a coefficient morphism `g : M ⟶ M'` is the
-chain map induced by the pairing `(g ▷ S) ≫ μ'`. -/
+/-- Precomposing the chain map induced by a coefficient pairing {lean}`μ'` with the chain map
+$`g \triangleright C(X; S) : M \otimes C(X; S) \longrightarrow M' \otimes C(X; S)` induced by a
+coefficient morphism $`g : M \longrightarrow M'` is the chain map induced by the pairing
+{lean}`(g ▷ S) ≫ μ'`. -/
 @[reassoc (attr := simp)]
 lemma whiskerRight_comp_chainComplexPairing (X : SSet.{w}) {M' : C}
     [∀ J : Type w, PreservesColimitsOfShape (Discrete J) (tensorLeft M')] (g : M ⟶ M')

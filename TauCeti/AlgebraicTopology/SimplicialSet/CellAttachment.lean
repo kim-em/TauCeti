@@ -11,15 +11,17 @@ import Mathlib.AlgebraicTopology.SimplicialSet.Skeleton
 import TauCeti.AlgebraicTopology.SimplicialSet.StdSimplex
 import TauCeti.CategoryTheory.Subfunctor.Pushout
 
+set_option doc.verso true
+
 /-!
 # Attaching a single simplex
 
 A maximal nondegenerate simplex can be removed from a simplicial set, together with
 its degeneracies. The original simplicial set is recovered by attaching the standard simplex
 to the resulting subcomplex along its boundary. This is the single-cell decomposition used in
-Lurie's *Higher Topos Theory*, Corollary 4.4.2.4. The proof uses Mathlib's
-`SSet.relativeCellComplexOfMono.Cell.preimage_map` and Tau Ceti's
-`CategoryTheory.Subfunctor.isPushout_preimage`.
+Lurie's _Higher Topos Theory_, Corollary 4.4.2.4. The proof uses Mathlib's
+{name}`SSet.relativeCellComplexOfMono.Cell.preimage_map` and Tau Ceti's
+{name}`CategoryTheory.Subfunctor.isPushout_preimage`.
 -/
 
 public section
@@ -118,9 +120,9 @@ theorem exists_isPushout_boundary_of_isMax (x : K.nonDegenerate n)
   let ⟨t, ht⟩ := isPushout_eraseSimplex x hx
   ⟨eraseSimplex x, t, ht⟩
 
-/-- If there are finitely many nondegenerate `n`-simplices, one can attach a maximal
-nondegenerate `n`-simplex along its boundary to a subcomplex with strictly fewer
-nondegenerate `n`-simplices. -/
+/-- If there are finitely many nondegenerate {lean}`n`-simplices, one can attach a maximal
+nondegenerate {lean}`n`-simplex along its boundary to a subcomplex with strictly fewer
+nondegenerate {lean}`n`-simplices. -/
 theorem exists_isPushout_boundary_and_card_lt_of_isMax [Finite (K.nonDegenerate n)]
     (x : K.nonDegenerate n) (hx : IsMax (N.mk x.val x.property)) :
     ∃ (A : K.Subcomplex) (t : (∂Δ[n] : SSet.{u}) ⟶ A),

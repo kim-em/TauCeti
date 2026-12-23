@@ -8,52 +8,58 @@ module
 public import Mathlib.Data.ENat.Lattice
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Simplex.Basic
 import Mathlib.Data.Nat.Cast.Order.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dimension of an abstract simplicial complex
 
 The dimension of a simplicial complex is the supremum of the dimensions of its faces, where a
-face with `k + 1` vertices has dimension `k`. This file defines that dimension for
-`PreAbstractSimplicialComplex` (Mathlib's downward-closed collection of nonempty finite faces,
-no singleton requirement) and for `AbstractSimplicialComplex`.
+face with $`k + 1` vertices has dimension $`k`. This file defines that dimension for
+{name}`PreAbstractSimplicialComplex` (Mathlib's downward-closed collection of nonempty finite faces,
+no singleton requirement) and for {name}`AbstractSimplicialComplex`.
 
-Following the convention Mathlib uses for `Order.krullDim`, the dimension takes values in
-`WithBot ℕ∞`: the empty complex `⊥` has dimension `⊥` (the "`-1`" of the void complex), a complex
-whose faces have unbounded cardinality has dimension `⊤`, and a finite-dimensional nonempty complex
-has an honest natural-number dimension. Combinatorial manifolds are indexed by this dimension: a
-combinatorial `n`-sphere or `n`-ball is an `n`-dimensional complex, and the boundary of the
-standard `(n + 1)`-simplex — computed here to have dimension `n` — is the model combinatorial
-`n`-sphere.
+Following the convention Mathlib uses for
+{name (scope := "Mathlib.Order.KrullDimension")}`Order.krullDim`, the dimension takes values in
+{lean}`WithBot ℕ∞`: the empty complex $`\bot` has dimension $`\bot` (the "$`-1`" of the void
+complex), a complex whose faces have unbounded cardinality has dimension {lean}`(⊤ : WithBot ℕ∞)`,
+and a finite-dimensional nonempty complex has an honest natural-number dimension. Combinatorial
+manifolds are indexed by this dimension: a combinatorial $`n`-sphere or $`n`-ball is an
+$`n`-dimensional complex, and the boundary of the standard $`(n + 1)`-simplex — computed here to
+have dimension $`n` — is the model combinatorial $`n`-sphere.
 
-The definitions follow Rourke--Sanderson, *Introduction to Piecewise-Linear Topology*, Chapter 2.
+The definitions follow Rourke--Sanderson, _Introduction to Piecewise-Linear Topology_, Chapter 2.
 
 ## Main definitions
 
-* `PreAbstractSimplicialComplex.dimension`: the dimension of a precomplex.
-* `AbstractSimplicialComplex.dimension`: the dimension of an abstract complex.
+* {forward}`PreAbstractSimplicialComplex.dimension`: the dimension of a precomplex.
+* {forward}`AbstractSimplicialComplex.dimension`: the dimension of an abstract complex.
 
 ## Main results
 
-* `PreAbstractSimplicialComplex.le_dimension`: every face's dimension bounds the complex's.
-* `PreAbstractSimplicialComplex.dimension_le_iff`: the dimension is bounded exactly when
+* {forward}`PreAbstractSimplicialComplex.le_dimension`: every face's dimension bounds the complex's.
+* {forward}`PreAbstractSimplicialComplex.dimension_le_iff`: the dimension is bounded exactly when
   every face's dimension is.
-* `PreAbstractSimplicialComplex.dimension_mono`: dimension is monotone in the complex.
-* `PreAbstractSimplicialComplex.dimension_map_of_injective`: injective relabeling preserves
+* {forward}`PreAbstractSimplicialComplex.dimension_mono`: dimension is monotone in the complex.
+* {forward}`PreAbstractSimplicialComplex.dimension_map_of_injective`: injective relabeling preserves
   dimension.
-* `PreAbstractSimplicialComplex.dimension_eq_bot_iff`: only the void complex has dimension
-  `⊥`.
-* `PreAbstractSimplicialComplex.dimension_eq_top_iff` /
-  `dimension_lt_top_iff`: infinite dimension means that face cardinalities are unbounded, while
-  finite dimension means that they have a uniform natural-number bound.
-* `PreAbstractSimplicialComplex.dimension_le_card_sub_one`: a finite set containing every
+* {forward}`PreAbstractSimplicialComplex.dimension_eq_bot_iff`: only the void complex has dimension
+  $`\bot`.
+* {forward}`PreAbstractSimplicialComplex.dimension_eq_top_iff` /
+  {forward_lean (ns := AbstractSimplicialComplex)}`dimension_lt_top_iff`: infinite dimension means
+  that face cardinalities are unbounded, while finite dimension means that they have a uniform
+  natural-number bound.
+* {forward}`PreAbstractSimplicialComplex.dimension_le_card_sub_one`: a finite set containing every
   face gives an explicit dimension bound.
-* `PreAbstractSimplicialComplex.exists_face_card_eq_of_dimension_eq`: a finite natural-number
-  dimension is attained by a face.
-* `PreAbstractSimplicialComplex.dimension_top_eq_top_of_infinite`: the full complex on an
+* {forward}`PreAbstractSimplicialComplex.exists_face_card_eq_of_dimension_eq`: a finite
+  natural-number dimension is attained by a face.
+* {forward}`PreAbstractSimplicialComplex.dimension_top_eq_top_of_infinite`: the full complex on an
   infinite vertex type has infinite dimension.
-* `PreAbstractSimplicialComplex.dimension_simplex` /
-  `PreAbstractSimplicialComplex.dimension_simplexBoundary`: the dimensions of the standard
-  simplex on `V` (namely `V.card - 1`) and of its boundary (namely `V.card - 2`).
+* {forward}`PreAbstractSimplicialComplex.dimension_simplex` /
+  {forward}`PreAbstractSimplicialComplex.dimension_simplexBoundary`: the dimensions of the standard
+  simplex on $`V` (namely $`\operatorname{card}(V) - 1`) and of its boundary (namely
+  $`\operatorname{card}(V) - 2`).
 -/
 
 public section
@@ -64,9 +70,10 @@ namespace PreAbstractSimplicialComplex
 
 variable {ι : Type*}
 
-/-- The **dimension** of a pre-abstract simplicial complex: the supremum, over its faces `σ`, of
-the face dimension `σ.card - 1`. It takes values in `WithBot ℕ∞`, so the void complex has dimension
-`⊥` and an unbounded complex has dimension `⊤`. -/
+/-- The *dimension* of a pre-abstract simplicial complex: the supremum, over its faces $`\sigma`, of
+the face dimension $`\operatorname{card}(\sigma) - 1`. It takes values in {lean}`WithBot ℕ∞`, so the
+void complex has dimension $`\bot` and an unbounded complex has dimension {lean}`(⊤ : WithBot ℕ∞)`.
+-/
 noncomputable def dimension (K : PreAbstractSimplicialComplex ι) : WithBot ℕ∞ :=
   ⨆ σ ∈ K, ((σ.card - 1 : ℕ) : WithBot ℕ∞)
 
@@ -76,7 +83,7 @@ variable {K L : PreAbstractSimplicialComplex ι} {σ : Finset ι}
 theorem le_dimension (hσ : σ ∈ K) : ((σ.card - 1 : ℕ) : WithBot ℕ∞) ≤ dimension K :=
   le_iSup₂ (f := fun σ (_ : σ ∈ K) => ((σ.card - 1 : ℕ) : WithBot ℕ∞)) σ hσ
 
-/-- The dimension of a complex is bounded by `n` exactly when every face's dimension is. -/
+/-- The dimension of a complex is bounded by {lean}`n` exactly when every face's dimension is. -/
 theorem dimension_le_iff {n : WithBot ℕ∞} :
     dimension K ≤ n ↔ ∀ σ ∈ K, ((σ.card - 1 : ℕ) : WithBot ℕ∞) ≤ n := by
   simp only [dimension, iSup_le_iff]
@@ -115,13 +122,13 @@ theorem dimension_map_of_injective {κ : Type*} [DecidableEq κ]
     rw [← Finset.card_image_iff.mpr hf.injOn]
     exact le_dimension hmem
 
-/-- The void complex has dimension `⊥`. -/
+/-- The void complex has dimension $`\bot`. -/
 @[simp]
 theorem dimension_bot : dimension (⊥ : PreAbstractSimplicialComplex ι) = ⊥ := by
   rw [eq_bot_iff, dimension_le_iff]
   exact fun _ hσ => hσ.elim
 
-/-- Only the void complex has dimension `⊥`: any face contributes a nonnegative dimension. -/
+/-- Only the void complex has dimension $`\bot`: any face contributes a nonnegative dimension. -/
 @[simp]
 theorem dimension_eq_bot_iff : dimension K = ⊥ ↔ K = ⊥ := by
   refine ⟨fun h => eq_bot_iff.mpr fun σ hσ => ?_, fun h => h ▸ dimension_bot⟩
@@ -150,8 +157,8 @@ theorem dimension_eq_top_iff :
     · exact_mod_cast (by omega : n ≤ σ.card - 1)
     · exact le_dimension hσK
 
-/-- A complex has dimension below `⊤` exactly when its face cardinalities have a uniform natural
-number bound. -/
+/-- A complex has dimension below {lean}`(⊤ : WithBot ℕ∞)` exactly when its face cardinalities have
+a uniform natural number bound. -/
 @[simp]
 theorem dimension_lt_top_iff :
     dimension K < ⊤ ↔ ∃ n : ℕ, ∀ σ ∈ K, σ.card ≤ n := by
@@ -165,7 +172,7 @@ theorem dimension_lt_top_iff :
     obtain ⟨σ, hσK, hcard⟩ := h (n + 1)
     exact (Nat.not_succ_le_self n) (hcard.trans (hn σ hσK))
 
-/-- If a precomplex has finite natural-number dimension `n`, some face has exactly `n + 1`
+/-- If a precomplex has finite natural-number dimension {lean}`n`, some face has exactly $`n + 1`
 vertices. -/
 theorem exists_face_card_eq_of_dimension_eq {n : ℕ}
     (h : dimension K = (n : WithBot ℕ∞)) : ∃ σ ∈ K, σ.card = n + 1 := by
@@ -199,21 +206,21 @@ theorem exists_face_card_eq_of_dimension_eq {n : ℕ}
         exact_mod_cast (show ¬n + 1 ≤ n by omega)
       exact hnot hle
 
-/-- If every face of a complex is contained in a finite set `V`, then its dimension is at most
-`V.card - 1`. -/
+/-- If every face of a complex is contained in a finite set {lean}`V`, then its dimension is at most
+{lean}`V.card - 1`. -/
 theorem dimension_le_card_sub_one {V : Finset ι} (hV : ∀ σ ∈ K, σ ⊆ V) :
     dimension K ≤ ((V.card - 1 : ℕ) : WithBot ℕ∞) := by
   rw [dimension_le_iff]
   intro σ hσ
   exact_mod_cast Nat.sub_le_sub_right (Finset.card_le_card (hV σ hσ)) 1
 
-/-- A complex carried by a finite set of vertices has dimension below `⊤`. -/
+/-- A complex carried by a finite set of vertices has dimension below {lean}`(⊤ : WithBot ℕ∞)`. -/
 theorem dimension_lt_top_of_finite_vertices {V : Finset ι} (hV : ∀ σ ∈ K, σ ⊆ V) :
     dimension K < ⊤ :=
   (dimension_le_card_sub_one hV).trans_lt
     (WithBot.coe_lt_coe.mpr (ENat.natCast_lt_top (V.card - 1)))
 
-/-- A complex on a finite vertex type has dimension below `⊤`. -/
+/-- A complex on a finite vertex type has dimension below {lean}`(⊤ : WithBot ℕ∞)`. -/
 theorem dimension_lt_top_of_finite [Finite ι] : dimension K < ⊤ := by
   let _ := Fintype.ofFinite ι
   exact dimension_lt_top_of_finite_vertices (V := Finset.univ) fun _ _ => Finset.subset_univ _
@@ -228,15 +235,16 @@ theorem dimension_top_eq_top_of_infinite [Infinite ι] :
   refine ⟨σ, Finset.card_pos.mp (by omega), ?_⟩
   omega
 
-/-- The dimension of the standard simplex on a nonempty vertex set `V` is `V.card - 1`. -/
+/-- The dimension of the standard simplex on a nonempty vertex set {lean}`V` is {lean}`V.card - 1`.
+-/
 @[simp]
 theorem dimension_simplex {V : Finset ι} (hV : V.Nonempty) :
     dimension (simplex V) = ((V.card - 1 : ℕ) : WithBot ℕ∞) := by
   refine le_antisymm (dimension_le_iff.mpr fun σ hσ => ?_) (le_dimension (self_mem_simplex.mpr hV))
   exact_mod_cast Nat.sub_le_sub_right (Finset.card_le_card (mem_simplex.mp hσ).2) 1
 
-/-- The dimension of the boundary of the standard simplex on a vertex set `V` with at least two
-vertices is `V.card - 2`. -/
+/-- The dimension of the boundary of the standard simplex on a vertex set {lean}`V` with at least
+two vertices is {lean}`V.card - 2`. -/
 @[simp]
 theorem dimension_simplexBoundary {V : Finset ι} (hV : 1 < V.card) :
     dimension (simplexBoundary V) = ((V.card - 2 : ℕ) : WithBot ℕ∞) := by
@@ -258,7 +266,7 @@ namespace AbstractSimplicialComplex
 
 variable {ι : Type*}
 
-/-- The **dimension** of an abstract simplicial complex, defined through its underlying
+/-- The *dimension* of an abstract simplicial complex, defined through its underlying
 precomplex. -/
 noncomputable def dimension (K : AbstractSimplicialComplex ι) : WithBot ℕ∞ :=
   PreAbstractSimplicialComplex.dimension K.toPreAbstractSimplicialComplex
@@ -275,7 +283,8 @@ variable {K L : AbstractSimplicialComplex ι} {σ : Finset ι}
 theorem le_dimension (hσ : σ ∈ K) : ((σ.card - 1 : ℕ) : WithBot ℕ∞) ≤ dimension K :=
   PreAbstractSimplicialComplex.le_dimension (mem_toPreAbstractSimplicialComplex.mpr hσ)
 
-/-- The dimension of an abstract complex is bounded by `n` exactly when every face's dimension is.
+/-- The dimension of an abstract complex is bounded by {lean}`n` exactly when every face's dimension
+is.
 -/
 theorem dimension_le_iff {n : WithBot ℕ∞} :
     dimension K ≤ n ↔ ∀ σ ∈ K, ((σ.card - 1 : ℕ) : WithBot ℕ∞) ≤ n :=
@@ -304,8 +313,8 @@ theorem dimension_eq_top_iff :
     obtain ⟨σ, hσ, hn⟩ := h n
     exact ⟨σ, mem_toPreAbstractSimplicialComplex.mpr hσ, hn⟩
 
-/-- An abstract simplicial complex has dimension below `⊤` exactly when its face cardinalities have
-a uniform natural-number bound. -/
+/-- An abstract simplicial complex has dimension below {lean}`(⊤ : WithBot ℕ∞)` exactly when its
+face cardinalities have a uniform natural-number bound. -/
 @[simp]
 theorem dimension_lt_top_iff :
     dimension K < ⊤ ↔ ∃ n : ℕ, ∀ σ ∈ K, σ.card ≤ n := by
@@ -317,8 +326,8 @@ theorem dimension_lt_top_iff :
   · rintro ⟨n, hn⟩
     exact ⟨n, fun σ hσ => hn σ (mem_toPreAbstractSimplicialComplex.mp hσ)⟩
 
-/-- If every face of an abstract simplicial complex is contained in a finite set `V`, then its
-dimension is at most `V.card - 1`. -/
+/-- If every face of an abstract simplicial complex is contained in a finite set {lean}`V`, then its
+dimension is at most {lean}`V.card - 1`. -/
 theorem dimension_le_card_sub_one {V : Finset ι} (hV : ∀ σ ∈ K, σ ⊆ V) :
     dimension K ≤ ((V.card - 1 : ℕ) : WithBot ℕ∞) := by
   rw [← dimension_toPreAbstractSimplicialComplex]
@@ -326,14 +335,16 @@ theorem dimension_le_card_sub_one {V : Finset ι} (hV : ∀ σ ∈ K, σ ⊆ V) 
   intro σ hσ
   exact hV σ (mem_toPreAbstractSimplicialComplex.mp hσ)
 
-/-- An abstract simplicial complex carried by a finite set of vertices has dimension below `⊤`. -/
+/-- An abstract simplicial complex carried by a finite set of vertices has dimension below
+{lean}`(⊤ : WithBot ℕ∞)`. -/
 theorem dimension_lt_top_of_finite_vertices {V : Finset ι} (hV : ∀ σ ∈ K, σ ⊆ V) :
     dimension K < ⊤ := by
   rw [← dimension_toPreAbstractSimplicialComplex]
   exact PreAbstractSimplicialComplex.dimension_lt_top_of_finite_vertices (V := V)
     fun σ hσ => hV σ (mem_toPreAbstractSimplicialComplex.mp hσ)
 
-/-- An abstract simplicial complex on a finite vertex type has dimension below `⊤`. -/
+/-- An abstract simplicial complex on a finite vertex type has dimension below
+{lean}`(⊤ : WithBot ℕ∞)`. -/
 theorem dimension_lt_top_of_finite [Finite ι] : dimension K < ⊤ := by
   rw [← dimension_toPreAbstractSimplicialComplex]
   exact PreAbstractSimplicialComplex.dimension_lt_top_of_finite
@@ -350,7 +361,7 @@ end AbstractSimplicialComplex
 
 namespace TauCeti.PreAbstractSimplicialComplex
 
-/-- A nonempty family of generators with `n + 1` vertices generates an `n`-dimensional
+/-- A nonempty family of generators with $`n + 1` vertices generates an {lean}`n`-dimensional
 precomplex. -/
 theorem dimension_ofGenerators {ι : Type*} {T : Set (Finset ι)} {n : ℕ}
     (hcard : ∀ t ∈ T, t.card = n + 1) (hne : T.Nonempty) :
@@ -369,7 +380,8 @@ end TauCeti.PreAbstractSimplicialComplex
 
 namespace TauCeti.AbstractSimplicialComplex
 
-/-- A nonempty family of generators with `n + 1` vertices generates an `n`-dimensional complex. -/
+/-- A nonempty family of generators with $`n + 1` vertices generates an {lean}`n`-dimensional
+complex. -/
 theorem dimension_ofGenerators {ι : Type*} {T : Set (Finset ι)}
     {hcover : ∀ v, ∃ t ∈ T, v ∈ t} {n : ℕ}
     (hcard : ∀ t ∈ T, t.card = n + 1) (hne : T.Nonempty) :

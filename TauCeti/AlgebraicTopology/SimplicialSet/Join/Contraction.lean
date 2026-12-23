@@ -7,19 +7,23 @@ module
 
 public import TauCeti.AlgebraicTopology.SimplexCategory.JoinVertex
 public import TauCeti.AlgebraicTopology.SimplicialSet.Homotopy.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Contractions of simplicial sets shifted by a joined vertex
 
-The simplicial sets `joinVertex.op ⋙ X` and `vertexJoin.op ⋙ X` contract towards their
+The simplicial sets {lean}`joinVertex.op ⋙ X` and {lean}`vertexJoin.op ⋙ X` contract towards their
 last and initial vertices respectively. The cylinder maps restrict simplices along the
 ordinal collapse maps and commute with every simplicial restriction.
 
-* `SSet.joinVertexContraction` is the identity at time zero.
-* `SSet.vertexJoinContraction` is the identity at time one.
-* Their other endpoints evaluate the distinguished vertex and take its total degeneracy,
-  through `joinVertexEvaluation`/`vertexJoinEvaluation` and
-  `joinVertexDegeneracy`/`vertexJoinDegeneracy`.
+* {forward}`SSet.joinVertexContraction` is the identity at time zero.
+* {forward}`SSet.vertexJoinContraction` is the identity at time one.
+* Their other endpoints evaluate the distinguished vertex and take its total degeneracy, through
+  {forward (full := SSet.joinVertexEvaluation)}`joinVertexEvaluation`/{forward (full := SSet.vertexJoinEvaluation)}`vertexJoinEvaluation`
+  and
+  {forward (full := SSet.joinVertexDegeneracy)}`joinVertexDegeneracy`/{forward (full := SSet.vertexJoinDegeneracy)}`vertexJoinDegeneracy`.
 * Their `*_app_apply` lemmas evaluate them without unfolding their definitions.
 -/
 
@@ -124,7 +128,7 @@ def joinVertexEvaluation (X : SSet.{u}) :
     exact (X.map_comp _ _).symm.trans
       (congrArg (fun g ↦ X.map g.op) (joinVertexInr_comp_joinVertex_map f.unop))
 
-/-- The totally degenerate shifted simplex associated to a vertex of `X`. -/
+/-- The totally degenerate shifted simplex associated to a vertex of {lean}`X`. -/
 def joinVertexDegeneracy (X : SSet.{u}) :
     (Functor.const _).obj (X _⦋0⦌) ⟶ joinVertex.op ⋙ X where
   app m := X.map (SimplexCategory.const (joinVertex.obj m.unop) ⦋0⦌ 0).op
@@ -169,7 +173,7 @@ lemma vertexJoinEvaluation_app_apply {n : ℕ} (σ : X _⦋n + 1⦌) :
   change rev.map (SimplexCategory.const ⦋0⦌ ⦋n + 1⦌ (Fin.last (n + 1))) = _
   rw [rev_map_const, Fin.rev_last]
 
-/-- The reversed total degeneracy is the same totally degenerate simplex of `X`. -/
+/-- The reversed total degeneracy is the same totally degenerate simplex of {lean}`X`. -/
 @[simp]
 lemma vertexJoinDegeneracy_app_apply {n : ℕ} (x : X _⦋0⦌) :
     dsimp% (vertexJoinDegeneracy X).app (op ⦋n⦌) x =
@@ -204,8 +208,9 @@ lemma vertexJoinDegeneracy_evaluation :
       (opFunctor.map_id _))
 
 variable (X) in
-/-- The contraction of `joinVertex.op ⋙ X` towards the last vertices: the simplex `(σ, e)` of
-`(joinVertex.op ⋙ X) ⊗ Δ[1]` goes to the restriction of `σ` along `joinVertexCollapse e`. -/
+/-- The contraction of {lean}`joinVertex.op ⋙ X` towards the last vertices: the simplex
+$`(\sigma, e)` of {lean}`(joinVertex.op ⋙ X) ⊗ Δ[1]` goes to the restriction of {name}`σ` along
+{forward_lean}`joinVertexCollapse e`. -/
 noncomputable def joinVertexContraction : (joinVertex.op ⋙ X) ⊗ Δ[1] ⟶ joinVertex.op ⋙ X where
   app m := TypeCat.ofHom fun z ↦
     X.map (joinVertexCollapse (n := m.unop.len) (stdSimplex.objEquiv z.2)).op z.1
@@ -256,8 +261,9 @@ lemma ι₁_joinVertexContraction :
   exact h.trans (congrArg _ (congrArg _ (ι₁_app_fst σ)))
 
 variable (X) in
-/-- The contraction of `vertexJoin.op ⋙ X` towards the initial vertices: the simplex `(σ, e)` of
-`(vertexJoin.op ⋙ X) ⊗ Δ[1]` goes to the restriction of `σ` along `vertexJoinCollapse e`. -/
+/-- The contraction of {lean}`vertexJoin.op ⋙ X` towards the initial vertices: the simplex
+$`(\sigma, e)` of {lean}`(vertexJoin.op ⋙ X) ⊗ Δ[1]` goes to the restriction of {name}`σ` along
+{forward_lean}`vertexJoinCollapse e`. -/
 noncomputable def vertexJoinContraction : (vertexJoin.op ⋙ X) ⊗ Δ[1] ⟶ vertexJoin.op ⋙ X :=
   -- Opposite turns `joinVertex.op ⋙ X.op` into `vertexJoin.op ⋙ X` by definition.
   (vertexJoin.op ⋙ X) ◁ (stdSimplex.opIso ⦋1⦌).inv ≫

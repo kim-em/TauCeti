@@ -8,28 +8,30 @@ module
 public import TauCeti.AlgebraicTopology.SimplexCategory.OrdinalSum
 public import TauCeti.AlgebraicTopology.SimplexCategory.EndpointPreserving
 
+set_option doc.verso true
+
 /-!
 # Ordinal sum on endpoint-preserving ordinals
 
-Appending an arbitrary finite ordinal to a bottom-preserving ordinal preserves the
-bottom; prepending one to a top-preserving ordinal preserves the top. These give
-functors `Δ_⊥ × Δ₊ ⥤ Δ_⊥` and `Δ₊ × Δ_⊤ ⥤ Δ_⊤`, including the empty ordinal in
-the unrestricted factor. They are the ordinal-sum operations used for horizontal
-composition involving an endomorphism at `+` in the simplex model of the free
-adjunction. Factor order matters: vertices of the bottom-preserving factor come
-first, and those of the top-preserving factor come last. The functor definitions
-compute on objects so that their maps have these concrete ordinal boundaries;
-the underlying maps are characterized by the exported formulas.
+Appending an arbitrary finite ordinal to a bottom-preserving ordinal preserves the bottom;
+prepending one to a top-preserving ordinal preserves the top. These give functors
+$`\Delta_\bot \times \Delta_+ \to \Delta_\bot` and $`\Delta_+ \times \Delta_\top \to \Delta_\top`,
+including the empty ordinal in the unrestricted factor. They are the ordinal-sum operations used for
+horizontal composition involving an endomorphism at $`+` in the simplex model of the free
+adjunction. Factor order matters: vertices of the bottom-preserving factor come first, and those of
+the top-preserving factor come last. The functor definitions compute on objects so that their maps
+have these concrete ordinal boundaries; the underlying maps are characterized by the exported
+formulas.
 
 The underlying ordinal sums are restrictions of Robin Carlier's monoidal structure
-on `AugmentedSimplexCategory` in Mathlib.
+on {name}`AugmentedSimplexCategory` in Mathlib.
 
 ## References
 
-* S. Schanuel and R. Street, *The free adjunction*, Cahiers de Topologie et
-  Géométrie Différentielle Catégoriques **27** (1986), pp. 81–83.
+* S. Schanuel and R. Street, _The free adjunction_, Cahiers de Topologie et
+  Géométrie Différentielle Catégoriques *27* (1986), pp. 81–83.
 * E. Riehl and D. Verity, *Homotopy coherent adjunctions and the formal theory of
-  monads*, Advances in Mathematics **286** (2016), §3.3.
+  monads*, Advances in Mathematics *286* (2016), §3.3.
 -/
 
 public section
@@ -134,7 +136,7 @@ lemma len_ordinalSum_obj (X : BotPreserving) (A : AugmentedSimplexCategory) :
   len_ordinalSumRightObj X.obj A
 
 /-- A vertex index in a bottom-preserving right ordinal sum is strictly less than
-`X.obj.len + A.card + 1`. -/
+{lean}`X.obj.len + A.card + 1`. -/
 lemma val_lt_of_ordinalSum_obj {X : BotPreserving} {A : AugmentedSimplexCategory}
     (i : Fin ((ordinalSum.obj (X, A)).obj.len + 1)) :
     i.val < X.obj.len + A.card + 1 :=
@@ -145,7 +147,7 @@ lemma ordinalSum_map_hom {X Y : BotPreserving} {A B : AugmentedSimplexCategory}
     (p : (X, A) ⟶ (Y, B)) :
     (ordinalSum.map p).hom = ordinalSumRight.map (p.1.hom ×ₘ p.2) := (rfl)
 
-/-- On vertices in the bottom-preserving block, `BotPreserving.ordinalSum.map` evaluates
+/-- On vertices in the bottom-preserving block, {lean}`BotPreserving.ordinalSum.map` evaluates
 the first factor for any morphism of augmented ordinals. -/
 lemma ordinalSum_map_toOrderHom_val_of_le {X Y : BotPreserving}
     {A B : AugmentedSimplexCategory} (f : X ⟶ Y) (g : A ⟶ B)
@@ -155,7 +157,7 @@ lemma ordinalSum_map_toOrderHom_val_of_le {X Y : BotPreserving}
   rw [ordinalSum_map_hom]
   exact ordinalSumRight_map_toOrderHom_val_of_le f.hom g i hi
 
-/-- On vertices strictly after the bottom-preserving block, `BotPreserving.ordinalSum.map`
+/-- On vertices strictly after the bottom-preserving block, {lean}`BotPreserving.ordinalSum.map`
 evaluates the shifted augmented-ordinal map. -/
 lemma ordinalSum_map_toOrderHom_val_of_lt {X Y : BotPreserving}
     {A B : AugmentedSimplexCategory} (f : X ⟶ Y) (g : A ⟶ B)
@@ -212,13 +214,13 @@ lemma len_ordinalSum_obj (A : AugmentedSimplexCategory) (X : TopPreserving) :
   len_ordinalSumLeftObj X.obj A
 
 /-- A vertex index in a top-preserving left ordinal sum is strictly less than
-`A.card + X.obj.len + 1`. -/
+{lean}`A.card + X.obj.len + 1`. -/
 lemma val_lt_of_ordinalSum_obj {A : AugmentedSimplexCategory} {X : TopPreserving}
     (i : Fin ((ordinalSum.obj (A, X)).obj.len + 1)) :
     i.val < A.card + X.obj.len + 1 :=
   val_lt_of_ordinalSumLeftObj i
 
-/-- On vertices strictly before the top-preserving block, `TopPreserving.ordinalSum.map`
+/-- On vertices strictly before the top-preserving block, {lean}`TopPreserving.ordinalSum.map`
 evaluates the augmented-ordinal map. -/
 lemma ordinalSum_map_toOrderHom_val_of_lt {A B : AugmentedSimplexCategory}
     {X Y : TopPreserving} (f : A ⟶ B) (g : X ⟶ Y)
@@ -228,7 +230,7 @@ lemma ordinalSum_map_toOrderHom_val_of_lt {A B : AugmentedSimplexCategory}
   rw [ordinalSum_map_hom]
   exact ordinalSumLeft_map_toOrderHom_val_of_lt f g.hom i hi
 
-/-- On vertices in the top-preserving block, `TopPreserving.ordinalSum.map` evaluates the
+/-- On vertices in the top-preserving block, {lean}`TopPreserving.ordinalSum.map` evaluates the
 shifted second factor for any morphism of augmented ordinals. -/
 lemma ordinalSum_map_toOrderHom_val_of_ge {A B : AugmentedSimplexCategory}
     {X Y : TopPreserving} (f : A ⟶ B) (g : X ⟶ Y)
@@ -239,7 +241,7 @@ lemma ordinalSum_map_toOrderHom_val_of_ge {A B : AugmentedSimplexCategory}
   rw [ordinalSum_map_hom]
   exact ordinalSumLeft_map_toOrderHom_val_of_ge f g.hom i hi
 
-/-- Including top-preserving ordinal sum into `AugmentedSimplexCategory` gives the
+/-- Including top-preserving ordinal sum into {name}`AugmentedSimplexCategory` gives the
 augmented tensor product of maps, up to the object boundary identifications. -/
 lemma inclusion_map_ordinalSum_heq {A B : AugmentedSimplexCategory} {X Y : TopPreserving}
     (f : A ⟶ B) (g : X ⟶ Y) :

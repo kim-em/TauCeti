@@ -9,27 +9,30 @@ public import TauCeti.AlgebraicTopology.SimplicialComplex.IsCone
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Coordinates
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Map
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Restriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Indexed joins of abstract simplicial complexes
 
-For a family of types `A : ι → Type*`, the indexed join is the abstract simplicial complex on
-`Σ i, A i` whose faces are the nonempty finite sets containing at most one vertex over each
-index.  We give its face and barycentric-coordinate descriptions, its functoriality in the
-family, and the inclusions of the subjoins supported on finite sets of indices.  Finally,
-adjoining a vertex over a fresh index makes a finite vertex restriction of the join a cone.
+For a family of types $`A : \iota \to \mathrm{Type}_*`, the indexed join is the abstract simplicial
+complex on $`\Sigma i, A i` whose faces are the nonempty finite sets containing at most one vertex
+over each index. We give its face and barycentric-coordinate descriptions, its functoriality in the
+family, and the inclusions of the subjoins supported on finite sets of indices. Finally, adjoining a
+vertex over a fresh index makes a finite vertex restriction of the join a cone.
 
 ## Main definitions
 
-* `TauCeti.indexedJoin`: the join of a type-valued family.
-* `TauCeti.indexedJoinMap`: maps induced by injective changes of indices and family maps.
-* `TauCeti.finiteSubjoin`: the join restricted to a finite set of indices.
-* `TauCeti.subjoinInclusion`: the simplicial inclusion of the join on a subset of indices.
+* {forward}`TauCeti.indexedJoin`: the join of a type-valued family.
+* {forward}`TauCeti.indexedJoinMap`: maps induced by injective changes of indices and family maps.
+* {forward}`TauCeti.finiteSubjoin`: the join restricted to a finite set of indices.
+* {forward}`TauCeti.subjoinInclusion`: the simplicial inclusion of the join on a subset of indices.
 
 ## Main results
 
-* `TauCeti.isCone_restrict_indexedJoin_insert`: adjoining a vertex over a fresh index makes a
-  finite vertex restriction of an indexed join a cone.
+* {forward}`TauCeti.isCone_restrict_indexedJoin_insert`: adjoining a vertex over a fresh index makes
+  a finite vertex restriction of an indexed join a cone.
 -/
 
 public section
@@ -48,8 +51,9 @@ variable {ι : Type u} {κ : Type u₁} {μ : Type u₂}
 
 attribute [local instance] Classical.decEq
 
-/-- The indexed join of a family of types.  Its vertices are pairs `⟨i, a⟩`, and a nonempty
-finite set is a face exactly when it contains at most one vertex with each first coordinate. -/
+/-- The indexed join of a family of types. Its vertices are pairs $`\langle i, a\rangle`, and a
+nonempty finite set is a face exactly when it contains at most one vertex with each first
+coordinate. -/
 def indexedJoin (A : ι → Type v) : AbstractSimplicialComplex (Σ i, A i) where
   faces := {σ | σ.Nonempty ∧ Set.InjOn Sigma.fst (σ : Set (Σ i, A i))}
   isRelLowerSet_faces := by

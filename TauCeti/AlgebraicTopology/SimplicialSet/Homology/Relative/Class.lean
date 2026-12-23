@@ -9,19 +9,25 @@ public import Mathlib.AlgebraicTopology.SimplicialSet.Homology.Relative
 public import TauCeti.AlgebraicTopology.SimplicialSet.Homology.Relative.Basic
 public import TauCeti.AlgebraicTopology.SimplicialSet.Homology.One
 public import TauCeti.AlgebraicTopology.SimplicialSet.Homology.Zero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Relative classes of `1`-simplices
+# Relative classes of $`1`-simplices
 
-For a pair of simplicial sets `Q` (a monomorphism `Q.left ⟶ Q.right`), a `1`-simplex `s` of
-`Q.right` whose two faces lie in `Q.left` is a relative cycle, and so has a class
-`SSetPair.relClass₁ R Q s v₀ v₁ h₀ h₁ : R ⟶ Q.homology R 1` in relative homology with coefficients
-in `R`. This file computes its image under the connecting morphism, the difference
-`[v₁] - [v₀]` of the classes of its endpoints (`SSetPair.relClass₁_homologyδ`); proves that the
-class is natural in maps of pairs (`SSetPair.relClass₁_homologyMap`); and identifies it with the
-image of the absolute class `SSet.ιHomology₁` (in `SimplicialSet/Homology/One.lean`) when
-the two faces agree (`SSetPair.ιHomology₁_homologyπ`). The computation of the connecting morphism
-is `ShortComplex.ShortExact.δ_eq` for the short exact sequence of chain complexes of the pair.
+For a pair of simplicial sets $`Q` (a monomorphism a morphism {forward_lean}`(Q.left ⟶ Q.right)`), a
+$`1`-simplex $`s` of `Q.right` whose two faces lie in the left simplicial set of $`Q` is a relative
+cycle, and so has a class `SSetPair.relClass₁ R Q s v₀ v₁ h₀ h₁ : R ⟶ Q.homology R 1` in relative
+homology with coefficients in $`R`. This file computes its image under the connecting morphism, the
+difference $`[v_1] - [v_0]` of the classes of its endpoints
+({forward}`SSetPair.relClass₁_homologyδ`); proves that the class is natural in maps of pairs
+({forward}`SSetPair.relClass₁_homologyMap`); and identifies it with the image of the absolute class
+{name}`SSet.ιHomology₁` (in {module}`TauCeti.AlgebraicTopology.SimplicialSet.Homology.One`) when the
+two faces agree ({forward}`SSetPair.ιHomology₁_homologyπ`). The computation of the connecting
+morphism is
+{name (full := CategoryTheory.ShortComplex.ShortExact.δ_eq)}`ShortComplex.ShortExact.δ_eq` for the
+short exact sequence of chain complexes of the pair.
 
 With coproducts available, the relative cycle needs only preadditive coefficients. Its class
 and naturality also require a category with homology. The connecting-morphism calculation uses
@@ -29,11 +35,11 @@ abelian coefficients.
 
 ## Main definitions and results
 
-* `SSetPair.relClass₁`: the relative class of a `1`-simplex with faces in the subcomplex.
-* `SSetPair.relClass₁_homologyδ`: its image under the connecting morphism.
-* `SSetPair.relClass₁_homologyMap`: naturality in maps of pairs.
-* `SSetPair.ιHomology₁_homologyπ`: the image in relative homology of the absolute class of a
-  `1`-simplex with equal faces.
+* {forward}`SSetPair.relClass₁`: the relative class of a $`1`-simplex with faces in the subcomplex.
+* {forward}`SSetPair.relClass₁_homologyδ`: its image under the connecting morphism.
+* {forward}`SSetPair.relClass₁_homologyMap`: naturality in maps of pairs.
+* {forward}`SSetPair.ιHomology₁_homologyπ`: the image in relative homology of the absolute class of
+  a $`1`-simplex with equal faces.
 -/
 
 public section
@@ -74,13 +80,13 @@ lemma relClass₁_cycle :
 
 variable [CategoryWithHomology C]
 
-/-- The relative homology class of a `1`-simplex of the ambient simplicial set whose two faces
+/-- The relative homology class of a $`1`-simplex of the ambient simplicial set whose two faces
 lie in the subcomplex. -/
 def relClass₁ : R ⟶ Q.homology R 1 :=
   (Q.chainComplex R).liftCycles (Q.right.ιChainComplex s ≫ (Q.chainComplexπ R).f 1) 0
     (by simp) (relClass₁_cycle R Q s v₀ v₁ h₀ h₁) ≫ (Q.chainComplex R).homologyπ 1
 
-/-- The relative class of a `1`-simplex is the homology class of the relative cycle it defines. -/
+/-- The relative class of a $`1`-simplex is the homology class of the relative cycle it defines. -/
 lemma relClass₁_eq :
     relClass₁ R Q s v₀ v₁ h₀ h₁ =
       (Q.chainComplex R).liftCycles (Q.right.ιChainComplex s ≫ (Q.chainComplexπ R).f 1) 0
@@ -88,7 +94,7 @@ lemma relClass₁_eq :
   rw [relClass₁]
 
 variable {Q} in
-/-- A map of pairs carries a face of a `1`-simplex lying in the subcomplex to a face lying in the
+/-- A map of pairs carries a face of a $`1`-simplex lying in the subcomplex to a face lying in the
 subcomplex. -/
 lemma δ_map_eq {Q' : SSetPair.{w}} (f : Q ⟶ Q') (i : Fin 2) (v : Q.left _⦋0⦌)
     (h : Q.right.δ i s = Q.hom.app _ v) :
@@ -97,7 +103,7 @@ lemma δ_map_eq {Q' : SSetPair.{w}} (f : Q ⟶ Q') (i : Fin 2) (v : Q.left _⦋0
   exact congr($(Arrow.w f.hom).app (Opposite.op ⦋0⦌) v).symm
 
 variable {Q} in
-/-- **Naturality of the relative class of a `1`-simplex** in maps of pairs. -/
+/-- *Naturality of the relative class of a $`1`-simplex* in maps of pairs. -/
 @[reassoc (attr := simp)]
 lemma relClass₁_homologyMap {Q' : SSetPair.{w}} (f : Q ⟶ Q') :
     relClass₁ R Q s v₀ v₁ h₀ h₁ ≫ SSetPair.homologyMap f R 1 =
@@ -110,7 +116,7 @@ lemma relClass₁_homologyMap {Q' : SSetPair.{w}} (f : Q ⟶ Q') :
   rw [Category.assoc, ← HomologicalComplex.comp_f, ← chainComplexπ_naturality,
     HomologicalComplex.comp_f, ← Category.assoc, SSet.ι_chainComplexMap_f]
 
-/-- The relative class of a `1`-simplex whose two faces agree is the image of its absolute
+/-- The relative class of a $`1`-simplex whose two faces agree is the image of its absolute
 class. -/
 lemma ιHomology₁_homologyπ (h : Q.right.δ 0 s = Q.right.δ 1 s) :
     SSet.ιHomology₁ R Q.right s h ≫ Q.homologyπ R 1 = relClass₁ R Q s v₀ v₁ h₀ h₁ := by
@@ -122,7 +128,7 @@ end
 
 variable [Abelian C]
 
-/-- **The connecting morphism on the relative class of a `1`-simplex** is the difference of the
+/-- *The connecting morphism on the relative class of a $`1`-simplex* is the difference of the
 classes of its two vertices in the subcomplex. -/
 @[reassoc (attr := simp)]
 lemma relClass₁_homologyδ :

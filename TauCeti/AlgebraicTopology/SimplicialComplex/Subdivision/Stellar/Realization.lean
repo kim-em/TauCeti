@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Coordinate
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Subdivision.Stellar.Basic
 public import TauCeti.Data.Finsupp.MassTransfer
 
+set_option doc.verso true
+
 /-!
 # The barycentric identification for stellar subdivision
 
@@ -24,12 +26,12 @@ Together these give a point-set identification for the geometric realization of 
 
 ## References
 
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Springer
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Springer
   (1972), Chapter 2 (starrings and subdivisions).
 
 The coordinate construction follows the barycentric map in
-`TauCeti.AlgebraicTopology.SimplicialComplex.Subdivision.Realization`, using the same
-Mathlib `Geometry.SimplicialComplex.onFinsupp` realization.
+{module -checked}`TauCeti.AlgebraicTopology.SimplicialComplex.Subdivision.Realization`, using the
+same Mathlib {name}`Geometry.SimplicialComplex.onFinsupp` realization.
 -/
 
 public section
@@ -42,10 +44,10 @@ namespace Finset
 
 variable {ι : Type*} [DecidableEq ι] {σ : Finset ι} {v : ι}
 
-/-- Replace the coordinate vector of `v` by the normalized coordinate sum over `σ`, fixing
-all other vertices. This sum is the barycenter when `σ` is nonempty, and zero when `σ` is empty.
-On the stellar subdivision at `σ` with fresh vertex `v`, this is the barycentric realization
-map to the original polyhedron. -/
+/-- Replace the coordinate vector of {lean}`v` by the normalized coordinate sum over {lean}`σ`,
+fixing all other vertices. This sum is the barycenter when {lean}`σ` is nonempty, and zero when
+{lean}`σ` is empty. On the stellar subdivision at {lean}`σ` with fresh vertex {lean}`v`, this is the
+barycentric realization map to the original polyhedron. -/
 def stellarSubdivisionLinearMap (σ : Finset ι) (v : ι) : (ι →₀ ℝ) →ₗ[ℝ] (ι →₀ ℝ) :=
   LinearMap.id + (FunLike.evalLinearMap ℝ (ι →₀ ℝ) v).smulRight
     ((∑ i ∈ σ, Finsupp.single i ((σ.card : ℝ)⁻¹)) - Finsupp.single v 1)
@@ -65,8 +67,8 @@ theorem stellarSubdivisionLinearMap_single_of_ne {w : ι} (hw : w ≠ v) (r : �
   simp [stellarSubdivisionLinearMap, hw]
 
 omit [DecidableEq ι] in
-/-- The coordinate vector of `v` is sent to the normalized coordinate sum over `σ`,
-which is the barycenter when `σ` is nonempty, and zero when `σ` is empty. -/
+/-- The coordinate vector of {lean}`v` is sent to the normalized coordinate sum over {lean}`σ`,
+which is the barycenter when {lean}`σ` is nonempty, and zero when {lean}`σ` is empty. -/
 @[simp]
 theorem stellarSubdivisionLinearMap_single :
     stellarSubdivisionLinearMap σ v (Finsupp.single v 1) =

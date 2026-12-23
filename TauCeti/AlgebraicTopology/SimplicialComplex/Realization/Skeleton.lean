@@ -9,11 +9,13 @@ public import TauCeti.AlgebraicTopology.SimplicialComplex.Skeleton
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Map
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Subcomplex
 
+set_option doc.verso true
+
 /-!
 # The skeletal filtration of a weak realization
 
-The realization of the `n`-skeleton is precisely the closed subspace of points with at most
-`n + 1` nonzero barycentric coordinates. These subspaces exhaust the realization, and continuity
+The realization of the $`n`-skeleton is precisely the closed subspace of points with at most
+$`n + 1` nonzero barycentric coordinates. These subspaces exhaust the realization, and continuity
 out of the realization is detected on them. The skeleta carry their own weak realization topology,
 which agrees with the subspace topology even for infinite complexes.
 
@@ -23,8 +25,8 @@ give the skeletal part of cellularity and of compatibility with simplex characte
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Chapter 0 (skeleta and cellular maps).
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Chapter 2
+* A. Hatcher, _Algebraic Topology_, Chapter 0 (skeleta and cellular maps).
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Chapter 2
   (the weak topology on a polyhedron).
 -/
 
@@ -39,14 +41,14 @@ namespace AbstractSimplicialComplex
 variable {ι : Type*} (K : AbstractSimplicialComplex ι)
 
 /-- The realized skeleton consists exactly of the points carried by a face of dimension at most
-`n`. -/
+{lean}`n`. -/
 theorem range_realizationMap_skeleton (n : ℕ) :
     range (realizationMap (K.skeleton_le n)) = {x : Realization K | x.val.support.card ≤ n + 1}
         := by
   ext x
   simp only [mem_range_realizationMap, mem_skeleton, mem_ofPred_eq, and_iff_right (support_mem K x)]
 
-/-- The points with at most `n + 1` nonzero coordinates form a closed subspace. -/
+/-- The points with at most $`n + 1` nonzero coordinates form a closed subspace. -/
 theorem isClosed_setOf_card_support_le (n : ℕ) :
     IsClosed {x : Realization K | x.val.support.card ≤ n + 1} := by
   rw [← range_realizationMap_skeleton]

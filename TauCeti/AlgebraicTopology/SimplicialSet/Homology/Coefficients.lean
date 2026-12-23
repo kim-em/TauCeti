@@ -13,27 +13,33 @@ public import TauCeti.Algebra.Category.ModuleCat.ChangeOfRings
 public import Mathlib.AlgebraicTopology.SimplicialSet.Homology.MapHomologicalComplex
 import Mathlib.RingTheory.Flat.Localization
 import Mathlib.RingTheory.Localization.Rat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exactness of simplicial chains in the coefficients
 
 Simplicial chains send a short exact sequence of coefficients to a short exact sequence of chain
 complexes whenever coproducts in the coefficient category are exact. The construction is Mathlib's
-`SSet.chainComplexFunctor`, whose degree-n object is a coproduct of coefficient objects over
+{name}`SSet.chainComplexFunctor`, whose degree-n object is a coproduct of coefficient objects over
 the n-simplices. Applying the homology long
 exact sequence gives the coefficient connecting homomorphisms, including Bockstein maps.
 
-Extension of scalars along a ring map `f : R →+* S` with exact extension of scalars, such as a
-flat one, commutes with homology: `SSet.homologyExtendScalarsIso` identifies the extension of
-scalars of the homology with coefficients in `R` with the homology with coefficients in `S`,
-naturally in the simplicial set (`SSet.homologyExtendScalarsIso_hom_naturality`). The instance
-`ModuleCat.preservesFiniteLimits_extendScalars_intCastRat`, the `ℤ → ℚ` case of
-`ModuleCat.preservesFiniteLimits_extendScalars_algebraMap`, supplies the exactness for the flat
-map `ℤ → ℚ`, which compares integral and rational homology.
+Extension of scalars along a ring map
+{forward_lean (ns := SSet)}`fun (R S : Type) [Ring R] [Ring S] (f : R →+* S) => f` with exact
+extension of scalars, such as a flat one, commutes with homology:
+{forward}`SSet.homologyExtendScalarsIso` identifies the extension of scalars of the homology with
+coefficients in $`R` with the homology with coefficients in $`S`, naturally in the simplicial set
+({forward}`SSet.homologyExtendScalarsIso_hom_naturality`). The instance
+{forward}`ModuleCat.preservesFiniteLimits_extendScalars_intCastRat`, the
+$`\mathbb{Z} \to \mathbb{Q}` case of
+{name}`ModuleCat.preservesFiniteLimits_extendScalars_algebraMap`, supplies the exactness for the
+flat map $`\mathbb{Z} \to \mathbb{Q}`, which compares integral and rational homology.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 3.A, change of coefficients.
+* A. Hatcher, _Algebraic Topology_, Section 3.A, change of coefficients.
 -/
 
 public noncomputable section
@@ -61,9 +67,10 @@ end CategoryTheory.ShortComplex.ShortExact
 
 namespace ModuleCat
 
-/-- Rational extension of scalars is exact, since `ℚ` is a localization of `ℤ`. This is the
-`ℤ → ℚ` case of `ModuleCat.preservesFiniteLimits_extendScalars_algebraMap`, stated for
-`Int.castRingHom ℚ`, which instance search does not match against `algebraMap ℤ ℚ`. -/
+/-- Rational extension of scalars is exact, since $`\mathbb{Q}` is a localization of $`\mathbb{Z}`.
+This is the $`\mathbb{Z} \to \mathbb{Q}` case of
+{name}`ModuleCat.preservesFiniteLimits_extendScalars_algebraMap`, stated for
+{lean}`Int.castRingHom ℚ`, which instance search does not match against {lean}`algebraMap ℤ ℚ`. -/
 instance preservesFiniteLimits_extendScalars_intCastRat :
     Limits.PreservesFiniteLimits
       (ModuleCat.extendScalars (Int.castRingHom ℚ) : ModuleCat.{0} ℤ ⥤ ModuleCat.{0} ℚ) :=
@@ -74,11 +81,12 @@ end ModuleCat
 
 namespace SSet
 
-/-- **Extension of scalars commutes with simplicial homology** along a ring map `f : R →+* S` whose
-extension of scalars is exact, for instance a flat one
-(`ModuleCat.preservesFiniteLimits_extendScalars_of_flat`): extending scalars of the homology with
-coefficients in `R` gives the homology with coefficients in `S`. The `R`-coefficient object is the
-native `ULift R`; the `S`-coefficient object is `S`. -/
+/-- *Extension of scalars commutes with simplicial homology* along a ring map {lean}`f : R →+* S`
+whose extension of scalars is exact, for instance a flat one
+({name}`ModuleCat.preservesFiniteLimits_extendScalars_of_flat`): extending scalars of the homology
+with coefficients in {lean}`R` gives the homology with coefficients in {name}`S`. The
+{lean}`R`-coefficient object is the native {lean}`ULift R`; the {name}`S`-coefficient object is
+{name}`S`. -/
 def homologyExtendScalarsIso {R S : Type u} [CommRing R] [CommRing S] (X : SSet.{u})
     (f : R →+* S) [PreservesFiniteLimits (ModuleCat.extendScalars.{u, u, u} f)] (n : ℕ) :
     (ModuleCat.extendScalars f).obj (X.homology (ModuleCat.of R (ULift.{u} R)) n) ≅
@@ -100,9 +108,9 @@ def homologyExtendScalarsIso {R S : Type u} [CommRing R] [CommRing S] (X : SSet.
       (((SSet.chainComplexFunctor.{u} (ModuleCat.{u} S)).flip.obj X).mapIso eM) n
   exact eH ≪≫ eC
 
-/-- The identification `SSet.homologyExtendScalarsIso` is the composite of three comparisons:
+/-- The identification {name}`SSet.homologyExtendScalarsIso` is the composite of three comparisons:
 extension of scalars commutes with the homology of the chain complex, with the simplicial chain
-complex, and carries the coefficients `ULift R` to `S`. -/
+complex, and carries the coefficients {lean}`ULift R` to {name}`S`. -/
 theorem homologyExtendScalarsIso_hom {R S : Type u} [CommRing R] [CommRing S] (X : SSet.{u})
     (f : R →+* S) [PreservesFiniteLimits (ModuleCat.extendScalars.{u, u, u} f)] (n : ℕ) :
     (X.homologyExtendScalarsIso f n).hom =
@@ -117,8 +125,8 @@ theorem homologyExtendScalarsIso_hom {R S : Type u} [CommRing R] [CommRing S] (X
           n :=
   (rfl)
 
-/-- The identification of the extension of scalars of the homology with coefficients in `R` with
-the homology with coefficients in `S` is natural in the simplicial set. -/
+/-- The identification of the extension of scalars of the homology with coefficients in {lean}`R`
+with the homology with coefficients in {name}`S` is natural in the simplicial set. -/
 @[reassoc]
 theorem homologyExtendScalarsIso_hom_naturality {R S : Type u} [CommRing R] [CommRing S]
     {X Y : SSet.{u}} (g : X ⟶ Y) (f : R →+* S)

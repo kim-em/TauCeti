@@ -11,29 +11,31 @@ public import TauCeti.AlgebraicTopology.SimplicialSet.Horn
 import Mathlib.AlgebraicTopology.SimplicialSet.AnodyneExtensions.RelativeCellComplex
 import Mathlib.AlgebraicTopology.SimplicialSet.HornColimits
 import Mathlib.AlgebraicTopology.SimplicialSet.Presentable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Left and right fibrations, left and right anodyne extensions
 
-A *left horn* is a horn `Λ[n, i] ⊆ Δ[n]` with `i < n`, i.e. one missing a face other than the
-last one, and a *right horn* is one with `0 < i`. A morphism of simplicial sets is a
-*left fibration* (resp. a *right fibration*) when it has the right lifting property with respect
-to the left (resp. right) horn inclusions, and a *left anodyne extension* (resp. *right anodyne
-extension*) when it has the left lifting property with respect to all left (resp. right)
-fibrations.
+A _left horn_ is a horn $`\Lambda[n, i] \subseteq \Delta[n]` with $`i < n`, i.e. one missing a face
+other than the last one, and a _right horn_ is one with $`0 < i`. A morphism of simplicial sets is a
+_left fibration_ (resp. a _right fibration_) when it has the right lifting property with respect to
+the left (resp. right) horn inclusions, and a _left anodyne extension_ (resp. *right anodyne
+extension*) when it has the left lifting property with respect to all left (resp. right) fibrations.
 
-Inner horns are both left and right horns, and left and right horns are horns of positive
-dimension, so every Kan fibration is a left and a right fibration, and both are inner
-fibrations; in particular, by Mathlib's `SSet.quasicategory_of_innerFibration`, the total space
-of a left or right fibration over a quasicategory is a quasicategory. Left and right fibrations
-are the covariant and contravariant models of space-valued functors on their base. For instance,
-the projections from the coslices and slices of a quasicategory to it are left and right
-fibrations, and they underlie the Yoneda embedding, the theory of final maps and straightening.
-Reversing the vertices of simplices exchanges the horns `Λ[n, i]` and `Λ[n, i.rev]`, so the
-opposite functor `SSet.opFunctor` exchanges left and right fibrations
-(`SSet.leftFibration_opFunctor_map_iff`, `SSet.rightFibration_opFunctor_map_iff`), and left and
-right anodyne extensions (`SSet.leftAnodyneExtensions_opFunctor_map_iff`,
-`SSet.rightAnodyneExtensions_opFunctor_map_iff`).
+Inner horns are both left and right horns, and left and right horns are horns of positive dimension,
+so every Kan fibration is a left and a right fibration, and both are inner fibrations; in
+particular, by Mathlib's {name}`SSet.quasicategory_of_innerFibration`, the total space of a left or
+right fibration over a quasicategory is a quasicategory. Left and right fibrations are the covariant
+and contravariant models of space-valued functors on their base. For instance, the projections from
+the coslices and slices of a quasicategory to it are left and right fibrations, and they underlie
+the Yoneda embedding, the theory of final maps and straightening. Reversing the vertices of
+simplices exchanges the horns $`\Lambda[n, i]` and $`\Lambda[n, \operatorname{rev}(i)]`, so the
+opposite functor {name}`SSet.opFunctor` exchanges left and right fibrations
+({forward}`SSet.leftFibration_opFunctor_map_iff`, {forward}`SSet.rightFibration_opFunctor_map_iff`),
+and left and right anodyne extensions ({forward}`SSet.leftAnodyneExtensions_opFunctor_map_iff`,
+{forward}`SSet.rightAnodyneExtensions_opFunctor_map_iff`).
 
 By the small object argument, every map factors functorially as a left (resp. right) anodyne
 extension followed by a left (resp. right) fibration.
@@ -41,20 +43,21 @@ As for Mathlib's inner anodyne extensions, the small object argument identifies 
 right) anodyne extensions with the retracts of transfinite compositions of pushouts of
 coproducts of left (resp. right) horn inclusions. A regular pairing of a subcomplex in the sense
 of Moss whose type (II) simplices are never the last (resp. first) face of their partners gives
-a left (resp. right) anodyne extension (`SSet.Subcomplex.Pairing.leftAnodyneExtensions`,
-`SSet.Subcomplex.Pairing.rightAnodyneExtensions`).
+a left (resp. right) anodyne extension ({forward}`SSet.Subcomplex.Pairing.leftAnodyneExtensions`,
+{forward}`SSet.Subcomplex.Pairing.rightAnodyneExtensions`).
 
 ## Main definitions
 
-* `SSet.leftHornInclusions`, `SSet.rightHornInclusions`: the left and right horn inclusions.
-* `SSet.leftFibrations`, `SSet.rightFibrations`, with the classes `SSet.LeftFibration` and
-  `SSet.RightFibration`.
-* `SSet.leftAnodyneExtensions`, `SSet.rightAnodyneExtensions`.
+* {forward}`SSet.leftHornInclusions`, {forward}`SSet.rightHornInclusions`: the left and right horn
+  inclusions.
+* {forward}`SSet.leftFibrations`, {forward}`SSet.rightFibrations`, with the classes
+  {forward}`SSet.LeftFibration` and {forward}`SSet.RightFibration`.
+* {forward}`SSet.leftAnodyneExtensions`, {forward}`SSet.rightAnodyneExtensions`.
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, Definition 2.0.0.3 and Section 2.1.2.
-* S. Moss, *Another approach to the Kan-Quillen model structure*, J. Homotopy Relat. Struct. 15
+* J. Lurie, _Higher Topos Theory_, Definition 2.0.0.3 and Section 2.1.2.
+* S. Moss, _Another approach to the Kan-Quillen model structure_, J. Homotopy Relat. Struct. 15
   (2020).
 -/
 
@@ -68,12 +71,13 @@ open scoped Simplicial
 
 namespace SSet
 
-/-- The left horn inclusions `Λ[n, i].ι : Λ[n, i] ⟶ Δ[n]`, for `0 < n` and `i < n`. -/
+/-- The left horn inclusions $`\iota \colon \Lambda[n, i] \to \Delta[n]`, for $`0 < n` and $`i < n`.
+-/
 inductive leftHornInclusions : MorphismProperty SSet.{u} where
   | intro {n : ℕ} (i : Fin (n + 2)) (hn : i < Fin.last (n + 1)) :
     leftHornInclusions Λ[n + 1, i].ι
 
-/-- The right horn inclusions `Λ[n, i].ι : Λ[n, i] ⟶ Δ[n]`, for `0 < i ≤ n`. -/
+/-- The right horn inclusions $`\iota \colon \Lambda[n, i] \to \Delta[n]`, for $`0 < i \le n`. -/
 inductive rightHornInclusions : MorphismProperty SSet.{u} where
   | intro {n : ℕ} (i : Fin (n + 2)) (h0 : 0 < i) :
     rightHornInclusions Λ[n + 1, i].ι
@@ -129,12 +133,12 @@ lemma rightHornInclusions_le_J : rightHornInclusions.{u} ≤ modelCategoryQuille
   fun _ _ _ ⟨_, _⟩ ↦ modelCategoryQuillen.horn_ι_mem_J ..
 
 /-- The left fibrations are the morphisms which have the right lifting property with respect to
-the left horn inclusions `Λ[n, i] ⟶ Δ[n]`, `i < n`. -/
+the left horn inclusions $`\Lambda[n, i] \longrightarrow \Delta[n]`, $`i < n`. -/
 def leftFibrations : MorphismProperty SSet.{u} := leftHornInclusions.rlp
 deriving IsMultiplicative, RespectsIso, IsStableUnderBaseChange, IsStableUnderRetracts
 
 /-- The right fibrations are the morphisms which have the right lifting property with respect to
-the right horn inclusions `Λ[n, i] ⟶ Δ[n]`, `0 < i`. -/
+the right horn inclusions $`\Lambda[n, i] \longrightarrow \Delta[n]`, $`0 < i`. -/
 def rightFibrations : MorphismProperty SSet.{u} := rightHornInclusions.rlp
 deriving IsMultiplicative, RespectsIso, IsStableUnderBaseChange, IsStableUnderRetracts
 
@@ -144,12 +148,14 @@ lemma leftFibrations_eq_rlp : leftFibrations.{u} = leftHornInclusions.rlp :=
 lemma rightFibrations_eq_rlp : rightFibrations.{u} = rightHornInclusions.rlp :=
   (rfl)
 
-/-- A morphism `p` satisfies `[LeftFibration p]` if it belongs to `leftFibrations`. -/
+/-- A morphism {lean}`p` satisfies {lean}`[LeftFibration p]` if it belongs to
+{name}`leftFibrations`. -/
 @[mk_iff]
 class LeftFibration {X Y : SSet.{u}} (p : X ⟶ Y) : Prop where
   mem : leftFibrations p
 
-/-- A morphism `p` satisfies `[RightFibration p]` if it belongs to `rightFibrations`. -/
+/-- A morphism {lean}`p` satisfies {lean}`[RightFibration p]` if it belongs to
+{name}`rightFibrations`. -/
 @[mk_iff]
 class RightFibration {X Y : SSet.{u}} (p : X ⟶ Y) : Prop where
   mem : rightFibrations p
@@ -211,9 +217,9 @@ open modelCategoryQuillen in
 instance (p : X ⟶ Y) [Fibration p] : RightFibration p :=
   ⟨antitone_rlp rightHornInclusions_le_J _ ((modelCategoryQuillen.fibration_iff p).1 ‹_›)⟩
 
-/-- The opposite functor exchanges left and right fibrations: the opposite of `p` is a left
-fibration exactly when `p` is a right fibration, as reversing the vertices exchanges the horns
-`Λ[n, i]` and `Λ[n, i.rev]`. -/
+/-- The opposite functor exchanges left and right fibrations: the opposite of {lean}`p` is a left
+fibration exactly when {lean}`p` is a right fibration, as reversing the vertices exchanges the horns
+$`\Lambda[n, i]` and $`\Lambda[n, \operatorname{rev}(i)]`. -/
 theorem leftFibration_opFunctor_map_iff (p : X ⟶ Y) :
     LeftFibration (opFunctor.map p) ↔ RightFibration p := by
   simp only [leftFibration_iff_hasLiftingProperty, rightFibration_iff_hasLiftingProperty,
@@ -221,8 +227,8 @@ theorem leftFibration_opFunctor_map_iff (p : X ⟶ Y) :
   refine ⟨fun h n i h0 ↦ ?_, fun h n i hn ↦ h i.rev (by simpa using Fin.rev_lt_rev.2 hn)⟩
   exact Fin.rev_rev i ▸ h i.rev (by simpa using Fin.rev_lt_rev.2 h0)
 
-/-- The opposite functor exchanges left and right fibrations: the opposite of `p` is a right
-fibration exactly when `p` is a left fibration. -/
+/-- The opposite functor exchanges left and right fibrations: the opposite of {lean}`p` is a right
+fibration exactly when {lean}`p` is a left fibration. -/
 theorem rightFibration_opFunctor_map_iff (p : X ⟶ Y) :
     RightFibration (opFunctor.map p) ↔ LeftFibration p := by
   simp only [leftFibration_iff_hasLiftingProperty, rightFibration_iff_hasLiftingProperty,
@@ -246,13 +252,13 @@ instance (p : X ⟶ Y) [RightFibration p] : InnerFibration p :=
 
 end
 
-/-- In the category of simplicial sets, a *left anodyne extension* is a morphism that has the left
+/-- In the category of simplicial sets, a _left anodyne extension_ is a morphism that has the left
 lifting property with respect to left fibrations. -/
 def leftAnodyneExtensions : MorphismProperty SSet.{u} := leftFibrations.llp
 deriving IsMultiplicative, RespectsIso, IsStableUnderCobaseChange,
   IsStableUnderRetracts, IsStableUnderTransfiniteComposition, IsStableUnderCoproducts
 
-/-- In the category of simplicial sets, a *right anodyne extension* is a morphism that has the left
+/-- In the category of simplicial sets, a _right anodyne extension_ is a morphism that has the left
 lifting property with respect to right fibrations. -/
 def rightAnodyneExtensions : MorphismProperty SSet.{u} := rightFibrations.llp
 deriving IsMultiplicative, RespectsIso, IsStableUnderCobaseChange,
@@ -282,7 +288,7 @@ lemma rightAnodyneExtensions.horn_ι {n : ℕ} {i : Fin (n + 1)} (h0 : 0 < i) :
     rightAnodyneExtensions.{u} Λ[n, i].ι :=
   le_llp_rlp _ _ (horn_ι_mem_rightHornInclusions h0)
 
-/-- The inclusion of the long edge `02` into the standard triangle is left anodyne. -/
+/-- The inclusion of the long edge $`02` into the standard triangle is left anodyne. -/
 lemma leftAnodyneExtensions.δ_two_one :
     leftAnodyneExtensions (stdSimplex.{u}.δ (1 : Fin 3)) := by
   have h : leftAnodyneExtensions (stdSimplex.{u}.δ (1 : Fin 2)) := by
@@ -311,8 +317,8 @@ lemma innerAnodyneExtensions_le_rightAnodyneExtensions :
     innerAnodyneExtensions.{u} ≤ rightAnodyneExtensions :=
   antitone_llp (antitone_rlp innerHornInclusions_le_rightHornInclusions)
 
-/-- The opposite functor exchanges left and right anodyne extensions: the opposite of `i` is a right
-anodyne extension exactly when `i` is a left anodyne extension. -/
+/-- The opposite functor exchanges left and right anodyne extensions: the opposite of {lean}`i` is a
+right anodyne extension exactly when {lean}`i` is a left anodyne extension. -/
 theorem rightAnodyneExtensions_opFunctor_map_iff {A B : SSet.{u}} (i : A ⟶ B) :
     rightAnodyneExtensions (opFunctor.map i) ↔ leftAnodyneExtensions i := by
   refine ⟨fun hi X Y p hp ↦ ?_, fun hi X Y p hp ↦ ?_⟩
@@ -323,8 +329,8 @@ theorem rightAnodyneExtensions_opFunctor_map_iff {A B : SSet.{u}} (i : A ⟶ B) 
       (leftFibration_opFunctor_map_iff p).2 inferInstance
     exact (opEquivalence.toAdjunction.hasLiftingProperty_iff i p).2 (hi.hasLiftingProperty _)
 
-/-- The opposite functor exchanges left and right anodyne extensions: the opposite of `i` is a left
-anodyne extension exactly when `i` is a right anodyne extension. -/
+/-- The opposite functor exchanges left and right anodyne extensions: the opposite of {lean}`i` is a
+left anodyne extension exactly when {lean}`i` is a right anodyne extension. -/
 theorem leftAnodyneExtensions_opFunctor_map_iff {A B : SSet.{u}} (i : A ⟶ B) :
     leftAnodyneExtensions (opFunctor.map i) ↔ rightAnodyneExtensions i := by
   rw [← rightAnodyneExtensions_opFunctor_map_iff]

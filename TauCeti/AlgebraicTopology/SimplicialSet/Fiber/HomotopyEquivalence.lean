@@ -8,24 +8,28 @@ module
 public import TauCeti.AlgebraicTopology.SimplicialSet.Fiber
 public import TauCeti.AlgebraicTopology.SimplicialSet.TrivialFibration
 public import TauCeti.AlgebraicTopology.SimplicialSet.WeakHomotopyEquivalence.TrivialFibration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homotopy equivalences over a base and their restrictions to fibres
 
-An `SSet.IsHomotopyEquivalenceOver` has an inverse over the same base with both
+An {forward}`SSet.IsHomotopyEquivalenceOver` has an inverse over the same base with both
 inverse laws witnessed by homotopies constant over the base. Restricting them by
-`SSet.Homotopy.fiberMap` gives equivalences on fibres without fibrancy assumptions.
+{forward}`SSet.Homotopy.fiberMap` gives equivalences on fibres without fibrancy assumptions.
 
-The section criterion `SSet.isHomotopyEquivalenceOver_of_section`, transfer of fibrewise
+The section criterion {forward}`SSet.isHomotopyEquivalenceOver_of_section`, transfer of fibrewise
 weak equivalences along a section, and the pullback-hom criterion
-`SSet.isHomotopyEquivalenceOver_of_rlp_pullbackObjObjπ` feed the fibrewise Whitehead
-theorems for left and right fibrations in `RightFibration/Whitehead.lean`.
+{forward}`SSet.isHomotopyEquivalenceOver_of_rlp_pullbackObjObjπ` feed the fibrewise Whitehead
+theorems for left and right fibrations in the module
+TauCeti.AlgebraicTopology.SimplicialSet.RightFibration.Whitehead.
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, Lemma 2.2.3.6, (b) ⇒ (a). The restriction of a
+* J. Lurie, _Higher Topos Theory_, Lemma 2.2.3.6, (b) ⇒ (a). The restriction of a
   homotopy inverse to each fibre works even without the right fibration hypotheses.
-* J. Lurie, *Kerodon*, 4.2.5.4.
+* J. Lurie, _Kerodon_, 4.2.5.4.
 -/
 
 public section
@@ -41,7 +45,7 @@ variable {X Y S : SSet.{u}}
 
 variable {p : X ⟶ S} {q : Y ⟶ S} {f : X ⟶ Y}
 
-/-- A simplicial homotopy equivalence over `S`. Both composites are homotopic to
+/-- A simplicial homotopy equivalence over {name}`S`. Both composites are homotopic to
 identities by homotopies which are constant in the base. -/
 structure IsHomotopyEquivalenceOver (p : X ⟶ S) (q : Y ⟶ S) (f : X ⟶ Y) : Prop where
   /-- The map lies over the base. -/
@@ -68,7 +72,7 @@ lemma Homotopy.fiberMap_h_ι {g : X ⟶ Y} (H : Homotopy f g)
     (H.fiberMap hf hg hH s).h ≫ (fiber q s).ι = (fiber p s).ι ▷ Δ[1] ≫ H.h := by
   rw [Homotopy.fiberMap, Homotopy.mk'_h, fiber.lift_ι]
 
-/-- A simplicial homotopy equivalence over `S` induces a weak homotopy equivalence
+/-- A simplicial homotopy equivalence over {name}`S` induces a weak homotopy equivalence
 on each fibre, even without any fibrancy assumptions. -/
 theorem IsHomotopyEquivalenceOver.isWeakHomotopyEquivalence_fiber_map
     (h : IsHomotopyEquivalenceOver p q f) (s : S _⦋0⦌) :
@@ -82,7 +86,7 @@ theorem IsHomotopyEquivalenceOver.isWeakHomotopyEquivalence_fiber_map
     exact K.fiberMap _ _ hK s
 
 /-- A map recovered from a section of one leg of a span of trivial fibrations
-over `S` is a homotopy equivalence over `S`. -/
+over {name}`S` is a homotopy equivalence over {name}`S`. -/
 theorem isHomotopyEquivalenceOver_of_section {T : SSet.{u}} (i : X ⟶ T) (a : T ⟶ X)
     (b : T ⟶ Y) (hia : i ≫ a = 𝟙 X) (hib : i ≫ b = f) (w : b ≫ q = a ≫ p)
     (ha : (monomorphisms SSet.{u}).rlp a) (hb : (monomorphisms SSet.{u}).rlp b) :
@@ -107,7 +111,7 @@ theorem isHomotopyEquivalenceOver_of_section {T : SSet.{u}} (i : X ⟶ T) (a : T
     simp [reassoc_of% hia, ← Category.assoc, hg]
 
 /-- For a common replacement whose first leg is trivial, weak equivalence on
-the fibres of `f` passes to the other leg. -/
+the fibres of {lean}`f` passes to the other leg. -/
 theorem isWeakHomotopyEquivalence_fiber_map_of_retract_section {T : SSet.{u}} (i : X ⟶ T)
     (a : T ⟶ X) (b : T ⟶ Y) (hia : i ≫ a = 𝟙 X) (hib : i ≫ b = f)
     (w : b ≫ q = a ≫ p) (ha : (monomorphisms SSet.{u}).rlp a)
@@ -124,8 +128,8 @@ theorem isWeakHomotopyEquivalence_fiber_map_of_retract_section {T : SSet.{u}} (i
   · rw [← fiber.map_comp]
     simpa [hib] using h
 
-/-- A map `f` over the base with the left lifting property against `p`, whose pullback-hom
-against `q` is a trivial fibration, is a homotopy equivalence over the base. -/
+/-- A map {lean}`f` over the base with the left lifting property against {lean}`p`, whose
+pullback-hom against {lean}`q` is a trivial fibration, is a homotopy equivalence over the base. -/
 theorem isHomotopyEquivalenceOver_of_rlp_pullbackObjObjπ
     (P : internalHom.PullbackObjObj f q) (hP : (monomorphisms SSet.{u}).rlp P.π)
     [HasLiftingProperty f p] (hf : f ≫ q = p) :

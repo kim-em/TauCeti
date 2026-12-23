@@ -9,6 +9,9 @@ public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Basic
 public import Mathlib.Analysis.Normed.Group.Constructions
 public import Mathlib.Analysis.Normed.Group.Real
 import all TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinates of polyhedra with unused vertices
@@ -18,14 +21,14 @@ summing to one whose support is a face. Unlike an abstract complex on a fixed ve
 a precomplex can leave vertices unused. This characterization therefore applies to geometric
 moves which add or remove vertices, including stellar subdivision and elementary collapse.
 
-The construction reuses Mathlib's `Geometry.SimplicialComplex.onFinsupp` and the standard
-simplex coordinate API in `Realization.Basic`.
+The construction reuses Mathlib's {name}`Geometry.SimplicialComplex.onFinsupp` and the standard
+simplex coordinate API in {module}`TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Basic`.
 
 On a finite vertex type, the coordinate vectors of a closed simplex form a convex set described by
-`AbstractSimplicialComplex.mem_range_standardSimplex_coe_iff`. Two nearby points of two closed
-simplices have a common nearby point of both simplices
-(`AbstractSimplicialComplex.exists_mem_inter_range_standardSimplex_coe`), the step that passes
-metric estimates on single closed simplices between simplices.
+{forward}`AbstractSimplicialComplex.mem_range_standardSimplex_coe_iff`. Two nearby points of two
+closed simplices have a common nearby point of both simplices
+({forward}`AbstractSimplicialComplex.exists_mem_inter_range_standardSimplex_coe`), the step that
+passes metric estimates on single closed simplices between simplices.
 -/
 
 public section
@@ -144,7 +147,7 @@ theorem mem_range_realization_coe_iff {K : AbstractSimplicialComplex ι} {z : ι
     rwa [Finsupp.sum_fintype _ _ (fun _ => rfl)]
 
 /-- On a finite vertex type, a coordinate vector is the coordinate vector of a point of the closed
-simplex on `σ` exactly when it is nonnegative, vanishes off `σ`, and sums to one. -/
+simplex on {lean}`σ` exactly when it is nonnegative, vanishes off {lean}`σ`, and sums to one. -/
 theorem mem_range_standardSimplex_coe_iff {σ : Finset ι} {z : ι → ℝ} :
     z ∈ range (fun x : StandardSimplex σ => (x.val : ι → ℝ)) ↔
       (∀ i, 0 ≤ z i) ∧ (∀ i ∉ σ, z i = 0) ∧ ∑ i, z i = 1 := by
@@ -162,12 +165,13 @@ theorem mem_range_standardSimplex_coe_iff {σ : Finset ι} {z : ι → ℝ} :
     exact Finsupp.mem_support_iff.mp hi (hzero i h)
 
 omit [Fintype ι] in
-/-- The coordinate vectors of the closed simplex on `σ` form a convex set. -/
+/-- The coordinate vectors of the closed simplex on {lean}`σ` form a convex set. -/
 theorem convex_range_standardSimplex_coe (σ : Finset ι) :
     Convex ℝ (range fun x : StandardSimplex σ => (x.val : ι → ℝ)) := by
   simpa [image_eq_range] using (convex_convexHull ℝ _).linear_image (Finsupp.lcoeFun (R := ℝ))
 
-/-- A coordinate of `y` at a vertex outside `σ ∩ τ` is at most the distance from `x` to `y`. -/
+/-- A coordinate of {lean}`y` at a vertex outside $`\sigma \cap \tau` is at most the distance from
+{lean}`x` to {lean}`y`. -/
 private theorem coord_le_norm_sub {σ τ : Finset ι} {x y : ι → ℝ}
     (hx : x ∈ range fun x : StandardSimplex σ => (x.val : ι → ℝ))
     (hy : y ∈ range fun x : StandardSimplex τ => (x.val : ι → ℝ)) {i : ι} (hi : i ∈ σ → i ∉ τ) :
@@ -181,8 +185,9 @@ private theorem coord_le_norm_sub {σ τ : Finset ι} {x y : ι → ℝ}
   · rw [hy.2.1 i hτ]
     exact norm_nonneg _
 
-/-- The mass of `y` off `σ ∩ τ` is at most the number of vertices times the distance of `x`
-and `y`, for `x` in the closed simplex on `σ` and `y` in that on `τ`. -/
+/-- The mass of {lean}`y` off $`\sigma \cap \tau` is at most the number of vertices times the
+distance of {lean}`x` and {lean}`y`, for {lean}`x` in the closed simplex on {lean}`σ` and {lean}`y`
+in that on {lean}`τ`. -/
 private theorem sum_ite_mem_inter_le [DecidableEq ι] {σ τ : Finset ι} {x y : ι → ℝ}
     (hx : x ∈ range fun x : StandardSimplex σ => (x.val : ι → ℝ))
     (hy : y ∈ range fun x : StandardSimplex τ => (x.val : ι → ℝ)) :
@@ -194,8 +199,8 @@ private theorem sum_ite_mem_inter_le [DecidableEq ι] {σ τ : Finset ι} {x y :
     · exact coord_le_norm_sub hx hy fun h h' => hi (Finset.mem_inter.2 ⟨h, h'⟩)
   simpa using Finset.sum_le_sum hpt
 
-/-- A nonnegative vector of total mass `1` that vanishes off `σ ∩ τ` lies in both closed
-simplices. -/
+/-- A nonnegative vector of total mass $`1` that vanishes off $`\sigma \cap \tau` lies in both
+closed simplices. -/
 private theorem mem_inter_of_forall_notMem_eq_zero [DecidableEq ι] {σ τ : Finset ι}
     {w : ι → ℝ}
     (hw : ∀ i ∉ σ ∩ τ, w i = 0) (h0 : ∀ i, 0 ≤ w i) (h1 : ∑ i, w i = 1) :
@@ -206,9 +211,9 @@ private theorem mem_inter_of_forall_notMem_eq_zero [DecidableEq ι] {σ τ : Fin
     mem_range_standardSimplex_coe_iff.2
       ⟨h0, fun i hi => hw i fun hi' => hi (Finset.mem_inter.1 hi').2, h1⟩⟩
 
-/-- Two points of the closed simplices on `σ` and on `τ` at distance less than `1 / N`, where `N`
-is the number of vertices, force the two simplices to meet: otherwise one of the two coordinates
-vanishes at every vertex. -/
+/-- Two points of the closed simplices on {lean}`σ` and on {lean}`τ` at distance less than $`1 / N`,
+where $`N` is the number of vertices, force the two simplices to meet: otherwise one of the two
+coordinates vanishes at every vertex. -/
 private theorem nonempty_inter {σ τ : Finset ι} [DecidableEq ι] {x y : ι → ℝ}
     (hx : x ∈ range fun x : StandardSimplex σ => (x.val : ι → ℝ))
     (hy : y ∈ range fun x : StandardSimplex τ => (x.val : ι → ℝ))
@@ -232,11 +237,11 @@ private theorem nonempty_inter {σ τ : Finset ι} [DecidableEq ι] {x y : ι �
     nsmul_eq_mul] at hsum
   linarith
 
-/-- On a finite vertex type with `N` vertices, two points `x` and `y` of the closed simplices on
-`σ` and on `τ` at distance less than `1 / N` have a common nearby point `z` of the two closed
-simplices, with `‖y - z‖ ≤ N * ‖x - y‖`: move the coordinates of `y` off `σ ∩ τ` to the barycenter
-`β` of `σ ∩ τ`. The barycenter `β` is also a common point, with coordinates at least `1 / N` on
-`σ ∩ τ`. -/
+/-- On a finite vertex type with $`N` vertices, two points {lean}`x` and {lean}`y` of the closed
+simplices on {lean}`σ` and on {lean}`τ` at distance less than $`1 / N` have a common nearby point
+$`z` of the two closed simplices, with $`\|y - z\| \le N \cdot \|x - y\|`: move the coordinates of
+{lean}`y` off $`\sigma \cap \tau` to the barycenter $`\beta` of $`\sigma \cap \tau`. The barycenter
+$`\beta` is also a common point, with coordinates at least $`1 / N` on $`\sigma \cap \tau`. -/
 theorem exists_mem_inter_range_standardSimplex_coe {σ τ : Finset ι} {x y : ι → ℝ}
     (hx : x ∈ range fun x : StandardSimplex σ => (x.val : ι → ℝ))
     (hy : y ∈ range fun x : StandardSimplex τ => (x.val : ι → ℝ))

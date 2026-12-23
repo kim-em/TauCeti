@@ -7,6 +7,8 @@ module
 
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Simplex.Realization
 
+set_option doc.verso true
+
 /-!
 # Subcomplexes in the weak realization topology
 
@@ -26,7 +28,7 @@ is determined by restriction to the subcomplex's closed simplices.
 
 ## References
 
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Springer (1972),
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Springer (1972),
   Chapter 2 (polyhedra and their weak topology).
 -/
 
@@ -54,9 +56,9 @@ theorem mem_range_realizationMap (h : K ≤ L) (x : Realization L) :
       ⟨x.val.support, hx, by simpa only [carrier_val] using mem_convexHull_carrier L x⟩⟩, ?_⟩
     exact Subtype.ext (realizationMap_val h _)
 
-/-- If every point of `s` is carried by a precomplex `P`, closedness of `s` can be tested
-only on the faces of `P`. Unlike an abstract complex, `P` need not contain every ambient
-vertex; in particular, this applies to links, closed stars, and deletions. -/
+/-- If every point of {lean}`s` is carried by a precomplex {lean}`P`, closedness of {lean}`s` can be
+tested only on the faces of {lean}`P`. Unlike an abstract complex, {lean}`P` need not contain every
+ambient vertex; in particular, this applies to links, closed stars, and deletions. -/
 theorem isClosed_of_faceInclusion {P : PreAbstractSimplicialComplex ι}
     (hP : P ≤ L.toPreAbstractSimplicialComplex) {s : Set (Realization L)}
     (hsupp : ∀ x ∈ s, x.val.support ∈ P)

@@ -10,22 +10,30 @@ public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Star.Basic
 import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Coordinates
 import Mathlib.Topology.Algebra.GroupWithZero
 import Mathlib.Topology.Algebra.Ring.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Open stars of full subcomplexes
 
-Let `s` be a set of vertices of an abstract simplicial complex `K`. The full subcomplex of `K`
-spanned by `s` consists of the faces all of whose vertices lie in `s`. Its polyhedron is the closed
-set of points of the realization whose barycentric support lies in `s`; it is identified with the
-realization of `K.restrict s` by `AbstractSimplicialComplex.restrictRealizationHomeomorph`.
+Let $`s` be a set of vertices of an abstract simplicial complex $`K`. The full subcomplex of $`K`
+spanned by $`s` consists of the faces all of whose vertices lie in $`s`. Its polyhedron is the
+closed set of points of the realization whose barycentric support lies in $`s`; it is identified
+with the realization of the restriction of $`K` to $`s`
+({name (scope := "TauCeti.AlgebraicTopology.SimplicialComplex.Restriction")}`AbstractSimplicialComplex.restrict`)
+by
+{name (scope := "TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Restriction")}`AbstractSimplicialComplex.restrictRealizationHomeomorph`.
 
-The open star `openStarRealizationSet K s` consists of the points with a positive barycentric
-coordinate at some vertex of `s`. It is the union of the open vertex stars of `s`, and an open
-neighbourhood of the full subcomplex. Normalizing the part of the barycentric coordinates supported
-on `s` gives a retraction `openStarRetraction` of the open star onto the full subcomplex. The
-straight segment from a point to its normalized part stays in the closed simplex carrying the point
-and in the open star. This gives `openStarDeformation`, a strong deformation retraction of the open
-star onto the full subcomplex.
+The open star {forward_lean (ns := AbstractSimplicialComplex)}`openStarRealizationSet K s` consists
+of the points with a positive barycentric coordinate at some vertex of $`s`. It is the union of the
+open vertex stars of $`s`, and an open neighbourhood of the full subcomplex. Normalizing the part of
+the barycentric coordinates supported on $`s` gives a retraction
+{forward (full := AbstractSimplicialComplex.openStarRetraction)}`openStarRetraction` of the open
+star onto the full subcomplex. The straight segment from a point to its normalized part stays in the
+closed simplex carrying the point and in the open star. This gives
+{forward (full := AbstractSimplicialComplex.openStarDeformation)}`openStarDeformation`, a strong
+deformation retraction of the open star onto the full subcomplex.
 
 Every subcomplex is full after one barycentric subdivision, so this is the form in which simplicial
 neighbourhood retractions apply to arbitrary subcomplexes. No finiteness or local finiteness is
@@ -34,15 +42,15 @@ the weak realization.
 
 ## Main definitions
 
-* `AbstractSimplicialComplex.openStarRealizationSet`: the open star of a set of vertices.
-* `AbstractSimplicialComplex.openStarRetraction`: normalized restriction of barycentric
+* {forward}`AbstractSimplicialComplex.openStarRealizationSet`: the open star of a set of vertices.
+* {forward}`AbstractSimplicialComplex.openStarRetraction`: normalized restriction of barycentric
   coordinates, retracting the open star onto the full subcomplex.
-* `AbstractSimplicialComplex.openStarDeformation`: the straight-line homotopy from the identity of
-  the open star to this retraction, fixing the full subcomplex.
+* {forward}`AbstractSimplicialComplex.openStarDeformation`: the straight-line homotopy from the
+  identity of the open star to this retraction, fixing the full subcomplex.
 
 ## References
 
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Springer (1972),
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Springer (1972),
   Chapter 3 (full subcomplexes and simplicial neighbourhoods).
 -/
 
@@ -57,7 +65,7 @@ namespace AbstractSimplicialComplex
 variable {ι : Type*} (K : AbstractSimplicialComplex ι) (s : Set ι)
 
 /-- The open star of a set of vertices: the points of the realization with a positive barycentric
-coordinate at some vertex of `s`. -/
+coordinate at some vertex of {lean}`s`. -/
 def openStarRealizationSet : Set (Realization K) := {x | ∃ v ∈ s, 0 < x.val v}
 
 /-- Membership in the open star of a set of vertices. -/
@@ -83,7 +91,8 @@ theorem isOpen_openStarRealizationSet : IsOpen (K.openStarRealizationSet s) := b
   rw [openStarRealizationSet_eq_biUnion]
   exact isOpen_biUnion fun v _ => K.isOpen_openStarRealization v
 
-/-- The polyhedron of the full subcomplex spanned by `s` lies in the open star of `s`. -/
+/-- The polyhedron of the full subcomplex spanned by {lean}`s` lies in the open star of {lean}`s`.
+-/
 theorem setOf_support_subset_subset_openStarRealizationSet :
     {x : Realization K | (x.val.support : Set ι) ⊆ s} ⊆ K.openStarRealizationSet s := by
   intro x hx
@@ -122,7 +131,7 @@ private theorem exists_stdSimplex_weights_ne_zero (x : K.openStarRealizationSet 
   obtain ⟨v, hv, hpos⟩ := x.property
   exact ⟨v, hv, hpos.ne'⟩
 
-/-- The part of the barycentric coordinates of a point of the open star supported on `s`,
+/-- The part of the barycentric coordinates of a point of the open star supported on {lean}`s`,
 normalized to total mass one. -/
 private def normalizedPart (x : K.openStarRealizationSet s) : StdSimplex ℝ ι :=
   (stdSimplex K x.val).restrict s (exists_stdSimplex_weights_ne_zero K s x)
@@ -142,7 +151,8 @@ private theorem normalizedPart_eq_stdSimplex (x : K.openStarRealizationSet s)
   rw [normalizedPart, StdSimplex.weights_restrict]
   simp only [stdSimplex_weights, hfilter, Realization.sum_eq_one, inv_one, one_smul]
 
-/-- The point at time `t` of the segment from a point of the open star to its normalized part. -/
+/-- The point at time {lean}`t` of the segment from a point of the open star to its normalized part.
+-/
 private def segment (t : unitInterval) (x : K.openStarRealizationSet s) : StdSimplex ℝ ι :=
   convexCombPair (1 - (t : ℝ)) t (sub_nonneg.2 t.property.2) t.property.1 (sub_add_cancel _ _)
     (stdSimplex K x.val) (normalizedPart K s x)
@@ -167,7 +177,7 @@ private theorem support_segment_mem (t : unitInterval) (x : K.openStarRealizatio
   K.isRelLowerSet_faces.mem_of_le (support_mem K x.val) (support_segment_subset K s t x)
     (StdSimplex.support_weights_nonempty _)
 
-/-- The segment stays in the open star: the coordinate at a vertex of `s` where the starting
+/-- The segment stays in the open star: the coordinate at a vertex of {lean}`s` where the starting
 point is positive stays positive. -/
 private theorem ofStdSimplex_segment_mem (t : unitInterval) (x : K.openStarRealizationSet s) :
     ofStdSimplex K (segment K s t x) (support_segment_mem K s t x) ∈
@@ -194,7 +204,7 @@ private def deformation (p : unitInterval × K.openStarRealizationSet s) :
 private theorem deformation_val (p : unitInterval × K.openStarRealizationSet s) :
     (deformation K s p).val.val = (segment K s p.1 p.2).weights := (rfl)
 
-/-- On a closed simplex, the mass of the coordinates supported on `s` is a finite sum over the
+/-- On a closed simplex, the mass of the coordinates supported on {lean}`s` is a finite sum over the
 vertices of that simplex. -/
 private theorem sum_filter_eq_sum [DecidablePred (· ∈ s)] {σ : Finset ι} (y : StandardSimplex σ) :
     ((y.val.filter (· ∈ s)).sum fun _ r => r) = ∑ v ∈ σ with v ∈ s, y.val v := by
@@ -266,8 +276,8 @@ private theorem deformation_one (x : K.openStarRealizationSet s) :
   rw [deformation_val, segment_weights, ofStdSimplex_val]
   simp
 
-/-- The retraction of the open star of `s` onto the polyhedron of the full subcomplex spanned by
-`s`: the coordinates supported on `s` are kept and normalized to total mass one. -/
+/-- The retraction of the open star of {lean}`s` onto the polyhedron of the full subcomplex spanned
+by {lean}`s`: the coordinates supported on {lean}`s` are kept and normalized to total mass one. -/
 def openStarRetraction :
     C(K.openStarRealizationSet s, {x : Realization K | (x.val.support : Set ι) ⊆ s}) where
   toFun x := ⟨ofStdSimplex K (normalizedPart K s x) (support_normalizedPart_mem K s x), by
@@ -284,7 +294,7 @@ private theorem openStarRetraction_val (x : K.openStarRealizationSet s) :
     ((K.openStarRetraction s x : Realization K) : ι →₀ ℝ) = (normalizedPart K s x).weights :=
   (rfl)
 
-/-- The coordinates of the retraction are the coordinates supported on `s`, divided by their
+/-- The coordinates of the retraction are the coordinates supported on {lean}`s`, divided by their
 total mass. -/
 theorem openStarRetraction_apply_coe [DecidablePred (· ∈ s)] (x : K.openStarRealizationSet s) :
     ((K.openStarRetraction s x : Realization K) : ι →₀ ℝ) =
@@ -301,10 +311,10 @@ theorem openStarRetraction_inclusion
   apply Subtype.ext
   rw [openStarRetraction_val, normalizedPart_eq_stdSimplex K s _ x.property, stdSimplex_weights]
 
-/-- **The open star of a full subcomplex deformation retracts onto it.** The homotopy moves a
-point `x` of the open star of `s` along the straight segment `(1 - t) x + t r(x)` in its closed
-carrier simplex, where `r` is `openStarRetraction`. It fixes the polyhedron of the full subcomplex
-spanned by `s` at all times. -/
+/-- *The open star of a full subcomplex deformation retracts onto it.* The homotopy moves a point
+$`x` of the open star of {lean}`s` along the straight segment $`(1 - t) x + t r(x)` in its closed
+carrier simplex, where $`r` is {name}`openStarRetraction`. It fixes the polyhedron of the full
+subcomplex spanned by {lean}`s` at all times. -/
 def openStarDeformation :
     (ContinuousMap.id (K.openStarRealizationSet s)).HomotopyRel
       ((ContinuousMap.inclusion (K.setOf_support_subset_subset_openStarRealizationSet s)).comp
@@ -325,8 +335,8 @@ def openStarDeformation :
       normalizedPart_eq_stdSimplex K s x hx, stdSimplex_weights, ← add_smul,
       sub_add_cancel, one_smul]
 
-/-- At time `t`, the deformation is the convex combination with weights `1 - t` and `t` of a
-point and its retraction. -/
+/-- At time {lean}`t`, the deformation is the convex combination with weights $`1 - t` and {lean}`t`
+of a point and its retraction. -/
 @[simp]
 theorem openStarDeformation_apply_coe (t : unitInterval) (x : K.openStarRealizationSet s) :
     ((K.openStarDeformation s (t, x) : Realization K) : ι →₀ ℝ) =

@@ -7,63 +7,75 @@ module
 
 public import TauCeti.AlgebraicTopology.SimplicialComplex.CombinatorialManifold.Link
 public import TauCeti.AlgebraicTopology.SimplicialComplex.CombinatorialManifold.ZeroDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The boundary of a combinatorial manifold
 
-For a simplicial precomplex `K`, `PreAbstractSimplicialComplex.manifoldBoundary K` consists of the
-faces `σ ∈ K` whose nonempty subfaces all have combinatorial-ball links in `K`. Phrasing the face
-condition universally over nonempty subfaces makes `manifoldBoundary K` downward closed with no
-assumptions on `K`, while at vertices `{v}` it immediately reduces to `link K {v}` being a
-combinatorial ball.
+For a simplicial precomplex $`K`, {forward}`PreAbstractSimplicialComplex.manifoldBoundary` of $`K`
+consists of the faces $`\sigma \in K` whose nonempty subfaces all have combinatorial-ball links in
+$`K`. Phrasing the face condition universally over nonempty subfaces makes
+{forward (full := PreAbstractSimplicialComplex.manifoldBoundary)}`manifoldBoundary` of $`K` downward
+closed with no assumptions on $`K`, while at vertices $`\{v\}` it immediately reduces to
+$`\operatorname{link}(K, \{v\})` being a combinatorial ball.
 
-When `K` is a combinatorial `n`-manifold, links of combinatorial spheres are again combinatorial
-spheres (`IsCombinatorialSphere.isCombinatorialSphere_link`), so a face with a ball link cannot
-contain any subface with a sphere link. Consequently, membership of `σ` in `manifoldBoundary K`
-reduces to the single condition that `link K σ` is a combinatorial `(n - σ.card)`-ball, and the
-boundary construction commutes with links (`IsCombinatorialManifold.link_manifoldBoundary`),
+When $`K` is a combinatorial $`n`-manifold, links of combinatorial spheres are again combinatorial
+spheres
+({name (full := PreAbstractSimplicialComplex.IsCombinatorialSphere.isCombinatorialSphere_link)}`IsCombinatorialSphere.isCombinatorialSphere_link`),
+so a face with a ball link cannot contain any subface with a sphere link. Consequently, membership
+of $`\sigma` in {forward (full := PreAbstractSimplicialComplex.manifoldBoundary)}`manifoldBoundary`
+of $`K` reduces to the single condition that $`\operatorname{link}(K, \sigma)` is a combinatorial
+$`(n - |\sigma|)`-ball, and the boundary construction commutes with links
+({forward (full := PreAbstractSimplicialComplex.IsCombinatorialManifold.link_manifoldBoundary)}`IsCombinatorialManifold.link_manifoldBoundary`),
 stellar subdivisions, and intrinsic stellar equivalence.
 
 Applying these commutation properties to the standard simplex and its boundary shows that the
-boundary of a combinatorial `(n + 1)`-ball is a combinatorial `n`-sphere, the boundary of a
-combinatorial `n`-sphere is void, and the boundary of any combinatorial `(n + 1)`-manifold is a
-combinatorial `n`-manifold whose own boundary is void.
+boundary of a combinatorial $`(n + 1)`-ball is a combinatorial $`n`-sphere, the boundary of a
+combinatorial $`n`-sphere is void, and the boundary of any combinatorial $`(n + 1)`-manifold is a
+combinatorial $`n`-manifold whose own boundary is void.
 
 ## Main definitions
 
-* `PreAbstractSimplicialComplex.manifoldBoundary K`: the boundary subcomplex of `K`.
+* {forward}`PreAbstractSimplicialComplex.manifoldBoundary` of $`K`: the boundary subcomplex of $`K`.
 
 ## Main results
 
-* `PreAbstractSimplicialComplex.manifoldBoundary_simplex` and
-  `PreAbstractSimplicialComplex.manifoldBoundary_simplexBoundary`: `manifoldBoundary (simplex V) =
-  simplexBoundary V` and `manifoldBoundary (simplexBoundary V) = ⊥`.
-* `PreAbstractSimplicialComplex.IsCombinatorialManifold.mem_manifoldBoundary_iff`: in a
-  combinatorial `n`-manifold `K`, a finset `σ` lies in `manifoldBoundary K` if and only if
-  `σ ∈ K` and `link K σ` is a combinatorial `(n - σ.card)`-ball.
-* `PreAbstractSimplicialComplex.IsCombinatorialManifold.link_manifoldBoundary` and
-  `PreAbstractSimplicialComplex.IsCombinatorialManifold.manifoldBoundary_stellarSubdivision`:
-  `manifoldBoundary` commutes with links and with stellar subdivision at any fresh vertex.
-* `PreAbstractSimplicialComplex.StellarEquivalentUpToRelabeling.manifoldBoundary`: intrinsic
-  stellar equivalence between combinatorial manifolds induces intrinsic stellar equivalence between
-  their boundaries.
-* `PreAbstractSimplicialComplex.IsCombinatorialBall.isCombinatorialSphere_manifoldBoundary`: the
-  boundary of a combinatorial `(n + 1)`-ball is a combinatorial `n`-sphere.
-* `PreAbstractSimplicialComplex.IsCombinatorialSphere.manifoldBoundary_eq_bot`: the boundary of a
-  combinatorial `n`-sphere is void.
-* `PreAbstractSimplicialComplex.IsCombinatorialManifold.isCombinatorialManifold_manifoldBoundary`
-  and `PreAbstractSimplicialComplex.IsCombinatorialManifold.manifoldBoundary_manifoldBoundary`:
-  the boundary of a combinatorial `(n + 1)`-manifold is a combinatorial `n`-manifold, and taking
-  the boundary twice on any combinatorial manifold yields `⊥`.
-* `IsCombinatorialManifold.mem_manifoldBoundary_iff_exists_link_eq_simplex_singleton`: in a
-  combinatorial `(n + 1)`-manifold, boundary faces are precisely the nonempty subsets of
+* {forward}`PreAbstractSimplicialComplex.manifoldBoundary_simplex` and
+  {forward}`PreAbstractSimplicialComplex.manifoldBoundary_simplexBoundary`:
+  $`\operatorname{manifoldBoundary}(\operatorname{simplex}(V)) = \operatorname{simplexBoundary}(V)`
+  and $`\operatorname{manifoldBoundary}(\operatorname{simplexBoundary}(V)) = \bot`.
+* {forward}`PreAbstractSimplicialComplex.IsCombinatorialManifold.mem_manifoldBoundary_iff`: in a
+  combinatorial $`n`-manifold $`K`, a finset $`\sigma` lies in
+  {forward (full := PreAbstractSimplicialComplex.manifoldBoundary)}`manifoldBoundary` of $`K` if and
+  only if $`\sigma \in K` and $`\operatorname{link}(K, \sigma)` is a combinatorial
+  $`(n - |\sigma|)`-ball.
+* {forward}`PreAbstractSimplicialComplex.IsCombinatorialManifold.link_manifoldBoundary` and
+  {forward}`PreAbstractSimplicialComplex.IsCombinatorialManifold.manifoldBoundary_stellarSubdivision`:
+  {forward}`PreAbstractSimplicialComplex.manifoldBoundary` commutes with links and with stellar
+  subdivision at any fresh vertex.
+* {forward}`PreAbstractSimplicialComplex.StellarEquivalentUpToRelabeling.manifoldBoundary`:
+  intrinsic stellar equivalence between combinatorial manifolds induces intrinsic stellar
+  equivalence between their boundaries.
+* {forward}`PreAbstractSimplicialComplex.IsCombinatorialBall.isCombinatorialSphere_manifoldBoundary`:
+  the boundary of a combinatorial $`(n + 1)`-ball is a combinatorial $`n`-sphere.
+* {forward}`PreAbstractSimplicialComplex.IsCombinatorialSphere.manifoldBoundary_eq_bot`: the
+  boundary of a combinatorial $`n`-sphere is void.
+* {forward}`PreAbstractSimplicialComplex.IsCombinatorialManifold.isCombinatorialManifold_manifoldBoundary`
+  and
+  {forward}`PreAbstractSimplicialComplex.IsCombinatorialManifold.manifoldBoundary_manifoldBoundary`:
+  the boundary of a combinatorial $`(n + 1)`-manifold is a combinatorial $`n`-manifold, and taking
+  the boundary twice on any combinatorial manifold yields $`\bot`.
+* {forward (full := PreAbstractSimplicialComplex.IsCombinatorialManifold.mem_manifoldBoundary_iff_exists_link_eq_simplex_singleton)}`IsCombinatorialManifold.mem_manifoldBoundary_iff_exists_link_eq_simplex_singleton`:
+  in a combinatorial $`(n + 1)`-manifold, boundary faces are precisely the nonempty subsets of
   codimension-one faces whose link is a single vertex.
 
 ## References
 
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Springer (1972),
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Springer (1972),
   Chapters 2 and 3.
-* W. B. R. Lickorish, *Simplicial moves on complexes and manifolds*, Geom. Topol. Monogr. 2
+* W. B. R. Lickorish, _Simplicial moves on complexes and manifolds_, Geom. Topol. Monogr. 2
   (1999), 299–320.
 -/
 
@@ -78,13 +90,14 @@ section General
 variable {ι : Type*} [DecidableEq ι] {K : PreAbstractSimplicialComplex ι}
   {σ τ : Finset ι} {v : ι}
 
-/-- The **boundary** of a simplicial precomplex `K`: the faces `σ ∈ K` every nonempty subface `τ`
-of which has a combinatorial-ball link in `K`.
+/-- The *boundary* of a simplicial precomplex {lean}`K`: the faces $`\sigma \in K` every nonempty
+subface $`\tau` of which has a combinatorial-ball link in {lean}`K`.
 
 Quantifying over all nonempty subfaces makes the face collection downward closed unconditionally.
-When `K` is a combinatorial `n`-manifold, downward propagation of ball links reduces membership to
-the single condition `IsCombinatorialBall (link K σ) (n - σ.card)`
-(`IsCombinatorialManifold.mem_manifoldBoundary_iff`). -/
+When {lean}`K` is a combinatorial $`n`-manifold, downward propagation of ball links reduces
+membership to the single condition
+$`\operatorname{IsCombinatorialBall}(\operatorname{link}(K, \sigma), n - |\sigma|)`
+({forward}`IsCombinatorialManifold.mem_manifoldBoundary_iff`). -/
 def manifoldBoundary (K : PreAbstractSimplicialComplex ι) : PreAbstractSimplicialComplex ι where
   faces := {σ | σ ∈ K ∧ ∀ ⦃τ : Finset ι⦄, τ.Nonempty → τ ⊆ σ →
     ∃ d, IsCombinatorialBall (link K τ) d}
@@ -93,18 +106,18 @@ def manifoldBoundary (K : PreAbstractSimplicialComplex ι) : PreAbstractSimplici
       fun {_} hτσ hτ => ⟨(K.isRelLowerSet_faces hσ.1).2 hτσ hτ,
         fun {_} hρne hρτ => hσ.2 hρne (hρτ.trans hτσ)⟩⟩
 
-/-- Defining characterization of faces in `manifoldBoundary K`. -/
+/-- Defining characterization of faces in {lean}`manifoldBoundary K`. -/
 theorem mem_manifoldBoundary_iff :
     σ ∈ manifoldBoundary K ↔
       σ ∈ K ∧ ∀ ⦃τ : Finset ι⦄, τ.Nonempty → τ ⊆ σ → ∃ d, IsCombinatorialBall (link K τ) d :=
   Iff.rfl
 
-/-- The boundary of `K` is a subcomplex of `K`. -/
+/-- The boundary of {lean}`K` is a subcomplex of {lean}`K`. -/
 theorem manifoldBoundary_le : manifoldBoundary K ≤ K :=
   fun _ hσ => (mem_manifoldBoundary_iff.mp hσ).1
 
-/-- A vertex belongs to `manifoldBoundary K` exactly when its link in `K` is a combinatorial
-ball. -/
+/-- A vertex belongs to {lean}`manifoldBoundary K` exactly when its link in {lean}`K` is a
+combinatorial ball. -/
 theorem singleton_mem_manifoldBoundary_iff :
     ({v} : Finset ι) ∈ manifoldBoundary K ↔ ∃ d, IsCombinatorialBall (link K {v}) d := by
   rw [mem_manifoldBoundary_iff]
@@ -118,7 +131,7 @@ theorem singleton_mem_manifoldBoundary_iff :
 theorem manifoldBoundary_bot : manifoldBoundary (⊥ : PreAbstractSimplicialComplex ι) = ⊥ :=
   eq_bot_iff.mpr (manifoldBoundary_le (K := ⊥))
 
-/-- Injective vertex relabeling commutes with `manifoldBoundary`. -/
+/-- Injective vertex relabeling commutes with {name}`manifoldBoundary`. -/
 @[simp]
 theorem map_manifoldBoundary {κ : Type*} [DecidableEq κ] (f : ι → κ)
     (hf : Function.Injective f) :
@@ -136,7 +149,7 @@ theorem map_manifoldBoundary {κ : Type*} [DecidableEq κ] (f : ι → κ)
     exact ⟨d, IsCombinatorialBall.of_map hf (map_link f hf ▸ hb)⟩
 
 /-- The manifold boundary of an abstract simplex is its simplex boundary, including the empty and
-one-vertex cases where both sides are `⊥`. -/
+one-vertex cases where both sides are $`\bot`. -/
 @[simp]
 theorem manifoldBoundary_simplex (V : Finset ι) :
     manifoldBoundary (simplex V) = simplexBoundary V := by
@@ -182,8 +195,9 @@ section ManifoldFaces
 variable {ι : Type*} [DecidableEq ι] {K L : PreAbstractSimplicialComplex ι}
   {σ τ : Finset ι} {v : ι} {n d : ℕ}
 
-/-- In a combinatorial `n`-manifold, if a finset `σ` has a combinatorial-ball link, then every
-nonempty subset `τ ⊆ σ` has a combinatorial `(n - τ.card)`-ball link. -/
+/-- In a combinatorial {lean}`n`-manifold, if a finset {lean}`σ` has a combinatorial-ball link, then
+every nonempty subset $`\tau \subseteq \sigma` has a combinatorial {lean}`(n - τ.card)`-ball link.
+-/
 theorem IsCombinatorialManifold.isCombinatorialBall_link_of_subset
     (hK : IsCombinatorialManifold K n)
     (hb : IsCombinatorialBall (link K σ) d) (hτne : τ.Nonempty) (hτσ : τ ⊆ σ) :
@@ -203,8 +217,8 @@ theorem IsCombinatorialManifold.isCombinatorialBall_link_of_subset
     rw [link_link Finset.sdiff_disjoint.symm, Finset.union_sdiff_of_subset hτσ] at hsRem
     exact hsRem.not_isCombinatorialBall hb
 
-/-- In a combinatorial `n`-manifold, a finset belongs to `manifoldBoundary K` exactly when it is a
-face of `K` whose link is a combinatorial ball of some dimension. -/
+/-- In a combinatorial {lean}`n`-manifold, a finset belongs to {lean}`manifoldBoundary K` exactly
+when it is a face of {lean}`K` whose link is a combinatorial ball of some dimension. -/
 theorem IsCombinatorialManifold.mem_manifoldBoundary_iff_exists_isCombinatorialBall
     (hK : IsCombinatorialManifold K n) :
     σ ∈ manifoldBoundary K ↔ σ ∈ K ∧ ∃ d, IsCombinatorialBall (link K σ) d := by
@@ -213,11 +227,11 @@ theorem IsCombinatorialManifold.mem_manifoldBoundary_iff_exists_isCombinatorialB
     fun ⟨hσ, _, hb⟩ => ⟨hσ, fun {τ} hτne hτσ =>
       ⟨n - τ.card, hK.isCombinatorialBall_link_of_subset hb hτne hτσ⟩⟩⟩
 
-/-- In a combinatorial `n`-manifold, a finset `σ` belongs to `manifoldBoundary K` if and only if
-`σ ∈ K` and `link K σ` is a combinatorial `(n - σ.card)`-ball.
+/-- In a combinatorial {lean}`n`-manifold, a finset {lean}`σ` belongs to {lean}`manifoldBoundary K`
+if and only if $`\sigma \in K` and {lean}`link K σ` is a combinatorial {lean}`(n - σ.card)`-ball.
 
-This holds in every dimension `n`, including `n = 0` and top-dimensional faces `σ.card = n + 1`,
-where `link K σ = ⊥` cannot be a combinatorial ball. -/
+This holds in every dimension {lean}`n`, including $`n = 0` and top-dimensional faces
+{lean}`σ.card = n + 1`, where {lean}`link K σ = ⊥` cannot be a combinatorial ball. -/
 theorem IsCombinatorialManifold.mem_manifoldBoundary_iff
     (hK : IsCombinatorialManifold K n) :
     σ ∈ manifoldBoundary K ↔ σ ∈ K ∧ IsCombinatorialBall (link K σ) (n - σ.card) := by
@@ -236,16 +250,17 @@ theorem IsCombinatorialManifold.manifoldBoundary_eq_bot_of_zero
   obtain ⟨v, rfl⟩ := dimension_le_zero_iff.mp hK.dimension_le σ hσK
   exact hb.ne_bot (isCombinatorialManifold_zero_iff.mp hK hσK)
 
-/-- In a combinatorial `(n + 1)`-manifold, a vertex belongs to `manifoldBoundary K` if and only if
-its link in `K` is a combinatorial `n`-ball. -/
+/-- In a combinatorial $`(n + 1)`-manifold, a vertex belongs to {lean}`manifoldBoundary K` if and
+only if its link in {lean}`K` is a combinatorial {lean}`n`-ball. -/
 theorem IsCombinatorialManifold.singleton_mem_manifoldBoundary_iff
     (hK : IsCombinatorialManifold K (n + 1)) :
     ({v} : Finset ι) ∈ manifoldBoundary K ↔ IsCombinatorialBall (link K {v}) n := by
   rw [hK.mem_manifoldBoundary_iff, Finset.card_singleton, Nat.add_sub_cancel]
   exact ⟨And.right, fun hb => ⟨mem_of_link_ne_bot (Finset.singleton_nonempty v) hb.ne_bot, hb⟩⟩
 
-/-- A face `σ` with `σ.card ≤ n` in a combinatorial `n`-manifold avoids `manifoldBoundary K`
-if and only if its link is a combinatorial `(n - σ.card)`-sphere. -/
+/-- A face {lean}`σ` with {lean}`σ.card ≤ n` in a combinatorial {lean}`n`-manifold avoids
+{lean}`manifoldBoundary K` if and only if its link is a combinatorial {lean}`(n - σ.card)`-sphere.
+-/
 theorem IsCombinatorialManifold.notMem_manifoldBoundary_iff
     (hK : IsCombinatorialManifold K n) (hσ : σ ∈ K) (hcard : σ.card ≤ n) :
     σ ∉ manifoldBoundary K ↔ IsCombinatorialSphere (link K σ) (n - σ.card) := by
@@ -254,7 +269,7 @@ theorem IsCombinatorialManifold.notMem_manifoldBoundary_iff
     fun hb => hnot ⟨hσ, hb⟩,
     fun hs ⟨_, hb⟩ => hs.not_isCombinatorialBall hb⟩
 
-/-- Taking the link of any finset `σ` in a combinatorial manifold commutes with taking the
+/-- Taking the link of any finset {lean}`σ` in a combinatorial manifold commutes with taking the
 manifold boundary. -/
 theorem IsCombinatorialManifold.link_manifoldBoundary
     (hK : IsCombinatorialManifold K n) (σ : Finset ι) :
@@ -319,8 +334,8 @@ private theorem insert_mem_manifoldBoundary_stellarSubdivision_iff {ρ : Finset 
           fun ⟨_, hb⟩ => absurd hb hslk.not_isCombinatorialBall⟩
       · exact ⟨fun _ => ⟨_, hblk⟩, fun _ => ⟨_, hsb.join_ball hblk⟩⟩
 
-/-- Taking the manifold boundary of a combinatorial manifold commutes with starring any finset `σ`
-at a fresh vertex `v`. -/
+/-- Taking the manifold boundary of a combinatorial manifold commutes with starring any finset
+{lean}`σ` at a fresh vertex {lean}`v`. -/
 theorem IsCombinatorialManifold.manifoldBoundary_stellarSubdivision
     (hK : IsCombinatorialManifold K n) (hv : ({v} : Finset ι) ∉ K) (σ : Finset ι) :
     manifoldBoundary (PreAbstractSimplicialComplex.stellarSubdivision K σ v) =
@@ -333,8 +348,8 @@ theorem IsCombinatorialManifold.manifoldBoundary_stellarSubdivision
   · rw [mem_manifoldBoundary_stellarSubdivision_iff_of_notMem hK hv hvτ,
       mem_stellarSubdivision_iff_of_notMem hvτ]
 
-/-- Starring a nonempty finset `σ ∉ manifoldBoundary K` of a combinatorial manifold at a fresh
-vertex leaves `manifoldBoundary K` unchanged. -/
+/-- Starring a nonempty finset {lean}`σ ∉ manifoldBoundary K` of a combinatorial manifold at a fresh
+vertex leaves {lean}`manifoldBoundary K` unchanged. -/
 theorem IsCombinatorialManifold.manifoldBoundary_stellarSubdivision_of_notMem
     (hK : IsCombinatorialManifold K n) (hσne : σ.Nonempty) (hσbd : σ ∉ manifoldBoundary K)
     (hv : ({v} : Finset ι) ∉ K) :
@@ -397,7 +412,7 @@ theorem IsCombinatorialBall.manifoldBoundary_eq_bot_of_zero (h : IsCombinatorial
     manifoldBoundary K = ⊥ :=
   h.isCombinatorialManifold.manifoldBoundary_eq_bot_of_zero
 
-/-- The boundary of a combinatorial `(n + 1)`-ball is a combinatorial `n`-sphere. -/
+/-- The boundary of a combinatorial $`(n + 1)`-ball is a combinatorial {lean}`n`-sphere. -/
 theorem IsCombinatorialBall.isCombinatorialSphere_manifoldBoundary
     (h : IsCombinatorialBall K (n + 1)) :
     IsCombinatorialSphere (manifoldBoundary K) n := by
@@ -406,7 +421,7 @@ theorem IsCombinatorialBall.isCombinatorialSphere_manifoldBoundary
   rw [manifoldBoundary_simplex] at hebd
   exact hebd.isCombinatorialSphere_iff.mpr (isCombinatorialSphere_simplexBoundary hV)
 
-/-- The boundary of a combinatorial `n`-sphere is void. -/
+/-- The boundary of a combinatorial {lean}`n`-sphere is void. -/
 theorem IsCombinatorialSphere.manifoldBoundary_eq_bot (h : IsCombinatorialSphere K n) :
     manifoldBoundary K = ⊥ := by
   obtain ⟨V, -, he⟩ := isCombinatorialSphere_iff.mp h
@@ -414,8 +429,8 @@ theorem IsCombinatorialSphere.manifoldBoundary_eq_bot (h : IsCombinatorialSphere
   rw [manifoldBoundary_simplexBoundary] at hebd
   exact dimension_eq_bot_iff.mp (hebd.dimension_eq.symm.trans dimension_bot)
 
-/-- The link in `manifoldBoundary K` of any boundary face `σ` with `σ.card ≤ n` in a combinatorial
-`(n + 1)`-manifold is a combinatorial `(n - σ.card)`-sphere. -/
+/-- The link in {lean}`manifoldBoundary K` of any boundary face {lean}`σ` with {lean}`σ.card ≤ n` in
+a combinatorial $`(n + 1)`-manifold is a combinatorial {lean}`(n - σ.card)`-sphere. -/
 theorem IsCombinatorialManifold.isCombinatorialSphere_link_manifoldBoundary
     (hK : IsCombinatorialManifold K (n + 1)) (hσ : σ ∈ manifoldBoundary K) (hcard : σ.card ≤ n) :
     IsCombinatorialSphere (link (manifoldBoundary K) σ) (n - σ.card) := by
@@ -424,14 +439,14 @@ theorem IsCombinatorialManifold.isCombinatorialSphere_link_manifoldBoundary
   rw [hK.link_manifoldBoundary]
   exact hb.isCombinatorialSphere_manifoldBoundary
 
-/-- Every vertex link in the boundary of a combinatorial `(n + 2)`-manifold is a combinatorial
-`n`-sphere. -/
+/-- Every vertex link in the boundary of a combinatorial $`(n + 2)`-manifold is a combinatorial
+{lean}`n`-sphere. -/
 theorem IsCombinatorialManifold.isCombinatorialSphere_link_manifoldBoundary_singleton
     (hK : IsCombinatorialManifold K (n + 2)) (hv : ({v} : Finset ι) ∈ manifoldBoundary K) :
     IsCombinatorialSphere (link (manifoldBoundary K) {v}) n := by
   simpa using hK.isCombinatorialSphere_link_manifoldBoundary hv (by simp)
 
-/-- **The boundary of a combinatorial `(n + 1)`-manifold is a combinatorial `n`-manifold.** -/
+/-- *The boundary of a combinatorial $`(n + 1)`-manifold is a combinatorial {lean}`n`-manifold.* -/
 theorem IsCombinatorialManifold.isCombinatorialManifold_manifoldBoundary
     (hK : IsCombinatorialManifold K (n + 1)) :
     IsCombinatorialManifold (manifoldBoundary K) n := by
@@ -444,8 +459,8 @@ theorem IsCombinatorialManifold.isCombinatorialManifold_manifoldBoundary
       exact isCombinatorialManifold_succ_iff.mpr fun _ hv =>
         Or.inl (hK.isCombinatorialSphere_link_manifoldBoundary_singleton hv)
 
-/-- A combinatorial `(n + 1)`-manifold has void boundary if and only if every vertex link is a
-combinatorial `n`-sphere. -/
+/-- A combinatorial $`(n + 1)`-manifold has void boundary if and only if every vertex link is a
+combinatorial {lean}`n`-sphere. -/
 theorem IsCombinatorialManifold.manifoldBoundary_eq_bot_iff
     (hK : IsCombinatorialManifold K (n + 1)) :
     manifoldBoundary K = ⊥ ↔
@@ -468,15 +483,15 @@ theorem IsCombinatorialManifold.manifoldBoundary_manifoldBoundary
   | _ + 2 => hK.isCombinatorialManifold_manifoldBoundary.manifoldBoundary_eq_bot_iff.mpr
       fun _ hv => hK.isCombinatorialSphere_link_manifoldBoundary_singleton hv
 
-/-- A nonvoid boundary of a combinatorial `(n + 1)`-manifold has dimension `n`. -/
+/-- A nonvoid boundary of a combinatorial $`(n + 1)`-manifold has dimension {lean}`n`. -/
 theorem IsCombinatorialManifold.dimension_manifoldBoundary
     (hK : IsCombinatorialManifold K (n + 1)) (hne : manifoldBoundary K ≠ ⊥) :
     dimension (manifoldBoundary K) = (n : WithBot ℕ∞) :=
   hK.isCombinatorialManifold_manifoldBoundary.dimension_eq hne
 
-/-- In a combinatorial `(n + 1)`-manifold, a finset lies in `manifoldBoundary K` if and only if it
-is a nonempty subset of a codimension-one face `τ ∈ K` (`τ.card = n + 1`) whose link is a single
-vertex. -/
+/-- In a combinatorial $`(n + 1)`-manifold, a finset lies in {lean}`manifoldBoundary K` if and only
+if it is a nonempty subset of a codimension-one face $`\tau \in K` ($`|\tau| = n + 1`) whose link is
+a single vertex. -/
 theorem IsCombinatorialManifold.mem_manifoldBoundary_iff_exists_link_eq_simplex_singleton
     (hK : IsCombinatorialManifold K (n + 1)) :
     σ ∈ manifoldBoundary K ↔

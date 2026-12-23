@@ -10,21 +10,23 @@ public import TauCeti.AlgebraicTopology.SimplicialComplex.Simplex.Basic
 public import TauCeti.AlgebraicTopology.SimplicialComplex.LinkStar
 public import TauCeti.Data.Finset.Partition
 
+set_option doc.verso true
+
 /-!
 # Closed stars as joins
 
-The closed star of a face `σ` is the join of the simplex on `σ` with its link. The part of
-that closed star which does not contain `σ` is the join of the boundary of `σ` with its link.
-In particular, this describes the link of the new vertex of a stellar subdivision.
+The closed star of a face $`\sigma` is the join of the simplex on $`\sigma` with its link. The part
+of that closed star which does not contain $`\sigma` is the join of the boundary of $`\sigma` with
+its link. In particular, this describes the link of the new vertex of a stellar subdivision.
 
 The join uses disjoint tagged vertex types. The identifications below tag a vertex on the left
-when it belongs to `σ`, and on the right otherwise. This vertex map is injective: untagging is
+when it belongs to $`\sigma`, and on the right otherwise. This vertex map is injective: untagging is
 a left inverse. Thus the equalities are actual relabelings, without identifying distinct used
 vertices. No nonvoidness assumption is imposed on the link; the formulas include maximal faces
 and singleton faces, whose links or simplex boundaries may be void.
 
 The combinatorial description follows Rourke--Sanderson, *Introduction to Piecewise-Linear
-Topology*, Chapters 2--3, and Lickorish, *Simplicial moves on complexes and manifolds*,
+Topology*, Chapters 2--3, and Lickorish, _Simplicial moves on complexes and manifolds_,
 Geom. Topol. Monogr. 2 (1999), 299--320.
 -/
 
@@ -37,8 +39,8 @@ namespace PreAbstractSimplicialComplex
 variable {ι : Type*} [DecidableEq ι] {K : PreAbstractSimplicialComplex ι}
   {σ : Finset ι} {v : ι}
 
-/-- Tagging the vertices of a closed star according to membership in `σ` identifies it with
-the join of the simplex on `σ` and the link of `σ`. -/
+/-- Tagging the vertices of a closed star according to membership in {lean}`σ` identifies it with
+the join of the simplex on {lean}`σ` and the link of {lean}`σ`. -/
 @[simp]
 theorem map_closedStar_eq_join (hσ : σ ∈ K) :
     (closedStar K σ).map (partitionEmbedding (· ∈ σ)) =

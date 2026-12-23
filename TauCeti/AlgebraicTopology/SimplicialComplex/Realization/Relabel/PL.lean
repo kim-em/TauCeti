@@ -7,6 +7,9 @@ module
 
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Relabel.Coordinates
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.PL
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Descending PL maps through vertex relabelings
@@ -23,14 +26,15 @@ The polyhedra may lie in arbitrary containing weak realizations. No finiteness,
 compactness, or global comparison with the coordinate topology is required, and unused
 ambient vertices contribute no points.
 
-The same coordinate transport realizes a `PLHomeomorphic` relation inside arbitrary ambient
-complexes, or as a homeomorphism to the full realization of its target complex. These forms are
-the interface used to transport standard PL charts to a subpolyhedron.
+The same coordinate transport realizes a
+{forward_lean (ns := PreAbstractSimplicialComplex.PLHomeomorphic)}`PLHomeomorphic` relation inside
+arbitrary ambient complexes, or as a homeomorphism to the full realization of its target complex.
+These forms are the interface used to transport standard PL charts to a subpolyhedron.
 
-The coordinate transport uses `relabelingHomeomorph` and its extension and restriction
-formulas, together with `TauCeti.IsPLOn.comp`.
+The coordinate transport uses {name}`PreAbstractSimplicialComplex.relabelingHomeomorph` and its
+extension and restriction formulas, together with {name}`TauCeti.IsPLOn.comp`.
 
-Reference: C. P. Rourke and B. J. Sanderson, *Introduction to Piecewise-Linear Topology*,
+Reference: C. P. Rourke and B. J. Sanderson, _Introduction to Piecewise-Linear Topology_,
 Chapters 1–2.
 -/
 

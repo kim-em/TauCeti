@@ -8,68 +8,71 @@ module
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Subdivision.Chain
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Subdivision.Iterated.Basic
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Subdivision.LastVertex.Approximation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Iterated barycentric subdivisions with ordered vertices
 
-Let `K` be a simplicial complex with linearly ordered vertices. Its barycentric subdivision with
+Let $`K` be a simplicial complex with linearly ordered vertices. Its barycentric subdivision with
 the vertices ordered by a linear extension of inclusion
-(`AbstractSimplicialComplex.orderedBarycentricSubdivision`) again has linearly ordered vertices, so
-the construction can be repeated. The `r`-th **ordered iterated barycentric subdivision**
-`sd^r K` (`AbstractSimplicialComplex.orderedIteratedBarycentricSubdivision`) carries a linear order
-on its vertices at every level, which is what the ordered chain complexes of all the levels
-need. It comes with
+({name}`AbstractSimplicialComplex.orderedBarycentricSubdivision`) again has linearly ordered
+vertices, so the construction can be repeated. The $`r`-th *ordered iterated barycentric
+subdivision* $`sd^r K` ({forward}`AbstractSimplicialComplex.orderedIteratedBarycentricSubdivision`)
+carries a linear order on its vertices at every level, which is what the ordered chain complexes of
+all the levels need. It comes with
 
-* the canonical homeomorphism `b_r : |sd^r K| ≃ₜ |K|`
-  (`AbstractSimplicialComplex.orderedIteratedBarycentricSubdivisionRealizationHomeomorph`), the
-  `r`-fold composite of the one-step homeomorphisms
-  `AbstractSimplicialComplex.orderedBarycentricSubdivisionRealizationHomeomorph`, which is linear
-  in barycentric coordinates
-  (`AbstractSimplicialComplex.orderedIteratedBarycentricSubdivisionRealizationHomeomorph_apply`);
-* the composite last-vertex map `λ_r : sd^r K → K`
-  (`AbstractSimplicialComplex.iteratedLastVertexMap`), a simplicial approximation of `b_r`
-  (`AbstractSimplicialComplex.isSimplicialApproximation_iteratedLastVertexMap`): the last-vertex
-  map of each level is a simplicial approximation of that level's homeomorphism, and simplicial
-  approximations compose;
-* the iterated subdivision chain map `Sd^r : C(K) → C(sd^r K)` on ordered chains, as a chain
-  homotopy equivalence with homotopy inverse `λ_r#`
-  (`TauCeti.iteratedSubdivisionHomotopyEquiv` and
-  `TauCeti.iteratedSubdivisionHomotopyEquiv_inv`), composed from the one-step
-  equivalences `TauCeti.subdivisionHomotopyEquiv`; on one side the composite is the identity on
-  the nose, `λ_r# ∘ Sd^r = 1`:
-`iteratedSubdivisionHomotopyEquiv_hom_comp_orderedSimplicialChainComplexMap_iteratedLastVertexMap`.
-  In degree `n` it is the iterated subdivision operator of ordered chains
-  (`TauCeti.OrderedSimplicialChain.iteratedSubdivision`), which is carried by `b_r`: every cell
-  occurring in `Sd^r c` is mapped by `b_r` into the closed simplex of `c`
-  (`AbstractSimplicialComplex.`
-  `support_orderedIteratedBarycentricSubdivisionRealizationHomeomorph_subset`). The vertices of `K`
-  carrying weight in the image of a point are those carrying weight in the images of the vertices
-  of its support (`AbstractSimplicialComplex.`
-  `mem_support_orderedIteratedBarycentricSubdivisionRealizationHomeomorph`),
-  and `b_r` does not lower dimension: the images of the vertices of a face of `sd^r K` carry weight
-  on at least as many vertices of `K` (`AbstractSimplicialComplex.`
-  `card_le_card_biUnion_support_orderedIteratedBarycentricSubdivisionRealizationHomeomorph`).
+* the canonical homeomorphism $`b_r : |sd^r K| \simeq_t |K|`
+  ({forward}`AbstractSimplicialComplex.orderedIteratedBarycentricSubdivisionRealizationHomeomorph`),
+  the $`r`-fold composite of the one-step homeomorphisms
+  {name}`AbstractSimplicialComplex.orderedBarycentricSubdivisionRealizationHomeomorph`, which is
+  linear in barycentric coordinates
+  ({forward}`AbstractSimplicialComplex.orderedIteratedBarycentricSubdivisionRealizationHomeomorph_apply`);
+* the composite last-vertex map $`\lambda_r : sd^r K \to K`
+  ({forward}`AbstractSimplicialComplex.iteratedLastVertexMap`), a simplicial approximation of $`b_r`
+  ({forward}`AbstractSimplicialComplex.isSimplicialApproximation_iteratedLastVertexMap`): the
+  last-vertex map of each level is a simplicial approximation of that level's homeomorphism, and
+  simplicial approximations compose;
+* the iterated subdivision chain map $`\operatorname{Sd}^r : C(K) \to C(sd^r K)` on ordered chains,
+  as a chain homotopy equivalence with homotopy inverse $`\lambda_{r\#}`
+  ({forward}`TauCeti.iteratedSubdivisionHomotopyEquiv` and
+  {forward}`TauCeti.iteratedSubdivisionHomotopyEquiv_inv`), composed from the one-step equivalences
+  {name}`TauCeti.subdivisionHomotopyEquiv`; on one side the composite is the identity on the nose,
+  $`\lambda_{r\#} \circ \operatorname{Sd}^r = 1`:
+  {forward (full := TauCeti.iteratedSubdivisionHomotopyEquiv_hom_comp_orderedSimplicialChainComplexMap_iteratedLastVertexMap)}`iteratedSubdivisionHomotopyEquiv_hom_comp_orderedSimplicialChainComplexMap_iteratedLastVertexMap`.
+  In degree $`n` it is the iterated subdivision operator of ordered chains
+  ({forward}`TauCeti.OrderedSimplicialChain.iteratedSubdivision`), which is carried by $`b_r`: every
+  cell occurring in $`\operatorname{Sd}^r(c)` is mapped by $`b_r` into the closed simplex of $`c`
+  ({name}`AbstractSimplicialComplex`.
+  {forward (full := AbstractSimplicialComplex.support_orderedIteratedBarycentricSubdivisionRealizationHomeomorph_subset)}`support_orderedIteratedBarycentricSubdivisionRealizationHomeomorph_subset`).
+  The vertices of $`K` carrying weight in the image of a point are those carrying weight in the
+  images of the vertices of its support ({name}`AbstractSimplicialComplex`.
+  {forward (full := AbstractSimplicialComplex.mem_support_orderedIteratedBarycentricSubdivisionRealizationHomeomorph)}`mem_support_orderedIteratedBarycentricSubdivisionRealizationHomeomorph`),
+  and $`b_r` does not lower dimension: the images of the vertices of a face of $`sd^r K` carry
+  weight on at least as many vertices of $`K` ({name}`AbstractSimplicialComplex`.
+  {forward (full := AbstractSimplicialComplex.card_le_card_biUnion_support_orderedIteratedBarycentricSubdivisionRealizationHomeomorph)}`card_le_card_biUnion_support_orderedIteratedBarycentricSubdivisionRealizationHomeomorph`).
 
-The unordered iterated subdivision `AbstractSimplicialComplex.iteratedBarycentricSubdivision` has
-the same faces level by level: the relabelling
-`AbstractSimplicialComplex.orderedIteratedBarycentricSubdivisionRelabel` is an injective simplicial
-map `sd^r K → sd^r K` to the unordered tower, and the canonical homeomorphisms correspond under it
-(`AbstractSimplicialComplex.`
-`iteratedBarycentricSubdivisionRealizationHomeomorph_orderedIteratedBarycentricSubdivisionRelabel`).
-Transporting the simplicial approximation theorem along this relabelling gives it
-for the ordered tower: for a complex `K` with finitely many faces and a continuous map
-`φ : |K| → |L|`, the map `φ ∘ b_r` has a simplicial approximation `sd^r K → L` for all large `r`
-(`AbstractSimplicialComplex.eventually_exists_isSimplicialApproximation_orderedIterated`).
+The unordered iterated subdivision {name}`AbstractSimplicialComplex.iteratedBarycentricSubdivision`
+has the same faces level by level: the relabelling
+{forward}`AbstractSimplicialComplex.orderedIteratedBarycentricSubdivisionRelabel` is an injective
+simplicial map $`sd^r K \to sd^r K` to the unordered tower, and the canonical homeomorphisms
+correspond under it ({name}`AbstractSimplicialComplex`.
+{forward (full := AbstractSimplicialComplex.iteratedBarycentricSubdivisionRealizationHomeomorph_orderedIteratedBarycentricSubdivisionRelabel)}`iteratedBarycentricSubdivisionRealizationHomeomorph_orderedIteratedBarycentricSubdivisionRelabel`).
+Transporting the simplicial approximation theorem along this relabelling gives it for the ordered
+tower: for a complex $`K` with finitely many faces and a continuous map $`\varphi : |K| \to |L|`,
+the map $`\varphi \circ b_r` has a simplicial approximation $`sd^r K \to L` for all large $`r`
+({forward}`AbstractSimplicialComplex.eventually_exists_isSimplicialApproximation_orderedIterated`).
 
 These are the chain-level ingredients of the proof of the Lefschetz fixed point theorem: for a
-simplicial approximation `a : sd^r K → K` of `φ ∘ b_r`, the chain endomorphism `a_# ∘ Sd^r` of
-`C(K)` induces `φ_*` on homology.
+simplicial approximation $`a : sd^r K \to K` of $`\varphi \circ b_r`, the chain endomorphism
+$`a_\# \circ \operatorname{Sd}^r` of $`C(K)` induces $`\varphi_*` on homology.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press 2002, Section 2.C, Theorem 2C.1
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press 2002, Section 2.C, Theorem 2C.1
   and the proof of Theorem 2C.3, pp. 177–180.
-* J. R. Munkres, *Elements of Algebraic Topology*, Addison–Wesley 1984, §15–§17 and §22.
+* J. R. Munkres, _Elements of Algebraic Topology_, Addison–Wesley 1984, §15–§17 and §22.
 -/
 
 public section
@@ -84,10 +87,10 @@ namespace AbstractSimplicialComplex
 
 variable {α : Type u} [LinearOrder α]
 
-/-- The **ordered iterated barycentric subdivision** `sd^r K`, as its linearly ordered vertex type
-together with the complex on it: `sd^0 K = K`, and `sd^(r + 1) K` is the barycentric subdivision of
-`sd^r K` with its vertices, the faces of `sd^r K`, ordered by a linear extension of inclusion
-(`AbstractSimplicialComplex.orderedBarycentricSubdivision`). -/
+/-- The *ordered iterated barycentric subdivision* $`sd^r K`, as its linearly ordered vertex type
+together with the complex on it: $`sd^0 K = K`, and $`sd^{r + 1} K` is the barycentric subdivision
+of $`sd^r K` with its vertices, the faces of $`sd^r K`, ordered by a linear extension of inclusion
+({name}`AbstractSimplicialComplex.orderedBarycentricSubdivision`). -/
 @[expose] def orderedIteratedBarycentricSubdivision (K : AbstractSimplicialComplex α) :
     ℕ → Σ κ : LinOrd.{u}, AbstractSimplicialComplex κ
   | 0 => ⟨LinOrd.of α, K⟩
@@ -112,8 +115,8 @@ theorem orderedIteratedBarycentricSubdivision_succ (r : ℕ) :
 
 /-! ### The canonical homeomorphism and the last-vertex map -/
 
-/-- The canonical homeomorphism `b_r : |sd^r K| ≃ₜ |K|`, the composite of the homeomorphisms
-`orderedBarycentricSubdivisionRealizationHomeomorph` of the successive subdivisions. -/
+/-- The canonical homeomorphism $`b_r : |sd^r K| \simeq_t |K|`, the composite of the homeomorphisms
+{name}`orderedBarycentricSubdivisionRealizationHomeomorph` of the successive subdivisions. -/
 def orderedIteratedBarycentricSubdivisionRealizationHomeomorph :
     (r : ℕ) → Realization (K.orderedIteratedBarycentricSubdivision r).2 ≃ₜ Realization K
   | 0 => Homeomorph.refl _
@@ -136,10 +139,10 @@ theorem orderedIteratedBarycentricSubdivisionRealizationHomeomorph_succ_apply (r
           (K.orderedIteratedBarycentricSubdivision r).2 x) :=
   (rfl)
 
-/-- **The canonical homeomorphism `b_r : |sd^r K| ≃ₜ |K|` is linear in barycentric coordinates.**
-The coordinates of the image of a point `x` are the combination, with the weights of `x`, of the
-coordinates of the images of the vertices of `sd^r K`. In particular `b_r` is affine on every
-closed simplex of `sd^r K`. -/
+/-- *The canonical homeomorphism $`b_r : |sd^r K| \simeq_t |K|` is linear in barycentric
+coordinates.* The coordinates of the image of a point {lean}`x` are the combination, with the
+weights of {lean}`x`, of the coordinates of the images of the vertices of $`sd^r K`. In particular
+$`b_r` is affine on every closed simplex of $`sd^r K`. -/
 theorem orderedIteratedBarycentricSubdivisionRealizationHomeomorph_apply (r : ℕ)
     (x : Realization (K.orderedIteratedBarycentricSubdivision r).2) :
     (K.orderedIteratedBarycentricSubdivisionRealizationHomeomorph r x : α →₀ ℝ) =
@@ -169,9 +172,9 @@ theorem orderedIteratedBarycentricSubdivisionRealizationHomeomorph_apply (r : �
     refine h₂.trans (congrArg (Finsupp.linearCombination ℝ · x.val) (funext fun p ↦ ?_))
     exact (ih _).symm
 
-/-- The **iterated last-vertex map** `λ_r : sd^r K → K`, the composite of the last-vertex maps
-`lastVertexMap` of the successive subdivisions: it sends a vertex of `sd^(r + 1) K`, a face of
-`sd^r K`, to the image under `λ_r` of the largest vertex of that face. -/
+/-- The *iterated last-vertex map* $`\lambda_r : sd^r K \to K`, the composite of the last-vertex
+maps {name}`lastVertexMap` of the successive subdivisions: it sends a vertex of $`sd^{r + 1} K`, a
+face of $`sd^r K`, to the image under $`\lambda_r` of the largest vertex of that face. -/
 def iteratedLastVertexMap :
     (r : ℕ) → PreAbstractSimplicialComplex.SimplicialMap
       (K.orderedIteratedBarycentricSubdivision r).2.toPreAbstractSimplicialComplex
@@ -191,8 +194,8 @@ theorem iteratedLastVertexMap_succ_apply (r : ℕ)
       K.iteratedLastVertexMap r (lastVertexMap (K.orderedIteratedBarycentricSubdivision r).2 p) :=
   PreAbstractSimplicialComplex.SimplicialMap.comp_apply _ _ p
 
-/-- **The iterated last-vertex map is a simplicial approximation of the iterated subdivision
-homeomorphism** `b_r : |sd^r K| ≃ₜ |K|`. -/
+/-- *The iterated last-vertex map is a simplicial approximation of the iterated subdivision
+homeomorphism* $`b_r : |sd^r K| \simeq_t |K|`. -/
 theorem isSimplicialApproximation_iteratedLastVertexMap (r : ℕ) :
     (K.iteratedLastVertexMap r).IsSimplicialApproximation
       (K.orderedIteratedBarycentricSubdivisionRealizationHomeomorph r) := by
@@ -211,8 +214,8 @@ theorem isSimplicialApproximation_iteratedLastVertexMap (r : ℕ) :
 /-! ### Comparison with the unordered tower and simplicial approximation -/
 
 /-- Decidable equality on the vertices of the unordered iterated subdivision, built level by level
-from that of `α`, so that it agrees with the one the subdivision maps produce. It is a local
-instance here, used by `orderedIteratedBarycentricSubdivisionRelabel`. -/
+from that of {lean}`α`, so that it agrees with the one the subdivision maps produce. It is a local
+instance here, used by {forward}`orderedIteratedBarycentricSubdivisionRelabel`. -/
 @[instance_reducible]
 def iteratedBarycentricSubdivisionDecidableEq :
     (r : ℕ) → DecidableEq (K.iteratedBarycentricSubdivision r).1
@@ -224,10 +227,10 @@ def iteratedBarycentricSubdivisionDecidableEq :
 
 attribute [local instance] iteratedBarycentricSubdivisionDecidableEq
 
-/-- The **relabelling of the ordered iterated subdivision as the unordered one**
-(`AbstractSimplicialComplex.iteratedBarycentricSubdivision`): the two have the same faces at every
-level, and a vertex of `sd^(r + 1) K`, a face of `sd^r K`, is sent to the image of that face under
-the relabelling of `sd^r K`. -/
+/-- The *relabelling of the ordered iterated subdivision as the unordered one*
+({name}`AbstractSimplicialComplex.iteratedBarycentricSubdivision`): the two have the same faces at
+every level, and a vertex of $`sd^{r + 1} K`, a face of $`sd^r K`, is sent to the image of that face
+under the relabelling of $`sd^r K`. -/
 def orderedIteratedBarycentricSubdivisionRelabel :
     (r : ℕ) → PreAbstractSimplicialComplex.SimplicialMap
       (K.orderedIteratedBarycentricSubdivision r).2.toPreAbstractSimplicialComplex
@@ -242,8 +245,8 @@ theorem orderedIteratedBarycentricSubdivisionRelabel_zero_apply (v : α) :
     orderedIteratedBarycentricSubdivisionRelabel K 0 v = v :=
   PreAbstractSimplicialComplex.SimplicialMap.id_apply v
 
-/-- The relabelling sends a vertex of `sd^(r + 1) K`, a face of `sd^r K`, to the image of that face
-under the relabelling of `sd^r K`. -/
+/-- The relabelling sends a vertex of $`sd^{r + 1} K`, a face of $`sd^r K`, to the image of that
+face under the relabelling of $`sd^r K`. -/
 @[simp]
 theorem coe_orderedIteratedBarycentricSubdivisionRelabel_succ_apply (r : ℕ)
     (p : (K.orderedIteratedBarycentricSubdivision (r + 1)).1) :
@@ -273,7 +276,7 @@ theorem orderedIteratedBarycentricSubdivisionRelabel_injective (r : ℕ) :
       Subtype.ext (Finset.image_injective ih h)]
 
 /-- The relabelling of the ordered iterated subdivision as the unordered one intertwines the two
-canonical homeomorphisms to `|K|`. -/
+canonical homeomorphisms to $`|K|`. -/
 @[simp]
 theorem
     iteratedBarycentricSubdivisionRealizationHomeomorph_orderedIteratedBarycentricSubdivisionRelabel
@@ -326,11 +329,11 @@ theorem
       orderedIteratedBarycentricSubdivisionRealizationHomeomorph_succ_apply, ← ih]
     exact congrArg _ (key x)
 
-/-- **The simplicial approximation theorem for the ordered iterated subdivision.** Let `K` be a
-simplicial complex with linearly ordered vertices and finitely many faces, and `φ : |K| → |L|` a
-continuous map. For all large `r`, the map `φ ∘ b_r : |sd^r K| → |L|`, with
-`b_r : |sd^r K| ≃ₜ |K|` the canonical homeomorphism, has a simplicial approximation
-`sd^r K → L`. -/
+/-- *The simplicial approximation theorem for the ordered iterated subdivision.* Let {lean}`K` be a
+simplicial complex with linearly ordered vertices and finitely many faces, and
+$`\varphi : |K| \to |L|` a continuous map. For all large $`r`, the map
+$`\varphi \circ b_r : |sd^r K| \to |L|`, with $`b_r : |sd^r K| \simeq_t |K|` the canonical
+homeomorphism, has a simplicial approximation $`sd^r K \to L`. -/
 theorem eventually_exists_isSimplicialApproximation_orderedIterated (hfin : K.faces.Finite)
     {κ : Type*} [DecidableEq κ] {L : AbstractSimplicialComplex κ}
     {φ : Realization K → Realization L} (hφ : Continuous φ) :
@@ -359,11 +362,11 @@ variable {α : Type u} [LinearOrder α] (K : _root_.AbstractSimplicialComplex α
 
 /-! ### The iterated subdivision chain map -/
 
-/-- The **iterated subdivision chain map** `Sd^r : C(K) → C(sd^r K)` of ordered chains, the
-composite of the barycentric subdivision operators of the successive subdivisions, as a chain
-homotopy equivalence with homotopy inverse `λ_r#`
-(`TauCeti.iteratedSubdivisionHomotopyEquiv_inv`). It is the composite of the
-one-step equivalences `TauCeti.subdivisionHomotopyEquiv`. -/
+/-- The *iterated subdivision chain map* $`\operatorname{Sd}^r : C(K) \to C(sd^r K)` of ordered
+chains, the composite of the barycentric subdivision operators of the successive subdivisions, as a
+chain homotopy equivalence with homotopy inverse $`\lambda_{r\#}`
+({forward}`TauCeti.iteratedSubdivisionHomotopyEquiv_inv`). It is the composite of the one-step
+equivalences {name}`TauCeti.subdivisionHomotopyEquiv`. -/
 def iteratedSubdivisionHomotopyEquiv :
     (r : ℕ) → HomotopyEquiv (orderedSimplicialChainComplex K R)
       (orderedSimplicialChainComplex (K.orderedIteratedBarycentricSubdivision r).2 R)
@@ -382,7 +385,8 @@ theorem iteratedSubdivisionHomotopyEquiv_succ (r : ℕ) :
         (subdivisionHomotopyEquiv (K.orderedIteratedBarycentricSubdivision r).2 R) :=
   (rfl)
 
-/-- `Sd^(r + 1)` is `Sd^r` followed by the subdivision chain map of `sd^r K`. -/
+/-- $`\operatorname{Sd}^{r + 1}` is $`\operatorname{Sd}^r` followed by the subdivision chain map of
+$`sd^r K`. -/
 theorem iteratedSubdivisionHomotopyEquiv_succ_hom (r : ℕ) :
     (iteratedSubdivisionHomotopyEquiv K R (r + 1)).hom =
       (iteratedSubdivisionHomotopyEquiv K R r).hom ≫
@@ -401,9 +405,10 @@ theorem iteratedSubdivisionHomotopyEquiv_succ_hom (r : ℕ) :
     rw [HomotopyEquiv.trans_hom, subdivisionHomotopyEquiv_hom]
   exact h
 
-/-- The **iterated subdivision operator** `Sd^r` on ordered `n`-chains: the identity for `r = 0`,
-and `Sd^r` followed by the subdivision operator of `sd^r K` for `r + 1`. It is the `n`-th component
-of the iterated subdivision chain map (`TauCeti.iteratedSubdivisionHomotopyEquiv_hom_f`). -/
+/-- The *iterated subdivision operator* $`\operatorname{Sd}^r` on ordered {lean}`n`-chains: the
+identity for $`r = 0`, and $`\operatorname{Sd}^r` followed by the subdivision operator of $`sd^r K`
+for $`r + 1`. It is the {lean}`n`-th component of the iterated subdivision chain map
+({forward}`TauCeti.iteratedSubdivisionHomotopyEquiv_hom_f`). -/
 def OrderedSimplicialChain.iteratedSubdivision (n : ℕ) :
     (r : ℕ) → OrderedSimplicialChain K R n →ₗ[R]
       OrderedSimplicialChain (K.orderedIteratedBarycentricSubdivision r).2 R n
@@ -463,8 +468,8 @@ theorem iteratedSubdivisionHomotopyEquiv_hom_f (r n : ℕ) :
     -- (`orderedIteratedBarycentricSubdivision_succ`).
     rfl
 
-/-- The homotopy inverse of the iterated subdivision chain map is the chain map `λ_r#` induced by
-the iterated last-vertex map. -/
+/-- The homotopy inverse of the iterated subdivision chain map is the chain map $`\lambda_{r\#}`
+induced by the iterated last-vertex map. -/
 @[simp]
 theorem iteratedSubdivisionHomotopyEquiv_inv (r : ℕ) :
     (iteratedSubdivisionHomotopyEquiv K R r).inv =
@@ -481,8 +486,8 @@ theorem iteratedSubdivisionHomotopyEquiv_inv (r : ℕ) :
         orderedSimplicialChainComplexMap_comp]
     exact h
 
-/-- The iterated subdivision chain map is inverted on the left by `λ_r#` on the nose:
-`λ_r# ∘ Sd^r = 1`. -/
+/-- The iterated subdivision chain map is inverted on the left by $`\lambda_{r\#}` on the nose:
+$`\lambda_{r\#} \circ \operatorname{Sd}^r = 1`. -/
 @[reassoc (attr := simp)]
 theorem
     iteratedSubdivisionHomotopyEquiv_hom_comp_orderedSimplicialChainComplexMap_iteratedLastVertexMap
@@ -514,9 +519,10 @@ open TauCeti
 
 variable {α : Type u} [LinearOrder α] (K : AbstractSimplicialComplex α)
 
-/-- **The subdivision of a cell lies in that cell.** If a cell `d` of the barycentric subdivision
-`sd K` occurs in the subdivision `Sd c` of a cell `c` of `K`, then the canonical homeomorphism
-`|sd K| ≃ₜ |K|` maps the closed simplex of `d` into the closed simplex of `c`. -/
+/-- *The subdivision of a cell lies in that cell.* If a cell {lean}`d` of the barycentric
+subdivision $`\operatorname{sd}(K)` occurs in the subdivision $`\operatorname{Sd}(c)` of a cell
+{lean}`c` of {lean}`K`, then the canonical homeomorphism $`|\operatorname{sd}(K)| \simeq_t |K|` maps
+the closed simplex of {lean}`d` into the closed simplex of {lean}`c`. -/
 theorem support_orderedBarycentricSubdivisionRealizationHomeomorph_subset {R : Type v} [Ring R]
     {n : ℕ} (c : RealizationCell K n) {d : RealizationCell (orderedBarycentricSubdivision K) n}
     (hd : d ∈ (OrderedSimplicialChain.subdivision R (subdivisionBarycenter K) n
@@ -530,9 +536,10 @@ theorem support_orderedBarycentricSubdivisionRealizationHomeomorph_subset {R : T
   rw [subdivisionFace_subdivisionBarycenter] at hvp
   exact hτ hvp
 
-/-- **The iterated subdivision of a cell lies in that cell.** If a cell `d` of `sd^r K` occurs in
-the iterated subdivision `Sd^r c` of a cell `c` of `K`, then the canonical homeomorphism
-`b_r : |sd^r K| ≃ₜ |K|` maps the closed simplex of `d` into the closed simplex of `c`. -/
+/-- *The iterated subdivision of a cell lies in that cell.* If a cell {lean}`d` of $`sd^r K` occurs
+in the iterated subdivision $`\operatorname{Sd}^r(c)` of a cell {lean}`c` of {lean}`K`, then the
+canonical homeomorphism $`b_r : |sd^r K| \simeq_t |K|` maps the closed simplex of {lean}`d` into the
+closed simplex of {lean}`c`. -/
 theorem support_orderedIteratedBarycentricSubdivisionRealizationHomeomorph_subset
     (R : Type v) [Ring R] {r n : ℕ} (c : RealizationCell K n)
     {d : RealizationCell (K.orderedIteratedBarycentricSubdivision r).2 n}
@@ -556,9 +563,9 @@ theorem support_orderedIteratedBarycentricSubdivisionRealizationHomeomorph_subse
 
 /-! ### The supports of the images under the canonical homeomorphism -/
 
-/-- A vertex `v` of `K` carries positive weight in the image of a point `x` of `|sd^r K|` under the
-canonical homeomorphism `b_r : |sd^r K| ≃ₜ |K|` exactly when it carries positive weight in the
-image of a vertex of `sd^r K` carrying positive weight in `x`. -/
+/-- A vertex {lean}`v` of {lean}`K` carries positive weight in the image of a point {lean}`x` of
+$`|sd^r K|` under the canonical homeomorphism $`b_r : |sd^r K| \simeq_t |K|` exactly when it carries
+positive weight in the image of a vertex of $`sd^r K` carrying positive weight in {lean}`x`. -/
 theorem mem_support_orderedIteratedBarycentricSubdivisionRealizationHomeomorph (r : ℕ)
     (x : Realization (K.orderedIteratedBarycentricSubdivision r).2) {v : α} :
     v ∈ (K.orderedIteratedBarycentricSubdivisionRealizationHomeomorph r x : α →₀ ℝ).support ↔
@@ -576,8 +583,8 @@ theorem mem_support_orderedIteratedBarycentricSubdivisionRealizationHomeomorph (
     Finsupp.mem_support_iff, exists_prop]
   grind
 
-/-- The canonical homeomorphism `b_0` is the identity, so the image of a vertex `p` of
-`sd^0 K = K` has positive weight exactly on `p`. -/
+/-- The canonical homeomorphism $`b_0` is the identity, so the image of a vertex {lean}`p` of
+$`sd^0 K = K` has positive weight exactly on {lean}`p`. -/
 @[simp]
 theorem support_orderedIteratedBarycentricSubdivisionRealizationHomeomorph_zero_vertex
     (p : (K.orderedIteratedBarycentricSubdivision 0).1) :
@@ -588,9 +595,9 @@ theorem support_orderedIteratedBarycentricSubdivisionRealizationHomeomorph_zero_
     (orderedIteratedBarycentricSubdivisionRealizationHomeomorph_zero_apply K _)).trans
       (support_vertex K p)
 
-/-- The image under `b_(r + 1)` of a vertex `p` of `sd^(r + 1) K`, a face of `sd^r K`, has positive
-weight exactly on the vertices of `K` carrying positive weight in the image under `b_r` of a vertex
-of that face. -/
+/-- The image under $`b_{r + 1}` of a vertex {lean}`p` of $`sd^{r + 1} K`, a face of $`sd^r K`, has
+positive weight exactly on the vertices of {lean}`K` carrying positive weight in the image under
+$`b_r` of a vertex of that face. -/
 theorem mem_support_orderedIteratedBarycentricSubdivisionRealizationHomeomorph_succ_vertex
     (r : ℕ) (p : LinearExtension (TauCeti.SetLike.Face
       (K.orderedIteratedBarycentricSubdivision r).2.toPreAbstractSimplicialComplex)) {v : α} :
@@ -604,9 +611,9 @@ theorem mem_support_orderedIteratedBarycentricSubdivisionRealizationHomeomorph_s
     (orderedBarycentricSubdivisionRealizationHomeomorph _
       (vertex (orderedBarycentricSubdivision _) p))).trans (by simp [subdivisionFace_def])
 
-/-- **The canonical homeomorphism `b_r` does not lower dimension.** The images under
-`b_r : |sd^r K| ≃ₜ |K|` of the vertices of a face `s` of `sd^r K` together carry positive weight
-on at least as many vertices of `K` as `s` has. -/
+/-- *The canonical homeomorphism $`b_r` does not lower dimension.* The images under
+$`b_r : |sd^r K| \simeq_t |K|` of the vertices of a face {lean}`s` of $`sd^r K` together carry
+positive weight on at least as many vertices of {lean}`K` as {lean}`s` has. -/
 theorem card_le_card_biUnion_support_orderedIteratedBarycentricSubdivisionRealizationHomeomorph
     (r : ℕ) {s : Finset (K.orderedIteratedBarycentricSubdivision r).1}
     (hs : s ∈ (K.orderedIteratedBarycentricSubdivision r).2) :
